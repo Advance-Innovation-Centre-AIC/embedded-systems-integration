@@ -37,8 +37,11 @@ def deck(nn):
     anim = len(ANIM_RE.findall(text))
     trans = bool(re.search(r"^transition:\s*\S+", text, re.M))
     dead = len(DEAD_ANIM_RE.findall(text))  # Marp self-closes these tags, so a nested <animate> never runs
-    passed = ok_imgs >= MIN_IMAGES and anim >= 1 and trans and not broken and not dead
-    print(f"s{nn} images={ok_imgs:>3} anim={anim:>2} transition={'yes' if trans else 'no '} broken={len(broken)} {'PASS' if passed else 'FAIL'}")
+    html = md.with_suffix(".html")
+    # Esc opens the slide overview only in decks built by marp-cli 4.2 or later
+    overview = html.is_file() and "bespoke-marp-overview" in html.read_text(encoding="utf-8")
+    passed = ok_imgs >= MIN_IMAGES and anim >= 1 and trans and not broken and not dead and overview
+    print(f"s{nn} images={ok_imgs:>3} anim={anim:>2} transition={'yes' if trans else 'no '} overview={'yes' if overview else 'no '} broken={len(broken)} {'PASS' if passed else 'FAIL'}")
     if dead:
         print(f"     {dead} <animate> inside rect/circle/line: wrap the shape in <g> and animate the <g>")
     for b in broken:

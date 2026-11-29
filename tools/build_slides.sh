@@ -4,7 +4,7 @@
 #        tools/build_slides.sh 05         (only slides/esi-s05.md)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-MARP_VERSION="4.1.2"
+MARP_VERSION="4.5.1"  # 4.2+ adds the Esc overview of all slides
 MARP="${MARP:-npx --yes @marp-team/marp-cli@${MARP_VERSION}}"
 pattern="slides/esi-s*.md"
 [ $# -gt 0 ] && pattern="slides/esi-s$1.md"
