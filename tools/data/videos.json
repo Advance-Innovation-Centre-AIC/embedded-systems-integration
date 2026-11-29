@@ -343,7 +343,7 @@
       "title": "Watchdog Timer - What is it, and how to use it in MicroPython",
       "author": "Kevin McAleer",
       "minutes": 5,
-      "why_th": "ดูว่า watchdog รีเซ็ตบอร์ดเองเมื่อโปรแกรมค้าง ถ้าเราไม่ได้ป้อนมันตามเวลา",
+      "why_th": "ดูว่า watchdog รีเซ็ตบอร์ดเองเมื่อโปรแกรมค้าง ถ้าเราไม่ได้ป้อนมันตามเวลา (คลิปใช้บอร์ดอื่น Eva Kit รุ่นนี้ไม่มี watchdog ให้โปรแกรมใช้ เราจึงเฝ้าลูปเองในโปรแกรม)",
       "ask_th": "ในลูปของเรา เราควรป้อน watchdog ตรงไหน จึงจะจับอาการค้างได้จริง"
     },
     {

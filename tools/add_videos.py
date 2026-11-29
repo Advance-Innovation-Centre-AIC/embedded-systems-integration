@@ -54,6 +54,10 @@ def main():
         cut = s.rfind("\n---\n", 0, m.start())
         assert cut > 0, nn
         cut += len("\n---\n")
+        # never land inside another generated block (the clip slide ends with its marker just before the recap)
+        mark = s.find("<!-- clip:end -->", cut, m.start())
+        if mark != -1:
+            cut = s.index("\n", mark) + 1
         s = s[:cut] + "\n" + block(vs) + s[cut:].lstrip("\n")
         p.write_text(s, encoding="utf-8")
         print(nn, len(vs), "videos")
