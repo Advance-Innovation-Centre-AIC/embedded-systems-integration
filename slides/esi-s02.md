@@ -104,6 +104,8 @@ section .files .hw ~ .f a { color:#6d4c41; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
 .coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clipcards .where { display:block; margin-top:.5em; font-size:.86em; line-height:1.3; opacity:.92; }
+.clipcards code { background:rgba(0,0,0,.28); color:#fff; }
 .dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
 .dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
@@ -1063,31 +1065,23 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
-## คลิปประจำสัปดาห์ที่ 2
+<!-- clip:begin -->
+## คลิปประจำสัปดาห์ที่ 2 · คลิปความรู้
 
-<div class="clip">
+<div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 3 · เพื่อน 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
-**หัวข้อ: "หนึ่งลูป หลายจังหวะ: Eva Kit ของฉันวัดอะไรได้บ้าง"** คลิปแนวตั้ง 9:16 ไม่เกิน 2–3 นาที
-
+<div class="cards clipcards anim-in">
+<div class="card" style="background:#124e78"><b>a1 · ปุ่มกับลูกบิด: อ่านที่ขอบ และเผื่อแถบตาย</b>ทำไมกดค้างครั้งเดียวต้องนับเป็นหนึ่ง และทำไมลูกบิดที่สั่นตลอดต้องมีแถบตายก่อนส่งค่า<span class="where">อ่านที่ สไลด์ "ปุ่มเดียว อ่านได้ 3 แบบ" และ "ลูกบิดคือเลขที่สั่นตลอด" · <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a> · <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a></span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · ลูปเดียว หลายนาฬิกา</b>ทำไมใช้ time.ticks_ms() กับ time.ticks_diff() แทน sleep ยาว และงานสองจังหวะอยู่ในลูปเดียวโดยไม่พลาดการกดปุ่มได้อย่างไร<span class="where">อ่านที่ สไลด์ "ลูปเดียว หลายจังหวะ: ถามนาฬิกา อย่านอนรอ" · <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> · <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a></span></div>
+<div class="card" style="background:#00695c"><b>a3 · สมองแยกจากมือ: เครื่องสถานะกับช่องกันกระพือ</b>ทำไมฟังก์ชันตัดสินไม่แตะฮาร์ดแวร์ สามสถานะเปลี่ยนกันเมื่อไร และสองเกณฑ์กันไฟเตือนติดดับรัวได้อย่างไร<span class="where">อ่านที่ สไลด์ "สมองแยกจากมือ" และ "ช่องกันกระพือ" · <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></span></div>
+<div class="card" style="background:#bf360c"><b>a4 · FreeRTOS: บอร์ดมีหลายงานเดินพร้อมกันอยู่แล้ว</b>เฟิร์มแวร์ของ Eva Kit มีงานอะไรเดินอยู่ โปรแกรม Python ของเราเป็นอีกงานหนึ่ง และลูปหลายนาฬิกาที่ผลัดกันทำต่างจากตัวจัดตารางของ FreeRTOS อย่างไร<span class="where">อ่านที่ สไลด์ "สะพานไป FreeRTOS" · ท่าที่ 1 กับท่าที่ 2 ใน <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a></span></div>
 </div>
 
-<div class="cols">
-<div>
-
-**ต้องมีในคลิป**
-- บอร์ดของตัวเองรัน [`s02_field_watch.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py) หรือด่านสูงสุดที่ผ่าน
-- อธิบายด้วยคำของตัวเอง: ทำไมห้าม `sleep` ยาว · ช่องกันกระพือกันอะไร
-- 1 จุดที่ตัวเองแก้ (IMU แทนไมค์ หรือค่า `HYST`)
-
-</div>
-<div>
-
-ใช้เครื่องมือ AI ช่วยทำคลิปได้ ความเข้าใจและบอร์ดในคลิปต้องเป็นของตัวเอง · เกณฑ์เต็ม: `clips/README_th.md`
-
-</div>
-</div>
+<div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
 
 ---
+
+<!-- clip:end -->
 
 <!-- videos:begin -->
 ## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)

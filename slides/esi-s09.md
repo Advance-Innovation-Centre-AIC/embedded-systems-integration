@@ -104,6 +104,8 @@ section .files .hw ~ .f a { color:#6d4c41; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
 .coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clipcards .where { display:block; margin-top:.5em; font-size:.86em; line-height:1.3; opacity:.92; }
+.clipcards code { background:rgba(0,0,0,.28); color:#fff; }
 .dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
 .dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
@@ -169,7 +171,7 @@ Embedded Systems Integration · คาบ 9 / 14
 </div>
 
 <div class="timeline">
-<div style="flex:20;background:#546e7a"><b>0:00</b>คลิป<br>บันทึกการแข่ง #1</div>
+<div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
 <div style="flex:30;background:#5e35b1"><b>0:20</b>โค้ชสาธิต<br>ม่านแสง + PLC</div>
 <div style="flex:45;background:#1e88e5"><b>0:50</b>ด่าน 1–2<br>ภารกิจ · Modbus</div>
 <div style="flex:10;background:#ff9f1c"><b>1:35</b>พัก</div>
@@ -824,29 +826,33 @@ missions:
 
 ---
 
-## บันทึกการแข่ง #2 (ส่งก่อนคาบ 10)
+<!-- clip:begin -->
+## คลิปประจำสัปดาห์ที่ 9 · คลิปลงมือ
+
+<div class="clip"><b>โจทย์</b> ให้ภารกิจของ Scene ตัดสินว่าจอของคุณผ่าน: ภารกิจตรวจอะไร คุณจับค่าในแผงรีจิสเตอร์ PLC กับการ์ดบนภาพอย่างไร และปรับจออะไรใน HMI Studio เพื่อคนหน้างานโดยผลตรวจ 13 ข้อไม่แย่ลง · 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 10</div>
 
 <div class="cols">
 <div>
-<div class="clip">
 
-**1–2 นาที แนวตั้ง 9:16**
-
-"กรรมการตัดสินว่าผ่าน: ภารกิจของฉันตรวจอะไร และฉันแก้จออะไรเพื่อคนหน้างาน"
-
-- วิดีโอ 10 วินาทีจากด่านบอส (reTerminal ตอนภารกิจกำลังตรวจ)
-- ภาพจอก่อนและหลังแก้
-- อธิบายด้วยคำของตัวเอง
-
+<div class="cards clipcards anim-in" style="grid-template-columns:repeat(2,1fr)">
+<div class="card" style="background:#124e78"><b>① ทำอะไรให้รันได้</b>บน BENTO Emulator บนบอร์ด หรือใน Scene ให้เพื่อนเห็นผลที่ได้</div>
+<div class="card" style="background:#6a1b9a"><b>② คิดอย่างไร</b>ทำไมเลือกทางนี้ และลองอะไรก่อน</div>
+<div class="card" style="background:#00695c"><b>③ ติดตรงไหน</b>อาการที่เห็นจริง เช่น ข้อความบนจอหรือใน TERMINAL</div>
+<div class="card" style="background:#bf360c"><b>④ แก้อย่างไร</b>ลองอะไรแล้วอะไรได้ผล ครั้งหน้าจะทำอย่างไร</div>
 </div>
+
 </div>
 <div class="c40">
-<div style="overflow:hidden;width:440px;height:162px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจผ่าน" style="display:block;max-width:none;width:1040px;margin:-555px 0 0 -590px;filter:none"></div>
-<div class="credit">ภาพแบบนี้คือหลักฐานที่ต้องเห็นในคลิป · กติกาเต็ม clips/README_th.md</div>
+<div class="shot"><img src="img/guide/rb_reterminal_local_10.webp" alt="BENTO Scene ตอนบอร์ดจับคู่แล้ว และภารกิจผ่านครบทุกข้อ" style="max-height:250px;background:#fff"></div>
+<div class="credit">ภาพตัวอย่าง: ภารกิจของ Scene ผ่านครบทุกข้อ</div>
 </div>
 </div>
 
+<div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
+
 ---
+
+<!-- clip:end -->
 
 <!-- videos:begin -->
 ## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)

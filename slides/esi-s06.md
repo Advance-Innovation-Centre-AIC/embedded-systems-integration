@@ -104,6 +104,8 @@ section .files .hw ~ .f a { color:#6d4c41; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
 .coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clipcards .where { display:block; margin-top:.5em; font-size:.86em; line-height:1.3; opacity:.92; }
+.clipcards code { background:rgba(0,0,0,.28); color:#fff; }
 .dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
 .dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
@@ -847,33 +849,23 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 ---
 
-## คลิปประจำสัปดาห์ที่ 6
+<!-- clip:begin -->
+## คลิปประจำสัปดาห์ที่ 6 · คลิปความรู้
 
-<div class="clip">
+<div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 7 · เพื่อน 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
-**หัวข้อ:** "Modbus TCP: รีจิสเตอร์คืออะไร และ reTerminal คุยกับ PLC อย่างไร" แนวตั้ง 9:16 ไม่เกิน 3 นาที
-
+<div class="cards clipcards anim-in">
+<div class="card" style="background:#124e78"><b>a1 · Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่</b>ใครเป็น client ใครเป็น server ทำไม PLC ตัดสินใจเองได้แม้ไม่มีจอ และพอร์ต 5020 ของ Scene คืออะไร<span class="where">อ่านที่ สไลด์ "Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่" · <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a></span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · รีจิสเตอร์สี่ชนิด</b>Coil, Discrete input, Input register และ Holding register ต่างกันอย่างไร ชนิดไหนอ่านอย่างเดียว ชนิดไหนเขียนได้ และใช้รหัสฟังก์ชันอะไร<span class="where">อ่านที่ สไลด์ "รีจิสเตอร์สี่ชนิดของ Modbus" · <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a></span></div>
+<div class="card" style="background:#00695c"><b>a3 · ค่าดิบกับหน่วย</b>ทำไม PLC เก็บ 599 แทน 59.9 % แปลงกลับอย่างไร และทำไมที่อยู่ของรีจิสเตอร์เริ่มนับจาก 0<span class="where">อ่านที่ สไลด์ "ค่าดิบกับหน่วย และที่อยู่เริ่มจาก 0" · ตาราง REGISTERS ใน <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a></span></div>
+<div class="card" style="background:#bf360c"><b>a4 · ค่าไม่สด จอต้องบอก</b>จอรู้ได้อย่างไรว่า PLC หรือ Eva Kit เงียบไป ทำไมต้องขึ้นว่าข้อมูลขาดแทนการค้างเลขเดิม และคำรับทราบบอกอะไรกับคนภาคสนาม<span class="where">อ่านที่ สไลด์ "ค่าไม่สด จอต้องบอก" และ "ทุกคำสั่งต้องมีคำยืนยัน" · ใบงาน ด่าน 4</span></div>
 </div>
 
-<div class="cols">
-<div>
-
-**ต้องมีในคลิป**
-- reTerminal ของตัวเองรัน [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (หรือจอที่ต่อ PLC) จริง
-- อธิบายรีจิสเตอร์ 4 ชนิดด้วยคำเปรียบของตัวเอง
-- 1 จุดที่แก้หรือค้นพบ เช่น ปั๊มหยุดเองทั้งที่ Coil ยังเปิด
-- แถมได้: 15 วินาทีที่หมุนลูกบิดบน Eva แล้ว reTerminal ขยับตาม
-
-<div class="warn"><b>ห้ามเห็นในคลิป:</b> IP ของ broker, PIN หรือรหัสผ่าน</div>
-
-</div>
-<div class="c40">
-<div class="shot"><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ ฉากหลักของคลิป" style="max-height:230px"></div>
-<div class="credit">ฉากหลักของคลิป · ใช้เครื่องมือ AI ช่วยตัดต่อได้ ความเข้าใจต้องเป็นของตัวเอง · เกณฑ์เต็ม <code>clips/README_th.md</code></div>
-</div>
-</div>
+<div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
 
 ---
+
+<!-- clip:end -->
 
 ## ติดขัด? 6 อาการที่เจอบ่อย
 

@@ -104,6 +104,8 @@ section .files .hw ~ .f a { color:#6d4c41; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
 .coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clipcards .where { display:block; margin-top:.5em; font-size:.86em; line-height:1.3; opacity:.92; }
+.clipcards code { background:rgba(0,0,0,.28); color:#fff; }
 .dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
 .dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
@@ -966,38 +968,23 @@ tesaiot.publish(json.dumps(payload))   # ไม่ต้องใส่ topic
 
 ---
 
-## คลิปประจำสัปดาห์ที่ 4
+<!-- clip:begin -->
+## คลิปประจำสัปดาห์ที่ 4 · คลิปความรู้
 
-<div class="clip">
+<div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 5 · เพื่อน 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
-**หัวข้อ:** "ส่งข้อมูลจาก Eva Kit ถึง broker และทำไมต้องใช้ MQTTs" แนวตั้ง 9:16 ไม่เกิน 2–3 นาที
-
+<div class="cards clipcards anim-in">
+<div class="card" style="background:#124e78"><b>a1 · ตั้งชื่อ topic และ payload JSON</b>broker ส่งต่อตามชื่อ topic อย่างไร ชื่อแบบ ราก/อุปกรณ์/ชนิด ช่วยอะไร และทำไม payload ควรเล็ก คงที่ มีหน่วย และมีชื่ออุปกรณ์<span class="where">อ่านที่ สไลด์ "broker ส่งต่อตามชื่อ topic" และ "JSON: topic บอกว่าเรื่องอะไร" · <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> · <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a></span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · publish, subscribe และ retained</b>ผู้รับได้ข้อความเมื่อไร ทำไมคนที่ subscribe ทีหลังไม่เห็นข้อความเก่า และทำไม retained ใช้กับสถานะได้ แต่ห้ามใช้กับคำสั่ง<span class="where">อ่านที่ สไลด์ "publish ส่งเข้า topic" · ใบงานคาบ 0 พื้นฐานที่ 2</span></div>
+<div class="card" style="background:#00695c"><b>a3 · ส่งแล้วไม่ได้แปลว่าถึง</b>ทำไม publish() คืน True แต่ข้อความอาจไม่ถึง QoS 0 สัญญาอะไรกับเรา และทำไมคำสั่งต้องรอคำตอบกลับก่อนเชื่อว่าสำเร็จ<span class="where">อ่านที่ สไลด์ "คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ" · <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a></span></div>
+<div class="card" style="background:#bf360c"><b>a4 · MQTT ซองเปิด กับ MQTTs ท่อปิดผนึก</b>TLS กันอะไรได้และกันอะไรไม่ได้ และทำไม reTerminal ใช้ MQTT ธรรมดาในวง LAN ปิดของ Scene<span class="where">อ่านที่ สไลด์ "ท่อสองแบบ" และ "แผนที่พอร์ตของวันนี้" · ใบงาน ด่านบอส</span></div>
 </div>
 
-<div class="cols">
-<div>
-
-**ต้องมีในคลิป**
-- บอร์ดของตัวเองส่งข้อความจริง พร้อมจอฝั่งรับที่เห็น topic ของตัวเอง
-- ตาราง "บอกว่าส่งแล้ว / กลับมาจริง" ด้วยเลขของตัวเอง
-- อธิบายด้วยคำของตัวเองว่า MQTT กับ MQTTs ต่างกันอย่างไร
-- 1 จุดที่ตัวเองแก้ (topic หรือ payload ของหน้างาน)
-
-</div>
-<div>
-
-<div class="warn">
-
-**ห้ามเห็นในคลิป:** รหัส Wi-Fi, รหัสลับของ Scene, รหัสจับคู่, รหัสผ่านจาก CE ถ้าติดมาให้เบลอหรือตัดทิ้งก่อนส่ง
-
-</div>
-
-ใช้เครื่องมือ AI ช่วยทำคลิปได้ ความเข้าใจและบอร์ดในคลิปต้องเป็นของตัวเอง · เกณฑ์เต็ม: `clips/README_th.md`
-
-</div>
-</div>
+<div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
 
 ---
+
+<!-- clip:end -->
 
 <!-- videos:begin -->
 ## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)

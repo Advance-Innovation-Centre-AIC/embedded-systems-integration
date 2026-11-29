@@ -4,6 +4,7 @@ node_modules/
 # local secrets and student data never go into this public repo
 secrets*
 *.env
+clips/roster*.txt
 .impeccable/
 PRODUCT.md
 DESIGN.md

@@ -104,6 +104,8 @@ section .files .hw ~ .f a { color:#6d4c41; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
 .coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clipcards .where { display:block; margin-top:.5em; font-size:.86em; line-height:1.3; opacity:.92; }
+.clipcards code { background:rgba(0,0,0,.28); color:#fff; }
 .dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
 .dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
@@ -812,30 +814,33 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
-## คลิปประจำสัปดาห์ที่ 7: IoT App ตัวแรกของฉัน
+<!-- clip:begin -->
+## คลิปประจำสัปดาห์ที่ 7 · คลิปลงมือ
+
+<div class="clip"><b>โจทย์</b> IoT App ตัวแรกของคุณ: Eva Kit ส่งค่าอะไร จอ reTerminal บอกอะไรกับคนหน้างาน คุณเลือกไอเดียนี้จาก Crazy 8s เพราะอะไร และตอนต่อสองบอร์ดเข้าหากันติดตรงไหน · 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 8</div>
 
 <div class="cols">
 <div>
-<div class="clip">
 
-**ต้องมีในคลิป:** Eva Kit และ reTerminal ของตัวเองรันจริงพร้อมกันในเฟรม · เล่าปัญหาของคนหน้างานด้วยคำของตัวเอง · 1 จุดที่แก้เอง (เช่น จุดที่โค้ชขอให้แก้สด) · แนวตั้ง 9:16 ไม่เกิน 3 นาที
-
+<div class="cards clipcards anim-in" style="grid-template-columns:repeat(2,1fr)">
+<div class="card" style="background:#124e78"><b>① ทำอะไรให้รันได้</b>บน BENTO Emulator บนบอร์ด หรือใน Scene ให้เพื่อนเห็นผลที่ได้</div>
+<div class="card" style="background:#6a1b9a"><b>② คิดอย่างไร</b>ทำไมเลือกทางนี้ และลองอะไรก่อน</div>
+<div class="card" style="background:#00695c"><b>③ ติดตรงไหน</b>อาการที่เห็นจริง เช่น ข้อความบนจอหรือใน TERMINAL</div>
+<div class="card" style="background:#bf360c"><b>④ แก้อย่างไร</b>ลองอะไรแล้วอะไรได้ผล ครั้งหน้าจะทำอย่างไร</div>
 </div>
 
-<div class="warn"><b>ห้ามเห็นในคลิป:</b> IP ของ broker, PIN, รหัสผ่าน หรือชื่อคนที่สัมภาษณ์</div>
-
-<div class="tip">คลิปสุดท้ายของช่วงค่ายฝึก · ตั้งแต่คาบ 9 เปลี่ยนเป็น "บันทึกการแข่ง" 1–2 นาที · ใช้เครื่องมือ AI ช่วยตัดต่อได้ · เกณฑ์เต็ม <code>clips/README_th.md</code></div>
 </div>
 <div class="c40">
-<div class="duo">
-<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="Eva Kit ในเฟรม"><figcaption>Eva Kit</figcaption></figure>
-<figure><img src="img/ex/tiny-tank.webp" alt="reTerminal ในเฟรม"><figcaption>reTerminal</figcaption></figure>
-</div>
-<div class="credit">สองจอต้องอยู่ในเฟรมเดียวกัน</div>
+<div class="shot"><img src="img/guide/hmi-farm-3level-reterminal.webp" alt="จอ reTerminal ฟาร์ม อุณหภูมิตัวใหญ่ และป้ายสถานะการเชื่อมต่อ" style="max-height:250px;background:#fff"></div>
+<div class="credit">ภาพตัวอย่าง: จอ reTerminal ที่แสดงค่าจากภาคสนาม</div>
 </div>
 </div>
 
+<div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
+
 ---
+
+<!-- clip:end -->
 
 ## รายการตรวจก่อนเริ่มช่วงที่ 2
 

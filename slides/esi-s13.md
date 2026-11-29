@@ -104,6 +104,8 @@ section .files .hw ~ .f a { color:#6d4c41; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
 .coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clipcards .where { display:block; margin-top:.5em; font-size:.86em; line-height:1.3; opacity:.92; }
+.clipcards code { background:rgba(0,0,0,.28); color:#fff; }
 .dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
 .dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
@@ -667,19 +669,7 @@ Embedded Systems Integration · คาบ 13 / 14
 
 ---
 
-## คลิปประจำสัปดาห์ · ติดขัด?
-
-<div class="cols">
-<div class="c40">
-<div class="clip">
-
-**"MVP ของฉันล้มแล้วลุกเองได้"** 1–2 นาที ส่งก่อนคาบ 14
-
-ถอดเน็ตหรือปิด Scene ให้เห็นว่าจอยังทำงานและบอกออฟไลน์ แล้วต่อกลับเอง อธิบายด้วยคำของตัวเองว่าบรรทัดไหนทำให้รอด · ใช้เป็นคลิปสำรองใน Demo Day ได้
-
-</div>
-</div>
-<div>
+## ติดขัด?
 
 | อาการ | ลองทำ |
 |---|---|
@@ -692,10 +682,25 @@ Embedded Systems Integration · คาบ 13 / 14
 | Modbus บน reTerminal ไม่ขึ้น | เปิดเซิร์ฟเวอร์ Modbus + เพิ่ม IP reTerminal · พอร์ต 5020 |
 | รับทราบแล้วโล่ยังแดง | ปกติ โล่หายแดงเมื่อแก้ต้นเหตุแล้วเท่านั้น |
 
-</div>
+---
+
+<!-- clip:begin -->
+## คลิปประจำสัปดาห์ที่ 13 · คลิปความรู้
+
+<div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 14 · เพื่อน 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
+
+<div class="cards clipcards anim-in">
+<div class="card" style="background:#124e78"><b>a1 · ชื่อซ้ำ broker เตะตัวเก่าออก</b>ทำไม client id ต้องไม่ซ้ำ สองบอร์ดที่ใช้ชื่อเดียวกันต่อติดแล้วหลุดสลับกันอย่างไร และกฎชื่อของ Scene มีอะไรบ้าง<span class="where">อ่านที่ สไลด์ "ทำไมชื่อต้องไม่ซ้ำ" · <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a></span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · ต่อใหม่แบบถอยห่าง</b>ทำไมรอนานขึ้นทีละเท่าแทนการต่อรัว ตั้งเพดานจากอะไร และทำไมต้องรีเซ็ตระยะห่างเมื่อต่อได้แล้ว<span class="where">อ่านที่ สไลด์ "ต่อใหม่แบบถอยห่าง" · <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a></span></div>
+<div class="card" style="background:#00695c"><b>a3 · heartbeat กับ alert และค่าที่ค้าง</b>heartbeat บอกว่ายังอยู่ alert บอกว่ามีอะไรเปลี่ยน ฝั่งรับรู้ได้อย่างไรว่าอีกฝั่งเงียบไป และจอต้องบอกอย่างไรว่าค่าค้าง<span class="where">อ่านที่ สไลด์ "heartbeat บอกว่ายังอยู่" และ "จอรอดเน็ตหลุด" · <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a> · <a href="https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline" target="_blank"><code>aiot-s12-05-hmi-survives-offline</code></a></span></div>
+<div class="card" style="background:#bf360c"><b>a4 · ใครอ่าน ใครสั่ง: MQTTs กับสิทธิ์ของแต่ละชิ้น</b>MQTTs ปิดท่อระหว่าง Eva Kit กับ Scene แต่ไม่ได้กำหนดว่าใครสั่งอะไรได้ ทำไมจอที่อ่านเป็นหลักควรสั่งได้แค่เรื่องเดียวที่จำเป็น<span class="where">อ่านที่ สไลด์ "MQTTs บน Eva Kit เท่านั้น · ใครอ่าน ใครสั่ง" และ "รับทราบ ไม่เท่ากับ แก้"</span></div>
 </div>
 
+<div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
+
 ---
+
+<!-- clip:end -->
 
 <!-- videos:begin -->
 ## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)

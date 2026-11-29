@@ -104,6 +104,8 @@ section .files .hw ~ .f a { color:#6d4c41; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
 .coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clipcards .where { display:block; margin-top:.5em; font-size:.86em; line-height:1.3; opacity:.92; }
+.clipcards code { background:rgba(0,0,0,.28); color:#fff; }
 .dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
 .dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
@@ -807,37 +809,33 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
-## คลิปประจำสัปดาห์ที่ 1
+<!-- clip:begin -->
+## คลิปประจำสัปดาห์ที่ 1 · คลิปลงมือ
 
-<div class="clip">
-
-**หัวข้อ: "บอร์ดสองตัวของฉัน กับหน้างานที่ฉันสนใจ"** คลิปแนวตั้ง 9:16 ไม่เกิน 2–3 นาที ส่งในกลุ่มก่อนคาบ 2
-
-</div>
+<div class="clip"><b>โจทย์</b> เล่าให้เพื่อนที่เพิ่งแกะกล่องฟังว่าคุณพาตัวอย่างแรกขึ้น BENTO Emulator แล้วขึ้น Eva Kit หรือ reTerminal อย่างไร ป้าย SIM สีเหลืองบอกอะไร และหน้างานที่คุณสนใจใช้ 4 ชิ้นของคอร์สตรงไหน · 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 2</div>
 
 <div class="cols">
 <div>
 
-**ต้องมีในคลิป**
-- Eva Kit ของตัวเองรัน Smart HMI หรือ Ambient จริง
-- เล่าแผนที่สี่บทบาทด้วยเสียงหรือคำของตัวเอง
-- 1 จุดที่ตัวเองแก้ (`LINES` หรือ `CLIENT`)
-
-</div>
-<div>
-
-<div class="warn">
-
-**ห้ามเห็นในคลิป:** รหัส Wi-Fi รหัสผ่าน หรือข้อมูลของคนที่สัมภาษณ์
-
+<div class="cards clipcards anim-in" style="grid-template-columns:repeat(2,1fr)">
+<div class="card" style="background:#124e78"><b>① ทำอะไรให้รันได้</b>บน BENTO Emulator บนบอร์ด หรือใน Scene ให้เพื่อนเห็นผลที่ได้</div>
+<div class="card" style="background:#6a1b9a"><b>② คิดอย่างไร</b>ทำไมเลือกทางนี้ และลองอะไรก่อน</div>
+<div class="card" style="background:#00695c"><b>③ ติดตรงไหน</b>อาการที่เห็นจริง เช่น ข้อความบนจอหรือใน TERMINAL</div>
+<div class="card" style="background:#bf360c"><b>④ แก้อย่างไร</b>ลองอะไรแล้วอะไรได้ผล ครั้งหน้าจะทำอย่างไร</div>
 </div>
 
-ใช้เครื่องมือ AI ช่วยตัดต่อ ทำซับ หรือเรียบเรียงได้ ความเข้าใจและบอร์ดในคลิปต้องเป็นของตัวเอง · เกณฑ์เต็ม: `clips/README_th.md`
+</div>
+<div class="c40">
+<div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ Smart HMI บ้านพักผู้สูงอายุในโหมด SIM ป้ายสีเหลืองมุมล่าง" style="max-height:250px;background:#fff"></div>
+<div class="credit">ภาพตัวอย่าง: จอ Smart HMI ในโหมด SIM</div>
+</div>
+</div>
 
-</div>
-</div>
+<div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
 
 ---
+
+<!-- clip:end -->
 
 <!-- videos:begin -->
 ## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)

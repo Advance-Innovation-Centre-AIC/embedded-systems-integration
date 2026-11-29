@@ -104,6 +104,8 @@ section .files .hw ~ .f a { color:#6d4c41; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
 .coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clipcards .where { display:block; margin-top:.5em; font-size:.86em; line-height:1.3; opacity:.92; }
+.clipcards code { background:rgba(0,0,0,.28); color:#fff; }
 .dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
 .dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
 .dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
@@ -702,32 +704,21 @@ Coil สวิตช์ · Discrete ไฟสถานะ · Input หน้า�
 
 ---
 
-## คลิปประจำสัปดาห์: ภาพใหญ่ของฉันในหนึ่งนาที
+<!-- clip:begin -->
+## คลิปประจำสัปดาห์: เริ่มหลังคาบ 1
 
-<div class="cols">
-<div>
+<div class="clip"><b>ยังไม่มีคลิป</b> คาบนี้เป็นการอ่านเองก่อนพบโค้ชครั้งแรก โค้ชเล่าเรื่องคลิปและการสุ่มหัวข้อในคาบ 1 ส่วนเรื่อง MQTT กับ Modbus ของคาบนี้จะกลับมาเป็นหัวข้อสุ่มในคาบ 4 และคาบ 6 ตอนที่คุณมีบอร์ดและหน้างานของตัวเองแล้ว</div>
 
-<div class="clip">
-
-**ต้องมีในคลิป** (แนวตั้ง 9:16 ไม่เกิน 2–3 นาที)
-- ภาพใหญ่ที่วาดเอง: บอร์ด โบรกเกอร์ Scene PLC
-- เส้นทางของ `tiny/pump/cmd` กับ `tiny/pump/state` ด้วยคำของตัวเอง
-- หน้าจอจริง 1 หน้าจากลองเล่น
-
+<div class="cards clipcards anim-in" style="grid-template-columns:repeat(2,1fr)">
+<div class="card" style="background:#124e78"><b>คลิปความรู้</b>คาบที่มีหลักการหรือเทคนิคใหม่ โค้ชสุ่มหัวข้อย่อยให้ เพื่อน 3–4 คนได้หัวข้อเดียวกัน แต่ละคนยกตัวอย่างจากหน้างานของตัวเอง</div>
+<div class="card" style="background:#6a1b9a"><b>คลิปลงมือ</b>คาบที่ทำให้ของรันบน BENTO Emulator บนบอร์ด หรือใน Scene ทุกคนเล่าของตัวเอง ว่าทำอะไรให้รันได้ คิดอย่างไร ติดตรงไหน และแก้อย่างไร</div>
 </div>
 
-<div class="warn">ห้ามเห็นในคลิป: รหัส Wi-Fi และรหัสผ่านใด ๆ</div>
-
-ใช้เครื่องมือ AI ช่วยทำคลิปได้ เสียงและความเข้าใจต้องเป็นของตัวเอง · เกณฑ์เต็ม: `clips/README_th.md`
-
-</div>
-<div class="c40">
-<div class="shot"><img src="img/guide/fnd_pubsub_th.svg" alt="แผนผัง publish และ subscribe ใช้เป็นแบบวาดภาพใหญ่" style="max-height:300px;background:#fff"></div>
-<div class="credit">แบบให้วาดตาม · คู่มือ BENTO Scene พื้นฐานที่ 2 ภาพที่ 5</div>
-</div>
-</div>
+<div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
 
 ---
+
+<!-- clip:end -->
 
 <!-- videos:begin -->
 ## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
@@ -793,7 +784,6 @@ s00 | ลองเล่น _/9 | ทบทวน _/9 | มั่นใจ _/5 |
 **ก่อนคาบ 1**
 - ทำลองเล่นให้ครบเท่าที่ทำได้
 - ตอบทบทวน 9 ข้อ
-- ส่งคลิปภาพใหญ่ของฉัน
 - เตรียม Chrome หรือ Edge และสาย USB-C ที่ส่งข้อมูลได้
 
 </div>
