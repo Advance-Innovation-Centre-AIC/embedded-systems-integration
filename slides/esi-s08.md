@@ -722,7 +722,7 @@ def send():           # ส่งสถานะไป Scene
 </div>
 <div>
 <ol class="steps">
-<li><span>แชร์ Scene ด้วยรหัสลับ ≥ 12 ตัว (เก็บไว้เอง ห้ามจดลงไฟล์ที่ส่งงาน)</span></li>
+<li><span><b>โหมด TLS ของโบรกเกอร์</b> ต้องเป็น <b>ปิด</b> · แชร์ Scene ด้วยรหัสลับ ≥ 12 ตัว (เก็บไว้เอง)</span></li>
 <li><span><b>จับคู่บอร์ด</b> <code>ret-&lt;เลขโต๊ะ&gt;</code> · <b>ผู้ควบคุม</b> · ติ๊ก <code>&lt;คำนำหน้า&gt;gateway/status</code> → <b>สร้างรหัส</b></span></li>
 <li><span>BENTO IDE → Connect reTerminal (PIN) → TERMINAL → <code>mqtt.pair(..., timeout=120)</code></span></li>
 <li><span>Scene → <b>รับเข้า</b></span></li>

@@ -55,7 +55,7 @@
 |---|---|---|---|
 | PLC | **PLC จำลองในไฟล์** (`SCENE_IP` ว่าง) | [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump), [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) บน reTerminal และใน BENTO Emulator | จอขึ้น "SIM PLC จำลองในไฟล์" ตารางรีจิสเตอร์เหมือน PLC จริงของ Scene |
 | PLC | **PLC จำลองของ Emulator** | BENTO Emulator เท่านั้น | คนละโรงงานกับ Scene ค่าอาจไม่ตรงชุด จอบอกไว้ |
-| PLC | **PLC ใน BENTO Scene** พอร์ต 5020 | reTerminal (ด่านลับ A หรือคาบ 8 เป็นต้นไป) | Scene ที่ล็อกไว้ปิด Modbus จนกว่าเจ้าของจะเปิด |
+| PLC | **PLC ใน BENTO Scene** พอร์ต 5020 | reTerminal (ด่านลับ A หรือคาบ 8 เป็นต้นไป) | Scene ที่ติดตั้งใหม่ปิด Modbus ไว้ เจ้าของต้องเปิดที่ ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย › การเข้าถึง Modbus แล้วเพิ่ม IP ของ reTerminal |
 | broker | **broker สาธารณะ** `broker.hivemq.com` พอร์ต 1883 | บอร์ดจริงทั้งสองตัว ทางหลักของวันนี้ | ใครก็อ่านข้อความได้ ห้ามส่งข้อมูลจริงหรือข้อมูลส่วนตัว (สำรอง `test.mosquitto.org` เมื่อโค้ชประกาศ) |
 | broker | broker สาธารณะเดียวกัน | BENTO Emulator (ฝึกที่บ้าน) | BENTO Emulator ต่อผ่าน secure WebSocket ให้เอง |
 | broker | **broker ใน BENTO Scene** พอร์ต 1884 | ตั้งแต่คาบ 8 | วงแลนปิดของห้อง เฉพาะบอร์ดที่จับคู่แล้ว |

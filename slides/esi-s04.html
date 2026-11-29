@@ -597,7 +597,7 @@ ok = mqtt.connect(SCENE_IP, TLS_PORT, client_id=<span class="hljs-literal">None<
 mqtt.publish(TOPIC, payload)                         <span class="hljs-comment"># ③ ทุก 5 วินาที</span>
 </code></pre>
 <div class="boss">
-<p><strong>4)</strong> เปิด <code>examples/s04_scene_tls_publish.py</code> แก้ <code>SCENE_IP</code> <code>TLS_PORT</code> <code>PREFIX</code> <code>DESK</code> แล้ว Program to Device <strong>5)</strong> ตอบสามข้อลงใบงาน<br />
+<p><strong>4)</strong> เปิด <code>examples/s04_scene_tls_publish.py</code> แก้ <code>SCENE_IP</code> <code>TLS_PORT</code> <code>PREFIX</code> <code>DESK</code> แล้ว Program to Device <strong>5)</strong> ตอบสามข้อลงใบงาน <strong>6)</strong> จบแล้วตั้ง <strong>โหมด TLS ของโบรกเกอร์</strong> กลับเป็น <strong>ปิด</strong> (reTerminal รุ่นปัจจุบันต่อ Scene ที่เปิด TLS ไม่ได้)<br />
 <strong>ผ่านเมื่อ:</strong> จอ Eva Kit ขึ้น <strong>LIVE</strong> พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น <code>tiny/dev/eva-&lt;เลขโต๊ะ&gt;/telemetry</code> และตอบครบสามข้อ · ส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที</p>
 </div>
 </div>

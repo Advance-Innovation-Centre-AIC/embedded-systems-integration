@@ -815,7 +815,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 <div class="boss">
 
-**4)** เปิด `examples/s04_scene_tls_publish.py` แก้ `SCENE_IP` `TLS_PORT` `PREFIX` `DESK` แล้ว Program to Device **5)** ตอบสามข้อลงใบงาน
+**4)** เปิด `examples/s04_scene_tls_publish.py` แก้ `SCENE_IP` `TLS_PORT` `PREFIX` `DESK` แล้ว Program to Device **5)** ตอบสามข้อลงใบงาน **6)** จบแล้วตั้ง **โหมด TLS ของโบรกเกอร์** กลับเป็น **ปิด** (reTerminal รุ่นปัจจุบันต่อ Scene ที่เปิด TLS ไม่ได้)
 **ผ่านเมื่อ:** จอ Eva Kit ขึ้น **LIVE** พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น `tiny/dev/eva-<เลขโต๊ะ>/telemetry` และตอบครบสามข้อ · ส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที
 
 </div>

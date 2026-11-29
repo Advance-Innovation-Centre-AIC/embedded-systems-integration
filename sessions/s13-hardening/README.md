@@ -86,7 +86,7 @@
 - **เป้า:** ช่องทางจาก Eva Kit เข้ารหัส รู้ว่าใครสั่งอะไรได้ และจอผ่านการตรวจก่อนส่งมอบ
 - **เปิดตัวอย่าง:** ทาง A [`s04_scene_tls_publish.py`](../s04-mqtt-mqtts/examples/s04_scene_tls_publish.py) · ทาง B [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls) และ [`aiot-s11-05-wait-for-connected`](https://ide.bentoedge.com/?example=aiot-s11-05-wait-for-connected)
 - **ทำ:**
-  1. **MQTTs บน Eva Kit:** ย้ายการส่งของ MVP ไปพอร์ต TLS ของ Scene (ทาง A) หรือ CE (ทาง B) ตามที่ทำได้ในคาบ 4 · reTerminal ใช้ MQTT ธรรมดาในวง LAN ปิดของ Scene เท่านั้น (reTerminal ไม่รับ TLS)
+  1. **MQTTs บน Eva Kit:** ย้ายการส่งของ MVP ไปพอร์ต TLS ของ Scene (ทาง A) หรือ CE (ทาง B) ตามที่ทำได้ในคาบ 4 · reTerminal ใช้ MQTT ธรรมดาในวง LAN ปิดของ Scene เท่านั้น (reTerminal ไม่รับ TLS) · ระวัง: reTerminal รุ่นปัจจุบันต่อ Scene ที่เปิดโหมด TLS ไม่ได้ ถ้า MVP มี reTerminal ให้สาธิต MQTTs ของ Eva Kit แยกช่วง (เปิด TLS ถ่ายคลิป แล้วปิด) แล้วรัน MVP ทั้งชุดตอนโหมด TLS ปิด
   2. **บทบาทและคีย์:** เขียนตาราง "ใครอ่านอะไร ใครสั่งอะไรได้" ของ 4 ชิ้น จอที่อ่านเป็นส่วนใหญ่ควรสั่งได้แค่เรื่องเดียวที่จำเป็น (คู่มือ ตอนที่ 44)
   3. **แผงความปลอดภัยของ Scene:** เปิดถังน้ำเล็ก กดแผงช่าง เล่นเหตุใบรับรองของ VT-1 หมดอายุ กดรับทราบ แล้วดูว่าปุ่มรูปโล่ยังแดง (คู่มือ บทที่ 9)
   4. **ตรวจ 13 ข้อ:** ดาวน์โหลดไฟล์ `.py` ของจอ reTerminal แล้วใน Scene กด **ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…** แก้ข้อที่ FAIL (คู่มือ ตอนที่ 21)
