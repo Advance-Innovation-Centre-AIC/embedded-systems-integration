@@ -352,7 +352,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 
 ---
 
-## ชุดหมุนเวียน: สร้างครั้งเดียว ยืมแล้วคืน ไม่สร้างใหม่ระหว่างเล่น
+## ชุดหมุนเวียน (object pool): สร้างครั้งเดียว ยืมแล้วคืน ไม่สร้างใหม่ระหว่างเล่น
 
 <div class="fig">
 <svg viewBox="0 0 1100 280" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="ชุดหมุนเวียนแปดช่อง สร้างครั้งเดียว ยืมแล้วช่องเป็นสีส้ม คืนแล้วกลับเป็นสีเขียว">
@@ -559,7 +559,7 @@ if L["on"]:
 <div class="c40">
 <div class="fig"><img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้ ส่งคำสั่ง รอคำตอบ ดูผลจริง" style="background:#fff;max-height:200px;width:100%;object-fit:contain"></div>
 <div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 8 · แบบเดียวกับ tiny/pump/cmd → state → tank</div>
-<div class="warn">เขียนโค้ดนี้<b>นอก</b>บรรทัดเครื่องหมายของ HMI Studio · ไม่มี <code>ack</code> ใน 5 วินาที อย่าเชื่อว่าสำเร็จ · <code>ok: 0</code> = Eva ปฏิเสธ</div>
+<div class="warn">เขียนโค้ดนี้<b>นอก</b>บรรทัดเครื่องหมายของ HMI Studio · ไม่มี <code>ack</code> ใน 5 วินาที อย่าเชื่อว่าสำเร็จ · <code>ok: 0</code> แปลว่า Eva ปฏิเสธ</div>
 </div>
 </div>
 
@@ -653,8 +653,8 @@ if L["on"]:
 <ol class="steps">
 <li><span><b>ไฟล์ › เปิดล่าสุด</b> → หน้างานของทีม → แชร์</span></li>
 <li><span><b>งานของฉัน:</b> กด <b>B</b> → วางชิ้นตรงจุดที่ Eva Kit แทน → <b>Enter</b> ตั้งชื่อให้มี <code>eva-07</code> → <b>Cmd+S</b></span></li>
-<li><span>ด่าน 2 ถึงบอสบนโปรเจกต์นี้: จับคู่ใหม่ · 5 บรรทัดใหม่ · client id = ชื่อที่จับคู่ใหม่ (ไฟล์ใช้ <code>client_id=None</code>)</span></li>
-<li><span>ภารกิจที่ต้องยังผ่าน = ภารกิจที่ติดมากับสำเนา</span></li>
+<li><span>ด่าน 2 ถึงบอสบนโปรเจกต์นี้: จับคู่ใหม่ · 5 บรรทัดใหม่ · client id ต้องเท่ากับชื่อที่จับคู่ใหม่ (ไฟล์ใช้ <code>client_id=None</code>)</span></li>
+<li><span>ภารกิจที่ต้องยังผ่าน คือภารกิจที่ติดมากับสำเนา</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> Eva Kit และ reTerminal อยู่ในรายการบอร์ดของหน้างานทีม · แถว <code>…dev/eva-…/telemetry</code> มาจากบอร์ด · ชี้ชิ้นที่มีชื่อบอร์ดของตัวเองแล้วบอกได้ว่าแทนอะไร</div>
 </div>
@@ -685,7 +685,7 @@ if L["on"]:
 </div>
 </div>
 
-<div class="tip">① ค้าง SIM = <code>SCENE_IP</code> ว่าง หรือ Wi-Fi คนละวง ② หลุดตอนส่งแถวแรก = หัวข้ออยู่นอก <code>dev/&lt;ชื่อที่จับคู่&gt;/</code> ③ <code>AttributeError</code> คำว่า pair = เฟิร์มแวร์ยังเก่า</div>
+<div class="tip">① ค้าง SIM แปลว่า <code>SCENE_IP</code> ว่าง หรือ Wi-Fi คนละวง ② หลุดตอนส่งแถวแรก แปลว่าหัวข้ออยู่นอก <code>dev/&lt;ชื่อที่จับคู่&gt;/</code> ③ <code>AttributeError</code> คำว่า pair แปลว่าเฟิร์มแวร์ยังเก่า</div>
 
 ---
 
@@ -708,7 +708,7 @@ if L["on"]:
 </div>
 </div>
 
-<div class="tip">① การ์ดไม่ขยับ = หน้าแอปส่งต่อปิดอยู่ หรือสะกด topic ไม่ตรงตัวต่อตัว ② หลุดตอนแตะ = ส่งนอกพื้นที่ตัวเอง ใช้ <code>…/ret-07/out/cmd</code> ③ ดูแบบ <code>ack()</code> ใน <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a></div>
+<div class="tip">① การ์ดไม่ขยับ แปลว่าหน้าแอปส่งต่อปิดอยู่ หรือสะกด topic ไม่ตรงตัวต่อตัว ② หลุดตอนแตะ แปลว่าส่งนอกพื้นที่ตัวเอง ให้ใช้ <code>…/ret-07/out/cmd</code> ③ ดูแบบ <code>ack()</code> ใน <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a></div>
 
 ---
 
@@ -730,7 +730,7 @@ if L["on"]:
 </div>
 </div>
 
-<div class="tip">① เคยผ่านแต่ตอนนี้ไม่ผ่าน มักเพราะลูปช้าจนอ่าน MQTT ไม่ทัน เรียก <code>listen()</code> หลัง subscribe ทุกครั้ง อย่า sleep นาน ② ข้อ 2 FAIL = topic ไม่ได้ขึ้นต้นด้วย <code>PREFIX +</code> ③ ข้อ 5 FAIL = ป้ายเริ่มต้นไม่มี "ยังไม่มีข้อมูล / No data yet"</div>
+<div class="tip">① เคยผ่านแต่ตอนนี้ไม่ผ่าน มักเพราะลูปช้าจนอ่าน MQTT ไม่ทัน เรียก <code>listen()</code> หลัง subscribe ทุกครั้ง อย่า sleep นาน ② ข้อ 2 FAIL แปลว่า topic ไม่ได้ขึ้นต้นด้วย <code>PREFIX +</code> ③ ข้อ 5 FAIL แปลว่าป้ายเริ่มต้นไม่มี "ยังไม่มีข้อมูล / No data yet"</div>
 
 ---
 
@@ -816,7 +816,7 @@ if L["on"]:
 
 ใบงาน `design-thinking/dt-4-prototype_th.md`
 
-1. **ผังข้อมูล:** เติมชื่อ topic จริง (Mobile App วันนี้ = ตัวส่งต่อ จอผู้จัดการไว้คาบ 11)
+1. **ผังข้อมูล:** เติมชื่อ topic จริง (วันนี้ Mobile App ทำหน้าที่ส่งต่อ ส่วนจอผู้จัดการไว้คาบ 11)
 2. **ตาราง topic:** ใช้ตารางจากด่าน 1
 3. **เช็กลิสต์ v0:** ติ๊กตามที่สาธิตในด่านบอส
 4. **สิ่งที่ยังปลอมอยู่:** ลูกบิดแทนเซนเซอร์ · ภารกิจแทนเหตุจริง · ผล AI ยังทดสอบใน Emulator

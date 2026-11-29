@@ -235,7 +235,7 @@ Embedded Systems Integration · คาบ 4 / 14
 
 ---
 
-## broker ส่งต่อตามชื่อ topic ไม่ได้ส่งตามบ้าน
+## broker ส่งต่อตามชื่อ topic ให้ทุกเครื่องที่แจ้งรับไว้
 
 <div class="fig">
 <svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:410px" role="img" aria-label="Eva Kit publish ไป broker.hivemq.com แล้ว broker ถ่ายสำเนาให้ผู้ที่ subscribe ตรง topic เท่านั้น">
@@ -479,6 +479,8 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 
 <div class="fig"><img src="img/guide/tls_wire_th.svg" alt="ไบต์ที่บันทึกได้จากพอร์ต 1883 อ่านหัวข้อและคำสั่งออก ส่วนพอร์ต 8883 เห็นแค่ application_data" style="max-height:500px"></div>
 
+ควรเห็น พอร์ต 1883 อ่านออกทุกตัว ส่วนพอร์ต 8883 (TLS) อ่านไม่ออกเลย
+
 <div class="credit">คู่มือ BENTO Scene ตอนที่ 10 · ไบต์จริงที่คัดลอกจากการเชื่อมต่อบนเครื่องเดียวกัน</div>
 
 ---
@@ -540,7 +542,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 </div>
 </div>
 
-<div class="tip">① จอนิ่งได้ถึงราว 85 วินาที ยังไม่ได้ค้าง ② <code>"0.0.0.0"</code> ผ่าน <code>if</code> ③ Authentication Failed คือรหัสผิด · Network Not Found คืออยู่นอกระยะ</div>
+<div class="tip">① จอนิ่งได้ถึงราว 85 วินาที ยังไม่ได้ค้าง รอก่อน ② ตอนยังไม่ต่อ wifi.ip() คืน <code>"0.0.0.0"</code> ซึ่ง <code>if</code> ถือว่าจริง ③ Authentication Failed คือรหัสผิด · Network Not Found คืออยู่นอกระยะ</div>
 
 ---
 
@@ -553,7 +555,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div class="credit">ภาพจาก BENTO Emulator · สองไฟล์นี้ไม่ต่อเน็ต รันได้ทันที</div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> → <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a></p>
 <ol class="steps">
 <li><span>แก้ <code>ROOT = "bento-esi"</code> <code>DEVICE_ID = "eva-07"</code> (เลขโต๊ะตัวเอง) ส่งลงบอร์ด ดู topic (เขียว) กับ wildcard (ส้ม)</span></li>
 <li><span>เขียน topic 4 ตัวของหน้างานที่เลือก และ wildcard 2 ตัวที่ฝั่งรับจะใช้ ลงใบงาน</span></li>
@@ -563,7 +565,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 </div>
 </div>
 
-<div class="tip">① wildcard ใช้ตอน subscribe เท่านั้น ใส่ตอน publish จะไม่มีใครได้รับ ② <code>"25.5"</code> เป็นสตริง dashboard วาดกราฟไม่ได้ ③ อ่านกับดักบนหัวไฟล์ทั้งสอง</div>
+<div class="tip">① wildcard ใช้ตอน subscribe เท่านั้น ใส่ตอน publish จะไม่มีใครได้รับ ② <code>"25.5"</code> ที่มีเครื่องหมายคำพูดเป็นสตริง dashboard จึงวาดกราฟไม่ได้ ③ อ่านกับดักบนหัวไฟล์ทั้งสอง</div>
 
 ---
 
@@ -655,7 +657,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command" target="_blank"><code>aiot-s10-04-subscribe-command</code></a> → <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command" target="_blank"><code>aiot-s10-04-subscribe-command</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a></p>
 <ol class="steps">
 <li><span>แก้ Wi-Fi, <code>BROKER</code>, <code>DEVICE_ID</code> และ <code>TOPIC_CMD = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/command"</code> ส่งลงบอร์ด</span></li>
 <li><span>จากโน้ตบุ๊ก publish <code>{"cmd":"count"}</code> 3 ครั้ง <code>{"cmd":"beep"}</code> 1 ครั้ง และข้อความที่ไม่ใช่ JSON 1 ครั้ง</span></li>
@@ -804,7 +806,7 @@ reTerminal ไม่มีโมดูล `tesaiot` และ `mqtt.connect` ข
 <div class="play" style="grid-template-columns:.62fr 1.38fr">
 <div>
 <div class="shot"><img src="img/guide/tls_boards.webp" alt="แผงต่อบอร์ดของ Scene มีป้าย TLS ข้างชื่อการเชื่อมต่อ" style="max-height:430px"></div>
-<div class="credit">ภาพจาก BENTO Scene · ป้าย TLS ข้างชื่อ = เข้ารหัสแล้ว (ในภาพคือ tls-watch ของคุณจะเป็น eva-&lt;เลขโต๊ะ&gt;)</div>
+<div class="credit">ภาพจาก BENTO Scene · ป้าย TLS ข้างชื่อแปลว่าเข้ารหัสแล้ว (ในภาพคือ tls-watch ของคุณจะเป็น eva-&lt;เลขโต๊ะ&gt;)</div>
 </div>
 <div>
 

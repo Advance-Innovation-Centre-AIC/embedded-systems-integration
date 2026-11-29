@@ -137,7 +137,7 @@
 <div class="when">0:20 – 0:50 · โค้ชสาธิต + ลองเล่น</div>
 <h1 id="%E0%B8%9B%E0%B8%B9%E0%B8%9E%E0%B8%B7%E0%B9%89%E0%B8%99%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%A5%E0%B8%87%E0%B8%A1%E0%B8%B7%E0%B8%AD-%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%95%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%83%E0%B8%99%E0%B8%AB%E0%B8%B1%E0%B8%A7">ปูพื้นก่อนลงมือ: สี่ภาพที่ต้องมีในหัว</h1>
 <div class="anim-in">
-<div class="flow"><b>เขียน · ลอง<br />· ติดตั้ง</b><i>→</i><b>Python สั่ง<br />LVGL วาด</b><i>→</i><b>เลือกวิดเจ็ต<br />จากคำถาม</b><i>→</i><b>HUD ในเกม<br />= HMI หน้างาน</b></div>
+<div class="flow"><b>เขียน · ลอง<br />· ติดตั้ง</b><i>→</i><b>Python สั่ง<br />LVGL วาด</b><i>→</i><b>เลือกวิดเจ็ต<br />จากคำถาม</b><i>→</i><b>HUD ในเกม<br />คือ HMI หน้างาน</b></div>
 <div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาทีบน BENTO Emulator ยังไม่ต้องใช้ reTerminal</div>
 <p>แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 7 · คอร์ส Smart Farm คาบพิเศษ · คาบพิเศษ "จากเกมสู่หน้าจอควบคุม"</p>
 </div>
@@ -226,7 +226,7 @@
 <g opacity="0"><animateMotion dur="9s" repeatCount="indefinite" path="M690 300 H450" keyPoints="0;0;1;1" keyTimes="0;0.7;0.88;1" calcMode="linear"/><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.69;0.7;0.88;0.89;1"/><rect x="0" y="-15" width="48" height="30" rx="5" fill="#ffd54f" /><text x="24" y="5" font-size="12" font-weight="700" fill="#37474f" text-anchor="middle">แตะ</text></g>
 </svg>
 </div>
-<p>สร้างครั้งเดียว · ส่งไปเฉพาะค่าที่เปลี่ยน · เรียก <code>ui.poll()</code> ทุกรอบ ลืมเรียก = แตะแล้วเงียบ จอดูเหมือนค้าง</p>
+<p>LVGL คือส่วนที่วาดจอในบอร์ด เราสร้างวิดเจ็ตครั้งเดียว ส่งไปเฉพาะค่าที่เปลี่ยน และเรียก <code>ui.poll()</code> ทุกรอบ ถ้าลืมเรียก แตะแล้วจะเงียบ จอดูเหมือนค้าง</p>
 <div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (Part 4 โชว์: สองสมอง)</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="10" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="40" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -282,7 +282,7 @@
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="13" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="40" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
-<h2 id="hud-%E0%B9%83%E0%B8%99%E0%B9%80%E0%B8%81%E0%B8%A1--hmi-%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99-%E0%B8%95%E0%B8%AD%E0%B8%9A-%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%84%E0%B8%A3-%E0%B9%83%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B8%A7%E0%B8%B4%E0%B8%99%E0%B8%B2%E0%B8%97%E0%B8%B5">HUD ในเกม = HMI หน้างาน: ตอบ &quot;ตอนนี้เป็นอย่างไร&quot; ในครึ่งวินาที</h2>
+<h2 id="hud-%E0%B9%83%E0%B8%99%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B8%81%E0%B9%87%E0%B8%84%E0%B8%B7%E0%B8%AD-hmi-%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99-%E0%B8%95%E0%B8%AD%E0%B8%9A-%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%84%E0%B8%A3-%E0%B9%83%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B8%A7%E0%B8%B4%E0%B8%99%E0%B8%B2%E0%B8%97%E0%B8%B5">HUD ในเกมก็คือ HMI หน้างาน ตอบ &quot;ตอนนี้เป็นอย่างไร&quot; ในครึ่งวินาที</h2>
 <div class="duo anim-in">
 <figure><svg viewBox="0 0 560 315" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="background:#101820;border-radius:8px;max-height:300px" role="img" aria-label="หน้าจอเกม คะแนนซ้ายบน ชีวิตขวาบน ข่าวใหญ่กลางจอ">
 <text x="18" y="36" font-size="22" font-weight="700" fill="#fff">Score 1250</text>
@@ -292,7 +292,7 @@
 <g fill="#66bb6a"><circle cx="120" cy="250" r="10" /><circle cx="380" cy="120" r="10" /><circle cx="460" cy="230" r="10" /></g>
 <rect x="240" y="270" width="80" height="20" rx="6" fill="#ffb74d" />
 </svg><figcaption><b>เกม</b> คะแนนมุมเดิม · ชีวิตมุมเดิม · ข่าวใหญ่กลางจอ</figcaption></figure>
-<figure><img src="img/guide/hmi-industry-3level-reterminal.webp" alt="จอ reTerminal สายการผลิต ภาพรวมโรงงาน OEE 70.5 ตัวใหญ่ขวาบน" /><figcaption><b>หน้างาน</b> OEE ตัวใหญ่มุมเดิม · ปกติสีเรียบ · ผิดปกติค่อยมีสีเด่น</figcaption></figure>
+<figure><img src="img/guide/hmi-industry-3level-reterminal.webp" alt="จอ reTerminal สายการผลิต ภาพรวมโรงงาน OEE 70.5 ตัวใหญ่ขวาบน" /><figcaption><b>หน้างาน</b> OEE (ประสิทธิภาพรวมของเครื่องจักร) ตัวใหญ่มุมเดิม · ปกติสีเรียบ · ผิดปกติค่อยมีสีเด่น</figcaption></figure>
 </div>
 <div class="tip">กฎเดียวกัน: ตัวเลขสำคัญอยู่ที่เดิมเสมอ · อัปเดตเฉพาะตอนค่าเปลี่ยน · สีแดงมีความหมายเดียว</div>
 <div class="credit">แนวคิดจากคาบพิเศษ "กล่องเครื่องมือนักพัฒนาเกม จากเกมสู่หน้าจอควบคุม" · ภาพขวาจากคู่มือ BENTO Scene (จอ reTerminal)</div>
@@ -468,6 +468,7 @@ CLIENT = <span class="hljs-string">&quot;bento-care-07&quot;</span>   <span clas
 </g>
 </svg>
 </div>
+<p>อ่านป้ายทางขวาให้ครบก่อนวางวิดเจ็ตชิ้นแรก แล้วเช็กจอของเรากับทุกข้อ</p>
 <div class="credit">ข้อความเตือนของ HMI Studio และคอมเมนต์ในแถว Smart HMI ของ Example Explorer</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-class="sec" data-theme="default" lang="C" class="sec" data-marpit-pagination="22" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--class:sec;--theme:default;" data-marpit-pagination-total="40" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -488,7 +489,7 @@ CLIENT = <span class="hljs-string">&quot;bento-care-07&quot;</span>   <span clas
 <div>
 <ul class="anim-in" style="font-size:.8em">
 <li><b>213 แม่แบบ</b> · <b>86</b> มีเลย์เอาต์ reTerminal 853x480</li>
-<li><b>34 ชนิดวิดเจ็ต</b> มีชั้น บนสุดอยู่บน</li>
+<li><b>34 ชนิดวิดเจ็ต</b> วางซ้อนเป็นชั้นได้ ชั้นบนสุดทับชั้นล่าง</li>
 <li>ชุดสีที่บอร์ดแสดงตรง และโหมด <b>กลางวัน / กลางคืน</b></li>
 <li><b>เหตุการณ์</b> แบบไม่เขียนโค้ด: ตัวกระตุ้น → การกระทำ</li>
 <li><b>Generate → Editor</b> เขียน <code>main.py</code> ลงตัวแก้ไขของ IDE</li>

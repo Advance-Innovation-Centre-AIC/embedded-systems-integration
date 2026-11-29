@@ -231,6 +231,8 @@ Embedded Systems Integration · คาบ 13 / 14
 </svg>
 </div>
 
+ภาพวนให้ดูทีละจุด ห้าจุดนี้คือสิ่งที่ด่าน 1 ถึง 4 ของวันนี้จะแก้ทีละอย่าง
+
 <div class="credit">สรุปจากใบงานคาบ 13 · ด่าน 1 → 4 แก้ทีละจุด</div>
 
 ---
@@ -276,7 +278,7 @@ Embedded Systems Integration · คาบ 13 / 14
 </svg>
 </div>
 
-กับดักสองข้อ: <b>ลืมรีเซ็ต</b> หลุดครั้งหน้าเริ่มที่เพดานเลย · <b>ไม่ถอยห่าง</b> บอร์ด 13 ตัวรัว broker พร้อมกันตอน Scene เพิ่งเปิด
+กับดักสองข้อ: ถ้า<b>ลืมรีเซ็ต</b> หลุดครั้งหน้าจะเริ่มที่เพดานเลย · ถ้า<b>ไม่ถอยห่าง</b> บอร์ด 13 ตัวจะรัว broker พร้อมกันตอน Scene เพิ่งเปิด
 
 <div class="credit">ตัวเลขตามตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank">aiot-s12-03-reconnect-backoff</a> · เพดานตั้งเองตามที่ผู้ใช้รอได้</div>
 
@@ -307,9 +309,9 @@ Embedded Systems Integration · คาบ 13 / 14
 <div class="cols">
 <div class="c55">
 <div class="anim-in">
-<div class="card" style="background:#546e7a;font-size:.8em;margin-bottom:10px"><b>heartbeat · เดินตามนาฬิกา</b>ค่านิ่งก็ส่ง ฝั่งรับนับเวลาเอง: เงียบเกิน <b style="display:inline">3 เท่าของคาบส่ง</b> = "Eva เงียบ"</div>
+<div class="card" style="background:#546e7a;font-size:.8em;margin-bottom:10px"><b>heartbeat · เดินตามนาฬิกา</b>ค่านิ่งก็ส่ง ฝั่งรับนับเวลาเอง ถ้าเงียบเกิน <b style="display:inline">3 เท่าของคาบส่ง</b> ให้ขึ้น "Eva เงียบ"</div>
 <div class="card" style="background:#c62828;font-size:.8em;margin-bottom:10px"><b>alert · เดินตามเหตุการณ์</b>ส่งเฉพาะตอนสถานะเปลี่ยน มีช่วงเว้น ไม่ยิงรัวตอนค่าแกว่งแถวเกณฑ์</div>
-<div class="card" style="background:#124e78;font-size:.8em"><b>ตัวเฝ้าลูป (ระดับแอป)</b>เก็บเวลารอบล่าสุดของลูปหลัก ลูปไม่เดินเกินกำหนด = เตือน "ลูปค้าง"</div>
+<div class="card" style="background:#124e78;font-size:.8em"><b>ตัวเฝ้าลูป (ระดับแอป)</b>เก็บเวลารอบล่าสุดของลูปหลัก ถ้าลูปไม่เดินเกินกำหนด ให้เตือน "ลูปค้าง"</div>
 </div>
 </div>
 <div>
@@ -466,7 +468,7 @@ Embedded Systems Integration · คาบ 13 / 14
 </svg>
 </div>
 
-ไม่เรียก `mqtt.disconnect()` ตอนเลิกใช้ ชื่อเดิมยังถูกจองจนครบ keepalive · ความลับไม่อยู่ในโค้ด รหัส Wi-Fi ตั้งบนบอร์ดเท่านั้น
+ถ้าไม่เรียก `mqtt.disconnect()` ตอนเลิกใช้ ชื่อเดิมจะยังถูกจองจนครบเวลา keepalive · ความลับไม่อยู่ในโค้ด รหัส Wi-Fi ตั้งบนบอร์ดเท่านั้น
 
 <div class="credit">คู่มือ BENTO Scene ตอนที่ 43 ชื่อและตัวตน</div>
 
@@ -624,7 +626,7 @@ Embedded Systems Integration · คาบ 13 / 14
 
 # ด่านบอส · ซ้อมสาธิต + ซ้อมเหตุขัดข้อง
 
-<div class="lead">ของพังตอนซ้อมวันนี้ ดีกว่าพังครั้งแรกต่อหน้ากรรมการ</div>
+<div class="lead">ให้ของพังตอนซ้อมวันนี้ เราจะได้แก้ก่อนสาธิตจริงต่อหน้ากรรมการ</div>
 
 <div class="flow"><b>สาธิต 5:00<br>ตามโจทย์ MVP ข้อ 8</b><i>→</i><b>โค้ชสุ่ม<br>ทำให้พัง 1 อย่าง</b><i>→</i><b>พูด + ชี้<br>ว่าระบบรู้ตัว</b><i>→</i><b>ไปต่อ<br>SIM หรือคลิปสำรอง</b></div>
 
@@ -749,7 +751,7 @@ Embedded Systems Integration · คาบ 13 / 14
 
 <ul class="anim-in" style="font-size:.9em">
 <li>หลุดแล้ว <b>ถอยห่าง</b> ต่อได้แล้ว <b>รีเซ็ต</b></li>
-<li>heartbeat บอกว่ายังอยู่ · <b>เงียบเกิน 3 เท่า = Eva เงียบ</b></li>
+<li>heartbeat บอกว่ายังอยู่ · <b>เงียบเกิน 3 เท่าของคาบส่ง แปลว่า Eva เงียบ</b></li>
 <li>ลูปจอแยกจากลูปเน็ต · ค่าค้าง <b>ต้องบอกว่าค้าง</b></li>
 <li>รับทราบ <b>ไม่เท่ากับ</b> แก้</li>
 </ul>

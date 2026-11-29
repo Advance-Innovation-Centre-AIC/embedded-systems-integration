@@ -207,7 +207,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 ---
 
-## ของพังกลางทาง ไม่ใช่จุดจบ: จอบอกได้ว่าพังตรงไหน
+## ของพังกลางทางได้ ขอให้จอบอกได้ว่าพังตรงไหน
 
 <div class="trio anim-in">
 <figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอขึ้นป้าย SIM NO BROKER"><figcaption style="font-size:.76em"><b>Wi-Fi ห้องล่ม</b> ป้าย SIM สีเหลือง สาธิตตรรกะต่อได้</figcaption></figure>
@@ -244,6 +244,8 @@ Embedded Systems Integration · คาบ 14 / 14
 <g><animateMotion dur="16s" repeatCount="indefinite" path="M0 0 H980" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/><path d="M60 60 V136" stroke="#ffd54f" stroke-width="4"/><path d="M52 58 h16 l-8 10z" fill="#ffd54f"/></g>
 </svg>
 </div>
+
+สาธิต 5 นาที กริ่งดังที่ 4:00 และตัดที่ 5:00 จากนั้นถามตอบและแก้สด 2:30 แล้วเปลี่ยนคนอีกครึ่งนาที
 
 <div class="credit">กรรมการ: โค้ช + แขกจากหน้างาน (ถ้ามี) · คะแนนใช้ค่าเฉลี่ย · ใบให้คะแนน project/DEMO_DAY_SCORESHEET_th.md</div>
 
@@ -369,7 +371,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 ---
 
-## เกณฑ์ 100 คะแนน: อธิบายได้ + แก้สดได้ = 40
+## เกณฑ์ 100 คะแนน: อธิบายได้และแก้สดได้รวม 40 คะแนน
 
 <div class="cols">
 <div class="c55">
@@ -384,7 +386,7 @@ Embedded Systems Integration · คาบ 14 / 14
 </div>
 </div>
 <div>
-<div class="think">ความสวยของจอได้ 5 คะแนน เพราะหน้างานจริงต้องการ<b>คนที่ซ่อมระบบได้</b></div>
+<div class="think">ความสวยของจอได้แค่ 5 คะแนน เพราะหน้างานจริงต้องการ<b>คนที่ซ่อมระบบได้</b>มากกว่า</div>
 <div class="tip">ของพังแล้วอธิบายได้ว่าระบบรู้ตัวอย่างไร ยังได้คะแนน "อธิบายได้" และ "เสถียร"</div>
 </div>
 </div>
@@ -557,7 +559,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 <!-- clip:end -->
 
-## ทำต่อได้อีกไกล
+## ขยาย MVP ต่อ: อยากทำเรื่องไหน อ่านคู่มือตอนไหน
 
 <div class="cols">
 <div class="c45">

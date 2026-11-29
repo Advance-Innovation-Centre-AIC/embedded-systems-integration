@@ -302,7 +302,7 @@ Embedded Systems Integration · คาบ 11 / 14
 </svg>
 </div>
 
-บอร์ดคุยกับ broker ทาง TCP แต่เบราว์เซอร์คุยได้แค่ WebSocket จึงต่อพอร์ต MQTT + 6200 ที่ `/mqtt` · reTerminal ฟังหัวข้อของ Eva Kit ตรง ๆ ไม่ได้ แอปบนโน้ตบุ๊ก Scene จึงส่งสำเนาให้ที่ `dev/ret-07/in/eva`
+บอร์ดคุยกับ broker ทาง TCP แต่เบราว์เซอร์คุยได้แค่ WebSocket จึงต่อที่พอร์ต MQTT บวก 6200 ทาง `/mqtt` · reTerminal ฟังหัวข้อของ Eva Kit ตรง ๆ ไม่ได้ แอปบนโน้ตบุ๊ก Scene จึงส่งสำเนาให้ที่ `dev/ret-07/in/eva`
 
 <div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 2 และบทที่ 7 · หัวข้อตามสัญญาคาบ 10</div>
 
@@ -475,7 +475,7 @@ Embedded Systems Integration · คาบ 11 / 14
 <div class="anim-in" style="font-size:.86em">
 <p><b>① ยืนยันก่อนส่ง</b> คนต้องรู้ว่าสั่งอะไร ไปที่ไหน</p>
 <p><b>② ส่งพร้อม id</b> แล้วรอ <code>ack</code> ที่ id ตรงกัน</p>
-<p><b>③ หมดเวลา = "ไม่รู้"</b> ไม่ใช่ "สำเร็จ"</p>
+<p><b>③ หมดเวลาแปลว่า "ไม่รู้"</b> ไม่ใช่ "สำเร็จ"</p>
 <p><b>④ ด่านสุดท้ายอยู่ที่ตัวเครื่อง</b> บอร์ดตรวจคำสั่งเองอีกชั้น</p>
 </div>
 <div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ทุกคำสั่งต้องมีคำยืนยัน)</div>
@@ -569,7 +569,7 @@ Embedded Systems Integration · คาบ 11 / 14
 </div>
 </div>
 
-<div class="tip">① หน้าว่าง = เปิดด้วย <code>file://</code> ② แก้แล้วไม่เปลี่ยน กด Shift+โหลดใหม่ (service worker เก็บของเก่า) ③ ดู F12 › Console</div>
+<div class="tip">① หน้าว่าง แปลว่าเปิดด้วย <code>file://</code> ② แก้แล้วไม่เปลี่ยน กด Shift+โหลดใหม่ (service worker เก็บของเก่า) ③ ดู F12 › Console</div>
 
 ---
 
@@ -601,7 +601,7 @@ const CONFIG = {
 <div class="anim-in" style="font-size:.74em">
 <p>① <code>TITLE</code> → หัวแอป</p>
 <p>② <code>DEVICE</code> · <code>PREFIX</code> → บรรทัดใต้หัว และหัวข้อท้ายหน้า</p>
-<p>③ <code>VALUE_KEY</code> สะกดต่างจากฝั่ง Eva Kit = การ์ดว่างตลอด</p>
+<p>③ ถ้า <code>VALUE_KEY</code> สะกดต่างจากฝั่ง Eva Kit การ์ดจะว่างตลอด</p>
 </div>
 </div>
 </div>
@@ -656,7 +656,7 @@ const CONFIG = {
 </div>
 </div>
 
-<div class="tip">① "ยังไม่ได้ต่อ broker" = ป้ายยังไม่ขึ้น ต่อแล้ว ② มี <code>cmd</code> แต่ไม่มี <code>ack</code> = หัวข้อ cmd ของแอปกับบอร์ดไม่ตรงกัน ③ ดูแบบใน <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a></div>
+<div class="tip">① ขึ้น "ยังไม่ได้ต่อ broker" แปลว่าป้ายยังไม่เป็น ต่อแล้ว ② มี <code>cmd</code> แต่ไม่มี <code>ack</code> แปลว่าหัวข้อ cmd ของแอปกับบอร์ดไม่ตรงกัน ③ ดูแบบใน <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a></div>
 
 ---
 
@@ -688,7 +688,7 @@ clearTimeout(S.pending.timer);
 <div class="shot"><img src="img/course/app-noack.webp" alt="ข้อความไม่มีคำตอบใน 5 วินาที" style="max-height:260px"></div>
 <div class="anim-in" style="font-size:.74em">
 <p>① คนต้องเห็นหัวข้อและข้อมูลก่อนกดตกลง</p>
-<p>② นาฬิกาเริ่มเดิน <b>ก่อน</b> publish หมดเวลา = ไม่รู้</p>
+<p>② นาฬิกาเริ่มเดิน <b>ก่อน</b> publish ถ้าหมดเวลาแปลว่า "ไม่รู้"</p>
 <p>③ <code>ack</code> ที่ id ไม่ตรง ไม่นับ</p>
 </div>
 </div>

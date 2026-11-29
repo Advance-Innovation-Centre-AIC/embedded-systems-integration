@@ -212,7 +212,7 @@ Embedded Systems Integration · คาบ 1 / 14
 </svg>
 </div>
 
-ไม่มีใครบอกคนเลี้ยงปลา เขาต้องตื่นมาเดินดูเอง โรงงาน บ้านพักผู้สูงอายุ คลังสินค้า ก็เรื่องเดียวกัน รู้ช้าก็เสียหาย การต่ออุปกรณ์หลายตัวให้บอกกันทันคือ **Embedded Systems Integration**
+ไม่มีใครบอกคนเลี้ยงปลา เขาต้องตื่นมาเดินดูเอง โรงงาน บ้านพักผู้สูงอายุ และคลังสินค้าก็เจอแบบเดียวกัน ยิ่งรู้ช้ายิ่งเสียหาย การต่ออุปกรณ์หลายตัวให้บอกกันได้ทันเวลาคือ **Embedded Systems Integration**
 
 <div class="think"><b>คิด 30 วินาที</b> หน้างานที่เราสนใจ มีอะไรที่ "รู้ช้า" อยู่บ้าง</div>
 
@@ -223,7 +223,7 @@ Embedded Systems Integration · คาบ 1 / 14
 <div class="cards">
 <div class="card" style="background:#124e78"><b>โค้ช</b>สาธิตจากตัวอย่างจริงก่อน แล้วค่อยอธิบาย · เดินดูทุกโต๊ะ</div>
 <div class="card" style="background:#2e7d32"><b>นักกีฬา</b>ลงสนามเอง ทุกด่านทำคนเดียวได้ · ต้องอธิบายและแก้โค้ดเองได้</div>
-<div class="card" style="background:#8e24aa"><b>เกมจริง</b>หน้างานจริงหนึ่งที่ที่เลือกเอง · Design Thinking จนได้ MVP</div>
+<div class="card" style="background:#8e24aa"><b>เกมจริง</b>หน้างานจริงหนึ่งที่ที่เลือกเอง · Design Thinking จนได้ MVP (ต้นแบบแรกที่ใช้งานได้จริง)</div>
 <div class="card" style="background:#ef6c00"><b>ซ้อมทุกสัปดาห์</b>คลิปแนวตั้ง 2–3 นาที · บันทึกหลังเกม 1 บรรทัด</div>
 </div>
 
@@ -571,7 +571,7 @@ Embedded Systems Integration · คาบ 1 / 14
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank">blink-led</a> และ <a href="https://ide.bentoedge.com/?example=aiot-s01-01-first-line" target="_blank">aiot-s01-01-first-line</a></div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a> → <a href="https://ide.bentoedge.com/?example=aiot-s01-01-first-line" target="_blank"><code>aiot-s01-01-first-line</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s01-01-first-line" target="_blank"><code>aiot-s01-01-first-line</code></a></p>
 <ol class="steps">
 <li><span>Run ใน BENTO Emulator ดูไฟจำลองกะพริบ</span></li>
 <li><span><b>Program to Device</b> (ถามว่าแทนที่ไหม กด Replace) ดูไฟบนบอร์ดจริง</span></li>
@@ -625,7 +625,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 ```
 
 <div class="anim-in">
-<p>① <code>gpio.led(2)</code> คือไฟ RGB ที่ทุกบอร์ดมองเห็น บน Eva Kit เป็นสีน้ำเงิน</p>
+<p>① <code>gpio.led(2)</code> คือไฟ RGB ที่มีให้เห็นบนทุกบอร์ด บน Eva Kit ติดเป็นสีน้ำเงิน</p>
 <p>② <code>lcd.print</code> ไปลิ้นชัก Console บนจอ ส่วน <code>print</code> ไปคอนโซลฝั่งคอม</p>
 <p>③ <code>SCENE_IP</code> ว่างจึงขึ้นป้าย SIM ด่าน 3 แก้แค่ <code>CLIENT</code> ให้ลงท้ายด้วยเลขโต๊ะ</p>
 </div>

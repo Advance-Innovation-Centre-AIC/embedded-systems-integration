@@ -66,7 +66,7 @@
 <g><animateMotion dur="8s" repeatCount="indefinite" path="M0 0 H900" keyPoints="0;1;1" keyTimes="0;0.96;1" calcMode="linear"/><line x1="60" y1="20" x2="60" y2="205" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5" /></g>
 </svg>
 </div>
-<p>ไม่มีใครบอกคนเลี้ยงปลา เขาต้องตื่นมาเดินดูเอง โรงงาน บ้านพักผู้สูงอายุ คลังสินค้า ก็เรื่องเดียวกัน รู้ช้าก็เสียหาย การต่ออุปกรณ์หลายตัวให้บอกกันทันคือ <strong>Embedded Systems Integration</strong></p>
+<p>ไม่มีใครบอกคนเลี้ยงปลา เขาต้องตื่นมาเดินดูเอง โรงงาน บ้านพักผู้สูงอายุ และคลังสินค้าก็เจอแบบเดียวกัน ยิ่งรู้ช้ายิ่งเสียหาย การต่ออุปกรณ์หลายตัวให้บอกกันได้ทันเวลาคือ <strong>Embedded Systems Integration</strong></p>
 <div class="think"><b>คิด 30 วินาที</b> หน้างานที่เราสนใจ มีอะไรที่ "รู้ช้า" อยู่บ้าง</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="5" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="33" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -75,7 +75,7 @@
 <div class="cards">
 <div class="card" style="background:#124e78"><b>โค้ช</b>สาธิตจากตัวอย่างจริงก่อน แล้วค่อยอธิบาย · เดินดูทุกโต๊ะ</div>
 <div class="card" style="background:#2e7d32"><b>นักกีฬา</b>ลงสนามเอง ทุกด่านทำคนเดียวได้ · ต้องอธิบายและแก้โค้ดเองได้</div>
-<div class="card" style="background:#8e24aa"><b>เกมจริง</b>หน้างานจริงหนึ่งที่ที่เลือกเอง · Design Thinking จนได้ MVP</div>
+<div class="card" style="background:#8e24aa"><b>เกมจริง</b>หน้างานจริงหนึ่งที่ที่เลือกเอง · Design Thinking จนได้ MVP (ต้นแบบแรกที่ใช้งานได้จริง)</div>
 <div class="card" style="background:#ef6c00"><b>ซ้อมทุกสัปดาห์</b>คลิปแนวตั้ง 2–3 นาที · บันทึกหลังเกม 1 บรรทัด</div>
 </div>
 <div class="anim-in" style="display:flex;align-items:flex-end;gap:8px;height:190px;margin-top:.5em">
@@ -423,7 +423,7 @@
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank">blink-led</a> และ <a href="https://ide.bentoedge.com/?example=aiot-s01-01-first-line" target="_blank">aiot-s01-01-first-line</a></div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a> → <a href="https://ide.bentoedge.com/?example=aiot-s01-01-first-line" target="_blank"><code>aiot-s01-01-first-line</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s01-01-first-line" target="_blank"><code>aiot-s01-01-first-line</code></a></p>
 <ol class="steps">
 <li><span>Run ใน BENTO Emulator ดูไฟจำลองกะพริบ</span></li>
 <li><span><b>Program to Device</b> (ถามว่าแทนที่ไหม กด Replace) ดูไฟบนบอร์ดจริง</span></li>
@@ -467,7 +467,7 @@ PREFIX = <span class="hljs-string">&quot;elder/&quot;</span>
 CLIENT = <span class="hljs-string">&quot;bento-care-basic&quot;</span>  <span class="hljs-comment"># ห้ามซ้ำเพื่อน</span>
 </code></pre>
 <div class="anim-in">
-<p>① <code>gpio.led(2)</code> คือไฟ RGB ที่ทุกบอร์ดมองเห็น บน Eva Kit เป็นสีน้ำเงิน</p>
+<p>① <code>gpio.led(2)</code> คือไฟ RGB ที่มีให้เห็นบนทุกบอร์ด บน Eva Kit ติดเป็นสีน้ำเงิน</p>
 <p>② <code>lcd.print</code> ไปลิ้นชัก Console บนจอ ส่วน <code>print</code> ไปคอนโซลฝั่งคอม</p>
 <p>③ <code>SCENE_IP</code> ว่างจึงขึ้นป้าย SIM ด่าน 3 แก้แค่ <code>CLIENT</code> ให้ลงท้ายด้วยเลขโต๊ะ</p>
 </div>

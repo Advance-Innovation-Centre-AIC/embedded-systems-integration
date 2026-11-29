@@ -200,7 +200,7 @@
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%9A%E0%B8%99-eva-kit-%E0%B8%A1%E0%B8%B5-4-%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87-%E0%B9%81%E0%B8%95%E0%B9%88%E0%B8%A5%E0%B8%B0%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%80%E0%B8%AB%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B8%81%E0%B8%B1%E0%B8%99">ข้อมูลบน Eva Kit มี 4 รูปร่าง แต่ละแบบอ่านไม่เหมือนกัน</h2>
 <div class="cards anim-in">
-<div class="card" style="background:#e65100"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="max-height:70px" aria-hidden="true"><path d="M5 55 H60 V15 H90 V55 H195" fill="none" stroke="#fff" stroke-width="5" /><circle cx="60" cy="15" r="8" fill="#ffd54f" /></svg><b>เหตุการณ์</b>ห้ามพลาด · ปุ่ม <code>gpio.button(0)</code> ปุ่มสัมผัส <code>btn0</code> <code>btn1</code> · อ่านถี่ จับ <b style="display:inline;font-size:1em">ขอบ</b></div>
+<div class="card" style="background:#e65100"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="max-height:70px" aria-hidden="true"><path d="M5 55 H60 V15 H90 V55 H195" fill="none" stroke="#fff" stroke-width="5" /><circle cx="60" cy="15" r="8" fill="#ffd54f" /></svg><b>เหตุการณ์</b>ห้ามพลาด · ปุ่ม <code>gpio.button(0)</code> ปุ่มสัมผัส <code>btn0</code> <code>btn1</code> · อ่านถี่ จับ <b style="display:inline;font-size:1em">ขอบ</b> คือตอนเพิ่งกด</div>
 <div class="card" style="background:#1565c0"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="max-height:70px" aria-hidden="true"><path d="M5 50 C50 50 70 20 110 22 S170 35 195 30" fill="none" stroke="#fff" stroke-width="5" /></svg><b>ระดับ</b>เปลี่ยนช้า · ลูกบิด <code>pot</code> 0–100 % แถบสัมผัส <code>slider</code> · อ่านห่างได้ ใช้แถบตาย</div>
 <div class="card" style="background:#6a1b9a"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="max-height:70px" aria-hidden="true"><g stroke="#fff" stroke-width="5" fill="none"><path d="M100 60 V12" /><path d="M100 60 L160 45" /><path d="M100 60 L55 35" /></g><g fill="#fff" font-size="16" font-family="sans-serif"><text x="106" y="16">z</text><text x="164" y="50">x</text><text x="38" y="34">y</text></g></svg><b>เวกเตอร์</b>IMU <code>bmi270</code> ax ay az gx gy gz · อ่านทุกแกนในคำสั่งเดียว</div>
 <div class="card" style="background:#2e7d32"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="max-height:70px" aria-hidden="true"><path d="M5 35 l6 -20 l6 38 l6 -30 l6 22 l6 -26 l6 34 l6 -18 l6 10 l6 -14 l6 8 l6 -4" fill="none" stroke="#fff" stroke-width="3" /><path d="M90 35 H130" stroke="#fff" stroke-width="4" /><path d="M122 27 L132 35 L122 43" fill="none" stroke="#fff" stroke-width="4" /><text x="145" y="45" fill="#fff" font-size="28" font-weight="700" font-family="sans-serif">42</text></svg><b>สตรีม</b>ไมโครโฟน · ให้เฟิร์มแวร์ย่อเหลือเลขเดียว <code>mic.level()</code></div>
@@ -210,7 +210,7 @@
 <div class="shot"><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอ IMU CapSense และลูกบิดในคำสั่งเดียว" style="max-height:170px" /></div>
 </div>
 <div>
-<div class="warn">บน Eva Kit <b>อย่าเรียก</b> <code>sensors.init()</code> หรือ <code>sensors.scan()</code> จะได้ <code>OSError</code> เพราะบัสเซนเซอร์เป็นของแกนจอ (CM55) ซึ่งอ่านอยู่แล้วทุก 200 ms ให้ขอค่าด้วย <code>sensors.snapshot()</code> (ซ้าย: ภาพจาก BENTO Emulator ด่าน 4 คาบ 1)</div>
+<div class="warn">บน Eva Kit <b>อย่าเรียก</b> <code>sensors.init()</code> หรือ <code>sensors.scan()</code> เพราะจะได้ <code>OSError</code> บัสเซนเซอร์เป็นของแกนจอ (CM55) ซึ่งอ่านค่าอยู่แล้วทุก 200 ms เราแค่ขอค่าด้วย <code>sensors.snapshot()</code> (ซ้าย: ภาพจาก BENTO Emulator ด่าน 4 คาบ 1)</div>
 </div>
 </div>
 <div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ข้อมูลมีหลายรูปร่าง รูปร่างบอกวิธีอ่าน)</div>
@@ -255,7 +255,7 @@
 <g><animateMotion dur="9s" repeatCount="indefinite" path="M0 0 H790" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="170" y="30" width="830" height="260" fill="#fff" opacity=".8" /><line x1="170" y1="30" x2="170" y2="290" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5" /></g>
 </svg>
 </div>
-<p><strong>ระดับ</strong> = ตอนนี้กดอยู่ไหม · <strong>ขอบ</strong> = เพิ่งเปลี่ยนจากปล่อยเป็นกด · <strong>รูปแบบ</strong> = ต้องดูเวลาประกอบ กดค้างหนึ่งครั้งต้องนับเป็นหนึ่ง</p>
+<p><strong>ระดับ</strong> บอกว่าตอนนี้กดอยู่ไหม · <strong>ขอบ</strong> บอกว่าเพิ่งเปลี่ยนจากปล่อยเป็นกด · <strong>รูปแบบ</strong> ต้องดูเวลาประกอบด้วย · กดค้างหนึ่งครั้งต้องนับเป็นหนึ่ง</p>
 <div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ปุ่มหนึ่งปุ่ม อ่านได้ 3 แบบ)</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="8" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="33" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -528,7 +528,7 @@ ALERT_LIMIT = <span class="hljs-number">15.0</span>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="16" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="33" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B8%8A%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%9E%E0%B8%B7%E0%B8%AD-%E0%B8%AA%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%81%E0%B8%93%E0%B8%91%E0%B9%8C-%E0%B8%94%E0%B8%B5%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B9%80%E0%B8%81%E0%B8%93%E0%B8%91%E0%B9%8C%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A7">ช่องกันกระพือ: สองเกณฑ์ ดีกว่าเกณฑ์เดียว</h2>
+<h2 id="%E0%B8%8A%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%9E%E0%B8%B7%E0%B8%AD-hysteresis-%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%AA%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%81%E0%B8%93%E0%B8%91%E0%B9%8C-%E0%B8%94%E0%B8%B5%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B9%80%E0%B8%81%E0%B8%93%E0%B8%91%E0%B9%8C%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A7">ช่องกันกระพือ (hysteresis) ใช้สองเกณฑ์ ดีกว่าเกณฑ์เดียว</h2>
 <div class="fig">
 <svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:380px" role="img" aria-label="ค่าที่แกว่งรอบเกณฑ์เดียวทำให้สลับ 31 ครั้ง ส่วนสองเกณฑ์สลับ 1 ครั้ง">
 <line x1="230" y1="82" x2="960" y2="82" stroke="#c62828" stroke-width="2" stroke-dasharray="6 5" />
@@ -589,7 +589,7 @@ ALERT_LIMIT = <span class="hljs-number">15.0</span>
 <text x="30" y="212" font-size="17" fill="#263238">ในงานเรา: ลูปหลายนาฬิกา = ผลัดกันทำ (cooperative) · FreeRTOS = ตัวจัดตารางสลับงานให้เอง (preemptive)</text>
 </svg>
 </div>
-<div class="coach">เทียบแนวคิด: ท่าที่ 1 ของ <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ≈ <code>vTaskDelay()</code> ท่าที่ 2 ≈ <code>vTaskDelayUntil()</code> คอร์สนี้ไม่ให้เขียน C ของ FreeRTOS แต่เราต้องเล่าได้ว่าทำไมจังหวะเวลาสำคัญ</div>
+<div class="coach">เทียบแนวคิดกับ FreeRTOS ท่าที่ 1 ของ <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ใกล้กับ <code>vTaskDelay()</code> ส่วนท่าที่ 2 ใกล้กับ <code>vTaskDelayUntil()</code> · คอร์สนี้ไม่ให้เขียน C ของ FreeRTOS แต่เราต้องเล่าได้ว่าทำไมจังหวะเวลาสำคัญ</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-class="sec" data-theme="default" lang="C" class="sec" data-marpit-pagination="18" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--class:sec;--theme:default;" data-marpit-pagination-total="33" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
@@ -638,7 +638,7 @@ down = btn.is_pressed()
     <span class="hljs-keyword">else</span>:
         leds[SHOW].off()
 </code></pre>
-<div class="warn">ไฟชื่อ <code>RGB_RED</code> บน Eva เห็นเป็นสีน้ำเงิน ชื่อในเฟิร์มแวร์ไม่ตรงสี ชื่อปุ่มยึด <code>btn.name()</code> (บนแผ่นวงจรพิมพ์ว่า SW2)</div>
+<div class="warn">ไฟชื่อ <code>RGB_RED</code> บน Eva เห็นเป็นสีน้ำเงิน เพราะชื่อในเฟิร์มแวร์ไม่ตรงกับสีจริง ส่วนชื่อปุ่มให้ดูจาก <code>btn.name()</code> (บนแผ่นวงจรพิมพ์ว่า SW2)</div>
 </div>
 <div>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># aiot-s10-05-send-every-5s-still-listen (ย่อ)</span>
@@ -675,7 +675,7 @@ time.sleep_ms(LOOP_MS)
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank">aiot-s05-01-capsense-dimmer</a> และ <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank">aiot-s05-03-pot-setpoint-deadband</a></div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank"><code>aiot-s05-01-capsense-dimmer</code></a> → <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank"><code>aiot-s05-01-capsense-dimmer</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a></p>
 <ol class="steps">
 <li><span>ลากนิ้วบนแถบสัมผัส ดู LED0 หรี่ตาม ปล่อยนิ้วแล้วไฟต้องค้างระดับเดิม</span></li>
 <li><span>ส่งไฟล์ที่สอง หมุนลูกบิดช้า ๆ ดูเส้นขั้นบันไดกับเส้นค่าดิบ</span></li>
@@ -696,7 +696,7 @@ time.sleep_ms(LOOP_MS)
 <div class="credit">ภาพจาก BENTO Emulator · aiot-s08-02 และ aiot-s01-07</div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> → <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a></p>
 <ol class="steps">
 <li><span>จดระดับตอนเงียบ พูดปกติ และตบมือ</span></li>
 <li><span>ตั้ง <code>QUIET</code> ให้สูงกว่าห้องเงียบของโต๊ะเล็กน้อย ส่งใหม่</span></li>
@@ -738,7 +738,7 @@ time.sleep_ms(LOOP_MS)
 </table>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> → <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></p>
 <ol class="steps">
 <li><span>กดปุ่ม 10 ครั้งระหว่างรอ นับว่าบอร์ดรับได้กี่ครั้ง</span></li>
 <li><span><b>ทดลองทำพัง</b> ตั้ง <code>LOOP_MS = 5000</code> แล้วกด 10 ครั้งเท่าเดิม</span></li>

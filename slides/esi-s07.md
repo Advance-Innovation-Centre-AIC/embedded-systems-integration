@@ -188,7 +188,7 @@ Embedded Systems Integration · คาบ 7 / 14
 <figure><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 กับปั๊ม P-1"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ดูจอนี้ แล้วบอกตัวเองว่ามันตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
 </div>
 
-<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร · วันนี้โค้ชจะขอให้ชี้จริง และอธิบายไม่ได้ เกณฑ์ข้อ 4 ได้ 0</div>
+<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร · วันนี้โค้ชจะขอให้ชี้จริง ถ้าอธิบายไม่ได้ เกณฑ์ข้อ 4 ได้ 0</div>
 
 <div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
@@ -259,6 +259,8 @@ Embedded Systems Integration · คาบ 7 / 14
 </svg>
 </div>
 
+โค้ชจะดูสี่จังหวะนี้ตามลำดับ หมุนลูกบิดแล้วค่าขยับ ข้ามเกณฑ์แล้วเตือน ถอด Eva แล้วขึ้นข้อมูลขาด และแตะรับทราบแล้ว Eva ได้รับ
+
 <div class="credit">ทุกจังหวะมาจากคู่ไฟล์คาบ 6 · เกณฑ์ข้อ 1 "ทำงานครบสาย" ได้เต็มเมื่อครบทั้ง 4</div>
 
 ---
@@ -282,10 +284,10 @@ Embedded Systems Integration · คาบ 7 / 14
 
 <div class="when">0:15 – 0:25 · โค้ชอธิบายกติกา + ปูพื้น</div>
 
-# ปูพื้นก่อนลงมือ: สองภาพที่ใช้ทั้งบ่าย
+# ปูพื้นก่อนลงมือ: สองภาพที่ใช้ทั้งคาบ
 
 <div class="anim-in">
-<div class="flow"><b>เครื่องสถานะ<br>อยู่ในสถานะเดียวเสมอ</b><i>→</i><b>SIM · LIVE · ขาด<br>บนจอของเรา</b><i>→</i><b>HUD ในเกม<br>= HMI ของฉัน</b><i>→</i><b>ทดสอบ 3 วินาที<br>ก่อนสาธิต</b></div>
+<div class="flow"><b>เครื่องสถานะ<br>อยู่ในสถานะเดียวเสมอ</b><i>→</i><b>SIM · LIVE · ขาด<br>บนจอของเรา</b><i>→</i><b>HUD ในเกม<br>คือ HMI ของฉัน</b><i>→</i><b>ทดสอบ 3 วินาที<br>ก่อนสาธิต</b></div>
 <div class="lead">ทั้งสองภาพมีหน้า "ลองเล่น" ราว 3 นาทีบน BENTO Emulator</div>
 <p>แนวคิดจากคาบพิเศษ "กล่องเครื่องมือนักพัฒนาเกม จากเกมสู่หน้าจอควบคุม"</p>
 </div>
@@ -320,6 +322,8 @@ Embedded Systems Integration · คาบ 7 / 14
 </svg>
 </div>
 
+ป้ายมีได้ทีละสถานะเดียว SIM เปลี่ยนเป็น LIVE เมื่อได้ค่าแรก และเปลี่ยนเป็น ขาด เมื่อไม่มีค่าใหม่นานเกิน STALE_MS
+
 <div class="credit">แนวคิดจากคาบพิเศษ "กล่องเครื่องมือนักพัฒนาเกม" (ส่วนที่ 4 สถานะ) · ป้าย SIM / LIVE / ขาด ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a></div>
 
 ---
@@ -344,7 +348,7 @@ Embedded Systems Integration · คาบ 7 / 14
 
 ---
 
-## HUD ในเกม = HMI ของฉัน: สี่อย่างที่ต้องเห็นใน 3 วินาที
+## จอของเราทำแบบ HUD ในเกม สี่อย่างที่ต้องเห็นใน 3 วินาที
 
 <div class="cols">
 <div class="c55">
@@ -437,7 +441,7 @@ Embedded Systems Integration · คาบ 7 / 14
 ## Eva Kit วัดอะไรได้จริง (ใช้คิดไอเดีย)
 
 <div class="trio" style="grid-template-columns:repeat(3,1fr);gap:10px 14px">
-<figure><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="จอลูกบิดตั้งอุณหภูมิ" style="max-height:165px"><figcaption><b>ลูกบิด POTEN</b> <code>s["pot"]["percent"]</code> · ระดับน้ำ ความชื้น (ค่า <b>แทน</b> ต้องบอกบนจอ)</figcaption></figure>
+<figure><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="จอลูกบิดตั้งอุณหภูมิ" style="max-height:165px"><figcaption><b>ลูกบิด POTEN</b> <code>s["pot"]["percent"]</code> · ระดับน้ำ ความชื้น (เป็นค่า <b>แทน</b> ต้องบอกบนจอ)</figcaption></figure>
 <figure><img src="img/ex/aiot-s05-01-capsense-dimmer.webp" alt="จอสไลเดอร์สัมผัส" style="max-height:165px"><figcaption><b>แผ่นสัมผัส</b> <code>["btn0"]</code> <code>["btn1"]</code> <code>["slider"]</code> · ปุ่มเรียก ยืนยัน นับ</figcaption></figure>
 <figure><img src="img/ex/aiot-s06-02-imu-fall-detection.webp" alt="จอตรวจการล้ม" style="max-height:165px"><figcaption><b>IMU BMI270</b> <code>s["bmi270"]["ax"]</code> <code>["ay"]</code> <code>["az"]</code> · เอียง สั่น ล้ม</figcaption></figure>
 <figure><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าฟังเสียงไอ" style="max-height:165px"><figcaption><b>ไมโครโฟน + Edge AI</b> ผลจากคาบ 3 · ส่งชื่อคลาสกับ % ไม่ส่งค่าดิบ</figcaption></figure>
@@ -685,7 +689,7 @@ words, colour = judge(V["level"], fresh)
 | `on_tick(e)` | `check_link()` · `simulate()` เมื่อยังไม่ LIVE · `draw()` |
 | `on_tap(e)` | `acknowledge()` |
 
-<div class="warn">ส่วนตั้งค่าหายหลัง Generate = วางไว้ <b>ใน</b> เครื่องหมาย ย้ายขึ้นไปเหนือ <code>screen start</code></div>
+<div class="warn">ถ้าส่วนตั้งค่าหายหลัง Generate แปลว่าเราวางไว้ <b>ใน</b> เครื่องหมาย ให้ย้ายขึ้นไปเหนือ <code>screen start</code></div>
 
 <div class="tip">ใช้ <code>ui.Led</code> แทนแผ่นสี? แก้ใน <code>draw()</code> เช่น <code>lamp.value(1)</code></div>
 
@@ -921,7 +925,7 @@ s07 | ด่าน _ | มั่นใจ _/5 | บอส __/20 | ติด: ___
 **กฎหนึ่งบรรทัดของวันนี้**
 
 <ul class="anim-in">
-<li>เล็กแต่ <b>ครบสาย</b> ดีกว่าใหญ่แต่ขาด</li>
+<li>ทำให้ <b>ครบสาย</b> ก่อน แล้วค่อยเพิ่มของ</li>
 <li>จอ <b>อยู่ในสถานะเดียวเสมอ</b> SIM · LIVE · ขาด</li>
 <li>ตัดสินที่เดียว <b>ไล่จากเข้มที่สุด</b></li>
 <li>ส่วนของเรา <b>เหนือเครื่องหมาย</b> Studio</li>

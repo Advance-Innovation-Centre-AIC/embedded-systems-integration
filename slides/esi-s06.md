@@ -256,6 +256,8 @@ Embedded Systems Integration · คาบ 6 / 14
 </svg>
 </div>
 
+ดูตามลูกศร Eva Kit ส่งค่าทาง MQTT ผ่าน broker ไปที่ reTerminal แล้ว reTerminal ส่งคำรับทราบกลับ และถาม PLC ด้วย Modbus TCP
+
 <div class="credit">คอร์สนี้ให้ reTerminal อ่าน PLC (ทุกบอร์ดมี modbus แบบผู้ถามเท่านั้น) · reTerminal ใช้ MQTT ธรรมดา ไม่มี TLS</div>
 
 ---
@@ -319,6 +321,8 @@ Embedded Systems Integration · คาบ 6 / 14
 </svg>
 </div>
 
+ควรเห็น reTerminal ขออ่าน Input 3 ได้ 599 (คือ 59.9 %) พอแตะ + ก็เขียน Holding 1 เป็น 750 แล้ว PLC ทวนค่ากลับมา
+
 <div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 4 (ภาพที่ 11 คำขอหนึ่งครั้ง คำตอบหนึ่งครั้ง) · ตาราง REGISTERS ของ <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a></div>
 
 ---
@@ -338,7 +342,7 @@ Embedded Systems Integration · คาบ 6 / 14
 <li><span>รอ 8–10 วินาที แล้วคลิก <code>pump_run</code> กลับเป็น 0</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ปั๊ม P-2 เดิน 40 L/min แล้ว <b>หยุดเองที่ 60 %</b> ทั้งที่ Coil 1 ยังเปิด · Coil 1 คือ "อนุญาตให้เดิน" ไม่ใช่ "เดินตลอด"</div>
-<div class="warn">รีเซ็ตระบบไม่คืนค่ารีจิสเตอร์ คืน Coil 1 เป็น 0 เองทุกครั้ง</div>
+<div class="warn">กดรีเซ็ตระบบแล้วรีจิสเตอร์ไม่กลับเป็นค่าเดิม ต้องคืน Coil 1 เป็น 0 เองทุกครั้ง</div>
 </div>
 </div>
 
@@ -387,7 +391,7 @@ Embedded Systems Integration · คาบ 6 / 14
 <div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 5 · ภาพที่ 13</div>
 </div>
 <div class="anim-in">
-<div class="quest"><b>ไม่มีทศนิยมในรีจิสเตอร์</b><br>16 บิต = 0 ถึง 65535 · <code>tank_level</code> <b>599</b> ÷ 10 = <b>59.9 %</b></div>
+<div class="quest"><b>ไม่มีทศนิยมในรีจิสเตอร์</b><br>16 บิตเก็บได้แค่จำนวนเต็ม 0 ถึง 65535 · <code>tank_level</code> <b>599</b> ÷ 10 = <b>59.9 %</b></div>
 <div class="warn">ลืมหาร จอเขียนว่าน้ำ <b>599 %</b> เลขที่เป็นไปไม่ได้คือสัญญาณให้ย้อนดู</div>
 <div class="quest"><b>นับจาก 0 หรือ 1?</b><br>Scene และโมดูล <code>modbus</code> นับจาก 0 · เอกสาร PLC หลายยี่ห้อนับจาก 1 เช่น <code>40002</code> = Holding 1</div>
 </div>
@@ -483,6 +487,8 @@ Embedded Systems Integration · คาบ 6 / 14
 </svg>
 </div>
 
+ควรเห็น กรณีปกติ PLC ทวนกลับ และค่าตั้งที่อ่านกลับมาตรงกัน · ถ้า PLC เงียบจนหมดเวลา จอต้องบอกว่าอ่านไม่ได้ ไม่โชว์ค่าเดิมค้างไว้
+
 <div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ทุกคำสั่งต้องมีคำยืนยัน) · คู่มือ BENTO Scene พื้นฐานที่ 4–5</div>
 
 ---
@@ -575,9 +581,9 @@ def write(name, value):
 </div>
 <div class="c40">
 <div class="anim-in">
-<p>① Coil 1 = อนุญาตให้ปั๊มเดิน ตรงกับฟาร์มผักของ Scene</p>
+<p>① Coil 1 คือการอนุญาตให้ปั๊มเดิน ตรงกับฟาร์มผักของ Scene</p>
 <p>② Holding 1 คนละช่องกับ Coil 1 เพราะคนละตาราง</p>
-<p>③ หน่วยแปลงที่บอร์ด PLC เก็บแต่จำนวนเต็ม</p>
+<p>③ แปลงหน่วยที่บอร์ด เพราะ PLC เก็บแต่จำนวนเต็ม</p>
 </div>
 <div class="shot"><img src="img/guide/fnd_modbus_th.svg" alt="คำขอหนึ่งครั้ง คำตอบหนึ่งครั้ง Unit 1 FC4 ที่อยู่ 3 ได้ 599" style="max-height:200px;background:#fff"></div>
 <div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 4 · ภาพที่ 11</div>
@@ -717,7 +723,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 </div>
 
 <div class="anim-in">
-<p>① client id ซ้ำ broker เตะตัวเก่าออก · ② ส่งทุก 2 วินาทีแม้ค่านิ่ง ปลายทางจึงรู้ว่ายังอยู่ · ③ เวลาที่จดไว้คือหัวใจของด่าน 4</p>
+<p>① client id ซ้ำ broker เตะตัวเก่าออก · ② ส่งทุก 2 วินาทีแม้ค่านิ่ง ปลายทางจึงรู้ว่ายังอยู่ · ③ เวลาที่จดไว้ใช้ต่อในด่าน 4 เพื่อบอกว่าค่ายังสดไหม</p>
 </div>
 
 ---
@@ -744,6 +750,8 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 <text x="200" y="336" font-size="17" fill="#37474f"><tspan font-family="monospace">fresh = age &lt; STALE_MS</tspan> · ไม่สด = โชว์ <tspan font-family="monospace">-- %</tspan> ป้าย "ขาด" ไม่ค้างค่าเก่า</text>
 </svg>
 </div>
+
+ควรเห็น Eva ส่งค่าทุก 2 วินาที พอถอดสาย อายุของค่าล่าสุดเพิ่มขึ้นเรื่อย ๆ จนเกิน STALE_MS แล้วจอเปลี่ยนเป็น "ข้อมูลขาด"
 
 <div class="credit"><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a> ฟังก์ชัน draw() · หลักเดียวกับ SIM / LIVE / LOST ของคาบ 5</div>
 

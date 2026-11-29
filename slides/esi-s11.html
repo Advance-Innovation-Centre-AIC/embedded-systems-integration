@@ -146,7 +146,7 @@
 <g font-size="15" fill="#37474f" font-family="monospace"><use href="#s11-et" x="40" y="408" /><text x="72" y="413">…/dev/eva-07/telemetry</text><use href="#s11-ec" x="400" y="408" /><text x="432" y="413">…/cmd</text><use href="#s11-ea" x="560" y="408" /><text x="592" y="413">…/ack (id ต้องตรงกับคำสั่ง)</text></g>
 </svg>
 </div>
-<p>บอร์ดคุยกับ broker ทาง TCP แต่เบราว์เซอร์คุยได้แค่ WebSocket จึงต่อพอร์ต MQTT + 6200 ที่ <code>/mqtt</code> · reTerminal ฟังหัวข้อของ Eva Kit ตรง ๆ ไม่ได้ แอปบนโน้ตบุ๊ก Scene จึงส่งสำเนาให้ที่ <code>dev/ret-07/in/eva</code></p>
+<p>บอร์ดคุยกับ broker ทาง TCP แต่เบราว์เซอร์คุยได้แค่ WebSocket จึงต่อที่พอร์ต MQTT บวก 6200 ทาง <code>/mqtt</code> · reTerminal ฟังหัวข้อของ Eva Kit ตรง ๆ ไม่ได้ แอปบนโน้ตบุ๊ก Scene จึงส่งสำเนาให้ที่ <code>dev/ret-07/in/eva</code></p>
 <div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 2 และบทที่ 7 · หัวข้อตามสัญญาคาบ 10</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="8" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="35" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -305,7 +305,7 @@
 <div class="anim-in" style="font-size:.86em">
 <p><b>① ยืนยันก่อนส่ง</b> คนต้องรู้ว่าสั่งอะไร ไปที่ไหน</p>
 <p><b>② ส่งพร้อม id</b> แล้วรอ <code>ack</code> ที่ id ตรงกัน</p>
-<p><b>③ หมดเวลา = "ไม่รู้"</b> ไม่ใช่ "สำเร็จ"</p>
+<p><b>③ หมดเวลาแปลว่า "ไม่รู้"</b> ไม่ใช่ "สำเร็จ"</p>
 <p><b>④ ด่านสุดท้ายอยู่ที่ตัวเครื่อง</b> บอร์ดตรวจคำสั่งเองอีกชั้น</p>
 </div>
 <div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ทุกคำสั่งต้องมีคำยืนยัน)</div>
@@ -383,7 +383,7 @@
 <div class="see"><b>ผ่านเมื่อ</b> ขนาดมือถือแสดงชื่อและหน่วยของหน้างานตัวเอง ป้าย "โหมดทดลอง" ขึ้น และบรรทัดท้ายหน้าตรงกับตารางใน dt-4</div>
 </div>
 </div>
-<div class="tip">① หน้าว่าง = เปิดด้วย <code>file://</code> ② แก้แล้วไม่เปลี่ยน กด Shift+โหลดใหม่ (service worker เก็บของเก่า) ③ ดู F12 › Console</div>
+<div class="tip">① หน้าว่าง แปลว่าเปิดด้วย <code>file://</code> ② แก้แล้วไม่เปลี่ยน กด Shift+โหลดใหม่ (service worker เก็บของเก่า) ③ ดู F12 › Console</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="21" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="35" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
@@ -411,7 +411,7 @@
 <div class="anim-in" style="font-size:.74em">
 <p>① <code>TITLE</code> → หัวแอป</p>
 <p>② <code>DEVICE</code> · <code>PREFIX</code> → บรรทัดใต้หัว และหัวข้อท้ายหน้า</p>
-<p>③ <code>VALUE_KEY</code> สะกดต่างจากฝั่ง Eva Kit = การ์ดว่างตลอด</p>
+<p>③ ถ้า <code>VALUE_KEY</code> สะกดต่างจากฝั่ง Eva Kit การ์ดจะว่างตลอด</p>
 </div>
 </div>
 </div>
@@ -461,7 +461,7 @@
 <div class="see"><b>ผ่านเมื่อ</b> ยืนยัน → ส่ง → <code>ack</code> ครบหนึ่งรอบ · บอร์ดปิดแล้วแอปไม่บอกว่าสำเร็จ · อธิบายตารางให้โค้ชฟังได้โดยไม่ต้องอ่าน</div>
 </div>
 </div>
-<div class="tip">① "ยังไม่ได้ต่อ broker" = ป้ายยังไม่ขึ้น ต่อแล้ว ② มี <code>cmd</code> แต่ไม่มี <code>ack</code> = หัวข้อ cmd ของแอปกับบอร์ดไม่ตรงกัน ③ ดูแบบใน <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a></div>
+<div class="tip">① ขึ้น "ยังไม่ได้ต่อ broker" แปลว่าป้ายยังไม่เป็น ต่อแล้ว ② มี <code>cmd</code> แต่ไม่มี <code>ack</code> แปลว่าหัวข้อ cmd ของแอปกับบอร์ดไม่ตรงกัน ③ ดูแบบใน <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="24" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="35" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
@@ -487,7 +487,7 @@ S.<span class="hljs-property">client</span>.<span class="hljs-title function_">p
 <div class="shot"><img src="img/course/app-noack.webp" alt="ข้อความไม่มีคำตอบใน 5 วินาที" style="max-height:260px" /></div>
 <div class="anim-in" style="font-size:.74em">
 <p>① คนต้องเห็นหัวข้อและข้อมูลก่อนกดตกลง</p>
-<p>② นาฬิกาเริ่มเดิน <b>ก่อน</b> publish หมดเวลา = ไม่รู้</p>
+<p>② นาฬิกาเริ่มเดิน <b>ก่อน</b> publish ถ้าหมดเวลาแปลว่า "ไม่รู้"</p>
 <p>③ <code>ack</code> ที่ id ไม่ตรง ไม่นับ</p>
 </div>
 </div>

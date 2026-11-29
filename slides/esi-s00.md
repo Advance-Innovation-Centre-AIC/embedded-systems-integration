@@ -243,7 +243,7 @@ Embedded Systems Integration · คาบ 0 ก่อนคาบ 1 · ราว
 </svg>
 </div>
 
-ทุกคาบหลังจากนี้คือการลงลึกทีละเส้นในภาพนี้
+คาบต่อจากนี้จะหยิบทีละเส้นในภาพนี้มาลงมือทำจริง
 
 <div class="credit">สรุปจากคู่มือ BENTO Scene ส่วนที่ 1 ปูพื้นก่อนลงมือ</div>
 
@@ -293,7 +293,7 @@ Embedded Systems Integration · คาบ 0 ก่อนคาบ 1 · ราว
 
 ---
 
-## พื้นฐานที่ 1 · broker ถ่ายสำเนาตาม topic ไม่ได้ส่งตามบ้าน
+## พื้นฐานที่ 1 · broker ถ่ายสำเนาให้ทุกเครื่องที่แจ้งรับ topic นั้นไว้
 
 <div class="fig">
 <svg viewBox="0 0 1100 380" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="Scene publish tiny/tank ไปที่โบรกเกอร์ โบรกเกอร์ถ่ายสำเนาให้เฉพาะผู้ที่ subscribe ตรง topic">
@@ -416,7 +416,7 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 
 <div class="fig"><img src="img/guide/fnd_json_tank_th.svg" alt="ส่วนประกอบของข้อความ tiny/tank: วงเล็บปีกกา คีย์ และค่า" style="max-height:380px"></div>
 
-คีย์อยู่ในเครื่องหมายคำพูดเสมอ · คีย์ผิดไม่มีใครเตือน · Eva Kit รับยาวสุด 512 ไบต์ · อักษรไทยตัวละ 3 ไบต์
+คีย์ต้องอยู่ในเครื่องหมายคำพูดเสมอ และถ้าสะกดคีย์ผิดจะไม่มีใครเตือน · Eva Kit รับข้อความยาวสุด 512 ไบต์ อักษรไทยใช้ตัวละ 3 ไบต์
 
 <div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 3 ภาพที่ 8</div>
 
@@ -529,7 +529,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 <div class="fig"><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์ของ PLC ในฟาร์มผัก ตัวหนาคือช่องที่ฟาร์มผักใช้" style="max-height:420px"></div>
 
-Coil สวิตช์ · Discrete ไฟสถานะ · Input หน้าปัด · Holding ปุ่มหมุนตั้งค่า · <code>tank_level</code> 599 คือ 59.9 %
+เทียบง่ายๆ Coil คือสวิตช์ Discrete คือไฟสถานะ Input คือหน้าปัด Holding คือปุ่มหมุนตั้งค่า · <code>tank_level</code> 599 คือ 59.9 %
 
 <div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 5 ภาพที่ 13</div>
 
@@ -544,7 +544,7 @@ Coil สวิตช์ · Discrete ไฟสถานะ · Input หน้า�
 </div>
 <div>
 <ol class="steps">
-<li><span>แท็บ <b>สวิตช์</b>: <code>pump_run</code> ต้องเป็น 1</span></li>
+<li><span>แท็บ <b>สวิตช์</b> ดูว่า <code>pump_run</code> เป็น 1 (ถ้ายังเป็น 0 คลิกที่แถว)</span></li>
 <li><span>แท็บ <b>ค่าตั้ง</b> ดับเบิลคลิก <code>level_sp</code> พิมพ์ 950 กด Enter</span></li>
 <li><span>แท็บ <b>สถานะ</b> รอ <code>tank_high</code> เป็น 1 แล้วลองคลิกมัน</span></li>
 <li><span>คืนค่า <code>level_sp</code> 600 และ <code>pump_run</code> 0 เอง</span></li>
@@ -642,7 +642,7 @@ Coil สวิตช์ · Discrete ไฟสถานะ · Input หน้า�
 
 ---
 
-## ลองเล่น · คำตอบที่หลอกตา
+## ลองเล่น · คำตอบที่หลอกตา: ปั๊มตอบว่าเปิด แต่ระดับน้ำลดลง
 
 <div class="play">
 <div>
@@ -666,7 +666,7 @@ Coil สวิตช์ · Discrete ไฟสถานะ · Input หน้า�
 
 <div class="cards anim-in">
 <div class="card" style="background:#546e7a"><b>คาบ 1 · คาบ 5</b>7 ปุ่มของ BENTO IDE<br>Program to Device ครั้งแรก · HMI Studio</div>
-<div class="card" style="background:#ef6c00"><b>คาบ 4</b>1 topic · 2 publish/subscribe<br>3 JSON · 8 คำสั่งที่ตรวจผลได้ + MQTTs</div>
+<div class="card" style="background:#ef6c00"><b>คาบ 4</b>1 topic · 2 publish/subscribe<br>3 JSON · 8 คำสั่งที่ตรวจผลได้ + MQTTs (MQTT แบบเข้ารหัส)</div>
 <div class="card" style="background:#124e78"><b>คาบ 6</b>4 PLC และ Modbus TCP<br>5 รีจิสเตอร์สี่ชนิด บน reTerminal</div>
 <div class="card" style="background:#5e35b1"><b>คาบ 8</b>0 บทเรียนที่ 0<br>6 ปุ่มและแผงของ Scene · จับคู่บอร์ด</div>
 </div>

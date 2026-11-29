@@ -290,7 +290,7 @@ Embedded Systems Integration · คาบ 5 / 14
 # ปูพื้นก่อนลงมือ: สี่ภาพที่ต้องมีในหัว
 
 <div class="anim-in">
-<div class="flow"><b>เขียน · ลอง<br>· ติดตั้ง</b><i>→</i><b>Python สั่ง<br>LVGL วาด</b><i>→</i><b>เลือกวิดเจ็ต<br>จากคำถาม</b><i>→</i><b>HUD ในเกม<br>= HMI หน้างาน</b></div>
+<div class="flow"><b>เขียน · ลอง<br>· ติดตั้ง</b><i>→</i><b>Python สั่ง<br>LVGL วาด</b><i>→</i><b>เลือกวิดเจ็ต<br>จากคำถาม</b><i>→</i><b>HUD ในเกม<br>คือ HMI หน้างาน</b></div>
 <div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาทีบน BENTO Emulator ยังไม่ต้องใช้ reTerminal</div>
 <p>แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 7 · คอร์ส Smart Farm คาบพิเศษ · คาบพิเศษ "จากเกมสู่หน้าจอควบคุม"</p>
 </div>
@@ -385,7 +385,7 @@ Embedded Systems Integration · คาบ 5 / 14
 </svg>
 </div>
 
-สร้างครั้งเดียว · ส่งไปเฉพาะค่าที่เปลี่ยน · เรียก <code>ui.poll()</code> ทุกรอบ ลืมเรียก = แตะแล้วเงียบ จอดูเหมือนค้าง
+LVGL คือส่วนที่วาดจอในบอร์ด เราสร้างวิดเจ็ตครั้งเดียว ส่งไปเฉพาะค่าที่เปลี่ยน และเรียก <code>ui.poll()</code> ทุกรอบ ถ้าลืมเรียก แตะแล้วจะเงียบ จอดูเหมือนค้าง
 
 <div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (Part 4 โชว์: สองสมอง)</div>
 
@@ -446,7 +446,7 @@ Embedded Systems Integration · คาบ 5 / 14
 
 ---
 
-## HUD ในเกม = HMI หน้างาน: ตอบ "ตอนนี้เป็นอย่างไร" ในครึ่งวินาที
+## HUD ในเกมก็คือ HMI หน้างาน ตอบ "ตอนนี้เป็นอย่างไร" ในครึ่งวินาที
 
 <div class="duo anim-in">
 <figure><svg viewBox="0 0 560 315" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="background:#101820;border-radius:8px;max-height:300px" role="img" aria-label="หน้าจอเกม คะแนนซ้ายบน ชีวิตขวาบน ข่าวใหญ่กลางจอ">
@@ -457,7 +457,7 @@ Embedded Systems Integration · คาบ 5 / 14
 <g fill="#66bb6a"><circle cx="120" cy="250" r="10"/><circle cx="380" cy="120" r="10"/><circle cx="460" cy="230" r="10"/></g>
 <rect x="240" y="270" width="80" height="20" rx="6" fill="#ffb74d"/>
 </svg><figcaption><b>เกม</b> คะแนนมุมเดิม · ชีวิตมุมเดิม · ข่าวใหญ่กลางจอ</figcaption></figure>
-<figure><img src="img/guide/hmi-industry-3level-reterminal.webp" alt="จอ reTerminal สายการผลิต ภาพรวมโรงงาน OEE 70.5 ตัวใหญ่ขวาบน"><figcaption><b>หน้างาน</b> OEE ตัวใหญ่มุมเดิม · ปกติสีเรียบ · ผิดปกติค่อยมีสีเด่น</figcaption></figure>
+<figure><img src="img/guide/hmi-industry-3level-reterminal.webp" alt="จอ reTerminal สายการผลิต ภาพรวมโรงงาน OEE 70.5 ตัวใหญ่ขวาบน"><figcaption><b>หน้างาน</b> OEE (ประสิทธิภาพรวมของเครื่องจักร) ตัวใหญ่มุมเดิม · ปกติสีเรียบ · ผิดปกติค่อยมีสีเด่น</figcaption></figure>
 </div>
 
 <div class="tip">กฎเดียวกัน: ตัวเลขสำคัญอยู่ที่เดิมเสมอ · อัปเดตเฉพาะตอนค่าเปลี่ยน · สีแดงมีความหมายเดียว</div>
@@ -663,6 +663,8 @@ def sy(v): return v * H // 398
 </svg>
 </div>
 
+อ่านป้ายทางขวาให้ครบก่อนวางวิดเจ็ตชิ้นแรก แล้วเช็กจอของเรากับทุกข้อ
+
 <div class="credit">ข้อความเตือนของ HMI Studio และคอมเมนต์ในแถว Smart HMI ของ Example Explorer</div>
 
 ---
@@ -689,7 +691,7 @@ def sy(v): return v * H // 398
 <div>
 <ul class="anim-in" style="font-size:.8em">
 <li><b>213 แม่แบบ</b> · <b>86</b> มีเลย์เอาต์ reTerminal 853x480</li>
-<li><b>34 ชนิดวิดเจ็ต</b> มีชั้น บนสุดอยู่บน</li>
+<li><b>34 ชนิดวิดเจ็ต</b> วางซ้อนเป็นชั้นได้ ชั้นบนสุดทับชั้นล่าง</li>
 <li>ชุดสีที่บอร์ดแสดงตรง และโหมด <b>กลางวัน / กลางคืน</b></li>
 <li><b>เหตุการณ์</b> แบบไม่เขียนโค้ด: ตัวกระตุ้น → การกระทำ</li>
 <li><b>Generate → Editor</b> เขียน <code>main.py</code> ลงตัวแก้ไขของ IDE</li>
