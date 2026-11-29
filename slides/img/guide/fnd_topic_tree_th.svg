@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 384" width="1520" height="768" font-family="IBM Plex Sans Thai, IBM Plex Sans, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#56615b"/></marker><marker id="r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#C8461B"/></marker></defs>
+<text x="24" y="32" font-size="18" font-weight="700" fill="#1c2420" text-anchor="start">แผนผัง topic ของถังน้ำเล็ก</text>
+<line id="trunk-tiny" data-trunk="tree" data-from="box-tiny" x1="48" y1="88" x2="48" y2="315" stroke="#a9a499" stroke-width="1.5" stroke-linecap="square"/>
+<line id="branch-tank" data-from="trunk-tiny" data-to="box-tank" x1="48" y1="111" x2="72" y2="111" stroke="#a9a499" stroke-width="1.5"/>
+<line id="branch-pump" data-from="trunk-tiny" data-to="box-pump" x1="48" y1="145" x2="72" y2="145" stroke="#a9a499" stroke-width="1.5"/>
+<line id="branch-vib" data-from="trunk-tiny" data-to="box-vib" x1="48" y1="247" x2="72" y2="247" stroke="#a9a499" stroke-width="1.5"/>
+<line id="branch-trust" data-from="trunk-tiny" data-to="box-trust" x1="48" y1="281" x2="72" y2="281" stroke="#a9a499" stroke-width="1.5"/>
+<line id="branch-online" data-from="trunk-tiny" data-to="box-online" x1="48" y1="315" x2="72" y2="315" stroke="#a9a499" stroke-width="1.5"/>
+<line id="trunk-pump" data-trunk="tree" data-from="box-pump" x1="96" y1="160" x2="96" y2="213" stroke="#a9a499" stroke-width="1.5" stroke-linecap="square"/>
+<line id="branch-cmd" data-from="trunk-pump" data-to="box-cmd" x1="96" y1="179" x2="120" y2="179" stroke="#a9a499" stroke-width="1.5"/>
+<line id="branch-state" data-from="trunk-pump" data-to="box-state" x1="96" y1="213" x2="120" y2="213" stroke="#a9a499" stroke-width="1.5"/>
+<rect id="box-tiny" x="24" y="52" width="96" height="36" rx="8" fill="#F07A45" stroke="#C8461B" stroke-width="1.6"/>
+<text x="72" y="76" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="IBM Plex Mono, monospace">tiny/</text>
+<rect id="box-tank" x="72" y="96" width="50.4" height="30" rx="6" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="80" y="116" font-size="14" font-weight="600" fill="#1c2420" text-anchor="start" font-family="IBM Plex Mono, monospace">tank</text>
+<text x="372" y="116" font-size="13" font-weight="400" fill="#56615b" text-anchor="start">Scene ส่ง ระดับน้ำทุก 2 วินาที</text>
+<rect id="box-pump" x="72" y="130" width="58.8" height="30" rx="6" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="80" y="150" font-size="14" font-weight="600" fill="#1c2420" text-anchor="start" font-family="IBM Plex Mono, monospace">pump/</text>
+<rect id="box-cmd" x="120" y="164" width="42" height="30" rx="6" fill="#f3f1ec" stroke="#C8461B" stroke-width="1.6"/>
+<text x="128" y="184" font-size="14" font-weight="600" fill="#C8461B" text-anchor="start" font-family="IBM Plex Mono, monospace">cmd</text>
+<text x="372" y="184" font-size="13" font-weight="600" fill="#C8461B" text-anchor="start">บอร์ดของคุณส่ง คำสั่งเปิดปิดปั๊ม</text>
+<rect id="box-state" x="120" y="198" width="58.8" height="30" rx="6" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="128" y="218" font-size="14" font-weight="600" fill="#1c2420" text-anchor="start" font-family="IBM Plex Mono, monospace">state</text>
+<text x="372" y="218" font-size="13" font-weight="400" fill="#56615b" text-anchor="start">Scene ตอบ ปั๊มได้รับคำสั่งอะไร</text>
+<rect id="box-vib" x="72" y="232" width="75.6" height="30" rx="6" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="80" y="252" font-size="14" font-weight="600" fill="#1c2420" text-anchor="start" font-family="IBM Plex Mono, monospace">vib/vb1</text>
+<text x="372" y="252" font-size="13" font-weight="400" fill="#56615b" text-anchor="start">Scene ส่ง ความสั่นของปั๊ม</text>
+<rect id="box-trust" x="72" y="266" width="134.4" height="30" rx="6" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="80" y="286" font-size="14" font-weight="600" fill="#1c2420" text-anchor="start" font-family="IBM Plex Mono, monospace">security/trust</text>
+<text x="372" y="286" font-size="13" font-weight="400" fill="#56615b" text-anchor="start">Scene ส่ง สรุปความน่าเชื่อถือ</text>
+<rect id="box-online" x="72" y="300" width="168" height="30" rx="6" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="80" y="320" font-size="14" font-weight="600" fill="#1c2420" text-anchor="start" font-family="IBM Plex Mono, monospace">online/&lt;client id&gt;</text>
+<text x="372" y="320" font-size="13" font-weight="400" fill="#56615b" text-anchor="start">1 เมื่อต่ออยู่ 0 เมื่อหลุด (retained)</text>
+<text x="24" y="370" font-size="13" font-weight="400" fill="#8a4e00" text-anchor="start">อ่านจากซ้ายไปขวา: tiny/pump/cmd = ถังน้ำเล็ก › ปั๊ม › คำสั่ง</text>
+</svg>

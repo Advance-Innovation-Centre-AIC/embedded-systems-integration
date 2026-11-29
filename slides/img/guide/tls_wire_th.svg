@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 502" width="1520" height="1004" font-family="IBM Plex Sans Thai, IBM Plex Sans, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="30" font-size="15" font-weight="700" fill="#1c2420" text-anchor="start">MQTT ธรรมดา พอร์ต 1883: ไบต์ที่โปรแกรมดักข้อมูลบันทึกได้</text>
+<rect x="14" y="42" width="732" height="94" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="30" y="66" font-size="12" font-weight="400" fill="#1c2420" font-family="IBM Plex Mono, monospace" xml:space="preserve">0000  10 15 00 04 4d 51 54 54  04 02 00 3c 00 09 70 6c  |....MQTT...&lt;..pl|</text>
+<text x="30" y="84" font-size="12" font-weight="400" fill="#1c2420" font-family="IBM Plex Mono, monospace" xml:space="preserve">0010  61 69 6e 2d 63 6d 64 30  18 00 0d 74 69 6e 79 2f  |ain-cmd0...tiny/|</text>
+<text x="30" y="102" font-size="12" font-weight="400" fill="#1c2420" font-family="IBM Plex Mono, monospace" xml:space="preserve">0020  70 75 6d 70 2f 63 6d 64  7b 22 6f 6e 22 3a 20 31  |pump/cmd{&quot;on&quot;: 1|</text>
+<text x="30" y="120" font-size="12" font-weight="400" fill="#1c2420" font-family="IBM Plex Mono, monospace" xml:space="preserve">0030  7d e0 00                                          |}..|</text>
+<text x="24" y="156" font-size="13" font-weight="600" fill="#C8461B" text-anchor="start">อ่านออก: รหัสไคลเอนต์ หัวข้อ tiny/pump/cmd และคำสั่ง {&quot;on&quot;: 1}</text>
+<text x="24" y="202" font-size="15" font-weight="700" fill="#1c2420" text-anchor="start">MQTT ผ่าน TLS พอร์ต 8883: คำสั่งเดียวกัน ไบต์ที่โปรแกรมดักข้อมูลบันทึกได้</text>
+<rect x="14" y="214" width="732" height="238" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="30" y="238" font-size="12" font-weight="600" fill="#56615b"  xml:space="preserve">เรคคอร์ด TLS ที่บอร์ดส่ง เรียงตามลำดับ (ชนิด ความยาวเป็นไบต์)</text>
+<text x="30" y="256" font-size="12" font-weight="400" fill="#1c2420" font-family="IBM Plex Mono, monospace" xml:space="preserve">0x16  handshake             1535</text>
+<text x="30" y="274" font-size="12" font-weight="400" fill="#1c2420" font-family="IBM Plex Mono, monospace" xml:space="preserve">0x14  change_cipher_spec       1</text>
+<text x="30" y="292" font-size="12" font-weight="400" fill="#1c2420" font-family="IBM Plex Mono, monospace" xml:space="preserve">0x17  application_data        25</text>
+<text x="30" y="310" font-size="12" font-weight="400" fill="#1c2420" font-family="IBM Plex Mono, monospace" xml:space="preserve">0x17  application_data        69</text>
+<text x="30" y="328" font-size="12" font-weight="400" fill="#1c2420" font-family="IBM Plex Mono, monospace" xml:space="preserve">0x17  application_data        38</text>
+<text x="30" y="346" font-size="12" font-weight="400" fill="#1c2420" font-family="IBM Plex Mono, monospace" xml:space="preserve">0x17  application_data        43</text>
+<text x="30" y="364" font-size="12" font-weight="400" fill="#1c2420" font-family="IBM Plex Mono, monospace" xml:space="preserve">0x17  application_data        19</text>
+<text x="30" y="382" font-size="12" font-weight="400" fill="#1c2420" font-family="IBM Plex Mono, monospace" xml:space="preserve">0x17  application_data        19</text>
+<text x="30" y="400" font-size="12" font-weight="600" fill="#56615b"  xml:space="preserve">เรคคอร์ด application_data อันแรก ทีละไบต์</text>
+<text x="30" y="418" font-size="12" font-weight="400" fill="#1c2420" font-family="IBM Plex Mono, monospace" xml:space="preserve">0000  17 03 03 00 19 91 b0 98  57 eb 3b 3e 40 93 ba 56  |........W.;&gt;@..V|</text>
+<text x="30" y="436" font-size="12" font-weight="400" fill="#1c2420" font-family="IBM Plex Mono, monospace" xml:space="preserve">0010  0c f0 2b b5 72 59 f7 d2  d7 b8 00 15 d5 7a        |..+.rY.......z|</text>
+<text x="24" y="472" font-size="13" font-weight="600" fill="#1c2420" text-anchor="start">อ่านไม่ออก: หลังจับมือเสร็จมีแต่ application_data</text>
+</svg>

@@ -1,0 +1,818 @@
+---
+marp: true
+theme: default
+paginate: true
+transition: fade
+header: "[หน้าหลักคอร์ส](../index.html)"
+title: "คาบ 10 เอา IoT App เข้า Scene · Embedded Systems Integration"
+---
+
+<!-- fit-css -->
+<style>
+section { font-size: 24px; padding: 40px 52px; justify-content: flex-start; }
+section h1 { font-size: 1.45em; line-height: 1.12; margin: 0 0 .22em; }
+section h2 { font-size: 1.12em; margin: .15em 0; }
+section h3 { font-size: 1.0em; margin: .12em 0; }
+section p, section li { margin: .16em 0; line-height: 1.32; }
+section img { max-width: 100%; height: auto; }
+section svg { max-height: 330px; width: 100%; }
+section table { font-size: .78em; }
+section pre { font-size: .70em; line-height: 1.32; background:#0d1117; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:12px 16px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787}
+section blockquote { margin: .25em 0; font-size: .92em; }
+section p > img + img { margin-left: 10px; }
+section { overflow-y: auto; overflow-x: hidden; }
+section::-webkit-scrollbar { width: 11px; }
+section::-webkit-scrollbar-thumb { background:#4a90d9; border-radius:6px; }
+section::-webkit-scrollbar-track { background:rgba(0,0,0,.06); }
+section img{filter:drop-shadow(0 3px 12px rgba(0,0,0,.5))}
+section.cover{background-color:#0b1426}
+section.cover *{color:#fff !important}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover li,section.cover strong,section.cover em,section.cover blockquote,section.cover div{text-shadow:0 2px 9px rgba(0,0,0,.92),0 0 3px rgba(0,0,0,.8)}
+section.cover blockquote{border-left:4px solid rgba(120,200,255,.6) !important;background:rgba(13,17,23,.55) !important;border-radius:6px;padding:.3em .6em}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover blockquote{max-width:60%}
+section.cover img{filter:none}
+
+/* ---- ESI: สีประจำคอร์ส (หน้างานอุตสาหกรรม) ---- */
+section.sec { background: linear-gradient(135deg,#0b1f3a 0%,#124e78 55%,#1aa39a 100%); color:#fff; justify-content:center; }
+section.sec h1 { font-size: 2.1em; color:#fff; }
+section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
+section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
+section.sec a { color:#fff; text-decoration:underline; }
+section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+.chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
+.chal b { color:#bf360c; }
+section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
+.cols { display:flex; gap:20px; align-items:flex-start; }
+.cols > div { flex:1; min-width:0; }
+.c40 { flex:0 0 40% !important; } .c45 { flex:0 0 45% !important; } .c55 { flex:0 0 55% !important; } .c60 { flex:0 0 60% !important; }
+.cap { font-size:.5em; color:#78909c; line-height:1.3; margin-top:.15em; }
+.shot img { border-radius:8px; filter:drop-shadow(0 3px 10px rgba(0,0,0,.35)); }
+.goal { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin:.2em 0; font-size:.86em; }
+.think { background:#fff8e1; border-left:6px solid #f5a623; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.warn { background:#ffebee; border-left:6px solid #e53935; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.try { font-size:.84em; }
+.tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.tile { background:#f6faf5; border:2px solid #cfe3c9; border-radius:12px; padding:8px 10px; font-size:.6em; line-height:1.3; }
+.tile img { width:100%; height:128px; object-fit:cover; border-radius:8px; filter:none; }
+.tile b.t { display:block; font-size:1.25em; color:#1b5e20; margin:.2em 0; }
+.chip { display:inline-block; border-radius:999px; padding:0 8px; margin:2px 2px 0 0; color:#fff; font-size:.92em; }
+.chip.s { background:#1e88e5; } .chip.d { background:#8e24aa; } .chip.a { background:#2e7d32; } .chip.r { background:#607d8b; }
+.vid { display:flex; gap:14px; align-items:flex-start; background:#f3f6fb; border:1px solid #d6deea; border-radius:10px; padding:8px 10px; margin:.25em 0; }
+.vid iframe { flex:0 0 auto; border-radius:6px; }
+.vid div { font-size:.64em; line-height:1.35; }
+.vid b { font-size:1.08em; }
+.timeline { display:flex; gap:4px; margin:.3em 0 .5em; }
+.timeline div { border-radius:8px; padding:6px 6px; color:#fff; font-size:.52em; line-height:1.25; text-align:center; }
+.timeline div b { display:block; font-size:1.25em; }
+.pill { display:inline-block; background:#263238; color:#fff; border-radius:6px; padding:0 7px; font-family:monospace; font-size:.9em; }
+.kbd { display:inline-block; border:2px solid #455a64; border-bottom-width:4px; border-radius:6px; padding:0 7px; font-weight:700; }
+.big { font-size:1.35em; font-weight:700; }
+.src { font-size:.48em; color:#78909c; }
+
+/* ---- Special Session: การ์ดหลักการ ---- */
+.rule { background:#fffdf5; border:3px solid #f5a623; border-radius:18px; padding:.5em 1em; margin:.4em 0; font-size:1.25em; font-weight:700; line-height:1.4; color:#5d4037; box-shadow:0 4px 18px rgba(0,0,0,.12); }
+.p1 { color:#1565c0; } .p2 { color:#6a1b9a; } .p3 { color:#1b5e20; } .p4 { color:#e65100; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.card { border-radius:12px; padding:10px 12px; font-size:.72em; line-height:1.35; color:#fff; }
+.card b { display:block; font-size:1.3em; margin-bottom:.2em; }
+.card a { color:#fff; text-decoration:underline; }
+.no { background:#eceff1; border-left:6px solid #78909c; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; color:#455a64; }
+/* ---- หน้าเปิดส่วน/กิจกรรม: หลักการ · ขั้นตอน · เวลา · ไฟล์ (รูปแบบเดียวกันทุกคาบ) ---- */
+section.sec .when { font-weight:700; }
+.lead { background:rgba(255,255,255,.15); border-left:6px solid #ffd54f; border-radius:10px; padding:.22em .8em; margin:.15em 0 .5em; font-size:1.02em; font-weight:700; line-height:1.35; color:#fff; }
+.flow { display:flex; align-items:center; gap:8px; margin:.15em 0 .5em; }
+.flow b { flex:1 1 0; min-width:0; background:#fff; color:#1b5e20; border-radius:10px; padding:.32em .45em; text-align:center; font-size:.68em; line-height:1.25; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+.flow i { flex:0 0 auto; font-style:normal; font-weight:700; color:#ffd54f; font-size:.95em; }
+.budget { display:flex; flex-wrap:wrap; gap:8px; margin:.1em 0 .45em; }
+.budget span { background:rgba(0,0,0,.28); color:#fff; border-radius:999px; padding:.08em .8em; font-size:.66em; white-space:nowrap; }
+.budget b { color:#ffd54f; }
+.files { display:grid; grid-template-columns:1fr 1fr; gap:4px 28px; background:#fff; color:#263238; border:2px solid #cfe3c9; border-radius:12px; padding:.45em .95em .55em; margin:.3em 0 .2em; font-size:.66em; line-height:1.5; box-shadow:0 3px 12px rgba(0,0,0,.18); }
+.files.one { grid-template-columns:1fr; }
+.files.page { font-size:.7em; line-height:1.6; padding:.6em 1.1em .7em; }
+.files .fh { font-weight:700; color:#1b5e20; border-bottom:2px solid #cfe3c9; margin-bottom:.2em; }
+.files .fh.hw { color:#8d6e63; border-color:#eadfd6; }
+.files .fh.lap { color:#37474f; border-color:#dfe5e8; margin-top:.45em; }
+.files .f span { color:#607d8b; }
+section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:700; text-decoration:none; }
+section .files .hw ~ .f a { color:#6d4c41; }
+.tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
+
+/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+.quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
+.quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
+.boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
+.coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
+.dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
+/* ---- v2: ภาพหน้าจอจริง ลองเล่น และแอนิเมชัน ---- */
+.shot { margin:.2em 0; } .shot img { display:block; margin:0 auto; border-radius:10px; border:1px solid #cfd8dc; filter:drop-shadow(0 4px 14px rgba(0,0,0,.28)); }
+.shot.fit img { max-height:380px; } .shot.tall img { max-height:440px; }
+.fig { text-align:center; } .fig img, .fig svg { max-height:360px; filter:none; }
+.credit { font-size:.46em; color:#78909c; text-align:right; margin-top:.2em; }
+.play { display:grid; grid-template-columns:1.25fr 1fr; gap:22px; align-items:start; }
+.play .steps { counter-reset:st; list-style:none; padding:0; margin:0; font-size:.8em; }
+.play .steps li { counter-increment:st; display:flex; gap:10px; margin:.32em 0; }
+.play .steps li::before { content:counter(st); flex:0 0 1.5em; height:1.5em; border-radius:50%; background:#124e78; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.85em; }
+.play .see { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin-top:.4em; font-size:.78em; }
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.duo figure, .trio figure { margin:0; } .duo img, .trio img { border-radius:8px; border:1px solid #cfd8dc; filter:none; width:100%; max-height:300px; object-fit:contain; background:#0d1117; }
+figcaption { font-size:.52em; color:#546e7a; line-height:1.3; margin-top:.25em; }
+.anim-in > * { opacity:1; }
+.bespoke-marp-active .anim-in > * { animation:esi-rise .55s cubic-bezier(.2,.7,.2,1) both; }
+.bespoke-marp-active .anim-in > *:nth-child(2) { animation-delay:.35s } .bespoke-marp-active .anim-in > *:nth-child(3) { animation-delay:.7s }
+.bespoke-marp-active .anim-in > *:nth-child(4) { animation-delay:1.05s } .bespoke-marp-active .anim-in > *:nth-child(5) { animation-delay:1.4s } .bespoke-marp-active .anim-in > *:nth-child(6) { animation-delay:1.75s }
+@keyframes esi-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.anim.pulse { animation:esi-pulse 1.6s ease-in-out infinite; } @keyframes esi-pulse { 50% { box-shadow:0 0 0 8px rgba(26,163,154,.25); } }
+@media (prefers-reduced-motion: reduce) { .bespoke-marp-active .anim-in > *, .anim.pulse { animation:none !important; } }
+/* ---- ปุ่มกลับหน้าหลัก (มุมบนขวาทุกหน้า) ---- */
+section > header { left:auto; right:22px; top:14px; padding:0; z-index:5; }
+section > header a { display:inline-flex; align-items:center; gap:.35em; font-size:15px; font-weight:700; text-decoration:none; color:#124e78; background:rgba(255,255,255,.92); border:1px solid #b0c4d8; border-radius:999px; padding:.28em .9em; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+section > header a::before { content:"\2190"; font-weight:700; }
+section > header a:hover { background:#124e78; color:#fff; }
+section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+</style>
+
+<!-- _class: cover -->
+<!-- _paginate: false -->
+
+![bg right:44% vertical contain](img/ex/hmi-datacenter-scene-mid.webp)
+![bg contain](img/guide/rb_eva_local_03.webp)
+
+# คาบ 10 รวมทีมในสนาม: IoT App ของฉันเข้า Scene
+
+## Eva Kit + reTerminal + BENTO Scene → ต้นแบบ v0
+
+> **ตั้งชื่อ topic ตามกติกาเดียวกันทุกบอร์ด ตั้งผิดตัวเดียว ข้อความหายเงียบ**
+
+<span class="dev eva">Eva Kit</span> <span class="dev ret">reTerminal</span> <span class="dev scene">BENTO Scene</span>
+
+Embedded Systems Integration · คาบ 10 / 14
+
+---
+
+## วันนี้เราจะได้อะไร
+
+<div class="anim-in" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+<figure style="margin:0"><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic สีเขียว publish ได้ สีส้ม wildcard" style="filter:none;border-radius:8px;width:100%;height:180px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>ด่าน 1</b> topic ทุกตัวผ่านกติกา 7 ข้อ</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/rb_eva_local_03.webp" alt="แผงต่อบอร์ดของ Scene มีบอร์ดสองตัวขึ้นพร้อมกัน" style="filter:none;border-radius:8px;width:100%;height:180px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>ด่าน 2</b> Eva Kit ขึ้นในรายการบอร์ดคู่กับ reTerminal</figcaption></figure>
+<figure style="margin:0"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ ปุ่มรับทราบเตือน" style="filter:none;border-radius:8px;width:100%;height:180px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>ด่าน 3</b> reTerminal เห็นค่าจาก Eva และแตะรับทราบได้</figcaption></figure>
+<figure style="margin:0"><div style="overflow:hidden;height:180px;border-radius:8px;background:#0d1117"><img src="img/guide/rb_eva_local_08.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อขณะมีบอร์ดสองตัว" style="display:block;max-width:none;width:1100px;margin:-484px 0 0 -692px;filter:none"></div><figcaption style="font-size:.66em"><b>ด่าน 4 + บอส</b> รวมแล้วภารกิจเดิมยังผ่าน</figcaption></figure>
+</div>
+
+<div class="timeline">
+<div style="flex:20;background:#546e7a"><b>0:00</b>คลิป<br>บันทึกการแข่ง #2</div>
+<div style="flex:30;background:#5e35b1"><b>0:20</b>โค้ชสาธิต<br>ครบวง</div>
+<div style="flex:45;background:#1e88e5"><b>0:50</b>ด่าน 1–2<br>สัญญา · Eva</div>
+<div style="flex:10;background:#ff9f1c"><b>1:35</b>พัก</div>
+<div style="flex:30;background:#00897b"><b>1:45</b>ด่าน 3–4<br>reTerminal · ภารกิจ</div>
+<div style="flex:20;background:#c62828"><b>2:15</b>บอส<br>v0</div>
+<div style="flex:10;background:#f9a825"><b>2:35</b>DT</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene · ใบงาน sessions/s10-scene-integration/README.md</div>
+
+---
+
+## เริ่มตรงไหนดี เลือกประตูที่ถนัด
+
+<div class="trio anim-in">
+<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ aiot-s10-08 ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>examples/s10_eva_field_node.py</code> ตั้ง <code>SCENE_IP</code> แล้วส่งลง Eva Kit (ภาพนี้คือ <code>aiot-s10-08</code> ที่ไฟล์ของเรายืมวิธีอ่านลูกบิดมา)</figcaption></figure>
+<figure><img src="img/guide/fnd_topic_tree_th.svg" alt="แผนผัง topic ของถังน้ำเล็ก" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "กติกาชื่อ topic" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/ex/hmi-datacenter-scene-mid.webp" alt="จอศูนย์ข้อมูลห้องควบคุม"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ดูจอนี้แล้วบอกตัวเองว่ามันตอบคำถามอะไรให้คนหน้างาน วันนี้จอของเราจะมีค่าจาก Eva Kit เพิ่ม</figcaption></figure>
+</div>
+
+<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดที่สร้าง topic ส่ง และตอบคำสั่งอยู่ตรงไหน (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
+
+<div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+
+---
+
+## ทำไมย้ายเข้าหน้างานแล้วพัง: ข้อความหายแบบไม่มีใครเตือน
+
+<div class="fig">
+<svg viewBox="0 0 1100 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="ข้อความที่ topic ไม่ขึ้นต้นด้วยคำนำหน้าของระบบไปถึง broker แล้วหายเงียบ ส่วนข้อความที่ตั้งชื่อตามกติกาไปถึง reTerminal">
+<g fill="none" stroke-width="3" stroke-dasharray="7 6" stroke="#90a4ae"><path d="M230 90 H440"/><path d="M230 210 H440"/><path d="M660 210 H850"/><path d="M660 90 H780" stroke="#ef9a9a"/></g>
+<rect x="20" y="40" width="210" height="220" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/><text x="125" y="140" font-size="21" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text><text x="125" y="166" font-size="15" fill="#37474f" text-anchor="middle">IoT App คาบ 7</text>
+<rect x="440" y="40" width="220" height="220" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/><text x="550" y="130" font-size="21" font-weight="700" fill="#4527a0" text-anchor="middle">Scene</text><text x="550" y="156" font-size="15" fill="#37474f" text-anchor="middle">broker ของหน้างาน</text><text x="550" y="182" font-size="15" fill="#37474f" text-anchor="middle">คำนำหน้า elder/</text>
+<rect x="850" y="150" width="230" height="110" rx="14" fill="#e0f2f1" stroke="#00897b" stroke-width="3"/><text x="965" y="186" font-size="19" font-weight="700" fill="#00695c" text-anchor="middle">reTerminal</text><text x="965" y="210" font-size="12" font-family="monospace" fill="#37474f" text-anchor="middle">subscribe elder/device/</text><text x="965" y="226" font-size="12" font-family="monospace" fill="#37474f" text-anchor="middle">eva-07/telemetry</text>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.800;0.810;0.970;0.980;1"/><text x="965" y="250" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="middle">ได้รับแล้ว</text></g>
+<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M230 90 H440" keyPoints="0;0;1;1" keyTimes="0;0.040;0.220;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.035;0.045;0.220;0.230;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#c62828" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#c62828" stroke-width="3"/><text y="-22" font-size="13" font-family="monospace" fill="#c62828" text-anchor="middle">bento/team07/telemetry</text></g>
+<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M660 90 H780" keyPoints="0;0;1;1" keyTimes="0;0.260;0.400;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.255;0.265;0.400;0.410;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#c62828" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#c62828" stroke-width="3"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.400;0.410;0.550;0.560;1"/><text x="800" y="80" font-size="17" font-weight="700" fill="#c62828">ไม่มีใคร subscribe</text><text x="800" y="104" font-size="15" fill="#c62828">ข้อความหายเงียบ ไม่มีใครเตือน</text></g>
+<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M230 210 H440" keyPoints="0;0;1;1" keyTimes="0;0.520;0.660;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.515;0.525;0.660;0.670;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#2e7d32" stroke-width="3"/><text y="-22" font-size="13" font-family="monospace" fill="#2e7d32" text-anchor="middle">elder/device/eva-07/telemetry</text></g>
+<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M660 210 H850" keyPoints="0;0;1;1" keyTimes="0;0.680;0.800;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.675;0.685;0.800;0.810;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#2e7d32" stroke-width="3"/></g>
+</svg>
+</div>
+
+<div class="cols">
+<div>
+
+บน `broker.hivemq.com` ตั้งชื่ออะไรก็ได้ ใครก็ส่งได้ หน้างานจริงรับเฉพาะ topic ใต้**คำนำหน้าของระบบ** จากบอร์ดที่จับคู่ และส่งได้เฉพาะหัวข้อที่ได้สิทธิ์
+
+</div>
+<div class="c40">
+<div class="think"><b>ทายก่อน:</b> บอร์ดที่จับคู่เป็นผู้อ่านอย่างเดียว ส่ง <code>elder/gateway/status</code> ครั้งแรก จะเกิดอะไร? <span style="color:#78909c">(ตอบ: ถูกตัดการเชื่อมต่อ)</span></div>
+</div>
+</div>
+
+<div class="credit">คู่มือ BENTO Scene ส่วนที่ 2 "ต่อบอร์ดจริงครั้งแรก" ขั้นที่ 5</div>
+
+---
+
+## ต้นแบบ v0 หน้าตาแบบนี้
+
+<div class="fig">
+<svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:420px" role="img" aria-label="ต้นแบบ v0: Scene ส่งหัวข้อของระบบให้ reTerminal reTerminal ส่ง gateway/status กลับและอ่าน PLC Eva Kit ส่ง telemetry reTerminal ส่ง cmd Eva Kit ตอบ ack">
+<g fill="none" stroke-width="3" stroke-dasharray="7 6"><path d="M290 150 H420" stroke="#90a4ae"/><path d="M420 215 H290" stroke="#90a4ae"/><path d="M290 280 H420" stroke="#b39ddb"/><path d="M820 150 H680" stroke="#90a4ae"/><path d="M680 215 H820" stroke="#90a4ae"/><path d="M820 280 H680" stroke="#90a4ae"/></g>
+<rect x="20" y="70" width="270" height="260" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/><text x="155" y="104" font-size="22" font-weight="700" fill="#4527a0" text-anchor="middle">BENTO Scene</text><text x="155" y="128" font-size="15" fill="#37474f" text-anchor="middle">หน้างาน + กรรมการ</text>
+<rect x="38" y="150" width="234" height="50" rx="10" fill="#fff" stroke="#7e57c2" stroke-width="2"/><text x="155" y="181" font-size="16" font-weight="700" fill="#4527a0" text-anchor="middle">broker · ภารกิจ</text><rect x="38" y="256" width="234" height="50" rx="10" fill="#fff" stroke="#7e57c2" stroke-width="2"/><text x="155" y="287" font-size="16" font-weight="700" fill="#4527a0" text-anchor="middle">PLC · Modbus 5020</text>
+<rect x="420" y="100" width="260" height="210" rx="16" fill="#e0f2f1" stroke="#00897b" stroke-width="4"/><text x="550" y="140" font-size="22" font-weight="700" fill="#00695c" text-anchor="middle">reTerminal</text><text x="550" y="166" font-size="15" fill="#37474f" text-anchor="middle">จอหน้างาน</text><text x="550" y="246" font-size="15" fill="#37474f" text-anchor="middle">รวมค่า ให้คนสั่ง</text><text x="550" y="270" font-size="15" fill="#37474f" text-anchor="middle">รายงาน Scene</text>
+<rect x="820" y="100" width="260" height="210" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/><text x="950" y="140" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text><text x="950" y="166" font-size="15" fill="#37474f" text-anchor="middle">อุปกรณ์หน้างาน</text><text x="950" y="246" font-size="15" fill="#37474f" text-anchor="middle">วัดค่า ตัดสินเอง</text><text x="950" y="270" font-size="15" fill="#37474f" text-anchor="middle">ตอบทุกคำสั่ง</text>
+<rect x="820" y="335" width="260" height="56" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="3" stroke-dasharray="9 6"/><text x="950" y="369" font-size="16" font-weight="700" fill="#e65100" text-anchor="middle">Mobile App · คาบ 11</text>
+<g font-size="13" font-family="monospace" text-anchor="middle"><text x="355" y="140" fill="#e65100">หัวข้อของระบบ</text><text x="355" y="240" fill="#e65100">gateway/status</text><text x="355" y="305" fill="#5e35b1">Modbus</text><text x="750" y="140" fill="#1565c0">…/telemetry</text><text x="750" y="240" fill="#1565c0">…/cmd</text><text x="750" y="305" fill="#1565c0">…/ack</text></g>
+<g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M290 150 H420" keyPoints="0;0;1;1" keyTimes="0;0.030;0.170;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.035;0.170;0.180;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#ef6c00" stroke-width="3"/></g>
+<g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M820 150 H680" keyPoints="0;0;1;1" keyTimes="0;0.080;0.220;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.075;0.085;0.220;0.230;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#1565c0" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#1565c0" stroke-width="3"/></g>
+<g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M420 280 H290" keyPoints="0;0;1;1" keyTimes="0;0.240;0.320;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.235;0.245;0.320;0.330;1"/><circle r="9" fill="#7e57c2"/></g>
+<g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M290 280 H420" keyPoints="0;0;1;1" keyTimes="0;0.330;0.410;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.325;0.335;0.410;0.420;1"/><circle r="9" fill="#b39ddb"/></g>
+<g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M680 215 H820" keyPoints="0;0;1;1" keyTimes="0;0.440;0.580;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.435;0.445;0.580;0.590;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#1565c0" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#1565c0" stroke-width="3"/><text y="-22" font-size="13" font-family="monospace" fill="#1565c0" text-anchor="middle">{"cmd":"ack","id":5}</text></g>
+<g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M820 280 H680" keyPoints="0;0;1;1" keyTimes="0;0.620;0.760;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.615;0.625;0.760;0.770;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#2e7d32" stroke-width="3"/><text y="-22" font-size="13" font-family="monospace" fill="#2e7d32" text-anchor="middle">{"id":5,"ok":1}</text></g>
+<g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M420 215 H290" keyPoints="0;0;1;1" keyTimes="0;0.800;0.940;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.795;0.805;0.940;0.950;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#ef6c00" stroke-width="3"/></g>
+</svg>
+</div>
+
+<span class="dev eva">Eva Kit</span> วัดและตัดสินเอง · <span class="dev ret">reTerminal</span> รวมค่า ให้คนสั่ง รายงาน Scene · <span class="dev scene">Scene</span> เป็นหน้างานและกรรมการ
+
+<div class="credit">สัญญาหัวข้อ v0 จากใบงานข้อ 4.1 · แนวคิดจากคู่มือ BENTO Scene "ใครส่งอะไรให้ใคร"</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:20 – 0:50 · โค้ชสาธิตครบวง + ลองเล่น</div>
+
+# ปูพื้นก่อนลงมือ: กติกาของหน้างาน และของที่สร้างครั้งเดียว
+
+<div class="anim-in">
+<div class="flow"><b>กติกาชื่อ topic<br>ข้อ 1–3</b><i>→</i><b>client id<br>≤ 23 ไบต์</b><i>→</i><b>ชุดหมุนเวียน<br>สร้างครั้งเดียว</b><i>→</i><b>สิทธิ์ตอนจับคู่<br>ข้อ 6</b><i>→</i><b>Modbus + subscribe<br>ข้อ 5 และ 7</b></div>
+<div class="lead">โค้ชรัน s10_eva_field_node.py บน Eva Kit คู่กับ reTerminal หมุนลูกบิดให้เตือน แล้วแตะรับทราบ ให้ดูข้อความวิ่งครบวงในแผงข้อความ MQTT</div>
+<p>แนวคิดจากคู่มือ BENTO Scene (จับคู่บอร์ด กติกาชื่อ topic) และคอร์สเกมคาบพิเศษ (ชุดหมุนเวียน)</p>
+</div>
+
+---
+
+## กติกาชื่อ topic (ข้อ 1–3)
+
+<div class="cols">
+<div class="c40">
+<div class="fig"><img src="img/guide/fnd_topic_tree_th.svg" alt="แผนผัง topic ของถังน้ำเล็ก tiny/ แตกเป็น tank pump vib security online" style="background:#fff;max-height:380px;width:100%;object-fit:contain"></div>
+<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 1 · อ่านจากซ้ายไปขวา</div>
+</div>
+<div>
+
+| # | กติกา | ถูก | ผิด |
+|---|---|---|---|
+| 1 | ขึ้นต้นด้วย `PREFIX` (มี `/` ปิดท้าย) | `elder/device/eva-07/telemetry` | `bento/team07/telemetry` |
+| 2 | `<PREFIX>sys/` สงวนให้ Scene | `elder/device/eva-07/ack` | `elder/sys/eva-07/ack` |
+| 3 | พิมพ์เล็ก ตัวเลข `_` · topic ≤ 127 B · ข้อความถึงบอร์ด ≤ 255 B | `do_mgl` | `DO mg/L` |
+
+<div class="warn"><code>tiny/Tank</code> กับ <code>tiny/tank</code> คือคนละ topic ต่อได้ปกติ แต่<b>ไม่ได้ข้อความเลย</b> · ตอน publish ใช้ wildcard ไม่ได้</div>
+
+</div>
+</div>
+
+<div class="credit">คู่มือฯ ส่วนที่ 1 กติกาของชื่อ topic · ส่วนที่ 2 "ติดตั้งและเปิดครั้งแรก"</div>
+
+---
+
+## ลองเล่น · อ่านรูปชื่อ topic จากแผงข้อความจริง
+
+<div class="play">
+<div>
+<div style="overflow:hidden;width:589px;height:308px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_running.webp" alt="แผงข้อความ MQTT แถว tiny/tank tiny/pump/state และ tiny/device/vb1/ai" style="display:block;max-width:none;width:1080px;margin:-574px 0 0 -13px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene (ขยายจากแผงข้อความ MQTT ของถังน้ำเล็ก)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Scene → ระบบของสายตัวเอง · อ่าน <b>คำนำหน้าหัวข้อ</b> ในแผงต่อบอร์ด</span></li>
+<li><span>แผงข้อความ กดปุ่มสองขีด แล้วไล่อ่านคอลัมน์หัวข้อ</span></li>
+<li><span>หาแถวที่เป็นรูป <code>&lt;PREFIX&gt;device/&lt;ชื่อ&gt;/…</code></span></li>
+<li><span>เทียบกับ topic ใน IoT App คาบ 7 ของเรา</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ทุกแถวขึ้นต้นด้วยคำนำหน้าเดียวกัน และมีแถวอย่าง <code>tiny/device/vb1/ai/…</code> ซึ่งเป็นรูปเดียวกับสัญญา v0 ของเรา</div>
+</div>
+</div>
+
+---
+
+## client id ไม่เกิน 23 ไบต์ และห้ามซ้ำกับบอร์ดอื่น (ข้อ 4)
+
+<div class="fig">
+<svg viewBox="0 0 1100 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:270px" role="img" aria-label="client id สามแบบ 12 ไบต์ 22 ไบต์ ผ่าน 28 ไบต์ เกินเพดาน 23 ไบต์">
+<path d="M882 14 V236" stroke="#c62828" stroke-width="3" stroke-dasharray="8 6"/><text x="882" y="248" font-size="15" font-weight="700" fill="#c62828" text-anchor="middle">เพดาน 23 ไบต์</text>
+<text x="318" y="59" font-size="16" font-family="monospace" fill="#263238" text-anchor="end">elder-eva-07</text>
+<rect x="330" y="38" width="552" height="32" rx="6" fill="#eceff1"/>
+<g transform="translate(330 0)"><g><animateTransform attributeName="transform" type="scale" dur="6s" repeatCount="indefinite" values="0 1;1 1;1 1" keyTimes="0;0.45;1"/><rect x="0" y="38" width="288" height="32" rx="6" fill="#2e7d32"/></g></g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.450;0.460;0.980;0.990;1"/><text x="894" y="60" font-size="17" font-weight="700" fill="#2e7d32">12 ผ่าน</text></g>
+<text x="318" y="125" font-size="16" font-family="monospace" fill="#263238" text-anchor="end">medical_devices-eva-07</text>
+<rect x="330" y="104" width="552" height="32" rx="6" fill="#eceff1"/>
+<g transform="translate(330 0)"><g><animateTransform attributeName="transform" type="scale" dur="6s" repeatCount="indefinite" values="0 1;1 1;1 1" keyTimes="0;0.45;1"/><rect x="0" y="104" width="528" height="32" rx="6" fill="#2e7d32"/></g></g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.450;0.460;0.980;0.990;1"/><text x="894" y="126" font-size="17" font-weight="700" fill="#2e7d32">22 ผ่าน</text></g>
+<text x="318" y="191" font-size="16" font-family="monospace" fill="#263238" text-anchor="end">medical_devices-eva-board-07</text>
+<rect x="330" y="170" width="552" height="32" rx="6" fill="#eceff1"/>
+<g transform="translate(330 0)"><g><animateTransform attributeName="transform" type="scale" dur="6s" repeatCount="indefinite" values="0 1;1 1;1 1" keyTimes="0;0.45;1"/><rect x="0" y="170" width="672" height="32" rx="6" fill="#c62828"/></g></g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.450;0.460;0.980;0.990;1"/><text x="1012" y="192" font-size="17" font-weight="700" fill="#c62828">28 เกิน</text></g>
+</svg>
+</div>
+
+```python
+DEVICE = "eva-07"                     # เลขโต๊ะ ไม่ใช้ชื่อจริงหรือรหัสประจำตัว
+CLIENT = PREFIX[:-1] + "-" + DEVICE   # "elder/" -> "elder-eva-07"
+```
+
+ใช้ได้ A-Z a-z 0-9 `_` `-` · สองบอร์ดใช้ id เดียวกัน broker จะเตะตัวเก่าออก **ผลัดกันหลุดทั้งคาบ**
+
+<div class="credit">examples/s10_eva_field_node.py · คู่มือฯ ส่วนที่ 3 บทที่ 7 ต่อบอร์ด</div>
+
+---
+
+## ชุดหมุนเวียน: สร้างครั้งเดียว ยืมแล้วคืน ไม่สร้างใหม่ระหว่างเล่น
+
+<div class="fig">
+<svg viewBox="0 0 1100 280" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="ชุดหมุนเวียนแปดช่อง สร้างครั้งเดียว ยืมแล้วช่องเป็นสีส้ม คืนแล้วกลับเป็นสีเขียว">
+<rect x="30" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.040;0.050;0.500;0.510;1"/><rect x="30" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="86" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
+<text x="86" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 1</text>
+<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M86 190 L86 20" keyPoints="0;0;1;1" keyTimes="0;0.040;0.500;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.040;0.050;0.490;0.500;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
+<rect x="162" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.120;0.130;0.380;0.390;1"/><rect x="162" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="218" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
+<text x="218" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 2</text>
+<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M218 190 L218 20" keyPoints="0;0;1;1" keyTimes="0;0.120;0.380;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.120;0.130;0.370;0.380;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
+<rect x="294" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.200;0.210;0.700;0.710;1"/><rect x="294" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="350" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
+<text x="350" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 3</text>
+<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M350 190 L350 20" keyPoints="0;0;1;1" keyTimes="0;0.200;0.700;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.200;0.210;0.690;0.700;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
+<rect x="426" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.300;0.310;0.560;0.570;1"/><rect x="426" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="482" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
+<text x="482" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 4</text>
+<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M482 190 L482 20" keyPoints="0;0;1;1" keyTimes="0;0.300;0.560;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.300;0.310;0.550;0.560;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
+<rect x="558" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.440;0.450;0.860;0.870;1"/><rect x="558" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="614" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
+<text x="614" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 5</text>
+<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M614 190 L614 20" keyPoints="0;0;1;1" keyTimes="0;0.440;0.860;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.440;0.450;0.850;0.860;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
+<rect x="690" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.560;0.570;0.800;0.810;1"/><rect x="690" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="746" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
+<text x="746" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 6</text>
+<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M746 190 L746 20" keyPoints="0;0;1;1" keyTimes="0;0.560;0.800;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.560;0.570;0.790;0.800;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
+<rect x="822" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.660;0.670;0.940;0.950;1"/><rect x="822" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="878" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
+<text x="878" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 7</text>
+<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M878 190 L878 20" keyPoints="0;0;1;1" keyTimes="0;0.660;0.940;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.660;0.670;0.930;0.940;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
+<rect x="954" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.740;0.750;0.920;0.930;1"/><rect x="954" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="1010" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
+<text x="1010" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 8</text>
+<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M1010 190 L1010 20" keyPoints="0;0;1;1" keyTimes="0;0.740;0.920;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.740;0.750;0.910;0.920;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
+</svg>
+</div>
+
+<div class="anim-in" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:.7em">
+<div class="quest">ในเกม: กระสุน 8 นัด สร้างตอนเริ่ม · บนบอร์ด: <b>วิดเจ็ตบนจอ</b>สร้างครั้งเดียว แล้วเปลี่ยนแค่ข้อความ</div>
+<div class="quest">ในเกม: ยืม-คืนนัดว่าง · บนบอร์ด: <b>client id เดิม</b>ทุกครั้งที่ต่อใหม่ และบอกลาก่อนออก</div>
+<div class="quest">ในเกม: ชุดเต็ม ยิงไม่ออก · บนบอร์ด: <b>ช่องรับข้อความมีช่องเดียว</b> อ่านให้ทันทุกรอบ</div>
+</div>
+
+<div class="credit">แนวคิดจากคอร์สเกมบนบอร์ด คาบพิเศษ (ชุดหมุนเวียน: บนบอร์ดหน่วยความจำมีจำกัด จองครั้งเดียว ยืม-คืน)</div>
+
+---
+
+## ลองเล่น · ชื่อเดิมกลับมาใช้ได้เมื่อบอกลาก่อนออก
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="จอ aiot-s10-07 ออกกลางคันแล้วกลับมาใหม่ ห้าขั้น และชื่อ eva-team03 ว่างทันทีที่ส่งบอกลา"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s10-07-disconnect-frees-id</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Example Explorer → <code>aiot-s10-07-disconnect-frees-id</code> → Run on Emulator</span></li>
+<li><span>อ่านห้าบรรทัดบนจอ: ต่อ ส่ง ตัด ต่อกลับชื่อเดิม ส่งหลังตัด</span></li>
+<li><span>อ่านบรรทัดล่าง ชื่อว่างเมื่อไร</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> "ชื่อ … ว่างทันทีหลังบอกลา" (<code>disconnect()</code>) แล้วต่อกลับด้วยชื่อเดิมได้ · ไม่ต้องตั้งชื่อใหม่ทุกครั้ง แบบเดียวกับยืม-คืนของชุดหมุนเวียน</div>
+<div class="tip">ในไฟล์ของเรา <code>make_topics()</code> สร้างชื่อ topic ครั้งเดียว และ <code>show()</code> เขียนจอเฉพาะเมื่อค่าเปลี่ยน</div>
+</div>
+</div>
+
+---
+
+## สิทธิ์ตอนจับคู่: ส่งได้เฉพาะหัวข้อที่ติ๊กไว้ (ข้อ 6)
+
+<div class="cols">
+<div class="c55">
+<div style="overflow:hidden;width:540px;height:242px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/rb_reterminal_local_04.webp" alt="ฟอร์มจับคู่บอร์ด บทบาทผู้ควบคุม และรายการหัวข้อที่ให้บอร์ดสั่งงานได้ บอร์ดที่ส่งคำสั่งซึ่งยังไม่ได้รับสิทธิ์จะถูกตัดการเชื่อมต่อ" style="display:block;max-width:none;width:1200px;margin:-370px 0 0 -330px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene (ขยายจากฟอร์ม จับคู่บอร์ด) · หัวข้อในภาพเป็นของระบบสภาพอากาศ</div>
+</div>
+<div>
+<div class="anim-in">
+<p><span class="dev ret">reTerminal</span> ติ๊ก <code>&lt;PREFIX&gt;gateway/status</code> + คำสั่งของชุด + <code>&lt;PREFIX&gt;device/eva-07/cmd</code></p>
+<p><span class="dev eva">Eva Kit</span> ติ๊กหัวข้อที่ส่ง (ถ้ามีในรายการ)</p>
+<p>ส่งนอกสิทธิ์ Scene <b>ตัดการเชื่อมต่อ</b> ทันที</p>
+</div>
+<div class="shot"><img src="img/guide/rb_eva_local_03.webp" alt="แผงต่อบอร์ด บอร์ดสองตัว bento-weather-basic และ eva-weather" style="max-height:200px"></div>
+<div class="credit">สองบอร์ดขึ้นพร้อมกันในรายการ บอร์ด</div>
+</div>
+</div>
+
+---
+
+## Modbus อยู่ที่ reTerminal · subscribe ทีละหัวข้อ (ข้อ 5 และ 7)
+
+<div class="cols">
+<div class="c45">
+<div class="fig"><img src="img/guide/skill_a2_th.svg" alt="wildcard รับคำสั่งของบอร์ดเองกลับมา subscribe clinic/+ แล้ว publish clinic/ack ได้ข้อความตัวเองกลับมา" style="background:#fff;max-height:250px;width:100%;object-fit:contain"></div>
+<div class="credit">คู่มือ BENTO Scene ทักษะ A2 · wildcard จับคำสั่งของคุณเองด้วย</div>
+</div>
+<div>
+
+```python
+# Eva Kit: ไม่มี modbus  -> PLC_PORT = 0
+# reTerminal (ตัวอย่างระดับกลาง)
+PL["c"] = modbus.TCP(PLC_HOST, port=PLC_PORT,
+                     unit=PLC_UNIT, timeout=1.0)
+
+mqtt.subscribe(T_EVA)       # หัวข้อเต็ม ไม่ใช้ elder/#
+listen()                    # อ่านก่อน subscribe ถัดไป
+mqtt.subscribe(T_EVA_ACK)
+```
+
+<div class="anim-in">
+<p><b>ข้อ 5</b> Modbus 5020–5029 อ่านจาก reTerminal เท่านั้น ชุดที่ไม่มี PLC ใช้ <code>PLC_PORT = 0</code></p>
+<p><b>ข้อ 7</b> ไม่ใช้ wildcard บนบอร์ดที่จับคู่ และไม่ subscribe หัวข้อที่ตัวเองส่ง</p>
+</div>
+
+</div>
+</div>
+
+<div class="credit">hmi-machine-control-scene-mid · หัวไฟล์ hmi-datacenter-scene-mid · คู่มือฯ ตอนที่ 31</div>
+
+---
+
+## สัญญาหัวข้อของ v0 (ทุกสายรูปเดียวกัน)
+
+| หัวข้อ | ใคร → ใคร | ข้อมูล (JSON ≤ 255 ไบต์) |
+|---|---|---|
+| `<PREFIX>device/<eva>/telemetry` | Eva → reTerminal, App | `{"dev":"eva-07","seq":12,"level":73,"lvl":1,"alarms":[]}` |
+| `<PREFIX>device/<eva>/cmd` | reTerminal, App → Eva | `{"cmd":"ack","id":5}` |
+| `<PREFIX>device/<eva>/ack` | Eva → ผู้สั่ง | `{"id":5,"ok":1,"why":"acked"}` |
+| หัวข้อของระบบ | Scene → reTerminal | ตามหัวไฟล์ตัวอย่างของสาย |
+| `<PREFIX>gateway/status` | reTerminal → Scene | `alarms` ที่ภารกิจตรวจ |
+
+```python
+def make_topics(who):        # ① สร้างครั้งเดียว ทุกหัวข้อ = PREFIX + ...
+    base = PREFIX + "device/" + who + "/"
+    T["tele"] = base + "telemetry"
+    T["cmd"] = base + "cmd"
+    T["ack"] = base + "ack"
+```
+
+<div class="credit">รูป &lt;PREFIX&gt;device/&lt;รหัส&gt;/… ตรงกับที่ Scene รับผล AI ของบอร์ด (ai_topic() ใน hmi-ai-machine-vibration) · ถ้าจับคู่แล้ว รหัสคือ mqtt.paired()["device_id"]</div>
+
+---
+
+## หัวใจของโค้ด Eva Kit: ต่อ ส่ง รับ แบบตัวอย่าง Scene
+
+<div class="cols">
+<div>
+
+```python
+# link() ใน s10_eva_field_node.py (ย่อ)
+p = hasattr(mqtt, "paired") and mqtt.paired()
+link_id = None if p else CLIENT
+if p and type(p) is dict and p.get("device_id"):
+    L["who"] = p["device_id"]     # ② หัวข้อใช้ชื่อที่จับคู่
+    make_topics(L["who"])
+L["on"] = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)
+if L["on"]:
+    mqtt.subscribe(T["cmd"])      # หัวข้อเดียว ไม่ใช้ wildcard
+    listen()
+
+def send(now_too):   # ③ ยังไม่มีค่าแรก = ไม่ส่ง
+    if not L["live"] or V["value"] is None:
+        return
+```
+
+</div>
+<div class="c40">
+<div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ hmi-elder-care-scene-basic ต้นแบบของ link listen และปุ่มรับทราบ" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · hmi-elder-care-scene-basic ต้นแบบของ link() listen() และปุ่ม</div>
+<div class="anim-in">
+<p style="font-size:.8em">ส่งทุก 5 วินาที <b>และทันทีเมื่อระดับเปลี่ยน</b></p>
+<p style="font-size:.8em">ข้อความยาวเกิน 255 B ไม่ส่ง</p>
+<p style="font-size:.8em">ทุกคำสั่งตอบที่ <code>.../ack</code> พร้อม <code>id</code> เดิม</p>
+</div>
+</div>
+</div>
+
+---
+
+## reTerminal: เพิ่ม Eva Kit เข้าจอเดิม
+
+<div class="cols">
+<div>
+
+```python
+T_EVA = PREFIX + "device/eva-07/telemetry"   # ค่าจาก Eva Kit
+T_EVA_CMD = PREFIX + "device/eva-07/cmd"     # คำสั่งถึง Eva Kit
+T_EVA_ACK = PREFIX + "device/eva-07/ack"     # Eva Kit ตอบผล
+
+# ใน take(topic, d)
+if topic == T_EVA:
+    E["v"] = d.get("level")   # VALUE_KEY เดียวกับฝั่ง Eva
+    E["lvl"] = d.get("lvl")
+    E["at"] = time.ticks_ms()
+
+# ปุ่มรับทราบ (ส่งเมื่อ LIVE เท่านั้น)
+L["n"] += 1
+mqtt.publish(T_EVA_CMD, json.dumps({"cmd": "ack", "id": L["n"]}))
+```
+
+</div>
+<div class="c40">
+<div class="fig"><img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้ ส่งคำสั่ง รอคำตอบ ดูผลจริง" style="background:#fff;max-height:200px;width:100%;object-fit:contain"></div>
+<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 8 · แบบเดียวกับ tiny/pump/cmd → state → tank</div>
+<div class="warn">เขียนโค้ดนี้<b>นอก</b>บรรทัดเครื่องหมายของ HMI Studio · ไม่มี <code>ack</code> ใน 5 วินาที อย่าเชื่อว่าสำเร็จ · <code>ok: 0</code> = Eva ปฏิเสธ</div>
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:50 – 2:35 · ลงสนาม ด่าน 1 → 4 → บอส v0</div>
+
+# ด่านของวันนี้
+
+<div class="lead">ส่วนใหญ่จะติดที่ชื่อ topic กับสิทธิ์ตอนจับคู่ เปิดแผงข้อความ MQTT แล้วไล่ทีละแถว</div>
+
+<div class="flow"><b>ด่าน 1<br>ตรวจสัญญา</b><i>→</i><b>ด่าน 2<br>Eva เข้าหน้างาน</b><i>→</i><b>ด่าน 3<br>reTerminal เห็น Eva</b><i>→</i><b>ด่าน 4<br>ภารกิจยังผ่าน</b><i>→</i><b>บอส<br>v0</b></div>
+
+<div class="budget"><span>ชื่อบอร์ด <b>eva-&lt;เลขโต๊ะ&gt;</b> · <b>ret-&lt;เลขโต๊ะ&gt;</b></span><span>ใบงาน <b>sessions/s10-scene-integration/</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
+
+---
+
+## สายของฉัน: Eva วัดอะไร reTerminal แสดงอะไร
+
+| Eva | สาย · <span class="dev eva">Eva Kit</span> วัด (อิงตัวอย่าง) | `VALUE_KEY` | <span class="dev ret">reTerminal</span> จอฐาน |
+|---|---|---|---|
+| <img src="img/ex/aiot-s07-01-imu-vibration-monitor.webp" alt="จอเฝ้าการสั่นของเครื่องจักร" style="height:48px;filter:none"> | โรงงาน: การสั่น `aiot-s07-01-imu-vibration-monitor` | `vib_rms` | `hmi-machine-control-scene-mid` |
+| <img src="img/ex/hmi-farm-fish-pond.webp" alt="จอบ่อปลา" style="height:48px;filter:none"> | ฟาร์ม: ลูกบิดแทนความชื้นดิน / ออกซิเจน `hmi-farm-fish-pond` | `soil_pct` · `do_pct` | `hmi-farm-scene-mid` |
+| <img src="img/ex/aiot-s06-02-imu-fall-detection.webp" alt="จอตรวจการล้ม" style="height:48px;filter:none"> | ดูแลคน: การล้ม `aiot-s06-02-imu-fall-detection` · ไอ `hmi-ai-cough-monitor` | `fall` · `tilt_deg` | `hmi-healthcare-scene-mid` · `hmi-medical-devices-scene-basic` |
+| <img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอวัดระดับเสียง" style="height:48px;filter:none"> | อาคาร: เสียง `aiot-s08-02-mic-sound-level-meter` · ลูกบิดแทน CO2 | `noise_db` · `co2_ppm` | `hmi-<ชุด>-scene-mid` / `-basic` จากคาบ 9 |
+| <img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอค่าจริงออกจากบอร์ด" style="height:48px;filter:none"> | คลัง/ร้าน: ลูกบิดแทนอุณหภูมิ `aiot-s10-08-real-sensor-leaves-the-board` | `temp_c` · `tilt_deg` | `hmi-logistics-scene-mid` · `hmi-pos-scene-basic` |
+
+<div class="no">ตัวอย่าง Edge AI ส่วนใหญ่ทดสอบใน Emulator เท่านั้น จอต้องบอก "ยังไม่มีผล" จนกว่าผลแรกจะมา และบอกที่มาทุกครั้ง</div>
+
+---
+
+## ด่าน 1 อุ่นเครื่อง · ตรวจสัญญาของ IoT App ตัวเอง
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic" style="max-height:215px"></div>
+<div class="shot"><img src="img/ex/aiot-s10-02-payload-shape.webp" alt="จอเทียบขนาด payload" style="max-height:215px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · ทวนวิธีตั้งชื่อจากคาบ 4 สองไฟล์นี้ไม่ต่อเน็ต</div>
+</div>
+<div>
+<p><b>เปิด</b> โค้ด IoT App คาบ 7 ของตัวเอง</p>
+<ol class="steps">
+<li><span>จดทุก <code>publish(</code> <code>subscribe(</code> <code>client_id=</code> <code>PLC_PORT</code> ลงใบงาน dt-4 ข้อ 2</span></li>
+<li><span>เทียบกติกา 7 ข้อทีละแถว ติ๊กผ่านหรือไม่ผ่าน</span></li>
+<li><span>เขียนชื่อใหม่ทุกตัวที่ไม่ผ่าน ตามสัญญา v0</span></li>
+<li><span>นับความยาว client id ทีละตัวอักษร</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ตาราง topic ครบทุกหัวข้อที่โค้ดใช้ ทุกแถวผ่าน 7 กติกา และโค้ชสุ่มชี้ 2 แถวแล้วบอกได้ว่าใครส่ง ใครรับ</div>
+</div>
+</div>
+
+<div class="tip">① topic ที่ต่อสตริงหลายชั้น ให้ <code>print()</code> ออกมาดู ② <code>PREFIX[:-1]</code> คือคำนำหน้าที่ตัด <code>/</code> ท้ายออก ③ ลอกรูปจากตารางสัญญา v0</div>
+
+---
+
+## ด่าน 2 Eva Kit เป็นอุปกรณ์หน้างาน
+
+<div class="play">
+<div>
+<div style="overflow:hidden;width:333px;height:204px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/rb_eva_local_08.webp" alt="รายการบอร์ดในแผงต่อบอร์ด bento-weather-basic ต่ออยู่ และ eva-weather ต่อแล้ว" style="display:block;max-width:none;width:2040px;margin:-348px 0 0 -24px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene (ขยายจากรายการ บอร์ด) · ผ่านแล้วต้องเห็นชื่อ Eva Kit ของคุณตรงนี้</div>
+<div class="shot"><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จออ่านค่าจริงจากลูกบิดแล้วส่งออก" style="max-height:180px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s10-08 ที่ไฟล์ของเรายืมวิธีอ่านลูกบิดมา</div>
+</div>
+<div>
+<p><b>เปิด</b> <code>examples/s10_eva_field_node.py</code></p>
+<ol class="steps">
+<li><span><b>จับคู่บอร์ด</b> <code>eva-&lt;เลขโต๊ะ&gt;</code> ผู้ควบคุม → TERMINAL <code>mqtt.pair(..., timeout_ms=120000)</code> → <b>รับเข้า</b></span></li>
+<li><span>แก้ส่วน 1: <code>DEVICE</code> <code>VALUE_KEY</code> <code>VALUE_TH</code> <code>UNIT</code> และเกณฑ์ ตามสาย</span></li>
+<li><span>วาง 5 บรรทัด → Program to Device → <b>SIM → LIVE</b></span></li>
+<li><span>ตัวกรอง <b>บอร์ด</b> หาแถว <code>…/telemetry</code> หมุนลูกบิดข้ามเกณฑ์ ดู <code>lvl</code></span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> telemetry มาจาก<b>บอร์ด</b>ทุกราว 5 วินาที และทันทีเมื่อระดับเปลี่ยน · ชื่อ Eva Kit ขึ้นในรายการบอร์ด</div>
+</div>
+</div>
+
+<div class="tip">① ค้าง SIM = <code>SCENE_IP</code> ว่าง หรือ Wi-Fi คนละวง ② หลุดตอนส่งแถวแรก = Scene ไม่ให้สิทธิ์หัวข้อนี้ จดข้อความแล้วบอกโค้ช ③ <code>AttributeError</code> คำว่า pair = เฟิร์มแวร์ยังเก่า</div>
+
+---
+
+## ด่าน 3 reTerminal เห็น Eva Kit และสั่งได้ 1 คำสั่ง
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ ปุ่มรับทราบเตือน" style="max-height:230px"></div>
+<div style="overflow:hidden;width:540px;height:150px;border-radius:10px;border:1px solid #cfd8dc;margin:.3em auto 0"><img src="img/guide/rb_reterminal_local_04.webp" alt="รายการหัวข้อที่ให้บอร์ดสั่งงานได้ ติ๊กหัวข้อคำสั่ง" style="display:block;max-width:none;width:1200px;margin:-462px 0 0 -330px;filter:none"></div>
+<div class="credit">บน: แบบ ack() ใน hmi-elder-care-scene-basic (BENTO Emulator) · ล่าง: ติ๊กหัวข้อตอนจับคู่ (BENTO Scene)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>จับคู่ reTerminal ใหม่ ติ๊ก <code>&lt;PREFIX&gt;device/eva-&lt;เลขโต๊ะ&gt;/cmd</code> เพิ่ม</span></li>
+<li><span>เพิ่ม <code>T_EVA</code> <code>T_EVA_CMD</code> <code>T_EVA_ACK</code> การ subscribe, <code>take()</code> และปุ่มรับทราบ</span></li>
+<li><span>วางการ์ดค่าจาก Eva ใน HMI Studio → Generate</span></li>
+<li><span>หมุนลูกบิดถึงอันตราย → แตะรับทราบบน reTerminal</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> การ์ดเปลี่ยนภายใน 5 วินาที · Eva ขึ้น "รับทราบแล้ว" · แผงข้อความมี <code>…/cmd</code> แล้ว <code>…/ack</code> ที่ <code>id</code> ตรงกัน</div>
+</div>
+</div>
+
+<div class="tip">① การ์ดไม่ขยับ = สะกด topic ไม่ตรงตัวต่อตัว เทียบกับแถวในแผงข้อความ ② หลุดตอนแตะ = ไม่ได้ติ๊ก <code>…/cmd</code> ③ ดูแบบ <code>ack()</code> ใน <code>hmi-elder-care-scene-basic</code></div>
+
+---
+
+## ด่าน 4 รวมแล้วกรรมการยังให้ผ่าน
+
+<div class="play">
+<div>
+<div style="overflow:hidden;width:563px;height:178px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/rb_eva_local_08.webp" alt="แท็บภารกิจผ่านครบทุกข้อใน 0.6 วินาที บอร์ดรายงานสัญญาณเตือน storm" style="display:block;max-width:none;width:1560px;margin:-686px 0 0 -982px;filter:none"></div>
+<div style="overflow:hidden;width:563px;height:126px;border-radius:10px;border:1px solid #cfd8dc;margin-top:10px"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ ข้อ 9 ถึง 13" style="display:block;max-width:none;width:590px;margin:-628px 0 0 -14px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene · บน: ภารกิจผ่านตอนมีสองบอร์ด (ระบบสภาพอากาศในคู่มือ) · ล่าง: รายงานตรวจ 13 ข้อ</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Eva + reTerminal LIVE พร้อมกัน → <b>เริ่ม</b> ภารกิจเดิมคาบ 9</span></li>
+<li><span>ชุดที่มี PLC: การ์ด <b>บอร์ดอ่าน PLC</b> ยังนับเพิ่มระหว่างภารกิจ</span></li>
+<li><span>ตรวจ 13 ข้อ ทั้งไฟล์ reTerminal และไฟล์ Eva Kit</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ภารกิจ<b>ผ่าน</b>ขณะ Eva ส่งค่าอยู่ · 13 ข้อของ reTerminal ไม่แย่กว่าคาบ 9 · ไฟล์ Eva ผ่านข้อ 1, 3, 6, 7, 8</div>
+</div>
+</div>
+
+<div class="tip">① เคยผ่านแต่ตอนนี้ไม่ผ่าน มักเพราะลูปช้าจนอ่าน MQTT ไม่ทัน เรียก <code>listen()</code> หลัง subscribe ทุกครั้ง อย่า sleep นาน ② ข้อ 2 FAIL = topic ไม่ได้ขึ้นต้นด้วย <code>PREFIX +</code> ③ ข้อ 5 FAIL = ป้ายเริ่มต้นไม่มี "ยังไม่มีข้อมูล / No data yet"</div>
+
+---
+
+## ด่านบอส (ระดับ 5) · ต้นแบบ v0 สามชิ้นขึ้นพร้อมกัน
+
+<div class="play">
+<div>
+<div class="fig">
+<svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:240px" role="img" aria-label="ต้นแบบ v0: Scene ส่งหัวข้อของระบบให้ reTerminal reTerminal ส่ง gateway/status กลับและอ่าน PLC Eva Kit ส่ง telemetry reTerminal ส่ง cmd Eva Kit ตอบ ack">
+<g fill="none" stroke-width="3" stroke-dasharray="7 6"><path d="M290 150 H420" stroke="#90a4ae"/><path d="M420 215 H290" stroke="#90a4ae"/><path d="M290 280 H420" stroke="#b39ddb"/><path d="M820 150 H680" stroke="#90a4ae"/><path d="M680 215 H820" stroke="#90a4ae"/><path d="M820 280 H680" stroke="#90a4ae"/></g>
+<rect x="20" y="70" width="270" height="260" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/><text x="155" y="104" font-size="22" font-weight="700" fill="#4527a0" text-anchor="middle">BENTO Scene</text><text x="155" y="128" font-size="15" fill="#37474f" text-anchor="middle">หน้างาน + กรรมการ</text>
+<rect x="38" y="150" width="234" height="50" rx="10" fill="#fff" stroke="#7e57c2" stroke-width="2"/><text x="155" y="181" font-size="16" font-weight="700" fill="#4527a0" text-anchor="middle">broker · ภารกิจ</text><rect x="38" y="256" width="234" height="50" rx="10" fill="#fff" stroke="#7e57c2" stroke-width="2"/><text x="155" y="287" font-size="16" font-weight="700" fill="#4527a0" text-anchor="middle">PLC · Modbus 5020</text>
+<rect x="420" y="100" width="260" height="210" rx="16" fill="#e0f2f1" stroke="#00897b" stroke-width="4"/><text x="550" y="140" font-size="22" font-weight="700" fill="#00695c" text-anchor="middle">reTerminal</text><text x="550" y="166" font-size="15" fill="#37474f" text-anchor="middle">จอหน้างาน</text><text x="550" y="246" font-size="15" fill="#37474f" text-anchor="middle">รวมค่า ให้คนสั่ง</text><text x="550" y="270" font-size="15" fill="#37474f" text-anchor="middle">รายงาน Scene</text>
+<rect x="820" y="100" width="260" height="210" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/><text x="950" y="140" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text><text x="950" y="166" font-size="15" fill="#37474f" text-anchor="middle">อุปกรณ์หน้างาน</text><text x="950" y="246" font-size="15" fill="#37474f" text-anchor="middle">วัดค่า ตัดสินเอง</text><text x="950" y="270" font-size="15" fill="#37474f" text-anchor="middle">ตอบทุกคำสั่ง</text>
+<rect x="820" y="335" width="260" height="56" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="3" stroke-dasharray="9 6"/><text x="950" y="369" font-size="16" font-weight="700" fill="#e65100" text-anchor="middle">Mobile App · คาบ 11</text>
+<g font-size="13" font-family="monospace" text-anchor="middle"><text x="355" y="140" fill="#e65100">หัวข้อของระบบ</text><text x="355" y="240" fill="#e65100">gateway/status</text><text x="355" y="305" fill="#5e35b1">Modbus</text><text x="750" y="140" fill="#1565c0">…/telemetry</text><text x="750" y="240" fill="#1565c0">…/cmd</text><text x="750" y="305" fill="#1565c0">…/ack</text></g>
+<g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M290 150 H420" keyPoints="0;0;1;1" keyTimes="0;0.030;0.170;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.035;0.170;0.180;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#ef6c00" stroke-width="3"/></g>
+<g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M820 150 H680" keyPoints="0;0;1;1" keyTimes="0;0.080;0.220;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.075;0.085;0.220;0.230;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#1565c0" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#1565c0" stroke-width="3"/></g>
+<g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M420 280 H290" keyPoints="0;0;1;1" keyTimes="0;0.240;0.320;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.235;0.245;0.320;0.330;1"/><circle r="9" fill="#7e57c2"/></g>
+<g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M290 280 H420" keyPoints="0;0;1;1" keyTimes="0;0.330;0.410;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.325;0.335;0.410;0.420;1"/><circle r="9" fill="#b39ddb"/></g>
+<g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M680 215 H820" keyPoints="0;0;1;1" keyTimes="0;0.440;0.580;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.435;0.445;0.580;0.590;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#1565c0" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#1565c0" stroke-width="3"/><text y="-22" font-size="13" font-family="monospace" fill="#1565c0" text-anchor="middle">{"cmd":"ack","id":5}</text></g>
+<g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M820 280 H680" keyPoints="0;0;1;1" keyTimes="0;0.620;0.760;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.615;0.625;0.760;0.770;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#2e7d32" stroke-width="3"/><text y="-22" font-size="13" font-family="monospace" fill="#2e7d32" text-anchor="middle">{"id":5,"ok":1}</text></g>
+<g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M420 215 H290" keyPoints="0;0;1;1" keyTimes="0;0.800;0.940;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.795;0.805;0.940;0.950;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#ef6c00" stroke-width="3"/></g>
+</svg>
+</div>
+<div class="shot"><img src="img/guide/rb_eva_local_03.webp" alt="บอร์ดสองตัวขึ้นในรายการพร้อมกัน" style="max-height:170px"></div>
+<div class="credit">สาธิต 2 นาที เปิดแผงข้อความ MQTT ไว้ตลอด · ภาพจาก BENTO Scene</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Scene เดิน · reTerminal LIVE · Eva LIVE (สองชื่อในรายการบอร์ด)</span></li>
+<li><span>เกิดเหตุ 2 ทาง: เหตุขัดข้องใน Scene <b>และ</b>หมุนลูกบิดบน Eva จนอันตราย</span></li>
+<li><span>reTerminal แสดงทั้งสองเหตุ แตะรับทราบ แล้ว Eva ตอบ <code>ack</code></span></li>
+<li><span>รีเซ็ตระบบ ทุกจอกลับปกติ · ชี้ใน dt-4 ว่าแต่ละขั้นวิ่งผ่านหัวข้อไหน</span></li>
+</ol>
+<div class="boss"><b>ผ่านเมื่อ:</b> ครบทุกขั้นใน 2 นาที และ dt-4 ข้อ 1, 2 และเช็กลิสต์ v0 ข้อ 1, 2, 3, 5</div>
+</div>
+</div>
+
+<div class="tip">① ซ้อมคนเดียว 1 รอบพร้อมจับเวลา ② ขั้นไหนพัง บอกได้ว่าพังตรงไหนและเห็นจากแถวไหน ยังนับว่าเข้าใจระบบ ③ ให้เพื่อนสายเดียวกันช่วยดูแผงข้อความระหว่างซ้อม</div>
+
+---
+
+## ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+
+<div class="trio">
+<figure><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น"><figcaption><b>ลับ 1</b> <span class="dev eva">Eva</span> ผล AI ขึ้นป้าย: ส่งไป <code>&lt;PREFIX&gt;device/&lt;รหัส&gt;/ai/inference</code> ตาม <code>ai_payload()</code> เปิดสวิตช์ในตัวจำลองอุปกรณ์ อธิบายแท็ก <b>ลิงก์ยังไม่ยืนยัน</b></figcaption></figure>
+<figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="จอ heartbeat และ alert"><figcaption><b>ลับ 2</b> <span class="dev ret">reTerminal</span> รู้เมื่อ Eva เงียบ: ไม่มี telemetry เกิน 15 วินาที ขึ้น "Eva Kit ขาดการติดต่อ" (อิง <code>aiot-s12-04</code> และ <code>aiot-s12-05</code>)</figcaption></figure>
+<figure><img src="img/ex/aiot-s04-13-confirm-before-acting.webp" alt="จอสั่งของจริงต้องยืนยันก่อน"><figcaption><b>ลับ 3</b> คำสั่งที่สอง <code>{"cmd":"set","warn":60,"id":n}</code> พร้อมหน้าต่างยืนยันก่อนส่ง แสดงผลจาก <code>…/ack</code></figcaption></figure>
+</div>
+
+<div class="credit">ภาพจาก BENTO Emulator · hmi-ai-machine-vibration · aiot-s12-04-heartbeat-and-alert · aiot-s04-13-confirm-before-acting</div>
+
+---
+
+## ติดขัด? อาการที่เจอบ่อย
+
+| อาการ | ลองทำ |
+|---|---|
+| Eva Kit ค้าง SIM | `SCENE_IP` ว่าง · Wi-Fi คนละวง · ต่อจากการ์ด Wi-Fi Setting ใหม่ |
+| สองบอร์ดผลัดกันหลุด | client id ซ้ำ (กติกาข้อ 4) |
+| reTerminal ไม่เห็นค่าจาก Eva | สะกด topic ไม่ตรง · ลืม `listen()` หลัง subscribe |
+| แตะรับทราบแล้ว reTerminal หลุด | ไม่ได้ติ๊ก `…/cmd` ตอนจับคู่ |
+| มี `…/cmd` แต่ไม่มี `…/ack` | Eva ไม่ได้ subscribe `…/cmd` หรือ JSON ผิด (ดู `L["bad"]`) |
+| ภารกิจเคยผ่านแต่ตอนนี้ไม่ผ่าน | ลูปช้าลงจนอ่านไม่ทัน · ฟังก์ชันส่งคำเตือนเดิมถูกลบ |
+| `ImportError: modbus` บน Eva | ย้ายการอ่าน PLC ไป reTerminal |
+
+<div class="warn">ข้อมูลหาย จอต้องขึ้น "ไม่ทราบ" หรือ "ยังไม่มีข้อมูล / No data yet" <b>ห้ามขึ้น 0</b></div>
+
+---
+
+## Design Thinking: Prototype
+
+<div class="cols">
+<div>
+<div class="dt">
+
+ใบงาน `design-thinking/dt-4-prototype_th.md`
+
+1. **ผังข้อมูล:** เติมชื่อ topic จริง (ช่อง Mobile App ไว้คาบ 11)
+2. **ตาราง topic:** ใช้ตารางจากด่าน 1
+3. **เช็กลิสต์ v0:** ติ๊กตามที่สาธิตในด่านบอส
+4. **สิ่งที่ยังปลอมอยู่:** ลูกบิดแทนเซนเซอร์ · ภารกิจแทนเหตุจริง · ผล AI ยังทดสอบใน Emulator
+5. **1 ประโยค:** "ต้นแบบ v0 ช่วย __(คน)__ ให้รู้ __(อะไร)__ เร็วขึ้นจาก __ เป็น __"
+
+</div>
+</div>
+<div class="c40">
+<div class="fig"><img src="img/guide/fnd_bigpicture_th.svg" alt="ผังข้อมูล ใครส่งอะไรให้ใคร" style="background:#fff;max-height:240px;width:100%;object-fit:contain"></div>
+<div class="tip">ต้นแบบ v0 หยาบได้ ขอให้ข้อมูลผ่านครบ 1 เส้นทาง และเรารู้ว่าส่วนไหนยังปลอม</div>
+</div>
+</div>
+
+---
+
+## บันทึกการแข่ง #3 (ส่งก่อนคาบ 11)
+
+<div class="cols">
+<div>
+<div class="clip">
+
+**1–2 นาที แนวตั้ง 9:16**
+
+"ต้นแบบ v0 ของฉัน: ค่าจากหน้างานขึ้นจอ แล้วคำสั่งส่งกลับไปที่บอร์ด"
+
+- Eva Kit, reTerminal และ Scene ขึ้นพร้อมกันจริง
+- ชี้ topic 1 ตัวในแผงข้อความ MQTT แล้วอธิบายว่าใครส่งใครรับ
+- จุดที่ตัวเองแก้ 1 จุด เช่น ชื่อ topic ที่เคยผิดกติกา
+
+</div>
+</div>
+<div class="c40">
+<div class="shot"><img src="img/guide/rb_eva_local_03.webp" alt="บอร์ดสองตัวขึ้นในรายการพร้อมกัน" style="max-height:260px"></div>
+<div class="credit">สองชื่อในรายการบอร์ดแบบนี้ ต้องเห็นในคลิป · กติกาเต็ม clips/README_th.md</div>
+</div>
+</div>
+
+---
+
+## สรุปหลังเกม (5 นาที)
+
+```
+s10 | ด่าน _/5 | มั่นใจ _/5 | v0: Eva ☐ reTerminal ☐ Scene ☐ ภารกิจ ☐ | ติด: ________ | คาบหน้าจะลอง: ________
+```
+
+<div class="cols">
+<div>
+
+**วันนี้ได้อะไร**
+
+<div class="anim-in">
+<p>กติกา 7 ข้อที่ทุกบอร์ดในหน้างานต้องทำตาม</p>
+<p>สร้างครั้งเดียว ใช้ซ้ำ: topic วิดเจ็ต และ client id</p>
+<p>คำสั่งต้องมี <code>id</code> และ <code>ack</code></p>
+<p>รวมระบบแล้วต้องพิสูจน์ว่าของเดิมยังผ่าน</p>
+</div>
+
+</div>
+<div class="c45">
+
+**คาบหน้า (คาบ 11)**
+
+**Mobile App ฝั่งผู้จัดการ:** เว็บแอปบนมือถือที่รับค่าจริงจากหัวข้อของเรา และสั่งได้ 1 คำสั่งอย่างปลอดภัย
+
+<div class="tip">ก่อนคาบหน้า: เขียนว่าผู้จัดการของหน้างานเราอยากรู้อะไร 3 อย่าง</div>
+
+</div>
+</div>

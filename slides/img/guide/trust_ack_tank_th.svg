@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" width="1600" height="500" font-family="IBM Plex Sans Thai, IBM Plex Sans, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#56615b"/></marker><marker id="r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#C8461B"/></marker></defs>
+<text x="24" y="32" font-size="18" font-weight="700" fill="#1c2420" text-anchor="start">รับทราบ ไม่เท่ากับ แก้</text>
+<rect id="box-s0" x="24" y="54" width="240" height="116" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="36" y="80" font-size="14" font-weight="700" fill="#1c2420" text-anchor="start">เหตุเกิด</text>
+<text x="36" y="104" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">แถบเตือนขึ้นเหนือภาพ</text>
+<text x="36" y="126" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">โล่บนภาพกะพริบ</text>
+<text x="36" y="148" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">ปุ่มรูปโล่: แดง 1 รอรับทราบ 1</text>
+<line id="next-0" data-from="box-s0" data-to="box-s1" x1="264" y1="112" x2="271.8" y2="112" stroke="#56615b" stroke-width="2" marker-end="url(#a)"/>
+<rect id="box-s1" x="276" y="54" width="240" height="116" rx="8" fill="#fbeee8" stroke="#C8461B" stroke-width="1.6"/>
+<text x="288" y="80" font-size="14" font-weight="700" fill="#C8461B" text-anchor="start">กด รับทราบ</text>
+<text x="288" y="104" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">แถบหาย โล่บนภาพหยุดกะพริบ</text>
+<text x="288" y="126" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">ปุ่มรูปโล่ยังแดง 1</text>
+<text x="288" y="148" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">เพราะปัญหายังอยู่</text>
+<line id="next-1" data-from="box-s1" data-to="box-s2" x1="516" y1="112" x2="523.8" y2="112" stroke="#56615b" stroke-width="2" marker-end="url(#a)"/>
+<rect id="box-s2" x="528" y="54" width="240" height="116" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="540" y="80" font-size="14" font-weight="700" fill="#1c2420" text-anchor="start">ต่ออายุใบรับรอง (จำลอง)</text>
+<text x="540" y="104" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">แถวของ VT-1 หายไป</text>
+<text x="540" y="126" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">อันตราย 0 ปกติ 1</text>
+<text x="540" y="148" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">ปุ่มรูปโล่: ปกติทั้งหมด</text>
+<text x="24" y="214" font-size="12.5" font-weight="400" fill="#8a4e00" text-anchor="start">ปุ่มรูปโล่เปลี่ยนเป็น ปกติทั้งหมด ต่อเมื่อแก้ปัญหาแล้วเท่านั้น</text>
+</svg>

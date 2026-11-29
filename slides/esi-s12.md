@@ -1,0 +1,710 @@
+---
+marp: true
+theme: default
+paginate: true
+transition: fade
+header: "[หน้าหลักคอร์ส](../index.html)"
+title: "คาบ 12 สปรินต์ MVP + ให้ผู้ใช้ลอง · Embedded Systems Integration"
+---
+
+<!-- fit-css -->
+<style>
+section { font-size: 24px; padding: 40px 52px; justify-content: flex-start; }
+section h1 { font-size: 1.45em; line-height: 1.12; margin: 0 0 .22em; }
+section h2 { font-size: 1.12em; margin: .15em 0; }
+section h3 { font-size: 1.0em; margin: .12em 0; }
+section p, section li { margin: .16em 0; line-height: 1.32; }
+section img { max-width: 100%; height: auto; }
+section svg { max-height: 330px; width: 100%; }
+section table { font-size: .78em; }
+section pre { font-size: .70em; line-height: 1.32; background:#0d1117; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:12px 16px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787}
+section blockquote { margin: .25em 0; font-size: .92em; }
+section p > img + img { margin-left: 10px; }
+section { overflow-y: auto; overflow-x: hidden; }
+section::-webkit-scrollbar { width: 11px; }
+section::-webkit-scrollbar-thumb { background:#4a90d9; border-radius:6px; }
+section::-webkit-scrollbar-track { background:rgba(0,0,0,.06); }
+section img{filter:drop-shadow(0 3px 12px rgba(0,0,0,.5))}
+section.cover{background-color:#0b1426}
+section.cover *{color:#fff !important}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover li,section.cover strong,section.cover em,section.cover blockquote,section.cover div{text-shadow:0 2px 9px rgba(0,0,0,.92),0 0 3px rgba(0,0,0,.8)}
+section.cover blockquote{border-left:4px solid rgba(120,200,255,.6) !important;background:rgba(13,17,23,.55) !important;border-radius:6px;padding:.3em .6em}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover blockquote{max-width:60%}
+section.cover img{filter:none}
+
+/* ---- ESI: สีประจำคอร์ส (หน้างานอุตสาหกรรม) ---- */
+section.sec { background: linear-gradient(135deg,#0b1f3a 0%,#124e78 55%,#1aa39a 100%); color:#fff; justify-content:center; }
+section.sec h1 { font-size: 2.1em; color:#fff; }
+section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
+section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
+section.sec a { color:#fff; text-decoration:underline; }
+section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+.chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
+.chal b { color:#bf360c; }
+section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
+.cols { display:flex; gap:20px; align-items:flex-start; }
+.cols > div { flex:1; min-width:0; }
+.c40 { flex:0 0 40% !important; } .c45 { flex:0 0 45% !important; } .c55 { flex:0 0 55% !important; } .c60 { flex:0 0 60% !important; }
+.cap { font-size:.5em; color:#78909c; line-height:1.3; margin-top:.15em; }
+.shot img { border-radius:8px; filter:drop-shadow(0 3px 10px rgba(0,0,0,.35)); }
+.goal { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin:.2em 0; font-size:.86em; }
+.think { background:#fff8e1; border-left:6px solid #f5a623; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.warn { background:#ffebee; border-left:6px solid #e53935; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.try { font-size:.84em; }
+.tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.tile { background:#f6faf5; border:2px solid #cfe3c9; border-radius:12px; padding:8px 10px; font-size:.6em; line-height:1.3; }
+.tile img { width:100%; height:128px; object-fit:cover; border-radius:8px; filter:none; }
+.tile b.t { display:block; font-size:1.25em; color:#1b5e20; margin:.2em 0; }
+.chip { display:inline-block; border-radius:999px; padding:0 8px; margin:2px 2px 0 0; color:#fff; font-size:.92em; }
+.chip.s { background:#1e88e5; } .chip.d { background:#8e24aa; } .chip.a { background:#2e7d32; } .chip.r { background:#607d8b; }
+.vid { display:flex; gap:14px; align-items:flex-start; background:#f3f6fb; border:1px solid #d6deea; border-radius:10px; padding:8px 10px; margin:.25em 0; }
+.vid iframe { flex:0 0 auto; border-radius:6px; }
+.vid div { font-size:.64em; line-height:1.35; }
+.vid b { font-size:1.08em; }
+.timeline { display:flex; gap:4px; margin:.3em 0 .5em; }
+.timeline div { border-radius:8px; padding:6px 6px; color:#fff; font-size:.52em; line-height:1.25; text-align:center; }
+.timeline div b { display:block; font-size:1.25em; }
+.pill { display:inline-block; background:#263238; color:#fff; border-radius:6px; padding:0 7px; font-family:monospace; font-size:.9em; }
+.kbd { display:inline-block; border:2px solid #455a64; border-bottom-width:4px; border-radius:6px; padding:0 7px; font-weight:700; }
+.big { font-size:1.35em; font-weight:700; }
+.src { font-size:.48em; color:#78909c; }
+
+/* ---- Special Session: การ์ดหลักการ ---- */
+.rule { background:#fffdf5; border:3px solid #f5a623; border-radius:18px; padding:.5em 1em; margin:.4em 0; font-size:1.25em; font-weight:700; line-height:1.4; color:#5d4037; box-shadow:0 4px 18px rgba(0,0,0,.12); }
+.p1 { color:#1565c0; } .p2 { color:#6a1b9a; } .p3 { color:#1b5e20; } .p4 { color:#e65100; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.card { border-radius:12px; padding:10px 12px; font-size:.72em; line-height:1.35; color:#fff; }
+.card b { display:block; font-size:1.3em; margin-bottom:.2em; }
+.card a { color:#fff; text-decoration:underline; }
+.no { background:#eceff1; border-left:6px solid #78909c; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; color:#455a64; }
+/* ---- หน้าเปิดส่วน/กิจกรรม: หลักการ · ขั้นตอน · เวลา · ไฟล์ (รูปแบบเดียวกันทุกคาบ) ---- */
+section.sec .when { font-weight:700; }
+.lead { background:rgba(255,255,255,.15); border-left:6px solid #ffd54f; border-radius:10px; padding:.22em .8em; margin:.15em 0 .5em; font-size:1.02em; font-weight:700; line-height:1.35; color:#fff; }
+.flow { display:flex; align-items:center; gap:8px; margin:.15em 0 .5em; }
+.flow b { flex:1 1 0; min-width:0; background:#fff; color:#1b5e20; border-radius:10px; padding:.32em .45em; text-align:center; font-size:.68em; line-height:1.25; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+.flow i { flex:0 0 auto; font-style:normal; font-weight:700; color:#ffd54f; font-size:.95em; }
+.budget { display:flex; flex-wrap:wrap; gap:8px; margin:.1em 0 .45em; }
+.budget span { background:rgba(0,0,0,.28); color:#fff; border-radius:999px; padding:.08em .8em; font-size:.66em; white-space:nowrap; }
+.budget b { color:#ffd54f; }
+.files { display:grid; grid-template-columns:1fr 1fr; gap:4px 28px; background:#fff; color:#263238; border:2px solid #cfe3c9; border-radius:12px; padding:.45em .95em .55em; margin:.3em 0 .2em; font-size:.66em; line-height:1.5; box-shadow:0 3px 12px rgba(0,0,0,.18); }
+.files.one { grid-template-columns:1fr; }
+.files.page { font-size:.7em; line-height:1.6; padding:.6em 1.1em .7em; }
+.files .fh { font-weight:700; color:#1b5e20; border-bottom:2px solid #cfe3c9; margin-bottom:.2em; }
+.files .fh.hw { color:#8d6e63; border-color:#eadfd6; }
+.files .fh.lap { color:#37474f; border-color:#dfe5e8; margin-top:.45em; }
+.files .f span { color:#607d8b; }
+section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:700; text-decoration:none; }
+section .files .hw ~ .f a { color:#6d4c41; }
+.tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
+
+/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+.quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
+.quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
+.boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
+.coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
+.dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
+/* ---- v2: ภาพหน้าจอจริง ลองเล่น และแอนิเมชัน ---- */
+.shot { margin:.2em 0; } .shot img { display:block; margin:0 auto; border-radius:10px; border:1px solid #cfd8dc; filter:drop-shadow(0 4px 14px rgba(0,0,0,.28)); }
+.shot.fit img { max-height:380px; } .shot.tall img { max-height:440px; }
+.fig { text-align:center; } .fig img, .fig svg { max-height:360px; filter:none; }
+.credit { font-size:.46em; color:#78909c; text-align:right; margin-top:.2em; }
+.play { display:grid; grid-template-columns:1.25fr 1fr; gap:22px; align-items:start; }
+.play .steps { counter-reset:st; list-style:none; padding:0; margin:0; font-size:.8em; }
+.play .steps li { counter-increment:st; display:flex; gap:10px; margin:.32em 0; }
+.play .steps li::before { content:counter(st); flex:0 0 1.5em; height:1.5em; border-radius:50%; background:#124e78; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.85em; }
+.play .see { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin-top:.4em; font-size:.78em; }
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.duo figure, .trio figure { margin:0; } .duo img, .trio img { border-radius:8px; border:1px solid #cfd8dc; filter:none; width:100%; max-height:300px; object-fit:contain; background:#0d1117; }
+figcaption { font-size:.52em; color:#546e7a; line-height:1.3; margin-top:.25em; }
+.anim-in > * { opacity:1; }
+.bespoke-marp-active .anim-in > * { animation:esi-rise .55s cubic-bezier(.2,.7,.2,1) both; }
+.bespoke-marp-active .anim-in > *:nth-child(2) { animation-delay:.35s } .bespoke-marp-active .anim-in > *:nth-child(3) { animation-delay:.7s }
+.bespoke-marp-active .anim-in > *:nth-child(4) { animation-delay:1.05s } .bespoke-marp-active .anim-in > *:nth-child(5) { animation-delay:1.4s } .bespoke-marp-active .anim-in > *:nth-child(6) { animation-delay:1.75s }
+@keyframes esi-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.anim.pulse { animation:esi-pulse 1.6s ease-in-out infinite; } @keyframes esi-pulse { 50% { box-shadow:0 0 0 8px rgba(26,163,154,.25); } }
+@media (prefers-reduced-motion: reduce) { .bespoke-marp-active .anim-in > *, .anim.pulse { animation:none !important; } }
+/* ---- ปุ่มกลับหน้าหลัก (มุมบนขวาทุกหน้า) ---- */
+section > header { left:auto; right:22px; top:14px; padding:0; z-index:5; }
+section > header a { display:inline-flex; align-items:center; gap:.35em; font-size:15px; font-weight:700; text-decoration:none; color:#124e78; background:rgba(255,255,255,.92); border:1px solid #b0c4d8; border-radius:999px; padding:.28em .9em; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+section > header a::before { content:"\2190"; font-weight:700; }
+section > header a:hover { background:#124e78; color:#fff; }
+section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+</style>
+
+<!-- _class: cover -->
+<!-- _paginate: false -->
+
+![bg right:44% vertical contain](img/ex/hmi-logistics-scene-basic.webp)
+![bg contain](img/ex/aiot-s12-02-confirm-n.webp)
+
+# คาบ 12 สปรินต์ MVP + ให้ผู้ใช้ลอง
+
+## ทำให้ครบระดับ 1 แล้วให้คนอื่นลองใช้จริง
+
+> **ผู้ใช้กดผิด ให้แก้ที่จอของเรา**
+
+Embedded Systems Integration · คาบ 12 / 14 · Design Thinking ขั้น Test
+
+---
+
+## วันนี้เราจะได้อะไร
+
+<div class="trio anim-in">
+<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ reTerminal ห้องเย็นบางนา-ตราด อุณหภูมิห้องแช่แข็ง -23.0"><figcaption style="font-size:.74em"><b>ด่าน 1</b> ค่าเดียวกันครบ 4 ชิ้น และคำสั่งกลับ 1 คำสั่ง</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายซ้ายเชื่อทันที ป้ายขวายืนยัน 3 รอบ"><figcaption style="font-size:.74em"><b>ด่าน 2</b> ค่ากระโดดวูบเดียว จอไม่เตือน</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="มือถือบอกว่าบอร์ดรับคำสั่งแล้ว"><figcaption style="font-size:.74em"><b>ด่าน 3–4</b> คนอื่นลองงานจริง 3 งาน เช่น รับทราบจากมือถือ</figcaption></figure>
+</div>
+
+<div class="timeline">
+<div style="flex:20;background:#8e24aa"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
+<div style="flex:30;background:#1aa39a"><b>0:20</b>โค้ชสาธิต<br>ทดสอบกับผู้ใช้สด</div>
+<div style="flex:50;background:#124e78"><b>0:50</b>ด่าน 1–2<br>สปรินต์ระดับ 1</div>
+<div style="flex:10;background:#ff9f1c"><b>1:40</b>พัก</div>
+<div style="flex:30;background:#1e88e5"><b>1:50</b>ด่าน 3–4<br>ทดสอบจริง</div>
+<div style="flex:25;background:#c62828"><b>2:20</b>บอส<br>แก้ + ทดสอบซ้ำ</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Emulator และแม่แบบ Mobile App ของคอร์ส · ใบงาน sessions/s12-mvp-sprint/README.md</div>
+
+---
+
+## เริ่มตรงไหนดี เลือกประตูที่ถนัด
+
+<div class="trio anim-in">
+<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอวัด ตัดสิน สั่ง รายงาน ครบในไฟล์เดียว"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>aiot-s12-06-sense-decide-act-report</code> แล้วกด Run on Emulator</figcaption></figure>
+<figure>
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="width:100%;max-height:300px;background:#fff;border-radius:8px;border:1px solid #cfd8dc" role="img" aria-label="วงทดสอบ สังเกต แก้ ทดสอบซ้ำ">
+<circle cx="200" cy="150" r="95" fill="none" stroke="#b0bec5" stroke-width="4"/>
+<g font-size="17" font-weight="700" text-anchor="middle"><text x="200" y="44" fill="#1565c0">ทดสอบ</text><text x="335" y="156" fill="#6a1b9a">สังเกต</text><text x="200" y="272" fill="#c62828">แก้ 1 จุด</text><text x="62" y="156" fill="#2e7d32">ทดสอบซ้ำ</text></g>
+<text x="200" y="146" font-size="16" fill="#37474f" text-anchor="middle">ทดสอบ MVP</text><text x="200" y="168" font-size="16" fill="#37474f" text-anchor="middle">ไม่ได้ทดสอบคน</text>
+<g><animateMotion dur="6s" repeatCount="indefinite" path="M200 55 A95 95 0 1 1 199.9 55"/><circle r="9" fill="#f9a825"/></g>
+</svg>
+<figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ทดสอบกับผู้ใช้" ก่อน แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นที่อาสาสมัครจะลองวันนี้"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอนี้ตอบคำถามอะไรให้คนหน้างาน ตอบให้ได้ในแวบเดียว</figcaption></figure>
+</div>
+
+<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (กฎยืนยัน N รอบ คือบรรทัดที่โค้ชจะถาม)</div>
+
+<div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+
+---
+
+## ทำไมต้องให้คนอื่นลอง
+
+<div class="cols">
+<div class="c55">
+<div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็น มีป้ายสถานะ ปุ่มส่งสถานะ และตัวเลขใหญ่"></div>
+<div class="credit">ภาพจาก BENTO Emulator · hmi-logistics-scene-basic จอที่โค้ชใช้สาธิตวันนี้</div>
+</div>
+<div>
+<ul class="anim-in">
+<li>เราเห็นจอของเราทุกวัน จนมองไม่ออกว่าตรงไหนงง</li>
+<li>ผู้ใช้ไม่รู้ว่าเราตั้งใจอะไร เขาเห็นแค่จอ</li>
+<li>1 คน 15 นาที เจอปัญหาใหญ่ได้มากกว่าที่คิด</li>
+</ul>
+<div class="rule">ผู้ใช้กดผิด<br>ให้แก้ที่จอของเรา</div>
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:00 – 0:20 · คลิปเพื่อน + สุ่มถามสด</div>
+
+# ตอนนี้ MVP ของคุณขาดชิ้นไหน
+
+<div class="anim-in">
+<div class="flow"><b>MVP ขาดชิ้นไหน<br>ต่อให้เสร็จอย่างไร</b><i>·</i><b>ค่าบนมือถือ<br>มาจาก topic อะไร</b><i>·</i><b>Scene ปิดตอนนี้<br>จอขึ้นอะไร</b></div>
+<div class="lead">โค้ชสุ่มถามคนละ 1 ข้อ · คู่หูเขียนตอบ 3 บรรทัด: ชอบ · ไม่เข้าใจ · ข้อเสนอ</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:20 – 0:50 · โค้ชสาธิต + ลองเล่น</div>
+
+# ปูพื้นก่อนลงมือ: สี่ภาพของวันสปรินต์
+
+<div class="anim-in">
+<div class="flow"><b>MVP ระดับ 1<br>ครบ 4 ชิ้น</b><i>→</i><b>ไล่จาก<br>ต้นทาง</b><i>→</i><b>ยืนยัน<br>N รอบ</b><i>→</i><b>ทดสอบ<br>กับผู้ใช้</b></div>
+<div class="lead">ภาพจริงจากจอพื้นฐานของสายต่าง ๆ ที่เราใช้มาตั้งแต่คาบ 8 · มีหน้า "ลองเล่น" ทุกภาพ</div>
+<p>แนวคิดจากโจทย์ MVP ของคอร์ส และคอร์ส Smart Farm คาบพิเศษ (บันไดตัดสิน)</p>
+</div>
+
+---
+
+## MVP ระดับ 1: ค่าเดียวกันผ่านครบ 4 ชิ้น แล้วสั่งกลับได้ 1 คำสั่ง
+
+<div class="trio anim-in" style="grid-template-columns:repeat(4,1fr)">
+<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="Eva Kit วัด ตัดสิน สั่ง รายงาน"><figcaption style="font-size:.72em"><b>① Eva Kit</b> วัดและตัดสิน</figcaption></figure>
+<figure><img src="img/guide/w7_35_track_shop.webp" alt="Scene ศูนย์กระจายสินค้าห้องเย็น"><figcaption style="font-size:.72em"><b>② BENTO Scene</b> broker 1884</figcaption></figure>
+<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ reTerminal ห้องเย็น"><figcaption style="font-size:.72em"><b>③ reTerminal</b> จอคนหน้างาน</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="Mobile App รับทราบแล้วบอร์ดตอบ"><figcaption style="font-size:.72em"><b>④ Mobile App</b> ผู้จัดการ ↺ คำสั่งกลับ</figcaption></figure>
+</div>
+
+<div class="budget" style="margin-top:.4em"><span style="background:#124e78">① ครบ 4 ชิ้น 1 เส้นทาง</span><span style="background:#124e78">② คำสั่งกลับ 1 คำสั่ง</span><span style="background:#124e78">③ client id ไม่ซ้ำ</span><span style="background:#124e78">④ ไม่มี Scene จอเข้าโหมด SIM</span><span style="background:#124e78">⑤ ของที่ฉันทำเอง 3 อย่าง</span><span style="background:#124e78">⑥ หลักฐาน DT ครบ</span></div>
+
+<div class="credit">ภาพจาก BENTO Emulator, BENTO Scene และแม่แบบ Mobile App · เช็กลิสต์เต็ม project/MVP_BRIEF_th.md</div>
+
+---
+
+## ชิ้นไหนไม่ขึ้น? ไล่จากต้นทาง แก้จุดพังแรกก่อน
+
+<div class="fig">
+<svg viewBox="0 0 1100 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="ตรวจทีละชิ้นจาก Eva Kit ไป Scene ผ่านทั้งสอง แล้วเจอ topic ไม่ตรงที่ชิ้นที่สาม จึงแก้ตรงนั้นก่อน ไม่ต้องไปดูมือถือ">
+<g fill="none" stroke="#90a4ae" stroke-width="3"><path d="M202 140 H248"/><path d="M422 140 H468"/><path d="M642 140 H688"/><path d="M862 140 H908"/></g>
+<g fill="#90a4ae"><path d="M248 133 l12 7 l-12 7z"/><path d="M468 133 l12 7 l-12 7z"/><path d="M688 133 l12 7 l-12 7z"/><path d="M908 133 l12 7 l-12 7z"/></g>
+<g text-anchor="middle">
+<rect x="30" y="90" width="170" height="100" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><text x="115" y="128" font-size="19" font-weight="700" fill="#1565c0">1 · Eva Kit</text><text x="115" y="156" font-size="14" fill="#37474f">จอ Eva ส่งออกไหม</text>
+<rect x="250" y="90" width="170" height="100" rx="14" fill="#ede7f6" stroke="#5e35b1" stroke-width="3"/><text x="335" y="128" font-size="19" font-weight="700" fill="#4527a0">2 · Scene</text><text x="335" y="156" font-size="14" fill="#37474f">แผงข้อความ MQTT</text>
+<rect x="470" y="90" width="170" height="100" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="555" y="128" font-size="19" font-weight="700" fill="#e65100">3 · topic</text><text x="555" y="156" font-size="14" fill="#37474f">PREFIX + ชื่อ ตรงไหม</text>
+<rect x="690" y="90" width="170" height="100" rx="14" fill="#e0f2f1" stroke="#00897b" stroke-width="3"/><text x="775" y="128" font-size="19" font-weight="700" fill="#00695c">4 · reTerminal</text><text x="775" y="156" font-size="14" fill="#37474f">subscribe ถูกไหม</text>
+<rect x="910" y="90" width="170" height="100" rx="14" fill="#fce4ec" stroke="#ad1457" stroke-width="3"/><text x="995" y="128" font-size="19" font-weight="700" fill="#ad1457">5 · มือถือ</text><text x="995" y="156" font-size="14" fill="#37474f">ดูทีหลังสุด</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.7;0.7" keyTimes="0;0.5;0.52;1"/><rect x="686" y="86" width="398" height="108" rx="16" fill="#eceff1"/><text x="885" y="234" font-size="18" font-weight="700" fill="#78909c" text-anchor="middle">ยังไม่ต้องดู</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.12;0.125;1"/><path d="M101 222 l10 10 l20 -22" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linecap="round"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.30;0.305;1"/><path d="M321 222 l10 10 l20 -22" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linecap="round"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.47;0.475;1"/><path d="M543 210 l24 24 M567 210 l-24 24" fill="none" stroke="#c62828" stroke-width="6" stroke-linecap="round"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.5;0.52;1"/><rect x="380" y="250" width="350" height="40" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2"/><text x="555" y="277" font-size="17" font-weight="700" fill="#c62828" text-anchor="middle">จุดพังแรก: แก้ตรงนี้ก่อน</text></g>
+<g><animateMotion dur="8s" repeatCount="indefinite" path="M115 50 H335 H555" keyPoints="0;0;0.5;0.5;1;1" keyTimes="0;0.10;0.22;0.30;0.45;1" calcMode="linear"/><circle cx="0" cy="0" r="18" fill="#fff" stroke="#124e78" stroke-width="5"/><path d="M13 13 L28 28" stroke="#124e78" stroke-width="6" stroke-linecap="round"/></g>
+</svg>
+</div>
+
+IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่อน · ระหว่างนั้นใส่ `SCENE_IP = ""` ให้จอรันโหมด SIM ไปก่อน
+
+<div class="credit">ลำดับจากใบงานคาบ 12 บันไดช่วยเหลือด่าน 1</div>
+
+---
+
+## ลองเล่น · โหมด SIM: จอยังทำงานได้ แม้ยังไม่ต่อ Scene
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม มุมซ้ายล่างขึ้น SIM NO BROKER สีเหลือง"><figcaption>มุมซ้ายล่าง: <b>SIM NO BROKER</b></figcaption></figure>
+<figure><img src="img/guide/bs_log_row.webp" alt="แผงข้อความ MQTT ของ Scene เปิดดูหนึ่งข้อความ"><figcaption>ต่อแล้ว: ดูแถวของเราในแผงข้อความ MQTT</figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 3</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Example Explorer → จอพื้นฐานของสายเรา เช่น <code>hmi-security-scene-basic</code> → Run on Emulator</span></li>
+<li><span>ดูมุมซ้ายล่าง ป้าย <b>SIM</b> สีเหลือง กับแถว OK WARN ALARM</span></li>
+<li><span>ใส่ <code>SCENE_IP</code> ของโน้ตบุ๊ก ส่งลงบอร์ด</span></li>
+<li><span>Scene → แผงข้อความ MQTT หาแถวที่ขึ้นต้นด้วย PREFIX ของเรา</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ไม่มี Scene จอยังเดินด้วยค่าจำลอง ป้ายเหลืองบอกตรง ๆ · ต่อได้แล้วแถวของเราโผล่ในแผงข้อความ MQTT</div>
+</div>
+</div>
+
+---
+
+## ยืนยัน N รอบ: ค่าวูบเดียวไม่เตือน ค่าเกินต่อเนื่องจึงเตือน
+
+<div class="fig">
+<svg viewBox="0 0 1100 340" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:360px" role="img" aria-label="ค่ากระโดดวูบเดียวที่จุดที่ 5 ป้ายเชื่อทันทีเป็นแดง ป้ายยืนยัน 3 รอบยังเขียว เมื่อค่าเกินต่อเนื่องสามจุด ป้ายยืนยัน 3 รอบจึงเป็นแดง">
+<rect x="60" y="20" width="960" height="190" rx="10" fill="#f7f9fb" stroke="#cfd8dc"/>
+<line x1="60" y1="115" x2="1020" y2="115" stroke="#c62828" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="1012" y="108" font-size="15" font-weight="700" fill="#c62828" text-anchor="end">เกณฑ์เตือน</text>
+<polyline points="80,172 145,165 210,170 275,168 340,70 405,166 470,171 535,160 600,150 665,95 730,88 795,84 860,90 925,86 990,92" fill="none" stroke="#90caf9" stroke-width="3"/>
+<g fill="#1e88e5">
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.000;0.003;1"/><circle cx="80" cy="172" r="8"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.064;0.067;1"/><circle cx="145" cy="165" r="8"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.129;0.132;1"/><circle cx="210" cy="170" r="8"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.193;0.196;1"/><circle cx="275" cy="168" r="8"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.257;0.260;1"/><circle cx="340" cy="70" r="10" fill="#c62828"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.321;0.324;1"/><circle cx="405" cy="166" r="8"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.386;0.389;1"/><circle cx="470" cy="171" r="8"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.450;0.453;1"/><circle cx="535" cy="160" r="8"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.514;0.517;1"/><circle cx="600" cy="150" r="8"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.579;0.582;1"/><circle cx="665" cy="95" r="10" fill="#c62828"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.643;0.646;1"/><circle cx="730" cy="88" r="10" fill="#c62828"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.707;0.710;1"/><circle cx="795" cy="84" r="10" fill="#c62828"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.771;0.774;1"/><circle cx="860" cy="90" r="10" fill="#c62828"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.836;0.839;1"/><circle cx="925" cy="86" r="10" fill="#c62828"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.900;0.903;1"/><circle cx="990" cy="92" r="10" fill="#c62828"/></g>
+</g>
+<text x="340" y="48" font-size="15" font-weight="700" fill="#c62828" text-anchor="middle">วูบเดียว</text>
+<text x="795" y="58" font-size="15" font-weight="700" fill="#c62828" text-anchor="middle">เกินต่อเนื่อง</text>
+<g><animateMotion dur="10s" repeatCount="indefinite" path="M0 0 H910" keyPoints="0;1;1" keyTimes="0;0.9;1" calcMode="linear"/><line x1="80" y1="24" x2="80" y2="206" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+<rect x="60" y="240" width="300" height="80" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1" keyTimes="0;0.257;0.26;0.321;0.324;0.579;0.582;1"/><rect x="60" y="240" width="300" height="80" rx="14" fill="#ffebee" stroke="#c62828" stroke-width="3"/></g>
+<text x="210" y="274" font-size="20" font-weight="700" fill="#37474f" text-anchor="middle">เชื่อทันที</text>
+<text x="210" y="304" font-size="15" fill="#546e7a" text-anchor="middle">เกินเมื่อไร เตือนเมื่อนั้น</text>
+<rect x="400" y="240" width="300" height="80" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.707;0.71;1"/><rect x="400" y="240" width="300" height="80" rx="14" fill="#ffebee" stroke="#c62828" stroke-width="3"/></g>
+<text x="550" y="274" font-size="20" font-weight="700" fill="#37474f" text-anchor="middle">ยืนยัน 3 รอบ</text>
+<text x="550" y="304" font-size="15" fill="#546e7a" text-anchor="middle">เกินติดกัน 3 ครั้งจึงเตือน</text>
+<g font-size="22" font-weight="700" font-family="monospace" fill="#124e78">
+<text x="740" y="292">streak 0<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="1;1;0;0;1;1;0;0" keyTimes="0;0.257;0.26;0.321;0.324;0.579;0.582;1"/></text>
+<text x="740" y="292" opacity="0">streak 1<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.257;0.26;0.321;0.324;0.579;0.582;0.643;0.646;1"/></text>
+<text x="740" y="292" opacity="0">streak 2<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.643;0.646;0.707;0.71;1"/></text>
+<text x="740" y="292" fill="#c62828" opacity="0">streak 3 → เตือน<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.707;0.71;1"/></text>
+</g>
+</svg>
+</div>
+
+ตัวนับต้อง <b>รีเซ็ตเมื่อค่ากลับมาปกติ</b> ไม่อย่างนั้นวูบสามครั้งห่าง ๆ กันก็เตือนผิดอยู่ดี
+
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (บันไดตัดสิน ขั้นยืนยันก่อนเชื่อ)</div>
+
+---
+
+## ลองเล่น · สองป้าย ค่าชุดเดียวกัน
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันที OK ป้ายยืนยัน 3 รอบ ALERT ค่าตอนนี้ 2.0 และแถบ streak"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-02-confirm-n</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Example Explorer → <code>aiot-s12-02-confirm-n</code> → Run on Emulator</span></li>
+<li><span>ดูป้ายซ้าย <b>เชื่อทันที</b> กับป้ายขวา <b>ยืนยัน 3 รอบ</b> ตอนค่ากระโดด</span></li>
+<li><span>ดูแถบ <b>streak</b> สะสม แล้วรีเซ็ตเมื่อค่ากลับมา</span></li>
+<li><span>อ่านบรรทัดล่าง: เชื่อทันทีเปลี่ยนกี่ครั้ง ยืนยันกี่ครั้ง</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ภาพนี้จบที่ เชื่อทันทีเปลี่ยน 6 ครั้ง ยืนยันเปลี่ยน 1 ครั้ง · ต่างกัน 5 ครั้งคือเตือนผิดที่กันได้</div>
+</div>
+</div>
+
+---
+
+## กันเตือนผิดแล้ว เตือนช้าลงเท่าไร
+
+<div class="cols">
+<div class="c55">
+<div class="anim-in" style="font-size:.82em">
+<p><b>N 3 × ลูป 1 วิ</b> <span style="display:inline-block;width:90px;height:16px;background:#2e7d32;border-radius:4px;vertical-align:middle"></span> ช้า 3 วิ · ห้องเย็น ประตูเปิดค้าง</p>
+<p><b>N 5 × ลูป 2 วิ</b> <span style="display:inline-block;width:300px;height:16px;background:#f9a825;border-radius:4px;vertical-align:middle"></span> ช้า 10 วิ · ตู้ยา</p>
+<p><b>N 10 × ลูป 1 วิ</b> <span style="display:inline-block;width:300px;height:16px;background:#c62828;border-radius:4px;vertical-align:middle"></span> ช้า 10 วิ · <b>ไฟไหม้ ช้าเกินไป</b></p>
+</div>
+<div class="think" style="font-size:.9em"><b>เตือนช้าลง = N × คาบลูป</b> ตอบเป็นตัวเลขให้ได้ อย่าตั้ง N ใหญ่ไว้ก่อน</div>
+</div>
+<div>
+<div class="shot"><img src="img/ex/aiot-s12-01-state-machine.webp" alt="สามสถานะ OK WARN ALERT กับเส้นแบ่งสองเส้น เปลี่ยนสถานะ 4 ครั้งจาก 15 รอบ" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-01-state-machine · สามสถานะกับเส้นแบ่ง WARN 8.0 ALERT 15.0</div>
+</div>
+</div>
+
+---
+
+## ทดสอบกับผู้ใช้: เราทดสอบ MVP ไม่ได้ทดสอบคน
+
+<div class="cols">
+<div class="c45">
+<div class="fig">
+<svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:360px" role="img" aria-label="วงทดสอบ สังเกต แก้ 1 จุด ทดสอบซ้ำ">
+<circle cx="200" cy="160" r="110" fill="none" stroke="#cfd8dc" stroke-width="6"/>
+<g text-anchor="middle" font-weight="700">
+<rect x="140" y="30" width="120" height="40" rx="20" fill="#1565c0"/><text x="200" y="57" font-size="18" fill="#fff">ทดสอบ</text>
+<rect x="270" y="140" width="120" height="40" rx="20" fill="#6a1b9a"/><text x="330" y="167" font-size="18" fill="#fff">สังเกต</text>
+<rect x="140" y="250" width="120" height="40" rx="20" fill="#c62828"/><text x="200" y="277" font-size="18" fill="#fff">แก้ 1 จุด</text>
+<rect x="10" y="140" width="120" height="40" rx="20" fill="#2e7d32"/><text x="70" y="167" font-size="18" fill="#fff">ทดสอบซ้ำ</text>
+</g>
+<text x="200" y="155" font-size="15" fill="#546e7a" text-anchor="middle">นั่งเงียบ</text><text x="200" y="176" font-size="15" fill="#546e7a" text-anchor="middle">แล้วจด</text>
+<g><animateMotion dur="8s" repeatCount="indefinite" path="M200 50 A110 110 0 1 1 199.9 50"/><circle r="10" fill="#f9a825" stroke="#fff" stroke-width="3"/></g>
+</svg>
+</div>
+</div>
+<div>
+<div class="anim-in">
+<div class="warn"><b>ห้าม</b> อธิบายระหว่างทำ · แก้ตัว · ถามนำ "ปุ่มนี้ชัดใช่ไหม"</div>
+<div class="tip"><b>ถามกลับแทน</b> "คุณคิดว่ามันทำอะไร" · "คุณกำลังมองหาอะไร"</div>
+<div class="tip"><b>เงียบแล้วจด</b> ลังเล 5 วินาที จดว่าตรงไหน · เกิน 2 นาที "ไม่เป็นไร ไปงานต่อไป"</div>
+</div>
+</div>
+</div>
+
+<div class="credit">สคริปต์เต็ม project/USER_TEST_SCRIPT_th.md · Design Thinking ขั้น Test</div>
+
+---
+
+## ลองเล่น · ดูโค้ชทดสอบสด 10 นาที แล้วจดตาม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นบางนา-ตราด ที่อาสาสมัครลอง"></div>
+<div class="credit">ภาพจาก BENTO Emulator · hmi-logistics-scene-basic บน reTerminal ต่อ Scene ชุดห้องเย็น</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ฟังพูดเปิด: "วันนี้เราทดสอบ<b>ระบบ</b> ไม่ได้ทดสอบคุณ ช่วยพูดออกมาดัง ๆ"</span></li>
+<li><span>งาน 1 อ่านสถานะ · งาน 2 รับมือเหตุ · งาน 3 สั่งจากไกล</span></li>
+<li><span>จดทุกครั้งที่อาสาสมัครลังเล หรือแตะผิดที่</span></li>
+<li><span>ฟังคำถามหลังทดสอบ: อะไรสับสนที่สุด ถ้าแก้ได้อย่างเดียวจะแก้อะไร</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> โค้ชไม่ชี้ ไม่ใบ้ ไม่แก้ตัวเลยตลอด 10 นาที · ที่เขาลังเลคือสิ่งที่เราอยากเห็น</div>
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:50 – 2:20 · ลงสนาม (พัก 10 นาทีตอน 1:40)</div>
+
+# ด่านของวันนี้
+
+<div class="flow"><b>ด่าน 1<br>เช็กลิสต์ระดับ 1</b><i>→</i><b>ด่าน 2<br>กันเตือนผิด</b><i>→</i><b>ด่าน 3<br>สคริปต์ 3 งาน</b><i>→</i><b>ด่าน 4<br>ทดสอบจริง</b><i>→</i><b>บอส<br>แก้ + ทดสอบซ้ำ</b></div>
+
+<div class="budget"><span>เซฟสำเนา <b>v_ok</b> ก่อนแก้</span><span>หัวไฟล์: <b>ของที่ฉันทำเอง</b></span><span>ใบงาน <b>dt-5-test_th.md</b></span></div>
+
+<div class="chal">ตัดที่ <b>1:50</b> ทุกคนเริ่มทดสอบ แม้ระดับ 1 ยังไม่ครบ · จอโหมด SIM ก็ทดสอบได้</div>
+
+---
+
+## ด่าน 1 อุ่นเครื่อง · เช็กลิสต์ระดับ 1
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอ Eva Kit วัด ตัดสิน สั่ง รายงาน"><figcaption><code>aiot-s12-06-sense-decide-act-report</code> ครบในไฟล์เดียว</figcaption></figure>
+<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอพื้นฐานสายรักษาความปลอดภัย"><figcaption>จอพื้นฐานของสายเรา เช่น <code>hmi-security-scene-basic</code></figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span><b>Eva Kit</b> ข้อความของเราในแผงข้อความ MQTT ขึ้นต้นด้วย PREFIX</span></li>
+<li><span><b>Scene</b> ชื่ออุปกรณ์ของเราในรายการบอร์ด ไม่ซ้ำเพื่อน</span></li>
+<li><span><b>reTerminal</b> ค่าจาก Eva Kit บนจอ ป้ายเปลี่ยนเมื่อข้อมูลหาย</span></li>
+<li><span><b>Mobile App</b> ค่าเดียวกับจอ และส่งคำสั่งได้</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นค่าเดียวกันบน 3 ที่ (แผง MQTT จอ reTerminal มือถือ) และคำสั่ง 1 คำสั่งทำให้บอร์ดเปลี่ยน</div>
+</div>
+</div>
+
+<div class="tip">① ไล่ Eva → Scene ก่อน อย่าเริ่มที่มือถือ ② topic ที่ส่งกับที่ subscribe สะกดตรงกันทุกตัวไหม ③ เทียบตาราง topic ใน dt-4 หรือให้เพื่อนสายเดียวกันดู</div>
+
+---
+
+## หาจอพื้นฐานของสายตัวเอง: ทุกจอมีป้าย SIM และแถว OK WARN ALARM
+
+<div class="trio anim-in">
+<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="สายบรรจุขวด PET"><figcaption style="font-size:.7em">โรงงาน <code>hmi-industry-scene-basic</code></figcaption></figure>
+<figure><img src="img/ex/hmi-farm-scene-basic.webp" alt="ฟาร์มผักสาธิต"><figcaption style="font-size:.7em">ฟาร์ม <code>hmi-farm-scene-basic</code></figcaption></figure>
+<figure><img src="img/ex/hmi-building-scene-basic.webp" alt="อาคารสำนักงาน"><figcaption style="font-size:.7em">อาคาร <code>hmi-building-scene-basic</code></figcaption></figure>
+<figure><img src="img/ex/hmi-energy-scene-basic.webp" alt="บ้านโซลาร์"><figcaption style="font-size:.7em">พลังงาน <code>hmi-energy-scene-basic</code></figcaption></figure>
+<figure><img src="img/ex/hmi-pos-scene-basic.webp" alt="ร้านกาแฟสาขา"><figcaption style="font-size:.7em">ร้าน <code>hmi-pos-scene-basic</code></figcaption></figure>
+<figure><img src="img/ex/hmi-medical-devices-scene-basic.webp" alt="ICU 8 เตียง"><figcaption style="font-size:.7em">การแพทย์ <code>hmi-medical-devices-scene-basic</code></figcaption></figure>
+</div>
+
+<div class="credit">ภาพจาก BENTO Emulator · ไม่เจอสายของตัวเอง ใช้ <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของระบบนั้นใน Example Explorer</div>
+
+---
+
+## ด่าน 2 กันเตือนผิด · ยืนยัน N รอบ
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ"><figcaption><code>aiot-s12-02-confirm-n</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s12-01-state-machine.webp" alt="สามสถานะ OK WARN ALERT"><figcaption><code>aiot-s12-01-state-machine</code></figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>รันตัวอย่าง ดูป้ายสองใบตอนค่ากระโดด</span></li>
+<li><span>ใส่แนวคิดเดียวกันในกฎของ MVP บน <b>Eva Kit</b></span></li>
+<li><span>ตั้ง N เอง คำนวณว่าเตือนช้าลงกี่วินาที (N × คาบลูป)</span></li>
+<li><span>เขียนเหตุผลของ N ในหัวไฟล์</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> สาธิต 2 กรณี: ค่าเกินวูบเดียวไม่เตือน ค่าเกินต่อเนื่องเตือน และตอบได้ว่า "ช้าไปกี่วินาที"</div>
+</div>
+</div>
+
+<div class="tip">① ตัวนับต้องรีเซ็ตเมื่อค่ากลับมาปกติ ② ดูตัวแปร streak ในตัวอย่าง ③ ดูเฉลยในตัวอย่าง หรือถามเพื่อน</div>
+
+---
+
+<!-- _class: brk -->
+
+# พัก 10 นาที
+
+เซฟไฟล์ที่รันได้เป็นสำเนา `v_ok` ก่อนลุก
+
+---
+
+## ด่าน 3 สคริปต์ทดสอบ 3 งาน · ภาษาของผู้ใช้
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นที่ผู้ทดสอบเห็น"></div>
+<div class="credit">ผู้ทดสอบเห็นแค่จอนี้ ไม่เห็นโค้ด ไม่รู้ว่า topic คืออะไร · ภาพจาก BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span><b>อ่านสถานะ</b> "ตอนนี้ห้องแช่แข็งปกติไหม ดูจากจอนี้"</span></li>
+<li><span><b>รับมือเหตุ</b> (ทำให้เกิดเหตุ) "ถ้าคุณเป็นหัวหน้ากะ ตอนนี้จะทำอะไร"</span></li>
+<li><span><b>สั่งจากไกล</b> "สมมติคุณอยู่ที่ออฟฟิศ ใช้มือถือนี้รับทราบเหตุ"</span></li>
+<li><span>ตรวจคำเทคนิค แล้วซ้อมพูดเปิดกับเพื่อนข้าง ๆ 1 รอบ</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> โค้ชอ่านแล้วไม่มีคำเทคนิค และทุกงานวัดผลได้ (สำเร็จ / ไม่สำเร็จ / เวลา)</div>
+</div>
+</div>
+
+<div class="cols">
+<div class="warn">อย่าใช้: "ลอง subscribe topic alarm" · "กดปุ่มที่ publish ack"</div>
+<div class="tip" style="margin:.25em 0">ใช้: "ตอนนี้มีอะไรต้องรีบทำไหม" · "บอกระบบว่าคุณเห็นแล้ว"</div>
+</div>
+
+---
+
+## ด่าน 4 ทดสอบจริงกับผู้ใช้ 1 คน
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุ"><figcaption>จอของเพื่อนต่างสาย: เราไม่เคยเห็น เหมือนผู้ใช้จริง</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="มือถือรับทราบแล้ว"><figcaption>งาน 3: รับทราบจากมือถือ</figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Emulator และแม่แบบ Mobile App</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>จับคู่<b>ต่างสาย</b> A ทดสอบของ B แล้วสลับ คนละ 15 นาที (สามคน A→B→C→A)</span></li>
+<li><span>ทำตามสคริปต์ ไม่ชี้ ไม่ใบ้ ไม่แก้ตัว</span></li>
+<li><span>จด: สำเร็จไหม · เวลา · ลังเลตรงไหน · <b>คำพูดคำต่อคำ</b></span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ใบงาน DT ขั้น 5 มีผลครบ 3 งาน และคำพูดของผู้ทดสอบอย่างน้อย 2 ประโยค</div>
+<div class="warn">ไม่จดชื่อ ใช้บทบาทแทน · ขออนุญาตก่อนอัด · มีคนหน้างานจริง ทดสอบกับเขาแทน (โทรวิดีโอได้)</div>
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">2:20 – 2:45 · ด่านบอส (ระดับ 5)</div>
+
+# ด่านบอส · แก้ 1 จุด แล้วทดสอบซ้ำ
+
+<div class="flow"><b>เห็นอะไร<br>ข้อเท็จจริง</b><i>→</i><b>แปลว่าอะไร<br>ตีความ</b><i>→</i><b>จะแก้อะไร<br>1 จุด</b><i>→</i><b>ทดสอบซ้ำ<br>จับเวลา</b></div>
+
+<div class="boss" style="color:#37474f"><b>ผ่านเมื่อ</b> งานที่เคยไม่สำเร็จหรือช้า สำเร็จหรือเร็วขึ้นในรอบที่ 2 และชี้บรรทัดที่แก้ให้โค้ชดูได้ (นับเป็นของที่ฉันทำเอง 1 อย่าง)</div>
+
+---
+
+## บอส: แยกสิ่งที่เห็น ออกจากการตีความ
+
+<div class="cols">
+<div class="c55">
+
+| เห็นอะไร | แปลว่าอะไร | จะแก้อะไร |
+|---|---|---|
+| แตะป้ายสถานะ 3 ครั้ง | ป้ายดูเหมือนปุ่ม | ป้ายเป็นแถบสีเรียบ ปุ่มจริงมีขอบ |
+| หาปุ่มรับทราบ 40 วินาที | ปุ่มอยู่ไกลจากเตือน | ย้ายปุ่มไปใต้ข้อความเตือน |
+| "สีเหลืองนี่เสียหรือยัง" | สีไม่บอกความหมาย | เพิ่มคำ "เฝ้าระวัง" ข้างสี |
+
+</div>
+<div>
+<div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอที่ปุ่มรับทราบเตือนอยู่ใต้กล่องเตือน และมีคำกำกับข้างสี" style="max-height:250px"></div>
+<div class="credit">ตัวอย่างที่ทำไว้แล้ว: ปุ่ม <b>รับทราบเตือน</b> อยู่ใต้กล่องเตือน และมีคำกำกับทุกสี · ภาพจาก BENTO Emulator</div>
+</div>
+</div>
+
+<div class="tip">สิ่งที่แก้จากผลทดสอบ นับเป็น <b>ของที่ฉันทำเอง</b> ได้ 1 อย่าง ถ้าชี้ในโค้ดและอธิบายได้</div>
+
+---
+
+## ด่านลับ (ไม่บังคับ)
+
+<div class="cols">
+<div>
+<div class="shot"><img src="img/ex/aiot-s12-07-spangroup-event-log.webp" alt="แถบบันทึกเหตุการณ์บนจอ เวลาและเหตุ" style="max-height:260px"></div>
+<div class="quest"><b class="lv">ลับ A</b> บันทึกเหตุการณ์บนจอ · <code>aiot-s12-07-spangroup-event-log</code> แถบเวลา + เหตุ ให้ผู้ใช้ย้อนดูได้ว่าอะไรเกิดก่อนหลัง</div>
+</div>
+<div>
+<div class="shot"><img src="img/guide/e44_relay_rejects.webp" alt="ผลของคำขอสี่แบบ ลายเซ็นปลอมถูกปฏิเสธ" style="max-height:160px"></div>
+<div class="quest"><b class="lv">ลับ B</b> ใครควรได้เตือนแบบไหน · คู่มือ BENTO Scene <b>ตอนที่ 40</b> แจ้งเตือนผ่าน webhook ที่ลงลายเซ็น · ออกแบบ: เตือนใคร ทางไหน เมื่อไร</div>
+<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene</div>
+</div>
+</div>
+
+---
+
+## ติดขัด?
+
+<div class="cols">
+<div class="c55">
+
+| อาการ | ลองทำ |
+|---|---|
+| Scene ไม่เห็นข้อความจาก Eva | `SCENE_IP` · พอร์ต 1884 · PREFIX · ทดสอบ IP ก่อน |
+| ต่อติดแล้วหลุดสลับกับเพื่อน | client id ซ้ำ ตั้ง `<prefix>-<device>` ไม่เกิน 23 ไบต์ |
+| จอขึ้น SIM เหลือง | `SCENE_IP` ว่างหรือต่อไม่ได้ ยังทดสอบกับผู้ใช้ได้ |
+| ผู้ทดสอบทำงาน 1 ไม่ได้เลย | จดไว้ นี่คือสิ่งที่ต้องแก้ข้อแรก |
+| ไม่มีคนหน้างานจริง | วันนี้เพื่อนต่างสาย ระหว่างสัปดาห์โทรวิดีโอ |
+| N รอบทำให้เตือนช้าเกิน | ลด N หรือคาบลูป แล้วบอกเหตุผลเป็นตัวเลข |
+
+</div>
+<div>
+<div class="shot"><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="บอกลาให้ถูกวิธีแล้วกลับมาใหม่ ชื่อว่างทันทีหลังบอกลา" style="max-height:260px"></div>
+<div class="credit">client id ซ้ำ: ดู <code>aiot-s10-07-disconnect-frees-id</code> · ภาพจาก BENTO Emulator</div>
+</div>
+</div>
+
+---
+
+## Design Thinking สัปดาห์นี้: Test
+
+<div class="cols">
+<div>
+
+<div class="dt">
+
+**ใบงาน:** `design-thinking/dt-5-test_th.md` · **สคริปต์:** `project/USER_TEST_SCRIPT_th.md`
+
+1. ผู้ทดสอบ (บทบาท ไม่ใส่ชื่อ)
+2. งาน 3 งาน: สำเร็จไหม · เวลา · เขาพูดอะไร
+3. สิ่งที่เห็น: ลังเล · ชอบ · ไม่ได้ใช้เลย
+4. สิ่งที่จะแก้ก่อน Demo Day เรียงตามความสำคัญ
+
+</div>
+
+ระหว่างสัปดาห์: ทดสอบกับ **คนหน้างานจริง** อีก 1 คน ถ้าทำได้
+
+</div>
+<div class="c40">
+
+<div class="clip">
+
+**คลิป 1–2 นาที: "ผู้ใช้สอนอะไรฉัน"** ส่งก่อนคาบ 13
+- MVP รันจริงครบ 4 ชิ้น
+- สิ่งที่ผู้ทดสอบทำไม่ได้ หรือพูด 1 อย่าง (ไม่เปิดหน้า ไม่บอกชื่อ)
+- จุดที่แก้แล้ว ก่อนและหลัง
+
+ใช้ AI ช่วยตัดต่อได้ แต่เล่าด้วยคำของตัวเอง
+
+</div>
+
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">2:45 – 3:00 · สรุปหลังเกม</div>
+
+# สรุปหลังเกม
+
+<div class="budget"><span>ด่านที่ผ่าน <b>0–5</b></span><span>ความมั่นใจ <b>1–5</b></span><span>ผู้ใช้สอนอะไรเรา <b>1 ประโยค</b></span><span>คาบหน้าจะทำให้อะไร <b>เสถียรขึ้น</b></span></div>
+
+<ul class="anim-in" style="font-size:.9em">
+<li>MVP ระดับ 1 = <b>ค่าเดียวกันครบ 4 ชิ้น</b> + คำสั่งกลับ 1 คำสั่ง</li>
+<li>ไม่ขึ้น: <b>ไล่จากต้นทาง</b> แก้จุดพังแรก</li>
+<li>ยืนยัน N รอบ: <b>ช้าลง N × คาบลูป</b> ตอบเป็นตัวเลข</li>
+<li>ผู้ใช้กดผิด <b>แก้ที่จอของเรา</b></li>
+</ul>
+
+<div class="chal">คาบหน้า: ให้ MVP กลับมาทำงานเองหลังล่ม และซ้อมสาธิต · เตรียม MVP ระดับ 1 รันได้ · Eva Kit ตั้งค่า TLS ของคาบ 4 แล้ว · ชื่ออุปกรณ์ไม่ซ้ำใคร</div>

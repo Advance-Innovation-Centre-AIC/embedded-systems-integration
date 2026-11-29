@@ -1,0 +1,17 @@
+{
+  "name": "หน้างานของฉัน · Mobile App",
+  "short_name": "หน้างานของฉัน",
+  "description": "Mobile App ฝั่งผู้จัดการ: ดูค่าจากอุปกรณ์หน้างานผ่าน MQTT และส่งคำสั่งรับทราบอย่างปลอดภัย",
+  "lang": "th",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef3f8",
+  "theme_color": "#124e78",
+  "categories": ["education", "utilities"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

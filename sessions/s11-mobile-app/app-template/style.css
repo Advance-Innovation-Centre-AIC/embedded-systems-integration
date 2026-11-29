@@ -1,0 +1,58 @@
+/* style.css - หน้าตาของ Mobile App (แก้สีได้ที่ :root ที่เดียว) */
+:root {
+  color-scheme: light dark;
+  --bg: #eef3f8; --card: #ffffff; --line: #cfdbe6; --ink: #0d2236; --dim: #557089;
+  --brand: #124e78; --on-brand: #ffffff; --ok: #138a4e; --warn: #b36b00; --bad: #c62f3a; --on-bad: #ffffff;
+  --font: system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", "Sarabun", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #08121d; --card: #0e1a2b; --line: #22405c; --ink: #eaf6ff; --dim: #8fa9bf;
+    --brand: #6fb6ff; --on-brand: #08121d; --ok: #3ddc84; --warn: #ffb547; --bad: #ff6b70; --on-bad: #1a0508; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.5; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; }
+h2 { font-size: 18px; margin: 0 0 8px; color: var(--brand); }
+.sub, .dim { margin: 0; color: var(--dim); font-size: 14px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; word-break: break-all; }
+.pill { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 14px; }
+.pill[data-kind="ok"] { color: var(--ok); border-color: var(--ok); }
+.pill[data-kind="warn"] { color: var(--warn); border-color: var(--warn); }
+.pill[data-kind="bad"] { color: var(--bad); border-color: var(--bad); }
+.banner { margin: 12px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--card); border: 2px dashed var(--warn); color: var(--warn); font-weight: 600; }
+.alarm { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--bad); color: var(--on-bad); font-weight: 700; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .alarm { animation: none; } }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-width: 0; }
+.wide { grid-column: span 3; }
+.big-card { border-width: 3px; }
+.big-card[data-lvl="0"] { border-color: var(--ok); }
+.big-card[data-lvl="1"] { border-color: var(--warn); }
+.big-card[data-lvl="2"] { border-color: var(--bad); }
+.big-card.stale { opacity: .55; border-style: dashed; }
+.value { font-size: 56px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.level { margin: 4px 0; font-size: 20px; font-weight: 700; }
+.big-card[data-lvl="1"] .level { color: var(--warn); }
+.big-card[data-lvl="2"] .level { color: var(--bad); }
+.spark { width: 100%; height: 80px; color: var(--brand); }
+button { font: inherit; width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); cursor: pointer; }
+button.main { background: var(--brand); border-color: var(--brand); color: var(--on-brand); font-weight: 700; }
+button:disabled { opacity: .5; cursor: wait; }
+button.ghost { margin-top: 8px; font-size: 14px; min-height: 40px; }
+.msg { min-height: 1.5em; margin: 8px 0 0; font-size: 14px; color: var(--dim); }
+.msg[data-kind="ok"] { color: var(--ok); }
+.msg[data-kind="warn"] { color: var(--warn); }
+.msg[data-kind="bad"] { color: var(--bad); }
+.log { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow: auto; }
+.log li { display: grid; grid-template-columns: 72px 1fr; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.log .t { color: var(--dim); font-variant-numeric: tabular-nums; }
+footer { margin: 18px 0 8px; color: var(--dim); font-size: 13px; }
+@media (max-width: 720px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .wide { grid-column: auto; }
+  .value { font-size: 48px; }
+}

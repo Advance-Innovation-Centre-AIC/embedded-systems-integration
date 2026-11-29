@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="1520" height="820" font-family="IBM Plex Sans Thai, IBM Plex Sans, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#56615b"/></marker><marker id="r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#C8461B"/></marker></defs>
+<text x="24" y="32" font-size="18" font-weight="700" fill="#1c2420" text-anchor="start">ใครต่อ Scene ทางพอร์ตไหน (ตัวเลขเป็นตัวอย่าง)</text>
+<rect id="src-0" x="24" y="56" width="224" height="56" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="36" y="80" font-size="13.5" font-weight="700" fill="#1c2420" text-anchor="start">บอร์ดของคุณ</text>
+<text x="36" y="99" font-size="11.5" font-weight="400" fill="#3d4742" text-anchor="start">ต่อโบรกเกอร์</text>
+<rect id="src-1" x="24" y="136" width="224" height="56" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="36" y="160" font-size="13.5" font-weight="700" fill="#1c2420" text-anchor="start">Emulator ในหน้า BENTO IDE</text>
+<text x="36" y="179" font-size="11.5" font-weight="400" fill="#3d4742" text-anchor="start">เบราว์เซอร์ต่อ MQTT ตรงไม่ได้</text>
+<rect id="src-2" x="24" y="216" width="224" height="56" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="36" y="240" font-size="13.5" font-weight="700" fill="#1c2420" text-anchor="start">โปรแกรมที่มีใบรับรองจาก Scene</text>
+<text x="36" y="259" font-size="11.5" font-weight="400" fill="#3d4742" text-anchor="start">เมื่อเปิดโหมด TLS</text>
+<rect id="src-3" x="24" y="296" width="224" height="56" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="36" y="320" font-size="13.5" font-weight="700" fill="#1c2420" text-anchor="start">บอร์ดของคุณ</text>
+<text x="36" y="339" font-size="11.5" font-weight="400" fill="#3d4742" text-anchor="start">อ่านและเขียนรีจิสเตอร์</text>
+<rect id="box-broker" x="536" y="56" width="200" height="216" rx="8" fill="#F07A45" stroke="#C8461B" stroke-width="1.6"/>
+<text x="636" y="150" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">โบรกเกอร์ MQTT</text>
+<text x="636" y="172" font-size="12" font-weight="400" fill="#ffffff" text-anchor="middle">ใน BENTO Scene</text>
+<rect id="box-plc" x="536" y="296" width="200" height="56" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="636" y="320" font-size="14" font-weight="700" fill="#1c2420" text-anchor="middle">PLC จำลอง</text>
+<text x="636" y="340" font-size="12" font-weight="400" fill="#3d4742" text-anchor="middle">ใน BENTO Scene</text>
+<line id="arrow-0" data-from="src-0" data-to="box-broker" x1="248" y1="84" x2="531.8" y2="84" stroke="#C8461B" stroke-width="2" marker-end="url(#r)"/>
+<text x="392" y="76" font-size="11.5" font-weight="600" fill="#1c2420" text-anchor="middle" font-family="IBM Plex Mono, monospace">MQTT  พอร์ต 1883</text>
+<line id="arrow-1" data-from="src-1" data-to="box-broker" x1="248" y1="164" x2="531.8" y2="164" stroke="#56615b" stroke-width="2" marker-end="url(#a)"/>
+<text x="392" y="156" font-size="11.5" font-weight="600" fill="#1c2420" text-anchor="middle" font-family="IBM Plex Mono, monospace">WebSocket  พอร์ต 8083  ที่ /mqtt</text>
+<line id="arrow-2" data-from="src-2" data-to="box-broker" x1="248" y1="244" x2="531.8" y2="244" stroke="#56615b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="392" y="236" font-size="11.5" font-weight="600" fill="#1c2420" text-anchor="middle" font-family="IBM Plex Mono, monospace">MQTT ผ่าน TLS  พอร์ต 8883</text>
+<line id="arrow-3" data-from="src-3" data-to="box-plc" x1="248" y1="324" x2="531.8" y2="324" stroke="#56615b" stroke-width="2" marker-end="url(#a)"/>
+<text x="392" y="316" font-size="11.5" font-weight="600" fill="#1c2420" text-anchor="middle" font-family="IBM Plex Mono, monospace">Modbus TCP  พอร์ต 5020</text>
+<text x="24" y="392" font-size="13" font-weight="400" fill="#8a4e00" text-anchor="start">8083 คือ 1883 + 6200  8883 คือ 1883 + 7000  Scene ไม่ใช้พอร์ต 502</text>
+</svg>

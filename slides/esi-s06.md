@@ -1,0 +1,933 @@
+---
+marp: true
+theme: default
+paginate: true
+transition: fade
+header: "[หน้าหลักคอร์ส](../index.html)"
+title: "คาบ 06 สายสนาม Modbus TCP + Eva ถึง reTerminal · Embedded Systems Integration"
+---
+
+<!-- fit-css -->
+<style>
+section { font-size: 24px; padding: 40px 52px; justify-content: flex-start; }
+section h1 { font-size: 1.45em; line-height: 1.12; margin: 0 0 .22em; }
+section h2 { font-size: 1.12em; margin: .15em 0; }
+section h3 { font-size: 1.0em; margin: .12em 0; }
+section p, section li { margin: .16em 0; line-height: 1.32; }
+section img { max-width: 100%; height: auto; }
+section svg { max-height: 330px; width: 100%; }
+section table { font-size: .78em; }
+section pre { font-size: .70em; line-height: 1.32; background:#0d1117; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:12px 16px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787}
+section blockquote { margin: .25em 0; font-size: .92em; }
+section p > img + img { margin-left: 10px; }
+section { overflow-y: auto; overflow-x: hidden; }
+section::-webkit-scrollbar { width: 11px; }
+section::-webkit-scrollbar-thumb { background:#4a90d9; border-radius:6px; }
+section::-webkit-scrollbar-track { background:rgba(0,0,0,.06); }
+section img{filter:drop-shadow(0 3px 12px rgba(0,0,0,.5))}
+section.cover{background-color:#0b1426}
+section.cover *{color:#fff !important}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover li,section.cover strong,section.cover em,section.cover blockquote,section.cover div{text-shadow:0 2px 9px rgba(0,0,0,.92),0 0 3px rgba(0,0,0,.8)}
+section.cover blockquote{border-left:4px solid rgba(120,200,255,.6) !important;background:rgba(13,17,23,.55) !important;border-radius:6px;padding:.3em .6em}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover blockquote{max-width:60%}
+section.cover img{filter:none}
+
+/* ---- ESI: สีประจำคอร์ส (หน้างานอุตสาหกรรม) ---- */
+section.sec { background: linear-gradient(135deg,#0b1f3a 0%,#124e78 55%,#1aa39a 100%); color:#fff; justify-content:center; }
+section.sec h1 { font-size: 2.1em; color:#fff; }
+section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
+section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
+section.sec a { color:#fff; text-decoration:underline; }
+section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+.chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
+.chal b { color:#bf360c; }
+section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
+.cols { display:flex; gap:20px; align-items:flex-start; }
+.cols > div { flex:1; min-width:0; }
+.c40 { flex:0 0 40% !important; } .c45 { flex:0 0 45% !important; } .c55 { flex:0 0 55% !important; } .c60 { flex:0 0 60% !important; }
+.cap { font-size:.5em; color:#78909c; line-height:1.3; margin-top:.15em; }
+.shot img { border-radius:8px; filter:drop-shadow(0 3px 10px rgba(0,0,0,.35)); }
+.goal { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin:.2em 0; font-size:.86em; }
+.think { background:#fff8e1; border-left:6px solid #f5a623; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.warn { background:#ffebee; border-left:6px solid #e53935; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.try { font-size:.84em; }
+.tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.tile { background:#f6faf5; border:2px solid #cfe3c9; border-radius:12px; padding:8px 10px; font-size:.6em; line-height:1.3; }
+.tile img { width:100%; height:128px; object-fit:cover; border-radius:8px; filter:none; }
+.tile b.t { display:block; font-size:1.25em; color:#1b5e20; margin:.2em 0; }
+.chip { display:inline-block; border-radius:999px; padding:0 8px; margin:2px 2px 0 0; color:#fff; font-size:.92em; }
+.chip.s { background:#1e88e5; } .chip.d { background:#8e24aa; } .chip.a { background:#2e7d32; } .chip.r { background:#607d8b; }
+.vid { display:flex; gap:14px; align-items:flex-start; background:#f3f6fb; border:1px solid #d6deea; border-radius:10px; padding:8px 10px; margin:.25em 0; }
+.vid iframe { flex:0 0 auto; border-radius:6px; }
+.vid div { font-size:.64em; line-height:1.35; }
+.vid b { font-size:1.08em; }
+.timeline { display:flex; gap:4px; margin:.3em 0 .5em; }
+.timeline div { border-radius:8px; padding:6px 6px; color:#fff; font-size:.52em; line-height:1.25; text-align:center; }
+.timeline div b { display:block; font-size:1.25em; }
+.pill { display:inline-block; background:#263238; color:#fff; border-radius:6px; padding:0 7px; font-family:monospace; font-size:.9em; }
+.kbd { display:inline-block; border:2px solid #455a64; border-bottom-width:4px; border-radius:6px; padding:0 7px; font-weight:700; }
+.big { font-size:1.35em; font-weight:700; }
+.src { font-size:.48em; color:#78909c; }
+
+/* ---- Special Session: การ์ดหลักการ ---- */
+.rule { background:#fffdf5; border:3px solid #f5a623; border-radius:18px; padding:.5em 1em; margin:.4em 0; font-size:1.25em; font-weight:700; line-height:1.4; color:#5d4037; box-shadow:0 4px 18px rgba(0,0,0,.12); }
+.p1 { color:#1565c0; } .p2 { color:#6a1b9a; } .p3 { color:#1b5e20; } .p4 { color:#e65100; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.card { border-radius:12px; padding:10px 12px; font-size:.72em; line-height:1.35; color:#fff; }
+.card b { display:block; font-size:1.3em; margin-bottom:.2em; }
+.card a { color:#fff; text-decoration:underline; }
+.no { background:#eceff1; border-left:6px solid #78909c; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; color:#455a64; }
+/* ---- หน้าเปิดส่วน/กิจกรรม: หลักการ · ขั้นตอน · เวลา · ไฟล์ (รูปแบบเดียวกันทุกคาบ) ---- */
+section.sec .when { font-weight:700; }
+.lead { background:rgba(255,255,255,.15); border-left:6px solid #ffd54f; border-radius:10px; padding:.22em .8em; margin:.15em 0 .5em; font-size:1.02em; font-weight:700; line-height:1.35; color:#fff; }
+.flow { display:flex; align-items:center; gap:8px; margin:.15em 0 .5em; }
+.flow b { flex:1 1 0; min-width:0; background:#fff; color:#1b5e20; border-radius:10px; padding:.32em .45em; text-align:center; font-size:.68em; line-height:1.25; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+.flow i { flex:0 0 auto; font-style:normal; font-weight:700; color:#ffd54f; font-size:.95em; }
+.budget { display:flex; flex-wrap:wrap; gap:8px; margin:.1em 0 .45em; }
+.budget span { background:rgba(0,0,0,.28); color:#fff; border-radius:999px; padding:.08em .8em; font-size:.66em; white-space:nowrap; }
+.budget b { color:#ffd54f; }
+.files { display:grid; grid-template-columns:1fr 1fr; gap:4px 28px; background:#fff; color:#263238; border:2px solid #cfe3c9; border-radius:12px; padding:.45em .95em .55em; margin:.3em 0 .2em; font-size:.66em; line-height:1.5; box-shadow:0 3px 12px rgba(0,0,0,.18); }
+.files.one { grid-template-columns:1fr; }
+.files.page { font-size:.7em; line-height:1.6; padding:.6em 1.1em .7em; }
+.files .fh { font-weight:700; color:#1b5e20; border-bottom:2px solid #cfe3c9; margin-bottom:.2em; }
+.files .fh.hw { color:#8d6e63; border-color:#eadfd6; }
+.files .fh.lap { color:#37474f; border-color:#dfe5e8; margin-top:.45em; }
+.files .f span { color:#607d8b; }
+section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:700; text-decoration:none; }
+section .files .hw ~ .f a { color:#6d4c41; }
+.tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
+
+/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+.quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
+.quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
+.boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
+.coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
+.dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
+/* ---- v2: ภาพหน้าจอจริง ลองเล่น และแอนิเมชัน ---- */
+.shot { margin:.2em 0; } .shot img { display:block; margin:0 auto; border-radius:10px; border:1px solid #cfd8dc; filter:drop-shadow(0 4px 14px rgba(0,0,0,.28)); }
+.shot.fit img { max-height:380px; } .shot.tall img { max-height:440px; }
+.fig { text-align:center; } .fig img, .fig svg { max-height:360px; filter:none; }
+.credit { font-size:.46em; color:#78909c; text-align:right; margin-top:.2em; }
+.play { display:grid; grid-template-columns:1.25fr 1fr; gap:22px; align-items:start; }
+.play .steps { counter-reset:st; list-style:none; padding:0; margin:0; font-size:.8em; }
+.play .steps li { counter-increment:st; display:flex; gap:10px; margin:.32em 0; }
+.play .steps li::before { content:counter(st); flex:0 0 1.5em; height:1.5em; border-radius:50%; background:#124e78; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.85em; }
+.play .see { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin-top:.4em; font-size:.78em; }
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.duo figure, .trio figure { margin:0; } .duo img, .trio img { border-radius:8px; border:1px solid #cfd8dc; filter:none; width:100%; max-height:300px; object-fit:contain; background:#0d1117; }
+figcaption { font-size:.52em; color:#546e7a; line-height:1.3; margin-top:.25em; }
+.anim-in > * { opacity:1; }
+.bespoke-marp-active .anim-in > * { animation:esi-rise .55s cubic-bezier(.2,.7,.2,1) both; }
+.bespoke-marp-active .anim-in > *:nth-child(2) { animation-delay:.35s } .bespoke-marp-active .anim-in > *:nth-child(3) { animation-delay:.7s }
+.bespoke-marp-active .anim-in > *:nth-child(4) { animation-delay:1.05s } .bespoke-marp-active .anim-in > *:nth-child(5) { animation-delay:1.4s } .bespoke-marp-active .anim-in > *:nth-child(6) { animation-delay:1.75s }
+@keyframes esi-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.anim.pulse { animation:esi-pulse 1.6s ease-in-out infinite; } @keyframes esi-pulse { 50% { box-shadow:0 0 0 8px rgba(26,163,154,.25); } }
+@media (prefers-reduced-motion: reduce) { .bespoke-marp-active .anim-in > *, .anim.pulse { animation:none !important; } }
+/* ---- ปุ่มกลับหน้าหลัก (มุมบนขวาทุกหน้า) ---- */
+section > header { left:auto; right:22px; top:14px; padding:0; z-index:5; }
+section > header a { display:inline-flex; align-items:center; gap:.35em; font-size:15px; font-weight:700; text-decoration:none; color:#124e78; background:rgba(255,255,255,.92); border:1px solid #b0c4d8; border-radius:999px; padding:.28em .9em; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+section > header a::before { content:"\2190"; font-weight:700; }
+section > header a:hover { background:#124e78; color:#fff; }
+section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+</style>
+
+<!-- _class: cover -->
+<!-- _paginate: false -->
+
+![bg right:44% vertical contain](img/ex/modbus-tank-pump.webp)
+![bg contain](img/ex/modbus-motor-faceplate.webp)
+
+# คาบ 06 สายสนาม
+
+## Modbus TCP บน reTerminal + ค่าจาก Eva Kit ทาง MQTT
+
+> **ค่าไม่สด จอต้องบอก** อย่าปล่อยให้จอโชว์ค่าเก่าเหมือนเป็นค่าปกติ
+
+Embedded Systems Integration · คาบ 6 / 14
+
+---
+
+## วันนี้เราจะได้อะไร
+
+<div class="trio anim-in">
+<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ T-201 ระดับน้ำ 51.8 เปอร์เซ็นต์ ระดับตั้ง 60 ปุ่มปั๊มเปิดปิด"><figcaption style="font-size:.74em"><b>ด่าน 1–2</b> reTerminal อ่านและสั่ง PLC ด้วย Modbus TCP</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.74em"><b>ด่าน 3</b> Eva Kit ส่งค่าจริงทาง MQTT (ภาพใกล้เคียง: ต้นแบบของ <code>eva_field_node.py</code>)</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอที่บอกสถานะเมื่อเน็ตหลุด"><figcaption style="font-size:.74em"><b>ด่าน 4</b> จอบอกเมื่อข้อมูลขาด (ภาพใกล้เคียง: จอที่อยู่รอดเมื่อเน็ตหลุด)</figcaption></figure>
+</div>
+
+<div class="timeline">
+<div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
+<div style="flex:30;background:#00897b"><b>0:20</b>โค้ชสาธิต<br>ปูพื้น + ลองเล่น</div>
+<div style="flex:45;background:#1e88e5"><b>0:50</b>ด่าน 1 → 2<br>Modbus</div>
+<div style="flex:10;background:#ff9f1c"><b>1:35</b>พัก</div>
+<div style="flex:35;background:#8e24aa"><b>1:45</b>ด่าน 3 → 4<br>Eva → reTerminal</div>
+<div style="flex:25;background:#c62828"><b>2:20</b>ด่านบอส<br>สายสนาม</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>DT<br>หลังเกม</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Emulator · ใบงาน sessions/s06-modbus-link/README.md</div>
+
+---
+
+## เริ่มตรงไหนดี เลือกประตูที่ถนัด
+
+<div class="trio anim-in">
+<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>modbus-tank-pump</code> แล้วกด Run on Emulator ได้เลย (PLC จำลองอยู่ในไฟล์)</figcaption></figure>
+<figure><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์สี่ตารางของ PLC ในฟาร์มผัก" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "รีจิสเตอร์สี่ชนิดของ Modbus" หน้าเดียว แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/ex/modbus-motor-faceplate.webp" alt="จอหน้าเครื่องมอเตอร์ ความเร็ว 900 rpm กระแส 7.4 A"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอนี้อ่านและสั่ง PLC บอกตัวเองว่ามันตอบคำถามอะไรให้คนหน้าเครื่อง</figcaption></figure>
+</div>
+
+<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (ตาราง <code>REGISTERS</code> · <code>fresh = age &lt; STALE_MS</code> · <code>client_id</code>)</div>
+
+<div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+
+---
+
+## ทำไมต้องสนใจ: กดเปิดปั๊มแล้ว ปั๊มหยุดเอง
+
+<div class="cols">
+<div class="c55">
+<div class="shot"><img src="img/guide/ep_farm_plc_state.webp" alt="BENTO Scene ฟาร์มผัก แผงรีจิสเตอร์ PLC ขณะเหตุขัดข้องทำงาน" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO Scene · ฟาร์มผักกับแผงรีจิสเตอร์ PLC (คู่มือ BENTO Scene)</div>
+</div>
+<div>
+<div class="think">
+
+คนหน้างานกด **เปิดปั๊ม** บนจอ ปั๊มเดินอยู่ครู่หนึ่งแล้ว **หยุดเอง** ทั้งที่ปุ่มยังขึ้น "เปิด"
+
+จอพัง? หรือมีใครอีกคนตัดสินใจอยู่?
+
+</div>
+<div class="goal">
+
+ในตู้ควบคุม **PLC เป็นคนตัดสินใจ** บอร์ดของเราแค่ตั้งค่าและเฝ้าดู ถ้าไม่รู้ว่าใครตัดสิน เราจะไล่แก้ผิดที่ทั้งวัน
+
+</div>
+</div>
+</div>
+
+<div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 4 PLC และ Modbus TCP</div>
+
+---
+
+## วันนี้ใครคุยกับใคร ทางไหน
+
+<div class="fig">
+<svg viewBox="0 0 1100 390" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:390px" role="img" aria-label="Eva Kit ส่งค่าทาง MQTT ผ่าน broker.hivemq.com ไป reTerminal reTerminal ส่งคำรับทราบกลับ และคุยกับ PLC ด้วย Modbus TCP">
+<g fill="none" stroke-width="4"><path d="M220 150 C 330 150 360 70 450 70" stroke="#ffb74d" stroke-dasharray="9 7"/><path d="M650 70 C 740 70 770 150 860 150" stroke="#ffb74d" stroke-dasharray="9 7"/><path d="M860 180 C 760 180 740 110 650 110" stroke="#ef6c00" stroke-width="2.5" stroke-dasharray="4 5"/><path d="M450 110 C 360 110 330 180 220 180" stroke="#ef6c00" stroke-width="2.5" stroke-dasharray="4 5"/><path d="M960 220 V286" stroke="#78909c"/></g>
+<rect x="20" y="110" width="200" height="110" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
+<text x="120" y="152" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
+<text x="120" y="178" font-size="14" fill="#37474f" text-anchor="middle">ลูกบิด + แผ่นสัมผัส</text>
+<text x="120" y="204" font-size="13" font-family="monospace" fill="#37474f" text-anchor="middle">bento-esi-eva-07</text>
+<rect x="450" y="30" width="200" height="110" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
+<text x="550" y="74" font-size="18" font-weight="700" fill="#4527a0" text-anchor="middle">broker.hivemq.com</text>
+<text x="550" y="100" font-size="15" fill="#37474f" text-anchor="middle">พอร์ต 1883 · ใครก็อ่านได้</text>
+<rect x="860" y="110" width="210" height="110" rx="16" fill="#e0f2f1" stroke="#00897b" stroke-width="4"/>
+<text x="965" y="152" font-size="22" font-weight="700" fill="#00695c" text-anchor="middle">reTerminal</text>
+<text x="965" y="178" font-size="14" fill="#37474f" text-anchor="middle">จอหน้างาน · client</text>
+<text x="965" y="204" font-size="13" font-family="monospace" fill="#37474f" text-anchor="middle">bento-esi-ret-07</text>
+<rect x="860" y="288" width="210" height="90" rx="14" fill="#eceff1" stroke="#455a64" stroke-width="4"/>
+<text x="965" y="326" font-size="21" font-weight="700" fill="#37474f" text-anchor="middle">PLC · server</text>
+<text x="965" y="354" font-size="14" fill="#37474f" text-anchor="middle">ในไฟล์ (SIM) หรือ Scene 5020</text>
+<text x="985" y="262" font-size="15" font-weight="700" fill="#455a64">Modbus TCP</text>
+<g font-size="14" font-family="monospace" paint-order="stroke" stroke="#fff" stroke-width="5">
+<text x="240" y="92" fill="#e65100">…/eva-07/field</text><text x="690" y="92" fill="#e65100">…/eva-07/field</text>
+<text x="680" y="200" fill="#bf360c">…/eva-07/ack</text><text x="250" y="214" fill="#bf360c">…/eva-07/ack</text>
+</g>
+<g><animateMotion dur="4s" repeatCount="indefinite" path="M220 150 C 330 150 360 70 450 70 L650 70 C 740 70 770 150 860 150"/><rect x="-34" y="-13" width="68" height="26" rx="5" fill="#fff" stroke="#ef6c00" stroke-width="2.5"/><text y="5" font-size="12" font-family="monospace" fill="#e65100" text-anchor="middle">level 62</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.55;0.56;0.95;0.96;1"/><animateMotion dur="8s" repeatCount="indefinite" path="M860 180 C 760 180 740 110 650 110 L450 110 C 360 110 330 180 220 180" keyPoints="0;0;1;1" keyTimes="0;0.56;0.95;1" calcMode="linear"/><rect x="-28" y="-12" width="56" height="24" rx="5" fill="#ef6c00"/><text y="5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">ack 3</text></g>
+<g><animateMotion dur="1.6s" repeatCount="indefinite" path="M945 222 V286"/><circle r="7" fill="#455a64"/></g>
+<g><animateMotion dur="1.6s" repeatCount="indefinite" path="M975 286 V222"/><circle r="7" fill="#90a4ae"/></g>
+<text x="20" y="300" font-size="17" fill="#37474f">MQTT: ใครอยากส่งก็ส่ง broker ถ่ายสำเนาตาม topic</text>
+<text x="20" y="330" font-size="17" fill="#37474f">Modbus: ถาม 1 ตอบ 1 · PLC ไม่เคยพูดก่อน</text>
+<text x="20" y="360" font-size="15" fill="#78909c">client id ต้องไม่ซ้ำใคร ซ้ำเมื่อไร broker เตะตัวเก่าออก</text>
+</svg>
+</div>
+
+<div class="credit">Modbus ใช้บน reTerminal เท่านั้น (Eva Kit ไม่มีโมดูล modbus) · reTerminal ใช้ MQTT ธรรมดา ไม่มี TLS</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:20 – 0:50 · โค้ชสาธิต + ลองเล่น</div>
+
+# ปูพื้นก่อนลงมือ: สี่ภาพที่ต้องมีในหัว
+
+<div class="anim-in">
+<div class="flow"><b>PLC ตัดสินใจเอง<br>ถาม 1 ตอบ 1</b><i>→</i><b>รีจิสเตอร์<br>สี่ชนิด</b><i>→</i><b>ค่าดิบกับหน่วย<br>นับจาก 0</b><i>→</i><b>กรอบ 12 ไบต์<br>+ คำยืนยัน</b></div>
+<div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาทีบน BENTO Scene หรือ BENTO Emulator ยังไม่ต้องใช้บอร์ด</div>
+<p>แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 4–5 และคอร์ส Smart Farm คาบพิเศษ</p>
+</div>
+
+---
+
+## Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่
+
+<div class="fig">
+<svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="reTerminal ขออ่าน Input 3 ได้ 599 คือ 59.9 เปอร์เซ็นต์ แล้วแตะบวก เขียน Holding 1 เป็น 750 PLC ทวนกลับ">
+<rect x="20" y="40" width="300" height="300" rx="18" fill="#cfd8dc" stroke="#78909c" stroke-width="3"/>
+<rect x="38" y="60" width="264" height="260" rx="8" fill="#1b232c"/>
+<text x="170" y="34" font-size="19" font-weight="700" fill="#00695c" text-anchor="middle">reTerminal · client ผู้ถาม</text>
+<text x="56" y="96" font-size="15" fill="#90a4ae">ระดับน้ำ T-201</text>
+<g><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.33;0.331;1"/><text x="56" y="150" font-size="44" font-weight="700" fill="#607d8b">-- %</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.33;0.331;1"/><text x="56" y="150" font-size="44" font-weight="700" fill="#fff">59.9 %</text></g>
+<text x="56" y="200" font-size="15" fill="#90a4ae">ระดับที่ตั้ง</text>
+<g><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.76;0.761;1"/><text x="56" y="240" font-size="30" font-weight="700" fill="#4fc3f7">60 %</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.76;0.761;1"/><text x="56" y="240" font-size="30" font-weight="700" fill="#4fc3f7">75 %</text></g>
+<rect x="180" y="214" width="50" height="40" rx="8" fill="#37474f"/><text x="205" y="242" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">−</text>
+<rect x="240" y="214" width="50" height="40" rx="8" fill="#37474f"/><text x="265" y="242" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">+</text>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.42;0.421;0.47;0.471;1"/><circle cx="265" cy="234" r="24" fill="none" stroke="#ffd54f" stroke-width="6"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.76;0.761;1"/><text x="56" y="296" font-size="16" font-weight="700" fill="#3ddc84">PLC ยืนยันแล้ว</text></g>
+<rect x="760" y="40" width="320" height="300" rx="18" fill="#eceff1" stroke="#455a64" stroke-width="4"/>
+<text x="920" y="34" font-size="19" font-weight="700" fill="#37474f" text-anchor="middle">PLC · server ผู้ตอบ · Unit 1</text>
+<text x="780" y="76" font-size="15" font-weight="700" fill="#37474f">Input (อ่านอย่างเดียว)</text>
+<rect x="780" y="86" width="280" height="40" rx="6" fill="#fff" stroke="#b0bec5"/>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.15;0.151;0.22;0.221;1"/><rect x="780" y="86" width="280" height="40" rx="6" fill="#fff59d" stroke="#f9a825" stroke-width="3"/></g>
+<text x="792" y="112" font-size="16" font-family="monospace" fill="#37474f">3  tank_level   599</text>
+<text x="780" y="160" font-size="15" font-weight="700" fill="#37474f">Holding (อ่านและเขียน)</text>
+<rect x="780" y="170" width="280" height="40" rx="6" fill="#fff" stroke="#b0bec5"/>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6;0.601;0.7;0.701;1"/><rect x="780" y="170" width="280" height="40" rx="6" fill="#fff59d" stroke="#f9a825" stroke-width="3"/></g>
+<text x="792" y="196" font-size="16" font-family="monospace" fill="#37474f">1  level_sp</text>
+<g><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.6;0.601;1"/><text x="1000" y="196" font-size="16" font-family="monospace" fill="#37474f">600</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.6;0.601;1"/><text x="1000" y="196" font-size="16" font-weight="700" font-family="monospace" fill="#e65100">750</text></g>
+<text x="780" y="244" font-size="15" font-weight="700" fill="#37474f">Coil (สวิตช์)</text>
+<rect x="780" y="254" width="280" height="40" rx="6" fill="#fff" stroke="#b0bec5"/>
+<text x="792" y="280" font-size="16" font-family="monospace" fill="#37474f">1  pump_run     1</text>
+<text x="920" y="326" font-size="14" fill="#546e7a" text-anchor="middle">โปรแกรมใน PLC ตัดสินใจเองทุกรอบ</text>
+<g fill="none" stroke-width="4"><path d="M322 120 H758" stroke="#1e88e5"/><path d="M758 260 H322" stroke="#00897b"/></g>
+<path d="M746 112 l14 8 l-14 8z" fill="#1e88e5"/><path d="M334 252 l-14 8 l14 8z" fill="#00897b"/>
+<g font-size="16" font-weight="700"><text x="540" y="106" fill="#1565c0" text-anchor="middle">คำขอ</text><text x="540" y="290" fill="#00695c" text-anchor="middle">คำตอบ</text></g>
+<g opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M322 140 H758" keyPoints="0;0;1;1" keyTimes="0;0.02;0.15;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.019;0.02;0.15;0.151;1"/><rect x="-10" y="-14" width="200" height="30" rx="6" fill="#1e88e5"/><text x="90" y="6" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">FC4 · Input 3 · 1 ช่อง</text></g>
+<g opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M690 240 H322" keyPoints="0;0;1;1" keyTimes="0;0.2;0.33;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.199;0.2;0.33;0.331;1"/><rect x="0" y="-14" width="70" height="30" rx="6" fill="#00897b"/><text x="35" y="6" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">[599]</text></g>
+<g opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M322 140 H758" keyPoints="0;0;1;1" keyTimes="0;0.47;0.6;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.469;0.47;0.6;0.601;1"/><rect x="-10" y="-14" width="230" height="30" rx="6" fill="#1e88e5"/><text x="105" y="6" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">FC6 · Holding 1 = 750</text></g>
+<g opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M640 240 H322" keyPoints="0;0;1;1" keyTimes="0;0.63;0.76;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.629;0.63;0.76;0.761;1"/><rect x="0" y="-14" width="120" height="30" rx="6" fill="#00897b"/><text x="60" y="6" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">ทวนกลับ 750</text></g>
+<text x="540" y="340" font-size="16" fill="#37474f" text-anchor="middle">599 ÷ 10 = 59.9 % · 75 % ส่งไปเป็น 750</text>
+<text x="540" y="372" font-size="16" font-weight="700" fill="#c62828" text-anchor="middle">PLC ไม่เคยพูดก่อน ถ้าบอร์ดไม่ถาม บอร์ดก็ไม่รู้</text>
+</svg>
+</div>
+
+<div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 4 (ภาพที่ 11 คำขอหนึ่งครั้ง คำตอบหนึ่งครั้ง) · ตาราง REGISTERS ของ modbus-tank-pump</div>
+
+---
+
+## ลองเล่น · PLC ตัดสินใจเอง (BENTO Scene ไม่ต้องมีบอร์ด)
+
+<div class="play">
+<div>
+<div class="shot tall"><img src="img/guide/farm_plc.webp" alt="BENTO Scene ฟาร์มผัก เปิดแผงช่าง เห็นแผงรีจิสเตอร์ PLC ด้านขวา"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 4</div>
+</div>
+<div>
+<ol class="steps">
+<li><span><b>เปลี่ยนระบบ</b> → <b>ฟาร์มผัก</b> → ×60 · เปิดสวิตช์ <b>แผงช่าง</b></span></li>
+<li><span>แผง <b>เหตุขัดข้อง</b> กด <b>ถังน้ำต่ำ</b> ถัง T-101 ลดเหลือราว 18.6 %</span></li>
+<li><span>แผง <b>รีจิสเตอร์ PLC</b> แท็บ <b>สวิตช์</b> คลิกแถว 1 <code>pump_run</code></span></li>
+<li><span>รอ 8–10 วินาที แล้วคลิก <code>pump_run</code> กลับเป็น 0</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ปั๊ม P-2 เดิน 40 L/min แล้ว <b>หยุดเองที่ 60 %</b> ทั้งที่ Coil 1 ยังเปิด · Coil 1 คือ "อนุญาตให้เดิน" ไม่ใช่ "เดินตลอด"</div>
+<div class="warn">รีเซ็ตระบบไม่คืนค่ารีจิสเตอร์ คืน Coil 1 เป็น 0 เองทุกครั้ง</div>
+</div>
+</div>
+
+---
+
+## รีจิสเตอร์สี่ชนิดของ Modbus: นึกถึงแผงหน้าตู้ควบคุม
+
+<div class="cards anim-in" style="gap:14px;margin-top:.5em">
+<div class="card" style="background:#fff;color:#263238;border:3px solid #ef6c00;font-size:.98em"><svg viewBox="0 0 120 90" style="height:120px;width:auto;display:block;margin:0 auto"><rect x="30" y="10" width="60" height="70" rx="10" fill="#eceff1" stroke="#455a64" stroke-width="3"/><g><animateTransform attributeName="transform" type="rotate" values="-20 60 60;20 60 60;20 60 60;-20 60 60;-20 60 60" keyTimes="0;0.1;0.5;0.6;1" dur="4s" repeatCount="indefinite"/><rect x="54" y="18" width="12" height="44" rx="6" fill="#ef6c00"/></g></svg><b style="color:#e65100">Coil</b>สวิตช์ที่โยกได้<br>1 บิต · อ่าน <b style="display:inline;font-size:1em">FC1</b> เขียน <b style="display:inline;font-size:1em">FC5</b><br><code>1 pump_run</code></div>
+<div class="card" style="background:#fff;color:#263238;border:3px solid #2e7d32;font-size:.98em"><svg viewBox="0 0 120 90" style="height:120px;width:auto;display:block;margin:0 auto"><circle cx="60" cy="45" r="30" fill="#c8e6c9" stroke="#455a64" stroke-width="3"/><g><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/><circle cx="60" cy="45" r="20" fill="#2e7d32"/></g></svg><b style="color:#2e7d32">Discrete input</b>ไฟแสดง ดูได้อย่างเดียว<br>1 บิต · อ่าน <b style="display:inline;font-size:1em">FC2</b> เขียนไม่ได้<br><code>2 tank_high</code></div>
+<div class="card" style="background:#fff;color:#263238;border:3px solid #1565c0;font-size:.98em"><svg viewBox="0 0 120 90" style="height:120px;width:auto;display:block;margin:0 auto"><path d="M20 72 A40 40 0 0 1 100 72" fill="none" stroke="#455a64" stroke-width="5"/><g><animateTransform attributeName="transform" type="rotate" values="-60 60 72;40 60 72;-60 60 72" dur="4s" repeatCount="indefinite"/><path d="M60 72 V38" stroke="#1565c0" stroke-width="5"/></g><circle cx="60" cy="72" r="6" fill="#1565c0"/></svg><b style="color:#1565c0">Input register</b>หน้าปัด อ่านได้อย่างเดียว<br>16 บิต · อ่าน <b style="display:inline;font-size:1em">FC4</b> เขียนไม่ได้<br><code>3 tank_level</code></div>
+<div class="card" style="background:#fff;color:#263238;border:3px solid #6a1b9a;font-size:.98em"><svg viewBox="0 0 120 90" style="height:120px;width:auto;display:block;margin:0 auto"><circle cx="60" cy="45" r="32" fill="#ede7f6" stroke="#455a64" stroke-width="3"/><g><animateTransform attributeName="transform" type="rotate" values="0 60 45;90 60 45;90 60 45;0 60 45" keyTimes="0;0.3;0.7;1" dur="4s" repeatCount="indefinite"/><path d="M60 45 V18" stroke="#6a1b9a" stroke-width="6" stroke-linecap="round"/></g></svg><b style="color:#6a1b9a">Holding register</b>ปุ่มหมุนตั้งค่า อ่านและหมุนได้<br>16 บิต · อ่าน <b style="display:inline;font-size:1em">FC3</b> เขียน <b style="display:inline;font-size:1em">FC6 / FC16</b><br><code>1 level_sp</code></div>
+</div>
+
+<div class="tip">ต่างจากแผงจริงตรงที่ แต่ละชนิดเป็น <b>ตารางแยกกัน</b> และนับที่อยู่จาก 0 ใหม่ทุกตาราง · Coil 1 กับ Holding 1 จึงเป็นคนละช่อง</div>
+
+<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 5 รีจิสเตอร์สี่ชนิดของ Modbus · ตัวอย่างช่องจากฟาร์มผัก</div>
+
+---
+
+## ลองเล่น · ยกค่าตั้งแล้วดูไฟ tank_high
+
+<div class="play">
+<div>
+<div class="shot"><div style="overflow:hidden;border-radius:10px;height:430px;border:1px solid #cfd8dc"><img src="img/guide/bs_modbus.webp" alt="BENTO Scene ฟาร์มผัก แผงรีจิสเตอร์ PLC แท็บค่าวัด" style="width:250%;max-width:none;margin:-20px 0 0 -148%;border:0;border-radius:0;filter:none"></div></div>
+<div class="credit">ภาพจาก BENTO Scene (ขยายแผงรีจิสเตอร์ PLC ด้านขวาของหน้าต่าง) · คู่มือ BENTO Scene พื้นฐานที่ 5</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ต่อจากหน้าที่แล้ว · แท็บ <b>สวิตช์</b> ให้ <code>pump_run</code> เป็น 1</span></li>
+<li><span>แท็บ <b>ค่าตั้ง</b> ดับเบิลคลิก <code>level_sp</code> พิมพ์ <b>950</b> Enter</span></li>
+<li><span>แท็บ <b>สถานะ</b> รอ <code>tank_high</code> เป็น 1 แล้วลองคลิกมัน</span></li>
+<li><span>คืนค่า: <code>level_sp</code> = 600 และ <code>pump_run</code> = 0</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> บนแผงขึ้น "เขียนล่าสุด HR 1 = 950" ปั๊มกลับมาเดิน · <code>tank_high</code> ติดที่ 90 % และคลิกแก้ไม่ได้ เพราะ Discrete มาจากระบบ</div>
+</div>
+</div>
+
+---
+
+## ค่าดิบกับหน่วย และที่อยู่เริ่มจาก 0
+
+<div class="cols">
+<div class="c60">
+<div class="fig"><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์ของ PLC ในฟาร์มผัก สี่ตาราง ตัวหนาคือช่องที่ฟาร์มผักใช้" style="max-height:400px;background:#fff"></div>
+<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 5 · ภาพที่ 13</div>
+</div>
+<div class="anim-in">
+<div class="quest"><b>ไม่มีทศนิยมในรีจิสเตอร์</b><br>16 บิต = 0 ถึง 65535 · <code>tank_level</code> <b>599</b> ÷ 10 = <b>59.9 %</b></div>
+<div class="warn">ลืมหาร จอเขียนว่าน้ำ <b>599 %</b> เลขที่เป็นไปไม่ได้คือสัญญาณให้ย้อนดู</div>
+<div class="quest"><b>นับจาก 0 หรือ 1?</b><br>Scene และโมดูล <code>modbus</code> นับจาก 0 · เอกสาร PLC หลายยี่ห้อนับจาก 1 เช่น <code>40002</code> = Holding 1</div>
+</div>
+</div>
+
+---
+
+## ลองเล่น · ดูค่าดิบเทียบค่าที่แปลงแล้ว
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/modbus-register-browser.webp" alt="จอดูทุก register ของ PLC ตาราง name table address raw value"></div>
+<div class="credit">ภาพจาก BENTO Emulator · modbus-register-browser คุยกับ PLC จำลองของ Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Welcome เลือก reTerminal → เปิด <code>modbus-register-browser</code> → Run on Emulator</span></li>
+<li><span>อ่านคอลัมน์ <b>raw</b> กับ <b>value</b> ทีละแถว</span></li>
+<li><span>หาแถวที่ raw ต้องหาร 10 และแถวที่ใช้สองช่องติดกัน</span></li>
+<li><span>ดูบรรทัดล่าง: อ่านสำเร็จ · ผิดพลาด · เวลาต่อรอบ</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> <code>current</code> raw 74 = 7.4 A · <code>temp</code> 350 = 35.0 C · <code>power</code> ใช้ <code>in 8</code> กับ <code>in 9</code> คู่กัน</div>
+<div class="no">บน reTerminal จริงตอน <code>SCENE_IP</code> ว่าง ไฟล์นี้ขึ้น "ต่อ PLC ไม่ได้" ถูกแล้ว (ใช้กับ Scene ในด่านลับ A)</div>
+</div>
+</div>
+
+---
+
+## กรอบ Modbus TCP 12 ไบต์: "ตั้งระดับ 75 %" หน้าตาแบบนี้
+
+<div class="fig">
+<svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:360px" role="img" aria-label="คำขอเขียน Holding 1 เป็น 750 สิบสองไบต์ MBAP เจ็ดไบต์ PDU ห้าไบต์ PLC ทวนกลับครบ หรือตอบ 86 ตามด้วยรหัสข้อยกเว้น">
+<rect x="20" y="24" width="606" height="34" rx="8" fill="#ede7f6"/><text x="323" y="47" font-size="17" font-weight="700" fill="#4527a0" text-anchor="middle">MBAP header · 7 ไบต์ (หัวของ TCP)</text>
+<rect x="634" y="24" width="446" height="34" rx="8" fill="#fff3e0"/><text x="857" y="47" font-size="17" font-weight="700" fill="#e65100" text-anchor="middle">PDU · 5 ไบต์ (ตัวคำสั่ง)</text>
+<g font-family="monospace" font-size="26" font-weight="700" text-anchor="middle">
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.02;0.03;1"/><rect x="20" y="70" width="80" height="60" rx="8" fill="#5e35b1"/><text x="60" y="110" fill="#fff">00</text><rect x="106" y="70" width="80" height="60" rx="8" fill="#5e35b1"/><text x="146" y="110" fill="#fff">01</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.07;0.08;1"/><rect x="192" y="70" width="80" height="60" rx="8" fill="#7e57c2"/><text x="232" y="110" fill="#fff">00</text><rect x="278" y="70" width="80" height="60" rx="8" fill="#7e57c2"/><text x="318" y="110" fill="#fff">00</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.12;0.13;1"/><rect x="364" y="70" width="80" height="60" rx="8" fill="#5e35b1"/><text x="404" y="110" fill="#fff">00</text><rect x="450" y="70" width="80" height="60" rx="8" fill="#5e35b1"/><text x="490" y="110" fill="#fff">06</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.17;0.18;1"/><rect x="536" y="70" width="80" height="60" rx="8" fill="#7e57c2"/><text x="576" y="110" fill="#fff">01</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.22;0.23;1"/><rect x="634" y="70" width="80" height="60" rx="8" fill="#ef6c00"/><text x="674" y="110" fill="#fff">06</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.27;0.28;1"/><rect x="720" y="70" width="80" height="60" rx="8" fill="#fb8c00"/><text x="760" y="110" fill="#fff">00</text><rect x="806" y="70" width="80" height="60" rx="8" fill="#fb8c00"/><text x="846" y="110" fill="#fff">01</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.32;0.33;1"/><rect x="892" y="70" width="80" height="60" rx="8" fill="#ef6c00"/><text x="932" y="110" fill="#fff">02</text><rect x="978" y="70" width="80" height="60" rx="8" fill="#ef6c00"/><text x="1018" y="110" fill="#fff">EE</text></g>
+</g>
+<g font-size="15" fill="#37474f" text-anchor="middle">
+<text x="103" y="156">เลขรายการ</text><text x="103" y="176">จับคู่คำตอบ</text>
+<text x="275" y="156">Protocol</text><text x="275" y="176">0 = Modbus</text>
+<text x="447" y="156">ความยาว</text><text x="447" y="176">ไบต์ที่ตามมา</text>
+<text x="576" y="156">Unit</text><text x="576" y="176">เครื่อง 1</text>
+<text x="674" y="156">FC 06</text><text x="674" y="176">เขียน 1 ช่อง</text>
+<text x="803" y="156">ที่อยู่</text><text x="803" y="176">Holding 1</text>
+<text x="975" y="156">ค่า 0x02EE</text><text x="975" y="176">= 750 = 75.0 %</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.45;0.46;1"/>
+<rect x="20" y="210" width="1060" height="58" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<text x="40" y="246" font-size="19" font-weight="700" fill="#2e7d32">ทำแล้ว</text>
+<text x="150" y="246" font-size="20" font-family="monospace" fill="#1b5e20">00 01 00 00 00 06 01 06 00 01 02 EE</text>
+<text x="1060" y="246" font-size="17" fill="#2e7d32" text-anchor="end">ทวนกลับครบ 12 ไบต์</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.6;0.61;1"/>
+<rect x="20" y="282" width="1060" height="58" rx="12" fill="#ffebee" stroke="#c62828" stroke-width="3"/>
+<text x="40" y="318" font-size="19" font-weight="700" fill="#c62828">ไม่ยอมทำ</text>
+<text x="160" y="318" font-size="20" font-family="monospace" fill="#b71c1c">00 01 00 00 00 03 01 86 02</text>
+<text x="1060" y="318" font-size="17" fill="#c62828" text-anchor="end">06 ติดบิตสูง = 86 · รหัส 02 = ไม่มีช่องนี้</text>
+</g>
+</svg>
+</div>
+
+ช่อง 2 ไบต์เรียงไบต์สูงก่อน (big-endian) · ในโค้ดเราเรียกแค่ <code>write("level_sp", 75)</code> โมดูลสร้างกรอบให้
+
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (กรอบ Modbus TCP 12 ไบต์) · ช่องและค่าจากฟาร์มผักของ BENTO Scene</div>
+
+---
+
+## ทุกคำสั่งต้องมีคำยืนยัน: เงียบ ไม่ใช่สำเร็จ
+
+<div class="fig">
+<svg viewBox="0 0 1100 350" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:350px" role="img" aria-label="กรณีปกติ PLC ทวนกลับและอ่านค่าตั้งกลับมาตรงกัน กรณี PLC เงียบ หมดเวลา จอบอกว่าอ่านไม่ได้ ไม่โชว์ค่าเดิมค้าง">
+<text x="20" y="40" font-size="20" font-weight="700" fill="#2e7d32">A · ปกติ</text>
+<path d="M140 80 H1080" stroke="#cfd8dc" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.04;0.05;1"/><rect x="140" y="56" width="200" height="48" rx="10" fill="#1e88e5"/><text x="240" y="86" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">เขียน level_sp 750</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.14;0.15;1"/><rect x="380" y="56" width="200" height="48" rx="10" fill="#00897b"/><text x="480" y="86" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">PLC ทวนกลับ 750</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.24;0.25;1"/><rect x="620" y="56" width="200" height="48" rx="10" fill="#5e35b1"/><text x="720" y="86" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">อ่านกลับ FC3 = 750</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.32;0.33;1"/><rect x="860" y="56" width="220" height="48" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/><text x="970" y="86" font-size="17" font-weight="700" fill="#2e7d32" text-anchor="middle">ตรงกัน: ยืนยันแล้ว</text></g>
+<text x="20" y="190" font-size="20" font-weight="700" fill="#c62828">B · PLC เงียบ</text>
+<path d="M140 230 H1080" stroke="#cfd8dc" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.44;0.45;1"/><rect x="140" y="206" width="200" height="48" rx="10" fill="#1e88e5"/><text x="240" y="236" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">อ่าน level (FC4)</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.5;0.51;1"/><rect x="380" y="206" width="200" height="48" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="3" stroke-dasharray="6 5"/><text x="480" y="236" font-size="16" fill="#78909c" text-anchor="middle">… ไม่มีคำตอบ</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.6;0.61;1"/><rect x="620" y="206" width="200" height="48" rx="10" fill="#ffe0b2"/><text x="720" y="236" font-size="16" font-weight="700" fill="#e65100" text-anchor="middle">หมดเวลา 1 วินาที</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.7;0.71;1"/><rect x="860" y="206" width="220" height="48" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="3"/><text x="970" y="236" font-size="17" font-weight="700" fill="#c62828" text-anchor="middle">จอ: "PLC ไม่ตอบ"</text></g>
+<g><animateMotion dur="10s" repeatCount="indefinite" path="M0 0 H940" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear"/><path d="M140 20 V330" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+<text x="140" y="300" font-size="16" fill="#37474f">PLC ตอบ exception = <tspan font-family="monospace">modbus.ModbusError</tspan> · ไม่ตอบในเวลา = <tspan font-family="monospace">OSError</tspan></text>
+<text x="140" y="326" font-size="16" font-weight="700" fill="#c62828">ทั้งสองกรณี จอต้องบอกว่าอ่านไม่ได้ ห้ามโชว์ค่าเดิมค้าง</text>
+</svg>
+</div>
+
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ทุกคำสั่งต้องมีคำยืนยัน) · คู่มือ BENTO Scene พื้นฐานที่ 4–5</div>
+
+---
+
+## ลองเล่น · ตัวเลขบนจอมาจาก PLC ไม่ใช่จากปุ่ม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ T-201 ระดับที่ตั้ง 60 เปอร์เซ็นต์ ปุ่มลบและบวก ปุ่มปั๊มเปิดปิด"></div>
+<div class="credit">ภาพจาก BENTO Emulator · modbus-tank-pump</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิด <code>modbus-tank-pump</code> → Run on Emulator (บอร์ด reTerminal)</span></li>
+<li><span>แตะ <b>+</b> สองครั้ง ดู "ระดับที่ตั้ง" ขยับทีละ 5 %</span></li>
+<li><span>ในโค้ดหา <code>sp = min(100, max(0, read("level_sp") + step))</code></span></li>
+<li><span>หาบรรทัดใน <code>draw</code> ที่อ่าน <code>level_sp</code> กลับมาทุกรอบ</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ปุ่มแค่ขอเขียน ตัวเลขบนจอมาจากการ <b>อ่านกลับ</b> จาก PLC ทุกรอบ ถ้า PLC ไม่รับ จอก็ไม่เปลี่ยน</div>
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:50 – 1:35 · ลงสนาม ด่าน 1 → 2 (Modbus)</div>
+
+# ด่านของวันนี้
+
+<div class="lead">ทำคนเดียวบน reTerminal ของตัวเองได้ทุกด่าน ติดเกิน 5 นาที ใช้บันไดช่วยเหลือก่อน</div>
+
+<div class="flow"><b>ด่าน 1<br>PLC ตัดสินใจเอง</b><i>→</i><b>ด่าน 2<br>อ่านตาราง REGISTERS</b><i>→</i><b>ด่าน 3<br>Eva → reTerminal</b><i>→</i><b>ด่าน 4<br>ข้อมูลขาด + รับทราบ</b><i>→</i><b>บอส<br>สายสนามของฉัน</b></div>
+
+<div class="budget"><span>PLC <b>จำลองในไฟล์</b> (<code>SCENE_IP = ""</code>)</span><span>broker <b>broker.hivemq.com</b> : <b>1883</b></span><span><b>DESK</b> = เลขโต๊ะ 2 หลัก</span><span>Modbus บน <b>reTerminal</b> เท่านั้น</span></div>
+
+<div class="chal"><b>ท้าทาย:</b> ใครอธิบายได้ในประโยคเดียวว่าทำไมปั๊มหยุด ทั้งที่ปุ่มยังขึ้น "เปิด"?</div>
+
+---
+
+## ด่าน 1 อุ่นเครื่อง · PLC ตัดสินใจเอง
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ T-201 ระดับน้ำ 51.8 เปอร์เซ็นต์ คำสั่งปั๊มเปิด"></div>
+<div class="credit">ภาพจาก BENTO Emulator · modbus-tank-pump ในโหมด SIM</div>
+</div>
+<div>
+<p><b>เปิด</b> <code>modbus-tank-pump</code> (Welcome เลือก reTerminal)</p>
+<ol class="steps">
+<li><span>เว้น <code>SCENE_IP = ""</code> → Run on Emulator → Program to Device ดูป้าย "SIM PLC จำลองในไฟล์"</span></li>
+<li><span>แตะ <b>ปั๊ม</b> ให้เป็น "เปิด" · แตะ <b>−</b> ให้ระดับตั้งต่ำกว่าระดับน้ำ</span></li>
+<li><span>แตะ <b>+</b> ให้ระดับตั้งสูงกว่าระดับน้ำ 5 % ขึ้นไป แล้วรอ</span></li>
+<li><span>จดว่าปั๊มเดินและหยุดเมื่อไร ทั้งที่ปุ่มยังขึ้น "เปิด"</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบน reTerminal ว่าปั๊มหยุดเองเมื่อน้ำถึงระดับตั้ง และอธิบายได้ว่า "Coil 1 คือการอนุญาตให้ปั๊มเดิน ไม่ใช่คำสั่งให้เดินตลอด"</div>
+</div>
+</div>
+
+<div class="tip">① ดู <code>sim_step()</code> บรรทัด <code>if not c[1] or level &gt;= sp:</code> ② ปั๊มเดินใหม่เมื่อน้ำต่ำกว่า <code>sp - 2</code> ③ ถามเพื่อนว่าเห็นเหมือนกันไหม</div>
+
+---
+
+## หัวใจของโค้ด ด่าน 1–2: อ่านและเขียนตามชื่อ ไม่ใช่ตามเลข
+
+<div class="cols">
+<div>
+
+```python
+# modbus-tank-pump
+# ชื่อ: (ตาราง, address, จำนวน, scale, หน่วย)
+REGISTERS = {
+    "pump":     ("coil", 1, 1, None, ""),      # ①
+    "high":     ("discrete", 2, 1, None, ""),
+    "low":      ("discrete", 3, 1, None, ""),
+    "level_sp": ("holding", 1, 1, 0.1, "%"),   # ②
+    "level":    ("input", 3, 1, 0.1, "%"),
+    "flow":     ("input", 4, 1, 0.1, "L/min"),
+}
+LEVEL_STEP = 5           # แตะ - + ครั้งละ 5%
+```
+
+```python
+def write(name, value):
+    table, addr, n, scale, unit = REGISTERS[name]
+    ...
+        value = int(round(value / scale))     # ③ 75 -> 750
+```
+
+</div>
+<div class="c40">
+<div class="anim-in">
+<p>① Coil 1 = อนุญาตให้ปั๊มเดิน ตรงกับฟาร์มผักของ Scene</p>
+<p>② Holding 1 คนละช่องกับ Coil 1 เพราะคนละตาราง</p>
+<p>③ หน่วยแปลงที่บอร์ด PLC เก็บแต่จำนวนเต็ม</p>
+</div>
+<div class="shot"><img src="img/guide/fnd_modbus_th.svg" alt="คำขอหนึ่งครั้ง คำตอบหนึ่งครั้ง Unit 1 FC4 ที่อยู่ 3 ได้ 599" style="max-height:200px;background:#fff"></div>
+<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 4 · ภาพที่ 11</div>
+</div>
+</div>
+
+---
+
+## ด่าน 2 รีจิสเตอร์สี่ชนิด · อ่านตารางให้ออก
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/modbus-motor-faceplate.webp" alt="จอมอเตอร์สายพาน M-101 ความเร็ว 900 rpm กระแส 7.4 A อุณหภูมิ 35.8 C" style="max-height:215px"></div>
+<div class="shot"><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ ปุ่มลบบวกระดับที่ตั้ง" style="max-height:215px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · modbus-motor-faceplate (บน) · modbus-tank-pump (ล่าง)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>กรอกตารางในใบงานจาก <code>REGISTERS</code>: ชนิด · address · อ่าน/เขียนด้วย FC อะไร · scale</span></li>
+<li><span>เดาก่อนรัน: ระดับตั้ง 75 % ส่งไป PLC เป็นค่าดิบเท่าไร</span></li>
+<li><span>แก้ <code>LEVEL_STEP = 10</code> ส่งใหม่ แตะ + − ดูว่าขยับทีละ 10 %</span></li>
+<li><span>รัน <code>modbus-motor-faceplate</code> หาว่า <code>current</code> อยู่ตารางไหน และ 74 คือกี่แอมแปร์</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ตารางถูก (โค้ชสุ่มตรวจ 3 แถว) แตะ + − บน reTerminal แล้วขยับทีละ 10 % และตอบได้ว่า 74 คือ 7.4 A เพราะเก็บเป็นสิบเท่า</div>
+</div>
+</div>
+
+<div class="tip">① Coil สวิตช์ · Discrete ไฟแสดง · Input หน้าปัด · Holding ปุ่มหมุน ② อ่าน FC1 FC2 FC4 FC3 · เขียน Coil FC5 · Holding FC6 ③ ดูหน้า "รีจิสเตอร์สี่ชนิด"</div>
+
+---
+
+## ได้ PLC และ broker จากไหน (ก่อนเรียน BENTO Scene คาบ 8)
+
+<div class="cols">
+<div>
+
+| ของ | ที่ได้มา | ข้อควรรู้ |
+|---|---|---|
+| PLC | **จำลองในไฟล์** (`SCENE_IP` ว่าง) | จอขึ้น "SIM PLC จำลองในไฟล์" ตารางเหมือน Scene |
+| PLC | **จำลองของ Emulator** | คนละโรงงานกับ Scene ค่าอาจไม่ตรงชุด |
+| PLC | **BENTO Scene** พอร์ต **5020** | Scene ที่ล็อกไว้ปิด Modbus จนกว่าเจ้าของจะเปิด |
+| broker | **broker.hivemq.com** : 1883 | ใครก็อ่านได้ ส่งแต่ค่าทดสอบ |
+| broker | **Scene** : 1884 | คาบ 8 เป็นต้นไป วงแลนปิดของห้อง |
+| ไม่มี | `BROKER = ""` | SIM ใช้ค่าจำลอง ไม่ต่อใคร |
+
+</div>
+<div class="c40">
+<div class="shot"><img src="img/guide/e15_modbus_a_switch_on.webp" alt="BENTO Scene หน้าตั้งค่า เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Scene · สวิตช์เปิดเซิร์ฟเวอร์ Modbus ของระบบ (คู่มือ BENTO Scene)</div>
+</div>
+</div>
+
+---
+
+<!-- _class: brk -->
+
+# พัก 10 นาที
+
+กลับมาแล้วต่อด่าน 3: สายแรกจาก Eva Kit ถึง reTerminal
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">1:45 – 2:20 · ลงสนาม ด่าน 3 → 4 (Eva → reTerminal)</div>
+
+# สายแรก: Eva Kit → broker → reTerminal
+
+<div class="lead">ตั้ง DESK เลขเดียวกันทั้งสองไฟล์ แล้วค่าจริงจากโต๊ะเราจะขึ้นจอหน้างานของเรา</div>
+
+<div class="flow"><b>ไฟล์ Eva<br>ตั้ง DESK</b><i>→</i><b>Program to Device<br>ลง Eva Kit</b><i>→</i><b>ไฟล์ reTerminal<br>DESK เดียวกัน</b><i>→</i><b>Program to Device<br>ลง reTerminal</b><i>→</i><b>หมุนลูกบิด<br>ดู LIVE</b></div>
+
+<div class="budget"><span>Eva <b>bento-esi-eva-07</b></span><span>reTerminal <b>bento-esi-ret-07</b></span><span>topic <b>bento-esi/eva-07/field</b> · <b>/ack</b></span></div>
+
+---
+
+## ด่าน 3 สายแรก · Eva Kit → reTerminal ผ่าน MQTT
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption>ฝั่ง Eva (ภาพใกล้เคียง: <code>aiot-s10-08</code> ต้นแบบของ <code>eva_field_node.py</code>)</figcaption></figure>
+<figure><img src="img/ex/tiny-tank.webp" alt="จอ reTerminal วงโค้งระดับน้ำ ป้าย SIM"><figcaption>ฝั่ง reTerminal (ภาพใกล้เคียง: <code>tiny-tank</code> ต้นแบบของ <code>reterminal_panel.py</code>)</figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Emulator · ไฟล์ของคาบนี้อยู่ใน sessions/s06-modbus-link/examples/</div>
+</div>
+<div>
+<ol class="steps">
+<li><span><code>eva_field_node.py</code>: ตั้ง <code>DESK</code> → ลง Eva Kit → มุมขวาบนต้องเป็น <b>LIVE</b></span></li>
+<li><span><code>reterminal_panel.py</code>: <code>DESK</code> <b>เลขเดียวกับ Eva ของตัวเอง</b> → ลง reTerminal</span></li>
+<li><span>หมุนลูกบิด POTEN บน Eva แล้วแตะแผ่นสัมผัส</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> reTerminal ขึ้น <b>LIVE</b> วงโค้งขยับตามลูกบิดภายในราว 2 วินาที แตะแผ่นสัมผัสแล้วไฟ "ปุ่มเรียก" ติด และบอกได้ว่า client id ของสองบอร์ดคืออะไร ทำไมต้องไม่ซ้ำ</div>
+</div>
+</div>
+
+<div class="tip">① ยังเป็น SIM: <code>BROKER</code> ว่าง หรือยังต่อไม่ได้ (ลองใหม่ทุก 10 วินาที) ② ค่าไม่มา: <code>DESK</code> หรือ <code>PREFIX</code> สองไฟล์ไม่ตรงกัน ③ client id ซ้ำ สองบอร์ดผลัดกันหลุด</div>
+
+---
+
+## หัวใจของโค้ด ด่าน 3: ส่งเมื่อเปลี่ยน ฟังแล้วจดเวลา
+
+<div class="cols">
+<div>
+
+```python
+# eva_field_node.py
+CLIENT = "bento-esi-" + DEVICE      # ① ไม่ซ้ำใคร ≤ 23 ไบต์
+T_FIELD = PREFIX + DEVICE + "/field"
+def need_send(now, last_at, call, last_call):
+    if call != last_call:           # ② ปุ่มเรียกเปลี่ยน: ส่งทันที
+        return True
+    return time.ticks_diff(now, last_at) >= SEND_MS
+payload = json.dumps({"dev": DEVICE, "n": L["n"] + 1,
+                      "level": level, "call": call})
+mqtt.publish(T_FIELD, payload)      # สั้นกว่า 255 ไบต์
+```
+
+</div>
+<div>
+
+```python
+# reterminal_panel.py
+for i in range(6):       # อ่านที่ค้าง ไม่เกิน 6 ต่อรอบ
+    m = mqtt.get_message()
+    if not m:
+        break
+    try:
+        d = json.loads(m[1])
+    except ValueError:   # ข้อความเสีย: ข้ามไป
+        continue
+    ...
+    V["at"] = time.ticks_ms()     # ③ จดว่าค่ามาเมื่อไร
+```
+
+</div>
+</div>
+
+<div class="anim-in">
+<p>① client id ซ้ำ broker เตะตัวเก่าออก · ② ส่งทุก 2 วินาทีแม้ค่านิ่ง ปลายทางจึงรู้ว่ายังอยู่ · ③ เวลาที่จดไว้คือหัวใจของด่าน 4</p>
+</div>
+
+---
+
+## ค่าไม่สด จอต้องบอก
+
+<div class="fig">
+<svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:360px" role="img" aria-label="Eva ส่งค่าทุก 2 วินาที แล้วถูกถอดสาย อายุของค่าล่าสุดเพิ่มจนเกิน STALE_MS จอเปลี่ยนเป็นข้อมูลขาด">
+<rect x="20" y="40" width="190" height="120" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
+<text x="115" y="92" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
+<text x="115" y="122" font-size="15" fill="#37474f" text-anchor="middle">ส่งทุก 2 วินาที</text>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.3;0.31;1"/><path d="M60 60 l110 80 M170 60 l-110 80" stroke="#c62828" stroke-width="8"/><text x="115" y="190" font-size="18" font-weight="700" fill="#c62828" text-anchor="middle">ถอดสาย USB</text></g>
+<path d="M212 100 H690" stroke="#ffb74d" stroke-width="4" stroke-dasharray="9 7"/>
+<g opacity="1"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.3;0.301;1"/><g><animateMotion dur="2s" repeatCount="indefinite" path="M212 100 H690"/><circle r="9" fill="#ef6c00"/></g></g>
+<rect x="690" y="20" width="390" height="190" rx="16" fill="#1b232c" stroke="#455a64" stroke-width="4"/>
+<text x="710" y="52" font-size="16" fill="#90a4ae">ระดับน้ำ</text>
+<g><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.667;0.668;1"/><text x="710" y="118" font-size="52" font-weight="700" fill="#fff">62 %</text><rect x="980" y="34" width="80" height="32" rx="6" fill="#3ddc84"/><text x="1020" y="57" font-size="17" font-weight="700" fill="#1b232c" text-anchor="middle">LIVE</text><text x="710" y="160" font-size="20" font-weight="700" fill="#3ddc84">ปกติ</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.667;0.668;1"/><text x="710" y="118" font-size="52" font-weight="700" fill="#607d8b">-- %</text><rect x="980" y="34" width="80" height="32" rx="6" fill="#e53935"/><text x="1020" y="57" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">ขาด</text><text x="710" y="160" font-size="20" font-weight="700" fill="#ffb020">ข้อมูลขาด ไปดูที่หน้างาน</text></g>
+<text x="710" y="192" font-size="14" fill="#90a4ae">ค่าล่าสุดเมื่อ … วินาทีก่อน</text>
+<text x="20" y="262" font-size="17" font-weight="700" fill="#37474f">อายุของค่าล่าสุด</text>
+<rect x="200" y="244" width="880" height="28" rx="14" fill="#eceff1"/>
+<path d="M786 236 V282" stroke="#c62828" stroke-width="4"/><text x="786" y="302" font-size="16" font-weight="700" fill="#c62828" text-anchor="middle">STALE_MS 6000</text>
+<g transform="translate(200 244)"><g><animateTransform attributeName="transform" type="scale" dur="12s" repeatCount="indefinite" values="1 1;195 1;1 1;860 1;860 1" keyTimes="0;0.1666;0.1667;0.9;1"/><rect x="0" y="0" width="1" height="28" fill="#ffb74d"/></g></g>
+<text x="200" y="336" font-size="17" fill="#37474f"><tspan font-family="monospace">fresh = age &lt; STALE_MS</tspan> · ไม่สด = โชว์ <tspan font-family="monospace">-- %</tspan> ป้าย "ขาด" ไม่ค้างค่าเก่า</text>
+</svg>
+</div>
+
+<div class="credit">reterminal_panel.py ฟังก์ชัน draw() · หลักเดียวกับ SIM / LIVE / LOST ของคาบ 5</div>
+
+---
+
+## ด่าน 4 จอบอกเมื่อข้อมูลขาด + คำรับทราบ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอคาบ 12 จออยู่ได้เมื่อเน็ตหลุด สถานะ online และกราฟ" style="max-height:230px"></div>
+<div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอถอยห่างแล้วรีเซ็ต สถานะ online ครั้งถัดไปรอ 2000 ms" style="max-height:200px"></div>
+<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator: ต้นแบบของจอเมื่อเน็ตหลุดและการต่อใหม่ที่ไฟล์คาบนี้ลอกแบบมา</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ถอดสาย USB ของ Eva (หรือกด Stop) จับเวลาจนจอ reTerminal เปลี่ยน · เสียบกลับรอ LIVE</span></li>
+<li><span>แตะ <b>รับทราบ</b> บน reTerminal หรือกด <b>F1</b> แล้วดูจอ Eva</span></li>
+<li><span>แก้ <code>STALE_MS = 4000</code> และ <code>LOW</code> <code>HIGH</code> เป็นเกณฑ์ของหน้างานเรา</span></li>
+<li><span>ส่งใหม่แล้วทดสอบข้อ 1 อีกครั้ง</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> Eva เงียบแล้ว reTerminal ขึ้น "ข้อมูลขาด ไปดูที่หน้างาน" <code>-- %</code> ป้าย "ขาด" ภายในเวลาที่ตั้ง · แตะรับทราบแล้ว Eva ขึ้น "จอหน้างานรับทราบแล้ว #n" ไฟติด · ข้ามเกณฑ์ใหม่แล้วคำเปลี่ยน</div>
+</div>
+</div>
+
+<div class="tip">① ดู <code>draw()</code> บรรทัด <code>fresh = age &lt; STALE_MS</code> ② คำรับทราบไปที่ <code>T_ACK</code> Eva ต้อง subscribe ไว้ (ดู <code>link()</code>) ③ ดูหน้า "ค่าไม่สด จอต้องบอก"</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">2:20 – 2:45 · ด่านบอส (ระดับ 5)</div>
+
+# ด่านบอส · สายสนามของสายงานฉัน
+
+<div class="lead">เปลี่ยนคู่ไฟล์เริ่มต้นให้เป็นเรื่องของหน้างานตัวเอง และอธิบายได้ทุกทางที่ข้อมูลเดิน</div>
+
+<div class="flow"><b>Eva<br>read_field()</b><i>→</i><b>Eva<br>send() JSON</b><i>→</i><b>broker<br>topic</b><i>→</i><b>reTerminal<br>listen()</b><i>→</i><b>reTerminal<br>draw()</b></div>
+
+---
+
+## ด่านบอส · เพิ่มค่าใหม่ 1 ค่า แล้ววาดแผนที่ของข้อมูล
+
+<div class="cols">
+<div>
+<div class="boss">
+
+1. เลือก 1 คำถามของคนหน้าจอ (DT คาบ 5) ที่ Eva ตอบได้จริง
+2. Eva: เพิ่มค่าใหม่จากเซนเซอร์จริงลง JSON เช่น `slider` จาก `s["capsense"]` หรือ `s["bmi270"]["az"]` (รวม < 255 ไบต์)
+3. reTerminal: แสดงค่าใหม่ เปลี่ยนหัวจอ คำบนป้าย และเกณฑ์เป็นภาษาของหน้างาน
+4. วาดแผนที่ 1 หน้า: Eva (client id) → topic → broker (ชื่อ:พอร์ต) → topic → reTerminal และทางกลับของคำรับทราบ
+5. สาธิตให้โค้ชดู 2 นาที
+
+**ผ่านเมื่อ:** ค่าใหม่ขึ้นแบบ LIVE ขยับตามบอร์ดจริง · ใช้คำของหน้างาน · ข้อมูลขาดแล้วจอยังบอก · ชี้บรรทัดที่แก้ได้ทุกจุด · ตอบคำถามเรื่องแผนที่ได้ 1 ข้อ
+
+</div>
+</div>
+<div class="c40">
+<div class="fig">
+<svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="สี่จุดที่ต้องแก้ เพิ่มค่าใน read_field และ send ฝั่ง Eva อ่านด้วย d.get ใน listen และสั่ง text ใน draw ฝั่ง reTerminal">
+<g font-size="17" font-weight="700" text-anchor="middle">
+<rect x="10" y="10" width="190" height="64" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><text x="105" y="38" fill="#1565c0">1 read_field()</text><text x="105" y="62" font-size="14" font-weight="400" fill="#37474f">อ่านค่าใหม่</text>
+<rect x="220" y="10" width="190" height="64" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><text x="315" y="38" fill="#1565c0">2 send()</text><text x="315" y="62" font-size="14" font-weight="400" fill="#37474f">ใส่ลง JSON</text>
+<rect x="10" y="250" width="190" height="64" rx="10" fill="#e0f2f1" stroke="#00897b" stroke-width="3"/><text x="105" y="278" fill="#00695c">4 draw()</text><text x="105" y="302" font-size="14" font-weight="400" fill="#37474f">.text() ป้ายใหม่</text>
+<rect x="220" y="250" width="190" height="64" rx="10" fill="#e0f2f1" stroke="#00897b" stroke-width="3"/><text x="315" y="278" fill="#00695c">3 listen()</text><text x="315" y="302" font-size="14" font-weight="400" fill="#37474f">d.get("ชื่อ")</text>
+<rect x="130" y="130" width="160" height="64" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="3"/><text x="210" y="168" fill="#4527a0">broker</text>
+</g>
+<g fill="none" stroke="#90a4ae" stroke-width="3"><path d="M200 42 H220"/><path d="M315 74 L260 130"/><path d="M260 194 L315 250"/><path d="M220 282 H200"/></g>
+<g><animateMotion dur="4s" repeatCount="indefinite" path="M105 74 V100 H315 V74 M315 74 L260 130 L260 194 L315 250 L220 282 L105 282"/><circle r="8" fill="#ef6c00"/></g>
+</svg>
+</div>
+<div class="tip">ป้ายใหม่สร้างครั้งเดียวในส่วน 4) หน้าจอ แล้วสั่ง <code>.text()</code> ใน <code>draw()</code> · ให้เพื่อนอ่านแผนที่แล้วเล่ากลับ</div>
+</div>
+</div>
+
+---
+
+## ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+
+<div class="trio">
+<figure><img src="img/ex/modbus-register-browser.webp" alt="จอดูทุก register ของ PLC อ่านอย่างเดียว"><figcaption><b>ลับ A PLC ตัวจริงใน Scene</b> โค้ชเปิด Scene สายบรรจุขวด PET และเปิด Modbus · ใส่ IP ของโค้ชใน <code>SCENE_IP</code> ของ <code>modbus-register-browser</code> · ผ่านเมื่อครบ 8 แถว "อ่านสำเร็จ" เดินขึ้น และบอกได้ว่าทำไมจอนี้อ่านอย่างเดียว</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva ส่งค่าจริงออกไป"><figcaption><b>ลับ B ฝึกที่บ้านใน BENTO Emulator</b> สองแท็บ: Eva Kit รัน <code>eva_field_node.py</code> · reTerminal รัน <code>reterminal_panel.py</code> · <code>PREFIX</code> คำแปลกของตัวเอง และ <code>PING_FIRST = False</code> · ผ่านเมื่อแท็บ reTerminal ขึ้น LIVE ตามลูกบิด</figcaption></figure>
+<figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ"><figcaption><b>ลับ C ภาพรวมสายการผลิต</b> รัน <code>modbus-line-overview</code> บน reTerminal ในโหมด SIM · ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
+</div>
+
+<div class="credit">ภาพจาก BENTO Emulator · ด่านลับไม่นับระดับ ทำได้หลังผ่านด่านบอสแล้ว</div>
+
+---
+
+## Design Thinking: แผนที่การเดินทางของข้อมูล
+
+<div class="dt">
+
+**ขั้น Define (ต่อ)** · `design-thinking/dt-2-define_th.md` ข้อ 4 · นำ 3 คำถามของคนหน้าจอจากคาบ 5 มาเขียนทีละคำถาม
+
+</div>
+
+| คำถามของคนหน้าจอ | ค่าอะไร | วัดด้วยอะไร (Eva) | ส่งบ่อยแค่ไหน | topic | ถ้าค่าขาดจอบอกว่า |
+|---|---|---|---|---|---|
+| ถังจะหมดก่อนกะจบไหม | ระดับน้ำ % | ลูกบิดแทนเซนเซอร์ | ทุก 2 วินาที | `bento-esi/eva-07/field` | "ข้อมูลขาด ไปดูที่หน้างาน" |
+| | | | | | |
+
+<div class="think">ถ้ามีคำสั่งที่ทำให้ของในหน้างานขยับ (ปั๊ม วาล์ว มอเตอร์) เขียนว่าใครตัดสินใจจริง: คน PLC หรือบอร์ด และปุ่มหยุดฉุกเฉินอยู่ที่ไหน · คาบ 7 จะใช้แผนที่นี้คิดไอเดีย</div>
+
+---
+
+## คลิปประจำสัปดาห์ที่ 6
+
+<div class="clip">
+
+**หัวข้อ:** "Modbus TCP: รีจิสเตอร์คืออะไร และ reTerminal คุยกับ PLC อย่างไร" แนวตั้ง 9:16 ไม่เกิน 3 นาที
+
+</div>
+
+<div class="cols">
+<div>
+
+**ต้องมีในคลิป**
+- reTerminal ของตัวเองรัน `modbus-tank-pump` (หรือจอที่ต่อ PLC) จริง
+- อธิบายรีจิสเตอร์ 4 ชนิดด้วยคำเปรียบของตัวเอง
+- 1 จุดที่แก้หรือค้นพบ เช่น ปั๊มหยุดเองทั้งที่ Coil ยังเปิด
+- แถมได้: 15 วินาทีที่หมุนลูกบิดบน Eva แล้ว reTerminal ขยับตาม
+
+<div class="warn"><b>ห้ามเห็นในคลิป:</b> IP ของ broker, PIN หรือรหัสผ่าน</div>
+
+</div>
+<div class="c40">
+<div class="shot"><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ ฉากหลักของคลิป" style="max-height:230px"></div>
+<div class="credit">ฉากหลักของคลิป · ใช้เครื่องมือ AI ช่วยตัดต่อได้ ความเข้าใจต้องเป็นของตัวเอง · เกณฑ์เต็ม <code>clips/README_th.md</code></div>
+</div>
+</div>
+
+---
+
+## ติดขัด? 6 อาการที่เจอบ่อย
+
+| อาการ | ลองทำ |
+|---|---|
+| จอ Modbus ขึ้น "PLC ไม่ตอบ: เปิด Modbus ใน Scene แล้วหรือยัง" | ให้โค้ชเปิด Modbus ใน Scene และตรวจ `PLC_PORT = 5020` ไม่ใช่ 502 |
+| "PLC ตอบผิดพลาด code 2" | อ่านหรือเขียนช่องที่ PLC ไม่มี ตรวจ address ใน `REGISTERS` (นับจาก 0) |
+| Eva ขึ้น "ยังไม่ต่อ Wi-Fi" | แตะการ์ด Wi-Fi Setting บนจอ Eva ไม่ต้องใส่ชื่อวงหรือรหัสในโค้ด |
+| reTerminal LIVE แต่ตัวเลขไม่ขยับ | `DESK` สองไฟล์ไม่ตรงกัน หรือไปฟัง Eva ของคนอื่น |
+| สองบอร์ดผลัดกันหลุด | client id ซ้ำกับเพื่อน ตรวจ `DESK` |
+| อยากใช้ MQTTs กับ reTerminal | ทำไม่ได้ reTerminal ไม่มี TLS ใช้ MQTT ในวงแลนปิดของ Scene (คาบ 8) |
+
+<div class="no">ส่ง JSON แล้วจอไม่อ่าน: ข้อความเกิน 255 ไบต์ถูกตัด ใช้ชื่อคีย์สั้น ๆ · บอร์ดค้างตอนต่อ: ไฟล์ลองใหม่เองทุก 10 วินาที</div>
+
+---
+
+## สรุปหลังเกม (5 นาที)
+
+<div class="cols">
+<div>
+
+```
+s06 | ด่าน _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
+```
+
+**กฎหนึ่งบรรทัดของวันนี้**
+
+<ul class="anim-in">
+<li><b>PLC ตัดสินใจ</b> บอร์ดตั้งค่าและเฝ้าดู</li>
+<li>Modbus <b>ถาม 1 ตอบ 1</b> PLC ไม่พูดก่อน</li>
+<li>สี่ตาราง <b>นับจาก 0</b> ทุกตาราง</li>
+<li>ค่าดิบ <b>แปลงหน่วยที่บอร์ด</b></li>
+<li>เงียบ <b>ไม่ใช่</b> สำเร็จ · ค่าไม่สด <b>จอต้องบอก</b></li>
+</ul>
+
+</div>
+<div class="c40">
+
+<div class="coach">
+
+**โค้ชสุ่มถาม 1 ข้อ**
+1. Coil 1 กับ Holding 1 ต่างกันอย่างไร
+2. 599 ในตารางคือกี่ % ทำไม
+3. client id ซ้ำแล้วเกิดอะไร
+
+</div>
+
+<div class="goal">
+
+**ก่อนคาบ 7** ส่งคลิป · แผนที่ข้อมูลใน `dt-2-define_th.md` · เก็บคู่ไฟล์ที่แก้แล้ว + .zip จอคาบ 5
+
+</div>
+
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+# เจอกันคาบ 7
+
+<div class="lead">คาบหน้า: ด่านบอสกลางคอร์ส เอา Eva Kit + reTerminal + เครื่องสถานะ มาประกอบเป็น IoT App ตัวแรกของเรา</div>

@@ -1,0 +1,1036 @@
+---
+marp: true
+theme: default
+paginate: true
+transition: fade
+header: "[หน้าหลักคอร์ส](../index.html)"
+title: "คาบ 04 Eva Kit ส่งข้อมูลออกเน็ต · Embedded Systems Integration"
+---
+
+<!-- fit-css -->
+<style>
+section { font-size: 24px; padding: 40px 52px; justify-content: flex-start; }
+section h1 { font-size: 1.45em; line-height: 1.12; margin: 0 0 .22em; }
+section h2 { font-size: 1.12em; margin: .15em 0; }
+section h3 { font-size: 1.0em; margin: .12em 0; }
+section p, section li { margin: .16em 0; line-height: 1.32; }
+section img { max-width: 100%; height: auto; }
+section svg { max-height: 330px; width: 100%; }
+section table { font-size: .78em; }
+section pre { font-size: .70em; line-height: 1.32; background:#0d1117; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:12px 16px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787}
+section blockquote { margin: .25em 0; font-size: .92em; }
+section p > img + img { margin-left: 10px; }
+section { overflow-y: auto; overflow-x: hidden; }
+section::-webkit-scrollbar { width: 11px; }
+section::-webkit-scrollbar-thumb { background:#4a90d9; border-radius:6px; }
+section::-webkit-scrollbar-track { background:rgba(0,0,0,.06); }
+section img{filter:drop-shadow(0 3px 12px rgba(0,0,0,.5))}
+section.cover{background-color:#0b1426}
+section.cover *{color:#fff !important}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover li,section.cover strong,section.cover em,section.cover blockquote,section.cover div{text-shadow:0 2px 9px rgba(0,0,0,.92),0 0 3px rgba(0,0,0,.8)}
+section.cover blockquote{border-left:4px solid rgba(120,200,255,.6) !important;background:rgba(13,17,23,.55) !important;border-radius:6px;padding:.3em .6em}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover blockquote{max-width:60%}
+section.cover img{filter:none}
+
+/* ---- ESI: สีประจำคอร์ส (หน้างานอุตสาหกรรม) ---- */
+section.sec { background: linear-gradient(135deg,#0b1f3a 0%,#124e78 55%,#1aa39a 100%); color:#fff; justify-content:center; }
+section.sec h1 { font-size: 2.1em; color:#fff; }
+section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
+section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
+section.sec a { color:#fff; text-decoration:underline; }
+section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+.chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
+.chal b { color:#bf360c; }
+section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
+.cols { display:flex; gap:20px; align-items:flex-start; }
+.cols > div { flex:1; min-width:0; }
+.c40 { flex:0 0 40% !important; } .c45 { flex:0 0 45% !important; } .c55 { flex:0 0 55% !important; } .c60 { flex:0 0 60% !important; }
+.cap { font-size:.5em; color:#78909c; line-height:1.3; margin-top:.15em; }
+.shot img { border-radius:8px; filter:drop-shadow(0 3px 10px rgba(0,0,0,.35)); }
+.goal { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin:.2em 0; font-size:.86em; }
+.think { background:#fff8e1; border-left:6px solid #f5a623; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.warn { background:#ffebee; border-left:6px solid #e53935; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.try { font-size:.84em; }
+.tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.tile { background:#f6faf5; border:2px solid #cfe3c9; border-radius:12px; padding:8px 10px; font-size:.6em; line-height:1.3; }
+.tile img { width:100%; height:128px; object-fit:cover; border-radius:8px; filter:none; }
+.tile b.t { display:block; font-size:1.25em; color:#1b5e20; margin:.2em 0; }
+.chip { display:inline-block; border-radius:999px; padding:0 8px; margin:2px 2px 0 0; color:#fff; font-size:.92em; }
+.chip.s { background:#1e88e5; } .chip.d { background:#8e24aa; } .chip.a { background:#2e7d32; } .chip.r { background:#607d8b; }
+.vid { display:flex; gap:14px; align-items:flex-start; background:#f3f6fb; border:1px solid #d6deea; border-radius:10px; padding:8px 10px; margin:.25em 0; }
+.vid iframe { flex:0 0 auto; border-radius:6px; }
+.vid div { font-size:.64em; line-height:1.35; }
+.vid b { font-size:1.08em; }
+.timeline { display:flex; gap:4px; margin:.3em 0 .5em; }
+.timeline div { border-radius:8px; padding:6px 6px; color:#fff; font-size:.52em; line-height:1.25; text-align:center; }
+.timeline div b { display:block; font-size:1.25em; }
+.pill { display:inline-block; background:#263238; color:#fff; border-radius:6px; padding:0 7px; font-family:monospace; font-size:.9em; }
+.kbd { display:inline-block; border:2px solid #455a64; border-bottom-width:4px; border-radius:6px; padding:0 7px; font-weight:700; }
+.big { font-size:1.35em; font-weight:700; }
+.src { font-size:.48em; color:#78909c; }
+
+/* ---- Special Session: การ์ดหลักการ ---- */
+.rule { background:#fffdf5; border:3px solid #f5a623; border-radius:18px; padding:.5em 1em; margin:.4em 0; font-size:1.25em; font-weight:700; line-height:1.4; color:#5d4037; box-shadow:0 4px 18px rgba(0,0,0,.12); }
+.p1 { color:#1565c0; } .p2 { color:#6a1b9a; } .p3 { color:#1b5e20; } .p4 { color:#e65100; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.card { border-radius:12px; padding:10px 12px; font-size:.72em; line-height:1.35; color:#fff; }
+.card b { display:block; font-size:1.3em; margin-bottom:.2em; }
+.card a { color:#fff; text-decoration:underline; }
+.no { background:#eceff1; border-left:6px solid #78909c; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; color:#455a64; }
+/* ---- หน้าเปิดส่วน/กิจกรรม: หลักการ · ขั้นตอน · เวลา · ไฟล์ (รูปแบบเดียวกันทุกคาบ) ---- */
+section.sec .when { font-weight:700; }
+.lead { background:rgba(255,255,255,.15); border-left:6px solid #ffd54f; border-radius:10px; padding:.22em .8em; margin:.15em 0 .5em; font-size:1.02em; font-weight:700; line-height:1.35; color:#fff; }
+.flow { display:flex; align-items:center; gap:8px; margin:.15em 0 .5em; }
+.flow b { flex:1 1 0; min-width:0; background:#fff; color:#1b5e20; border-radius:10px; padding:.32em .45em; text-align:center; font-size:.68em; line-height:1.25; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+.flow i { flex:0 0 auto; font-style:normal; font-weight:700; color:#ffd54f; font-size:.95em; }
+.budget { display:flex; flex-wrap:wrap; gap:8px; margin:.1em 0 .45em; }
+.budget span { background:rgba(0,0,0,.28); color:#fff; border-radius:999px; padding:.08em .8em; font-size:.66em; white-space:nowrap; }
+.budget b { color:#ffd54f; }
+.files { display:grid; grid-template-columns:1fr 1fr; gap:4px 28px; background:#fff; color:#263238; border:2px solid #cfe3c9; border-radius:12px; padding:.45em .95em .55em; margin:.3em 0 .2em; font-size:.66em; line-height:1.5; box-shadow:0 3px 12px rgba(0,0,0,.18); }
+.files.one { grid-template-columns:1fr; }
+.files.page { font-size:.7em; line-height:1.6; padding:.6em 1.1em .7em; }
+.files .fh { font-weight:700; color:#1b5e20; border-bottom:2px solid #cfe3c9; margin-bottom:.2em; }
+.files .fh.hw { color:#8d6e63; border-color:#eadfd6; }
+.files .fh.lap { color:#37474f; border-color:#dfe5e8; margin-top:.45em; }
+.files .f span { color:#607d8b; }
+section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:700; text-decoration:none; }
+section .files .hw ~ .f a { color:#6d4c41; }
+.tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
+
+/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+.quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
+.quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
+.boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
+.coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
+.dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
+/* ---- v2: ภาพหน้าจอจริง ลองเล่น และแอนิเมชัน ---- */
+.shot { margin:.2em 0; } .shot img { display:block; margin:0 auto; border-radius:10px; border:1px solid #cfd8dc; filter:drop-shadow(0 4px 14px rgba(0,0,0,.28)); }
+.shot.fit img { max-height:380px; } .shot.tall img { max-height:440px; }
+.fig { text-align:center; } .fig img, .fig svg { max-height:360px; filter:none; }
+.credit { font-size:.46em; color:#78909c; text-align:right; margin-top:.2em; }
+.play { display:grid; grid-template-columns:1.25fr 1fr; gap:22px; align-items:start; }
+.play .steps { counter-reset:st; list-style:none; padding:0; margin:0; font-size:.8em; }
+.play .steps li { counter-increment:st; display:flex; gap:10px; margin:.32em 0; }
+.play .steps li::before { content:counter(st); flex:0 0 1.5em; height:1.5em; border-radius:50%; background:#124e78; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.85em; }
+.play .see { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin-top:.4em; font-size:.78em; }
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.duo figure, .trio figure { margin:0; } .duo img, .trio img { border-radius:8px; border:1px solid #cfd8dc; filter:none; width:100%; max-height:300px; object-fit:contain; background:#0d1117; }
+figcaption { font-size:.52em; color:#546e7a; line-height:1.3; margin-top:.25em; }
+.anim-in > * { opacity:1; }
+.bespoke-marp-active .anim-in > * { animation:esi-rise .55s cubic-bezier(.2,.7,.2,1) both; }
+.bespoke-marp-active .anim-in > *:nth-child(2) { animation-delay:.35s } .bespoke-marp-active .anim-in > *:nth-child(3) { animation-delay:.7s }
+.bespoke-marp-active .anim-in > *:nth-child(4) { animation-delay:1.05s } .bespoke-marp-active .anim-in > *:nth-child(5) { animation-delay:1.4s } .bespoke-marp-active .anim-in > *:nth-child(6) { animation-delay:1.75s }
+@keyframes esi-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.anim.pulse { animation:esi-pulse 1.6s ease-in-out infinite; } @keyframes esi-pulse { 50% { box-shadow:0 0 0 8px rgba(26,163,154,.25); } }
+@media (prefers-reduced-motion: reduce) { .bespoke-marp-active .anim-in > *, .anim.pulse { animation:none !important; } }
+/* ---- ปุ่มกลับหน้าหลัก (มุมบนขวาทุกหน้า) ---- */
+section > header { left:auto; right:22px; top:14px; padding:0; z-index:5; }
+section > header a { display:inline-flex; align-items:center; gap:.35em; font-size:15px; font-weight:700; text-decoration:none; color:#124e78; background:rgba(255,255,255,.92); border:1px solid #b0c4d8; border-radius:999px; padding:.28em .9em; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+section > header a::before { content:"\2190"; font-weight:700; }
+section > header a:hover { background:#124e78; color:#fff; }
+section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+</style>
+
+<!-- _class: cover -->
+<!-- _paginate: false -->
+
+![bg right:44% vertical contain](img/ex/aiot-s10-03-connect-and-publish.webp)
+![bg contain](img/guide/tls_status.webp)
+
+# คาบ 04 Eva Kit ส่งข้อมูลออกเน็ต
+
+## Wi-Fi → MQTT → MQTTs
+
+> **`publish()` คืน True ยังไม่แปลว่าถึง ต้องดูฝั่งรับด้วย**
+
+Embedded Systems Integration · คาบ 4 / 14
+
+---
+
+## วันนี้เราจะได้อะไร
+
+<div class="trio anim-in">
+<figure><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอ Eva Kit ไล่ป้ายสามขั้น WiFi broker publish เป็นสีเขียว"><figcaption style="font-size:.74em"><b>ด่าน 3</b> Eva Kit ส่งค่าขึ้น broker.hivemq.com</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอเทียบจำนวนที่ publish บอกว่าส่ง กับที่วนกลับมาจริง"><figcaption style="font-size:.74em"><b>ด่าน 4</b> นับเองว่าบอกว่าส่งกี่ใบ กลับมาจริงกี่ใบ</figcaption></figure>
+<figure><img src="img/guide/tls_status.webp" alt="หน้าตั้งค่าความปลอดภัยของ BENTO Scene ตารางสถานะ TLS"><figcaption style="font-size:.74em"><b>บอส</b> Scene บนโน้ตบุ๊กเปิด TLS แล้วรับ Eva Kit ทางพอร์ตเข้ารหัส</figcaption></figure>
+</div>
+
+<div class="timeline">
+<div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
+<div style="flex:30;background:#8e24aa"><b>0:20</b>โค้ชสาธิต<br>ปูพื้น + ลองเล่น</div>
+<div style="flex:75;background:#2e7d32"><b>0:50</b>ลงสนาม<br>ด่าน 1 → 4</div>
+<div style="flex:10;background:#ff9f1c"><b>2:05</b>พัก</div>
+<div style="flex:25;background:#c62828"><b>2:15</b>ด่านบอส<br>MQTTs</div>
+<div style="flex:10;background:#f9a825"><b>2:40</b>DT<br>Define</div>
+<div style="flex:10;background:#37474f"><b>2:50</b>หลังเกม</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene · ใบงาน sessions/s04-mqtt-mqtts/README.md</div>
+
+---
+
+## เริ่มตรงไหนดี เลือกประตูที่ถนัด
+
+<div class="trio anim-in">
+<figure><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>aiot-s10-01-topic-design</code> แล้วกด Run on Emulator ได้เลย ไฟล์นี้ไม่ต่อเน็ต</figcaption></figure>
+<figure><img src="img/guide/fnd_pubsub_th.svg" alt="แผนผัง publish และ subscribe ผ่านโบรกเกอร์" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า 6 "broker ส่งต่อตามชื่อ topic" หน้าเดียวพอ แล้วค่อยลงมือ</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอผลลัพธ์ บอกว่าส่ง 10 กลับมาจริง 10"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: บอกว่าส่ง 10 ใบ กลับมาจริง 10 ใบ</figcaption></figure>
+</div>
+
+<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
+
+<div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+
+---
+
+## ทำไมต้องสนใจ: กราฟที่หายไปครึ่งคืน
+
+<div class="fig">
+<svg viewBox="0 0 1000 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="กราฟอุณหภูมิห้องเย็นที่ขาดหายไปสามชั่วโมง ทั้งที่รายงานว่าส่งสำเร็จ 100 เปอร์เซ็นต์">
+<rect x="585" y="34" width="225" height="166" fill="#ffebee"/>
+<text x="697" y="66" font-size="21" font-weight="700" fill="#c62828" text-anchor="middle">หายไป 3 ชั่วโมง</text>
+<polyline points="60,137 75,137 90,139 105,143 120,146 135,146 150,142 165,137 180,131 195,128 210,127 225,126 240,124 255,119 270,112 285,107 300,105 315,106 330,109 345,111 360,112 375,110 390,110 405,113 420,118 435,126 450,131 465,135 480,135 495,135 510,136 525,140 540,144 555,147 570,146 585,141" fill="none" stroke="#1e88e5" stroke-width="4"/>
+<polyline points="810,108 825,108 840,112 855,119 870,126 885,130 900,132 915,132 930,133 945,136 960,141" fill="none" stroke="#1e88e5" stroke-width="4"/>
+<line x1="60" y1="200" x2="960" y2="200" stroke="#90a4ae" stroke-width="2"/>
+<g font-size="16" fill="#546e7a" text-anchor="middle"><text x="60" y="226">18:00</text><text x="285" y="226">21:00</text><text x="510" y="226">00:00</text><text x="735" y="226">03:00</text><text x="960" y="226">06:00</text></g>
+<rect x="70" y="10" width="310" height="44" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<text x="225" y="40" font-size="21" font-weight="700" fill="#2e7d32" text-anchor="middle">รายงาน: ส่งสำเร็จ 100%</text>
+<text x="70" y="84" font-size="16" fill="#546e7a">อุณหภูมิห้องเย็น ส่งทุก 5 วินาที</text>
+</svg>
+</div>
+
+<div class="think">
+
+โค้ดนับ True จาก `publish()` ซึ่งนับแค่ว่าส่งออกจากบอร์ด ไม่ได้นับว่าถึงปลายทาง และทุกใบวิ่งบนพอร์ตธรรมดา ใครในวง Wi-Fi ก็อ่านได้ วันนี้เราจะแก้ทั้งสองเรื่อง
+
+</div>
+
+<div class="credit">เรื่องเล่าจากหัวไฟล์ aiot-s10-06-sent-is-not-delivered</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:20 – 0:50 · โค้ชสาธิต + ลองเล่น</div>
+
+# ปูพื้นก่อนลงมือ: ห้าภาพที่ต้องมีในหัว
+
+<div class="anim-in">
+<div class="flow"><b>broker<br>กับ topic</b><i>→</i><b>publish<br>subscribe</b><i>→</i><b>JSON<br>ในข้อความ</b><i>→</i><b>ส่งเมื่อเปลี่ยน<br>+ ส่งว่ายังอยู่</b><i>→</i><b>ท่อเปิด<br>ท่อปิดผนึก</b></div>
+<div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาทีบน BENTO Scene หรือ BENTO Emulator ยังไม่ต้องใช้บอร์ด</div>
+<p>แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 1, 2, 3, 8 และคอร์ส Smart Farm คาบพิเศษ</p>
+</div>
+
+---
+
+## broker ส่งต่อตามชื่อ topic ไม่ได้ส่งตามบ้าน
+
+<div class="fig">
+<svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:410px" role="img" aria-label="Eva Kit publish ไป broker.hivemq.com แล้ว broker ถ่ายสำเนาให้ผู้ที่ subscribe ตรง topic เท่านั้น">
+<defs><g id="s04-env"><rect x="-24" y="-16" width="48" height="32" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-24 -16 L0 3 L24 -16" fill="none" stroke="#ef6c00" stroke-width="3"/></g></defs>
+<g fill="none" stroke-width="3" stroke-dasharray="7 6"><path d="M222 200 H448" stroke="#90a4ae"/><path d="M692 180 L828 72" stroke="#90a4ae"/><path d="M692 200 H828" stroke="#90a4ae"/><path d="M692 220 L828 328" stroke="#cfd8dc"/></g>
+<rect x="20" y="140" width="200" height="120" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
+<rect x="38" y="160" width="70" height="46" rx="5" fill="#0d1117"/><path d="M46 174 h38 M46 185 h52 M46 196 h28" stroke="#30a46c" stroke-width="4"/>
+<text x="166" y="186" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
+<text x="166" y="210" font-size="16" fill="#37474f" text-anchor="middle">eva-07</text>
+<text x="120" y="244" font-size="16" fill="#37474f" text-anchor="middle">publish</text>
+<text x="335" y="232" font-size="14" font-family="monospace" fill="#e65100" text-anchor="middle">bento-esi/eva-07/telemetry</text>
+<rect x="450" y="120" width="240" height="160" rx="18" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/><g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.35;0.40;0.45;1"/><rect x="443" y="113" width="254" height="174" rx="22" fill="none" stroke="#7e57c2" stroke-width="8"/></g>
+<g text-anchor="middle"><text x="570" y="176" font-size="21" font-weight="700" fill="#4527a0">broker.hivemq.com</text><text x="570" y="204" font-size="16" fill="#37474f">พอร์ต 1883</text><text x="570" y="232" font-size="16" fill="#37474f">ไม่เก็บ ไม่คิด</text><text x="570" y="258" font-size="16" fill="#37474f">ถ่ายสำเนาตาม topic</text></g>
+<g text-anchor="middle">
+<rect x="830" y="20" width="260" height="104" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.74;0.76;0.95;1"/><rect x="830" y="20" width="260" height="104" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/></g>
+<text x="960" y="50" font-size="17" font-weight="700" fill="#e65100">MQTT Explorer บนโน้ตบุ๊ก</text>
+<text x="960" y="76" font-size="13" font-family="monospace" fill="#37474f">subscribe bento-esi/eva-07/#</text>
+<text x="960" y="106" font-size="15" font-weight="700" fill="#2e7d32" opacity="0">ได้รับแล้ว<animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.75;0.76;0.95;1"/></text>
+<rect x="830" y="150" width="260" height="104" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.74;0.76;0.95;1"/><rect x="830" y="150" width="260" height="104" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/></g>
+<text x="960" y="180" font-size="17" font-weight="700" fill="#e65100">จอรวมของห้อง</text>
+<text x="960" y="206" font-size="13" font-family="monospace" fill="#37474f">subscribe bento-esi/+/telemetry</text>
+<text x="960" y="236" font-size="15" font-weight="700" fill="#2e7d32" opacity="0">ได้รับแล้ว<animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.75;0.76;0.95;1"/></text>
+<rect x="830" y="280" width="260" height="104" rx="14" fill="#eceff1" stroke="#b0bec5" stroke-width="3"/>
+<text x="960" y="310" font-size="17" font-weight="700" fill="#607d8b">บอร์ดของเพื่อน eva-08</text>
+<text x="960" y="336" font-size="13" font-family="monospace" fill="#607d8b">subscribe bento-esi/eva-08/#</text>
+<text x="960" y="366" font-size="15" fill="#78909c">topic ไม่ตรง ไม่ได้อะไรเลย</text>
+</g>
+<g opacity="0"><use href="#s04-env"/><text y="-24" font-size="15" font-family="monospace" fill="#e65100" text-anchor="middle">{"count":7}</text><animateMotion dur="6s" repeatCount="indefinite" path="M222 200 H448" keyPoints="0;0;1;1" keyTimes="0;0.05;0.35;1" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.04;0.05;0.35;0.37;1"/></g>
+<g opacity="0"><use href="#s04-env"/><animateMotion dur="6s" repeatCount="indefinite" path="M692 182 L828 74" keyPoints="0;0;1;1" keyTimes="0;0.45;0.74;1" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.44;0.45;0.74;0.76;1"/></g>
+<g opacity="0"><use href="#s04-env"/><animateMotion dur="6s" repeatCount="indefinite" path="M692 200 H828" keyPoints="0;0;1;1" keyTimes="0;0.45;0.74;1" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.44;0.45;0.74;0.76;1"/></g>
+</svg>
+</div>
+
+ผู้ส่งไม่รู้ว่าใครรับ ผู้รับไม่รู้ว่าใครส่ง รู้จักกันแค่ broker กับชื่อ topic · สะกด topic ผิดตัวเดียว ข้อความไปที่อื่นแบบเงียบ ๆ
+
+<div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 1–2</div>
+
+---
+
+## ลองเล่น · อ่าน topic จากหน้าจอ Scene (ไม่ต้องมีบอร์ด)
+
+<div class="play">
+<div>
+<div class="shot tall"><img src="img/guide/bs_window.webp" alt="หน้าต่าง BENTO Scene ระบบถังน้ำเล็ก พร้อมแผงข้อความ MQTT"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 1</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Scene → <b>เปลี่ยนระบบ</b> → <b>ถังน้ำเล็ก</b> · เปิดสวิตช์ <b>แผงช่าง</b> · กด ×10</span></li>
+<li><span>รอ 30 วินาที แล้วกดปุ่มหยุด (สองขีด) ที่หัวแผง <b>ข้อความ MQTT</b></span></li>
+<li><span>จดทุก topic ที่ไม่ซ้ำ วาดเป็นต้นไม้ อ่านจากซ้ายไปขวา</span></li>
+<li><span>กดหยุดอีกครั้ง เปลี่ยนระบบเป็น <b>ฟาร์มผัก</b> แล้วทำซ้ำ</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ถังน้ำเล็กขึ้นต้น <code>tiny/</code> ทุกชื่อ เช่น <code>tiny/tank</code> ส่วนฟาร์มผักแตกกิ่งยาวกว่า เช่น <code>farm/gh/light/gl1</code></div>
+</div>
+</div>
+
+---
+
+## publish ส่งเข้า topic · subscribe ขอรับทุกข้อความของ topic
+
+<div class="fig"><img src="img/guide/fnd_pubsub_th.svg" alt="ใครส่ง ใครรับ เมื่อบอร์ดสั่งเปิดปั๊ม ผ่านโบรกเกอร์ห้าขั้น" style="max-height:440px"></div>
+
+<div class="tip"><b>retained</b> คือปักหมุดข้อความล่าสุดไว้หนึ่งข้อความ คนมาทีหลังได้ทันที ใช้กับสถานะเท่านั้น ห้ามใช้กับคำสั่ง</div>
+
+<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 2</div>
+
+---
+
+## ลองเล่น · ผู้รับไม่รู้ว่าผู้ส่งเงียบไป
+
+<div class="play">
+<div>
+<div class="shot tall"><img src="img/guide/bs_board.webp" alt="BENTO Scene ถังน้ำเล็ก มีแผงเหตุขัดข้องและแถวเซนเซอร์หยุดส่ง"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 2</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ถังน้ำเล็กที่ ×10 · ดูแถว <code>tiny/tank</code> เพิ่มทุก 2 วินาที</span></li>
+<li><span>แผง <b>เหตุขัดข้อง</b> แถว <b>เซนเซอร์หยุดส่ง</b> เลือก <code>tank</code> แล้วกด <b>หยุดส่งข้อมูล</b></span></li>
+<li><span>นับ 20 วินาที: <code>tiny/tank</code> ไม่มาเลย แต่ <code>tiny/vib/vb1</code> ยังมา</span></li>
+<li><span>กด <b>รีเซ็ตระบบ</b> มุมขวาบนของแผงเหตุขัดข้อง</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ระหว่างที่เงียบ ไม่มีใครแจ้งใคร ผู้รับได้แค่ความเงียบ โปรแกรมของเราจึงต้องจับเวลาเอง</div>
+</div>
+</div>
+
+---
+
+## JSON: topic บอกว่าเรื่องอะไร ตัวข้อความบอกค่า
+
+<div class="fig"><img src="img/guide/fnd_json_tank_th.svg" alt="ส่วนประกอบของข้อความ tiny/tank: วงเล็บปีกกา คีย์ และค่า" style="max-height:400px"></div>
+
+คีย์สะกดผิด ผู้รับหาไม่เจอและไม่มีใครเตือน · Eva Kit รับข้อความยาวสุด 512 ไบต์ · อักษรไทยตัวละ 3 ไบต์
+
+<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 3</div>
+
+---
+
+## ลองเล่น · เปิดข้อความจริงหนึ่งแถว แล้วนับไบต์
+
+<div class="play">
+<div>
+<div class="shot tall"><img src="img/guide/bs_log_row.webp" alt="BENTO Scene เปิดกล่องข้อความ tiny/tank หนึ่งข้อความ"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 3</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ถังน้ำเล็ก → คลิกแถว <code>tiny/tank</code> บนสุดในแผงข้อความ MQTT</span></li>
+<li><span>อ่าน <code>level</code> กับ <code>pump</code> เทียบกับการ์ด <b>ถังน้ำ T-1</b></span></li>
+<li><span>นับตัวอักษรรวมวงเล็บ เครื่องหมายคำพูด และจุลภาค (ตัวละ 1 ไบต์)</span></li>
+<li><span>กด Esc แล้วตอบว่า <code>{"level":15,"pump":1}</code> แปลว่าอะไร</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ระดับน้ำสองหลักได้ 21 ไบต์ ห่างจาก 255 มาก · <code>{"level":15,"pump":1}</code> คือน้ำเหลือ 15 % และปั๊มกำลังเดิน</div>
+</div>
+</div>
+
+---
+
+## ส่งเมื่อเปลี่ยน + ส่งว่ายังอยู่: วัดถี่ได้ ไม่ต้องส่งทุกครั้ง
+
+<div class="fig">
+<svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ค่าที่วัด จุดที่ส่งเมื่อค่าเปลี่ยน และ heartbeat ที่ส่งตามนาฬิกา">
+<rect x="60" y="20" width="1000" height="190" rx="10" fill="#f7f9fb" stroke="#cfd8dc"/>
+<text x="76" y="44" font-size="16" fill="#546e7a">ค่าที่วัด (วัดถี่ทุกรอบ)</text>
+<rect x="70" y="126.8" width="245" height="24" fill="#2e7d32" opacity=".10"/>
+<rect x="360" y="68.1" width="272" height="24" fill="#2e7d32" opacity=".10"/>
+<rect x="660" y="108.0" width="200" height="24" fill="#2e7d32" opacity=".10"/>
+<text x="150" y="169" font-size="14" fill="#2e7d32">แถบจาง = ช่วงที่ไม่ต้องส่ง</text>
+<polyline points="70,138.8 76,140.3 82,140.4 88,140.1 94,140.9 100,142.6 106,143.8 112,142.9 118,140.5 124,138.3 130,137.8 136,138.5 142,138.8 148,138.1 154,137.3 160,138.0 166,140.4 172,142.8 178,143.5 184,142.4 190,141.0 196,140.6 202,141.0 208,140.7 214,138.8 220,136.7 226,136.1 232,137.5 238,139.8 244,141.0 250,140.9 256,140.6 262,141.5 268,143.0 274,143.4 280,141.9 286,139.2 292,137.4 298,137.5 304,134.5 310,128.8 316,122.2 322,115.9 328,111.1 334,107.6 340,103.6 346,97.5 352,89.8 358,82.3 364,80.1 370,80.4 376,79.8 382,77.9 388,76.3 394,76.5 400,78.5 406,80.8 412,81.7 418,81.3 424,81.0 430,81.9 436,83.0 442,82.8 448,80.7 454,78.0 460,76.8 466,77.4 472,78.7 478,79.0 484,78.5 490,78.6 496,80.3 502,82.7 508,84.0 514,83.1 520,81.0 526,79.6 532,79.6 538,79.8 544,79.0 550,77.3 556,76.2 562,77.2 568,79.7 574,81.8 580,82.2 586,81.5 592,81.2 598,82.0 604,82.7 610,81.8 616,79.3 622,79.0 628,84.5 634,91.7 640,99.1 646,105.4 652,111.0 658,117.5 664,121.4 670,123.4 676,123.9 682,122.3 688,120.0 694,118.9 700,119.1 706,119.3 712,118.4 718,117.0 724,116.6 730,118.3 736,121.0 742,122.7 748,122.5 754,121.5 760,121.2 766,121.8 772,122.1 778,120.7 784,118.1 790,116.3 796,116.6 802,118.3 808,119.8 814,119.9 820,119.6 826,120.4 832,122.3 838,123.8 844,123.4 850,121.2 856,119.0" fill="none" stroke="#1e88e5" stroke-width="3"/>
+<g stroke="#c62828" stroke-width="4"><path d="M851 109 l18 18 M869 109 l-18 18"/></g>
+<text x="860" y="100" font-size="16" font-weight="700" fill="#c62828" text-anchor="middle">บอร์ดดับ</text>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.000;0.004;1"/><circle cx="70" cy="138.8" r="7" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.225;0.229;1"/><circle cx="315" cy="123.3" r="7" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.239;0.243;1"/><circle cx="330" cy="109.9" r="7" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.253;0.257;1"/><circle cx="345" cy="98.6" r="7" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.266;0.270;1"/><circle cx="360" cy="80.1" r="7" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.516;0.520;1"/><circle cx="632" cy="89.2" r="7" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.529;0.533;1"/><circle cx="646" cy="105.4" r="7" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.542;0.546;1"/><circle cx="660" cy="120.0" r="7" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.129;0.133;1"/><circle cx="210" cy="140.2" r="8" fill="#fff" stroke="#607d8b" stroke-width="4"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.395;0.399;1"/><circle cx="500" cy="81.9" r="8" fill="#fff" stroke="#607d8b" stroke-width="4"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.670;0.674;1"/><circle cx="800" cy="117.7" r="8" fill="#fff" stroke="#607d8b" stroke-width="4"/></g>
+<text x="60" y="246" font-size="16" fill="#37474f" font-weight="700">ใบที่ส่งจริง</text>
+<line x1="170" y1="240" x2="1050" y2="240" stroke="#b0bec5" stroke-width="2"/>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.225;0.229;1"/><rect x="309" y="230" width="12" height="20" rx="2" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.239;0.243;1"/><rect x="324" y="230" width="12" height="20" rx="2" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.253;0.257;1"/><rect x="339" y="230" width="12" height="20" rx="2" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.266;0.270;1"/><rect x="354" y="230" width="12" height="20" rx="2" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.516;0.520;1"/><rect x="626" y="230" width="12" height="20" rx="2" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.529;0.533;1"/><rect x="640" y="230" width="12" height="20" rx="2" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.542;0.546;1"/><rect x="654" y="230" width="12" height="20" rx="2" fill="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.129;0.133;1"/><rect x="204" y="230" width="12" height="20" rx="2" fill="#90a4ae"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.395;0.399;1"/><rect x="494" y="230" width="12" height="20" rx="2" fill="#90a4ae"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.670;0.674;1"/><rect x="794" y="230" width="12" height="20" rx="2" fill="#90a4ae"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.799;0.803;1"/><rect x="933" y="229" width="14" height="22" rx="2" fill="none" stroke="#c62828" stroke-width="2.5" stroke-dasharray="4 3"/></g>
+<text x="60" y="300" font-size="16" fill="#37474f" font-weight="700">ปลายทาง</text>
+<text x="170" y="300" font-size="16" fill="#546e7a">เห็นใบ heartbeat ตามรอบ = ค่านิ่ง แต่บอร์ดยังอยู่</text>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.813;0.817;1"/><rect x="700" y="278" width="352" height="34" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="2"/><text x="876" y="301" font-size="16" font-weight="700" fill="#c62828" text-anchor="middle">heartbeat ไม่มาตามรอบ = บอร์ดมีปัญหา</text></g>
+<g font-size="15" fill="#37474f"><circle cx="560" cy="40" r="7" fill="#2e7d32"/><text x="574" y="45">ส่งเพราะค่าเปลี่ยนเกินช่วง</text><circle cx="820" cy="40" r="7" fill="#fff" stroke="#607d8b" stroke-width="4"/><text x="834" y="45">ส่งว่ายังอยู่ (heartbeat)</text></g>
+<g><animateMotion dur="10s" repeatCount="indefinite" path="M0 0 H980" keyPoints="0;1;1" keyTimes="0;0.9;1" calcMode="linear"/><line x1="70" y1="24" x2="70" y2="320" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+</svg>
+</div>
+
+ค่านิ่งก็ยังส่ง heartbeat ตามนาฬิกา ปลายทางจึงแยกได้ว่า "ค่านิ่ง" หรือ "บอร์ดดับ"
+
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ</div>
+
+---
+
+## ลองเล่น · heartbeat กับ alert เดินคนละนาฬิกา
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="จอ Emulator นับ beat alert และใบที่ถูกกลั้นไว้ พร้อมกราฟและเส้นเกณฑ์สีแดง"></div>
+<div class="credit">ภาพจาก BENTO Emulator · แนวคิดจากคอร์ส Smart Farm คาบพิเศษ</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Example Explorer → <code>aiot-s12-04-heartbeat-and-alert</code> → Run on Emulator (ไฟล์นี้ไม่ต่อเน็ต)</span></li>
+<li><span>ดูเลข <b>beat</b> เดินตามนาฬิกา แม้ค่าไม่เปลี่ยน</span></li>
+<li><span>ดูเลข <b>alert</b> ขึ้นเฉพาะตอนค่าข้ามเส้นแดง ข้ามซ้ำเร็วเกินไปจะถูก <b>กลั้นไว้</b></span></li>
+<li><span>เปิดลิ้นชัก Console ดูทุกใบที่ส่งออกจริง</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> beat มาเรื่อย ๆ ส่วน alert มาเป็นครั้งคราว ภาพนี้จบที่ beat 2 · alert 1 · กลั้นไว้ 1</div>
+</div>
+</div>
+
+---
+
+## ท่อสองแบบ: MQTT ซองเปิด · MQTTS ท่อปิดผนึก
+
+<div class="fig">
+<svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:430px" role="img" aria-label="ข้อความเดียวกันบนพอร์ตธรรมดาถูกคนในวง Wi-Fi อ่านออก ส่วนบนพอร์ต TLS อ่านไม่ออก">
+<text x="20" y="30" font-size="21" font-weight="700" fill="#e65100">MQTT ธรรมดา · พอร์ต 1883</text>
+<path d="M192 100 H908" stroke="#ffb74d" stroke-width="4" stroke-dasharray="10 8"/>
+<rect x="20" y="60" width="170" height="80" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
+<text x="105" y="108" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
+<rect x="910" y="60" width="170" height="80" rx="14" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
+<text x="995" y="96" font-size="20" font-weight="700" fill="#4527a0" text-anchor="middle">broker</text>
+<text x="995" y="122" font-size="14" fill="#37474f" text-anchor="middle">broker.hivemq.com</text>
+<rect x="522" y="148" width="56" height="36" rx="4" fill="#37474f"/><path d="M512 188 h76 l-7 8 h-62z" fill="#546e7a"/><ellipse cx="550" cy="166" rx="16" ry="9" fill="#fff"/><circle cx="550" cy="166" r="5" fill="#37474f"/>
+<text x="550" y="218" font-size="15" fill="#546e7a" text-anchor="middle">คนในวง Wi-Fi เดียวกัน</text>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.42;0.43;0.95;1"/>
+<path d="M550 114 V146" stroke="#c62828" stroke-width="3" stroke-dasharray="5 4"/>
+<rect x="600" y="146" width="300" height="60" rx="10" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="614" y="170" font-size="14" font-family="monospace" fill="#37474f">bento-esi/eva-07/telemetry</text>
+<text x="614" y="195" font-size="17" font-weight="700" font-family="monospace" fill="#e65100">{"count":7}</text>
+<text x="888" y="195" font-size="17" font-weight="700" fill="#c62828" text-anchor="end">อ่านออกหมด</text>
+</g>
+<g><rect x="-50" y="-16" width="100" height="32" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><text y="6" font-size="14" font-family="monospace" fill="#e65100" text-anchor="middle">{"count":7}</text><animateMotion dur="6s" repeatCount="indefinite" path="M240 100 H860" keyPoints="0;0;1;1" keyTimes="0;0.05;0.8;1" calcMode="linear"/></g>
+<text x="20" y="252" font-size="21" font-weight="700" fill="#2e7d32">MQTTS (TLS) · Scene 8884 · TESAIoT CE 8883</text>
+<rect x="192" y="296" width="716" height="48" rx="24" fill="#e8f5e9" stroke="#2e7d32" stroke-width="4"/>
+<rect x="536" y="270" width="28" height="22" rx="4" fill="#2e7d32"/><path d="M542 270 v-7 a8 8 0 0 1 16 0 v7" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<rect x="20" y="280" width="170" height="80" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
+<text x="105" y="328" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
+<rect x="910" y="280" width="170" height="80" rx="14" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
+<text x="995" y="316" font-size="20" font-weight="700" fill="#4527a0" text-anchor="middle">server</text>
+<text x="995" y="342" font-size="15" fill="#37474f" text-anchor="middle">Scene หรือ CE</text>
+<rect x="900" y="372" width="190" height="34" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><path d="M912 389 l6 6 l12 -13" fill="none" stroke="#2e7d32" stroke-width="3"/>
+<text x="1004" y="395" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="middle">ใบรับรองตรง: ตัวจริง</text>
+<rect x="522" y="368" width="56" height="36" rx="4" fill="#37474f"/><path d="M512 408 h76 l-7 8 h-62z" fill="#546e7a"/><ellipse cx="550" cy="386" rx="16" ry="9" fill="#fff"/><circle cx="550" cy="386" r="5" fill="#37474f"/>
+<text x="550" y="436" font-size="15" fill="#546e7a" text-anchor="middle">คนในวง Wi-Fi เดียวกัน</text>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.42;0.43;0.95;1"/>
+<path d="M550 346 V366" stroke="#2e7d32" stroke-width="3" stroke-dasharray="5 4"/>
+<rect x="600" y="366" width="280" height="50" rx="10" fill="#f1f8e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="614" y="388" font-size="14" font-family="monospace" fill="#37474f">17 03 03 00 19 91 b0 98 57</text>
+<text x="866" y="408" font-size="16" font-weight="700" fill="#2e7d32" text-anchor="end">อ่านไม่ออก</text>
+</g>
+<g><rect x="-50" y="-14" width="100" height="28" rx="4" fill="#1b2a1f"/><text y="5" font-size="13" font-family="monospace" fill="#7ee787" text-anchor="middle">17 03 03 00</text><animateMotion dur="6s" repeatCount="indefinite" path="M240 320 H860" keyPoints="0;0;1;1" keyTimes="0;0.05;0.8;1" calcMode="linear"/></g>
+</svg>
+</div>
+
+TLS ให้สองอย่าง: เข้ารหัสทางเดิน และตรวจว่าปลายทางเป็นตัวจริง · ค่าที่วัดผิดตั้งแต่ต้น ไปถึงก็ยังผิด
+
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ท่อสองแบบ) · คู่มือ BENTO Scene พื้นฐานที่ 8</div>
+
+---
+
+## ของจริง: คำสั่งเดียวกัน ดักได้จากสองพอร์ต
+
+<div class="fig"><img src="img/guide/tls_wire_th.svg" alt="ไบต์ที่บันทึกได้จากพอร์ต 1883 อ่านหัวข้อและคำสั่งออก ส่วนพอร์ต 8883 เห็นแค่ application_data" style="max-height:500px"></div>
+
+<div class="credit">คู่มือ BENTO Scene ตอนที่ 10 · ไบต์จริงที่คัดลอกจากการเชื่อมต่อบนเครื่องเดียวกัน</div>
+
+---
+
+## ลองเล่น · Scene บอกเองว่าตอนนี้เข้ารหัสหรือยัง
+
+<div class="play">
+<div>
+<div class="shot tall"><img src="img/guide/set_security.webp" alt="BENTO Scene หน้าตั้งค่า การเชื่อมต่อ ความปลอดภัย โหมดโบรกเกอร์ไม่เข้ารหัส โหมด TLS ปิด"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 8</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ดู<b>กรอบสีเหลือง</b>บนแผงต่อบอร์ด อ่านว่าใครต่อได้ และเข้ารหัสไหม</span></li>
+<li><span>กดลิงก์ <b>ตั้งค่าความปลอดภัย</b> ในกรอบ</span></li>
+<li><span>อ่านแถว <b>โหมดโบรกเกอร์</b> กับ <b>โหมด TLS</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> MQTT แบบธรรมดา ไม่เข้ารหัส และโหมด TLS ยังปิด · ด่านบอสเราจะมาเปิดแถวนี้เอง</div>
+<div class="warn">ใช้ Scene บนเครือข่ายห้องแล็บเท่านั้น อย่าเปิดพอร์ตของ Scene ออกอินเทอร์เน็ต</div>
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:50 – 2:05 · ลงสนาม ด่าน 1 → 4</div>
+
+# ด่านของวันนี้
+
+<div class="lead">ทำคนเดียวได้ทุกด่าน ด่าน 3–4 ต้องเห็นข้อความของตัวเองบนจอรวมของห้อง</div>
+
+<div class="flow"><b>ด่าน 1<br>Wi-Fi</b><i>→</i><b>ด่าน 2<br>topic + payload</b><i>→</i><b>ด่าน 3<br>publish</b><i>→</i><b>ด่าน 4<br>subscribe + echo</b><i>→</i><b>บอส<br>MQTTs</b></div>
+
+<div class="budget"><span>ชื่ออุปกรณ์ <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>broker <b>broker.hivemq.com</b> พอร์ต <b>1883</b></span><span>topic <b>bento-esi/eva-&lt;เลขโต๊ะ&gt;/…</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
+
+<div class="chal"><b>ท้าทาย:</b> payload ของหน้างานใครเล็กที่สุด แต่เพื่อนอ่านแล้วเข้าใจทุกคีย์โดยไม่ต้องถาม?</div>
+
+---
+
+## ด่าน 1 อุ่นเครื่อง · ต่อ Wi-Fi ครั้งแรก
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s02-01-wifi-first-connect.webp" alt="จอ Eva Kit แสดงสถานะต่อสำเร็จ เวลาที่ใช้ต่อ และ IP"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s02-01-wifi-first-connect</div>
+<div class="warn">รหัส Wi-Fi อยู่บนบอร์ดเท่านั้น ห้ามติดไปในไฟล์ที่ commit คลิป ภาพหน้าจอ หรือแชตกลุ่ม</div>
+</div>
+<div>
+<p><b>เปิด</b> <code>aiot-s02-01-wifi-first-connect</code></p>
+<ol class="steps">
+<li><span>ต่อ Wi-Fi จากการ์ด <b>Wi-Fi Setting</b> บนบอร์ดก่อน</span></li>
+<li><span>ในสำเนาบน IDE แก้ <code>WIFI_SSID</code> <code>WIFI_PASS</code> เป็นของห้อง</span></li>
+<li><span>Program to Device ดูป้าย "กำลังต่อ" สีส้มขึ้นก่อนจอนิ่ง</span></li>
+<li><span>จดเวลาที่ใช้ต่อ (ms) และ IP</span></li>
+<li><span>แก้ <code>WIFI_PASS</code> กลับเป็นตัวยึดเดิมทันที</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดจริงแสดง IP ของวงห้อง (ไม่ใช่ <code>0.0.0.0</code>) และเวลาที่ใช้ต่อ และสำเนาบน IDE ไม่มีรหัสจริงค้างอยู่แล้ว</div>
+</div>
+</div>
+
+<div class="tip">① จอนิ่งได้ถึงราว 85 วินาที ยังไม่ได้ค้าง ② <code>"0.0.0.0"</code> ผ่าน <code>if</code> ③ Authentication Failed คือรหัสผิด · Network Not Found คืออยู่นอกระยะ</div>
+
+---
+
+## ด่าน 2 ตั้งชื่อก่อนส่ง · topic และ payload
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic สีเขียว publish ได้ สีส้ม wildcard" style="max-height:215px"></div>
+<div class="shot"><img src="img/ex/aiot-s10-02-payload-shape.webp" alt="จอเทียบขนาด payload สามแบบเป็นไบต์" style="max-height:215px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · สองไฟล์นี้ไม่ต่อเน็ต รันได้ทันที</div>
+</div>
+<div>
+<p><b>เปิด</b> <code>aiot-s10-01-topic-design</code> → <code>aiot-s10-02-payload-shape</code></p>
+<ol class="steps">
+<li><span>แก้ <code>ROOT = "bento-esi"</code> <code>DEVICE_ID = "eva-07"</code> (เลขโต๊ะตัวเอง) ส่งลงบอร์ด ดู topic (เขียว) กับ wildcard (ส้ม)</span></li>
+<li><span>เขียน topic 4 ตัวของหน้างานที่เลือก และ wildcard 2 ตัวที่ฝั่งรับจะใช้ ลงใบงาน</span></li>
+<li><span>แก้ <code>good</code> เป็น payload ของหน้างาน มี <code>id</code> มีหน่วย ตัวเลขเป็นตัวเลข ส่งใหม่แล้วดูขนาด</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดแสดง topic ที่ขึ้นต้น <code>bento-esi/eva-&lt;เลขโต๊ะ&gt;/</code> และตารางครบ 4 แถว พร้อมขนาดไบต์ที่อ่านจากจอบอร์ดจริง</div>
+</div>
+</div>
+
+<div class="tip">① wildcard ใช้ตอน subscribe เท่านั้น ใส่ตอน publish จะไม่มีใครได้รับ ② <code>"25.5"</code> เป็นสตริง dashboard วาดกราฟไม่ได้ ③ อ่านกับดักบนหัวไฟล์ทั้งสอง</div>
+
+---
+
+## ด่าน 3 ส่งขึ้น broker · publish
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอบันไดสามขั้น WiFi broker publish และตัวนับใบที่ส่ง"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s10-03-connect-and-publish</div>
+</div>
+<div>
+<p><b>เปิด</b> <code>aiot-s10-03-connect-and-publish</code></p>
+<ol class="steps">
+<li><span>แก้ในสำเนาบน IDE: <code>WIFI_SSID</code> <code>WIFI_PASS</code> ของห้อง · <code>BROKER = "broker.hivemq.com"</code> · <code>DEVICE_ID = "bento-esi-eva-&lt;เลขโต๊ะ&gt;"</code> · <code>TOPIC = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry"</code></span></li>
+<li><span>ลบ <code>username=</code> กับ <code>password=</code> ออกจาก <code>mqtt.connect</code></span></li>
+<li><span>ส่งลงบอร์ด ดูป้ายสามขั้น WiFi → broker → publish ไล่เป็นสีเขียว</span></li>
+<li><span>subscribe <code>bento-esi/eva-&lt;เลขโต๊ะ&gt;/#</code> แล้วนับข้อความ · แก้รหัสกลับเป็นตัวยึด</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบนจอรวมครบ 10 ข้อความ <code>count</code> เรียง 1 ถึง 10 ไม่ข้าม และ <code>id</code> ตรงกับชื่ออุปกรณ์</div>
+</div>
+</div>
+
+<div class="tip">① ขั้น 2 แดง: สะกดชื่อ broker ผิด หรือ Wi-Fi ห้องปิดพอร์ต 1883 ② ใช้ <code>username=</code> ไม่ใช่ <code>user=</code> ③ <code>client_id</code> ซ้ำเพื่อน สองบอร์ดจะเตะกันหลุดทั้งคาบ</div>
+
+---
+
+## หัวใจของโค้ด ด่าน 1 และ 3: สามบรรทัดที่ต้องอธิบายได้
+
+<div class="cols">
+<div>
+
+```python
+# aiot-s02-01 / aiot-s10-03
+st_wifi.text("1) WiFi        กำลังต่อ " + WIFI_SSID)
+ui.poll()                    # ① ป้ายขึ้นจอก่อน
+if not wifi.connect(WIFI_SSID, WIFI_PASS):  # บล็อกได้ ~85 วิ
+    st_wifi.text("1) WiFi        ต่อไม่ได้")
+    raise Stop
+st_wifi.text("1) WiFi        IP " + wifi.ip())
+```
+
+<div class="shot"><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="ป้ายสามขั้นขึ้นจอก่อนบรรทัดที่บล็อก" style="max-height:230px"></div>
+<div class="credit">① บนจอจริง: ป้ายแต่ละขั้นขึ้นก่อนบรรทัดที่บล็อก · ภาพจาก BENTO Emulator</div>
+
+</div>
+<div>
+
+```python
+# aiot-s10-03 (broker.hivemq.com: ลบ username= password=)
+ok = mqtt.connect(BROKER, port=1883,
+                  client_id=DEVICE_ID,  # ② ห้ามซ้ำเพื่อน
+                  keepalive=60)
+try:
+    sent = mqtt.publish(TOPIC, json.dumps(payload))
+except OSError:      # ③ ยังไม่ต่อ = โยน OSError ไม่ใช่คืน False
+    break
+# finally:
+mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกหยุดกลางทาง
+```
+
+<div class="anim-in">
+<p>① ระหว่าง <code>connect()</code> จอไม่ขยับเลย ป้ายบอกคนดูว่าบอร์ดยังทำงานอยู่</p>
+<p>② <code>client_id</code> ซ้ำ broker จะเตะตัวเก่าออก สองบอร์ดผลัดกันหลุด</p>
+<p>③ <code>True</code> แปลว่าส่งออกจากบอร์ดแล้ว ยังไม่แปลว่าถึง</p>
+</div>
+
+</div>
+</div>
+
+
+---
+
+## ก่อนด่าน 4: คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ
+
+<div class="fig"><img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้: ส่งคำสั่ง รอคำตอบ ดูผลจริง" style="max-height:400px"></div>
+
+`publish()` คืน True คือขั้นแรกเท่านั้น ด่าน 4 เราจะนับของที่กลับมาจริงให้เห็นกับตา
+
+<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 8</div>
+
+---
+
+## ด่าน 4 รับคำสั่งกลับ · ส่งแล้วไม่ได้แปลว่าถึง
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s10-04-subscribe-command.webp" alt="จอรอคำสั่งจากข้างนอก แสดง topic ที่เฝ้าอยู่และคำสั่งล่าสุด" style="max-height:215px"></div>
+<div class="shot"><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอเทียบ publish บอกว่าสำเร็จ กับที่เดินทางกลับมาถึงจริง" style="max-height:215px"></div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
+</div>
+<div>
+<p><b>เปิด</b> <code>aiot-s10-04-subscribe-command</code> → <code>aiot-s10-06-sent-is-not-delivered</code></p>
+<ol class="steps">
+<li><span>แก้ Wi-Fi, <code>BROKER</code>, <code>DEVICE_ID</code> และ <code>TOPIC_CMD = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/command"</code> ส่งลงบอร์ด</span></li>
+<li><span>จากโน้ตบุ๊ก publish <code>{"cmd":"count"}</code> 3 ครั้ง <code>{"cmd":"beep"}</code> 1 ครั้ง และข้อความที่ไม่ใช่ JSON 1 ครั้ง</span></li>
+<li><span>รัน s10-06 (<code>TOPIC_ECHO = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/echo"</code>) รอบแรกปกติ รอบสองเดินห่างเราเตอร์ หรือปิดเราเตอร์ของโต๊ะ 10 วินาทีกลางรอบ จดเลขลงใบงาน</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบอร์ดเปลี่ยน "คำสั่งล่าสุด" ตามข้อความจากโน้ตบุ๊ก ข้อความที่ไม่ใช่ JSON ไม่ทำให้โปรแกรมตาย และตารางมีเลขจริงสองรอบ</div>
+</div>
+</div>
+
+<div class="tip">① payload เป็น <code>bytes</code> ต้อง <code>.decode()</code> ก่อน ② บัฟเฟอร์มีช่องเดียว เรียก <code>get_message()</code> ถี่ ๆ อย่า sleep นาน ③ QoS 0 คือส่งแล้วจบ ไม่มีใครยืนยันว่าได้รับ</div>
+
+---
+
+## หัวใจของโค้ด ด่าน 4: ฟังให้ทัน แล้วนับของที่กลับมา
+
+<div class="cols">
+<div>
+
+```python
+# aiot-s10-04-subscribe-command
+mqtt.subscribe(TOPIC_CMD)
+while True:
+    msg = mqtt.get_message()   # ① ถามทุกรอบ ห้ามหลับยาว
+    if msg is not None:
+        topic, raw = msg       # raw เป็น bytes
+        try:
+            cmd = json.loads(raw.decode())
+        except ValueError:     # ② คนส่งมั่วได้เสมอ
+            cmd = {}
+    ui.poll()
+    time.sleep_ms(LOOP_MS)
+```
+
+</div>
+<div>
+
+```python
+# aiot-s10-06-sent-is-not-delivered (ย่อ)
+mqtt.subscribe(TOPIC_ECHO)     # ฟัง topic ของตัวเอง
+for i in range(1, N + 1):
+    if mqtt.publish(TOPIC_ECHO, json.dumps({"seq": i})):
+        claimed += 1           # "เราบอกว่าส่งแล้ว"
+    t0 = time.ticks_ms()
+    while time.ticks_diff(time.ticks_ms(), t0) < 400:
+        if mqtt.get_message() is not None:
+            seen += 1          # ③ "กลับมาจริง"
+        time.sleep_ms(20)
+```
+
+</div>
+</div>
+
+<div class="tip">① ข้อความใหม่ทับของเก่าเงียบ ๆ ถ้าถามไม่ทัน ② ข้อความที่ไม่ใช่ JSON ต้องไม่ทำให้โปรแกรมตาย ③ <code>claimed ≠ seen</code> เมื่อไร ป้ายผลต่างจะเป็นสีแดง</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">2:15 – 2:40 · ด่านบอส (ระดับ 5) · Eva Kit เท่านั้น</div>
+
+# ด่านบอส · ล็อกสายด้วย MQTTs
+
+<div class="lead">วันนี้เราขึ้นบันไดขั้น 2 คือโหมด TLS · เลือกทาง A (Scene) หรือทาง B (TESAIoT CE) ทางเดียวพอ</div>
+
+<img src="img/guide/fnd_ladder_th.svg" alt="บันไดการป้องกันห้าขั้นของ BENTO Scene" style="max-height:400px;background:#fff;border-radius:12px;padding:6px">
+
+<div class="credit" style="color:#e3f2fd">คู่มือ BENTO Scene บทเรียนที่ 0</div>
+
+---
+
+## แผนที่พอร์ตของวันนี้: ใครคุยกับใคร ทางไหน
+
+<div class="fig">
+<svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:420px" role="img" aria-label="Eva Kit ต่อ broker.hivemq.com พอร์ต 1883 แบบธรรมดา ต่อ TESAIoT CE พอร์ต 8883 และ Scene พอร์ต 8884 แบบ TLS ส่วน reTerminal ต่อ Scene พอร์ตธรรมดาในวง LAN ปิด">
+<defs>
+<path id="s04-p1" d="M222 125 C 480 125 600 60 838 60"/>
+<path id="s04-p2" d="M222 160 C 480 160 600 205 838 205"/>
+<path id="s04-p3" d="M222 195 C 480 195 600 330 838 330"/>
+<path id="s04-p4" d="M222 355 C 480 355 600 380 838 380"/>
+</defs>
+<use href="#s04-p1" fill="none" stroke="#ffb74d" stroke-width="4" stroke-dasharray="10 8"/>
+<use href="#s04-p2" fill="none" stroke="#a5d6a7" stroke-width="14"/><use href="#s04-p2" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<use href="#s04-p3" fill="none" stroke="#a5d6a7" stroke-width="14"/><use href="#s04-p3" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<use href="#s04-p4" fill="none" stroke="#b0bec5" stroke-width="4" stroke-dasharray="10 8"/>
+<g><animateMotion dur="2.8s" repeatCount="indefinite" path="M222 125 C 480 125 600 60 838 60"/><circle r="7" fill="#ef6c00"/></g>
+<g><animateMotion dur="3.2s" repeatCount="indefinite" path="M222 160 C 480 160 600 205 838 205"/><circle r="8" fill="#1b5e20" stroke="#fff" stroke-width="2"/></g>
+<g><animateMotion dur="3.6s" repeatCount="indefinite" path="M222 195 C 480 195 600 330 838 330"/><circle r="8" fill="#1b5e20" stroke="#fff" stroke-width="2"/></g>
+<g><animateMotion dur="3s" repeatCount="indefinite" path="M222 355 C 480 355 600 380 838 380"/><circle r="7" fill="#78909c"/></g>
+<g font-size="17" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="540" y="70" fill="#e65100" text-anchor="middle">1883 · ธรรมดา · ด่าน 3–4</text>
+<text x="470" y="150" fill="#2e7d32">TLS 8883 · บอส ทาง B</text>
+<text x="360" y="286" fill="#2e7d32">TLS 8884 · บอส ทาง A</text>
+<text x="540" y="406" fill="#607d8b" text-anchor="middle">1884 · ธรรมดา · วง LAN ปิดของ Scene</text>
+</g>
+<g fill="#2e7d32"><rect x="440" y="134" width="20" height="16" rx="3"/><rect x="332" y="270" width="20" height="16" rx="3"/></g>
+<g fill="none" stroke="#2e7d32" stroke-width="3"><path d="M444 134 v-5 a6 6 0 0 1 12 0 v5"/><path d="M336 270 v-5 a6 6 0 0 1 12 0 v5"/></g>
+<g text-anchor="middle">
+<rect x="20" y="100" width="200" height="120" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
+<text x="120" y="150" font-size="23" font-weight="700" fill="#1565c0">Eva Kit</text>
+<text x="120" y="178" font-size="15" fill="#37474f">ทุกด่าน + บอส</text>
+<rect x="20" y="310" width="200" height="90" rx="16" fill="#e0f2f1" stroke="#00897b" stroke-width="4"/>
+<text x="120" y="350" font-size="21" font-weight="700" fill="#00695c">reTerminal</text>
+<text x="120" y="378" font-size="15" fill="#37474f">ไม่มีทาง TLS</text>
+<rect x="840" y="15" width="245" height="90" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
+<text x="962" y="52" font-size="19" font-weight="700" fill="#4527a0">broker.hivemq.com</text>
+<text x="962" y="80" font-size="14" fill="#37474f">อินเทอร์เน็ต · ใครก็อ่านได้</text>
+<rect x="840" y="160" width="245" height="90" rx="16" fill="#fff3e0" stroke="#ef6c00" stroke-width="4"/>
+<text x="962" y="198" font-size="20" font-weight="700" fill="#e65100">TESAIoT CE</text>
+<text x="962" y="226" font-size="15" fill="#37474f">บนโน้ตบุ๊ก (Docker)</text>
+<rect x="840" y="300" width="245" height="110" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
+<text x="962" y="336" font-size="20" font-weight="700" fill="#4527a0">BENTO Scene</text>
+<text x="962" y="362" font-size="15" fill="#37474f">บนโน้ตบุ๊ก</text>
+<text x="962" y="388" font-size="14" fill="#37474f">TLS = พอร์ต MQTT + 7000</text>
+</g>
+</svg>
+</div>
+
+reTerminal ไม่มีโมดูล `tesaiot` และ `mqtt.connect` ของมันไม่รับตัวเลือก TLS จึงใช้ MQTT ธรรมดาในวง LAN ปิดของ Scene · เลขพอร์ตจริงดูที่ Scene แสดง
+
+---
+
+## บอส ทาง A ขั้น 1–3 · เปิด TLS ใน Scene แล้วจับคู่ Eva Kit
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/guide/tls_status.webp" alt="ตารางสถานะ TLS ของ Scene หลังเปิดโหมด TLS"><figcaption>ขั้น 2 ตารางสถานะ TLS บอกพอร์ตที่ต้องจด</figcaption></figure>
+<figure><img src="img/guide/w50_pair_sheet.webp" alt="หน้าจับคู่บอร์ดของ Scene รหัสใช้ครั้งเดียวและลายนิ้วมือ CA"><figcaption>ขั้น 3 หน้าจับคู่บอร์ด รหัสใช้ครั้งเดียว</figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene ตอนที่ 10 · เลขพอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
+<div class="tip">บอร์ดที่ยังไม่จับคู่ต่อพอร์ต TLS ไม่ได้ เพราะ CA มากับการจับคู่</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Scene → <b>เปลี่ยนระบบ</b> → <b>ถังน้ำเล็ก</b> → กดป้าย <b>เครื่องนี้เท่านั้น</b> → ตั้งรหัสลับแล้ว <b>แชร์ในเครือข่ายนี้</b></span></li>
+<li><span><b>ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย</b> → เปิด <b>โหมด TLS</b> แบบ server · พอร์ต TLS = พอร์ต MQTT + 7000 (1884 → 8884, 1883 → 8883) จดเลขที่ Scene แสดง</span></li>
+<li><span>กดป้าย แชร์แล้ว → <b>จับคู่บอร์ด</b> ชื่อ <code>eva-&lt;เลขโต๊ะ&gt;</code> ติ๊ก <code>&lt;คำนำหน้า&gt;gateway/status</code> → สร้างรหัส → TERMINAL ของ Eva: <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP โน้ตบุ๊ก&gt;", 8090, timeout_ms=120000)</code> → กด <b>รับเข้า</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## บอส ทาง A ขั้น 4–5 · ส่งจริงผ่านพอร์ต TLS
+
+<div class="play" style="grid-template-columns:.62fr 1.38fr">
+<div>
+<div class="shot"><img src="img/guide/tls_boards.webp" alt="แผงต่อบอร์ดของ Scene มีป้าย TLS ข้างชื่อการเชื่อมต่อ" style="max-height:430px"></div>
+<div class="credit">ภาพจาก BENTO Scene · ป้าย TLS ข้างชื่อ = เข้ารหัสแล้ว (ในภาพคือ tls-watch ของคุณจะเป็น eva-&lt;เลขโต๊ะ&gt;)</div>
+</div>
+<div>
+
+```python
+# sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py
+SCENE_IP = ""          # IP โน้ตบุ๊กที่เปิด Scene
+TLS_PORT = 8884        # ใช้เลขที่ Scene แสดง
+PREFIX = "tiny/"       # คัดลอกจากแผงต่อบอร์ด
+DESK = "00"            # เลขโต๊ะ 2 หลัก
+TOPIC = PREFIX + "gateway/status"
+if not (hasattr(mqtt, "paired") and mqtt.paired()):  # ①
+    show_link("LOST")
+ok = mqtt.connect(SCENE_IP, TLS_PORT, client_id=None, tls=True)  # ②
+mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วินาที
+```
+
+<div class="boss">
+
+**4)** เปิด `examples/s04_scene_tls_publish.py` แก้ `SCENE_IP` `TLS_PORT` `PREFIX` `DESK` แล้ว Program to Device **5)** ตอบสามข้อลงใบงาน
+**ผ่านเมื่อ:** จอ Eva Kit ขึ้น **LIVE** พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น `gateway/status` จาก `eva-<เลขโต๊ะ>` และตอบครบสามข้อ
+
+</div>
+
+</div>
+</div>
+
+---
+
+## บอส ทาง B · TESAIoT CE บนโน้ตบุ๊กของตัวเอง
+
+<div class="trio">
+<figure><img src="img/ex/aiot-s11-01-config-store.webp" alt="จอคลังค่าตั้ง tesaiot 19 คีย์"><figcaption>ขั้น 2 <code>aiot-s11-01-config-store</code> คลังค่าตั้ง 19 คีย์</figcaption></figure>
+<figure><img src="img/ex/aiot-s11-05-wait-for-connected.webp" alt="จอเทียบเวลาที่ connect คืนค่า กับเวลาที่ต่อสำเร็จจริง"><figcaption>ขั้น 4 <code>aiot-s11-05-wait-for-connected</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s11-06-secure-publish-loop.webp" alt="จอส่งขึ้นแพลตฟอร์มผ่าน TLS พร้อมจำนวนครั้งที่ส่งสำเร็จ"><figcaption>ขั้น 4 <code>aiot-s11-06-secure-publish-loop</code></figcaption></figure>
+</div>
+
+<div class="cols">
+<div class="c55">
+<ol style="font-size:.66em;margin:.2em 0;padding-left:1.2em">
+<li>หน้าผู้ดูแลของ CE → <b>Devices › Add device</b> โหมด <code>server_tls</code> → จดรหัสอุปกรณ์ และรหัสผ่านที่ CE แสดงครั้งเดียว (อย่าจดลงไฟล์ที่ส่งงาน)</li>
+<li>รัน <code>aiot-s11-01-config-store</code> ดูบรรทัดสีส้มว่า <code>mqtt_pass</code> ตั้งได้แต่อ่านกลับไม่ได้</li>
+<li>TERMINAL: <code>tesaiot.config_set("device_id", ...)</code> · <code>("mqtt_pass", ...)</code> · <code>("broker", "&lt;IP โน้ตบุ๊ก&gt;")</code> · <code>("port", 8883)</code> · <code>("tls_mode", "server_tls")</code></li>
+<li>รัน <code>aiot-s11-05-wait-for-connected</code> จดเวลาที่ <code>connect()</code> คืนค่า เทียบกับเวลาจนต่อสำเร็จจริง แล้วรัน <code>aiot-s11-06-secure-publish-loop</code></li>
+<li>ลบความลับทั้งหมดออกจากสำเนาบน IDE แล้วตอบสามข้อ</li>
+</ol>
+</div>
+<div>
+<div class="boss"><b>ผ่านเมื่อ (ทาง B):</b> จอ Eva Kit ขึ้นโหมด <code>serverTLS</code> พอร์ต 8883 และส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง หน้าอุปกรณ์ของ CE เห็นค่าเข้า และตอบครบสามข้อ</div>
+<div class="no">ติดตั้ง CE บน Docker Desktop มาก่อนคาบ RAM ว่างอย่างน้อย 4 GB · ภาพจาก BENTO Emulator ใช้ค่าตั้งเริ่มต้น พอร์ตในภาพจึงไม่ใช่ 8883</div>
+</div>
+</div>
+
+---
+
+## หัวใจของโค้ด ทาง B: connect() คืนค่าก่อนต่อเสร็จ
+
+<div class="cols">
+<div class="c45">
+<div class="shot"><img src="img/ex/aiot-s11-05-wait-for-connected.webp" alt="connect คืนค่าใน 0 ms ต่อสำเร็จจริงที่ 2754 ms"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s11-05-wait-for-connected</div>
+</div>
+<div>
+
+```python
+# aiot-s11-05 / aiot-s11-06 (ย่อ)
+tesaiot.connect()                  # ① คืนค่าทันที ยังไม่ได้ต่อเสร็จ
+t0 = time.ticks_ms()
+while not tesaiot.is_connected():
+    if time.ticks_diff(time.ticks_ms(), t0) > WAIT_LIMIT_MS:
+        raise Stop                 # ② รอมีเพดานเสมอ (30 วินาที)
+    time.sleep_ms(TICK_MS)
+# ... ในลูปส่ง
+if not tesaiot.is_connected():     # ③ เช็กก่อนส่งทุกครั้ง
+    break
+tesaiot.publish(json.dumps(payload))   # ไม่ต้องใส่ topic
+```
+
+</div>
+</div>
+
+<div class="tip"><code>"server_tls"</code> อ่านกลับเป็น <code>"serverTLS"</code> ไม่ใช่ข้อผิดพลาด · <code>config()["mqtt_pass"]</code> ได้ <code>KeyError</code> ให้ใช้ <code>cfg.get()</code> · Scene กับ CE บนเครื่องเดียวกันใช้พอร์ตชนกันได้ เลือกทางเดียวพอ</div>
+
+---
+
+## บอสทั้งสองทาง: ตอบสามข้อ และทางสำรอง
+
+<div class="cols">
+<div class="c55">
+<div class="shot"><img src="img/guide/tls_term_watch.svg" alt="mosquitto_sub กับ ca.pem อ่านข้อความผ่านพอร์ต TLS ได้" style="background:#fff;max-height:300px"></div>
+<div class="shot"><img src="img/guide/tls_term_noca.svg" alt="mosquitto_sub ที่ไม่ใช้ ca.pem ต่อไม่ได้" style="background:#fff;max-height:80px"></div>
+<div class="credit">คู่มือ BENTO Scene ตอนที่ 10 · บน: มี ca.pem อ่านได้ทุกบรรทัด · ล่าง: ไม่ใช้ CA ของ Scene ตรวจตัวจริงไม่ผ่าน ต่อไม่ได้</div>
+</div>
+<div>
+
+<div class="boss">
+
+**(ก)** MQTT กับ MQTTs ต่างกันอย่างไร 3 ข้อ (พอร์ต การเข้ารหัส การตรวจว่าคุยกับปลายทางตัวจริง)
+**(ข)** MQTTs **กันไม่ได้** อะไร (ค่าที่วัดผิดตั้งแต่ต้น ก็ยังผิดเหมือนเดิมเมื่อไปถึงปลายทาง)
+**(ค)** ทำไม reTerminal ในคอร์สนี้ใช้ MQTT ธรรมดา
+
+</div>
+
+<div class="think">
+
+**ถ้าบอร์ดยังต่อ TLS ไม่ได้ทั้งสองทาง:** ทำขั้น 1–2 ของทาง A ให้ครบ แล้วใช้ `mosquitto_sub --cafile ca.pem -p <พอร์ต TLS>` บนโน้ตบุ๊กอ่าน `tiny/tank` ผ่านพอร์ต TLS ของ Scene (คู่มือ Scene ตอนที่ 10) โค้ชจด "บอส (โน้ตบุ๊ก)"
+
+</div>
+
+</div>
+</div>
+
+---
+
+## ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+
+<div class="cols">
+<div>
+<div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอหลุดแล้วต่อใหม่แบบเว้นระยะ พร้อมกราฟระยะรอ"></div>
+<div class="quest"><b class="lv">ลับ A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · รัน <code>aiot-s12-03-reconnect-backoff</code> แล้วปิด broker หรือเดินออกนอกระยะ<br><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
+</div>
+<div>
+<div class="shot"><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="จอค่าจริงส่งแบบเข้ารหัส"></div>
+<div class="quest"><b class="lv">ลับ B</b> ค่าจริงผ่าน TLS โดยไม่มีรหัสในไฟล์ · ตั้งค่า CE ครั้งเดียวที่ TERMINAL ด้วย <code>tesaiot.config_set(...)</code> (ทาง B) แล้วรัน <code>aiot-s11-07-real-reading-over-tls</code><br><b>ผ่านเมื่อ:</b> จอขึ้น "ช่องเข้ารหัสพร้อม" และเลขส่งสำเร็จเดินขึ้น</div>
+</div>
+<div>
+<div class="quest"><b class="lv">ลับ C</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 2 · ใน <code>s02_field_watch.py</code> เปลี่ยน <code>print(report_line(...))</code> ที่นาฬิกา 4 เป็น <code>mqtt.publish("bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry", ...)</code> ลอกส่วนต่อ broker มาจาก <code>aiot-s10-03-connect-and-publish</code><br><b>ผ่านเมื่อ:</b> จอรวมเห็น <code>state</code> ของบอร์ดเปลี่ยนตามเสียงทุก 3 วินาที</div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
+</div>
+</div>
+
+---
+
+## Design Thinking ขั้น 2: Define
+
+<div class="dt">
+
+**ใบงาน:** `design-thinking/dt-2-define_th.md` · จาก empathy map คาบ 3 เลือก **ผู้ใช้หนึ่งคน** กับ **ช่วงเวลาที่รู้ช้าหนึ่งช่วง**
+
+</div>
+
+<div class="cols">
+<div>
+
+**Point of View (1 ประโยค)**
+> [ผู้ใช้] ต้องการ [สิ่งที่ต้องการ เขียนเป็นกริยา] เพราะ [สิ่งที่ได้ยินจากเขาเอง]
+
+ตัวอย่าง: "คนเลี้ยงปลาที่ต้องตื่นมาดูบ่อตอนดึก ต้องการรู้ว่าออกซิเจนเริ่มตกก่อนปลาลอยหัว เพราะครั้งล่าสุดรู้ตอนเช้าก็สายไปแล้ว"
+
+</div>
+<div>
+
+**How Might We (3 ข้อ)** ขึ้นต้นด้วย "เราจะ...ได้อย่างไร"
+- วงกลม 1 ข้อที่จะพาไปคาบ 7 (Ideate)
+- เขียนว่าข้อความ MQTT ตัวแรกของระบบนี้จะเป็น **topic** อะไร **payload** อะไร
+
+<div class="warn">หลังคำว่า ต้องการ ให้เขียนเป็นกริยา ไม่ใช่ "อยากได้แอป" และห้ามใส่ชื่อจริงของคนที่สัมภาษณ์ ใช้ตำแหน่งงานแทน</div>
+
+</div>
+</div>
+
+---
+
+## คลิปประจำสัปดาห์ที่ 4
+
+<div class="clip">
+
+**หัวข้อ:** "ส่งข้อมูลจาก Eva Kit ถึง broker และทำไมต้องใช้ MQTTs" แนวตั้ง 9:16 ไม่เกิน 2–3 นาที
+
+</div>
+
+<div class="cols">
+<div>
+
+**ต้องมีในคลิป**
+- บอร์ดของตัวเองส่งข้อความจริง พร้อมจอฝั่งรับที่เห็น topic ของตัวเอง
+- ตาราง "บอกว่าส่งแล้ว / กลับมาจริง" ด้วยเลขของตัวเอง
+- อธิบายด้วยคำของตัวเองว่า MQTT กับ MQTTs ต่างกันอย่างไร
+- 1 จุดที่ตัวเองแก้ (topic หรือ payload ของหน้างาน)
+
+</div>
+<div>
+
+<div class="warn">
+
+**ห้ามเห็นในคลิป:** รหัส Wi-Fi, รหัสลับของ Scene, รหัสจับคู่, รหัสผ่านจาก CE ถ้าติดมาให้เบลอหรือตัดทิ้งก่อนส่ง
+
+</div>
+
+ใช้เครื่องมือ AI ช่วยทำคลิปได้ ความเข้าใจและบอร์ดในคลิปต้องเป็นของตัวเอง · เกณฑ์เต็ม: `clips/README_th.md`
+
+</div>
+</div>
+
+---
+
+## สรุปหลังเกม (5 นาที)
+
+<div class="cols">
+<div>
+
+```
+s04 | ด่าน _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
+```
+
+**กฎหนึ่งบรรทัดของวันนี้**
+
+<ul class="anim-in">
+<li>ป้ายขึ้น <b>ก่อน</b> บรรทัดที่บล็อก</li>
+<li>topic: <b>ราก / อุปกรณ์ / ชนิด</b> · wildcard เฉพาะ subscribe</li>
+<li><b>นับของที่กลับมา</b> ไม่ใช่ True ของตัวเอง</li>
+<li>ส่งเมื่อเปลี่ยน แต่ <b>ส่งว่ายังอยู่</b> ด้วย</li>
+<li>ความลับ <b>อยู่บนบอร์ด</b> ไม่อยู่ในไฟล์หรือคลิป</li>
+<li>MQTTs ใช้บน <b>Eva Kit</b> ส่วน reTerminal ใช้ MQTT ในวง LAN ปิดของ Scene</li>
+</ul>
+
+</div>
+<div class="c40">
+
+<div class="goal">
+
+**ก่อนคาบ 5**
+- ส่งคลิปสัปดาห์ที่ 4
+- Point of View + HMW ใน `dt-2-define_th.md`
+- เปิด reTerminal ให้ต่อ Wi-Fi ห้องไว้
+
+</div>
+
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+# เจอกันคาบ 5
+
+<div class="lead">คาบหน้า: ทำจอหน้างานบน reTerminal ด้วย HMI Studio ตามแนว Smart HMI แล้ว Eva Kit จะส่งค่าให้จอนี้อย่างไร</div>

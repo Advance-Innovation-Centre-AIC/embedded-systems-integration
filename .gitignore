@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+*.log
+# local secrets and student data never go into this public repo
+secrets*
+*.env
+.impeccable/
+PRODUCT.md
+DESIGN.md

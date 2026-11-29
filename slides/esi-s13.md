@@ -1,0 +1,709 @@
+---
+marp: true
+theme: default
+paginate: true
+transition: fade
+header: "[หน้าหลักคอร์ส](../index.html)"
+title: "คาบ 13 ทำให้เสถียรและปลอดภัย + ซ้อมสาธิต · Embedded Systems Integration"
+---
+
+<!-- fit-css -->
+<style>
+section { font-size: 24px; padding: 40px 52px; justify-content: flex-start; }
+section h1 { font-size: 1.45em; line-height: 1.12; margin: 0 0 .22em; }
+section h2 { font-size: 1.12em; margin: .15em 0; }
+section h3 { font-size: 1.0em; margin: .12em 0; }
+section p, section li { margin: .16em 0; line-height: 1.32; }
+section img { max-width: 100%; height: auto; }
+section svg { max-height: 330px; width: 100%; }
+section table { font-size: .78em; }
+section pre { font-size: .70em; line-height: 1.32; background:#0d1117; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:12px 16px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787}
+section blockquote { margin: .25em 0; font-size: .92em; }
+section p > img + img { margin-left: 10px; }
+section { overflow-y: auto; overflow-x: hidden; }
+section::-webkit-scrollbar { width: 11px; }
+section::-webkit-scrollbar-thumb { background:#4a90d9; border-radius:6px; }
+section::-webkit-scrollbar-track { background:rgba(0,0,0,.06); }
+section img{filter:drop-shadow(0 3px 12px rgba(0,0,0,.5))}
+section.cover{background-color:#0b1426}
+section.cover *{color:#fff !important}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover li,section.cover strong,section.cover em,section.cover blockquote,section.cover div{text-shadow:0 2px 9px rgba(0,0,0,.92),0 0 3px rgba(0,0,0,.8)}
+section.cover blockquote{border-left:4px solid rgba(120,200,255,.6) !important;background:rgba(13,17,23,.55) !important;border-radius:6px;padding:.3em .6em}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover blockquote{max-width:60%}
+section.cover img{filter:none}
+
+/* ---- ESI: สีประจำคอร์ส (หน้างานอุตสาหกรรม) ---- */
+section.sec { background: linear-gradient(135deg,#0b1f3a 0%,#124e78 55%,#1aa39a 100%); color:#fff; justify-content:center; }
+section.sec h1 { font-size: 2.1em; color:#fff; }
+section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
+section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
+section.sec a { color:#fff; text-decoration:underline; }
+section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+.chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
+.chal b { color:#bf360c; }
+section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
+.cols { display:flex; gap:20px; align-items:flex-start; }
+.cols > div { flex:1; min-width:0; }
+.c40 { flex:0 0 40% !important; } .c45 { flex:0 0 45% !important; } .c55 { flex:0 0 55% !important; } .c60 { flex:0 0 60% !important; }
+.cap { font-size:.5em; color:#78909c; line-height:1.3; margin-top:.15em; }
+.shot img { border-radius:8px; filter:drop-shadow(0 3px 10px rgba(0,0,0,.35)); }
+.goal { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin:.2em 0; font-size:.86em; }
+.think { background:#fff8e1; border-left:6px solid #f5a623; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.warn { background:#ffebee; border-left:6px solid #e53935; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.try { font-size:.84em; }
+.tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.tile { background:#f6faf5; border:2px solid #cfe3c9; border-radius:12px; padding:8px 10px; font-size:.6em; line-height:1.3; }
+.tile img { width:100%; height:128px; object-fit:cover; border-radius:8px; filter:none; }
+.tile b.t { display:block; font-size:1.25em; color:#1b5e20; margin:.2em 0; }
+.chip { display:inline-block; border-radius:999px; padding:0 8px; margin:2px 2px 0 0; color:#fff; font-size:.92em; }
+.chip.s { background:#1e88e5; } .chip.d { background:#8e24aa; } .chip.a { background:#2e7d32; } .chip.r { background:#607d8b; }
+.vid { display:flex; gap:14px; align-items:flex-start; background:#f3f6fb; border:1px solid #d6deea; border-radius:10px; padding:8px 10px; margin:.25em 0; }
+.vid iframe { flex:0 0 auto; border-radius:6px; }
+.vid div { font-size:.64em; line-height:1.35; }
+.vid b { font-size:1.08em; }
+.timeline { display:flex; gap:4px; margin:.3em 0 .5em; }
+.timeline div { border-radius:8px; padding:6px 6px; color:#fff; font-size:.52em; line-height:1.25; text-align:center; }
+.timeline div b { display:block; font-size:1.25em; }
+.pill { display:inline-block; background:#263238; color:#fff; border-radius:6px; padding:0 7px; font-family:monospace; font-size:.9em; }
+.kbd { display:inline-block; border:2px solid #455a64; border-bottom-width:4px; border-radius:6px; padding:0 7px; font-weight:700; }
+.big { font-size:1.35em; font-weight:700; }
+.src { font-size:.48em; color:#78909c; }
+
+/* ---- Special Session: การ์ดหลักการ ---- */
+.rule { background:#fffdf5; border:3px solid #f5a623; border-radius:18px; padding:.5em 1em; margin:.4em 0; font-size:1.25em; font-weight:700; line-height:1.4; color:#5d4037; box-shadow:0 4px 18px rgba(0,0,0,.12); }
+.p1 { color:#1565c0; } .p2 { color:#6a1b9a; } .p3 { color:#1b5e20; } .p4 { color:#e65100; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.card { border-radius:12px; padding:10px 12px; font-size:.72em; line-height:1.35; color:#fff; }
+.card b { display:block; font-size:1.3em; margin-bottom:.2em; }
+.card a { color:#fff; text-decoration:underline; }
+.no { background:#eceff1; border-left:6px solid #78909c; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; color:#455a64; }
+/* ---- หน้าเปิดส่วน/กิจกรรม: หลักการ · ขั้นตอน · เวลา · ไฟล์ (รูปแบบเดียวกันทุกคาบ) ---- */
+section.sec .when { font-weight:700; }
+.lead { background:rgba(255,255,255,.15); border-left:6px solid #ffd54f; border-radius:10px; padding:.22em .8em; margin:.15em 0 .5em; font-size:1.02em; font-weight:700; line-height:1.35; color:#fff; }
+.flow { display:flex; align-items:center; gap:8px; margin:.15em 0 .5em; }
+.flow b { flex:1 1 0; min-width:0; background:#fff; color:#1b5e20; border-radius:10px; padding:.32em .45em; text-align:center; font-size:.68em; line-height:1.25; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+.flow i { flex:0 0 auto; font-style:normal; font-weight:700; color:#ffd54f; font-size:.95em; }
+.budget { display:flex; flex-wrap:wrap; gap:8px; margin:.1em 0 .45em; }
+.budget span { background:rgba(0,0,0,.28); color:#fff; border-radius:999px; padding:.08em .8em; font-size:.66em; white-space:nowrap; }
+.budget b { color:#ffd54f; }
+.files { display:grid; grid-template-columns:1fr 1fr; gap:4px 28px; background:#fff; color:#263238; border:2px solid #cfe3c9; border-radius:12px; padding:.45em .95em .55em; margin:.3em 0 .2em; font-size:.66em; line-height:1.5; box-shadow:0 3px 12px rgba(0,0,0,.18); }
+.files.one { grid-template-columns:1fr; }
+.files.page { font-size:.7em; line-height:1.6; padding:.6em 1.1em .7em; }
+.files .fh { font-weight:700; color:#1b5e20; border-bottom:2px solid #cfe3c9; margin-bottom:.2em; }
+.files .fh.hw { color:#8d6e63; border-color:#eadfd6; }
+.files .fh.lap { color:#37474f; border-color:#dfe5e8; margin-top:.45em; }
+.files .f span { color:#607d8b; }
+section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:700; text-decoration:none; }
+section .files .hw ~ .f a { color:#6d4c41; }
+.tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
+
+/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+.quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
+.quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
+.boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
+.coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
+.dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
+/* ---- v2: ภาพหน้าจอจริง ลองเล่น และแอนิเมชัน ---- */
+.shot { margin:.2em 0; } .shot img { display:block; margin:0 auto; border-radius:10px; border:1px solid #cfd8dc; filter:drop-shadow(0 4px 14px rgba(0,0,0,.28)); }
+.shot.fit img { max-height:380px; } .shot.tall img { max-height:440px; }
+.fig { text-align:center; } .fig img, .fig svg { max-height:360px; filter:none; }
+.credit { font-size:.46em; color:#78909c; text-align:right; margin-top:.2em; }
+.play { display:grid; grid-template-columns:1.25fr 1fr; gap:22px; align-items:start; }
+.play .steps { counter-reset:st; list-style:none; padding:0; margin:0; font-size:.8em; }
+.play .steps li { counter-increment:st; display:flex; gap:10px; margin:.32em 0; }
+.play .steps li::before { content:counter(st); flex:0 0 1.5em; height:1.5em; border-radius:50%; background:#124e78; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.85em; }
+.play .see { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin-top:.4em; font-size:.78em; }
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.duo figure, .trio figure { margin:0; } .duo img, .trio img { border-radius:8px; border:1px solid #cfd8dc; filter:none; width:100%; max-height:300px; object-fit:contain; background:#0d1117; }
+figcaption { font-size:.52em; color:#546e7a; line-height:1.3; margin-top:.25em; }
+.anim-in > * { opacity:1; }
+.bespoke-marp-active .anim-in > * { animation:esi-rise .55s cubic-bezier(.2,.7,.2,1) both; }
+.bespoke-marp-active .anim-in > *:nth-child(2) { animation-delay:.35s } .bespoke-marp-active .anim-in > *:nth-child(3) { animation-delay:.7s }
+.bespoke-marp-active .anim-in > *:nth-child(4) { animation-delay:1.05s } .bespoke-marp-active .anim-in > *:nth-child(5) { animation-delay:1.4s } .bespoke-marp-active .anim-in > *:nth-child(6) { animation-delay:1.75s }
+@keyframes esi-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.anim.pulse { animation:esi-pulse 1.6s ease-in-out infinite; } @keyframes esi-pulse { 50% { box-shadow:0 0 0 8px rgba(26,163,154,.25); } }
+@media (prefers-reduced-motion: reduce) { .bespoke-marp-active .anim-in > *, .anim.pulse { animation:none !important; } }
+/* ---- ปุ่มกลับหน้าหลัก (มุมบนขวาทุกหน้า) ---- */
+section > header { left:auto; right:22px; top:14px; padding:0; z-index:5; }
+section > header a { display:inline-flex; align-items:center; gap:.35em; font-size:15px; font-weight:700; text-decoration:none; color:#124e78; background:rgba(255,255,255,.92); border:1px solid #b0c4d8; border-radius:999px; padding:.28em .9em; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+section > header a::before { content:"\2190"; font-weight:700; }
+section > header a:hover { background:#124e78; color:#fff; }
+section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+</style>
+
+<!-- _class: cover -->
+<!-- _paginate: false -->
+
+![bg right:44% vertical contain](img/ex/aiot-s12-05-hmi-survives-offline.webp)
+![bg contain](img/ex/aiot-s12-03-reconnect-backoff.webp)
+
+# คาบ 13 ทำให้เสถียรและปลอดภัย + ซ้อมสาธิต
+
+## หลุดแล้วต่อเอง · จอบอกได้เมื่อข้อมูลขาด
+
+> **เน็ตหลุดได้ แต่จอต้องไม่ดับ**
+
+Embedded Systems Integration · คาบ 13 / 14
+
+---
+
+## วันนี้เราจะได้อะไร
+
+<div class="trio anim-in">
+<figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอสายตอนนี้ online ครั้งถัดไปอีก 2000 ms"><figcaption style="font-size:.74em"><b>ด่าน 2</b> Eva Kit หลุดแล้วต่อใหม่เอง ไม่รัว</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอยังลากสไลเดอร์ได้ net online ส่งไม่ออก 0"><figcaption style="font-size:.74em"><b>ด่าน 3</b> เน็ตหลุด จอยังใช้ได้ และบอกว่าค้าง</figcaption></figure>
+<figure><img src="img/guide/tls_boards.webp" alt="แผงต่อบอร์ดของ Scene บอร์ด tls-watch มีป้าย TLS"><figcaption style="font-size:.74em"><b>ด่าน 4</b> ช่องทางจาก Eva Kit เข้ารหัส (ป้าย TLS)</figcaption></figure>
+</div>
+
+<div class="timeline">
+<div style="flex:20;background:#8e24aa"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
+<div style="flex:30;background:#1aa39a"><b>0:20</b>โค้ชสาธิต<br>ถอดปลั๊กเราเตอร์</div>
+<div style="flex:50;background:#124e78"><b>0:50</b>ด่าน 1–3<br>ชื่อ · backoff · heartbeat</div>
+<div style="flex:10;background:#ff9f1c"><b>1:40</b>พัก</div>
+<div style="flex:30;background:#1e88e5"><b>1:50</b>ด่าน 4<br>ความปลอดภัย</div>
+<div style="flex:25;background:#c62828"><b>2:20</b>บอส<br>ซ้อม + เหตุขัดข้อง</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene · ใบงาน sessions/s13-hardening/README.md</div>
+
+---
+
+## เริ่มตรงไหนดี เลือกประตูที่ถนัด
+
+<div class="trio anim-in">
+<figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ตัวอย่างถอยห่างแล้วรีเซ็ต"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>aiot-s12-03-reconnect-backoff</code> แล้วกด Run on Emulator</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="beat เดินตามนาฬิกา alert เดินตามเหตุการณ์"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "heartbeat" ก่อน แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอรอดเน็ตหลุด"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอนี้ตอบคนหน้างานว่า "ค่าเท่าไร" และ "ส่งออกไปแล้วหรือยัง"</figcaption></figure>
+</div>
+
+<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (จุดคูณสอง · จุดรีเซ็ต · จุดจับเวลา heartbeat)</div>
+
+<div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+
+---
+
+## MVP ของเราพังได้ตรงไหนบ้าง
+
+<div class="fig">
+<svg viewBox="0 0 1100 370" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ห้าจุดที่พังได้ ไล่ทีละจุด: Eva Kit, Wi-Fi, Scene, ชื่อซ้ำ และช่องทางที่คนในวงอ่านได้ พร้อมวิธีแก้ของวันนี้">
+<g fill="none" stroke="#b0bec5" stroke-width="4"><path d="M220 170 H290"/><path d="M370 170 H440"/><path d="M640 150 L790 100"/><path d="M640 190 L790 250"/></g>
+<rect x="40" y="120" width="180" height="100" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/>
+<text x="130" y="165" font-size="21" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text><text x="130" y="192" font-size="15" fill="#37474f" text-anchor="middle">eva-07</text>
+<rect x="40" y="250" width="180" height="56" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="130" y="284" font-size="15" fill="#607d8b" text-anchor="middle">eva-07 ของเพื่อน?</text>
+<circle cx="330" cy="170" r="40" fill="#fff8e1" stroke="#f9a825" stroke-width="3"/>
+<path d="M310 168 a28 28 0 0 1 40 0 M318 178 a16 16 0 0 1 24 0" fill="none" stroke="#f9a825" stroke-width="4"/><circle cx="330" cy="188" r="4" fill="#f9a825"/>
+<text x="330" y="248" font-size="15" fill="#37474f" text-anchor="middle">Wi-Fi ห้อง</text>
+<rect x="440" y="120" width="200" height="100" rx="14" fill="#ede7f6" stroke="#5e35b1" stroke-width="3"/>
+<text x="540" y="165" font-size="21" font-weight="700" fill="#4527a0" text-anchor="middle">BENTO Scene</text><text x="540" y="192" font-size="15" fill="#37474f" text-anchor="middle">broker บนโน้ตบุ๊ก</text>
+<rect x="790" y="60" width="200" height="80" rx="14" fill="#e0f2f1" stroke="#00897b" stroke-width="3"/>
+<text x="890" y="107" font-size="20" font-weight="700" fill="#00695c" text-anchor="middle">reTerminal</text>
+<rect x="790" y="210" width="200" height="80" rx="14" fill="#fce4ec" stroke="#ad1457" stroke-width="3"/>
+<text x="890" y="257" font-size="20" font-weight="700" fill="#ad1457" text-anchor="middle">Mobile App</text>
+<g fill="none" stroke="#c62828" stroke-width="7">
+<g><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.195;0.2;1"/><rect x="32" y="112" width="196" height="116" rx="18"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2;0.205;0.395;0.4;1"/><circle cx="330" cy="170" r="50"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4;0.405;0.595;0.6;1"/><rect x="432" y="112" width="216" height="116" rx="18"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6;0.605;0.795;0.8;1"/><rect x="32" y="112" width="196" height="116" rx="18"/><rect x="32" y="242" width="196" height="72" rx="16"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.8;0.805;1"/><path d="M220 160 H290 M370 160 H440" stroke-dasharray="10 6"/></g>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.8;0.805;1"/><ellipse cx="330" cy="100" rx="22" ry="12" fill="#fff" stroke="#c62828" stroke-width="3"/><circle cx="330" cy="100" r="6" fill="#c62828"/></g>
+<g font-size="19" text-anchor="middle">
+<text x="550" y="345" fill="#263238"><tspan font-weight="700" fill="#c62828">Eva Kit ไฟดับ ลูปค้าง</tspan> → แก้ด้วย heartbeat · backoff · ตัวเฝ้าลูป<animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.195;0.2;1"/></text>
+<text x="550" y="345" fill="#263238" opacity="0"><tspan font-weight="700" fill="#c62828">Wi-Fi ล่มทั้งห้อง</tspan> → แยกลูปจอออกจากลูปเน็ต จอไม่ดับตาม<animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2;0.205;0.395;0.4;1"/></text>
+<text x="550" y="345" fill="#263238" opacity="0"><tspan font-weight="700" fill="#c62828">Scene ปิด IP เปลี่ยน</tspan> → ทดสอบ IP ก่อน · จอเข้าโหมด SIM<animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4;0.405;0.595;0.6;1"/></text>
+<text x="550" y="345" fill="#263238" opacity="0"><tspan font-weight="700" fill="#c62828">client id ซ้ำเพื่อน</tspan> → ตั้งชื่อตามกฎของ Scene<animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6;0.605;0.795;0.8;1"/></text>
+<text x="550" y="345" fill="#263238" opacity="0"><tspan font-weight="700" fill="#c62828">คนในวงเดียวกันอ่านได้</tspan> → MQTTs บน Eva Kit · ตารางบทบาท<animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.8;0.805;1"/></text>
+</g>
+</svg>
+</div>
+
+<div class="credit">สรุปจากใบงานคาบ 13 · ด่าน 1 → 4 แก้ทีละจุด</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:20 – 0:50 · โค้ชสาธิต: ถอดปลั๊กเราเตอร์</div>
+
+# ปูพื้นก่อนลงมือ: สี่ภาพของความเสถียร
+
+<div class="anim-in">
+<div class="flow"><b>ต่อใหม่<br>แบบถอยห่าง</b><i>→</i><b>heartbeat<br>แยกจาก alert</b><i>→</i><b>จอรอด<br>เน็ตหลุด</b><i>→</i><b>รับทราบ<br>ไม่เท่ากับแก้</b></div>
+<div class="lead">โค้ชถอดปลั๊กเราเตอร์ระหว่างรันสองตัวอย่าง ดูว่าอะไรรอด อะไรดับ แล้วเราลองเองทีละภาพ</div>
+<p>แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ส่งว่ายังอยู่) และคู่มือ BENTO Scene บทที่ 9</p>
+</div>
+
+---
+
+## ต่อใหม่แบบถอยห่าง: รอนานขึ้นทีละเท่า ต่อได้แล้วรีเซ็ต
+
+<div class="fig">
+<svg viewBox="0 0 1100 280" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="หลุดแล้วรอ 2 วินาที 4 วินาที 8 วินาที ต่อได้แล้วระยะรอรีเซ็ตกลับเป็น 2 วินาที">
+<line x1="60" y1="120" x2="1040" y2="120" stroke="#cfd8dc" stroke-width="2"/>
+<g><rect x="60" y="100" width="140" height="40" rx="8" fill="#2e7d32"/><text x="130" y="127" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">online</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.129;0.132;1"/><path d="M192 92 l18 18 M210 92 l-18 18" stroke="#c62828" stroke-width="5"/><text x="201" y="80" font-size="15" font-weight="700" fill="#c62828" text-anchor="middle">หลุด</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.133;0.136;1"/><rect x="215" y="104" width="50" height="32" rx="6" fill="#ffb74d"/><text x="240" y="160" font-size="15" fill="#e65100" text-anchor="middle">2 วิ</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.193;0.196;1"/><circle cx="270" cy="120" r="7" fill="#c62828"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.197;0.2;1"/><rect x="280" y="104" width="115" height="32" rx="6" fill="#ffa726"/><text x="337" y="160" font-size="15" fill="#e65100" text-anchor="middle">4 วิ</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.308;0.311;1"/><circle cx="400" cy="120" r="7" fill="#c62828"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.317;0.32;1"/><rect x="410" y="104" width="235" height="32" rx="6" fill="#fb8c00"/><text x="527" y="160" font-size="15" fill="#e65100" text-anchor="middle">8 วิ</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.537;0.54;1"/><circle cx="650" cy="120" r="9" fill="#2e7d32"/><text x="650" y="80" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="middle">ต่อได้</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.546;0.549;1"/><rect x="662" y="100" width="378" height="40" rx="8" fill="#2e7d32"/><text x="851" y="127" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">online อีกครั้ง</text></g>
+<g><animateMotion dur="10s" repeatCount="indefinite" path="M0 0 H980" keyPoints="0;1;1" keyTimes="0;0.9;1" calcMode="linear"/><line x1="60" y1="70" x2="60" y2="170" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+<rect x="300" y="190" width="500" height="74" rx="14" fill="#0d1117"/>
+<text x="330" y="235" font-size="17" fill="#90a4ae">ครั้งถัดไปอีก (ms)</text>
+<g font-size="34" font-weight="700" font-family="monospace">
+<text x="770" y="240" fill="#66bb6a" text-anchor="end">online<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.129;0.132;1"/></text>
+<text x="770" y="240" fill="#ffb74d" text-anchor="end" opacity="0">2000<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.132;0.135;0.197;0.2;1"/></text>
+<text x="770" y="240" fill="#ffa726" text-anchor="end" opacity="0">4000<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.197;0.2;0.317;0.32;1"/></text>
+<text x="770" y="240" fill="#fb8c00" text-anchor="end" opacity="0">8000<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.317;0.32;0.546;0.549;1"/></text>
+<text x="770" y="240" fill="#66bb6a" text-anchor="end" opacity="0">2000 รีเซ็ต<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.546;0.549;1"/></text>
+</g>
+</svg>
+</div>
+
+กับดักสองข้อ: <b>ลืมรีเซ็ต</b> หลุดครั้งหน้าเริ่มที่เพดานเลย · <b>ไม่ถอยห่าง</b> บอร์ด 13 ตัวรัว broker พร้อมกันตอน Scene เพิ่งเปิด
+
+<div class="credit">ตัวเลขตามตัวอย่าง aiot-s12-03-reconnect-backoff · เพดานตั้งเองตามที่ผู้ใช้รอได้</div>
+
+---
+
+## ลองเล่น · ถอยห่างแล้วรีเซ็ต
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="สายตอนนี้ online ครั้งถัดไปอีก 2000 ms ลองมาแล้ว 0 ครั้ง กราฟระยะห่าง"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-03-reconnect-backoff</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Example Explorer → <code>aiot-s12-03-reconnect-backoff</code> → Run on Emulator</span></li>
+<li><span>ปิด Scene หรือเราเตอร์ ดูเลข <b>ครั้งถัดไปอีก</b> และ <b>ลองมาแล้ว</b></span></li>
+<li><span>เปิดกลับ ดูป้ายสายเป็น online</span></li>
+<li><span>อ่านกราฟ: เส้นขั้นบันไดคือระยะที่นัดไว้</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> 2000 → 4000 → 8000 ระหว่างหลุด และกลับเป็น 2000 ทันทีที่ต่อได้</div>
+</div>
+</div>
+
+---
+
+## heartbeat บอกว่า "ยังอยู่" · alert บอกว่า "เปลี่ยน"
+
+<div class="cols">
+<div class="c55">
+<div class="anim-in">
+<div class="card" style="background:#546e7a;font-size:.8em;margin-bottom:10px"><b>heartbeat · เดินตามนาฬิกา</b>ค่านิ่งก็ส่ง ฝั่งรับนับเวลาเอง: เงียบเกิน <b style="display:inline">3 เท่าของคาบส่ง</b> = "Eva เงียบ"</div>
+<div class="card" style="background:#c62828;font-size:.8em;margin-bottom:10px"><b>alert · เดินตามเหตุการณ์</b>ส่งเฉพาะตอนสถานะเปลี่ยน มีช่วงเว้น ไม่ยิงรัวตอนค่าแกว่งแถวเกณฑ์</div>
+<div class="card" style="background:#124e78;font-size:.8em"><b>ตัวเฝ้าลูป (ระดับแอป)</b>เก็บเวลารอบล่าสุดของลูปหลัก ลูปไม่เดินเกินกำหนด = เตือน "ลูปค้าง"</div>
+</div>
+</div>
+<div>
+<div class="shot"><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="beat 2 alert 1 กลั้นไว้ 1" style="max-height:280px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-04-heartbeat-and-alert · แนวคิด "ส่งว่ายังอยู่" จากคอร์ส Smart Farm คาบพิเศษ</div>
+</div>
+</div>
+
+---
+
+## ลองเล่น · สองนาฬิกาในบอร์ดเดียว
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="สถานะ OK ค่า 1.0 beat 2 alert 1 กลั้นไว้ 1 แถบถึง heartbeat ใบถัดไป"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-04-heartbeat-and-alert (ไฟล์นี้ไม่ต่อเน็ต)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Run <code>aiot-s12-04-heartbeat-and-alert</code> บน Emulator</span></li>
+<li><span>ดูแถบ <b>ถึง heartbeat ใบถัดไป</b> เต็มแล้ว beat เพิ่ม 1</span></li>
+<li><span>ดู <b>alert</b> ขึ้นเฉพาะตอนค่าข้ามเส้นแดง ข้ามซ้ำเร็วไปจะถูก <b>กลั้นไว้</b></span></li>
+<li><span>ถามตัวเอง: ถ้า beat หยุด ฝั่งรับควรรอนานเท่าไรก่อนขึ้น "Eva เงียบ"</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> beat มาสม่ำเสมอ alert มาเป็นครั้งคราว · ภาพนี้จบที่ beat 2 · alert 1 · กลั้นไว้ 1</div>
+</div>
+</div>
+
+---
+
+## จอรอดเน็ตหลุด: ลูปจอแยกจากลูปเน็ต
+
+<div class="duo">
+<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอที่ลากสไลเดอร์ได้ เส้นฟ้าคือค่าบนจอ เส้นเขียวคือค่าที่ส่งออกได้จริง"><figcaption>ลูปจอเดินต่อ เส้นฟ้า (ค่าบนจอ) ยังขยับ · เส้นเขียว (ส่งออกจริง) ตกพื้นเมื่อเน็ตหลุด</figcaption></figure>
+<figure><img src="img/course/app-stale.webp" alt="แอปขึ้นขาดการติดต่อ 18 วินาที ค่าเก่า" style="max-height:300px"><figcaption>ค่าที่ไม่อัปเดตต้องบอกว่าค้าง พร้อมเวลา (แม่แบบแอปคาบ 11)</figcaption></figure>
+</div>
+
+<div class="warn">จอโชว์ "-19 °C" เฉย ๆ ตอนเน็ตหลุด คนหน้าเครื่องตัดสินใจผิด · ให้ขึ้น "-19 °C · ค้าง 2 นาที"</div>
+
+<div class="credit">ภาพจาก BENTO Emulator และแม่แบบ Mobile App ของคอร์ส</div>
+
+---
+
+## ลองเล่น · ถอดเน็ตแล้วอะไรรอด
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="net online ส่งไม่ออก 0"><figcaption><code>aiot-s12-05-hmi-survives-offline</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s09-06-link-panel-hmi.webp" alt="LINK STATUS SSID ping 24 ms ปกติ อัปเดตทุก 1 วินาที"><figcaption>ป้ายลิงก์ <code>aiot-s09-06-link-panel-hmi</code></figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Run <code>aiot-s12-05-hmi-survives-offline</code> ลากสไลเดอร์ ดูสองเส้น</span></li>
+<li><span>ปิด Wi-Fi หรือเราเตอร์ แล้วลากต่อ</span></li>
+<li><span>ดูป้าย <b>net</b> และตัวนับ <b>ส่งไม่ออก</b></span></li>
+<li><span>เปิดกลับ ดูว่าเส้นเขียวกลับมาเอง</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอไม่ค้างเลย ป้าย net เปลี่ยนเป็นออฟไลน์ ตัวนับส่งไม่ออกไต่ขึ้น · คนหน้างานรู้ทั้ง "ค่าเท่าไร" และ "ออกไปแล้วหรือยัง"</div>
+</div>
+</div>
+
+---
+
+## รับทราบ ไม่เท่ากับ แก้
+
+<div class="fig"><img src="img/guide/trust_ack_tank_th.svg" alt="เหตุเกิด กดรับทราบ แถบหายแต่ปุ่มรูปโล่ยังแดง ต่ออายุใบรับรองแล้วจึงปกติทั้งหมด" style="width:100%;max-height:300px"></div>
+
+ปุ่มรับทราบปิดแถบหรือเสียงได้ แต่<b>สถานะเตือนต้องอยู่จนเหตุหายจริง</b> จอของเราก็ใช้หลักเดียวกัน
+
+<div class="credit">คู่มือ BENTO Scene บทที่ 9 แผงความปลอดภัย</div>
+
+---
+
+## ลองเล่น · ใบรับรองของ VT-1 หมดอายุ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/guide/bs_sec_alert.webp" alt="แถบเตือนเหนือภาพระบบ ใบรับรองของเซนเซอร์สั่นไม่มี VT-1 หมดอายุ ปุ่มรับทราบ" style="max-height:120px"></div>
+<div class="shot"><img src="img/guide/bs_trust.webp" alt="แผงความน่าเชื่อถือของอุปกรณ์ เมื่อใบรับรองของ VT-1 หมดอายุ" style="max-height:290px"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene บทที่ 9</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Scene → <b>ถังน้ำเล็ก</b> → เปิดสวิตช์ <b>แผงช่าง</b></span></li>
+<li><span>เล่นเหตุ <b>ใบรับรองของ VT-1 หมดอายุ</b> ดูแถบเตือนเหนือภาพ</span></li>
+<li><span>กด <b>รับทราบ</b> แถบหาย</span></li>
+<li><span>ดูปุ่มรูปโล่ <b>ความน่าเชื่อถืออุปกรณ์</b> มุมขวาบน</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> แถบหายแล้ว แต่โล่ยังแดง 1 · แผงบอกที่มาของค่าทุกแถว เพราะทุกค่าเป็นค่าจำลองหรือค่าที่อุปกรณ์รายงานเอง</div>
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:50 – 2:20 · ลงสนาม (พัก 10 นาทีตอน 1:40)</div>
+
+# ด่านของวันนี้
+
+<div class="flow"><b>ด่าน 1<br>ชื่อและตัวตน</b><i>→</i><b>ด่าน 2<br>ต่อใหม่ถอยห่าง</b><i>→</i><b>ด่าน 3<br>heartbeat + จอรอด</b><i>→</i><b>ด่าน 4<br>ความปลอดภัย</b><i>→</i><b>บอส<br>ซ้อม + เหตุขัดข้อง</b></div>
+
+<div class="lead">ไล่จากด่าน 1 ขึ้นไป เพราะด่านหลังใช้ของจากด่านก่อน ติดตรงไหนเรียกโค้ช เดี๋ยวค่อย ๆ แกะด้วยกัน</div>
+
+<div class="budget"><span>เซฟสำเนาที่รันได้ <b>ก่อนแก้</b></span><span>Eva Kit ผ่าน <b>บอสคาบ 4</b> แล้ว</span><span>Scene รุ่นเดียวกับ <b>Demo Day</b></span></div>
+
+---
+
+## ด่าน 1 อุ่นเครื่อง · ชื่อและตัวตน
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="บอกลาให้ถูกวิธี ชื่อว่างทันทีหลังบอกลา"><figcaption><code>aiot-s10-07-disconnect-frees-id</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s10-01-topic-design.webp" alt="ต้นไม้ของ topic"><figcaption><code>aiot-s10-01-topic-design</code></figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Emulator · คู่มือ BENTO Scene ตอนที่ 43 ชื่อและตัวตน</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ตารางชื่อ 3 ชิ้น: client id <code>&lt;prefix&gt;-&lt;device&gt;</code> ไม่เกิน 23 ไบต์ ใช้ตัวอักษร ตัวเลข <code>_</code> <code>-</code></span></li>
+<li><span>ตรวจว่าไม่มีชิ้นไหนส่งเข้า <code>&lt;prefix&gt;sys/</code> เอง</span></li>
+<li><span>ค้นทุกไฟล์ด้วย <code>password</code> <code>pass</code> <code>ssid</code> ต้องไม่มีค่าจริง</span></li>
+<li><span>อ่านคู่มือฯ ตอนที่ 43 ส่วนเป้าหมายและข้อควรรู้ด้านความปลอดภัย</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> รายการบอร์ดของ Scene ขึ้นชื่อเราไม่ซ้ำใคร · กดรันใหม่ทันทีแล้วไม่หลุดสลับกัน · โค้ดไม่มีรหัสผ่าน</div>
+</div>
+</div>
+
+---
+
+## ทำไมชื่อต้องไม่ซ้ำ: broker เตะตัวเก่าออก
+
+<div class="fig">
+<svg viewBox="0 0 1000 260" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="สองบอร์ดใช้ client id เดียวกัน ต่อเข้า broker สลับกัน ตัวใหม่เข้ามาตัวเก่าถูกเตะออก วนไปเรื่อย ๆ">
+<rect x="30" y="20" width="230" height="80" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><text x="145" y="55" font-size="19" font-weight="700" fill="#1565c0" text-anchor="middle">บอร์ดของเรา</text><text x="145" y="82" font-size="15" font-family="monospace" fill="#37474f" text-anchor="middle">id: eva-07</text>
+<rect x="30" y="160" width="230" height="80" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="145" y="195" font-size="19" font-weight="700" fill="#e65100" text-anchor="middle">บอร์ดของเพื่อน</text><text x="145" y="222" font-size="15" font-family="monospace" fill="#37474f" text-anchor="middle">id: eva-07</text>
+<rect x="640" y="80" width="230" height="100" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="3"/><text x="755" y="125" font-size="20" font-weight="700" fill="#4527a0" text-anchor="middle">broker</text><text x="755" y="152" font-size="15" fill="#37474f" text-anchor="middle">ชื่อละหนึ่งที่</text>
+<g stroke-width="6" fill="none">
+<g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.45;0.46;0.95;0.96;1"/><path d="M262 60 C 450 60 500 110 638 120" stroke="#2e7d32"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.45;0.46;0.95;0.96;1"/><path d="M262 60 C 450 60 500 110 638 120" stroke="#c62828" stroke-dasharray="10 8"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.45;0.46;0.95;0.96;1"/><path d="M262 200 C 450 200 500 150 638 140" stroke="#2e7d32"/></g>
+<g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.45;0.46;0.95;0.96;1"/><path d="M262 200 C 450 200 500 150 638 140" stroke="#c62828" stroke-dasharray="10 8"/></g>
+</g>
+<g font-size="17" font-weight="700" text-anchor="middle">
+<text x="450" y="48" fill="#2e7d32">ต่ออยู่<animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.45;0.46;0.95;0.96;1"/></text>
+<text x="450" y="48" fill="#c62828" opacity="0">ถูกเตะออก<animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.45;0.46;0.95;0.96;1"/></text>
+<text x="450" y="228" fill="#c62828">ถูกเตะออก<animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.45;0.46;0.95;0.96;1"/></text>
+<text x="450" y="228" fill="#2e7d32" opacity="0">ต่ออยู่<animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.45;0.46;0.95;0.96;1"/></text>
+</g>
+</svg>
+</div>
+
+ไม่เรียก `mqtt.disconnect()` ตอนเลิกใช้ ชื่อเดิมยังถูกจองจนครบ keepalive · ความลับไม่อยู่ในโค้ด รหัส Wi-Fi ตั้งบนบอร์ดเท่านั้น
+
+<div class="credit">คู่มือ BENTO Scene ตอนที่ 43 ชื่อและตัวตน</div>
+
+---
+
+## ด่าน 2 ต่อใหม่แบบถอยห่าง (reconnect + backoff)
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ถอยห่างแล้วรีเซ็ต"><figcaption><code>aiot-s12-03-reconnect-backoff</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s09-07-disconnect-rejoin.webp" alt="สั่งตัดเน็ตเองแล้วต่อกลับ is_connected False ip 0.0.0.0"><figcaption>ประกอบ <code>aiot-s09-07-disconnect-rejoin</code></figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>รันตัวอย่าง ปิด Scene หรือเราเตอร์ ดู 2000 → 4000 → 8000</span></li>
+<li><span>เปิดกลับ ดูว่าระยะห่างรีเซ็ตเป็นค่าเริ่มต้น</span></li>
+<li><span>ย้ายแนวคิดนี้เข้า Eva Kit ของ MVP เรา</span></li>
+<li><span>ตั้งเพดานเองพร้อมเหตุผล: ผู้ใช้เรารอได้นานแค่ไหน</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> โค้ชปิด Scene 30 วินาทีแล้วเปิดกลับ Eva Kit ต่อกลับเองโดยไม่ต้องกดอะไร และระยะห่างรีเซ็ตหลังต่อได้</div>
+</div>
+</div>
+
+<div class="tip">① กับดักคือลืมรีเซ็ตระยะห่าง (อ่านหัวไฟล์ตัวอย่าง) ② หาจุดที่คูณสอง กับจุดที่รีเซ็ต ③ ดูเฉลยในตัวอย่าง หรือให้เพื่อนอธิบาย</div>
+
+---
+
+## ด่าน 3 heartbeat + จอรอดเน็ตหลุด
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="heartbeat กับ alert"><figcaption><code>aiot-s12-04-heartbeat-and-alert</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอรอดเน็ตหลุด"><figcaption><code>aiot-s12-05-hmi-survives-offline</code></figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Emulator · ป้ายสถานะลิงก์ดู <code>aiot-s09-06-link-panel-hmi</code></div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Eva Kit ส่ง heartbeat ตามนาฬิกา alert เฉพาะตอนสถานะเปลี่ยน มีช่วงเว้น</span></li>
+<li><span>reTerminal และ Mobile App ขึ้น <b>"Eva เงียบ"</b> เมื่อเงียบเกิน 3 เท่าของคาบส่ง</span></li>
+<li><span>ถอดเน็ต: จอยังแตะได้ ค่าที่ค้างต้องขึ้นว่าค้าง</span></li>
+<li><span>ไอเดีย watchdog: เก็บเวลารอบล่าสุดของลูปหลัก ไม่เดินเกินกำหนดให้เตือนบนจอ</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ถอดไฟ Eva Kit แล้วภายในเวลาที่ตั้ง จอและมือถือขึ้น "Eva เงียบ" · ถอดเน็ตแล้วจอ reTerminal ยังใช้ได้และบอกว่าออฟไลน์</div>
+</div>
+</div>
+
+<div class="tip">① heartbeat กับ alert เดินคนละนาฬิกา ② ดูตัวนับ "ส่งไม่ออก" ในตัวอย่าง 05 ③ watchdog ฮาร์ดแวร์ที่รีเซ็ตบอร์ดเอง ถามโค้ชก่อนว่าเฟิร์มแวร์รุ่นนี้รองรับไหม</div>
+
+---
+
+<!-- _class: brk -->
+
+# พัก 10 นาที
+
+ก่อนลุก: เซฟสำเนาที่รันได้ และจดว่าด่าน 1–3 ผ่านกี่ด่าน
+
+---
+
+## ด่าน 4 ความปลอดภัย 4 ชั้น
+
+<div class="trio anim-in" style="grid-template-columns:repeat(4,1fr)">
+<figure><img src="img/guide/tls_boards.webp" alt="ป้าย TLS ข้างชื่อบอร์ดในแผงต่อบอร์ด"><figcaption style="font-size:.72em"><b>① MQTTs บน Eva Kit</b> ป้าย TLS ข้างชื่อบอร์ด</figcaption></figure>
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอที่สั่งได้เรื่องเดียวคือรับทราบเตือน"><figcaption style="font-size:.72em"><b>② บทบาทและคีย์</b> จอที่อ่านเป็นหลัก สั่งได้เรื่องเดียว</figcaption></figure>
+<figure><img src="img/guide/bs_trust.webp" alt="แผงความน่าเชื่อถือของอุปกรณ์"><figcaption style="font-size:.72em"><b>③ แผงความปลอดภัย</b> รับทราบแล้วโล่ยังแดง</figcaption></figure>
+<figure><img src="img/guide/hmi_check_first.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน มี PASS และ FAIL"><figcaption style="font-size:.72em"><b>④ ตรวจ 13 ข้อ</b> แก้ข้อที่ FAIL</figcaption></figure>
+</div>
+
+<div class="boss" style="margin-top:.4em"><b>ผ่านเมื่อ</b> โค้ชเห็นป้ายลิงก์เข้ารหัสบนจอ Eva Kit · ตารางบทบาทครบ 4 ชิ้น · ผลตรวจไม่มี FAIL ในข้อ 7 (ไม่มีรหัสผ่านในโค้ด) และข้อ 8 (มีบรรทัด <code># SECURITY:</code>)</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ BENTO Emulator · คู่มือ BENTO Scene บทที่ 9 ตอนที่ 21 และ 44</div>
+
+---
+
+## ① MQTTs บน Eva Kit เท่านั้น · ② ใครอ่าน ใครสั่ง
+
+<div class="cols">
+<div class="c45">
+<div class="duo">
+<figure><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="ค่าจริงส่งแบบเข้ารหัส"><figcaption>ทาง B <code>aiot-s11-07-real-reading-over-tls</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s11-05-wait-for-connected.webp" alt="connect คืนค่าก่อนต่อเสร็จ"><figcaption>รอ <code>is_connected</code> ก่อนเชื่อ</figcaption></figure>
+</div>
+<p style="font-size:.7em">ทาง A <code>s04_scene_tls_publish.py</code> พอร์ต TLS ของ Scene · reTerminal ใช้ MQTT ธรรมดาในวง LAN ปิดของ Scene เท่านั้น (ไม่รับ TLS)</p>
+<div class="credit">ภาพจาก BENTO Emulator</div>
+</div>
+<div>
+
+| ชิ้น | อ่านอะไร | สั่งอะไรได้ |
+|---|---|---|
+| <span class="dev eva">Eva Kit</span> | คำสั่งของตัวเอง 1 topic | ส่งค่าและ heartbeat |
+| <span class="dev ret">reTerminal</span> | ทุก topic ของสาย | เรื่องเดียวที่จำเป็น เช่น รับทราบ |
+| <span class="dev app">Mobile App</span> | ค่าสรุปและเตือน | 1 คำสั่ง มีคำยืนยัน |
+| <span class="dev scene">Scene</span> | ทุกอย่าง | ตามบทบาทเจ้าของ |
+
+<div class="warn">ทุกชิ้นใช้กุญแจเดียวกัน กุญแจรั่วครั้งเดียวสั่งได้ทุกอย่าง · ให้สิทธิ์เท่าที่ต้องใช้ (คู่มือฯ ตอนที่ 44)</div>
+
+</div>
+</div>
+
+---
+
+## ④ ตรวจ BENTO App ตามมาตรฐาน 13 ข้อ
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/guide/hmi_check_first.webp" alt="รายงานรอบแรก ยังไม่ผ่าน ข้อ 1 2 5 6 8 FAIL"><figcaption>รอบแรก: ยังไม่ผ่าน FAIL 5 ข้อ พร้อมบรรทัดที่พบ</figcaption></figure>
+<figure><img src="img/guide/hmi_check_fixed.webp" alt="รายงานหลังแก้ข้อ 1 และ 5 เป็น PASS"><figcaption>หลังแก้ข้อ 1 กับ 5: PASS แล้ว เหลือ 2 6 8</figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene ตอนที่ 21</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ดาวน์โหลดไฟล์ <code>.py</code> ของจอ reTerminal</span></li>
+<li><span>Scene เปิดชุดระบบที่ถูกก่อน แล้ว <b>ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…</b></span></li>
+<li><span>แก้ข้อที่ FAIL ทีละข้อ ตามบรรทัดที่รายงานชี้</span></li>
+<li><span>ตรวจซ้ำ ข้อ 10–13 ดูตอนรัน</span></li>
+</ol>
+<div class="see"><b>ต้องผ่านแน่ ๆ</b> ข้อ 7 ไม่มีรหัสผ่านในโค้ด · ข้อ 8 มีบรรทัด <code># SECURITY:</code> · ข้อ 2 FAIL บ่อย: topic ต้องเป็น PREFIX + topic ที่ระบบมี</div>
+</div>
+</div>
+
+---
+
+## ด่านลับ (ไม่บังคับ) · กุญแจที่อยู่ใน Secure Core
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/guide/w50_enrol_card.webp" alt="การ์ดคำขอของบอร์ด ลายนิ้วมือ CA ของ Scene และลายนิ้วมือกุญแจของบอร์ด ปุ่มอนุมัติ ปฏิเสธ"><figcaption>การ์ดคำขอ: เทียบลายนิ้วมือทีละกลุ่ม</figcaption></figure>
+<figure><img src="img/guide/tls_mtls_th.svg" alt="ลำดับการเชื่อมต่อ TLS และ mTLS กับ Scene" style="background:#fff"><figcaption>mTLS: บอร์ดส่งใบรับรองของตัวเองด้วย</figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene ตอนที่ 48 และหัวข้อตัวตนของอุปกรณ์</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Scene: <b>ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย</b> → <b>mTLS: อุปกรณ์ต้องมีใบรับรอง</b></span></li>
+<li><span>Eva Kit ที่จับคู่แล้ว: TERMINAL เรียก <code>mqtt.enrol()</code></span></li>
+<li><span><b>ความปลอดภัย › การรับบอร์ดเข้าระบบ</b> เทียบลายนิ้วมือกับหน้า <b>Secure Core Security</b> บนจอ Eva Kit ต่างกลุ่มไหน กด <b>ไม่รับ</b></span></li>
+<li><span>ตรงทุกกลุ่มแล้วกดรับ รันไฟล์ทาง A ของคาบ 4 ใหม่</span></li>
+</ol>
+<div class="warn">ใบรับรองบอกว่าบอร์ดไหนส่ง ไม่ได้บอกว่าเซนเซอร์วัดถูก · Eva Kit ไม่ใช้ชิป OPTIGA · ห้ามปิด debug port ของบอร์ดห้อง (ย้อนกลับไม่ได้)</div>
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">2:20 – 2:45 · ด่านบอส (ระดับ 5)</div>
+
+# ด่านบอส · ซ้อมสาธิต + ซ้อมเหตุขัดข้อง
+
+<div class="lead">ของพังตอนซ้อมวันนี้ ดีกว่าพังครั้งแรกต่อหน้ากรรมการ</div>
+
+<div class="flow"><b>สาธิต 5:00<br>ตามโจทย์ MVP ข้อ 8</b><i>→</i><b>โค้ชสุ่ม<br>ทำให้พัง 1 อย่าง</b><i>→</i><b>พูด + ชี้<br>ว่าระบบรู้ตัว</b><i>→</i><b>ไปต่อ<br>SIM หรือคลิปสำรอง</b></div>
+
+<div class="boss" style="color:#37474f"><b>ผ่านเมื่อ</b> สาธิตจบภายใน 5:00 · ตอนของพัง จอบอกได้เองว่าพังตรงไหน และกู้หรือข้ามไปได้ภายใน 30 วินาที · มีคลิปสำรอง</div>
+
+---
+
+## การ์ดเหตุขัดข้อง (โค้ชสุ่มหยิบ ไม่บอกก่อน)
+
+<div class="cards anim-in">
+<div class="card" style="background:#5e35b1"><b>ปิด Scene</b>จอ reTerminal ขึ้นออฟไลน์หรือ SIM · Eva ถอยห่างแล้วต่อกลับเอง</div>
+<div class="card" style="background:#1e88e5"><b>ถอดไฟ Eva</b>จอและมือถือขึ้น "Eva เงียบ" ภายในเวลาที่ตั้ง</div>
+<div class="card" style="background:#ef6c00"><b>ปิด Wi-Fi มือถือ</b>แอปบอกว่าไม่ได้ต่อ ไม่ใช่โชว์ค่าเก่าเหมือนค่าสด</div>
+<div class="card" style="background:#c62828"><b>การ์ดเปล่า</b>ไม่มีอะไรพัง สาธิตให้จบใน 5:00</div>
+</div>
+
+<div class="trio" style="margin-top:.5em">
+<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอขึ้น SIM NO BROKER"><figcaption style="font-size:.7em">ปิด Scene: ป้าย SIM สีเหลือง</figcaption></figure>
+<figure><img src="img/course/app-stale.webp" alt="แอปขึ้นขาดการติดต่อ ค่าเก่า"><figcaption style="font-size:.7em">ถอดไฟ Eva: "ขาดการติดต่อ"</figcaption></figure>
+<figure><img src="img/course/app-scene-noconn.webp" alt="แอปป้ายหลุด กำลังต่อใหม่"><figcaption style="font-size:.7em">ไม่มีเน็ต: ป้าย "หลุด กำลังต่อใหม่..."</figcaption></figure>
+</div>
+
+---
+
+## ของพังกลางสาธิต: 30 วินาทีพูดอะไร
+
+<div class="cols">
+<div>
+<ol class="anim-in">
+<li><b>บอกสิ่งที่เห็น</b> "ตอนนี้ Scene ปิดไป"</li>
+<li><b>ชี้ว่าระบบรู้ตัว</b> "จอขึ้นออฟไลน์ ค่านี้ค้างมา 20 วินาที"</li>
+<li><b>บอกว่าระบบทำอะไรต่อ</b> "Eva กำลังลองต่อใหม่ทุก 2 4 8 วินาที"</li>
+<li><b>ไปต่อ</b> สลับโหมด SIM หรือเปิดคลิปสำรอง</li>
+</ol>
+<div class="warn">อัดคลิปสำรองของเส้นทางเต็มให้เสร็จวันนี้ เก็บในเครื่อง เปิดได้โดยไม่ใช้เน็ต</div>
+</div>
+<div class="c40">
+<div class="shot"><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอที่ยังทำงานตอนเน็ตหลุด" style="max-height:250px"></div>
+<div class="tip">ของพังแล้วจอบอกได้ว่าพังตรงไหน นั่นคือการโชว์ความเสถียร</div>
+</div>
+</div>
+
+---
+
+## คลิปประจำสัปดาห์ · ติดขัด?
+
+<div class="cols">
+<div class="c40">
+<div class="clip">
+
+**"MVP ของฉันล้มแล้วลุกเองได้"** 1–2 นาที ส่งก่อนคาบ 14
+
+ถอดเน็ตหรือปิด Scene ให้เห็นว่าจอยังทำงานและบอกออฟไลน์ แล้วต่อกลับเอง อธิบายด้วยคำของตัวเองว่าบรรทัดไหนทำให้รอด · ใช้เป็นคลิปสำรองใน Demo Day ได้
+
+</div>
+</div>
+<div>
+
+| อาการ | ลองทำ |
+|---|---|
+| ต่อติดแล้วหลุดสลับกัน | client id ซ้ำ · เรียก `mqtt.disconnect()` ตอนเลิกใช้ |
+| ปิด Scene แล้วบอร์ดค้างนาน | ทดสอบ IP ก่อน และใส่ backoff |
+| ระยะห่างค้างที่เพดาน | ลืมรีเซ็ตเมื่อต่อกลับได้ |
+| alert ยิงรัวแถวเกณฑ์ | ช่วงเว้น + ยืนยัน N รอบ (คาบ 12) |
+| Eva ต่อ TLS ไม่ติด | A: โหมด TLS ยังเปิด จับคู่ระบบที่เปิดอยู่ · B: รันไฟล์ตั้งค่าคาบ 4 ใหม่ รอ `is_connected` |
+| ตรวจแล้วข้อ 2 FAIL | topic = PREFIX + topic ที่ระบบมี · เปิดชุดระบบที่ถูกก่อนตรวจ |
+| Modbus บน reTerminal ไม่ขึ้น | เปิดเซิร์ฟเวอร์ Modbus + เพิ่ม IP reTerminal · พอร์ต 5020 |
+| รับทราบแล้วโล่ยังแดง | ปกติ โล่หายแดงเมื่อแก้ต้นเหตุแล้วเท่านั้น |
+
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">2:45 – 3:00 · สรุปหลังเกม</div>
+
+# สรุปหลังเกม
+
+<div class="budget"><span>ด่านที่ผ่าน <b>0–5</b></span><span>ความมั่นใจ <b>1–5</b></span><span>ซ้อมเหตุขัดข้อง <b>อะไรรอด อะไรยังไม่รอด</b></span><span><b>3 อย่าง</b> ที่ต้องแก้ก่อน Demo Day</span></div>
+
+<ul class="anim-in" style="font-size:.9em">
+<li>หลุดแล้ว <b>ถอยห่าง</b> ต่อได้แล้ว <b>รีเซ็ต</b></li>
+<li>heartbeat บอกว่ายังอยู่ · <b>เงียบเกิน 3 เท่า = Eva เงียบ</b></li>
+<li>ลูปจอแยกจากลูปเน็ต · ค่าค้าง <b>ต้องบอกว่าค้าง</b></li>
+<li>รับทราบ <b>ไม่เท่ากับ</b> แก้</li>
+</ul>
+
+<div class="chal">DT Test รอบ 2: ตอนเน็ตหลุด ผู้ใช้ของเรารู้ไหมว่าค่าบนจอยังเชื่อได้ ถ้ายังไม่รู้ แก้ข้อนี้ก่อน Demo Day · เขียนตามที่เกิดขึ้นจริง ยังไม่รอดก็เขียนว่ายังไม่รอด</div>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  Mobile App ฝั่งผู้จัดการ (แม่แบบคาบ 11 Embedded Systems Integration)
+  เปิด: index.html?mode=demo  ·  index.html?mode=scene&device=eva-07&prefix=elder/
+  ตั้งค่าทั้งหมดอยู่บนสุดของ app.js (CONFIG) · หน้าตาอยู่ใน style.css
+  ห้ามใส่รหัสผ่านหรือข้อมูลส่วนตัวในไฟล์ใด ๆ ของแอปนี้
+-->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>หน้างานของฉัน</title>
+<meta name="description" content="Mobile App ฝั่งผู้จัดการ: ดูค่าจากอุปกรณ์หน้างานผ่าน MQTT และส่งคำสั่งรับทราบอย่างปลอดภัย">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#124e78">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="หน้างานของฉัน">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="title">หน้างานของฉัน</h1>
+      <p class="sub" id="device">-</p>
+    </div>
+    <span id="conn" class="pill" data-kind="warn">ยังไม่ต่อ</span>
+  </header>
+
+  <p id="demoBanner" class="banner" hidden>โหมดทดลอง: ตัวเลขทั้งหมดเป็นค่าปลอม ไม่ได้มาจากบอร์ด</p>
+  <div id="alarm" class="alarm" role="alert" hidden></div>
+
+  <main class="grid">
+    <section class="card big-card" id="valueCard">
+      <h2 id="valueName">ค่าที่วัด</h2>
+      <div class="value"><span id="value">--</span></div>
+      <p class="level" id="level">ยังไม่มีข้อมูล</p>
+      <p class="dim" id="alarms">ไม่มีคำเตือน</p>
+      <p class="dim" id="age">ยังไม่ได้ยินบอร์ด</p>
+    </section>
+
+    <section class="card">
+      <h2>ค่าล่าสุด</h2>
+      <svg viewBox="0 0 300 80" class="spark" aria-label="เส้นค่าล่าสุด">
+        <polyline id="sparkLine" points="" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <p class="dim" id="sparkRange">-</p>
+    </section>
+
+    <section class="card">
+      <h2>สั่งงาน</h2>
+      <button id="ack" class="main">รับทราบเตือน</button>
+      <p id="cmdMsg" class="msg">กดแล้วจะถามยืนยันก่อนส่งทุกครั้ง</p>
+      <button id="notifyBtn" class="ghost">เปิดการแจ้งเตือนบนเครื่องนี้</button>
+    </section>
+
+    <section class="card wide">
+      <h2>หน้างาน (ไม่บังคับ)</h2>
+      <p class="dim mono" id="scene">ยังไม่ได้ตั้ง SCENE_TOPICS ใน app.js</p>
+    </section>
+
+    <section class="card wide">
+      <h2>บันทึก</h2>
+      <ol id="log" class="log"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p class="mono" id="topics">-</p>
+    <p>แม่แบบนี้เป็นจุดเริ่มต้น ต่อยอดเองหรือใช้ AI ช่วยได้ แต่ต้องอธิบายได้ทุก topic และทุกคำสั่งที่แอปใช้</p>
+  </footer>
+</div>
+
+<!-- ไลบรารีจาก CDN: ล็อกรุ่น + integrity (SRI) ถ้าไฟล์บน CDN ถูกแก้ เบราว์เซอร์จะไม่รัน -->
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.16.0/dist/mqtt.min.js"
+        integrity="sha384-9WWboT9UtuPFRlOLq4FygQkcJxzYcpz8SXGkNyCEXM+44n14xzjNlrRKYZwuF/A6" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 392" width="1520" height="784" font-family="IBM Plex Sans Thai, IBM Plex Sans, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#56615b"/></marker><marker id="r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#C8461B"/></marker></defs>
+<text x="24" y="32" font-size="18" font-weight="700" fill="#1c2420" text-anchor="start">การเชื่อมต่อ TLS และ mTLS กับ Scene</text>
+<rect id="box-board" x="24" y="54" width="170" height="190" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="38" y="80" font-size="15" font-weight="700" fill="#1c2420" text-anchor="start">บอร์ด</text>
+<text x="38" y="102" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">มี ca.pem ไว้ตรวจ</text>
+<text x="38" y="122" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">ใบรับรองของ Scene</text>
+<text x="38" y="142" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">mTLS: มี client.pem</text>
+<text x="38" y="162" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">และ client.key ด้วย</text>
+<rect id="box-scene" x="566" y="54" width="170" height="190" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="580" y="80" font-size="15" font-weight="700" fill="#1c2420" text-anchor="start">Scene</text>
+<text x="580" y="102" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">พอร์ต TLS</text>
+<text x="580" y="122" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">(พอร์ต MQTT บวก 7000)</text>
+<text x="580" y="142" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">ใบรับรองออกโดย</text>
+<text x="580" y="162" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">local CA ของ Scene</text>
+<line id="msg-1" data-from="box-board" data-to="box-scene" x1="194" y1="100.0" x2="561.8" y2="100.0" stroke="#56615b" stroke-width="2" marker-end="url(#a)"/>
+<text x="380" y="92" font-size="12.5" font-weight="600" fill="#1c2420" text-anchor="middle">1 ต่อเข้าพอร์ต TLS</text>
+<line id="msg-2" data-from="box-scene" data-to="box-board" x1="566" y1="150.0" x2="198.2" y2="150.0" stroke="#56615b" stroke-width="2" marker-end="url(#a)"/>
+<text x="380" y="142" font-size="12.5" font-weight="600" fill="#1c2420" text-anchor="middle">2 Scene ส่งใบรับรองของตัวเอง ออกโดย local CA</text>
+<line id="msg-3" data-from="box-board" data-to="box-scene" x1="194" y1="200.0" x2="561.8" y2="200.0" stroke="#56615b" stroke-width="2" marker-end="url(#a)"/>
+<text x="380" y="192" font-size="12.5" font-weight="600" fill="#1c2420" text-anchor="middle">3 เฉพาะ mTLS: บอร์ดส่งใบรับรองของตัวเอง ชื่อตรง client id</text>
+<rect id="box-ok" x="24" y="262" width="712" height="64" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="38" y="288" font-size="15" font-weight="700" fill="#1c2420" text-anchor="start">4 Scene แสดงอุปกรณ์เป็น ยืนยันแล้ว (เฉพาะ mTLS)</text>
+<text x="38" y="310" font-size="12.5" font-weight="400" fill="#1c2420" text-anchor="start">สิ่งที่พิสูจน์คือผู้ถือกุญแจลับของใบรับรองนั้นอยู่บนการเชื่อมต่อนี้</text>
+<text x="24" y="352" font-size="13" font-weight="400" fill="#8a4e00" text-anchor="start">พอร์ตที่ไม่เข้ารหัสยังเปิดอยู่ในทุกโหมด TLS ปกป้องตัวสาย</text>
+<text x="24" y="372" font-size="13" font-weight="400" fill="#8a4e00" text-anchor="start">ไม่ได้ปกป้องข้อมูลจากไคลเอนต์อื่นของโบรกเกอร์เดียวกัน</text>
+</svg>

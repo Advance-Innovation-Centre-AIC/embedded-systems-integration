@@ -1,0 +1,780 @@
+---
+marp: true
+theme: default
+paginate: true
+transition: fade
+header: "[หน้าหลักคอร์ส](../index.html)"
+title: "คาบ 09 ภารกิจ Scene และ Smart HMI · Embedded Systems Integration"
+---
+
+<!-- fit-css -->
+<style>
+section { font-size: 24px; padding: 40px 52px; justify-content: flex-start; }
+section h1 { font-size: 1.45em; line-height: 1.12; margin: 0 0 .22em; }
+section h2 { font-size: 1.12em; margin: .15em 0; }
+section h3 { font-size: 1.0em; margin: .12em 0; }
+section p, section li { margin: .16em 0; line-height: 1.32; }
+section img { max-width: 100%; height: auto; }
+section svg { max-height: 330px; width: 100%; }
+section table { font-size: .78em; }
+section pre { font-size: .70em; line-height: 1.32; background:#0d1117; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:12px 16px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787}
+section blockquote { margin: .25em 0; font-size: .92em; }
+section p > img + img { margin-left: 10px; }
+section { overflow-y: auto; overflow-x: hidden; }
+section::-webkit-scrollbar { width: 11px; }
+section::-webkit-scrollbar-thumb { background:#4a90d9; border-radius:6px; }
+section::-webkit-scrollbar-track { background:rgba(0,0,0,.06); }
+section img{filter:drop-shadow(0 3px 12px rgba(0,0,0,.5))}
+section.cover{background-color:#0b1426}
+section.cover *{color:#fff !important}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover li,section.cover strong,section.cover em,section.cover blockquote,section.cover div{text-shadow:0 2px 9px rgba(0,0,0,.92),0 0 3px rgba(0,0,0,.8)}
+section.cover blockquote{border-left:4px solid rgba(120,200,255,.6) !important;background:rgba(13,17,23,.55) !important;border-radius:6px;padding:.3em .6em}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover blockquote{max-width:60%}
+section.cover img{filter:none}
+
+/* ---- ESI: สีประจำคอร์ส (หน้างานอุตสาหกรรม) ---- */
+section.sec { background: linear-gradient(135deg,#0b1f3a 0%,#124e78 55%,#1aa39a 100%); color:#fff; justify-content:center; }
+section.sec h1 { font-size: 2.1em; color:#fff; }
+section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
+section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
+section.sec a { color:#fff; text-decoration:underline; }
+section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+.chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
+.chal b { color:#bf360c; }
+section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
+.cols { display:flex; gap:20px; align-items:flex-start; }
+.cols > div { flex:1; min-width:0; }
+.c40 { flex:0 0 40% !important; } .c45 { flex:0 0 45% !important; } .c55 { flex:0 0 55% !important; } .c60 { flex:0 0 60% !important; }
+.cap { font-size:.5em; color:#78909c; line-height:1.3; margin-top:.15em; }
+.shot img { border-radius:8px; filter:drop-shadow(0 3px 10px rgba(0,0,0,.35)); }
+.goal { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin:.2em 0; font-size:.86em; }
+.think { background:#fff8e1; border-left:6px solid #f5a623; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.warn { background:#ffebee; border-left:6px solid #e53935; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.try { font-size:.84em; }
+.tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.tile { background:#f6faf5; border:2px solid #cfe3c9; border-radius:12px; padding:8px 10px; font-size:.6em; line-height:1.3; }
+.tile img { width:100%; height:128px; object-fit:cover; border-radius:8px; filter:none; }
+.tile b.t { display:block; font-size:1.25em; color:#1b5e20; margin:.2em 0; }
+.chip { display:inline-block; border-radius:999px; padding:0 8px; margin:2px 2px 0 0; color:#fff; font-size:.92em; }
+.chip.s { background:#1e88e5; } .chip.d { background:#8e24aa; } .chip.a { background:#2e7d32; } .chip.r { background:#607d8b; }
+.vid { display:flex; gap:14px; align-items:flex-start; background:#f3f6fb; border:1px solid #d6deea; border-radius:10px; padding:8px 10px; margin:.25em 0; }
+.vid iframe { flex:0 0 auto; border-radius:6px; }
+.vid div { font-size:.64em; line-height:1.35; }
+.vid b { font-size:1.08em; }
+.timeline { display:flex; gap:4px; margin:.3em 0 .5em; }
+.timeline div { border-radius:8px; padding:6px 6px; color:#fff; font-size:.52em; line-height:1.25; text-align:center; }
+.timeline div b { display:block; font-size:1.25em; }
+.pill { display:inline-block; background:#263238; color:#fff; border-radius:6px; padding:0 7px; font-family:monospace; font-size:.9em; }
+.kbd { display:inline-block; border:2px solid #455a64; border-bottom-width:4px; border-radius:6px; padding:0 7px; font-weight:700; }
+.big { font-size:1.35em; font-weight:700; }
+.src { font-size:.48em; color:#78909c; }
+
+/* ---- Special Session: การ์ดหลักการ ---- */
+.rule { background:#fffdf5; border:3px solid #f5a623; border-radius:18px; padding:.5em 1em; margin:.4em 0; font-size:1.25em; font-weight:700; line-height:1.4; color:#5d4037; box-shadow:0 4px 18px rgba(0,0,0,.12); }
+.p1 { color:#1565c0; } .p2 { color:#6a1b9a; } .p3 { color:#1b5e20; } .p4 { color:#e65100; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.card { border-radius:12px; padding:10px 12px; font-size:.72em; line-height:1.35; color:#fff; }
+.card b { display:block; font-size:1.3em; margin-bottom:.2em; }
+.card a { color:#fff; text-decoration:underline; }
+.no { background:#eceff1; border-left:6px solid #78909c; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; color:#455a64; }
+/* ---- หน้าเปิดส่วน/กิจกรรม: หลักการ · ขั้นตอน · เวลา · ไฟล์ (รูปแบบเดียวกันทุกคาบ) ---- */
+section.sec .when { font-weight:700; }
+.lead { background:rgba(255,255,255,.15); border-left:6px solid #ffd54f; border-radius:10px; padding:.22em .8em; margin:.15em 0 .5em; font-size:1.02em; font-weight:700; line-height:1.35; color:#fff; }
+.flow { display:flex; align-items:center; gap:8px; margin:.15em 0 .5em; }
+.flow b { flex:1 1 0; min-width:0; background:#fff; color:#1b5e20; border-radius:10px; padding:.32em .45em; text-align:center; font-size:.68em; line-height:1.25; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+.flow i { flex:0 0 auto; font-style:normal; font-weight:700; color:#ffd54f; font-size:.95em; }
+.budget { display:flex; flex-wrap:wrap; gap:8px; margin:.1em 0 .45em; }
+.budget span { background:rgba(0,0,0,.28); color:#fff; border-radius:999px; padding:.08em .8em; font-size:.66em; white-space:nowrap; }
+.budget b { color:#ffd54f; }
+.files { display:grid; grid-template-columns:1fr 1fr; gap:4px 28px; background:#fff; color:#263238; border:2px solid #cfe3c9; border-radius:12px; padding:.45em .95em .55em; margin:.3em 0 .2em; font-size:.66em; line-height:1.5; box-shadow:0 3px 12px rgba(0,0,0,.18); }
+.files.one { grid-template-columns:1fr; }
+.files.page { font-size:.7em; line-height:1.6; padding:.6em 1.1em .7em; }
+.files .fh { font-weight:700; color:#1b5e20; border-bottom:2px solid #cfe3c9; margin-bottom:.2em; }
+.files .fh.hw { color:#8d6e63; border-color:#eadfd6; }
+.files .fh.lap { color:#37474f; border-color:#dfe5e8; margin-top:.45em; }
+.files .f span { color:#607d8b; }
+section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:700; text-decoration:none; }
+section .files .hw ~ .f a { color:#6d4c41; }
+.tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
+
+/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+.quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
+.quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
+.boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
+.coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
+.dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
+/* ---- v2: ภาพหน้าจอจริง ลองเล่น และแอนิเมชัน ---- */
+.shot { margin:.2em 0; } .shot img { display:block; margin:0 auto; border-radius:10px; border:1px solid #cfd8dc; filter:drop-shadow(0 4px 14px rgba(0,0,0,.28)); }
+.shot.fit img { max-height:380px; } .shot.tall img { max-height:440px; }
+.fig { text-align:center; } .fig img, .fig svg { max-height:360px; filter:none; }
+.credit { font-size:.46em; color:#78909c; text-align:right; margin-top:.2em; }
+.play { display:grid; grid-template-columns:1.25fr 1fr; gap:22px; align-items:start; }
+.play .steps { counter-reset:st; list-style:none; padding:0; margin:0; font-size:.8em; }
+.play .steps li { counter-increment:st; display:flex; gap:10px; margin:.32em 0; }
+.play .steps li::before { content:counter(st); flex:0 0 1.5em; height:1.5em; border-radius:50%; background:#124e78; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.85em; }
+.play .see { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin-top:.4em; font-size:.78em; }
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.duo figure, .trio figure { margin:0; } .duo img, .trio img { border-radius:8px; border:1px solid #cfd8dc; filter:none; width:100%; max-height:300px; object-fit:contain; background:#0d1117; }
+figcaption { font-size:.52em; color:#546e7a; line-height:1.3; margin-top:.25em; }
+.anim-in > * { opacity:1; }
+.bespoke-marp-active .anim-in > * { animation:esi-rise .55s cubic-bezier(.2,.7,.2,1) both; }
+.bespoke-marp-active .anim-in > *:nth-child(2) { animation-delay:.35s } .bespoke-marp-active .anim-in > *:nth-child(3) { animation-delay:.7s }
+.bespoke-marp-active .anim-in > *:nth-child(4) { animation-delay:1.05s } .bespoke-marp-active .anim-in > *:nth-child(5) { animation-delay:1.4s } .bespoke-marp-active .anim-in > *:nth-child(6) { animation-delay:1.75s }
+@keyframes esi-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.anim.pulse { animation:esi-pulse 1.6s ease-in-out infinite; } @keyframes esi-pulse { 50% { box-shadow:0 0 0 8px rgba(26,163,154,.25); } }
+@media (prefers-reduced-motion: reduce) { .bespoke-marp-active .anim-in > *, .anim.pulse { animation:none !important; } }
+/* ---- ปุ่มกลับหน้าหลัก (มุมบนขวาทุกหน้า) ---- */
+section > header { left:auto; right:22px; top:14px; padding:0; z-index:5; }
+section > header a { display:inline-flex; align-items:center; gap:.35em; font-size:15px; font-weight:700; text-decoration:none; color:#124e78; background:rgba(255,255,255,.92); border:1px solid #b0c4d8; border-radius:999px; padding:.28em .9em; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+section > header a::before { content:"\2190"; font-weight:700; }
+section > header a:hover { background:#124e78; color:#fff; }
+section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+</style>
+
+<!-- _class: cover -->
+<!-- _paginate: false -->
+
+![bg right:44% vertical contain](img/ex/hmi-machine-control-scene-mid.webp)
+![bg contain](img/guide/mission_tab_pass.webp)
+
+# คาบ 09 ภารกิจของหน้างาน + ปรับ Smart HMI
+
+## ให้ Scene ตัดสิน แล้วปรับจอให้คนหน้างานใช้ได้จริง
+
+> **แก้จอทีละอย่าง แล้วให้ Scene ตรวจซ้ำทุกครั้ง**
+
+<span class="dev scene">BENTO Scene</span> <span class="dev ret">reTerminal</span> <span class="dev eva">Eva Kit</span> (ด่านลับ)
+
+Embedded Systems Integration · คาบ 9 / 14
+
+---
+
+## วันนี้เราจะได้อะไร
+
+<div class="anim-in" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+<figure style="margin:0"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อ" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>ด่าน 1</b> ภารกิจแรกที่ Scene ตัดสินว่าผ่าน</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/bs_modbus.webp" alt="ฟาร์มผักกับแผงรีจิสเตอร์ PLC แท็บค่าวัด" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>ด่าน 2</b> ค่าเดียวกันสามที่: การ์ด รีจิสเตอร์ จอ reTerminal</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน 13 ข้อ" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>ด่าน 3</b> ผลตรวจมาตรฐาน 13 ข้อ</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้หน้าจอแล้ว Generate ใหม่" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>ด่าน 4 + บอส</b> ปรับจอใน HMI Studio แล้วยังผ่าน</figcaption></figure>
+</div>
+
+<div class="timeline">
+<div style="flex:20;background:#546e7a"><b>0:00</b>คลิป<br>บันทึกการแข่ง #1</div>
+<div style="flex:30;background:#5e35b1"><b>0:20</b>โค้ชสาธิต<br>ม่านแสง + PLC</div>
+<div style="flex:45;background:#1e88e5"><b>0:50</b>ด่าน 1–2<br>ภารกิจ · Modbus</div>
+<div style="flex:10;background:#ff9f1c"><b>1:35</b>พัก</div>
+<div style="flex:35;background:#00897b"><b>1:45</b>ด่าน 3–4<br>13 ข้อ · Studio</div>
+<div style="flex:25;background:#c62828"><b>2:20</b>ด่านบอส<br>ผ่านทั้งคู่</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE · คู่มือ BENTO Scene · ใบงาน sessions/s09-scene-missions/README.md</div>
+
+---
+
+## เริ่มตรงไหนดี เลือกประตูที่ถนัด
+
+<div class="trio anim-in">
+<figure><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอ hmi-machine-control-scene-mid เครื่องอัด PR-1"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>hmi-machine-control-scene-mid</code> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็รันได้ (ป้าย SIM)</figcaption></figure>
+<figure><svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" role="img" aria-label="ภาษาสถานะ สี่ระดับ" style="background:#fff;border-radius:8px;border:1px solid #cfd8dc;width:100%;max-height:300px">
+<text x="240" y="40" font-size="24" font-weight="700" fill="#263238" text-anchor="middle">ภาษาสถานะ</text>
+<rect x="40" y="64" width="150" height="42" rx="21" fill="#2e7d32"/><text x="115" y="93" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">ปกติ</text><text x="210" y="92" font-size="18" fill="#37474f">ติดนิ่ง</text>
+<rect x="40" y="120" width="150" height="42" rx="21" fill="#f9a825"/><text x="115" y="149" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">เฝ้าดู</text><text x="210" y="148" font-size="18" fill="#37474f">ติดนิ่ง</text>
+<rect x="40" y="176" width="150" height="42" rx="21" fill="#ef6c00"/><text x="115" y="205" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">เตือน</text><text x="210" y="204" font-size="18" fill="#37474f">กะพริบช้า</text>
+<rect x="40" y="232" width="150" height="42" rx="21" fill="#c62828"/><text x="115" y="261" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">อันตราย</text><text x="210" y="260" font-size="18" fill="#37474f">กะพริบเร็ว</text>
+</svg><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ภาษาสถานะ" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><div style="overflow:hidden;height:200px;border-radius:8px;background:#0d1117"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อ" style="display:block;max-width:none;max-height:none;height:auto;width:1000px;margin:-533px 0 0 -567px;border:0;border-radius:0;object-fit:fill"></div><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: แท็บภารกิจขึ้น <b>ผ่าน</b> กับจอที่คุณปรับเอง</figcaption></figure>
+</div>
+
+<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยแก้จอ: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดที่ทำให้ภารกิจผ่านอยู่ตรงไหน (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
+
+<div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+
+---
+
+## ทำไมต้องมีกรรมการสองคน
+
+<div class="duo">
+<figure><div style="overflow:hidden;height:230px;border-radius:8px;background:#0d1117"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจของ Scene ขึ้นผ่านครบทุกข้อ" style="display:block;max-width:none;width:1380px;height:auto;max-height:none;margin:-736px 0 0 -782px;border:0;border-radius:0;object-fit:fill;background:none"></div><figcaption><b>กรรมการ 1: ภารกิจ</b> ตอนเครื่องเสีย จอเตือนทันเวลาไหม</figcaption></figure>
+<figure><div style="overflow:hidden;height:230px;border-radius:8px;background:#0d1117"><img src="img/guide/hmi_check_first.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน ข้อที่ PASS และ FAIL" style="display:block;max-width:none;width:620px;height:auto;max-height:none;margin:-20px 0 0 -10px;border:0;border-radius:0;object-fit:fill;background:none"></div><figcaption><b>กรรมการ 2: มาตรฐาน 13 ข้อ</b> โค้ดไม่ส่งค่าจำลองแทนค่าจริง ไม่ฝังรหัสผ่าน</figcaption></figure>
+</div>
+
+<div class="warn">จอที่แสดง<b>ค่าค้างเหมือนค่าปกติ</b> คือปัญหาความปลอดภัยของคนหน้าเครื่อง · ข้อมูลหายต้องขึ้น "ไม่ทราบ" <b>ห้ามขึ้น 0</b></div>
+
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene บทที่ 5 และตอนที่ 21 ตรวจจอตามมาตรฐาน Smart HMI 13 ข้อ</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:20 – 0:50 · โค้ชสาธิต + ลองเล่น</div>
+
+# ปูพื้นก่อนลงมือ: กรรมการตรวจอะไร จอพูดภาษาอะไร
+
+<div class="anim-in">
+<div class="flow"><b>ภารกิจ<br>ตรวจอย่างไร</b><i>→</i><b>gateway/status<br>ชื่อคำเตือน</b><i>→</i><b>ภาษาสถานะ<br>สี จังหวะ คำ เสียง</b><i>→</i><b>รีจิสเตอร์ PLC<br>Modbus 5020</b><i>→</i><b>13 ข้อ<br>+ HMI Studio</b></div>
+<div class="lead">โค้ชรัน hmi-machine-control-scene-mid กด เริ่ม ภารกิจม่านแสง แล้วเปิดแผงรีจิสเตอร์ให้ดู ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
+<p>แนวคิดจากคู่มือ BENTO Scene บทที่ 5 ภารกิจ และคอร์ส Smart Farm คาบพิเศษ (ภาษาสถานะ)</p>
+</div>
+
+---
+
+## Scene ตรวจภารกิจอย่างไร: นับเวลาจากเงื่อนไข
+
+<div class="fig">
+<svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="Scene ตรวจภารกิจถังน้ำเล็ก: ระดับลงถึง 20 เปอร์เซ็นต์ เริ่มนับ 30 วินาที บอร์ดสั่งเปิดปั๊มทัน ข้อ 1 ผ่าน ระดับถึง 80 เริ่มนับ 10 วินาที บอร์ดสั่งปิดทัน ข้อ 2 ผ่าน และน้ำไม่ถึง 100">
+<rect x="60" y="10" width="720" height="320" rx="10" fill="#f7f9fb" stroke="#cfd8dc"/>
+<path d="M80 60 H760" stroke="#c62828" stroke-width="2" stroke-dasharray="8 6"/><text x="754" y="54" font-size="15" fill="#c62828" text-anchor="end" font-weight="700">100 % ห้ามถึง</text>
+<path d="M80 112 H760" stroke="#ef6c00" stroke-width="2" stroke-dasharray="8 6"/><text x="754" y="106" font-size="15" fill="#ef6c00" text-anchor="end" font-weight="700">80 %</text>
+<path d="M80 268 H760" stroke="#1565c0" stroke-width="2" stroke-dasharray="8 6"/><text x="754" y="262" font-size="15" fill="#1565c0" text-anchor="end" font-weight="700">20 %</text>
+<text x="72" y="34" font-size="15" fill="#546e7a">ระดับน้ำ tiny/tank</text>
+<polyline points="80,184.8 200,268.0 230,283.6 300,286.2 330,273.2 580,112.0 610,101.6 640,104.2 760,122.4" fill="none" stroke="#1e88e5" stroke-width="4"/>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.168;0.178;0.980;0.990;1"/><rect x="200" y="40" width="100" height="270" fill="#1565c0" fill-opacity=".08"/><text x="250.0" y="300" font-size="14" fill="#1565c0" text-anchor="middle" font-weight="700">นับ 30 วิ</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.699;0.709;0.980;0.990;1"/><rect x="580" y="40" width="60" height="270" fill="#ef6c00" fill-opacity=".08"/><text x="610.0" y="300" font-size="14" fill="#ef6c00" text-anchor="middle" font-weight="700">นับ 10 วิ</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.307;0.317;0.980;0.990;1"/><path d="M300 272 V226" stroke="#2e7d32" stroke-width="3"/><rect x="238" y="194" width="124" height="30" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><text x="300" y="215" font-size="14" font-family="monospace" fill="#1b5e20" text-anchor="middle">{"on":1}</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.782;0.792;0.980;0.990;1"/><path d="M640 90 V44" stroke="#2e7d32" stroke-width="3"/><rect x="578" y="12" width="124" height="30" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><text x="640" y="33" font-size="14" font-family="monospace" fill="#1b5e20" text-anchor="middle">{"on":0}</text></g>
+<text x="300" y="352" font-size="14" fill="#2e7d32" text-anchor="middle">บอร์ดส่ง tiny/pump/cmd</text>
+<g><animateMotion dur="12s" repeatCount="indefinite" path="M0 0 H680" keyPoints="0;1;1" keyTimes="0;0.95;1" calcMode="linear"/><path d="M80 14 V326" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+<rect x="800" y="10" width="290" height="320" rx="12" fill="#1c232c"/>
+<text x="816" y="40" font-size="16" font-weight="700" fill="#e6edf3">แท็บ ภารกิจ · กำลังตรวจ</text>
+<text x="816" y="86" font-size="15" fill="#e6edf3">ข้อ 1 เปิดปั๊มใน 30 วิ</text>
+<g opacity="1"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.168;0.178;1"/><rect x="816" y="96" width="120" height="28" rx="14" fill="#37474f" stroke="#b0bec5"/><text x="876" y="115" font-size="14" fill="#b0bec5" text-anchor="middle" font-weight="700">รอเงื่อนไข</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.168;0.178;0.307;0.317;1"/><rect x="816" y="96" width="120" height="28" rx="14" fill="#4e342e" stroke="#ffb74d"/><text x="876" y="115" font-size="14" fill="#ffb74d" text-anchor="middle" font-weight="700">กำลังนับ</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.307;0.317;0.980;0.990;1"/><rect x="816" y="96" width="120" height="28" rx="14" fill="#1b5e20" stroke="#a5d6a7"/><text x="876" y="115" font-size="14" fill="#a5d6a7" text-anchor="middle" font-weight="700">ผ่าน</text></g>
+<text x="816" y="156" font-size="15" fill="#e6edf3">ข้อ 2 ปิดปั๊มใน 10 วิ</text>
+<g opacity="1"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.699;0.709;1"/><rect x="816" y="166" width="120" height="28" rx="14" fill="#37474f" stroke="#b0bec5"/><text x="876" y="185" font-size="14" fill="#b0bec5" text-anchor="middle" font-weight="700">รอเงื่อนไข</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.699;0.709;0.782;0.792;1"/><rect x="816" y="166" width="120" height="28" rx="14" fill="#4e342e" stroke="#ffb74d"/><text x="876" y="185" font-size="14" fill="#ffb74d" text-anchor="middle" font-weight="700">กำลังนับ</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.782;0.792;0.980;0.990;1"/><rect x="816" y="166" width="120" height="28" rx="14" fill="#1b5e20" stroke="#a5d6a7"/><text x="876" y="185" font-size="14" fill="#a5d6a7" text-anchor="middle" font-weight="700">ผ่าน</text></g>
+<text x="816" y="226" font-size="15" fill="#e6edf3">ข้อ 3 ห้ามถึง 100 %</text>
+<g opacity="1"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.950;0.960;1"/><rect x="816" y="236" width="120" height="28" rx="14" fill="#263238" stroke="#90caf9"/><text x="876" y="255" font-size="14" fill="#90caf9" text-anchor="middle" font-weight="700">เฝ้าดู</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.950;0.960;0.980;0.990;1"/><rect x="816" y="236" width="120" height="28" rx="14" fill="#1b5e20" stroke="#a5d6a7"/><text x="876" y="255" font-size="14" fill="#a5d6a7" text-anchor="middle" font-weight="700">ผ่าน</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.950;0.960;0.980;0.990;1"/><rect x="816" y="276" width="258" height="38" rx="8" fill="#1b5e20"/><text x="945" y="301" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">ผ่าน ครบทุกข้อ</text></g>
+</svg>
+</div>
+
+ภารกิจไม่ได้ดูว่าจอสวยไหม ดูว่า**ข้อความที่บอร์ดส่ง**มาทันเวลาหลังเงื่อนไขเป็นจริงหรือเปล่า
+
+<div class="credit">แนวคิดจากคู่มือ BENTO Scene บทที่ 5 ภารกิจ (ภารกิจ first_fill ของถังน้ำเล็ก)</div>
+
+---
+
+## ลองเล่น · ตรวจภารกิจด้วยมือ ยังไม่ต้องมีบอร์ด
+
+<div class="play">
+<div>
+<div class="shot tall"><img src="img/guide/bs_mission.webp" alt="ถังน้ำเล็กตอนเหตุถังน้ำเกือบหมดกำลังเกิด การ์ดถังเป็นสีแดง" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene บทที่ 5 "ลองทำ 3 นาที"</div>
+</div>
+<div>
+<ol class="steps">
+<li><span><b>ถังน้ำเล็ก</b> · เปิด <b>แผงช่าง</b> · กด ×10</span></li>
+<li><span>กด <b>ถังน้ำเกือบหมด</b> แล้วเริ่มจับเวลา 30 วินาที</span></li>
+<li><span>ดูการ์ดปั๊ม และหาแถว <code>tiny/pump/cmd</code> ในแผงข้อความ</span></li>
+<li><span>ครบ 30 วินาที กด <b>รีเซ็ตระบบ</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ไม่มีแถว <code>tiny/pump/cmd</code> เลย การ์ดปั๊มยังเขียน "หยุด รอคำสั่งจากบอร์ด" เท่ากับข้อ 1 <b>ไม่ผ่าน</b> ซึ่งถูกต้องเมื่อยังไม่มี BENTO App</div>
+<div class="tip">ตอนตรวจจริงใช้ ×1 ที่ ×10 น้ำจาก 80 ถึง 100 % ใช้แค่ราว 7 วินาที สั้นกว่ากรอบ 10 วินาทีเสียอีก</div>
+</div>
+</div>
+
+---
+
+## ภารกิจระดับกลางตรวจ "ชื่อคำเตือน" ที่บอร์ดส่ง
+
+<div class="fig"><img src="img/guide/gateway_status_th.svg" alt="บอร์ดตัดสินเอง แล้วรายงานทาง gateway/status Scene รับรายงาน ภารกิจอ่านชื่อคำเตือน" style="max-height:200px;background:#fff;width:100%;object-fit:contain"></div>
+
+<div class="cols">
+<div>
+
+```python
+# send() ใน hmi-machine-control-scene-mid
+msg = {"board": CLIENT, "n": L["n"],
+       "alarms": a, "cnc2": cnc2(),     # ① ชื่อคำเตือน
+       "bar": int(V["bar"]),
+       "oil": _rnd(V["oil"], 1)}
+```
+
+</div>
+<div class="c45">
+<div class="anim-in">
+<p>① ภารกิจดูว่า <b>ชื่อ</b>ที่ต้องการอยู่ใน <code>alarms</code> ภายในเวลาไหม</p>
+<p>② จอเตือนอย่างเดียวแต่ไม่ส่ง <code>gateway/status</code> = ภารกิจไม่ผ่าน</p>
+<p>③ แตะ <b>ส่งสถานะ</b> 1 ครั้งตอนปกติก่อนกดเริ่ม</p>
+</div>
+</div>
+</div>
+
+<div class="credit">คู่มือ BENTO Scene "บอร์ดตัดสิน แล้วรายงานทาง gateway/status" · send() ใน hmi-machine-control-scene-mid</div>
+
+---
+
+## ลองเล่น · ให้ Scene ตรวจให้ แล้วอ่าน "ค่าตอนตัดสิน"
+
+<div class="play">
+<div>
+<div style="overflow:hidden;width:584px;height:173px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_running.webp" alt="แท็บภารกิจกำลังตรวจ ข้อ 1 ผ่านที่ 0.2 วินาที ข้อ 2 รอเงื่อนไข" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div>
+<div style="overflow:hidden;width:584px;height:214px;border-radius:10px;border:1px solid #cfd8dc;margin-top:10px"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจผ่านครบทุกข้อใน 1 นาที 0 วินาที" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene (ขยายจากแท็บภารกิจ) · บน: กำลังตรวจ · ล่าง: ผ่าน</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ</b> อ่านบรรทัดความเร็ว กด <b>ใช้ ×…</b> ถ้า Scene บอก</span></li>
+<li><span>กด <b>เริ่ม</b> หัวแท็บขึ้น "กำลังตรวจ"</span></li>
+<li><span>ดูแต่ละข้อ: รอเงื่อนไข → กำลังนับ → ผ่าน หรือ ไม่ผ่าน</span></li>
+<li><span>อ่านบรรทัด <b>ค่าตอนตัดสิน</b> ถ้าผลต่างจากที่คิด</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ระหว่างตรวจ ปุ่มความเร็วกดไม่ได้ · กดรีเซ็ตกลางทาง ผลเป็น <b>ยังตัดสินไม่ได้</b> (ไม่ใช่ ไม่ผ่าน) กด <b>ตรวจอีกครั้ง</b></div>
+</div>
+</div>
+
+---
+
+## ภาษาสถานะ: สถานะเดียว สี จังหวะ คำ และเสียงตรงกันทุกช่องทาง
+
+<div class="fig">
+<svg viewBox="0 0 1100 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:370px" role="img" aria-label="ภาษาสถานะสี่ระดับ ปกติ เฝ้าดู เตือน อันตราย แต่ละระดับมีสี จังหวะไฟ คำ และเสียงของตัวเอง">
+<text x="20" y="76" font-size="17" font-weight="700" fill="#455a64">สี + คำ</text>
+<text x="20" y="166" font-size="17" font-weight="700" fill="#455a64">จังหวะไฟ</text>
+<text x="20" y="256" font-size="17" font-weight="700" fill="#455a64">เสียง</text>
+<rect x="140" y="20" width="220" height="290" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<rect x="160" y="46" width="180" height="48" rx="24" fill="#2e7d32"/><text x="250" y="78" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">ปกติ</text>
+<circle cx="200" cy="160" r="24" fill="#2e7d32"/>
+<text x="236" y="166" font-size="17" fill="#37474f">ติดนิ่ง</text>
+<text x="250" y="246" font-size="15" fill="#37474f" text-anchor="middle">ดัง good ตอนกลับมาปกติ</text>
+<rect x="380" y="20" width="220" height="290" rx="14" fill="#fff8e1" stroke="#f9a825" stroke-width="3"/>
+<rect x="400" y="46" width="180" height="48" rx="24" fill="#f9a825"/><text x="490" y="78" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">เฝ้าดู</text>
+<circle cx="440" cy="160" r="24" fill="#f9a825"/>
+<text x="476" y="166" font-size="17" fill="#37474f">ติดนิ่ง</text>
+<text x="490" y="246" font-size="15" fill="#37474f" text-anchor="middle">เงียบ</text>
+<rect x="620" y="20" width="220" height="290" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/>
+<rect x="640" y="46" width="180" height="48" rx="24" fill="#ef6c00"/><text x="730" y="78" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">เตือน</text>
+<g><animate attributeName="opacity" dur="1.6s" repeatCount="indefinite" values="1;1;0.12;0.12" keyTimes="0;0.5;0.55;1"/><circle cx="680" cy="160" r="24" fill="#ef6c00"/></g>
+<text x="716" y="166" font-size="17" fill="#37474f">กะพริบช้า</text>
+<text x="730" y="246" font-size="15" fill="#37474f" text-anchor="middle">ดังครั้งเดียวตอนแย่ลง</text>
+<rect x="860" y="20" width="220" height="290" rx="14" fill="#ffebee" stroke="#c62828" stroke-width="3"/>
+<rect x="880" y="46" width="180" height="48" rx="24" fill="#c62828"/><text x="970" y="78" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">อันตราย</text>
+<g><animate attributeName="opacity" dur="0.6s" repeatCount="indefinite" values="1;1;0.12;0.12" keyTimes="0;0.5;0.55;1"/><circle cx="920" cy="160" r="24" fill="#c62828"/></g>
+<text x="956" y="166" font-size="17" fill="#37474f">กะพริบเร็ว</text>
+<text x="970" y="246" font-size="15" fill="#37474f" text-anchor="middle">ดังซ้ำไม่ถี่กว่าทุก 10 วิ</text>
+<text x="970" y="272" font-size="14" fill="#c62828" text-anchor="middle">กดรับทราบให้เงียบได้</text>
+<text x="970" y="294" font-size="14" fill="#c62828" text-anchor="middle">แต่ไฟยังอยู่จนต้นเหตุหาย</text>
+</svg>
+</div>
+
+ยิ่งรุนแรงยิ่งเร่ง ไม่พึ่งสีอย่างเดียว คนตาบอดสีอ่านจังหวะกับคำได้ · เตือนถี่เกินไป คนจะเลิกฟัง
+
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ภาษาสถานะ)</div>
+
+---
+
+## ลองเล่น · หาภาษาสถานะบนจอตัวอย่างระดับกลาง
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด PR-1 มีคำบอกสถานะ ปกติ กำลังอัด แผนที่ไม่ตรง และปุ่มเตือน"></div>
+<div class="credit">ภาพจาก BENTO Emulator · hmi-machine-control-scene-mid ยังไม่ต่อ Scene</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Example Explorer → <code>hmi-machine-control-scene-mid</code> → Run on Emulator</span></li>
+<li><span>หาคำบอกสถานะบนจอทุกคำ (มุมบน การ์ดน้ำมัน การ์ด PLC ปุ่มแถวล่าง) จดว่าแต่ละคำใช้สีอะไร</span></li>
+<li><span>ถ้าคนตาบอดสีดูจอนี้ ยังอ่านสถานะออกไหม</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ทุกสถานะมีคำกำกับ เช่น <b>ปกติ</b> สีเขียว <b>SIM NO BROKER</b> สีเหลือง <b>แผนที่ไม่ตรง (another map)</b> สีส้ม ด่าน 4 เราจะใช้หลักนี้ปรับจอของเราเอง</div>
+</div>
+</div>
+
+---
+
+## PLC ไม่ส่งค่ามาเอง บอร์ดต้องถามทุกครั้ง
+
+<div class="duo">
+<figure><img src="img/guide/fnd_modbus_th.svg" alt="บอร์ดถาม PLC ใน Scene Unit 1 FC4 ที่อยู่ 3 ได้คำตอบ 599" style="background:#fff;max-height:280px"><figcaption>คำขอหนึ่งครั้ง คำตอบหนึ่งครั้ง · 599 ÷ 10 = 59.9 %</figcaption></figure>
+<figure><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์สี่ชนิดของ PLC ในฟาร์มผัก" style="background:#fff;max-height:280px"><figcaption>รีจิสเตอร์ 4 ชนิด ที่อยู่เริ่มจาก 0 · Coil 1 กับ Holding 1 เป็นคนละช่อง</figcaption></figure>
+</div>
+
+<div class="warn">Modbus TCP ไม่มีการล็อกอินในตัว ใครเข้าถึงพอร์ตได้ก็สั่งได้ ตัวอย่างทุกตัวในคาบนี้<b>อ่านอย่างเดียว</b> ระบบหยุดฉุกเฉินอยู่ที่ตัวเครื่องเสมอ</div>
+
+<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 4 (PLC และ Modbus TCP) และ 5 (รีจิสเตอร์สี่ชนิด)</div>
+
+---
+
+## ลองเล่น · เปิดแผงรีจิสเตอร์ PLC ของฟาร์มผัก
+
+<div class="play" style="grid-template-columns:.8fr 1.2fr">
+<div>
+<div style="overflow:hidden;width:338px;height:440px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/bs_modbus.webp" alt="แผงรีจิสเตอร์ PLC แท็บค่าวัด ระดับถัง 599 ความหมาย 59.9 เปอร์เซ็นต์" style="display:block;max-width:none;width:1440px;margin:-154px 0 0 -1087px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene (ขยายจากแผงรีจิสเตอร์) · เลขพอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
+</div>
+<div>
+<ol class="steps">
+<li><span><b>เปลี่ยนระบบ</b> → <b>ฟาร์มผัก</b> · จุดข้างคำว่า PLC ต้องเป็นสีเขียว</span></li>
+<li><span>เปิด <b>แผงช่าง</b> → แผงรีจิสเตอร์ PLC → แท็บ <b>ค่าวัด</b> (Input, FC4)</span></li>
+<li><span>อ่านแถว <b>ระดับถัง</b> ชี้เมาส์ที่ชื่อเพื่อดูชื่อเดิม</span></li>
+<li><span>หาร 10 แล้วเทียบกับการ์ด <b>ถังน้ำ T-101</b> บนภาพ</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ในภาพ ระดับถัง = <b>599</b> คอลัมน์ความหมายเขียน 59.9 % ตรงกับการ์ดถัง · การ์ด <b>บอร์ดอ่าน PLC</b> ยังเป็น 0 ครั้ง เพราะยังไม่มีบอร์ดถาม</div>
+</div>
+</div>
+
+---
+
+## เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal: หน้าจอที่จะเห็น
+
+<div class="cols">
+<div class="c55">
+<div style="overflow:hidden;width:553px;height:293px;border-radius:10px;border:1px solid #cfd8dc;"><img src="img/guide/w8_modbus_access.webp" alt="หน้าตั้งค่า การเข้าถึง Modbus เลือกระบบ สวิตช์เปิดเซิร์ฟเวอร์ Modbus และช่องเพิ่มที่อยู่" style="display:block;max-width:none;width:1080px;margin:-94px 0 0 -266px;filter:none"></div>
+<p style="font-size:.66em;margin:.2em 0 .5em"><b>1–3</b> ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย › <b>การเข้าถึง Modbus</b> → เลือกระบบ → เปิดสวิตช์ → <b>เพิ่มที่อยู่</b> IP ของ reTerminal → <b>เพิ่ม</b></p>
+<div style="overflow:hidden;width:442px;height:85px;border-radius:10px;border:1px solid #cfd8dc;"><img src="img/guide/e15_modbus_a_switch_on.webp" alt="สวิตช์เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ เปิดแล้วเป็นสีส้ม" style="display:block;max-width:none;width:1020px;margin:-314px 0 0 -357px;filter:none"></div>
+<p style="font-size:.66em;margin:.2em 0">สวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b> เปิดแล้วเป็นสีส้ม</p>
+</div>
+<div>
+<div style="overflow:hidden;width:328px;height:170px;border-radius:10px;border:1px solid #cfd8dc;"><img src="img/guide/w9_modbus_stepup.webp" alt="หน้ายืนยันว่าเป็นเจ้าของ ช่องรหัสลับของเจ้าของ ปุ่มยืนยัน" style="display:block;max-width:none;width:1080px;margin:-223px 0 0 -376px;filter:none"></div>
+<p style="font-size:.66em;margin:.2em 0 .5em"><b>4</b> ใส่รหัสลับของเจ้าของ → <b>ยืนยัน</b></p>
+<div style="overflow:hidden;width:294px;height:192px;border-radius:10px;border:1px solid #cfd8dc;"><img src="img/guide/w9_modbus_refused.webp" alt="การ์ดสีส้มในแผงต่อบอร์ด Scene ปิดการเชื่อมต่อ Modbus ปุ่มอนุญาตที่อยู่นี้" style="display:block;max-width:none;width:1800px;margin:-225px 0 0 -21px;filter:none"></div>
+<p style="font-size:.66em;margin:.2em 0"><b>ถ้าลืม</b> Scene ปฏิเสธ มีการ์ดพร้อมปุ่ม <b>อนุญาตที่อยู่นี้</b></p>
+</div>
+</div>
+
+<div class="tip">Scene ที่แชร์แบบเฉพาะที่จับคู่<b>ปิดเซิร์ฟเวอร์ Modbus ไว้</b>จนกว่าเจ้าของจะเปิด · พอร์ต 5020–5029 ไม่ใช่ 502 · <code>modbus</code> มีบน reTerminal แต่ไม่มีบน Eva Kit</div>
+
+<div class="credit">ภาพจาก BENTO Scene (ขยายจากหน้าต่างจริง) · คู่มือฯ ตอนที่ 21 ขั้น 21.2 และ 21.6</div>
+
+---
+
+## มาตรฐาน 13 ข้อ: ข้อ 1–9 อ่านจากโค้ด ข้อ 10–13 ต้องรันจริง
+
+<div class="cols">
+<div class="c55">
+<div style="overflow:hidden;width:567px;height:287px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ ข้อ 1 ถึง 5 PASS และ FAIL" style="display:block;max-width:none;width:594px;margin:-28px 0 0 -14px;filter:none"></div>
+<div style="overflow:hidden;width:567px;height:126px;border-radius:10px;border:1px solid #cfd8dc;margin-top:8px"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ ข้อ 9 PASS ข้อ 10 ถึง 13 ตรวจตอนรัน" style="display:block;max-width:none;width:594px;margin:-644px 0 0 -14px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene · ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน… (ขยายจากรายงานจริง)</div>
+</div>
+<div>
+<div class="anim-in">
+<p style="font-size:.78em"><b style="color:#2e7d32">PASS</b> · <b style="color:#c62828">FAIL</b> · N/A อ่านจากโค้ด แต่ละข้อที่ FAIL บอกเลขบรรทัดให้</p>
+<p style="font-size:.78em"><b>ตรวจตอนรัน</b> แปลว่าโค้ดไม่พอ ต้องรันบนบอร์ดจริง แล้วเก็บหลักฐานเอง</p>
+<p style="font-size:.78em">ข้อ 10 ชื่อขึ้นในรายการบอร์ด · 11 ค่าบนจอเปลี่ยนตาม Scene · 12 ทุกคำสั่งได้คำตอบ · 13 เกิดเหตุแล้วเตือนตามคาด</p>
+</div>
+<div class="warn"><b>ตรวจตอนรัน</b> ยังไม่ใช่ <b>ผ่าน</b> โปรแกรมที่ผ่านข้อ 1–9 ครบ ยังส่งมอบไม่ได้จนกว่าจะรันจริงและผ่านภารกิจ</div>
+</div>
+</div>
+
+---
+
+## หัวใจของโค้ด: บรรทัดไหนทำให้ข้อไหนผ่าน
+
+<div class="cols">
+<div>
+
+```python
+PLC_HOST = SCENE_IP          # ข้อ 1: บรรทัด Connect ครบ 5
+PREFIX = "industry/"         # ① ข้อ 2: ทุกหัวข้อขึ้นต้นด้วย PREFIX
+T_LINE = PREFIX + "line/status"
+
+mqtt.subscribe(T_LINE)
+listen()                     # ② ข้อ 4: อ่านก่อน subscribe ถัดไป
+
+def send():
+    if not L["live"]:        # ③ ข้อ 6: ไม่ส่งค่าจำลองไป Scene
+        show(note_lbl, "note", "จำลองอยู่ ไม่ส่งค่าจำลองให้ Scene")
+        return
+```
+
+</div>
+<div class="c40">
+<div class="anim-in">
+<p>① topic ที่ต่อสตริงหลายชั้นจนอ่านจากโค้ดไม่ได้ ข้อ 2 จะ FAIL ใช้ <code>PREFIX + "&lt;หัวข้อ&gt;"</code> ตรง ๆ</p>
+<p>② ช่องรับข้อความมีช่องเดียว อ่านก่อน subscribe ตัวถัดไป</p>
+<p>③ ข้อ 5: ป้ายเริ่มต้นต้องมีทั้ง "ยังไม่มีข้อมูล / No data yet"</p>
+</div>
+</div>
+</div>
+
+<div class="credit">hmi-industry-scene-basic · คู่มือฯ ตอนที่ 21 ขั้น 21.13 และ 21.25</div>
+
+---
+
+## HMI Studio: แก้หน้าจอด้วยการคลิก โค้ดของเรายังอยู่
+
+<div class="anim-in" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s1.webp" alt="HMI Studio หน้าต่างเริ่มจากแม่แบบ" style="filter:none;border-radius:8px;width:100%;height:150px;object-fit:cover;object-position:0 0"><figcaption><b>Open in HMI Studio</b> เริ่มจากแม่แบบ</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s3.webp" alt="วางวงโค้งบนจอ" style="filter:none;border-radius:8px;width:100%;height:150px;object-fit:cover;object-position:40% 40%"><figcaption>วางวิดเจ็ต ปรับขนาด สีตามโทเคน</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s7.webp" alt="เหตุการณ์ของปุ่ม เมื่อแตะเรียกฟังก์ชันของเรา" style="filter:none;border-radius:8px;width:100%;height:150px;object-fit:cover;object-position:100% 30%"><figcaption>เหตุการณ์ "เมื่อแตะ → เรียกฟังก์ชันของฉัน"</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="แก้หน้าจอแล้ว Generate ใหม่ จอใน Emulator เปลี่ยนตาม" style="filter:none;border-radius:8px;width:100%;height:150px;object-fit:cover;object-position:100% 40%"><figcaption><b>Generate</b> ใหม่ จอเปลี่ยน โค้ดของเรายังอยู่</figcaption></figure>
+</div>
+
+<div class="cols">
+<div>
+
+```python
+# >>> HMI Studio: screen start
+...   # Studio เขียนส่วนนี้ ห้ามแก้ด้วยมือ
+# <<< HMI Studio: screen end
+
+def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอกบรรทัดเครื่องหมาย
+    ...
+```
+
+</div>
+<div class="c40">
+<div class="tip"><b>Save project</b> เก็บเป็น <code>.zip</code> ไว้ใช้คาบ 10 · ภาษาไทยใช้ตัวอักษร 20 px ขึ้นไป</div>
+</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE · คู่มือฯ ส่วนที่ 2 "โปรเจกต์แรกด้วย HMI Studio" ขั้น s1 s3 s7 s13</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:50 – 2:45 · ลงสนาม ด่าน 1 → 4 → บอส</div>
+
+# ด่านของวันนี้
+
+<div class="lead">ภารกิจไม่ผ่านรอบแรกเป็นเรื่องปกติ อ่าน "ค่าตอนตัดสิน" ก่อน แล้วแก้ทีละจุด จะรู้ต้นเหตุเร็วกว่าการเดา</div>
+
+<div class="flow"><b>ด่าน 1<br>ภารกิจแรก</b><i>→</i><b>ด่าน 2<br>ตู้ PLC</b><i>→</i><b>ด่าน 3<br>ตรวจ 13 ข้อ</b><i>→</i><b>ด่าน 4<br>HMI Studio</b><i>→</i><b>บอส<br>ผ่านทั้งคู่</b></div>
+
+<div class="budget"><span>ทำคนเดียว <b>ทุกด่าน</b></span><span>ใบงาน <b>sessions/s09-scene-missions/</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
+
+---
+
+## สายของฉัน: ตัวอย่างระดับกลาง + ภารกิจ
+
+| จอ | สาย · <span class="dev ret">reTerminal</span> ตัวอย่างระดับกลาง | ภารกิจที่แนะนำ |
+|---|---|---|
+| <img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด" style="height:50px;filter:none"> | โรงงาน `hmi-machine-control-scene-mid` | `curtain_stop` ม่านแสงถูกบัง |
+| <img src="img/ex/hmi-farm-scene-mid.webp" alt="จอฟาร์มผัก" style="height:50px;filter:none"> | ฟาร์ม `hmi-farm-scene-mid` | ภารกิจถังหรือปั๊มของฟาร์มผัก |
+| <img src="img/ex/hmi-healthcare-scene-mid.webp" alt="จอหอผู้ป่วย" style="height:50px;filter:none"> | ดูแลคน `hmi-healthcare-scene-mid` · `hmi-medical-devices-scene-mid` · `hmi-elder-care-scene-mid` | `desat_escalation` · `pressor_handover` |
+| <img src="img/ex/hmi-city-ops-scene-mid.webp" alt="จอศูนย์ปฏิบัติการเมือง" style="height:50px;filter:none"> | อาคาร `hmi-city-ops-scene-mid` · `hmi-environment-scene-mid` · `hmi-datacenter-scene-mid` · บ้านโซลาร์ `hmi-energy-scene-basic` | `overvoltage` (energy) · ภารกิจของ city / environment / dc |
+| <img src="img/ex/hmi-logistics-scene-mid.webp" alt="จอห้องเย็น" style="height:50px;filter:none"> | คลัง/ร้าน `hmi-logistics-scene-mid` · `hmi-security-scene-mid` · `hmi-pos-scene-mid` · `hmi-fuel-station-scene-mid` | `defrost_mask` · `fridge_door` (pos basic) |
+
+<div class="no">ไม่ใช้ทำด่าน: <code>hmi-industry-scene-mid</code> · <code>hmi-building-scene-mid</code> · <code>hmi-energy-scene-mid</code> · <code>hmi-cpap-scene-*</code> บนบอร์ดที่จับคู่ · <code>fail_safe_soil</code> เก็บไว้ด่านลับ</div>
+
+---
+
+## ด่าน 1 อุ่นเครื่อง · ภารกิจแรกที่กรรมการตัดสิน
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอ hmi-machine-control-scene-mid" style="max-height:230px"></div>
+<div style="overflow:hidden;width:584px;height:173px;border-radius:10px;border:1px solid #cfd8dc;margin:.3em auto 0"><img src="img/guide/mission_tab_running.webp" alt="แท็บภารกิจกำลังตรวจ" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div>
+<div class="credit">บน: ภาพจาก BENTO Emulator · ล่าง: แท็บภารกิจของ BENTO Scene ระหว่างตรวจ</div>
+</div>
+<div>
+<p><b>เปิด</b> ตัวอย่างระดับกลางของสายตัวเอง</p>
+<ol class="steps">
+<li><span>วาง 5 บรรทัด → <b>Program to Device</b> ลง reTerminal จน <b>LIVE</b></span></li>
+<li><span>แตะ <b>ส่งสถานะ</b> 1 ครั้งตอนระบบปกติ (ถ้ามีปุ่ม)</span></li>
+<li><span>แท็บ <b>ภารกิจ</b> → <b>ใช้ ×…</b> → <b>เริ่ม</b></span></li>
+<li><span>ดูแต่ละข้อจนสรุปผล อ่าน <b>ค่าตอนตัดสิน</b></span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> แท็บภารกิจขึ้น <b>ผ่าน</b> และบอกชื่อคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code> ได้ (แผงข้อความ ตัวกรอง บอร์ด)</div>
+</div>
+</div>
+
+<div class="tip">① ยังตัดสินไม่ได้ = มีการรีเซ็ต หยุดเวลา หรือเปลี่ยนความเร็ว ② ไม่ผ่าน = เปิดแถว <code>gateway/status</code> ดูชื่อคำเตือน ③ หัวไฟล์ตัวอย่างเขียนชื่อคำเตือนที่ส่งไว้</div>
+
+---
+
+## ด่าน 2 เปิดตู้ PLC · ค่าเดียวกันสามที่
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอ modbus-tank-pump สถานีสูบน้ำ ระดับน้ำ 51.8 เปอร์เซ็นต์"><figcaption><code>modbus-tank-pump</code> (ฟาร์มผัก)</figcaption></figure>
+<figure><img src="img/ex/modbus-register-browser.webp" alt="จอ modbus-register-browser ตารางรีจิสเตอร์ทุกแถว"><figcaption><code>modbus-register-browser</code> (สายบรรจุขวด PET)</figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Emulator · ตัวอย่างอ่านอย่างเดียว ไม่เขียน PLC</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ระบบที่มี PLC → จุด PLC สีเขียว · ดู <b>Modbus TCP</b> และ <b>Unit ID</b></span></li>
+<li><span>แผงรีจิสเตอร์ → <b>ค่าวัด</b> → ช่องระดับถังหรือขวดดี</span></li>
+<li><span>วาง 5 บรรทัดลงตัวอย่าง Modbus → Program to Device ลง reTerminal</span></li>
+<li><span>เล่นเหตุ 1 อย่าง (เช่น ถังน้ำต่ำ) แล้วรีเซ็ต</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ตาราง 3 แถว (ก่อนเหตุ หลังเหตุ หลังรีเซ็ต) × 3 คอลัมน์ (การ์ด · แผง ÷10 · จอ) ต่างกันไม่เกิน 0.1 และการ์ด <b>บอร์ดอ่าน PLC</b> นับเพิ่ม</div>
+</div>
+</div>
+
+<div class="tip">① ขึ้น SIM หรือ "another map" = ยังไม่เปิดเซิร์ฟเวอร์ Modbus หรือยังไม่เพิ่ม IP reTerminal ② จุด PLC เทา = ไม่มี PLC หรือ PLC ถูกตั้งเงียบ ③ สายที่ไม่มี PLC ฝึกกับฟาร์มผักแล้วกลับมาระบบตัวเอง</div>
+
+---
+
+## ด่าน 3 ตรวจจอตามมาตรฐาน 13 ข้อ
+
+<div class="play">
+<div>
+<div style="overflow:hidden;width:600px;height:430px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/hmi_check_first.webp" alt="รายงานตรวจครั้งแรก ผลรวมยังไม่ผ่าน มีข้อ PASS FAIL และตรวจตอนรัน" style="display:block;max-width:none;width:636px;margin:-24px 0 0 -18px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene · รายงานตรวจครั้งแรกของโปรแกรมตัวอย่างในคู่มือ</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>BENTO IDE → ตัวอย่างจากด่าน 1 → <b>Download .py</b></span></li>
+<li><span>Scene (ระบบเดียวกัน) → <b>ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…</b> เลือกไฟล์</span></li>
+<li><span>อ่าน 13 แถว แล้วเลือก 2 ข้อที่ PASS หาบรรทัดในโค้ด</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> มีภาพผลตรวจ จด 2 ข้อพร้อมเลขบรรทัด และตอบได้ว่าทำไม "ตรวจตอนรัน" ไม่ใช่ "ผ่าน"</div>
+</div>
+</div>
+
+<div class="tip">① ข้อ 2 แปลก = เปิดระบบผิดก่อนกดตรวจ ② ผลไม่เปลี่ยนหลังแก้ = เลือกไฟล์เก่า ดูชื่อไฟล์บรรทัดบนสุด</div>
+
+---
+
+## ด่าน 4 ปรับจอให้คนหน้างาน · HMI Studio
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้หน้าจอแล้ว Generate ใหม่"></div>
+<div class="credit">ภาพจาก BENTO IDE · HMI Studio ซ้าย Emulator ขวา (จอในภาพเป็นตัวอย่างในคู่มือ)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เลือกการเปลี่ยน 1 อย่างจากประโยคปัญหาคาบ 8</span></li>
+<li><span><b>Open in HMI Studio</b> → แก้ → <b>Generate</b> → Program to Device ทดสอบกับเหตุเดิม</span></li>
+<li><span>Download .py → Scene <b>ตรวจอีกไฟล์</b></span></li>
+<li><span><b>Save project</b> เก็บ <code>.zip</code> ไว้คาบ 10</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> มีภาพจอก่อน/หลัง ผลตรวจครั้งที่สองไม่มีข้อไหนแย่ลง และบอกได้ 1 ประโยคว่าแก้เพื่อใคร</div>
+</div>
+</div>
+
+<div class="tip">ไอเดีย: ขยายตัวเลขให้เห็นจากอีกฝั่งห้อง · ย้ายคำเตือนขึ้นบนสุด · ใช้คำของหน้างาน · ใส่ป้าย "ยังไม่มีข้อมูล / No data yet" · ใช้ภาษาสถานะ</div>
+
+---
+
+## ด่านบอส (ระดับ 5) · ผ่านกรรมการทั้งสองคน
+
+<div class="play">
+<div>
+<div style="overflow:hidden;width:584px;height:214px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจผ่านครบทุกข้อ" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div>
+<div style="overflow:hidden;width:584px;height:126px;border-radius:10px;border:1px solid #cfd8dc;margin-top:10px"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ ข้อ 10 ถึง 13 ตรวจตอนรัน" style="display:block;max-width:none;width:612px;margin:-664px 0 0 -14px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene · หลักฐานที่ต้องมี: ภารกิจผ่าน และข้อ 10–13 ที่ต้องพิสูจน์ตอนรัน</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>จอที่ปรับแล้ว → reTerminal → <b>LIVE</b></span></li>
+<li><span><b>เริ่ม</b> ภารกิจเดิมอีกครั้ง</span></li>
+<li><span>ถ่ายวิดีโอ 10 วินาทีตอนจอเปลี่ยนเป็นเตือน</span></li>
+<li><span>เขียนหลักฐานข้อ 10–13 ว่าแต่ละข้อพิสูจน์ด้วยอะไร</span></li>
+</ol>
+<div class="boss"><b>ผ่านเมื่อ:</b> ภารกิจ <b>ผ่าน</b> กับจอที่ปรับแล้ว · ผลตรวจ 13 ข้อสองครั้ง (ก่อน/หลังแก้) · หลักฐานข้อ 10–13 อย่างน้อย 3 ข้อ</div>
+</div>
+</div>
+
+<div class="tip">① เคยผ่านแต่ตอนนี้ไม่ผ่าน = การแก้ไปลบส่วนที่ส่งคำเตือน เทียบโค้ดนอกบรรทัดเครื่องหมาย Studio ② จอเตือนแต่ไม่ผ่าน = แสดงแต่ไม่ส่ง <code>gateway/status</code></div>
+
+---
+
+## ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+
+<div class="trio">
+<figure><img src="img/guide/l22_switch.webp" alt="สวิตช์แสดงภาพและการ์ด AI ที่ส่งมาทาง MQTT ในตัวจำลองอุปกรณ์"><figcaption><b>ลับ 1</b> ตัวจำลองอุปกรณ์ (Device Simulator): ติ๊กแสดงภาพและการ์ด AI อ่านแท็ก จำลอง / ทดสอบ / ลิงก์ยังไม่ยืนยัน แล้วปิดสวิตช์</figcaption></figure>
+<figure><img src="img/guide/l23_rule_preview_b31.webp" alt="กฎสถานะของชิ้น ระดับมากกว่าหรือเท่ากับ 90 เป็นสีแดง ปุ่มดูตัวอย่าง"><figcaption><b>ลับ 2</b> กฎสถานะของชิ้นในสำเนาระบบ เช่น <code>ระดับ ≥ 90 → แดง</code> อธิบายว่าทำไมไม่มีเสียง</figcaption></figure>
+<figure><img src="img/guide/l23_lamp_alarm.webp" alt="ถังน้ำขึ้นสีที่เลือกเมื่อค่าถึงเกณฑ์"><figcaption>กฎเปลี่ยนแค่สีในภาพ เสียงจริงมาจากหัวข้อ <b>เตือน</b> ของชิ้นกับปุ่มกระดิ่ง</figcaption></figure>
+</div>
+
+<div class="quest"><b class="lv">ลับ 3</b> ภารกิจยาก: <code>fail_safe_soil</code> (ฟาร์ม) หรือม่านแสงที่ ×1 กับ ×10 (โรงงาน) · <b class="lv">ลับ 4</b> <span class="dev eva">Eva Kit</span> รันตัวอย่าง basic คู่กับ reTerminal แล้วดูว่าภารกิจนับข้อความจากบอร์ดไหน</div>
+
+<div class="credit">ภาพจาก BENTO Scene · คู่มือฯ ส่วนที่ 3 บทที่ 19 22 23 · สำเนาระบบมีคำนำหน้าของตัวเอง ต้องคัดลอก 5 บรรทัดและจับคู่ใหม่</div>
+
+---
+
+## ติดขัด? อาการที่เจอบ่อย
+
+| อาการ | ลองทำ |
+|---|---|
+| ยังตัดสินไม่ได้ | อย่ารีเซ็ต หยุดเวลา หรือเปลี่ยนความเร็วระหว่างตรวจ → ตรวจอีกครั้ง |
+| ไม่ผ่าน: บอร์ดรายงานไว้แล้วก่อนเริ่ม | แตะ ส่งสถานะ ตอนปกติก่อนกดเริ่ม |
+| ภารกิจไม่ผ่าน ทั้งที่จอเตือน | จอแสดงอย่างเดียว ไม่ส่ง `gateway/status` หรือชื่อคำเตือนไม่ตรง |
+| ตัวอย่าง Modbus ค้าง SIM | เปิดเซิร์ฟเวอร์ Modbus + เพิ่ม IP reTerminal |
+| ค่าในรีจิสเตอร์ไม่ตรงการ์ด 10 เท่า | ช่องนั้นเก็บเป็นสิบเท่า หาร 10 |
+| ใส่ 502 แล้วต่อไม่ได้ | Scene ใช้ 5020–5029 ใช้ `PLC_PORT` จากแผงต่อบอร์ด |
+| Generate แล้วโค้ดของเราหาย | เขียนนอกบรรทัดเครื่องหมาย Studio |
+| บอร์ดหลุดตอนส่งคำสั่งใหม่ | หัวข้อคำสั่งของตัวอย่างระดับกลางยังไม่ได้ติ๊กตอนจับคู่ → จับคู่ใหม่ |
+
+<div class="warn">ทุกตัวอย่างในคาบนี้ <b>อ่าน PLC อย่างเดียว</b> ระบบหยุดฉุกเฉินและอินเตอร์ล็อกอยู่ที่ตัวเครื่อง ไม่ย้ายมาเป็นปุ่มบนจอ</div>
+
+---
+
+## Design Thinking: จากปัญหาสู่ต้นแบบ
+
+<div class="cols">
+<div>
+<div class="dt">
+
+- การแก้ในด่าน 4 ต้องมาจากประโยคปัญหาคาบ 8: "แก้ __ เพราะคนหน้างาน __"
+- ภารกิจผ่านแปลว่าจอเตือนทันตามเกณฑ์ของ Scene ถ้ายังช้าไปสำหรับคนหน้างานจริง จดไว้เป็นโจทย์ MVP
+- เริ่มเติม `dt-4-prototype_th.md` ข้อ 1 (ผังข้อมูล) ด้วยดินสอ: Scene → reTerminal ตอนนี้มี topic อะไรบ้าง
+
+</div>
+<div class="tip">คาบ 10 เราจะเอา Eva Kit และ IoT App ของคาบ 7 เข้ามาในผังนี้ เป็นต้นแบบ v0</div>
+</div>
+<div class="c40">
+<div class="fig"><img src="img/guide/fnd_bigpicture_th.svg" alt="ผังข้อมูล ใครส่งอะไรให้ใคร Scene ส่งค่า บอร์ดส่งคำสั่งกลับ" style="background:#fff;max-height:280px;width:100%;object-fit:contain"></div>
+<div class="credit">ผังข้อมูลหน้าตาแบบนี้ เริ่มจากกล่องและลูกศรเท่าที่มีจริงวันนี้</div>
+</div>
+</div>
+
+---
+
+## บันทึกการแข่ง #2 (ส่งก่อนคาบ 10)
+
+<div class="cols">
+<div>
+<div class="clip">
+
+**1–2 นาที แนวตั้ง 9:16**
+
+"กรรมการตัดสินว่าผ่าน: ภารกิจของฉันตรวจอะไร และฉันแก้จออะไรเพื่อคนหน้างาน"
+
+- วิดีโอ 10 วินาทีจากด่านบอส (reTerminal ตอนภารกิจกำลังตรวจ)
+- ภาพจอก่อนและหลังแก้
+- อธิบายด้วยคำของตัวเอง
+
+</div>
+</div>
+<div class="c40">
+<div style="overflow:hidden;width:440px;height:162px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจผ่าน" style="display:block;max-width:none;width:1040px;margin:-555px 0 0 -590px;filter:none"></div>
+<div class="credit">ภาพแบบนี้คือหลักฐานที่ต้องเห็นในคลิป · กติกาเต็ม clips/README_th.md</div>
+</div>
+</div>
+
+---
+
+## สรุปหลังเกม (5 นาที)
+
+```
+s09 | ด่าน _/5 | มั่นใจ _/5 | ภารกิจ ____ ผล ____ | 13 ข้อ: PASS _ FAIL _ | ติด: ________ | คาบหน้าจะลอง: ________
+```
+
+<div class="cols">
+<div>
+
+**วันนี้ได้อะไร**
+
+<div class="anim-in">
+<p>ภารกิจตรวจ<b>ชื่อคำเตือน</b>ที่บอร์ดส่ง ภายในเวลา</p>
+<p>ภาษาสถานะ: สี จังหวะ คำ เสียง ตรงกันทุกช่องทาง</p>
+<p>PLC ต้องถามทุกครั้ง บางช่องต้องหาร 10 และใช้พอร์ต 5020</p>
+<p>13 ข้อ: ข้อ 1–9 ตรวจจากโค้ด ข้อ 10–13 ต้องรันจริง</p>
+</div>
+
+</div>
+<div class="c45">
+
+**คาบหน้า (คาบ 10)**
+
+เอา IoT App ของตัวเองจากคาบ 7 เข้า Scene ตามกติกา prefix/topic client id และ Modbus 5020 จนได้ **ต้นแบบ v0**
+
+<div class="tip">ก่อนคาบหน้า: เปิดโค้ด IoT App คาบ 7 จดทุก topic ที่ใช้</div>
+
+</div>
+</div>

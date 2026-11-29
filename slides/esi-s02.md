@@ -1,0 +1,1129 @@
+---
+marp: true
+theme: default
+paginate: true
+transition: fade
+header: "[หน้าหลักคอร์ส](../index.html)"
+title: "คาบ 02 Eva Kit รู้สึกได้ · Embedded Systems Integration"
+---
+
+<!-- fit-css -->
+<style>
+section { font-size: 24px; padding: 40px 52px; justify-content: flex-start; }
+section h1 { font-size: 1.45em; line-height: 1.12; margin: 0 0 .22em; }
+section h2 { font-size: 1.12em; margin: .15em 0; }
+section h3 { font-size: 1.0em; margin: .12em 0; }
+section p, section li { margin: .16em 0; line-height: 1.32; }
+section img { max-width: 100%; height: auto; }
+section svg { max-height: 330px; width: 100%; }
+section table { font-size: .78em; }
+section pre { font-size: .70em; line-height: 1.32; background:#0d1117; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:12px 16px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787}
+section blockquote { margin: .25em 0; font-size: .92em; }
+section p > img + img { margin-left: 10px; }
+section { overflow-y: auto; overflow-x: hidden; }
+section::-webkit-scrollbar { width: 11px; }
+section::-webkit-scrollbar-thumb { background:#4a90d9; border-radius:6px; }
+section::-webkit-scrollbar-track { background:rgba(0,0,0,.06); }
+section img{filter:drop-shadow(0 3px 12px rgba(0,0,0,.5))}
+section.cover{background-color:#0b1426}
+section.cover *{color:#fff !important}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover li,section.cover strong,section.cover em,section.cover blockquote,section.cover div{text-shadow:0 2px 9px rgba(0,0,0,.92),0 0 3px rgba(0,0,0,.8)}
+section.cover blockquote{border-left:4px solid rgba(120,200,255,.6) !important;background:rgba(13,17,23,.55) !important;border-radius:6px;padding:.3em .6em}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover blockquote{max-width:60%}
+section.cover img{filter:none}
+
+/* ---- ESI: สีประจำคอร์ส (หน้างานอุตสาหกรรม) ---- */
+section.sec { background: linear-gradient(135deg,#0b1f3a 0%,#124e78 55%,#1aa39a 100%); color:#fff; justify-content:center; }
+section.sec h1 { font-size: 2.1em; color:#fff; }
+section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
+section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
+section.sec a { color:#fff; text-decoration:underline; }
+section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+.chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
+.chal b { color:#bf360c; }
+section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
+.cols { display:flex; gap:20px; align-items:flex-start; }
+.cols > div { flex:1; min-width:0; }
+.c40 { flex:0 0 40% !important; } .c45 { flex:0 0 45% !important; } .c55 { flex:0 0 55% !important; } .c60 { flex:0 0 60% !important; }
+.cap { font-size:.5em; color:#78909c; line-height:1.3; margin-top:.15em; }
+.shot img { border-radius:8px; filter:drop-shadow(0 3px 10px rgba(0,0,0,.35)); }
+.goal { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin:.2em 0; font-size:.86em; }
+.think { background:#fff8e1; border-left:6px solid #f5a623; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.warn { background:#ffebee; border-left:6px solid #e53935; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.try { font-size:.84em; }
+.tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.tile { background:#f6faf5; border:2px solid #cfe3c9; border-radius:12px; padding:8px 10px; font-size:.6em; line-height:1.3; }
+.tile img { width:100%; height:128px; object-fit:cover; border-radius:8px; filter:none; }
+.tile b.t { display:block; font-size:1.25em; color:#1b5e20; margin:.2em 0; }
+.chip { display:inline-block; border-radius:999px; padding:0 8px; margin:2px 2px 0 0; color:#fff; font-size:.92em; }
+.chip.s { background:#1e88e5; } .chip.d { background:#8e24aa; } .chip.a { background:#2e7d32; } .chip.r { background:#607d8b; }
+.vid { display:flex; gap:14px; align-items:flex-start; background:#f3f6fb; border:1px solid #d6deea; border-radius:10px; padding:8px 10px; margin:.25em 0; }
+.vid iframe { flex:0 0 auto; border-radius:6px; }
+.vid div { font-size:.64em; line-height:1.35; }
+.vid b { font-size:1.08em; }
+.timeline { display:flex; gap:4px; margin:.3em 0 .5em; }
+.timeline div { border-radius:8px; padding:6px 6px; color:#fff; font-size:.52em; line-height:1.25; text-align:center; }
+.timeline div b { display:block; font-size:1.25em; }
+.pill { display:inline-block; background:#263238; color:#fff; border-radius:6px; padding:0 7px; font-family:monospace; font-size:.9em; }
+.kbd { display:inline-block; border:2px solid #455a64; border-bottom-width:4px; border-radius:6px; padding:0 7px; font-weight:700; }
+.big { font-size:1.35em; font-weight:700; }
+.src { font-size:.48em; color:#78909c; }
+
+/* ---- Special Session: การ์ดหลักการ ---- */
+.rule { background:#fffdf5; border:3px solid #f5a623; border-radius:18px; padding:.5em 1em; margin:.4em 0; font-size:1.25em; font-weight:700; line-height:1.4; color:#5d4037; box-shadow:0 4px 18px rgba(0,0,0,.12); }
+.p1 { color:#1565c0; } .p2 { color:#6a1b9a; } .p3 { color:#1b5e20; } .p4 { color:#e65100; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.card { border-radius:12px; padding:10px 12px; font-size:.72em; line-height:1.35; color:#fff; }
+.card b { display:block; font-size:1.3em; margin-bottom:.2em; }
+.card a { color:#fff; text-decoration:underline; }
+.no { background:#eceff1; border-left:6px solid #78909c; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; color:#455a64; }
+/* ---- หน้าเปิดส่วน/กิจกรรม: หลักการ · ขั้นตอน · เวลา · ไฟล์ (รูปแบบเดียวกันทุกคาบ) ---- */
+section.sec .when { font-weight:700; }
+.lead { background:rgba(255,255,255,.15); border-left:6px solid #ffd54f; border-radius:10px; padding:.22em .8em; margin:.15em 0 .5em; font-size:1.02em; font-weight:700; line-height:1.35; color:#fff; }
+.flow { display:flex; align-items:center; gap:8px; margin:.15em 0 .5em; }
+.flow b { flex:1 1 0; min-width:0; background:#fff; color:#1b5e20; border-radius:10px; padding:.32em .45em; text-align:center; font-size:.68em; line-height:1.25; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+.flow i { flex:0 0 auto; font-style:normal; font-weight:700; color:#ffd54f; font-size:.95em; }
+.budget { display:flex; flex-wrap:wrap; gap:8px; margin:.1em 0 .45em; }
+.budget span { background:rgba(0,0,0,.28); color:#fff; border-radius:999px; padding:.08em .8em; font-size:.66em; white-space:nowrap; }
+.budget b { color:#ffd54f; }
+.files { display:grid; grid-template-columns:1fr 1fr; gap:4px 28px; background:#fff; color:#263238; border:2px solid #cfe3c9; border-radius:12px; padding:.45em .95em .55em; margin:.3em 0 .2em; font-size:.66em; line-height:1.5; box-shadow:0 3px 12px rgba(0,0,0,.18); }
+.files.one { grid-template-columns:1fr; }
+.files.page { font-size:.7em; line-height:1.6; padding:.6em 1.1em .7em; }
+.files .fh { font-weight:700; color:#1b5e20; border-bottom:2px solid #cfe3c9; margin-bottom:.2em; }
+.files .fh.hw { color:#8d6e63; border-color:#eadfd6; }
+.files .fh.lap { color:#37474f; border-color:#dfe5e8; margin-top:.45em; }
+.files .f span { color:#607d8b; }
+section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:700; text-decoration:none; }
+section .files .hw ~ .f a { color:#6d4c41; }
+.tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
+
+/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+.quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
+.quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
+.boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
+.coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
+.dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
+/* ---- v2: ภาพหน้าจอจริง ลองเล่น และแอนิเมชัน ---- */
+.shot { margin:.2em 0; } .shot img { display:block; margin:0 auto; border-radius:10px; border:1px solid #cfd8dc; filter:drop-shadow(0 4px 14px rgba(0,0,0,.28)); }
+.shot.fit img { max-height:380px; } .shot.tall img { max-height:440px; }
+.fig { text-align:center; } .fig img, .fig svg { max-height:360px; filter:none; }
+.credit { font-size:.46em; color:#78909c; text-align:right; margin-top:.2em; }
+.play { display:grid; grid-template-columns:1.25fr 1fr; gap:22px; align-items:start; }
+.play .steps { counter-reset:st; list-style:none; padding:0; margin:0; font-size:.8em; }
+.play .steps li { counter-increment:st; display:flex; gap:10px; margin:.32em 0; }
+.play .steps li::before { content:counter(st); flex:0 0 1.5em; height:1.5em; border-radius:50%; background:#124e78; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.85em; }
+.play .see { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin-top:.4em; font-size:.78em; }
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.duo figure, .trio figure { margin:0; } .duo img, .trio img { border-radius:8px; border:1px solid #cfd8dc; filter:none; width:100%; max-height:300px; object-fit:contain; background:#0d1117; }
+figcaption { font-size:.52em; color:#546e7a; line-height:1.3; margin-top:.25em; }
+.anim-in > * { opacity:1; }
+.bespoke-marp-active .anim-in > * { animation:esi-rise .55s cubic-bezier(.2,.7,.2,1) both; }
+.bespoke-marp-active .anim-in > *:nth-child(2) { animation-delay:.35s } .bespoke-marp-active .anim-in > *:nth-child(3) { animation-delay:.7s }
+.bespoke-marp-active .anim-in > *:nth-child(4) { animation-delay:1.05s } .bespoke-marp-active .anim-in > *:nth-child(5) { animation-delay:1.4s } .bespoke-marp-active .anim-in > *:nth-child(6) { animation-delay:1.75s }
+@keyframes esi-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.anim.pulse { animation:esi-pulse 1.6s ease-in-out infinite; } @keyframes esi-pulse { 50% { box-shadow:0 0 0 8px rgba(26,163,154,.25); } }
+@media (prefers-reduced-motion: reduce) { .bespoke-marp-active .anim-in > *, .anim.pulse { animation:none !important; } }
+/* ---- ปุ่มกลับหน้าหลัก (มุมบนขวาทุกหน้า) ---- */
+section > header { left:auto; right:22px; top:14px; padding:0; z-index:5; }
+section > header a { display:inline-flex; align-items:center; gap:.35em; font-size:15px; font-weight:700; text-decoration:none; color:#124e78; background:rgba(255,255,255,.92); border:1px solid #b0c4d8; border-radius:999px; padding:.28em .9em; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+section > header a::before { content:"\2190"; font-weight:700; }
+section > header a:hover { background:#124e78; color:#fff; }
+section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+</style>
+
+<!-- _class: cover -->
+<!-- _paginate: false -->
+
+![bg right:42% contain](img/ex/aiot-s05-03-pot-setpoint-deadband.webp)
+
+# คาบ 02 Eva Kit รู้สึกได้
+
+## อ่าน · ตัดสิน · ลงมือ ในลูปเดียวที่มีหลายจังหวะ
+
+> **ในลูปห้ามมี `sleep` ยาว** หลับ 5 วินาที ก็ไม่เห็นปุ่มเลย 5 วินาที
+
+Embedded Systems Integration · คาบ 2 / 14
+
+---
+
+## วันนี้เราจะได้อะไร
+
+<div class="trio anim-in">
+<figure><img src="img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอไฟจริงกับปุ่มจริง ตัวนับการกด และความสว่าง LED1"><figcaption style="font-size:.74em"><b>ด่าน 1</b> กดค้างหนึ่งครั้ง ตัวนับขึ้นหนึ่ง</figcaption></figure>
+<figure><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="กราฟค่าดิบของลูกบิดกับค่าที่รายงานเป็นขั้นบันได"><figcaption style="font-size:.74em"><b>ด่าน 2</b> ลูกบิดสั่นเอง แต่ค่าที่รายงานนิ่ง</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอวัด ตัดสิน สั่ง รายงาน พร้อมกราฟสองเกณฑ์"><figcaption style="font-size:.74em"><b>บอส</b> อุปกรณ์ภาคสนามที่ฟัง ตัดสิน เตือน และรับทราบเอง</figcaption></figure>
+</div>
+
+<div class="timeline">
+<div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
+<div style="flex:30;background:#8e24aa"><b>0:20</b>โค้ชสาธิต<br>ปูพื้น + ลองเล่น</div>
+<div style="flex:75;background:#2e7d32"><b>0:50</b>ลงสนาม<br>ด่าน 1 → 4</div>
+<div style="flex:10;background:#ff9f1c"><b>2:05</b>พัก</div>
+<div style="flex:30;background:#c62828"><b>2:15</b>ด่านบอส<br>อุปกรณ์ภาคสนาม</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>หลังเกม</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Emulator · ภาพบอสคือ aiot-s12-06 ซึ่งใช้โครงเดียวกับ s02_field_watch.py · ใบงาน sessions/s02-eva-sense/README.md</div>
+
+---
+
+## เริ่มตรงไหนดี เลือกประตูที่ถนัด
+
+<div class="trio anim-in">
+<figure><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอจังหวะของลูป คาบรอบจริงและเวลาช้าสะสม"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>aiot-s01-07-ticks-and-beat</code> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอลูปเดียวสองนาฬิกา นับรอบลูปทุก 100 ms ส่งทุก 5 วินาที"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ลูปเดียว หลายจังหวะ" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="ลูกบิดตั้งอุณหภูมิกับแถบตาย"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ถามตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
+</div>
+
+<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
+
+<div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+
+---
+
+## ทำไมต้องสนใจ: ปั๊มที่กดหยุดไม่ได้
+
+<div class="fig">
+<svg viewBox="0 0 1000 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="ลูปที่หลับ 5 วินาทีไม่เห็นการกดปุ่มเลย ส่วนลูปที่พักทีละ 100 มิลลิวินาทีเห็นครบ">
+<text x="20" y="72" font-size="17" font-weight="700" fill="#c62828">sleep(5)</text>
+<text x="20" y="162" font-size="17" font-weight="700" fill="#2e7d32">พักทีละ 100 ms</text>
+<rect x="170" y="52" width="12" height="30" fill="#2e7d32"/>
+<rect x="182" y="52" width="383" height="30" fill="#cfd8dc"/>
+<text x="194" y="73" font-size="15" fill="#455a64">หลับ 5 วิ</text>
+<rect x="565" y="52" width="12" height="30" fill="#2e7d32"/>
+<rect x="577" y="52" width="383" height="30" fill="#cfd8dc"/>
+<text x="589" y="73" font-size="15" fill="#455a64">หลับ 5 วิ</text>
+<rect x="956" y="52" width="6" height="30" fill="#2e7d32"/>
+<rect x="170.0" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="177.9" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="185.8" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="193.7" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="201.6" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="209.5" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="217.4" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="225.3" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="233.2" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="241.1" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="249.0" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="256.9" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="264.8" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="272.7" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="280.6" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="288.5" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="296.4" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="304.3" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="312.2" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="320.1" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="328.0" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="335.9" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="343.8" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="351.7" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="359.6" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="367.5" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="375.4" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="383.3" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="391.2" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="399.1" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="407.0" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="414.9" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="422.8" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="430.7" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="438.6" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="446.5" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="454.4" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="462.3" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="470.2" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="478.1" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="486.0" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="493.9" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="501.8" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="509.7" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="517.6" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="525.5" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="533.4" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="541.3" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="549.2" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="557.1" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="565.0" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="572.9" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="580.8" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="588.7" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="596.6" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="604.5" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="612.4" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="620.3" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="628.2" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="636.1" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="644.0" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="651.9" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="659.8" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="667.7" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="675.6" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="683.5" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="691.4" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="699.3" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="707.2" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="715.1" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="723.0" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="730.9" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="738.8" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="746.7" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="754.6" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="762.5" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="770.4" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="778.3" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="786.2" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="794.1" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="802.0" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="809.9" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="817.8" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="825.7" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="833.6" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="841.5" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="849.4" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="857.3" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="865.2" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="873.1" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="881.0" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="888.9" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="896.8" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="904.7" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="912.6" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="920.5" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="928.4" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="936.3" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="944.2" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<rect x="952.1" y="142" width="2.5" height="30" fill="#66bb6a"/>
+<line x1="170" y1="200" x2="960" y2="200" stroke="#90a4ae" stroke-width="2"/>
+<text x="170" y="222" font-size="14" fill="#546e7a" text-anchor="middle">0</text>
+<text x="249" y="222" font-size="14" fill="#546e7a" text-anchor="middle">1</text>
+<text x="328" y="222" font-size="14" fill="#546e7a" text-anchor="middle">2</text>
+<text x="407" y="222" font-size="14" fill="#546e7a" text-anchor="middle">3</text>
+<text x="486" y="222" font-size="14" fill="#546e7a" text-anchor="middle">4</text>
+<text x="565" y="222" font-size="14" fill="#546e7a" text-anchor="middle">5</text>
+<text x="644" y="222" font-size="14" fill="#546e7a" text-anchor="middle">6</text>
+<text x="723" y="222" font-size="14" fill="#546e7a" text-anchor="middle">7</text>
+<text x="802" y="222" font-size="14" fill="#546e7a" text-anchor="middle">8</text>
+<text x="881" y="222" font-size="14" fill="#546e7a" text-anchor="middle">9</text>
+<text x="960" y="222" font-size="14" fill="#546e7a" text-anchor="middle">10</text>
+<text x="960" y="244" font-size="14" fill="#546e7a" text-anchor="end">วินาที</text>
+<g transform="translate(281 112)"><circle r="13" fill="#ffb74d"/><text y="5" font-size="13" font-weight="700" text-anchor="middle" fill="#5d4037">กด</text></g>
+<g transform="translate(415 112)"><circle r="13" fill="#ffb74d"/><text y="5" font-size="13" font-weight="700" text-anchor="middle" fill="#5d4037">กด</text></g>
+<g transform="translate(518 112)"><circle r="13" fill="#ffb74d"/><text y="5" font-size="13" font-weight="700" text-anchor="middle" fill="#5d4037">กด</text></g>
+<g transform="translate(707 112)"><circle r="13" fill="#ffb74d"/><text y="5" font-size="13" font-weight="700" text-anchor="middle" fill="#5d4037">กด</text></g>
+<g transform="translate(849 112)"><circle r="13" fill="#ffb74d"/><text y="5" font-size="13" font-weight="700" text-anchor="middle" fill="#5d4037">กด</text></g>
+<g><animateMotion dur="9s" repeatCount="indefinite" path="M0 0 H790" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="170" y="40" width="830" height="140" fill="#fff" opacity=".8"/><line x1="170" y1="40" x2="170" y2="180" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.129;0.134;1"/><g stroke="#c62828" stroke-width="4"><path d="M272 58 l18 18 M290 58 l-18 18"/></g></g>
+<g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.129;0.134;1"/><circle cx="281" cy="157" r="9" fill="none" stroke="#1b5e20" stroke-width="4"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.285;0.29;1"/><g stroke="#c62828" stroke-width="4"><path d="M406 58 l18 18 M424 58 l-18 18"/></g></g>
+<g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.285;0.29;1"/><circle cx="415" cy="157" r="9" fill="none" stroke="#1b5e20" stroke-width="4"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.405;0.41000000000000003;1"/><g stroke="#c62828" stroke-width="4"><path d="M509 58 l18 18 M527 58 l-18 18"/></g></g>
+<g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.405;0.41000000000000003;1"/><circle cx="518" cy="157" r="9" fill="none" stroke="#1b5e20" stroke-width="4"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.626;0.631;1"/><g stroke="#c62828" stroke-width="4"><path d="M698 58 l18 18 M716 58 l-18 18"/></g></g>
+<g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.626;0.631;1"/><circle cx="707" cy="157" r="9" fill="none" stroke="#1b5e20" stroke-width="4"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.791;0.796;1"/><g stroke="#c62828" stroke-width="4"><path d="M840 58 l18 18 M858 58 l-18 18"/></g></g>
+<g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.791;0.796;1"/><circle cx="849" cy="157" r="9" fill="none" stroke="#1b5e20" stroke-width="4"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.95;0.955;1"/><rect x="610" y="2" width="380" height="34" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="2"/><text x="800" y="25" font-size="17" font-weight="700" fill="#c62828" text-anchor="middle">กด 5 ครั้ง sleep(5) เห็น 0 ครั้ง</text></g>
+</svg>
+</div>
+
+ทีมหนึ่งเขียน `time.sleep(5)` เพื่อ "ส่งค่าทุก 5 วินาที" วันสาธิตกดหยุดปั๊ม บางครั้งติด บางครั้งเงียบ เพราะตลอด 5 วินาทีนั้นโปรแกรมไม่ได้ดูอะไรเลย
+
+<div class="credit">เรื่องเล่าจากหัวไฟล์ aiot-s10-05-send-every-5s-still-listen</div>
+
+---
+
+## ข้อมูลบน Eva Kit มี 4 รูปร่าง แต่ละแบบอ่านไม่เหมือนกัน
+
+<div class="cards anim-in">
+<div class="card" style="background:#e65100"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="max-height:70px" aria-hidden="true"><path d="M5 55 H60 V15 H90 V55 H195" fill="none" stroke="#fff" stroke-width="5"/><circle cx="60" cy="15" r="8" fill="#ffd54f"/></svg><b>เหตุการณ์</b>ห้ามพลาด · ปุ่ม <code>gpio.button(0)</code> ปุ่มสัมผัส <code>btn0</code> <code>btn1</code> · อ่านถี่ จับ <b style="display:inline;font-size:1em">ขอบ</b></div>
+<div class="card" style="background:#1565c0"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="max-height:70px" aria-hidden="true"><path d="M5 50 C50 50 70 20 110 22 S170 35 195 30" fill="none" stroke="#fff" stroke-width="5"/></svg><b>ระดับ</b>เปลี่ยนช้า · ลูกบิด <code>pot</code> 0–100 % แถบสัมผัส <code>slider</code> · อ่านห่างได้ ใช้แถบตาย</div>
+<div class="card" style="background:#6a1b9a"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="max-height:70px" aria-hidden="true"><g stroke="#fff" stroke-width="5" fill="none"><path d="M100 60 V12"/><path d="M100 60 L160 45"/><path d="M100 60 L55 35"/></g><g fill="#fff" font-size="16" font-family="sans-serif"><text x="106" y="16">z</text><text x="164" y="50">x</text><text x="38" y="34">y</text></g></svg><b>เวกเตอร์</b>IMU <code>bmi270</code> ax ay az gx gy gz · อ่านทุกแกนในคำสั่งเดียว</div>
+<div class="card" style="background:#2e7d32"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="max-height:70px" aria-hidden="true"><path d="M5 35 l6 -20 l6 38 l6 -30 l6 22 l6 -26 l6 34 l6 -18 l6 10 l6 -14 l6 8 l6 -4" fill="none" stroke="#fff" stroke-width="3"/><path d="M90 35 H130" stroke="#fff" stroke-width="4"/><path d="M122 27 L132 35 L122 43" fill="none" stroke="#fff" stroke-width="4"/><text x="145" y="45" fill="#fff" font-size="28" font-weight="700" font-family="sans-serif">42</text></svg><b>สตรีม</b>ไมโครโฟน · ให้เฟิร์มแวร์ย่อเหลือเลขเดียว <code>mic.level()</code></div>
+</div>
+
+<div class="cols" style="margin-top:.4em">
+<div class="c40">
+<div class="shot"><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอ IMU CapSense และลูกบิดในคำสั่งเดียว" style="max-height:170px"></div>
+</div>
+<div>
+<div class="warn">บน Eva Kit <b>อย่าเรียก</b> <code>sensors.init()</code> หรือ <code>sensors.scan()</code> จะได้ <code>OSError</code> เพราะบัสเซนเซอร์เป็นของแกนจอ (CM55) ซึ่งอ่านอยู่แล้วทุก 200 ms ให้ขอค่าด้วย <code>sensors.snapshot()</code> (ซ้าย: ภาพจาก BENTO Emulator ด่าน 4 คาบ 1)</div>
+</div>
+</div>
+
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ข้อมูลมีหลายรูปร่าง รูปร่างบอกวิธีอ่าน)</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:20 – 0:50 · โค้ชสาธิต + ลองเล่น</div>
+
+# ปูพื้นก่อนลงมือ: ห้าภาพของการวัด
+
+<div class="anim-in">
+<div class="flow"><b>ปุ่มเดียว<br>อ่านได้ 3 แบบ</b><i>→</i><b>ลูกบิด<br>แถบตาย + ยึดขอบ</b><i>→</i><b>ลูปเดียว<br>หลายจังหวะ</b><i>→</i><b>สอบเทียบ<br>ก่อนเชื่อ</b><i>→</i><b>สมอง<br>แยกจากมือ</b></div>
+<div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที ส่วนใหญ่ลองใน BENTO Emulator ได้ (แผง HW มีปุ่ม POTEN TILT และ Shake)</div>
+<p>แนวคิดจากคอร์ส Smart Farm คาบพิเศษ ส่วนที่ 1 วัด และคอร์ส Game Console คาบพิเศษ (นับรอบแทน sleep · ยึดขอบ)</p>
+</div>
+
+---
+
+## ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ
+
+<div class="fig">
+<svg viewBox="0 0 1000 315" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:380px" role="img" aria-label="ปุ่มหนึ่งปุ่มอ่านได้สามแบบ ระดับคือกดอยู่ไหม ขอบคือเพิ่งกด รูปแบบต้องดูเวลา">
+<text x="20" y="62" font-size="19" font-weight="700" fill="#37474f">ปุ่ม</text>
+<text x="20" y="132" font-size="19" font-weight="700" fill="#1565c0">ระดับ</text>
+<text x="20" y="202" font-size="19" font-weight="700" fill="#6a1b9a">ขอบ</text>
+<text x="20" y="272" font-size="19" font-weight="700" fill="#e65100">รูปแบบ</text>
+<polyline points="170,80 269,80 269,44 298,44 298,80 417,80 417,44 614,44 614,80 762,80 762,44 782,44 782,80 812,80 812,44 832,44 832,80 960,80" fill="none" stroke="#37474f" stroke-width="4"/>
+<text x="20" y="92" font-size="12" fill="#78909c">สูง = กดอยู่</text>
+<rect x="269" y="112" width="30" height="30" rx="4" fill="#42a5f5"/>
+<rect x="417" y="112" width="198" height="30" rx="4" fill="#42a5f5"/>
+<rect x="762" y="112" width="20" height="30" rx="4" fill="#42a5f5"/>
+<rect x="812" y="112" width="20" height="30" rx="4" fill="#42a5f5"/>
+<text x="516" y="133" font-size="14" fill="#fff" text-anchor="middle">LED ติดตลอดที่กด</text>
+<line x1="170" y1="202" x2="960" y2="202" stroke="#e1bee7" stroke-width="2"/>
+<circle cx="269" cy="202" r="10" fill="#8e24aa"/><text x="269" y="184" font-size="15" font-weight="700" fill="#6a1b9a" text-anchor="middle">1</text>
+<circle cx="417" cy="202" r="10" fill="#8e24aa"/><text x="417" y="184" font-size="15" font-weight="700" fill="#6a1b9a" text-anchor="middle">2</text>
+<circle cx="762" cy="202" r="10" fill="#8e24aa"/><text x="762" y="184" font-size="15" font-weight="700" fill="#6a1b9a" text-anchor="middle">3</text>
+<circle cx="812" cy="202" r="10" fill="#8e24aa"/><text x="812" y="184" font-size="15" font-weight="700" fill="#6a1b9a" text-anchor="middle">4</text>
+<rect x="300" y="254" width="76" height="30" rx="15" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="338" y="275" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">คลิก</text>
+<rect x="458" y="254" width="76" height="30" rx="15" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="496" y="275" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ค้าง</text>
+<rect x="794" y="254" width="76" height="30" rx="15" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="832" y="275" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ดับเบิล</text>
+<text x="269" y="306" font-size="13" fill="#78909c">ปล่อยแล้วรอ 0.4 วิ</text>
+<text x="417" y="306" font-size="13" fill="#78909c">ค้างเกิน 0.8 วิ</text>
+<text x="723" y="306" font-size="13" fill="#78909c">กดสองครั้งติดกัน</text>
+<g><animateMotion dur="9s" repeatCount="indefinite" path="M0 0 H790" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="170" y="30" width="830" height="260" fill="#fff" opacity=".8"/><line x1="170" y1="30" x2="170" y2="290" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+</svg>
+</div>
+
+**ระดับ** = ตอนนี้กดอยู่ไหม · **ขอบ** = เพิ่งเปลี่ยนจากปล่อยเป็นกด · **รูปแบบ** = ต้องดูเวลาประกอบ กดค้างหนึ่งครั้งต้องนับเป็นหนึ่ง
+
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ปุ่มหนึ่งปุ่ม อ่านได้ 3 แบบ)</div>
+
+---
+
+## ลองเล่น · ปุ่มที่อ่านแค่ระดับ
+
+<div class="play">
+<div>
+<div class="shot tall"><img src="img/ex/button-press.webp" alt="แผงฮาร์ดแวร์จำลองของ BENTO Emulator ปุ่ม USER BTN 1 ไฟ RGB ลูกบิด POTEN และ TILT"></div>
+<div class="credit">ภาพจาก BENTO Emulator · button-press · แผง HW</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิด <code>button-press</code> แล้ว Run on Emulator</span></li>
+<li><span>เปิดแผง <b>HW</b> กด <b>BTN1</b> ค้างไว้ แล้วปล่อย</span></li>
+<li><span>อ่านโค้ด 14 บรรทัด หา <code>is_pressed()</code> ใน <code>for</code></span></li>
+<li><span>ถามตัวเอง: ถ้าจะนับว่ากดกี่ครั้ง ต้องจำค่าอะไรของรอบก่อน</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ไฟติดตลอดที่กดค้าง นี่คือ <b>ระดับ</b> ยังนับครั้งไม่ได้ ด่าน 1 จะนับด้วย <b>ขอบ</b></div>
+</div>
+</div>
+
+---
+
+## ลูกบิดคือเลขที่สั่นตลอด: แถบตาย + ยึดขอบ
+
+<div class="fig">
+<svg viewBox="0 0 1000 305" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:380px" role="img" aria-label="ลูกบิดหมุนจาก 20 ไป 98 เปอร์เซ็นต์ ค่าดิบสั่นตลอด ค่าที่รายงานเป็นขั้นบันไดและยึดปลายสเกลที่ 100">
+<g stroke="#b0bec5" stroke-width="2" stroke-dasharray="6 6"><path d="M390 270.0 H960"/><path d="M390 49.99999999999997 H960"/></g>
+<g font-size="14" fill="#78909c"><text x="382" y="275.0" text-anchor="end">0 %</text><text x="382" y="54.99999999999997" text-anchor="end">100 %</text></g>
+<polyline points="390.0,227.7 393.0,229.4 396.0,224.5 399.0,230.1 402.1,225.7 405.1,227.3 408.1,230.3 411.1,225.9 414.1,230.5 417.1,226.6 420.2,230.2 423.2,230.0 426.2,226.7 429.2,222.8 432.2,229.6 435.2,228.7 438.3,224.8 441.3,221.7 444.3,225.3 447.3,227.0 450.3,221.4 453.3,230.4 456.3,222.5 459.4,228.0 462.4,229.4 465.4,229.7 468.4,227.9 471.4,222.9 474.4,229.1 477.5,225.2 480.5,224.7 483.5,227.2 486.5,225.5 489.5,230.2 492.5,230.3 495.6,228.8 498.6,224.3 501.6,226.7 504.6,227.8 507.6,225.2 510.6,226.5 513.7,227.9 516.7,223.2 519.7,224.1 522.7,228.5 525.7,225.3 528.7,225.8 531.7,222.4 534.8,223.8 537.8,228.1 540.8,221.4 543.8,229.7 546.8,226.8 549.8,223.5 552.9,229.4 555.9,226.1 558.9,230.5 561.9,223.5 564.9,219.5 567.9,218.3 571.0,212.4 574.0,214.8 577.0,208.1 580.0,206.0 583.0,203.1 586.0,201.3 589.0,194.6 592.1,190.5 595.1,192.1 598.1,187.2 601.1,190.0 604.1,180.8 607.1,178.3 610.2,171.9 613.2,170.5 616.2,172.7 619.2,168.7 622.2,162.9 625.2,166.2 628.3,158.9 631.3,158.7 634.3,156.2 637.3,153.7 640.3,143.8 643.3,147.0 646.3,142.8 649.4,138.4 652.4,130.7 655.4,135.3 658.4,128.7 661.4,124.7 664.4,118.5 667.5,116.1 670.5,112.6 673.5,115.3 676.5,110.9 679.5,108.4 682.5,100.3 685.6,96.6 688.6,101.4 691.6,98.1 694.6,94.5 697.6,91.5 700.6,86.0 703.7,82.0 706.7,82.1 709.7,81.6 712.7,74.6 715.7,72.0 718.7,67.1 721.7,60.3 724.8,59.8 727.8,58.5 730.8,54.5 733.8,52.7 736.8,58.7 739.8,50.5 742.9,51.7 745.9,50.8 748.9,51.5 751.9,55.4 754.9,55.4 757.9,58.2 761.0,53.1 764.0,58.6 767.0,58.6 770.0,57.2 773.0,57.7 776.0,55.9 779.0,58.7 782.1,59.2 785.1,57.8 788.1,58.3 791.1,55.7 794.1,59.0 797.1,50.8 800.2,53.3 803.2,57.8 806.2,56.8 809.2,55.9 812.2,55.7 815.2,58.1 818.3,51.0 821.3,50.0 824.3,54.7 827.3,54.6 830.3,58.4 833.3,58.3 836.3,55.9 839.4,56.7 842.4,51.2 845.4,57.7 848.4,59.0 851.4,50.0 854.4,54.1 857.5,57.8 860.5,54.0 863.5,59.0 866.5,54.1 869.5,50.0 872.5,50.9 875.6,52.5 878.6,56.7 881.6,55.7 884.6,57.6 887.6,51.8 890.6,54.1 893.7,51.7 896.7,56.0 899.7,57.1 902.7,51.4 905.7,50.0 908.7,51.0 911.7,51.4 914.8,51.3 917.8,52.1 920.8,57.0 923.8,54.2 926.8,55.8 929.8,59.0 932.9,59.0 935.9,56.5 938.9,56.7 941.9,52.5 944.9,50.0 947.9,54.9 951.0,50.2 954.0,50.0 957.0,50.0 960.0,55.7" fill="none" stroke="#90caf9" stroke-width="2.5"/>
+<polyline points="390.0,226.0 393.0,226.0 396.0,226.0 399.0,226.0 402.1,226.0 405.1,226.0 408.1,226.0 411.1,226.0 414.1,226.0 417.1,226.0 420.2,226.0 423.2,226.0 426.2,226.0 429.2,226.0 432.2,226.0 435.2,226.0 438.3,226.0 441.3,226.0 444.3,226.0 447.3,226.0 450.3,226.0 453.3,226.0 456.3,226.0 459.4,226.0 462.4,226.0 465.4,226.0 468.4,226.0 471.4,226.0 474.4,226.0 477.5,226.0 480.5,226.0 483.5,226.0 486.5,226.0 489.5,226.0 492.5,226.0 495.6,226.0 498.6,226.0 501.6,226.0 504.6,226.0 507.6,226.0 510.6,226.0 513.7,226.0 516.7,226.0 519.7,226.0 522.7,226.0 525.7,226.0 528.7,226.0 531.7,226.0 534.8,226.0 537.8,226.0 540.8,226.0 543.8,226.0 546.8,226.0 549.8,226.0 552.9,226.0 555.9,226.0 558.9,226.0 561.9,226.0 564.9,226.0 567.9,226.0 571.0,226.0 571.0,212.8 574.0,212.8 577.0,212.8 580.0,212.8 583.0,212.8 586.0,212.8 586.0,201.8 589.0,201.8 592.1,201.8 592.1,190.8 595.1,190.8 598.1,190.8 601.1,190.8 604.1,190.8 607.1,190.8 607.1,177.6 610.2,177.6 613.2,177.6 616.2,177.6 619.2,177.6 622.2,177.6 622.2,162.2 625.2,162.2 628.3,162.2 631.3,162.2 634.3,162.2 637.3,162.2 640.3,162.2 640.3,144.6 643.3,144.6 646.3,144.6 649.4,144.6 652.4,144.6 652.4,131.4 655.4,131.4 658.4,131.4 661.4,131.4 664.4,131.4 664.4,118.2 667.5,118.2 670.5,118.2 673.5,118.2 676.5,118.2 679.5,118.2 682.5,118.2 682.5,100.6 685.6,100.6 688.6,100.6 691.6,100.6 694.6,100.6 697.6,100.6 700.6,100.6 700.6,85.2 703.7,85.2 706.7,85.2 709.7,85.2 712.7,85.2 715.7,85.2 715.7,72.0 718.7,72.0 721.7,72.0 721.7,61.0 724.8,61.0 727.8,61.0 730.8,61.0 733.8,61.0 736.8,61.0 739.8,61.0 742.9,61.0 745.9,61.0 748.9,61.0 751.9,61.0 754.9,61.0 757.9,61.0 761.0,61.0 764.0,61.0 767.0,61.0 770.0,61.0 773.0,61.0 776.0,61.0 779.0,61.0 782.1,61.0 785.1,61.0 788.1,61.0 791.1,61.0 794.1,61.0 797.1,61.0 800.2,61.0 803.2,61.0 806.2,61.0 809.2,61.0 812.2,61.0 815.2,61.0 818.3,61.0 821.3,61.0 824.3,61.0 827.3,61.0 830.3,61.0 833.3,61.0 836.3,61.0 839.4,61.0 842.4,61.0 845.4,61.0 848.4,61.0 851.4,61.0 854.4,61.0 857.5,61.0 860.5,61.0 863.5,61.0 866.5,61.0 869.5,61.0 872.5,61.0 875.6,61.0 878.6,61.0 881.6,61.0 884.6,61.0 887.6,61.0 890.6,61.0 893.7,61.0 896.7,61.0 899.7,61.0 902.7,61.0 905.7,61.0 908.7,61.0 911.7,61.0 914.8,61.0 917.8,61.0 920.8,61.0 923.8,61.0 926.8,61.0 929.8,61.0 932.9,61.0 935.9,61.0 938.9,61.0 941.9,61.0 944.9,61.0 947.9,61.0 951.0,61.0 954.0,61.0 957.0,61.0 960.0,61.0" fill="none" stroke="#1565c0" stroke-width="4"/>
+<text x="400" y="208" font-size="15" fill="#1565c0">ไม่แตะ แต่ค่าดิบยังสั่น · ค่าที่รายงานนิ่ง</text>
+<text x="960" y="26" font-size="15" fill="#c62828" text-anchor="end">หมุนสุดได้แค่ 98 → ยึดเป็น 100</text>
+<g font-size="15"><rect x="400" y="290" width="22" height="4" fill="#90caf9"/><text x="430" y="297" fill="#37474f">ค่าดิบ</text><rect x="520" y="289" width="22" height="6" fill="#1565c0"/><text x="550" y="297" fill="#37474f">ค่าที่รายงาน (ขั้นบันได)</text></g>
+<circle cx="170" cy="160" r="104" fill="#eceff1"/>
+<path d="M 96.5 233.5 A 104 104 0 1 1 243.5 233.5" fill="none" stroke="#b0bec5" stroke-width="6"/>
+<g><animateTransform attributeName="transform" type="rotate" dur="9s" repeatCount="indefinite" values="-81.0 170 160;-81.0 170 160;129.60000000000002 170 160;129.60000000000002 170 160" keyTimes="0;0.276;0.552;1"/><circle cx="170" cy="160" r="78" fill="#37474f"/><rect x="164" y="88" width="12" height="44" rx="6" fill="#ffd54f"/></g>
+<text x="170" y="296" font-size="18" font-weight="700" fill="#37474f" text-anchor="middle">ลูกบิด POTEN</text>
+<g><animateMotion dur="9s" repeatCount="indefinite" path="M0 0 H570" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="390" y="30" width="610" height="250" fill="#fff" opacity=".8"/><line x1="390" y1="30" x2="390" y2="280" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+</svg>
+</div>
+
+ขยับไม่เกินแถบตาย ถือว่าไม่ได้ขยับ ค่าที่รายงานจึงเป็นขั้นบันได ส่งข้อความน้อยลงหลายเท่า · ปลายสเกลจริงมักถึงไม่สุด ต้องยึดที่ 0 และ 100
+
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ลูกบิด ADC) และคอร์ส Game Console คาบพิเศษ (จำกัดขอบ clamp) · ตัวเลขในภาพเป็นตัวอย่าง</div>
+
+---
+
+## ลองเล่น · หมุน POTEN แล้วนับข้อความที่ประหยัดได้
+
+<div class="play">
+<div>
+<div class="shot tall"><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="จอลูกบิดตั้งอุณหภูมิ เส้นค่าดิบกับเส้นขั้นบันได และบรรทัดอ่านกี่ครั้ง รายงานกี่ครั้ง"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s05-03-pot-setpoint-deadband</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิด <code>aiot-s05-03-pot-setpoint-deadband</code> แล้ว Run on Emulator</span></li>
+<li><span>แผง <b>HW</b> หมุน <b>POTEN</b> ช้า ๆ แล้วปล่อยมือ</span></li>
+<li><span>ดูเส้นต่อเนื่อง (ค่าดิบ) กับเส้นขั้นบันได (ค่าที่รายงาน)</span></li>
+<li><span>อ่านบรรทัดล่าง "อ่าน __ ครั้ง / รายงาน __ ครั้ง"</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> อ่านเป็นร้อยครั้ง รายงานจริงไม่กี่ครั้ง ด่าน 2 จะลองตั้ง <code>DEAD_PCT = 0</code> บนบอร์ดจริงแล้วเทียบ</div>
+</div>
+</div>
+
+---
+
+## ลูปเดียว หลายจังหวะ: ถามนาฬิกา อย่านอนรอ
+
+<div class="fig">
+<svg viewBox="0 0 1000 365" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ลูปเดียวมีหลายนาฬิกา อ่านทุก 50 มิลลิวินาทีจึงจับการกดได้ทุกครั้ง ตัดสิน วาดจอ และรายงานห่างกว่า">
+<text x="20" y="56" font-size="17" font-weight="700" fill="#e65100">ปุ่ม (เหตุการณ์)</text>
+<text x="20" y="116" font-size="17" font-weight="700" fill="#1565c0">อ่าน ทุก 50 ms</text>
+<text x="20" y="176" font-size="17" font-weight="700" fill="#6a1b9a">ตัดสิน ทุก 200 ms</text>
+<text x="20" y="236" font-size="17" font-weight="700" fill="#2e7d32">วาดจอ ทุก 500 ms</text>
+<text x="20" y="296" font-size="17" font-weight="700" fill="#455a64">รายงาน ทุก 3 วิ</text>
+<rect x="332.2" y="36" width="34.1" height="28" rx="6" fill="#ffb74d"/>
+<rect x="558.5" y="36" width="24.3" height="28" rx="6" fill="#ffb74d"/>
+<rect x="767.8" y="36" width="41.4" height="28" rx="6" fill="#ffb74d"/>
+<line x1="230.0" y1="94" x2="230.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="242.2" y1="94" x2="242.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="254.3" y1="94" x2="254.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="266.5" y1="94" x2="266.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="278.7" y1="94" x2="278.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="290.8" y1="94" x2="290.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="303.0" y1="94" x2="303.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="315.2" y1="94" x2="315.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="327.3" y1="94" x2="327.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="339.5" y1="94" x2="339.5" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="351.7" y1="94" x2="351.7" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="363.8" y1="94" x2="363.8" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="376.0" y1="94" x2="376.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="388.2" y1="94" x2="388.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="400.3" y1="94" x2="400.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="412.5" y1="94" x2="412.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="424.7" y1="94" x2="424.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="436.8" y1="94" x2="436.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="449.0" y1="94" x2="449.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="461.2" y1="94" x2="461.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="473.3" y1="94" x2="473.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="485.5" y1="94" x2="485.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="497.7" y1="94" x2="497.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="509.8" y1="94" x2="509.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="522.0" y1="94" x2="522.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="534.2" y1="94" x2="534.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="546.3" y1="94" x2="546.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="558.5" y1="94" x2="558.5" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="570.7" y1="94" x2="570.7" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="582.8" y1="94" x2="582.8" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="595.0" y1="94" x2="595.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="607.2" y1="94" x2="607.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="619.3" y1="94" x2="619.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="631.5" y1="94" x2="631.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="643.7" y1="94" x2="643.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="655.8" y1="94" x2="655.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="668.0" y1="94" x2="668.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="680.2" y1="94" x2="680.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="692.3" y1="94" x2="692.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="704.5" y1="94" x2="704.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="716.7" y1="94" x2="716.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="728.8" y1="94" x2="728.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="741.0" y1="94" x2="741.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="753.2" y1="94" x2="753.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="765.3" y1="94" x2="765.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="777.5" y1="94" x2="777.5" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="789.7" y1="94" x2="789.7" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="801.8" y1="94" x2="801.8" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="814.0" y1="94" x2="814.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="826.2" y1="94" x2="826.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="838.3" y1="94" x2="838.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="850.5" y1="94" x2="850.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="862.7" y1="94" x2="862.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="874.8" y1="94" x2="874.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="887.0" y1="94" x2="887.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="899.2" y1="94" x2="899.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="911.3" y1="94" x2="911.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="923.5" y1="94" x2="923.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="935.7" y1="94" x2="935.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="947.8" y1="94" x2="947.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="960.0" y1="94" x2="960.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<rect x="225.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="273.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="322.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="371.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="419.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="468.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="517.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="565.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="614.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="663.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="711.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="760.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="809.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="857.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="906.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="955.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="221.0" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
+<rect x="342.7" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
+<rect x="464.3" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
+<rect x="586.0" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
+<rect x="707.7" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
+<rect x="829.3" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
+<rect x="951.0" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
+<rect x="216.0" y="274" width="28" height="30" rx="5" fill="#78909c"/>
+<rect x="946.0" y="274" width="28" height="30" rx="5" fill="#78909c"/>
+<line x1="230" y1="322" x2="960" y2="322" stroke="#90a4ae" stroke-width="2"/>
+<text x="230" y="342" font-size="14" fill="#546e7a" text-anchor="middle">0</text>
+<text x="352" y="342" font-size="14" fill="#546e7a" text-anchor="middle">500</text>
+<text x="473" y="342" font-size="14" fill="#546e7a" text-anchor="middle">1000</text>
+<text x="595" y="342" font-size="14" fill="#546e7a" text-anchor="middle">1500</text>
+<text x="717" y="342" font-size="14" fill="#546e7a" text-anchor="middle">2000</text>
+<text x="838" y="342" font-size="14" fill="#546e7a" text-anchor="middle">2500</text>
+<text x="960" y="342" font-size="14" fill="#546e7a" text-anchor="middle">3000</text>
+<text x="960" y="362" font-size="14" fill="#546e7a" text-anchor="end">ms</text>
+<g><animateMotion dur="10s" repeatCount="indefinite" path="M0 0 H740" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="230" y="28" width="780" height="284" fill="#fff" opacity=".8"/><line x1="230" y1="28" x2="230" y2="312" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+</svg>
+</div>
+
+แต่ละงานมีนัดของตัวเอง ทุกรอบถาม `ticks_diff(now, t_last) >= ทุกกี่ ms` ถึงนัดค่อยทำ แล้วจดเวลาใหม่ ปุ่มถูกอ่านทุก 50 ms จึงไม่พลาด
+
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ลูปเดียว หลายจังหวะ) และคอร์ส Game Console คาบพิเศษ (เวลาคือการนับรอบ ไม่ใช่ sleep) · จังหวะจริงจาก s02_field_watch.py</div>
+
+---
+
+## ลองเล่น · sleep เท่าเดิมทุกรอบ แต่ลูปไม่ตรงเวลา
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอจังหวะของลูป รอบที่ 40 คาบรอบ 201 ms ช้าสะสม" style="max-height:215px"></div>
+<div class="shot"><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอรอบลูปทุก 100 ms ส่งทุก 5 วินาที และตัวนับการกด SW1" style="max-height:215px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · สองไฟล์ที่โค้ชสาธิต</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Run <code>aiot-s01-07-ticks-and-beat</code> ดูเลข "ช้าสะสม" ในท่าที่ 1 แล้วท่าที่ 2</span></li>
+<li><span>ท่าที่ 1 หลับ 200 ms ทุกรอบ ท่าที่ 2 หักเวลางานออกก่อนหลับ</span></li>
+<li><span>Run <code>aiot-s10-05-send-every-5s-still-listen</code> กด BTN1 ระหว่างรอส่ง</span></li>
+<li><span>เทียบเลขรอบลูปกับเลขที่ส่งแล้ว</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ท่าที่ 1 ช้าสะสมโตทุกรอบ ท่าที่ 2 หยุดโต · ส่งทุก 5 วินาที แต่การกดยังถูกนับทันที</div>
+</div>
+</div>
+
+<div class="warn">ห้ามลบเวลาด้วย <code>t2 - t1</code> นาฬิกานับขึ้นแล้ววนกลับ ใช้ <code>time.ticks_diff(t2, t1)</code> เสมอ</div>
+
+---
+
+## สอบเทียบก่อนเชื่อ: เกณฑ์มาจากห้องเงียบของโต๊ะเรา
+
+<div class="fig">
+<svg viewBox="0 0 1000 310" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:340px" role="img" aria-label="เกณฑ์เดียวทั้งห้องทำให้โต๊ะที่ห้องเงียบดังกว่าถูกนับว่ามีเสียง เกณฑ์จากค่าห้องเงียบของแต่ละโต๊ะตัดสินถูก">
+<text x="20" y="34" font-size="17" font-weight="700" fill="#37474f">ระดับไมค์ตอนห้องเงียบ (ตัวอย่าง)</text>
+<line x1="80" y1="250" x2="960" y2="250" stroke="#90a4ae" stroke-width="2"/>
+<rect x="170" y="200" width="100" height="50" rx="6" fill="#90caf9"/>
+<text x="220" y="224" font-size="18" font-weight="700" fill="#0d47a1" text-anchor="middle">14</text>
+<text x="220" y="276" font-size="16" fill="#37474f" text-anchor="middle">โต๊ะ 03</text>
+<g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.45;0.5;0.95;1"/><text x="220" y="300" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="middle">เงียบ</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.45;0.5;0.95;1"/><line x1="140" y1="178" x2="300" y2="178" stroke="#2e7d32" stroke-width="4"/><text x="304" y="183" font-size="14" fill="#2e7d32">20</text><text x="220" y="300" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="middle">เงียบ</text></g>
+<rect x="450" y="138" width="100" height="112" rx="6" fill="#90caf9"/>
+<text x="500" y="162" font-size="18" font-weight="700" fill="#0d47a1" text-anchor="middle">31</text>
+<text x="500" y="276" font-size="16" fill="#37474f" text-anchor="middle">โต๊ะ 07</text>
+<g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.45;0.5;0.95;1"/><text x="500" y="300" font-size="15" font-weight="700" fill="#c62828" text-anchor="middle">มีเสียง?</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.45;0.5;0.95;1"/><line x1="420" y1="117" x2="580" y2="117" stroke="#2e7d32" stroke-width="4"/><text x="584" y="122" font-size="14" fill="#2e7d32">37</text><text x="500" y="300" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="middle">เงียบ</text></g>
+<rect x="730" y="171" width="100" height="79" rx="6" fill="#90caf9"/>
+<text x="780" y="195" font-size="18" font-weight="700" fill="#0d47a1" text-anchor="middle">22</text>
+<text x="780" y="276" font-size="16" fill="#37474f" text-anchor="middle">โต๊ะ 11</text>
+<g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.45;0.5;0.95;1"/><text x="780" y="300" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="middle">เงียบ</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.45;0.5;0.95;1"/><line x1="700" y1="149" x2="860" y2="149" stroke="#2e7d32" stroke-width="4"/><text x="864" y="154" font-size="14" fill="#2e7d32">28</text><text x="780" y="300" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="middle">เงียบ</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.45;0.5;0.95;1"/><line x1="80" y1="160" x2="960" y2="160" stroke="#c62828" stroke-width="3" stroke-dasharray="8 6"/><text x="955" y="152" font-size="15" font-weight="700" fill="#c62828" text-anchor="end">QUIET = 25 เท่ากันทั้งห้อง</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.45;0.5;0.95;1"/><text x="955" y="34" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="end">QUIET = ห้องเงียบของโต๊ะเรา + เผื่อนิดหน่อย</text></g>
+</svg>
+</div>
+
+ไมค์ทุกบอร์ดได้ยินเสียงโต๊ะข้าง ๆ ด้วย ค่าห้องเงียบของแต่ละโต๊ะจึงไม่เท่ากัน ตั้งเกณฑ์จากค่าที่วัดเองก่อน แล้วค่อยเชื่อป้าย "มีเสียง"
+
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (สอบเทียบก่อนเชื่อ: ชดเชย ตั้งศูนย์ สองจุด) · ตัวเลขเป็นตัวอย่าง</div>
+
+---
+
+## ลองเล่น · จดค่าห้องเงียบของโต๊ะตัวเอง (ทำก่อนด่าน 3 และบอส)
+
+<div class="play">
+<div>
+<div class="shot tall"><img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดระดับเสียง กราฟระดับ ค่าตอนนี้ และค่าสูงสุด"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s08-02-mic-sound-level-meter</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ส่ง <code>aiot-s08-02-mic-sound-level-meter</code> ลงบอร์ดจริง ค่าห้องเงียบต้องวัดจากโต๊ะจริง</span></li>
+<li><span>ทั้งโต๊ะเงียบ 10 วินาที จดระดับที่เห็นบ่อยที่สุด</span></li>
+<li><span>ทำซ้ำอีก 2 ครั้ง เอาค่าที่สูงสุดของสามครั้ง</span></li>
+<li><span>เขียนลงใบงาน: <code>QUIET</code> ของโต๊ะเรา = ค่านั้น + เผื่อเล็กน้อย</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ค่าห้องเงียบของแต่ละโต๊ะไม่เท่ากัน ป้าย "ห้องเงียบ / มีเสียง" จะถูกก็ต่อเมื่อเกณฑ์มาจากโต๊ะของเราเอง</div>
+</div>
+</div>
+
+---
+
+## สมองแยกจากมือ: เครื่องสถานะ 3 สถานะ
+
+<div class="cols">
+<div class="c55">
+<div class="shot"><img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอสามสถานะกับเส้นแบ่ง ค่าที่วัด สถานะที่ตัดสิน และจำนวนครั้งที่เปลี่ยน"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-01-state-machine</div>
+</div>
+<div>
+
+```python
+WARN_LIMIT = 8.0
+ALERT_LIMIT = 15.0
+
+def level_of(value):
+    # ไล่จากเข้มที่สุดลงมา
+    if value > ALERT_LIMIT:
+        return "ALERT"
+    if value > WARN_LIMIT:
+        return "WARN"
+    return "OK"
+```
+
+<div class="think"><b>เดาก่อนรัน</b> สลับ <code>if</code> ให้เช็ก WARN ก่อน ALERT จอจะขึ้น ALERT ได้ไหม (ด่าน 4)</div>
+
+</div>
+</div>
+
+ฟังก์ชันรับค่าเข้า คืนสถานะออก ไม่แตะฮาร์ดแวร์ จึงทดสอบได้โดยไม่มีบอร์ด และเปลี่ยนเซนเซอร์ได้โดยไม่แก้สมอง
+
+---
+
+## ช่องกันกระพือ: สองเกณฑ์ ดีกว่าเกณฑ์เดียว
+
+<div class="fig">
+<svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:380px" role="img" aria-label="ค่าที่แกว่งรอบเกณฑ์เดียวทำให้สลับ 31 ครั้ง ส่วนสองเกณฑ์สลับ 1 ครั้ง">
+<line x1="230" y1="82" x2="960" y2="82" stroke="#c62828" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="230" y="60" width="730" height="45" fill="#2e7d32" opacity=".08"/>
+<g font-size="14"><text x="222" y="88" text-anchor="end" fill="#c62828">27.0</text><text x="222" y="64" text-anchor="end" fill="#2e7d32">27.5</text><text x="222" y="115" text-anchor="end" fill="#2e7d32">26.5</text></g>
+<text x="20" y="90" font-size="17" font-weight="700" fill="#37474f">ค่าที่วัด</text>
+<polyline points="230.0,134.6 236.7,124.7 243.4,127.7 250.1,119.7 256.8,117.5 263.5,131.0 270.2,130.7 276.9,106.8 283.6,120.8 290.3,119.8 297.0,97.6 303.7,110.1 310.4,98.6 317.1,106.7 323.8,100.6 330.5,112.2 337.2,97.4 343.9,89.5 350.6,97.1 357.2,89.6 363.9,89.8 370.6,104.6 377.3,84.2 384.0,87.1 390.7,93.2 397.4,98.9 404.1,74.7 410.8,83.6 417.5,69.9 424.2,65.6 430.9,70.5 437.6,65.9 444.3,81.4 451.0,72.1 457.7,83.5 464.4,72.1 471.1,75.4 477.8,98.0 484.5,98.1 491.2,96.7 497.9,76.7 504.6,90.7 511.3,84.8 518.0,92.4 524.7,85.3 531.4,86.8 538.1,85.9 544.8,77.8 551.5,76.2 558.2,66.2 564.9,71.3 571.6,64.2 578.3,66.2 585.0,63.2 591.7,72.8 598.3,88.0 605.0,70.8 611.7,69.8 618.4,73.3 625.1,84.0 631.8,81.6 638.5,96.3 645.2,80.1 651.9,87.3 658.6,94.7 665.3,99.8 672.0,77.2 678.7,72.0 685.4,94.5 692.1,73.4 698.8,82.2 705.5,87.6 712.2,82.5 718.9,68.9 725.6,65.7 732.3,88.2 739.0,73.5 745.7,90.0 752.4,73.2 759.1,85.4 765.8,72.4 772.5,71.5 779.2,81.9 785.9,66.6 792.6,83.2 799.3,87.5 806.0,71.4 812.7,84.7 819.4,78.3 826.1,70.6 832.8,63.2 839.4,73.5 846.1,74.5 852.8,50.3 859.5,63.3 866.2,43.9 872.9,43.6 879.6,55.6 886.3,51.4 893.0,47.8 899.7,42.4 906.4,41.8 913.1,40.8 919.8,37.1 926.5,26.5 933.2,36.2 939.9,36.3 946.6,26.5 953.3,37.6 960.0,33.9" fill="none" stroke="#1e88e5" stroke-width="3"/>
+<text x="20" y="232" font-size="16" font-weight="700" fill="#c62828">เกณฑ์เดียว 27.0</text>
+<rect x="230" y="214" width="730" height="26" fill="#ffebee"/>
+<rect x="404.1" y="214" width="3.0" height="26" fill="#e53935"/>
+<rect x="417.5" y="214" width="36.5" height="26" fill="#e53935"/>
+<rect x="464.4" y="214" width="9.7" height="26" fill="#e53935"/>
+<rect x="497.9" y="214" width="3.0" height="26" fill="#e53935"/>
+<rect x="544.8" y="214" width="49.9" height="26" fill="#e53935"/>
+<rect x="605.0" y="214" width="16.4" height="26" fill="#e53935"/>
+<rect x="631.8" y="214" width="3.0" height="26" fill="#e53935"/>
+<rect x="645.2" y="214" width="3.0" height="26" fill="#e53935"/>
+<rect x="672.0" y="214" width="9.7" height="26" fill="#e53935"/>
+<rect x="692.1" y="214" width="9.7" height="26" fill="#e53935"/>
+<rect x="718.9" y="214" width="9.7" height="26" fill="#e53935"/>
+<rect x="739.0" y="214" width="3.0" height="26" fill="#e53935"/>
+<rect x="752.4" y="214" width="3.0" height="26" fill="#e53935"/>
+<rect x="765.8" y="214" width="23.1" height="26" fill="#e53935"/>
+<rect x="806.0" y="214" width="3.0" height="26" fill="#e53935"/>
+<rect x="819.4" y="214" width="143.6" height="26" fill="#e53935"/>
+<text x="20" y="290" font-size="16" font-weight="700" fill="#2e7d32">เปิด &gt; 27.5 · ปิด &lt; 26.5</text>
+<rect x="230" y="272" width="730" height="26" fill="#e8f5e9"/>
+<rect x="852.8" y="272" width="110.2" height="26" fill="#43a047"/>
+<g><animateMotion dur="9s" repeatCount="indefinite" path="M0 0 H740" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="230" y="20" width="780" height="285" fill="#fff" opacity=".8"/><line x1="230" y1="20" x2="230" y2="305" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.97;0.975;1"/><text x="960" y="208" font-size="16" font-weight="700" fill="#c62828" text-anchor="end">สลับ 31 ครั้ง</text><text x="960" y="320" font-size="16" font-weight="700" fill="#2e7d32" text-anchor="end">สลับ 1 ครั้ง</text></g>
+</svg>
+</div>
+
+ค่าที่แกว่งรอบเกณฑ์เดียวสั่งเปิดปิดถี่จนรีเลย์จริงพังได้ โดยโปรแกรมไม่ขึ้น error เลย · ข้ามขึ้นเกิน 27.5 จึงเปิด ต้องตกต่ำกว่า 26.5 จึงปิด
+
+<div class="credit">ค่าเกณฑ์จาก aiot-s12-06-sense-decide-act-report (ไฟล์นี้ใช้อุณหภูมิจำลอง เพราะ Eva ไม่มีเซนเซอร์อุณหภูมิ) · เส้นค่าที่วัดเป็นตัวอย่าง</div>
+
+---
+
+## สะพานไป FreeRTOS: บอร์ดนี้มีหลายงานเดินพร้อมกันอยู่แล้ว
+
+<div class="fig">
+<svg viewBox="0 0 1000 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:290px" role="img" aria-label="สี่งานในเฟิร์มแวร์ BENTO ทำงานสลับกันบน FreeRTOS แต่ละงานมีจังหวะของตัวเอง">
+<rect x="10" y="10" width="980" height="230" rx="18" fill="#f4f8fc" stroke="#124e78" stroke-width="3"/>
+<text x="30" y="42" font-size="20" font-weight="700" fill="#124e78">เฟิร์มแวร์ BENTO สำหรับ Eva Kit ทำงานบน FreeRTOS</text>
+<g font-size="17" text-anchor="middle">
+<rect x="30" y="64" width="220" height="70" rx="12" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="1s" repeatCount="indefinite" values="1;0;0" keyTimes="0;0.3;1"/><rect x="24" y="58" width="232" height="82" rx="16" fill="none" stroke="#42a5f5" stroke-width="7"/></g>
+<text x="140" y="94" font-weight="700" fill="#1565c0">อ่านเซนเซอร์</text><text x="140" y="120" fill="#37474f">ทุก 200 ms (แกนจอ)</text>
+<rect x="270" y="64" width="220" height="70" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="0.6s" repeatCount="indefinite" values="1;0;0" keyTimes="0;0.4;1"/><rect x="264" y="58" width="232" height="82" rx="16" fill="none" stroke="#66bb6a" stroke-width="7"/></g>
+<text x="380" y="94" font-weight="700" fill="#1b5e20">วาดจอ LVGL</text><text x="380" y="120" fill="#37474f">แกนจอ</text>
+<rect x="510" y="64" width="220" height="70" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="2.3s" repeatCount="indefinite" values="0;1;0;0;1;0" keyTimes="0;0.1;0.25;0.6;0.7;1"/><rect x="504" y="58" width="232" height="82" rx="16" fill="none" stroke="#ffa726" stroke-width="7"/></g>
+<text x="620" y="94" font-weight="700" fill="#e65100">Wi-Fi / เครือข่าย</text><text x="620" y="120" fill="#37474f">งานเบื้องหลัง</text>
+<rect x="750" y="64" width="220" height="70" rx="12" fill="#fff5f5" stroke="#c62828" stroke-width="4"/>
+<g opacity="0"><animate attributeName="opacity" dur="0.5s" repeatCount="indefinite" values="0;1;0" keyTimes="0;0.5;1"/><rect x="744" y="58" width="232" height="82" rx="16" fill="none" stroke="#ef5350" stroke-width="7"/></g>
+<text x="860" y="94" font-weight="700" fill="#c62828">โปรแกรม Python</text><text x="860" y="120" fill="#37474f">ของเรา = อีกงานหนึ่ง</text>
+</g>
+<text x="30" y="176" font-size="17" fill="#263238">เห็นได้จาก Python: ตัวนับ sequence ใน snapshot เดินเองแม้เราไม่ถาม · ตอน wifi.connect() บล็อก จอของเราไม่ขยับ</text>
+<text x="30" y="212" font-size="17" fill="#263238">ในงานเรา: ลูปหลายนาฬิกา = ผลัดกันทำ (cooperative) · FreeRTOS = ตัวจัดตารางสลับงานให้เอง (preemptive)</text>
+</svg>
+</div>
+
+<div class="coach">เทียบแนวคิด: ท่าที่ 1 ของ <code>aiot-s01-07-ticks-and-beat</code> ≈ <code>vTaskDelay()</code> ท่าที่ 2 ≈ <code>vTaskDelayUntil()</code> คอร์สนี้ไม่ให้เขียน C ของ FreeRTOS แต่เราต้องเล่าได้ว่าทำไมจังหวะเวลาสำคัญ</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:50 – 2:05 · ลงสนาม ด่าน 1 → 4</div>
+
+# ด่านของวันนี้
+
+<div class="lead">ทำคนเดียวได้ทุกด่าน วันนี้ตัวเลขที่จดสำคัญกว่าความเร็ว ไม่ตรงที่คาดก็จดไว้</div>
+
+<div class="flow"><b>ด่าน 1<br>ไฟ + ปุ่ม</b><i>→</i><b>ด่าน 2<br>สัมผัส + ลูกบิด</b><i>→</i><b>ด่าน 3<br>ไมค์ + เวลา</b><i>→</i><b>ด่าน 4<br>สองนาฬิกา + สถานะ</b><i>→</i><b>ด่านบอส<br>อุปกรณ์ภาคสนาม</b></div>
+
+<div class="budget"><span>บอร์ด <b>Eva Kit</b> + การ์ด <b>Playground</b></span><span>Emulator แผง <b>HW</b> ใช้แทนปุ่มและลูกบิด</span><span>ติดขัด: ใบงานข้อ 8</span></div>
+
+<div class="chal"><b>ท้าทาย:</b> ใครทำให้ <code>HYST = 0</code> สลับสถานะได้มากที่สุดใน 30 วินาที และใครทำให้ <code>HYST = 5</code> เหลือน้อยที่สุด?</div>
+
+---
+
+## ด่าน 1 อุ่นเครื่อง · ไฟจริงกับปุ่มจริง
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอท่าที่ 3 รอปุ่ม ตัวนับการกด และชื่อปุ่ม SW2"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s01-11-lights-and-a-button</div>
+</div>
+<div>
+<p><b>เปิด</b> <code>aiot-s01-11-lights-and-a-button</code></p>
+<ol class="steps">
+<li><span>ส่งลงบอร์ด ดูสามท่า: ไฟวิ่ง · ไล่ความสว่าง · รอปุ่ม</span></li>
+<li><span>ท่าที่ 3 กดค้าง 3 วินาที 1 ครั้ง แล้วกดสั้น ๆ 5 ครั้ง</span></li>
+<li><span>"ตาคุณ" ท้ายไฟล์: ให้ทุกการกดเลื่อนไปติดดวงถัดไป วนกลับดวงแรก ใช้ <code>n_leds</code> กับ <code>%</code> ห้ามพิมพ์จำนวนดวงตรง ๆ</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> กดค้าง 1 ครั้งตัวนับขึ้น 1 (ไม่ใช่หลายสิบ) และหลังแก้ ทุกการกดไฟเลื่อนไปดวงถัดไปบนบอร์ดจริง</div>
+</div>
+</div>
+
+<div class="tip">① ดูบรรทัด <code>if down != was_down:</code> ② ตัวแปรใหม่เก็บ "ดวงที่ติดอยู่" แล้ว <code>+1</code> ทุกการกด ③ <code>cur = (cur + 1) % n_leds</code></div>
+
+---
+
+## หัวใจของโค้ด ด่าน 1 และ 4: สามบรรทัดที่ต้องอธิบายได้
+
+<div class="cols">
+<div>
+
+```python
+# aiot-s01-11-lights-and-a-button (ย่อ)
+n_leds = gpio.num_leds()   # ถามบอร์ด ไม่ใช่จำเลข
+btn = gpio.button(0)
+
+down = btn.is_pressed()
+if down != was_down:       # ① นับเฉพาะตอนเปลี่ยน
+    was_down = down
+    if down:
+        presses = presses + 1
+        leds[SHOW].on()
+    else:
+        leds[SHOW].off()
+```
+
+<div class="warn">ไฟชื่อ <code>RGB_RED</code> บน Eva เห็นเป็นสีน้ำเงิน ชื่อในเฟิร์มแวร์ไม่ตรงสี ชื่อปุ่มยึด <code>btn.name()</code> (บนแผ่นวงจรพิมพ์ว่า SW2)</div>
+
+</div>
+<div>
+
+```python
+# aiot-s10-05-send-every-5s-still-listen (ย่อ)
+SEND_EVERY_MS = 5000     # จังหวะการส่ง
+LOOP_MS = 100            # จังหวะของลูป ต้องสั้นกว่ามาก
+
+now = time.ticks_ms()
+waited = time.ticks_diff(now, t_last)
+if waited >= SEND_EVERY_MS:   # ② ถึงเวลาหรือยัง
+    sent += 1            # คาบ 4 ตรงนี้คือ mqtt.publish()
+    t_last = now
+
+v = btn.value()
+if v == 0 and prev_btn == 1:  # ③ 0 คือกด
+    received += 1
+prev_btn = v
+time.sleep_ms(LOOP_MS)
+```
+
+<div class="anim-in">
+<p>① นับทุกรอบที่กดอยู่ กดค้างครั้งเดียวจะนับเป็นร้อย</p>
+<p>② "ทุก 5 วินาที" คือคำถาม ไม่ใช่คำสั่งให้หลับ</p>
+<p>③ <code>btn.value()</code> ได้ 0 เมื่อกด ส่วน <code>is_pressed()</code> กลับด้านให้แล้ว</p>
+</div>
+
+</div>
+</div>
+
+---
+
+## ด่าน 2 สัมผัส ลูกบิด และแถบตาย
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s05-01-capsense-dimmer.webp" alt="จอสไลเดอร์สัมผัสหรี่ไฟ กราฟตำแหน่งนิ้วกับความสว่าง" style="max-height:215px"></div>
+<div class="shot"><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="จอลูกบิดตั้งค่ากับแถบตาย" style="max-height:215px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s05-01-capsense-dimmer และ aiot-s05-03-pot-setpoint-deadband</div>
+</div>
+<div>
+<p><b>เปิด</b> <code>aiot-s05-01-capsense-dimmer</code> → <code>aiot-s05-03-pot-setpoint-deadband</code></p>
+<ol class="steps">
+<li><span>ลากนิ้วบนแถบสัมผัส ดู LED0 หรี่ตาม ปล่อยนิ้วแล้วไฟต้องค้างระดับเดิม</span></li>
+<li><span>ส่งไฟล์ที่สอง หมุนลูกบิดช้า ๆ ดูเส้นขั้นบันไดกับเส้นค่าดิบ</span></li>
+<li><span>ตั้ง <code>DEAD_PCT = 0</code> ส่งใหม่ ดู "อ่านกี่ครั้ง รายงานจริงกี่ครั้ง" ตอนไม่แตะ</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> LED0 หรี่ตามนิ้วบนบอร์ดจริง และบอกตัวเลข "รายงานจริง" ตอน <code>DEAD_PCT = 2.0</code> เทียบกับ <code>0</code> ได้ พร้อมอธิบายว่าแถบตายช่วยเครือข่ายอย่างไร</div>
+</div>
+</div>
+
+<div class="tip">① ลูกบิดสั่นเองแม้ไม่มีใครแตะ ② <code>DEAD_PCT</code> อยู่ในส่วนตั้งค่าบนหัวไฟล์ ③ <code>slider() == 0</code> ไม่ได้แปลว่าปล่อยนิ้ว (กับดักบนหัวไฟล์)</div>
+
+---
+
+## ด่าน 3 หูของบอร์ด · ไมค์ และลูปที่ไม่ตรงเวลา
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดระดับเสียง" style="max-height:200px"></div>
+<div class="shot"><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอจังหวะของลูปกับช้าสะสม" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s08-02 และ aiot-s01-07</div>
+</div>
+<div>
+<p><b>เปิด</b> <code>aiot-s08-02-mic-sound-level-meter</code> → <code>aiot-s01-07-ticks-and-beat</code></p>
+<ol class="steps">
+<li><span>จดระดับตอนเงียบ พูดปกติ และตบมือ</span></li>
+<li><span>ตั้ง <code>QUIET</code> ให้สูงกว่าห้องเงียบของโต๊ะเล็กน้อย ส่งใหม่</span></li>
+<li><span>ดู "ช้าสะสม" ท่าที่ 1 กับท่าที่ 2</span></li>
+<li><span>ตั้ง <code>SWITCH_AT = 41</code> <b>ทำนายก่อนรัน</b> ว่าช้าสะสมตอนจบราวเท่าไร แล้วรันจริง</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ป้าย "ห้องเงียบ / มีเสียง" สลับถูกตามเสียงโต๊ะตัวเอง และตารางมีทั้งค่าทำนายกับค่าจริงจากบอร์ด</div>
+</div>
+</div>
+
+<div class="tip">① ห้องดังทั้งห้อง ลอง <code>SENS</code> ต่ำลง ② ช้าสะสม ≈ ส่วนเกินต่อรอบ × จำนวนรอบ ③ ดูคำใบ้ท้ายไฟล์</div>
+
+---
+
+## ด่าน 4 ลูปเดียว หลายนาฬิกา + เครื่องสถานะ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอลูปเดียวสองนาฬิกา" style="max-height:190px"></div>
+<div class="shot"><img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอเครื่องสถานะสามสถานะ" style="max-height:190px"></div>
+
+| LOOP_MS | กดไป | บอร์ดรับได้ |
+|---|---|---|
+| 100 | 10 | |
+| 5000 | 10 | |
+
+</div>
+<div>
+<p><b>เปิด</b> <code>aiot-s10-05-send-every-5s-still-listen</code> → <code>aiot-s12-01-state-machine</code></p>
+<ol class="steps">
+<li><span>กดปุ่ม 10 ครั้งระหว่างรอ นับว่าบอร์ดรับได้กี่ครั้ง</span></li>
+<li><span><b>ทดลองทำพัง</b> ตั้ง <code>LOOP_MS = 5000</code> แล้วกด 10 ครั้งเท่าเดิม</span></li>
+<li><span>สลับลำดับ <code>if</code> ใน <code>level_of()</code> (เช็ก WARN ก่อน ALERT) ดูผล แล้วแก้กลับ</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ตารางมีเลขจริงสองแถว และบนจอ state machine ที่แก้ลำดับผิด ไม่เคยขึ้น ALERT (แล้วแก้กลับให้ถูก)</div>
+</div>
+</div>
+
+<div class="tip">① ปุ่มถูกอ่านแค่ตอนที่ลูปตื่น ② <code>t_last</code> เก็บ "ทำครั้งล่าสุดเมื่อไร" ไม่ได้สั่งให้หลับ ③ กับดักอยู่บนหัวไฟล์ <code>aiot-s12-01-state-machine</code></div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">2:15 – 2:45 · ด่านบอส</div>
+
+# ด่านบอส · อุปกรณ์ภาคสนามตัวแรก
+
+<div class="lead">ฟังเครื่อง → ตัดสิน → เตือน → รับทราบ ทุกอย่างของวันนี้รวมในไฟล์เดียว</div>
+
+<div class="flow"><b>นาฬิกา 1<br>อ่าน 50 ms</b><i>→</i><b>นาฬิกา 2<br>ตัดสิน 200 ms</b><i>→</i><b>นาฬิกา 3<br>วาดจอ 500 ms</b><i>→</i><b>นาฬิกา 4<br>รายงาน 3 วิ</b></div>
+
+<div class="budget"><span>ไฟล์ <b>sessions/s02-eva-sense/examples/s02_field_watch.py</b></span><span>ระดับ <b>5</b></span></div>
+
+---
+
+## ด่านบอส · ฟังเครื่อง ตัดสิน เตือน รับทราบ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอวัด ตัดสิน สั่ง รายงาน กราฟค่าจำลองกับสองเกณฑ์"></div>
+<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · aiot-s12-06 ใช้โครง วัด ตัดสิน สั่ง รายงาน แบบเดียวกับบอส (ไฟล์บอสเป็นไฟล์ของคอร์ส ยังไม่มีภาพในคลัง)</div>
+</div>
+<div>
+<p><b>เปิด</b> คัดลอก <code>s02_field_watch.py</code> ทั้งไฟล์วางในแท็บ MicroPython</p>
+<ol class="steps">
+<li><span>แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ รันใน Emulator ก่อน แล้วส่งลงบอร์ด</span></li>
+<li><span>หมุนลูกบิดตั้งเกณฑ์ ทำเสียงให้ขึ้น <b>เฝ้าดู</b> แล้ว <b>เตือน!</b> ตอนเตือนไฟกะพริบ กด SW2 แล้วไฟนิ่ง</span></li>
+<li><span><code>HYST = 0</code> เทียบ <code>HYST = 5</code> นับการสลับใน Console 30 วินาที</span></li>
+<li><span>เปลี่ยนเสียงเป็น <b>การสั่นจาก IMU</b> แก้เฉพาะส่วน 2) กับบรรทัด <code>level = ...</code> ห้ามแตะส่วน 3) สมอง</span></li>
+<li><span><code>DRAW_MS = 5000</code> แล้วปุ่มยังรับทราบทันทีไหม เพราะอะไร</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบนบอร์ดจริง ① สามสถานะเปลี่ยนพร้อมไฟจริง ② กดรับทราบแล้วไฟหยุดกะพริบ ③ ตาราง HYST มีเลขจริง และส่วน 3) ไม่ถูกแก้ตอนเปลี่ยนเซนเซอร์</div>
+</div>
+</div>
+
+<div class="tip">① <code>ax, ay, az, _, _, _ = sensors.bmi270.motion()</code> ② การสั่น ≈ ขนาดความเร่งที่ต่างจาก 9.8 แปลงเป็น 0–100 ③ ดูวิธีคิด RMS ใน <code>aiot-s07-01-imu-vibration-monitor</code></div>
+
+---
+
+## บอส: โครงลูปของ `s02_field_watch.py`
+
+<div class="cols">
+<div class="c55">
+
+```python
+# นาฬิกา 1: อ่าน - ถี่ที่สุด
+if time.ticks_diff(now, t_read) >= READ_MS:
+    level = mic.level()
+    down = btn.is_pressed()
+# นาฬิกา 2: ตัดสิน
+if time.ticks_diff(now, t_decide) >= DECIDE_MS:
+    new = judge(level, state, warn_at)
+# นาฬิกา 3: วาดจอ
+if time.ticks_diff(now, t_draw) >= DRAW_MS:
+    draw(level, warn_at, state, acked, loops)
+# นาฬิกา 4: รายงาน (คาบ 4 เปลี่ยนเป็น mqtt.publish)
+if time.ticks_diff(now, t_report) >= REPORT_MS:
+    print(report_line(level, warn_at, state, acked))
+ui.poll()
+time.sleep_ms(LOOP_MS)
+```
+
+</div>
+<div>
+
+<div class="shot"><img src="img/ex/aiot-s07-01-imu-vibration-monitor.webp" alt="จอเฝ้าการสั่นของเครื่องจักร เส้นค่า RMS และเกณฑ์สองระดับ"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s07-01-imu-vibration-monitor ตัวอย่างวัดการสั่นด้วย RMS</div>
+
+<ul class="anim-in">
+<li>ไฟล์มี 5 ส่วน: ตั้งค่า ฮาร์ดแวร์ <b>สมอง</b> หน้าจอ โปรแกรมหลัก</li>
+<li>เปลี่ยนเซนเซอร์ แก้แค่ส่วน 2) สมองใช้ได้เหมือนเดิม</li>
+<li>รายงานส่งแค่ตัวเลขสรุป เสียงไม่ออกจากบอร์ด</li>
+</ul>
+
+</div>
+</div>
+
+---
+
+## ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+
+<div class="cols">
+<div>
+<div class="shot"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอยืนยันสามรอบก่อนเชื่อ เทียบสถานะทันทีกับสถานะที่ยืนยันแล้ว"></div>
+<div class="quest"><b class="lv">ลับ A</b> ยืนยัน N รอบก่อนเปลี่ยนสถานะ · เปิด <code>aiot-s12-02-confirm-n</code> แล้วเพิ่มการยืนยัน 3 รอบให้ <code>judge()</code> ของบอส<br><b>ผ่านเมื่อ:</b> ตบมือครั้งเดียวไม่ทำให้ขึ้น "เตือน!" แต่เสียงดังต่อเนื่องยังเตือน</div>
+</div>
+<div>
+<div class="shot"><img src="img/ex/aiot-s06-02-imu-fall-detection.webp" alt="จอตรวจการล้ม ลำดับสามขั้น ตกอิสระ กระแทก นิ่ง"></div>
+<div class="quest"><b class="lv">ลับ B</b> ตรวจการล้ม · รัน <code>aiot-s06-02-imu-fall-detection</code> ปล่อยบอร์ดลงเบาะนุ่ม<br><b>ผ่านเมื่อ:</b> อธิบายได้ว่าทำไมต้องตรวจ "ตกอิสระ → กระแทก → นิ่ง" ตามลำดับ ดูแรงกระแทกอย่างเดียวไม่พอ</div>
+</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Emulator</div>
+
+---
+
+## Design Thinking: Empathize (ต่อ)
+
+<div class="dt">
+
+**ใบงาน:** `design-thinking/dt-1-empathize_th.md` · สัมภาษณ์คนหน้างานให้เสร็จก่อนคาบ 4
+
+</div>
+
+<div class="cols">
+<div>
+
+**คำถามเพิ่มจากคาบนี้**
+
+> "ตอนนี้รู้ได้อย่างไรว่าเครื่อง ห้อง หรือคน ผิดปกติ ใช้ **ตา หู หรือมือ**?"
+
+- ฟังด้วยหู ใช้ไมค์ · จับการสั่นด้วยมือ ใช้ IMU · ดูเข็มด้วยตา ใช้ลูกบิดจำลองไปก่อน
+- คำตอบใช้เลือกว่า Eva Kit ควรใช้เซนเซอร์ตัวไหน
+
+</div>
+<div class="c40">
+
+<div class="warn">จดคำพูดจริง ไม่จดชื่อ เบอร์ หรือข้อมูลที่ระบุตัวคนได้</div>
+
+</div>
+</div>
+
+---
+
+## คลิปประจำสัปดาห์ที่ 2
+
+<div class="clip">
+
+**หัวข้อ: "หนึ่งลูป หลายจังหวะ: Eva Kit ของฉันวัดอะไรได้บ้าง"** คลิปแนวตั้ง 9:16 ไม่เกิน 2–3 นาที
+
+</div>
+
+<div class="cols">
+<div>
+
+**ต้องมีในคลิป**
+- บอร์ดของตัวเองรัน `s02_field_watch.py` หรือด่านสูงสุดที่ผ่าน
+- อธิบายด้วยคำของตัวเอง: ทำไมห้าม `sleep` ยาว · ช่องกันกระพือกันอะไร
+- 1 จุดที่ตัวเองแก้ (IMU แทนไมค์ หรือค่า `HYST`)
+
+</div>
+<div>
+
+ใช้เครื่องมือ AI ช่วยทำคลิปได้ ความเข้าใจและบอร์ดในคลิปต้องเป็นของตัวเอง · เกณฑ์เต็ม: `clips/README_th.md`
+
+</div>
+</div>
+
+---
+
+## สรุปหลังเกม (5 นาที)
+
+<div class="cols">
+<div>
+
+```
+s02 | ด่าน _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
+```
+
+**กฎหนึ่งบรรทัดของวันนี้**
+
+<ul class="anim-in">
+<li>นับ <b>ขอบ</b> ไม่นับระดับ</li>
+<li>ลูกบิดใช้ <b>แถบตาย</b> และยึดปลาย 0 กับ 100</li>
+<li>ถาม <b>ถึงเวลาหรือยัง</b> ไม่ใช่หลับรอ · ใช้ <code>ticks_diff</code></li>
+<li>เกณฑ์มาจาก <b>ห้องเงียบของโต๊ะเรา</b></li>
+<li><b>สมอง</b> ไม่แตะฮาร์ดแวร์ · สองเกณฑ์กันกระพือ</li>
+</ul>
+
+</div>
+<div class="c40">
+
+<div class="goal">
+
+**ก่อนคาบ 3**
+- ส่งคลิปสัปดาห์ที่ 2
+- สัมภาษณ์คนหน้างาน
+- ลองเปิด `hmi-ai-cough-monitor` ใน BENTO Emulator
+
+</div>
+
+<div class="shot"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าเสียงไอ ผลของโมเดลในบอร์ด" style="max-height:190px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · hmi-ai-cough-monitor (คาบ 3)</div>
+
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+# เจอกันคาบ 3
+
+<div class="lead">คาบหน้า: Edge AI บน Eva Kit โมเดลเสียงและท่าทางในบอร์ด ที่ตอบได้ว่า "ไม่แน่ใจ"</div>

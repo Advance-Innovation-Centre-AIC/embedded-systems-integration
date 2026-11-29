@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="1520" height="860" font-family="IBM Plex Sans Thai, IBM Plex Sans, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="14" y="14" width="732" height="330" rx="8" fill="#1c2420" stroke="#1c2420" stroke-width="1.6"/>
+<text x="30" y="40" font-size="12.5" font-weight="600" fill="#F07A45" font-family="IBM Plex Mono, monospace" xml:space="preserve">$ </text>
+<text x="46" y="40" font-size="12.5" font-weight="600" fill="#f3f1ec" font-family="IBM Plex Mono, monospace" xml:space="preserve">mosquitto_sub -h localhost -p 8883 --cafile ca.pem -i tls-watch -v -t &#x27;tiny/#&#x27;</text>
+<text x="30" y="58" font-size="12.5" font-weight="400" fill="#9aa59f" font-family="IBM Plex Mono, monospace" xml:space="preserve">… tiny/gateway/ ×2</text>
+<text x="30" y="76" font-size="12.5" font-weight="400" fill="#d9d6cc" font-family="IBM Plex Mono, monospace" xml:space="preserve">tiny/online/tiny-tank 1</text>
+<text x="30" y="94" font-size="12.5" font-weight="400" fill="#d9d6cc" font-family="IBM Plex Mono, monospace" xml:space="preserve">tiny/online/tiny-sim 1</text>
+<text x="30" y="112" font-size="12.5" font-weight="400" fill="#9aa59f" font-family="IBM Plex Mono, monospace" xml:space="preserve">… tiny/gateway/ ×1</text>
+<text x="30" y="130" font-size="12.5" font-weight="400" fill="#d9d6cc" font-family="IBM Plex Mono, monospace" xml:space="preserve">tiny/online/tiny-pump 1</text>
+<text x="30" y="148" font-size="12.5" font-weight="400" fill="#9aa59f" font-family="IBM Plex Mono, monospace" xml:space="preserve">… tiny/sim/, tiny/vib/ ×2</text>
+<text x="30" y="166" font-size="12.5" font-weight="400" fill="#d9d6cc" font-family="IBM Plex Mono, monospace" xml:space="preserve">tiny/tank {&quot;level&quot;:48,&quot;pump&quot;:0}</text>
+<text x="30" y="184" font-size="12.5" font-weight="400" fill="#9aa59f" font-family="IBM Plex Mono, monospace" xml:space="preserve">… tiny/sim/ ×2</text>
+<text x="30" y="202" font-size="12.5" font-weight="400" fill="#d9d6cc" font-family="IBM Plex Mono, monospace" xml:space="preserve">tiny/tank {&quot;level&quot;:47,&quot;pump&quot;:0}</text>
+<text x="30" y="220" font-size="12.5" font-weight="400" fill="#9aa59f" font-family="IBM Plex Mono, monospace" xml:space="preserve">… tiny/sim/, tiny/vib/ ×3</text>
+<text x="30" y="238" font-size="12.5" font-weight="400" fill="#d9d6cc" font-family="IBM Plex Mono, monospace" xml:space="preserve">tiny/tank {&quot;level&quot;:46,&quot;pump&quot;:0}</text>
+<text x="30" y="256" font-size="12.5" font-weight="400" fill="#9aa59f" font-family="IBM Plex Mono, monospace" xml:space="preserve">… tiny/sim/, tiny/vib/ ×3</text>
+<text x="30" y="274" font-size="12.5" font-weight="400" fill="#d9d6cc" font-family="IBM Plex Mono, monospace" xml:space="preserve">tiny/tank {&quot;level&quot;:45,&quot;pump&quot;:0}</text>
+<text x="30" y="292" font-size="12.5" font-weight="400" fill="#d9d6cc" font-family="IBM Plex Mono, monospace" xml:space="preserve">tiny/pump/cmd {&quot;on&quot;: 1}</text>
+<text x="30" y="310" font-size="12.5" font-weight="400" fill="#d9d6cc" font-family="IBM Plex Mono, monospace" xml:space="preserve">tiny/pump/state {&quot;on&quot;:1}</text>
+<text x="30" y="328" font-size="12.5" font-weight="400" fill="#9aa59f" font-family="IBM Plex Mono, monospace" xml:space="preserve">… tiny/sim/ ×1</text>
+<rect x="14" y="356" width="732" height="60" rx="8" fill="#1c2420" stroke="#1c2420" stroke-width="1.6"/>
+<text x="30" y="382" font-size="12.5" font-weight="600" fill="#F07A45" font-family="IBM Plex Mono, monospace" xml:space="preserve">$ </text>
+<text x="46" y="382" font-size="12.5" font-weight="600" fill="#f3f1ec" font-family="IBM Plex Mono, monospace" xml:space="preserve">mosquitto_pub -h localhost -p 8883 --cafile ca.pem -i tls-cmd -t tiny/pump/cmd -m &#x27;{&quot;on&quot;: 1}&#x27;</text>
+<text x="30" y="400" font-size="12.5" font-weight="400" fill="#9aa59f" font-family="IBM Plex Mono, monospace" xml:space="preserve">(no output: exit code 0)</text>
+</svg>

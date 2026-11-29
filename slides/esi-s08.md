@@ -1,0 +1,875 @@
+---
+marp: true
+theme: default
+paginate: true
+transition: fade
+header: "[หน้าหลักคอร์ส](../index.html)"
+title: "คาบ 08 เป็นผู้ใช้ BENTO Scene · Embedded Systems Integration"
+---
+
+<!-- fit-css -->
+<style>
+section { font-size: 24px; padding: 40px 52px; justify-content: flex-start; }
+section h1 { font-size: 1.45em; line-height: 1.12; margin: 0 0 .22em; }
+section h2 { font-size: 1.12em; margin: .15em 0; }
+section h3 { font-size: 1.0em; margin: .12em 0; }
+section p, section li { margin: .16em 0; line-height: 1.32; }
+section img { max-width: 100%; height: auto; }
+section svg { max-height: 330px; width: 100%; }
+section table { font-size: .78em; }
+section pre { font-size: .70em; line-height: 1.32; background:#0d1117; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:12px 16px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787}
+section blockquote { margin: .25em 0; font-size: .92em; }
+section p > img + img { margin-left: 10px; }
+section { overflow-y: auto; overflow-x: hidden; }
+section::-webkit-scrollbar { width: 11px; }
+section::-webkit-scrollbar-thumb { background:#4a90d9; border-radius:6px; }
+section::-webkit-scrollbar-track { background:rgba(0,0,0,.06); }
+section img{filter:drop-shadow(0 3px 12px rgba(0,0,0,.5))}
+section.cover{background-color:#0b1426}
+section.cover *{color:#fff !important}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover li,section.cover strong,section.cover em,section.cover blockquote,section.cover div{text-shadow:0 2px 9px rgba(0,0,0,.92),0 0 3px rgba(0,0,0,.8)}
+section.cover blockquote{border-left:4px solid rgba(120,200,255,.6) !important;background:rgba(13,17,23,.55) !important;border-radius:6px;padding:.3em .6em}
+section.cover h1,section.cover h2,section.cover h3,section.cover p,section.cover blockquote{max-width:60%}
+section.cover img{filter:none}
+
+/* ---- ESI: สีประจำคอร์ส (หน้างานอุตสาหกรรม) ---- */
+section.sec { background: linear-gradient(135deg,#0b1f3a 0%,#124e78 55%,#1aa39a 100%); color:#fff; justify-content:center; }
+section.sec h1 { font-size: 2.1em; color:#fff; }
+section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
+section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
+section.sec a { color:#fff; text-decoration:underline; }
+section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+.chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
+.chal b { color:#bf360c; }
+section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
+.cols { display:flex; gap:20px; align-items:flex-start; }
+.cols > div { flex:1; min-width:0; }
+.c40 { flex:0 0 40% !important; } .c45 { flex:0 0 45% !important; } .c55 { flex:0 0 55% !important; } .c60 { flex:0 0 60% !important; }
+.cap { font-size:.5em; color:#78909c; line-height:1.3; margin-top:.15em; }
+.shot img { border-radius:8px; filter:drop-shadow(0 3px 10px rgba(0,0,0,.35)); }
+.goal { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin:.2em 0; font-size:.86em; }
+.think { background:#fff8e1; border-left:6px solid #f5a623; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.warn { background:#ffebee; border-left:6px solid #e53935; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.84em; }
+.try { font-size:.84em; }
+.tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.tile { background:#f6faf5; border:2px solid #cfe3c9; border-radius:12px; padding:8px 10px; font-size:.6em; line-height:1.3; }
+.tile img { width:100%; height:128px; object-fit:cover; border-radius:8px; filter:none; }
+.tile b.t { display:block; font-size:1.25em; color:#1b5e20; margin:.2em 0; }
+.chip { display:inline-block; border-radius:999px; padding:0 8px; margin:2px 2px 0 0; color:#fff; font-size:.92em; }
+.chip.s { background:#1e88e5; } .chip.d { background:#8e24aa; } .chip.a { background:#2e7d32; } .chip.r { background:#607d8b; }
+.vid { display:flex; gap:14px; align-items:flex-start; background:#f3f6fb; border:1px solid #d6deea; border-radius:10px; padding:8px 10px; margin:.25em 0; }
+.vid iframe { flex:0 0 auto; border-radius:6px; }
+.vid div { font-size:.64em; line-height:1.35; }
+.vid b { font-size:1.08em; }
+.timeline { display:flex; gap:4px; margin:.3em 0 .5em; }
+.timeline div { border-radius:8px; padding:6px 6px; color:#fff; font-size:.52em; line-height:1.25; text-align:center; }
+.timeline div b { display:block; font-size:1.25em; }
+.pill { display:inline-block; background:#263238; color:#fff; border-radius:6px; padding:0 7px; font-family:monospace; font-size:.9em; }
+.kbd { display:inline-block; border:2px solid #455a64; border-bottom-width:4px; border-radius:6px; padding:0 7px; font-weight:700; }
+.big { font-size:1.35em; font-weight:700; }
+.src { font-size:.48em; color:#78909c; }
+
+/* ---- Special Session: การ์ดหลักการ ---- */
+.rule { background:#fffdf5; border:3px solid #f5a623; border-radius:18px; padding:.5em 1em; margin:.4em 0; font-size:1.25em; font-weight:700; line-height:1.4; color:#5d4037; box-shadow:0 4px 18px rgba(0,0,0,.12); }
+.p1 { color:#1565c0; } .p2 { color:#6a1b9a; } .p3 { color:#1b5e20; } .p4 { color:#e65100; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.card { border-radius:12px; padding:10px 12px; font-size:.72em; line-height:1.35; color:#fff; }
+.card b { display:block; font-size:1.3em; margin-bottom:.2em; }
+.card a { color:#fff; text-decoration:underline; }
+.no { background:#eceff1; border-left:6px solid #78909c; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; color:#455a64; }
+/* ---- หน้าเปิดส่วน/กิจกรรม: หลักการ · ขั้นตอน · เวลา · ไฟล์ (รูปแบบเดียวกันทุกคาบ) ---- */
+section.sec .when { font-weight:700; }
+.lead { background:rgba(255,255,255,.15); border-left:6px solid #ffd54f; border-radius:10px; padding:.22em .8em; margin:.15em 0 .5em; font-size:1.02em; font-weight:700; line-height:1.35; color:#fff; }
+.flow { display:flex; align-items:center; gap:8px; margin:.15em 0 .5em; }
+.flow b { flex:1 1 0; min-width:0; background:#fff; color:#1b5e20; border-radius:10px; padding:.32em .45em; text-align:center; font-size:.68em; line-height:1.25; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+.flow i { flex:0 0 auto; font-style:normal; font-weight:700; color:#ffd54f; font-size:.95em; }
+.budget { display:flex; flex-wrap:wrap; gap:8px; margin:.1em 0 .45em; }
+.budget span { background:rgba(0,0,0,.28); color:#fff; border-radius:999px; padding:.08em .8em; font-size:.66em; white-space:nowrap; }
+.budget b { color:#ffd54f; }
+.files { display:grid; grid-template-columns:1fr 1fr; gap:4px 28px; background:#fff; color:#263238; border:2px solid #cfe3c9; border-radius:12px; padding:.45em .95em .55em; margin:.3em 0 .2em; font-size:.66em; line-height:1.5; box-shadow:0 3px 12px rgba(0,0,0,.18); }
+.files.one { grid-template-columns:1fr; }
+.files.page { font-size:.7em; line-height:1.6; padding:.6em 1.1em .7em; }
+.files .fh { font-weight:700; color:#1b5e20; border-bottom:2px solid #cfe3c9; margin-bottom:.2em; }
+.files .fh.hw { color:#8d6e63; border-color:#eadfd6; }
+.files .fh.lap { color:#37474f; border-color:#dfe5e8; margin-top:.45em; }
+.files .f span { color:#607d8b; }
+section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:700; text-decoration:none; }
+section .files .hw ~ .f a { color:#6d4c41; }
+.tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
+
+/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+.quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
+.quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
+.boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
+.coach { background:#eef7f6; border-left:6px solid #1aa39a; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.clip { background:#fdf3ff; border-left:6px solid #8e24aa; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dt { background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; }
+.dev { display:inline-block; border-radius:6px; padding:0 7px; color:#fff; font-size:.85em; font-weight:700; }
+.dev.eva { background:#1e88e5; } .dev.ret { background:#00897b; } .dev.scene { background:#5e35b1; } .dev.app { background:#ef6c00; }
+/* ---- v2: ภาพหน้าจอจริง ลองเล่น และแอนิเมชัน ---- */
+.shot { margin:.2em 0; } .shot img { display:block; margin:0 auto; border-radius:10px; border:1px solid #cfd8dc; filter:drop-shadow(0 4px 14px rgba(0,0,0,.28)); }
+.shot.fit img { max-height:380px; } .shot.tall img { max-height:440px; }
+.fig { text-align:center; } .fig img, .fig svg { max-height:360px; filter:none; }
+.credit { font-size:.46em; color:#78909c; text-align:right; margin-top:.2em; }
+.play { display:grid; grid-template-columns:1.25fr 1fr; gap:22px; align-items:start; }
+.play .steps { counter-reset:st; list-style:none; padding:0; margin:0; font-size:.8em; }
+.play .steps li { counter-increment:st; display:flex; gap:10px; margin:.32em 0; }
+.play .steps li::before { content:counter(st); flex:0 0 1.5em; height:1.5em; border-radius:50%; background:#124e78; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.85em; }
+.play .see { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin-top:.4em; font-size:.78em; }
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.duo figure, .trio figure { margin:0; } .duo img, .trio img { border-radius:8px; border:1px solid #cfd8dc; filter:none; width:100%; max-height:300px; object-fit:contain; background:#0d1117; }
+figcaption { font-size:.52em; color:#546e7a; line-height:1.3; margin-top:.25em; }
+.anim-in > * { opacity:1; }
+.bespoke-marp-active .anim-in > * { animation:esi-rise .55s cubic-bezier(.2,.7,.2,1) both; }
+.bespoke-marp-active .anim-in > *:nth-child(2) { animation-delay:.35s } .bespoke-marp-active .anim-in > *:nth-child(3) { animation-delay:.7s }
+.bespoke-marp-active .anim-in > *:nth-child(4) { animation-delay:1.05s } .bespoke-marp-active .anim-in > *:nth-child(5) { animation-delay:1.4s } .bespoke-marp-active .anim-in > *:nth-child(6) { animation-delay:1.75s }
+@keyframes esi-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.anim.pulse { animation:esi-pulse 1.6s ease-in-out infinite; } @keyframes esi-pulse { 50% { box-shadow:0 0 0 8px rgba(26,163,154,.25); } }
+@media (prefers-reduced-motion: reduce) { .bespoke-marp-active .anim-in > *, .anim.pulse { animation:none !important; } }
+/* ---- ปุ่มกลับหน้าหลัก (มุมบนขวาทุกหน้า) ---- */
+section > header { left:auto; right:22px; top:14px; padding:0; z-index:5; }
+section > header a { display:inline-flex; align-items:center; gap:.35em; font-size:15px; font-weight:700; text-decoration:none; color:#124e78; background:rgba(255,255,255,.92); border:1px solid #b0c4d8; border-radius:999px; padding:.28em .9em; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+section > header a::before { content:"\2190"; font-weight:700; }
+section > header a:hover { background:#124e78; color:#fff; }
+section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+</style>
+
+<!-- _class: cover -->
+<!-- _paginate: false -->
+
+![bg right:44% vertical contain](img/guide/m_tiny_06_run_a_fault_th_dark.webp)
+![bg contain](img/guide/rb_reterminal_local_08.webp)
+
+# คาบ 08 ลงสนามจริง: เป็นผู้ใช้ BENTO Scene
+
+## ดูหน้างานก่อน แล้วค่อยต่อบอร์ด
+
+> **Scene กดให้เสียได้ ไม่มีอะไรพังจริง แต่บอร์ดได้ข้อความแบบเดียวกับตอนเครื่องเสียจริง**
+
+<span class="dev scene">BENTO Scene</span> <span class="dev ret">reTerminal</span> <span class="dev eva">Eva Kit</span> (ด่านลับ)
+
+Embedded Systems Integration · คาบ 8 / 14
+
+---
+
+## วันนี้เราจะได้อะไร
+
+<div class="trio anim-in">
+<figure><img src="img/guide/m_tiny_06_run_a_fault_th_dark.webp" alt="BENTO Scene ระบบถังน้ำเล็ก เหตุปั๊มค้างกำลังทำงาน ปุ่มเหตุเป็นสีแดง"><figcaption style="font-size:.74em"><b>ด่าน 1–2</b> เปิดหน้างานของสายตัวเอง เล่นเหตุขัดข้องแล้วรีเซ็ต</figcaption></figure>
+<figure><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจของ Scene ขึ้นว่าผ่านครบทุกข้อ"><figcaption style="font-size:.74em"><b>ด่าน 3</b> อ่านโจทย์ของกรรมการ: ภารกิจที่ Scene ตรวจให้</figcaption></figure>
+<figure><img src="img/guide/rb_reterminal_local_08.webp" alt="จอ reTerminal ขึ้นป้าย LIVE BENTO Scene"><figcaption style="font-size:.74em"><b>ด่าน 4 + บอส</b> reTerminal จับคู่กับ Scene แล้วขึ้น LIVE</figcaption></figure>
+</div>
+
+<div class="timeline">
+<div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>+ ถามสด</div>
+<div style="flex:30;background:#5e35b1"><b>0:20</b>โค้ชสาธิต<br>ปูพื้น + ลองเล่น</div>
+<div style="flex:45;background:#1e88e5"><b>0:50</b>ด่าน 1–2<br>เปิด · เล่นเหตุ</div>
+<div style="flex:10;background:#ff9f1c"><b>1:35</b>พัก</div>
+<div style="flex:35;background:#00897b"><b>1:45</b>ด่าน 3–4<br>ภารกิจ · จับคู่</div>
+<div style="flex:15;background:#c62828"><b>2:20</b>ด่านบอส<br>LIVE</div>
+<div style="flex:10;background:#f9a825"><b>2:35</b>DT</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>สรุป<br>หลังเกม</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene และจอ reTerminal · คู่มือ BENTO Scene · ใบงาน sessions/s08-scene-user/README.md</div>
+
+---
+
+## เริ่มตรงไหนดี เลือกประตูที่ถนัด
+
+<div class="trio anim-in">
+<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic ป้าย SIM ยังไม่ต่อ Scene"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>hmi-industry-scene-basic</code> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็ขึ้นป้าย SIM</figcaption></figure>
+<figure><img src="img/guide/farm_main_tech.webp" alt="หน้าต่าง BENTO Scene ระบบฟาร์มผัก เปิดแผงช่างครบ"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ปุ่มและแผงของ Scene" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/guide/rb_reterminal_local_08.webp" alt="จอ reTerminal ขึ้น LIVE"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: จอ reTerminal ขึ้น LIVE (ภาพนี้คือระบบสภาพอากาศ ของคุณเป็นจอของสายตัวเอง)</figcaption></figure>
+</div>
+
+<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
+
+<div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+
+---
+
+## ทำไมต้องมีหน้างานจำลอง
+
+<div class="cols">
+<div class="c55">
+<div class="shot fit"><img src="img/guide/ep_tiny_tank_tank_low.webp" alt="ถังน้ำเล็กตอนเหตุถังน้ำเกือบหมดทำงาน การ์ดถังเป็นสีแดง"></div>
+<div class="credit">ภาพจาก BENTO Scene · เหตุ "ถังน้ำเกือบหมด" ทำงาน การ์ดถังเป็นสีแดง</div>
+</div>
+<div>
+
+ช่วงที่ 1 บอร์ดคุยกับ broker สาธารณะ ค่าที่ส่งเราแต่งเอง หน้างานจริงมีเครื่องจักร PLC และคน และ**เสียได้ทุกเมื่อ**
+
+Scene จำลองหน้างานไว้บนโน้ตบุ๊ก เรากดให้เสียได้ทุกสัปดาห์
+
+<div class="think"><b>คิดก่อน:</b> ถ้า IoT App ของเราจากคาบ 7 ไปติดที่หน้างานจริงพรุ่งนี้ อะไรจะพังก่อน</div>
+
+<div class="warn">ทุกค่าใน Scene เป็นค่าจำลอง ตัวอย่างทุกตัวเป็นงานสาธิตการสอน ไม่ใช่ระบบควบคุมหรืออุปกรณ์การแพทย์จริง</div>
+
+</div>
+</div>
+
+---
+
+## 4 ชิ้นของเราในช่วงลงแข่ง
+
+<div class="fig">
+<svg viewBox="0 0 1100 350" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:390px" role="img" aria-label="BENTO Scene บนโน้ตบุ๊กส่งค่าให้ reTerminal reTerminal ส่งสถานะกลับ และอ่าน PLC ผ่าน Modbus ส่วน Eva Kit กับ Mobile App ต่อเข้ามาในคาบหลัง">
+<defs><g id="s08-env"><rect x="-22" y="-15" width="44" height="30" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-22 -15 L0 3 L22 -15" fill="none" stroke="#ef6c00" stroke-width="3"/></g></defs>
+<g fill="none" stroke-width="3" stroke-dasharray="7 6"><path d="M312 140 H428" stroke="#90a4ae"/><path d="M428 196 H312" stroke="#90a4ae"/><path d="M312 252 H428" stroke="#b39ddb"/><path d="M692 150 L798 100" stroke="#b0bec5"/><path d="M692 240 L798 270" stroke="#cfd8dc"/></g>
+<rect x="20" y="40" width="290" height="270" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
+<text x="165" y="76" font-size="23" font-weight="700" fill="#4527a0" text-anchor="middle">BENTO Scene</text>
+<text x="165" y="100" font-size="15" fill="#37474f" text-anchor="middle">บนโน้ตบุ๊ก = หน้างานจำลอง</text>
+<rect x="38" y="116" width="254" height="56" rx="10" fill="#fff" stroke="#7e57c2" stroke-width="2"/><text x="165" y="140" font-size="17" font-weight="700" fill="#4527a0" text-anchor="middle">broker MQTT</text><text x="165" y="162" font-size="14" fill="#37474f" text-anchor="middle">พอร์ตตามแผงต่อบอร์ด เช่น 1884</text>
+<rect x="38" y="224" width="254" height="56" rx="10" fill="#fff" stroke="#7e57c2" stroke-width="2"/><text x="165" y="248" font-size="17" font-weight="700" fill="#4527a0" text-anchor="middle">PLC จำลอง</text><text x="165" y="270" font-size="14" fill="#37474f" text-anchor="middle">Modbus TCP 5020–5029</text>
+<rect x="430" y="90" width="260" height="190" rx="16" fill="#e0f2f1" stroke="#00897b" stroke-width="4"/>
+<rect x="452" y="110" width="96" height="62" rx="6" fill="#0d1117"/><text x="500" y="148" font-size="16" font-weight="700" fill="#7ee787" text-anchor="middle">LIVE</text>
+<text x="618" y="136" font-size="22" font-weight="700" fill="#00695c" text-anchor="middle">reTerminal</text><text x="618" y="160" font-size="15" fill="#37474f" text-anchor="middle">จอหน้างาน</text>
+<text x="560" y="214" font-size="15" fill="#37474f" text-anchor="middle">รวมค่า ให้คนดู ให้คนสั่ง</text><text x="560" y="238" font-size="15" fill="#37474f" text-anchor="middle">แล้วรายงานกลับ Scene</text>
+<rect x="512" y="250" width="96" height="24" rx="12" fill="#00897b"/><text x="560" y="267" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">วันนี้</text>
+<rect x="800" y="40" width="280" height="118" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3" stroke-dasharray="9 6"/><text x="940" y="76" font-size="21" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text><text x="940" y="102" font-size="15" fill="#37474f" text-anchor="middle">อุปกรณ์หน้างาน</text><text x="940" y="132" font-size="14" fill="#546e7a" text-anchor="middle">ด่านลับวันนี้ · เต็มตัวคาบ 10</text>
+<rect x="800" y="214" width="280" height="118" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3" stroke-dasharray="9 6"/><text x="940" y="250" font-size="21" font-weight="700" fill="#e65100" text-anchor="middle">Mobile App</text><text x="940" y="276" font-size="15" fill="#37474f" text-anchor="middle">ผู้จัดการ</text><text x="940" y="306" font-size="14" fill="#546e7a" text-anchor="middle">คาบ 11</text>
+<g font-size="13" font-family="monospace" fill="#e65100" text-anchor="middle"><text x="370" y="128">tiny/tank</text><text x="370" y="222">gateway/status</text></g><text x="370" y="276" font-size="14" fill="#5e35b1" text-anchor="middle">Modbus</text>
+<g opacity="0"><use href="#s08-env"/><animateMotion dur="6s" repeatCount="indefinite" path="M312 140 H428" keyPoints="0;0;1;1" keyTimes="0;0.040;0.360;1" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.030;0.040;0.360;0.370;1"/></g>
+<g opacity="0"><use href="#s08-env"/><animateMotion dur="6s" repeatCount="indefinite" path="M428 196 H312" keyPoints="0;0;1;1" keyTimes="0;0.520;0.840;1" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.510;0.520;0.840;0.850;1"/></g>
+<g opacity="0"><animateMotion dur="6s" repeatCount="indefinite" path="M428 252 H312" keyPoints="0;0;1;1" keyTimes="0;0.180;0.360;1" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.170;0.180;0.360;0.370;1"/><circle r="9" fill="#7e57c2"/></g>
+<g opacity="0"><animateMotion dur="6s" repeatCount="indefinite" path="M312 252 H428" keyPoints="0;0;1;1" keyTimes="0;0.400;0.580;1" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.390;0.400;0.580;0.590;1"/><circle r="9" fill="#b39ddb"/></g>
+</svg>
+</div>
+
+Scene ไม่สั่งเครื่องเอง **บอร์ดของเราเป็นคนสั่ง** ยังไม่มีบอร์ด การ์ดปั๊มจะเขียนว่า "หยุด รอคำสั่งจากบอร์ด"
+
+<div class="credit">แนวคิดจากคู่มือ BENTO Scene "BENTO Scene คืออะไร" (ใครส่งอะไรให้ใคร)</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:20 – 0:50 · โค้ชสาธิต + ลองเล่น บนถังน้ำเล็ก</div>
+
+# ปูพื้นก่อนลงมือ: รู้จัก Scene ทีละปุ่ม
+
+<div class="anim-in">
+<div class="flow"><b>หน้าต่าง<br>8 ส่วน</b><i>→</i><b>ใครต่อได้<br>บทเรียนที่ 0</b><i>→</i><b>การ์ดค่า<br>+ เหตุขัดข้อง</b><i>→</i><b>ข้อความ MQTT<br>+ ภารกิจ</b><i>→</i><b>5 บรรทัด<br>+ จับคู่</b></div>
+<div class="lead">ปุ่มเกือบทุกปุ่มใน Scene กดลองได้ ไม่มีอะไรเสีย ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที ยังไม่ต้องใช้บอร์ด</div>
+<p>แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 6 (ปุ่มและแผงของ Scene) และบทเรียนที่ 0</p>
+</div>
+
+---
+
+## ปุ่มและแผงของ Scene: หน้าต่าง 8 ส่วน
+
+<div class="fig">
+<svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:430px" role="img" aria-label="หน้าต่าง BENTO Scene แบ่งเป็นแปดส่วน ไล่สว่างทีละส่วน">
+<rect x="0" y="0" width="1100" height="420" rx="14" fill="#11161d"/>
+<rect x="20" y="8" width="1060" height="36" rx="8" fill="#1c232c" stroke="#3a4655" stroke-width="2"/>
+<rect x="20" y="50" width="1060" height="24" rx="8" fill="#1c232c" stroke="#3a4655" stroke-width="2"/>
+<rect x="20" y="80" width="200" height="196" rx="8" fill="#1c232c" stroke="#3a4655" stroke-width="2"/>
+<rect x="228" y="80" width="644" height="196" rx="8" fill="#1c232c" stroke="#3a4655" stroke-width="2"/>
+<rect x="880" y="80" width="200" height="96" rx="8" fill="#1c232c" stroke="#3a4655" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="20" y="284" width="524" height="98" rx="8" fill="#1c232c" stroke="#3a4655" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="552" y="284" width="528" height="98" rx="8" fill="#1c232c" stroke="#3a4655" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="20" y="388" width="1060" height="22" rx="8" fill="#1c232c" stroke="#3a4655" stroke-width="2"/>
+<path d="M420 250 L560 180 L740 250 L600 270 Z" fill="#24402a"/><rect x="600" y="150" width="46" height="70" rx="6" fill="#8fa3b8"/><rect x="520" y="200" width="60" height="18" rx="4" fill="#3d6fb4"/>
+<rect x="250" y="96" width="150" height="58" rx="6" fill="#0d1117" stroke="#55606e"/><text x="260" y="118" font-size="15" fill="#9fb0c2">ถังน้ำ T-1</text><text x="260" y="144" font-size="22" font-weight="700" fill="#e6edf3">55 %</text>
+<rect x="690" y="100" width="150" height="58" rx="6" fill="#0d1117" stroke="#55606e"/><text x="700" y="122" font-size="15" fill="#9fb0c2">ปั๊มน้ำ P-1</text><text x="700" y="148" font-size="22" font-weight="700" fill="#e6edf3">40 L/min</text>
+<rect x="700" y="176" width="150" height="58" rx="6" fill="#0d1117" stroke="#55606e"/><text x="710" y="198" font-size="15" fill="#9fb0c2">VT-1</text><text x="710" y="224" font-size="22" font-weight="700" fill="#e6edf3">2.0 mm/s</text>
+<rect x="36" y="300" width="480" height="8" rx="3" fill="#2a3440"/>
+<rect x="36" y="315" width="480" height="8" rx="3" fill="#2a3440"/>
+<rect x="36" y="330" width="480" height="8" rx="3" fill="#2a3440"/>
+<rect x="568" y="318" width="156" height="24" rx="6" fill="#2a3440"/>
+<rect x="738" y="318" width="156" height="24" rx="6" fill="#2a3440"/>
+<rect x="908" y="318" width="156" height="24" rx="6" fill="#2a3440"/>
+<rect x="736" y="318" width="156" height="24" rx="6" fill="#5c1f1f" stroke="#e57373"/>
+<text x="890" y="214" font-size="16" fill="#ffb74d">เส้นประ = ซ่อนอยู่</text><text x="890" y="238" font-size="16" fill="#ffb74d">หลังสวิตช์ แผงช่าง</text>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="1;1;1;0;0" keyTimes="0;0.004;0.121;0.125;1"/><rect x="17" y="5" width="1066" height="42" rx="10" fill="#ffd54f" fill-opacity=".16" stroke="#ffd54f" stroke-width="4"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.125;0.129;0.246;0.250;1"/><rect x="17" y="47" width="1066" height="30" rx="10" fill="#ffd54f" fill-opacity=".16" stroke="#ffd54f" stroke-width="4"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.250;0.254;0.371;0.375;1"/><rect x="17" y="77" width="206" height="202" rx="10" fill="#ffd54f" fill-opacity=".16" stroke="#ffd54f" stroke-width="4"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.375;0.379;0.496;0.500;1"/><rect x="225" y="77" width="650" height="202" rx="10" fill="#ffd54f" fill-opacity=".16" stroke="#ffd54f" stroke-width="4"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.500;0.504;0.621;0.625;1"/><rect x="877" y="77" width="206" height="102" rx="10" fill="#ffd54f" fill-opacity=".16" stroke="#ffd54f" stroke-width="4"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.625;0.629;0.746;0.750;1"/><rect x="17" y="281" width="530" height="104" rx="10" fill="#ffd54f" fill-opacity=".16" stroke="#ffd54f" stroke-width="4"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.750;0.754;0.871;0.875;1"/><rect x="549" y="281" width="534" height="104" rx="10" fill="#ffd54f" fill-opacity=".16" stroke="#ffd54f" stroke-width="4"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.875;0.879;0.996;1"/><rect x="17" y="385" width="1066" height="28" rx="10" fill="#ffd54f" fill-opacity=".16" stroke="#ffd54f" stroke-width="4"/></g>
+<g><circle cx="1056" cy="26.0" r="12" fill="#ffd54f"/><text x="1056" y="31.0" font-size="15" font-weight="700" fill="#0b1426" text-anchor="middle">1</text><text x="1036" y="32.0" font-size="16" fill="#e6edf3" text-anchor="end">แถบบน: เปลี่ยนระบบ เวลา ความเร็ว แผงช่าง</text></g>
+<g><circle cx="1056" cy="62.0" r="12" fill="#ffd54f"/><text x="1056" y="67.0" font-size="15" font-weight="700" fill="#0b1426" text-anchor="middle">2</text><text x="1036" y="68.0" font-size="16" fill="#e6edf3" text-anchor="end">แถบปุ่มดูภาพ: ซูม หมุน มุมเริ่มต้น ป้าย</text></g>
+<g><circle cx="42" cy="254" r="14" fill="#ffd54f"/><text x="42" y="260" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">3</text><text x="64" y="261" font-size="18" font-weight="700" fill="#e6edf3">แผงต่อบอร์ด</text></g>
+<g><circle cx="250" cy="254" r="14" fill="#ffd54f"/><text x="250" y="260" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">4</text><text x="272" y="261" font-size="18" font-weight="700" fill="#e6edf3">การ์ดค่า</text></g>
+<g><circle cx="902" cy="154" r="14" fill="#ffd54f"/><text x="902" y="160" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">5</text><text x="924" y="161" font-size="18" font-weight="700" fill="#e6edf3">รีจิสเตอร์ PLC</text></g>
+<g><circle cx="42" cy="360" r="14" fill="#ffd54f"/><text x="42" y="366" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">6</text><text x="64" y="367" font-size="18" font-weight="700" fill="#e6edf3">ข้อความ MQTT</text></g>
+<g><circle cx="574" cy="360" r="14" fill="#ffd54f"/><text x="574" y="366" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">7</text><text x="596" y="367" font-size="18" font-weight="700" fill="#e6edf3">เหตุขัดข้อง · ภารกิจ</text></g>
+<g><circle cx="1056" cy="399.0" r="12" fill="#ffd54f"/><text x="1056" y="404.0" font-size="15" font-weight="700" fill="#0b1426" text-anchor="middle">8</text><text x="1036" y="405.0" font-size="16" fill="#e6edf3" text-anchor="end">แถบล่างสุด: อุปกรณ์ เว็บ PLC</text></g>
+</svg>
+</div>
+
+ไม่ต้องจำทั้งหมด เจอปุ่มที่ไม่รู้จักค่อยกลับมาดู · ส่วน 5–7 ซ่อนอยู่หลังสวิตช์ **แผงช่าง** กดครั้งเดียวเห็นครบ
+
+<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 6 · ส่วนที่ 3 บทที่ 1 หน้าต่างของ Scene</div>
+
+---
+
+## ลองเล่น · หาปุ่มจากงานใน 3 นาที (ถังน้ำเล็ก)
+
+<div class="play">
+<div>
+<div class="shot tall"><img src="img/guide/m_tiny_05_watch_the_mqtt_log_th_dark.webp" alt="Scene ถังน้ำเล็ก เปิดแผงช่าง เห็นแผงข้อความ MQTT และแผงเหตุขัดข้อง"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 6 "ลองทำ 3 นาที"</div>
+</div>
+<div>
+<ol class="steps">
+<li><span><b>เปลี่ยนระบบ</b> → <b>ถังน้ำเล็ก</b> · กดแป้น <b>L</b> จนการ์ดเหลือแค่ตัวเลข</span></li>
+<li><span>กดแป้น <b>E</b> สองครั้ง ภาพหมุนไปมุมที่ 3 แล้วกด <b>มุมเริ่มต้น</b></span></li>
+<li><span>เปิดสวิตช์ <b>แผงช่าง</b> · กดปุ่มสองขีดที่หัวแผงข้อความ · คลิกแถว <code>tiny/tank</code></span></li>
+<li><span>Cmd+1 Cmd+2 Cmd+3 พับแผงทั้งสาม แล้วกดซ้ำให้กางกลับ</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> การ์ดเหลือตัวเลข ภาพกลับมุมเดิม กล่องข้อความเต็มของ <code>tiny/tank</code> เปิดขึ้น (Esc ปิด)</div>
+<div class="warn">มีผลจริง 3 อย่าง: บันทึกหน้าตั้งค่าเครือข่าย (บอร์ดหลุด) · ปิดแท็บ (ระบบหยุด) · รีเซ็ตระบบไม่คืนค่ารีจิสเตอร์ PLC</div>
+</div>
+</div>
+
+---
+
+## ใครต่อ Scene ได้บ้าง: บทเรียนที่ 0
+
+<div class="fig">
+<svg viewBox="0 0 1100 350" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:380px" role="img" aria-label="สามสภาพของ Scene: เครื่องนี้เท่านั้น บอร์ดต่อไม่ได้ แชร์เฉพาะที่จับคู่ รับเฉพาะบอร์ดที่จับคู่ และบทเรียนที่ 0 ใครก็ส่งได้">
+<rect x="20" y="10" width="330" height="330" rx="16" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<text x="185" y="44" font-size="21" font-weight="700" fill="#2e7d32" text-anchor="middle">เครื่องนี้เท่านั้น</text><text x="185" y="68" font-size="14" fill="#37474f" text-anchor="middle">ค่าเริ่มต้น · IP 127.0.0.1</text>
+<rect x="130" y="84" width="110" height="64" rx="6" fill="#37474f"/><rect x="138" y="91" width="94" height="48" rx="3" fill="#5e35b1"/><text x="185" y="121" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Scene</text><path d="M117 152 h136 l-9 9 h-118z" fill="#546e7a"/>
+<path d="M50 205 H320" stroke="#2e7d32" stroke-width="7" stroke-dasharray="18 8"/>
+<rect x="78" y="262" width="64" height="40" rx="6" fill="#fff" stroke="#455a64" stroke-width="2"/><rect x="88" y="270" width="44" height="18" rx="2" fill="#0d1117"/><text x="110" y="324" font-size="14" fill="#37474f" text-anchor="middle">บอร์ดในวง</text>
+<rect x="228" y="262" width="64" height="40" rx="6" fill="#fff" stroke="#455a64" stroke-width="2"/><rect x="238" y="270" width="44" height="18" rx="2" fill="#0d1117"/><text x="260" y="324" font-size="14" fill="#37474f" text-anchor="middle">บอร์ดในวง</text>
+<g opacity="0"><animateMotion dur="5s" repeatCount="indefinite" path="M110 258 L110 214" keyPoints="0;0;1;1" keyTimes="0;0.050;0.300;1" calcMode="linear"/><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.040;0.050;0.450;0.460;1"/><circle r="9" fill="#78909c"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.300;0.310;0.600;0.610;1"/><text x="110" y="236" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="middle">เข้าไม่ได้</text></g>
+<g opacity="0"><animateMotion dur="5s" repeatCount="indefinite" path="M260 258 L260 214" keyPoints="0;0;1;1" keyTimes="0;0.150;0.400;1" calcMode="linear"/><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.140;0.150;0.550;0.560;1"/><circle r="9" fill="#78909c"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.400;0.410;0.700;0.710;1"/><text x="260" y="236" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="middle">เข้าไม่ได้</text></g>
+<rect x="385" y="10" width="330" height="330" rx="16" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+<text x="550" y="44" font-size="21" font-weight="700" fill="#1565c0" text-anchor="middle">แชร์ · เฉพาะที่จับคู่</text><text x="550" y="68" font-size="14" fill="#37474f" text-anchor="middle">ด่าน 4 วันนี้</text>
+<rect x="495" y="84" width="110" height="64" rx="6" fill="#37474f"/><rect x="503" y="91" width="94" height="48" rx="3" fill="#5e35b1"/><text x="550" y="121" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Scene</text><path d="M482 152 h136 l-9 9 h-118z" fill="#546e7a"/>
+<path d="M415 205 H685" stroke="#1565c0" stroke-width="7" stroke-dasharray="18 8"/>
+<rect x="443" y="262" width="64" height="40" rx="6" fill="#fff" stroke="#455a64" stroke-width="2"/><rect x="453" y="270" width="44" height="18" rx="2" fill="#0d1117"/><text x="475" y="324" font-size="14" fill="#37474f" text-anchor="middle">จับคู่แล้ว</text>
+<rect x="593" y="262" width="64" height="40" rx="6" fill="#fff" stroke="#455a64" stroke-width="2"/><rect x="603" y="270" width="44" height="18" rx="2" fill="#0d1117"/><text x="625" y="324" font-size="14" fill="#37474f" text-anchor="middle">ไม่รู้จัก</text>
+<g opacity="0"><animateMotion dur="5s" repeatCount="indefinite" path="M475 258 L530 160" keyPoints="0;0;1;1" keyTimes="0;0.050;0.550;1" calcMode="linear"/><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.040;0.050;0.550;0.560;1"/><circle r="9" fill="#2e7d32"/></g>
+<g opacity="0"><animateMotion dur="5s" repeatCount="indefinite" path="M625 258 L625 214" keyPoints="0;0;1;1" keyTimes="0;0.150;0.400;1" calcMode="linear"/><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.140;0.150;0.550;0.560;1"/><circle r="9" fill="#78909c"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.400;0.410;0.700;0.710;1"/><text x="625" y="236" font-size="15" font-weight="700" fill="#1565c0" text-anchor="middle">เข้าไม่ได้</text></g>
+<rect x="750" y="10" width="330" height="330" rx="16" fill="#ffebee" stroke="#c62828" stroke-width="3"/>
+<text x="915" y="44" font-size="21" font-weight="700" fill="#c62828" text-anchor="middle">บทเรียนที่ 0</text><text x="915" y="68" font-size="14" fill="#37474f" text-anchor="middle">เปิดให้ทุกคน ไม่ถามตัวตน</text>
+<rect x="860" y="84" width="110" height="64" rx="6" fill="#37474f"/><rect x="868" y="91" width="94" height="48" rx="3" fill="#5e35b1"/><text x="915" y="121" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Scene</text><path d="M847 152 h136 l-9 9 h-118z" fill="#546e7a"/>
+<rect x="808" y="262" width="64" height="40" rx="6" fill="#fff" stroke="#455a64" stroke-width="2"/><rect x="818" y="270" width="44" height="18" rx="2" fill="#0d1117"/><text x="840" y="324" font-size="14" fill="#37474f" text-anchor="middle">บอร์ดของเรา</text>
+<rect x="958" y="262" width="64" height="40" rx="6" fill="#fff" stroke="#455a64" stroke-width="2"/><rect x="968" y="270" width="44" height="18" rx="2" fill="#0d1117"/><text x="990" y="324" font-size="14" fill="#37474f" text-anchor="middle">ใครก็ได้</text>
+<g opacity="0"><animateMotion dur="5s" repeatCount="indefinite" path="M840 258 L895 160" keyPoints="0;0;1;1" keyTimes="0;0.050;0.550;1" calcMode="linear"/><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.040;0.050;0.550;0.560;1"/><circle r="9" fill="#2e7d32"/></g>
+<g opacity="0"><animateMotion dur="5s" repeatCount="indefinite" path="M990 258 L935 160" keyPoints="0;0;1;1" keyTimes="0;0.150;0.650;1" calcMode="linear"/><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.140;0.150;0.650;0.660;1"/><circle r="9" fill="#c62828"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.620;0.630;0.950;0.960;1"/><rect x="820" y="190" width="190" height="34" rx="8" fill="#fff" stroke="#c62828" stroke-width="2"/><text x="915" y="213" font-size="15" font-weight="700" fill="#c62828" text-anchor="middle">สั่งงานได้ทุกคน</text></g>
+</svg>
+</div>
+
+Scene ที่เพิ่งติดตั้งรับเฉพาะเครื่องนี้ แชร์แล้วรับเฉพาะบอร์ดที่จับคู่ · **บทเรียนที่ 0** คือระบบที่เปิดให้ทุกคนในวงสั่งงานได้โดยไม่ถามตัวตน
+
+<div class="credit">คู่มือ BENTO Scene บทเรียนที่ 0 และหลักคิดของหนังสือ</div>
+
+---
+
+## ลองเล่น · กรอบสีเหลืองบอกว่าตอนนี้ใครต่อได้
+
+<div class="play">
+<div>
+<div style="overflow:hidden;width:400px;height:240px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/mission_tab_running.webp" alt="แผงต่อบอร์ด กรอบสีเหลือง MQTT เปิดเฉพาะเครื่องนี้ และ IP 127.0.0.1" style="display:block;max-width:none;width:1920px;margin:-147px 0 0 -22px;filter:none"></div>
+<div style="margin-top:12px"><img src="img/guide/e29_share.webp" alt="แผ่นแชร์และจับคู่ ตอนนี้ใช้ได้เฉพาะเครื่องนี้ ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้" style="filter:none;border-radius:8px;border:1px solid #cfd8dc;display:block"></div>
+<div class="credit">ภาพจาก BENTO Scene (ขยายจากหน้าต่างจริง) · คู่มือ BENTO Scene บทเรียนที่ 0</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>อ่าน<b>กรอบสีเหลือง</b>บนแผงต่อบอร์ด: ใครต่อได้ และเข้ารหัสไหม</span></li>
+<li><span>ดูช่อง <b>IP เครื่องนี้</b> ถ้าเป็น <code>127.0.0.1</code> บอร์ดในวงยังต่อไม่ได้</span></li>
+<li><span>กดป้าย <b>เครื่องนี้เท่านั้น</b> อ่านแผ่น <b>แชร์และจับคู่</b> แล้วกด Esc (ยังไม่ต้องตั้งรหัส)</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ตอนนี้ Scene รับเฉพาะเครื่องนี้ ซึ่งปลอดภัยแล้ว ด่าน 4 เราค่อยแชร์แบบ "เฉพาะที่จับคู่"</div>
+<div class="warn">ใช้ Scene บนเครือข่ายห้องแล็บเท่านั้น อย่าเปิดพอร์ตของ Scene ออกอินเทอร์เน็ต</div>
+</div>
+</div>
+
+---
+
+## การ์ดค่า: อ่าน 3 บรรทัด
+
+<div class="cols">
+<div class="c55">
+<div style="display:flex;flex-direction:column;gap:14px;align-items:center">
+<div style="overflow:hidden;width:356px;height:158px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_running.webp" alt="การ์ดถังน้ำ T-1 55 เปอร์เซ็นต์ ส่งทุก 2 วินาทีทาง tiny/tank" style="display:block;max-width:none;width:2640px;margin:-387px 0 0 -1470px;filter:none"></div>
+<div style="overflow:hidden;width:356px;height:150px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/m_tiny_06_run_a_fault_th_dark.webp" alt="การ์ดปั๊มน้ำ P-1 สั่งเปิดแล้ว แต่ปั๊มไม่หมุน" style="display:block;max-width:none;width:2640px;margin:-282px 0 0 -990px;filter:none"></div>
+</div>
+<div class="credit">ภาพจาก BENTO Scene (ขยายจากหน้าต่างจริง) · บน: ปกติ · ล่าง: ระหว่างเหตุปั๊มค้าง</div>
+</div>
+<div>
+<ol class="steps" style="list-style:decimal;padding-left:1.2em;font-size:.9em">
+<li><b>ชื่อกับรหัส</b> ถังน้ำ T-1</li>
+<li><b>ค่าตัวใหญ่กับหน่วย</b> 55 %</li>
+<li><b>เกณฑ์ สถานะ หรือที่มา</b> ส่งทุก 2 วินาทีทาง <code>tiny/tank</code></li>
+</ol>
+<p style="font-size:.85em">แป้น <b>L</b> วน แสดง / เฉพาะค่า / ซ่อน</p>
+<div class="warn">การ์ดแสดงค่าที่ <b>Scene จำลอง</b> ไม่ใช่ค่าที่บอร์ดได้รับ บอร์ดหลุดการ์ดก็ยังขยับ ค่าที่บอร์ดเห็นจริงต้องดูที่จอบอร์ด</div>
+</div>
+</div>
+
+---
+
+## เหตุขัดข้อง: ส่งคำสั่งแล้ว ยังไม่แปลว่าเครื่องทำตาม
+
+<div class="fig"><img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้ ส่งคำสั่ง รอคำตอบ ดูผลจริง" style="max-height:330px;background:#fff"></div>
+
+เหตุ **ปั๊มค้าง ไม่ยอมเดิน**: บอร์ดสั่ง `{"on":1}` แต่ `tiny/tank` ยังส่ง `"pump":0` BENTO App ของเราต้องจับความไม่ตรงนี้ให้ได้
+
+<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 8 (คำสั่งที่ตรวจผลได้) · ส่วนที่ 3 บทที่ 4</div>
+
+---
+
+## ลองเล่น · เล่นเหตุปั๊มค้าง แล้วรีเซ็ต
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/guide/m_tiny_06_run_a_fault_th_dark.webp" alt="Scene ระหว่างเหตุปั๊มค้าง ปุ่มเหตุสีแดง หัวแผงเขียนเปิดอยู่ ปั๊มค้าง ไม่ยอมเดิน" style="max-height:250px"></div>
+<div style="overflow:hidden;width:576px;height:192px;border-radius:10px;border:1px solid #cfd8dc;margin:.3em auto 0"><img src="img/guide/m_tiny_06_run_a_fault_th_dark.webp" alt="แผงเหตุขัดข้องขยาย ปุ่มปั๊มค้างไม่ยอมเดินเป็นสีแดง และปุ่มรีเซ็ตระบบมุมขวาบน" style="display:block;max-width:none;width:1200px;margin:-520px 0 0 -612px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene · ล่างคือแผงเหตุขัดข้องที่ขยายจากภาพบน</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ถังน้ำเล็ก · เปิดสวิตช์ <b>แผงช่าง</b></span></li>
+<li><span>แผง <b>เหตุขัดข้อง</b> กด <b>ปั๊มค้าง ไม่ยอมเดิน</b></span></li>
+<li><span>ดูการ์ดปั๊ม และแถว <code>tiny/tank</code> ในแผงข้อความ ค่าไหนเปลี่ยน</span></li>
+<li><span>กด <b>รีเซ็ตระบบ</b> มุมขวาบนของแผง</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ปุ่มเหตุเปลี่ยนสี หัวแผงเขียน "เปิดอยู่: ปั๊มค้าง ไม่ยอมเดิน" หลังรีเซ็ตทุกปุ่มกลับสีปกติ · ในภาพมีบอร์ดสั่งเปิดอยู่ การ์ดจึงเขียน "สั่งเปิดแล้ว แต่ปั๊มไม่หมุน"</div>
+</div>
+</div>
+
+---
+
+## แผงข้อความ MQTT: ที่แรกที่ต้องดู
+
+<div class="cols">
+<div class="c55">
+<div style="overflow:hidden;width:589px;height:236px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_running.webp" alt="แผงข้อความ MQTT ปุ่มกรอง ทั้งหมด บอร์ด Scene ปุ่มหยุด และแถว tiny/tank" style="display:block;max-width:none;width:1080px;margin:-574px 0 0 -13px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene (ขยายจากหน้าต่างจริง) · คู่มือฯ ส่วนที่ 3 บทที่ 6</div>
+</div>
+<div>
+
+| ปุ่ม | ทำอะไร |
+|---|---|
+| **บอร์ด** | เฉพาะที่บอร์ดส่ง ใช้ตรวจว่าคำสั่งออกจากบอร์ดแล้ว |
+| **Scene** | เฉพาะที่ Scene ส่ง |
+| สองขีด | หยุดรายการไว้อ่าน |
+| คลิกแถว | เปิดข้อความเต็ม กด **คัดลอก** ได้ |
+
+</div>
+</div>
+
+ชื่อคีย์ต้องตรงทุกตัว `level` กับ `Level` คือคนละคีย์ · ข้อความที่ Scene ส่งให้บอร์ดยาวไม่เกิน 255 ไบต์
+
+---
+
+## ภารกิจ คือข้อสอบภาคปฏิบัติที่ Scene ตรวจให้
+
+<div class="fig"><img src="img/guide/mission_levels_th.svg" alt="ภารกิจของถังน้ำเล็กบนแกนระดับน้ำ สามเงื่อนไขที่ต้องผ่านทั้งหมด" style="max-height:330px;background:#fff"></div>
+
+แปลเป็นภาษาคน: น้ำลงถึง 20 % บอร์ดต้องเปิดปั๊มภายใน 30 วินาที ถึง 80 % ต้องปิดภายใน 10 วินาที และห้ามน้ำล้น · เวลาเป็น**วินาทีจริง**
+
+<div class="credit">คู่มือ BENTO Scene ส่วนที่ 3 บทที่ 5 ภารกิจ (ภารกิจของถังน้ำเล็ก)</div>
+
+---
+
+## ลองเล่น · กดเริ่มภารกิจ ตอนที่ยังไม่มีบอร์ด
+
+<div class="play">
+<div>
+<div style="overflow:hidden;width:584px;height:173px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_running.webp" alt="แท็บภารกิจระหว่างตรวจ ข้อ 1 ผ่าน ข้อ 2 รอเงื่อนไข ข้อ 3 เฝ้าดู" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div>
+<div style="overflow:hidden;width:584px;height:214px;border-radius:10px;border:1px solid #cfd8dc;margin-top:10px"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจหลังตรวจ ผ่านครบทุกข้อใน 1 นาที 0 วินาที" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene (ขยายจากหน้าต่างจริง) · บน: กำลังตรวจ · ล่าง: ผ่าน (ตอนมีบอร์ดต่ออยู่)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ</b> → เลือก "เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น"</span></li>
+<li><span>กด <b>เริ่ม</b> ดูแต่ละข้อเปลี่ยนจาก รอเงื่อนไข → กำลังนับ → ผล</span></li>
+<li><span>ทายก่อนว่าไม่มีบอร์ดจะได้ผลอะไร แล้วรอดู</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> <b>ไม่ผ่าน</b> เพราะไม่มีแถว <code>tiny/pump/cmd</code> ภายใน 30 วินาที · ถ้ากดรีเซ็ต หยุดเวลา หรือเปลี่ยนความเร็วกลางทาง จะขึ้น <b>ยังตัดสินไม่ได้</b></div>
+<div class="tip">โค้ดของเราต้องเทียบ <code>&gt;= 80</code> ไม่ใช่ <code>== 80</code> ระดับอาจกระโดดจาก 79 เป็น 83</div>
+</div>
+</div>
+
+---
+
+## ต่อบอร์ดด้วย 5 บรรทัด
+
+<div class="cols">
+<div class="c40">
+<div style="overflow:hidden;width:276px;height:416px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/mission_tab_running.webp" alt="แผงต่อบอร์ด IP เครื่องนี้ พอร์ต MQTT คำนำหน้าหัวข้อ และกล่อง 5 บรรทัดพร้อมปุ่มคัดลอก" style="display:block;max-width:none;width:1380px;margin:-101px 0 0 -16px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene (ขยายจากแผงต่อบอร์ด)</div>
+</div>
+<div>
+
+```python
+SCENE_IP = ""      # ว่าง = SIM ไม่ต่อ
+BROKER = SCENE_IP
+BROKER_PORT = 1884
+PLC_HOST = SCENE_IP
+PLC_PORT = 5020
+PREFIX = "industry/"
+# ^ วางทับด้วยค่าจากแผง ต่อบอร์ด ของ Scene
+```
+
+<div class="anim-in">
+<p>① กดปุ่มคัดลอกในกล่อง 5 บรรทัด แล้ววางทับหัวไฟล์ตัวอย่าง</p>
+<p>② ใช้ค่าจากเครื่องตัวเองเสมอ อย่าลอกตัวเลขในสไลด์</p>
+<p>③ <code>127.0.0.1</code> บนบอร์ดจริงต่อไม่ได้ ระบบที่ไม่มี PLC ได้ <code>PLC_PORT = 0</code></p>
+</div>
+
+</div>
+</div>
+
+<div class="credit">หัวไฟล์ hmi-industry-scene-basic · คู่มือฯ ส่วนที่ 3 บทที่ 7 ต่อบอร์ด</div>
+
+---
+
+## พอร์ตที่ต้องรู้: ใครต่อ Scene ทางไหน
+
+<div class="fig"><img src="img/guide/fnd_ports_th.svg" alt="บอร์ดต่อ MQTT พอร์ต 1883 Emulator ต่อ WebSocket 8083 ที่ /mqtt TLS 8883 Modbus 5020" style="max-height:390px;background:#fff"></div>
+
+เลขในภาพเป็นตัวอย่าง ใช้เลขที่แผงต่อบอร์ดแสดง · Modbus ของ Scene คือ 5020–5029 **ไม่ใช้ 502** · จับคู่บอร์ดใช้พอร์ต **8090**
+
+<div class="credit">คู่มือ BENTO Scene ส่วนที่ 2 "พอร์ตที่แอปใช้"</div>
+
+---
+
+## จับคู่ reTerminal: 4 หน้าจอที่จะเห็น
+
+<div class="cols">
+<div class="c55">
+<div style="overflow:hidden;width:451px;height:455px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/rb_reterminal_local_04.webp" alt="ฟอร์มจับคู่บอร์ด ชื่อบอร์ด ชนิดบอร์ด BENTO บทบาทผู้ควบคุม และหัวข้อที่ให้บอร์ดสั่งงานได้" style="display:block;max-width:none;width:960px;margin:-82px 0 0 -254px;filter:none"></div>
+<div class="credit">ข้อ 2 ฟอร์ม จับคู่บอร์ด · ภาพจาก BENTO Scene (ชื่อในภาพเป็นของเครื่องที่ถ่าย)</div>
+</div>
+<div>
+<div class="anim-in">
+<div style="display:flex;gap:10px;align-items:center;margin:.2em 0"><img src="img/guide/e29_share.webp" alt="ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้" style="width:210px;filter:none;border-radius:6px"><span style="font-size:.7em"><b>1</b> ป้าย เครื่องนี้เท่านั้น → <b>ตั้งรหัสลับแล้วแชร์</b> (≥ 12 ตัว)</span></div>
+<div style="font-size:.7em;margin:.35em 0;padding:.2em .5em;border-left:5px solid #124e78;background:#f4f8fc"><b>2</b> <b>จับคู่บอร์ด</b> ชื่อ <code>ret-07</code> · บอร์ด BENTO · <b>ผู้ควบคุม (สั่งงานได้)</b> · ติ๊กหัวข้อที่โปรแกรมส่ง → <b>สร้างรหัส</b></div>
+<div style="display:flex;gap:10px;align-items:center;margin:.2em 0"><div style="overflow:hidden;width:186px;height:156px;border-radius:6px;flex:0 0 auto"><img src="img/guide/w50_pair_sheet.webp" alt="แผ่นรหัสจับคู่ ใช้ได้อีก 09:55 และคิวอาร์" style="display:block;max-width:none;width:360px;margin:0;filter:none"></div><span style="font-size:.7em"><b>3</b> รหัสใช้ครั้งเดียว ภายใน 10 นาที → พิมพ์ <code>mqtt.pair(...)</code> ที่ TERMINAL</span></div>
+<div style="display:flex;gap:10px;align-items:center;margin:.2em 0"><img src="img/guide/w6_allow_card.webp" alt="การ์ดบอร์ดขอเข้าร่วม ปุ่มรับเข้า" style="width:210px;filter:none;border-radius:6px"><span style="font-size:.7em"><b>4</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อกับ IP → <b>รับเข้า</b></span></div>
+</div>
+<div class="tip">reTerminal ใช้ <code>timeout=120</code> (วินาที) · Eva Kit ใช้ <code>timeout_ms=120000</code> อย่าสลับกัน</div>
+</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene · คู่มือฯ ส่วนที่ 2 "ต่อบอร์ดจริงครั้งแรก" ขั้นที่ 3–5</div>
+
+---
+
+## SIM กับ LIVE: อ่านป้ายมุมจอ
+
+<div class="fig">
+<svg viewBox="0 0 1100 160" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:170px" role="img" aria-label="ป้ายมุมจอเปลี่ยนจาก SIM เป็น LIVE เมื่อต่อ Scene ได้ เป็น STALE เมื่อค่าเก่า และ LOST เมื่อหลุดจาก broker">
+<rect x="30" y="20" width="200" height="72" rx="12" fill="#fff8e1" stroke="#f9a825" stroke-width="3"/><text x="130" y="52" font-size="24" font-weight="700" fill="#8d6e00" text-anchor="middle">SIM</text><text x="130" y="78" font-size="14" fill="#37474f" text-anchor="middle">ยังไม่มี Scene ใช้ค่าจำลอง</text>
+<rect x="310" y="20" width="200" height="72" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/><text x="410" y="52" font-size="24" font-weight="700" fill="#1b5e20" text-anchor="middle">LIVE</text><text x="410" y="78" font-size="14" fill="#37474f" text-anchor="middle">ได้ค่าจริงจาก Scene</text>
+<rect x="590" y="20" width="200" height="72" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="690" y="52" font-size="24" font-weight="700" fill="#e65100" text-anchor="middle">STALE</text><text x="690" y="78" font-size="14" fill="#37474f" text-anchor="middle">ต่ออยู่ แต่ค่าเก่าเกินเวลา</text>
+<rect x="870" y="20" width="200" height="72" rx="12" fill="#ffebee" stroke="#c62828" stroke-width="3"/><text x="970" y="52" font-size="24" font-weight="700" fill="#b71c1c" text-anchor="middle">LOST</text><text x="970" y="78" font-size="14" fill="#37474f" text-anchor="middle">หลุดจาก broker</text>
+<path d="M236 56 H302" stroke="#90a4ae" stroke-width="3"/><path d="M294 49 L304 56 L294 63" fill="none" stroke="#90a4ae" stroke-width="3"/><text x="270.0" y="122" font-size="14" fill="#546e7a" text-anchor="middle">Scene แชร์ + 5 บรรทัดถูก</text>
+<path d="M516 56 H582" stroke="#90a4ae" stroke-width="3"/><path d="M574 49 L584 56 L574 63" fill="none" stroke="#90a4ae" stroke-width="3"/><text x="550.0" y="122" font-size="14" fill="#546e7a" text-anchor="middle">ค่าไม่มาใหม่</text>
+<path d="M796 56 H862" stroke="#90a4ae" stroke-width="3"/><path d="M854 49 L864 56 L854 63" fill="none" stroke="#90a4ae" stroke-width="3"/><text x="830.0" y="122" font-size="14" fill="#546e7a" text-anchor="middle">broker หลุด</text>
+<g><animateMotion dur="8s" repeatCount="indefinite" path="M0 0 H840" keyPoints="0;0;0.333;0.333;0.667;0.667;1;1" keyTimes="0;0.22;0.25;0.47;0.5;0.72;0.75;1" calcMode="linear"/><rect x="22" y="12" width="216" height="88" rx="16" fill="none" stroke="#124e78" stroke-width="5"/></g>
+</svg>
+</div>
+
+<div class="duo">
+<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอตัวอย่างป้าย SIM NO BROKER"><figcaption>ยังไม่วาง 5 บรรทัด: ป้าย <b>SIM</b> ใช้ค่าจำลอง ลองต่อใหม่ทุก 10 วินาที</figcaption></figure>
+<figure><img src="img/guide/rb_reterminal_local_09.webp" alt="จอ reTerminal ขึ้น LIVE BENTO Scene และส่งคำเตือนแล้ว"><figcaption>จับคู่แล้ว: ป้าย <b>LIVE</b> ค่ามาจาก Scene และส่งสถานะกลับได้</figcaption></figure>
+</div>
+
+<div class="credit">ภาพจาก BENTO Emulator และจอ reTerminal · draw_link() และ send() ใน hmi-industry-scene-basic</div>
+
+---
+
+## หัวใจของโค้ด: ตัวอย่างรู้เองว่าจับคู่แล้วหรือยัง
+
+<div class="cols">
+<div>
+
+```python
+# link() ใน hmi-industry-scene-basic (ย่อ)
+paired = hasattr(mqtt, "paired") and mqtt.paired()   # ①
+link_id = None if paired else CLIENT
+L["on"] = bool(BROKER) and mqtt.connect(BROKER, BROKER_PORT,
+                                        client_id=link_id)
+if L["on"]:
+    mqtt.subscribe(T_LINE)
+    listen()          # ② อ่านก่อน subscribe ถัดไป
+
+def send():           # ส่งสถานะไป Scene
+    if not L["live"]: # ③ จำลองอยู่ ไม่ส่งค่าจำลอง
+        return
+```
+
+</div>
+<div class="c40">
+<div class="anim-in">
+<p>① จับคู่แล้ว บอร์ดเข้าระบบด้วยชื่อที่จับคู่ไว้ <b>ไม่ต้องแก้บรรทัด <code>mqtt.connect</code></b></p>
+<p>② ช่องรับข้อความมีช่องเดียว อ่านให้ทันก่อน subscribe หัวข้อถัดไป</p>
+<p>③ ยังเป็น SIM อยู่ จะไม่ส่งค่าปลอมไปหลอก Scene</p>
+</div>
+<div class="warn">จับคู่เป็น <b>ผู้อ่านอย่างเดียว</b> จะถูกตัดเมื่อส่งครั้งแรก · การส่งไป <code>gateway/status</code> นับเป็นคำสั่งด้วย</div>
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:50 – 2:20 · ลงสนาม ด่าน 1 → 4 → บอส</div>
+
+# ด่านของวันนี้
+
+<div class="lead">ทำคนเดียวได้ทุกด่าน ติดเกิน 5 นาทีให้ไล่บันไดช่วยเหลือในใบงาน</div>
+
+<div class="flow"><b>ด่าน 1<br>เปิดหน้างาน</b><i>→</i><b>ด่าน 2<br>ทำให้เสีย</b><i>→</i><b>ด่าน 3<br>อ่านภารกิจ</b><i>→</i><b>ด่าน 4<br>จับคู่ reTerminal</b><i>→</i><b>บอส<br>LIVE</b></div>
+
+<div class="budget"><span>ชื่อบอร์ด <b>ret-&lt;เลขโต๊ะ&gt;</b> · <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>ใบงาน <b>sessions/s08-scene-user/</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
+
+---
+
+## สายของฉัน: วันนี้เปิดระบบไหน รันตัวอย่างไหน
+
+| หน้างาน | สาย · ระบบใน Scene | <span class="dev ret">reTerminal</span> (บอส) | <span class="dev eva">Eva Kit</span> (ลับ) |
+|---|---|---|---|
+| <img src="img/guide/w7_30_track_factory.webp" alt="ระบบส่วนเครื่องจักรโรงงานใน Scene" style="height:56px;filter:none"> | โรงงาน `industry/` `machine_control/` | `hmi-industry-scene-basic` · `hmi-machine-control-scene-basic` | `hmi-machine-control-scene-basic` · `hmi-ai-machine-vibration` |
+| <img src="img/guide/w7_31_track_farm.webp" alt="ระบบฟาร์มผักใน Scene" style="height:56px;filter:none"> | ฟาร์ม `farm/` | `hmi-farm-scene-basic` | `hmi-farm-fish-pond` (ไม่ต่อ Scene) |
+| <img src="img/guide/p7_elder-care_done.webp" alt="ระบบบ้านพักผู้สูงอายุใน Scene" style="height:56px;filter:none"> | ดูแลคน `elder/` `healthcare/` `medical_devices/` | `hmi-elder-care-scene-basic` · `hmi-healthcare-scene-basic` · `hmi-medical-devices-scene-basic` | `hmi-elder-care-scene-basic` |
+| <img src="img/guide/w7_32_track_home.webp" alt="ระบบบ้านโซลาร์และแบตเตอรี่ใน Scene" style="height:56px;filter:none"> | อาคาร `building/` `energy/` `city/` `environment/` `dc/` | `hmi-<ชุด>-scene-basic` ของระบบนั้น | ตัวเดียวกัน |
+| <img src="img/guide/w7_35_track_shop.webp" alt="ระบบศูนย์กระจายสินค้าใน Scene" style="height:56px;filter:none"> | คลัง/ร้าน `logistics/` `security/` `pos/` `fuelstation/` | `hmi-<ชุด>-scene-basic` ของระบบนั้น | ตัวเดียวกัน |
+
+<div class="no">ไม่ใช้ทำด่าน: <code>hmi-industry-scene-mid</code> · <code>hmi-weather-scene-basic</code> · <code>hmi-pet-scene-basic</code> · ชุดฟาร์มบน Eva Kit · <code>hmi-healthcare-scene-basic</code> บน Eva Kit</div>
+
+---
+
+## ด่าน 1 อุ่นเครื่อง · เปิดหน้างานของฉัน
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/guide/m_tiny_02_choose_tiny_tank_th_dark.webp" alt="รายการเปลี่ยนระบบพร้อมช่องค้นหา พิมพ์ชื่อระบบแล้วคลิก"></div>
+<div class="credit">ภาพจาก BENTO Scene · กด เปลี่ยนระบบ แล้วพิมพ์ชื่อระบบในช่องค้นหา (ไทยหรืออังกฤษก็ได้)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ตรวจลายนิ้วมือไฟล์ <code>shasum -a 256</code> เทียบ <code>SHA256SUMS</code> ให้ตรงทุกหลัก (ติดตั้งแล้วข้ามได้)</span></li>
+<li><span>เปิด Scene → <b>เปลี่ยนระบบ</b> → ระบบของสายตัวเอง</span></li>
+<li><span>แผงต่อบอร์ด อ่าน <b>คำนำหน้าหัวข้อ</b> เช่น <code>elder/</code></span></li>
+<li><span>ชี้เมาส์ที่อุปกรณ์ 3 ชิ้น อ่านการ์ดค่า 3 บรรทัด</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> บอกโค้ชได้ว่าคำนำหน้าหัวข้อคืออะไร และการ์ดทั้ง 3 ใบเขียนอะไร (ชื่อ ค่า เกณฑ์)</div>
+</div>
+</div>
+
+<div class="tip">① การ์ดหายหมด = กดแป้น L ② ค่าไม่ขยับ = เวลาในระบบหยุด กดปุ่ม เล่น ในกลุ่มความเร็ว ③ macOS ไม่ยอมเปิด: System Settings › Privacy &amp; Security › Open Anyway</div>
+
+---
+
+## ด่าน 2 ทำให้หน้างานเสีย · เล่นเหตุแล้วรีเซ็ต
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/guide/m_tiny_05_watch_the_mqtt_log_th_dark.webp" alt="แผงข้อความ MQTT และแผงเหตุขัดข้องเปิดอยู่"></div>
+<div class="credit">ภาพจาก BENTO Scene · แผงข้อความ MQTT (ล่างซ้าย) และแผงเหตุขัดข้อง (ล่างขวา)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิดสวิตช์ <b>แผงช่าง</b></span></li>
+<li><span>แผงข้อความ กดตัวกรอง <b>Scene</b> คลิกแถวหนึ่ง จด topic 1 ตัว คีย์ 2 คีย์</span></li>
+<li><span>กดเหตุขัดข้อง 1 ปุ่มของระบบตัวเอง ดูการ์ดแดง และค่าในแถว topic เดิม</span></li>
+<li><span>กด <b>รีเซ็ตระบบ</b></span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> สมุดมี <code>เหตุ __ → topic __ คีย์ __ เปลี่ยนจาก __ เป็น __</code> และระบบกลับปกติหลังรีเซ็ต</div>
+</div>
+</div>
+
+<div class="tip">① ไม่เห็นแผงล่าง = สวิตช์แผงช่างยังปิด ② รายการไม่เลื่อน = ปุ่มสองขีดค้าง ③ เลือกเหตุที่มีคำว่า ต่ำ สูง หรือ ค้าง จะเห็นตัวเลขชัดที่สุด</div>
+
+---
+
+## ด่าน 3 อ่านโจทย์ของกรรมการ · ภารกิจ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/guide/dc_missions.webp" alt="แท็บภารกิจของระบบศูนย์ข้อมูล เห็นภารกิจแรกสามข้อ"></div>
+<div class="credit">ภาพจาก BENTO Scene · แท็บภารกิจของระบบศูนย์ข้อมูล (ของคุณคือระบบของสายตัวเอง)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ</b> เลือก 1 ข้อของระบบตัวเอง</span></li>
+<li><span>อ่าน start · expect · within · never</span></li>
+<li><span>เขียนเป็นภาษาคน 3 บรรทัด แบบถังน้ำเล็ก</span></li>
+<li><span>กด <b>เริ่ม</b> ตอนยังไม่มีบอร์ด แล้วดูผล</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> มีภาษาคน 3 บรรทัด และอธิบายได้ว่าทำไมขึ้น <b>ไม่ผ่าน</b> และ <b>ยังตัดสินไม่ได้</b> ต่างจาก ไม่ผ่าน อย่างไร</div>
+</div>
+</div>
+
+<div class="tip">① <code>within</code> เป็นวินาทีจริง ไม่ขึ้นกับความเร็วของระบบ ② ภารกิจส่วนใหญ่ตรวจคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code></div>
+
+---
+
+## ด่าน 4 พาจอหน้างานเข้าระบบ · จับคู่ reTerminal
+
+<div class="play">
+<div>
+<div style="overflow:hidden;width:600px;height:340px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/rb_reterminal_local_04.webp" alt="ฟอร์มจับคู่บอร์ด บทบาทผู้ควบคุม และหัวข้อที่ให้บอร์ดสั่งงานได้ พร้อมปุ่มสร้างรหัส" style="display:block;max-width:none;width:1272px;margin:-318px 0 0 -350px;filter:none"></div>
+<div class="credit">ข้อ 2 ภาพจาก BENTO Scene (ขยายจากฟอร์ม จับคู่บอร์ด) · หัวข้อในภาพเป็นของระบบสภาพอากาศ ของคุณคือ &lt;คำนำหน้า&gt;gateway/status</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>แชร์ Scene ด้วยรหัสลับ ≥ 12 ตัว (เก็บไว้เอง ห้ามจดลงไฟล์ที่ส่งงาน)</span></li>
+<li><span><b>จับคู่บอร์ด</b> <code>ret-&lt;เลขโต๊ะ&gt;</code> · <b>ผู้ควบคุม</b> · ติ๊ก <code>&lt;คำนำหน้า&gt;gateway/status</code> → <b>สร้างรหัส</b></span></li>
+<li><span>BENTO IDE → Connect reTerminal (PIN) → TERMINAL → <code>mqtt.pair(..., timeout=120)</code></span></li>
+<li><span>Scene → <b>รับเข้า</b></span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ชื่อ <code>ret-&lt;เลขโต๊ะ&gt;</code> ขึ้นใน <b>บอร์ดและเบราว์เซอร์ที่จับคู่แล้ว</b> และ TERMINAL แสดงผลที่มี <code>device_id</code></div>
+</div>
+</div>
+
+<div class="tip">① <code>cannot reach</code> = Wi-Fi คนละวง หรือไฟร์วอลล์ Mac ② รหัสหมดอายุ = สร้างรหัสใหม่ ③ reTerminal ใช้ <code>timeout=</code> (วินาที) อย่าสลับกับ Eva Kit</div>
+
+---
+
+## ด่านบอส (ระดับ 5) · จอหน้างานของฉันขึ้น LIVE
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic สายบรรจุขวด PET" style="max-height:215px"></div>
+<div class="shot"><img src="img/guide/rb_reterminal_local_10.webp" alt="Scene ตอนบอร์ดจับคู่แล้วต่ออยู่ และภารกิจผ่านครบทุกข้อ" style="max-height:215px"></div>
+<div class="credit">บน: ภาพจาก BENTO Emulator (ยังเป็น SIM) · ล่าง: ภาพจาก BENTO Scene บอร์ดจับคู่แล้ว ภารกิจผ่าน (ระบบสภาพอากาศในคู่มือ)</div>
+</div>
+<div>
+<p><b>เปิด</b> <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของสายตัวเอง</p>
+<ol class="steps">
+<li><span>วาง 5 บรรทัดจากแผงต่อบอร์ดทับหัวไฟล์ (ไม่แก้ <code>mqtt.connect</code>)</span></li>
+<li><span><b>Program to Device</b> ลง reTerminal รอ <b>SIM → LIVE</b></span></li>
+<li><span>แตะ <b>ส่งสถานะ</b> → แผงข้อความ ตัวกรอง <b>บอร์ด</b></span></li>
+<li><span>เล่นเหตุจากด่าน 2 ดูว่าจอเปลี่ยนตามไหม แล้วรีเซ็ต</span></li>
+</ol>
+<div class="boss"><b>ผ่านเมื่อ (โค้ชเห็นครบ 3):</b> ป้าย LIVE บนจอ · ชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> ในแผงต่อบอร์ด · แถว <code>gateway/status</code> ที่มาจากบอร์ด</div>
+</div>
+</div>
+
+<div class="tip">① ค้าง SIM = 5 บรรทัดยังเก่า หรือ Scene ยังไม่แชร์ ② หลุดตอนแตะส่งสถานะ = จับคู่ไม่ใช่ผู้ควบคุม หรือไม่ได้ติ๊ก <code>gateway/status</code> ③ ดูใบงานข้อ 8</div>
+
+---
+
+## ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+
+<div class="cols">
+<div>
+<div class="shot"><img src="img/guide/rb_eva_local_03.webp" alt="แผงต่อบอร์ดของ Scene มีบอร์ดสองตัวขึ้นพร้อมกัน" style="max-height:250px"></div>
+<div class="quest"><b class="lv">ลับ 1</b> <span class="dev eva">Eva Kit</span> เข้าหน้างานด้วย · ตัวอย่างช่อง Eva Kit ของสาย พิมพ์ <code>SCENE_IP</code> กับ <code>PREFIX</code> แก้ <code>CLIENT</code> ไม่ให้ซ้ำ (≤ 23 ตัว) แล้วลอง <code>mqtt.pair(..., timeout_ms=120000)</code><br><b>ผ่านเมื่อ:</b> บอร์ดสองตัวขึ้นในรายการพร้อมกัน</div>
+</div>
+<div>
+<div style="overflow:hidden;width:508px;height:186px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อ" style="display:block;max-width:none;width:1200px;margin:-640px 0 0 -680px;filter:none"></div>
+<div class="quest"><b class="lv">ลับ 2</b> <span class="dev scene">Scene</span> ให้กรรมการตัดสิน · กด เริ่ม ภารกิจจากด่าน 3 ตอน reTerminal LIVE แล้วบอกได้ว่าตัวอย่าง basic ขาดคำเตือนอะไร</div>
+<div class="quest"><b class="lv">ลับ 3</b> ตั้ง ×10 ดูการ์ดกับภารกิจเปลี่ยนอย่างไร เขียน 1 ประโยคว่าทำไมคู่มือให้ตรวจที่ ×1</div>
+</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene · ลับ 1: ถ้าจับคู่ Eva Kit ไม่ได้ จดข้อความที่ขึ้นไว้ แล้วรันต่อด้วยค่าที่พิมพ์เอง บอร์ดสองตัวขึ้นพร้อมกันก็นับว่าผ่าน</div>
+
+---
+
+## ติดขัด? อาการที่เจอบ่อย
+
+<div class="cols">
+<div>
+
+| อาการ | ลองทำ |
+|---|---|
+| IP เครื่องนี้ = `127.0.0.1` | ยังไม่แชร์ → ด่าน 4 ข้อ 1 |
+| ค้าง SIM | 5 บรรทัดยังเก่า · Scene ไม่แชร์ · Wi-Fi คนละวง |
+| แตะส่งสถานะแล้วหลุด | จับคู่เป็นผู้อ่านอย่างเดียว / ไม่ติ๊กหัวข้อ → จับคู่ใหม่ |
+| เปลี่ยนระบบแล้วบอร์ดเงียบ | คำนำหน้าหัวข้อเปลี่ยน → คัดลอก 5 บรรทัดใหม่ |
+| สองบอร์ดผลัดกันหลุด | client id ซ้ำ → แก้ `CLIENT` |
+| `AttributeError` คำว่า pair | อัปเดตแพ็กเกจ BENTO หรือเฟิร์มแวร์ |
+
+</div>
+<div class="c40">
+<div class="shot"><img src="img/guide/w6_locked.webp" alt="Scene ที่แชร์แบบเฉพาะที่จับคู่ ที่อยู่ถูกปิดทับ" style="max-height:250px"></div>
+<div class="credit">ภาพจาก BENTO Scene · แชร์แบบเฉพาะที่จับคู่แล้ว ช่อง IP ไม่ใช่ 127.0.0.1</div>
+<div class="warn">อย่าใส่ IP ที่ไม่มีอยู่จริงในบอร์ด บอร์ดอาจค้างนานตอนต่อ MQTT ปล่อย <code>SCENE_IP = ""</code> ไว้จนกว่า Scene จะแชร์</div>
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">2:35 – 2:45 · Design Thinking</div>
+
+# Empathize อีกรอบ จากมุมของหน้างาน
+
+<div class="lead">รอบนี้ดูจากหน้างานใน Scene ที่เราเล่นเหตุขัดข้องเอง</div>
+
+<div class="files one page">
+<div class="fh">ใบงาน design-thinking/dt-1-empathize_th.md</div>
+<div class="f">1. เลือกคนหน้างาน 1 บทบาท เช่น หัวหน้ากะ ผู้ดูแลเวรดึก เจ้าหน้าที่ศูนย์เมือง พนักงานห้องเย็น</div>
+<div class="f">2. ตอนเล่นเหตุขัดข้อง ถามแทนเขา: รู้ตัวจากอะไร ต้องเดินไปไหน ต้องบอกใครต่อ</div>
+<div class="f">3. เติม Empathy Map อีกชุด (พูด · ทำ · คิด · รู้สึก) แล้วเทียบกับคนที่สัมภาษณ์คาบ 1: เหมือน 1 ข้อ ต่าง 1 ข้อ</div>
+<div class="f">4. ปัญหา MVP ใหม่ 1 ประโยค: "__(คน)__ ต้องรู้ __(อะไร)__ ภายใน __(เวลา)__ เพราะ __(ถ้าไม่รู้จะเกิดอะไร)__"</div>
+</div>
+
+---
+
+## บันทึกการแข่ง #1 (ส่งก่อนคาบ 9)
+
+<div class="cols">
+<div>
+<div class="clip">
+
+**1–2 นาที แนวตั้ง 9:16**
+
+"หน้างานของฉันใน Scene: เหตุขัดข้อง 1 อย่างที่คนหน้างานกลัวที่สุด และจอ reTerminal ของฉันบอกเขาได้หรือยัง"
+
+- reTerminal ของตัวเองขึ้น **LIVE** จริงอย่างน้อย 10 วินาที
+- อธิบายด้วยคำของตัวเอง (ใช้เครื่องมือ AI ช่วยตัดต่อหรือเขียนบทได้)
+- 1 จุดที่ตัวเองค้นพบ เช่น topic ที่ค่าเปลี่ยนเมื่อเกิดเหตุ
+
+</div>
+<div class="warn">อย่าให้เห็นรหัสลับของ Scene รหัสจับคู่ หรือรหัส Wi-Fi ในคลิป</div>
+</div>
+<div class="c40">
+<div class="shot"><img src="img/guide/rb_reterminal_local_09.webp" alt="จอ reTerminal ขึ้น LIVE พร้อมคำเตือน" style="max-height:300px"></div>
+<div class="credit">ภาพแบบนี้คือสิ่งที่ต้องเห็นในคลิป · กติกาเต็ม clips/README_th.md</div>
+</div>
+</div>
+
+---
+
+## สรุปหลังเกม (5 นาที)
+
+```
+s08 | ด่าน _/5 | มั่นใจ _/5 | สาย ____ ระบบ ____ | ติด: ________ | คาบหน้าจะลอง: ________
+```
+
+<div class="cols">
+<div>
+
+**วันนี้ได้อะไร**
+
+<div class="anim-in">
+<p>Scene เป็นหน้างานจำลองที่กดให้เสียได้</p>
+<p>การ์ดแสดงค่าที่ Scene จำลอง ค่าที่บอร์ดเห็นจริงดูจาก<b>ข้อความ MQTT</b></p>
+<p>ภารกิจคือเกณฑ์ผ่านที่เขียนไว้ล่วงหน้า</p>
+<p>Scene รับเฉพาะบอร์ดที่จับคู่ และให้สิทธิ์เท่าที่ติ๊กไว้</p>
+</div>
+
+</div>
+<div class="c45">
+
+**คาบหน้า (คาบ 9)**
+
+ภารกิจระดับกลางของสายตัวเอง แผงรีจิสเตอร์ PLC และปรับ Smart HMI ใน HMI Studio ตามมาตรฐาน 13 ข้อ
+
+<div class="tip">ก่อนคาบหน้า: เปิดแท็บภารกิจของระบบตัวเอง อ่านให้ครบทุกข้อ</div>
+
+</div>
+</div>

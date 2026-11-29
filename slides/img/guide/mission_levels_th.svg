@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="1520" height="680" font-family="IBM Plex Sans Thai, IBM Plex Sans, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#56615b"/></marker><marker id="r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#C8461B"/></marker></defs>
+<text x="24" y="32" font-size="18" font-weight="700" fill="#1c2420" text-anchor="start">ภารกิจของถังน้ำเล็กบนแกนระดับน้ำ</text>
+<rect id="box-bar" x="60" y="60" width="30" height="250" rx="8" fill="#e8f1f8" stroke="#1c2420" stroke-width="1.6"/>
+<text x="75" y="54" font-size="12.5" font-weight="600" fill="#1c2420" text-anchor="middle">ระดับน้ำในถัง</text>
+<text x="52" y="74" font-size="13" font-weight="600" fill="#1c2420" text-anchor="end">100 %</text>
+<rect id="box-r0" x="250" y="52" width="490" height="36" rx="8" fill="#fbeee8" stroke="#C8461B" stroke-width="1.6"/>
+<text x="264" y="75" font-size="13.5" font-weight="700" fill="#1c2420" text-anchor="start">ห้ามถึง 100 % ตลอดภารกิจ</text>
+<line id="conn-0" data-from="box-bar" data-to="box-r0" x1="90" y1="70" x2="245.8" y2="70" stroke="#C8461B" stroke-width="2" marker-end="url(#r)"/>
+<text x="52" y="122" font-size="13" font-weight="600" fill="#1c2420" text-anchor="end">80 %</text>
+<rect id="box-r1" x="250" y="94" width="490" height="48" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="264" y="114" font-size="13.5" font-weight="600" fill="#1c2420" text-anchor="start">ถึง 80 % ขึ้นไป บอร์ดสั่งปิดปั๊มภายใน 10 วินาที</text>
+<text x="264" y="132" font-size="12.5" font-weight="600" fill="#C8461B" text-anchor="start" font-family="IBM Plex Mono, monospace">tiny/pump/cmd  {"on": 0}</text>
+<line id="conn-1" data-from="box-bar" data-to="box-r1" x1="90" y1="118" x2="245.8" y2="118" stroke="#56615b" stroke-width="2" marker-end="url(#a)"/>
+<text x="52" y="266" font-size="13" font-weight="600" fill="#1c2420" text-anchor="end">20 %</text>
+<rect id="box-r2" x="250" y="238" width="490" height="48" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="264" y="258" font-size="13.5" font-weight="600" fill="#1c2420" text-anchor="start">ลงถึง 20 % หรือต่ำกว่า บอร์ดสั่งเปิดปั๊มภายใน 30 วินาที</text>
+<text x="264" y="276" font-size="12.5" font-weight="600" fill="#C8461B" text-anchor="start" font-family="IBM Plex Mono, monospace">tiny/pump/cmd  {"on": 1}</text>
+<line id="conn-2" data-from="box-bar" data-to="box-r2" x1="90" y1="262" x2="245.8" y2="262" stroke="#56615b" stroke-width="2" marker-end="url(#a)"/>
+<text x="24" y="328" font-size="12.5" font-weight="400" fill="#8a4e00" text-anchor="start">เวลา 30 และ 10 วินาทีเป็นวินาทีจริง ไม่ขึ้นกับความเร็วของเวลาในระบบ</text>
+</svg>

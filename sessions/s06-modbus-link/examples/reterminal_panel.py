@@ -1,0 +1,211 @@
+# reterminal_panel.py - จอหน้างาน: reTerminal ฟังค่าจาก Eva Kit แล้วบอกคนหน้างาน
+# คาบ 06 (ใช้ต่อในคาบ 07) · คู่กับ eva_field_node.py บน Eva Kit
+#
+# ใช้กับ : reTerminal (จอ 853x480 เต็มจอ) และ BENTO Emulator
+# แบบ API : ลอกรูปแบบจากตัวอย่างใน Example Explorer
+#           tiny-tank (ui.Arc, ui.Panel เป็นไฟ, mqtt.connect/subscribe/
+#           get_message, ป้าย SIM/LIVE, ต่อใหม่ทุก 10 วินาที, กริด 792x398)
+#           rt-keys-was-pressed (ปุ่ม F1 ของ reTerminal ด้วย gpio.button)
+# ทำอะไร : subscribe bento-esi/eva-<โต๊ะ>/field แสดงระดับ % และปุ่มเรียก
+#           ค่าไม่มาเกิน 6 วินาที = ป้าย "ข้อมูลขาด" ห้ามโชว์ค่าเก่าเหมือนปกติ
+#           แตะ "รับทราบ" หรือกด F1 = ส่ง {"ack": n} ไป bento-esi/eva-<โต๊ะ>/ack
+# MQTT   : ธรรมดา (ไม่เข้ารหัส) ใครก็อ่านได้ ส่งแต่ค่าทดสอบ ห้ามข้อมูลส่วนตัว
+#           reTerminal ไม่มี TLS: MQTTs ทำบนฝั่ง Eva Kit
+
+import time, json, ui
+try:
+    import mqtt
+except ImportError:          # บอร์ดนี้ไม่มี MQTT: ค่าจำลองตลอด
+    mqtt = None
+try:
+    import gpio
+except ImportError:          # ไม่มีปุ่มจริง: ใช้ปุ่มบนจออย่างเดียว
+    gpio = None
+
+# ---- 1) ตั้งค่า (แก้ได้) ----
+BROKER = "broker.hivemq.com" # broker สาธารณะแบบ Smart Farm (ว่าง = SIM ไม่ต่อใคร)
+BROKER_PORT = 1883           # บอร์ดใช้ 1883 · ตั้งแต่คาบ 8 ใช้ Scene: SCENE_IP พอร์ต 1884
+PREFIX = "bento-esi/"              # คำนำหน้าทุก topic ของห้องเรา
+DESK = "00"                  # เลขโต๊ะของ Eva Kit ที่จะฟัง (2 หลัก)
+LOW, HIGH = 20, 80           # ต่ำกว่า LOW หรือสูงกว่า HIGH = เตือน
+STALE_MS = 6000              # ไม่มีค่าใหม่นานเท่านี้ = ข้อมูลขาด
+RETRY_MS = 10000             # ต่อไม่ได้: ลองใหม่ทุก 10 วินาที
+
+EVA = "eva-" + DESK
+CLIENT = "bento-esi-ret-" + DESK   # client id ต้องไม่ซ้ำใครในห้อง (ไม่เกิน 23 ไบต์)
+T_FIELD = PREFIX + EVA + "/field"      # {"dev","n","level","call"}
+T_ACK = PREFIX + EVA + "/ack"          # {"ack": n}
+
+BG, CARD = 0x101C29, 0x182431           # พื้นจอ การ์ด (ธีมมืดหม่น)
+T1, T2, T3 = 0xE7EBEF, 0xA5B2BD, 0x848E9C
+OK, WARN, ALARM = 0x39BA84, 0xFFBA00, 0xFF4163
+OFF_C = 0x5C6670
+
+# ---- 2) ฮาร์ดแวร์ ----
+F1 = None                    # ปุ่ม F1 ใต้จอ reTerminal (ปุ่มที่ 0)
+if gpio is not None and hasattr(gpio, "num_buttons"):
+    if gpio.num_buttons() > 0:
+        F1 = gpio.button(0)
+
+
+def f1_tapped():             # True ครั้งเดียวต่อการกดหนึ่งครั้ง
+    if F1 is None or not hasattr(F1, "was_pressed"):
+        return False
+    return F1.was_pressed()
+
+
+# ---- 3) สมอง (ตัดสินใจ) ----
+def judge(level, fresh):
+    """-> (คำ, สี) ที่คนหน้างานต้องเห็น"""
+    if not fresh:
+        return "ข้อมูลขาด ไปดูที่หน้างาน", WARN
+    if level < LOW:
+        return "ต่ำเกินเกณฑ์", ALARM
+    if level > HIGH:
+        return "สูงเกินเกณฑ์", ALARM
+    return "ปกติ", OK
+
+
+# ---- 4) หน้าจอ ----
+if hasattr(ui, "mode"):
+    ui.mode(ui.FULLSCREEN)
+W, H = 792, 398
+if hasattr(ui, "width"):
+    W, H = ui.width(), ui.height()
+
+
+def sx(v):                   # x บนกริด 792 เป็น x บนจอจริง
+    return v * W // 792
+
+
+def sy(v):                   # y บนกริด 398 เป็น y บนจอจริง
+    return v * H // 398
+
+
+ui.screen()
+ui.Panel(None, 0, 0, W, H, BG, BG, 0)
+ui.Label("จอหน้างาน: ค่าจาก " + EVA, sx(100), sy(20), value=28, color=T1)
+tag = ui.Label("SIM", sx(680), sy(24), value=20, color=WARN)
+gauge = ui.Arc(None, sx(100), sy(80), sx(220), sx(220), 0x3A7BD5,
+               0, 100, 0)
+pct = ui.Label("--", sx(176), sy(160), value=28, color=T1)
+ui.Label("ระดับ %", sx(170), sy(320), value=20, color=T2)
+state = ui.Label("รอค่าแรก", sx(420), sy(80), value=28, color=T2)
+lamp = ui.Panel(None, sx(420), sy(140), 40, 40, OFF_C, OFF_C, 20, 0)
+word = ui.Label("ปุ่มเรียก: --", sx(480), sy(146), value=20, color=T1)
+btn = ui.Button("รับทราบ", sx(420), sy(200), sx(240), sy(64),
+                0x0079A5, value=20)
+seen = ui.Label(" ", sx(420), sy(290), value=20, color=T3)
+note = ui.Label(" ", sx(420), sy(330), value=20, color=T3)
+
+# ---- 5) โปรแกรมหลัก ----
+V = {"level": 50, "call": 0, "n": 0, "at": time.ticks_ms()}
+L = {"link": False, "live": False, "acks": 0}
+
+
+def link():
+    if mqtt is None or not BROKER:
+        return
+    try:
+        L["link"] = mqtt.connect(BROKER, BROKER_PORT, client_id=CLIENT)
+        if L["link"]:
+            mqtt.subscribe(T_FIELD)
+            note.text("ต่อ broker แล้ว รอ " + EVA)
+    except OSError:          # ต่อ broker ไม่ได้: SIM ต่อไป
+        L["link"] = False
+
+
+def check_link():            # ทุก 1 วินาที: ยังต่ออยู่ไหม
+    if L["link"] and not mqtt.is_connected():
+        L["link"] = False
+        L["live"] = False
+        note.text("broker หลุด จะลองใหม่")
+
+
+def listen():
+    if not L["link"]:
+        return
+    for i in range(6):       # อ่านข้อความที่ค้าง ไม่เกิน 6 ต่อรอบ
+        m = mqtt.get_message()
+        if not m:
+            break
+        try:
+            d = json.loads(m[1])
+        except ValueError:   # ข้อความขาดหรือไม่ใช่ JSON: ข้ามไป
+            continue
+        if m[0] != T_FIELD or not isinstance(d, dict):
+            continue
+        lv = d.get("level")
+        if isinstance(lv, (int, float)):
+            V["level"] = int(lv)
+            V["call"] = 1 if d.get("call") else 0
+            V["n"] = d.get("n", 0)
+            V["at"] = time.ticks_ms()
+            L["live"] = True
+
+
+def simulate():              # ยังไม่มีค่าจริง: Eva จำลอง
+    V["level"] = (V["level"] + 3) % 100
+    V["call"] = 1 if V["level"] > 90 else 0
+    V["at"] = time.ticks_ms()
+
+
+def acknowledge():
+    L["acks"] += 1
+    if L["live"] and L["link"]:
+        try:
+            mqtt.publish(T_ACK, json.dumps({"ack": L["acks"]}))
+            note.text("ส่งรับทราบ #%d ไปที่ %s" % (L["acks"], EVA))
+        except OSError:
+            note.text("ส่งไม่ได้")
+    else:
+        note.text("จำลองอยู่ ไม่ได้ส่งจริง")
+
+
+def draw():
+    age = time.ticks_diff(time.ticks_ms(), V["at"])
+    fresh = age < STALE_MS
+    words, colour = judge(V["level"], fresh)
+    if fresh:
+        gauge.value(V["level"])
+        pct.text("%d %%" % V["level"])
+    else:
+        pct.text("-- %")     # ไม่โชว์ค่าเก่าเหมือนค่าปกติ
+    state.text(words)
+    state.color(colour)
+    lamp.color(ALARM if (fresh and V["call"]) else OFF_C)
+    word.text("ปุ่มเรียก: มีคนกด" if V["call"] else "ปุ่มเรียก: ว่าง")
+    seen.text("ค่าล่าสุดเมื่อ %d วินาทีก่อน" % (age // 1000))
+    if not L["live"]:
+        tag.text("SIM")
+        tag.color(WARN)
+    elif fresh:
+        tag.text("LIVE")
+        tag.color(OK)
+    else:
+        tag.text("ขาด")
+        tag.color(ALARM)
+
+
+link()
+t_draw = time.ticks_ms()
+t_link = t_draw
+while True:
+    now = time.ticks_ms()
+    if mqtt and BROKER and not L["link"]:
+        if time.ticks_diff(now, t_link) >= RETRY_MS:
+            t_link = now
+            link()
+    for e in ui.poll():
+        if e["handle"] == btn.id() and e["type"] == "clicked":
+            acknowledge()
+    if f1_tapped():
+        acknowledge()
+    listen()
+    if time.ticks_diff(now, t_draw) >= 1000:
+        t_draw = now
+        check_link()
+        if not L["live"]:
+            simulate()
+        draw()
+    time.sleep_ms(50)
