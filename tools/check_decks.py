@@ -19,7 +19,7 @@ DEAD_ANIM_RE = re.compile(r"<(?:rect|circle|line|ellipse|polygon|polyline)\b[^>]
 ANIM_RE = re.compile(r'class="[^"]*\banim\b|<animate|<animateMotion|\.gif"')
 LEAKS = [
     (re.compile(r"ide\.tesaiot\.dev|/simulator/", re.I), "internal IDE link"),
-    (re.compile(r"(?<!Device )\bSimulator\b"), "say BENTO Emulator"),
+    (re.compile(r"\bSimulator\b"), "say BENTO Emulator (IDE) or ตัวจำลองอุปกรณ์ (Scene)"),
     (re.compile(r"สำหรับโค้ช|COACH_PLAYBOOK|ก่อนสอน|ยังไม่ทดสอบบนบอร์ด|rc\.\d+"), "instructor-only text"),
     (re.compile(r"\b66\d{6}\b"), "student id"),
     (re.compile(r"2/25\d\d|ภาคเรียน|กลางภาค|ปลายภาค|วันพุธ|13:00–16:00|นิสิต|Short Course"), "course is general: no semester, schedule or university-only words"),
