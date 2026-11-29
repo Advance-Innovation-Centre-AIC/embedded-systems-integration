@@ -82,6 +82,7 @@ h1 { font-size: 23px; line-height: 1.2; font-weight: 700; text-wrap: balance; }
 .chip[data-kind="ok"] { --k: var(--chip-ok); }
 .chip[data-kind="warn"] { --k: var(--chip-warn); }
 .chip[data-kind="bad"] { --k: var(--chip-bad); }
+.chip[hidden] { display: none; }
 .chip[data-kind="ok"]::before { box-shadow: 0 0 0 3px color-mix(in oklab, var(--chip-ok) 30%, transparent); }
 
 /* ===== ป้ายโหมดทดลอง และแถบเตือนอันตราย ===== */

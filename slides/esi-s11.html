@@ -95,7 +95,7 @@
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%81%E0%B8%AD%E0%B8%9B%E0%B8%81%E0%B9%87%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B9%81%E0%B8%84%E0%B9%88%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%AD%E0%B8%B5%E0%B8%81%E0%B8%84%E0%B8%99%E0%B8%82%E0%B8%AD%E0%B8%87-broker-%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A7%E0%B8%81%E0%B8%B1%E0%B8%99">แอปก็เป็นแค่ผู้รับอีกคนของ broker เดียวกัน</h2>
 <div class="fig">
-<svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:415px" role="img" aria-label="Eva Kit ส่ง telemetry ไป broker ของ Scene ซึ่งถ่ายสำเนาให้ reTerminal ทาง TCP และให้แอปทาง WebSocket แอปส่งคำสั่งรับทราบพร้อม id กลับไปที่ Eva Kit แล้วรอ ack ที่ id ตรงกัน">
+<svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:415px" role="img" aria-label="Eva Kit ส่ง telemetry ไป broker ของ Scene ซึ่งถ่ายสำเนาให้แอปทาง WebSocket แอปส่งสำเนาต่อให้ reTerminal ทาง TCP แอปส่งคำสั่งรับทราบพร้อม id กลับไปที่ Eva Kit แล้วรอ ack ที่ id ตรงกัน">
 <defs>
 <g id="s11-et"><rect x="-22" y="-15" width="44" height="30" rx="4" fill="#fff" stroke="#1e88e5" stroke-width="3" /><path d="M-22 -15 L0 3 L22 -15" fill="none" stroke="#1e88e5" stroke-width="3" /></g>
 <g id="s11-ec"><rect x="-22" y="-15" width="44" height="30" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3" /><path d="M-22 -15 L0 3 L22 -15" fill="none" stroke="#ef6c00" stroke-width="3" /></g>
@@ -106,6 +106,7 @@
 <text x="330" y="180" fill="#546e7a">TCP 1884</text>
 <text x="752" y="138" fill="#5e35b1">WebSocket :8084/mqtt</text>
 <text x="752" y="318" fill="#546e7a">TCP 1884</text>
+<text x="752" y="342" font-size="13" fill="#e65100">สำเนาที่แอปส่งต่อ · in/eva</text>
 </g>
 <rect x="20" y="130" width="200" height="150" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4" />
 <rect x="34" y="150" width="96" height="56" rx="6" fill="#0d1117" />
@@ -132,20 +133,20 @@
 <g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.30;0.305;0.375;0.38;1"/><rect x="880" y="118" width="150" height="92" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="2" /><text x="955" y="146" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">ส่ง รับทราบเตือน?</text><text x="955" y="168" font-size="13" fill="#455a64" text-anchor="middle">ไป eva-07 · id 7</text><text x="955" y="196" font-size="15" font-weight="700" fill="#1565c0" text-anchor="middle">ตกลง</text></g>
 <text x="955" y="276" font-size="15" font-weight="700" fill="#37474f" text-anchor="middle">Mobile App</text>
 <rect x="870" y="290" width="170" height="80" rx="14" fill="#e0f2f1" stroke="#00897b" stroke-width="4" />
-<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.24;0.245;0.36;0.365;1"/><rect x="870" y="290" width="170" height="80" rx="14" fill="#c8e6c9" stroke="#2e7d32" stroke-width="4" /></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.35;0.355;0.47;0.475;1"/><rect x="870" y="290" width="170" height="80" rx="14" fill="#c8e6c9" stroke="#2e7d32" stroke-width="4" /></g>
 <text x="955" y="324" font-size="19" font-weight="700" fill="#00695c" text-anchor="middle">reTerminal</text>
 <text x="955" y="350" font-size="14" fill="#37474f" text-anchor="middle">จอหน้างาน</text>
 <g opacity="0"><use href="#s11-et" /><text y="-22" font-size="13" font-family="monospace" fill="#1565c0" text-anchor="middle">{"level":92,"lvl":2}</text><animateMotion dur="12s" repeatCount="indefinite" path="M222 190 H438" keyPoints="0;0;1;1" keyTimes="0;0.03;0.12;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.12;0.125;1"/></g>
 <g opacity="0"><use href="#s11-et" /><animateMotion dur="12s" repeatCount="indefinite" path="M662 170 L868 128" keyPoints="0;0;1;1" keyTimes="0;0.14;0.24;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.135;0.14;0.24;0.245;1"/></g>
-<g opacity="0"><use href="#s11-et" /><animateMotion dur="12s" repeatCount="indefinite" path="M662 250 L868 330" keyPoints="0;0;1;1" keyTimes="0;0.14;0.24;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.135;0.14;0.24;0.245;1"/></g>
+<g opacity="0"><use href="#s11-et" /><animateMotion dur="12s" repeatCount="indefinite" path="M662 250 L868 330" keyPoints="0;0;1;1" keyTimes="0;0.25;0.35;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.245;0.25;0.35;0.355;1"/></g>
 <g opacity="0"><use href="#s11-ec" /><text y="-22" font-size="13" font-family="monospace" fill="#e65100" text-anchor="middle">{"cmd":"ack","id":7}</text><animateMotion dur="12s" repeatCount="indefinite" path="M868 150 L662 192" keyPoints="0;0;1;1" keyTimes="0;0.38;0.46;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.375;0.38;0.46;0.465;1"/></g>
 <g opacity="0"><use href="#s11-ec" /><animateMotion dur="12s" repeatCount="indefinite" path="M438 205 H222" keyPoints="0;0;1;1" keyTimes="0;0.48;0.56;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.475;0.48;0.56;0.565;1"/></g>
 <g opacity="0"><use href="#s11-ea" /><text y="26" font-size="13" font-family="monospace" fill="#2e7d32" text-anchor="middle">{"id":7,"ok":1}</text><animateMotion dur="12s" repeatCount="indefinite" path="M222 226 H438" keyPoints="0;0;1;1" keyTimes="0;0.62;0.70;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.615;0.62;0.70;0.705;1"/></g>
 <g opacity="0"><use href="#s11-ea" /><animateMotion dur="12s" repeatCount="indefinite" path="M662 210 L868 170" keyPoints="0;0;1;1" keyTimes="0;0.72;0.80;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.715;0.72;0.80;0.805;1"/></g>
-<g font-size="15" fill="#37474f" font-family="monospace"><use href="#s11-et" x="40" y="408" /><text x="72" y="413">…/device/eva-07/telemetry</text><use href="#s11-ec" x="400" y="408" /><text x="432" y="413">…/cmd</text><use href="#s11-ea" x="560" y="408" /><text x="592" y="413">…/ack (id ต้องตรงกับคำสั่ง)</text></g>
+<g font-size="15" fill="#37474f" font-family="monospace"><use href="#s11-et" x="40" y="408" /><text x="72" y="413">…/dev/eva-07/telemetry</text><use href="#s11-ec" x="400" y="408" /><text x="432" y="413">…/cmd</text><use href="#s11-ea" x="560" y="408" /><text x="592" y="413">…/ack (id ต้องตรงกับคำสั่ง)</text></g>
 </svg>
 </div>
-<p>บอร์ดคุยกับ broker ทาง TCP แต่เบราว์เซอร์คุยได้แค่ WebSocket จึงต่อพอร์ต MQTT + 6200 ที่ <code>/mqtt</code></p>
+<p>บอร์ดคุยกับ broker ทาง TCP แต่เบราว์เซอร์คุยได้แค่ WebSocket จึงต่อพอร์ต MQTT + 6200 ที่ <code>/mqtt</code> · reTerminal ฟังหัวข้อของ Eva Kit ตรง ๆ ไม่ได้ แอปบนโน้ตบุ๊ก Scene จึงส่งสำเนาให้ที่ <code>dev/ret-07/in/eva</code></p>
 <div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 2 และบทที่ 7 · หัวข้อตามสัญญาคาบ 10</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="8" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="33" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -172,7 +173,7 @@
 <h2 id="%E0%B9%80%E0%B8%9A%E0%B8%A3%E0%B8%B2%E0%B8%A7%E0%B9%8C%E0%B9%80%E0%B8%8B%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%84%E0%B8%94%E0%B9%89-4-%E0%B8%97%E0%B8%B2%E0%B8%87-%E0%B8%A2%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B9%84%E0%B8%81%E0%B8%A5-%E0%B8%A2%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B8%84%E0%B8%99%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%A1%E0%B8%B2%E0%B8%81">เบราว์เซอร์ต่อได้ 4 ทาง ยิ่งไกล ยิ่งมีคนอ่านได้มาก</h2>
 <div class="cards anim-in">
 <div class="card" style="background:#546e7a"><b>demo</b>ไม่ต่อเน็ต ค่าปลอม<br /><code style="color:#fff;background:rgba(0,0,0,.25)">?mode=demo</code><br /><br />ใครอ่านได้: <b style="display:inline">ไม่มี</b><div style="height:8px;width:6%;background:#fff;border-radius:4px;margin-top:8px"></div></div>
-<div class="card" style="background:#5e35b1"><b>scene</b>Scene บนเครื่องนี้<br /><code style="color:#fff;background:rgba(0,0,0,.25)">ws://localhost:8084/mqtt</code><br /><br />ใครอ่านได้: <b style="display:inline">คนในเครื่องนี้</b><div style="height:8px;width:30%;background:#fff;border-radius:4px;margin-top:8px"></div></div>
+<div class="card" style="background:#5e35b1"><b>scene</b>Scene บนเครื่องนี้<br /><code style="color:#fff;background:rgba(0,0,0,.25)">ws://127.0.0.1:8084/mqtt</code><br /><br />ใครอ่านได้: <b style="display:inline">คนในเครื่องนี้</b><div style="height:8px;width:30%;background:#fff;border-radius:4px;margin-top:8px"></div></div>
 <div class="card" style="background:#ef6c00"><b>bridge</b>สะพานของ Scene ไป broker สาธารณะ<br /><code style="color:#fff;background:rgba(0,0,0,.25)">bento/&lt;รหัสกลุ่ม&gt;/</code><br /><br />ใครอ่านได้: <b style="display:inline">ใครรู้รหัสกลุ่ม</b><div style="height:8px;width:65%;background:#fff;border-radius:4px;margin-top:8px"></div></div>
 <div class="card" style="background:#c62828"><b>public</b>ทดสอบกับ BENTO Emulator<br /><code style="color:#fff;background:rgba(0,0,0,.25)">wss://broker.hivemq.com:8884/mqtt</code><br /><br />ใครอ่านได้: <b style="display:inline">ใครก็ได้</b><div style="height:8px;width:100%;background:#fff;border-radius:4px;margin-top:8px"></div></div>
 </div>
@@ -227,7 +228,7 @@
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/course/app-footer.webp" alt="ท้ายแอป บรรทัดฟัง elder/device/eva-07/telemetry และ ack สั่งที่ cmd" /><figcaption>ท้ายแอป: ฟังอะไร สั่งที่ไหน</figcaption></figure>
+<figure><img src="img/course/app-footer.webp" alt="ท้ายแอป บรรทัดฟัง elder/dev/eva-07/telemetry และ ack สั่งที่ cmd" /><figcaption>ท้ายแอป: ฟังอะไร สั่งที่ไหน</figcaption></figure>
 <figure><img src="img/guide/bs_log_row.webp" alt="BENTO Scene เปิดกล่องข้อความหนึ่งแถว เห็นหัวข้อและ JSON" /><figcaption>Scene: คลิกแถว เห็นหัวข้อ + JSON</figcaption></figure>
 </div>
 <div class="credit">ภาพจากแม่แบบ Mobile App และ BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 3</div>
@@ -236,7 +237,7 @@
 <ol class="steps">
 <li><span>เลื่อนลงท้ายแอป อ่านบรรทัด <b>ฟัง … สั่งที่ …</b></span></li>
 <li><span>Scene → แผง <b>ข้อความ MQTT</b> คลิกแถว telemetry ของ Eva Kit</span></li>
-<li><span>เทียบหัวข้อทีละตัวอักษร: คำนำหน้า <code>device/</code> ชื่อบอร์ด</span></li>
+<li><span>เทียบหัวข้อทีละตัวอักษร: คำนำหน้า <code>dev/</code> ชื่อบอร์ด</span></li>
 <li><span>หาคีย์ใน JSON ที่ตรงกับ <code>VALUE_KEY</code></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ตรงทุกตัวอักษร ค่าจึงขึ้นจอ · ต่างแม้ตัวเดียว แอปเงียบ ไม่มีใครเตือน</div>
@@ -394,6 +395,7 @@
   <span class="hljs-attr">TITLE</span>: <span class="hljs-string">&quot;หน้างานของฉัน&quot;</span>,   <span class="hljs-comment">// ① ชื่อบนหัวแอป</span>
   <span class="hljs-attr">PREFIX</span>: <span class="hljs-string">&quot;elder/&quot;</span>,         <span class="hljs-comment">// ② คำนำหน้าของระบบใน Scene มี / ปิดท้าย</span>
   <span class="hljs-attr">DEVICE</span>: <span class="hljs-string">&quot;eva-07&quot;</span>,         <span class="hljs-comment">// ② ชื่อบอร์ด (เลขโต๊ะ)</span>
+  <span class="hljs-attr">RET</span>: <span class="hljs-string">&quot;ret-07&quot;</span>, <span class="hljs-attr">RELAY</span>: <span class="hljs-literal">true</span>, <span class="hljs-comment">// โหมด scene: ส่งต่อให้ reTerminal</span>
   <span class="hljs-attr">VALUE_KEY</span>: <span class="hljs-string">&quot;level&quot;</span>,       <span class="hljs-comment">// ③ คีย์ใน telemetry ต้องตรงกับ Eva Kit</span>
   <span class="hljs-attr">VALUE_TH</span>: <span class="hljs-string">&quot;ค่าที่วัด&quot;</span>, <span class="hljs-attr">UNIT</span>: <span class="hljs-string">&quot;%&quot;</span>,
   <span class="hljs-attr">THEME</span>: <span class="hljs-string">&quot;care&quot;</span>, <span class="hljs-attr">VISUAL</span>: <span class="hljs-string">&quot;gauge&quot;</span>, <span class="hljs-comment">// สีของหน้างาน · หน้าปัดหรือถัง</span>
@@ -428,9 +430,9 @@
 </div>
 <div>
 <ol class="steps">
-<li><span>แก้ <code>BROKERS.scene.url</code> เช่น <code>ws://localhost:8084/mqtt</code></span></li>
+<li><span>แก้ <code>BROKERS.scene.url</code> เช่น <code>ws://127.0.0.1:8084/mqtt</code></span></li>
 <li><span>Eva Kit รัน <code>s10_eva_field_node.py</code> จนขึ้น LIVE</span></li>
-<li><span>เปิด <code>?mode=scene</code> <b>บนโน้ตบุ๊กที่รัน Scene</b> · หมุนลูกบิด</span></li>
+<li><span>เปิด <code>?mode=scene</code> <b>บนโน้ตบุ๊กที่รัน Scene</b> · หมุนลูกบิด · ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b></span></li>
 <li><span>ดูแถบล่างสุดของ Scene ช่อง <b>เว็บ</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตัวเลขตรงกับจอ Eva Kit ภายใน 5 วินาที · ถอดสาย Eva Kit แล้วขึ้น "ขาดการติดต่อ" ภายใน <code>STALE_S</code> · ช่อง เว็บ เพิ่มขึ้น</div>

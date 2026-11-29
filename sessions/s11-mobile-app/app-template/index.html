@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Mobile App ฝั่งผู้จัดการ (แม่แบบคาบ 11 Embedded Systems Integration)
-  เปิด: index.html?mode=demo  ·  index.html?mode=scene&device=eva-07&prefix=elder/
+  เปิด: index.html?mode=demo  ·  index.html?mode=scene&device=eva-07&prefix=elder/&ret=ret-07
   ตั้งค่าทั้งหมดอยู่บนสุดของ app.js (CONFIG) รวมถึงธีม (THEME) และภาพหลัก (VISUAL)
   หน้าตาอยู่ใน style.css · ห้ามใส่รหัสผ่านหรือข้อมูลส่วนตัวในไฟล์ใด ๆ ของแอปนี้
 -->
@@ -46,6 +46,7 @@
     <div class="chips">
       <span id="conn" class="chip" data-kind="warn">ยังไม่ต่อ</span>
       <span id="board" class="chip" data-kind="warn">รอบอร์ด</span>
+      <span id="relay" class="chip" data-kind="warn" hidden>ส่งต่อให้ reTerminal: ปิด</span>
     </div>
   </div>
 </header>

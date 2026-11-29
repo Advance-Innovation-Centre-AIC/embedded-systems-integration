@@ -4,11 +4,14 @@
 //           เตือนเมื่ออันตราย บอกเมื่อบอร์ดเงียบ และส่งคำสั่งที่ปลอดภัย 1 คำสั่ง (รับทราบ)
 //           พร้อมหน้าต่างยืนยัน แล้วรอคำตอบจากบอร์ด
 // สัญญา   : ตรงกับ sessions/s10-scene-integration/README.md ตาราง 4.1
-//           <PREFIX>device/<DEVICE>/telemetry  บอร์ด -> แอป  {"dev","seq",<VALUE_KEY>,"lvl","alarms"}
-//           <PREFIX>device/<DEVICE>/cmd        แอป -> บอร์ด  {"cmd":"ack","id":n}
-//           <PREFIX>device/<DEVICE>/ack        บอร์ด -> แอป  {"id":n,"ok":0|1,"why":"..."}
+//           <PREFIX>dev/<DEVICE>/telemetry  บอร์ด -> แอป  {"dev","seq",<VALUE_KEY>,"lvl","alarms"}
+//           <PREFIX>dev/<DEVICE>/cmd        แอป -> บอร์ด  {"cmd":"ack","id":n}
+//           <PREFIX>dev/<DEVICE>/ack        บอร์ด -> แอป  {"id":n,"ok":0|1,"why":"..."}
+//           โหมด scene แอปส่งต่อให้ reTerminal (RET) ด้วย ดูส่วน 7:
+//           telemetry -> <PREFIX>dev/<RET>/in/eva · ack -> <PREFIX>dev/<RET>/in/ack
+//           <PREFIX>dev/<RET>/out/cmd -> <PREFIX>dev/<DEVICE>/cmd
 // เปิดแบบนี้: index.html?mode=demo   (ไม่ต่อเน็ต ข้อมูลทดลอง)
-//           index.html?mode=scene&device=eva-07&prefix=elder/
+//           index.html?mode=scene&device=eva-07&prefix=elder/&ret=ret-07
 //           ลองธีมกับภาพหลักโดยไม่แก้ไฟล์: index.html?mode=demo&theme=farm&visual=tank
 // ไม่มีรหัสผ่านในไฟล์นี้ และห้ามใส่ broker สาธารณะใครก็อ่านและส่งได้ ห้ามส่งของลับ
 //
@@ -23,6 +26,8 @@ const CONFIG = {
   TITLE: "หน้างานของฉัน",          // ชื่อบนหัวแอป ใช้คำของหน้างาน
   PREFIX: "elder/",                // คำนำหน้าหัวข้อของระบบใน Scene (มี / ปิดท้าย)
   DEVICE: "eva-07",                // ชื่อบอร์ด Eva Kit (เลขโต๊ะ ไม่ใช่ชื่อจริงหรือรหัสประจำตัว)
+  RET: "ret-07",                   // ชื่อที่จับคู่ของ reTerminal ที่แอปส่งต่อค่าของ Eva Kit ให้
+  RELAY: true,                     // โหมด scene: ส่งต่อข้อความระหว่าง Eva Kit กับ reTerminal (ส่วน 7)
   VALUE_KEY: "level",              // คีย์ใน telemetry ต้องตรงกับฝั่ง Eva Kit
   VALUE_TH: "ค่าที่วัด",             // ชื่อค่าบนจอ
   UNIT: "%",
@@ -45,7 +50,7 @@ const CONFIG = {
     demo: { name: "ทดลอง (ไม่ต่อเน็ต)", url: "", root: "" },
     // Scene บนโน้ตบุ๊กเครื่องนี้: เปิดหน้าแอปจาก http://localhost บนเครื่องที่รัน Scene
     // พอร์ต = พอร์ต MQTT ในแผงต่อบอร์ด + 6200 (เช่น 1884 -> 8084) path /mqtt
-    scene: { name: "Scene บนเครื่องนี้", url: "ws://localhost:8084/mqtt", root: "" },
+    scene: { name: "Scene บนเครื่องนี้", url: "ws://127.0.0.1:8084/mqtt", root: "" },
     // สะพานของ Scene ไป broker สาธารณะ (ตั้งค่า › การเชื่อมต่อ › โบรกเกอร์ภายนอก)
     // ใส่ที่อยู่ wss ของ broker ที่ Scene ตั้งไว้ และรหัสกลุ่ม ต้องตรวจกับหน้าจอ Scene ก่อนใช้
     bridge: { name: "สะพาน Scene → broker สาธารณะ", url: "", root: "bento/<รหัสกลุ่ม>/" },
@@ -70,6 +75,7 @@ function bytes(s) { return new TextEncoder().encode(s).length; }
 const qs = new URLSearchParams(location.search);
 const MODE = (qs.get("mode") in CONFIG.BROKERS) ? qs.get("mode") : CONFIG.DEFAULT_MODE;
 const DEVICE = DEVICE_RE.test(qs.get("device") || "") ? qs.get("device") : CONFIG.DEVICE;
+const RET = DEVICE_RE.test(qs.get("ret") || "") ? qs.get("ret") : CONFIG.RET;
 const PREFIX = PREFIX_RE.test(qs.get("prefix") || "") ? qs.get("prefix") : CONFIG.PREFIX;
 const THEME = THEMES.includes(qs.get("theme")) ? qs.get("theme") : CONFIG.THEME;
 const VISUAL = VISUALS.includes(qs.get("visual")) ? qs.get("visual") : CONFIG.VISUAL;
@@ -103,9 +109,12 @@ function svgEl(tag, attrs, parent) {
 }
 
 // ===== 3) หัวข้อ (สร้างที่เดียว ใช้ทั้งไฟล์) =====================================
+// บอร์ดที่จับคู่กับ Scene มีพื้นที่ของตัวเอง <PREFIX>dev/<ชื่อที่จับคู่>/ ส่งหรือฟังนอกพื้นที่นี้ Scene ตัดทันที
 function topics() {
-  const base = BROKER.root + PREFIX + "device/" + DEVICE + "/";
-  return { tele: base + "telemetry", cmd: base + "cmd", ack: base + "ack" };
+  const eva = BROKER.root + PREFIX + "dev/" + DEVICE + "/";
+  const ret = BROKER.root + PREFIX + "dev/" + RET + "/";
+  return { tele: eva + "telemetry", cmd: eva + "cmd", ack: eva + "ack",
+    retEva: ret + "in/eva", retAck: ret + "in/ack", retCmd: ret + "out/cmd" };
 }
 const T = topics();
 
@@ -126,7 +135,7 @@ function setChip(id, text, kind) {      // kind: ok | warn | bad
   $(id).textContent = text;
   $(id).dataset.kind = kind;
 }
-function setConn(text, kind) { setChip("conn", text, kind); }
+function setConn(text, kind) { setChip("conn", text, kind); setRelay(kind === "ok"); }
 
 function setMsg(text, kind) {
   $("cmdMsg").textContent = text;
@@ -296,6 +305,7 @@ function onMessage(topic, payload) {
   let d = null;
   try { d = JSON.parse(new TextDecoder("utf-8").decode(payload)); } catch (e) { return; }
   if (!d || typeof d !== "object" || Array.isArray(d)) return;
+  relay(topic, payload);                                          // ส่งต่อเฉพาะ JSON ที่อ่านได้
   if (topic === T.tele) onTelemetry(d);
   else if (topic === T.ack) onAck(d);
   else if (CONFIG.SCENE_TOPICS.some((t) => BROKER.root + t === topic)) {
@@ -303,7 +313,32 @@ function onMessage(topic, payload) {
   }
 }
 
-// ===== 7) ต่อ broker ==========================================================
+// ===== 7) ตัวส่งต่อให้ reTerminal (relay) ทำงานเฉพาะโหมด scene ====================
+// reTerminal ฟังได้แค่พื้นที่ของตัวเอง จึงฟังหัวข้อของ Eva Kit ตรง ๆ ไม่ได้
+// แอปนี้เปิดบนโน้ตบุ๊ก Scene ต่อทาง 127.0.0.1 จึงฟังและส่งได้ทุกหัวข้อ เลยรับหน้าที่ส่งต่อ
+// ปิดหน้าแอป = reTerminal ไม่เห็น Eva Kit · ไม่ฟังหัวข้อที่ตัวเองส่ง (กันวนไม่รู้จบ)
+// ห้ามส่งต่อลง dev/<ชื่อ>/status หรือ dev/<ชื่อ>/alert เพราะ Scene อ่านสองหัวข้อนี้เป็นรายงานของบอร์ดเอง
+const RELAY_ON = CONFIG.RELAY && MODE === "scene";
+const RELAY = {                                 // รับจากหัวข้อซ้าย -> ส่งต่อไปหัวข้อขวา
+  [T.tele]: T.retEva,                           // ค่าของ Eva Kit -> reTerminal
+  [T.ack]: T.retAck,                            // คำตอบของ Eva Kit -> reTerminal
+  [T.retCmd]: T.cmd,                            // คำสั่งจาก reTerminal -> Eva Kit
+};
+
+function relay(topic, payload) {
+  if (!RELAY_ON || !(topic in RELAY) || payload.length > CONFIG.MAX_PAYLOAD_B) return;
+  S.client.publish(RELAY[topic], payload, { qos: 0, retain: false });
+  if (topic === T.retCmd) addLog("ส่งต่อคำสั่งจาก " + RET + " ไป " + DEVICE);
+}
+
+function setRelay(live) {                       // ป้ายบนหัวแอป: ตัวส่งต่อทำงานอยู่ไหม
+  if (MODE !== "scene") return;                 // โหมดอื่นไม่ส่งต่อ ป้ายซ่อนไว้
+  $("relay").hidden = false;
+  if (!RELAY_ON) { setChip("relay", "ส่งต่อให้ reTerminal: ปิด", "warn"); return; }
+  setChip("relay", "ส่งต่อให้ reTerminal: เปิด (" + RET + ")", live ? "ok" : "warn");
+}
+
+// ===== 8) ต่อ broker ==========================================================
 function connect() {
   if (MODE === "demo") { startDemo(); return; }
   if (!BROKER.url || BROKER.root.includes("<")) {
@@ -321,7 +356,7 @@ function connect() {
   });
   S.client = c;
   c.on("connect", () => {
-    const list = [T.tele, T.ack].concat(CONFIG.SCENE_TOPICS.map((t) => BROKER.root + t));
+    const list = [T.tele, T.ack].concat(RELAY_ON ? [T.retCmd] : [], CONFIG.SCENE_TOPICS.map((t) => BROKER.root + t));
     c.subscribe(list, { qos: 0 }, (err) => {                        // หัวข้อเต็มทีละหัวข้อ ไม่ใช้ #
       setConn(err ? "subscribe ไม่ได้" : "ต่อแล้ว · " + BROKER.name, err ? "bad" : "ok");
     });
@@ -332,12 +367,13 @@ function connect() {
   c.on("message", onMessage);
 }
 
-// ===== 8) คำสั่งที่ปลอดภัย 1 คำสั่ง: รับทราบ ======================================
+// ===== 9) คำสั่งที่ปลอดภัย 1 คำสั่ง: รับทราบ ======================================
 function sendAck() {
   if (S.pending) { setMsg("รอคำตอบของคำสั่งก่อนหน้าอยู่", "warn"); return; }
   if (Date.now() - S.lastSend < CONFIG.CMD_GAP_MS) { setMsg("ส่งถี่เกินไป รอสักครู่", "warn"); return; }
   if (MODE !== "demo" && !(S.client && S.client.connected)) { setMsg("ยังไม่ได้ต่อ broker ไม่ได้ส่ง", "bad"); return; }
-  const id = S.nextId++;
+  const id = S.nextId;
+  S.nextId = S.nextId % 999 + 1;   // แอปใช้ id 1-999 reTerminal ใช้ 1001 ขึ้นไป คำตอบจึงไม่สลับเจ้าของ
   const obj = { cmd: "ack", id };
   const text = JSON.stringify(obj);
   if (bytes(text) > CONFIG.MAX_PAYLOAD_B) { setMsg("ข้อความยาวเกิน 255 ไบต์", "bad"); return; }
@@ -359,7 +395,7 @@ function sendAck() {
   S.client.publish(T.cmd, text, { qos: 0, retain: false });       // ไม่ retain คำสั่งค้างไว้ใน broker
 }
 
-// ===== 9) โหมดทดลอง: ค่าปลอมที่ดูออกว่าปลอม =========================================
+// ===== 10) โหมดทดลอง: ค่าปลอมที่ดูออกว่าปลอม ========================================
 let demoTick = 0, demoAcked = true;
 function startDemo() {
   setConn("ทดลอง · ข้อมูลปลอม ไม่ได้ต่อบอร์ด", "warn");
@@ -380,7 +416,7 @@ function demoAck(id) {
   setTimeout(() => { demoAcked = true; onAck({ id, ok: 1, why: "acked" }); }, 400);
 }
 
-// ===== 10) เริ่มแอป =========================================================
+// ===== 11) เริ่มแอป =========================================================
 function start() {
   document.documentElement.dataset.theme = THEME;
   for (const u of document.querySelectorAll(".themeUse")) u.setAttribute("href", "#t-" + THEME);
@@ -391,7 +427,8 @@ function start() {
   $("valueName").textContent = CONFIG.VALUE_TH + " (" + CONFIG.UNIT + ")";
   $("unit").textContent = CONFIG.UNIT;
   $("device").textContent = DEVICE + " · " + PREFIX + " · " + BROKER.name;
-  $("topics").textContent = "ฟัง " + T.tele + " และ " + T.ack + " · สั่งที่ " + T.cmd;
+  $("topics").textContent = "ฟัง " + T.tele + " และ " + T.ack + " · สั่งที่ " + T.cmd +
+    (RELAY_ON ? " · ส่งต่อให้ " + RET + " ที่ " + T.retEva + " และ " + T.retAck + " · รับคำสั่งจาก " + T.retCmd : "");
   $("ack").addEventListener("click", sendAck);
   $("notifyBtn").addEventListener("click", () => {
     if (!("Notification" in window)) { setMsg("เบราว์เซอร์นี้ไม่มีการแจ้งเตือน", "warn"); return; }

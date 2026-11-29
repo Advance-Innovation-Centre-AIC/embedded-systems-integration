@@ -11,16 +11,19 @@ PREFIX = "elder/"
 #
 # ทำอะไร   : อ่านค่า 1 ค่าจากบอร์ด (ลูกบิด POTEN แทนเซนเซอร์จริงของสาย)
 #            ตัดสินระดับ ปกติ / เฝ้าระวัง / อันตราย แล้วส่งไป Scene
-#            <PREFIX>device/<DEVICE>/telemetry  ทุก SEND_MS และทันทีเมื่อระดับเปลี่ยน
-#            รับคำสั่งจาก <PREFIX>device/<DEVICE>/cmd แล้วตอบที่ .../ack
+#            <PREFIX>dev/<ชื่อที่จับคู่>/telemetry  ทุก SEND_MS และทันทีเมื่อระดับเปลี่ยน
+#            รับคำสั่งจาก <PREFIX>dev/<ชื่อที่จับคู่>/cmd แล้วตอบที่ .../ack
 #            คำสั่งที่รับ: {"cmd":"ack","id":n} รับทราบเตือน
 #                         {"cmd":"set","warn":n,"id":n} ตั้งเกณฑ์เฝ้าระวังใหม่ 10-90
+# จับคู่    : บทบาท เซนเซอร์ (ส่งค่าอย่างเดียว) ไม่ต้องติ๊กหัวข้อ บอร์ดที่จับคู่ส่งและฟังได้
+#            เฉพาะพื้นที่ของตัวเอง <PREFIX>dev/<ชื่อที่จับคู่>/... ออกนอกพื้นที่นี้ Scene ตัดทันที
+#            reTerminal เห็นค่านี้ผ่านหน้า Mobile App ที่ส่งต่อบนโน้ตบุ๊ก Scene (ใบงานคาบ 10 ข้อ 4.1)
 # ยังไม่มี Scene: ใช้ค่าจากลูกบิดตามปกติ แต่ไม่ต่อ broker ป้าย SIM สีเหลือง
 # เปลี่ยนเป็นของสายตัวเอง: แก้ส่วน 1 (ชื่อค่า หน่วย เกณฑ์) และ read_value() ในส่วน 2
 #
 # อิงตัวอย่างใน Example Explorer (ใช้ API ตามนี้):
 #   hmi-elder-care-scene-basic  5 บรรทัด, link(), listen(), ui.Button + ui.poll()
-#   hmi-ai-machine-vibration    หัวข้อ <PREFIX>device/<id>/..., mqtt.paired()["device_id"]
+#   hmi-ai-machine-vibration    mqtt.paired()["device_id"] = ชื่อที่จับคู่
 #   aiot-s10-08-real-sensor-leaves-the-board  sensors.snapshot()["pot"]["percent"]
 #   aiot-s10-04-subscribe-command             รับคำสั่ง JSON แล้วตรวจก่อนทำ
 #
@@ -71,10 +74,10 @@ L = {"on": False, "live": False, "try": 0, "seq": 0, "sent": 0,
 T = {}                       # ชื่อหัวข้อ สร้างใหม่เมื่อรู้ชื่อที่จับคู่
 
 
-def make_topics(who):        # ทุกหัวข้อ = PREFIX + ... (ห้ามขึ้นต้นด้วย sys/)
-    base = PREFIX + "device/" + who + "/"
+def make_topics(who):        # พื้นที่ของบอร์ดเอง PREFIX + dev/<ชื่อที่จับคู่>/ (ส่งนอกนี้ Scene ตัด)
+    base = PREFIX + "dev/" + who + "/"
     T["tele"] = base + "telemetry"   # บอร์ดส่ง: ค่า ระดับ คำเตือน
-    T["cmd"] = base + "cmd"          # บอร์ดรับ: คำสั่งจาก reTerminal หรือ Mobile App
+    T["cmd"] = base + "cmd"          # บอร์ดรับ: คำสั่งจาก Mobile App (รวมคำสั่งของ reTerminal ที่แอปส่งต่อมา)
     T["ack"] = base + "ack"          # บอร์ดส่ง: ผลของคำสั่ง (id เดียวกับคำสั่ง)
 
 
@@ -132,7 +135,7 @@ def handle(d):  # คำสั่ง JSON -> (ok, เหตุผล) ตรว�
 # ---- 4) หน้าจอ ----
 ui.screen()
 ui.Panel(x=0, y=0, w=800, h=480, color=BG, min=BG, max=1, value=1)
-ui.Label("อุปกรณ์หน้างาน " + DEVICE, x=20, y=12, color=T1, value=24)
+head = ui.Label("อุปกรณ์หน้างาน " + DEVICE, x=20, y=12, color=T1, value=24)
 tag = ui.Label("SIM", x=700, y=12, color=SIM_C, value=24)
 ui.Panel(x=20, y=56, w=360, h=180, color=CARD, min=T2, max=12, value=1)
 ui.Label(VALUE_TH + " (" + UNIT + ")", x=36, y=66, color=T2, value=20)
@@ -206,6 +209,7 @@ def link():  # ต่อ broker (ไม่ติด: ลองใหม่ทุ
         if p and type(p) is dict and p.get("device_id"):
             L["who"] = p["device_id"]
             make_topics(L["who"])
+            show(head, "head", "อุปกรณ์หน้างาน " + L["who"])   # หัวจอบอกชื่อที่จับคู่จริง
             show(topic_lbl, "topic", T["tele"])
         L["on"] = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)
         if L["on"]:
