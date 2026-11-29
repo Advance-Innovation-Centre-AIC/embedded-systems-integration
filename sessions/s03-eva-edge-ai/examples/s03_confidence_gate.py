@@ -25,7 +25,9 @@ except ImportError:          # บอร์ดนี้ไม่มีโมด�
 # ---- 1) ตั้งค่า (แก้ได้) ----
 DEVICE_ID = "eva-00"         # เลขโต๊ะของตัวเอง ห้ามใช้ชื่อจริงหรือรหัสประจำตัว
 # ลองหาโมเดลตามลำดับนี้ ใช้ตัวแรกที่บอร์ดมี (ชื่อต้องตรงเป๊ะ)
-WANT = ("Cough Detection", "Baby Cry Detection", "Motion Detection")
+# AnomalousVibration มีเมื่อติดตั้งจาก Local Edge AI Store แล้ว (สายโรงงาน ย้ายขึ้นไปไว้หน้าสุด)
+WANT = ("Cough Detection", "Baby Cry Detection", "Motion Detection",
+        "AnomalousVibration")
 K, N = 3, 5                  # ยืนยัน = ถึงเกณฑ์ confirm K ครั้งใน N ผลล่าสุด
 DEF_TH = (40, 65, 30)        # enter confirm exit (%) ถ้าโมเดลไม่บอกเกณฑ์ของมันเอง
 POLL_MS = 100                # อ่านผล AI

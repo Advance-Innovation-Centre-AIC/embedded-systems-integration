@@ -844,6 +844,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 </ol>
 </div>
 <div>
+<div class="warn">ข้อตั้งค่าบันทึกความลับลงบอร์ด ทำพร้อมผู้สอนเท่านั้น</div>
 <div class="boss"><b>ผ่านเมื่อ (ทาง B):</b> จอ Eva Kit ขึ้นโหมด <code>serverTLS</code> พอร์ต 8883 และส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง หน้าอุปกรณ์ของ CE เห็นค่าเข้า และตอบครบสามข้อ</div>
 <div class="no">ติดตั้ง CE บน Docker Desktop มาก่อนคาบ RAM ว่างอย่างน้อย 4 GB · ภาพจาก BENTO Emulator ใช้ค่าตั้งเริ่มต้น พอร์ตในภาพจึงไม่ใช่ 8883</div>
 </div>

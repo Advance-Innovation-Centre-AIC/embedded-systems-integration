@@ -96,7 +96,7 @@ def ip_ok():
 ui.screen()
 ui.Label("อุปกรณ์ภาคสนาม " + DEVICE, x=20, y=12, color=COL_TEXT, value=24)
 led_link = ui.Led(x=606, y=12, w=18, h=18, color=COL_OK, value=0)
-lbl_link = ui.Label("SIM", x=628, y=8, color=COL_WARN, value=20)
+lbl_link = ui.Label("SIM", x=636, y=8, color=COL_WARN, value=20)
 ui.Panel(x=20, y=56, w=320, h=150, color=COL_CARD, min=COL_DIM, max=12,
          value=1)
 ui.Label("ระดับ (ลูกบิด POTEN)", x=36, y=68, color=COL_DIM, value=20)
