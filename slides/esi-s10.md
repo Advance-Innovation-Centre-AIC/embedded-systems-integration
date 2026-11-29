@@ -539,20 +539,17 @@ def send(now_too):   # ③ ยังไม่มีค่าแรก = ไม�
 <div>
 
 ```python
-T_EVA = PREFIX + "dev/ret-07/in/eva"       # ค่าจาก Eva Kit (แอปส่งต่อมา)
-T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"  # คำสั่งถึง Eva Kit (แอปส่งต่อไป)
-T_EVA_ACK = PREFIX + "dev/ret-07/in/ack"   # Eva Kit ตอบผล (แอปส่งต่อมา)
+# s10_reterminal_eva_link.py: วางก่อน while True
+T_EVA = PREFIX + "dev/ret-07/in/eva"    # แอปส่งต่อค่า Eva มา
+T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
-# ใน take(topic, d)
-if topic == T_EVA:
-    E["v"] = d.get("level")   # VALUE_KEY เดียวกับฝั่ง Eva
-    E["lvl"] = d.get("lvl")
-    E["at"] = time.ticks_ms()
-
-# ปุ่มรับทราบ (ส่งเมื่อ LIVE เท่านั้น)
-if L["on"]:
-    E["acks"] += 1   # ตัวนับของเราเอง (L["n"] นับ gateway/status)
-    mqtt.publish(T_EVA_CMD, json.dumps({"cmd": "ack", "id": 1000 + E["acks"]}))
+_scene_take = take
+def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ LIVE ของ Scene
+    if topic == T_EVA:
+        E["v"] = d.get("level")
+        E["at"] = time.ticks_ms()
+        return
+    _scene_take(topic, d)  # ข้อความอื่นให้ตัวอย่างเดิมจัดการ
 ```
 
 </div>
@@ -702,7 +699,7 @@ if L["on"]:
 <li><span>โน้ตบุ๊ก Scene เปิดหน้าแอปส่งต่อ <code>?mode=scene&amp;device=eva-07&amp;ret=ret-07</code> ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b></span></li>
 <li><span>reTerminal ไม่ต้องจับคู่ใหม่ · เพิ่ม <code>T_EVA</code> <code>T_EVA_CMD</code> <code>T_EVA_ACK</code> (พื้นที่ <code>dev/ret-07/</code>) การ subscribe, <code>take()</code> และปุ่มรับทราบ</span></li>
 <li><span>วางการ์ดค่าจาก Eva ใน HMI Studio → Generate</span></li>
-<li><span>หมุนลูกบิดถึงอันตราย → แตะรับทราบบน reTerminal</span></li>
+<li><span>วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_reterminal_eva_link.py" target="_blank"><code>s10_reterminal_eva_link.py</code></a> ก่อน <code>while True</code> → หมุนลูกบิดถึงอันตราย → กด <b>F1</b> บน reTerminal</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> การ์ดเปลี่ยนภายใน 5 วินาที · Eva ขึ้น "รับทราบแล้ว" · แผงข้อความมี <code>out/cmd</code> → <code>cmd</code> → <code>ack</code> → <code>in/ack</code> ที่ <code>id</code> ตรงกัน</div>
 </div>
@@ -767,7 +764,7 @@ if L["on"]:
 <ol class="steps">
 <li><span>Scene เดิน · reTerminal LIVE · Eva LIVE (สองชื่อในรายการบอร์ด) · หน้าแอปส่งต่อ <b>เปิด</b></span></li>
 <li><span>เกิดเหตุ 2 ทาง: เหตุขัดข้องใน Scene ที่เห็นผลเร็ว (เช่น ม่านแสง) <b>และ</b>หมุนลูกบิดบน Eva จนอันตราย</span></li>
-<li><span>reTerminal แสดงทั้งสองเหตุ แตะรับทราบ แล้ว Eva ตอบ <code>ack</code></span></li>
+<li><span>reTerminal แสดงทั้งสองเหตุ แตะรับทราบของ Scene และกด F1 ของ Eva แล้ว Eva ตอบ <code>ack</code></span></li>
 <li><span>รีเซ็ตระบบ ทุกจอกลับปกติ · ชี้ใน dt-4 ว่าแต่ละขั้นวิ่งผ่านหัวข้อไหน</span></li>
 </ol>
 <div class="boss"><b>ผ่านเมื่อ:</b> ครบทุกขั้นใน 2 นาที และ dt-4 ข้อ 1, 2 และเช็กลิสต์ v0 ข้อ 1, 2, 3, 5</div>

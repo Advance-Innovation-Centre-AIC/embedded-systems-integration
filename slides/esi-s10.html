@@ -410,20 +410,17 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = mqtt.connect(BROKER, BROKER
 <h2 id="reterminal-%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1-eva-kit-%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%88%E0%B8%AD%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%A1">reTerminal: เพิ่ม Eva Kit เข้าจอเดิม</h2>
 <div class="cols">
 <div>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">T_EVA = PREFIX + <span class="hljs-string">&quot;dev/ret-07/in/eva&quot;</span>       <span class="hljs-comment"># ค่าจาก Eva Kit (แอปส่งต่อมา)</span>
-T_EVA_CMD = PREFIX + <span class="hljs-string">&quot;dev/ret-07/out/cmd&quot;</span>  <span class="hljs-comment"># คำสั่งถึง Eva Kit (แอปส่งต่อไป)</span>
-T_EVA_ACK = PREFIX + <span class="hljs-string">&quot;dev/ret-07/in/ack&quot;</span>   <span class="hljs-comment"># Eva Kit ตอบผล (แอปส่งต่อมา)</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># s10_reterminal_eva_link.py: วางก่อน while True</span>
+T_EVA = PREFIX + <span class="hljs-string">&quot;dev/ret-07/in/eva&quot;</span>    <span class="hljs-comment"># แอปส่งต่อค่า Eva มา</span>
+T_EVA_CMD = PREFIX + <span class="hljs-string">&quot;dev/ret-07/out/cmd&quot;</span>
 
-<span class="hljs-comment"># ใน take(topic, d)</span>
-<span class="hljs-keyword">if</span> topic == T_EVA:
-    E[<span class="hljs-string">&quot;v&quot;</span>] = d.get(<span class="hljs-string">&quot;level&quot;</span>)   <span class="hljs-comment"># VALUE_KEY เดียวกับฝั่ง Eva</span>
-    E[<span class="hljs-string">&quot;lvl&quot;</span>] = d.get(<span class="hljs-string">&quot;lvl&quot;</span>)
-    E[<span class="hljs-string">&quot;at&quot;</span>] = time.ticks_ms()
-
-<span class="hljs-comment"># ปุ่มรับทราบ (ส่งเมื่อ LIVE เท่านั้น)</span>
-<span class="hljs-keyword">if</span> L[<span class="hljs-string">&quot;on&quot;</span>]:
-    E[<span class="hljs-string">&quot;acks&quot;</span>] += <span class="hljs-number">1</span>   <span class="hljs-comment"># ตัวนับของเราเอง (L[&quot;n&quot;] นับ gateway/status)</span>
-    mqtt.publish(T_EVA_CMD, json.dumps({<span class="hljs-string">&quot;cmd&quot;</span>: <span class="hljs-string">&quot;ack&quot;</span>, <span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">1000</span> + E[<span class="hljs-string">&quot;acks&quot;</span>]}))
+_scene_take = take
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">take</span>(<span class="hljs-params">topic, d</span>):        <span class="hljs-comment"># ค่า Eva แยกไว้ ไม่แตะ LIVE ของ Scene</span>
+    <span class="hljs-keyword">if</span> topic == T_EVA:
+        E[<span class="hljs-string">&quot;v&quot;</span>] = d.get(<span class="hljs-string">&quot;level&quot;</span>)
+        E[<span class="hljs-string">&quot;at&quot;</span>] = time.ticks_ms()
+        <span class="hljs-keyword">return</span>
+    _scene_take(topic, d)  <span class="hljs-comment"># ข้อความอื่นให้ตัวอย่างเดิมจัดการ</span>
 </code></pre>
 </div>
 <div class="c40">
@@ -590,7 +587,7 @@ T_EVA_ACK = PREFIX + <span class="hljs-string">&quot;dev/ret-07/in/ack&quot;</sp
 <li><span>โน้ตบุ๊ก Scene เปิดหน้าแอปส่งต่อ <code>?mode=scene&amp;device=eva-07&amp;ret=ret-07</code> ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b></span></li>
 <li><span>reTerminal ไม่ต้องจับคู่ใหม่ · เพิ่ม <code>T_EVA</code> <code>T_EVA_CMD</code> <code>T_EVA_ACK</code> (พื้นที่ <code>dev/ret-07/</code>) การ subscribe, <code>take()</code> และปุ่มรับทราบ</span></li>
 <li><span>วางการ์ดค่าจาก Eva ใน HMI Studio → Generate</span></li>
-<li><span>หมุนลูกบิดถึงอันตราย → แตะรับทราบบน reTerminal</span></li>
+<li><span>วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_reterminal_eva_link.py" target="_blank"><code>s10_reterminal_eva_link.py</code></a> ก่อน <code>while True</code> → หมุนลูกบิดถึงอันตราย → กด <b>F1</b> บน reTerminal</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> การ์ดเปลี่ยนภายใน 5 วินาที · Eva ขึ้น "รับทราบแล้ว" · แผงข้อความมี <code>out/cmd</code> → <code>cmd</code> → <code>ack</code> → <code>in/ack</code> ที่ <code>id</code> ตรงกัน</div>
 </div>
@@ -651,7 +648,7 @@ T_EVA_ACK = PREFIX + <span class="hljs-string">&quot;dev/ret-07/in/ack&quot;</sp
 <ol class="steps">
 <li><span>Scene เดิน · reTerminal LIVE · Eva LIVE (สองชื่อในรายการบอร์ด) · หน้าแอปส่งต่อ <b>เปิด</b></span></li>
 <li><span>เกิดเหตุ 2 ทาง: เหตุขัดข้องใน Scene ที่เห็นผลเร็ว (เช่น ม่านแสง) <b>และ</b>หมุนลูกบิดบน Eva จนอันตราย</span></li>
-<li><span>reTerminal แสดงทั้งสองเหตุ แตะรับทราบ แล้ว Eva ตอบ <code>ack</code></span></li>
+<li><span>reTerminal แสดงทั้งสองเหตุ แตะรับทราบของ Scene และกด F1 ของ Eva แล้ว Eva ตอบ <code>ack</code></span></li>
 <li><span>รีเซ็ตระบบ ทุกจอกลับปกติ · ชี้ใน dt-4 ว่าแต่ละขั้นวิ่งผ่านหัวข้อไหน</span></li>
 </ol>
 <div class="boss"><b>ผ่านเมื่อ:</b> ครบทุกขั้นใน 2 นาที และ dt-4 ข้อ 1, 2 และเช็กลิสต์ v0 ข้อ 1, 2, 3, 5</div>
