@@ -176,7 +176,7 @@ Embedded Systems Integration · คาบ 13 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ตัวอย่างถอยห่างแล้วรีเซ็ต"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>aiot-s12-03-reconnect-backoff</code> แล้วกด Run on Emulator</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ตัวอย่างถอยห่างแล้วรีเซ็ต"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> แล้วกด Run on Emulator</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="beat เดินตามนาฬิกา alert เดินตามเหตุการณ์"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "heartbeat" ก่อน แล้วค่อยเริ่มด่าน 1</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอรอดเน็ตหลุด"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอนี้ตอบคนหน้างานว่า "ค่าเท่าไร" และ "ส่งออกไปแล้วหรือยัง"</figcaption></figure>
 </div>
@@ -270,7 +270,7 @@ Embedded Systems Integration · คาบ 13 / 14
 
 กับดักสองข้อ: <b>ลืมรีเซ็ต</b> หลุดครั้งหน้าเริ่มที่เพดานเลย · <b>ไม่ถอยห่าง</b> บอร์ด 13 ตัวรัว broker พร้อมกันตอน Scene เพิ่งเปิด
 
-<div class="credit">ตัวเลขตามตัวอย่าง aiot-s12-03-reconnect-backoff · เพดานตั้งเองตามที่ผู้ใช้รอได้</div>
+<div class="credit">ตัวเลขตามตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank">aiot-s12-03-reconnect-backoff</a> · เพดานตั้งเองตามที่ผู้ใช้รอได้</div>
 
 ---
 
@@ -279,11 +279,11 @@ Embedded Systems Integration · คาบ 13 / 14
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="สายตอนนี้ online ครั้งถัดไปอีก 2000 ms ลองมาแล้ว 0 ครั้ง กราฟระยะห่าง"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-03-reconnect-backoff</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank">aiot-s12-03-reconnect-backoff</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Example Explorer → <code>aiot-s12-03-reconnect-backoff</code> → Run on Emulator</span></li>
+<li><span>Example Explorer → <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> → Run on Emulator</span></li>
 <li><span>ปิด Scene หรือเราเตอร์ ดูเลข <b>ครั้งถัดไปอีก</b> และ <b>ลองมาแล้ว</b></span></li>
 <li><span>เปิดกลับ ดูป้ายสายเป็น online</span></li>
 <li><span>อ่านกราฟ: เส้นขั้นบันไดคือระยะที่นัดไว้</span></li>
@@ -306,7 +306,7 @@ Embedded Systems Integration · คาบ 13 / 14
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="beat 2 alert 1 กลั้นไว้ 1" style="max-height:280px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-04-heartbeat-and-alert · แนวคิด "ส่งว่ายังอยู่" จากคอร์ส Smart Farm คาบพิเศษ</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank">aiot-s12-04-heartbeat-and-alert</a> · แนวคิด "ส่งว่ายังอยู่" จากคอร์ส Smart Farm คาบพิเศษ</div>
 </div>
 </div>
 
@@ -317,11 +317,11 @@ Embedded Systems Integration · คาบ 13 / 14
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="สถานะ OK ค่า 1.0 beat 2 alert 1 กลั้นไว้ 1 แถบถึง heartbeat ใบถัดไป"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-04-heartbeat-and-alert (ไฟล์นี้ไม่ต่อเน็ต)</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank">aiot-s12-04-heartbeat-and-alert</a> (ไฟล์นี้ไม่ต่อเน็ต)</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Run <code>aiot-s12-04-heartbeat-and-alert</code> บน Emulator</span></li>
+<li><span>Run <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a> บน Emulator</span></li>
 <li><span>ดูแถบ <b>ถึง heartbeat ใบถัดไป</b> เต็มแล้ว beat เพิ่ม 1</span></li>
 <li><span>ดู <b>alert</b> ขึ้นเฉพาะตอนค่าข้ามเส้นแดง ข้ามซ้ำเร็วไปจะถูก <b>กลั้นไว้</b></span></li>
 <li><span>ถามตัวเอง: ถ้า beat หยุด ฝั่งรับควรรอนานเท่าไรก่อนขึ้น "Eva เงียบ"</span></li>
@@ -350,14 +350,14 @@ Embedded Systems Integration · คาบ 13 / 14
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="net online ส่งไม่ออก 0"><figcaption><code>aiot-s12-05-hmi-survives-offline</code></figcaption></figure>
-<figure><img src="img/ex/aiot-s09-06-link-panel-hmi.webp" alt="LINK STATUS SSID ping 24 ms ปกติ อัปเดตทุก 1 วินาที"><figcaption>ป้ายลิงก์ <code>aiot-s09-06-link-panel-hmi</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="net online ส่งไม่ออก 0"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline" target="_blank"><code>aiot-s12-05-hmi-survives-offline</code></a></figcaption></figure>
+<figure><img src="img/ex/aiot-s09-06-link-panel-hmi.webp" alt="LINK STATUS SSID ping 24 ms ปกติ อัปเดตทุก 1 วินาที"><figcaption>ป้ายลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s09-06-link-panel-hmi" target="_blank"><code>aiot-s09-06-link-panel-hmi</code></a></figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Run <code>aiot-s12-05-hmi-survives-offline</code> ลากสไลเดอร์ ดูสองเส้น</span></li>
+<li><span>Run <a href="https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline" target="_blank"><code>aiot-s12-05-hmi-survives-offline</code></a> ลากสไลเดอร์ ดูสองเส้น</span></li>
 <li><span>ปิด Wi-Fi หรือเราเตอร์ แล้วลากต่อ</span></li>
 <li><span>ดูป้าย <b>net</b> และตัวนับ <b>ส่งไม่ออก</b></span></li>
 <li><span>เปิดกลับ ดูว่าเส้นเขียวกลับมาเอง</span></li>
@@ -418,8 +418,8 @@ Embedded Systems Integration · คาบ 13 / 14
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="บอกลาให้ถูกวิธี ชื่อว่างทันทีหลังบอกลา"><figcaption><code>aiot-s10-07-disconnect-frees-id</code></figcaption></figure>
-<figure><img src="img/ex/aiot-s10-01-topic-design.webp" alt="ต้นไม้ของ topic"><figcaption><code>aiot-s10-01-topic-design</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="บอกลาให้ถูกวิธี ชื่อว่างทันทีหลังบอกลา"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a></figcaption></figure>
+<figure><img src="img/ex/aiot-s10-01-topic-design.webp" alt="ต้นไม้ของ topic"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a></figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator · คู่มือ BENTO Scene ตอนที่ 43 ชื่อและตัวตน</div>
 </div>
@@ -469,8 +469,8 @@ Embedded Systems Integration · คาบ 13 / 14
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ถอยห่างแล้วรีเซ็ต"><figcaption><code>aiot-s12-03-reconnect-backoff</code></figcaption></figure>
-<figure><img src="img/ex/aiot-s09-07-disconnect-rejoin.webp" alt="สั่งตัดเน็ตเองแล้วต่อกลับ is_connected False ip 0.0.0.0"><figcaption>ประกอบ <code>aiot-s09-07-disconnect-rejoin</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ถอยห่างแล้วรีเซ็ต"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a></figcaption></figure>
+<figure><img src="img/ex/aiot-s09-07-disconnect-rejoin.webp" alt="สั่งตัดเน็ตเองแล้วต่อกลับ is_connected False ip 0.0.0.0"><figcaption>ประกอบ <a href="https://ide.bentoedge.com/?example=aiot-s09-07-disconnect-rejoin" target="_blank"><code>aiot-s09-07-disconnect-rejoin</code></a></figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
@@ -494,10 +494,10 @@ Embedded Systems Integration · คาบ 13 / 14
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="heartbeat กับ alert"><figcaption><code>aiot-s12-04-heartbeat-and-alert</code></figcaption></figure>
-<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอรอดเน็ตหลุด"><figcaption><code>aiot-s12-05-hmi-survives-offline</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="heartbeat กับ alert"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a></figcaption></figure>
+<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอรอดเน็ตหลุด"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline" target="_blank"><code>aiot-s12-05-hmi-survives-offline</code></a></figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Emulator · ป้ายสถานะลิงก์ดู <code>aiot-s09-06-link-panel-hmi</code></div>
+<div class="credit">ภาพจาก BENTO Emulator · ป้ายสถานะลิงก์ดู <a href="https://ide.bentoedge.com/?example=aiot-s09-06-link-panel-hmi" target="_blank"><code>aiot-s09-06-link-panel-hmi</code></a></div>
 </div>
 <div>
 <ol class="steps">
@@ -542,10 +542,10 @@ Embedded Systems Integration · คาบ 13 / 14
 <div class="cols">
 <div class="c45">
 <div class="duo">
-<figure><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="ค่าจริงส่งแบบเข้ารหัส"><figcaption>ทาง B <code>aiot-s11-07-real-reading-over-tls</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="ค่าจริงส่งแบบเข้ารหัส"><figcaption>ทาง B <a href="https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls" target="_blank"><code>aiot-s11-07-real-reading-over-tls</code></a></figcaption></figure>
 <figure><img src="img/ex/aiot-s11-05-wait-for-connected.webp" alt="connect คืนค่าก่อนต่อเสร็จ"><figcaption>รอ <code>is_connected</code> ก่อนเชื่อ</figcaption></figure>
 </div>
-<p style="font-size:.7em">ทาง A <code>s04_scene_tls_publish.py</code> พอร์ต TLS ของ Scene · reTerminal ใช้ MQTT ธรรมดาในวง LAN ปิดของ Scene เท่านั้น (ไม่รับ TLS) · MVP ที่มี reTerminal: สาธิต MQTTs ของ Eva แยกช่วง แล้วรันทั้งชุดตอนโหมด TLS ปิด</p>
+<p style="font-size:.7em">ทาง A <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py" target="_blank"><code>s04_scene_tls_publish.py</code></a> พอร์ต TLS ของ Scene · reTerminal ใช้ MQTT ธรรมดาในวง LAN ปิดของ Scene เท่านั้น (ไม่รับ TLS) · MVP ที่มี reTerminal: สาธิต MQTTs ของ Eva แยกช่วง แล้วรันทั้งชุดตอนโหมด TLS ปิด</p>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>

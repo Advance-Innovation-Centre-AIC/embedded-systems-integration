@@ -179,7 +179,7 @@ Embedded Systems Integration · คาบ 9 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอ hmi-machine-control-scene-mid เครื่องอัด PR-1"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>hmi-machine-control-scene-mid</code> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็รันได้ (ป้าย SIM)</figcaption></figure>
+<figure><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอ hmi-machine-control-scene-mid เครื่องอัด PR-1"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็รันได้ (ป้าย SIM)</figcaption></figure>
 <figure><svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" role="img" aria-label="ภาษาสถานะ สี่ระดับ" style="background:#fff;border-radius:8px;border:1px solid #cfd8dc;width:100%;max-height:300px">
 <text x="240" y="40" font-size="24" font-weight="700" fill="#263238" text-anchor="middle">ภาษาสถานะ</text>
 <rect x="40" y="64" width="150" height="42" rx="21" fill="#2e7d32"/><text x="115" y="93" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">ปกติ</text><text x="210" y="92" font-size="18" fill="#37474f">ติดนิ่ง</text>
@@ -217,7 +217,7 @@ Embedded Systems Integration · คาบ 9 / 14
 
 <div class="anim-in">
 <div class="flow"><b>ภารกิจ<br>ตรวจอย่างไร</b><i>→</i><b>gateway/status<br>ชื่อคำเตือน</b><i>→</i><b>ภาษาสถานะ<br>สี จังหวะ คำ เสียง</b><i>→</i><b>รีจิสเตอร์ PLC<br>Modbus 5020</b><i>→</i><b>13 ข้อ<br>+ HMI Studio</b></div>
-<div class="lead">โค้ชรัน hmi-machine-control-scene-mid เปิดเครื่องอัดจากแท็บ สวิตช์ แล้วกด เริ่ม ภารกิจม่านแสง แล้วเปิดแผงรีจิสเตอร์ให้ดู ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
+<div class="lead">โค้ชรัน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> เปิดเครื่องอัดจากแท็บ สวิตช์ แล้วกด เริ่ม ภารกิจม่านแสง แล้วเปิดแผงรีจิสเตอร์ให้ดู ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
 <p>แนวคิดจากคู่มือ BENTO Scene บทที่ 5 ภารกิจ และคอร์ส Smart Farm คาบพิเศษ (ภาษาสถานะ)</p>
 </div>
 
@@ -308,7 +308,7 @@ msg = {"board": CLIENT, "n": L["n"],
 </div>
 </div>
 
-<div class="credit">คู่มือ BENTO Scene "บอร์ดตัดสิน แล้วรายงานทาง gateway/status" · send() ใน hmi-machine-control-scene-mid</div>
+<div class="credit">คู่มือ BENTO Scene "บอร์ดตัดสิน แล้วรายงานทาง gateway/status" · send() ใน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a></div>
 
 ---
 
@@ -376,11 +376,11 @@ msg = {"board": CLIENT, "n": L["n"],
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด PR-1 มีคำบอกสถานะ ปกติ กำลังอัด แผนที่ไม่ตรง และปุ่มเตือน"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-machine-control-scene-mid ยังไม่ต่อ Scene</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> ยังไม่ต่อ Scene</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Example Explorer → <code>hmi-machine-control-scene-mid</code> → Run on Emulator</span></li>
+<li><span>Example Explorer → <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> → Run on Emulator</span></li>
 <li><span>หาคำบอกสถานะบนจอทุกคำ (มุมบน การ์ดน้ำมัน การ์ด PLC ปุ่มแถวล่าง) จดว่าแต่ละคำใช้สีอะไร</span></li>
 <li><span>ถ้าคนตาบอดสีดูจอนี้ ยังอ่านสถานะออกไหม</span></li>
 </ol>
@@ -495,7 +495,7 @@ def send():
 </div>
 </div>
 
-<div class="credit">hmi-industry-scene-basic · คู่มือฯ ตอนที่ 21 ขั้น 21.13 และ 21.25</div>
+<div class="credit"><a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a> · คู่มือฯ ตอนที่ 21 ขั้น 21.13 และ 21.25</div>
 
 ---
 
@@ -548,13 +548,13 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 | จอ | สาย · <span class="dev ret">reTerminal</span> ตัวอย่างระดับกลาง | ภารกิจที่แนะนำ |
 |---|---|---|
-| <img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด" style="height:50px;filter:none"> | โรงงาน `hmi-machine-control-scene-mid` | `curtain_stop` ม่านแสงถูกบัง |
-| <img src="img/ex/hmi-farm-scene-mid.webp" alt="จอฟาร์มผัก" style="height:50px;filter:none"> | ฟาร์ม `hmi-farm-scene-mid` | ภารกิจถังหรือปั๊มของฟาร์มผัก |
-| <img src="img/ex/hmi-healthcare-scene-mid.webp" alt="จอหอผู้ป่วย" style="height:50px;filter:none"> | ดูแลคน `hmi-healthcare-scene-mid` · `hmi-medical-devices-scene-mid` · `hmi-elder-care-scene-mid` | `desat_escalation` · `pressor_handover` |
-| <img src="img/ex/hmi-city-ops-scene-mid.webp" alt="จอศูนย์ปฏิบัติการเมือง" style="height:50px;filter:none"> | อาคาร `hmi-city-ops-scene-mid` · `hmi-environment-scene-mid` · `hmi-datacenter-scene-mid` · บ้านโซลาร์ `hmi-energy-scene-basic` | `overvoltage` (energy) · ภารกิจของ city / environment / dc |
-| <img src="img/ex/hmi-logistics-scene-mid.webp" alt="จอห้องเย็น" style="height:50px;filter:none"> | คลัง/ร้าน `hmi-logistics-scene-mid` · `hmi-security-scene-mid` · `hmi-pos-scene-mid` · `hmi-fuel-station-scene-mid` | `defrost_mask` · `fridge_door` (pos basic) |
+| <img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด" style="height:50px;filter:none"> | โรงงาน [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) | `curtain_stop` ม่านแสงถูกบัง |
+| <img src="img/ex/hmi-farm-scene-mid.webp" alt="จอฟาร์มผัก" style="height:50px;filter:none"> | ฟาร์ม [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) | ภารกิจถังหรือปั๊มของฟาร์มผัก |
+| <img src="img/ex/hmi-healthcare-scene-mid.webp" alt="จอหอผู้ป่วย" style="height:50px;filter:none"> | ดูแลคน [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) · [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) · [`hmi-elder-care-scene-mid`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid) | `desat_escalation` · `pressor_handover` |
+| <img src="img/ex/hmi-city-ops-scene-mid.webp" alt="จอศูนย์ปฏิบัติการเมือง" style="height:50px;filter:none"> | อาคาร [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) · [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) · [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) · บ้านโซลาร์ [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) | `overvoltage` (energy) · ภารกิจของ city / environment / dc |
+| <img src="img/ex/hmi-logistics-scene-mid.webp" alt="จอห้องเย็น" style="height:50px;filter:none"> | คลัง/ร้าน [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid) · [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid) · [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) · [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `defrost_mask` · `fridge_door` (pos basic) |
 
-<div class="no">ไม่ใช้ทำด่าน: <code>hmi-industry-scene-mid</code> · <code>hmi-building-scene-mid</code> · <code>hmi-energy-scene-mid</code> · <code>hmi-cpap-scene-*</code> บนบอร์ดที่จับคู่ · <code>fail_safe_soil</code> เก็บไว้ด่านลับ</div>
+<div class="no">ไม่ใช้ทำด่าน: <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-mid" target="_blank"><code>hmi-industry-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-building-scene-mid" target="_blank"><code>hmi-building-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-mid" target="_blank"><code>hmi-energy-scene-mid</code></a> · <code>hmi-cpap-scene-*</code> บนบอร์ดที่จับคู่ · <code>fail_safe_soil</code> เก็บไว้ด่านลับ</div>
 
 <div class="tip">หน้างานจริงไม่ตรงกับระบบไหนเลย: ทำด่าน 1–3 กับระบบที่ใกล้ที่สุด แล้วเลือก <b>ด่านทางเลือก</b> สร้างหน้างานของทีมเองแทนด่าน 4</div>
 
@@ -590,8 +590,8 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอ modbus-tank-pump สถานีสูบน้ำ ระดับน้ำ 51.8 เปอร์เซ็นต์"><figcaption><code>modbus-tank-pump</code> (ฟาร์มผัก)</figcaption></figure>
-<figure><img src="img/ex/modbus-register-browser.webp" alt="จอ modbus-register-browser ตารางรีจิสเตอร์ทุกแถว"><figcaption><code>modbus-register-browser</code> (สายบรรจุขวด PET)</figcaption></figure>
+<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอ modbus-tank-pump สถานีสูบน้ำ ระดับน้ำ 51.8 เปอร์เซ็นต์"><figcaption><a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> (ฟาร์มผัก)</figcaption></figure>
+<figure><img src="img/ex/modbus-register-browser.webp" alt="จอ modbus-register-browser ตารางรีจิสเตอร์ทุกแถว"><figcaption><a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> (สายบรรจุขวด PET)</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator · ตัวอย่างอ่านอย่างเดียว ไม่เขียน PLC</div>
 </div>

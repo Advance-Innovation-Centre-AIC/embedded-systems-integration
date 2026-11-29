@@ -176,7 +176,7 @@ Embedded Systems Integration · คาบ 4 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>aiot-s10-01-topic-design</code> แล้วกด Run on Emulator ได้เลย ไฟล์นี้ไม่ต่อเน็ต</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> แล้วกด Run on Emulator ได้เลย ไฟล์นี้ไม่ต่อเน็ต</figcaption></figure>
 <figure><img src="img/guide/fnd_pubsub_th.svg" alt="แผนผัง publish และ subscribe ผ่านโบรกเกอร์" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า 6 "broker ส่งต่อตามชื่อ topic" หน้าเดียวพอ แล้วค่อยลงมือ</figcaption></figure>
 <figure><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอผลลัพธ์ บอกว่าส่ง 10 กลับมาจริง 10"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: บอกว่าส่ง 10 ใบ กลับมาจริง 10 ใบ</figcaption></figure>
 </div>
@@ -209,7 +209,7 @@ Embedded Systems Integration · คาบ 4 / 14
 
 </div>
 
-<div class="credit">เรื่องเล่าจากหัวไฟล์ aiot-s10-06-sent-is-not-delivered</div>
+<div class="credit">เรื่องเล่าจากหัวไฟล์ <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank">aiot-s10-06-sent-is-not-delivered</a></div>
 
 ---
 
@@ -407,7 +407,7 @@ Embedded Systems Integration · คาบ 4 / 14
 </div>
 <div>
 <ol class="steps">
-<li><span>Example Explorer → <code>aiot-s12-04-heartbeat-and-alert</code> → Run on Emulator (ไฟล์นี้ไม่ต่อเน็ต)</span></li>
+<li><span>Example Explorer → <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a> → Run on Emulator (ไฟล์นี้ไม่ต่อเน็ต)</span></li>
 <li><span>ดูเลข <b>beat</b> เดินตามนาฬิกา แม้ค่าไม่เปลี่ยน</span></li>
 <li><span>ดูเลข <b>alert</b> ขึ้นเฉพาะตอนค่าข้ามเส้นแดง ข้ามซ้ำเร็วเกินไปจะถูก <b>กลั้นไว้</b></span></li>
 <li><span>เปิดลิ้นชัก Console ดูทุกใบที่ส่งออกจริง</span></li>
@@ -516,11 +516,11 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s02-01-wifi-first-connect.webp" alt="จอ Eva Kit แสดงสถานะต่อสำเร็จ เวลาที่ใช้ต่อ และ IP"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s02-01-wifi-first-connect</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect" target="_blank">aiot-s02-01-wifi-first-connect</a></div>
 <div class="warn">รหัส Wi-Fi อยู่บนบอร์ดเท่านั้น ห้ามติดไปในไฟล์ที่ commit คลิป ภาพหน้าจอ หรือแชตกลุ่ม</div>
 </div>
 <div>
-<p><b>เปิด</b> <code>aiot-s02-01-wifi-first-connect</code></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect" target="_blank"><code>aiot-s02-01-wifi-first-connect</code></a></p>
 <ol class="steps">
 <li><span>ต่อ Wi-Fi จากการ์ด <b>Wi-Fi Setting</b> บนบอร์ดก่อน</span></li>
 <li><span>ในสำเนาบน IDE แก้ <code>WIFI_SSID</code> <code>WIFI_PASS</code> เป็นของห้อง</span></li>
@@ -545,7 +545,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div class="credit">ภาพจาก BENTO Emulator · สองไฟล์นี้ไม่ต่อเน็ต รันได้ทันที</div>
 </div>
 <div>
-<p><b>เปิด</b> <code>aiot-s10-01-topic-design</code> → <code>aiot-s10-02-payload-shape</code></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> → <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a></p>
 <ol class="steps">
 <li><span>แก้ <code>ROOT = "bento-esi"</code> <code>DEVICE_ID = "eva-07"</code> (เลขโต๊ะตัวเอง) ส่งลงบอร์ด ดู topic (เขียว) กับ wildcard (ส้ม)</span></li>
 <li><span>เขียน topic 4 ตัวของหน้างานที่เลือก และ wildcard 2 ตัวที่ฝั่งรับจะใช้ ลงใบงาน</span></li>
@@ -564,10 +564,10 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอบันไดสามขั้น WiFi broker publish และตัวนับใบที่ส่ง"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s10-03-connect-and-publish</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank">aiot-s10-03-connect-and-publish</a></div>
 </div>
 <div>
-<p><b>เปิด</b> <code>aiot-s10-03-connect-and-publish</code></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank"><code>aiot-s10-03-connect-and-publish</code></a></p>
 <ol class="steps">
 <li><span>แก้ในสำเนาบน IDE: <code>WIFI_SSID</code> <code>WIFI_PASS</code> ของห้อง · <code>BROKER = "broker.hivemq.com"</code> · <code>DEVICE_ID = "bento-esi-eva-&lt;เลขโต๊ะ&gt;"</code> · <code>TOPIC = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry"</code></span></li>
 <li><span>ลบ <code>username=</code> กับ <code>password=</code> ออกจาก <code>mqtt.connect</code></span></li>
@@ -647,7 +647,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>
-<p><b>เปิด</b> <code>aiot-s10-04-subscribe-command</code> → <code>aiot-s10-06-sent-is-not-delivered</code></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command" target="_blank"><code>aiot-s10-04-subscribe-command</code></a> → <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a></p>
 <ol class="steps">
 <li><span>แก้ Wi-Fi, <code>BROKER</code>, <code>DEVICE_ID</code> และ <code>TOPIC_CMD = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/command"</code> ส่งลงบอร์ด</span></li>
 <li><span>จากโน้ตบุ๊ก publish <code>{"cmd":"count"}</code> 3 ครั้ง <code>{"cmd":"beep"}</code> 1 ครั้ง และข้อความที่ไม่ใช่ JSON 1 ครั้ง</span></li>
@@ -815,7 +815,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 <div class="boss">
 
-**4)** เปิด `examples/s04_scene_tls_publish.py` แก้ `SCENE_IP` `TLS_PORT` `PREFIX` `DESK` แล้ว Program to Device **5)** ตอบสามข้อลงใบงาน **6)** จบแล้วตั้ง **โหมด TLS ของโบรกเกอร์** กลับเป็น **ปิด** (reTerminal รุ่นปัจจุบันต่อ Scene ที่เปิด TLS ไม่ได้)
+**4)** เปิด [`examples/s04_scene_tls_publish.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py) แก้ `SCENE_IP` `TLS_PORT` `PREFIX` `DESK` แล้ว Program to Device **5)** ตอบสามข้อลงใบงาน **6)** จบแล้วตั้ง **โหมด TLS ของโบรกเกอร์** กลับเป็น **ปิด** (reTerminal รุ่นปัจจุบันต่อ Scene ที่เปิด TLS ไม่ได้)
 **ผ่านเมื่อ:** จอ Eva Kit ขึ้น **LIVE** พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น `tiny/dev/eva-<เลขโต๊ะ>/telemetry` และตอบครบสามข้อ · ส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที
 
 </div>
@@ -828,18 +828,18 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 ## บอส ทาง B · TESAIoT CE บนโน้ตบุ๊กของตัวเอง
 
 <div class="trio">
-<figure><img src="img/ex/aiot-s11-01-config-store.webp" alt="จอคลังค่าตั้ง tesaiot 19 คีย์"><figcaption>ขั้น 2 <code>aiot-s11-01-config-store</code> คลังค่าตั้ง 19 คีย์</figcaption></figure>
-<figure><img src="img/ex/aiot-s11-05-wait-for-connected.webp" alt="จอเทียบเวลาที่ connect คืนค่า กับเวลาที่ต่อสำเร็จจริง"><figcaption>ขั้น 4 <code>aiot-s11-05-wait-for-connected</code></figcaption></figure>
-<figure><img src="img/ex/aiot-s11-06-secure-publish-loop.webp" alt="จอส่งขึ้นแพลตฟอร์มผ่าน TLS พร้อมจำนวนครั้งที่ส่งสำเร็จ"><figcaption>ขั้น 4 <code>aiot-s11-06-secure-publish-loop</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s11-01-config-store.webp" alt="จอคลังค่าตั้ง tesaiot 19 คีย์"><figcaption>ขั้น 2 <a href="https://ide.bentoedge.com/?example=aiot-s11-01-config-store" target="_blank"><code>aiot-s11-01-config-store</code></a> คลังค่าตั้ง 19 คีย์</figcaption></figure>
+<figure><img src="img/ex/aiot-s11-05-wait-for-connected.webp" alt="จอเทียบเวลาที่ connect คืนค่า กับเวลาที่ต่อสำเร็จจริง"><figcaption>ขั้น 4 <a href="https://ide.bentoedge.com/?example=aiot-s11-05-wait-for-connected" target="_blank"><code>aiot-s11-05-wait-for-connected</code></a></figcaption></figure>
+<figure><img src="img/ex/aiot-s11-06-secure-publish-loop.webp" alt="จอส่งขึ้นแพลตฟอร์มผ่าน TLS พร้อมจำนวนครั้งที่ส่งสำเร็จ"><figcaption>ขั้น 4 <a href="https://ide.bentoedge.com/?example=aiot-s11-06-secure-publish-loop" target="_blank"><code>aiot-s11-06-secure-publish-loop</code></a></figcaption></figure>
 </div>
 
 <div class="cols">
 <div class="c55">
 <ol style="font-size:.66em;margin:.2em 0;padding-left:1.2em">
 <li>หน้าผู้ดูแลของ CE → <b>Devices › Add device</b> โหมด <code>server_tls</code> → จดรหัสอุปกรณ์ และรหัสผ่านที่ CE แสดงครั้งเดียว (อย่าจดลงไฟล์ที่ส่งงาน)</li>
-<li>รัน <code>aiot-s11-01-config-store</code> ดูบรรทัดสีส้มว่า <code>mqtt_pass</code> ตั้งได้แต่อ่านกลับไม่ได้</li>
+<li>รัน <a href="https://ide.bentoedge.com/?example=aiot-s11-01-config-store" target="_blank"><code>aiot-s11-01-config-store</code></a> ดูบรรทัดสีส้มว่า <code>mqtt_pass</code> ตั้งได้แต่อ่านกลับไม่ได้</li>
 <li>TERMINAL: <code>tesaiot.config_set("device_id", ...)</code> · <code>("mqtt_pass", ...)</code> · <code>("broker", "&lt;IP โน้ตบุ๊ก&gt;")</code> · <code>("port", 8883)</code> · <code>("tls_mode", "server_tls")</code></li>
-<li>รัน <code>aiot-s11-05-wait-for-connected</code> จดเวลาที่ <code>connect()</code> คืนค่า เทียบกับเวลาจนต่อสำเร็จจริง แล้วรัน <code>aiot-s11-06-secure-publish-loop</code></li>
+<li>รัน <a href="https://ide.bentoedge.com/?example=aiot-s11-05-wait-for-connected" target="_blank"><code>aiot-s11-05-wait-for-connected</code></a> จดเวลาที่ <code>connect()</code> คืนค่า เทียบกับเวลาจนต่อสำเร็จจริง แล้วรัน <a href="https://ide.bentoedge.com/?example=aiot-s11-06-secure-publish-loop" target="_blank"><code>aiot-s11-06-secure-publish-loop</code></a></li>
 <li>ลบความลับทั้งหมดออกจากสำเนาบน IDE แล้วตอบสามข้อ</li>
 </ol>
 </div>
@@ -857,7 +857,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 <div class="cols">
 <div class="c45">
 <div class="shot"><img src="img/ex/aiot-s11-05-wait-for-connected.webp" alt="connect คืนค่าใน 0 ms ต่อสำเร็จจริงที่ 2754 ms"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s11-05-wait-for-connected</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s11-05-wait-for-connected" target="_blank">aiot-s11-05-wait-for-connected</a></div>
 </div>
 <div>
 
@@ -916,14 +916,14 @@ tesaiot.publish(json.dumps(payload))   # ไม่ต้องใส่ topic
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอหลุดแล้วต่อใหม่แบบเว้นระยะ พร้อมกราฟระยะรอ"></div>
-<div class="quest"><b class="lv">ลับ A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · รัน <code>aiot-s12-03-reconnect-backoff</code> แล้วปิด broker หรือเดินออกนอกระยะ<br><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
+<div class="quest"><b class="lv">ลับ A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · รัน <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> แล้วปิด broker หรือเดินออกนอกระยะ<br><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="จอค่าจริงส่งแบบเข้ารหัส"></div>
-<div class="quest"><b class="lv">ลับ B</b> ค่าจริงผ่าน TLS โดยไม่มีรหัสในไฟล์ · ตั้งค่า CE ครั้งเดียวที่ TERMINAL ด้วย <code>tesaiot.config_set(...)</code> (ทาง B) แล้วรัน <code>aiot-s11-07-real-reading-over-tls</code><br><b>ผ่านเมื่อ:</b> จอขึ้น "ช่องเข้ารหัสพร้อม" และเลขส่งสำเร็จเดินขึ้น</div>
+<div class="quest"><b class="lv">ลับ B</b> ค่าจริงผ่าน TLS โดยไม่มีรหัสในไฟล์ · ตั้งค่า CE ครั้งเดียวที่ TERMINAL ด้วย <code>tesaiot.config_set(...)</code> (ทาง B) แล้วรัน <a href="https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls" target="_blank"><code>aiot-s11-07-real-reading-over-tls</code></a><br><b>ผ่านเมื่อ:</b> จอขึ้น "ช่องเข้ารหัสพร้อม" และเลขส่งสำเร็จเดินขึ้น</div>
 </div>
 <div>
-<div class="quest"><b class="lv">ลับ C</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 2 · ใน <code>s02_field_watch.py</code> เปลี่ยน <code>print(report_line(...))</code> ที่นาฬิกา 4 เป็น <code>mqtt.publish("bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry", ...)</code> ลอกส่วนต่อ broker มาจาก <code>aiot-s10-03-connect-and-publish</code><br><b>ผ่านเมื่อ:</b> จอรวมเห็น <code>state</code> ของบอร์ดเปลี่ยนตามเสียงทุก 3 วินาที</div>
+<div class="quest"><b class="lv">ลับ C</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 2 · ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> เปลี่ยน <code>print(report_line(...))</code> ที่นาฬิกา 4 เป็น <code>mqtt.publish("bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry", ...)</code> ลอกส่วนต่อ broker มาจาก <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank"><code>aiot-s10-03-connect-and-publish</code></a><br><b>ผ่านเมื่อ:</b> จอรวมเห็น <code>state</code> ของบอร์ดเปลี่ยนตามเสียงทุก 3 วินาที</div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 </div>

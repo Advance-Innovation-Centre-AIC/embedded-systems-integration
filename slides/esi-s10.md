@@ -180,7 +180,7 @@ Embedded Systems Integration · คาบ 10 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ aiot-s10-08-real-sensor-leaves-the-board ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>examples/s10_eva_field_node.py</code> ตั้ง <code>SCENE_IP</code> แล้วส่งลง Eva Kit (ภาพนี้คือ <code>aiot-s10-08</code> ที่ไฟล์ของเรายืมวิธีอ่านลูกบิดมา)</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ aiot-s10-08-real-sensor-leaves-the-board ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank"><code>examples/s10_eva_field_node.py</code></a> ตั้ง <code>SCENE_IP</code> แล้วส่งลง Eva Kit (ภาพนี้คือ <code>aiot-s10-08</code> ที่ไฟล์ของเรายืมวิธีอ่านลูกบิดมา)</figcaption></figure>
 <figure><img src="img/guide/fnd_topic_tree_th.svg" alt="แผนผัง topic ของถังน้ำเล็ก" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "กติกาชื่อ topic" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
 <figure><img src="img/ex/hmi-datacenter-scene-mid.webp" alt="จอศูนย์ข้อมูลห้องควบคุม"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ดูจอนี้แล้วบอกตัวเองว่ามันตอบคำถามอะไรให้คนหน้างาน วันนี้จอของเราจะมีค่าจาก Eva Kit เพิ่ม</figcaption></figure>
 </div>
@@ -262,7 +262,7 @@ Embedded Systems Integration · คาบ 10 / 14
 
 <div class="anim-in">
 <div class="flow"><b>กติกาชื่อ topic<br>ข้อ 1–3</b><i>→</i><b>client id<br>≤ 23 ไบต์</b><i>→</i><b>ชุดหมุนเวียน<br>สร้างครั้งเดียว</b><i>→</i><b>สิทธิ์ตอนจับคู่<br>ข้อ 6</b><i>→</i><b>Modbus + subscribe<br>ข้อ 5 และ 7</b></div>
-<div class="lead">โค้ชรัน s10_eva_field_node.py บน Eva Kit คู่กับ reTerminal และหน้าแอปส่งต่อบนโน้ตบุ๊ก Scene หมุนลูกบิดให้เตือน แล้วแตะรับทราบ ให้ดูข้อความวิ่งครบวงในแผงข้อความ MQTT</div>
+<div class="lead">โค้ชรัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank">s10_eva_field_node.py</a> บน Eva Kit คู่กับ reTerminal และหน้าแอปส่งต่อบนโน้ตบุ๊ก Scene หมุนลูกบิดให้เตือน แล้วแตะรับทราบ ให้ดูข้อความวิ่งครบวงในแผงข้อความ MQTT</div>
 <p>แนวคิดจากคู่มือ BENTO Scene (จับคู่บอร์ด กติกาชื่อ topic) และคอร์สเกมคาบพิเศษ (ชุดหมุนเวียน)</p>
 </div>
 
@@ -340,7 +340,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 
 จับคู่แล้ว **client id ต้องเท่ากับชื่อที่จับคู่** ไม่อย่างนั้น Scene ไม่ให้เข้า · ใช้ได้ A-Z a-z 0-9 `_` `-` · สองตัวใช้ id เดียวกัน ตัวเก่าถูกเตะออก **ผลัดกันหลุดทั้งคาบ**
 
-<div class="credit">examples/s10_eva_field_node.py · คู่มือฯ ส่วนที่ 3 บทที่ 7 ต่อบอร์ด</div>
+<div class="credit"><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank">examples/s10_eva_field_node.py</a> · คู่มือฯ ส่วนที่ 3 บทที่ 7 ต่อบอร์ด</div>
 
 ---
 
@@ -398,11 +398,11 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="จอ aiot-s10-07 ออกกลางคันแล้วกลับมาใหม่ ห้าขั้น และชื่อ eva-team03 ว่างทันทีที่ส่งบอกลา"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s10-07-disconnect-frees-id</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank">aiot-s10-07-disconnect-frees-id</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Example Explorer → <code>aiot-s10-07-disconnect-frees-id</code> → Run on Emulator</span></li>
+<li><span>Example Explorer → <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> → Run on Emulator</span></li>
 <li><span>อ่านห้าบรรทัดบนจอ: ต่อ ส่ง ตัด ต่อกลับชื่อเดิม ส่งหลังตัด</span></li>
 <li><span>อ่านบรรทัดล่าง ชื่อว่างเมื่อไร</span></li>
 </ol>
@@ -461,7 +461,7 @@ mqtt.subscribe(T_EVA_ACK)
 </div>
 </div>
 
-<div class="credit">hmi-machine-control-scene-mid · หัวไฟล์ hmi-datacenter-scene-mid · คู่มือฯ ตอนที่ 31</div>
+<div class="credit"><a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> · หัวไฟล์ <a href="https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid" target="_blank">hmi-datacenter-scene-mid</a> · คู่มือฯ ตอนที่ 31</div>
 
 ---
 
@@ -485,7 +485,7 @@ def make_topics(who):        # ① สร้างครั้งเดียว
     T["ack"] = base + "ack"
 ```
 
-<div class="credit">&lt;eva&gt; &lt;ret&gt; = ชื่อที่จับคู่ mqtt.paired()["device_id"] · App = Mobile App บนโน้ตบุ๊ก Scene ส่งต่อให้ · ผล AI เท่านั้นที่ใช้ &lt;PREFIX&gt;device/&lt;รหัส&gt;/ai/inference (hmi-ai-machine-vibration)</div>
+<div class="credit">&lt;eva&gt; &lt;ret&gt; = ชื่อที่จับคู่ mqtt.paired()["device_id"] · App = Mobile App บนโน้ตบุ๊ก Scene ส่งต่อให้ · ผล AI เท่านั้นที่ใช้ &lt;PREFIX&gt;device/&lt;รหัส&gt;/ai/inference (<a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank">hmi-ai-machine-vibration</a>)</div>
 
 ---
 
@@ -514,7 +514,7 @@ def send(now_too):   # ③ ยังไม่มีค่าแรก = ไม�
 </div>
 <div class="c40">
 <div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ hmi-elder-care-scene-basic ต้นแบบของ link listen และปุ่มรับทราบ" style="max-height:200px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-elder-care-scene-basic ต้นแบบของ link() listen() และปุ่ม</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> ต้นแบบของ link() listen() และปุ่ม</div>
 <div class="anim-in">
 <p style="font-size:.8em">ส่งทุก 5 วินาที <b>และทันทีเมื่อระดับเปลี่ยน</b></p>
 <p style="font-size:.8em">ข้อความยาวเกิน 255 B ไม่ส่ง</p>
@@ -575,11 +575,11 @@ if L["on"]:
 
 | Eva | สาย · <span class="dev eva">Eva Kit</span> วัด (อิงตัวอย่าง) | `VALUE_KEY` | <span class="dev ret">reTerminal</span> จอฐาน |
 |---|---|---|---|
-| <img src="img/ex/aiot-s07-01-imu-vibration-monitor.webp" alt="จอเฝ้าการสั่นของเครื่องจักร" style="height:48px;filter:none"> | โรงงาน: การสั่น `aiot-s07-01-imu-vibration-monitor` | `vib_rms` | `hmi-machine-control-scene-mid` |
-| <img src="img/ex/hmi-farm-fish-pond.webp" alt="จอบ่อปลา" style="height:48px;filter:none"> | ฟาร์ม: ลูกบิดแทนความชื้นดิน / ออกซิเจน `hmi-farm-fish-pond` | `soil_pct` · `do_pct` | `hmi-farm-scene-mid` |
-| <img src="img/ex/aiot-s06-02-imu-fall-detection.webp" alt="จอตรวจการล้ม" style="height:48px;filter:none"> | ดูแลคน: การล้ม `aiot-s06-02-imu-fall-detection` · ไอ `hmi-ai-cough-monitor` | `fall` · `tilt_deg` | `hmi-healthcare-scene-mid` · `hmi-medical-devices-scene-basic` |
-| <img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอวัดระดับเสียง" style="height:48px;filter:none"> | อาคาร: เสียง `aiot-s08-02-mic-sound-level-meter` · ลูกบิดแทน CO2 | `noise_db` · `co2_ppm` | `hmi-<ชุด>-scene-mid` / `-basic` จากคาบ 9 |
-| <img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอค่าจริงออกจากบอร์ด" style="height:48px;filter:none"> | คลัง/ร้าน: ลูกบิดแทนอุณหภูมิ `aiot-s10-08-real-sensor-leaves-the-board` | `temp_c` · `tilt_deg` | `hmi-logistics-scene-mid` · `hmi-pos-scene-basic` |
+| <img src="img/ex/aiot-s07-01-imu-vibration-monitor.webp" alt="จอเฝ้าการสั่นของเครื่องจักร" style="height:48px;filter:none"> | โรงงาน: การสั่น [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor) | `vib_rms` | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) |
+| <img src="img/ex/hmi-farm-fish-pond.webp" alt="จอบ่อปลา" style="height:48px;filter:none"> | ฟาร์ม: ลูกบิดแทนความชื้นดิน / ออกซิเจน [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) | `soil_pct` · `do_pct` | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) |
+| <img src="img/ex/aiot-s06-02-imu-fall-detection.webp" alt="จอตรวจการล้ม" style="height:48px;filter:none"> | ดูแลคน: การล้ม [`aiot-s06-02-imu-fall-detection`](https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection) · ไอ [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) | `fall` · `tilt_deg` | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) · [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) |
+| <img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอวัดระดับเสียง" style="height:48px;filter:none"> | อาคาร: เสียง [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter) · ลูกบิดแทน CO2 | `noise_db` · `co2_ppm` | `hmi-<ชุด>-scene-mid` / `-basic` จากคาบ 9 |
+| <img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอค่าจริงออกจากบอร์ด" style="height:48px;filter:none"> | คลัง/ร้าน: ลูกบิดแทนอุณหภูมิ [`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board) | `temp_c` · `tilt_deg` | [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid) · [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) |
 
 <div class="no">ตัวอย่าง Edge AI ส่วนใหญ่ทดสอบใน Emulator เท่านั้น จอต้องบอก "ยังไม่มีผล" จนกว่าผลแรกจะมา และบอกที่มาทุกครั้ง</div>
 
@@ -663,10 +663,10 @@ if L["on"]:
 <div style="overflow:hidden;width:333px;height:204px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/rb_eva_local_08.webp" alt="รายการบอร์ดในแผงต่อบอร์ด bento-weather-basic ต่ออยู่ และ eva-weather ต่อแล้ว" style="display:block;max-width:none;width:2040px;margin:-348px 0 0 -24px;filter:none"></div>
 <div class="credit">ภาพจาก BENTO Scene (ขยายจากรายการ บอร์ด) · ผ่านแล้วต้องเห็นชื่อ Eva Kit ของคุณตรงนี้</div>
 <div class="shot"><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จออ่านค่าจริงจากลูกบิดแล้วส่งออก" style="max-height:180px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s10-08-real-sensor-leaves-the-board ที่ไฟล์ของเรายืมวิธีอ่านลูกบิดมา</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board" target="_blank">aiot-s10-08-real-sensor-leaves-the-board</a> ที่ไฟล์ของเรายืมวิธีอ่านลูกบิดมา</div>
 </div>
 <div>
-<p><b>เปิด</b> <code>examples/s10_eva_field_node.py</code></p>
+<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank"><code>examples/s10_eva_field_node.py</code></a></p>
 <ol class="steps">
 <li><span><b>จับคู่บอร์ด</b> <code>eva-&lt;เลขโต๊ะ&gt;</code> <b>เซนเซอร์</b> ไม่ต้องติ๊ก → TERMINAL <code>mqtt.pair(..., timeout_ms=120000)</code> → <b>รับเข้า</b></span></li>
 <li><span>แก้ส่วน 1: <code>DEVICE</code> <code>VALUE_KEY</code> <code>VALUE_TH</code> <code>UNIT</code> และเกณฑ์ ตามสาย</span></li>
@@ -687,7 +687,7 @@ if L["on"]:
 <div>
 <div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ ปุ่มรับทราบเตือน" style="max-height:230px"></div>
 <div style="overflow:hidden;width:540px;height:150px;border-radius:10px;border:1px solid #cfd8dc;margin:.3em auto 0"><img src="img/guide/rb_reterminal_local_04.webp" alt="รายการหัวข้อที่ให้บอร์ดสั่งงานได้ ติ๊กหัวข้อคำสั่ง" style="display:block;max-width:none;width:1200px;margin:-462px 0 0 -330px;filter:none"></div>
-<div class="credit">บน: แบบ ack() ใน hmi-elder-care-scene-basic (BENTO Emulator) · ล่าง: สิทธิ์ผู้ควบคุมจากคาบ 8 ใช้ต่อได้ ไม่ต้องติ๊กเพิ่ม (BENTO Scene)</div>
+<div class="credit">บน: แบบ ack() ใน <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> (BENTO Emulator) · ล่าง: สิทธิ์ผู้ควบคุมจากคาบ 8 ใช้ต่อได้ ไม่ต้องติ๊กเพิ่ม (BENTO Scene)</div>
 </div>
 <div>
 <ol class="steps">
@@ -700,7 +700,7 @@ if L["on"]:
 </div>
 </div>
 
-<div class="tip">① การ์ดไม่ขยับ = หน้าแอปส่งต่อปิดอยู่ หรือสะกด topic ไม่ตรงตัวต่อตัว ② หลุดตอนแตะ = ส่งนอกพื้นที่ตัวเอง ใช้ <code>…/ret-07/out/cmd</code> ③ ดูแบบ <code>ack()</code> ใน <code>hmi-elder-care-scene-basic</code></div>
+<div class="tip">① การ์ดไม่ขยับ = หน้าแอปส่งต่อปิดอยู่ หรือสะกด topic ไม่ตรงตัวต่อตัว ② หลุดตอนแตะ = ส่งนอกพื้นที่ตัวเอง ใช้ <code>…/ret-07/out/cmd</code> ③ ดูแบบ <code>ack()</code> ใน <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a></div>
 
 ---
 
@@ -780,7 +780,7 @@ if L["on"]:
 
 <div class="quest"><b class="lv">ลับ 4</b> ภารกิจของหน้างานเอง: ทำตามลับ 5 ของคาบ 9 บนหน้างานของทีม แล้วกด <b>เริ่ม</b> ขณะ Eva Kit ส่งค่าอยู่ ภารกิจต้องยังผ่าน</div>
 
-<div class="credit">ภาพจาก BENTO Emulator · hmi-ai-machine-vibration · aiot-s12-04-heartbeat-and-alert · aiot-s04-13-confirm-before-acting</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank">hmi-ai-machine-vibration</a> · <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank">aiot-s12-04-heartbeat-and-alert</a> · <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank">aiot-s04-13-confirm-before-acting</a></div>
 
 ---
 

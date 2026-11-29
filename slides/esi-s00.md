@@ -155,7 +155,7 @@ Embedded Systems Integration · คาบ 0 ก่อนคาบ 1 · ราว
 <div class="trio anim-in">
 <figure><img src="img/guide/bs_window.webp" alt="BENTO Scene ระบบถังน้ำเล็ก พร้อมแผงข้อความ MQTT"><figcaption style="font-size:.74em"><b>MQTT</b> อ่าน topic และ JSON จากจอ Scene ได้เอง</figcaption></figure>
 <figure><img src="img/guide/farm_plc.webp" alt="BENTO Scene ฟาร์มผัก พร้อมแผงรีจิสเตอร์ PLC"><figcaption style="font-size:.74em"><b>PLC</b> เห็นกับตาว่า PLC ตัดสินใจเอง บอร์ดแค่ตั้งค่าและเฝ้าดู</figcaption></figure>
-<figure><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 กับปั๊ม P-1 ใน BENTO Emulator ป้าย SIM"><figcaption style="font-size:.74em"><b>IDE</b> รันโปรเจกต์แรก <code>tiny-tank</code> ใน BENTO Emulator</figcaption></figure>
+<figure><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 กับปั๊ม P-1 ใน BENTO Emulator ป้าย SIM"><figcaption style="font-size:.74em"><b>IDE</b> รันโปรเจกต์แรก <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> ใน BENTO Emulator</figcaption></figure>
 </div>
 
 <div class="timeline">
@@ -174,7 +174,7 @@ Embedded Systems Integration · คาบ 0 ก่อนคาบ 1 · ราว
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 กับปั๊ม P-1"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>tiny-tank</code> แล้วกด Run on Emulator ได้เลย ไม่ต้องมีบอร์ด</figcaption></figure>
+<figure><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 กับปั๊ม P-1"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> แล้วกด Run on Emulator ได้เลย ไม่ต้องมีบอร์ด</figcaption></figure>
 <figure><img src="img/guide/fnd_pubsub_th.svg" alt="แผนผัง publish และ subscribe ผ่านโบรกเกอร์" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ภาพใหญ่ในภาพเดียว" ก่อน แล้วไล่ทีละเรื่อง</figcaption></figure>
 <figure><img src="img/guide/bs_board.webp" alt="Scene ขณะบอร์ดสั่งปั๊ม P-1 ให้เดิน"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> บอร์ดสั่งปั๊ม Scene ตอบกลับ ทุกเรื่องของวันนี้อยู่ในจอนี้</figcaption></figure>
 </div>
@@ -611,7 +611,7 @@ Coil สวิตช์ · Discrete ไฟสถานะ · Input หน้า�
 <div>
 <ol class="steps">
 <li><span><b>Welcome</b> เลือก Eva Kit (ยังไม่ต้องเสียบบอร์ด)</span></li>
-<li><span><b>Examples</b> ค้น <code>tiny-tank</code> แล้วเปิด</span></li>
+<li><span><b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> แล้วเปิด</span></li>
 <li><span><b>Compile</b> แล้ว <b>Run on Emulator</b> (Ctrl+Enter)</span></li>
 <li><span><b>Stop</b> แล้ว <b>Save Project</b> ได้ .zip</span></li>
 </ol>

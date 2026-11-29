@@ -176,7 +176,7 @@ Embedded Systems Integration · คาบ 5 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/hmi-ambient-dune.webp" alt="จอบรรยากาศเนินทราย"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>hmi-ambient-dune</code> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
+<figure><img src="img/ex/hmi-ambient-dune.webp" alt="จอบรรยากาศเนินทราย"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank"><code>hmi-ambient-dune</code></a> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
 <figure><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="background:#fff;border:1px solid #cfd8dc;border-radius:8px" role="img" aria-label="Python สั่ง LVGL วาด">
 <rect x="14" y="40" width="150" height="160" rx="12" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/>
 <text x="89" y="80" font-size="20" font-weight="700" fill="#1565c0" text-anchor="middle">Python</text>
@@ -337,7 +337,7 @@ Embedded Systems Integration · คาบ 5 / 14
 <div>
 <ol class="steps">
 <li><span><b>Welcome</b> → เลือกการ์ด <b>reTerminal</b> ก่อนเปิดอะไร</span></li>
-<li><span><b>Examples</b> → พิมพ์ <code>tiny-tank</code> → เปิด</span></li>
+<li><span><b>Examples</b> → พิมพ์ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> → เปิด</span></li>
 <li><span>กด <b>Compile</b> แล้ว <b>Run on Emulator</b></span></li>
 <li><span>อ่าน Terminal แล้วกด Stop ในแผง Emulator</span></li>
 </ol>
@@ -388,11 +388,11 @@ Embedded Systems Integration · คาบ 5 / 14
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 กับปั๊ม P-1 วงโค้งระดับน้ำ ปุ่มเปิดปิดปั๊ม ป้าย SIM"></div>
-<div class="credit">ภาพจาก BENTO Emulator · tiny-tank บนจอ reTerminal</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> บนจอ reTerminal</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>ต่อจากหน้าที่แล้ว · <code>tiny-tank</code> → Run on Emulator</span></li>
+<li><span>ต่อจากหน้าที่แล้ว · <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> → Run on Emulator</span></li>
 <li><span>แตะ <b>เปิด/ปิดปั๊ม</b> ดูไฟปั๊มกับคำ "ปั๊ม P-1: เดิน"</span></li>
 <li><span>บรรทัดสุดท้าย แก้ <code>time.sleep_ms(50)</code> เป็น <code>3000</code> รันใหม่ แล้วแตะอีกครั้ง</span></li>
 <li><span>แก้กลับเป็น <code>50</code></span></li>
@@ -423,11 +423,11 @@ Embedded Systems Integration · คาบ 5 / 14
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอสายบรรจุขวด PET L-1 ความเร็วสาย 131 ขวดต่อนาที ป้าย SIM NO BROKER"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-industry-scene-basic</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Welcome เลือก reTerminal → เปิด <code>hmi-industry-scene-basic</code> → Run on Emulator</span></li>
+<li><span>Welcome เลือก reTerminal → เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> → Run on Emulator</span></li>
 <li><span>มองจอ 3 วินาที แล้วหันหน้าหนี</span></li>
 <li><span>ตอบ: ตอนนี้ผลิตกี่ขวดต่อนาที · ปกติไหม · ค่าจริงหรือจำลอง</span></li>
 <li><span>หันกลับมา ชี้วิดเจ็ตที่ตอบแต่ละข้อ</span></li>
@@ -463,11 +463,11 @@ Embedded Systems Integration · คาบ 5 / 14
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นบางนา-ตราด อุณหภูมิ -23.0 ตัวใหญ่ขวาบน"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-logistics-scene-basic</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank">hmi-logistics-scene-basic</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <code>hmi-logistics-scene-basic</code> → Run on Emulator (reTerminal)</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a> → Run on Emulator (reTerminal)</span></li>
 <li><span>ดู 30 วินาที จดว่าตัวเลขไหน <b>อยู่ที่เดิม</b> ตลอด</span></li>
 <li><span>หาแถบล่าง: ป้าย SIM และตัวนับ OK · WARN · ALARM</span></li>
 <li><span>เทียบกับ HUD ในเกม: อะไรคือ "คะแนน" อะไรคือ "ชีวิต"</span></li>
@@ -499,11 +499,11 @@ Embedded Systems Integration · คาบ 5 / 14
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-ambient-dune.webp" alt="จอเนินทรายเต็มจอ นาฬิกา 10:48 ประโยคไทย เงาโค้งของเนินทรายยามบ่าย"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-ambient-dune</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank">hmi-ambient-dune</a></div>
 <div class="warn">อย่าให้เห็น PIN ในคลิปประจำสัปดาห์</div>
 </div>
 <div>
-<p><b>เปิด</b> ชั้น <b>จอบรรยากาศ</b> → <code>hmi-ambient-dune</code> (หรือ <code>sky-stars</code> <code>nature-lake</code> <code>city-night</code> <code>season-spring</code>)</p>
+<p><b>เปิด</b> ชั้น <b>จอบรรยากาศ</b> → <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank"><code>hmi-ambient-dune</code></a> (หรือ <code>sky-stars</code> <code>nature-lake</code> <code>city-night</code> <code>season-spring</code>)</p>
 <ol class="steps">
 <li><span>Run on Emulator ดูภาพเต็มจอ</span></li>
 <li><span><b>Connect</b> → PIN 6 หลัก → ที่ reTerminal <b>Settings › BENTO IDE</b> พิมพ์ PIN → <b>ใช่</b></span></li>
@@ -561,11 +561,11 @@ def put(w, how, v):      # ③ สั่งจอเฉพาะเมื่อ�
 ## ด่าน 2 เลือกแถว Smart HMI ตามสายงานของเรา
 
 <div class="trio" style="grid-template-columns:repeat(3,1fr);gap:10px 14px">
-<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอสายบรรจุขวด" style="max-height:180px"><figcaption><b>โรงงาน</b> <code>hmi-industry-scene-basic</code> · <code>hmi-machine-control-scene-basic</code></figcaption></figure>
-<figure><img src="img/ex/hmi-water-supply-scene-basic.webp" alt="จอโรงผลิตน้ำประปา" style="max-height:180px"><figcaption><b>ฟาร์ม / น้ำ</b> <code>hmi-water-supply-scene-basic</code> · <code>hmi-farm-scene-basic</code> (reTerminal เท่านั้น)</figcaption></figure>
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ" style="max-height:180px"><figcaption><b>ผู้สูงอายุ / สุขภาพ</b> <code>hmi-elder-care-scene-basic</code></figcaption></figure>
-<figure><img src="img/ex/hmi-building-scene-basic.webp" alt="จออาคารสำนักงาน" style="max-height:180px"><figcaption><b>อาคาร / พลังงาน / เมือง</b> <code>hmi-building-scene-basic</code> · <code>hmi-energy-scene-basic</code> · <code>hmi-city-ops-scene-basic</code></figcaption></figure>
-<figure><img src="img/ex/hmi-pos-scene-basic.webp" alt="จอร้านกาแฟ" style="max-height:180px"><figcaption><b>คีออสก์ / คลัง / ปลอดภัย</b> <code>hmi-pos-scene-basic</code> · <code>hmi-logistics-scene-basic</code> · <code>hmi-security-scene-basic</code></figcaption></figure>
+<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอสายบรรจุขวด" style="max-height:180px"><figcaption><b>โรงงาน</b> <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic" target="_blank"><code>hmi-machine-control-scene-basic</code></a></figcaption></figure>
+<figure><img src="img/ex/hmi-water-supply-scene-basic.webp" alt="จอโรงผลิตน้ำประปา" style="max-height:180px"><figcaption><b>ฟาร์ม / น้ำ</b> <a href="https://ide.bentoedge.com/?example=hmi-water-supply-scene-basic" target="_blank"><code>hmi-water-supply-scene-basic</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-farm-scene-basic" target="_blank"><code>hmi-farm-scene-basic</code></a> (reTerminal เท่านั้น)</figcaption></figure>
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ" style="max-height:180px"><figcaption><b>ผู้สูงอายุ / สุขภาพ</b> <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a></figcaption></figure>
+<figure><img src="img/ex/hmi-building-scene-basic.webp" alt="จออาคารสำนักงาน" style="max-height:180px"><figcaption><b>อาคาร / พลังงาน / เมือง</b> <a href="https://ide.bentoedge.com/?example=hmi-building-scene-basic" target="_blank"><code>hmi-building-scene-basic</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic" target="_blank"><code>hmi-city-ops-scene-basic</code></a></figcaption></figure>
+<figure><img src="img/ex/hmi-pos-scene-basic.webp" alt="จอร้านกาแฟ" style="max-height:180px"><figcaption><b>คีออสก์ / คลัง / ปลอดภัย</b> <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank"><code>hmi-security-scene-basic</code></a></figcaption></figure>
 <div class="tip" style="font-size:.9em;align-self:center">ทุกแถวมีเลย์เอาต์ reTerminal 853x480 · เลือกแถวที่ใกล้หน้างานที่เราไปสัมภาษณ์มาที่สุด · แถวฟาร์มบน Eva Kit ถูกซ่อน</div>
 </div>
 
@@ -578,7 +578,7 @@ def put(w, how, v):      # ③ สั่งจอเฉพาะเมื่อ�
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ 20 เตียง เรียกที่ยังเปิด 0 ป้าย SIM Set SCENE_IP first"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-elder-care-scene-basic</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a></div>
 </div>
 <div>
 <ol class="steps">
@@ -899,9 +899,9 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 ## ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="trio">
-<figure><img src="img/ex/rt-keys-was-pressed.webp" alt="จอ rt-keys-was-pressed ไฟ USR STA_RED STA_GREEN กับปุ่ม F1 F2 F3"><figcaption><b>ลับ A ปุ่ม F1</b> รัน <code>rt-keys-was-pressed</code> กด F1 F2 F3 ดูไฟบนตัว reTerminal · <code>was_pressed()</code> ต่างจาก <code>is_pressed()</code> อย่างไร ทำไมคนใส่ถุงมือชอบปุ่มจริง</figcaption></figure>
+<figure><img src="img/ex/rt-keys-was-pressed.webp" alt="จอ rt-keys-was-pressed ไฟ USR STA_RED STA_GREEN กับปุ่ม F1 F2 F3"><figcaption><b>ลับ A ปุ่ม F1</b> รัน <a href="https://ide.bentoedge.com/?example=rt-keys-was-pressed" target="_blank"><code>rt-keys-was-pressed</code></a> กด F1 F2 F3 ดูไฟบนตัว reTerminal · <code>was_pressed()</code> ต่างจาก <code>is_pressed()</code> อย่างไร ทำไมคนใส่ถุงมือชอบปุ่มจริง</figcaption></figure>
 <figure><img src="img/ex/hmi-water-supply-scene-basic.webp" alt="จอโรงผลิตน้ำประปา"><figcaption><b>ลับ B จอเดียวกันบน Eva</b> เปลี่ยนบอร์ดเป็น Eva Kit แล้ว Open in HMI Studio อีกครั้ง (800x480) บอก 2 จุดที่เลย์เอาต์ต่าง · ห้ามใช้แถวฟาร์มบน Eva</figcaption></figure>
-<figure><img src="img/ex/aiot-s04-01-first-widgets.webp" alt="จอ widget ตัวแรก ปุ่มทักทายและลาก่อน"><figcaption><b>ลับ C LVGL ด้วยมือ</b> เปิด <code>aiot-s04-01-first-widgets</code> (Eva Kit) เพิ่มวิดเจ็ตเอง 1 ชิ้น ชี้บรรทัดสร้าง (ครั้งเดียว) กับบรรทัดอัปเดต (ทุกรอบ)</figcaption></figure>
+<figure><img src="img/ex/aiot-s04-01-first-widgets.webp" alt="จอ widget ตัวแรก ปุ่มทักทายและลาก่อน"><figcaption><b>ลับ C LVGL ด้วยมือ</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets" target="_blank"><code>aiot-s04-01-first-widgets</code></a> (Eva Kit) เพิ่มวิดเจ็ตเอง 1 ชิ้น ชี้บรรทัดสร้าง (ครั้งเดียว) กับบรรทัดอัปเดต (ทุกรอบ)</figcaption></figure>
 </div>
 
 <div class="credit">ภาพจาก BENTO Emulator · ด่านลับไม่นับระดับ ทำได้หลังผ่านด่านบอสแล้ว</div>

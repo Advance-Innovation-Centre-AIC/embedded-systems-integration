@@ -154,8 +154,8 @@ Embedded Systems Integration · คาบ 7 / 14
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.74em"><b>ด่าน 2</b> Eva Kit ส่งค่าที่ไอเดียของเราต้องใช้ (ภาพใกล้เคียง: ต้นแบบของ <code>eva_field_node.py</code>)</figcaption></figure>
-<figure><img src="img/ex/tiny-tank.webp" alt="จอ reTerminal วงโค้งระดับน้ำ ปุ่ม และป้ายสถานะ"><figcaption style="font-size:.74em"><b>ด่าน 3</b> reTerminal รับค่า LIVE ใช้คำของหน้างานเรา (ภาพใกล้เคียง: ต้นแบบของ <code>reterminal_panel.py</code>)</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.74em"><b>ด่าน 2</b> Eva Kit ส่งค่าที่ไอเดียของเราต้องใช้ (ภาพใกล้เคียง: ต้นแบบของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a>)</figcaption></figure>
+<figure><img src="img/ex/tiny-tank.webp" alt="จอ reTerminal วงโค้งระดับน้ำ ปุ่ม และป้ายสถานะ"><figcaption style="font-size:.74em"><b>ด่าน 3</b> reTerminal รับค่า LIVE ใช้คำของหน้างานเรา (ภาพใกล้เคียง: ต้นแบบของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a>)</figcaption></figure>
 <figure><img src="img/guide/ide_first-project_shots_studio-s9.webp" alt="HMI Studio เขียนโค้ดแล้วรันจอใน Emulator"><figcaption style="font-size:.74em"><b>ด่าน 4 → บอส</b> จอจาก HMI Studio แล้วสาธิต 3 นาที</figcaption></figure>
 </div>
 
@@ -312,7 +312,7 @@ Embedded Systems Integration · คาบ 7 / 14
 </svg>
 </div>
 
-<div class="credit">แนวคิดจากคาบพิเศษ "กล่องเครื่องมือนักพัฒนาเกม" (ส่วนที่ 4 สถานะ) · ป้าย SIM / LIVE / ขาด ของ reterminal_panel.py</div>
+<div class="credit">แนวคิดจากคาบพิเศษ "กล่องเครื่องมือนักพัฒนาเกม" (ส่วนที่ 4 สถานะ) · ป้าย SIM / LIVE / ขาด ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a></div>
 
 ---
 
@@ -321,11 +321,11 @@ Embedded Systems Integration · คาบ 7 / 14
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอสามสถานะ ค่าที่วัด สถานะ OK เปลี่ยนสถานะ 4 ครั้ง กราฟพร้อมเส้น WARN และ ALERT"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-01-state-machine</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank">aiot-s12-01-state-machine</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <code>aiot-s12-01-state-machine</code> → Run on Emulator</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a> → Run on Emulator</span></li>
 <li><span>ดูป้ายสถานะตัวใหญ่เปลี่ยน OK → WARN → ALERT ตามเส้นส้มและเส้นแดง</span></li>
 <li><span>เปิดลิ้นชัก Console ดูว่าบันทึกเฉพาะตอนสถานะเปลี่ยน</span></li>
 <li><span>ใน <code>level_of()</code> สลับให้ตรวจ <code>WARN_LIMIT</code> ก่อน <code>ALERT_LIMIT</code> แล้วรันใหม่</span></li>
@@ -363,11 +363,11 @@ Embedded Systems Integration · คาบ 7 / 14
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น สถานะปกติ 0 เปอร์เซ็นต์ ปุ่มรับทราบ"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-ai-machine-vibration</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank">hmi-ai-machine-vibration</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Welcome เลือก reTerminal → เปิด <code>hmi-ai-machine-vibration</code> → Run on Emulator</span></li>
+<li><span>Welcome เลือก reTerminal → เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> → Run on Emulator</span></li>
 <li><span>มองจอ 3 วินาที แล้วหันหน้าหนี ตอบ: ปกติไหม ต้องทำอะไร</span></li>
 <li><span>ชี้ 4 อย่าง: ป้ายสถานะ · ตัวเลขใหญ่ · คำบอก · ปุ่มรับทราบ</span></li>
 <li><span>จดว่าจอของเราวันนี้จะวางสี่อย่างนี้ตรงไหน</span></li>
@@ -498,10 +498,10 @@ Embedded Systems Integration · คาบ 7 / 14
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น อุณหภูมิที่วัดได้ตอนนี้ ส่งออกไปแล้ว"></div>
-<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · aiot-s10-08-real-sensor-leaves-the-board ต้นแบบ API ของ <code>eva_field_node.py</code></div>
+<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board" target="_blank">aiot-s10-08-real-sensor-leaves-the-board</a> ต้นแบบ API ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a></div>
 </div>
 <div>
-<p><b>เปิด</b> <code>eva_field_node.py</code> ของตัวเองจากคาบ 6</p>
+<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> ของตัวเองจากคาบ 6</p>
 <ol class="steps">
 <li><span><code>read_field()</code> คืนค่าที่ไอเดียต้องใช้ (ลูกบิด แผ่นสัมผัส IMU หรือผล Edge AI)</span></li>
 <li><span>คีย์ JSON สั้นและมีความหมาย ข้อความรวมไม่เกิน 255 ไบต์</span></li>
@@ -511,7 +511,7 @@ Embedded Systems Integration · คาบ 7 / 14
 </div>
 </div>
 
-<div class="tip">① คีย์ของ <code>sensors.snapshot()</code> อยู่หน้า "Eva Kit วัดอะไรได้จริง" ② ผล AI: ดู <code>poll_ai()</code> ใน <code>hmi-ai-machine-vibration</code> ③ แก้แล้วพัง กลับไปไฟล์คาบ 6 ที่รันได้ แล้วแก้ทีละบรรทัด</div>
+<div class="tip">① คีย์ของ <code>sensors.snapshot()</code> อยู่หน้า "Eva Kit วัดอะไรได้จริง" ② ผล AI: ดู <code>poll_ai()</code> ใน <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> ③ แก้แล้วพัง กลับไปไฟล์คาบ 6 ที่รันได้ แล้วแก้ทีละบรรทัด</div>
 
 ---
 
@@ -566,10 +566,10 @@ S["rseq"] = r["seq"]
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/tiny-tank.webp" alt="จอ reTerminal ถัง T-1 วงโค้ง 38 เปอร์เซ็นต์ ปุ่มเปิดปิดปั๊ม ป้าย SIM"></div>
-<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · tiny-tank ต้นแบบ API ของ <code>reterminal_panel.py</code></div>
+<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> ต้นแบบ API ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a></div>
 </div>
 <div>
-<p><b>เปิด</b> <code>reterminal_panel.py</code> ของตัวเองจากคาบ 6</p>
+<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> ของตัวเองจากคาบ 6</p>
 <ol class="steps">
 <li><span><code>listen()</code> อ่านคีย์ใหม่จากด่าน 2</span></li>
 <li><span>เปลี่ยนหัวจอ คำบอกสถานะ และ <code>LOW</code> <code>HIGH</code> ตามคนหน้างานของเรา</span></li>
@@ -647,7 +647,7 @@ words, colour = judge(V["level"], fresh)
 </div>
 </div>
 
-<div class="tip">① ชื่อวิดเจ็ตต้องตรงกับที่ฟังก์ชันใช้ ② ห้ามแก้ระหว่างเครื่องหมาย ③ เวลาไม่พอ: ใช้ <code>reterminal_panel.py</code> สาธิตได้ แต่เกณฑ์ "จอ" ไม่เต็ม</div>
+<div class="tip">① ชื่อวิดเจ็ตต้องตรงกับที่ฟังก์ชันใช้ ② ห้ามแก้ระหว่างเครื่องหมาย ③ เวลาไม่พอ: ใช้ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> สาธิตได้ แต่เกณฑ์ "จอ" ไม่เต็ม</div>
 
 ---
 
@@ -767,7 +767,7 @@ words, colour = judge(V["level"], fresh)
 <div class="trio">
 <figure><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="จอค่าจริงส่งแบบเข้ารหัส"><figcaption><b>ลับ A สองท่อจาก Eva</b> ส่งค่าเดียวกันอีกทางผ่าน <b>MQTTs</b> ด้วย <code>tesaiot</code> แบบคาบ 4 · ผ่านเมื่อค่าเดียวกันขึ้นทั้ง reTerminal และปลายทาง TLS และอธิบายได้ว่าทำไม reTerminal ไม่ใช้ TLS</figcaption></figure>
 <figure><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจาก AI"><figcaption><b>ลับ B ผล Edge AI ขึ้นจอหน้างาน</b> Eva ส่งชื่อคลาสกับ % แบบ <code>poll_ai()</code> · ผ่านเมื่อจอเปลี่ยนตามผล AI จริงและมีสถานะ "ไม่แน่ใจ"</figcaption></figure>
-<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ Modbus"><figcaption><b>ลับ C PLC บนจอเดียวกัน</b> เพิ่มค่าจาก PLC จำลองแบบ <code>modbus-tank-pump</code> 1 ค่า · ผ่านเมื่อจอเดียวมีทั้งค่า MQTT และ Modbus พร้อมป้ายบอกที่มา</figcaption></figure>
+<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ Modbus"><figcaption><b>ลับ C PLC บนจอเดียวกัน</b> เพิ่มค่าจาก PLC จำลองแบบ <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> 1 ค่า · ผ่านเมื่อจอเดียวมีทั้งค่า MQTT และ Modbus พร้อมป้ายบอกที่มา</figcaption></figure>
 </div>
 
 <div class="credit">ภาพจาก BENTO Emulator · ด่านลับไม่นับระดับ</div>

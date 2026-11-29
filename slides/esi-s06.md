@@ -155,7 +155,7 @@ Embedded Systems Integration · คาบ 6 / 14
 
 <div class="trio anim-in">
 <figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ T-201 ระดับน้ำ 51.8 เปอร์เซ็นต์ ระดับตั้ง 60 ปุ่มปั๊มเปิดปิด"><figcaption style="font-size:.74em"><b>ด่าน 1–2</b> reTerminal อ่านและสั่ง PLC ด้วย Modbus TCP</figcaption></figure>
-<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.74em"><b>ด่าน 3</b> Eva Kit ส่งค่าจริงทาง MQTT (ภาพใกล้เคียง: ต้นแบบของ <code>eva_field_node.py</code>)</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.74em"><b>ด่าน 3</b> Eva Kit ส่งค่าจริงทาง MQTT (ภาพใกล้เคียง: ต้นแบบของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a>)</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอที่บอกสถานะเมื่อเน็ตหลุด"><figcaption style="font-size:.74em"><b>ด่าน 4</b> จอบอกเมื่อข้อมูลขาด (ภาพใกล้เคียง: จอที่อยู่รอดเมื่อเน็ตหลุด)</figcaption></figure>
 </div>
 
@@ -176,7 +176,7 @@ Embedded Systems Integration · คาบ 6 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>modbus-tank-pump</code> แล้วกด Run on Emulator ได้เลย (PLC จำลองอยู่ในไฟล์)</figcaption></figure>
+<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> แล้วกด Run on Emulator ได้เลย (PLC จำลองอยู่ในไฟล์)</figcaption></figure>
 <figure><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์สี่ตารางของ PLC ในฟาร์มผัก" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "รีจิสเตอร์สี่ชนิดของ Modbus" หน้าเดียว แล้วค่อยเริ่มด่าน 1</figcaption></figure>
 <figure><img src="img/ex/modbus-motor-faceplate.webp" alt="จอหน้าเครื่องมอเตอร์ ความเร็ว 900 rpm กระแส 7.4 A"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอนี้อ่านและสั่ง PLC บอกตัวเองว่ามันตอบคำถามอะไรให้คนหน้าเครื่อง</figcaption></figure>
 </div>
@@ -311,7 +311,7 @@ Embedded Systems Integration · คาบ 6 / 14
 </svg>
 </div>
 
-<div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 4 (ภาพที่ 11 คำขอหนึ่งครั้ง คำตอบหนึ่งครั้ง) · ตาราง REGISTERS ของ modbus-tank-pump</div>
+<div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 4 (ภาพที่ 11 คำขอหนึ่งครั้ง คำตอบหนึ่งครั้ง) · ตาราง REGISTERS ของ <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a></div>
 
 ---
 
@@ -392,11 +392,11 @@ Embedded Systems Integration · คาบ 6 / 14
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/modbus-register-browser.webp" alt="จอดูทุก register ของ PLC ตาราง name table address raw value"></div>
-<div class="credit">ภาพจาก BENTO Emulator · modbus-register-browser คุยกับ PLC จำลองของ Emulator</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank">modbus-register-browser</a> คุยกับ PLC จำลองของ Emulator</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Welcome เลือก reTerminal → เปิด <code>modbus-register-browser</code> → Run on Emulator</span></li>
+<li><span>Welcome เลือก reTerminal → เปิด <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> → Run on Emulator</span></li>
 <li><span>อ่านคอลัมน์ <b>raw</b> กับ <b>value</b> ทีละแถว</span></li>
 <li><span>หาแถวที่ raw ต้องหาร 10 และแถวที่ใช้สองช่องติดกัน</span></li>
 <li><span>ดูบรรทัดล่าง: อ่านสำเร็จ · ผิดพลาด · เวลาต่อรอบ</span></li>
@@ -484,11 +484,11 @@ Embedded Systems Integration · คาบ 6 / 14
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ T-201 ระดับที่ตั้ง 60 เปอร์เซ็นต์ ปุ่มลบและบวก ปุ่มปั๊มเปิดปิด"></div>
-<div class="credit">ภาพจาก BENTO Emulator · modbus-tank-pump</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <code>modbus-tank-pump</code> → Run on Emulator (บอร์ด reTerminal)</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> → Run on Emulator (บอร์ด reTerminal)</span></li>
 <li><span>แตะ <b>+</b> สองครั้ง ดู "ระดับที่ตั้ง" ขยับทีละ 5 %</span></li>
 <li><span>ในโค้ดหา <code>sp = min(100, max(0, read("level_sp") + step))</code></span></li>
 <li><span>หาบรรทัดใน <code>draw</code> ที่อ่าน <code>level_sp</code> กลับมาทุกรอบ</span></li>
@@ -520,10 +520,10 @@ Embedded Systems Integration · คาบ 6 / 14
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ T-201 ระดับน้ำ 51.8 เปอร์เซ็นต์ คำสั่งปั๊มเปิด"></div>
-<div class="credit">ภาพจาก BENTO Emulator · modbus-tank-pump ในโหมด SIM</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a> ในโหมด SIM</div>
 </div>
 <div>
-<p><b>เปิด</b> <code>modbus-tank-pump</code> (Welcome เลือก reTerminal)</p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> (Welcome เลือก reTerminal)</p>
 <ol class="steps">
 <li><span>เว้น <code>SCENE_IP = ""</code> → Run on Emulator → Program to Device ดูป้าย "SIM PLC จำลองในไฟล์"</span></li>
 <li><span>แตะ <b>ปั๊ม</b> ให้เป็น "เปิด" · แตะ <b>−</b> ให้ระดับตั้งต่ำกว่าระดับน้ำ</span></li>
@@ -584,14 +584,14 @@ def write(name, value):
 <div>
 <div class="shot"><img src="img/ex/modbus-motor-faceplate.webp" alt="จอมอเตอร์สายพาน M-101 ความเร็ว 900 rpm กระแส 7.4 A อุณหภูมิ 35.8 C" style="max-height:215px"></div>
 <div class="shot"><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ ปุ่มลบบวกระดับที่ตั้ง" style="max-height:215px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · modbus-motor-faceplate (บน) · modbus-tank-pump (ล่าง)</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=modbus-motor-faceplate" target="_blank">modbus-motor-faceplate</a> (บน) · <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a> (ล่าง)</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>กรอกตารางในใบงานจาก <code>REGISTERS</code>: ชนิด · address · อ่าน/เขียนด้วย FC อะไร · scale</span></li>
 <li><span>เดาก่อนรัน: ระดับตั้ง 75 % ส่งไป PLC เป็นค่าดิบเท่าไร</span></li>
 <li><span>แก้ <code>LEVEL_STEP = 10</code> ส่งใหม่ แตะ + − ดูว่าขยับทีละ 10 %</span></li>
-<li><span>รัน <code>modbus-motor-faceplate</code> หาว่า <code>current</code> อยู่ตารางไหน และ 74 คือกี่แอมแปร์</span></li>
+<li><span>รัน <a href="https://ide.bentoedge.com/?example=modbus-motor-faceplate" target="_blank"><code>modbus-motor-faceplate</code></a> หาว่า <code>current</code> อยู่ตารางไหน และ 74 คือกี่แอมแปร์</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตารางถูก (โค้ชสุ่มตรวจ 3 แถว) แตะ + − บน reTerminal แล้วขยับทีละ 10 % และตอบได้ว่า 74 คือ 7.4 A เพราะเก็บเป็นสิบเท่า</div>
 </div>
@@ -651,15 +651,15 @@ def write(name, value):
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption>ฝั่ง Eva (ภาพใกล้เคียง: <code>aiot-s10-08</code> ต้นแบบของ <code>eva_field_node.py</code>)</figcaption></figure>
-<figure><img src="img/ex/tiny-tank.webp" alt="จอ reTerminal วงโค้งระดับน้ำ ป้าย SIM"><figcaption>ฝั่ง reTerminal (ภาพใกล้เคียง: <code>tiny-tank</code> ต้นแบบของ <code>reterminal_panel.py</code>)</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption>ฝั่ง Eva (ภาพใกล้เคียง: <code>aiot-s10-08</code> ต้นแบบของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a>)</figcaption></figure>
+<figure><img src="img/ex/tiny-tank.webp" alt="จอ reTerminal วงโค้งระดับน้ำ ป้าย SIM"><figcaption>ฝั่ง reTerminal (ภาพใกล้เคียง: <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> ต้นแบบของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a>)</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Emulator · ไฟล์ของคาบนี้อยู่ใน sessions/s06-modbus-link/examples/</div>
+<div class="credit">ภาพจาก BENTO Emulator · ไฟล์ของคาบนี้อยู่ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/tree/main/sessions/s06-modbus-link/examples" target="_blank">sessions/s06-modbus-link/examples/</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span><code>eva_field_node.py</code>: ตั้ง <code>DESK</code> → ลง Eva Kit → มุมขวาบนต้องเป็น <b>LIVE</b></span></li>
-<li><span><code>reterminal_panel.py</code>: <code>DESK</code> <b>เลขเดียวกับ Eva ของตัวเอง</b> → ลง reTerminal</span></li>
+<li><span><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a>: ตั้ง <code>DESK</code> → ลง Eva Kit → มุมขวาบนต้องเป็น <b>LIVE</b></span></li>
+<li><span><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a>: <code>DESK</code> <b>เลขเดียวกับ Eva ของตัวเอง</b> → ลง reTerminal</span></li>
 <li><span>หมุนลูกบิด POTEN บน Eva แล้วแตะแผ่นสัมผัส</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> reTerminal ขึ้น <b>LIVE</b> วงโค้งขยับตามลูกบิดภายในราว 2 วินาที แตะแผ่นสัมผัสแล้วไฟ "ปุ่มเรียก" ติด และบอกได้ว่า client id ของสองบอร์ดคืออะไร ทำไมต้องไม่ซ้ำ</div>
@@ -737,7 +737,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 </svg>
 </div>
 
-<div class="credit">reterminal_panel.py ฟังก์ชัน draw() · หลักเดียวกับ SIM / LIVE / LOST ของคาบ 5</div>
+<div class="credit"><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a> ฟังก์ชัน draw() · หลักเดียวกับ SIM / LIVE / LOST ของคาบ 5</div>
 
 ---
 
@@ -815,9 +815,9 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 ## ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="trio">
-<figure><img src="img/ex/modbus-register-browser.webp" alt="จอดูทุก register ของ PLC อ่านอย่างเดียว"><figcaption><b>ลับ A PLC ตัวจริงใน Scene</b> โค้ชเปิด Scene สายบรรจุขวด PET และเปิด Modbus · ใส่ IP ของโค้ชใน <code>SCENE_IP</code> ของ <code>modbus-register-browser</code> · ผ่านเมื่อครบ 8 แถว "อ่านสำเร็จ" เดินขึ้น และบอกได้ว่าทำไมจอนี้อ่านอย่างเดียว</figcaption></figure>
-<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva ส่งค่าจริงออกไป"><figcaption><b>ลับ B ฝึกที่บ้านใน BENTO Emulator</b> สองแท็บ: Eva Kit รัน <code>eva_field_node.py</code> · reTerminal รัน <code>reterminal_panel.py</code> · <code>PREFIX</code> คำแปลกของตัวเอง และ <code>PING_FIRST = False</code> · ผ่านเมื่อแท็บ reTerminal ขึ้น LIVE ตามลูกบิด</figcaption></figure>
-<figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ"><figcaption><b>ลับ C ภาพรวมสายการผลิต</b> รัน <code>modbus-line-overview</code> บน reTerminal ในโหมด SIM · ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
+<figure><img src="img/ex/modbus-register-browser.webp" alt="จอดูทุก register ของ PLC อ่านอย่างเดียว"><figcaption><b>ลับ A PLC ตัวจริงใน Scene</b> โค้ชเปิด Scene สายบรรจุขวด PET และเปิด Modbus · ใส่ IP ของโค้ชใน <code>SCENE_IP</code> ของ <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> · ผ่านเมื่อครบ 8 แถว "อ่านสำเร็จ" เดินขึ้น และบอกได้ว่าทำไมจอนี้อ่านอย่างเดียว</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva ส่งค่าจริงออกไป"><figcaption><b>ลับ B ฝึกที่บ้านใน BENTO Emulator</b> สองแท็บ: Eva Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> · reTerminal รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · <code>PREFIX</code> คำแปลกของตัวเอง และ <code>PING_FIRST = False</code> · ผ่านเมื่อแท็บ reTerminal ขึ้น LIVE ตามลูกบิด</figcaption></figure>
+<figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ"><figcaption><b>ลับ C ภาพรวมสายการผลิต</b> รัน <a href="https://ide.bentoedge.com/?example=modbus-line-overview" target="_blank"><code>modbus-line-overview</code></a> บน reTerminal ในโหมด SIM · ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
 </div>
 
 <div class="credit">ภาพจาก BENTO Emulator · ด่านลับไม่นับระดับ ทำได้หลังผ่านด่านบอสแล้ว</div>
@@ -853,7 +853,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 <div>
 
 **ต้องมีในคลิป**
-- reTerminal ของตัวเองรัน `modbus-tank-pump` (หรือจอที่ต่อ PLC) จริง
+- reTerminal ของตัวเองรัน [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (หรือจอที่ต่อ PLC) จริง
 - อธิบายรีจิสเตอร์ 4 ชนิดด้วยคำเปรียบของตัวเอง
 - 1 จุดที่แก้หรือค้นพบ เช่น ปั๊มหยุดเองทั้งที่ Coil ยังเปิด
 - แถมได้: 15 วินาทีที่หมุนลูกบิดบน Eva แล้ว reTerminal ขยับตาม

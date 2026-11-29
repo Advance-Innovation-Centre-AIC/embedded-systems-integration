@@ -179,7 +179,7 @@ Embedded Systems Integration · คาบ 8 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic ป้าย SIM ยังไม่ต่อ Scene"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>hmi-industry-scene-basic</code> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็ขึ้นป้าย SIM</figcaption></figure>
+<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic ป้าย SIM ยังไม่ต่อ Scene"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็ขึ้นป้าย SIM</figcaption></figure>
 <figure><img src="img/guide/farm_main_tech.webp" alt="หน้าต่าง BENTO Scene ระบบฟาร์มผัก เปิดแผงช่างครบ"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ปุ่มและแผงของ Scene" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
 <figure><img src="img/guide/rb_reterminal_local_08.webp" alt="จอ reTerminal ขึ้น LIVE"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: จอ reTerminal ขึ้น LIVE (ภาพนี้คือระบบสภาพอากาศ ของคุณเป็นจอของสายตัวเอง)</figcaption></figure>
 </div>
@@ -526,7 +526,7 @@ PREFIX = "industry/"
 </div>
 </div>
 
-<div class="credit">หัวไฟล์ hmi-industry-scene-basic · คู่มือฯ ส่วนที่ 3 บทที่ 7 ต่อบอร์ด</div>
+<div class="credit">หัวไฟล์ <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a> · คู่มือฯ ส่วนที่ 3 บทที่ 7 ต่อบอร์ด</div>
 
 ---
 
@@ -582,7 +582,7 @@ PREFIX = "industry/"
 <figure><img src="img/guide/rb_reterminal_local_09.webp" alt="จอ reTerminal ขึ้น LIVE BENTO Scene และส่งคำเตือนแล้ว"><figcaption>จับคู่แล้ว: ป้าย <b>LIVE</b> ค่ามาจาก Scene และส่งสถานะกลับได้</figcaption></figure>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator และจอ reTerminal · draw_link() และ send() ใน hmi-industry-scene-basic</div>
+<div class="credit">ภาพจาก BENTO Emulator และจอ reTerminal · draw_link() และ send() ใน <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a></div>
 
 ---
 
@@ -637,13 +637,13 @@ def send():           # ส่งสถานะไป Scene
 
 | หน้างาน | สาย · ระบบใน Scene | <span class="dev ret">reTerminal</span> (บอส) | <span class="dev eva">Eva Kit</span> (ลับ) |
 |---|---|---|---|
-| <img src="img/guide/w7_30_track_factory.webp" alt="ระบบส่วนเครื่องจักรโรงงานใน Scene" style="height:56px;filter:none"> | โรงงาน `industry/` `machine_control/` | `hmi-industry-scene-basic` · `hmi-machine-control-scene-basic` | `hmi-machine-control-scene-basic` · `hmi-ai-machine-vibration` |
-| <img src="img/guide/w7_31_track_farm.webp" alt="ระบบฟาร์มผักใน Scene" style="height:56px;filter:none"> | ฟาร์ม `farm/` | `hmi-farm-scene-basic` | `hmi-farm-fish-pond` (ไม่ต่อ Scene) |
-| <img src="img/guide/p7_elder-care_done.webp" alt="ระบบบ้านพักผู้สูงอายุใน Scene" style="height:56px;filter:none"> | ดูแลคน `elder/` `healthcare/` `medical_devices/` | `hmi-elder-care-scene-basic` · `hmi-healthcare-scene-basic` · `hmi-medical-devices-scene-basic` | `hmi-elder-care-scene-basic` |
+| <img src="img/guide/w7_30_track_factory.webp" alt="ระบบส่วนเครื่องจักรโรงงานใน Scene" style="height:56px;filter:none"> | โรงงาน `industry/` `machine_control/` | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) · [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) | [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) · [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) |
+| <img src="img/guide/w7_31_track_farm.webp" alt="ระบบฟาร์มผักใน Scene" style="height:56px;filter:none"> | ฟาร์ม `farm/` | [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) | [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) (ไม่ต่อ Scene) |
+| <img src="img/guide/p7_elder-care_done.webp" alt="ระบบบ้านพักผู้สูงอายุใน Scene" style="height:56px;filter:none"> | ดูแลคน `elder/` `healthcare/` `medical_devices/` | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) · [`hmi-healthcare-scene-basic`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic) · [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) |
 | <img src="img/guide/w7_32_track_home.webp" alt="ระบบบ้านโซลาร์และแบตเตอรี่ใน Scene" style="height:56px;filter:none"> | อาคาร `building/` `energy/` `city/` `environment/` `dc/` | `hmi-<ชุด>-scene-basic` ของระบบนั้น | ตัวเดียวกัน |
 | <img src="img/guide/w7_35_track_shop.webp" alt="ระบบศูนย์กระจายสินค้าใน Scene" style="height:56px;filter:none"> | คลัง/ร้าน `logistics/` `security/` `pos/` `fuelstation/` | `hmi-<ชุด>-scene-basic` ของระบบนั้น | ตัวเดียวกัน |
 
-<div class="no">ไม่ใช้ทำด่าน: <code>hmi-industry-scene-mid</code> · <code>hmi-weather-scene-basic</code> · <code>hmi-pet-scene-basic</code> · ชุดฟาร์มบน Eva Kit · <code>hmi-healthcare-scene-basic</code> บน Eva Kit</div>
+<div class="no">ไม่ใช้ทำด่าน: <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-mid" target="_blank"><code>hmi-industry-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-weather-scene-basic" target="_blank"><code>hmi-weather-scene-basic</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-pet-scene-basic" target="_blank"><code>hmi-pet-scene-basic</code></a> · ชุดฟาร์มบน Eva Kit · <a href="https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic" target="_blank"><code>hmi-healthcare-scene-basic</code></a> บน Eva Kit</div>
 
 ---
 

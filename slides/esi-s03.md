@@ -174,7 +174,7 @@ Embedded Systems Integration · คาบ 3 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/guide/ide_export_ide_th_06_emulator_live.webp" alt="BENTO IDE ตัวแก้โค้ดกับแผง BENTO Emulator"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>hmi-ai-cough-monitor</code> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
+<figure><img src="img/guide/ide_export_ide_th_06_emulator_live.webp" alt="BENTO IDE ตัวแก้โค้ดกับแผง BENTO Emulator"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
 <figure><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px;background:#fff;border:1px solid #cfd8dc;border-radius:8px" role="img" aria-label="ภาพย่อประตูความมั่นใจ ใช่ ไม่แน่ใจ ไม่ใช่"><path d="M20 70 H230 M20 140 H230" stroke-width="3" stroke-dasharray="8 6" fill="none" stroke="#90a4ae"/><g font-size="14" fill="#546e7a"><text x="24" y="62">confirm × K ครั้ง</text><text x="24" y="132">enter</text></g><rect x="40" y="150" width="30" height="70" rx="4" fill="#b0bec5"/><rect x="90" y="100" width="30" height="120" rx="4" fill="#ffa726"/><rect x="140" y="50" width="30" height="170" rx="4" fill="#43a047"/><rect x="190" y="40" width="30" height="180" rx="4" fill="#43a047"/><g font-size="20" font-weight="700" text-anchor="middle"><rect x="255" y="30" width="130" height="46" rx="23" fill="#e53935"/><text x="320" y="60" fill="#fff">ใช่</text><rect x="255" y="96" width="130" height="46" rx="23" fill="#fff" stroke="#fb8c00" stroke-width="3"/><text x="320" y="126" fill="#e65100">ไม่แน่ใจ</text><rect x="255" y="162" width="130" height="46" rx="23" fill="#fff" stroke="#43a047" stroke-width="3"/><text x="320" y="192" fill="#2e7d32">ไม่ใช่</text></g></svg><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ประตูความมั่นใจ" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
 <figure><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าฟังเสียงไอ"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ถามตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
 </div>
@@ -190,7 +190,7 @@ Embedded Systems Integration · คาบ 3 / 14
 <div class="cols">
 <div class="c55">
 <div class="shot"><img src="img/ex/hmi-elder-care-scene-mid.webp" alt="จอเฝ้าระวังบ้านพัก มีแถว Edge AI ตรวจการล้ม เตือนเชือกดึง และตู้เย็นยา"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-elder-care-scene-mid แถว Edge AI อยู่กลางจอหน้างาน</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid" target="_blank">hmi-elder-care-scene-mid</a> แถว Edge AI อยู่กลางจอหน้างาน</div>
 </div>
 <div>
 
@@ -232,7 +232,7 @@ Embedded Systems Integration · คาบ 3 / 14
 
 เสียงจากไมค์และค่า IMU ดิบอยู่ในบอร์ดเท่านั้น สิ่งที่ออกได้คือคำตอบที่ผ่านประตูแล้ว
 
-<div class="credit">แนวคิดจากคู่มือ BENTO Scene ภาค Secure Edge AI · ส่วน SECURITY บนหัวไฟล์ hmi-ai-cough-monitor</div>
+<div class="credit">แนวคิดจากคู่มือ BENTO Scene ภาค Secure Edge AI · ส่วน SECURITY บนหัวไฟล์ <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a></div>
 
 ---
 
@@ -244,7 +244,7 @@ Embedded Systems Integration · คาบ 3 / 14
 
 <div class="anim-in">
 <div class="flow"><b>บันไดตัดสิน<br>6 ขั้น</b><i>→</i><b>กรอง<br>ก่อนตัดสิน</b><i>→</i><b>สามระดับ<br>+ ช่องว่าง</b><i>→</i><b>ประตู<br>ความมั่นใจ</b></div>
-<div class="lead">โค้ชเปิด <code>hmi-ai-cough-monitor</code> บนบอร์ดจริง ชี้ส่วน SECURITY กับ <code>K, N</code> และ <code>DEF_TH</code> ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
+<div class="lead">โค้ชเปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> บนบอร์ดจริง ชี้ส่วน SECURITY กับ <code>K, N</code> และ <code>DEF_TH</code> ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
 <p>แนวคิดจากคอร์ส Smart Farm คาบพิเศษ ส่วนที่ 2 ตัดสิน และคอร์ส Game Console คาบพิเศษ (ตัวควบคุมสามระดับ + ช่องว่าง)</p>
 </div>
 
@@ -270,11 +270,11 @@ Embedded Systems Integration · คาบ 3 / 14
 <div class="play">
 <div>
 <div class="shot tall"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอเทียบเชื่อทันทีกับยืนยันสามรอบ และจำนวนครั้งที่เปลี่ยน"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-02-confirm-n (ไฟล์นี้สร้างค่าเอง รันใน Emulator ได้ทันที)</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank">aiot-s12-02-confirm-n</a> (ไฟล์นี้สร้างค่าเอง รันใน Emulator ได้ทันที)</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <code>aiot-s12-02-confirm-n</code> แล้ว Run on Emulator</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> แล้ว Run on Emulator</span></li>
 <li><span>ดูป้ายซ้าย "เชื่อทันที" กับป้ายขวา "ยืนยัน 3 รอบ" ตอนค่ากระโดดวูบเดียว</span></li>
 <li><span>นับว่าป้ายไหนเปลี่ยนบ่อยกว่า</span></li>
 <li><span>อ่าน <code>CONFIRM_N = 3</code> กับ <code>LOOP_MS = 250</code> แล้วคิดว่าช้าไปกี่วินาที</span></li>
@@ -329,11 +329,11 @@ Embedded Systems Integration · คาบ 3 / 14
 <div class="play">
 <div>
 <div class="shot tall"><img src="img/ex/aiot-s07-01-imu-vibration-monitor.webp" alt="จอเฝ้าการสั่นของเครื่องจักร กราฟ RMS เส้นเกณฑ์สองเส้น และกี่เท่าของเส้นฐาน"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s07-01-imu-vibration-monitor</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank">aiot-s07-01-imu-vibration-monitor</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <code>aiot-s07-01-imu-vibration-monitor</code> แล้ว Run on Emulator</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank"><code>aiot-s07-01-imu-vibration-monitor</code></a> แล้ว Run on Emulator</span></li>
 <li><span>ปล่อยให้เก็บเส้นฐาน 3 หน้าต่างแรกก่อน</span></li>
 <li><span>แผง <b>HW</b> กด <b>Shake</b> แล้วดูเส้น RMS กับตัวเลขขวามือ</span></li>
 <li><span>อ่านกับดักบนหัวไฟล์: เส้นฐานต้องเก็บตอนเครื่องเดินปกติ</span></li>
@@ -391,11 +391,11 @@ Embedded Systems Integration · คาบ 3 / 14
 <div class="play">
 <div>
 <div class="shot tall"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเฝ้าฟังเสียงเด็กร้อง ร้องไห้ ร้องมา 5 วินาที ยังไม่ถึง 20 วินาที"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-ai-baby-cry-watch</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank">hmi-ai-baby-cry-watch</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <code>hmi-ai-baby-cry-watch</code> ปล่อย <code>SCENE_IP = ""</code> แล้ว Run on Emulator</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> ปล่อย <code>SCENE_IP = ""</code> แล้ว Run on Emulator</span></li>
 <li><span>ดูบรรทัด "ร้องมา __ วินาที" กับ "ยังไม่ถึง 20 วินาที"</span></li>
 <li><span>หา <code>ALERT_MS</code> กับ <code>END_MS</code> ใต้ <code># ===== ตั้งค่า</code></span></li>
 <li><span>ตอบ: ร้อง 10 วินาทีแล้วเงียบ จอควรทำอะไร</span></li>
@@ -461,7 +461,7 @@ Embedded Systems Integration · คาบ 3 / 14
 
 คะแนนสูงครั้งเดียวยังไม่ใช่เหตุการณ์ ต้องถึง confirm ครบ K ใน N ผลล่าสุด ระหว่างรอ ให้ตอบว่า "ไม่แน่ใจ"
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (AI ต้องมีสิทธิ์ตอบว่าไม่แน่ใจ) · ค่า K N enter confirm จาก hmi-ai-cough-monitor · คะแนนในภาพเป็นตัวอย่าง</div>
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (AI ต้องมีสิทธิ์ตอบว่าไม่แน่ใจ) · ค่า K N enter confirm จาก <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> · คะแนนในภาพเป็นตัวอย่าง</div>
 
 ---
 
@@ -470,11 +470,11 @@ Embedded Systems Integration · คาบ 3 / 14
 <div class="play">
 <div>
 <div class="shot tall"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ สถานะไอ ยืนยันที่ 65% คะแนน 97%"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-ai-cough-monitor (ตัวที่โค้ชสาธิต)</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> (ตัวที่โค้ชสาธิต)</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <code>hmi-ai-cough-monitor</code> แล้ว Run on Emulator</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> แล้ว Run on Emulator</span></li>
 <li><span>หาบรรทัด <code>K, N = 3, 5</code> และ <code>DEF_TH = (40, 65, 30)</code></span></li>
 <li><span>ดูสถานะบนจอ สามแบบ: เงียบ · เหมือนเสียงไอ · ไอ !</span></li>
 <li><span>จับคู่สามสถานะกับ ไม่ใช่ · ไม่แน่ใจ · ใช่</span></li>
@@ -537,11 +537,11 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 ## แถว Edge AI ไหนใช้บน Eva Kit ได้
 
 <div class="tiles anim-in" style="grid-template-columns:repeat(5,1fr);gap:10px">
-<div class="tile"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ"><b class="t">ไอ · ไมค์</b><code>hmi-ai-cough-monitor</code><br>ด่าน 1, 4 · มากับเฟิร์มแวร์</div>
-<div class="tile"><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟด้วยท่าทาง"><b class="t">ท่าทาง · IMU</b><code>hmi-ai-gesture-lamp</code><br>ด่าน 2, 4 · มากับเฟิร์มแวร์</div>
-<div class="tile"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้อง"><b class="t">เด็กร้อง · ไมค์</b><code>hmi-ai-baby-cry-watch</code><br>ด่าน 4, ลับ B · มากับเฟิร์มแวร์</div>
-<div class="tile"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักร"><b class="t">เครื่องจักร · IMU</b><code>hmi-ai-machine-vibration</code><br>ลับ A · ติดตั้งจาก Edge AI Store ก่อน</div>
-<div class="tile" style="background:#eceff1;border-color:#cfd8dc"><img src="img/ex/hmi-ai-fall-watch.webp" alt="จอเฝ้าระวังการล้ม"><b class="t" style="color:#607d8b">ไม่ใช้วันนี้</b><code>hmi-ai-fall-watch</code><br>หัวไฟล์บอกว่ายังไม่ยืนยันโมเดล</div>
+<div class="tile"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ"><b class="t">ไอ · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a><br>ด่าน 1, 4 · มากับเฟิร์มแวร์</div>
+<div class="tile"><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟด้วยท่าทาง"><b class="t">ท่าทาง · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a><br>ด่าน 2, 4 · มากับเฟิร์มแวร์</div>
+<div class="tile"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้อง"><b class="t">เด็กร้อง · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a><br>ด่าน 4, ลับ B · มากับเฟิร์มแวร์</div>
+<div class="tile"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักร"><b class="t">เครื่องจักร · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a><br>ลับ A · ติดตั้งจาก Edge AI Store ก่อน</div>
+<div class="tile" style="background:#eceff1;border-color:#cfd8dc"><img src="img/ex/hmi-ai-fall-watch.webp" alt="จอเฝ้าระวังการล้ม"><b class="t" style="color:#607d8b">ไม่ใช้วันนี้</b><a href="https://ide.bentoedge.com/?example=hmi-ai-fall-watch" target="_blank"><code>hmi-ai-fall-watch</code></a><br>หัวไฟล์บอกว่ายังไม่ยืนยันโมเดล</div>
 </div>
 
 <div class="warn">แถว <code>devkit-1x-edge-ai-*</code> เป็นของ Dev Kit ไม่รันบน Eva Kit · ทุกแถวเป็นสาธิตการสอน ไม่ใช่อุปกรณ์การแพทย์ ไม่ใช่ระบบป้องกันเครื่องจักร</div>
@@ -576,7 +576,7 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 </div>
 </div>
 
-<div class="warn">ระบบหยุดฉุกเฉินของเครื่องจักร <b>อยู่ที่เครื่องเสมอ</b> ไม่อยู่ที่จอหรือ AI (หัวไฟล์ <code>hmi-ai-machine-vibration</code>)</div>
+<div class="warn">ระบบหยุดฉุกเฉินของเครื่องจักร <b>อยู่ที่เครื่องเสมอ</b> ไม่อยู่ที่จอหรือ AI (หัวไฟล์ <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a>)</div>
 
 ---
 
@@ -633,10 +633,10 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ ชื่อโมเดล Cough Detection คะแนน และตัวนับครั้ง"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-ai-cough-monitor</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a></div>
 </div>
 <div>
-<p><b>เปิด</b> <code>hmi-ai-cough-monitor</code></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a></p>
 <ol class="steps">
 <li><span>ปล่อย <code>SCENE_IP = ""</code> ไว้ แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ</span></li>
 <li><span>Run ใน Emulator ก่อน → Program to Device รอ "โมเดลบนบอร์ด: Cough Detection" (ถึงราว 15 วินาที)</span></li>
@@ -656,10 +656,10 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟด้วยท่าทาง ไฟเปิด คะแนนท่า และท่าล่าสุด"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-ai-gesture-lamp (โมเดล Motion Detection: นิ่ง · วาดวง · เขย่า)</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank">hmi-ai-gesture-lamp</a> (โมเดล Motion Detection: นิ่ง · วาดวง · เขย่า)</div>
 </div>
 <div>
-<p><b>เปิด</b> <code>hmi-ai-gesture-lamp</code></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a></p>
 <ol class="steps">
 <li><span>แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ ส่งลงบอร์ด</span></li>
 <li><span>ถือบอร์ด (ระวังสาย USB) วาดวงในอากาศ 1 รอบ ดูไฟบนจอสลับ</span></li>
@@ -679,7 +679,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ ใช้เป็นภาพใกล้เคียง" style="max-height:220px"></div>
-<div class="credit">ภาพใกล้เคียง · s03_confidence_gate.py ลอกชุด edge_ai จาก hmi-ai-cough-monitor (ไฟล์ของคอร์สยังไม่มีภาพในคลัง)</div>
+<div class="credit">ภาพใกล้เคียง · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py" target="_blank">s03_confidence_gate.py</a> ลอกชุด edge_ai จาก <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> (ไฟล์ของคอร์สยังไม่มีภาพในคลัง)</div>
 
 | K, N | จริง 10: ใช่ / ไม่แน่ใจ / ไม่ใช่ | ไม่ใช่ 10: ใช่ / ไม่แน่ใจ / ไม่ใช่ |
 |---|---|---|
@@ -688,7 +688,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 </div>
 <div>
-<p><b>เปิด</b> <code>sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py</code></p>
+<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py" target="_blank"><code>sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py</code></a></p>
 <ol class="steps">
 <li><span>แก้ <code>DEVICE_ID</code> ส่งลงบอร์ด ดูรายชื่อโมเดลจริงใน Console แล้วแก้ <code>WANT</code> ถ้าไม่ตรง</span></li>
 <li><span>ทดสอบเหตุการณ์จริง 10 ครั้ง + ไม่ใช่เหตุการณ์ 10 ครั้ง (พูด ตบมือ เคาะโต๊ะ)</span></li>
@@ -733,7 +733,7 @@ def gate(history, enter_at, confirm_at):
 <p>③ ช่องกลางนี้แหละที่บอสต้องตัดสินว่าหน้างานจะทำอะไร</p>
 </div>
 
-<div class="cap">ไฟล์ของคอร์ส · ลอกแบบ edge_ai ทั้งชุดจาก hmi-ai-cough-monitor แต่ตัดเหลือเรื่องเดียว: คำตอบสามทาง</div>
+<div class="cap">ไฟล์ของคอร์ส · ลอกแบบ edge_ai ทั้งชุดจาก <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> แต่ตัดเหลือเรื่องเดียว: คำตอบสามทาง</div>
 
 </div>
 </div>
@@ -745,13 +745,13 @@ def gate(history, enter_at, confirm_at):
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้อง ร้องมากี่วินาที" style="max-height:220px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-ai-baby-cry-watch</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank">hmi-ai-baby-cry-watch</a></div>
 
 | แถว | ตัวเลขที่ลองแก้ |
 |---|---|
-| `hmi-ai-cough-monitor` | `ALERT_N, ALERT_MS = 5, 60000` |
-| `hmi-ai-baby-cry-watch` | `ALERT_MS` · `END_MS` |
-| `hmi-ai-gesture-lamp` | `K, N = 3, 5` |
+| [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) | `ALERT_N, ALERT_MS = 5, 60000` |
+| [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch) | `ALERT_MS` · `END_MS` |
+| [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) | `K, N = 3, 5` |
 
 </div>
 <div>
@@ -775,7 +775,7 @@ def gate(history, enter_at, confirm_at):
 <div class="c55">
 <div class="boss">
 
-**ระดับ 5** · ต่อจาก `s03_confidence_gate.py` + วิธีคุมไฟจาก `s02_field_watch.py`
+**ระดับ 5** · ต่อจาก [`s03_confidence_gate.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py) + วิธีคุมไฟจาก [`s02_field_watch.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py)
 
 1. เลือกโมเดลที่ตรงกับหน้างาน (แก้ `WANT`)
 2. เขียนลงส่วน 3 สมอง: "ไม่แน่ใจ" ที่หน้างานฉันต้องทำอะไร เช่น `action(verdict)` คืน เงียบ / ให้คนไปดู / เตือน
@@ -802,7 +802,7 @@ def gate(history, enter_at, confirm_at):
 </g>
 </svg>
 </div>
-<div class="tip">① ช้าลง ≈ K × <code>POLL_MS</code> ขึ้นไป ② สั่งไฟเฉพาะตอนคำตอบเปลี่ยน ③ เทียบ <code>step()</code> ใน <code>hmi-ai-cough-monitor</code></div>
+<div class="tip">① ช้าลง ≈ K × <code>POLL_MS</code> ขึ้นไป ② สั่งไฟเฉพาะตอนคำตอบเปลี่ยน ③ เทียบ <code>step()</code> ใน <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a></div>
 </div>
 </div>
 
@@ -834,11 +834,11 @@ def gate(history, enter_at, confirm_at):
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น คะแนนผิดปกติ"></div>
-<div class="quest"><b class="lv">ลับ A</b> หมอฟังเครื่องจักร · ติดตั้งโมเดล Anomalous Vibration จาก Local Edge AI Store (หน้าก่อนหน้า) แล้วรัน <code>hmi-ai-machine-vibration</code> ติดบอร์ดบนพัดลมตั้งโต๊ะ<br><b>ผ่านเมื่อ:</b> คะแนนผิดปกติต่างกันชัด ระหว่างพัดลมปกติกับพัดลมที่ติดเทปถ่วงใบพัดข้างเดียว</div>
+<div class="quest"><b class="lv">ลับ A</b> หมอฟังเครื่องจักร · ติดตั้งโมเดล Anomalous Vibration จาก Local Edge AI Store (หน้าก่อนหน้า) แล้วรัน <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> ติดบอร์ดบนพัดลมตั้งโต๊ะ<br><b>ผ่านเมื่อ:</b> คะแนนผิดปกติต่างกันชัด ระหว่างพัดลมปกติกับพัดลมที่ติดเทปถ่วงใบพัดข้างเดียว</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้องกับปุ่มรับทราบ"></div>
-<div class="quest"><b class="lv">ลับ B</b> เด็กร้องนานแค่ไหน · รัน <code>hmi-ai-baby-cry-watch</code> เปิดคลิปเสียงเด็กร้อง 25 วินาที<br><b>ผ่านเมื่อ:</b> แถบแดงขึ้นหลังร้องนานเกินเกณฑ์ แตะ "รับทราบ" แล้วปิด และเล่าได้ว่าทำไม "รับทราบ" ไม่เท่ากับ "หายแล้ว"</div>
+<div class="quest"><b class="lv">ลับ B</b> เด็กร้องนานแค่ไหน · รัน <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> เปิดคลิปเสียงเด็กร้อง 25 วินาที<br><b>ผ่านเมื่อ:</b> แถบแดงขึ้นหลังร้องนานเกินเกณฑ์ แตะ "รับทราบ" แล้วปิด และเล่าได้ว่าทำไม "รับทราบ" ไม่เท่ากับ "หายแล้ว"</div>
 </div>
 </div>
 

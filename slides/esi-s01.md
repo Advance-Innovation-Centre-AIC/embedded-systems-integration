@@ -176,7 +176,7 @@ Embedded Systems Integration · คาบ 1 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/blink-led.webp" alt="แผงฮาร์ดแวร์จำลองของ BENTO Emulator ไฟ RGB สีแดงติด"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>blink-led</code> แล้วกด Run on Emulator ได้เลย ยังไม่ต้องต่อบอร์ด</figcaption></figure>
+<figure><img src="img/ex/blink-led.webp" alt="แผงฮาร์ดแวร์จำลองของ BENTO Emulator ไฟ RGB สีแดงติด"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a> แล้วกด Run on Emulator ได้เลย ยังไม่ต้องต่อบอร์ด</figcaption></figure>
 <figure><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px;background:#fff;border:1px solid #cfd8dc;border-radius:8px" role="img" aria-label="ภาพย่อสี่ชิ้นของระบบ Scene Eva Kit reTerminal และ Mobile App"><rect x="12" y="12" width="376" height="140" rx="12" fill="#f3eefb" stroke="#5e35b1" stroke-width="2"/><text x="24" y="36" font-size="16" font-weight="700" fill="#5e35b1">BENTO Scene = หน้างานจำลอง</text><path d="M128 95 H150 M260 95 H282 M205 135 V178" stroke="#90a4ae" stroke-width="3"/><rect x="28" y="55" width="100" height="80" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><rect x="150" y="55" width="110" height="80" rx="10" fill="#e0f2f1" stroke="#00897b" stroke-width="3"/><rect x="282" y="55" width="92" height="80" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="3"/><rect x="95" y="178" width="220" height="48" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><g font-size="16" font-weight="700" text-anchor="middle"><text x="78" y="100" fill="#1565c0">Eva Kit</text><text x="205" y="100" fill="#00695c">reTerminal</text><text x="328" y="100" fill="#4527a0">PLC</text><text x="205" y="208" fill="#e65100">Mobile App</text></g></svg><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "สี่ชิ้นของระบบ" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
 <figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ Smart HMI บ้านพักผู้สูงอายุในโหมด SIM"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้ ถามตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
 </div>
@@ -251,7 +251,7 @@ Embedded Systems Integration · คาบ 1 / 14
 <div class="cols">
 <div class="c55">
 <div class="shot"><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอ Eva Kit แสดงค่า IMU CapSense และลูกบิดพร้อมกัน"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s01-12-every-sense-at-once (ด่าน 4)</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank">aiot-s01-12-every-sense-at-once</a> (ด่าน 4)</div>
 </div>
 <div>
 
@@ -334,7 +334,7 @@ Embedded Systems Integration · คาบ 1 / 14
 <div>
 <ol class="steps">
 <li><span>เปิด BENTO IDE ด้วย Chrome หรือ Edge กด <b>Welcome</b> เลือกการ์ด <b>Eva Kit</b></span></li>
-<li><span>กด <b>Examples</b> ค้น <code>blink-led</code> แล้วเปิด</span></li>
+<li><span>กด <b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a> แล้วเปิด</span></li>
 <li><span>กด <b>Ctrl+Enter</b> (Run on Emulator) ดูไฟ RGB ในแผง HW</span></li>
 <li><span>แก้ <code>0.5</code> เป็น <code>0.1</code> แล้วกด Ctrl+Enter อีกครั้ง</span></li>
 </ol>
@@ -375,7 +375,7 @@ Embedded Systems Integration · คาบ 1 / 14
 
 <div class="anim-in">
 <div class="flow"><b>สี่ชิ้น<br>ของระบบ</b><i>→</i><b>หัวใจดวงเดียว<br>วัด ตัดสิน ทำ โชว์</b><i>→</i><b>บทเรียนที่ 0<br>ทำงานได้ ≠ ปลอดภัย</b></div>
-<div class="lead">โค้ชเปิด <code>hmi-elder-care-scene-basic</code> ใน BENTO Emulator แล้วส่งลงบอร์ด ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
+<div class="lead">โค้ชเปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> ใน BENTO Emulator แล้วส่งลงบอร์ด ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
 <p>แนวคิดจากคู่มือ BENTO Scene บทเรียนที่ 0 คอร์ส Smart Farm คาบพิเศษ และคอร์ส Game Console คาบพิเศษ</p>
 </div>
 
@@ -426,7 +426,7 @@ Embedded Systems Integration · คาบ 1 / 14
 <div class="play">
 <div>
 <div class="shot tall"><img src="img/ex/hmi-farm-fish-pond.webp" alt="จอบ่อปลานิล วงออกซิเจน 5.0 สวิตช์เครื่องตีน้ำ และเวลาให้อาหาร"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-farm-fish-pond (แถวบ่อปลาของด่าน 3)</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank">hmi-farm-fish-pond</a> (แถวบ่อปลาของด่าน 3)</div>
 </div>
 <div>
 
@@ -479,11 +479,11 @@ Embedded Systems Integration · คาบ 1 / 14
 <div class="play">
 <div>
 <div class="shot tall"><img src="img/ex/hmi-ambient-evening.webp" alt="จอหน้าต่างยามเย็น นาฬิกา คำบรรยาย และปุ่มโคมไฟ"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-ambient-evening</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ambient-evening" target="_blank">hmi-ambient-evening</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <code>hmi-ambient-evening</code> ปล่อย <code>SCENE_IP = ""</code> ไว้ แล้ว Run on Emulator</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ambient-evening" target="_blank"><code>hmi-ambient-evening</code></a> ปล่อย <code>SCENE_IP = ""</code> ไว้ แล้ว Run on Emulator</span></li>
 <li><span>แตะไอคอนโคมไฟบนจอจำลอง ดูโคมไฟบนจอเปลี่ยนเป็นเปิด</span></li>
 <li><span>เลื่อนลงหา <code>while True:</code> ชี้ให้เจอ <code>ui.poll()</code> <code>knob()</code> <code>set_lamp()</code> <code>put()</code></span></li>
 <li><span>จับคู่สี่บรรทัดนี้กับ วัด ตัดสิน ทำ โชว์</span></li>
@@ -521,11 +521,11 @@ Embedded Systems Integration · คาบ 1 / 14
 <div class="play">
 <div>
 <div class="shot tall"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ ป้าย SIM Set SCENE_IP first สีเหลืองที่มุมล่างซ้าย"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-elder-care-scene-basic (ตัวที่โค้ชสาธิต)</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> (ตัวที่โค้ชสาธิต)</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <code>hmi-elder-care-scene-basic</code> อ่านหกบรรทัดบนสุดของไฟล์</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> อ่านหกบรรทัดบนสุดของไฟล์</span></li>
 <li><span>เห็น <code>SCENE_IP = ""</code> ปล่อยว่างไว้ แล้ว Run on Emulator</span></li>
 <li><span>หาป้ายสีเหลืองมุมล่างซ้ายของจอ</span></li>
 <li><span>หา <code>CLIENT = "bento-care-basic"</code> ใต้ <code># ===== ตั้งค่า</code> ไว้ใช้ในด่าน 3</span></li>
@@ -560,15 +560,15 @@ Embedded Systems Integration · คาบ 1 / 14
 <div>
 <div class="shot"><img src="img/ex/blink-led.webp" alt="แผงฮาร์ดแวร์จำลอง ไฟ RGB ติด" style="max-height:200px"></div>
 <div class="shot"><img src="img/ex/aiot-s01-01-first-line.webp" alt="จอ Playground ขึ้นบรรทัดแรกบนจอบอร์ด" style="max-height:200px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · blink-led และ aiot-s01-01-first-line</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank">blink-led</a> และ <a href="https://ide.bentoedge.com/?example=aiot-s01-01-first-line" target="_blank">aiot-s01-01-first-line</a></div>
 </div>
 <div>
-<p><b>เปิด</b> <code>blink-led</code> → <code>aiot-s01-01-first-line</code></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a> → <a href="https://ide.bentoedge.com/?example=aiot-s01-01-first-line" target="_blank"><code>aiot-s01-01-first-line</code></a></p>
 <ol class="steps">
 <li><span>Run ใน BENTO Emulator ดูไฟจำลองกะพริบ</span></li>
 <li><span><b>Program to Device</b> (ถามว่าแทนที่ไหม กด Replace) ดูไฟบนบอร์ดจริง</span></li>
 <li><span>แก้ <code>time.sleep(0.5)</code> เป็น <code>0.1</code> แล้วส่งใหม่</span></li>
-<li><span>แตะการ์ด <b>Playground</b> บนจอบอร์ดก่อน แล้วส่ง <code>aiot-s01-01-first-line</code></span></li>
+<li><span>แตะการ์ด <b>Playground</b> บนจอบอร์ดก่อน แล้วส่ง <a href="https://ide.bentoedge.com/?example=aiot-s01-01-first-line" target="_blank"><code>aiot-s01-01-first-line</code></a></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ไฟบนบอร์ดกะพริบเร็วตามที่แก้ และชี้ได้ว่าข้อความขึ้นที่ ① ป้ายบนจอ ② ลิ้นชัก Console บนจอบอร์ด ③ คอนโซลฝั่งคอม</div>
 </div>
@@ -632,10 +632,10 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-ambient-evening.webp" alt="จอหน้าต่างยามเย็น นาฬิกาใหญ่ คำบรรยายสองภาษา ปุ่มโคมไฟ"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-ambient-evening (ภาพอื่น: hmi-ambient-neon, hmi-ambient-dune)</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ambient-evening" target="_blank">hmi-ambient-evening</a> (ภาพอื่น: <a href="https://ide.bentoedge.com/?example=hmi-ambient-neon" target="_blank">hmi-ambient-neon</a>, <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank">hmi-ambient-dune</a>)</div>
 </div>
 <div>
-<p><b>เปิด</b> <code>hmi-ambient-evening</code></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ambient-evening" target="_blank"><code>hmi-ambient-evening</code></a></p>
 <ol class="steps">
 <li><span>อ่านบรรทัดบนสุด <code>SCENE_IP = ""</code> แล้วปล่อยว่างไว้</span></li>
 <li><span>Run ใน BENTO Emulator แตะไอคอนโคมไฟ</span></li>
@@ -653,15 +653,15 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 ## ด่าน 3 เลือกหน้างานหนึ่งแถว ทุกแถวรันบน Eva Kit ได้
 
 <div class="tiles anim-in" style="grid-template-columns:repeat(5,1fr);gap:10px">
-<div class="tile"><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอสายบรรจุขวดในโรงงาน"><b class="t">โรงงาน</b><code>hmi-industry-scene-basic</code></div>
-<div class="tile"><img src="img/ex/hmi-farm-fish-pond.webp" alt="จอบ่อปลานิล"><b class="t">บ่อปลา *</b><code>hmi-farm-fish-pond</code></div>
-<div class="tile"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ"><b class="t">ผู้สูงอายุ</b><code>hmi-elder-care-scene-basic</code></div>
-<div class="tile"><img src="img/ex/hmi-building-scene-basic.webp" alt="จออาคารสำนักงาน"><b class="t">อาคาร</b><code>hmi-building-scene-basic</code></div>
-<div class="tile"><img src="img/ex/hmi-energy-scene-basic.webp" alt="จอบ้านโซลาร์"><b class="t">พลังงาน</b><code>hmi-energy-scene-basic</code></div>
-<div class="tile"><img src="img/ex/hmi-city-ops-scene-basic.webp" alt="จอศูนย์ปฏิบัติการเมือง"><b class="t">เมือง</b><code>hmi-city-ops-scene-basic</code></div>
-<div class="tile"><img src="img/ex/hmi-pos-scene-basic.webp" alt="จอร้านกาแฟ"><b class="t">ร้านค้า</b><code>hmi-pos-scene-basic</code></div>
-<div class="tile"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นคลังสินค้า"><b class="t">คลังสินค้า</b><code>hmi-logistics-scene-basic</code></div>
-<div class="tile"><img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยามโรงงาน"><b class="t">ความปลอดภัย</b><code>hmi-security-scene-basic</code></div>
+<div class="tile"><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอสายบรรจุขวดในโรงงาน"><b class="t">โรงงาน</b><a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a></div>
+<div class="tile"><img src="img/ex/hmi-farm-fish-pond.webp" alt="จอบ่อปลานิล"><b class="t">บ่อปลา *</b><a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a></div>
+<div class="tile"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ"><b class="t">ผู้สูงอายุ</b><a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a></div>
+<div class="tile"><img src="img/ex/hmi-building-scene-basic.webp" alt="จออาคารสำนักงาน"><b class="t">อาคาร</b><a href="https://ide.bentoedge.com/?example=hmi-building-scene-basic" target="_blank"><code>hmi-building-scene-basic</code></a></div>
+<div class="tile"><img src="img/ex/hmi-energy-scene-basic.webp" alt="จอบ้านโซลาร์"><b class="t">พลังงาน</b><a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a></div>
+<div class="tile"><img src="img/ex/hmi-city-ops-scene-basic.webp" alt="จอศูนย์ปฏิบัติการเมือง"><b class="t">เมือง</b><a href="https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic" target="_blank"><code>hmi-city-ops-scene-basic</code></a></div>
+<div class="tile"><img src="img/ex/hmi-pos-scene-basic.webp" alt="จอร้านกาแฟ"><b class="t">ร้านค้า</b><a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a></div>
+<div class="tile"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นคลังสินค้า"><b class="t">คลังสินค้า</b><a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a></div>
+<div class="tile"><img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยามโรงงาน"><b class="t">ความปลอดภัย</b><a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank"><code>hmi-security-scene-basic</code></a></div>
 </div>
 
 <div class="cap">* บ่อปลาไม่มีหัว Scene และไม่มี <code>CLIENT</code> ให้แก้เกณฑ์ออกซิเจน <code>LO</code> <code>HI</code> แทน · ภาพจาก BENTO Emulator</div>
@@ -696,7 +696,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอแสดงค่า IMU CapSense ลูกบิด และตัวนับรอบ" style="max-height:250px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s01-12-every-sense-at-once</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank">aiot-s01-12-every-sense-at-once</a></div>
 
 | ทำอะไรกับบอร์ด | ค่าไหนขยับ | ก่อน → หลัง |
 |---|---|---|
@@ -706,7 +706,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 </div>
 <div>
-<p><b>เปิด</b> <code>aiot-s01-12-every-sense-at-once</code></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank"><code>aiot-s01-12-every-sense-at-once</code></a></p>
 <ol class="steps">
 <li><span>ส่งลงบอร์ด รอค่าชุดแรก (หลังเสียบไฟอาจรอถึงราว 13 วินาที)</span></li>
 <li><span>เอียง แตะ เลื่อนนิ้ว หมุนลูกบิด แล้วกรอกตาราง</span></li>
@@ -757,11 +757,11 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 <div class="cols">
 <div>
 <div class="shot"><img src="img/guide/board_reterminal_th.svg" alt="reTerminal รับโปรแกรมจาก BENTO IDE ด้วย PIN 6 หลัก" style="background:#fff"></div>
-<div class="quest"><b class="lv">ลับ A</b> จอเดียวกันบน reTerminal · IDE เลือก reTerminal → Connect → พิมพ์ PIN 6 หลักที่ Settings › BENTO IDE → ส่ง <code>hmi-elder-care-scene-basic</code><br><b>ผ่านเมื่อ:</b> จอ reTerminal ขึ้นแอปพร้อมป้าย SIM และเล่าได้ว่าต่างจากบน Eva อย่างไร</div>
+<div class="quest"><b class="lv">ลับ A</b> จอเดียวกันบน reTerminal · IDE เลือก reTerminal → Connect → พิมพ์ PIN 6 หลักที่ Settings › BENTO IDE → ส่ง <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a><br><b>ผ่านเมื่อ:</b> จอ reTerminal ขึ้นแอปพร้อมป้าย SIM และเล่าได้ว่าต่างจากบน Eva อย่างไร</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s01-10-board-knows-itself.webp" alt="จอบอร์ดตอบว่ามี LED 3 ดวง ปุ่ม 1 ปุ่ม และ machine ไม่มีคำสั่งใดบ้าง"></div>
-<div class="quest"><b class="lv">ลับ B</b> ถามบอร์ดว่ามีอะไร · รัน <code>aiot-s01-10-board-knows-itself</code><br><b>ผ่านเมื่อ:</b> บอกได้ว่า LED กี่ดวง ปุ่มกี่ปุ่ม และ <code>machine</code> ของบอร์ดนี้ไม่มีคำสั่งไหนที่โค้ดจากเน็ตชอบเรียก</div>
+<div class="quest"><b class="lv">ลับ B</b> ถามบอร์ดว่ามีอะไร · รัน <a href="https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself" target="_blank"><code>aiot-s01-10-board-knows-itself</code></a><br><b>ผ่านเมื่อ:</b> บอกได้ว่า LED กี่ดวง ปุ่มกี่ปุ่ม และ <code>machine</code> ของบอร์ดนี้ไม่มีคำสั่งไหนที่โค้ดจากเน็ตชอบเรียก</div>
 </div>
 </div>
 
@@ -860,7 +860,7 @@ s01 | ด่าน _ | มั่นใจ _/5 | ติด: ___ | ต่อไป
 **ก่อนคาบ 2**
 - ส่งคลิปสัปดาห์ที่ 1
 - นัดคนหน้างานที่จะสัมภาษณ์
-- ลอง `aiot-s01-11-lights-and-a-button` ใน BENTO Emulator
+- ลอง [`aiot-s01-11-lights-and-a-button`](https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button) ใน BENTO Emulator
 
 </div>
 

@@ -167,14 +167,14 @@ Embedded Systems Integration · คาบ 2 / 14
 <div style="flex:15;background:#37474f"><b>2:45</b>หลังเกม</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ภาพบอสคือ aiot-s12-06 ซึ่งใช้โครงเดียวกับ s02_field_watch.py · ใบงาน sessions/s02-eva-sense/README.md</div>
+<div class="credit">ภาพจาก BENTO Emulator · ภาพบอสคือ aiot-s12-06 ซึ่งใช้โครงเดียวกับ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank">s02_field_watch.py</a> · ใบงาน sessions/s02-eva-sense/README.md</div>
 
 ---
 
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอจังหวะของลูป คาบรอบจริงและเวลาช้าสะสม"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>aiot-s01-07-ticks-and-beat</code> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
+<figure><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอจังหวะของลูป คาบรอบจริงและเวลาช้าสะสม"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
 <figure><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอลูปเดียวสองนาฬิกา นับรอบลูปทุก 100 ms ส่งทุก 5 วินาที"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ลูปเดียว หลายจังหวะ" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
 <figure><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="ลูกบิดตั้งอุณหภูมิกับแถบตาย"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ถามตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
 </div>
@@ -333,7 +333,7 @@ Embedded Systems Integration · คาบ 2 / 14
 
 ทีมหนึ่งเขียน `time.sleep(5)` เพื่อ "ส่งค่าทุก 5 วินาที" วันสาธิตกดหยุดปั๊ม บางครั้งติด บางครั้งเงียบ เพราะตลอด 5 วินาทีนั้นโปรแกรมไม่ได้ดูอะไรเลย
 
-<div class="credit">เรื่องเล่าจากหัวไฟล์ aiot-s10-05-send-every-5s-still-listen</div>
+<div class="credit">เรื่องเล่าจากหัวไฟล์ <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank">aiot-s10-05-send-every-5s-still-listen</a></div>
 
 ---
 
@@ -414,11 +414,11 @@ Embedded Systems Integration · คาบ 2 / 14
 <div class="play">
 <div>
 <div class="shot tall"><img src="img/ex/button-press.webp" alt="แผงฮาร์ดแวร์จำลองของ BENTO Emulator ปุ่ม USER BTN 1 ไฟ RGB ลูกบิด POTEN และ TILT"></div>
-<div class="credit">ภาพจาก BENTO Emulator · button-press · แผง HW</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=button-press" target="_blank">button-press</a> · แผง HW</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <code>button-press</code> แล้ว Run on Emulator</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> แล้ว Run on Emulator</span></li>
 <li><span>เปิดแผง <b>HW</b> กด <b>BTN1</b> ค้างไว้ แล้วปล่อย</span></li>
 <li><span>อ่านโค้ด 14 บรรทัด หา <code>is_pressed()</code> ใน <code>for</code></span></li>
 <li><span>ถามตัวเอง: ถ้าจะนับว่ากดกี่ครั้ง ต้องจำค่าอะไรของรอบก่อน</span></li>
@@ -459,11 +459,11 @@ Embedded Systems Integration · คาบ 2 / 14
 <div class="play">
 <div>
 <div class="shot tall"><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="จอลูกบิดตั้งอุณหภูมิ เส้นค่าดิบกับเส้นขั้นบันได และบรรทัดอ่านกี่ครั้ง รายงานกี่ครั้ง"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s05-03-pot-setpoint-deadband</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank">aiot-s05-03-pot-setpoint-deadband</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <code>aiot-s05-03-pot-setpoint-deadband</code> แล้ว Run on Emulator</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a> แล้ว Run on Emulator</span></li>
 <li><span>แผง <b>HW</b> หมุน <b>POTEN</b> ช้า ๆ แล้วปล่อยมือ</span></li>
 <li><span>ดูเส้นต่อเนื่อง (ค่าดิบ) กับเส้นขั้นบันได (ค่าที่รายงาน)</span></li>
 <li><span>อ่านบรรทัดล่าง "อ่าน __ ครั้ง / รายงาน __ ครั้ง"</span></li>
@@ -587,7 +587,7 @@ Embedded Systems Integration · คาบ 2 / 14
 
 แต่ละงานมีนัดของตัวเอง ทุกรอบถาม `ticks_diff(now, t_last) >= ทุกกี่ ms` ถึงนัดค่อยทำ แล้วจดเวลาใหม่ ปุ่มถูกอ่านทุก 50 ms จึงไม่พลาด
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ลูปเดียว หลายจังหวะ) และคอร์ส Game Console คาบพิเศษ (เวลาคือการนับรอบ ไม่ใช่ sleep) · จังหวะจริงจาก s02_field_watch.py</div>
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ลูปเดียว หลายจังหวะ) และคอร์ส Game Console คาบพิเศษ (เวลาคือการนับรอบ ไม่ใช่ sleep) · จังหวะจริงจาก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank">s02_field_watch.py</a></div>
 
 ---
 
@@ -601,9 +601,9 @@ Embedded Systems Integration · คาบ 2 / 14
 </div>
 <div>
 <ol class="steps">
-<li><span>Run <code>aiot-s01-07-ticks-and-beat</code> ดูเลข "ช้าสะสม" ในท่าที่ 1 แล้วท่าที่ 2</span></li>
+<li><span>Run <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ดูเลข "ช้าสะสม" ในท่าที่ 1 แล้วท่าที่ 2</span></li>
 <li><span>ท่าที่ 1 หลับ 200 ms ทุกรอบ ท่าที่ 2 หักเวลางานออกก่อนหลับ</span></li>
-<li><span>Run <code>aiot-s10-05-send-every-5s-still-listen</code> กด BTN1 ระหว่างรอส่ง</span></li>
+<li><span>Run <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> กด BTN1 ระหว่างรอส่ง</span></li>
 <li><span>เทียบเลขรอบลูปกับเลขที่ส่งแล้ว</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ท่าที่ 1 ช้าสะสมโตทุกรอบ ท่าที่ 2 หยุดโต · ส่งทุก 5 วินาที แต่การกดยังถูกนับทันที</div>
@@ -651,11 +651,11 @@ Embedded Systems Integration · คาบ 2 / 14
 <div class="play">
 <div>
 <div class="shot tall"><img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดระดับเสียง กราฟระดับ ค่าตอนนี้ และค่าสูงสุด"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s08-02-mic-sound-level-meter</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank">aiot-s08-02-mic-sound-level-meter</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>ส่ง <code>aiot-s08-02-mic-sound-level-meter</code> ลงบอร์ดจริง ค่าห้องเงียบต้องวัดจากโต๊ะจริง</span></li>
+<li><span>ส่ง <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> ลงบอร์ดจริง ค่าห้องเงียบต้องวัดจากโต๊ะจริง</span></li>
 <li><span>ทั้งโต๊ะเงียบ 10 วินาที จดระดับที่เห็นบ่อยที่สุด</span></li>
 <li><span>ทำซ้ำอีก 2 ครั้ง เอาค่าที่สูงสุดของสามครั้ง</span></li>
 <li><span>เขียนลงใบงาน: <code>QUIET</code> ของโต๊ะเรา = ค่านั้น + เผื่อเล็กน้อย</span></li>
@@ -671,7 +671,7 @@ Embedded Systems Integration · คาบ 2 / 14
 <div class="cols">
 <div class="c55">
 <div class="shot"><img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอสามสถานะกับเส้นแบ่ง ค่าที่วัด สถานะที่ตัดสิน และจำนวนครั้งที่เปลี่ยน"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-01-state-machine</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank">aiot-s12-01-state-machine</a></div>
 </div>
 <div>
 
@@ -734,7 +734,7 @@ def level_of(value):
 
 ค่าที่แกว่งรอบเกณฑ์เดียวสั่งเปิดปิดถี่จนรีเลย์จริงพังได้ โดยโปรแกรมไม่ขึ้น error เลย · ข้ามขึ้นเกิน 27.5 จึงเปิด ต้องตกต่ำกว่า 26.5 จึงปิด
 
-<div class="credit">ค่าเกณฑ์จาก aiot-s12-06-sense-decide-act-report (ไฟล์นี้ใช้อุณหภูมิจำลอง เพราะ Eva ไม่มีเซนเซอร์อุณหภูมิ) · เส้นค่าที่วัดเป็นตัวอย่าง</div>
+<div class="credit">ค่าเกณฑ์จาก <a href="https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report" target="_blank">aiot-s12-06-sense-decide-act-report</a> (ไฟล์นี้ใช้อุณหภูมิจำลอง เพราะ Eva ไม่มีเซนเซอร์อุณหภูมิ) · เส้นค่าที่วัดเป็นตัวอย่าง</div>
 
 ---
 
@@ -763,7 +763,7 @@ def level_of(value):
 </svg>
 </div>
 
-<div class="coach">เทียบแนวคิด: ท่าที่ 1 ของ <code>aiot-s01-07-ticks-and-beat</code> ≈ <code>vTaskDelay()</code> ท่าที่ 2 ≈ <code>vTaskDelayUntil()</code> คอร์สนี้ไม่ให้เขียน C ของ FreeRTOS แต่เราต้องเล่าได้ว่าทำไมจังหวะเวลาสำคัญ</div>
+<div class="coach">เทียบแนวคิด: ท่าที่ 1 ของ <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ≈ <code>vTaskDelay()</code> ท่าที่ 2 ≈ <code>vTaskDelayUntil()</code> คอร์สนี้ไม่ให้เขียน C ของ FreeRTOS แต่เราต้องเล่าได้ว่าทำไมจังหวะเวลาสำคัญ</div>
 
 ---
 
@@ -788,10 +788,10 @@ def level_of(value):
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอท่าที่ 3 รอปุ่ม ตัวนับการกด และชื่อปุ่ม SW2"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s01-11-lights-and-a-button</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank">aiot-s01-11-lights-and-a-button</a></div>
 </div>
 <div>
-<p><b>เปิด</b> <code>aiot-s01-11-lights-and-a-button</code></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a></p>
 <ol class="steps">
 <li><span>ส่งลงบอร์ด ดูสามท่า: ไฟวิ่ง · ไล่ความสว่าง · รอปุ่ม</span></li>
 <li><span>ท่าที่ 3 กดค้าง 3 วินาที 1 ครั้ง แล้วกดสั้น ๆ 5 ครั้ง</span></li>
@@ -865,10 +865,10 @@ time.sleep_ms(LOOP_MS)
 <div>
 <div class="shot"><img src="img/ex/aiot-s05-01-capsense-dimmer.webp" alt="จอสไลเดอร์สัมผัสหรี่ไฟ กราฟตำแหน่งนิ้วกับความสว่าง" style="max-height:215px"></div>
 <div class="shot"><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="จอลูกบิดตั้งค่ากับแถบตาย" style="max-height:215px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s05-01-capsense-dimmer และ aiot-s05-03-pot-setpoint-deadband</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank">aiot-s05-01-capsense-dimmer</a> และ <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank">aiot-s05-03-pot-setpoint-deadband</a></div>
 </div>
 <div>
-<p><b>เปิด</b> <code>aiot-s05-01-capsense-dimmer</code> → <code>aiot-s05-03-pot-setpoint-deadband</code></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank"><code>aiot-s05-01-capsense-dimmer</code></a> → <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a></p>
 <ol class="steps">
 <li><span>ลากนิ้วบนแถบสัมผัส ดู LED0 หรี่ตาม ปล่อยนิ้วแล้วไฟต้องค้างระดับเดิม</span></li>
 <li><span>ส่งไฟล์ที่สอง หมุนลูกบิดช้า ๆ ดูเส้นขั้นบันไดกับเส้นค่าดิบ</span></li>
@@ -891,7 +891,7 @@ time.sleep_ms(LOOP_MS)
 <div class="credit">ภาพจาก BENTO Emulator · aiot-s08-02 และ aiot-s01-07</div>
 </div>
 <div>
-<p><b>เปิด</b> <code>aiot-s08-02-mic-sound-level-meter</code> → <code>aiot-s01-07-ticks-and-beat</code></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> → <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a></p>
 <ol class="steps">
 <li><span>จดระดับตอนเงียบ พูดปกติ และตบมือ</span></li>
 <li><span>ตั้ง <code>QUIET</code> ให้สูงกว่าห้องเงียบของโต๊ะเล็กน้อย ส่งใหม่</span></li>
@@ -920,7 +920,7 @@ time.sleep_ms(LOOP_MS)
 
 </div>
 <div>
-<p><b>เปิด</b> <code>aiot-s10-05-send-every-5s-still-listen</code> → <code>aiot-s12-01-state-machine</code></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> → <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></p>
 <ol class="steps">
 <li><span>กดปุ่ม 10 ครั้งระหว่างรอ นับว่าบอร์ดรับได้กี่ครั้ง</span></li>
 <li><span><b>ทดลองทำพัง</b> ตั้ง <code>LOOP_MS = 5000</code> แล้วกด 10 ครั้งเท่าเดิม</span></li>
@@ -930,7 +930,7 @@ time.sleep_ms(LOOP_MS)
 </div>
 </div>
 
-<div class="tip">① ปุ่มถูกอ่านแค่ตอนที่ลูปตื่น ② <code>t_last</code> เก็บ "ทำครั้งล่าสุดเมื่อไร" ไม่ได้สั่งให้หลับ ③ กับดักอยู่บนหัวไฟล์ <code>aiot-s12-01-state-machine</code></div>
+<div class="tip">① ปุ่มถูกอ่านแค่ตอนที่ลูปตื่น ② <code>t_last</code> เก็บ "ทำครั้งล่าสุดเมื่อไร" ไม่ได้สั่งให้หลับ ③ กับดักอยู่บนหัวไฟล์ <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></div>
 
 ---
 
@@ -944,7 +944,7 @@ time.sleep_ms(LOOP_MS)
 
 <div class="flow"><b>นาฬิกา 1<br>อ่าน 50 ms</b><i>→</i><b>นาฬิกา 2<br>ตัดสิน 200 ms</b><i>→</i><b>นาฬิกา 3<br>วาดจอ 500 ms</b><i>→</i><b>นาฬิกา 4<br>รายงาน 3 วิ</b></div>
 
-<div class="budget"><span>ไฟล์ <b>sessions/s02-eva-sense/examples/s02_field_watch.py</b></span><span>ระดับ <b>5</b></span></div>
+<div class="budget"><span>ไฟล์ <b><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank">sessions/s02-eva-sense/examples/s02_field_watch.py</a></b></span><span>ระดับ <b>5</b></span></div>
 
 ---
 
@@ -956,7 +956,7 @@ time.sleep_ms(LOOP_MS)
 <div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · aiot-s12-06 ใช้โครง วัด ตัดสิน สั่ง รายงาน แบบเดียวกับบอส (ไฟล์บอสเป็นไฟล์ของคอร์ส ยังไม่มีภาพในคลัง)</div>
 </div>
 <div>
-<p><b>เปิด</b> คัดลอก <code>s02_field_watch.py</code> ทั้งไฟล์วางในแท็บ MicroPython</p>
+<p><b>เปิด</b> คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> ทั้งไฟล์วางในแท็บ MicroPython</p>
 <ol class="steps">
 <li><span>แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ รันใน Emulator ก่อน แล้วส่งลงบอร์ด</span></li>
 <li><span>หมุนลูกบิดตั้งเกณฑ์ ทำเสียงให้ขึ้น <b>เฝ้าดู</b> แล้ว <b>เตือน!</b> ตอนเตือนไฟกะพริบ กด SW2 แล้วไฟนิ่ง</span></li>
@@ -968,11 +968,11 @@ time.sleep_ms(LOOP_MS)
 </div>
 </div>
 
-<div class="tip">① <code>ax, ay, az, _, _, _ = sensors.bmi270.motion()</code> ② การสั่น ≈ ขนาดความเร่งที่ต่างจาก 9.8 แปลงเป็น 0–100 ③ ดูวิธีคิด RMS ใน <code>aiot-s07-01-imu-vibration-monitor</code></div>
+<div class="tip">① <code>ax, ay, az, _, _, _ = sensors.bmi270.motion()</code> ② การสั่น ≈ ขนาดความเร่งที่ต่างจาก 9.8 แปลงเป็น 0–100 ③ ดูวิธีคิด RMS ใน <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank"><code>aiot-s07-01-imu-vibration-monitor</code></a></div>
 
 ---
 
-## บอส: โครงลูปของ `s02_field_watch.py`
+## บอส: โครงลูปของ [`s02_field_watch.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py)
 
 <div class="cols">
 <div class="c55">
@@ -999,7 +999,7 @@ time.sleep_ms(LOOP_MS)
 <div>
 
 <div class="shot"><img src="img/ex/aiot-s07-01-imu-vibration-monitor.webp" alt="จอเฝ้าการสั่นของเครื่องจักร เส้นค่า RMS และเกณฑ์สองระดับ"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s07-01-imu-vibration-monitor ตัวอย่างวัดการสั่นด้วย RMS</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank">aiot-s07-01-imu-vibration-monitor</a> ตัวอย่างวัดการสั่นด้วย RMS</div>
 
 <ul class="anim-in">
 <li>ไฟล์มี 5 ส่วน: ตั้งค่า ฮาร์ดแวร์ <b>สมอง</b> หน้าจอ โปรแกรมหลัก</li>
@@ -1017,11 +1017,11 @@ time.sleep_ms(LOOP_MS)
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอยืนยันสามรอบก่อนเชื่อ เทียบสถานะทันทีกับสถานะที่ยืนยันแล้ว"></div>
-<div class="quest"><b class="lv">ลับ A</b> ยืนยัน N รอบก่อนเปลี่ยนสถานะ · เปิด <code>aiot-s12-02-confirm-n</code> แล้วเพิ่มการยืนยัน 3 รอบให้ <code>judge()</code> ของบอส<br><b>ผ่านเมื่อ:</b> ตบมือครั้งเดียวไม่ทำให้ขึ้น "เตือน!" แต่เสียงดังต่อเนื่องยังเตือน</div>
+<div class="quest"><b class="lv">ลับ A</b> ยืนยัน N รอบก่อนเปลี่ยนสถานะ · เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> แล้วเพิ่มการยืนยัน 3 รอบให้ <code>judge()</code> ของบอส<br><b>ผ่านเมื่อ:</b> ตบมือครั้งเดียวไม่ทำให้ขึ้น "เตือน!" แต่เสียงดังต่อเนื่องยังเตือน</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s06-02-imu-fall-detection.webp" alt="จอตรวจการล้ม ลำดับสามขั้น ตกอิสระ กระแทก นิ่ง"></div>
-<div class="quest"><b class="lv">ลับ B</b> ตรวจการล้ม · รัน <code>aiot-s06-02-imu-fall-detection</code> ปล่อยบอร์ดลงเบาะนุ่ม<br><b>ผ่านเมื่อ:</b> อธิบายได้ว่าทำไมต้องตรวจ "ตกอิสระ → กระแทก → นิ่ง" ตามลำดับ ดูแรงกระแทกอย่างเดียวไม่พอ</div>
+<div class="quest"><b class="lv">ลับ B</b> ตรวจการล้ม · รัน <a href="https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection" target="_blank"><code>aiot-s06-02-imu-fall-detection</code></a> ปล่อยบอร์ดลงเบาะนุ่ม<br><b>ผ่านเมื่อ:</b> อธิบายได้ว่าทำไมต้องตรวจ "ตกอิสระ → กระแทก → นิ่ง" ตามลำดับ ดูแรงกระแทกอย่างเดียวไม่พอ</div>
 </div>
 </div>
 
@@ -1069,7 +1069,7 @@ time.sleep_ms(LOOP_MS)
 <div>
 
 **ต้องมีในคลิป**
-- บอร์ดของตัวเองรัน `s02_field_watch.py` หรือด่านสูงสุดที่ผ่าน
+- บอร์ดของตัวเองรัน [`s02_field_watch.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py) หรือด่านสูงสุดที่ผ่าน
 - อธิบายด้วยคำของตัวเอง: ทำไมห้าม `sleep` ยาว · ช่องกันกระพือกันอะไร
 - 1 จุดที่ตัวเองแก้ (IMU แทนไมค์ หรือค่า `HYST`)
 
@@ -1110,12 +1110,12 @@ s02 | ด่าน _ | มั่นใจ _/5 | ติด: ___ | ต่อไป
 **ก่อนคาบ 3**
 - ส่งคลิปสัปดาห์ที่ 2
 - สัมภาษณ์คนหน้างาน
-- ลองเปิด `hmi-ai-cough-monitor` ใน BENTO Emulator
+- ลองเปิด [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) ใน BENTO Emulator
 
 </div>
 
 <div class="shot"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าเสียงไอ ผลของโมเดลในบอร์ด" style="max-height:190px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-ai-cough-monitor (คาบ 3)</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> (คาบ 3)</div>
 
 </div>
 </div>

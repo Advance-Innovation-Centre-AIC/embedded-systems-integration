@@ -176,7 +176,7 @@ Embedded Systems Integration · คาบ 12 / 14 · Design Thinking ขั้�
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอวัด ตัดสิน สั่ง รายงาน ครบในไฟล์เดียว"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <code>aiot-s12-06-sense-decide-act-report</code> แล้วกด Run on Emulator</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอวัด ตัดสิน สั่ง รายงาน ครบในไฟล์เดียว"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report" target="_blank"><code>aiot-s12-06-sense-decide-act-report</code></a> แล้วกด Run on Emulator</figcaption></figure>
 <figure>
 <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="width:100%;max-height:300px;background:#fff;border-radius:8px;border:1px solid #cfd8dc" role="img" aria-label="วงทดสอบ สังเกต แก้ ทดสอบซ้ำ">
 <circle cx="200" cy="150" r="95" fill="none" stroke="#b0bec5" stroke-width="4"/>
@@ -199,7 +199,7 @@ Embedded Systems Integration · คาบ 12 / 14 · Design Thinking ขั้�
 <div class="cols">
 <div class="c55">
 <div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็น มีป้ายสถานะ ปุ่มส่งสถานะ และตัวเลขใหญ่"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-logistics-scene-basic จอที่โค้ชใช้สาธิตวันนี้</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank">hmi-logistics-scene-basic</a> จอที่โค้ชใช้สาธิตวันนี้</div>
 </div>
 <div>
 <ul class="anim-in">
@@ -295,7 +295,7 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 </div>
 <div>
 <ol class="steps">
-<li><span>Example Explorer → จอพื้นฐานของสายเรา เช่น <code>hmi-security-scene-basic</code> → Run on Emulator</span></li>
+<li><span>Example Explorer → จอพื้นฐานของสายเรา เช่น <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank"><code>hmi-security-scene-basic</code></a> → Run on Emulator</span></li>
 <li><span>ดูมุมซ้ายล่าง ป้าย <b>SIM</b> สีเหลือง กับแถว OK WARN ALARM</span></li>
 <li><span>ใส่ <code>SCENE_IP</code> ของโน้ตบุ๊ก ส่งลงบอร์ด</span></li>
 <li><span>Scene → แผงข้อความ MQTT หาแถวที่ขึ้นต้นด้วย PREFIX ของเรา</span></li>
@@ -362,11 +362,11 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันที OK ป้ายยืนยัน 3 รอบ ALERT ค่าตอนนี้ 2.0 และแถบ streak"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-02-confirm-n</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank">aiot-s12-02-confirm-n</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Example Explorer → <code>aiot-s12-02-confirm-n</code> → Run on Emulator</span></li>
+<li><span>Example Explorer → <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> → Run on Emulator</span></li>
 <li><span>ดูป้ายซ้าย <b>เชื่อทันที</b> กับป้ายขวา <b>ยืนยัน 3 รอบ</b> ตอนค่ากระโดด</span></li>
 <li><span>ดูแถบ <b>streak</b> สะสม แล้วรีเซ็ตเมื่อค่ากลับมา</span></li>
 <li><span>อ่านบรรทัดล่าง: เชื่อทันทีเปลี่ยนกี่ครั้ง ยืนยันกี่ครั้ง</span></li>
@@ -390,7 +390,7 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-01-state-machine.webp" alt="สามสถานะ OK WARN ALERT กับเส้นแบ่งสองเส้น เปลี่ยนสถานะ 4 ครั้งจาก 15 รอบ" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-01-state-machine · สามสถานะกับเส้นแบ่ง WARN 8.0 ALERT 15.0</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank">aiot-s12-01-state-machine</a> · สามสถานะกับเส้นแบ่ง WARN 8.0 ALERT 15.0</div>
 </div>
 </div>
 
@@ -432,7 +432,7 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นบางนา-ตราด ที่อาสาสมัครลอง"></div>
-<div class="credit">ภาพจาก BENTO Emulator · hmi-logistics-scene-basic บน reTerminal ต่อ Scene ชุดห้องเย็น</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank">hmi-logistics-scene-basic</a> บน reTerminal ต่อ Scene ชุดห้องเย็น</div>
 </div>
 <div>
 <ol class="steps">
@@ -466,8 +466,8 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอ Eva Kit วัด ตัดสิน สั่ง รายงาน"><figcaption><code>aiot-s12-06-sense-decide-act-report</code> ครบในไฟล์เดียว</figcaption></figure>
-<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอพื้นฐานสายรักษาความปลอดภัย"><figcaption>จอพื้นฐานของสายเรา เช่น <code>hmi-security-scene-basic</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอ Eva Kit วัด ตัดสิน สั่ง รายงาน"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report" target="_blank"><code>aiot-s12-06-sense-decide-act-report</code></a> ครบในไฟล์เดียว</figcaption></figure>
+<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอพื้นฐานสายรักษาความปลอดภัย"><figcaption>จอพื้นฐานของสายเรา เช่น <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank"><code>hmi-security-scene-basic</code></a></figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
@@ -489,12 +489,12 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 ## หาจอพื้นฐานของสายตัวเอง: ทุกจอมีป้าย SIM และแถว OK WARN ALARM
 
 <div class="trio anim-in">
-<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="สายบรรจุขวด PET"><figcaption style="font-size:.7em">โรงงาน <code>hmi-industry-scene-basic</code></figcaption></figure>
-<figure><img src="img/ex/hmi-farm-scene-basic.webp" alt="ฟาร์มผักสาธิต"><figcaption style="font-size:.7em">ฟาร์ม <code>hmi-farm-scene-basic</code></figcaption></figure>
-<figure><img src="img/ex/hmi-building-scene-basic.webp" alt="อาคารสำนักงาน"><figcaption style="font-size:.7em">อาคาร <code>hmi-building-scene-basic</code></figcaption></figure>
-<figure><img src="img/ex/hmi-energy-scene-basic.webp" alt="บ้านโซลาร์"><figcaption style="font-size:.7em">พลังงาน <code>hmi-energy-scene-basic</code></figcaption></figure>
-<figure><img src="img/ex/hmi-pos-scene-basic.webp" alt="ร้านกาแฟสาขา"><figcaption style="font-size:.7em">ร้าน <code>hmi-pos-scene-basic</code></figcaption></figure>
-<figure><img src="img/ex/hmi-medical-devices-scene-basic.webp" alt="ICU 8 เตียง"><figcaption style="font-size:.7em">การแพทย์ <code>hmi-medical-devices-scene-basic</code></figcaption></figure>
+<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="สายบรรจุขวด PET"><figcaption style="font-size:.7em">โรงงาน <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a></figcaption></figure>
+<figure><img src="img/ex/hmi-farm-scene-basic.webp" alt="ฟาร์มผักสาธิต"><figcaption style="font-size:.7em">ฟาร์ม <a href="https://ide.bentoedge.com/?example=hmi-farm-scene-basic" target="_blank"><code>hmi-farm-scene-basic</code></a></figcaption></figure>
+<figure><img src="img/ex/hmi-building-scene-basic.webp" alt="อาคารสำนักงาน"><figcaption style="font-size:.7em">อาคาร <a href="https://ide.bentoedge.com/?example=hmi-building-scene-basic" target="_blank"><code>hmi-building-scene-basic</code></a></figcaption></figure>
+<figure><img src="img/ex/hmi-energy-scene-basic.webp" alt="บ้านโซลาร์"><figcaption style="font-size:.7em">พลังงาน <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a></figcaption></figure>
+<figure><img src="img/ex/hmi-pos-scene-basic.webp" alt="ร้านกาแฟสาขา"><figcaption style="font-size:.7em">ร้าน <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a></figcaption></figure>
+<figure><img src="img/ex/hmi-medical-devices-scene-basic.webp" alt="ICU 8 เตียง"><figcaption style="font-size:.7em">การแพทย์ <a href="https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic" target="_blank"><code>hmi-medical-devices-scene-basic</code></a></figcaption></figure>
 </div>
 
 <div class="credit">ภาพจาก BENTO Emulator · ไม่เจอสายของตัวเอง ใช้ <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของระบบนั้นใน Example Explorer</div>
@@ -506,8 +506,8 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ"><figcaption><code>aiot-s12-02-confirm-n</code></figcaption></figure>
-<figure><img src="img/ex/aiot-s12-01-state-machine.webp" alt="สามสถานะ OK WARN ALERT"><figcaption><code>aiot-s12-01-state-machine</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a></figcaption></figure>
+<figure><img src="img/ex/aiot-s12-01-state-machine.webp" alt="สามสถานะ OK WARN ALERT"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
@@ -621,7 +621,7 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-07-spangroup-event-log.webp" alt="แถบบันทึกเหตุการณ์บนจอ เวลาและเหตุ" style="max-height:260px"></div>
-<div class="quest"><b class="lv">ลับ A</b> บันทึกเหตุการณ์บนจอ · <code>aiot-s12-07-spangroup-event-log</code> แถบเวลา + เหตุ ให้ผู้ใช้ย้อนดูได้ว่าอะไรเกิดก่อนหลัง</div>
+<div class="quest"><b class="lv">ลับ A</b> บันทึกเหตุการณ์บนจอ · <a href="https://ide.bentoedge.com/?example=aiot-s12-07-spangroup-event-log" target="_blank"><code>aiot-s12-07-spangroup-event-log</code></a> แถบเวลา + เหตุ ให้ผู้ใช้ย้อนดูได้ว่าอะไรเกิดก่อนหลัง</div>
 </div>
 <div>
 <div class="shot"><img src="img/guide/e44_relay_rejects.webp" alt="ผลของคำขอสี่แบบ ลายเซ็นปลอมถูกปฏิเสธ" style="max-height:160px"></div>
@@ -649,7 +649,7 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="บอกลาให้ถูกวิธีแล้วกลับมาใหม่ ชื่อว่างทันทีหลังบอกลา" style="max-height:260px"></div>
-<div class="credit">client id ซ้ำ: ดู <code>aiot-s10-07-disconnect-frees-id</code> · ภาพจาก BENTO Emulator</div>
+<div class="credit">client id ซ้ำ: ดู <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> · ภาพจาก BENTO Emulator</div>
 </div>
 </div>
 

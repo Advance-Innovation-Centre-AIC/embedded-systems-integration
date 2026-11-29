@@ -481,11 +481,11 @@ Embedded Systems Integration · คาบ 11 / 14
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s04-13-confirm-before-acting.webp" alt="จอ Eva Kit ปุ่มเปิดพัดลม ปิดพัดลม และกล่องยืนยันคำสั่งทางขวา"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s04-13-confirm-before-acting</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank">aiot-s04-13-confirm-before-acting</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Example Explorer → <code>aiot-s04-13-confirm-before-acting</code> → Run on Emulator</span></li>
+<li><span>Example Explorer → <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a> → Run on Emulator</span></li>
 <li><span>แตะ <b>เปิดพัดลม</b> แล้วอ่านกล่องยืนยันทางขวา</span></li>
 <li><span>กด <b>ตกลง</b> ดูบรรทัด "ตอนนี้: …" เปลี่ยน</span></li>
 <li><span>ลองแตะปุ่มอีกครั้ง แต่ไม่กดตกลง</span></li>
@@ -519,7 +519,7 @@ Embedded Systems Integration · คาบ 11 / 14
 
 <div class="warn">หยุดฉุกเฉินและอินเตอร์ล็อกอยู่ที่ตัวเครื่องเสมอ · ดูหัวจอขวา: "รีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น"</div>
 
-<div class="credit">ภาพจาก BENTO Emulator · hmi-elder-care-scene-basic · hmi-security-scene-basic</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> · <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank">hmi-security-scene-basic</a></div>
 
 ---
 
@@ -615,7 +615,7 @@ const CONFIG = {
 <div>
 <ol class="steps">
 <li><span>แก้ <code>BROKERS.scene.url</code> เช่น <code>ws://127.0.0.1:8084/mqtt</code></span></li>
-<li><span>Eva Kit รัน <code>s10_eva_field_node.py</code> จนขึ้น LIVE</span></li>
+<li><span>Eva Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank"><code>s10_eva_field_node.py</code></a> จนขึ้น LIVE</span></li>
 <li><span>เปิด <code>?mode=scene</code> <b>บนโน้ตบุ๊กที่รัน Scene</b> · หมุนลูกบิด · ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b></span></li>
 <li><span>ดูแถบล่างสุดของ Scene ช่อง <b>เว็บ</b></span></li>
 </ol>
@@ -648,7 +648,7 @@ const CONFIG = {
 </div>
 </div>
 
-<div class="tip">① "ยังไม่ได้ต่อ broker" = ป้ายยังไม่ขึ้น ต่อแล้ว ② มี <code>cmd</code> แต่ไม่มี <code>ack</code> = หัวข้อ cmd ของแอปกับบอร์ดไม่ตรงกัน ③ ดูแบบใน <code>aiot-s04-13-confirm-before-acting</code></div>
+<div class="tip">① "ยังไม่ได้ต่อ broker" = ป้ายยังไม่ขึ้น ต่อแล้ว ② มี <code>cmd</code> แต่ไม่มี <code>ack</code> = หัวข้อ cmd ของแอปกับบอร์ดไม่ตรงกัน ③ ดูแบบใน <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a></div>
 
 ---
 
@@ -755,11 +755,11 @@ clearTimeout(S.pending.timer);
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอ Eva Kit บน BENTO Emulator ไล่ขั้น WiFi broker publish เป็นสีเขียว"></div>
-<div class="credit">ภาพจาก BENTO Emulator · ภาพจริงที่ใกล้ที่สุด: Emulator ต่อ broker.hivemq.com (aiot-s10-03) · ไฟล์ของบอสคือ <code>s10_eva_field_node.py</code></div>
+<div class="credit">ภาพจาก BENTO Emulator · ภาพจริงที่ใกล้ที่สุด: Emulator ต่อ broker.hivemq.com (aiot-s10-03) · ไฟล์ของบอสคือ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank"><code>s10_eva_field_node.py</code></a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>รัน <code>s10_eva_field_node.py</code> ใน BENTO Emulator ตั้ง <code>SCENE_IP = "broker.hivemq.com"</code></span></li>
+<li><span>รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank"><code>s10_eva_field_node.py</code></a> ใน BENTO Emulator ตั้ง <code>SCENE_IP = "broker.hivemq.com"</code></span></li>
 <li><span><code>BROKER_PORT</code> ตามที่โค้ชยืนยัน · <code>PREFIX</code> ไม่ซ้ำใคร เช่น <code>"esi07/"</code></span></li>
 <li><span>มือถือเปิด <code>?mode=public&amp;prefix=esi07/</code></span></li>
 <li><span>สาธิต: ค่าเปลี่ยน → แถบแดง → รับทราบ → บอร์ดตอบ</span></li>
