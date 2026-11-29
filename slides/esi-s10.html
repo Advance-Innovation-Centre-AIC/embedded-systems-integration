@@ -299,7 +299,7 @@ link_id = <span class="hljs-literal">None</span> <span class="hljs-keyword">if</
 <div class="credit">คู่มือ BENTO Scene ทักษะ A2 · wildcard จับคำสั่งของคุณเองด้วย</div>
 </div>
 <div>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># Eva Kit: ไม่มี modbus  -&gt; PLC_PORT = 0</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># Eva Kit: ไม่อ่าน PLC ในต้นแบบนี้ -&gt; PLC_PORT = 0</span>
 <span class="hljs-comment"># reTerminal (ตัวอย่างระดับกลาง)</span>
 PL[<span class="hljs-string">&quot;c&quot;</span>] = modbus.TCP(PLC_HOST, port=PLC_PORT,
                      unit=PLC_UNIT, timeout=<span class="hljs-number">1.0</span>)
@@ -706,8 +706,8 @@ T_EVA_ACK = PREFIX + <span class="hljs-string">&quot;dev/ret-07/in/ack&quot;</sp
 <td>ลูปช้าลงจนอ่านไม่ทัน · ฟังก์ชันส่งคำเตือนเดิมถูกลบ</td>
 </tr>
 <tr>
-<td><code>ImportError: modbus</code> บน Eva</td>
-<td>ย้ายการอ่าน PLC ไป reTerminal</td>
+<td>อยากให้ Eva อ่าน PLC เอง</td>
+<td>ได้ แต่ v0 ให้ reTerminal อ่าน และต้องเพิ่ม IP ของ Eva ในการเข้าถึง Modbus</td>
 </tr>
 </tbody>
 </table>

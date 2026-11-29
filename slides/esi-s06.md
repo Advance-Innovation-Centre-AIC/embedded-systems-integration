@@ -248,7 +248,7 @@ Embedded Systems Integration · คาบ 6 / 14
 </svg>
 </div>
 
-<div class="credit">Modbus ใช้บน reTerminal เท่านั้น (Eva Kit ไม่มีโมดูล modbus) · reTerminal ใช้ MQTT ธรรมดา ไม่มี TLS</div>
+<div class="credit">คอร์สนี้ให้ reTerminal อ่าน PLC (ทุกบอร์ดมี modbus แบบผู้ถามเท่านั้น) · reTerminal ใช้ MQTT ธรรมดา ไม่มี TLS</div>
 
 ---
 

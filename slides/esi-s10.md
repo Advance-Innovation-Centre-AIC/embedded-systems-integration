@@ -443,7 +443,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 <div>
 
 ```python
-# Eva Kit: ไม่มี modbus  -> PLC_PORT = 0
+# Eva Kit: ไม่อ่าน PLC ในต้นแบบนี้ -> PLC_PORT = 0
 # reTerminal (ตัวอย่างระดับกลาง)
 PL["c"] = modbus.TCP(PLC_HOST, port=PLC_PORT,
                      unit=PLC_UNIT, timeout=1.0)
@@ -794,7 +794,7 @@ if L["on"]:
 | reTerminal หลุดหลัง subscribe หรือตอนแตะ | ฟังหรือส่งในพื้นที่ของ Eva ใช้ `…/ret-07/in/eva` และ `…/ret-07/out/cmd` |
 | มี `…/cmd` แต่ไม่มี `…/ack` | Eva ไม่ได้ subscribe `…/cmd` หรือ JSON ผิด (ดู `L["bad"]`) |
 | ภารกิจเคยผ่านแต่ตอนนี้ไม่ผ่าน | ลูปช้าลงจนอ่านไม่ทัน · ฟังก์ชันส่งคำเตือนเดิมถูกลบ |
-| `ImportError: modbus` บน Eva | ย้ายการอ่าน PLC ไป reTerminal |
+| อยากให้ Eva อ่าน PLC เอง | ได้ แต่ v0 ให้ reTerminal อ่าน และต้องเพิ่ม IP ของ Eva ในการเข้าถึง Modbus |
 
 <div class="warn">ข้อมูลหาย จอต้องขึ้น "ไม่ทราบ" หรือ "ยังไม่มีข้อมูล / No data yet" <b>ห้ามขึ้น 0</b></div>
 
