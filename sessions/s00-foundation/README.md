@@ -166,7 +166,7 @@ Scene ที่เพิ่งติดตั้งไม่ได้อยู�
 **ต้อง subscribe ใหม่ทุกครั้งที่ต่อโบรกเกอร์** การ subscribe ผูกอยู่กับการเชื่อมต่อครั้งนั้น เมื่อ Scene เริ่มโบรกเกอร์ใหม่ โบรกเกอร์ตัวใหม่ไม่จำว่าใคร subscribe อะไรไว้ ให้เขียน subscribe ไว้ในส่วนเดียวกับ connect เสมอ และอ่านข้อความทันทีหลัง subscribe ทีละ topic เพราะบอร์ด MicroPython เก็บข้อความที่ยังไม่อ่านได้หนึ่งข้อความ
 
 ```python
-mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)
+mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)   # ของจริงครอบด้วย try: … except OSError:
 mqtt.subscribe(PREFIX + "tank")
 msg = mqtt.get_message()   # อ่านทันที: ได้ (topic, payload) หรือ None
 mqtt.subscribe(PREFIX + "pump/state")

@@ -819,7 +819,7 @@ DESK = "00"            # เลขโต๊ะ 2 หลัก
 TOPIC = PREFIX + "dev/" + DEVICE + "/telemetry"  # พื้นที่ของบอร์ดเอง
 if not (hasattr(mqtt, "paired") and mqtt.paired()):  # ①
     show_link("LOST")
-ok = mqtt.connect(SCENE_IP, TLS_PORT, client_id=None, tls=True)  # ②
+ok = mqtt.connect(SCENE_IP, TLS_PORT, client_id=None, tls=True)  # ② อยู่ใน try: … except OSError:
 mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วินาที
 ```
 

@@ -594,7 +594,7 @@ DESK = <span class="hljs-string">&quot;00&quot;</span>            <span class="h
 TOPIC = PREFIX + <span class="hljs-string">&quot;dev/&quot;</span> + DEVICE + <span class="hljs-string">&quot;/telemetry&quot;</span>  <span class="hljs-comment"># พื้นที่ของบอร์ดเอง</span>
 <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> (<span class="hljs-built_in">hasattr</span>(mqtt, <span class="hljs-string">&quot;paired&quot;</span>) <span class="hljs-keyword">and</span> mqtt.paired()):  <span class="hljs-comment"># ①</span>
     show_link(<span class="hljs-string">&quot;LOST&quot;</span>)
-ok = mqtt.connect(SCENE_IP, TLS_PORT, client_id=<span class="hljs-literal">None</span>, tls=<span class="hljs-literal">True</span>)  <span class="hljs-comment"># ②</span>
+ok = mqtt.connect(SCENE_IP, TLS_PORT, client_id=<span class="hljs-literal">None</span>, tls=<span class="hljs-literal">True</span>)  <span class="hljs-comment"># ② อยู่ใน try: … except OSError:</span>
 mqtt.publish(TOPIC, payload)                         <span class="hljs-comment"># ③ ทุก 5 วินาที</span>
 </code></pre>
 <div class="boss">
