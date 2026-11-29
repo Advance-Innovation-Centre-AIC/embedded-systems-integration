@@ -372,6 +372,8 @@ function sendAck() {
   if (S.pending) { setMsg("รอคำตอบของคำสั่งก่อนหน้าอยู่", "warn"); return; }
   if (Date.now() - S.lastSend < CONFIG.CMD_GAP_MS) { setMsg("ส่งถี่เกินไป รอสักครู่", "warn"); return; }
   if (MODE !== "demo" && !(S.client && S.client.connected)) { setMsg("ยังไม่ได้ต่อ broker ไม่ได้ส่ง", "bad"); return; }
+  // สะพานของ Scene ส่งค่าออกอย่างเดียว คำสั่งจากข้างนอกไม่ถึงบอร์ด: บอกตรง ๆ แทนการรอคำตอบที่ไม่มีวันมา
+  if (MODE === "bridge") { setMsg("โหมดสะพานอ่านอย่างเดียว กดรับทราบจากแอปบนโน้ตบุ๊ก Scene", "warn"); return; }
   const id = S.nextId;
   S.nextId = S.nextId % 999 + 1;   // แอปใช้ id 1-999 reTerminal ใช้ 1001 ขึ้นไป คำตอบจึงไม่สลับเจ้าของ
   const obj = { cmd: "ack", id };
