@@ -2,7 +2,7 @@ SCENE_IP = ""  # ใส่ IP ของเครื่องที่รัน B
 BROKER = SCENE_IP
 BROKER_PORT = 1884
 PLC_HOST = SCENE_IP
-PLC_PORT = 0  # Eva Kit ไม่มี modbus: PLC อ่านจาก reTerminal เท่านั้น
+PLC_PORT = 0  # คอร์สนี้ให้ reTerminal อ่าน PLC
 PREFIX = "elder/"
 # ^ 5 บรรทัดบน: วางทับด้วยค่าจากแผง "Connect a board" ของ BENTO Scene
 #
@@ -30,11 +30,13 @@ PREFIX = "elder/"
 # SECURITY: ความปลอดภัย / Security
 # - ไม่มีรหัสผ่านหรือรหัส Wi-Fi ในไฟล์นี้ บอร์ดต่อ Wi-Fi จากการ์ด Wi-Fi Setting
 #   และจับคู่กับ Scene ด้วย mqtt.pair ที่ TERMINAL
-#   No password or Wi-Fi key in this file. Pair the board with mqtt.pair.
+#   No password or Wi-Fi key in this file.
+#   Pair the board with mqtt.pair.
 # - รับเฉพาะคำสั่งที่รู้จัก ตรวจช่วงค่าก่อนทำ คำสั่งอื่นตอบ ok 0 และไม่ทำอะไร
 #   Accept only known commands, check ranges first, refuse the rest.
 # - บอร์ดนี้เตือนคนเท่านั้น ไม่สั่งเครื่องจักรหรืออุปกรณ์การแพทย์ใด ๆ
-#   This board only warns people. It never drives a machine or a medical device.
+#   This board only warns people.
+#   It never drives a machine or a medical device.
 # - สาธิตการสอน ไม่ใช่ระบบความปลอดภัยหรืออุปกรณ์การแพทย์จริง
 #   Teaching demo only.
 import time, json, ui

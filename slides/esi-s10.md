@@ -542,8 +542,9 @@ if topic == T_EVA:
     E["at"] = time.ticks_ms()
 
 # ปุ่มรับทราบ (ส่งเมื่อ LIVE เท่านั้น)
-L["n"] += 1
-mqtt.publish(T_EVA_CMD, json.dumps({"cmd": "ack", "id": 1000 + L["n"]}))  # แอปใช้ 1-999
+if L["on"]:
+    L["n"] += 1   # แอปใช้ id 1-999 reTerminal ใช้ 1001 ขึ้นไป
+    mqtt.publish(T_EVA_CMD, json.dumps({"cmd": "ack", "id": 1000 + L["n"]}))
 ```
 
 </div>
@@ -717,7 +718,7 @@ mqtt.publish(T_EVA_CMD, json.dumps({"cmd": "ack", "id": 1000 + L["n"]}))  # แ�
 <li><span>ชุดที่มี PLC: การ์ด <b>บอร์ดอ่าน PLC</b> ยังนับเพิ่มระหว่างภารกิจ</span></li>
 <li><span>ตรวจ 13 ข้อ ทั้งไฟล์ reTerminal และไฟล์ Eva Kit</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ภารกิจ<b>ผ่าน</b>ขณะ Eva ส่งค่าอยู่ · 13 ข้อของ reTerminal ไม่แย่กว่าคาบ 9 · ไฟล์ Eva ผ่านข้อ 1, 3, 6, 7, 8</div>
+<div class="see"><b>ผ่านเมื่อ</b> ภารกิจ<b>ผ่าน</b>ขณะ Eva ส่งค่าอยู่ · 13 ข้อของ reTerminal ไม่แย่กว่าคาบ 9 (ยกเว้นข้อ 2: หัวข้อ dev/ ของบอร์ดเอง) · ไฟล์ Eva ผ่านข้อ 1, 3, 6, 7, 8</div>
 </div>
 </div>
 
