@@ -72,7 +72,7 @@
 | 6 | บอร์ดที่ส่งคำสั่งหรือ `gateway/status` ต้องจับคู่เป็น **ผู้ควบคุม** และติ๊กหัวข้อที่ส่ง ไม่อย่างนั้นถูกตัดเมื่อส่งครั้งแรก | ติ๊ก `elder/device/eva-07/cmd` ให้ reTerminal | ผู้อ่านอย่างเดียวแล้วส่งคำสั่ง |
 | 7 | subscribe หัวข้อเต็มทีละหัวข้อ ไม่ใช้ wildcard บนบอร์ดที่จับคู่ และอย่า subscribe หัวข้อที่ตัวเองส่ง | `mqtt.subscribe(T_EVA)` | `mqtt.subscribe("elder/#")` |
 
-> ที่มา: คู่มือ BENTO Scene และ Smart HMI (ฉบับภาษาไทย) ส่วนที่ 1 กติกาของชื่อ topic · ส่วนที่ 2 หัวข้อ ติดตั้งและเปิดครั้งแรก (พอร์ต) และ ต่อบอร์ดจริงครั้งแรก ขั้นที่ 5 · ส่วนที่ 3 บทที่ 7 ต่อบอร์ด · หัวไฟล์ `hmi-datacenter-scene-mid` ("ไม่ subscribe หัวข้อที่เราส่ง")
+> ที่มา: คู่มือ BENTO Scene และ Smart HMI (ฉบับภาษาไทย) ส่วนที่ 1 กติกาของชื่อ topic · ส่วนที่ 2 หัวข้อ ติดตั้งและเปิดครั้งแรก (พอร์ต) และ ต่อบอร์ดจริงครั้งแรก ขั้นที่ 5 · ส่วนที่ 3 บทที่ 7 ต่อบอร์ด · หัวไฟล์ [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) ("ไม่ subscribe หัวข้อที่เราส่ง")
 
 ### 4.1 สัญญาหัวข้อของต้นแบบ v0 (ทุกสายใช้รูปเดียวกัน)
 
@@ -84,23 +84,23 @@
 | หัวข้อของระบบ เช่น `elder/alarms` | Scene → reTerminal | ตามหัวไฟล์ของตัวอย่างสายตัวเอง |
 | `<PREFIX>gateway/status` | reTerminal → Scene (ภารกิจตรวจ) | `{"board":…,"n":…,"alarms":[…]}` ตามตัวอย่างของสาย |
 
-> รูป `<PREFIX>device/<รหัสบอร์ด>/…` ตรงกับที่ Scene ใช้รับผล AI ของบอร์ด (`<PREFIX>device/<รหัส>/ai/inference` ใน `hmi-ai-machine-vibration`) ถ้าบอร์ดจับคู่แล้ว รหัสบอร์ดคือชื่อที่จับคู่ (`mqtt.paired()["device_id"]`)
+> รูป `<PREFIX>device/<รหัสบอร์ด>/…` ตรงกับที่ Scene ใช้รับผล AI ของบอร์ด (`<PREFIX>device/<รหัส>/ai/inference` ใน [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration)) ถ้าบอร์ดจับคู่แล้ว รหัสบอร์ดคือชื่อที่จับคู่ (`mqtt.paired()["device_id"]`)
 
 ### 4.2 ตารางสายอุตสาหกรรม: Eva Kit วัดอะไร reTerminal แสดงอะไร
 
 | สาย | Eva Kit วัดอะไร (อิงตัวอย่าง) | `VALUE_KEY` ที่แนะนำ | reTerminal: จอฐาน | ภารกิจที่ต้องยังผ่าน |
 |---|---|---|---|---|
-| โรงงาน / เครื่องจักร | การสั่นจาก IMU `aiot-s07-01-imu-vibration-monitor` (ลับ: Edge AI `hmi-ai-machine-vibration`) | `vib_rms` | `hmi-machine-control-scene-mid` หรือจอ Studio จากคาบ 9 | `curtain_stop` |
-| ฟาร์ม / บ่อปลา | ลูกบิดแทนความชื้นดินหรือออกซิเจนในน้ำ (`hmi-farm-fish-pond`) | `soil_pct` หรือ `do_pct` | `hmi-farm-scene-mid` / `hmi-farm-scene-basic` | ภารกิจที่ผ่านในคาบ 9 |
-| ดูแลผู้สูงอายุ / สุขภาพ | การล้มจาก IMU `aiot-s06-02-imu-fall-detection` · เสียงไอ `hmi-ai-cough-monitor` | `fall` หรือ `tilt_deg` | `hmi-healthcare-scene-mid` · `hmi-medical-devices-scene-basic` · `hmi-elder-care-scene-mid` | `desat_escalation` หรือ `pressor_handover` |
-| อาคาร / พลังงาน / เมือง | ระดับเสียงจากไมค์ `aiot-s08-02-mic-sound-level-meter` · ลูกบิดแทน CO2 | `noise_db` หรือ `co2_ppm` | `hmi-city-ops-scene-mid` · `hmi-environment-scene-mid` · `hmi-datacenter-scene-mid` · `hmi-energy-scene-basic` · `hmi-building-scene-basic` | ภารกิจที่ผ่านในคาบ 9 |
-| คลังสินค้า / ความปลอดภัย / ร้านค้า | ลูกบิดแทนอุณหภูมิห้องเย็น (`aiot-s10-08-real-sensor-leaves-the-board`) · การเอียงกล่องจาก IMU | `temp_c` หรือ `tilt_deg` | `hmi-logistics-scene-mid` · `hmi-security-scene-mid` · `hmi-pos-scene-basic` · `hmi-fuel-station-scene-mid` | `defrost_mask` หรือ `fridge_door` |
+| โรงงาน / เครื่องจักร | การสั่นจาก IMU [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor) (ลับ: Edge AI [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration)) | `vib_rms` | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) หรือจอ Studio จากคาบ 9 | `curtain_stop` |
+| ฟาร์ม / บ่อปลา | ลูกบิดแทนความชื้นดินหรือออกซิเจนในน้ำ ([`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond)) | `soil_pct` หรือ `do_pct` | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) / [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) | ภารกิจที่ผ่านในคาบ 9 |
+| ดูแลผู้สูงอายุ / สุขภาพ | การล้มจาก IMU [`aiot-s06-02-imu-fall-detection`](https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection) · เสียงไอ [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) | `fall` หรือ `tilt_deg` | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) · [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) · [`hmi-elder-care-scene-mid`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid) | `desat_escalation` หรือ `pressor_handover` |
+| อาคาร / พลังงาน / เมือง | ระดับเสียงจากไมค์ [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter) · ลูกบิดแทน CO2 | `noise_db` หรือ `co2_ppm` | [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) · [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) · [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) · [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) · [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | ภารกิจที่ผ่านในคาบ 9 |
+| คลังสินค้า / ความปลอดภัย / ร้านค้า | ลูกบิดแทนอุณหภูมิห้องเย็น ([`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board)) · การเอียงกล่องจาก IMU | `temp_c` หรือ `tilt_deg` | [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid) · [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid) · [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) · [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `defrost_mask` หรือ `fridge_door` |
 
 > ตัวอย่าง Edge AI ส่วนใหญ่ใน Explorer ทดสอบใน Emulator เท่านั้น ถ้าใช้ ต้องให้จอบอกว่ายังไม่มีผลจนกว่าผลแรกจะมา และบอกที่มาของผลทุกครั้ง
 
 ### ด่าน 1 อุ่นเครื่อง: ตรวจสัญญาของ IoT App ตัวเอง
 - **เป้า:** รู้ว่า IoT App จากคาบ 7 ผิดกติกาข้อไหน ก่อนส่งลงหน้างาน แก้บนกระดาษตอนนี้ง่ายกว่าไปไล่หาตอนบอร์ดต่อแล้วเงียบ
-- **เปิดตัวอย่าง:** โค้ด IoT App คาบ 7 ของตัวเอง · Example Explorer → `aiot-s10-01-topic-design` และ `aiot-s10-02-payload-shape` (ทวนวิธีตั้งชื่อ)
+- **เปิดตัวอย่าง:** โค้ด IoT App คาบ 7 ของตัวเอง · Example Explorer → [`aiot-s10-01-topic-design`](https://ide.bentoedge.com/?example=aiot-s10-01-topic-design) และ [`aiot-s10-02-payload-shape`](https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape) (ทวนวิธีตั้งชื่อ)
 - **ทำ:**
   1) จดทุกบรรทัดที่มี `publish(` `subscribe(` `client_id=` และ `PLC_PORT` ลงตารางข้อ 2 ของใบงาน dt-4
   2) เทียบกับกติกา 7 ข้อในตาราง 4.0 ทีละแถว ติ๊กว่าผ่านหรือไม่ผ่าน
@@ -155,7 +155,7 @@
   3) วางการ์ดหรือป้ายบนจอให้ค่าจาก Eva Kit (HMI Studio: วิดเจ็ต ข้อความ / วงโค้ง แล้ว Generate)
   4) Program to Device ลง reTerminal หมุนลูกบิดบน Eva Kit ให้ถึงอันตราย แล้วแตะรับทราบบน reTerminal
 - **ผ่านเมื่อ:** หมุนลูกบิดแล้วการ์ดบน reTerminal เปลี่ยนภายใน 5 วินาที แตะรับทราบแล้ว Eva Kit ขึ้น "รับทราบแล้ว" และแผงข้อความ MQTT มีแถว `.../cmd` แล้วตามด้วย `.../ack` ที่ `id` ตรงกัน
-- **บันไดช่วยเหลือ:** ① การ์ดไม่ขยับ มักเป็นเพราะชื่อหัวข้อสะกดไม่ตรงตัวต่อตัว ให้เทียบกับแถวในแผงข้อความ MQTT ② reTerminal หลุดตอนแตะ แปลว่ายังไม่ได้ติ๊กหัวข้อ `.../cmd` ตอนจับคู่ ③ ดูแบบ `ack()` ใน `hmi-elder-care-scene-basic` (ส่งพร้อม `id` และบอกบนจอว่ารอผล)
+- **บันไดช่วยเหลือ:** ① การ์ดไม่ขยับ มักเป็นเพราะชื่อหัวข้อสะกดไม่ตรงตัวต่อตัว ให้เทียบกับแถวในแผงข้อความ MQTT ② reTerminal หลุดตอนแตะ แปลว่ายังไม่ได้ติ๊กหัวข้อ `.../cmd` ตอนจับคู่ ③ ดูแบบ `ack()` ใน [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) (ส่งพร้อม `id` และบอกบนจอว่ารอผล)
 
 ### ด่าน 4 รวมแล้วกรรมการยังให้ผ่าน
 - **เป้า:** การรวมระบบไม่ทำให้ของเดิมพัง ของที่เพิ่มเข้ามามักทำให้ลูปช้าลงโดยเราไม่รู้ตัว ด่านนี้จึงให้กรรมการตรวจซ้ำ
@@ -182,9 +182,9 @@
 - **บันไดช่วยเหลือ:** ① ซ้อมคนเดียวก่อน 1 รอบพร้อมจับเวลา ② ถ้าขั้นไหนพัง ให้บอกว่าพังตรงไหนและเห็นจากแถวไหน (ยังนับว่าเข้าใจระบบ) ③ ถามเพื่อนสายเดียวกันให้ช่วยดูแผงข้อความระหว่างซ้อม
 
 ### ด่านลับ (ไม่บังคับ)
-- **ลับ 1: ผล AI ขึ้นป้ายของ Scene** ส่งผล Edge AI ของ Eva Kit ไปที่ `<PREFIX>device/<รหัสบอร์ด>/ai/inference` ตามรูปแบบใน `ai_topic()` และ `ai_payload()` ของ `hmi-ai-machine-vibration` แล้วเปิดสวิตช์ในหน้าต่าง **ตัวจำลองอุปกรณ์** ให้การ์ด AI ขึ้น ป้ายต้องขึ้นแท็ก **ลิงก์ยังไม่ยืนยัน** อธิบายได้ว่าทำไม
-- **ลับ 2: รู้เมื่อ Eva Kit เงียบ** ให้ reTerminal ขึ้น "Eva Kit ขาดการติดต่อ" เมื่อไม่มี telemetry เกิน 15 วินาที ลองถอดสาย Eva Kit ดู อิง `aiot-s12-04-heartbeat-and-alert` และ `aiot-s12-05-hmi-survives-offline`
-- **ลับ 3: คำสั่งที่สอง** เพิ่มปุ่มตั้งเกณฑ์ `{"cmd":"set","warn":60,"id":n}` พร้อมหน้าต่างยืนยันก่อนส่ง อิง `aiot-s04-13-confirm-before-acting` และแสดงผลจาก `.../ack` ว่า Eva Kit รับหรือปฏิเสธ
+- **ลับ 1: ผล AI ขึ้นป้ายของ Scene** ส่งผล Edge AI ของ Eva Kit ไปที่ `<PREFIX>device/<รหัสบอร์ด>/ai/inference` ตามรูปแบบใน `ai_topic()` และ `ai_payload()` ของ [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) แล้วเปิดสวิตช์ในหน้าต่าง **ตัวจำลองอุปกรณ์** ให้การ์ด AI ขึ้น ป้ายต้องขึ้นแท็ก **ลิงก์ยังไม่ยืนยัน** อธิบายได้ว่าทำไม
+- **ลับ 2: รู้เมื่อ Eva Kit เงียบ** ให้ reTerminal ขึ้น "Eva Kit ขาดการติดต่อ" เมื่อไม่มี telemetry เกิน 15 วินาที ลองถอดสาย Eva Kit ดู อิง [`aiot-s12-04-heartbeat-and-alert`](https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert) และ [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline)
+- **ลับ 3: คำสั่งที่สอง** เพิ่มปุ่มตั้งเกณฑ์ `{"cmd":"set","warn":60,"id":n}` พร้อมหน้าต่างยืนยันก่อนส่ง อิง [`aiot-s04-13-confirm-before-acting`](https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting) และแสดงผลจาก `.../ack` ว่า Eva Kit รับหรือปฏิเสธ
 
 ## 5. Design Thinking สัปดาห์นี้
 

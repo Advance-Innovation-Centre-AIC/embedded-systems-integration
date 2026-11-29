@@ -129,8 +129,9 @@ def link():
         lbl_note.text("BROKER ว่าง = SIM ไม่ส่งจริง")
         return
     if wifi is not None and not wifi.is_connected():
+        # บนบอร์ดจริงให้ต่อ Wi-Fi ที่การ์ด Wi-Fi Setting ก่อน ส่วนใน BENTO Emulator
+        # จะรายงานว่าไม่มี Wi-Fi แต่ยังต่อ broker ได้ จึงลองต่อต่อไป ถ้าไม่ได้จะลองใหม่เอง
         lbl_note.text("ยังไม่ต่อ Wi-Fi: ตั้งที่การ์ด Wi-Fi Setting")
-        return
     if not ip_ok():
         lbl_note.text("ping " + BROKER + " ไม่ตอบ ตรวจ IP กับโค้ชก่อน")
         show_link("LOST")

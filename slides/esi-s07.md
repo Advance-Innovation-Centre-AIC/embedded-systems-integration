@@ -498,7 +498,7 @@ Embedded Systems Integration · คาบ 7 / 14
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น อุณหภูมิที่วัดได้ตอนนี้ ส่งออกไปแล้ว"></div>
-<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · aiot-s10-08 ต้นแบบ API ของ <code>eva_field_node.py</code></div>
+<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · aiot-s10-08-real-sensor-leaves-the-board ต้นแบบ API ของ <code>eva_field_node.py</code></div>
 </div>
 <div>
 <p><b>เปิด</b> <code>eva_field_node.py</code> ของตัวเองจากคาบ 6</p>

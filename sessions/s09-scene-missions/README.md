@@ -11,7 +11,7 @@
 
 | ชอบลงมือก่อน | ชอบอ่านหลักก่อน | ชอบดูตัวอย่างก่อน |
 |---|---|---|
-| เปิด `hmi-machine-control-scene-mid` แล้วกด Run on Emulator | อ่านหน้า "ภาษาสถานะ" ในสไลด์ก่อน แล้วค่อยเริ่มด่าน 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
+| เปิด [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) แล้วกด Run on Emulator | อ่านหน้า "ภาษาสถานะ" ในสไลด์ก่อน แล้วค่อยเริ่มด่าน 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
 
 ติดตรงไหนแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย
 <!-- /glance -->
@@ -34,7 +34,7 @@
 | เวลา | ช่วง | ใครทำอะไร |
 |---|---|---|
 | 0:00 | ดูคลิปเพื่อน + โค้ชสุ่มถามสด | บันทึกการแข่ง #1 2–3 คลิป ถามคนละ 1 ข้อ |
-| 0:20 | โค้ชสาธิตจากตัวอย่างจริง | โค้ชรัน `hmi-machine-control-scene-mid` บน reTerminal กด **เริ่ม** ภารกิจ "ม่านแสงถูกบัง เครื่องอัดต้องหยุด" แล้วเปิดแผงรีจิสเตอร์ PLC ให้ดูค่าที่บอร์ดอ่าน |
+| 0:20 | โค้ชสาธิตจากตัวอย่างจริง | โค้ชรัน [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) บน reTerminal กด **เริ่ม** ภารกิจ "ม่านแสงถูกบัง เครื่องอัดต้องหยุด" แล้วเปิดแผงรีจิสเตอร์ PLC ให้ดูค่าที่บอร์ดอ่าน |
 | 0:50 | ลงสนาม: ด่าน 1 → 2 → 3 → 4 | ทำคนเดียว พัก 10 นาทีหลังด่าน 2 |
 | 2:20 | ด่านบอส | จอที่ปรับเองผ่านภารกิจ + ผลตรวจ 13 ข้อไม่แย่ลง |
 | 2:45 | สรุปหลังเกม | บันทึก 1 บรรทัด + หัวข้อบันทึกการแข่งสัปดาห์นี้ |
@@ -59,11 +59,11 @@
 
 | สาย | ตัวอย่างระดับกลางบน reTerminal | ภารกิจที่แนะนำ (ชื่อในแท็บภารกิจ) | Modbus (ด่าน 2) | อย่าใช้ทำด่าน → ใช้แทน |
 |---|---|---|---|---|
-| โรงงาน / เครื่องจักร | `hmi-machine-control-scene-mid` (ระบบ ส่วนเครื่องจักร มี PLC เครื่องอัด unit 1) | `curtain_stop` ม่านแสงถูกบัง เครื่องอัดต้องหยุด | ในตัวอย่างเอง + `modbus-register-browser` หรือ `modbus-line-overview` (ระบบ สายบรรจุขวด PET) | `hmi-industry-scene-mid` (ไม่ส่งอะไรจนกว่าทุก topic จะมา รวม `industry/ai/last`) → ใช้ `hmi-machine-control-scene-mid` |
-| ฟาร์ม / บ่อปลา | `hmi-farm-scene-mid` (ระบบ ฟาร์มผัก มี PLC ถังน้ำ unit 1) | อ่านภารกิจของฟาร์มผักแล้วเลือกข้อที่เริ่มจากเหตุถังหรือปั๊ม (ดูชื่อในแท็บ) | ในตัวอย่างเอง + `modbus-tank-pump` | `fail_safe_soil` ยังเป็นภารกิจที่ยากและยังไม่ยืนยันบนบอร์ดจริง → เก็บไว้ทำด่านลับ |
-| ดูแลผู้สูงอายุ / สุขภาพ | `hmi-elder-care-scene-mid` · `hmi-healthcare-scene-mid` · `hmi-medical-devices-scene-mid` | `desat_escalation` SpO2 ลด ต้องเตือนระดับกลางแล้วระดับสูง (healthcare) · `pressor_handover` ยาใกล้หมดตอนส่งเวร (medical_devices) | ชุดนี้ไม่มี PLC → ฝึก Modbus กับระบบ ฟาร์มผัก หรือ สายบรรจุขวด PET ชั่วคราว | `hmi-cpap-scene-*` บนบอร์ดที่จับคู่ ยังมีรายงานว่า Scene ไม่ยอมให้ subscribe บางหัวข้อ → ใช้ healthcare หรือ medical_devices |
-| อาคาร / พลังงาน / เมือง | `hmi-city-ops-scene-mid` · `hmi-environment-scene-mid` · `hmi-datacenter-scene-mid` · บ้านโซลาร์ใช้ `hmi-energy-scene-basic` | `overvoltage` แจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง (energy) · ภารกิจของระบบ city / environment / dc (ดูชื่อในแท็บ) | ชุดนี้ไม่มี PLC → ฝึก Modbus กับระบบ ฟาร์มผัก หรือ สายบรรจุขวด PET ชั่วคราว | `hmi-building-scene-mid` (ภารกิจ co2_dcv) · `hmi-energy-scene-mid` (ภารกิจ tou_dispatch) ผ่านไม่ได้ตามที่เขียน → อาคารใช้ `hmi-building-scene-basic` บ้านโซลาร์ใช้ `hmi-energy-scene-basic` |
-| คลังสินค้า / ความปลอดภัย / ร้านค้า | `hmi-logistics-scene-mid` · `hmi-security-scene-mid` · `hmi-pos-scene-mid` · `hmi-fuel-station-scene-mid` | `defrost_mask` รอบละลายน้ำแข็งต้องไม่แจ้งเตือน (logistics) · `fridge_door` ประตูตู้แช่เปิดค้าง (pos ด้วย `hmi-pos-scene-basic`) | ชุดนี้ไม่มี PLC → ฝึก Modbus กับระบบ ฟาร์มผัก หรือ สายบรรจุขวด PET ชั่วคราว | — |
+| โรงงาน / เครื่องจักร | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) (ระบบ ส่วนเครื่องจักร มี PLC เครื่องอัด unit 1) | `curtain_stop` ม่านแสงถูกบัง เครื่องอัดต้องหยุด | ในตัวอย่างเอง + [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) หรือ [`modbus-line-overview`](https://ide.bentoedge.com/?example=modbus-line-overview) (ระบบ สายบรรจุขวด PET) | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) (ไม่ส่งอะไรจนกว่าทุก topic จะมา รวม `industry/ai/last`) → ใช้ [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) |
+| ฟาร์ม / บ่อปลา | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) (ระบบ ฟาร์มผัก มี PLC ถังน้ำ unit 1) | อ่านภารกิจของฟาร์มผักแล้วเลือกข้อที่เริ่มจากเหตุถังหรือปั๊ม (ดูชื่อในแท็บ) | ในตัวอย่างเอง + [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) | `fail_safe_soil` ยังเป็นภารกิจที่ยากและยังไม่ยืนยันบนบอร์ดจริง → เก็บไว้ทำด่านลับ |
+| ดูแลผู้สูงอายุ / สุขภาพ | [`hmi-elder-care-scene-mid`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid) · [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) · [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) | `desat_escalation` SpO2 ลด ต้องเตือนระดับกลางแล้วระดับสูง (healthcare) · `pressor_handover` ยาใกล้หมดตอนส่งเวร (medical_devices) | ชุดนี้ไม่มี PLC → ฝึก Modbus กับระบบ ฟาร์มผัก หรือ สายบรรจุขวด PET ชั่วคราว | `hmi-cpap-scene-*` บนบอร์ดที่จับคู่ ยังมีรายงานว่า Scene ไม่ยอมให้ subscribe บางหัวข้อ → ใช้ healthcare หรือ medical_devices |
+| อาคาร / พลังงาน / เมือง | [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) · [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) · [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) · บ้านโซลาร์ใช้ [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) | `overvoltage` แจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง (energy) · ภารกิจของระบบ city / environment / dc (ดูชื่อในแท็บ) | ชุดนี้ไม่มี PLC → ฝึก Modbus กับระบบ ฟาร์มผัก หรือ สายบรรจุขวด PET ชั่วคราว | [`hmi-building-scene-mid`](https://ide.bentoedge.com/?example=hmi-building-scene-mid) (ภารกิจ co2_dcv) · [`hmi-energy-scene-mid`](https://ide.bentoedge.com/?example=hmi-energy-scene-mid) (ภารกิจ tou_dispatch) ผ่านไม่ได้ตามที่เขียน → อาคารใช้ [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) บ้านโซลาร์ใช้ [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) |
+| คลังสินค้า / ความปลอดภัย / ร้านค้า | [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid) · [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid) · [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) · [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `defrost_mask` รอบละลายน้ำแข็งต้องไม่แจ้งเตือน (logistics) · `fridge_door` ประตูตู้แช่เปิดค้าง (pos ด้วย [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic)) | ชุดนี้ไม่มี PLC → ฝึก Modbus กับระบบ ฟาร์มผัก หรือ สายบรรจุขวด PET ชั่วคราว | — |
 
 > ภารกิจที่ระบุชื่อในตารางมีบันทึกในคู่มือว่าผ่านกับตัวอย่างใน Emulator ที่จับคู่กับ Scene ยังต้องลองบนบอร์ดจริง ถ้าผลบนบอร์ดของเราต่างออกไป ให้ใช้ผลที่ได้จริงและจดไว้
 > เปลี่ยนระบบใน Scene แล้ว คำนำหน้าหัวข้อเปลี่ยน ต้องคัดลอก 5 บรรทัดใหม่ และอาจต้องจับคู่บอร์ดใหม่ ทำด่าน 2 เสร็จให้กลับมาที่ระบบของสายตัวเอง
@@ -81,7 +81,7 @@
 
 ### ด่าน 2 เปิดตู้ PLC: แผงรีจิสเตอร์และ Modbus 5020
 - **เป้า:** อ่านค่าเดียวกันได้สามที่: การ์ดบนภาพ แผงรีจิสเตอร์ PLC และจอ reTerminal ที่อ่านผ่าน Modbus
-- **เปิดตัวอย่าง:** `modbus-register-browser` (ระบบสายบรรจุขวด PET) หรือ `modbus-tank-pump` (ระบบฟาร์มผัก) · คู่มือฯ ส่วนที่ 3 บทที่ 6 บันทึก MQTT และแผง Modbus · ตอนที่ 28 ปั๊มฟาร์มบน PLC: อ่านเขียนรีจิสเตอร์ Modbus
+- **เปิดตัวอย่าง:** [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (ระบบสายบรรจุขวด PET) หรือ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (ระบบฟาร์มผัก) · คู่มือฯ ส่วนที่ 3 บทที่ 6 บันทึก MQTT และแผง Modbus · ตอนที่ 28 ปั๊มฟาร์มบน PLC: อ่านเขียนรีจิสเตอร์ Modbus
 - **ทำ:**
   1) เปิดระบบที่มี PLC จุดข้างคำว่า PLC ต้องเป็นสีเขียว ดูช่อง **Modbus TCP** (5020–5029) และ **Unit ID** ในแผงต่อบอร์ด
   2) แผงรีจิสเตอร์ PLC → แท็บ **ค่าวัด** (Input, FC4) อ่านช่องระดับถังหรือขวดดี ชี้เมาส์ที่ชื่อเพื่อดูชื่อเดิม
@@ -150,7 +150,7 @@
 - **ลับ 2: กฎสถานะของชิ้น** ทำสำเนาระบบ (บทที่ 11 ระบบที่มากับแอปบันทึกได้เป็นสำเนาเท่านั้น) เข้าโหมด **สร้าง** (แป้น B) เลือกชิ้นหนึ่ง ใส่กฎ เช่น `ระดับ ≥ 90 → แดง` กด ดูตัวอย่าง แล้ว + เพิ่มเงื่อนไข บันทึกด้วย Cmd+S
   อธิบายว่ากฎเปลี่ยนแค่สี ส่วนเสียงเตือนจริงมาจากหัวข้อ **เตือน** ของชิ้นและปุ่มกระดิ่ง (บทที่ 23)
   **สำเนามีคำนำหน้าหัวข้อของตัวเอง** บอร์ดต้องคัดลอก 5 บรรทัดและจับคู่ใหม่
-- **ลับ 3: ภารกิจยาก** สายฟาร์มลอง `fail_safe_soil` (เซนเซอร์ดินไม่ส่งข้อมูล ต้องหยุดรดน้ำ) กับ `hmi-farm-scene-mid` · สายโรงงานลอง ม่านแสง ซ้ำที่ ×1 และ ×10 แล้วเทียบผล
+- **ลับ 3: ภารกิจยาก** สายฟาร์มลอง `fail_safe_soil` (เซนเซอร์ดินไม่ส่งข้อมูล ต้องหยุดรดน้ำ) กับ [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) · สายโรงงานลอง ม่านแสง ซ้ำที่ ×1 และ ×10 แล้วเทียบผล
 - **ลับ 4: Eva Kit ดูภารกิจ** รันตัวอย่าง basic ของสายตัวเองบน Eva Kit คู่กับ reTerminal แล้วดูว่าภารกิจนับข้อความจากบอร์ดไหน
 
 ## 5. Design Thinking สัปดาห์นี้

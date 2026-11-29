@@ -11,7 +11,7 @@
 
 | ชอบลงมือก่อน | ชอบอ่านหลักก่อน | ชอบดูตัวอย่างก่อน |
 |---|---|---|
-| เปิด `aiot-s12-03-reconnect-backoff` แล้วกด Run on Emulator | อ่านหน้า "heartbeat" ในสไลด์ก่อน แล้วค่อยเริ่มด่าน 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
+| เปิด [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) แล้วกด Run on Emulator | อ่านหน้า "heartbeat" ในสไลด์ก่อน แล้วค่อยเริ่มด่าน 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
 
 ติดตรงไหนแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย
 <!-- /glance -->
@@ -31,7 +31,7 @@
 | เวลา | ช่วง | ใครทำอะไร |
 |---|---|---|
 | 0:00 | ดูคลิปเพื่อน + โค้ชสุ่มถามสด | บันทึกการแข่ง "ผู้ใช้สอนอะไรฉัน" 2–3 คลิป |
-| 0:20 | โค้ชสาธิตจากตัวอย่างจริง | ถอดปลั๊กเราเตอร์ระหว่างรัน `aiot-s12-03-reconnect-backoff` และ `aiot-s12-05-hmi-survives-offline` ให้ดูว่าอะไรรอด อะไรดับ |
+| 0:20 | โค้ชสาธิตจากตัวอย่างจริง | ถอดปลั๊กเราเตอร์ระหว่างรัน [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) และ [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline) ให้ดูว่าอะไรรอด อะไรดับ |
 | 0:50 | ลงสนาม: ด่าน 1 → 2 → 3 | ชื่อและตัวตน · ต่อใหม่แบบถอยห่าง · heartbeat และจอรอดเน็ตหลุด (พัก 10 นาทีตอน 1:40) |
 | 1:50 | ลงสนาม: ด่าน 4 | ความปลอดภัย: MQTTs บน Eva · แผงความปลอดภัย · ตรวจ 13 ข้อ |
 | 2:20 | ด่านบอส | ซ้อมสาธิต 5 นาที + ซ้อมเหตุขัดข้อง (โค้ชสุ่มถอดของ 1 อย่าง) |
@@ -51,7 +51,7 @@
 
 ### ด่าน 1 อุ่นเครื่อง: ชื่อและตัวตน
 - **เป้า:** ทุกชิ้นของ MVP มีชื่อที่ไม่ชนกับใคร และไม่มีความลับในโค้ด
-- **เปิดตัวอย่าง:** `aiot-s10-07-disconnect-frees-id` (ทำไม client id เดิมยังถูกจองหลังหลุด) · `aiot-s10-01-topic-design`
+- **เปิดตัวอย่าง:** [`aiot-s10-07-disconnect-frees-id`](https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id) (ทำไม client id เดิมยังถูกจองหลังหลุด) · [`aiot-s10-01-topic-design`](https://ide.bentoedge.com/?example=aiot-s10-01-topic-design)
 - **ทำ:**
   1. เขียนตารางชื่อของ Eva Kit, reTerminal และ Mobile App แต่ละชิ้นมี client id `<prefix>-<device>` ยาวไม่เกิน 23 ไบต์ ใช้ได้แค่ตัวอักษร ตัวเลข `_` `-`
   2. ตรวจว่าไม่มีชิ้นไหนส่งเข้า `<prefix>sys/` เอง
@@ -62,7 +62,7 @@
 
 ### ด่าน 2 ต่อใหม่แบบถอยห่าง (reconnect + backoff)
 - **เป้า:** Eva Kit หลุดแล้วต่อใหม่เอง ไม่รัว และไม่รอนานเกินเมื่อกลับมาแล้ว
-- **เปิดตัวอย่าง:** `aiot-s12-03-reconnect-backoff` · ประกอบ `aiot-s09-07-disconnect-rejoin`
+- **เปิดตัวอย่าง:** [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) · ประกอบ [`aiot-s09-07-disconnect-rejoin`](https://ide.bentoedge.com/?example=aiot-s09-07-disconnect-rejoin)
 - **ทำ:**
   1. รันตัวอย่าง ปิด Scene หรือเราเตอร์ ดูเลขระยะห่าง 2000 → 4000 → 8000
   2. เปิดกลับ ดูว่าระยะห่างรีเซ็ตเป็นค่าเริ่มต้น
@@ -73,7 +73,7 @@
 
 ### ด่าน 3 heartbeat + จอรอดเน็ตหลุด
 - **เป้า:** ฝั่งรับแยกได้ว่า "ปกติดี" กับ "ตายไปแล้ว" และจอหน้างานไม่ดับตามเน็ต
-- **เปิดตัวอย่าง:** `aiot-s12-04-heartbeat-and-alert` · `aiot-s12-05-hmi-survives-offline` · ป้ายสถานะลิงก์ `aiot-s09-06-link-panel-hmi`
+- **เปิดตัวอย่าง:** [`aiot-s12-04-heartbeat-and-alert`](https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert) · [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline) · ป้ายสถานะลิงก์ [`aiot-s09-06-link-panel-hmi`](https://ide.bentoedge.com/?example=aiot-s09-06-link-panel-hmi)
 - **ทำ:**
   1. Eva Kit ส่ง heartbeat ตามนาฬิกา และส่ง alert เฉพาะตอนสถานะเปลี่ยน มีช่วงเว้น
   2. จอ reTerminal และ Mobile App ขึ้น "Eva เงียบ" เมื่อไม่ได้ heartbeat เกิน 3 เท่าของคาบส่ง
@@ -84,7 +84,7 @@
 
 ### ด่าน 4 ความปลอดภัย: MQTTs · แผงความปลอดภัย · มาตรฐาน 13 ข้อ
 - **เป้า:** ช่องทางจาก Eva Kit เข้ารหัส รู้ว่าใครสั่งอะไรได้ และจอผ่านการตรวจก่อนส่งมอบ
-- **เปิดตัวอย่าง:** ทาง A [`s04_scene_tls_publish.py`](../s04-mqtt-mqtts/examples/s04_scene_tls_publish.py) · ทาง B `aiot-s11-07-real-reading-over-tls` และ `aiot-s11-05-wait-for-connected`
+- **เปิดตัวอย่าง:** ทาง A [`s04_scene_tls_publish.py`](../s04-mqtt-mqtts/examples/s04_scene_tls_publish.py) · ทาง B [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls) และ [`aiot-s11-05-wait-for-connected`](https://ide.bentoedge.com/?example=aiot-s11-05-wait-for-connected)
 - **ทำ:**
   1. **MQTTs บน Eva Kit:** ย้ายการส่งของ MVP ไปพอร์ต TLS ของ Scene (ทาง A) หรือ CE (ทาง B) ตามที่ทำได้ในคาบ 4 · reTerminal ใช้ MQTT ธรรมดาในวง LAN ปิดของ Scene เท่านั้น (reTerminal ไม่รับ TLS)
   2. **บทบาทและคีย์:** เขียนตาราง "ใครอ่านอะไร ใครสั่งอะไรได้" ของ 4 ชิ้น จอที่อ่านเป็นส่วนใหญ่ควรสั่งได้แค่เรื่องเดียวที่จำเป็น (คู่มือ ตอนที่ 44)
@@ -135,7 +135,7 @@
 ## 8. ติดขัด?
 | อาการ | ลองทำ |
 |---|---|
-| ต่อติดแล้วหลุดสลับกัน | client id ซ้ำกับเพื่อนหรือกับตัวเองรอบก่อน · เรียก `mqtt.disconnect()` ตอนเลิกใช้ (`aiot-s10-07-disconnect-frees-id`) |
+| ต่อติดแล้วหลุดสลับกัน | client id ซ้ำกับเพื่อนหรือกับตัวเองรอบก่อน · เรียก `mqtt.disconnect()` ตอนเลิกใช้ ([`aiot-s10-07-disconnect-frees-id`](https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id)) |
 | ปิด Scene แล้วบอร์ดค้างนาน | IP ผิดหรือต่อไม่ได้ทำให้ MQTT ค้างนาน · ทดสอบ IP ก่อน และใส่ backoff |
 | ระยะห่างต่อใหม่ขึ้นไปค้างที่เพดาน | ลืมรีเซ็ตเมื่อต่อกลับได้ |
 | alert ยิงรัวตอนค่าแกว่งแถวเกณฑ์ | ใส่ช่วงเว้นของ alert และกฎยืนยัน N รอบ (คาบ 12) |

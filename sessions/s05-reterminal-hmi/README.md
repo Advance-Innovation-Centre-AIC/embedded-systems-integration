@@ -11,7 +11,7 @@
 
 | ชอบลงมือก่อน | ชอบอ่านหลักก่อน | ชอบดูตัวอย่างก่อน |
 |---|---|---|
-| เปิด `hmi-ambient-dune` แล้วกด Run on Emulator | อ่านหน้า "Python สั่ง LVGL วาด" ในสไลด์ก่อน แล้วค่อยเริ่มด่าน 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
+| เปิด [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune) แล้วกด Run on Emulator | อ่านหน้า "Python สั่ง LVGL วาด" ในสไลด์ก่อน แล้วค่อยเริ่มด่าน 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
 
 ติดตรงไหนแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย
 <!-- /glance -->
@@ -34,7 +34,7 @@
 | เวลา | ช่วง | ใครทำอะไร |
 |---|---|---|
 | 0:00 | ดูคลิปเพื่อน + โค้ชสุ่มถามสด | คลิปหัวข้อ MQTT กับ MQTTs 2–3 คลิป สุ่มถามคนละ 1 ข้อ |
-| 0:20 | โค้ชสาธิตจากตัวอย่างจริง | ส่ง `hmi-ambient-dune` และ `hmi-elder-care-scene-basic` ลง reTerminal แล้วกด Open in HMI Studio เปลี่ยนสีหนึ่งจุด กด Generate และชี้บรรทัดเครื่องหมายใน `main.py` |
+| 0:20 | โค้ชสาธิตจากตัวอย่างจริง | ส่ง [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune) และ [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) ลง reTerminal แล้วกด Open in HMI Studio เปลี่ยนสีหนึ่งจุด กด Generate และชี้บรรทัดเครื่องหมายใน `main.py` |
 | 0:50 | ลงสนาม: ด่าน 1 → 2 → 3 | ทำคนเดียว ติดเกิน 5 นาที ใช้บันไดช่วยเหลือ |
 | 1:50 | พัก 10 นาที | |
 | 2:00 | ด่าน 4 | เหตุการณ์แบบไม่เขียนโค้ด + บันทึกโปรเจกต์ .zip |
@@ -69,7 +69,7 @@
 
 ### ด่าน 1 อุ่นเครื่อง — จอบรรยากาศบน reTerminal
 - **เป้า:** ส่งโปรแกรมลง reTerminal ได้เอง จอนี้มีแค่ภาพเต็มจอกับตัวหนังสือไม่กี่ชิ้น
-- **เปิดตัวอย่าง:** Example Explorer → ชั้น **จอบรรยากาศ** → ค้นหา `hmi-ambient-dune` (เลือกภาพอื่นได้: `hmi-ambient-sky-stars`, `hmi-ambient-nature-lake`, `hmi-ambient-city-night`, `hmi-ambient-season-spring`)
+- **เปิดตัวอย่าง:** Example Explorer → ชั้น **จอบรรยากาศ** → ค้นหา [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune) (เลือกภาพอื่นได้: [`hmi-ambient-sky-stars`](https://ide.bentoedge.com/?example=hmi-ambient-sky-stars), [`hmi-ambient-nature-lake`](https://ide.bentoedge.com/?example=hmi-ambient-nature-lake), [`hmi-ambient-city-night`](https://ide.bentoedge.com/?example=hmi-ambient-city-night), [`hmi-ambient-season-spring`](https://ide.bentoedge.com/?example=hmi-ambient-season-spring))
 - **ทำ:**
   1) Run on Emulator ก่อน (บอร์ด reTerminal) ดูภาพเต็มจอ
   2) กด **Program to Device** ส่งลง reTerminal
@@ -84,11 +84,11 @@
 
   | สายงาน | id ใน Explorer |
   |---|---|
-  | โรงงาน / เครื่องจักร | `hmi-industry-scene-basic`, `hmi-machine-control-scene-basic` |
-  | ฟาร์ม / น้ำ | `hmi-water-supply-scene-basic`, `hmi-farm-scene-basic` (แถวฟาร์มใช้บน reTerminal เท่านั้น บน Eva Kit ถูกซ่อน) |
-  | ผู้สูงอายุ / สุขภาพ | `hmi-elder-care-scene-basic` |
-  | อาคาร / พลังงาน / เมือง | `hmi-building-scene-basic`, `hmi-energy-scene-basic`, `hmi-city-ops-scene-basic` |
-  | คีออสก์ / คลังสินค้า / ความปลอดภัย | `hmi-pos-scene-basic`, `hmi-logistics-scene-basic`, `hmi-security-scene-basic` |
+  | โรงงาน / เครื่องจักร | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic), [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) |
+  | ฟาร์ม / น้ำ | [`hmi-water-supply-scene-basic`](https://ide.bentoedge.com/?example=hmi-water-supply-scene-basic), [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) (แถวฟาร์มใช้บน reTerminal เท่านั้น บน Eva Kit ถูกซ่อน) |
+  | ผู้สูงอายุ / สุขภาพ | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) |
+  | อาคาร / พลังงาน / เมือง | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic), [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic), [`hmi-city-ops-scene-basic`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic) |
+  | คีออสก์ / คลังสินค้า / ความปลอดภัย | [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic), [`hmi-logistics-scene-basic`](https://ide.bentoedge.com/?example=hmi-logistics-scene-basic), [`hmi-security-scene-basic`](https://ide.bentoedge.com/?example=hmi-security-scene-basic) |
 
 - **ทำ:**
   1) เว้น `SCENE_IP = ""` ไว้ (วันนี้ยังไม่ต่อ Scene)
@@ -150,9 +150,9 @@
 - **บันไดช่วยเหลือ:** ① แถว Smart HMI ใน Explorer ผ่านข้อ 1–9 มาแล้วเกือบทั้งหมด ข้อที่มักหลุดคือของที่เราเพิ่มเอง เช่น ข้อความที่ยาวเกิน หรือ topic ที่ไม่มี `PREFIX` ② ค้นคำว่า `SECURITY` `PREFIX` `No data yet` ในตัวแก้ไข ③ ให้เพื่อนตรวจตารางของเราสลับกัน
 
 ### ด่านลับ (ไม่บังคับ) — ทำเพิ่มถ้าเสร็จเร็ว
-- **ลับ A — ปุ่ม F1 ของ reTerminal:** รัน `rt-keys-was-pressed` ดูว่า F1 F2 F3 สลับไฟ USR STA อย่างไร แล้วจดว่า `was_pressed()` ต่างจาก `is_pressed()` อย่างไร **ผ่านเมื่อ:** กด F1 แล้วไฟบนตัว reTerminal เปลี่ยน และอธิบายได้ว่าทำไมคนหน้างานที่ใส่ถุงมือชอบปุ่มจริงมากกว่าจอสัมผัส
-- **ลับ B — จอเดียวกันบน Eva Kit:** เลือกแถวจากด่าน 2 ที่ไม่ใช่ `hmi-farm-scene-basic` เปลี่ยนบอร์ดเป็น Eva Kit แล้ว Open in HMI Studio อีกครั้ง (Studio เปิดแม่แบบใหม่ในขนาด 800x480) **ผ่านเมื่อ:** จอ Eva Kit รันแถวเดียวกัน และบอกได้ 2 จุดที่เลย์เอาต์ต่างกัน
-- **ลับ C — LVGL ด้วยมือ:** เปิด `aiot-s04-01-first-widgets` ใน BENTO Emulator (บอร์ด Eva Kit) แล้วพิมพ์โค้ดเพิ่มวิดเจ็ตเอง 1 ชิ้น **ผ่านเมื่อ:** ชี้ได้ว่าบรรทัดไหนสร้างวิดเจ็ต (ครั้งเดียว) และบรรทัดไหนอัปเดตค่า (ทุกรอบ)
+- **ลับ A — ปุ่ม F1 ของ reTerminal:** รัน [`rt-keys-was-pressed`](https://ide.bentoedge.com/?example=rt-keys-was-pressed) ดูว่า F1 F2 F3 สลับไฟ USR STA อย่างไร แล้วจดว่า `was_pressed()` ต่างจาก `is_pressed()` อย่างไร **ผ่านเมื่อ:** กด F1 แล้วไฟบนตัว reTerminal เปลี่ยน และอธิบายได้ว่าทำไมคนหน้างานที่ใส่ถุงมือชอบปุ่มจริงมากกว่าจอสัมผัส
+- **ลับ B — จอเดียวกันบน Eva Kit:** เลือกแถวจากด่าน 2 ที่ไม่ใช่ [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) เปลี่ยนบอร์ดเป็น Eva Kit แล้ว Open in HMI Studio อีกครั้ง (Studio เปิดแม่แบบใหม่ในขนาด 800x480) **ผ่านเมื่อ:** จอ Eva Kit รันแถวเดียวกัน และบอกได้ 2 จุดที่เลย์เอาต์ต่างกัน
+- **ลับ C — LVGL ด้วยมือ:** เปิด [`aiot-s04-01-first-widgets`](https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets) ใน BENTO Emulator (บอร์ด Eva Kit) แล้วพิมพ์โค้ดเพิ่มวิดเจ็ตเอง 1 ชิ้น **ผ่านเมื่อ:** ชี้ได้ว่าบรรทัดไหนสร้างวิดเจ็ต (ครั้งเดียว) และบรรทัดไหนอัปเดตค่า (ทุกรอบ)
 
 ## 5. Design Thinking สัปดาห์นี้
 

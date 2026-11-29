@@ -175,7 +175,7 @@ def draw():
     if lv == 2 and V["acked"]:
         text = text + " (รับทราบแล้ว)"
     show(state, "st", text)
-    show(rule, "rule", "เฝ้าระวัง %d · อันตราย %d %s" % (V["warn"], ALARM_AT, UNIT))
+    show(rule, "rule", "เฝ้าระวัง %d - อันตราย %d %s" % (V["warn"], ALARM_AT, UNIT))
     if L["live"]:
         show(tag, "tag", "LIVE")
         tint(tag, "tagc", OK)

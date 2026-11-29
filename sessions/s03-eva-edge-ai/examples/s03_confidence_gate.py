@@ -127,7 +127,7 @@ ui.Label("คะแนนล่าสุด", x=300, y=88, color=COL_DIM, value=
 bar = ui.Bar(x=300, y=124, w=352, h=20, min=0, max=100, value=0)
 bar.color(COL_INFO)
 lbl_pct = ui.Label("0 %", x=300, y=156, color=COL_TEXT, value=20)
-lbl_count = ui.Label("ใช่ 0 · ไม่แน่ใจ 0 · ไม่ใช่ 0", x=20, y=212,
+lbl_count = ui.Label("ใช่ 0 - ไม่แน่ใจ 0 - ไม่ใช่ 0", x=20, y=212,
                      color=COL_TEXT, value=20)
 lbl_th = ui.Label("เกณฑ์ -", x=20, y=242, color=COL_DIM, value=20)
 lbl_out = ui.Label("ออกจากบอร์ด: (ยังไม่มี)", x=20, y=272, color=COL_DIM,
@@ -142,7 +142,7 @@ def draw(pct, verdict, counts, last_line):
     lbl_word.color(WORD_COL[verdict])
     bar.value(pct)
     lbl_pct.text(str(pct) + " %")
-    lbl_count.text("ใช่ %d · ไม่แน่ใจ %d · ไม่ใช่ %d" % tuple(counts))
+    lbl_count.text("ใช่ %d - ไม่แน่ใจ %d - ไม่ใช่ %d" % tuple(counts))
     if last_line:
         lbl_out.text("ออกจากบอร์ด: " + last_line[:60])
 
@@ -187,7 +187,7 @@ else:
                     if len(history) > N:
                         history.pop(0)
                     enter_at, confirm_at = th[0][cls], th[1][cls]
-                    lbl_th.text("คลาส %d (%s) · enter %d%% · confirm %d%% · K=%d N=%d"
+                    lbl_th.text("คลาส %d (%s) - enter %d%% - confirm %d%% - K=%d N=%d"
                                 % (cls, label[:12], enter_at, confirm_at, K, N))
                     new = gate(history, enter_at, confirm_at)
                     if new != verdict:
@@ -210,7 +210,7 @@ else:
             edge_ai.stop()                   # คืนแกน AI ทุกครั้งที่จบ
         except OSError:
             pass
-    lbl_model.text("จบรอบ · ใช่ %d · ไม่แน่ใจ %d · ไม่ใช่ %d" % tuple(counts))
+    lbl_model.text("จบรอบ - ใช่ %d - ไม่แน่ใจ %d - ไม่ใช่ %d" % tuple(counts))
     ui.poll()
 
 # ----- ตาคุณ -----

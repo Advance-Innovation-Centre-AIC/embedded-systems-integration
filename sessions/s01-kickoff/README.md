@@ -11,7 +11,7 @@
 
 | ชอบลงมือก่อน | ชอบอ่านหลักก่อน | ชอบดูตัวอย่างก่อน |
 |---|---|---|
-| เปิด `blink-led` แล้วกด Run on Emulator | อ่านหน้า "สี่ชิ้นของระบบ" ในสไลด์ก่อน แล้วค่อยเริ่มด่าน 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
+| เปิด [`blink-led`](https://ide.bentoedge.com/?example=blink-led) แล้วกด Run on Emulator | อ่านหน้า "สี่ชิ้นของระบบ" ในสไลด์ก่อน แล้วค่อยเริ่มด่าน 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
 
 ติดตรงไหนแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย
 <!-- /glance -->
@@ -34,7 +34,7 @@
 |---|---|---|
 | 0:00 | เปิดสนาม (คาบแรกยังไม่มีคลิปเพื่อน) | โค้ชเล่าว่าคอร์สนี้เล่นอย่างไร: ด่าน ระดับ คลิปประจำสัปดาห์ บันทึกหลังเกม |
 | 0:15 | แกะกล่อง + เตรียมสนาม | นักกีฬาทุกคนทำ "เตรียมสนาม" ข้อ 3 จนครบ โค้ชเดินดูทีละโต๊ะ |
-| 0:45 | โค้ชสาธิตจากตัวอย่างจริง | โค้ชเปิด `hmi-elder-care-scene-basic` ใน BENTO Emulator แล้วส่งลงบอร์ด ชี้ป้าย SIM |
+| 0:45 | โค้ชสาธิตจากตัวอย่างจริง | โค้ชเปิด [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) ใน BENTO Emulator แล้วส่งลงบอร์ด ชี้ป้าย SIM |
 | 1:00 | ลงสนาม: ด่าน 1 → 2 → 3 → 4 | นักกีฬาทำคนเดียว ติดเกิน 5 นาที ใช้บันไดช่วยเหลือ |
 | 2:00 | พัก 10 นาที | |
 | 2:10 | ด่านบอส: แผนที่สี่บทบาทของหน้างานฉัน | ทำคนเดียว แล้วเล่าให้โค้ชฟัง 60 วินาที |
@@ -60,11 +60,11 @@
 
 | ของบนบอร์ด | ในโค้ด | ตัวอย่างที่ใช้ |
 |---|---|---|
-| ไฟ LED หลายดวง | `gpio.led(n)` · `gpio.num_leds()` | `blink-led`, `aiot-s01-11-lights-and-a-button` |
-| ปุ่มผู้ใช้ 1 ปุ่ม (บนแผ่นวงจรพิมพ์ SW2) | `gpio.button(0)` · ชื่อจริงถาม `.name()` | `button-press` |
-| เซนเซอร์ความเคลื่อนไหว BMI270 (IMU) | `sensors.snapshot()["bmi270"]` | `aiot-s01-12-every-sense-at-once` |
-| แผ่นสัมผัส CapSense 2 ปุ่ม + แถบเลื่อน | `sensors.snapshot()["capsense"]` | `capsense-touch` |
-| ลูกบิด (POTEN) | `sensors.snapshot()["pot"]` | `potentiometer-read` |
+| ไฟ LED หลายดวง | `gpio.led(n)` · `gpio.num_leds()` | [`blink-led`](https://ide.bentoedge.com/?example=blink-led), [`aiot-s01-11-lights-and-a-button`](https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button) |
+| ปุ่มผู้ใช้ 1 ปุ่ม (บนแผ่นวงจรพิมพ์ SW2) | `gpio.button(0)` · ชื่อจริงถาม `.name()` | [`button-press`](https://ide.bentoedge.com/?example=button-press) |
+| เซนเซอร์ความเคลื่อนไหว BMI270 (IMU) | `sensors.snapshot()["bmi270"]` | [`aiot-s01-12-every-sense-at-once`](https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once) |
+| แผ่นสัมผัส CapSense 2 ปุ่ม + แถบเลื่อน | `sensors.snapshot()["capsense"]` | [`aiot-s05-01-capsense-dimmer`](https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer) |
+| ลูกบิด (POTEN) | `sensors.snapshot()["pot"]` | [`aiot-s05-03-pot-setpoint-deadband`](https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband) |
 | ไมโครโฟน | `mic.start()` · `mic.level()` | คาบ 2 และ 3 |
 | จอสัมผัส 800x480 | `ui.*` | ทุกตัวอย่าง |
 
@@ -78,18 +78,18 @@
 
 ### ด่าน 1 อุ่นเครื่อง — ไฟดวงแรกบนบอร์ดของฉัน
 - **เป้า:** ส่งโปรแกรมลงบอร์ดจริงได้ด้วยตัวเอง และรู้ว่าข้อความจาก `print` ไปโผล่ที่ไหน
-- **เปิดตัวอย่าง:** Example Explorer → ค้นหา `blink-led` แล้วต่อด้วย `aiot-s01-01-first-line`
+- **เปิดตัวอย่าง:** Example Explorer → ค้นหา [`blink-led`](https://ide.bentoedge.com/?example=blink-led) แล้วต่อด้วย [`aiot-s01-01-first-line`](https://ide.bentoedge.com/?example=aiot-s01-01-first-line)
 - **ทำ:**
-  1. เปิด `blink-led` กด Run ใน BENTO Emulator ดูไฟจำลองกะพริบ
+  1. เปิด [`blink-led`](https://ide.bentoedge.com/?example=blink-led) กด Run ใน BENTO Emulator ดูไฟจำลองกะพริบ
   2. กด **Program to Device** (ถ้าถามว่าแทนที่โปรแกรมเดิมไหม กด Replace) ดูไฟบนบอร์ดจริง
   3. แก้ `time.sleep(0.5)` เป็น `0.1` แล้วส่งใหม่
-  4. เปิด `aiot-s01-01-first-line` แตะการ์ด **Playground** บนจอบอร์ดก่อน แล้วส่งลงบอร์ด หาว่าข้อความไปขึ้นสามที่ไหนบ้าง
+  4. เปิด [`aiot-s01-01-first-line`](https://ide.bentoedge.com/?example=aiot-s01-01-first-line) แตะการ์ด **Playground** บนจอบอร์ดก่อน แล้วส่งลงบอร์ด หาว่าข้อความไปขึ้นสามที่ไหนบ้าง
 - **ผ่านเมื่อ:** โค้ชเห็นไฟบนบอร์ดกะพริบเร็วตามที่แก้ และนักกีฬาชี้ได้ว่าข้อความขึ้นที่ ① ป้ายบนจอ ② ลิ้นชัก Console บนจอบอร์ด ③ คอนโซลฝั่งคอม
 - **บันไดช่วยเหลือ:** ① จอดำหรือเงียบ แปลว่ายังไม่ได้อยู่หน้า Playground ให้แตะการ์ด Playground ก่อน ② ปุ่ม Program to Device เป็นสีเทา แปลว่ายังไม่ได้ Connect ③ ถามเพื่อนข้าง ๆ หรือดูหัวข้อ "ติดขัด?"
 
 ### ด่าน 2 จอบรรยากาศ — Ambient บน BENTO Emulator และบนบอร์ด
 - **เป้า:** เห็นว่าโปรแกรมชุดเดียวกันรันได้ทั้งใน BENTO Emulator และบนบอร์ดจริง และรู้จักหัวโปรแกรม 5 บรรทัดของ Smart HMI
-- **เปิดตัวอย่าง:** Example Explorer → ค้นหา `hmi-ambient-evening` (ถ้าชอบภาพอื่น ใช้ `hmi-ambient-neon` หรือ `hmi-ambient-dune` ได้)
+- **เปิดตัวอย่าง:** Example Explorer → ค้นหา [`hmi-ambient-evening`](https://ide.bentoedge.com/?example=hmi-ambient-evening) (ถ้าชอบภาพอื่น ใช้ [`hmi-ambient-neon`](https://ide.bentoedge.com/?example=hmi-ambient-neon) หรือ [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune) ได้)
 - **ทำ:**
   1. อ่านบรรทัดบนสุด `SCENE_IP = ""` แล้วปล่อยว่างไว้
   2. Run ใน BENTO Emulator แตะไอคอนโคมไฟ
@@ -104,11 +104,11 @@
 
   | สายงาน | id ใน Explorer |
   |---|---|
-  | โรงงาน / เครื่องจักร | `hmi-industry-scene-basic` |
-  | ฟาร์ม / บ่อปลา | `hmi-farm-fish-pond` (แถวนี้ไม่มีหัว Scene และไม่มี `CLIENT` ให้แก้เกณฑ์ออกซิเจน `LO` `HI` แทนข้อ 2) |
-  | ผู้สูงอายุ / สุขภาพ | `hmi-elder-care-scene-basic` |
-  | อาคาร / พลังงาน / เมือง | `hmi-building-scene-basic`, `hmi-energy-scene-basic`, `hmi-city-ops-scene-basic` |
-  | คีออสก์ / คลังสินค้า / ความปลอดภัย | `hmi-pos-scene-basic`, `hmi-logistics-scene-basic`, `hmi-security-scene-basic` |
+  | โรงงาน / เครื่องจักร | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) |
+  | ฟาร์ม / บ่อปลา | [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) (แถวนี้ไม่มีหัว Scene และไม่มี `CLIENT` ให้แก้เกณฑ์ออกซิเจน `LO` `HI` แทนข้อ 2) |
+  | ผู้สูงอายุ / สุขภาพ | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) |
+  | อาคาร / พลังงาน / เมือง | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic), [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic), [`hmi-city-ops-scene-basic`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic) |
+  | คีออสก์ / คลังสินค้า / ความปลอดภัย | [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic), [`hmi-logistics-scene-basic`](https://ide.bentoedge.com/?example=hmi-logistics-scene-basic), [`hmi-security-scene-basic`](https://ide.bentoedge.com/?example=hmi-security-scene-basic) |
 
 - **ทำ:**
   1. Run ใน BENTO Emulator ก่อน ดูป้าย **SIM สีเหลือง** และค่าจำลองที่ขยับ
@@ -120,7 +120,7 @@
 
 ### ด่าน 4 รู้จักอุปกรณ์ภาคสนามของฉัน — ทุกเซนเซอร์ในคำสั่งเดียว
 - **เป้า:** รู้ว่า Eva Kit วัดอะไรได้บ้าง ก่อนออกแบบงานจริง
-- **เปิดตัวอย่าง:** Example Explorer → ค้นหา `aiot-s01-12-every-sense-at-once`
+- **เปิดตัวอย่าง:** Example Explorer → ค้นหา [`aiot-s01-12-every-sense-at-once`](https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once)
 - **ทำ:**
   1. ส่งลงบอร์ด รอได้ค่าชุดแรก (หลังเสียบไฟใหม่อาจรอถึงราว 13 วินาที)
   2. เอียงบอร์ด แตะแผ่นสัมผัส หมุนลูกบิด แล้วกรอกตารางข้างล่าง
@@ -151,9 +151,9 @@
 - **บันไดช่วยเหลือ:** ① ดูตัวอย่างแผนที่ในสไลด์ ② ถามตัวเองว่า "ถ้าเน็ตหลุด ใครเดือดร้อนก่อน" ③ คุยกับเพื่อนที่เลือกสายงานเดียวกัน แต่แผนที่ต้องเป็นของตัวเอง
 
 ### ด่านลับ (ไม่บังคับ) สำหรับคนที่ทำเสร็จก่อน
-- **ลับ A — จอเดียวกันบน reTerminal:** ใน IDE เลือกบอร์ด reTerminal → Connect (IDE แสดง PIN 6 หลัก พิมพ์ที่ reTerminal ใน Settings › BENTO IDE) → ส่ง `hmi-elder-care-scene-basic` ลง reTerminal ด้วย Program to Device
+- **ลับ A — จอเดียวกันบน reTerminal:** ใน IDE เลือกบอร์ด reTerminal → Connect (IDE แสดง PIN 6 หลัก พิมพ์ที่ reTerminal ใน Settings › BENTO IDE) → ส่ง [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) ลง reTerminal ด้วย Program to Device
   - **ผ่านเมื่อ:** จอ reTerminal ขึ้นแอปพร้อมป้าย SIM และเล่าได้ว่าต่างจากบน Eva อย่างไร
-- **ลับ B — ถามบอร์ดว่ามีอะไร:** รัน `aiot-s01-10-board-knows-itself`
+- **ลับ B — ถามบอร์ดว่ามีอะไร:** รัน [`aiot-s01-10-board-knows-itself`](https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself)
   - **ผ่านเมื่อ:** บอกได้ว่าบอร์ดมี LED กี่ดวง ปุ่มกี่ปุ่ม และ `machine` ของบอร์ดนี้ไม่มีคำสั่งใดที่โค้ดจากอินเทอร์เน็ตชอบเรียก
 
 ## 5. Design Thinking สัปดาห์นี้

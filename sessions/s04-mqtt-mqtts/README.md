@@ -11,7 +11,7 @@
 
 | ชอบลงมือก่อน | ชอบอ่านหลักก่อน | ชอบดูตัวอย่างก่อน |
 |---|---|---|
-| เปิด `aiot-s10-03-connect-and-publish` แล้วกด Run on Emulator | อ่านหน้า "broker และ topic" ในสไลด์ก่อน แล้วค่อยเริ่มด่าน 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
+| เปิด [`aiot-s10-03-connect-and-publish`](https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish) แล้วกด Run on Emulator | อ่านหน้า "broker และ topic" ในสไลด์ก่อน แล้วค่อยเริ่มด่าน 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
 
 ติดตรงไหนแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย
 <!-- /glance -->
@@ -34,7 +34,7 @@
 | เวลา | ช่วง | ใครทำอะไร |
 |---|---|---|
 | 0:00 | ดูคลิปเพื่อน + โค้ชสุ่มถามสด | สุ่ม 3 คลิปสัปดาห์ที่ 3 ถามว่า "บอร์ดส่งอะไรออกไปบ้าง" |
-| 0:20 | โค้ชสาธิตจากตัวอย่างจริง | ส่ง `aiot-s10-03-connect-and-publish` ขึ้น `broker.hivemq.com` แล้วเปิด MQTT Explorer บนโปรเจกเตอร์ให้ดูข้อความสด ใครก็ subscribe อ่านได้ |
+| 0:20 | โค้ชสาธิตจากตัวอย่างจริง | ส่ง [`aiot-s10-03-connect-and-publish`](https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish) ขึ้น `broker.hivemq.com` แล้วเปิด MQTT Explorer บนโปรเจกเตอร์ให้ดูข้อความสด ใครก็ subscribe อ่านได้ |
 | 0:50 | ลงสนาม: ด่าน 1 → 2 → 3 → 4 | ทำคนเดียว ด่าน 3–4 ต้องเห็นข้อความของตัวเองบนจอรวมของห้อง |
 | 2:05 | พัก 10 นาที | |
 | 2:15 | ด่านบอส: ล็อกสายด้วย MQTTs | ทาง A: Scene เป็น server + `s04_scene_tls_publish.py` · ทาง B: TESAIoT CE + `aiot-s11-*` (Eva Kit เท่านั้น) |
@@ -81,18 +81,18 @@ bento-esi/<device>/command     ขาลง: คนอื่นสั่งอ�
 
 ### ด่าน 1 อุ่นเครื่อง — ต่อ Wi-Fi ครั้งแรก
 - **เป้า:** บอร์ดได้ IP จากวง Wi-Fi ของห้อง และรู้ว่า `wifi.connect()` บล็อกจอได้นาน
-- **เปิดตัวอย่าง:** Example Explorer → ค้นหา `aiot-s02-01-wifi-first-connect`
+- **เปิดตัวอย่าง:** Example Explorer → ค้นหา [`aiot-s02-01-wifi-first-connect`](https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect)
 - **ทำ:** 1) ต่อ Wi-Fi จากการ์ด Wi-Fi Setting บนบอร์ดก่อน (เตรียมสนาม) 2) ในสำเนาบน IDE แก้ `WIFI_SSID` กับ `WIFI_PASS` เป็นของห้อง 3) Program to Device ดูป้าย "กำลังต่อ" สีส้มขึ้นก่อนจอนิ่ง 4) จดเวลาที่ใช้ต่อ (ms) และ IP 5) แก้ `WIFI_PASS` กลับเป็นตัวยึดเดิมทันที
 - **ผ่านเมื่อ:** จอบอร์ดจริงแสดง IP ของวงห้อง (ไม่ใช่ `0.0.0.0`) และเวลาที่ใช้ต่อ และสำเนาบน IDE ไม่มีรหัสจริงค้างอยู่แล้ว
 - **บันไดช่วยเหลือ:** ① ระหว่างต่อ จอนิ่งได้นานถึงราว 85 วินาที ยังไม่ได้ค้าง รอก่อน ② `wifi.ip()` คืน `"0.0.0.0"` ตอนยังไม่ต่อ ซึ่ง `if` ถือว่าจริง ③ ขึ้น Authentication Failed แปลว่ารหัสผิด ขึ้น Network Not Found แปลว่าอยู่นอกระยะ
 
 ### ด่าน 2 ตั้งชื่อก่อนส่ง — topic และ payload
 - **เป้า:** ออกแบบที่อยู่และรูปร่างของข้อความก่อนเขียนโค้ดส่ง
-- **เปิดตัวอย่าง:** `aiot-s10-01-topic-design` แล้วต่อด้วย `aiot-s10-02-payload-shape` (สองไฟล์นี้ไม่ต่อเน็ต รันได้ทันที)
+- **เปิดตัวอย่าง:** [`aiot-s10-01-topic-design`](https://ide.bentoedge.com/?example=aiot-s10-01-topic-design) แล้วต่อด้วย [`aiot-s10-02-payload-shape`](https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape) (สองไฟล์นี้ไม่ต่อเน็ต รันได้ทันที)
 - **ทำ:**
-  1) ใน `aiot-s10-01-topic-design` แก้ `ROOT = "bento-esi"` และ `DEVICE_ID = "eva-07"` (เลขโต๊ะตัวเอง) ส่งลงบอร์ด ดู topic ที่ publish ได้ (เขียว) กับ wildcard (ส้ม)
+  1) ใน [`aiot-s10-01-topic-design`](https://ide.bentoedge.com/?example=aiot-s10-01-topic-design) แก้ `ROOT = "bento-esi"` และ `DEVICE_ID = "eva-07"` (เลขโต๊ะตัวเอง) ส่งลงบอร์ด ดู topic ที่ publish ได้ (เขียว) กับ wildcard (ส้ม)
   2) เขียน topic 4 ตัวของ **หน้างานที่เลือก** ลงใบงาน และ wildcard 2 ตัวที่ฝั่งรับจะใช้ (`+` หนึ่งชั้น, `#` ทุกชั้นที่เหลือ)
-  3) ใน `aiot-s10-02-payload-shape` ดูขนาดไบต์ของสามแบบ แล้วแก้ `good` ให้เป็น payload ของหน้างานตัวเอง ต้องมี `id` มีหน่วย และตัวเลขเป็นตัวเลข ไม่ใช่สตริง ส่งใหม่แล้วดูขนาด
+  3) ใน [`aiot-s10-02-payload-shape`](https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape) ดูขนาดไบต์ของสามแบบ แล้วแก้ `good` ให้เป็น payload ของหน้างานตัวเอง ต้องมี `id` มีหน่วย และตัวเลขเป็นตัวเลข ไม่ใช่สตริง ส่งใหม่แล้วดูขนาด
 
   | topic ของฉัน | ชนิด | payload ตัวอย่าง | ขนาด (ไบต์ จากจอบอร์ด) |
   |---|---|---|---|
@@ -106,7 +106,7 @@ bento-esi/<device>/command     ขาลง: คนอื่นสั่งอ�
 
 ### ด่าน 3 ส่งขึ้น broker — publish
 - **เป้า:** ค่าจากบอร์ดตัวเองไปขึ้นจอรวม ด้วย topic ที่ออกแบบไว้
-- **เปิดตัวอย่าง:** `aiot-s10-03-connect-and-publish`
+- **เปิดตัวอย่าง:** [`aiot-s10-03-connect-and-publish`](https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish)
 - **ทำ:**
   1) แก้ในสำเนาบน IDE: `WIFI_SSID` `WIFI_PASS` ของห้อง, `BROKER = "broker.hivemq.com"`, `DEVICE_ID` = `bento-esi-eva-<เลขโต๊ะ>`, `TOPIC = "bento-esi/eva-<เลขโต๊ะ>/telemetry"`
   2) ลบ `username=` กับ `password=` ออกจากบรรทัด `mqtt.connect` (broker นี้ไม่ใช้รหัส)
@@ -118,11 +118,11 @@ bento-esi/<device>/command     ขาลง: คนอื่นสั่งอ�
 
 ### ด่าน 4 รับคำสั่งกลับ และส่งแล้วไม่ได้แปลว่าถึง
 - **เป้า:** subscribe รับคำสั่งจากข้างนอกมาทำตาม และนับให้เห็นว่า `publish()` คืน True แต่ข้อความอาจไม่ถึง
-- **เปิดตัวอย่าง:** `aiot-s10-04-subscribe-command` แล้วต่อด้วย `aiot-s10-06-sent-is-not-delivered`
+- **เปิดตัวอย่าง:** [`aiot-s10-04-subscribe-command`](https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command) แล้วต่อด้วย [`aiot-s10-06-sent-is-not-delivered`](https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered)
 - **ทำ:**
-  1) ใน `aiot-s10-04-subscribe-command` แก้ Wi-Fi, `BROKER`, `DEVICE_ID` และ `TOPIC_CMD = "bento-esi/eva-<เลขโต๊ะ>/command"` แล้วส่งลงบอร์ด
+  1) ใน [`aiot-s10-04-subscribe-command`](https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command) แก้ Wi-Fi, `BROKER`, `DEVICE_ID` และ `TOPIC_CMD = "bento-esi/eva-<เลขโต๊ะ>/command"` แล้วส่งลงบอร์ด
   2) จากโน้ตบุ๊ก publish `{"cmd":"count"}` 3 ครั้ง และ `{"cmd":"beep"}` 1 ครั้งไปที่ topic นั้น แล้วส่งข้อความที่ไม่ใช่ JSON อีก 1 ครั้ง
-  3) รัน `aiot-s10-06-sent-is-not-delivered` (แก้ `TOPIC_ECHO = "bento-esi/eva-<เลขโต๊ะ>/echo"`) รอบแรกปล่อยปกติ รอบที่สองถือบอร์ดเดินออกห่างเราเตอร์ หรือปิดเราเตอร์ของโต๊ะ 10 วินาทีกลางรอบ
+  3) รัน [`aiot-s10-06-sent-is-not-delivered`](https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered) (แก้ `TOPIC_ECHO = "bento-esi/eva-<เลขโต๊ะ>/echo"`) รอบแรกปล่อยปกติ รอบที่สองถือบอร์ดเดินออกห่างเราเตอร์ หรือปิดเราเตอร์ของโต๊ะ 10 วินาทีกลางรอบ
 
   | รอบ | บอกว่าส่งแล้ว | กลับมาจริง | ผลต่าง |
   |---|---|---|---|
@@ -146,9 +146,9 @@ bento-esi/<device>/command     ขาลง: คนอื่นสั่งอ�
 
 **ทาง B · TESAIoT CE บนโน้ตบุ๊กของตัวเอง** (ติดตั้ง CE บน Docker Desktop มาก่อนคาบ เครื่องต้องมี RAM ว่างอย่างน้อย 4 GB)
   1. หน้าผู้ดูแลของ CE → **Devices › Add device** โหมด `server_tls` → จดรหัสอุปกรณ์ และรหัสผ่านที่ CE แสดงครั้งเดียว (อย่าจดลงไฟล์ที่ส่งงาน)
-  2. รัน `aiot-s11-01-config-store` ดูคลังค่าตั้ง 19 คีย์ และบรรทัดสีส้มว่า `mqtt_pass` ตั้งได้แต่อ่านกลับไม่ได้
+  2. รัน [`aiot-s11-01-config-store`](https://ide.bentoedge.com/?example=aiot-s11-01-config-store) ดูคลังค่าตั้ง 19 คีย์ และบรรทัดสีส้มว่า `mqtt_pass` ตั้งได้แต่อ่านกลับไม่ได้
   3. ที่ TERMINAL ตั้งค่า: `tesaiot.config_set("device_id", ...)` · `("mqtt_pass", ...)` · `("broker", "<IP โน้ตบุ๊ก>")` · `("port", 8883)` · `("tls_mode", "server_tls")`
-  4. รัน `aiot-s11-05-wait-for-connected` จดเวลาที่ `connect()` คืนค่า (แทบเป็นศูนย์) เทียบกับเวลาจนต่อสำเร็จจริง แล้วรัน `aiot-s11-06-secure-publish-loop`
+  4. รัน [`aiot-s11-05-wait-for-connected`](https://ide.bentoedge.com/?example=aiot-s11-05-wait-for-connected) จดเวลาที่ `connect()` คืนค่า (แทบเป็นศูนย์) เทียบกับเวลาจนต่อสำเร็จจริง แล้วรัน [`aiot-s11-06-secure-publish-loop`](https://ide.bentoedge.com/?example=aiot-s11-06-secure-publish-loop)
   5. ลบความลับทั้งหมดออกจากสำเนาบน IDE แล้วตอบสามข้อ
 - **ผ่านเมื่อ (ทาง B):** จอ Eva Kit ขึ้นโหมด `serverTLS` พอร์ต 8883 และส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง หน้าอุปกรณ์ของ CE เห็นค่าเข้า และตอบครบสามข้อ
 
@@ -161,9 +161,9 @@ bento-esi/<device>/command     ขาลง: คนอื่นสั่งอ�
 - **บันไดช่วยเหลือ:** ① ทาง A: บอร์ดที่ยังไม่จับคู่ต่อพอร์ต TLS ไม่ได้ เพราะ CA มากับการจับคู่ ② ทาง B: ลูปรอ `is_connected()` ต้องมีเพดานเวลา (ไฟล์ใช้ 30 วินาที) และ `"server_tls"` อ่านกลับเป็น `"serverTLS"` ไม่ใช่ข้อผิดพลาด ③ Scene กับ CE บนเครื่องเดียวกันใช้พอร์ตชนกันได้ เลือกทางเดียวพอ
 
 ### ด่านลับ (ไม่บังคับ) — ทำเพิ่มถ้าเสร็จเร็ว
-- **ลับ A — หลุดแล้วต่อใหม่แบบเว้นระยะ:** รัน `aiot-s12-03-reconnect-backoff` แล้วปิด broker หรือเดินออกนอกระยะ **ผ่านเมื่อ:** จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้
-- **ลับ B — ค่าจริงผ่าน TLS โดยไม่มีรหัสในไฟล์:** ตั้งค่า CE ครั้งเดียวที่ TERMINAL ด้วย `tesaiot.config_set(...)` (ทาง B) แล้วรัน `aiot-s11-07-real-reading-over-tls` ไฟล์นี้อ่านค่าตั้งจากบอร์ด ไม่มีรหัสในโค้ด และใช้ลูกบิดแทนอุณหภูมิ **ผ่านเมื่อ:** จอขึ้น "ช่องเข้ารหัสพร้อม" และเลขส่งสำเร็จเดินขึ้น
-- **ลับ C — ส่งค่าจากอุปกรณ์ภาคสนามคาบ 2:** ใน `s02_field_watch.py` เปลี่ยน `print(report_line(...))` ที่นาฬิกา 4 เป็น `mqtt.publish("bento-esi/eva-<เลขโต๊ะ>/telemetry", ...)` ลอกส่วนต่อ broker มาจาก `aiot-s10-03-connect-and-publish` **ผ่านเมื่อ:** จอรวมเห็น `state` ของบอร์ดเปลี่ยนตามเสียงทุก 3 วินาที
+- **ลับ A — หลุดแล้วต่อใหม่แบบเว้นระยะ:** รัน [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) แล้วปิด broker หรือเดินออกนอกระยะ **ผ่านเมื่อ:** จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้
+- **ลับ B — ค่าจริงผ่าน TLS โดยไม่มีรหัสในไฟล์:** ตั้งค่า CE ครั้งเดียวที่ TERMINAL ด้วย `tesaiot.config_set(...)` (ทาง B) แล้วรัน [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls) ไฟล์นี้อ่านค่าตั้งจากบอร์ด ไม่มีรหัสในโค้ด และใช้ลูกบิดแทนอุณหภูมิ **ผ่านเมื่อ:** จอขึ้น "ช่องเข้ารหัสพร้อม" และเลขส่งสำเร็จเดินขึ้น
+- **ลับ C — ส่งค่าจากอุปกรณ์ภาคสนามคาบ 2:** ใน `s02_field_watch.py` เปลี่ยน `print(report_line(...))` ที่นาฬิกา 4 เป็น `mqtt.publish("bento-esi/eva-<เลขโต๊ะ>/telemetry", ...)` ลอกส่วนต่อ broker มาจาก [`aiot-s10-03-connect-and-publish`](https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish) **ผ่านเมื่อ:** จอรวมเห็น `state` ของบอร์ดเปลี่ยนตามเสียงทุก 3 วินาที
 
 ## 5. Design Thinking สัปดาห์นี้
 
@@ -205,7 +205,7 @@ s04 | ด่าน _ | มั่นใจ _/5 | ติด: ____________ | ต่
 | จอนิ่งนานตอนต่อ | `wifi.connect()` บล็อกได้ถึงราว 85 วินาที ป้ายต้องขึ้นก่อนบรรทัดนั้น |
 | ต่อ broker ไม่ได้ / บอร์ดค้างนาน | สะกด `broker.hivemq.com` ให้ถูก และ Wi-Fi ต้องออกเน็ตได้ broker สาธารณะบางช่วงไม่ตอบ ให้ลองใหม่ (ตัวสำรอง `test.mosquitto.org` ใช้เมื่อโค้ชประกาศ) |
 | `TypeError` ที่ `mqtt.connect` | ใช้ `username=` และ `password=` ไม่ใช่ `user=` |
-| เพื่อนกับเราหลุดสลับกันไปมา | `client_id` ซ้ำกัน ใส่เลขโต๊ะ หรือใช้ตัวท้ายสุ่มแบบ `aiot-s10-04-subscribe-command` |
+| เพื่อนกับเราหลุดสลับกันไปมา | `client_id` ซ้ำกัน ใส่เลขโต๊ะ หรือใช้ตัวท้ายสุ่มแบบ [`aiot-s10-04-subscribe-command`](https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command) |
 | publish แล้วฝั่งรับไม่เห็น | ใส่ `+` หรือ `#` ใน topic ตอน publish หรือ subscribe ผิดชั้น เทียบตัวสะกดทีละชั้น |
 | `OSError` ตอน publish | บนบอร์ด ถ้ายังไม่ได้ต่อ publish จะโยน `OSError` ไม่ได้คืน False ให้ดักด้วย `try` |
 | ได้คำสั่งแต่ `json.loads` พัง | payload เป็น `bytes` ต้อง `.decode()` ก่อน ข้อความที่ไม่ใช่ JSON ต้องดัก `ValueError` |

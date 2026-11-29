@@ -70,7 +70,7 @@ ui.Panel(x=360, y=56, w=312, h=150, color=COL_CARD, min=COL_DIM, max=12,
          value=1)
 ui.Label("ส่งสำเร็จ (ครั้ง)", x=376, y=68, color=COL_DIM, value=20)
 seg_sent = ui.Seg7(text="0", x=376, y=100, w=160, h=80, color=COL_OK)
-lbl_port = ui.Label("พอร์ต %d · TLS" % TLS_PORT, x=20, y=224, color=COL_DIM,
+lbl_port = ui.Label("พอร์ต %d - TLS" % TLS_PORT, x=20, y=224, color=COL_DIM,
                     value=20)
 lbl_topic = ui.Label(TOPIC, x=20, y=256, color=COL_DIM, value=20)
 lbl_note = ui.Label(" ", x=20, y=300, color=COL_DIM, value=20)

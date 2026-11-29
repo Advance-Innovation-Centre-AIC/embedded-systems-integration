@@ -67,18 +67,18 @@
 
 ### ด่าน 2 อุปกรณ์ภาคสนามของฉัน (Eva Kit)
 - **เป้า:** Eva Kit ส่งค่าที่ไอเดียของเราต้องใช้ แทนค่าเดิมของไฟล์ตัวอย่าง
-- **เปิดตัวอย่าง:** `eva_field_node.py` ของตัวเองจากคาบ 6 (แบบ API จาก `aiot-s10-08-real-sensor-leaves-the-board`)
+- **เปิดตัวอย่าง:** `eva_field_node.py` ของตัวเองจากคาบ 6 (แบบ API จาก [`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board))
 - **ทำ:**
   1. แก้ `read_field()` ให้คืนค่าที่ไอเดียต้องใช้ เลือกจากของที่ Eva มีจริง: ลูกบิด (แทนเซนเซอร์ที่ยังไม่มี) แผ่นสัมผัสปุ่มหรือแถบเลื่อน ความเอียงหรือการสั่นจาก IMU หรือ **ผล Edge AI จากคาบ 3** (ส่งชื่อคลาสและ % ไม่ส่งค่าดิบ)
   2. ตั้งชื่อคีย์ใน JSON ให้สั้นและมีความหมาย ข้อความรวมไม่เกิน 255 ไบต์
   3. แก้ป้ายบนจอ Eva ให้บอกว่าวัดอะไร
   4. ส่งลงบอร์ด
 - **ผ่านเมื่อ:** จอ Eva ขึ้น **LIVE** ค่าบนจอ Eva ขยับตามสิ่งที่ทำกับบอร์ดจริง ตัวนับ "ส่งแล้ว n ครั้ง" เดินขึ้น และอธิบายได้ว่า `read_field()` อ่านอะไร มาจากเซนเซอร์ไหน
-- **บันไดช่วยเหลือ:** ① คีย์ของ `sensors.snapshot()`: `s["pot"]["percent"]` · `s["capsense"]["btn0"]` `["btn1"]` `["slider"]` · `s["bmi270"]["ax"]` `["ay"]` `["az"]` ② ผล AI: ดูฟังก์ชัน `poll_ai()` ใน `hmi-ai-machine-vibration` ที่อ่าน `edge_ai.result()` แล้วใช้ `r["label"]` ③ ถ้าแก้แล้วพัง กลับไปไฟล์คาบ 6 ที่รันได้ แล้วแก้ทีละบรรทัด
+- **บันไดช่วยเหลือ:** ① คีย์ของ `sensors.snapshot()`: `s["pot"]["percent"]` · `s["capsense"]["btn0"]` `["btn1"]` `["slider"]` · `s["bmi270"]["ax"]` `["ay"]` `["az"]` ② ผล AI: ดูฟังก์ชัน `poll_ai()` ใน [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) ที่อ่าน `edge_ai.result()` แล้วใช้ `r["label"]` ③ ถ้าแก้แล้วพัง กลับไปไฟล์คาบ 6 ที่รันได้ แล้วแก้ทีละบรรทัด
 
 ### ด่าน 3 ต่อครบสาย: จอหน้างานใช้คำของหน้างานฉัน
 - **เป้า:** reTerminal รับค่าจาก Eva ของตัวเองแบบ LIVE และใช้คำของหน้างานจริง
-- **เปิดตัวอย่าง:** `reterminal_panel.py` ของตัวเองจากคาบ 6 (แบบ API จาก `tiny-tank`)
+- **เปิดตัวอย่าง:** `reterminal_panel.py` ของตัวเองจากคาบ 6 (แบบ API จาก [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank))
 - **ทำ:**
   1. `listen()` อ่านคีย์ใหม่จากด่าน 2
   2. เปลี่ยนหัวจอ คำบอกสถานะ และเกณฑ์ `LOW` `HIGH` (หรือคลาสที่ต้องเตือน) ตามคนหน้างานของตัวเอง
@@ -135,11 +135,11 @@
 > เกณฑ์ข้อ 4 และ 5 รวมกัน 8 คะแนน มากกว่าข้อ 1 ที่ดูแค่ว่าระบบทำงาน
 
 ### ด่านลับ (ไม่บังคับ)
-- **ลับ A สองท่อจาก Eva:** Eva ส่งค่าเดียวกันอีกทางผ่าน **MQTTs** ด้วยโมดูล `tesaiot` แบบคาบ 4 (ดู `aiot-s11-07-real-reading-over-tls`) ขณะที่ reTerminal ยังรับทาง MQTT ธรรมดาในวงแลน
+- **ลับ A สองท่อจาก Eva:** Eva ส่งค่าเดียวกันอีกทางผ่าน **MQTTs** ด้วยโมดูล `tesaiot` แบบคาบ 4 (ดู [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls)) ขณะที่ reTerminal ยังรับทาง MQTT ธรรมดาในวงแลน
   **ผ่านเมื่อ:** โค้ชเห็นค่าเดียวกันทั้งบน reTerminal และปลายทาง TLS และนักกีฬาอธิบายได้ว่าทำไม reTerminal ไม่ใช้ TLS
-- **ลับ B ผล Edge AI ขึ้นจอหน้างาน:** Eva ส่งชื่อคลาสและ % จากโมเดลของคาบ 3 (แบบ `poll_ai()` ใน `hmi-ai-machine-vibration` หรือ `hmi-ai-cough-monitor`) reTerminal แสดงคลาสและเตือนเมื่อความมั่นใจต่ำว่า "ไม่แน่ใจ"
+- **ลับ B ผล Edge AI ขึ้นจอหน้างาน:** Eva ส่งชื่อคลาสและ % จากโมเดลของคาบ 3 (แบบ `poll_ai()` ใน [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) หรือ [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor)) reTerminal แสดงคลาสและเตือนเมื่อความมั่นใจต่ำว่า "ไม่แน่ใจ"
   **ผ่านเมื่อ:** จอ reTerminal เปลี่ยนตามผล AI จริงบน Eva และมีสถานะ "ไม่แน่ใจ"
-- **ลับ C PLC บนจอเดียวกัน:** เพิ่มค่าจาก PLC จำลองแบบ `modbus-tank-pump` 1 ค่าลงจอเดียวกับค่าจาก Eva
+- **ลับ C PLC บนจอเดียวกัน:** เพิ่มค่าจาก PLC จำลองแบบ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) 1 ค่าลงจอเดียวกับค่าจาก Eva
   **ผ่านเมื่อ:** จอเดียวแสดงทั้งค่าจาก MQTT และจาก Modbus พร้อมป้ายบอกว่าค่าไหนมาจากไหน
 
 ## 5. Design Thinking สัปดาห์นี้
