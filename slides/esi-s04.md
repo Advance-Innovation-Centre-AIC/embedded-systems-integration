@@ -784,7 +784,7 @@ reTerminal ไม่มีโมดูล `tesaiot` และ `mqtt.connect` ข
 <ol class="steps">
 <li><span>Scene → <b>เปลี่ยนระบบ</b> → <b>ถังน้ำเล็ก</b> → กดป้าย <b>เครื่องนี้เท่านั้น</b> → ตั้งรหัสลับแล้ว <b>แชร์ในเครือข่ายนี้</b></span></li>
 <li><span><b>ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย</b> → เปิด <b>โหมด TLS</b> แบบ server · พอร์ต TLS = พอร์ต MQTT + 7000 (1884 → 8884, 1883 → 8883) จดเลขที่ Scene แสดง</span></li>
-<li><span>กดป้าย แชร์แล้ว → <b>จับคู่บอร์ด</b> ชื่อ <code>eva-&lt;เลขโต๊ะ&gt;</code> ติ๊ก <code>&lt;คำนำหน้า&gt;gateway/status</code> → สร้างรหัส → TERMINAL ของ Eva: <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP โน้ตบุ๊ก&gt;", 8090, timeout_ms=120000)</code> → กด <b>รับเข้า</b></span></li>
+<li><span>กดป้าย แชร์แล้ว → <b>จับคู่บอร์ด</b> ชื่อ <code>eva-&lt;เลขโต๊ะ&gt;</code> บทบาท <b>เซนเซอร์ (ส่งค่าอย่างเดียว)</b> → สร้างรหัส → TERMINAL ของ Eva: <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP โน้ตบุ๊ก&gt;", 8090, timeout_ms=120000)</code> → กด <b>รับเข้า</b></span></li>
 </ol>
 </div>
 </div>
@@ -806,7 +806,7 @@ SCENE_IP = ""          # IP โน้ตบุ๊กที่เปิด Scene
 TLS_PORT = 8884        # ใช้เลขที่ Scene แสดง
 PREFIX = "tiny/"       # คัดลอกจากแผงต่อบอร์ด
 DESK = "00"            # เลขโต๊ะ 2 หลัก
-TOPIC = PREFIX + "gateway/status"
+TOPIC = PREFIX + "dev/" + DEVICE + "/telemetry"  # พื้นที่ของบอร์ดเอง
 if not (hasattr(mqtt, "paired") and mqtt.paired()):  # ①
     show_link("LOST")
 ok = mqtt.connect(SCENE_IP, TLS_PORT, client_id=None, tls=True)  # ②
@@ -816,7 +816,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 <div class="boss">
 
 **4)** เปิด `examples/s04_scene_tls_publish.py` แก้ `SCENE_IP` `TLS_PORT` `PREFIX` `DESK` แล้ว Program to Device **5)** ตอบสามข้อลงใบงาน
-**ผ่านเมื่อ:** จอ Eva Kit ขึ้น **LIVE** พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น `gateway/status` จาก `eva-<เลขโต๊ะ>` และตอบครบสามข้อ
+**ผ่านเมื่อ:** จอ Eva Kit ขึ้น **LIVE** พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น `tiny/dev/eva-<เลขโต๊ะ>/telemetry` และตอบครบสามข้อ · ส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที
 
 </div>
 

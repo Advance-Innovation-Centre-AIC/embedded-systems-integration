@@ -9,11 +9,14 @@
 #           s06 eva_field_node.py (ป้าย SIM/LIVE/LOST, ต่อใหม่ทุก 10 วินาที)
 # ก่อนรัน : 1) Scene เปิดระบบ "ถังน้ำเล็ก" และแชร์ในเครือข่ายแล้ว
 #           2) จับคู่ Eva Kit กับ Scene แล้ว (mqtt.pair ที่ TERMINAL, กด รับเข้า)
-#              ตอนจับคู่ติ๊กหัวข้อ <คำนำหน้า>gateway/status
+#              ชื่อบอร์ด eva-<DESK> บทบาท เซนเซอร์ (ส่งค่าอย่างเดียว)
 #           3) Scene เปิดโหมด TLS แบบ server ที่ ตั้งค่า > การเชื่อมต่อ > ความปลอดภัย
-# ทำอะไร : อ่านลูกบิด POTEN ส่ง JSON ไป PREFIX + "gateway/status" ทุก 5 วินาที
+# ทำอะไร : อ่านลูกบิด POTEN ส่ง JSON ไป PREFIX + "dev/eva-<DESK>/telemetry" ทุก 5 วินาที
+#           (บอร์ดที่จับคู่ส่งได้เฉพาะในพื้นที่ของตัวเอง <คำนำหน้า>dev/<ชื่อบอร์ด>/...
+#           ส่งนอกพื้นที่นี้ Scene ตัดการเชื่อมต่อทันที)
 # Wi-Fi  : บอร์ดต่อ Wi-Fi จากการ์ด Wi-Fi Setting ไม่มีชื่อวงหรือรหัสในไฟล์นี้
 # กับดัก : TLS ทำให้คนกลางอ่านไม่ได้ ไม่ได้ทำให้ค่าที่วัดถูกขึ้น
+#           ต่อ TLS ได้แต่หลุดทุกครั้งที่ส่ง = หัวข้ออยู่นอกพื้นที่ของบอร์ด
 
 import json
 import time
@@ -38,7 +41,7 @@ READ_MS = 200
 RETRY_MS = 10000             # ต่อไม่ได้: ลองใหม่ทุก 10 วินาที
 
 DEVICE = "eva-" + DESK
-TOPIC = PREFIX + "gateway/status"   # หัวข้อที่ติ๊กไว้ตอนจับคู่
+TOPIC = PREFIX + "dev/" + DEVICE + "/telemetry"   # พื้นที่ของบอร์ดเอง
 
 COL_TEXT, COL_DIM = 0xE8EAED, 0x9AA3AF
 COL_CARD = 0x171B22
@@ -84,7 +87,7 @@ def show_link(state):        # SIM / LIVE / LOST บนจอเสมอ
 
 
 # ---- 4) โปรแกรมหลัก ----
-L = {"on": False, "tried": 0, "n": 0}
+L = {"on": False, "tried": 0, "n": 0, "topic": TOPIC}
 
 
 def link():
@@ -100,6 +103,10 @@ def link():
         show_link("LOST")
         lbl_note.text("ยังไม่จับคู่กับ Scene: ทำขั้นจับคู่ก่อน")
         return
+    p = mqtt.paired()            # ใช้ชื่อที่จับคู่จริง ถ้าไม่ตรงกับ DESK Scene จะตัด
+    if type(p) is dict and p.get("device_id"):
+        L["topic"] = PREFIX + "dev/" + p["device_id"] + "/telemetry"
+        lbl_topic.text(L["topic"])
     lbl_note.text("กำลังต่อ " + SCENE_IP + " แบบ TLS")
     ui.poll()                    # connect บล็อกได้ ให้ป้ายขึ้นก่อน
     try:
@@ -122,7 +129,7 @@ def send(level):
         return
     payload = json.dumps({"board": DEVICE, "n": L["n"] + 1, "level": level})
     try:
-        mqtt.publish(TOPIC, payload)
+        mqtt.publish(L["topic"], payload)
         L["n"] += 1
         seg_sent.text(str(L["n"]))
     except OSError:              # สายหลุดกลางทาง: จอต้องบอก

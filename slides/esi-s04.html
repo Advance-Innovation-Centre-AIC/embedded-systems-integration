@@ -571,7 +571,7 @@ mqtt.subscribe(TOPIC_ECHO)     <span class="hljs-comment"># ฟัง topic ข�
 <ol class="steps">
 <li><span>Scene → <b>เปลี่ยนระบบ</b> → <b>ถังน้ำเล็ก</b> → กดป้าย <b>เครื่องนี้เท่านั้น</b> → ตั้งรหัสลับแล้ว <b>แชร์ในเครือข่ายนี้</b></span></li>
 <li><span><b>ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย</b> → เปิด <b>โหมด TLS</b> แบบ server · พอร์ต TLS = พอร์ต MQTT + 7000 (1884 → 8884, 1883 → 8883) จดเลขที่ Scene แสดง</span></li>
-<li><span>กดป้าย แชร์แล้ว → <b>จับคู่บอร์ด</b> ชื่อ <code>eva-&lt;เลขโต๊ะ&gt;</code> ติ๊ก <code>&lt;คำนำหน้า&gt;gateway/status</code> → สร้างรหัส → TERMINAL ของ Eva: <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP โน้ตบุ๊ก&gt;", 8090, timeout_ms=120000)</code> → กด <b>รับเข้า</b></span></li>
+<li><span>กดป้าย แชร์แล้ว → <b>จับคู่บอร์ด</b> ชื่อ <code>eva-&lt;เลขโต๊ะ&gt;</code> บทบาท <b>เซนเซอร์ (ส่งค่าอย่างเดียว)</b> → สร้างรหัส → TERMINAL ของ Eva: <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP โน้ตบุ๊ก&gt;", 8090, timeout_ms=120000)</code> → กด <b>รับเข้า</b></span></li>
 </ol>
 </div>
 </div>
@@ -590,7 +590,7 @@ SCENE_IP = <span class="hljs-string">&quot;&quot;</span>          <span class="h
 TLS_PORT = <span class="hljs-number">8884</span>        <span class="hljs-comment"># ใช้เลขที่ Scene แสดง</span>
 PREFIX = <span class="hljs-string">&quot;tiny/&quot;</span>       <span class="hljs-comment"># คัดลอกจากแผงต่อบอร์ด</span>
 DESK = <span class="hljs-string">&quot;00&quot;</span>            <span class="hljs-comment"># เลขโต๊ะ 2 หลัก</span>
-TOPIC = PREFIX + <span class="hljs-string">&quot;gateway/status&quot;</span>
+TOPIC = PREFIX + <span class="hljs-string">&quot;dev/&quot;</span> + DEVICE + <span class="hljs-string">&quot;/telemetry&quot;</span>  <span class="hljs-comment"># พื้นที่ของบอร์ดเอง</span>
 <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> (<span class="hljs-built_in">hasattr</span>(mqtt, <span class="hljs-string">&quot;paired&quot;</span>) <span class="hljs-keyword">and</span> mqtt.paired()):  <span class="hljs-comment"># ①</span>
     show_link(<span class="hljs-string">&quot;LOST&quot;</span>)
 ok = mqtt.connect(SCENE_IP, TLS_PORT, client_id=<span class="hljs-literal">None</span>, tls=<span class="hljs-literal">True</span>)  <span class="hljs-comment"># ②</span>
@@ -598,7 +598,7 @@ mqtt.publish(TOPIC, payload)                         <span class="hljs-comment">
 </code></pre>
 <div class="boss">
 <p><strong>4)</strong> เปิด <code>examples/s04_scene_tls_publish.py</code> แก้ <code>SCENE_IP</code> <code>TLS_PORT</code> <code>PREFIX</code> <code>DESK</code> แล้ว Program to Device <strong>5)</strong> ตอบสามข้อลงใบงาน<br />
-<strong>ผ่านเมื่อ:</strong> จอ Eva Kit ขึ้น <strong>LIVE</strong> พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น <code>gateway/status</code> จาก <code>eva-&lt;เลขโต๊ะ&gt;</code> และตอบครบสามข้อ</p>
+<strong>ผ่านเมื่อ:</strong> จอ Eva Kit ขึ้น <strong>LIVE</strong> พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น <code>tiny/dev/eva-&lt;เลขโต๊ะ&gt;/telemetry</code> และตอบครบสามข้อ · ส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที</p>
 </div>
 </div>
 </div>
