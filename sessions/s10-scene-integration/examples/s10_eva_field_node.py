@@ -51,6 +51,9 @@ if not BROKER:  # SCENE_IP ว่าง: ไม่ต่อ (IP ที่ไม�
 
 # ---- 1) ตั้งค่า (แก้ได้) ----
 DEVICE = "eva-07"            # ชื่อบอร์ดของฉัน (ใช้เลขโต๊ะ ห้ามใช้ชื่อจริงหรือรหัสประจำตัว)
+SCENE_TLS = False            # True เมื่อ Scene เปิดโหมด TLS ของโบรกเกอร์ (ดูหน้าตั้งค่า)
+# Eva Kit ก่อน 1.13.2 ที่จับคู่ตอน Scene เปิด TLS ต้องตั้ง True
+#   ไม่อย่างนั้นรหัสผ่านวิ่งทางพอร์ตธรรมดา · 1.13.2 ขึ้นไปบอร์ดต่อ TLS ให้เอง
 CLIENT = PREFIX[:-1] + "-" + DEVICE   # เช่น elder-eva-07 (ไม่เกิน 23 ตัว)
 VALUE_KEY = "level"          # ชื่อคีย์ใน JSON ตัวพิมพ์เล็ก เช่น level vib_rms do_mgl
 VALUE_TH = "ค่าที่วัด"         # ชื่อบนจอ ใช้คำของหน้างาน
@@ -213,7 +216,10 @@ def link():  # ต่อ broker (ไม่ติด: ลองใหม่ทุ
             make_topics(L["who"])
             show(head, "head", "อุปกรณ์หน้างาน " + L["who"])   # หัวจอบอกชื่อที่จับคู่จริง
             show(topic_lbl, "topic", T["tele"])
-        L["on"] = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)
+        if p and SCENE_TLS:  # TLS ด้วย host พอร์ต และ CA ที่ได้ตอนจับคู่
+            L["on"] = mqtt.connect(tls=True)
+        else:
+            L["on"] = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)
         if L["on"]:
             mqtt.subscribe(T["cmd"])   # หัวข้อเดียว ไม่ใช้ wildcard
             listen()
@@ -222,6 +228,10 @@ def link():  # ต่อ broker (ไม่ติด: ลองใหม่ทุ
     except OSError:          # ไม่มี Wi-Fi หรือ broker ไม่ตอบ
         L["on"] = False
         L["live"] = False
+    except ValueError:       # tls=True ใช้ได้เฉพาะกับ Scene ที่จับคู่ไว้
+        L["on"] = False
+        L["live"] = False
+        show(note, "note", "TLS ใช้ได้หลังจับคู่กับ Scene เท่านั้น")
 
 
 def publish(topic, obj):  # ส่งเมื่อมีลิงก์ และยาวไม่เกิน MAX_B
