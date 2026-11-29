@@ -133,6 +133,12 @@ section > header a { display:inline-flex; align-items:center; gap:.35em; font-si
 section > header a::before { content:"\2190"; font-weight:700; }
 section > header a:hover { background:#124e78; color:#fff; }
 section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+/* ---- ดูเพิ่ม: วิดีโอสั้น ---- */
+.vid{display:flex;gap:14px;align-items:flex-start;background:#f3f6fb;border:1px solid #d6deea;border-radius:10px;padding:8px 10px;margin:.25em 0}
+.vid iframe{flex:0 0 auto;border-radius:6px}
+.vid div{font-size:.6em;line-height:1.35;min-width:0}
+.vid p{margin:.15em 0}
+.vid b{font-size:1.05em}
 </style>
 
 <!-- _class: cover -->
@@ -548,6 +554,30 @@ Embedded Systems Integration · คาบ 14 / 14
 </div>
 
 ---
+
+<!-- videos:begin -->
+## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/Cxl_3ANnE0A" title="Stephen Lead - how to give a kick-ass demo" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Stephen Lead - how to give a kick-ass demo</b><br>ช่อง Ignite Sydney · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=Cxl_3ANnE0A" target="_blank" rel="noopener">youtube.com/watch?v=Cxl_3ANnE0A</a></p>
+<p><b>ดูอะไร:</b> ดูว่าการสาธิตที่ดีเล่าเรื่องจากปัญหาของผู้ใช้ ไม่ใช่ไล่ฟีเจอร์</p>
+<p><b>ดูแล้วตอบ:</b> ใน 5 นาทีของเรา ภาพแรกที่กรรมการเห็นคืออะไร และมันบอกปัญหาของใครชัดพอไหม</p>
+</div>
+</div>
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/pQnOBHNKlgs" title="How Pitching Investors is Different Than Pitching Customers - Michael Seibel" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>How Pitching Investors is Different Than Pitching Customers - Michael Seibel</b><br>ช่อง Y Combinator · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=pQnOBHNKlgs" target="_blank" rel="noopener">youtube.com/watch?v=pQnOBHNKlgs</a></p>
+<p><b>ดูอะไร:</b> ฟังว่าผู้ฟังต่างกลุ่มอยากรู้คนละเรื่อง การเล่าต้องเปลี่ยนตาม</p>
+<p><b>ดูแล้วตอบ:</b> กรรมการ Demo Day อยากรู้อะไรจากเรา ต่างจากผู้ใช้หน้างานอย่างไร</p>
+</div>
+</div>
+
+---
+
+<!-- videos:end -->
 
 <!-- _class: sec -->
 

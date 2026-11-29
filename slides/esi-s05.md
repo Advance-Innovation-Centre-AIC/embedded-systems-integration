@@ -133,6 +133,12 @@ section > header a { display:inline-flex; align-items:center; gap:.35em; font-si
 section > header a::before { content:"\2190"; font-weight:700; }
 section > header a:hover { background:#124e78; color:#fff; }
 section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+/* ---- ดูเพิ่ม: วิดีโอสั้น ---- */
+.vid{display:flex;gap:14px;align-items:flex-start;background:#f3f6fb;border:1px solid #d6deea;border-radius:10px;padding:8px 10px;margin:.25em 0}
+.vid iframe{flex:0 0 auto;border-radius:6px}
+.vid div{font-size:.6em;line-height:1.35;min-width:0}
+.vid p{margin:.15em 0}
+.vid b{font-size:1.05em}
 </style>
 
 <!-- _class: cover -->
@@ -981,6 +987,43 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="no">แก้ระหว่างบรรทัดเครื่องหมายแล้วหาย: ส่วนนั้น Studio ดูแล ย้ายไปแก้ใน Studio หรือนอกเครื่องหมาย</div>
 
 ---
+
+<!-- videos:begin -->
+## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/5GEvFF8pGlc" title="What is High-Performance HMI?" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>What is High-Performance HMI?</b><br>ช่อง RealPars · ราว 10 นาที<br><a href="https://www.youtube.com/watch?v=5GEvFF8pGlc" target="_blank" rel="noopener">youtube.com/watch?v=5GEvFF8pGlc</a></p>
+<p><b>ดูอะไร:</b> สังเกตว่าจอที่ดีใช้สีเทาเป็นพื้น แล้วเก็บสีเด่นไว้ให้สิ่งที่ผิดปกติ</p>
+<p><b>ดูแล้วตอบ:</b> ถ้าจอ reTerminal ของเรามีสีสดทุกปุ่ม คนหน้างานจะเห็นสัญญาณเตือนได้ช้าลงเพราะอะไร</p>
+</div>
+</div>
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/HCrCrpF7mUo" title="High-Performance HMI Design Basics" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>High-Performance HMI Design Basics</b><br>ช่อง RealPars · ราว 8 นาที<br><a href="https://www.youtube.com/watch?v=HCrCrpF7mUo" target="_blank" rel="noopener">youtube.com/watch?v=HCrCrpF7mUo</a></p>
+<p><b>ดูอะไร:</b> ดูว่าการจัดลำดับข้อมูลบนจอ ช่วยให้คนมองแล้วรู้สถานะได้ในไม่กี่วินาที</p>
+<p><b>ดูแล้วตอบ:</b> บนจอของเรา สิ่งไหนต้องเห็นเป็นอย่างแรกใน 3 วินาที และวางไว้ตรงไหน</p>
+</div>
+</div>
+
+---
+
+## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (2/2)
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/nX-tG7l99jo" title="reTerminal | The Next Generation of Human Machine Interface with You" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>reTerminal | The Next Generation of Human Machine Interface with You</b><br>ช่อง Seeed Studio · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=nX-tG7l99jo" target="_blank" rel="noopener">youtube.com/watch?v=nX-tG7l99jo</a></p>
+<p><b>ดูอะไร:</b> ดูตัวเครื่องจริง ปุ่ม จอ และพอร์ตรอบตัว ก่อนเราเริ่มเขียนจอ</p>
+<p><b>ดูแล้วตอบ:</b> ปุ่มจริงด้านล่างจอ reTerminal เหมาะกับคำสั่งแบบไหนมากกว่าการแตะจอ</p>
+</div>
+</div>
+
+---
+
+<!-- videos:end -->
 
 ## สรุปหลังเกม (5 นาที)
 

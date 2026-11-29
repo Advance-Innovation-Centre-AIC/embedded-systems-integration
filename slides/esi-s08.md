@@ -133,6 +133,12 @@ section > header a { display:inline-flex; align-items:center; gap:.35em; font-si
 section > header a::before { content:"\2190"; font-weight:700; }
 section > header a:hover { background:#124e78; color:#fff; }
 section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+/* ---- ดูเพิ่ม: วิดีโอสั้น ---- */
+.vid{display:flex;gap:14px;align-items:flex-start;background:#f3f6fb;border:1px solid #d6deea;border-radius:10px;padding:8px 10px;margin:.25em 0}
+.vid iframe{flex:0 0 auto;border-radius:6px}
+.vid div{font-size:.6em;line-height:1.35;min-width:0}
+.vid p{margin:.15em 0}
+.vid b{font-size:1.05em}
 </style>
 
 <!-- _class: cover -->
@@ -843,6 +849,43 @@ def send():           # ส่งสถานะไป Scene
 </div>
 
 ---
+
+<!-- videos:begin -->
+## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/2hnoGo27uf8" title="What is a Digital Twin?" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>What is a Digital Twin?</b><br>ช่อง IBM Technology · ราว 7 นาที<br><a href="https://www.youtube.com/watch?v=2hnoGo27uf8" target="_blank" rel="noopener">youtube.com/watch?v=2hnoGo27uf8</a></p>
+<p><b>ดูอะไร:</b> ดูว่า digital twin คือของเสมือนที่รับข้อมูลจากของจริงและเปลี่ยนตามไปด้วย</p>
+<p><b>ดูแล้วตอบ:</b> BENTO Scene ในคาบนี้ใกล้เคียง digital twin ตรงไหน และยังต่างจากของจริงตรงไหน</p>
+</div>
+</div>
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/CeTfBwwy4p4" title="Digital Twins vs. Simulations – What’s the Difference?" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Digital Twins vs. Simulations – What’s the Difference?</b><br>ช่อง IMAGINiT Technologies · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=CeTfBwwy4p4" target="_blank" rel="noopener">youtube.com/watch?v=CeTfBwwy4p4</a></p>
+<p><b>ดูอะไร:</b> แยกให้ออกว่าการจำลองทดสอบหนึ่งสถานการณ์ ส่วน digital twin ตามของจริงตลอดเวลา</p>
+<p><b>ดูแล้วตอบ:</b> ทำไมเราควรลองเหตุขัดข้องในหน้างานจำลองก่อน แทนที่จะลองกับเครื่องจริง</p>
+</div>
+</div>
+
+---
+
+## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (2/2)
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/8vbf9MZMOCY" title="Hardware in the Loop Testing" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Hardware in the Loop Testing</b><br>ช่อง MATLAB · ราว 4 นาที<br><a href="https://www.youtube.com/watch?v=8vbf9MZMOCY" target="_blank" rel="noopener">youtube.com/watch?v=8vbf9MZMOCY</a></p>
+<p><b>ดูอะไร:</b> ดูว่าบอร์ดควบคุมตัวจริงคุยกับโรงงานจำลอง เหมือนต่อกับเครื่องจริง</p>
+<p><b>ดูแล้วตอบ:</b> ตอนส่งคำสั่งให้ปั๊มใน Scene เราจะเช็กอย่างไรว่าเครื่องทำตามจริง ไม่ใช่แค่ส่งออกไปแล้ว</p>
+</div>
+</div>
+
+---
+
+<!-- videos:end -->
 
 ## สรุปหลังเกม (5 นาที)
 

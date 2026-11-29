@@ -133,6 +133,12 @@ section > header a { display:inline-flex; align-items:center; gap:.35em; font-si
 section > header a::before { content:"\2190"; font-weight:700; }
 section > header a:hover { background:#124e78; color:#fff; }
 section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+/* ---- ดูเพิ่ม: วิดีโอสั้น ---- */
+.vid{display:flex;gap:14px;align-items:flex-start;background:#f3f6fb;border:1px solid #d6deea;border-radius:10px;padding:8px 10px;margin:.25em 0}
+.vid iframe{flex:0 0 auto;border-radius:6px}
+.vid div{font-size:.6em;line-height:1.35;min-width:0}
+.vid p{margin:.15em 0}
+.vid b{font-size:1.05em}
 </style>
 
 <!-- _class: cover -->
@@ -841,6 +847,43 @@ missions:
 </div>
 
 ---
+
+<!-- videos:begin -->
+## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/1JnchSrDH1M" title="Alarm Management Overview" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Alarm Management Overview</b><br>ช่อง Yokogawa: Industrial Automation · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=1JnchSrDH1M" target="_blank" rel="noopener">youtube.com/watch?v=1JnchSrDH1M</a></p>
+<p><b>ดูอะไร:</b> ฟังว่าสัญญาณเตือนที่มากเกินไปทำให้คนพลาดเรื่องสำคัญ</p>
+<p><b>ดูแล้วตอบ:</b> สัญญาณเตือนแต่ละอันบนจอของเรา บอกให้คนหน้างานทำอะไรต่อ ถ้าไม่มีคำตอบ ควรเป็นสัญญาณเตือนไหม</p>
+</div>
+</div>
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/KRP1hmwmsbI" title="Machine Safety: Banner Light Curtains Principles of Operations" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Machine Safety: Banner Light Curtains Principles of Operations</b><br>ช่อง Banner Engineering · ราว 4 นาที<br><a href="https://www.youtube.com/watch?v=KRP1hmwmsbI" target="_blank" rel="noopener">youtube.com/watch?v=KRP1hmwmsbI</a></p>
+<p><b>ดูอะไร:</b> ดูว่าลำแสงที่ถูกบังทำให้เครื่องหยุดทันที ก่อนมือคนจะถึงจุดอันตราย</p>
+<p><b>ดูแล้วตอบ:</b> เมื่อม่านแสงถูกบัง จอของเราต้องบอกอะไร และใครเป็นคนสั่งให้เครื่องกลับมาทำงานได้</p>
+</div>
+</div>
+
+---
+
+## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (2/2)
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/AWrz6hwF5eE" title="High-Performance HMI Colors | Palettes and Inspiration" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>High-Performance HMI Colors | Palettes and Inspiration</b><br>ช่อง RealPars · ราว 7 นาที<br><a href="https://www.youtube.com/watch?v=AWrz6hwF5eE" target="_blank" rel="noopener">youtube.com/watch?v=AWrz6hwF5eE</a></p>
+<p><b>ดูอะไร:</b> สังเกตว่าสีแต่ละสีมีความหมายเดียวทั้งจอ ไม่ใช้สีเตือนเพื่อความสวย</p>
+<p><b>ดูแล้วตอบ:</b> สถานะเตือนของเราใช้สี คำ และเสียงตรงกันทุกช่องทางแล้วหรือยัง ตรงไหนยังขัดกัน</p>
+</div>
+</div>
+
+---
+
+<!-- videos:end -->
 
 ## สรุปหลังเกม (5 นาที)
 

@@ -133,4 +133,10 @@ section > header a { display:inline-flex; align-items:center; gap:.35em; font-si
 section > header a::before { content:"\2190"; font-weight:700; }
 section > header a:hover { background:#124e78; color:#fff; }
 section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+/* ---- ดูเพิ่ม: วิดีโอสั้น ---- */
+.vid{display:flex;gap:14px;align-items:flex-start;background:#f3f6fb;border:1px solid #d6deea;border-radius:10px;padding:8px 10px;margin:.25em 0}
+.vid iframe{flex:0 0 auto;border-radius:6px}
+.vid div{font-size:.6em;line-height:1.35;min-width:0}
+.vid p{margin:.15em 0}
+.vid b{font-size:1.05em}
 </style>

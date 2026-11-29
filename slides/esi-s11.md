@@ -133,6 +133,12 @@ section > header a { display:inline-flex; align-items:center; gap:.35em; font-si
 section > header a::before { content:"\2190"; font-weight:700; }
 section > header a:hover { background:#124e78; color:#fff; }
 section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+/* ---- ดูเพิ่ม: วิดีโอสั้น ---- */
+.vid{display:flex;gap:14px;align-items:flex-start;background:#f3f6fb;border:1px solid #d6deea;border-radius:10px;padding:8px 10px;margin:.25em 0}
+.vid iframe{flex:0 0 auto;border-radius:6px}
+.vid div{font-size:.6em;line-height:1.35;min-width:0}
+.vid p{margin:.15em 0}
+.vid b{font-size:1.05em}
 </style>
 
 <!-- _class: cover -->
@@ -870,6 +876,43 @@ clearTimeout(S.pending.timer);
 </div>
 
 ---
+
+<!-- videos:begin -->
+## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/sFsRylCQblw" title="Progressive Web Apps in 100 Seconds // Build a PWA from Scratch" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Progressive Web Apps in 100 Seconds // Build a PWA from Scratch</b><br>ช่อง Fireship · ราว 8 นาที<br><a href="https://www.youtube.com/watch?v=sFsRylCQblw" target="_blank" rel="noopener">youtube.com/watch?v=sFsRylCQblw</a></p>
+<p><b>ดูอะไร:</b> ดูว่า manifest และ service worker ทำให้เว็บติดตั้งบนมือถือและเปิดได้แม้เน็ตไม่ดี</p>
+<p><b>ดูแล้วตอบ:</b> แอปผู้จัดการของเราต้องมีอะไรบ้าง จึงจะเพิ่มลงหน้าจอโทรศัพท์ได้เหมือนแอปทั่วไป</p>
+</div>
+</div>
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/pabKK_ZYI40" title="MQTT vs. WebSockets for IoT" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>MQTT vs. WebSockets for IoT</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=pabKK_ZYI40" target="_blank" rel="noopener">youtube.com/watch?v=pabKK_ZYI40</a></p>
+<p><b>ดูอะไร:</b> แยกให้ออกว่า WebSocket คือทางเชื่อม ส่วน MQTT คือภาษาที่คุยกันบนทางนั้น</p>
+<p><b>ดูแล้วตอบ:</b> ทำไมเบราว์เซอร์ต่อ broker ด้วย MQTT ธรรมดาไม่ได้ ต้องผ่าน WebSocket</p>
+</div>
+</div>
+
+---
+
+## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (2/2)
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/cTtc90jCULU" title="Usability Heuristic 1: Visibility of System Status" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Usability Heuristic 1: Visibility of System Status</b><br>ช่อง NNgroup · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=cTtc90jCULU" target="_blank" rel="noopener">youtube.com/watch?v=cTtc90jCULU</a></p>
+<p><b>ดูอะไร:</b> ดูว่าระบบที่ดีบอกผู้ใช้เสมอว่าตอนนี้เกิดอะไรขึ้น</p>
+<p><b>ดูแล้วตอบ:</b> ถ้าค่าบนแอปค้างมา 10 นาที แอปเราบอกผู้ใช้อย่างไรว่าค่านี้เก่าแล้ว</p>
+</div>
+</div>
+
+---
+
+<!-- videos:end -->
 
 ## สรุปหลังเกม (5 นาที)
 

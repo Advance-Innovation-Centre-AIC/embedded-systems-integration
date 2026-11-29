@@ -133,6 +133,12 @@ section > header a { display:inline-flex; align-items:center; gap:.35em; font-si
 section > header a::before { content:"\2190"; font-weight:700; }
 section > header a:hover { background:#124e78; color:#fff; }
 section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
+/* ---- ดูเพิ่ม: วิดีโอสั้น ---- */
+.vid{display:flex;gap:14px;align-items:flex-start;background:#f3f6fb;border:1px solid #d6deea;border-radius:10px;padding:8px 10px;margin:.25em 0}
+.vid iframe{flex:0 0 auto;border-radius:6px}
+.vid div{font-size:.6em;line-height:1.35;min-width:0}
+.vid p{margin:.15em 0}
+.vid b{font-size:1.05em}
 </style>
 
 <!-- _class: cover -->
@@ -690,6 +696,43 @@ Embedded Systems Integration · คาบ 13 / 14
 </div>
 
 ---
+
+<!-- videos:begin -->
+## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/dNy9GEXngoE" title="MQTT Last Will and Testament | MQTT Essentials Part 10" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>MQTT Last Will and Testament | MQTT Essentials Part 10</b><br>ช่อง HiveMQ · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=dNy9GEXngoE" target="_blank" rel="noopener">youtube.com/watch?v=dNy9GEXngoE</a></p>
+<p><b>ดูอะไร:</b> ดูว่า broker ประกาศแทนเราได้เมื่อบอร์ดหลุดไปโดยไม่ได้บอกลา</p>
+<p><b>ดูแล้วตอบ:</b> จอของเราจะรู้ได้อย่างไรว่าบอร์ดเงียบเพราะหลุด ไม่ใช่เพราะค่าไม่เปลี่ยน</p>
+</div>
+</div>
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/VbMKRb6SmX8" title="Watchdog Timer - What is it, and how to use it in MicroPython" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Watchdog Timer - What is it, and how to use it in MicroPython</b><br>ช่อง Kevin McAleer · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=VbMKRb6SmX8" target="_blank" rel="noopener">youtube.com/watch?v=VbMKRb6SmX8</a></p>
+<p><b>ดูอะไร:</b> ดูว่า watchdog รีเซ็ตบอร์ดเองเมื่อโปรแกรมค้าง ถ้าเราไม่ได้ป้อนมันตามเวลา</p>
+<p><b>ดูแล้วตอบ:</b> ในลูปของเรา เราควรป้อน watchdog ตรงไหน จึงจะจับอาการค้างได้จริง</p>
+</div>
+</div>
+
+---
+
+## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (2/2)
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/RZt9xdVh9Qk" title="What is Mutual TLS (mTLS)?" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>What is Mutual TLS (mTLS)?</b><br>ช่อง F5 DevCentral Community · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=RZt9xdVh9Qk" target="_blank" rel="noopener">youtube.com/watch?v=RZt9xdVh9Qk</a></p>
+<p><b>ดูอะไร:</b> สังเกตว่าใน mTLS ทั้งสองฝั่งต้องยื่นใบรับรองให้อีกฝั่งตรวจ</p>
+<p><b>ดูแล้วตอบ:</b> ถ้าใบรับรองของบอร์ดหมดอายุ broker จะทำอย่างไร และจอของเราควรบอกอะไร</p>
+</div>
+</div>
+
+---
+
+<!-- videos:end -->
 
 <!-- _class: sec -->
 

@@ -40,8 +40,9 @@ def deck(nn):
     html = md.with_suffix(".html")
     # Esc opens the slide overview only in decks built by marp-cli 4.2 or later
     overview = html.is_file() and "bespoke-marp-overview" in html.read_text(encoding="utf-8")
-    passed = ok_imgs >= MIN_IMAGES and anim >= 1 and trans and not broken and not dead and overview
-    print(f"s{nn} images={ok_imgs:>3} anim={anim:>2} transition={'yes' if trans else 'no '} overview={'yes' if overview else 'no '} broken={len(broken)} {'PASS' if passed else 'FAIL'}")
+    videos = len(re.findall(r"youtube\.com/embed/", text))  # "ดูเพิ่ม" slides: at least 2 short videos
+    passed = ok_imgs >= MIN_IMAGES and anim >= 1 and trans and not broken and not dead and overview and videos >= 2
+    print(f"s{nn} images={ok_imgs:>3} anim={anim:>2} transition={'yes' if trans else 'no '} overview={'yes' if overview else 'no '} videos={videos} broken={len(broken)} {'PASS' if passed else 'FAIL'}")
     if dead:
         print(f"     {dead} <animate> inside rect/circle/line: wrap the shape in <g> and animate the <g>")
     for b in broken:

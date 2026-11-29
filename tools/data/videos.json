@@ -1,0 +1,376 @@
+{
+  "00": [
+    {
+      "id": "jTeJxQFD8Ak",
+      "title": "What is MQTT | MQTT Essentials Part 1",
+      "author": "HiveMQ",
+      "minutes": 6,
+      "why_th": "ดูว่า broker นั่งอยู่ตรงกลาง แล้วผู้ส่งกับผู้รับไม่ต้องรู้จักกันเลย",
+      "ask_th": "ถ้าบอร์ดของเราส่งค่าอุณหภูมิขึ้น broker แล้วมีสามแอปอยากอ่าน บอร์ดต้องส่งกี่ครั้ง เพราะอะไร"
+    },
+    {
+      "id": "ReTtgzN-Dmc",
+      "title": "What is a PLC? (90 sec)",
+      "author": "RealPars",
+      "minutes": 2,
+      "why_th": "สังเกตวงจร อ่านอินพุต คิด สั่งเอาต์พุต ที่ PLC ทำซ้ำไม่หยุด",
+      "ask_th": "PLC ในหน้างานของเราทำหน้าที่อะไร และทำไมโรงงานยังไว้ใจ PLC มากกว่าบอร์ดทดลอง"
+    },
+    {
+      "id": "cj3h3Fb10QY",
+      "title": "What is JSON? (Explained in 5 minutes)",
+      "author": "Hostinger Academy",
+      "minutes": 6,
+      "why_th": "ดูว่า JSON คือคู่ชื่อกับค่า ที่ทั้งคนและโปรแกรมอ่านได้",
+      "ask_th": "ลองเขียนข้อความ JSON หนึ่งก้อนที่บอกชื่ออุปกรณ์ ค่าที่วัด และหน่วย ให้คนอื่นอ่านแล้วเข้าใจทันที"
+    }
+  ],
+  "01": [
+    {
+      "id": "ldYzbV0NDp8",
+      "title": "What is Design Thinking? | IDEO U",
+      "author": "IDEO U",
+      "minutes": 2,
+      "why_th": "ฟังว่า Design Thinking เริ่มจากคน ไม่ได้เริ่มจากเทคโนโลยี",
+      "ask_th": "ก่อนเลือกเซนเซอร์หรือบอร์ด เราต้องรู้อะไรเกี่ยวกับผู้ใช้หน้างานบ้าง"
+    },
+    {
+      "id": "l0iJ7P2OtkU",
+      "title": "Empathy",
+      "author": "IDEO.org",
+      "minutes": 1,
+      "why_th": "ดูว่าการเข้าใจผู้ใช้ทำได้ด้วยการไปเห็น ไปฟัง ไม่ใช่เดาเอาเอง",
+      "ask_th": "ถ้าได้คุยกับคนคุมเครื่องจักร 5 นาที คำถามแรกที่เราจะถามคืออะไร"
+    },
+    {
+      "id": "RfhgL6lJMj0",
+      "title": "IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง",
+      "author": "กสทช. / NBTC Thailand",
+      "minutes": 5,
+      "why_th": "เก็บภาพรวมว่าอุปกรณ์ เครือข่าย และแอป ต่อกันเป็นระบบ IoT ได้อย่างไร",
+      "ask_th": "ในระบบของคอร์สนี้ ชิ้นไหนคืออุปกรณ์หน้างาน ชิ้นไหนคือจอ HMI และชิ้นไหนคือแอปมือถือ"
+    }
+  ],
+  "02": [
+    {
+      "id": "IvU8m_30iK0",
+      "title": "What is Switch Bounce and How to Debounce – ATM | Digi-Key Electronics",
+      "author": "DigiKey",
+      "minutes": 3,
+      "why_th": "ดูกราฟตอนกดปุ่มครั้งเดียว แต่สัญญาณเด้งขึ้นลงหลายรอบ",
+      "ask_th": "ถ้าไม่ debounce ปุ่มบน Eva Kit กดครั้งเดียวอาจถูกนับเป็นกี่ครั้ง และจะกระทบงานเราอย่างไร"
+    },
+    {
+      "id": "GYd6gmAnNn4",
+      "title": "Temperature hysteresis",
+      "author": "Texas Instruments",
+      "minutes": 7,
+      "why_th": "สังเกตว่าเกณฑ์เปิดกับเกณฑ์ปิดแยกกัน เพื่อไม่ให้สถานะสลับไปมาตอนค่าอยู่ใกล้เส้น",
+      "ask_th": "ถ้าตั้งเตือนที่ค่าเดียวพอดี แล้วค่าลูกบิดสั่นอยู่แถวนั้น จะเกิดอะไรกับข้อความที่ส่งออกไป"
+    },
+    {
+      "id": "oq1fLK5vn-g",
+      "title": "Why MicroPython is a Game Changer for Embedded Engineers",
+      "author": "SparkFun Electronics",
+      "minutes": 8,
+      "why_th": "ดูว่า MicroPython ให้ลองโค้ดสดบนบอร์ดได้ทันที ไม่ต้องคอมไพล์ใหม่ทุกครั้ง",
+      "ask_th": "งานอ่านเซนเซอร์วันนี้ ส่วนไหนที่ลองใน REPL ก่อนจะช่วยให้เราหาเกณฑ์ได้เร็วขึ้น"
+    }
+  ],
+  "03": [
+    {
+      "id": "Y1qwcPqxkp0",
+      "title": "What is TinyML?",
+      "author": "Arm®",
+      "minutes": 6,
+      "why_th": "ดูว่าโมเดลเล็กพอจะรันบนไมโครคอนโทรลเลอร์ และตัดสินใจได้โดยไม่ต้องส่งข้อมูลดิบขึ้นเน็ต",
+      "ask_th": "ทำไมการตัดสินที่บอร์ดจึงช่วยเรื่องความเป็นส่วนตัวในห้องผู้สูงอายุ"
+    },
+    {
+      "id": "u3LdI00902o",
+      "title": "Understanding Thresholds in Machine Learning",
+      "author": "Science Buddies",
+      "minutes": 6,
+      "why_th": "สังเกตว่าการขยับเกณฑ์ความมั่นใจ ทำให้จับผิดน้อยลงแต่พลาดของจริงมากขึ้น",
+      "ask_th": "ถ้าโมเดลตอบว่าใช่ด้วยความมั่นใจ 0.55 เราควรตอบว่าใช่ ไม่ใช่ หรือไม่แน่ใจ และเพราะอะไร"
+    },
+    {
+      "id": "BApzsgq32mM",
+      "title": "How to Use Machine Learning for Predictive Maintenance",
+      "author": "RealPars",
+      "minutes": 6,
+      "why_th": "ดูว่าเครื่องจักรที่เริ่มเสียจะสั่นต่างจากเส้นฐานของตอนปกติ",
+      "ask_th": "บนบอร์ดของเรา เราจะเก็บเส้นฐานของการสั่นตอนปกติอย่างไร ก่อนตัดสินว่าผิดปกติ"
+    }
+  ],
+  "04": [
+    {
+      "id": "hvhtJORsE5Y",
+      "title": "MQTT QoS - Quality of Service | MQTT Essentials Part 7",
+      "author": "HiveMQ",
+      "minutes": 6,
+      "why_th": "ดูความต่างของ QoS 0, 1, 2 ว่าแต่ละระดับรับประกันอะไร และแลกกับอะไร",
+      "ask_th": "ข้อความสั่งหยุดปั๊มควรใช้ QoS ระดับไหน และข้อความค่าอุณหภูมิทุกวินาทีควรใช้ระดับไหน"
+    },
+    {
+      "id": "Ct5s4gXefn4",
+      "title": "MQTT Retained messages | MQTT Essentials Part 9",
+      "author": "HiveMQ",
+      "minutes": 5,
+      "why_th": "สังเกตว่าผู้รับที่เพิ่งต่อเข้ามา ได้ค่าล่าสุดทันทีโดยไม่ต้องรอรอบถัดไป",
+      "ask_th": "หัวข้อไหนในระบบเราควรตั้ง retain และหัวข้อไหนไม่ควร"
+    },
+    {
+      "id": "j9QmMEWmcfo",
+      "title": "SSL, TLS, HTTPS Explained",
+      "author": "ByteByteGo",
+      "minutes": 6,
+      "why_th": "ดูขั้นตอนที่ใบรับรองและ CA ช่วยยืนยันว่าเราคุยกับเซิร์ฟเวอร์ตัวจริง",
+      "ask_th": "ตอนบอร์ดต่อ MQTTs กับ broker บอร์ดเช็กอะไรก่อนจะเชื่อว่าเป็น broker ตัวจริง"
+    }
+  ],
+  "05": [
+    {
+      "id": "5GEvFF8pGlc",
+      "title": "What is High-Performance HMI?",
+      "author": "RealPars",
+      "minutes": 10,
+      "why_th": "สังเกตว่าจอที่ดีใช้สีเทาเป็นพื้น แล้วเก็บสีเด่นไว้ให้สิ่งที่ผิดปกติ",
+      "ask_th": "ถ้าจอ reTerminal ของเรามีสีสดทุกปุ่ม คนหน้างานจะเห็นสัญญาณเตือนได้ช้าลงเพราะอะไร"
+    },
+    {
+      "id": "HCrCrpF7mUo",
+      "title": "High-Performance HMI Design Basics",
+      "author": "RealPars",
+      "minutes": 8,
+      "why_th": "ดูว่าการจัดลำดับข้อมูลบนจอ ช่วยให้คนมองแล้วรู้สถานะได้ในไม่กี่วินาที",
+      "ask_th": "บนจอของเรา สิ่งไหนต้องเห็นเป็นอย่างแรกใน 3 วินาที และวางไว้ตรงไหน"
+    },
+    {
+      "id": "nX-tG7l99jo",
+      "title": "reTerminal | The Next Generation of Human Machine Interface with You",
+      "author": "Seeed Studio",
+      "minutes": 2,
+      "why_th": "ดูตัวเครื่องจริง ปุ่ม จอ และพอร์ตรอบตัว ก่อนเราเริ่มเขียนจอ",
+      "ask_th": "ปุ่มจริงด้านล่างจอ reTerminal เหมาะกับคำสั่งแบบไหนมากกว่าการแตะจอ"
+    }
+  ],
+  "06": [
+    {
+      "id": "txi2p5_OjKU",
+      "title": "What is Modbus and How does it Work?",
+      "author": "RealPars",
+      "minutes": 9,
+      "why_th": "ดูภาพผู้ถามกับผู้ตอบ ว่าฝั่งผู้ถามต้องขอทุกครั้ง ฝั่งผู้ตอบไม่ส่งมาเอง",
+      "ask_th": "ใน Modbus TCP ของเรา reTerminal อยู่ฝั่งไหน และ PLC อยู่ฝั่งไหน"
+    },
+    {
+      "id": "8FYFai21JPA",
+      "title": "Modbus Data structure",
+      "author": "RealTimeAutomation",
+      "minutes": 10,
+      "why_th": "แยกให้ออกว่า coil, discrete input, input register และ holding register ต่างกันตรงไหน",
+      "ask_th": "ถ้าจะอ่านระดับน้ำในถัง และสั่งเปิดปั๊ม เราใช้ตารางไหนสำหรับแต่ละงาน"
+    },
+    {
+      "id": "kXxFv9N8ZB4",
+      "title": "สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video",
+      "author": "Factonation",
+      "minutes": 11,
+      "why_th": "คลิปภาษาไทย ทบทวนภาพรวม Modbus ครบในคลิปเดียว",
+      "ask_th": "เล่าให้เพื่อนฟังใน 3 ประโยคว่า Modbus ถามตอบกันอย่างไร โดยใช้ reTerminal กับ PLC ในหน้างานเราเป็นตัวอย่าง"
+    }
+  ],
+  "07": [
+    {
+      "id": "-Yicg2TTMPs",
+      "title": "Understanding State Machines, Part 1: What Are They?",
+      "author": "MATLAB",
+      "minutes": 3,
+      "why_th": "ดูว่าระบบอยู่ในสถานะเดียวเสมอ และเปลี่ยนสถานะเมื่อมีเหตุการณ์ตามเงื่อนไข",
+      "ask_th": "จอของเรามีสถานะอะไรบ้าง และเหตุการณ์ไหนพาจากสถานะหนึ่งไปอีกสถานะ"
+    },
+    {
+      "id": "yz4g87XapQ0",
+      "title": "Design Sprint Crazy 8s - Generate design ideas FAST",
+      "author": "AJ&Smart",
+      "minutes": 2,
+      "why_th": "ดูจังหวะแปดช่องในแปดนาที ที่เน้นจำนวนไอเดียก่อนความสวย",
+      "ask_th": "จากแปดไอเดียของเรา ข้อไหนใช้สิ่งที่ Eva Kit วัดได้จริง และตอบปัญหาผู้ใช้ได้ตรงที่สุด"
+    }
+  ],
+  "08": [
+    {
+      "id": "2hnoGo27uf8",
+      "title": "What is a Digital Twin?",
+      "author": "IBM Technology",
+      "minutes": 7,
+      "why_th": "ดูว่า digital twin คือของเสมือนที่รับข้อมูลจากของจริงและเปลี่ยนตามไปด้วย",
+      "ask_th": "BENTO Scene ในคาบนี้ใกล้เคียง digital twin ตรงไหน และยังต่างจากของจริงตรงไหน"
+    },
+    {
+      "id": "CeTfBwwy4p4",
+      "title": "Digital Twins vs. Simulations – What’s the Difference?",
+      "author": "IMAGINiT Technologies",
+      "minutes": 2,
+      "why_th": "แยกให้ออกว่าการจำลองทดสอบหนึ่งสถานการณ์ ส่วน digital twin ตามของจริงตลอดเวลา",
+      "ask_th": "ทำไมเราควรลองเหตุขัดข้องในหน้างานจำลองก่อน แทนที่จะลองกับเครื่องจริง"
+    },
+    {
+      "id": "8vbf9MZMOCY",
+      "title": "Hardware in the Loop Testing",
+      "author": "MATLAB",
+      "minutes": 4,
+      "why_th": "ดูว่าบอร์ดควบคุมตัวจริงคุยกับโรงงานจำลอง เหมือนต่อกับเครื่องจริง",
+      "ask_th": "ตอนส่งคำสั่งให้ปั๊มใน Scene เราจะเช็กอย่างไรว่าเครื่องทำตามจริง ไม่ใช่แค่ส่งออกไปแล้ว"
+    }
+  ],
+  "09": [
+    {
+      "id": "1JnchSrDH1M",
+      "title": "Alarm Management Overview",
+      "author": "Yokogawa: Industrial Automation",
+      "minutes": 3,
+      "why_th": "ฟังว่าสัญญาณเตือนที่มากเกินไปทำให้คนพลาดเรื่องสำคัญ",
+      "ask_th": "สัญญาณเตือนแต่ละอันบนจอของเรา บอกให้คนหน้างานทำอะไรต่อ ถ้าไม่มีคำตอบ ควรเป็นสัญญาณเตือนไหม"
+    },
+    {
+      "id": "KRP1hmwmsbI",
+      "title": "Machine Safety: Banner Light Curtains Principles of Operations",
+      "author": "Banner Engineering",
+      "minutes": 4,
+      "why_th": "ดูว่าลำแสงที่ถูกบังทำให้เครื่องหยุดทันที ก่อนมือคนจะถึงจุดอันตราย",
+      "ask_th": "เมื่อม่านแสงถูกบัง จอของเราต้องบอกอะไร และใครเป็นคนสั่งให้เครื่องกลับมาทำงานได้"
+    },
+    {
+      "id": "AWrz6hwF5eE",
+      "title": "High-Performance HMI Colors | Palettes and Inspiration",
+      "author": "RealPars",
+      "minutes": 7,
+      "why_th": "สังเกตว่าสีแต่ละสีมีความหมายเดียวทั้งจอ ไม่ใช้สีเตือนเพื่อความสวย",
+      "ask_th": "สถานะเตือนของเราใช้สี คำ และเสียงตรงกันทุกช่องทางแล้วหรือยัง ตรงไหนยังขัดกัน"
+    }
+  ],
+  "10": [
+    {
+      "id": "juq_l70Vg1w",
+      "title": "MQTT Topic Best Practices | MQTT Essentials Part 6",
+      "author": "HiveMQ",
+      "minutes": 6,
+      "why_th": "ดูหลักตั้งชื่อ topic เป็นลำดับชั้น ไม่มีช่องว่าง และไม่ขึ้นต้นด้วย /",
+      "ask_th": "ชื่อ topic ของทีมเราอ่านแล้วรู้ไหมว่ามาจากหน้างานไหน อุปกรณ์ไหน และเป็นค่าอะไร"
+    },
+    {
+      "id": "2EsrWOFPmc4",
+      "title": "MQTT Keep Alive And Client Takeover | MQTT Essentials Part 11",
+      "author": "HiveMQ",
+      "minutes": 6,
+      "why_th": "สังเกตว่า client id ซ้ำกันทำให้ตัวที่ต่อก่อนโดนเตะออก",
+      "ask_th": "ถ้าสองบอร์ดในห้องใช้ client id เดียวกัน อาการที่เราจะเห็นในแผงข้อความคืออะไร"
+    },
+    {
+      "id": "mmq4zAJjO-I",
+      "title": "MQTT 5: Request Response Pattern | MQTT 5 Essentials part 8",
+      "author": "HiveMQ",
+      "minutes": 5,
+      "why_th": "ดูรูปแบบส่งคำสั่งไปหัวข้อหนึ่ง แล้วรอคำตอบรับในอีกหัวข้อหนึ่ง",
+      "ask_th": "คำสั่งของเราจะรู้ได้อย่างไรว่าปลายทางรับแล้วและทำแล้ว ไม่ใช่แค่ส่งถึง broker"
+    }
+  ],
+  "11": [
+    {
+      "id": "sFsRylCQblw",
+      "title": "Progressive Web Apps in 100 Seconds // Build a PWA from Scratch",
+      "author": "Fireship",
+      "minutes": 8,
+      "why_th": "ดูว่า manifest และ service worker ทำให้เว็บติดตั้งบนมือถือและเปิดได้แม้เน็ตไม่ดี",
+      "ask_th": "แอปผู้จัดการของเราต้องมีอะไรบ้าง จึงจะเพิ่มลงหน้าจอโทรศัพท์ได้เหมือนแอปทั่วไป"
+    },
+    {
+      "id": "pabKK_ZYI40",
+      "title": "MQTT vs. WebSockets for IoT",
+      "author": "HiveMQ",
+      "minutes": 6,
+      "why_th": "แยกให้ออกว่า WebSocket คือทางเชื่อม ส่วน MQTT คือภาษาที่คุยกันบนทางนั้น",
+      "ask_th": "ทำไมเบราว์เซอร์ต่อ broker ด้วย MQTT ธรรมดาไม่ได้ ต้องผ่าน WebSocket"
+    },
+    {
+      "id": "cTtc90jCULU",
+      "title": "Usability Heuristic 1: Visibility of System Status",
+      "author": "NNgroup",
+      "minutes": 3,
+      "why_th": "ดูว่าระบบที่ดีบอกผู้ใช้เสมอว่าตอนนี้เกิดอะไรขึ้น",
+      "ask_th": "ถ้าค่าบนแอปค้างมา 10 นาที แอปเราบอกผู้ใช้อย่างไรว่าค่านี้เก่าแล้ว"
+    }
+  ],
+  "12": [
+    {
+      "id": "1hHMwLxN6EM",
+      "title": "Michael Seibel - How to Plan an MVP",
+      "author": "Y Combinator",
+      "minutes": 14,
+      "why_th": "ฟังว่า MVP คือของเล็กที่สุดที่ปล่อยให้คนลองได้เร็ว แล้วเรียนรู้จากเขา",
+      "ask_th": "ระดับ 1 ของเราตัดอะไรออกได้อีก โดยยังพิสูจน์ได้ว่าค่าผ่านครบ 4 ชิ้น"
+    },
+    {
+      "id": "n8MnoJyl3W4",
+      "title": "Usability Testing 101",
+      "author": "NNgroup",
+      "minutes": 2,
+      "why_th": "ดูว่าการทดสอบคือให้ผู้ใช้ทำงานจริง แล้วเราเฝ้าดูโดยไม่ช่วย",
+      "ask_th": "งานที่เราจะให้ผู้ใช้ลองทำกับ MVP ของเรา 1 งาน คืออะไร และเราจะดูอะไรระหว่างเขาทำ"
+    },
+    {
+      "id": "LKaCtvvhbcg",
+      "title": "Usability Test Facilitation: 6 Mistakes to Avoid",
+      "author": "NNgroup",
+      "minutes": 6,
+      "why_th": "สังเกตข้อผิดพลาดของผู้ทดสอบ เช่น บอกใบ้ หรือรีบอธิบายแทนผู้ใช้",
+      "ask_th": "ตอนผู้ใช้ติด เราควรพูดอะไร และไม่ควรพูดอะไร"
+    }
+  ],
+  "13": [
+    {
+      "id": "dNy9GEXngoE",
+      "title": "MQTT Last Will and Testament | MQTT Essentials Part 10",
+      "author": "HiveMQ",
+      "minutes": 5,
+      "why_th": "ดูว่า broker ประกาศแทนเราได้เมื่อบอร์ดหลุดไปโดยไม่ได้บอกลา",
+      "ask_th": "จอของเราจะรู้ได้อย่างไรว่าบอร์ดเงียบเพราะหลุด ไม่ใช่เพราะค่าไม่เปลี่ยน"
+    },
+    {
+      "id": "VbMKRb6SmX8",
+      "title": "Watchdog Timer - What is it, and how to use it in MicroPython",
+      "author": "Kevin McAleer",
+      "minutes": 5,
+      "why_th": "ดูว่า watchdog รีเซ็ตบอร์ดเองเมื่อโปรแกรมค้าง ถ้าเราไม่ได้ป้อนมันตามเวลา",
+      "ask_th": "ในลูปของเรา เราควรป้อน watchdog ตรงไหน จึงจะจับอาการค้างได้จริง"
+    },
+    {
+      "id": "RZt9xdVh9Qk",
+      "title": "What is Mutual TLS (mTLS)?",
+      "author": "F5 DevCentral Community",
+      "minutes": 2,
+      "why_th": "สังเกตว่าใน mTLS ทั้งสองฝั่งต้องยื่นใบรับรองให้อีกฝั่งตรวจ",
+      "ask_th": "ถ้าใบรับรองของบอร์ดหมดอายุ broker จะทำอย่างไร และจอของเราควรบอกอะไร"
+    }
+  ],
+  "14": [
+    {
+      "id": "Cxl_3ANnE0A",
+      "title": "Stephen Lead - how to give a kick-ass demo",
+      "author": "Ignite Sydney",
+      "minutes": 5,
+      "why_th": "ดูว่าการสาธิตที่ดีเล่าเรื่องจากปัญหาของผู้ใช้ ไม่ใช่ไล่ฟีเจอร์",
+      "ask_th": "ใน 5 นาทีของเรา ภาพแรกที่กรรมการเห็นคืออะไร และมันบอกปัญหาของใครชัดพอไหม"
+    },
+    {
+      "id": "pQnOBHNKlgs",
+      "title": "How Pitching Investors is Different Than Pitching Customers - Michael Seibel",
+      "author": "Y Combinator",
+      "minutes": 6,
+      "why_th": "ฟังว่าผู้ฟังต่างกลุ่มอยากรู้คนละเรื่อง การเล่าต้องเปลี่ยนตาม",
+      "ask_th": "กรรมการ Demo Day อยากรู้อะไรจากเรา ต่างจากผู้ใช้หน้างานอย่างไร"
+    }
+  ]
+}
