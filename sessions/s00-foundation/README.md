@@ -167,6 +167,7 @@ Scene ที่เพิ่งติดตั้งไม่ได้อยู�
 
 ```python
 mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)   # ของจริงครอบด้วย try: … except OSError:
+# Eva Kit ที่จับคู่ตอน Scene เปิด TLS (mqtt.paired()["tls_port"] ไม่ใช่ 0) ใช้ mqtt.connect(tls=True) แทน (คาบ 4 และคาบ 10)
 mqtt.subscribe(PREFIX + "tank")
 msg = mqtt.get_message()   # อ่านทันที: ได้ (topic, payload) หรือ None
 mqtt.subscribe(PREFIX + "pump/state")

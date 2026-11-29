@@ -384,7 +384,10 @@ link_id = <span class="hljs-literal">None</span> <span class="hljs-keyword">if</
 <span class="hljs-keyword">if</span> p <span class="hljs-keyword">and</span> <span class="hljs-built_in">type</span>(p) <span class="hljs-keyword">is</span> <span class="hljs-built_in">dict</span> <span class="hljs-keyword">and</span> p.get(<span class="hljs-string">&quot;device_id&quot;</span>):
     L[<span class="hljs-string">&quot;who&quot;</span>] = p[<span class="hljs-string">&quot;device_id&quot;</span>]     <span class="hljs-comment"># ② หัวข้อใช้ชื่อที่จับคู่</span>
     make_topics(L[<span class="hljs-string">&quot;who&quot;</span>])
-L[<span class="hljs-string">&quot;on&quot;</span>] = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)
+<span class="hljs-keyword">if</span> <span class="hljs-built_in">type</span>(p) <span class="hljs-keyword">is</span> <span class="hljs-built_in">dict</span> <span class="hljs-keyword">and</span> p.get(<span class="hljs-string">&quot;tls_port&quot;</span>):   <span class="hljs-comment"># จับคู่ตอน Scene เปิด TLS</span>
+    L[<span class="hljs-string">&quot;on&quot;</span>] = mqtt.connect(tls=<span class="hljs-literal">True</span>)       <span class="hljs-comment"># ห้ามส่งรหัสทางพอร์ตธรรมดา</span>
+<span class="hljs-keyword">else</span>:
+    L[<span class="hljs-string">&quot;on&quot;</span>] = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)
 <span class="hljs-keyword">if</span> L[<span class="hljs-string">&quot;on&quot;</span>]:
     mqtt.subscribe(T[<span class="hljs-string">&quot;cmd&quot;</span>])      <span class="hljs-comment"># หัวข้อเดียว ไม่ใช้ wildcard</span>
     listen()

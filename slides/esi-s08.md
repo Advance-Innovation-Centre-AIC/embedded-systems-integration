@@ -605,6 +605,7 @@ paired = hasattr(mqtt, "paired") and mqtt.paired()   # ①
 link_id = None if paired else CLIENT
 L["on"] = bool(BROKER) and mqtt.connect(BROKER, BROKER_PORT,
                                         client_id=link_id)
+# reTerminal 2.3.3: จับคู่ตอน Scene เปิด TLS แล้ว connect() ต่อ TLS ให้เอง
 if L["on"]:
     mqtt.subscribe(T_LINE)
     listen()          # ② อ่านก่อน subscribe ถัดไป

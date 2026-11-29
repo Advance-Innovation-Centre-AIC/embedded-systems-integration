@@ -509,7 +509,10 @@ link_id = None if p else CLIENT
 if p and type(p) is dict and p.get("device_id"):
     L["who"] = p["device_id"]     # ② หัวข้อใช้ชื่อที่จับคู่
     make_topics(L["who"])
-L["on"] = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)
+if type(p) is dict and p.get("tls_port"):   # จับคู่ตอน Scene เปิด TLS
+    L["on"] = mqtt.connect(tls=True)       # ห้ามส่งรหัสทางพอร์ตธรรมดา
+else:
+    L["on"] = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)
 if L["on"]:
     mqtt.subscribe(T["cmd"])      # หัวข้อเดียว ไม่ใช้ wildcard
     listen()

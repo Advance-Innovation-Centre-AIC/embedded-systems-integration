@@ -428,6 +428,7 @@ paired = <span class="hljs-built_in">hasattr</span>(mqtt, <span class="hljs-stri
 link_id = <span class="hljs-literal">None</span> <span class="hljs-keyword">if</span> paired <span class="hljs-keyword">else</span> CLIENT
 L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in">bool</span>(BROKER) <span class="hljs-keyword">and</span> mqtt.connect(BROKER, BROKER_PORT,
                                         client_id=link_id)
+<span class="hljs-comment"># reTerminal 2.3.3: จับคู่ตอน Scene เปิด TLS แล้ว connect() ต่อ TLS ให้เอง</span>
 <span class="hljs-keyword">if</span> L[<span class="hljs-string">&quot;on&quot;</span>]:
     mqtt.subscribe(T_LINE)
     listen()          <span class="hljs-comment"># ② อ่านก่อน subscribe ถัดไป</span>
