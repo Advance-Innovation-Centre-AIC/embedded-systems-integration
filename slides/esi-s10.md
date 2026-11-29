@@ -575,6 +575,8 @@ mqtt.publish(T_EVA_CMD, json.dumps({"cmd": "ack", "id": L["n"]}))
 
 <div class="no">ตัวอย่าง Edge AI ส่วนใหญ่ทดสอบใน Emulator เท่านั้น จอต้องบอก "ยังไม่มีผล" จนกว่าผลแรกจะมา และบอกที่มาทุกครั้ง</div>
 
+<div class="tip">สร้างหน้างานของทีมไว้แล้วในคาบ 9: ทำทุกด่านวันนี้บนหน้างานของทีมได้ ดูหน้า <b>ด่านทางเลือก</b> ก่อนเริ่มด่าน 2</div>
+
 ---
 
 ## ด่าน 1 อุ่นเครื่อง · ตรวจสัญญาของ IoT App ตัวเอง
@@ -598,6 +600,51 @@ mqtt.publish(T_EVA_CMD, json.dumps({"cmd": "ack", "id": L["n"]}))
 </div>
 
 <div class="tip">① topic ที่ต่อสตริงหลายชั้น ให้ <code>print()</code> ออกมาดู ② <code>PREFIX[:-1]</code> คือคำนำหน้าที่ตัด <code>/</code> ท้ายออก ③ ลอกรูปจากตารางสัญญา v0</div>
+
+---
+
+## ลองเล่น · บันทึกแล้วเปิดกลับมา คำนำหน้ายังเดิม
+
+<div class="play">
+<div>
+<div style="display:flex;gap:10px;align-items:flex-start">
+<div style="overflow:hidden;width:330px;height:197px;border-radius:10px;border:1px solid #cfd8dc;flex:none"><img src="img/guide/bs_pjmenu_b20.webp" alt="เมนูไฟล์ มีโปรเจกต์ Scene ใหม่ เปิด และเปิดล่าสุด" style="display:block;max-width:none;max-height:none;width:1800px;height:auto;margin:0 0 0 -690px;border:0;border-radius:0;filter:none"></div>
+<div style="overflow:hidden;width:300px;height:284px;border-radius:10px;border:1px solid #cfd8dc;flex:none"><img src="img/guide/bs_connect.webp" alt="แผงต่อบอร์ด คำนำหน้าหัวข้อ และกล่อง 5 บรรทัด" style="display:block;max-width:none;max-height:none;width:300px;height:auto;margin:-176px 0 0 0;border:0;border-radius:0;filter:none"></div>
+</div>
+<div class="credit">ภาพจาก BENTO Scene · ซ้าย: เมนูไฟล์ · ขวา: แผงต่อบอร์ดของเครื่องนี้ (คำนำหน้าและ 5 บรรทัด) · คู่มือฯ บทที่ 14 "ลองทำ 3 นาที"</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิดโปรเจกต์ของทีม (หรือ ถังน้ำของฉัน) → <b>B</b> → วางต้นไม้ 1 ต้น → <b>B</b></span></li>
+<li><span><b>Cmd+S</b></span></li>
+<li><span><b>เปลี่ยนระบบ</b> → ฟาร์มผัก</span></li>
+<li><span><b>ไฟล์ › เปิดล่าสุด</b> → เลือกโปรเจกต์เดิม</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ขึ้น <b>บันทึกโปรเจกต์แล้ว</b> · โปรเจกต์กลับมาพร้อมต้นไม้ และคำนำหน้าหัวข้อยังเป็นค่าเดิม โค้ดที่วาง 5 บรรทัดไว้จึงไม่ต้องแก้</div>
+</div>
+</div>
+
+---
+
+## ด่านทางเลือก (ก่อนด่าน 2) · ต้นแบบ v0 บนหน้างานของทีม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/guide/p7_machine-control_s7.webp" alt="โหมดสร้างของส่วนเครื่องจักรโรงงานของฉัน เลือกปั๊มลม AC-1 แผงเพิ่มอุปกรณ์ขึ้นที่มุมขวาล่าง" style="max-height:390px"></div>
+<div class="credit">ภาพจาก BENTO Scene · โหมดสร้างของ ส่วนเครื่องจักรโรงงานของฉัน เลือกปั๊มลม AC-1 แล้วแผง <b>เพิ่มอุปกรณ์</b> ขึ้นที่มุมขวาล่าง</div>
+</div>
+<div>
+<ol class="steps">
+<li><span><b>ไฟล์ › เปิดล่าสุด</b> → หน้างานของทีม → แชร์</span></li>
+<li><span><b>งานของฉัน:</b> กด <b>B</b> → วางชิ้นตรงจุดที่ Eva Kit แทน → <b>Enter</b> ตั้งชื่อให้มี <code>eva-07</code> → <b>Cmd+S</b></span></li>
+<li><span>ด่าน 2 ถึงบอสบนโปรเจกต์นี้: จับคู่ใหม่ · 5 บรรทัดใหม่ · client id เช่น <code>mytaq7k2-eva-07</code></span></li>
+<li><span>ภารกิจที่ต้องยังผ่าน = ภารกิจที่ติดมากับสำเนา</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> Eva Kit และ reTerminal อยู่ในรายการบอร์ดของหน้างานทีม · แถว <code>…device/eva-…/telemetry</code> มาจากบอร์ด · ชี้ชิ้นที่มีชื่อบอร์ดของตัวเองแล้วบอกได้ว่าแทนอะไร</div>
+</div>
+</div>
+
+<div class="tip">สแกนออเดอร์หรือแม่พิมพ์: Eva Kit ไม่มีโมเดลอ่าน QR · คาบ 11 ใช้กล้องมือถือใน Mobile App ส่งรหัสเข้า MQTT · วันนี้ใช้ลูกบิดหรือปุ่มแทน แล้วจดใน dt-4 ข้อ 4 ว่ายังปลอม</div>
 
 ---
 
@@ -718,6 +765,8 @@ mqtt.publish(T_EVA_CMD, json.dumps({"cmd": "ack", "id": L["n"]}))
 <figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="จอ heartbeat และ alert"><figcaption><b>ลับ 2</b> <span class="dev ret">reTerminal</span> รู้เมื่อ Eva เงียบ: ไม่มี telemetry เกิน 15 วินาที ขึ้น "Eva Kit ขาดการติดต่อ" (อิง <code>aiot-s12-04</code> และ <code>aiot-s12-05</code>)</figcaption></figure>
 <figure><img src="img/ex/aiot-s04-13-confirm-before-acting.webp" alt="จอสั่งของจริงต้องยืนยันก่อน"><figcaption><b>ลับ 3</b> คำสั่งที่สอง <code>{"cmd":"set","warn":60,"id":n}</code> พร้อมหน้าต่างยืนยันก่อนส่ง แสดงผลจาก <code>…/ack</code></figcaption></figure>
 </div>
+
+<div class="quest"><b class="lv">ลับ 4</b> ภารกิจของหน้างานเอง: ทำตามลับ 5 ของคาบ 9 บนหน้างานของทีม แล้วกด <b>เริ่ม</b> ขณะ Eva Kit ส่งค่าอยู่ ภารกิจต้องยังผ่าน</div>
 
 <div class="credit">ภาพจาก BENTO Emulator · hmi-ai-machine-vibration · aiot-s12-04-heartbeat-and-alert · aiot-s04-13-confirm-before-acting</div>
 

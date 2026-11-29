@@ -206,7 +206,9 @@ svg{flex:none}
 <li><div>เสียบไฟ reTerminal รอหน้า BENTO ขึ้น ตั้ง Wi-Fi และวันเวลาตามหน้าตั้งค่าครั้งแรก</div></li>
 <li><div>ติดตั้ง <b>BENTO Scene</b> บนโน้ตบุ๊กจากไฟล์ที่อาจารย์แจก (Mac และ Windows) ก่อนคาบ 4</div></li>
 <li><div>ตั้งชื่อบอร์ดด้วยเลขโต๊ะ <code>eva-07</code> <code>ret-07</code> ห้ามใช้ชื่อจริงหรือรหัสประจำตัว</div></li>
-</ol></div>
+</ol>
+<div class="note"><b>มี TESAIoT Dev Kit แทน Eva Kit?</b> หน้า Welcome เลือก <b>TESAIoT Dev Kit</b> แล้วเรียนตามได้ทุกคาบ ตัวอย่างที่ต้องสลับอยู่ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/DEVKIT_th.md">เส้นทาง Dev Kit</a></div>
+</div>
 <div class="card" style="--c:var(--app)"><h3 class="ct">ยังไม่มีบอร์ดอยู่ใกล้มือ</h3>
 <p class="ch">ตัวอย่าง Smart HMI และ Ambient รันใน <b>BENTO Emulator</b> ในเมนูของ BENTO IDE ได้เลยเมื่อเว้น <code>SCENE_IP</code> ว่าง จอจะขึ้นป้าย SIM และใช้ค่าจำลอง</p>
 <h3 class="ct" style="margin-top:8px">แก้ปัญหาเร็ว</h3>
@@ -218,8 +220,17 @@ svg{flex:none}
 
 <section class="block"><h2>เส้นทางการเรียน</h2>
 <p class="lead">ทุกคาบมีด่าน 1 ถึง 4 ด่านบอส และด่านลับ ระดับของวันนั้นคือด่านสูงสุดที่ผ่าน หลังคาบทำคลิปแนวตั้ง 2–3 นาทีอธิบายเรื่องที่เรียน ส่งในกลุ่มก่อนคาบถัดไป</p>
-<div class="phase"><h3>ช่วงที่ 1 · ค่ายฝึก</h3><p>คาบ 1–7 ปูพื้นและสร้างแอปตัวแรก</p></div>
+<div class="phase"><h3>ช่วงที่ 1 · ค่ายฝึก</h3><p>คาบ 0–7 ปูพื้นและสร้างแอปตัวแรก</p></div>
 <div class="grid">
+<article class="card" style="--c:var(--scene)">
+<a href="slides/esi-s00.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/guide/bs_window.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 0</span> ปูพื้นก่อนลงมือ: ภาพใหญ่ภาพเดียวกัน</h3>
+<p class="ch"><b class="dev">BENTO Scene</b> · จากคู่มือ BENTO Scene ส่วนที่ 1 · broker และ topic · publish/subscribe · JSON · PLC และ Modbus TCP · ปุ่มของ Scene และ BENTO IDE · ความปลอดภัยเบื้องต้น · ทำก่อนคาบ 1 ราว 1 ชั่วโมง</p>
+<div class="btns">
+<a class="btn" href="slides/esi-s00.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s00-foundation/README.md"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+</div>
+</article>
 <article class="card" style="--c:var(--ret)">
 <a href="slides/esi-s01.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-elder-care-scene-basic.webp" alt="" loading="lazy" width="640" height="360"></a>
 <h3 class="ct"><span class="no">คาบ 1</span> เปิดสนาม: บอร์ดสองตัวของเรา</h3>
@@ -389,6 +400,7 @@ svg{flex:none}
 <a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md"><b>คลิปแนวตั้ง</b><span>กติกา เกณฑ์ 10 คะแนน หัวข้อแต่ละสัปดาห์</span></a>
 <a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/tree/main/design-thinking"><b>Design Thinking</b><span>ใบงาน 5 ขั้น จาก Empathize ถึง Test</span></a>
 <a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/README_th.md"><b>สายอุตสาหกรรม</b><span>หน้างานใน BENTO Scene กับตัวอย่าง Smart HMI ของแต่ละสาย</span></a>
+<a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/DEVKIT_th.md"><b>เส้นทาง TESAIoT Dev Kit</b><span>เรียนทุกคาบด้วย Dev Kit แทน Eva Kit ตัวอย่างที่ต้องสลับ และของที่ Dev Kit เพิ่มให้</span></a>
 <a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/project/MVP_BRIEF_th.md"><b>โจทย์ MVP</b><span>ระดับ 1 ถึง 3 และลำดับการสาธิต</span></a>
 <a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/project/DEMO_DAY_SCORESHEET_th.md"><b>ใบให้คะแนน Demo Day</b><span>เกณฑ์ที่กรรมการใช้</span></a>
 <a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/project/USER_TEST_SCRIPT_th.md"><b>สคริปต์ทดสอบกับผู้ใช้</b><span>ใช้ในคาบ 12</span></a>

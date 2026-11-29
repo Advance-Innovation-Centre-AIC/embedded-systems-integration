@@ -7,7 +7,7 @@ them finds nothing, but https://ide.bentoedge.com/?example=<id> always opens the
 Usage: python3 tools/link_examples.py IDS_FILE
        IDS_FILE: one example id per line (the ids the live IDE can open)
 Rewrites `id` as [`id`](https://ide.bentoedge.com/?example=id) in sessions/*/README.md
-and tracks/README_th.md, outside code blocks and existing links. Safe to rerun.
+and tracks/*.md, outside code blocks and existing links. Safe to rerun.
 """
 import pathlib
 import re
@@ -20,7 +20,7 @@ BASE = "https://ide.bentoedge.com/?example="
 def main():
     ids = {ln.strip() for ln in open(sys.argv[1], encoding="utf-8") if ln.strip()}
     tick = re.compile(r"(?<!\[)`([a-z][a-z0-9-]+)`(?!\]\()")
-    files = sorted(ROOT.glob("sessions/*/README.md")) + [ROOT / "tracks" / "README_th.md"]
+    files = sorted(ROOT.glob("sessions/*/README.md")) + sorted(ROOT.glob("tracks/*.md"))
     total = 0
     for f in files:
         out, in_code, n = [], False, 0

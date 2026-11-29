@@ -556,6 +556,8 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 <div class="no">ไม่ใช้ทำด่าน: <code>hmi-industry-scene-mid</code> · <code>hmi-building-scene-mid</code> · <code>hmi-energy-scene-mid</code> · <code>hmi-cpap-scene-*</code> บนบอร์ดที่จับคู่ · <code>fail_safe_soil</code> เก็บไว้ด่านลับ</div>
 
+<div class="tip">หน้างานจริงไม่ตรงกับระบบไหนเลย: ทำด่าน 1–3 กับระบบที่ใกล้ที่สุด แล้วเลือก <b>ด่านทางเลือก</b> สร้างหน้างานของทีมเองแทนด่าน 4</div>
+
 ---
 
 ## ด่าน 1 อุ่นเครื่อง · ภารกิจแรกที่กรรมการตัดสิน
@@ -650,6 +652,62 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
+## ไม่มีระบบตรงกับหน้างาน? เริ่มจากสำเนาที่ใกล้ที่สุด
+
+<div class="trio anim-in">
+<figure><img src="img/guide/w7_31_track_farm.webp" alt="ระบบฟาร์มผัก มีบ่อน้ำ โรงสูบน้ำ ถังสูง และโรงคัดบรรจุ"><figcaption><b>บ่อเลี้ยงปลา</b> ← สำเนา<b>ฟาร์มผัก</b><br>+ เครื่องตีน้ำบ่อปลา · เครื่องให้อาหารปลา · ทุ่นวัดคุณภาพน้ำ</figcaption></figure>
+<figure><img src="img/guide/w7_35_track_shop.webp" alt="ระบบศูนย์กระจายสินค้าห้องเย็น มีห้องเย็น ลานโหลด และตู้ล็อกเกอร์พัสดุ"><figcaption><b>ร้านแพ็กของขาย</b> ← สำเนา<b>ศูนย์กระจายสินค้าห้องเย็น</b><br>+ โรงคัดบรรจุ · สายพานลำเลียง · เครื่องอ่านบาร์โค้ด</figcaption></figure>
+<figure><img src="img/guide/w7_30_track_factory.webp" alt="ระบบส่วนเครื่องจักรโรงงาน มีเครื่องอัดไฮดรอลิกหลังม่านแสงและเครื่องกัด CNC"><figcaption><b>ติดตามแม่พิมพ์ข้ามสถานี</b> ← สำเนา<b>ส่วนเครื่องจักรโรงงาน</b><br>+ เครื่องฉีดพลาสติก · เครื่องอ่าน RFID สถานีละตัว</figcaption></figure>
+</div>
+
+<div class="tip">สำเนาพาภารกิจและเหตุขัดข้องของต้นแบบมาด้วย ตัวอย่างระดับกลางของสายจึงยังใช้ได้ ส่วนฉากเปล่าต้องเริ่มเองทุกอย่าง</div>
+
+<div class="credit">ภาพจาก BENTO Scene · แนวคิดจากคู่มือ BENTO Scene บทที่ 11 สร้างโปรเจกต์ Scene ใหม่ และบทที่ 16 รวมทุกขั้น</div>
+
+---
+
+## ลองเล่น · สองสำเนาจากต้นแบบเดียว
+
+<div class="play">
+<div>
+<div class="shot tall"><img src="img/guide/p7_farm_s1.webp" alt="หน้าต่างสร้างโปรเจกต์ Scene ใหม่ ข้อ 1 เริ่มจาก ข้อ 2 อุตสาหกรรม ข้อ 3 ขนาด ข้อ 4 ชื่อ" style="max-height:390px"></div>
+<div class="credit">ภาพจาก BENTO Scene · หน้าต่างสร้างโปรเจกต์ Scene ใหม่ (ในภาพเลือกฉากเปล่า วันนี้เลือกข้อถัดลงมา) · คู่มือฯ บทที่ 11 "ลองทำ 3 นาที"</div>
+</div>
+<div>
+<ol class="steps">
+<li><span><b>ไฟล์ › โปรเจกต์ Scene ใหม่…</b> (Shift+Cmd+N)</span></li>
+<li><span><b>เริ่มจากระบบที่มีอยู่</b> → ถังน้ำเล็ก · ชื่อ ถังน้ำของฉัน / My Tank → <b>สร้าง</b></span></li>
+<li><span>จด<b>คำนำหน้าหัวข้อ</b>ในแผงต่อบอร์ด</span></li>
+<li><span>สร้างซ้ำด้วยค่าเดิม แล้วจดอีกครั้ง</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> คำนำหน้าขึ้นต้น <code>myta</code> ทั้งคู่ แต่ 4 ตัวท้ายไม่เหมือนกัน และมีไฟล์ <code>my-tank.bentoscene</code> กับ <code>my-tank-2.bentoscene</code> โปรเจกต์ใหม่จึงต้องได้ 5 บรรทัดใหม่ทุกครั้ง</div>
+</div>
+</div>
+
+---
+
+## ด่านทางเลือก (แทนด่าน 4) · สร้างหน้างานของทีมเอง
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/guide/p7_farm_s7.webp" alt="โหมดสร้าง เลือกบ่อน้ำ PD-1 แผงเพิ่มอุปกรณ์ขึ้นที่มุมขวาล่าง" style="max-height:380px"></div>
+<div class="credit">ภาพจาก BENTO Scene · โหมดสร้าง เลือกบ่อน้ำ PD-1 แล้วแผง <b>เพิ่มอุปกรณ์</b> ขึ้นที่มุมขวาล่าง · คู่มือฯ บทที่ 12–13</div>
+</div>
+<div>
+<ol class="steps">
+<li><span><b>ทั้งทีม</b> สร้างสำเนา 1 ไฟล์ → <b>Cmd+S</b> → ส่ง <code>.bentoscene</code> ให้เพื่อน</span></li>
+<li><span><b>งานของฉัน</b> เปิดบนเครื่องตัวเอง → <b>B</b> → วางชิ้นของจุดที่ฉันดูแล → <b>Enter</b> ตั้งชื่อ</span></li>
+<li><span>เลือกชิ้นเดียว → <b>เพิ่มอุปกรณ์</b> ติ๊ก 1 ตัว → <b>B</b> → <b>Cmd+S</b></span></li>
+<li><span>5 บรรทัดใหม่ → จับคู่ reTerminal ใหม่ → <b>LIVE</b></span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> แถบบนเป็นชื่อหน้างานของทีม · ชิ้นของฉันมีแถวใน <b>อุปกรณ์และเซนเซอร์ที่ผูก</b> · บอกได้ว่าคนหน้างานต้องรู้อะไรจากจุดนั้น</div>
+</div>
+</div>
+
+<div class="tip">① หาชิ้นไม่เจอ = เลือก <b>ทุกอุตสาหกรรม</b> หรือพิมพ์ aerator · barcode · rfid ② ต่อไม่ได้ = คำนำหน้าใหม่ ต้องจับคู่ใหม่ ③ PLC ขึ้น SIM = เปิดเซิร์ฟเวอร์ Modbus ของสำเนา · ด่านบอสทำบนหน้างานของทีมด้วยจอจากด่าน 1</div>
+
+---
+
 ## ด่านบอส (ระดับ 5) · ผ่านกรรมการทั้งสองคน
 
 <div class="play">
@@ -684,6 +742,39 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <div class="quest"><b class="lv">ลับ 3</b> ภารกิจยาก: <code>fail_safe_soil</code> (ฟาร์ม) หรือม่านแสงที่ ×1 กับ ×10 (โรงงาน) · <b class="lv">ลับ 4</b> <span class="dev eva">Eva Kit</span> รันตัวอย่าง basic คู่กับ reTerminal แล้วดูว่าภารกิจนับข้อความจากบอร์ดไหน</div>
 
 <div class="credit">ภาพจาก BENTO Scene · คู่มือฯ ส่วนที่ 3 บทที่ 19 22 23 · สำเนาระบบมีคำนำหน้าของตัวเอง ต้องคัดลอก 5 บรรทัดและจับคู่ใหม่</div>
+
+---
+
+## ด่านลับ 5 · ภารกิจของหน้างานเอง (ยาก)
+
+<div class="cols">
+<div>
+
+```yaml
+missions:
+  - id: curtain_stop
+    title: {th: "ม่านแสงสถานี 2 ถูกบัง เครื่องอัดต้องหยุด",
+            en: "Station 2 light curtain broken: the press must stop"}
+    start: {fault: curtain_break}
+    pass_all:
+      - {within: 3 s, expect: "gateway.status.alarms has 'light_curtain_trip'"}
+      - {never: "press.cycling and not site.curtain_clear"}
+```
+
+<div class="anim-in">
+<p><b>①</b> Scene ยังไม่มีหน้าต่างเขียนภารกิจ: นำเข้าบล็อก <code>missions</code> ในโหมดสร้าง หรือเขียน YAML เอง</p>
+<p><b>②</b> กรอบเวลามีหน่วยเสมอ <code>3 s</code> ไม่ใช่ <code>3</code> · ใช้ <code>true</code> <code>false</code> ไม่ใช้ on off</p>
+<p><b>③</b> ชื่อคำเตือนใหม่ต้องอยู่ใน <code>alarms:</code> ของ <code>gateway/status</code> · นับเฉพาะรายงานหลังกด เริ่ม</p>
+</div>
+
+</div>
+<div class="c40">
+<div style="overflow:hidden;width:440px;height:162px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจผ่านครบทุกข้อ" style="display:block;max-width:none;width:1040px;margin:-555px 0 0 -590px;filter:none"></div>
+<div class="boss"><b>ผ่านเมื่อ:</b> ภารกิจชื่อใหม่ขึ้นในแท็บนี้ กด <b>เริ่ม</b> แล้ว<b>ผ่าน</b>กับบอร์ดของตัวเอง และอธิบายได้ว่าแต่ละบรรทัดใน <code>pass_all</code> ตรวจอะไร</div>
+</div>
+</div>
+
+<div class="credit">เริ่มจากภารกิจที่ติดมากับสำเนา เปลี่ยนทีละอย่าง (ตัวอย่างนี้เปลี่ยนแค่ title) · รูปแบบไฟล์ระบบของ BENTO Scene ข้อ 0 15 18 · ภาพจาก BENTO Scene</div>
 
 ---
 

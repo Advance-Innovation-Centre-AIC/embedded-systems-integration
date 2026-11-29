@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="1520" height="800" font-family="IBM Plex Sans Thai, IBM Plex Sans, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#56615b"/></marker><marker id="r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#C8461B"/></marker></defs>
+<text x="24" y="32" font-size="18" font-weight="700" fill="#1c2420" text-anchor="start">ข้อความ retained: บอร์ดที่มาทีหลังก็ได้ค่าล่าสุดทันที</text>
+<line id="life-scene" data-trunk="lifeline" data-from="box-scene" x1="105" y1="122" x2="105" y2="372" stroke="#a9a499" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line id="life-broker" data-trunk="lifeline" data-from="box-broker" x1="380" y1="122" x2="380" y2="372" stroke="#a9a499" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line id="life-board" data-trunk="lifeline" data-from="box-board" x1="655" y1="122" x2="655" y2="372" stroke="#a9a499" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect id="box-scene" x="10" y="50" width="190" height="72" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="105" y="82" font-size="15" font-weight="700" fill="#1c2420" text-anchor="middle">BENTO Scene</text>
+<rect id="box-broker" x="285" y="50" width="190" height="72" rx="8" fill="#F07A45" stroke="#C8461B" stroke-width="1.6"/>
+<text x="380" y="82" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">โบรกเกอร์ MQTT</text>
+<rect id="box-board" x="560" y="50" width="190" height="72" rx="8" fill="#f3f1ec" stroke="#1c2420" stroke-width="1.6"/>
+<text x="655" y="76" font-size="15" font-weight="700" fill="#1c2420" text-anchor="middle">บอร์ดของคุณ</text>
+<text x="655" y="98" font-size="12" font-weight="400" fill="#3d4742" text-anchor="middle">เปิดเครื่องทีหลัง</text>
+<line id="msg-1" data-from="life-scene" data-to="life-broker" x1="105" y1="160" x2="375.8" y2="160" stroke="#56615b" stroke-width="2" marker-end="url(#a)"/>
+<text x="242.5" y="153" font-size="11" font-weight="600" fill="#1c2420" text-anchor="middle" font-family="IBM Plex Mono, monospace">publish farm/field/tank1</text>
+<text x="242.5" y="139" font-size="12" font-weight="400" fill="#56615b" text-anchor="middle">ติดธง retain ไว้</text>
+<circle id="step-1" cx="14" cy="156" r="10" fill="#1c2420"/>
+<text x="14" y="160.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<circle id="step-2" cx="14" cy="196" r="10" fill="#1c2420"/>
+<text x="14" y="200.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="396" y="200" font-size="12.5" font-weight="600" fill="#C8461B" text-anchor="start">โบรกเกอร์จำข้อความล่าสุดไว้</text>
+<text x="645" y="248" font-size="12" font-weight="400" fill="#56615b" text-anchor="end">ผ่านไปสักพัก</text>
+<line id="msg-3" data-from="life-board" data-to="life-broker" x1="655" y1="280" x2="384.2" y2="280" stroke="#C8461B" stroke-width="2" marker-end="url(#r)"/>
+<text x="517.5" y="272" font-size="11" font-weight="600" fill="#1c2420" text-anchor="middle" font-family="IBM Plex Mono, monospace">subscribe farm/field/tank1</text>
+<circle id="step-3" cx="14" cy="276" r="10" fill="#1c2420"/>
+<text x="14" y="280.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<line id="msg-4" data-from="life-broker" data-to="life-board" x1="380" y1="328" x2="650.8" y2="328" stroke="#56615b" stroke-width="2" marker-end="url(#a)"/>
+<text x="517.5" y="320" font-size="12.5" font-weight="400" fill="#56615b" text-anchor="middle">ส่งค่าที่จำไว้ให้ทันที</text>
+<circle id="step-4" cx="14" cy="324" r="10" fill="#1c2420"/>
+<text x="14" y="328.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="24" y="392" font-size="13" font-weight="400" fill="#8a4e00" text-anchor="start">หนึ่ง topic จำได้ข้อความเดียว คือข้อความล่าสุด</text>
+</svg>
