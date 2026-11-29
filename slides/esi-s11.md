@@ -742,7 +742,7 @@ clearTimeout(S.pending.timer);
 <li><span>เปิด <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b> จด broker และรหัสกลุ่ม</span></li>
 <li><span>แก้ <code>BROKERS.bridge</code>: <code>url</code> แบบ wss และ <code>root</code> = <code>bento/&lt;รหัสกลุ่ม&gt;/</code></span></li>
 <li><span>วางแอปบน https (เช่น GitHub Pages ของตัวเอง) เปิดบนมือถือด้วย <code>?mode=bridge</code></span></li>
-<li><span>มือถือ<b>อ่านอย่างเดียว</b> สะพานไม่ส่งคำสั่งจากข้างนอกถึงบอร์ด กดรับทราบจากแอปบนโน้ตบุ๊ก แล้วดู <code>ack</code> บนมือถือ</span></li>
+<li><span>มือถือ<b>อ่านอย่างเดียว</b> สะพานไม่ส่งคำสั่งจากข้างนอกถึงบอร์ด กดรับทราบและดูคำตอบที่แอปบนโน้ตบุ๊ก</span></li>
 </ol>
 <div class="warn"><b>รหัสกลุ่มไม่ใช่รหัสผ่าน</b> TLS กันแค่ทางระหว่าง Scene กับ broker · ใช้กับข้อมูลฝึกเท่านั้น</div>
 </div>
