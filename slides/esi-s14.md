@@ -170,13 +170,13 @@ Embedded Systems Integration · คาบ 14 / 14
 
 <div class="timeline">
 <div style="flex:10;background:#37474f"><b>0:00</b>เปิดงาน</div>
-<div style="flex:56;background:#124e78"><b>13:10</b>สาธิต<br>คนที่ 1–7</div>
-<div style="flex:10;background:#ff9f1c"><b>14:06</b>พัก</div>
-<div style="flex:48;background:#124e78"><b>14:16</b>สาธิต<br>คนที่ 8–13</div>
-<div style="flex:16;background:#8e24aa"><b>15:04</b>เดินชม</div>
-<div style="flex:20;background:#1aa39a"><b>15:20</b>สะท้อนคิด</div>
-<div style="flex:15;background:#ef6c00"><b>15:40</b>ก้าวต่อไป</div>
-<div style="flex:5;background:#c62828"><b>15:55</b></div>
+<div style="flex:56;background:#124e78"><b>0:10</b>สาธิต<br>คนที่ 1–7</div>
+<div style="flex:10;background:#ff9f1c"><b>1:06</b>พัก</div>
+<div style="flex:48;background:#124e78"><b>1:16</b>สาธิต<br>คนที่ 8–13</div>
+<div style="flex:16;background:#8e24aa"><b>2:04</b>เดินชม</div>
+<div style="flex:20;background:#1aa39a"><b>2:20</b>สะท้อนคิด</div>
+<div style="flex:15;background:#ef6c00"><b>2:40</b>ก้าวต่อไป</div>
+<div style="flex:5;background:#c62828"><b>2:55</b></div>
 </div>
 
 <div class="credit">ภาพจาก BENTO Emulator, BENTO Scene และแม่แบบ Mobile App · ใบงาน sessions/s14-demo-day/README.md</div>
@@ -268,7 +268,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 <!-- _class: sec -->
 
-<div class="when">13:10 – 15:04 · ด่านของวันนี้คือเช็กลิสต์การสาธิต</div>
+<div class="when">0:10 – 2:04 · ด่านของวันนี้คือเช็กลิสต์การสาธิต</div>
 
 # ด่านของวันนี้
 
@@ -418,11 +418,11 @@ Embedded Systems Integration · คาบ 14 / 14
 
 <!-- _class: sec -->
 
-<div class="when">13:10 · 56 นาที</div>
+<div class="when">0:10 · 56 นาที</div>
 
 # สาธิตชุดที่ 1
 
-<div class="flow anim-in"><b>คนที่ 1<br>13:10</b><b>คนที่ 2<br>13:18</b><b>คนที่ 3<br>13:26</b><b>คนที่ 4<br>13:34</b><b>คนที่ 5<br>13:42</b><b>คนที่ 6<br>13:50</b><b>คนที่ 7<br>13:58</b></div>
+<div class="flow anim-in"><b>คนที่ 1<br>0:10</b><b>คนที่ 2<br>0:18</b><b>คนที่ 3<br>0:26</b><b>คนที่ 4<br>0:34</b><b>คนที่ 5<br>0:42</b><b>คนที่ 6<br>0:50</b><b>คนที่ 7<br>0:58</b></div>
 
 <div class="budget"><span>สาธิต <b>5:00</b></span><span>ถามตอบ + แก้สด <b>2:30</b></span><span>เปลี่ยนคน <b>0:30</b></span></div>
 
@@ -432,23 +432,23 @@ Embedded Systems Integration · คาบ 14 / 14
 
 # พัก 10 นาที
 
-14:06–14:16 คนที่ 8 ตั้งโต๊ะ · คนที่สาธิตแล้วเขียนใบความเห็นให้เพื่อนต่อ
+1:06–1:16 คนที่ 8 ตั้งโต๊ะ · คนที่สาธิตแล้วเขียนใบความเห็นให้เพื่อนต่อ
 
 ---
 
 <!-- _class: sec -->
 
-<div class="when">14:16 · 48 นาที</div>
+<div class="when">1:16 · 48 นาที</div>
 
 # สาธิตชุดที่ 2
 
-<div class="flow anim-in"><b>คนที่ 8<br>14:16</b><b>คนที่ 9<br>14:24</b><b>คนที่ 10<br>14:32</b><b>คนที่ 11<br>14:40</b><b>คนที่ 12<br>14:48</b><b>คนที่ 13<br>14:56</b></div>
+<div class="flow anim-in"><b>คนที่ 8<br>1:16</b><b>คนที่ 9<br>1:24</b><b>คนที่ 10<br>1:32</b><b>คนที่ 11<br>1:40</b><b>คนที่ 12<br>1:48</b><b>คนที่ 13<br>1:56</b></div>
 
 <div class="budget"><span>สาธิต <b>5:00</b></span><span>ถามตอบ + แก้สด <b>2:30</b></span><span>เปลี่ยนคน <b>0:30</b></span></div>
 
 ---
 
-## 15:04 เดินชมผลงาน: ให้ความเห็นแบบเจาะจง
+## 2:04 เดินชมผลงาน: ให้ความเห็นแบบเจาะจง
 
 <div class="flow" style="background:#8e24aa;border-radius:12px;padding:.5em"><b>ลองใช้<br>MVP ของเพื่อน</b><i>→</i><b>ชอบที่สุด</b><i>→</i><b>ยังไม่เข้าใจ</b><i>→</i><b>ข้อเสนอ 1 อย่าง</b><i>→</i><b>ผู้ใช้จะใช้ไหม 1–5</b></div>
 
@@ -467,7 +467,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 ---
 
-## 15:20 สะท้อนคิด: เขียนคนเดียว 10 นาที แล้วแชร์ 1 ประโยค
+## 2:20 สะท้อนคิด: เขียนคนเดียว 10 นาที แล้วแชร์ 1 ประโยค
 
 <div class="dt">
 
@@ -504,7 +504,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 ---
 
-## 15:40 ก้าวต่อไป: สายที่ทำ ต่อเป็นอาชีพอะไรได้
+## 2:40 ก้าวต่อไป: สายที่ทำ ต่อเป็นอาชีพอะไรได้
 
 | | สายที่ทำ | อาชีพที่ต่อยอดได้ |
 |---|---|---|
@@ -606,7 +606,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 <!-- _class: sec -->
 
-<div class="when">15:55 · ปิดงาน</div>
+<div class="when">2:55 · ปิดงาน</div>
 
 # สรุปหลังเกม
 
