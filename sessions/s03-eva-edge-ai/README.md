@@ -59,11 +59,14 @@
 
 โมเดลที่ไม่ได้มากับเฟิร์มแวร์ ให้ติดตั้งจาก **Local Edge AI Store** ที่ <https://edgeai-store.tesaiot.dev> เท่านั้น ไม่ต้อง flash บอร์ดใหม่
 
-1. ต่อ Eva Kit กับ BENTO IDE ให้ขึ้น Connected ก่อน
-2. เปิด <https://edgeai-store.tesaiot.dev> ในเบราว์เซอร์เดียวกัน (ถ้า Store ขอ ให้ Sign in with GitHub)
-3. กรองด้วย Sensor แล้วเลือกโมเดล เช่น **Anomalous Vibration** (IMU / motion)
-4. กด **Deploy** Store ส่งตัวเลือกกลับไปที่ BENTO IDE แล้ว IDE เขียนโมเดลลงบอร์ดผ่านการเชื่อมต่อเดิม
-5. รันตัวอย่างอีกครั้ง จอต้องขึ้นชื่อโมเดล ถ้ายังขึ้น "ไม่พบโมเดล" ให้กด Re-check ใน Store แล้วลองใหม่
+ต้องมีบัญชี GitHub: ทุกคนดูรายการโมเดลได้ แต่ Store ส่งโมเดลลงบอร์ดให้เฉพาะคนที่ **Sign in with GitHub** (แชร์แค่ชื่อสาธารณะและรูปของบัญชี)
+
+1. ใน BENTO IDE กด **Disconnect** ก่อน สาย USB เส้นเดียวใช้ได้ทีละหน้าเว็บ
+2. เปิด <https://edgeai-store.tesaiot.dev> ใน Google Chrome บนคอมพิวเตอร์ แล้ว **Sign in with GitHub**
+3. กด **Connect a board** (เชื่อมต่อบอร์ด) แล้วเลือกพอร์ตของ Eva Kit (KitProg3)
+4. กรองด้วย Sensor แล้วเลือกโมเดล เช่น **Anomalous Vibration** (IMU / motion) กด **Deploy** โมเดลวิ่งไปตามสาย USB เส้นเดิม ไม่ต้อง flash บอร์ดใหม่
+5. Store ขึ้นว่าบันทึกลงบอร์ดแล้ว ให้รีสตาร์ทบอร์ด กดปุ่ม reset บนบอร์ด
+6. กลับไป BENTO IDE กด Connect แล้วรันตัวอย่างอีกครั้ง จอต้องขึ้นชื่อโมเดล ถ้ายังขึ้น "ไม่พบโมเดล" ให้ดูรายชื่อโมเดลที่บอร์ดมีจริงใน Console แล้วแก้ `WANT` ให้ตรง
 
 บอร์ดรันโมเดลได้ทีละตัว ก่อนสลับโมเดลให้ตัวอย่างเดิมจบด้วย `edge_ai.stop()`
 

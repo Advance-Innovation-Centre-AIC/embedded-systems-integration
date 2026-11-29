@@ -817,10 +817,10 @@ def gate(history, enter_at, confirm_at):
 </div>
 <div>
 <ol class="steps">
-<li><span>ต่อ Eva Kit กับ BENTO IDE ให้ขึ้น Connected</span></li>
-<li><span>เปิด <b>edgeai-store.tesaiot.dev</b> ในเบราว์เซอร์เดียวกัน</span></li>
-<li><span>เลือก <b>Anomalous Vibration</b> แล้วกด <b>Deploy</b></span></li>
-<li><span>IDE เขียนโมเดลลงบอร์ดให้เอง ไม่ต้อง flash ใหม่</span></li>
+<li><span>BENTO IDE กด <b>Disconnect</b> (สาย USB ใช้ได้ทีละหน้า)</span></li>
+<li><span>เปิด <b>edgeai-store.tesaiot.dev</b> ใน Chrome → <b>Sign in with GitHub</b> (ต้องมีบัญชี)</span></li>
+<li><span><b>Connect a board</b> เลือกพอร์ต Eva Kit → <b>Anomalous Vibration</b> → <b>Deploy</b></span></li>
+<li><span>กด reset บนบอร์ด แล้วกลับไป Connect ใน IDE ไม่ต้อง flash ใหม่</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> รันตัวอย่างใหม่แล้วจอขึ้นชื่อโมเดล ไม่ใช่ "ไม่พบโมเดล"</div>
 <img src="img/course/edgeai-store-vibration.webp" alt="การ์ดโมเดล Anomalous Vibration ใน Store" style="max-height:190px;margin-top:.3em">
