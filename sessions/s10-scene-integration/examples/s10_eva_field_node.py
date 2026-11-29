@@ -214,6 +214,7 @@ def link():  # ต่อ broker (ไม่ติด: ลองใหม่ทุ
             show(head, "head", "อุปกรณ์หน้างาน " + L["who"])   # หัวจอบอกชื่อที่จับคู่จริง
             show(topic_lbl, "topic", T["tele"])
         # จับคู่ตอน Scene เปิด TLS: tls_port ไม่ใช่ 0 ต้องต่อ TLS เสมอ
+        # (แนะนำ Eva Kit 1.13.2 ขึ้นไป รุ่นนี้ยังกันพอร์ตธรรมดาให้อีกชั้น)
         # (ใช้ host พอร์ต และ CA จากที่จับคู่ ห้ามส่งรหัสทางพอร์ตธรรมดา)
         if type(p) is dict and p.get("tls_port"):
             L["on"] = mqtt.connect(tls=True)
