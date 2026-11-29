@@ -808,12 +808,33 @@ def gate(history, enter_at, confirm_at):
 
 ---
 
+## ติดตั้งโมเดลจาก Local Edge AI Store
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/edgeai-store-top.webp" alt="หน้า Local Edge AI Store: catalog, Deploy to board, Sign in with GitHub"></div>
+<div class="credit">ภาพจาก Local Edge AI Store · edgeai-store.tesaiot.dev</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ต่อ Eva Kit กับ BENTO IDE ให้ขึ้น Connected</span></li>
+<li><span>เปิด <b>edgeai-store.tesaiot.dev</b> ในเบราว์เซอร์เดียวกัน</span></li>
+<li><span>เลือก <b>Anomalous Vibration</b> แล้วกด <b>Deploy</b></span></li>
+<li><span>IDE เขียนโมเดลลงบอร์ดให้เอง ไม่ต้อง flash ใหม่</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> รันตัวอย่างใหม่แล้วจอขึ้นชื่อโมเดล ไม่ใช่ "ไม่พบโมเดล"</div>
+<img src="img/course/edgeai-store-vibration.webp" alt="การ์ดโมเดล Anomalous Vibration ใน Store" style="max-height:190px;margin-top:.3em">
+</div>
+</div>
+
+---
+
 ## ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น คะแนนผิดปกติ"></div>
-<div class="quest"><b class="lv">ลับ A</b> หมอฟังเครื่องจักร · ติดตั้งโมเดล AnomalousVibration จาก Edge AI Store ตามที่จอบอก แล้วรัน <code>hmi-ai-machine-vibration</code> ติดบอร์ดบนพัดลมตั้งโต๊ะ<br><b>ผ่านเมื่อ:</b> คะแนนผิดปกติต่างกันชัด ระหว่างพัดลมปกติกับพัดลมที่ติดเทปถ่วงใบพัดข้างเดียว</div>
+<div class="quest"><b class="lv">ลับ A</b> หมอฟังเครื่องจักร · ติดตั้งโมเดล Anomalous Vibration จาก Local Edge AI Store (หน้าก่อนหน้า) แล้วรัน <code>hmi-ai-machine-vibration</code> ติดบอร์ดบนพัดลมตั้งโต๊ะ<br><b>ผ่านเมื่อ:</b> คะแนนผิดปกติต่างกันชัด ระหว่างพัดลมปกติกับพัดลมที่ติดเทปถ่วงใบพัดข้างเดียว</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้องกับปุ่มรับทราบ"></div>

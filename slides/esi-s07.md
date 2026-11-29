@@ -557,7 +557,7 @@ S["rseq"] = r["seq"]
 </div>
 </div>
 
-<div class="credit">ตัวอย่าง Edge AI บน Eva ต้องติดตั้งโมเดลจาก Edge AI Store ก่อน · ความมั่นใจต่ำ จอบอก "ไม่แน่ใจ" (ทบทวนคาบ 3)</div>
+<div class="credit">ตัวอย่าง Edge AI บน Eva โมเดลที่ไม่มากับเฟิร์มแวร์ติดตั้งจาก Local Edge AI Store · ความมั่นใจต่ำ จอบอก "ไม่แน่ใจ" (ทบทวนคาบ 3)</div>
 
 ---
 

@@ -56,7 +56,7 @@
 | ห้องเครื่องมือช่าง (`power_tools/`) | พื้นฐาน / กลาง / ขั้นสูง | `hmi-power-tools-scene-basic` · `-mid` · `-pro` | ได้ | ได้ | ทุกระดับใช้บน Eva ได้ |
 
 - **Smart HMI อื่นของสายนี้:** `hmi-industry-predictive`, `hmi-machine-control-cnc` (Eva ได้), `hmi-industry-line`, `hmi-industry-automation`, `hmi-industry-oee`, `hmi-machine-control-press` (ใช้ Modbus ไม่มีบน Eva)
-- **Edge AI บน Eva:** `hmi-ai-machine-vibration` ใช้โมเดล AnomalousVibration จาก Edge AI Store ต้องติดตั้งลงบอร์ดก่อน (PREFIX `industry/`)
+- **Edge AI บน Eva:** `hmi-ai-machine-vibration` ใช้โมเดล Anomalous Vibration จาก Local Edge AI Store (https://edgeai-store.tesaiot.dev) ต้องติดตั้งลงบอร์ดก่อน (PREFIX `industry/`)
   - ถ้าจะใช้กฎธรรมดาแทน: `aiot-s07-01-imu-vibration-monitor`, `aiot-s07-02-fft64-two-tones`
 - **Modbus บน reTerminal:** มี ใช้ได้กับ `hmi-machine-control-scene-mid`, `hmi-machine-control-scene-pro`, `hmi-industry-scene-pro`, `hmi-industry-3level-reterminal`
   - ฝึกพื้นฐานก่อนด้วย `modbus-motor-faceplate`, `modbus-line-overview`, `modbus-register-browser`
