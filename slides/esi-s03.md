@@ -819,8 +819,8 @@ def gate(history, enter_at, confirm_at):
 <ol class="steps">
 <li><span>BENTO IDE กด <b>Disconnect</b> (สาย USB ใช้ได้ทีละหน้า)</span></li>
 <li><span>เปิด <b>edgeai-store.tesaiot.dev</b> ใน Chrome → <b>Sign in with GitHub</b> (ต้องมีบัญชี)</span></li>
-<li><span>เสียบ<b>เฉพาะบอร์ดที่จะติดตั้ง</b> → <b>Connect a board</b> → <b>Anomalous Vibration</b> → <b>Deploy</b></span></li>
-<li><span>กด reset บนบอร์ด แล้วกลับไป Connect ใน IDE ไม่ต้อง flash ใหม่</span></li>
+<li><span>เสียบ<b>เฉพาะบอร์ดที่จะติดตั้ง</b> → <b>Connect a board</b> → <b>IMU / motion</b> → <b>Anomalous Vibration</b> → <b>Deploy</b></span></li>
+<li><span>รอราว 25 วินาทีจนขึ้น <b>Loaded onto the board</b> (บอร์ดรีสตาร์ทเอง) แล้วกลับไป Connect ใน IDE</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> รันตัวอย่างใหม่แล้วจอขึ้นชื่อโมเดล ไม่ใช่ "ไม่พบโมเดล"</div>
 <img src="img/course/edgeai-store-vibration.webp" alt="การ์ดโมเดล Anomalous Vibration ใน Store" style="max-height:190px;margin-top:.3em">
