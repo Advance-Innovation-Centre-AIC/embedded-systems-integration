@@ -91,7 +91,7 @@
 | หัวข้อของระบบ เช่น `elder/alarms` | Scene → reTerminal | ตามหัวไฟล์ของตัวอย่างสายตัวเอง |
 | `<PREFIX>gateway/status` | reTerminal → Scene (ภารกิจตรวจ) | `{"board":…,"n":…,"alarms":[…]}` ตามตัวอย่างของสาย |
 
-> `<eva>` และ `<ret>` คือชื่อที่จับคู่ (`mqtt.paired()["device_id"]`) เช่น `eva-07` และ `ret-07` ข้อยกเว้นเดียวของพื้นที่ `dev/` คือผล AI ซึ่ง Scene ฟังที่ `<PREFIX>device/<รหัส>/ai/inference` เท่านั้น (ดู [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration)) ใช้ตามนั้น
+> `<eva>` และ `<ret>` คือชื่อที่จับคู่ เช่น `eva-07` และ `ret-07` (Eva Kit อ่านได้จาก `mqtt.paired()["device_id"]` · reTerminal `mqtt.paired()` คืนแค่ True/False ชื่ออยู่ในผลที่ `mqtt.pair()` คืนมา) ข้อยกเว้นเดียวของพื้นที่ `dev/` คือผล AI ซึ่ง Scene ฟังที่ `<PREFIX>device/<รหัส>/ai/inference` เท่านั้น (ดู [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration)) ใช้ตามนั้น
 > แอปไม่ส่งต่อลง `dev/<ชื่อ>/status` หรือ `dev/<ชื่อ>/alert` เพราะ Scene อ่านสองหัวข้อนี้เป็นรายงานของบอร์ดเอง และแอปไม่ฟังหัวข้อที่ตัวเองส่ง ข้อความจึงไม่วนซ้ำ
 > **reTerminal เห็น Eva Kit เฉพาะตอนที่หน้าแอปเปิดค้างอยู่บนโน้ตบุ๊ก Scene** ปิดหน้าแอปเมื่อไร ค่าของ Eva Kit บน reTerminal หยุดเปลี่ยนทันที
 

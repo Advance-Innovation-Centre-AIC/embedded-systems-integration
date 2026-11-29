@@ -555,7 +555,7 @@ Embedded Systems Integration · คาบ 13 / 14
 <figure><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="ค่าจริงส่งแบบเข้ารหัส"><figcaption>ทาง B <a href="https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls" target="_blank"><code>aiot-s11-07-real-reading-over-tls</code></a></figcaption></figure>
 <figure><img src="img/ex/aiot-s11-05-wait-for-connected.webp" alt="connect คืนค่าก่อนต่อเสร็จ"><figcaption>รอ <code>is_connected</code> ก่อนเชื่อ</figcaption></figure>
 </div>
-<p style="font-size:.7em">ทาง A <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py" target="_blank"><code>s04_scene_tls_publish.py</code></a> พอร์ต TLS ของ Scene · reTerminal ใช้ MQTT ธรรมดาในวง LAN ปิดของ Scene เท่านั้น (ไม่รับ TLS) · MVP ที่มี reTerminal: สาธิต MQTTs ของ Eva แยกช่วง แล้วรันทั้งชุดตอนโหมด TLS ปิด</p>
+<p style="font-size:.7em">ทาง A <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py" target="_blank"><code>s04_scene_tls_publish.py</code></a> พอร์ต TLS ของ Scene · reTerminal 2.3.3 ขึ้นไปจับคู่แล้วต่อ TLS ได้เอง · ก่อน 2.3.3: สาธิต MQTTs ของ Eva แยกช่วง แล้วรันทั้งชุดตอนโหมด TLS ปิด</p>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>

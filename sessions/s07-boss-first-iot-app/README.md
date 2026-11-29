@@ -136,7 +136,7 @@
 
 ### ด่านลับ (ไม่บังคับ)
 - **ลับ A สองท่อจาก Eva:** Eva ส่งค่าเดียวกันอีกทางผ่าน **MQTTs** ด้วยโมดูล `tesaiot` แบบคาบ 4 (ดู [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls)) ขณะที่ reTerminal ยังรับทาง MQTT ธรรมดาในวงแลน
-  **ผ่านเมื่อ:** โค้ชเห็นค่าเดียวกันทั้งบน reTerminal และปลายทาง TLS และนักกีฬาอธิบายได้ว่าทำไม reTerminal ไม่ใช้ TLS
+  **ผ่านเมื่อ:** โค้ชเห็นค่าเดียวกันทั้งบน reTerminal และปลายทาง TLS และนักกีฬาอธิบายได้ว่าทำไม reTerminal ในด่านนี้ยังไม่ใช้ TLS (รุ่นก่อน 2.3.3 ไม่มี TLS · 2.3.3 ขึ้นไปใช้ TLS กับ Scene ที่จับคู่แล้วในคาบ 8 เป็นต้นไป)
 - **ลับ B ผล Edge AI ขึ้นจอหน้างาน:** Eva ส่งชื่อคลาสและ % จากโมเดลของคาบ 3 (แบบ `poll_ai()` ใน [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) หรือ [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor)) reTerminal แสดงคลาสและเตือนเมื่อความมั่นใจต่ำว่า "ไม่แน่ใจ"
   **ผ่านเมื่อ:** จอ reTerminal เปลี่ยนตามผล AI จริงบน Eva และมีสถานะ "ไม่แน่ใจ"
 - **ลับ C PLC บนจอเดียวกัน:** เพิ่มค่าจาก PLC จำลองแบบ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) 1 ค่าลงจอเดียวกับค่าจาก Eva

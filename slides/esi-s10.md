@@ -493,7 +493,7 @@ def make_topics(who):        # ① สร้างครั้งเดียว
     T["ack"] = base + "ack"
 ```
 
-<div class="credit">&lt;eva&gt; &lt;ret&gt; = ชื่อที่จับคู่ mqtt.paired()["device_id"] · App = Mobile App บนโน้ตบุ๊ก Scene ส่งต่อให้ · ผล AI เท่านั้นที่ใช้ &lt;PREFIX&gt;device/&lt;รหัส&gt;/ai/inference (<a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank">hmi-ai-machine-vibration</a>)</div>
+<div class="credit">&lt;eva&gt; &lt;ret&gt; = ชื่อที่จับคู่ (Eva: mqtt.paired()["device_id"] · reTerminal: ผลของ mqtt.pair()) · App = Mobile App บนโน้ตบุ๊ก Scene ส่งต่อให้ · ผล AI เท่านั้นที่ใช้ &lt;PREFIX&gt;device/&lt;รหัส&gt;/ai/inference (<a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank">hmi-ai-machine-vibration</a>)</div>
 
 ---
 

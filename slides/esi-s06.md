@@ -258,7 +258,7 @@ Embedded Systems Integration · คาบ 6 / 14
 
 ดูตามลูกศร Eva Kit ส่งค่าทาง MQTT ผ่าน broker ไปที่ reTerminal แล้ว reTerminal ส่งคำรับทราบกลับ และถาม PLC ด้วย Modbus TCP
 
-<div class="credit">คอร์สนี้ให้ reTerminal อ่าน PLC (ทุกบอร์ดมี modbus แบบผู้ถามเท่านั้น) · reTerminal ใช้ MQTT ธรรมดา ไม่มี TLS</div>
+<div class="credit">คอร์สนี้ให้ reTerminal อ่าน PLC (ทุกบอร์ดมี modbus แบบผู้ถามเท่านั้น) · reTerminal ก่อน 2.3.3 ไม่มี TLS (2.3.3 ขึ้นไปใช้ TLS กับ Scene ที่จับคู่แล้ว)</div>
 
 ---
 
@@ -884,7 +884,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 | Eva ขึ้น "ยังไม่ต่อ Wi-Fi" | แตะการ์ด Wi-Fi Setting บนจอ Eva ไม่ต้องใส่ชื่อวงหรือรหัสในโค้ด |
 | reTerminal LIVE แต่ตัวเลขไม่ขยับ | `DESK` สองไฟล์ไม่ตรงกัน หรือไปฟัง Eva ของคนอื่น |
 | สองบอร์ดผลัดกันหลุด | client id ซ้ำกับเพื่อน ตรวจ `DESK` |
-| อยากใช้ MQTTs กับ reTerminal | ทำไม่ได้ reTerminal ไม่มี TLS ใช้ MQTT ในวงแลนปิดของ Scene (คาบ 8) |
+| อยากใช้ MQTTs กับ reTerminal | ก่อน 2.3.3 ทำไม่ได้ · 2.3.3 ขึ้นไป: จับคู่กับ Scene แล้ว `mqtt.connect()` ใช้ TLS เอง (คาบ 8) |
 
 <div class="no">ส่ง JSON แล้วจอไม่อ่าน: ข้อความเกิน 255 ไบต์ถูกตัด ใช้ชื่อคีย์สั้น ๆ · บอร์ดค้างตอนต่อ: ไฟล์ลองใหม่เองทุก 10 วินาที</div>
 
