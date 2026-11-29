@@ -170,7 +170,8 @@ def draw():
         gauge.value(V["level"])
         pct.text("%d %%" % V["level"])
     else:
-        pct.text("-- %")     # ไม่โชว์ค่าเก่าเหมือนค่าปกติ
+        gauge.value(0)       # ข้อมูลขาด: ล้างวงโค้งด้วย ไม่ให้ค่าเก่าดูเหมือนค่าปกติ
+        pct.text("-- %")
     state.text(words)
     state.color(colour)
     lamp.color(ALARM if (fresh and V["call"]) else OFF_C)
