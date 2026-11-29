@@ -336,13 +336,13 @@ Embedded Systems Integration · คาบ 11 / 14
 
 ---
 
-## ลองเล่น · ป้ายมุมขวาบนบอกความจริงเสมอ
+## ลองเล่น · ป้ายบนหัวแอปบอกความจริงเสมอ
 
 <div class="play">
 <div>
 <div class="duo">
 <figure><img src="img/course/app-template-demo.webp" alt="โหมดทดลอง ป้ายสีส้มบอกว่าข้อมูลปลอม"><figcaption><code>?mode=demo</code> ป้ายบอกว่าค่าปลอม</figcaption></figure>
-<figure><img src="img/course/app-scene-noconn.webp" alt="โหมด scene เปิดตอนไม่มี Scene ป้ายมุมขวาบนขึ้นว่าหลุด กำลังต่อใหม่ การ์ดยังไม่มีข้อมูล"><figcaption><code>?mode=scene</code> ตอนยังไม่เปิด Scene</figcaption></figure>
+<figure><img src="img/course/app-scene-noconn.webp" alt="โหมด scene เปิดตอนไม่มี Scene ป้ายบนหัวแอปขึ้นว่าหลุด กำลังต่อใหม่ การ์ดยังไม่มีข้อมูล"><figcaption><code>?mode=scene</code> ตอนยังไม่เปิด Scene</figcaption></figure>
 </div>
 <div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส ขนาดมือถือ</div>
 </div>
@@ -350,7 +350,7 @@ Embedded Systems Integration · คาบ 11 / 14
 <ol class="steps">
 <li><span>เปิด <code>http://localhost:8000/?mode=demo</code> อ่านป้ายใต้ชื่อแอป</span></li>
 <li><span>ปิด Scene แล้วเปลี่ยนเป็น <code>?mode=scene</code> โหลดใหม่</span></li>
-<li><span>ดูป้ายมุมขวาบน และการ์ดค่าที่วัด</span></li>
+<li><span>ดูป้ายบนหัวแอป และการ์ดค่าที่วัด</span></li>
 <li><span>เปิด Scene แล้วโหลดใหม่อีกครั้ง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ไม่มี Scene: ป้ายส้ม "หลุด กำลังต่อใหม่..." และการ์ดขึ้น "ยังไม่มีข้อมูล" <b>ไม่ใช่ 0</b> · มี Scene: ป้ายเป็น "ต่อแล้ว"</div>
@@ -553,7 +553,7 @@ Embedded Systems Integration · คาบ 11 / 14
 <ol class="steps">
 <li><span>เปิด <code>http://localhost:8000/?mode=demo</code> ใน Chrome</span></li>
 <li><span>F12 → ปุ่มรูปมือถือ เลือกขนาดมือถือ</span></li>
-<li><span>แก้ <code>CONFIG</code>: <code>TITLE</code> <code>PREFIX</code> <code>DEVICE</code> <code>VALUE_KEY</code> <code>VALUE_TH</code> <code>UNIT</code></span></li>
+<li><span>แก้ <code>CONFIG</code>: <code>TITLE</code> <code>PREFIX</code> <code>DEVICE</code> <code>VALUE_KEY</code> <code>VALUE_TH</code> <code>UNIT</code> แล้วเลือก <code>THEME</code> <code>VISUAL</code></span></li>
 <li><span>โหลดใหม่ ดูชื่อ หน่วย และบรรทัดท้ายหน้า</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ขนาดมือถือแสดงชื่อและหน่วยของหน้างานตัวเอง ป้าย "โหมดทดลอง" ขึ้น และบรรทัดท้ายหน้าตรงกับตารางใน dt-4</div>
@@ -577,6 +577,7 @@ const CONFIG = {
   DEVICE: "eva-07",         // ② ชื่อบอร์ด (เลขโต๊ะ)
   VALUE_KEY: "level",       // ③ คีย์ใน telemetry ต้องตรงกับ Eva Kit
   VALUE_TH: "ค่าที่วัด", UNIT: "%",
+  THEME: "care", VISUAL: "gauge", // สีของหน้างาน · หน้าปัดหรือถัง
   STALE_S: 15,              // เงียบเกินนี้ = ขาดการติดต่อ
   ACK_WAIT_MS: 5000,        // รอคำตอบของคำสั่งนานสุด
   SCENE_TOPICS: [],         // ไม่บังคับ เช่น ["elder/alarms"]
@@ -761,7 +762,7 @@ clearTimeout(S.pending.timer);
 <li><span>มือถือเปิด <code>?mode=public&amp;prefix=esi07/</code></span></li>
 <li><span>สาธิต: ค่าเปลี่ยน → แถบแดง → รับทราบ → บอร์ดตอบ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้ายมุมขวาบน "ต่อแล้ว · broker สาธารณะ (ทดสอบ)" และค่าเปลี่ยนตาม Emulator</div>
+<div class="see"><b>ควรเห็น</b> ป้ายบนหัวแอป "ต่อแล้ว · broker สาธารณะ (ทดสอบ)" และค่าเปลี่ยนตาม Emulator</div>
 </div>
 </div>
 

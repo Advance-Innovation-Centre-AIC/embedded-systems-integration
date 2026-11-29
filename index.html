@@ -81,6 +81,17 @@ svg{flex:none}
 .theme{margin:0;display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;transition:border-color .15s}
 .theme:hover{border-color:var(--ret)}
 .theme img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#05080f}
+.card.appsec{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px 30px;align-items:center;padding:20px}
+.trio{margin:0;min-width:0}
+.trio img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#05080f}
+.trio figcaption{font-size:.84rem;color:var(--muted);margin-top:8px}
+.appsec-text{min-width:0}
+.ticks{list-style:none;display:grid;gap:10px;margin:14px 0 16px}
+.ticks li{position:relative;padding-left:18px;color:var(--muted);font-size:.92rem}
+.ticks li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.ticks b{display:block;color:var(--ink);font-weight:600}
+.ticks code{font-size:.84em;color:var(--code)}
+@media (max-width:860px){.card.appsec{grid-template-columns:minmax(0,1fr);padding:14px}}
 @media (max-width:760px){.real{grid-template-columns:1fr 1fr}.real figure:first-child{grid-column:1/-1}.real figure:last-child img{aspect-ratio:9/14}}
 .diagram{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;overflow-x:auto}
 .sys{display:block;width:100%;min-width:620px;height:auto;font-family:inherit}
@@ -319,7 +330,7 @@ svg{flex:none}
 </div>
 </article>
 <article class="card" style="--c:var(--app)">
-<a href="slides/esi-s11.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/course/app-template-demo.webp" alt="" loading="lazy" width="640" height="360"></a>
+<a href="slides/esi-s11.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/course/app-trio.webp" alt="" loading="lazy" width="640" height="360"></a>
 <h3 class="ct"><span class="no">คาบ 11</span> Mobile App ฝั่งผู้จัดการ</h3>
 <p class="ch"><b class="dev">Mobile App</b> · เว็บแอปบนมือถือที่ทำเอง · ดูค่าจริงจากหน้างาน · คำสั่งที่ปลอดภัย 1 คำสั่ง</p>
 <div class="btns">
@@ -361,9 +372,14 @@ svg{flex:none}
 </section>
 
 <section class="block"><h2>Mobile App ของผู้จัดการ</h2>
-<div class="card" style="--c:var(--app);display:grid;grid-template-columns:minmax(0,170px) 1fr;gap:18px;align-items:start">
-<img src="slides/img/course/app-template-demo.webp" alt="แม่แบบแอปบนมือถือในโหมดทดลอง" loading="lazy" style="width:100%;border-radius:14px;border:1px solid var(--line)">
-<div><p class="ch">แอปแต่ละคนเริ่มจากแม่แบบของคาบ 11 เปิดบนมือถือได้ ดูค่าจากหน้างาน และส่งคำสั่งได้ 1 คำสั่งที่ตรวจช่วงค่าแล้ว โหมดทดลองไม่ต่อเน็ตและใช้ข้อมูลจำลอง</p>
+<div class="card appsec" style="--c:var(--app)">
+<figure class="trio"><img src="slides/img/course/app-trio.webp" alt="แม่แบบแอปบนมือถือสามจอ: ธีมเกษตรแบบถังค่าปกติ ธีมดูแลผู้สูงอายุแบบหน้าปัดขึ้นแถบแดงอันตราย และธีมห้องเย็นที่บอร์ดตอบรับคำสั่งรับทราบแล้ว" loading="lazy" width="1600" height="900"><figcaption>ซ้ายไปขวา: ค่าปกติ · อันตราย · บอร์ดรับคำสั่งแล้ว (โหมดทดลอง ค่าในภาพเป็นข้อมูลจำลอง)</figcaption></figure>
+<div class="appsec-text"><p class="ch">แอปแต่ละคนเริ่มจากแม่แบบของคาบ 11 เปิดบนมือถือได้ ดูค่าจากหน้างาน และส่งคำสั่งรับทราบได้ 1 คำสั่ง แอปถามยืนยันก่อนส่งและรอให้บอร์ดตอบทุกครั้ง โหมดทดลองไม่ต่อเน็ตและใช้ข้อมูลจำลอง</p>
+<ul class="ticks">
+<li><b>ภาพที่ขยับตามค่าจริง</b>หน้าปัดครึ่งวงหรือถัง พร้อมแถบเกณฑ์ เลือกที่ <code>VISUAL</code></li>
+<li><b>สีของหน้างานเรา</b>เกษตร โรงงาน ดูแลผู้สูงอายุ ห้องเย็น เลือกที่ <code>THEME</code> ใช้ได้ทั้งจอสว่างและจอมืด</li>
+<li><b>บอกความจริงกับผู้จัดการ</b>ป้ายบอกว่าต่อ broker อยู่ไหม บอร์ดเงียบมากี่วินาที และคำสั่งถึงบอร์ดจริงหรือยัง</li>
+</ul>
 <div class="btns"><a class="btn" href="sessions/s11-mobile-app/app-template/index.html?mode=demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2.5h4.5V7M13.5 2.5 7.5 8.5"/></svg>เปิดแม่แบบ (โหมดทดลอง)</a><a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/tree/main/sessions/s11-mobile-app/app-template"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>ดูโค้ดแม่แบบ</a><a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-mobile-app/README.md"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงานคาบ 11</a></div>
 </div></div>
 </section>

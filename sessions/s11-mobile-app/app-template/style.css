@@ -1,58 +1,201 @@
-/* style.css - หน้าตาของ Mobile App (แก้สีได้ที่ :root ที่เดียว) */
+/* style.css - หน้าตาของ Mobile App
+   สีทั้งแอปมาจากตัวแปรใน :root ส่วน "ธีม" ด้านล่าง เลือกธีมที่ CONFIG.THEME ใน app.js
+   ธีมหนึ่งกำหนดแค่ 4 สี (--hue-l --hue-d --deep --fluid) ที่เหลือคำนวณให้เองทั้งโหมดสว่างและโหมดมืด
+   อยากได้ธีมของหน้างานตัวเอง: คัดลอกบรรทัดธีมหนึ่งบรรทัด ตั้งชื่อใหม่ แล้วเพิ่มชื่อใน THEMES ของ app.js */
+
+/* ===== ธีม: สีประจำหน้างาน ===== */
+:root, :root[data-theme="care"] {           /* ดูแลผู้สูงอายุ ผู้ป่วย: เขียวอมฟ้า สงบ */
+  --hue-l: #0b6f78; --hue-d: #66d3da; --deep: #0b4f57; --fluid: #3cb4bd; }
+:root[data-theme="farm"] {                   /* เกษตร สัตว์น้ำ: เขียวใบไม้ น้ำสีฟ้า */
+  --hue-l: #2f6d1e; --hue-d: #9cd66f; --deep: #24501a; --fluid: #3d93d1; }
+:root[data-theme="factory"] {                /* โรงงาน: เทาเหล็ก ส้มเซฟตี้ */
+  --hue-l: #b0450a; --hue-d: #ffa24f; --deep: #2a3038; --fluid: #e08a2c; }
+:root[data-theme="coldchain"] {              /* ห้องเย็น ขนส่งเย็น: ฟ้าน้ำแข็ง */
+  --hue-l: #0d63a5; --hue-d: #8ad3ff; --deep: #0c3a63; --fluid: #5cc3f0; }
+
+/* ===== สีที่คำนวณจากธีม (โหมดสว่าง) ===== */
 :root {
   color-scheme: light dark;
-  --bg: #eef3f8; --card: #ffffff; --line: #cfdbe6; --ink: #0d2236; --dim: #557089;
-  --brand: #124e78; --on-brand: #ffffff; --ok: #138a4e; --warn: #b36b00; --bad: #c62f3a; --on-bad: #ffffff;
-  --font: system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", "Sarabun", sans-serif;
+  --accent: var(--hue-l); --on-accent: #ffffff;
+  --bg: color-mix(in oklab, var(--hue-l) 6%, #f5f6f4);
+  --surface: color-mix(in oklab, var(--hue-l) 2%, #ffffff);
+  --surface-2: color-mix(in oklab, var(--hue-l) 7%, #f3f4f2);
+  --line: color-mix(in oklab, var(--hue-l) 16%, #d8dcda);
+  --ink: #142024; --dim: #4f5f63;
+  /* สีความหมาย ใช้เหมือนกันทุกธีม: ปกติ เฝ้าระวัง อันตราย */
+  --ok: #17784b; --warn: #a65b00; --bad: #c42a1e; --on-bad: #ffffff;
+  /* สีเดียวกันแต่สดกว่า ใช้กับเส้นและพื้นที่ใหญ่ในภาพ (ตัวหนังสือใช้ชุดบน) */
+  --ok-g: #1f9d61; --warn-g: #d27f00; --bad-g: #d93425;
+  /* แถบหัวแอปเป็นพื้นเข้มเสมอ ป้ายบนแถบจึงใช้สีสว่าง */
+  --band: var(--deep); --on-band: #ffffff; --band-dim: rgba(255, 255, 255, .78);
+  --chip-ok: #5ee39d; --chip-warn: #ffcb66; --chip-bad: #ff8a80;
+  --shadow: 0 1px 2px rgba(16, 30, 34, .06), 0 8px 24px -12px rgba(16, 30, 34, .18);
+  --font: "Noto Sans Thai", "Sukhumvit Set", "IBM Plex Sans Thai", "Sarabun", "Leelawadee UI", system-ui, sans-serif;
+  --num: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.16, 1, .3, 1);
 }
+/* ===== โหมดมืด ===== */
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #08121d; --card: #0e1a2b; --line: #22405c; --ink: #eaf6ff; --dim: #8fa9bf;
-    --brand: #6fb6ff; --on-brand: #08121d; --ok: #3ddc84; --warn: #ffb547; --bad: #ff6b70; --on-bad: #1a0508; }
+  :root {
+    --accent: var(--hue-d); --on-accent: #07141a;
+    --bg: color-mix(in oklab, var(--deep) 26%, #080b0e);
+    --surface: color-mix(in oklab, var(--deep) 30%, #0e1317);
+    --surface-2: color-mix(in oklab, var(--deep) 40%, #12181d);
+    --line: color-mix(in oklab, var(--hue-d) 18%, #1f272d);
+    --ink: #ecf3f4; --dim: #a3b3b7;
+    --ok: #4fd98f; --warn: #ffb547; --bad: #ff6f63; --on-bad: #240503;
+    --ok-g: var(--ok); --warn-g: var(--warn); --bad-g: var(--bad);
+    --band: color-mix(in oklab, var(--deep) 80%, #000000);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -14px rgba(0, 0, 0, .7);
+  }
 }
+
+/* ===== พื้นฐาน ===== */
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.5; }
-.wrap { max-width: 960px; margin: 0 auto; padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-h1 { font-size: 28px; line-height: 1.2; margin: 0; }
-h2 { font-size: 18px; margin: 0 0 8px; color: var(--brand); }
-.sub, .dim { margin: 0; color: var(--dim); font-size: 14px; }
-.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; word-break: break-all; }
-.pill { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 14px; }
-.pill[data-kind="ok"] { color: var(--ok); border-color: var(--ok); }
-.pill[data-kind="warn"] { color: var(--warn); border-color: var(--warn); }
-.pill[data-kind="bad"] { color: var(--bad); border-color: var(--bad); }
-.banner { margin: 12px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--card); border: 2px dashed var(--warn); color: var(--warn); font-weight: 600; }
-.alarm { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--bad); color: var(--on-bad); font-weight: 700; animation: blink 1s steps(2) infinite; }
-@keyframes blink { 50% { opacity: .7; } }
-@media (prefers-reduced-motion: reduce) { .alarm { animation: none; } }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-width: 0; }
-.wide { grid-column: span 3; }
-.big-card { border-width: 3px; }
-.big-card[data-lvl="0"] { border-color: var(--ok); }
-.big-card[data-lvl="1"] { border-color: var(--warn); }
-.big-card[data-lvl="2"] { border-color: var(--bad); }
-.big-card.stale { opacity: .55; border-style: dashed; }
-.value { font-size: 56px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.level { margin: 4px 0; font-size: 20px; font-weight: 700; }
-.big-card[data-lvl="1"] .level { color: var(--warn); }
-.big-card[data-lvl="2"] .level { color: var(--bad); }
-.spark { width: 100%; height: 80px; color: var(--brand); }
-button { font: inherit; width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
-  background: var(--card); color: var(--ink); cursor: pointer; }
-button.main { background: var(--brand); border-color: var(--brand); color: var(--on-brand); font-weight: 700; }
-button:disabled { opacity: .5; cursor: wait; }
-button.ghost { margin-top: 8px; font-size: 14px; min-height: 40px; }
-.msg { min-height: 1.5em; margin: 8px 0 0; font-size: 14px; color: var(--dim); }
-.msg[data-kind="ok"] { color: var(--ok); }
-.msg[data-kind="warn"] { color: var(--warn); }
-.msg[data-kind="bad"] { color: var(--bad); }
-.log { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow: auto; }
-.log li { display: grid; grid-template-columns: 72px 1fr; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-.log .t { color: var(--dim); font-variant-numeric: tabular-nums; }
-footer { margin: 18px 0 8px; color: var(--dim); font-size: 13px; }
-@media (max-width: 720px) {
-  .grid { grid-template-columns: minmax(0, 1fr); }
-  .wide { grid-column: auto; }
-  .value { font-size: 48px; }
+html { scrollbar-color: var(--line) transparent; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent); color: var(--on-accent); }
+h1, h2, p { margin: 0; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); }
+.dim { color: var(--dim); font-size: 14px; }
+.mono { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+.ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ===== แถบหัวแอป: สีประจำธีม + ไอคอนจาง ๆ มุมขวา ===== */
+.top { position: relative; overflow: hidden; background: var(--band); color: var(--on-band);
+  border-radius: 0 0 26px 26px; padding: calc(16px + env(safe-area-inset-top)) 16px 18px; }
+.top-in { position: relative; max-width: 948px; margin: 0 auto; display: grid; gap: 12px; }
+.watermark { position: absolute; right: -42px; top: -22px; width: 150px; height: 150px; opacity: .13;
+  fill: none; stroke: var(--on-band); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.brand { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.mark { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+  background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.mark svg { width: 26px; height: 26px; fill: none; stroke: var(--on-band); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.brand-text { min-width: 0; }
+h1 { font-size: 23px; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+.sub { color: var(--band-dim); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; padding: 5px 12px 5px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); font-size: 13px; line-height: 1.35; }
+.chip::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--k, var(--chip-warn)); }
+.chip[data-kind="ok"] { --k: var(--chip-ok); }
+.chip[data-kind="warn"] { --k: var(--chip-warn); }
+.chip[data-kind="bad"] { --k: var(--chip-bad); }
+.chip[data-kind="ok"]::before { box-shadow: 0 0 0 3px color-mix(in oklab, var(--chip-ok) 30%, transparent); }
+
+/* ===== ป้ายโหมดทดลอง และแถบเตือนอันตราย ===== */
+.banner { margin-top: 2px; padding: 9px 14px; text-wrap: balance; border-radius: 14px; border: 1.5px dashed var(--warn); color: var(--warn); font-weight: 700; font-size: 14px;
+  background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--warn) 9%, var(--surface)) 0 12px, var(--surface) 12px 24px); }
+.alarm { margin-top: 12px; display: flex; gap: 10px; align-items: flex-start; padding: 13px 16px; border-radius: 16px;
+  background: var(--bad); color: var(--on-bad); font-weight: 700; box-shadow: 0 10px 24px -12px var(--bad); }
+.alarm[hidden] { display: none; }
+.alarm .ico { width: 24px; height: 24px; margin-top: 1px; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+
+/* ===== การ์ด ===== */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 16px 18px 18px; min-width: 0; box-shadow: var(--shadow); }
+.card h2 { font-size: 15px; font-weight: 700; color: var(--dim); margin-bottom: 10px; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.card-head h2 { margin: 0; }
+
+/* ===== การ์ดหลัก: สีตามระดับ (--lvl) ===== */
+.hero { --lvl: var(--dim); --lvl-g: var(--line); border: 2px solid var(--line); transition: border-color .4s, opacity .4s; }
+.hero[data-lvl="0"] { --lvl: var(--ok); --lvl-g: var(--ok-g); border-color: color-mix(in oklab, var(--ok) 55%, var(--line)); }
+.hero[data-lvl="1"] { --lvl: var(--warn); --lvl-g: var(--warn-g); border-color: var(--warn); }
+.hero[data-lvl="2"] { --lvl: var(--bad); --lvl-g: var(--bad-g); border-color: var(--bad); background: color-mix(in oklab, var(--bad) 7%, var(--surface)); }
+.hero.stale { opacity: .55; border-style: dashed; }
+.hero.stale .visual { filter: grayscale(1); }
+.hero[data-lvl=""] .visual { opacity: .5; }
+.hero-body { display: grid; }
+.visual svg { display: block; width: 100%; height: auto; overflow: visible; }
+.readout { min-width: 0; }
+.value { display: flex; align-items: baseline; justify-content: inherit; gap: 4px; font-family: var(--num); font-weight: 800;
+  font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -.03em; }
+#value { font-size: 60px; }
+.unit { font-size: 22px; font-weight: 700; color: var(--dim); letter-spacing: 0; }
+.level { display: inline-block; margin: 10px 0 6px; padding: 3px 14px; border-radius: 999px; font-size: 17px; font-weight: 700;
+  color: var(--lvl); background: color-mix(in oklab, var(--lvl) 13%, transparent); }
+.hero .dim { font-size: 13.5px; }
+
+/* หน้าปัดครึ่งวง: ตัวเลขอยู่ในวง ข้อความอื่นต่อลงมาข้างล่าง */
+.hero[data-visual="gauge"] .hero-body { justify-items: center; text-align: center; }
+.hero[data-visual="gauge"] .readout { display: contents; }
+.hero[data-visual="gauge"] .visual { grid-area: 1 / 1; width: 100%; max-width: 320px; }
+.hero[data-visual="gauge"] .value { grid-area: 1 / 1; align-self: end; justify-content: center; margin-bottom: 30px; }
+.hero[data-visual="gauge"] .tank, .hero[data-visual="tank"] .gauge { display: none; }
+/* ถัง: ภาพซ้าย ตัวเลขขวา */
+.hero[data-visual="tank"] .hero-body { grid-template-columns: 122px minmax(0, 1fr); gap: 18px; align-items: center; }
+
+.g-track { fill: none; stroke: var(--surface-2); stroke-width: 20; stroke-linecap: round; }
+.g-zone { fill: none; stroke-width: 6; }
+.g-tick { stroke: var(--line); stroke-width: 2; stroke-linecap: round; }
+.g-value { fill: none; stroke: var(--lvl-g); stroke-width: 20; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100;
+  transition: stroke-dashoffset .9s var(--ease), stroke .4s; }
+.g-needle { transform-origin: 120px 128px; transition: transform .9s var(--ease); }
+.g-needle circle { fill: var(--surface); stroke: var(--lvl-g); stroke-width: 4; transition: stroke .4s; }
+.g-lab, .t-lab, .s-lab { fill: var(--dim); font-family: var(--num); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.t-lab { font-size: 14px; }
+.z1 { stroke: var(--warn-g); } .z2 { stroke: var(--bad-g); }
+
+.t-body { fill: var(--surface-2); stroke: var(--lvl-g); stroke-width: 2.5; transition: stroke .4s; }
+.t-cap, .t-leg { fill: var(--line); stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+.t-liquid { transform: translateY(168px); transition: transform .9s var(--ease); }
+.t-fill { fill: var(--fluid); }
+.t-drift { animation: drift 4s linear infinite; }
+@keyframes drift { to { transform: translateX(40px); } }
+.t-shine { fill: #ffffff; opacity: .22; }
+.t-mark { stroke-width: 2; stroke-dasharray: 5 4; }
+
+/* ===== สั่งงาน ===== */
+button { font: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px;
+  padding: 10px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+  transition: background-color .2s, border-color .2s, transform .12s; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+button:active:not(:disabled) { transform: scale(.98); }
+button.main { min-height: 58px; font-size: 18px; font-weight: 700; background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+  box-shadow: 0 8px 20px -10px var(--accent); }
+button.main .ico { width: 22px; height: 22px; stroke-width: 2.6; }
+body.alarming button.main { background: var(--bad); border-color: var(--bad); color: var(--on-bad); box-shadow: 0 8px 20px -8px var(--bad); }
+button:disabled { opacity: .55; cursor: wait; box-shadow: none; }
+button.ghost { margin-top: 10px; font-size: 14px; min-height: 44px; color: var(--dim); background: transparent; }
+button.ghost:hover { border-color: var(--accent); color: var(--ink); }
+.msg { margin-top: 10px; padding: 10px 14px; border-radius: 12px; font-size: 14.5px; font-weight: 600; color: var(--dim); background: var(--surface-2); }
+.msg[data-kind="ok"] { color: var(--ok); background: color-mix(in oklab, var(--ok) 12%, var(--surface)); }
+.msg[data-kind="warn"] { color: var(--warn); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); }
+.msg[data-kind="bad"] { color: var(--bad); background: color-mix(in oklab, var(--bad) 12%, var(--surface)); }
+
+/* ===== กราฟค่าล่าสุด ===== */
+.spark { display: block; width: 100%; height: auto; color: var(--accent); }
+.s-band { opacity: .16; } .s-band.z1 { fill: var(--warn-g); } .s-band.z2 { fill: var(--bad-g); }
+.s-line { stroke-width: 1.5; stroke-dasharray: 4 4; }
+#sparkDot { fill: var(--lvl, var(--accent)); stroke: var(--surface); stroke-width: 2; }
+.s-empty { fill: var(--dim); font-family: var(--font); font-size: 13px; }
+.legend { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--dim); }
+.legend .sw { width: 12px; height: 12px; border-radius: 4px; }
+.legend .w1 { background: color-mix(in oklab, var(--warn-g) 45%, transparent); }
+.legend .w2 { background: color-mix(in oklab, var(--bad-g) 45%, transparent); margin-left: 6px; }
+.legend .dim { margin-left: auto; font-size: 13px; }
+
+/* ===== บันทึก ===== */
+.log { list-style: none; margin: 0; padding: 0; max-height: 240px; overflow: auto; overscroll-behavior: contain; }
+.log:empty::before { content: "ยังไม่มีรายการ คำสั่งที่ส่งและคำตอบจากบอร์ดจะขึ้นที่นี่"; color: var(--dim); font-size: 14px; }
+.log li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.log li:first-child { border-top: 0; }
+.log .t { color: var(--dim); font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+
+footer { margin: 18px 2px 8px; color: var(--dim); font-size: 13px; display: grid; gap: 8px; }
+.topics { padding: 10px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); }
+
+/* ===== จอกว้าง: การ์ดหลักซ้าย สั่งงานกับกราฟขวา ===== */
+@media (min-width: 760px) {
+  .grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+  .hero { grid-row: span 2; align-self: stretch; display: flex; flex-direction: column; }
+  .hero-body { flex: 1; align-content: center; }
+  .wide { grid-column: 1 / -1; }
+  #value { font-size: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
 }

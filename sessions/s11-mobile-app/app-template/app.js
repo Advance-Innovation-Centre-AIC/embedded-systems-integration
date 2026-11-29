@@ -9,6 +9,7 @@
 //           <PREFIX>device/<DEVICE>/ack        บอร์ด -> แอป  {"id":n,"ok":0|1,"why":"..."}
 // เปิดแบบนี้: index.html?mode=demo   (ไม่ต่อเน็ต ข้อมูลทดลอง)
 //           index.html?mode=scene&device=eva-07&prefix=elder/
+//           ลองธีมกับภาพหลักโดยไม่แก้ไฟล์: index.html?mode=demo&theme=farm&visual=tank
 // ไม่มีรหัสผ่านในไฟล์นี้ และห้ามใส่ broker สาธารณะใครก็อ่านและส่งได้ ห้ามส่งของลับ
 //
 // ต่อยอดได้ (เขียนเองหรือใช้ AI ช่วย) แต่ต้องอธิบายได้ทุก topic และทุกคำสั่งที่แอปใช้
@@ -26,6 +27,12 @@ const CONFIG = {
   VALUE_TH: "ค่าที่วัด",             // ชื่อค่าบนจอ
   UNIT: "%",
   LEVEL_TH: ["ปกติ", "เฝ้าระวัง", "อันตราย"],
+  // หน้าตา: เลือกให้เข้ากับหน้างานของเรา
+  THEME: "care",                   // farm | factory | care | coldchain (สีทั้งแอป อยู่ใน style.css)
+  VISUAL: "gauge",                 // gauge = หน้าปัดครึ่งวง · tank = ถัง ของเหลวขึ้นลงตามค่า
+  MIN: 0, MAX: 100,                // สเกลของหน้าปัด ถัง และกราฟ
+  WARN_AT: 70, DANGER_AT: 85,      // เส้นเกณฑ์บนจอ ต้องตรงกับเกณฑ์ฝั่ง Eva Kit (บอร์ดเป็นคนตัดสิน lvl)
+                                   // ถ้ายิ่งต่ำยิ่งอันตราย (น้ำในถังน้อย ดินแห้ง) ให้ DANGER_AT น้อยกว่า WARN_AT เช่น 30 กับ 15
   STALE_S: 15,                     // ไม่ได้ยินบอร์ดเกินนี้ = ขาดการติดต่อ
   ACK_WAIT_MS: 5000,               // รอคำตอบของคำสั่งนานสุดเท่านี้
   CMD_GAP_MS: 1200,                // ส่งคำสั่งห่างกันอย่างน้อยเท่านี้ (บอร์ดมีช่องรับข้อความช่องเดียว)
@@ -51,6 +58,8 @@ const CONFIG = {
 const $ = (id) => document.getElementById(id);
 const DEVICE_RE = /^[A-Za-z0-9_-]{1,23}$/;   // กติกาชื่ออุปกรณ์ของ Scene
 const PREFIX_RE = /^[a-z0-9_-]+\/$/;         // พิมพ์เล็ก มี / ปิดท้าย
+const THEMES = ["farm", "factory", "care", "coldchain"];   // ต้องมีชื่อเดียวกันใน style.css
+const VISUALS = ["gauge", "tank"];
 
 function num(v) { return (typeof v === "number" && Number.isFinite(v)) ? v : null; }
 function str(v, max) { return typeof v === "string" ? v.slice(0, max || 40) : ""; }
@@ -62,7 +71,36 @@ const qs = new URLSearchParams(location.search);
 const MODE = (qs.get("mode") in CONFIG.BROKERS) ? qs.get("mode") : CONFIG.DEFAULT_MODE;
 const DEVICE = DEVICE_RE.test(qs.get("device") || "") ? qs.get("device") : CONFIG.DEVICE;
 const PREFIX = PREFIX_RE.test(qs.get("prefix") || "") ? qs.get("prefix") : CONFIG.PREFIX;
+const THEME = THEMES.includes(qs.get("theme")) ? qs.get("theme") : CONFIG.THEME;
+const VISUAL = VISUALS.includes(qs.get("visual")) ? qs.get("visual") : CONFIG.VISUAL;
 const BROKER = CONFIG.BROKERS[MODE];
+
+// ช่วงเกณฑ์ไว้ระบายสี คิดครั้งเดียวจาก CONFIG แล้วใช้ทั้งหน้าปัด ถัง และกราฟ
+// เป็นค่าในหน่วยของเรา: [{lvl:1, lo, hi} = แถบเฝ้าระวัง, {lvl:2, lo, hi} = แถบอันตราย]
+const LOW_IS_BAD = CONFIG.DANGER_AT < CONFIG.WARN_AT;
+const ZONES = LOW_IS_BAD
+  ? [{ lvl: 1, lo: CONFIG.DANGER_AT, hi: CONFIG.WARN_AT }, { lvl: 2, lo: CONFIG.MIN, hi: CONFIG.DANGER_AT }]
+  : [{ lvl: 1, lo: CONFIG.WARN_AT, hi: CONFIG.DANGER_AT }, { lvl: 2, lo: CONFIG.DANGER_AT, hi: CONFIG.MAX }];
+
+// ค่า -> สัดส่วน 0..1 บนสเกล MIN..MAX (เกินสเกลก็ติดขอบ ไม่ล้นออกนอกภาพ)
+function frac(v) {
+  const f = (v - CONFIG.MIN) / ((CONFIG.MAX - CONFIG.MIN) || 1);
+  return Math.min(1, Math.max(0, f));
+}
+
+// ระดับจากค่า ใช้ในโหมดทดลองเท่านั้น ของจริงบอร์ดเป็นคนบอก lvl มาใน telemetry
+function levelOf(v) {
+  const past = (t) => LOW_IS_BAD ? v <= t : v >= t;
+  return past(CONFIG.DANGER_AT) ? 2 : past(CONFIG.WARN_AT) ? 1 : 0;
+}
+
+const SVGNS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs, parent) {
+  const el = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  parent.append(el);
+  return el;
+}
 
 // ===== 3) หัวข้อ (สร้างที่เดียว ใช้ทั้งไฟล์) =====================================
 function topics() {
@@ -84,10 +122,11 @@ const S = {
 };
 
 // ===== 5) หน้าจอ =============================================================
-function setConn(text, kind) {          // kind: ok | warn | bad
-  $("conn").textContent = text;
-  $("conn").dataset.kind = kind;
+function setChip(id, text, kind) {      // kind: ok | warn | bad
+  $(id).textContent = text;
+  $(id).dataset.kind = kind;
 }
+function setConn(text, kind) { setChip("conn", text, kind); }
 
 function setMsg(text, kind) {
   $("cmdMsg").textContent = text;
@@ -106,19 +145,72 @@ function addLog(text) {
   while ($("log").children.length > 40) $("log").lastChild.remove();
 }
 
+// วาดส่วนที่ไม่เปลี่ยนของภาพหลักครั้งเดียวตอนเริ่ม: แถบเกณฑ์ ขีดสเกล เส้นระดับบนถัง
+function setupHero() {
+  $("valueCard").dataset.visual = VISUAL;
+  const arc = "M8 128 A112 112 0 0 1 232 128";           // วงนอกของหน้าปัด (แถบเกณฑ์)
+  for (const z of ZONES) {
+    const a = frac(z.lo) * 100, len = (frac(z.hi) - frac(z.lo)) * 100;
+    svgEl("path", { d: arc, pathLength: 100, class: "g-zone z" + z.lvl,
+      "stroke-dasharray": "0 " + a.toFixed(2) + " " + len.toFixed(2) + " 200" }, $("gZones"));
+  }
+  for (let i = 0; i <= 10; i++) {                          // ขีดทุก 10% ของสเกล
+    const th = Math.PI * (1 - i / 10);
+    const c = Math.cos(th), s = Math.sin(th);
+    svgEl("line", { class: "g-tick", x1: 120 + 74 * c, y1: 128 - 74 * s, x2: 120 + 80 * c, y2: 128 - 80 * s }, $("gTicks"));
+  }
+  $("gMin").textContent = String(CONFIG.MIN);
+  $("gMax").textContent = String(CONFIG.MAX);
+  for (const t of [CONFIG.WARN_AT, CONFIG.DANGER_AT]) {   // เส้นประบอกเกณฑ์บนถัง
+    const y = (186 - 168 * frac(t)).toFixed(1);
+    const z = t === CONFIG.DANGER_AT ? 2 : 1;
+    svgEl("line", { class: "t-mark z" + z, x1: 16, x2: 96, y1: y, y2: y }, $("tMarks"));
+    svgEl("text", { class: "t-lab", x: 104, y: Number(y) + 4 }, $("tMarks")).textContent = String(t);
+  }
+}
+
+function drawHero() {                   // ขยับเข็ม แถบสี และระดับในถังตามค่าล่าสุด
+  const f = S.value === null ? 0 : frac(S.value);
+  $("gValue").style.strokeDashoffset = (100 - f * 100).toFixed(2);
+  $("gNeedle").style.transform = "rotate(" + (f * 180).toFixed(1) + "deg)";
+  $("tLiquid").style.transform = "translateY(" + ((1 - f) * 168).toFixed(1) + "px)";
+}
+
 function drawSpark() {                  // เส้นค่าล่าสุดแบบ SVG ไม่ต้องใช้ไลบรารี
   const h = S.history;
   const line = $("sparkLine");
-  if (h.length < 2) { line.setAttribute("points", ""); return; }
-  const lo = Math.min(...h), hi = Math.max(...h);
-  const span = (hi - lo) || 1;
-  const pts = h.map((v, i) => {
-    const x = (i / (CONFIG.HISTORY - 1)) * 300;
-    const y = 70 - ((v - lo) / span) * 60;
-    return x.toFixed(1) + "," + y.toFixed(1);
+  const W = 320, TOP = 8, BOT = 122;
+  // สเกลคงที่ MIN..MAX จะได้เทียบกับแถบเกณฑ์ได้ ถ้าค่าหลุดสเกลค่อยขยายให้เห็น
+  const lo = Math.min(CONFIG.MIN, ...h), hi = Math.max(CONFIG.MAX, ...h);
+  const yOf = (v) => BOT - ((v - lo) / ((hi - lo) || 1)) * (BOT - TOP);
+  const bands = $("sparkBands");
+  bands.replaceChildren();
+  for (const z of ZONES) {
+    svgEl("rect", { class: "s-band z" + z.lvl, x: 0, width: W, y: yOf(z.hi), height: Math.max(0, yOf(z.lo) - yOf(z.hi)) }, bands);
+  }
+  for (const t of [CONFIG.WARN_AT, CONFIG.DANGER_AT]) {
+    const z = t === CONFIG.DANGER_AT ? 2 : 1;
+    svgEl("line", { class: "s-line z" + z, x1: 0, x2: W, y1: yOf(t), y2: yOf(t) }, bands);
+    svgEl("text", { class: "s-lab", x: 4, y: yOf(t) - 4 }, bands).textContent = String(t);
+  }
+  $("sparkScale").textContent = "สเกล " + lo + "–" + hi + " " + CONFIG.UNIT;
+  $("sparkEmpty").style.display = h.length < 2 ? "" : "none";
+  if (h.length < 2) {
+    line.setAttribute("points", "");
+    $("sparkArea").setAttribute("d", "");
+    return;
+  }
+  const pts = h.map((v, i) => {         // เต็มความกว้างเสมอ ค่าใหม่สุดอยู่ขวามือ
+    const x = (i / (h.length - 1)) * W;
+    return x.toFixed(1) + "," + yOf(v).toFixed(1);
   });
   line.setAttribute("points", pts.join(" "));
-  $("sparkRange").textContent = lo + "–" + hi + " " + CONFIG.UNIT;
+  $("sparkArea").setAttribute("d", "M0," + BOT + " L" + pts.join(" L") + " L" + W + "," + BOT + " Z");
+  const dot = $("sparkDot");
+  dot.setAttribute("cx", String(W));
+  dot.setAttribute("cy", yOf(h[h.length - 1]).toFixed(1));
+  dot.style.fill = S.lvl === null ? "" : "var(--" + ["ok", "warn", "bad"][S.lvl] + "-g)";
+  $("sparkRange").textContent = Math.min(...h) + "–" + Math.max(...h) + " " + CONFIG.UNIT;
 }
 
 function drawValue() {
@@ -128,23 +220,31 @@ function drawValue() {
   card.dataset.lvl = lvl === null ? "" : String(lvl);
   $("level").textContent = lvl === null ? "ยังไม่มีข้อมูล" : (CONFIG.LEVEL_TH[lvl] || "ไม่ทราบ");
   $("alarms").textContent = S.alarms.length ? "คำเตือน: " + S.alarms.join(", ") : "ไม่มีคำเตือน";
+  drawHero();
   drawSpark();
 }
 
 function drawAge() {                    // ทุก 1 วินาที: ค่าสดหรือเงียบไปแล้ว
-  if (!S.lastAt) { $("age").textContent = "ยังไม่ได้ยินบอร์ด"; return; }
+  const who = MODE === "demo" ? "บอร์ดจำลอง" : DEVICE;
+  if (!S.lastAt) {
+    $("age").textContent = "ยังไม่ได้ยินบอร์ด";
+    setChip("board", "รอ " + who, "warn");
+    return;
+  }
   const s = Math.round((Date.now() - S.lastAt) / 1000);
   const stale = s > CONFIG.STALE_S;
   $("age").textContent = stale ? "ขาดการติดต่อ " + s + " วินาที (ค่าเก่า)" : "อัปเดต " + s + " วินาทีที่แล้ว";
   $("valueCard").classList.toggle("stale", stale);
+  setChip("board", stale ? who + " · เงียบ" : who + " · ส่งค่าอยู่", stale ? "bad" : "ok");
 }
 
 function alarm(on, why) {
   if (on === S.alarmOn) return;
   S.alarmOn = on;
   $("alarm").hidden = !on;
+  document.body.classList.toggle("alarming", on);   // ปุ่มรับทราบเปลี่ยนเป็นสีแดงระหว่างมีเหตุ
   if (!on) return;
-  $("alarm").textContent = "อันตราย: " + why + " · แตะ รับทราบ เมื่อมีคนไปดูแล้ว";
+  $("alarmText").textContent = "อันตราย: " + why + " · แตะ รับทราบ เมื่อมีคนไปดูแล้ว";
   if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
   notify("อันตรายที่ " + DEVICE, why);
 }
@@ -264,10 +364,13 @@ let demoTick = 0, demoAcked = true;
 function startDemo() {
   setConn("ทดลอง · ข้อมูลปลอม ไม่ได้ต่อบอร์ด", "warn");
   $("demoBanner").hidden = false;
+  const span = CONFIG.MAX - CONFIG.MIN;
   setInterval(() => {
     demoTick += 1;
-    const v = Math.round(55 + 40 * Math.sin(demoTick / 6));
-    const lvl = v >= 85 ? 2 : v >= 70 ? 1 : 0;
+    // แกว่งขึ้นลงช่วง 15–95% ของสเกล สเกลแคบ (เช่นอุณหภูมิห้องเย็น) ปัดทศนิยม 1 ตำแหน่ง
+    const raw = CONFIG.MIN + span * (0.55 + 0.40 * Math.sin(demoTick / 6));
+    const v = span >= 20 ? Math.round(raw) : Math.round(raw * 10) / 10;
+    const lvl = levelOf(v);
     if (lvl < 2) demoAcked = false;
     const alarms = (lvl === 2 && !demoAcked) ? ["value_high"] : [];
     onTelemetry({ dev: DEVICE, seq: demoTick, [CONFIG.VALUE_KEY]: v, lvl, alarms });
@@ -279,9 +382,14 @@ function demoAck(id) {
 
 // ===== 10) เริ่มแอป =========================================================
 function start() {
+  document.documentElement.dataset.theme = THEME;
+  for (const u of document.querySelectorAll(".themeUse")) u.setAttribute("href", "#t-" + THEME);
+  const deep = getComputedStyle(document.documentElement).getPropertyValue("--deep").trim();
+  if (deep) document.querySelector('meta[name="theme-color"]').setAttribute("content", deep);
   document.title = CONFIG.TITLE;
   $("title").textContent = CONFIG.TITLE;
   $("valueName").textContent = CONFIG.VALUE_TH + " (" + CONFIG.UNIT + ")";
+  $("unit").textContent = CONFIG.UNIT;
   $("device").textContent = DEVICE + " · " + PREFIX + " · " + BROKER.name;
   $("topics").textContent = "ฟัง " + T.tele + " และ " + T.ack + " · สั่งที่ " + T.cmd;
   $("ack").addEventListener("click", sendAck);
@@ -289,7 +397,9 @@ function start() {
     if (!("Notification" in window)) { setMsg("เบราว์เซอร์นี้ไม่มีการแจ้งเตือน", "warn"); return; }
     Notification.requestPermission().then((p) => setMsg(p === "granted" ? "เปิดการแจ้งเตือนแล้ว" : "ไม่ได้อนุญาตการแจ้งเตือน", ""));
   });
+  setupHero();
   drawValue();
+  drawAge();
   setInterval(drawAge, 1000);
   connect();
   // service worker ทำงานได้เฉพาะ https หรือ http://localhost
