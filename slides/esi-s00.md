@@ -162,7 +162,7 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 
 <div class="trio anim-in">
 <figure><img src="img/guide/bs_board.webp" alt="BENTO Scene ถังน้ำเล็กขณะบอร์ดจำลองต่ออยู่และสั่งปั๊ม P-1"><figcaption style="font-size:.74em"><b>วงจรแรก</b> <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> บน BENTO Emulator ต่อ Scene บนเครื่องเดียวกัน แล้วสั่งปั๊ม</figcaption></figure>
-<figure><img src="img/course/s00-auto-eva.webp" alt="จอถัง T-1 ที่ปั๊มเปิดเองเมื่อน้ำต่ำ ป้าย SIM"><figcaption style="font-size:.74em"><b>แก้โค้ด</b> ให้บอร์ดสั่งปั๊มเองเมื่อน้ำต่ำกว่า 30 % แล้วส่งลง Eva Kit</figcaption></figure>
+<figure><img src="img/course/s00-auto-eva.webp" alt="จอถัง T-1 ที่ปั๊มเปิดเองเมื่อน้ำต่ำ ป้าย SIM"><figcaption style="font-size:.74em"><b>แก้โค้ด</b> ให้บอร์ดสั่งปั๊มเองจนผ่านภารกิจของ Scene แล้วส่งลง Eva Kit</figcaption></figure>
 <figure><img src="img/guide/farm_plc.webp" alt="BENTO Scene ฟาร์มผัก พร้อมแผงรีจิสเตอร์ PLC"><figcaption style="font-size:.74em"><b>PLC</b> เห็นกับตาว่า PLC ตัดสินใจเอง บอร์ดแค่ตั้งค่าและเฝ้าดู</figcaption></figure>
 </div>
 
@@ -320,12 +320,12 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 
 ```python
 # ส่วนที่ 1: วางก่อนบรรทัด def draw():
-LOW, HIGH = 30, 80     # ต่ำกว่า LOW เปิด · สูงกว่า HIGH ปิด
+LOW, HIGH = 20, 80     # ถึง LOW หรือต่ำกว่า เปิด · ถึง HIGH ขึ้นไป ปิด
 
 def auto():
-    if V["level"] < LOW and not V["cmd"]:
+    if V["level"] <= LOW and not V["cmd"]:
         tapped()       # ทางส่งคำสั่งเดิมของปุ่ม: เปิด
-    elif V["level"] > HIGH and V["cmd"]:
+    elif V["level"] >= HIGH and V["cmd"]:
         tapped()       # ปิด
 
 # ส่วนที่ 2: ในบล็อกทุก 1 วินาทีของลูป
@@ -335,9 +335,9 @@ def auto():
 
 </div>
 <div class="c40">
-<div class="shot"><img src="img/course/s00-auto-eva.webp" alt="จอถัง T-1 ปั๊ม P-1 เดินเองหลังน้ำลดต่ำกว่า 30 เปอร์เซ็นต์" style="max-height:200px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · ไม่มีใครแตะ ปั๊มเปิดเองหลังน้ำลดต่ำกว่า 30 %</div>
-<div class="see"><b>ผ่านเมื่อ</b> Scene ที่ ×10 ปั๊ม P-1 เดินเองต่ำกว่า 30 % หยุดเองเกิน 80 % และตอบได้ว่าทำไมใช้สองเส้น</div>
+<div class="shot"><img src="img/course/s00-auto-eva.webp" alt="จอถัง T-1 ปั๊ม P-1 เดินเองหลังน้ำลดถึงเส้นล่าง" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · ไม่มีใครแตะ ปั๊มเปิดเองหลังน้ำลดถึงเส้นล่าง</div>
+<div class="see"><b>ผ่านเมื่อ</b> แท็บ <b>ภารกิจ</b> → <b>เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น</b> → เริ่ม → <b>ผ่าน</b> · เปิดภายใน 30 วินาทีหลัง 20 % · ปิดภายใน 10 วินาทีหลัง 80 % · ไม่ถึง 100 %</div>
 <div class="credit">เฉลย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s00-foundation/examples/s00_tiny_tank_auto.py" target="_blank">examples/s00_tiny_tank_auto.py</a></div>
 </div>
 </div>
@@ -374,7 +374,7 @@ def auto():
 <ol class="steps">
 <li><span>เสียบ Eva Kit · IDE กด <b>Connect</b> เลือก <b>KitProg3</b> จนขึ้น Connected</span></li>
 <li><span>ไฟล์จากกิจกรรม 3 → <b>Program to Device</b> (ถามแทนที่ กด Replace)</span></li>
-<li><span>ดูปั๊มจำลองเปิดปิดเองระหว่าง 30 กับ 80</span></li>
+<li><span>ดูปั๊มจำลองเปิดปิดเองระหว่าง 20 กับ 80</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> อธิบายได้ว่าทำไมบอร์ดขึ้น SIM ทั้งที่ Emulator ขึ้น LIVE: <code>127.0.0.1</code> คือเครื่องตัวเอง สำหรับ Eva Kit คือตัวบอร์ด ไม่ใช่โน้ตบุ๊ก</div>
 <div class="tip">ให้บอร์ดจริงต่อ Scene ต้องแชร์ Scene ในเครือข่ายและจับคู่บอร์ด เราทำในคาบ 8</div>
