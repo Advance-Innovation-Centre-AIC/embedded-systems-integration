@@ -273,7 +273,7 @@ Embedded Systems Integration · คาบ 1 / 14
 | ไมโครโฟน | `mic.level()` |
 | จอสัมผัส 800x480 | `ui.*` |
 
-<div class="warn">ไม่มีเซนเซอร์อุณหภูมิที่ Python อ่านได้ และไม่มี Modbus ตัวอย่างที่โชว์อุณหภูมิบน Eva ใช้ค่าจำลอง</div>
+<div class="warn">ไม่มีเซนเซอร์อุณหภูมิที่ Python อ่านได้ ตัวอย่างที่โชว์อุณหภูมิบน Eva ใช้ค่าจำลอง</div>
 
 </div>
 </div>
@@ -283,7 +283,7 @@ Embedded Systems Integration · คาบ 1 / 14
 ## reTerminal คือจอหน้างาน ส่วน Eva Kit อยู่ภาคสนาม
 
 <div class="duo">
-<figure><img src="img/guide/board_eva_th.svg" alt="Eva Kit ต่อ BENTO Scene ผ่าน LAN ส่งโปรแกรมทาง USB" style="background:#fff"><figcaption><b>Eva Kit</b> ส่งโปรแกรมทางสาย USB · ไม่มี Modbus · MQTTs เรียนบนตัวนี้ (คาบ 4)</figcaption></figure>
+<figure><img src="img/guide/board_eva_th.svg" alt="Eva Kit ต่อ BENTO Scene ผ่าน LAN ส่งโปรแกรมทาง USB" style="background:#fff"><figcaption><b>Eva Kit</b> ส่งโปรแกรมทางสาย USB · MQTTs เรียนบนตัวนี้ (คาบ 4) · Modbus มี แต่คอร์สนี้ให้ reTerminal ถาม PLC</figcaption></figure>
 <figure><img src="img/guide/board_reterminal_th.svg" alt="reTerminal ต่อ BENTO Scene มี Modbus ส่งโปรแกรมด้วย PIN 6 หลัก" style="background:#fff"><figcaption><b>reTerminal</b> จอ 853x480 ติดผนังหน้างาน · ต่อ IDE ด้วย PIN 6 หลัก · คุย PLC ด้วย Modbus TCP (คาบ 5–6)</figcaption></figure>
 </div>
 

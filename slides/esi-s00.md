@@ -496,7 +496,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 | FC5 · FC6 | เขียน Coil · เขียน Holding หนึ่งช่อง |
 | FC16 | เขียน Holding หลายช่องติดกัน |
 
-<div class="tip">Eva Kit ไม่มีโมดูล <code>modbus</code> ในคอร์สนี้ reTerminal เป็นผู้ถาม PLC</div>
+<div class="tip">โมดูล <code>modbus</code> มีบนทุกบอร์ด รวม Eva Kit (เป็นผู้ถามอย่างเดียว) ในคอร์สนี้ให้ reTerminal เป็นผู้ถาม PLC · BENTO Emulator เมื่อเลือก Eva Kit ยังไม่มีโมดูลนี้</div>
 
 </div>
 </div>

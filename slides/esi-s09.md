@@ -448,7 +448,7 @@ msg = {"board": CLIENT, "n": L["n"],
 </div>
 </div>
 
-<div class="tip">Scene ที่แชร์แบบเฉพาะที่จับคู่<b>ปิดเซิร์ฟเวอร์ Modbus ไว้</b>จนกว่าเจ้าของจะเปิด · พอร์ต 5020–5029 ไม่ใช่ 502 · <code>modbus</code> มีบน reTerminal แต่ไม่มีบน Eva Kit</div>
+<div class="tip">Scene ที่แชร์แบบเฉพาะที่จับคู่<b>ปิดเซิร์ฟเวอร์ Modbus ไว้</b>จนกว่าเจ้าของจะเปิด · พอร์ต 5020–5029 ไม่ใช่ 502 · <code>modbus</code> มีบนทุกบอร์ด (ผู้ถามอย่างเดียว) คอร์สนี้ให้ reTerminal ถาม PLC</div>
 
 <div class="credit">ภาพจาก BENTO Scene (ขยายจากหน้าต่างจริง) · คู่มือฯ ตอนที่ 21 ขั้น 21.2 และ 21.6</div>
 
