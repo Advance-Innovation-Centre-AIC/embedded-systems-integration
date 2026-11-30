@@ -95,7 +95,7 @@
 - **เป้า:** อ่าน CapSense ลูกบิด และ IMU จาก `sensors.snapshot()` และรู้ว่าค่าไหนเป็นค่าใหม่
 - **เปิดตัวอย่าง:** [`aiot-s05-01-capsense-dimmer`](https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer) (แถบสัมผัสหรี่ไฟ) แล้วต่อด้วย [`aiot-s05-03-pot-setpoint-deadband`](https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband) (ลูกบิดตั้งค่าพร้อม deadband)
 - **ทำ:**
-  1. ส่ง [`aiot-s05-01-capsense-dimmer`](https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer) ลงบอร์ด ลากนิ้วบนแถบสัมผัสแล้วดูไฟดวง `gpio.led(0)` หรี่ตาม (ใน Emulator คือดวง LED1 ในแผง HW) ปล่อยนิ้วแล้วไฟต้องค้างระดับเดิม
+  1. ส่ง [`aiot-s05-01-capsense-dimmer`](https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer) ลงบอร์ด ลากนิ้วบนแถบสัมผัสแล้วดูไฟดวง `gpio.led(0)` หรี่ตาม (ชื่อในเฟิร์มแวร์คือ LED1 ทั้งบนบอร์ดและในแผง HW ของ Emulator) ปล่อยนิ้วแล้วไฟต้องค้างระดับเดิม
   2. ส่ง [`aiot-s05-03-pot-setpoint-deadband`](https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband) หมุนลูกบิดช้า ๆ ดูเส้นขั้นบันไดกับเส้นค่าดิบ
   3. แก้บรรทัด 35 เป็น `DEAD_PCT = 0` แล้วส่งใหม่ ดูบรรทัดนับ "อ่านกี่ครั้ง รายงานจริงกี่ครั้ง" ตอนมือไม่ได้แตะ
 - **ผ่านเมื่อ:** โค้ชเห็นไฟดวง `gpio.led(0)` หรี่ตามนิ้วบนบอร์ดจริง และนักกีฬาบอกตัวเลข "รายงานจริง" ตอน `DEAD_PCT = 2.0` เทียบกับ `0` ได้ พร้อมอธิบายว่า deadband ช่วยเครือข่ายอย่างไร
@@ -212,7 +212,7 @@ s02 | กิจกรรม _ | มั่นใจ _/5 | ติด: ____________
 |---|---|
 | กดปุ่มค้างครั้งเดียว ตัวนับขึ้นหลายสิบ | นับเฉพาะขอบ: จำค่ารอบก่อน (`was_down`) แล้วนับตอน `down and not was_down` |
 | กดปุ่มแล้วบอร์ดไม่รู้ตัวบางครั้ง | มี `sleep` ยาวในลูป · แยกเป็นหลาย timer ด้วย `ticks_diff` |
-| ชื่อปุ่มบนแผ่นวงจรไม่ตรงกับในโค้ด | ยึดชื่อจาก `btn.name()` เสมอ · บน Eva ปุ่มผู้ใช้พิมพ์ว่า SW2 |
+| ชื่อปุ่มบนแผ่นวงจรไม่ตรงกับในโค้ด | ยึดชื่อจาก `btn.name()` เสมอ · บน Eva `gpio.button(0).name()` คือ "USER Button 1" และ `gpio.button(1)` คือ "USER Button 2" · ไฟ `gpio.led(0)` `led(1)` `led(2)` ชื่อ LED1 LED2 RGB_RED (ดวงสุดท้ายต่อกับขาสีน้ำเงิน) |
 | ชื่อไฟ `RGB_RED` แต่เห็นสีน้ำเงิน | ชื่อในเฟิร์มแวร์ไม่ตรงกับสีจริงบน Eva Kit ใช้ดวงที่มองเห็นได้ ไม่ต้องสนสี |
 | `OSError` จาก `sensors.snapshot()` ช่วงแรก | หลังรีเซ็ตแกนเซนเซอร์ยังไม่พร้อมราว 13–16 วินาที ดัก `except OSError` แล้วลองรอบหน้า |
 | `sensors.init()` ได้ `OSError` | บน Eva ไม่ต้องเรียก |
