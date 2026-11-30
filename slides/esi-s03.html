@@ -105,7 +105,7 @@
 <h2 id="%E0%B8%9A%E0%B8%B1%E0%B8%99%E0%B9%84%E0%B8%94%E0%B8%95%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%B4%E0%B8%99-6-%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99-%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%95%E0%B9%88%E0%B8%B3%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%9C%E0%B8%A5">บันไดตัดสิน 6 ขั้น: ใช้ขั้นที่ต่ำที่สุดที่ได้ผล</h2>
 <div class="anim-in" style="display:flex;align-items:flex-end;gap:8px;height:400px;margin-top:.2em">
 <div style="flex:1;height:56%;background:#e3f2fd;border-top:5px solid #1e88e5;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">1 เกณฑ์เดียว</b><br />ค่านิ่ง ไม่แกว่งใกล้เส้น<img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="เครื่องวัดเสียงเกณฑ์ QUIET" style="width:100%;margin-top:6px;border-radius:6px;filter:none" />คาบ 2 · QUIET</div>
-<div style="flex:1;height:64%;background:#e3f2fd;border-top:5px solid #1e88e5;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">2 ช่องกันกระพือ</b><br />ค่าแกว่งรอบเส้น<img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="สองเกณฑ์เปิดปิดพัดลม" style="width:100%;margin-top:6px;border-radius:6px;filter:none" />คาบ 2 · HYST</div>
+<div style="flex:1;height:64%;background:#e3f2fd;border-top:5px solid #1e88e5;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">2 hysteresis</b><br />ค่าแกว่งรอบเส้น<img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="สองเกณฑ์เปิดปิดพัดลม" style="width:100%;margin-top:6px;border-radius:6px;filter:none" />คาบ 2 · HYST</div>
 <div style="flex:1;height:72%;background:#ede7f6;border-top:5px solid #5e35b1;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">3 ต้องค้าง N รอบ</b><br />มีหนามสั้น ๆ หลอก · แลก: ช้าลง<img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ยืนยันสามรอบก่อนเชื่อ" style="width:100%;margin-top:6px;border-radius:6px;filter:none" />ลองเล่นถัดไป</div>
 <div style="flex:1;height:80%;background:#e3f2fd;border-top:5px solid #1e88e5;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">4 เครื่องสถานะ</b><br />ต้องจำว่าอยู่ขั้นไหน<img src="img/ex/aiot-s12-01-state-machine.webp" alt="เครื่องสถานะสามสถานะ" style="width:100%;margin-top:6px;border-radius:6px;filter:none" />คาบ 2 · ด่าน 4</div>
 <div style="flex:1;height:88%;background:#ede7f6;border-top:5px solid #5e35b1;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">5 เทียบเส้นฐาน</b><br />"ปกติ" แต่ละที่ไม่เท่ากัน · แลก: ต้องเก็บข้อมูลก่อน<img src="img/ex/aiot-s07-01-imu-vibration-monitor.webp" alt="การสั่นเป็นกี่เท่าของเส้นฐาน" style="width:100%;margin-top:6px;border-radius:6px;filter:none" />ลองเล่นถัดไป</div>
@@ -366,8 +366,8 @@ p = <span class="hljs-built_in">int</span>(sc[e] * <span class="hljs-number">100
 <div class="tiles anim-in" style="grid-template-columns:repeat(5,1fr);gap:10px">
 <div class="tile"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ" /><b class="t">ไอ · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a><br />ด่าน 1, 4 · มากับเฟิร์มแวร์</div>
 <div class="tile"><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟด้วยท่าทาง" /><b class="t">ท่าทาง · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a><br />ด่าน 2, 4 · มากับเฟิร์มแวร์</div>
-<div class="tile"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้อง" /><b class="t">เด็กร้อง · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a><br />ด่าน 4, ลับ B · มากับเฟิร์มแวร์</div>
-<div class="tile"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักร" /><b class="t">เครื่องจักร · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a><br />ลับ A · ติดตั้งจาก Edge AI Store ก่อน</div>
+<div class="tile"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้อง" /><b class="t">เด็กร้อง · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a><br />ด่าน 4, โบนัส B · มากับเฟิร์มแวร์</div>
+<div class="tile"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักร" /><b class="t">เครื่องจักร · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a><br />โบนัส A · ติดตั้งจาก Edge AI Store ก่อน</div>
 <div class="tile" style="background:#eceff1;border-color:#cfd8dc"><img src="img/ex/hmi-ai-fall-watch.webp" alt="จอเฝ้าระวังการล้ม" /><b class="t" style="color:#607d8b">ไม่ใช้วันนี้</b><a href="https://ide.bentoedge.com/?example=hmi-ai-fall-watch" target="_blank"><code>hmi-ai-fall-watch</code></a><br />หัวไฟล์บอกว่ายังไม่ยืนยันโมเดล</div>
 </div>
 <div class="warn">แถว <code>devkit-1x-edge-ai-*</code> เป็นของ Dev Kit ไม่รันบน Eva Kit · ทุกแถวเป็นสาธิตการสอน ไม่ใช่อุปกรณ์การแพทย์ ไม่ใช่ระบบป้องกันเครื่องจักร</div>
@@ -561,7 +561,7 @@ p = <span class="hljs-built_in">int</span>(sc[e] * <span class="hljs-number">100
 <div class="cols">
 <div class="c55">
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># s03_confidence_gate.py</span>
-<span class="hljs-comment"># ---- 3) สมอง (ประตูความมั่นใจ - ไม่แตะฮาร์ดแวร์) ----</span>
+<span class="hljs-comment"># ---- 3) ลอจิกตัดสินใจ (ประตูความมั่นใจ - ไม่แตะฮาร์ดแวร์) ----</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">gate</span>(<span class="hljs-params">history, enter_at, confirm_at</span>):
     <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> history:
         <span class="hljs-keyword">return</span> NO
@@ -637,7 +637,7 @@ p = <span class="hljs-built_in">int</span>(sc[e] * <span class="hljs-number">100
 <p><strong>ระดับ 5</strong> · ต่อจาก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py"><code>s03_confidence_gate.py</code></a> + วิธีคุมไฟจาก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py"><code>s02_field_watch.py</code></a></p>
 <ol>
 <li>เลือกโมเดลที่ตรงกับหน้างาน (แก้ <code>WANT</code>)</li>
-<li>เขียนลงส่วน 3 สมอง: &quot;ไม่แน่ใจ&quot; ที่หน้างานฉันต้องทำอะไร เช่น <code>action(verdict)</code> คืน เงียบ / ให้คนไปดู / เตือน</li>
+<li>เขียนลงส่วน 3 ลอจิกตัดสินใจ: &quot;ไม่แน่ใจ&quot; ที่หน้างานฉันต้องทำอะไร เช่น <code>action(verdict)</code> คืน เงียบ / ให้คนไปดู / เตือน</li>
 <li>ไฟ LED 3 แบบ (ลอก <code>show_leds()</code> และดับไฟใน <code>finally</code>)</li>
 <li>ทดสอบ 20 ครั้ง แล้วเลือก K, N พร้อมคำนวณว่าช้าลงอย่างน้อยกี่ ms</li>
 <li>หนึ่งบรรทัด: &quot;สิ่งที่ออกจากบอร์ดคือ ___ สิ่งที่ไม่ออกคือ ___&quot;</li>
@@ -686,15 +686,15 @@ p = <span class="hljs-built_in">int</span>(sc[e] * <span class="hljs-number">100
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="27" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="27" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="33" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%A5%E0%B8%B1%E0%B8%9A-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%9A%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%B1%E0%B8%9A-%E0%B8%97%E0%B8%B3%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%96%E0%B9%89%E0%B8%B2%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B9%87%E0%B8%88%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%A7">ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว</h2>
+<h2 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B9%82%E0%B8%9A%E0%B8%99%E0%B8%B1%E0%B8%AA-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%9A%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%B1%E0%B8%9A-%E0%B8%97%E0%B8%B3%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%96%E0%B9%89%E0%B8%B2%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B9%87%E0%B8%88%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%A7">ด่านโบนัส (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว</h2>
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น คะแนนผิดปกติ" /></div>
-<div class="quest"><b class="lv">ลับ A</b> หมอฟังเครื่องจักร · ติดตั้งโมเดล Anomalous Vibration จาก Local Edge AI Store (หน้าก่อนหน้า) แล้วรัน <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> ติดบอร์ดบนพัดลมตั้งโต๊ะ<br /><b>ผ่านเมื่อ:</b> คะแนนผิดปกติต่างกันชัด ระหว่างพัดลมปกติกับพัดลมที่ติดเทปถ่วงใบพัดข้างเดียว</div>
+<div class="quest"><b class="lv">โบนัส A</b> หมอฟังเครื่องจักร · ติดตั้งโมเดล Anomalous Vibration จาก Local Edge AI Store (หน้าก่อนหน้า) แล้วรัน <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> ติดบอร์ดบนพัดลมตั้งโต๊ะ<br /><b>ผ่านเมื่อ:</b> คะแนนผิดปกติต่างกันชัด ระหว่างพัดลมปกติกับพัดลมที่ติดเทปถ่วงใบพัดข้างเดียว</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้องกับปุ่มรับทราบ" /></div>
-<div class="quest"><b class="lv">ลับ B</b> เด็กร้องนานแค่ไหน · รัน <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> เปิดคลิปเสียงเด็กร้อง 25 วินาที<br /><b>ผ่านเมื่อ:</b> แถบแดงขึ้นหลังร้องนานเกินเกณฑ์ แตะ "รับทราบ" แล้วปิด และเล่าได้ว่าทำไม "รับทราบ" ไม่เท่ากับ "หายแล้ว"</div>
+<div class="quest"><b class="lv">โบนัส B</b> เด็กร้องนานแค่ไหน · รัน <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> เปิดคลิปเสียงเด็กร้อง 25 วินาที<br /><b>ผ่านเมื่อ:</b> แถบแดงขึ้นหลังร้องนานเกินเกณฑ์ แตะ "รับทราบ" แล้วปิด และเล่าได้ว่าทำไม "รับทราบ" ไม่เท่ากับ "หายแล้ว"</div>
 </div>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator</div>

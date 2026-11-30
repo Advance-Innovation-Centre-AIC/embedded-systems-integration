@@ -74,7 +74,7 @@ def ack_light(on):
         gpio.led(ACK_LED).off()
 
 
-# ---- 3) สมอง (ตัดสินใจ) ----
+# ---- 3) ลอจิกตัดสินใจ (ตัดสินใจ) ----
 def need_send(now, last_at, call, last_call):
     # ส่งเมื่อปุ่มเรียกเปลี่ยน (เหตุการณ์) หรือครบรอบ (บอกว่ายังอยู่)
     if call != last_call:

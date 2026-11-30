@@ -185,7 +185,7 @@ Embedded Systems Integration · คาบ 13 / 14
 
 <div class="trio anim-in">
 <figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ตัวอย่างถอยห่างแล้วรีเซ็ต"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> แล้วกด Run on Emulator</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="beat เดินตามนาฬิกา alert เดินตามเหตุการณ์"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "heartbeat" ก่อน แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="beat เดินตามรอบเวลา alert เดินตามเหตุการณ์"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "heartbeat" ก่อน แล้วค่อยเริ่มด่าน 1</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอรอดเน็ตหลุด"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอนี้ตอบคนหน้างานว่า "ค่าเท่าไร" และ "ส่งออกไปแล้วหรือยัง"</figcaption></figure>
 </div>
 
@@ -309,7 +309,7 @@ Embedded Systems Integration · คาบ 13 / 14
 <div class="cols">
 <div class="c55">
 <div class="anim-in">
-<div class="card" style="background:#546e7a;font-size:.8em;margin-bottom:10px"><b>heartbeat · เดินตามนาฬิกา</b>ค่านิ่งก็ส่ง ฝั่งรับนับเวลาเอง ถ้าเงียบเกิน <b style="display:inline">3 เท่าของคาบส่ง</b> ให้ขึ้น "Eva เงียบ"</div>
+<div class="card" style="background:#546e7a;font-size:.8em;margin-bottom:10px"><b>heartbeat · เดินตามรอบเวลา</b>ค่านิ่งก็ส่ง ฝั่งรับนับเวลาเอง ถ้าเงียบเกิน <b style="display:inline">3 เท่าของคาบส่ง</b> ให้ขึ้น "Eva เงียบ"</div>
 <div class="card" style="background:#c62828;font-size:.8em;margin-bottom:10px"><b>alert · เดินตามเหตุการณ์</b>ส่งเฉพาะตอนสถานะเปลี่ยน มีช่วงเว้น ไม่ยิงรัวตอนค่าแกว่งแถวเกณฑ์</div>
 <div class="card" style="background:#124e78;font-size:.8em"><b>ตัวเฝ้าลูป (ระดับแอป)</b>เก็บเวลารอบล่าสุดของลูปหลัก ถ้าลูปไม่เดินเกินกำหนด ให้เตือน "ลูปค้าง"</div>
 </div>
@@ -322,7 +322,7 @@ Embedded Systems Integration · คาบ 13 / 14
 
 ---
 
-## ลองเล่น · สองนาฬิกาในบอร์ดเดียว
+## ลองเล่น · สอง timer ในบอร์ดเดียว
 
 <div class="play">
 <div>
@@ -511,7 +511,7 @@ Embedded Systems Integration · คาบ 13 / 14
 </div>
 <div>
 <ol class="steps">
-<li><span>Eva Kit ส่ง heartbeat ตามนาฬิกา alert เฉพาะตอนสถานะเปลี่ยน มีช่วงเว้น</span></li>
+<li><span>Eva Kit ส่ง heartbeat ตามรอบเวลา alert เฉพาะตอนสถานะเปลี่ยน มีช่วงเว้น</span></li>
 <li><span>reTerminal และ Mobile App ขึ้น <b>"Eva เงียบ"</b> เมื่อเงียบเกิน 3 เท่าของคาบส่ง</span></li>
 <li><span>ถอดเน็ต: จอยังแตะได้ ค่าที่ค้างต้องขึ้นว่าค้าง</span></li>
 <li><span>ไอเดีย watchdog: เก็บเวลารอบล่าสุดของลูปหลัก ไม่เดินเกินกำหนดให้เตือนบนจอ</span></li>
@@ -520,7 +520,7 @@ Embedded Systems Integration · คาบ 13 / 14
 </div>
 </div>
 
-<div class="tip">① heartbeat กับ alert เดินคนละนาฬิกา ② ดูตัวนับ "ส่งไม่ออก" ในตัวอย่าง 05 ③ Eva Kit 1.13.x ไม่มี watchdog ให้โปรแกรมใช้ ใช้ตัวเฝ้าระดับแอป · เริ่มใหม่ด้วย <code>machine.soft_reset()</code> (ตัวแปรหายหมด ไม่ใช่รีเซ็ตชิป)</div>
+<div class="tip">① heartbeat กับ alert เดินคนละ timer ② ดูตัวนับ "ส่งไม่ออก" ในตัวอย่าง 05 ③ Eva Kit 1.13.x ไม่มี watchdog ให้โปรแกรมใช้ ใช้ตัวเฝ้าระดับแอป · เริ่มใหม่ด้วย <code>machine.soft_reset()</code> (ตัวแปรหายหมด ไม่ใช่รีเซ็ตชิป)</div>
 
 ---
 
@@ -597,7 +597,7 @@ Embedded Systems Integration · คาบ 13 / 14
 
 ---
 
-## ด่านลับ (ไม่บังคับ) · กุญแจที่อยู่ใน Secure Core
+## ด่านโบนัส (ไม่บังคับ) · กุญแจที่อยู่ใน Secure Core
 
 <div class="play">
 <div>

@@ -1,17 +1,17 @@
-# s02_field_watch.py - อุปกรณ์ภาคสนามตัวแรก: ฟังเครื่อง ตัดสิน เตือน รับทราบ
+# s02_field_watch.py - อุปกรณ์ภาคสนามตัวแรก: ฟังเสียงเครื่องจักร ตัดสิน เตือน รับทราบ
 # คาบ 02 · ด่านบอส · Embedded Systems Integration
 #
 # ใช้กับ    : Eva Kit (บน BENTO Emulator หมุน POTEN และใช้แผง HW แทนเสียง)
 # ทำอะไร    : ไมค์ฟังเสียงเครื่องจักร (0-100) · ลูกบิดตั้งเกณฑ์เตือน
-#             สามสถานะ ปกติ / เฝ้าดู / เตือน มีช่องกันกระพือ (hysteresis)
+#             สามสถานะ ปกติ / เฝ้าดู / เตือน มี hysteresis
 #             ไฟ LED บนบอร์ดบอกสถานะ · กดปุ่มผู้ใช้ = รับทราบการเตือน
-# จังหวะ    : ลูปเดียว สี่นาฬิกา ไม่มี sleep ยาว
+# รอบเวลา  : ลูปเดียว สี่ timer ไม่มี sleep ยาว
 #             อ่านทุก 50 ms · ตัดสินทุก 200 ms · วาดจอทุก 500 ms · รายงานทุก 3 วินาที
 # แบบโค้ดที่ลอกมา (Explorer id):
 #             mic.start / mic.level / mic.stop     <- aiot-s08-02-mic-sound-level-meter
 #             sensors.snapshot() ดัก OSError        <- aiot-s01-12-every-sense-at-once
 #             gpio.led / gpio.button ขอบขาลง        <- aiot-s01-11-lights-and-a-button
-#             หลายจังหวะด้วย ticks_diff             <- aiot-s10-05-send-every-5s-still-listen
+#             หลายรอบเวลาด้วย ticks_diff             <- aiot-s10-05-send-every-5s-still-listen
 #             ฟังก์ชันตัดสินแยกจากฮาร์ดแวร์           <- aiot-s12-01-state-machine
 #             ไฟจริงตามสถานะ + finally ดับไฟ        <- aiot-s12-06-sense-decide-act-report
 
@@ -21,12 +21,12 @@ import time, json, ui, lcd, gpio, sensors, mic
 DEVICE_ID = "eva-00"     # แก้เป็นเลขโต๊ะของตัวเอง ห้ามใช้ชื่อจริงหรือรหัสประจำตัว
 SENS = 3                 # ความไวไมค์ 1-5
 ALERT_GAP = 20           # เตือนเมื่อดังกว่าเกณฑ์เฝ้าดูอีกเท่านี้
-HYST = 5                 # ช่องกันกระพือ: ต้องเบาลงกว่าเกณฑ์เท่านี้จึงยอมลดสถานะ
-READ_MS = 50             # นาฬิกา 1: อ่านไมค์ ปุ่ม
-DECIDE_MS = 200          # นาฬิกา 2: ตัดสิน
-DRAW_MS = 500            # นาฬิกา 3: วาดจอ
-REPORT_MS = 3000         # นาฬิกา 4: รายงาน (วันนี้พิมพ์ ยังไม่ส่ง MQTT - คาบ 4)
-LOOP_MS = 10             # หนึ่งรอบลูปพักเท่านี้ ต้องสั้นกว่าทุกนาฬิกา
+HYST = 5                 # hysteresis: ต้องเบาลงกว่าเกณฑ์เท่านี้จึงยอมลดสถานะ
+READ_MS = 50             # timer 1: อ่านไมค์ ปุ่ม
+DECIDE_MS = 200          # timer 2: ตัดสิน
+DRAW_MS = 500            # timer 3: วาดจอ
+REPORT_MS = 3000         # timer 4: รายงาน (วันนี้พิมพ์ ยังไม่ส่ง MQTT - คาบ 4)
+LOOP_MS = 10             # หนึ่งรอบลูปพักเท่านี้ ต้องสั้นกว่าทุก timer
 RUN_MS = 120000          # เดินสองนาทีแล้วจบเอง
 
 LED_OK, LED_WARN, LED_ALERT = 1, 2, 0   # ดัชนีไฟ แบบเดียวกับ aiot-s07-01-imu-vibration-monitor
@@ -63,7 +63,7 @@ def show_leds(state, blink_on):
         gpio.led(LED_OK).on()
 
 
-# ---- 3) สมอง (ตัดสิน - ไม่แตะฮาร์ดแวร์ ทดสอบได้โดยไม่มีบอร์ด) ----
+# ---- 3) ลอจิกตัดสินใจ (ตัดสิน - ไม่แตะฮาร์ดแวร์ ทดสอบได้โดยไม่มีบอร์ด) ----
 def judge(level, state, warn_at):
     alert_at = warn_at + ALERT_GAP
     # ขึ้น: ไล่จากเข้มที่สุดลงมา (กับดักของ aiot-s12-01-state-machine)
@@ -136,7 +136,7 @@ try:
         loops += 1
         now = time.ticks_ms()
 
-        # นาฬิกา 1: อ่าน - ถี่ที่สุด เพราะการกดสั้น ๆ ต้องไม่หลุด
+        # timer 1: อ่าน - ถี่ที่สุด เพราะการกดสั้น ๆ ต้องไม่หลุด
         if time.ticks_diff(now, t_read) >= READ_MS:
             t_read = now
             level = mic.level()
@@ -146,7 +146,7 @@ try:
                 lcd.print("<span class=ok>รับทราบการเตือนแล้ว</span>")
             was_down = down
 
-        # นาฬิกา 2: ตัดสิน
+        # timer 2: ตัดสิน
         if time.ticks_diff(now, t_decide) >= DECIDE_MS:
             t_decide = now
             warn_at = read_setpoint(warn_at)
@@ -159,12 +159,12 @@ try:
             blink = (now // 250) % 2 == 0 or acked
             show_leds(state, blink)
 
-        # นาฬิกา 3: วาดจอ - ช้ากว่าการอ่าน ตาคนตามไม่ทันอยู่แล้ว
+        # timer 3: วาดจอ - ช้ากว่าการอ่าน ตาคนตามไม่ทันอยู่แล้ว
         if time.ticks_diff(now, t_draw) >= DRAW_MS:
             t_draw = now
             draw(level, warn_at, state, acked, loops)
 
-        # นาฬิกา 4: รายงาน - ห่างที่สุด (คาบ 4 จะเปลี่ยน print เป็น mqtt.publish)
+        # timer 4: รายงาน - ห่างที่สุด (คาบ 4 จะเปลี่ยน print เป็น mqtt.publish)
         if time.ticks_diff(now, t_report) >= REPORT_MS:
             t_report = now
             print(report_line(level, warn_at, state, acked))
@@ -180,10 +180,10 @@ lbl_note.text("จบรอบ - ลูปไป " + str(loops) + " รอบ")
 ui.poll()
 lcd.print("จบ ลูป", loops, "รอบ ใน", RUN_MS // 1000, "วินาที")
 
-# ----- ตาคุณ (ด่านบอส) -----
+# ----- แบบฝึก (ด่านบอส) -----
 # 1) ตั้ง HYST = 0 แล้วทำเสียงให้แกว่งรอบเกณฑ์ นับใน Console ว่าสถานะสลับกี่ครั้ง
 #    ใน 30 วินาที เทียบกับ HYST = 5
 # 2) เปลี่ยน "ฟังเสียง" เป็น "รู้สึกการสั่น" จาก IMU โดยแก้ส่วน 2 กับบรรทัด
 #    level = ... เท่านั้น (ดูวิธีอ่าน bmi270 ใน aiot-s07-01-imu-vibration-monitor)
-#    ส่วน 3 สมอง ต้องไม่ต้องแก้เลย
+#    ส่วน 3 ลอจิกตัดสินใจ ต้องไม่ต้องแก้เลย
 # 3) ตั้ง DRAW_MS = 5000 แล้วกดปุ่มตอนเตือน บอร์ดยังรับทราบทันทีไหม เพราะอะไร

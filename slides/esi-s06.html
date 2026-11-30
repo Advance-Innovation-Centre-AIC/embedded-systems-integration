@@ -245,7 +245,7 @@
 <li><span>ดูบรรทัดล่าง: อ่านสำเร็จ · ผิดพลาด · เวลาต่อรอบ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> <code>current</code> raw 74 = 7.4 A · <code>temp</code> 350 = 35.0 C · <code>power</code> ใช้ <code>in 8</code> กับ <code>in 9</code> คู่กัน</div>
-<div class="no">บน reTerminal จริงตอน <code>SCENE_IP</code> ว่าง ไฟล์นี้ขึ้น "ต่อ PLC ไม่ได้" ถูกแล้ว (ใช้กับ Scene ในด่านลับ A)</div>
+<div class="no">บน reTerminal จริงตอน <code>SCENE_IP</code> ว่าง ไฟล์นี้ขึ้น "ต่อ PLC ไม่ได้" ถูกแล้ว (ใช้กับ Scene ในด่านโบนัส A)</div>
 </div>
 </div>
 </section>
@@ -339,7 +339,7 @@
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
 <div class="when">0:50 – 1:35 · ลงสนาม ด่าน 1 → 2 (Modbus)</div>
 <h1 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89">ด่านของวันนี้</h1>
-<div class="lead">ทำคนเดียวบน reTerminal ของตัวเองได้ทุกด่าน ติดเกิน 5 นาที ใช้บันไดช่วยเหลือก่อน</div>
+<div class="lead">ทำคนเดียวบน reTerminal ของตัวเองได้ทุกด่าน ติดเกิน 5 นาที ใช้คำใบ้ทีละขั้นก่อน</div>
 <div class="flow"><b>ด่าน 1<br />PLC ตัดสินใจเอง</b><i>→</i><b>ด่าน 2<br />อ่านตาราง REGISTERS</b><i>→</i><b>ด่าน 3<br />Eva → reTerminal</b><i>→</i><b>ด่าน 4<br />ข้อมูลขาด + รับทราบ</b><i>→</i><b>บอส<br />สายสนามของฉัน</b></div>
 <div class="budget"><span>PLC <b>จำลองในไฟล์</b> (<code>SCENE_IP = ""</code>)</span><span>broker <b>broker.hivemq.com</b> : <b>1883</b></span><span><b>DESK</b> = เลขโต๊ะ 2 หลัก</span><span>Modbus บน <b>reTerminal</b> เท่านั้น</span></div>
 <div class="chal"><b>ท้าทาย:</b> ใครอธิบายได้ในประโยคเดียวว่าทำไมปั๊มหยุด ทั้งที่ปุ่มยังขึ้น "เปิด"?</div>
@@ -635,13 +635,13 @@ mqtt.publish(T_FIELD, payload)      <span class="hljs-comment"># สั้นก
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="29" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="36" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%A5%E0%B8%B1%E0%B8%9A-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%9A%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%B1%E0%B8%9A-%E0%B8%97%E0%B8%B3%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%96%E0%B9%89%E0%B8%B2%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B9%87%E0%B8%88%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%A7">ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว</h2>
+<h2 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B9%82%E0%B8%9A%E0%B8%99%E0%B8%B1%E0%B8%AA-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%9A%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%B1%E0%B8%9A-%E0%B8%97%E0%B8%B3%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%96%E0%B9%89%E0%B8%B2%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B9%87%E0%B8%88%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%A7">ด่านโบนัส (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว</h2>
 <div class="trio">
-<figure><img src="img/ex/modbus-register-browser.webp" alt="จอดูทุก register ของ PLC อ่านอย่างเดียว" /><figcaption><b>ลับ A PLC ตัวจริงใน Scene</b> โค้ชเปิด Scene สายบรรจุขวด PET และเปิด Modbus · ใส่ IP ของโค้ชใน <code>SCENE_IP</code> ของ <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> · ผ่านเมื่อครบ 8 แถว "อ่านสำเร็จ" เดินขึ้น และบอกได้ว่าทำไมจอนี้อ่านอย่างเดียว</figcaption></figure>
-<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva ส่งค่าจริงออกไป" /><figcaption><b>ลับ B ฝึกที่บ้านใน BENTO Emulator</b> สองแท็บ: Eva Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> · reTerminal รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · <code>PREFIX</code> คำแปลกของตัวเอง และ <code>PING_FIRST = False</code> · ผ่านเมื่อแท็บ reTerminal ขึ้น LIVE ตามลูกบิด</figcaption></figure>
-<figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ" /><figcaption><b>ลับ C ภาพรวมสายการผลิต</b> รัน <a href="https://ide.bentoedge.com/?example=modbus-line-overview" target="_blank"><code>modbus-line-overview</code></a> บน reTerminal ในโหมด SIM · ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
+<figure><img src="img/ex/modbus-register-browser.webp" alt="จอดูทุก register ของ PLC อ่านอย่างเดียว" /><figcaption><b>โบนัส A PLC ตัวจริงใน Scene</b> โค้ชเปิด Scene สายบรรจุขวด PET และเปิด Modbus · ใส่ IP ของโค้ชใน <code>SCENE_IP</code> ของ <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> · ผ่านเมื่อครบ 8 แถว "อ่านสำเร็จ" เดินขึ้น และบอกได้ว่าทำไมจอนี้อ่านอย่างเดียว</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva ส่งค่าจริงออกไป" /><figcaption><b>โบนัส B ฝึกที่บ้านใน BENTO Emulator</b> สองแท็บ: Eva Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> · reTerminal รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · <code>PREFIX</code> คำแปลกของตัวเอง และ <code>PING_FIRST = False</code> · ผ่านเมื่อแท็บ reTerminal ขึ้น LIVE ตามลูกบิด</figcaption></figure>
+<figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ" /><figcaption><b>โบนัส C ภาพรวมสายการผลิต</b> รัน <a href="https://ide.bentoedge.com/?example=modbus-line-overview" target="_blank"><code>modbus-line-overview</code></a> บน reTerminal ในโหมด SIM · ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Emulator · ด่านลับไม่นับระดับ ทำได้หลังผ่านด่านบอสแล้ว</div>
+<div class="credit">ภาพจาก BENTO Emulator · ด่านโบนัสไม่นับระดับ ทำได้หลังผ่านด่านบอสแล้ว</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="30" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="30" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="36" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>

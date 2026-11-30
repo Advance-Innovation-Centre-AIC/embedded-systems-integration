@@ -188,7 +188,7 @@ Embedded Systems Integration · คาบ 14 / 14
 <div class="trio anim-in">
 <figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ MVP ที่จะสาธิต"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> ซ้อมสาธิตกับเพื่อน 1 รอบ จับเวลา 5:00</figcaption></figure>
 <figure>
-<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="width:100%;max-height:300px;background:#fff;border-radius:8px;border:1px solid #cfd8dc" role="img" aria-label="ห้าจังหวะของการสาธิต 5 นาที">
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="width:100%;max-height:300px;background:#fff;border-radius:8px;border:1px solid #cfd8dc" role="img" aria-label="ห้าขั้นของการสาธิต 5 นาที">
 <g font-size="15" font-weight="700" fill="#fff">
 <rect x="20" y="30" width="360" height="40" rx="8" fill="#546e7a"/><text x="34" y="56">① ปัญหาและผู้ใช้ · 0:30</text>
 <rect x="20" y="78" width="360" height="40" rx="8" fill="#5e35b1"/><text x="34" y="104">② ผังข้อมูล 4 ชิ้น · 0:30</text>
@@ -251,7 +251,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 ---
 
-## ③ สาธิตสด: กรรมการต้องเห็นครบ 5 จังหวะ (+ ระดับ 2)
+## ③ สาธิตสด: กรรมการต้องเห็นครบ 5 ขั้น (+ ระดับ 2)
 
 <div class="trio anim-in">
 <figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอปกติ ทุกห้องปกติ" style="max-height:175px"><figcaption style="font-size:.72em"><b>1 ปกติ</b> จอหน้างานเขียว</figcaption></figure>
@@ -344,7 +344,7 @@ Embedded Systems Integration · คาบ 14 / 14
 <li><span>เล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้แล้ว</span></li>
 <li><span>ของที่ฉันทำเอง 3 อย่าง พร้อมชี้ในโค้ด</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> กรรมการเห็นครบ 5 จังหวะ · ด่าน 4 ครบ 3 ข้อ · ทั้งหมดจบภายใน 5:00</div>
+<div class="see"><b>ผ่านเมื่อ</b> กรรมการเห็นครบ 5 ขั้น · ด่าน 4 ครบ 3 ข้อ · ทั้งหมดจบภายใน 5:00</div>
 </div>
 </div>
 
@@ -404,7 +404,7 @@ Embedded Systems Integration · คาบ 14 / 14
 | reTerminal ไม่ติด | รันจอเดียวกันใน BENTO Emulator |
 | Eva Kit ไม่ส่ง | ใช้ลูกบิดหรือค่าจำลอง แล้วบอกกรรมการ |
 | แก้สดแล้ว error | กลับ `v_ok` อ่าน error 1 บรรทัด บอกว่าจะแก้อย่างไร |
-| ตื่นเต้นจนลืม | ดูการ์ด 5 จังหวะ |
+| ตื่นเต้นจนลืม | ดูการ์ด 5 ขั้น |
 | เวลาเหลือน้อย | ข้ามไปสาธิตสด สาธิตสำคัญกว่าสไลด์ |
 
 </div>
@@ -573,7 +573,7 @@ Embedded Systems Integration · คาบ 14 / 14
 <li><b>เฝ้าระวัง ระดับบริการ รับมือเหตุ</b> → ตอนที่ 45</li>
 <li><b>อัปเดต สำรอง กู้คืน</b> → ตอนที่ 46</li>
 </ul>
-<div class="quest"><b class="lv">ด่านลับ</b> สไลด์สำรอง "ถ้ามีอีก 3 เดือน": ขยายไปกี่ไซต์ เฝ้าระวังอะไรเพิ่ม ค่าใช้จ่ายประมาณเท่าไร</div>
+<div class="quest"><b class="lv">ด่านโบนัส</b> สไลด์สำรอง "ถ้ามีอีก 3 เดือน": ขยายไปกี่ไซต์ เฝ้าระวังอะไรเพิ่ม ค่าใช้จ่ายประมาณเท่าไร</div>
 <div class="tip">MVP นี้ต่อเป็นหัวข้อโปรเจกต์จบ หรือฝึกงานกับหน้างานที่ไปคุยมาได้</div>
 </div>
 </div>

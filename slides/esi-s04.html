@@ -191,7 +191,7 @@
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%99--%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%A2%E0%B8%B1%E0%B8%87%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%96%E0%B8%B5%E0%B9%88%E0%B9%84%E0%B8%94%E0%B9%89-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%95%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87">ส่งเมื่อเปลี่ยน + ส่งว่ายังอยู่: วัดถี่ได้ ไม่ต้องส่งทุกครั้ง</h2>
 <div class="fig">
-<svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ค่าที่วัด จุดที่ส่งเมื่อค่าเปลี่ยน และ heartbeat ที่ส่งตามนาฬิกา">
+<svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ค่าที่วัด จุดที่ส่งเมื่อค่าเปลี่ยน และ heartbeat ที่ส่งตามรอบเวลา">
 <rect x="60" y="20" width="1000" height="190" rx="10" fill="#f7f9fb" stroke="#cfd8dc" />
 <text x="76" y="44" font-size="16" fill="#546e7a">ค่าที่วัด (วัดถี่ทุกรอบ)</text>
 <rect x="70" y="126.8" width="245" height="24" fill="#2e7d32" opacity=".10" />
@@ -232,12 +232,12 @@
 <g><animateMotion dur="10s" repeatCount="indefinite" path="M0 0 H980" keyPoints="0;1;1" keyTimes="0;0.9;1" calcMode="linear"/><line x1="70" y1="24" x2="70" y2="320" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5" /></g>
 </svg>
 </div>
-<p>ค่านิ่งก็ยังส่ง heartbeat ตามนาฬิกา ปลายทางจึงแยกได้ว่า &quot;ค่านิ่ง&quot; หรือ &quot;บอร์ดดับ&quot;</p>
+<p>ค่านิ่งก็ยังส่ง heartbeat ตามรอบเวลา ปลายทางจึงแยกได้ว่า &quot;ค่านิ่ง&quot; หรือ &quot;บอร์ดดับ&quot;</p>
 <div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="13" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="38" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%99--heartbeat-%E0%B8%81%E0%B8%B1%E0%B8%9A-alert-%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%84%E0%B8%99%E0%B8%A5%E0%B8%B0%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2">ลองเล่น · heartbeat กับ alert เดินคนละนาฬิกา</h2>
+<h2 id="%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%99--heartbeat-%E0%B8%81%E0%B8%B1%E0%B8%9A-alert-%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%84%E0%B8%99%E0%B8%A5%E0%B8%B0-timer">ลองเล่น · heartbeat กับ alert เดินคนละ timer</h2>
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="จอ Emulator นับ beat alert และใบที่ถูกกลั้นไว้ พร้อมกราฟและเส้นเกณฑ์สีแดง" /></div>
@@ -246,7 +246,7 @@
 <div>
 <ol class="steps">
 <li><span>Example Explorer → <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a> → Run on Emulator (ไฟล์นี้ไม่ต่อเน็ต)</span></li>
-<li><span>ดูเลข <b>beat</b> เดินตามนาฬิกา แม้ค่าไม่เปลี่ยน</span></li>
+<li><span>ดูเลข <b>beat</b> เดินตามรอบเวลา แม้ค่าไม่เปลี่ยน</span></li>
 <li><span>ดูเลข <b>alert</b> ขึ้นเฉพาะตอนค่าข้ามเส้นแดง ข้ามซ้ำเร็วเกินไปจะถูก <b>กลั้นไว้</b></span></li>
 <li><span>เปิดลิ้นชัก Console ดูทุกใบที่ส่งออกจริง</span></li>
 </ol>
@@ -676,18 +676,18 @@ tesaiot.publish(json.dumps(payload))   <span class="hljs-comment"># ไม่ต
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="32" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="32" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="38" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%A5%E0%B8%B1%E0%B8%9A-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%9A%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%B1%E0%B8%9A-%E0%B8%97%E0%B8%B3%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%96%E0%B9%89%E0%B8%B2%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B9%87%E0%B8%88%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%A7">ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว</h2>
+<h2 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B9%82%E0%B8%9A%E0%B8%99%E0%B8%B1%E0%B8%AA-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%9A%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%B1%E0%B8%9A-%E0%B8%97%E0%B8%B3%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%96%E0%B9%89%E0%B8%B2%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B9%87%E0%B8%88%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%A7">ด่านโบนัส (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว</h2>
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอหลุดแล้วต่อใหม่แบบเว้นระยะ พร้อมกราฟระยะรอ" /></div>
-<div class="quest"><b class="lv">ลับ A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · รัน <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> แล้วปิด broker หรือเดินออกนอกระยะ<br /><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
+<div class="quest"><b class="lv">โบนัส A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · รัน <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> แล้วปิด broker หรือเดินออกนอกระยะ<br /><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="จอค่าจริงส่งแบบเข้ารหัส" /></div>
-<div class="quest"><b class="lv">ลับ B</b> ค่าจริงผ่าน TLS โดยไม่มีรหัสในไฟล์ · ตั้งค่า CE ครั้งเดียวที่ TERMINAL ด้วย <code>tesaiot.config_set(...)</code> (ทาง B) แล้วรัน <a href="https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls" target="_blank"><code>aiot-s11-07-real-reading-over-tls</code></a><br /><b>ผ่านเมื่อ:</b> จอขึ้น "ช่องเข้ารหัสพร้อม" และเลขส่งสำเร็จเดินขึ้น</div>
+<div class="quest"><b class="lv">โบนัส B</b> ค่าจริงผ่าน TLS โดยไม่มีรหัสในไฟล์ · ตั้งค่า CE ครั้งเดียวที่ TERMINAL ด้วย <code>tesaiot.config_set(...)</code> (ทาง B) แล้วรัน <a href="https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls" target="_blank"><code>aiot-s11-07-real-reading-over-tls</code></a><br /><b>ผ่านเมื่อ:</b> จอขึ้น "ช่องเข้ารหัสพร้อม" และเลขส่งสำเร็จเดินขึ้น</div>
 </div>
 <div>
-<div class="quest"><b class="lv">ลับ C</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 2 · ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> เปลี่ยน <code>print(report_line(...))</code> ที่นาฬิกา 4 เป็น <code>mqtt.publish("bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry", ...)</code> ลอกส่วนต่อ broker มาจาก <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank"><code>aiot-s10-03-connect-and-publish</code></a><br /><b>ผ่านเมื่อ:</b> จอรวมเห็น <code>state</code> ของบอร์ดเปลี่ยนตามเสียงทุก 3 วินาที</div>
+<div class="quest"><b class="lv">โบนัส C</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 2 · ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> เปลี่ยน <code>print(report_line(...))</code> ที่ timer 4 เป็น <code>mqtt.publish("bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry", ...)</code> ลอกส่วนต่อ broker มาจาก <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank"><code>aiot-s10-03-connect-and-publish</code></a><br /><b>ผ่านเมื่อ:</b> จอรวมเห็น <code>state</code> ของบอร์ดเปลี่ยนตามเสียงทุก 3 วินาที</div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 </div>

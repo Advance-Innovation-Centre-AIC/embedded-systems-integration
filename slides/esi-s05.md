@@ -356,18 +356,18 @@ Embedded Systems Integration · คาบ 5 / 14
 
 ---
 
-## Python สั่ง LVGL วาด: สองสมองในบอร์ดเดียว
+## Python สั่ง LVGL วาด: สองลอจิกตัดสินใจในบอร์ดเดียว
 
 <div class="fig">
 <svg viewBox="0 0 1100 380" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:380px" role="img" aria-label="Python ส่งคำสั่งอัปเดตเฉพาะค่าที่เปลี่ยนไปให้ LVGL ส่วนการแตะจอเข้าคิว รอให้ Python เรียก ui.poll">
 <rect x="20" y="30" width="420" height="320" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
-<text x="40" y="66" font-size="21" font-weight="700" fill="#1565c0">สมอง 1 · Python ของเรา (สั่ง)</text>
+<text x="40" y="66" font-size="21" font-weight="700" fill="#1565c0">ลอจิกตัดสินใจ 1 · Python ของเรา (สั่ง)</text>
 <g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.01;0.26;0.27;1"/><rect x="36" y="146" width="390" height="40" rx="6" fill="#bbdefb"/></g>
 <g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.68;0.69;0.88;0.89;1"/><rect x="36" y="222" width="390" height="40" rx="6" fill="#bbdefb"/></g>
 <g font-family="monospace" font-size="17" fill="#0d47a1"><text x="48" y="114">w = ui.Label(...)</text><text x="48" y="172">if v != old: w.text(v)</text><text x="48" y="248">for e in ui.poll():</text></g>
 <g font-size="15" fill="#37474f"><text x="48" y="136">① สร้างครั้งเดียวตอนเริ่ม</text><text x="48" y="206">② ส่งเฉพาะค่าที่เปลี่ยนจริง</text><text x="48" y="282">③ ถามทุกรอบ ไม่มี callback</text></g>
 <rect x="660" y="30" width="420" height="320" rx="16" fill="#e0f2f1" stroke="#00897b" stroke-width="4"/>
-<text x="680" y="66" font-size="21" font-weight="700" fill="#00695c">สมอง 2 · LVGL (วาดและจำ)</text>
+<text x="680" y="66" font-size="21" font-weight="700" fill="#00695c">ลอจิกตัดสินใจ 2 · LVGL (วาดและจำ)</text>
 <rect x="690" y="86" width="360" height="150" rx="10" fill="#1b232c"/>
 <text x="712" y="118" font-size="15" fill="#90a4ae">อุณหภูมิห้อง</text>
 <g><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.26;0.27;1"/><text x="712" y="176" font-size="44" font-weight="700" fill="#fff">30.9 C</text></g>
@@ -387,7 +387,7 @@ Embedded Systems Integration · คาบ 5 / 14
 
 LVGL คือส่วนที่วาดจอในบอร์ด เราสร้างวิดเจ็ตครั้งเดียว ส่งไปเฉพาะค่าที่เปลี่ยน และเรียก <code>ui.poll()</code> ทุกรอบ ถ้าลืมเรียก แตะแล้วจะเงียบ จอดูเหมือนค้าง
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (Part 4 โชว์: สองสมอง)</div>
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (Part 4 โชว์: สองลอจิกตัดสินใจ)</div>
 
 ---
 
@@ -492,7 +492,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 
 # ด่านของวันนี้
 
-<div class="lead">ทำคนเดียวได้ทุกด่าน ติดเกิน 5 นาที ใช้บันไดช่วยเหลือก่อน แล้วค่อยเรียกโค้ช</div>
+<div class="lead">ทำคนเดียวได้ทุกด่าน ติดเกิน 5 นาที ใช้คำใบ้ทีละขั้นก่อน แล้วค่อยเรียกโค้ช</div>
 
 <div class="flow"><b>ด่าน 1<br>จอบรรยากาศ</b><i>→</i><b>ด่าน 2<br>Smart HMI</b><i>→</i><b>ด่าน 3<br>HMI Studio</b><i>→</i><b>ด่าน 4<br>เหตุการณ์ + .zip</b><i>→</i><b>บอส<br>ตรวจ 13 ข้อ</b></div>
 
@@ -506,7 +506,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/hmi-ambient-dune.webp" alt="จอเนินทรายเต็มจอ นาฬิกา 10:48 ประโยคไทย เงาโค้งของเนินทรายยามบ่าย"></div>
+<div class="shot"><img src="img/ex/hmi-ambient-dune.webp" alt="จอเนินทรายเต็มจอ timer 10:48 ประโยคไทย เงาโค้งของเนินทรายยามบ่าย"></div>
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank">hmi-ambient-dune</a></div>
 <div class="warn">อย่าให้เห็น PIN ในคลิปประจำสัปดาห์</div>
 </div>
@@ -906,19 +906,19 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
-## ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+## ด่านโบนัส (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="trio">
-<figure><img src="img/ex/rt-keys-was-pressed.webp" alt="จอ rt-keys-was-pressed ไฟ USR STA_RED STA_GREEN กับปุ่ม F1 F2 F3"><figcaption><b>ลับ A ปุ่ม F1</b> รัน <a href="https://ide.bentoedge.com/?example=rt-keys-was-pressed" target="_blank"><code>rt-keys-was-pressed</code></a> กด F1 F2 F3 ดูไฟบนตัว reTerminal · <code>was_pressed()</code> ต่างจาก <code>is_pressed()</code> อย่างไร ทำไมคนใส่ถุงมือชอบปุ่มจริง</figcaption></figure>
-<figure><img src="img/ex/hmi-water-supply-scene-basic.webp" alt="จอโรงผลิตน้ำประปา"><figcaption><b>ลับ B จอเดียวกันบน Eva</b> เปลี่ยนบอร์ดเป็น Eva Kit แล้ว Open in HMI Studio อีกครั้ง (800x480) บอก 2 จุดที่เลย์เอาต์ต่าง · ห้ามใช้แถวฟาร์มบน Eva</figcaption></figure>
-<figure><img src="img/ex/aiot-s04-01-first-widgets.webp" alt="จอ widget ตัวแรก ปุ่มทักทายและลาก่อน"><figcaption><b>ลับ C LVGL ด้วยมือ</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets" target="_blank"><code>aiot-s04-01-first-widgets</code></a> (Eva Kit) เพิ่มวิดเจ็ตเอง 1 ชิ้น ชี้บรรทัดสร้าง (ครั้งเดียว) กับบรรทัดอัปเดต (ทุกรอบ)</figcaption></figure>
+<figure><img src="img/ex/rt-keys-was-pressed.webp" alt="จอ rt-keys-was-pressed ไฟ USR STA_RED STA_GREEN กับปุ่ม F1 F2 F3"><figcaption><b>โบนัส A ปุ่ม F1</b> รัน <a href="https://ide.bentoedge.com/?example=rt-keys-was-pressed" target="_blank"><code>rt-keys-was-pressed</code></a> กด F1 F2 F3 ดูไฟบนตัว reTerminal · <code>was_pressed()</code> ต่างจาก <code>is_pressed()</code> อย่างไร ทำไมคนใส่ถุงมือชอบปุ่มจริง</figcaption></figure>
+<figure><img src="img/ex/hmi-water-supply-scene-basic.webp" alt="จอโรงผลิตน้ำประปา"><figcaption><b>โบนัส B จอเดียวกันบน Eva</b> เปลี่ยนบอร์ดเป็น Eva Kit แล้ว Open in HMI Studio อีกครั้ง (800x480) บอก 2 จุดที่เลย์เอาต์ต่าง · ห้ามใช้แถวฟาร์มบน Eva</figcaption></figure>
+<figure><img src="img/ex/aiot-s04-01-first-widgets.webp" alt="จอ widget ตัวแรก ปุ่มทักทายและลาก่อน"><figcaption><b>โบนัส C LVGL ด้วยมือ</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets" target="_blank"><code>aiot-s04-01-first-widgets</code></a> (Eva Kit) เพิ่มวิดเจ็ตเอง 1 ชิ้น ชี้บรรทัดสร้าง (ครั้งเดียว) กับบรรทัดอัปเดต (ทุกรอบ)</figcaption></figure>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ด่านลับไม่นับระดับ ทำได้หลังผ่านด่านบอสแล้ว</div>
+<div class="credit">ภาพจาก BENTO Emulator · ด่านโบนัสไม่นับระดับ ทำได้หลังผ่านด่านบอสแล้ว</div>
 
 ---
 
-## ด่านลับ D: จอคุณภาพอากาศ บอกค่าฝุ่นให้คนอ่านทันที
+## ด่านโบนัส D: จอคุณภาพอากาศ บอกค่าฝุ่นให้คนอ่านทันที
 
 <div class="cols">
 <div>
@@ -971,7 +971,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 6 · เพื่อน 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in">
-<div class="card" style="background:#124e78"><b>a1 · LVGL: สร้างครั้งเดียว ส่งเฉพาะค่าที่เปลี่ยน</b>ทำไมสร้างวิดเจ็ตครั้งเดียวตอนเริ่ม แล้วในลูปส่งค่าใหม่เฉพาะตอนที่ค่าเปลี่ยน และถ้าสร้างใหม่ทุกรอบจอจะเป็นอย่างไร<span class="where">อ่านที่ สไลด์ "Python สั่ง LVGL วาด: สองสมองในบอร์ดเดียว" · <a href="https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets" target="_blank"><code>aiot-s04-01-first-widgets</code></a></span></div>
+<div class="card" style="background:#124e78"><b>a1 · LVGL: สร้างครั้งเดียว ส่งเฉพาะค่าที่เปลี่ยน</b>ทำไมสร้างวิดเจ็ตครั้งเดียวตอนเริ่ม แล้วในลูปส่งค่าใหม่เฉพาะตอนที่ค่าเปลี่ยน และถ้าสร้างใหม่ทุกรอบจอจะเป็นอย่างไร<span class="where">อ่านที่ สไลด์ "Python สั่ง LVGL วาด: สองลอจิกตัดสินใจในบอร์ดเดียว" · <a href="https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets" target="_blank"><code>aiot-s04-01-first-widgets</code></a></span></div>
 <div class="card" style="background:#6a1b9a"><b>a2 · ui.poll() ทุกรอบ</b>การแตะจอไปรอในคิวของ LVGL อย่างไร ทำไมลืมเรียก ui.poll() แล้วจอดูเหมือนค้าง และทำไม Python มาถามช้า จอก็ตอบช้า<span class="where">อ่านที่ สไลด์ "ถ้า Python มาถามช้า จอจะตอบช้า" · <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a></span></div>
 <div class="card" style="background:#00695c"><b>a3 · บรรทัดเครื่องหมายของ HMI Studio</b>ส่วนไหนใน main.py ที่ Studio เขียนใหม่ทุกครั้งที่กด Generate ส่วนไหนเป็นของเรา และถ้าแก้ผิดฝั่งจะเกิดอะไร<span class="where">อ่านที่ สไลด์ "บรรทัดเครื่องหมาย: Studio ดูแลตรงไหน ของเราตรงไหน" · ใบงาน ด่าน 3</span></div>
 <div class="card" style="background:#bf360c"><b>a4 · จอที่อ่านออกใน 3 วินาที</b>เลือกวิดเจ็ตจากคำถามของคนที่ยืนดูอย่างไร และเลือกอธิบายมาตรฐาน Smart HMI 1 ถึง 2 ข้อว่าช่วยคนหน้างานตรงไหน<span class="where">อ่านที่ สไลด์ "เลือกวิดเจ็ตจากคำถามของคนที่ยืนดู" และ "มาตรฐาน Smart HMI 13 ข้อ"</span></div>

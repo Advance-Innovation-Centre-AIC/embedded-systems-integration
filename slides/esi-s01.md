@@ -233,7 +233,7 @@ Embedded Systems Integration · คาบ 1 / 14
 <div style="flex:1;height:58%;background:#42a5f5;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25;color:#fff"><b>ด่าน 3</b><br>อ่านโค้ดจริง · ระดับ 3</div>
 <div style="flex:1;height:72%;background:#1e88e5;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25;color:#fff"><b>ด่าน 4</b><br>วัดและจด · ระดับ 4</div>
 <div style="flex:1;height:100%;background:#c62828;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25;color:#fff"><b>ด่านบอส</b><br>รวมทุกอย่าง · ระดับ 5</div>
-<div style="flex:1;height:50%;background:#eceff1;border:2px dashed #90a4ae;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25"><b>ด่านลับ</b><br>ไม่บังคับ · แต้มพิเศษ</div>
+<div style="flex:1;height:50%;background:#eceff1;border:2px dashed #90a4ae;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25"><b>ด่านโบนัส</b><br>ไม่บังคับ · แต้มพิเศษ</div>
 </div>
 
 <div class="coach"><b>ติดเกิน 5 นาที</b> ① ใบ้ทิศในใบงาน ② ใบ้จุดในโค้ด ③ ถามเพื่อนข้าง ๆ ④ ยกมือเรียกโค้ช · <b>ผ่านเมื่อ</b> ดูจากสิ่งที่โค้ชเห็นบนบอร์ด คำว่า "เข้าใจแล้ว" ไม่นับ</div>
@@ -760,16 +760,16 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
-## ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+## ด่านโบนัส (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="cols">
 <div>
 <div class="shot"><img src="img/guide/board_reterminal_th.svg" alt="reTerminal รับโปรแกรมจาก BENTO IDE ด้วย PIN 6 หลัก" style="background:#fff"></div>
-<div class="quest"><b class="lv">ลับ A</b> จอเดียวกันบน reTerminal · IDE เลือก reTerminal → Connect → พิมพ์ PIN 6 หลักที่ Settings › BENTO IDE → ส่ง <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a><br><b>ผ่านเมื่อ:</b> จอ reTerminal ขึ้นแอปพร้อมป้าย SIM และเล่าได้ว่าต่างจากบน Eva อย่างไร</div>
+<div class="quest"><b class="lv">โบนัส A</b> จอเดียวกันบน reTerminal · IDE เลือก reTerminal → Connect → พิมพ์ PIN 6 หลักที่ Settings › BENTO IDE → ส่ง <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a><br><b>ผ่านเมื่อ:</b> จอ reTerminal ขึ้นแอปพร้อมป้าย SIM และเล่าได้ว่าต่างจากบน Eva อย่างไร</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s01-10-board-knows-itself.webp" alt="จอบอร์ดตอบว่ามี LED 3 ดวง ปุ่ม 1 ปุ่ม และ machine ไม่มีคำสั่งใดบ้าง"></div>
-<div class="quest"><b class="lv">ลับ B</b> ถามบอร์ดว่ามีอะไร · รัน <a href="https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself" target="_blank"><code>aiot-s01-10-board-knows-itself</code></a><br><b>ผ่านเมื่อ:</b> บอกได้ว่า LED กี่ดวง ปุ่มกี่ปุ่ม และ <code>machine</code> ของบอร์ดนี้ไม่มีคำสั่งไหนที่โค้ดจากเน็ตชอบเรียก</div>
+<div class="quest"><b class="lv">โบนัส B</b> ถามบอร์ดว่ามีอะไร · รัน <a href="https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself" target="_blank"><code>aiot-s01-10-board-knows-itself</code></a><br><b>ผ่านเมื่อ:</b> บอกได้ว่า LED กี่ดวง ปุ่มกี่ปุ่ม และ <code>machine</code> ของบอร์ดนี้ไม่มีคำสั่งไหนที่โค้ดจากเน็ตชอบเรียก</div>
 </div>
 </div>
 
@@ -914,6 +914,6 @@ s01 | ด่าน _ | มั่นใจ _/5 | ติด: ___ | ต่อไป
 
 # เจอกันคาบ 2
 
-<div class="lead">คาบหน้า: อ่านปุ่ม สัมผัส ลูกบิด IMU ไมค์ บน Eva Kit และเขียนลูปเดียวที่มีหลายจังหวะ</div>
+<div class="lead">คาบหน้า: อ่านปุ่ม สัมผัส ลูกบิด IMU ไมค์ บน Eva Kit และเขียนลูปเดียวที่ทำหลายงานต่างรอบเวลา</div>
 
 <div class="chal"><b>การบ้านท้าทาย:</b> หาให้เจอว่าไฟดวงไหนบน Eva Kit ชื่อในโค้ดไม่ตรงกับสีจริง</div>

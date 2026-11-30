@@ -150,7 +150,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 
 # คาบ 02 Eva Kit รู้สึกได้
 
-## อ่าน · ตัดสิน · ลงมือ ในลูปเดียวที่มีหลายจังหวะ
+## อ่าน · ตัดสิน · ลงมือ ในลูปเดียวที่ทำหลายงานต่างรอบเวลา
 
 > **ในลูปห้ามมี `sleep` ยาว** หลับ 5 วินาที ก็ไม่เห็นปุ่มเลย 5 วินาที
 
@@ -182,9 +182,9 @@ Embedded Systems Integration · คาบ 2 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอจังหวะของลูป คาบรอบจริงและเวลาช้าสะสม"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
-<figure><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอลูปเดียวสองนาฬิกา นับรอบลูปทุก 100 ms ส่งทุก 5 วินาที"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ลูปเดียว หลายจังหวะ" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
-<figure><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="ลูกบิดตั้งอุณหภูมิกับแถบตาย"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ถามตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
+<figure><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูป คาบรอบจริงและเวลาช้าสะสม"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอลูปเดียวสอง timer นับรอบลูปทุก 100 ms ส่งทุก 5 วินาที"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ลูปเดียว หลายงาน" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="ลูกบิดตั้งอุณหภูมิกับ deadband"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ถามตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
 </div>
 
 <div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
@@ -345,11 +345,11 @@ Embedded Systems Integration · คาบ 2 / 14
 
 ---
 
-## ข้อมูลบน Eva Kit มี 4 รูปร่าง แต่ละแบบอ่านไม่เหมือนกัน
+## ข้อมูลบน Eva Kit มี 4 รูปแบบ แต่ละแบบอ่านไม่เหมือนกัน
 
 <div class="cards anim-in">
 <div class="card" style="background:#e65100"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="max-height:70px" aria-hidden="true"><path d="M5 55 H60 V15 H90 V55 H195" fill="none" stroke="#fff" stroke-width="5"/><circle cx="60" cy="15" r="8" fill="#ffd54f"/></svg><b>เหตุการณ์</b>ห้ามพลาด · ปุ่ม <code>gpio.button(0)</code> ปุ่มสัมผัส <code>btn0</code> <code>btn1</code> · อ่านถี่ จับ <b style="display:inline;font-size:1em">ขอบ</b> คือตอนเพิ่งกด</div>
-<div class="card" style="background:#1565c0"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="max-height:70px" aria-hidden="true"><path d="M5 50 C50 50 70 20 110 22 S170 35 195 30" fill="none" stroke="#fff" stroke-width="5"/></svg><b>ระดับ</b>เปลี่ยนช้า · ลูกบิด <code>pot</code> 0–100 % แถบสัมผัส <code>slider</code> · อ่านห่างได้ ใช้แถบตาย</div>
+<div class="card" style="background:#1565c0"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="max-height:70px" aria-hidden="true"><path d="M5 50 C50 50 70 20 110 22 S170 35 195 30" fill="none" stroke="#fff" stroke-width="5"/></svg><b>ระดับ</b>เปลี่ยนช้า · ลูกบิด <code>pot</code> 0–100 % แถบสัมผัส <code>slider</code> · อ่านห่างได้ ใช้ deadband</div>
 <div class="card" style="background:#6a1b9a"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="max-height:70px" aria-hidden="true"><g stroke="#fff" stroke-width="5" fill="none"><path d="M100 60 V12"/><path d="M100 60 L160 45"/><path d="M100 60 L55 35"/></g><g fill="#fff" font-size="16" font-family="sans-serif"><text x="106" y="16">z</text><text x="164" y="50">x</text><text x="38" y="34">y</text></g></svg><b>เวกเตอร์</b>IMU <code>bmi270</code> ax ay az gx gy gz · อ่านทุกแกนในคำสั่งเดียว</div>
 <div class="card" style="background:#2e7d32"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg" style="max-height:70px" aria-hidden="true"><path d="M5 35 l6 -20 l6 38 l6 -30 l6 22 l6 -26 l6 34 l6 -18 l6 10 l6 -14 l6 8 l6 -4" fill="none" stroke="#fff" stroke-width="3"/><path d="M90 35 H130" stroke="#fff" stroke-width="4"/><path d="M122 27 L132 35 L122 43" fill="none" stroke="#fff" stroke-width="4"/><text x="145" y="45" fill="#fff" font-size="28" font-weight="700" font-family="sans-serif">42</text></svg><b>สตรีม</b>ไมโครโฟน · ให้เฟิร์มแวร์ย่อเหลือเลขเดียว <code>mic.level()</code></div>
 </div>
@@ -363,7 +363,7 @@ Embedded Systems Integration · คาบ 2 / 14
 </div>
 </div>
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ข้อมูลมีหลายรูปร่าง รูปร่างบอกวิธีอ่าน)</div>
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ข้อมูลมีหลายรูปแบบ รูปแบบบอกวิธีอ่าน)</div>
 
 ---
 
@@ -374,7 +374,7 @@ Embedded Systems Integration · คาบ 2 / 14
 # ปูพื้นก่อนลงมือ: ห้าภาพของการวัด
 
 <div class="anim-in">
-<div class="flow"><b>ปุ่มเดียว<br>อ่านได้ 3 แบบ</b><i>→</i><b>ลูกบิด<br>แถบตาย + ยึดขอบ</b><i>→</i><b>ลูปเดียว<br>หลายจังหวะ</b><i>→</i><b>สอบเทียบ<br>ก่อนเชื่อ</b><i>→</i><b>สมอง<br>แยกจากมือ</b></div>
+<div class="flow"><b>ปุ่มเดียว<br>อ่านได้ 3 แบบ</b><i>→</i><b>ลูกบิด<br>deadband + ยึดขอบ</b><i>→</i><b>ลูปเดียว<br>หลายงาน</b><i>→</i><b>สอบเทียบ<br>ก่อนเชื่อ</b><i>→</i><b>ลอจิกตัดสินใจ<br>แยกจากฮาร์ดแวร์</b></div>
 <div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที ส่วนใหญ่ลองใน BENTO Emulator ได้ (แผง HW มีปุ่ม POTEN TILT และ Shake)</div>
 <p>แนวคิดจากคอร์ส Smart Farm คาบพิเศษ ส่วนที่ 1 วัด และคอร์ส Game Console คาบพิเศษ (นับรอบแทน sleep · ยึดขอบ)</p>
 </div>
@@ -437,7 +437,7 @@ Embedded Systems Integration · คาบ 2 / 14
 
 ---
 
-## ลูกบิดคือเลขที่สั่นตลอด: แถบตาย + ยึดขอบ
+## ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ
 
 <div class="fig">
 <svg viewBox="0 0 1000 305" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:380px" role="img" aria-label="ลูกบิดหมุนจาก 20 ไป 98 เปอร์เซ็นต์ ค่าดิบสั่นตลอด ค่าที่รายงานเป็นขั้นบันไดและยึดปลายสเกลที่ 100">
@@ -456,7 +456,7 @@ Embedded Systems Integration · คาบ 2 / 14
 </svg>
 </div>
 
-ขยับไม่เกินแถบตาย ถือว่าไม่ได้ขยับ ค่าที่รายงานจึงเป็นขั้นบันได ส่งข้อความน้อยลงหลายเท่า · ปลายสเกลจริงมักถึงไม่สุด ต้องยึดที่ 0 และ 100
+ขยับไม่เกิน deadband ถือว่าไม่ได้ขยับ ค่าที่รายงานจึงเป็นขั้นบันได ส่งข้อความน้อยลงหลายเท่า · ปลายสเกลจริงมักถึงไม่สุด ต้องยึดที่ 0 และ 100
 
 <div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ลูกบิด ADC) และคอร์ส Game Console คาบพิเศษ (จำกัดขอบ clamp) · ตัวเลขในภาพเป็นตัวอย่าง</div>
 
@@ -482,10 +482,10 @@ Embedded Systems Integration · คาบ 2 / 14
 
 ---
 
-## ลูปเดียว หลายจังหวะ: ถามนาฬิกา อย่านอนรอ
+## ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ
 
 <div class="fig">
-<svg viewBox="0 0 1000 365" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ลูปเดียวมีหลายนาฬิกา อ่านทุก 50 มิลลิวินาทีจึงจับการกดได้ทุกครั้ง ตัดสิน วาดจอ และรายงานห่างกว่า">
+<svg viewBox="0 0 1000 365" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ลูปเดียวมีหลาย timer อ่านทุก 50 มิลลิวินาทีจึงจับการกดได้ทุกครั้ง ตัดสิน วาดจอ และรายงานห่างกว่า">
 <text x="20" y="56" font-size="17" font-weight="700" fill="#e65100">ปุ่ม (เหตุการณ์)</text>
 <text x="20" y="116" font-size="17" font-weight="700" fill="#1565c0">อ่าน ทุก 50 ms</text>
 <text x="20" y="176" font-size="17" font-weight="700" fill="#6a1b9a">ตัดสิน ทุก 200 ms</text>
@@ -595,7 +595,7 @@ Embedded Systems Integration · คาบ 2 / 14
 
 แต่ละงานมีนัดของตัวเอง ทุกรอบถาม `ticks_diff(now, t_last) >= ทุกกี่ ms` ถึงนัดค่อยทำ แล้วจดเวลาใหม่ ปุ่มถูกอ่านทุก 50 ms จึงไม่พลาด
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ลูปเดียว หลายจังหวะ) และคอร์ส Game Console คาบพิเศษ (เวลาคือการนับรอบ ไม่ใช่ sleep) · จังหวะจริงจาก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank">s02_field_watch.py</a></div>
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ลูปเดียว หลายงาน) และคอร์ส Game Console คาบพิเศษ (เวลาคือการนับรอบ ไม่ใช่ sleep) · จังหวะจริงจาก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank">s02_field_watch.py</a></div>
 
 ---
 
@@ -603,7 +603,7 @@ Embedded Systems Integration · คาบ 2 / 14
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอจังหวะของลูป รอบที่ 40 คาบรอบ 201 ms ช้าสะสม" style="max-height:215px"></div>
+<div class="shot"><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูป รอบที่ 40 คาบรอบ 201 ms ช้าสะสม" style="max-height:215px"></div>
 <div class="shot"><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอรอบลูปทุก 100 ms ส่งทุก 5 วินาที และตัวนับการกด SW1" style="max-height:215px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · สองไฟล์ที่โค้ชสาธิต</div>
 </div>
@@ -618,7 +618,7 @@ Embedded Systems Integration · คาบ 2 / 14
 </div>
 </div>
 
-<div class="warn">ห้ามลบเวลาด้วย <code>t2 - t1</code> นาฬิกานับขึ้นแล้ววนกลับ ใช้ <code>time.ticks_diff(t2, t1)</code> เสมอ</div>
+<div class="warn">ห้ามลบเวลาด้วย <code>t2 - t1</code> ตัวนับ ticks นับขึ้นแล้ววนกลับ ใช้ <code>time.ticks_diff(t2, t1)</code> เสมอ</div>
 
 ---
 
@@ -674,7 +674,7 @@ Embedded Systems Integration · คาบ 2 / 14
 
 ---
 
-## สมองแยกจากมือ: เครื่องสถานะ 3 สถานะ
+## แยกลอจิกตัดสินใจออกจากฮาร์ดแวร์: เครื่องสถานะ 3 สถานะ
 
 <div class="cols">
 <div class="c55">
@@ -701,11 +701,11 @@ def level_of(value):
 </div>
 </div>
 
-ฟังก์ชันรับค่าเข้า คืนสถานะออก ไม่แตะฮาร์ดแวร์ จึงทดสอบได้โดยไม่มีบอร์ด และเปลี่ยนเซนเซอร์ได้โดยไม่แก้สมอง
+ฟังก์ชันรับค่าเข้า คืนสถานะออก ไม่แตะฮาร์ดแวร์ จึงทดสอบได้โดยไม่มีบอร์ด และเปลี่ยนเซนเซอร์ได้โดยไม่แก้ลอจิกตัดสินใจ
 
 ---
 
-## ช่องกันกระพือ (hysteresis) ใช้สองเกณฑ์ ดีกว่าเกณฑ์เดียว
+## Hysteresis ใช้สองเกณฑ์ ดีกว่าเกณฑ์เดียว
 
 <div class="fig">
 <svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:380px" role="img" aria-label="ค่าที่แกว่งรอบเกณฑ์เดียวทำให้สลับ 31 ครั้ง ส่วนสองเกณฑ์สลับ 1 ครั้ง">
@@ -749,7 +749,7 @@ def level_of(value):
 ## สะพานไป FreeRTOS: บอร์ดนี้มีหลายงานเดินพร้อมกันอยู่แล้ว
 
 <div class="fig">
-<svg viewBox="0 0 1000 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:290px" role="img" aria-label="สี่งานในเฟิร์มแวร์ BENTO ทำงานสลับกันบน FreeRTOS แต่ละงานมีจังหวะของตัวเอง">
+<svg viewBox="0 0 1000 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:290px" role="img" aria-label="สี่งานในเฟิร์มแวร์ BENTO ทำงานสลับกันบน FreeRTOS แต่ละงานมีรอบเวลาของตัวเอง">
 <rect x="10" y="10" width="980" height="230" rx="18" fill="#f4f8fc" stroke="#124e78" stroke-width="3"/>
 <text x="30" y="42" font-size="20" font-weight="700" fill="#124e78">เฟิร์มแวร์ BENTO สำหรับ Eva Kit ทำงานบน FreeRTOS</text>
 <g font-size="17" text-anchor="middle">
@@ -767,7 +767,7 @@ def level_of(value):
 <text x="860" y="94" font-weight="700" fill="#c62828">โปรแกรม Python</text><text x="860" y="120" fill="#37474f">ของเรา = อีกงานหนึ่ง</text>
 </g>
 <text x="30" y="176" font-size="17" fill="#263238">เห็นได้จาก Python: ตัวนับ sequence ใน snapshot เดินเองแม้เราไม่ถาม · ตอน wifi.connect() บล็อก จอของเราไม่ขยับ</text>
-<text x="30" y="212" font-size="17" fill="#263238">ในงานเรา: ลูปหลายนาฬิกา = ผลัดกันทำ (cooperative) · FreeRTOS = ตัวจัดตารางสลับงานให้เอง (preemptive)</text>
+<text x="30" y="212" font-size="17" fill="#263238">ในงานเรา: ลูปหลาย timer = ผลัดกันทำ (cooperative) · FreeRTOS = ตัวจัดตารางสลับงานให้เอง (preemptive)</text>
 </svg>
 </div>
 
@@ -783,7 +783,7 @@ def level_of(value):
 
 <div class="lead">ทำคนเดียวได้ทุกด่าน วันนี้ตัวเลขที่จดสำคัญกว่าความเร็ว ไม่ตรงที่คาดก็จดไว้</div>
 
-<div class="flow"><b>ด่าน 1<br>ไฟ + ปุ่ม</b><i>→</i><b>ด่าน 2<br>สัมผัส + ลูกบิด</b><i>→</i><b>ด่าน 3<br>ไมค์ + เวลา</b><i>→</i><b>ด่าน 4<br>สองนาฬิกา + สถานะ</b><i>→</i><b>ด่านบอส<br>อุปกรณ์ภาคสนาม</b></div>
+<div class="flow"><b>ด่าน 1<br>ไฟ + ปุ่ม</b><i>→</i><b>ด่าน 2<br>สัมผัส + ลูกบิด</b><i>→</i><b>ด่าน 3<br>ไมค์ + เวลา</b><i>→</i><b>ด่าน 4<br>สอง timer + สถานะ</b><i>→</i><b>ด่านบอส<br>อุปกรณ์ภาคสนาม</b></div>
 
 <div class="budget"><span>บอร์ด <b>Eva Kit</b> + การ์ด <b>Playground</b></span><span>Emulator แผง <b>HW</b> ใช้แทนปุ่มและลูกบิด</span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
@@ -803,7 +803,7 @@ def level_of(value):
 <ol class="steps">
 <li><span>ส่งลงบอร์ด ดูสามท่า: ไฟวิ่ง · ไล่ความสว่าง · รอปุ่ม</span></li>
 <li><span>ท่าที่ 3 กดค้าง 3 วินาที 1 ครั้ง แล้วกดสั้น ๆ 5 ครั้ง</span></li>
-<li><span>"ตาคุณ" ท้ายไฟล์: ให้ทุกการกดเลื่อนไปติดดวงถัดไป วนกลับดวงแรก ใช้ <code>n_leds</code> กับ <code>%</code> ห้ามพิมพ์จำนวนดวงตรง ๆ</span></li>
+<li><span>แบบฝึกท้ายไฟล์: ให้ทุกการกดเลื่อนไปติดดวงถัดไป วนกลับดวงแรก ใช้ <code>n_leds</code> กับ <code>%</code> ห้ามพิมพ์จำนวนดวงตรง ๆ</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> กดค้าง 1 ครั้งตัวนับขึ้น 1 (ไม่ใช่หลายสิบ) และหลังแก้ ทุกการกดไฟเลื่อนไปดวงถัดไปบนบอร์ดจริง</div>
 </div>
@@ -840,8 +840,8 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 
 ```python
 # aiot-s10-05-send-every-5s-still-listen (ย่อ)
-SEND_EVERY_MS = 5000     # จังหวะการส่ง
-LOOP_MS = 100            # จังหวะของลูป ต้องสั้นกว่ามาก
+SEND_EVERY_MS = 5000     # รอบการส่ง
+LOOP_MS = 100            # รอบเวลาของลูป ต้องสั้นกว่ามาก
 
 now = time.ticks_ms()
 waited = time.ticks_diff(now, t_last)
@@ -867,12 +867,12 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
-## ด่าน 2 สัมผัส ลูกบิด และแถบตาย
+## ด่าน 2 สัมผัส ลูกบิด และ deadband
 
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s05-01-capsense-dimmer.webp" alt="จอสไลเดอร์สัมผัสหรี่ไฟ กราฟตำแหน่งนิ้วกับความสว่าง" style="max-height:215px"></div>
-<div class="shot"><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="จอลูกบิดตั้งค่ากับแถบตาย" style="max-height:215px"></div>
+<div class="shot"><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="จอลูกบิดตั้งค่ากับ deadband" style="max-height:215px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank">aiot-s05-01-capsense-dimmer</a> และ <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank">aiot-s05-03-pot-setpoint-deadband</a></div>
 </div>
 <div>
@@ -882,7 +882,7 @@ time.sleep_ms(LOOP_MS)
 <li><span>ส่งไฟล์ที่สอง หมุนลูกบิดช้า ๆ ดูเส้นขั้นบันไดกับเส้นค่าดิบ</span></li>
 <li><span>ตั้ง <code>DEAD_PCT = 0</code> ส่งใหม่ ดู "อ่านกี่ครั้ง รายงานจริงกี่ครั้ง" ตอนไม่แตะ</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> LED0 หรี่ตามนิ้วบนบอร์ดจริง และบอกตัวเลข "รายงานจริง" ตอน <code>DEAD_PCT = 2.0</code> เทียบกับ <code>0</code> ได้ พร้อมอธิบายว่าแถบตายช่วยเครือข่ายอย่างไร</div>
+<div class="see"><b>ผ่านเมื่อ</b> LED0 หรี่ตามนิ้วบนบอร์ดจริง และบอกตัวเลข "รายงานจริง" ตอน <code>DEAD_PCT = 2.0</code> เทียบกับ <code>0</code> ได้ พร้อมอธิบายว่า deadband ช่วยเครือข่ายอย่างไร</div>
 </div>
 </div>
 
@@ -890,12 +890,12 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
-## ด่าน 3 หูของบอร์ด · ไมค์ และลูปที่ไม่ตรงเวลา
+## ด่าน 3 ไมโครโฟน และลูปที่ไม่ตรงเวลา
 
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดระดับเสียง" style="max-height:200px"></div>
-<div class="shot"><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอจังหวะของลูปกับช้าสะสม" style="max-height:200px"></div>
+<div class="shot"><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูปกับช้าสะสม" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · aiot-s08-02 และ aiot-s01-07</div>
 </div>
 <div>
@@ -914,11 +914,11 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
-## ด่าน 4 ลูปเดียว หลายนาฬิกา + เครื่องสถานะ
+## ด่าน 4 ลูปเดียว หลาย timer + เครื่องสถานะ
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอลูปเดียวสองนาฬิกา" style="max-height:190px"></div>
+<div class="shot"><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอลูปเดียวสอง timer" style="max-height:190px"></div>
 <div class="shot"><img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอเครื่องสถานะสามสถานะ" style="max-height:190px"></div>
 
 | LOOP_MS | กดไป | บอร์ดรับได้ |
@@ -948,15 +948,15 @@ time.sleep_ms(LOOP_MS)
 
 # ด่านบอส · อุปกรณ์ภาคสนามตัวแรก
 
-<div class="lead">ฟังเครื่อง → ตัดสิน → เตือน → รับทราบ ทุกอย่างของวันนี้รวมในไฟล์เดียว</div>
+<div class="lead">ฟังเสียงเครื่องจักร → ตัดสิน → เตือน → รับทราบ ทุกอย่างของวันนี้รวมในไฟล์เดียว</div>
 
-<div class="flow"><b>นาฬิกา 1<br>อ่าน 50 ms</b><i>→</i><b>นาฬิกา 2<br>ตัดสิน 200 ms</b><i>→</i><b>นาฬิกา 3<br>วาดจอ 500 ms</b><i>→</i><b>นาฬิกา 4<br>รายงาน 3 วิ</b></div>
+<div class="flow"><b>timer 1<br>อ่าน 50 ms</b><i>→</i><b>timer 2<br>ตัดสิน 200 ms</b><i>→</i><b>timer 3<br>วาดจอ 500 ms</b><i>→</i><b>timer 4<br>รายงาน 3 วิ</b></div>
 
 <div class="budget"><span>ไฟล์ <b><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank">sessions/s02-eva-sense/examples/s02_field_watch.py</a></b></span><span>ระดับ <b>5</b></span></div>
 
 ---
 
-## ด่านบอส · ฟังเครื่อง ตัดสิน เตือน รับทราบ
+## ด่านบอส · ฟังเสียงเครื่องจักร ตัดสิน เตือน รับทราบ
 
 <div class="play">
 <div>
@@ -969,7 +969,7 @@ time.sleep_ms(LOOP_MS)
 <li><span>แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ รันใน Emulator ก่อน แล้วส่งลงบอร์ด</span></li>
 <li><span>หมุนลูกบิดตั้งเกณฑ์ ทำเสียงให้ขึ้น <b>เฝ้าดู</b> แล้ว <b>เตือน!</b> ตอนเตือนไฟกะพริบ กด SW2 แล้วไฟนิ่ง</span></li>
 <li><span><code>HYST = 0</code> เทียบ <code>HYST = 5</code> นับการสลับใน Console 30 วินาที</span></li>
-<li><span>เปลี่ยนเสียงเป็น <b>การสั่นจาก IMU</b> แก้เฉพาะส่วน 2) กับบรรทัด <code>level = ...</code> ห้ามแตะส่วน 3) สมอง</span></li>
+<li><span>เปลี่ยนเสียงเป็น <b>การสั่นจาก IMU</b> แก้เฉพาะส่วน 2) กับบรรทัด <code>level = ...</code> ห้ามแตะส่วน 3) ลอจิกตัดสินใจ</span></li>
 <li><span><code>DRAW_MS = 5000</code> แล้วปุ่มยังรับทราบทันทีไหม เพราะอะไร</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบนบอร์ดจริง ① สามสถานะเปลี่ยนพร้อมไฟจริง ② กดรับทราบแล้วไฟหยุดกะพริบ ③ ตาราง HYST มีเลขจริง และส่วน 3) ไม่ถูกแก้ตอนเปลี่ยนเซนเซอร์</div>
@@ -986,17 +986,17 @@ time.sleep_ms(LOOP_MS)
 <div class="c55">
 
 ```python
-# นาฬิกา 1: อ่าน - ถี่ที่สุด
+# timer 1: อ่าน - ถี่ที่สุด
 if time.ticks_diff(now, t_read) >= READ_MS:
     level = mic.level()
     down = btn.is_pressed()
-# นาฬิกา 2: ตัดสิน
+# timer 2: ตัดสิน
 if time.ticks_diff(now, t_decide) >= DECIDE_MS:
     new = judge(level, state, warn_at)
-# นาฬิกา 3: วาดจอ
+# timer 3: วาดจอ
 if time.ticks_diff(now, t_draw) >= DRAW_MS:
     draw(level, warn_at, state, acked, loops)
-# นาฬิกา 4: รายงาน (คาบ 4 เปลี่ยนเป็น mqtt.publish)
+# timer 4: รายงาน (คาบ 4 เปลี่ยนเป็น mqtt.publish)
 if time.ticks_diff(now, t_report) >= REPORT_MS:
     print(report_line(level, warn_at, state, acked))
 ui.poll()
@@ -1010,8 +1010,8 @@ time.sleep_ms(LOOP_MS)
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank">aiot-s07-01-imu-vibration-monitor</a> ตัวอย่างวัดการสั่นด้วย RMS</div>
 
 <ul class="anim-in">
-<li>ไฟล์มี 5 ส่วน: ตั้งค่า ฮาร์ดแวร์ <b>สมอง</b> หน้าจอ โปรแกรมหลัก</li>
-<li>เปลี่ยนเซนเซอร์ แก้แค่ส่วน 2) สมองใช้ได้เหมือนเดิม</li>
+<li>ไฟล์มี 5 ส่วน: ตั้งค่า ฮาร์ดแวร์ <b>ลอจิกตัดสินใจ</b> หน้าจอ โปรแกรมหลัก</li>
+<li>เปลี่ยนเซนเซอร์ แก้แค่ส่วน 2) ลอจิกตัดสินใจใช้ได้เหมือนเดิม</li>
 <li>รายงานส่งแค่ตัวเลขสรุป เสียงไม่ออกจากบอร์ด</li>
 </ul>
 
@@ -1020,16 +1020,16 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
-## ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+## ด่านโบนัส (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอยืนยันสามรอบก่อนเชื่อ เทียบสถานะทันทีกับสถานะที่ยืนยันแล้ว"></div>
-<div class="quest"><b class="lv">ลับ A</b> ยืนยัน N รอบก่อนเปลี่ยนสถานะ · เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> แล้วเพิ่มการยืนยัน 3 รอบให้ <code>judge()</code> ของบอส<br><b>ผ่านเมื่อ:</b> ตบมือครั้งเดียวไม่ทำให้ขึ้น "เตือน!" แต่เสียงดังต่อเนื่องยังเตือน</div>
+<div class="quest"><b class="lv">โบนัส A</b> ยืนยัน N รอบก่อนเปลี่ยนสถานะ · เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> แล้วเพิ่มการยืนยัน 3 รอบให้ <code>judge()</code> ของบอส<br><b>ผ่านเมื่อ:</b> ตบมือครั้งเดียวไม่ทำให้ขึ้น "เตือน!" แต่เสียงดังต่อเนื่องยังเตือน</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s06-02-imu-fall-detection.webp" alt="จอตรวจการล้ม ลำดับสามขั้น ตกอิสระ กระแทก นิ่ง"></div>
-<div class="quest"><b class="lv">ลับ B</b> ตรวจการล้ม · รัน <a href="https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection" target="_blank"><code>aiot-s06-02-imu-fall-detection</code></a> ปล่อยบอร์ดลงเบาะนุ่ม<br><b>ผ่านเมื่อ:</b> อธิบายได้ว่าทำไมต้องตรวจ "ตกอิสระ → กระแทก → นิ่ง" ตามลำดับ ดูแรงกระแทกอย่างเดียวไม่พอ</div>
+<div class="quest"><b class="lv">โบนัส B</b> ตรวจการล้ม · รัน <a href="https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection" target="_blank"><code>aiot-s06-02-imu-fall-detection</code></a> ปล่อยบอร์ดลงเบาะนุ่ม<br><b>ผ่านเมื่อ:</b> อธิบายได้ว่าทำไมต้องตรวจ "ตกอิสระ → กระแทก → นิ่ง" ตามลำดับ ดูแรงกระแทกอย่างเดียวไม่พอ</div>
 </div>
 </div>
 
@@ -1037,7 +1037,7 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
-## ด่านลับ C: เตือนฝุ่น PM2.5 ตัดสินจากค่าเฉลี่ย ไม่ใช่ค่าทันที
+## ด่านโบนัส C: เตือนฝุ่น PM2.5 ตัดสินจากค่าเฉลี่ย ไม่ใช่ค่าทันที
 
 <div class="cols">
 <div>
@@ -1109,11 +1109,11 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 <div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 3 · เพื่อน 2–3 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in" style="grid-template-columns:repeat(5,1fr)">
-<div class="card" style="background:#124e78"><b>a1 · ปุ่มกับลูกบิด: อ่านที่ขอบ และเผื่อแถบตาย</b>ทำไมกดค้างครั้งเดียวต้องนับเป็นหนึ่ง และทำไมลูกบิดที่สั่นตลอดต้องมีแถบตายก่อนส่งค่า<span class="where">อ่านที่ สไลด์ "ปุ่มเดียว อ่านได้ 3 แบบ" และ "ลูกบิดคือเลขที่สั่นตลอด" · <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a> · <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a></span></div>
-<div class="card" style="background:#6a1b9a"><b>a2 · ลูปเดียว หลายนาฬิกา</b>ทำไมใช้ time.ticks_ms() กับ time.ticks_diff() แทน sleep ยาว และงานสองจังหวะอยู่ในลูปเดียวโดยไม่พลาดการกดปุ่มได้อย่างไร<span class="where">อ่านที่ สไลด์ "ลูปเดียว หลายจังหวะ: ถามนาฬิกา อย่านอนรอ" · <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> · <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a></span></div>
-<div class="card" style="background:#00695c"><b>a3 · สมองแยกจากมือ: เครื่องสถานะกับช่องกันกระพือ</b>ทำไมฟังก์ชันตัดสินไม่แตะฮาร์ดแวร์ สามสถานะเปลี่ยนกันเมื่อไร และสองเกณฑ์กันไฟเตือนติดดับรัวได้อย่างไร<span class="where">อ่านที่ สไลด์ "สมองแยกจากมือ" และ "ช่องกันกระพือ" · <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></span></div>
-<div class="card" style="background:#bf360c"><b>a4 · FreeRTOS: บอร์ดมีหลายงานเดินพร้อมกันอยู่แล้ว</b>เฟิร์มแวร์ของ Eva Kit มีงานอะไรเดินอยู่ โปรแกรม Python ของเราเป็นอีกงานหนึ่ง และลูปหลายนาฬิกาที่ผลัดกันทำต่างจากตัวจัดตารางของ FreeRTOS อย่างไร<span class="where">อ่านที่ สไลด์ "สะพานไป FreeRTOS" · ท่าที่ 1 กับท่าที่ 2 ใน <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a></span></div>
-<div class="card" style="background:#455a64"><b>a5 · ค่าเฉลี่ยกับค่าทันที: AQI ของไทยคิดจาก PM2.5 อย่างไร</b>ทำไมดัชนีคุณภาพอากาศของไทยใช้ PM2.5 เฉลี่ย 24 ชั่วโมงแทนค่าทันที ห้าระดับแบ่งที่ค่าไหน และค่าเฉลี่ยยาวทำให้เตือนช้าลงเท่าไร<span class="where">อ่านที่ สไลด์ "ด่านลับ C: เตือนฝุ่น PM2.5" · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_pm25_alert.py" target="_blank"><code>examples/s02_pm25_alert.py</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-environment-air-quality" target="_blank"><code>hmi-environment-air-quality</code></a></span></div>
+<div class="card" style="background:#124e78"><b>a1 · ปุ่มกับลูกบิด: edge detection และเผื่อ deadband</b>ทำไมกดค้างครั้งเดียวต้องนับเป็นหนึ่ง และทำไมลูกบิดที่สั่นตลอดต้องมี deadband ก่อนส่งค่า<span class="where">อ่านที่ สไลด์ "ปุ่มเดียว อ่านได้ 3 แบบ" และ "ลูกบิดคือเลขที่สั่นตลอด" · <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a> · <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a></span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · ลูปเดียว หลาย timer</b>ทำไมใช้ time.ticks_ms() กับ time.ticks_diff() แทน sleep ยาว และสองงานที่รอบเวลาต่างกันอยู่ในลูปเดียวโดยไม่พลาดการกดปุ่มได้อย่างไร<span class="where">อ่านที่ สไลด์ "ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ" · <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> · <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a></span></div>
+<div class="card" style="background:#00695c"><b>a3 · แยกลอจิกตัดสินใจออกจากฮาร์ดแวร์: เครื่องสถานะกับ hysteresis</b>ทำไมฟังก์ชันตัดสินไม่แตะฮาร์ดแวร์ สามสถานะเปลี่ยนกันเมื่อไร และสองเกณฑ์กันไฟเตือนติดดับรัวได้อย่างไร<span class="where">อ่านที่ สไลด์ "แยกลอจิกตัดสินใจออกจากฮาร์ดแวร์" และ "Hysteresis ใช้สองเกณฑ์" · <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></span></div>
+<div class="card" style="background:#bf360c"><b>a4 · FreeRTOS: บอร์ดมีหลายงานเดินพร้อมกันอยู่แล้ว</b>เฟิร์มแวร์ของ Eva Kit มีงานอะไรเดินอยู่ โปรแกรม Python ของเราเป็นอีกงานหนึ่ง และลูปหลาย timer ที่ผลัดกันทำต่างจากตัวจัดตารางของ FreeRTOS อย่างไร<span class="where">อ่านที่ สไลด์ "สะพานไป FreeRTOS" · ท่าที่ 1 กับท่าที่ 2 ใน <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a></span></div>
+<div class="card" style="background:#455a64"><b>a5 · ค่าเฉลี่ยกับค่าทันที: AQI ของไทยคิดจาก PM2.5 อย่างไร</b>ทำไมดัชนีคุณภาพอากาศของไทยใช้ PM2.5 เฉลี่ย 24 ชั่วโมงแทนค่าทันที ห้าระดับแบ่งที่ค่าไหน และค่าเฉลี่ยยาวทำให้เตือนช้าลงเท่าไร<span class="where">อ่านที่ สไลด์ "ด่านโบนัส C: เตือนฝุ่น PM2.5" · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_pm25_alert.py" target="_blank"><code>examples/s02_pm25_alert.py</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-environment-air-quality" target="_blank"><code>hmi-environment-air-quality</code></a></span></div>
 </div>
 
 <div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
@@ -1172,10 +1172,10 @@ s02 | ด่าน _ | มั่นใจ _/5 | ติด: ___ | ต่อไป
 
 <ul class="anim-in">
 <li>นับ <b>ขอบ</b> ไม่นับระดับ</li>
-<li>ลูกบิดใช้ <b>แถบตาย</b> และยึดปลาย 0 กับ 100</li>
+<li>ลูกบิดใช้ <b>deadband</b> และยึดปลาย 0 กับ 100</li>
 <li>ถาม <b>ถึงเวลาหรือยัง</b> ไม่ใช่หลับรอ · ใช้ <code>ticks_diff</code></li>
 <li>เกณฑ์มาจาก <b>ห้องเงียบของโต๊ะเรา</b></li>
-<li><b>สมอง</b> ไม่แตะฮาร์ดแวร์ · สองเกณฑ์กันกระพือ</li>
+<li><b>ลอจิกตัดสินใจ</b> ไม่แตะฮาร์ดแวร์ · สองเกณฑ์ (hysteresis)</li>
 </ul>
 
 </div>

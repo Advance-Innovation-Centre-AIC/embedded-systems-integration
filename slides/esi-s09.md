@@ -155,7 +155,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 
 > **แก้จอทีละอย่าง แล้วให้ Scene ตรวจซ้ำทุกครั้ง**
 
-<span class="dev scene">BENTO Scene</span> <span class="dev ret">reTerminal</span> <span class="dev eva">Eva Kit</span> (ด่านลับ)
+<span class="dev scene">BENTO Scene</span> <span class="dev ret">reTerminal</span> <span class="dev eva">Eva Kit</span> (ด่านโบนัส)
 
 Embedded Systems Integration · คาบ 9 / 14
 
@@ -562,7 +562,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 | <img src="img/ex/hmi-city-ops-scene-mid.webp" alt="จอศูนย์ปฏิบัติการเมือง" style="height:50px;filter:none"> | อาคาร [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) · [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) · [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) · บ้านโซลาร์ [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) | `overvoltage` (energy) · ภารกิจของ city / environment / dc |
 | <img src="img/ex/hmi-logistics-scene-mid.webp" alt="จอห้องเย็น" style="height:50px;filter:none"> | คลัง/ร้าน [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid) · [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid) · [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) · [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `defrost_mask` · `fridge_door` (pos basic) |
 
-<div class="no">ไม่ใช้ทำด่าน: <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-mid" target="_blank"><code>hmi-industry-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-building-scene-mid" target="_blank"><code>hmi-building-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-mid" target="_blank"><code>hmi-energy-scene-mid</code></a> · <code>hmi-cpap-scene-*</code> บนบอร์ดที่จับคู่ · <code>fail_safe_soil</code> เก็บไว้ด่านลับ</div>
+<div class="no">ไม่ใช้ทำด่าน: <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-mid" target="_blank"><code>hmi-industry-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-building-scene-mid" target="_blank"><code>hmi-building-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-mid" target="_blank"><code>hmi-energy-scene-mid</code></a> · <code>hmi-cpap-scene-*</code> บนบอร์ดที่จับคู่ · <code>fail_safe_soil</code> เก็บไว้ด่านโบนัส</div>
 
 <div class="tip">หน้างานจริงไม่ตรงกับระบบไหนเลย: ทำด่าน 1–3 กับระบบที่ใกล้ที่สุด แล้วเลือก <b>ด่านทางเลือก</b> สร้างหน้างานของทีมเองแทนด่าน 4</div>
 
@@ -740,7 +740,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+## ด่านโบนัส (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="trio">
 <figure><img src="img/guide/l22_switch.webp" alt="สวิตช์แสดงภาพและการ์ด AI ที่ส่งมาทาง MQTT ในตัวจำลองอุปกรณ์"><figcaption><b>ลับ 1</b> ตัวจำลองอุปกรณ์: ติ๊กแสดงภาพและการ์ด AI อ่านแท็ก จำลอง / ทดสอบ / ลิงก์ยังไม่ยืนยัน แล้วปิดสวิตช์</figcaption></figure>
@@ -754,7 +754,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## ด่านลับ 5 · ภารกิจของหน้างานเอง (ยาก)
+## ด่านโบนัส 5 · ภารกิจของหน้างานเอง (ยาก)
 
 <div class="cols">
 <div>

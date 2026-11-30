@@ -15,7 +15,7 @@ GLANCE = {
     "01": ("ex/hmi-elder-care-scene-basic", "จอ Smart HMI ตัวแรกรันบนบอร์ดของเรา และแผนที่สี่ชิ้นของหน้างานที่เราสนใจ",
            "เปิด `blink-led` แล้วกด Run on Emulator", "หน้า \"สี่ชิ้นของระบบ\""),
     "02": ("ex/aiot-s05-03-pot-setpoint-deadband", "อุปกรณ์ภาคสนามตัวแรกบน Eva Kit ที่อ่านค่า ตัดสินใจ และเตือนเองได้",
-           "เปิด `aiot-s01-07-ticks-and-beat` แล้วกด Run on Emulator", "หน้า \"ลูปเดียว หลายจังหวะ\""),
+           "เปิด `aiot-s01-07-ticks-and-beat` แล้วกด Run on Emulator", "หน้า \"ลูปเดียว หลายงาน\""),
     "03": ("ex/hmi-ai-cough-monitor", "AI บนบอร์ดที่ตอบได้สามแบบ ใช่ ไม่แน่ใจ และไม่ใช่",
            "เปิด `hmi-ai-cough-monitor` แล้วกด Run on Emulator", "หน้า \"ประตูความมั่นใจ\""),
     "04": ("ex/aiot-s10-03-connect-and-publish", "Eva Kit ส่งค่าจริงขึ้น broker และส่งแบบเข้ารหัสเข้า BENTO Scene ได้",

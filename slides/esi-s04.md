@@ -358,7 +358,7 @@ Embedded Systems Integration · คาบ 4 / 14
 ## ส่งเมื่อเปลี่ยน + ส่งว่ายังอยู่: วัดถี่ได้ ไม่ต้องส่งทุกครั้ง
 
 <div class="fig">
-<svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ค่าที่วัด จุดที่ส่งเมื่อค่าเปลี่ยน และ heartbeat ที่ส่งตามนาฬิกา">
+<svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ค่าที่วัด จุดที่ส่งเมื่อค่าเปลี่ยน และ heartbeat ที่ส่งตามรอบเวลา">
 <rect x="60" y="20" width="1000" height="190" rx="10" fill="#f7f9fb" stroke="#cfd8dc"/>
 <text x="76" y="44" font-size="16" fill="#546e7a">ค่าที่วัด (วัดถี่ทุกรอบ)</text>
 <rect x="70" y="126.8" width="245" height="24" fill="#2e7d32" opacity=".10"/>
@@ -400,13 +400,13 @@ Embedded Systems Integration · คาบ 4 / 14
 </svg>
 </div>
 
-ค่านิ่งก็ยังส่ง heartbeat ตามนาฬิกา ปลายทางจึงแยกได้ว่า "ค่านิ่ง" หรือ "บอร์ดดับ"
+ค่านิ่งก็ยังส่ง heartbeat ตามรอบเวลา ปลายทางจึงแยกได้ว่า "ค่านิ่ง" หรือ "บอร์ดดับ"
 
 <div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ</div>
 
 ---
 
-## ลองเล่น · heartbeat กับ alert เดินคนละนาฬิกา
+## ลองเล่น · heartbeat กับ alert เดินคนละ timer
 
 <div class="play">
 <div>
@@ -416,7 +416,7 @@ Embedded Systems Integration · คาบ 4 / 14
 <div>
 <ol class="steps">
 <li><span>Example Explorer → <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a> → Run on Emulator (ไฟล์นี้ไม่ต่อเน็ต)</span></li>
-<li><span>ดูเลข <b>beat</b> เดินตามนาฬิกา แม้ค่าไม่เปลี่ยน</span></li>
+<li><span>ดูเลข <b>beat</b> เดินตามรอบเวลา แม้ค่าไม่เปลี่ยน</span></li>
 <li><span>ดูเลข <b>alert</b> ขึ้นเฉพาะตอนค่าข้ามเส้นแดง ข้ามซ้ำเร็วเกินไปจะถูก <b>กลั้นไว้</b></span></li>
 <li><span>เปิดลิ้นชัก Console ดูทุกใบที่ส่งออกจริง</span></li>
 </ol>
@@ -920,19 +920,19 @@ tesaiot.publish(json.dumps(payload))   # ไม่ต้องใส่ topic
 
 ---
 
-## ด่านลับ (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+## ด่านโบนัส (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอหลุดแล้วต่อใหม่แบบเว้นระยะ พร้อมกราฟระยะรอ"></div>
-<div class="quest"><b class="lv">ลับ A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · รัน <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> แล้วปิด broker หรือเดินออกนอกระยะ<br><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
+<div class="quest"><b class="lv">โบนัส A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · รัน <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> แล้วปิด broker หรือเดินออกนอกระยะ<br><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="จอค่าจริงส่งแบบเข้ารหัส"></div>
-<div class="quest"><b class="lv">ลับ B</b> ค่าจริงผ่าน TLS โดยไม่มีรหัสในไฟล์ · ตั้งค่า CE ครั้งเดียวที่ TERMINAL ด้วย <code>tesaiot.config_set(...)</code> (ทาง B) แล้วรัน <a href="https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls" target="_blank"><code>aiot-s11-07-real-reading-over-tls</code></a><br><b>ผ่านเมื่อ:</b> จอขึ้น "ช่องเข้ารหัสพร้อม" และเลขส่งสำเร็จเดินขึ้น</div>
+<div class="quest"><b class="lv">โบนัส B</b> ค่าจริงผ่าน TLS โดยไม่มีรหัสในไฟล์ · ตั้งค่า CE ครั้งเดียวที่ TERMINAL ด้วย <code>tesaiot.config_set(...)</code> (ทาง B) แล้วรัน <a href="https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls" target="_blank"><code>aiot-s11-07-real-reading-over-tls</code></a><br><b>ผ่านเมื่อ:</b> จอขึ้น "ช่องเข้ารหัสพร้อม" และเลขส่งสำเร็จเดินขึ้น</div>
 </div>
 <div>
-<div class="quest"><b class="lv">ลับ C</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 2 · ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> เปลี่ยน <code>print(report_line(...))</code> ที่นาฬิกา 4 เป็น <code>mqtt.publish("bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry", ...)</code> ลอกส่วนต่อ broker มาจาก <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank"><code>aiot-s10-03-connect-and-publish</code></a><br><b>ผ่านเมื่อ:</b> จอรวมเห็น <code>state</code> ของบอร์ดเปลี่ยนตามเสียงทุก 3 วินาที</div>
+<div class="quest"><b class="lv">โบนัส C</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 2 · ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> เปลี่ยน <code>print(report_line(...))</code> ที่ timer 4 เป็น <code>mqtt.publish("bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry", ...)</code> ลอกส่วนต่อ broker มาจาก <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank"><code>aiot-s10-03-connect-and-publish</code></a><br><b>ผ่านเมื่อ:</b> จอรวมเห็น <code>state</code> ของบอร์ดเปลี่ยนตามเสียงทุก 3 วินาที</div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 </div>

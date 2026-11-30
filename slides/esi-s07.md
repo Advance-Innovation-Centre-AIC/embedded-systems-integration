@@ -221,10 +221,10 @@ Embedded Systems Integration · คาบ 7 / 14
 
 ---
 
-## IoT App ตัวแรก: ครบสาย 4 จังหวะที่โค้ชจะดู
+## IoT App ตัวแรก: ครบสาย 4 ขั้นที่โค้ชจะดู
 
 <div class="fig">
-<svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="สาธิตสี่จังหวะ ค่าขยับตาม Eva ข้ามเกณฑ์แล้วเตือน ถอด Eva แล้วขึ้นข้อมูลขาด แตะรับทราบแล้ว Eva ได้รับ">
+<svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="สาธิตสี่ขั้น ค่าขยับตาม Eva ข้ามเกณฑ์แล้วเตือน ถอด Eva แล้วขึ้นข้อมูลขาด แตะรับทราบแล้ว Eva ได้รับ">
 <g fill="none" stroke-width="4"><path d="M222 110 H448" stroke="#ffb74d" stroke-dasharray="9 7"/><path d="M652 110 H858" stroke="#ffb74d" stroke-dasharray="9 7"/><path d="M858 160 C 700 230 400 230 222 160" stroke="#ef6c00" stroke-width="2.5" stroke-dasharray="4 5"/></g>
 <rect x="20" y="50" width="200" height="130" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
 <text x="120" y="92" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
@@ -259,16 +259,16 @@ Embedded Systems Integration · คาบ 7 / 14
 </svg>
 </div>
 
-โค้ชจะดูสี่จังหวะนี้ตามลำดับ หมุนลูกบิดแล้วค่าขยับ ข้ามเกณฑ์แล้วเตือน ถอด Eva แล้วขึ้นข้อมูลขาด และแตะรับทราบแล้ว Eva ได้รับ
+โค้ชจะดูสี่ขั้นนี้ตามลำดับ หมุนลูกบิดแล้วค่าขยับ ข้ามเกณฑ์แล้วเตือน ถอด Eva แล้วขึ้นข้อมูลขาด และแตะรับทราบแล้ว Eva ได้รับ
 
-<div class="credit">ทุกจังหวะมาจากคู่ไฟล์คาบ 6 · เกณฑ์ข้อ 1 "ทำงานครบสาย" ได้เต็มเมื่อครบทั้ง 4</div>
+<div class="credit">ทุกขั้นมาจากคู่ไฟล์คาบ 6 · เกณฑ์ข้อ 1 "ทำงานครบสาย" ได้เต็มเมื่อครบทั้ง 4</div>
 
 ---
 
 ## หกคาบที่ผ่านมา ในภาพเดียว
 
 <div class="trio" style="grid-template-columns:repeat(3,1fr);gap:10px 14px">
-<figure><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จังหวะของลูป" style="max-height:170px"><figcaption><b>คาบ 1</b> ลูปเดียว หลายจังหวะ · <code>ticks_ms()</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="รอบเวลาของลูป" style="max-height:170px"><figcaption><b>คาบ 1</b> ลูปเดียว หลายงาน · <code>ticks_ms()</code></figcaption></figure>
 <figure><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="อ่านทุกเซนเซอร์ในคำสั่งเดียว" style="max-height:170px"><figcaption><b>คาบ 2</b> วัด · <code>sensors.snapshot()</code></figcaption></figure>
 <figure><img src="img/ex/hmi-ai-cough-monitor.webp" alt="เฝ้าฟังเสียงไอ มั่นใจ 65 เปอร์เซ็นต์" style="max-height:170px"><figcaption><b>คาบ 3</b> ตัดสิน · Edge AI ต้องกล้าบอก "ไม่แน่ใจ"</figcaption></figure>
 <figure><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="ป้ายสามขั้น WiFi broker publish" style="max-height:170px"><figcaption><b>คาบ 4</b> ส่ง · MQTT / MQTTs · นับของที่กลับมา</figcaption></figure>
@@ -671,7 +671,7 @@ words, colour = judge(V["level"], fresh)
 <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ไฟล์หลัง Generate ส่วนของเราอยู่บนสุดเหนือเครื่องหมาย ตามด้วยบล็อกหน้าจอและบล็อกเหตุการณ์ที่ Studio เขียน">
 <rect x="10" y="10" width="580" height="150" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/>
 <text x="26" y="40" font-size="18" font-weight="700" fill="#1565c0">ของเรา (วางเหนือเครื่องหมาย)</text>
-<g font-size="15" font-family="monospace" fill="#0d47a1"><text x="26" y="70">1) ตั้งค่า  2) ฮาร์ดแวร์  3) สมอง</text><text x="26" y="96">link check_link listen simulate</text><text x="26" y="122">acknowledge draw  V  L</text><text x="26" y="148">on_start on_listen on_tick on_tap</text></g>
+<g font-size="15" font-family="monospace" fill="#0d47a1"><text x="26" y="70">1) ตั้งค่า  2) ฮาร์ดแวร์  3) ลอจิกตัดสินใจ</text><text x="26" y="96">link check_link listen simulate</text><text x="26" y="122">acknowledge draw  V  L</text><text x="26" y="148">on_start on_listen on_tick on_tap</text></g>
 <rect x="10" y="176" width="580" height="96" rx="10" fill="#eceff1" stroke="#78909c" stroke-width="3"/>
 <g font-size="15" font-family="monospace" fill="#37474f"><text x="26" y="204"># &gt;&gt;&gt; HMI Studio: screen start</text><text x="26" y="232">    วิดเจ็ตทั้งหมด (Studio เขียน)</text><text x="26" y="260"># &lt;&lt;&lt; HMI Studio: screen end</text></g>
 <rect x="10" y="288" width="580" height="102" rx="10" fill="#eceff1" stroke="#78909c" stroke-width="3"/>
@@ -715,7 +715,7 @@ words, colour = judge(V["level"], fresh)
 <div class="fig">
 <svg viewBox="0 0 1100 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="แถบเวลาสามนาที สี่ช่วง และช่วงแก้สดสองนาทีต่อท้าย">
 <rect x="20" y="40" width="150" height="80" rx="10" fill="#546e7a"/><text x="95" y="75" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">0:00–0:30</text><text x="95" y="102" font-size="15" fill="#fff" text-anchor="middle">ปัญหา + คน</text>
-<rect x="176" y="40" width="300" height="80" rx="10" fill="#1e88e5"/><text x="326" y="75" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">0:30–1:30 สาธิตสด</text><text x="326" y="102" font-size="15" fill="#fff" text-anchor="middle">4 จังหวะครบสาย</text>
+<rect x="176" y="40" width="300" height="80" rx="10" fill="#1e88e5"/><text x="326" y="75" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">0:30–1:30 สาธิตสด</text><text x="326" y="102" font-size="15" fill="#fff" text-anchor="middle">4 ขั้นครบสาย</text>
 <rect x="482" y="40" width="300" height="80" rx="10" fill="#8e24aa"/><text x="632" y="75" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">1:30–2:30 โค้ดของฉัน</text><text x="632" y="102" font-size="15" fill="#fff" text-anchor="middle">ชี้ 3 จุด Eva ≥1 · reTerminal ≥1</text>
 <rect x="788" y="40" width="150" height="80" rx="10" fill="#2e7d32"/><text x="863" y="75" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">2:30–3:00</text><text x="863" y="102" font-size="15" fill="#fff" text-anchor="middle">ต่อยอด MVP</text>
 <rect x="950" y="40" width="130" height="80" rx="10" fill="#fff" stroke="#c62828" stroke-width="4" stroke-dasharray="8 6"/><text x="1015" y="75" font-size="17" font-weight="700" fill="#c62828" text-anchor="middle">แก้สด</text><text x="1015" y="102" font-size="15" fill="#c62828" text-anchor="middle">≤ 2 นาที</text>
@@ -774,15 +774,15 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
-## ด่านลับ (ไม่บังคับ)
+## ด่านโบนัส (ไม่บังคับ)
 
 <div class="trio">
-<figure><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="จอค่าจริงส่งแบบเข้ารหัส"><figcaption><b>ลับ A สองท่อจาก Eva</b> ส่งค่าเดียวกันอีกทางผ่าน <b>MQTTs</b> ด้วย <code>tesaiot</code> แบบคาบ 4 · ผ่านเมื่อค่าเดียวกันขึ้นทั้ง reTerminal และปลายทาง TLS และอธิบายได้ว่าทำไม reTerminal ไม่ใช้ TLS</figcaption></figure>
-<figure><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจาก AI"><figcaption><b>ลับ B ผล Edge AI ขึ้นจอหน้างาน</b> Eva ส่งชื่อคลาสกับ % แบบ <code>poll_ai()</code> · ผ่านเมื่อจอเปลี่ยนตามผล AI จริงและมีสถานะ "ไม่แน่ใจ"</figcaption></figure>
-<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ Modbus"><figcaption><b>ลับ C PLC บนจอเดียวกัน</b> เพิ่มค่าจาก PLC จำลองแบบ <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> 1 ค่า · ผ่านเมื่อจอเดียวมีทั้งค่า MQTT และ Modbus พร้อมป้ายบอกที่มา</figcaption></figure>
+<figure><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="จอค่าจริงส่งแบบเข้ารหัส"><figcaption><b>โบนัส A สองท่อจาก Eva</b> ส่งค่าเดียวกันอีกทางผ่าน <b>MQTTs</b> ด้วย <code>tesaiot</code> แบบคาบ 4 · ผ่านเมื่อค่าเดียวกันขึ้นทั้ง reTerminal และปลายทาง TLS และอธิบายได้ว่าทำไม reTerminal ไม่ใช้ TLS</figcaption></figure>
+<figure><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจาก AI"><figcaption><b>โบนัส B ผล Edge AI ขึ้นจอหน้างาน</b> Eva ส่งชื่อคลาสกับ % แบบ <code>poll_ai()</code> · ผ่านเมื่อจอเปลี่ยนตามผล AI จริงและมีสถานะ "ไม่แน่ใจ"</figcaption></figure>
+<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ Modbus"><figcaption><b>โบนัส C PLC บนจอเดียวกัน</b> เพิ่มค่าจาก PLC จำลองแบบ <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> 1 ค่า · ผ่านเมื่อจอเดียวมีทั้งค่า MQTT และ Modbus พร้อมป้ายบอกที่มา</figcaption></figure>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ด่านลับไม่นับระดับ</div>
+<div class="credit">ภาพจาก BENTO Emulator · ด่านโบนัสไม่นับระดับ</div>
 
 ---
 
