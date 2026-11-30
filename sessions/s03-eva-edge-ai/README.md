@@ -69,7 +69,7 @@
    - ทำไม: ถ้า Chrome เคยอนุญาตพอร์ตให้ Store มาก่อน Store จะต่อพอร์ตแรกที่เคยอนุญาตทันทีโดยไม่ถาม ซึ่งอาจเป็นบอร์ดอีกตัว ถ้าถอดไม่ได้ ให้ลบสิทธิ์พอร์ตของ Store ที่ไอคอนแม่กุญแจข้างช่อง URL ก่อน
 4. หน้า Store ขึ้นว่าบอร์ดมีกี่โมเดล (Eva Kit มี 5 ตัวมากับเฟิร์มแวร์) ที่แถบ SENSOR ทางซ้ายกด **IMU / motion** ที่การ์ด **Anomalous Vibration** กด **Deploy →** แล้วกด **Deploy** ในหน้าต่างยืนยัน
 5. รอราว 25 วินาที บอร์ดรีสตาร์ทเองและจอขึ้น Programming Mode ระหว่างส่ง พอ Store ขึ้น **Loaded onto the board** กด Close ได้เลย ไม่ต้องกด reset
-6. กลับไป BENTO IDE กด Connect แล้วส่ง [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) ลงบอร์ด บอร์ดรายงานชื่อโมเดลนี้ว่า `AnomalousVibration` ถ้าใช้ [`s03_confidence_gate.py`](examples/s03_confidence_gate.py) ให้แทนบรรทัด 29–30 ด้วยสองบรรทัดนี้ ไม่อย่างนั้นไฟล์จะเลือก Cough Detection ก่อน
+6. กลับไป BENTO IDE กด Connect แล้วส่ง [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) ลงบอร์ด ชื่อในแค็ตตาล็อกของ Store คือ `AnomalousVibration` แต่หน้า Store เขียนว่าบอร์ดรายงานชื่อเป็นรหัสยาว (เช่น `a74ca1074086264d993cf533d55e81d8`) ยังไม่มีใครตรวจบนบอร์ด ให้ดูชื่อที่บอร์ดรายงานจริงในลิ้นชัก Console แล้วใช้ชื่อนั้นแทน `AnomalousVibration` ด้านล่าง · ถ้าใช้ [`s03_confidence_gate.py`](examples/s03_confidence_gate.py) ให้แทนบรรทัด 29–30 ด้วยสองบรรทัดนี้ ไม่อย่างนั้นไฟล์จะเลือก Cough Detection ก่อน
 
    ```python
    WANT = ("AnomalousVibration", "Cough Detection",
