@@ -153,6 +153,7 @@
 - **ลับ A — ปุ่ม F1 ของ reTerminal:** รัน [`rt-keys-was-pressed`](https://ide.bentoedge.com/?example=rt-keys-was-pressed) ดูว่า F1 F2 F3 สลับไฟ USR STA อย่างไร แล้วจดว่า `was_pressed()` ต่างจาก `is_pressed()` อย่างไร **ผ่านเมื่อ:** กด F1 แล้วไฟบนตัว reTerminal เปลี่ยน และอธิบายได้ว่าทำไมคนหน้างานที่ใส่ถุงมือชอบปุ่มจริงมากกว่าจอสัมผัส
 - **ลับ B — จอเดียวกันบน Eva Kit:** เลือกแถวจากด่าน 2 ที่ไม่ใช่ [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) เปลี่ยนบอร์ดเป็น Eva Kit แล้ว Open in HMI Studio อีกครั้ง (Studio เปิดแม่แบบใหม่ในขนาด 800x480) **ผ่านเมื่อ:** จอ Eva Kit รันแถวเดียวกัน และบอกได้ 2 จุดที่เลย์เอาต์ต่างกัน
 - **ลับ C — LVGL ด้วยมือ:** เปิด [`aiot-s04-01-first-widgets`](https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets) ใน BENTO Emulator (บอร์ด Eva Kit) แล้วพิมพ์โค้ดเพิ่มวิดเจ็ตเอง 1 ชิ้น **ผ่านเมื่อ:** ชี้ได้ว่าบรรทัดไหนสร้างวิดเจ็ต (ครั้งเดียว) และบรรทัดไหนอัปเดตค่า (ทุกรอบ)
+- **ลับ D — จอคุณภาพอากาศ:** เปิด [`hmi-environment-air-quality`](https://ide.bentoedge.com/?example=hmi-environment-air-quality) บน reTerminal (ยังไม่ต่อ Scene จอเป็นค่าจำลอง หมุนลูกบิดของ BENTO Emulator แทนฝุ่น) ดูว่าจอบอก AQI ของไทยด้วยสี คำ และคำแนะนำอย่างไร แล้วแตะปุ่มกลุ่มผู้อ่านสลับคำแนะนำของประชาชนทั่วไปกับกลุ่มเสี่ยง **ผ่านเมื่อ:** บอกได้ว่าคนเดินผ่านจออ่านอะไรก่อน (สี คำ หรือตัวเลข) และทำไมจอนี้แยกคำแนะนำตามกลุ่มผู้อ่าน
 
 ## 5. Design Thinking สัปดาห์นี้
 

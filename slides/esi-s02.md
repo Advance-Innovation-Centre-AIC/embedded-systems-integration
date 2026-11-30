@@ -1037,6 +1037,44 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
+## ด่านลับ C: เตือนฝุ่น PM2.5 ตัดสินจากค่าเฉลี่ย ไม่ใช่ค่าทันที
+
+<div class="cols">
+<div>
+
+```python
+# examples/s02_pm25_alert.py (ย่อ) ลูกบิดแทนเซนเซอร์ฝุ่น
+PM_HI = (15.0, 25.0, 37.5, 75.0)  # เกณฑ์ คพ. เฉลี่ย 24 ชม.
+
+def band_of(pm):          # ระดับ 0-4 = เกินปลายช่วงไปกี่ช่วง
+    b = 0
+    for hi in PM_HI:
+        if pm > hi:
+            b += 1
+    return b
+
+def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ้นเส้นอีก HYST
+    up = band_of(avg)
+    if up > level:
+        return up
+    down = band_of(avg + HYST)
+    return down if down < level else level
+```
+
+</div>
+<div class="c40">
+<div class="shot"><img src="img/course/s02-pm25-alert.webp" alt="จอ Eva Kit เตือนฝุ่น AQI 200 ระดับ 4 เริ่มมีผลกระทบต่อสุขภาพ" style="max-height:210px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · ลูกบิดครึ่งทาง = 75.0 มคก./ลบ.ม.</div>
+<div class="anim-in">
+<p style="font-size:.78em"><b>ห้าระดับ:</b> ≤15 ดีมาก · ≤25 ดี · ≤37.5 ปานกลาง · ≤75 เริ่มมีผลกระทบ · เกิน 75 มีผลกระทบ</p>
+<p style="font-size:.78em">ของจริงเฉลี่ย 24 ชม. ไฟล์นี้ย่อเหลือ 30 วินาที ช่วงเดียวกับ <a href="https://ide.bentoedge.com/?example=hmi-environment-air-quality" target="_blank"><code>hmi-environment-air-quality</code></a></p>
+<p style="font-size:.78em"><b>ผ่านเมื่อ:</b> หมุนขึ้นเร็ว ๆ แล้วระดับยังไม่กระโดด และบอกได้ว่าเฉลี่ยยาวได้อะไร เสียอะไร</p>
+</div>
+</div>
+</div>
+
+---
+
 ## Design Thinking: Empathize (ต่อ)
 
 <div class="dt">
@@ -1068,13 +1106,14 @@ time.sleep_ms(LOOP_MS)
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 2 · คลิปความรู้
 
-<div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 3 · เพื่อน 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
+<div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 3 · เพื่อน 2–3 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
-<div class="cards clipcards anim-in">
+<div class="cards clipcards anim-in" style="grid-template-columns:repeat(5,1fr)">
 <div class="card" style="background:#124e78"><b>a1 · ปุ่มกับลูกบิด: อ่านที่ขอบ และเผื่อแถบตาย</b>ทำไมกดค้างครั้งเดียวต้องนับเป็นหนึ่ง และทำไมลูกบิดที่สั่นตลอดต้องมีแถบตายก่อนส่งค่า<span class="where">อ่านที่ สไลด์ "ปุ่มเดียว อ่านได้ 3 แบบ" และ "ลูกบิดคือเลขที่สั่นตลอด" · <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a> · <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a></span></div>
 <div class="card" style="background:#6a1b9a"><b>a2 · ลูปเดียว หลายนาฬิกา</b>ทำไมใช้ time.ticks_ms() กับ time.ticks_diff() แทน sleep ยาว และงานสองจังหวะอยู่ในลูปเดียวโดยไม่พลาดการกดปุ่มได้อย่างไร<span class="where">อ่านที่ สไลด์ "ลูปเดียว หลายจังหวะ: ถามนาฬิกา อย่านอนรอ" · <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> · <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a></span></div>
 <div class="card" style="background:#00695c"><b>a3 · สมองแยกจากมือ: เครื่องสถานะกับช่องกันกระพือ</b>ทำไมฟังก์ชันตัดสินไม่แตะฮาร์ดแวร์ สามสถานะเปลี่ยนกันเมื่อไร และสองเกณฑ์กันไฟเตือนติดดับรัวได้อย่างไร<span class="where">อ่านที่ สไลด์ "สมองแยกจากมือ" และ "ช่องกันกระพือ" · <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></span></div>
 <div class="card" style="background:#bf360c"><b>a4 · FreeRTOS: บอร์ดมีหลายงานเดินพร้อมกันอยู่แล้ว</b>เฟิร์มแวร์ของ Eva Kit มีงานอะไรเดินอยู่ โปรแกรม Python ของเราเป็นอีกงานหนึ่ง และลูปหลายนาฬิกาที่ผลัดกันทำต่างจากตัวจัดตารางของ FreeRTOS อย่างไร<span class="where">อ่านที่ สไลด์ "สะพานไป FreeRTOS" · ท่าที่ 1 กับท่าที่ 2 ใน <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a></span></div>
+<div class="card" style="background:#455a64"><b>a5 · ค่าเฉลี่ยกับค่าทันที: AQI ของไทยคิดจาก PM2.5 อย่างไร</b>ทำไมดัชนีคุณภาพอากาศของไทยใช้ PM2.5 เฉลี่ย 24 ชั่วโมงแทนค่าทันที ห้าระดับแบ่งที่ค่าไหน และค่าเฉลี่ยยาวทำให้เตือนช้าลงเท่าไร<span class="where">อ่านที่ สไลด์ "ด่านลับ C: เตือนฝุ่น PM2.5" · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_pm25_alert.py" target="_blank"><code>examples/s02_pm25_alert.py</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-environment-air-quality" target="_blank"><code>hmi-environment-air-quality</code></a></span></div>
 </div>
 
 <div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>

@@ -918,6 +918,25 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
+## ด่านลับ D: จอคุณภาพอากาศ บอกค่าฝุ่นให้คนอ่านทันที
+
+<div class="cols">
+<div>
+<div class="shot"><img src="img/ex/hmi-environment-air-quality.webp" alt="จอสถานีคุณภาพอากาศ AQI ของไทยจาก PM2.5 พร้อมคำแนะนำ" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO IDE · <a href="https://ide.bentoedge.com/?example=hmi-environment-air-quality" target="_blank">hmi-environment-air-quality</a></div>
+</div>
+<div class="c40">
+<div class="anim-in">
+<p style="font-size:.8em">เปิด <a href="https://ide.bentoedge.com/?example=hmi-environment-air-quality" target="_blank"><code>hmi-environment-air-quality</code></a> บน reTerminal ยังไม่ต่อ Scene = ค่าจำลอง หมุนลูกบิดแทนฝุ่น</p>
+<p style="font-size:.8em">AQI ของไทยจาก PM2.5 เฉลี่ย 24 ชม. ตามเกณฑ์กรมควบคุมมลพิษ บอกด้วย <b>สี คำ และคำแนะนำ</b></p>
+<p style="font-size:.8em">แตะปุ่มกลุ่มผู้อ่าน สลับคำแนะนำของคนทั่วไปกับกลุ่มเสี่ยง</p>
+</div>
+<div class="quest"><b>ผ่านเมื่อ:</b> บอกได้ว่าคนเดินผ่านจออ่านอะไรก่อน (สี คำ หรือตัวเลข) และทำไมแยกคำแนะนำตามกลุ่มผู้อ่าน</div>
+</div>
+</div>
+
+---
+
 ## Design Thinking สัปดาห์นี้: คำถามของคนหน้าจอ
 
 <div class="cols">
