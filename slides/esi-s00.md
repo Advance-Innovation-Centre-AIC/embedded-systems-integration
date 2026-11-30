@@ -260,7 +260,7 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 
 ---
 
-## กิจกรรม 1 (1/2) · วงจรแรก ฝั่ง Scene: คัดลอก 5 บรรทัด
+## กิจกรรม 1 (1/3) · วงจรแรก ฝั่ง Scene: คัดลอก 5 บรรทัด
 
 <div class="play">
 <div>
@@ -274,7 +274,7 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 <li><span>กดไอคอน <b>คัดลอก</b> ที่มุมขวาบนของกล่อง ได้ 5 บรรทัด (ไอคอนข้าง <code>127.0.0.1</code> คัดลอกแค่ IP)</span></li>
 <li><span>ชื่อบอร์ดจำลองจะขึ้นใต้ <b>บอร์ด</b> หลังทำหน้าถัดไปเสร็จ</span></li>
 </ol>
-<div class="see"><b>ต่อไป</b> ไปที่ BENTO IDE (หน้าถัดไป) แล้ววาง 5 บรรทัดที่คัดลอกไว้</div>
+<div class="see"><b>ต่อไป</b> เปิดตัวอย่างใน BENTO IDE (หน้าถัดไป) แล้ววาง 5 บรรทัดที่คัดลอกไว้</div>
 </div>
 </div>
 
@@ -282,7 +282,26 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 
 ---
 
-## กิจกรรม 1 (2/2) · วงจรแรก ฝั่ง BENTO IDE: วาง รัน แล้วดู LIVE
+## กิจกรรม 1 (2/3) · เปิดตัวอย่าง tiny-tank ใน BENTO IDE
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s00-open-example.webp" alt="ซ้าย หน้าต่างตัวอย่าง tiny-tank ปุ่ม Open in Python ขวา หน้าต่างเลือกบอร์ด การ์ด PSoC Edge Eval Kit" style="max-height:430px"></div>
+<div class="credit">ภาพจาก BENTO IDE v2026.11-rc.138.1 ใน Chrome ที่เพิ่งเปิดครั้งแรก · เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> หน้าต่างตัวอย่างขึ้น กด <b>Open in Python</b></span></li>
+<li><span>ถ้า IDE ให้เลือกบอร์ด (ครั้งแรกในเบราว์เซอร์นี้) คลิกการ์ด <b>PSoC Edge Eval Kit</b> คือ Eva Kit ของเรา</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> โค้ดขึ้นในแท็บ Python บรรทัด 1 คือ <code>SCENE_IP = ""</code></div>
+<div class="tip">อย่าเลือก TESAIoT Dev Kit ที่ถูกเน้นไว้เป็นค่าแรก ถ้าเลือกผิด กด <b>Welcome</b> (ขวาบน) แล้วเลือกใหม่</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 (3/3) · วงจรแรก ฝั่ง BENTO IDE: วาง รัน แล้วดู LIVE
 
 <div class="play">
 <div>
@@ -291,7 +310,7 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <code>tiny-tank</code> <b>ลากเลือกบรรทัด 1–5</b> (<code>SCENE_IP</code> ถึง <code>PLC_PORT</code>) แล้ววางทับ</span></li>
+<li><span>ในตัวแก้ไข <b>ลากเลือกบรรทัด 1–5</b> (<code>SCENE_IP</code> ถึง <code>PLC_PORT</code>) แล้ววางทับ</span></li>
 <li><span>กด <b>Run on Emulator</b> · Chrome ถาม "Access other apps and services on this device" กด <b>Allow</b></span></li>
 <li><span>ป้ายมุมขวาบนของจอจำลองเปลี่ยนจาก SIM เป็น <b>LIVE</b></span></li>
 <li><span>TERMINAL ขึ้น <code>connected to the real broker 127.0.0.1</code> แล้วแตะ <b>เปิด/ปิดปั๊ม</b></span></li>
@@ -450,12 +469,12 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s00-auto-eva.webp" alt="จอ Eva Kit ถัง T-1 ป้าย SIM ปั๊มเปิดเอง" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO Emulator โปรไฟล์ Eva Kit · บนบอร์ดจริงจอเดียวกันขึ้นป้าย SIM ถังจำลองในบอร์ด</div>
+<div class="shot"><img src="img/course/s00-to-eva.webp" alt="BENTO IDE ปุ่ม Welcome Connect Save Project Program to Device และจอจำลองของ PSoC Edge Eval Kit" style="max-height:390px"></div>
+<div class="credit">ภาพจาก BENTO IDE v2026.11-rc.138.1 · เลขในภาพตรงกับขั้นทางขวา · บนบอร์ดจริงจอเดียวกันขึ้นป้าย SIM</div>
 </div>
 <div>
 <ol class="steps">
-<li><span><b>Save Project</b> ก่อน · หน้า <b>Welcome</b> เลือกบอร์ด <b>Eva Kit</b> · เสียบสาย · กด <b>Connect</b> (ขวาบน) เลือก <b>KitProg3</b></span></li>
+<li><span><b>Save Project</b> ก่อน · <b>Welcome</b> เลือก <b>PSoC Edge Eval Kit</b> · เสียบสาย · กด <b>Connect</b> (ขวาบน) เลือก <b>KitProg3</b></span></li>
 <li><span>ไฟล์จากกิจกรรม 3 → <b>Program to Device</b> (ถามแทนที่ กด Replace)</span></li>
 <li><span>ดูปั๊มจำลองเปิดปิดเองระหว่าง 20 กับ 80</span></li>
 </ol>
@@ -892,15 +911,13 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 <div class="play">
 <div>
-<div class="shot"><div style="position:relative;width:fit-content;margin:0 auto"><img src="img/guide/ide_own_ed30_ide_toolbar_th.webp" alt="แถบเครื่องมือของ BENTO IDE" style="max-height:70px"><svg viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:visible"><g fill="none" stroke="#1E78FF" stroke-width="3" stroke-linejoin="round"><rect vector-effect="non-scaling-stroke" x="5" y="55" width="162" height="38" rx="12.4"/><rect vector-effect="non-scaling-stroke" x="195" y="55" width="125" height="39" rx="12.4"/><rect vector-effect="non-scaling-stroke" x="337" y="57" width="90" height="34" rx="12.4"/><rect vector-effect="non-scaling-stroke" x="555" y="57" width="132" height="34" rx="12.4"/><rect vector-effect="non-scaling-stroke" x="869" y="57" width="142" height="34" rx="12.4"/><line vector-effect="non-scaling-stroke" x1="167.0" y1="55.0" x2="475.9" y2="50.0"/><line vector-effect="non-scaling-stroke" x1="320.0" y1="94.0" x2="451.0" y2="98.6"/></g><g><circle fill="#1E78FF" cx="496.6" cy="49.7" r="20.7"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="496.6" y="59.5" font-size="27.9">1</text><circle fill="#1E78FF" cx="471.7" cy="99.3" r="20.7"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="471.7" y="109.1" font-size="27.9">2</text><circle fill="#1E78FF" cx="359.5" cy="121.0" r="20.7"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="359.5" y="130.8" font-size="27.9">3</text><circle fill="#1E78FF" cx="717.0" cy="74.0" r="20.7"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="717.0" y="83.8" font-size="27.9">4</text><circle fill="#1E78FF" cx="1041.0" cy="74.0" r="20.7"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1041.0" y="83.8" font-size="27.9">5</text></g></svg></div></div>
-<div style="height:10px"></div>
-<div class="shot"><div style="position:relative;width:fit-content;margin:0 auto"><img src="img/guide/ide_export_ide_th_06_emulator_live.webp" alt="Emulator กำลังรัน BENTO App ที่ส่งออกจาก Scene" style="max-height:300px"><svg viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:visible"><g fill="none" stroke="#1E78FF" stroke-width="3" stroke-linejoin="round"><rect vector-effect="non-scaling-stroke" x="1038" y="96" width="523" height="44" rx="13.8"/><rect vector-effect="non-scaling-stroke" x="939" y="190" width="600" height="370" rx="13.8"/><circle cx="1572" cy="117" r="20"/><line vector-effect="non-scaling-stroke" x1="1557.9" y1="102.9" x2="1514.8" y2="59.8"/></g><g><circle fill="#1E78FF" cx="1004.7" cy="107.0" r="23.0"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1004.7" y="117.9" font-size="31.0">1</text><circle fill="#1E78FF" cx="905.7" cy="375.0" r="23.0"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="905.7" y="385.9" font-size="31.0">2</text><circle fill="#1E78FF" cx="1498.5" cy="43.5" r="23.0"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1498.5" y="54.4" font-size="31.0">3</text></g></svg></div></div>
-<div class="credit">ภาพจาก BENTO IDE · คู่มือ BENTO Scene พื้นฐานที่ 7 ภาพที่ 16–17</div>
+<div class="shot"><img src="img/course/s00-ide-zones.webp" alt="BENTO IDE ขณะรัน tiny-tank บน Emulator ปุ่ม Welcome Examples Compile Run on Emulator Stop และ Save Project" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO IDE v2026.11-rc.138.1 · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
-<li><span><b>Welcome</b> เลือก Eva Kit (ยังไม่ต้องเสียบบอร์ด)</span></li>
-<li><span><b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> แล้วเปิด</span></li>
+<li><span><b>Welcome</b> เลือก <b>PSoC Edge Eval Kit</b> (ยังไม่ต้องเสียบบอร์ด)</span></li>
+<li><span><b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> แล้วกด <b>Open in Python</b></span></li>
 <li><span><b>Compile</b> แล้ว <b>Run on Emulator</b> (Ctrl+Enter)</span></li>
 <li><span><b>Stop</b> แล้ว <b>Save Project</b> ได้ .zip</span></li>
 </ol>
