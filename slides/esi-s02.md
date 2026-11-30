@@ -375,7 +375,7 @@ Embedded Systems Integration · คาบ 2 / 14
 
 <div class="anim-in">
 <div class="flow"><b>ปุ่มเดียว<br>อ่านได้ 3 แบบ</b><i>→</i><b>ลูกบิด<br>deadband + ยึดขอบ</b><i>→</i><b>ลูปเดียว<br>หลายงาน</b><i>→</i><b>สอบเทียบ<br>ก่อนเชื่อ</b><i>→</i><b>ลอจิกตัดสินใจ<br>แยกจากฮาร์ดแวร์</b></div>
-<div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที ส่วนใหญ่ลองใน BENTO Emulator ได้ (แผง HW มีปุ่ม POTEN TILT และ Shake)</div>
+<div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที ส่วนใหญ่ลองใน BENTO Emulator ได้ (แผง HW มีลูกบิด POTEN แผ่น TILT และปุ่ม Shake)</div>
 <p>แนวคิดจากคอร์ส Smart Farm คาบพิเศษ ส่วนที่ 1 วัด และคอร์ส Game Console คาบพิเศษ (นับรอบแทน sleep · ยึดขอบ)</p>
 </div>
 
@@ -437,14 +437,14 @@ Embedded Systems Integration · คาบ 2 / 14
 
 <div class="play">
 <div>
-<div class="shot tall"><img src="img/ex/button-press.webp" alt="แผงฮาร์ดแวร์จำลองของ BENTO Emulator ปุ่ม USER BTN 1 ไฟ RGB ลูกบิด POTEN และ TILT"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=button-press" target="_blank">button-press</a> · แผง HW</div>
+<div class="shot tall"><img src="img/course/s02-button-press.webp" alt="BENTO IDE รัน button-press บน Emulator กรอบ 1 ปุ่ม Run on Emulator กรอบ 2 กด USER BTN 1 ค้างไว้แล้วไฟ RGB ติด กรอบ 3 บรรทัด 10 ถึง 11 ลูป for ที่เรียก is_pressed"></div>
+<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator (PSoC Edge Eval Kit) · <a href="https://ide.bentoedge.com/?example=button-press" target="_blank">button-press</a> ขณะกด USER BTN 1 ค้าง · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> แล้วกด <b>Run on Emulator</b> (แผง Virtual Hardware Console ไม่ขึ้นเอง กด <b>HW</b>)</span></li>
-<li><span>ภายใน 4 วินาทีหลังกด Run กด <b>USER BTN 1</b> ในแผงค้างไว้ ดูไฟ RGB แล้วปล่อย (ไม่ทัน กด Run on Emulator ใหม่)</span></li>
-<li><span>อ่านโค้ด 15 บรรทัด หา <code>is_pressed()</code> ใน <code>for</code> ที่อ่านปุ่ม 20 รอบ รอบละ 0.2 วินาที</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b> แผง Virtual Hardware Console ขึ้นใต้จอจำลองเอง (ไม่ขึ้น กด <b>HW</b>)</span></li>
+<li><span>พอหัวแผงขึ้น <b>running</b> กด <b>USER BTN 1</b> ในแผงค้างไว้ทันที ดูไฟ <b>RGB</b> แล้วปล่อย (โปรแกรมอ่านปุ่มแค่ราว 4 วินาที ไม่ทัน กด Run on Emulator ใหม่)</span></li>
+<li><span>อ่านโค้ด 15 บรรทัด หา <code>is_pressed()</code> ใน <code>for</code> (บรรทัด 10–11) ที่อ่านปุ่ม 20 รอบ รอบละ 0.2 วินาที</span></li>
 <li><span>ถามตัวเอง: ถ้าจะนับว่ากดกี่ครั้ง ต้องจำค่าอะไรของรอบก่อน</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ไฟติดตลอดที่กดค้าง นี่คือ <b>ระดับ</b> ยังนับครั้งไม่ได้ กิจกรรม 1 จะนับด้วย <b>ขอบ</b></div>
@@ -1004,6 +1004,26 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
+## งานรวม (เปิดไฟล์) · คัดลอกไฟล์ของคอร์สจาก GitHub ไปวางใน BENTO IDE
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s02-copy-raw.webp" alt="บน หน้าไฟล์ s02_field_watch.py บน GitHub ไอคอน Copy raw file ข้างปุ่ม Raw ล่าง BENTO IDE แท็บ Python และบรรทัด 1 หลังวาง" style="max-height:420px"></div>
+<div class="credit">ภาพจาก GitHub และ BENTO IDE ใน Chrome · เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b> มุมขวาบนของกรอบโค้ด</span></li>
+<li><span>ใน BENTO IDE กดแท็บ <b>Python</b> (ป้าย MICROPYTHON ขึ้น Editable)</span></li>
+<li><span>คลิกในตัวแก้โค้ด กด Ctrl+A (Mac ⌘A) แล้ว Ctrl+V (Mac ⌘V) วางทับทั้งไฟล์</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้น <code># s02_field_watch.py</code> และไฟล์ยาว 189 บรรทัด</div>
+<div class="tip">ไฟล์นี้เป็นของคอร์ส ไม่มีใน Examples · วางโดยไม่กด Ctrl+A ก่อน โค้ดเก่าจะค้างปนอยู่ในไฟล์</div>
+</div>
+</div>
+
+---
+
 ## งานรวม · ฟังเสียงเครื่องจักร ตัดสิน เตือน รับทราบ
 
 <div class="play">
@@ -1012,7 +1032,7 @@ time.sleep_ms(LOOP_MS)
 <div class="credit">ภาพจาก BENTO Emulator (PSoC Edge Eval Kit) · s02_field_watch.py สถานะปกติ · บนบอร์ดจริงชื่อปุ่มในบรรทัดรับทราบอาจไม่ใช่ USER Button 1</div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> → <b>Copy raw file</b> → IDE แท็บ <b>Python</b> Ctrl+A แล้ว Ctrl+V</p>
+<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> วางลงแท็บ <b>Python</b> ตามหน้าก่อน (Copy raw file → Ctrl+A → Ctrl+V)</p>
 <ol class="steps">
 <li><span>บรรทัด 21 แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ กด Run on Emulator ดูว่าไม่มี error แล้วกด Program to Device</span></li>
 <li><span>หมุนลูกบิดตั้งเกณฑ์ ทำเสียงให้ขึ้น <b>เฝ้าดู</b> แล้ว <b>เตือน!</b> ตอนเตือนไฟกะพริบ กดปุ่มที่จอบอกในบรรทัด "กด …" แล้วไฟนิ่ง</span></li>

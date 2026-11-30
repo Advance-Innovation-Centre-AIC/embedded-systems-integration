@@ -356,14 +356,14 @@ Embedded Systems Integration · คาบ 1 / 14
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s01-board-pick.webp" alt="หน้าต่างเลือกบอร์ดครั้งแรก การ์ด TESAIoT Dev Kit ถูกเน้นเป็นค่าแรก กรอบที่ 2 คือการ์ด PSoC Edge Eval Kit"></div>
-<div class="credit">ภาพจาก BENTO IDE · หน้าต่างเลือกบอร์ดครั้งแรกในเบราว์เซอร์ การ์ด Dev Kit ถูกเน้นไว้เป็นค่าแรก ให้คลิก PSoC Edge Eval Kit</div>
+<div class="shot"><img src="img/course/s01-board-pick.webp" alt="หน้า Welcome ของ BENTO IDE หลังคลิกการ์ด PSoC Edge Eval Kit กรอบ 2 คือการ์ด กรอบ 3 คือปุ่ม Flash this board ในแผง BENTO Firmware ของ PSoC Edge Eval Kit"></div>
+<div class="credit">ภาพจาก BENTO IDE ใน Chrome ที่เพิ่งเปิดครั้งแรก · หลังคลิกการ์ด PSoC Edge Eval Kit แผง BENTO Firmware เปลี่ยนเป็นของ Eval Kit · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>เปิด <code>https://ide.bentoedge.com/</code> ด้วย <b>Chrome หรือ Edge</b></span></li>
 <li><span>กด <b>Welcome</b> → คลิกการ์ด <b>PSoC Edge Eval Kit</b> (คือ Eva Kit) ไม่ใช่ Dev Kit ที่ถูกเน้นไว้</span></li>
-<li><span>(ถ้าโค้ชบอก) <b>Flash this board</b> → รอ Flash complete → ถอดสายทุกเส้น 10 วินาที</span></li>
+<li><span>(ถ้าโค้ชบอก) <b>Flash this board →</b> ทำตามหน้าต่าง Remote Flash (ขั้นละเอียดในใบงาน) → รอ <b>Flash complete</b> → ถอดสายทุกเส้น 10 วินาที</span></li>
 <li><span>เสียบ USB-C ช่อง KitProg3 (โค้ชชี้ให้ดู) → <b>Connect</b> (ขวาบน) → เลือก <b>KitProg3</b> → ขึ้น Connected</span></li>
 <li><span>เปิด reTerminal ทำหน้าตั้งค่าครั้งแรก</span></li>
 </ol>
@@ -782,8 +782,8 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 <div class="cols">
 <div>
-<div class="shot"><img src="img/guide/board_reterminal_th.svg" alt="reTerminal รับโปรแกรมจาก BENTO IDE ด้วย PIN 6 หลัก" style="background:#fff"></div>
-<div class="quest"><b class="lv">เพิ่มเติม A</b> จอเดียวกันบน reTerminal · reTerminal ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊ก → IDE กด <b>Welcome</b> คลิกการ์ด <b>reTerminal</b> → เปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> → <b>Connect</b> ได้ PIN 6 หลัก → ที่ reTerminal <b>Settings › BENTO IDE</b> พิมพ์ PIN ตามด้วย BENTO PIN ของบอร์ด → OK → การ์ด "ใช่บอร์ดของคุณไหม" กด <b>ใช่</b> → Program to Device (ขั้นละเอียดในใบงาน)<br><b>ผ่านเมื่อ:</b> จอ reTerminal ขึ้นแอปพร้อมป้าย SIM และเล่าได้ว่าต่างจากบน Eva อย่างไร</div>
+<div class="shot"><img src="img/course/s01-ret-pin.webp" alt="ซ้าย หน้า Welcome การ์ด BENTO RPi (reTerminal) ขวา ปุ่ม Connect และการ์ด Program your BENTO RPi ที่มี PIN 6 หลัก" style="max-height:300px"></div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> จอเดียวกันบน reTerminal · ① reTerminal ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊ก ② <b>Welcome</b> กด <b>›</b> จนเห็นการ์ด <b>BENTO RPi (reTerminal)</b> แล้วคลิก ③ เปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> ด้วย Open in Python ④ <b>Connect</b> ⑤ ที่ reTerminal <b>Settings › BENTO IDE</b> พิมพ์ PIN จากการ์ด → IDE ถาม <b>Is this your board?</b> กด <b>Yes</b> ⑥ Program to Device (ขั้นละเอียดในใบงาน)<br><b>ผ่านเมื่อ:</b> จอ reTerminal ขึ้นแอปพร้อมป้าย SIM และเล่าได้ว่าต่างจากบน Eva อย่างไร</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s01-10-board-knows-itself.webp" alt="จอบอร์ดตอบว่ามี LED 3 ดวง ปุ่ม 1 ปุ่ม และ machine ไม่มีคำสั่งใดบ้าง"></div>
@@ -791,7 +791,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 </div>
 </div>
 
-<div class="credit">ซ้าย: คู่มือ BENTO Scene · ขวา: ภาพจาก BENTO Emulator</div>
+<div class="credit">ซ้าย: ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น ② ④ ⑤ · ขวา: ภาพจาก BENTO Emulator</div>
 
 ---
 

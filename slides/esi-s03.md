@@ -730,6 +730,26 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 ---
 
+## กิจกรรม 3 (เปิดไฟล์) · คัดลอกไฟล์ของคอร์สจาก GitHub ไปวางใน BENTO IDE
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s03-copy-raw.webp" alt="บน หน้าไฟล์ s03_confidence_gate.py บน GitHub ไอคอน Copy raw file ข้างปุ่ม Raw ล่าง BENTO IDE แท็บ Python และบรรทัด 1 หลังวาง" style="max-height:420px"></div>
+<div class="credit">ภาพจาก GitHub และ BENTO IDE ใน Chrome · เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py" target="_blank"><code>s03_confidence_gate.py</code></a> กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b> มุมขวาบนของกรอบโค้ด</span></li>
+<li><span>ใน BENTO IDE กดแท็บ <b>Python</b> (ป้าย MICROPYTHON ขึ้น Editable)</span></li>
+<li><span>คลิกในตัวแก้โค้ด กด Ctrl+A (Mac ⌘A) แล้ว Ctrl+V (Mac ⌘V) วางทับทั้งไฟล์</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้น <code># s03_confidence_gate.py</code> และไฟล์ยาว 223 บรรทัด</div>
+<div class="tip">ไฟล์นี้เป็นของคอร์ส ไม่มีใน Examples · วางโดยไม่กด Ctrl+A ก่อน โค้ดเก่าจะค้างปนอยู่ในไฟล์</div>
+</div>
+</div>
+
+---
+
 ## กิจกรรม 3 ประตูความมั่นใจ: วัดด้วยตัวเลข
 
 <div class="play">
@@ -744,7 +764,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py" target="_blank"><code>s03_confidence_gate.py</code></a> กด <b>Copy raw file</b> · ใน IDE แท็บ <b>Python</b> กด Ctrl+A แล้ว Ctrl+V วางทับทั้งไฟล์</p>
+<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py" target="_blank"><code>s03_confidence_gate.py</code></a> วางลงแท็บ <b>Python</b> ตามหน้าก่อน (Copy raw file → Ctrl+A → Ctrl+V)</p>
 <ol class="steps">
 <li><span>บรรทัด 26 แก้ <code>DEVICE_ID</code> กด Program to Device แตะปุ่ม <b>Console</b> สีเขียวมุมขวาล่าง ดูรายชื่อโมเดลจริง ไม่ตรงให้แก้ <code>WANT</code> (บรรทัด 29–30)</span></li>
 <li><span>ทดสอบเหตุการณ์จริง 10 ครั้ง + ไม่ใช่เหตุการณ์ 10 ครั้ง (พูด ตบมือ เคาะโต๊ะ) จดช่อง "AI ตอบว่า"</span></li>
@@ -868,18 +888,19 @@ def gate(history, enter_at, confirm_at):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/edgeai-store-top.webp" alt="หน้า Local Edge AI Store: Edge AI model catalog ป้าย No board connected ปุ่ม Re-check และ Connect a board"></div>
-<div class="credit">ภาพจาก Local Edge AI Store · edgeai-store.tesaiot.dev</div>
+<div class="shot"><img src="img/course/s03-store.webp" alt="หน้า Local Edge AI Store กรอบ 2 Sign in with GitHub กรอบ 3 Connect a board กรอบ 4 ตัวกรอง IMU / motion กรอบ 5 ปุ่ม Deploy ของการ์ด Anomalous Vibration" style="max-height:420px"></div>
+<div class="credit">ภาพจาก Local Edge AI Store ใน Chrome ตอนยังไม่ต่อบอร์ด · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>BENTO IDE กด <b>Disconnect</b> (สาย USB ใช้ได้ทีละหน้า)</span></li>
-<li><span>เปิด <b>edgeai-store.tesaiot.dev</b> ใน Chrome → <b>Sign in with GitHub</b> (ต้องมีบัญชี)</span></li>
-<li><span>เสียบ<b>เฉพาะบอร์ดที่จะติดตั้ง</b> → <b>Connect a board</b> → <b>IMU / motion</b> → <b>Anomalous Vibration</b> → <b>Deploy</b></span></li>
+<li><span>BENTO IDE กด <b>Disconnect</b> (พอร์ตหนึ่งใช้ได้ทีละหน้าเว็บ)</span></li>
+<li><span>เปิด <b>edgeai-store.tesaiot.dev</b> ใน Chrome → <b>Sign in with GitHub</b> มุมขวาบน (ต้องมีบัญชี)</span></li>
+<li><span>เสียบ<b>เฉพาะบอร์ดที่จะติดตั้ง</b> → <b>Connect a board</b> → เลือกพอร์ต KitProg3</span></li>
+<li><span>แถบ SENSOR ทางซ้ายกด <b>IMU / motion</b></span></li>
+<li><span>การ์ด <b>Anomalous Vibration</b> กด <b>Deploy →</b> แล้วกด <b>Deploy</b> ในหน้าต่างยืนยัน</span></li>
 <li><span>รอราว 25 วินาทีจนขึ้น <b>Loaded onto the board</b> (บอร์ดรีสตาร์ทเอง) แล้วกลับไป Connect ใน IDE</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> รันตัวอย่างใหม่แล้วจอขึ้นชื่อโมเดล ไม่ใช่ "ไม่พบโมเดล"</div>
-<img src="img/course/edgeai-store-vibration.webp" alt="การ์ดโมเดล Anomalous Vibration ใน Store" style="max-height:190px;margin-top:.3em">
 </div>
 </div>
 

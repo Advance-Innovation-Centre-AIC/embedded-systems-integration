@@ -864,6 +864,26 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 
 ---
 
+## งานรวม ขั้น 4 (เปิดไฟล์) · คัดลอกไฟล์ของคอร์สจาก GitHub ไปวางใน BENTO IDE
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s04-copy-raw.webp" alt="บน หน้าไฟล์ s04_scene_tls_publish.py บน GitHub ไอคอน Copy raw file ข้างปุ่ม Raw ล่าง BENTO IDE แท็บ Python และบรรทัด 1 หลังวาง" style="max-height:420px"></div>
+<div class="credit">ภาพจาก GitHub และ BENTO IDE ใน Chrome · เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py" target="_blank"><code>s04_scene_tls_publish.py</code></a> กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b> มุมขวาบนของกรอบโค้ด</span></li>
+<li><span>ใน BENTO IDE กดแท็บ <b>Python</b> (ป้าย MICROPYTHON ขึ้น Editable)</span></li>
+<li><span>คลิกในตัวแก้โค้ด กด Ctrl+A (Mac ⌘A) แล้ว Ctrl+V (Mac ⌘V) วางทับทั้งไฟล์</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้น <code># s04_scene_tls_publish.py</code> ไฟล์ยาว 169 บรรทัด และบรรทัด 37 คือ <code>SCENE_IP = ""</code> (หน้าถัดไปวาง IP ที่บรรทัดนี้)</div>
+<div class="tip">ไฟล์นี้เป็นของคอร์ส ไม่มีใน Examples · วางโดยไม่กด Ctrl+A ก่อน โค้ดเก่าจะค้างปนอยู่ในไฟล์</div>
+</div>
+</div>
+
+---
+
 ## งานรวม ขั้น 4–6 · ส่งจริงผ่านพอร์ต TLS
 
 <div class="play" style="grid-template-columns:.62fr 1.38fr">
@@ -887,7 +907,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 <div class="boss">
 
-**4)** เปิด [`s04_scene_tls_publish.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py) กดไอคอนคัดลอกข้างปุ่ม **Raw** · ในตัวแก้ไขของ IDE กด Ctrl+A แล้ว Ctrl+V (Mac: ⌘A ⌘V) · บรรทัด 37 วาง IP จากไอคอนคัดลอก**ข้าง IP** บนแผงต่อบอร์ด (กด **▸ วิธีต่อบอร์ดใหม่** ก่อน) ระหว่าง `""` · บรรทัด 40 `DESK` เป็นเลขโต๊ะ → **Program to Device** **5)** ตอบสามข้อลงใบงาน **6)** reTerminal ก่อน 2.3.3: จบแล้วตั้ง **โหมด TLS ของโบรกเกอร์** กลับเป็น **ปิด** แล้วกด **บันทึกและเริ่มโบรกเกอร์ใหม่** (2.3.3 ขึ้นไปเปิดค้างได้)
+**4)** เปิด [`s04_scene_tls_publish.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py) กดไอคอน **Copy raw file** ข้างปุ่ม **Raw** · ใน IDE แท็บ **Python** กด Ctrl+A แล้ว Ctrl+V (Mac: ⌘A ⌘V) · บรรทัด 37 วาง IP จากไอคอนคัดลอก**ข้าง IP** บนแผงต่อบอร์ด (กด **▸ วิธีต่อบอร์ดใหม่** ก่อน) ระหว่าง `""` · บรรทัด 40 `DESK` เป็นเลขโต๊ะ → **Program to Device** **5)** ตอบสามข้อลงใบงาน **6)** reTerminal ก่อน 2.3.3: จบแล้วตั้ง **โหมด TLS ของโบรกเกอร์** กลับเป็น **ปิด** แล้วกด **บันทึกและเริ่มโบรกเกอร์ใหม่** (2.3.3 ขึ้นไปเปิดค้างได้)
 **ผ่านเมื่อ:** จอ Eva Kit ขึ้น **LIVE** พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น `tiny/dev/eva-<เลขโต๊ะ>/telemetry` แผงต่อบอร์ดมีป้าย **TLS** ข้างชื่อ และตอบครบสามข้อ · ส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที
 
 </div>

@@ -64,10 +64,10 @@
 ต้องมีบัญชี GitHub: ทุกคนดูรายการโมเดลได้ แต่ Store ส่งโมเดลลงบอร์ดให้เฉพาะคนที่ **Sign in with GitHub** (แชร์แค่ชื่อสาธารณะและรูปของบัญชี)
 
 1. ใน BENTO IDE กด **Disconnect** ก่อน สาย USB เส้นเดียวใช้ได้ทีละหน้าเว็บ
-2. เปิด <https://edgeai-store.tesaiot.dev> ใน Google Chrome บนคอมพิวเตอร์ แล้ว **Sign in with GitHub**
+2. เปิด <https://edgeai-store.tesaiot.dev> ใน Google Chrome บนคอมพิวเตอร์ แล้วกด **Sign in with GitHub** มุมขวาบน
 3. เสียบสาย USB **เฉพาะบอร์ดที่จะติดตั้ง** ถอดบอร์ดอื่นออกก่อน แล้วกด **Connect a board** เลือกพอร์ตของ Eva Kit (KitProg3)
    - ทำไม: ถ้า Chrome เคยอนุญาตพอร์ตให้ Store มาก่อน Store จะต่อพอร์ตแรกที่เคยอนุญาตทันทีโดยไม่ถาม ซึ่งอาจเป็นบอร์ดอีกตัว ถ้าถอดไม่ได้ ให้ลบสิทธิ์พอร์ตของ Store ที่ไอคอนแม่กุญแจข้างช่อง URL ก่อน
-4. หน้า Store ขึ้นว่าบอร์ดมีกี่โมเดล (Eva Kit มี 5 ตัวมากับเฟิร์มแวร์) กรองด้วย **IMU / motion** เลือกการ์ด **Anomalous Vibration** กด **Deploy →** แล้วกด **Deploy** ในหน้าต่างยืนยัน
+4. หน้า Store ขึ้นว่าบอร์ดมีกี่โมเดล (Eva Kit มี 5 ตัวมากับเฟิร์มแวร์) ที่แถบ SENSOR ทางซ้ายกด **IMU / motion** ที่การ์ด **Anomalous Vibration** กด **Deploy →** แล้วกด **Deploy** ในหน้าต่างยืนยัน
 5. รอราว 25 วินาที บอร์ดรีสตาร์ทเองและจอขึ้น Programming Mode ระหว่างส่ง พอ Store ขึ้น **Loaded onto the board** กด Close ได้เลย ไม่ต้องกด reset
 6. กลับไป BENTO IDE กด Connect แล้วส่ง [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) ลงบอร์ด บอร์ดรายงานชื่อโมเดลนี้ว่า `AnomalousVibration` ถ้าใช้ [`s03_confidence_gate.py`](examples/s03_confidence_gate.py) ให้แทนบรรทัด 29–30 ด้วยสองบรรทัดนี้ ไม่อย่างนั้นไฟล์จะเลือก Cough Detection ก่อน
 
@@ -117,7 +117,7 @@ AI วันนี้จะตอบผิดบ้างเป็นเรื�
 
 ### กิจกรรม 3 ประตูความมั่นใจ: ใช่ / ไม่แน่ใจ / ไม่ใช่
 - **เป้า:** ทดสอบ AI ด้วยตัวเลขจริง และเห็นว่าการยืนยันหลายรอบทำให้ตอบช้าลง
-- **เปิดตัวอย่าง:** เปิด [`s03_confidence_gate.py`](examples/s03_confidence_gate.py) (ไฟล์ของคอร์ส ไม่มีใน Examples) กดไอคอน **Copy raw file** มุมขวาบนของกรอบโค้ด · ใน BENTO IDE กดแท็บ **Python** คลิกในตัวแก้โค้ด กด Ctrl+A (Mac ⌘A) เลือกทั้งหมด แล้วกด Ctrl+V (Mac ⌘V) วางทับ บรรทัด 1 ต้องขึ้น `# s03_confidence_gate.py`
+- **เปิดตัวอย่าง:** เปิด [`s03_confidence_gate.py`](examples/s03_confidence_gate.py) (ไฟล์ของคอร์ส ไม่มีใน Examples) กดไอคอน **Copy raw file** (ข้างปุ่ม **Raw** มุมขวาบนของกรอบโค้ด) · ใน BENTO IDE กดแท็บ **Python** คลิกในตัวแก้โค้ด กด Ctrl+A (Mac ⌘A) เลือกทั้งหมด แล้วกด Ctrl+V (Mac ⌘V) วางทับ บรรทัด 1 ต้องขึ้น `# s03_confidence_gate.py`
 - **ทำ:**
   1. แก้บรรทัด 26 `DEVICE_ID = "eva-00"` เป็นเลขโต๊ะ แล้วกด Program to Device
   2. แตะปุ่ม **Console** สีเขียวมุมขวาล่างของจอบอร์ด ดูรายชื่อโมเดลที่บอร์ดมีจริง (บรรทัด "บอร์ดนี้มีโมเดล _ ตัว" แล้วตามด้วยชื่อ) ถ้าไม่ตรงกับ `WANT` บรรทัด 29–30 ให้แก้ชื่อใน `WANT` ให้ตรงตามที่เห็น โดยคงไว้สองบรรทัดเหมือนเดิม เลขบรรทัดในงานรวมจะได้ตรง
