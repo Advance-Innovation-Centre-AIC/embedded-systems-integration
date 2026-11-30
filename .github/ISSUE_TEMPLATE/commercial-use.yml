@@ -1,0 +1,40 @@
+name: ขออนุญาตใช้เชิงพาณิชย์ (Commercial use request)
+description: ขออนุญาตใช้เนื้อหาคอร์สในงานที่มีค่าใช้จ่ายหรือแสวงหากำไร
+title: "[ขออนุญาตใช้เชิงพาณิชย์] "
+labels: ["commercial-use"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        เนื้อหาคอร์สนี้ใช้สัญญา CC BY-NC-SA 4.0 การใช้เชิงพาณิชย์ต้องได้รับอนุญาตเป็นลายลักษณ์อักษรจากเจ้าของลิขสิทธิ์ก่อน
+        Issue นี้เป็นสาธารณะ อย่าใส่ข้อมูลส่วนตัว เบอร์โทร หรือรายละเอียดสัญญา ผู้สอนจะติดต่อกลับเพื่อคุยรายละเอียดต่อ
+  - type: input
+    id: org
+    attributes:
+      label: หน่วยงานหรือผู้ขอ
+      description: ชื่อบริษัท สถาบัน หรือชื่อผู้ขอ
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: ลักษณะการใช้
+      options:
+        - จัดอบรมหรือคอร์สที่เก็บค่าลงทะเบียน
+        - ฝึกอบรมภายในบริษัท
+        - รวมในสินค้าหรือบริการ
+        - อื่น ๆ
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: ใช้ส่วนไหน และใช้อย่างไร
+      description: เช่น คาบไหน สไลด์หรือใบงาน ใช้ตามเดิมหรือดัดแปลง จำนวนผู้เรียนโดยประมาณ ช่วงเวลา
+    validations:
+      required: true
+  - type: textarea
+    id: contact
+    attributes:
+      label: ช่องทางให้ติดต่อกลับ
+      description: บอกว่าสะดวกให้ติดต่อทางไหน (ไม่ต้องใส่อีเมลหรือเบอร์ในที่นี้ ผู้สอนจะตอบใน issue นี้ก่อน)
