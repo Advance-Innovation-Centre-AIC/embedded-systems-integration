@@ -175,8 +175,8 @@
 <ol class="steps">
 <li><span><b>เปลี่ยนระบบ</b> → <b>ฟาร์มผัก</b> → ×60 · เปิดสวิตช์ <b>แผงช่าง</b></span></li>
 <li><span>แผง <b>เหตุขัดข้อง</b> กด <b>ถังน้ำต่ำ</b> ถัง T-101 ลดเหลือราว 18.6 %</span></li>
-<li><span>แผง <b>รีจิสเตอร์ PLC</b> แท็บ <b>สวิตช์</b> คลิกแถว 1 <code>pump_run</code></span></li>
-<li><span>รอ 8–10 วินาที แล้วคลิก <code>pump_run</code> กลับเป็น 0</span></li>
+<li><span>แผง <b>รีจิสเตอร์ PLC</b> แท็บ <b>สวิตช์</b> คลิกสวิตช์แถว 1 <b>ทำงานปั๊ม</b> (<code>pump_run</code>)</span></li>
+<li><span>รอ 8–10 วินาที แล้วคลิกแถว <b>ทำงานปั๊ม</b> กลับเป็น 0</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ปั๊ม P-2 เดิน 40 L/min แล้ว <b>หยุดเองที่ 60 %</b> ทั้งที่ Coil 1 ยังเปิด · Coil 1 คือ "อนุญาตให้เดิน" ไม่ใช่ "เดินตลอด"</div>
 <div class="warn">กดรีเซ็ตระบบแล้วรีจิสเตอร์ไม่กลับเป็นค่าเดิม ต้องคืน Coil 1 เป็น 0 เองทุกครั้ง</div>
@@ -205,10 +205,10 @@
 </div>
 <div>
 <ol class="steps">
-<li><span>ต่อจากหน้าที่แล้ว · แท็บ <b>สวิตช์</b> ให้ <code>pump_run</code> เป็น 1</span></li>
+<li><span>ต่อจากหน้าที่แล้ว · แท็บ <b>สวิตช์</b> ให้แถว <b>ทำงานปั๊ม</b> เป็น 1</span></li>
 <li><span>แท็บ <b>ค่าตั้ง</b> ดับเบิลคลิก <code>level_sp</code> พิมพ์ <b>950</b> Enter</span></li>
 <li><span>แท็บ <b>สถานะ</b> รอ <code>tank_high</code> เป็น 1 แล้วลองคลิกมัน</span></li>
-<li><span>คืนค่า: <code>level_sp</code> = 600 และ <code>pump_run</code> = 0</span></li>
+<li><span>คืนค่า: <code>level_sp</code> = 600 และแถว <b>ทำงานปั๊ม</b> = 0</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> บนแผงขึ้น "เขียนล่าสุด HR 1 = 950" ปั๊มกลับมาเดิน · <code>tank_high</code> ติดที่ 90 % และคลิกแก้ไม่ได้ เพราะ Discrete มาจากระบบ</div>
 </div>

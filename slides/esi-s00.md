@@ -192,7 +192,7 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 
 <div class="tip">ถ้าใช้เครื่องมือ AI ช่วยอ่าน: ก่อนไปคาบ 1 เล่าภาพใหญ่ให้เพื่อนฟังได้ด้วยคำของตัวเอง โดยไม่เปิดโน้ต</div>
 
-<div class="no">ติดตั้ง Scene ไม่ทันก็เริ่มได้ ภาพทุกภาพคือสิ่งที่ควรเห็น และกิจกรรม 3 กับงานรวมทำได้โดยไม่มี Scene · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="no">ติดตั้ง Scene ไม่ทันก็เริ่มได้ ภาพทุกภาพคือสิ่งที่ควรเห็น และงานรวมทำได้โดยไม่มี Scene · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
 ---
 
@@ -260,25 +260,66 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 
 ---
 
-## กิจกรรม 1 · วงจรแรก: BENTO Emulator ต่อ BENTO Scene บนเครื่องเดียวกัน
+## กิจกรรม 1 (1/2) · วงจรแรก ฝั่ง Scene: คัดลอก 5 บรรทัด
 
 <div class="play">
 <div>
-<div class="shot"><div style="position:relative;width:fit-content;margin:0 auto"><img src="img/course/s00-scene-connect.webp" alt="Scene ถังน้ำเล็ก แผงต่อบอร์ดเปิดวิธีต่อบอร์ดใหม่ เห็น IP 127.0.0.1 ปุ่มคัดลอก พอร์ต MQTT และคำนำหน้า tiny/" style="max-height:400px"><svg viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:visible"><g fill="none" stroke="#1E78FF" stroke-width="3"><rect vector-effect="non-scaling-stroke" x="180" y="38" width="262" height="52" rx="10"/><rect vector-effect="non-scaling-stroke" x="990" y="42" width="100" height="44" rx="10"/><rect vector-effect="non-scaling-stroke" x="365" y="141" width="104" height="27" rx="10"/><rect vector-effect="non-scaling-stroke" x="26" y="302" width="266" height="240" rx="10"/><rect vector-effect="non-scaling-stroke" x="26" y="548" width="266" height="50" rx="10"/></g><g><circle fill="#1E78FF" cx="170" cy="40" r="22"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="170" y="50" font-size="28">1</text><circle fill="#1E78FF" cx="980" cy="44" r="22"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="980" y="54" font-size="28">1</text><circle fill="#1E78FF" cx="355" cy="140" r="22"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="355" y="150" font-size="28">1</text><circle fill="#1E78FF" cx="18" cy="300" r="22"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="18" y="310" font-size="28">2</text><circle fill="#1E78FF" cx="18" cy="573" r="22"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="18" y="583" font-size="28">4</text></g></svg></div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.6 · ① ระบบ ถังน้ำเล็ก · แผงช่าง · เครื่องนี้เท่านั้น ② <b>วิธีต่อบอร์ดใหม่</b> ปุ่มคัดลอกอยู่ขวาของ IP ④ ชื่อบอร์ดจำลองขึ้นใต้ <b>บอร์ด</b> · ขั้น ③ ทำใน BENTO IDE · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
+<div class="shot"><img src="img/course/s00-connect-copy.webp" alt="Scene ถังน้ำเล็ก แผงต่อบอร์ดเลื่อนลงแล้ว เห็นกล่องโค้ด 5 บรรทัด BROKER ถึง PREFIX และไอคอนคัดลอกมุมขวาบนของกล่อง" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.6 หลังเลื่อนแผงต่อบอร์ดลง · เลขในภาพตรงกับขั้นทางขวา · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Scene: <b>ถังน้ำเล็ก</b> · เปิด <b>แผงช่าง</b> · ใครเชื่อมต่อได้ = <b>เครื่องนี้เท่านั้น</b></span></li>
-<li><span>แผง <b>ต่อบอร์ด</b> (ซ้ายบน) กด <b>▸ วิธีต่อบอร์ดใหม่</b> → กดปุ่มคัดลอกขวาของ <code>127.0.0.1</code> ได้ 5 บรรทัด</span></li>
-<li><span><b>BENTO IDE</b>: เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> วางทับ 5 บรรทัดบนสุด · <b>Run on Emulator</b></span></li>
-<li><span>Chrome ถาม "Access other apps and services on this device" กด <b>Allow</b> · ป้าย SIM → <b>LIVE</b> · ชื่อบอร์ดจำลองขึ้นใต้ <b>บอร์ด</b> · แตะ <b>เปิด/ปิดปั๊ม</b></span></li>
+<li><span>Scene: <b>ถังน้ำเล็ก</b> · กด <b>×10</b> · เปิด <b>แผงช่าง</b> · ป้าย <b>เครื่องนี้เท่านั้น</b> เป็นค่าเริ่มต้น ไม่ต้องแก้</span></li>
+<li><span>แผง <b>ต่อบอร์ด</b> (ซ้าย) กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้ว<b>เลื่อนแผงนี้ลง</b>จนเห็นกล่องโค้ด 5 บรรทัด</span></li>
+<li><span>กดไอคอน <b>คัดลอก</b> ที่มุมขวาบนของกล่อง ได้ 5 บรรทัด (ไอคอนข้าง <code>127.0.0.1</code> คัดลอกแค่ IP)</span></li>
+<li><span>ชื่อบอร์ดจำลองจะขึ้นใต้ <b>บอร์ด</b> หลังทำหน้าถัดไปเสร็จ</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ชี้ได้ว่า <code>tiny/tank</code> Scene ส่ง · <code>tiny/pump/cmd</code> บอร์ดส่ง · <code>tiny/pump/state</code> Scene ตอบ และการ์ด P-1 เปลี่ยนตาม</div>
+<div class="see"><b>ต่อไป</b> ไปที่ BENTO IDE (หน้าถัดไป) แล้ววาง 5 บรรทัดที่คัดลอกไว้</div>
 </div>
 </div>
 
-<div class="tip">ก่อนกด Allow TERMINAL ขึ้น <code>could not reach 127.0.0.1</code> · แตะแล้วขึ้น "จำลองอยู่ ไม่ได้ส่งจริง" แปลว่ายังไม่ LIVE · Stop แล้วปั๊มใน Scene ยังเดินตามคำสั่งล่าสุด กดรีเซ็ตระบบ</div>
+
+
+---
+
+## กิจกรรม 1 (2/2) · วงจรแรก ฝั่ง BENTO IDE: วาง รัน แล้วดู LIVE
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s00-ide-live.webp" alt="BENTO IDE: บรรทัด 1 ถึง 5 ที่วางจาก Scene ปุ่ม Run on Emulator ป้าย LIVE บนจอจำลอง และข้อความ connected to the real broker" style="max-height:390px"></div>
+<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator · เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิด <code>tiny-tank</code> <b>ลากเลือกบรรทัด 1–5</b> (<code>SCENE_IP</code> ถึง <code>PLC_PORT</code>) แล้ววางทับ</span></li>
+<li><span>กด <b>Run on Emulator</b> · Chrome ถาม "Access other apps and services on this device" กด <b>Allow</b></span></li>
+<li><span>ป้ายมุมขวาบนของจอจำลองเปลี่ยนจาก SIM เป็น <b>LIVE</b></span></li>
+<li><span>TERMINAL ขึ้น <code>connected to the real broker 127.0.0.1</code> แล้วแตะ <b>เปิด/ปิดปั๊ม</b></span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ชี้ในแผงข้อความ MQTT ของ Scene ได้ว่า <code>tiny/tank</code> Scene ส่ง · <code>tiny/pump/cmd</code> บอร์ดส่ง · <code>tiny/pump/state</code> Scene ตอบ</div>
+<div class="tip">วางโดยไม่เลือกบรรทัด = จอค้าง SIM · เผลอกด Block ดูหน้าถัดไป · ก่อน Stop ให้แตะปิดปั๊มก่อน</div>
+</div>
+</div>
+
+---
+
+## ถ้าเผลอกด Block ใน Chrome
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s00-chrome-reallow.webp" alt="Chrome กดไอคอนซ้ายของช่องที่อยู่ เปิดหน้าต่าง ide.bentoedge.com มีสวิตช์ Apps on device และป้าย SIM บนจอจำลอง" style="max-height:390px"></div>
+<div class="credit">ภาพจาก Chrome 149 + BENTO IDE ขณะสิทธิ์ถูก Block · เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>คลิกไอคอน<b>ซ้ายสุดของช่องที่อยู่</b> (View site information)</span></li>
+<li><span>เปิดสวิตช์ <b>Apps on device</b></span></li>
+<li><span>รอราว 12 วินาที ป้ายเปลี่ยนจาก SIM เป็น <b>LIVE</b> เอง ไม่ต้องโหลดหน้าใหม่</span></li>
+</ol>
+<div class="see"><b>อาการ</b> หลังกด Block ป้ายค้าง SIM และ TERMINAL ขึ้น <code>could not reach 127.0.0.1 (websocket error)</code></div>
+<div class="tip">ข้อความใน TERMINAL ของ IDE ยังเรียกชื่อเดิมว่า Local network ให้ใช้ชื่อที่ Chrome แสดงจริง: <b>Apps on device</b> (ใน Site settings ก็ชื่อนี้ ส่วน Local network ไม่เกี่ยวกับ Scene บนเครื่องเดียวกัน)</div>
+</div>
+</div>
 
 ---
 
@@ -291,8 +332,8 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 <div>
 <ol class="steps">
 <li><span>แผง <b>เหตุขัดข้อง</b> แถว <b>เซนเซอร์หยุดส่ง</b> เปลี่ยน <code>sim</code> เป็น <b>ถังน้ำ</b> กด <b>หยุดส่งข้อมูล</b></span></li>
-<li><span>ดูการ์ด <b>ถัง T-1</b> ใน Scene: ตัวเลขยังเปลี่ยน (63 %)</span></li>
-<li><span>ดูจอจำลอง: ยัง <b>LIVE</b> ตัวเลขค้างที่ 75 %</span></li>
+<li><span>ดูการ์ด <b>ถัง T-1</b> ใน Scene: ตัวเลขยังเปลี่ยน</span></li>
+<li><span>ดูจอจำลอง: ยัง <b>LIVE</b> แต่ตัวเลขค้างที่ค่าเดิม</span></li>
 <li><span>ครบ 20 วินาทีกด <b>ส่งข้อมูลต่อ</b> ตัวเลขบนจอจำลองเดินต่อ</span></li>
 </ol>
 </div>
@@ -304,7 +345,7 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 
 ---
 
-## กิจกรรม 3 · เติมโค้ดสองที่ (ตัวอย่างยังไม่มี): บอร์ดสั่งปั๊มเอง
+## กิจกรรม 3 (1/2) · เติมโค้ดสองที่ (ตัวอย่างยังไม่มี): บอร์ดสั่งปั๊มเอง
 
 <div class="play">
 <div>
@@ -329,10 +370,35 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 </div>
 <div>
-<div class="shot"><img src="img/course/s00-auto-eva.webp" alt="จอถัง T-1 ปั๊ม P-1 เดินเองหลังน้ำลดถึงเส้นล่าง" style="max-height:200px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · ไม่มีใครแตะ ปั๊มเปิดเองหลังน้ำลดถึงเส้นล่าง</div>
-<div class="see"><b>ผ่านเมื่อ</b> แท็บ <b>ภารกิจ</b> → <b>เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น</b> → เริ่ม (ตอนปั๊มหยุด) → ผลรวมขึ้น <b>ผ่าน</b><span style="display:block;font-size:.85em;margin-top:.3em">ข้อ 1 เปิดปั๊มภายใน 30 วินาทีหลังน้ำลงถึง 20 %<br>ข้อ 2 ปิดปั๊มภายใน 10 วินาทีหลังน้ำถึง 80 %<br>ข้อ 3 น้ำไม่ถึง 100 % ขึ้น <b>เฝ้าดู</b> ไปจนจบ เป็นเรื่องปกติ</span></div>
-<div class="credit">เฉลย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s00-foundation/examples/s00_tiny_tank_auto.py" target="_blank">examples/s00_tiny_tank_auto.py</a> · คัดลอกทั้งไฟล์ต้องวาง 5 บรรทัดของ Scene ทับบนสุดอีกครั้ง</div>
+<ol class="steps">
+<li><span>กด <b>Stop</b> ในแผง Emulator</span></li>
+<li><span>วาง <b>ที่ 1</b> บนบรรทัดว่าง 149</span></li>
+<li><span>วาง <b>ที่ 2</b> หน้า <code>draw()</code> ใต้ <code>simulate()</code> แล้วกด Enter</span></li>
+<li><span>กด <b>Run on Emulator</b> อีกครั้ง ไม่ต้องแตะปุ่มบนจอจำลอง</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ในแผงข้อความ MQTT แถว <code>tiny/pump/cmd</code> จาก<b>บอร์ด</b>ขึ้นเองเมื่อน้ำถึง 20 % และ 80 %</div>
+<div class="credit">เฉลย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s00-foundation/examples/s00_tiny_tank_auto.py" target="_blank">examples/s00_tiny_tank_auto.py</a> · คัดลอกทั้งไฟล์ต้องเลือกบรรทัด 1–5 แล้ววาง 5 บรรทัดของ Scene ทับอีกครั้ง</div>
+</div>
+</div>
+
+
+---
+
+## กิจกรรม 3 (2/2) · ให้ภารกิจของ Scene ตัดสิน
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s00-mission.webp" alt="Scene แท็บภารกิจ: เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น ผ่านครบทุกข้อใน 1 นาที 0 วินาที" style="max-height:390px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.6 ตอนภารกิจผ่าน · เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>แผงเหตุขัดข้อง กดแท็บ <b>ภารกิจ (1)</b></span></li>
+<li><span>เลือก <b>เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น</b> กด <b>เริ่ม</b> ตอนปั๊มหยุดอยู่ (ภาพนี้ตรวจเสร็จแล้ว ปุ่มจึงเป็น ตรวจอีกครั้ง)</span></li>
+<li><span>ไม่ต้องแตะอะไร รอราว 1 นาที ผลรวมขึ้น <b>ผ่าน</b></span></li>
+<li><span>อ่านแต่ละข้อ</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ผลรวมขึ้น ผ่าน<span style="display:block;font-size:.85em;margin-top:.3em">ข้อ 1 เปิดปั๊มภายใน 30 วินาทีหลังน้ำลงถึง 20 %<br>ข้อ 2 ปิดปั๊มภายใน 10 วินาทีหลังน้ำถึง 80 %<br>ข้อ 3 น้ำไม่ถึง 100 % ขึ้น <b>เฝ้าดู</b> ไปจนจบ เป็นเรื่องปกติ</span></div>
 </div>
 </div>
 
@@ -364,7 +430,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s00-farm-coil.webp" alt="ฟาร์มผัก: เปลี่ยนระบบ แผงช่าง ปุ่มถังน้ำต่ำ แท็บสวิตช์ของ PLC สวิตช์ทำงานปั๊ม การ์ดปั๊มเติมน้ำ P-2 และถัง T-101" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.6 · ถ่ายหลังคลิกสวิตช์แถว 1 · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.6 ขณะปั๊ม P-2 เดิน 40 L/min หลังกดถังน้ำต่ำและคลิกสวิตช์แถว 1 · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
@@ -389,7 +455,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 </div>
 <div>
 <ol class="steps">
-<li><span>เสียบ Eva Kit · IDE กด <b>Connect</b> เลือก <b>KitProg3</b> จนขึ้น Connected</span></li>
+<li><span><b>Save Project</b> ก่อน · หน้า <b>Welcome</b> เลือกบอร์ด <b>Eva Kit</b> · เสียบสาย · กด <b>Connect</b> (ขวาบน) เลือก <b>KitProg3</b></span></li>
 <li><span>ไฟล์จากกิจกรรม 3 → <b>Program to Device</b> (ถามแทนที่ กด Replace)</span></li>
 <li><span>ดูปั๊มจำลองเปิดปิดเองระหว่าง 20 กับ 80</span></li>
 </ol>
@@ -408,7 +474,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <div class="credit">ภาพจาก BENTO IDE · คู่มือ BENTO Scene ส่วนที่ 2 "โปรเจกต์แรกใน BENTO Flow" · Terminal บอกว่าต่อ broker จริงทาง WebSocket</div>
 </div>
 <div>
-<div class="quest"><b class="lv">เพิ่มเติม A</b> แท็บ <b>Flow</b> ทำถัง T-1 กับปั๊ม P-1 ด้วยการ์ดและสาย ตามคู่มือส่วนที่ 2<br><b>ผ่านเมื่อ:</b> จอจาก Flow ต่อ Scene แล้วสั่งปั๊มได้ และชี้ได้ว่าการ์ดใบไหน publish</div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> เส้นทาง <b>Flow</b> สร้างโปรแกรมจากการ์ดกับสายแทนการพิมพ์ ทำตามคู่มือ BENTO Scene ที่โค้ชแจก ส่วนที่ 2 "โปรเจกต์แรกใน BENTO Flow" (ราวหน้า 81) ภาพซ้ายคือโค้ดที่ Flow สร้างให้ รันแล้วขึ้น LIVE<br><b>ผ่านเมื่อ:</b> จอจาก Flow ต่อ Scene แล้วสั่งปั๊มได้เหมือนกิจกรรม 1</div>
 <div class="quest"><b class="lv">เพิ่มเติม B</b> ทำ <b>ลองเล่น · วาดแผนผัง topic</b> ของฟาร์มผัก (พื้นฐานที่ 1)<br><b>ผ่านเมื่อ:</b> แผนผังบอกได้ว่าแต่ละ topic ใครส่ง ใครควรฟัง</div>
 </div>
 </div>
@@ -727,10 +793,11 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 <div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene · เลขในภาพตรงกับขั้นทางขวา: ① เปลี่ยนระบบ · ×60 · แผงช่าง ② ถังน้ำต่ำ ③ แท็บสวิตช์ ④ การ์ดปั๊มเติมน้ำ P-2 กับถัง T-101</div>
 </div>
 <div>
+<p style="font-size:.75em;margin:0 0 .3em">ต้องเปิดเซิร์ฟเวอร์ Modbus ของฟาร์มผักก่อน (กิจกรรม 4 หน้า 1/2) ไม่อย่างนั้นแผงรีจิสเตอร์ว่าง · บนจอเป็นชื่อไทย เช่น Coil 1 <code>pump_run</code> คือแถว 1 ทำงานปั๊ม</p>
 <ol class="steps">
 <li><span><b>เปลี่ยนระบบ</b> → <b>ฟาร์มผัก</b> · กด <b>×60</b> · เปิด <b>แผงช่าง</b></span></li>
 <li><span>แผงเหตุขัดข้อง กด <b>ถังน้ำต่ำ</b> ถังเหลือราว 18.6 %</span></li>
-<li><span>แผง <b>รีจิสเตอร์ PLC</b> แท็บ <b>สวิตช์</b> คลิกแถว 1 <code>pump_run</code></span></li>
+<li><span>แผง <b>รีจิสเตอร์ PLC</b> แท็บ <b>สวิตช์</b> คลิกสวิตช์แถว 1 <b>ทำงานปั๊ม</b> (<code>pump_run</code>)</span></li>
 <li><span>ดูปั๊มเติมน้ำ P-2 เดิน แล้วหยุดเองที่ 60 %</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> Coil 1 คือการอนุญาต ไม่ใช่คำสั่งให้เดินตลอด PLC หยุดเองเมื่อถึงค่าตั้ง <code>level_sp</code> 600 = 60.0 %</div>
@@ -743,7 +810,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 <div class="fig"><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์ของ PLC ในฟาร์มผัก ตัวหนาคือช่องที่ฟาร์มผักใช้" style="max-height:420px"></div>
 
-เทียบง่ายๆ Coil คือสวิตช์ Discrete คือไฟสถานะ Input คือหน้าปัด Holding คือปุ่มหมุนตั้งค่า · <code>tank_level</code> 599 คือ 59.9 %
+เทียบง่ายๆ Coil คือสวิตช์ Discrete คือไฟสถานะ Input คือหน้าปัด Holding คือปุ่มหมุนตั้งค่า · <code>tank_level</code> (บนจอชื่อ ระดับถัง) 599 คือ 59.9 %
 
 <div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 5 ภาพที่ 13</div>
 
@@ -757,11 +824,12 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 <div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene · เลขในภาพตรงกับขั้นทางขวา: แผงรีจิสเตอร์ PLC ด้านขวา: ① แท็บสวิตช์ ② แท็บค่าตั้ง ③ แท็บสถานะ · ขั้น ④ คืนค่าที่แท็บเดิม</div>
 </div>
 <div>
+<p style="font-size:.75em;margin:0 0 .3em">ต้องเปิดเซิร์ฟเวอร์ Modbus ของฟาร์มผักก่อน (กิจกรรม 4 หน้า 1/2) ไม่อย่างนั้นแผงรีจิสเตอร์ว่าง · บนจอเป็นชื่อไทย เช่น Coil 1 <code>pump_run</code> คือแถว 1 ทำงานปั๊ม</p>
 <ol class="steps">
-<li><span>แท็บ <b>สวิตช์</b> ดูว่า <code>pump_run</code> เป็น 1 (ถ้ายังเป็น 0 คลิกที่แถว)</span></li>
+<li><span>แท็บ <b>สวิตช์</b> ดูว่าแถว 1 <b>ทำงานปั๊ม</b> เป็น 1 (ถ้ายังเป็น 0 คลิกสวิตช์)</span></li>
 <li><span>แท็บ <b>ค่าตั้ง</b> ดับเบิลคลิก <code>level_sp</code> พิมพ์ 950 กด Enter</span></li>
 <li><span>แท็บ <b>สถานะ</b> รอ <code>tank_high</code> เป็น 1 แล้วลองคลิกมัน</span></li>
-<li><span>คืนค่า <code>level_sp</code> 600 และ <code>pump_run</code> 0 เอง</span></li>
+<li><span>คืนค่า <code>level_sp</code> 600 และแถว <b>ทำงานปั๊ม</b> เป็น 0 เอง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ค่าตั้งเปลี่ยนพฤติกรรม PLC ทันที · Discrete มาจากระบบ แก้จากแผงไม่ได้ · รีเซ็ตระบบไม่คืนค่ารีจิสเตอร์</div>
 </div>
