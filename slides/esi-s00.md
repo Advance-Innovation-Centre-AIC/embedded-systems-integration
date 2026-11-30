@@ -270,15 +270,15 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 <div>
 <ol class="steps">
 <li><span>Scene: <b>ถังน้ำเล็ก</b> · เปิด <b>แผงช่าง</b> · ใครเชื่อมต่อได้ = <b>เครื่องนี้เท่านั้น</b></span></li>
-<li><span>แผง <b>ต่อบอร์ด</b> กดคัดลอก 5 บรรทัด (ที่อยู่ <code>127.0.0.1</code>)</span></li>
+<li><span>แผง <b>ต่อบอร์ด</b> → <b>วิธีต่อบอร์ดใหม่</b> → <b>คัดลอก</b> 5 บรรทัด (ที่อยู่ <code>127.0.0.1</code>)</span></li>
 <li><span>IDE: เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> วางทับ 5 บรรทัดบนสุด · <b>Run on Emulator</b></span></li>
-<li><span>ป้ายจอจำลอง SIM → <b>LIVE</b> · แตะ <b>เปิด/ปิดปั๊ม</b></span></li>
+<li><span>Chrome ถาม "Access other apps and services on this device" กด <b>Allow</b> · ป้าย SIM → <b>LIVE</b> · แตะ <b>เปิด/ปิดปั๊ม</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ชี้ได้ว่า <code>tiny/tank</code> Scene ส่ง · <code>tiny/pump/cmd</code> บอร์ดส่ง · <code>tiny/pump/state</code> Scene ตอบ และการ์ด P-1 เปลี่ยนตาม</div>
 </div>
 </div>
 
-<div class="tip">Chrome ถามเรื่องอุปกรณ์ในเครือข่ายภายใน กด Allow · แตะแล้วขึ้น "จำลองอยู่ ไม่ได้ส่งจริง" แปลว่ายังไม่ LIVE</div>
+<div class="tip">ก่อนกด Allow TERMINAL ขึ้น <code>could not reach 127.0.0.1</code> · แตะแล้วขึ้น "จำลองอยู่ ไม่ได้ส่งจริง" แปลว่ายังไม่ LIVE · Stop แล้วปั๊มใน Scene ยังเดินตามคำสั่งล่าสุด กดรีเซ็ตระบบ</div>
 
 ---
 
@@ -289,7 +289,7 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 
 <ol class="steps">
 <li><span>วงจรจากกิจกรรม 1 ยังรันอยู่ ทำ <b>ลองเล่น · ผู้รับไม่รู้ว่าผู้ส่งเงียบไป</b> (พื้นฐานที่ 2)</span></li>
-<li><span>ระหว่างที่ <code>tank</code> เงียบ ดูจอจำลองไปด้วย ป้ายกับตัวเลขบอกอะไร</span></li>
+<li><span>ระหว่างที่ถังน้ำเงียบ ดูจอจำลอง: ยัง <b>LIVE</b> ตัวเลขค้าง ทั้งที่การ์ดถังใน Scene ยังเปลี่ยน</span></li>
 <li><span>ทำ <b>ลองเล่น · เปิดข้อความจริงหนึ่งแถว แล้วนับไบต์</b> (พื้นฐานที่ 3) กับแถว <code>tiny/tank</code></span></li>
 </ol>
 
@@ -551,9 +551,9 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 <div>
 <ol class="steps">
 <li><span>ถังน้ำเล็กที่ ×10 · ดูแถว <code>tiny/tank</code> เพิ่มทุก 2 วินาที</span></li>
-<li><span>แผง <b>เหตุขัดข้อง</b> แถว <b>เซนเซอร์หยุดส่ง</b> เลือก <code>tank</code> กด <b>หยุดส่งข้อมูล</b></span></li>
+<li><span>แผง <b>เหตุขัดข้อง</b> แถว <b>เซนเซอร์หยุดส่ง</b> เปลี่ยน <code>sim</code> เป็น <b>ถังน้ำ</b> กด <b>หยุดส่งข้อมูล</b></span></li>
 <li><span>นับ 20 วินาที: <code>tiny/tank</code> ไม่มา แต่ <code>tiny/vib/vb1</code> ยังมา</span></li>
-<li><span>กด <b>รีเซ็ตระบบ</b></span></li>
+<li><span>เหตุนี้ไม่หยุดเอง กด <b>ส่งข้อมูลต่อ</b> หรือ <b>รีเซ็ตระบบ</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ไม่มีใครแจ้งใคร ผู้รับได้แค่ความเงียบ โปรแกรมบอร์ดจึงต้องจับเวลาเอง</div>
 </div>
