@@ -5,7 +5,7 @@ PLC_HOST = SCENE_IP
 PLC_PORT = 5020
 PREFIX = "tiny/"
 # ^ 5 บรรทัดบน: วางทับด้วยค่าจากแผง "Connect a board" ของ BENTO Scene
-# s00_tiny_tank_auto.py - ถังน้ำเล็กที่บอร์ดสั่งปั๊มเองเมื่อน้ำต่ำ (คาบ 0 กิจกรรม 4 เฉลย)
+# s00_tiny_tank_auto.py - ถังน้ำเล็กที่บอร์ดสั่งปั๊มเองเมื่อน้ำต่ำ (คาบ 0 กิจกรรม 3 เฉลย)
 # ตั้งต้นจากตัวอย่าง tiny-tank ใน BENTO IDE เพิ่มแค่สองส่วนที่มีป้าย "เพิ่มในคาบ 0"
 #   1) ฟังก์ชัน auto() กับเส้น LOW HIGH  2) เรียก auto() ทุก 1 วินาทีในลูป
 # รันบน BENTO Emulator หรือ Eva Kit · SCENE_IP ว่าง = SIM (ถังจำลองในบอร์ด)
