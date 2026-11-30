@@ -587,7 +587,7 @@ Embedded Systems Integration · คาบ 6 / 14
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a> ในโหมด SIM ขณะน้ำ 60.7 % ปั๊มหยุด ทั้งที่คำสั่งปั๊มยังเปิด · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
-<p style="font-size:.75em;margin:0 0 .3em"><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> → <b>Open in Python</b> · ถ้าให้เลือกบอร์ด คลิก <b>BENTO RPi (reTerminal)</b> (แถบล่างสุดของ IDE ต้องขึ้นชื่อนี้)</p>
+<p style="font-size:.75em;margin:0 0 .3em"><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> → <b>Open in Python</b> · ถ้าให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง <b>Search boards...</b> แล้วคลิก <b>BENTO RPi (reTerminal)</b> (แถบล่างสุดของ IDE ต้องขึ้นชื่อนี้)</p>
 <ol class="steps">
 <li><span>เว้น <code>SCENE_IP = ""</code> → <b>▶ Run on Emulator</b> → <b>Program to Device</b> · ป้ายขวาบนขึ้น "SIM PLC จำลองในไฟล์"</span></li>
 <li><span>แถว <b>คำสั่งปั๊ม</b> ต้องขึ้น <b>เปิด</b> (ค่าเริ่มต้น) · ถ้าขึ้น ปิด แตะปุ่ม <b>ปั๊ม เปิด / ปิด</b> หนึ่งครั้ง</span></li>
@@ -721,10 +721,10 @@ def write(name, value):
 <div class="credit">ภาพจาก BENTO Emulator ที่รันสองไฟล์ด้วย <code>DESK = "07"</code> · เลขในภาพตรงกับขั้นทางขวา · ไฟล์อยู่ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/tree/main/sessions/s06-modbus-link/examples" target="_blank">sessions/s06-modbus-link/examples/</a></div>
 </div>
 <div>
-<p style="font-size:.72em;margin:0 0 .3em">วางไฟล์: เปิดลิงก์ไฟล์ กดไอคอนคัดลอกข้างปุ่ม <b>Raw</b> · ในตัวแก้ไขของ IDE กด Ctrl+A แล้ว Ctrl+V (Mac: ⌘A ⌘V) วางทับทั้งไฟล์</p>
+<p style="font-size:.72em;margin:0 0 .3em">วางไฟล์: เปิดลิงก์ไฟล์ กดไอคอนคัดลอกข้างปุ่ม <b>Raw</b> (Copy raw file) · ในตัวแก้ไขของ IDE กด Ctrl+A แล้ว Ctrl+V (Mac: ⌘A ⌘V) วางทับทั้งไฟล์ · ไฟล์ Eva ได้ครบ 220 บรรทัด</p>
 <ol class="steps">
-<li><span><b>Welcome</b> เลือก <b>PSoC Edge Eval Kit</b> · เสียบสาย · <b>Connect</b> เลือก <b>KitProg3</b> · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> · บรรทัด 35 <code>DESK</code> เป็นเลขโต๊ะ · <b>Program to Device</b> → มุมขวาบนจอ Eva ต้องเป็น <b>LIVE</b></span></li>
-<li><span><b>Welcome</b> เลือก <b>BENTO RPi (reTerminal)</b> · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · บรรทัด 29 <code>DESK</code> <b>เลขเดียวกับ Eva</b> · ถ้าขึ้น Disconnected กด <b>Connect</b> ใส่ PIN (คาบ 5) · <b>Program to Device</b> → ป้าย <b>LIVE</b></span></li>
+<li><span><b>Welcome</b> เลือก <b>PSoC Edge Eval Kit</b> กด ✕ · เสียบสาย · <b>Connect</b> เลือก <b>KitProg3</b> · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> · บรรทัด 35 <code>DESK</code> เป็นเลขโต๊ะ · <b>Program to Device</b> → มุมขวาบนจอ Eva ต้องเป็น <b>LIVE</b></span></li>
+<li><span><b>Welcome</b> ค้น reTerminal เลือก <b>BENTO RPi (reTerminal)</b> กด ✕ · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · บรรทัด 29 <code>DESK</code> <b>เลขเดียวกับ Eva</b> · ถ้าขึ้น Disconnected กด <b>Connect</b> ใส่ PIN (คาบ 5) · <b>Program to Device</b> → ป้าย <b>LIVE</b></span></li>
 <li><span>หมุนลูกบิด POTEN บน Eva แล้วแตะแผ่นสัมผัส ดูวงโค้งและไฟปุ่มเรียกบน reTerminal</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> reTerminal ขึ้น <b>LIVE</b> วงโค้งขยับตามลูกบิดภายในราว 2 วินาที แตะแผ่นสัมผัสแล้วไฟ "ปุ่มเรียก" ติด และบอกได้ว่า client id ของสองบอร์ดคืออะไร ทำไมต้องไม่ซ้ำ</div>

@@ -39,11 +39,11 @@
 
 ทำตาม "เตรียมสนาม" ของ [คาบ 1](../sessions/s01-kickoff/README.md) ทุกข้อ ต่างกันแค่สามจุด
 
-1. หน้า Welcome ของ BENTO IDE เลือกการ์ด **TESAIoT Dev Kit**
+1. หน้า Welcome ของ BENTO IDE (ขึ้นเองครั้งแรก หรือกดปุ่ม **Welcome** ขวาบน) คลิกการ์ด **TESAIoT Dev Kit** แล้วกด ✕ มุมขวาบนของหน้าต่าง
 2. ถ้าโค้ชบอกให้ลงเฟิร์มแวร์ใหม่ ให้เลือก **BENTO Firmware — TESAIoT Dev Kit** แล้วใช้ TESAIoT Programmer ตามขั้นเดิม เสียบสาย USB-C ที่พอร์ต **KitProg3**
 3. ตั้งชื่อบอร์ดด้วยเลขโต๊ะ เช่น `dk-07` (client id รวมคำนำหน้าแล้วต้องไม่เกิน 23 ตัวอักษร และห้ามใช้ชื่อจริงหรือรหัสประจำตัว)
 
-ใน BENTO Emulator ให้เลือกบอร์ด Dev Kit ด้วย แผง HW จะมี TEMP, HUM และ VR1 ให้ลากแทนของจริง
+ใน BENTO Emulator ให้เลือกบอร์ด TESAIoT Dev Kit ด้วย แผง **Virtual Hardware Console** (เปิด/ปิดด้วยปุ่ม **HW** ของแผง BENTO Emulator) มี TEMP และ HUMIDITY ในหมวด ENVIRONMENT และ VR1 ถึง VR4 ในหมวด POTEN · VR1–VR4 ให้ลากแทนของจริง
 
 ## 3. แก้ไฟล์ของคอร์สให้รันบน Dev Kit
 

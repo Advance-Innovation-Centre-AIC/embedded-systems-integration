@@ -620,15 +620,16 @@ Embedded Systems Integration · คาบ 13 / 14
 
 <div class="play">
 <div>
+<div class="shot" style="margin:0 0 8px"><img src="img/course/s13-download-py.webp" alt="แถบเครื่องมือแถวที่สองของ BENTO IDE บอร์ด reTerminal: Program to Device, Install BENTO, ไอคอน Download .py เลข 1" style="max-height:80px"></div>
 <div class="duo">
 <figure><img src="img/guide/hmi_check_first.webp" alt="รายงานรอบแรก ยังไม่ผ่าน ข้อ 1 2 5 6 8 FAIL"><figcaption>รอบแรก: ยังไม่ผ่าน FAIL 5 ข้อ พร้อมบรรทัดที่พบ</figcaption></figure>
 <figure><img src="img/guide/hmi_check_fixed.webp" alt="รายงานหลังแก้ข้อ 1 และ 5 เป็น PASS"><figcaption>หลังแก้ข้อ 1 กับ 5: PASS แล้ว เหลือ 2 6 8</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene ตอนที่ 21</div>
+<div class="credit">บน: BENTO IDE เลข 1 ตรงกับขั้น 1 · ล่าง: ภาพจาก BENTO Scene · คู่มือ BENTO Scene ตอนที่ 21</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>ใน BENTO IDE เปิดไฟล์จอ reTerminal แล้วกด <b>Download .py</b></span></li>
+<li><span>ใน BENTO IDE เปิดไฟล์จอ reTerminal แล้วกดไอคอน <b>Download .py</b> (ขวาของ Install BENTO) ได้ไฟล์ <code>main.py</code></span></li>
 <li><span>Scene ที่เปิดระบบของสายเราอยู่ กด <b>ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…</b> แล้วเลือกไฟล์ที่ดาวน์โหลด</span></li>
 <li><span>แก้ข้อที่ FAIL ทีละข้อ ตามบรรทัดที่รายงานชี้</span></li>
 <li><span>ตรวจซ้ำ ข้อ 10–13 ดูตอนรัน</span></li>

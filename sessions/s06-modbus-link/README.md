@@ -70,7 +70,7 @@
 
 ### กิจกรรม 1 อุ่นเครื่อง — PLC ตัดสินใจเอง
 - **เป้า:** เห็นด้วยตาว่าบอร์ดแค่ตั้งค่าและเฝ้าดู ส่วน PLC เป็นคนตัดสินใจ
-- **เปิดตัวอย่าง:** เปิดลิงก์ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) หน้าต่างตัวอย่างขึ้น กด **Open in Python** ถ้า IDE ให้เลือกบอร์ด คลิกการ์ด **BENTO RPi (reTerminal)** (แถบล่างสุดของ IDE ต้องขึ้นชื่อนี้ ถ้าเป็นบอร์ดอื่น กด **Welcome** เลือกการ์ดนี้ แล้วเปิดลิงก์อีกครั้ง)
+- **เปิดตัวอย่าง:** เปิดลิงก์ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) หน้าต่างตัวอย่างขึ้น กด **Open in Python** ถ้า IDE ให้เลือกบอร์ด พิมพ์ `reTerminal` ในช่อง **Search boards...** แล้วคลิกการ์ด **BENTO RPi (reTerminal)** (การ์ดนี้อยู่ท้ายแถว จอโน้ตบุ๊กมักมองไม่เห็นจนกว่าจะค้นหรือกด ›) · แถบล่างสุดของ IDE ต้องขึ้นชื่อนี้ ถ้าเป็นบอร์ดอื่น กด **Welcome** เลือกการ์ดนี้ กด ✕ แล้วเปิดลิงก์อีกครั้ง
 - **ทำ:**
   1) เว้น `SCENE_IP = ""` ไว้ กด **▶ Run on Emulator** แล้วกด **Program to Device** ลง reTerminal ป้ายขวาบนของจอขึ้น "SIM PLC จำลองในไฟล์"
   2) ดูแถว **คำสั่งปั๊ม** ทางขวา ต้องขึ้น **เปิด** (ค่าเริ่มต้น) ถ้าขึ้น ปิด ให้แตะปุ่ม **ปั๊ม เปิด / ปิด** หนึ่งครั้ง
@@ -110,8 +110,14 @@
 - **เป้า:** ค่าจริงจากอุปกรณ์ภาคสนามไปถึงจอหน้างาน ผ่าน broker
 - **เปิดตัวอย่าง:** [`examples/eva_field_node.py`](examples/eva_field_node.py) (ลง Eva Kit) และ [`examples/reterminal_panel.py`](examples/reterminal_panel.py) (ลง reTerminal) ทั้งสองไฟล์ลอกแบบ API มาจาก [`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board) [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) และ [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank)
 - **ทำ:** (IDE ทำงานกับบอร์ดทีละตัว จึงส่ง Eva ก่อน แล้วค่อยสลับไป reTerminal)
-  1. **Eva Kit:** กด **Welcome** คลิกการ์ด **PSoC Edge Eval Kit** (คือ Eva Kit) · เสียบสาย USB · กด **Connect** (ขวาบน) เลือก **KitProg3** · เปิดลิงก์ [`eva_field_node.py`](examples/eva_field_node.py) กดไอคอนคัดลอกข้างปุ่ม **Raw** (มุมขวาบนของโค้ด) · คลิกในตัวแก้ไขของ IDE กด Ctrl+A (Mac: ⌘A) แล้ว Ctrl+V (Mac: ⌘V) วางทับทั้งไฟล์ · บรรทัด 35 `DESK = "00"` แก้ `00` เป็นเลขโต๊ะของฉัน · กด **Program to Device** · ป้ายมุมขวาบนของจอ Eva ต้องเป็น **LIVE**
-  2. **reTerminal:** กด **Welcome** คลิกการ์ด **BENTO RPi (reTerminal)** · วาง [`reterminal_panel.py`](examples/reterminal_panel.py) ทับทั้งไฟล์แบบเดียวกัน · บรรทัด 29 `DESK = "00"` แก้เป็น**เลขเดียวกับ Eva ของตัวเอง** · ถ้าสถานะข้างปุ่ม Connect ขึ้น Disconnected ให้กด **Connect** แล้วใส่ PIN ที่ reTerminal เหมือนคาบ 5 · กด **Program to Device** · ป้ายมุมขวาบนของจอ reTerminal ต้องเป็น **LIVE**
+  วิธีวางไฟล์จาก GitHub (ใช้กับทั้งสองไฟล์): ① เปิดลิงก์ไฟล์ กดไอคอนคัดลอกข้างปุ่ม **Raw** (มุมขวาบนของโค้ด ชี้เมาส์แล้วขึ้น Copy raw file) ② คลิกในตัวแก้ไขของ IDE กด Ctrl+A (Mac: ⌘A) แล้ว Ctrl+V (Mac: ⌘V) วางทับทั้งไฟล์ ไฟล์ Eva ต้องได้ครบ 220 บรรทัด
+
+  <img src="../../slides/img/course/s06-github-copy.webp" alt="บน หน้าไฟล์ eva_field_node.py บน GitHub 220 บรรทัด ไอคอนคัดลอกข้างปุ่ม Raw ล่าง ตัวแก้ไขของ BENTO IDE หลังกด Ctrl+A และ Ctrl+V บรรทัด 1 ถึง 15 ตรงกับไฟล์" width="560">
+
+  *เลข ① ② ในภาพตรงกับวิธีวางไฟล์ ภาพจาก GitHub และ BENTO IDE*
+
+  1. **Eva Kit:** กด **Welcome** คลิกการ์ด **PSoC Edge Eval Kit** (คือ Eva Kit) แล้วกด ✕ มุมขวาบนของหน้าต่าง (คลิกการ์ดแล้วหน้าต่างยังไม่ปิดเอง) · เสียบสาย USB · กด **Connect** (ขวาบน) เลือก **KitProg3** · วาง [`eva_field_node.py`](examples/eva_field_node.py) ทับทั้งไฟล์ตามวิธีด้านบน · บรรทัด 35 `DESK = "00"` แก้ `00` เป็นเลขโต๊ะของฉัน · กด **Program to Device** · ป้ายมุมขวาบนของจอ Eva ต้องเป็น **LIVE**
+  2. **reTerminal:** กด **Welcome** พิมพ์ `reTerminal` ในช่อง **Search boards...** คลิกการ์ด **BENTO RPi (reTerminal)** แล้วกด ✕ · วาง [`reterminal_panel.py`](examples/reterminal_panel.py) ทับทั้งไฟล์แบบเดียวกัน · บรรทัด 29 `DESK = "00"` แก้เป็น**เลขเดียวกับ Eva ของตัวเอง** · ถ้าสถานะข้างปุ่ม Connect ขึ้น Disconnected ให้กด **Connect** แล้วใส่ PIN ที่ reTerminal เหมือนคาบ 5 · กด **Program to Device** · ป้ายมุมขวาบนของจอ reTerminal ต้องเป็น **LIVE**
   3. หมุนลูกบิด POTEN บน Eva แล้วแตะแผ่นสัมผัส ดูวงโค้งและไฟ "ปุ่มเรียก" บน reTerminal
 
   <img src="../../slides/img/course/s06-eva-live.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม eva-07 ป้าย LIVE ส่งแล้ว 37 ครั้ง" width="420"> <img src="../../slides/img/course/s06-ret-live.webp" alt="จอ reTerminal จอหน้างาน ค่าจาก eva-07 ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์ ไฟปุ่มเรียก" width="420">
@@ -154,7 +160,7 @@
 
 ### ความสามารถเพิ่มเติม (ไม่บังคับ) — ทำเพิ่มถ้าเสร็จเร็ว
 - **เพิ่มเติม A — PLC ตัวจริงใน BENTO Scene (โค้ชเตรียม Scene ให้):** โค้ชเปิดระบบสายบรรจุขวด PET ใน Scene ตั้งให้รับการเชื่อมต่อจากเครื่องอื่นในวง แล้วเปิดเซิร์ฟเวอร์ Modbus ของระบบนั้น (**ตั้งค่า** › **การเชื่อมต่อ** › **ความปลอดภัย** › เลื่อนลงถึง **การเข้าถึง Modbus** › ช่อง **ระบบ** เลือกสายบรรจุขวด › เปิดสวิตช์ **เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้** › ช่อง **เพิ่มที่อยู่** ใส่ IP ของ reTerminal ของเรา › กด ✕) แล้วบอก IP ของเครื่องโค้ชกับเลขช่อง **Modbus TCP** บนแผงต่อบอร์ด · เราเปิด [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (Open in Python · BENTO RPi (reTerminal)) บรรทัด 1 แก้เป็น `SCENE_IP = "<IP ของโค้ช>"` บรรทัด 5 แก้เป็น `PLC_PORT = <เลข Modbus TCP ของโค้ช>` แล้ว Program to Device ลง reTerminal **ผ่านเมื่อ:** หัวจอขึ้น "PLC <IP>:<พอร์ต> unit 1 อ่านอย่างเดียว" ตารางขึ้นค่าดิบและค่าที่แปลงแล้วครบ 8 แถว สถิติ "อ่านสำเร็จ" เดินขึ้น และอธิบายได้ว่าทำไมจอนี้ "อ่านอย่างเดียว"
-- **เพิ่มเติม B — ฝึกที่บ้านใน BENTO Emulator:** เปิด `https://ide.bentoedge.com` สองแท็บใน Chrome แท็บแรกกด **Welcome** เลือก **PSoC Edge Eval Kit** วาง `eva_field_node.py` แท็บที่สองเลือก **BENTO RPi (reTerminal)** วาง `reterminal_panel.py` ทั้งสองไฟล์แก้ `PREFIX` (บรรทัด 34 ไฟล์ Eva · บรรทัด 28 ไฟล์ reTerminal) เป็นคำเดียวกันที่แปลกของตัวเอง (เช่น `"esi-x7q/"`) แล้วกด **▶ Run on Emulator** ทั้งสองแท็บ **ผ่านเมื่อ:** แท็บ reTerminal ขึ้น LIVE และขยับตามลูกบิด POTEN ในแผง Virtual Hardware Console ของแท็บ Eva (ใช้กับ BENTO Emulator เท่านั้น ห้ามส่งข้อมูลจริง)
+- **เพิ่มเติม B — ฝึกที่บ้านใน BENTO Emulator:** เปิด `https://ide.bentoedge.com` สองแท็บใน Chrome (แต่ละแท็บขึ้นหน้าต่างเลือกบอร์ดเอง ถ้าไม่ขึ้น กด **Welcome**) แท็บแรกคลิกการ์ด **PSoC Edge Eval Kit** กด ✕ แล้ววาง `eva_field_node.py` แท็บที่สองพิมพ์ `reTerminal` ในช่อง **Search boards...** คลิกการ์ด **BENTO RPi (reTerminal)** กด ✕ แล้ววาง `reterminal_panel.py` ทั้งสองไฟล์แก้ `PREFIX` (บรรทัด 34 ไฟล์ Eva · บรรทัด 28 ไฟล์ reTerminal) เป็นคำเดียวกันที่แปลกของตัวเอง (เช่น `"esi-x7q/"`) แล้วกด **▶ Run on Emulator** ทั้งสองแท็บ **ผ่านเมื่อ:** แท็บ reTerminal ขึ้น LIVE และขยับตามลูกบิด POTEN ในแผง Virtual Hardware Console ของแท็บ Eva (ใช้กับ BENTO Emulator เท่านั้น ห้ามส่งข้อมูลจริง)
 - **เพิ่มเติม C — ภาพรวมสายการผลิต:** รัน [`modbus-line-overview`](https://ide.bentoedge.com/?example=modbus-line-overview) บน reTerminal ในโหมด SIM **ผ่านเมื่อ:** บอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC
 
 ## 5. Design Thinking สัปดาห์นี้

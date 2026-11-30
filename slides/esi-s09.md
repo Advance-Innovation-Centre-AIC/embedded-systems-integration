@@ -167,7 +167,7 @@ Embedded Systems Integration · คาบ 9 / 14
 <figure style="margin:0"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อ" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 1</b> ภารกิจแรกที่ Scene ตัดสินว่าผ่าน</figcaption></figure>
 <figure style="margin:0"><img src="img/guide/bs_modbus.webp" alt="ฟาร์มผักกับแผงรีจิสเตอร์ PLC แท็บค่าวัด" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 2</b> ค่าเดียวกันสามที่: การ์ด รีจิสเตอร์ จอ reTerminal</figcaption></figure>
 <figure style="margin:0"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน 13 ข้อ" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 3</b> ผลตรวจมาตรฐาน 13 ข้อ</figcaption></figure>
-<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้หน้าจอแล้ว Generate ใหม่" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 4 + งานรวม</b> ปรับจอใน HMI Studio แล้วยังผ่าน</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้หน้าจอแล้วกด Emulator" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 4 + งานรวม</b> ปรับจอใน HMI Studio แล้วยังผ่าน</figcaption></figure>
 </div>
 
 <div class="timeline">
@@ -558,19 +558,20 @@ def send():
 ## HMI Studio: แก้หน้าจอด้วยการคลิก โค้ดของเรายังอยู่
 
 <div class="anim-in" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
-<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s1.webp" alt="HMI Studio หน้าต่างเริ่มจากแม่แบบ" style="filter:none;border-radius:8px;width:100%;height:150px;object-fit:cover;object-position:0 0"><figcaption><b>Open in HMI Studio</b> เริ่มจากแม่แบบ</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s1.webp" alt="HMI Studio หน้าต่างเริ่มจากแม่แบบ" style="filter:none;border-radius:8px;width:100%;height:150px;object-fit:cover;object-position:0 0"><figcaption>ปุ่ม <b>BENTO HMI Studio</b> เริ่มจากแม่แบบ · ตัวอย่างใช้ <b>Open in HMI Studio</b></figcaption></figure>
 <figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s3.webp" alt="วางวงโค้งบนจอ" style="filter:none;border-radius:8px;width:100%;height:150px;object-fit:cover;object-position:40% 40%"><figcaption>วางวิดเจ็ต ปรับขนาด สีตามโทเคน</figcaption></figure>
 <figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s7.webp" alt="เหตุการณ์ของปุ่ม เมื่อแตะเรียกฟังก์ชันของเรา" style="filter:none;border-radius:8px;width:100%;height:150px;object-fit:cover;object-position:100% 30%"><figcaption>เหตุการณ์ "เมื่อแตะ → เรียกฟังก์ชันของฉัน"</figcaption></figure>
-<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="แก้หน้าจอแล้ว Generate ใหม่ จอใน Emulator เปลี่ยนตาม" style="filter:none;border-radius:8px;width:100%;height:150px;object-fit:cover;object-position:100% 40%"><figcaption><b>Generate</b> ใหม่ จอเปลี่ยน โค้ดของเรายังอยู่</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="แก้หน้าจอแล้วกด Emulator จอใน Emulator เปลี่ยนตาม" style="filter:none;border-radius:8px;width:100%;height:150px;object-fit:cover;object-position:100% 40%"><figcaption>กด <b>Emulator</b> ใน Studio จอเปลี่ยน โค้ดของเรายังอยู่</figcaption></figure>
 </div>
 
 <div class="cols">
 <div>
 
 ```python
-# >>> HMI Studio: screen start
-...   # Studio เขียนส่วนนี้ ห้ามแก้ด้วยมือ
-# <<< HMI Studio: screen end
+PREFIX = "..."      # บรรทัดที่วางจาก Scene อยู่ครบ
+# >>> HMI Studio: edits start
+...   # สิ่งที่แก้ใน Studio: Studio เขียนส่วนนี้ใหม่ทุกครั้ง
+# <<< HMI Studio: edits end
 
 def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอกบรรทัดเครื่องหมาย
     ...
@@ -670,12 +671,13 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 <div class="play">
 <div>
-<div style="overflow:hidden;width:600px;height:430px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/hmi_check_first.webp" alt="รายงานตรวจครั้งแรก ผลรวมยังไม่ผ่าน มีข้อ PASS FAIL และตรวจตอนรัน" style="display:block;max-width:none;width:636px;margin:-24px 0 0 -18px;filter:none"></div>
-<div class="credit">ภาพจาก BENTO Scene · รายงานตรวจครั้งแรกของโปรแกรมตัวอย่างในคู่มือ</div>
+<div class="shot"><img src="img/course/s09-download-py.webp" alt="แถบเครื่องมือแถวที่สองของ BENTO IDE บอร์ด reTerminal: Program to Device, Install BENTO, ไอคอน Download .py เลข 1" style="max-height:80px"></div>
+<div style="overflow:hidden;width:600px;height:330px;border-radius:10px;border:1px solid #cfd8dc;margin-top:8px"><img src="img/guide/hmi_check_first.webp" alt="รายงานตรวจครั้งแรก ผลรวมยังไม่ผ่าน มีข้อ PASS FAIL และตรวจตอนรัน" style="display:block;max-width:none;width:636px;margin:-24px 0 0 -18px;filter:none"></div>
+<div class="credit">บน: BENTO IDE เลข 1 ตรงกับขั้น 1 · ล่าง: ภาพจาก BENTO Scene รายงานตรวจครั้งแรกของโปรแกรมตัวอย่างในคู่มือ</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>BENTO IDE → ตัวอย่างจากกิจกรรม 1 → <b>Download .py</b></span></li>
+<li><span>BENTO IDE → ตัวอย่างจากกิจกรรม 1 → กดไอคอน <b>Download .py</b> (ขวาของ Install BENTO) ได้ <code>main.py</code></span></li>
 <li><span>Scene (ระบบเดียวกัน) → <b>ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…</b> เลือกไฟล์</span></li>
 <li><span>อ่าน 13 แถว แล้วเลือก 2 ข้อที่ PASS หาบรรทัดในโค้ด</span></li>
 </ol>
@@ -691,15 +693,16 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้หน้าจอแล้ว Generate ใหม่"></div>
-<div class="credit">ภาพจาก BENTO IDE · HMI Studio ซ้าย Emulator ขวา (จอในภาพเป็นตัวอย่างในคู่มือ)</div>
+<div class="shot"><img src="img/course/s09-studio-edit.webp" alt="HMI Studio บอร์ด BENTO RPi (reTerminal) จอเครื่องอัด PR-1 เลข 2 ป้ายหัวจอที่เลือก เลข 3 ช่องข้อความในแผงขวา เลข 4 ปุ่ม Emulator บนแถบของ Studio" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO IDE (HMI Studio) เปิด hmi-machine-control-scene-mid · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เลือกการเปลี่ยน 1 อย่างจากประโยคปัญหาคาบ 8</span></li>
-<li><span><b>Open in HMI Studio</b> → แก้ → <b>สร้างโค้ด → ตัวแก้ไข</b> → Program to Device ทดสอบกับเหตุเดิม</span></li>
-<li><span>Download .py → Scene <b>ตรวจอีกไฟล์</b></span></li>
-<li><span><b>Save Project</b> เก็บ <code>.zip</code> ไว้คาบ 10</span></li>
+<li><span>เลือกการเปลี่ยน 1 อย่างจากประโยคปัญหาคาบ 8 · <b>Examples</b> → ตัวอย่างจากกิจกรรม 1 → <b>Open in HMI Studio</b> (จอ 853×480 ขึ้นเอง)</span></li>
+<li><span>คลิกชิ้นที่จะเปลี่ยนบนจอ</span></li>
+<li><span>แก้ที่แผงขวา เช่นช่อง <b>ข้อความ</b> หรือ x y</span></li>
+<li><span>กด <b>Emulator</b> บนแถบของ Studio · บรรทัดที่วางจาก Scene ยังอยู่ · <b>Program to Device</b> ทดสอบกับเหตุเดิม</span></li>
+<li><span>Download .py → Scene <b>ตรวจอีกไฟล์</b> · <b>Save Project</b> เก็บ <code>.zip</code> ไว้คาบ 10</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> มีภาพจอก่อน/หลัง ผลตรวจครั้งที่สองไม่มีข้อไหนแย่ลง และบอกได้ 1 ประโยคว่าแก้เพื่อใคร</div>
 </div>
@@ -813,7 +816,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 | ตัวอย่าง Modbus ค้าง SIM | เปิดเซิร์ฟเวอร์ Modbus + เพิ่ม IP reTerminal แล้วคัดลอก 5 บรรทัดใหม่ |
 | ค่าในรีจิสเตอร์ไม่ตรงการ์ด 10 เท่า | ช่องนั้นเก็บเป็นสิบเท่า หาร 10 |
 | ใส่ 502 แล้วต่อไม่ได้ | Scene ไม่ใช้ 502 ใช้ `PLC_PORT` จากกล่อง 5 บรรทัด (เช่น 5020) |
-| Generate แล้วโค้ดของเราหาย | เขียนนอกบรรทัดเครื่องหมาย Studio |
+| กด Emulator ใน Studio แล้วโค้ดของเราหาย | เลือก "แทนที่ด้วย …" ไป โค้ดเดิมอยู่ใน ประวัติ / History · เขียนนอกช่วง <code># >>> HMI Studio</code> |
 | บอร์ดหลุดตอนส่งคำสั่งใหม่ | หัวข้อคำสั่งของตัวอย่างระดับกลางยังไม่ได้ติ๊กตอนจับคู่ → จับคู่ใหม่ |
 
 <div class="warn">ทุกตัวอย่างในคาบนี้ <b>อ่าน PLC อย่างเดียว</b> ระบบหยุดฉุกเฉินและอินเตอร์ล็อกอยู่ที่ตัวเครื่อง ไม่ย้ายมาเป็นปุ่มบนจอ</div>

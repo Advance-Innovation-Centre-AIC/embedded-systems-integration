@@ -418,7 +418,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 | ถ้า… | ทำแบบนี้ |
 |---|---|
-| Wi-Fi ห้องล่ม | `BROKER = ""` เข้าโหมด SIM สาธิตตรรกะ แล้วเปิดคลิปสำรอง |
+| Wi-Fi ห้องล่ม | ① `BROKER = ""` และ `PLC_HOST = ""` ② Run on Emulator ③ ป้าย SIM สาธิตตรรกะ แล้วเปิดคลิปสำรอง · รัน Emulator ไว้ก่อนถึงคิว |
 | reTerminal ไม่ติด | รันจอเดียวกันใน BENTO Emulator |
 | Eva Kit ไม่ส่ง | ใช้ลูกบิดหรือค่าจำลอง แล้วบอกกรรมการ |
 | แก้สดแล้ว error | กลับ `v_ok` อ่าน error 1 บรรทัด บอกว่าจะแก้อย่างไร |
@@ -427,8 +427,8 @@ Embedded Systems Integration · คาบ 14 / 14
 
 </div>
 <div>
-<div class="shot"><img src="img/guide/ide_export_ide_th_13b_rt_emulator_reterminal_profile.webp" alt="BENTO IDE รันจอ reTerminal ใน BENTO Emulator โปรไฟล์ reTerminal" style="max-height:250px"></div>
-<div class="credit">reTerminal ไม่ติด: รันไฟล์จอเดียวกันใน BENTO Emulator โปรไฟล์ reTerminal · ภาพจาก BENTO IDE</div>
+<div class="shot"><img src="img/course/s14-sim-fallback.webp" alt="BENTO IDE ไฟล์ reTerminal เลข 1 บรรทัด BROKER และ PLC_HOST เป็นค่าว่าง เลข 2 ปุ่ม Run on Emulator เลข 3 ป้าย SIM Set SCENE_IP first บนจอจำลองที่ยังวิ่ง" style="max-height:250px"></div>
+<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator บอร์ด BENTO RPi (reTerminal) · เลขตรงกับแถว Wi-Fi ห้องล่ม · reTerminal ไม่ติดก็รันไฟล์เดียวกันแบบนี้</div>
 </div>
 </div>
 

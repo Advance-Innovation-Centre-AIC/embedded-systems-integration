@@ -692,16 +692,16 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ ปุ่มรับทราบเตือน" style="max-height:230px"></div>
+<div class="shot"><img src="img/course/s10-f1-emu.webp" alt="BENTO Emulator บอร์ด BENTO RPi (reTerminal) เลข 4 ป้าย Eva: ไม่ได้ส่ง ไม่มีลิงก์ ที่ตำแหน่ง EVA_XY และปุ่ม F1 ในแผง Virtual Hardware Console" style="max-height:230px"></div>
 <div style="overflow:hidden;width:540px;height:150px;border-radius:10px;border:1px solid #cfd8dc;margin:.3em auto 0"><img src="img/guide/rb_reterminal_local_04.webp" alt="รายการหัวข้อที่ให้บอร์ดสั่งงานได้ ติ๊กหัวข้อคำสั่ง" style="display:block;max-width:none;width:1200px;margin:-462px 0 0 -330px;filter:none"></div>
-<div class="credit">บน: แบบ ack() ใน <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> (BENTO Emulator) · ล่าง: หัวข้อที่ผู้ควบคุมติ๊กไว้ (<code>gateway/status</code> และคำสั่งของตัวอย่าง) หัวข้อของ Eva ไม่ต้องติ๊ก (BENTO Scene)</div>
+<div class="credit">บน: ไฟล์ link ใน hmi-machine-control-scene-mid บน BENTO Emulator ยังไม่ต่อ broker กด F1 แล้วป้าย Eva ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" (เลข 4 ตรงกับขั้น 4) · ล่าง: หัวข้อที่ผู้ควบคุมติ๊กไว้ (<code>gateway/status</code> และคำสั่งของตัวอย่าง) หัวข้อของ Eva ไม่ต้องติ๊ก (BENTO Scene)</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>โน้ตบุ๊ก Scene: คัดลอก <code>app-template</code> เป็น <code>my-app</code> · แก้ <code>url</code> ของ <code>scene</code> ใน <code>app.js</code> ตามบรรทัด <b>WebSocket:</b> ของแผงต่อบอร์ด · <code>python3 -m http.server 8000</code> (Windows <code>py</code>) · เปิด <code>?mode=scene&amp;prefix=&lt;คำนำหน้า&gt;&amp;device=eva-07&amp;ret=ret-07</code> ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b></span></li>
 <li><span>reTerminal ผู้ควบคุมจากคาบ 8 ต้องติ๊ก <code>gateway/status</code> + คำสั่งของตัวอย่าง (ยังไม่ติ๊ก จับคู่ใหม่)</span></li>
 <li><span>วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_reterminal_eva_link.py" target="_blank"><code>s10_reterminal_eva_link.py</code></a> บนบรรทัดว่างเหนือ <code>while True:</code> ของลูปหลัก (นอกเครื่องหมาย Studio) · แก้ <code>ret-07</code> 3 บรรทัด · เปลี่ยนคีย์แล้วแก้ <code>"level"</code> บรรทัด 41</span></li>
-<li><span>ตั้ง <code>EVA_XY</code> ดูใน Emulator → Program to Device → หมุนลูกบิดถึงอันตราย → กด <b>F1</b> บน reTerminal</span></li>
+<li><span>Run on Emulator: ป้าย Eva อยู่ที่ <code>EVA_XY</code> · กด <b>F1</b> ใน Virtual Hardware Console ป้ายตอบ → Program to Device → หมุนถึงอันตราย → <b>F1</b> บน reTerminal</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ป้าย Eva เปลี่ยนภายใน 5 วินาที · หมุนถึงอันตราย (85 ขึ้นไป) แล้วกด F1 Eva ขึ้น "อันตราย (รับทราบแล้ว)" · แผงข้อความมี <code>out/cmd</code> → <code>cmd</code> → <code>ack</code> → <code>in/ack</code> ที่ <code>id</code> ตรงกัน</div>
 </div>

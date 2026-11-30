@@ -389,17 +389,17 @@ Embedded Systems Integration · คาบ 7 / 14
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น สถานะปกติ 0 เปอร์เซ็นต์ ปุ่มรับทราบ"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank">hmi-ai-machine-vibration</a></div>
+<div class="shot"><img src="img/course/s07-tryit-vibration.webp" alt="บน: ปุ่ม Open in Python ของหน้าต่างตัวอย่าง ล่าง: ปุ่ม Run on Emulator และจอสุขภาพเครื่องจักรบน BENTO Emulator สถานะปกติ 0 เปอร์เซ็นต์ ปุ่มรับทราบ บรรทัดล่างตั้งค่า SCENE_IP ก่อน" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO IDE บนบอร์ด BENTO RPi (reTerminal) · <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank">hmi-ai-machine-vibration</a> · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
-<li><span><b>Welcome</b> เลือก reTerminal → เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> → <b>Open in Python</b> → <b>Run on Emulator</b></span></li>
+<li><span><b>Welcome</b> ค้น <code>reTerminal</code> คลิก <b>BENTO RPi (reTerminal)</b> ปิด ✕ → เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> → <b>Open in Python</b> → <b>Run on Emulator</b></span></li>
 <li><span>มองจอ 3 วินาที แล้วหันหน้าหนี ตอบ: ปกติไหม ต้องทำอะไร</span></li>
 <li><span>ชี้ 4 อย่าง: ป้ายสถานะ · ตัวเลขใหญ่ · คำบอก · ปุ่มรับทราบ</span></li>
 <li><span>จดว่าจอของเราวันนี้จะวางสี่อย่างนี้ตรงไหน</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> คำ "ปกติ" คู่กับไฟเขียว · ตัวเลข % ตัวใหญ่ขวาบน · ปุ่ม <b>รับทราบ</b> · บรรทัดล่างบอกว่ายังไม่ได้ตั้ง SCENE_IP</div>
+<div class="see"><b>ควรเห็น</b> คำ "ปกติ" คู่กับไฟเขียว · ตัวเลข % ตัวใหญ่ขวาบน · ปุ่ม <b>รับทราบ</b> · บรรทัดล่าง <b>ตั้งค่า SCENE_IP ก่อน</b> (reTerminal ไม่มี Edge AI จอจึงขึ้น "ไม่มีโมดูล edge_ai ในบอร์ดนี้" และค้างที่ 0 %)</div>
 </div>
 </div>
 
@@ -671,21 +671,36 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
-## กิจกรรม 4 จอของฉันจาก HMI Studio
+## กิจกรรม 4 (1/2) · ออกแบบจอใน HMI Studio
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/guide/ide_first-project_shots_studio-s1.webp" alt="HMI Studio กล่องเริ่มจากแม่แบบ การ์ดเริ่มจากจอว่าง พื้นสีจอ ตาราง 8 px" style="max-height:220px"></div>
-<div class="shot"><div style="overflow:hidden;border-radius:10px;height:220px;border:1px solid #cfd8dc"><img src="img/guide/ide_first-project_shots_studio-s8.webp" alt="HMI Studio แผงเหตุการณ์ของหน้าจอ เรียกฟังก์ชันของฉัน listen" style="width:200%;max-width:none;margin:-36px 0 0 -100%;border:0;border-radius:0;filter:none"></div></div>
-<div class="credit">ภาพจาก BENTO IDE (คู่มือ BENTO Scene บนบอร์ด TESAIoT Dev Kit) · บน: กล่อง เริ่มจากแม่แบบ การ์ด เริ่มจากจอว่าง · ล่าง: เหตุการณ์ของหน้าจอ เรียกฟังก์ชันของฉัน (ในภาพชื่อ listen)</div>
+<div class="shot"><img src="img/course/s07-studio-design.webp" alt="บน: Welcome ช่องค้นหา reTerminal การ์ด BENTO RPi (reTerminal) ปุ่ม BENTO HMI Studio การ์ดเริ่มจากจอว่าง ล่าง: แถบวิดเจ็ต ช่องชื่อตัวแปร tag แท็บเหตุการณ์ เรียกฟังก์ชันของฉัน on_tap และเหตุการณ์ของหน้าจอ ทุก 1 วินาที" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO IDE + HMI Studio บนบอร์ด BENTO RPi (reTerminal) · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เก็บสำเนา <code>reterminal_panel.py</code> ในโปรแกรมแก้ข้อความ · <b>Welcome</b> เลือก reTerminal → ปุ่ม <b>BENTO HMI Studio</b> → <b>เริ่มจากจอว่าง</b></span></li>
-<li><span>วางวิดเจ็ต <b>ชื่อตัวแปร</b> ตรงไฟล์คาบ 6: <code>tag gauge pct state lamp word btn seen note</code></span></li>
-<li><span><b>เหตุการณ์</b>: <code>btn</code> เมื่อแตะ → <code>on_tap</code> · หน้าจอ (Esc): เริ่ม <code>on_start</code> · ทุก 0.1 วิ <code>on_listen</code> · ทุก 1 วิ <code>on_tick</code> (<b>เรียกฟังก์ชันของฉัน</b>)</span></li>
-<li><span>ชุดสี + กลางวัน/กลางคืน → <b>สร้างโค้ด → ตัวแก้ไข</b></span></li>
-<li><span>วางส่วนของเราเหนือ <code>screen start</code> · แทนฟังก์ชันว่าง <code>on_*</code> ใต้ <code>screen end</code> → Program to Device → <b>Save Project</b></span></li>
+<li><span>เก็บสำเนา <code>reterminal_panel.py</code> ในโปรแกรมแก้ข้อความ · <b>Welcome</b> ค้น <code>reTerminal</code> คลิก <b>BENTO RPi (reTerminal)</b> ปิด ✕ → <b>BENTO HMI Studio</b> → <b>เริ่มจากจอว่าง</b></span></li>
+<li><span><b>วิดเจ็ต</b> (แถบซ้าย) วางชิ้น แล้วตั้ง <b>ชื่อตัวแปร</b> (แท็บ <b>ออกแบบ</b>) ตรงไฟล์คาบ 6: <code>tag gauge pct state lamp word btn seen note</code></span></li>
+<li><span><b>เหตุการณ์</b>: <code>btn</code> <b>เมื่อแตะ</b> → <b>เรียกฟังก์ชันของฉัน</b> <code>on_tap</code> · คลิกนอกจอ: <b>+ เมื่อ เริ่ม</b> <code>on_start</code> · <b>+ เมื่อ ทุก 1 วินาที</b> แก้เป็น 0.1 <code>on_listen</code> · อีกอันคง 1 <code>on_tick</code></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ช่อง <b>เจ้าของเหตุการณ์</b> ใต้จอมี 4 แถว: btn · เมื่อแตะ · หน้าจอ · เมื่อเริ่ม · ทุก 0.1 วินาที · ทุก 1 วินาที</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 (2/2) · ส่งโค้ดลงตัวแก้ไข แล้วเติมส่วนของเรา
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s07-studio-code.webp" alt="บน: ปุ่ม Emulator ของ Studio และกล่องตัวแก้ไขมีโค้ดอยู่แล้ว ปุ่มแทนที่ทั้งโปรแกรม ล่าง: ตัวแก้ไขที่วางส่วนของเราเหนือบรรทัด screen start ปุ่ม Program to Device และฟังก์ชัน on_start on_listen on_tick ใต้ screen end" style="max-height:440px"></div>
+<div class="credit">ภาพจาก BENTO IDE + HMI Studio บนบอร์ด BENTO RPi (reTerminal) · เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 3">
+<li><span>ปุ่ม <b>Emulator</b> ที่แถบของ Studio → <b>แทนที่ทั้งโปรแกรม</b> → ✕ ปิด Studio กลับไปที่ตัวแก้ไข</span></li>
+<li><span>บรรทัด 1 กด Enter 3 ครั้ง · วางบรรทัด 15–66 ที่บรรทัด 1 · วางบรรทัด 102–188 ที่บรรทัดว่างติดเหนือ <code>screen start</code> · แทนฟังก์ชันว่าง <code>on_*</code> ใต้ <code>screen end</code> → <b>Program to Device</b> → <b>Save Project</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> โค้ดมี <code># &gt;&gt;&gt; HMI Studio: screen start</code> จอรับค่า LIVE จาก Eva แตะปุ่มแล้ว Eva ได้คำรับทราบ และมีไฟล์ .zip</div>
 </div>
@@ -695,12 +710,12 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
-## หลัง Generate: วางอะไรไว้ตรงไหน
+## หลังแทนที่ทั้งโปรแกรม: วางอะไรไว้ตรงไหน
 
 <div class="cols">
 <div class="c55">
 <div class="fig">
-<svg viewBox="0 0 600 432" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ไฟล์หลังสร้างโค้ด ส่วนของเราอยู่บนสุดเหนือ screen start ตามด้วยบล็อกหน้าจอ ฟังก์ชันว่างที่ Studio สร้างให้เราเติม บล็อกเหตุการณ์ และลูป while True">
+<svg viewBox="0 0 600 432" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ไฟล์หลังแทนที่ทั้งโปรแกรม ส่วนของเราอยู่บนสุดเหนือ screen start ตามด้วยบล็อกหน้าจอ ฟังก์ชันว่างที่ Studio สร้างให้เราเติม บล็อกเหตุการณ์ และลูป while True">
 <rect x="10" y="10" width="580" height="118" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/>
 <text x="26" y="38" font-size="18" font-weight="700" fill="#1565c0">ของเรา (วางเหนือ screen start)</text>
 <g font-size="15" font-family="monospace" fill="#0d47a1"><text x="26" y="64">import · 1) ตั้งค่า 2) ฮาร์ดแวร์ 3) ลอจิกตัดสินใจ</text><text x="26" y="88">V  L  link  check_link  listen</text><text x="26" y="112">simulate  acknowledge  draw</text></g>
@@ -724,7 +739,7 @@ words, colour = judge(V["level"], fresh)
 | `on_tick(e)` | `check_link()` · หลุดแล้ว `link()` ใหม่ทุก 10 วินาที · `simulate()` เมื่อยังไม่ LIVE · `draw()` |
 | `on_tap(e)` | `acknowledge()` |
 
-<div class="warn">ถ้าส่วนตั้งค่าหายหลัง Generate แปลว่าเราวางไว้ <b>ใน</b> เครื่องหมาย ให้ย้ายขึ้นไปเหนือ <code>screen start</code></div>
+<div class="warn">ถ้าส่วนตั้งค่าหายหลังส่งโค้ดจาก Studio อีกครั้ง แปลว่าเราวางไว้ <b>ใน</b> เครื่องหมาย ให้ย้ายขึ้นไปเหนือ <code>screen start</code></div>
 
 <div class="tip">ใช้ <code>ui.Led</code> แทนแผ่นสี? แก้ใน <code>draw()</code> เช่น <code>lamp.value(1)</code></div>
 
@@ -917,8 +932,8 @@ words, colour = judge(V["level"], fresh)
 | Crazy 8s คิดไม่ออกเกิน 4 ช่อง | เปลี่ยนคนหน้างาน แล้วถามว่า "เขาอยากรู้อะไรเป็นอย่างแรก" |
 | ไอเดียต้องใช้เซนเซอร์ที่ Eva ไม่มี | ใช้ลูกบิดแทน บอกบนจอว่าเป็นค่าแทน จดเซนเซอร์จริงไว้ใน "ไว้ทีหลัง" |
 | แก้ `read_field()` แล้ว Eva ส่งไม่ออก | เกิน 255 ไบต์ หรือ `json.dumps` เจอค่าแปลก · ปัดทศนิยม ย่อชื่อคีย์ |
-| จอจาก Studio ไม่ขยับ | ชื่อวิดเจ็ตไม่ตรงฟังก์ชัน · ยังไม่ได้ตั้ง "ทุก N วินาที" ของหน้าจอ |
-| Generate แล้วส่วนตั้งค่าของเราหาย | ส่วนของเราต้องอยู่ **นอก** เครื่องหมาย เหนือ `screen start` |
+| จอจาก Studio ไม่ขยับ | ชื่อวิดเจ็ตไม่ตรงฟังก์ชัน · ยังไม่ได้ตั้ง "ทุก … วินาที" ของหน้าจอ (ช่องเจ้าของเหตุการณ์ต้องมี 4 แถว) |
+| ส่งโค้ดจาก Studio แล้วส่วนตั้งค่าของเราหาย | ส่วนของเราต้องอยู่ **นอก** เครื่องหมาย เหนือ `screen start` |
 | broker สาธารณะไม่ตอบเป็นพัก ๆ | `SEND_MS` อย่าต่ำกว่า 1000 · ส่งเมื่อเปลี่ยน + ส่งว่ายังอยู่ |
 
 ---
