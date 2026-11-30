@@ -3,7 +3,7 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html)"
+header: "[หน้าหลักคอร์ส](../index.html#s08)"
 title: "คาบ 08 เป็นผู้ใช้ BENTO Scene · Embedded Systems Integration"
 ---
 

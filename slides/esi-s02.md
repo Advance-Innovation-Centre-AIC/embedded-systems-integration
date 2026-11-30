@@ -3,7 +3,7 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html)"
+header: "[หน้าหลักคอร์ส](../index.html#s02)"
 title: "คาบ 02 Eva Kit รู้สึกได้ · Embedded Systems Integration"
 ---
 

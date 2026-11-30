@@ -3,7 +3,7 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html)"
+header: "[หน้าหลักคอร์ส](../index.html#s12)"
 title: "คาบ 12 สปรินต์ MVP + ให้ผู้ใช้ลอง · Embedded Systems Integration"
 ---
 
