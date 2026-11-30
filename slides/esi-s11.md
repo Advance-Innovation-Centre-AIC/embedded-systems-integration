@@ -308,6 +308,22 @@ Embedded Systems Integration · คาบ 11 / 14
 
 ---
 
+<!-- video:pabKK_ZYI40 -->
+## ดูวิดีโอ · MQTT vs. WebSockets for IoT
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/pabKK_ZYI40" title="MQTT vs. WebSockets for IoT" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>MQTT vs. WebSockets for IoT</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=pabKK_ZYI40" target="_blank" rel="noopener">youtube.com/watch?v=pabKK_ZYI40</a></p>
+<p><b>ดูอะไร:</b> แยกให้ออกว่า WebSocket คือทางเชื่อม ส่วน MQTT คือภาษาที่คุยกันบนทางนั้น</p>
+<p><b>ดูแล้วตอบ:</b> ทำไมเบราว์เซอร์ต่อ broker ด้วย MQTT ธรรมดาไม่ได้ ต้องผ่าน WebSocket</p>
+</div>
+</div>
+
+---
+
+<!-- /video:pabKK_ZYI40 -->
+
 ## ลองเล่น · อ่านพอร์ต WebSocket และช่อง "เว็บ" จาก Scene
 
 <div class="play">
@@ -439,6 +455,22 @@ Embedded Systems Integration · คาบ 11 / 14
 <div class="credit">แนวคิด "ส่งว่ายังอยู่" จากคอร์ส Smart Farm คาบพิเศษ · ทำงานด้วย <code>drawAge()</code> ในแม่แบบ ทุก 1 วินาที</div>
 
 ---
+
+<!-- video:cTtc90jCULU -->
+## ดูวิดีโอ · Usability Heuristic 1: Visibility of System Status
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/cTtc90jCULU" title="Usability Heuristic 1: Visibility of System Status" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Usability Heuristic 1: Visibility of System Status</b><br>ช่อง NNgroup · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=cTtc90jCULU" target="_blank" rel="noopener">youtube.com/watch?v=cTtc90jCULU</a></p>
+<p><b>ดูอะไร:</b> ดูว่าระบบที่ดีบอกผู้ใช้เสมอว่าตอนนี้เกิดอะไรขึ้น</p>
+<p><b>ดูแล้วตอบ:</b> ถ้าค่าบนแอปค้างมา 10 นาที แอปเราบอกผู้ใช้อย่างไรว่าค่านี้เก่าแล้ว</p>
+</div>
+</div>
+
+---
+
+<!-- /video:cTtc90jCULU -->
 
 ## ลองเล่น · ผู้รับได้แค่ความเงียบ
 
@@ -840,36 +872,8 @@ clearTimeout(S.pending.timer);
 
 ---
 
-<!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 11 · คลิปลงมือ
-
-<div class="clip"><b>โจทย์</b> Mobile App ของผู้จัดการ: แอปของคุณเห็นค่าจริงจาก Eva Kit บอกได้เมื่อค่าเก่า และส่งคำสั่งรับทราบ 1 รอบจน ack กลับมา เล่าว่าคุณเลือกโหมดไหนเพราะอะไร และ topic แต่ละตัวที่แอปใช้ ใครส่ง ใครรับ · 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 12</div>
-
-<div class="cols">
-<div>
-
-<div class="cards clipcards anim-in" style="grid-template-columns:repeat(2,1fr)">
-<div class="card" style="background:#124e78"><b>① ทำอะไรให้รันได้</b>บน BENTO Emulator บนบอร์ด หรือใน Scene ให้เพื่อนเห็นผลที่ได้</div>
-<div class="card" style="background:#6a1b9a"><b>② คิดอย่างไร</b>ทำไมเลือกทางนี้ และลองอะไรก่อน</div>
-<div class="card" style="background:#00695c"><b>③ ติดตรงไหน</b>อาการที่เห็นจริง เช่น ข้อความบนจอหรือใน TERMINAL</div>
-<div class="card" style="background:#bf360c"><b>④ แก้อย่างไร</b>ลองอะไรแล้วอะไรได้ผล ครั้งหน้าจะทำอย่างไร</div>
-</div>
-
-</div>
-<div class="c40">
-<div class="shot"><img src="img/course/app-acked.webp" alt="แอปบนมือถือบอกว่าบอร์ดรับคำสั่งหมายเลข 1 แล้ว" style="max-height:250px;background:#fff"></div>
-<div class="credit">ภาพตัวอย่าง: คำสั่งรับทราบได้ ack กลับมา</div>
-</div>
-</div>
-
-<div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
-
----
-
-<!-- clip:end -->
-
-<!-- videos:begin -->
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
+<!-- video:sFsRylCQblw -->
+## ดูวิดีโอ · Progressive Web Apps in 100 Seconds // Build a PWA from Scratch
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/sFsRylCQblw" title="Progressive Web Apps in 100 Seconds // Build a PWA from Scratch" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -879,31 +883,29 @@ clearTimeout(S.pending.timer);
 <p><b>ดูแล้วตอบ:</b> แอปผู้จัดการของเราต้องมีอะไรบ้าง จึงจะเพิ่มลงหน้าจอโทรศัพท์ได้เหมือนแอปทั่วไป</p>
 </div>
 </div>
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/pabKK_ZYI40" title="MQTT vs. WebSockets for IoT" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>MQTT vs. WebSockets for IoT</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=pabKK_ZYI40" target="_blank" rel="noopener">youtube.com/watch?v=pabKK_ZYI40</a></p>
-<p><b>ดูอะไร:</b> แยกให้ออกว่า WebSocket คือทางเชื่อม ส่วน MQTT คือภาษาที่คุยกันบนทางนั้น</p>
-<p><b>ดูแล้วตอบ:</b> ทำไมเบราว์เซอร์ต่อ broker ด้วย MQTT ธรรมดาไม่ได้ ต้องผ่าน WebSocket</p>
-</div>
-</div>
 
 ---
 
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (2/2)
+<!-- /video:sFsRylCQblw -->
 
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/cTtc90jCULU" title="Usability Heuristic 1: Visibility of System Status" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Usability Heuristic 1: Visibility of System Status</b><br>ช่อง NNgroup · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=cTtc90jCULU" target="_blank" rel="noopener">youtube.com/watch?v=cTtc90jCULU</a></p>
-<p><b>ดูอะไร:</b> ดูว่าระบบที่ดีบอกผู้ใช้เสมอว่าตอนนี้เกิดอะไรขึ้น</p>
-<p><b>ดูแล้วตอบ:</b> ถ้าค่าบนแอปค้างมา 10 นาที แอปเราบอกผู้ใช้อย่างไรว่าค่านี้เก่าแล้ว</p>
+<!-- clip:begin -->
+## คลิปประจำสัปดาห์ที่ 11 · คลิปความรู้
+
+<div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 12 · รวมคุณ 2–3 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
+
+<div class="cards clipcards anim-in" style="grid-template-columns:repeat(5,1fr)">
+<div class="card" style="background:#124e78"><b>a1 · แอปเป็นผู้รับอีกคนของ broker: MQTT ผ่าน WebSocket</b>ทำไมเบราว์เซอร์ต่อ MQTT ตรง ๆ ไม่ได้ ต้องผ่าน WebSocket และพอร์ต WebSocket ของ Scene หาได้จากตรงไหน<span class="where">อ่านที่ สไลด์ "แอปก็เป็นแค่ผู้รับอีกคนของ broker เดียวกัน"</span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · เบราว์เซอร์ต่อได้ 4 ทาง ใครอ่านได้บ้าง</b>สี่ทางต่อต่างกันอย่างไร ทำไมยิ่งไกลยิ่งมีคนอ่านได้มาก และทำไมมือถือผ่านสะพานอ่านได้อย่างเดียว<span class="where">อ่านที่ สไลด์ "เบราว์เซอร์ต่อได้ 4 ทาง ยิ่งไกล ยิ่งมีคนอ่านได้มาก"</span></div>
+<div class="card" style="background:#00695c"><b>a3 · JSON จากเน็ต: ตรวจก่อนใช้ทุกครั้ง</b>ข้อความที่มาจากเครือข่ายผิดได้แบบไหนบ้าง และแอปควรตรวจอะไรก่อนเอาค่าไปแสดง<span class="where">อ่านที่ สไลด์ "JSON จากเน็ต ตรวจก่อนใช้ทุกครั้ง"</span></div>
+<div class="card" style="background:#bf360c"><b>a4 · ค่าเก่าต้องดูออกว่าเก่า</b>ทำไมเลขที่ค้างอยู่ 10 นาทีอันตราย แอปนับความเงียบอย่างไร และควรแสดงอะไรเมื่อข้อมูลขาด<span class="where">อ่านที่ สไลด์ "ค่าเก่าต้องดูออกว่าเก่า: แอปนับความเงียบเอง"</span></div>
+<div class="card" style="background:#455a64"><b>a5 · คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ</b>คำสั่งเดียวมีผลได้สามแบบอะไรบ้าง ทำไมต้องรอคำยืนยัน และระบบจริงขีดเส้นไว้อย่างไรว่ามือถือสั่งอะไรได้<span class="where">อ่านที่ สไลด์ "คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ" และ "สั่งอะไรได้จากมือถือ"</span></div>
 </div>
-</div>
+
+<div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
 
 ---
 
-<!-- videos:end -->
+<!-- clip:end -->
 
 ## สรุปท้ายคาบ (5 นาที)
 

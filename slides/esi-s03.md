@@ -244,6 +244,22 @@ Embedded Systems Integration · คาบ 3 / 14
 
 ---
 
+<!-- video:Y1qwcPqxkp0 -->
+## ดูวิดีโอ · What is TinyML?
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/Y1qwcPqxkp0" title="What is TinyML?" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>What is TinyML?</b><br>ช่อง Arm® · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=Y1qwcPqxkp0" target="_blank" rel="noopener">youtube.com/watch?v=Y1qwcPqxkp0</a></p>
+<p><b>ดูอะไร:</b> ดูว่าโมเดลเล็กพอจะรันบนไมโครคอนโทรลเลอร์ และตัดสินใจได้โดยไม่ต้องส่งข้อมูลดิบขึ้นเน็ต</p>
+<p><b>ดูแล้วตอบ:</b> ทำไมการตัดสินที่บอร์ดจึงช่วยเรื่องความเป็นส่วนตัวในห้องผู้สูงอายุ</p>
+</div>
+</div>
+
+---
+
+<!-- /video:Y1qwcPqxkp0 -->
+
 <!-- _class: sec -->
 
 <div class="when">0:20 – 0:50 · โค้ชสาธิต + ลองเล่น</div>
@@ -473,6 +489,22 @@ Embedded Systems Integration · คาบ 3 / 14
 
 ---
 
+<!-- video:u3LdI00902o -->
+## ดูวิดีโอ · Understanding Thresholds in Machine Learning
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/u3LdI00902o" title="Understanding Thresholds in Machine Learning" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Understanding Thresholds in Machine Learning</b><br>ช่อง Science Buddies · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=u3LdI00902o" target="_blank" rel="noopener">youtube.com/watch?v=u3LdI00902o</a></p>
+<p><b>ดูอะไร:</b> สังเกตว่าการขยับเกณฑ์ความมั่นใจ ทำให้จับผิดน้อยลงแต่พลาดของจริงมากขึ้น</p>
+<p><b>ดูแล้วตอบ:</b> ถ้าโมเดลตอบว่าใช่ด้วยความมั่นใจ 0.55 เราควรตอบว่าใช่ ไม่ใช่ หรือไม่แน่ใจ และเพราะอะไร</p>
+</div>
+</div>
+
+---
+
+<!-- /video:u3LdI00902o -->
+
 ## ลองเล่น · หา K, N และ DEF_TH ในจอนับเสียงไอ
 
 <div class="play">
@@ -557,6 +589,22 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 <div class="credit">ภาพจาก BENTO Emulator</div>
 
 ---
+
+<!-- video:BApzsgq32mM -->
+## ดูวิดีโอ · How to Use Machine Learning for Predictive Maintenance
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/BApzsgq32mM" title="How to Use Machine Learning for Predictive Maintenance" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>How to Use Machine Learning for Predictive Maintenance</b><br>ช่อง RealPars · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=BApzsgq32mM" target="_blank" rel="noopener">youtube.com/watch?v=BApzsgq32mM</a></p>
+<p><b>ดูอะไร:</b> ดูว่าเครื่องจักรที่เริ่มเสียจะสั่นต่างจากเส้นฐานของตอนปกติ</p>
+<p><b>ดูแล้วตอบ:</b> บนบอร์ดของเรา เราจะเก็บเส้นฐานของการสั่นตอนปกติอย่างไร ก่อนตัดสินว่าผิดปกติ</p>
+</div>
+</div>
+
+---
+
+<!-- /video:BApzsgq32mM -->
 
 ## แลกกัน: ยืนยันมาก ตอบช้า · ทดสอบด้วยตาราง ไม่ใช่ความรู้สึก
 
@@ -887,13 +935,13 @@ def gate(history, enter_at, confirm_at):
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 3 · คลิปความรู้
 
-<div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 4 · เพื่อน 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
+<div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 4 · รวมคุณ 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in">
-<div class="card" style="background:#124e78"><b>a1 · AI ในบอร์ดตอบเป็นคลาสกับคะแนน</b>โมเดลในบอร์ดส่งอะไรออกมาทุกรอบ คะแนนต่างจากความดังอย่างไร และทำไมคะแนนสูงครั้งเดียวยังไม่ใช่เหตุการณ์<span class="where">อ่านที่ สไลด์ "หัวใจของโค้ด: เรียกโมเดลในบอร์ด สี่คำสั่ง" · <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a></span></div>
-<div class="card" style="background:#6a1b9a"><b>a2 · ประตูความมั่นใจ: ใช่ ไม่แน่ใจ ไม่ใช่</b>คะแนนต้องถึง confirm กี่ครั้งใน N ผลล่าสุดถึงตอบว่าใช่ ช่วงไหนตอบไม่แน่ใจ และหน้างานของคุณควรทำอะไรตอนที่ AI ไม่แน่ใจ<span class="where">อ่านที่ สไลด์ "ประตูความมั่นใจ" · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py" target="_blank"><code>s03_confidence_gate.py</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a></span></div>
+<div class="card" style="background:#124e78"><b>a1 · AI ในบอร์ดตอบเป็นคลาสกับคะแนน</b>โมเดลในบอร์ดส่งอะไรออกมาทุกรอบ คะแนนต่างจากความดังอย่างไร และทำไมคะแนนสูงครั้งเดียวยังไม่ใช่เหตุการณ์<span class="where">อ่านที่ สไลด์ "หัวใจของโค้ด: เรียกโมเดลในบอร์ด สี่คำสั่ง" · <code>hmi-ai-cough-monitor</code></span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · ประตูความมั่นใจ: ใช่ ไม่แน่ใจ ไม่ใช่</b>คะแนนต้องถึง confirm กี่ครั้งใน N ผลล่าสุดถึงตอบว่าใช่ ช่วงไหนตอบไม่แน่ใจ และหน้างานของคุณควรทำอะไรตอนที่ AI ไม่แน่ใจ<span class="where">อ่านที่ สไลด์ "ประตูความมั่นใจ" · <code>s03_confidence_gate.py</code> · <code>hmi-ai-gesture-lamp</code></span></div>
 <div class="card" style="background:#00695c"><b>a3 · ยืนยันมาก ตอบช้า: ทดสอบด้วยตาราง</b>ตาราง 20 ครั้งแยกจับได้ พลาด และเตือนผิดอย่างไร หน้างานของคุณพลาดกับเตือนผิดอันไหนแพงกว่า และเลือก K, N จากตัวเลขอย่างไร<span class="where">อ่านที่ สไลด์ "แลกกัน: ยืนยันมาก ตอบช้า" · ใบงาน กิจกรรม 3 และงานรวม</span></div>
-<div class="card" style="background:#bf360c"><b>a4 · อะไรออกจากบอร์ด: Edge AI กับความเป็นส่วนตัว</b>ทำไมเสียงดิบกับค่า IMU ดิบอยู่ในบอร์ด ส่งออกแค่ชื่อคลาสกับคะแนน และชี้ในโค้ดได้อย่างไรว่าอะไรออกไปบ้าง<span class="where">อ่านที่ สไลด์ "อะไรออกจากบอร์ด" · ฟังก์ชัน ai_payload() ใน <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a></span></div>
+<div class="card" style="background:#bf360c"><b>a4 · อะไรออกจากบอร์ด: Edge AI กับความเป็นส่วนตัว</b>ทำไมเสียงดิบกับค่า IMU ดิบอยู่ในบอร์ด ส่งออกแค่ชื่อคลาสกับคะแนน และชี้ในโค้ดได้อย่างไรว่าอะไรออกไปบ้าง<span class="where">อ่านที่ สไลด์ "อะไรออกจากบอร์ด" · ฟังก์ชัน ai_payload() ใน <code>hmi-ai-cough-monitor</code></span></div>
 </div>
 
 <div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
@@ -901,43 +949,6 @@ def gate(history, enter_at, confirm_at):
 ---
 
 <!-- clip:end -->
-
-<!-- videos:begin -->
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/Y1qwcPqxkp0" title="What is TinyML?" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>What is TinyML?</b><br>ช่อง Arm® · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=Y1qwcPqxkp0" target="_blank" rel="noopener">youtube.com/watch?v=Y1qwcPqxkp0</a></p>
-<p><b>ดูอะไร:</b> ดูว่าโมเดลเล็กพอจะรันบนไมโครคอนโทรลเลอร์ และตัดสินใจได้โดยไม่ต้องส่งข้อมูลดิบขึ้นเน็ต</p>
-<p><b>ดูแล้วตอบ:</b> ทำไมการตัดสินที่บอร์ดจึงช่วยเรื่องความเป็นส่วนตัวในห้องผู้สูงอายุ</p>
-</div>
-</div>
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/u3LdI00902o" title="Understanding Thresholds in Machine Learning" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Understanding Thresholds in Machine Learning</b><br>ช่อง Science Buddies · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=u3LdI00902o" target="_blank" rel="noopener">youtube.com/watch?v=u3LdI00902o</a></p>
-<p><b>ดูอะไร:</b> สังเกตว่าการขยับเกณฑ์ความมั่นใจ ทำให้จับผิดน้อยลงแต่พลาดของจริงมากขึ้น</p>
-<p><b>ดูแล้วตอบ:</b> ถ้าโมเดลตอบว่าใช่ด้วยความมั่นใจ 0.55 เราควรตอบว่าใช่ ไม่ใช่ หรือไม่แน่ใจ และเพราะอะไร</p>
-</div>
-</div>
-
----
-
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (2/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/BApzsgq32mM" title="How to Use Machine Learning for Predictive Maintenance" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>How to Use Machine Learning for Predictive Maintenance</b><br>ช่อง RealPars · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=BApzsgq32mM" target="_blank" rel="noopener">youtube.com/watch?v=BApzsgq32mM</a></p>
-<p><b>ดูอะไร:</b> ดูว่าเครื่องจักรที่เริ่มเสียจะสั่นต่างจากเส้นฐานของตอนปกติ</p>
-<p><b>ดูแล้วตอบ:</b> บนบอร์ดของเรา เราจะเก็บเส้นฐานของการสั่นตอนปกติอย่างไร ก่อนตัดสินว่าผิดปกติ</p>
-</div>
-</div>
-
----
-
-<!-- videos:end -->
 
 ## สรุปท้ายคาบ (5 นาที)
 

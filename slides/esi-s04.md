@@ -305,6 +305,22 @@ Embedded Systems Integration · คาบ 4 / 14
 
 ---
 
+<!-- video:Ct5s4gXefn4 -->
+## ดูวิดีโอ · MQTT Retained messages | MQTT Essentials Part 9
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/Ct5s4gXefn4" title="MQTT Retained messages | MQTT Essentials Part 9" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>MQTT Retained messages | MQTT Essentials Part 9</b><br>ช่อง HiveMQ · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=Ct5s4gXefn4" target="_blank" rel="noopener">youtube.com/watch?v=Ct5s4gXefn4</a></p>
+<p><b>ดูอะไร:</b> สังเกตว่าผู้รับที่เพิ่งต่อเข้ามา ได้ค่าล่าสุดทันทีโดยไม่ต้องรอรอบถัดไป</p>
+<p><b>ดูแล้วตอบ:</b> หัวข้อไหนในระบบเราควรตั้ง retain และหัวข้อไหนไม่ควร</p>
+</div>
+</div>
+
+---
+
+<!-- /video:Ct5s4gXefn4 -->
+
 ## ลองเล่น · ผู้รับไม่รู้ว่าผู้ส่งเงียบไป
 
 <div class="play">
@@ -406,6 +422,22 @@ Embedded Systems Integration · คาบ 4 / 14
 
 ---
 
+<!-- video:hvhtJORsE5Y -->
+## ดูวิดีโอ · MQTT QoS - Quality of Service | MQTT Essentials Part 7
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/hvhtJORsE5Y" title="MQTT QoS - Quality of Service | MQTT Essentials Part 7" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>MQTT QoS - Quality of Service | MQTT Essentials Part 7</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=hvhtJORsE5Y" target="_blank" rel="noopener">youtube.com/watch?v=hvhtJORsE5Y</a></p>
+<p><b>ดูอะไร:</b> ดูความต่างของ QoS 0, 1, 2 ว่าแต่ละระดับรับประกันอะไร และแลกกับอะไร</p>
+<p><b>ดูแล้วตอบ:</b> ข้อความสั่งหยุดปั๊มควรใช้ QoS ระดับไหน และข้อความค่าอุณหภูมิทุกวินาทีควรใช้ระดับไหน</p>
+</div>
+</div>
+
+---
+
+<!-- /video:hvhtJORsE5Y -->
+
 ## ลองเล่น · heartbeat กับ alert เดินคนละ timer
 
 <div class="play">
@@ -474,6 +506,22 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ท่อสองแบบ) · คู่มือ BENTO Scene พื้นฐานที่ 8</div>
 
 ---
+
+<!-- video:j9QmMEWmcfo -->
+## ดูวิดีโอ · SSL, TLS, HTTPS Explained
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/j9QmMEWmcfo" title="SSL, TLS, HTTPS Explained" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>SSL, TLS, HTTPS Explained</b><br>ช่อง ByteByteGo · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=j9QmMEWmcfo" target="_blank" rel="noopener">youtube.com/watch?v=j9QmMEWmcfo</a></p>
+<p><b>ดูอะไร:</b> ดูขั้นตอนที่ใบรับรองและ CA ช่วยยืนยันว่าเราคุยกับเซิร์ฟเวอร์ตัวจริง</p>
+<p><b>ดูแล้วตอบ:</b> ตอนบอร์ดต่อ MQTTs กับ broker บอร์ดเช็กอะไรก่อนจะเชื่อว่าเป็น broker ตัวจริง</p>
+</div>
+</div>
+
+---
+
+<!-- /video:j9QmMEWmcfo -->
 
 ## ของจริง: คำสั่งเดียวกัน ดักได้จากสองพอร์ต
 
@@ -926,12 +974,12 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 4 · คลิปความรู้
 
-<div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 5 · เพื่อน 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
+<div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 5 · รวมคุณ 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in">
-<div class="card" style="background:#124e78"><b>a1 · ตั้งชื่อ topic และ payload JSON</b>broker ส่งต่อตามชื่อ topic อย่างไร ชื่อแบบ ราก/อุปกรณ์/ชนิด ช่วยอะไร และทำไม payload ควรเล็ก คงที่ มีหน่วย และมีชื่ออุปกรณ์<span class="where">อ่านที่ สไลด์ "broker ส่งต่อตามชื่อ topic" และ "JSON: topic บอกว่าเรื่องอะไร" · <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> · <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a></span></div>
+<div class="card" style="background:#124e78"><b>a1 · ตั้งชื่อ topic และ payload JSON</b>broker ส่งต่อตามชื่อ topic อย่างไร ชื่อแบบ ราก/อุปกรณ์/ชนิด ช่วยอะไร และทำไม payload ควรเล็ก คงที่ มีหน่วย และมีชื่ออุปกรณ์<span class="where">อ่านที่ สไลด์ "broker ส่งต่อตามชื่อ topic" และ "JSON: topic บอกว่าเรื่องอะไร" · <code>aiot-s10-01-topic-design</code> · <code>aiot-s10-02-payload-shape</code></span></div>
 <div class="card" style="background:#6a1b9a"><b>a2 · publish, subscribe และ retained</b>ผู้รับได้ข้อความเมื่อไร ทำไมคนที่ subscribe ทีหลังไม่เห็นข้อความเก่า และทำไม retained ใช้กับสถานะได้ แต่ห้ามใช้กับคำสั่ง<span class="where">อ่านที่ สไลด์ "publish ส่งเข้า topic" · ใบงานคาบ 0 พื้นฐานที่ 2</span></div>
-<div class="card" style="background:#00695c"><b>a3 · ส่งแล้วไม่ได้แปลว่าถึง</b>ทำไม publish() คืน True แต่ข้อความอาจไม่ถึง QoS 0 สัญญาอะไรกับเรา และทำไมคำสั่งต้องรอคำตอบกลับก่อนเชื่อว่าสำเร็จ<span class="where">อ่านที่ สไลด์ "คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ" · <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a></span></div>
+<div class="card" style="background:#00695c"><b>a3 · ส่งแล้วไม่ได้แปลว่าถึง</b>ทำไม publish() คืน True แต่ข้อความอาจไม่ถึง QoS 0 สัญญาอะไรกับเรา และทำไมคำสั่งต้องรอคำตอบกลับก่อนเชื่อว่าสำเร็จ<span class="where">อ่านที่ สไลด์ "คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ" · <code>aiot-s10-06-sent-is-not-delivered</code></span></div>
 <div class="card" style="background:#bf360c"><b>a4 · MQTT ซองเปิด กับ MQTTs ท่อปิดผนึก</b>TLS กันอะไรได้และกันอะไรไม่ได้ และ reTerminal ก่อนกับหลังรุ่น 2.3.3 ต่างกันอย่างไรเรื่อง TLS<span class="where">อ่านที่ สไลด์ "ท่อสองแบบ" และ "แผนที่พอร์ตของวันนี้" · ใบงาน งานรวม</span></div>
 </div>
 
@@ -940,43 +988,6 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 ---
 
 <!-- clip:end -->
-
-<!-- videos:begin -->
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/hvhtJORsE5Y" title="MQTT QoS - Quality of Service | MQTT Essentials Part 7" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>MQTT QoS - Quality of Service | MQTT Essentials Part 7</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=hvhtJORsE5Y" target="_blank" rel="noopener">youtube.com/watch?v=hvhtJORsE5Y</a></p>
-<p><b>ดูอะไร:</b> ดูความต่างของ QoS 0, 1, 2 ว่าแต่ละระดับรับประกันอะไร และแลกกับอะไร</p>
-<p><b>ดูแล้วตอบ:</b> ข้อความสั่งหยุดปั๊มควรใช้ QoS ระดับไหน และข้อความค่าอุณหภูมิทุกวินาทีควรใช้ระดับไหน</p>
-</div>
-</div>
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/Ct5s4gXefn4" title="MQTT Retained messages | MQTT Essentials Part 9" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>MQTT Retained messages | MQTT Essentials Part 9</b><br>ช่อง HiveMQ · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=Ct5s4gXefn4" target="_blank" rel="noopener">youtube.com/watch?v=Ct5s4gXefn4</a></p>
-<p><b>ดูอะไร:</b> สังเกตว่าผู้รับที่เพิ่งต่อเข้ามา ได้ค่าล่าสุดทันทีโดยไม่ต้องรอรอบถัดไป</p>
-<p><b>ดูแล้วตอบ:</b> หัวข้อไหนในระบบเราควรตั้ง retain และหัวข้อไหนไม่ควร</p>
-</div>
-</div>
-
----
-
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (2/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/j9QmMEWmcfo" title="SSL, TLS, HTTPS Explained" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>SSL, TLS, HTTPS Explained</b><br>ช่อง ByteByteGo · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=j9QmMEWmcfo" target="_blank" rel="noopener">youtube.com/watch?v=j9QmMEWmcfo</a></p>
-<p><b>ดูอะไร:</b> ดูขั้นตอนที่ใบรับรองและ CA ช่วยยืนยันว่าเราคุยกับเซิร์ฟเวอร์ตัวจริง</p>
-<p><b>ดูแล้วตอบ:</b> ตอนบอร์ดต่อ MQTTs กับ broker บอร์ดเช็กอะไรก่อนจะเชื่อว่าเป็น broker ตัวจริง</p>
-</div>
-</div>
-
----
-
-<!-- videos:end -->
 
 ## สรุปท้ายคาบ (5 นาที)
 

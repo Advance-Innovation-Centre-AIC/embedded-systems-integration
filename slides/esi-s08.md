@@ -220,6 +220,38 @@ Scene จำลองหน้างานไว้บนโน้ตบุ๊�
 
 ---
 
+<!-- video:CeTfBwwy4p4 -->
+## ดูวิดีโอ · Digital Twins vs. Simulations – What’s the Difference?
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/CeTfBwwy4p4" title="Digital Twins vs. Simulations – What’s the Difference?" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Digital Twins vs. Simulations – What’s the Difference?</b><br>ช่อง IMAGINiT Technologies · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=CeTfBwwy4p4" target="_blank" rel="noopener">youtube.com/watch?v=CeTfBwwy4p4</a></p>
+<p><b>ดูอะไร:</b> แยกให้ออกว่าการจำลองทดสอบหนึ่งสถานการณ์ ส่วน digital twin ตามของจริงตลอดเวลา</p>
+<p><b>ดูแล้วตอบ:</b> ทำไมเราควรลองเหตุขัดข้องในหน้างานจำลองก่อน แทนที่จะลองกับเครื่องจริง</p>
+</div>
+</div>
+
+---
+
+<!-- /video:CeTfBwwy4p4 -->
+
+<!-- video:2hnoGo27uf8 -->
+## ดูวิดีโอ · What is a Digital Twin?
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/2hnoGo27uf8" title="What is a Digital Twin?" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>What is a Digital Twin?</b><br>ช่อง IBM Technology · ราว 7 นาที<br><a href="https://www.youtube.com/watch?v=2hnoGo27uf8" target="_blank" rel="noopener">youtube.com/watch?v=2hnoGo27uf8</a></p>
+<p><b>ดูอะไร:</b> ดูว่า digital twin คือของเสมือนที่รับข้อมูลจากของจริงและเปลี่ยนตามไปด้วย</p>
+<p><b>ดูแล้วตอบ:</b> BENTO Scene ในคาบนี้ใกล้เคียง digital twin ตรงไหน และยังต่างจากของจริงตรงไหน</p>
+</div>
+</div>
+
+---
+
+<!-- /video:2hnoGo27uf8 -->
+
 ## 4 ชิ้นของเราในช่วงที่ 2
 
 <div class="fig">
@@ -485,6 +517,22 @@ Scene ที่เพิ่งติดตั้งรับเฉพาะเ�
 
 ---
 
+<!-- video:8vbf9MZMOCY -->
+## ดูวิดีโอ · Hardware in the Loop Testing
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/8vbf9MZMOCY" title="Hardware in the Loop Testing" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Hardware in the Loop Testing</b><br>ช่อง MATLAB · ราว 4 นาที<br><a href="https://www.youtube.com/watch?v=8vbf9MZMOCY" target="_blank" rel="noopener">youtube.com/watch?v=8vbf9MZMOCY</a></p>
+<p><b>ดูอะไร:</b> ดูว่าบอร์ดควบคุมตัวจริงคุยกับโรงงานจำลอง เหมือนต่อกับเครื่องจริง</p>
+<p><b>ดูแล้วตอบ:</b> ตอนส่งคำสั่งให้ปั๊มใน Scene เราจะเช็กอย่างไรว่าเครื่องทำตามจริง ไม่ใช่แค่ส่งออกไปแล้ว</p>
+</div>
+</div>
+
+---
+
+<!-- /video:8vbf9MZMOCY -->
+
 ## ลองเล่น · กดเริ่มภารกิจ ตอนที่ยังไม่มีบอร์ด
 
 <div class="play">
@@ -542,7 +590,7 @@ PREFIX = "industry/"
 
 <div class="fig"><img src="img/guide/fnd_ports_th.svg" alt="บอร์ดต่อ MQTT พอร์ต 1883 Emulator ต่อ WebSocket 8083 ที่ /mqtt TLS 8883 Modbus 5020" style="max-height:390px;background:#fff"></div>
 
-เลขในภาพเป็นตัวอย่าง ใช้เลขที่แผงต่อบอร์ดแสดง · Modbus ของ Scene คือ 5020–5029 **ไม่ใช้ 502** · จับคู่บอร์ดใช้พอร์ต **8090**
+เลขในภาพเป็นตัวอย่าง ใช้เลขที่แผงต่อบอร์ดแสดง · Modbus ของ Scene คือ 5020–5029 **ไม่ใช้ 502** · จับคู่บอร์ดใช้พอร์ตในช่วง **8090–8099** ตามที่แผ่นจับคู่แสดง
 
 <div class="credit">คู่มือ BENTO Scene ส่วนที่ 2 "พอร์ตที่แอปใช้"</div>
 
@@ -829,25 +877,15 @@ def send():           # ส่งสถานะไป Scene
 ---
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 8 · คลิปลงมือ
+## คลิปประจำสัปดาห์ที่ 8 · คลิปความรู้
 
-<div class="clip"><b>โจทย์</b> พาจอหน้างานของคุณเข้า BENTO Scene: เปิดระบบของสายคุณ เล่นเหตุขัดข้อง 1 อย่างที่คนหน้างานกลัว แล้วจับคู่ reTerminal จนป้ายขึ้น LIVE เล่าด้วยว่าแถวไหนในแผงข้อความ MQTT เปลี่ยนตอนเกิดเหตุ · 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 9</div>
+<div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 9 · รวมคุณ 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
-<div class="cols">
-<div>
-
-<div class="cards clipcards anim-in" style="grid-template-columns:repeat(2,1fr)">
-<div class="card" style="background:#124e78"><b>① ทำอะไรให้รันได้</b>บน BENTO Emulator บนบอร์ด หรือใน Scene ให้เพื่อนเห็นผลที่ได้</div>
-<div class="card" style="background:#6a1b9a"><b>② คิดอย่างไร</b>ทำไมเลือกทางนี้ และลองอะไรก่อน</div>
-<div class="card" style="background:#00695c"><b>③ ติดตรงไหน</b>อาการที่เห็นจริง เช่น ข้อความบนจอหรือใน TERMINAL</div>
-<div class="card" style="background:#bf360c"><b>④ แก้อย่างไร</b>ลองอะไรแล้วอะไรได้ผล ครั้งหน้าจะทำอย่างไร</div>
-</div>
-
-</div>
-<div class="c40">
-<div class="shot"><img src="img/guide/rb_reterminal_local_09.webp" alt="จอ reTerminal ขึ้นป้าย LIVE ของ BENTO Scene และส่งคำเตือนแล้ว" style="max-height:250px;background:#fff"></div>
-<div class="credit">ภาพตัวอย่าง: จอ reTerminal ขึ้น LIVE ตอนเกิดเหตุ</div>
-</div>
+<div class="cards clipcards anim-in">
+<div class="card" style="background:#124e78"><b>a1 · หน้างานจำลอง: ทำไมต้องลองกับ Scene ก่อนหน้างานจริง</b>หน้างานจำลองต่างจากหน้างานจริงตรงไหน ลองอะไรได้ที่หน้างานจริงลองไม่ได้ และอะไรที่หน้างานจำลองยังบอกไม่ได้<span class="where">อ่านที่ สไลด์ "ทำไมต้องมีหน้างานจำลอง"</span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · ใครต่อ Scene ได้บ้าง: เครื่องนี้เท่านั้น กับ แชร์เฉพาะที่จับคู่</b>สองสภาพนี้ต่างกันอย่างไร รหัสลับของเจ้าของใช้ทำอะไร และบทเรียนที่ 0 บอกอะไรเรื่องระบบที่ทำงานได้แต่ยังไม่ได้ล็อก<span class="where">อ่านที่ สไลด์ "ใครต่อ Scene ได้บ้าง: บทเรียนที่ 0"</span></div>
+<div class="card" style="background:#00695c"><b>a3 · การจับคู่บอร์ด: รหัสใช้ครั้งเดียว บทบาท และหัวข้อที่สั่งได้</b>ทำไมรหัสจับคู่ใช้ได้ครั้งเดียว บทบาทของบอร์ดกำหนดอะไร และตัวอย่างรู้เองได้อย่างไรว่าจับคู่แล้วหรือยัง<span class="where">อ่านที่ สไลด์ "จับคู่ reTerminal: 4 หน้าจอที่จะเห็น" และ "หัวใจของโค้ด"</span></div>
+<div class="card" style="background:#bf360c"><b>a4 · ภารกิจ: Scene ตรวจงานให้อย่างไร</b>ข้อแบบ "ภายใน … วินาที หลัง …" กับ "ต้องไม่เกิด" ต่างกันอย่างไร ทำไมต้องกด ×10 ก่อนเริ่ม และภารกิจไม่ผ่านบอกอะไรเราได้บ้าง<span class="where">อ่านที่ สไลด์ "ภารกิจ คือโจทย์ภาคปฏิบัติที่ Scene ตรวจให้"</span></div>
 </div>
 
 <div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
@@ -855,43 +893,6 @@ def send():           # ส่งสถานะไป Scene
 ---
 
 <!-- clip:end -->
-
-<!-- videos:begin -->
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/2hnoGo27uf8" title="What is a Digital Twin?" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>What is a Digital Twin?</b><br>ช่อง IBM Technology · ราว 7 นาที<br><a href="https://www.youtube.com/watch?v=2hnoGo27uf8" target="_blank" rel="noopener">youtube.com/watch?v=2hnoGo27uf8</a></p>
-<p><b>ดูอะไร:</b> ดูว่า digital twin คือของเสมือนที่รับข้อมูลจากของจริงและเปลี่ยนตามไปด้วย</p>
-<p><b>ดูแล้วตอบ:</b> BENTO Scene ในคาบนี้ใกล้เคียง digital twin ตรงไหน และยังต่างจากของจริงตรงไหน</p>
-</div>
-</div>
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/CeTfBwwy4p4" title="Digital Twins vs. Simulations – What’s the Difference?" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Digital Twins vs. Simulations – What’s the Difference?</b><br>ช่อง IMAGINiT Technologies · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=CeTfBwwy4p4" target="_blank" rel="noopener">youtube.com/watch?v=CeTfBwwy4p4</a></p>
-<p><b>ดูอะไร:</b> แยกให้ออกว่าการจำลองทดสอบหนึ่งสถานการณ์ ส่วน digital twin ตามของจริงตลอดเวลา</p>
-<p><b>ดูแล้วตอบ:</b> ทำไมเราควรลองเหตุขัดข้องในหน้างานจำลองก่อน แทนที่จะลองกับเครื่องจริง</p>
-</div>
-</div>
-
----
-
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (2/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/8vbf9MZMOCY" title="Hardware in the Loop Testing" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Hardware in the Loop Testing</b><br>ช่อง MATLAB · ราว 4 นาที<br><a href="https://www.youtube.com/watch?v=8vbf9MZMOCY" target="_blank" rel="noopener">youtube.com/watch?v=8vbf9MZMOCY</a></p>
-<p><b>ดูอะไร:</b> ดูว่าบอร์ดควบคุมตัวจริงคุยกับโรงงานจำลอง เหมือนต่อกับเครื่องจริง</p>
-<p><b>ดูแล้วตอบ:</b> ตอนส่งคำสั่งให้ปั๊มใน Scene เราจะเช็กอย่างไรว่าเครื่องทำตามจริง ไม่ใช่แค่ส่งออกไปแล้ว</p>
-</div>
-</div>
-
----
-
-<!-- videos:end -->
 
 ## สรุปท้ายคาบ (5 นาที)
 

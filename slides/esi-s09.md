@@ -320,6 +320,22 @@ msg = {"board": CLIENT, "n": L["n"],
 
 ---
 
+<!-- video:KRP1hmwmsbI -->
+## ดูวิดีโอ · Machine Safety: Banner Light Curtains Principles of Operations
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/KRP1hmwmsbI" title="Machine Safety: Banner Light Curtains Principles of Operations" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Machine Safety: Banner Light Curtains Principles of Operations</b><br>ช่อง Banner Engineering · ราว 4 นาที<br><a href="https://www.youtube.com/watch?v=KRP1hmwmsbI" target="_blank" rel="noopener">youtube.com/watch?v=KRP1hmwmsbI</a></p>
+<p><b>ดูอะไร:</b> ดูว่าลำแสงที่ถูกบังทำให้เครื่องหยุดทันที ก่อนมือคนจะถึงจุดอันตราย</p>
+<p><b>ดูแล้วตอบ:</b> เมื่อม่านแสงถูกบัง จอของเราต้องบอกอะไร และใครเป็นคนสั่งให้เครื่องกลับมาทำงานได้</p>
+</div>
+</div>
+
+---
+
+<!-- /video:KRP1hmwmsbI -->
+
 ## ลองเล่น · ให้ Scene ตรวจให้ แล้วอ่าน "ค่าตอนตัดสิน"
 
 <div class="play">
@@ -378,6 +394,38 @@ msg = {"board": CLIENT, "n": L["n"],
 <div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ภาษาสถานะ)</div>
 
 ---
+
+<!-- video:AWrz6hwF5eE -->
+## ดูวิดีโอ · High-Performance HMI Colors | Palettes and Inspiration
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/AWrz6hwF5eE" title="High-Performance HMI Colors | Palettes and Inspiration" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>High-Performance HMI Colors | Palettes and Inspiration</b><br>ช่อง RealPars · ราว 7 นาที<br><a href="https://www.youtube.com/watch?v=AWrz6hwF5eE" target="_blank" rel="noopener">youtube.com/watch?v=AWrz6hwF5eE</a></p>
+<p><b>ดูอะไร:</b> สังเกตว่าสีแต่ละสีมีความหมายเดียวทั้งจอ ไม่ใช้สีเตือนเพื่อความสวย</p>
+<p><b>ดูแล้วตอบ:</b> สถานะเตือนของเราใช้สี คำ และเสียงตรงกันทุกช่องทางแล้วหรือยัง ตรงไหนยังขัดกัน</p>
+</div>
+</div>
+
+---
+
+<!-- /video:AWrz6hwF5eE -->
+
+<!-- video:1JnchSrDH1M -->
+## ดูวิดีโอ · Alarm Management Overview
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/1JnchSrDH1M" title="Alarm Management Overview" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Alarm Management Overview</b><br>ช่อง Yokogawa: Industrial Automation · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=1JnchSrDH1M" target="_blank" rel="noopener">youtube.com/watch?v=1JnchSrDH1M</a></p>
+<p><b>ดูอะไร:</b> ฟังว่าสัญญาณเตือนที่มากเกินไปทำให้คนพลาดเรื่องสำคัญ</p>
+<p><b>ดูแล้วตอบ:</b> สัญญาณเตือนแต่ละอันบนจอของเรา บอกให้คนหน้างานทำอะไรต่อ ถ้าไม่มีคำตอบ ควรเป็นสัญญาณเตือนไหม</p>
+</div>
+</div>
+
+---
+
+<!-- /video:1JnchSrDH1M -->
 
 ## ลองเล่น · หาภาษาสถานะบนจอตัวอย่างระดับกลาง
 
@@ -820,43 +868,6 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 ---
 
 <!-- clip:end -->
-
-<!-- videos:begin -->
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/1JnchSrDH1M" title="Alarm Management Overview" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Alarm Management Overview</b><br>ช่อง Yokogawa: Industrial Automation · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=1JnchSrDH1M" target="_blank" rel="noopener">youtube.com/watch?v=1JnchSrDH1M</a></p>
-<p><b>ดูอะไร:</b> ฟังว่าสัญญาณเตือนที่มากเกินไปทำให้คนพลาดเรื่องสำคัญ</p>
-<p><b>ดูแล้วตอบ:</b> สัญญาณเตือนแต่ละอันบนจอของเรา บอกให้คนหน้างานทำอะไรต่อ ถ้าไม่มีคำตอบ ควรเป็นสัญญาณเตือนไหม</p>
-</div>
-</div>
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/KRP1hmwmsbI" title="Machine Safety: Banner Light Curtains Principles of Operations" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Machine Safety: Banner Light Curtains Principles of Operations</b><br>ช่อง Banner Engineering · ราว 4 นาที<br><a href="https://www.youtube.com/watch?v=KRP1hmwmsbI" target="_blank" rel="noopener">youtube.com/watch?v=KRP1hmwmsbI</a></p>
-<p><b>ดูอะไร:</b> ดูว่าลำแสงที่ถูกบังทำให้เครื่องหยุดทันที ก่อนมือคนจะถึงจุดอันตราย</p>
-<p><b>ดูแล้วตอบ:</b> เมื่อม่านแสงถูกบัง จอของเราต้องบอกอะไร และใครเป็นคนสั่งให้เครื่องกลับมาทำงานได้</p>
-</div>
-</div>
-
----
-
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (2/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/AWrz6hwF5eE" title="High-Performance HMI Colors | Palettes and Inspiration" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>High-Performance HMI Colors | Palettes and Inspiration</b><br>ช่อง RealPars · ราว 7 นาที<br><a href="https://www.youtube.com/watch?v=AWrz6hwF5eE" target="_blank" rel="noopener">youtube.com/watch?v=AWrz6hwF5eE</a></p>
-<p><b>ดูอะไร:</b> สังเกตว่าสีแต่ละสีมีความหมายเดียวทั้งจอ ไม่ใช้สีเตือนเพื่อความสวย</p>
-<p><b>ดูแล้วตอบ:</b> สถานะเตือนของเราใช้สี คำ และเสียงตรงกันทุกช่องทางแล้วหรือยัง ตรงไหนยังขัดกัน</p>
-</div>
-</div>
-
----
-
-<!-- videos:end -->
 
 ## สรุปท้ายคาบ (5 นาที)
 

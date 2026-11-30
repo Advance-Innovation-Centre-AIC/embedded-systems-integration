@@ -429,6 +429,22 @@ Embedded Systems Integration · คาบ 1 / 14
 
 ---
 
+<!-- video:RfhgL6lJMj0 -->
+## ดูวิดีโอ · IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/RfhgL6lJMj0" title="IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง</b><br>ช่อง กสทช. / NBTC Thailand · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=RfhgL6lJMj0" target="_blank" rel="noopener">youtube.com/watch?v=RfhgL6lJMj0</a></p>
+<p><b>ดูอะไร:</b> เก็บภาพรวมว่าอุปกรณ์ เครือข่าย และแอป ต่อกันเป็นระบบ IoT ได้อย่างไร</p>
+<p><b>ดูแล้วตอบ:</b> ในระบบของคอร์สนี้ ชิ้นไหนคืออุปกรณ์หน้างาน ชิ้นไหนคือจอ HMI และชิ้นไหนคือแอปมือถือ</p>
+</div>
+</div>
+
+---
+
+<!-- /video:RfhgL6lJMj0 -->
+
 ## ลองเล่น · ตัวอย่างแผนที่: บ่อปลานิล
 
 <div class="play">
@@ -811,6 +827,38 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
+<!-- video:l0iJ7P2OtkU -->
+## ดูวิดีโอ · Empathy
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/l0iJ7P2OtkU" title="Empathy" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Empathy</b><br>ช่อง IDEO.org · ราว 1 นาที<br><a href="https://www.youtube.com/watch?v=l0iJ7P2OtkU" target="_blank" rel="noopener">youtube.com/watch?v=l0iJ7P2OtkU</a></p>
+<p><b>ดูอะไร:</b> ดูว่าการเข้าใจผู้ใช้ทำได้ด้วยการไปเห็น ไปฟัง ไม่ใช่เดาเอาเอง</p>
+<p><b>ดูแล้วตอบ:</b> ถ้าได้คุยกับคนคุมเครื่องจักร 5 นาที คำถามแรกที่เราจะถามคืออะไร</p>
+</div>
+</div>
+
+---
+
+<!-- /video:l0iJ7P2OtkU -->
+
+<!-- video:ldYzbV0NDp8 -->
+## ดูวิดีโอ · What is Design Thinking? | IDEO U
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/ldYzbV0NDp8" title="What is Design Thinking? | IDEO U" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>What is Design Thinking? | IDEO U</b><br>ช่อง IDEO U · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=ldYzbV0NDp8" target="_blank" rel="noopener">youtube.com/watch?v=ldYzbV0NDp8</a></p>
+<p><b>ดูอะไร:</b> ฟังว่า Design Thinking เริ่มจากคน ไม่ได้เริ่มจากเทคโนโลยี</p>
+<p><b>ดูแล้วตอบ:</b> ก่อนเลือกเซนเซอร์หรือบอร์ด เราต้องรู้อะไรเกี่ยวกับผู้ใช้หน้างานบ้าง</p>
+</div>
+</div>
+
+---
+
+<!-- /video:ldYzbV0NDp8 -->
+
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 1 · คลิปลงมือ
 
@@ -838,43 +886,6 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 ---
 
 <!-- clip:end -->
-
-<!-- videos:begin -->
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/ldYzbV0NDp8" title="What is Design Thinking? | IDEO U" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>What is Design Thinking? | IDEO U</b><br>ช่อง IDEO U · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=ldYzbV0NDp8" target="_blank" rel="noopener">youtube.com/watch?v=ldYzbV0NDp8</a></p>
-<p><b>ดูอะไร:</b> ฟังว่า Design Thinking เริ่มจากคน ไม่ได้เริ่มจากเทคโนโลยี</p>
-<p><b>ดูแล้วตอบ:</b> ก่อนเลือกเซนเซอร์หรือบอร์ด เราต้องรู้อะไรเกี่ยวกับผู้ใช้หน้างานบ้าง</p>
-</div>
-</div>
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/l0iJ7P2OtkU" title="Empathy" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Empathy</b><br>ช่อง IDEO.org · ราว 1 นาที<br><a href="https://www.youtube.com/watch?v=l0iJ7P2OtkU" target="_blank" rel="noopener">youtube.com/watch?v=l0iJ7P2OtkU</a></p>
-<p><b>ดูอะไร:</b> ดูว่าการเข้าใจผู้ใช้ทำได้ด้วยการไปเห็น ไปฟัง ไม่ใช่เดาเอาเอง</p>
-<p><b>ดูแล้วตอบ:</b> ถ้าได้คุยกับคนคุมเครื่องจักร 5 นาที คำถามแรกที่เราจะถามคืออะไร</p>
-</div>
-</div>
-
----
-
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (2/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/RfhgL6lJMj0" title="IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง</b><br>ช่อง กสทช. / NBTC Thailand · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=RfhgL6lJMj0" target="_blank" rel="noopener">youtube.com/watch?v=RfhgL6lJMj0</a></p>
-<p><b>ดูอะไร:</b> เก็บภาพรวมว่าอุปกรณ์ เครือข่าย และแอป ต่อกันเป็นระบบ IoT ได้อย่างไร</p>
-<p><b>ดูแล้วตอบ:</b> ในระบบของคอร์สนี้ ชิ้นไหนคืออุปกรณ์หน้างาน ชิ้นไหนคือจอ HMI และชิ้นไหนคือแอปมือถือ</p>
-</div>
-</div>
-
----
-
-<!-- videos:end -->
 
 ## สรุปท้ายคาบ (5 นาที)
 

@@ -265,6 +265,22 @@ Embedded Systems Integration · คาบ 12 / 14 · Design Thinking ขั้�
 
 ---
 
+<!-- video:1hHMwLxN6EM -->
+## ดูวิดีโอ · Michael Seibel - How to Plan an MVP
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/1hHMwLxN6EM" title="Michael Seibel - How to Plan an MVP" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Michael Seibel - How to Plan an MVP</b><br>ช่อง Y Combinator · ราว 14 นาที<br><a href="https://www.youtube.com/watch?v=1hHMwLxN6EM" target="_blank" rel="noopener">youtube.com/watch?v=1hHMwLxN6EM</a></p>
+<p><b>ดูอะไร:</b> ฟังว่า MVP คือของเล็กที่สุดที่ปล่อยให้คนลองได้เร็ว แล้วเรียนรู้จากเขา</p>
+<p><b>ดูแล้วตอบ:</b> ระดับ 1 ของเราตัดอะไรออกได้อีก โดยยังพิสูจน์ได้ว่าค่าผ่านครบ 4 ชิ้น</p>
+</div>
+</div>
+
+---
+
+<!-- /video:1hHMwLxN6EM -->
+
 ## ชิ้นไหนไม่ขึ้น? ไล่จากต้นทาง แก้จุดพังแรกก่อน
 
 <div class="fig">
@@ -436,6 +452,38 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 <div class="credit">สคริปต์เต็ม project/USER_TEST_SCRIPT_th.md · Design Thinking ขั้น Test</div>
 
 ---
+
+<!-- video:LKaCtvvhbcg -->
+## ดูวิดีโอ · Usability Test Facilitation: 6 Mistakes to Avoid
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/LKaCtvvhbcg" title="Usability Test Facilitation: 6 Mistakes to Avoid" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Usability Test Facilitation: 6 Mistakes to Avoid</b><br>ช่อง NNgroup · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=LKaCtvvhbcg" target="_blank" rel="noopener">youtube.com/watch?v=LKaCtvvhbcg</a></p>
+<p><b>ดูอะไร:</b> สังเกตข้อผิดพลาดของผู้ทดสอบ เช่น บอกใบ้ หรือรีบอธิบายแทนผู้ใช้</p>
+<p><b>ดูแล้วตอบ:</b> ตอนผู้ใช้ติด เราควรพูดอะไร และไม่ควรพูดอะไร</p>
+</div>
+</div>
+
+---
+
+<!-- /video:LKaCtvvhbcg -->
+
+<!-- video:n8MnoJyl3W4 -->
+## ดูวิดีโอ · Usability Testing 101
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/n8MnoJyl3W4" title="Usability Testing 101" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Usability Testing 101</b><br>ช่อง NNgroup · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=n8MnoJyl3W4" target="_blank" rel="noopener">youtube.com/watch?v=n8MnoJyl3W4</a></p>
+<p><b>ดูอะไร:</b> ดูว่าการทดสอบคือให้ผู้ใช้ทำงานจริง แล้วเราเฝ้าดูโดยไม่ช่วย</p>
+<p><b>ดูแล้วตอบ:</b> งานที่เราจะให้ผู้ใช้ลองทำกับ MVP ของเรา 1 งาน คืออะไร และเราจะดูอะไรระหว่างเขาทำ</p>
+</div>
+</div>
+
+---
+
+<!-- /video:n8MnoJyl3W4 -->
 
 ## ลองเล่น · ดูโค้ชทดสอบสด 10 นาที แล้วจดตาม
 
@@ -703,43 +751,6 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 ---
 
 <!-- clip:end -->
-
-<!-- videos:begin -->
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/1hHMwLxN6EM" title="Michael Seibel - How to Plan an MVP" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Michael Seibel - How to Plan an MVP</b><br>ช่อง Y Combinator · ราว 14 นาที<br><a href="https://www.youtube.com/watch?v=1hHMwLxN6EM" target="_blank" rel="noopener">youtube.com/watch?v=1hHMwLxN6EM</a></p>
-<p><b>ดูอะไร:</b> ฟังว่า MVP คือของเล็กที่สุดที่ปล่อยให้คนลองได้เร็ว แล้วเรียนรู้จากเขา</p>
-<p><b>ดูแล้วตอบ:</b> ระดับ 1 ของเราตัดอะไรออกได้อีก โดยยังพิสูจน์ได้ว่าค่าผ่านครบ 4 ชิ้น</p>
-</div>
-</div>
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/n8MnoJyl3W4" title="Usability Testing 101" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Usability Testing 101</b><br>ช่อง NNgroup · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=n8MnoJyl3W4" target="_blank" rel="noopener">youtube.com/watch?v=n8MnoJyl3W4</a></p>
-<p><b>ดูอะไร:</b> ดูว่าการทดสอบคือให้ผู้ใช้ทำงานจริง แล้วเราเฝ้าดูโดยไม่ช่วย</p>
-<p><b>ดูแล้วตอบ:</b> งานที่เราจะให้ผู้ใช้ลองทำกับ MVP ของเรา 1 งาน คืออะไร และเราจะดูอะไรระหว่างเขาทำ</p>
-</div>
-</div>
-
----
-
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (2/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/LKaCtvvhbcg" title="Usability Test Facilitation: 6 Mistakes to Avoid" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Usability Test Facilitation: 6 Mistakes to Avoid</b><br>ช่อง NNgroup · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=LKaCtvvhbcg" target="_blank" rel="noopener">youtube.com/watch?v=LKaCtvvhbcg</a></p>
-<p><b>ดูอะไร:</b> สังเกตข้อผิดพลาดของผู้ทดสอบ เช่น บอกใบ้ หรือรีบอธิบายแทนผู้ใช้</p>
-<p><b>ดูแล้วตอบ:</b> ตอนผู้ใช้ติด เราควรพูดอะไร และไม่ควรพูดอะไร</p>
-</div>
-</div>
-
----
-
-<!-- videos:end -->
 
 <!-- _class: sec -->
 

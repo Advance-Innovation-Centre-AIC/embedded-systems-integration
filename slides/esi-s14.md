@@ -159,6 +159,22 @@ Embedded Systems Integration · คาบ 14 / 14
 
 ---
 
+<!-- video:Cxl_3ANnE0A -->
+## ดูวิดีโอ · Stephen Lead - how to give a kick-ass demo
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/Cxl_3ANnE0A" title="Stephen Lead - how to give a kick-ass demo" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Stephen Lead - how to give a kick-ass demo</b><br>ช่อง Ignite Sydney · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=Cxl_3ANnE0A" target="_blank" rel="noopener">youtube.com/watch?v=Cxl_3ANnE0A</a></p>
+<p><b>ดูอะไร:</b> ดูว่าการสาธิตที่ดีเล่าเรื่องจากปัญหาของผู้ใช้ ไม่ใช่ไล่ฟีเจอร์</p>
+<p><b>ดูแล้วตอบ:</b> ใน 5 นาทีของเรา ภาพแรกที่กรรมการเห็นคืออะไร และมันบอกปัญหาของใครชัดพอไหม</p>
+</div>
+</div>
+
+---
+
+<!-- /video:Cxl_3ANnE0A -->
+
 ## วันนี้เราจะได้อะไร: MVP ครบ 4 ชิ้น ที่เราอธิบายได้ทุกชิ้น
 
 <div class="trio anim-in" style="grid-template-columns:repeat(4,1fr)">
@@ -582,17 +598,9 @@ Embedded Systems Integration · คาบ 14 / 14
 
 ---
 
-<!-- videos:begin -->
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ
+<!-- video:pQnOBHNKlgs -->
+## ดูวิดีโอ · How Pitching Investors is Different Than Pitching Customers - Michael Seibel
 
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/Cxl_3ANnE0A" title="Stephen Lead - how to give a kick-ass demo" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Stephen Lead - how to give a kick-ass demo</b><br>ช่อง Ignite Sydney · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=Cxl_3ANnE0A" target="_blank" rel="noopener">youtube.com/watch?v=Cxl_3ANnE0A</a></p>
-<p><b>ดูอะไร:</b> ดูว่าการสาธิตที่ดีเล่าเรื่องจากปัญหาของผู้ใช้ ไม่ใช่ไล่ฟีเจอร์</p>
-<p><b>ดูแล้วตอบ:</b> ใน 5 นาทีของเรา ภาพแรกที่กรรมการเห็นคืออะไร และมันบอกปัญหาของใครชัดพอไหม</p>
-</div>
-</div>
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/pQnOBHNKlgs" title="How Pitching Investors is Different Than Pitching Customers - Michael Seibel" loading="lazy" frameborder="0" allowfullscreen></iframe>
 <div>
@@ -604,7 +612,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 ---
 
-<!-- videos:end -->
+<!-- /video:pQnOBHNKlgs -->
 
 <!-- _class: sec -->
 

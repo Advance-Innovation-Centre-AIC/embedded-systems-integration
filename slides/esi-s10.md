@@ -300,6 +300,22 @@ Embedded Systems Integration · คาบ 10 / 14
 
 ---
 
+<!-- video:juq_l70Vg1w -->
+## ดูวิดีโอ · MQTT Topic Best Practices | MQTT Essentials Part 6
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/juq_l70Vg1w" title="MQTT Topic Best Practices | MQTT Essentials Part 6" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>MQTT Topic Best Practices | MQTT Essentials Part 6</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=juq_l70Vg1w" target="_blank" rel="noopener">youtube.com/watch?v=juq_l70Vg1w</a></p>
+<p><b>ดูอะไร:</b> ดูหลักตั้งชื่อ topic เป็นลำดับชั้น ไม่มีช่องว่าง และไม่ขึ้นต้นด้วย /</p>
+<p><b>ดูแล้วตอบ:</b> ชื่อ topic ของทีมเราอ่านแล้วรู้ไหมว่ามาจากหน้างานไหน อุปกรณ์ไหน และเป็นค่าอะไร</p>
+</div>
+</div>
+
+---
+
+<!-- /video:juq_l70Vg1w -->
+
 ## ลองเล่น · อ่านรูปชื่อ topic จากแผงข้อความจริง
 
 <div class="play">
@@ -351,6 +367,22 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 <div class="credit"><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank">examples/s10_eva_field_node.py</a> · คู่มือฯ ส่วนที่ 3 บทที่ 7 ต่อบอร์ด</div>
 
 ---
+
+<!-- video:2EsrWOFPmc4 -->
+## ดูวิดีโอ · MQTT Keep Alive And Client Takeover | MQTT Essentials Part 11
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/2EsrWOFPmc4" title="MQTT Keep Alive And Client Takeover | MQTT Essentials Part 11" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>MQTT Keep Alive And Client Takeover | MQTT Essentials Part 11</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=2EsrWOFPmc4" target="_blank" rel="noopener">youtube.com/watch?v=2EsrWOFPmc4</a></p>
+<p><b>ดูอะไร:</b> สังเกตว่า client id ซ้ำกันทำให้ตัวที่ต่อก่อนโดนเตะออก</p>
+<p><b>ดูแล้วตอบ:</b> ถ้าสองบอร์ดในห้องใช้ client id เดียวกัน อาการที่เราจะเห็นในแผงข้อความคืออะไร</p>
+</div>
+</div>
+
+---
+
+<!-- /video:2EsrWOFPmc4 -->
 
 ## ลองเล่น · ชื่อเดิมกลับมาใช้ได้เมื่อบอกลาก่อนออก
 
@@ -447,6 +479,22 @@ def make_topics(who):        # ① สร้างครั้งเดียว
 <div class="credit">&lt;eva&gt; &lt;ret&gt; = ชื่อที่จับคู่ (Eva: mqtt.paired()["device_id"] · reTerminal: ผลของ mqtt.pair()) · App = Mobile App บนโน้ตบุ๊ก Scene ส่งต่อให้ · ผล AI เท่านั้นที่ใช้ &lt;PREFIX&gt;device/&lt;รหัส&gt;/ai/inference (<a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank">hmi-ai-machine-vibration</a>)</div>
 
 ---
+
+<!-- video:mmq4zAJjO-I -->
+## ดูวิดีโอ · MQTT 5: Request Response Pattern | MQTT 5 Essentials part 8
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/mmq4zAJjO-I" title="MQTT 5: Request Response Pattern | MQTT 5 Essentials part 8" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>MQTT 5: Request Response Pattern | MQTT 5 Essentials part 8</b><br>ช่อง HiveMQ · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=mmq4zAJjO-I" target="_blank" rel="noopener">youtube.com/watch?v=mmq4zAJjO-I</a></p>
+<p><b>ดูอะไร:</b> ดูรูปแบบส่งคำสั่งไปหัวข้อหนึ่ง แล้วรอคำตอบรับในอีกหัวข้อหนึ่ง</p>
+<p><b>ดูแล้วตอบ:</b> คำสั่งของเราจะรู้ได้อย่างไรว่าปลายทางรับแล้วและทำแล้ว ไม่ใช่แค่ส่งถึง broker</p>
+</div>
+</div>
+
+---
+
+<!-- /video:mmq4zAJjO-I -->
 
 ## หัวใจของโค้ด Eva Kit: ต่อ ส่ง รับ แบบตัวอย่าง Scene
 
@@ -809,43 +857,6 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 ---
 
 <!-- clip:end -->
-
-<!-- videos:begin -->
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/juq_l70Vg1w" title="MQTT Topic Best Practices | MQTT Essentials Part 6" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>MQTT Topic Best Practices | MQTT Essentials Part 6</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=juq_l70Vg1w" target="_blank" rel="noopener">youtube.com/watch?v=juq_l70Vg1w</a></p>
-<p><b>ดูอะไร:</b> ดูหลักตั้งชื่อ topic เป็นลำดับชั้น ไม่มีช่องว่าง และไม่ขึ้นต้นด้วย /</p>
-<p><b>ดูแล้วตอบ:</b> ชื่อ topic ของทีมเราอ่านแล้วรู้ไหมว่ามาจากหน้างานไหน อุปกรณ์ไหน และเป็นค่าอะไร</p>
-</div>
-</div>
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/2EsrWOFPmc4" title="MQTT Keep Alive And Client Takeover | MQTT Essentials Part 11" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>MQTT Keep Alive And Client Takeover | MQTT Essentials Part 11</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=2EsrWOFPmc4" target="_blank" rel="noopener">youtube.com/watch?v=2EsrWOFPmc4</a></p>
-<p><b>ดูอะไร:</b> สังเกตว่า client id ซ้ำกันทำให้ตัวที่ต่อก่อนโดนเตะออก</p>
-<p><b>ดูแล้วตอบ:</b> ถ้าสองบอร์ดในห้องใช้ client id เดียวกัน อาการที่เราจะเห็นในแผงข้อความคืออะไร</p>
-</div>
-</div>
-
----
-
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (2/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/mmq4zAJjO-I" title="MQTT 5: Request Response Pattern | MQTT 5 Essentials part 8" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>MQTT 5: Request Response Pattern | MQTT 5 Essentials part 8</b><br>ช่อง HiveMQ · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=mmq4zAJjO-I" target="_blank" rel="noopener">youtube.com/watch?v=mmq4zAJjO-I</a></p>
-<p><b>ดูอะไร:</b> ดูรูปแบบส่งคำสั่งไปหัวข้อหนึ่ง แล้วรอคำตอบรับในอีกหัวข้อหนึ่ง</p>
-<p><b>ดูแล้วตอบ:</b> คำสั่งของเราจะรู้ได้อย่างไรว่าปลายทางรับแล้วและทำแล้ว ไม่ใช่แค่ส่งถึง broker</p>
-</div>
-</div>
-
----
-
-<!-- videos:end -->
 
 ## สรุปท้ายคาบ (5 นาที)
 

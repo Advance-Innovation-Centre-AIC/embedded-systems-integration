@@ -327,6 +327,22 @@ Embedded Systems Integration · คาบ 7 / 14
 
 ---
 
+<!-- video:-Yicg2TTMPs -->
+## ดูวิดีโอ · Understanding State Machines, Part 1: What Are They?
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/-Yicg2TTMPs" title="Understanding State Machines, Part 1: What Are They?" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Understanding State Machines, Part 1: What Are They?</b><br>ช่อง MATLAB · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=-Yicg2TTMPs" target="_blank" rel="noopener">youtube.com/watch?v=-Yicg2TTMPs</a></p>
+<p><b>ดูอะไร:</b> ดูว่าระบบอยู่ในสถานะเดียวเสมอ และเปลี่ยนสถานะเมื่อมีเหตุการณ์ตามเงื่อนไข</p>
+<p><b>ดูแล้วตอบ:</b> จอของเรามีสถานะอะไรบ้าง และเหตุการณ์ไหนพาจากสถานะหนึ่งไปอีกสถานะ</p>
+</div>
+</div>
+
+---
+
+<!-- /video:-Yicg2TTMPs -->
+
 ## ลองเล่น · สามสถานะกับเส้นแบ่ง
 
 <div class="play">
@@ -436,6 +452,22 @@ Embedded Systems Integration · คาบ 7 / 14
 <div class="credit">ใบงาน design-thinking/dt-3-ideate_th.md ขั้น Ideate</div>
 
 ---
+
+<!-- video:yz4g87XapQ0 -->
+## ดูวิดีโอ · Design Sprint Crazy 8s - Generate design ideas FAST
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/yz4g87XapQ0" title="Design Sprint Crazy 8s - Generate design ideas FAST" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Design Sprint Crazy 8s - Generate design ideas FAST</b><br>ช่อง AJ&amp;Smart · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=yz4g87XapQ0" target="_blank" rel="noopener">youtube.com/watch?v=yz4g87XapQ0</a></p>
+<p><b>ดูอะไร:</b> ดูจังหวะแปดช่องในแปดนาที ที่เน้นจำนวนไอเดียก่อนความสวย</p>
+<p><b>ดูแล้วตอบ:</b> จากแปดไอเดียของเรา ข้อไหนใช้สิ่งที่ Eva Kit วัดได้จริง และตอบปัญหาผู้ใช้ได้ตรงที่สุด</p>
+</div>
+</div>
+
+---
+
+<!-- /video:yz4g87XapQ0 -->
 
 ## Eva Kit วัดอะไรได้จริง (ใช้คิดไอเดีย)
 
@@ -780,9 +812,8 @@ words, colour = judge(V["level"], fresh)
 ## ความสามารถเพิ่มเติม (ไม่บังคับ)
 
 <div class="trio">
-<figure><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="จอค่าจริงส่งแบบเข้ารหัส"><figcaption><b>เพิ่มเติม A สองท่อจาก Eva</b> ส่งค่าเดียวกันอีกทางผ่าน <b>MQTTs</b> ด้วย <code>tesaiot</code> เข้า TESAIoT CE ตามทาง B คาบ 4 · ผ่านเมื่อค่าเดียวกันขึ้นทั้ง reTerminal และหน้าอุปกรณ์ของ CE และอธิบายได้ว่าทำไม reTerminal ไม่ใช้ TLS</figcaption></figure>
-<figure><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจาก AI"><figcaption><b>เพิ่มเติม B ผล Edge AI ขึ้นจอหน้างาน</b> Eva ส่งชื่อคลาสกับ % แบบ <code>poll_ai()</code> · ผ่านเมื่อจอเปลี่ยนตามผล AI จริงและมีสถานะ "ไม่แน่ใจ"</figcaption></figure>
-<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ Modbus"><figcaption><b>เพิ่มเติม C PLC บนจอเดียวกัน</b> เพิ่มค่าจาก PLC จำลองแบบ <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> 1 ค่า · ผ่านเมื่อจอเดียวมีทั้งค่า MQTT และ Modbus พร้อมป้ายบอกที่มา</figcaption></figure>
+<figure><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจาก AI"><figcaption><b>เพิ่มเติม A ผล Edge AI ขึ้นจอหน้างาน</b> Eva ส่งชื่อคลาสกับ % แบบ <code>poll_ai()</code> · ผ่านเมื่อจอเปลี่ยนตามผล AI จริงและมีสถานะ "ไม่แน่ใจ"</figcaption></figure>
+<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ Modbus"><figcaption><b>เพิ่มเติม B PLC บนจอเดียวกัน</b> เพิ่มค่าจาก PLC จำลองแบบ <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> 1 ค่า · ผ่านเมื่อจอเดียวมีทั้งค่า MQTT และ Modbus พร้อมป้ายบอกที่มา</figcaption></figure>
 </div>
 
 <div class="credit">ภาพจาก BENTO Emulator · ความสามารถเพิ่มเติมไม่นับระดับ</div>
@@ -892,29 +923,6 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
-<!-- videos:begin -->
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/-Yicg2TTMPs" title="Understanding State Machines, Part 1: What Are They?" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Understanding State Machines, Part 1: What Are They?</b><br>ช่อง MATLAB · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=-Yicg2TTMPs" target="_blank" rel="noopener">youtube.com/watch?v=-Yicg2TTMPs</a></p>
-<p><b>ดูอะไร:</b> ดูว่าระบบอยู่ในสถานะเดียวเสมอ และเปลี่ยนสถานะเมื่อมีเหตุการณ์ตามเงื่อนไข</p>
-<p><b>ดูแล้วตอบ:</b> จอของเรามีสถานะอะไรบ้าง และเหตุการณ์ไหนพาจากสถานะหนึ่งไปอีกสถานะ</p>
-</div>
-</div>
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/yz4g87XapQ0" title="Design Sprint Crazy 8s - Generate design ideas FAST" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Design Sprint Crazy 8s - Generate design ideas FAST</b><br>ช่อง AJ&amp;Smart · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=yz4g87XapQ0" target="_blank" rel="noopener">youtube.com/watch?v=yz4g87XapQ0</a></p>
-<p><b>ดูอะไร:</b> ดูจังหวะแปดช่องในแปดนาที ที่เน้นจำนวนไอเดียก่อนความสวย</p>
-<p><b>ดูแล้วตอบ:</b> จากแปดไอเดียของเรา ข้อไหนใช้สิ่งที่ Eva Kit วัดได้จริง และตอบปัญหาผู้ใช้ได้ตรงที่สุด</p>
-</div>
-</div>
-
----
-
-<!-- videos:end -->
 
 ## สรุปท้ายคาบ (5 นาที)
 
