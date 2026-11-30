@@ -201,6 +201,6 @@ while True:
         check_link()
         if not L["live"]:
             simulate()
-        auto()               # เพิ่มในคาบ 0: ทุก 1 วินาที
+        auto()               # เรียกฟังก์ชัน auto() ทุก 1 วินาที (เพิ่มในคาบ 0)
         draw()
     time.sleep_ms(50)

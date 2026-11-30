@@ -154,7 +154,7 @@
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-3--%E0%B9%80%E0%B8%95%E0%B8%B4%E0%B8%A1%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94%E0%B8%AA%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88-%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%A2%E0%B8%B1%E0%B8%87%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5-%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B8%AA%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%9B%E0%B8%B1%E0%B9%8A%E0%B8%A1%E0%B9%80%E0%B8%AD%E0%B8%87">กิจกรรม 3 · เติมโค้ดสองที่ (ตัวอย่างยังไม่มี): บอร์ดสั่งปั๊มเอง</h2>
 <div class="play">
 <div>
-<p style="font-size:.72em;margin:0 0 .2em"><b>ที่ 1</b> แทรกก่อนบรรทัด 150 <code>def draw():</code> (ชิดซ้าย)</p>
+<p style="font-size:.72em;margin:0 0 .2em"><b>ที่ 1</b> คลิกบรรทัดว่าง 149 (เหนือ <code>def draw():</code> บรรทัด 150) แล้ววาง</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">LOW, HIGH = <span class="hljs-number">20</span>, <span class="hljs-number">80</span>
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">auto</span>():
@@ -163,8 +163,8 @@
     <span class="hljs-keyword">elif</span> V[<span class="hljs-string">&quot;level&quot;</span>] &gt;= HIGH <span class="hljs-keyword">and</span> V[<span class="hljs-string">&quot;cmd&quot;</span>]:
         tapped()       <span class="hljs-comment"># สั่งปิด</span>
 </code></pre>
-<p style="font-size:.72em;margin:.5em 0 .2em"><b>ที่ 2</b> แทรกบรรทัดใหม่ระหว่างบรรทัด 184 <code>simulate()</code> กับ 185 <code>draw()</code> ย่อหน้า 8 ช่อง</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">        auto()
+<p style="font-size:.72em;margin:.5em 0 .2em"><b>ที่ 2</b> ในลูปท้ายไฟล์ คลิกหน้าคำ <code>draw()</code> ที่อยู่ใต้ <code>simulate()</code> วางบรรทัดนี้ แล้วกด Enter</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">auto()  <span class="hljs-comment"># เรียกฟังก์ชัน auto() ทุก 1 วินาที</span>
 </code></pre>
 </div>
 <div>
@@ -800,6 +800,39 @@
   }
 
   document.querySelectorAll('section pre, section marp-pre').forEach(addButton);
+})();
+</script>
+<script>
+/* esi-nav: Back steps one slide back; the last slide seen is offered again on reopen */
+(function () {
+  var view = new URLSearchParams(location.search).get('view');
+  if (view === 'overview' || view === 'next') return;
+  var KEY = 'esi-last:' + location.pathname;
+  var ready = false;
+  setTimeout(function () { ready = true; }, 1200);
+  var replace = history.replaceState.bind(history);
+  function remember(h) { if (/^#\d+/.test(h)) { try { localStorage.setItem(KEY, h); } catch (e) {} } }
+  history.replaceState = function (state, title, url) {
+    var next = url ? new URL(url, location.href).hash : '';
+    if (ready && /^#\d+/.test(next) && next !== location.hash) history.pushState(state, title, url);
+    else replace(state, title, url);
+    remember(next);
+  };
+  window.addEventListener('hashchange', function () { remember(location.hash); });
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var opened = location.hash;
+  if (saved && /^#\d+/.test(saved) && saved !== '#1' && (!opened || opened === '#1')) {
+    window.addEventListener('load', function () {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = 'กลับไปหน้า ' + saved.slice(1) + ' ที่ดูค้างไว้';
+      b.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:50;padding:8px 14px;border:0;border-radius:8px;background:#124e78;color:#fff;font:600 15px sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer';
+      b.addEventListener('click', function () { location.hash = saved; b.remove(); });
+      document.body.appendChild(b);
+      setTimeout(function () { b.remove(); }, 10000);
+    });
+  }
 })();
 </script>
 <!-- /esi-copy -->

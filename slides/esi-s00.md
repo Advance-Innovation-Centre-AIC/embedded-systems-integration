@@ -309,7 +309,7 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 <div class="play">
 <div>
 
-<p style="font-size:.72em;margin:0 0 .2em"><b>ที่ 1</b> แทรกก่อนบรรทัด 150 <code>def draw():</code> (ชิดซ้าย)</p>
+<p style="font-size:.72em;margin:0 0 .2em"><b>ที่ 1</b> คลิกบรรทัดว่าง 149 (เหนือ <code>def draw():</code> บรรทัด 150) แล้ววาง</p>
 
 ```python
 LOW, HIGH = 20, 80
@@ -321,10 +321,10 @@ def auto():
         tapped()       # สั่งปิด
 ```
 
-<p style="font-size:.72em;margin:.5em 0 .2em"><b>ที่ 2</b> แทรกบรรทัดใหม่ระหว่างบรรทัด 184 <code>simulate()</code> กับ 185 <code>draw()</code> ย่อหน้า 8 ช่อง</p>
+<p style="font-size:.72em;margin:.5em 0 .2em"><b>ที่ 2</b> ในลูปท้ายไฟล์ คลิกหน้าคำ <code>draw()</code> ที่อยู่ใต้ <code>simulate()</code> วางบรรทัดนี้ แล้วกด Enter</p>
 
 ```python
-        auto()
+auto()  # เรียกฟังก์ชัน auto() ทุก 1 วินาที
 ```
 
 </div>

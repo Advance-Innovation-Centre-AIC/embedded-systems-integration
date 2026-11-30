@@ -801,5 +801,38 @@ S.<span class="hljs-property">client</span>.<span class="hljs-title function_">p
   document.querySelectorAll('section pre, section marp-pre').forEach(addButton);
 })();
 </script>
+<script>
+/* esi-nav: Back steps one slide back; the last slide seen is offered again on reopen */
+(function () {
+  var view = new URLSearchParams(location.search).get('view');
+  if (view === 'overview' || view === 'next') return;
+  var KEY = 'esi-last:' + location.pathname;
+  var ready = false;
+  setTimeout(function () { ready = true; }, 1200);
+  var replace = history.replaceState.bind(history);
+  function remember(h) { if (/^#\d+/.test(h)) { try { localStorage.setItem(KEY, h); } catch (e) {} } }
+  history.replaceState = function (state, title, url) {
+    var next = url ? new URL(url, location.href).hash : '';
+    if (ready && /^#\d+/.test(next) && next !== location.hash) history.pushState(state, title, url);
+    else replace(state, title, url);
+    remember(next);
+  };
+  window.addEventListener('hashchange', function () { remember(location.hash); });
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var opened = location.hash;
+  if (saved && /^#\d+/.test(saved) && saved !== '#1' && (!opened || opened === '#1')) {
+    window.addEventListener('load', function () {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = 'กลับไปหน้า ' + saved.slice(1) + ' ที่ดูค้างไว้';
+      b.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:50;padding:8px 14px;border:0;border-radius:8px;background:#124e78;color:#fff;font:600 15px sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer';
+      b.addEventListener('click', function () { location.hash = saved; b.remove(); });
+      document.body.appendChild(b);
+      setTimeout(function () { b.remove(); }, 10000);
+    });
+  }
+})();
+</script>
 <!-- /esi-copy -->
 </body></html>
