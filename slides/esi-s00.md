@@ -150,32 +150,35 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 
 # คาบ 00 ปูพื้นก่อนลงมือ
 
-## ภาพใหญ่ภาพเดียวกัน ก่อนคาบแรก
+## วงจรแรกบนโน้ตบุ๊กของเรา: BENTO Scene + BENTO Emulator
 
 > **ข้อความวิ่งผ่าน broker ตามชื่อ topic · PLC ตอบเมื่อถูกถามเท่านั้น**
 
-Embedded Systems Integration · คาบ 0 ก่อนคาบ 1 · ราว 1 ชั่วโมง ไม่ต้องใช้บอร์ด
+Embedded Systems Integration · คาบ 0 · สัปดาห์แรก · 3 ชั่วโมง · Scene + BENTO Emulator แล้วปิดท้ายด้วย Eva Kit
 
 ---
 
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/guide/bs_window.webp" alt="BENTO Scene ระบบถังน้ำเล็ก พร้อมแผงข้อความ MQTT"><figcaption style="font-size:.74em"><b>MQTT</b> อ่าน topic และ JSON จากจอ Scene ได้เอง</figcaption></figure>
+<figure><img src="img/guide/bs_board.webp" alt="BENTO Scene ถังน้ำเล็กขณะบอร์ดจำลองต่ออยู่และสั่งปั๊ม P-1"><figcaption style="font-size:.74em"><b>วงจรแรก</b> <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> บน BENTO Emulator ต่อ Scene บนเครื่องเดียวกัน แล้วสั่งปั๊ม</figcaption></figure>
+<figure><img src="img/course/s00-auto-eva.webp" alt="จอถัง T-1 ที่ปั๊มเปิดเองเมื่อน้ำต่ำ ป้าย SIM"><figcaption style="font-size:.74em"><b>แก้โค้ด</b> ให้บอร์ดสั่งปั๊มเองเมื่อน้ำต่ำกว่า 30 % แล้วส่งลง Eva Kit</figcaption></figure>
 <figure><img src="img/guide/farm_plc.webp" alt="BENTO Scene ฟาร์มผัก พร้อมแผงรีจิสเตอร์ PLC"><figcaption style="font-size:.74em"><b>PLC</b> เห็นกับตาว่า PLC ตัดสินใจเอง บอร์ดแค่ตั้งค่าและเฝ้าดู</figcaption></figure>
-<figure><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 กับปั๊ม P-1 ใน BENTO Emulator ป้าย SIM"><figcaption style="font-size:.74em"><b>IDE</b> รันโปรเจกต์แรก <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> ใน BENTO Emulator</figcaption></figure>
 </div>
 
 <div class="timeline">
-<div style="flex:5;background:#546e7a"><b>0:00</b>เตรียม</div>
-<div style="flex:5;background:#c62828"><b>0:05</b>บท 0</div>
-<div style="flex:20;background:#ef6c00"><b>0:10</b>พื้นฐาน 1–3<br>MQTT</div>
-<div style="flex:15;background:#124e78"><b>0:30</b>พื้นฐาน 4–5<br>PLC</div>
-<div style="flex:10;background:#5e35b1"><b>0:45</b>พื้นฐาน 6–8</div>
-<div style="flex:5;background:#2e7d32"><b>0:55</b>ทบทวน</div>
+<div style="flex:15;background:#546e7a"><b>0:00</b>เปิดคอร์ส</div>
+<div style="flex:20;background:#c62828"><b>0:15</b>เตรียม<br>บท 0</div>
+<div style="flex:30;background:#ef6c00"><b>0:35</b>กิจกรรม 1<br>วงจรแรก</div>
+<div style="flex:25;background:#ad1457"><b>1:05</b>กิจกรรม 2</div>
+<div style="flex:10;background:#78909c"><b>1:30</b>พัก</div>
+<div style="flex:30;background:#124e78"><b>1:40</b>กิจกรรม 3<br>แก้โค้ด</div>
+<div style="flex:20;background:#5e35b1"><b>2:10</b>กิจกรรม 4<br>PLC</div>
+<div style="flex:15;background:#c62828"><b>2:30</b>งานรวม<br>Eva Kit</div>
+<div style="flex:15;background:#2e7d32"><b>2:45</b>สรุป</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Scene และ BENTO Emulator · คู่มือ BENTO Scene พื้นฐานที่ 1, 4 · ใบงาน sessions/s00-foundation/README.md</div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO Emulator · คู่มือ BENTO Scene พื้นฐานที่ 2, 4 · ใบงาน sessions/s00-foundation/README.md</div>
 
 ---
 
@@ -189,7 +192,7 @@ Embedded Systems Integration · คาบ 0 ก่อนคาบ 1 · ราว
 
 <div class="tip">ถ้าใช้เครื่องมือ AI ช่วยอ่าน: ก่อนไปคาบ 1 เล่าภาพใหญ่ให้เพื่อนฟังได้ด้วยคำของตัวเอง โดยไม่เปิดโน้ต</div>
 
-<div class="no">ยังไม่มี BENTO Scene ก็เริ่มได้ ภาพทุกภาพคือสิ่งที่ควรเห็น · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="no">ติดตั้ง Scene ไม่ทันก็เริ่มได้ ภาพทุกภาพคือสิ่งที่ควรเห็น และกิจกรรม 3 กับงานรวมทำได้โดยไม่มี Scene · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
 ---
 
@@ -251,9 +254,155 @@ Embedded Systems Integration · คาบ 0 ก่อนคาบ 1 · ราว
 
 <!-- _class: sec -->
 
+# ลงมือ: กิจกรรมของวันนี้
+
+<div class="lead">ทุกอย่างอยู่บนโน้ตบุ๊กเครื่องเดียว Scene เป็นหน้างานจำลอง BENTO Emulator เป็นบอร์ดจำลอง คุยกันผ่าน broker ของ Scene บนเครื่องนี้</div>
+
+---
+
+## กิจกรรม 1 · วงจรแรก: BENTO Emulator ต่อ BENTO Scene บนเครื่องเดียวกัน
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/guide/bs_board.webp" alt="Scene ถังน้ำเล็ก บอร์ดจำลองต่ออยู่ในแผงต่อบอร์ด การ์ดปั๊ม P-1 เดิน และแถว tiny/pump/state ในแผงข้อความ" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 2 ภาพที่ 6 · แผงต่อบอร์ดซ้ายบนมีบอร์ดจำลองที่ 127.0.0.1</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Scene: <b>ถังน้ำเล็ก</b> · เปิด <b>แผงช่าง</b> · ใครเชื่อมต่อได้ = <b>เครื่องนี้เท่านั้น</b></span></li>
+<li><span>แผง <b>ต่อบอร์ด</b> กดคัดลอก 5 บรรทัด (ที่อยู่ <code>127.0.0.1</code>)</span></li>
+<li><span>IDE: เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> วางทับ 5 บรรทัดบนสุด · <b>Run on Emulator</b></span></li>
+<li><span>ป้ายจอจำลอง SIM → <b>LIVE</b> · แตะ <b>เปิด/ปิดปั๊ม</b></span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ชี้ได้ว่า <code>tiny/tank</code> Scene ส่ง · <code>tiny/pump/cmd</code> บอร์ดส่ง · <code>tiny/pump/state</code> Scene ตอบ และการ์ด P-1 เปลี่ยนตาม</div>
+</div>
+</div>
+
+<div class="tip">Chrome ถามเรื่องอุปกรณ์ในเครือข่ายภายใน กด Allow · แตะแล้วขึ้น "จำลองอยู่ ไม่ได้ส่งจริง" แปลว่ายังไม่ LIVE</div>
+
+---
+
+## กิจกรรม 2 · ผู้ส่งเงียบไป และอ่าน JSON บนวงจรจริง
+
+<div class="cols">
+<div>
+
+<ol class="steps">
+<li><span>วงจรจากกิจกรรม 1 ยังรันอยู่ ทำ <b>ลองเล่น · ผู้รับไม่รู้ว่าผู้ส่งเงียบไป</b> (พื้นฐานที่ 2)</span></li>
+<li><span>ระหว่างที่ <code>tank</code> เงียบ ดูจอจำลองไปด้วย ป้ายกับตัวเลขบอกอะไร</span></li>
+<li><span>ทำ <b>ลองเล่น · เปิดข้อความจริงหนึ่งแถว แล้วนับไบต์</b> (พื้นฐานที่ 3) กับแถว <code>tiny/tank</code></span></li>
+</ol>
+
+<div class="see"><b>ผ่านเมื่อ</b> บอกได้ว่าทำไมโปรแกรมบนบอร์ดต้องจับเวลาเองว่าค่าล่าสุดมาเมื่อไร (คาบ 2 และคาบ 4 เราจะเขียนส่วนนี้)</div>
+
+</div>
+<div class="c40">
+
+```json
+{"level": 47, "pump": 0}
+```
+
+<div class="anim-in">
+<p style="font-size:.8em"><code>level</code> ระดับน้ำ % · <code>pump</code> ปั๊มเดินจริงหรือไม่</p>
+<p style="font-size:.8em">อักษรไทยหนึ่งตัวใช้ 3 ไบต์</p>
+<p style="font-size:.8em">ผู้รับได้แค่ความเงียบ ไม่มีใครแจ้ง</p>
+</div>
+
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 · แก้โค้ด: ให้บอร์ดสั่งปั๊มเองเมื่อน้ำต่ำ
+
+<div class="cols">
+<div>
+
+```python
+# ส่วนที่ 1: วางก่อนบรรทัด def draw():
+LOW, HIGH = 30, 80     # ต่ำกว่า LOW เปิด · สูงกว่า HIGH ปิด
+
+def auto():
+    if V["level"] < LOW and not V["cmd"]:
+        tapped()       # ทางส่งคำสั่งเดิมของปุ่ม: เปิด
+    elif V["level"] > HIGH and V["cmd"]:
+        tapped()       # ปิด
+
+# ส่วนที่ 2: ในบล็อกทุก 1 วินาทีของลูป
+        auto()         # ก่อน draw()
+        draw()
+```
+
+</div>
+<div class="c40">
+<div class="shot"><img src="img/course/s00-auto-eva.webp" alt="จอถัง T-1 ปั๊ม P-1 เดินเองหลังน้ำลดต่ำกว่า 30 เปอร์เซ็นต์" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · ไม่มีใครแตะ ปั๊มเปิดเองหลังน้ำลดต่ำกว่า 30 %</div>
+<div class="see"><b>ผ่านเมื่อ</b> Scene ที่ ×10 ปั๊ม P-1 เดินเองต่ำกว่า 30 % หยุดเองเกิน 80 % และตอบได้ว่าทำไมใช้สองเส้น</div>
+<div class="credit">เฉลย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s00-foundation/examples/s00_tiny_tank_auto.py" target="_blank">examples/s00_tiny_tank_auto.py</a></div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 · PLC และ Modbus TCP บนฟาร์มผัก
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/guide/farm_plc.webp" alt="BENTO Scene ฟาร์มผัก พร้อมแผงรีจิสเตอร์ PLC" style="max-height:380px"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 4</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปลี่ยนระบบเป็น <b>ฟาร์มผัก</b> (ถังน้ำเล็กไม่มี PLC)</span></li>
+<li><span>ทำ <b>ลองเล่น · PLC ตัดสินใจเอง</b> (พื้นฐานที่ 4)</span></li>
+<li><span>ทำ <b>ลองเล่น · ยกค่าตั้งแล้วดูไฟ tank_high</b> (พื้นฐานที่ 5)</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> บอกได้ว่าเปิด Coil <code>pump_run</code> แล้วทำไมปั๊มหยุดเองที่ 60 % และอ่าน 599 จาก Input 3 เป็นหน่วยจริงได้</div>
+</div>
+</div>
+
+---
+
+## งานรวม · โปรแกรมเดียวกันบน Eva Kit
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s00-auto-eva.webp" alt="จอ Eva Kit ถัง T-1 ป้าย SIM ปั๊มเปิดเอง" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Emulator โปรไฟล์ Eva Kit · บนบอร์ดจริงจอเดียวกันขึ้นป้าย SIM ถังจำลองในบอร์ด</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เสียบ Eva Kit · IDE กด <b>Connect</b> เลือก <b>KitProg3</b> จนขึ้น Connected</span></li>
+<li><span>ไฟล์จากกิจกรรม 3 → <b>Program to Device</b> (ถามแทนที่ กด Replace)</span></li>
+<li><span>ดูปั๊มจำลองเปิดปิดเองระหว่าง 30 กับ 80</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> อธิบายได้ว่าทำไมบอร์ดขึ้น SIM ทั้งที่ Emulator ขึ้น LIVE: <code>127.0.0.1</code> คือเครื่องตัวเอง สำหรับ Eva Kit คือตัวบอร์ด ไม่ใช่โน้ตบุ๊ก</div>
+<div class="tip">ให้บอร์ดจริงต่อ Scene ต้องแชร์ Scene ในเครือข่ายและจับคู่บอร์ด เราทำในคาบ 8</div>
+</div>
+</div>
+
+---
+
+## ความสามารถเพิ่มเติม · วงจรเดียวกันด้วย Flow
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/guide/ide_first-project_shots_flow-live-on.webp" alt="BENTO IDE เส้นทาง Flow สร้างโค้ดถัง T-1 แล้วรันบน Emulator ขึ้น LIVE ต่อ broker ของ Scene ทาง WebSocket" style="max-height:380px"></div>
+<div class="credit">ภาพจาก BENTO IDE · คู่มือ BENTO Scene ส่วนที่ 2 "โปรเจกต์แรกใน BENTO Flow" · Terminal บอกว่าต่อ broker จริงทาง WebSocket</div>
+</div>
+<div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> แท็บ <b>Flow</b> ทำถัง T-1 กับปั๊ม P-1 ด้วยการ์ดและสาย ตามคู่มือส่วนที่ 2<br><b>ผ่านเมื่อ:</b> จอจาก Flow ต่อ Scene แล้วสั่งปั๊มได้ และชี้ได้ว่าการ์ดใบไหน publish</div>
+<div class="quest"><b class="lv">เพิ่มเติม B</b> ทำ <b>ลองเล่น · วาดแผนผัง topic</b> ของฟาร์มผัก (พื้นฐานที่ 1)<br><b>ผ่านเมื่อ:</b> แผนผังบอกได้ว่าแต่ละ topic ใครส่ง ใครควรฟัง</div>
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
 <div class="when">ราว 50 นาที · อ่านภาพ + ลองเล่น</div>
 
-# ปูพื้นก่อนลงมือ: เก้าเรื่องจากคู่มือ BENTO Scene
+# อ่านประกอบ: เก้าเรื่องจากคู่มือ BENTO Scene
 
 <div class="anim-in">
 <div class="flow"><b>0<br>ล็อกหรือยัง</b><i>→</i><b>1–3<br>MQTT</b><i>→</i><b>4–5<br>PLC Modbus</b><i>→</i><b>6–7<br>ปุ่ม Scene IDE</b><i>→</i><b>8<br>คำสั่งตรวจผลได้</b></div>
@@ -705,13 +854,25 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 ---
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์: เริ่มหลังคาบ 1
+## คลิปประจำสัปดาห์ที่ 0 · คลิปลงมือ
 
-<div class="clip"><b>ยังไม่มีคลิป</b> คาบนี้เป็นการอ่านเองก่อนพบโค้ชครั้งแรก โค้ชเล่าเรื่องคลิปและการสุ่มหัวข้อในคาบ 1 ส่วนเรื่อง MQTT กับ Modbus ของคาบนี้จะกลับมาเป็นหัวข้อสุ่มในคาบ 4 และคาบ 6 ตอนที่คุณมีบอร์ดและหน้างานของตัวเองแล้ว</div>
+<div class="clip"><b>โจทย์</b> เล่าให้เพื่อนที่ยังไม่เคยเปิด Scene ฟังว่าคุณต่อ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> บน BENTO Emulator เข้า Scene ได้อย่างไร แถวไหนในแผงข้อความ MQTT ที่บอกว่าคำสั่งไปถึงแล้ว และแก้โค้ดตรงไหนให้ปั๊มเปิดเองเมื่อน้ำต่ำ · 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 1</div>
+
+<div class="cols">
+<div>
 
 <div class="cards clipcards anim-in" style="grid-template-columns:repeat(2,1fr)">
-<div class="card" style="background:#124e78"><b>คลิปความรู้</b>คาบที่มีหลักการหรือเทคนิคใหม่ โค้ชสุ่มหัวข้อย่อยให้ เพื่อนหลายคนได้หัวข้อเดียวกัน แต่ละคนยกตัวอย่างจากหน้างานของตัวเอง</div>
-<div class="card" style="background:#6a1b9a"><b>คลิปลงมือ</b>คาบที่ทำให้ของรันบน BENTO Emulator บนบอร์ด หรือใน Scene ทุกคนเล่าของตัวเอง ว่าทำอะไรให้รันได้ คิดอย่างไร ติดตรงไหน และแก้อย่างไร</div>
+<div class="card" style="background:#124e78"><b>① ทำอะไรให้รันได้</b>บน BENTO Emulator บนบอร์ด หรือใน Scene ให้เพื่อนเห็นผลที่ได้</div>
+<div class="card" style="background:#6a1b9a"><b>② คิดอย่างไร</b>ทำไมเลือกทางนี้ และลองอะไรก่อน</div>
+<div class="card" style="background:#00695c"><b>③ ติดตรงไหน</b>อาการที่เห็นจริง เช่น ข้อความบนจอหรือใน TERMINAL</div>
+<div class="card" style="background:#bf360c"><b>④ แก้อย่างไร</b>ลองอะไรแล้วอะไรได้ผล ครั้งหน้าจะทำอย่างไร</div>
+</div>
+
+</div>
+<div class="c40">
+<div class="shot"><img src="img/guide/bs_board.webp" alt="Scene ถังน้ำเล็กขณะบอร์ดจำลองต่ออยู่และสั่งปั๊ม P-1 ให้เดิน" style="max-height:250px;background:#fff"></div>
+<div class="credit">ภาพจากคู่มือ: บอร์ดจำลองต่อ Scene บนเครื่องเดียวกัน</div>
+</div>
 </div>
 
 <div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
@@ -782,9 +943,10 @@ s00 | ลองเล่น _/9 | ทบทวน _/9 | มั่นใจ _/5 |
 <div class="goal">
 
 **ก่อนคาบ 1**
-- ทำลองเล่นให้ครบเท่าที่ทำได้
+- ทำกิจกรรมที่ยังค้างให้ครบ
 - ตอบทบทวน 9 ข้อ
-- เตรียม Chrome หรือ Edge และสาย USB-C ที่ส่งข้อมูลได้
+- ส่งคลิปลงมือของคาบนี้
+- เตรียม reTerminal กับสายที่ส่งข้อมูลได้
 
 </div>
 
@@ -797,4 +959,4 @@ s00 | ลองเล่น _/9 | ทบทวน _/9 | มั่นใจ _/5 |
 
 # เจอกันคาบ 1
 
-<div class="lead">คาบหน้า: แกะกล่อง Eva Kit กับ reTerminal แล้วกด Program to Device ครั้งแรก ปุ่มที่เราเพิ่งรู้จักวันนี้จะได้ใช้จริง</div>
+<div class="lead">คาบหน้า: จอ Smart HMI ตัวแรกบน Eva Kit และ reTerminal ต่อจากวงจรที่เราเพิ่งทำวันนี้</div>

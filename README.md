@@ -39,7 +39,7 @@
 
 | คาบ | หัวข้อ | งานรวม | Design Thinking |
 |---|---|---|---|
-| [0](sessions/s00-foundation/) | ปูพื้นก่อนลงมือ: ภาพใหญ่ภาพเดียวกันจากคู่มือ BENTO Scene ส่วนที่ 1 (ทำก่อนคาบ 1) | ทดสอบตัวเอง 9 ข้อ | |
+| [0](sessions/s00-foundation/) | ปูพื้นก่อนลงมือ: วงจรแรกด้วย BENTO Scene + BENTO Emulator บนโน้ตบุ๊ก แก้โค้ดให้บอร์ดสั่งปั๊มเอง แล้วส่งลง Eva Kit (สัปดาห์แรก 3 ชั่วโมง) | โปรแกรมเดียวกันบน Eva Kit | |
 | [1](sessions/s01-kickoff/) | เปิดสนาม: แกะกล่อง Eva Kit + reTerminal และภาพใหญ่ 4 ชิ้น | จอแรกบนบอร์ดของตัวเอง | Empathize |
 | [2](sessions/s02-eva-sense/) | Eva Kit 1: MicroPython, เซนเซอร์, จังหวะเวลา | อ่าน → ตัดสิน → ลงมือ บนบอร์ด | |
 | [3](sessions/s03-eva-edge-ai/) | Eva Kit 2: Edge AI บนบอร์ด | AI ที่ตอบว่า "ไม่แน่ใจ" ได้ | |
