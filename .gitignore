@@ -8,3 +8,5 @@ clips/roster*.txt
 .impeccable/
 PRODUCT.md
 DESIGN.md
+# build and check tools stay on the author's machine
+tools/
