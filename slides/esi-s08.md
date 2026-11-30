@@ -773,16 +773,16 @@ def send():           # ส่งสถานะไป Scene
 <div class="cols">
 <div>
 <div class="shot"><img src="img/guide/rb_eva_local_03.webp" alt="แผงต่อบอร์ดของ Scene มีบอร์ดสองตัวขึ้นพร้อมกัน" style="max-height:250px"></div>
-<div class="quest"><b class="lv">ลับ 1</b> <span class="dev eva">Eva Kit</span> เข้าหน้างานด้วย · ตัวอย่างช่อง Eva Kit ของสาย พิมพ์ <code>SCENE_IP</code> กับ <code>PREFIX</code> แก้ <code>CLIENT</code> ไม่ให้ซ้ำ (≤ 23 ตัว) แล้วลอง <code>mqtt.pair(..., timeout_ms=120000)</code><br><b>ผ่านเมื่อ:</b> บอร์ดสองตัวขึ้นในรายการพร้อมกัน</div>
+<div class="quest"><b class="lv">เพิ่มเติม 1</b> <span class="dev eva">Eva Kit</span> เข้าหน้างานด้วย · ตัวอย่างช่อง Eva Kit ของสาย พิมพ์ <code>SCENE_IP</code> กับ <code>PREFIX</code> แก้ <code>CLIENT</code> ไม่ให้ซ้ำ (≤ 23 ตัว) แล้วลอง <code>mqtt.pair(..., timeout_ms=120000)</code><br><b>ผ่านเมื่อ:</b> บอร์ดสองตัวขึ้นในรายการพร้อมกัน</div>
 </div>
 <div>
 <div style="overflow:hidden;width:508px;height:186px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อ" style="display:block;max-width:none;width:1200px;margin:-640px 0 0 -680px;filter:none"></div>
-<div class="quest"><b class="lv">ลับ 2</b> <span class="dev scene">Scene</span> ให้กรรมการตัดสิน · กด เริ่ม ภารกิจจากกิจกรรม 3 ตอน reTerminal LIVE แล้วบอกได้ว่าตัวอย่าง basic ขาดคำเตือนอะไร</div>
-<div class="quest"><b class="lv">ลับ 3</b> ตั้ง ×10 ดูการ์ดกับภารกิจเปลี่ยนอย่างไร เขียน 1 ประโยคว่าทำไมคู่มือให้ตรวจที่ ×1</div>
+<div class="quest"><b class="lv">เพิ่มเติม 2</b> <span class="dev scene">Scene</span> ให้กรรมการตัดสิน · กด เริ่ม ภารกิจจากกิจกรรม 3 ตอน reTerminal LIVE แล้วบอกได้ว่าตัวอย่าง basic ขาดคำเตือนอะไร</div>
+<div class="quest"><b class="lv">เพิ่มเติม 3</b> ตั้ง ×10 ดูการ์ดกับภารกิจเปลี่ยนอย่างไร เขียน 1 ประโยคว่าทำไมคู่มือให้ตรวจที่ ×1</div>
 </div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Scene · ลับ 1: ถ้าจับคู่ Eva Kit ไม่ได้ จดข้อความที่ขึ้นไว้ แล้วรันต่อด้วยค่าที่พิมพ์เอง บอร์ดสองตัวขึ้นพร้อมกันก็นับว่าผ่าน</div>
+<div class="credit">ภาพจาก BENTO Scene · เพิ่มเติม 1: ถ้าจับคู่ Eva Kit ไม่ได้ จดข้อความที่ขึ้นไว้ แล้วรันต่อด้วยค่าที่พิมพ์เอง บอร์ดสองตัวขึ้นพร้อมกันก็นับว่าผ่าน</div>
 
 ---
 

@@ -199,10 +199,10 @@
 - **คำใบ้ทีละขั้น:** ① ซ้อมคนเดียวก่อน 1 รอบพร้อมจับเวลา ② ถ้าขั้นไหนพัง ให้บอกว่าพังตรงไหนและเห็นจากแถวไหน (ยังนับว่าเข้าใจระบบ) ③ ถามเพื่อนสายเดียวกันให้ช่วยดูแผงข้อความระหว่างซ้อม
 
 ### ความสามารถเพิ่มเติม (ไม่บังคับ)
-- **ลับ 1: ผล AI ขึ้นป้ายของ Scene** ส่งผล Edge AI ของ Eva Kit ไปที่ `<PREFIX>device/<รหัสบอร์ด>/ai/inference` ตามรูปแบบใน `ai_topic()` และ `ai_payload()` ของ [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) แล้วเปิดสวิตช์ในหน้าต่าง **ตัวจำลองอุปกรณ์** ให้การ์ด AI ขึ้น ป้ายต้องขึ้นแท็ก **ลิงก์ยังไม่ยืนยัน** อธิบายได้ว่าทำไม
-- **ลับ 2: รู้เมื่อ Eva Kit เงียบ** ให้ reTerminal ขึ้น "Eva Kit ขาดการติดต่อ" เมื่อไม่มี telemetry เกิน 15 วินาที ลองถอดสาย Eva Kit ดู อิง [`aiot-s12-04-heartbeat-and-alert`](https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert) และ [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline)
-- **ลับ 3: คำสั่งที่สอง** เพิ่มปุ่มตั้งเกณฑ์ `{"cmd":"set","warn":60,"id":n}` พร้อมหน้าต่างยืนยันก่อนส่ง อิง [`aiot-s04-13-confirm-before-acting`](https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting) และแสดงผลจาก `.../ack` ว่า Eva Kit รับหรือปฏิเสธ
-- **ลับ 4: ภารกิจของหน้างานเอง** ทำตามลับ 5 ของคาบ 9 บนหน้างานของทีม แล้วกด **เริ่ม** ขณะ Eva Kit ส่งค่าอยู่ ภารกิจต้องยังผ่าน และอธิบายได้ว่าแต่ละบรรทัดใน `pass_all` ตรวจอะไร
+- **เพิ่มเติม 1: ผล AI ขึ้นป้ายของ Scene** ส่งผล Edge AI ของ Eva Kit ไปที่ `<PREFIX>device/<รหัสบอร์ด>/ai/inference` ตามรูปแบบใน `ai_topic()` และ `ai_payload()` ของ [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) แล้วเปิดสวิตช์ในหน้าต่าง **ตัวจำลองอุปกรณ์** ให้การ์ด AI ขึ้น ป้ายต้องขึ้นแท็ก **ลิงก์ยังไม่ยืนยัน** อธิบายได้ว่าทำไม
+- **เพิ่มเติม 2: รู้เมื่อ Eva Kit เงียบ** ให้ reTerminal ขึ้น "Eva Kit ขาดการติดต่อ" เมื่อไม่มี telemetry เกิน 15 วินาที ลองถอดสาย Eva Kit ดู อิง [`aiot-s12-04-heartbeat-and-alert`](https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert) และ [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline)
+- **เพิ่มเติม 3: คำสั่งที่สอง** เพิ่มปุ่มตั้งเกณฑ์ `{"cmd":"set","warn":60,"id":n}` พร้อมหน้าต่างยืนยันก่อนส่ง อิง [`aiot-s04-13-confirm-before-acting`](https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting) และแสดงผลจาก `.../ack` ว่า Eva Kit รับหรือปฏิเสธ
+- **เพิ่มเติม 4: ภารกิจของหน้างานเอง** ทำตามเพิ่มเติม 5 ของคาบ 9 บนหน้างานของทีม แล้วกด **เริ่ม** ขณะ Eva Kit ส่งค่าอยู่ ภารกิจต้องยังผ่าน และอธิบายได้ว่าแต่ละบรรทัดใน `pass_all` ตรวจอะไร
 
 ## 5. Design Thinking สัปดาห์นี้
 

@@ -743,12 +743,12 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="trio">
-<figure><img src="img/guide/l22_switch.webp" alt="สวิตช์แสดงภาพและการ์ด AI ที่ส่งมาทาง MQTT ในตัวจำลองอุปกรณ์"><figcaption><b>ลับ 1</b> ตัวจำลองอุปกรณ์: ติ๊กแสดงภาพและการ์ด AI อ่านแท็ก จำลอง / ทดสอบ / ลิงก์ยังไม่ยืนยัน แล้วปิดสวิตช์</figcaption></figure>
-<figure><img src="img/guide/l23_rule_preview_b31.webp" alt="กฎสถานะของชิ้น ระดับมากกว่าหรือเท่ากับ 90 เป็นสีแดง ปุ่มดูตัวอย่าง"><figcaption><b>ลับ 2</b> กฎสถานะของชิ้นในสำเนาระบบ เช่น <code>ระดับ ≥ 90 → แดง</code> อธิบายว่าทำไมไม่มีเสียง</figcaption></figure>
+<figure><img src="img/guide/l22_switch.webp" alt="สวิตช์แสดงภาพและการ์ด AI ที่ส่งมาทาง MQTT ในตัวจำลองอุปกรณ์"><figcaption><b>เพิ่มเติม 1</b> ตัวจำลองอุปกรณ์: ติ๊กแสดงภาพและการ์ด AI อ่านแท็ก จำลอง / ทดสอบ / ลิงก์ยังไม่ยืนยัน แล้วปิดสวิตช์</figcaption></figure>
+<figure><img src="img/guide/l23_rule_preview_b31.webp" alt="กฎสถานะของชิ้น ระดับมากกว่าหรือเท่ากับ 90 เป็นสีแดง ปุ่มดูตัวอย่าง"><figcaption><b>เพิ่มเติม 2</b> กฎสถานะของชิ้นในสำเนาระบบ เช่น <code>ระดับ ≥ 90 → แดง</code> อธิบายว่าทำไมไม่มีเสียง</figcaption></figure>
 <figure><img src="img/guide/l23_lamp_alarm.webp" alt="ถังน้ำขึ้นสีที่เลือกเมื่อค่าถึงเกณฑ์"><figcaption>กฎเปลี่ยนแค่สีในภาพ เสียงจริงมาจากหัวข้อ <b>เตือน</b> ของชิ้นกับปุ่มกระดิ่ง</figcaption></figure>
 </div>
 
-<div class="quest"><b class="lv">ลับ 3</b> ภารกิจยาก: <code>fail_safe_soil</code> (ฟาร์ม) หรือม่านแสงที่ ×1 กับ ×10 (โรงงาน) · <b class="lv">ลับ 4</b> <span class="dev eva">Eva Kit</span> รันตัวอย่าง basic คู่กับ reTerminal แล้วดูว่าภารกิจนับข้อความจากบอร์ดไหน</div>
+<div class="quest"><b class="lv">เพิ่มเติม 3</b> ภารกิจยาก: <code>fail_safe_soil</code> (ฟาร์ม) หรือม่านแสงที่ ×1 กับ ×10 (โรงงาน) · <b class="lv">เพิ่มเติม 4</b> <span class="dev eva">Eva Kit</span> รันตัวอย่าง basic คู่กับ reTerminal แล้วดูว่าภารกิจนับข้อความจากบอร์ดไหน</div>
 
 <div class="credit">ภาพจาก BENTO Scene · คู่มือฯ ส่วนที่ 3 บทที่ 19 22 23 · สำเนาระบบมีคำนำหน้าของตัวเอง ต้องคัดลอก 5 บรรทัดและจับคู่ใหม่</div>
 
