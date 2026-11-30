@@ -337,7 +337,7 @@ def auto():
 <div class="c40">
 <div class="shot"><img src="img/course/s00-auto-eva.webp" alt="จอถัง T-1 ปั๊ม P-1 เดินเองหลังน้ำลดถึงเส้นล่าง" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · ไม่มีใครแตะ ปั๊มเปิดเองหลังน้ำลดถึงเส้นล่าง</div>
-<div class="see"><b>ผ่านเมื่อ</b> แท็บ <b>ภารกิจ</b> → <b>เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น</b> → เริ่ม → <b>ผ่าน</b> · เปิดภายใน 30 วินาทีหลัง 20 % · ปิดภายใน 10 วินาทีหลัง 80 % · ไม่ถึง 100 %</div>
+<div class="see"><b>ผ่านเมื่อ</b> แท็บ <b>ภารกิจ</b> → <b>เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น</b> → เริ่ม (ตอนปั๊มหยุด) → <b>ผ่าน</b> · เปิดภายใน 30 วินาทีหลัง 20 % · ปิดภายใน 10 วินาทีหลัง 80 % · ไม่ถึง 100 %</div>
 <div class="credit">เฉลย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s00-foundation/examples/s00_tiny_tank_auto.py" target="_blank">examples/s00_tiny_tank_auto.py</a></div>
 </div>
 </div>
