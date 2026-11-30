@@ -547,8 +547,8 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 <div class="tiles anim-in" style="grid-template-columns:repeat(5,1fr);gap:10px">
 <div class="tile"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ"><b class="t">ไอ · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a><br>ด่าน 1, 4 · มากับเฟิร์มแวร์</div>
 <div class="tile"><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟด้วยท่าทาง"><b class="t">ท่าทาง · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a><br>ด่าน 2, 4 · มากับเฟิร์มแวร์</div>
-<div class="tile"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้อง"><b class="t">เด็กร้อง · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a><br>ด่าน 4, โบนัส B · มากับเฟิร์มแวร์</div>
-<div class="tile"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักร"><b class="t">เครื่องจักร · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a><br>โบนัส A · ติดตั้งจาก Edge AI Store ก่อน</div>
+<div class="tile"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้อง"><b class="t">เด็กร้อง · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a><br>ด่าน 4, เพิ่มเติม B · มากับเฟิร์มแวร์</div>
+<div class="tile"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักร"><b class="t">เครื่องจักร · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a><br>เพิ่มเติม A · ติดตั้งจาก Edge AI Store ก่อน</div>
 <div class="tile" style="background:#eceff1;border-color:#cfd8dc"><img src="img/ex/hmi-ai-fall-watch.webp" alt="จอเฝ้าระวังการล้ม"><b class="t" style="color:#607d8b">ไม่ใช้วันนี้</b><a href="https://ide.bentoedge.com/?example=hmi-ai-fall-watch" target="_blank"><code>hmi-ai-fall-watch</code></a><br>หัวไฟล์บอกว่ายังไม่ยืนยันโมเดล</div>
 </div>
 
@@ -837,16 +837,16 @@ def gate(history, enter_at, confirm_at):
 
 ---
 
-## ด่านโบนัส (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น คะแนนผิดปกติ"></div>
-<div class="quest"><b class="lv">โบนัส A</b> หมอฟังเครื่องจักร · ติดตั้งโมเดล Anomalous Vibration จาก Local Edge AI Store (หน้าก่อนหน้า) แล้วรัน <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> ติดบอร์ดบนพัดลมตั้งโต๊ะ<br><b>ผ่านเมื่อ:</b> คะแนนผิดปกติต่างกันชัด ระหว่างพัดลมปกติกับพัดลมที่ติดเทปถ่วงใบพัดข้างเดียว</div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> หมอฟังเครื่องจักร · ติดตั้งโมเดล Anomalous Vibration จาก Local Edge AI Store (หน้าก่อนหน้า) แล้วรัน <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> ติดบอร์ดบนพัดลมตั้งโต๊ะ<br><b>ผ่านเมื่อ:</b> คะแนนผิดปกติต่างกันชัด ระหว่างพัดลมปกติกับพัดลมที่ติดเทปถ่วงใบพัดข้างเดียว</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้องกับปุ่มรับทราบ"></div>
-<div class="quest"><b class="lv">โบนัส B</b> เด็กร้องนานแค่ไหน · รัน <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> เปิดคลิปเสียงเด็กร้อง 25 วินาที<br><b>ผ่านเมื่อ:</b> แถบแดงขึ้นหลังร้องนานเกินเกณฑ์ แตะ "รับทราบ" แล้วปิด และเล่าได้ว่าทำไม "รับทราบ" ไม่เท่ากับ "หายแล้ว"</div>
+<div class="quest"><b class="lv">เพิ่มเติม B</b> เด็กร้องนานแค่ไหน · รัน <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> เปิดคลิปเสียงเด็กร้อง 25 วินาที<br><b>ผ่านเมื่อ:</b> แถบแดงขึ้นหลังร้องนานเกินเกณฑ์ แตะ "รับทราบ" แล้วปิด และเล่าได้ว่าทำไม "รับทราบ" ไม่เท่ากับ "หายแล้ว"</div>
 </div>
 </div>
 

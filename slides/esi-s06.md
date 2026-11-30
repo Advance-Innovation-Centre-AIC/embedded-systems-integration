@@ -414,7 +414,7 @@ Embedded Systems Integration · คาบ 6 / 14
 <li><span>ดูบรรทัดล่าง: อ่านสำเร็จ · ผิดพลาด · เวลาต่อรอบ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> <code>current</code> raw 74 = 7.4 A · <code>temp</code> 350 = 35.0 C · <code>power</code> ใช้ <code>in 8</code> กับ <code>in 9</code> คู่กัน</div>
-<div class="no">บน reTerminal จริงตอน <code>SCENE_IP</code> ว่าง ไฟล์นี้ขึ้น "ต่อ PLC ไม่ได้" ถูกแล้ว (ใช้กับ Scene ในด่านโบนัส A)</div>
+<div class="no">บน reTerminal จริงตอน <code>SCENE_IP</code> ว่าง ไฟล์นี้ขึ้น "ต่อ PLC ไม่ได้" ถูกแล้ว (ใช้กับ Scene ในความสามารถเพิ่มเติม A)</div>
 </div>
 </div>
 
@@ -828,15 +828,15 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 ---
 
-## ด่านโบนัส (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="trio">
-<figure><img src="img/ex/modbus-register-browser.webp" alt="จอดูทุก register ของ PLC อ่านอย่างเดียว"><figcaption><b>โบนัส A PLC ตัวจริงใน Scene</b> โค้ชเปิด Scene สายบรรจุขวด PET และเปิด Modbus · ใส่ IP ของโค้ชใน <code>SCENE_IP</code> ของ <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> · ผ่านเมื่อครบ 8 แถว "อ่านสำเร็จ" เดินขึ้น และบอกได้ว่าทำไมจอนี้อ่านอย่างเดียว</figcaption></figure>
-<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva ส่งค่าจริงออกไป"><figcaption><b>โบนัส B ฝึกที่บ้านใน BENTO Emulator</b> สองแท็บ: Eva Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> · reTerminal รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · <code>PREFIX</code> คำแปลกของตัวเอง และ <code>PING_FIRST = False</code> · ผ่านเมื่อแท็บ reTerminal ขึ้น LIVE ตามลูกบิด</figcaption></figure>
-<figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ"><figcaption><b>โบนัส C ภาพรวมสายการผลิต</b> รัน <a href="https://ide.bentoedge.com/?example=modbus-line-overview" target="_blank"><code>modbus-line-overview</code></a> บน reTerminal ในโหมด SIM · ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
+<figure><img src="img/ex/modbus-register-browser.webp" alt="จอดูทุก register ของ PLC อ่านอย่างเดียว"><figcaption><b>เพิ่มเติม A PLC ตัวจริงใน Scene</b> โค้ชเปิด Scene สายบรรจุขวด PET และเปิด Modbus · ใส่ IP ของโค้ชใน <code>SCENE_IP</code> ของ <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> · ผ่านเมื่อครบ 8 แถว "อ่านสำเร็จ" เดินขึ้น และบอกได้ว่าทำไมจอนี้อ่านอย่างเดียว</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva ส่งค่าจริงออกไป"><figcaption><b>เพิ่มเติม B ฝึกที่บ้านใน BENTO Emulator</b> สองแท็บ: Eva Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> · reTerminal รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · <code>PREFIX</code> คำแปลกของตัวเอง และ <code>PING_FIRST = False</code> · ผ่านเมื่อแท็บ reTerminal ขึ้น LIVE ตามลูกบิด</figcaption></figure>
+<figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ"><figcaption><b>เพิ่มเติม C ภาพรวมสายการผลิต</b> รัน <a href="https://ide.bentoedge.com/?example=modbus-line-overview" target="_blank"><code>modbus-line-overview</code></a> บน reTerminal ในโหมด SIM · ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ด่านโบนัสไม่นับระดับ ทำได้หลังผ่านด่านบอสแล้ว</div>
+<div class="credit">ภาพจาก BENTO Emulator · ความสามารถเพิ่มเติมไม่นับระดับ ทำได้หลังผ่านด่านบอสแล้ว</div>
 
 ---
 

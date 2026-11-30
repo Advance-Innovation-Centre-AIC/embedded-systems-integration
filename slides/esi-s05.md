@@ -906,19 +906,19 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
-## ด่านโบนัส (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="trio">
-<figure><img src="img/ex/rt-keys-was-pressed.webp" alt="จอ rt-keys-was-pressed ไฟ USR STA_RED STA_GREEN กับปุ่ม F1 F2 F3"><figcaption><b>โบนัส A ปุ่ม F1</b> รัน <a href="https://ide.bentoedge.com/?example=rt-keys-was-pressed" target="_blank"><code>rt-keys-was-pressed</code></a> กด F1 F2 F3 ดูไฟบนตัว reTerminal · <code>was_pressed()</code> ต่างจาก <code>is_pressed()</code> อย่างไร ทำไมคนใส่ถุงมือชอบปุ่มจริง</figcaption></figure>
-<figure><img src="img/ex/hmi-water-supply-scene-basic.webp" alt="จอโรงผลิตน้ำประปา"><figcaption><b>โบนัส B จอเดียวกันบน Eva</b> เปลี่ยนบอร์ดเป็น Eva Kit แล้ว Open in HMI Studio อีกครั้ง (800x480) บอก 2 จุดที่เลย์เอาต์ต่าง · ห้ามใช้แถวฟาร์มบน Eva</figcaption></figure>
-<figure><img src="img/ex/aiot-s04-01-first-widgets.webp" alt="จอ widget ตัวแรก ปุ่มทักทายและลาก่อน"><figcaption><b>โบนัส C LVGL ด้วยมือ</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets" target="_blank"><code>aiot-s04-01-first-widgets</code></a> (Eva Kit) เพิ่มวิดเจ็ตเอง 1 ชิ้น ชี้บรรทัดสร้าง (ครั้งเดียว) กับบรรทัดอัปเดต (ทุกรอบ)</figcaption></figure>
+<figure><img src="img/ex/rt-keys-was-pressed.webp" alt="จอ rt-keys-was-pressed ไฟ USR STA_RED STA_GREEN กับปุ่ม F1 F2 F3"><figcaption><b>เพิ่มเติม A ปุ่ม F1</b> รัน <a href="https://ide.bentoedge.com/?example=rt-keys-was-pressed" target="_blank"><code>rt-keys-was-pressed</code></a> กด F1 F2 F3 ดูไฟบนตัว reTerminal · <code>was_pressed()</code> ต่างจาก <code>is_pressed()</code> อย่างไร ทำไมคนใส่ถุงมือชอบปุ่มจริง</figcaption></figure>
+<figure><img src="img/ex/hmi-water-supply-scene-basic.webp" alt="จอโรงผลิตน้ำประปา"><figcaption><b>เพิ่มเติม B จอเดียวกันบน Eva</b> เปลี่ยนบอร์ดเป็น Eva Kit แล้ว Open in HMI Studio อีกครั้ง (800x480) บอก 2 จุดที่เลย์เอาต์ต่าง · ห้ามใช้แถวฟาร์มบน Eva</figcaption></figure>
+<figure><img src="img/ex/aiot-s04-01-first-widgets.webp" alt="จอ widget ตัวแรก ปุ่มทักทายและลาก่อน"><figcaption><b>เพิ่มเติม C LVGL ด้วยมือ</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets" target="_blank"><code>aiot-s04-01-first-widgets</code></a> (Eva Kit) เพิ่มวิดเจ็ตเอง 1 ชิ้น ชี้บรรทัดสร้าง (ครั้งเดียว) กับบรรทัดอัปเดต (ทุกรอบ)</figcaption></figure>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ด่านโบนัสไม่นับระดับ ทำได้หลังผ่านด่านบอสแล้ว</div>
+<div class="credit">ภาพจาก BENTO Emulator · ความสามารถเพิ่มเติมไม่นับระดับ ทำได้หลังผ่านด่านบอสแล้ว</div>
 
 ---
 
-## ด่านโบนัส D: จอคุณภาพอากาศ บอกค่าฝุ่นให้คนอ่านทันที
+## ความสามารถเพิ่มเติม D: จอคุณภาพอากาศ บอกค่าฝุ่นให้คนอ่านทันที
 
 <div class="cols">
 <div>

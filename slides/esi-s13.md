@@ -597,7 +597,7 @@ Embedded Systems Integration · คาบ 13 / 14
 
 ---
 
-## ด่านโบนัส (ไม่บังคับ) · กุญแจที่อยู่ใน Secure Core
+## ความสามารถเพิ่มเติม (ไม่บังคับ) · กุญแจที่อยู่ใน Secure Core
 
 <div class="play">
 <div>

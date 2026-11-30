@@ -1,7 +1,7 @@
 # คาบ 09 — ภารกิจของหน้างาน: ให้ Scene ตัดสิน แล้วปรับจอให้คนหน้างานใช้ได้จริง
 
 **หลักสูตร:** Embedded Systems Integration · **คาบที่:** 09 / 14 · **เวลา:** 3 ชั่วโมง
-**ใช้:** <span>BENTO Scene บนโน้ตบุ๊ก</span> · <span>reTerminal</span> · <span>Eva Kit</span> (ด่านโบนัส)
+**ใช้:** <span>BENTO Scene บนโน้ตบุ๊ก</span> · <span>reTerminal</span> · <span>Eva Kit</span> (ความสามารถเพิ่มเติม)
 **สไลด์:** [slides/esi-s09.html](../../slides/esi-s09.html)
 
 <!-- glance -->
@@ -60,7 +60,7 @@
 | สาย | ตัวอย่างระดับกลางบน reTerminal | ภารกิจที่แนะนำ (ชื่อในแท็บภารกิจ) | Modbus (ด่าน 2) | อย่าใช้ทำด่าน → ใช้แทน |
 |---|---|---|---|---|
 | โรงงาน / เครื่องจักร | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) (ระบบ ส่วนเครื่องจักร มี PLC เครื่องอัด unit 1) | `curtain_stop` ม่านแสงถูกบัง เครื่องอัดต้องหยุด | ในตัวอย่างเอง + [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) หรือ [`modbus-line-overview`](https://ide.bentoedge.com/?example=modbus-line-overview) (ระบบ สายบรรจุขวด PET) | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) (ไม่ส่งอะไรจนกว่าทุก topic จะมา รวม `industry/ai/last`) → ใช้ [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) |
-| ฟาร์ม / บ่อปลา | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) (ระบบ ฟาร์มผัก มี PLC ถังน้ำ unit 1) | อ่านภารกิจของฟาร์มผักแล้วเลือกข้อที่เริ่มจากเหตุถังหรือปั๊ม (ดูชื่อในแท็บ) | ในตัวอย่างเอง + [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) | `fail_safe_soil` ยังเป็นภารกิจที่ยากและยังไม่ยืนยันบนบอร์ดจริง → เก็บไว้ทำด่านโบนัส |
+| ฟาร์ม / บ่อปลา | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) (ระบบ ฟาร์มผัก มี PLC ถังน้ำ unit 1) | อ่านภารกิจของฟาร์มผักแล้วเลือกข้อที่เริ่มจากเหตุถังหรือปั๊ม (ดูชื่อในแท็บ) | ในตัวอย่างเอง + [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) | `fail_safe_soil` ยังเป็นภารกิจที่ยากและยังไม่ยืนยันบนบอร์ดจริง → เก็บไว้เป็นความสามารถเพิ่มเติม |
 | ดูแลผู้สูงอายุ / สุขภาพ | [`hmi-elder-care-scene-mid`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid) · [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) · [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) | `desat_escalation` SpO2 ลด ต้องเตือนระดับกลางแล้วระดับสูง (healthcare) · `pressor_handover` ยาใกล้หมดตอนส่งเวร (medical_devices) | ชุดนี้ไม่มี PLC → ฝึก Modbus กับระบบ ฟาร์มผัก หรือ สายบรรจุขวด PET ชั่วคราว | `hmi-cpap-scene-*` บนบอร์ดที่จับคู่ ยังมีรายงานว่า Scene ไม่ยอมให้ subscribe บางหัวข้อ → ใช้ healthcare หรือ medical_devices |
 | อาคาร / พลังงาน / เมือง | [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) · [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) · [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) · บ้านโซลาร์ใช้ [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) | `overvoltage` แจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง (energy) · ภารกิจของระบบ city / environment / dc (ดูชื่อในแท็บ) ยกเว้น **เตือนฝุ่น PM2.5** ของ environment ซึ่ง Scene 0.6.6 ยังตัดสินให้ผ่านไม่ได้ (ค่าฝุ่นที่ขยับตามเป้าช้า ๆ ยังไม่ขยับ) ฝุ่นใช้แสดงบนจอและเตือนเองได้ แต่ยังไม่ใช่ภารกิจที่นับ | ชุดนี้ไม่มี PLC → ฝึก Modbus กับระบบ ฟาร์มผัก หรือ สายบรรจุขวด PET ชั่วคราว | [`hmi-building-scene-mid`](https://ide.bentoedge.com/?example=hmi-building-scene-mid) (ภารกิจ co2_dcv) · [`hmi-energy-scene-mid`](https://ide.bentoedge.com/?example=hmi-energy-scene-mid) (ภารกิจ tou_dispatch) ผ่านไม่ได้ตามที่เขียน → อาคารใช้ [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) บ้านโซลาร์ใช้ [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) |
 | คลังสินค้า / ความปลอดภัย / ร้านค้า | [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid) · [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid) · [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) · [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `defrost_mask` รอบละลายน้ำแข็งต้องไม่แจ้งเตือน (logistics) · `fridge_door` ประตูตู้แช่เปิดค้าง (pos ด้วย [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic)) | ชุดนี้ไม่มี PLC → ฝึก Modbus กับระบบ ฟาร์มผัก หรือ สายบรรจุขวด PET ชั่วคราว | — |
@@ -170,7 +170,7 @@
   - มีหลักฐานข้อ 10–13 อย่างน้อย 3 ข้อ
 - **คำใบ้ทีละขั้น:** ① ภารกิจเคยผ่านแต่ตอนนี้ไม่ผ่าน = การแก้ไปลบส่วนที่ส่งคำเตือน เทียบโค้ดนอกบรรทัดเครื่องหมายของ Studio ② จอเตือนแต่ภารกิจไม่ผ่าน = จอแสดง แต่ไม่ได้ส่ง `gateway/status` ③ ถามเพื่อนสายเดียวกันว่าภารกิจนี้ตรวจอะไร
 
-### ด่านโบนัส (ไม่บังคับ)
+### ความสามารถเพิ่มเติม (ไม่บังคับ)
 - **ลับ 1: ตัวจำลองอุปกรณ์** กดปุ่ม **ตัวจำลองอุปกรณ์** ท้ายแถบสถานะ ติ๊ก **แสดงภาพและการ์ด AI ที่ส่งมาทาง MQTT**
   หาป้ายที่มีผล AI ในระบบของสายตัวเอง อ่านแท็ก **จำลอง / ทดสอบ / ลิงก์ยังไม่ยืนยัน** แล้วอธิบายว่าทำไมผล AI ที่มาทาง MQTT ธรรมดายังเชื่อไม่ได้เต็มที่
   ปิดสวิตช์เมื่อเสร็จ (คู่มือฯ ส่วนที่ 3 บทที่ 19 และ 22)

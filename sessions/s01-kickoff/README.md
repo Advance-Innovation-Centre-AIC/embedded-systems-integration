@@ -150,10 +150,10 @@
 - **ผ่านเมื่อ:** โค้ชเห็นแผนที่ครบ 4 กล่อง ทุกกล่องมีคำตอบที่เฉพาะเจาะจง (ไม่ใช่ "วัดค่า" ลอย ๆ) Eva Kit ทำงานที่ Eva ทำได้จริง และบอร์ดรันแถวที่เลือกอยู่ข้าง ๆ
 - **คำใบ้ทีละขั้น:** ① ดูตัวอย่างแผนที่ในสไลด์ ② ถามตัวเองว่า "ถ้าเน็ตหลุด ใครเดือดร้อนก่อน" ③ คุยกับเพื่อนที่เลือกสายงานเดียวกัน แต่แผนที่ต้องเป็นของตัวเอง
 
-### ด่านโบนัส (ไม่บังคับ) สำหรับคนที่ทำเสร็จก่อน
-- **โบนัส A — จอเดียวกันบน reTerminal:** ใน IDE เลือกบอร์ด reTerminal → Connect (IDE แสดง PIN 6 หลัก พิมพ์ที่ reTerminal ใน Settings › BENTO IDE) → ส่ง [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) ลง reTerminal ด้วย Program to Device
+### ความสามารถเพิ่มเติม (ไม่บังคับ) สำหรับคนที่ทำเสร็จก่อน
+- **เพิ่มเติม A — จอเดียวกันบน reTerminal:** ใน IDE เลือกบอร์ด reTerminal → Connect (IDE แสดง PIN 6 หลัก พิมพ์ที่ reTerminal ใน Settings › BENTO IDE) → ส่ง [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) ลง reTerminal ด้วย Program to Device
   - **ผ่านเมื่อ:** จอ reTerminal ขึ้นแอปพร้อมป้าย SIM และเล่าได้ว่าต่างจากบน Eva อย่างไร
-- **โบนัส B — ถามบอร์ดว่ามีอะไร:** รัน [`aiot-s01-10-board-knows-itself`](https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself)
+- **เพิ่มเติม B — ถามบอร์ดว่ามีอะไร:** รัน [`aiot-s01-10-board-knows-itself`](https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself)
   - **ผ่านเมื่อ:** บอกได้ว่าบอร์ดมี LED กี่ดวง ปุ่มกี่ปุ่ม และ `machine` ของบอร์ดนี้ไม่มีคำสั่งใดที่โค้ดจากอินเทอร์เน็ตชอบเรียก
 
 ## 5. Design Thinking สัปดาห์นี้

@@ -155,7 +155,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 
 > **Scene กดให้เสียได้ ไม่มีอะไรพังจริง แต่บอร์ดได้ข้อความแบบเดียวกับตอนเครื่องเสียจริง**
 
-<span class="dev scene">BENTO Scene</span> <span class="dev ret">reTerminal</span> <span class="dev eva">Eva Kit</span> (ด่านโบนัส)
+<span class="dev scene">BENTO Scene</span> <span class="dev ret">reTerminal</span> <span class="dev eva">Eva Kit</span> (ความสามารถเพิ่มเติม)
 
 Embedded Systems Integration · คาบ 8 / 14
 
@@ -236,7 +236,7 @@ Scene จำลองหน้างานไว้บนโน้ตบุ๊�
 <text x="618" y="136" font-size="22" font-weight="700" fill="#00695c" text-anchor="middle">reTerminal</text><text x="618" y="160" font-size="15" fill="#37474f" text-anchor="middle">จอหน้างาน</text>
 <text x="560" y="214" font-size="15" fill="#37474f" text-anchor="middle">รวมค่า ให้คนดู ให้คนสั่ง</text><text x="560" y="238" font-size="15" fill="#37474f" text-anchor="middle">แล้วรายงานกลับ Scene</text>
 <rect x="512" y="250" width="96" height="24" rx="12" fill="#00897b"/><text x="560" y="267" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">วันนี้</text>
-<rect x="800" y="40" width="280" height="118" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3" stroke-dasharray="9 6"/><text x="940" y="76" font-size="21" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text><text x="940" y="102" font-size="15" fill="#37474f" text-anchor="middle">อุปกรณ์หน้างาน</text><text x="940" y="132" font-size="14" fill="#546e7a" text-anchor="middle">ด่านโบนัสวันนี้ · เต็มตัวคาบ 10</text>
+<rect x="800" y="40" width="280" height="118" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3" stroke-dasharray="9 6"/><text x="940" y="76" font-size="21" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text><text x="940" y="102" font-size="15" fill="#37474f" text-anchor="middle">อุปกรณ์หน้างาน</text><text x="940" y="132" font-size="14" fill="#546e7a" text-anchor="middle">ความสามารถเพิ่มเติมวันนี้ · เต็มตัวคาบ 10</text>
 <rect x="800" y="214" width="280" height="118" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3" stroke-dasharray="9 6"/><text x="940" y="250" font-size="21" font-weight="700" fill="#e65100" text-anchor="middle">Mobile App</text><text x="940" y="276" font-size="15" fill="#37474f" text-anchor="middle">ผู้จัดการ</text><text x="940" y="306" font-size="14" fill="#546e7a" text-anchor="middle">คาบ 11</text>
 <g font-size="13" font-family="monospace" fill="#e65100" text-anchor="middle"><text x="370" y="128">tiny/tank</text><text x="370" y="222">gateway/status</text></g><text x="370" y="276" font-size="14" fill="#5e35b1" text-anchor="middle">Modbus</text>
 <g opacity="0"><use href="#s08-env"/><animateMotion dur="6s" repeatCount="indefinite" path="M312 140 H428" keyPoints="0;0;1;1" keyTimes="0;0.040;0.360;1" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.030;0.040;0.360;0.370;1"/></g>
@@ -768,7 +768,7 @@ def send():           # ส่งสถานะไป Scene
 
 ---
 
-## ด่านโบนัส (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="cols">
 <div>

@@ -1,7 +1,7 @@
 # คาบ 08 — ลงสนามจริง: เป็นผู้ใช้ BENTO Scene แล้วพาบอร์ดเข้าหน้างาน
 
 **หลักสูตร:** Embedded Systems Integration · **คาบที่:** 08 / 14 · **เวลา:** 3 ชั่วโมง
-**ใช้:** <span>BENTO Scene บนโน้ตบุ๊ก</span> · <span>reTerminal</span> · <span>Eva Kit</span> (ด่านโบนัส)
+**ใช้:** <span>BENTO Scene บนโน้ตบุ๊ก</span> · <span>reTerminal</span> · <span>Eva Kit</span> (ความสามารถเพิ่มเติม)
 **สไลด์:** [slides/esi-s08.html](../../slides/esi-s08.html)
 
 <!-- glance -->
@@ -61,7 +61,7 @@
 
 ### 4.0 ตารางสายอุตสาหกรรม: วันนี้เปิดอะไร รันบนบอร์ดไหน
 
-| สาย | ระบบใน Scene (คำนำหน้าหัวข้อ) | บน reTerminal (ด่านบอส) | บน Eva Kit (ด่านโบนัส) | อย่าใช้ทำด่าน → ใช้แทน |
+| สาย | ระบบใน Scene (คำนำหน้าหัวข้อ) | บน reTerminal (ด่านบอส) | บน Eva Kit (ความสามารถเพิ่มเติม) | อย่าใช้ทำด่าน → ใช้แทน |
 |---|---|---|---|---|
 | โรงงาน / เครื่องจักร | สายบรรจุขวด PET (`industry/`) หรือ ส่วนเครื่องจักร (`machine_control/`) | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) หรือ [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) | [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) หรือ [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) (Edge AI จาก IMU) | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) → ใช้ [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) |
 | ฟาร์ม / บ่อปลา | ฟาร์มผัก (`farm/`) | [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) (ชุดฟาร์มรันบน reTerminal เท่านั้น) | [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) (บ่อปลา รันเองไม่ต่อ Scene หมุนลูกบิดแทนหัววัดออกซิเจน) | — |
@@ -137,7 +137,7 @@
   - แถว `gateway/status` ที่มาจากบอร์ด ในแผงข้อความ MQTT
 - **คำใบ้ทีละขั้น:** ① ค้าง SIM = 5 บรรทัดยังเป็นค่าเดิม หรือ Scene ยังไม่แชร์ ② ต่อได้แต่ถูกตัดตอนกดส่งสถานะ = ตอนจับคู่ไม่ได้เลือกบทบาทผู้ควบคุม หรือไม่ได้ติ๊ก `gateway/status` (จับคู่ใหม่) ③ ดูตาราง "ติดขัด?" ข้อ 8
 
-### ด่านโบนัส (ไม่บังคับ)
+### ความสามารถเพิ่มเติม (ไม่บังคับ)
 - **ลับ 1: Eva Kit เข้าหน้างานด้วย** เปิดตัวอย่างในช่อง "บน Eva Kit" ของตาราง 4.0 พิมพ์ `SCENE_IP` และ `PREFIX` ตามแผงต่อบอร์ด แก้ `CLIENT` ให้ไม่ซ้ำกับ reTerminal เช่น `bento-care-eva07` (ไม่เกิน 23 ตัวอักษร) แล้วลองจับคู่ Eva Kit ด้วย `mqtt.pair("<รหัส>", "<IP>", 8090, timeout_ms=120000)` · ถ้าจับคู่ไม่ได้ จดข้อความที่ขึ้นไว้ แล้วรันต่อด้วย `SCENE_IP` และ `PREFIX` ที่พิมพ์เอง ให้บอร์ดสองตัวขึ้นพร้อมกัน ก็นับว่าผ่าน
   ผ่านเมื่อบอร์ดสองตัวขึ้นในรายการบอร์ดพร้อมกัน
 - **ลับ 2: ให้กรรมการตัดสิน** กด **เริ่ม** ภารกิจจากด่าน 3 ตอนที่ reTerminal LIVE อยู่ แล้วดูผล ถ้าภารกิจต้องการคำเตือนที่ตัวอย่าง basic ไม่ได้ส่ง ให้บอกได้ว่าขาดคำเตือนอะไร (คาบ 9 ทำภารกิจจริงจัง)

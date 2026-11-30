@@ -624,16 +624,16 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 
 ---
 
-## ด่านโบนัส (ไม่บังคับ)
+## ความสามารถเพิ่มเติม (ไม่บังคับ)
 
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-07-spangroup-event-log.webp" alt="แถบบันทึกเหตุการณ์บนจอ เวลาและเหตุ" style="max-height:260px"></div>
-<div class="quest"><b class="lv">โบนัส A</b> บันทึกเหตุการณ์บนจอ · <a href="https://ide.bentoedge.com/?example=aiot-s12-07-spangroup-event-log" target="_blank"><code>aiot-s12-07-spangroup-event-log</code></a> แถบเวลา + เหตุ ให้ผู้ใช้ย้อนดูได้ว่าอะไรเกิดก่อนหลัง</div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> บันทึกเหตุการณ์บนจอ · <a href="https://ide.bentoedge.com/?example=aiot-s12-07-spangroup-event-log" target="_blank"><code>aiot-s12-07-spangroup-event-log</code></a> แถบเวลา + เหตุ ให้ผู้ใช้ย้อนดูได้ว่าอะไรเกิดก่อนหลัง</div>
 </div>
 <div>
 <div class="shot"><img src="img/guide/e44_relay_rejects.webp" alt="ผลของคำขอสี่แบบ ลายเซ็นปลอมถูกปฏิเสธ" style="max-height:160px"></div>
-<div class="quest"><b class="lv">โบนัส B</b> ใครควรได้เตือนแบบไหน · คู่มือ BENTO Scene <b>ตอนที่ 40</b> แจ้งเตือนผ่าน webhook ที่ลงลายเซ็น · ออกแบบ: เตือนใคร ทางไหน เมื่อไร</div>
+<div class="quest"><b class="lv">เพิ่มเติม B</b> ใครควรได้เตือนแบบไหน · คู่มือ BENTO Scene <b>ตอนที่ 40</b> แจ้งเตือนผ่าน webhook ที่ลงลายเซ็น · ออกแบบ: เตือนใคร ทางไหน เมื่อไร</div>
 <div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene</div>
 </div>
 </div>

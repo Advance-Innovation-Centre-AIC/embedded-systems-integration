@@ -1,7 +1,7 @@
 # คาบ 05 — จอหน้างานบน reTerminal: Smart HMI และ HMI Studio
 
 **หลักสูตร:** Embedded Systems Integration · **คาบที่:** 05 / 14 · **เวลา:** 3 ชั่วโมง
-**ใช้:** <span>reTerminal</span> · <span>BENTO IDE + BENTO Emulator บนโน้ตบุ๊ก</span> (Eva Kit ใช้เฉพาะด่านโบนัส)
+**ใช้:** <span>reTerminal</span> · <span>BENTO IDE + BENTO Emulator บนโน้ตบุ๊ก</span> (Eva Kit ใช้เฉพาะความสามารถเพิ่มเติม)
 **สไลด์:** [slides/esi-s05.html](../../slides/esi-s05.html)
 
 <!-- glance -->
@@ -149,11 +149,11 @@
 - **ผ่านเมื่อ:** ตาราง 9 ข้อครบพร้อมเลขบรรทัด มีการแก้ 1 จุดที่เห็นผลบนจอ reTerminal และเพื่อนตอบคำถาม 3 วินาทีถูก
 - **คำใบ้ทีละขั้น:** ① แถว Smart HMI ใน Explorer ผ่านข้อ 1–9 มาแล้วเกือบทั้งหมด ข้อที่มักหลุดคือของที่เราเพิ่มเอง เช่น ข้อความที่ยาวเกิน หรือ topic ที่ไม่มี `PREFIX` ② ค้นคำว่า `SECURITY` `PREFIX` `No data yet` ในตัวแก้ไข ③ ให้เพื่อนตรวจตารางของเราสลับกัน
 
-### ด่านโบนัส (ไม่บังคับ) — ทำเพิ่มถ้าเสร็จเร็ว
-- **โบนัส A — ปุ่ม F1 ของ reTerminal:** รัน [`rt-keys-was-pressed`](https://ide.bentoedge.com/?example=rt-keys-was-pressed) ดูว่า F1 F2 F3 สลับไฟ USR STA อย่างไร แล้วจดว่า `was_pressed()` ต่างจาก `is_pressed()` อย่างไร **ผ่านเมื่อ:** กด F1 แล้วไฟบนตัว reTerminal เปลี่ยน และอธิบายได้ว่าทำไมคนหน้างานที่ใส่ถุงมือชอบปุ่มจริงมากกว่าจอสัมผัส
-- **โบนัส B — จอเดียวกันบน Eva Kit:** เลือกแถวจากด่าน 2 ที่ไม่ใช่ [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) เปลี่ยนบอร์ดเป็น Eva Kit แล้ว Open in HMI Studio อีกครั้ง (Studio เปิดแม่แบบใหม่ในขนาด 800x480) **ผ่านเมื่อ:** จอ Eva Kit รันแถวเดียวกัน และบอกได้ 2 จุดที่เลย์เอาต์ต่างกัน
-- **โบนัส C — LVGL ด้วยมือ:** เปิด [`aiot-s04-01-first-widgets`](https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets) ใน BENTO Emulator (บอร์ด Eva Kit) แล้วพิมพ์โค้ดเพิ่มวิดเจ็ตเอง 1 ชิ้น **ผ่านเมื่อ:** ชี้ได้ว่าบรรทัดไหนสร้างวิดเจ็ต (ครั้งเดียว) และบรรทัดไหนอัปเดตค่า (ทุกรอบ)
-- **โบนัส D — จอคุณภาพอากาศ:** เปิด [`hmi-environment-air-quality`](https://ide.bentoedge.com/?example=hmi-environment-air-quality) บน reTerminal (ยังไม่ต่อ Scene จอเป็นค่าจำลอง หมุนลูกบิดของ BENTO Emulator แทนฝุ่น) ดูว่าจอบอก AQI ของไทยด้วยสี คำ และคำแนะนำอย่างไร แล้วแตะปุ่มกลุ่มผู้อ่านสลับคำแนะนำของประชาชนทั่วไปกับกลุ่มเสี่ยง **ผ่านเมื่อ:** บอกได้ว่าคนเดินผ่านจออ่านอะไรก่อน (สี คำ หรือตัวเลข) และทำไมจอนี้แยกคำแนะนำตามกลุ่มผู้อ่าน
+### ความสามารถเพิ่มเติม (ไม่บังคับ) — ทำเพิ่มถ้าเสร็จเร็ว
+- **เพิ่มเติม A — ปุ่ม F1 ของ reTerminal:** รัน [`rt-keys-was-pressed`](https://ide.bentoedge.com/?example=rt-keys-was-pressed) ดูว่า F1 F2 F3 สลับไฟ USR STA อย่างไร แล้วจดว่า `was_pressed()` ต่างจาก `is_pressed()` อย่างไร **ผ่านเมื่อ:** กด F1 แล้วไฟบนตัว reTerminal เปลี่ยน และอธิบายได้ว่าทำไมคนหน้างานที่ใส่ถุงมือชอบปุ่มจริงมากกว่าจอสัมผัส
+- **เพิ่มเติม B — จอเดียวกันบน Eva Kit:** เลือกแถวจากด่าน 2 ที่ไม่ใช่ [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) เปลี่ยนบอร์ดเป็น Eva Kit แล้ว Open in HMI Studio อีกครั้ง (Studio เปิดแม่แบบใหม่ในขนาด 800x480) **ผ่านเมื่อ:** จอ Eva Kit รันแถวเดียวกัน และบอกได้ 2 จุดที่เลย์เอาต์ต่างกัน
+- **เพิ่มเติม C — LVGL ด้วยมือ:** เปิด [`aiot-s04-01-first-widgets`](https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets) ใน BENTO Emulator (บอร์ด Eva Kit) แล้วพิมพ์โค้ดเพิ่มวิดเจ็ตเอง 1 ชิ้น **ผ่านเมื่อ:** ชี้ได้ว่าบรรทัดไหนสร้างวิดเจ็ต (ครั้งเดียว) และบรรทัดไหนอัปเดตค่า (ทุกรอบ)
+- **เพิ่มเติม D — จอคุณภาพอากาศ:** เปิด [`hmi-environment-air-quality`](https://ide.bentoedge.com/?example=hmi-environment-air-quality) บน reTerminal (ยังไม่ต่อ Scene จอเป็นค่าจำลอง หมุนลูกบิดของ BENTO Emulator แทนฝุ่น) ดูว่าจอบอก AQI ของไทยด้วยสี คำ และคำแนะนำอย่างไร แล้วแตะปุ่มกลุ่มผู้อ่านสลับคำแนะนำของประชาชนทั่วไปกับกลุ่มเสี่ยง **ผ่านเมื่อ:** บอกได้ว่าคนเดินผ่านจออ่านอะไรก่อน (สี คำ หรือตัวเลข) และทำไมจอนี้แยกคำแนะนำตามกลุ่มผู้อ่าน
 
 ## 5. Design Thinking สัปดาห์นี้
 

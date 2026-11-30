@@ -134,12 +134,12 @@
 > ใช้เครื่องมือ AI ช่วยเขียนโค้ดได้ตามกฎทองของคอร์ส แต่ถ้าอธิบายบรรทัดที่ส่งไม่ได้ เกณฑ์ข้อ 4 ได้ 0
 > เกณฑ์ข้อ 4 และ 5 รวมกัน 8 คะแนน มากกว่าข้อ 1 ที่ดูแค่ว่าระบบทำงาน
 
-### ด่านโบนัส (ไม่บังคับ)
-- **โบนัส A สองท่อจาก Eva:** Eva ส่งค่าเดียวกันอีกทางผ่าน **MQTTs** ด้วยโมดูล `tesaiot` แบบคาบ 4 (ดู [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls)) ขณะที่ reTerminal ยังรับทาง MQTT ธรรมดาในวงแลน
+### ความสามารถเพิ่มเติม (ไม่บังคับ)
+- **เพิ่มเติม A สองท่อจาก Eva:** Eva ส่งค่าเดียวกันอีกทางผ่าน **MQTTs** ด้วยโมดูล `tesaiot` แบบคาบ 4 (ดู [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls)) ขณะที่ reTerminal ยังรับทาง MQTT ธรรมดาในวงแลน
   **ผ่านเมื่อ:** โค้ชเห็นค่าเดียวกันทั้งบน reTerminal และปลายทาง TLS และนักกีฬาอธิบายได้ว่าทำไม reTerminal ในด่านนี้ยังไม่ใช้ TLS (รุ่นก่อน 2.3.3 ไม่มี TLS · 2.3.3 ขึ้นไปใช้ TLS กับ Scene ที่จับคู่แล้วในคาบ 8 เป็นต้นไป)
-- **โบนัส B ผล Edge AI ขึ้นจอหน้างาน:** Eva ส่งชื่อคลาสและ % จากโมเดลของคาบ 3 (แบบ `poll_ai()` ใน [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) หรือ [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor)) reTerminal แสดงคลาสและเตือนเมื่อความมั่นใจต่ำว่า "ไม่แน่ใจ"
+- **เพิ่มเติม B ผล Edge AI ขึ้นจอหน้างาน:** Eva ส่งชื่อคลาสและ % จากโมเดลของคาบ 3 (แบบ `poll_ai()` ใน [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) หรือ [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor)) reTerminal แสดงคลาสและเตือนเมื่อความมั่นใจต่ำว่า "ไม่แน่ใจ"
   **ผ่านเมื่อ:** จอ reTerminal เปลี่ยนตามผล AI จริงบน Eva และมีสถานะ "ไม่แน่ใจ"
-- **โบนัส C PLC บนจอเดียวกัน:** เพิ่มค่าจาก PLC จำลองแบบ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) 1 ค่าลงจอเดียวกับค่าจาก Eva
+- **เพิ่มเติม C PLC บนจอเดียวกัน:** เพิ่มค่าจาก PLC จำลองแบบ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) 1 ค่าลงจอเดียวกับค่าจาก Eva
   **ผ่านเมื่อ:** จอเดียวแสดงทั้งค่าจาก MQTT และจาก Modbus พร้อมป้ายบอกว่าค่าไหนมาจากไหน
 
 ## 5. Design Thinking สัปดาห์นี้

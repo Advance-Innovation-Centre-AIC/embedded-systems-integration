@@ -55,7 +55,7 @@
 |---|---|---|---|
 | PLC | **PLC จำลองในไฟล์** (`SCENE_IP` ว่าง) | [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump), [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) บน reTerminal และใน BENTO Emulator | จอขึ้น "SIM PLC จำลองในไฟล์" ตารางรีจิสเตอร์เหมือน PLC จริงของ Scene |
 | PLC | **PLC จำลองของ Emulator** | BENTO Emulator เท่านั้น | คนละโรงงานกับ Scene ค่าอาจไม่ตรงชุด จอบอกไว้ |
-| PLC | **PLC ใน BENTO Scene** พอร์ต 5020 | reTerminal (ด่านโบนัส A หรือคาบ 8 เป็นต้นไป) | Scene ที่ติดตั้งใหม่ปิด Modbus ไว้ เจ้าของต้องเปิดที่ ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย › การเข้าถึง Modbus แล้วเพิ่ม IP ของ reTerminal |
+| PLC | **PLC ใน BENTO Scene** พอร์ต 5020 | reTerminal (ความสามารถเพิ่มเติม A หรือคาบ 8 เป็นต้นไป) | Scene ที่ติดตั้งใหม่ปิด Modbus ไว้ เจ้าของต้องเปิดที่ ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย › การเข้าถึง Modbus แล้วเพิ่ม IP ของ reTerminal |
 | broker | **broker สาธารณะ** `broker.hivemq.com` พอร์ต 1883 | บอร์ดจริงทั้งสองตัว ทางหลักของวันนี้ | ใครก็อ่านข้อความได้ ห้ามส่งข้อมูลจริงหรือข้อมูลส่วนตัว (สำรอง `test.mosquitto.org` เมื่อโค้ชประกาศ) |
 | broker | broker สาธารณะเดียวกัน | BENTO Emulator (ฝึกที่บ้าน) | BENTO Emulator ต่อผ่าน secure WebSocket ให้เอง |
 | broker | **broker ใน BENTO Scene** พอร์ต 1884 | ตั้งแต่คาบ 8 | วงแลนปิดของห้อง เฉพาะบอร์ดที่จับคู่แล้ว |
@@ -141,10 +141,10 @@
 - **ผ่านเมื่อ:** ค่าใหม่ขึ้นบน reTerminal แบบ LIVE และขยับตามบอร์ดจริง จอใช้คำของหน้างานตัวเอง ข้อมูลขาดแล้วจอยังบอกว่าขาด นักกีฬาชี้บรรทัดที่ตัวเองแก้ได้ทุกจุด และตอบคำถามโค้ชเรื่องแผนที่ได้ 1 ข้อ
 - **คำใบ้ทีละขั้น:** ① เพิ่มค่าใน `read_field()` และ `send()` ฝั่ง Eva แล้วอ่านด้วย `d.get("ชื่อ")` ใน `listen()` ฝั่ง reTerminal ② ป้ายใหม่สร้างครั้งเดียวในส่วน 4) หน้าจอ แล้วสั่ง `.text()` ใน `draw()` ③ ให้เพื่อนอ่านแผนที่แล้วเล่ากลับ ถ้าเพื่อนเล่าไม่ได้ แปลว่าแผนที่ยังไม่ชัด
 
-### ด่านโบนัส (ไม่บังคับ) — ทำเพิ่มถ้าเสร็จเร็ว
-- **โบนัส A — PLC ตัวจริงใน BENTO Scene:** ถ้าโค้ชเปิด Scene ชุดสายบรรจุขวด PET และเปิด Modbus ไว้ ใส่ IP ของโค้ชใน `SCENE_IP` ของ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) แล้วส่งลง reTerminal **ผ่านเมื่อ:** ตารางขึ้นค่าดิบและค่าที่แปลงแล้วครบ 8 แถว สถิติ "อ่านสำเร็จ" เดินขึ้น และอธิบายได้ว่าทำไมจอนี้ "อ่านอย่างเดียว"
-- **โบนัส B — ฝึกที่บ้านใน BENTO Emulator:** เปิด BENTO Emulator สองแท็บ แท็บหนึ่งบอร์ด Eva Kit รัน `eva_field_node.py` อีกแท็บบอร์ด reTerminal รัน `reterminal_panel.py` ใส่ `BROKER = "broker.hivemq.com"` ตั้ง `PREFIX` เป็นคำแปลก ๆ ของตัวเอง (เช่น `"esi-x7q/"`) และ `PING_FIRST = False` **ผ่านเมื่อ:** แท็บ reTerminal ขึ้น LIVE และขยับตามลูกบิดของแท็บ Eva (ใช้กับ BENTO Emulator เท่านั้น ห้ามส่งข้อมูลจริง)
-- **โบนัส C — ภาพรวมสายการผลิต:** รัน [`modbus-line-overview`](https://ide.bentoedge.com/?example=modbus-line-overview) บน reTerminal ในโหมด SIM **ผ่านเมื่อ:** บอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC
+### ความสามารถเพิ่มเติม (ไม่บังคับ) — ทำเพิ่มถ้าเสร็จเร็ว
+- **เพิ่มเติม A — PLC ตัวจริงใน BENTO Scene:** ถ้าโค้ชเปิด Scene ชุดสายบรรจุขวด PET และเปิด Modbus ไว้ ใส่ IP ของโค้ชใน `SCENE_IP` ของ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) แล้วส่งลง reTerminal **ผ่านเมื่อ:** ตารางขึ้นค่าดิบและค่าที่แปลงแล้วครบ 8 แถว สถิติ "อ่านสำเร็จ" เดินขึ้น และอธิบายได้ว่าทำไมจอนี้ "อ่านอย่างเดียว"
+- **เพิ่มเติม B — ฝึกที่บ้านใน BENTO Emulator:** เปิด BENTO Emulator สองแท็บ แท็บหนึ่งบอร์ด Eva Kit รัน `eva_field_node.py` อีกแท็บบอร์ด reTerminal รัน `reterminal_panel.py` ใส่ `BROKER = "broker.hivemq.com"` ตั้ง `PREFIX` เป็นคำแปลก ๆ ของตัวเอง (เช่น `"esi-x7q/"`) และ `PING_FIRST = False` **ผ่านเมื่อ:** แท็บ reTerminal ขึ้น LIVE และขยับตามลูกบิดของแท็บ Eva (ใช้กับ BENTO Emulator เท่านั้น ห้ามส่งข้อมูลจริง)
+- **เพิ่มเติม C — ภาพรวมสายการผลิต:** รัน [`modbus-line-overview`](https://ide.bentoedge.com/?example=modbus-line-overview) บน reTerminal ในโหมด SIM **ผ่านเมื่อ:** บอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC
 
 ## 5. Design Thinking สัปดาห์นี้
 
@@ -190,7 +190,7 @@ s06 | ด่าน _ | มั่นใจ _/5 | ติด: ____________ | ต่
 
 | อาการ | ลองทำ |
 |---|---|
-| [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) ขึ้น "ต่อ PLC ไม่ได้" ตอน `SCENE_IP` ว่าง | ถูกต้อง ไฟล์นี้ไม่มี PLC จำลองบนบอร์ดที่มีโมดูล `modbus` ใช้ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) แทน หรือทำโบนัส A กับ Scene ของโค้ช |
+| [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) ขึ้น "ต่อ PLC ไม่ได้" ตอน `SCENE_IP` ว่าง | ถูกต้อง ไฟล์นี้ไม่มี PLC จำลองบนบอร์ดที่มีโมดูล `modbus` ใช้ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) แทน หรือทำเพิ่มเติม A กับ Scene ของโค้ช |
 | จอ Modbus ขึ้น "PLC ไม่ตอบ: เปิด Modbus ใน Scene แล้วหรือยัง" | Scene ที่ล็อกไว้ปิด Modbus จนกว่าเจ้าของจะเปิด ให้โค้ชเปิดให้ และตรวจว่า `PLC_PORT = 5020` ไม่ใช่ 502 |
 | จอขึ้น "PLC ตอบผิดพลาด code 2" | อ่านหรือเขียนช่องที่ PLC ไม่มี ตรวจ address ในตาราง `REGISTERS` (ทุกตารางเริ่มนับที่ 0) |
 | Eva ขึ้น "ping ... ไม่ตอบ" | เกิดเฉพาะเมื่อตั้ง `BROKER` เป็นเลข IP (คาบ 8 ขึ้นไป) ตรวจ IP ของโน้ตบุ๊กที่เปิด Scene |

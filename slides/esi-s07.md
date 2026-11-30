@@ -774,15 +774,15 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
-## ด่านโบนัส (ไม่บังคับ)
+## ความสามารถเพิ่มเติม (ไม่บังคับ)
 
 <div class="trio">
-<figure><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="จอค่าจริงส่งแบบเข้ารหัส"><figcaption><b>โบนัส A สองท่อจาก Eva</b> ส่งค่าเดียวกันอีกทางผ่าน <b>MQTTs</b> ด้วย <code>tesaiot</code> แบบคาบ 4 · ผ่านเมื่อค่าเดียวกันขึ้นทั้ง reTerminal และปลายทาง TLS และอธิบายได้ว่าทำไม reTerminal ไม่ใช้ TLS</figcaption></figure>
-<figure><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจาก AI"><figcaption><b>โบนัส B ผล Edge AI ขึ้นจอหน้างาน</b> Eva ส่งชื่อคลาสกับ % แบบ <code>poll_ai()</code> · ผ่านเมื่อจอเปลี่ยนตามผล AI จริงและมีสถานะ "ไม่แน่ใจ"</figcaption></figure>
-<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ Modbus"><figcaption><b>โบนัส C PLC บนจอเดียวกัน</b> เพิ่มค่าจาก PLC จำลองแบบ <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> 1 ค่า · ผ่านเมื่อจอเดียวมีทั้งค่า MQTT และ Modbus พร้อมป้ายบอกที่มา</figcaption></figure>
+<figure><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="จอค่าจริงส่งแบบเข้ารหัส"><figcaption><b>เพิ่มเติม A สองท่อจาก Eva</b> ส่งค่าเดียวกันอีกทางผ่าน <b>MQTTs</b> ด้วย <code>tesaiot</code> แบบคาบ 4 · ผ่านเมื่อค่าเดียวกันขึ้นทั้ง reTerminal และปลายทาง TLS และอธิบายได้ว่าทำไม reTerminal ไม่ใช้ TLS</figcaption></figure>
+<figure><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจาก AI"><figcaption><b>เพิ่มเติม B ผล Edge AI ขึ้นจอหน้างาน</b> Eva ส่งชื่อคลาสกับ % แบบ <code>poll_ai()</code> · ผ่านเมื่อจอเปลี่ยนตามผล AI จริงและมีสถานะ "ไม่แน่ใจ"</figcaption></figure>
+<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ Modbus"><figcaption><b>เพิ่มเติม C PLC บนจอเดียวกัน</b> เพิ่มค่าจาก PLC จำลองแบบ <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> 1 ค่า · ผ่านเมื่อจอเดียวมีทั้งค่า MQTT และ Modbus พร้อมป้ายบอกที่มา</figcaption></figure>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ด่านโบนัสไม่นับระดับ</div>
+<div class="credit">ภาพจาก BENTO Emulator · ความสามารถเพิ่มเติมไม่นับระดับ</div>
 
 ---
 
