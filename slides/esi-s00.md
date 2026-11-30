@@ -162,7 +162,7 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 
 <div class="trio anim-in">
 <figure><img src="img/guide/bs_board.webp" alt="BENTO Scene ถังน้ำเล็กขณะบอร์ดจำลองต่ออยู่และสั่งปั๊ม P-1"><figcaption style="font-size:.74em"><b>วงจรแรก</b> <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> บน BENTO Emulator ต่อ Scene บนเครื่องเดียวกัน แล้วสั่งปั๊ม</figcaption></figure>
-<figure><img src="img/course/s00-auto-eva.webp" alt="จอถัง T-1 ที่ปั๊มเปิดเองเมื่อน้ำต่ำ ป้าย SIM"><figcaption style="font-size:.74em"><b>แก้โค้ด</b> ให้บอร์ดสั่งปั๊มเองจนผ่านภารกิจของ Scene แล้วส่งลง Eva Kit</figcaption></figure>
+<figure><img src="img/course/s00-auto-eva.webp" alt="จอถัง T-1 ที่ปั๊มเปิดเองเมื่อน้ำต่ำ ป้าย SIM"><figcaption style="font-size:.74em"><b>เติมโค้ด</b> ให้บอร์ดสั่งปั๊มเองจนผ่านภารกิจของ Scene แล้วส่งลง Eva Kit</figcaption></figure>
 <figure><img src="img/guide/farm_plc.webp" alt="BENTO Scene ฟาร์มผัก พร้อมแผงรีจิสเตอร์ PLC"><figcaption style="font-size:.74em"><b>PLC</b> เห็นกับตาว่า PLC ตัดสินใจเอง บอร์ดแค่ตั้งค่าและเฝ้าดู</figcaption></figure>
 </div>
 
@@ -172,7 +172,7 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 <div style="flex:30;background:#ef6c00"><b>0:35</b>กิจกรรม 1<br>วงจรแรก</div>
 <div style="flex:25;background:#ad1457"><b>1:05</b>กิจกรรม 2</div>
 <div style="flex:10;background:#78909c"><b>1:30</b>พัก</div>
-<div style="flex:30;background:#124e78"><b>1:40</b>กิจกรรม 3<br>แก้โค้ด</div>
+<div style="flex:30;background:#124e78"><b>1:40</b>กิจกรรม 3<br>เติมโค้ด</div>
 <div style="flex:20;background:#5e35b1"><b>2:10</b>กิจกรรม 4<br>PLC</div>
 <div style="flex:15;background:#c62828"><b>2:30</b>งานรวม<br>Eva Kit</div>
 <div style="flex:15;background:#2e7d32"><b>2:45</b>สรุป</div>
@@ -304,13 +304,13 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 
 ---
 
-## กิจกรรม 3 · แก้โค้ด: ให้บอร์ดสั่งปั๊มเองเมื่อน้ำต่ำ
+## กิจกรรม 3 · เติมโค้ดสองที่ (ตัวอย่างยังไม่มี): บอร์ดสั่งปั๊มเอง
 
-<div class="cols">
+<div class="play">
 <div>
 
 ```python
-# ส่วนที่ 1: วางก่อนบรรทัด def draw():
+# ที่ 1: วางเหนือบรรทัด def draw(): (บรรทัด 150)
 LOW, HIGH = 20, 80     # ถึง LOW หรือต่ำกว่า เปิด · ถึง HIGH ขึ้นไป ปิด
 
 def auto():
@@ -319,13 +319,15 @@ def auto():
     elif V["level"] >= HIGH and V["cmd"]:
         tapped()       # ปิด
 
-# ส่วนที่ 2: ในบล็อกทุก 1 วินาทีของลูป
-        auto()         # ก่อน draw()
+# ที่ 2: ในลูปท้ายไฟล์ เติมบรรทัดเดียวก่อน draw() (บรรทัด 185)
+        if not L["live"]:
+            simulate()
+        auto()         # ← เติม
         draw()
 ```
 
 </div>
-<div class="c40">
+<div>
 <div class="shot"><img src="img/course/s00-auto-eva.webp" alt="จอถัง T-1 ปั๊ม P-1 เดินเองหลังน้ำลดถึงเส้นล่าง" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · ไม่มีใครแตะ ปั๊มเปิดเองหลังน้ำลดถึงเส้นล่าง</div>
 <div class="see"><b>ผ่านเมื่อ</b> แท็บ <b>ภารกิจ</b> → <b>เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น</b> → เริ่ม (ตอนปั๊มหยุด) → <b>ผ่าน</b> · เปิดภายใน 30 วินาทีหลัง 20 % · ปิดภายใน 10 วินาทีหลัง 80 % · ไม่ถึง 100 %</div>
@@ -847,7 +849,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 0 · คลิปลงมือ
 
-<div class="clip"><b>โจทย์</b> เล่าให้เพื่อนที่ยังไม่เคยเปิด Scene ฟังว่าคุณต่อ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> บน BENTO Emulator เข้า Scene ได้อย่างไร แถวไหนในแผงข้อความ MQTT ที่บอกว่าคำสั่งไปถึงแล้ว และแก้โค้ดตรงไหนให้ปั๊มเปิดเองเมื่อน้ำต่ำ · 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 1</div>
+<div class="clip"><b>โจทย์</b> เล่าให้เพื่อนที่ยังไม่เคยเปิด Scene ฟังว่าคุณต่อ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> บน BENTO Emulator เข้า Scene ได้อย่างไร แถวไหนในแผงข้อความ MQTT ที่บอกว่าคำสั่งไปถึงแล้ว และเติมโค้ดตรงไหนให้ปั๊มเปิดเองเมื่อน้ำต่ำ · 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 1</div>
 
 <div class="cols">
 <div>
