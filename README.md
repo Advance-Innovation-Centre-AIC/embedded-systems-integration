@@ -20,18 +20,14 @@
 
 ## ภาพใหญ่: 4 ชิ้นที่ผู้เรียนต้องต่อให้ได้
 
-```
- โน้ตบุ๊ก: BENTO Scene  = "หน้างานจำลอง" (โรงงาน ฟาร์ม โรงพยาบาล อาคาร คลังสินค้า ...)
-        ▲  MQTT (พอร์ต 1884)  +  Modbus TCP (พอร์ต 5020)
-        │
- reTerminal = จอ HMI / gateway หน้างาน   (Smart HMI · Modbus TCP · MQTT)
-        ▲  MQTT  (คาบ 4–7 ผ่าน broker.hivemq.com · คาบ 8 ขึ้นไปผ่าน Scene)
-        │
- Eva Kit    = อุปกรณ์หน้างาน              (เซนเซอร์ · Edge AI · MQTT / MQTTs)
-        │
-        ▼
- Mobile App = ฝั่งผู้จัดการ               (เว็บแอปบนมือถือที่ผู้เรียนทำเอง ดูค่าและสั่งงานจากระยะไกล)
-```
+<p align="center"><img src="slides/img/course/system-overview.svg" alt="ภาพรวมระบบ: BENTO Scene คุยกับ reTerminal ทาง MQTT และ Modbus TCP, Eva Kit ส่งค่าให้ reTerminal และ Scene ทาง MQTT, Mobile App ต่อ Scene ทาง WebSocket" width="100%"></p>
+
+1. **BENTO Scene** หน้างานจำลองบนโน้ตบุ๊ก (โรงงาน ฟาร์ม โรงพยาบาล อาคาร คลังสินค้า ...) มี broker MQTT พอร์ต 1884 และ PLC Modbus TCP พอร์ต 5020
+2. **reTerminal** จอ HMI และ gateway หน้างาน คุยกับ Scene ทาง MQTT และ Modbus TCP
+3. **Eva Kit** อุปกรณ์หน้างาน (เซนเซอร์ · Edge AI) ส่งค่าให้ reTerminal และ Scene ทาง MQTT หรือ MQTTs
+4. **Mobile App** ฝั่งผู้จัดการ เว็บแอปบนมือถือที่ผู้เรียนทำเอง ต่อ broker ทาง WebSocket ดูค่าและสั่งได้ 1 คำสั่ง
+
+คาบ 4–7 บอร์ดคุยกันผ่าน broker สาธารณะ `broker.hivemq.com` (ใครก็อ่านได้ ส่งแต่ค่าทดสอบ) ยกเว้นงานรวม MQTTs คาบ 4 ที่ส่งเข้า Scene บนโน้ตบุ๊กของตัวเอง · ตั้งแต่คาบ 8 ใช้ broker ของ BENTO Scene ในวงแลนของห้อง
 
 ผู้เรียนทุกคนได้ **Eva Kit 1 ชุด และ reTerminal 1 ชุด** ของตัวเอง และรัน BENTO Scene บนโน้ตบุ๊กของตัวเอง
 
