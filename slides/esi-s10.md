@@ -721,7 +721,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 </div>
 <div>
 <ol class="steps">
-<li><span>Eva + reTerminal LIVE พร้อมกัน → แตะ <b>ส่งสถานะ</b> 1 ครั้ง (โรงงาน: coil 0 แล้ว 1 ก่อน) → <b>×10</b> → <b>เริ่ม</b> ภารกิจเดิมคาบ 9</span></li>
+<li><span>Eva + reTerminal LIVE พร้อมกัน → แตะ <b>ส่งสถานะ</b> 1 ครั้ง (โรงงาน: coil 0 แล้ว 1 ก่อน) → <b>ใช้ ×N</b> ถ้าขึ้น → <b>เริ่ม</b> ภารกิจเดิมคาบ 9</span></li>
 <li><span>ชุดที่มี PLC: การ์ด <b>บอร์ดอ่าน PLC</b> ยังนับเพิ่มระหว่างภารกิจ</span></li>
 <li><span><b>Download .py</b> ทั้งสองโปรแกรม → Scene <b>ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…</b> ทีละไฟล์</span></li>
 </ol>
