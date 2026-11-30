@@ -5,12 +5,14 @@
 # แบบ API : ลอกรูปแบบจาก
 #           hmi-*-scene-basic (mqtt.paired() แล้วต่อด้วย client_id=None)
 #           คู่มือ BENTO Scene ตอนที่ 10 (โหมด TLS: พอร์ต MQTT + 7000
-#           บอร์ดที่จับคู่แล้วใช้ mqtt.connect(..., tls=True) กับ CA ที่ได้ตอนจับคู่)
+#           บอร์ดที่จับคู่ตอน Scene เปิด TLS เรียก mqtt.connect(tls=True)
+#           ไม่ใส่ที่อยู่หรือพอร์ต บอร์ดใช้ที่อยู่ พอร์ต และ CA จากที่จับคู่)
 #           s06 eva_field_node.py (ป้าย SIM/LIVE/LOST, ต่อใหม่ทุก 10 วินาที)
 # ก่อนรัน : 1) Scene เปิดระบบ "ถังน้ำเล็ก" และแชร์ในเครือข่ายแล้ว
 #           2) จับคู่ Eva Kit กับ Scene แล้ว (mqtt.pair ที่ TERMINAL, กด รับเข้า)
 #              ชื่อบอร์ด eva-<DESK> บทบาท เซนเซอร์ (ส่งค่าอย่างเดียว)
 #           3) Scene เปิดโหมด TLS แบบ server ที่ ตั้งค่า > การเชื่อมต่อ > ความปลอดภัย
+#              ก่อนจับคู่ (จับคู่ตอน TLS ปิด บอร์ดไม่ได้พอร์ต TLS ต้องจับคู่ใหม่)
 # ทำอะไร : อ่านลูกบิด POTEN ส่ง JSON ไป PREFIX + "dev/eva-<DESK>/telemetry" ทุก 5 วินาที
 #           (บอร์ดที่จับคู่ส่งได้เฉพาะในพื้นที่ของตัวเอง <คำนำหน้า>dev/<ชื่อบอร์ด>/...
 #           ส่งนอกพื้นที่นี้ Scene ตัดการเชื่อมต่อทันที)
@@ -33,7 +35,7 @@ except ImportError:          # บอร์ดนี้ไม่มี MQTT: ท
 
 # ---- 1) ตั้งค่า (แก้ได้) ----
 SCENE_IP = ""                # IP ของโน้ตบุ๊กที่เปิด Scene (ว่าง = SIM ไม่ต่อใคร)
-TLS_PORT = 8884              # พอร์ต MQTT ของ Scene + 7000 (แผงบอก 1884 -> 8884) ใช้เลขที่ Scene แสดง
+#                              ที่อยู่และพอร์ต TLS ที่ใช้ต่อจริงมาจากการจับคู่ ไม่ต้องใส่
 PREFIX = "tiny/"             # คัดลอกจากแผงต่อบอร์ดของ Scene หลังจับคู่
 DESK = "00"                  # เลขโต๊ะของฉัน 2 หลัก (ห้ามใช้ชื่อจริงหรือรหัสประจำตัว)
 SEND_MS = 5000               # ส่งห่าง วัดถี่
@@ -73,7 +75,7 @@ ui.Panel(x=360, y=56, w=312, h=150, color=COL_CARD, min=COL_DIM, max=12,
          value=1)
 ui.Label("ส่งสำเร็จ (ครั้ง)", x=376, y=68, color=COL_DIM, value=20)
 seg_sent = ui.Seg7(text="0", x=376, y=100, w=160, h=80, color=COL_OK)
-lbl_port = ui.Label("พอร์ต %d - TLS" % TLS_PORT, x=20, y=224, color=COL_DIM,
+lbl_port = ui.Label("พอร์ต TLS: จากการจับคู่", x=20, y=224, color=COL_DIM,
                     value=20)
 lbl_topic = ui.Label(TOPIC, x=20, y=256, color=COL_DIM, value=20)
 lbl_note = ui.Label(" ", x=20, y=300, color=COL_DIM, value=20)
@@ -107,10 +109,17 @@ def link():
     if type(p) is dict and p.get("device_id"):
         L["topic"] = PREFIX + "dev/" + p["device_id"] + "/telemetry"
         lbl_topic.text(L["topic"])
-    lbl_note.text("กำลังต่อ " + SCENE_IP + " แบบ TLS")
+    if type(p) is dict:
+        if not p.get("tls_port"):   # จับคู่ตอน TLS ปิด: ไม่มีพอร์ต TLS
+            show_link("LOST")
+            lbl_note.text("จับคู่ตอน TLS ปิด: เปิด TLS แล้วจับคู่ใหม่")
+            return
+        lbl_port.text("พอร์ต %d - TLS" % p["tls_port"])
+    lbl_note.text("กำลังต่อ Scene แบบ TLS")
     ui.poll()                    # connect บล็อกได้ ให้ป้ายขึ้นก่อน
     try:
-        ok = mqtt.connect(SCENE_IP, TLS_PORT, client_id=None, tls=True)
+        # ไม่ใส่ที่อยู่หรือพอร์ต: ใช้ค่าจากที่จับคู่ รหัสไม่วิ่งทางพอร์ตธรรมดา
+        ok = mqtt.connect(tls=True)
         L["on"] = bool(ok) and mqtt.is_connected()
         if L["on"]:
             show_link("LIVE")
@@ -118,7 +127,8 @@ def link():
         else:
             show_link("LOST")
             lbl_note.text("Scene ปฏิเสธ: โหมด TLS เปิดหรือยัง")
-    except (OSError, TypeError):  # TypeError = เฟิร์มแวร์รุ่นนี้ยังไม่รับ tls=
+    except (OSError, TypeError, ValueError):  # TypeError = ยังไม่รับ tls=
+        # ValueError = tls=True ใช้ได้เฉพาะกับ Scene ที่จับคู่ไว้
         L["on"] = False
         show_link("LOST")
         lbl_note.text("ต่อ TLS ไม่ได้ จะลองใหม่ใน 10 วินาที")

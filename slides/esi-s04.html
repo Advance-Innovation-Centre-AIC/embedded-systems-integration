@@ -587,18 +587,17 @@ mqtt.subscribe(TOPIC_ECHO)     <span class="hljs-comment"># ฟัง topic ข�
 </div>
 <div>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py</span>
-SCENE_IP = <span class="hljs-string">&quot;&quot;</span>          <span class="hljs-comment"># IP โน้ตบุ๊กที่เปิด Scene</span>
-TLS_PORT = <span class="hljs-number">8884</span>        <span class="hljs-comment"># ใช้เลขที่ Scene แสดง</span>
+SCENE_IP = <span class="hljs-string">&quot;&quot;</span>          <span class="hljs-comment"># IP โน้ตบุ๊กที่เปิด Scene (ว่าง = SIM)</span>
 PREFIX = <span class="hljs-string">&quot;tiny/&quot;</span>       <span class="hljs-comment"># คัดลอกจากแผงต่อบอร์ด</span>
 DESK = <span class="hljs-string">&quot;00&quot;</span>            <span class="hljs-comment"># เลขโต๊ะ 2 หลัก</span>
 TOPIC = PREFIX + <span class="hljs-string">&quot;dev/&quot;</span> + DEVICE + <span class="hljs-string">&quot;/telemetry&quot;</span>  <span class="hljs-comment"># พื้นที่ของบอร์ดเอง</span>
 <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> (<span class="hljs-built_in">hasattr</span>(mqtt, <span class="hljs-string">&quot;paired&quot;</span>) <span class="hljs-keyword">and</span> mqtt.paired()):  <span class="hljs-comment"># ①</span>
     show_link(<span class="hljs-string">&quot;LOST&quot;</span>)
-ok = mqtt.connect(SCENE_IP, TLS_PORT, client_id=<span class="hljs-literal">None</span>, tls=<span class="hljs-literal">True</span>)  <span class="hljs-comment"># ② อยู่ใน try: … except OSError:</span>
+ok = mqtt.connect(tls=<span class="hljs-literal">True</span>)   <span class="hljs-comment"># ② ที่อยู่ พอร์ต CA จากที่จับคู่ · อยู่ใน try</span>
 mqtt.publish(TOPIC, payload)                         <span class="hljs-comment"># ③ ทุก 5 วินาที</span>
 </code></pre>
 <div class="boss">
-<p><strong>4)</strong> เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py"><code>examples/s04_scene_tls_publish.py</code></a> แก้ <code>SCENE_IP</code> <code>TLS_PORT</code> <code>PREFIX</code> <code>DESK</code> แล้ว Program to Device <strong>5)</strong> ตอบสามข้อลงใบงาน <strong>6)</strong> reTerminal ก่อน 2.3.3: จบแล้วตั้ง <strong>โหมด TLS ของโบรกเกอร์</strong> กลับเป็น <strong>ปิด</strong> (2.3.3 ขึ้นไปเปิดค้างได้)<br />
+<p><strong>4)</strong> เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py"><code>examples/s04_scene_tls_publish.py</code></a> แก้ <code>SCENE_IP</code> <code>PREFIX</code> <code>DESK</code> แล้ว Program to Device <strong>5)</strong> ตอบสามข้อลงใบงาน <strong>6)</strong> reTerminal ก่อน 2.3.3: จบแล้วตั้ง <strong>โหมด TLS ของโบรกเกอร์</strong> กลับเป็น <strong>ปิด</strong> (2.3.3 ขึ้นไปเปิดค้างได้)<br />
 <strong>ผ่านเมื่อ:</strong> จอ Eva Kit ขึ้น <strong>LIVE</strong> พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น <code>tiny/dev/eva-&lt;เลขโต๊ะ&gt;/telemetry</code> และตอบครบสามข้อ · ส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที</p>
 </div>
 </div>

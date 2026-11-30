@@ -115,7 +115,7 @@ call = 1 if (d["btn0"] or d["btn1"]) else 0
 ### เรื่องที่ต้องรู้เพิ่มบางคาบ
 
 - **คาบ 3:** โมเดลบน Dev Kit อาจไม่ตรงกับ Eva Kit ให้รัน `s03_confidence_gate.py` ก่อน จอจะบอกชื่อโมเดลที่บอร์ดเรามีจริง ถ้าอยากรู้รุ่นของโมเดลที่ติดตั้งไว้ เปิด [`devkit-20-edge-ai-deployed-models`](https://ide.bentoedge.com/?example=devkit-20-edge-ai-deployed-models)
-- **คาบ 4 ด่านบอส:** ทาง B ใช้โมดูล `tesaiot` ซึ่ง Dev Kit มี ส่วนทาง A ใช้ `mqtt.connect(..., tls=True)` ถ้าจอขึ้นว่า "ต่อ TLS ไม่ได้" ซ้ำทุก 10 วินาทีทั้งที่จับคู่แล้ว ให้ไปทาง B
+- **คาบ 4 ด่านบอส:** ทาง B ใช้โมดูล `tesaiot` ซึ่ง Dev Kit มี ส่วนทาง A ใช้ `mqtt.connect(tls=True)` ไม่ใส่ที่อยู่หรือพอร์ต (จับคู่ตอน Scene เปิด TLS) ถ้าจอขึ้นว่า "ต่อ TLS ไม่ได้" ซ้ำทุก 10 วินาทีทั้งที่จับคู่แล้ว ให้ไปทาง B
 - **คาบ 6 ถึง 10 ใช้ Modbus บน Dev Kit:** บน Scene ที่ติดตั้งใหม่ เซิร์ฟเวอร์ Modbus ของแต่ละระบบปิดอยู่ เปิดที่ ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย › การเข้าถึง Modbus แล้วเพิ่ม IP ของ Dev Kit แบบเดียวกับที่เพิ่ม IP ของ reTerminal ([แผนที่สายอุตสาหกรรม](README_th.md) ข้อ 2)
 - **คาบ 8 และ 10 จับคู่:** Dev Kit ใช้ `timeout_ms=` เป็นมิลลิวินาทีแบบ Eva Kit ส่วน reTerminal ใช้ `timeout=` เป็นวินาที อย่าสลับกัน
 - **คาบ 13 ด่านลับ:** กุญแจของ Dev Kit อยู่ในชิป OPTIGA ไม่ใช่หน้า Secure Core ของ Eva Kit ให้เปิด [`optiga-chip-info`](https://ide.bentoedge.com/?example=optiga-chip-info) กับ [`optiga-certificate`](https://ide.bentoedge.com/?example=optiga-certificate) ดูเลขประจำชิปและใบรับรองจากโรงงาน แล้วอธิบายว่าใบนี้ต่างจากใบรับรองที่ Scene ออกให้ตอนใช้ mTLS อย่างไร ถ้าจะลอง `mqtt.enrol()` บน Dev Kit แล้วขึ้น `AttributeError` แปลว่าเฟิร์มแวร์รุ่นนี้ยังไม่มีคำสั่งนี้

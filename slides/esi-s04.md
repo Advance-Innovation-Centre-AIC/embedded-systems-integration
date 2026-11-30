@@ -812,20 +812,19 @@ reTerminal ก่อน 2.3.3 ไม่มี TLS ใช้ MQTT ธรรมด
 
 ```python
 # sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py
-SCENE_IP = ""          # IP โน้ตบุ๊กที่เปิด Scene
-TLS_PORT = 8884        # ใช้เลขที่ Scene แสดง
+SCENE_IP = ""          # IP โน้ตบุ๊กที่เปิด Scene (ว่าง = SIM)
 PREFIX = "tiny/"       # คัดลอกจากแผงต่อบอร์ด
 DESK = "00"            # เลขโต๊ะ 2 หลัก
 TOPIC = PREFIX + "dev/" + DEVICE + "/telemetry"  # พื้นที่ของบอร์ดเอง
 if not (hasattr(mqtt, "paired") and mqtt.paired()):  # ①
     show_link("LOST")
-ok = mqtt.connect(SCENE_IP, TLS_PORT, client_id=None, tls=True)  # ② อยู่ใน try: … except OSError:
+ok = mqtt.connect(tls=True)   # ② ที่อยู่ พอร์ต CA จากที่จับคู่ · อยู่ใน try
 mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วินาที
 ```
 
 <div class="boss">
 
-**4)** เปิด [`examples/s04_scene_tls_publish.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py) แก้ `SCENE_IP` `TLS_PORT` `PREFIX` `DESK` แล้ว Program to Device **5)** ตอบสามข้อลงใบงาน **6)** reTerminal ก่อน 2.3.3: จบแล้วตั้ง **โหมด TLS ของโบรกเกอร์** กลับเป็น **ปิด** (2.3.3 ขึ้นไปเปิดค้างได้)
+**4)** เปิด [`examples/s04_scene_tls_publish.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py) แก้ `SCENE_IP` `PREFIX` `DESK` แล้ว Program to Device **5)** ตอบสามข้อลงใบงาน **6)** reTerminal ก่อน 2.3.3: จบแล้วตั้ง **โหมด TLS ของโบรกเกอร์** กลับเป็น **ปิด** (2.3.3 ขึ้นไปเปิดค้างได้)
 **ผ่านเมื่อ:** จอ Eva Kit ขึ้น **LIVE** พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น `tiny/dev/eva-<เลขโต๊ะ>/telemetry` และตอบครบสามข้อ · ส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที
 
 </div>
