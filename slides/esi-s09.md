@@ -340,14 +340,14 @@ msg = {"board": CLIENT, "n": L["n"],
 
 <div class="play">
 <div>
-<div style="overflow:hidden;width:584px;height:173px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_running.webp" alt="แท็บภารกิจกำลังตรวจ ข้อ 1 ผ่านที่ 0.2 วินาที ข้อ 2 รอเงื่อนไข" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div>
+<div class="shot"><img src="img/course/s09-speed.webp" alt="แท็บภารกิจของ Scene 0.6.7 ขึ้นว่า ภารกิจของระบบนี้เขียนสำหรับ ×10 ตอนนี้ระบบเดินที่ ×1 พร้อมปุ่ม ใช้ ×10 และปุ่มเริ่ม" style="max-height:170px"></div>
 <div style="overflow:hidden;width:584px;height:214px;border-radius:10px;border:1px solid #cfd8dc;margin-top:10px"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจผ่านครบทุกข้อใน 1 นาที 0 วินาที" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div>
-<div class="credit">ภาพจาก BENTO Scene (ขยายจากแท็บภารกิจ) · บน: กำลังตรวจ · ล่าง: ผ่าน</div>
+<div class="credit">บน: Scene 0.6.7 ถังน้ำเล็กที่เดิน ×1 ขณะภารกิจเขียนสำหรับ ×10 (① แท็บภารกิจและปุ่ม ใช้ ×N ② เริ่ม) · ล่าง: ภารกิจผ่าน (ขยายจากแท็บภารกิจ)</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ</b> · ถ้าแท็บภารกิจขึ้นว่า "ภารกิจของระบบนี้เขียนสำหรับ ×N …" กดปุ่ม <b>ใช้ ×N</b> ก่อน</span></li>
-<li><span>กด <b>เริ่ม</b> หัวแท็บขึ้น "กำลังตรวจ"</span></li>
+<li><span>กด <b>เริ่ม</b> หัวแท็บขึ้น "กำลังตรวจ" (ระหว่างตรวจเปลี่ยนความเร็วไม่ได้ จึงต้องตั้งก่อน)</span></li>
 <li><span>ดูแต่ละข้อ: รอเงื่อนไข → กำลังนับ → ผ่าน หรือ ไม่ผ่าน</span></li>
 <li><span>อ่านบรรทัด <b>ค่าตอนตัดสิน</b> ถ้าผลต่างจากที่คิด</span></li>
 </ol>
