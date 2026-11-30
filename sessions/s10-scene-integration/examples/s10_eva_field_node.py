@@ -4,7 +4,7 @@ BROKER_PORT = 1884
 PLC_HOST = SCENE_IP
 PLC_PORT = 0  # คอร์สนี้ให้ reTerminal อ่าน PLC
 PREFIX = "elder/"
-# ^ 5 บรรทัดบน: วางทับด้วยค่าจากแผง "Connect a board" ของ BENTO Scene
+# ^ 6 บรรทัดบน: เลือกทั้ง 6 บรรทัด แล้ววางทับด้วยกล่อง 5 บรรทัดจากแผง "ต่อบอร์ด" ของ BENTO Scene
 #
 # s10_eva_field_node.py - BENTO App ของ Eva Kit: อุปกรณ์หน้างานใน BENTO Scene
 # คาบ 10 Embedded Systems Integration (ต้นแบบ v0)

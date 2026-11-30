@@ -1,7 +1,7 @@
 # s10_reterminal_eva_link.py - ให้จอ reTerminal เห็นค่าจาก Eva Kit (คาบ 10 กิจกรรม 3)
-# วางต่อท้ายตัวอย่าง Scene ของสายคุณ ระดับพื้นฐานหรือกลาง (เช่น
-#   hmi-elder-care-scene-basic หรือ hmi-machine-control-scene-mid) ก่อน while True
-#   นอกบรรทัดเครื่องหมายของ HMI Studio
+# วางในตัวอย่าง Scene ของสายคุณ ระดับพื้นฐานหรือกลาง (เช่น
+#   hmi-elder-care-scene-basic หรือ hmi-machine-control-scene-mid) บนบรรทัดว่าง
+#   เหนือ while True: ของลูปหลัก นอกบรรทัดเครื่องหมายของ HMI Studio
 # ครอบ take() link() draw() เดิมของตัวอย่างไว้ ไม่ต้องแก้ข้างในตัวอย่าง
 # ค่าจาก Eva แยกเก็บใน E จึงไม่ไปเปลี่ยนป้าย LIVE / STALE ของ Scene
 # หัวข้อทั้งสามอยู่ในพื้นที่ของ reTerminal เอง (dev/<ชื่อที่จับคู่>/...)
@@ -38,7 +38,7 @@ _scene_take = take
 
 def take(topic, d):  # ค่าของ Eva แยกไว้ ไม่นับเป็นค่าจาก Scene
     if topic == T_EVA:
-        E["v"] = d.get("level")      # VALUE_KEY เดียวกับฝั่ง Eva
+        E["v"] = d.get("level")      # VALUE_KEY เดียวกับฝั่ง Eva (เปลี่ยนที่ Eva ต้องแก้ตรงนี้ด้วย)
         E["lvl"] = d.get("lvl") or 0
         E["at"] = time.ticks_ms()
         return

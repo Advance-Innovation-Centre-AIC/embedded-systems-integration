@@ -188,7 +188,7 @@ Embedded Systems Integration · คาบ 10 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ aiot-s10-08-real-sensor-leaves-the-board ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank"><code>examples/s10_eva_field_node.py</code></a> ตั้ง <code>SCENE_IP</code> แล้วส่งลง Eva Kit (ภาพนี้คือ <code>aiot-s10-08</code> ที่ไฟล์ของเรายืมวิธีอ่านลูกบิดมา)</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ aiot-s10-08-real-sensor-leaves-the-board ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank"><code>examples/s10_eva_field_node.py</code></a> คัดลอกไปวางใน IDE แล้วกด <b>Run on Emulator</b> ป้าย SIM ค่าตามลูกบิด (ภาพนี้คือ <code>aiot-s10-08</code> ที่ไฟล์ของเรายืมวิธีอ่านลูกบิดมา)</figcaption></figure>
 <figure><img src="img/guide/fnd_topic_tree_th.svg" alt="แผนผัง topic ของถังน้ำเล็ก" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "กติกาชื่อ topic" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/ex/hmi-datacenter-scene-mid.webp" alt="จอศูนย์ข้อมูลห้องควบคุม"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ดูจอนี้แล้วบอกตัวเองว่ามันตอบคำถามอะไรให้คนหน้างาน วันนี้จอของเราจะมีค่าจาก Eva Kit เพิ่ม</figcaption></figure>
 </div>
@@ -240,7 +240,7 @@ Embedded Systems Integration · คาบ 10 / 14
 <rect x="400" y="16" width="300" height="372" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/><text x="550" y="46" font-size="20" font-weight="700" fill="#4527a0" text-anchor="middle">โน้ตบุ๊ก BENTO Scene</text><text x="550" y="72" font-size="14" fill="#37474f" text-anchor="middle">หน้างาน + กรรมการ</text>
 <rect x="418" y="86" width="264" height="56" rx="10" fill="#fff" stroke="#7e57c2" stroke-width="2"/><text x="550" y="120" font-size="16" font-weight="700" fill="#4527a0" text-anchor="middle">broker · ภารกิจ</text>
 <rect x="418" y="158" width="264" height="110" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="550" y="194" font-size="17" font-weight="700" fill="#e65100" text-anchor="middle">Mobile App ส่งต่อ</text><text x="550" y="222" font-size="14" fill="#37474f" text-anchor="middle">ค่าและคำตอบของ Eva → reTerminal</text><text x="550" y="246" font-size="14" fill="#37474f" text-anchor="middle">คำสั่งของ reTerminal → Eva</text>
-<rect x="418" y="284" width="264" height="56" rx="10" fill="#fff" stroke="#7e57c2" stroke-width="2"/><text x="550" y="318" font-size="16" font-weight="700" fill="#4527a0" text-anchor="middle">PLC · Modbus 5020</text><text x="550" y="370" font-size="14" font-weight="700" fill="#e65100" text-anchor="middle">ปิดหน้าแอป = reTerminal ไม่เห็น Eva</text>
+<rect x="418" y="284" width="264" height="56" rx="10" fill="#fff" stroke="#7e57c2" stroke-width="2"/><text x="550" y="318" font-size="16" font-weight="700" fill="#4527a0" text-anchor="middle">PLC · Modbus TCP</text><text x="550" y="370" font-size="14" font-weight="700" fill="#e65100" text-anchor="middle">ปิดหน้าแอป = reTerminal ไม่เห็น Eva</text>
 <rect x="830" y="120" width="250" height="170" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/><text x="955" y="160" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text><text x="955" y="186" font-size="15" fill="#37474f" text-anchor="middle">อุปกรณ์หน้างาน</text><text x="955" y="240" font-size="15" fill="#37474f" text-anchor="middle">วัดค่า ตัดสินเอง</text><text x="955" y="264" font-size="15" fill="#37474f" text-anchor="middle">ตอบทุกคำสั่ง</text>
 <g font-size="13" font-family="monospace" text-anchor="middle"><text x="335" y="94" fill="#e65100">หัวข้อของระบบ</text><text x="335" y="122" fill="#e65100">gateway/status</text><text x="335" y="174" fill="#ef6c00">…/in/eva</text><text x="335" y="207" fill="#ef6c00">…/in/ack</text><text x="335" y="240" fill="#ef6c00">…/out/cmd</text><text x="335" y="306" fill="#5e35b1">Modbus</text><text x="756" y="174" fill="#1565c0">…/telemetry</text><text x="756" y="207" fill="#1565c0">…/cmd</text><text x="756" y="240" fill="#1565c0">…/ack</text></g>
 <g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M418 100 H270" keyPoints="0;0;1;1" keyTimes="0;0.030;0.120;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.035;0.120;0.130;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#ef6c00" stroke-width="3"/></g>
@@ -266,12 +266,12 @@ Embedded Systems Integration · คาบ 10 / 14
 
 <div class="when">0:20 – 0:50 · โค้ชสาธิตครบวง + ลองเล่น</div>
 
-# ปูพื้นก่อนลงมือ: กติกาของหน้างาน และของที่สร้างครั้งเดียว
+# ปูพื้นก่อนลงมือ: กติกาของหน้างาน
 
 <div class="anim-in">
-<div class="flow"><b>กติกาชื่อ topic<br>ข้อ 1–3</b><i>→</i><b>client id<br>≤ 23 ไบต์</b><i>→</i><b>ชุดหมุนเวียน<br>สร้างครั้งเดียว</b><i>→</i><b>สิทธิ์ตอนจับคู่<br>ข้อ 6</b><i>→</i><b>Modbus + subscribe<br>ข้อ 5 และ 7</b></div>
+<div class="flow"><b>กติกาชื่อ topic<br>ข้อ 1–3</b><i>→</i><b>client id<br>≤ 23 ไบต์</b><i>→</i><b>สิทธิ์ตอนจับคู่<br>ข้อ 6</b><i>→</i><b>Modbus + subscribe<br>ข้อ 5 และ 7</b></div>
 <div class="lead">โค้ชรัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank">s10_eva_field_node.py</a> บน Eva Kit คู่กับ reTerminal และหน้าแอปส่งต่อบนโน้ตบุ๊ก Scene หมุนลูกบิดให้เตือน แล้วกด F1 บน reTerminal รับทราบ ให้ดูข้อความวิ่งครบวงในแผงข้อความ MQTT</div>
-<p>แนวคิดจากคู่มือ BENTO Scene (จับคู่บอร์ด กติกาชื่อ topic) และคอร์สเกมคาบพิเศษ (ชุดหมุนเวียน)</p>
+<p>แนวคิดจากคู่มือ BENTO Scene (จับคู่บอร์ด กติกาชื่อ topic)</p>
 </div>
 
 ---
@@ -352,55 +352,6 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 
 ---
 
-## ชุดหมุนเวียน (object pool): สร้างครั้งเดียว ยืมแล้วคืน ไม่สร้างใหม่ระหว่างเล่น
-
-<div class="fig">
-<svg viewBox="0 0 1100 280" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="ชุดหมุนเวียนแปดช่อง สร้างครั้งเดียว ยืมแล้วช่องเป็นสีส้ม คืนแล้วกลับเป็นสีเขียว">
-<rect x="30" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.040;0.050;0.500;0.510;1"/><rect x="30" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="86" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
-<text x="86" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 1</text>
-<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M86 190 L86 20" keyPoints="0;0;1;1" keyTimes="0;0.040;0.500;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.040;0.050;0.490;0.500;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
-<rect x="162" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.120;0.130;0.380;0.390;1"/><rect x="162" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="218" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
-<text x="218" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 2</text>
-<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M218 190 L218 20" keyPoints="0;0;1;1" keyTimes="0;0.120;0.380;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.120;0.130;0.370;0.380;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
-<rect x="294" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.200;0.210;0.700;0.710;1"/><rect x="294" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="350" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
-<text x="350" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 3</text>
-<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M350 190 L350 20" keyPoints="0;0;1;1" keyTimes="0;0.200;0.700;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.200;0.210;0.690;0.700;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
-<rect x="426" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.300;0.310;0.560;0.570;1"/><rect x="426" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="482" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
-<text x="482" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 4</text>
-<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M482 190 L482 20" keyPoints="0;0;1;1" keyTimes="0;0.300;0.560;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.300;0.310;0.550;0.560;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
-<rect x="558" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.440;0.450;0.860;0.870;1"/><rect x="558" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="614" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
-<text x="614" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 5</text>
-<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M614 190 L614 20" keyPoints="0;0;1;1" keyTimes="0;0.440;0.860;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.440;0.450;0.850;0.860;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
-<rect x="690" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.560;0.570;0.800;0.810;1"/><rect x="690" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="746" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
-<text x="746" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 6</text>
-<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M746 190 L746 20" keyPoints="0;0;1;1" keyTimes="0;0.560;0.800;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.560;0.570;0.790;0.800;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
-<rect x="822" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.660;0.670;0.940;0.950;1"/><rect x="822" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="878" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
-<text x="878" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 7</text>
-<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M878 190 L878 20" keyPoints="0;0;1;1" keyTimes="0;0.660;0.940;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.660;0.670;0.930;0.940;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
-<rect x="954" y="196" width="112" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.740;0.750;0.920;0.930;1"/><rect x="954" y="196" width="112" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="1010" y="235" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ยืมอยู่</text></g>
-<text x="1010" y="182" font-size="14" fill="#546e7a" text-anchor="middle">ช่อง 8</text>
-<g opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M1010 190 L1010 20" keyPoints="0;0;1;1" keyTimes="0;0.740;0.920;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.740;0.750;0.910;0.920;1"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#ef6c00"/></g>
-</svg>
-</div>
-
-<div class="anim-in" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:.7em">
-<div class="quest">ในเกม: กระสุน 8 นัด สร้างตอนเริ่ม · บนบอร์ด: <b>วิดเจ็ตบนจอ</b>สร้างครั้งเดียว แล้วเปลี่ยนแค่ข้อความ</div>
-<div class="quest">ในเกม: ยืม-คืนนัดว่าง · บนบอร์ด: <b>client id เดิม</b>ทุกครั้งที่ต่อใหม่ และบอกลาก่อนออก</div>
-<div class="quest">ในเกม: ชุดเต็ม ยิงไม่ออก · บนบอร์ด: <b>ช่องรับข้อความมีช่องเดียว</b> อ่านให้ทันทุกรอบ</div>
-</div>
-
-<div class="credit">แนวคิดจากคอร์สเกมบนบอร์ด คาบพิเศษ (ชุดหมุนเวียน: บนบอร์ดหน่วยความจำมีจำกัด จองครั้งเดียว ยืม-คืน)</div>
-
----
-
 ## ลองเล่น · ชื่อเดิมกลับมาใช้ได้เมื่อบอกลาก่อนออก
 
 <div class="play">
@@ -410,11 +361,11 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 </div>
 <div>
 <ol class="steps">
-<li><span>Example Explorer → <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> → Run on Emulator</span></li>
+<li><span><b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> → <b>Open in Python</b> → <b>Run on Emulator</b></span></li>
 <li><span>อ่านห้าบรรทัดบนจอ: ต่อ ส่ง ตัด ต่อกลับชื่อเดิม ส่งหลังตัด</span></li>
 <li><span>อ่านบรรทัดล่าง ชื่อว่างเมื่อไร</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> "ชื่อ … ว่างทันทีหลังบอกลา" (<code>disconnect()</code>) แล้วต่อกลับด้วยชื่อเดิมได้ · ไม่ต้องตั้งชื่อใหม่ทุกครั้ง แบบเดียวกับยืม-คืนของชุดหมุนเวียน</div>
+<div class="see"><b>ควรเห็น</b> "ชื่อ … ว่างทันทีหลังบอกลา" (<code>disconnect()</code>) แล้วต่อกลับด้วยชื่อเดิมได้ · ไม่ต้องตั้งชื่อใหม่ทุกครั้ง</div>
 <div class="tip">ในไฟล์ของเรา <code>make_topics()</code> สร้างชื่อ topic ครั้งเดียว และ <code>show()</code> เขียนจอเฉพาะเมื่อค่าเปลี่ยน</div>
 </div>
 </div>
@@ -451,7 +402,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 <div>
 
 ```python
-# Eva Kit: ไม่อ่าน PLC ในต้นแบบนี้ -> PLC_PORT = 0
+# Eva Kit: ไม่อ่าน PLC ในต้นแบบนี้ (ไม่ใช้ PLC_PORT)
 # reTerminal (ตัวอย่างระดับกลาง)
 PL["c"] = modbus.TCP(PLC_HOST, port=PLC_PORT,
                      unit=PLC_UNIT, timeout=1.0)
@@ -462,7 +413,7 @@ mqtt.subscribe(T_EVA_ACK)
 ```
 
 <div class="anim-in">
-<p><b>ข้อ 5</b> Modbus 5020–5029 อ่านจาก reTerminal เท่านั้น ชุดที่ไม่มี PLC ใช้ <code>PLC_PORT = 0</code></p>
+<p><b>ข้อ 5</b> พอร์ต Modbus ตาม <code>PLC_PORT</code> ในกล่อง 5 บรรทัด · ต้นแบบ v0 ให้ reTerminal อ่าน PLC (Eva Kit ก็มีโมดูล <code>modbus</code> แต่คาบนี้ไม่ใช้) · ชุดที่ไม่มี PLC ได้ <code>PLC_PORT = 0</code></p>
 <p><b>ข้อ 7</b> ฟังได้เฉพาะพื้นที่ตัวเองกับหัวข้อของระบบ ใช้หัวข้อเต็ม และไม่ subscribe หัวข้อที่ตัวเองส่ง</p>
 </div>
 
@@ -542,14 +493,14 @@ def send(now_too):   # ③ ยังไม่มีค่าแรก = ไม�
 <div>
 
 ```python
-# s10_reterminal_eva_link.py: วางก่อน while True
+# s10_reterminal_eva_link.py: วางเหนือ while True: ของลูปหลัก
 T_EVA = PREFIX + "dev/ret-07/in/eva"    # แอปส่งต่อค่า Eva มา
 T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 _scene_take = take
 def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ LIVE ของ Scene
     if topic == T_EVA:
-        E["v"] = d.get("level")
+        E["v"] = d.get("level")   # คีย์เดียวกับ VALUE_KEY ของ Eva
         E["at"] = time.ticks_ms()
         return
     _scene_take(topic, d)  # ข้อความอื่นให้ตัวอย่างเดิมจัดการ
@@ -632,7 +583,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div>
 <ol class="steps">
 <li><span>เปิดโปรเจกต์ของทีม (หรือ ถังน้ำของฉัน) → <b>B</b> → วางต้นไม้ 1 ต้น → <b>B</b></span></li>
-<li><span><b>Cmd+S</b></span></li>
+<li><span><b>Cmd+S</b> (Windows: Ctrl+S)</span></li>
 <li><span><b>เปลี่ยนระบบ</b> → ฟาร์มผัก</span></li>
 <li><span><b>ไฟล์ › เปิดล่าสุด</b> → เลือกโปรเจกต์เดิม</span></li>
 </ol>
@@ -652,7 +603,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div>
 <ol class="steps">
 <li><span><b>ไฟล์ › เปิดล่าสุด</b> → หน้างานของทีม → แชร์</span></li>
-<li><span><b>งานของฉัน:</b> กด <b>B</b> → วางชิ้นตรงจุดที่ Eva Kit แทน → <b>Enter</b> ตั้งชื่อให้มี <code>eva-07</code> → <b>Cmd+S</b></span></li>
+<li><span><b>งานของฉัน:</b> กด <b>B</b> → วางชิ้นตรงจุดที่ Eva Kit แทน → <b>Enter</b> ตั้งชื่อให้มี <code>eva-07</code> → <b>Cmd+S</b> (Windows: Ctrl+S)</span></li>
 <li><span>กิจกรรม 2 ถึงงานรวมบนโปรเจกต์นี้: จับคู่ใหม่ · 5 บรรทัดใหม่ · client id ต้องเท่ากับชื่อที่จับคู่ใหม่ (ไฟล์ใช้ <code>client_id=None</code>)</span></li>
 <li><span>ภารกิจที่ต้องยังผ่าน คือภารกิจที่ติดมากับสำเนา</span></li>
 </ol>
@@ -676,16 +627,16 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div>
 <p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank"><code>examples/s10_eva_field_node.py</code></a></p>
 <ol class="steps">
-<li><span><b>จับคู่บอร์ด</b> <code>eva-&lt;เลขโต๊ะ&gt;</code> <b>เซนเซอร์</b> ไม่ต้องติ๊ก → TERMINAL <code>mqtt.pair(..., timeout_ms=120000)</code> → <b>รับเข้า</b></span></li>
+<li><span>ป้าย <b>แชร์แล้ว</b> → <b>จับคู่บอร์ด</b> <code>eva-&lt;เลขโต๊ะ&gt;</code> <b>เซนเซอร์</b> ไม่ต้องติ๊ก → TERMINAL <code>mqtt.pair(..., timeout_ms=120000)</code> → <b>รับเข้า</b></span></li>
 <li><span>แก้ส่วน 1: <code>DEVICE</code> <code>VALUE_KEY</code> <code>VALUE_TH</code> <code>UNIT</code> และเกณฑ์ ตามสาย</span></li>
-<li><span>วาง 5 บรรทัด → Program to Device → <b>SIM → LIVE</b></span></li>
+<li><span>แผงต่อบอร์ด <b>▸ วิธีต่อบอร์ดใหม่</b> คัดลอกกล่อง · IDE เลือกบรรทัด 1–6 วางทับ → Program to Device → <b>SIM → LIVE</b></span></li>
 <li><span>ตัวกรอง <b>บอร์ด</b> หาแถว <code>…/telemetry</code> หมุนลูกบิดข้ามเกณฑ์ ดู <code>lvl</code></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> telemetry มาจาก<b>บอร์ด</b>ทุกราว 5 วินาที และทันทีเมื่อระดับเปลี่ยน · ชื่อ Eva Kit ขึ้นในรายการบอร์ด</div>
 </div>
 </div>
 
-<div class="tip">① ค้าง SIM แปลว่า <code>SCENE_IP</code> ว่าง หรือ Wi-Fi คนละวง ② หลุดตอนส่งแถวแรก แปลว่าหัวข้ออยู่นอก <code>dev/&lt;ชื่อที่จับคู่&gt;/</code> ③ <code>AttributeError</code> คำว่า pair แปลว่าเฟิร์มแวร์ยังเก่า</div>
+<div class="tip">① ค้าง SIM แปลว่ายังไม่ได้วาง 5 บรรทัด (หรือไม่ได้เลือกบรรทัด 1–6) หรือ Wi-Fi คนละวง ② หลุดตอนส่งแถวแรก แปลว่าหัวข้ออยู่นอก <code>dev/&lt;ชื่อที่จับคู่&gt;/</code> ③ <code>AttributeError</code> คำว่า pair แปลว่าเฟิร์มแวร์ยังเก่า</div>
 
 ---
 
@@ -695,20 +646,20 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div>
 <div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ ปุ่มรับทราบเตือน" style="max-height:230px"></div>
 <div style="overflow:hidden;width:540px;height:150px;border-radius:10px;border:1px solid #cfd8dc;margin:.3em auto 0"><img src="img/guide/rb_reterminal_local_04.webp" alt="รายการหัวข้อที่ให้บอร์ดสั่งงานได้ ติ๊กหัวข้อคำสั่ง" style="display:block;max-width:none;width:1200px;margin:-462px 0 0 -330px;filter:none"></div>
-<div class="credit">บน: แบบ ack() ใน <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> (BENTO Emulator) · ล่าง: สิทธิ์ผู้ควบคุมจากคาบ 8 ใช้ต่อได้ ไม่ต้องติ๊กเพิ่ม (BENTO Scene)</div>
+<div class="credit">บน: แบบ ack() ใน <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> (BENTO Emulator) · ล่าง: หัวข้อที่ผู้ควบคุมติ๊กไว้ (<code>gateway/status</code> และคำสั่งของตัวอย่าง) หัวข้อของ Eva ไม่ต้องติ๊ก (BENTO Scene)</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>โน้ตบุ๊ก Scene เปิดหน้าแอปส่งต่อ <code>?mode=scene&amp;device=eva-07&amp;ret=ret-07</code> ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b></span></li>
-<li><span>reTerminal ไม่ต้องจับคู่ใหม่ · เพิ่ม <code>T_EVA</code> <code>T_EVA_CMD</code> <code>T_EVA_ACK</code> (พื้นที่ <code>dev/ret-07/</code>) การ subscribe, <code>take()</code> และปุ่มรับทราบ</span></li>
-<li><span>วางการ์ดค่าจาก Eva ใน HMI Studio → Generate</span></li>
-<li><span>วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_reterminal_eva_link.py" target="_blank"><code>s10_reterminal_eva_link.py</code></a> ก่อน <code>while True</code> → หมุนลูกบิดถึงอันตราย → กด <b>F1</b> บน reTerminal</span></li>
+<li><span>โน้ตบุ๊ก Scene: คัดลอก <code>app-template</code> เป็น <code>my-app</code> · แก้ <code>url</code> ของ <code>scene</code> ใน <code>app.js</code> ตามบรรทัด <b>WebSocket:</b> ของแผงต่อบอร์ด · <code>python3 -m http.server 8000</code> (Windows <code>py</code>) · เปิด <code>?mode=scene&amp;prefix=&lt;คำนำหน้า&gt;&amp;device=eva-07&amp;ret=ret-07</code> ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b></span></li>
+<li><span>reTerminal ผู้ควบคุมจากคาบ 8 ต้องติ๊ก <code>gateway/status</code> + คำสั่งของตัวอย่าง (ยังไม่ติ๊ก จับคู่ใหม่)</span></li>
+<li><span>วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_reterminal_eva_link.py" target="_blank"><code>s10_reterminal_eva_link.py</code></a> บนบรรทัดว่างเหนือ <code>while True:</code> ของลูปหลัก (นอกเครื่องหมาย Studio) · แก้ <code>ret-07</code> 3 บรรทัด · เปลี่ยนคีย์แล้วแก้ <code>"level"</code> บรรทัด 41</span></li>
+<li><span>ตั้ง <code>EVA_XY</code> ดูใน Emulator → Program to Device → หมุนลูกบิดถึงอันตราย → กด <b>F1</b> บน reTerminal</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> การ์ดเปลี่ยนภายใน 5 วินาที · หมุนถึงอันตราย (85 ขึ้นไป) แล้วกด F1 Eva ขึ้น "อันตราย (รับทราบแล้ว)" · แผงข้อความมี <code>out/cmd</code> → <code>cmd</code> → <code>ack</code> → <code>in/ack</code> ที่ <code>id</code> ตรงกัน</div>
+<div class="see"><b>ผ่านเมื่อ</b> ป้าย Eva เปลี่ยนภายใน 5 วินาที · หมุนถึงอันตราย (85 ขึ้นไป) แล้วกด F1 Eva ขึ้น "อันตราย (รับทราบแล้ว)" · แผงข้อความมี <code>out/cmd</code> → <code>cmd</code> → <code>ack</code> → <code>in/ack</code> ที่ <code>id</code> ตรงกัน</div>
 </div>
 </div>
 
-<div class="tip">① การ์ดไม่ขยับ แปลว่าหน้าแอปส่งต่อปิดอยู่ หรือสะกด topic ไม่ตรงตัวต่อตัว ② หลุดตอนแตะ แปลว่าส่งนอกพื้นที่ตัวเอง ให้ใช้ <code>…/ret-07/out/cmd</code> ③ ดูแบบ <code>ack()</code> ใน <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a></div>
+<div class="tip">① ป้าย Eva ไม่ขยับ แปลว่าหน้าแอปส่งต่อปิดอยู่ หรือสะกด topic ไม่ตรงตัวต่อตัว ② หลุดตอนแตะ แปลว่าส่งนอกพื้นที่ตัวเอง ให้ใช้ <code>…/ret-07/out/cmd</code> ③ ดูแบบ <code>ack()</code> ใน <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a></div>
 
 ---
 
@@ -722,9 +673,9 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 </div>
 <div>
 <ol class="steps">
-<li><span>Eva + reTerminal LIVE พร้อมกัน → <b>เริ่ม</b> ภารกิจเดิมคาบ 9</span></li>
+<li><span>Eva + reTerminal LIVE พร้อมกัน → แตะ <b>ส่งสถานะ</b> 1 ครั้ง (โรงงาน: coil 0 แล้ว 1 ก่อน) → <b>×10</b> → <b>เริ่ม</b> ภารกิจเดิมคาบ 9</span></li>
 <li><span>ชุดที่มี PLC: การ์ด <b>บอร์ดอ่าน PLC</b> ยังนับเพิ่มระหว่างภารกิจ</span></li>
-<li><span>ตรวจ 13 ข้อ ทั้งไฟล์ reTerminal และไฟล์ Eva Kit</span></li>
+<li><span><b>Download .py</b> ทั้งสองโปรแกรม → Scene <b>ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…</b> ทีละไฟล์</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ภารกิจ<b>ผ่าน</b>ขณะ Eva ส่งค่าอยู่ · 13 ข้อของ reTerminal ไม่แย่กว่าคาบ 9 (ยกเว้นข้อ 2: หัวข้อ dev/ ของบอร์ดเอง) · ไฟล์ Eva ผ่านข้อ 1, 6, 7, 8 (ข้อ 8: ลอกบล็อก <code># SECURITY:</code> ของสายตัวเอง) · ข้อ 3 วัดตอน LIVE</div>
 </div>
@@ -745,7 +696,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <rect x="400" y="16" width="300" height="372" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/><text x="550" y="46" font-size="20" font-weight="700" fill="#4527a0" text-anchor="middle">โน้ตบุ๊ก BENTO Scene</text><text x="550" y="72" font-size="14" fill="#37474f" text-anchor="middle">หน้างาน + กรรมการ</text>
 <rect x="418" y="86" width="264" height="56" rx="10" fill="#fff" stroke="#7e57c2" stroke-width="2"/><text x="550" y="120" font-size="16" font-weight="700" fill="#4527a0" text-anchor="middle">broker · ภารกิจ</text>
 <rect x="418" y="158" width="264" height="110" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="550" y="194" font-size="17" font-weight="700" fill="#e65100" text-anchor="middle">Mobile App ส่งต่อ</text><text x="550" y="222" font-size="14" fill="#37474f" text-anchor="middle">ค่าและคำตอบของ Eva → reTerminal</text><text x="550" y="246" font-size="14" fill="#37474f" text-anchor="middle">คำสั่งของ reTerminal → Eva</text>
-<rect x="418" y="284" width="264" height="56" rx="10" fill="#fff" stroke="#7e57c2" stroke-width="2"/><text x="550" y="318" font-size="16" font-weight="700" fill="#4527a0" text-anchor="middle">PLC · Modbus 5020</text><text x="550" y="370" font-size="14" font-weight="700" fill="#e65100" text-anchor="middle">ปิดหน้าแอป = reTerminal ไม่เห็น Eva</text>
+<rect x="418" y="284" width="264" height="56" rx="10" fill="#fff" stroke="#7e57c2" stroke-width="2"/><text x="550" y="318" font-size="16" font-weight="700" fill="#4527a0" text-anchor="middle">PLC · Modbus TCP</text><text x="550" y="370" font-size="14" font-weight="700" fill="#e65100" text-anchor="middle">ปิดหน้าแอป = reTerminal ไม่เห็น Eva</text>
 <rect x="830" y="120" width="250" height="170" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/><text x="955" y="160" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text><text x="955" y="186" font-size="15" fill="#37474f" text-anchor="middle">อุปกรณ์หน้างาน</text><text x="955" y="240" font-size="15" fill="#37474f" text-anchor="middle">วัดค่า ตัดสินเอง</text><text x="955" y="264" font-size="15" fill="#37474f" text-anchor="middle">ตอบทุกคำสั่ง</text>
 <g font-size="13" font-family="monospace" text-anchor="middle"><text x="335" y="94" fill="#e65100">หัวข้อของระบบ</text><text x="335" y="122" fill="#e65100">gateway/status</text><text x="335" y="174" fill="#ef6c00">…/in/eva</text><text x="335" y="207" fill="#ef6c00">…/in/ack</text><text x="335" y="240" fill="#ef6c00">…/out/cmd</text><text x="335" y="306" fill="#5e35b1">Modbus</text><text x="756" y="174" fill="#1565c0">…/telemetry</text><text x="756" y="207" fill="#1565c0">…/cmd</text><text x="756" y="240" fill="#1565c0">…/ack</text></g>
 <g opacity="0"><animateMotion dur="10s" repeatCount="indefinite" path="M418 100 H270" keyPoints="0;0;1;1" keyTimes="0;0.030;0.120;1" calcMode="linear"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.035;0.120;0.130;1"/><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-20 -14 L0 2 L20 -14" fill="none" stroke="#ef6c00" stroke-width="3"/></g>
@@ -768,6 +719,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>Scene เดิน · reTerminal LIVE · Eva LIVE (สองชื่อในรายการบอร์ด) · หน้าแอปส่งต่อ <b>เปิด</b></span></li>
 <li><span>เกิดเหตุ 2 ทาง: เหตุขัดข้องใน Scene ที่เห็นผลเร็ว (เช่น ม่านแสง) <b>และ</b>หมุนลูกบิดบน Eva จนอันตราย</span></li>
 <li><span>reTerminal แสดงทั้งสองเหตุ แตะรับทราบของ Scene และกด F1 ของ Eva แล้ว Eva ตอบ <code>ack</code></span></li>
+<li><span>ปิดแท็บหน้าแอปส่งต่อ 10 วินาที ป้าย Eva ขึ้น <b>Eva: ข้อมูลขาด</b> แล้วเปิดแท็บกลับ (Cmd+Shift+T · Windows Ctrl+Shift+T)</span></li>
 <li><span>รีเซ็ตระบบ ทุกจอกลับปกติ · ชี้ใน dt-4 ว่าแต่ละขั้นวิ่งผ่านหัวข้อไหน</span></li>
 </ol>
 <div class="boss"><b>ผ่านเมื่อ:</b> ครบทุกขั้นใน 2 นาที และ dt-4 ข้อ 1, 2 และเช็กลิสต์ v0 ข้อ 1, 2, 3, 5</div>
@@ -785,8 +737,6 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="จอ heartbeat และ alert"><figcaption><b>เพิ่มเติม 2</b> <span class="dev ret">reTerminal</span> รู้เมื่อ Eva เงียบ: ไม่มี telemetry เกิน 15 วินาที ขึ้น "Eva Kit ขาดการติดต่อ" (อิง <code>aiot-s12-04</code> และ <code>aiot-s12-05</code>)</figcaption></figure>
 <figure><img src="img/ex/aiot-s04-13-confirm-before-acting.webp" alt="จอสั่งของจริงต้องยืนยันก่อน"><figcaption><b>เพิ่มเติม 3</b> คำสั่งที่สอง <code>{"cmd":"set","warn":60,"id":n}</code> พร้อมหน้าต่างยืนยันก่อนส่ง แสดงผลจาก <code>…/ack</code></figcaption></figure>
 </div>
-
-<div class="quest"><b class="lv">เพิ่มเติม 4</b> ภารกิจของหน้างานเอง: ทำตามความสามารถเพิ่มเติม 5 ของคาบ 9 บนหน้างานของทีม แล้วกด <b>เริ่ม</b> ขณะ Eva Kit ส่งค่าอยู่ ภารกิจต้องยังผ่าน</div>
 
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank">hmi-ai-machine-vibration</a> · <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank">aiot-s12-04-heartbeat-and-alert</a> · <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank">aiot-s04-13-confirm-before-acting</a></div>
 

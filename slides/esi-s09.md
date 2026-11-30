@@ -187,7 +187,7 @@ Embedded Systems Integration · คาบ 9 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอ hmi-machine-control-scene-mid เครื่องอัด PR-1"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็รันได้ (ป้าย SIM)</figcaption></figure>
+<figure><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอ hmi-machine-control-scene-mid เครื่องอัด PR-1"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> กด <b>Open in Python</b> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็รันได้ (ป้าย SIM)</figcaption></figure>
 <figure><svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" role="img" aria-label="ภาษาสถานะ สี่ระดับ" style="background:#fff;border-radius:8px;border:1px solid #cfd8dc;width:100%;max-height:300px">
 <text x="240" y="40" font-size="24" font-weight="700" fill="#263238" text-anchor="middle">ภาษาสถานะ</text>
 <rect x="40" y="64" width="150" height="42" rx="21" fill="#2e7d32"/><text x="115" y="93" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">ปกติ</text><text x="210" y="92" font-size="18" fill="#37474f">ติดนิ่ง</text>
@@ -224,7 +224,7 @@ Embedded Systems Integration · คาบ 9 / 14
 # ปูพื้นก่อนลงมือ: กรรมการตรวจอะไร และจอต้องบอกสถานะอย่างไร
 
 <div class="anim-in">
-<div class="flow"><b>ภารกิจ<br>ตรวจอย่างไร</b><i>→</i><b>gateway/status<br>ชื่อคำเตือน</b><i>→</i><b>ภาษาสถานะ<br>สี จังหวะ คำ เสียง</b><i>→</i><b>รีจิสเตอร์ PLC<br>Modbus 5020</b><i>→</i><b>13 ข้อ<br>+ HMI Studio</b></div>
+<div class="flow"><b>ภารกิจ<br>ตรวจอย่างไร</b><i>→</i><b>gateway/status<br>ชื่อคำเตือน</b><i>→</i><b>ภาษาสถานะ<br>สี จังหวะ คำ เสียง</b><i>→</i><b>รีจิสเตอร์ PLC<br>Modbus TCP</b><i>→</i><b>13 ข้อ<br>+ HMI Studio</b></div>
 <div class="lead">โค้ชรัน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> เปิดเครื่องอัดจากแท็บ สวิตช์ แล้วกด เริ่ม ภารกิจม่านแสง แล้วเปิดแผงรีจิสเตอร์ให้ดู ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
 <p>แนวคิดจากคู่มือ BENTO Scene บทที่ 5 ภารกิจ และคอร์ส Smart Farm คาบพิเศษ (ภาษาสถานะ)</p>
 </div>
@@ -285,7 +285,7 @@ Embedded Systems Integration · คาบ 9 / 14
 <li><span>ครบ 30 วินาที กด <b>รีเซ็ตระบบ</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ไม่มีแถว <code>tiny/pump/cmd</code> เลย การ์ดปั๊มยังเขียน "หยุด รอคำสั่งจากบอร์ด" แปลว่าข้อ 1 <b>ไม่ผ่าน</b> ซึ่งถูกต้องเมื่อยังไม่มี BENTO App</div>
-<div class="tip">ตอนตรวจจริงใช้ ×1 ที่ ×10 น้ำจาก 80 ถึง 100 % ใช้แค่ราว 7 วินาที สั้นกว่ากรอบ 10 วินาทีเสียอีก</div>
+<div class="tip">ตรวจภารกิจที่ ×10 ได้ (ราว 1–2 นาที) แต่บอร์ดต้องสั่งปิดทันทีที่ถึง 80 % เพราะที่ ×10 น้ำจาก 80 ถึง 100 % ใช้แค่ราว 7 วินาที</div>
 </div>
 </div>
 
@@ -330,7 +330,7 @@ msg = {"board": CLIENT, "n": L["n"],
 </div>
 <div>
 <ol class="steps">
-<li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ</b> อ่านบรรทัดความเร็ว กด <b>ใช้ ×…</b> ถ้า Scene บอก</span></li>
+<li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ</b> · กด <b>×10</b> ในกลุ่มความเร็วที่แถบบน</span></li>
 <li><span>กด <b>เริ่ม</b> หัวแท็บขึ้น "กำลังตรวจ"</span></li>
 <li><span>ดูแต่ละข้อ: รอเงื่อนไข → กำลังนับ → ผ่าน หรือ ไม่ผ่าน</span></li>
 <li><span>อ่านบรรทัด <b>ค่าตอนตัดสิน</b> ถ้าผลต่างจากที่คิด</span></li>
@@ -388,7 +388,7 @@ msg = {"board": CLIENT, "n": L["n"],
 </div>
 <div>
 <ol class="steps">
-<li><span>Example Explorer → <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> → Run on Emulator</span></li>
+<li><span><b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> → <b>Open in Python</b> → <b>Run on Emulator</b></span></li>
 <li><span>หาคำบอกสถานะบนจอทุกคำ (มุมบน การ์ดน้ำมัน การ์ด PLC ปุ่มแถวล่าง) จดว่าแต่ละคำใช้สีอะไร</span></li>
 <li><span>ถ้าคนตาบอดสีดูจอนี้ ยังอ่านสถานะออกไหม</span></li>
 </ol>
@@ -420,7 +420,7 @@ msg = {"board": CLIENT, "n": L["n"],
 </div>
 <div>
 <ol class="steps">
-<li><span><b>เปลี่ยนระบบ</b> → <b>ฟาร์มผัก</b> · จุดข้างคำว่า PLC ต้องเป็นสีเขียว</span></li>
+<li><span><b>เปลี่ยนระบบ</b> → <b>ฟาร์มผัก</b> · จุดข้างคำว่า PLC ต้องเป็นสีเขียว (แผงรีจิสเตอร์ว่าง = ยังไม่เปิดเซิร์ฟเวอร์ Modbus ทำหน้าถัดไปข้อ 1–3 ก่อน)</span></li>
 <li><span>เปิด <b>แผงช่าง</b> → แผงรีจิสเตอร์ PLC → แท็บ <b>ค่าวัด</b> (Input, FC4)</span></li>
 <li><span>อ่านแถว <b>ระดับถัง</b> ชี้เมาส์ที่ชื่อเพื่อดูชื่อเดิม</span></li>
 <li><span>หาร 10 แล้วเทียบกับการ์ด <b>ถังน้ำ T-101</b> บนภาพ</span></li>
@@ -436,19 +436,19 @@ msg = {"board": CLIENT, "n": L["n"],
 <div class="cols">
 <div class="c55">
 <div style="overflow:hidden;width:553px;height:293px;border-radius:10px;border:1px solid #cfd8dc;"><img src="img/guide/w8_modbus_access.webp" alt="หน้าตั้งค่า การเข้าถึง Modbus เลือกระบบ สวิตช์เปิดเซิร์ฟเวอร์ Modbus และช่องเพิ่มที่อยู่" style="display:block;max-width:none;width:1080px;margin:-94px 0 0 -266px;filter:none"></div>
-<p style="font-size:.66em;margin:.2em 0 .5em"><b>1–3</b> ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย › <b>การเข้าถึง Modbus</b> → เลือกระบบ → เปิดสวิตช์ → <b>เพิ่มที่อยู่</b> IP ของ reTerminal → <b>เพิ่ม</b></p>
+<p style="font-size:.66em;margin:.2em 0 .5em"><b>1–3</b> ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย › เลื่อนลงถึง <b>การเข้าถึง Modbus</b> → ช่อง <b>ระบบ</b> เลือกระบบ → เปิดสวิตช์ → <b>เพิ่มที่อยู่</b> IP ของ reTerminal → <b>เพิ่ม</b></p>
 <div style="overflow:hidden;width:442px;height:85px;border-radius:10px;border:1px solid #cfd8dc;"><img src="img/guide/e15_modbus_a_switch_on.webp" alt="สวิตช์เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ เปิดแล้วเป็นสีส้ม" style="display:block;max-width:none;width:1020px;margin:-314px 0 0 -357px;filter:none"></div>
 <p style="font-size:.66em;margin:.2em 0">สวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b> เปิดแล้วเป็นสีส้ม</p>
 </div>
 <div>
 <div style="overflow:hidden;width:328px;height:170px;border-radius:10px;border:1px solid #cfd8dc;"><img src="img/guide/w9_modbus_stepup.webp" alt="หน้ายืนยันว่าเป็นเจ้าของ ช่องรหัสลับของเจ้าของ ปุ่มยืนยัน" style="display:block;max-width:none;width:1080px;margin:-223px 0 0 -376px;filter:none"></div>
-<p style="font-size:.66em;margin:.2em 0 .5em"><b>4</b> ใส่รหัสลับของเจ้าของ → <b>ยืนยัน</b></p>
+<p style="font-size:.66em;margin:.2em 0 .5em"><b>4</b> ใส่รหัสลับของเจ้าของ → <b>ยืนยัน</b> → กด ✕ ปิดหน้าตั้งค่า แล้วคัดลอก 5 บรรทัดใหม่ (ก่อนเปิด <code>PLC_PORT = 0</code>)</p>
 <div style="overflow:hidden;width:294px;height:192px;border-radius:10px;border:1px solid #cfd8dc;"><img src="img/guide/w9_modbus_refused.webp" alt="การ์ดสีส้มในแผงต่อบอร์ด Scene ปิดการเชื่อมต่อ Modbus ปุ่มอนุญาตที่อยู่นี้" style="display:block;max-width:none;width:1800px;margin:-225px 0 0 -21px;filter:none"></div>
 <p style="font-size:.66em;margin:.2em 0"><b>ถ้าลืม</b> Scene ปฏิเสธ มีการ์ดพร้อมปุ่ม <b>อนุญาตที่อยู่นี้</b></p>
 </div>
 </div>
 
-<div class="tip">Scene ที่แชร์แบบเฉพาะที่จับคู่<b>ปิดเซิร์ฟเวอร์ Modbus ไว้</b>จนกว่าเจ้าของจะเปิด · พอร์ต 5020–5029 ไม่ใช่ 502 · <code>modbus</code> มีบนทุกบอร์ด (ผู้ถามอย่างเดียว) คอร์สนี้ให้ reTerminal ถาม PLC</div>
+<div class="tip">Scene ที่แชร์แบบเฉพาะที่จับคู่<b>ปิดเซิร์ฟเวอร์ Modbus ไว้</b>จนกว่าเจ้าของจะเปิด · พอร์ตตามแผงต่อบอร์ด (เช่น 5020) ไม่ใช่ 502 · <code>modbus</code> มีบนทุกบอร์ด (ผู้ถามอย่างเดียว) คอร์สนี้ให้ reTerminal ถาม PLC</div>
 
 <div class="credit">ภาพจาก BENTO Scene (ขยายจากหน้าต่างจริง) · คู่มือฯ ตอนที่ 21 ขั้น 21.2 และ 21.6</div>
 
@@ -554,7 +554,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ## สายของฉัน: ตัวอย่างระดับกลาง + ภารกิจ
 
-| จอ | สาย · <span class="dev ret">reTerminal</span> ตัวอย่างระดับกลาง | ภารกิจที่แนะนำ |
+| จอ | สาย · <span class="dev ret">reTerminal</span> ตัวอย่างระดับกลาง | ภารกิจที่แนะนำ (id · ชื่อบนจอดูในแท็บภารกิจ) |
 |---|---|---|
 | <img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด" style="height:50px;filter:none"> | โรงงาน [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) | `curtain_stop` ม่านแสงถูกบัง |
 | <img src="img/ex/hmi-farm-scene-mid.webp" alt="จอฟาร์มผัก" style="height:50px;filter:none"> | ฟาร์ม [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) | ภารกิจถังหรือปั๊มของฟาร์มผัก |
@@ -579,17 +579,17 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <div>
 <p><b>เปิด</b> ตัวอย่างระดับกลางของสายตัวเอง</p>
 <ol class="steps">
-<li><span>วาง 5 บรรทัด → <b>Program to Device</b> ลง reTerminal จน <b>LIVE</b></span></li>
+<li><span>โรงงาน/ฟาร์ม: เปิดเซิร์ฟเวอร์ Modbus ก่อน · แผงต่อบอร์ด <b>▸ วิธีต่อบอร์ดใหม่</b> คัดลอกกล่อง · IDE เลือกบรรทัด 1–6 วางทับ → <b>Program to Device</b> จน <b>LIVE</b></span></li>
 <li><span>แตะ <b>ส่งสถานะ</b> 1 ครั้งตอนระบบปกติ (ถ้ามีปุ่ม)</span></li>
 <li><span>สายโรงงาน: แผงรีจิสเตอร์ แท็บ <b>สวิตช์</b> เปิด coil 0 <b>ปั๊มเปิด</b> แล้ว coil 1 <b>Cycle req</b> รอเครื่องเดินก่อน (ผลรวมขึ้นหลังราว 1 นาที)</span></li>
-<li><span>แท็บ <b>ภารกิจ</b> → <b>ใช้ ×…</b> → <b>เริ่ม</b></span></li>
+<li><span>แท็บ <b>ภารกิจ</b> → ภารกิจตามตาราง → กด <b>×10</b> → <b>เริ่ม</b></span></li>
 <li><span>ดูแต่ละข้อจนสรุปผล อ่าน <b>ค่าตอนตัดสิน</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> แท็บภารกิจขึ้น <b>ผ่าน</b> และบอกชื่อคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code> ได้ (แผงข้อความ ตัวกรอง บอร์ด)</div>
 </div>
 </div>
 
-<div class="tip">① ยังตัดสินไม่ได้ แปลว่ามีการรีเซ็ต หยุดเวลา หรือเปลี่ยนความเร็วระหว่างตรวจ ② ไม่ผ่าน ให้เปิดแถว <code>gateway/status</code> ดูชื่อคำเตือน ③ หัวไฟล์ตัวอย่างเขียนชื่อคำเตือนที่ส่งไว้</div>
+<div class="tip">① ยังตัดสินไม่ได้ แปลว่ามีการกดรีเซ็ตระบบหรือหยุดเวลาระหว่างตรวจ ② ไม่ผ่าน ให้เปิดแถว <code>gateway/status</code> ดูชื่อคำเตือน ③ หัวไฟล์ตัวอย่างเขียนชื่อคำเตือนที่ส่งไว้</div>
 
 ---
 
@@ -601,20 +601,20 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <figure><img src="img/ex/modbus-tank-pump.webp" alt="จอ modbus-tank-pump สถานีสูบน้ำ ระดับน้ำ 51.8 เปอร์เซ็นต์"><figcaption><a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> (ฟาร์มผัก)</figcaption></figure>
 <figure><img src="img/ex/modbus-register-browser.webp" alt="จอ modbus-register-browser ตารางรีจิสเตอร์ทุกแถว"><figcaption><a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> (สายบรรจุขวด PET)</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Emulator · ตัวอย่างอ่านอย่างเดียว ไม่เขียน PLC</div>
+<div class="credit">ภาพจาก BENTO Emulator · register-browser อ่านอย่างเดียว · tank-pump เขียนเมื่อแตะปุ่ม (ต้องเปิดช่วงรีจิสเตอร์ที่เขียนได้)</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>ระบบที่มี PLC → จุด PLC สีเขียว · ดู <b>Modbus TCP</b> และ <b>Unit ID</b></span></li>
 <li><span>แผงรีจิสเตอร์ → <b>ค่าวัด</b> → ช่องระดับถังหรือขวดดี</span></li>
-<li><span>วาง 5 บรรทัดลงตัวอย่าง Modbus → Program to Device ลง reTerminal</span></li>
+<li><span>ตัวอย่าง Modbus → <b>Open in Python</b> → เลือกบรรทัด 1–6 วางกล่อง 5 บรรทัดทับ → Program to Device</span></li>
 <li><span>เล่นเหตุ 1 อย่าง (เช่น ถังน้ำต่ำ) แล้วรีเซ็ต</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตาราง 3 แถว (ก่อนเหตุ หลังเหตุ หลังรีเซ็ต) × 3 คอลัมน์ (การ์ด · แผง ÷10 · จอ) ต่างกันไม่เกิน 0.1 และการ์ด <b>บอร์ดอ่าน PLC</b> นับเพิ่ม</div>
 </div>
 </div>
 
-<div class="tip">① ขึ้น SIM หรือ "another map" แปลว่ายังไม่เปิดเซิร์ฟเวอร์ Modbus หรือยังไม่เพิ่ม IP reTerminal ② จุด PLC สีเทา แปลว่าไม่มี PLC หรือ PLC ถูกตั้งเงียบ ③ สายที่ไม่มี PLC ฝึกกับฟาร์มผักแล้วกลับมาระบบตัวเอง</div>
+<div class="tip">① ขึ้น SIM หรือ "PLC ไม่ตอบ" แปลว่ายังไม่เปิดเซิร์ฟเวอร์ Modbus ยังไม่เพิ่ม IP reTerminal หรือ 5 บรรทัดเก่า (<code>PLC_PORT = 0</code>) · "another map" แปลว่าต่อถึง PLC ของระบบอื่น ② จุด PLC สีเทา แปลว่าไม่มี PLC หรือ PLC ถูกตั้งเงียบ ③ สายที่ไม่มี PLC ฝึกกับฟาร์มผักแล้วกลับมาระบบตัวเอง</div>
 
 ---
 
@@ -649,9 +649,9 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <div>
 <ol class="steps">
 <li><span>เลือกการเปลี่ยน 1 อย่างจากประโยคปัญหาคาบ 8</span></li>
-<li><span><b>Open in HMI Studio</b> → แก้ → <b>Generate</b> → Program to Device ทดสอบกับเหตุเดิม</span></li>
+<li><span><b>Open in HMI Studio</b> → แก้ → <b>สร้างโค้ด → ตัวแก้ไข</b> → Program to Device ทดสอบกับเหตุเดิม</span></li>
 <li><span>Download .py → Scene <b>ตรวจอีกไฟล์</b></span></li>
-<li><span><b>Save project</b> เก็บ <code>.zip</code> ไว้คาบ 10</span></li>
+<li><span><b>Save Project</b> เก็บ <code>.zip</code> ไว้คาบ 10</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> มีภาพจอก่อน/หลัง ผลตรวจครั้งที่สองไม่มีข้อไหนแย่ลง และบอกได้ 1 ประโยคว่าแก้เพื่อใคร</div>
 </div>
@@ -684,7 +684,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 </div>
 <div>
 <ol class="steps">
-<li><span><b>ไฟล์ › โปรเจกต์ Scene ใหม่…</b> (Shift+Cmd+N)</span></li>
+<li><span><b>ไฟล์ › โปรเจกต์ Scene ใหม่…</b> (Shift+Cmd+N · Windows: Shift+Ctrl+N)</span></li>
 <li><span><b>เริ่มจากระบบที่มีอยู่</b> → ถังน้ำเล็ก · ชื่อ ถังน้ำของฉัน / My Tank → <b>สร้าง</b></span></li>
 <li><span>จด<b>คำนำหน้าหัวข้อ</b>ในแผงต่อบอร์ด</span></li>
 <li><span>สร้างซ้ำด้วยค่าเดิม แล้วจดอีกครั้ง</span></li>
@@ -704,10 +704,10 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 </div>
 <div>
 <ol class="steps">
-<li><span><b>ทั้งทีม</b> สร้างสำเนา 1 ไฟล์ → <b>Cmd+S</b> → ส่ง <code>.bentoscene</code> ให้เพื่อน</span></li>
+<li><span><b>ทั้งทีม</b> สร้างสำเนา 1 ไฟล์ → <b>Cmd+S</b> (Windows: Ctrl+S) → ส่ง <code>.bentoscene</code> ให้เพื่อน</span></li>
 <li><span><b>งานของฉัน</b> เปิดบนเครื่องตัวเอง → <b>B</b> → วางชิ้นของจุดที่ฉันดูแล → <b>Enter</b> ตั้งชื่อ</span></li>
 <li><span>เลือกชิ้นเดียว → <b>เพิ่มอุปกรณ์</b> ติ๊ก 1 ตัว → <b>B</b> → <b>Cmd+S</b></span></li>
-<li><span>5 บรรทัดใหม่ → จับคู่ reTerminal ใหม่ → <b>LIVE</b></span></li>
+<li><span>คัดลอก 5 บรรทัดใหม่ เลือกบรรทัด 1–6 วางทับ → จับคู่ reTerminal ใหม่ → <b>LIVE</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> แถบบนเป็นชื่อหน้างานของทีม · ชิ้นของฉันมีแถวใน <b>อุปกรณ์และเซนเซอร์ที่ผูก</b> · บอกได้ว่าคนหน้างานต้องรู้อะไรจากจุดนั้น</div>
 </div>
@@ -728,7 +728,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <div>
 <ol class="steps">
 <li><span>จอที่ปรับแล้ว → reTerminal → <b>LIVE</b></span></li>
-<li><span><b>เริ่ม</b> ภารกิจเดิมอีกครั้ง</span></li>
+<li><span>แตะ <b>ส่งสถานะ</b> 1 ครั้ง (โรงงาน: coil 0 แล้ว 1 ก่อน) → <b>×10</b> → <b>เริ่ม</b> ภารกิจเดิมอีกครั้ง</span></li>
 <li><span>ถ่ายวิดีโอ 10 วินาทีตอนจอเปลี่ยนเป็นเตือน</span></li>
 <li><span>เขียนหลักฐานข้อ 10–13 ว่าแต่ละข้อพิสูจน์ด้วยอะไร</span></li>
 </ol>
@@ -748,42 +748,9 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <figure><img src="img/guide/l23_lamp_alarm.webp" alt="ถังน้ำขึ้นสีที่เลือกเมื่อค่าถึงเกณฑ์"><figcaption>กฎเปลี่ยนแค่สีในภาพ เสียงจริงมาจากหัวข้อ <b>เตือน</b> ของชิ้นกับปุ่มกระดิ่ง</figcaption></figure>
 </div>
 
-<div class="quest"><b class="lv">เพิ่มเติม 3</b> ภารกิจยาก: <code>fail_safe_soil</code> (ฟาร์ม) หรือม่านแสงที่ ×1 กับ ×10 (โรงงาน) · <b class="lv">เพิ่มเติม 4</b> <span class="dev eva">Eva Kit</span> รันตัวอย่าง basic คู่กับ reTerminal แล้วดูว่าภารกิจนับข้อความจากบอร์ดไหน</div>
+<div class="quest"><b class="lv">เพิ่มเติม 3</b> ภารกิจยาก: <code>fail_safe_soil</code> (ฟาร์ม) หรือม่านแสงที่ ×1 กับ ×10 (โรงงาน) · <b class="lv">เพิ่มเติม 4</b> <span class="dev eva">Eva Kit</span> จับคู่ Eva Kit (คาบ 8 เพิ่มเติม 1) แล้วรันตัวอย่าง basic คู่กับ reTerminal แล้วดูว่าภารกิจนับข้อความจากบอร์ดไหน</div>
 
 <div class="credit">ภาพจาก BENTO Scene · คู่มือฯ ส่วนที่ 3 บทที่ 19 22 23 · สำเนาระบบมีคำนำหน้าของตัวเอง ต้องคัดลอก 5 บรรทัดและจับคู่ใหม่</div>
-
----
-
-## ความสามารถเพิ่มเติม 5 · ภารกิจของหน้างานเอง (ยาก)
-
-<div class="cols">
-<div>
-
-```yaml
-missions:
-  - id: curtain_stop
-    title: {th: "ม่านแสงสถานี 2 ถูกบัง เครื่องอัดต้องหยุด",
-            en: "Station 2 light curtain broken: the press must stop"}
-    start: {fault: curtain_break}
-    pass_all:
-      - {within: 3 s, expect: "gateway.status.alarms has 'light_curtain_trip'"}
-      - {never: "press.cycling and not site.curtain_clear"}
-```
-
-<div class="anim-in">
-<p><b>①</b> Scene ยังไม่มีหน้าต่างเขียนภารกิจ: นำเข้าบล็อก <code>missions</code> ในโหมดสร้าง หรือเขียน YAML เอง</p>
-<p><b>②</b> กรอบเวลามีหน่วยเสมอ <code>3 s</code> ไม่ใช่ <code>3</code> · ใช้ <code>true</code> <code>false</code> ไม่ใช้ on off</p>
-<p><b>③</b> ชื่อคำเตือนใหม่ต้องอยู่ใน <code>alarms:</code> ของ <code>gateway/status</code> · นับเฉพาะรายงานหลังกด เริ่ม</p>
-</div>
-
-</div>
-<div class="c40">
-<div style="overflow:hidden;width:440px;height:162px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจผ่านครบทุกข้อ" style="display:block;max-width:none;width:1040px;margin:-555px 0 0 -590px;filter:none"></div>
-<div class="boss"><b>ผ่านเมื่อ:</b> ภารกิจชื่อใหม่ขึ้นในแท็บนี้ กด <b>เริ่ม</b> แล้ว<b>ผ่าน</b>กับบอร์ดของตัวเอง และอธิบายได้ว่าแต่ละบรรทัดใน <code>pass_all</code> ตรวจอะไร</div>
-</div>
-</div>
-
-<div class="credit">เริ่มจากภารกิจที่ติดมากับสำเนา เปลี่ยนทีละอย่าง (ตัวอย่างนี้เปลี่ยนแค่ title) · รูปแบบไฟล์ระบบของ BENTO Scene ข้อ 0 15 18 · ภาพจาก BENTO Scene</div>
 
 ---
 
@@ -791,13 +758,13 @@ missions:
 
 | อาการ | ลองทำ |
 |---|---|
-| ยังตัดสินไม่ได้ | อย่ารีเซ็ต หยุดเวลา หรือเปลี่ยนความเร็วระหว่างตรวจ → ตรวจอีกครั้ง |
+| ยังตัดสินไม่ได้ | อย่ากดรีเซ็ตระบบหรือหยุดเวลาระหว่างตรวจ → ตรวจอีกครั้ง |
 | ไม่ผ่าน: บอร์ดรายงานไว้แล้วก่อนเริ่ม | แตะ ส่งสถานะ ตอนปกติก่อนกดเริ่ม |
 | ม่านแสง: "เริ่มไม่ได้ ต้องให้เครื่องอัดทำงานอยู่ก่อน…" หรือ not within 3 s | เครื่องอัดยังไม่เดิน แท็บ สวิตช์: เปิด ปั๊มเปิด แล้ว Cycle req ก่อนเริ่ม · เปิดแล้วยังนิ่ง ให้รีเซ็ตระบบ |
 | ภารกิจไม่ผ่าน ทั้งที่จอเตือน | จอแสดงอย่างเดียว ไม่ส่ง `gateway/status` หรือชื่อคำเตือนไม่ตรง |
-| ตัวอย่าง Modbus ค้าง SIM | เปิดเซิร์ฟเวอร์ Modbus + เพิ่ม IP reTerminal |
+| ตัวอย่าง Modbus ค้าง SIM | เปิดเซิร์ฟเวอร์ Modbus + เพิ่ม IP reTerminal แล้วคัดลอก 5 บรรทัดใหม่ |
 | ค่าในรีจิสเตอร์ไม่ตรงการ์ด 10 เท่า | ช่องนั้นเก็บเป็นสิบเท่า หาร 10 |
-| ใส่ 502 แล้วต่อไม่ได้ | Scene ใช้ 5020–5029 ใช้ `PLC_PORT` จากแผงต่อบอร์ด |
+| ใส่ 502 แล้วต่อไม่ได้ | Scene ไม่ใช้ 502 ใช้ `PLC_PORT` จากกล่อง 5 บรรทัด (เช่น 5020) |
 | Generate แล้วโค้ดของเราหาย | เขียนนอกบรรทัดเครื่องหมาย Studio |
 | บอร์ดหลุดตอนส่งคำสั่งใหม่ | หัวข้อคำสั่งของตัวอย่างระดับกลางยังไม่ได้ติ๊กตอนจับคู่ → จับคู่ใหม่ |
 
@@ -905,7 +872,7 @@ s09 | กิจกรรม _/5 | มั่นใจ _/5 | ภารกิจ __
 <div class="anim-in">
 <p>ภารกิจตรวจ<b>ชื่อคำเตือน</b>ที่บอร์ดส่ง ภายในเวลา</p>
 <p>ภาษาสถานะ: สี จังหวะ คำ เสียง ตรงกันทุกช่องทาง</p>
-<p>PLC ต้องถามทุกครั้ง บางช่องต้องหาร 10 และใช้พอร์ต 5020</p>
+<p>PLC ต้องถามทุกครั้ง บางช่องต้องหาร 10 และใช้พอร์ตจากแผงต่อบอร์ด</p>
 <p>13 ข้อ: ข้อ 1–9 ตรวจจากโค้ด ข้อ 10–13 ต้องรันจริง</p>
 </div>
 
@@ -914,7 +881,7 @@ s09 | กิจกรรม _/5 | มั่นใจ _/5 | ภารกิจ __
 
 **คาบหน้า (คาบ 10)**
 
-เอา IoT App ของตัวเองจากคาบ 7 เข้า Scene ตามกติกา prefix/topic client id และ Modbus 5020 จนได้ **ต้นแบบ v0**
+เอา IoT App ของตัวเองจากคาบ 7 เข้า Scene ตามกติกา prefix/topic client id และพอร์ต Modbus จากแผงต่อบอร์ด จนได้ **ต้นแบบ v0**
 
 <div class="tip">ก่อนคาบหน้า: เปิดโค้ด IoT App คาบ 7 จดทุก topic ที่ใช้</div>
 

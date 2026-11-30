@@ -289,7 +289,6 @@ Embedded Systems Integration · คาบ 7 / 14
 <div class="anim-in">
 <div class="flow"><b>เครื่องสถานะ<br>อยู่ในสถานะเดียวเสมอ</b><i>→</i><b>SIM · LIVE · ขาด<br>บนจอของเรา</b><i>→</i><b>HUD ในเกม<br>คือ HMI ของฉัน</b><i>→</i><b>ทดสอบ 3 วินาที<br>ก่อนสาธิต</b></div>
 <div class="lead">ทั้งสองภาพมีหน้า "ลองเล่น" ราว 3 นาทีบน BENTO Emulator</div>
-<p>แนวคิดจากคาบพิเศษ "กล่องเครื่องมือนักพัฒนาเกม จากเกมสู่หน้าจอควบคุม"</p>
 </div>
 
 ---
@@ -324,7 +323,7 @@ Embedded Systems Integration · คาบ 7 / 14
 
 ป้ายมีได้ทีละสถานะเดียว SIM เปลี่ยนเป็น LIVE เมื่อได้ค่าแรก และเปลี่ยนเป็น ขาด เมื่อไม่มีค่าใหม่นานเกิน STALE_MS
 
-<div class="credit">แนวคิดจากคาบพิเศษ "กล่องเครื่องมือนักพัฒนาเกม" (ส่วนที่ 4 สถานะ) · ป้าย SIM / LIVE / ขาด ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a></div>
+<div class="credit">ป้าย SIM / LIVE / ขาด ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a></div>
 
 ---
 
@@ -337,7 +336,7 @@ Embedded Systems Integration · คาบ 7 / 14
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a> → Run on Emulator</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a> → <b>Open in Python</b> → <b>Run on Emulator</b></span></li>
 <li><span>ดูป้ายสถานะตัวใหญ่เปลี่ยน OK → WARN → ALERT ตามเส้นส้มและเส้นแดง</span></li>
 <li><span>เปิดลิ้นชัก Console ดูว่าบันทึกเฉพาะตอนสถานะเปลี่ยน</span></li>
 <li><span>ใน <code>level_of()</code> สลับให้ตรวจ <code>WARN_LIMIT</code> ก่อน <code>ALERT_LIMIT</code> แล้วรันใหม่</span></li>
@@ -366,7 +365,7 @@ Embedded Systems Integration · คาบ 7 / 14
 </div>
 </div>
 
-<div class="credit">แนวคิดจากคาบพิเศษ "จากเกมสู่หน้าจอควบคุม" (ส่วนที่ 5 HUD) · ทดสอบ 3 วินาทีจากคาบ 5</div>
+<div class="credit">ทดสอบ 3 วินาทีจากคาบ 5</div>
 
 ---
 
@@ -379,7 +378,7 @@ Embedded Systems Integration · คาบ 7 / 14
 </div>
 <div>
 <ol class="steps">
-<li><span>Welcome เลือก reTerminal → เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> → Run on Emulator</span></li>
+<li><span><b>Welcome</b> เลือก reTerminal → เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> → <b>Open in Python</b> → <b>Run on Emulator</b></span></li>
 <li><span>มองจอ 3 วินาที แล้วหันหน้าหนี ตอบ: ปกติไหม ต้องทำอะไร</span></li>
 <li><span>ชี้ 4 อย่าง: ป้ายสถานะ · ตัวเลขใหญ่ · คำบอก · ปุ่มรับทราบ</span></li>
 <li><span>จดว่าจอของเราวันนี้จะวางสี่อย่างนี้ตรงไหน</span></li>
@@ -515,9 +514,9 @@ Embedded Systems Integration · คาบ 7 / 14
 <div>
 <p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> ของตัวเองจากคาบ 6</p>
 <ol class="steps">
-<li><span><code>read_field()</code> คืนค่าที่ไอเดียต้องใช้ (ลูกบิด แผ่นสัมผัส IMU หรือผล Edge AI)</span></li>
-<li><span>คีย์ JSON สั้นและมีความหมาย ข้อความรวมไม่เกิน 255 ไบต์</span></li>
-<li><span>แก้ป้ายบนจอ Eva ให้บอกว่าวัดอะไร แล้วส่งลงบอร์ด</span></li>
+<li><span><code>read_field()</code> (บรรทัด 54–67) คืนค่าที่ไอเดียต้องใช้ (ลูกบิด แผ่นสัมผัส IMU หรือผล Edge AI)</span></li>
+<li><span>คีย์ JSON ใน <code>send()</code> (บรรทัด 180–181) สั้นและมีความหมาย รวมไม่เกิน 255 ไบต์</span></li>
+<li><span>แก้ป้ายบรรทัด 102 และ 106 ให้บอกว่าวัดอะไร แล้วส่งลงบอร์ด</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> จอ Eva ขึ้น <b>LIVE</b> ค่าขยับตามสิ่งที่ทำกับบอร์ดจริง "ส่งแล้ว n ครั้ง" เดินขึ้น และอธิบายได้ว่า <code>read_field()</code> อ่านอะไร จากเซนเซอร์ไหน</div>
 </div>
@@ -592,7 +591,7 @@ S["rseq"] = r["seq"]
 </div>
 </div>
 
-<div class="tip">① ค่าไม่มา: <code>DESK</code> และ <code>PREFIX</code> สองไฟล์ตรงกันไหม ② ป้ายใหม่สร้างครั้งเดียว แล้วสั่ง <code>.text()</code> ใน <code>draw()</code> ③ ดู "แก้ 4 จุด" ในสไลด์คาบ 6</div>
+<div class="tip">① ค่าไม่มา: <code>DESK</code> และ <code>PREFIX</code> สองไฟล์ตรงกันไหม ② ป้ายใหม่สร้างครั้งเดียว แล้วสั่ง <code>.text()</code> ใน <code>draw()</code> ③ ดูภาพสี่จุดที่ต้องแก้ ในหน้า "งานรวม · เพิ่มค่าใหม่ 1 ค่า" ของสไลด์คาบ 6</div>
 
 ---
 
@@ -644,16 +643,17 @@ words, colour = judge(V["level"], fresh)
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/guide/ide_ide-walk_editors_e10_studio.webp" alt="HMI Studio เริ่มจากจอว่าง วางวิดเจ็ตครบ ปุ่ม btn_ack ถูกเลือก" style="max-height:220px"></div>
-<div class="shot"><div style="overflow:hidden;border-radius:10px;height:220px;border:1px solid #cfd8dc"><img src="img/guide/ide_first-project_shots_studio-s8.webp" alt="HMI Studio แผงเหตุการณ์ของหน้าจอ เริ่ม และทุก N วินาที" style="width:200%;max-width:none;margin:-36px 0 0 -100%;border:0;border-radius:0;filter:none"></div></div>
-<div class="credit">ภาพจาก BENTO IDE · บน: จอว่างที่วางวิดเจ็ตครบ · ล่าง: แผงเหตุการณ์ของหน้าจอ (คู่มือ BENTO Scene)</div>
+<div class="shot"><img src="img/guide/ide_first-project_shots_studio-s1.webp" alt="HMI Studio กล่องเริ่มจากแม่แบบ การ์ดเริ่มจากจอว่าง พื้นสีจอ ตาราง 8 px" style="max-height:220px"></div>
+<div class="shot"><div style="overflow:hidden;border-radius:10px;height:220px;border:1px solid #cfd8dc"><img src="img/guide/ide_first-project_shots_studio-s8.webp" alt="HMI Studio แผงเหตุการณ์ของหน้าจอ เรียกฟังก์ชันของฉัน listen" style="width:200%;max-width:none;margin:-36px 0 0 -100%;border:0;border-radius:0;filter:none"></div></div>
+<div class="credit">ภาพจาก BENTO IDE (คู่มือ BENTO Scene บนบอร์ด TESAIoT Dev Kit) · บน: กล่อง เริ่มจากแม่แบบ การ์ด เริ่มจากจอว่าง · ล่าง: เหตุการณ์ของหน้าจอ เรียกฟังก์ชันของฉัน (ในภาพชื่อ listen)</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Studio → <b>เริ่มจากจอว่าง</b> (reTerminal) วางวิดเจ็ต ตั้งชื่อตรงไฟล์คาบ 6: <code>tag gauge pct state lamp word btn seen note</code></span></li>
-<li><span><code>btn</code> → เมื่อแตะ → <code>on_tap</code> · หน้าจอ (Esc): เริ่ม <code>on_start</code> · ทุก 0.1 วิ <code>on_listen</code> · ทุก 1 วิ <code>on_tick</code></span></li>
-<li><span>ชุดสี + กลางวัน/กลางคืน → <b>Generate → Editor</b></span></li>
-<li><span>วางส่วนของเราเหนือเครื่องหมาย เติม <code>on_*</code> → Program to Device → <b>Save Project</b></span></li>
+<li><span>เก็บสำเนา <code>reterminal_panel.py</code> ในโปรแกรมแก้ข้อความ · <b>Welcome</b> เลือก reTerminal → ปุ่ม <b>BENTO HMI Studio</b> → <b>เริ่มจากจอว่าง</b></span></li>
+<li><span>วางวิดเจ็ต <b>ชื่อตัวแปร</b> ตรงไฟล์คาบ 6: <code>tag gauge pct state lamp word btn seen note</code></span></li>
+<li><span><b>เหตุการณ์</b>: <code>btn</code> เมื่อแตะ → <code>on_tap</code> · หน้าจอ (Esc): เริ่ม <code>on_start</code> · ทุก 0.1 วิ <code>on_listen</code> · ทุก 1 วิ <code>on_tick</code> (<b>เรียกฟังก์ชันของฉัน</b>)</span></li>
+<li><span>ชุดสี + กลางวัน/กลางคืน → <b>สร้างโค้ด → ตัวแก้ไข</b></span></li>
+<li><span>วางส่วนของเราเหนือ <code>screen start</code> · แทนฟังก์ชันว่าง <code>on_*</code> ใต้ <code>screen end</code> → Program to Device → <b>Save Project</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> โค้ดมี <code># &gt;&gt;&gt; HMI Studio: screen start</code> จอรับค่า LIVE จาก Eva แตะปุ่มแล้ว Eva ได้คำรับทราบ และมีไฟล์ .zip</div>
 </div>
@@ -668,25 +668,28 @@ words, colour = judge(V["level"], fresh)
 <div class="cols">
 <div class="c55">
 <div class="fig">
-<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ไฟล์หลัง Generate ส่วนของเราอยู่บนสุดเหนือเครื่องหมาย ตามด้วยบล็อกหน้าจอและบล็อกเหตุการณ์ที่ Studio เขียน">
-<rect x="10" y="10" width="580" height="150" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/>
-<text x="26" y="40" font-size="18" font-weight="700" fill="#1565c0">ของเรา (วางเหนือเครื่องหมาย)</text>
-<g font-size="15" font-family="monospace" fill="#0d47a1"><text x="26" y="70">1) ตั้งค่า  2) ฮาร์ดแวร์  3) ลอจิกตัดสินใจ</text><text x="26" y="96">link check_link listen simulate</text><text x="26" y="122">acknowledge draw  V  L</text><text x="26" y="148">on_start on_listen on_tick on_tap</text></g>
-<rect x="10" y="176" width="580" height="96" rx="10" fill="#eceff1" stroke="#78909c" stroke-width="3"/>
-<g font-size="15" font-family="monospace" fill="#37474f"><text x="26" y="204"># &gt;&gt;&gt; HMI Studio: screen start</text><text x="26" y="232">    วิดเจ็ตทั้งหมด (Studio เขียน)</text><text x="26" y="260"># &lt;&lt;&lt; HMI Studio: screen end</text></g>
-<rect x="10" y="288" width="580" height="102" rx="10" fill="#eceff1" stroke="#78909c" stroke-width="3"/>
-<g font-size="15" font-family="monospace" fill="#37474f"><text x="26" y="316"># &gt;&gt;&gt; HMI Studio: events start</text><text x="26" y="344">    เหตุการณ์ + while True (Studio เขียน)</text><text x="26" y="372"># &lt;&lt;&lt; HMI Studio: events end</text></g>
-<g><animate attributeName="opacity" dur="2.4s" repeatCount="indefinite" values="1;.3;1"/><rect x="6" y="6" width="588" height="158" rx="12" fill="none" stroke="#ffb020" stroke-width="5"/></g>
+<svg viewBox="0 0 600 432" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ไฟล์หลังสร้างโค้ด ส่วนของเราอยู่บนสุดเหนือ screen start ตามด้วยบล็อกหน้าจอ ฟังก์ชันว่างที่ Studio สร้างให้เราเติม บล็อกเหตุการณ์ และลูป while True">
+<rect x="10" y="10" width="580" height="118" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/>
+<text x="26" y="38" font-size="18" font-weight="700" fill="#1565c0">ของเรา (วางเหนือ screen start)</text>
+<g font-size="15" font-family="monospace" fill="#0d47a1"><text x="26" y="64">import · 1) ตั้งค่า 2) ฮาร์ดแวร์ 3) ลอจิกตัดสินใจ</text><text x="26" y="88">V  L  link  check_link  listen</text><text x="26" y="112">simulate  acknowledge  draw</text></g>
+<rect x="10" y="138" width="580" height="84" rx="10" fill="#eceff1" stroke="#78909c" stroke-width="3"/>
+<g font-size="15" font-family="monospace" fill="#37474f"><text x="26" y="162"># &gt;&gt;&gt; HMI Studio: screen start</text><text x="26" y="186">    วิดเจ็ตทั้งหมด (Studio เขียน)</text><text x="26" y="210"># &lt;&lt;&lt; HMI Studio: screen end</text></g>
+<rect x="10" y="232" width="580" height="78" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="26" y="258" font-size="16" font-weight="700" fill="#1565c0">ฟังก์ชันว่างที่ Studio สร้าง → เราแทน pass ด้วยโค้ด</text>
+<g font-size="15" font-family="monospace" fill="#0d47a1"><text x="26" y="290">def on_start · on_listen · on_tick · on_tap (e)</text></g>
+<rect x="10" y="320" width="580" height="80" rx="10" fill="#eceff1" stroke="#78909c" stroke-width="3"/>
+<g font-size="15" font-family="monospace" fill="#37474f"><text x="26" y="344"># &gt;&gt;&gt; HMI Studio: events start</text><text x="26" y="368">    เหตุการณ์ (Studio เขียน)</text><text x="26" y="392"># &lt;&lt;&lt; HMI Studio: events end</text><text x="26" y="424">while True: …  ลูปที่ Studio เขียน ไม่ต้องแก้</text></g>
+<g><animate attributeName="opacity" dur="2.4s" repeatCount="indefinite" values="1;.3;1"/><rect x="6" y="6" width="588" height="126" rx="12" fill="none" stroke="#ffb020" stroke-width="5"/><rect x="6" y="228" width="588" height="86" rx="12" fill="none" stroke="#ffb020" stroke-width="5"/></g>
 </svg>
 </div>
 </div>
 <div>
 
-| เหตุการณ์ | เติมในฟังก์ชัน |
+| ฟังก์ชันว่าง | แทน <code>pass</code> ด้วย |
 |---|---|
 | `on_start(e)` | `link()` |
 | `on_listen(e)` | `listen()` · `if f1_tapped(): acknowledge()` |
-| `on_tick(e)` | `check_link()` · `simulate()` เมื่อยังไม่ LIVE · `draw()` |
+| `on_tick(e)` | `check_link()` · หลุดแล้ว `link()` ใหม่ทุก 10 วินาที · `simulate()` เมื่อยังไม่ LIVE · `draw()` |
 | `on_tap(e)` | `acknowledge()` |
 
 <div class="warn">ถ้าส่วนตั้งค่าหายหลัง Generate แปลว่าเราวางไว้ <b>ใน</b> เครื่องหมาย ให้ย้ายขึ้นไปเหนือ <code>screen start</code></div>
@@ -777,7 +780,7 @@ words, colour = judge(V["level"], fresh)
 ## ความสามารถเพิ่มเติม (ไม่บังคับ)
 
 <div class="trio">
-<figure><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="จอค่าจริงส่งแบบเข้ารหัส"><figcaption><b>เพิ่มเติม A สองท่อจาก Eva</b> ส่งค่าเดียวกันอีกทางผ่าน <b>MQTTs</b> ด้วย <code>tesaiot</code> แบบคาบ 4 · ผ่านเมื่อค่าเดียวกันขึ้นทั้ง reTerminal และปลายทาง TLS และอธิบายได้ว่าทำไม reTerminal ไม่ใช้ TLS</figcaption></figure>
+<figure><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="จอค่าจริงส่งแบบเข้ารหัส"><figcaption><b>เพิ่มเติม A สองท่อจาก Eva</b> ส่งค่าเดียวกันอีกทางผ่าน <b>MQTTs</b> ด้วย <code>tesaiot</code> เข้า TESAIoT CE ตามทาง B คาบ 4 · ผ่านเมื่อค่าเดียวกันขึ้นทั้ง reTerminal และหน้าอุปกรณ์ของ CE และอธิบายได้ว่าทำไม reTerminal ไม่ใช้ TLS</figcaption></figure>
 <figure><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจาก AI"><figcaption><b>เพิ่มเติม B ผล Edge AI ขึ้นจอหน้างาน</b> Eva ส่งชื่อคลาสกับ % แบบ <code>poll_ai()</code> · ผ่านเมื่อจอเปลี่ยนตามผล AI จริงและมีสถานะ "ไม่แน่ใจ"</figcaption></figure>
 <figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ Modbus"><figcaption><b>เพิ่มเติม C PLC บนจอเดียวกัน</b> เพิ่มค่าจาก PLC จำลองแบบ <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> 1 ค่า · ผ่านเมื่อจอเดียวมีทั้งค่า MQTT และ Modbus พร้อมป้ายบอกที่มา</figcaption></figure>
 </div>
@@ -854,7 +857,7 @@ words, colour = judge(V["level"], fresh)
 - ☐ **เก็บงานไว้ 2 ที่:** Save Project ทั้งสองบอร์ด `s07_eva-<โต๊ะ>.zip` `s07_ret-<โต๊ะ>.zip` ในเครื่องและที่เก็บออนไลน์ของตัวเอง
 - ☐ **ส่งคลิป** "IoT App ตัวแรกของฉัน" ก่อนคาบ 8
 - ☐ **ใบงาน DT** Empathize · Define · Ideate ครบ
-- ☐ **เตรียมครึ่งหลัง:** ติดตั้ง BENTO Scene ตามที่โค้ชแจ้งก่อนคาบ 8 · เก็บบอร์ดในกล่อง ไม่ถอดชิ้นส่วน
+- ☐ **เตรียมครึ่งหลัง:** ตรวจว่า BENTO Scene (ติดตั้งตั้งแต่คาบ 4) เปิดได้และเป็นรุ่นล่าสุด · เก็บบอร์ดในกล่อง ไม่ถอดชิ้นส่วน
 - ☐ **ความปลอดภัยของข้อมูล:** ลบรหัสผ่านหรือ IP ที่เผลอพิมพ์ไว้ก่อนแชร์
 
 </div>
@@ -865,9 +868,9 @@ words, colour = judge(V["level"], fresh)
 1. `sensors.snapshot()` และ `ui.poll()` ทุกรอบ ทำไม
 2. วัดถี่ ส่งห่าง ฟังคำสั่ง ด้วย `ticks_ms()` ต่างจาก `sleep` ยาวอย่างไร
 3. ผล Edge AI ความมั่นใจต่ำ จอควรบอกอะไร
-4. MQTT กับ MQTTs ต่างกันอย่างไร ทำไม reTerminal ใช้แค่ MQTT
+4. MQTT กับ MQTTs ต่างกันอย่างไร reTerminal ก่อน 2.3.3 กับ 2.3.3 ขึ้นไปต่อ Scene ต่างกันอย่างไร
 5. หลัก LVGL 3 ข้อ และบรรทัดเครื่องหมายของ Studio
-6. รีจิสเตอร์ 4 ชนิดอ่านเขียนด้วยอะไร ทำไม Scene ใช้พอร์ต 5020
+6. รีจิสเตอร์ 4 ชนิดอ่านเขียนด้วยอะไร ทำไม PLC ของ Scene ไม่ใช้พอร์ต 502
 7. client id ซ้ำเกิดอะไร ทำไมต้องทดสอบ IP ของ broker ก่อน
 
 </div>
@@ -946,7 +949,7 @@ s07 | กิจกรรม _ | มั่นใจ _/5 | งานรวม __/2
 
 <div class="goal">
 
-**ก่อนคาบ 8** ส่งคลิป · เก็บ .zip สองบอร์ดไว้ 2 ที่ · ติดตั้ง BENTO Scene
+**ก่อนคาบ 8** ส่งคลิป · เก็บ .zip สองบอร์ดไว้ 2 ที่ · ตรวจว่า BENTO Scene เปิดได้
 
 </div>
 
@@ -959,4 +962,4 @@ s07 | กิจกรรม _ | มั่นใจ _/5 | งานรวม __/2
 
 # เจอกันในช่วงที่ 2
 
-<div class="lead">คาบ 8: เปิด BENTO Scene เป็นหน้างานจำลอง แล้วต่อ IoT App ของเราเข้ากับมันจริง</div>
+<div class="lead">คาบ 8: เปิด BENTO Scene เป็นหน้างานจำลอง แล้วจับคู่ reTerminal กับ Scene จนจอของสายขึ้น LIVE</div>

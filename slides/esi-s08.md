@@ -187,7 +187,7 @@ Embedded Systems Integration · คาบ 8 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic ป้าย SIM ยังไม่ต่อ Scene"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็ขึ้นป้าย SIM</figcaption></figure>
+<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic ป้าย SIM ยังไม่ต่อ Scene"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b> ได้เลย ยังไม่มี Scene ก็ขึ้นป้าย SIM</figcaption></figure>
 <figure><img src="img/guide/farm_main_tech.webp" alt="หน้าต่าง BENTO Scene ระบบฟาร์มผัก เปิดแผงช่างครบ"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ปุ่มและแผงของ Scene" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/guide/rb_reterminal_local_08.webp" alt="จอ reTerminal ขึ้น LIVE"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: จอ reTerminal ขึ้น LIVE (ภาพนี้คือระบบสภาพอากาศ ของคุณเป็นจอของสายตัวเอง)</figcaption></figure>
 </div>
@@ -220,7 +220,7 @@ Scene จำลองหน้างานไว้บนโน้ตบุ๊�
 
 ---
 
-## 4 ชิ้นของเราในช่วงลงแข่ง
+## 4 ชิ้นของเราในช่วงที่ 2
 
 <div class="fig">
 <svg viewBox="0 0 1100 350" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:390px" role="img" aria-label="BENTO Scene บนโน้ตบุ๊กส่งค่าให้ reTerminal reTerminal ส่งสถานะกลับ และอ่าน PLC ผ่าน Modbus ส่วน Eva Kit กับ Mobile App ต่อเข้ามาในคาบหลัง">
@@ -328,7 +328,7 @@ Scene ไม่สั่งเครื่องเอง **บอร์ดข�
 <li><span><b>เปลี่ยนระบบ</b> → <b>ถังน้ำเล็ก</b> · กดแป้น <b>L</b> จนการ์ดเหลือแค่ตัวเลข</span></li>
 <li><span>กดแป้น <b>E</b> สองครั้ง ภาพหมุนไปมุมที่ 3 แล้วกด <b>มุมเริ่มต้น</b></span></li>
 <li><span>เปิดสวิตช์ <b>แผงช่าง</b> · กดปุ่มสองขีดที่หัวแผงข้อความ · คลิกแถว <code>tiny/tank</code></span></li>
-<li><span>Cmd+1 Cmd+2 Cmd+3 พับแผงทั้งสาม แล้วกดซ้ำให้กางกลับ</span></li>
+<li><span>Cmd+1 Cmd+2 Cmd+3 (Windows: Ctrl) พับแผงทั้งสาม แล้วกดซ้ำให้กางกลับ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> การ์ดเหลือตัวเลข ภาพกลับมุมเดิม กล่องข้อความเต็มของ <code>tiny/tank</code> เปิดขึ้น (Esc ปิด)</div>
 <div class="warn">มีผลจริง 3 อย่าง: บันทึกหน้าตั้งค่าเครือข่าย (บอร์ดหลุด) · ปิดแท็บ (ระบบหยุด) · รีเซ็ตระบบไม่คืนค่ารีจิสเตอร์ PLC</div>
@@ -495,11 +495,11 @@ Scene ที่เพิ่งติดตั้งรับเฉพาะเ�
 </div>
 <div>
 <ol class="steps">
-<li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ</b> → เลือก "เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น"</span></li>
-<li><span>กด <b>เริ่ม</b> ดูแต่ละข้อเปลี่ยนจาก รอเงื่อนไข → กำลังนับ → ผล</span></li>
-<li><span>ทายก่อนว่าไม่มีบอร์ดจะได้ผลอะไร แล้วรอดู</span></li>
+<li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ</b> → ภารกิจ "เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น"</span></li>
+<li><span>กด <b>×10</b> ในกลุ่มความเร็วที่แถบบน แล้วกด <b>เริ่ม</b></span></li>
+<li><span>ทายก่อนว่าไม่มีบอร์ดจะได้ผลอะไร แล้วรอดูแต่ละข้อ (ราว 1–2 นาที)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> <b>ไม่ผ่าน</b> เพราะไม่มีแถว <code>tiny/pump/cmd</code> ภายใน 30 วินาที · ถ้ากดรีเซ็ต หยุดเวลา หรือเปลี่ยนความเร็วกลางทาง จะขึ้น <b>ยังตัดสินไม่ได้</b></div>
+<div class="see"><b>ควรเห็น</b> <b>ไม่ผ่าน</b> เพราะไม่มีแถว <code>tiny/pump/cmd</code> ภายใน 30 วินาที · ถ้ากด <b>รีเซ็ตระบบ</b> หรือ <b>หยุด</b> ในกลุ่มความเร็วกลางทาง จะขึ้น <b>ยังตัดสินไม่ได้</b> (ระหว่างตรวจเปลี่ยนความเร็วไม่ได้)</div>
 <div class="tip">โค้ดของเราต้องเทียบ <code>&gt;= 80</code> ไม่ใช่ <code>== 80</code> เพราะระดับอาจกระโดดจาก 79 เป็น 83</div>
 </div>
 </div>
@@ -510,8 +510,8 @@ Scene ที่เพิ่งติดตั้งรับเฉพาะเ�
 
 <div class="cols">
 <div class="c40">
-<div style="overflow:hidden;width:276px;height:416px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/mission_tab_running.webp" alt="แผงต่อบอร์ด IP เครื่องนี้ พอร์ต MQTT คำนำหน้าหัวข้อ และกล่อง 5 บรรทัดพร้อมปุ่มคัดลอก" style="display:block;max-width:none;width:1380px;margin:-101px 0 0 -16px;filter:none"></div>
-<div class="credit">ภาพจาก BENTO Scene (ขยายจากแผงต่อบอร์ด)</div>
+<div style="overflow:hidden;width:290px;height:420px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/course/s00-connect-copy.webp" alt="แผงต่อบอร์ดหลังกดวิธีต่อบอร์ดใหม่และเลื่อนลง เลข 2 กล่อง 5 บรรทัด เลข 3 ไอคอนคัดลอกของกล่อง เลข 4 รายการบอร์ด" style="display:block;max-width:none;width:1440px;margin:-180px 0 0 -14px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene (แผงต่อบอร์ดจากคาบ 0 ถังน้ำเล็ก เครื่องนี้เท่านั้น จึงเป็น 127.0.0.1) · เลขในภาพตรงกับข้อทางขวา</div>
 </div>
 <div>
 
@@ -522,13 +522,13 @@ BROKER_PORT = 1884
 PLC_HOST = SCENE_IP
 PLC_PORT = 5020
 PREFIX = "industry/"
-# ^ วางทับด้วยค่าจากแผง ต่อบอร์ด ของ Scene
+# ^ เลือกบรรทัด 1–6 แล้ววางทับด้วยกล่องจากแผง ต่อบอร์ด
 ```
 
 <div class="anim-in">
-<p>① กดปุ่มคัดลอกในกล่อง 5 บรรทัด แล้ววางทับหัวไฟล์ตัวอย่าง</p>
-<p>② ใช้ค่าจากเครื่องตัวเองเสมอ อย่าลอกตัวเลขในสไลด์</p>
-<p>③ <code>127.0.0.1</code> บนบอร์ดจริงต่อไม่ได้ ระบบที่ไม่มี PLC ได้ <code>PLC_PORT = 0</code></p>
+<p>② แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้วเลื่อนแผงลงจนเห็นกล่อง 5 บรรทัด</p>
+<p>③ กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง (ไอคอนข้าง IP คัดลอกแค่ IP) · ใน IDE ลากเลือกบรรทัด 1–6 แล้ววางทับ</p>
+<p>④ ต่อสำเร็จ ชื่อบอร์ดขึ้นใต้หัวข้อ <b>บอร์ด</b> · ใช้ค่าจากเครื่องตัวเองเสมอ <code>127.0.0.1</code> บนบอร์ดจริงต่อไม่ได้ · ระบบที่ไม่มี PLC หรือยังปิด Modbus ได้ <code>PLC_PORT = 0</code></p>
 </div>
 
 </div>
@@ -644,7 +644,7 @@ def send():           # ส่งสถานะไป Scene
 
 ## สายของฉัน: วันนี้เปิดระบบไหน รันตัวอย่างไหน
 
-| หน้างาน | สาย · ระบบใน Scene | <span class="dev ret">reTerminal</span> (งานรวม) | <span class="dev eva">Eva Kit</span> (ลับ) |
+| หน้างาน | สาย · ระบบใน Scene | <span class="dev ret">reTerminal</span> (งานรวม) | <span class="dev eva">Eva Kit</span> (ความสามารถเพิ่มเติม) |
 |---|---|---|---|
 | <img src="img/guide/w7_30_track_factory.webp" alt="ระบบส่วนเครื่องจักรโรงงานใน Scene" style="height:56px;filter:none"> | โรงงาน `industry/` `machine_control/` | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) · [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) | [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) · [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) |
 | <img src="img/guide/w7_31_track_farm.webp" alt="ระบบฟาร์มผักใน Scene" style="height:56px;filter:none"> | ฟาร์ม `farm/` | [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) | [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) (ไม่ต่อ Scene) |
@@ -665,7 +665,7 @@ def send():           # ส่งสถานะไป Scene
 </div>
 <div>
 <ol class="steps">
-<li><span>ตรวจลายนิ้วมือไฟล์ <code>shasum -a 256</code> เทียบ <code>SHA256SUMS</code> ให้ตรงทุกหลัก (ติดตั้งแล้วข้ามได้)</span></li>
+<li><span>ตรวจลายนิ้วมือไฟล์ (macOS <code>shasum -a 256</code> · Windows <code>Get-FileHash</code>) เทียบ <code>SHA256SUMS</code> ให้ตรงทุกหลัก (ติดตั้งแล้วข้ามได้)</span></li>
 <li><span>เปิด Scene → <b>เปลี่ยนระบบ</b> → ระบบของสายตัวเอง</span></li>
 <li><span>แผงต่อบอร์ด อ่าน <b>คำนำหน้าหัวข้อ</b> เช่น <code>elder/</code></span></li>
 <li><span>ชี้เมาส์ที่อุปกรณ์ 3 ชิ้น อ่านการ์ดค่า 3 บรรทัด</span></li>
@@ -674,7 +674,7 @@ def send():           # ส่งสถานะไป Scene
 </div>
 </div>
 
-<div class="tip">① การ์ดหายหมด ให้กดแป้น L ② ค่าไม่ขยับ แปลว่าเวลาในระบบหยุด กดปุ่ม เล่น ในกลุ่มความเร็ว ③ macOS ไม่ยอมเปิด: System Settings › Privacy &amp; Security › Open Anyway</div>
+<div class="tip">① การ์ดหายหมด ให้กดแป้น L ② ค่าไม่ขยับ แปลว่าปุ่ม <b>หยุด</b> ในกลุ่มความเร็วถูกเลือกอยู่ กด <b>×1</b> หรือ <b>×10</b> ③ macOS ไม่ยอมเปิด: System Settings › Privacy &amp; Security › Open Anyway</div>
 
 ---
 
@@ -709,16 +709,16 @@ def send():           # ส่งสถานะไป Scene
 </div>
 <div>
 <ol class="steps">
-<li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ</b> เลือก 1 ข้อของระบบตัวเอง</span></li>
-<li><span>อ่าน start · expect · within · never</span></li>
-<li><span>เขียนเป็นภาษาคน 3 บรรทัด แบบถังน้ำเล็ก</span></li>
-<li><span>กด <b>เริ่ม</b> ตอนยังไม่มีบอร์ด แล้วดูผล</span></li>
+<li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ</b> เลือก 1 ข้อของระบบตัวเอง อ่านบรรทัด <b>เริ่มด้วย …</b></span></li>
+<li><span>กด <b>×10</b> แล้วกด <b>เริ่ม</b> ตอนยังไม่มีบอร์ด</span></li>
+<li><span>อ่านทุกข้อ: <b>ภายใน … วินาที หลัง …</b> · <b>ต้องไม่เกิด:</b> (ขึ้น เฝ้าดู จนจบ)</span></li>
+<li><span>เขียนเป็นภาษาคน 3 บรรทัด แบบถังน้ำเล็ก แล้วรอผล (1–2 นาที)</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> มีภาษาคน 3 บรรทัด และอธิบายได้ว่าทำไมขึ้น <b>ไม่ผ่าน</b> และ <b>ยังตัดสินไม่ได้</b> ต่างจาก ไม่ผ่าน อย่างไร</div>
 </div>
 </div>
 
-<div class="tip">① <code>within</code> เป็นวินาทีจริง ไม่ขึ้นกับความเร็วของระบบ ② ภารกิจส่วนใหญ่ตรวจคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code></div>
+<div class="tip">① เวลาใน <b>ภายใน … วินาที</b> เป็นวินาทีจริง ไม่ขึ้นกับความเร็วของระบบ ② ภารกิจส่วนใหญ่ตรวจคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code></div>
 
 ---
 
@@ -753,9 +753,9 @@ def send():           # ส่งสถานะไป Scene
 <div class="credit">บน: ภาพจาก BENTO Emulator (ยังเป็น SIM) · ล่าง: ภาพจาก BENTO Scene บอร์ดจับคู่แล้ว ภารกิจผ่าน (ระบบสภาพอากาศในคู่มือ)</div>
 </div>
 <div>
-<p><b>เปิด</b> <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของสายตัวเอง</p>
+<p><b>เปิด</b> <b>Examples</b> ค้น <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของสายตัวเอง → <b>Open in Python</b></p>
 <ol class="steps">
-<li><span>วาง 5 บรรทัดจากแผงต่อบอร์ดทับหัวไฟล์ (ไม่แก้ <code>mqtt.connect</code>)</span></li>
+<li><span>แผงต่อบอร์ด <b>▸ วิธีต่อบอร์ดใหม่</b> เลื่อนลง กดคัดลอกของกล่อง · IDE ลากเลือกบรรทัด 1–6 แล้ววางทับ (ไม่แก้ <code>mqtt.connect</code>)</span></li>
 <li><span><b>Program to Device</b> ลง reTerminal รอ <b>SIM → LIVE</b></span></li>
 <li><span>แตะ <b>ส่งสถานะ</b> → แผงข้อความ ตัวกรอง <b>บอร์ด</b></span></li>
 <li><span>เล่นเหตุจากกิจกรรม 2 ดูว่าจอเปลี่ยนตามไหม แล้วรีเซ็ต</span></li>
@@ -764,7 +764,7 @@ def send():           # ส่งสถานะไป Scene
 </div>
 </div>
 
-<div class="tip">① ค้าง SIM แปลว่า 5 บรรทัดยังเก่า หรือ Scene ยังไม่แชร์ ② หลุดตอนแตะส่งสถานะ แปลว่าจับคู่ไว้ไม่ใช่ผู้ควบคุม หรือไม่ได้ติ๊ก <code>gateway/status</code> ③ ดูใบงานข้อ 8</div>
+<div class="tip">① ค้าง SIM แปลว่า 5 บรรทัดยังเก่า (วางโดยไม่เลือกบรรทัด 1–6) หรือ Scene ยังไม่แชร์ ② หลุดตอนแตะส่งสถานะ แปลว่าจับคู่ไว้ไม่ใช่ผู้ควบคุม หรือไม่ได้ติ๊ก <code>gateway/status</code> ③ ดูใบงานข้อ 8</div>
 
 ---
 
@@ -773,16 +773,16 @@ def send():           # ส่งสถานะไป Scene
 <div class="cols">
 <div>
 <div class="shot"><img src="img/guide/rb_eva_local_03.webp" alt="แผงต่อบอร์ดของ Scene มีบอร์ดสองตัวขึ้นพร้อมกัน" style="max-height:250px"></div>
-<div class="quest"><b class="lv">เพิ่มเติม 1</b> <span class="dev eva">Eva Kit</span> เข้าหน้างานด้วย · ตัวอย่างช่อง Eva Kit ของสาย พิมพ์ <code>SCENE_IP</code> กับ <code>PREFIX</code> แก้ <code>CLIENT</code> ไม่ให้ซ้ำ (≤ 23 ตัว) แล้วลอง <code>mqtt.pair(..., timeout_ms=120000)</code><br><b>ผ่านเมื่อ:</b> บอร์ดสองตัวขึ้นในรายการพร้อมกัน</div>
+<div class="quest"><b class="lv">เพิ่มเติม 1</b> <span class="dev eva">Eva Kit</span> เข้าหน้างานด้วย · <b>จับคู่บอร์ด</b> อีกครั้งชื่อ <code>eva-&lt;โต๊ะ&gt;</code> → <b>สร้างรหัส</b> (รหัสใช้ครั้งเดียว) → TERMINAL ของ Eva Kit <code>mqtt.pair(..., timeout_ms=120000)</code> → <b>รับเข้า</b> → วาง 5 บรรทัดแบบงานรวม ไม่ต้องแก้ <code>CLIENT</code><br><b>ผ่านเมื่อ:</b> บอร์ดสองตัวขึ้นในรายการพร้อมกัน</div>
 </div>
 <div>
 <div style="overflow:hidden;width:508px;height:186px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อ" style="display:block;max-width:none;width:1200px;margin:-640px 0 0 -680px;filter:none"></div>
-<div class="quest"><b class="lv">เพิ่มเติม 2</b> <span class="dev scene">Scene</span> ให้กรรมการตัดสิน · กด เริ่ม ภารกิจจากกิจกรรม 3 ตอน reTerminal LIVE แล้วบอกได้ว่าตัวอย่าง basic ขาดคำเตือนอะไร</div>
-<div class="quest"><b class="lv">เพิ่มเติม 3</b> ตั้ง ×10 ดูการ์ดกับภารกิจเปลี่ยนอย่างไร เขียน 1 ประโยคว่าทำไมคู่มือให้ตรวจที่ ×1</div>
+<div class="quest"><b class="lv">เพิ่มเติม 2</b> <span class="dev scene">Scene</span> ให้ Scene ตัดสิน · กด ×10 แล้วกด เริ่ม ภารกิจจากกิจกรรม 3 ตอน reTerminal LIVE แล้วบอกได้ว่าตัวอย่าง basic ขาดคำเตือนอะไร</div>
+<div class="quest"><b class="lv">เพิ่มเติม 3</b> สลับ ×1 กับ ×10 จับเวลาว่าค่าหลักบนการ์ดเปลี่ยนเร็วขึ้นราวกี่เท่า เขียน 1 ประโยคว่าทำไมภารกิจที่ ×10 จบใน 1–2 นาที</div>
 </div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Scene · เพิ่มเติม 1: ถ้าจับคู่ Eva Kit ไม่ได้ จดข้อความที่ขึ้นไว้ แล้วรันต่อด้วยค่าที่พิมพ์เอง บอร์ดสองตัวขึ้นพร้อมกันก็นับว่าผ่าน</div>
+<div class="credit">ภาพจาก BENTO Scene · เพิ่มเติม 1: จับคู่ Eva Kit ไม่ได้ ให้จดข้อความที่ขึ้นไว้แล้วหยุด Scene ที่แชร์แบบเฉพาะที่จับคู่ไม่รับบอร์ดที่ยังไม่จับคู่</div>
 
 ---
 
@@ -797,7 +797,7 @@ def send():           # ส่งสถานะไป Scene
 | ค้าง SIM | 5 บรรทัดยังเก่า · Scene ไม่แชร์ · Wi-Fi คนละวง |
 | แตะส่งสถานะแล้วหลุด | จับคู่เป็นผู้อ่านอย่างเดียว / ไม่ติ๊กหัวข้อ → จับคู่ใหม่ |
 | เปลี่ยนระบบแล้วบอร์ดเงียบ | คำนำหน้าหัวข้อเปลี่ยน → คัดลอก 5 บรรทัดใหม่ |
-| สองบอร์ดผลัดกันหลุด | client id ซ้ำ → แก้ `CLIENT` |
+| สองบอร์ดผลัดกันหลุด | ชื่อซ้ำ → จับคู่คนละชื่อ · บอร์ดไม่จับคู่: แก้ `CLIENT` |
 | `AttributeError` คำว่า pair | อัปเดตแพ็กเกจ BENTO หรือเฟิร์มแวร์ |
 
 </div>
@@ -918,7 +918,7 @@ s08 | กิจกรรม _/5 | มั่นใจ _/5 | สาย ____ ระ
 
 ภารกิจระดับกลางของสายตัวเอง แผงรีจิสเตอร์ PLC และปรับ Smart HMI ใน HMI Studio ตามมาตรฐาน 13 ข้อ
 
-<div class="tip">ก่อนคาบหน้า: เปิดแท็บภารกิจของระบบตัวเอง อ่านให้ครบทุกข้อ</div>
+<div class="tip">ก่อนคาบหน้า: เปิดแท็บภารกิจของระบบตัวเอง อ่านชื่อภารกิจและบรรทัด เริ่มด้วย … ให้ครบทุกข้อ</div>
 
 </div>
 </div>
