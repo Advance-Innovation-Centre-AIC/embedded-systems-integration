@@ -331,7 +331,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <div>
 <div class="shot"><img src="img/course/s00-auto-eva.webp" alt="จอถัง T-1 ปั๊ม P-1 เดินเองหลังน้ำลดถึงเส้นล่าง" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · ไม่มีใครแตะ ปั๊มเปิดเองหลังน้ำลดถึงเส้นล่าง</div>
-<div class="see"><b>ผ่านเมื่อ</b> แท็บ <b>ภารกิจ</b> → <b>เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น</b> → เริ่ม (ตอนปั๊มหยุด) → <b>ผ่าน</b> · เปิดภายใน 30 วินาทีหลัง 20 % · ปิดภายใน 10 วินาทีหลัง 80 % · ไม่ถึง 100 %</div>
+<div class="see"><b>ผ่านเมื่อ</b> แท็บ <b>ภารกิจ</b> → <b>เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น</b> → เริ่ม (ตอนปั๊มหยุด) → ผลรวมขึ้น <b>ผ่าน</b><br><span style="font-size:.85em">ข้อ 1 เปิดภายใน 30 วินาทีหลัง 20 % · ข้อ 2 ปิดภายใน 10 วินาทีหลัง 80 % · ข้อ 3 "น้ำไม่ถึง 100 %" ขึ้น <b>เฝ้าดู</b> ไปจนจบเป็นเรื่องปกติ ไม่ต้องทำอะไรเพิ่ม</span></div>
 <div class="credit">เฉลย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s00-foundation/examples/s00_tiny_tank_auto.py" target="_blank">examples/s00_tiny_tank_auto.py</a> · คัดลอกทั้งไฟล์ต้องวาง 5 บรรทัดของ Scene ทับบนสุดอีกครั้ง</div>
 </div>
 </div>
@@ -342,16 +342,18 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/guide/farm_plc.webp" alt="BENTO Scene ฟาร์มผัก พร้อมแผงรีจิสเตอร์ PLC" style="max-height:380px"></div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 4</div>
+<div class="shot"><img src="img/course/s00-plc.webp" alt="BENTO Scene ฟาร์มผัก พร้อมแผงรีจิสเตอร์ PLC" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene · เลขในภาพตรงกับขั้นทางขวา: ① เปลี่ยนระบบ · ×60 · แผงช่าง ② ถังน้ำต่ำ ③ แท็บสวิตช์ ④ การ์ดปั๊มเติมน้ำ P-2 กับถัง T-101</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปลี่ยนระบบเป็น <b>ฟาร์มผัก</b> (ถังน้ำเล็กไม่มี PLC)</span></li>
-<li><span>ทำ <b>ลองเล่น · PLC ตัดสินใจเอง</b> (พื้นฐานที่ 4)</span></li>
-<li><span>ทำ <b>ลองเล่น · ยกค่าตั้งแล้วดูไฟ tank_high</b> (พื้นฐานที่ 5)</span></li>
+<li><span>กด <b>เปลี่ยนระบบ</b> เลือก <b>ฟาร์มผัก</b> · กด <b>×60</b> · เปิด <b>แผงช่าง</b></span></li>
+<li><span>แผงเหตุขัดข้อง กด <b>ถังน้ำต่ำ</b> การ์ดถัง T-101 ลดเหลือราว 18 %</span></li>
+<li><span>แผง <b>รีจิสเตอร์ PLC</b> (ขวา) กดแท็บ <b>สวิตช์</b> แล้วคลิกแถว 1 <code>pump_run</code> ให้เป็น 1</span></li>
+<li><span>ดูการ์ด <b>ปั๊มเติมน้ำ P-2</b> เดิน และถัง T-101 ขึ้นจนปั๊มหยุดเองที่ 60 %</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> บอกได้ว่าเปิด Coil <code>pump_run</code> แล้วทำไมปั๊มหยุดเองที่ 60 % และอ่าน 599 จาก Input 3 เป็นหน่วยจริงได้</div>
+<div class="see"><b>ผ่านเมื่อ</b> บอกได้ว่าทำไมปั๊มหยุดเองที่ 60 % ทั้งที่ <code>pump_run</code> ยังเป็น 1 (Coil 1 คือ "อนุญาตให้เดิน" ส่วน PLC ตัดสินเองจากค่าตั้ง <code>level_sp</code> 600 = 60.0 %)</div>
+</div>
 </div>
 </div>
 
@@ -420,8 +422,8 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/guide/set_security.webp" alt="ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย" style="max-height:430px"></div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene บทเรียนที่ 0 ภาพที่ 1</div>
+<div class="shot"><img src="img/course/s00-lock.webp" alt="ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene · เลขในภาพตรงกับขั้นทางขวา: ① กรอบสีเหลือง ② ปุ่มตั้งค่าขวาบน → การเชื่อมต่อ → ความปลอดภัย ③ แถวรับการเชื่อมต่อจาก · Modbus TCP · โหมด TLS</div>
 </div>
 <div>
 <ol class="steps">
@@ -499,8 +501,8 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 
 <div class="play">
 <div>
-<div class="shot"><div style="position:relative;width:fit-content;margin:0 auto"><img src="img/guide/bs_window.webp" alt="สามที่ที่บอกชื่อ topic: แผงต่อบอร์ด การ์ด และแผงข้อความ MQTT" style="max-height:420px"><svg viewBox="0 0 2160 1861" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:visible"><g fill="none" stroke="#1E78FF" stroke-width="3" stroke-linejoin="round"><rect vector-effect="non-scaling-stroke" x="239" y="419" width="199" height="80" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1211" y="541" width="272" height="46" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="283" y="1495" width="268" height="247" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="185" y="1495" width="90" height="247" rx="14.9"/></g><g><circle fill="#1E78FF" cx="463.5" cy="393.5" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="463.5" y="405.3" font-size="33.5">1</text><circle fill="#1E78FF" cx="1185.5" cy="515.5" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1185.5" y="527.3" font-size="33.5">2</text><circle fill="#1E78FF" cx="576.5" cy="1469.5" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="576.5" y="1481.3" font-size="33.5">3</text><circle fill="#1E78FF" cx="140.0" cy="1520.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="140.0" y="1531.8" font-size="33.5">4</text></g></svg></div></div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 1 ภาพที่ 3 · ① คำนำหน้าหัวข้อ ② การ์ดบอกทาง <code>tiny/tank</code> ③ คอลัมน์หัวข้อ ④ ที่มา</div>
+<div class="shot"><img src="img/course/s00-topics.webp" alt="สามที่ที่บอกชื่อ topic: แผงต่อบอร์ด การ์ด และแผงข้อความ MQTT" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene · เลขในภาพตรงกับขั้นทางขวา: ① ระบบ ถังน้ำเล็ก · ×10 · แผงช่าง ② ปุ่มหยุด (สองขีด) ③ คอลัมน์หัวข้อ ④ เปลี่ยนระบบ</div>
 </div>
 <div>
 <ol class="steps">
@@ -569,8 +571,8 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 
 <div class="play">
 <div>
-<div class="shot"><div style="position:relative;width:fit-content;margin:0 auto"><img src="img/guide/bs_log_row.webp" alt="เปิดข้อความ tiny/tank หนึ่งข้อความ" style="max-height:420px"><svg viewBox="0 0 2160 1864" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:visible"><g fill="none" stroke="#1E78FF" stroke-width="3" stroke-linejoin="round"><rect vector-effect="non-scaling-stroke" x="397" y="1239" width="226" height="74" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="403" y="1312" width="808" height="150" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1070" y="1460" width="144" height="61" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1159" y="1237" width="61" height="58" rx="14.9"/></g><g><circle fill="#1E78FF" cx="670.0" cy="1277.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="670.0" y="1288.8" font-size="33.5">1</text><circle fill="#1E78FF" cx="1000.0" cy="1385.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1000.0" y="1396.8" font-size="33.5">2</text><circle fill="#1E78FF" cx="1106.0" cy="1557.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1106.0" y="1568.8" font-size="33.5">3</text><circle fill="#1E78FF" cx="1127.0" cy="1266.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1127.0" y="1277.8" font-size="33.5">4</text></g></svg></div></div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 3 ภาพที่ 9 · ① เวลา ที่มา topic ② ตัวข้อความ ③ คัดลอก ④ ปิด</div>
+<div class="shot"><img src="img/course/s00-bytes.webp" alt="เปิดข้อความ tiny/tank หนึ่งข้อความ" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene · เลขในภาพตรงกับขั้นทางขวา: ① แถว tiny/tank บนสุด ② ค่าในหน้าต่างเทียบกับการ์ดถัง T-1 ③ นับตัวอักษรของข้อความ ④ ปิดหน้าต่าง (หรือกด Esc)</div>
 </div>
 <div>
 <ol class="steps">
@@ -652,8 +654,8 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 <div class="play">
 <div>
-<div class="shot"><div style="position:relative;width:fit-content;margin:0 auto"><img src="img/guide/farm_plc.webp" alt="ฟาร์มผัก: สิ่งที่เกี่ยวกับ PLC บนหน้าจอ" style="max-height:420px"><svg viewBox="0 0 2160 1925" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:visible"><g fill="none" stroke="#1E78FF" stroke-width="3" stroke-linejoin="round"><rect vector-effect="non-scaling-stroke" x="41" y="349" width="399" height="102" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="41" y="444" width="399" height="160" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1395" y="964" width="202" height="114" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1231" y="1728" width="891" height="128" rx="14.9"/></g><g><circle fill="#1E78FF" cx="465.5" cy="323.5" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="465.5" y="335.3" font-size="33.5">1</text><circle fill="#1E78FF" cx="465.5" cy="629.5" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="465.5" y="641.2" font-size="33.5">2</text><circle fill="#1E78FF" cx="1622.5" cy="938.5" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1622.5" y="950.3" font-size="33.5">3</text><circle fill="#1E78FF" cx="1205.5" cy="1702.5" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1205.5" y="1714.3" font-size="33.5">4</text></g></svg></div></div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 4 ภาพที่ 10 · ① IP = <code>PLC_HOST</code> ② พอร์ต Modbus 5020 Unit ID 1 ③ บอร์ดอ่าน PLC ④ เหตุของ PLC</div>
+<div class="shot"><img src="img/course/s00-plc.webp" alt="ฟาร์มผัก: สิ่งที่เกี่ยวกับ PLC บนหน้าจอ" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene · เลขในภาพตรงกับขั้นทางขวา: ① เปลี่ยนระบบ · ×60 · แผงช่าง ② ถังน้ำต่ำ ③ แท็บสวิตช์ ④ การ์ดปั๊มเติมน้ำ P-2 กับถัง T-101</div>
 </div>
 <div>
 <ol class="steps">
@@ -682,8 +684,8 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 <div class="play">
 <div>
-<div class="shot"><div style="position:relative;width:fit-content;margin:0 auto"><img src="img/guide/farm_plc.webp" alt="แผงรีจิสเตอร์ PLC ของฟาร์มผัก ที่แท็บ ค่าวัด" style="max-height:420px"><svg viewBox="0 0 2160 1925" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:visible"><g fill="none" stroke="#1E78FF" stroke-width="3" stroke-linejoin="round"><rect vector-effect="non-scaling-stroke" x="1650" y="288" width="469" height="79" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1647" y="360" width="220" height="42" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1632" y="400" width="505" height="499" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1647" y="244" width="188" height="42" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1647" y="209" width="158" height="42" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="499" y="649" width="273" height="140" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1333" y="653" width="231" height="110" rx="14.9"/></g><g><circle fill="#1E78FF" cx="2001.8" cy="252.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="2001.8" y="263.8" font-size="33.5">1</text><circle fill="#1E78FF" cx="1611.0" cy="370.5" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1611.0" y="382.3" font-size="33.5">2</text><circle fill="#1E78FF" cx="1606.5" cy="924.5" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1606.5" y="936.2" font-size="33.5">3</text><circle fill="#1E78FF" cx="1860.5" cy="218.5" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1860.5" y="230.3" font-size="33.5">4</text><circle fill="#1E78FF" cx="1621.5" cy="183.5" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1621.5" y="195.3" font-size="33.5">5</text><circle fill="#1E78FF" cx="473.5" cy="623.5" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="473.5" y="635.3" font-size="33.5">6</text><circle fill="#1E78FF" cx="1297.0" cy="708.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1297.0" y="719.8" font-size="33.5">7</text></g></svg></div></div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 5 ภาพที่ 12 · ① แท็บค่าตั้ง ค่าวัด สถานะ สวิตช์ ③ ตาราง ⑦ การ์ดถัง = Input 3 ÷ 10</div>
+<div class="shot"><img src="img/course/s00-setpoint.webp" alt="แผงรีจิสเตอร์ PLC ของฟาร์มผัก ที่แท็บ ค่าวัด" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene · เลขในภาพตรงกับขั้นทางขวา: แผงรีจิสเตอร์ PLC ด้านขวา: ① แท็บสวิตช์ ② แท็บค่าตั้ง ③ แท็บสถานะ · ขั้น ④ คืนค่าที่แท็บเดิม</div>
 </div>
 <div>
 <ol class="steps">
@@ -723,8 +725,8 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/guide/bs_board.webp" alt="หน้าต่าง BENTO Scene ถังน้ำเล็กเมื่อเปิดแผงช่าง" style="max-height:420px"></div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 2 ภาพที่ 6</div>
+<div class="shot"><img src="img/course/s00-buttons.webp" alt="หน้าต่าง BENTO Scene ถังน้ำเล็กเมื่อเปิดแผงช่าง" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene · เลขในภาพตรงกับขั้นทางขวา: ① ป้าย แสดง · เฉพาะค่า · ซ่อน ② หมุนภาพ · มุมเริ่มต้น ③ ปุ่มหยุดกับแถว tiny/tank ④ ปุ่มพับแผง (หรือแป้นลัด) ⑤ ปั๊มค้าง กับ รีเซ็ตระบบ</div>
 </div>
 <div>
 <ol class="steps">
@@ -789,8 +791,8 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 <div class="play">
 <div>
-<div class="shot"><div style="position:relative;width:fit-content;margin:0 auto"><img src="img/guide/bs_window.webp" alt="กรอบสีเหลืองบอกว่าตอนนี้ใครเชื่อมต่อได้ และเข้ารหัสหรือไม่" style="max-height:420px"><svg viewBox="0 0 2160 1861" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:visible"><g fill="none" stroke="#1E78FF" stroke-width="3" stroke-linejoin="round"><rect vector-effect="non-scaling-stroke" x="42" y="211" width="397" height="120" rx="14.9"/></g><g><circle fill="#1E78FF" cx="471.0" cy="271.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="471.0" y="282.8" font-size="33.5">1</text></g></svg></div></div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 8 ภาพที่ 19 · ① กรอบสีเหลือง: MQTT เปิดเฉพาะเครื่องนี้ และไม่เข้ารหัส</div>
+<div class="shot"><img src="img/course/s00-trick.webp" alt="กรอบสีเหลืองบอกว่าตอนนี้ใครเชื่อมต่อได้ และเข้ารหัสหรือไม่" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene · เลขในภาพตรงกับขั้นทางขวา: ① กรอบสีเหลือง ② ปั๊มค้าง ไม่ยอมเดิน ③ แผงข้อความ MQTT ④ รีเซ็ตระบบ</div>
 </div>
 <div>
 <ol class="steps">
