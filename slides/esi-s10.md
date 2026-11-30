@@ -786,7 +786,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <figure><img src="img/ex/aiot-s04-13-confirm-before-acting.webp" alt="จอสั่งของจริงต้องยืนยันก่อน"><figcaption><b>เพิ่มเติม 3</b> คำสั่งที่สอง <code>{"cmd":"set","warn":60,"id":n}</code> พร้อมหน้าต่างยืนยันก่อนส่ง แสดงผลจาก <code>…/ack</code></figcaption></figure>
 </div>
 
-<div class="quest"><b class="lv">เพิ่มเติม 4</b> ภารกิจของหน้างานเอง: ทำตามเพิ่มเติม 5 ของคาบ 9 บนหน้างานของทีม แล้วกด <b>เริ่ม</b> ขณะ Eva Kit ส่งค่าอยู่ ภารกิจต้องยังผ่าน</div>
+<div class="quest"><b class="lv">เพิ่มเติม 4</b> ภารกิจของหน้างานเอง: ทำตามความสามารถเพิ่มเติม 5 ของคาบ 9 บนหน้างานของทีม แล้วกด <b>เริ่ม</b> ขณะ Eva Kit ส่งค่าอยู่ ภารกิจต้องยังผ่าน</div>
 
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank">hmi-ai-machine-vibration</a> · <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank">aiot-s12-04-heartbeat-and-alert</a> · <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank">aiot-s04-13-confirm-before-acting</a></div>
 

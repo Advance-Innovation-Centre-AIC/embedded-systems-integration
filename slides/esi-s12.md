@@ -162,7 +162,7 @@ Embedded Systems Integration · คาบ 12 / 14 · Design Thinking ขั้�
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ reTerminal ห้องเย็นบางนา-ตราด อุณหภูมิห้องแช่แข็ง -23.0"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> ค่าเดียวกันครบ 4 ชิ้น และคำสั่งกเพิ่มเติม 1 คำสั่ง</figcaption></figure>
+<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ reTerminal ห้องเย็นบางนา-ตราด อุณหภูมิห้องแช่แข็ง -23.0"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> ค่าเดียวกันครบ 4 ชิ้น และคำสั่งกลับ 1 คำสั่ง</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายซ้ายเชื่อทันที ป้ายขวายืนยัน 3 รอบ"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> ค่ากระโดดวูบเดียว จอไม่เตือน</figcaption></figure>
 <figure><img src="img/course/app-acked.webp" alt="มือถือบอกว่าบอร์ดรับคำสั่งแล้ว"><figcaption style="font-size:.74em"><b>กิจกรรม 3–4</b> คนอื่นลองงานจริง 3 งาน เช่น รับทราบจากมือถือ</figcaption></figure>
 </div>
@@ -257,7 +257,7 @@ Embedded Systems Integration · คาบ 12 / 14 · Design Thinking ขั้�
 <figure><img src="img/course/app-acked.webp" alt="Mobile App รับทราบแล้วบอร์ดตอบ"><figcaption style="font-size:.72em"><b>④ Mobile App</b> ผู้จัดการ ↺ คำสั่งกลับ</figcaption></figure>
 </div>
 
-<div class="budget" style="margin-top:.4em"><span style="background:#124e78">① ครบ 4 ชิ้น 1 เส้นทาง</span><span style="background:#124e78">② คำสั่งกเพิ่มเติม 1 คำสั่ง</span><span style="background:#124e78">③ client id ไม่ซ้ำ</span><span style="background:#124e78">④ ไม่มี Scene จอเข้าโหมด SIM</span><span style="background:#124e78">⑤ ของที่ฉันทำเอง 3 อย่าง</span><span style="background:#124e78">⑥ หลักฐาน DT ครบ</span></div>
+<div class="budget" style="margin-top:.4em"><span style="background:#124e78">① ครบ 4 ชิ้น 1 เส้นทาง</span><span style="background:#124e78">② คำสั่งกลับ 1 คำสั่ง</span><span style="background:#124e78">③ client id ไม่ซ้ำ</span><span style="background:#124e78">④ ไม่มี Scene จอเข้าโหมด SIM</span><span style="background:#124e78">⑤ ของที่ฉันทำเอง 3 อย่าง</span><span style="background:#124e78">⑥ หลักฐาน DT ครบ</span></div>
 
 <div class="credit">ภาพจาก BENTO Emulator, BENTO Scene และแม่แบบ Mobile App · เช็กลิสต์เต็ม project/MVP_BRIEF_th.md</div>
 
@@ -754,7 +754,7 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 <div class="budget"><span>กิจกรรมที่ผ่าน <b>0–5</b></span><span>ความมั่นใจ <b>1–5</b></span><span>ผู้ใช้สอนอะไรเรา <b>1 ประโยค</b></span><span>คาบหน้าจะทำให้อะไร <b>เสถียรขึ้น</b></span></div>
 
 <ul class="anim-in" style="font-size:.9em">
-<li>MVP ระดับ 1 คือ <b>ค่าเดียวกันครบ 4 ชิ้น</b> และคำสั่งกเพิ่มเติม 1 คำสั่ง</li>
+<li>MVP ระดับ 1 คือ <b>ค่าเดียวกันครบ 4 ชิ้น</b> และคำสั่งกลับ 1 คำสั่ง</li>
 <li>ไม่ขึ้น: <b>ไล่จากต้นทาง</b> แก้จุดพังแรก</li>
 <li>ยืนยัน N รอบ: <b>ช้าลง N × คาบลูป</b> ตอบเป็นตัวเลข</li>
 <li>ผู้ใช้กดผิด <b>แก้ที่จอของเรา</b></li>

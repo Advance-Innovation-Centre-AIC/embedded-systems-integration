@@ -152,7 +152,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 
 ## อ่าน · ตัดสิน · ลงมือ ในลูปเดียวที่ทำหลายงานต่างรอบเวลา
 
-> **ในลูปห้ามมี `sleep` ยาว** หเพิ่มเติม 5 วินาที ก็ไม่เห็นปุ่มเลย 5 วินาที
+> **ในลูปห้ามมี `sleep` ยาว** หลับ 5 วินาที ก็ไม่เห็นปุ่มเลย 5 วินาที
 
 Embedded Systems Integration · คาบ 2 / 14
 
@@ -196,15 +196,15 @@ Embedded Systems Integration · คาบ 2 / 14
 ## ทำไมต้องสนใจ: ปั๊มที่กดหยุดไม่ได้
 
 <div class="fig">
-<svg viewBox="0 0 1000 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="ลูปที่หเพิ่มเติม 5 วินาทีไม่เห็นการกดปุ่มเลย ส่วนลูปที่พักทีละ 100 มิลลิวินาทีเห็นครบ">
+<svg viewBox="0 0 1000 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="ลูปที่หลับ 5 วินาทีไม่เห็นการกดปุ่มเลย ส่วนลูปที่พักทีละ 100 มิลลิวินาทีเห็นครบ">
 <text x="20" y="72" font-size="17" font-weight="700" fill="#c62828">sleep(5)</text>
 <text x="20" y="162" font-size="17" font-weight="700" fill="#2e7d32">พักทีละ 100 ms</text>
 <rect x="170" y="52" width="12" height="30" fill="#2e7d32"/>
 <rect x="182" y="52" width="383" height="30" fill="#cfd8dc"/>
-<text x="194" y="73" font-size="15" fill="#455a64">หเพิ่มเติม 5 วิ</text>
+<text x="194" y="73" font-size="15" fill="#455a64">หลับ 5 วิ</text>
 <rect x="565" y="52" width="12" height="30" fill="#2e7d32"/>
 <rect x="577" y="52" width="383" height="30" fill="#cfd8dc"/>
-<text x="589" y="73" font-size="15" fill="#455a64">หเพิ่มเติม 5 วิ</text>
+<text x="589" y="73" font-size="15" fill="#455a64">หลับ 5 วิ</text>
 <rect x="956" y="52" width="6" height="30" fill="#2e7d32"/>
 <rect x="170.0" y="142" width="2.5" height="30" fill="#66bb6a"/>
 <rect x="177.9" y="142" width="2.5" height="30" fill="#66bb6a"/>
@@ -610,7 +610,7 @@ Embedded Systems Integration · คาบ 2 / 14
 <div>
 <ol class="steps">
 <li><span>Run <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ดูเลข "ช้าสะสม" ในท่าที่ 1 แล้วท่าที่ 2</span></li>
-<li><span>ท่าที่ 1 หเพิ่มเติม 200 ms ทุกรอบ ท่าที่ 2 หักเวลางานออกก่อนหลับ</span></li>
+<li><span>ท่าที่ 1 หลับ 200 ms ทุกรอบ ท่าที่ 2 หักเวลางานออกก่อนหลับ</span></li>
 <li><span>Run <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> กด BTN1 ระหว่างรอส่ง</span></li>
 <li><span>เทียบเลขรอบลูปกับเลขที่ส่งแล้ว</span></li>
 </ol>
@@ -708,7 +708,7 @@ def level_of(value):
 ## Hysteresis ใช้สองเกณฑ์ ดีกว่าเกณฑ์เดียว
 
 <div class="fig">
-<svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:380px" role="img" aria-label="ค่าที่แกว่งรอบเกณฑ์เดียวทำให้สเพิ่มเติม 31 ครั้ง ส่วนสองเกณฑ์สเพิ่มเติม 1 ครั้ง">
+<svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:380px" role="img" aria-label="ค่าที่แกว่งรอบเกณฑ์เดียวทำให้สลับ 31 ครั้ง ส่วนสองเกณฑ์สลับ 1 ครั้ง">
 <line x1="230" y1="82" x2="960" y2="82" stroke="#c62828" stroke-width="2" stroke-dasharray="6 5"/>
 <rect x="230" y="60" width="730" height="45" fill="#2e7d32" opacity=".08"/>
 <g font-size="14"><text x="222" y="88" text-anchor="end" fill="#c62828">27.0</text><text x="222" y="64" text-anchor="end" fill="#2e7d32">27.5</text><text x="222" y="115" text-anchor="end" fill="#2e7d32">26.5</text></g>
@@ -736,7 +736,7 @@ def level_of(value):
 <rect x="230" y="272" width="730" height="26" fill="#e8f5e9"/>
 <rect x="852.8" y="272" width="110.2" height="26" fill="#43a047"/>
 <g><animateMotion dur="9s" repeatCount="indefinite" path="M0 0 H740" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="230" y="20" width="780" height="285" fill="#fff" opacity=".8"/><line x1="230" y1="20" x2="230" y2="305" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.97;0.975;1"/><text x="960" y="208" font-size="16" font-weight="700" fill="#c62828" text-anchor="end">สเพิ่มเติม 31 ครั้ง</text><text x="960" y="320" font-size="16" font-weight="700" fill="#2e7d32" text-anchor="end">สเพิ่มเติม 1 ครั้ง</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.97;0.975;1"/><text x="960" y="208" font-size="16" font-weight="700" fill="#c62828" text-anchor="end">สลับ 31 ครั้ง</text><text x="960" y="320" font-size="16" font-weight="700" fill="#2e7d32" text-anchor="end">สลับ 1 ครั้ง</text></g>
 </svg>
 </div>
 
