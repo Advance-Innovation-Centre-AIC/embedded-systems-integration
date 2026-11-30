@@ -287,7 +287,7 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s00-open-example.webp" alt="ซ้าย หน้าต่างตัวอย่าง tiny-tank ปุ่ม Open in Python ขวา หน้าต่างเลือกบอร์ด การ์ด PSoC Edge Eval Kit" style="max-height:430px"></div>
-<div class="credit">ภาพจาก BENTO IDE v2026.11-rc.138.1 ใน Chrome ที่เพิ่งเปิดครั้งแรก · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO IDE ใน Chrome ที่เพิ่งเปิดครั้งแรก · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
@@ -470,7 +470,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s00-to-eva.webp" alt="BENTO IDE ปุ่ม Welcome Connect Save Project Program to Device และจอจำลองของ PSoC Edge Eval Kit" style="max-height:390px"></div>
-<div class="credit">ภาพจาก BENTO IDE v2026.11-rc.138.1 · เลขในภาพตรงกับขั้นทางขวา · บนบอร์ดจริงจอเดียวกันขึ้นป้าย SIM</div>
+<div class="credit">ภาพจาก BENTO IDE · เลขในภาพตรงกับขั้นทางขวา · บนบอร์ดจริงจอเดียวกันขึ้นป้าย SIM</div>
 </div>
 <div>
 <ol class="steps">
@@ -912,7 +912,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s00-ide-zones.webp" alt="BENTO IDE ขณะรัน tiny-tank บน Emulator ปุ่ม Welcome Examples Compile Run on Emulator Stop และ Save Project" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO IDE v2026.11-rc.138.1 · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO IDE · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">

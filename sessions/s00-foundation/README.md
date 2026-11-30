@@ -537,7 +537,7 @@ level = ir[0] / 10             # 599 -> 59.9 %
 
 <img src="../../slides/img/course/s00-ide-zones.webp" alt="BENTO IDE ขณะรัน tiny-tank บน Emulator ปุ่ม Welcome Examples Compile Run on Emulator Stop และ Save Project" width="640">
 
-*ภาพที่ 16 BENTO IDE v2026.11-rc.138.1 ขณะรัน tiny-tank: ① Welcome ② Examples ③ Compile · Run on Emulator ④ Stop · Save Project (เลขตรงกับลองเล่นด้านล่าง)*
+*ภาพที่ 16 BENTO IDE ขณะรัน tiny-tank: ① Welcome ② Examples ③ Compile · Run on Emulator ④ Stop · Save Project (เลขตรงกับลองเล่นด้านล่าง)*
 
 > **ระวัง:** ไฟล์ .zip ของ **Save Project** ถูกส่งต่อให้คนอื่นได้ รหัสผ่านที่พิมพ์ลงในโค้ดไปกับไฟล์ด้วย ไฟล์ที่ Scene ส่งออกเว้น `BROKER_USER` และ `BROKER_PASS` ว่างไว้ให้ตั้งค่าบนบอร์ด อย่าเติมรหัสผ่านลงในโปรแกรมที่จะแชร์ต่อ
 
