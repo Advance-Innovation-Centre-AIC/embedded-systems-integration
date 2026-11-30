@@ -704,7 +704,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>วางการ์ดค่าจาก Eva ใน HMI Studio → Generate</span></li>
 <li><span>วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_reterminal_eva_link.py" target="_blank"><code>s10_reterminal_eva_link.py</code></a> ก่อน <code>while True</code> → หมุนลูกบิดถึงอันตราย → กด <b>F1</b> บน reTerminal</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> การ์ดเปลี่ยนภายใน 5 วินาที · Eva ขึ้น "รับทราบแล้ว" · แผงข้อความมี <code>out/cmd</code> → <code>cmd</code> → <code>ack</code> → <code>in/ack</code> ที่ <code>id</code> ตรงกัน</div>
+<div class="see"><b>ผ่านเมื่อ</b> การ์ดเปลี่ยนภายใน 5 วินาที · หมุนถึงอันตราย (85 ขึ้นไป) แล้วกด F1 Eva ขึ้น "อันตราย (รับทราบแล้ว)" · แผงข้อความมี <code>out/cmd</code> → <code>cmd</code> → <code>ack</code> → <code>in/ack</code> ที่ <code>id</code> ตรงกัน</div>
 </div>
 </div>
 
