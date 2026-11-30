@@ -184,7 +184,7 @@ Embedded Systems Integration · คาบ 4 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> แล้วกด Run on Emulator ได้เลย ไฟล์นี้ไม่ต่อเน็ต</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> ไฟล์นี้ไม่ต่อเน็ต</figcaption></figure>
 <figure><img src="img/guide/fnd_pubsub_th.svg" alt="แผนผัง publish และ subscribe ผ่านโบรกเกอร์" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า 6 "broker ส่งต่อตามชื่อ topic" หน้าเดียวพอ แล้วค่อยลงมือ</figcaption></figure>
 <figure><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอผลลัพธ์ บอกว่าส่ง 10 กลับมาจริง 10"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: บอกว่าส่ง 10 ใบ กลับมาจริง 10 ใบ</figcaption></figure>
 </div>
@@ -415,7 +415,7 @@ Embedded Systems Integration · คาบ 4 / 14
 </div>
 <div>
 <ol class="steps">
-<li><span>Example Explorer → <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a> → Run on Emulator (ไฟล์นี้ไม่ต่อเน็ต)</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a> → <b>Open in Python</b> → <b>▶ Run on Emulator</b> (ไฟล์นี้ไม่ต่อเน็ต)</span></li>
 <li><span>ดูเลข <b>beat</b> เดินตามรอบเวลา แม้ค่าไม่เปลี่ยน</span></li>
 <li><span>ดูเลข <b>alert</b> ขึ้นเฉพาะตอนค่าข้ามเส้นแดง ข้ามซ้ำเร็วเกินไปจะถูก <b>กลั้นไว้</b></span></li>
 <li><span>เปิดลิ้นชัก Console ดูทุกใบที่ส่งออกจริง</span></li>
@@ -447,14 +447,14 @@ Embedded Systems Integration · คาบ 4 / 14
 <text x="888" y="195" font-size="17" font-weight="700" fill="#c62828" text-anchor="end">อ่านออกหมด</text>
 </g>
 <g><rect x="-50" y="-16" width="100" height="32" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><text y="6" font-size="14" font-family="monospace" fill="#e65100" text-anchor="middle">{"count":7}</text><animateMotion dur="6s" repeatCount="indefinite" path="M240 100 H860" keyPoints="0;0;1;1" keyTimes="0;0.05;0.8;1" calcMode="linear"/></g>
-<text x="20" y="252" font-size="21" font-weight="700" fill="#2e7d32">MQTTS (TLS) · Scene 8884 · TESAIoT CE 8883</text>
+<text x="20" y="252" font-size="21" font-weight="700" fill="#2e7d32">MQTTS (TLS) · พอร์ต TLS ของ Scene = พอร์ต MQTT + 7000</text>
 <rect x="192" y="296" width="716" height="48" rx="24" fill="#e8f5e9" stroke="#2e7d32" stroke-width="4"/>
 <rect x="536" y="270" width="28" height="22" rx="4" fill="#2e7d32"/><path d="M542 270 v-7 a8 8 0 0 1 16 0 v7" fill="none" stroke="#2e7d32" stroke-width="4"/>
 <rect x="20" y="280" width="170" height="80" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
 <text x="105" y="328" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
 <rect x="910" y="280" width="170" height="80" rx="14" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
 <text x="995" y="316" font-size="20" font-weight="700" fill="#4527a0" text-anchor="middle">server</text>
-<text x="995" y="342" font-size="15" fill="#37474f" text-anchor="middle">Scene หรือ CE</text>
+<text x="995" y="342" font-size="15" fill="#37474f" text-anchor="middle">BENTO Scene</text>
 <rect x="900" y="372" width="190" height="34" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><path d="M912 389 l6 6 l12 -13" fill="none" stroke="#2e7d32" stroke-width="3"/>
 <text x="1004" y="395" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="middle">ใบรับรองตรง: ตัวจริง</text>
 <rect x="522" y="368" width="56" height="36" rx="4" fill="#37474f"/><path d="M512 408 h76 l-7 8 h-62z" fill="#546e7a"/><ellipse cx="550" cy="386" rx="16" ry="9" fill="#fff"/><circle cx="550" cy="386" r="5" fill="#37474f"/>
@@ -479,7 +479,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 
 <div class="fig"><img src="img/guide/tls_wire_th.svg" alt="ไบต์ที่บันทึกได้จากพอร์ต 1883 อ่านหัวข้อและคำสั่งออก ส่วนพอร์ต 8883 เห็นแค่ application_data" style="max-height:500px"></div>
 
-ควรเห็น พอร์ต 1883 อ่านออกทุกตัว ส่วนพอร์ต 8883 (TLS) อ่านไม่ออกเลย
+ในภาพ: พอร์ตธรรมดา 1883 อ่านออกทุกตัว ส่วนพอร์ต TLS (ในภาพคือ 8883) อ่านไม่ออกเลย
 
 <div class="credit">คู่มือ BENTO Scene ตอนที่ 10 · ไบต์จริงที่คัดลอกจากการเชื่อมต่อบนเครื่องเดียวกัน</div>
 
@@ -530,13 +530,13 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div class="warn">รหัส Wi-Fi อยู่บนบอร์ดเท่านั้น ห้ามติดไปในไฟล์ที่ commit คลิป ภาพหน้าจอ หรือแชตกลุ่ม</div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect" target="_blank"><code>aiot-s02-01-wifi-first-connect</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect" target="_blank"><code>aiot-s02-01-wifi-first-connect</code></a> → <b>Open in Python</b></p>
 <ol class="steps">
 <li><span>ต่อ Wi-Fi จากการ์ด <b>Wi-Fi Setting</b> บนบอร์ดก่อน</span></li>
-<li><span>ในสำเนาบน IDE แก้ <code>WIFI_SSID</code> <code>WIFI_PASS</code> เป็นของห้อง</span></li>
-<li><span>Program to Device ดูป้าย "กำลังต่อ" สีส้มขึ้นก่อนจอนิ่ง</span></li>
+<li><span>บรรทัด 17 <code>WIFI_SSID</code> และบรรทัด 18 <code>WIFI_PASS</code> เป็นของห้อง</span></li>
+<li><span>กด <b>Program to Device</b> ดูป้าย "กำลังต่อ" สีส้มขึ้นก่อนจอนิ่ง</span></li>
 <li><span>จดเวลาที่ใช้ต่อ (ms) และ IP</span></li>
-<li><span>แก้ <code>WIFI_PASS</code> กลับเป็นตัวยึดเดิมทันที</span></li>
+<li><span>แก้บรรทัด 18 กลับเป็นตัวยึดเดิมทันที</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดจริงแสดง IP ของวงห้อง (ไม่ใช่ <code>0.0.0.0</code>) และเวลาที่ใช้ต่อ และสำเนาบน IDE ไม่มีรหัสจริงค้างอยู่แล้ว</div>
 </div>
@@ -555,11 +555,11 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div class="credit">ภาพจาก BENTO Emulator · สองไฟล์นี้ไม่ต่อเน็ต รันได้ทันที</div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a> แต่ละไฟล์กด <b>Open in Python</b></p>
 <ol class="steps">
-<li><span>แก้ <code>ROOT = "bento-esi"</code> <code>DEVICE_ID = "eva-07"</code> (เลขโต๊ะตัวเอง) ส่งลงบอร์ด ดู topic (เขียว) กับ wildcard (ส้ม)</span></li>
+<li><span>s10-01 บรรทัด 15 <code>DEVICE_ID = "eva-07"</code> (เลขโต๊ะตัวเอง) บรรทัด 16 <code>ROOT = "bento-esi"</code> → <b>Program to Device</b> ดู topic (เขียว) กับ wildcard (ส้ม)</span></li>
 <li><span>เขียน topic 4 ตัวของหน้างานที่เลือก และ wildcard 2 ตัวที่ฝั่งรับจะใช้ ลงใบงาน</span></li>
-<li><span>แก้ <code>good</code> เป็น payload ของหน้างาน มี <code>id</code> มีหน่วย ตัวเลขเป็นตัวเลข ส่งใหม่แล้วดูขนาด</span></li>
+<li><span>s10-02 แก้ <code>good</code> บรรทัด 45–48 เป็น payload ของหน้างาน มี <code>id</code> มีหน่วย ตัวเลขเป็นตัวเลข ส่งใหม่แล้วดูขนาด</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดแสดง topic ที่ขึ้นต้น <code>bento-esi/eva-&lt;เลขโต๊ะ&gt;/</code> และตารางครบ 4 แถว พร้อมขนาดไบต์ที่อ่านจากจอบอร์ดจริง</div>
 </div>
@@ -579,10 +579,10 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank"><code>aiot-s10-03-connect-and-publish</code></a></p>
 <ol class="steps">
-<li><span>แก้ในสำเนาบน IDE: <code>WIFI_SSID</code> <code>WIFI_PASS</code> ของห้อง · <code>BROKER = "broker.hivemq.com"</code> · <code>DEVICE_ID = "bento-esi-eva-&lt;เลขโต๊ะ&gt;"</code> · <code>TOPIC = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry"</code></span></li>
-<li><span>ลบ <code>username=</code> กับ <code>password=</code> ออกจาก <code>mqtt.connect</code></span></li>
-<li><span>ส่งลงบอร์ด ดูป้ายสามขั้น WiFi → broker → publish ไล่เป็นสีเขียว</span></li>
-<li><span>subscribe <code>bento-esi/eva-&lt;เลขโต๊ะ&gt;/#</code> แล้วนับข้อความ · แก้รหัสกลับเป็นตัวยึด</span></li>
+<li><span>เปิดตัวรับบนโน้ตบุ๊กค้างไว้<b>ก่อน</b>: subscribe <code>bento-esi/eva-&lt;เลขโต๊ะ&gt;/#</code> (MQTT Explorer หรือ <code>mosquitto_sub</code> ในใบงาน)</span></li>
+<li><span>บรรทัด 17–18 Wi-Fi ของห้อง · 19 <code>BROKER = "broker.hivemq.com"</code> · 20 <code>DEVICE_ID = "bento-esi-eva-&lt;เลขโต๊ะ&gt;"</code> · 23 <code>TOPIC = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry"</code></span></li>
+<li><span>บรรทัด 94 ลบ <code>username=MQTT_USER, password=MQTT_PASS, </code> ให้เหลือ <code>keepalive=60)</code></span></li>
+<li><span>กด <b>Program to Device</b> ดูป้ายสามขั้นไล่เป็นสีเขียว นับข้อความที่ตัวรับ · แก้บรรทัด 18 กลับเป็นตัวยึด</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบนจอรวมครบ 10 ข้อความ <code>count</code> เรียง 1 ถึง 10 ไม่ข้าม และ <code>id</code> ตรงกับชื่ออุปกรณ์</div>
 </div>
@@ -659,9 +659,10 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command" target="_blank"><code>aiot-s10-04-subscribe-command</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a></p>
 <ol class="steps">
-<li><span>แก้ Wi-Fi, <code>BROKER</code>, <code>DEVICE_ID</code> และ <code>TOPIC_CMD = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/command"</code> ส่งลงบอร์ด</span></li>
-<li><span>จากโน้ตบุ๊ก publish <code>{"cmd":"count"}</code> 3 ครั้ง <code>{"cmd":"beep"}</code> 1 ครั้ง และข้อความที่ไม่ใช่ JSON 1 ครั้ง</span></li>
-<li><span>รัน s10-06 (<code>TOPIC_ECHO = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/echo"</code>) รอบแรกปกติ รอบสองเดินห่างเราเตอร์ หรือปิดเราเตอร์ของโต๊ะ 10 วินาทีกลางรอบ จดเลขลงใบงาน</span></li>
+<li><span>s10-04 บรรทัด 19–20 Wi-Fi ของห้อง · 21 <code>BROKER</code> · 22 <code>DEVICE_ID</code> (แบบกิจกรรม 3) · 25 <code>TOPIC_CMD = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/command"</code> → <b>Program to Device</b></span></li>
+<li><span>จากโน้ตบุ๊กส่ง <code>{"cmd":"count"}</code> 3 ครั้ง <code>{"cmd":"beep"}</code> 1 ครั้ง และ <code>hello</code> 1 ครั้ง (MQTT Explorer หรือ <code>mosquitto_pub</code> ในใบงาน)</span></li>
+<li><span>s10-06 รอบปกติ: บรรทัด 21–24 แบบข้อ 1 · 29 <code>TOPIC_ECHO = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/echo"</code> → <b>Program to Device</b> จดเลขซ้ายและขวา</span></li>
+<li><span>รอบถูกรบกวน: บรรทัด 30 <code>N = 60</code> · 21–22 เป็น Hotspot มือถือ · เลขซ้ายถึงราว 10 ปิด Hotspot จดเลข · แล้วใส่วงห้องกลับ ส่งอีกครั้ง</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบอร์ดเปลี่ยน "คำสั่งล่าสุด" ตามข้อความจากโน้ตบุ๊ก ข้อความที่ไม่ใช่ JSON ไม่ทำให้โปรแกรมตาย และตารางมีเลขจริงสองรอบ</div>
 </div>
@@ -720,7 +721,7 @@ for i in range(1, N + 1):
 
 # งานรวม · ล็อกสายด้วย MQTTs
 
-<div class="lead">วันนี้เราขึ้นบันไดขั้น 2 คือโหมด TLS · เลือกทาง A (Scene) หรือทาง B (TESAIoT CE) ทางเดียวพอ</div>
+<div class="lead">วันนี้เราขึ้นบันไดขั้น 2 คือโหมด TLS ของ BENTO Scene บนโน้ตบุ๊กของตัวเอง</div>
 
 <img src="img/guide/fnd_ladder_th.svg" alt="บันไดการป้องกันห้าขั้นของ BENTO Scene" style="max-height:400px;background:#fff;border-radius:12px;padding:6px">
 
@@ -731,42 +732,35 @@ for i in range(1, N + 1):
 ## แผนที่พอร์ตของวันนี้: ใครคุยกับใคร ทางไหน
 
 <div class="fig">
-<svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:420px" role="img" aria-label="Eva Kit ต่อ broker.hivemq.com พอร์ต 1883 แบบธรรมดา ต่อ TESAIoT CE พอร์ต 8883 และ Scene พอร์ต 8884 แบบ TLS ส่วน reTerminal ต่อ Scene พอร์ตธรรมดาในวง LAN ปิด">
+<svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:420px" role="img" aria-label="Eva Kit ต่อ broker.hivemq.com พอร์ต 1883 แบบธรรมดา และต่อ Scene ทางพอร์ต TLS ซึ่งเท่ากับพอร์ต MQTT บวก 7000 ส่วน reTerminal ก่อนรุ่น 2.3.3 ต่อ Scene ทางพอร์ต MQTT ธรรมดาในวง LAN ปิด">
 <defs>
 <path id="s04-p1" d="M222 125 C 480 125 600 60 838 60"/>
-<path id="s04-p2" d="M222 160 C 480 160 600 205 838 205"/>
 <path id="s04-p3" d="M222 195 C 480 195 600 330 838 330"/>
 <path id="s04-p4" d="M222 355 C 480 355 600 380 838 380"/>
 </defs>
 <use href="#s04-p1" fill="none" stroke="#ffb74d" stroke-width="4" stroke-dasharray="10 8"/>
-<use href="#s04-p2" fill="none" stroke="#a5d6a7" stroke-width="14"/><use href="#s04-p2" fill="none" stroke="#2e7d32" stroke-width="4"/>
 <use href="#s04-p3" fill="none" stroke="#a5d6a7" stroke-width="14"/><use href="#s04-p3" fill="none" stroke="#2e7d32" stroke-width="4"/>
 <use href="#s04-p4" fill="none" stroke="#b0bec5" stroke-width="4" stroke-dasharray="10 8"/>
 <g><animateMotion dur="2.8s" repeatCount="indefinite" path="M222 125 C 480 125 600 60 838 60"/><circle r="7" fill="#ef6c00"/></g>
-<g><animateMotion dur="3.2s" repeatCount="indefinite" path="M222 160 C 480 160 600 205 838 205"/><circle r="8" fill="#1b5e20" stroke="#fff" stroke-width="2"/></g>
 <g><animateMotion dur="3.6s" repeatCount="indefinite" path="M222 195 C 480 195 600 330 838 330"/><circle r="8" fill="#1b5e20" stroke="#fff" stroke-width="2"/></g>
 <g><animateMotion dur="3s" repeatCount="indefinite" path="M222 355 C 480 355 600 380 838 380"/><circle r="7" fill="#78909c"/></g>
 <g font-size="17" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
 <text x="540" y="70" fill="#e65100" text-anchor="middle">1883 · ธรรมดา · กิจกรรม 3–4</text>
-<text x="470" y="150" fill="#2e7d32">TLS 8883 · งานรวม ทาง B</text>
-<text x="360" y="286" fill="#2e7d32">TLS 8884 · งานรวม ทาง A</text>
-<text x="540" y="406" fill="#607d8b" text-anchor="middle">1884 · ธรรมดา · วง LAN ปิดของ Scene</text>
+<text x="360" y="286" fill="#2e7d32">TLS · พอร์ต MQTT + 7000 · งานรวม</text>
+<text x="540" y="406" fill="#607d8b" text-anchor="middle">พอร์ต MQTT ธรรมดา · วง LAN ปิดของ Scene</text>
 </g>
-<g fill="#2e7d32"><rect x="440" y="134" width="20" height="16" rx="3"/><rect x="332" y="270" width="20" height="16" rx="3"/></g>
-<g fill="none" stroke="#2e7d32" stroke-width="3"><path d="M444 134 v-5 a6 6 0 0 1 12 0 v5"/><path d="M336 270 v-5 a6 6 0 0 1 12 0 v5"/></g>
+<g fill="#2e7d32"><rect x="332" y="270" width="20" height="16" rx="3"/></g>
+<g fill="none" stroke="#2e7d32" stroke-width="3"><path d="M336 270 v-5 a6 6 0 0 1 12 0 v5"/></g>
 <g text-anchor="middle">
 <rect x="20" y="100" width="200" height="120" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
 <text x="120" y="150" font-size="23" font-weight="700" fill="#1565c0">Eva Kit</text>
 <text x="120" y="178" font-size="15" fill="#37474f">ทุกกิจกรรม + งานรวม</text>
 <rect x="20" y="310" width="200" height="90" rx="16" fill="#e0f2f1" stroke="#00897b" stroke-width="4"/>
 <text x="120" y="350" font-size="21" font-weight="700" fill="#00695c">reTerminal</text>
-<text x="120" y="378" font-size="15" fill="#37474f">ไม่มีทาง TLS</text>
+<text x="120" y="378" font-size="15" fill="#37474f">ก่อน 2.3.3 ไม่มี TLS</text>
 <rect x="840" y="15" width="245" height="90" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
 <text x="962" y="52" font-size="19" font-weight="700" fill="#4527a0">broker.hivemq.com</text>
 <text x="962" y="80" font-size="14" fill="#37474f">อินเทอร์เน็ต · ใครก็อ่านได้</text>
-<rect x="840" y="160" width="245" height="90" rx="16" fill="#fff3e0" stroke="#ef6c00" stroke-width="4"/>
-<text x="962" y="198" font-size="20" font-weight="700" fill="#e65100">TESAIoT CE</text>
-<text x="962" y="226" font-size="15" fill="#37474f">บนโน้ตบุ๊ก (Docker)</text>
 <rect x="840" y="300" width="245" height="110" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
 <text x="962" y="336" font-size="20" font-weight="700" fill="#4527a0">BENTO Scene</text>
 <text x="962" y="362" font-size="15" fill="#37474f">บนโน้ตบุ๊ก</text>
@@ -779,42 +773,63 @@ reTerminal ก่อน 2.3.3 ไม่มี TLS ใช้ MQTT ธรรมด
 
 ---
 
-## งานรวม ทาง A ขั้น 1–3 · เปิด TLS ใน Scene แล้วจับคู่ Eva Kit
+## งานรวม ขั้น 1–2 · แชร์ Scene แล้วเปิด TLS
 
 <div class="play">
 <div>
-<div class="duo">
-<figure><img src="img/guide/tls_status.webp" alt="ตารางสถานะ TLS ของ Scene หลังเปิดโหมด TLS"><figcaption>ขั้น 2 ตารางสถานะ TLS บอกพอร์ตที่ต้องจด</figcaption></figure>
-<figure><img src="img/guide/w50_pair_sheet.webp" alt="หน้าจับคู่บอร์ดของ Scene รหัสใช้ครั้งเดียวและลายนิ้วมือ CA"><figcaption>ขั้น 3 หน้าจับคู่บอร์ด รหัสใช้ครั้งเดียว</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene ตอนที่ 10 · เลขพอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
-<div class="tip">บอร์ดที่ยังไม่จับคู่ต่อพอร์ต TLS ไม่ได้ เพราะ CA มากับการจับคู่ · แนะนำ Eva Kit 1.13.2 ขึ้นไป · บอร์ดที่เคยจับคู่ตอน Scene เปิดโหมด TLS ด้วยเฟิร์มแวร์รุ่นเก่า ถอนสิทธิ์แล้วจับคู่ใหม่ · ขั้นจับคู่เองยังไม่เข้ารหัส จับคู่บนเครือข่ายที่ไว้ใจได้</div>
+<div class="shot"><img src="img/guide/tls_status.webp" alt="หน้าตั้งค่าความปลอดภัยของ Scene ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่ และตารางสถานะ TLS แถวตอนนี้ขึ้นเปิด TLS ฝั่งโบรกเกอร์"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene ตอนที่ 10 · ขั้น 2 หลังกดบันทึก · เลขพอร์ตในภาพเป็นของเครื่องที่ถ่าย ของคุณจะต่างไป</div>
+<div class="tip">แนะนำ Eva Kit 1.13.2 ขึ้นไป · บอร์ดที่เคยจับคู่ตอน Scene เปิดโหมด TLS ด้วยเฟิร์มแวร์รุ่นเก่า ถอนสิทธิ์แล้วจับคู่ใหม่ · ขั้นจับคู่เองยังไม่เข้ารหัส จับคู่บนเครือข่ายของห้องที่ไว้ใจได้</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Scene → <b>เปลี่ยนระบบ</b> → <b>ถังน้ำเล็ก</b> → กดป้าย <b>เครื่องนี้เท่านั้น</b> → ตั้งรหัสลับแล้ว <b>แชร์ในเครือข่ายนี้</b></span></li>
-<li><span><b>ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย</b> → เปิด <b>โหมด TLS</b> แบบ server · พอร์ต TLS = พอร์ต MQTT + 7000 (1884 → 8884, 1883 → 8883) จดเลขที่ Scene แสดง</span></li>
-<li><span>กดป้าย แชร์แล้ว → <b>จับคู่บอร์ด</b> ชื่อ <code>eva-&lt;เลขโต๊ะ&gt;</code> บทบาท <b>เซนเซอร์ (ส่งค่าอย่างเดียว)</b> → สร้างรหัส → TERMINAL ของ Eva: <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP โน้ตบุ๊ก&gt;", 8090, timeout_ms=120000)</code> → กด <b>รับเข้า</b></span></li>
+<li><span><b>แชร์ Scene:</b> <b>เปลี่ยนระบบ</b> → <b>ถังน้ำเล็ก</b> · เปิดสวิตช์ <b>แผงช่าง</b> · กดป้าย <b>เครื่องนี้เท่านั้น</b> → <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b> → รหัสลับ 12 ตัวขึ้นไปในช่อง <b>รหัสลับ</b> และ <b>พิมพ์ซ้ำ</b> → <b>ตั้งรหัสลับและล็อกเลย</b> → <b>แชร์ตอนนี้</b> · ป้ายต้องเป็น <b>แชร์แล้ว · เฉพาะที่จับคู่</b> และ IP บนแผงต่อบอร์ดไม่ใช่ 127.0.0.1</span></li>
+<li><span><b>เปิด TLS ก่อนจับคู่:</b> <b>ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย</b> เลื่อนลงถึง <b>โหมด TLS ของโบรกเกอร์</b> เลือก <b>TLS ฝั่งโบรกเกอร์</b> → <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b> · หัวข้อ <b>สถานะ TLS</b> แถว <b>ตอนนี้</b> ต้องขึ้น <b>เปิด TLS ฝั่งโบรกเกอร์</b> แถว <b>พอร์ต MQTT ผ่าน TLS</b> คือพอร์ต MQTT + 7000 (ต่างกันทุกเครื่อง) → ✕</span></li>
 </ol>
 </div>
 </div>
 
 ---
 
-## งานรวม ทาง A ขั้น 4–5 · ส่งจริงผ่านพอร์ต TLS
+## งานรวม ขั้น 3 · จับคู่ Eva Kit กับ Scene
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/guide/w50_pair_sheet.webp" alt="แผ่นรหัสจับคู่บอร์ดของ Scene รหัสใช้ครั้งเดียว ที่อยู่สำหรับบอร์ด และลายนิ้วมือ CA" style="max-height:520px"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene ตอนที่ 10 · รหัสและที่อยู่ในภาพถูกเบลอไว้</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>กดป้าย <b>แชร์แล้ว · เฉพาะที่จับคู่</b> → <b>จับคู่บอร์ด</b> · <b>ชื่อบอร์ด</b> <code>eva-&lt;เลขโต๊ะ&gt;</code> · <b>ชนิดอุปกรณ์</b> <b>บอร์ด BENTO</b> · <b>บทบาท</b> <b>เซนเซอร์ (ส่งค่าอย่างเดียว)</b> → <b>สร้างรหัส</b></span></li>
+<li><span>TERMINAL ของ IDE (ต่อ Eva Kit อยู่) พิมพ์สองบรรทัดนี้ ใส่รหัสและ <code>IP:พอร์ต</code> จากแผ่นรหัส</span></li>
+<li><span>Scene ขึ้นการ์ด <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อและ IP ว่าเป็นของเรา แล้วกด <b>รับเข้า</b></span></li>
+</ol>
+
+```python
+import mqtt
+mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหัส>", 8090, timeout_ms=120000)
+```
+
+<div class="tip">8090 เป็นตัวอย่าง ใช้พอร์ตบนแผ่นรหัส · รหัสใช้ครั้งเดียว หมดใน 10 นาที แล้วกด <b>สร้างรหัสใหม่</b></div>
+</div>
+</div>
+
+---
+
+## งานรวม ขั้น 4–6 · ส่งจริงผ่านพอร์ต TLS
 
 <div class="play" style="grid-template-columns:.62fr 1.38fr">
 <div>
 <div class="shot"><img src="img/guide/tls_boards.webp" alt="แผงต่อบอร์ดของ Scene มีป้าย TLS ข้างชื่อการเชื่อมต่อ" style="max-height:430px"></div>
-<div class="credit">ภาพจาก BENTO Scene · ป้าย TLS ข้างชื่อแปลว่าเข้ารหัสแล้ว (ในภาพคือ tls-watch ของคุณจะเป็น eva-&lt;เลขโต๊ะ&gt;)</div>
+<div class="credit">ภาพจาก BENTO Scene · ป้าย TLS ข้างชื่อแปลว่าเข้ารหัสแล้ว · ในภาพคือบอร์ดทดสอบ tls-watch บน Scene ที่ยังไม่แชร์ ของคุณจะเป็น eva-&lt;เลขโต๊ะ&gt;</div>
 </div>
 <div>
 
 ```python
 # sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py
-SCENE_IP = ""          # IP โน้ตบุ๊กที่เปิด Scene (ว่าง = SIM)
-PREFIX = "tiny/"       # คัดลอกจากแผงต่อบอร์ด
-DESK = "00"            # เลขโต๊ะ 2 หลัก
+SCENE_IP = ""          # บรรทัด 37: IP โน้ตบุ๊กที่เปิด Scene (ว่าง = SIM)
+PREFIX = "tiny/"       # บรรทัด 39: ถังน้ำเล็ก ไม่ต้องแก้
+DESK = "00"            # บรรทัด 40: เลขโต๊ะ 2 หลัก
 TOPIC = PREFIX + "dev/" + DEVICE + "/telemetry"  # พื้นที่ของบอร์ดเอง
 if not (hasattr(mqtt, "paired") and mqtt.paired()):  # ①
     show_link("LOST")
@@ -824,8 +839,8 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 <div class="boss">
 
-**4)** เปิด [`examples/s04_scene_tls_publish.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py) แก้ `SCENE_IP` `PREFIX` `DESK` แล้ว Program to Device **5)** ตอบสามข้อลงใบงาน **6)** reTerminal ก่อน 2.3.3: จบแล้วตั้ง **โหมด TLS ของโบรกเกอร์** กลับเป็น **ปิด** (2.3.3 ขึ้นไปเปิดค้างได้)
-**ผ่านเมื่อ:** จอ Eva Kit ขึ้น **LIVE** พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น `tiny/dev/eva-<เลขโต๊ะ>/telemetry` และตอบครบสามข้อ · ส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที
+**4)** เปิด [`s04_scene_tls_publish.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py) กดไอคอนคัดลอกข้างปุ่ม **Raw** · ในตัวแก้ไขของ IDE กด Ctrl+A แล้ว Ctrl+V (Mac: ⌘A ⌘V) · บรรทัด 37 วาง IP จากไอคอนคัดลอก**ข้าง IP** บนแผงต่อบอร์ด (กด **▸ วิธีต่อบอร์ดใหม่** ก่อน) ระหว่าง `""` · บรรทัด 40 `DESK` เป็นเลขโต๊ะ → **Program to Device** **5)** ตอบสามข้อลงใบงาน **6)** reTerminal ก่อน 2.3.3: จบแล้วตั้ง **โหมด TLS ของโบรกเกอร์** กลับเป็น **ปิด** แล้วกด **บันทึกและเริ่มโบรกเกอร์ใหม่** (2.3.3 ขึ้นไปเปิดค้างได้)
+**ผ่านเมื่อ:** จอ Eva Kit ขึ้น **LIVE** พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น `tiny/dev/eva-<เลขโต๊ะ>/telemetry` แผงต่อบอร์ดมีป้าย **TLS** ข้างชื่อ และตอบครบสามข้อ · ส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที
 
 </div>
 
@@ -834,70 +849,13 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 ---
 
-## งานรวม ทาง B · TESAIoT CE บนโน้ตบุ๊กของตัวเอง
-
-<div class="trio">
-<figure><img src="img/ex/aiot-s11-01-config-store.webp" alt="จอคลังค่าตั้ง tesaiot 19 คีย์"><figcaption>ขั้น 2 <a href="https://ide.bentoedge.com/?example=aiot-s11-01-config-store" target="_blank"><code>aiot-s11-01-config-store</code></a> คลังค่าตั้ง 19 คีย์</figcaption></figure>
-<figure><img src="img/ex/aiot-s11-05-wait-for-connected.webp" alt="จอเทียบเวลาที่ connect คืนค่า กับเวลาที่ต่อสำเร็จจริง"><figcaption>ขั้น 4 <a href="https://ide.bentoedge.com/?example=aiot-s11-05-wait-for-connected" target="_blank"><code>aiot-s11-05-wait-for-connected</code></a></figcaption></figure>
-<figure><img src="img/ex/aiot-s11-06-secure-publish-loop.webp" alt="จอส่งขึ้นแพลตฟอร์มผ่าน TLS พร้อมจำนวนครั้งที่ส่งสำเร็จ"><figcaption>ขั้น 4 <a href="https://ide.bentoedge.com/?example=aiot-s11-06-secure-publish-loop" target="_blank"><code>aiot-s11-06-secure-publish-loop</code></a></figcaption></figure>
-</div>
-
-<div class="cols">
-<div class="c55">
-<ol style="font-size:.66em;margin:.2em 0;padding-left:1.2em">
-<li>หน้าผู้ดูแลของ CE → <b>Devices › Add device</b> โหมด <code>server_tls</code> → จดรหัสอุปกรณ์ และรหัสผ่านที่ CE แสดงครั้งเดียว (อย่าจดลงไฟล์ที่ส่งงาน)</li>
-<li>รัน <a href="https://ide.bentoedge.com/?example=aiot-s11-01-config-store" target="_blank"><code>aiot-s11-01-config-store</code></a> ดูบรรทัดสีส้มว่า <code>mqtt_pass</code> ตั้งได้แต่อ่านกลับไม่ได้</li>
-<li>TERMINAL: <code>tesaiot.config_set("device_id", ...)</code> · <code>("mqtt_pass", ...)</code> · <code>("broker", "&lt;IP โน้ตบุ๊ก&gt;")</code> · <code>("port", 8883)</code> · <code>("tls_mode", "server_tls")</code></li>
-<li>รัน <a href="https://ide.bentoedge.com/?example=aiot-s11-05-wait-for-connected" target="_blank"><code>aiot-s11-05-wait-for-connected</code></a> จดเวลาที่ <code>connect()</code> คืนค่า เทียบกับเวลาจนต่อสำเร็จจริง แล้วรัน <a href="https://ide.bentoedge.com/?example=aiot-s11-06-secure-publish-loop" target="_blank"><code>aiot-s11-06-secure-publish-loop</code></a></li>
-<li>ลบความลับทั้งหมดออกจากสำเนาบน IDE แล้วตอบสามข้อ</li>
-</ol>
-</div>
-<div>
-<div class="warn">รหัสผ่านที่ตั้งเก็บเป็นไฟล์ธรรมดาในบอร์ด ไม่ได้อยู่ใน Secure Core · ก่อนคืนบอร์ด ลบอุปกรณ์นี้ใน CE</div>
-<div class="boss"><b>ผ่านเมื่อ (ทาง B):</b> จอ Eva Kit ขึ้นโหมด <code>serverTLS</code> พอร์ต 8883 และส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง หน้าอุปกรณ์ของ CE เห็นค่าเข้า และตอบครบสามข้อ</div>
-<div class="no">ติดตั้ง CE บน Docker Desktop มาก่อนคาบ RAM ว่างอย่างน้อย 4 GB · ภาพจาก BENTO Emulator ใช้ค่าตั้งเริ่มต้น พอร์ตในภาพจึงไม่ใช่ 8883</div>
-</div>
-</div>
-
----
-
-## หัวใจของโค้ด ทาง B: connect() คืนค่าก่อนต่อเสร็จ
-
-<div class="cols">
-<div class="c45">
-<div class="shot"><img src="img/ex/aiot-s11-05-wait-for-connected.webp" alt="connect คืนค่าใน 0 ms ต่อสำเร็จจริงที่ 2754 ms"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s11-05-wait-for-connected" target="_blank">aiot-s11-05-wait-for-connected</a></div>
-</div>
-<div>
-
-```python
-# aiot-s11-05 / aiot-s11-06 (ย่อ)
-tesaiot.connect()                  # ① คืนค่าทันที ยังไม่ได้ต่อเสร็จ
-t0 = time.ticks_ms()
-while not tesaiot.is_connected():
-    if time.ticks_diff(time.ticks_ms(), t0) > WAIT_LIMIT_MS:
-        raise Stop                 # ② รอมีเพดานเสมอ (30 วินาที)
-    time.sleep_ms(TICK_MS)
-# ... ในลูปส่ง
-if not tesaiot.is_connected():     # ③ เช็กก่อนส่งทุกครั้ง
-    break
-tesaiot.publish(json.dumps(payload))   # ไม่ต้องใส่ topic
-```
-
-</div>
-</div>
-
-<div class="tip"><code>"server_tls"</code> อ่านกลับเป็น <code>"serverTLS"</code> ไม่ใช่ข้อผิดพลาด · <code>config()["mqtt_pass"]</code> ได้ <code>KeyError</code> ให้ใช้ <code>cfg.get()</code> · Scene กับ CE บนเครื่องเดียวกันใช้พอร์ตชนกันได้ เลือกทางเดียวพอ</div>
-
----
-
-## งานรวมทั้งสองทาง: ตอบสามข้อ และทางสำรอง
+## งานรวม ขั้น 5 · ตอบสามข้อ
 
 <div class="cols">
 <div class="c55">
 <div class="shot"><img src="img/guide/tls_term_watch.svg" alt="mosquitto_sub กับ ca.pem อ่านข้อความผ่านพอร์ต TLS ได้" style="background:#fff;max-height:300px"></div>
 <div class="shot"><img src="img/guide/tls_term_noca.svg" alt="mosquitto_sub ที่ไม่ใช้ ca.pem ต่อไม่ได้" style="background:#fff;max-height:80px"></div>
-<div class="credit">คู่มือ BENTO Scene ตอนที่ 10 · บน: มี ca.pem อ่านได้ทุกบรรทัด · ล่าง: ไม่ใช้ CA ของ Scene ตรวจตัวจริงไม่ผ่าน ต่อไม่ได้</div>
+<div class="credit">ภาพประกอบข้อ (ก) ไม่ต้องทำตาม · คู่มือ BENTO Scene ตอนที่ 10 · บน: มี CA ของ Scene อ่านได้ทุกบรรทัด · ล่าง: ไม่มี CA ตรวจตัวจริงไม่ผ่าน ต่อไม่ได้</div>
 </div>
 <div>
 
@@ -905,13 +863,13 @@ tesaiot.publish(json.dumps(payload))   # ไม่ต้องใส่ topic
 
 **(ก)** MQTT กับ MQTTs ต่างกันอย่างไร 3 ข้อ (พอร์ต การเข้ารหัส การตรวจว่าคุยกับปลายทางตัวจริง)
 **(ข)** MQTTs **กันไม่ได้** อะไร (ค่าที่วัดผิดตั้งแต่ต้น ก็ยังผิดเหมือนเดิมเมื่อไปถึงปลายทาง)
-**(ค)** ทำไม reTerminal ในคอร์สนี้ใช้ MQTT ธรรมดา
+**(ค)** reTerminal รุ่นก่อน 2.3.3 กับรุ่น 2.3.3 ขึ้นไป ต่อ Scene ต่างกันอย่างไรเรื่อง TLS
 
 </div>
 
 <div class="think">
 
-**ถ้าบอร์ดยังต่อ TLS ไม่ได้ทั้งสองทาง:** ทำขั้น 1–2 ของทาง A ให้ครบ แล้วใช้ `mosquitto_sub --cafile ca.pem -p <พอร์ต TLS>` บนโน้ตบุ๊กอ่าน `tiny/tank` ผ่านพอร์ต TLS ของ Scene (คู่มือ Scene ตอนที่ 10) โค้ชจด "งานรวม (โน้ตบุ๊ก)"
+**ถ้าบอร์ดยังต่อ TLS ไม่ได้:** จดข้อความบนจอ Eva Kit และที่ TERMINAL แล้วเรียกโค้ช · จอขึ้น "จับคู่ตอน TLS ปิด" แปลว่าจับคู่ก่อนเปิด TLS ต้องถอนสิทธิ์แล้วจับคู่ใหม่
 
 </div>
 
@@ -924,16 +882,12 @@ tesaiot.publish(json.dumps(payload))   # ไม่ต้องใส่ topic
 
 <div class="cols">
 <div>
-<div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอหลุดแล้วต่อใหม่แบบเว้นระยะ พร้อมกราฟระยะรอ"></div>
-<div class="quest"><b class="lv">เพิ่มเติม A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · รัน <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> แล้วปิด broker หรือเดินออกนอกระยะ<br><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
-</div>
-<div>
-<div class="shot"><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="จอค่าจริงส่งแบบเข้ารหัส"></div>
-<div class="quest"><b class="lv">เพิ่มเติม B</b> ค่าจริงผ่าน TLS โดยไม่มีรหัสในไฟล์ · ตั้งค่า CE ครั้งเดียวที่ TERMINAL ด้วย <code>tesaiot.config_set(...)</code> (ทาง B) แล้วรัน <a href="https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls" target="_blank"><code>aiot-s11-07-real-reading-over-tls</code></a><br><b>ผ่านเมื่อ:</b> จอขึ้น "ช่องเข้ารหัสพร้อม" และเลขส่งสำเร็จเดินขึ้น</div>
-</div>
-<div>
-<div class="quest"><b class="lv">เพิ่มเติม C</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 2 · ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> เปลี่ยน <code>print(report_line(...))</code> ที่ timer 4 เป็น <code>mqtt.publish("bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry", ...)</code> ลอกส่วนต่อ broker มาจาก <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank"><code>aiot-s10-03-connect-and-publish</code></a><br><b>ผ่านเมื่อ:</b> จอรวมเห็น <code>state</code> ของบอร์ดเปลี่ยนตามเสียงทุก 3 วินาที</div>
+<div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอหลุดแล้วต่อใหม่แบบเว้นระยะ พร้อมกราฟระยะรอ" style="max-height:290px"></div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> → <b>Open in Python</b> · บรรทัด 21–22 เป็น Hotspot มือถือ · 23 <code>BROKER = "broker.hivemq.com"</code> · 24 <code>DEVICE_ID</code> แบบกิจกรรม 3 → <b>Program to Device</b> · ขึ้น online แล้วปิด Hotspot ราว 30 วินาทีจึงเปิดใหม่<br><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
+</div>
+<div>
+<div class="quest"><b class="lv">เพิ่มเติม B</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 2 · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> ทั้งไฟล์ (ปุ่มคัดลอกข้าง <b>Raw</b>) · บรรทัด 21 <code>DEVICE_ID = "eva-&lt;เลขโต๊ะ&gt;"</code> · เติม <code>import mqtt</code> กับบรรทัด <code>mqtt.connect(...)</code> ใต้บรรทัด 18 · บรรทัด 179 เปลี่ยน <code>print(report_line(...))</code> เป็น <code>mqtt.publish("bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry", report_line(...))</code> (ขั้นละเอียดในใบงาน)<br><b>ผ่านเมื่อ:</b> ตัวรับบนโน้ตบุ๊กเห็นข้อความทุก 3 วินาที และ <code>state</code> เปลี่ยนตามเสียง</div>
 </div>
 </div>
 
@@ -1041,7 +995,7 @@ s04 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 <li><b>นับของที่กลับมา</b> ไม่ใช่ True ของตัวเอง</li>
 <li>ส่งเมื่อเปลี่ยน แต่ <b>ส่งว่ายังอยู่</b> ด้วย</li>
 <li>ความลับ <b>อยู่บนบอร์ด</b> ไม่อยู่ในไฟล์หรือคลิป</li>
-<li>MQTTs ใช้บน <b>Eva Kit</b> ส่วน reTerminal ใช้ MQTT ในวง LAN ปิดของ Scene</li>
+<li>MQTTs วันนี้ใช้บน <b>Eva Kit</b> · reTerminal 2.3.3 ขึ้นไปต่อ TLS ได้หลังจับคู่ (คาบ 8)</li>
 </ul>
 
 </div>

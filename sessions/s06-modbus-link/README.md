@@ -22,7 +22,7 @@
 
 ## 1. เมื่อจบคาบ ทำอะไรได้
 
-- **LO1** อธิบายได้ว่า PLC ทำอะไรในตู้ควบคุม และ Modbus TCP ทำงานแบบ "ถาม 1 ตอบ 1" โดย reTerminal เป็นผู้ถาม (client) PLC เป็นผู้ตอบ (server) ที่พอร์ต **5020** ของ BENTO Scene
+- **LO1** อธิบายได้ว่า PLC ทำอะไรในตู้ควบคุม และ Modbus TCP ทำงานแบบ "ถาม 1 ตอบ 1" โดย reTerminal เป็นผู้ถาม (client) PLC เป็นผู้ตอบ (server) ที่พอร์ต Modbus TCP ของ BENTO Scene (เลขต่างกันทุกเครื่อง ดูจากแผงต่อบอร์ด)
 - **LO2** แยกรีจิสเตอร์ 4 ชนิด (Coil, Discrete input, Input register, Holding register) บอกได้ว่าอ่านหรือเขียนได้ด้วยรหัสฟังก์ชันอะไร และแปลงค่าดิบเป็นหน่วยได้ (เช่น 599 → 59.9 %)
 - **LO3** อ่านและแก้ตาราง `REGISTERS` ในตัวอย่าง Modbus บน reTerminal และอธิบายได้ว่าจอทำอะไรเมื่อ PLC ไม่ตอบ
 - **LO4** ส่งค่าจาก Eva Kit ไปที่ reTerminal ผ่าน MQTT ธรรมดาบน `broker.hivemq.com` ด้วย client id ที่ไม่ซ้ำใคร
@@ -46,19 +46,19 @@
 - [ ] Eva Kit เสียบสาย USB แล้วกด **Connect** จากนั้นที่จอ Eva แตะการ์ด **Wi-Fi Setting** ต่อวง Wi-Fi เดียวกับ reTerminal (ไม่ใส่ชื่อวงหรือรหัสในโค้ด)
 - [ ] broker วันนี้: `broker.hivemq.com` พอร์ต 1883 เหมือนคาบ 4 (ตั้งไว้ในทั้งสองไฟล์แล้ว) ใครก็อ่านได้ จึงส่งแต่ค่าทดสอบ
 - [ ] จดเลขโต๊ะ 2 หลักของฉัน ใช้ตั้ง `DESK` ทั้งสองไฟล์ แล้ว client id จะเป็น `bento-esi-eva-07` และ `bento-esi-ret-07` (ไม่ซ้ำใครบน broker)
-- [ ] เปิดไฟล์เริ่มต้นของคาบนี้ในรีโป: [`examples/eva_field_node.py`](examples/eva_field_node.py) (ลง Eva Kit) และ [`examples/reterminal_panel.py`](examples/reterminal_panel.py) (ลง reTerminal) แล้วคัดลอกทั้งไฟล์ไปวางในแท็บ Python ของ IDE
-- [ ] เก็บไฟล์ .zip ของจอจากคาบ 5 ไว้ใกล้มือ (ใช้ในงานรวมและคาบ 7)
+- [ ] เปิดลิงก์ไฟล์เริ่มต้นของคาบนี้ค้างไว้ในแท็บเบราว์เซอร์: [`examples/eva_field_node.py`](examples/eva_field_node.py) (ลง Eva Kit) และ [`examples/reterminal_panel.py`](examples/reterminal_panel.py) (ลง reTerminal) วิธีวางลง IDE อยู่ในกิจกรรม 3
+- [ ] เก็บไฟล์ .zip ของจอจากคาบ 5 ไว้ใกล้มือ (ใช้ในคาบ 7)
 
 ### ได้ PLC และ broker จากไหน (ก่อนเรียน BENTO Scene ในคาบ 8)
 
 | ของที่ต้องใช้ | ที่ได้มา | ใช้กับ | ข้อควรรู้ |
 |---|---|---|---|
-| PLC | **PLC จำลองในไฟล์** (`SCENE_IP` ว่าง) | [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump), [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) บน reTerminal และใน BENTO Emulator | จอขึ้น "SIM PLC จำลองในไฟล์" ตารางรีจิสเตอร์เหมือน PLC จริงของ Scene |
-| PLC | **PLC จำลองของ Emulator** | BENTO Emulator เท่านั้น | คนละโรงงานกับ Scene ค่าอาจไม่ตรงชุด จอบอกไว้ |
-| PLC | **PLC ใน BENTO Scene** พอร์ต 5020 | reTerminal (ความสามารถเพิ่มเติม A หรือคาบ 8 เป็นต้นไป) | Scene ที่ติดตั้งใหม่ปิด Modbus ไว้ เจ้าของต้องเปิดที่ ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย › การเข้าถึง Modbus แล้วเพิ่ม IP ของ reTerminal |
+| PLC | **PLC จำลองในไฟล์** (`SCENE_IP` ว่าง) | [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump), [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) บน reTerminal และใน BENTO Emulator | จอขึ้นป้าย SIM (modbus-tank-pump ขึ้น "SIM PLC จำลองในไฟล์") ตารางรีจิสเตอร์เหมือน PLC จริงของ Scene |
+| PLC | **PLC จำลองของ Emulator** (ใส่ `SCENE_IP` แล้วกด Run on Emulator) | BENTO Emulator เท่านั้น | คนละโรงงานกับ Scene จอบอกว่า "ค่าไม่ตรงชุด" |
+| PLC | **PLC ใน BENTO Scene** (พอร์ต Modbus TCP ดูจากแผงต่อบอร์ด) | reTerminal (ความสามารถเพิ่มเติม A หรือคาบ 8 เป็นต้นไป) | Scene ที่เพิ่งติดตั้งปิดเซิร์ฟเวอร์ Modbus ไว้ เปิดที่ **ตั้งค่า** › **การเชื่อมต่อ** › **ความปลอดภัย** › เลื่อนลงถึง **การเข้าถึง Modbus** › ช่อง **ระบบ** เลือกระบบ › เปิดสวิตช์ **เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้** › ช่อง **เพิ่มที่อยู่** ใส่ IP ของ reTerminal › กด ✕ (เครื่องอื่นอ่านได้อย่างเดียว) |
 | broker | **broker สาธารณะ** `broker.hivemq.com` พอร์ต 1883 | บอร์ดจริงทั้งสองตัว ทางหลักของวันนี้ | ใครก็อ่านข้อความได้ ห้ามส่งข้อมูลจริงหรือข้อมูลส่วนตัว (สำรอง `test.mosquitto.org` เมื่อโค้ชประกาศ) |
 | broker | broker สาธารณะเดียวกัน | BENTO Emulator (ฝึกที่บ้าน) | BENTO Emulator ต่อผ่าน secure WebSocket ให้เอง |
-| broker | **broker ใน BENTO Scene** พอร์ต 1884 | ตั้งแต่คาบ 8 | วงแลนปิดของห้อง เฉพาะบอร์ดที่จับคู่แล้ว |
+| broker | **broker ใน BENTO Scene** (พอร์ต MQTT ดูจากแผงต่อบอร์ด) | ตั้งแต่คาบ 8 | วงแลนปิดของห้อง เฉพาะบอร์ดที่จับคู่แล้ว |
 | ไม่มี | `BROKER = ""` | ทุกที่ | จอเป็น SIM ใช้ค่าจำลอง ไม่ต่อใคร |
 
 > **คอร์สนี้ให้ reTerminal เป็นผู้อ่าน PLC** Eva Kit ก็มีโมดูล `modbus` แบบผู้ถาม (client) แต่เราให้ Eva Kit ทำหน้าที่วัดและส่ง MQTT ส่วน reTerminal ใช้ MQTT ธรรมดาในคาบนี้ (reTerminal 2.3.3 ขึ้นไปต่อ TLS กับ Scene ที่จับคู่แล้วได้ ซึ่งเราใช้ตั้งแต่คาบ 8) MQTTs ของวันนี้ยังเป็นงานของ Eva Kit ตามคาบ 4
@@ -69,14 +69,17 @@
 
 ### กิจกรรม 1 อุ่นเครื่อง — PLC ตัดสินใจเอง
 - **เป้า:** เห็นด้วยตาว่าบอร์ดแค่ตั้งค่าและเฝ้าดู ส่วน PLC เป็นคนตัดสินใจ
-- **เปิดตัวอย่าง:** Example Explorer → ค้นหา [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (หน้า Welcome เลือก reTerminal)
+- **เปิดตัวอย่าง:** เปิดลิงก์ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) หน้าต่างตัวอย่างขึ้น กด **Open in Python** ถ้า IDE ให้เลือกบอร์ด คลิกการ์ด **BENTO RPi (reTerminal)** (แถบล่างสุดของ IDE ต้องขึ้นชื่อนี้ ถ้าเป็นบอร์ดอื่น กด **Welcome** เลือกการ์ดนี้ แล้วเปิดลิงก์อีกครั้ง)
 - **ทำ:**
-  1) เว้น `SCENE_IP = ""` ไว้ Run on Emulator แล้ว Program to Device ลง reTerminal ดูป้าย "SIM PLC จำลองในไฟล์"
-  2) แตะ **ปั๊ม** ให้เป็น "เปิด"
-  3) แตะ **−** ให้ระดับตั้งต่ำกว่าระดับน้ำตอนนี้ แล้วดูปั๊ม
-  4) แตะ **+** ให้ระดับตั้งสูงกว่าระดับน้ำ 5 % ขึ้นไป แล้วรอ
-  5) จดว่าปั๊มเดินและหยุดเมื่อไร ทั้งที่ปุ่มปั๊มยังขึ้น "เปิด"
-- **ผ่านเมื่อ:** โค้ชเห็นบน reTerminal ว่าปั๊มหยุดเองเมื่อน้ำถึงระดับตั้ง ขณะที่ปั๊มยังเป็น "เปิด" และนักกีฬาอธิบายได้ว่า "Coil 1 คือการอนุญาตให้ปั๊มเดิน ไม่ใช่คำสั่งให้เดินตลอด"
+  1) เว้น `SCENE_IP = ""` ไว้ กด **▶ Run on Emulator** แล้วกด **Program to Device** ลง reTerminal ป้ายขวาบนของจอขึ้น "SIM PLC จำลองในไฟล์"
+  2) ดูแถว **คำสั่งปั๊ม** ทางขวา ต้องขึ้น **เปิด** (ค่าเริ่มต้น) ถ้าขึ้น ปิด ให้แตะปุ่ม **ปั๊ม เปิด / ปิด** หนึ่งครั้ง
+  3) แตะ **-** ข้างเลขระดับที่ตั้งจนต่ำกว่าระดับน้ำ ดูปั๊มหยุด จากนั้นแตะ **+** จนสูงกว่าระดับน้ำ 5 % ขึ้นไป แล้วรอ
+  4) ดูแถว **อัตราไหล** (40.0 L/min = ปั๊มเดิน · 0.0 L/min = ปั๊มหยุด) จดว่าปั๊มเดินและหยุดเมื่อไร ทั้งที่แถวคำสั่งปั๊มยังขึ้น เปิด
+
+  <img src="../../slides/img/course/s06-tank-sim.webp" alt="จอ modbus-tank-pump ในโหมด SIM: ป้าย SIM PLC จำลองในไฟล์ แถวคำสั่งปั๊มเปิด ปุ่มลบและบวกของระดับที่ตั้ง แถวอัตราไหล 0.0 L/min" width="560">
+
+  *เลขในภาพตรงกับขั้น ถ่ายจาก BENTO Emulator ขณะน้ำ 60.7 % ปั๊มหยุด ทั้งที่คำสั่งปั๊มยังเปิด*
+- **ผ่านเมื่อ:** โค้ชเห็นบน reTerminal ว่าปั๊มหยุดเองเมื่อน้ำถึงระดับตั้ง ขณะที่แถวคำสั่งปั๊มยังขึ้น เปิด และนักกีฬาอธิบายได้ว่า "Coil 1 คือการอนุญาตให้ปั๊มเดิน ไม่ใช่คำสั่งให้เดินตลอด"
 - **คำใบ้ทีละขั้น:** ① ดูฟังก์ชัน `sim_step()` บรรทัด `if not c[1] or level >= sp:` ② ปั๊มเดินใหม่เมื่อน้ำต่ำกว่า `sp - 2` ③ ถามเพื่อนว่าเห็นเหมือนกันไหม
 
 ### กิจกรรม 2 รีจิสเตอร์สี่ชนิด — อ่านตารางให้ออก
@@ -94,8 +97,8 @@
   | `flow` | | | | | | 400 → ___ L/min |
 
   2) เดาก่อนรัน: ระดับตั้ง 75 % ส่งไป PLC เป็นค่าดิบเท่าไร (ดู `write()` บรรทัด `value = int(round(value / scale))`)
-  3) แก้ `LEVEL_STEP = 10` ส่งใหม่ แตะ + − ดูว่าขยับทีละ 10 %
-  4) รัน [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) หาว่า `current` อยู่ตารางไหน และ 74 ในตารางคือกี่แอมแปร์
+  3) บรรทัด 55 `LEVEL_STEP = 5` แก้เป็น `LEVEL_STEP = 10` กด **Program to Device** อีกครั้ง แล้วแตะ + - ดูว่าระดับที่ตั้งขยับทีละ 10 %
+  4) เปิด [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) (กด **Open in Python**) แล้วกด **▶ Run on Emulator** ดูตาราง `REGISTERS` ว่า `current` อยู่ตารางไหน และถ้าค่าดิบเป็น 74 คือกี่แอมแปร์
 - **ผ่านเมื่อ:** ตารางถูก (โค้ชสุ่มตรวจ 3 แถว) แตะ + − บน reTerminal แล้วระดับตั้งขยับทีละ 10 % และตอบได้ว่า 74 คือ 7.4 A เพราะเก็บเป็นสิบเท่า
 - **คำใบ้ทีละขั้น:**
   - ① ให้นึกถึงของในตู้ควบคุม Coil คือสวิตช์ที่โยกได้ Discrete คือไฟแสดงที่ดูได้อย่างเดียว Input คือหน้าปัดที่อ่านได้อย่างเดียว Holding คือปุ่มหมุนตั้งค่าที่ทั้งอ่านและหมุนได้
@@ -105,25 +108,32 @@
 ### กิจกรรม 3 สายแรก: Eva Kit → reTerminal ผ่าน MQTT
 - **เป้า:** ค่าจริงจากอุปกรณ์ภาคสนามไปถึงจอหน้างาน ผ่าน broker
 - **เปิดตัวอย่าง:** [`examples/eva_field_node.py`](examples/eva_field_node.py) (ลง Eva Kit) และ [`examples/reterminal_panel.py`](examples/reterminal_panel.py) (ลง reTerminal) ทั้งสองไฟล์ลอกแบบ API มาจาก [`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board) [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) และ [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank)
-- **ทำ:**
-  1. ไฟล์ Eva: ตั้ง `DESK` → Program to Device ลง Eva Kit → ป้ายมุมขวาบนต้องเป็น **LIVE**
-  2. ไฟล์ reTerminal: ตั้ง `DESK` **เลขเดียวกับ Eva ของตัวเอง** → Program to Device ลง reTerminal
-  3. หมุนลูกบิด POTEN บน Eva แล้วแตะแผ่นสัมผัส
+- **ทำ:** (IDE ทำงานกับบอร์ดทีละตัว จึงส่ง Eva ก่อน แล้วค่อยสลับไป reTerminal)
+  1. **Eva Kit:** กด **Welcome** คลิกการ์ด **PSoC Edge Eval Kit** (คือ Eva Kit) · เสียบสาย USB · กด **Connect** (ขวาบน) เลือก **KitProg3** · เปิดลิงก์ [`eva_field_node.py`](examples/eva_field_node.py) กดไอคอนคัดลอกข้างปุ่ม **Raw** (มุมขวาบนของโค้ด) · คลิกในตัวแก้ไขของ IDE กด Ctrl+A (Mac: ⌘A) แล้ว Ctrl+V (Mac: ⌘V) วางทับทั้งไฟล์ · บรรทัด 35 `DESK = "00"` แก้ `00` เป็นเลขโต๊ะของฉัน · กด **Program to Device** · ป้ายมุมขวาบนของจอ Eva ต้องเป็น **LIVE**
+  2. **reTerminal:** กด **Welcome** คลิกการ์ด **BENTO RPi (reTerminal)** · วาง [`reterminal_panel.py`](examples/reterminal_panel.py) ทับทั้งไฟล์แบบเดียวกัน · บรรทัด 29 `DESK = "00"` แก้เป็น**เลขเดียวกับ Eva ของตัวเอง** · ถ้าสถานะข้างปุ่ม Connect ขึ้น Disconnected ให้กด **Connect** แล้วใส่ PIN ที่ reTerminal เหมือนคาบ 5 · กด **Program to Device** · ป้ายมุมขวาบนของจอ reTerminal ต้องเป็น **LIVE**
+  3. หมุนลูกบิด POTEN บน Eva แล้วแตะแผ่นสัมผัส ดูวงโค้งและไฟ "ปุ่มเรียก" บน reTerminal
+
+  <img src="../../slides/img/course/s06-eva-live.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม eva-07 ป้าย LIVE ส่งแล้ว 37 ครั้ง" width="420"> <img src="../../slides/img/course/s06-ret-live.webp" alt="จอ reTerminal จอหน้างาน ค่าจาก eva-07 ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์ ไฟปุ่มเรียก" width="420">
+
+  *เลขในภาพตรงกับขั้น ถ่ายจาก BENTO Emulator ที่รันสองไฟล์ด้วย `DESK = "07"`*
 - **ผ่านเมื่อ:**
   - reTerminal ขึ้นป้าย **LIVE** หมุนลูกบิดแล้ววงโค้งบน reTerminal ขยับตามภายในราว 2 วินาที
   - แตะแผ่นสัมผัสแล้วไฟ "ปุ่มเรียก" บน reTerminal ติด
   - บอกโค้ชได้ว่า client id ของสองบอร์ดคืออะไร และทำไมต้องไม่ซ้ำ
-- **คำใบ้ทีละขั้น:** ① ป้ายยังเป็น SIM แปลว่า `BROKER` ยังว่าง หรือยังต่อไม่ได้ (ไฟล์ลองใหม่ทุก 10 วินาที) ② ค่าไม่มา ให้ดูว่า `DESK` หรือ `PREFIX` ของสองไฟล์ตรงกันไหม ③ ถ้า client id ซ้ำ broker จะเตะตัวเก่าออก สองบอร์ดจะผลัดกันหลุด
+- **คำใบ้ทีละขั้น:** ① Eva ขึ้น LOST หรือ reTerminal ค้าง SIM แปลว่ายังต่อ broker ไม่ได้ (ไฟล์ลองใหม่เองทุก 10 วินาที) อ่านข้อความบรรทัดล่างของจอ Eva ② ค่าไม่มา ให้ดูว่า `DESK` หรือ `PREFIX` ของสองไฟล์ตรงกันไหม ③ ถ้า client id ซ้ำ broker จะเตะตัวเก่าออก สองบอร์ดจะผลัดกันหลุด
 
 ### กิจกรรม 4 จอบอกเมื่อข้อมูลขาด + คำรับทราบ
 - **เป้า:** จอบอกตรง ๆ เมื่อข้อมูลขาด และคนหน้างานตอบกลับไปที่ภาคสนามได้
 - **เปิดตัวอย่าง:** คู่ไฟล์จากกิจกรรม 3
 - **ทำ:**
-  1) ถอดสาย USB ของ Eva Kit (หรือกด Stop) แล้วจับเวลาจนจอ reTerminal เปลี่ยน
-  2) เสียบกลับ รอ LIVE
-  3) แตะปุ่ม **รับทราบ** บน reTerminal หรือกด **F1** ใต้จอ แล้วดูจอ Eva
-  4) แก้ใน `reterminal_panel.py`: `STALE_MS = 4000` และ `LOW` `HIGH` เป็นเกณฑ์ของหน้างานตัวเอง
-  5) ส่งใหม่และทดสอบข้อ 1 อีกครั้ง
+  1) ถอดสาย USB ของ Eva Kit จับเวลาจนจอ reTerminal ขึ้นป้าย **ขาด** แล้วเสียบสายกลับ รอจอ reTerminal กลับเป็น LIVE
+  2) แตะปุ่ม **รับทราบ** บนจอ reTerminal (หรือกดปุ่ม **F1** ของ reTerminal) แล้วดูจอ Eva
+  3) ใน `reterminal_panel.py` บรรทัด 31 `STALE_MS = 6000` แก้เป็น `4000` และบรรทัด 30 `LOW, HIGH = 20, 80` แก้เป็นเกณฑ์ของหน้างานตัวเอง
+  4) กด **Program to Device** ลง reTerminal อีกครั้ง แล้วทดสอบข้อ 1 อีกครั้ง
+
+  <img src="../../slides/img/course/s06-ret-stale.webp" alt="จอ reTerminal เมื่อ Eva เงียบ ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน ตัวเลข ขีดขีด เปอร์เซ็นต์ และปุ่มรับทราบ" width="480">
+
+  *เลขในภาพตรงกับขั้น ถ่ายจาก BENTO Emulator 10 วินาทีหลัง Eva หยุดส่ง*
 - **ผ่านเมื่อ:**
   - Eva เงียบแล้ว reTerminal ขึ้น "ข้อมูลขาด ไปดูที่หน้างาน" ตัวเลขเป็น `-- %` ป้ายเป็น "ขาด" ภายในเวลาที่ตั้ง (ไม่ค้างค่าเก่า)
   - แตะรับทราบแล้ว Eva ขึ้น "จอหน้างานรับทราบแล้ว #n" และไฟบนบอร์ดติด
@@ -139,11 +149,11 @@
   4. วาดแผนที่การเดินทางของข้อมูล 1 หน้า: Eva (client id) → topic → broker (ชื่อ:พอร์ต) → topic → reTerminal (client id) และทางกลับของคำรับทราบ
   5. สาธิตให้โค้ชดู 2 นาที
 - **ผ่านเมื่อ:** ค่าใหม่ขึ้นบน reTerminal แบบ LIVE และขยับตามบอร์ดจริง จอใช้คำของหน้างานตัวเอง ข้อมูลขาดแล้วจอยังบอกว่าขาด นักกีฬาชี้บรรทัดที่ตัวเองแก้ได้ทุกจุด และตอบคำถามโค้ชเรื่องแผนที่ได้ 1 ข้อ
-- **คำใบ้ทีละขั้น:** ① เพิ่มค่าใน `read_field()` และ `send()` ฝั่ง Eva แล้วอ่านด้วย `d.get("ชื่อ")` ใน `listen()` ฝั่ง reTerminal ② ป้ายใหม่สร้างครั้งเดียวในส่วน 4) หน้าจอ แล้วสั่ง `.text()` ใน `draw()` ③ ให้เพื่อนอ่านแผนที่แล้วเล่ากลับ ถ้าเพื่อนเล่าไม่ได้ แปลว่าแผนที่ยังไม่ชัด
+- **คำใบ้ทีละขั้น:** ① ฝั่ง Eva ค่าใหม่ต้องผ่าน 4 จุดให้ตรงกัน: `read_field()` บรรทัด 67 `return level, call` · บรรทัด 208 `level, call = v` · บรรทัด 213 `send(level, call)` · `send()` บรรทัด 179–181 (เติมชื่อคีย์ใหม่ใน JSON) ถ้าแก้ไม่ครบ บรรทัด 208 จะหยุดด้วย ValueError แล้วฝั่ง reTerminal อ่านด้วย `d.get("ชื่อ")` ใน `listen()` ② ป้ายใหม่สร้างครั้งเดียวในส่วน 4) หน้าจอ แล้วสั่ง `.text()` ใน `draw()` ③ ให้เพื่อนอ่านแผนที่แล้วเล่ากลับ ถ้าเพื่อนเล่าไม่ได้ แปลว่าแผนที่ยังไม่ชัด
 
 ### ความสามารถเพิ่มเติม (ไม่บังคับ) — ทำเพิ่มถ้าเสร็จเร็ว
-- **เพิ่มเติม A — PLC ตัวจริงใน BENTO Scene:** ถ้าโค้ชเปิด Scene ชุดสายบรรจุขวด PET และเปิด Modbus ไว้ ใส่ IP ของโค้ชใน `SCENE_IP` ของ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) แล้วส่งลง reTerminal **ผ่านเมื่อ:** ตารางขึ้นค่าดิบและค่าที่แปลงแล้วครบ 8 แถว สถิติ "อ่านสำเร็จ" เดินขึ้น และอธิบายได้ว่าทำไมจอนี้ "อ่านอย่างเดียว"
-- **เพิ่มเติม B — ฝึกที่บ้านใน BENTO Emulator:** เปิด BENTO Emulator สองแท็บ แท็บหนึ่งบอร์ด Eva Kit รัน `eva_field_node.py` อีกแท็บบอร์ด reTerminal รัน `reterminal_panel.py` ใส่ `BROKER = "broker.hivemq.com"` ตั้ง `PREFIX` เป็นคำแปลก ๆ ของตัวเอง (เช่น `"esi-x7q/"`) และ `PING_FIRST = False` **ผ่านเมื่อ:** แท็บ reTerminal ขึ้น LIVE และขยับตามลูกบิดของแท็บ Eva (ใช้กับ BENTO Emulator เท่านั้น ห้ามส่งข้อมูลจริง)
+- **เพิ่มเติม A — PLC ตัวจริงใน BENTO Scene (โค้ชเตรียม Scene ให้):** โค้ชเปิดระบบสายบรรจุขวด PET ใน Scene ตั้งให้รับการเชื่อมต่อจากเครื่องอื่นในวง แล้วเปิดเซิร์ฟเวอร์ Modbus ของระบบนั้น (**ตั้งค่า** › **การเชื่อมต่อ** › **ความปลอดภัย** › เลื่อนลงถึง **การเข้าถึง Modbus** › ช่อง **ระบบ** เลือกสายบรรจุขวด › เปิดสวิตช์ **เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้** › ช่อง **เพิ่มที่อยู่** ใส่ IP ของ reTerminal ของเรา › กด ✕) แล้วบอก IP ของเครื่องโค้ชกับเลขช่อง **Modbus TCP** บนแผงต่อบอร์ด · เราเปิด [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (Open in Python · BENTO RPi (reTerminal)) บรรทัด 1 แก้เป็น `SCENE_IP = "<IP ของโค้ช>"` บรรทัด 5 แก้เป็น `PLC_PORT = <เลข Modbus TCP ของโค้ช>` แล้ว Program to Device ลง reTerminal **ผ่านเมื่อ:** หัวจอขึ้น "PLC <IP>:<พอร์ต> unit 1 อ่านอย่างเดียว" ตารางขึ้นค่าดิบและค่าที่แปลงแล้วครบ 8 แถว สถิติ "อ่านสำเร็จ" เดินขึ้น และอธิบายได้ว่าทำไมจอนี้ "อ่านอย่างเดียว"
+- **เพิ่มเติม B — ฝึกที่บ้านใน BENTO Emulator:** เปิด `https://ide.bentoedge.com` สองแท็บใน Chrome แท็บแรกกด **Welcome** เลือก **PSoC Edge Eval Kit** วาง `eva_field_node.py` แท็บที่สองเลือก **BENTO RPi (reTerminal)** วาง `reterminal_panel.py` ทั้งสองไฟล์แก้ `PREFIX` (บรรทัด 34 ไฟล์ Eva · บรรทัด 28 ไฟล์ reTerminal) เป็นคำเดียวกันที่แปลกของตัวเอง (เช่น `"esi-x7q/"`) แล้วกด **▶ Run on Emulator** ทั้งสองแท็บ **ผ่านเมื่อ:** แท็บ reTerminal ขึ้น LIVE และขยับตามลูกบิด POTEN ในแผง Virtual Hardware Console ของแท็บ Eva (ใช้กับ BENTO Emulator เท่านั้น ห้ามส่งข้อมูลจริง)
 - **เพิ่มเติม C — ภาพรวมสายการผลิต:** รัน [`modbus-line-overview`](https://ide.bentoedge.com/?example=modbus-line-overview) บน reTerminal ในโหมด SIM **ผ่านเมื่อ:** บอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC
 
 ## 5. Design Thinking สัปดาห์นี้
@@ -167,7 +177,7 @@
 
 | หัวข้อ | อธิบายอะไร | อ่านที่ |
 |---|---|---|
-| **a1** Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่ | ใครเป็น client ใครเป็น server ทำไม PLC ตัดสินใจเองได้แม้ไม่มีจอ และพอร์ต 5020 ของ Scene คืออะไร | สไลด์ "Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่" · [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) |
+| **a1** Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่ | ใครเป็น client ใครเป็น server ทำไม PLC ตัดสินใจเองได้แม้ไม่มีจอ และพอร์ต Modbus TCP บนแผงต่อบอร์ดของ Scene คืออะไร | สไลด์ "Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่" · [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) |
 | **a2** รีจิสเตอร์สี่ชนิด | Coil, Discrete input, Input register และ Holding register ต่างกันอย่างไร ชนิดไหนอ่านอย่างเดียว ชนิดไหนเขียนได้ และใช้รหัสฟังก์ชันอะไร | สไลด์ "รีจิสเตอร์สี่ชนิดของ Modbus" · [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) |
 | **a3** ค่าดิบกับหน่วย | ทำไม PLC เก็บ 599 แทน 59.9 % แปลงกลับอย่างไร และทำไมที่อยู่ของรีจิสเตอร์เริ่มนับจาก 0 | สไลด์ "ค่าดิบกับหน่วย และที่อยู่เริ่มจาก 0" · ตาราง REGISTERS ใน [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) |
 | **a4** ค่าไม่สด จอต้องบอก | จอรู้ได้อย่างไรว่า PLC หรือ Eva Kit เงียบไป ทำไมต้องขึ้นว่าข้อมูลขาดแทนการค้างเลขเดิม และคำรับทราบบอกอะไรกับคนภาคสนาม | สไลด์ "ค่าไม่สด จอต้องบอก" และ "ทุกคำสั่งต้องมีคำยืนยัน" · ใบงาน กิจกรรม 4 |
@@ -190,8 +200,8 @@ s06 | กิจกรรม _ | มั่นใจ _/5 | ติด: ____________
 
 | อาการ | ลองทำ |
 |---|---|
-| [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) ขึ้น "ต่อ PLC ไม่ได้" ตอน `SCENE_IP` ว่าง | ถูกต้อง ไฟล์นี้ไม่มี PLC จำลองบนบอร์ดที่มีโมดูล `modbus` ใช้ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) แทน หรือทำเพิ่มเติม A กับ Scene ของโค้ช |
-| จอ Modbus ขึ้น "PLC ไม่ตอบ: เปิด Modbus ใน Scene แล้วหรือยัง" | Scene ที่ล็อกไว้ปิด Modbus จนกว่าเจ้าของจะเปิด ให้โค้ชเปิดให้ และตรวจว่า `PLC_PORT = 5020` ไม่ใช่ 502 |
+| [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) ขึ้น "ต่อ PLC ไม่ได้" ตอน `SCENE_IP` ว่าง | ถูกต้อง ไฟล์นี้ไม่มี PLC จำลองบนบอร์ดที่มีโมดูล `modbus` ใช้ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) แทน หรือทำเพิ่มเติม A กับ Scene ของโค้ช · ใน BENTO Emulator ใส่ `SCENE_IP = "127.0.0.1"` แล้วจะอ่าน PLC จำลองของ Emulator |
+| จอ Modbus ขึ้น "PLC ไม่ตอบ: เปิด Modbus ใน Scene แล้วหรือยัง" | Scene ที่เพิ่งติดตั้งปิดเซิร์ฟเวอร์ Modbus ไว้ เปิดที่ **ตั้งค่า** › **การเชื่อมต่อ** › **ความปลอดภัย** › **การเข้าถึง Modbus** › ช่อง **ระบบ** › สวิตช์ **เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้** · ช่อง **เพิ่มที่อยู่** ต้องมี IP ของ reTerminal · ตรวจว่า `PLC_PORT` ตรงกับช่อง Modbus TCP บนแผงต่อบอร์ด (ไม่ใช่ 502) |
 | จอขึ้น "PLC ตอบผิดพลาด code 2" | อ่านหรือเขียนช่องที่ PLC ไม่มี ตรวจ address ในตาราง `REGISTERS` (ทุกตารางเริ่มนับที่ 0) |
 | Eva ขึ้น "ping ... ไม่ตอบ" | เกิดเฉพาะเมื่อตั้ง `BROKER` เป็นเลข IP (คาบ 8 ขึ้นไป) ตรวจ IP ของโน้ตบุ๊กที่เปิด Scene |
 | Eva ขึ้น "ยังไม่ต่อ Wi-Fi" | แตะการ์ด Wi-Fi Setting บนจอ Eva ต่อวงของห้อง ไม่ต้องใส่ชื่อวงหรือรหัสในโค้ด |

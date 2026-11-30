@@ -30,7 +30,7 @@ except ImportError:          # บอร์ดนี้ไม่มี MQTT: ท
 
 # ---- 1) ตั้งค่า (แก้ได้) ----
 BROKER = "broker.hivemq.com" # broker สาธารณะแบบ Smart Farm (ว่าง = SIM ไม่ต่อใคร)
-BROKER_PORT = 1883           # บอร์ดใช้ 1883 · ตั้งแต่คาบ 8 ใช้ Scene: SCENE_IP พอร์ต 1884
+BROKER_PORT = 1883           # broker สาธารณะใช้ 1883 · ตั้งแต่คาบ 8 ใช้พอร์ตจากแผงต่อบอร์ดของ Scene
 PREFIX = "bento-esi/"              # คำนำหน้าทุก topic ของห้องเรา
 DESK = "00"                  # เลขโต๊ะของฉัน 2 หลัก (ห้ามใช้ชื่อจริงหรือรหัสประจำตัว)
 PING_FIRST = True            # ทดสอบก่อนต่อ เฉพาะ BROKER ที่เป็นเลข IP
@@ -83,8 +83,8 @@ def need_send(now, last_at, call, last_call):
 
 
 def ip_ok():
-    # ทดสอบ IP ก่อน: IP ผิดหรือไม่มีเครื่องนั้น ทำให้ MQTT ค้างนาน
-    if not PING_FIRST or wifi is None:
+    # ทดสอบเลข IP ก่อน: IP ผิดทำให้ MQTT ค้างนาน · ชื่อโฮสต์ไม่ ping (หลายเครื่องไม่ตอบ ping)
+    if not PING_FIRST or wifi is None or not BROKER.replace(".", "").isdigit():
         return True
     try:
         return wifi.ping(BROKER, 2000) >= 0   # -1 = ไม่ตอบ
@@ -166,7 +166,7 @@ def listen():
         if not m:
             return
         try:
-            d = json.loads(m[1])
+            d = json.loads(m[1])  # บอร์ด BENTO: json.loads รับ bytes ได้ (แบบ tiny-tank)
         except ValueError:       # ไม่ใช่ JSON: ข้ามไป
             continue
         if m[0] == T_ACK and isinstance(d, dict):

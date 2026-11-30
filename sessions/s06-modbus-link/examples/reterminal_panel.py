@@ -24,7 +24,7 @@ except ImportError:          # ไม่มีปุ่มจริง: ใช�
 
 # ---- 1) ตั้งค่า (แก้ได้) ----
 BROKER = "broker.hivemq.com" # broker สาธารณะแบบ Smart Farm (ว่าง = SIM ไม่ต่อใคร)
-BROKER_PORT = 1883           # บอร์ดใช้ 1883 · ตั้งแต่คาบ 8 ใช้ Scene: SCENE_IP พอร์ต 1884
+BROKER_PORT = 1883           # broker สาธารณะใช้ 1883 · ตั้งแต่คาบ 8 ใช้พอร์ตจากแผงต่อบอร์ดของ Scene
 PREFIX = "bento-esi/"              # คำนำหน้าทุก topic ของห้องเรา
 DESK = "00"                  # เลขโต๊ะของ Eva Kit ที่จะฟัง (2 หลัก)
 LOW, HIGH = 20, 80           # ต่ำกว่า LOW หรือสูงกว่า HIGH = เตือน
@@ -130,7 +130,7 @@ def listen():
         if not m:
             break
         try:
-            d = json.loads(m[1])
+            d = json.loads(m[1])  # บอร์ด BENTO: json.loads รับ bytes ได้ (แบบ tiny-tank)
         except ValueError:   # ข้อความขาดหรือไม่ใช่ JSON: ข้ามไป
             continue
         if m[0] != T_FIELD or not isinstance(d, dict):

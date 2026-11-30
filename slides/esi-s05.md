@@ -164,7 +164,7 @@ Embedded Systems Integration · คาบ 5 / 14
 <div class="trio anim-in">
 <figure><img src="img/ex/hmi-ambient-dune.webp" alt="จอบรรยากาศเนินทราย มีนาฬิกาตัวใหญ่และประโยคไทยอังกฤษ"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> จอบรรยากาศบน reTerminal พร้อมประโยคของเราเอง</figcaption></figure>
 <figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ ตัวเลขเรียกที่ยังเปิดตัวใหญ่ และป้าย SIM"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> Smart HMI ของสายงานเรา ขึ้นป้าย SIM</figcaption></figure>
-<figure><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้หน้าจอแล้ว Generate ใหม่"><figcaption style="font-size:.74em"><b>กิจกรรม 3–งานรวม</b> แต่งจอใน HMI Studio แล้วตรวจ 13 ข้อ</figcaption></figure>
+<figure><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้หน้าจอแล้วสร้างโค้ดใหม่"><figcaption style="font-size:.74em"><b>กิจกรรม 3–งานรวม</b> แต่งจอใน HMI Studio แล้วตรวจ 13 ข้อ</figcaption></figure>
 </div>
 
 <div class="timeline">
@@ -276,7 +276,7 @@ Embedded Systems Integration · คาบ 5 / 14
 <ul style="font-size:.74em">
 <li>จอ 5 นิ้ว ใช้งานเป็น <b>853x480</b></li>
 <li>ต่อ IDE ด้วย <b>PIN 6 หลัก</b> ผ่าน Wi-Fi ไม่ใช่สาย USB</li>
-<li>MQTT ธรรมดาเท่านั้น · มี Modbus TCP</li>
+<li>MQTT ธรรมดา (เฟิร์มแวร์ 2.3.3 ขึ้นไปต่อ TLS กับ Scene ที่จับคู่แล้ว) · มี Modbus TCP</li>
 </ul>
 </div>
 </div>
@@ -344,8 +344,8 @@ Embedded Systems Integration · คาบ 5 / 14
 </div>
 <div>
 <ol class="steps">
-<li><span><b>Welcome</b> → เลือกการ์ด <b>reTerminal</b> ก่อนเปิดอะไร</span></li>
-<li><span><b>Examples</b> → พิมพ์ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> → เปิด</span></li>
+<li><span><b>Welcome</b> → เลือกการ์ด <b>BENTO RPi (reTerminal)</b> ก่อนเปิดอะไร</span></li>
+<li><span><b>Examples</b> → พิมพ์ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> → กด <b>Open in Python</b></span></li>
 <li><span>กด <b>Compile</b> แล้ว <b>Run on Emulator</b></span></li>
 <li><span>อ่าน Terminal แล้วกด Stop ในแผง Emulator</span></li>
 </ol>
@@ -435,7 +435,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 </div>
 <div>
 <ol class="steps">
-<li><span>Welcome เลือก reTerminal → เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> → Run on Emulator</span></li>
+<li><span>Welcome เลือก reTerminal → เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> → <b>Open in Python</b> → Run on Emulator</span></li>
 <li><span>มองจอ 3 วินาที แล้วหันหน้าหนี</span></li>
 <li><span>ตอบ: ตอนนี้ผลิตกี่ขวดต่อนาที · ปกติไหม · ค่าจริงหรือจำลอง</span></li>
 <li><span>หันกลับมา ชี้วิดเจ็ตที่ตอบแต่ละข้อ</span></li>
@@ -475,7 +475,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a> → Run on Emulator (reTerminal)</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a> → <b>Open in Python</b> → Run on Emulator (reTerminal)</span></li>
 <li><span>ดู 30 วินาที จดว่าตัวเลขไหน <b>อยู่ที่เดิม</b> ตลอด</span></li>
 <li><span>หาแถบล่าง: ป้าย SIM และตัวนับ OK · WARN · ALARM</span></li>
 <li><span>เทียบกับ HUD ในเกม: อะไรคือ "คะแนน" อะไรคือ "ชีวิต"</span></li>
@@ -511,10 +511,10 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 <div class="warn">อย่าให้เห็น PIN ในคลิปประจำสัปดาห์</div>
 </div>
 <div>
-<p><b>เปิด</b> ชั้น <b>จอบรรยากาศ</b> → <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank"><code>hmi-ambient-dune</code></a> (หรือ <code>sky-stars</code> <code>nature-lake</code> <code>city-night</code> <code>season-spring</code>)</p>
+<p><b>เปิด</b> ลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank"><code>hmi-ambient-dune</code></a> → <b>Open in Python</b> (IDE ให้เลือกบอร์ด: การ์ด <b>BENTO RPi (reTerminal)</b>) · ภาพอื่น: <code>sky-stars</code> <code>nature-lake</code> <code>city-night</code> <code>season-spring</code></p>
 <ol class="steps">
 <li><span>Run on Emulator ดูภาพเต็มจอ</span></li>
-<li><span><b>Connect</b> → PIN 6 หลัก → ที่ reTerminal <b>Settings › BENTO IDE</b> พิมพ์ PIN → <b>ใช่</b></span></li>
+<li><span><b>Connect</b> → PIN 6 หลัก → ที่ reTerminal <b>Settings › BENTO IDE</b> ช่อง <b>PIN from BENTO IDE</b> พิมพ์ PIN → IDE ขึ้น <b>ใช่บอร์ดของคุณไหม</b> กด <b>ใช่</b></span></li>
 <li><span><b>Program to Device</b> → "ส่งสำเร็จ 100%"</span></li>
 <li><span>แก้ <code>LINES[1]</code> เป็นประโยคของตัวเอง แล้วส่งใหม่</span></li>
 </ol>
@@ -589,6 +589,7 @@ def put(w, how, v):      # ③ สั่งจอเฉพาะเมื่อ�
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a></div>
 </div>
 <div>
+<p><b>เปิด</b> ลิงก์แถวที่เลือกจากหน้าที่แล้ว → <b>Open in Python</b></p>
 <ol class="steps">
 <li><span>เว้น <code>SCENE_IP = ""</code> ไว้ (วันนี้ยังไม่ต่อ Scene)</span></li>
 <li><span>แก้ <code>CLIENT</code> ให้ลงท้ายเลขโต๊ะ ยาวไม่เกิน 23 ตัว เช่น <code>"bento-care-07"</code></span></li>
@@ -599,7 +600,7 @@ def put(w, how, v):      # ③ สั่งจอเฉพาะเมื่อ�
 </div>
 </div>
 
-<div class="tip">① ขึ้น SIM ถูกแล้วสำหรับวันนี้ อย่าเดา IP ใส่เอง ② <code>CLIENT</code> อยู่ใกล้หัวข้อ <code># ===== BENTO Scene</code> ③ ดูหน้า "เลือกวิดเจ็ตจากคำถาม"</div>
+<div class="tip">① ขึ้น SIM ถูกแล้วสำหรับวันนี้ อย่าเดา IP ใส่เอง ② <code>CLIENT</code> อยู่ใต้หัวข้อ <code># ===== ตั้งค่า =====</code> ③ ดูหน้า "เลือกวิดเจ็ตจากคำถาม"</div>
 
 ---
 
@@ -614,7 +615,8 @@ BROKER = SCENE_IP
 BROKER_PORT = 1884
 PLC_HOST = SCENE_IP
 PLC_PORT = 5020
-PREFIX = "industry/"
+PREFIX = "elder/"
+...                 # ใต้ # ===== ตั้งค่า =====
 CLIENT = "bento-care-07"   # ≤ 23 ตัว ห้ามซ้ำในห้อง
 ```
 
@@ -671,13 +673,13 @@ def sy(v): return v * H // 398
 
 <!-- _class: sec -->
 
-<div class="when">1:35 – 1:50 และ 2:00 – 2:20 · กิจกรรม 3 และ 4</div>
+<div class="when">กิจกรรม 3 (ในช่วง 0:50 – 1:50) และกิจกรรม 4 (2:00 – 2:20)</div>
 
 # BENTO HMI Studio (Beta): คลิกจัดจอแทนพิมพ์ตำแหน่ง
 
 <div class="lead">Studio เขียนโค้ดส่วนหน้าจอให้ ส่วนรับส่งข้อมูลยังเป็นโค้ดของเรา</div>
 
-<div class="flow"><b>Open in<br>HMI Studio</b><i>→</i><b>แก้ใน<br>Inspector</b><i>→</i><b>ชุดสี +<br>กลางวัน/คืน</b><i>→</i><b>Generate<br>→ Editor</b><i>→</i><b>Program<br>to Device</b></div>
+<div class="flow"><b>Open in<br>HMI Studio</b><i>→</i><b>แท็บ<br>ออกแบบ</b><i>→</i><b>สีหลัก<br>ของแอป</b><i>→</i><b>สร้างโค้ด<br>→ ตัวแก้ไข</b><i>→</i><b>Program<br>to Device</b></div>
 
 ---
 
@@ -686,15 +688,16 @@ def sy(v): return v * H // 398
 <div class="cols">
 <div class="c60">
 <div class="shot"><div style="overflow:hidden;border-radius:10px;height:400px;border:1px solid #cfd8dc"><img src="img/guide/ide_first-project_shots_studio-s7.webp" alt="HMI Studio: แผงชั้นซ้าย จอกลาง วงโค้ง ปุ่มเปิด/ปิดปั๊ม แผงคุณสมบัติขวา" style="width:150%;max-width:none;margin:-36px 0 0 -6%;border:0;border-radius:0;filter:none"></div></div>
-<div class="credit">ภาพจาก BENTO IDE · HMI Studio ตอนวางปุ่มบนจอถังน้ำเล็ก (คู่มือ BENTO Scene โปรเจกต์แรก)</div>
+<div class="credit">ภาพจาก BENTO IDE · HMI Studio ตอนวางปุ่มบนจอถังน้ำเล็ก บอร์ด TESAIoT Dev Kit (คู่มือ BENTO Scene โปรเจกต์แรก) · ของเราจะเป็นแถว Smart HMI บอร์ด reTerminal</div>
 </div>
 <div>
 <ul class="anim-in" style="font-size:.8em">
 <li><b>213 แม่แบบ</b> · <b>86</b> มีเลย์เอาต์ reTerminal 853x480</li>
 <li><b>34 ชนิดวิดเจ็ต</b> วางซ้อนเป็นชั้นได้ ชั้นบนสุดทับชั้นล่าง</li>
-<li>ชุดสีที่บอร์ดแสดงตรง และโหมด <b>กลางวัน / กลางคืน</b></li>
-<li><b>เหตุการณ์</b> แบบไม่เขียนโค้ด: ตัวกระตุ้น → การกระทำ</li>
-<li><b>Generate → Editor</b> เขียน <code>main.py</code> ลงตัวแก้ไขของ IDE</li>
+<li>แผงขวาสองแท็บ: <b>ออกแบบ</b> (ข้อความ ตำแหน่งและขนาด สี) และ <b>เหตุการณ์</b></li>
+<li><b>สีหลักของแอป</b> เลือกจากชุดสีที่บอร์ดแสดงได้ตรง</li>
+<li><b>เหตุการณ์</b> แบบไม่เขียนโค้ด: เมื่อแตะ → ให้ป้ายแสดงข้อความ</li>
+<li><b>สร้างโค้ด → ตัวแก้ไข</b> เขียน <code>main.py</code> ลงตัวแก้ไขของ IDE</li>
 </ul>
 <div class="no">แม่แบบ Ambient ไม่มีเลย์เอาต์ reTerminal ใน Studio ให้ใช้แถว Smart HMI</div>
 </div>
@@ -722,12 +725,12 @@ CLIENT = "bento-care-07"      # ของเรา
 while True:                   # ของเรา: ui.poll() ทุกรอบ
 ```
 
-<div class="warn">แก้ด้วยมือระหว่างเครื่องหมาย Generate ครั้งต่อไปจะเขียนทับ</div>
+<div class="warn">แก้ด้วยมือระหว่างเครื่องหมาย การสร้างโค้ดครั้งต่อไปจะเขียนทับ</div>
 
 </div>
 <div class="c45">
 <div class="shot"><img src="img/guide/ide_first-project_shots_studio-s10.webp" alt="Studio เขียนโค้ดลงตัวแก้ไข ด้านขวา Emulator รันจอถังน้ำ" style="max-height:250px"></div>
-<div class="credit">ภาพจาก BENTO IDE · หลัง Generate โค้ดอยู่ในตัวแก้ไข จอรันใน Emulator</div>
+<div class="credit">ภาพจาก BENTO IDE · หลังสร้างโค้ด โค้ดอยู่ในตัวแก้ไข จอรันใน Emulator · ภาพนี้เป็นจอที่ออกแบบเอง (ถังน้ำเล็ก) จึงขึ้น <code>screen start</code> แถว Smart HMI ขึ้น <code>edits start</code></div>
 <div class="think">ค่าที่โปรแกรมเปลี่ยนเองตอนรัน (เวลา ค่าเซนเซอร์ สถานะ) แก้ใน Studio ไม่ได้ ต้องแก้ในโค้ดนอกเครื่องหมาย</div>
 </div>
 </div>
@@ -738,22 +741,22 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 <div class="play">
 <div>
-<div class="shot"><div style="overflow:hidden;border-radius:10px;height:330px;border:1px solid #cfd8dc"><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้ขนาดตัวอักษรในแผงคุณสมบัติ แล้ว Generate ใหม่" style="width:140%;max-width:none;margin:-30px 0 0 -2%;border:0;border-radius:0;filter:none"></div></div>
-<div class="credit">ภาพจาก BENTO IDE · แก้หน้าจอแล้ว Generate ใหม่ (คู่มือ BENTO Scene)</div>
+<div class="shot"><div style="overflow:hidden;border-radius:10px;height:330px;border:1px solid #cfd8dc"><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แผงขวาแท็บออกแบบ หัวข้อตำแหน่งและขนาด และช่องข้อความ" style="width:140%;max-width:none;margin:-30px 0 0 -2%;border:0;border-radius:0;filter:none"></div></div>
+<div class="credit">ภาพจาก BENTO IDE · แท็บ ออกแบบ ของแผงขวา (จอถังน้ำเล็ก บอร์ด TESAIoT Dev Kit · คู่มือ BENTO Scene)</div>
 </div>
 <div>
-<p><b>เปิด</b> แถวเดียวกับกิจกรรม 2 → <b>Open in HMI Studio</b></p>
+<p><b>เปิด</b> ลิงก์แถวเดียวกับกิจกรรม 2 → <b>Open in HMI Studio</b></p>
 <ol class="steps">
-<li><span>ดูว่าบอร์ดของ Studio เป็น <b>reTerminal</b></span></li>
-<li><span>Inspector: แก้ข้อความหัวจอ + ตำแหน่งหรือขนาดของชิ้นหนึ่ง</span></li>
-<li><span>เปลี่ยน <b>สีหลักของแอป</b> 1 สี · สลับ <b>กลางคืน / กลางวัน</b></span></li>
-<li><span><b>Generate → Editor</b> หา <code># &gt;&gt;&gt; HMI Studio: edits start</code> แล้ว Program to Device</span></li>
+<li><span>ชื่อบอร์ดบนแถบบนของ Studio ต้องเป็น <b>reTerminal</b></span></li>
+<li><span>คลิกชิ้นบนจอ → แท็บ <b>ออกแบบ</b>: แก้ช่อง <b>ข้อความ</b> หัวจอ + <b>ตำแหน่งและขนาด</b> ของอีกชิ้น</span></li>
+<li><span>กด Esc (ไม่เลือกชิ้นไหน) → เปลี่ยน <b>สีหลักของแอป</b> 1 สี</span></li>
+<li><span><b>สร้างโค้ด → ตัวแก้ไข</b> (ไม่มีปุ่มนี้ กด <b>Emulator</b>) หา <code># &gt;&gt;&gt; HMI Studio: edits start</code> แล้ว Program to Device</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> reTerminal แสดงสิ่งที่แก้ และชี้บรรทัดเครื่องหมายได้ พร้อมบอกว่าส่วนไหนของใคร</div>
 </div>
 </div>
 
-<div class="tip">① ค่าที่แก้ไม่ได้คือค่าที่โปรแกรมเปลี่ยนเองตอนรัน ② ค้นคำว่า <code>HMI Studio:</code> ③ Studio เตือนบอร์ดไม่ตรง: เลือกบอร์ดใน IDE ให้ตรงก่อน Generate</div>
+<div class="tip">① ค่าที่แก้ไม่ได้คือค่าที่โปรแกรมเปลี่ยนเองตอนรัน ② ค้นคำว่า <code>HMI Studio:</code> ③ Studio บอกว่าบอร์ดไม่ตรง: เลือกบอร์ดใน IDE ให้ตรงก่อนสร้างโค้ด</div>
 
 ---
 
@@ -765,12 +768,12 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
-## เหตุการณ์ใน 3 คลิก: แตะ → ตั้งข้อความ
+## ตั้งเหตุการณ์: แตะปุ่ม → ป้ายเปลี่ยนข้อความ
 
 <div class="cols">
 <div class="c55">
-<div class="shot"><div style="overflow:hidden;border-radius:10px;height:330px;border:1px solid #cfd8dc"><img src="img/guide/ide_first-project_shots_studio-s7.webp" alt="HMI Studio แท็บเหตุการณ์ของปุ่ม: เมื่อแตะ" style="width:175%;max-width:none;margin:-70px 0 0 -73%;border:0;border-radius:0;filter:none"></div></div>
-<div class="credit">ภาพจาก BENTO IDE · เหตุการณ์ของปุ่มในแผงขวา (คู่มือ BENTO Scene)</div>
+<div class="shot"><div style="overflow:hidden;border-radius:10px;height:330px;border:1px solid #cfd8dc"><img src="img/guide/ide_first-project_shots_studio-s7.webp" alt="HMI Studio แท็บเหตุการณ์ของปุ่ม: เมื่อ btn ถูก แตะ ให้ และปุ่มเพิ่มสิ่งที่ทำ" style="width:175%;max-width:none;margin:-70px 0 0 -73%;border:0;border-radius:0;filter:none"></div></div>
+<div class="credit">ภาพจาก BENTO IDE · แท็บ เหตุการณ์ ของปุ่ม (จอถังน้ำเล็ก ปุ่มนี้ตั้งเป็น เรียกฟังก์ชันของฉัน ของเราเลือกป้ายแล้วเลือก แสดงข้อความเป็น · คู่มือ BENTO Scene)</div>
 </div>
 <div>
 <div class="fig">
@@ -784,9 +787,10 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 </svg>
 </div>
 <ol class="steps" style="font-size:.74em;list-style:decimal;padding-left:1.2em">
-<li>เลือกชิ้น <b>ที่มีชื่อ</b> → แท็บ <b>เหตุการณ์</b></li>
-<li>ตัวกระตุ้น <b>เมื่อแตะ</b> → การกระทำ <b>ตั้งข้อความ</b> (หรือ แสดง · ซ่อน · สลับ)</li>
-<li><b>Generate</b> · ทำงานทุกครั้งที่โปรแกรมเรียก <code>ui.poll()</code></li>
+<li>คลิกปุ่ม <b>ที่มีชื่อ</b> → แท็บ <b>เหตุการณ์</b> → <b>+ เมื่อแตะ</b></li>
+<li><b>+ เพิ่มสิ่งที่ทำ</b> (หรือ <b>หรือตั้งเอง</b>) → ช่อง <b>เลือกชิ้น…</b> เลือกป้าย</li>
+<li>เลือก <b>แสดงข้อความเป็น</b> แล้วพิมพ์ข้อความใหม่ (หรือ <b>แสดง/ซ่อน</b>)</li>
+<li><b>สร้างโค้ด → ตัวแก้ไข</b> · ทำงานทุกครั้งที่โปรแกรมเรียก <code>ui.poll()</code></li>
 </ol>
 </div>
 </div>
@@ -798,21 +802,21 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="play">
 <div>
 <div class="shot"><img src="img/guide/ide_first-project_shots_studio-live-on.webp" alt="แตะปุ่มบนจอแล้ว ปั๊มเดิน วงโค้งขึ้น ป้าย LIVE" style="max-height:215px"></div>
-<div class="shot"><img src="img/guide/ide_first-project_shots_studio-s14.webp" alt="Save Project ได้ไฟล์ zip ในโฟลเดอร์ดาวน์โหลด" style="max-height:215px"></div>
-<div class="credit">ภาพจาก BENTO IDE · บน: แตะปุ่มแล้วจอเปลี่ยน · ล่าง: Save Project ได้ .zip</div>
+<div class="shot"><img src="img/guide/ide_first-project_shots_studio-s14.webp" alt="กดบันทึกใน Studio ได้ไฟล์ zip ในโฟลเดอร์ดาวน์โหลด" style="max-height:215px"></div>
+<div class="credit">ภาพจาก BENTO IDE (จอถังน้ำเล็ก) · บน: แตะปุ่มแล้วจอเปลี่ยน · ล่าง: กด บันทึก ใน Studio ได้ .zip ในโฟลเดอร์ Downloads</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>เลือก 1 คำถามจากสมุดกิจกรรม 2 ที่จอยังไม่ตอบ</span></li>
-<li><span>เพิ่มปุ่ม 1 ปุ่ม + ป้าย 1 ชิ้น <b>ตั้งชื่อทั้งคู่</b></span></li>
-<li><span>ปุ่ม → เมื่อแตะ → <b>ตั้งข้อความ</b> ของป้าย → Generate หา <code>added widgets start</code></span></li>
-<li><span>Program to Device แตะบนจอจริง แล้วกด <b>Save Project</b></span></li>
+<li><span><b>วิดเจ็ต</b> → <b>ปุ่ม</b> 1 + <b>ข้อความ</b> 1 · ตั้ง <b>ชื่อตัวแปร</b> ทั้งคู่</span></li>
+<li><span>ปุ่ม → <b>+ เมื่อแตะ</b> → ให้ป้าย <b>แสดงข้อความเป็น</b> … → <b>สร้างโค้ด → ตัวแก้ไข</b> หา <code>added widgets start</code></span></li>
+<li><span>Program to Device แตะบนจอจริง แล้วกด <b>บันทึก</b> ใน Studio</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> แตะบน reTerminal แล้วป้ายเปลี่ยน มีไฟล์ .zip และบอกได้ว่าวิดเจ็ตนี้ตอบคำถามข้อไหน</div>
 </div>
 </div>
 
-<div class="tip">① ชิ้นต้องมีชื่อ ② อย่าวางทับป้ายสถานะหรือมุมซ้ายบน ③ ตั้งชื่อไฟล์ <code>s05_ret-07.zip</code> เก็บไว้ คาบ 6–7 ใช้ต่อ · ห้ามมีรหัสผ่านในโค้ด</div>
+<div class="tip">① ชิ้นต้องมีชื่อ ② อย่าวางทับป้ายสถานะหรือมุมซ้ายบน ③ เปลี่ยนชื่อไฟล์ใน Downloads เป็น <code>s05_ret-&lt;เลขโต๊ะ&gt;.zip</code> เก็บไว้ คาบ 6–7 ใช้ต่อ · ห้ามมีรหัสผ่านในโค้ด</div>
 
 ---
 
@@ -910,7 +914,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 <div class="trio">
 <figure><img src="img/ex/rt-keys-was-pressed.webp" alt="จอ rt-keys-was-pressed ไฟ USR STA_RED STA_GREEN กับปุ่ม F1 F2 F3"><figcaption><b>เพิ่มเติม A ปุ่ม F1</b> รัน <a href="https://ide.bentoedge.com/?example=rt-keys-was-pressed" target="_blank"><code>rt-keys-was-pressed</code></a> กด F1 F2 F3 ดูไฟบนตัว reTerminal · <code>was_pressed()</code> ต่างจาก <code>is_pressed()</code> อย่างไร ทำไมคนใส่ถุงมือชอบปุ่มจริง</figcaption></figure>
-<figure><img src="img/ex/hmi-water-supply-scene-basic.webp" alt="จอโรงผลิตน้ำประปา"><figcaption><b>เพิ่มเติม B จอเดียวกันบน Eva</b> เปลี่ยนบอร์ดเป็น Eva Kit แล้ว Open in HMI Studio อีกครั้ง (800x480) บอก 2 จุดที่เลย์เอาต์ต่าง · ห้ามใช้แถวฟาร์มบน Eva</figcaption></figure>
+<figure><img src="img/ex/hmi-water-supply-scene-basic.webp" alt="จอโรงผลิตน้ำประปา"><figcaption><b>เพิ่มเติม B จอเดียวกันบน Eva</b> ที่ Welcome คลิก <b>PSoC Edge Eval Kit</b> เปิดลิงก์แถวเดิม แล้ว Open in HMI Studio อีกครั้ง (800x480) บอก 2 จุดที่เลย์เอาต์ต่าง · ห้ามใช้แถวฟาร์มบน Eva</figcaption></figure>
 <figure><img src="img/ex/aiot-s04-01-first-widgets.webp" alt="จอ widget ตัวแรก ปุ่มทักทายและลาก่อน"><figcaption><b>เพิ่มเติม C LVGL ด้วยมือ</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets" target="_blank"><code>aiot-s04-01-first-widgets</code></a> (Eva Kit) เพิ่มวิดเจ็ตเอง 1 ชิ้น ชี้บรรทัดสร้าง (ครั้งเดียว) กับบรรทัดอัปเดต (ทุกรอบ)</figcaption></figure>
 </div>
 
@@ -927,7 +931,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 </div>
 <div class="c40">
 <div class="anim-in">
-<p style="font-size:.8em">เปิด <a href="https://ide.bentoedge.com/?example=hmi-environment-air-quality" target="_blank"><code>hmi-environment-air-quality</code></a> บน reTerminal ยังไม่ต่อ Scene = ค่าจำลอง หมุนลูกบิดแทนฝุ่น</p>
+<p style="font-size:.8em">เปิด <a href="https://ide.bentoedge.com/?example=hmi-environment-air-quality" target="_blank"><code>hmi-environment-air-quality</code></a> → <b>Open in Python</b> → Program to Device ลง reTerminal · ยังไม่ต่อ Scene = ค่าจำลอง (SIM) · reTerminal ไม่มีลูกบิด ค่าฝุ่นสุ่มเดินเอง · อยากหมุนเอง: Run on Emulator บอร์ด Eva Kit กด <b>HW</b> หมุน <b>POTEN</b></p>
 <p style="font-size:.8em">AQI ของไทยจาก PM2.5 เฉลี่ย 24 ชม. ตามเกณฑ์กรมควบคุมมลพิษ บอกด้วย <b>สี คำ และคำแนะนำ</b></p>
 <p style="font-size:.8em">แตะปุ่มกลุ่มผู้อ่าน สลับคำแนะนำของคนทั่วไปกับกลุ่มเสี่ยง</p>
 </div>
@@ -973,7 +977,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="cards clipcards anim-in">
 <div class="card" style="background:#124e78"><b>a1 · LVGL: สร้างครั้งเดียว ส่งเฉพาะค่าที่เปลี่ยน</b>ทำไมสร้างวิดเจ็ตครั้งเดียวตอนเริ่ม แล้วในลูปส่งค่าใหม่เฉพาะตอนที่ค่าเปลี่ยน และถ้าสร้างใหม่ทุกรอบจอจะเป็นอย่างไร<span class="where">อ่านที่ สไลด์ "Python สั่ง LVGL วาด: สองลอจิกตัดสินใจในบอร์ดเดียว" · <a href="https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets" target="_blank"><code>aiot-s04-01-first-widgets</code></a></span></div>
 <div class="card" style="background:#6a1b9a"><b>a2 · ui.poll() ทุกรอบ</b>การแตะจอไปรอในคิวของ LVGL อย่างไร ทำไมลืมเรียก ui.poll() แล้วจอดูเหมือนค้าง และทำไม Python มาถามช้า จอก็ตอบช้า<span class="where">อ่านที่ สไลด์ "ถ้า Python มาถามช้า จอจะตอบช้า" · <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a></span></div>
-<div class="card" style="background:#00695c"><b>a3 · บรรทัดเครื่องหมายของ HMI Studio</b>ส่วนไหนใน main.py ที่ Studio เขียนใหม่ทุกครั้งที่กด Generate ส่วนไหนเป็นของเรา และถ้าแก้ผิดฝั่งจะเกิดอะไร<span class="where">อ่านที่ สไลด์ "บรรทัดเครื่องหมาย: Studio ดูแลตรงไหน ของเราตรงไหน" · ใบงาน กิจกรรม 3</span></div>
+<div class="card" style="background:#00695c"><b>a3 · บรรทัดเครื่องหมายของ HMI Studio</b>ส่วนไหนใน main.py ที่ Studio เขียนใหม่ทุกครั้งที่กดสร้างโค้ด ส่วนไหนเป็นของเรา และถ้าแก้ผิดฝั่งจะเกิดอะไร<span class="where">อ่านที่ สไลด์ "บรรทัดเครื่องหมาย: Studio ดูแลตรงไหน ของเราตรงไหน" · ใบงาน กิจกรรม 3</span></div>
 <div class="card" style="background:#bf360c"><b>a4 · จอที่อ่านออกใน 3 วินาที</b>เลือกวิดเจ็ตจากคำถามของคนที่ยืนดูอย่างไร และเลือกอธิบายมาตรฐาน Smart HMI 1 ถึง 2 ข้อว่าช่วยคนหน้างานตรงไหน<span class="where">อ่านที่ สไลด์ "เลือกวิดเจ็ตจากคำถามของคนที่ยืนดู" และ "มาตรฐาน Smart HMI 13 ข้อ"</span></div>
 </div>
 
@@ -988,9 +992,9 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 | อาการ | ลองทำ |
 |---|---|
 | Emulator เป็น 800x480 | หน้า Welcome ยังเป็น Eva Kit ให้เลือก reTerminal แล้วเปิดตัวอย่างใหม่ |
-| reTerminal ไม่รับ PIN | พิมพ์ที่ Settings › BENTO IDE ขอ PIN ใหม่ และอยู่วง Wi-Fi เดียวกัน |
-| Studio เตือนบอร์ดไม่ตรง | เลือกบอร์ดใน IDE ให้ตรงกับ Studio ก่อน Generate |
-| เหตุการณ์ไม่ทำงาน | ชิ้นต้องมีชื่อ กด Generate ใหม่ และลูปต้องเรียก `ui.poll()` |
+| reTerminal ไม่รับ PIN | พิมพ์ที่ Settings › BENTO IDE ช่อง PIN from BENTO IDE ขอ PIN ใหม่ และอยู่วง Wi-Fi เดียวกัน |
+| Studio บอกว่าบอร์ดไม่ตรง | เลือกบอร์ดใน IDE ให้ตรงกับ Studio ก่อนสร้างโค้ด |
+| เหตุการณ์ไม่ทำงาน | ชิ้นต้องมีชื่อ กด สร้างโค้ด → ตัวแก้ไข ใหม่ และลูปต้องเรียก `ui.poll()` |
 | ภาษาไทยถูกตัด / ° เป็นกล่อง | ป้ายละ ≈ 126 ไบต์ ย่อข้อความ และแยก °C เป็นป้ายของตัวเอง |
 
 <div class="no">แก้ระหว่างบรรทัดเครื่องหมายแล้วหาย: ส่วนนั้น Studio ดูแล ย้ายไปแก้ใน Studio หรือนอกเครื่องหมาย</div>
@@ -1067,7 +1071,7 @@ s05 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 
 <div class="goal">
 
-**ก่อนคาบ 6** ส่งคลิป · เก็บ `s05_ret-07.zip` · คำถาม 3 ข้อใน `dt-2-define_th.md`
+**ก่อนคาบ 6** ส่งคลิป · เก็บ `s05_ret-<เลขโต๊ะ>.zip` · คำถาม 3 ข้อใน `dt-2-define_th.md`
 
 </div>
 
