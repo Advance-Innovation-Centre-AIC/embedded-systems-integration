@@ -114,15 +114,15 @@
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-1--%E0%B8%A7%E0%B8%87%E0%B8%88%E0%B8%A3%E0%B9%81%E0%B8%A3%E0%B8%81-bento-emulator-%E0%B8%95%E0%B9%88%E0%B8%AD-bento-scene-%E0%B8%9A%E0%B8%99%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A7%E0%B8%81%E0%B8%B1%E0%B8%99">กิจกรรม 1 · วงจรแรก: BENTO Emulator ต่อ BENTO Scene บนเครื่องเดียวกัน</h2>
 <div class="play">
 <div>
-<div class="shot"><img src="img/guide/bs_board.webp" alt="Scene ถังน้ำเล็ก บอร์ดจำลองต่ออยู่ในแผงต่อบอร์ด การ์ดปั๊ม P-1 เดิน และแถว tiny/pump/state ในแผงข้อความ" style="max-height:400px" /></div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 2 ภาพที่ 6 · แผงต่อบอร์ดซ้ายบนมีบอร์ดจำลองที่ 127.0.0.1</div>
+<div class="shot"><div style="position:relative;width:fit-content;margin:0 auto"><img src="img/course/s00-scene-connect.webp" alt="Scene ถังน้ำเล็ก แผงต่อบอร์ดเปิดวิธีต่อบอร์ดใหม่ เห็น IP 127.0.0.1 ปุ่มคัดลอก พอร์ต MQTT และคำนำหน้า tiny/" style="max-height:400px" /><svg viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:visible"><g fill="none" stroke="#1E78FF" stroke-width="3"><rect vector-effect="non-scaling-stroke" x="180" y="38" width="262" height="52" rx="10" /><rect vector-effect="non-scaling-stroke" x="990" y="42" width="100" height="44" rx="10" /><rect vector-effect="non-scaling-stroke" x="365" y="141" width="104" height="27" rx="10" /><rect vector-effect="non-scaling-stroke" x="26" y="302" width="266" height="240" rx="10" /><rect vector-effect="non-scaling-stroke" x="26" y="548" width="266" height="50" rx="10" /></g><g><circle fill="#1E78FF" cx="170" cy="40" r="22" /><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="170" y="50" font-size="28">1</text><circle fill="#1E78FF" cx="980" cy="44" r="22" /><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="980" y="54" font-size="28">1</text><circle fill="#1E78FF" cx="355" cy="140" r="22" /><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="355" y="150" font-size="28">1</text><circle fill="#1E78FF" cx="18" cy="300" r="22" /><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="18" y="310" font-size="28">2</text><circle fill="#1E78FF" cx="18" cy="573" r="22" /><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="18" y="583" font-size="28">4</text></g></svg></div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.6 · ① ระบบ ถังน้ำเล็ก · แผงช่าง · เครื่องนี้เท่านั้น ② <b>วิธีต่อบอร์ดใหม่</b> ปุ่มคัดลอกอยู่ขวาของ IP ④ ชื่อบอร์ดจำลองขึ้นใต้ <b>บอร์ด</b> · ขั้น ③ ทำใน BENTO IDE · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>Scene: <b>ถังน้ำเล็ก</b> · เปิด <b>แผงช่าง</b> · ใครเชื่อมต่อได้ = <b>เครื่องนี้เท่านั้น</b></span></li>
-<li><span>แผง <b>ต่อบอร์ด</b> → <b>วิธีต่อบอร์ดใหม่</b> → <b>คัดลอก</b> 5 บรรทัด (ที่อยู่ <code>127.0.0.1</code>)</span></li>
-<li><span>IDE: เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> วางทับ 5 บรรทัดบนสุด · <b>Run on Emulator</b></span></li>
-<li><span>Chrome ถาม "Access other apps and services on this device" กด <b>Allow</b> · ป้าย SIM → <b>LIVE</b> · แตะ <b>เปิด/ปิดปั๊ม</b></span></li>
+<li><span>แผง <b>ต่อบอร์ด</b> (ซ้ายบน) กด <b>▸ วิธีต่อบอร์ดใหม่</b> → กดปุ่มคัดลอกขวาของ <code>127.0.0.1</code> ได้ 5 บรรทัด</span></li>
+<li><span><b>BENTO IDE</b>: เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> วางทับ 5 บรรทัดบนสุด · <b>Run on Emulator</b></span></li>
+<li><span>Chrome ถาม "Access other apps and services on this device" กด <b>Allow</b> · ป้าย SIM → <b>LIVE</b> · ชื่อบอร์ดจำลองขึ้นใต้ <b>บอร์ด</b> · แตะ <b>เปิด/ปิดปั๊ม</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ชี้ได้ว่า <code>tiny/tank</code> Scene ส่ง · <code>tiny/pump/cmd</code> บอร์ดส่ง · <code>tiny/pump/state</code> Scene ตอบ และการ์ด P-1 เปลี่ยนตาม</div>
 </div>
