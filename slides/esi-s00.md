@@ -331,7 +331,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <div>
 <div class="shot"><img src="img/course/s00-auto-eva.webp" alt="จอถัง T-1 ปั๊ม P-1 เดินเองหลังน้ำลดถึงเส้นล่าง" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · ไม่มีใครแตะ ปั๊มเปิดเองหลังน้ำลดถึงเส้นล่าง</div>
-<div class="see"><b>ผ่านเมื่อ</b> แท็บ <b>ภารกิจ</b> → <b>เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น</b> → เริ่ม (ตอนปั๊มหยุด) → ผลรวมขึ้น <b>ผ่าน</b><br><span style="font-size:.85em">ข้อ 1 เปิดภายใน 30 วินาทีหลัง 20 % · ข้อ 2 ปิดภายใน 10 วินาทีหลัง 80 % · ข้อ 3 "น้ำไม่ถึง 100 %" ขึ้น <b>เฝ้าดู</b> ไปจนจบเป็นเรื่องปกติ ไม่ต้องทำอะไรเพิ่ม</span></div>
+<div class="see"><b>ผ่านเมื่อ</b> แท็บ <b>ภารกิจ</b> → <b>เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น</b> → เริ่ม (ตอนปั๊มหยุด) → ผลรวมขึ้น <b>ผ่าน</b><span style="display:block;font-size:.85em;margin-top:.3em">ข้อ 1 เปิดปั๊มภายใน 30 วินาทีหลังน้ำลงถึง 20 %<br>ข้อ 2 ปิดปั๊มภายใน 10 วินาทีหลังน้ำถึง 80 %<br>ข้อ 3 น้ำไม่ถึง 100 % ขึ้น <b>เฝ้าดู</b> ไปจนจบ เป็นเรื่องปกติ</span></div>
 <div class="credit">เฉลย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s00-foundation/examples/s00_tiny_tank_auto.py" target="_blank">examples/s00_tiny_tank_auto.py</a> · คัดลอกทั้งไฟล์ต้องวาง 5 บรรทัดของ Scene ทับบนสุดอีกครั้ง</div>
 </div>
 </div>
@@ -476,6 +476,22 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 
 ---
 
+<!-- video:jTeJxQFD8Ak -->
+## ดูวิดีโอ · What is MQTT | MQTT Essentials Part 1
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/jTeJxQFD8Ak" title="What is MQTT | MQTT Essentials Part 1" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>What is MQTT | MQTT Essentials Part 1</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=jTeJxQFD8Ak" target="_blank" rel="noopener">youtube.com/watch?v=jTeJxQFD8Ak</a></p>
+<p><b>ดูอะไร:</b> ดูว่า broker นั่งอยู่ตรงกลาง แล้วผู้ส่งกับผู้รับไม่ต้องรู้จักกันเลย</p>
+<p><b>ดูแล้วตอบ:</b> ถ้าบอร์ดของเราส่งค่าอุณหภูมิขึ้น broker แล้วมีสามแอปอยากอ่าน บอร์ดต้องส่งกี่ครั้ง เพราะอะไร</p>
+</div>
+</div>
+
+---
+
+<!-- /video:jTeJxQFD8Ak -->
+
 ## พื้นฐานที่ 1 · อ่านชื่อ topic จากซ้ายไปขวา
 
 <div class="cols">
@@ -567,6 +583,22 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 
 ---
 
+<!-- video:cj3h3Fb10QY -->
+## ดูวิดีโอ · What is JSON? (Explained in 5 minutes)
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/cj3h3Fb10QY" title="What is JSON? (Explained in 5 minutes)" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>What is JSON? (Explained in 5 minutes)</b><br>ช่อง Hostinger Academy · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=cj3h3Fb10QY" target="_blank" rel="noopener">youtube.com/watch?v=cj3h3Fb10QY</a></p>
+<p><b>ดูอะไร:</b> ดูว่า JSON คือคู่ชื่อกับค่า ที่ทั้งคนและโปรแกรมอ่านได้</p>
+<p><b>ดูแล้วตอบ:</b> ลองเขียนข้อความ JSON หนึ่งก้อนที่บอกชื่ออุปกรณ์ ค่าที่วัด และหน่วย ให้คนอื่นอ่านแล้วเข้าใจทันที</p>
+</div>
+</div>
+
+---
+
+<!-- /video:cj3h3Fb10QY -->
+
 ## ลองเล่น · เปิดข้อความจริงหนึ่งแถว แล้วนับไบต์
 
 <div class="play">
@@ -625,6 +657,22 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 <div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 4 (โทรถามพนักงานคลังสินค้า)</div>
 
 ---
+
+<!-- video:ReTtgzN-Dmc -->
+## ดูวิดีโอ · What is a PLC? (90 sec)
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/ReTtgzN-Dmc" title="What is a PLC? (90 sec)" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>What is a PLC? (90 sec)</b><br>ช่อง RealPars · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=ReTtgzN-Dmc" target="_blank" rel="noopener">youtube.com/watch?v=ReTtgzN-Dmc</a></p>
+<p><b>ดูอะไร:</b> สังเกตวงจร อ่านอินพุต คิด สั่งเอาต์พุต ที่ PLC ทำซ้ำไม่หยุด</p>
+<p><b>ดูแล้วตอบ:</b> PLC ในหน้างานของเราทำหน้าที่อะไร และทำไมโรงงานยังไว้ใจ PLC มากกว่าบอร์ดทดลอง</p>
+</div>
+</div>
+
+---
+
+<!-- /video:ReTtgzN-Dmc -->
 
 ## พื้นฐานที่ 4 · คำขอบอกสี่อย่าง PLC ของ Scene ตอบเจ็ดรหัส
 
@@ -876,43 +924,6 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 ---
 
 <!-- clip:end -->
-
-<!-- videos:begin -->
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (1/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/jTeJxQFD8Ak" title="What is MQTT | MQTT Essentials Part 1" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>What is MQTT | MQTT Essentials Part 1</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=jTeJxQFD8Ak" target="_blank" rel="noopener">youtube.com/watch?v=jTeJxQFD8Ak</a></p>
-<p><b>ดูอะไร:</b> ดูว่า broker นั่งอยู่ตรงกลาง แล้วผู้ส่งกับผู้รับไม่ต้องรู้จักกันเลย</p>
-<p><b>ดูแล้วตอบ:</b> ถ้าบอร์ดของเราส่งค่าอุณหภูมิขึ้น broker แล้วมีสามแอปอยากอ่าน บอร์ดต้องส่งกี่ครั้ง เพราะอะไร</p>
-</div>
-</div>
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/ReTtgzN-Dmc" title="What is a PLC? (90 sec)" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>What is a PLC? (90 sec)</b><br>ช่อง RealPars · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=ReTtgzN-Dmc" target="_blank" rel="noopener">youtube.com/watch?v=ReTtgzN-Dmc</a></p>
-<p><b>ดูอะไร:</b> สังเกตวงจร อ่านอินพุต คิด สั่งเอาต์พุต ที่ PLC ทำซ้ำไม่หยุด</p>
-<p><b>ดูแล้วตอบ:</b> PLC ในหน้างานของเราทำหน้าที่อะไร และทำไมโรงงานยังไว้ใจ PLC มากกว่าบอร์ดทดลอง</p>
-</div>
-</div>
-
----
-
-## ดูเพิ่ม: วิดีโอสั้นช่วยให้เห็นภาพ (2/2)
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/cj3h3Fb10QY" title="What is JSON? (Explained in 5 minutes)" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>What is JSON? (Explained in 5 minutes)</b><br>ช่อง Hostinger Academy · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=cj3h3Fb10QY" target="_blank" rel="noopener">youtube.com/watch?v=cj3h3Fb10QY</a></p>
-<p><b>ดูอะไร:</b> ดูว่า JSON คือคู่ชื่อกับค่า ที่ทั้งคนและโปรแกรมอ่านได้</p>
-<p><b>ดูแล้วตอบ:</b> ลองเขียนข้อความ JSON หนึ่งก้อนที่บอกชื่ออุปกรณ์ ค่าที่วัด และหน่วย ให้คนอื่นอ่านแล้วเข้าใจทันที</p>
-</div>
-</div>
-
----
-
-<!-- videos:end -->
 
 ## สรุปท้ายคาบ (5 นาที)
 
