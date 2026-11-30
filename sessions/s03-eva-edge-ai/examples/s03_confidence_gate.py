@@ -1,5 +1,5 @@
 # s03_confidence_gate.py - ประตูความมั่นใจ: AI ในบอร์ดตอบได้สามแบบ ใช่ / ไม่แน่ใจ / ไม่ใช่
-# คาบ 03 · ด่าน 3 และด่านบอส · Embedded Systems Integration
+# คาบ 03 · กิจกรรม 3 และงานรวม · Embedded Systems Integration
 #
 # ใช้กับ    : Eva Kit (บน BENTO Emulator ใช้โมเดลจำลองของ BENTO Emulator)
 # ทำอะไร    : หาโมเดล Edge AI ในบอร์ดจากชื่อ เริ่มโมเดล อ่านผลทุก 100 ms

@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -149,7 +149,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 ![bg right:44% vertical contain](img/guide/m_tiny_06_run_a_fault_th_dark.webp)
 ![bg contain](img/guide/rb_reterminal_local_08.webp)
 
-# คาบ 08 ลงสนามจริง: เป็นผู้ใช้ BENTO Scene
+# คาบ 08 ลงมือจริง: เป็นผู้ใช้ BENTO Scene
 
 ## ดูหน้างานก่อน แล้วค่อยต่อบอร์ด
 
@@ -164,20 +164,20 @@ Embedded Systems Integration · คาบ 8 / 14
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/guide/m_tiny_06_run_a_fault_th_dark.webp" alt="BENTO Scene ระบบถังน้ำเล็ก เหตุปั๊มค้างกำลังทำงาน ปุ่มเหตุเป็นสีแดง"><figcaption style="font-size:.74em"><b>ด่าน 1–2</b> เปิดหน้างานของสายตัวเอง เล่นเหตุขัดข้องแล้วรีเซ็ต</figcaption></figure>
-<figure><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจของ Scene ขึ้นว่าผ่านครบทุกข้อ"><figcaption style="font-size:.74em"><b>ด่าน 3</b> อ่านโจทย์ของกรรมการ: ภารกิจที่ Scene ตรวจให้</figcaption></figure>
-<figure><img src="img/guide/rb_reterminal_local_08.webp" alt="จอ reTerminal ขึ้นป้าย LIVE BENTO Scene"><figcaption style="font-size:.74em"><b>ด่าน 4 + บอส</b> reTerminal จับคู่กับ Scene แล้วขึ้น LIVE</figcaption></figure>
+<figure><img src="img/guide/m_tiny_06_run_a_fault_th_dark.webp" alt="BENTO Scene ระบบถังน้ำเล็ก เหตุปั๊มค้างกำลังทำงาน ปุ่มเหตุเป็นสีแดง"><figcaption style="font-size:.74em"><b>กิจกรรม 1–2</b> เปิดหน้างานของสายตัวเอง เล่นเหตุขัดข้องแล้วรีเซ็ต</figcaption></figure>
+<figure><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจของ Scene ขึ้นว่าผ่านครบทุกข้อ"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> อ่านโจทย์ของกรรมการ: ภารกิจที่ Scene ตรวจให้</figcaption></figure>
+<figure><img src="img/guide/rb_reterminal_local_08.webp" alt="จอ reTerminal ขึ้นป้าย LIVE BENTO Scene"><figcaption style="font-size:.74em"><b>กิจกรรม 4 + งานรวม</b> reTerminal จับคู่กับ Scene แล้วขึ้น LIVE</figcaption></figure>
 </div>
 
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>+ ถามสด</div>
 <div style="flex:30;background:#5e35b1"><b>0:20</b>โค้ชสาธิต<br>ปูพื้น + ลองเล่น</div>
-<div style="flex:45;background:#1e88e5"><b>0:50</b>ด่าน 1–2<br>เปิด · เล่นเหตุ</div>
+<div style="flex:45;background:#1e88e5"><b>0:50</b>กิจกรรม 1–2<br>เปิด · เล่นเหตุ</div>
 <div style="flex:10;background:#ff9f1c"><b>1:35</b>พัก</div>
-<div style="flex:35;background:#00897b"><b>1:45</b>ด่าน 3–4<br>ภารกิจ · จับคู่</div>
-<div style="flex:15;background:#c62828"><b>2:20</b>ด่านบอส<br>LIVE</div>
+<div style="flex:35;background:#00897b"><b>1:45</b>กิจกรรม 3–4<br>ภารกิจ · จับคู่</div>
+<div style="flex:15;background:#c62828"><b>2:20</b>งานรวม<br>LIVE</div>
 <div style="flex:10;background:#f9a825"><b>2:35</b>DT</div>
-<div style="flex:15;background:#37474f"><b>2:45</b>สรุป<br>หลังเกม</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>สรุป<br>ท้ายคาบ</div>
 </div>
 
 <div class="credit">ภาพจาก BENTO Scene และจอ reTerminal · คู่มือ BENTO Scene · ใบงาน sessions/s08-scene-user/README.md</div>
@@ -188,7 +188,7 @@ Embedded Systems Integration · คาบ 8 / 14
 
 <div class="trio anim-in">
 <figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic ป้าย SIM ยังไม่ต่อ Scene"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็ขึ้นป้าย SIM</figcaption></figure>
-<figure><img src="img/guide/farm_main_tech.webp" alt="หน้าต่าง BENTO Scene ระบบฟาร์มผัก เปิดแผงช่างครบ"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ปุ่มและแผงของ Scene" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/guide/farm_main_tech.webp" alt="หน้าต่าง BENTO Scene ระบบฟาร์มผัก เปิดแผงช่างครบ"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ปุ่มและแผงของ Scene" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/guide/rb_reterminal_local_08.webp" alt="จอ reTerminal ขึ้น LIVE"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: จอ reTerminal ขึ้น LIVE (ภาพนี้คือระบบสภาพอากาศ ของคุณเป็นจอของสายตัวเอง)</figcaption></figure>
 </div>
 
@@ -352,7 +352,7 @@ Scene ไม่สั่งเครื่องเอง **บอร์ดข�
 <g opacity="0"><animateMotion dur="5s" repeatCount="indefinite" path="M260 258 L260 214" keyPoints="0;0;1;1" keyTimes="0;0.150;0.400;1" calcMode="linear"/><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.140;0.150;0.550;0.560;1"/><circle r="9" fill="#78909c"/></g>
 <g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.400;0.410;0.700;0.710;1"/><text x="260" y="236" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="middle">เข้าไม่ได้</text></g>
 <rect x="385" y="10" width="330" height="330" rx="16" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
-<text x="550" y="44" font-size="21" font-weight="700" fill="#1565c0" text-anchor="middle">แชร์ · เฉพาะที่จับคู่</text><text x="550" y="68" font-size="14" fill="#37474f" text-anchor="middle">ด่าน 4 วันนี้</text>
+<text x="550" y="44" font-size="21" font-weight="700" fill="#1565c0" text-anchor="middle">แชร์ · เฉพาะที่จับคู่</text><text x="550" y="68" font-size="14" fill="#37474f" text-anchor="middle">กิจกรรม 4 วันนี้</text>
 <rect x="495" y="84" width="110" height="64" rx="6" fill="#37474f"/><rect x="503" y="91" width="94" height="48" rx="3" fill="#5e35b1"/><text x="550" y="121" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Scene</text><path d="M482 152 h136 l-9 9 h-118z" fill="#546e7a"/>
 <path d="M415 205 H685" stroke="#1565c0" stroke-width="7" stroke-dasharray="18 8"/>
 <rect x="443" y="262" width="64" height="40" rx="6" fill="#fff" stroke="#455a64" stroke-width="2"/><rect x="453" y="270" width="44" height="18" rx="2" fill="#0d1117"/><text x="475" y="324" font-size="14" fill="#37474f" text-anchor="middle">จับคู่แล้ว</text>
@@ -391,7 +391,7 @@ Scene ที่เพิ่งติดตั้งรับเฉพาะเ�
 <li><span>ดูช่อง <b>IP เครื่องนี้</b> ถ้าเป็น <code>127.0.0.1</code> บอร์ดในวงยังต่อไม่ได้</span></li>
 <li><span>กดป้าย <b>เครื่องนี้เท่านั้น</b> อ่านแผ่น <b>แชร์และจับคู่</b> แล้วกด Esc (ยังไม่ต้องตั้งรหัส)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ตอนนี้ Scene รับเฉพาะเครื่องนี้ ซึ่งปลอดภัยแล้ว ด่าน 4 เราค่อยแชร์แบบ "เฉพาะที่จับคู่"</div>
+<div class="see"><b>ควรเห็น</b> ตอนนี้ Scene รับเฉพาะเครื่องนี้ ซึ่งปลอดภัยแล้ว กิจกรรม 4 เราค่อยแชร์แบบ "เฉพาะที่จับคู่"</div>
 <div class="warn">ใช้ Scene บนเครือข่ายห้องแล็บเท่านั้น อย่าเปิดพอร์ตของ Scene ออกอินเทอร์เน็ต</div>
 </div>
 </div>
@@ -630,13 +630,13 @@ def send():           # ส่งสถานะไป Scene
 
 <!-- _class: sec -->
 
-<div class="when">0:50 – 2:20 · ลงสนาม ด่าน 1 → 4 → บอส</div>
+<div class="when">0:50 – 2:20 · ลงมือ กิจกรรม 1 → 4 → งานรวม</div>
 
-# ด่านของวันนี้
+# กิจกรรมของวันนี้
 
-<div class="lead">ทำคนเดียวได้ทุกด่าน ติดเกิน 5 นาทีให้ไล่คำใบ้ทีละขั้นในใบงาน</div>
+<div class="lead">ทำคนเดียวได้ทุกกิจกรรม ติดเกิน 5 นาทีให้ไล่คำใบ้ทีละขั้นในใบงาน</div>
 
-<div class="flow"><b>ด่าน 1<br>เปิดหน้างาน</b><i>→</i><b>ด่าน 2<br>ทำให้เสีย</b><i>→</i><b>ด่าน 3<br>อ่านภารกิจ</b><i>→</i><b>ด่าน 4<br>จับคู่ reTerminal</b><i>→</i><b>บอส<br>LIVE</b></div>
+<div class="flow"><b>กิจกรรม 1<br>เปิดหน้างาน</b><i>→</i><b>กิจกรรม 2<br>ทำให้เสีย</b><i>→</i><b>กิจกรรม 3<br>อ่านภารกิจ</b><i>→</i><b>กิจกรรม 4<br>จับคู่ reTerminal</b><i>→</i><b>งานรวม<br>LIVE</b></div>
 
 <div class="budget"><span>ชื่อบอร์ด <b>ret-&lt;เลขโต๊ะ&gt;</b> · <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>ใบงาน <b>sessions/s08-scene-user/</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
@@ -644,7 +644,7 @@ def send():           # ส่งสถานะไป Scene
 
 ## สายของฉัน: วันนี้เปิดระบบไหน รันตัวอย่างไหน
 
-| หน้างาน | สาย · ระบบใน Scene | <span class="dev ret">reTerminal</span> (บอส) | <span class="dev eva">Eva Kit</span> (ลับ) |
+| หน้างาน | สาย · ระบบใน Scene | <span class="dev ret">reTerminal</span> (งานรวม) | <span class="dev eva">Eva Kit</span> (ลับ) |
 |---|---|---|---|
 | <img src="img/guide/w7_30_track_factory.webp" alt="ระบบส่วนเครื่องจักรโรงงานใน Scene" style="height:56px;filter:none"> | โรงงาน `industry/` `machine_control/` | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) · [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) | [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) · [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) |
 | <img src="img/guide/w7_31_track_farm.webp" alt="ระบบฟาร์มผักใน Scene" style="height:56px;filter:none"> | ฟาร์ม `farm/` | [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) | [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) (ไม่ต่อ Scene) |
@@ -652,11 +652,11 @@ def send():           # ส่งสถานะไป Scene
 | <img src="img/guide/w7_32_track_home.webp" alt="ระบบบ้านโซลาร์และแบตเตอรี่ใน Scene" style="height:56px;filter:none"> | อาคาร `building/` `energy/` `city/` `environment/` `dc/` | `hmi-<ชุด>-scene-basic` ของระบบนั้น | ตัวเดียวกัน |
 | <img src="img/guide/w7_35_track_shop.webp" alt="ระบบศูนย์กระจายสินค้าใน Scene" style="height:56px;filter:none"> | คลัง/ร้าน `logistics/` `security/` `pos/` `fuelstation/` | `hmi-<ชุด>-scene-basic` ของระบบนั้น | ตัวเดียวกัน |
 
-<div class="no">ไม่ใช้ทำด่าน: <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-mid" target="_blank"><code>hmi-industry-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-weather-scene-basic" target="_blank"><code>hmi-weather-scene-basic</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-pet-scene-basic" target="_blank"><code>hmi-pet-scene-basic</code></a> · ชุดฟาร์มบน Eva Kit · <a href="https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic" target="_blank"><code>hmi-healthcare-scene-basic</code></a> บน Eva Kit</div>
+<div class="no">ไม่ใช้ทำกิจกรรม: <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-mid" target="_blank"><code>hmi-industry-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-weather-scene-basic" target="_blank"><code>hmi-weather-scene-basic</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-pet-scene-basic" target="_blank"><code>hmi-pet-scene-basic</code></a> · ชุดฟาร์มบน Eva Kit · <a href="https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic" target="_blank"><code>hmi-healthcare-scene-basic</code></a> บน Eva Kit</div>
 
 ---
 
-## ด่าน 1 อุ่นเครื่อง · เปิดหน้างานของฉัน
+## กิจกรรม 1 อุ่นเครื่อง · เปิดหน้างานของฉัน
 
 <div class="play">
 <div>
@@ -678,7 +678,7 @@ def send():           # ส่งสถานะไป Scene
 
 ---
 
-## ด่าน 2 ทำให้หน้างานเสีย · เล่นเหตุแล้วรีเซ็ต
+## กิจกรรม 2 ทำให้หน้างานเสีย · เล่นเหตุแล้วรีเซ็ต
 
 <div class="play">
 <div>
@@ -700,7 +700,7 @@ def send():           # ส่งสถานะไป Scene
 
 ---
 
-## ด่าน 3 อ่านโจทย์ของกรรมการ · ภารกิจ
+## กิจกรรม 3 อ่านโจทย์ของกรรมการ · ภารกิจ
 
 <div class="play">
 <div>
@@ -722,7 +722,7 @@ def send():           # ส่งสถานะไป Scene
 
 ---
 
-## ด่าน 4 พาจอหน้างานเข้าระบบ · จับคู่ reTerminal
+## กิจกรรม 4 พาจอหน้างานเข้าระบบ · จับคู่ reTerminal
 
 <div class="play">
 <div>
@@ -744,7 +744,7 @@ def send():           # ส่งสถานะไป Scene
 
 ---
 
-## ด่านบอส (ระดับ 5) · จอหน้างานของฉันขึ้น LIVE
+## งานรวม (ระดับ 5) · จอหน้างานของฉันขึ้น LIVE
 
 <div class="play">
 <div>
@@ -758,7 +758,7 @@ def send():           # ส่งสถานะไป Scene
 <li><span>วาง 5 บรรทัดจากแผงต่อบอร์ดทับหัวไฟล์ (ไม่แก้ <code>mqtt.connect</code>)</span></li>
 <li><span><b>Program to Device</b> ลง reTerminal รอ <b>SIM → LIVE</b></span></li>
 <li><span>แตะ <b>ส่งสถานะ</b> → แผงข้อความ ตัวกรอง <b>บอร์ด</b></span></li>
-<li><span>เล่นเหตุจากด่าน 2 ดูว่าจอเปลี่ยนตามไหม แล้วรีเซ็ต</span></li>
+<li><span>เล่นเหตุจากกิจกรรม 2 ดูว่าจอเปลี่ยนตามไหม แล้วรีเซ็ต</span></li>
 </ol>
 <div class="boss"><b>ผ่านเมื่อ (โค้ชเห็นครบ 3):</b> ป้าย LIVE บนจอ · ชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> ในแผงต่อบอร์ด · แถว <code>gateway/status</code> ที่มาจากบอร์ด</div>
 </div>
@@ -777,7 +777,7 @@ def send():           # ส่งสถานะไป Scene
 </div>
 <div>
 <div style="overflow:hidden;width:508px;height:186px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อ" style="display:block;max-width:none;width:1200px;margin:-640px 0 0 -680px;filter:none"></div>
-<div class="quest"><b class="lv">ลับ 2</b> <span class="dev scene">Scene</span> ให้กรรมการตัดสิน · กด เริ่ม ภารกิจจากด่าน 3 ตอน reTerminal LIVE แล้วบอกได้ว่าตัวอย่าง basic ขาดคำเตือนอะไร</div>
+<div class="quest"><b class="lv">ลับ 2</b> <span class="dev scene">Scene</span> ให้กรรมการตัดสิน · กด เริ่ม ภารกิจจากกิจกรรม 3 ตอน reTerminal LIVE แล้วบอกได้ว่าตัวอย่าง basic ขาดคำเตือนอะไร</div>
 <div class="quest"><b class="lv">ลับ 3</b> ตั้ง ×10 ดูการ์ดกับภารกิจเปลี่ยนอย่างไร เขียน 1 ประโยคว่าทำไมคู่มือให้ตรวจที่ ×1</div>
 </div>
 </div>
@@ -793,7 +793,7 @@ def send():           # ส่งสถานะไป Scene
 
 | อาการ | ลองทำ |
 |---|---|
-| IP เครื่องนี้ = `127.0.0.1` | ยังไม่แชร์ → ด่าน 4 ข้อ 1 |
+| IP เครื่องนี้ = `127.0.0.1` | ยังไม่แชร์ → กิจกรรม 4 ข้อ 1 |
 | ค้าง SIM | 5 บรรทัดยังเก่า · Scene ไม่แชร์ · Wi-Fi คนละวง |
 | แตะส่งสถานะแล้วหลุด | จับคู่เป็นผู้อ่านอย่างเดียว / ไม่ติ๊กหัวข้อ → จับคู่ใหม่ |
 | เปลี่ยนระบบแล้วบอร์ดเงียบ | คำนำหน้าหัวข้อเปลี่ยน → คัดลอก 5 บรรทัดใหม่ |
@@ -893,10 +893,10 @@ def send():           # ส่งสถานะไป Scene
 
 <!-- videos:end -->
 
-## สรุปหลังเกม (5 นาที)
+## สรุปท้ายคาบ (5 นาที)
 
 ```
-s08 | ด่าน _/5 | มั่นใจ _/5 | สาย ____ ระบบ ____ | ติด: ________ | คาบหน้าจะลอง: ________
+s08 | กิจกรรม _/5 | มั่นใจ _/5 | สาย ____ ระบบ ____ | ติด: ________ | คาบหน้าจะลอง: ________
 ```
 
 <div class="cols">

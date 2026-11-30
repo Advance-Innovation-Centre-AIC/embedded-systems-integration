@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -677,7 +677,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 <div style="flex:1;background:#ef6c00"><b>คาบ 4</b>MQTT MQTTs</div>
 <div style="flex:1;background:#546e7a"><b>คาบ 5</b>HMI Studio</div>
 <div style="flex:1;background:#124e78"><b>คาบ 6</b>Modbus TCP</div>
-<div style="flex:1;background:#5e35b1"><b>คาบ 8</b>ลงสนาม Scene</div>
+<div style="flex:1;background:#5e35b1"><b>คาบ 8</b>ลงมือ Scene</div>
 </div>
 
 <div class="goal">เจอคำไหนในคาบหน้าแล้วนึกไม่ออก กลับมาเปิดหน้า "ภาพใหญ่ในภาพเดียว" ของคาบนี้ได้เสมอ</div>
@@ -757,7 +757,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 <!-- videos:end -->
 
-## สรุปหลังเกม (5 นาที)
+## สรุปท้ายคาบ (5 นาที)
 
 <div class="cols">
 <div>

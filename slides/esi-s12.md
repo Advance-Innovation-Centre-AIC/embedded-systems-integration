@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -162,18 +162,18 @@ Embedded Systems Integration · คาบ 12 / 14 · Design Thinking ขั้�
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ reTerminal ห้องเย็นบางนา-ตราด อุณหภูมิห้องแช่แข็ง -23.0"><figcaption style="font-size:.74em"><b>ด่าน 1</b> ค่าเดียวกันครบ 4 ชิ้น และคำสั่งกลับ 1 คำสั่ง</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายซ้ายเชื่อทันที ป้ายขวายืนยัน 3 รอบ"><figcaption style="font-size:.74em"><b>ด่าน 2</b> ค่ากระโดดวูบเดียว จอไม่เตือน</figcaption></figure>
-<figure><img src="img/course/app-acked.webp" alt="มือถือบอกว่าบอร์ดรับคำสั่งแล้ว"><figcaption style="font-size:.74em"><b>ด่าน 3–4</b> คนอื่นลองงานจริง 3 งาน เช่น รับทราบจากมือถือ</figcaption></figure>
+<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ reTerminal ห้องเย็นบางนา-ตราด อุณหภูมิห้องแช่แข็ง -23.0"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> ค่าเดียวกันครบ 4 ชิ้น และคำสั่งกลับ 1 คำสั่ง</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายซ้ายเชื่อทันที ป้ายขวายืนยัน 3 รอบ"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> ค่ากระโดดวูบเดียว จอไม่เตือน</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="มือถือบอกว่าบอร์ดรับคำสั่งแล้ว"><figcaption style="font-size:.74em"><b>กิจกรรม 3–4</b> คนอื่นลองงานจริง 3 งาน เช่น รับทราบจากมือถือ</figcaption></figure>
 </div>
 
 <div class="timeline">
 <div style="flex:20;background:#8e24aa"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
 <div style="flex:30;background:#1aa39a"><b>0:20</b>โค้ชสาธิต<br>ทดสอบกับผู้ใช้สด</div>
-<div style="flex:50;background:#124e78"><b>0:50</b>ด่าน 1–2<br>สปรินต์ระดับ 1</div>
+<div style="flex:50;background:#124e78"><b>0:50</b>กิจกรรม 1–2<br>สปรินต์ระดับ 1</div>
 <div style="flex:10;background:#ff9f1c"><b>1:40</b>พัก</div>
-<div style="flex:30;background:#1e88e5"><b>1:50</b>ด่าน 3–4<br>ทดสอบจริง</div>
-<div style="flex:25;background:#c62828"><b>2:20</b>บอส<br>แก้ + ทดสอบซ้ำ</div>
+<div style="flex:30;background:#1e88e5"><b>1:50</b>กิจกรรม 3–4<br>ทดสอบจริง</div>
+<div style="flex:25;background:#c62828"><b>2:20</b>งานรวม<br>แก้ + ทดสอบซ้ำ</div>
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
@@ -192,7 +192,7 @@ Embedded Systems Integration · คาบ 12 / 14 · Design Thinking ขั้�
 <text x="200" y="146" font-size="16" fill="#37474f" text-anchor="middle">ทดสอบ MVP</text><text x="200" y="168" font-size="16" fill="#37474f" text-anchor="middle">ไม่ได้ทดสอบคน</text>
 <g><animateMotion dur="6s" repeatCount="indefinite" path="M200 55 A95 95 0 1 1 199.9 55"/><circle r="9" fill="#f9a825"/></g>
 </svg>
-<figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ทดสอบกับผู้ใช้" ก่อน แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ทดสอบกับผู้ใช้" ก่อน แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นที่อาสาสมัครจะลองวันนี้"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอนี้ตอบคำถามอะไรให้คนหน้างาน ตอบให้ได้ในแวบเดียว</figcaption></figure>
 </div>
 
@@ -287,7 +287,7 @@ Embedded Systems Integration · คาบ 12 / 14 · Design Thinking ขั้�
 
 IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่อน · ระหว่างนั้นใส่ `SCENE_IP = ""` ให้จอรันโหมด SIM ไปก่อน
 
-<div class="credit">ลำดับจากใบงานคาบ 12 คำใบ้ทีละขั้นด่าน 1</div>
+<div class="credit">ลำดับจากใบงานคาบ 12 คำใบ้ทีละขั้นกิจกรรม 1</div>
 
 ---
 
@@ -457,11 +457,11 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 
 <!-- _class: sec -->
 
-<div class="when">0:50 – 2:20 · ลงสนาม (พัก 10 นาทีตอน 1:40)</div>
+<div class="when">0:50 – 2:20 · ลงมือ (พัก 10 นาทีตอน 1:40)</div>
 
-# ด่านของวันนี้
+# กิจกรรมของวันนี้
 
-<div class="flow"><b>ด่าน 1<br>เช็กลิสต์ระดับ 1</b><i>→</i><b>ด่าน 2<br>กันเตือนผิด</b><i>→</i><b>ด่าน 3<br>สคริปต์ 3 งาน</b><i>→</i><b>ด่าน 4<br>ทดสอบจริง</b><i>→</i><b>บอส<br>แก้ + ทดสอบซ้ำ</b></div>
+<div class="flow"><b>กิจกรรม 1<br>เช็กลิสต์ระดับ 1</b><i>→</i><b>กิจกรรม 2<br>กันเตือนผิด</b><i>→</i><b>กิจกรรม 3<br>สคริปต์ 3 งาน</b><i>→</i><b>กิจกรรม 4<br>ทดสอบจริง</b><i>→</i><b>งานรวม<br>แก้ + ทดสอบซ้ำ</b></div>
 
 <div class="budget"><span>เซฟสำเนา <b>v_ok</b> ก่อนแก้</span><span>หัวไฟล์: <b>ของที่ฉันทำเอง</b></span><span>ใบงาน <b>dt-5-test_th.md</b></span></div>
 
@@ -469,7 +469,7 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 
 ---
 
-## ด่าน 1 อุ่นเครื่อง · เช็กลิสต์ระดับ 1
+## กิจกรรม 1 อุ่นเครื่อง · เช็กลิสต์ระดับ 1
 
 <div class="play">
 <div>
@@ -509,7 +509,7 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 
 ---
 
-## ด่าน 2 กันเตือนผิด · ยืนยัน N รอบ
+## กิจกรรม 2 กันเตือนผิด · ยืนยัน N รอบ
 
 <div class="play">
 <div>
@@ -542,7 +542,7 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 
 ---
 
-## ด่าน 3 สคริปต์ทดสอบ 3 งาน · ภาษาของผู้ใช้
+## กิจกรรม 3 สคริปต์ทดสอบ 3 งาน · ภาษาของผู้ใช้
 
 <div class="play">
 <div>
@@ -567,7 +567,7 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 
 ---
 
-## ด่าน 4 ทดสอบจริงกับผู้ใช้ 1 คน
+## กิจกรรม 4 ทดสอบจริงกับผู้ใช้ 1 คน
 
 <div class="play">
 <div>
@@ -592,9 +592,9 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 
 <!-- _class: sec -->
 
-<div class="when">2:20 – 2:45 · ด่านบอส (ระดับ 5)</div>
+<div class="when">2:20 – 2:45 · งานรวม (ระดับ 5)</div>
 
-# ด่านบอส · แก้ 1 จุด แล้วทดสอบซ้ำ
+# งานรวม · แก้ 1 จุด แล้วทดสอบซ้ำ
 
 <div class="flow"><b>เห็นอะไร<br>ข้อเท็จจริง</b><i>→</i><b>แปลว่าอะไร<br>ตีความ</b><i>→</i><b>จะแก้อะไร<br>1 จุด</b><i>→</i><b>ทดสอบซ้ำ<br>จับเวลา</b></div>
 
@@ -602,7 +602,7 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 
 ---
 
-## บอส: แยกสิ่งที่เห็น ออกจากการตีความ
+## งานรวม: แยกสิ่งที่เห็น ออกจากการตีความ
 
 <div class="cols">
 <div class="c55">
@@ -747,11 +747,11 @@ IP ผิดทำให้ MQTT ค้างนาน ทดสอบ IP ก่
 
 <!-- _class: sec -->
 
-<div class="when">2:45 – 3:00 · สรุปหลังเกม</div>
+<div class="when">2:45 – 3:00 · สรุปท้ายคาบ</div>
 
-# สรุปหลังเกม
+# สรุปท้ายคาบ
 
-<div class="budget"><span>ด่านที่ผ่าน <b>0–5</b></span><span>ความมั่นใจ <b>1–5</b></span><span>ผู้ใช้สอนอะไรเรา <b>1 ประโยค</b></span><span>คาบหน้าจะทำให้อะไร <b>เสถียรขึ้น</b></span></div>
+<div class="budget"><span>กิจกรรมที่ผ่าน <b>0–5</b></span><span>ความมั่นใจ <b>1–5</b></span><span>ผู้ใช้สอนอะไรเรา <b>1 ประโยค</b></span><span>คาบหน้าจะทำให้อะไร <b>เสถียรขึ้น</b></span></div>
 
 <ul class="anim-in" style="font-size:.9em">
 <li>MVP ระดับ 1 คือ <b>ค่าเดียวกันครบ 4 ชิ้น</b> และคำสั่งกลับ 1 คำสั่ง</li>

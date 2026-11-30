@@ -11,7 +11,7 @@
 #             ให้เห็นผลในห้อง ค่าทันทีกระโดดได้ ค่าเฉลี่ยตามช้ากว่า
 # แบบโค้ดที่ลอกมา (Explorer id):
 #             ช่วงฝุ่นและสูตรเทียบเชิงเส้น       <- hmi-environment-air-quality
-#             โครงไฟล์ ไฟตามสถานะ หลาย timer     <- s02_field_watch.py (ด่านบอส)
+#             โครงไฟล์ ไฟตามสถานะ หลาย timer     <- s02_field_watch.py (งานรวม)
 #             ลูกบิดตั้งค่า                     <- aiot-s05-03-pot-setpoint-deadband
 
 import time, json, ui, lcd, gpio, sensors

@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -162,19 +162,19 @@ Embedded Systems Integration · คาบ 5 / 14
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/ex/hmi-ambient-dune.webp" alt="จอบรรยากาศเนินทราย มีนาฬิกาตัวใหญ่และประโยคไทยอังกฤษ"><figcaption style="font-size:.74em"><b>ด่าน 1</b> จอบรรยากาศบน reTerminal พร้อมประโยคของเราเอง</figcaption></figure>
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ ตัวเลขเรียกที่ยังเปิดตัวใหญ่ และป้าย SIM"><figcaption style="font-size:.74em"><b>ด่าน 2</b> Smart HMI ของสายงานเรา ขึ้นป้าย SIM</figcaption></figure>
-<figure><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้หน้าจอแล้ว Generate ใหม่"><figcaption style="font-size:.74em"><b>ด่าน 3–บอส</b> แต่งจอใน HMI Studio แล้วตรวจ 13 ข้อ</figcaption></figure>
+<figure><img src="img/ex/hmi-ambient-dune.webp" alt="จอบรรยากาศเนินทราย มีนาฬิกาตัวใหญ่และประโยคไทยอังกฤษ"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> จอบรรยากาศบน reTerminal พร้อมประโยคของเราเอง</figcaption></figure>
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ ตัวเลขเรียกที่ยังเปิดตัวใหญ่ และป้าย SIM"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> Smart HMI ของสายงานเรา ขึ้นป้าย SIM</figcaption></figure>
+<figure><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้หน้าจอแล้ว Generate ใหม่"><figcaption style="font-size:.74em"><b>กิจกรรม 3–งานรวม</b> แต่งจอใน HMI Studio แล้วตรวจ 13 ข้อ</figcaption></figure>
 </div>
 
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
 <div style="flex:30;background:#00897b"><b>0:20</b>โค้ชสาธิต<br>ปูพื้น + ลองเล่น</div>
-<div style="flex:60;background:#1e88e5"><b>0:50</b>ด่าน 1 → 2 → 3</div>
+<div style="flex:60;background:#1e88e5"><b>0:50</b>กิจกรรม 1 → 2 → 3</div>
 <div style="flex:10;background:#ff9f1c"><b>1:50</b>พัก</div>
-<div style="flex:20;background:#8e24aa"><b>2:00</b>ด่าน 4<br>เหตุการณ์</div>
-<div style="flex:25;background:#c62828"><b>2:20</b>ด่านบอส<br>13 ข้อ</div>
-<div style="flex:15;background:#37474f"><b>2:45</b>DT<br>หลังเกม</div>
+<div style="flex:20;background:#8e24aa"><b>2:00</b>กิจกรรม 4<br>เหตุการณ์</div>
+<div style="flex:25;background:#c62828"><b>2:20</b>งานรวม<br>13 ข้อ</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>DT<br>สรุปท้ายคาบ</div>
 </div>
 
 <div class="credit">ภาพจาก BENTO Emulator และ BENTO IDE · ใบงาน sessions/s05-reterminal-hmi/README.md</div>
@@ -195,7 +195,7 @@ Embedded Systems Integration · คาบ 5 / 14
 <path d="M166 100 H232" stroke="#1e88e5" stroke-width="4"/><path d="M222 92 l12 8 l-12 8z" fill="#1e88e5"/>
 <path d="M234 160 H168" stroke="#00897b" stroke-width="4"/><path d="M178 152 l-12 8 l12 8z" fill="#00897b"/>
 <text x="200" y="146" font-size="13" fill="#00695c" text-anchor="middle">poll()</text>
-</svg><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "Python สั่ง LVGL วาด" หน้าเดียว แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+</svg><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "Python สั่ง LVGL วาด" หน้าเดียว แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอสายบรรจุขวด ตัวเลข 131 ตัวใหญ่"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ดูจอนี้ แล้วบอกตัวเองว่ามันตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
 </div>
 
@@ -488,13 +488,13 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 
 <!-- _class: sec -->
 
-<div class="when">0:50 – 1:50 · ลงสนาม ด่าน 1 → 3</div>
+<div class="when">0:50 – 1:50 · ลงมือ กิจกรรม 1 → 3</div>
 
-# ด่านของวันนี้
+# กิจกรรมของวันนี้
 
-<div class="lead">ทำคนเดียวได้ทุกด่าน ติดเกิน 5 นาที ใช้คำใบ้ทีละขั้นก่อน แล้วค่อยเรียกโค้ช</div>
+<div class="lead">ทำคนเดียวได้ทุกกิจกรรม ติดเกิน 5 นาที ใช้คำใบ้ทีละขั้นก่อน แล้วค่อยเรียกโค้ช</div>
 
-<div class="flow"><b>ด่าน 1<br>จอบรรยากาศ</b><i>→</i><b>ด่าน 2<br>Smart HMI</b><i>→</i><b>ด่าน 3<br>HMI Studio</b><i>→</i><b>ด่าน 4<br>เหตุการณ์ + .zip</b><i>→</i><b>บอส<br>ตรวจ 13 ข้อ</b></div>
+<div class="flow"><b>กิจกรรม 1<br>จอบรรยากาศ</b><i>→</i><b>กิจกรรม 2<br>Smart HMI</b><i>→</i><b>กิจกรรม 3<br>HMI Studio</b><i>→</i><b>กิจกรรม 4<br>เหตุการณ์ + .zip</b><i>→</i><b>งานรวม<br>ตรวจ 13 ข้อ</b></div>
 
 <div class="budget"><span>บอร์ด <b>reTerminal</b> (เลือกที่ Welcome)</span><span>ชื่อ <b>ret-&lt;เลขโต๊ะ&gt;</b></span><span><b>SCENE_IP = ""</b> วันนี้ขึ้น SIM</span><span><b>CLIENT</b> ≤ 23 ตัว</span></div>
 
@@ -502,7 +502,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 
 ---
 
-## ด่าน 1 อุ่นเครื่อง · จอบรรยากาศบน reTerminal
+## กิจกรรม 1 อุ่นเครื่อง · จอบรรยากาศบน reTerminal
 
 <div class="play">
 <div>
@@ -526,7 +526,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 
 ---
 
-## หัวใจของโค้ด ด่าน 1: ประโยคมาจากไหน และทำไมสั่งเฉพาะตอนเปลี่ยน
+## หัวใจของโค้ด กิจกรรม 1: ประโยคมาจากไหน และทำไมสั่งเฉพาะตอนเปลี่ยน
 
 <div class="cols">
 <div>
@@ -566,7 +566,7 @@ def put(w, how, v):      # ③ สั่งจอเฉพาะเมื่อ�
 
 ---
 
-## ด่าน 2 เลือกแถว Smart HMI ตามสายงานของเรา
+## กิจกรรม 2 เลือกแถว Smart HMI ตามสายงานของเรา
 
 <div class="trio" style="grid-template-columns:repeat(3,1fr);gap:10px 14px">
 <figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอสายบรรจุขวด" style="max-height:180px"><figcaption><b>โรงงาน</b> <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic" target="_blank"><code>hmi-machine-control-scene-basic</code></a></figcaption></figure>
@@ -581,7 +581,7 @@ def put(w, how, v):      # ③ สั่งจอเฉพาะเมื่อ�
 
 ---
 
-## ด่าน 2 Smart HMI ของสายงานฉันบน reTerminal
+## กิจกรรม 2 Smart HMI ของสายงานฉันบน reTerminal
 
 <div class="play">
 <div>
@@ -603,7 +603,7 @@ def put(w, how, v):      # ③ สั่งจอเฉพาะเมื่อ�
 
 ---
 
-## หัวใจของโค้ด ด่าน 2: หัวโปรแกรม 5 บรรทัด และกริดที่ย่อขยายตามจอ
+## หัวใจของโค้ด กิจกรรม 2: หัวโปรแกรม 5 บรรทัด และกริดที่ย่อขยายตามจอ
 
 <div class="cols">
 <div>
@@ -671,7 +671,7 @@ def sy(v): return v * H // 398
 
 <!-- _class: sec -->
 
-<div class="when">1:35 – 1:50 และ 2:00 – 2:20 · ด่าน 3 และ 4</div>
+<div class="when">1:35 – 1:50 และ 2:00 – 2:20 · กิจกรรม 3 และ 4</div>
 
 # BENTO HMI Studio (Beta): คลิกจัดจอแทนพิมพ์ตำแหน่ง
 
@@ -734,7 +734,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
-## ด่าน 3 HMI Studio · แต่งจอโดยไม่พิมพ์ตำแหน่งเอง
+## กิจกรรม 3 HMI Studio · แต่งจอโดยไม่พิมพ์ตำแหน่งเอง
 
 <div class="play">
 <div>
@@ -742,7 +742,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="credit">ภาพจาก BENTO IDE · แก้หน้าจอแล้ว Generate ใหม่ (คู่มือ BENTO Scene)</div>
 </div>
 <div>
-<p><b>เปิด</b> แถวเดียวกับด่าน 2 → <b>Open in HMI Studio</b></p>
+<p><b>เปิด</b> แถวเดียวกับกิจกรรม 2 → <b>Open in HMI Studio</b></p>
 <ol class="steps">
 <li><span>ดูว่าบอร์ดของ Studio เป็น <b>reTerminal</b></span></li>
 <li><span>Inspector: แก้ข้อความหัวจอ + ตำแหน่งหรือขนาดของชิ้นหนึ่ง</span></li>
@@ -761,7 +761,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 # พัก 10 นาที
 
-กลับมาแล้วต่อด่าน 4: เหตุการณ์แบบไม่เขียนโค้ด
+กลับมาแล้วต่อกิจกรรม 4: เหตุการณ์แบบไม่เขียนโค้ด
 
 ---
 
@@ -793,7 +793,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
-## ด่าน 4 เหตุการณ์แบบไม่เขียนโค้ด + เก็บงานเป็น .zip
+## กิจกรรม 4 เหตุการณ์แบบไม่เขียนโค้ด + เก็บงานเป็น .zip
 
 <div class="play">
 <div>
@@ -803,7 +803,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 </div>
 <div>
 <ol class="steps">
-<li><span>เลือก 1 คำถามจากสมุดด่าน 2 ที่จอยังไม่ตอบ</span></li>
+<li><span>เลือก 1 คำถามจากสมุดกิจกรรม 2 ที่จอยังไม่ตอบ</span></li>
 <li><span>เพิ่มปุ่ม 1 ปุ่ม + ป้าย 1 ชิ้น <b>ตั้งชื่อทั้งคู่</b></span></li>
 <li><span>ปุ่ม → เมื่อแตะ → <b>ตั้งข้อความ</b> ของป้าย → Generate หา <code>added widgets start</code></span></li>
 <li><span>Program to Device แตะบนจอจริง แล้วกด <b>Save Project</b></span></li>
@@ -818,9 +818,9 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 <!-- _class: sec -->
 
-<div class="when">2:20 – 2:45 · ด่านบอส (ระดับ 5)</div>
+<div class="when">2:20 – 2:45 · งานรวม (ระดับ 5)</div>
 
-# ด่านบอส · ตรวจจอก่อนส่งมอบ
+# งานรวม · ตรวจจอก่อนส่งมอบ
 
 <div class="lead">ตรวจตามรายการเดียวกันทุกครั้ง เพราะความจำของเราพลาดได้</div>
 
@@ -881,13 +881,13 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
-## ด่านบอส · ตรวจจอของฉันตามมาตรฐาน Smart HMI 13 ข้อ
+## งานรวม · ตรวจจอของฉันตามมาตรฐาน Smart HMI 13 ข้อ
 
 <div class="cols">
 <div>
 <div class="boss">
 
-1. เปิด `main.py` ของงานด่าน 4
+1. เปิด `main.py` ของงานกิจกรรม 4
 2. กรอกตารางข้อ 1–9: ผ่าน/ไม่ผ่าน + **เลขบรรทัด** ที่เป็นหลักฐาน
 3. ข้อ 10–13 เขียนว่า "จะพิสูจน์ด้วยอะไร" ตอนต่อ Scene
 4. แก้ 1 ข้อที่ไม่ผ่าน หรือถ้าผ่านหมด ทำ **ทดสอบ 3 วินาที** แล้วแก้จอ 1 จุด
@@ -914,7 +914,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <figure><img src="img/ex/aiot-s04-01-first-widgets.webp" alt="จอ widget ตัวแรก ปุ่มทักทายและลาก่อน"><figcaption><b>เพิ่มเติม C LVGL ด้วยมือ</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets" target="_blank"><code>aiot-s04-01-first-widgets</code></a> (Eva Kit) เพิ่มวิดเจ็ตเอง 1 ชิ้น ชี้บรรทัดสร้าง (ครั้งเดียว) กับบรรทัดอัปเดต (ทุกรอบ)</figcaption></figure>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ความสามารถเพิ่มเติมไม่นับระดับ ทำได้หลังผ่านด่านบอสแล้ว</div>
+<div class="credit">ภาพจาก BENTO Emulator · ความสามารถเพิ่มเติมไม่นับระดับ ทำได้หลังผ่านงานรวมแล้ว</div>
 
 ---
 
@@ -973,7 +973,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="cards clipcards anim-in">
 <div class="card" style="background:#124e78"><b>a1 · LVGL: สร้างครั้งเดียว ส่งเฉพาะค่าที่เปลี่ยน</b>ทำไมสร้างวิดเจ็ตครั้งเดียวตอนเริ่ม แล้วในลูปส่งค่าใหม่เฉพาะตอนที่ค่าเปลี่ยน และถ้าสร้างใหม่ทุกรอบจอจะเป็นอย่างไร<span class="where">อ่านที่ สไลด์ "Python สั่ง LVGL วาด: สองลอจิกตัดสินใจในบอร์ดเดียว" · <a href="https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets" target="_blank"><code>aiot-s04-01-first-widgets</code></a></span></div>
 <div class="card" style="background:#6a1b9a"><b>a2 · ui.poll() ทุกรอบ</b>การแตะจอไปรอในคิวของ LVGL อย่างไร ทำไมลืมเรียก ui.poll() แล้วจอดูเหมือนค้าง และทำไม Python มาถามช้า จอก็ตอบช้า<span class="where">อ่านที่ สไลด์ "ถ้า Python มาถามช้า จอจะตอบช้า" · <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a></span></div>
-<div class="card" style="background:#00695c"><b>a3 · บรรทัดเครื่องหมายของ HMI Studio</b>ส่วนไหนใน main.py ที่ Studio เขียนใหม่ทุกครั้งที่กด Generate ส่วนไหนเป็นของเรา และถ้าแก้ผิดฝั่งจะเกิดอะไร<span class="where">อ่านที่ สไลด์ "บรรทัดเครื่องหมาย: Studio ดูแลตรงไหน ของเราตรงไหน" · ใบงาน ด่าน 3</span></div>
+<div class="card" style="background:#00695c"><b>a3 · บรรทัดเครื่องหมายของ HMI Studio</b>ส่วนไหนใน main.py ที่ Studio เขียนใหม่ทุกครั้งที่กด Generate ส่วนไหนเป็นของเรา และถ้าแก้ผิดฝั่งจะเกิดอะไร<span class="where">อ่านที่ สไลด์ "บรรทัดเครื่องหมาย: Studio ดูแลตรงไหน ของเราตรงไหน" · ใบงาน กิจกรรม 3</span></div>
 <div class="card" style="background:#bf360c"><b>a4 · จอที่อ่านออกใน 3 วินาที</b>เลือกวิดเจ็ตจากคำถามของคนที่ยืนดูอย่างไร และเลือกอธิบายมาตรฐาน Smart HMI 1 ถึง 2 ข้อว่าช่วยคนหน้างานตรงไหน<span class="where">อ่านที่ สไลด์ "เลือกวิดเจ็ตจากคำถามของคนที่ยืนดู" และ "มาตรฐาน Smart HMI 13 ข้อ"</span></div>
 </div>
 
@@ -1034,13 +1034,13 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 <!-- videos:end -->
 
-## สรุปหลังเกม (5 นาที)
+## สรุปท้ายคาบ (5 นาที)
 
 <div class="cols">
 <div>
 
 ```
-s05 | ด่าน _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
+s05 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
 ```
 
 **กฎหนึ่งบรรทัดของวันนี้**

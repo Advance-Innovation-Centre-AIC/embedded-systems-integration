@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -162,19 +162,19 @@ Embedded Systems Integration · คาบ 4 / 14
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอ Eva Kit ไล่ป้ายสามขั้น WiFi broker publish เป็นสีเขียว"><figcaption style="font-size:.74em"><b>ด่าน 3</b> Eva Kit ส่งค่าขึ้น broker.hivemq.com</figcaption></figure>
-<figure><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอเทียบจำนวนที่ publish บอกว่าส่ง กับที่วนกลับมาจริง"><figcaption style="font-size:.74em"><b>ด่าน 4</b> นับเองว่าบอกว่าส่งกี่ใบ กลับมาจริงกี่ใบ</figcaption></figure>
-<figure><img src="img/guide/tls_status.webp" alt="หน้าตั้งค่าความปลอดภัยของ BENTO Scene ตารางสถานะ TLS"><figcaption style="font-size:.74em"><b>บอส</b> Scene บนโน้ตบุ๊กเปิด TLS แล้วรับ Eva Kit ทางพอร์ตเข้ารหัส</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอ Eva Kit ไล่ป้ายสามขั้น WiFi broker publish เป็นสีเขียว"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> Eva Kit ส่งค่าขึ้น broker.hivemq.com</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอเทียบจำนวนที่ publish บอกว่าส่ง กับที่วนกลับมาจริง"><figcaption style="font-size:.74em"><b>กิจกรรม 4</b> นับเองว่าบอกว่าส่งกี่ใบ กลับมาจริงกี่ใบ</figcaption></figure>
+<figure><img src="img/guide/tls_status.webp" alt="หน้าตั้งค่าความปลอดภัยของ BENTO Scene ตารางสถานะ TLS"><figcaption style="font-size:.74em"><b>งานรวม</b> Scene บนโน้ตบุ๊กเปิด TLS แล้วรับ Eva Kit ทางพอร์ตเข้ารหัส</figcaption></figure>
 </div>
 
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
 <div style="flex:30;background:#8e24aa"><b>0:20</b>โค้ชสาธิต<br>ปูพื้น + ลองเล่น</div>
-<div style="flex:75;background:#2e7d32"><b>0:50</b>ลงสนาม<br>ด่าน 1 → 4</div>
+<div style="flex:75;background:#2e7d32"><b>0:50</b>ลงมือ<br>กิจกรรม 1 → 4</div>
 <div style="flex:10;background:#ff9f1c"><b>2:05</b>พัก</div>
-<div style="flex:25;background:#c62828"><b>2:15</b>ด่านบอส<br>MQTTs</div>
+<div style="flex:25;background:#c62828"><b>2:15</b>งานรวม<br>MQTTs</div>
 <div style="flex:10;background:#f9a825"><b>2:40</b>DT<br>Define</div>
-<div style="flex:10;background:#37474f"><b>2:50</b>หลังเกม</div>
+<div style="flex:10;background:#37474f"><b>2:50</b>สรุปท้ายคาบ</div>
 </div>
 
 <div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene · ใบงาน sessions/s04-mqtt-mqtts/README.md</div>
@@ -498,7 +498,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <li><span>กดลิงก์ <b>ตั้งค่าความปลอดภัย</b> ในกรอบ</span></li>
 <li><span>อ่านแถว <b>โหมดโบรกเกอร์</b> กับ <b>โหมด TLS</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> MQTT แบบธรรมดา ไม่เข้ารหัส และโหมด TLS ยังปิด · ด่านบอสเราจะมาเปิดแถวนี้เอง</div>
+<div class="see"><b>ควรเห็น</b> MQTT แบบธรรมดา ไม่เข้ารหัส และโหมด TLS ยังปิด · งานรวมเราจะมาเปิดแถวนี้เอง</div>
 <div class="warn">ใช้ Scene บนเครือข่ายห้องแล็บเท่านั้น อย่าเปิดพอร์ตของ Scene ออกอินเทอร์เน็ต</div>
 </div>
 </div>
@@ -507,13 +507,13 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 
 <!-- _class: sec -->
 
-<div class="when">0:50 – 2:05 · ลงสนาม ด่าน 1 → 4</div>
+<div class="when">0:50 – 2:05 · ลงมือ กิจกรรม 1 → 4</div>
 
-# ด่านของวันนี้
+# กิจกรรมของวันนี้
 
-<div class="lead">ทำคนเดียวได้ทุกด่าน ด่าน 3–4 ต้องเห็นข้อความของตัวเองบนจอรวมของห้อง</div>
+<div class="lead">ทำคนเดียวได้ทุกกิจกรรม กิจกรรม 3–4 ต้องเห็นข้อความของตัวเองบนจอรวมของห้อง</div>
 
-<div class="flow"><b>ด่าน 1<br>Wi-Fi</b><i>→</i><b>ด่าน 2<br>topic + payload</b><i>→</i><b>ด่าน 3<br>publish</b><i>→</i><b>ด่าน 4<br>subscribe + echo</b><i>→</i><b>บอส<br>MQTTs</b></div>
+<div class="flow"><b>กิจกรรม 1<br>Wi-Fi</b><i>→</i><b>กิจกรรม 2<br>topic + payload</b><i>→</i><b>กิจกรรม 3<br>publish</b><i>→</i><b>กิจกรรม 4<br>subscribe + echo</b><i>→</i><b>งานรวม<br>MQTTs</b></div>
 
 <div class="budget"><span>ชื่ออุปกรณ์ <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>broker <b>broker.hivemq.com</b> พอร์ต <b>1883</b></span><span>topic <b>bento-esi/eva-&lt;เลขโต๊ะ&gt;/…</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
@@ -521,7 +521,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 
 ---
 
-## ด่าน 1 อุ่นเครื่อง · ต่อ Wi-Fi ครั้งแรก
+## กิจกรรม 1 อุ่นเครื่อง · ต่อ Wi-Fi ครั้งแรก
 
 <div class="play">
 <div>
@@ -546,7 +546,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 
 ---
 
-## ด่าน 2 ตั้งชื่อก่อนส่ง · topic และ payload
+## กิจกรรม 2 ตั้งชื่อก่อนส่ง · topic และ payload
 
 <div class="play">
 <div>
@@ -569,7 +569,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 
 ---
 
-## ด่าน 3 ส่งขึ้น broker · publish
+## กิจกรรม 3 ส่งขึ้น broker · publish
 
 <div class="play">
 <div>
@@ -592,7 +592,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 
 ---
 
-## หัวใจของโค้ด ด่าน 1 และ 3: สามบรรทัดที่ต้องอธิบายได้
+## หัวใจของโค้ด กิจกรรม 1 และ 3: สามบรรทัดที่ต้องอธิบายได้
 
 <div class="cols">
 <div>
@@ -638,17 +638,17 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 
 ---
 
-## ก่อนด่าน 4: คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ
+## ก่อนกิจกรรม 4: คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ
 
 <div class="fig"><img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้: ส่งคำสั่ง รอคำตอบ ดูผลจริง" style="max-height:400px"></div>
 
-`publish()` คืน True คือขั้นแรกเท่านั้น ด่าน 4 เราจะนับของที่กลับมาจริงให้เห็นกับตา
+`publish()` คืน True คือขั้นแรกเท่านั้น กิจกรรม 4 เราจะนับของที่กลับมาจริงให้เห็นกับตา
 
 <div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 8</div>
 
 ---
 
-## ด่าน 4 รับคำสั่งกลับ · ส่งแล้วไม่ได้แปลว่าถึง
+## กิจกรรม 4 รับคำสั่งกลับ · ส่งแล้วไม่ได้แปลว่าถึง
 
 <div class="play">
 <div>
@@ -671,7 +671,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 
 ---
 
-## หัวใจของโค้ด ด่าน 4: ฟังให้ทัน แล้วนับของที่กลับมา
+## หัวใจของโค้ด กิจกรรม 4: ฟังให้ทัน แล้วนับของที่กลับมา
 
 <div class="cols">
 <div>
@@ -716,9 +716,9 @@ for i in range(1, N + 1):
 
 <!-- _class: sec -->
 
-<div class="when">2:15 – 2:40 · ด่านบอส (ระดับ 5) · Eva Kit เท่านั้น</div>
+<div class="when">2:15 – 2:40 · งานรวม (ระดับ 5) · Eva Kit เท่านั้น</div>
 
-# ด่านบอส · ล็อกสายด้วย MQTTs
+# งานรวม · ล็อกสายด้วย MQTTs
 
 <div class="lead">วันนี้เราขึ้นบันไดขั้น 2 คือโหมด TLS · เลือกทาง A (Scene) หรือทาง B (TESAIoT CE) ทางเดียวพอ</div>
 
@@ -747,9 +747,9 @@ for i in range(1, N + 1):
 <g><animateMotion dur="3.6s" repeatCount="indefinite" path="M222 195 C 480 195 600 330 838 330"/><circle r="8" fill="#1b5e20" stroke="#fff" stroke-width="2"/></g>
 <g><animateMotion dur="3s" repeatCount="indefinite" path="M222 355 C 480 355 600 380 838 380"/><circle r="7" fill="#78909c"/></g>
 <g font-size="17" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
-<text x="540" y="70" fill="#e65100" text-anchor="middle">1883 · ธรรมดา · ด่าน 3–4</text>
-<text x="470" y="150" fill="#2e7d32">TLS 8883 · บอส ทาง B</text>
-<text x="360" y="286" fill="#2e7d32">TLS 8884 · บอส ทาง A</text>
+<text x="540" y="70" fill="#e65100" text-anchor="middle">1883 · ธรรมดา · กิจกรรม 3–4</text>
+<text x="470" y="150" fill="#2e7d32">TLS 8883 · งานรวม ทาง B</text>
+<text x="360" y="286" fill="#2e7d32">TLS 8884 · งานรวม ทาง A</text>
 <text x="540" y="406" fill="#607d8b" text-anchor="middle">1884 · ธรรมดา · วง LAN ปิดของ Scene</text>
 </g>
 <g fill="#2e7d32"><rect x="440" y="134" width="20" height="16" rx="3"/><rect x="332" y="270" width="20" height="16" rx="3"/></g>
@@ -757,7 +757,7 @@ for i in range(1, N + 1):
 <g text-anchor="middle">
 <rect x="20" y="100" width="200" height="120" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
 <text x="120" y="150" font-size="23" font-weight="700" fill="#1565c0">Eva Kit</text>
-<text x="120" y="178" font-size="15" fill="#37474f">ทุกด่าน + บอส</text>
+<text x="120" y="178" font-size="15" fill="#37474f">ทุกกิจกรรม + งานรวม</text>
 <rect x="20" y="310" width="200" height="90" rx="16" fill="#e0f2f1" stroke="#00897b" stroke-width="4"/>
 <text x="120" y="350" font-size="21" font-weight="700" fill="#00695c">reTerminal</text>
 <text x="120" y="378" font-size="15" fill="#37474f">ไม่มีทาง TLS</text>
@@ -779,7 +779,7 @@ reTerminal ก่อน 2.3.3 ไม่มี TLS ใช้ MQTT ธรรมด
 
 ---
 
-## บอส ทาง A ขั้น 1–3 · เปิด TLS ใน Scene แล้วจับคู่ Eva Kit
+## งานรวม ทาง A ขั้น 1–3 · เปิด TLS ใน Scene แล้วจับคู่ Eva Kit
 
 <div class="play">
 <div>
@@ -801,7 +801,7 @@ reTerminal ก่อน 2.3.3 ไม่มี TLS ใช้ MQTT ธรรมด
 
 ---
 
-## บอส ทาง A ขั้น 4–5 · ส่งจริงผ่านพอร์ต TLS
+## งานรวม ทาง A ขั้น 4–5 · ส่งจริงผ่านพอร์ต TLS
 
 <div class="play" style="grid-template-columns:.62fr 1.38fr">
 <div>
@@ -834,7 +834,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 ---
 
-## บอส ทาง B · TESAIoT CE บนโน้ตบุ๊กของตัวเอง
+## งานรวม ทาง B · TESAIoT CE บนโน้ตบุ๊กของตัวเอง
 
 <div class="trio">
 <figure><img src="img/ex/aiot-s11-01-config-store.webp" alt="จอคลังค่าตั้ง tesaiot 19 คีย์"><figcaption>ขั้น 2 <a href="https://ide.bentoedge.com/?example=aiot-s11-01-config-store" target="_blank"><code>aiot-s11-01-config-store</code></a> คลังค่าตั้ง 19 คีย์</figcaption></figure>
@@ -891,7 +891,7 @@ tesaiot.publish(json.dumps(payload))   # ไม่ต้องใส่ topic
 
 ---
 
-## บอสทั้งสองทาง: ตอบสามข้อ และทางสำรอง
+## งานรวมทั้งสองทาง: ตอบสามข้อ และทางสำรอง
 
 <div class="cols">
 <div class="c55">
@@ -911,7 +911,7 @@ tesaiot.publish(json.dumps(payload))   # ไม่ต้องใส่ topic
 
 <div class="think">
 
-**ถ้าบอร์ดยังต่อ TLS ไม่ได้ทั้งสองทาง:** ทำขั้น 1–2 ของทาง A ให้ครบ แล้วใช้ `mosquitto_sub --cafile ca.pem -p <พอร์ต TLS>` บนโน้ตบุ๊กอ่าน `tiny/tank` ผ่านพอร์ต TLS ของ Scene (คู่มือ Scene ตอนที่ 10) โค้ชจด "บอส (โน้ตบุ๊ก)"
+**ถ้าบอร์ดยังต่อ TLS ไม่ได้ทั้งสองทาง:** ทำขั้น 1–2 ของทาง A ให้ครบ แล้วใช้ `mosquitto_sub --cafile ca.pem -p <พอร์ต TLS>` บนโน้ตบุ๊กอ่าน `tiny/tank` ผ่านพอร์ต TLS ของ Scene (คู่มือ Scene ตอนที่ 10) โค้ชจด "งานรวม (โน้ตบุ๊ก)"
 
 </div>
 
@@ -978,7 +978,7 @@ tesaiot.publish(json.dumps(payload))   # ไม่ต้องใส่ topic
 <div class="card" style="background:#124e78"><b>a1 · ตั้งชื่อ topic และ payload JSON</b>broker ส่งต่อตามชื่อ topic อย่างไร ชื่อแบบ ราก/อุปกรณ์/ชนิด ช่วยอะไร และทำไม payload ควรเล็ก คงที่ มีหน่วย และมีชื่ออุปกรณ์<span class="where">อ่านที่ สไลด์ "broker ส่งต่อตามชื่อ topic" และ "JSON: topic บอกว่าเรื่องอะไร" · <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> · <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a></span></div>
 <div class="card" style="background:#6a1b9a"><b>a2 · publish, subscribe และ retained</b>ผู้รับได้ข้อความเมื่อไร ทำไมคนที่ subscribe ทีหลังไม่เห็นข้อความเก่า และทำไม retained ใช้กับสถานะได้ แต่ห้ามใช้กับคำสั่ง<span class="where">อ่านที่ สไลด์ "publish ส่งเข้า topic" · ใบงานคาบ 0 พื้นฐานที่ 2</span></div>
 <div class="card" style="background:#00695c"><b>a3 · ส่งแล้วไม่ได้แปลว่าถึง</b>ทำไม publish() คืน True แต่ข้อความอาจไม่ถึง QoS 0 สัญญาอะไรกับเรา และทำไมคำสั่งต้องรอคำตอบกลับก่อนเชื่อว่าสำเร็จ<span class="where">อ่านที่ สไลด์ "คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ" · <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a></span></div>
-<div class="card" style="background:#bf360c"><b>a4 · MQTT ซองเปิด กับ MQTTs ท่อปิดผนึก</b>TLS กันอะไรได้และกันอะไรไม่ได้ และ reTerminal ก่อนกับหลังรุ่น 2.3.3 ต่างกันอย่างไรเรื่อง TLS<span class="where">อ่านที่ สไลด์ "ท่อสองแบบ" และ "แผนที่พอร์ตของวันนี้" · ใบงาน ด่านบอส</span></div>
+<div class="card" style="background:#bf360c"><b>a4 · MQTT ซองเปิด กับ MQTTs ท่อปิดผนึก</b>TLS กันอะไรได้และกันอะไรไม่ได้ และ reTerminal ก่อนกับหลังรุ่น 2.3.3 ต่างกันอย่างไรเรื่อง TLS<span class="where">อ่านที่ สไลด์ "ท่อสองแบบ" และ "แผนที่พอร์ตของวันนี้" · ใบงาน งานรวม</span></div>
 </div>
 
 <div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
@@ -1024,13 +1024,13 @@ tesaiot.publish(json.dumps(payload))   # ไม่ต้องใส่ topic
 
 <!-- videos:end -->
 
-## สรุปหลังเกม (5 นาที)
+## สรุปท้ายคาบ (5 นาที)
 
 <div class="cols">
 <div>
 
 ```
-s04 | ด่าน _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
+s04 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
 ```
 
 **กฎหนึ่งบรรทัดของวันนี้**

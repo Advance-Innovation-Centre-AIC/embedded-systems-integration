@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -197,7 +197,7 @@ Embedded Systems Integration · คาบ 14 / 14
 <rect x="20" y="222" width="360" height="40" rx="8" fill="#2e7d32"/><text x="34" y="248">⑤ ของที่ฉันทำเอง · 0:30</text>
 </g>
 </svg>
-<figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ลำดับสาธิต 5 นาที" ก่อน แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ลำดับสาธิต 5 นาที" ก่อน แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/guide/m_tiny_01_open_scene_th_dark.webp" alt="BENTO Scene เปิดครั้งแรก ธีมมืด"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอนี้ตอบคำถามอะไรให้คนหน้างาน พูดให้กรรมการฟังได้ใน 1 ประโยค</figcaption></figure>
 </div>
 
@@ -268,19 +268,19 @@ Embedded Systems Integration · คาบ 14 / 14
 
 <!-- _class: sec -->
 
-<div class="when">0:10 – 2:04 · ด่านของวันนี้คือเช็กลิสต์การสาธิต</div>
+<div class="when">0:10 – 2:04 · กิจกรรมของวันนี้คือเช็กลิสต์การสาธิต</div>
 
-# ด่านของวันนี้
+# กิจกรรมของวันนี้
 
-<div class="flow"><b>ด่าน 1<br>ตั้งโต๊ะ 30 วินาที</b><i>→</i><b>ด่าน 2<br>ปัญหา + ทางแก้ 1:00</b><i>→</i><b>ด่าน 3<br>สาธิตสดครบเส้นทาง</b><i>→</i><b>ด่าน 4<br>เสถียร + ผู้ใช้สอน</b><i>→</i><b>บอส<br>ถามตอบ + แก้สด</b></div>
+<div class="flow"><b>กิจกรรม 1<br>ตั้งโต๊ะ 30 วินาที</b><i>→</i><b>กิจกรรม 2<br>ปัญหา + ทางแก้ 1:00</b><i>→</i><b>กิจกรรม 3<br>สาธิตสดครบเส้นทาง</b><i>→</i><b>กิจกรรม 4<br>เสถียร + ผู้ใช้สอน</b><i>→</i><b>งานรวม<br>ถามตอบ + แก้สด</b></div>
 
-<div class="lead">กรรมการติ๊กในใบให้คะแนน · ด่านที่ผ่านคือระดับของวันนี้ (0–5)</div>
+<div class="lead">กรรมการติ๊กในใบให้คะแนน · กิจกรรมที่ผ่านคือระดับของวันนี้ (0–5)</div>
 
 <div class="budget"><span>สไลด์ไม่เกิน <b>3 หน้า</b></span><span>ไฟล์ล่าสุดเปิดใน <b>BENTO IDE</b> + <b>v_ok</b></span><span>คลิปสำรอง <b>ในเครื่อง</b></span></div>
 
 ---
 
-## ด่าน 1 ตั้งโต๊ะใน 30 วินาที
+## กิจกรรม 1 ตั้งโต๊ะใน 30 วินาที
 
 <div class="play">
 <div>
@@ -305,7 +305,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 ---
 
-## ด่าน 2 ปัญหาและทางแก้ใน 1 นาที
+## กิจกรรม 2 ปัญหาและทางแก้ใน 1 นาที
 
 <div class="play">
 <div>
@@ -327,24 +327,24 @@ Embedded Systems Integration · คาบ 14 / 14
 
 ---
 
-## ด่าน 3 สาธิตสดครบเส้นทาง · ด่าน 4 ความเสถียร + ผู้ใช้สอนอะไร
+## กิจกรรม 3 สาธิตสดครบเส้นทาง · กิจกรรม 4 ความเสถียร + ผู้ใช้สอนอะไร
 
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอรอดเน็ตหลุด"><figcaption>ด่าน 4: ถอดเน็ต จอบอกออฟไลน์</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอรอดเน็ตหลุด"><figcaption>กิจกรรม 4: ถอดเน็ต จอบอกออฟไลน์</figcaption></figure>
 <figure><img src="img/course/app-stale.webp" alt="แอปบอกขาดการติดต่อ"><figcaption>แล้วต่อกลับเองให้กรรมการเห็น</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator และแม่แบบ Mobile App</div>
 </div>
 <div>
 <ol class="steps">
-<li><span><b>ด่าน 3</b> ปกติ → เกิดเหตุ → ไม่ควรเตือน → มือถือค่าเดียวกัน → สั่งกลับแล้วบอร์ดตอบรับ</span></li>
-<li><span><b>ด่าน 4</b> ถอดเน็ตหรือปิด Scene จอบอกออฟไลน์ แล้วต่อกลับเอง</span></li>
+<li><span><b>กิจกรรม 3</b> ปกติ → เกิดเหตุ → ไม่ควรเตือน → มือถือค่าเดียวกัน → สั่งกลับแล้วบอร์ดตอบรับ</span></li>
+<li><span><b>กิจกรรม 4</b> ถอดเน็ตหรือปิด Scene จอบอกออฟไลน์ แล้วต่อกลับเอง</span></li>
 <li><span>เล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้แล้ว</span></li>
 <li><span>ของที่ฉันทำเอง 3 อย่าง พร้อมชี้ในโค้ด</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> กรรมการเห็นครบ 5 ขั้น · ด่าน 4 ครบ 3 ข้อ · ทั้งหมดจบภายใน 5:00</div>
+<div class="see"><b>ผ่านเมื่อ</b> กรรมการเห็นครบ 5 ขั้น · กิจกรรม 4 ครบ 3 ข้อ · ทั้งหมดจบภายใน 5:00</div>
 </div>
 </div>
 
@@ -352,7 +352,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 ---
 
-## ด่านบอส (ระดับ 5) ถามตอบและแก้สด
+## งานรวม (ระดับ 5) ถามตอบและแก้สด
 
 <div class="cols">
 <div class="c55">
@@ -478,7 +478,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 </div>
 
-<div class="budget" style="background:#124e78;border-radius:10px;padding:.3em"><span>ด่านที่ผ่านวันนี้ <b>0–5</b></span><span>ความมั่นใจ <b>1–5</b></span><span>ไม่มีคำตอบผิด</span></div>
+<div class="budget" style="background:#124e78;border-radius:10px;padding:.3em"><span>กิจกรรมที่ผ่านวันนี้ <b>0–5</b></span><span>ความมั่นใจ <b>1–5</b></span><span>ไม่มีคำตอบผิด</span></div>
 
 ---
 
@@ -487,7 +487,7 @@ Embedded Systems Integration · คาบ 14 / 14
 <div class="trio anim-in" style="grid-template-columns:repeat(7,1fr);gap:8px">
 <figure><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="อ่านทุกเซนเซอร์ของ Eva Kit" style="max-height:110px"><figcaption style="font-size:.6em"><b>1–4</b> Eva Kit เซนเซอร์ AI MQTT/MQTTs</figcaption></figure>
 <figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำผ่าน Modbus" style="max-height:110px"><figcaption style="font-size:.6em"><b>5–6</b> reTerminal HMI Modbus</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="วัด ตัดสิน สั่ง รายงาน" style="max-height:110px"><figcaption style="font-size:.6em"><b>7</b> บอส IoT App ตัวแรก</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="วัด ตัดสิน สั่ง รายงาน" style="max-height:110px"><figcaption style="font-size:.6em"><b>7</b> งานรวม IoT App ตัวแรก</figcaption></figure>
 <figure><img src="img/guide/m_tiny_01_open_scene_th_dark.webp" alt="BENTO Scene" style="max-height:110px"><figcaption style="font-size:.6em"><b>8–10</b> Scene ภารกิจ ต้นแบบ v0</figcaption></figure>
 <figure><img src="img/course/app-template-demo.webp" alt="Mobile App" style="max-height:110px"><figcaption style="font-size:.6em"><b>11</b> Mobile App ผู้จัดการ</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ถอยห่างแล้วรีเซ็ต" style="max-height:110px"><figcaption style="font-size:.6em"><b>12–13</b> ทดสอบ เสถียร ปลอดภัย</figcaption></figure>
@@ -608,9 +608,9 @@ Embedded Systems Integration · คาบ 14 / 14
 
 <div class="when">2:55 · ปิดงาน</div>
 
-# สรุปหลังเกม
+# สรุปท้ายคาบ
 
-<div class="budget"><span>ด่านที่ผ่าน <b>0–5</b></span><span>ความมั่นใจ <b>1–5</b></span><span>ใบสะท้อนคิด <b>4 ข้อ</b></span><span>ใบความเห็นเพื่อน <b>ส่งโค้ช</b></span></div>
+<div class="budget"><span>กิจกรรมที่ผ่าน <b>0–5</b></span><span>ความมั่นใจ <b>1–5</b></span><span>ใบสะท้อนคิด <b>4 ข้อ</b></span><span>ใบความเห็นเพื่อน <b>ส่งโค้ช</b></span></div>
 
 <div class="flow"><b>Eva Kit</b><i>→</i><b>BENTO Scene</b><i>→</i><b>reTerminal</b><i>→</i><b>Mobile App</b><i>↺</i><b>คำสั่งกลับ</b></div>
 

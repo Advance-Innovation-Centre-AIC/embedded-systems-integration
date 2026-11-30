@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -161,18 +161,18 @@ Embedded Systems Integration · คาบ 3 / 14
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าฟังเสียงไอ สถานะไอ คะแนน 97% และตัวนับครั้ง"><figcaption style="font-size:.74em"><b>ด่าน 1</b> โมเดลในบอร์ดนับเสียงไอ ผลคือคลาส + คะแนน</figcaption></figure>
-<figure><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟควบคุมด้วยท่าทาง ไฟเปิด และท่าล่าสุดคือเขย่า"><figcaption style="font-size:.74em"><b>ด่าน 2</b> วาดวงเปิดไฟ เขย่าแล้วไม่ทำอะไร</figcaption></figure>
-<figure><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเฝ้าฟังเสียงเด็กร้อง ร้องมา 5 วินาที ยังไม่ถึง 20 วินาที"><figcaption style="font-size:.74em"><b>ด่าน 4 + บอส</b> ปรับ AI ให้หน้างานของเรา ตอบ ใช่ · ไม่แน่ใจ · ไม่ใช่</figcaption></figure>
+<figure><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าฟังเสียงไอ สถานะไอ คะแนน 97% และตัวนับครั้ง"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> โมเดลในบอร์ดนับเสียงไอ ผลคือคลาส + คะแนน</figcaption></figure>
+<figure><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟควบคุมด้วยท่าทาง ไฟเปิด และท่าล่าสุดคือเขย่า"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> วาดวงเปิดไฟ เขย่าแล้วไม่ทำอะไร</figcaption></figure>
+<figure><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเฝ้าฟังเสียงเด็กร้อง ร้องมา 5 วินาที ยังไม่ถึง 20 วินาที"><figcaption style="font-size:.74em"><b>กิจกรรม 4 + งานรวม</b> ปรับ AI ให้หน้างานของเรา ตอบ ใช่ · ไม่แน่ใจ · ไม่ใช่</figcaption></figure>
 </div>
 
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
 <div style="flex:30;background:#8e24aa"><b>0:20</b>โค้ชสาธิต<br>ปูพื้น + ลองเล่น</div>
-<div style="flex:75;background:#2e7d32"><b>0:50</b>ลงสนาม<br>ด่าน 1 → 4</div>
+<div style="flex:75;background:#2e7d32"><b>0:50</b>ลงมือ<br>กิจกรรม 1 → 4</div>
 <div style="flex:10;background:#ff9f1c"><b>2:05</b>พัก</div>
-<div style="flex:30;background:#c62828"><b>2:15</b>ด่านบอส<br>ประตูสามทาง</div>
-<div style="flex:15;background:#37474f"><b>2:45</b>หลังเกม</div>
+<div style="flex:30;background:#c62828"><b>2:15</b>งานรวม<br>ประตูสามทาง</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>สรุปท้ายคาบ</div>
 </div>
 
 <div class="credit">ภาพจาก BENTO Emulator · ใบงาน sessions/s03-eva-edge-ai/README.md</div>
@@ -183,7 +183,7 @@ Embedded Systems Integration · คาบ 3 / 14
 
 <div class="trio anim-in">
 <figure><img src="img/guide/ide_export_ide_th_06_emulator_live.webp" alt="BENTO IDE ตัวแก้โค้ดกับแผง BENTO Emulator"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
-<figure><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px;background:#fff;border:1px solid #cfd8dc;border-radius:8px" role="img" aria-label="ภาพย่อประตูความมั่นใจ ใช่ ไม่แน่ใจ ไม่ใช่"><path d="M20 70 H230 M20 140 H230" stroke-width="3" stroke-dasharray="8 6" fill="none" stroke="#90a4ae"/><g font-size="14" fill="#546e7a"><text x="24" y="62">confirm × K ครั้ง</text><text x="24" y="132">enter</text></g><rect x="40" y="150" width="30" height="70" rx="4" fill="#b0bec5"/><rect x="90" y="100" width="30" height="120" rx="4" fill="#ffa726"/><rect x="140" y="50" width="30" height="170" rx="4" fill="#43a047"/><rect x="190" y="40" width="30" height="180" rx="4" fill="#43a047"/><g font-size="20" font-weight="700" text-anchor="middle"><rect x="255" y="30" width="130" height="46" rx="23" fill="#e53935"/><text x="320" y="60" fill="#fff">ใช่</text><rect x="255" y="96" width="130" height="46" rx="23" fill="#fff" stroke="#fb8c00" stroke-width="3"/><text x="320" y="126" fill="#e65100">ไม่แน่ใจ</text><rect x="255" y="162" width="130" height="46" rx="23" fill="#fff" stroke="#43a047" stroke-width="3"/><text x="320" y="192" fill="#2e7d32">ไม่ใช่</text></g></svg><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ประตูความมั่นใจ" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px;background:#fff;border:1px solid #cfd8dc;border-radius:8px" role="img" aria-label="ภาพย่อประตูความมั่นใจ ใช่ ไม่แน่ใจ ไม่ใช่"><path d="M20 70 H230 M20 140 H230" stroke-width="3" stroke-dasharray="8 6" fill="none" stroke="#90a4ae"/><g font-size="14" fill="#546e7a"><text x="24" y="62">confirm × K ครั้ง</text><text x="24" y="132">enter</text></g><rect x="40" y="150" width="30" height="70" rx="4" fill="#b0bec5"/><rect x="90" y="100" width="30" height="120" rx="4" fill="#ffa726"/><rect x="140" y="50" width="30" height="170" rx="4" fill="#43a047"/><rect x="190" y="40" width="30" height="180" rx="4" fill="#43a047"/><g font-size="20" font-weight="700" text-anchor="middle"><rect x="255" y="30" width="130" height="46" rx="23" fill="#e53935"/><text x="320" y="60" fill="#fff">ใช่</text><rect x="255" y="96" width="130" height="46" rx="23" fill="#fff" stroke="#fb8c00" stroke-width="3"/><text x="320" y="126" fill="#e65100">ไม่แน่ใจ</text><rect x="255" y="162" width="130" height="46" rx="23" fill="#fff" stroke="#43a047" stroke-width="3"/><text x="320" y="192" fill="#2e7d32">ไม่ใช่</text></g></svg><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ประตูความมั่นใจ" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าฟังเสียงไอ"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ถามตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
 </div>
 
@@ -264,7 +264,7 @@ Embedded Systems Integration · คาบ 3 / 14
 <div style="flex:1;height:56%;background:#e3f2fd;border-top:5px solid #1e88e5;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">1 เกณฑ์เดียว</b><br>ค่านิ่ง ไม่แกว่งใกล้เส้น<img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="เครื่องวัดเสียงเกณฑ์ QUIET" style="width:100%;margin-top:6px;border-radius:6px;filter:none">คาบ 2 · QUIET</div>
 <div style="flex:1;height:64%;background:#e3f2fd;border-top:5px solid #1e88e5;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">2 hysteresis</b><br>ค่าแกว่งรอบเส้น<img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="สองเกณฑ์เปิดปิดพัดลม" style="width:100%;margin-top:6px;border-radius:6px;filter:none">คาบ 2 · HYST</div>
 <div style="flex:1;height:72%;background:#ede7f6;border-top:5px solid #5e35b1;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">3 ต้องค้าง N รอบ</b><br>มีหนามสั้น ๆ หลอก · แลก: ช้าลง<img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ยืนยันสามรอบก่อนเชื่อ" style="width:100%;margin-top:6px;border-radius:6px;filter:none">ลองเล่นถัดไป</div>
-<div style="flex:1;height:80%;background:#e3f2fd;border-top:5px solid #1e88e5;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">4 เครื่องสถานะ</b><br>ต้องจำว่าอยู่ขั้นไหน<img src="img/ex/aiot-s12-01-state-machine.webp" alt="เครื่องสถานะสามสถานะ" style="width:100%;margin-top:6px;border-radius:6px;filter:none">คาบ 2 · ด่าน 4</div>
+<div style="flex:1;height:80%;background:#e3f2fd;border-top:5px solid #1e88e5;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">4 เครื่องสถานะ</b><br>ต้องจำว่าอยู่ขั้นไหน<img src="img/ex/aiot-s12-01-state-machine.webp" alt="เครื่องสถานะสามสถานะ" style="width:100%;margin-top:6px;border-radius:6px;filter:none">คาบ 2 · กิจกรรม 4</div>
 <div style="flex:1;height:88%;background:#ede7f6;border-top:5px solid #5e35b1;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">5 เทียบเส้นฐาน</b><br>"ปกติ" แต่ละที่ไม่เท่ากัน · แลก: ต้องเก็บข้อมูลก่อน<img src="img/ex/aiot-s07-01-imu-vibration-monitor.webp" alt="การสั่นเป็นกี่เท่าของเส้นฐาน" style="width:100%;margin-top:6px;border-radius:6px;filter:none">ลองเล่นถัดไป</div>
 <div style="flex:1;height:100%;background:#fff3e0;border-top:5px solid #ef6c00;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">6 AI + ประตู</b><br>รูปแบบซับซ้อนเกินเขียนกฎเอง · แลก: ต้องตอบ "ไม่แน่ใจ" ได้<img src="img/ex/hmi-ai-cough-monitor.webp" alt="โมเดลนับเสียงไอ" style="width:100%;margin-top:6px;border-radius:6px;filter:none"><b>วันนี้</b></div>
 </div>
@@ -545,9 +545,9 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 ## แถว Edge AI ไหนใช้บน Eva Kit ได้
 
 <div class="tiles anim-in" style="grid-template-columns:repeat(5,1fr);gap:10px">
-<div class="tile"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ"><b class="t">ไอ · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a><br>ด่าน 1, 4 · มากับเฟิร์มแวร์</div>
-<div class="tile"><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟด้วยท่าทาง"><b class="t">ท่าทาง · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a><br>ด่าน 2, 4 · มากับเฟิร์มแวร์</div>
-<div class="tile"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้อง"><b class="t">เด็กร้อง · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a><br>ด่าน 4, เพิ่มเติม B · มากับเฟิร์มแวร์</div>
+<div class="tile"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ"><b class="t">ไอ · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a><br>กิจกรรม 1, 4 · มากับเฟิร์มแวร์</div>
+<div class="tile"><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟด้วยท่าทาง"><b class="t">ท่าทาง · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a><br>กิจกรรม 2, 4 · มากับเฟิร์มแวร์</div>
+<div class="tile"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้อง"><b class="t">เด็กร้อง · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a><br>กิจกรรม 4, เพิ่มเติม B · มากับเฟิร์มแวร์</div>
 <div class="tile"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักร"><b class="t">เครื่องจักร · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a><br>เพิ่มเติม A · ติดตั้งจาก Edge AI Store ก่อน</div>
 <div class="tile" style="background:#eceff1;border-color:#cfd8dc"><img src="img/ex/hmi-ai-fall-watch.webp" alt="จอเฝ้าระวังการล้ม"><b class="t" style="color:#607d8b">ไม่ใช้วันนี้</b><a href="https://ide.bentoedge.com/?example=hmi-ai-fall-watch" target="_blank"><code>hmi-ai-fall-watch</code></a><br>หัวไฟล์บอกว่ายังไม่ยืนยันโมเดล</div>
 </div>
@@ -622,13 +622,13 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 <!-- _class: sec -->
 
-<div class="when">0:50 – 2:05 · ลงสนาม ด่าน 1 → 4</div>
+<div class="when">0:50 – 2:05 · ลงมือ กิจกรรม 1 → 4</div>
 
-# ด่านของวันนี้
+# กิจกรรมของวันนี้
 
-<div class="lead">ทำคนเดียวได้ทุกด่าน AI จะตอบผิดบ้างเป็นเรื่องปกติ จดตามที่เห็นจริง ตารางที่มีเลขจริงบอกได้มากกว่าคำว่า "ใช้ได้"</div>
+<div class="lead">ทำคนเดียวได้ทุกกิจกรรม AI จะตอบผิดบ้างเป็นเรื่องปกติ จดตามที่เห็นจริง ตารางที่มีเลขจริงบอกได้มากกว่าคำว่า "ใช้ได้"</div>
 
-<div class="flow"><b>ด่าน 1<br>นับเสียงไอ</b><i>→</i><b>ด่าน 2<br>วาดวงเปิดไฟ</b><i>→</i><b>ด่าน 3<br>ประตูความมั่นใจ</b><i>→</i><b>ด่าน 4<br>ปรับให้หน้างาน</b><i>→</i><b>ด่านบอส<br>ประตูสามทาง</b></div>
+<div class="flow"><b>กิจกรรม 1<br>นับเสียงไอ</b><i>→</i><b>กิจกรรม 2<br>วาดวงเปิดไฟ</b><i>→</i><b>กิจกรรม 3<br>ประตูความมั่นใจ</b><i>→</i><b>กิจกรรม 4<br>ปรับให้หน้างาน</b><i>→</i><b>งานรวม<br>ประตูสามทาง</b></div>
 
 <div class="budget"><span>คลิปเสียงไอ / เด็กร้องในมือถือ <b>เปิดเบา ๆ ใกล้ไมค์</b></span><span>บอร์ดรันโมเดลได้ <b>ทีละตัว</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
@@ -636,7 +636,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 ---
 
-## ด่าน 1 อุ่นเครื่อง · นับเสียงไอด้วยโมเดลในบอร์ด
+## กิจกรรม 1 อุ่นเครื่อง · นับเสียงไอด้วยโมเดลในบอร์ด
 
 <div class="play">
 <div>
@@ -659,7 +659,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 ---
 
-## ด่าน 2 วาดวงในอากาศเพื่อเปิดไฟ
+## กิจกรรม 2 วาดวงในอากาศเพื่อเปิดไฟ
 
 <div class="play">
 <div>
@@ -682,7 +682,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 ---
 
-## ด่าน 3 ประตูความมั่นใจ: วัดด้วยตัวเลข
+## กิจกรรม 3 ประตูความมั่นใจ: วัดด้วยตัวเลข
 
 <div class="play">
 <div>
@@ -710,7 +710,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 ---
 
-## หัวใจของโค้ด ด่าน 3 และบอส: `gate()` สามทาง
+## หัวใจของโค้ด กิจกรรม 3 และงานรวม: `gate()` สามทาง
 
 <div class="cols">
 <div class="c55">
@@ -738,7 +738,7 @@ def gate(history, enter_at, confirm_at):
 <div class="anim-in">
 <p>① <code>history</code> เก็บคะแนน N ผลล่าสุด ผลเก่าหลุดออกเอง</p>
 <p>② ครบ K ครั้งที่ถึง confirm จึงเชื่อ เวลาที่ช้าลง ≈ K × <code>POLL_MS</code> ขึ้นไป</p>
-<p>③ ช่องกลางนี้แหละที่บอสต้องตัดสินว่าหน้างานจะทำอะไร</p>
+<p>③ ช่องกลางนี้แหละที่งานรวมต้องตัดสินว่าหน้างานจะทำอะไร</p>
 </div>
 
 <div class="cap">ไฟล์ของคอร์ส · ลอกแบบ edge_ai ทั้งชุดจาก <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> แต่ตัดเหลือเรื่องเดียว: คำตอบสามทาง</div>
@@ -748,7 +748,7 @@ def gate(history, enter_at, confirm_at):
 
 ---
 
-## ด่าน 4 ปรับ AI ให้เข้ากับหน้างานของฉัน
+## กิจกรรม 4 ปรับ AI ให้เข้ากับหน้างานของฉัน
 
 <div class="play">
 <div>
@@ -777,7 +777,7 @@ def gate(history, enter_at, confirm_at):
 
 ---
 
-## ด่านบอส · AI ที่ตอบว่าไม่แน่ใจได้ ของหน้างานฉัน
+## งานรวม · AI ที่ตอบว่าไม่แน่ใจได้ ของหน้างานฉัน
 
 <div class="cols">
 <div class="c55">
@@ -892,7 +892,7 @@ def gate(history, enter_at, confirm_at):
 <div class="cards clipcards anim-in">
 <div class="card" style="background:#124e78"><b>a1 · AI ในบอร์ดตอบเป็นคลาสกับคะแนน</b>โมเดลในบอร์ดส่งอะไรออกมาทุกรอบ คะแนนต่างจากความดังอย่างไร และทำไมคะแนนสูงครั้งเดียวยังไม่ใช่เหตุการณ์<span class="where">อ่านที่ สไลด์ "หัวใจของโค้ด: เรียกโมเดลในบอร์ด สี่คำสั่ง" · <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a></span></div>
 <div class="card" style="background:#6a1b9a"><b>a2 · ประตูความมั่นใจ: ใช่ ไม่แน่ใจ ไม่ใช่</b>คะแนนต้องถึง confirm กี่ครั้งใน N ผลล่าสุดถึงตอบว่าใช่ ช่วงไหนตอบไม่แน่ใจ และหน้างานของคุณควรทำอะไรตอนที่ AI ไม่แน่ใจ<span class="where">อ่านที่ สไลด์ "ประตูความมั่นใจ" · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py" target="_blank"><code>s03_confidence_gate.py</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a></span></div>
-<div class="card" style="background:#00695c"><b>a3 · ยืนยันมาก ตอบช้า: ทดสอบด้วยตาราง</b>ตาราง 20 ครั้งแยกจับได้ พลาด และเตือนผิดอย่างไร หน้างานของคุณพลาดกับเตือนผิดอันไหนแพงกว่า และเลือก K, N จากตัวเลขอย่างไร<span class="where">อ่านที่ สไลด์ "แลกกัน: ยืนยันมาก ตอบช้า" · ใบงาน ด่าน 3 และด่านบอส</span></div>
+<div class="card" style="background:#00695c"><b>a3 · ยืนยันมาก ตอบช้า: ทดสอบด้วยตาราง</b>ตาราง 20 ครั้งแยกจับได้ พลาด และเตือนผิดอย่างไร หน้างานของคุณพลาดกับเตือนผิดอันไหนแพงกว่า และเลือก K, N จากตัวเลขอย่างไร<span class="where">อ่านที่ สไลด์ "แลกกัน: ยืนยันมาก ตอบช้า" · ใบงาน กิจกรรม 3 และงานรวม</span></div>
 <div class="card" style="background:#bf360c"><b>a4 · อะไรออกจากบอร์ด: Edge AI กับความเป็นส่วนตัว</b>ทำไมเสียงดิบกับค่า IMU ดิบอยู่ในบอร์ด ส่งออกแค่ชื่อคลาสกับคะแนน และชี้ในโค้ดได้อย่างไรว่าอะไรออกไปบ้าง<span class="where">อ่านที่ สไลด์ "อะไรออกจากบอร์ด" · ฟังก์ชัน ai_payload() ใน <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a></span></div>
 </div>
 
@@ -939,13 +939,13 @@ def gate(history, enter_at, confirm_at):
 
 <!-- videos:end -->
 
-## สรุปหลังเกม (5 นาที)
+## สรุปท้ายคาบ (5 นาที)
 
 <div class="cols">
 <div>
 
 ```
-s03 | ด่าน _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
+s03 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
 ```
 
 **กฎหนึ่งบรรทัดของวันนี้**

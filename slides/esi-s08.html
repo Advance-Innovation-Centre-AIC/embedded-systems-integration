@@ -11,7 +11,7 @@
 </style></head><body><div class="bespoke-marp-osc"><button data-bespoke-marp-osc="prev" tabindex="-1" title="Previous slide">Previous slide</button><span data-bespoke-marp-osc="page"></span><button data-bespoke-marp-osc="next" tabindex="-1" title="Next slide">Next slide</button><button data-bespoke-marp-osc="fullscreen" tabindex="-1" title="Toggle fullscreen (f)">Toggle fullscreen</button><button data-bespoke-marp-osc="overview" tabindex="-1" title="Toggle overview view (o)">Toggle overview view</button><button data-bespoke-marp-osc="presenter" tabindex="-1" title="Open presenter view (p)">Open presenter view</button></div><div id=":$p"><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-header="[หน้าหลักคอร์ส](../index.html)" data-class="cover" data-theme="default" lang="C" class="cover" style="--header:[หน้าหลักคอร์ส](../index.html);--class:cover;--theme:default;--marpit-advanced-background-split:44%;" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-marpit-advanced-background="background" data-marpit-advanced-background-split="right"><div data-marpit-advanced-background-container="true" data-marpit-advanced-background-direction="vertical"><figure style="background-image:url(&quot;img/guide/m_tiny_06_run_a_fault_th_dark.webp&quot;);background-size:contain;"></figure><figure style="background-image:url(&quot;img/guide/rb_reterminal_local_08.webp&quot;);background-size:contain;"></figure></div></section></foreignObject><foreignObject width="56%" height="720"><section id="1" data-header="[หน้าหลักคอร์ส](../index.html)" data-class="cover" data-theme="default" lang="C" class="cover" style="--header:[หน้าหลักคอร์ส](../index.html);--class:cover;--theme:default;--marpit-advanced-background-split:44%;" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-marpit-advanced-background="content" data-marpit-advanced-background-split="right">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
 
-<h1 id="%E0%B8%84%E0%B8%B2%E0%B8%9A-08-%E0%B8%A5%E0%B8%87%E0%B8%AA%E0%B8%99%E0%B8%B2%E0%B8%A1%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87-%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B9%83%E0%B8%8A%E0%B9%89-bento-scene">คาบ 08 ลงสนามจริง: เป็นผู้ใช้ BENTO Scene</h1>
+<h1 id="%E0%B8%84%E0%B8%B2%E0%B8%9A-08-%E0%B8%A5%E0%B8%87%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87-%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B9%83%E0%B8%8A%E0%B9%89-bento-scene">คาบ 08 ลงมือจริง: เป็นผู้ใช้ BENTO Scene</h1>
 <h2 id="%E0%B8%94%E0%B8%B9%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99-%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%84%E0%B9%88%E0%B8%AD%E0%B8%A2%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94">ดูหน้างานก่อน แล้วค่อยต่อบอร์ด</h2>
 <blockquote>
 <p><strong>Scene กดให้เสียได้ ไม่มีอะไรพังจริง แต่บอร์ดได้ข้อความแบบเดียวกับตอนเครื่องเสียจริง</strong></p>
@@ -23,19 +23,19 @@
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B9%80%E0%B8%A3%E0%B8%B2%E0%B8%88%E0%B8%B0%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3">วันนี้เราจะได้อะไร</h2>
 <div class="trio anim-in">
-<figure><img src="img/guide/m_tiny_06_run_a_fault_th_dark.webp" alt="BENTO Scene ระบบถังน้ำเล็ก เหตุปั๊มค้างกำลังทำงาน ปุ่มเหตุเป็นสีแดง" /><figcaption style="font-size:.74em"><b>ด่าน 1–2</b> เปิดหน้างานของสายตัวเอง เล่นเหตุขัดข้องแล้วรีเซ็ต</figcaption></figure>
-<figure><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจของ Scene ขึ้นว่าผ่านครบทุกข้อ" /><figcaption style="font-size:.74em"><b>ด่าน 3</b> อ่านโจทย์ของกรรมการ: ภารกิจที่ Scene ตรวจให้</figcaption></figure>
-<figure><img src="img/guide/rb_reterminal_local_08.webp" alt="จอ reTerminal ขึ้นป้าย LIVE BENTO Scene" /><figcaption style="font-size:.74em"><b>ด่าน 4 + บอส</b> reTerminal จับคู่กับ Scene แล้วขึ้น LIVE</figcaption></figure>
+<figure><img src="img/guide/m_tiny_06_run_a_fault_th_dark.webp" alt="BENTO Scene ระบบถังน้ำเล็ก เหตุปั๊มค้างกำลังทำงาน ปุ่มเหตุเป็นสีแดง" /><figcaption style="font-size:.74em"><b>กิจกรรม 1–2</b> เปิดหน้างานของสายตัวเอง เล่นเหตุขัดข้องแล้วรีเซ็ต</figcaption></figure>
+<figure><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจของ Scene ขึ้นว่าผ่านครบทุกข้อ" /><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> อ่านโจทย์ของกรรมการ: ภารกิจที่ Scene ตรวจให้</figcaption></figure>
+<figure><img src="img/guide/rb_reterminal_local_08.webp" alt="จอ reTerminal ขึ้นป้าย LIVE BENTO Scene" /><figcaption style="font-size:.74em"><b>กิจกรรม 4 + งานรวม</b> reTerminal จับคู่กับ Scene แล้วขึ้น LIVE</figcaption></figure>
 </div>
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br />+ ถามสด</div>
 <div style="flex:30;background:#5e35b1"><b>0:20</b>โค้ชสาธิต<br />ปูพื้น + ลองเล่น</div>
-<div style="flex:45;background:#1e88e5"><b>0:50</b>ด่าน 1–2<br />เปิด · เล่นเหตุ</div>
+<div style="flex:45;background:#1e88e5"><b>0:50</b>กิจกรรม 1–2<br />เปิด · เล่นเหตุ</div>
 <div style="flex:10;background:#ff9f1c"><b>1:35</b>พัก</div>
-<div style="flex:35;background:#00897b"><b>1:45</b>ด่าน 3–4<br />ภารกิจ · จับคู่</div>
-<div style="flex:15;background:#c62828"><b>2:20</b>ด่านบอส<br />LIVE</div>
+<div style="flex:35;background:#00897b"><b>1:45</b>กิจกรรม 3–4<br />ภารกิจ · จับคู่</div>
+<div style="flex:15;background:#c62828"><b>2:20</b>งานรวม<br />LIVE</div>
 <div style="flex:10;background:#f9a825"><b>2:35</b>DT</div>
-<div style="flex:15;background:#37474f"><b>2:45</b>สรุป<br />หลังเกม</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>สรุป<br />ท้ายคาบ</div>
 </div>
 <div class="credit">ภาพจาก BENTO Scene และจอ reTerminal · คู่มือ BENTO Scene · ใบงาน sessions/s08-scene-user/README.md</div>
 </section>
@@ -44,7 +44,7 @@
 <h2 id="%E0%B9%80%E0%B8%A3%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%95%E0%B8%A3%E0%B8%87%E0%B9%84%E0%B8%AB%E0%B8%99%E0%B8%94%E0%B8%B5-%E0%B9%80%E0%B8%A5%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%95%E0%B8%B9%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%96%E0%B8%99%E0%B8%B1%E0%B8%94">เริ่มตรงไหนดี เลือกประตูที่ถนัด</h2>
 <div class="trio anim-in">
 <figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic ป้าย SIM ยังไม่ต่อ Scene" /><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็ขึ้นป้าย SIM</figcaption></figure>
-<figure><img src="img/guide/farm_main_tech.webp" alt="หน้าต่าง BENTO Scene ระบบฟาร์มผัก เปิดแผงช่างครบ" /><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ปุ่มและแผงของ Scene" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/guide/farm_main_tech.webp" alt="หน้าต่าง BENTO Scene ระบบฟาร์มผัก เปิดแผงช่างครบ" /><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ปุ่มและแผงของ Scene" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/guide/rb_reterminal_local_08.webp" alt="จอ reTerminal ขึ้น LIVE" /><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: จอ reTerminal ขึ้น LIVE (ภาพนี้คือระบบสภาพอากาศ ของคุณเป็นจอของสายตัวเอง)</figcaption></figure>
 </div>
 <div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
@@ -188,7 +188,7 @@
 <g opacity="0"><animateMotion dur="5s" repeatCount="indefinite" path="M260 258 L260 214" keyPoints="0;0;1;1" keyTimes="0;0.150;0.400;1" calcMode="linear"/><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.140;0.150;0.550;0.560;1"/><circle r="9" fill="#78909c" /></g>
 <g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.400;0.410;0.700;0.710;1"/><text x="260" y="236" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="middle">เข้าไม่ได้</text></g>
 <rect x="385" y="10" width="330" height="330" rx="16" fill="#e3f2fd" stroke="#1565c0" stroke-width="3" />
-<text x="550" y="44" font-size="21" font-weight="700" fill="#1565c0" text-anchor="middle">แชร์ · เฉพาะที่จับคู่</text><text x="550" y="68" font-size="14" fill="#37474f" text-anchor="middle">ด่าน 4 วันนี้</text>
+<text x="550" y="44" font-size="21" font-weight="700" fill="#1565c0" text-anchor="middle">แชร์ · เฉพาะที่จับคู่</text><text x="550" y="68" font-size="14" fill="#37474f" text-anchor="middle">กิจกรรม 4 วันนี้</text>
 <rect x="495" y="84" width="110" height="64" rx="6" fill="#37474f" /><rect x="503" y="91" width="94" height="48" rx="3" fill="#5e35b1" /><text x="550" y="121" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Scene</text><path d="M482 152 h136 l-9 9 h-118z" fill="#546e7a" />
 <path d="M415 205 H685" stroke="#1565c0" stroke-width="7" stroke-dasharray="18 8" />
 <rect x="443" y="262" width="64" height="40" rx="6" fill="#fff" stroke="#455a64" stroke-width="2" /><rect x="453" y="270" width="44" height="18" rx="2" fill="#0d1117" /><text x="475" y="324" font-size="14" fill="#37474f" text-anchor="middle">จับคู่แล้ว</text>
@@ -224,7 +224,7 @@
 <li><span>ดูช่อง <b>IP เครื่องนี้</b> ถ้าเป็น <code>127.0.0.1</code> บอร์ดในวงยังต่อไม่ได้</span></li>
 <li><span>กดป้าย <b>เครื่องนี้เท่านั้น</b> อ่านแผ่น <b>แชร์และจับคู่</b> แล้วกด Esc (ยังไม่ต้องตั้งรหัส)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ตอนนี้ Scene รับเฉพาะเครื่องนี้ ซึ่งปลอดภัยแล้ว ด่าน 4 เราค่อยแชร์แบบ "เฉพาะที่จับคู่"</div>
+<div class="see"><b>ควรเห็น</b> ตอนนี้ Scene รับเฉพาะเครื่องนี้ ซึ่งปลอดภัยแล้ว กิจกรรม 4 เราค่อยแชร์แบบ "เฉพาะที่จับคู่"</div>
 <div class="warn">ใช้ Scene บนเครือข่ายห้องแล็บเท่านั้น อย่าเปิดพอร์ตของ Scene ออกอินเทอร์เน็ต</div>
 </div>
 </div>
@@ -450,10 +450,10 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-class="sec" data-theme="default" lang="C" class="sec" data-marpit-pagination="22" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--class:sec;--theme:default;" data-marpit-pagination-total="35" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
-<div class="when">0:50 – 2:20 · ลงสนาม ด่าน 1 → 4 → บอส</div>
-<h1 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89">ด่านของวันนี้</h1>
-<div class="lead">ทำคนเดียวได้ทุกด่าน ติดเกิน 5 นาทีให้ไล่คำใบ้ทีละขั้นในใบงาน</div>
-<div class="flow"><b>ด่าน 1<br />เปิดหน้างาน</b><i>→</i><b>ด่าน 2<br />ทำให้เสีย</b><i>→</i><b>ด่าน 3<br />อ่านภารกิจ</b><i>→</i><b>ด่าน 4<br />จับคู่ reTerminal</b><i>→</i><b>บอส<br />LIVE</b></div>
+<div class="when">0:50 – 2:20 · ลงมือ กิจกรรม 1 → 4 → งานรวม</div>
+<h1 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89">กิจกรรมของวันนี้</h1>
+<div class="lead">ทำคนเดียวได้ทุกกิจกรรม ติดเกิน 5 นาทีให้ไล่คำใบ้ทีละขั้นในใบงาน</div>
+<div class="flow"><b>กิจกรรม 1<br />เปิดหน้างาน</b><i>→</i><b>กิจกรรม 2<br />ทำให้เสีย</b><i>→</i><b>กิจกรรม 3<br />อ่านภารกิจ</b><i>→</i><b>กิจกรรม 4<br />จับคู่ reTerminal</b><i>→</i><b>งานรวม<br />LIVE</b></div>
 <div class="budget"><span>ชื่อบอร์ด <b>ret-&lt;เลขโต๊ะ&gt;</b> · <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>ใบงาน <b>sessions/s08-scene-user/</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="23" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="35" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -464,7 +464,7 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 <tr>
 <th>หน้างาน</th>
 <th>สาย · ระบบใน Scene</th>
-<th><span class="dev ret">reTerminal</span> (บอส)</th>
+<th><span class="dev ret">reTerminal</span> (งานรวม)</th>
 <th><span class="dev eva">Eva Kit</span> (ลับ)</th>
 </tr>
 </thead>
@@ -501,11 +501,11 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 </tr>
 </tbody>
 </table>
-<div class="no">ไม่ใช้ทำด่าน: <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-mid" target="_blank"><code>hmi-industry-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-weather-scene-basic" target="_blank"><code>hmi-weather-scene-basic</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-pet-scene-basic" target="_blank"><code>hmi-pet-scene-basic</code></a> · ชุดฟาร์มบน Eva Kit · <a href="https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic" target="_blank"><code>hmi-healthcare-scene-basic</code></a> บน Eva Kit</div>
+<div class="no">ไม่ใช้ทำกิจกรรม: <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-mid" target="_blank"><code>hmi-industry-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-weather-scene-basic" target="_blank"><code>hmi-weather-scene-basic</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-pet-scene-basic" target="_blank"><code>hmi-pet-scene-basic</code></a> · ชุดฟาร์มบน Eva Kit · <a href="https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic" target="_blank"><code>hmi-healthcare-scene-basic</code></a> บน Eva Kit</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="24" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="35" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99-1-%E0%B8%AD%E0%B8%B8%E0%B9%88%E0%B8%99%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87--%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B1%E0%B8%99">ด่าน 1 อุ่นเครื่อง · เปิดหน้างานของฉัน</h2>
+<h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-1-%E0%B8%AD%E0%B8%B8%E0%B9%88%E0%B8%99%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87--%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B1%E0%B8%99">กิจกรรม 1 อุ่นเครื่อง · เปิดหน้างานของฉัน</h2>
 <div class="play">
 <div>
 <div class="shot"><img src="img/guide/m_tiny_02_choose_tiny_tank_th_dark.webp" alt="รายการเปลี่ยนระบบพร้อมช่องค้นหา พิมพ์ชื่อระบบแล้วคลิก" /></div>
@@ -525,7 +525,7 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="25" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="25" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="35" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99-2-%E0%B8%97%E0%B8%B3%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B8%A2--%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%99%E0%B9%80%E0%B8%AB%E0%B8%95%E0%B8%B8%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%95">ด่าน 2 ทำให้หน้างานเสีย · เล่นเหตุแล้วรีเซ็ต</h2>
+<h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-2-%E0%B8%97%E0%B8%B3%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B8%A2--%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%99%E0%B9%80%E0%B8%AB%E0%B8%95%E0%B8%B8%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%95">กิจกรรม 2 ทำให้หน้างานเสีย · เล่นเหตุแล้วรีเซ็ต</h2>
 <div class="play">
 <div>
 <div class="shot"><img src="img/guide/m_tiny_05_watch_the_mqtt_log_th_dark.webp" alt="แผงข้อความ MQTT และแผงเหตุขัดข้องเปิดอยู่" /></div>
@@ -545,7 +545,7 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="26" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="26" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="35" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99-3-%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B9%82%E0%B8%88%E0%B8%97%E0%B8%A2%E0%B9%8C%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3--%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88">ด่าน 3 อ่านโจทย์ของกรรมการ · ภารกิจ</h2>
+<h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-3-%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B9%82%E0%B8%88%E0%B8%97%E0%B8%A2%E0%B9%8C%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3--%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88">กิจกรรม 3 อ่านโจทย์ของกรรมการ · ภารกิจ</h2>
 <div class="play">
 <div>
 <div class="shot"><img src="img/guide/dc_missions.webp" alt="แท็บภารกิจของระบบศูนย์ข้อมูล เห็นภารกิจแรกสามข้อ" /></div>
@@ -565,7 +565,7 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="27" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="27" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="35" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99-4-%E0%B8%9E%E0%B8%B2%E0%B8%88%E0%B8%AD%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A--%E0%B8%88%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%B9%E0%B9%88-reterminal">ด่าน 4 พาจอหน้างานเข้าระบบ · จับคู่ reTerminal</h2>
+<h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-4-%E0%B8%9E%E0%B8%B2%E0%B8%88%E0%B8%AD%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A--%E0%B8%88%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%B9%E0%B9%88-reterminal">กิจกรรม 4 พาจอหน้างานเข้าระบบ · จับคู่ reTerminal</h2>
 <div class="play">
 <div>
 <div style="overflow:hidden;width:600px;height:340px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/rb_reterminal_local_04.webp" alt="ฟอร์มจับคู่บอร์ด บทบาทผู้ควบคุม และหัวข้อที่ให้บอร์ดสั่งงานได้ พร้อมปุ่มสร้างรหัส" style="display:block;max-width:none;width:1272px;margin:-318px 0 0 -350px;filter:none" /></div>
@@ -585,7 +585,7 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="28" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="35" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%AD%E0%B8%AA-%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A-5--%E0%B8%88%E0%B8%AD%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B1%E0%B8%99%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99-live">ด่านบอส (ระดับ 5) · จอหน้างานของฉันขึ้น LIVE</h2>
+<h2 id="%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%A7%E0%B8%A1-%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A-5--%E0%B8%88%E0%B8%AD%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B1%E0%B8%99%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99-live">งานรวม (ระดับ 5) · จอหน้างานของฉันขึ้น LIVE</h2>
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic สายบรรจุขวด PET" style="max-height:215px" /></div>
@@ -598,7 +598,7 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 <li><span>วาง 5 บรรทัดจากแผงต่อบอร์ดทับหัวไฟล์ (ไม่แก้ <code>mqtt.connect</code>)</span></li>
 <li><span><b>Program to Device</b> ลง reTerminal รอ <b>SIM → LIVE</b></span></li>
 <li><span>แตะ <b>ส่งสถานะ</b> → แผงข้อความ ตัวกรอง <b>บอร์ด</b></span></li>
-<li><span>เล่นเหตุจากด่าน 2 ดูว่าจอเปลี่ยนตามไหม แล้วรีเซ็ต</span></li>
+<li><span>เล่นเหตุจากกิจกรรม 2 ดูว่าจอเปลี่ยนตามไหม แล้วรีเซ็ต</span></li>
 </ol>
 <div class="boss"><b>ผ่านเมื่อ (โค้ชเห็นครบ 3):</b> ป้าย LIVE บนจอ · ชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> ในแผงต่อบอร์ด · แถว <code>gateway/status</code> ที่มาจากบอร์ด</div>
 </div>
@@ -615,7 +615,7 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 </div>
 <div>
 <div style="overflow:hidden;width:508px;height:186px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อ" style="display:block;max-width:none;width:1200px;margin:-640px 0 0 -680px;filter:none" /></div>
-<div class="quest"><b class="lv">ลับ 2</b> <span class="dev scene">Scene</span> ให้กรรมการตัดสิน · กด เริ่ม ภารกิจจากด่าน 3 ตอน reTerminal LIVE แล้วบอกได้ว่าตัวอย่าง basic ขาดคำเตือนอะไร</div>
+<div class="quest"><b class="lv">ลับ 2</b> <span class="dev scene">Scene</span> ให้กรรมการตัดสิน · กด เริ่ม ภารกิจจากกิจกรรม 3 ตอน reTerminal LIVE แล้วบอกได้ว่าตัวอย่าง basic ขาดคำเตือนอะไร</div>
 <div class="quest"><b class="lv">ลับ 3</b> ตั้ง ×10 ดูการ์ดกับภารกิจเปลี่ยนอย่างไร เขียน 1 ประโยคว่าทำไมคู่มือให้ตรวจที่ ×1</div>
 </div>
 </div>
@@ -636,7 +636,7 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 <tbody>
 <tr>
 <td>IP เครื่องนี้ = <code>127.0.0.1</code></td>
-<td>ยังไม่แชร์ → ด่าน 4 ข้อ 1</td>
+<td>ยังไม่แชร์ → กิจกรรม 4 ข้อ 1</td>
 </tr>
 <tr>
 <td>ค้าง SIM</td>
@@ -738,8 +738,8 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="35" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html)" data-theme="default" lang="C" data-marpit-pagination="35" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html);--theme:default;" data-marpit-pagination-total="35" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html">หน้าหลักคอร์ส</a></header>
 
-<h2 id="%E0%B8%AA%E0%B8%A3%E0%B8%B8%E0%B8%9B%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B9%80%E0%B8%81%E0%B8%A1-5-%E0%B8%99%E0%B8%B2%E0%B8%97%E0%B8%B5">สรุปหลังเกม (5 นาที)</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>s08 | ด่าน _/5 | มั่นใจ _/5 | สาย ____ ระบบ ____ | ติด: ________ | คาบหน้าจะลอง: ________
+<h2 id="%E0%B8%AA%E0%B8%A3%E0%B8%B8%E0%B8%9B%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%84%E0%B8%B2%E0%B8%9A-5-%E0%B8%99%E0%B8%B2%E0%B8%97%E0%B8%B5">สรุปท้ายคาบ (5 นาที)</h2>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>s08 | กิจกรรม _/5 | มั่นใจ _/5 | สาย ____ ระบบ ____ | ติด: ________ | คาบหน้าจะลอง: ________
 </code></pre>
 <div class="cols">
 <div>

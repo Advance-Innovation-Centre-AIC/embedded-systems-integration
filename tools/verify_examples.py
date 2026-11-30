@@ -38,11 +38,11 @@ SPAN_RE = re.compile(
     r"|(?P<file>(?:examples/)?[a-z0-9_]+\.py)\b"
     rf"|(?<![\w/.-])(?P<text>{ID_RE})(?![\w-])"
 )
-QUEST_RE = re.compile(r"^###\s+ด่าน\s*(?:(?P<n>[1-4])\b|(?P<boss>บอส))")
+QUEST_RE = re.compile(r"^###\s+กิจกรรม\s*(?:(?P<n>[1-4])\b|(?P<boss>งานรวม))")
 # A board named in the parenthesis right after an id, or "ลง/บน <board>" right after it.
 AFTER_RE = re.compile(r"^[`\s]*(?:\]\([^)]*\))?\s*(?:\(([^)]*)\)|((?:ลง|บน)\s*\S+(?: Kit)?))")
 # Text that tells the student NOT to use the id that follows.
-AVOID_LINE_RE = re.compile(r"ไม่ใช้ทำด่าน|อย่าใช้ทำด่าน")
+AVOID_LINE_RE = re.compile(r"ไม่ใช้ทำกิจกรรม|อย่าใช้ทำกิจกรรม")
 AVOID_NEAR_RE = re.compile(r"ไม่ใช่|ไม่ใช้|อย่าใช้")
 # Rows that run but must not carry a quest. Source: TESAIoT_PLAN/2026-11-29-esi-v1/FACTS.md §3-§4 (rc.129).
 KNOWN_BUGS = {

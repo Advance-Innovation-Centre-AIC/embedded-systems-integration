@@ -4,7 +4,7 @@ theme: default
 paginate: true
 transition: fade
 header: "[หน้าหลักคอร์ส](../index.html)"
-title: "คาบ 07 ด่านบอสใหญ่ IoT App ตัวแรกของฉัน · Embedded Systems Integration"
+title: "คาบ 07 งานรวมใหญ่ IoT App ตัวแรกของฉัน · Embedded Systems Integration"
 ---
 
 <!-- fit-css -->
@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -149,7 +149,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 ![bg right:44% vertical contain](img/ex/tiny-tank.webp)
 ![bg contain](img/guide/hmi-farm-3level-reterminal.webp)
 
-# คาบ 07 ด่านบอสใหญ่ปิดช่วงที่ 1
+# คาบ 07 งานรวมใหญ่ปิดช่วงที่ 1
 
 ## IoT App ตัวแรกของฉัน: Eva Kit + reTerminal
 
@@ -162,17 +162,17 @@ Embedded Systems Integration · คาบ 7 / 14
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.74em"><b>ด่าน 2</b> Eva Kit ส่งค่าที่ไอเดียของเราต้องใช้ (ภาพใกล้เคียง: ต้นแบบของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a>)</figcaption></figure>
-<figure><img src="img/ex/tiny-tank.webp" alt="จอ reTerminal วงโค้งระดับน้ำ ปุ่ม และป้ายสถานะ"><figcaption style="font-size:.74em"><b>ด่าน 3</b> reTerminal รับค่า LIVE ใช้คำของหน้างานเรา (ภาพใกล้เคียง: ต้นแบบของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a>)</figcaption></figure>
-<figure><img src="img/guide/ide_first-project_shots_studio-s9.webp" alt="HMI Studio เขียนโค้ดแล้วรันจอใน Emulator"><figcaption style="font-size:.74em"><b>ด่าน 4 → บอส</b> จอจาก HMI Studio แล้วสาธิต 3 นาที</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> Eva Kit ส่งค่าที่ไอเดียของเราต้องใช้ (ภาพใกล้เคียง: ต้นแบบของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a>)</figcaption></figure>
+<figure><img src="img/ex/tiny-tank.webp" alt="จอ reTerminal วงโค้งระดับน้ำ ปุ่ม และป้ายสถานะ"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> reTerminal รับค่า LIVE ใช้คำของหน้างานเรา (ภาพใกล้เคียง: ต้นแบบของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a>)</figcaption></figure>
+<figure><img src="img/guide/ide_first-project_shots_studio-s9.webp" alt="HMI Studio เขียนโค้ดแล้วรันจอใน Emulator"><figcaption style="font-size:.74em"><b>กิจกรรม 4 → งานรวม</b> จอจาก HMI Studio แล้วสาธิต 3 นาที</figcaption></figure>
 </div>
 
 <div class="timeline">
 <div style="flex:15;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
 <div style="flex:10;background:#37474f"><b>0:15</b>กติกา</div>
-<div style="flex:20;background:#f9a825"><b>0:25</b>Ideate<br>ด่าน 1</div>
-<div style="flex:75;background:#1e88e5"><b>0:45</b>สปรินต์สร้าง<br>ด่าน 2 → 3 → 4</div>
-<div style="flex:52;background:#c62828"><b>2:00</b>รอบสาธิต<br>ด่านบอส</div>
+<div style="flex:20;background:#f9a825"><b>0:25</b>Ideate<br>กิจกรรม 1</div>
+<div style="flex:75;background:#1e88e5"><b>0:45</b>สปรินต์สร้าง<br>กิจกรรม 2 → 3 → 4</div>
+<div style="flex:52;background:#c62828"><b>2:00</b>รอบสาธิต<br>งานรวม</div>
 <div style="flex:8;background:#37474f"><b>2:52</b>สรุป</div>
 </div>
 
@@ -184,7 +184,7 @@ Embedded Systems Integration · คาบ 7 / 14
 
 <div class="trio anim-in">
 <figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ส่งค่าจริงออกไป"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิดคู่ไฟล์ของคาบ 6 ที่รันได้แล้ว แล้วแก้ทีละจุด</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอสามสถานะกับเส้นแบ่ง OK WARN ALERT"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "เครื่องสถานะ" หน้าเดียว แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอสามสถานะกับเส้นแบ่ง OK WARN ALERT"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "เครื่องสถานะ" หน้าเดียว แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 กับปั๊ม P-1"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ดูจอนี้ แล้วบอกตัวเองว่ามันตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
 </div>
 
@@ -194,7 +194,7 @@ Embedded Systems Integration · คาบ 7 / 14
 
 ---
 
-## ทำไมต้องมีด่านบอสปิดช่วงที่ 1: คะแนนอยู่ที่การอธิบาย
+## ทำไมต้องมีงานรวมปิดช่วงที่ 1: คะแนนอยู่ที่การอธิบาย
 
 <div class="fig">
 <svg viewBox="0 0 1100 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="เกณฑ์ 20 คะแนน ห้าข้อ ข้อละ 4 คะแนน ข้อ 4 อธิบายโค้ดและข้อ 5 แก้สดรวม 8 คะแนน">
@@ -213,7 +213,7 @@ Embedded Systems Integration · คาบ 7 / 14
 <text x="815" y="232" font-size="26" font-weight="700" fill="#c62828">8 / 20</text>
 <text x="815" y="262" font-size="17" fill="#37474f">มากกว่าข้อ 1 ที่ดูแค่ว่าระบบทำงาน</text>
 </g>
-<text x="20" y="318" font-size="16" fill="#546e7a">ผ่านด่านบอสใหญ่ ≥ 12 / 20 · คิดเป็น 15% ของคะแนนรวม</text>
+<text x="20" y="318" font-size="16" fill="#546e7a">ผ่านงานรวมใหญ่ ≥ 12 / 20 · คิดเป็น 15% ของคะแนนรวม</text>
 </svg>
 </div>
 
@@ -392,7 +392,7 @@ Embedded Systems Integration · คาบ 7 / 14
 
 <!-- _class: sec -->
 
-<div class="when">0:25 – 0:45 · 20 นาที · ด่าน 1</div>
+<div class="when">0:25 – 0:45 · 20 นาที · กิจกรรม 1</div>
 
 # Ideate: คิดหลายทาง แล้วเลือกหนึ่ง
 
@@ -453,7 +453,7 @@ Embedded Systems Integration · คาบ 7 / 14
 
 ---
 
-## ด่าน 1 Ideate · Crazy 8s แล้วเลือกหนึ่ง
+## กิจกรรม 1 Ideate · Crazy 8s แล้วเลือกหนึ่ง
 
 <div class="play">
 <div>
@@ -493,19 +493,19 @@ Embedded Systems Integration · คาบ 7 / 14
 
 <!-- _class: sec -->
 
-<div class="when">0:45 – 2:00 · 75 นาที · ด่าน 2 → 3 → 4</div>
+<div class="when">0:45 – 2:00 · 75 นาที · กิจกรรม 2 → 3 → 4</div>
 
 # สปรินต์สร้าง
 
 <div class="lead">เริ่มจากคู่ไฟล์คาบ 6 ที่รันได้แล้ว แก้ทีละจุด ส่งลงบอร์ด ดูว่ายัง LIVE แล้วค่อยแก้ต่อ</div>
 
-<div class="flow"><b>ด่าน 2<br>Eva ส่งค่าของฉัน</b><i>→</i><b>ด่าน 3<br>คำของหน้างาน</b><i>→</i><b>ยืดเส้น<br>5 นาที</b><i>→</i><b>ด่าน 4<br>จอจาก Studio</b><i>→</i><b>บอส<br>สาธิต 3 นาที</b></div>
+<div class="flow"><b>กิจกรรม 2<br>Eva ส่งค่าของฉัน</b><i>→</i><b>กิจกรรม 3<br>คำของหน้างาน</b><i>→</i><b>ยืดเส้น<br>5 นาที</b><i>→</i><b>กิจกรรม 4<br>จอจาก Studio</b><i>→</i><b>งานรวม<br>สาธิต 3 นาที</b></div>
 
 <div class="budget"><span>broker <b>broker.hivemq.com</b> : <b>1883</b></span><span>Eva <b>bento-esi-eva-&lt;โต๊ะ&gt;</b></span><span>reTerminal <b>bento-esi-ret-&lt;โต๊ะ&gt;</b></span><span>ข้อความ <b>&lt; 255 ไบต์</b></span></div>
 
 ---
 
-## ด่าน 2 อุปกรณ์ภาคสนามของฉัน (Eva Kit)
+## กิจกรรม 2 อุปกรณ์ภาคสนามของฉัน (Eva Kit)
 
 <div class="play">
 <div>
@@ -527,7 +527,7 @@ Embedded Systems Integration · คาบ 7 / 14
 
 ---
 
-## หัวใจของโค้ด ด่าน 2: เปลี่ยนค่าที่อ่าน ไม่เปลี่ยนท่อ
+## หัวใจของโค้ด กิจกรรม 2: เปลี่ยนค่าที่อ่าน ไม่เปลี่ยนท่อ
 
 <div class="cols">
 <div>
@@ -573,7 +573,7 @@ S["rseq"] = r["seq"]
 
 ---
 
-## ด่าน 3 ต่อครบสาย · จอหน้างานใช้คำของหน้างานฉัน
+## กิจกรรม 3 ต่อครบสาย · จอหน้างานใช้คำของหน้างานฉัน
 
 <div class="play">
 <div>
@@ -583,7 +583,7 @@ S["rseq"] = r["seq"]
 <div>
 <p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> ของตัวเองจากคาบ 6</p>
 <ol class="steps">
-<li><span><code>listen()</code> อ่านคีย์ใหม่จากด่าน 2</span></li>
+<li><span><code>listen()</code> อ่านคีย์ใหม่จากกิจกรรม 2</span></li>
 <li><span>เปลี่ยนหัวจอ คำบอกสถานะ และ <code>LOW</code> <code>HIGH</code> ตามคนหน้างานของเรา</span></li>
 <li><span>ตั้ง <code>STALE_MS</code> ให้เหมาะกับงาน พร้อมเหตุผลในคอมเมนต์</span></li>
 <li><span>ส่งลง reTerminal แล้วทดสอบ 3 วินาทีกับเพื่อน 1 คน</span></li>
@@ -596,7 +596,7 @@ S["rseq"] = r["seq"]
 
 ---
 
-## หัวใจของโค้ด ด่าน 3: ตัดสินที่เดียว ไล่จากเข้มที่สุด
+## หัวใจของโค้ด กิจกรรม 3: ตัดสินที่เดียว ไล่จากเข้มที่สุด
 
 <div class="cols">
 <div>
@@ -636,11 +636,11 @@ words, colour = judge(V["level"], fresh)
 
 # ยืดเส้น 5 นาที
 
-ลุกเดิน ดื่มน้ำ แล้วกลับมาต่อด่าน 4: จอจาก HMI Studio
+ลุกเดิน ดื่มน้ำ แล้วกลับมาต่อกิจกรรม 4: จอจาก HMI Studio
 
 ---
 
-## ด่าน 4 จอของฉันจาก HMI Studio
+## กิจกรรม 4 จอของฉันจาก HMI Studio
 
 <div class="play">
 <div>
@@ -700,7 +700,7 @@ words, colour = judge(V["level"], fresh)
 
 <!-- _class: sec -->
 
-<div class="when">2:00 – 2:52 · รอบสาธิต (ด่านบอส ระดับ 5)</div>
+<div class="when">2:00 – 2:52 · รอบสาธิต (งานรวม ระดับ 5)</div>
 
 # สาธิต IoT App ตัวแรกของฉัน 3 นาที
 
@@ -733,7 +733,7 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
-## เกณฑ์ด่านบอสใหญ่ (20 คะแนน)
+## เกณฑ์งานรวมใหญ่ (20 คะแนน)
 
 | เกณฑ์ | 0 | 2 | 4 |
 |---|---|---|---|
@@ -747,7 +747,7 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
-## ด่านบอส · สาธิต IoT App ตัวแรกของฉัน
+## งานรวม · สาธิต IoT App ตัวแรกของฉัน
 
 <div class="cols">
 <div>
@@ -794,7 +794,7 @@ words, colour = judge(V["level"], fresh)
 
 **ขั้น Ideate** · `design-thinking/dt-3-ideate_th.md`
 
-1. Crazy 8s คัดเหลือ 3 ให้คะแนน แล้วเขียนไอเดียที่เลือก (ด่าน 1)
+1. Crazy 8s คัดเหลือ 3 ให้คะแนน แล้วเขียนไอเดียที่เลือก (กิจกรรม 1)
 2. สิ่งที่ **"ต้องมี"** ใน MVP ไม่เกิน 3 อย่าง และสิ่งที่ **"ไว้ทีหลัง"**
 3. หลังสาธิต เติม 2 บรรทัด: คำติจากโค้ชหรือเพื่อน 1 ข้อ และสิ่งที่จะเปลี่ยนก่อนคาบ 10 (Prototype v0)
 
@@ -913,13 +913,13 @@ words, colour = judge(V["level"], fresh)
 
 <!-- videos:end -->
 
-## สรุปหลังเกม (5 นาที)
+## สรุปท้ายคาบ (5 นาที)
 
 <div class="cols">
 <div>
 
 ```
-s07 | ด่าน _ | มั่นใจ _/5 | บอส __/20 | ติด: ___ | ต่อไป: ___
+s07 | กิจกรรม _ | มั่นใจ _/5 | งานรวม __/20 | ติด: ___ | ต่อไป: ___
 ```
 
 **กฎหนึ่งบรรทัดของวันนี้**

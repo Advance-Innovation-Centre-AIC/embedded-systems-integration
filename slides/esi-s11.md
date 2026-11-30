@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -162,18 +162,18 @@ Embedded Systems Integration · คาบ 11 / 14
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/course/app-template-demo.webp" alt="แม่แบบแอปขนาดมือถือในโหมดทดลอง มีป้ายบอกว่าเป็นค่าปลอม"><figcaption style="font-size:.74em"><b>ด่าน 1</b> แอปของหน้างานตัวเอง เปิดได้แม้ไม่มีบอร์ด</figcaption></figure>
-<figure><img src="img/course/app-danger.webp" alt="แอปขึ้นแถบแดงอันตราย ค่า 92 เปอร์เซ็นต์"><figcaption style="font-size:.74em"><b>ด่าน 2</b> ค่าจาก Eva Kit ขึ้นแถบแดงเมื่ออันตราย</figcaption></figure>
-<figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับแล้ว คำสั่งหมายเลข 1 ใน 405 มิลลิวินาที"><figcaption style="font-size:.74em"><b>ด่าน 3</b> กดรับทราบ แล้วรู้แน่ว่าบอร์ดได้รับ</figcaption></figure>
+<figure><img src="img/course/app-template-demo.webp" alt="แม่แบบแอปขนาดมือถือในโหมดทดลอง มีป้ายบอกว่าเป็นค่าปลอม"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> แอปของหน้างานตัวเอง เปิดได้แม้ไม่มีบอร์ด</figcaption></figure>
+<figure><img src="img/course/app-danger.webp" alt="แอปขึ้นแถบแดงอันตราย ค่า 92 เปอร์เซ็นต์"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> ค่าจาก Eva Kit ขึ้นแถบแดงเมื่ออันตราย</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับแล้ว คำสั่งหมายเลข 1 ใน 405 มิลลิวินาที"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> กดรับทราบ แล้วรู้แน่ว่าบอร์ดได้รับ</figcaption></figure>
 </div>
 
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
 <div style="flex:30;background:#8e24aa"><b>0:20</b>โค้ชสาธิต<br>ปูพื้น + ลองเล่น</div>
-<div style="flex:45;background:#1e88e5"><b>0:50</b>ด่าน 1–2<br>ทดลอง · ค่าจริง</div>
+<div style="flex:45;background:#1e88e5"><b>0:50</b>กิจกรรม 1–2<br>ทดลอง · ค่าจริง</div>
 <div style="flex:10;background:#ff9f1c"><b>1:35</b>พัก</div>
-<div style="flex:35;background:#00897b"><b>1:45</b>ด่าน 3–4<br>คำสั่ง · ต่อยอด</div>
-<div style="flex:25;background:#c62828"><b>2:20</b>บอส<br>มือถือจริง</div>
+<div style="flex:35;background:#00897b"><b>1:45</b>กิจกรรม 3–4<br>คำสั่ง · ต่อยอด</div>
+<div style="flex:25;background:#c62828"><b>2:20</b>งานรวม<br>มือถือจริง</div>
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
@@ -185,7 +185,7 @@ Embedded Systems Integration · คาบ 11 / 14
 
 <div class="trio anim-in">
 <figure><img src="img/course/app-template-demo.webp" alt="แม่แบบแอปในโหมดทดลอง"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> คัดลอกแม่แบบ เปิด <code>?mode=demo</code> ได้เลย ยังไม่ต้องมีบอร์ด</figcaption></figure>
-<figure><img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "คำสั่งต้องมีคำยืนยัน" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "คำสั่งต้องมีคำยืนยัน" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับคำสั่งแล้ว"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: กดรับทราบ บอร์ดตอบกลับใน 405 ms</figcaption></figure>
 </div>
 
@@ -322,7 +322,7 @@ Embedded Systems Integration · คาบ 11 / 14
 <li><span>ลบกัน: พอร์ต WebSocket ลบพอร์ต MQTT ได้เท่าไร</span></li>
 <li><span>ดูแถบล่างสุดซ้าย ช่อง <b>อุปกรณ์</b> กับ <b>เว็บ</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ต่างกัน 6200 เสมอ (ในภาพ 32641 → 38841) · ช่อง <b>เว็บ</b> นับเบราว์เซอร์ที่ต่อ ด่าน 2 แอปเราจะทำให้เลขนี้เพิ่ม 1</div>
+<div class="see"><b>ควรเห็น</b> ต่างกัน 6200 เสมอ (ในภาพ 32641 → 38841) · ช่อง <b>เว็บ</b> นับเบราว์เซอร์ที่ต่อ กิจกรรม 2 แอปเราจะทำให้เลขนี้เพิ่ม 1</div>
 </div>
 </div>
 
@@ -458,7 +458,7 @@ Embedded Systems Integration · คาบ 11 / 14
 <li><span>จับเวลาเอง: เงียบเกิน 3 รอบ (6 วินาที) คือเงียบจริง</span></li>
 <li><span>กด <b>รีเซ็ตระบบ</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ไม่มีป้ายไหนบอกว่าเงียบ · ด่าน 2 ถอดสาย Eva Kit แล้วแอปต้องขึ้น "ขาดการติดต่อ" ภายใน <code>STALE_S</code></div>
+<div class="see"><b>ควรเห็น</b> ไม่มีป้ายไหนบอกว่าเงียบ · กิจกรรม 2 ถอดสาย Eva Kit แล้วแอปต้องขึ้น "ขาดการติดต่อ" ภายใน <code>STALE_S</code></div>
 </div>
 </div>
 
@@ -476,7 +476,7 @@ Embedded Systems Integration · คาบ 11 / 14
 <p><b>① ยืนยันก่อนส่ง</b> คนต้องรู้ว่าสั่งอะไร ไปที่ไหน</p>
 <p><b>② ส่งพร้อม id</b> แล้วรอ <code>ack</code> ที่ id ตรงกัน</p>
 <p><b>③ หมดเวลาแปลว่า "ไม่รู้"</b> ไม่ใช่ "สำเร็จ"</p>
-<p><b>④ ด่านสุดท้ายอยู่ที่ตัวเครื่อง</b> บอร์ดตรวจคำสั่งเองอีกชั้น</p>
+<p><b>④ กิจกรรมสุดท้ายอยู่ที่ตัวเครื่อง</b> บอร์ดตรวจคำสั่งเองอีกชั้น</p>
 </div>
 <div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ทุกคำสั่งต้องมีคำยืนยัน)</div>
 </div>
@@ -533,13 +533,13 @@ Embedded Systems Integration · คาบ 11 / 14
 
 <!-- _class: sec -->
 
-<div class="when">0:50 – 2:20 · ลงสนาม ด่าน 1 → 4 (พักหลังด่าน 2)</div>
+<div class="when">0:50 – 2:20 · ลงมือ กิจกรรม 1 → 4 (พักหลังกิจกรรม 2)</div>
 
-# ด่านของวันนี้
+# กิจกรรมของวันนี้
 
-<div class="lead">ทำคนเดียวได้ทุกด่าน ด่านที่ผ่านคือระดับของวันนี้ (0–5)</div>
+<div class="lead">ทำคนเดียวได้ทุกกิจกรรม กิจกรรมที่ผ่านคือระดับของวันนี้ (0–5)</div>
 
-<div class="flow"><b>ด่าน 1<br>โหมดทดลอง</b><i>→</i><b>ด่าน 2<br>ค่าจริง</b><i>→</i><b>ด่าน 3<br>คำสั่ง 1 คำสั่ง</b><i>→</i><b>ด่าน 4<br>ที่ผู้จัดการอยากได้</b><i>→</i><b>บอส<br>มือถือจริง</b></div>
+<div class="flow"><b>กิจกรรม 1<br>โหมดทดลอง</b><i>→</i><b>กิจกรรม 2<br>ค่าจริง</b><i>→</i><b>กิจกรรม 3<br>คำสั่ง 1 คำสั่ง</b><i>→</i><b>กิจกรรม 4<br>ที่ผู้จัดการอยากได้</b><i>→</i><b>งานรวม<br>มือถือจริง</b></div>
 
 <div class="budget"><span>แม่แบบ <b>sessions/s11-mobile-app/app-template/</b></span><span>เปิดผ่าน <b>http://localhost:8000</b></span><span>Scene: พอร์ต MQTT <b>+ 6200</b> ที่ <b>/mqtt</b></span></div>
 
@@ -547,7 +547,7 @@ Embedded Systems Integration · คาบ 11 / 14
 
 ---
 
-## ด่าน 1 อุ่นเครื่อง · แอปของฉันในโหมดทดลอง
+## กิจกรรม 1 อุ่นเครื่อง · แอปของฉันในโหมดทดลอง
 
 <div class="play">
 <div>
@@ -573,7 +573,7 @@ Embedded Systems Integration · คาบ 11 / 14
 
 ---
 
-## หัวใจของโค้ด ด่าน 1: CONFIG ส่วนเดียวที่ต้องแก้ก่อน
+## หัวใจของโค้ด กิจกรรม 1: CONFIG ส่วนเดียวที่ต้องแก้ก่อน
 
 <div class="cols">
 <div class="c55">
@@ -610,7 +610,7 @@ const CONFIG = {
 
 ---
 
-## ด่าน 2 ค่าจริงจากหน้างาน · โหมด Scene
+## กิจกรรม 2 ค่าจริงจากหน้างาน · โหมด Scene
 
 <div class="play">
 <div>
@@ -635,7 +635,7 @@ const CONFIG = {
 
 ---
 
-## ด่าน 3 คำสั่งที่ปลอดภัย 1 คำสั่ง · รับทราบเตือน
+## กิจกรรม 3 คำสั่งที่ปลอดภัย 1 คำสั่ง · รับทราบเตือน
 
 <div class="play">
 <div>
@@ -660,7 +660,7 @@ const CONFIG = {
 
 ---
 
-## หัวใจของโค้ด ด่าน 3: ยืนยัน → ส่ง → รอ ack
+## หัวใจของโค้ด กิจกรรม 3: ยืนยัน → ส่ง → รอ ack
 
 <div class="cols">
 <div class="c55">
@@ -696,7 +696,7 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## ด่าน 4 แอปที่ผู้จัดการอยากใช้
+## กิจกรรม 4 แอปที่ผู้จัดการอยากใช้
 
 <div class="play">
 <div>
@@ -723,9 +723,9 @@ clearTimeout(S.pending.timer);
 
 <!-- _class: sec -->
 
-<div class="when">2:20 – 2:45 · ด่านบอส (ระดับ 5)</div>
+<div class="when">2:20 – 2:45 · งานรวม (ระดับ 5)</div>
 
-# ด่านบอส · แอปบนมือถือจริงของผู้จัดการ
+# งานรวม · แอปบนมือถือจริงของผู้จัดการ
 
 <div class="lead">ทาง A ถ้าโค้ชยืนยันว่าสะพานของ Scene ใช้ได้ ไม่อย่างนั้นใช้ทาง B ไม่ต้องกังวล</div>
 
@@ -735,7 +735,7 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## บอส ทาง A · สะพานของ Scene ไป broker สาธารณะ
+## งานรวม ทาง A · สะพานของ Scene ไป broker สาธารณะ
 
 <div class="play">
 <div>
@@ -758,12 +758,12 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## บอส ทาง B · broker สาธารณะ + BENTO Emulator
+## งานรวม ทาง B · broker สาธารณะ + BENTO Emulator
 
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอ Eva Kit บน BENTO Emulator ไล่ขั้น WiFi broker publish เป็นสีเขียว"></div>
-<div class="credit">ภาพจาก BENTO Emulator · ภาพจริงที่ใกล้ที่สุด: Emulator ต่อ broker.hivemq.com (aiot-s10-03) · ไฟล์ของบอสคือ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank"><code>s10_eva_field_node.py</code></a></div>
+<div class="credit">ภาพจาก BENTO Emulator · ภาพจริงที่ใกล้ที่สุด: Emulator ต่อ broker.hivemq.com (aiot-s10-03) · ไฟล์ของงานรวมคือ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank"><code>s10_eva_field_node.py</code></a></div>
 </div>
 <div>
 <ol class="steps">
@@ -914,13 +914,13 @@ clearTimeout(S.pending.timer);
 
 <!-- videos:end -->
 
-## สรุปหลังเกม (5 นาที)
+## สรุปท้ายคาบ (5 นาที)
 
 <div class="cols">
 <div>
 
 ```
-s11 | ด่าน _/5 | มั่นใจ _/5 | โหมดที่ใช้ได้: demo ☐ scene ☐ bridge ☐ public ☐ | ติด: ___ | คาบหน้าจะลอง: ___
+s11 | กิจกรรม _/5 | มั่นใจ _/5 | โหมดที่ใช้ได้: demo ☐ scene ☐ bridge ☐ public ☐ | ติด: ___ | คาบหน้าจะลอง: ___
 ```
 
 **กฎหนึ่งบรรทัดของวันนี้**

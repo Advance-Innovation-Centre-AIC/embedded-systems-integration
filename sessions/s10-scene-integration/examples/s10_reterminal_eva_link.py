@@ -1,4 +1,4 @@
-# s10_reterminal_eva_link.py - ให้จอ reTerminal เห็นค่าจาก Eva Kit (คาบ 10 ด่าน 3)
+# s10_reterminal_eva_link.py - ให้จอ reTerminal เห็นค่าจาก Eva Kit (คาบ 10 กิจกรรม 3)
 # วางต่อท้ายตัวอย่าง Scene ของสายคุณ ระดับพื้นฐานหรือกลาง (เช่น
 #   hmi-elder-care-scene-basic หรือ hmi-machine-control-scene-mid) ก่อน while True
 #   นอกบรรทัดเครื่องหมายของ HMI Studio

@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -164,19 +164,19 @@ Embedded Systems Integration · คาบ 10 / 14
 ## วันนี้เราจะได้อะไร
 
 <div class="anim-in" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
-<figure style="margin:0"><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic สีเขียว publish ได้ สีส้ม wildcard" style="filter:none;border-radius:8px;width:100%;height:180px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>ด่าน 1</b> topic ทุกตัวผ่านกติกา 7 ข้อ</figcaption></figure>
-<figure style="margin:0"><img src="img/guide/rb_eva_local_03.webp" alt="แผงต่อบอร์ดของ Scene มีบอร์ดสองตัวขึ้นพร้อมกัน" style="filter:none;border-radius:8px;width:100%;height:180px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>ด่าน 2</b> Eva Kit ขึ้นในรายการบอร์ดคู่กับ reTerminal</figcaption></figure>
-<figure style="margin:0"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ ปุ่มรับทราบเตือน" style="filter:none;border-radius:8px;width:100%;height:180px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>ด่าน 3</b> reTerminal เห็นค่าจาก Eva และแตะรับทราบได้</figcaption></figure>
-<figure style="margin:0"><div style="overflow:hidden;height:180px;border-radius:8px;background:#0d1117"><img src="img/guide/rb_eva_local_08.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อขณะมีบอร์ดสองตัว" style="display:block;max-width:none;width:1100px;margin:-484px 0 0 -692px;filter:none"></div><figcaption style="font-size:.66em"><b>ด่าน 4 + บอส</b> รวมแล้วภารกิจเดิมยังผ่าน</figcaption></figure>
+<figure style="margin:0"><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic สีเขียว publish ได้ สีส้ม wildcard" style="filter:none;border-radius:8px;width:100%;height:180px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 1</b> topic ทุกตัวผ่านกติกา 7 ข้อ</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/rb_eva_local_03.webp" alt="แผงต่อบอร์ดของ Scene มีบอร์ดสองตัวขึ้นพร้อมกัน" style="filter:none;border-radius:8px;width:100%;height:180px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 2</b> Eva Kit ขึ้นในรายการบอร์ดคู่กับ reTerminal</figcaption></figure>
+<figure style="margin:0"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ ปุ่มรับทราบเตือน" style="filter:none;border-radius:8px;width:100%;height:180px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 3</b> reTerminal เห็นค่าจาก Eva และแตะรับทราบได้</figcaption></figure>
+<figure style="margin:0"><div style="overflow:hidden;height:180px;border-radius:8px;background:#0d1117"><img src="img/guide/rb_eva_local_08.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อขณะมีบอร์ดสองตัว" style="display:block;max-width:none;width:1100px;margin:-484px 0 0 -692px;filter:none"></div><figcaption style="font-size:.66em"><b>กิจกรรม 4 + งานรวม</b> รวมแล้วภารกิจเดิมยังผ่าน</figcaption></figure>
 </div>
 
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
 <div style="flex:30;background:#5e35b1"><b>0:20</b>โค้ชสาธิต<br>ครบวง</div>
-<div style="flex:45;background:#1e88e5"><b>0:50</b>ด่าน 1–2<br>สัญญา · Eva</div>
+<div style="flex:45;background:#1e88e5"><b>0:50</b>กิจกรรม 1–2<br>สัญญา · Eva</div>
 <div style="flex:10;background:#ff9f1c"><b>1:35</b>พัก</div>
-<div style="flex:30;background:#00897b"><b>1:45</b>ด่าน 3–4<br>reTerminal · ภารกิจ</div>
-<div style="flex:20;background:#c62828"><b>2:15</b>บอส<br>v0</div>
+<div style="flex:30;background:#00897b"><b>1:45</b>กิจกรรม 3–4<br>reTerminal · ภารกิจ</div>
+<div style="flex:20;background:#c62828"><b>2:15</b>งานรวม<br>v0</div>
 <div style="flex:10;background:#f9a825"><b>2:35</b>DT</div>
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
@@ -189,7 +189,7 @@ Embedded Systems Integration · คาบ 10 / 14
 
 <div class="trio anim-in">
 <figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ aiot-s10-08-real-sensor-leaves-the-board ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank"><code>examples/s10_eva_field_node.py</code></a> ตั้ง <code>SCENE_IP</code> แล้วส่งลง Eva Kit (ภาพนี้คือ <code>aiot-s10-08</code> ที่ไฟล์ของเรายืมวิธีอ่านลูกบิดมา)</figcaption></figure>
-<figure><img src="img/guide/fnd_topic_tree_th.svg" alt="แผนผัง topic ของถังน้ำเล็ก" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "กติกาชื่อ topic" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/guide/fnd_topic_tree_th.svg" alt="แผนผัง topic ของถังน้ำเล็ก" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "กติกาชื่อ topic" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/ex/hmi-datacenter-scene-mid.webp" alt="จอศูนย์ข้อมูลห้องควบคุม"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ดูจอนี้แล้วบอกตัวเองว่ามันตอบคำถามอะไรให้คนหน้างาน วันนี้จอของเราจะมีค่าจาก Eva Kit เพิ่ม</figcaption></figure>
 </div>
 
@@ -567,13 +567,13 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 <!-- _class: sec -->
 
-<div class="when">0:50 – 2:35 · ลงสนาม ด่าน 1 → 4 → บอส v0</div>
+<div class="when">0:50 – 2:35 · ลงมือ กิจกรรม 1 → 4 → งานรวม v0</div>
 
-# ด่านของวันนี้
+# กิจกรรมของวันนี้
 
 <div class="lead">ส่วนใหญ่จะติดที่ชื่อ topic กับสิทธิ์ตอนจับคู่ เปิดแผงข้อความ MQTT แล้วไล่ทีละแถว</div>
 
-<div class="flow"><b>ด่าน 1<br>ตรวจสัญญา</b><i>→</i><b>ด่าน 2<br>Eva เข้าหน้างาน</b><i>→</i><b>ด่าน 3<br>reTerminal เห็น Eva</b><i>→</i><b>ด่าน 4<br>ภารกิจยังผ่าน</b><i>→</i><b>บอส<br>v0</b></div>
+<div class="flow"><b>กิจกรรม 1<br>ตรวจสัญญา</b><i>→</i><b>กิจกรรม 2<br>Eva เข้าหน้างาน</b><i>→</i><b>กิจกรรม 3<br>reTerminal เห็น Eva</b><i>→</i><b>กิจกรรม 4<br>ภารกิจยังผ่าน</b><i>→</i><b>งานรวม<br>v0</b></div>
 
 <div class="budget"><span>ชื่อบอร์ด <b>eva-&lt;เลขโต๊ะ&gt;</b> · <b>ret-&lt;เลขโต๊ะ&gt;</b></span><span>ใบงาน <b>sessions/s10-scene-integration/</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
@@ -591,11 +591,11 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 <div class="no">ตัวอย่าง Edge AI ส่วนใหญ่ทดสอบใน Emulator เท่านั้น จอต้องบอก "ยังไม่มีผล" จนกว่าผลแรกจะมา และบอกที่มาทุกครั้ง</div>
 
-<div class="tip">สร้างหน้างานของทีมไว้แล้วในคาบ 9: ทำทุกด่านวันนี้บนหน้างานของทีมได้ ดูหน้า <b>ด่านทางเลือก</b> ก่อนเริ่มด่าน 2</div>
+<div class="tip">สร้างหน้างานของทีมไว้แล้วในคาบ 9: ทำทุกกิจกรรมวันนี้บนหน้างานของทีมได้ ดูหน้า <b>กิจกรรมทางเลือก</b> ก่อนเริ่มกิจกรรม 2</div>
 
 ---
 
-## ด่าน 1 อุ่นเครื่อง · ตรวจสัญญาของ IoT App ตัวเอง
+## กิจกรรม 1 อุ่นเครื่อง · ตรวจสัญญาของ IoT App ตัวเอง
 
 <div class="play">
 <div>
@@ -642,7 +642,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ---
 
-## ด่านทางเลือก (ก่อนด่าน 2) · ต้นแบบ v0 บนหน้างานของทีม
+## กิจกรรมทางเลือก (ก่อนกิจกรรม 2) · ต้นแบบ v0 บนหน้างานของทีม
 
 <div class="play">
 <div>
@@ -653,7 +653,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <ol class="steps">
 <li><span><b>ไฟล์ › เปิดล่าสุด</b> → หน้างานของทีม → แชร์</span></li>
 <li><span><b>งานของฉัน:</b> กด <b>B</b> → วางชิ้นตรงจุดที่ Eva Kit แทน → <b>Enter</b> ตั้งชื่อให้มี <code>eva-07</code> → <b>Cmd+S</b></span></li>
-<li><span>ด่าน 2 ถึงบอสบนโปรเจกต์นี้: จับคู่ใหม่ · 5 บรรทัดใหม่ · client id ต้องเท่ากับชื่อที่จับคู่ใหม่ (ไฟล์ใช้ <code>client_id=None</code>)</span></li>
+<li><span>กิจกรรม 2 ถึงงานรวมบนโปรเจกต์นี้: จับคู่ใหม่ · 5 บรรทัดใหม่ · client id ต้องเท่ากับชื่อที่จับคู่ใหม่ (ไฟล์ใช้ <code>client_id=None</code>)</span></li>
 <li><span>ภารกิจที่ต้องยังผ่าน คือภารกิจที่ติดมากับสำเนา</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> Eva Kit และ reTerminal อยู่ในรายการบอร์ดของหน้างานทีม · แถว <code>…dev/eva-…/telemetry</code> มาจากบอร์ด · ชี้ชิ้นที่มีชื่อบอร์ดของตัวเองแล้วบอกได้ว่าแทนอะไร</div>
@@ -664,7 +664,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ---
 
-## ด่าน 2 Eva Kit เป็นอุปกรณ์หน้างาน
+## กิจกรรม 2 Eva Kit เป็นอุปกรณ์หน้างาน
 
 <div class="play">
 <div>
@@ -689,7 +689,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ---
 
-## ด่าน 3 reTerminal เห็น Eva Kit และสั่งได้ 1 คำสั่ง
+## กิจกรรม 3 reTerminal เห็น Eva Kit และสั่งได้ 1 คำสั่ง
 
 <div class="play">
 <div>
@@ -712,7 +712,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ---
 
-## ด่าน 4 รวมแล้วกรรมการยังให้ผ่าน
+## กิจกรรม 4 รวมแล้วกรรมการยังให้ผ่าน
 
 <div class="play">
 <div>
@@ -734,7 +734,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ---
 
-## ด่านบอส (ระดับ 5) · ต้นแบบ v0 สามชิ้นขึ้นพร้อมกัน
+## งานรวม (ระดับ 5) · ต้นแบบ v0 สามชิ้นขึ้นพร้อมกัน
 
 <div class="play">
 <div>
@@ -817,8 +817,8 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 ใบงาน `design-thinking/dt-4-prototype_th.md`
 
 1. **ผังข้อมูล:** เติมชื่อ topic จริง (วันนี้ Mobile App ทำหน้าที่ส่งต่อ ส่วนจอผู้จัดการไว้คาบ 11)
-2. **ตาราง topic:** ใช้ตารางจากด่าน 1
-3. **เช็กลิสต์ v0:** ติ๊กตามที่สาธิตในด่านบอส
+2. **ตาราง topic:** ใช้ตารางจากกิจกรรม 1
+3. **เช็กลิสต์ v0:** ติ๊กตามที่สาธิตในงานรวม
 4. **สิ่งที่ยังปลอมอยู่:** ลูกบิดแทนเซนเซอร์ · ภารกิจแทนเหตุจริง · ผล AI ยังทดสอบใน Emulator
 5. **1 ประโยค:** "ต้นแบบ v0 ช่วย __(คน)__ ให้รู้ __(อะไร)__ เร็วขึ้นจาก __ เป็น __"
 
@@ -897,10 +897,10 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 <!-- videos:end -->
 
-## สรุปหลังเกม (5 นาที)
+## สรุปท้ายคาบ (5 นาที)
 
 ```
-s10 | ด่าน _/5 | มั่นใจ _/5 | v0: Eva ☐ reTerminal ☐ Scene ☐ ภารกิจ ☐ | ติด: ________ | คาบหน้าจะลอง: ________
+s10 | กิจกรรม _/5 | มั่นใจ _/5 | v0: Eva ☐ reTerminal ☐ Scene ☐ ภารกิจ ☐ | ติด: ________ | คาบหน้าจะลอง: ________
 ```
 
 <div class="cols">

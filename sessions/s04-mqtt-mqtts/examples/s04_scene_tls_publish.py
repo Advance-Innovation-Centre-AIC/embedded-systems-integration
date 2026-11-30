@@ -1,5 +1,5 @@
 # s04_scene_tls_publish.py - Eva Kit ส่งค่าเข้า BENTO Scene ผ่านพอร์ต TLS
-# คาบ 04 ด่านบอส ทาง A · Scene บนโน้ตบุ๊กของตัวเองเป็น server
+# คาบ 04 งานรวม ทาง A · Scene บนโน้ตบุ๊กของตัวเองเป็น server
 #
 # ใช้กับ : Eva Kit (เฟิร์มแวร์ BENTO สำหรับ Eva Kit (MicroPython))
 # แบบ API : ลอกรูปแบบจาก

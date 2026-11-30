@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -161,21 +161,21 @@ Embedded Systems Integration · คาบ 2 / 14
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอไฟจริงกับปุ่มจริง ตัวนับการกด และความสว่าง LED1"><figcaption style="font-size:.74em"><b>ด่าน 1</b> กดค้างหนึ่งครั้ง ตัวนับขึ้นหนึ่ง</figcaption></figure>
-<figure><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="กราฟค่าดิบของลูกบิดกับค่าที่รายงานเป็นขั้นบันได"><figcaption style="font-size:.74em"><b>ด่าน 2</b> ลูกบิดสั่นเอง แต่ค่าที่รายงานนิ่ง</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอวัด ตัดสิน สั่ง รายงาน พร้อมกราฟสองเกณฑ์"><figcaption style="font-size:.74em"><b>บอส</b> อุปกรณ์ภาคสนามที่ฟัง ตัดสิน เตือน และรับทราบเอง</figcaption></figure>
+<figure><img src="img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอไฟจริงกับปุ่มจริง ตัวนับการกด และความสว่าง LED1"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> กดค้างหนึ่งครั้ง ตัวนับขึ้นหนึ่ง</figcaption></figure>
+<figure><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="กราฟค่าดิบของลูกบิดกับค่าที่รายงานเป็นขั้นบันได"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> ลูกบิดสั่นเอง แต่ค่าที่รายงานนิ่ง</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอวัด ตัดสิน สั่ง รายงาน พร้อมกราฟสองเกณฑ์"><figcaption style="font-size:.74em"><b>งานรวม</b> อุปกรณ์ภาคสนามที่ฟัง ตัดสิน เตือน และรับทราบเอง</figcaption></figure>
 </div>
 
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
 <div style="flex:30;background:#8e24aa"><b>0:20</b>โค้ชสาธิต<br>ปูพื้น + ลองเล่น</div>
-<div style="flex:75;background:#2e7d32"><b>0:50</b>ลงสนาม<br>ด่าน 1 → 4</div>
+<div style="flex:75;background:#2e7d32"><b>0:50</b>ลงมือ<br>กิจกรรม 1 → 4</div>
 <div style="flex:10;background:#ff9f1c"><b>2:05</b>พัก</div>
-<div style="flex:30;background:#c62828"><b>2:15</b>ด่านบอส<br>อุปกรณ์ภาคสนาม</div>
-<div style="flex:15;background:#37474f"><b>2:45</b>หลังเกม</div>
+<div style="flex:30;background:#c62828"><b>2:15</b>งานรวม<br>อุปกรณ์ภาคสนาม</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>สรุปท้ายคาบ</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ภาพบอสคือ aiot-s12-06 ซึ่งใช้โครงเดียวกับ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank">s02_field_watch.py</a> · ใบงาน sessions/s02-eva-sense/README.md</div>
+<div class="credit">ภาพจาก BENTO Emulator · ภาพงานรวมคือ aiot-s12-06 ซึ่งใช้โครงเดียวกับ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank">s02_field_watch.py</a> · ใบงาน sessions/s02-eva-sense/README.md</div>
 
 ---
 
@@ -183,7 +183,7 @@ Embedded Systems Integration · คาบ 2 / 14
 
 <div class="trio anim-in">
 <figure><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูป คาบรอบจริงและเวลาช้าสะสม"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
-<figure><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอลูปเดียวสอง timer นับรอบลูปทุก 100 ms ส่งทุก 5 วินาที"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ลูปเดียว หลายงาน" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอลูปเดียวสอง timer นับรอบลูปทุก 100 ms ส่งทุก 5 วินาที"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ลูปเดียว หลายงาน" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="ลูกบิดตั้งอุณหภูมิกับ deadband"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ถามตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
 </div>
 
@@ -359,7 +359,7 @@ Embedded Systems Integration · คาบ 2 / 14
 <div class="shot"><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอ IMU CapSense และลูกบิดในคำสั่งเดียว" style="max-height:170px"></div>
 </div>
 <div>
-<div class="warn">บน Eva Kit <b>อย่าเรียก</b> <code>sensors.init()</code> หรือ <code>sensors.scan()</code> เพราะจะได้ <code>OSError</code> บัสเซนเซอร์เป็นของแกนจอ (CM55) ซึ่งอ่านค่าอยู่แล้วทุก 200 ms เราแค่ขอค่าด้วย <code>sensors.snapshot()</code> (ซ้าย: ภาพจาก BENTO Emulator ด่าน 4 คาบ 1)</div>
+<div class="warn">บน Eva Kit <b>อย่าเรียก</b> <code>sensors.init()</code> หรือ <code>sensors.scan()</code> เพราะจะได้ <code>OSError</code> บัสเซนเซอร์เป็นของแกนจอ (CM55) ซึ่งอ่านค่าอยู่แล้วทุก 200 ms เราแค่ขอค่าด้วย <code>sensors.snapshot()</code> (ซ้าย: ภาพจาก BENTO Emulator กิจกรรม 4 คาบ 1)</div>
 </div>
 </div>
 
@@ -431,7 +431,7 @@ Embedded Systems Integration · คาบ 2 / 14
 <li><span>อ่านโค้ด 14 บรรทัด หา <code>is_pressed()</code> ใน <code>for</code></span></li>
 <li><span>ถามตัวเอง: ถ้าจะนับว่ากดกี่ครั้ง ต้องจำค่าอะไรของรอบก่อน</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ไฟติดตลอดที่กดค้าง นี่คือ <b>ระดับ</b> ยังนับครั้งไม่ได้ ด่าน 1 จะนับด้วย <b>ขอบ</b></div>
+<div class="see"><b>ควรเห็น</b> ไฟติดตลอดที่กดค้าง นี่คือ <b>ระดับ</b> ยังนับครั้งไม่ได้ กิจกรรม 1 จะนับด้วย <b>ขอบ</b></div>
 </div>
 </div>
 
@@ -476,7 +476,7 @@ Embedded Systems Integration · คาบ 2 / 14
 <li><span>ดูเส้นต่อเนื่อง (ค่าดิบ) กับเส้นขั้นบันได (ค่าที่รายงาน)</span></li>
 <li><span>อ่านบรรทัดล่าง "อ่าน __ ครั้ง / รายงาน __ ครั้ง"</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> อ่านเป็นร้อยครั้ง รายงานจริงไม่กี่ครั้ง ด่าน 2 จะลองตั้ง <code>DEAD_PCT = 0</code> บนบอร์ดจริงแล้วเทียบ</div>
+<div class="see"><b>ควรเห็น</b> อ่านเป็นร้อยครั้ง รายงานจริงไม่กี่ครั้ง กิจกรรม 2 จะลองตั้ง <code>DEAD_PCT = 0</code> บนบอร์ดจริงแล้วเทียบ</div>
 </div>
 </div>
 
@@ -654,7 +654,7 @@ Embedded Systems Integration · คาบ 2 / 14
 
 ---
 
-## ลองเล่น · จดค่าห้องเงียบของโต๊ะตัวเอง (ทำก่อนด่าน 3 และบอส)
+## ลองเล่น · จดค่าห้องเงียบของโต๊ะตัวเอง (ทำก่อนกิจกรรม 3 และงานรวม)
 
 <div class="play">
 <div>
@@ -696,7 +696,7 @@ def level_of(value):
     return "OK"
 ```
 
-<div class="think"><b>เดาก่อนรัน</b> สลับ <code>if</code> ให้เช็ก WARN ก่อน ALERT จอจะขึ้น ALERT ได้ไหม (ด่าน 4)</div>
+<div class="think"><b>เดาก่อนรัน</b> สลับ <code>if</code> ให้เช็ก WARN ก่อน ALERT จอจะขึ้น ALERT ได้ไหม (กิจกรรม 4)</div>
 
 </div>
 </div>
@@ -777,13 +777,13 @@ def level_of(value):
 
 <!-- _class: sec -->
 
-<div class="when">0:50 – 2:05 · ลงสนาม ด่าน 1 → 4</div>
+<div class="when">0:50 – 2:05 · ลงมือ กิจกรรม 1 → 4</div>
 
-# ด่านของวันนี้
+# กิจกรรมของวันนี้
 
-<div class="lead">ทำคนเดียวได้ทุกด่าน วันนี้ตัวเลขที่จดสำคัญกว่าความเร็ว ไม่ตรงที่คาดก็จดไว้</div>
+<div class="lead">ทำคนเดียวได้ทุกกิจกรรม วันนี้ตัวเลขที่จดสำคัญกว่าความเร็ว ไม่ตรงที่คาดก็จดไว้</div>
 
-<div class="flow"><b>ด่าน 1<br>ไฟ + ปุ่ม</b><i>→</i><b>ด่าน 2<br>สัมผัส + ลูกบิด</b><i>→</i><b>ด่าน 3<br>ไมค์ + เวลา</b><i>→</i><b>ด่าน 4<br>สอง timer + สถานะ</b><i>→</i><b>ด่านบอส<br>อุปกรณ์ภาคสนาม</b></div>
+<div class="flow"><b>กิจกรรม 1<br>ไฟ + ปุ่ม</b><i>→</i><b>กิจกรรม 2<br>สัมผัส + ลูกบิด</b><i>→</i><b>กิจกรรม 3<br>ไมค์ + เวลา</b><i>→</i><b>กิจกรรม 4<br>สอง timer + สถานะ</b><i>→</i><b>งานรวม<br>อุปกรณ์ภาคสนาม</b></div>
 
 <div class="budget"><span>บอร์ด <b>Eva Kit</b> + การ์ด <b>Playground</b></span><span>Emulator แผง <b>HW</b> ใช้แทนปุ่มและลูกบิด</span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
@@ -791,7 +791,7 @@ def level_of(value):
 
 ---
 
-## ด่าน 1 อุ่นเครื่อง · ไฟจริงกับปุ่มจริง
+## กิจกรรม 1 อุ่นเครื่อง · ไฟจริงกับปุ่มจริง
 
 <div class="play">
 <div>
@@ -813,7 +813,7 @@ def level_of(value):
 
 ---
 
-## หัวใจของโค้ด ด่าน 1 และ 4: สามบรรทัดที่ต้องอธิบายได้
+## หัวใจของโค้ด กิจกรรม 1 และ 4: สามบรรทัดที่ต้องอธิบายได้
 
 <div class="cols">
 <div>
@@ -867,7 +867,7 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
-## ด่าน 2 สัมผัส ลูกบิด และ deadband
+## กิจกรรม 2 สัมผัส ลูกบิด และ deadband
 
 <div class="play">
 <div>
@@ -890,7 +890,7 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
-## ด่าน 3 ไมโครโฟน และลูปที่ไม่ตรงเวลา
+## กิจกรรม 3 ไมโครโฟน และลูปที่ไม่ตรงเวลา
 
 <div class="play">
 <div>
@@ -914,7 +914,7 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
-## ด่าน 4 ลูปเดียว หลาย timer + เครื่องสถานะ
+## กิจกรรม 4 ลูปเดียว หลาย timer + เครื่องสถานะ
 
 <div class="play">
 <div>
@@ -944,9 +944,9 @@ time.sleep_ms(LOOP_MS)
 
 <!-- _class: sec -->
 
-<div class="when">2:15 – 2:45 · ด่านบอส</div>
+<div class="when">2:15 – 2:45 · งานรวม</div>
 
-# ด่านบอส · อุปกรณ์ภาคสนามตัวแรก
+# งานรวม · อุปกรณ์ภาคสนามตัวแรก
 
 <div class="lead">ฟังเสียงเครื่องจักร → ตัดสิน → เตือน → รับทราบ ทุกอย่างของวันนี้รวมในไฟล์เดียว</div>
 
@@ -956,12 +956,12 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
-## ด่านบอส · ฟังเสียงเครื่องจักร ตัดสิน เตือน รับทราบ
+## งานรวม · ฟังเสียงเครื่องจักร ตัดสิน เตือน รับทราบ
 
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอวัด ตัดสิน สั่ง รายงาน กราฟค่าจำลองกับสองเกณฑ์"></div>
-<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · aiot-s12-06 ใช้โครง วัด ตัดสิน สั่ง รายงาน แบบเดียวกับบอส (ไฟล์บอสเป็นไฟล์ของคอร์ส ยังไม่มีภาพในคลัง)</div>
+<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · aiot-s12-06 ใช้โครง วัด ตัดสิน สั่ง รายงาน แบบเดียวกับงานรวม (ไฟล์งานรวมเป็นไฟล์ของคอร์ส ยังไม่มีภาพในคลัง)</div>
 </div>
 <div>
 <p><b>เปิด</b> คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> ทั้งไฟล์วางในแท็บ MicroPython</p>
@@ -980,7 +980,7 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
-## บอส: โครงลูปของ [`s02_field_watch.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py)
+## งานรวม: โครงลูปของ [`s02_field_watch.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py)
 
 <div class="cols">
 <div class="c55">
@@ -1025,7 +1025,7 @@ time.sleep_ms(LOOP_MS)
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอยืนยันสามรอบก่อนเชื่อ เทียบสถานะทันทีกับสถานะที่ยืนยันแล้ว"></div>
-<div class="quest"><b class="lv">เพิ่มเติม A</b> ยืนยัน N รอบก่อนเปลี่ยนสถานะ · เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> แล้วเพิ่มการยืนยัน 3 รอบให้ <code>judge()</code> ของบอส<br><b>ผ่านเมื่อ:</b> ตบมือครั้งเดียวไม่ทำให้ขึ้น "เตือน!" แต่เสียงดังต่อเนื่องยังเตือน</div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> ยืนยัน N รอบก่อนเปลี่ยนสถานะ · เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> แล้วเพิ่มการยืนยัน 3 รอบให้ <code>judge()</code> ของงานรวม<br><b>ผ่านเมื่อ:</b> ตบมือครั้งเดียวไม่ทำให้ขึ้น "เตือน!" แต่เสียงดังต่อเนื่องยังเตือน</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s06-02-imu-fall-detection.webp" alt="จอตรวจการล้ม ลำดับสามขั้น ตกอิสระ กระแทก นิ่ง"></div>
@@ -1159,13 +1159,13 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 
 <!-- videos:end -->
 
-## สรุปหลังเกม (5 นาที)
+## สรุปท้ายคาบ (5 นาที)
 
 <div class="cols">
 <div>
 
 ```
-s02 | ด่าน _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
+s02 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
 ```
 
 **กฎหนึ่งบรรทัดของวันนี้**

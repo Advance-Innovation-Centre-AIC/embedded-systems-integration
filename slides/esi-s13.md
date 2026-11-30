@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -162,18 +162,18 @@ Embedded Systems Integration · คาบ 13 / 14
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอสายตอนนี้ online ครั้งถัดไปอีก 2000 ms"><figcaption style="font-size:.74em"><b>ด่าน 2</b> Eva Kit หลุดแล้วต่อใหม่เอง ไม่รัว</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอยังลากสไลเดอร์ได้ net online ส่งไม่ออก 0"><figcaption style="font-size:.74em"><b>ด่าน 3</b> เน็ตหลุด จอยังใช้ได้ และบอกว่าค้าง</figcaption></figure>
-<figure><img src="img/guide/tls_boards.webp" alt="แผงต่อบอร์ดของ Scene บอร์ด tls-watch มีป้าย TLS"><figcaption style="font-size:.74em"><b>ด่าน 4</b> ช่องทางจาก Eva Kit เข้ารหัส (ป้าย TLS)</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอสายตอนนี้ online ครั้งถัดไปอีก 2000 ms"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> Eva Kit หลุดแล้วต่อใหม่เอง ไม่รัว</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอยังลากสไลเดอร์ได้ net online ส่งไม่ออก 0"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> เน็ตหลุด จอยังใช้ได้ และบอกว่าค้าง</figcaption></figure>
+<figure><img src="img/guide/tls_boards.webp" alt="แผงต่อบอร์ดของ Scene บอร์ด tls-watch มีป้าย TLS"><figcaption style="font-size:.74em"><b>กิจกรรม 4</b> ช่องทางจาก Eva Kit เข้ารหัส (ป้าย TLS)</figcaption></figure>
 </div>
 
 <div class="timeline">
 <div style="flex:20;background:#8e24aa"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
 <div style="flex:30;background:#1aa39a"><b>0:20</b>โค้ชสาธิต<br>ถอดปลั๊กเราเตอร์</div>
-<div style="flex:50;background:#124e78"><b>0:50</b>ด่าน 1–3<br>ชื่อ · backoff · heartbeat</div>
+<div style="flex:50;background:#124e78"><b>0:50</b>กิจกรรม 1–3<br>ชื่อ · backoff · heartbeat</div>
 <div style="flex:10;background:#ff9f1c"><b>1:40</b>พัก</div>
-<div style="flex:30;background:#1e88e5"><b>1:50</b>ด่าน 4<br>ความปลอดภัย</div>
-<div style="flex:25;background:#c62828"><b>2:20</b>บอส<br>ซ้อม + เหตุขัดข้อง</div>
+<div style="flex:30;background:#1e88e5"><b>1:50</b>กิจกรรม 4<br>ความปลอดภัย</div>
+<div style="flex:25;background:#c62828"><b>2:20</b>งานรวม<br>ซ้อม + เหตุขัดข้อง</div>
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
@@ -185,7 +185,7 @@ Embedded Systems Integration · คาบ 13 / 14
 
 <div class="trio anim-in">
 <figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ตัวอย่างถอยห่างแล้วรีเซ็ต"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> แล้วกด Run on Emulator</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="beat เดินตามรอบเวลา alert เดินตามเหตุการณ์"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "heartbeat" ก่อน แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="beat เดินตามรอบเวลา alert เดินตามเหตุการณ์"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "heartbeat" ก่อน แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอรอดเน็ตหลุด"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอนี้ตอบคนหน้างานว่า "ค่าเท่าไร" และ "ส่งออกไปแล้วหรือยัง"</figcaption></figure>
 </div>
 
@@ -231,9 +231,9 @@ Embedded Systems Integration · คาบ 13 / 14
 </svg>
 </div>
 
-ภาพวนให้ดูทีละจุด ห้าจุดนี้คือสิ่งที่ด่าน 1 ถึง 4 ของวันนี้จะแก้ทีละอย่าง
+ภาพวนให้ดูทีละจุด ห้าจุดนี้คือสิ่งที่กิจกรรม 1 ถึง 4 ของวันนี้จะแก้ทีละอย่าง
 
-<div class="credit">สรุปจากใบงานคาบ 13 · ด่าน 1 → 4 แก้ทีละจุด</div>
+<div class="credit">สรุปจากใบงานคาบ 13 · กิจกรรม 1 → 4 แก้ทีละจุด</div>
 
 ---
 
@@ -411,19 +411,19 @@ Embedded Systems Integration · คาบ 13 / 14
 
 <!-- _class: sec -->
 
-<div class="when">0:50 – 2:20 · ลงสนาม (พัก 10 นาทีตอน 1:40)</div>
+<div class="when">0:50 – 2:20 · ลงมือ (พัก 10 นาทีตอน 1:40)</div>
 
-# ด่านของวันนี้
+# กิจกรรมของวันนี้
 
-<div class="flow"><b>ด่าน 1<br>ชื่อและตัวตน</b><i>→</i><b>ด่าน 2<br>ต่อใหม่ถอยห่าง</b><i>→</i><b>ด่าน 3<br>heartbeat + จอรอด</b><i>→</i><b>ด่าน 4<br>ความปลอดภัย</b><i>→</i><b>บอส<br>ซ้อม + เหตุขัดข้อง</b></div>
+<div class="flow"><b>กิจกรรม 1<br>ชื่อและตัวตน</b><i>→</i><b>กิจกรรม 2<br>ต่อใหม่ถอยห่าง</b><i>→</i><b>กิจกรรม 3<br>heartbeat + จอรอด</b><i>→</i><b>กิจกรรม 4<br>ความปลอดภัย</b><i>→</i><b>งานรวม<br>ซ้อม + เหตุขัดข้อง</b></div>
 
-<div class="lead">ไล่จากด่าน 1 ขึ้นไป เพราะด่านหลังใช้ของจากด่านก่อน ติดตรงไหนเรียกโค้ช เดี๋ยวค่อย ๆ แกะด้วยกัน</div>
+<div class="lead">ไล่จากกิจกรรม 1 ขึ้นไป เพราะกิจกรรมหลังใช้ของจากกิจกรรมก่อน ติดตรงไหนเรียกโค้ช เดี๋ยวค่อย ๆ แกะด้วยกัน</div>
 
-<div class="budget"><span>เซฟสำเนาที่รันได้ <b>ก่อนแก้</b></span><span>Eva Kit ผ่าน <b>บอสคาบ 4</b> แล้ว</span><span>Scene รุ่นเดียวกับ <b>Demo Day</b></span></div>
+<div class="budget"><span>เซฟสำเนาที่รันได้ <b>ก่อนแก้</b></span><span>Eva Kit ผ่าน <b>งานรวมคาบ 4</b> แล้ว</span><span>Scene รุ่นเดียวกับ <b>Demo Day</b></span></div>
 
 ---
 
-## ด่าน 1 อุ่นเครื่อง · ชื่อและตัวตน
+## กิจกรรม 1 อุ่นเครื่อง · ชื่อและตัวตน
 
 <div class="play">
 <div>
@@ -474,7 +474,7 @@ Embedded Systems Integration · คาบ 13 / 14
 
 ---
 
-## ด่าน 2 ต่อใหม่แบบถอยห่าง (reconnect + backoff)
+## กิจกรรม 2 ต่อใหม่แบบถอยห่าง (reconnect + backoff)
 
 <div class="play">
 <div>
@@ -499,7 +499,7 @@ Embedded Systems Integration · คาบ 13 / 14
 
 ---
 
-## ด่าน 3 heartbeat + จอรอดเน็ตหลุด
+## กิจกรรม 3 heartbeat + จอรอดเน็ตหลุด
 
 <div class="play">
 <div>
@@ -528,11 +528,11 @@ Embedded Systems Integration · คาบ 13 / 14
 
 # พัก 10 นาที
 
-ก่อนลุก: เซฟสำเนาที่รันได้ และจดว่าด่าน 1–3 ผ่านกี่ด่าน
+ก่อนลุก: เซฟสำเนาที่รันได้ และจดว่ากิจกรรม 1–3 ผ่านกี่กิจกรรม
 
 ---
 
-## ด่าน 4 ความปลอดภัย 4 ชั้น
+## กิจกรรม 4 ความปลอดภัย 4 ชั้น
 
 <div class="trio anim-in" style="grid-template-columns:repeat(4,1fr)">
 <figure><img src="img/guide/tls_boards.webp" alt="ป้าย TLS ข้างชื่อบอร์ดในแผงต่อบอร์ด"><figcaption style="font-size:.72em"><b>① MQTTs บน Eva Kit</b> ป้าย TLS ข้างชื่อบอร์ด</figcaption></figure>
@@ -622,9 +622,9 @@ Embedded Systems Integration · คาบ 13 / 14
 
 <!-- _class: sec -->
 
-<div class="when">2:20 – 2:45 · ด่านบอส (ระดับ 5)</div>
+<div class="when">2:20 – 2:45 · งานรวม (ระดับ 5)</div>
 
-# ด่านบอส · ซ้อมสาธิต + ซ้อมเหตุขัดข้อง
+# งานรวม · ซ้อมสาธิต + ซ้อมเหตุขัดข้อง
 
 <div class="lead">ให้ของพังตอนซ้อมวันนี้ เราจะได้แก้ก่อนสาธิตจริงต่อหน้ากรรมการ</div>
 
@@ -743,11 +743,11 @@ Embedded Systems Integration · คาบ 13 / 14
 
 <!-- _class: sec -->
 
-<div class="when">2:45 – 3:00 · สรุปหลังเกม</div>
+<div class="when">2:45 – 3:00 · สรุปท้ายคาบ</div>
 
-# สรุปหลังเกม
+# สรุปท้ายคาบ
 
-<div class="budget"><span>ด่านที่ผ่าน <b>0–5</b></span><span>ความมั่นใจ <b>1–5</b></span><span>ซ้อมเหตุขัดข้อง <b>อะไรรอด อะไรยังไม่รอด</b></span><span><b>3 อย่าง</b> ที่ต้องแก้ก่อน Demo Day</span></div>
+<div class="budget"><span>กิจกรรมที่ผ่าน <b>0–5</b></span><span>ความมั่นใจ <b>1–5</b></span><span>ซ้อมเหตุขัดข้อง <b>อะไรรอด อะไรยังไม่รอด</b></span><span><b>3 อย่าง</b> ที่ต้องแก้ก่อน Demo Day</span></div>
 
 <ul class="anim-in" style="font-size:.9em">
 <li>หลุดแล้ว <b>ถอยห่าง</b> ต่อได้แล้ว <b>รีเซ็ต</b></li>

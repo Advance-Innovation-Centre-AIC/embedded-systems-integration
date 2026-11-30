@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -162,19 +162,19 @@ Embedded Systems Integration · คาบ 6 / 14
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ T-201 ระดับน้ำ 51.8 เปอร์เซ็นต์ ระดับตั้ง 60 ปุ่มปั๊มเปิดปิด"><figcaption style="font-size:.74em"><b>ด่าน 1–2</b> reTerminal อ่านและสั่ง PLC ด้วย Modbus TCP</figcaption></figure>
-<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.74em"><b>ด่าน 3</b> Eva Kit ส่งค่าจริงทาง MQTT (ภาพใกล้เคียง: ต้นแบบของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a>)</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอที่บอกสถานะเมื่อเน็ตหลุด"><figcaption style="font-size:.74em"><b>ด่าน 4</b> จอบอกเมื่อข้อมูลขาด (ภาพใกล้เคียง: จอที่อยู่รอดเมื่อเน็ตหลุด)</figcaption></figure>
+<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ T-201 ระดับน้ำ 51.8 เปอร์เซ็นต์ ระดับตั้ง 60 ปุ่มปั๊มเปิดปิด"><figcaption style="font-size:.74em"><b>กิจกรรม 1–2</b> reTerminal อ่านและสั่ง PLC ด้วย Modbus TCP</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> Eva Kit ส่งค่าจริงทาง MQTT (ภาพใกล้เคียง: ต้นแบบของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a>)</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอที่บอกสถานะเมื่อเน็ตหลุด"><figcaption style="font-size:.74em"><b>กิจกรรม 4</b> จอบอกเมื่อข้อมูลขาด (ภาพใกล้เคียง: จอที่อยู่รอดเมื่อเน็ตหลุด)</figcaption></figure>
 </div>
 
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
 <div style="flex:30;background:#00897b"><b>0:20</b>โค้ชสาธิต<br>ปูพื้น + ลองเล่น</div>
-<div style="flex:45;background:#1e88e5"><b>0:50</b>ด่าน 1 → 2<br>Modbus</div>
+<div style="flex:45;background:#1e88e5"><b>0:50</b>กิจกรรม 1 → 2<br>Modbus</div>
 <div style="flex:10;background:#ff9f1c"><b>1:35</b>พัก</div>
-<div style="flex:35;background:#8e24aa"><b>1:45</b>ด่าน 3 → 4<br>Eva → reTerminal</div>
-<div style="flex:25;background:#c62828"><b>2:20</b>ด่านบอส<br>สายสนาม</div>
-<div style="flex:15;background:#37474f"><b>2:45</b>DT<br>หลังเกม</div>
+<div style="flex:35;background:#8e24aa"><b>1:45</b>กิจกรรม 3 → 4<br>Eva → reTerminal</div>
+<div style="flex:25;background:#c62828"><b>2:20</b>งานรวม<br>สายสนาม</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>DT<br>สรุปท้ายคาบ</div>
 </div>
 
 <div class="credit">ภาพจาก BENTO Emulator · ใบงาน sessions/s06-modbus-link/README.md</div>
@@ -185,7 +185,7 @@ Embedded Systems Integration · คาบ 6 / 14
 
 <div class="trio anim-in">
 <figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> แล้วกด Run on Emulator ได้เลย (PLC จำลองอยู่ในไฟล์)</figcaption></figure>
-<figure><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์สี่ตารางของ PLC ในฟาร์มผัก" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "รีจิสเตอร์สี่ชนิดของ Modbus" หน้าเดียว แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์สี่ตารางของ PLC ในฟาร์มผัก" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "รีจิสเตอร์สี่ชนิดของ Modbus" หน้าเดียว แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/ex/modbus-motor-faceplate.webp" alt="จอหน้าเครื่องมอเตอร์ ความเร็ว 900 rpm กระแส 7.4 A"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอนี้อ่านและสั่ง PLC บอกตัวเองว่ามันตอบคำถามอะไรให้คนหน้าเครื่อง</figcaption></figure>
 </div>
 
@@ -515,13 +515,13 @@ Embedded Systems Integration · คาบ 6 / 14
 
 <!-- _class: sec -->
 
-<div class="when">0:50 – 1:35 · ลงสนาม ด่าน 1 → 2 (Modbus)</div>
+<div class="when">0:50 – 1:35 · ลงมือ กิจกรรม 1 → 2 (Modbus)</div>
 
-# ด่านของวันนี้
+# กิจกรรมของวันนี้
 
-<div class="lead">ทำคนเดียวบน reTerminal ของตัวเองได้ทุกด่าน ติดเกิน 5 นาที ใช้คำใบ้ทีละขั้นก่อน</div>
+<div class="lead">ทำคนเดียวบน reTerminal ของตัวเองได้ทุกกิจกรรม ติดเกิน 5 นาที ใช้คำใบ้ทีละขั้นก่อน</div>
 
-<div class="flow"><b>ด่าน 1<br>PLC ตัดสินใจเอง</b><i>→</i><b>ด่าน 2<br>อ่านตาราง REGISTERS</b><i>→</i><b>ด่าน 3<br>Eva → reTerminal</b><i>→</i><b>ด่าน 4<br>ข้อมูลขาด + รับทราบ</b><i>→</i><b>บอส<br>สายสนามของฉัน</b></div>
+<div class="flow"><b>กิจกรรม 1<br>PLC ตัดสินใจเอง</b><i>→</i><b>กิจกรรม 2<br>อ่านตาราง REGISTERS</b><i>→</i><b>กิจกรรม 3<br>Eva → reTerminal</b><i>→</i><b>กิจกรรม 4<br>ข้อมูลขาด + รับทราบ</b><i>→</i><b>งานรวม<br>สายสนามของฉัน</b></div>
 
 <div class="budget"><span>PLC <b>จำลองในไฟล์</b> (<code>SCENE_IP = ""</code>)</span><span>broker <b>broker.hivemq.com</b> : <b>1883</b></span><span><b>DESK</b> = เลขโต๊ะ 2 หลัก</span><span>Modbus บน <b>reTerminal</b> เท่านั้น</span></div>
 
@@ -529,7 +529,7 @@ Embedded Systems Integration · คาบ 6 / 14
 
 ---
 
-## ด่าน 1 อุ่นเครื่อง · PLC ตัดสินใจเอง
+## กิจกรรม 1 อุ่นเครื่อง · PLC ตัดสินใจเอง
 
 <div class="play">
 <div>
@@ -552,7 +552,7 @@ Embedded Systems Integration · คาบ 6 / 14
 
 ---
 
-## หัวใจของโค้ด ด่าน 1–2: อ่านและเขียนตามชื่อ ไม่ใช่ตามเลข
+## หัวใจของโค้ด กิจกรรม 1–2: อ่านและเขียนตามชื่อ ไม่ใช่ตามเลข
 
 <div class="cols">
 <div>
@@ -592,7 +592,7 @@ def write(name, value):
 
 ---
 
-## ด่าน 2 รีจิสเตอร์สี่ชนิด · อ่านตารางให้ออก
+## กิจกรรม 2 รีจิสเตอร์สี่ชนิด · อ่านตารางให้ออก
 
 <div class="play">
 <div>
@@ -642,13 +642,13 @@ def write(name, value):
 
 # พัก 10 นาที
 
-กลับมาแล้วต่อด่าน 3: สายแรกจาก Eva Kit ถึง reTerminal
+กลับมาแล้วต่อกิจกรรม 3: สายแรกจาก Eva Kit ถึง reTerminal
 
 ---
 
 <!-- _class: sec -->
 
-<div class="when">1:45 – 2:20 · ลงสนาม ด่าน 3 → 4 (Eva → reTerminal)</div>
+<div class="when">1:45 – 2:20 · ลงมือ กิจกรรม 3 → 4 (Eva → reTerminal)</div>
 
 # สายแรก: Eva Kit → broker → reTerminal
 
@@ -660,7 +660,7 @@ def write(name, value):
 
 ---
 
-## ด่าน 3 สายแรก · Eva Kit → reTerminal ผ่าน MQTT
+## กิจกรรม 3 สายแรก · Eva Kit → reTerminal ผ่าน MQTT
 
 <div class="play">
 <div>
@@ -684,7 +684,7 @@ def write(name, value):
 
 ---
 
-## หัวใจของโค้ด ด่าน 3: ส่งเมื่อเปลี่ยน ฟังแล้วจดเวลา
+## หัวใจของโค้ด กิจกรรม 3: ส่งเมื่อเปลี่ยน ฟังแล้วจดเวลา
 
 <div class="cols">
 <div>
@@ -723,7 +723,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 </div>
 
 <div class="anim-in">
-<p>① client id ซ้ำ broker เตะตัวเก่าออก · ② ส่งทุก 2 วินาทีแม้ค่านิ่ง ปลายทางจึงรู้ว่ายังอยู่ · ③ เวลาที่จดไว้ใช้ต่อในด่าน 4 เพื่อบอกว่าค่ายังสดไหม</p>
+<p>① client id ซ้ำ broker เตะตัวเก่าออก · ② ส่งทุก 2 วินาทีแม้ค่านิ่ง ปลายทางจึงรู้ว่ายังอยู่ · ③ เวลาที่จดไว้ใช้ต่อในกิจกรรม 4 เพื่อบอกว่าค่ายังสดไหม</p>
 </div>
 
 ---
@@ -757,7 +757,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 ---
 
-## ด่าน 4 จอบอกเมื่อข้อมูลขาด + คำรับทราบ
+## กิจกรรม 4 จอบอกเมื่อข้อมูลขาด + คำรับทราบ
 
 <div class="play">
 <div>
@@ -782,9 +782,9 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 <!-- _class: sec -->
 
-<div class="when">2:20 – 2:45 · ด่านบอส (ระดับ 5)</div>
+<div class="when">2:20 – 2:45 · งานรวม (ระดับ 5)</div>
 
-# ด่านบอส · สายสนามของสายงานฉัน
+# งานรวม · สายสนามของสายงานฉัน
 
 <div class="lead">เปลี่ยนคู่ไฟล์เริ่มต้นให้เป็นเรื่องของหน้างานตัวเอง และอธิบายได้ทุกทางที่ข้อมูลเดิน</div>
 
@@ -792,7 +792,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 ---
 
-## ด่านบอส · เพิ่มค่าใหม่ 1 ค่า แล้ววาดแผนที่ของข้อมูล
+## งานรวม · เพิ่มค่าใหม่ 1 ค่า แล้ววาดแผนที่ของข้อมูล
 
 <div class="cols">
 <div>
@@ -836,7 +836,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 <figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ"><figcaption><b>เพิ่มเติม C ภาพรวมสายการผลิต</b> รัน <a href="https://ide.bentoedge.com/?example=modbus-line-overview" target="_blank"><code>modbus-line-overview</code></a> บน reTerminal ในโหมด SIM · ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ความสามารถเพิ่มเติมไม่นับระดับ ทำได้หลังผ่านด่านบอสแล้ว</div>
+<div class="credit">ภาพจาก BENTO Emulator · ความสามารถเพิ่มเติมไม่นับระดับ ทำได้หลังผ่านงานรวมแล้ว</div>
 
 ---
 
@@ -866,7 +866,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 <div class="card" style="background:#124e78"><b>a1 · Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่</b>ใครเป็น client ใครเป็น server ทำไม PLC ตัดสินใจเองได้แม้ไม่มีจอ และพอร์ต 5020 ของ Scene คืออะไร<span class="where">อ่านที่ สไลด์ "Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่" · <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a></span></div>
 <div class="card" style="background:#6a1b9a"><b>a2 · รีจิสเตอร์สี่ชนิด</b>Coil, Discrete input, Input register และ Holding register ต่างกันอย่างไร ชนิดไหนอ่านอย่างเดียว ชนิดไหนเขียนได้ และใช้รหัสฟังก์ชันอะไร<span class="where">อ่านที่ สไลด์ "รีจิสเตอร์สี่ชนิดของ Modbus" · <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a></span></div>
 <div class="card" style="background:#00695c"><b>a3 · ค่าดิบกับหน่วย</b>ทำไม PLC เก็บ 599 แทน 59.9 % แปลงกลับอย่างไร และทำไมที่อยู่ของรีจิสเตอร์เริ่มนับจาก 0<span class="where">อ่านที่ สไลด์ "ค่าดิบกับหน่วย และที่อยู่เริ่มจาก 0" · ตาราง REGISTERS ใน <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a></span></div>
-<div class="card" style="background:#bf360c"><b>a4 · ค่าไม่สด จอต้องบอก</b>จอรู้ได้อย่างไรว่า PLC หรือ Eva Kit เงียบไป ทำไมต้องขึ้นว่าข้อมูลขาดแทนการค้างเลขเดิม และคำรับทราบบอกอะไรกับคนภาคสนาม<span class="where">อ่านที่ สไลด์ "ค่าไม่สด จอต้องบอก" และ "ทุกคำสั่งต้องมีคำยืนยัน" · ใบงาน ด่าน 4</span></div>
+<div class="card" style="background:#bf360c"><b>a4 · ค่าไม่สด จอต้องบอก</b>จอรู้ได้อย่างไรว่า PLC หรือ Eva Kit เงียบไป ทำไมต้องขึ้นว่าข้อมูลขาดแทนการค้างเลขเดิม และคำรับทราบบอกอะไรกับคนภาคสนาม<span class="where">อ่านที่ สไลด์ "ค่าไม่สด จอต้องบอก" และ "ทุกคำสั่งต้องมีคำยืนยัน" · ใบงาน กิจกรรม 4</span></div>
 </div>
 
 <div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
@@ -927,13 +927,13 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 <!-- videos:end -->
 
-## สรุปหลังเกม (5 นาที)
+## สรุปท้ายคาบ (5 นาที)
 
 <div class="cols">
 <div>
 
 ```
-s06 | ด่าน _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
+s06 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
 ```
 
 **กฎหนึ่งบรรทัดของวันนี้**
@@ -973,4 +973,4 @@ s06 | ด่าน _ | มั่นใจ _/5 | ติด: ___ | ต่อไป
 
 # เจอกันคาบ 7
 
-<div class="lead">คาบหน้า: ด่านบอสกลางคอร์ส เอา Eva Kit + reTerminal + เครื่องสถานะ มาประกอบเป็น IoT App ตัวแรกของเรา</div>
+<div class="lead">คาบหน้า: งานรวมกลางคอร์ส เอา Eva Kit + reTerminal + เครื่องสถานะ มาประกอบเป็น IoT App ตัวแรกของเรา</div>

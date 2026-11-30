@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -161,20 +161,20 @@ Embedded Systems Integration · คาบ 1 / 14
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s01-01-first-line.webp" alt="จอ Playground ของ Eva Kit ขึ้นบรรทัดแรกที่เราส่งลงบอร์ด"><figcaption style="font-size:.74em"><b>ด่าน 1</b> โปรแกรมแรกของเราวิ่งบนบอร์ดจริง</figcaption></figure>
-<figure><img src="img/ex/hmi-ambient-evening.webp" alt="จอบรรยากาศหน้าต่างยามเย็น มีนาฬิกาใหญ่และปุ่มโคมไฟ"><figcaption style="font-size:.74em"><b>ด่าน 2</b> จอบรรยากาศ แตะโคมไฟแล้ว LED จริงติด</figcaption></figure>
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ Smart HMI บ้านพักผู้สูงอายุ มีป้าย SIM สีเหลืองมุมล่าง"><figcaption style="font-size:.74em"><b>ด่าน 3</b> Smart HMI ตัวแรกบน Eva Kit ในโหมด SIM</figcaption></figure>
+<figure><img src="img/ex/aiot-s01-01-first-line.webp" alt="จอ Playground ของ Eva Kit ขึ้นบรรทัดแรกที่เราส่งลงบอร์ด"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> โปรแกรมแรกของเราวิ่งบนบอร์ดจริง</figcaption></figure>
+<figure><img src="img/ex/hmi-ambient-evening.webp" alt="จอบรรยากาศหน้าต่างยามเย็น มีนาฬิกาใหญ่และปุ่มโคมไฟ"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> จอบรรยากาศ แตะโคมไฟแล้ว LED จริงติด</figcaption></figure>
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ Smart HMI บ้านพักผู้สูงอายุ มีป้าย SIM สีเหลืองมุมล่าง"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> Smart HMI ตัวแรกบน Eva Kit ในโหมด SIM</figcaption></figure>
 </div>
 
 <div class="timeline">
 <div style="flex:15;background:#546e7a"><b>0:00</b>เปิดสนาม</div>
 <div style="flex:30;background:#1e88e5"><b>0:15</b>แกะกล่อง<br>เตรียมสนาม</div>
 <div style="flex:15;background:#8e24aa"><b>0:45</b>โค้ช<br>สาธิต</div>
-<div style="flex:60;background:#2e7d32"><b>1:00</b>ลงสนาม<br>ด่าน 1 → 4</div>
+<div style="flex:60;background:#2e7d32"><b>1:00</b>ลงมือ<br>กิจกรรม 1 → 4</div>
 <div style="flex:10;background:#ff9f1c"><b>2:00</b>พัก</div>
-<div style="flex:30;background:#c62828"><b>2:10</b>ด่านบอส<br>แผนที่สี่บทบาท</div>
+<div style="flex:30;background:#c62828"><b>2:10</b>งานรวม<br>แผนที่สี่บทบาท</div>
 <div style="flex:10;background:#f9a825"><b>2:40</b>DT</div>
-<div style="flex:10;background:#37474f"><b>2:50</b>หลังเกม</div>
+<div style="flex:10;background:#37474f"><b>2:50</b>สรุปท้ายคาบ</div>
 </div>
 
 <div class="credit">ภาพจาก BENTO Emulator · ใบงาน sessions/s01-kickoff/README.md</div>
@@ -185,7 +185,7 @@ Embedded Systems Integration · คาบ 1 / 14
 
 <div class="trio anim-in">
 <figure><img src="img/ex/blink-led.webp" alt="แผงฮาร์ดแวร์จำลองของ BENTO Emulator ไฟ RGB สีแดงติด"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a> แล้วกด Run on Emulator ได้เลย ยังไม่ต้องต่อบอร์ด</figcaption></figure>
-<figure><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px;background:#fff;border:1px solid #cfd8dc;border-radius:8px" role="img" aria-label="ภาพย่อสี่ชิ้นของระบบ Scene Eva Kit reTerminal และ Mobile App"><rect x="12" y="12" width="376" height="140" rx="12" fill="#f3eefb" stroke="#5e35b1" stroke-width="2"/><text x="24" y="36" font-size="16" font-weight="700" fill="#5e35b1">BENTO Scene = หน้างานจำลอง</text><path d="M128 95 H150 M260 95 H282 M205 135 V178" stroke="#90a4ae" stroke-width="3"/><rect x="28" y="55" width="100" height="80" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><rect x="150" y="55" width="110" height="80" rx="10" fill="#e0f2f1" stroke="#00897b" stroke-width="3"/><rect x="282" y="55" width="92" height="80" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="3"/><rect x="95" y="178" width="220" height="48" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><g font-size="16" font-weight="700" text-anchor="middle"><text x="78" y="100" fill="#1565c0">Eva Kit</text><text x="205" y="100" fill="#00695c">reTerminal</text><text x="328" y="100" fill="#4527a0">PLC</text><text x="205" y="208" fill="#e65100">Mobile App</text></g></svg><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "สี่ชิ้นของระบบ" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+<figure><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px;background:#fff;border:1px solid #cfd8dc;border-radius:8px" role="img" aria-label="ภาพย่อสี่ชิ้นของระบบ Scene Eva Kit reTerminal และ Mobile App"><rect x="12" y="12" width="376" height="140" rx="12" fill="#f3eefb" stroke="#5e35b1" stroke-width="2"/><text x="24" y="36" font-size="16" font-weight="700" fill="#5e35b1">BENTO Scene = หน้างานจำลอง</text><path d="M128 95 H150 M260 95 H282 M205 135 V178" stroke="#90a4ae" stroke-width="3"/><rect x="28" y="55" width="100" height="80" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><rect x="150" y="55" width="110" height="80" rx="10" fill="#e0f2f1" stroke="#00897b" stroke-width="3"/><rect x="282" y="55" width="92" height="80" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="3"/><rect x="95" y="178" width="220" height="48" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><g font-size="16" font-weight="700" text-anchor="middle"><text x="78" y="100" fill="#1565c0">Eva Kit</text><text x="205" y="100" fill="#00695c">reTerminal</text><text x="328" y="100" fill="#4527a0">PLC</text><text x="205" y="208" fill="#e65100">Mobile App</text></g></svg><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "สี่ชิ้นของระบบ" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ Smart HMI บ้านพักผู้สูงอายุในโหมด SIM"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้ ถามตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
 </div>
 
@@ -222,17 +222,17 @@ Embedded Systems Integration · คาบ 1 / 14
 
 <div class="cards">
 <div class="card" style="background:#124e78"><b>โค้ช</b>สาธิตจากตัวอย่างจริงก่อน แล้วค่อยอธิบาย · เดินดูทุกโต๊ะ</div>
-<div class="card" style="background:#2e7d32"><b>นักกีฬา</b>ลงสนามเอง ทุกด่านทำคนเดียวได้ · ต้องอธิบายและแก้โค้ดเองได้</div>
+<div class="card" style="background:#2e7d32"><b>นักกีฬา</b>ลงมือเอง ทุกกิจกรรมทำคนเดียวได้ · ต้องอธิบายและแก้โค้ดเองได้</div>
 <div class="card" style="background:#8e24aa"><b>เกมจริง</b>หน้างานจริงหนึ่งที่ที่เลือกเอง · Design Thinking จนได้ MVP (ต้นแบบแรกที่ใช้งานได้จริง)</div>
-<div class="card" style="background:#ef6c00"><b>ซ้อมทุกสัปดาห์</b>คลิปแนวตั้ง 2–3 นาที · บันทึกหลังเกม 1 บรรทัด</div>
+<div class="card" style="background:#ef6c00"><b>ซ้อมทุกสัปดาห์</b>คลิปแนวตั้ง 2–3 นาที · บันทึกท้ายคาบ 1 บรรทัด</div>
 </div>
 
 <div class="anim-in" style="display:flex;align-items:flex-end;gap:8px;height:190px;margin-top:.5em">
-<div style="flex:1;height:30%;background:#90caf9;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25"><b>ด่าน 1</b><br>อุ่นเครื่อง · ระดับ 1</div>
-<div style="flex:1;height:44%;background:#64b5f6;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25"><b>ด่าน 2</b><br>แก้ค่า ดูผล · ระดับ 2</div>
-<div style="flex:1;height:58%;background:#42a5f5;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25;color:#fff"><b>ด่าน 3</b><br>อ่านโค้ดจริง · ระดับ 3</div>
-<div style="flex:1;height:72%;background:#1e88e5;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25;color:#fff"><b>ด่าน 4</b><br>วัดและจด · ระดับ 4</div>
-<div style="flex:1;height:100%;background:#c62828;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25;color:#fff"><b>ด่านบอส</b><br>รวมทุกอย่าง · ระดับ 5</div>
+<div style="flex:1;height:30%;background:#90caf9;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25"><b>กิจกรรม 1</b><br>อุ่นเครื่อง · ระดับ 1</div>
+<div style="flex:1;height:44%;background:#64b5f6;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25"><b>กิจกรรม 2</b><br>แก้ค่า ดูผล · ระดับ 2</div>
+<div style="flex:1;height:58%;background:#42a5f5;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25;color:#fff"><b>กิจกรรม 3</b><br>อ่านโค้ดจริง · ระดับ 3</div>
+<div style="flex:1;height:72%;background:#1e88e5;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25;color:#fff"><b>กิจกรรม 4</b><br>วัดและจด · ระดับ 4</div>
+<div style="flex:1;height:100%;background:#c62828;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25;color:#fff"><b>งานรวม</b><br>รวมทุกอย่าง · ระดับ 5</div>
 <div style="flex:1;height:50%;background:#eceff1;border:2px dashed #90a4ae;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25"><b>ความสามารถเพิ่มเติม</b><br>ไม่บังคับ · แต้มพิเศษ</div>
 </div>
 
@@ -248,7 +248,7 @@ Embedded Systems Integration · คาบ 1 / 14
 
 <div class="anim-in">
 <div class="flow"><b>Eva Kit<br>อุปกรณ์ภาคสนาม</b><i>→</i><b>reTerminal<br>จอหน้างาน</b><i>→</i><b>BENTO IDE<br>โต๊ะช่างสามโซน</b><i>→</i><b>ลองเล่น<br>รอบเดียวครบ</b><i>→</i><b>เตรียมสนาม<br>Connect KitProg3</b></div>
-<div class="lead">รู้ว่าเสียบอะไร กดอะไร และอย่ากดอะไร ก่อนเริ่มด่านแรก</div>
+<div class="lead">รู้ว่าเสียบอะไร กดอะไร และอย่ากดอะไร ก่อนเริ่มกิจกรรมแรก</div>
 <div class="budget"><span>แกะกล่อง <b>10</b> นาที</span><span>ต่อ IDE <b>15</b> นาที</span><span>จดชื่อบอร์ด <b>5</b> นาที</span></div>
 </div>
 
@@ -259,7 +259,7 @@ Embedded Systems Integration · คาบ 1 / 14
 <div class="cols">
 <div class="c55">
 <div class="shot"><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอ Eva Kit แสดงค่า IMU CapSense และลูกบิดพร้อมกัน"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank">aiot-s01-12-every-sense-at-once</a> (ด่าน 4)</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank">aiot-s01-12-every-sense-at-once</a> (กิจกรรม 4)</div>
 </div>
 <div>
 
@@ -352,7 +352,7 @@ Embedded Systems Integration · คาบ 1 / 14
 
 ---
 
-## เตรียมสนาม: ทำให้ครบก่อนเริ่มด่าน
+## เตรียมสนาม: ทำให้ครบก่อนเริ่มกิจกรรม
 
 <div class="play">
 <div>
@@ -434,7 +434,7 @@ Embedded Systems Integration · คาบ 1 / 14
 <div class="play">
 <div>
 <div class="shot tall"><img src="img/ex/hmi-farm-fish-pond.webp" alt="จอบ่อปลานิล วงออกซิเจน 5.0 สวิตช์เครื่องตีน้ำ และเวลาให้อาหาร"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank">hmi-farm-fish-pond</a> (แถวบ่อปลาของด่าน 3)</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank">hmi-farm-fish-pond</a> (แถวบ่อปลาของกิจกรรม 3)</div>
 </div>
 <div>
 
@@ -496,7 +496,7 @@ Embedded Systems Integration · คาบ 1 / 14
 <li><span>เลื่อนลงหา <code>while True:</code> ชี้ให้เจอ <code>ui.poll()</code> <code>knob()</code> <code>set_lamp()</code> <code>put()</code></span></li>
 <li><span>จับคู่สี่บรรทัดนี้กับ วัด ตัดสิน ทำ โชว์</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ทั้งหมดอยู่ในลูปเดียว แตะหรือหมุนเมื่อไร รอบถัดไปก็เห็นผล ด่าน 2 จะส่งไฟล์นี้ลงบอร์ดจริง</div>
+<div class="see"><b>ควรเห็น</b> ทั้งหมดอยู่ในลูปเดียว แตะหรือหมุนเมื่อไร รอบถัดไปก็เห็นผล กิจกรรม 2 จะส่งไฟล์นี้ลงบอร์ดจริง</div>
 </div>
 </div>
 
@@ -536,7 +536,7 @@ Embedded Systems Integration · คาบ 1 / 14
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> อ่านหกบรรทัดบนสุดของไฟล์</span></li>
 <li><span>เห็น <code>SCENE_IP = ""</code> ปล่อยว่างไว้ แล้ว Run on Emulator</span></li>
 <li><span>หาป้ายสีเหลืองมุมล่างซ้ายของจอ</span></li>
-<li><span>หา <code>CLIENT = "bento-care-basic"</code> ใต้ <code># ===== ตั้งค่า</code> ไว้ใช้ในด่าน 3</span></li>
+<li><span>หา <code>CLIENT = "bento-care-basic"</code> ใต้ <code># ===== ตั้งค่า</code> ไว้ใช้ในกิจกรรม 3</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ป้าย <b>SIM</b> สีเหลือง ค่าบนจอเป็นค่าจำลองที่ขยับเอง และโปรแกรมลองต่อใหม่ทุก 10 วินาที</div>
 </div>
@@ -548,13 +548,13 @@ Embedded Systems Integration · คาบ 1 / 14
 
 <!-- _class: sec -->
 
-<div class="when">1:00 – 2:40 · ลงสนาม</div>
+<div class="when">1:00 – 2:40 · ลงมือ</div>
 
-# ด่านของวันนี้
+# กิจกรรมของวันนี้
 
-<div class="lead">ทำคนเดียวได้ทุกด่าน เลขด่านที่ผ่านคือระดับของวันนี้</div>
+<div class="lead">ทำคนเดียวได้ทุกกิจกรรม เลขกิจกรรมที่ผ่านคือระดับของวันนี้</div>
 
-<div class="flow"><b>ด่าน 1<br>ไฟดวงแรก</b><i>→</i><b>ด่าน 2<br>Ambient</b><i>→</i><b>ด่าน 3<br>Smart HMI SIM</b><i>→</i><b>ด่าน 4<br>ทุกเซนเซอร์</b><i>→</i><b>ด่านบอส<br>แผนที่สี่บทบาท</b></div>
+<div class="flow"><b>กิจกรรม 1<br>ไฟดวงแรก</b><i>→</i><b>กิจกรรม 2<br>Ambient</b><i>→</i><b>กิจกรรม 3<br>Smart HMI SIM</b><i>→</i><b>กิจกรรม 4<br>ทุกเซนเซอร์</b><i>→</i><b>งานรวม<br>แผนที่สี่บทบาท</b></div>
 
 <div class="budget"><span>ชื่อบอร์ด <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>ส่งลงบอร์ด <b>Program to Device</b></span><span>พัก <b>2:00</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
@@ -562,7 +562,7 @@ Embedded Systems Integration · คาบ 1 / 14
 
 ---
 
-## ด่าน 1 อุ่นเครื่อง · ไฟดวงแรกบนบอร์ดของฉัน
+## กิจกรรม 1 อุ่นเครื่อง · ไฟดวงแรกบนบอร์ดของฉัน
 
 <div class="play">
 <div>
@@ -586,7 +586,7 @@ Embedded Systems Integration · คาบ 1 / 14
 
 ---
 
-## หัวใจของโค้ด ด่าน 1 และ 3: สามบรรทัดที่ต้องอธิบายได้
+## หัวใจของโค้ด กิจกรรม 1 และ 3: สามบรรทัดที่ต้องอธิบายได้
 
 <div class="cols">
 <div>
@@ -597,7 +597,7 @@ import gpio
 import time
 for i in range(10):
     gpio.led(2).toggle()   # ① ติดเป็นดับ ดับเป็นติด
-    time.sleep(0.5)        # ด่าน 1 แก้เป็น 0.1
+    time.sleep(0.5)        # กิจกรรม 1 แก้เป็น 0.1
 ```
 
 ```python
@@ -627,7 +627,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 <div class="anim-in">
 <p>① <code>gpio.led(2)</code> คือไฟ RGB ที่มีให้เห็นบนทุกบอร์ด บน Eva Kit ติดเป็นสีน้ำเงิน</p>
 <p>② <code>lcd.print</code> ไปลิ้นชัก Console บนจอ ส่วน <code>print</code> ไปคอนโซลฝั่งคอม</p>
-<p>③ <code>SCENE_IP</code> ว่างจึงขึ้นป้าย SIM ด่าน 3 แก้แค่ <code>CLIENT</code> ให้ลงท้ายด้วยเลขโต๊ะ</p>
+<p>③ <code>SCENE_IP</code> ว่างจึงขึ้นป้าย SIM กิจกรรม 3 แก้แค่ <code>CLIENT</code> ให้ลงท้ายด้วยเลขโต๊ะ</p>
 </div>
 
 </div>
@@ -635,7 +635,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
-## ด่าน 2 จอบรรยากาศ · Ambient บน Emulator และบนบอร์ด
+## กิจกรรม 2 จอบรรยากาศ · Ambient บน Emulator และบนบอร์ด
 
 <div class="play">
 <div>
@@ -658,7 +658,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
-## ด่าน 3 เลือกหน้างานหนึ่งแถว ทุกแถวรันบน Eva Kit ได้
+## กิจกรรม 3 เลือกหน้างานหนึ่งแถว ทุกแถวรันบน Eva Kit ได้
 
 <div class="tiles anim-in" style="grid-template-columns:repeat(5,1fr);gap:10px">
 <div class="tile"><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอสายบรรจุขวดในโรงงาน"><b class="t">โรงงาน</b><a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a></div>
@@ -676,7 +676,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
-## ด่าน 3 Smart HMI ตัวแรก · หน้างานจำลองในโหมด SIM
+## กิจกรรม 3 Smart HMI ตัวแรก · หน้างานจำลองในโหมด SIM
 
 <div class="play">
 <div>
@@ -699,7 +699,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
-## ด่าน 4 รู้จักอุปกรณ์ภาคสนามของฉัน · ทุกเซนเซอร์ในคำสั่งเดียว
+## กิจกรรม 4 รู้จักอุปกรณ์ภาคสนามของฉัน · ทุกเซนเซอร์ในคำสั่งเดียว
 
 <div class="play">
 <div>
@@ -728,7 +728,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
-## ด่านบอส · แผนที่สี่บทบาทของหน้างานที่ฉันสนใจ
+## งานรวม · แผนที่สี่บทบาทของหน้างานที่ฉันสนใจ
 
 <div class="cols">
 <div class="c55">
@@ -740,7 +740,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 2. วาด 4 กล่อง + ลูกศร บนกระดาษหนึ่งหน้า
 3. รันแถว Smart HMI ที่ใกล้หน้างานนี้ที่สุดบน Eva Kit ไว้ข้างแผนที่
 
-**ผ่านเมื่อ:** แผนที่ครบ 4 กล่อง ทุกกล่องเฉพาะเจาะจง (ไม่ใช่ "วัดค่า" ลอย ๆ) Eva ทำงานที่ทำได้จริงจากด่าน 4 และบอร์ดรันแถวที่เลือกอยู่ข้าง ๆ
+**ผ่านเมื่อ:** แผนที่ครบ 4 กล่อง ทุกกล่องเฉพาะเจาะจง (ไม่ใช่ "วัดค่า" ลอย ๆ) Eva ทำงานที่ทำได้จริงจากกิจกรรม 4 และบอร์ดรันแถวที่เลือกอยู่ข้าง ๆ
 
 </div>
 <div class="tip">① ดูตัวอย่างบ่อปลา ② ถามตัวเองว่า "ถ้าเน็ตหลุด ใครเดือดร้อนก่อน" ③ คุยกับเพื่อนสายเดียวกันได้ แต่แผนที่ต้องเป็นของเรา</div>
@@ -874,20 +874,20 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 <!-- videos:end -->
 
-## สรุปหลังเกม (5 นาที)
+## สรุปท้ายคาบ (5 นาที)
 
 <div class="cols">
 <div>
 
 ```
-s01 | ด่าน _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
+s01 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
 ```
 
 **กฎหนึ่งบรรทัดของวันนี้**
 
 <ul class="anim-in">
 <li>ถามก่อนว่าบอร์ดเราอยู่ <b>ชิ้นไหนในสี่ชิ้น</b></li>
-<li>ลองใน <b>Emulator</b> แต่ผ่านด่านบน <b>บอร์ดจริง</b></li>
+<li>ลองใน <b>Emulator</b> แต่ผ่านกิจกรรมบน <b>บอร์ดจริง</b></li>
 <li>จอเงียบ แตะการ์ด <b>Playground</b> ก่อน</li>
 <li>ทุกระบบคือ <b>ลูปเดียว</b> วัด ตัดสิน ทำ โชว์</li>
 <li>ป้าย <b>SIM</b> ถูกแล้ว ห้ามเดา IP</li>

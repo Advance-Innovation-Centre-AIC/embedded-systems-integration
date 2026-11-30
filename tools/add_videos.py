@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Insert "ดูเพิ่ม" video slides before "## สรุปหลังเกม" in every deck, from videos.json.
+"""Insert "ดูเพิ่ม" video slides before "## สรุปท้ายคาบ" in every deck, from videos.json.
 Idempotent: removes a previous block between the VIDEO markers first.
 Usage (repo root): python3 -I tools/add_videos.py tools/data/videos.json  (every id checked with YouTube oEmbed)
 """
@@ -10,7 +10,7 @@ import re
 import sys
 
 BEGIN, END = "<!-- videos:begin -->", "<!-- videos:end -->"
-ANCHOR = re.compile(r"^#{1,2} สรุปหลังเกม", re.M)
+ANCHOR = re.compile(r"^#{1,2} สรุปท้ายคาบ", re.M)
 
 
 def card(v):

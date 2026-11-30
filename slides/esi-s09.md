@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -164,19 +164,19 @@ Embedded Systems Integration · คาบ 9 / 14
 ## วันนี้เราจะได้อะไร
 
 <div class="anim-in" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
-<figure style="margin:0"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อ" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>ด่าน 1</b> ภารกิจแรกที่ Scene ตัดสินว่าผ่าน</figcaption></figure>
-<figure style="margin:0"><img src="img/guide/bs_modbus.webp" alt="ฟาร์มผักกับแผงรีจิสเตอร์ PLC แท็บค่าวัด" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>ด่าน 2</b> ค่าเดียวกันสามที่: การ์ด รีจิสเตอร์ จอ reTerminal</figcaption></figure>
-<figure style="margin:0"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน 13 ข้อ" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>ด่าน 3</b> ผลตรวจมาตรฐาน 13 ข้อ</figcaption></figure>
-<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้หน้าจอแล้ว Generate ใหม่" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>ด่าน 4 + บอส</b> ปรับจอใน HMI Studio แล้วยังผ่าน</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อ" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 1</b> ภารกิจแรกที่ Scene ตัดสินว่าผ่าน</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/bs_modbus.webp" alt="ฟาร์มผักกับแผงรีจิสเตอร์ PLC แท็บค่าวัด" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 2</b> ค่าเดียวกันสามที่: การ์ด รีจิสเตอร์ จอ reTerminal</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน 13 ข้อ" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 3</b> ผลตรวจมาตรฐาน 13 ข้อ</figcaption></figure>
+<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้หน้าจอแล้ว Generate ใหม่" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 4 + งานรวม</b> ปรับจอใน HMI Studio แล้วยังผ่าน</figcaption></figure>
 </div>
 
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
 <div style="flex:30;background:#5e35b1"><b>0:20</b>โค้ชสาธิต<br>ม่านแสง + PLC</div>
-<div style="flex:45;background:#1e88e5"><b>0:50</b>ด่าน 1–2<br>ภารกิจ · Modbus</div>
+<div style="flex:45;background:#1e88e5"><b>0:50</b>กิจกรรม 1–2<br>ภารกิจ · Modbus</div>
 <div style="flex:10;background:#ff9f1c"><b>1:35</b>พัก</div>
-<div style="flex:35;background:#00897b"><b>1:45</b>ด่าน 3–4<br>13 ข้อ · Studio</div>
-<div style="flex:25;background:#c62828"><b>2:20</b>ด่านบอส<br>ผ่านทั้งคู่</div>
+<div style="flex:35;background:#00897b"><b>1:45</b>กิจกรรม 3–4<br>13 ข้อ · Studio</div>
+<div style="flex:25;background:#c62828"><b>2:20</b>งานรวม<br>ผ่านทั้งคู่</div>
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
@@ -194,7 +194,7 @@ Embedded Systems Integration · คาบ 9 / 14
 <rect x="40" y="120" width="150" height="42" rx="21" fill="#f9a825"/><text x="115" y="149" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">เฝ้าดู</text><text x="210" y="148" font-size="18" fill="#37474f">ติดนิ่ง</text>
 <rect x="40" y="176" width="150" height="42" rx="21" fill="#ef6c00"/><text x="115" y="205" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">เตือน</text><text x="210" y="204" font-size="18" fill="#37474f">กะพริบช้า</text>
 <rect x="40" y="232" width="150" height="42" rx="21" fill="#c62828"/><text x="115" y="261" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">อันตราย</text><text x="210" y="260" font-size="18" fill="#37474f">กะพริบเร็ว</text>
-</svg><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ภาษาสถานะ" หน้าเดียวพอ แล้วค่อยเริ่มด่าน 1</figcaption></figure>
+</svg><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ภาษาสถานะ" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><div style="overflow:hidden;height:200px;border-radius:8px;background:#0d1117"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อ" style="display:block;max-width:none;max-height:none;height:auto;width:1000px;margin:-533px 0 0 -567px;border:0;border-radius:0;object-fit:fill"></div><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: แท็บภารกิจขึ้น <b>ผ่าน</b> กับจอที่คุณปรับเอง</figcaption></figure>
 </div>
 
@@ -392,7 +392,7 @@ msg = {"board": CLIENT, "n": L["n"],
 <li><span>หาคำบอกสถานะบนจอทุกคำ (มุมบน การ์ดน้ำมัน การ์ด PLC ปุ่มแถวล่าง) จดว่าแต่ละคำใช้สีอะไร</span></li>
 <li><span>ถ้าคนตาบอดสีดูจอนี้ ยังอ่านสถานะออกไหม</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ทุกสถานะมีคำกำกับ เช่น <b>ปกติ</b> สีเขียว <b>SIM NO BROKER</b> สีเหลือง <b>แผนที่ไม่ตรง (another map)</b> สีส้ม ด่าน 4 เราจะใช้หลักนี้ปรับจอของเราเอง</div>
+<div class="see"><b>ควรเห็น</b> ทุกสถานะมีคำกำกับ เช่น <b>ปกติ</b> สีเขียว <b>SIM NO BROKER</b> สีเหลือง <b>แผนที่ไม่ตรง (another map)</b> สีส้ม กิจกรรม 4 เราจะใช้หลักนี้ปรับจอของเราเอง</div>
 </div>
 </div>
 
@@ -540,15 +540,15 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 <!-- _class: sec -->
 
-<div class="when">0:50 – 2:45 · ลงสนาม ด่าน 1 → 4 → บอส</div>
+<div class="when">0:50 – 2:45 · ลงมือ กิจกรรม 1 → 4 → งานรวม</div>
 
-# ด่านของวันนี้
+# กิจกรรมของวันนี้
 
 <div class="lead">ภารกิจไม่ผ่านรอบแรกเป็นเรื่องปกติ อ่าน "ค่าตอนตัดสิน" ก่อน แล้วแก้ทีละจุด จะรู้ต้นเหตุเร็วกว่าการเดา</div>
 
-<div class="flow"><b>ด่าน 1<br>ภารกิจแรก</b><i>→</i><b>ด่าน 2<br>ตู้ PLC</b><i>→</i><b>ด่าน 3<br>ตรวจ 13 ข้อ</b><i>→</i><b>ด่าน 4<br>HMI Studio</b><i>→</i><b>บอส<br>ผ่านทั้งคู่</b></div>
+<div class="flow"><b>กิจกรรม 1<br>ภารกิจแรก</b><i>→</i><b>กิจกรรม 2<br>ตู้ PLC</b><i>→</i><b>กิจกรรม 3<br>ตรวจ 13 ข้อ</b><i>→</i><b>กิจกรรม 4<br>HMI Studio</b><i>→</i><b>งานรวม<br>ผ่านทั้งคู่</b></div>
 
-<div class="budget"><span>ทำคนเดียว <b>ทุกด่าน</b></span><span>ใบงาน <b>sessions/s09-scene-missions/</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
+<div class="budget"><span>ทำคนเดียว <b>ทุกกิจกรรม</b></span><span>ใบงาน <b>sessions/s09-scene-missions/</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
 ---
 
@@ -562,13 +562,13 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 | <img src="img/ex/hmi-city-ops-scene-mid.webp" alt="จอศูนย์ปฏิบัติการเมือง" style="height:50px;filter:none"> | อาคาร [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) · [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) · [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) · บ้านโซลาร์ [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) | `overvoltage` (energy) · ภารกิจของ city / environment / dc |
 | <img src="img/ex/hmi-logistics-scene-mid.webp" alt="จอห้องเย็น" style="height:50px;filter:none"> | คลัง/ร้าน [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid) · [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid) · [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) · [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `defrost_mask` · `fridge_door` (pos basic) |
 
-<div class="no">ไม่ใช้ทำด่าน: <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-mid" target="_blank"><code>hmi-industry-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-building-scene-mid" target="_blank"><code>hmi-building-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-mid" target="_blank"><code>hmi-energy-scene-mid</code></a> · <code>hmi-cpap-scene-*</code> บนบอร์ดที่จับคู่ · <code>fail_safe_soil</code> เก็บไว้เป็นความสามารถเพิ่มเติม</div>
+<div class="no">ไม่ใช้ทำกิจกรรม: <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-mid" target="_blank"><code>hmi-industry-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-building-scene-mid" target="_blank"><code>hmi-building-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-mid" target="_blank"><code>hmi-energy-scene-mid</code></a> · <code>hmi-cpap-scene-*</code> บนบอร์ดที่จับคู่ · <code>fail_safe_soil</code> เก็บไว้เป็นความสามารถเพิ่มเติม</div>
 
-<div class="tip">หน้างานจริงไม่ตรงกับระบบไหนเลย: ทำด่าน 1–3 กับระบบที่ใกล้ที่สุด แล้วเลือก <b>ด่านทางเลือก</b> สร้างหน้างานของทีมเองแทนด่าน 4</div>
+<div class="tip">หน้างานจริงไม่ตรงกับระบบไหนเลย: ทำกิจกรรม 1–3 กับระบบที่ใกล้ที่สุด แล้วเลือก <b>กิจกรรมทางเลือก</b> สร้างหน้างานของทีมเองแทนกิจกรรม 4</div>
 
 ---
 
-## ด่าน 1 อุ่นเครื่อง · ภารกิจแรกที่กรรมการตัดสิน
+## กิจกรรม 1 อุ่นเครื่อง · ภารกิจแรกที่กรรมการตัดสิน
 
 <div class="play">
 <div>
@@ -593,7 +593,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## ด่าน 2 เปิดตู้ PLC · ค่าเดียวกันสามที่
+## กิจกรรม 2 เปิดตู้ PLC · ค่าเดียวกันสามที่
 
 <div class="play">
 <div>
@@ -618,7 +618,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## ด่าน 3 ตรวจจอตามมาตรฐาน 13 ข้อ
+## กิจกรรม 3 ตรวจจอตามมาตรฐาน 13 ข้อ
 
 <div class="play">
 <div>
@@ -627,7 +627,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 </div>
 <div>
 <ol class="steps">
-<li><span>BENTO IDE → ตัวอย่างจากด่าน 1 → <b>Download .py</b></span></li>
+<li><span>BENTO IDE → ตัวอย่างจากกิจกรรม 1 → <b>Download .py</b></span></li>
 <li><span>Scene (ระบบเดียวกัน) → <b>ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…</b> เลือกไฟล์</span></li>
 <li><span>อ่าน 13 แถว แล้วเลือก 2 ข้อที่ PASS หาบรรทัดในโค้ด</span></li>
 </ol>
@@ -639,7 +639,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## ด่าน 4 ปรับจอให้คนหน้างาน · HMI Studio
+## กิจกรรม 4 ปรับจอให้คนหน้างาน · HMI Studio
 
 <div class="play">
 <div>
@@ -695,7 +695,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## ด่านทางเลือก (แทนด่าน 4) · สร้างหน้างานของทีมเอง
+## กิจกรรมทางเลือก (แทนกิจกรรม 4) · สร้างหน้างานของทีมเอง
 
 <div class="play">
 <div>
@@ -713,11 +713,11 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 </div>
 </div>
 
-<div class="tip">① หาชิ้นไม่เจอ ให้เลือก <b>ทุกอุตสาหกรรม</b> หรือพิมพ์ aerator · barcode · rfid ② ต่อไม่ได้ เพราะคำนำหน้าเปลี่ยน ต้องจับคู่ใหม่ ③ PLC ขึ้น SIM ให้เปิดเซิร์ฟเวอร์ Modbus ของสำเนา · ด่านบอสทำบนหน้างานของทีมด้วยจอจากด่าน 1</div>
+<div class="tip">① หาชิ้นไม่เจอ ให้เลือก <b>ทุกอุตสาหกรรม</b> หรือพิมพ์ aerator · barcode · rfid ② ต่อไม่ได้ เพราะคำนำหน้าเปลี่ยน ต้องจับคู่ใหม่ ③ PLC ขึ้น SIM ให้เปิดเซิร์ฟเวอร์ Modbus ของสำเนา · งานรวมทำบนหน้างานของทีมด้วยจอจากกิจกรรม 1</div>
 
 ---
 
-## ด่านบอส (ระดับ 5) · ผ่านกรรมการทั้งสองคน
+## งานรวม (ระดับ 5) · ผ่านกรรมการทั้งสองคน
 
 <div class="play">
 <div>
@@ -811,7 +811,7 @@ missions:
 <div>
 <div class="dt">
 
-- การแก้ในด่าน 4 ต้องมาจากประโยคปัญหาคาบ 8: "แก้ __ เพราะคนหน้างาน __"
+- การแก้ในกิจกรรม 4 ต้องมาจากประโยคปัญหาคาบ 8: "แก้ __ เพราะคนหน้างาน __"
 - ภารกิจผ่านแปลว่าจอเตือนทันตามเกณฑ์ของ Scene ถ้ายังช้าไปสำหรับคนหน้างานจริง จดไว้เป็นโจทย์ MVP
 - เริ่มเติม `dt-4-prototype_th.md` ข้อ 1 (ผังข้อมูล) ด้วยดินสอ: Scene → reTerminal ตอนนี้มี topic อะไรบ้าง
 
@@ -891,10 +891,10 @@ missions:
 
 <!-- videos:end -->
 
-## สรุปหลังเกม (5 นาที)
+## สรุปท้ายคาบ (5 นาที)
 
 ```
-s09 | ด่าน _/5 | มั่นใจ _/5 | ภารกิจ ____ ผล ____ | 13 ข้อ: PASS _ FAIL _ | ติด: ________ | คาบหน้าจะลอง: ________
+s09 | กิจกรรม _/5 | มั่นใจ _/5 | ภารกิจ ____ ผล ____ | 13 ข้อ: PASS _ FAIL _ | ติด: ________ | คาบหน้าจะลอง: ________
 ```
 
 <div class="cols">
