@@ -309,21 +309,22 @@ Embedded Systems Integration · คาบ 0 · สัปดาห์แรก ·
 <div class="play">
 <div>
 
+<p style="font-size:.72em;margin:0 0 .2em"><b>ที่ 1</b> แทรกก่อนบรรทัด 150 <code>def draw():</code> (ชิดซ้าย)</p>
+
 ```python
-# ที่ 1: วางเหนือบรรทัด def draw(): (บรรทัด 150)
-LOW, HIGH = 20, 80     # ถึง LOW หรือต่ำกว่า เปิด · ถึง HIGH ขึ้นไป ปิด
+LOW, HIGH = 20, 80
 
 def auto():
     if V["level"] <= LOW and not V["cmd"]:
-        tapped()       # ทางส่งคำสั่งเดิมของปุ่ม: เปิด
+        tapped()       # สั่งเปิด
     elif V["level"] >= HIGH and V["cmd"]:
-        tapped()       # ปิด
+        tapped()       # สั่งปิด
+```
 
-# ที่ 2: ในลูปท้ายไฟล์ เติมบรรทัดเดียวก่อน draw() (บรรทัด 185)
-        if not L["live"]:
-            simulate()
-        auto()         # ← เติม
-        draw()
+<p style="font-size:.72em;margin:.5em 0 .2em"><b>ที่ 2</b> แทรกบรรทัดใหม่ระหว่างบรรทัด 184 <code>simulate()</code> กับ 185 <code>draw()</code> ย่อหน้า 8 ช่อง</p>
+
+```python
+        auto()
 ```
 
 </div>

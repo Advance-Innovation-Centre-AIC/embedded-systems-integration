@@ -154,20 +154,17 @@
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-3--%E0%B9%80%E0%B8%95%E0%B8%B4%E0%B8%A1%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94%E0%B8%AA%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88-%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%A2%E0%B8%B1%E0%B8%87%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5-%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B8%AA%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%9B%E0%B8%B1%E0%B9%8A%E0%B8%A1%E0%B9%80%E0%B8%AD%E0%B8%87">กิจกรรม 3 · เติมโค้ดสองที่ (ตัวอย่างยังไม่มี): บอร์ดสั่งปั๊มเอง</h2>
 <div class="play">
 <div>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># ที่ 1: วางเหนือบรรทัด def draw(): (บรรทัด 150)</span>
-LOW, HIGH = <span class="hljs-number">20</span>, <span class="hljs-number">80</span>     <span class="hljs-comment"># ถึง LOW หรือต่ำกว่า เปิด · ถึง HIGH ขึ้นไป ปิด</span>
+<p style="font-size:.72em;margin:0 0 .2em"><b>ที่ 1</b> แทรกก่อนบรรทัด 150 <code>def draw():</code> (ชิดซ้าย)</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">LOW, HIGH = <span class="hljs-number">20</span>, <span class="hljs-number">80</span>
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">auto</span>():
     <span class="hljs-keyword">if</span> V[<span class="hljs-string">&quot;level&quot;</span>] &lt;= LOW <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> V[<span class="hljs-string">&quot;cmd&quot;</span>]:
-        tapped()       <span class="hljs-comment"># ทางส่งคำสั่งเดิมของปุ่ม: เปิด</span>
+        tapped()       <span class="hljs-comment"># สั่งเปิด</span>
     <span class="hljs-keyword">elif</span> V[<span class="hljs-string">&quot;level&quot;</span>] &gt;= HIGH <span class="hljs-keyword">and</span> V[<span class="hljs-string">&quot;cmd&quot;</span>]:
-        tapped()       <span class="hljs-comment"># ปิด</span>
-
-<span class="hljs-comment"># ที่ 2: ในลูปท้ายไฟล์ เติมบรรทัดเดียวก่อน draw() (บรรทัด 185)</span>
-        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> L[<span class="hljs-string">&quot;live&quot;</span>]:
-            simulate()
-        auto()         <span class="hljs-comment"># ← เติม</span>
-        draw()
+        tapped()       <span class="hljs-comment"># สั่งปิด</span>
+</code></pre>
+<p style="font-size:.72em;margin:.5em 0 .2em"><b>ที่ 2</b> แทรกบรรทัดใหม่ระหว่างบรรทัด 184 <code>simulate()</code> กับ 185 <code>draw()</code> ย่อหน้า 8 ช่อง</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">        auto()
 </code></pre>
 </div>
 <div>
