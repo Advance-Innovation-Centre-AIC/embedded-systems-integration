@@ -22,10 +22,10 @@
 
 <p align="center"><img src="slides/img/course/system-overview.svg" alt="ภาพรวมระบบ: BENTO Scene คุยกับ reTerminal ทาง MQTT และ Modbus TCP, Eva Kit ส่งค่าให้ reTerminal และ Scene ทาง MQTT, Mobile App ต่อ Scene ทาง WebSocket" width="100%"></p>
 
-1. **BENTO Scene** หน้างานจำลองบนโน้ตบุ๊ก (โรงงาน ฟาร์ม โรงพยาบาล อาคาร คลังสินค้า ...) มี broker MQTT พอร์ต 1884 และ PLC Modbus TCP พอร์ต 5020
+1. **BENTO Scene** หน้างานจำลองบนโน้ตบุ๊ก (โรงงาน ฟาร์ม โรงพยาบาล อาคาร คลังสินค้า ...) มี broker MQTT และ PLC Modbus TCP (พอร์ตอ่านจากแผงต่อบอร์ดของ Scene เช่น MQTT 1883 · Modbus 5020 แต่ละเครื่องได้เลขต่างกัน)
 2. **reTerminal** จอ HMI และ gateway หน้างาน คุยกับ Scene ทาง MQTT และ Modbus TCP
 3. **Eva Kit** อุปกรณ์หน้างาน (เซนเซอร์ · Edge AI) ส่งค่าให้ reTerminal และ Scene ทาง MQTT หรือ MQTTs
-4. **Mobile App** ฝั่งผู้จัดการ เว็บแอปบนมือถือที่ผู้เรียนทำเอง ต่อ broker ทาง WebSocket ดูค่าและสั่งได้ 1 คำสั่ง
+4. **Mobile App** ฝั่งผู้จัดการ เว็บแอปที่ผู้เรียนทำเอง ต่อ broker ทาง WebSocket ดูค่าบนมือถือได้ และส่งคำสั่งรับทราบได้ 1 คำสั่งจากแอปบนโน้ตบุ๊ก Scene (มือถือทางสะพานอ่านอย่างเดียว)
 
 คาบ 4–7 บอร์ดคุยกันผ่าน broker สาธารณะ `broker.hivemq.com` (ใครก็อ่านได้ ส่งแต่ค่าทดสอบ) ยกเว้นงานรวม MQTTs คาบ 4 ที่ส่งเข้า Scene บนโน้ตบุ๊กของตัวเอง · ตั้งแต่คาบ 8 ใช้ broker ของ BENTO Scene ในวงแลนของห้อง
 
@@ -48,7 +48,7 @@
 | [6](sessions/s06-modbus-link/) | Modbus TCP บน reTerminal + เชื่อม Eva Kit → reTerminal | reTerminal แสดงค่าจาก Eva Kit และ PLC | |
 | [7](sessions/s07-boss-first-iot-app/) | งานรวมใหญ่: IoT App ตัวแรกของฉัน | สาธิตปิดช่วงที่ 1 | Ideate |
 
-### ช่วงที่ 2 · ลงแข่งจริง (คาบ 8–14)
+### ช่วงที่ 2 · ลงมือจริง (คาบ 8–14)
 
 | คาบ | หัวข้อ | Design Thinking |
 |---|---|---|
@@ -65,10 +65,10 @@
 ## เริ่มต้นใช้งาน
 
 1. เปิด **BENTO IDE** ที่ <https://ide.bentoedge.com/> ด้วย Chrome หรือ Edge
-2. กดชื่อตัวอย่างในใบงาน (ทุกชื่อเป็นลิงก์) BENTO IDE จะเปิดตัวอย่างนั้นให้ทันที บางตัวค้นในช่องค้นหาของ Example Explorer ไม่เจอ แต่เปิดผ่านลิงก์ได้เสมอ
-3. ยังไม่มีบอร์ดอยู่ใกล้มือ? ลองใน **BENTO Emulator** ในเมนูของ BENTO IDE ก่อน
+2. กดชื่อตัวอย่างในใบงาน (ทุกชื่อเป็นลิงก์) BENTO IDE ขึ้นหน้าต่างตัวอย่าง ให้กด **Open in Python** ถ้าเป็นครั้งแรกในเบราว์เซอร์นี้ IDE ให้เลือกบอร์ด Eva Kit คือการ์ด **PSoC Edge Eval Kit** (TESAIoT Dev Kit ที่ถูกเน้นไว้เป็นค่าแรกเลือกเฉพาะคนที่ใช้ Dev Kit) บางตัวค้นในช่องค้นหาของ **Examples** ไม่เจอ แต่เปิดผ่านลิงก์ได้เสมอ
+3. ยังไม่มีบอร์ดอยู่ใกล้มือ? กด **▶ Run on Emulator** ที่แถบบนของ BENTO IDE ลองใน BENTO Emulator ก่อน
 4. ต่อบอร์ดแล้วกด **Program to Device**
-5. ติดตั้ง **BENTO Scene** บนโน้ตบุ๊กจากไฟล์ที่อาจารย์แจก ก่อนคาบ 4
+5. ติดตั้ง **BENTO Scene** บนโน้ตบุ๊กจากไฟล์ที่อาจารย์แจก ก่อนคาบ 0 ถ้าทำได้ (คาบ 0 ใช้ Scene ทุกกิจกรรม) อย่างช้าก่อนคาบ 4
 
 ## ในรีโปนี้มีอะไร
 

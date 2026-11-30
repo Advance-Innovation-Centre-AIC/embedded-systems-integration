@@ -149,7 +149,7 @@ svg{flex:none}
 <section class="block"><h2>เริ่มตรงไหนดี</h2>
 <p class="lead">แต่ละคนเริ่มต่างกันได้ เลือกทางที่ถนัดก่อน แล้วค่อยเติมอีกสองทางทีหลัง</p>
 <div class="doors">
-<div class="door" style="--c:var(--eva)"><h3>ชอบลงมือก่อน</h3><p>เปิดตัวอย่างของคาบนั้นใน Example Explorer แล้วกด Run on Emulator ได้เลย เห็นผลก่อน แล้วค่อยกลับมาดูว่าทำไมมันทำงานแบบนั้น</p></div>
+<div class="door" style="--c:var(--eva)"><h3>ชอบลงมือก่อน</h3><p>กดลิงก์ตัวอย่างของคาบนั้น กด Open in Python แล้วกด Run on Emulator ได้เลย เห็นผลก่อน แล้วค่อยกลับมาดูว่าทำไมมันทำงานแบบนั้น</p></div>
 <div class="door" style="--c:var(--scene)"><h3>ชอบอ่านหลักก่อน</h3><p>เปิดสไลด์ไปที่หน้าพื้นฐานของวันนั้น ทุกหลักการมีภาพหนึ่งภาพให้ดูก่อนลงมือ อ่านภาพเดียวพอแล้วค่อยเริ่มกิจกรรม 1</p></div>
 <div class="door" style="--c:var(--app)"><h3>ชอบดูตัวอย่างก่อน</h3><p>ดูภาพหน้าจอของจริงบนการ์ดแต่ละคาบด้านล่าง แล้วลองบอกตัวเองว่าจอนั้นตอบคำถามอะไรให้คนหน้างาน</p></div>
 </div>
@@ -174,11 +174,11 @@ svg{flex:none}
 <section class="block"><h2>ภาพรวมระบบ</h2>
 <div class="diagram"><svg class="sys" viewBox="0 0 1000 380" role="img" aria-labelledby="sysT sysD">
 <title id="sysT">ภาพรวมระบบของคอร์ส</title>
-<desc id="sysD">BENTO Scene บนโน้ตบุ๊กเป็นหน้างานจำลอง คุยกับ reTerminal ทาง MQTT พอร์ต 1884 และ Modbus TCP พอร์ต 5020 · Eva Kit ส่งค่าให้ reTerminal ทาง MQTT · Mobile App ของผู้จัดการต่อ broker ทาง WebSocket</desc>
+<desc id="sysD">BENTO Scene บนโน้ตบุ๊กเป็นหน้างานจำลอง คุยกับ reTerminal ทาง MQTT และ Modbus TCP (พอร์ตอ่านจากแผงต่อบอร์ด) · Eva Kit ส่งค่าให้ reTerminal ทาง MQTT · Mobile App ของผู้จัดการต่อ broker ทาง WebSocket</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="ahp"/></marker></defs>
 <g class="node scene"><rect x="20" y="20" width="560" height="120" rx="16"/>
 <text x="44" y="62" class="nt">BENTO Scene</text><text x="44" y="92" class="ns">หน้างานจำลองบนโน้ตบุ๊ก: โรงงาน ฟาร์ม โรงพยาบาล</text>
-<text x="44" y="118" class="nm">broker MQTT 1884 · PLC Modbus TCP 5020 · ภารกิจ</text></g>
+<text x="44" y="118" class="nm">broker MQTT · PLC Modbus TCP · ภารกิจ</text></g>
 <g class="node app"><rect x="700" y="20" width="280" height="120" rx="16"/>
 <text x="724" y="62" class="nt">Mobile App</text><text x="724" y="92" class="ns">ฝั่งผู้จัดการ ผู้เรียนทำเอง</text><text x="724" y="118" class="nm">เว็บแอป · WebSocket</text></g>
 <g class="node ret"><rect x="20" y="240" width="380" height="120" rx="16"/>
@@ -191,7 +191,7 @@ svg{flex:none}
 <path d="M584 80H696" marker-start="url(#ah)" marker-end="url(#ah)" class="dash"/><text x="600" y="66" class="wl">WebSocket</text></g>
 </svg>
 <ol class="sys-list">
-<li style="--c:var(--scene)"><b>BENTO Scene</b> หน้างานจำลองบนโน้ตบุ๊ก มี broker MQTT 1884 และ PLC Modbus TCP 5020</li>
+<li style="--c:var(--scene)"><b>BENTO Scene</b> หน้างานจำลองบนโน้ตบุ๊ก มี broker MQTT และ PLC Modbus TCP (พอร์ตอ่านจากแผงต่อบอร์ด เช่น MQTT 1883 · Modbus 5020)</li>
 <li style="--c:var(--ret)"><b>reTerminal</b> จอ HMI และ gateway คุยกับ Scene ทาง MQTT และ Modbus TCP</li>
 <li style="--c:var(--eva)"><b>Eva Kit</b> อุปกรณ์หน้างาน ส่งค่าให้ reTerminal และ Scene ทาง MQTT หรือ MQTTs</li>
 <li style="--c:var(--app)"><b>Mobile App</b> ฝั่งผู้จัดการ ต่อ broker ทาง WebSocket ดูค่าและสั่งได้ 1 คำสั่ง</li>
@@ -205,16 +205,16 @@ svg{flex:none}
 <li><div>เปิด <a href="https://ide.bentoedge.com/" target="_blank" rel="noopener">BENTO IDE</a> ด้วย <b>Chrome</b> หรือ <b>Edge</b> (WebSerial ใช้ได้เฉพาะสองตัวนี้) → หน้า Welcome เลือก <b>PSoC Edge Eval Kit (Eva Kit)</b></div></li>
 <li><div>เสียบ Eva Kit ด้วยสาย USB-C ที่ส่งข้อมูลได้ → กด <b>Connect</b> → เลือกพอร์ต <b>KitProg3</b> → IDE ขึ้น Connected</div></li>
 <li><div>เสียบไฟ reTerminal รอหน้า BENTO ขึ้น ตั้ง Wi-Fi และวันเวลาตามหน้าตั้งค่าครั้งแรก</div></li>
-<li><div>ติดตั้ง <b>BENTO Scene</b> บนโน้ตบุ๊กจากไฟล์ที่อาจารย์แจก (Mac และ Windows) ก่อนคาบ 4</div></li>
+<li><div>ติดตั้ง <b>BENTO Scene</b> บนโน้ตบุ๊กจากไฟล์ที่อาจารย์แจก (Mac และ Windows) ก่อนคาบ 0 ถ้าทำได้ อย่างช้าก่อนคาบ 4</div></li>
 <li><div>ตั้งชื่อบอร์ดด้วยเลขโต๊ะ <code>eva-07</code> <code>ret-07</code> ห้ามใช้ชื่อจริงหรือรหัสประจำตัว</div></li>
 </ol>
 <div class="note"><b>มี TESAIoT Dev Kit แทน Eva Kit?</b> หน้า Welcome เลือก <b>TESAIoT Dev Kit</b> แล้วเรียนตามได้ทุกคาบ ตัวอย่างที่ต้องสลับอยู่ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/DEVKIT_th.md" target="_blank" rel="noopener">เส้นทาง Dev Kit</a></div>
 </div>
 <div class="card" style="--c:var(--app)"><h3 class="ct">ยังไม่มีบอร์ดอยู่ใกล้มือ</h3>
-<p class="ch">ตัวอย่าง Smart HMI และ Ambient รันใน <b>BENTO Emulator</b> ในเมนูของ BENTO IDE ได้เลยเมื่อเว้น <code>SCENE_IP</code> ว่าง จอจะขึ้นป้าย SIM และใช้ค่าจำลอง</p>
+<p class="ch">ตัวอย่าง Smart HMI และ Ambient รันใน <b>BENTO Emulator</b> ได้เลย (กด <b>▶ Run on Emulator</b> ที่แถบบนของ BENTO IDE) เมื่อเว้น <code>SCENE_IP</code> ว่าง จอจะขึ้นป้าย SIM และใช้ค่าจำลอง</p>
 <h3 class="ct" style="margin-top:8px">แก้ปัญหาเร็ว</h3>
 <p class="ch">IDE ไม่เห็นบอร์ด: เปลี่ยนสายหรือพอร์ต USB · ต่อ Wi-Fi ไม่ได้: วงที่ต้อง login ผ่านหน้าเว็บใช้กับบอร์ดไม่ได้</p>
-<div class="note"><b>Modbus TCP</b> ใช้บน reTerminal · <b>MQTTs</b> ใช้บน Eva Kit · reTerminal ใช้ MQTT ธรรมดาในวงแลนของ Scene</div>
+<div class="note"><b>Modbus TCP</b> ใช้บน reTerminal · <b>MQTTs</b> ใช้บน Eva Kit · reTerminal ก่อน 2.3.3 ใช้ MQTT ธรรมดาในวงแลนของ Scene ส่วน 2.3.3 ขึ้นไปต่อ TLS ได้หลังจับคู่</div>
 </div>
 </div>
 </section>
@@ -280,7 +280,7 @@ svg{flex:none}
 <article class="card" id="s05" style="--c:var(--ret)">
 <a href="slides/esi-s05.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-ambient-dune.webp" alt="" loading="lazy" width="640" height="360"></a>
 <h3 class="ct"><span class="no">คาบ 5</span> reTerminal กับ Smart HMI</h3>
-<p class="ch"><b class="dev">reTerminal</b> · ตัวอย่าง Smart HMI และ Ambient ใน Example Explorer · ปรับจอเองใน HMI Studio · อ่านโค้ดที่ Generate ออกมา</p>
+<p class="ch"><b class="dev">reTerminal</b> · ตัวอย่าง Smart HMI และ Ambient ใน Examples · ปรับจอเองใน HMI Studio · อ่านโค้ดที่ Generate ออกมา</p>
 <div class="btns">
 <a class="btn" href="slides/esi-s05.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
 <a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s05-reterminal-hmi/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
@@ -386,7 +386,7 @@ svg{flex:none}
 <section class="block"><h2>Mobile App ของผู้จัดการ</h2>
 <div class="card appsec" style="--c:var(--app)">
 <figure class="trio"><img src="slides/img/course/app-trio.webp" alt="แม่แบบแอปบนมือถือสามจอ: ธีมเกษตรแบบถังค่าปกติ ธีมดูแลผู้สูงอายุแบบหน้าปัดขึ้นแถบแดงอันตราย และธีมห้องเย็นที่บอร์ดตอบรับคำสั่งรับทราบแล้ว" loading="lazy" width="1600" height="900"><figcaption>ซ้ายไปขวา: ค่าปกติ · อันตราย · บอร์ดรับคำสั่งแล้ว (โหมดทดลอง ค่าในภาพเป็นข้อมูลจำลอง)</figcaption></figure>
-<div class="appsec-text"><p class="ch">แอปแต่ละคนเริ่มจากแม่แบบของคาบ 11 เปิดบนมือถือได้ ดูค่าจากหน้างาน และส่งคำสั่งรับทราบได้ 1 คำสั่ง แอปถามยืนยันก่อนส่งและรอให้บอร์ดตอบทุกครั้ง โหมดทดลองไม่ต่อเน็ตและใช้ข้อมูลจำลอง</p>
+<div class="appsec-text"><p class="ch">แอปแต่ละคนเริ่มจากแม่แบบของคาบ 11 เปิดบนมือถือได้ ดูค่าจากหน้างาน และส่งคำสั่งรับทราบได้ 1 คำสั่งจากแอปบนโน้ตบุ๊ก Scene (มือถือทางสะพานอ่านอย่างเดียว) แอปถามยืนยันก่อนส่งและรอให้บอร์ดตอบทุกครั้ง โหมดทดลองไม่ต่อเน็ตและใช้ข้อมูลจำลอง</p>
 <ul class="ticks">
 <li><b>ภาพที่ขยับตามค่าจริง</b>หน้าปัดครึ่งวงหรือถัง พร้อมแถบเกณฑ์ เลือกที่ <code>VISUAL</code></li>
 <li><b>สีของหน้างานเรา</b>เกษตร โรงงาน ดูแลผู้สูงอายุ ห้องเย็น เลือกที่ <code>THEME</code> ใช้ได้ทั้งจอสว่างและจอมืด</li>
@@ -410,7 +410,7 @@ svg{flex:none}
 
 <section class="block"><h2>เครื่องมือ</h2>
 <div class="docs">
-<a class="doc" href="https://ide.bentoedge.com/" target="_blank" rel="noopener"><b>BENTO IDE</b><span>Example Explorer · HMI Studio · BENTO Emulator · Program to Device</span></a>
+<a class="doc" href="https://ide.bentoedge.com/" target="_blank" rel="noopener"><b>BENTO IDE</b><span>Examples · HMI Studio · BENTO Emulator · Program to Device</span></a>
 <a class="doc" href="https://advance-innovation-centre-aic.github.io/aiot-development-for-smart-farm/" target="_blank" rel="noopener"><b>AIoT Development for Smart Farm</b><span>คอร์สพี่น้อง บอร์ด TESAIoT Dev Kit</span></a>
 <a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration" target="_blank" rel="noopener"><b>รีโปของคอร์สบน GitHub</b><span>ไฟล์ทั้งหมดของคอร์สนี้</span></a>
 </div>

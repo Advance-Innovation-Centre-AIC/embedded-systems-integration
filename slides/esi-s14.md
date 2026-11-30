@@ -165,7 +165,7 @@ Embedded Systems Integration · คาบ 14 / 14
 <figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="Eva Kit วัด ตัดสิน สั่ง รายงาน"><figcaption style="font-size:.72em"><b>Eva Kit</b> วัดและตัดสินที่หน้างาน</figcaption></figure>
 <figure><img src="img/guide/m_tiny_01_open_scene_th_dark.webp" alt="BENTO Scene เปิดชุดระบบ"><figcaption style="font-size:.72em"><b>BENTO Scene</b> หน้างานจำลอง + broker</figcaption></figure>
 <figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ reTerminal ห้องเย็น"><figcaption style="font-size:.72em"><b>reTerminal</b> จอคนหน้างาน</figcaption></figure>
-<figure><img src="img/course/app-acked.webp" alt="Mobile App บอร์ดรับคำสั่งแล้ว"><figcaption style="font-size:.72em"><b>Mobile App</b> ผู้จัดการสั่งกลับได้</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="Mobile App บอร์ดรับคำสั่งแล้ว"><figcaption style="font-size:.72em"><b>Mobile App</b> ผู้จัดการเห็นค่า รับทราบจากแอปบนโน้ตบุ๊ก Scene</figcaption></figure>
 </div>
 
 <div class="timeline">
@@ -258,9 +258,11 @@ Embedded Systems Integration · คาบ 14 / 14
 <figure><img src="img/course/app-danger.webp" alt="แถบแดงอันตราย" style="max-height:175px"><figcaption style="font-size:.72em"><b>2 เกิดเหตุ</b> จอเตือน</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ค่ากระโดดวูบเดียว ยืนยัน 3 รอบยังไม่เตือน" style="max-height:175px"><figcaption style="font-size:.72em"><b>3 ไม่ควรเตือน</b> ค่าวูบเดียว ไม่เตือน</figcaption></figure>
 <figure><img src="img/course/app-template-demo.webp" alt="มือถือเห็นค่าเดียวกัน" style="max-height:175px"><figcaption style="font-size:.72em"><b>4 มือถือ</b> เห็นค่าเดียวกัน</figcaption></figure>
-<figure><img src="img/course/app-acked.webp" alt="สั่งกลับแล้วบอร์ดตอบรับ" style="max-height:175px"><figcaption style="font-size:.72em"><b>5 สั่งกลับ</b> บอร์ดตอบรับ</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="สั่งกลับแล้วบอร์ดตอบรับ" style="max-height:175px"><figcaption style="font-size:.72em"><b>5 สั่งกลับ</b> รับทราบแล้วบอร์ดตอบรับ</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอรอดเน็ตหลุด" style="max-height:175px"><figcaption style="font-size:.72em"><b>ระดับ 2</b> ถอดเน็ต จอบอกออฟไลน์ ต่อกลับเอง</figcaption></figure>
 </div>
+
+<div class="no">มือถือทางสะพานอ่านอย่างเดียว คำสั่ง (รับทราบ) ส่งจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจากจอ reTerminal</div>
 
 <div class="credit">ภาพจาก BENTO Emulator และแม่แบบ Mobile App · ใช้คลิปสำรองแทนได้บางช่วง แต่ต้องบอกว่าช่วงไหน</div>
 
@@ -339,7 +341,7 @@ Embedded Systems Integration · คาบ 14 / 14
 </div>
 <div>
 <ol class="steps">
-<li><span><b>กิจกรรม 3</b> ปกติ → เกิดเหตุ → ไม่ควรเตือน → มือถือค่าเดียวกัน → สั่งกลับแล้วบอร์ดตอบรับ</span></li>
+<li><span><b>กิจกรรม 3</b> ปกติ → เกิดเหตุ → ไม่ควรเตือน → มือถือค่าเดียวกัน → กดรับทราบจากแอปบนโน้ตบุ๊ก Scene หรือจอ reTerminal แล้วบอร์ดตอบรับ</span></li>
 <li><span><b>กิจกรรม 4</b> ถอดเน็ตหรือปิด Scene จอบอกออฟไลน์ แล้วต่อกลับเอง</span></li>
 <li><span>เล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้แล้ว</span></li>
 <li><span>ของที่ฉันทำเอง 3 อย่าง พร้อมชี้ในโค้ด</span></li>
@@ -400,7 +402,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 | ถ้า… | ทำแบบนี้ |
 |---|---|
-| Wi-Fi ห้องล่ม | `SCENE_IP = ""` เข้าโหมด SIM สาธิตตรรกะ แล้วเปิดคลิปสำรอง |
+| Wi-Fi ห้องล่ม | `BROKER = ""` เข้าโหมด SIM สาธิตตรรกะ แล้วเปิดคลิปสำรอง |
 | reTerminal ไม่ติด | รันจอเดียวกันใน BENTO Emulator |
 | Eva Kit ไม่ส่ง | ใช้ลูกบิดหรือค่าจำลอง แล้วบอกกรรมการ |
 | แก้สดแล้ว error | กลับ `v_ok` อ่าน error 1 บรรทัด บอกว่าจะแก้อย่างไร |
@@ -559,19 +561,19 @@ Embedded Systems Integration · คาบ 14 / 14
 
 <!-- clip:end -->
 
-## ขยาย MVP ต่อ: อยากทำเรื่องไหน อ่านคู่มือตอนไหน
+## ขยาย MVP ต่อ: อยากทำเรื่องไหน
 
 <div class="cols">
 <div class="c45">
 <div class="shot"><img src="img/guide/w8_platform_ce.webp" alt="Scene ตั้งค่า TESAIoT Platform เลือกเซิร์ฟเวอร์ของคุณเอง Community Edition" style="max-height:280px"></div>
-<div class="credit">ภาพจาก BENTO Scene · ตั้งค่า › TESAIoT Platform › เซิร์ฟเวอร์ของคุณเอง (CE)</div>
+<div class="credit">ภาพจาก BENTO Scene · ตั้งค่า › การเชื่อมต่อ › TESAIoT Platform › เซิร์ฟเวอร์ของคุณเอง (Community Edition)</div>
 </div>
 <div>
 <ul class="anim-in" style="font-size:.84em">
-<li><b>เก็บข้อมูลบนเซิร์ฟเวอร์ของเราเอง</b> → TESAIoT CE · <b>หลายไซต์ แชร์ทีม</b> → TESAIoT Platform (คู่มือฯ ตอนที่ 42)</li>
-<li><b>ขนาดระบบและต้นทุน</b> → ตอนที่ 47</li>
-<li><b>เฝ้าระวัง ระดับบริการ รับมือเหตุ</b> → ตอนที่ 45</li>
-<li><b>อัปเดต สำรอง กู้คืน</b> → ตอนที่ 46</li>
+<li><b>เก็บข้อมูลบนเซิร์ฟเวอร์ของเราเอง</b> → TESAIoT CE · <b>หลายไซต์ แชร์ทีม</b> → TESAIoT Platform</li>
+<li><b>ขนาดระบบและต้นทุน</b></li>
+<li><b>เฝ้าระวัง ระดับบริการ รับมือเหตุ</b></li>
+<li><b>อัปเดต สำรอง กู้คืน</b></li>
 </ul>
 <div class="quest"><b class="lv">ความสามารถเพิ่มเติม</b> สไลด์สำรอง "ถ้ามีอีก 3 เดือน": ขยายไปกี่ไซต์ เฝ้าระวังอะไรเพิ่ม ค่าใช้จ่ายประมาณเท่าไร</div>
 <div class="tip">MVP นี้ต่อเป็นหัวข้อโปรเจกต์จบ หรือฝึกงานกับหน้างานที่ไปคุยมาได้</div>

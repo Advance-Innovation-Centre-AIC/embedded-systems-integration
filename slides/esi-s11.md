@@ -258,9 +258,9 @@ Embedded Systems Integration · คาบ 11 / 14
 </defs>
 <g fill="none" stroke="#b0bec5" stroke-width="3" stroke-dasharray="7 6"><path d="M222 205 H438"/><path d="M662 175 L868 135"/><path d="M662 250 L868 330"/></g>
 <g font-size="15" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round" text-anchor="middle">
-<text x="330" y="180" fill="#546e7a">TCP 1884</text>
-<text x="752" y="138" fill="#5e35b1">WebSocket :8084/mqtt</text>
-<text x="752" y="318" fill="#546e7a">TCP 1884</text>
+<text x="330" y="180" fill="#546e7a">TCP · พอร์ต MQTT</text>
+<text x="752" y="138" fill="#5e35b1">WebSocket · +6200 /mqtt</text>
+<text x="752" y="318" fill="#546e7a">TCP · พอร์ต MQTT</text>
 <text x="752" y="342" font-size="13" fill="#e65100">สำเนาที่แอปส่งต่อ · in/eva</text>
 </g>
 <rect x="20" y="130" width="200" height="150" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
@@ -273,7 +273,7 @@ Embedded Systems Integration · คาบ 11 / 14
 <text x="120" y="262" font-size="14" fill="#37474f" text-anchor="middle">ส่งค่าทุก 5 วินาที</text>
 <rect x="440" y="120" width="220" height="160" rx="18" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
 <g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;0;0;1;0;0;1;0;0" keyTimes="0;0.115;0.125;0.14;0.455;0.465;0.48;0.69;0.70;0.715;1"/><rect x="433" y="113" width="234" height="174" rx="22" fill="none" stroke="#7e57c2" stroke-width="8"/></g>
-<g text-anchor="middle"><text x="550" y="164" font-size="21" font-weight="700" fill="#4527a0">BENTO Scene</text><text x="550" y="190" font-size="15" fill="#37474f">broker บนโน้ตบุ๊ก</text><text x="550" y="222" font-size="14" font-family="monospace" fill="#37474f">MQTT 1884</text><text x="550" y="248" font-size="14" font-family="monospace" fill="#5e35b1">WebSocket 8084</text></g>
+<g text-anchor="middle"><text x="550" y="164" font-size="21" font-weight="700" fill="#4527a0">BENTO Scene</text><text x="550" y="190" font-size="15" fill="#37474f">broker บนโน้ตบุ๊ก</text><text x="550" y="222" font-size="14" font-family="monospace" fill="#37474f">MQTT เช่น 32601</text><text x="550" y="248" font-size="14" font-family="monospace" fill="#5e35b1">WebSocket เช่น 38801</text></g>
 <rect x="870" y="20" width="170" height="232" rx="24" fill="#0b1220" stroke="#546e7a" stroke-width="4"/>
 <text x="955" y="52" font-size="14" font-weight="700" fill="#90caf9" text-anchor="middle">แอปผู้จัดการ</text>
 <g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.24;0.245;0.995;1"/><rect x="886" y="64" width="138" height="86" rx="10" fill="none" stroke="#ef5350" stroke-width="3"/></g>
@@ -312,17 +312,16 @@ Embedded Systems Integration · คาบ 11 / 14
 
 <div class="play">
 <div>
-<div class="shot tall"><img src="img/course/scene-ws-webcount.webp" alt="แผงต่อบอร์ดของ Scene บรรทัด WebSocket ws://127.0.0.1:38841/mqtt หน้าต่างโบรกเกอร์ MQTT และแถบล่างสุด อุปกรณ์ 0 เว็บ 0"></div>
-<div class="credit">ภาพจาก BENTO Scene · ตัดจากคู่มือ BENTO Scene ภาพที่ 1147 · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
+<div class="shot fit"><img src="img/course/s11-ws-port.webp" alt="ภาพตัดจากจอ Scene เดียวกัน ซ้ายแผงต่อบอร์ดช่อง MQTT 32601 ขวาบนบรรทัด WebSocket ws://127.0.0.1:38801/mqtt ขวาล่างแถบล่างสุด อุปกรณ์ 0 เว็บ 0"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.6 · ตัดสามส่วนจากจอเดียวกัน: ซ้าย = แผงต่อบอร์ดส่วนบน · ขวาบน = ส่วนที่อยู่ใต้กล่อง 5 บรรทัด · ขวาล่าง = แถบล่างสุดของหน้าต่าง · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Scene → <b>ถังน้ำเล็ก</b> → แผง <b>ต่อบอร์ด</b> อ่านเลขช่อง <b>MQTT</b></span></li>
-<li><span>เลื่อนลงใต้ 5 บรรทัด อ่านบรรทัด <b>WebSocket</b></span></li>
-<li><span>ลบกัน: พอร์ต WebSocket ลบพอร์ต MQTT ได้เท่าไร</span></li>
-<li><span>ดูแถบล่างสุดซ้าย ช่อง <b>อุปกรณ์</b> กับ <b>เว็บ</b></span></li>
+<li><span>แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> อ่านเลขช่อง <b>MQTT</b></span></li>
+<li><span>เลื่อนแผงลงใต้กล่องโค้ด 5 บรรทัด อ่านบรรทัด <b>WebSocket:</b></span></li>
+<li><span>ดูแถบล่างสุดซ้ายของหน้าต่าง ช่อง <b>อุปกรณ์</b> กับ <b>เว็บ</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ต่างกัน 6200 เสมอ (ในภาพ 32641 → 38841) · ช่อง <b>เว็บ</b> นับเบราว์เซอร์ที่ต่อ กิจกรรม 2 แอปเราจะทำให้เลขนี้เพิ่ม 1</div>
+<div class="see"><b>ควรเห็น</b> พอร์ต WebSocket ลบพอร์ต MQTT ได้ 6200 เสมอ (ในภาพ 32601 → 38801) · ช่อง <b>เว็บ</b> นับเบราว์เซอร์ที่ต่อ กิจกรรม 2 แอปเราจะทำให้เลขนี้เพิ่ม 1</div>
 </div>
 </div>
 
@@ -332,7 +331,7 @@ Embedded Systems Integration · คาบ 11 / 14
 
 <div class="cards anim-in">
 <div class="card" style="background:#546e7a"><b>demo</b>ไม่ต่อเน็ต ค่าปลอม<br><code style="color:#fff;background:rgba(0,0,0,.25)">?mode=demo</code><br><br>ใครอ่านได้: <b style="display:inline">ไม่มี</b><div style="height:8px;width:6%;background:#fff;border-radius:4px;margin-top:8px"></div></div>
-<div class="card" style="background:#5e35b1"><b>scene</b>Scene บนเครื่องนี้<br><code style="color:#fff;background:rgba(0,0,0,.25)">ws://127.0.0.1:8084/mqtt</code><br><br>ใครอ่านได้: <b style="display:inline">คนในเครื่องนี้</b><div style="height:8px;width:30%;background:#fff;border-radius:4px;margin-top:8px"></div></div>
+<div class="card" style="background:#5e35b1"><b>scene</b>Scene บนเครื่องนี้<br><code style="color:#fff;background:rgba(0,0,0,.25)">ws://127.0.0.1:&lt;MQTT+6200&gt;/mqtt</code><br><br>ใครอ่านได้: <b style="display:inline">คนในเครื่องนี้</b><div style="height:8px;width:30%;background:#fff;border-radius:4px;margin-top:8px"></div></div>
 <div class="card" style="background:#ef6c00"><b>bridge</b>สะพานของ Scene ไป broker สาธารณะ<br><code style="color:#fff;background:rgba(0,0,0,.25)">bento/&lt;รหัสกลุ่ม&gt;/</code><br><br>ใครอ่านได้: <b style="display:inline">ใครรู้รหัสกลุ่ม</b><div style="height:8px;width:65%;background:#fff;border-radius:4px;margin-top:8px"></div></div>
 <div class="card" style="background:#c62828"><b>public</b>ทดสอบกับ BENTO Emulator<br><code style="color:#fff;background:rgba(0,0,0,.25)">wss://broker.hivemq.com:8884/mqtt</code><br><br>ใครอ่านได้: <b style="display:inline">ใครก็ได้</b><div style="height:8px;width:100%;background:#fff;border-radius:4px;margin-top:8px"></div></div>
 </div>
@@ -362,7 +361,7 @@ Embedded Systems Integration · คาบ 11 / 14
 <li><span>ดูป้ายบนหัวแอป และการ์ดค่าที่วัด</span></li>
 <li><span>เปิด Scene แล้วโหลดใหม่อีกครั้ง</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ไม่มี Scene: ป้ายส้ม "หลุด กำลังต่อใหม่..." และการ์ดขึ้น "ยังไม่มีข้อมูล" <b>ไม่ใช่ 0</b> · มี Scene: ป้ายเป็น "ต่อแล้ว"</div>
+<div class="see"><b>ควรเห็น</b> ไม่มี Scene: ป้ายส้ม "หลุด กำลังต่อใหม่..." และการ์ดขึ้น "ยังไม่มีข้อมูล" <b>ไม่ใช่ 0</b> · มี Scene และพอร์ตใน <code>url</code> ของ <code>scene</code> ตรงแล้ว (กิจกรรม 2 ข้อ 1): ป้ายเป็น "ต่อแล้ว"</div>
 </div>
 </div>
 
@@ -401,7 +400,7 @@ Embedded Systems Integration · คาบ 11 / 14
 <div>
 <ol class="steps">
 <li><span>เลื่อนลงท้ายแอป อ่านบรรทัด <b>ฟัง … สั่งที่ …</b></span></li>
-<li><span>Scene → แผง <b>ข้อความ MQTT</b> คลิกแถว telemetry ของ Eva Kit</span></li>
+<li><span>Scene เปิดสวิตช์ <b>แผงช่าง</b> แล้วในแผง <b>ข้อความ MQTT</b> คลิกแถว telemetry ของ Eva Kit</span></li>
 <li><span>เทียบหัวข้อทีละตัวอักษร: คำนำหน้า <code>dev/</code> ชื่อบอร์ด</span></li>
 <li><span>หาคีย์ใน JSON ที่ตรงกับ <code>VALUE_KEY</code></span></li>
 </ol>
@@ -445,17 +444,14 @@ Embedded Systems Integration · คาบ 11 / 14
 
 <div class="play">
 <div>
-<div class="duo">
-<figure><img src="img/guide/bs_board.webp" alt="BENTO Scene ถังน้ำเล็ก แผงเหตุขัดข้อง และแผงข้อความ MQTT"><figcaption>Scene: เหตุขัดข้อง → เซนเซอร์หยุดส่ง</figcaption></figure>
-<figure><img src="img/course/app-stale.webp" alt="แอปขึ้นขาดการติดต่อ 18 วินาที ค่าเก่า การ์ดจางและขอบเส้นประ"><figcaption>แอปของเรานับให้ผู้จัดการเห็น</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO Scene และแม่แบบ Mobile App (หยุดค่าทดลองไว้แทนการถอดสาย Eva Kit)</div>
+<div class="shot tall"><img src="img/course/s11-silent.webp" alt="BENTO Scene ถังน้ำเล็ก ความเร็ว ×10 แผงช่างเปิด แผงข้อความ MQTT มีแถว tiny/tank ทุก 2 วินาที แผงเหตุขัดข้องแถวเซนเซอร์หยุดส่ง และปุ่มรีเซ็ตระบบ"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.6 ก่อนกดหยุดส่ง (ช่องเลือกยังเป็น sim)</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Scene ถังน้ำเล็ก ×10 · ดูแถว <code>tiny/tank</code> มาทุก 2 วินาที</span></li>
-<li><span>แผง <b>เหตุขัดข้อง</b> → <b>เซนเซอร์หยุดส่ง</b> → <code>tank</code> → <b>หยุดส่งข้อมูล</b></span></li>
-<li><span>จับเวลาเอง: เงียบเกิน 3 รอบ (6 วินาที) คือเงียบจริง</span></li>
+<li><span>Scene กด <b>เปลี่ยนระบบ</b> เลือก <b>ถังน้ำเล็ก</b> เปิดสวิตช์ <b>แผงช่าง</b> กด <b>×10</b></span></li>
+<li><span>แผง <b>เหตุขัดข้อง</b> แถว <b>เซนเซอร์หยุดส่ง</b> เปลี่ยนช่องเลือกจาก <code>sim</code> เป็น <b>ถังน้ำ</b> แล้วกด <b>หยุดส่งข้อมูล</b></span></li>
+<li><span>แผง <b>ข้อความ MQTT</b> ดูเวลาของแถว <code>tiny/tank</code> ปกติมาทุก 2 วินาที เงียบเกิน 3 รอบ (6 วินาที) คือเงียบจริง</span></li>
 <li><span>กด <b>รีเซ็ตระบบ</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ไม่มีป้ายไหนบอกว่าเงียบ · กิจกรรม 2 ถอดสาย Eva Kit แล้วแอปต้องขึ้น "ขาดการติดต่อ" ภายใน <code>STALE_S</code></div>
@@ -558,10 +554,10 @@ Embedded Systems Integration · คาบ 11 / 14
 <div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส</div>
 </div>
 <div>
-<p><b>เปิด</b> <code>rsync -a app-template/ my-app/</code> → <code>python3 -m http.server 8000</code></p>
+<p><b>เปิด</b> คัดลอก <code>app-template</code> เป็น <code>my-app</code> · ในโฟลเดอร์นั้นรัน <code>python3 -m http.server 8000</code></p>
 <ol class="steps">
 <li><span>เปิด <code>http://localhost:8000/?mode=demo</code> ใน Chrome</span></li>
-<li><span>F12 → ปุ่มรูปมือถือ เลือกขนาดมือถือ</span></li>
+<li><span>F12 (Mac: ⌘+⌥+I) → ปุ่มรูปมือถือ เลือกขนาดมือถือ</span></li>
 <li><span>แก้ <code>CONFIG</code>: <code>TITLE</code> <code>PREFIX</code> <code>DEVICE</code> <code>VALUE_KEY</code> <code>VALUE_TH</code> <code>UNIT</code> แล้วเลือก <code>THEME</code> <code>VISUAL</code></span></li>
 <li><span>โหลดใหม่ ดูชื่อ หน่วย และบรรทัดท้ายหน้า</span></li>
 </ol>
@@ -569,7 +565,7 @@ Embedded Systems Integration · คาบ 11 / 14
 </div>
 </div>
 
-<div class="tip">① หน้าว่าง แปลว่าเปิดด้วย <code>file://</code> ② แก้แล้วไม่เปลี่ยน กด Shift+โหลดใหม่ (service worker เก็บของเก่า) ③ ดู F12 › Console</div>
+<div class="tip">① หน้าว่าง แปลว่าเปิดด้วย <code>file://</code> ② แก้แล้วไม่เปลี่ยน กด Shift+โหลดใหม่ (เบราว์เซอร์เก็บไฟล์เก่า) ③ ดู F12 › Console ④ Windows ใช้ <code>py -m http.server 8000</code></div>
 
 ---
 
@@ -618,11 +614,11 @@ const CONFIG = {
 <figure><img src="img/guide/bs_connect.webp" alt="แผงต่อบอร์ดของ Scene มีช่อง MQTT และบรรทัด WebSocket"><figcaption>แผงต่อบอร์ด: MQTT + บรรทัด WebSocket</figcaption></figure>
 <figure><img src="img/course/app-stale.webp" alt="ถอดสาย Eva Kit แล้วแอปขึ้นขาดการติดต่อ"><figcaption>ถอดสาย Eva Kit แล้วต้องเห็นแบบนี้</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene บทที่ 7 · แม่แบบ Mobile App</div>
+<div class="credit">ภาพจาก BENTO Scene (คู่มือ BENTO Scene บทที่ 7) · แม่แบบ Mobile App</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>แก้ <code>BROKERS.scene.url</code> เช่น <code>ws://127.0.0.1:8084/mqtt</code></span></li>
+<li><span><code>app.js</code> บรรทัด 53 แก้ <code>url</code> ของ <code>scene</code> เป็นบรรทัด <b>WebSocket:</b> จากแผงต่อบอร์ด เช่น <code>ws://127.0.0.1:38801/mqtt</code></span></li>
 <li><span>Eva Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank"><code>s10_eva_field_node.py</code></a> จนขึ้น LIVE</span></li>
 <li><span>เปิด <code>?mode=scene</code> <b>บนโน้ตบุ๊กที่รัน Scene</b> · หมุนลูกบิด · ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b></span></li>
 <li><span>ดูแถบล่างสุดของ Scene ช่อง <b>เว็บ</b></span></li>
@@ -631,7 +627,7 @@ const CONFIG = {
 </div>
 </div>
 
-<div class="tip">① ต่อไม่ได้: ลืม +6200 หรือ <code>/mqtt</code> ② Scene ขึ้น "ปฏิเสธหน้า … จาก" ถ้าเป็นที่อยู่ของเรา กด <b>อนุญาตที่อยู่นี้</b> ③ ต่อได้แต่ไม่มีค่า: เทียบบรรทัดท้ายแอปกับแผงข้อความ MQTT</div>
+<div class="tip">① ต่อไม่ได้: ลืม +6200 หรือ <code>/mqtt</code> ② เปิดหน้าแอปจาก <code>http://localhost:8000</code> บนเครื่องที่รัน Scene เท่านั้น (Scene รับหน้าเว็บจากเครื่องนี้ทุกพอร์ต) ③ ต่อได้แต่ไม่มีค่า: เทียบบรรทัดท้ายแอปกับแผงข้อความ MQTT</div>
 
 ---
 
@@ -648,9 +644,9 @@ const CONFIG = {
 <div>
 <ol class="steps">
 <li><span>หมุนลูกบิดจนอันตราย แถบแดงบนแอปขึ้น</span></li>
-<li><span><b>รับทราบเตือน</b> → อ่านหน้าต่างยืนยัน → ตกลง · จอ Eva Kit ขึ้น "รับทราบแล้ว"</span></li>
+<li><span><b>รับทราบเตือน</b> → อ่านหน้าต่างยืนยันของ Chrome → <b>OK</b> · จอ Eva Kit ขึ้น "รับทราบแล้ว"</span></li>
 <li><span>แผงข้อความ MQTT: แถว <code>…/cmd</code> แล้ว <code>…/ack</code> ที่ <code>id</code> ตรงกัน</span></li>
-<li><span>ปิด Eva Kit แล้วกดอีกครั้ง · เขียนตาราง <b>ทุก topic ทุกคำสั่ง</b> ในหัวไฟล์ <code>app.js</code></span></li>
+<li><span>ปิด Eva Kit แล้วกดอีกครั้ง · เติมตาราง <b>ทุก topic ทุกคำสั่ง</b> เป็นคอมเมนต์ <code>//</code> ใต้บรรทัด 20 ของ <code>app.js</code></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ยืนยัน → ส่ง → <code>ack</code> ครบหนึ่งรอบ · บอร์ดปิดแล้วแอปไม่บอกว่าสำเร็จ · อธิบายตารางให้โค้ชฟังได้โดยไม่ต้องอ่าน</div>
 </div>
@@ -710,8 +706,8 @@ clearTimeout(S.pending.timer);
 <ol class="steps">
 <li><span>เลือก 1 อย่างจากการบ้าน "ผู้จัดการอยากรู้ 3 อย่าง" เช่น <code>SCENE_TOPICS</code> นับครั้งที่อันตราย เวลารอรับทราบนานสุด CSV</span></li>
 <li><span>ใช้ AI ช่วยได้ วาง <code>CONFIG</code> กับตารางหัวข้อให้ก่อน อ่านทุกบรรทัด</span></li>
-<li><span><code>node --check app.js</code> → ทดสอบ demo และ scene</span></li>
-<li><span>Chrome › <b>ติดตั้ง</b> เป็นแอป · เขียนบันทึกการใช้ AI ในหัวไฟล์</span></li>
+<li><span>โหลดใหม่ F12 › Console ต้องไม่มีข้อความสีแดง → ทดสอบ demo และ scene</span></li>
+<li><span>Chrome › <b>ติดตั้ง</b> เป็นแอป · เขียนบันทึกการใช้ AI ทับบรรทัด 20 (<code>//   - ...</code>)</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> สิ่งที่เพิ่มทำงานกับค่าจริงจาก Eva Kit · เปิดจากไอคอนได้ · โค้ชชี้บรรทัดที่ AI ช่วยเขียน 1 บรรทัด แล้วอธิบายได้</div>
 </div>
@@ -740,16 +736,16 @@ clearTimeout(S.pending.timer);
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/guide/set_bridge.webp" alt="ตั้งค่า การเชื่อมต่อ โบรกเกอร์ภายนอก สวิตช์ส่งต่อไปยังโบรกเกอร์ภายนอก"><figcaption>ตั้งค่า › การเชื่อมต่อ › โบรกเกอร์ภายนอก</figcaption></figure>
+<figure><img src="img/course/s11-bridge.webp" alt="ตั้งค่า การเชื่อมต่อ โบรกเกอร์ภายนอก สวิตช์ส่งต่อไปยังโบรกเกอร์ภายนอก และช่องโบรกเกอร์สาธารณะ broker.emqx.io TLS 8883 wss 8084" style="background:#fff"><figcaption>ตั้งค่า › การเชื่อมต่อ › โบรกเกอร์ภายนอก</figcaption></figure>
 <figure><img src="img/guide/bridge_filter_th.svg" alt="สะพานไม่ส่ง security sys online sim และหัวข้อที่มีคำว่า trust ใครรู้รหัสกลุ่มอ่านได้" style="background:#fff"><figcaption>สะพานกรองอะไร · ใครรู้รหัสกลุ่มอ่านได้</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene ภาคผนวก สะพานไปยังโบรกเกอร์ภายนอก</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.6 (ตอนสวิตช์ยังปิด) · ภาพขวาจากคู่มือ BENTO Scene ภาคผนวก สะพานไปยังโบรกเกอร์ภายนอก</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b> จด broker และรหัสกลุ่ม</span></li>
-<li><span>แก้ <code>BROKERS.bridge</code>: <code>url</code> แบบ wss และ <code>root</code> = <code>bento/&lt;รหัสกลุ่ม&gt;/</code></span></li>
-<li><span>วางแอปบน https (เช่น GitHub Pages ของตัวเอง) เปิดบนมือถือด้วย <code>?mode=bridge</code></span></li>
+<li><span><b>ตั้งค่า</b> › การเชื่อมต่อ › <b>โบรกเกอร์ภายนอก</b> เปิดสวิตช์ <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b> จดรหัสกลุ่ม</span></li>
+<li><span>จดชื่อและพอร์ต wss ในช่อง <b>โบรกเกอร์สาธารณะ</b> · บรรทัด <code>bridge: {</code> ใน <code>app.js</code>: <code>url</code> = <code>"wss://broker.emqx.io:8084/mqtt"</code> · <code>root</code> = <code>"bento/&lt;รหัสกลุ่ม&gt;/"</code></span></li>
+<li><span>มือถือ Wi-Fi วงเดียวกับโน้ตบุ๊ก เปิด <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=bridge</code> (IP = <code>SCENE_IP</code> ของคาบ 10)</span></li>
 <li><span>มือถือ<b>อ่านอย่างเดียว</b> สะพานไม่ส่งคำสั่งจากข้างนอกถึงบอร์ด กดรับทราบและดูคำตอบที่แอปบนโน้ตบุ๊ก</span></li>
 </ol>
 <div class="warn"><b>รหัสกลุ่มไม่ใช่รหัสผ่าน</b> TLS กันแค่ทางระหว่าง Scene กับ broker · ใช้กับข้อมูลฝึกเท่านั้น</div>
@@ -767,16 +763,16 @@ clearTimeout(S.pending.timer);
 </div>
 <div>
 <ol class="steps">
-<li><span>รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank"><code>s10_eva_field_node.py</code></a> ใน BENTO Emulator ตั้ง <code>SCENE_IP = "broker.hivemq.com"</code></span></li>
-<li><span><code>BROKER_PORT</code> ตามที่โค้ชยืนยัน · <code>PREFIX</code> ไม่ซ้ำใคร เช่น <code>"esi07/"</code></span></li>
-<li><span>มือถือเปิด <code>?mode=public&amp;prefix=esi07/</code></span></li>
+<li><span>วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank"><code>s10_eva_field_node.py</code></a> ต้นฉบับในแท็บ Python แก้บรรทัด 1 <code>SCENE_IP = "broker.hivemq.com"</code></span></li>
+<li><span>บรรทัด 3 <code>BROKER_PORT = 1883</code> · บรรทัด 6 <code>PREFIX</code> ไม่ซ้ำใคร เช่น <code>"esi07/"</code> · กด <b>▶ Run on Emulator</b></span></li>
+<li><span>มือถือ Wi-Fi วงเดียวกัน เปิด <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=public&amp;prefix=esi07/</code></span></li>
 <li><span>สาธิต: ค่าเปลี่ยน → แถบแดง → รับทราบ → บอร์ดตอบ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ป้ายบนหัวแอป "ต่อแล้ว · broker สาธารณะ (ทดสอบ)" และค่าเปลี่ยนตาม Emulator</div>
 </div>
 </div>
 
-<div class="tip">① มือถือต่อไม่ได้: หน้า https ต้องใช้ <code>wss://</code> ② ทาง A ไม่มีค่า: หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code> ③ ทาง B ไม่มีค่า: ดู TERMINAL ว่าขึ้น simulated broker ไหม</div>
+<div class="tip">① มือถือเปิดหน้าไม่ขึ้น: ต้องอยู่ Wi-Fi วงเดียวกับโน้ตบุ๊ก · ต่อ broker ไม่ได้: <code>url</code> ต้องเป็น <code>wss://</code> ② ทาง A ไม่มีค่า: หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code> ③ ทาง B ไม่มีค่า: TERMINAL ขึ้น <code>could not reach broker.hivemq.com …</code> แปลว่า Emulator ต่อ broker ไม่ได้</div>
 
 ---
 
@@ -784,17 +780,12 @@ clearTimeout(S.pending.timer);
 
 <div class="cols">
 <div>
-<div class="shot"><img src="img/guide/e44_relay_rejects.webp" alt="ผลของคำขอสี่แบบ ลายเซ็นปลอมและเก่าเกินถูกปฏิเสธ HTTP 401" style="max-height:150px"></div>
-<div class="quest"><b class="lv">เพิ่มเติม 1</b> แจ้งเตือนถึงคนจริง · webhook ลงลายเซ็น HMAC-SHA256 → <code>relay.py</code> → Telegram LINE อีเมล · ความลับอยู่ในตัวแปรสภาพแวดล้อม · พิสูจน์ว่าลายเซ็นปลอมถูกทิ้ง (คู่มือฯ ตอนที่ 40)</div>
+<div class="quest"><b class="lv">เพิ่มเติม 1</b> แจ้งเตือนบนเครื่อง: กด "เปิดการแจ้งเตือนบนเครื่องนี้" ทำให้อันตราย · ปิดแอปแล้วยังเตือนไหม ต่างจาก push จากเซิร์ฟเวอร์อย่างไร</div>
+<div class="quest"><b class="lv">เพิ่มเติม 2</b> ดู Eva Kit 2 ตัว (เพื่อนสายเดียวกันที่ยินยอม) ด้วย <code>DEVICE</code> สองค่า โดยไม่ใช้ wildcard</div>
 </div>
 <div>
-<div class="shot"><img src="img/guide/set_localapi_on.webp" alt="ตั้งค่า AI และ API เปิด API ในเครื่อง ที่อยู่ 127.0.0.1" style="max-height:150px"></div>
-<div class="quest"><b class="lv">เพิ่มเติม 2</b> กราฟสดจาก Local API · โทเคนอ่านจากไฟล์ผ่านตัวแปรสภาพแวดล้อม · คำขอไม่มีโทเคนหรือ Origin แปลกหน้าต้องถูกปฏิเสธ (คู่มือฯ ตอนที่ 39)</div>
-</div>
-<div>
-<div class="quest"><b class="lv">เพิ่มเติม 3</b> แจ้งเตือนบนเครื่อง: กด "เปิดการแจ้งเตือนบนเครื่องนี้" ทำให้อันตราย · ปิดแอปแล้วยังเตือนไหม ต่างจาก push จากเซิร์ฟเวอร์อย่างไร</div>
-<div class="quest"><b class="lv">เพิ่มเติม 4</b> ดู Eva Kit 2 ตัว (เพื่อนสายเดียวกันที่ยินยอม) ด้วย <code>DEVICE</code> สองค่า โดยไม่ใช้ wildcard</div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene ตอนที่ 39–40</div>
+<div class="shot"><img src="img/course/app-danger.webp" alt="แอปขณะแถบแดงอันตรายขึ้น" style="max-height:330px"></div>
+<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส · ทำให้อันตรายแบบนี้ แล้วดูว่าแจ้งเตือนขึ้นไหมตอนแอปอยู่เบื้องหลัง</div>
 </div>
 </div>
 
@@ -815,8 +806,8 @@ clearTimeout(S.pending.timer);
 
 </div>
 <div>
-<div class="shot"><img src="img/guide/w9_modbus_refused.webp" alt="กล่องสีส้มในแผงต่อบอร์ด พร้อมปุ่มอนุญาตที่อยู่นี้" style="max-height:250px"></div>
-<div class="credit">ภาพจาก BENTO Scene · กล่องสีส้มในแผงต่อบอร์ดพร้อมปุ่ม <b>อนุญาตที่อยู่นี้</b> (ภาพนี้เป็นกรณี Modbus ของหน้าเว็บจะขึ้นว่า "ปฏิเสธหน้า … จาก")</div>
+<div class="shot"><img src="img/course/app-scene-noconn.webp" alt="โหมด scene ต่อ Scene ไม่ได้ ป้ายบนหัวแอปขึ้นว่าหลุด กำลังต่อใหม่ การ์ดยังไม่มีข้อมูล" style="max-height:250px"></div>
+<div class="credit">ภาพจากแม่แบบ Mobile App · โหมด scene ต่อไม่ได้: ป้าย "หลุด กำลังต่อใหม่..." ค้าง ดูพอร์ตใน <code>url</code> ให้ตรงบรรทัด WebSocket ของแผงต่อบอร์ด</div>
 </div>
 </div>
 
