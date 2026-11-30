@@ -98,7 +98,7 @@ section .files a, section.sec .files a { color:#1b5e20; font-family:ui-monospace
 section .files .hw ~ .f a { color:#6d4c41; }
 .tip { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.25em .7em; margin:.3em 0; font-size:.8em; color:#33691e; }
 
-/* ---- ESI: ด่าน ระดับ โค้ช คลิป ---- */
+/* ---- ESI: กิจกรรม ระดับ โค้ช คลิป ---- */
 .quest { border:2px solid #124e78; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; background:#f4f8fc; }
 .quest b.lv { display:inline-block; background:#124e78; color:#fff; border-radius:999px; padding:0 .6em; margin-right:.4em; }
 .boss { border:3px solid #c62828; background:#fff5f5; border-radius:12px; padding:.3em .8em; margin:.25em 0; font-size:.82em; }
@@ -182,7 +182,7 @@ Embedded Systems Integration · คาบ 3 / 14
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/guide/ide_export_ide_th_06_emulator_live.webp" alt="BENTO IDE ตัวแก้โค้ดกับแผง BENTO Emulator"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
+<figure><img src="img/course/s03-cough-emulator.webp" alt="BENTO IDE รัน hmi-ai-cough-monitor บน PSoC Edge Eval Kit ใน BENTO Emulator พร้อมแผง EDGE AI จำลอง"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
 <figure><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px;background:#fff;border:1px solid #cfd8dc;border-radius:8px" role="img" aria-label="ภาพย่อประตูความมั่นใจ ใช่ ไม่แน่ใจ ไม่ใช่"><path d="M20 70 H230 M20 140 H230" stroke-width="3" stroke-dasharray="8 6" fill="none" stroke="#90a4ae"/><g font-size="14" fill="#546e7a"><text x="24" y="62">confirm × K ครั้ง</text><text x="24" y="132">enter</text></g><rect x="40" y="150" width="30" height="70" rx="4" fill="#b0bec5"/><rect x="90" y="100" width="30" height="120" rx="4" fill="#ffa726"/><rect x="140" y="50" width="30" height="170" rx="4" fill="#43a047"/><rect x="190" y="40" width="30" height="180" rx="4" fill="#43a047"/><g font-size="20" font-weight="700" text-anchor="middle"><rect x="255" y="30" width="130" height="46" rx="23" fill="#e53935"/><text x="320" y="60" fill="#fff">ใช่</text><rect x="255" y="96" width="130" height="46" rx="23" fill="#fff" stroke="#fb8c00" stroke-width="3"/><text x="320" y="126" fill="#e65100">ไม่แน่ใจ</text><rect x="255" y="162" width="130" height="46" rx="23" fill="#fff" stroke="#43a047" stroke-width="3"/><text x="320" y="192" fill="#2e7d32">ไม่ใช่</text></g></svg><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ประตูความมั่นใจ" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
 <figure><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าฟังเสียงไอ"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ถามตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
 </div>
@@ -592,8 +592,8 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 
 <div class="cols">
 <div class="c45">
-<div class="shot"><img src="img/guide/farm_ai.webp" alt="BENTO Scene เปิดข้อความผล AI หนึ่งแถว มีแค่ v boot seq m e drop"></div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene ภาค Secure Edge AI · ข้อมูลจำลองของฟาร์ม ข้อความรูปแบบเดียวกับ ai_payload()</div>
+<div class="shot"><img src="img/guide/farm_ai.webp" alt="BENTO Scene เปิดข้อความผล AI หนึ่งแถว ช่อง v boot seq t0 age sid m e drop และ src ของข้อมูลจำลอง"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene ภาค Secure Edge AI · แถวนี้เป็นข้อมูลจำลองของ Scene (มีช่อง src เป็น test ซึ่งบอร์ดจริงไม่ส่ง) รูปแบบเดียวกับ ai_payload()</div>
 </div>
 <div>
 
@@ -646,8 +646,8 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a></p>
 <ol class="steps">
-<li><span>ปล่อย <code>SCENE_IP = ""</code> ไว้ แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ</span></li>
-<li><span>Run ใน Emulator ก่อน → Program to Device รอ "โมเดลบนบอร์ด: Cough Detection" (ถึงราว 15 วินาที)</span></li>
+<li><span>ปล่อย <code>SCENE_IP = ""</code> ไว้ บรรทัด 52 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ</span></li>
+<li><span>กด Run on Emulator ก่อน (ผลจำลอง) → Program to Device รอ "โมเดลบนบอร์ด: Cough Detection" (ถึงราว 15 วินาที)</span></li>
 <li><span>ไอ (หรือเปิดคลิปเสียงไอ) 5 ครั้ง แล้วพูดปกติ 5 ครั้ง</span></li>
 <li><span>อ่านส่วน <code># SECURITY</code> จดว่าอะไรส่ง อะไรไม่ออกจากบอร์ด</span></li>
 </ol>
@@ -669,7 +669,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a></p>
 <ol class="steps">
-<li><span>แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ ส่งลงบอร์ด</span></li>
+<li><span>บรรทัด 53 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ กด Program to Device</span></li>
 <li><span>ถือบอร์ด (ระวังสาย USB) วาดวงในอากาศ 1 รอบ ดูไฟบนจอสลับ</span></li>
 <li><span>เขย่าบอร์ด 5 วินาที ไฟต้อง <b>ไม่</b> สลับ</span></li>
 <li><span>วางนิ่ง 10 วินาที</span></li>
@@ -678,7 +678,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 </div>
 </div>
 
-<div class="tip">① วาดวงช้า ๆ ใหญ่ ๆ ราว 1 วินาทีต่อรอบ ② ดู <code>K, N = 3, 5</code> ว่าต้องเห็นท่ากี่ผลติดกัน ③ เขย่าไม่ใช่คำสั่ง โปรแกรมจึงไม่ทำอะไร ซึ่งเป็นคำตอบที่ถูก</div>
+<div class="tip">① วาดวงช้า ๆ ใหญ่ ๆ ราว 1 วินาทีต่อรอบ ② <code>K, N = 3, 5</code> คือถึงเกณฑ์ 3 ครั้งใน 5 ผลล่าสุด ไม่ต้องติดกัน ③ เขย่าไม่ใช่คำสั่ง โปรแกรมจึงไม่ทำอะไร ซึ่งเป็นคำตอบที่ถูก</div>
 
 ---
 
@@ -686,8 +686,8 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ ใช้เป็นภาพใกล้เคียง" style="max-height:220px"></div>
-<div class="credit">ภาพใกล้เคียง · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py" target="_blank">s03_confidence_gate.py</a> ลอกชุด edge_ai จาก <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> (ไฟล์ของคอร์สยังไม่มีภาพในคลัง)</div>
+<div class="shot"><img src="img/course/s03-gate.webp" alt="จอ s03_confidence_gate.py ใน BENTO Emulator: หัวจอ eva-00 ชื่อโมเดล Cough Detection ช่อง AI ตอบว่า ตัวนับ ใช่ ไม่แน่ใจ ไม่ใช่ และบรรทัด K=3 N=5" style="max-height:230px"></div>
+<div class="credit">ภาพจาก BENTO Emulator (PSoC Edge Eval Kit) · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py" target="_blank">s03_confidence_gate.py</a> ผล AI ในภาพเป็นผลจำลอง</div>
 
 | K, N | จริง 10: ใช่ / ไม่แน่ใจ / ไม่ใช่ | ไม่ใช่ 10: ใช่ / ไม่แน่ใจ / ไม่ใช่ |
 |---|---|---|
@@ -696,11 +696,11 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py" target="_blank"><code>sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py</code></a></p>
+<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py" target="_blank"><code>s03_confidence_gate.py</code></a> กด <b>Copy raw file</b> · ใน IDE แท็บ <b>Python</b> กด Ctrl+A แล้ว Ctrl+V วางทับทั้งไฟล์</p>
 <ol class="steps">
-<li><span>แก้ <code>DEVICE_ID</code> ส่งลงบอร์ด ดูรายชื่อโมเดลจริงใน Console แล้วแก้ <code>WANT</code> ถ้าไม่ตรง</span></li>
-<li><span>ทดสอบเหตุการณ์จริง 10 ครั้ง + ไม่ใช่เหตุการณ์ 10 ครั้ง (พูด ตบมือ เคาะโต๊ะ)</span></li>
-<li><span>ตั้ง <code>K, N = 1, 1</code> แล้วทำซ้ำ</span></li>
+<li><span>บรรทัด 26 แก้ <code>DEVICE_ID</code> กด Program to Device แตะปุ่ม <b>Console</b> สีเขียวมุมขวาล่าง ดูรายชื่อโมเดลจริง ไม่ตรงให้แก้ <code>WANT</code> (บรรทัด 29–30)</span></li>
+<li><span>ทดสอบเหตุการณ์จริง 10 ครั้ง + ไม่ใช่เหตุการณ์ 10 ครั้ง (พูด ตบมือ เคาะโต๊ะ) จดช่อง "AI ตอบว่า"</span></li>
+<li><span>บรรทัด 31 ตั้ง <code>K, N = 1, 1</code> ส่งใหม่ แล้วทำซ้ำ</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตารางครบด้วยเลขจริงจากบอร์ด และบอกได้ว่า "เตือนผิด" เปลี่ยนไปเท่าไรเมื่อเปลี่ยน K, N</div>
 </div>
@@ -785,9 +785,9 @@ def gate(history, enter_at, confirm_at):
 
 **ระดับ 5** · ต่อจาก [`s03_confidence_gate.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py) + วิธีคุมไฟจาก [`s02_field_watch.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py)
 
-1. เลือกโมเดลที่ตรงกับหน้างาน (แก้ `WANT`)
-2. เขียนลงส่วน 3 ลอจิกตัดสินใจ: "ไม่แน่ใจ" ที่หน้างานฉันต้องทำอะไร เช่น `action(verdict)` คืน เงียบ / ให้คนไปดู / เตือน
-3. ไฟ LED 3 แบบ (ลอก `show_leds()` และดับไฟใน `finally`)
+1. เลือกโมเดลที่ตรงกับหน้างาน (แก้ `WANT` คงไว้สองบรรทัด)
+2. "ไม่แน่ใจ" ที่หน้างานฉันต้องทำอะไร: เติม `action(verdict)` ใต้บรรทัด 110 คืน เงียบ / ให้คนไปดู / เตือน
+3. ไฟ LED 3 แบบ: เติม `show_leds()` ใต้บรรทัด 94 เรียกใต้บรรทัด 202 ดับไฟใต้บรรทัด 214 (เจ็ดจุดเรียงในใบงาน)
 4. ทดสอบ 20 ครั้ง แล้วเลือก K, N พร้อมคำนวณว่าช้าลงอย่างน้อยกี่ ms
 5. หนึ่งบรรทัด: "สิ่งที่ออกจากบอร์ดคือ ___ สิ่งที่ไม่ออกคือ ___"
 
@@ -810,7 +810,7 @@ def gate(history, enter_at, confirm_at):
 </g>
 </svg>
 </div>
-<div class="tip">① ช้าลง ≈ K × <code>POLL_MS</code> ขึ้นไป ② สั่งไฟเฉพาะตอนคำตอบเปลี่ยน ③ เทียบ <code>step()</code> ใน <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a></div>
+<div class="tip">① ช้าลง ≈ K × <code>POLL_MS</code> ขึ้นไป ② สั่งไฟในจังหวะวาดจอ ไฟ "ไม่แน่ใจ" จึงกะพริบได้ ③ เทียบ <code>step()</code> ใน <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a></div>
 </div>
 </div>
 
@@ -820,7 +820,7 @@ def gate(history, enter_at, confirm_at):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/edgeai-store-top.webp" alt="หน้า Local Edge AI Store: catalog, Deploy to board, Sign in with GitHub"></div>
+<div class="shot"><img src="img/course/edgeai-store-top.webp" alt="หน้า Local Edge AI Store: Edge AI model catalog ป้าย No board connected ปุ่ม Re-check และ Connect a board"></div>
 <div class="credit">ภาพจาก Local Edge AI Store · edgeai-store.tesaiot.dev</div>
 </div>
 <div>
@@ -846,7 +846,7 @@ def gate(history, enter_at, confirm_at):
 </div>
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้องกับปุ่มรับทราบ"></div>
-<div class="quest"><b class="lv">เพิ่มเติม B</b> เด็กร้องนานแค่ไหน · รัน <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> เปิดคลิปเสียงเด็กร้อง 25 วินาที<br><b>ผ่านเมื่อ:</b> แถบแดงขึ้นหลังร้องนานเกินเกณฑ์ แตะ "รับทราบ" แล้วปิด และเล่าได้ว่าทำไม "รับทราบ" ไม่เท่ากับ "หายแล้ว"</div>
+<div class="quest"><b class="lv">เพิ่มเติม B</b> เด็กร้องนานแค่ไหน · ส่ง <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> ลงบอร์ด เปิดคลิปเสียงเด็กร้องที่เตรียมไว้ 25 วินาที<br><b>ผ่านเมื่อ:</b> แถบแดงขึ้นหลังร้องนานเกินเกณฑ์ แตะ "รับทราบ" แล้วปิด และเล่าได้ว่าทำไม "รับทราบ" ไม่เท่ากับ "หายแล้ว"</div>
 </div>
 </div>
 

@@ -163,7 +163,7 @@ Embedded Systems Integration · คาบ 2 / 14
 <div class="trio anim-in">
 <figure><img src="img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอไฟจริงกับปุ่มจริง ตัวนับการกด และความสว่าง LED1"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> กดค้างหนึ่งครั้ง ตัวนับขึ้นหนึ่ง</figcaption></figure>
 <figure><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="กราฟค่าดิบของลูกบิดกับค่าที่รายงานเป็นขั้นบันได"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> ลูกบิดสั่นเอง แต่ค่าที่รายงานนิ่ง</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอวัด ตัดสิน สั่ง รายงาน พร้อมกราฟสองเกณฑ์"><figcaption style="font-size:.74em"><b>งานรวม</b> อุปกรณ์ภาคสนามที่ฟัง ตัดสิน เตือน และรับทราบเอง</figcaption></figure>
+<figure><img src="img/course/s02-field-watch-screen.webp" alt="จอ s02_field_watch.py เฝ้าเครื่องด้วยเสียง ความดังตอนนี้ เกณฑ์เฝ้าดู สถานะ และกราฟสองเกณฑ์"><figcaption style="font-size:.74em"><b>งานรวม</b> อุปกรณ์ภาคสนามที่ฟัง ตัดสิน เตือน และรับทราบเอง</figcaption></figure>
 </div>
 
 <div class="timeline">
@@ -175,7 +175,7 @@ Embedded Systems Integration · คาบ 2 / 14
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุปท้ายคาบ</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ภาพงานรวมคือ aiot-s12-06 ซึ่งใช้โครงเดียวกับ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank">s02_field_watch.py</a> · ใบงาน sessions/s02-eva-sense/README.md</div>
+<div class="credit">ภาพจาก BENTO Emulator · ภาพงานรวมคือ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank">s02_field_watch.py</a> บน PSoC Edge Eval Kit · ใบงาน sessions/s02-eva-sense/README.md</div>
 
 ---
 
@@ -426,9 +426,9 @@ Embedded Systems Integration · คาบ 2 / 14
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> แล้ว Run on Emulator</span></li>
-<li><span>เปิดแผง <b>HW</b> กด <b>BTN1</b> ค้างไว้ แล้วปล่อย</span></li>
-<li><span>อ่านโค้ด 14 บรรทัด หา <code>is_pressed()</code> ใน <code>for</code></span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> แล้วกด <b>Run on Emulator</b> (แผง Virtual Hardware Console ไม่ขึ้นเอง กด <b>HW</b>)</span></li>
+<li><span>ภายใน 4 วินาทีหลังกด Run กด <b>USER BTN 1</b> ในแผงค้างไว้ ดูไฟ RGB แล้วปล่อย (ไม่ทัน กด Run on Emulator ใหม่)</span></li>
+<li><span>อ่านโค้ด 15 บรรทัด หา <code>is_pressed()</code> ใน <code>for</code> ที่อ่านปุ่ม 20 รอบ รอบละ 0.2 วินาที</span></li>
 <li><span>ถามตัวเอง: ถ้าจะนับว่ากดกี่ครั้ง ต้องจำค่าอะไรของรอบก่อน</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ไฟติดตลอดที่กดค้าง นี่คือ <b>ระดับ</b> ยังนับครั้งไม่ได้ กิจกรรม 1 จะนับด้วย <b>ขอบ</b></div>
@@ -609,9 +609,9 @@ Embedded Systems Integration · คาบ 2 / 14
 </div>
 <div>
 <ol class="steps">
-<li><span>Run <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ดูเลข "ช้าสะสม" ในท่าที่ 1 แล้วท่าที่ 2</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> กด <b>Run on Emulator</b> ดูเลข "ช้าสะสม" ในท่าที่ 1 แล้วท่าที่ 2</span></li>
 <li><span>ท่าที่ 1 หลับ 200 ms ทุกรอบ ท่าที่ 2 หักเวลางานออกก่อนหลับ</span></li>
-<li><span>Run <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> กด BTN1 ระหว่างรอส่ง</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> กด Run on Emulator แล้วกด <b>USER BTN 1</b> ในแผง HW ระหว่างรอส่ง</span></li>
 <li><span>เทียบเลขรอบลูปกับเลขที่ส่งแล้ว</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ท่าที่ 1 ช้าสะสมโตทุกรอบ ท่าที่ 2 หยุดโต · ส่งทุก 5 วินาที แต่การกดยังถูกนับทันที</div>
@@ -801,9 +801,9 @@ def level_of(value):
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a></p>
 <ol class="steps">
-<li><span>ส่งลงบอร์ด ดูสามท่า: ไฟวิ่ง · ไล่ความสว่าง · รอปุ่ม</span></li>
+<li><span>กด <b>Program to Device</b> ดูสามท่า: ไฟวิ่ง · ไล่ความสว่าง · รอปุ่ม</span></li>
 <li><span>ท่าที่ 3 กดค้าง 3 วินาที 1 ครั้ง แล้วกดสั้น ๆ 5 ครั้ง</span></li>
-<li><span>แบบฝึกท้ายไฟล์: ให้ทุกการกดเลื่อนไปติดดวงถัดไป วนกลับดวงแรก ใช้ <code>n_leds</code> กับ <code>%</code> ห้ามพิมพ์จำนวนดวงตรง ๆ</span></li>
+<li><span>แบบฝึกท้ายไฟล์ ให้ทุกการกดเลื่อนไปดวงถัดไป แก้จากล่างขึ้นบน: บรรทัด 215 <code>SHOW</code>→<code>cur</code> · ลบบรรทัด 206 · บรรทัด 201 แทนด้วย ดับ <code>leds[cur]</code> เลื่อน <code>cur</code> ติด <code>leds[cur]</code> · ใต้บรรทัด 182 เติม <code>cur = SHOW</code></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> กดค้าง 1 ครั้งตัวนับขึ้น 1 (ไม่ใช่หลายสิบ) และหลังแก้ ทุกการกดไฟเลื่อนไปดวงถัดไปบนบอร์ดจริง</div>
 </div>
@@ -878,11 +878,11 @@ time.sleep_ms(LOOP_MS)
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank"><code>aiot-s05-01-capsense-dimmer</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a></p>
 <ol class="steps">
-<li><span>ลากนิ้วบนแถบสัมผัส ดู LED0 หรี่ตาม ปล่อยนิ้วแล้วไฟต้องค้างระดับเดิม</span></li>
+<li><span>ส่งไฟล์แรกลงบอร์ด ลากนิ้วบนแถบสัมผัส ดูไฟดวง <code>gpio.led(0)</code> หรี่ตาม ปล่อยนิ้วแล้วไฟต้องค้างระดับเดิม</span></li>
 <li><span>ส่งไฟล์ที่สอง หมุนลูกบิดช้า ๆ ดูเส้นขั้นบันไดกับเส้นค่าดิบ</span></li>
-<li><span>ตั้ง <code>DEAD_PCT = 0</code> ส่งใหม่ ดู "อ่านกี่ครั้ง รายงานจริงกี่ครั้ง" ตอนไม่แตะ</span></li>
+<li><span>บรรทัด 35 แก้เป็น <code>DEAD_PCT = 0</code> ส่งใหม่ ดู "อ่านกี่ครั้ง รายงานจริงกี่ครั้ง" ตอนไม่แตะ</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> LED0 หรี่ตามนิ้วบนบอร์ดจริง และบอกตัวเลข "รายงานจริง" ตอน <code>DEAD_PCT = 2.0</code> เทียบกับ <code>0</code> ได้ พร้อมอธิบายว่า deadband ช่วยเครือข่ายอย่างไร</div>
+<div class="see"><b>ผ่านเมื่อ</b> ไฟดวง <code>gpio.led(0)</code> หรี่ตามนิ้วบนบอร์ดจริง และบอกตัวเลข "รายงานจริง" ตอน <code>DEAD_PCT = 2.0</code> เทียบกับ <code>0</code> ได้ พร้อมอธิบายว่า deadband ช่วยเครือข่ายอย่างไร</div>
 </div>
 </div>
 
@@ -901,10 +901,10 @@ time.sleep_ms(LOOP_MS)
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a></p>
 <ol class="steps">
-<li><span>จดระดับตอนเงียบ พูดปกติ และตบมือ</span></li>
-<li><span>ตั้ง <code>QUIET</code> ให้สูงกว่าห้องเงียบของโต๊ะเล็กน้อย ส่งใหม่</span></li>
-<li><span>ดู "ช้าสะสม" ท่าที่ 1 กับท่าที่ 2</span></li>
-<li><span>ตั้ง <code>SWITCH_AT = 41</code> <b>ทำนายก่อนรัน</b> ว่าช้าสะสมตอนจบราวเท่าไร แล้วรันจริง</span></li>
+<li><span>ส่งไฟล์แรกลงบอร์ด จดระดับตอนเงียบ พูดปกติ และตบมือ</span></li>
+<li><span>บรรทัด 26 ตั้ง <code>QUIET</code> ให้สูงกว่าห้องเงียบของโต๊ะเล็กน้อย ส่งใหม่</span></li>
+<li><span>ส่งไฟล์ที่สอง ดู "ช้าสะสม" ท่าที่ 1 กับท่าที่ 2</span></li>
+<li><span>บรรทัด 18 ตั้ง <code>SWITCH_AT = 41</code> <b>ทำนายก่อนส่ง</b> ว่าช้าสะสมตอนจบราวเท่าไร แล้วส่งจริง</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ป้าย "ห้องเงียบ / มีเสียง" สลับถูกตามเสียงโต๊ะตัวเอง และตารางมีทั้งค่าทำนายกับค่าจริงจากบอร์ด</div>
 </div>
@@ -930,9 +930,9 @@ time.sleep_ms(LOOP_MS)
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></p>
 <ol class="steps">
-<li><span>กดปุ่ม 10 ครั้งระหว่างรอ นับว่าบอร์ดรับได้กี่ครั้ง</span></li>
-<li><span><b>ทดลองทำพัง</b> ตั้ง <code>LOOP_MS = 5000</code> แล้วกด 10 ครั้งเท่าเดิม</span></li>
-<li><span>สลับลำดับ <code>if</code> ใน <code>level_of()</code> (เช็ก WARN ก่อน ALERT) ดูผล แล้วแก้กลับ</span></li>
+<li><span>ส่งไฟล์แรกลงบอร์ด กดปุ่มผู้ใช้ 10 ครั้งระหว่างรอ นับว่าบอร์ดรับได้กี่ครั้ง</span></li>
+<li><span><b>ทดลองทำพัง</b> บรรทัด 38 ตั้ง <code>LOOP_MS = 5000</code> ส่งใหม่ แล้วกด 10 ครั้งเท่าเดิม (จดผลแล้วไปต่อ ไม่ต้องรอจบ)</span></li>
+<li><span>ส่งไฟล์ที่สอง ตัดบรรทัด 37–38 ไปวางเหนือบรรทัด 35 (เช็ก WARN ก่อน ALERT) ส่งใหม่ ดูผล แล้วย้ายกลับ</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตารางมีเลขจริงสองแถว และบนจอ state machine ที่แก้ลำดับผิด ไม่เคยขึ้น ALERT (แล้วแก้กลับให้ถูก)</div>
 </div>
@@ -960,23 +960,23 @@ time.sleep_ms(LOOP_MS)
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอวัด ตัดสิน สั่ง รายงาน กราฟค่าจำลองกับสองเกณฑ์"></div>
-<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · aiot-s12-06 ใช้โครง วัด ตัดสิน สั่ง รายงาน แบบเดียวกับงานรวม (ไฟล์งานรวมเป็นไฟล์ของคอร์ส ยังไม่มีภาพในคลัง)</div>
+<div class="shot"><img src="img/course/s02-field-watch.webp" alt="s02_field_watch.py ใน BENTO Emulator: หัวจอ เฝ้าเครื่องด้วยเสียง eva-00 เกณฑ์เฝ้าดู 50/70 สถานะ ปกติ บรรทัด กด USER Button 1 เพื่อรับทราบการเตือน ปุ่ม Console สีเขียว และไฟ LED2 ติดในแผง HW" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO Emulator (PSoC Edge Eval Kit) · s02_field_watch.py สถานะปกติ · บนบอร์ดจริงชื่อปุ่มในบรรทัดรับทราบอาจไม่ใช่ USER Button 1</div>
 </div>
 <div>
-<p><b>เปิด</b> คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> ทั้งไฟล์วางในแท็บ MicroPython</p>
+<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> → <b>Copy raw file</b> → IDE แท็บ <b>Python</b> Ctrl+A แล้ว Ctrl+V</p>
 <ol class="steps">
-<li><span>แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ รันใน Emulator ก่อน แล้วส่งลงบอร์ด</span></li>
-<li><span>หมุนลูกบิดตั้งเกณฑ์ ทำเสียงให้ขึ้น <b>เฝ้าดู</b> แล้ว <b>เตือน!</b> ตอนเตือนไฟกะพริบ กด SW2 แล้วไฟนิ่ง</span></li>
-<li><span><code>HYST = 0</code> เทียบ <code>HYST = 5</code> นับการสลับใน Console 30 วินาที</span></li>
-<li><span>เปลี่ยนเสียงเป็น <b>การสั่นจาก IMU</b> แก้เฉพาะส่วน 2) กับบรรทัด <code>level = ...</code> ห้ามแตะส่วน 3) ลอจิกตัดสินใจ</span></li>
-<li><span><code>DRAW_MS = 5000</code> แล้วปุ่มยังรับทราบทันทีไหม เพราะอะไร</span></li>
+<li><span>บรรทัด 21 แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ กด Run on Emulator ดูว่าไม่มี error แล้วกด Program to Device</span></li>
+<li><span>หมุนลูกบิดตั้งเกณฑ์ ทำเสียงให้ขึ้น <b>เฝ้าดู</b> แล้ว <b>เตือน!</b> ตอนเตือนไฟกะพริบ กดปุ่มที่จอบอกในบรรทัด "กด …" แล้วไฟนิ่ง</span></li>
+<li><span>บรรทัด 24 <code>HYST = 0</code> เทียบ <code>HYST = 5</code> นับการสลับในลิ้นชัก Console 30 วินาที</span></li>
+<li><span>เปลี่ยนเป็น <b>การสั่นจาก IMU</b> ตามโค้ดในใบงาน (บรรทัด 142 และใต้บรรทัด 64) ห้ามแตะส่วน 3)</span></li>
+<li><span>บรรทัด 27 <code>DRAW_MS = 5000</code> แล้วปุ่มยังรับทราบทันทีไหม เพราะอะไร</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบนบอร์ดจริง ① สามสถานะเปลี่ยนพร้อมไฟจริง ② กดรับทราบแล้วไฟหยุดกะพริบ ③ ตาราง HYST มีเลขจริง และส่วน 3) ไม่ถูกแก้ตอนเปลี่ยนเซนเซอร์</div>
 </div>
 </div>
 
-<div class="tip">① <code>ax, ay, az, _, _, _ = sensors.bmi270.motion()</code> ② การสั่น ≈ ขนาดความเร่งที่ต่างจาก 9.8 แปลงเป็น 0–100 ③ ดูวิธีคิด RMS ใน <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank"><code>aiot-s07-01-imu-vibration-monitor</code></a></div>
+<div class="tip">① <code>read_vibration()</code> อ่าน <code>sensors.bmi270.motion()</code> ② การสั่น ≈ ขนาดความเร่งที่ต่างจาก 9.8 แปลงเป็น 0–100 ③ ดูวิธีคิด RMS ใน <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank"><code>aiot-s07-01-imu-vibration-monitor</code></a></div>
 
 ---
 

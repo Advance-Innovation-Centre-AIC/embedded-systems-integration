@@ -58,7 +58,7 @@ def read_pm(last):
 
 
 def show_leds(level, blink_on):
-    # ระดับ 1-2 เขียว · 3 เหลือง · 4 แดงนิ่ง · 5 แดงกะพริบ
+    # ระดับ 1-2 ดวง LED_OK · 3 ดวง LED_WARN · 4 ดวง LED_ALERT ติดนิ่ง · 5 LED_ALERT กะพริบ
     for n in (LED_OK, LED_WARN, LED_ALERT):
         gpio.led(n).off()
     if level >= 4:
