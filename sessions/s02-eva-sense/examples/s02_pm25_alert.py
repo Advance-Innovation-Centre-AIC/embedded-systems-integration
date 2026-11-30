@@ -118,19 +118,19 @@ ui.screen()
 time.sleep_ms(200)
 ui.Label("เตือนฝุ่น PM2.5 - " + DEVICE_ID, x=20, y=12, color=COL_TEXT,
          value=24)
-ui.Panel(x=20, y=52, w=652, h=128, color=COL_CARD, min=COL_DIM, max=12,
+ui.Panel(x=20, y=52, w=652, h=136, color=COL_CARD, min=COL_DIM, max=12,
          value=1)
 ui.Label("AQI", x=36, y=60, color=COL_DIM, value=20)
 seg = ui.Seg7(text="--", x=36, y=90, w=150, h=56, color=COL_INFO)
 ui.Label("ฝุ่นตอนนี้ / เฉลี่ย", x=220, y=60, color=COL_DIM, value=20)
 lbl_pm = ui.Label("--", x=220, y=96, color=COL_TEXT, value=28)
-lbl_level = ui.Label(" ", x=36, y=150, color=COL_TEXT, value=24)
-chart = ui.Chart(x=20, y=192, w=652, h=110, color=COL_CARD, min=0,
+lbl_level = ui.Label(" ", x=36, y=146, color=COL_TEXT, value=24)
+chart = ui.Chart(x=20, y=198, w=652, h=104, color=COL_CARD, min=0,
                  max=PM_FULL)
 s_now = chart.add_series(COL_DIM)
 s_avg = chart.add_series(COL_INFO)
 lbl_tip = ui.Label(" ", x=20, y=314, color=COL_TEXT, value=20)
-lbl_note = ui.Label("หมุน POTEN ขึ้นเร็ว ๆ แล้วดูว่าเฉลี่ยตามทันไหม", x=20,
+lbl_note = ui.Label("หมุน POTEN จาก 0 ขึ้นสุดเร็ว ๆ", x=20,
                     y=346, color=COL_DIM, value=20)
 ui.poll()
 

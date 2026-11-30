@@ -1068,7 +1068,7 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 <div class="anim-in">
 <p style="font-size:.78em"><b>ห้าระดับ:</b> ≤15 ดีมาก · ≤25 ดี · ≤37.5 ปานกลาง · ≤75 เริ่มมีผลกระทบ · เกิน 75 มีผลกระทบ</p>
 <p style="font-size:.78em">ของจริงเฉลี่ย 24 ชม. ไฟล์นี้ย่อเหลือ 30 วินาที ช่วงเดียวกับ <a href="https://ide.bentoedge.com/?example=hmi-environment-air-quality" target="_blank"><code>hmi-environment-air-quality</code></a></p>
-<p style="font-size:.78em"><b>ผ่านเมื่อ:</b> หมุนขึ้นเร็ว ๆ แล้วระดับยังไม่กระโดด และบอกได้ว่าเฉลี่ยยาวได้อะไร เสียอะไร</p>
+<p style="font-size:.78em"><b>ผ่านเมื่อ:</b> หมุนจาก 0 ขึ้นสุดเร็ว ๆ แล้วระดับค่อย ๆ ไต่ ไม่กระโดด และบอกได้ว่าเฉลี่ยยาวได้อะไร เสียอะไร</p>
 </div>
 </div>
 </div>
