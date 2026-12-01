@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Embedded Systems Integration</title>
-<meta name="description" content="Embedded Systems Integration · หลักสูตร 14 คาบ: ต่อ Eva Kit, reTerminal, BENTO Scene และ Mobile App ของตัวเองให้เป็นระบบเดียว จนได้ MVP ที่แก้ปัญหาจริง">
-<link rel="icon" href="sessions/s11-mobile-app/app-template/icon.svg" type="image/svg+xml">
+<meta name="description" content="Embedded Systems Integration · หลักสูตร 15 คาบ: ต่อ Eva Kit, reTerminal, BENTO Scene และ Mobile App ของตัวเองให้เป็นระบบเดียว จนได้ MVP ที่แก้ปัญหาจริง">
+<link rel="icon" href="sessions/s12-mobile-app/app-template/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -133,7 +133,7 @@ svg{flex:none}
 <header>
 <h1>Embedded Systems <b>Integration</b></h1>
 <p class="sub">ต่ออุปกรณ์หน้างาน จอ HMI หน้างานจำลอง และแอปของผู้จัดการให้เป็น<b>ระบบเดียว</b> แล้วใช้มันแก้ปัญหาของคนหน้างานหนึ่งคน ผู้เรียนทุกคนมี <b>Eva Kit</b> และ <b>reTerminal</b> ของตัวเอง และรัน <b>BENTO Scene</b> บนโน้ตบุ๊กของตัวเอง</p>
-<div class="meta"><span class="pill">หลักสูตร <b>14 คาบ</b> · คาบละ 3 ชั่วโมง</span><span class="pill"><b>BENTO IDE</b> + HMI Studio + BENTO Emulator</span><span class="pill">ทุกกิจกรรมทำคนเดียวได้</span></div>
+<div class="meta"><span class="pill">หลักสูตร <b>15 คาบ</b> · คาบละ 3 ชั่วโมง</span><span class="pill"><b>BENTO IDE</b> + HMI Studio + BENTO Emulator</span><span class="pill">ทุกกิจกรรมทำคนเดียวได้</span></div>
 </header>
 
 <section class="block"><h2>หน้าตาของจริง</h2>
@@ -196,7 +196,7 @@ svg{flex:none}
 <li style="--c:var(--eva)"><b>Eva Kit</b> อุปกรณ์หน้างาน ส่งค่าให้ reTerminal และ Scene ทาง MQTT หรือ MQTTs</li>
 <li style="--c:var(--app)"><b>Mobile App</b> ฝั่งผู้จัดการ ต่อ broker ทาง WebSocket ดูค่าและสั่งได้ 1 คำสั่ง</li>
 </ol></div>
-<p class="cap">คาบ 4–7 บอร์ดคุยกันผ่าน broker สาธารณะ <code>broker.hivemq.com</code> (ใครก็อ่านได้ ส่งแต่ค่าทดสอบ) ยกเว้นงานรวม MQTTs คาบ 4 ที่ส่งเข้า Scene บนโน้ตบุ๊กของตัวเอง · ตั้งแต่คาบ 8 ใช้ broker ของ BENTO Scene ในวงแลนของห้อง</p>
+<p class="cap">คาบ 5–8 บอร์ดคุยกันผ่าน broker สาธารณะ <code>broker.hivemq.com</code> (ใครก็อ่านได้ ส่งแต่ค่าทดสอบ) ยกเว้นงานรวม MQTTs คาบ 5 ที่ส่งเข้า Scene บนโน้ตบุ๊กของตัวเอง · ตั้งแต่คาบ 9 ใช้ broker ของ BENTO Scene ในวงแลนของห้อง</p>
 </section>
 
 <section class="block"><h2>เตรียมบอร์ดครั้งแรก</h2>
@@ -205,7 +205,7 @@ svg{flex:none}
 <li><div>เปิด <a href="https://ide.bentoedge.com/" target="_blank" rel="noopener">BENTO IDE</a> ด้วย <b>Chrome</b> หรือ <b>Edge</b> (WebSerial ใช้ได้เฉพาะสองตัวนี้) → หน้า Welcome คลิกการ์ด <b>PSoC Edge Eval Kit</b> (คือ Eva Kit · reTerminal คือการ์ด <b>BENTO RPi (reTerminal)</b>) แล้วกด ✕ ปิดหน้าต่าง</div></li>
 <li><div>เสียบ Eva Kit ด้วยสาย USB-C ที่ส่งข้อมูลได้ → กด <b>Connect</b> → เลือกพอร์ต <b>KitProg3</b> → IDE ขึ้น Connected</div></li>
 <li><div>เสียบไฟ reTerminal รอหน้า BENTO ขึ้น ตั้ง Wi-Fi และวันเวลาตามหน้าตั้งค่าครั้งแรก</div></li>
-<li><div>ติดตั้ง <b>BENTO Scene</b> บนโน้ตบุ๊กจากไฟล์ที่อาจารย์แจก (Mac และ Windows) ก่อนคาบ 0 ถ้าทำได้ อย่างช้าก่อนคาบ 4</div></li>
+<li><div>ติดตั้ง <b>BENTO Scene</b> บนโน้ตบุ๊กจากไฟล์ที่อาจารย์แจก (Mac และ Windows) ก่อนคาบ 1 ถ้าทำได้ อย่างช้าก่อนคาบ 5</div></li>
 <li><div>ตั้งชื่อบอร์ดด้วยเลขโต๊ะ <code>eva-07</code> <code>ret-07</code> ห้ามใช้ชื่อจริงหรือรหัสประจำตัว</div></li>
 </ol>
 <div class="note"><b>มี TESAIoT Dev Kit แทน Eva Kit?</b> หน้า Welcome เลือก <b>TESAIoT Dev Kit</b> แล้วเรียนตามได้ทุกคาบ ตัวอย่างที่ต้องสลับอยู่ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/DEVKIT_th.md" target="_blank" rel="noopener">เส้นทาง Dev Kit</a></div>
@@ -221,163 +221,163 @@ svg{flex:none}
 
 <section class="block"><h2>เส้นทางการเรียน</h2>
 <p class="lead">ทุกคาบมีกิจกรรม 1 ถึง 4 งานรวม และความสามารถเพิ่มเติม ระดับของวันนั้นคือกิจกรรมสูงสุดที่ผ่าน หลังคาบทำคลิปแนวตั้ง 2–3 นาทีอธิบายเรื่องที่เรียน ส่งในกลุ่มก่อนคาบถัดไป</p>
-<div class="phase"><h3>ช่วงที่ 1 · ค่ายฝึก</h3><p>คาบ 0–7 ปูพื้นและสร้างแอปตัวแรก</p></div>
+<div class="phase"><h3>ช่วงที่ 1 · ค่ายฝึก</h3><p>คาบ 1–8 ปูพื้นและสร้างแอปตัวแรก</p></div>
 <div class="grid">
-<article class="card" id="s00" style="--c:var(--scene)">
-<a href="slides/esi-s00.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/course/s00-thumb.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 0</span> ปูพื้นก่อนลงมือ: วงจรแรกบนโน้ตบุ๊กของเรา</h3>
+<article class="card" id="s01" style="--c:var(--scene)">
+<a href="slides/esi-s01.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/course/s00-thumb.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 1</span> ปูพื้นก่อนลงมือ: วงจรแรกบนโน้ตบุ๊กของเรา</h3>
 <p class="ch"><b class="dev">BENTO Scene</b> · วงจรแรก BENTO Emulator ต่อ BENTO Scene · เซนเซอร์เงียบไป บอร์ดรู้ไหม · เติมโค้ดให้บอร์ดสั่งปั๊มเองแล้วผ่านภารกิจ · PLC และ Modbus TCP บนฟาร์มผัก · ส่งโปรแกรมเดียวกันลง Eva Kit · พื้นฐาน 9 เรื่อง: broker, topic, JSON, รีจิสเตอร์ Modbus, ความปลอดภัย · 3 ชั่วโมง</p>
 <div class="btns">
-<a class="btn" href="slides/esi-s00.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s00-foundation/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+<a class="btn" href="slides/esi-s01.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s01-foundation/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
 </div>
 </article>
-<article class="card" id="s01" style="--c:var(--ret)">
-<a href="slides/esi-s01.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-elder-care-scene-basic.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 1</span> เปิดสนาม: บอร์ดสองตัวของเรา</h3>
+<article class="card" id="s02" style="--c:var(--ret)">
+<a href="slides/esi-s02.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-elder-care-scene-basic.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 2</span> เปิดสนาม: บอร์ดสองตัวของเรา</h3>
 <p class="ch"><b class="dev">reTerminal</b> · ลงเฟิร์มแวร์และต่อ BENTO IDE · จอแรกบน Eva Kit และ reTerminal · เลือกหน้างานที่สนใจ · Design Thinking ขั้น Empathize</p>
 <div class="btns">
-<a class="btn" href="slides/esi-s01.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s01-kickoff/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
-</div>
-</article>
-<article class="card" id="s02" style="--c:var(--eva)">
-<a href="slides/esi-s02.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 2</span> Eva Kit อ่าน ตัดสิน ลงมือ</h3>
-<p class="ch"><b class="dev">Eva Kit</b> · MicroPython บน Eva Kit · ลูกบิด แผ่นสัมผัส IMU ไมโครโฟน · ลูปที่ทำหลายงานต่างรอบเวลา</p>
-<div class="btns">
 <a class="btn" href="slides/esi-s02.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
-</div>
-<div class="exs">
-<a class="ex" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><code>s02_field_watch.py</code><span>อุปกรณ์ภาคสนามตัวแรก: ฟังเสียงเครื่อง ตัดสิน เตือน รับทราบ</span></a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-kickoff/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
 </div>
 </article>
 <article class="card" id="s03" style="--c:var(--eva)">
-<a href="slides/esi-s03.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-ai-cough-monitor.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 3</span> Edge AI บน Eva Kit</h3>
-<p class="ch"><b class="dev">Eva Kit</b> · โมเดล AI ในบอร์ด · อ่านค่าความมั่นใจ · ให้ AI ตอบว่าไม่แน่ใจได้</p>
+<a href="slides/esi-s03.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 3</span> Eva Kit อ่าน ตัดสิน ลงมือ</h3>
+<p class="ch"><b class="dev">Eva Kit</b> · MicroPython บน Eva Kit · ลูกบิด แผ่นสัมผัส IMU ไมโครโฟน · ลูปที่ทำหลายงานต่างรอบเวลา</p>
 <div class="btns">
 <a class="btn" href="slides/esi-s03.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
 </div>
 <div class="exs">
-<a class="ex" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-edge-ai/examples/s03_confidence_gate.py" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><code>s03_confidence_gate.py</code><span>AI ตอบได้สามแบบ: ใช่ ไม่แน่ใจ ไม่ใช่</span></a>
+<a class="ex" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><code>s03_field_watch.py</code><span>อุปกรณ์ภาคสนามตัวแรก: ฟังเสียงเครื่อง ตัดสิน เตือน รับทราบ</span></a>
 </div>
 </article>
 <article class="card" id="s04" style="--c:var(--eva)">
-<a href="slides/esi-s04.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/aiot-s10-03-connect-and-publish.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 4</span> MQTT แล้วต่อด้วย MQTTs</h3>
-<p class="ch"><b class="dev">Eva Kit</b> · Wi-Fi · ตั้งชื่อ topic และ payload · publish และ subscribe ผ่าน broker.hivemq.com · งานรวม: ส่งแบบเข้ารหัสเข้า BENTO Scene หรือ TESAIoT CE · Define</p>
+<a href="slides/esi-s04.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-ai-cough-monitor.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 4</span> Edge AI บน Eva Kit</h3>
+<p class="ch"><b class="dev">Eva Kit</b> · โมเดล AI ในบอร์ด · อ่านค่าความมั่นใจ · ให้ AI ตอบว่าไม่แน่ใจได้</p>
 <div class="btns">
 <a class="btn" href="slides/esi-s04.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-eva-edge-ai/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
 </div>
 <div class="exs">
-<a class="ex" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><code>s04_scene_tls_publish.py</code><span>Eva Kit ส่งค่าเข้า BENTO Scene ทางพอร์ต TLS</span></a>
+<a class="ex" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-eva-edge-ai/examples/s04_confidence_gate.py" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><code>s04_confidence_gate.py</code><span>AI ตอบได้สามแบบ: ใช่ ไม่แน่ใจ ไม่ใช่</span></a>
 </div>
 </article>
-<article class="card" id="s05" style="--c:var(--ret)">
-<a href="slides/esi-s05.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-ambient-dune.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 5</span> reTerminal กับ Smart HMI</h3>
-<p class="ch"><b class="dev">reTerminal</b> · ตัวอย่าง Smart HMI และ Ambient ใน Examples · ปรับจอเองใน HMI Studio · อ่านโค้ดที่ Generate ออกมา</p>
+<article class="card" id="s05" style="--c:var(--eva)">
+<a href="slides/esi-s05.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/aiot-s10-03-connect-and-publish.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 5</span> MQTT แล้วต่อด้วย MQTTs</h3>
+<p class="ch"><b class="dev">Eva Kit</b> · Wi-Fi · ตั้งชื่อ topic และ payload · publish และ subscribe ผ่าน broker.hivemq.com · งานรวม: ส่งแบบเข้ารหัสเข้า BENTO Scene หรือ TESAIoT CE · Define</p>
 <div class="btns">
 <a class="btn" href="slides/esi-s05.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s05-reterminal-hmi/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s05-mqtt-mqtts/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+</div>
+<div class="exs">
+<a class="ex" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s05-mqtt-mqtts/examples/s05_scene_tls_publish.py" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><code>s05_scene_tls_publish.py</code><span>Eva Kit ส่งค่าเข้า BENTO Scene ทางพอร์ต TLS</span></a>
 </div>
 </article>
 <article class="card" id="s06" style="--c:var(--ret)">
-<a href="slides/esi-s06.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/modbus-tank-pump.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 6</span> Modbus TCP และสาย Eva Kit ถึง reTerminal</h3>
-<p class="ch"><b class="dev">reTerminal</b> · reTerminal คุยกับ PLC ด้วย Modbus TCP · Eva Kit ส่งค่าให้ reTerminal ทาง MQTT</p>
+<a href="slides/esi-s06.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-ambient-dune.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 6</span> reTerminal กับ Smart HMI</h3>
+<p class="ch"><b class="dev">reTerminal</b> · ตัวอย่าง Smart HMI และ Ambient ใน Examples · ปรับจอเองใน HMI Studio · อ่านโค้ดที่ Generate ออกมา</p>
 <div class="btns">
 <a class="btn" href="slides/esi-s06.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
-</div>
-<div class="exs">
-<a class="ex" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><code>eva_field_node.py</code><span>Eva Kit วัดค่าแล้วส่งให้จอหน้างาน</span></a>
-<a class="ex" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><code>reterminal_panel.py</code><span>reTerminal ฟังค่าจาก Eva Kit แล้วเตือนคนหน้างาน</span></a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-reterminal-hmi/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
 </div>
 </article>
-<article class="card is-boss" id="s07" style="--c:var(--boss)">
-<a href="slides/esi-s07.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/tiny-tank.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 7</span> งานรวมใหญ่: IoT App ตัวแรก</h3>
-<p class="ch"><b class="dev">งานรวม</b> · รวม Eva Kit กับ reTerminal เป็นแอปของตัวเอง · สาธิต 3 นาทีและแก้สด 1 จุด · Ideate</p>
+<article class="card" id="s07" style="--c:var(--ret)">
+<a href="slides/esi-s07.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/modbus-tank-pump.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 7</span> Modbus TCP และสาย Eva Kit ถึง reTerminal</h3>
+<p class="ch"><b class="dev">reTerminal</b> · reTerminal คุยกับ PLC ด้วย Modbus TCP · Eva Kit ส่งค่าให้ reTerminal ทาง MQTT</p>
 <div class="btns">
 <a class="btn" href="slides/esi-s07.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-boss-first-iot-app/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+</div>
+<div class="exs">
+<a class="ex" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><code>eva_field_node.py</code><span>Eva Kit วัดค่าแล้วส่งให้จอหน้างาน</span></a>
+<a class="ex" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><code>reterminal_panel.py</code><span>reTerminal ฟังค่าจาก Eva Kit แล้วเตือนคนหน้างาน</span></a>
 </div>
 </article>
-</div>
-<div class="phase"><h3>ช่วงที่ 2 · ลงมือจริง</h3><p>คาบ 8–14 สร้าง MVP บนหน้างานจำลอง</p></div>
-<div class="grid">
-<article class="card" id="s08" style="--c:var(--scene)">
-<a href="slides/esi-s08.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-industry-scene-basic.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 8</span> เป็นผู้ใช้ BENTO Scene</h3>
-<p class="ch"><b class="dev">BENTO Scene</b> · เปิดหน้างานจำลองของสายตัวเอง · จับคู่ reTerminal กับ Scene จนป้ายขึ้น LIVE · Empathize อีกรอบ</p>
+<article class="card is-boss" id="s08" style="--c:var(--boss)">
+<a href="slides/esi-s08.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/tiny-tank.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 8</span> งานรวมใหญ่: IoT App ตัวแรก</h3>
+<p class="ch"><b class="dev">งานรวม</b> · รวม Eva Kit กับ reTerminal เป็นแอปของตัวเอง · สาธิต 3 นาทีและแก้สด 1 จุด · Ideate</p>
 <div class="btns">
 <a class="btn" href="slides/esi-s08.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s08-scene-user/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s08-boss-first-iot-app/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
 </div>
 </article>
+</div>
+<div class="phase"><h3>ช่วงที่ 2 · ลงมือจริง</h3><p>คาบ 9–15 สร้าง MVP บนหน้างานจำลอง</p></div>
+<div class="grid">
 <article class="card" id="s09" style="--c:var(--scene)">
-<a href="slides/esi-s09.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-machine-control-scene-mid.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 9</span> ภารกิจของหน้างาน</h3>
-<p class="ch"><b class="dev">BENTO Scene</b> · ภารกิจที่ Scene ตัดสินผลเอง · ปรับจอ Smart HMI ให้คนหน้างานใช้ได้จริง</p>
+<a href="slides/esi-s09.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-industry-scene-basic.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 9</span> เป็นผู้ใช้ BENTO Scene</h3>
+<p class="ch"><b class="dev">BENTO Scene</b> · เปิดหน้างานจำลองของสายตัวเอง · จับคู่ reTerminal กับ Scene จนป้ายขึ้น LIVE · Empathize อีกรอบ</p>
 <div class="btns">
 <a class="btn" href="slides/esi-s09.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s09-scene-missions/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s09-scene-user/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
 </div>
 </article>
 <article class="card" id="s10" style="--c:var(--scene)">
-<a href="slides/esi-s10.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-datacenter-scene-mid.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 10</span> เอา IoT App เข้า Scene</h3>
-<p class="ch"><b class="dev">BENTO Scene</b> · Eva Kit, reTerminal และ Scene ทำงานพร้อมกัน ได้ต้นแบบ v0 · Prototype</p>
+<a href="slides/esi-s10.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-machine-control-scene-mid.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 10</span> ภารกิจของหน้างาน</h3>
+<p class="ch"><b class="dev">BENTO Scene</b> · ภารกิจที่ Scene ตัดสินผลเอง · ปรับจอ Smart HMI ให้คนหน้างานใช้ได้จริง</p>
 <div class="btns">
 <a class="btn" href="slides/esi-s10.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
-</div>
-<div class="exs">
-<a class="ex" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-integration/examples/s10_eva_field_node.py" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><code>s10_eva_field_node.py</code><span>Eva Kit เป็นอุปกรณ์หน้างานของ Scene พร้อมรับคำสั่งที่ตรวจแล้ว</span></a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s10-scene-missions/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
 </div>
 </article>
-<article class="card" id="s11" style="--c:var(--app)">
-<a href="slides/esi-s11.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/course/app-trio.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 11</span> Mobile App ฝั่งผู้จัดการ</h3>
-<p class="ch"><b class="dev">Mobile App</b> · เว็บแอปบนมือถือที่ทำเอง · ดูค่าจริงจากหน้างาน · คำสั่งที่ปลอดภัย 1 คำสั่ง</p>
+<article class="card" id="s11" style="--c:var(--scene)">
+<a href="slides/esi-s11.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-datacenter-scene-mid.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 11</span> เอา IoT App เข้า Scene</h3>
+<p class="ch"><b class="dev">BENTO Scene</b> · Eva Kit, reTerminal และ Scene ทำงานพร้อมกัน ได้ต้นแบบ v0 · Prototype</p>
 <div class="btns">
 <a class="btn" href="slides/esi-s11.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-mobile-app/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
 </div>
 <div class="exs">
-<a class="ex" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/tree/main/sessions/s11-mobile-app/app-template/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><code>app-template/</code><span>แม่แบบแอป: index.html, app.js, style.css</span></a>
+<a class="ex" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><code>s11_eva_field_node.py</code><span>Eva Kit เป็นอุปกรณ์หน้างานของ Scene พร้อมรับคำสั่งที่ตรวจแล้ว</span></a>
 </div>
 </article>
 <article class="card" id="s12" style="--c:var(--app)">
-<a href="slides/esi-s12.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-logistics-scene-basic.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 12</span> สปรินต์ MVP และให้ผู้ใช้ลอง</h3>
-<p class="ch"><b class="dev">Mobile App</b> · ทำ MVP ให้ครบระดับ 1 · ให้คนจริงลองใช้ตามสคริปต์ · Test</p>
+<a href="slides/esi-s12.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/course/app-trio.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 12</span> Mobile App ฝั่งผู้จัดการ</h3>
+<p class="ch"><b class="dev">Mobile App</b> · เว็บแอปบนมือถือที่ทำเอง · ดูค่าจริงจากหน้างาน · คำสั่งที่ปลอดภัย 1 คำสั่ง</p>
 <div class="btns">
 <a class="btn" href="slides/esi-s12.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s12-mvp-sprint/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s12-mobile-app/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+</div>
+<div class="exs">
+<a class="ex" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/tree/main/sessions/s12-mobile-app/app-template/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><code>app-template/</code><span>แม่แบบแอป: index.html, app.js, style.css</span></a>
 </div>
 </article>
-<article class="card" id="s13" style="--c:var(--eva)">
-<a href="slides/esi-s13.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 13</span> เสถียร ปลอดภัย ซ้อมสาธิต</h3>
-<p class="ch"><b class="dev">Eva Kit</b> · ต่อใหม่เองเมื่อหลุด · heartbeat · จอยังใช้ได้ตอนเน็ตหลุด · MQTTs และสิทธิ์ · ตรวจจอ 13 ข้อ</p>
+<article class="card" id="s13" style="--c:var(--app)">
+<a href="slides/esi-s13.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-logistics-scene-basic.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 13</span> สปรินต์ MVP และให้ผู้ใช้ลอง</h3>
+<p class="ch"><b class="dev">Mobile App</b> · ทำ MVP ให้ครบระดับ 1 · ให้คนจริงลองใช้ตามสคริปต์ · Test</p>
 <div class="btns">
 <a class="btn" href="slides/esi-s13.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s13-hardening/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s13-mvp-sprint/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
 </div>
 </article>
-<article class="card is-boss" id="s14" style="--c:var(--boss)">
-<a href="slides/esi-s14.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/course/s00-thumb.webp" alt="" loading="lazy" width="640" height="360"></a>
-<h3 class="ct"><span class="no">คาบ 14</span> Demo Day</h3>
-<p class="ch"><b class="dev">งานรวม</b> · สาธิต MVP 5 นาที · อธิบายได้ทุกชิ้น · แก้สดได้</p>
+<article class="card" id="s14" style="--c:var(--eva)">
+<a href="slides/esi-s14.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 14</span> เสถียร ปลอดภัย ซ้อมสาธิต</h3>
+<p class="ch"><b class="dev">Eva Kit</b> · ต่อใหม่เองเมื่อหลุด · heartbeat · จอยังใช้ได้ตอนเน็ตหลุด · MQTTs และสิทธิ์ · ตรวจจอ 13 ข้อ</p>
 <div class="btns">
 <a class="btn" href="slides/esi-s14.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
-<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s14-demo-day/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s14-hardening/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+</div>
+</article>
+<article class="card is-boss" id="s15" style="--c:var(--boss)">
+<a href="slides/esi-s15.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/course/s00-thumb.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 15</span> Demo Day</h3>
+<p class="ch"><b class="dev">งานรวม</b> · สาธิต MVP 5 นาที · อธิบายได้ทุกชิ้น · แก้สดได้</p>
+<div class="btns">
+<a class="btn" href="slides/esi-s15.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s15-demo-day/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
 </div>
 </article>
 </div>
@@ -386,13 +386,13 @@ svg{flex:none}
 <section class="block"><h2>Mobile App ของผู้จัดการ</h2>
 <div class="card appsec" style="--c:var(--app)">
 <figure class="trio"><img src="slides/img/course/app-trio.webp" alt="แม่แบบแอปบนมือถือสามจอ: ธีมเกษตรแบบถังค่าปกติ ธีมดูแลผู้สูงอายุแบบหน้าปัดขึ้นแถบแดงอันตราย และธีมห้องเย็นที่บอร์ดตอบรับคำสั่งรับทราบแล้ว" loading="lazy" width="1600" height="900"><figcaption>ซ้ายไปขวา: ค่าปกติ · อันตราย · บอร์ดรับคำสั่งแล้ว (โหมดทดลอง ค่าในภาพเป็นข้อมูลจำลอง)</figcaption></figure>
-<div class="appsec-text"><p class="ch">แอปแต่ละคนเริ่มจากแม่แบบของคาบ 11 เปิดบนมือถือได้ ดูค่าจากหน้างาน และส่งคำสั่งรับทราบได้ 1 คำสั่งจากแอปบนโน้ตบุ๊ก Scene (มือถือทางสะพานอ่านอย่างเดียว) แอปถามยืนยันก่อนส่งและรอให้บอร์ดตอบทุกครั้ง โหมดทดลองไม่ต่อเน็ตและใช้ข้อมูลจำลอง</p>
+<div class="appsec-text"><p class="ch">แอปแต่ละคนเริ่มจากแม่แบบของคาบ 12 เปิดบนมือถือได้ ดูค่าจากหน้างาน และส่งคำสั่งรับทราบได้ 1 คำสั่งจากแอปบนโน้ตบุ๊ก Scene (มือถือทางสะพานอ่านอย่างเดียว) แอปถามยืนยันก่อนส่งและรอให้บอร์ดตอบทุกครั้ง โหมดทดลองไม่ต่อเน็ตและใช้ข้อมูลจำลอง</p>
 <ul class="ticks">
 <li><b>ภาพที่ขยับตามค่าจริง</b>หน้าปัดครึ่งวงหรือถัง พร้อมแถบเกณฑ์ เลือกที่ <code>VISUAL</code></li>
 <li><b>สีของหน้างานเรา</b>เกษตร โรงงาน ดูแลผู้สูงอายุ ห้องเย็น เลือกที่ <code>THEME</code> ใช้ได้ทั้งจอสว่างและจอมืด</li>
 <li><b>บอกความจริงกับผู้จัดการ</b>ป้ายบอกว่าต่อ broker อยู่ไหม บอร์ดเงียบมากี่วินาที และคำสั่งถึงบอร์ดจริงหรือยัง</li>
 </ul>
-<div class="btns"><a class="btn" href="sessions/s11-mobile-app/app-template/index.html?mode=demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2.5h4.5V7M13.5 2.5 7.5 8.5"/></svg>เปิดแม่แบบ (โหมดทดลอง)</a><a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/tree/main/sessions/s11-mobile-app/app-template" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>ดูโค้ดแม่แบบ</a><a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-mobile-app/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงานคาบ 11</a></div>
+<div class="btns"><a class="btn" href="sessions/s12-mobile-app/app-template/index.html?mode=demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2.5h4.5V7M13.5 2.5 7.5 8.5"/></svg>เปิดแม่แบบ (โหมดทดลอง)</a><a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/tree/main/sessions/s12-mobile-app/app-template" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>ดูโค้ดแม่แบบ</a><a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s12-mobile-app/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงานคาบ 12</a></div>
 </div></div>
 </section>
 
@@ -404,7 +404,7 @@ svg{flex:none}
 <a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/DEVKIT_th.md" target="_blank" rel="noopener"><b>เส้นทาง TESAIoT Dev Kit</b><span>เรียนทุกคาบด้วย Dev Kit แทน Eva Kit ตัวอย่างที่ต้องสลับ และของที่ Dev Kit เพิ่มให้</span></a>
 <a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/project/MVP_BRIEF_th.md" target="_blank" rel="noopener"><b>โจทย์ MVP</b><span>ระดับ 1 ถึง 3 และลำดับการสาธิต</span></a>
 <a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/project/DEMO_DAY_SCORESHEET_th.md" target="_blank" rel="noopener"><b>ใบให้คะแนน Demo Day</b><span>เกณฑ์ที่กรรมการใช้</span></a>
-<a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/project/USER_TEST_SCRIPT_th.md" target="_blank" rel="noopener"><b>สคริปต์ทดสอบกับผู้ใช้</b><span>ใช้ในคาบ 12</span></a>
+<a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/project/USER_TEST_SCRIPT_th.md" target="_blank" rel="noopener"><b>สคริปต์ทดสอบกับผู้ใช้</b><span>ใช้ในคาบ 13</span></a>
 </div>
 </section>
 

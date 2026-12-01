@@ -1,6 +1,6 @@
 # Embedded Systems Integration
 
-### หลักสูตร 14 คาบ · Eva Kit + reTerminal + BENTO Scene
+### หลักสูตร 15 คาบ · Eva Kit + reTerminal + BENTO Scene
 
 ระบบสมองกลฝังตัวในหน้างานจริงมีหลายชิ้นทำงานร่วมกัน มีอุปกรณ์หน้างานที่วัดค่าและตัดสินใจ มีจอที่คนหน้างานใช้สั่งงาน มีระบบของโรงงาน ฟาร์ม หรือโรงพยาบาลที่ต้องรับส่งข้อมูลด้วย และมีแอปให้ผู้จัดการเปิดดูจากที่ไหนก็ได้
 
@@ -27,38 +27,38 @@
 3. **Eva Kit** อุปกรณ์หน้างาน (เซนเซอร์ · Edge AI) ส่งค่าให้ reTerminal และ Scene ทาง MQTT หรือ MQTTs
 4. **Mobile App** ฝั่งผู้จัดการ เว็บแอปที่ผู้เรียนทำเอง ต่อ broker ทาง WebSocket ดูค่าบนมือถือได้ และส่งคำสั่งรับทราบได้ 1 คำสั่งจากแอปบนโน้ตบุ๊ก Scene (มือถือทางสะพานอ่านอย่างเดียว)
 
-คาบ 4–7 บอร์ดคุยกันผ่าน broker สาธารณะ `broker.hivemq.com` (ใครก็อ่านได้ ส่งแต่ค่าทดสอบ) ยกเว้นงานรวม MQTTs คาบ 4 ที่ส่งเข้า Scene บนโน้ตบุ๊กของตัวเอง · ตั้งแต่คาบ 8 ใช้ broker ของ BENTO Scene ในวงแลนของห้อง
+คาบ 5–8 บอร์ดคุยกันผ่าน broker สาธารณะ `broker.hivemq.com` (ใครก็อ่านได้ ส่งแต่ค่าทดสอบ) ยกเว้นงานรวม MQTTs คาบ 5 ที่ส่งเข้า Scene บนโน้ตบุ๊กของตัวเอง · ตั้งแต่คาบ 9 ใช้ broker ของ BENTO Scene ในวงแลนของห้อง
 
 ผู้เรียนทุกคนได้ **Eva Kit 1 ชุด และ reTerminal 1 ชุด** ของตัวเอง และรัน BENTO Scene บนโน้ตบุ๊กของตัวเอง
 
 ใช้ **TESAIoT Dev Kit** แทน Eva Kit ได้ทุกคาบ ดูว่าคาบไหนเปิดตัวอย่างตัวไหนแทนใน [เส้นทาง Dev Kit](tracks/DEVKIT_th.md)
 
-## เส้นทาง 14 คาบ
+## เส้นทาง 15 คาบ
 
-### ช่วงที่ 1 · ค่ายฝึก (คาบ 0–7)
+### ช่วงที่ 1 · ค่ายฝึก (คาบ 1–8)
 
 | คาบ | หัวข้อ | งานรวม | Design Thinking |
 |---|---|---|---|
-| [0](sessions/s00-foundation/) | ปูพื้นก่อนลงมือ: วงจรแรกด้วย BENTO Scene + BENTO Emulator บนโน้ตบุ๊ก เติมโค้ดให้บอร์ดสั่งปั๊มเอง แล้วส่งลง Eva Kit (สัปดาห์แรก 3 ชั่วโมง) | โปรแกรมเดียวกันบน Eva Kit | |
-| [1](sessions/s01-kickoff/) | เปิดสนาม: แกะกล่อง Eva Kit + reTerminal และภาพใหญ่ 4 ชิ้น | จอแรกบนบอร์ดของตัวเอง | Empathize |
-| [2](sessions/s02-eva-sense/) | Eva Kit 1: MicroPython, เซนเซอร์, จังหวะเวลา | อ่าน → ตัดสิน → ลงมือ บนบอร์ด | |
-| [3](sessions/s03-eva-edge-ai/) | Eva Kit 2: Edge AI บนบอร์ด | AI ที่ตอบว่า "ไม่แน่ใจ" ได้ | |
-| [4](sessions/s04-mqtt-mqtts/) | ส่งข้อมูล: MQTT → MQTTs | Eva Kit ส่งค่าจริงแบบเข้ารหัส | Define |
-| [5](sessions/s05-reterminal-hmi/) | reTerminal + Smart HMI + Ambient + HMI Studio | จอ HMI ของตัวเอง | |
-| [6](sessions/s06-modbus-link/) | Modbus TCP บน reTerminal + เชื่อม Eva Kit → reTerminal | reTerminal แสดงค่าจาก Eva Kit และ PLC | |
-| [7](sessions/s07-boss-first-iot-app/) | งานรวมใหญ่: IoT App ตัวแรกของฉัน | สาธิตปิดช่วงที่ 1 | Ideate |
+| [0](sessions/s01-foundation/) | ปูพื้นก่อนลงมือ: วงจรแรกด้วย BENTO Scene + BENTO Emulator บนโน้ตบุ๊ก เติมโค้ดให้บอร์ดสั่งปั๊มเอง แล้วส่งลง Eva Kit (สัปดาห์แรก 3 ชั่วโมง) | โปรแกรมเดียวกันบน Eva Kit | |
+| [1](sessions/s02-kickoff/) | เปิดสนาม: แกะกล่อง Eva Kit + reTerminal และภาพใหญ่ 4 ชิ้น | จอแรกบนบอร์ดของตัวเอง | Empathize |
+| [2](sessions/s03-eva-sense/) | Eva Kit 1: MicroPython, เซนเซอร์, จังหวะเวลา | อ่าน → ตัดสิน → ลงมือ บนบอร์ด | |
+| [3](sessions/s04-eva-edge-ai/) | Eva Kit 2: Edge AI บนบอร์ด | AI ที่ตอบว่า "ไม่แน่ใจ" ได้ | |
+| [4](sessions/s05-mqtt-mqtts/) | ส่งข้อมูล: MQTT → MQTTs | Eva Kit ส่งค่าจริงแบบเข้ารหัส | Define |
+| [5](sessions/s06-reterminal-hmi/) | reTerminal + Smart HMI + Ambient + HMI Studio | จอ HMI ของตัวเอง | |
+| [6](sessions/s07-modbus-link/) | Modbus TCP บน reTerminal + เชื่อม Eva Kit → reTerminal | reTerminal แสดงค่าจาก Eva Kit และ PLC | |
+| [7](sessions/s08-boss-first-iot-app/) | งานรวมใหญ่: IoT App ตัวแรกของฉัน | สาธิตปิดช่วงที่ 1 | Ideate |
 
-### ช่วงที่ 2 · ลงมือจริง (คาบ 8–14)
+### ช่วงที่ 2 · ลงมือจริง (คาบ 9–15)
 
 | คาบ | หัวข้อ | Design Thinking |
 |---|---|---|
-| [8](sessions/s08-scene-user/) | เป็นผู้ใช้ BENTO Scene: จับคู่บอร์ด เล่นสายอุตสาหกรรมของตัวเอง | Empathize อีกรอบจากหน้างาน |
-| [9](sessions/s09-scene-missions/) | ภารกิจ Scene และปรับ Smart HMI ของหน้างาน | |
-| [10](sessions/s10-scene-integration/) | เอา IoT App ของตัวเองเข้า Scene → ต้นแบบ v0 | Prototype |
-| [11](sessions/s11-mobile-app/) | Mobile App ฝั่งผู้จัดการ | |
-| [12](sessions/s12-mvp-sprint/) | สปรินต์ MVP + ให้ผู้ใช้ลอง | Test |
-| [13](sessions/s13-hardening/) | ทำให้เสถียรและปลอดภัย + ซ้อมสาธิต | |
-| [14](sessions/s14-demo-day/) | Demo Day | |
+| [8](sessions/s09-scene-user/) | เป็นผู้ใช้ BENTO Scene: จับคู่บอร์ด เล่นสายอุตสาหกรรมของตัวเอง | Empathize อีกรอบจากหน้างาน |
+| [9](sessions/s10-scene-missions/) | ภารกิจ Scene และปรับ Smart HMI ของหน้างาน | |
+| [10](sessions/s11-scene-integration/) | เอา IoT App ของตัวเองเข้า Scene → ต้นแบบ v0 | Prototype |
+| [11](sessions/s12-mobile-app/) | Mobile App ฝั่งผู้จัดการ | |
+| [12](sessions/s13-mvp-sprint/) | สปรินต์ MVP + ให้ผู้ใช้ลอง | Test |
+| [13](sessions/s14-hardening/) | ทำให้เสถียรและปลอดภัย + ซ้อมสาธิต | |
+| [14](sessions/s15-demo-day/) | Demo Day | |
 
 สายอุตสาหกรรมให้เลือกอยู่ใน [tracks/](tracks/README_th.md) · โจทย์ MVP อยู่ใน [project/](project/MVP_BRIEF_th.md)
 
@@ -68,13 +68,13 @@
 2. กดชื่อตัวอย่างในใบงาน (ทุกชื่อเป็นลิงก์) BENTO IDE ขึ้นหน้าต่างตัวอย่าง ให้กด **Open in Python** ถ้าเป็นครั้งแรกในเบราว์เซอร์นี้ IDE ให้เลือกบอร์ด Eva Kit คือการ์ด **PSoC Edge Eval Kit** (TESAIoT Dev Kit ที่ถูกเน้นไว้เป็นค่าแรกเลือกเฉพาะคนที่ใช้ Dev Kit) บางตัวค้นในช่องค้นหาของ **Examples** ไม่เจอ แต่เปิดผ่านลิงก์ได้เสมอ
 3. ยังไม่มีบอร์ดอยู่ใกล้มือ? กด **▶ Run on Emulator** ที่แถบบนของ BENTO IDE ลองใน BENTO Emulator ก่อน
 4. ต่อบอร์ดแล้วกด **Program to Device**
-5. ติดตั้ง **BENTO Scene** บนโน้ตบุ๊กจากไฟล์ที่อาจารย์แจก ก่อนคาบ 0 ถ้าทำได้ (คาบ 0 ใช้ Scene ทุกกิจกรรม) อย่างช้าก่อนคาบ 4
+5. ติดตั้ง **BENTO Scene** บนโน้ตบุ๊กจากไฟล์ที่อาจารย์แจก ก่อนคาบ 1 ถ้าทำได้ (คาบ 1 ใช้ Scene ทุกกิจกรรม) อย่างช้าก่อนคาบ 5
 
 ## ในรีโปนี้มีอะไร
 
 | โฟลเดอร์ | เนื้อหา |
 |---|---|
-| [`sessions/`](sessions/) | ใบงาน 14 คาบ แต่ละคาบมีกิจกรรม ตัวอย่าง และคลิปประจำสัปดาห์ |
+| [`sessions/`](sessions/) | ใบงาน 15 คาบ แต่ละคาบมีกิจกรรม ตัวอย่าง และคลิปประจำสัปดาห์ |
 | [`slides/`](slides/) | สไลด์ประกอบแต่ละคาบ (เปิดไฟล์ `.html` ได้เลย) |
 | [`clips/`](clips/README_th.md) | คลิปสองแบบ สิ่งที่ทุกคลิปต้องมี และวิธีสุ่มหัวข้อ |
 | [`design-thinking/`](design-thinking/) | ใบงาน Design Thinking 5 ขั้น |

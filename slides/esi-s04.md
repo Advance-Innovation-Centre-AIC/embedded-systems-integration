@@ -3,8 +3,8 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s04)"
-title: "คาบ 04 Eva Kit ส่งข้อมูลออกเน็ต · Embedded Systems Integration"
+header: "[หน้าหลักคอร์ส](../index.html#s03)"
+title: "คาบ 04 Edge AI บน Eva Kit · Embedded Systems Integration"
 ---
 
 <!-- fit-css -->
@@ -146,25 +146,24 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 <!-- _class: cover -->
 <!-- _paginate: false -->
 
-![bg right:44% vertical contain](img/ex/aiot-s10-03-connect-and-publish.webp)
-![bg contain](img/guide/tls_status.webp)
+![bg right:42% contain](img/ex/hmi-ai-cough-monitor.webp)
 
-# คาบ 04 Eva Kit ส่งข้อมูลออกเน็ต
+# คาบ 04 Edge AI บน Eva Kit
 
-## Wi-Fi → MQTT → MQTTs
+## โมเดลเสียงและท่าทางในบอร์ด ที่ตอบได้ว่า "ไม่แน่ใจ"
 
-> **`publish()` คืน True ยังไม่แปลว่าถึง ต้องดูฝั่งรับด้วย**
+> **AI ต้องตอบได้ว่า "ไม่แน่ใจ"** และส่งออกจากบอร์ดแค่คลาสกับคะแนน
 
-Embedded Systems Integration · คาบ 4 / 14
+Embedded Systems Integration · คาบ 4 / 15
 
 ---
 
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอ Eva Kit ไล่ป้ายสามขั้น WiFi broker publish เป็นสีเขียว"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> Eva Kit ส่งค่าขึ้น broker.hivemq.com</figcaption></figure>
-<figure><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอเทียบจำนวนที่ publish บอกว่าส่ง กับที่วนกลับมาจริง"><figcaption style="font-size:.74em"><b>กิจกรรม 4</b> นับเองว่าบอกว่าส่งกี่ใบ กลับมาจริงกี่ใบ</figcaption></figure>
-<figure><img src="img/guide/tls_status.webp" alt="หน้าตั้งค่าความปลอดภัยของ BENTO Scene ตารางสถานะ TLS"><figcaption style="font-size:.74em"><b>งานรวม</b> Scene บนโน้ตบุ๊กเปิด TLS แล้วรับ Eva Kit ทางพอร์ตเข้ารหัส</figcaption></figure>
+<figure><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าฟังเสียงไอ สถานะไอ คะแนน 97% และตัวนับครั้ง"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> โมเดลในบอร์ดนับเสียงไอ ผลคือคลาส + คะแนน</figcaption></figure>
+<figure><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟควบคุมด้วยท่าทาง ไฟเปิด และท่าล่าสุดคือเขย่า"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> วาดวงเปิดไฟ เขย่าแล้วไม่ทำอะไร</figcaption></figure>
+<figure><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเฝ้าฟังเสียงเด็กร้อง ร้องมา 5 วินาที ยังไม่ถึง 20 วินาที"><figcaption style="font-size:.74em"><b>กิจกรรม 4 + งานรวม</b> ปรับ AI ให้หน้างานของเรา ตอบ ใช่ · ไม่แน่ใจ · ไม่ใช่</figcaption></figure>
 </div>
 
 <div class="timeline">
@@ -172,21 +171,20 @@ Embedded Systems Integration · คาบ 4 / 14
 <div style="flex:30;background:#8e24aa"><b>0:20</b>โค้ชสาธิต<br>ปูพื้น + ลองเล่น</div>
 <div style="flex:75;background:#2e7d32"><b>0:50</b>ลงมือ<br>กิจกรรม 1 → 4</div>
 <div style="flex:10;background:#ff9f1c"><b>2:05</b>พัก</div>
-<div style="flex:25;background:#c62828"><b>2:15</b>งานรวม<br>MQTTs</div>
-<div style="flex:10;background:#f9a825"><b>2:40</b>DT<br>Define</div>
-<div style="flex:10;background:#37474f"><b>2:50</b>สรุปท้ายคาบ</div>
+<div style="flex:30;background:#c62828"><b>2:15</b>งานรวม<br>ประตูสามทาง</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>สรุปท้ายคาบ</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene · ใบงาน sessions/s04-mqtt-mqtts/README.md</div>
+<div class="credit">ภาพจาก BENTO Emulator · ใบงาน sessions/s04-eva-edge-ai/README.md</div>
 
 ---
 
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> ไฟล์นี้ไม่ต่อเน็ต</figcaption></figure>
-<figure><img src="img/guide/fnd_pubsub_th.svg" alt="แผนผัง publish และ subscribe ผ่านโบรกเกอร์" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า 6 "broker ส่งต่อตามชื่อ topic" หน้าเดียวพอ แล้วค่อยลงมือ</figcaption></figure>
-<figure><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอผลลัพธ์ บอกว่าส่ง 10 กลับมาจริง 10"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: บอกว่าส่ง 10 ใบ กลับมาจริง 10 ใบ</figcaption></figure>
+<figure><img src="img/course/s03-cough-emulator.webp" alt="BENTO IDE รัน hmi-ai-cough-monitor บน PSoC Edge Eval Kit ใน BENTO Emulator พร้อมแผง EDGE AI จำลอง"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
+<figure><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px;background:#fff;border:1px solid #cfd8dc;border-radius:8px" role="img" aria-label="ภาพย่อประตูความมั่นใจ ใช่ ไม่แน่ใจ ไม่ใช่"><path d="M20 70 H230 M20 140 H230" stroke-width="3" stroke-dasharray="8 6" fill="none" stroke="#90a4ae"/><g font-size="14" fill="#546e7a"><text x="24" y="62">confirm × K ครั้ง</text><text x="24" y="132">enter</text></g><rect x="40" y="150" width="30" height="70" rx="4" fill="#b0bec5"/><rect x="90" y="100" width="30" height="120" rx="4" fill="#ffa726"/><rect x="140" y="50" width="30" height="170" rx="4" fill="#43a047"/><rect x="190" y="40" width="30" height="180" rx="4" fill="#43a047"/><g font-size="20" font-weight="700" text-anchor="middle"><rect x="255" y="30" width="130" height="46" rx="23" fill="#e53935"/><text x="320" y="60" fill="#fff">ใช่</text><rect x="255" y="96" width="130" height="46" rx="23" fill="#fff" stroke="#fb8c00" stroke-width="3"/><text x="320" y="126" fill="#e65100">ไม่แน่ใจ</text><rect x="255" y="162" width="130" height="46" rx="23" fill="#fff" stroke="#43a047" stroke-width="3"/><text x="320" y="192" fill="#2e7d32">ไม่ใช่</text></g></svg><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ประตูความมั่นใจ" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
+<figure><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าฟังเสียงไอ"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ถามตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
 </div>
 
 <div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
@@ -195,359 +193,476 @@ Embedded Systems Integration · คาบ 4 / 14
 
 ---
 
-## ทำไมต้องสนใจ: กราฟที่หายไปครึ่งคืน
+## ทำไมต้องสนใจ: ห้องพักผู้สูงอายุตอนตีสอง
+
+<div class="cols">
+<div class="c55">
+<div class="shot"><img src="img/ex/hmi-elder-care-scene-mid.webp" alt="จอเฝ้าระวังบ้านพัก มีแถว Edge AI ตรวจการล้ม เตือนเชือกดึง และตู้เย็นยา"></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid" target="_blank">hmi-elder-care-scene-mid</a> แถว Edge AI อยู่กลางจอหน้างาน</div>
+</div>
+<div>
+
+<div class="anim-in">
+<p>ผู้ดูแล 1 คน ฟังเสียงไอทุกห้องพร้อมกันไม่ได้</p>
+<p>อัดเสียงส่งขึ้นเน็ต ข้อมูลสุขภาพส่วนบุคคล (PDPA) หลุดได้</p>
+<p>AI ฟังในบอร์ด แล้วส่งออกแค่ "ไอ 82%"</p>
+<p>แต่ถ้าเตือนผิดทุกคืน ผู้ดูแลจะปิดเสียงทิ้ง</p>
+</div>
+
+<div class="think">AI ที่ไม่เคยตอบว่าไม่แน่ใจ กับ AI ที่บอกว่า <b>ไม่แน่ใจ ให้คนไปดู</b> คนหน้างานจะไว้ใจตัวไหนมากกว่า</div>
+
+</div>
+</div>
+
+<div class="no">ตัวอย่างวันนี้เป็นสาธิตการสอน ไม่ใช่อุปกรณ์การแพทย์ (หัวไฟล์ทุกแถวเขียนไว้)</div>
+
+---
+
+## Edge AI: ตัดสินที่บอร์ด ไม่ส่งข้อมูลดิบขึ้นเน็ต
 
 <div class="fig">
-<svg viewBox="0 0 1000 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="กราฟอุณหภูมิห้องเย็นที่ขาดหายไปสามชั่วโมง ทั้งที่รายงานว่าส่งสำเร็จ 100 เปอร์เซ็นต์">
-<rect x="585" y="34" width="225" height="166" fill="#ffebee"/>
-<text x="697" y="66" font-size="21" font-weight="700" fill="#c62828" text-anchor="middle">หายไป 3 ชั่วโมง</text>
-<polyline points="60,137 75,137 90,139 105,143 120,146 135,146 150,142 165,137 180,131 195,128 210,127 225,126 240,124 255,119 270,112 285,107 300,105 315,106 330,109 345,111 360,112 375,110 390,110 405,113 420,118 435,126 450,131 465,135 480,135 495,135 510,136 525,140 540,144 555,147 570,146 585,141" fill="none" stroke="#1e88e5" stroke-width="4"/>
-<polyline points="810,108 825,108 840,112 855,119 870,126 885,130 900,132 915,132 930,133 945,136 960,141" fill="none" stroke="#1e88e5" stroke-width="4"/>
-<line x1="60" y1="200" x2="960" y2="200" stroke="#90a4ae" stroke-width="2"/>
-<g font-size="16" fill="#546e7a" text-anchor="middle"><text x="60" y="226">18:00</text><text x="285" y="226">21:00</text><text x="510" y="226">00:00</text><text x="735" y="226">03:00</text><text x="960" y="226">06:00</text></g>
-<rect x="70" y="10" width="310" height="44" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
-<text x="225" y="40" font-size="21" font-weight="700" fill="#2e7d32" text-anchor="middle">รายงาน: ส่งสำเร็จ 100%</text>
-<text x="70" y="84" font-size="16" fill="#546e7a">อุณหภูมิห้องเย็น ส่งทุก 5 วินาที</text>
+<svg viewBox="0 0 1000 260" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="เสียงจากไมค์เข้าโมเดลในบอร์ด ผ่านประตูความมั่นใจ แล้วออกจากบอร์ดได้เฉพาะคลาสกับคะแนน เสียงดิบถูกกันไว้">
+<rect x="150" y="20" width="500" height="190" rx="18" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/>
+<text x="170" y="50" font-size="19" font-weight="700" fill="#1565c0">ในบอร์ด Eva Kit</text>
+<line x1="650" y1="14" x2="650" y2="216" stroke="#1e88e5" stroke-width="6"/>
+<g font-size="17" text-anchor="middle"><rect x="190" y="80" width="170" height="90" rx="12" fill="#fff" stroke="#8e24aa" stroke-width="3"/><text x="275" y="118" font-weight="700" fill="#6a1b9a">โมเดล AI</text><text x="275" y="146" fill="#37474f">edge_ai</text><rect x="420" y="80" width="190" height="90" rx="12" fill="#fff" stroke="#f5a623" stroke-width="3"/><text x="515" y="118" font-weight="700" fill="#e65100">ประตูความมั่นใจ</text><text x="515" y="146" fill="#37474f">K ใน N</text></g>
+<g transform="translate(70 125)"><rect x="-16" y="-40" width="32" height="56" rx="16" fill="#546e7a"/><path d="M-26 0 a26 26 0 0 0 52 0 M0 26 V44 M-16 44 H16" fill="none" stroke="#546e7a" stroke-width="5"/></g>
+<text x="70" y="200" font-size="15" fill="#37474f" text-anchor="middle">ไมค์ / IMU</text>
+<rect x="710" y="70" width="270" height="110" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<text x="845" y="105" font-size="18" font-weight="700" fill="#1b5e20" text-anchor="middle">ออกจากบอร์ดได้</text><text x="845" y="135" font-size="16" fill="#263238" text-anchor="middle">คลาส + คะแนน + ตัวนับ</text>
+<g opacity="0"><path d="M-30 0 q7.5 -18 15 0 t15 0 t15 0 t15 0" fill="none" stroke="#1e88e5" stroke-width="4"/><animateMotion dur="8s" repeatCount="indefinite" path="M100 125 H230" keyPoints="0;0;1;1" keyTimes="0;0.05;0.25;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.04;0.05;0.25;0.27;1"/></g>
+<g opacity="0"><path d="M-30 0 q7.5 -18 15 0 t15 0 t15 0 t15 0" fill="none" stroke="#1e88e5" stroke-width="4"/><animateMotion dur="8s" repeatCount="indefinite" path="M360 195 H640" keyPoints="0;0;1;1" keyTimes="0;0.30;0.48;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.29;0.30;0.48;0.60;1"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.48;0.49;0.70;0.72"/><g stroke="#c62828" stroke-width="6"><path d="M636 181 l28 28 M664 181 l-28 28"/></g><text x="650" y="240" font-size="15" font-weight="700" fill="#c62828" text-anchor="middle">เสียงดิบไม่ออก</text></g>
+<g opacity="0"><rect x="-48" y="-17" width="96" height="34" rx="17" fill="#fff" stroke="#2e7d32" stroke-width="3"/><text y="6" font-size="16" font-weight="700" fill="#1b5e20" text-anchor="middle">ไอ 82%</text><animateMotion dur="8s" repeatCount="indefinite" path="M515 60 H845" keyPoints="0;0;1;1" keyTimes="0;0.55;0.85;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.54;0.55;0.97;1"/></g>
+<text x="20" y="250" font-size="16" fill="#263238">วันนี้ SCENE_IP ว่าง จึงไม่มีอะไรออกจากบอร์ดเลย · คาบ 9 ต่อ Scene แล้วจะออกเฉพาะกล่องเขียว</text>
 </svg>
 </div>
 
-<div class="think">
+เสียงจากไมค์และค่า IMU ดิบอยู่ในบอร์ดเท่านั้น สิ่งที่ออกได้คือคำตอบที่ผ่านประตูแล้ว
 
-โค้ดนับ True จาก `publish()` ซึ่งนับแค่ว่าส่งออกจากบอร์ด ไม่ได้นับว่าถึงปลายทาง และทุกใบวิ่งบนพอร์ตธรรมดา ใครในวง Wi-Fi ก็อ่านได้ วันนี้เราจะแก้ทั้งสองเรื่อง
-
-</div>
-
-<div class="credit">เรื่องเล่าจากหัวไฟล์ <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank">aiot-s10-06-sent-is-not-delivered</a></div>
+<div class="credit">แนวคิดจากคู่มือ BENTO Scene ภาค Secure Edge AI · ส่วน SECURITY บนหัวไฟล์ <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a></div>
 
 ---
+
+<!-- video:Y1qwcPqxkp0 -->
+## ดูวิดีโอ · What is TinyML?
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/Y1qwcPqxkp0" title="What is TinyML?" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>What is TinyML?</b><br>ช่อง Arm® · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=Y1qwcPqxkp0" target="_blank" rel="noopener">youtube.com/watch?v=Y1qwcPqxkp0</a></p>
+<p><b>ดูอะไร:</b> ดูว่าโมเดลเล็กพอจะรันบนไมโครคอนโทรลเลอร์ และตัดสินใจได้โดยไม่ต้องส่งข้อมูลดิบขึ้นเน็ต</p>
+<p><b>ดูแล้วตอบ:</b> ทำไมการตัดสินที่บอร์ดจึงช่วยเรื่องความเป็นส่วนตัวในห้องผู้สูงอายุ</p>
+</div>
+</div>
+
+---
+
+<!-- /video:Y1qwcPqxkp0 -->
 
 <!-- _class: sec -->
 
 <div class="when">0:20 – 0:50 · โค้ชสาธิต + ลองเล่น</div>
 
-# ปูพื้นก่อนลงมือ: ห้าภาพที่ต้องมีในหัว
+# ปูพื้นก่อนลงมือ: สี่ภาพของการตัดสิน
 
 <div class="anim-in">
-<div class="flow"><b>broker<br>กับ topic</b><i>→</i><b>publish<br>subscribe</b><i>→</i><b>JSON<br>ในข้อความ</b><i>→</i><b>ส่งเมื่อเปลี่ยน<br>+ ส่งว่ายังอยู่</b><i>→</i><b>ท่อเปิด<br>ท่อปิดผนึก</b></div>
-<div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาทีบน BENTO Scene หรือ BENTO Emulator ยังไม่ต้องใช้บอร์ด</div>
-<p>แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 1, 2, 3, 8 และคอร์ส Smart Farm คาบพิเศษ</p>
+<div class="flow"><b>บันไดตัดสิน<br>6 ขั้น</b><i>→</i><b>กรอง<br>ก่อนตัดสิน</b><i>→</i><b>สามระดับ<br>+ ช่องว่าง</b><i>→</i><b>ประตู<br>ความมั่นใจ</b></div>
+<div class="lead">โค้ชเปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> บนบอร์ดจริง ชี้ส่วน SECURITY กับ <code>K, N</code> และ <code>DEF_TH</code> ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
+<p>แนวคิดจากคอร์ส Smart Farm คาบพิเศษ ส่วนที่ 2 ตัดสิน และคอร์ส Game Console คาบพิเศษ (ตัวควบคุมสามระดับ + ช่องว่าง)</p>
 </div>
 
 ---
 
-## broker ส่งต่อตามชื่อ topic ให้ทุกเครื่องที่แจ้งรับไว้
+## บันไดตัดสิน 6 ขั้น: ใช้ขั้นที่ต่ำที่สุดที่ได้ผล
+
+<div class="anim-in" style="display:flex;align-items:flex-end;gap:8px;height:400px;margin-top:.2em">
+<div style="flex:1;height:56%;background:#e3f2fd;border-top:5px solid #1e88e5;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">1 เกณฑ์เดียว</b><br>ค่านิ่ง ไม่แกว่งใกล้เส้น<img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="เครื่องวัดเสียงเกณฑ์ QUIET" style="width:100%;margin-top:6px;border-radius:6px;filter:none">คาบ 3 · QUIET</div>
+<div style="flex:1;height:64%;background:#e3f2fd;border-top:5px solid #1e88e5;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">2 hysteresis</b><br>ค่าแกว่งรอบเส้น<img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="สองเกณฑ์เปิดปิดพัดลม" style="width:100%;margin-top:6px;border-radius:6px;filter:none">คาบ 3 · HYST</div>
+<div style="flex:1;height:72%;background:#ede7f6;border-top:5px solid #5e35b1;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">3 ต้องค้าง N รอบ</b><br>มีหนามสั้น ๆ หลอก · แลก: ช้าลง<img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ยืนยันสามรอบก่อนเชื่อ" style="width:100%;margin-top:6px;border-radius:6px;filter:none">ลองเล่นถัดไป</div>
+<div style="flex:1;height:80%;background:#e3f2fd;border-top:5px solid #1e88e5;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">4 เครื่องสถานะ</b><br>ต้องจำว่าอยู่ขั้นไหน<img src="img/ex/aiot-s12-01-state-machine.webp" alt="เครื่องสถานะสามสถานะ" style="width:100%;margin-top:6px;border-radius:6px;filter:none">คาบ 3 · กิจกรรม 4</div>
+<div style="flex:1;height:88%;background:#ede7f6;border-top:5px solid #5e35b1;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">5 เทียบเส้นฐาน</b><br>"ปกติ" แต่ละที่ไม่เท่ากัน · แลก: ต้องเก็บข้อมูลก่อน<img src="img/ex/aiot-s07-01-imu-vibration-monitor.webp" alt="การสั่นเป็นกี่เท่าของเส้นฐาน" style="width:100%;margin-top:6px;border-radius:6px;filter:none">ลองเล่นถัดไป</div>
+<div style="flex:1;height:100%;background:#fff3e0;border-top:5px solid #ef6c00;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">6 AI + ประตู</b><br>รูปแบบซับซ้อนเกินเขียนกฎเอง · แลก: ต้องตอบ "ไม่แน่ใจ" ได้<img src="img/ex/hmi-ai-cough-monitor.webp" alt="โมเดลนับเสียงไอ" style="width:100%;margin-top:6px;border-radius:6px;filter:none"><b>วันนี้</b></div>
+</div>
+
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (บันไดการตัดสินใจ 6 ขั้น) · ภาพจาก BENTO Emulator</div>
+
+---
+
+## ลองเล่น · ขั้น 3: ต้องเห็นติดกันกี่รอบถึงจะเชื่อ
+
+<div class="play">
+<div>
+<div class="shot tall"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอเทียบเชื่อทันทีกับยืนยันสามรอบ และจำนวนครั้งที่เปลี่ยน"></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank">aiot-s12-02-confirm-n</a> (ไฟล์นี้สร้างค่าเอง รันใน Emulator ได้ทันที)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> แล้ว Run on Emulator</span></li>
+<li><span>ดูป้ายซ้าย "เชื่อทันที" กับป้ายขวา "ยืนยัน 3 รอบ" ตอนค่ากระโดดวูบเดียว</span></li>
+<li><span>นับว่าป้ายไหนเปลี่ยนบ่อยกว่า</span></li>
+<li><span>อ่าน <code>CONFIRM_N = 3</code> กับ <code>LOOP_MS = 250</code> แล้วคิดว่าช้าไปกี่วินาที</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ค่ากระโดดวูบเดียว ป้ายซ้ายแดง ป้ายขวายังเขียว ราคาที่จ่ายคือช้าลง 3 × 250 ms = 0.75 วินาที · AI วันนี้ใช้ขั้นนี้ในรูป K ใน N คือต้องเห็น K ครั้งจาก N ผลล่าสุด</div>
+</div>
+</div>
+
+---
+
+## กรองก่อนตัดสิน: สัญญาณรบกวนมี 3 รูป
 
 <div class="fig">
-<svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:410px" role="img" aria-label="Eva Kit publish ไป broker.hivemq.com แล้ว broker ถ่ายสำเนาให้ผู้ที่ subscribe ตรง topic เท่านั้น">
-<defs><g id="s04-env"><rect x="-24" y="-16" width="48" height="32" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-24 -16 L0 3 L24 -16" fill="none" stroke="#ef6c00" stroke-width="3"/></g></defs>
-<g fill="none" stroke-width="3" stroke-dasharray="7 6"><path d="M222 200 H448" stroke="#90a4ae"/><path d="M692 180 L828 72" stroke="#90a4ae"/><path d="M692 200 H828" stroke="#90a4ae"/><path d="M692 220 L828 328" stroke="#cfd8dc"/></g>
-<rect x="20" y="140" width="200" height="120" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
-<rect x="38" y="160" width="70" height="46" rx="5" fill="#0d1117"/><path d="M46 174 h38 M46 185 h52 M46 196 h28" stroke="#30a46c" stroke-width="4"/>
-<text x="166" y="186" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
-<text x="166" y="210" font-size="16" fill="#37474f" text-anchor="middle">eva-07</text>
-<text x="120" y="244" font-size="16" fill="#37474f" text-anchor="middle">publish</text>
-<text x="335" y="232" font-size="14" font-family="monospace" fill="#e65100" text-anchor="middle">bento-esi/eva-07/telemetry</text>
-<rect x="450" y="120" width="240" height="160" rx="18" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/><g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.35;0.40;0.45;1"/><rect x="443" y="113" width="254" height="174" rx="22" fill="none" stroke="#7e57c2" stroke-width="8"/></g>
-<g text-anchor="middle"><text x="570" y="176" font-size="21" font-weight="700" fill="#4527a0">broker.hivemq.com</text><text x="570" y="204" font-size="16" fill="#37474f">พอร์ต 1883</text><text x="570" y="232" font-size="16" fill="#37474f">ไม่เก็บ ไม่คิด</text><text x="570" y="258" font-size="16" fill="#37474f">ถ่ายสำเนาตาม topic</text></g>
-<g text-anchor="middle">
-<rect x="830" y="20" width="260" height="104" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.74;0.76;0.95;1"/><rect x="830" y="20" width="260" height="104" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/></g>
-<text x="960" y="50" font-size="17" font-weight="700" fill="#e65100">MQTT Explorer บนโน้ตบุ๊ก</text>
-<text x="960" y="76" font-size="13" font-family="monospace" fill="#37474f">subscribe bento-esi/eva-07/#</text>
-<text x="960" y="106" font-size="15" font-weight="700" fill="#2e7d32" opacity="0">ได้รับแล้ว<animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.75;0.76;0.95;1"/></text>
-<rect x="830" y="150" width="260" height="104" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.74;0.76;0.95;1"/><rect x="830" y="150" width="260" height="104" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/></g>
-<text x="960" y="180" font-size="17" font-weight="700" fill="#e65100">จอรวมของห้อง</text>
-<text x="960" y="206" font-size="13" font-family="monospace" fill="#37474f">subscribe bento-esi/+/telemetry</text>
-<text x="960" y="236" font-size="15" font-weight="700" fill="#2e7d32" opacity="0">ได้รับแล้ว<animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.75;0.76;0.95;1"/></text>
-<rect x="830" y="280" width="260" height="104" rx="14" fill="#eceff1" stroke="#b0bec5" stroke-width="3"/>
-<text x="960" y="310" font-size="17" font-weight="700" fill="#607d8b">บอร์ดของเพื่อน eva-08</text>
-<text x="960" y="336" font-size="13" font-family="monospace" fill="#607d8b">subscribe bento-esi/eva-08/#</text>
-<text x="960" y="366" font-size="15" fill="#78909c">topic ไม่ตรง ไม่ได้อะไรเลย</text>
-</g>
-<g opacity="0"><use href="#s04-env"/><text y="-24" font-size="15" font-family="monospace" fill="#e65100" text-anchor="middle">{"count":7}</text><animateMotion dur="6s" repeatCount="indefinite" path="M222 200 H448" keyPoints="0;0;1;1" keyTimes="0;0.05;0.35;1" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.04;0.05;0.35;0.37;1"/></g>
-<g opacity="0"><use href="#s04-env"/><animateMotion dur="6s" repeatCount="indefinite" path="M692 182 L828 74" keyPoints="0;0;1;1" keyTimes="0;0.45;0.74;1" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.44;0.45;0.74;0.76;1"/></g>
-<g opacity="0"><use href="#s04-env"/><animateMotion dur="6s" repeatCount="indefinite" path="M692 200 H828" keyPoints="0;0;1;1" keyTimes="0;0.45;0.74;1" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.44;0.45;0.74;0.76;1"/></g>
+<svg viewBox="0 0 1000 285" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="สัญญาณรบกวนสามรูป แกว่งรอบค่าจริงแก้ด้วย EMA หนามสั้นแก้ด้วย Median ฐานเลื่อนแก้ด้วยการลบเส้นฐาน">
+<rect x="12" y="10" width="306" height="270" rx="12" fill="#f7f9fb" stroke="#cfd8dc"/>
+<text x="20" y="36" font-size="18" font-weight="700" fill="#263238">แกว่งรอบค่าจริง</text>
+<text x="20" y="58" font-size="13" fill="#78909c">ลูกบิด · คะแนน AI</text>
+<polyline points="20.0,147.0 26.2,142.5 32.3,127.2 38.5,146.4 44.7,144.7 50.9,141.3 57.0,158.2 63.2,144.5 69.4,139.5 75.5,132.7 81.7,162.0 87.9,153.3 94.0,162.2 100.2,132.0 106.4,136.9 112.6,164.2 118.7,124.7 124.9,125.5 131.1,138.5 137.2,140.1 143.4,159.4 149.6,165.4 155.7,143.8 161.9,163.5 168.1,158.0 174.3,155.8 180.4,164.7 186.6,146.5 192.8,147.5 198.9,130.6 205.1,144.2 211.3,139.1 217.4,145.0 223.6,138.2 229.8,146.8 236.0,154.3 242.1,124.1 248.3,124.2 254.5,130.7 260.6,136.3 266.8,152.8 273.0,156.4 279.1,153.9 285.3,163.1 291.5,133.8 297.7,149.2 303.8,130.4 310.0,149.8" fill="none" stroke="#b0bec5" stroke-width="2.5"/>
+<polyline points="20.0,147.0 26.2,146.1 32.3,142.3 38.5,143.1 44.7,143.4 50.9,143.0 57.0,146.1 63.2,145.8 69.4,144.5 75.5,142.1 81.7,146.1 87.9,147.6 94.0,150.5 100.2,146.8 106.4,144.8 112.6,148.7 118.7,143.9 124.9,140.2 131.1,139.9 137.2,139.9 143.4,143.8 149.6,148.1 155.7,147.3 161.9,150.5 168.1,152.0 174.3,152.8 180.4,155.2 186.6,153.4 192.8,152.3 198.9,147.9 205.1,147.2 211.3,145.6 217.4,145.5 223.6,144.0 229.8,144.6 236.0,146.5 242.1,142.0 248.3,138.5 254.5,136.9 260.6,136.8 266.8,140.0 273.0,143.3 279.1,145.4 285.3,148.9 291.5,145.9 297.7,146.5 303.8,143.3 310.0,144.6" fill="none" stroke="#1565c0" stroke-width="4"/>
+<rect x="20" y="238" width="20" height="5" fill="#1565c0"/><text x="46" y="246" font-size="13" fill="#37474f">EMA</text>
+<text x="20" y="270" font-size="15" font-weight="700" fill="#124e78">แก้ด้วย EMA</text>
+<g><animateMotion dur="8s" repeatCount="indefinite" path="M0 0 H294" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="20" y="64" width="334" height="162" fill="#fff" opacity=".82"/><line x1="20" y1="64" x2="20" y2="226" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+<rect x="342" y="10" width="306" height="270" rx="12" fill="#f7f9fb" stroke="#cfd8dc"/>
+<text x="350" y="36" font-size="18" font-weight="700" fill="#263238">หนามสั้น ๆ</text>
+<text x="350" y="58" font-size="13" fill="#78909c">สายหลวม · ไฟกระชาก</text>
+<polyline points="350.0,140.9 356.2,141.9 362.3,149.5 368.5,147.6 374.7,141.3 380.9,145.3 387.0,140.7 393.2,145.9 399.4,148.8 405.5,143.8 411.7,142.5 417.9,147.1 424.0,148.7 430.2,146.5 436.4,140.8 442.6,142.7 448.7,148.4 454.9,147.3 461.1,76.0 467.2,149.0 473.4,142.3 479.6,147.9 485.7,144.5 491.9,145.5 498.1,147.8 504.3,142.9 510.4,148.3 516.6,143.7 522.8,148.5 528.9,145.7 535.1,147.6 541.3,147.1 547.4,140.8 553.6,142.3 559.8,82.0 566.0,141.5 572.1,147.6 578.3,146.0 584.5,141.8 590.6,143.7 596.8,148.6 603.0,140.6 609.1,147.6 615.3,147.2 621.5,142.5 627.7,146.5 633.8,146.8 640.0,148.8" fill="none" stroke="#b0bec5" stroke-width="2.5"/>
+<polyline points="350.0,140.9 356.2,141.1 362.3,142.8 368.5,143.7 374.7,143.2 380.9,143.7 387.0,143.1 393.2,143.6 399.4,144.7 405.5,144.5 411.7,144.1 417.9,144.7 424.0,145.5 430.2,145.7 436.4,144.7 442.6,144.3 448.7,145.1 454.9,145.6 461.1,131.7 467.2,135.1 473.4,136.6 479.6,138.8 485.7,140.0 491.9,141.1 498.1,142.4 504.3,142.5 510.4,143.7 516.6,143.7 522.8,144.6 528.9,144.8 535.1,145.4 541.3,145.7 547.4,144.7 553.6,144.2 559.8,131.8 566.0,133.7 572.1,136.5 578.3,138.4 584.5,139.1 590.6,140.0 596.8,141.7 603.0,141.5 609.1,142.7 615.3,143.6 621.5,143.4 627.7,144.0 633.8,144.6 640.0,145.4" fill="none" stroke="#ffa726" stroke-width="4" stroke-dasharray="6 5"/>
+<polyline points="350.0,141.9 356.2,141.9 362.3,141.9 368.5,145.3 374.7,145.3 380.9,145.3 387.0,145.3 393.2,145.3 399.4,143.8 405.5,145.9 411.7,147.1 417.9,146.5 424.0,146.5 430.2,146.5 436.4,146.5 442.6,146.5 448.7,142.7 454.9,147.3 461.1,147.3 467.2,147.3 473.4,144.5 479.6,145.5 485.7,145.5 491.9,145.5 498.1,145.5 504.3,145.5 510.4,147.8 516.6,145.7 522.8,147.6 528.9,147.1 535.1,147.1 541.3,145.7 547.4,142.3 553.6,141.5 559.8,141.5 566.0,142.3 572.1,141.8 578.3,143.7 584.5,146.0 590.6,143.7 596.8,143.7 603.0,147.2 609.1,147.2 615.3,146.5 621.5,146.8 627.7,146.8 633.8,146.5 640.0,146.8" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<rect x="350" y="238" width="20" height="5" fill="#ffa726"/><text x="376" y="246" font-size="13" fill="#37474f">EMA ยังโดนดึง</text>
+<rect x="500" y="238" width="20" height="5" fill="#2e7d32"/><text x="526" y="246" font-size="13" fill="#37474f">Median</text>
+<text x="350" y="270" font-size="15" font-weight="700" fill="#124e78">แก้ด้วย Median</text>
+<g><animateMotion dur="8s" repeatCount="indefinite" path="M0 0 H294" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="350" y="64" width="334" height="162" fill="#fff" opacity=".82"/><line x1="350" y1="64" x2="350" y2="226" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+<rect x="672" y="10" width="306" height="270" rx="12" fill="#f7f9fb" stroke="#cfd8dc"/>
+<text x="680" y="36" font-size="18" font-weight="700" fill="#263238">ฐานเลื่อน</text>
+<text x="680" y="58" font-size="13" fill="#78909c">แดดเช้า-บ่าย · ตัวเซนเซอร์อุ่น</text>
+<polyline points="680.0,177.5 686.2,173.4 692.3,174.3 698.5,171.0 704.7,171.3 710.9,169.7 717.0,165.5 723.2,167.3 729.4,165.6 735.5,162.7 741.7,165.7 747.9,164.8 754.0,159.1 760.2,158.6 766.4,160.9 772.6,160.1 778.7,155.7 784.9,153.4 791.1,156.7 797.2,151.1 803.4,150.4 809.6,150.9 815.7,150.9 821.9,151.7 828.1,151.0 834.3,144.3 840.4,147.5 846.6,143.6 852.8,145.2 858.9,140.7 865.1,107.9 871.3,108.6 877.4,108.2 883.6,103.8 889.8,106.6 896.0,137.5 902.1,134.4 908.3,131.6 914.5,131.9 920.6,132.8 926.8,127.8 933.0,131.0 939.1,131.0 945.3,128.4 951.5,126.2 957.7,127.4 963.8,125.6 970.0,123.3" fill="none" stroke="#b0bec5" stroke-width="2.5"/>
+<polyline points="680.0,210.5 686.2,207.5 692.3,209.5 698.5,207.4 704.7,208.8 710.9,208.3 717.0,205.2 723.2,208.1 729.4,207.6 735.5,205.8 741.7,209.9 747.9,210.1 754.0,205.5 760.2,206.1 766.4,209.5 772.6,209.9 778.7,206.6 784.9,205.4 791.1,209.8 797.2,205.3 803.4,205.7 809.6,207.4 815.7,208.5 821.9,210.4 828.1,210.8 834.3,205.2 840.4,209.6 846.6,206.8 852.8,209.5 858.9,206.1 865.1,174.4 871.3,176.2 877.4,176.9 883.6,173.7 889.8,177.6 896.0,209.6 902.1,207.6 908.3,205.9 914.5,207.3 920.6,209.3 926.8,205.5 933.0,209.8 939.1,210.9 945.3,209.4 951.5,208.3 957.7,210.6 963.8,209.9 970.0,208.8" fill="none" stroke="#6a1b9a" stroke-width="4"/>
+<rect x="680" y="238" width="20" height="5" fill="#6a1b9a"/><text x="706" y="246" font-size="13" fill="#37474f">ค่า − เส้นฐาน</text>
+<text x="680" y="270" font-size="15" font-weight="700" fill="#124e78">แก้ด้วยการลบเส้นฐาน</text>
+<g><animateMotion dur="8s" repeatCount="indefinite" path="M0 0 H294" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="680" y="64" width="334" height="162" fill="#fff" opacity=".82"/><line x1="680" y1="64" x2="680" y2="226" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
 </svg>
 </div>
 
-ผู้ส่งไม่รู้ว่าใครรับ ผู้รับไม่รู้ว่าใครส่ง รู้จักกันแค่ broker กับชื่อ topic · สะกด topic ผิดตัวเดียว ข้อความไปที่อื่นแบบเงียบ ๆ
+ถ้าตัดสินจากค่าดิบ เราก็กำลังตัดสินจากสัญญาณรบกวน ต้องกรองให้ตรงรูปก่อน คะแนนของ AI ก็แกว่งแบบรูปซ้ายเหมือนกัน
 
-<div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 1–2</div>
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (สัญญาณรบกวนมี 3 รูป) · เส้นในภาพเป็นตัวอย่าง</div>
 
 ---
 
-## ลองเล่น · อ่าน topic จากหน้าจอ Scene (ไม่ต้องมีบอร์ด)
+## ลองเล่น · การสั่นวัดเป็น "กี่เท่าของเส้นฐาน"
 
 <div class="play">
 <div>
-<div class="shot tall"><img src="img/guide/bs_window.webp" alt="หน้าต่าง BENTO Scene ระบบถังน้ำเล็ก พร้อมแผงข้อความ MQTT"></div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 1</div>
+<div class="shot tall"><img src="img/ex/aiot-s07-01-imu-vibration-monitor.webp" alt="จอเฝ้าการสั่นของเครื่องจักร กราฟ RMS เส้นเกณฑ์สองเส้น และกี่เท่าของเส้นฐาน"></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank">aiot-s07-01-imu-vibration-monitor</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Scene → <b>เปลี่ยนระบบ</b> → <b>ถังน้ำเล็ก</b> · เปิดสวิตช์ <b>แผงช่าง</b> · กด ×10</span></li>
-<li><span>รอ 30 วินาที แล้วกดปุ่มหยุด (สองขีด) ที่หัวแผง <b>ข้อความ MQTT</b></span></li>
-<li><span>จดทุก topic ที่ไม่ซ้ำ วาดเป็นต้นไม้ อ่านจากซ้ายไปขวา</span></li>
-<li><span>กดหยุดอีกครั้ง เปลี่ยนระบบเป็น <b>ฟาร์มผัก</b> แล้วทำซ้ำ</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank"><code>aiot-s07-01-imu-vibration-monitor</code></a> แล้ว Run on Emulator</span></li>
+<li><span>ปล่อยให้เก็บเส้นฐาน 3 หน้าต่างแรกก่อน</span></li>
+<li><span>แผง <b>HW</b> กด <b>Shake</b> แล้วดูเส้น RMS กับตัวเลขขวามือ</span></li>
+<li><span>อ่านกับดักบนหัวไฟล์: เส้นฐานต้องเก็บตอนเครื่องเดินปกติ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ถังน้ำเล็กขึ้นต้น <code>tiny/</code> ทุกชื่อ เช่น <code>tiny/tank</code> ส่วนฟาร์มผักแตกกิ่งยาวกว่า เช่น <code>farm/gh/light/gl1</code></div>
+<div class="see"><b>ควรเห็น</b> ตัวเลขบอกเป็น "กี่เท่าของเส้นฐาน" ไม่ใช่ค่าดิบ จึงเทียบข้ามเครื่องได้ · ค่าเฉลี่ยของการสั่นเป็นศูนย์ จึงต้องใช้ RMS (ยกกำลังสอง หาค่าเฉลี่ย แล้วถอดราก)</div>
 </div>
 </div>
 
 ---
 
-## publish ส่งเข้า topic · subscribe ขอรับทุกข้อความของ topic
-
-<div class="fig"><img src="img/guide/fnd_pubsub_th.svg" alt="ใครส่ง ใครรับ เมื่อบอร์ดสั่งเปิดปั๊ม ผ่านโบรกเกอร์ห้าขั้น" style="max-height:440px"></div>
-
-<div class="tip"><b>retained</b> คือปักหมุดข้อความล่าสุดไว้หนึ่งข้อความ คนมาทีหลังได้ทันที ใช้กับสถานะเท่านั้น ห้ามใช้กับคำสั่ง</div>
-
-<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 2</div>
-
----
-
-<!-- video:Ct5s4gXefn4 -->
-## ดูวิดีโอ · MQTT Retained messages | MQTT Essentials Part 9
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/Ct5s4gXefn4" title="MQTT Retained messages | MQTT Essentials Part 9" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>MQTT Retained messages | MQTT Essentials Part 9</b><br>ช่อง HiveMQ · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=Ct5s4gXefn4" target="_blank" rel="noopener">youtube.com/watch?v=Ct5s4gXefn4</a></p>
-<p><b>ดูอะไร:</b> สังเกตว่าผู้รับที่เพิ่งต่อเข้ามา ได้ค่าล่าสุดทันทีโดยไม่ต้องรอรอบถัดไป</p>
-<p><b>ดูแล้วตอบ:</b> หัวข้อไหนในระบบเราควรตั้ง retain และหัวข้อไหนไม่ควร</p>
-</div>
-</div>
-
----
-
-<!-- /video:Ct5s4gXefn4 -->
-
-## ลองเล่น · ผู้รับไม่รู้ว่าผู้ส่งเงียบไป
-
-<div class="play">
-<div>
-<div class="shot tall"><img src="img/guide/bs_board.webp" alt="BENTO Scene ถังน้ำเล็ก มีแผงเหตุขัดข้องและแถวเซนเซอร์หยุดส่ง"></div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 2</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>ถังน้ำเล็กที่ ×10 · ดูแถว <code>tiny/tank</code> เพิ่มทุก 2 วินาที</span></li>
-<li><span>แผง <b>เหตุขัดข้อง</b> แถว <b>เซนเซอร์หยุดส่ง</b> เปลี่ยน <code>sim</code> เป็น <b>ถังน้ำ</b> แล้วกด <b>หยุดส่งข้อมูล</b></span></li>
-<li><span>นับ 20 วินาที: <code>tiny/tank</code> ไม่มาเลย แต่ <code>tiny/vib/vb1</code> ยังมา</span></li>
-<li><span>เหตุนี้ไม่หยุดเอง กด <b>ส่งข้อมูลต่อ</b> หรือ <b>รีเซ็ตระบบ</b> มุมขวาบนของแผงเหตุขัดข้อง</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ระหว่างที่เงียบ ไม่มีใครแจ้งใคร ผู้รับได้แค่ความเงียบ โปรแกรมของเราจึงต้องจับเวลาเอง</div>
-</div>
-</div>
-
----
-
-## JSON: topic บอกว่าเรื่องอะไร ตัวข้อความบอกค่า
-
-<div class="fig"><img src="img/guide/fnd_json_tank_th.svg" alt="ส่วนประกอบของข้อความ tiny/tank: วงเล็บปีกกา คีย์ และค่า" style="max-height:400px"></div>
-
-คีย์สะกดผิด ผู้รับหาไม่เจอและไม่มีใครเตือน · Eva Kit รับข้อความยาวสุด 512 ไบต์ · อักษรไทยตัวละ 3 ไบต์
-
-<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 3</div>
-
----
-
-## ลองเล่น · เปิดข้อความจริงหนึ่งแถว แล้วนับไบต์
-
-<div class="play">
-<div>
-<div class="shot tall"><img src="img/guide/bs_log_row.webp" alt="BENTO Scene เปิดกล่องข้อความ tiny/tank หนึ่งข้อความ"></div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 3</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>ถังน้ำเล็ก → คลิกแถว <code>tiny/tank</code> บนสุดในแผงข้อความ MQTT</span></li>
-<li><span>อ่าน <code>level</code> กับ <code>pump</code> เทียบกับการ์ด <b>ถังน้ำ T-1</b></span></li>
-<li><span>นับตัวอักษรรวมวงเล็บ เครื่องหมายคำพูด และจุลภาค (ตัวละ 1 ไบต์)</span></li>
-<li><span>กด Esc แล้วตอบว่า <code>{"level":15,"pump":1}</code> แปลว่าอะไร</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ระดับน้ำสองหลักได้ 21 ไบต์ ต่ำกว่าเพดาน 255 ไบต์ที่คอร์สใช้กับข้อความถึง Scene มาก (Eva Kit เองรับได้ถึง 512) · <code>{"level":15,"pump":1}</code> คือน้ำเหลือ 15 % และปั๊มกำลังเดิน</div>
-</div>
-</div>
-
----
-
-## ส่งเมื่อเปลี่ยน + ส่งว่ายังอยู่: วัดถี่ได้ ไม่ต้องส่งทุกครั้ง
+## สามระดับ + ช่องว่าง: ใกล้พอแล้ว ไม่ต้องสั่ง
 
 <div class="fig">
-<svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="ค่าที่วัด จุดที่ส่งเมื่อค่าเปลี่ยน และ heartbeat ที่ส่งตามรอบเวลา">
-<rect x="60" y="20" width="1000" height="190" rx="10" fill="#f7f9fb" stroke="#cfd8dc"/>
-<text x="76" y="44" font-size="16" fill="#546e7a">ค่าที่วัด (วัดถี่ทุกรอบ)</text>
-<rect x="70" y="126.8" width="245" height="24" fill="#2e7d32" opacity=".10"/>
-<rect x="360" y="68.1" width="272" height="24" fill="#2e7d32" opacity=".10"/>
-<rect x="660" y="108.0" width="200" height="24" fill="#2e7d32" opacity=".10"/>
-<text x="150" y="169" font-size="14" fill="#2e7d32">แถบจาง = ช่วงที่ไม่ต้องส่ง</text>
-<polyline points="70,138.8 76,140.3 82,140.4 88,140.1 94,140.9 100,142.6 106,143.8 112,142.9 118,140.5 124,138.3 130,137.8 136,138.5 142,138.8 148,138.1 154,137.3 160,138.0 166,140.4 172,142.8 178,143.5 184,142.4 190,141.0 196,140.6 202,141.0 208,140.7 214,138.8 220,136.7 226,136.1 232,137.5 238,139.8 244,141.0 250,140.9 256,140.6 262,141.5 268,143.0 274,143.4 280,141.9 286,139.2 292,137.4 298,137.5 304,134.5 310,128.8 316,122.2 322,115.9 328,111.1 334,107.6 340,103.6 346,97.5 352,89.8 358,82.3 364,80.1 370,80.4 376,79.8 382,77.9 388,76.3 394,76.5 400,78.5 406,80.8 412,81.7 418,81.3 424,81.0 430,81.9 436,83.0 442,82.8 448,80.7 454,78.0 460,76.8 466,77.4 472,78.7 478,79.0 484,78.5 490,78.6 496,80.3 502,82.7 508,84.0 514,83.1 520,81.0 526,79.6 532,79.6 538,79.8 544,79.0 550,77.3 556,76.2 562,77.2 568,79.7 574,81.8 580,82.2 586,81.5 592,81.2 598,82.0 604,82.7 610,81.8 616,79.3 622,79.0 628,84.5 634,91.7 640,99.1 646,105.4 652,111.0 658,117.5 664,121.4 670,123.4 676,123.9 682,122.3 688,120.0 694,118.9 700,119.1 706,119.3 712,118.4 718,117.0 724,116.6 730,118.3 736,121.0 742,122.7 748,122.5 754,121.5 760,121.2 766,121.8 772,122.1 778,120.7 784,118.1 790,116.3 796,116.6 802,118.3 808,119.8 814,119.9 820,119.6 826,120.4 832,122.3 838,123.8 844,123.4 850,121.2 856,119.0" fill="none" stroke="#1e88e5" stroke-width="3"/>
-<g stroke="#c62828" stroke-width="4"><path d="M851 109 l18 18 M869 109 l-18 18"/></g>
-<text x="860" y="100" font-size="16" font-weight="700" fill="#c62828" text-anchor="middle">บอร์ดดับ</text>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.000;0.004;1"/><circle cx="70" cy="138.8" r="7" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.225;0.229;1"/><circle cx="315" cy="123.3" r="7" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.239;0.243;1"/><circle cx="330" cy="109.9" r="7" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.253;0.257;1"/><circle cx="345" cy="98.6" r="7" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.266;0.270;1"/><circle cx="360" cy="80.1" r="7" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.516;0.520;1"/><circle cx="632" cy="89.2" r="7" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.529;0.533;1"/><circle cx="646" cy="105.4" r="7" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.542;0.546;1"/><circle cx="660" cy="120.0" r="7" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.129;0.133;1"/><circle cx="210" cy="140.2" r="8" fill="#fff" stroke="#607d8b" stroke-width="4"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.395;0.399;1"/><circle cx="500" cy="81.9" r="8" fill="#fff" stroke="#607d8b" stroke-width="4"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.670;0.674;1"/><circle cx="800" cy="117.7" r="8" fill="#fff" stroke="#607d8b" stroke-width="4"/></g>
-<text x="60" y="246" font-size="16" fill="#37474f" font-weight="700">ใบที่ส่งจริง</text>
-<line x1="170" y1="240" x2="1050" y2="240" stroke="#b0bec5" stroke-width="2"/>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.225;0.229;1"/><rect x="309" y="230" width="12" height="20" rx="2" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.239;0.243;1"/><rect x="324" y="230" width="12" height="20" rx="2" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.253;0.257;1"/><rect x="339" y="230" width="12" height="20" rx="2" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.266;0.270;1"/><rect x="354" y="230" width="12" height="20" rx="2" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.516;0.520;1"/><rect x="626" y="230" width="12" height="20" rx="2" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.529;0.533;1"/><rect x="640" y="230" width="12" height="20" rx="2" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.542;0.546;1"/><rect x="654" y="230" width="12" height="20" rx="2" fill="#2e7d32"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.129;0.133;1"/><rect x="204" y="230" width="12" height="20" rx="2" fill="#90a4ae"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.395;0.399;1"/><rect x="494" y="230" width="12" height="20" rx="2" fill="#90a4ae"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.670;0.674;1"/><rect x="794" y="230" width="12" height="20" rx="2" fill="#90a4ae"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.799;0.803;1"/><rect x="933" y="229" width="14" height="22" rx="2" fill="none" stroke="#c62828" stroke-width="2.5" stroke-dasharray="4 3"/></g>
-<text x="60" y="300" font-size="16" fill="#37474f" font-weight="700">ปลายทาง</text>
-<text x="170" y="300" font-size="16" fill="#546e7a">เห็นใบ heartbeat ตามรอบ = ค่านิ่ง แต่บอร์ดยังอยู่</text>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.813;0.817;1"/><rect x="700" y="278" width="352" height="34" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="2"/><text x="876" y="301" font-size="16" font-weight="700" fill="#c62828" text-anchor="middle">heartbeat ไม่มาตามรอบ = บอร์ดมีปัญหา</text></g>
-<g font-size="15" fill="#37474f"><circle cx="560" cy="40" r="7" fill="#2e7d32"/><text x="574" y="45">ส่งเพราะค่าเปลี่ยนเกินช่วง</text><circle cx="820" cy="40" r="7" fill="#fff" stroke="#607d8b" stroke-width="4"/><text x="834" y="45">ส่งว่ายังอยู่ (heartbeat)</text></g>
-<g><animateMotion dur="10s" repeatCount="indefinite" path="M0 0 H980" keyPoints="0;1;1" keyTimes="0;0.9;1" calcMode="linear"/><line x1="70" y1="24" x2="70" y2="320" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+<svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="ตัวควบคุมสามระดับมีช่องกลางที่ไม่สั่งอะไร เหมือนช่องไม่แน่ใจของ AI ระหว่าง enter กับ confirm">
+<text x="110" y="22" font-size="18" font-weight="700" fill="#263238" text-anchor="middle">ระดับน้ำในถัง</text>
+<rect x="70" y="40" width="80" height="230" rx="10" fill="#eceff1" stroke="#90a4ae" stroke-width="2"/>
+<rect x="70" y="115" width="80" height="70" fill="#fff59d" opacity=".8"/>
+<rect x="170" y="58" width="170" height="40" rx="10" fill="#fff" stroke="#ef9a9a" stroke-width="2"/>
+<g opacity="0"><animate attributeName="opacity" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;0;0;0;1;1;0;0;0" keyTimes="0.000;0.100;0.200;0.300;0.400;0.500;0.600;0.700;0.800;0.900;1.000"/><rect x="170" y="58" width="170" height="40" rx="10" fill="#ef9a9a"/></g>
+<text x="255" y="84" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">ปิดลง</text>
+<rect x="170" y="130" width="170" height="40" rx="10" fill="#fff" stroke="#fff176" stroke-width="2"/>
+<g opacity="0"><animate attributeName="opacity" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;0;1;1;1;1;0;0;1;0;0" keyTimes="0.000;0.100;0.200;0.300;0.400;0.500;0.600;0.700;0.800;0.900;1.000"/><rect x="170" y="130" width="170" height="40" rx="10" fill="#fff176"/></g>
+<text x="255" y="156" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">หยุด</text>
+<rect x="170" y="208" width="170" height="40" rx="10" fill="#fff" stroke="#90caf9" stroke-width="2"/>
+<g opacity="0"><animate attributeName="opacity" dur="11s" repeatCount="indefinite" calcMode="discrete" values="1;1;0;0;0;0;0;0;0;1;1" keyTimes="0.000;0.100;0.200;0.300;0.400;0.500;0.600;0.700;0.800;0.900;1.000"/><rect x="170" y="208" width="170" height="40" rx="10" fill="#90caf9"/></g>
+<text x="255" y="234" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">เปิดเพิ่ม</text>
+<g><animateTransform attributeName="transform" type="translate" dur="11s" repeatCount="indefinite" values="0 90;0 90;0 65;0 65;0 25;0 25;0 0;0 0;0 -25;0 -25;0 10;0 10;0 -60;0 -60;0 -80;0 -80;0 -10;0 -10;0 80;0 80;0 90" keyTimes="0;0.070;0.100;0.170;0.200;0.270;0.300;0.370;0.400;0.470;0.500;0.570;0.600;0.670;0.700;0.770;0.800;0.870;0.900;0.970;1.000"/><path d="M52 150 h116" stroke="#124e78" stroke-width="5"/><circle cx="110" cy="150" r="11" fill="#124e78"/></g>
+<text x="600" y="22" font-size="18" font-weight="700" fill="#263238" text-anchor="middle">คะแนน AI</text>
+<rect x="560" y="40" width="80" height="230" rx="10" fill="#eceff1" stroke="#90a4ae" stroke-width="2"/>
+<rect x="560" y="115" width="80" height="70" fill="#fff59d" opacity=".8"/>
+<rect x="660" y="58" width="170" height="40" rx="10" fill="#fff" stroke="#ef9a9a" stroke-width="2"/>
+<g opacity="0"><animate attributeName="opacity" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;0;0;0;1;1;0;0;0" keyTimes="0.000;0.100;0.200;0.300;0.400;0.500;0.600;0.700;0.800;0.900;1.000"/><rect x="660" y="58" width="170" height="40" rx="10" fill="#ef9a9a"/></g>
+<text x="745" y="84" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">ใช่</text>
+<rect x="660" y="130" width="170" height="40" rx="10" fill="#fff" stroke="#ffcc80" stroke-width="2"/>
+<g opacity="0"><animate attributeName="opacity" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;0;1;1;1;1;0;0;1;0;0" keyTimes="0.000;0.100;0.200;0.300;0.400;0.500;0.600;0.700;0.800;0.900;1.000"/><rect x="660" y="130" width="170" height="40" rx="10" fill="#ffcc80"/></g>
+<text x="745" y="156" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">ไม่แน่ใจ</text>
+<rect x="660" y="208" width="170" height="40" rx="10" fill="#fff" stroke="#a5d6a7" stroke-width="2"/>
+<g opacity="0"><animate attributeName="opacity" dur="11s" repeatCount="indefinite" calcMode="discrete" values="1;1;0;0;0;0;0;0;0;1;1" keyTimes="0.000;0.100;0.200;0.300;0.400;0.500;0.600;0.700;0.800;0.900;1.000"/><rect x="660" y="208" width="170" height="40" rx="10" fill="#a5d6a7"/></g>
+<text x="745" y="234" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">ไม่ใช่</text>
+<g><animateTransform attributeName="transform" type="translate" dur="11s" repeatCount="indefinite" values="0 90;0 90;0 65;0 65;0 25;0 25;0 0;0 0;0 -25;0 -25;0 10;0 10;0 -60;0 -60;0 -80;0 -80;0 -10;0 -10;0 80;0 80;0 90" keyTimes="0;0.070;0.100;0.170;0.200;0.270;0.300;0.370;0.400;0.470;0.500;0.570;0.600;0.670;0.700;0.770;0.800;0.870;0.900;0.970;1.000"/><path d="M542 150 h116" stroke="#124e78" stroke-width="5"/><circle cx="600" cy="150" r="11" fill="#124e78"/></g>
+<text x="110" y="292" font-size="14" fill="#78909c" text-anchor="middle">แถบเหลือง = ใกล้พอแล้ว</text>
+<text x="600" y="292" font-size="14" fill="#78909c" text-anchor="middle">enter ถึง confirm</text>
+<path d="M395 150 H470" stroke="#90a4ae" stroke-width="3" stroke-dasharray="6 5"/><text x="432" y="138" font-size="15" fill="#546e7a" text-anchor="middle">ความคิดเดียวกัน</text>
 </svg>
 </div>
 
-ค่านิ่งก็ยังส่ง heartbeat ตามรอบเวลา ปลายทางจึงแยกได้ว่า "ค่านิ่ง" หรือ "บอร์ดดับ"
+ตัวควบคุมที่ดีต้องรู้ว่า "ใกล้พอแล้ว" ช่องกลางกันวาล์วสั่นไปมา · AI ก็มีช่องกลางเหมือนกัน คือ "ไม่แน่ใจ" ไม่สั่งอะไร ให้คนไปดู
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ</div>
-
----
-
-<!-- video:hvhtJORsE5Y -->
-## ดูวิดีโอ · MQTT QoS - Quality of Service | MQTT Essentials Part 7
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/hvhtJORsE5Y" title="MQTT QoS - Quality of Service | MQTT Essentials Part 7" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>MQTT QoS - Quality of Service | MQTT Essentials Part 7</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=hvhtJORsE5Y" target="_blank" rel="noopener">youtube.com/watch?v=hvhtJORsE5Y</a></p>
-<p><b>ดูอะไร:</b> ดูความต่างของ QoS 0, 1, 2 ว่าแต่ละระดับรับประกันอะไร และแลกกับอะไร</p>
-<p><b>ดูแล้วตอบ:</b> ข้อความสั่งหยุดปั๊มควรใช้ QoS ระดับไหน และข้อความค่าอุณหภูมิทุกวินาทีควรใช้ระดับไหน</p>
-</div>
-</div>
+<div class="credit">แนวคิดจากคอร์ส Game Console คาบพิเศษ (ตัวควบคุมสามระดับ และช่องว่าง)</div>
 
 ---
 
-<!-- /video:hvhtJORsE5Y -->
-
-## ลองเล่น · heartbeat กับ alert เดินคนละ timer
+## ลองเล่น · ช่องกลางของเสียงเด็กร้อง
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="จอ Emulator นับ beat alert และใบที่ถูกกลั้นไว้ พร้อมกราฟและเส้นเกณฑ์สีแดง"></div>
-<div class="credit">ภาพจาก BENTO Emulator · แนวคิดจากคอร์ส Smart Farm คาบพิเศษ</div>
+<div class="shot tall"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเฝ้าฟังเสียงเด็กร้อง ร้องไห้ ร้องมา 5 วินาที ยังไม่ถึง 20 วินาที"></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank">hmi-ai-baby-cry-watch</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a> → <b>Open in Python</b> → <b>▶ Run on Emulator</b> (ไฟล์นี้ไม่ต่อเน็ต)</span></li>
-<li><span>ดูเลข <b>beat</b> เดินตามรอบเวลา แม้ค่าไม่เปลี่ยน</span></li>
-<li><span>ดูเลข <b>alert</b> ขึ้นเฉพาะตอนค่าข้ามเส้นแดง ข้ามซ้ำเร็วเกินไปจะถูก <b>กลั้นไว้</b></span></li>
-<li><span>เปิดลิ้นชัก Console ดูทุกใบที่ส่งออกจริง</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> ปล่อย <code>SCENE_IP = ""</code> แล้ว Run on Emulator</span></li>
+<li><span>ดูบรรทัด "ร้องมา __ วินาที" กับ "ยังไม่ถึง 20 วินาที"</span></li>
+<li><span>หา <code>ALERT_MS</code> กับ <code>END_MS</code> ใต้ <code># ===== ตั้งค่า</code></span></li>
+<li><span>ตอบ: ร้อง 10 วินาทีแล้วเงียบ จอควรทำอะไร</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> beat มาเรื่อย ๆ ส่วน alert มาเป็นครั้งคราว ภาพนี้จบที่ beat 2 · alert 1 · กลั้นไว้ 1</div>
+<div class="see"><b>ควรเห็น</b> ร้องแล้วแต่ยังไม่นานพอ คือช่องกลาง ยังไม่เตือน · เงียบนานพอจึงนับว่าจบรอบร้อง</div>
 </div>
 </div>
 
 ---
 
-## ท่อสองแบบ: MQTT ซองเปิด · MQTTS ท่อปิดผนึก
+## ประตูความมั่นใจ: ใช่ · ไม่แน่ใจ · ไม่ใช่
 
 <div class="fig">
-<svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:430px" role="img" aria-label="ข้อความเดียวกันบนพอร์ตธรรมดาถูกคนในวง Wi-Fi อ่านออก ส่วนบนพอร์ต TLS อ่านไม่ออก">
-<text x="20" y="30" font-size="21" font-weight="700" fill="#e65100">MQTT ธรรมดา · พอร์ต 1883</text>
-<path d="M192 100 H908" stroke="#ffb74d" stroke-width="4" stroke-dasharray="10 8"/>
-<rect x="20" y="60" width="170" height="80" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
-<text x="105" y="108" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
-<rect x="910" y="60" width="170" height="80" rx="14" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
-<text x="995" y="96" font-size="20" font-weight="700" fill="#4527a0" text-anchor="middle">broker</text>
-<text x="995" y="122" font-size="14" fill="#37474f" text-anchor="middle">broker.hivemq.com</text>
-<rect x="522" y="148" width="56" height="36" rx="4" fill="#37474f"/><path d="M512 188 h76 l-7 8 h-62z" fill="#546e7a"/><ellipse cx="550" cy="166" rx="16" ry="9" fill="#fff"/><circle cx="550" cy="166" r="5" fill="#37474f"/>
-<text x="550" y="218" font-size="15" fill="#546e7a" text-anchor="middle">คนในวง Wi-Fi เดียวกัน</text>
-<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.42;0.43;0.95;1"/>
-<path d="M550 114 V146" stroke="#c62828" stroke-width="3" stroke-dasharray="5 4"/>
-<rect x="600" y="146" width="300" height="60" rx="10" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
-<text x="614" y="170" font-size="14" font-family="monospace" fill="#37474f">bento-esi/eva-07/telemetry</text>
-<text x="614" y="195" font-size="17" font-weight="700" font-family="monospace" fill="#e65100">{"count":7}</text>
-<text x="888" y="195" font-size="17" font-weight="700" fill="#c62828" text-anchor="end">อ่านออกหมด</text>
-</g>
-<g><rect x="-50" y="-16" width="100" height="32" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><text y="6" font-size="14" font-family="monospace" fill="#e65100" text-anchor="middle">{"count":7}</text><animateMotion dur="6s" repeatCount="indefinite" path="M240 100 H860" keyPoints="0;0;1;1" keyTimes="0;0.05;0.8;1" calcMode="linear"/></g>
-<text x="20" y="252" font-size="21" font-weight="700" fill="#2e7d32">MQTTS (TLS) · พอร์ต TLS ของ Scene = พอร์ต MQTT + 7000</text>
-<rect x="192" y="296" width="716" height="48" rx="24" fill="#e8f5e9" stroke="#2e7d32" stroke-width="4"/>
-<rect x="536" y="270" width="28" height="22" rx="4" fill="#2e7d32"/><path d="M542 270 v-7 a8 8 0 0 1 16 0 v7" fill="none" stroke="#2e7d32" stroke-width="4"/>
-<rect x="20" y="280" width="170" height="80" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
-<text x="105" y="328" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
-<rect x="910" y="280" width="170" height="80" rx="14" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
-<text x="995" y="316" font-size="20" font-weight="700" fill="#4527a0" text-anchor="middle">server</text>
-<text x="995" y="342" font-size="15" fill="#37474f" text-anchor="middle">BENTO Scene</text>
-<rect x="900" y="372" width="190" height="34" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><path d="M912 389 l6 6 l12 -13" fill="none" stroke="#2e7d32" stroke-width="3"/>
-<text x="1004" y="395" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="middle">ใบรับรองตรง: ตัวจริง</text>
-<rect x="522" y="368" width="56" height="36" rx="4" fill="#37474f"/><path d="M512 408 h76 l-7 8 h-62z" fill="#546e7a"/><ellipse cx="550" cy="386" rx="16" ry="9" fill="#fff"/><circle cx="550" cy="386" r="5" fill="#37474f"/>
-<text x="550" y="436" font-size="15" fill="#546e7a" text-anchor="middle">คนในวง Wi-Fi เดียวกัน</text>
-<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.42;0.43;0.95;1"/>
-<path d="M550 346 V366" stroke="#2e7d32" stroke-width="3" stroke-dasharray="5 4"/>
-<rect x="600" y="366" width="280" height="50" rx="10" fill="#f1f8e9" stroke="#2e7d32" stroke-width="2"/>
-<text x="614" y="388" font-size="14" font-family="monospace" fill="#37474f">17 03 03 00 19 91 b0 98 57</text>
-<text x="866" y="408" font-size="16" font-weight="700" fill="#2e7d32" text-anchor="end">อ่านไม่ออก</text>
-</g>
-<g><rect x="-50" y="-14" width="100" height="28" rx="4" fill="#1b2a1f"/><text y="5" font-size="13" font-family="monospace" fill="#7ee787" text-anchor="middle">17 03 03 00</text><animateMotion dur="6s" repeatCount="indefinite" path="M240 320 H860" keyPoints="0;0;1;1" keyTimes="0;0.05;0.8;1" calcMode="linear"/></g>
+<svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:360px" role="img" aria-label="คะแนน AI เข้ามาทีละผล ประตูดู 5 ผลล่าสุด ถึง confirm ครบ 3 ครั้งจึงตอบใช่ ระหว่างนั้นตอบไม่แน่ใจ">
+<line x1="110" y1="130" x2="690" y2="130" stroke="#2e7d32" stroke-width="2.5" stroke-dasharray="8 6"/>
+<line x1="110" y1="180" x2="690" y2="180" stroke="#ef6c00" stroke-width="2.5" stroke-dasharray="8 6"/>
+<g font-size="15" font-weight="700" text-anchor="end"><text x="104" y="135" fill="#2e7d32">confirm 65</text><text x="104" y="185" fill="#ef6c00">enter 40</text></g>
+<line x1="110" y1="260" x2="690" y2="260" stroke="#90a4ae" stroke-width="2"/>
+<rect x="130" y="224" width="32" height="36" rx="4" fill="#b0bec5"/>
+<text x="146" y="218" font-size="13" fill="#37474f" text-anchor="middle">18</text>
+<rect x="176" y="200" width="32" height="60" rx="4" fill="#b0bec5"/>
+<text x="192" y="194" font-size="13" fill="#37474f" text-anchor="middle">30</text>
+<rect x="222" y="168" width="32" height="92" rx="4" fill="#ffa726"/>
+<text x="238" y="162" font-size="13" fill="#37474f" text-anchor="middle">46</text>
+<rect x="268" y="116" width="32" height="144" rx="4" fill="#43a047"/>
+<text x="284" y="110" font-size="13" fill="#37474f" text-anchor="middle">72</text>
+<rect x="314" y="150" width="32" height="110" rx="4" fill="#ffa726"/>
+<text x="330" y="144" font-size="13" fill="#37474f" text-anchor="middle">55</text>
+<rect x="360" y="120" width="32" height="140" rx="4" fill="#43a047"/>
+<text x="376" y="114" font-size="13" fill="#37474f" text-anchor="middle">70</text>
+<rect x="406" y="98" width="32" height="162" rx="4" fill="#43a047"/>
+<text x="422" y="92" font-size="13" fill="#37474f" text-anchor="middle">81</text>
+<rect x="452" y="106" width="32" height="154" rx="4" fill="#43a047"/>
+<text x="468" y="100" font-size="13" fill="#37474f" text-anchor="middle">77</text>
+<rect x="498" y="164" width="32" height="96" rx="4" fill="#ffa726"/>
+<text x="514" y="158" font-size="13" fill="#37474f" text-anchor="middle">48</text>
+<rect x="544" y="194" width="32" height="66" rx="4" fill="#b0bec5"/>
+<text x="560" y="188" font-size="13" fill="#37474f" text-anchor="middle">33</text>
+<rect x="590" y="216" width="32" height="44" rx="4" fill="#b0bec5"/>
+<text x="606" y="210" font-size="13" fill="#37474f" text-anchor="middle">22</text>
+<rect x="636" y="230" width="32" height="30" rx="4" fill="#b0bec5"/>
+<text x="652" y="224" font-size="13" fill="#37474f" text-anchor="middle">15</text>
+<text x="400" y="284" font-size="14" fill="#546e7a" text-anchor="middle">คะแนนของคลาสไอ ผลใหม่ทุก 100 ms (POLL_MS)</text>
+<g><animateMotion dur="12s" repeatCount="indefinite" path="M0 0 H556" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="126" y="40" width="596" height="222" fill="#fff" opacity=".82"/><line x1="126" y1="40" x2="126" y2="262" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+<g><animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0 0;0 0;0 0;0 0;0 0;0 0;46 0;92 0;138 0;184 0;230 0;276 0;322 0" keyTimes="0;0.046;0.123;0.199;0.276;0.353;0.429;0.506;0.583;0.659;0.736;0.813;0.889"/><rect x="123" y="36" width="230" height="232" rx="10" fill="none" stroke="#124e78" stroke-width="3"/><text x="128" y="30" font-size="14" font-weight="700" fill="#124e78">N = 5 ผลล่าสุด</text></g>
+<text x="860" y="40" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">คำตอบของประตู</text>
+<rect x="760" y="60" width="200" height="48" rx="24" fill="#fff" stroke="#e53935" stroke-width="2.5"/>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;0;0;0;0;1;1;1;1;0;0" keyTimes="0;0.046;0.123;0.199;0.276;0.353;0.429;0.506;0.583;0.659;0.736;0.813;0.889"/><rect x="760" y="60" width="200" height="48" rx="24" fill="#e53935"/></g>
+<text x="860" y="91" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">ใช่</text>
+<rect x="760" y="122" width="200" height="48" rx="24" fill="#fff" stroke="#fb8c00" stroke-width="2.5"/>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;1;1;1;1;0;0;0;0;0;0" keyTimes="0;0.046;0.123;0.199;0.276;0.353;0.429;0.506;0.583;0.659;0.736;0.813;0.889"/><rect x="760" y="122" width="200" height="48" rx="24" fill="#fb8c00"/></g>
+<text x="860" y="153" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">ไม่แน่ใจ</text>
+<rect x="760" y="184" width="200" height="48" rx="24" fill="#fff" stroke="#43a047" stroke-width="2.5"/>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;1;0;0;0;0;0;0;0;0;1;1" keyTimes="0;0.046;0.123;0.199;0.276;0.353;0.429;0.506;0.583;0.659;0.736;0.813;0.889"/><rect x="760" y="184" width="200" height="48" rx="24" fill="#43a047"/></g>
+<text x="860" y="215" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">ไม่ใช่</text>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;1;1;0;0;0;0;0;0;0;0;0" keyTimes="0;0.046;0.123;0.199;0.276;0.353;0.429;0.506;0.583;0.659;0.736;0.813;0.889"/><text x="860" y="270" font-size="16" fill="#124e78" text-anchor="middle">ถึง confirm 0 จาก 5 · ต้อง K = 3</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;0;1;1;0;0;0;0;0;0;1" keyTimes="0;0.046;0.123;0.199;0.276;0.353;0.429;0.506;0.583;0.659;0.736;0.813;0.889"/><text x="860" y="270" font-size="16" fill="#124e78" text-anchor="middle">ถึง confirm 1 จาก 5 · ต้อง K = 3</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;0;0;0;1;0;0;0;0;1;0" keyTimes="0;0.046;0.123;0.199;0.276;0.353;0.429;0.506;0.583;0.659;0.736;0.813;0.889"/><text x="860" y="270" font-size="16" fill="#124e78" text-anchor="middle">ถึง confirm 2 จาก 5 · ต้อง K = 3</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;0;0;0;0;1;0;1;1;0;0" keyTimes="0;0.046;0.123;0.199;0.276;0.353;0.429;0.506;0.583;0.659;0.736;0.813;0.889"/><text x="860" y="270" font-size="16" fill="#124e78" text-anchor="middle">ถึง confirm 3 จาก 5 · ต้อง K = 3</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;0;0;0;0;0;1;0;0;0;0" keyTimes="0;0.046;0.123;0.199;0.276;0.353;0.429;0.506;0.583;0.659;0.736;0.813;0.889"/><text x="860" y="270" font-size="16" fill="#124e78" text-anchor="middle">ถึง confirm 4 จาก 5 · ต้อง K = 3</text></g>
 </svg>
 </div>
 
-TLS ให้สองอย่าง: เข้ารหัสทางเดิน และตรวจว่าปลายทางเป็นตัวจริง · ค่าที่วัดผิดตั้งแต่ต้น ไปถึงก็ยังผิด
+คะแนนสูงครั้งเดียวยังไม่ใช่เหตุการณ์ ต้องได้คะแนนถึงเกณฑ์ confirm ครบ K ครั้งใน N ผลล่าสุด ระหว่างรอ ให้ตอบว่า "ไม่แน่ใจ"
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ท่อสองแบบ) · คู่มือ BENTO Scene พื้นฐานที่ 8</div>
+<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (AI ต้องมีสิทธิ์ตอบว่าไม่แน่ใจ) · ค่า K N enter confirm จาก <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> · คะแนนในภาพเป็นตัวอย่าง</div>
 
 ---
 
-<!-- video:j9QmMEWmcfo -->
-## ดูวิดีโอ · SSL, TLS, HTTPS Explained
+<!-- video:u3LdI00902o -->
+## ดูวิดีโอ · Understanding Thresholds in Machine Learning
 
 <div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/j9QmMEWmcfo" title="SSL, TLS, HTTPS Explained" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<iframe width="400" height="225" src="https://www.youtube.com/embed/u3LdI00902o" title="Understanding Thresholds in Machine Learning" loading="lazy" frameborder="0" allowfullscreen></iframe>
 <div>
-<p><b>SSL, TLS, HTTPS Explained</b><br>ช่อง ByteByteGo · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=j9QmMEWmcfo" target="_blank" rel="noopener">youtube.com/watch?v=j9QmMEWmcfo</a></p>
-<p><b>ดูอะไร:</b> ดูขั้นตอนที่ใบรับรองและ CA ช่วยยืนยันว่าเราคุยกับเซิร์ฟเวอร์ตัวจริง</p>
-<p><b>ดูแล้วตอบ:</b> ตอนบอร์ดต่อ MQTTs กับ broker บอร์ดเช็กอะไรก่อนจะเชื่อว่าเป็น broker ตัวจริง</p>
+<p><b>Understanding Thresholds in Machine Learning</b><br>ช่อง Science Buddies · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=u3LdI00902o" target="_blank" rel="noopener">youtube.com/watch?v=u3LdI00902o</a></p>
+<p><b>ดูอะไร:</b> สังเกตว่าการขยับเกณฑ์ความมั่นใจ ทำให้จับผิดน้อยลงแต่พลาดของจริงมากขึ้น</p>
+<p><b>ดูแล้วตอบ:</b> ถ้าโมเดลตอบว่าใช่ด้วยความมั่นใจ 0.55 เราควรตอบว่าใช่ ไม่ใช่ หรือไม่แน่ใจ และเพราะอะไร</p>
 </div>
 </div>
 
 ---
 
-<!-- /video:j9QmMEWmcfo -->
+<!-- /video:u3LdI00902o -->
 
-## ของจริง: คำสั่งเดียวกัน ดักได้จากสองพอร์ต
-
-<div class="fig"><img src="img/guide/tls_wire_th.svg" alt="ไบต์ที่บันทึกได้จากพอร์ต 1883 อ่านหัวข้อและคำสั่งออก ส่วนพอร์ต 8883 เห็นแค่ application_data" style="max-height:500px"></div>
-
-ในภาพ: พอร์ตธรรมดา 1883 อ่านออกทุกตัว ส่วนพอร์ต TLS (ในภาพคือ 8883) อ่านไม่ออกเลย
-
-<div class="credit">คู่มือ BENTO Scene ตอนที่ 10 · ไบต์จริงที่คัดลอกจากการเชื่อมต่อบนเครื่องเดียวกัน</div>
-
----
-
-## ลองเล่น · Scene บอกเองว่าตอนนี้เข้ารหัสหรือยัง
+## ลองเล่น · หา K, N และ DEF_TH ในจอนับเสียงไอ
 
 <div class="play">
 <div>
-<div class="shot tall"><img src="img/course/s04-security.webp" alt="บน แผงต่อบอร์ดของ Scene กรอบสีเหลือง MQTT เปิดเฉพาะเครื่องนี้ (ไม่เข้ารหัส) และลิงก์ตั้งค่าความปลอดภัย ล่าง หน้าตั้งค่า การเชื่อมต่อ ความปลอดภัย แถวโหมดโบรกเกอร์และโหมด TLS"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 ถังน้ำเล็กที่ยังไม่แชร์ · บน: แผงต่อบอร์ด · ล่าง: หน้าที่ลิงก์เปิด · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot tall"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ สถานะไอ ยืนยันที่ 65% คะแนน 97%"></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> (ตัวที่โค้ชสาธิต)</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>ดู<b>กรอบสีเหลือง</b>บนแผงต่อบอร์ด อ่านว่าใครต่อได้ และเข้ารหัสไหม (กรอบเป็นสีเหลืองเฉพาะตอนที่ Scene ยังไม่แชร์)</span></li>
-<li><span>กดลิงก์ <b>ตั้งค่าความปลอดภัย</b> ในกรอบ</span></li>
-<li><span>อ่านแถว <b>โหมดโบรกเกอร์</b> กับ <b>โหมด TLS</b></span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> แล้ว Run on Emulator</span></li>
+<li><span>หาบรรทัด <code>K, N = 3, 5</code> และ <code>DEF_TH = (40, 65, 30)</code></span></li>
+<li><span>ดูสถานะบนจอ สามแบบ: เงียบ · เหมือนเสียงไอ · ไอ !</span></li>
+<li><span>จับคู่สามสถานะกับ ไม่ใช่ · ไม่แน่ใจ · ใช่</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> โหมดโบรกเกอร์ขึ้น "… ยังเป็น MQTT แบบธรรมดา ไม่เข้ารหัส" และโหมด TLS ขึ้น "ปิดอยู่" · งานรวมเราจะมาเปิดแถวนี้เอง</div>
-<div class="warn">ใช้ Scene บนเครือข่ายห้องแล็บเท่านั้น อย่าเปิดพอร์ตของ Scene ออกอินเทอร์เน็ต</div>
+<div class="see"><b>ควรเห็น</b> "ยืนยันที่ 65%" บนจอคือเกณฑ์ confirm ช่วง "เหมือนเสียงไอ" คือไม่แน่ใจ ซึ่งมีอยู่ในทุกแถว AI</div>
+</div>
+</div>
+
+<div class="warn">ผลของ AI ใน Emulator เป็นผลจำลอง ผลจริงต้องดูบนบอร์ด · บน Eva Kit เฟิร์มแวร์ 1.13.2 โมเดล Cough Detection และ Motion Detection โหลดขึ้นแล้ว แต่การนับไอและท่าทางจริงยังไม่มีใครลอง ผลของเราจึงเป็นข้อมูลใหม่ จดไว้ให้ดี</div>
+
+---
+
+## หัวใจของโค้ด: เรียกโมเดลในบอร์ด สี่คำสั่ง
+
+<div class="cols">
+<div>
+
+```python
+# hmi-ai-cough-monitor (ย่อ ตัด try/except)
+MODEL = "Cough Detection"   # ชื่อต้องตรงเป๊ะ
+def find_model():           # ① หาจากชื่อ ไม่ใช้เลขลำดับ
+    for m in edge_ai.models():
+        if m["name"] == MODEL:
+            return m
+    return None
+
+edge_ai.select(m["index"])  # โหลดและเริ่ม (ได้ถึง 15 วินาที)
+...
+finally:
+    edge_ai.stop()          # ③ คืนแกน AI เสมอ
+```
+
+</div>
+<div>
+
+```python
+r = edge_ai.result()
+if not r or r["label"] is None or r["seq"] == S["rseq"]:
+    return                  # ② ไม่มีผลใหม่ อย่านับซ้ำ
+S["rseq"] = r["seq"]
+sc = r["scores"]            # คะแนนทุกคลาส 0.0-1.0
+e = 0                       # คลาส 0 = ไม่มีเหตุการณ์
+for c in range(1, len(sc)):
+    if sc[c] > sc[e] or not e:
+        e = c
+p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
+```
+
+<div class="anim-in">
+<p>① เลขลำดับของโมเดลเปลี่ยนได้เมื่อติดตั้งตัวใหม่ ชื่อไม่เปลี่ยน</p>
+<p>② ถ้า <code>seq</code> เท่าเดิมแปลว่าเป็นผลเก่า ถ้านับซ้ำ ไอครั้งเดียวจะกลายเป็นหลายครั้ง</p>
+<p>③ บอร์ดรันโมเดลได้ทีละตัว ถ้าไม่ <code>stop()</code> ตัวเดิม ตัวถัดไปจะไม่ทำงาน</p>
+</div>
+
+</div>
+</div>
+
+---
+
+## แถว Edge AI ไหนใช้บน Eva Kit ได้
+
+<div class="tiles anim-in" style="grid-template-columns:repeat(5,1fr);gap:10px">
+<div class="tile"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ"><b class="t">ไอ · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a><br>กิจกรรม 1, 4 · มากับเฟิร์มแวร์</div>
+<div class="tile"><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟด้วยท่าทาง"><b class="t">ท่าทาง · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a><br>กิจกรรม 2, 4 · มากับเฟิร์มแวร์</div>
+<div class="tile"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้อง"><b class="t">เด็กร้อง · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a><br>กิจกรรม 4, เพิ่มเติม B · มากับเฟิร์มแวร์</div>
+<div class="tile"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักร"><b class="t">เครื่องจักร · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a><br>เพิ่มเติม A · ติดตั้งจาก Edge AI Store ก่อน</div>
+<div class="tile" style="background:#eceff1;border-color:#cfd8dc"><img src="img/ex/hmi-ai-fall-watch.webp" alt="จอเฝ้าระวังการล้ม"><b class="t" style="color:#607d8b">ไม่ใช้วันนี้</b><a href="https://ide.bentoedge.com/?example=hmi-ai-fall-watch" target="_blank"><code>hmi-ai-fall-watch</code></a><br>หัวไฟล์บอกว่ายังไม่ยืนยันโมเดล</div>
+</div>
+
+<div class="warn">แถว <code>devkit-1x-edge-ai-*</code> เป็นของ Dev Kit ไม่รันบน Eva Kit · ทุกแถวเป็นสาธิตการสอน ไม่ใช่อุปกรณ์การแพทย์ ไม่ใช่ระบบป้องกันเครื่องจักร</div>
+
+<div class="credit">ภาพจาก BENTO Emulator</div>
+
+---
+
+<!-- video:BApzsgq32mM -->
+## ดูวิดีโอ · How to Use Machine Learning for Predictive Maintenance
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/BApzsgq32mM" title="How to Use Machine Learning for Predictive Maintenance" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>How to Use Machine Learning for Predictive Maintenance</b><br>ช่อง RealPars · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=BApzsgq32mM" target="_blank" rel="noopener">youtube.com/watch?v=BApzsgq32mM</a></p>
+<p><b>ดูอะไร:</b> ดูว่าเครื่องจักรที่เริ่มเสียจะสั่นต่างจากเส้นฐานของตอนปกติ</p>
+<p><b>ดูแล้วตอบ:</b> บนบอร์ดของเรา เราจะเก็บเส้นฐานของการสั่นตอนปกติอย่างไร ก่อนตัดสินว่าผิดปกติ</p>
+</div>
+</div>
+
+---
+
+<!-- /video:BApzsgq32mM -->
+
+## แลกกัน: ยืนยันมาก ตอบช้า · ทดสอบด้วยตาราง ไม่ใช่ความรู้สึก
+
+<div class="cols">
+<div class="c55">
+
+| | AI ตอบ **ใช่** | AI ตอบ **ไม่แน่ใจ** | AI ตอบ **ไม่ใช่** |
+|---|---|---|---|
+| **เหตุการณ์จริง** (ไอ 10 ครั้ง) | <span style="color:#2e7d32;font-weight:700">จับได้</span> | ให้คนไปดู | <span style="color:#c62828;font-weight:700">พลาด</span> |
+| **ไม่ใช่เหตุการณ์** (พูด ตบมือ 10 ครั้ง) | <span style="color:#c62828;font-weight:700">เตือนผิด</span> | ให้คนไปดู | <span style="color:#2e7d32;font-weight:700">ถูก</span> |
+
+<div class="tip">ทดสอบห่างกันครั้งละ 3 วินาที ให้กลับเป็น "ไม่ใช่" ก่อน · เปลี่ยนทีละอย่าง (K, N <b>หรือ</b> เกณฑ์) แล้ววัดใหม่</div>
+
+</div>
+<div>
+
+| K, N | เตือนผิด | ตอบช้าลงอย่างน้อย |
+|---|---|---|
+| 1, 1 | มาก | ~1 ผล |
+| 3, 5 | น้อยลง | 3 × 100 ms |
+| 5, 5 | น้อยที่สุด | 5 × 100 ms |
+
+<div class="think">หน้างานของเรา <b>พลาด</b> กับ <b>เตือนผิด</b> อันไหนแพงกว่า ห้องผู้ป่วย: พลาดแพงกว่า · เครื่องที่หยุดแล้วเสียเงิน: เตือนผิดแพงกว่า</div>
+
+</div>
+</div>
+
+<div class="warn">ระบบหยุดฉุกเฉินของเครื่องจักร <b>อยู่ที่เครื่องเสมอ</b> ไม่อยู่ที่จอหรือ AI (หัวไฟล์ <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a>)</div>
+
+---
+
+## อะไรออกจากบอร์ด: ชี้ได้ในโค้ด และเห็นได้บนจอ
+
+<div class="cols">
+<div class="c45">
+<div class="shot"><img src="img/guide/farm_ai.webp" alt="BENTO Scene เปิดข้อความผล AI หนึ่งแถว ช่อง v boot seq t0 age sid m e drop และ src ของข้อมูลจำลอง"></div>
+<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene ภาค Secure Edge AI · แถวนี้เป็นข้อมูลจำลองของ Scene (มีช่อง src เป็น test ซึ่งบอร์ดจริงไม่ส่ง) รูปแบบเดียวกับ ai_payload()</div>
+</div>
+<div>
+
+```python
+# - Sent: only the class and the score (cough or quiet, a percent) and
+#   a counter. The microphone audio never leaves the board.
+#   ส่งเฉพาะชื่อคลาสกับคะแนน เสียงจากไมโครโฟนไม่ออกจากบอร์ด
+
+def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
+    # one event row [model, class, onset ms, peak %, length ms, id]
+    return json.dumps({"v": 2, "boot": S["boot"], "seq": seq,
+                       "t0": 0, "age": 0, "sid": None, "m": [mid],
+                       "e": [[0, ci, t_ms, pct, dur, eid]],
+                       "drop": 0})
+```
+
+<div class="anim-in">
+<p>ในข้อความมีแค่รหัสโมเดล คลาส เวลา คะแนน ความยาว และเลขเหตุการณ์ ไม่มีเสียง ไม่มีชื่อคน</p>
+<p>broker เป็น MQTT ธรรมดาในเครือข่ายปิดของ Scene จึงห้ามชี้ไป broker สาธารณะ</p>
+</div>
+
 </div>
 </div>
 
@@ -559,435 +674,233 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 
 # กิจกรรมของวันนี้
 
-<div class="lead">ทำคนเดียวได้ทุกกิจกรรม กิจกรรม 3–4 ต้องเห็นข้อความของตัวเองบนจอรวมของห้อง</div>
+<div class="lead">ทำคนเดียวได้ทุกกิจกรรม AI จะตอบผิดบ้างเป็นเรื่องปกติ จดตามที่เห็นจริง ตารางที่มีเลขจริงบอกได้มากกว่าคำว่า "ใช้ได้"</div>
 
-<div class="flow"><b>กิจกรรม 1<br>Wi-Fi</b><i>→</i><b>กิจกรรม 2<br>topic + payload</b><i>→</i><b>กิจกรรม 3<br>publish</b><i>→</i><b>กิจกรรม 4<br>subscribe + echo</b><i>→</i><b>งานรวม<br>MQTTs</b></div>
+<div class="flow"><b>กิจกรรม 1<br>นับเสียงไอ</b><i>→</i><b>กิจกรรม 2<br>วาดวงเปิดไฟ</b><i>→</i><b>กิจกรรม 3<br>ประตูความมั่นใจ</b><i>→</i><b>กิจกรรม 4<br>ปรับให้หน้างาน</b><i>→</i><b>งานรวม<br>ประตูสามทาง</b></div>
 
-<div class="budget"><span>ชื่ออุปกรณ์ <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>broker <b>broker.hivemq.com</b> พอร์ต <b>1883</b></span><span>topic <b>bento-esi/eva-&lt;เลขโต๊ะ&gt;/…</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
+<div class="budget"><span>คลิปเสียงไอ / เด็กร้องในมือถือ <b>เปิดเบา ๆ ใกล้ไมค์</b></span><span>บอร์ดรันโมเดลได้ <b>ทีละตัว</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
-<div class="chal"><b>ท้าทาย:</b> payload ของหน้างานใครเล็กที่สุด แต่เพื่อนอ่านแล้วเข้าใจทุกคีย์โดยไม่ต้องถาม?</div>
+<div class="chal"><b>ท้าทาย:</b> ใครได้ "เตือนผิด" น้อยที่สุดใน 10 ครั้ง โดยยังจับเหตุการณ์จริงได้ครบ?</div>
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง · ต่อ Wi-Fi ครั้งแรก
+## กิจกรรม 1 อุ่นเครื่อง · นับเสียงไอด้วยโมเดลในบอร์ด
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s02-01-wifi-first-connect.webp" alt="จอ Eva Kit แสดงสถานะต่อสำเร็จ เวลาที่ใช้ต่อ และ IP"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect" target="_blank">aiot-s02-01-wifi-first-connect</a></div>
-<div class="warn">รหัส Wi-Fi อยู่บนบอร์ดเท่านั้น ห้ามติดไปในไฟล์ที่ commit คลิป ภาพหน้าจอ หรือแชตกลุ่ม</div>
+<div class="shot"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ ชื่อโมเดล Cough Detection คะแนน และตัวนับครั้ง"></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a></div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect" target="_blank"><code>aiot-s02-01-wifi-first-connect</code></a> → <b>Open in Python</b></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a></p>
 <ol class="steps">
-<li><span>ต่อ Wi-Fi จากการ์ด <b>Wi-Fi Setting</b> บนบอร์ดก่อน</span></li>
-<li><span>บรรทัด 17 <code>WIFI_SSID</code> และบรรทัด 18 <code>WIFI_PASS</code> เป็นของห้อง</span></li>
-<li><span>กด <b>Program to Device</b> ดูป้าย "กำลังต่อ" สีส้มขึ้นก่อนจอนิ่ง</span></li>
-<li><span>จดเวลาที่ใช้ต่อ (ms) และ IP</span></li>
-<li><span>แก้บรรทัด 18 กลับเป็นตัวยึดเดิมทันที</span></li>
+<li><span>ปล่อย <code>SCENE_IP = ""</code> ไว้ บรรทัด 52 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ</span></li>
+<li><span>กด Run on Emulator ก่อน (ผลจำลอง) → Program to Device รอ "โมเดลบนบอร์ด: Cough Detection" (ถึงราว 15 วินาที)</span></li>
+<li><span>ไอ (หรือเปิดคลิปเสียงไอ) 5 ครั้ง แล้วพูดปกติ 5 ครั้ง</span></li>
+<li><span>อ่านส่วน <code># SECURITY</code> จดว่าอะไรส่ง อะไรไม่ออกจากบอร์ด</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดจริงแสดง IP ของวงห้อง (ไม่ใช่ <code>0.0.0.0</code>) และเวลาที่ใช้ต่อ และสำเนาบน IDE ไม่มีรหัสจริงค้างอยู่แล้ว</div>
+<div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดจริงขึ้นชื่อโมเดล ตัวเลข "ครั้ง" เดินตอนไอ ไม่เดินตอนพูด (หรือจดได้ว่าเดินผิดกี่ครั้ง) และตอบได้ว่าเสียงจากไมค์ออกจากบอร์ดไหม</div>
 </div>
 </div>
 
-<div class="tip">① จอนิ่งได้ถึงราว 85 วินาที ยังไม่ได้ค้าง รอก่อน ② ตอนยังไม่ต่อ wifi.ip() คืน <code>"0.0.0.0"</code> ซึ่ง <code>if</code> ถือว่าจริง ③ Authentication Failed คือรหัสผิด · Network Not Found คืออยู่นอกระยะ</div>
+<div class="tip">① ขึ้น "ไม่พบโมเดล" แปลว่าบอร์ดไม่มีโมเดลชื่อนี้ ให้แจ้งโค้ช ② "คะแนนไอ %" คือคะแนนของคลาสไอ ไม่ใช่ความดัง ③ ดูบรรทัด "ส่งเฉพาะชื่อคลาสกับคะแนน"</div>
 
 ---
 
-## กิจกรรม 2 ตั้งชื่อก่อนส่ง · topic และ payload
+## กิจกรรม 2 วาดวงในอากาศเพื่อเปิดไฟ
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic สีเขียว publish ได้ สีส้ม wildcard" style="max-height:215px"></div>
-<div class="shot"><img src="img/ex/aiot-s10-02-payload-shape.webp" alt="จอเทียบขนาด payload สามแบบเป็นไบต์" style="max-height:215px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · สองไฟล์นี้ไม่ต่อเน็ต รันได้ทันที</div>
+<div class="shot"><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟด้วยท่าทาง ไฟเปิด คะแนนท่า และท่าล่าสุด"></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank">hmi-ai-gesture-lamp</a> (โมเดล Motion Detection: นิ่ง · วาดวง · เขย่า)</div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a> แต่ละไฟล์กด <b>Open in Python</b></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a></p>
 <ol class="steps">
-<li><span>s10-01 บรรทัด 15 <code>DEVICE_ID = "eva-07"</code> (เลขโต๊ะตัวเอง) บรรทัด 16 <code>ROOT = "bento-esi"</code> → <b>Program to Device</b> ดู topic (เขียว) กับ wildcard (ส้ม)</span></li>
-<li><span>เขียน topic 4 ตัวของหน้างานที่เลือก และ wildcard 2 ตัวที่ฝั่งรับจะใช้ ลงใบงาน</span></li>
-<li><span>s10-02 แก้ <code>good</code> บรรทัด 45–48 เป็น payload ของหน้างาน มี <code>id</code> มีหน่วย ตัวเลขเป็นตัวเลข ส่งใหม่แล้วดูขนาด</span></li>
+<li><span>บรรทัด 53 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ กด Program to Device</span></li>
+<li><span>ถือบอร์ด (ระวังสาย USB) วาดวงในอากาศ 1 รอบ ดูไฟบนจอสลับ</span></li>
+<li><span>เขย่าบอร์ด 5 วินาที ไฟต้อง <b>ไม่</b> สลับ</span></li>
+<li><span>วางนิ่ง 10 วินาที</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดแสดง topic ที่ขึ้นต้น <code>bento-esi/eva-&lt;เลขโต๊ะ&gt;/</code> และตารางครบ 4 แถว พร้อมขนาดไบต์ที่อ่านจากจอบอร์ดจริง</div>
+<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบนบอร์ดจริงว่าวาดวง 3 ครั้ง ไฟบนจอสลับ 3 ครั้ง และเขย่า 5 วินาทีไฟไม่สลับ</div>
 </div>
 </div>
 
-<div class="tip">① wildcard ใช้ตอน subscribe เท่านั้น ใส่ตอน publish จะไม่มีใครได้รับ ② <code>"25.5"</code> ที่มีเครื่องหมายคำพูดเป็นสตริง dashboard จึงวาดกราฟไม่ได้ ③ อ่านกับดักบนหัวไฟล์ทั้งสอง</div>
+<div class="tip">① วาดวงช้า ๆ ใหญ่ ๆ ราว 1 วินาทีต่อรอบ ② <code>K, N = 3, 5</code> คือถึงเกณฑ์ 3 ครั้งใน 5 ผลล่าสุด ไม่ต้องติดกัน ③ เขย่าไม่ใช่คำสั่ง โปรแกรมจึงไม่ทำอะไร ซึ่งเป็นคำตอบที่ถูก</div>
 
 ---
 
-## กิจกรรม 3 ส่งขึ้น broker · publish
+## กิจกรรม 3 (เปิดไฟล์) · คัดลอกไฟล์ของคอร์สจาก GitHub ไปวางใน BENTO IDE
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอบันไดสามขั้น WiFi broker publish และตัวนับใบที่ส่ง"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank">aiot-s10-03-connect-and-publish</a></div>
-</div>
-<div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank"><code>aiot-s10-03-connect-and-publish</code></a></p>
-<ol class="steps">
-<li><span>เปิดตัวรับบนโน้ตบุ๊กค้างไว้<b>ก่อน</b>: subscribe <code>bento-esi/eva-&lt;เลขโต๊ะ&gt;/#</code> (MQTT Explorer หรือ <code>mosquitto_sub</code> ในใบงาน)</span></li>
-<li><span>บรรทัด 17–18 Wi-Fi ของห้อง · 19 <code>BROKER = "broker.hivemq.com"</code> · 20 <code>DEVICE_ID = "bento-esi-eva-&lt;เลขโต๊ะ&gt;"</code> · 23 <code>TOPIC = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry"</code></span></li>
-<li><span>บรรทัด 94 ลบ <code>username=MQTT_USER, password=MQTT_PASS, </code> ให้เหลือ <code>keepalive=60)</code></span></li>
-<li><span>กด <b>Program to Device</b> ดูป้ายสามขั้นไล่เป็นสีเขียว นับข้อความที่ตัวรับ · แก้บรรทัด 18 กลับเป็นตัวยึด</span></li>
-</ol>
-<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบนจอรวมครบ 10 ข้อความ <code>count</code> เรียง 1 ถึง 10 ไม่ข้าม และ <code>id</code> ตรงกับชื่ออุปกรณ์</div>
-</div>
-</div>
-
-<div class="tip">① ขั้น 2 แดง: สะกดชื่อ broker ผิด หรือ Wi-Fi ห้องปิดพอร์ต 1883 ② ใช้ <code>username=</code> ไม่ใช่ <code>user=</code> ③ <code>client_id</code> ซ้ำเพื่อน สองบอร์ดจะเตะกันหลุดทั้งคาบ</div>
-
----
-
-## หัวใจของโค้ด กิจกรรม 1 และ 3: สามบรรทัดที่ต้องอธิบายได้
-
-<div class="cols">
-<div>
-
-```python
-# aiot-s02-01 / aiot-s10-03
-st_wifi.text("1) WiFi        กำลังต่อ " + WIFI_SSID)
-ui.poll()                    # ① ป้ายขึ้นจอก่อน
-if not wifi.connect(WIFI_SSID, WIFI_PASS):  # บล็อกได้ ~85 วิ
-    st_wifi.text("1) WiFi        ต่อไม่ได้")
-    raise Stop
-st_wifi.text("1) WiFi        IP " + wifi.ip())
-```
-
-<div class="shot"><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="ป้ายสามขั้นขึ้นจอก่อนบรรทัดที่บล็อก" style="max-height:230px"></div>
-<div class="credit">① บนจอจริง: ป้ายแต่ละขั้นขึ้นก่อนบรรทัดที่บล็อก · ภาพจาก BENTO Emulator</div>
-
-</div>
-<div>
-
-```python
-# aiot-s10-03 (broker.hivemq.com: ลบ username= password=)
-ok = mqtt.connect(BROKER, port=1883,
-                  client_id=DEVICE_ID,  # ② ห้ามซ้ำเพื่อน
-                  keepalive=60)
-try:
-    sent = mqtt.publish(TOPIC, json.dumps(payload))
-except OSError:      # ③ ยังไม่ต่อ = โยน OSError ไม่ใช่คืน False
-    break
-# finally:
-mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกหยุดกลางทาง
-```
-
-<div class="anim-in">
-<p>① ระหว่าง <code>connect()</code> จอไม่ขยับเลย ป้ายบอกคนดูว่าบอร์ดยังทำงานอยู่</p>
-<p>② <code>client_id</code> ซ้ำ broker จะเตะตัวเก่าออก สองบอร์ดผลัดกันหลุด</p>
-<p>③ <code>True</code> แปลว่าส่งออกจากบอร์ดแล้ว ยังไม่แปลว่าถึง</p>
-</div>
-
-</div>
-</div>
-
-
----
-
-## ก่อนกิจกรรม 4: คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ
-
-<div class="fig"><img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้: ส่งคำสั่ง รอคำตอบ ดูผลจริง" style="max-height:400px"></div>
-
-`publish()` คืน True คือขั้นแรกเท่านั้น กิจกรรม 4 เราจะนับของที่กลับมาจริงให้เห็นกับตา
-
-<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 8</div>
-
----
-
-## กิจกรรม 4 รับคำสั่งกลับ · ส่งแล้วไม่ได้แปลว่าถึง
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/ex/aiot-s10-04-subscribe-command.webp" alt="จอรอคำสั่งจากข้างนอก แสดง topic ที่เฝ้าอยู่และคำสั่งล่าสุด" style="max-height:215px"></div>
-<div class="shot"><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอเทียบ publish บอกว่าสำเร็จ กับที่เดินทางกลับมาถึงจริง" style="max-height:215px"></div>
-<div class="credit">ภาพจาก BENTO Emulator</div>
-</div>
-<div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command" target="_blank"><code>aiot-s10-04-subscribe-command</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a></p>
-<ol class="steps">
-<li><span>s10-04 บรรทัด 19–20 Wi-Fi ของห้อง · 21 <code>BROKER</code> · 22 <code>DEVICE_ID</code> (แบบกิจกรรม 3) · 25 <code>TOPIC_CMD = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/command"</code> → <b>Program to Device</b></span></li>
-<li><span>จากโน้ตบุ๊กส่ง <code>{"cmd":"count"}</code> 3 ครั้ง <code>{"cmd":"beep"}</code> 1 ครั้ง และ <code>hello</code> 1 ครั้ง (MQTT Explorer หรือ <code>mosquitto_pub</code> ในใบงาน)</span></li>
-<li><span>s10-06 รอบปกติ: บรรทัด 21–24 แบบข้อ 1 · 29 <code>TOPIC_ECHO = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/echo"</code> → <b>Program to Device</b> จดเลขซ้ายและขวา</span></li>
-<li><span>รอบถูกรบกวน: บรรทัด 30 <code>N = 60</code> · 21–22 เป็น Hotspot มือถือ · เลขซ้ายถึงราว 10 ปิด Hotspot จดเลข · แล้วใส่วงห้องกลับ ส่งอีกครั้ง</span></li>
-</ol>
-<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบอร์ดเปลี่ยน "คำสั่งล่าสุด" ตามข้อความจากโน้ตบุ๊ก ข้อความที่ไม่ใช่ JSON ไม่ทำให้โปรแกรมตาย และตารางมีเลขจริงสองรอบ</div>
-</div>
-</div>
-
-<div class="tip">① payload เป็น <code>bytes</code> ต้อง <code>.decode()</code> ก่อน ② บัฟเฟอร์มีช่องเดียว เรียก <code>get_message()</code> ถี่ ๆ อย่า sleep นาน ③ QoS 0 คือส่งแล้วจบ ไม่มีใครยืนยันว่าได้รับ</div>
-
----
-
-## หัวใจของโค้ด กิจกรรม 4: ฟังให้ทัน แล้วนับของที่กลับมา
-
-<div class="cols">
-<div>
-
-```python
-# aiot-s10-04-subscribe-command
-mqtt.subscribe(TOPIC_CMD)
-while True:
-    msg = mqtt.get_message()   # ① ถามทุกรอบ ห้ามหลับยาว
-    if msg is not None:
-        topic, raw = msg       # raw เป็น bytes
-        try:
-            cmd = json.loads(raw.decode())
-        except ValueError:     # ② คนส่งมั่วได้เสมอ
-            cmd = {}
-    ui.poll()
-    time.sleep_ms(LOOP_MS)
-```
-
-</div>
-<div>
-
-```python
-# aiot-s10-06-sent-is-not-delivered (ย่อ)
-mqtt.subscribe(TOPIC_ECHO)     # ฟัง topic ของตัวเอง
-for i in range(1, N + 1):
-    if mqtt.publish(TOPIC_ECHO, json.dumps({"seq": i})):
-        claimed += 1           # "เราบอกว่าส่งแล้ว"
-    t0 = time.ticks_ms()
-    while time.ticks_diff(time.ticks_ms(), t0) < 400:
-        if mqtt.get_message() is not None:
-            seen += 1          # ③ "กลับมาจริง"
-        time.sleep_ms(20)
-```
-
-</div>
-</div>
-
-<div class="tip">① ข้อความใหม่ทับของเก่าเงียบ ๆ ถ้าถามไม่ทัน ② ข้อความที่ไม่ใช่ JSON ต้องไม่ทำให้โปรแกรมตาย ③ <code>claimed ≠ seen</code> เมื่อไร ป้ายผลต่างจะเป็นสีแดง</div>
-
----
-
-<!-- _class: sec -->
-
-<div class="when">2:15 – 2:40 · งานรวม (ระดับ 5) · Eva Kit เท่านั้น</div>
-
-# งานรวม · ล็อกสายด้วย MQTTs
-
-<div class="lead">วันนี้เราขึ้นบันไดขั้น 2 คือโหมด TLS ของ BENTO Scene บนโน้ตบุ๊กของตัวเอง</div>
-
-<img src="img/guide/fnd_ladder_th.svg" alt="บันไดการป้องกันห้าขั้นของ BENTO Scene" style="max-height:400px;background:#fff;border-radius:12px;padding:6px">
-
-<div class="credit" style="color:#e3f2fd">คู่มือ BENTO Scene บทเรียนที่ 0</div>
-
----
-
-## แผนที่พอร์ตของวันนี้: ใครคุยกับใคร ทางไหน
-
-<div class="fig">
-<svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:420px" role="img" aria-label="Eva Kit ต่อ broker.hivemq.com พอร์ต 1883 แบบธรรมดา และต่อ Scene ทางพอร์ต TLS ซึ่งเท่ากับพอร์ต MQTT บวก 7000 ส่วน reTerminal ก่อนรุ่น 2.3.3 ต่อ Scene ทางพอร์ต MQTT ธรรมดาในวง LAN ปิด">
-<defs>
-<path id="s04-p1" d="M222 125 C 480 125 600 60 838 60"/>
-<path id="s04-p3" d="M222 195 C 480 195 600 330 838 330"/>
-<path id="s04-p4" d="M222 355 C 480 355 600 380 838 380"/>
-</defs>
-<use href="#s04-p1" fill="none" stroke="#ffb74d" stroke-width="4" stroke-dasharray="10 8"/>
-<use href="#s04-p3" fill="none" stroke="#a5d6a7" stroke-width="14"/><use href="#s04-p3" fill="none" stroke="#2e7d32" stroke-width="4"/>
-<use href="#s04-p4" fill="none" stroke="#b0bec5" stroke-width="4" stroke-dasharray="10 8"/>
-<g><animateMotion dur="2.8s" repeatCount="indefinite" path="M222 125 C 480 125 600 60 838 60"/><circle r="7" fill="#ef6c00"/></g>
-<g><animateMotion dur="3.6s" repeatCount="indefinite" path="M222 195 C 480 195 600 330 838 330"/><circle r="8" fill="#1b5e20" stroke="#fff" stroke-width="2"/></g>
-<g><animateMotion dur="3s" repeatCount="indefinite" path="M222 355 C 480 355 600 380 838 380"/><circle r="7" fill="#78909c"/></g>
-<g font-size="17" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
-<text x="540" y="70" fill="#e65100" text-anchor="middle">1883 · ธรรมดา · กิจกรรม 3–4</text>
-<text x="360" y="286" fill="#2e7d32">TLS · พอร์ต MQTT + 7000 · งานรวม</text>
-<text x="540" y="406" fill="#607d8b" text-anchor="middle">พอร์ต MQTT ธรรมดา · วง LAN ปิดของ Scene</text>
-</g>
-<g fill="#2e7d32"><rect x="332" y="270" width="20" height="16" rx="3"/></g>
-<g fill="none" stroke="#2e7d32" stroke-width="3"><path d="M336 270 v-5 a6 6 0 0 1 12 0 v5"/></g>
-<g text-anchor="middle">
-<rect x="20" y="100" width="200" height="120" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
-<text x="120" y="150" font-size="23" font-weight="700" fill="#1565c0">Eva Kit</text>
-<text x="120" y="178" font-size="15" fill="#37474f">ทุกกิจกรรม + งานรวม</text>
-<rect x="20" y="310" width="200" height="90" rx="16" fill="#e0f2f1" stroke="#00897b" stroke-width="4"/>
-<text x="120" y="350" font-size="21" font-weight="700" fill="#00695c">reTerminal</text>
-<text x="120" y="378" font-size="15" fill="#37474f">ก่อน 2.3.3 ไม่มี TLS</text>
-<rect x="840" y="15" width="245" height="90" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
-<text x="962" y="52" font-size="19" font-weight="700" fill="#4527a0">broker.hivemq.com</text>
-<text x="962" y="80" font-size="14" fill="#37474f">อินเทอร์เน็ต · ใครก็อ่านได้</text>
-<rect x="840" y="300" width="245" height="110" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
-<text x="962" y="336" font-size="20" font-weight="700" fill="#4527a0">BENTO Scene</text>
-<text x="962" y="362" font-size="15" fill="#37474f">บนโน้ตบุ๊ก</text>
-<text x="962" y="388" font-size="14" fill="#37474f">TLS = พอร์ต MQTT + 7000</text>
-</g>
-</svg>
-</div>
-
-reTerminal ก่อน 2.3.3 ไม่มี TLS ใช้ MQTT ธรรมดาในวง LAN ปิดของ Scene · 2.3.3 ขึ้นไปต่อ TLS ได้หลังจับคู่ · เลขพอร์ตจริงดูที่ Scene แสดง
-
----
-
-## งานรวม ขั้น 1 · แชร์ Scene ในเครือข่ายของห้อง
-
-<div class="play" style="grid-template-columns:1.4fr 1fr">
-<div>
-<div class="shot"><img src="img/course/s04-share.webp" alt="ซ้าย ป้ายเครื่องนี้เท่านั้น หน้าต่างแชร์และจับคู่ และหน้าต่างตั้งรหัสลับของเจ้าของ ขวา หน้าต่างแชร์ในเครือข่ายนี้เลยไหม และป้ายแชร์แล้ว เฉพาะที่จับคู่ กับ IP เครื่องนี้" style="max-height:440px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 ถังน้ำเล็ก เปิดแผงช่าง · ซ้าย ① ถึง ④ ขวา ⑤ ⑥ · IP ในภาพถูกปิดไว้ · เลขในภาพตรงกับขั้นทางขวา</div>
-</div>
-<div>
-<ol class="steps">
-<li><span><b>เปลี่ยนระบบ</b> → <b>ถังน้ำเล็ก</b> · เปิด <b>แผงช่าง</b> · กดป้าย <b>เครื่องนี้เท่านั้น</b></span></li>
-<li><span>หน้าต่าง <b>แชร์และจับคู่</b> กด <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b></span></li>
-<li><span>พิมพ์รหัสลับเอง 12 ตัวอักษรขึ้นไป ในช่อง <b>รหัสลับ</b> และ <b>พิมพ์ซ้ำ</b> (จำไว้เอง ห้ามจดลงไฟล์ที่ส่งงาน)</span></li>
-<li><span>กด <b>ตั้งรหัสลับและล็อกเลย</b> ป้ายเปลี่ยนเป็น <b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b></span></li>
-<li><span>หน้าต่าง <b>แชร์ในเครือข่ายนี้เลยไหม</b> กด <b>แชร์ตอนนี้</b> (ไม่ใช่ <b>ไว้ทีหลัง</b>) Scene เริ่มโบรกเกอร์ใหม่</span></li>
-<li><span>ป้ายต้องเป็น <b>แชร์แล้ว · เฉพาะที่จับคู่</b> · <b>IP เครื่องนี้</b> บนแผงต่อบอร์ดต้องไม่ใช่ 127.0.0.1</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> กรอบบนแผงต่อบอร์ดไม่เป็นสีเหลืองแล้ว และขึ้น "แชร์แล้ว · เฉพาะที่จับคู่: เฉพาะอุปกรณ์ที่จับคู่แล้วต่อได้"</div>
-</div>
-</div>
-
----
-
-## งานรวม ขั้น 2 · เปิด TLS ก่อนจับคู่
-
-<div class="play" style="grid-template-columns:1.4fr 1fr">
-<div>
-<div class="shot"><img src="img/course/s04-tls-on.webp" alt="บน ปุ่มตั้งค่ามุมขวาบน ล่าง หน้าตั้งค่า การเชื่อมต่อ ความปลอดภัย เลือก TLS ฝั่งโบรกเกอร์ ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่ และสถานะ TLS แถวตอนนี้ขึ้นเปิด TLS ฝั่งโบรกเกอร์" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 หลังกดบันทึก · บน: ปุ่มมุมขวาบนของหน้าต่าง · พอร์ตในภาพ (8883) เป็นของเครื่องที่ถ่าย ของคุณอาจต่างไป · เลขในภาพตรงกับขั้นทางขวา</div>
-<div class="tip">ต้องใช้ Eva Kit 1.13.2 ขึ้นไปเมื่อจับคู่ตอนโหมด TLS ของโบรกเกอร์เปิด (Scene 0.6.7 ไม่รับรุ่นเก่ากว่า) · บอร์ดที่เคยจับคู่ตอน Scene เปิดโหมด TLS ด้วยเฟิร์มแวร์รุ่นเก่า ถอนสิทธิ์แล้วจับคู่ใหม่ · ขั้นจับคู่เองยังไม่เข้ารหัส จับคู่บนเครือข่ายของห้องที่ไว้ใจได้</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>กด <b>ตั้งค่า</b> มุมขวาบน</span></li>
-<li><span><b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> เลื่อนลงผ่านหลายหัวข้อ ถึง <b>โหมด TLS ของโบรกเกอร์</b></span></li>
-<li><span>เลือก <b>TLS ฝั่งโบรกเกอร์</b></span></li>
-<li><span>กด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b></span></li>
-<li><span>หัวข้อ <b>สถานะ TLS</b>: แถว <b>ตอนนี้</b> ต้องขึ้น <b>เปิด TLS ฝั่งโบรกเกอร์</b> · แถว <b>พอร์ต MQTT ผ่าน TLS</b> คือพอร์ต MQTT + 7000 (ต่างกันทุกเครื่อง ไม่ต้องพิมพ์ลงไฟล์)</span></li>
-<li><span>กด ✕</span></li>
-</ol>
-</div>
-</div>
-
----
-
-## งานรวม ขั้น 3 · จับคู่ Eva Kit (สร้างรหัส)
-
-<div class="play" style="grid-template-columns:1fr 1.15fr">
-<div>
-<div class="shot"><img src="img/course/s04-pair.webp" alt="บน หน้าต่างแชร์และจับคู่ ปุ่มจับคู่บอร์ด ล่าง แบบฟอร์มจับคู่บอร์ด ช่องชื่อบอร์ด ชนิดอุปกรณ์ บทบาท และปุ่มสร้างรหัส" style="max-height:470px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 ที่แชร์แล้ว · บน: หน้าต่างแชร์และจับคู่ · ล่าง: จับคู่บอร์ด · เลขในภาพตรงกับขั้นทางขวา</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>กดป้าย <b>แชร์แล้ว · เฉพาะที่จับคู่</b> หน้าต่าง <b>แชร์และจับคู่</b> ขึ้น กด <b>จับคู่บอร์ด</b></span></li>
-<li><span>ช่อง <b>ชื่อบอร์ด</b> ลบ <code>dk-01</code> แล้วพิมพ์ <code>eva-&lt;เลขโต๊ะ&gt;</code></span></li>
-<li><span><b>ชนิดอุปกรณ์</b> เป็น <b>บอร์ด BENTO</b> · <b>บทบาท</b> เป็น <b>เซนเซอร์ (ส่งค่าอย่างเดียว)</b> (ค่าเริ่มต้นถูกแล้ว)</span></li>
-<li><span>กด <b>สร้างรหัส</b></span></li>
-</ol>
-<div class="tip">ช่อง <b>เครือข่ายนี้เป็นของฉัน</b> ไม่ต้องติ๊ก Scene จะได้ถามให้กด <b>รับเข้า</b> ก่อน (หน้าถัดไป) · รหัสใช้ได้ครั้งเดียว ภายใน 10 นาที</div>
-</div>
-</div>
-
----
-
-## งานรวม ขั้น 3 (ต่อ) · ใส่รหัสที่บอร์ด แล้วกดรับเข้า
-
-<div class="play" style="grid-template-columns:1.3fr 1fr">
-<div>
-<div class="shot"><img src="img/course/s04-pair-join.webp" alt="ซ้าย แผ่นรหัสจับคู่บอร์ด กรอบเตือนเฟิร์มแวร์ รหัส ที่อยู่สำหรับบอร์ดบน Wi-Fi และปุ่มเสร็จ ขวา การ์ดบอร์ดขอเข้าร่วม ชื่ออุปกรณ์ eva-07 และปุ่มรับเข้า"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 ที่เปิด TLS แล้ว · ซ้าย: แผ่นรหัส (รหัส คิวอาร์ IP และลายนิ้วมือ CA ถูกปิดไว้) · ขวา: การ์ดจากบอร์ดทดสอบ (mock) ที่ส่งคำขอแทน Eva Kit จริง · ขั้น ② ทำที่ TERMINAL จึงไม่มีในภาพ</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>แผ่นรหัสขึ้นรหัส และที่อยู่ <code>IP:พอร์ต</code> บนบรรทัด <b>… สำหรับบอร์ดบน Wi-Fi นี้</b></span></li>
-<li><span>TERMINAL ของ IDE (ต่อ Eva Kit อยู่) พิมพ์สองบรรทัดนี้ ใส่รหัส IP และพอร์ตจากแผ่นรหัส</span></li>
-<li><span>การ์ด <b>บอร์ดขอเข้าร่วม</b> ขึ้น ตรวจ <b>ชื่ออุปกรณ์</b> และ <b>ที่อยู่ IP</b> ว่าเป็นบอร์ดของเรา แล้วกด <b>รับเข้า</b></span></li>
-<li><span>การ์ดปิด แผ่นรหัสยังเปิดอยู่ กด <b>เสร็จ</b></span></li>
-</ol>
-
-```python
-import mqtt
-mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหัส>", 8090, timeout_ms=120000)
-```
-
-<div class="tip">8090 เป็นตัวอย่าง ใช้พอร์ตบนแผ่นรหัส · เปิด TLS อยู่ แผ่นรหัสเตือนว่าเฟิร์มแวร์ก่อน Eva 1.13.2 ต้องอัปเดตก่อนจับคู่ · รหัสหมดอายุแล้วกด <b>สร้างรหัสใหม่</b></div>
-</div>
-</div>
-
----
-
-## งานรวม ขั้น 4 (เปิดไฟล์) · คัดลอกไฟล์ของคอร์สจาก GitHub ไปวางใน BENTO IDE
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s04-copy-raw.webp" alt="บน หน้าไฟล์ s04_scene_tls_publish.py บน GitHub ไอคอน Copy raw file ข้างปุ่ม Raw ล่าง BENTO IDE แท็บ Python และบรรทัด 1 หลังวาง" style="max-height:420px"></div>
+<div class="shot"><img src="img/course/s03-copy-raw.webp" alt="บน หน้าไฟล์ s04_confidence_gate.py บน GitHub ไอคอน Copy raw file ข้างปุ่ม Raw ล่าง BENTO IDE แท็บ Python และบรรทัด 1 หลังวาง" style="max-height:420px"></div>
 <div class="credit">ภาพจาก GitHub และ BENTO IDE ใน Chrome · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py" target="_blank"><code>s04_scene_tls_publish.py</code></a> กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b> มุมขวาบนของกรอบโค้ด</span></li>
+<li><span>เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-eva-edge-ai/examples/s04_confidence_gate.py" target="_blank"><code>s04_confidence_gate.py</code></a> กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b> มุมขวาบนของกรอบโค้ด</span></li>
 <li><span>ใน BENTO IDE กดแท็บ <b>Python</b> (ป้าย MICROPYTHON ขึ้น Editable)</span></li>
 <li><span>คลิกในตัวแก้โค้ด กด Ctrl+A (Mac ⌘A) แล้ว Ctrl+V (Mac ⌘V) วางทับทั้งไฟล์</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้น <code># s04_scene_tls_publish.py</code> ไฟล์ยาว 169 บรรทัด และบรรทัด 37 คือ <code>SCENE_IP = ""</code> (หน้าถัดไปวาง IP ที่บรรทัดนี้)</div>
+<div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้น <code># s04_confidence_gate.py</code> และไฟล์ยาว 223 บรรทัด</div>
 <div class="tip">ไฟล์นี้เป็นของคอร์ส ไม่มีใน Examples · วางโดยไม่กด Ctrl+A ก่อน โค้ดเก่าจะค้างปนอยู่ในไฟล์</div>
 </div>
 </div>
 
 ---
 
-## งานรวม ขั้น 4–6 · ส่งจริงผ่านพอร์ต TLS
+## กิจกรรม 3 ประตูความมั่นใจ: วัดด้วยตัวเลข
 
-<div class="play" style="grid-template-columns:.62fr 1.38fr">
+<div class="play">
 <div>
-<div class="shot"><img src="img/guide/tls_boards.webp" alt="แผงต่อบอร์ดของ Scene มีป้าย TLS ข้างชื่อการเชื่อมต่อ" style="max-height:430px"></div>
-<div class="credit">ภาพจาก BENTO Scene · ป้าย TLS ข้างชื่อแปลว่าเข้ารหัสแล้ว · ในภาพคือบอร์ดทดสอบ tls-watch บน Scene ที่ยังไม่แชร์ ของคุณจะเป็น eva-&lt;เลขโต๊ะ&gt;</div>
+<div class="shot"><img src="img/course/s03-gate.webp" alt="จอ s04_confidence_gate.py ใน BENTO Emulator: หัวจอ eva-00 ชื่อโมเดล Cough Detection ช่อง AI ตอบว่า ตัวนับ ใช่ ไม่แน่ใจ ไม่ใช่ และบรรทัด K=3 N=5" style="max-height:230px"></div>
+<div class="credit">ภาพจาก BENTO Emulator (PSoC Edge Eval Kit) · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-eva-edge-ai/examples/s04_confidence_gate.py" target="_blank">s04_confidence_gate.py</a> ผล AI ในภาพเป็นผลจำลอง</div>
+
+| K, N | จริง 10: ใช่ / ไม่แน่ใจ / ไม่ใช่ | ไม่ใช่ 10: ใช่ / ไม่แน่ใจ / ไม่ใช่ |
+|---|---|---|
+| 3, 5 | __ / __ / __ | __ / __ / __ |
+| 1, 1 | __ / __ / __ | __ / __ / __ |
+
 </div>
 <div>
+<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-eva-edge-ai/examples/s04_confidence_gate.py" target="_blank"><code>s04_confidence_gate.py</code></a> วางลงแท็บ <b>Python</b> ตามหน้าก่อน (Copy raw file → Ctrl+A → Ctrl+V)</p>
+<ol class="steps">
+<li><span>บรรทัด 26 แก้ <code>DEVICE_ID</code> กด Program to Device แตะปุ่ม <b>Console</b> สีเขียวมุมขวาล่าง ดูรายชื่อโมเดลจริง ไม่ตรงให้แก้ <code>WANT</code> (บรรทัด 29–30)</span></li>
+<li><span>ทดสอบเหตุการณ์จริง 10 ครั้ง + ไม่ใช่เหตุการณ์ 10 ครั้ง (พูด ตบมือ เคาะโต๊ะ) จดช่อง "AI ตอบว่า"</span></li>
+<li><span>บรรทัด 31 ตั้ง <code>K, N = 1, 1</code> ส่งใหม่ แล้วทำซ้ำ</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ตารางครบด้วยเลขจริงจากบอร์ด และบอกได้ว่า "เตือนผิด" เปลี่ยนไปเท่าไรเมื่อเปลี่ยน K, N</div>
+</div>
+</div>
+
+<div class="tip">① ไม่แน่ใจ คือคะแนนถึง enter แล้ว แต่ยังไม่ถึง confirm ครบ K ครั้ง ② ดูฟังก์ชัน <code>gate()</code> ในส่วน 3 ③ เว้น 3 วินาทีระหว่างครั้ง ให้กลับเป็น "ไม่ใช่" ก่อน</div>
+
+---
+
+## หัวใจของโค้ด กิจกรรม 3 และงานรวม: `gate()` สามทาง
+
+<div class="cols">
+<div class="c55">
 
 ```python
-# sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py
-SCENE_IP = ""          # บรรทัด 37: IP โน้ตบุ๊กที่เปิด Scene (ว่าง = SIM)
-PREFIX = "tiny/"       # บรรทัด 39: ถังน้ำเล็ก ไม่ต้องแก้
-DESK = "00"            # บรรทัด 40: เลขโต๊ะ 2 หลัก
-TOPIC = PREFIX + "dev/" + DEVICE + "/telemetry"  # พื้นที่ของบอร์ดเอง
-if not (hasattr(mqtt, "paired") and mqtt.paired()):  # ①
-    show_link("LOST")
-ok = mqtt.connect(tls=True)   # ② ที่อยู่ พอร์ต CA จากที่จับคู่ · อยู่ใน try
-mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วินาที
+# s04_confidence_gate.py
+# ---- 3) ลอจิกตัดสินใจ (ประตูความมั่นใจ - ไม่แตะฮาร์ดแวร์) ----
+def gate(history, enter_at, confirm_at):
+    if not history:
+        return NO
+    hits = 0
+    for p in history:            # ① N ผลล่าสุด
+        if p >= confirm_at:
+            hits += 1
+    if hits >= K:                # ② ครบ K จึงตอบใช่
+        return YES
+    if history[-1] >= enter_at:  # ③ ได้ยินแต่ยังไม่พอ
+        return UNSURE
+    return NO
 ```
 
-<div class="boss">
-
-**4)** เปิด [`s04_scene_tls_publish.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-mqtt-mqtts/examples/s04_scene_tls_publish.py) กดไอคอน **Copy raw file** ข้างปุ่ม **Raw** · ใน IDE แท็บ **Python** กด Ctrl+A แล้ว Ctrl+V (Mac: ⌘A ⌘V) · บรรทัด 37 วาง IP จากไอคอนคัดลอก**ข้าง IP** บนแผงต่อบอร์ด (กด **▸ วิธีต่อบอร์ดใหม่** ก่อน) ระหว่าง `""` · บรรทัด 40 `DESK` เป็นเลขโต๊ะ → **Program to Device** **5)** ตอบสามข้อลงใบงาน **6)** reTerminal ก่อน 2.3.3: จบแล้วตั้ง **โหมด TLS ของโบรกเกอร์** กลับเป็น **ปิด** แล้วกด **บันทึกและเริ่มโบรกเกอร์ใหม่** (2.3.3 ขึ้นไปเปิดค้างได้)
-**ผ่านเมื่อ:** จอ Eva Kit ขึ้น **LIVE** พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น `tiny/dev/eva-<เลขโต๊ะ>/telemetry` แผงต่อบอร์ดมีป้าย **TLS** ข้างชื่อ และตอบครบสามข้อ · ส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที
-
 </div>
+<div>
+
+<div class="anim-in">
+<p>① <code>history</code> เก็บคะแนน N ผลล่าสุด ผลเก่าหลุดออกเอง</p>
+<p>② ครบ K ครั้งที่ถึง confirm จึงเชื่อ เวลาที่ช้าลง ≈ K × <code>POLL_MS</code> ขึ้นไป</p>
+<p>③ ช่องกลางนี้แหละที่งานรวมต้องตัดสินว่าหน้างานจะทำอะไร</p>
+</div>
+
+<div class="cap">ไฟล์ของคอร์ส · ลอกแบบ edge_ai ทั้งชุดจาก <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> แต่ตัดเหลือเรื่องเดียว: คำตอบสามทาง</div>
 
 </div>
 </div>
 
 ---
 
-## งานรวม ขั้น 5 · ตอบสามข้อ
+## กิจกรรม 4 ปรับ AI ให้เข้ากับหน้างานของฉัน
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้อง ร้องมากี่วินาที" style="max-height:220px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank">hmi-ai-baby-cry-watch</a></div>
+
+| แถว | ตัวเลขที่ลองแก้ |
+|---|---|
+| [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) | `ALERT_N, ALERT_MS = 5, 60000` |
+| [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch) | `ALERT_MS` · `END_MS` |
+| [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) | `K, N = 3, 5` |
+
+</div>
+<div>
+<p><b>เปิด</b> 1 แถวที่ใกล้หน้างานที่สุด</p>
+<ol class="steps">
+<li><span>หาตัวเลขในส่วน <code># ===== ตั้งค่า</code> ที่หน้างานของเราควรต่างไป</span></li>
+<li><span>แก้ แล้วทดสอบบนบอร์ด</span></li>
+<li><span>หา <code>ai_payload()</code> แล้วจดทุกช่องที่ส่งออก (<code>m</code> <code>e</code> <code>seq</code> ...) ว่าคืออะไร</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> พฤติกรรมบนบอร์ดจริงเปลี่ยนตามที่แก้ มีเหตุผล 1 ประโยคที่อ้างหน้างานจริง และชี้ใน <code>ai_payload()</code> ได้ว่าไม่มีเสียงหรือค่าดิบในข้อความ</div>
+</div>
+</div>
+
+<div class="tip">① ถามตัวเองว่า "ถ้าเตือนบ่อยไป คนหน้างานจะทำอะไร" ② <code>5, 60000</code> แปลว่า 5 ครั้งใน 60 วินาที ③ ดูคอมเมนต์ <code># one event row [model, class, onset ms, peak %, length ms, id]</code></div>
+
+---
+
+## งานรวม · AI ที่ตอบว่าไม่แน่ใจได้ ของหน้างานฉัน
 
 <div class="cols">
 <div class="c55">
-<div class="shot"><img src="img/guide/tls_term_watch.svg" alt="mosquitto_sub กับ ca.pem อ่านข้อความผ่านพอร์ต TLS ได้" style="background:#fff;max-height:300px"></div>
-<div class="shot"><img src="img/guide/tls_term_noca.svg" alt="mosquitto_sub ที่ไม่ใช้ ca.pem ต่อไม่ได้" style="background:#fff;max-height:80px"></div>
-<div class="credit">ภาพประกอบข้อ (ก) ไม่ต้องทำตาม · คู่มือ BENTO Scene ตอนที่ 10 · บน: มี CA ของ Scene อ่านได้ทุกบรรทัด · ล่าง: ไม่มี CA ตรวจตัวจริงไม่ผ่าน ต่อไม่ได้</div>
-</div>
-<div>
-
 <div class="boss">
 
-**(ก)** MQTT กับ MQTTs ต่างกันอย่างไร 3 ข้อ (พอร์ต การเข้ารหัส การตรวจว่าคุยกับปลายทางตัวจริง)
-**(ข)** MQTTs **กันไม่ได้** อะไร (ค่าที่วัดผิดตั้งแต่ต้น ก็ยังผิดเหมือนเดิมเมื่อไปถึงปลายทาง)
-**(ค)** reTerminal รุ่นก่อน 2.3.3 กับรุ่น 2.3.3 ขึ้นไป ต่อ Scene ต่างกันอย่างไรเรื่อง TLS
+**ระดับ 5** · ต่อจาก [`s04_confidence_gate.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-eva-edge-ai/examples/s04_confidence_gate.py) + วิธีคุมไฟจาก [`s03_field_watch.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py)
+
+1. เลือกโมเดลที่ตรงกับหน้างาน (แก้ `WANT` คงไว้สองบรรทัด)
+2. "ไม่แน่ใจ" ที่หน้างานฉันต้องทำอะไร: เติม `action(verdict)` ใต้บรรทัด 110 คืน เงียบ / ให้คนไปดู / เตือน
+3. ไฟ LED 3 แบบ: เติม `show_leds()` ใต้บรรทัด 94 เรียกใต้บรรทัด 202 ดับไฟใต้บรรทัด 214 (เจ็ดจุดเรียงในใบงาน)
+4. ทดสอบ 20 ครั้ง แล้วเลือก K, N พร้อมคำนวณว่าช้าลงอย่างน้อยกี่ ms
+5. หนึ่งบรรทัด: "สิ่งที่ออกจากบอร์ดคือ ___ สิ่งที่ไม่ออกคือ ___"
+
+**ผ่านเมื่อ:** ① ไฟบนบอร์ดจริงแสดง 3 คำตอบถูก ② ตาราง 20 ครั้งเป็นเลขจริง ③ K, N พร้อมเหตุผลและเวลาที่ช้าลง 1 ประโยค ④ บรรทัดความเป็นส่วนตัวตรงกับ `summary()`
 
 </div>
-
-<div class="think">
-
-**ถ้าบอร์ดยังต่อ TLS ไม่ได้:** จดข้อความบนจอ Eva Kit และที่ TERMINAL แล้วเรียกโค้ช · จอขึ้น "จับคู่ตอน TLS ปิด" แปลว่าจับคู่ก่อนเปิด TLS ต้องถอนสิทธิ์แล้วจับคู่ใหม่
-
+</div>
+<div>
+<div class="fig">
+<svg viewBox="0 0 440 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="ไฟสามแบบบนบอร์ดตามคำตอบของประตู">
+<rect x="10" y="10" width="420" height="310" rx="16" fill="#1e5631"/>
+<text x="220" y="44" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">Eva Kit ของเรา</text>
+<g font-size="18" font-weight="700" fill="#fff">
+<g opacity=".25"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values=".25;.25;1;.25" keyTimes="0;0.33;0.66;1"/><circle cx="70" cy="100" r="24" fill="#e53935"/></g>
+<text x="110" y="107">ใช่ = ไฟเตือนติด</text>
+<g opacity=".25"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values=".25;1;.4;1;.25;.25" keyTimes="0;0.33;0.41;0.5;0.58;1"/><circle cx="70" cy="180" r="24" fill="#ffb300"/></g>
+<text x="110" y="187">ไม่แน่ใจ = อีกดวง กะพริบช้า</text>
+<circle cx="70" cy="260" r="24" fill="#263238" stroke="#90a4ae" stroke-width="3"/>
+<text x="110" y="267">ไม่ใช่ = ไฟดับ</text>
+</g>
+</svg>
+</div>
+<div class="tip">① ช้าลง ≈ K × <code>POLL_MS</code> ขึ้นไป ② สั่งไฟในจังหวะวาดจอ ไฟ "ไม่แน่ใจ" จึงกะพริบได้ ③ เทียบ <code>step()</code> ใน <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a></div>
+</div>
 </div>
 
+---
+
+## ติดตั้งโมเดลจาก Local Edge AI Store
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s03-store.webp" alt="หน้า Local Edge AI Store กรอบ 2 Sign in with GitHub กรอบ 3 Connect a board กรอบ 4 ตัวกรอง IMU / motion กรอบ 5 ปุ่ม Deploy ของการ์ด Anomalous Vibration" style="max-height:420px"></div>
+<div class="credit">ภาพจาก Local Edge AI Store ใน Chrome ตอนยังไม่ต่อบอร์ด · เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>BENTO IDE กด <b>Disconnect</b> (พอร์ตหนึ่งใช้ได้ทีละหน้าเว็บ)</span></li>
+<li><span>เปิด <b>edgeai-store.tesaiot.dev</b> ใน Chrome → <b>Sign in with GitHub</b> มุมขวาบน (ต้องมีบัญชี)</span></li>
+<li><span>เสียบ<b>เฉพาะบอร์ดที่จะติดตั้ง</b> → <b>Connect a board</b> → เลือกพอร์ต KitProg3</span></li>
+<li><span>แถบ SENSOR ทางซ้ายกด <b>IMU / motion</b></span></li>
+<li><span>การ์ด <b>Anomalous Vibration</b> กด <b>Deploy →</b> แล้วกด <b>Deploy</b> ในหน้าต่างยืนยัน</span></li>
+<li><span>รอราว 25 วินาทีจนขึ้น <b>Loaded onto the board</b> (บอร์ดรีสตาร์ทเอง) แล้วกลับไป Connect ใน IDE</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> รันตัวอย่างใหม่แล้วจอขึ้นชื่อโมเดล ไม่ใช่ "ไม่พบโมเดล"</div>
 </div>
 </div>
 
@@ -997,41 +910,43 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 <div class="cols">
 <div>
-<div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอหลุดแล้วต่อใหม่แบบเว้นระยะ พร้อมกราฟระยะรอ" style="max-height:290px"></div>
-<div class="quest"><b class="lv">เพิ่มเติม A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> → <b>Open in Python</b> · บรรทัด 21–22 เป็น Hotspot มือถือ · 23 <code>BROKER = "broker.hivemq.com"</code> · 24 <code>DEVICE_ID</code> แบบกิจกรรม 3 → <b>Program to Device</b> · ขึ้น online แล้วปิด Hotspot ราว 30 วินาทีจึงเปิดใหม่<br><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
-<div class="credit">ภาพจาก BENTO Emulator</div>
+<div class="shot"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น คะแนนผิดปกติ"></div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> หมอฟังเครื่องจักร · ติดตั้งโมเดล Anomalous Vibration จาก Local Edge AI Store (หน้าก่อนหน้า) แล้วรัน <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> ติดบอร์ดบนพัดลมตั้งโต๊ะ<br><b>ผ่านเมื่อ:</b> คะแนนผิดปกติต่างกันชัด ระหว่างพัดลมปกติกับพัดลมที่ติดเทปถ่วงใบพัดข้างเดียว</div>
 </div>
 <div>
-<div class="quest"><b class="lv">เพิ่มเติม B</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 2 · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-eva-sense/examples/s02_field_watch.py" target="_blank"><code>s02_field_watch.py</code></a> ทั้งไฟล์ (ปุ่มคัดลอกข้าง <b>Raw</b>) · บรรทัด 21 <code>DEVICE_ID = "eva-&lt;เลขโต๊ะ&gt;"</code> · เติม <code>import mqtt</code> กับบรรทัด <code>mqtt.connect(...)</code> ใต้บรรทัด 18 · บรรทัด 179 เปลี่ยน <code>print(report_line(...))</code> เป็น <code>mqtt.publish("bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry", report_line(...))</code> (ขั้นละเอียดในใบงาน)<br><b>ผ่านเมื่อ:</b> ตัวรับบนโน้ตบุ๊กเห็นข้อความทุก 3 วินาที และ <code>state</code> เปลี่ยนตามเสียง</div>
+<div class="shot"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้องกับปุ่มรับทราบ"></div>
+<div class="quest"><b class="lv">เพิ่มเติม B</b> เด็กร้องนานแค่ไหน · ส่ง <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> ลงบอร์ด เปิดคลิปเสียงเด็กร้องที่เตรียมไว้ 25 วินาที<br><b>ผ่านเมื่อ:</b> แถบแดงขึ้นหลังร้องนานเกินเกณฑ์ แตะ "รับทราบ" แล้วปิด และเล่าได้ว่าทำไม "รับทราบ" ไม่เท่ากับ "หายแล้ว"</div>
 </div>
 </div>
+
+<div class="credit">ภาพจาก BENTO Emulator</div>
 
 ---
 
-## Design Thinking ขั้น 2: Define
+## Design Thinking: Empathize → สรุปสิ่งที่ได้ยิน
 
 <div class="dt">
 
-**ใบงาน:** `design-thinking/dt-2-define_th.md` · จาก empathy map คาบ 3 เลือก **ผู้ใช้หนึ่งคน** กับ **ช่วงเวลาที่รู้ช้าหนึ่งช่วง**
+**ใบงาน:** `design-thinking/dt-1-empathize_th.md` · ถอดบทสัมภาษณ์ลงแผนที่ความรู้สึก (empathy map)
 
 </div>
 
 <div class="cols">
 <div>
 
-**Point of View (1 ประโยค)**
-> [ผู้ใช้] ต้องการ [สิ่งที่ต้องการ เขียนเป็นกริยา] เพราะ [สิ่งที่ได้ยินจากเขาเอง]
-
-ตัวอย่าง: "คนเลี้ยงปลาที่ต้องตื่นมาดูบ่อตอนดึก ต้องการรู้ว่าออกซิเจนเริ่มตกก่อนปลาลอยหัว เพราะครั้งล่าสุดรู้ตอนเช้าก็สายไปแล้ว"
+| **พูด** (คำพูดจริง) | **คิด** |
+|---|---|
+| | |
+| **ทำ** | **รู้สึก** |
+| | |
 
 </div>
 <div>
 
-**How Might We (3 ข้อ)** ขึ้นต้นด้วย "เราจะ...ได้อย่างไร"
-- วงกลม 1 ข้อที่จะพาไปคาบ 7 (Ideate)
-- เขียนว่าข้อความ MQTT ตัวแรกของระบบนี้จะเป็น **topic** อะไร **payload** อะไร
+- วงกลม 1 ช่วงที่คนหน้างาน **รู้ช้า** หรือต้องเดินไปดูเอง เราจะใช้ต่อในคาบ 5 (Define)
+- ถามเพิ่ม: ถ้ามี AI ช่วยฟังเสียงหรือจับการเคลื่อนไหวแทน **ยอมให้อะไรออกจากหน้างาน และไม่ยอมอะไร?**
 
-<div class="warn">หลังคำว่า ต้องการ ให้เขียนเป็นกริยา ไม่ใช่ "อยากได้แอป" และห้ามใส่ชื่อจริงของคนที่สัมภาษณ์ ใช้ตำแหน่งงานแทน</div>
+<div class="warn">ไม่จดชื่อ เบอร์ หรือข้อมูลที่ระบุตัวคนได้</div>
 
 </div>
 </div>
@@ -1044,10 +959,10 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 <div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 5 · รวมคุณ 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in">
-<div class="card" style="background:#124e78"><b>a1 · ตั้งชื่อ topic และ payload JSON</b>broker ส่งต่อตามชื่อ topic อย่างไร ชื่อแบบ ราก/อุปกรณ์/ชนิด ช่วยอะไร และทำไม payload ควรเล็ก คงที่ มีหน่วย และมีชื่ออุปกรณ์<span class="where">อ่านที่ สไลด์ "broker ส่งต่อตามชื่อ topic" และ "JSON: topic บอกว่าเรื่องอะไร" · <code>aiot-s10-01-topic-design</code> · <code>aiot-s10-02-payload-shape</code></span></div>
-<div class="card" style="background:#6a1b9a"><b>a2 · publish, subscribe และ retained</b>ผู้รับได้ข้อความเมื่อไร ทำไมคนที่ subscribe ทีหลังไม่เห็นข้อความเก่า และทำไม retained ใช้กับสถานะได้ แต่ห้ามใช้กับคำสั่ง<span class="where">อ่านที่ สไลด์ "publish ส่งเข้า topic" · ใบงานคาบ 0 พื้นฐานที่ 2</span></div>
-<div class="card" style="background:#00695c"><b>a3 · ส่งแล้วไม่ได้แปลว่าถึง</b>ทำไม publish() คืน True แต่ข้อความอาจไม่ถึง QoS 0 สัญญาอะไรกับเรา และทำไมคำสั่งต้องรอคำตอบกลับก่อนเชื่อว่าสำเร็จ<span class="where">อ่านที่ สไลด์ "คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ" · <code>aiot-s10-06-sent-is-not-delivered</code></span></div>
-<div class="card" style="background:#bf360c"><b>a4 · MQTT ซองเปิด กับ MQTTs ท่อปิดผนึก</b>TLS กันอะไรได้และกันอะไรไม่ได้ และ reTerminal ก่อนกับหลังรุ่น 2.3.3 ต่างกันอย่างไรเรื่อง TLS<span class="where">อ่านที่ สไลด์ "ท่อสองแบบ" และ "แผนที่พอร์ตของวันนี้" · ใบงาน งานรวม</span></div>
+<div class="card" style="background:#124e78"><b>a1 · AI ในบอร์ดตอบเป็นคลาสกับคะแนน</b>โมเดลในบอร์ดส่งอะไรออกมาทุกรอบ คะแนนต่างจากความดังอย่างไร และทำไมคะแนนสูงครั้งเดียวยังไม่ใช่เหตุการณ์<span class="where">อ่านที่ สไลด์ "หัวใจของโค้ด: เรียกโมเดลในบอร์ด สี่คำสั่ง" · <code>hmi-ai-cough-monitor</code></span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · ประตูความมั่นใจ: ใช่ ไม่แน่ใจ ไม่ใช่</b>คะแนนต้องถึง confirm กี่ครั้งใน N ผลล่าสุดถึงตอบว่าใช่ ช่วงไหนตอบไม่แน่ใจ และหน้างานของคุณควรทำอะไรตอนที่ AI ไม่แน่ใจ<span class="where">อ่านที่ สไลด์ "ประตูความมั่นใจ" · <code>s04_confidence_gate.py</code> · <code>hmi-ai-gesture-lamp</code></span></div>
+<div class="card" style="background:#00695c"><b>a3 · ยืนยันมาก ตอบช้า: ทดสอบด้วยตาราง</b>ตาราง 20 ครั้งแยกจับได้ พลาด และเตือนผิดอย่างไร หน้างานของคุณพลาดกับเตือนผิดอันไหนแพงกว่า และเลือก K, N จากตัวเลขอย่างไร<span class="where">อ่านที่ สไลด์ "แลกกัน: ยืนยันมาก ตอบช้า" · ใบงาน กิจกรรม 3 และงานรวม</span></div>
+<div class="card" style="background:#bf360c"><b>a4 · อะไรออกจากบอร์ด: Edge AI กับความเป็นส่วนตัว</b>ทำไมเสียงดิบกับค่า IMU ดิบอยู่ในบอร์ด ส่งออกแค่ชื่อคลาสกับคะแนน และชี้ในโค้ดได้อย่างไรว่าอะไรออกไปบ้าง<span class="where">อ่านที่ สไลด์ "อะไรออกจากบอร์ด" · ฟังก์ชัน ai_payload() ใน <code>hmi-ai-cough-monitor</code></span></div>
 </div>
 
 <div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
@@ -1062,18 +977,17 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 <div>
 
 ```
-s04 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
+s03 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
 ```
 
 **กฎหนึ่งบรรทัดของวันนี้**
 
 <ul class="anim-in">
-<li>ป้ายขึ้น <b>ก่อน</b> บรรทัดที่บล็อก</li>
-<li>topic: <b>ราก / อุปกรณ์ / ชนิด</b> · wildcard เฉพาะ subscribe</li>
-<li><b>นับของที่กลับมา</b> ไม่ใช่ True ของตัวเอง</li>
-<li>ส่งเมื่อเปลี่ยน แต่ <b>ส่งว่ายังอยู่</b> ด้วย</li>
-<li>ความลับ <b>อยู่บนบอร์ด</b> ไม่อยู่ในไฟล์หรือคลิป</li>
-<li>MQTTs วันนี้ใช้บน <b>Eva Kit</b> · reTerminal 2.3.3 ขึ้นไปต่อ TLS ได้หลังจับคู่ (คาบ 8)</li>
+<li>ใช้ขั้นที่ <b>ต่ำที่สุด</b> ของบันไดที่ได้ผล AI คือขั้นสุดท้าย</li>
+<li>หาโมเดลจาก <b>ชื่อ</b> และคืนแกน AI ใน <code>finally</code></li>
+<li>คะแนนครั้งเดียวยังไม่ใช่เหตุการณ์ ใช้ <b>K ใน N</b></li>
+<li><b>ไม่แน่ใจ</b> คือช่องกลาง ต้องมีที่ไปในหน้างาน</li>
+<li>ส่งออกจากบอร์ดแค่ <b>คลาส + คะแนน</b></li>
 </ul>
 
 </div>
@@ -1083,10 +997,13 @@ s04 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 
 **ก่อนคาบ 5**
 - ส่งคลิปสัปดาห์ที่ 4
-- Point of View + HMW ใน `dt-2-define_th.md`
-- เปิด reTerminal ให้ต่อ Wi-Fi ห้องไว้
+- สัมภาษณ์คนหน้างานให้เสร็จ + empathy map
+- ถาม Wi-Fi ที่บอร์ดใช้ได้ (ไม่ต้อง login ผ่านหน้าเว็บ)
 
 </div>
+
+<div class="shot"><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอบันไดสามขั้น WiFi broker publish ของคาบ 5" style="max-height:190px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · คาบ 5 ส่งข้อมูลออกเน็ต</div>
 
 </div>
 </div>
@@ -1097,4 +1014,4 @@ s04 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 
 # เจอกันคาบ 5
 
-<div class="lead">คาบหน้า: ทำจอหน้างานบน reTerminal ด้วย HMI Studio ตามแนว Smart HMI แล้ว Eva Kit จะส่งค่าให้จอนี้อย่างไร</div>
+<div class="lead">คาบหน้า: ส่งข้อมูลผ่าน Wi-Fi → MQTT → MQTTs และเช็กว่าข้อความถึงจริง เพราะส่งแล้วยังไม่ได้แปลว่าถึง</div>
