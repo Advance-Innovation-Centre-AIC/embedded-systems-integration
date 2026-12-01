@@ -4,7 +4,7 @@ theme: default
 paginate: true
 transition: fade
 header: "[หน้าหลักคอร์ส](../index.html#s13)"
-title: "คาบที่ 13 สปรินต์ MVP และ ให้ผู้ใช้ลอง: Embedded Systems Integration"
+title: "คาบที่ 13 สปรินต์ MVP และการทดสอบกับผู้ใช้: Embedded Systems Integration"
 ---
 
 <!-- fit-css -->

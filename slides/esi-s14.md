@@ -4,7 +4,7 @@ theme: default
 paginate: true
 transition: fade
 header: "[หน้าหลักคอร์ส](../index.html#s14)"
-title: "คาบที่ 14 ทำให้เสถียรและปลอดภัย และ ซ้อมสาธิต: Embedded Systems Integration"
+title: "คาบที่ 14 ทำให้เสถียรและปลอดภัย แล้วซ้อมสาธิต: Embedded Systems Integration"
 ---
 
 <!-- fit-css -->
