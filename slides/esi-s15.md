@@ -503,13 +503,13 @@ Embedded Systems Integration · คาบ 15 / 15
 ## ย้อนดูเส้นทาง 15 คาบ
 
 <div class="trio anim-in" style="grid-template-columns:repeat(7,1fr);gap:8px">
-<figure><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="อ่านทุกเซนเซอร์ของ Eva Kit" style="max-height:110px"><figcaption style="font-size:.6em"><b>1–4</b> Eva Kit เซนเซอร์ AI MQTT/MQTTs</figcaption></figure>
-<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำผ่าน Modbus" style="max-height:110px"><figcaption style="font-size:.6em"><b>5–6</b> reTerminal HMI Modbus</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="วัด ตัดสิน สั่ง รายงาน" style="max-height:110px"><figcaption style="font-size:.6em"><b>7</b> งานรวม IoT App ตัวแรก</figcaption></figure>
-<figure><img src="img/course/s00-thumb.webp" alt="BENTO Scene" style="max-height:110px"><figcaption style="font-size:.6em"><b>8–10</b> Scene ภารกิจ ต้นแบบ v0</figcaption></figure>
-<figure><img src="img/course/app-template-demo.webp" alt="Mobile App" style="max-height:110px"><figcaption style="font-size:.6em"><b>11</b> Mobile App ผู้จัดการ</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ถอยห่างแล้วรีเซ็ต" style="max-height:110px"><figcaption style="font-size:.6em"><b>12–13</b> ทดสอบ เสถียร ปลอดภัย</figcaption></figure>
-<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="MVP ของสาย" style="max-height:110px"><figcaption style="font-size:.6em"><b>14</b> Demo Day</figcaption></figure>
+<figure><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="อ่านทุกเซนเซอร์ของ Eva Kit" style="max-height:110px"><figcaption style="font-size:.6em"><b>2–5</b> Eva Kit เซนเซอร์ AI MQTT/MQTTs</figcaption></figure>
+<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำผ่าน Modbus" style="max-height:110px"><figcaption style="font-size:.6em"><b>6–7</b> reTerminal HMI Modbus</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="วัด ตัดสิน สั่ง รายงาน" style="max-height:110px"><figcaption style="font-size:.6em"><b>8</b> งานรวม IoT App ตัวแรก</figcaption></figure>
+<figure><img src="img/course/s00-thumb.webp" alt="BENTO Scene" style="max-height:110px"><figcaption style="font-size:.6em"><b>9–11</b> Scene ภารกิจ ต้นแบบ v0</figcaption></figure>
+<figure><img src="img/course/app-template-demo.webp" alt="Mobile App" style="max-height:110px"><figcaption style="font-size:.6em"><b>12</b> Mobile App ผู้จัดการ</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ถอยห่างแล้วรีเซ็ต" style="max-height:110px"><figcaption style="font-size:.6em"><b>13–14</b> ทดสอบ เสถียร ปลอดภัย</figcaption></figure>
+<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="MVP ของสาย" style="max-height:110px"><figcaption style="font-size:.6em"><b>15</b> Demo Day</figcaption></figure>
 </div>
 
 <div class="dt">
