@@ -146,7 +146,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 <!-- _class: cover -->
 <!-- _paginate: false -->
 
-![bg right:46% contain](img/guide/bs_window.webp)
+![bg right:46% contain](img/course/s00-thumb.webp)
 
 # คาบ 00 ปูพื้นก่อนลงมือ
 
@@ -981,7 +981,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 <div class="goal">เจอคำไหนในคาบหน้าแล้วนึกไม่ออก กลับมาเปิดหน้า "ภาพใหญ่ในภาพเดียว" ของคาบนี้ได้เสมอ</div>
 
-<div class="credit">ทุกคาบใช้คำเดียวกับคู่มือ BENTO Scene</div>
+<div class="credit">ทุกคาบใช้คำชุดนี้</div>
 
 ---
 
