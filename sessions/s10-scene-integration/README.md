@@ -74,7 +74,7 @@
 | 6 | บอร์ดที่จับคู่ส่งได้เฉพาะในพื้นที่ของตัวเอง `<PREFIX>dev/<ชื่อที่จับคู่>/…` ส่วน `gateway/status` และคำสั่งของชุดต้องจับคู่เป็น **ผู้ควบคุม** และติ๊กหัวข้อนั้น ส่งนอกนี้ถูกตัดทันที | reTerminal ส่งคำสั่งที่ `elder/dev/ret-07/out/cmd` และติ๊ก `elder/gateway/status` | reTerminal ส่ง `elder/dev/eva-07/cmd` (พื้นที่ของ Eva Kit) |
 | 7 | subscribe ได้เฉพาะพื้นที่ของตัวเองและหัวข้อของระบบ ฟังพื้นที่ของบอร์ดอื่นถูกตัดทันที ใช้หัวข้อเต็มทีละหัวข้อ และอย่า subscribe หัวข้อที่ตัวเองส่ง | `mqtt.subscribe(T_EVA)` (`elder/dev/ret-07/in/eva`) | reTerminal `mqtt.subscribe("elder/dev/eva-07/telemetry")` หรือ `mqtt.subscribe("elder/#")` |
 
-> ที่มา: คู่มือ BENTO Scene และ Smart HMI (ฉบับภาษาไทย) ส่วนที่ 1 กติกาของชื่อ topic · ส่วนที่ 2 หัวข้อ ติดตั้งและเปิดครั้งแรก (พอร์ต) และ ต่อบอร์ดจริงครั้งแรก ขั้นที่ 5 · ส่วนที่ 3 บทที่ 7 ต่อบอร์ด · หัวไฟล์ [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) ("ไม่ subscribe หัวข้อที่เราส่ง")
+> ที่มา: หัวไฟล์ [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) ("ไม่ subscribe หัวข้อที่เราส่ง")
 
 ### 4.1 สัญญาหัวข้อของต้นแบบ v0 (ทุกสายใช้รูปเดียวกัน)
 

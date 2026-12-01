@@ -146,7 +146,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 <!-- _class: cover -->
 <!-- _paginate: false -->
 
-![bg right:44% vertical contain](img/guide/m_tiny_06_run_a_fault_th_dark.webp)
+![bg right:44% vertical contain](img/ex/hmi-industry-scene-basic.webp)
 ![bg contain](img/guide/rb_reterminal_local_08.webp)
 
 # คาบ 08 ลงมือจริง: เป็นผู้ใช้ BENTO Scene

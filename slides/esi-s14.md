@@ -146,7 +146,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 <!-- _class: cover -->
 <!-- _paginate: false -->
 
-![bg right:44% vertical contain](img/guide/m_tiny_01_open_scene_th_dark.webp)
+![bg right:44% vertical contain](img/course/s00-thumb.webp)
 ![bg contain](img/ex/hmi-logistics-scene-basic.webp)
 
 # คาบ 14 Demo Day
@@ -179,7 +179,7 @@ Embedded Systems Integration · คาบ 14 / 14
 
 <div class="trio anim-in" style="grid-template-columns:repeat(4,1fr)">
 <figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="Eva Kit วัด ตัดสิน สั่ง รายงาน"><figcaption style="font-size:.72em"><b>Eva Kit</b> วัดและตัดสินที่หน้างาน</figcaption></figure>
-<figure><img src="img/guide/m_tiny_01_open_scene_th_dark.webp" alt="BENTO Scene เปิดชุดระบบ"><figcaption style="font-size:.72em"><b>BENTO Scene</b> หน้างานจำลอง + broker</figcaption></figure>
+<figure><img src="img/course/s00-thumb.webp" alt="BENTO Scene เปิดชุดระบบ"><figcaption style="font-size:.72em"><b>BENTO Scene</b> หน้างานจำลอง + broker</figcaption></figure>
 <figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ reTerminal ห้องเย็น"><figcaption style="font-size:.72em"><b>reTerminal</b> จอคนหน้างาน</figcaption></figure>
 <figure><img src="img/course/app-acked.webp" alt="Mobile App บอร์ดรับคำสั่งแล้ว"><figcaption style="font-size:.72em"><b>Mobile App</b> ผู้จัดการเห็นค่า รับทราบจากแอปบนโน้ตบุ๊ก Scene</figcaption></figure>
 </div>
@@ -214,7 +214,7 @@ Embedded Systems Integration · คาบ 14 / 14
 </g>
 </svg>
 <figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ลำดับสาธิต 5 นาที" ก่อน แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
-<figure><img src="img/guide/m_tiny_01_open_scene_th_dark.webp" alt="BENTO Scene เปิดครั้งแรก ธีมมืด"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอนี้ตอบคำถามอะไรให้คนหน้างาน พูดให้กรรมการฟังได้ใน 1 ประโยค</figcaption></figure>
+<figure><img src="img/course/s00-thumb.webp" alt="BENTO Scene เปิดครั้งแรก ธีมมืด"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอนี้ตอบคำถามอะไรให้คนหน้างาน พูดให้กรรมการฟังได้ใน 1 ประโยค</figcaption></figure>
 </div>
 
 <div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: กรรมการจะชี้บรรทัดแล้วถามว่าทำอะไร อธิบาย 3 บรรทัดสำคัญของตัวเองได้ก่อนขึ้นเวที</div>
@@ -303,7 +303,7 @@ Embedded Systems Integration · คาบ 14 / 14
 <div class="play">
 <div>
 <div class="trio">
-<figure><img src="img/guide/m_tiny_01_open_scene_th_dark.webp" alt="Scene บนโปรเจกเตอร์"><figcaption style="font-size:.7em">โน้ตบุ๊ก → โปรเจกเตอร์</figcaption></figure>
+<figure><img src="img/course/s00-thumb.webp" alt="Scene บนโปรเจกเตอร์"><figcaption style="font-size:.7em">โน้ตบุ๊ก → โปรเจกเตอร์</figcaption></figure>
 <figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ reTerminal"><figcaption style="font-size:.7em">reTerminal ใต้กล้องเอกสาร</figcaption></figure>
 <figure><img src="img/course/app-template-demo.webp" alt="มือถือ"><figcaption style="font-size:.7em">มือถือ ใต้กล้องเอกสาร</figcaption></figure>
 </div>
@@ -506,7 +506,7 @@ Embedded Systems Integration · คาบ 14 / 14
 <figure><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="อ่านทุกเซนเซอร์ของ Eva Kit" style="max-height:110px"><figcaption style="font-size:.6em"><b>1–4</b> Eva Kit เซนเซอร์ AI MQTT/MQTTs</figcaption></figure>
 <figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำผ่าน Modbus" style="max-height:110px"><figcaption style="font-size:.6em"><b>5–6</b> reTerminal HMI Modbus</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="วัด ตัดสิน สั่ง รายงาน" style="max-height:110px"><figcaption style="font-size:.6em"><b>7</b> งานรวม IoT App ตัวแรก</figcaption></figure>
-<figure><img src="img/guide/m_tiny_01_open_scene_th_dark.webp" alt="BENTO Scene" style="max-height:110px"><figcaption style="font-size:.6em"><b>8–10</b> Scene ภารกิจ ต้นแบบ v0</figcaption></figure>
+<figure><img src="img/course/s00-thumb.webp" alt="BENTO Scene" style="max-height:110px"><figcaption style="font-size:.6em"><b>8–10</b> Scene ภารกิจ ต้นแบบ v0</figcaption></figure>
 <figure><img src="img/course/app-template-demo.webp" alt="Mobile App" style="max-height:110px"><figcaption style="font-size:.6em"><b>11</b> Mobile App ผู้จัดการ</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ถอยห่างแล้วรีเซ็ต" style="max-height:110px"><figcaption style="font-size:.6em"><b>12–13</b> ทดสอบ เสถียร ปลอดภัย</figcaption></figure>
 <figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="MVP ของสาย" style="max-height:110px"><figcaption style="font-size:.6em"><b>14</b> Demo Day</figcaption></figure>

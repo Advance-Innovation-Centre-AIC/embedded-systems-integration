@@ -5,7 +5,7 @@
 **สไลด์:** [slides/esi-s14.html](../../slides/esi-s14.html)
 
 <!-- glance -->
-<img src="../../slides/img/guide/m_tiny_01_open_scene_th_dark.webp" alt="ภาพหน้าจอของจริงที่เกี่ยวกับคาบนี้" width="560">
+<img src="../../slides/img/course/s00-thumb.webp" alt="ภาพหน้าจอของจริงที่เกี่ยวกับคาบนี้" width="560">
 
 **ตอนจบคาบ เราจะได้:** การสาธิต MVP 5 นาทีที่เราอธิบายได้ทุกชิ้น
 
