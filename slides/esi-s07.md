@@ -3,8 +3,8 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s06)"
-title: "คาบ 07 สายสนาม Modbus TCP + Eva ถึง reTerminal · Embedded Systems Integration"
+header: "[หน้าหลักคอร์ส](../index.html#s07)"
+title: "คาบที่ 7 สายสนาม Modbus TCP และ Eva ถึง reTerminal: Embedded Systems Integration"
 ---
 
 <!-- fit-css -->

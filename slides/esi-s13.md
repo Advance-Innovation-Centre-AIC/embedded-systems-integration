@@ -3,8 +3,8 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s12)"
-title: "คาบ 13 สปรินต์ MVP + ให้ผู้ใช้ลอง · Embedded Systems Integration"
+header: "[หน้าหลักคอร์ส](../index.html#s13)"
+title: "คาบที่ 13 สปรินต์ MVP และ ให้ผู้ใช้ลอง: Embedded Systems Integration"
 ---
 
 <!-- fit-css -->

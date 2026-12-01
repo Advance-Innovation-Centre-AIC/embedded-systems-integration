@@ -3,8 +3,8 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s14)"
-title: "คาบ 15 Demo Day · Embedded Systems Integration"
+header: "[หน้าหลักคอร์ส](../index.html#s15)"
+title: "คาบที่ 15 Demo Day: Embedded Systems Integration"
 ---
 
 <!-- fit-css -->

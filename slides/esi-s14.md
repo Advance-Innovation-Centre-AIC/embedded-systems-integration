@@ -3,8 +3,8 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s13)"
-title: "คาบ 14 ทำให้เสถียรและปลอดภัย + ซ้อมสาธิต · Embedded Systems Integration"
+header: "[หน้าหลักคอร์ส](../index.html#s14)"
+title: "คาบที่ 14 ทำให้เสถียรและปลอดภัย และ ซ้อมสาธิต: Embedded Systems Integration"
 ---
 
 <!-- fit-css -->

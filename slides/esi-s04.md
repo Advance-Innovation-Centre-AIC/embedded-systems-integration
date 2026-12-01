@@ -3,8 +3,8 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s03)"
-title: "คาบ 04 Edge AI บน Eva Kit · Embedded Systems Integration"
+header: "[หน้าหลักคอร์ส](../index.html#s04)"
+title: "คาบที่ 4 Edge AI บน Eva Kit: Embedded Systems Integration"
 ---
 
 <!-- fit-css -->

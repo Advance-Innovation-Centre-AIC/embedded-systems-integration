@@ -3,8 +3,8 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s10)"
-title: "คาบ 11 เอา IoT App เข้า Scene · Embedded Systems Integration"
+header: "[หน้าหลักคอร์ส](../index.html#s11)"
+title: "คาบที่ 11 เอา IoT App เข้า Scene: Embedded Systems Integration"
 ---
 
 <!-- fit-css -->

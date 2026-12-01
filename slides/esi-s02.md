@@ -3,8 +3,8 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s01)"
-title: "คาบ 02 เปิดสนาม · Embedded Systems Integration"
+header: "[หน้าหลักคอร์ส](../index.html#s02)"
+title: "คาบที่ 2 เปิดสนาม: Embedded Systems Integration"
 ---
 
 <!-- fit-css -->

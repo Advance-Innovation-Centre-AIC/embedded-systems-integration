@@ -3,8 +3,8 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s11)"
-title: "คาบ 12 Mobile App ฝั่งผู้จัดการ · Embedded Systems Integration"
+header: "[หน้าหลักคอร์ส](../index.html#s12)"
+title: "คาบที่ 12 Mobile App ฝั่งผู้จัดการ: Embedded Systems Integration"
 ---
 
 <!-- fit-css -->

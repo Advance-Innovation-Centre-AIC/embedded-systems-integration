@@ -3,8 +3,8 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s00)"
-title: "คาบ 01 ปูพื้นก่อนลงมือ · Embedded Systems Integration"
+header: "[หน้าหลักคอร์ส](../index.html#s01)"
+title: "คาบที่ 1 ปูพื้นก่อนลงมือ: Embedded Systems Integration"
 ---
 
 <!-- fit-css -->
