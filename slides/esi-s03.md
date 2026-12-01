@@ -150,7 +150,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 
 # คาบ 03 Eva Kit รู้สึกได้
 
-## อ่าน · ตัดสิน · ลงมือ ในลูปเดียวที่ทำหลายงานต่างรอบเวลา
+## อ่าน ตัดสิน ลงมือ ในลูปเดียวที่ทำหลายงานต่างรอบเวลา
 
 > **ในลูปห้ามมี `sleep` ยาว** หลับ 5 วินาที ก็ไม่เห็นปุ่มเลย 5 วินาที
 
@@ -418,7 +418,7 @@ Embedded Systems Integration · คาบ 3 / 15
 ---
 
 <!-- video:IvU8m_30iK0 -->
-## ดูวิดีโอ · What is Switch Bounce and How to Debounce – ATM | Digi-Key Electronics
+## ดูวิดีโอ: What is Switch Bounce and How to Debounce – ATM | Digi-Key Electronics
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/IvU8m_30iK0" title="What is Switch Bounce and How to Debounce – ATM | Digi-Key Electronics" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -433,7 +433,7 @@ Embedded Systems Integration · คาบ 3 / 15
 
 <!-- /video:IvU8m_30iK0 -->
 
-## ลองเล่น · ปุ่มที่อ่านแค่ระดับ
+## ลองเล่น: ปุ่มที่อ่านแค่ระดับ
 
 <div class="play">
 <div>
@@ -478,7 +478,7 @@ Embedded Systems Integration · คาบ 3 / 15
 
 ---
 
-## ลองเล่น · หมุน POTEN แล้วนับข้อความที่ประหยัดได้
+## ลองเล่น: หมุน POTEN แล้วนับข้อความที่ประหยัดได้
 
 <div class="play">
 <div>
@@ -615,7 +615,7 @@ Embedded Systems Integration · คาบ 3 / 15
 
 ---
 
-## ลองเล่น · sleep เท่าเดิมทุกรอบ แต่ลูปไม่ตรงเวลา
+## ลองเล่น: sleep เท่าเดิมทุกรอบ แต่ลูปไม่ตรงเวลา
 
 <div class="play">
 <div>
@@ -670,7 +670,7 @@ Embedded Systems Integration · คาบ 3 / 15
 
 ---
 
-## ลองเล่น · จดค่าห้องเงียบของโต๊ะตัวเอง (ทำก่อนกิจกรรม 3 และงานรวม)
+## ลองเล่น: จดค่าห้องเงียบของโต๊ะตัวเอง (ทำก่อนกิจกรรม 3 และงานรวม)
 
 <div class="play">
 <div>
@@ -763,7 +763,7 @@ def level_of(value):
 ---
 
 <!-- video:GYd6gmAnNn4 -->
-## ดูวิดีโอ · Temperature hysteresis
+## ดูวิดีโอ: Temperature hysteresis
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/GYd6gmAnNn4" title="Temperature hysteresis" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -808,7 +808,7 @@ def level_of(value):
 ---
 
 <!-- video:oq1fLK5vn-g -->
-## ดูวิดีโอ · Why MicroPython is a Game Changer for Embedded Engineers
+## ดูวิดีโอ: Why MicroPython is a Game Changer for Embedded Engineers
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/oq1fLK5vn-g" title="Why MicroPython is a Game Changer for Embedded Engineers" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -839,7 +839,7 @@ def level_of(value):
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง · ไฟจริงกับปุ่มจริง
+## กิจกรรม 1 อุ่นเครื่อง: ไฟจริงกับปุ่มจริง
 
 <div class="play">
 <div>
@@ -1004,7 +1004,7 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
-## งานรวม (เปิดไฟล์) · คัดลอกไฟล์ของคอร์สจาก GitHub ไปวางใน BENTO IDE
+## งานรวม (เปิดไฟล์): คัดลอกไฟล์ของคอร์สจาก GitHub ไปวางใน BENTO IDE
 
 <div class="play">
 <div>
@@ -1024,7 +1024,7 @@ time.sleep_ms(LOOP_MS)
 
 ---
 
-## งานรวม · ฟังเสียงเครื่องจักร ตัดสิน เตือน รับทราบ
+## งานรวม: ฟังเสียงเครื่องจักร ตัดสิน เตือน รับทราบ
 
 <div class="play">
 <div>
@@ -1172,16 +1172,16 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 ---
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 3 · คลิปความรู้
+## คลิปประจำสัปดาห์ที่ 3: คลิปความรู้
 
 <div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 4 · รวมคุณ 2–3 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in" style="grid-template-columns:repeat(5,1fr)">
-<div class="card" style="background:#124e78"><b>a1 · ปุ่มกับลูกบิด: edge detection และเผื่อ deadband</b>ทำไมกดค้างครั้งเดียวต้องนับเป็นหนึ่ง และทำไมลูกบิดที่สั่นตลอดต้องมี deadband ก่อนส่งค่า<span class="where">อ่านที่ สไลด์ "ปุ่มเดียว อ่านได้ 3 แบบ" และ "ลูกบิดคือเลขที่สั่นตลอด" · <code>aiot-s01-11-lights-and-a-button</code> · <code>aiot-s05-03-pot-setpoint-deadband</code></span></div>
-<div class="card" style="background:#6a1b9a"><b>a2 · ลูปเดียว หลาย timer</b>ทำไมใช้ time.ticks_ms() กับ time.ticks_diff() แทน sleep ยาว และสองงานที่รอบเวลาต่างกันอยู่ในลูปเดียวโดยไม่พลาดการกดปุ่มได้อย่างไร<span class="where">อ่านที่ สไลด์ "ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ" · <code>aiot-s01-07-ticks-and-beat</code> · <code>aiot-s10-05-send-every-5s-still-listen</code></span></div>
-<div class="card" style="background:#00695c"><b>a3 · แยกลอจิกตัดสินใจออกจากฮาร์ดแวร์: เครื่องสถานะกับ hysteresis</b>ทำไมฟังก์ชันตัดสินไม่แตะฮาร์ดแวร์ สามสถานะเปลี่ยนกันเมื่อไร และสองเกณฑ์กันไฟเตือนติดดับรัวได้อย่างไร<span class="where">อ่านที่ สไลด์ "แยกลอจิกตัดสินใจออกจากฮาร์ดแวร์" และ "Hysteresis ใช้สองเกณฑ์" · <code>aiot-s12-01-state-machine</code></span></div>
-<div class="card" style="background:#bf360c"><b>a4 · FreeRTOS: บอร์ดมีหลายงานเดินพร้อมกันอยู่แล้ว</b>เฟิร์มแวร์ของ Eva Kit มีงานอะไรเดินอยู่ โปรแกรม Python ของเราเป็นอีกงานหนึ่ง และลูปหลาย timer ที่ผลัดกันทำต่างจากตัวจัดตารางของ FreeRTOS อย่างไร<span class="where">อ่านที่ สไลด์ "สะพานไป FreeRTOS" · ท่าที่ 1 กับท่าที่ 2 ใน <code>aiot-s01-07-ticks-and-beat</code></span></div>
-<div class="card" style="background:#455a64"><b>a5 · ค่าเฉลี่ยกับค่าทันที: AQI ของไทยคิดจาก PM2.5 อย่างไร</b>ทำไมดัชนีคุณภาพอากาศของไทยใช้ PM2.5 เฉลี่ย 24 ชั่วโมงแทนค่าทันที ห้าระดับแบ่งที่ค่าไหน และค่าเฉลี่ยยาวทำให้เตือนช้าลงเท่าไร<span class="where">อ่านที่ สไลด์ "ความสามารถเพิ่มเติม C: เตือนฝุ่น PM2.5" · <code>examples/s03_pm25_alert.py</code> · <code>hmi-environment-air-quality</code></span></div>
+<div class="card" style="background:#124e78"><b>a1 · ปุ่มกับลูกบิด: edge detection และเผื่อ deadband</b>ทำไมกดค้างครั้งเดียวต้องนับเป็นหนึ่ง และทำไมลูกบิดที่สั่นตลอดต้องมี deadband ก่อนส่งค่า<span class="where">อ่านที่ สไลด์ "ปุ่มเดียว อ่านได้ 3 แบบ" และ "ลูกบิดคือเลขที่สั่นตลอด", <code>aiot-s01-11-lights-and-a-button</code> และ <code>aiot-s05-03-pot-setpoint-deadband</code></span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · ลูปเดียว หลาย timer</b>ทำไมใช้ time.ticks_ms() กับ time.ticks_diff() แทน sleep ยาว และสองงานที่รอบเวลาต่างกันอยู่ในลูปเดียวโดยไม่พลาดการกดปุ่มได้อย่างไร<span class="where">อ่านที่ สไลด์ "ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ", <code>aiot-s01-07-ticks-and-beat</code> และ <code>aiot-s10-05-send-every-5s-still-listen</code></span></div>
+<div class="card" style="background:#00695c"><b>a3 · แยกลอจิกตัดสินใจออกจากฮาร์ดแวร์: เครื่องสถานะกับ hysteresis</b>ทำไมฟังก์ชันตัดสินไม่แตะฮาร์ดแวร์ สามสถานะเปลี่ยนกันเมื่อไร และสองเกณฑ์กันไฟเตือนติดดับรัวได้อย่างไร<span class="where">อ่านที่ สไลด์ "แยกลอจิกตัดสินใจออกจากฮาร์ดแวร์" กับ "Hysteresis ใช้สองเกณฑ์" และ <code>aiot-s12-01-state-machine</code></span></div>
+<div class="card" style="background:#bf360c"><b>a4 · FreeRTOS: บอร์ดมีหลายงานเดินพร้อมกันอยู่แล้ว</b>เฟิร์มแวร์ของ Eva Kit มีงานอะไรเดินอยู่ โปรแกรม Python ของเราเป็นอีกงานหนึ่ง และลูปหลาย timer ที่ผลัดกันทำต่างจากตัวจัดตารางของ FreeRTOS อย่างไร<span class="where">อ่านที่ สไลด์ "สะพานไป FreeRTOS" และท่าที่ 1 กับท่าที่ 2 ใน <code>aiot-s01-07-ticks-and-beat</code></span></div>
+<div class="card" style="background:#455a64"><b>a5 · ค่าเฉลี่ยกับค่าทันที: AQI ของไทยคิดจาก PM2.5 อย่างไร</b>ทำไมดัชนีคุณภาพอากาศของไทยใช้ PM2.5 เฉลี่ย 24 ชั่วโมงแทนค่าทันที ห้าระดับแบ่งที่ค่าไหน และค่าเฉลี่ยยาวทำให้เตือนช้าลงเท่าไร<span class="where">อ่านที่ สไลด์ "ความสามารถเพิ่มเติม C: เตือนฝุ่น PM2.5", <code>examples/s03_pm25_alert.py</code> และ <code>hmi-environment-air-quality</code></span></div>
 </div>
 
 <div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>

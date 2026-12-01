@@ -245,7 +245,7 @@ Embedded Systems Integration · คาบ 4 / 15
 ---
 
 <!-- video:Y1qwcPqxkp0 -->
-## ดูวิดีโอ · What is TinyML?
+## ดูวิดีโอ: What is TinyML?
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/Y1qwcPqxkp0" title="What is TinyML?" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -289,7 +289,7 @@ Embedded Systems Integration · คาบ 4 / 15
 
 ---
 
-## ลองเล่น · ขั้น 3: ต้องเห็นติดกันกี่รอบถึงจะเชื่อ
+## ลองเล่น ขั้น 3: ต้องเห็นติดกันกี่รอบถึงจะเชื่อ
 
 <div class="play">
 <div>
@@ -348,7 +348,7 @@ Embedded Systems Integration · คาบ 4 / 15
 
 ---
 
-## ลองเล่น · การสั่นวัดเป็น "กี่เท่าของเส้นฐาน"
+## ลองเล่น: การสั่นวัดเป็น "กี่เท่าของเส้นฐาน"
 
 <div class="play">
 <div>
@@ -410,7 +410,7 @@ Embedded Systems Integration · คาบ 4 / 15
 
 ---
 
-## ลองเล่น · ช่องกลางของเสียงเด็กร้อง
+## ลองเล่น: ช่องกลางของเสียงเด็กร้อง
 
 <div class="play">
 <div>
@@ -430,7 +430,7 @@ Embedded Systems Integration · คาบ 4 / 15
 
 ---
 
-## ประตูความมั่นใจ: ใช่ · ไม่แน่ใจ · ไม่ใช่
+## ประตูความมั่นใจ: ใช่ ไม่แน่ใจ หรือไม่ใช่
 
 <div class="fig">
 <svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:360px" role="img" aria-label="คะแนน AI เข้ามาทีละผล ประตูดู 5 ผลล่าสุด ถึง confirm ครบ 3 ครั้งจึงตอบใช่ ระหว่างนั้นตอบไม่แน่ใจ">
@@ -490,7 +490,7 @@ Embedded Systems Integration · คาบ 4 / 15
 ---
 
 <!-- video:u3LdI00902o -->
-## ดูวิดีโอ · Understanding Thresholds in Machine Learning
+## ดูวิดีโอ: Understanding Thresholds in Machine Learning
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/u3LdI00902o" title="Understanding Thresholds in Machine Learning" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -505,7 +505,7 @@ Embedded Systems Integration · คาบ 4 / 15
 
 <!-- /video:u3LdI00902o -->
 
-## ลองเล่น · หา K, N และ DEF_TH ในจอนับเสียงไอ
+## ลองเล่น: หา K, N และ DEF_TH ในจอนับเสียงไอ
 
 <div class="play">
 <div>
@@ -591,7 +591,7 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 ---
 
 <!-- video:BApzsgq32mM -->
-## ดูวิดีโอ · How to Use Machine Learning for Predictive Maintenance
+## ดูวิดีโอ: How to Use Machine Learning for Predictive Maintenance
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/BApzsgq32mM" title="How to Use Machine Learning for Predictive Maintenance" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -606,7 +606,7 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 
 <!-- /video:BApzsgq32mM -->
 
-## แลกกัน: ยืนยันมาก ตอบช้า · ทดสอบด้วยตาราง ไม่ใช่ความรู้สึก
+## แลกกัน: ยืนยันมาก ตอบช้า ทดสอบด้วยตาราง ไม่ใช่ความรู้สึก
 
 <div class="cols">
 <div class="c55">
@@ -684,7 +684,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง · นับเสียงไอด้วยโมเดลในบอร์ด
+## กิจกรรม 1 อุ่นเครื่อง: นับเสียงไอด้วยโมเดลในบอร์ด
 
 <div class="play">
 <div>
@@ -730,7 +730,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 ---
 
-## กิจกรรม 3 (เปิดไฟล์) · คัดลอกไฟล์ของคอร์สจาก GitHub ไปวางใน BENTO IDE
+## กิจกรรม 3 (เปิดไฟล์): คัดลอกไฟล์ของคอร์สจาก GitHub ไปวางใน BENTO IDE
 
 <div class="play">
 <div>
@@ -845,7 +845,7 @@ def gate(history, enter_at, confirm_at):
 
 ---
 
-## งานรวม · AI ที่ตอบว่าไม่แน่ใจได้ ของหน้างานฉัน
+## งานรวม: AI ที่ตอบว่าไม่แน่ใจได้ ของหน้างานฉัน
 
 <div class="cols">
 <div class="c55">
@@ -954,15 +954,15 @@ def gate(history, enter_at, confirm_at):
 ---
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 4 · คลิปความรู้
+## คลิปประจำสัปดาห์ที่ 4: คลิปความรู้
 
 <div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 5 · รวมคุณ 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in">
-<div class="card" style="background:#124e78"><b>a1 · AI ในบอร์ดตอบเป็นคลาสกับคะแนน</b>โมเดลในบอร์ดส่งอะไรออกมาทุกรอบ คะแนนต่างจากความดังอย่างไร และทำไมคะแนนสูงครั้งเดียวยังไม่ใช่เหตุการณ์<span class="where">อ่านที่ สไลด์ "หัวใจของโค้ด: เรียกโมเดลในบอร์ด สี่คำสั่ง" · <code>hmi-ai-cough-monitor</code></span></div>
-<div class="card" style="background:#6a1b9a"><b>a2 · ประตูความมั่นใจ: ใช่ ไม่แน่ใจ ไม่ใช่</b>คะแนนต้องถึง confirm กี่ครั้งใน N ผลล่าสุดถึงตอบว่าใช่ ช่วงไหนตอบไม่แน่ใจ และหน้างานของคุณควรทำอะไรตอนที่ AI ไม่แน่ใจ<span class="where">อ่านที่ สไลด์ "ประตูความมั่นใจ" · <code>s04_confidence_gate.py</code> · <code>hmi-ai-gesture-lamp</code></span></div>
-<div class="card" style="background:#00695c"><b>a3 · ยืนยันมาก ตอบช้า: ทดสอบด้วยตาราง</b>ตาราง 20 ครั้งแยกจับได้ พลาด และเตือนผิดอย่างไร หน้างานของคุณพลาดกับเตือนผิดอันไหนแพงกว่า และเลือก K, N จากตัวเลขอย่างไร<span class="where">อ่านที่ สไลด์ "แลกกัน: ยืนยันมาก ตอบช้า" · ใบงาน กิจกรรม 3 และงานรวม</span></div>
-<div class="card" style="background:#bf360c"><b>a4 · อะไรออกจากบอร์ด: Edge AI กับความเป็นส่วนตัว</b>ทำไมเสียงดิบกับค่า IMU ดิบอยู่ในบอร์ด ส่งออกแค่ชื่อคลาสกับคะแนน และชี้ในโค้ดได้อย่างไรว่าอะไรออกไปบ้าง<span class="where">อ่านที่ สไลด์ "อะไรออกจากบอร์ด" · ฟังก์ชัน ai_payload() ใน <code>hmi-ai-cough-monitor</code></span></div>
+<div class="card" style="background:#124e78"><b>a1 · AI ในบอร์ดตอบเป็นคลาสกับคะแนน</b>โมเดลในบอร์ดส่งอะไรออกมาทุกรอบ คะแนนต่างจากความดังอย่างไร และทำไมคะแนนสูงครั้งเดียวยังไม่ใช่เหตุการณ์<span class="where">อ่านที่ สไลด์ "หัวใจของโค้ด: เรียกโมเดลในบอร์ด สี่คำสั่ง" และ <code>hmi-ai-cough-monitor</code></span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · ประตูความมั่นใจ: ใช่ ไม่แน่ใจ ไม่ใช่</b>คะแนนต้องถึง confirm กี่ครั้งใน N ผลล่าสุดถึงตอบว่าใช่ ช่วงไหนตอบไม่แน่ใจ และหน้างานของคุณควรทำอะไรตอนที่ AI ไม่แน่ใจ<span class="where">อ่านที่ สไลด์ "ประตูความมั่นใจ", <code>s04_confidence_gate.py</code> และ <code>hmi-ai-gesture-lamp</code></span></div>
+<div class="card" style="background:#00695c"><b>a3 · ยืนยันมาก ตอบช้า: ทดสอบด้วยตาราง</b>ตาราง 20 ครั้งแยกจับได้ พลาด และเตือนผิดอย่างไร หน้างานของคุณพลาดกับเตือนผิดอันไหนแพงกว่า และเลือก K, N จากตัวเลขอย่างไร<span class="where">อ่านที่ สไลด์ "แลกกัน: ยืนยันมาก ตอบช้า" กับกิจกรรม 3 และงานรวมในใบงาน</span></div>
+<div class="card" style="background:#bf360c"><b>a4 · อะไรออกจากบอร์ด: Edge AI กับความเป็นส่วนตัว</b>ทำไมเสียงดิบกับค่า IMU ดิบอยู่ในบอร์ด ส่งออกแค่ชื่อคลาสกับคะแนน และชี้ในโค้ดได้อย่างไรว่าอะไรออกไปบ้าง<span class="where">อ่านที่ สไลด์ "อะไรออกจากบอร์ด" และฟังก์ชัน ai_payload() ใน <code>hmi-ai-cough-monitor</code></span></div>
 </div>
 
 <div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>

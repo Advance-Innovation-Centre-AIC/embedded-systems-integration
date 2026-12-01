@@ -221,7 +221,7 @@ Scene จำลองหน้างานไว้บนโน้ตบุ๊�
 ---
 
 <!-- video:CeTfBwwy4p4 -->
-## ดูวิดีโอ · Digital Twins vs. Simulations – What’s the Difference?
+## ดูวิดีโอ: Digital Twins vs. Simulations – What’s the Difference?
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/CeTfBwwy4p4" title="Digital Twins vs. Simulations – What’s the Difference?" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -237,7 +237,7 @@ Scene จำลองหน้างานไว้บนโน้ตบุ๊�
 <!-- /video:CeTfBwwy4p4 -->
 
 <!-- video:2hnoGo27uf8 -->
-## ดูวิดีโอ · What is a Digital Twin?
+## ดูวิดีโอ: What is a Digital Twin?
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/2hnoGo27uf8" title="What is a Digital Twin?" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -348,7 +348,7 @@ Scene ไม่สั่งเครื่องเอง **บอร์ดข�
 
 ---
 
-## ลองเล่น · หาปุ่มจากงานใน 3 นาที (ถังน้ำเล็ก)
+## ลองเล่น: หาปุ่มจากงานใน 3 นาที (ถังน้ำเล็ก)
 
 <div class="play">
 <div>
@@ -409,7 +409,7 @@ Scene ที่เพิ่งติดตั้งรับเฉพาะเ�
 
 ---
 
-## ลองเล่น · กรอบสีเหลืองบอกว่าตอนนี้ใครต่อได้
+## ลองเล่น: กรอบสีเหลืองบอกว่าตอนนี้ใครต่อได้
 
 <div class="play">
 <div>
@@ -463,7 +463,7 @@ Scene ที่เพิ่งติดตั้งรับเฉพาะเ�
 
 ---
 
-## ลองเล่น · เล่นเหตุปั๊มค้าง แล้วรีเซ็ต
+## ลองเล่น: เล่นเหตุปั๊มค้าง แล้วรีเซ็ต
 
 <div class="play">
 <div>
@@ -518,7 +518,7 @@ Scene ที่เพิ่งติดตั้งรับเฉพาะเ�
 ---
 
 <!-- video:8vbf9MZMOCY -->
-## ดูวิดีโอ · Hardware in the Loop Testing
+## ดูวิดีโอ: Hardware in the Loop Testing
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/8vbf9MZMOCY" title="Hardware in the Loop Testing" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -533,7 +533,7 @@ Scene ที่เพิ่งติดตั้งรับเฉพาะเ�
 
 <!-- /video:8vbf9MZMOCY -->
 
-## ลองเล่น · กดเริ่มภารกิจ ตอนที่ยังไม่มีบอร์ด
+## ลองเล่น: กดเริ่มภารกิจ ตอนที่ยังไม่มีบอร์ด
 
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
@@ -723,7 +723,7 @@ def send():           # ส่งสถานะไป Scene
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง · เปิดหน้างานของฉัน
+## กิจกรรม 1 อุ่นเครื่อง: เปิดหน้างานของฉัน
 
 <div class="play">
 <div>
@@ -745,7 +745,7 @@ def send():           # ส่งสถานะไป Scene
 
 ---
 
-## กิจกรรม 2 ทำให้หน้างานเสีย · เล่นเหตุแล้วรีเซ็ต
+## กิจกรรม 2 ทำให้หน้างานเสีย: เล่นเหตุแล้วรีเซ็ต
 
 <div class="play">
 <div>
@@ -767,7 +767,7 @@ def send():           # ส่งสถานะไป Scene
 
 ---
 
-## กิจกรรม 3 อ่านโจทย์ของกรรมการ · ภารกิจ
+## กิจกรรม 3 อ่านโจทย์ของกรรมการ: ภารกิจ
 
 <div class="play">
 <div>
@@ -789,7 +789,7 @@ def send():           # ส่งสถานะไป Scene
 
 ---
 
-## กิจกรรม 4 พาจอหน้างานเข้าระบบ · จับคู่ reTerminal
+## กิจกรรม 4 พาจอหน้างานเข้าระบบ: จับคู่ reTerminal
 
 <div class="play" style="grid-template-columns:1.45fr 1fr">
 <div>
@@ -812,7 +812,7 @@ def send():           # ส่งสถานะไป Scene
 
 ---
 
-## งานรวม (ระดับ 5) · จอหน้างานของฉันขึ้น LIVE
+## งานรวม (ระดับ 5): จอหน้างานของฉันขึ้น LIVE
 
 <div class="play">
 <div>
@@ -897,7 +897,7 @@ def send():           # ส่งสถานะไป Scene
 ---
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 9 · คลิปความรู้
+## คลิปประจำสัปดาห์ที่ 9: คลิปความรู้
 
 <div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 10 · รวมคุณ 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 

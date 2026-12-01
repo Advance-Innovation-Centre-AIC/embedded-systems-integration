@@ -309,7 +309,7 @@ Embedded Systems Integration · คาบ 12 / 15
 ---
 
 <!-- video:pabKK_ZYI40 -->
-## ดูวิดีโอ · MQTT vs. WebSockets for IoT
+## ดูวิดีโอ: MQTT vs. WebSockets for IoT
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/pabKK_ZYI40" title="MQTT vs. WebSockets for IoT" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -324,7 +324,7 @@ Embedded Systems Integration · คาบ 12 / 15
 
 <!-- /video:pabKK_ZYI40 -->
 
-## ลองเล่น · อ่านพอร์ต WebSocket และช่อง "เว็บ" จาก Scene
+## ลองเล่น: อ่านพอร์ต WebSocket และช่อง "เว็บ" จาก Scene
 
 <div class="play">
 <div>
@@ -360,7 +360,7 @@ Embedded Systems Integration · คาบ 12 / 15
 
 ---
 
-## ลองเล่น · ป้ายบนหัวแอปบอกความจริงเสมอ
+## ลองเล่น: ป้ายบนหัวแอปบอกความจริงเสมอ
 
 <div class="play">
 <div>
@@ -403,7 +403,7 @@ Embedded Systems Integration · คาบ 12 / 15
 
 ---
 
-## ลองเล่น · เทียบหัวข้อท้ายแอปกับแถวในแผงข้อความ MQTT
+## ลองเล่น: เทียบหัวข้อท้ายแอปกับแถวในแผงข้อความ MQTT
 
 <div class="play">
 <div>
@@ -457,7 +457,7 @@ Embedded Systems Integration · คาบ 12 / 15
 ---
 
 <!-- video:cTtc90jCULU -->
-## ดูวิดีโอ · Usability Heuristic 1: Visibility of System Status
+## ดูวิดีโอ: Usability Heuristic 1: Visibility of System Status
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/cTtc90jCULU" title="Usability Heuristic 1: Visibility of System Status" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -472,7 +472,7 @@ Embedded Systems Integration · คาบ 12 / 15
 
 <!-- /video:cTtc90jCULU -->
 
-## ลองเล่น · ผู้รับได้แค่ความเงียบ
+## ลองเล่น: ผู้รับได้แค่ความเงียบ
 
 <div class="play">
 <div>
@@ -512,7 +512,7 @@ Embedded Systems Integration · คาบ 12 / 15
 
 ---
 
-## ลองเล่น · สั่งของจริง ต้องยืนยันก่อน
+## ลองเล่น: สั่งของจริง ต้องยืนยันก่อน
 
 <div class="play">
 <div>
@@ -575,7 +575,7 @@ Embedded Systems Integration · คาบ 12 / 15
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง · แอปของฉันในโหมดทดลอง
+## กิจกรรม 1 อุ่นเครื่อง: แอปของฉันในโหมดทดลอง
 
 <div class="play">
 <div>
@@ -638,7 +638,7 @@ const CONFIG = {
 
 ---
 
-## กิจกรรม 2 ค่าจริงจากหน้างาน · โหมด Scene
+## กิจกรรม 2 ค่าจริงจากหน้างาน: โหมด Scene
 
 <div class="play">
 <div>
@@ -663,7 +663,7 @@ const CONFIG = {
 
 ---
 
-## กิจกรรม 3 คำสั่งที่ปลอดภัย 1 คำสั่ง · รับทราบเตือน
+## กิจกรรม 3 คำสั่งที่ปลอดภัย 1 คำสั่ง: รับทราบเตือน
 
 <div class="play">
 <div>
@@ -763,7 +763,7 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## งานรวม ทาง A · สะพานของ Scene ไป broker สาธารณะ
+## งานรวม ทาง A: สะพานของ Scene ไป broker สาธารณะ
 
 <div class="play">
 <div>
@@ -786,7 +786,7 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## งานรวม ทาง B · broker สาธารณะ + BENTO Emulator
+## งานรวม ทาง B: broker สาธารณะกับ BENTO Emulator
 
 <div class="play">
 <div>
@@ -873,7 +873,7 @@ clearTimeout(S.pending.timer);
 ---
 
 <!-- video:sFsRylCQblw -->
-## ดูวิดีโอ · Progressive Web Apps in 100 Seconds // Build a PWA from Scratch
+## ดูวิดีโอ: Progressive Web Apps in 100 Seconds // Build a PWA from Scratch
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/sFsRylCQblw" title="Progressive Web Apps in 100 Seconds // Build a PWA from Scratch" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -889,7 +889,7 @@ clearTimeout(S.pending.timer);
 <!-- /video:sFsRylCQblw -->
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 12 · คลิปความรู้
+## คลิปประจำสัปดาห์ที่ 12: คลิปความรู้
 
 <div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 13 · รวมคุณ 2–3 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 

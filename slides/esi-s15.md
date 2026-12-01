@@ -151,7 +151,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 
 # คาบ 15 Demo Day
 
-## สาธิต MVP 5 นาที · ตอบคำถาม · แก้โค้ดสด
+## สาธิต MVP 5 นาที ตอบคำถาม แล้วแก้โค้ดสด
 
 > **ของพังกลางทาง บอกว่าพังตรงไหน แล้วสาธิตต่อ**
 
@@ -160,7 +160,7 @@ Embedded Systems Integration · คาบ 15 / 15
 ---
 
 <!-- video:Cxl_3ANnE0A -->
-## ดูวิดีโอ · Stephen Lead - how to give a kick-ass demo
+## ดูวิดีโอ: Stephen Lead - how to give a kick-ass demo
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/Cxl_3ANnE0A" title="Stephen Lead - how to give a kick-ass demo" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -345,7 +345,7 @@ Embedded Systems Integration · คาบ 15 / 15
 
 ---
 
-## กิจกรรม 3 สาธิตสดครบเส้นทาง · กิจกรรม 4 ความเสถียร + ผู้ใช้สอนอะไร
+## กิจกรรม 3 สาธิตสดครบเส้นทาง และกิจกรรม 4 ความเสถียรกับสิ่งที่ผู้ใช้สอน
 
 <div class="play">
 <div>
@@ -550,7 +550,7 @@ Embedded Systems Integration · คาบ 15 / 15
 ---
 
 <!-- clip:begin -->
-## คลิปหลัง Demo Day (ไม่บังคับ แนะนำ) · คลิปลงมือ
+## คลิปหลัง Demo Day (ไม่บังคับ แนะนำ): คลิปลงมือ
 
 <div class="clip"><b>โจทย์</b> MVP ของคุณตั้งแต่ปัญหาจนถึง Demo Day: ผู้ใช้มีปัญหาอะไร ระบบ 4 ชิ้นทำงานอย่างไร จุดที่ติดหนักที่สุดคืออะไร และผู้ใช้หรือกรรมการสอนอะไรคุณ ใช้คลิปนี้ใน portfolio ได้ · 2–3 นาที แนวตั้ง 9:16</div>
 
@@ -599,7 +599,7 @@ Embedded Systems Integration · คาบ 15 / 15
 ---
 
 <!-- video:pQnOBHNKlgs -->
-## ดูวิดีโอ · How Pitching Investors is Different Than Pitching Customers - Michael Seibel
+## ดูวิดีโอ: How Pitching Investors is Different Than Pitching Customers - Michael Seibel
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/pQnOBHNKlgs" title="How Pitching Investors is Different Than Pitching Customers - Michael Seibel" loading="lazy" frameborder="0" allowfullscreen></iframe>

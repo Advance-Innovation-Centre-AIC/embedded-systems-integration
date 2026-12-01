@@ -293,7 +293,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ---
 
-## BENTO IDE คือโต๊ะช่างสามโซน: เขียน · ลอง · ติดตั้ง
+## BENTO IDE คือโต๊ะช่างสามโซน: เขียน ลอง และติดตั้ง
 
 <div class="fig">
 <svg viewBox="0 0 1100 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="โค้ดชุดเดียวไปลองใน Emulator ด้วย Ctrl+Enter และไปบอร์ดจริงด้วย Program to Device">
@@ -332,7 +332,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ---
 
-## ลองเล่น · รอบเดียวครบสามโซน (ไม่ต้องมีบอร์ด)
+## ลองเล่น: รอบเดียวครบสามโซน (ไม่ต้องมีบอร์ด)
 
 <div class="play">
 <div>
@@ -430,7 +430,7 @@ Embedded Systems Integration · คาบ 2 / 15
 ---
 
 <!-- video:RfhgL6lJMj0 -->
-## ดูวิดีโอ · IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง
+## ดูวิดีโอ: IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/RfhgL6lJMj0" title="IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -445,7 +445,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 <!-- /video:RfhgL6lJMj0 -->
 
-## ลองเล่น · ตัวอย่างแผนที่: บ่อปลานิล
+## ลองเล่น ตัวอย่างแผนที่: บ่อปลานิล
 
 <div class="play">
 <div>
@@ -498,7 +498,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ---
 
-## ลองเล่น · หาลูปเดียวในจอบรรยากาศ
+## ลองเล่น: หาลูปเดียวในจอบรรยากาศ
 
 <div class="play">
 <div>
@@ -540,7 +540,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ---
 
-## ลองเล่น · โหมด SIM: จอที่ยังไม่ต่อกับใคร
+## ลองเล่น โหมด SIM: จอที่ยังไม่ต่อกับใคร
 
 <div class="play">
 <div>
@@ -578,7 +578,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง · ไฟดวงแรกบนบอร์ดของฉัน
+## กิจกรรม 1 อุ่นเครื่อง: ไฟดวงแรกบนบอร์ดของฉัน
 
 <div class="play">
 <div>
@@ -653,7 +653,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
-## กิจกรรม 2 จอบรรยากาศ · Ambient บน Emulator และบนบอร์ด
+## กิจกรรม 2 จอบรรยากาศ: Ambient บน Emulator และบนบอร์ด
 
 <div class="play">
 <div>
@@ -694,7 +694,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
-## กิจกรรม 3 Smart HMI ตัวแรก · หน้างานจำลองในโหมด SIM
+## กิจกรรม 3 Smart HMI ตัวแรก: หน้างานจำลองในโหมด SIM
 
 <div class="play">
 <div>
@@ -717,7 +717,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
-## กิจกรรม 4 รู้จักอุปกรณ์ภาคสนามของฉัน · ทุกเซนเซอร์ในคำสั่งเดียว
+## กิจกรรม 4 รู้จักอุปกรณ์ภาคสนามของฉัน: ทุกเซนเซอร์ในคำสั่งเดียว
 
 <div class="play">
 <div>
@@ -746,7 +746,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
-## งานรวม · แผนที่สี่บทบาทของหน้างานที่ฉันสนใจ
+## งานรวม: แผนที่สี่บทบาทของหน้างานที่ฉันสนใจ
 
 <div class="cols">
 <div class="c55">
@@ -828,7 +828,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 ---
 
 <!-- video:l0iJ7P2OtkU -->
-## ดูวิดีโอ · Empathy
+## ดูวิดีโอ: Empathy
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/l0iJ7P2OtkU" title="Empathy" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -844,7 +844,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 <!-- /video:l0iJ7P2OtkU -->
 
 <!-- video:ldYzbV0NDp8 -->
-## ดูวิดีโอ · What is Design Thinking? | IDEO U
+## ดูวิดีโอ: What is Design Thinking? | IDEO U
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/ldYzbV0NDp8" title="What is Design Thinking? | IDEO U" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -860,7 +860,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 <!-- /video:ldYzbV0NDp8 -->
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 2 · คลิปลงมือ
+## คลิปประจำสัปดาห์ที่ 2: คลิปลงมือ
 
 <div class="clip"><b>โจทย์</b> เล่าให้เพื่อนที่เพิ่งแกะกล่องฟังว่าคุณพาตัวอย่างแรกขึ้น BENTO Emulator แล้วขึ้น Eva Kit หรือ reTerminal อย่างไร ป้าย SIM สีเหลืองบอกอะไร และหน้างานที่คุณสนใจใช้ 4 ชิ้นของคอร์สตรงไหน · 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 3</div>
 

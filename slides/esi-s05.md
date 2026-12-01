@@ -275,7 +275,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ---
 
-## ลองเล่น · อ่าน topic จากหน้าจอ Scene (ไม่ต้องมีบอร์ด)
+## ลองเล่น: อ่าน topic จากหน้าจอ Scene (ไม่ต้องมีบอร์ด)
 
 <div class="play">
 <div>
@@ -295,7 +295,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ---
 
-## publish ส่งเข้า topic · subscribe ขอรับทุกข้อความของ topic
+## publish ส่งเข้า topic ส่วน subscribe ขอรับทุกข้อความของ topic
 
 <div class="fig"><img src="img/guide/fnd_pubsub_th.svg" alt="ใครส่ง ใครรับ เมื่อบอร์ดสั่งเปิดปั๊ม ผ่านโบรกเกอร์ห้าขั้น" style="max-height:440px"></div>
 
@@ -306,7 +306,7 @@ Embedded Systems Integration · คาบ 5 / 15
 ---
 
 <!-- video:Ct5s4gXefn4 -->
-## ดูวิดีโอ · MQTT Retained messages | MQTT Essentials Part 9
+## ดูวิดีโอ: MQTT Retained messages | MQTT Essentials Part 9
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/Ct5s4gXefn4" title="MQTT Retained messages | MQTT Essentials Part 9" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -321,7 +321,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <!-- /video:Ct5s4gXefn4 -->
 
-## ลองเล่น · ผู้รับไม่รู้ว่าผู้ส่งเงียบไป
+## ลองเล่น: ผู้รับไม่รู้ว่าผู้ส่งเงียบไป
 
 <div class="play">
 <div>
@@ -351,7 +351,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ---
 
-## ลองเล่น · เปิดข้อความจริงหนึ่งแถว แล้วนับไบต์
+## ลองเล่น: เปิดข้อความจริงหนึ่งแถว แล้วนับไบต์
 
 <div class="play">
 <div>
@@ -423,7 +423,7 @@ Embedded Systems Integration · คาบ 5 / 15
 ---
 
 <!-- video:hvhtJORsE5Y -->
-## ดูวิดีโอ · MQTT QoS - Quality of Service | MQTT Essentials Part 7
+## ดูวิดีโอ: MQTT QoS - Quality of Service | MQTT Essentials Part 7
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/hvhtJORsE5Y" title="MQTT QoS - Quality of Service | MQTT Essentials Part 7" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -438,7 +438,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <!-- /video:hvhtJORsE5Y -->
 
-## ลองเล่น · heartbeat กับ alert เดินคนละ timer
+## ลองเล่น: heartbeat กับ alert เดินคนละ timer
 
 <div class="play">
 <div>
@@ -458,7 +458,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ---
 
-## ท่อสองแบบ: MQTT ซองเปิด · MQTTS ท่อปิดผนึก
+## ท่อสองแบบ: MQTT ซองเปิด กับ MQTTS ท่อปิดผนึก
 
 <div class="fig">
 <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:430px" role="img" aria-label="ข้อความเดียวกันบนพอร์ตธรรมดาถูกคนในวง Wi-Fi อ่านออก ส่วนบนพอร์ต TLS อ่านไม่ออก">
@@ -508,7 +508,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 ---
 
 <!-- video:j9QmMEWmcfo -->
-## ดูวิดีโอ · SSL, TLS, HTTPS Explained
+## ดูวิดีโอ: SSL, TLS, HTTPS Explained
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/j9QmMEWmcfo" title="SSL, TLS, HTTPS Explained" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -533,7 +533,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 
 ---
 
-## ลองเล่น · Scene บอกเองว่าตอนนี้เข้ารหัสหรือยัง
+## ลองเล่น: Scene บอกเองว่าตอนนี้เข้ารหัสหรือยัง
 
 <div class="play">
 <div>
@@ -569,7 +569,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง · ต่อ Wi-Fi ครั้งแรก
+## กิจกรรม 1 อุ่นเครื่อง: ต่อ Wi-Fi ครั้งแรก
 
 <div class="play">
 <div>
@@ -594,7 +594,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 
 ---
 
-## กิจกรรม 2 ตั้งชื่อก่อนส่ง · topic และ payload
+## กิจกรรม 2 ตั้งชื่อก่อนส่ง: topic และ payload
 
 <div class="play">
 <div>
@@ -617,7 +617,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 
 ---
 
-## กิจกรรม 3 ส่งขึ้น broker · publish
+## กิจกรรม 3 ส่งขึ้น broker: publish
 
 <div class="play">
 <div>
@@ -696,7 +696,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 
 ---
 
-## กิจกรรม 4 รับคำสั่งกลับ · ส่งแล้วไม่ได้แปลว่าถึง
+## กิจกรรม 4 รับคำสั่งกลับ: ส่งแล้วไม่ได้แปลว่าถึง
 
 <div class="play">
 <div>
@@ -821,7 +821,7 @@ reTerminal ก่อน 2.3.3 ไม่มี TLS ใช้ MQTT ธรรมด
 
 ---
 
-## งานรวม ขั้น 1 · แชร์ Scene ในเครือข่ายของห้อง
+## งานรวม ขั้น 1: แชร์ Scene ในเครือข่ายของห้อง
 
 <div class="play" style="grid-template-columns:1.4fr 1fr">
 <div>
@@ -843,7 +843,7 @@ reTerminal ก่อน 2.3.3 ไม่มี TLS ใช้ MQTT ธรรมด
 
 ---
 
-## งานรวม ขั้น 2 · เปิด TLS ก่อนจับคู่
+## งานรวม ขั้น 2: เปิด TLS ก่อนจับคู่
 
 <div class="play" style="grid-template-columns:1.4fr 1fr">
 <div>
@@ -865,7 +865,7 @@ reTerminal ก่อน 2.3.3 ไม่มี TLS ใช้ MQTT ธรรมด
 
 ---
 
-## งานรวม ขั้น 3 · จับคู่ Eva Kit (สร้างรหัส)
+## งานรวม ขั้น 3: จับคู่ Eva Kit (สร้างรหัส)
 
 <div class="play" style="grid-template-columns:1fr 1.15fr">
 <div>
@@ -885,7 +885,7 @@ reTerminal ก่อน 2.3.3 ไม่มี TLS ใช้ MQTT ธรรมด
 
 ---
 
-## งานรวม ขั้น 3 (ต่อ) · ใส่รหัสที่บอร์ด แล้วกดรับเข้า
+## งานรวม ขั้น 3 (ต่อ): ใส่รหัสที่บอร์ด แล้วกดรับเข้า
 
 <div class="play" style="grid-template-columns:1.3fr 1fr">
 <div>
@@ -911,7 +911,7 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 
 ---
 
-## งานรวม ขั้น 4 (เปิดไฟล์) · คัดลอกไฟล์ของคอร์สจาก GitHub ไปวางใน BENTO IDE
+## งานรวม ขั้น 4 (เปิดไฟล์): คัดลอกไฟล์ของคอร์สจาก GitHub ไปวางใน BENTO IDE
 
 <div class="play">
 <div>
@@ -931,7 +931,7 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 
 ---
 
-## งานรวม ขั้น 4–6 · ส่งจริงผ่านพอร์ต TLS
+## งานรวม ขั้น 4–6: ส่งจริงผ่านพอร์ต TLS
 
 <div class="play" style="grid-template-columns:.62fr 1.38fr">
 <div>
@@ -964,7 +964,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 ---
 
-## งานรวม ขั้น 5 · ตอบสามข้อ
+## งานรวม ขั้น 5: ตอบสามข้อ
 
 <div class="cols">
 <div class="c55">
@@ -1039,15 +1039,15 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 ---
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 5 · คลิปความรู้
+## คลิปประจำสัปดาห์ที่ 5: คลิปความรู้
 
 <div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 6 · รวมคุณ 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in">
-<div class="card" style="background:#124e78"><b>a1 · ตั้งชื่อ topic และ payload JSON</b>broker ส่งต่อตามชื่อ topic อย่างไร ชื่อแบบ ราก/อุปกรณ์/ชนิด ช่วยอะไร และทำไม payload ควรเล็ก คงที่ มีหน่วย และมีชื่ออุปกรณ์<span class="where">อ่านที่ สไลด์ "broker ส่งต่อตามชื่อ topic" และ "JSON: topic บอกว่าเรื่องอะไร" · <code>aiot-s10-01-topic-design</code> · <code>aiot-s10-02-payload-shape</code></span></div>
-<div class="card" style="background:#6a1b9a"><b>a2 · publish, subscribe และ retained</b>ผู้รับได้ข้อความเมื่อไร ทำไมคนที่ subscribe ทีหลังไม่เห็นข้อความเก่า และทำไม retained ใช้กับสถานะได้ แต่ห้ามใช้กับคำสั่ง<span class="where">อ่านที่ สไลด์ "publish ส่งเข้า topic" · ใบงานคาบ 1 พื้นฐานที่ 2</span></div>
-<div class="card" style="background:#00695c"><b>a3 · ส่งแล้วไม่ได้แปลว่าถึง</b>ทำไม publish() คืน True แต่ข้อความอาจไม่ถึง QoS 0 สัญญาอะไรกับเรา และทำไมคำสั่งต้องรอคำตอบกลับก่อนเชื่อว่าสำเร็จ<span class="where">อ่านที่ สไลด์ "คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ" · <code>aiot-s10-06-sent-is-not-delivered</code></span></div>
-<div class="card" style="background:#bf360c"><b>a4 · MQTT ซองเปิด กับ MQTTs ท่อปิดผนึก</b>TLS กันอะไรได้และกันอะไรไม่ได้ และ reTerminal ก่อนกับหลังรุ่น 2.3.3 ต่างกันอย่างไรเรื่อง TLS<span class="where">อ่านที่ สไลด์ "ท่อสองแบบ" และ "แผนที่พอร์ตของวันนี้" · ใบงาน งานรวม</span></div>
+<div class="card" style="background:#124e78"><b>a1 · ตั้งชื่อ topic และ payload JSON</b>broker ส่งต่อตามชื่อ topic อย่างไร ชื่อแบบ ราก/อุปกรณ์/ชนิด ช่วยอะไร และทำไม payload ควรเล็ก คงที่ มีหน่วย และมีชื่ออุปกรณ์<span class="where">อ่านที่ สไลด์ "broker ส่งต่อตามชื่อ topic" และ "JSON: topic บอกว่าเรื่องอะไร", <code>aiot-s10-01-topic-design</code> และ <code>aiot-s10-02-payload-shape</code></span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · publish, subscribe และ retained</b>ผู้รับได้ข้อความเมื่อไร ทำไมคนที่ subscribe ทีหลังไม่เห็นข้อความเก่า และทำไม retained ใช้กับสถานะได้ แต่ห้ามใช้กับคำสั่ง<span class="where">อ่านที่ สไลด์ "publish ส่งเข้า topic" และพื้นฐานที่ 2 ในใบงานคาบ 1</span></div>
+<div class="card" style="background:#00695c"><b>a3 · ส่งแล้วไม่ได้แปลว่าถึง</b>ทำไม publish() คืน True แต่ข้อความอาจไม่ถึง QoS 0 สัญญาอะไรกับเรา และทำไมคำสั่งต้องรอคำตอบกลับก่อนเชื่อว่าสำเร็จ<span class="where">อ่านที่ สไลด์ "คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ" และ <code>aiot-s10-06-sent-is-not-delivered</code></span></div>
+<div class="card" style="background:#bf360c"><b>a4 · MQTT ซองเปิด กับ MQTTs ท่อปิดผนึก</b>TLS กันอะไรได้และกันอะไรไม่ได้ และ reTerminal ก่อนกับหลังรุ่น 2.3.3 ต่างกันอย่างไรเรื่อง TLS<span class="where">อ่านที่ สไลด์ "ท่อสองแบบ" กับ "แผนที่พอร์ตของวันนี้" และงานรวมในใบงาน</span></div>
 </div>
 
 <div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>

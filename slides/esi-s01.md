@@ -260,7 +260,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 
 ---
 
-## กิจกรรม 1 (1/3) · วงจรแรก ฝั่ง Scene: คัดลอก 5 บรรทัด
+## กิจกรรม 1 (1/3) วงจรแรก ฝั่ง Scene: คัดลอก 5 บรรทัด
 
 <div class="play">
 <div>
@@ -283,7 +283,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 
 ---
 
-## กิจกรรม 1 (2/3) · เปิดตัวอย่าง tiny-tank ใน BENTO IDE
+## กิจกรรม 1 (2/3): เปิดตัวอย่าง tiny-tank ใน BENTO IDE
 
 <div class="play">
 <div>
@@ -302,7 +302,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 
 ---
 
-## กิจกรรม 1 (3/3) · วงจรแรก ฝั่ง BENTO IDE: วาง รัน แล้วดู LIVE
+## กิจกรรม 1 (3/3) วงจรแรก ฝั่ง BENTO IDE: วาง รัน แล้วดู LIVE
 
 <div class="play">
 <div>
@@ -343,7 +343,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 
 ---
 
-## กิจกรรม 2 · เซนเซอร์เงียบไป บอร์ดรู้ไหม
+## กิจกรรม 2: เซนเซอร์เงียบไป บอร์ดรู้ไหม
 
 <div class="shot"><img src="img/course/s00-silent.webp" alt="ซ้าย Scene ขณะเซนเซอร์ถังน้ำหยุดส่ง การ์ดถังขึ้น 63 เปอร์เซ็นต์ ขวาจอจำลองยังขึ้น LIVE ค้างที่ 75 เปอร์เซ็นต์" style="max-height:255px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.6 (ซ้าย) และ BENTO Emulator (ขวา) ถ่ายพร้อมกันระหว่างที่ถังน้ำหยุดส่ง</div>
@@ -365,7 +365,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 
 ---
 
-## กิจกรรม 3 (1/2) · เติมโค้ดสองที่ (ตัวอย่างยังไม่มี): บอร์ดสั่งปั๊มเอง
+## กิจกรรม 3 (1/2) เติมโค้ดสองที่ (ตัวอย่างยังไม่มี): บอร์ดสั่งปั๊มเอง
 
 <div class="play">
 <div>
@@ -404,7 +404,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 ---
 
-## กิจกรรม 3 (2/2) · ให้ภารกิจของ Scene ตัดสิน
+## กิจกรรม 3 (2/2): ให้ภารกิจของ Scene ตัดสิน
 
 <div class="play">
 <div>
@@ -424,7 +424,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 ---
 
-## กิจกรรม 4 (1/2) · เปิดเซิร์ฟเวอร์ Modbus ของฟาร์มผักก่อน
+## กิจกรรม 4 (1/2): เปิดเซิร์ฟเวอร์ Modbus ของฟาร์มผักก่อน
 
 <div class="play">
 <div>
@@ -445,7 +445,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 ---
 
-## กิจกรรม 4 (2/2) · ให้ PLC เติมน้ำ แล้วดูว่ามันหยุดเอง
+## กิจกรรม 4 (2/2): ให้ PLC เติมน้ำ แล้วดูว่ามันหยุดเอง
 
 <div class="play">
 <div>
@@ -466,7 +466,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 ---
 
-## งานรวม · โปรแกรมเดียวกันบน Eva Kit
+## งานรวม: โปรแกรมเดียวกันบน Eva Kit
 
 <div class="play">
 <div>
@@ -486,18 +486,23 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 ---
 
-## ความสามารถเพิ่มเติม · สำหรับคนที่เสร็จก่อนเพื่อน
+## ความสามารถเพิ่มเติม: สำหรับคนที่เสร็จก่อนเพื่อน
 
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s00-topics.webp" alt="Scene ถังน้ำเล็ก แผงข้อความ MQTT คอลัมน์หัวข้อ ใช้วาดแผนผัง topic" style="max-height:380px"></div>
-<div class="credit">ภาพจาก BENTO Scene · ลองเล่นของพื้นฐานที่ 1</div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> ทำกิจกรรมไหนเสร็จแล้ว กดชื่อหน้าในแถวของกิจกรรมนั้น ทำตามขั้นในหน้านั้นราว 3 นาที<br><b>ผ่านเมื่อ:</b> เห็นผลตรงกับช่อง <b>ควรเห็น</b> ของหน้านั้น</div>
+
+<div style="font-size:.8em">
+
+| ทำเสร็จแล้ว | ไปหน้าลองเล่น |
+|---|---|
+| เตรียมสนาม | [หน้า 19 Scene ของเราล็อกขั้นไหนแล้ว](#19), [หน้า 37 หาปุ่มจากงานที่ต้องทำ](#37) และ [หน้า 39 รอบเดียวครบสามโซน](#39) |
+| กิจกรรม 1 วงจรแรก | [หน้า 23 วาดแผนผัง topic จากหน้าจอ Scene](#23) |
+| กิจกรรม 2 เซนเซอร์เงียบ | [หน้า 26 ผู้รับไม่รู้ว่าผู้ส่งเงียบไป](#26) |
+| กิจกรรม 3 บอร์ดสั่งปั๊มเอง | [หน้า 29 เปิดข้อความจริงหนึ่งแถว แล้วนับไบต์](#29) และ [หน้า 41 คำตอบที่หลอกตา](#41) |
+| กิจกรรม 4 PLC ฟาร์มผัก | [หน้า 33 PLC ตัดสินใจเอง](#33) และ [หน้า 35 ยกค่าตั้งแล้วดูไฟ ถังสูง](#35) |
+
 </div>
-<div>
-<div class="quest"><b class="lv">เพิ่มเติม A</b> ทำ <b>ลองเล่น</b> ของพื้นฐานที่คู่กับกิจกรรมที่เพิ่งทำ (ตารางหน้าถัดไป) ทุกหน้ามีภาพและขั้นให้ทำตาม ใช้เวลาราว 3 นาที<br><b>ผ่านเมื่อ:</b> ได้ผลตามช่อง "ควรเห็น" ของหน้านั้น</div>
-<div class="quest"><b class="lv">เพิ่มเติม B</b> ทำ <b>ลองเล่น · วาดแผนผัง topic</b> ของฟาร์มผัก (พื้นฐานที่ 1)<br><b>ผ่านเมื่อ:</b> แผนผังบอกได้ว่าแต่ละ topic ใครส่ง ใครควรฟัง</div>
-</div>
-</div>
+
+<div class="quest"><b class="lv">เพิ่มเติม B</b> ทำ <a href="#23">หน้า 23</a> ให้ครบขั้น 4 คือวาดแผนผัง topic ของ <b>ฟาร์มผัก</b> ต่อจากถังน้ำเล็ก<br><b>ผ่านเมื่อ:</b> ชี้บนแผนผังได้ว่าฟาร์มผักแบ่งเป็นส่วนใดบ้าง เช่น <code>farm/field</code> และ <code>farm/gh</code></div>
 
 ---
 
@@ -524,7 +529,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 ---
 
-## ลองเล่น · Scene ของเราล็อกขั้นไหนแล้ว
+## ลองเล่น: Scene ของเราล็อกขั้นไหนแล้ว
 
 <div class="play">
 <div>
@@ -544,7 +549,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 ---
 
-## พื้นฐานที่ 1 · broker ถ่ายสำเนาให้ทุกเครื่องที่แจ้งรับ topic นั้นไว้
+## พื้นฐานที่ 1: broker ถ่ายสำเนาให้ทุกเครื่องที่แจ้งรับ topic นั้นไว้
 
 <div class="fig">
 <svg viewBox="0 0 1100 380" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="Scene publish tiny/tank ไปที่โบรกเกอร์ โบรกเกอร์ถ่ายสำเนาให้เฉพาะผู้ที่ subscribe ตรง topic">
@@ -583,7 +588,7 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 ---
 
 <!-- video:jTeJxQFD8Ak -->
-## ดูวิดีโอ · What is MQTT | MQTT Essentials Part 1
+## ดูวิดีโอ: What is MQTT | MQTT Essentials Part 1
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/jTeJxQFD8Ak" title="What is MQTT | MQTT Essentials Part 1" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -598,7 +603,7 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 
 <!-- /video:jTeJxQFD8Ak -->
 
-## พื้นฐานที่ 1 · อ่านชื่อ topic จากซ้ายไปขวา
+## พื้นฐานที่ 1: อ่านชื่อ topic จากซ้ายไปขวา
 
 <div class="cols">
 <div class="c60">
@@ -610,8 +615,14 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 <li><code>tiny/Tank</code> กับ <code>tiny/tank</code> คนละ topic</li>
 <li>พิมพ์เล็ก ตัวเลข ขีดล่าง ไม่เว้นวรรค</li>
 <li>บอร์ดตัดชื่อที่ยาวเกิน 127 ไบต์</li>
-<li><code>+</code> แทนหนึ่งชั้น <code>#</code> แทนที่เหลือ ใช้ตอน subscribe เท่านั้น</li>
+<li><code>+</code> แทนหนึ่งชั้น <code>#</code> แทนทุกชั้นที่เหลือ ใช้ตอน subscribe เท่านั้น</li>
 </ul>
+<table style="font-size:.6em;margin-top:.4em;width:100%;table-layout:fixed">
+<tr><th>subscribe</th><th>ได้รับ</th><th>ไม่ได้รับ</th></tr>
+<tr><td><code>tiny/+</code></td><td><code>tiny/tank</code></td><td><code>tiny/vib/vb1</code></td></tr>
+<tr><td><code>tiny/+/state</code></td><td><code>tiny/pump/state</code></td><td><code>tiny/pump/cmd</code></td></tr>
+<tr><td><code>tiny/#</code></td><td>ทุกตัวใต้ <code>tiny/</code></td><td>topic ของ <code>farm/</code></td></tr>
+</table>
 </div>
 </div>
 
@@ -619,7 +630,7 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 
 ---
 
-## ลองเล่น · วาดแผนผัง topic จากหน้าจอ Scene
+## ลองเล่น: วาดแผนผัง topic จากหน้าจอ Scene
 
 <div class="play">
 <div>
@@ -639,7 +650,7 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 
 ---
 
-## พื้นฐานที่ 2 · publish ส่งเข้า topic · subscribe ขอรับทุกข้อความของ topic
+## พื้นฐานที่ 2: publish ส่งเข้า topic ส่วน subscribe ขอรับทุกข้อความของ topic
 
 <div class="fig"><img src="img/guide/fnd_pubsub_th.svg" alt="ใครส่ง ใครรับ เมื่อบอร์ดสั่งเปิดปั๊ม ห้าขั้น" style="max-height:430px"></div>
 
@@ -649,7 +660,7 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 
 ---
 
-## พื้นฐานที่ 2 · retained คือข้อความที่ปักหมุดไว้หนึ่งข้อความ
+## พื้นฐานที่ 2: retained คือข้อความที่ปักหมุดไว้หนึ่งข้อความ
 
 <div class="fig"><img src="img/guide/fnd_retained_th.svg" alt="บอร์ดที่เปิดเครื่องทีหลังได้ค่าล่าสุดทันที" style="max-height:400px"></div>
 
@@ -659,7 +670,7 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 
 ---
 
-## ลองเล่น · ผู้รับไม่รู้ว่าผู้ส่งเงียบไป
+## ลองเล่น: ผู้รับไม่รู้ว่าผู้ส่งเงียบไป
 
 <div class="play">
 <div>
@@ -679,7 +690,7 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 
 ---
 
-## พื้นฐานที่ 3 · JSON: topic บอกว่าเรื่องอะไร ตัวข้อความบอกค่า
+## พื้นฐานที่ 3 JSON: topic บอกว่าเรื่องอะไร ตัวข้อความบอกค่า
 
 <div class="fig"><img src="img/guide/fnd_json_tank_th.svg" alt="ส่วนประกอบของข้อความ tiny/tank: วงเล็บปีกกา คีย์ และค่า" style="max-height:380px"></div>
 
@@ -690,7 +701,7 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 ---
 
 <!-- video:cj3h3Fb10QY -->
-## ดูวิดีโอ · What is JSON? (Explained in 5 minutes)
+## ดูวิดีโอ: What is JSON? (Explained in 5 minutes)
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/cj3h3Fb10QY" title="What is JSON? (Explained in 5 minutes)" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -705,7 +716,7 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 
 <!-- /video:cj3h3Fb10QY -->
 
-## ลองเล่น · เปิดข้อความจริงหนึ่งแถว แล้วนับไบต์
+## ลองเล่น: เปิดข้อความจริงหนึ่งแถว แล้วนับไบต์
 
 <div class="play">
 <div>
@@ -725,7 +736,7 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 
 ---
 
-## พื้นฐานที่ 4 · Modbus TCP: ถามหนึ่งครั้ง ตอบหนึ่งครั้ง
+## พื้นฐานที่ 4 Modbus TCP: ถามหนึ่งครั้ง ตอบหนึ่งครั้ง
 
 <div class="fig">
 <svg viewBox="0 0 1100 390" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="บอร์ดถาม PLC ด้วย FC4 อ่าน Input 3 ได้ 599 แล้วสั่ง FC5 เปิด Coil 1 PLC ตอบว่าทำแล้ว">
@@ -765,7 +776,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 ---
 
 <!-- video:ReTtgzN-Dmc -->
-## ดูวิดีโอ · What is a PLC? (90 sec)
+## ดูวิดีโอ: What is a PLC? (90 sec)
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/ReTtgzN-Dmc" title="What is a PLC? (90 sec)" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -780,7 +791,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 <!-- /video:ReTtgzN-Dmc -->
 
-## พื้นฐานที่ 4 · คำขอบอกสี่อย่าง PLC ของ Scene ตอบเจ็ดรหัส
+## พื้นฐานที่ 4: คำขอบอกสี่อย่าง PLC ของ Scene ตอบเจ็ดรหัส
 
 <div class="cols">
 <div class="c55">
@@ -804,7 +815,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 ---
 
-## ลองเล่น · PLC ตัดสินใจเอง
+## ลองเล่น: PLC ตัดสินใจเอง
 
 <div class="play">
 <div>
@@ -825,7 +836,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 ---
 
-## พื้นฐานที่ 5 · รีจิสเตอร์สี่ชนิด แยกตารางกัน และเริ่มนับจาก 0
+## พื้นฐานที่ 5: รีจิสเตอร์สี่ชนิด แยกตารางกัน และเริ่มนับจาก 0
 
 <div class="fig"><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์ของ PLC ในฟาร์มผัก ตัวหนาคือช่องที่ฟาร์มผักใช้" style="max-height:420px"></div>
 
@@ -835,7 +846,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 ---
 
-## ลองเล่น · ยกค่าตั้งแล้วดูไฟ ถังสูง
+## ลองเล่น: ยกค่าตั้งแล้วดูไฟ ถังสูง
 
 <div class="play">
 <div>
@@ -856,7 +867,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 ---
 
-## พื้นฐานที่ 6 · ปุ่มเกือบทุกปุ่มกดลองได้ ยกเว้นสามอย่าง
+## พื้นฐานที่ 6: ปุ่มเกือบทุกปุ่มกดลองได้ ยกเว้นสามอย่าง
 
 <div class="shot"><div style="position:relative;width:fit-content;margin:0 auto"><img src="img/guide/bs_board_b35.webp" alt="แถวใต้แถบบน ปุ่มดูภาพอยู่ครบในแถว" style="max-height:150px"><svg viewBox="0 0 2160 255" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:visible"><g fill="none" stroke="#1E78FF" stroke-width="3" stroke-linejoin="round"><rect vector-effect="non-scaling-stroke" x="17" y="107" width="202" height="48" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="231" y="107" width="84" height="48" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="345" y="105" width="178" height="52" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1355" y="105" width="56" height="52" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1404" y="105" width="56" height="52" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1453" y="105" width="88" height="52" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1469" y="105" width="88" height="52" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1551" y="103" width="162" height="56" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1705" y="103" width="148" height="56" rx="14.9"/><rect vector-effect="non-scaling-stroke" x="1849" y="103" width="289" height="56" rx="14.9"/></g><g><circle fill="#1E78FF" cx="168.5" cy="71.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="168.5" y="82.8" font-size="33.5">1</text><circle fill="#1E78FF" cx="273.0" cy="188.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="273.0" y="199.8" font-size="33.5">2</text><circle fill="#1E78FF" cx="434.0" cy="72.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="434.0" y="83.8" font-size="33.5">3</text><circle fill="#1E78FF" cx="1383.0" cy="190.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1383.0" y="201.8" font-size="33.5">4</text><circle fill="#1E78FF" cx="1432.0" cy="72.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1432.0" y="83.8" font-size="33.5">5</text><circle fill="#1E78FF" cx="1519.0" cy="69.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1519.0" y="80.8" font-size="33.5">6</text><circle fill="#1E78FF" cx="1491.0" cy="193.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1491.0" y="204.8" font-size="33.5">7</text><circle fill="#1E78FF" cx="1632.0" cy="192.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1632.0" y="203.8" font-size="33.5">8</text><circle fill="#1E78FF" cx="1779.0" cy="70.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1779.0" y="81.8" font-size="33.5">9</text><circle fill="#1E78FF" cx="1993.0" cy="70.0" r="24.8"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1993.0" y="81.8" font-size="33.5">10</text></g></svg></div></div>
 
@@ -877,7 +888,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 ---
 
-## ลองเล่น · หาปุ่มจากงานที่ต้องทำ โดยไม่ดูตาราง
+## ลองเล่น: หาปุ่มจากงานที่ต้องทำ โดยไม่ดูตาราง
 
 <div class="play">
 <div>
@@ -898,7 +909,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 ---
 
-## พื้นฐานที่ 7 · BENTO IDE คือโต๊ะช่างสามโซน: เขียน · ลอง · ติดตั้ง
+## พื้นฐานที่ 7 BENTO IDE คือโต๊ะช่างสามโซน: เขียน ลอง และติดตั้ง
 
 <div class="shot"><div style="position:relative;width:fit-content;margin:0 auto"><img src="img/guide/ide_export_ide_th_03_editor_main_py.webp" alt="BENTO IDE: แถบบน ตัวแก้โค้ด และ Terminal" style="max-height:400px"><svg viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:visible"><g fill="none" stroke="#1E78FF" stroke-width="3" stroke-linejoin="round"><rect vector-effect="non-scaling-stroke" x="541" y="5" width="312" height="44" rx="13.8"/><rect vector-effect="non-scaling-stroke" x="1071" y="9" width="92" height="36" rx="13.8"/><rect vector-effect="non-scaling-stroke" x="1359" y="5" width="234" height="44" rx="13.8"/><rect vector-effect="non-scaling-stroke" x="1085" y="91" width="200" height="40" rx="13.8"/><rect vector-effect="non-scaling-stroke" x="2" y="752" width="1596" height="219" rx="13.8"/></g><g><circle fill="#1E78FF" cx="619.0" cy="82.3" r="23.0"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="619.0" y="93.3" font-size="31.0">1</text><circle fill="#1E78FF" cx="1047.4" cy="68.6" r="23.0"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1047.4" y="79.5" font-size="31.0">2</text><circle fill="#1E78FF" cx="1417.5" cy="82.3" r="23.0"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1417.5" y="93.3" font-size="31.0">3</text><circle fill="#1E78FF" cx="1308.6" cy="154.6" r="23.0"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="1308.6" y="165.5" font-size="31.0">4</text><circle fill="#1E78FF" cx="401.0" cy="718.7" r="23.0"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="401.0" y="729.6" font-size="31.0">5</text></g></svg></div></div>
 
@@ -908,7 +919,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 ---
 
-## ลองเล่น · รอบเดียวครบสามโซน (ไม่ต้องมีบอร์ด ไม่ต้องเปิด Scene)
+## ลองเล่น: รอบเดียวครบสามโซน (ไม่ต้องมีบอร์ด ไม่ต้องเปิด Scene)
 
 <div class="play">
 <div>
@@ -928,7 +939,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 ---
 
-## พื้นฐานที่ 8 · คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ
+## พื้นฐานที่ 8: คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ
 
 <div class="fig"><img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้: ส่งคำสั่ง รอคำตอบ ดูผลจริง" style="max-height:340px"></div>
 
@@ -941,7 +952,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 ---
 
-## ลองเล่น · คำตอบที่หลอกตา: ปั๊มตอบว่าเปิด แต่ระดับน้ำลดลง
+## ลองเล่น คำตอบที่หลอกตา: ปั๊มตอบว่าเปิด แต่ระดับน้ำลดลง
 
 <div class="play">
 <div>
@@ -1004,15 +1015,15 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 ---
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 1 · คลิปความรู้
+## คลิปประจำสัปดาห์ที่ 1: คลิปความรู้
 
 <div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 2 · รวมคุณ 2–3 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in" style="grid-template-columns:repeat(5,1fr)">
-<div class="card" style="background:#124e78"><b>a1 · IP address กับ port: 5 บรรทัดจาก Scene บอกอะไร</b>ที่อยู่ IP บอกว่าเป็นเครื่องไหน พอร์ตบอกว่าเป็นโปรแกรมไหนในเครื่องนั้น ทำไม 127.0.0.1 คือเครื่องตัวเอง ทำไม MQTT กับ Modbus ใช้คนละพอร์ต และทำไม Eva Kit ที่ใช้ 127.0.0.1 จึงขึ้น SIM<span class="where">อ่านที่ สไลด์ "กิจกรรม 1 (1/2)" และ "งานรวม · โปรแกรมเดียวกันบน Eva Kit"</span></div>
-<div class="card" style="background:#6a1b9a"><b>a2 · MQTT: broker, topic, publish และ subscribe</b>ทำไมบอร์ดกับ Scene ไม่ส่งถึงกันตรง ๆ แต่ผ่าน broker และ tiny/tank, tiny/pump/cmd, tiny/pump/state ใครส่ง ใครรับ<span class="where">อ่านที่ สไลด์ "พื้นฐานที่ 1" และ "พื้นฐานที่ 2" · กิจกรรม 1</span></div>
-<div class="card" style="background:#00695c"><b>a3 · MQTT กับ MQTTS: TLS เพิ่มอะไรให้</b>ป้าย "ไม่เข้ารหัส" ใน Scene หมายความว่าอะไร คนในเครือข่ายเดียวกันเห็นอะไรได้บ้าง TLS ป้องกันอะไร และอะไรที่ TLS ไม่ได้ป้องกัน<span class="where">อ่านที่ สไลด์ "บทเรียนที่ 0" และ "ลองเล่น · Scene ของเราล็อกขั้นไหนแล้ว"</span></div>
-<div class="card" style="background:#bf360c"><b>a4 · PLC กับรีจิสเตอร์สี่ชนิด</b>PLC ต่างจากบอร์ดของเราอย่างไร Coil Discrete Input และ Holding ต่างกันตรงไหน และทำไม Coil 1 คือการอนุญาตให้ปั๊มเดิน ไม่ใช่คำสั่งให้เดินตลอด<span class="where">อ่านที่ สไลด์ "พื้นฐานที่ 5" · กิจกรรม 4</span></div>
+<div class="card" style="background:#124e78"><b>a1 · IP address กับ port: 5 บรรทัดจาก Scene บอกอะไร</b>ที่อยู่ IP บอกว่าเป็นเครื่องไหน พอร์ตบอกว่าเป็นโปรแกรมไหนในเครื่องนั้น ทำไม 127.0.0.1 คือเครื่องตัวเอง ทำไม MQTT กับ Modbus ใช้คนละพอร์ต และทำไม Eva Kit ที่ใช้ 127.0.0.1 จึงขึ้น SIM<span class="where">อ่านที่ สไลด์ "กิจกรรม 1 (1/3)" และ "งานรวม: โปรแกรมเดียวกันบน Eva Kit"</span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · MQTT: broker, topic, publish และ subscribe</b>ทำไมบอร์ดกับ Scene ไม่ส่งถึงกันตรง ๆ แต่ผ่าน broker และ tiny/tank, tiny/pump/cmd, tiny/pump/state ใครส่ง ใครรับ<span class="where">อ่านที่ สไลด์ "พื้นฐานที่ 1" กับ "พื้นฐานที่ 2" และกิจกรรม 1</span></div>
+<div class="card" style="background:#00695c"><b>a3 · MQTT กับ MQTTS: TLS เพิ่มอะไรให้</b>ป้าย "ไม่เข้ารหัส" ใน Scene หมายความว่าอะไร คนในเครือข่ายเดียวกันเห็นอะไรได้บ้าง TLS ป้องกันอะไร และอะไรที่ TLS ไม่ได้ป้องกัน<span class="where">อ่านที่ สไลด์ "บทเรียนที่ 0" และ "ลองเล่น: Scene ของเราล็อกขั้นไหนแล้ว"</span></div>
+<div class="card" style="background:#bf360c"><b>a4 · PLC กับรีจิสเตอร์สี่ชนิด</b>PLC ต่างจากบอร์ดของเราอย่างไร Coil Discrete Input และ Holding ต่างกันตรงไหน และทำไม Coil 1 คือการอนุญาตให้ปั๊มเดิน ไม่ใช่คำสั่งให้เดินตลอด<span class="where">อ่านที่ สไลด์ "พื้นฐานที่ 5" และกิจกรรม 4</span></div>
 <div class="card" style="background:#455a64"><b>a5 · Modbus TCP: ถามหนึ่งครั้ง ตอบหนึ่งครั้ง</b>คำขอ Modbus บอกอะไรบ้าง function code คืออะไร ทำไมที่อยู่เริ่มจาก 0 และทำไมระดับถัง 599 คือ 59.9 %<span class="where">อ่านที่ สไลด์ "พื้นฐานที่ 4" ทั้งสองหน้า</span></div>
 </div>
 

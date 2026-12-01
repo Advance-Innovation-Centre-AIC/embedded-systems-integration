@@ -266,7 +266,7 @@ Embedded Systems Integration · คาบ 13 / 15 · Design Thinking ขั้�
 ---
 
 <!-- video:1hHMwLxN6EM -->
-## ดูวิดีโอ · Michael Seibel - How to Plan an MVP
+## ดูวิดีโอ: Michael Seibel - How to Plan an MVP
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/1hHMwLxN6EM" title="Michael Seibel - How to Plan an MVP" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -309,7 +309,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 
 ---
 
-## ลองเล่น · โหมด SIM: จอยังทำงานได้ แม้ยังไม่ต่อ Scene
+## ลองเล่น โหมด SIM: จอยังทำงานได้ แม้ยังไม่ต่อ Scene
 
 <div class="play">
 <div>
@@ -383,7 +383,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 
 ---
 
-## ลองเล่น · สองป้าย ค่าชุดเดียวกัน
+## ลองเล่น: สองป้าย ค่าชุดเดียวกัน
 
 <div class="play">
 <div>
@@ -454,7 +454,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 ---
 
 <!-- video:LKaCtvvhbcg -->
-## ดูวิดีโอ · Usability Test Facilitation: 6 Mistakes to Avoid
+## ดูวิดีโอ: Usability Test Facilitation: 6 Mistakes to Avoid
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/LKaCtvvhbcg" title="Usability Test Facilitation: 6 Mistakes to Avoid" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -470,7 +470,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 <!-- /video:LKaCtvvhbcg -->
 
 <!-- video:n8MnoJyl3W4 -->
-## ดูวิดีโอ · Usability Testing 101
+## ดูวิดีโอ: Usability Testing 101
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/n8MnoJyl3W4" title="Usability Testing 101" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -485,7 +485,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 
 <!-- /video:n8MnoJyl3W4 -->
 
-## ลองเล่น · ดูโค้ชทดสอบสด 10 นาที แล้วจดตาม
+## ลองเล่น: ดูโค้ชทดสอบสด 10 นาที แล้วจดตาม
 
 <div class="play">
 <div>
@@ -519,7 +519,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง · เช็กลิสต์ระดับ 1
+## กิจกรรม 1 อุ่นเครื่อง: เช็กลิสต์ระดับ 1
 
 <div class="play">
 <div>
@@ -561,7 +561,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 
 ---
 
-## กิจกรรม 2 กันเตือนผิด · ยืนยัน N รอบ
+## กิจกรรม 2 กันเตือนผิด: ยืนยัน N รอบ
 
 <div class="play">
 <div>
@@ -594,7 +594,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 
 ---
 
-## กิจกรรม 3 สคริปต์ทดสอบ 3 งาน · ภาษาของผู้ใช้
+## กิจกรรม 3 สคริปต์ทดสอบ 3 งาน: ภาษาของผู้ใช้
 
 <div class="play">
 <div>
@@ -725,7 +725,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 ---
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 13 · คลิปลงมือ
+## คลิปประจำสัปดาห์ที่ 13: คลิปลงมือ
 
 <div class="clip"><b>โจทย์</b> MVP ครบ 4 ชิ้นกับผู้ใช้คนแรก: ผู้ทดสอบทำอะไรไม่ได้หรือพูดอะไร 1 อย่าง คุณแยกสิ่งที่เห็นออกจากสิ่งที่ตีความอย่างไร แก้จุดไหน และทดสอบซ้ำแล้วเป็นอย่างไร · 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 14</div>
 

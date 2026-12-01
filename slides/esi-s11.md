@@ -301,7 +301,7 @@ Embedded Systems Integration · คาบ 11 / 15
 ---
 
 <!-- video:juq_l70Vg1w -->
-## ดูวิดีโอ · MQTT Topic Best Practices | MQTT Essentials Part 6
+## ดูวิดีโอ: MQTT Topic Best Practices | MQTT Essentials Part 6
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/juq_l70Vg1w" title="MQTT Topic Best Practices | MQTT Essentials Part 6" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -316,7 +316,7 @@ Embedded Systems Integration · คาบ 11 / 15
 
 <!-- /video:juq_l70Vg1w -->
 
-## ลองเล่น · อ่านรูปชื่อ topic จากแผงข้อความจริง
+## ลองเล่น: อ่านรูปชื่อ topic จากแผงข้อความจริง
 
 <div class="play">
 <div>
@@ -369,7 +369,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 ---
 
 <!-- video:2EsrWOFPmc4 -->
-## ดูวิดีโอ · MQTT Keep Alive And Client Takeover | MQTT Essentials Part 11
+## ดูวิดีโอ: MQTT Keep Alive And Client Takeover | MQTT Essentials Part 11
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/2EsrWOFPmc4" title="MQTT Keep Alive And Client Takeover | MQTT Essentials Part 11" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -384,7 +384,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 
 <!-- /video:2EsrWOFPmc4 -->
 
-## ลองเล่น · ชื่อเดิมกลับมาใช้ได้เมื่อบอกลาก่อนออก
+## ลองเล่น: ชื่อเดิมกลับมาใช้ได้เมื่อบอกลาก่อนออก
 
 <div class="play">
 <div>
@@ -424,7 +424,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 
 ---
 
-## Modbus อยู่ที่ reTerminal · subscribe ทีละหัวข้อ (ข้อ 5 และ 7)
+## Modbus อยู่ที่ reTerminal และ subscribe ทีละหัวข้อ (ข้อ 5 และ 7)
 
 <div class="cols">
 <div class="c45">
@@ -481,7 +481,7 @@ def make_topics(who):        # ① สร้างครั้งเดียว
 ---
 
 <!-- video:mmq4zAJjO-I -->
-## ดูวิดีโอ · MQTT 5: Request Response Pattern | MQTT 5 Essentials part 8
+## ดูวิดีโอ: MQTT 5: Request Response Pattern | MQTT 5 Essentials part 8
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/mmq4zAJjO-I" title="MQTT 5: Request Response Pattern | MQTT 5 Essentials part 8" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -594,7 +594,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง · ตรวจสัญญาของ IoT App ตัวเอง
+## กิจกรรม 1 อุ่นเครื่อง: ตรวจสัญญาของ IoT App ตัวเอง
 
 <div class="play">
 <div>
@@ -618,7 +618,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ---
 
-## ลองเล่น · บันทึกแล้วเปิดกลับมา คำนำหน้ายังเดิม
+## ลองเล่น: บันทึกแล้วเปิดกลับมา คำนำหน้ายังเดิม
 
 <div class="play">
 <div>
@@ -641,7 +641,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ---
 
-## กิจกรรมทางเลือก (ก่อนกิจกรรม 2) · ต้นแบบ v0 บนหน้างานของทีม
+## กิจกรรมทางเลือก (ก่อนกิจกรรม 2): ต้นแบบ v0 บนหน้างานของทีม
 
 <div class="play">
 <div>
@@ -733,7 +733,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ---
 
-## งานรวม (ระดับ 5) · ต้นแบบ v0 สามชิ้นขึ้นพร้อมกัน
+## งานรวม (ระดับ 5): ต้นแบบ v0 สามชิ้นขึ้นพร้อมกัน
 
 <div class="play">
 <div>
@@ -831,7 +831,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 ---
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 11 · คลิปลงมือ
+## คลิปประจำสัปดาห์ที่ 11: คลิปลงมือ
 
 <div class="clip"><b>โจทย์</b> ต้นแบบ v0 ของคุณ: ค่าจาก Eva Kit ไปถึงจอ reTerminal ผ่าน Scene และคำสั่ง 1 คำสั่งกลับไปถึงบอร์ดจนได้ ack เล่าว่าคุณตรวจ topic ตามกติกา 7 ข้ออย่างไร และ topic ตัวไหนเคยผิดกติกา · 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 12</div>
 

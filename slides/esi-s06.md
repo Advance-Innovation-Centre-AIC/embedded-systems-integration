@@ -284,7 +284,7 @@ Embedded Systems Integration · คาบ 6 / 15
 ---
 
 <!-- video:nX-tG7l99jo -->
-## ดูวิดีโอ · reTerminal | The Next Generation of Human Machine Interface with You
+## ดูวิดีโอ: reTerminal | The Next Generation of Human Machine Interface with You
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/nX-tG7l99jo" title="reTerminal | The Next Generation of Human Machine Interface with You" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -313,7 +313,7 @@ Embedded Systems Integration · คาบ 6 / 15
 
 ---
 
-## โต๊ะช่างสามโซน: เขียน · ลอง · ติดตั้ง ด้วยโค้ดชุดเดียว
+## โต๊ะช่างสามโซน: เขียน ลอง และติดตั้ง ด้วยโค้ดชุดเดียว
 
 <div class="fig">
 <svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:370px" role="img" aria-label="โค้ดชุดเดียวกันจากตัวแก้โค้ด ไปรันใน Emulator และส่งลง reTerminal ด้วย PIN">
@@ -350,7 +350,7 @@ Embedded Systems Integration · คาบ 6 / 15
 
 ---
 
-## ลองเล่น · รอบเดียวครบสามโซน (ยังไม่ต้องมีบอร์ด)
+## ลองเล่น: รอบเดียวครบสามโซน (ยังไม่ต้องมีบอร์ด)
 
 <div class="play">
 <div>
@@ -407,7 +407,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 
 ---
 
-## ลองเล่น · ถ้า Python มาถามช้า จอจะตอบช้า
+## ลองเล่น: ถ้า Python มาถามช้า จอจะตอบช้า
 
 <div class="play">
 <div>
@@ -443,7 +443,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 ---
 
 <!-- video:HCrCrpF7mUo -->
-## ดูวิดีโอ · High-Performance HMI Design Basics
+## ดูวิดีโอ: High-Performance HMI Design Basics
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/HCrCrpF7mUo" title="High-Performance HMI Design Basics" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -458,7 +458,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 
 <!-- /video:HCrCrpF7mUo -->
 
-## ลองเล่น · อ่านจอโรงงานใน 3 วินาที
+## ลองเล่น: อ่านจอโรงงานใน 3 วินาที
 
 <div class="play">
 <div>
@@ -498,7 +498,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 
 ---
 
-## ลองเล่น · หา HUD ในจอห้องเย็น
+## ลองเล่น: หา HUD ในจอห้องเย็น
 
 <div class="play">
 <div>
@@ -534,7 +534,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง · จอบรรยากาศบน reTerminal
+## กิจกรรม 1 อุ่นเครื่อง: จอบรรยากาศบน reTerminal
 
 <div class="play">
 <div>
@@ -769,7 +769,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
-## กิจกรรม 3 (1/3) · เปิดแถวเดิมใน HMI Studio
+## กิจกรรม 3 (1/3): เปิดแถวเดิมใน HMI Studio
 
 <div class="play">
 <div>
@@ -789,7 +789,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
-## กิจกรรม 3 (2/3) · แต่งจอในแท็บ ออกแบบ
+## กิจกรรม 3 (2/3): แต่งจอในแท็บ ออกแบบ
 
 <div class="play">
 <div>
@@ -811,7 +811,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
-## กิจกรรม 3 (3/3) · ให้ Studio เขียนโค้ดลงตัวแก้ไข
+## กิจกรรม 3 (3/3): ให้ Studio เขียนโค้ดลงตัวแก้ไข
 
 <div class="play">
 <div>
@@ -936,7 +936,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 ---
 
 <!-- video:5GEvFF8pGlc -->
-## ดูวิดีโอ · What is High-Performance HMI?
+## ดูวิดีโอ: What is High-Performance HMI?
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/5GEvFF8pGlc" title="What is High-Performance HMI?" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -974,7 +974,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
-## งานรวม · ตรวจจอของฉันตามมาตรฐาน Smart HMI 13 ข้อ
+## งานรวม: ตรวจจอของฉันตามมาตรฐาน Smart HMI 13 ข้อ
 
 <div class="cols">
 <div>
@@ -1059,14 +1059,14 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 ---
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 6 · คลิปความรู้
+## คลิปประจำสัปดาห์ที่ 6: คลิปความรู้
 
 <div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 7 · รวมคุณ 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in">
-<div class="card" style="background:#124e78"><b>a1 · LVGL: สร้างครั้งเดียว ส่งเฉพาะค่าที่เปลี่ยน</b>ทำไมสร้างวิดเจ็ตครั้งเดียวตอนเริ่ม แล้วในลูปส่งค่าใหม่เฉพาะตอนที่ค่าเปลี่ยน และถ้าสร้างใหม่ทุกรอบจอจะเป็นอย่างไร<span class="where">อ่านที่ สไลด์ "Python สั่ง LVGL วาด: สองลอจิกตัดสินใจในบอร์ดเดียว" · <code>aiot-s04-01-first-widgets</code></span></div>
-<div class="card" style="background:#6a1b9a"><b>a2 · ui.poll() ทุกรอบ</b>การแตะจอไปรอในคิวของ LVGL อย่างไร ทำไมลืมเรียก ui.poll() แล้วจอดูเหมือนค้าง และทำไม Python มาถามช้า จอก็ตอบช้า<span class="where">อ่านที่ สไลด์ "ถ้า Python มาถามช้า จอจะตอบช้า" · <code>tiny-tank</code></span></div>
-<div class="card" style="background:#00695c"><b>a3 · บรรทัดเครื่องหมายของ HMI Studio</b>ส่วนไหนใน main.py ที่ Studio เขียนใหม่ทุกครั้งที่กด Generate ส่วนไหนเป็นของเรา และถ้าแก้ผิดฝั่งจะเกิดอะไร<span class="where">อ่านที่ สไลด์ "บรรทัดเครื่องหมาย: Studio ดูแลตรงไหน ของเราตรงไหน" · ใบงาน กิจกรรม 3</span></div>
+<div class="card" style="background:#124e78"><b>a1 · LVGL: สร้างครั้งเดียว ส่งเฉพาะค่าที่เปลี่ยน</b>ทำไมสร้างวิดเจ็ตครั้งเดียวตอนเริ่ม แล้วในลูปส่งค่าใหม่เฉพาะตอนที่ค่าเปลี่ยน และถ้าสร้างใหม่ทุกรอบจอจะเป็นอย่างไร<span class="where">อ่านที่ สไลด์ "Python สั่ง LVGL วาด: สองลอจิกตัดสินใจในบอร์ดเดียว" และ <code>aiot-s04-01-first-widgets</code></span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · ui.poll() ทุกรอบ</b>การแตะจอไปรอในคิวของ LVGL อย่างไร ทำไมลืมเรียก ui.poll() แล้วจอดูเหมือนค้าง และทำไม Python มาถามช้า จอก็ตอบช้า<span class="where">อ่านที่ สไลด์ "ถ้า Python มาถามช้า จอจะตอบช้า" และ <code>tiny-tank</code></span></div>
+<div class="card" style="background:#00695c"><b>a3 · บรรทัดเครื่องหมายของ HMI Studio</b>ส่วนไหนใน main.py ที่ Studio เขียนใหม่ทุกครั้งที่กด Generate ส่วนไหนเป็นของเรา และถ้าแก้ผิดฝั่งจะเกิดอะไร<span class="where">อ่านที่ สไลด์ "บรรทัดเครื่องหมาย: Studio ดูแลตรงไหน ของเราตรงไหน" และกิจกรรม 3 ในใบงาน</span></div>
 <div class="card" style="background:#bf360c"><b>a4 · จอที่อ่านออกใน 3 วินาที</b>เลือกวิดเจ็ตจากคำถามของคนที่ยืนดูอย่างไร และเลือกอธิบายมาตรฐาน Smart HMI 1 ถึง 2 ข้อว่าช่วยคนหน้างานตรงไหน<span class="where">อ่านที่ สไลด์ "เลือกวิดเจ็ตจากคำถามของคนที่ยืนดู" และ "มาตรฐาน Smart HMI 13 ข้อ"</span></div>
 </div>
 

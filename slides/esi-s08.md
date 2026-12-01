@@ -328,7 +328,7 @@ Embedded Systems Integration · คาบ 8 / 15
 ---
 
 <!-- video:-Yicg2TTMPs -->
-## ดูวิดีโอ · Understanding State Machines, Part 1: What Are They?
+## ดูวิดีโอ: Understanding State Machines, Part 1: What Are They?
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/-Yicg2TTMPs" title="Understanding State Machines, Part 1: What Are They?" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -343,7 +343,7 @@ Embedded Systems Integration · คาบ 8 / 15
 
 <!-- /video:-Yicg2TTMPs -->
 
-## ลองเล่น · สามสถานะกับเส้นแบ่ง
+## ลองเล่น: สามสถานะกับเส้นแบ่ง
 
 <div class="play">
 <div>
@@ -385,7 +385,7 @@ Embedded Systems Integration · คาบ 8 / 15
 
 ---
 
-## ลองเล่น · หาสี่อย่างนั้นในจอจริง
+## ลองเล่น: หาสี่อย่างนั้นในจอจริง
 
 <div class="play">
 <div>
@@ -454,7 +454,7 @@ Embedded Systems Integration · คาบ 8 / 15
 ---
 
 <!-- video:yz4g87XapQ0 -->
-## ดูวิดีโอ · Design Sprint Crazy 8s - Generate design ideas FAST
+## ดูวิดีโอ: Design Sprint Crazy 8s - Generate design ideas FAST
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/yz4g87XapQ0" title="Design Sprint Crazy 8s - Generate design ideas FAST" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -484,7 +484,7 @@ Embedded Systems Integration · คาบ 8 / 15
 
 ---
 
-## กิจกรรม 1 Ideate · Crazy 8s แล้วเลือกหนึ่ง
+## กิจกรรม 1 Ideate: Crazy 8s แล้วเลือกหนึ่ง
 
 <div class="play">
 <div>
@@ -604,7 +604,7 @@ S["rseq"] = r["seq"]
 
 ---
 
-## กิจกรรม 3 ต่อครบสาย · จอหน้างานใช้คำของหน้างานฉัน
+## กิจกรรม 3 ต่อครบสาย: จอหน้างานใช้คำของหน้างานฉัน
 
 <div class="play">
 <div>
@@ -671,7 +671,7 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
-## กิจกรรม 4 (1/2) · ออกแบบจอใน HMI Studio
+## กิจกรรม 4 (1/2): ออกแบบจอใน HMI Studio
 
 <div class="play">
 <div>
@@ -690,7 +690,7 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
-## กิจกรรม 4 (2/2) · ส่งโค้ดลงตัวแก้ไข แล้วเติมส่วนของเรา
+## กิจกรรม 4 (2/2): ส่งโค้ดลงตัวแก้ไข แล้วเติมส่วนของเรา
 
 <div class="play">
 <div>
@@ -797,7 +797,7 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
-## งานรวม · สาธิต IoT App ตัวแรกของฉัน
+## งานรวม: สาธิต IoT App ตัวแรกของฉัน
 
 <div class="cols">
 <div>
@@ -868,7 +868,7 @@ words, colour = judge(V["level"], fresh)
 ---
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 8 · คลิปลงมือ
+## คลิปประจำสัปดาห์ที่ 8: คลิปลงมือ
 
 <div class="clip"><b>โจทย์</b> IoT App ตัวแรกของคุณ: Eva Kit ส่งค่าอะไร จอ reTerminal บอกอะไรกับคนหน้างาน คุณเลือกไอเดียนี้จาก Crazy 8s เพราะอะไร และตอนต่อสองบอร์ดเข้าหากันติดตรงไหน · 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 9</div>
 

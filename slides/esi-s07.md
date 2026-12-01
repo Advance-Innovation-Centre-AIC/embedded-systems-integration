@@ -328,7 +328,7 @@ Embedded Systems Integration · คาบ 7 / 15
 ---
 
 <!-- video:txi2p5_OjKU -->
-## ดูวิดีโอ · What is Modbus and How does it Work?
+## ดูวิดีโอ: What is Modbus and How does it Work?
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/txi2p5_OjKU" title="What is Modbus and How does it Work?" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -343,7 +343,7 @@ Embedded Systems Integration · คาบ 7 / 15
 
 <!-- /video:txi2p5_OjKU -->
 
-## ลองเล่น · PLC ตัดสินใจเอง (BENTO Scene ไม่ต้องมีบอร์ด)
+## ลองเล่น: PLC ตัดสินใจเอง (BENTO Scene ไม่ต้องมีบอร์ด)
 
 <div class="play">
 <div>
@@ -381,7 +381,7 @@ Embedded Systems Integration · คาบ 7 / 15
 ---
 
 <!-- video:8FYFai21JPA -->
-## ดูวิดีโอ · Modbus Data structure
+## ดูวิดีโอ: Modbus Data structure
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/8FYFai21JPA" title="Modbus Data structure" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -396,7 +396,7 @@ Embedded Systems Integration · คาบ 7 / 15
 
 <!-- /video:8FYFai21JPA -->
 
-## ลองเล่น · ยกค่าตั้งแล้วดูไฟ ถังสูง
+## ลองเล่น: ยกค่าตั้งแล้วดูไฟ ถังสูง
 
 <div class="play">
 <div>
@@ -433,7 +433,7 @@ Embedded Systems Integration · คาบ 7 / 15
 
 ---
 
-## ลองเล่น · ดูค่าดิบเทียบค่าที่แปลงแล้ว
+## ลองเล่น: ดูค่าดิบเทียบค่าที่แปลงแล้ว
 
 <div class="play">
 <div>
@@ -500,7 +500,7 @@ Embedded Systems Integration · คาบ 7 / 15
 ---
 
 <!-- video:kXxFv9N8ZB4 -->
-## ดูวิดีโอ · สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video
+## ดูวิดีโอ: สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/kXxFv9N8ZB4" title="สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -543,7 +543,7 @@ Embedded Systems Integration · คาบ 7 / 15
 
 ---
 
-## ลองเล่น · ตัวเลขบนจอมาจาก PLC ไม่ใช่จากปุ่ม
+## ลองเล่น: ตัวเลขบนจอมาจาก PLC ไม่ใช่จากปุ่ม
 
 <div class="play">
 <div>
@@ -579,7 +579,7 @@ Embedded Systems Integration · คาบ 7 / 15
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง · PLC ตัดสินใจเอง
+## กิจกรรม 1 อุ่นเครื่อง: PLC ตัดสินใจเอง
 
 <div class="play">
 <div>
@@ -642,7 +642,7 @@ def write(name, value):
 
 ---
 
-## กิจกรรม 2 รีจิสเตอร์สี่ชนิด · อ่านตารางให้ออก
+## กิจกรรม 2 รีจิสเตอร์สี่ชนิด: อ่านตารางให้ออก
 
 <div class="play">
 <div>
@@ -720,7 +720,7 @@ def write(name, value):
 
 ---
 
-## กิจกรรม 3 สายแรก · Eva Kit → reTerminal ผ่าน MQTT
+## กิจกรรม 3 สายแรก: Eva Kit → reTerminal ผ่าน MQTT
 
 <div class="play">
 <div>
@@ -852,7 +852,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 ---
 
-## งานรวม · เพิ่มค่าใหม่ 1 ค่า แล้ววาดแผนที่ของข้อมูล
+## งานรวม: เพิ่มค่าใหม่ 1 ค่า แล้ววาดแผนที่ของข้อมูล
 
 <div class="cols">
 <div>
@@ -918,15 +918,15 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 ---
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 7 · คลิปความรู้
+## คลิปประจำสัปดาห์ที่ 7: คลิปความรู้
 
 <div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 8 · รวมคุณ 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in">
-<div class="card" style="background:#124e78"><b>a1 · Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่</b>ใครเป็น client ใครเป็น server ทำไม PLC ตัดสินใจเองได้แม้ไม่มีจอ และพอร์ต Modbus ที่แผงต่อบอร์ดของ Scene แสดงคืออะไร<span class="where">อ่านที่ สไลด์ "Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่" · <code>modbus-tank-pump</code></span></div>
-<div class="card" style="background:#6a1b9a"><b>a2 · รีจิสเตอร์สี่ชนิด</b>Coil, Discrete input, Input register และ Holding register ต่างกันอย่างไร ชนิดไหนอ่านอย่างเดียว ชนิดไหนเขียนได้ และใช้รหัสฟังก์ชันอะไร<span class="where">อ่านที่ สไลด์ "รีจิสเตอร์สี่ชนิดของ Modbus" · <code>modbus-register-browser</code></span></div>
-<div class="card" style="background:#00695c"><b>a3 · ค่าดิบกับหน่วย</b>ทำไม PLC เก็บ 599 แทน 59.9 % แปลงกลับอย่างไร และทำไมที่อยู่ของรีจิสเตอร์เริ่มนับจาก 0<span class="where">อ่านที่ สไลด์ "ค่าดิบกับหน่วย และที่อยู่เริ่มจาก 0" · ตาราง REGISTERS ใน <code>modbus-tank-pump</code></span></div>
-<div class="card" style="background:#bf360c"><b>a4 · ค่าไม่สด จอต้องบอก</b>จอรู้ได้อย่างไรว่า PLC หรือ Eva Kit เงียบไป ทำไมต้องขึ้นว่าข้อมูลขาดแทนการค้างเลขเดิม และคำรับทราบบอกอะไรกับคนภาคสนาม<span class="where">อ่านที่ สไลด์ "ค่าไม่สด จอต้องบอก" และ "ทุกคำสั่งต้องมีคำยืนยัน" · ใบงาน กิจกรรม 4</span></div>
+<div class="card" style="background:#124e78"><b>a1 · Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่</b>ใครเป็น client ใครเป็น server ทำไม PLC ตัดสินใจเองได้แม้ไม่มีจอ และพอร์ต Modbus ที่แผงต่อบอร์ดของ Scene แสดงคืออะไร<span class="where">อ่านที่ สไลด์ "Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่" และ <code>modbus-tank-pump</code></span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 · รีจิสเตอร์สี่ชนิด</b>Coil, Discrete input, Input register และ Holding register ต่างกันอย่างไร ชนิดไหนอ่านอย่างเดียว ชนิดไหนเขียนได้ และใช้รหัสฟังก์ชันอะไร<span class="where">อ่านที่ สไลด์ "รีจิสเตอร์สี่ชนิดของ Modbus" และ <code>modbus-register-browser</code></span></div>
+<div class="card" style="background:#00695c"><b>a3 · ค่าดิบกับหน่วย</b>ทำไม PLC เก็บ 599 แทน 59.9 % แปลงกลับอย่างไร และทำไมที่อยู่ของรีจิสเตอร์เริ่มนับจาก 0<span class="where">อ่านที่ สไลด์ "ค่าดิบกับหน่วย และที่อยู่เริ่มจาก 0" และตาราง REGISTERS ใน <code>modbus-tank-pump</code></span></div>
+<div class="card" style="background:#bf360c"><b>a4 · ค่าไม่สด จอต้องบอก</b>จอรู้ได้อย่างไรว่า PLC หรือ Eva Kit เงียบไป ทำไมต้องขึ้นว่าข้อมูลขาดแทนการค้างเลขเดิม และคำรับทราบบอกอะไรกับคนภาคสนาม<span class="where">อ่านที่ สไลด์ "ค่าไม่สด จอต้องบอก" กับ "ทุกคำสั่งต้องมีคำยืนยัน" และกิจกรรม 4 ในใบงาน</span></div>
 </div>
 
 <div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>

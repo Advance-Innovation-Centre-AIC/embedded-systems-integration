@@ -270,7 +270,7 @@ Embedded Systems Integration · คาบ 10 / 15
 
 ---
 
-## ลองเล่น · ตรวจภารกิจด้วยมือ ยังไม่ต้องมีบอร์ด
+## ลองเล่น: ตรวจภารกิจด้วยมือ ยังไม่ต้องมีบอร์ด
 
 <div class="play">
 <div>
@@ -321,7 +321,7 @@ msg = {"board": CLIENT, "n": L["n"],
 ---
 
 <!-- video:KRP1hmwmsbI -->
-## ดูวิดีโอ · Machine Safety: Banner Light Curtains Principles of Operations
+## ดูวิดีโอ: Machine Safety: Banner Light Curtains Principles of Operations
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/KRP1hmwmsbI" title="Machine Safety: Banner Light Curtains Principles of Operations" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -336,7 +336,7 @@ msg = {"board": CLIENT, "n": L["n"],
 
 <!-- /video:KRP1hmwmsbI -->
 
-## ลองเล่น · ให้ Scene ตรวจให้ แล้วอ่าน "ค่าตอนตัดสิน"
+## ลองเล่น: ให้ Scene ตรวจให้ แล้วอ่าน "ค่าตอนตัดสิน"
 
 <div class="play">
 <div>
@@ -396,7 +396,7 @@ msg = {"board": CLIENT, "n": L["n"],
 ---
 
 <!-- video:AWrz6hwF5eE -->
-## ดูวิดีโอ · High-Performance HMI Colors | Palettes and Inspiration
+## ดูวิดีโอ: High-Performance HMI Colors | Palettes and Inspiration
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/AWrz6hwF5eE" title="High-Performance HMI Colors | Palettes and Inspiration" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -412,7 +412,7 @@ msg = {"board": CLIENT, "n": L["n"],
 <!-- /video:AWrz6hwF5eE -->
 
 <!-- video:1JnchSrDH1M -->
-## ดูวิดีโอ · Alarm Management Overview
+## ดูวิดีโอ: Alarm Management Overview
 
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/1JnchSrDH1M" title="Alarm Management Overview" loading="lazy" frameborder="0" allowfullscreen></iframe>
@@ -427,7 +427,7 @@ msg = {"board": CLIENT, "n": L["n"],
 
 <!-- /video:1JnchSrDH1M -->
 
-## ลองเล่น · หาภาษาสถานะบนจอตัวอย่างระดับกลาง
+## ลองเล่น: หาภาษาสถานะบนจอตัวอย่างระดับกลาง
 
 <div class="play">
 <div>
@@ -459,7 +459,7 @@ msg = {"board": CLIENT, "n": L["n"],
 
 ---
 
-## ลองเล่น · เปิดแผงรีจิสเตอร์ PLC ของฟาร์มผัก
+## ลองเล่น: เปิดแผงรีจิสเตอร์ PLC ของฟาร์มผัก
 
 <div class="play" style="grid-template-columns:.8fr 1.2fr">
 <div>
@@ -637,7 +637,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง · ภารกิจแรกที่กรรมการตัดสิน
+## กิจกรรม 1 อุ่นเครื่อง: ภารกิจแรกที่กรรมการตัดสิน
 
 <div class="play">
 <div>
@@ -661,7 +661,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## กิจกรรม 2 เปิดตู้ PLC · ค่าเดียวกันสามที่
+## กิจกรรม 2 เปิดตู้ PLC: ค่าเดียวกันสามที่
 
 <div class="play">
 <div>
@@ -710,7 +710,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## กิจกรรม 4 ปรับจอให้คนหน้างาน · HMI Studio
+## กิจกรรม 4 ปรับจอให้คนหน้างาน: HMI Studio
 
 <div class="play">
 <div>
@@ -747,7 +747,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## ลองเล่น · สองสำเนาจากต้นแบบเดียว
+## ลองเล่น: สองสำเนาจากต้นแบบเดียว
 
 <div class="play">
 <div>
@@ -767,7 +767,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## กิจกรรมทางเลือก (แทนกิจกรรม 4) · สร้างหน้างานของทีมเอง
+## กิจกรรมทางเลือก (แทนกิจกรรม 4): สร้างหน้างานของทีมเอง
 
 <div class="play">
 <div>
@@ -789,7 +789,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## งานรวม (ระดับ 5) · ผ่านกรรมการทั้งสองคน
+## งานรวม (ระดับ 5): ผ่านกรรมการทั้งสองคน
 
 <div class="play">
 <div>
@@ -866,7 +866,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 ---
 
 <!-- clip:begin -->
-## คลิปประจำสัปดาห์ที่ 10 · คลิปลงมือ
+## คลิปประจำสัปดาห์ที่ 10: คลิปลงมือ
 
 <div class="clip"><b>โจทย์</b> ให้ภารกิจของ Scene ตัดสินว่าจอของคุณผ่าน: ภารกิจตรวจอะไร คุณจับค่าในแผงรีจิสเตอร์ PLC กับการ์ดบนภาพอย่างไร และปรับจออะไรใน HMI Studio เพื่อคนหน้างานโดยผลตรวจ 13 ข้อไม่แย่ลง · 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 11</div>
 
