@@ -732,16 +732,16 @@ Embedded Systems Integration · คาบ 14 / 15
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 14: คลิปความรู้
 
-<div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 15 · รวมคุณ 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
+<div class="clip"><b>โค้ชสุ่มให้คุณ 1 หัวข้อจากการ์ดข้างล่าง</b> ทำคลิปแนวตั้ง 9:16 ยาว 2–3 นาที อธิบายให้เพื่อนเข้าใจ แล้วส่งก่อนคาบ 15 หัวข้อหนึ่งมีคนได้ 3–4 คนรวมคุณ จึงต้องยกตัวอย่างจากหน้างานของตัวเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in">
-<div class="card" style="background:#124e78"><b>a1 · ชื่อซ้ำ broker เตะตัวเก่าออก</b>ทำไม client id ต้องไม่ซ้ำ สองบอร์ดที่ใช้ชื่อเดียวกันต่อติดแล้วหลุดสลับกันอย่างไร และกฎชื่อของ Scene มีอะไรบ้าง<span class="where">อ่านที่ สไลด์ "ทำไมชื่อต้องไม่ซ้ำ" และ <code>aiot-s10-07-disconnect-frees-id</code></span></div>
-<div class="card" style="background:#6a1b9a"><b>a2 · ต่อใหม่แบบถอยห่าง</b>ทำไมรอนานขึ้นทีละเท่าแทนการต่อรัว ตั้งเพดานจากอะไร และทำไมต้องรีเซ็ตระยะห่างเมื่อต่อได้แล้ว<span class="where">อ่านที่ สไลด์ "ต่อใหม่แบบถอยห่าง" และ <code>aiot-s12-03-reconnect-backoff</code></span></div>
-<div class="card" style="background:#00695c"><b>a3 · heartbeat กับ alert และค่าที่ค้าง</b>heartbeat บอกว่ายังอยู่ alert บอกว่ามีอะไรเปลี่ยน ฝั่งรับรู้ได้อย่างไรว่าอีกฝั่งเงียบไป และจอต้องบอกอย่างไรว่าค่าค้าง<span class="where">อ่านที่ สไลด์ "heartbeat บอกว่ายังอยู่" และ "จอรอดเน็ตหลุด", <code>aiot-s12-04-heartbeat-and-alert</code> และ <code>aiot-s12-05-hmi-survives-offline</code></span></div>
-<div class="card" style="background:#bf360c"><b>a4 · ใครอ่าน ใครสั่ง: MQTTs กับสิทธิ์ของแต่ละชิ้น</b>MQTTs ปิดท่อระหว่าง Eva Kit กับ Scene แต่ไม่ได้กำหนดว่าใครสั่งอะไรได้ ทำไมจอที่อ่านเป็นหลักควรสั่งได้แค่เรื่องเดียวที่จำเป็น<span class="where">อ่านที่ สไลด์ "① MQTTs บน Eva Kit เท่านั้น ② ใครอ่าน ใครสั่ง" และ "รับทราบ ไม่เท่ากับ แก้"</span></div>
+<div class="card" style="background:#124e78"><b>a1 ชื่อซ้ำ broker เตะตัวเก่าออก</b>ทำไม client id ต้องไม่ซ้ำ สองบอร์ดที่ใช้ชื่อเดียวกันต่อติดแล้วหลุดสลับกันอย่างไร และกฎชื่อของ Scene มีอะไรบ้าง<span class="where">อ่านที่ สไลด์ "ทำไมชื่อต้องไม่ซ้ำ" และ <code>aiot-s10-07-disconnect-frees-id</code></span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 ต่อใหม่แบบถอยห่าง</b>ทำไมรอนานขึ้นทีละเท่าแทนการต่อรัว ตั้งเพดานจากอะไร และทำไมต้องรีเซ็ตระยะห่างเมื่อต่อได้แล้ว<span class="where">อ่านที่ สไลด์ "ต่อใหม่แบบถอยห่าง" และ <code>aiot-s12-03-reconnect-backoff</code></span></div>
+<div class="card" style="background:#00695c"><b>a3 heartbeat กับ alert และค่าที่ค้าง</b>heartbeat บอกว่ายังอยู่ alert บอกว่ามีอะไรเปลี่ยน ฝั่งรับรู้ได้อย่างไรว่าอีกฝั่งเงียบไป และจอต้องบอกอย่างไรว่าค่าค้าง<span class="where">อ่านที่ สไลด์ "heartbeat บอกว่ายังอยู่" และ "จอรอดเน็ตหลุด", <code>aiot-s12-04-heartbeat-and-alert</code> และ <code>aiot-s12-05-hmi-survives-offline</code></span></div>
+<div class="card" style="background:#bf360c"><b>a4 ใครอ่าน ใครสั่ง: MQTTs กับสิทธิ์ของแต่ละชิ้น</b>MQTTs ปิดท่อระหว่าง Eva Kit กับ Scene แต่ไม่ได้กำหนดว่าใครสั่งอะไรได้ ทำไมจอที่อ่านเป็นหลักควรสั่งได้แค่เรื่องเดียวที่จำเป็น<span class="where">อ่านที่ สไลด์ "① MQTTs บน Eva Kit เท่านั้น ② ใครอ่าน ใครสั่ง" และ "รับทราบ ไม่เท่ากับ แก้"</span></div>
 </div>
 
-<div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
+<div class="tip"><b>คลิปที่ผ่าน</b> ① อธิบายแก่นของเรื่องได้ถูก ② ยกตัวอย่างจากสายหน้างานของคุณ ③ ปิดท้ายด้วย "สิ่งที่ฉันเพิ่งเข้าใจคือ…" หรือ "สิ่งที่ฉันยังสงสัยคือ…"<br>ใช้ AI ช่วยทำภาพ เสียง หรือบทได้ แต่ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
 
 ---
 

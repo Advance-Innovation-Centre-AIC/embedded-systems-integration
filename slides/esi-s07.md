@@ -920,16 +920,16 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 7: คลิปความรู้
 
-<div class="clip"><b>โค้ชสุ่มหัวข้อให้คุณ 1 ข้อ</b> อธิบายให้เพื่อนเข้าใจใน 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 8 · รวมคุณ 3–4 คนได้หัวข้อเดียวกัน ยกตัวอย่างจากหน้างานของคุณเอง คลิปจะได้ไม่ซ้ำกัน</div>
+<div class="clip"><b>โค้ชสุ่มให้คุณ 1 หัวข้อจากการ์ดข้างล่าง</b> ทำคลิปแนวตั้ง 9:16 ยาว 2–3 นาที อธิบายให้เพื่อนเข้าใจ แล้วส่งก่อนคาบ 8 หัวข้อหนึ่งมีคนได้ 3–4 คนรวมคุณ จึงต้องยกตัวอย่างจากหน้างานของตัวเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in">
-<div class="card" style="background:#124e78"><b>a1 · Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่</b>ใครเป็น client ใครเป็น server ทำไม PLC ตัดสินใจเองได้แม้ไม่มีจอ และพอร์ต Modbus ที่แผงต่อบอร์ดของ Scene แสดงคืออะไร<span class="where">อ่านที่ สไลด์ "Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่" และ <code>modbus-tank-pump</code></span></div>
-<div class="card" style="background:#6a1b9a"><b>a2 · รีจิสเตอร์สี่ชนิด</b>Coil, Discrete input, Input register และ Holding register ต่างกันอย่างไร ชนิดไหนอ่านอย่างเดียว ชนิดไหนเขียนได้ และใช้รหัสฟังก์ชันอะไร<span class="where">อ่านที่ สไลด์ "รีจิสเตอร์สี่ชนิดของ Modbus" และ <code>modbus-register-browser</code></span></div>
-<div class="card" style="background:#00695c"><b>a3 · ค่าดิบกับหน่วย</b>ทำไม PLC เก็บ 599 แทน 59.9 % แปลงกลับอย่างไร และทำไมที่อยู่ของรีจิสเตอร์เริ่มนับจาก 0<span class="where">อ่านที่ สไลด์ "ค่าดิบกับหน่วย และที่อยู่เริ่มจาก 0" และตาราง REGISTERS ใน <code>modbus-tank-pump</code></span></div>
-<div class="card" style="background:#bf360c"><b>a4 · ค่าไม่สด จอต้องบอก</b>จอรู้ได้อย่างไรว่า PLC หรือ Eva Kit เงียบไป ทำไมต้องขึ้นว่าข้อมูลขาดแทนการค้างเลขเดิม และคำรับทราบบอกอะไรกับคนภาคสนาม<span class="where">อ่านที่ สไลด์ "ค่าไม่สด จอต้องบอก" กับ "ทุกคำสั่งต้องมีคำยืนยัน" และกิจกรรม 4 ในใบงาน</span></div>
+<div class="card" style="background:#124e78"><b>a1 Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่</b>ใครเป็น client ใครเป็น server ทำไม PLC ตัดสินใจเองได้แม้ไม่มีจอ และพอร์ต Modbus ที่แผงต่อบอร์ดของ Scene แสดงคืออะไร<span class="where">อ่านที่ สไลด์ "Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่" และ <code>modbus-tank-pump</code></span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 รีจิสเตอร์สี่ชนิด</b>Coil, Discrete input, Input register และ Holding register ต่างกันอย่างไร ชนิดไหนอ่านอย่างเดียว ชนิดไหนเขียนได้ และใช้รหัสฟังก์ชันอะไร<span class="where">อ่านที่ สไลด์ "รีจิสเตอร์สี่ชนิดของ Modbus" และ <code>modbus-register-browser</code></span></div>
+<div class="card" style="background:#00695c"><b>a3 ค่าดิบกับหน่วย</b>ทำไม PLC เก็บ 599 แทน 59.9 % แปลงกลับอย่างไร และทำไมที่อยู่ของรีจิสเตอร์เริ่มนับจาก 0<span class="where">อ่านที่ สไลด์ "ค่าดิบกับหน่วย และที่อยู่เริ่มจาก 0" และตาราง REGISTERS ใน <code>modbus-tank-pump</code></span></div>
+<div class="card" style="background:#bf360c"><b>a4 ค่าไม่สด จอต้องบอก</b>จอรู้ได้อย่างไรว่า PLC หรือ Eva Kit เงียบไป ทำไมต้องขึ้นว่าข้อมูลขาดแทนการค้างเลขเดิม และคำรับทราบบอกอะไรกับคนภาคสนาม<span class="where">อ่านที่ สไลด์ "ค่าไม่สด จอต้องบอก" กับ "ทุกคำสั่งต้องมีคำยืนยัน" และกิจกรรม 4 ในใบงาน</span></div>
 </div>
 
-<div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
+<div class="tip"><b>คลิปที่ผ่าน</b> ① อธิบายแก่นของเรื่องได้ถูก ② ยกตัวอย่างจากสายหน้างานของคุณ ③ ปิดท้ายด้วย "สิ่งที่ฉันเพิ่งเข้าใจคือ…" หรือ "สิ่งที่ฉันยังสงสัยคือ…"<br>ใช้ AI ช่วยทำภาพ เสียง หรือบทได้ แต่ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
 
 ---
 

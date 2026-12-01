@@ -870,7 +870,7 @@ words, colour = judge(V["level"], fresh)
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 8: คลิปลงมือ
 
-<div class="clip"><b>โจทย์</b> IoT App ตัวแรกของคุณ: Eva Kit ส่งค่าอะไร จอ reTerminal บอกอะไรกับคนหน้างาน คุณเลือกไอเดียนี้จาก Crazy 8s เพราะอะไร และตอนต่อสองบอร์ดเข้าหากันติดตรงไหน · 2–3 นาที แนวตั้ง 9:16 ส่งก่อนคาบ 9</div>
+<div class="clip"><b>โจทย์</b> IoT App ตัวแรกของคุณ: Eva Kit ส่งค่าอะไร จอ reTerminal บอกอะไรกับคนหน้างาน คุณเลือกไอเดียนี้จาก Crazy 8s เพราะอะไร และตอนต่อสองบอร์ดเข้าหากันติดตรงไหน ทำคลิปแนวตั้ง 9:16 ยาว 2–3 นาที ส่งก่อนคาบ 9</div>
 
 <div class="cols">
 <div>
@@ -889,7 +889,7 @@ words, colour = judge(V["level"], fresh)
 </div>
 </div>
 
-<div class="tip">ทุกคลิปมีแก่นที่พูดถูก ตัวอย่างจากสายของคุณ และประโยคปิด "สิ่งที่ฉันเพิ่งเข้าใจ" หรือ "สิ่งที่ยังสงสัย" · ใช้เครื่องมือ AI ทำภาพ เสียง บทได้ · ห้ามมีรหัส Wi-Fi ความลับ หรือข้อมูลส่วนตัวของคนอื่น · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">กติกาเต็ม</a></div>
+<div class="tip"><b>คลิปที่ผ่าน</b> ① อธิบายแก่นของเรื่องได้ถูก ② ยกตัวอย่างจากสายหน้างานของคุณ ③ ปิดท้ายด้วย "สิ่งที่ฉันเพิ่งเข้าใจคือ…" หรือ "สิ่งที่ฉันยังสงสัยคือ…"<br>ใช้ AI ช่วยทำภาพ เสียง หรือบทได้ แต่ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
 
 ---
 
