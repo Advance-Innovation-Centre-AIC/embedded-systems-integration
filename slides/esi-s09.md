@@ -453,7 +453,7 @@ msg = {"board": CLIENT, "n": L["n"],
 <figure><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์สี่ชนิดของ PLC ในฟาร์มผัก" style="background:#fff;max-height:280px"><figcaption>รีจิสเตอร์ 4 ชนิด ที่อยู่เริ่มจาก 0 · Coil 1 กับ Holding 1 เป็นคนละช่อง</figcaption></figure>
 </div>
 
-<div class="warn">Modbus TCP ไม่มีการล็อกอินในตัว ใครเข้าถึงพอร์ตได้ก็สั่งได้ ตัวอย่างทุกตัวในคาบนี้<b>อ่านอย่างเดียว</b> ระบบหยุดฉุกเฉินอยู่ที่ตัวเครื่องเสมอ</div>
+<div class="warn">Modbus TCP ไม่มีการล็อกอินในตัว ใครเข้าถึงพอร์ตได้ก็สั่งได้ ตัวอย่างส่วนใหญ่ในคาบนี้อ่านอย่างเดียว ส่วน <code>hmi-farm-scene-mid</code> กับ <code>modbus-tank-pump</code> เขียน coil ได้เมื่อเปิดช่วงที่เขียนได้ ระบบหยุดฉุกเฉินอยู่ที่ตัวเครื่องเสมอ</div>
 
 <div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 4 (PLC และ Modbus TCP) และ 5 (รีจิสเตอร์สี่ชนิด)</div>
 
@@ -468,7 +468,7 @@ msg = {"board": CLIENT, "n": L["n"],
 </div>
 <div>
 <ol class="steps">
-<li><span><b>เปลี่ยนระบบ</b> → <b>ฟาร์มผัก</b> · จุดข้างคำว่า PLC ต้องเป็นสีเขียว (แผงรีจิสเตอร์ว่าง = ยังไม่เปิดเซิร์ฟเวอร์ Modbus ทำหน้าถัดไปข้อ 1–3 ก่อน)</span></li>
+<li><span><b>เปลี่ยนระบบ</b> → <b>ฟาร์มผัก</b> · จุดข้างคำว่า PLC ต้องเป็นสีเขียว (แผงรีจิสเตอร์ขึ้น "ระบบนี้ไม่มี PLC หรือยังไม่ได้เปิดเซิร์ฟเวอร์ Modbus" = ทำหน้าถัดไปข้อ 1–3 ก่อน)</span></li>
 <li><span>เปิด <b>แผงช่าง</b> → แผงรีจิสเตอร์ PLC → แท็บ <b>ค่าวัด</b> (Input, FC4)</span></li>
 <li><span>อ่านแถว <b>ระดับถัง</b> ชี้เมาส์ที่ชื่อเพื่อดูชื่อเดิม</span></li>
 <li><span>หาร 10 แล้วเทียบกับการ์ด <b>ถังน้ำ T-101</b> บนภาพ</span></li>
@@ -479,26 +479,46 @@ msg = {"board": CLIENT, "n": L["n"],
 
 ---
 
-## เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal: หน้าจอที่จะเห็น
+## เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal (1/2): เลือกระบบ แล้วเปิดสวิตช์
 
-<div class="cols">
-<div class="c55">
-<div style="overflow:hidden;width:553px;height:293px;border-radius:10px;border:1px solid #cfd8dc;"><img src="img/guide/w8_modbus_access.webp" alt="หน้าตั้งค่า การเข้าถึง Modbus เลือกระบบ สวิตช์เปิดเซิร์ฟเวอร์ Modbus และช่องเพิ่มที่อยู่" style="display:block;max-width:none;width:1080px;margin:-94px 0 0 -266px;filter:none"></div>
-<p style="font-size:.66em;margin:.2em 0 .5em"><b>1–3</b> ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย › เลื่อนลงถึง <b>การเข้าถึง Modbus</b> → ช่อง <b>ระบบ</b> เลือกระบบ → เปิดสวิตช์ → <b>เพิ่มที่อยู่</b> IP ของ reTerminal → <b>เพิ่ม</b></p>
-<div style="overflow:hidden;width:442px;height:85px;border-radius:10px;border:1px solid #cfd8dc;"><img src="img/guide/e15_modbus_a_switch_on.webp" alt="สวิตช์เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ เปิดแล้วเป็นสีส้ม" style="display:block;max-width:none;width:1020px;margin:-314px 0 0 -357px;filter:none"></div>
-<p style="font-size:.66em;margin:.2em 0">สวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b> เปิดแล้วเป็นสีส้ม</p>
+<div class="play" style="grid-template-columns:1.9fr 1fr">
+<div>
+<div class="shot"><img src="img/course/s09-modbus-on.webp" alt="บน ปุ่มตั้งค่ามุมขวาบน ล่าง หน้าตั้งค่า การเชื่อมต่อ ความปลอดภัย ช่องระบบเปิดรายการอยู่ ช่องยังขึ้นสายการผลิตบรรจุขวด PET ทั้งที่เปิดส่วนเครื่องจักรโรงงานอยู่ และแถวสวิตช์เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ที่ยังปิด" style="max-height:380px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 ที่แชร์แล้ว เปิดระบบส่วนเครื่องจักรโรงงานอยู่ · บน: ปุ่มมุมขวาบนของหน้าต่าง · ล่าง: สวิตช์ก่อนเปิด · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
-<div style="overflow:hidden;width:328px;height:170px;border-radius:10px;border:1px solid #cfd8dc;"><img src="img/guide/w9_modbus_stepup.webp" alt="หน้ายืนยันว่าเป็นเจ้าของ ช่องรหัสลับของเจ้าของ ปุ่มยืนยัน" style="display:block;max-width:none;width:1080px;margin:-223px 0 0 -376px;filter:none"></div>
-<p style="font-size:.66em;margin:.2em 0 .5em"><b>4</b> ใส่รหัสลับของเจ้าของ → <b>ยืนยัน</b> → กด ✕ ปิดหน้าตั้งค่า แล้วคัดลอก 5 บรรทัดใหม่ (ก่อนเปิด <code>PLC_PORT = 0</code>)</p>
-<div style="overflow:hidden;width:294px;height:192px;border-radius:10px;border:1px solid #cfd8dc;"><img src="img/guide/w9_modbus_refused.webp" alt="การ์ดสีส้มในแผงต่อบอร์ด Scene ปิดการเชื่อมต่อ Modbus ปุ่มอนุญาตที่อยู่นี้" style="display:block;max-width:none;width:1800px;margin:-225px 0 0 -21px;filter:none"></div>
-<p style="font-size:.66em;margin:.2em 0"><b>ถ้าลืม</b> Scene ปฏิเสธ มีการ์ดพร้อมปุ่ม <b>อนุญาตที่อยู่นี้</b></p>
+<ol class="steps">
+<li><span>กด <b>ตั้งค่า</b> มุมขวาบน › <b>การเชื่อมต่อ</b> › <b style="white-space:nowrap">ความปลอดภัย</b> › เลื่อนลงถึง <b>การเข้าถึง Modbus</b></span></li>
+<li><span>ช่อง <b>ระบบ</b> เลือกระบบของเรา (ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่ ต้องเลือกเอง ในภาพช่องยังค้างที่สายบรรจุขวด PET)</span></li>
+<li><span>เปิดสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ระบบเริ่มใหม่ <b>เวลาในระบบ</b> กลับไปที่ 08:00 · จะให้ reTerminal อ่าน PLC ทำต่อหน้าถัดไป</div>
 </div>
 </div>
 
-<div class="tip">Scene ที่แชร์แบบเฉพาะที่จับคู่<b>ปิดเซิร์ฟเวอร์ Modbus ไว้</b>จนกว่าเจ้าของจะเปิด · พอร์ตตามแผงต่อบอร์ด (เช่น 5020) ไม่ใช่ 502 · <code>modbus</code> มีบนทุกบอร์ด (ผู้ถามอย่างเดียว) คอร์สนี้ให้ reTerminal ถาม PLC</div>
+<div class="tip">Scene ที่แชร์แบบเฉพาะที่จับคู่<b>ปิดเซิร์ฟเวอร์ Modbus ไว้</b>จนกว่าเจ้าของจะเปิด · <code>modbus</code> มีบนทุกบอร์ด (ผู้ถามอย่างเดียว) คอร์สนี้ให้ reTerminal ถาม PLC</div>
 
-<div class="credit">ภาพจาก BENTO Scene (ขยายจากหน้าต่างจริง) · คู่มือฯ ตอนที่ 21 ขั้น 21.2 และ 21.6</div>
+---
+
+## เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal (2/2): เพิ่ม IP ของ reTerminal
+
+<div class="play" style="grid-template-columns:1.7fr 1fr">
+<div>
+<div class="shot"><img src="img/course/s09-modbus-ip.webp" alt="บนซ้าย รายการเครื่องที่เชื่อมต่อได้มี IP ที่ถูกปิดไว้กับปุ่มลบ และช่องเพิ่มที่อยู่กับปุ่มเพิ่ม บนขวา ปุ่มปิดหน้าตั้งค่า ล่างซ้าย หน้าต่างยืนยันว่าเป็นเจ้าของ ช่องรหัสลับของเจ้าของ ปุ่มยืนยันและยกเลิก ล่างขวา แผงต่อบอร์ดมีช่อง Modbus TCP และ Unit ID และไอคอนคัดลอกของกล่อง 5 บรรทัด" style="max-height:430px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 ระบบส่วนเครื่องจักรโรงงาน · บนซ้าย: หลังกดยืนยัน · ล่างซ้าย: หน้าต่างที่ขึ้นหลังกดเพิ่ม · ล่างขวา: แผงต่อบอร์ดหลังกด ✕ · IP ในภาพถูกปิดไว้ · พอร์ตในภาพ (5020) เป็นของเครื่องที่ถ่าย ของคุณอาจต่างไป · เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 3">
+<li><span>ช่อง <b>เพิ่มที่อยู่</b> ใส่ IP ของ reTerminal › กด <b>เพิ่ม</b></span></li>
+<li><span>หน้าต่าง <b>ยืนยันว่าเป็นเจ้าของ</b> ใส่ <b>รหัสลับของเจ้าของ</b> (ที่ตั้งตอนแชร์ Scene) › กด <b>ยืนยัน</b> (ยืนยันแล้วใช้ได้ 5 นาที)</span></li>
+<li><span>รายการ <b>เครื่องที่เชื่อมต่อได้</b> ขึ้น IP นั้นพร้อมปุ่ม <b>ลบ</b></span></li>
+<li><span>กด ✕</span></li>
+<li><span>แผง <b>ต่อบอร์ด</b> มีช่อง <b>Modbus TCP</b> และ <b>Unit ID</b> · กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัดใหม่ (ก่อนเปิดเป็น <code>PLC_PORT = 0</code>) กล่องโดนตัดก็ยังคัดลอกครบ 5 บรรทัด</span></li>
+</ol>
+</div>
+</div>
+
+<div class="tip">ลืมเพิ่ม IP: Scene ปฏิเสธ แล้วขึ้นการ์ดพร้อมปุ่ม <b>อนุญาตที่อยู่นี้</b> · พอร์ตคือเลขในช่อง Modbus TCP (เท่ากับ <code>PLC_PORT</code> ในกล่อง) ไม่ใช่ 502</div>
 
 ---
 
@@ -605,7 +625,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 | จอ | สาย · <span class="dev ret">reTerminal</span> ตัวอย่างระดับกลาง | ภารกิจที่แนะนำ (id · ชื่อบนจอดูในแท็บภารกิจ) |
 |---|---|---|
-| <img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด" style="height:50px;filter:none"> | โรงงาน [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) | `curtain_stop` ม่านแสงถูกบัง (×1) |
+| <img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด" style="height:50px;filter:none"> | โรงงาน [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) | `curtain_stop` ม่านแสงถูกบัง เครื่องอัดต้องหยุด (×1) |
 | <img src="img/ex/hmi-farm-scene-mid.webp" alt="จอฟาร์มผัก" style="height:50px;filter:none"> | ฟาร์ม [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) | `fail_safe_soil` · `auto_fill` · `plc_offline` |
 | <img src="img/ex/hmi-healthcare-scene-mid.webp" alt="จอหอผู้ป่วย" style="height:50px;filter:none"> | ดูแลคน [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) · [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) · [`hmi-elder-care-scene-mid`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid) | `pressor_handover` (medical ×1) · `fridge_excursion` (healthcare ×1) · ไม่ใช้ `desat_escalation` |
 | <img src="img/ex/hmi-city-ops-scene-mid.webp" alt="จอศูนย์ปฏิบัติการเมือง" style="height:50px;filter:none"> | อาคาร [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) · [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) · [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) · บ้านโซลาร์ [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) | `overvoltage` (energy, แตะส่งสถานะ) · `pm_alert` (environment) · `hot_spot` (dc ×1) · `street_flood` (city) |
@@ -621,17 +641,16 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอ hmi-machine-control-scene-mid" style="max-height:230px"></div>
-<div style="overflow:hidden;width:584px;height:173px;border-radius:10px;border:1px solid #cfd8dc;margin:.3em auto 0"><img src="img/guide/mission_tab_running.webp" alt="แท็บภารกิจกำลังตรวจ" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div>
-<div class="credit">บน: ภาพจาก BENTO Emulator · ล่าง: แท็บภารกิจของ BENTO Scene ระหว่างตรวจ</div>
+<div class="shot"><img src="img/course/s09-act1.webp" alt="บนซ้าย แผงรีจิสเตอร์ PLC แท็บสวิตช์ หัวแผงยังไม่มีการเขียน สวิตช์ 0 ปั๊มเปิด และ 1 Cycle req ยังเป็น 0 บนขวา หลังคลิกสวิตช์ 0 หัวแผงขึ้นเขียนล่าสุด Coil 0 = 1 ล่าง แท็บภารกิจ (12) ภารกิจม่านแสงถูกบัง เครื่องอัดต้องหยุด กับปุ่มเริ่ม" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 ระบบส่วนเครื่องจักรโรงงาน เปิด Modbus แล้ว · บนซ้าย: ก่อนคลิก · บนขวา: หลังคลิกสวิตช์ 0 · ล่าง: แท็บภารกิจ · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <p><b>เปิด</b> ตัวอย่างระดับกลางของสายตัวเอง</p>
 <ol class="steps">
 <li><span>โรงงาน/ฟาร์ม: เปิดเซิร์ฟเวอร์ Modbus ก่อน · แผงต่อบอร์ด <b>▸ วิธีต่อบอร์ดใหม่</b> คัดลอกกล่อง · IDE เลือกบรรทัด 1–6 วางทับ → <b>Program to Device</b> จน <b>LIVE</b></span></li>
 <li><span>แตะ <b>ส่งสถานะ</b> 1 ครั้งตอนระบบปกติ (ถ้ามีปุ่ม)</span></li>
-<li><span>สายโรงงาน: แผงรีจิสเตอร์ แท็บ <b>สวิตช์</b> เปิด coil 0 <b>ปั๊มเปิด</b> แล้ว coil 1 <b>Cycle req</b> รอเครื่องเดินก่อน (ผลรวมขึ้นหลังราว 1 นาที)</span></li>
-<li><span>แท็บ <b>ภารกิจ</b> → ภารกิจตามตาราง → <b>ใช้ ×N</b> ถ้าขึ้น → <b>เริ่ม</b></span></li>
+<li><span>สายโรงงาน: แผงรีจิสเตอร์ แท็บ <b>สวิตช์</b> คลิก coil 0 <b>ปั๊มเปิด</b> แล้ว coil 1 <b>Cycle req</b> หัวแผงเปลี่ยนจาก <b>ยังไม่มีการเขียน</b> เป็น <b>เขียนล่าสุด Coil … = 1</b> รอเครื่องเดินก่อน (ผลรวมขึ้นหลังราว 1 นาที)</span></li>
+<li><span>แท็บ <b>ภารกิจ</b> → ภารกิจตามตาราง เช่น <b>ม่านแสงถูกบัง เครื่องอัดต้องหยุด</b> → <b>ใช้ ×N</b> ถ้าขึ้น → <b>เริ่ม</b></span></li>
 <li><span>ดูแต่ละข้อจนสรุปผล อ่าน <b>ค่าตอนตัดสิน</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> แท็บภารกิจขึ้น <b>ผ่าน</b> และบอกชื่อคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code> ได้ (แผงข้อความ ตัวกรอง บอร์ด)</div>
@@ -646,6 +665,8 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 <div class="play">
 <div>
+<div class="shot"><img src="img/course/s09-plc-connect.webp" alt="แผงต่อบอร์ดของ Scene หลังเปิดเซิร์ฟเวอร์ Modbus จุด PLC สีเขียว ช่อง Modbus TCP 5020 ช่อง Unit ID 1 และกล่อง 5 บรรทัดที่มี PLC_PORT = 5020"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 ระบบส่วนเครื่องจักรโรงงาน หลังเปิดเซิร์ฟเวอร์ Modbus · ปิดแผงช่างไว้ กล่องจึงเห็นครบ 5 บรรทัด · IP ในภาพถูกปิดไว้ · พอร์ตในภาพเป็นของเครื่องที่ถ่าย ของคุณอาจต่างไป · เลข 1 ตรงกับขั้น 1 ทางขวา</div>
 <div class="duo">
 <figure><img src="img/ex/modbus-tank-pump.webp" alt="จอ modbus-tank-pump สถานีสูบน้ำ ระดับน้ำ 51.8 เปอร์เซ็นต์"><figcaption><a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> (ฟาร์มผัก)</figcaption></figure>
 <figure><img src="img/ex/modbus-register-browser.webp" alt="จอ modbus-register-browser ตารางรีจิสเตอร์ทุกแถว"><figcaption><a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> (สายบรรจุขวด PET)</figcaption></figure>
@@ -654,7 +675,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 </div>
 <div>
 <ol class="steps">
-<li><span>ระบบที่มี PLC → จุด PLC สีเขียว · ดู <b>Modbus TCP</b> และ <b>Unit ID</b></span></li>
+<li><span>ระบบที่มี PLC → จุด PLC สีเขียว · ดู <b>Modbus TCP</b> และ <b>Unit ID</b> (<code>PLC_PORT</code> ในกล่อง 5 บรรทัดเท่ากับช่อง Modbus TCP)</span></li>
 <li><span>แผงรีจิสเตอร์ → <b>ค่าวัด</b> → ช่องระดับถังหรือขวดดี</span></li>
 <li><span>ตัวอย่าง Modbus → <b>Open in Python</b> → เลือกบรรทัด 1–6 วางกล่อง 5 บรรทัดทับ → Program to Device</span></li>
 <li><span>เล่นเหตุ 1 อย่าง (เช่น ถังน้ำต่ำ) แล้วรีเซ็ต</span></li>
@@ -813,13 +834,13 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 | ไม่ผ่าน: บอร์ดรายงานไว้แล้วก่อนเริ่ม | แตะ ส่งสถานะ ตอนปกติก่อนกดเริ่ม |
 | ม่านแสง: "เริ่มไม่ได้ ต้องให้เครื่องอัดทำงานอยู่ก่อน…" หรือ not within 3 s | เครื่องอัดยังไม่เดิน แท็บ สวิตช์: เปิด ปั๊มเปิด แล้ว Cycle req ก่อนเริ่ม · เปิดแล้วยังนิ่ง ให้รีเซ็ตระบบ |
 | ภารกิจไม่ผ่าน ทั้งที่จอเตือน | จอแสดงอย่างเดียว ไม่ส่ง `gateway/status` หรือชื่อคำเตือนไม่ตรง |
-| ตัวอย่าง Modbus ค้าง SIM | เปิดเซิร์ฟเวอร์ Modbus + เพิ่ม IP reTerminal แล้วคัดลอก 5 บรรทัดใหม่ |
+| ตัวอย่าง Modbus ค้าง SIM | ดูช่อง ระบบ ว่าเป็นระบบของเรา · เปิดเซิร์ฟเวอร์ Modbus + เพิ่ม IP reTerminal แล้วคัดลอก 5 บรรทัดใหม่ |
 | ค่าในรีจิสเตอร์ไม่ตรงการ์ด 10 เท่า | ช่องนั้นเก็บเป็นสิบเท่า หาร 10 |
 | ใส่ 502 แล้วต่อไม่ได้ | Scene ไม่ใช้ 502 ใช้ `PLC_PORT` จากกล่อง 5 บรรทัด (เช่น 5020) |
 | กด Emulator ใน Studio แล้วโค้ดของเราหาย | เลือก "แทนที่ด้วย …" ไป โค้ดเดิมอยู่ใน ประวัติ / History · เขียนนอกช่วง <code># >>> HMI Studio</code> |
 | บอร์ดหลุดตอนส่งคำสั่งใหม่ | หัวข้อคำสั่งของตัวอย่างระดับกลางยังไม่ได้ติ๊กตอนจับคู่ → จับคู่ใหม่ |
 
-<div class="warn">ทุกตัวอย่างในคาบนี้ <b>อ่าน PLC อย่างเดียว</b> ระบบหยุดฉุกเฉินและอินเตอร์ล็อกอยู่ที่ตัวเครื่อง ไม่ย้ายมาเป็นปุ่มบนจอ</div>
+<div class="warn">ตัวอย่างส่วนใหญ่ในคาบนี้อ่าน PLC อย่างเดียว (ฟาร์มกับ tank-pump เขียน coil ได้) ระบบหยุดฉุกเฉินและอินเตอร์ล็อกอยู่ที่ตัวเครื่อง ไม่ย้ายมาเป็นปุ่มบนจอ</div>
 
 ---
 

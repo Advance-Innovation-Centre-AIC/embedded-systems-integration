@@ -351,7 +351,7 @@ Embedded Systems Integration · คาบ 6 / 14
 <div class="credit">ภาพจาก BENTO Scene · เลขในภาพตรงกับขั้นทางขวา: ① เปลี่ยนระบบ · ×60 · แผงช่าง ② ถังน้ำต่ำ ③ แท็บสวิตช์ ④ การ์ดปั๊มเติมน้ำ P-2 กับถัง T-101</div>
 </div>
 <div>
-<p style="font-size:.72em;margin:0 0 .3em">ต้องเปิดเซิร์ฟเวอร์ Modbus ของฟาร์มผักก่อน (ทำแล้วในคาบ 0 กิจกรรม 4 ข้ามได้): <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> › เลื่อนลงถึง <b>การเข้าถึง Modbus</b> › ช่อง <b>ระบบ</b> เลือกฟาร์มผัก › เปิดสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b> › กด ✕ · บนจอเป็นชื่อไทย เช่น Coil 1 <code>pump_run</code> คือแถว 1 ทำงานปั๊ม</p>
+<p style="font-size:.72em;margin:0 0 .3em">ต้องเปิดเซิร์ฟเวอร์ Modbus ของฟาร์มผักก่อน (ทำแล้วในคาบ 0 กิจกรรม 4 ข้ามได้): <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> › เลื่อนลงถึง <b>การเข้าถึง Modbus</b> › ช่อง <b>ระบบ</b> เลือกฟาร์มผักเอง (ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่) › เปิดสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b> › กด ✕ · บนจอเป็นชื่อไทย เช่น Coil 1 <code>pump_run</code> คือแถว 1 ทำงานปั๊ม</p>
 <ol class="steps">
 <li><span><b>เปลี่ยนระบบ</b> → <b>ฟาร์มผัก</b> · กด <b>×60</b> · เปิด <b>แผงช่าง</b></span></li>
 <li><span>แผง <b>เหตุขัดข้อง</b> กด <b>ถังน้ำต่ำ</b> ถัง T-101 ลดเหลือราว 18 %</span></li>
@@ -667,23 +667,33 @@ def write(name, value):
 
 ## ได้ PLC และ broker จากไหน (ก่อนเรียน BENTO Scene คาบ 8)
 
-<div class="cols">
-<div>
-
 | ของ | ที่ได้มา | ข้อควรรู้ |
 |---|---|---|
 | PLC | **จำลองในไฟล์** (`SCENE_IP` ว่าง) | จอขึ้น "SIM PLC จำลองในไฟล์" ตารางเหมือน Scene |
 | PLC | **จำลองของ Emulator** (ใส่ `SCENE_IP` แล้ว Run on Emulator) | คนละโรงงานกับ Scene จอบอกว่า "ค่าไม่ตรงชุด" |
-| PLC | **BENTO Scene** (พอร์ต Modbus TCP ดูจากแผงต่อบอร์ด) | Scene ที่เพิ่งติดตั้งปิดเซิร์ฟเวอร์ Modbus ไว้ เปิดที่ ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย › การเข้าถึง Modbus › ระบบ › สวิตช์ เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ › เพิ่มที่อยู่ IP ของ reTerminal |
+| PLC | **BENTO Scene** (พอร์ต Modbus TCP ดูจากแผงต่อบอร์ด) | Scene ที่เพิ่งติดตั้งปิดเซิร์ฟเวอร์ Modbus ไว้ เปิดตามหน้าถัดไป ขั้น 1–5 |
 | broker | **broker.hivemq.com** : 1883 | ใครก็อ่านได้ ส่งแต่ค่าทดสอบ |
 | broker | **Scene** (พอร์ต MQTT ดูจากแผงต่อบอร์ด) | คาบ 8 เป็นต้นไป วงแลนปิดของห้อง |
 | ไม่มี | `BROKER = ""` | SIM ใช้ค่าจำลอง ไม่ต่อใคร |
 
-</div>
-<div class="c40">
-<div class="shot"><img src="img/guide/e15_modbus_a_switch_on.webp" alt="BENTO Scene หน้าตั้งค่า เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO Scene · การเข้าถึง Modbus: ช่องระบบ สวิตช์เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ และช่องเพิ่มที่อยู่ (เลื่อนลงถึงล่างสุด) · คู่มือ BENTO Scene</div>
-</div>
+---
+
+## PLC ใน BENTO Scene: เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal
+
+<div class="shot"><img src="img/course/s06-modbus-access.webp" alt="ซ้าย หน้าตั้งค่า การเข้าถึง Modbus ช่องระบบเลือกสายการผลิตบรรจุขวด PET สวิตช์เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ ช่องเพิ่มที่อยู่และปุ่มเพิ่ม ขวา หน้าต่างยืนยันว่าเป็นเจ้าของ ช่องรหัสลับของเจ้าของ ปุ่มยืนยัน และรายการเครื่องที่เชื่อมต่อได้ที่มีปุ่มลบ" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 สายการผลิตบรรจุขวด PET ที่แชร์แล้ว · ซ้าย: ก่อนเปิด · ขวา: หลังกด เพิ่ม และหลังกด ยืนยัน · IP ในภาพถูกปิดไว้ · เลขในภาพตรงกับขั้นด้านล่าง</div>
+
+<p style="font-size:.7em;margin:.35em 0 .2em">Scene ต้องแชร์แล้ว (<b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> › <b>ใครเชื่อมต่อได้</b> ขึ้น <b>ทุกเครื่องในเครือข่าย</b>) · เปิด <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> › เลื่อนลงถึง <b>การเข้าถึง Modbus</b></p>
+<div class="play" style="grid-template-columns:1fr 1fr;gap:18px">
+<ol class="steps">
+<li><span>ช่อง <b>ระบบ</b> เลือกระบบที่จะให้อ่าน · ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่ ต้องเลือกเอง</span></li>
+<li><span>เปิดสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b></span></li>
+<li><span>ช่อง <b>เพิ่มที่อยู่</b> ใส่ IP ของ reTerminal → กด <b>เพิ่ม</b></span></li>
+</ol>
+<ol class="steps" style="counter-reset:st 3">
+<li><span>หน้าต่าง <b>ยืนยันว่าเป็นเจ้าของ</b> ใส่ <b>รหัสลับของเจ้าของ</b> (ที่ตั้งตอนแชร์ Scene) → <b>ยืนยัน</b></span></li>
+<li><span><b>เครื่องที่เชื่อมต่อได้</b> ขึ้น IP นั้นพร้อมปุ่ม <b>ลบ</b> (หน้าเลื่อนไปล่างสุด เลื่อนกลับขึ้นมาดู) → กด ✕</span></li>
+</ol>
 </div>
 
 ---
@@ -881,7 +891,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="trio">
-<figure><img src="img/course/s06-regbrowser-plain.webp" alt="จอดูทุก register ของ PLC 8 แถว ค่าดิบและค่าที่แปลงแล้ว"><figcaption><b>เพิ่มเติม A PLC ตัวจริงใน Scene</b> โค้ชเปิดระบบสายบรรจุขวด PET เปิดเซิร์ฟเวอร์ Modbus ของระบบนั้น และใส่ IP ของ reTerminal ในช่อง เพิ่มที่อยู่ · เราใส่ IP ของโค้ชในบรรทัด 1 <code>SCENE_IP</code> และเลข Modbus TCP ของโค้ชในบรรทัด 5 <code>PLC_PORT</code> ของ <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> · ผ่านเมื่อครบ 8 แถว "อ่านสำเร็จ" เดินขึ้น และบอกได้ว่าทำไมจอนี้อ่านอย่างเดียว</figcaption></figure>
+<figure><img src="img/course/s06-regbrowser-plain.webp" alt="จอดูทุก register ของ PLC 8 แถว ค่าดิบและค่าที่แปลงแล้ว"><figcaption><b>เพิ่มเติม A PLC ตัวจริงใน Scene</b> โค้ชเปิดระบบ สายการผลิตบรรจุขวด PET เปิดเซิร์ฟเวอร์ Modbus ของระบบนั้น และเพิ่ม IP ของ reTerminal (ขั้น 1–5 หน้า "PLC ใน BENTO Scene") · เราใส่ IP ของโค้ชในบรรทัด 1 <code>SCENE_IP</code> และเลข Modbus TCP ของโค้ชในบรรทัด 5 <code>PLC_PORT</code> ของ <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> · ผ่านเมื่อครบ 8 แถว "อ่านสำเร็จ" เดินขึ้น และบอกได้ว่าทำไมจอนี้อ่านอย่างเดียว</figcaption></figure>
 <figure><img src="img/course/s06-eva-plain.webp" alt="จอ Eva ส่งค่าจริงออกไป ป้าย LIVE"><figcaption><b>เพิ่มเติม B ฝึกที่บ้านใน BENTO Emulator</b> สองแท็บ: PSoC Edge Eval Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> · BENTO RPi (reTerminal) รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s06-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · <code>PREFIX</code> คำแปลกเดียวกันทั้งสองไฟล์ · ผ่านเมื่อแท็บ reTerminal ขึ้น LIVE ตามลูกบิด</figcaption></figure>
 <figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ"><figcaption><b>เพิ่มเติม C ภาพรวมสายการผลิต</b> รัน <a href="https://ide.bentoedge.com/?example=modbus-line-overview" target="_blank"><code>modbus-line-overview</code></a> บน reTerminal ในโหมด SIM · ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
 </div>
@@ -929,7 +939,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 | อาการ | ลองทำ |
 |---|---|
-| จอ Modbus ขึ้น "PLC ไม่ตอบ: เปิด Modbus ใน Scene แล้วหรือยัง" | เปิดสวิตช์ เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ (ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย › การเข้าถึง Modbus) และตรวจ `PLC_PORT` ตรงกับช่อง Modbus TCP บนแผงต่อบอร์ด (ไม่ใช่ 502) |
+| จอ Modbus ขึ้น "PLC ไม่ตอบ: เปิด Modbus ใน Scene แล้วหรือยัง" | ทำขั้น 1–5 หน้า "PLC ใน BENTO Scene" (ช่อง ระบบ เป็นระบบที่อ่าน · สวิตช์ เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ · IP ของ reTerminal อยู่ใน เครื่องที่เชื่อมต่อได้) และตรวจ `PLC_PORT` ตรงกับช่อง Modbus TCP บนแผงต่อบอร์ด (ไม่ใช่ 502) |
 | "PLC ตอบผิดพลาด code 2" | อ่านหรือเขียนช่องที่ PLC ไม่มี ตรวจ address ใน `REGISTERS` (นับจาก 0) |
 | Eva ขึ้น "ยังไม่ต่อ Wi-Fi" | แตะการ์ด Wi-Fi Setting บนจอ Eva ไม่ต้องใส่ชื่อวงหรือรหัสในโค้ด |
 | reTerminal LIVE แต่ตัวเลขไม่ขยับ | `DESK` สองไฟล์ไม่ตรงกัน หรือไปฟัง Eva ของคนอื่น |

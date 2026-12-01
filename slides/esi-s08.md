@@ -535,19 +535,20 @@ Scene ที่เพิ่งติดตั้งรับเฉพาะเ�
 
 ## ลองเล่น · กดเริ่มภารกิจ ตอนที่ยังไม่มีบอร์ด
 
-<div class="play">
+<div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
-<div style="overflow:hidden;width:584px;height:173px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_running.webp" alt="แท็บภารกิจระหว่างตรวจ ข้อ 1 ผ่าน ข้อ 2 รอเงื่อนไข ข้อ 3 เฝ้าดู" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div>
-<div style="overflow:hidden;width:584px;height:214px;border-radius:10px;border:1px solid #cfd8dc;margin-top:10px"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจหลังตรวจ ผ่านครบทุกข้อใน 1 นาที 0 วินาที" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div>
-<div class="credit">ภาพจาก BENTO Scene (ขยายจากหน้าต่างจริง) · บน: กำลังตรวจ · ล่าง: ผ่าน (ตอนมีบอร์ดต่ออยู่)</div>
+<div class="shot"><img src="img/course/s08-mission-tiny.webp" alt="ถังน้ำเล็ก เลข 1 แท็บภารกิจ 1 และภารกิจเติมน้ำให้ถัง เลข 2 ปุ่ม x10 และปุ่มเริ่ม เลข 3 ข้อกำลังนับ รอเงื่อนไข เฝ้าดู เลข 4 ไม่ผ่านข้อ 1 ค่าตอนตัดสิน pump.on เท่ากับ 0 เลข 5 ปุ่มเล่น และผลยังตัดสินไม่ได้" style="max-height:470px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 ถังน้ำเล็ก ×10 ยังไม่มีบอร์ด · ④ ผลที่ 30 วินาที · ⑤ อีกรอบที่กดหยุดกลางทาง · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ</b> → ภารกิจ "เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น"</span></li>
-<li><span>ถ้าแท็บภารกิจขึ้นว่า "ภารกิจของระบบนี้เขียนสำหรับ ×N …" กดปุ่ม <b>ใช้ ×N</b> ก่อน แล้วกด <b>เริ่ม</b></span></li>
-<li><span>ทายก่อนว่าไม่มีบอร์ดจะได้ผลอะไร แล้วรอดูแต่ละข้อ (ราว 1–2 นาที)</span></li>
+<li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ (1)</b> → "เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น" (<b>เริ่มด้วย ถังน้ำเกือบหมด · 3 ข้อ</b>)</span></li>
+<li><span>กลุ่ม <b>ความเร็ว</b> กด <b>×10</b> แล้วกด <b>เริ่ม</b> · ทายก่อนว่าไม่มีบอร์ดจะได้ผลอะไร</span></li>
+<li><span>ระหว่างตรวจ ข้อ 1 <b>กำลังนับ</b> ข้อ 2 <b>รอเงื่อนไข</b> ข้อ 3 <b>เฝ้าดู</b></span></li>
+<li><span>ที่ 30 วินาที ขึ้น <b>ไม่ผ่าน</b> ข้อ 1 · <b>ค่าตอนตัดสิน:</b> <code>pump.on = 0</code></span></li>
+<li><span><b>กลับไปที่รายการ</b> → <b>เริ่ม</b> อีกรอบ แล้วกด <b>หยุด</b> ในกลุ่มความเร็วกลางทาง ปุ่มขึ้นว่า <b>เล่น</b> ผลขึ้น <b>ยังตัดสินไม่ได้</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> <b>ไม่ผ่าน</b> เพราะไม่มีแถว <code>tiny/pump/cmd</code> ภายใน 30 วินาที · ถ้ากด <b>รีเซ็ตระบบ</b> หรือ <b>หยุด</b> ในกลุ่มความเร็วกลางทาง จะขึ้น <b>ยังตัดสินไม่ได้</b> (ระหว่างตรวจเปลี่ยนความเร็วไม่ได้)</div>
+<div class="see"><b>ควรเห็น</b> <b>ไม่ผ่าน</b> เพราะไม่มีบอร์ดสั่งเปิดปั๊มทาง <code>tiny/pump/cmd</code> · <b>ยังตัดสินไม่ได้</b> คือหยุดเวลากลางทาง ไม่ใช่ ไม่ผ่าน (กด <b>รีเซ็ตระบบ</b> กลางทางก็ขึ้นแบบนี้) · ระหว่างตรวจ ×1 กับ ×60 กดไม่ได้</div>
 <div class="tip">โค้ดของเราต้องเทียบ <code>&gt;= 80</code> ไม่ใช่ <code>== 80</code> เพราะระดับอาจกระโดดจาก 79 เป็น 83</div>
 </div>
 </div>
@@ -558,8 +559,8 @@ Scene ที่เพิ่งติดตั้งรับเฉพาะเ�
 
 <div class="cols">
 <div class="c40">
-<div style="overflow:hidden;width:290px;height:420px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/course/s00-connect-copy.webp" alt="แผงต่อบอร์ดหลังกดวิธีต่อบอร์ดใหม่และเลื่อนลง เลข 2 กล่อง 5 บรรทัด เลข 3 ไอคอนคัดลอกของกล่อง เลข 4 รายการบอร์ด" style="display:block;max-width:none;width:1440px;margin:-180px 0 0 -14px;filter:none"></div>
-<div class="credit">ภาพจาก BENTO Scene (แผงต่อบอร์ดจากคาบ 0 ถังน้ำเล็ก เครื่องนี้เท่านั้น จึงเป็น 127.0.0.1) · เลขในภาพตรงกับข้อทางขวา</div>
+<div class="shot"><img src="img/course/s08-connect.webp" alt="แผงต่อบอร์ดของฟาร์มผักที่แชร์แล้ว เลข 2 วิธีต่อบอร์ดใหม่ และกล่อง 5 บรรทัด BROKER ถึง PREFIX เลข 3 ไอคอนคัดลอกของกล่อง เลข 4 รายการบอร์ด ยังไม่มีบอร์ดต่อ" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 ฟาร์มผัก แชร์แล้ว ปิดแผงช่างไว้ กล่องจึงเห็นครบ 5 บรรทัด · IP ในภาพถูกปิดไว้ · พอร์ตในภาพเป็นของเครื่องที่ถ่าย ของคุณอาจต่างไป · เลขในภาพตรงกับข้อทางขวา</div>
 </div>
 <div>
 
@@ -575,14 +576,14 @@ PREFIX = "industry/"
 
 <div class="anim-in">
 <p>② แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้วเลื่อนแผงลงจนเห็นกล่อง 5 บรรทัด</p>
-<p>③ กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง (ไอคอนข้าง IP คัดลอกแค่ IP) · ใน IDE ลากเลือกบรรทัด 1–6 แล้ววางทับ</p>
-<p>④ ต่อสำเร็จ ชื่อบอร์ดขึ้นใต้หัวข้อ <b>บอร์ด</b> · ใช้ค่าจากเครื่องตัวเองเสมอ <code>127.0.0.1</code> บนบอร์ดจริงต่อไม่ได้ · ระบบที่ไม่มี PLC หรือยังปิด Modbus ได้ <code>PLC_PORT = 0</code></p>
+<p>③ กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง (ไอคอนข้าง IP คัดลอกแค่ IP) · กล่องโดนตัดเหลือ 1–2 บรรทัดก็ไม่เป็นไร ไอคอนนี้ยังคัดลอกครบ 5 บรรทัด (อยากเห็นทั้งกล่อง ปิดสวิตช์ <b>แผงช่าง</b> ชั่วคราว) · ใน IDE ลากเลือกบรรทัด 1–6 แล้ววางทับ</p>
+<p>④ ต่อสำเร็จ ชื่อบอร์ดขึ้นใต้หัวข้อ <b>บอร์ด</b> แทน <b>ยังไม่มีบอร์ดต่อ</b> · ใช้ค่าจากเครื่องตัวเองเสมอ <code>127.0.0.1</code> บนบอร์ดจริงต่อไม่ได้ · ระบบที่ไม่มี PLC หรือยังปิด Modbus ได้ <code>PLC_PORT = 0</code></p>
 </div>
 
 </div>
 </div>
 
-<div class="credit">หัวไฟล์ <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a> · คู่มือฯ ส่วนที่ 3 บทที่ 7 ต่อบอร์ด</div>
+<div class="credit">หัวไฟล์ <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a></div>
 
 ---
 
@@ -596,25 +597,43 @@ PREFIX = "industry/"
 
 ---
 
-## จับคู่ reTerminal: 4 หน้าจอที่จะเห็น
+## จับคู่ reTerminal: 4 หน้าจอที่จะเห็น (1/2)
 
-<div class="cols">
-<div class="c55">
-<div style="overflow:hidden;width:451px;height:455px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/rb_reterminal_local_04.webp" alt="ฟอร์มจับคู่บอร์ด ชื่อบอร์ด ชนิดบอร์ด BENTO บทบาทผู้ควบคุม และหัวข้อที่ให้บอร์ดสั่งงานได้" style="display:block;max-width:none;width:960px;margin:-82px 0 0 -254px;filter:none"></div>
-<div class="credit">ข้อ 2 ฟอร์ม จับคู่บอร์ด · ภาพจาก BENTO Scene (ชื่อในภาพเป็นของเครื่องที่ถ่าย)</div>
+<div class="shot"><img src="img/course/s08-pair-share.webp" alt="เลข 1 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ และปุ่มแชร์ตอนนี้ เลข 2 ฟอร์มจับคู่บอร์ด ret-07 บทบาทผู้ควบคุม สั่งงานได้ กล่องหัวข้อที่ไม่ติ๊กไว้ให้ และปุ่มสร้างรหัส" style="max-height:370px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 · ① ถ่ายบนถังน้ำเล็ก (หน้าต่างเดียวกันทุกระบบ) · ② ฟอร์ม จับคู่บอร์ด ของฟาร์มผัก ตัดช่วงรายการหัวข้อออก · เลขในภาพตรงกับขั้นข้างล่าง</div>
+
+<div class="play" style="grid-template-columns:1fr 1fr;margin-top:.3em">
+<ol class="steps">
+<li><span>ป้าย <b>เครื่องนี้เท่านั้น</b> → <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b> → ตั้งรหัสลับ ≥ 12 ตัว (เก็บไว้เอง) → <b>แชร์ตอนนี้</b> ป้ายเป็น <b>แชร์แล้ว · เฉพาะที่จับคู่</b></span></li>
+</ol>
+<ol class="steps" style="counter-reset:st 1">
+<li><span>ป้าย <b>แชร์แล้ว</b> → <b>จับคู่บอร์ด</b> ชื่อ <code>ret-07</code> · <b>บอร์ด BENTO</b> · <b>ผู้ควบคุม (สั่งงานได้)</b> · หัวข้อไม่ติ๊กไว้ให้ ติ๊กหัวข้อที่โปรแกรมส่งเอง → เลื่อนลงกด <b>สร้างรหัส</b></span></li>
+</ol>
+</div>
+
+---
+
+## จับคู่ reTerminal: 4 หน้าจอที่จะเห็น (2/2)
+
+<div class="play" style="grid-template-columns:1.25fr 1fr">
+<div>
+<div class="shot"><img src="img/course/s08-pair-join.webp" alt="เลข 3 หัวแผ่นรหัสจับคู่บอร์ด กับกรอบเตือนรุ่นเฟิร์มแวร์ เลข 4 การ์ดบอร์ดขอเข้าร่วม ชื่ออุปกรณ์ ret-07 บทบาทผู้ควบคุม และปุ่มรับเข้า" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 ฟาร์มผัก · บน: หัวแผ่นรหัส (รหัส คิวอาร์ IP และลายนิ้วมือ CA ถูกปิดไว้) · ล่าง: การ์ดจากบอร์ดทดสอบ (mock) ที่ส่งคำขอแทน reTerminal จริง รหัสชิปถูกเบลอ · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
-<div class="anim-in">
-<div style="display:flex;gap:10px;align-items:center;margin:.2em 0"><img src="img/guide/e29_share.webp" alt="ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้" style="width:210px;filter:none;border-radius:6px"><span style="font-size:.7em"><b>1</b> ป้าย เครื่องนี้เท่านั้น → <b>ตั้งรหัสลับแล้วแชร์</b> (≥ 12 ตัว)</span></div>
-<div style="font-size:.7em;margin:.35em 0;padding:.2em .5em;border-left:5px solid #124e78;background:#f4f8fc"><b>2</b> <b>จับคู่บอร์ด</b> ชื่อ <code>ret-07</code> · บอร์ด BENTO · <b>ผู้ควบคุม (สั่งงานได้)</b> · ติ๊กหัวข้อที่โปรแกรมส่ง → <b>สร้างรหัส</b></div>
-<div style="display:flex;gap:10px;align-items:center;margin:.2em 0"><div style="overflow:hidden;width:186px;height:156px;border-radius:6px;flex:0 0 auto"><img src="img/guide/w50_pair_sheet.webp" alt="แผ่นรหัสจับคู่ ใช้ได้อีก 09:55 และคิวอาร์" style="display:block;max-width:none;width:360px;margin:0;filter:none"></div><span style="font-size:.7em"><b>3</b> รหัสใช้ครั้งเดียว ภายใน 10 นาที → พิมพ์ <code>mqtt.pair(...)</code> ที่ TERMINAL</span></div>
-<div style="display:flex;gap:10px;align-items:center;margin:.2em 0"><img src="img/guide/w6_allow_card.webp" alt="การ์ดบอร์ดขอเข้าร่วม ปุ่มรับเข้า" style="width:210px;filter:none;border-radius:6px"><span style="font-size:.7em"><b>4</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อกับ IP → <b>รับเข้า</b></span></div>
-</div>
-<div class="tip">reTerminal ใช้ <code>timeout=120</code> (วินาที) · Eva Kit ใช้ <code>timeout_ms=120000</code> อย่าสลับกัน</div>
-</div>
-</div>
+<ol class="steps" style="counter-reset:st 2">
+<li><span>แผ่น <b>จับคู่บอร์ด</b> ขึ้นรหัส (ใช้ครั้งเดียว ภายใน 10 นาที) และ IP:พอร์ต → พิมพ์ที่ TERMINAL ของ reTerminal</span></li>
+<li><span>การ์ด <b>บอร์ดขอเข้าร่วม</b> ตรวจ <b>ชื่ออุปกรณ์</b> กับ <b>ที่อยู่ IP</b> → <b>รับเข้า</b> · การ์ดปิด กด <b>เสร็จ</b> ที่แผ่นรหัส</span></li>
+</ol>
 
-<div class="credit">ภาพจาก BENTO Scene · คู่มือฯ ส่วนที่ 2 "ต่อบอร์ดจริงครั้งแรก" ขั้นที่ 3–5</div>
+```python
+import mqtt
+mqtt.pair("<รหัส>", "<IP>", <พอร์ตบนแผ่น>, timeout=120)
+```
+
+<div class="tip">reTerminal ใช้ <code>timeout=120</code> (วินาที) · Eva Kit ใช้ <code>timeout_ms=120000</code> อย่าสลับกัน · กรอบเหลืองบนแผ่นเตือนว่า reTerminal ก่อน 2.3.3 ต้องอัปเดตก่อนจับคู่ (แผ่นขึ้นกรอบนี้ตอน Scene เปิด TLS)</div>
+</div>
+</div>
 
 ---
 
@@ -722,7 +741,7 @@ def send():           # ส่งสถานะไป Scene
 </div>
 </div>
 
-<div class="tip">① การ์ดหายหมด ให้กดแป้น L ② ค่าไม่ขยับ แปลว่าปุ่ม <b>หยุด</b> ในกลุ่มความเร็วถูกเลือกอยู่ กด <b>×1</b> หรือ <b>×10</b> ③ macOS ไม่ยอมเปิด: System Settings › Privacy &amp; Security › Open Anyway</div>
+<div class="tip">① การ์ดหายหมด ให้กดแป้น L ② ค่าไม่ขยับ = กดหยุดไว้ ปุ่มขึ้นว่า <b>เล่น</b> → กด <b>เล่น</b> <img src="img/course/s08-speed-pause.webp" alt="กลุ่มความเร็ว ซ้าย หยุดอยู่ ปุ่มซ้ายสุดเป็นเล่น ขวา เดินที่ x1 ปุ่มซ้ายสุดกลับเป็นหยุด" style="height:30px;vertical-align:middle;filter:none;border-radius:4px"> (หยุดอยู่ เวลากับค่าบนการ์ดไม่ขยับ แต่แถวข้อความ MQTT ยังเข้ามา) ③ macOS ไม่ยอมเปิด: System Settings › Privacy &amp; Security › Open Anyway</div>
 
 ---
 
@@ -752,37 +771,38 @@ def send():           # ส่งสถานะไป Scene
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/guide/dc_missions.webp" alt="แท็บภารกิจของระบบศูนย์ข้อมูล เห็นภารกิจแรกสามข้อ"></div>
-<div class="credit">ภาพจาก BENTO Scene · แท็บภารกิจของระบบศูนย์ข้อมูล (ของคุณคือระบบของสายตัวเอง)</div>
+<div class="shot"><img src="img/course/s08-mission-farm.webp" alt="ฟาร์มผัก เลข 1 แท็บภารกิจ 10 และภารกิจเติมน้ำอัตโนมัติ เริ่มด้วยถังน้ำต่ำ 3 ข้อ เลข 2 ปุ่ม x10 และปุ่มเริ่ม เลข 3 ข้อกำลังนับและรอเงื่อนไข เลข 4 ไม่ผ่านข้อ 1 และทุกข้อหลังเลื่อนแผงลง" style="max-height:450px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 ฟาร์มผัก ×10 ยังไม่มีบอร์ด (ของคุณคือระบบของสายตัวเอง) · ล่างสุดคือผลเดียวกันหลังเลื่อนแผงลง · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ</b> เลือก 1 ข้อของระบบตัวเอง อ่านบรรทัด <b>เริ่มด้วย …</b></span></li>
-<li><span>กด <b>ใช้ ×N</b> ถ้าขึ้น แล้วกด <b>เริ่ม</b> ตอนยังไม่มีบอร์ด</span></li>
-<li><span>อ่านทุกข้อ: <b>ภายใน … วินาที หลัง …</b> · <b>ต้องไม่เกิด:</b> (ขึ้น เฝ้าดู จนจบ)</span></li>
-<li><span>เขียนเป็นภาษาคน 3 บรรทัด แบบถังน้ำเล็ก แล้วรอผล (1–2 นาที)</span></li>
+<li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ (N)</b> เลือก 1 ภารกิจของระบบตัวเอง อ่าน <b>เริ่มด้วย … · N ข้อ</b> (คลิกแถวไม่ขยาย ข้อย่อยขึ้นหลังกดเริ่ม)</span></li>
+<li><span>ถ้าแท็บขึ้นว่า "ภารกิจของระบบนี้เขียนสำหรับ ×N …" กด <b>ใช้ ×N</b> (ภาพ: ฟาร์มผักที่ ×10 ไม่ขึ้น) แล้วกด <b>เริ่ม</b> ตอนยังไม่มีบอร์ด</span></li>
+<li><span>อ่านทุกข้อ: <b>ภายใน … หลัง …</b> · <b>ต้องไม่เกิด:</b> (ขึ้น <b>เฝ้าดู</b>) · แผงเตี้ย เลื่อนลงจนเห็นข้อสุดท้าย</span></li>
+<li><span>เขียนเป็นภาษาคน 3 บรรทัด แบบถังน้ำเล็ก แล้วดูผล: ไม่มีบอร์ด ขึ้น <b>ไม่ผ่าน</b> ทันทีที่ข้อแรกหมดเวลา</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> มีภาษาคน 3 บรรทัด และอธิบายได้ว่าทำไมขึ้น <b>ไม่ผ่าน</b> และ <b>ยังตัดสินไม่ได้</b> ต่างจาก ไม่ผ่าน อย่างไร</div>
 </div>
 </div>
 
-<div class="tip">① เวลาใน <b>ภายใน … วินาที</b> เป็นวินาทีจริง ไม่ขึ้นกับความเร็วของระบบ ② ภารกิจส่วนใหญ่ตรวจคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code></div>
+<div class="tip">① <b>ภายใน … วินาที</b> นับวินาทีจริง · <b>ภายใน … นาทีในระบบ</b> นับเวลาของระบบ วงเล็บ (= …) คือเวลาจริงที่ความเร็วตอนนั้น ② ภารกิจส่วนใหญ่ตรวจคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code></div>
 
 ---
 
 ## กิจกรรม 4 พาจอหน้างานเข้าระบบ · จับคู่ reTerminal
 
-<div class="play">
+<div class="play" style="grid-template-columns:1.45fr 1fr">
 <div>
-<div style="overflow:hidden;width:600px;height:340px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/rb_reterminal_local_04.webp" alt="ฟอร์มจับคู่บอร์ด บทบาทผู้ควบคุม และหัวข้อที่ให้บอร์ดสั่งงานได้ พร้อมปุ่มสร้างรหัส" style="display:block;max-width:none;width:1272px;margin:-318px 0 0 -350px;filter:none"></div>
-<div class="credit">ข้อ 2 ภาพจาก BENTO Scene (ขยายจากฟอร์ม จับคู่บอร์ด) · หัวข้อในภาพเป็นของระบบสภาพอากาศ ของคุณคือ &lt;คำนำหน้า&gt;gateway/status</div>
+<div class="shot"><img src="img/course/s08-pair-share.webp" alt="เลข 1 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ และปุ่มแชร์ตอนนี้ เลข 2 ฟอร์มจับคู่บอร์ด บทบาทผู้ควบคุม สั่งงานได้ กล่องหัวข้อที่ไม่ติ๊กไว้ให้ และปุ่มสร้างรหัส"></div>
+<div class="shot" style="margin-top:8px"><img src="img/course/s08-pair-join.webp" alt="เลข 3 หัวแผ่นรหัสจับคู่บอร์ด เลข 4 การ์ดบอร์ดขอเข้าร่วม และปุ่มรับเข้า" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 (ภาพใหญ่ในสไลด์ จับคู่ reTerminal) · การ์ดข้อ 4 จากบอร์ดทดสอบ (mock) · หัวข้อในภาพเป็นของฟาร์มผัก ของคุณคือ &lt;คำนำหน้า&gt;gateway/status · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>reTerminal ก่อน 2.3.3: <b>โหมด TLS ของโบรกเกอร์</b> ต้อง <b>ปิด</b> · แชร์ Scene ด้วยรหัสลับ ≥ 12 ตัว (เก็บไว้เอง)</span></li>
-<li><span><b>จับคู่บอร์ด</b> <code>ret-&lt;เลขโต๊ะ&gt;</code> · <b>ผู้ควบคุม</b> · ติ๊ก <code>&lt;คำนำหน้า&gt;gateway/status</code> → <b>สร้างรหัส</b></span></li>
-<li><span>BENTO IDE → Connect reTerminal (PIN) → TERMINAL → <code>mqtt.pair(..., timeout=120)</code></span></li>
-<li><span>Scene → <b>รับเข้า</b></span></li>
+<li><span>reTerminal ก่อน 2.3.3: <b>โหมด TLS ของโบรกเกอร์</b> ต้อง <b>ปิด</b> · ป้าย <b>เครื่องนี้เท่านั้น</b> → <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b> (≥ 12 ตัว เก็บไว้เอง) → <b>แชร์ตอนนี้</b></span></li>
+<li><span>ป้าย <b>แชร์แล้ว</b> → <b>จับคู่บอร์ด</b> <code>ret-&lt;เลขโต๊ะ&gt;</code> · <b>ผู้ควบคุม (สั่งงานได้)</b> · หัวข้อไม่ติ๊กไว้ให้ ติ๊ก <code>&lt;คำนำหน้า&gt;gateway/status</code> เอง → เลื่อนลง <b>สร้างรหัส</b></span></li>
+<li><span>BENTO IDE → Connect reTerminal (PIN) → TERMINAL → <code>mqtt.pair(..., timeout=120)</code> ใส่รหัสและ IP:พอร์ตจากแผ่นรหัส</span></li>
+<li><span>Scene → การ์ด <b>บอร์ดขอเข้าร่วม</b> → <b>รับเข้า</b> → <b>เสร็จ</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ชื่อ <code>ret-&lt;เลขโต๊ะ&gt;</code> ขึ้นใน <b>บอร์ดและเบราว์เซอร์ที่จับคู่แล้ว</b> และ TERMINAL แสดงผลที่มี <code>device_id</code></div>
 </div>

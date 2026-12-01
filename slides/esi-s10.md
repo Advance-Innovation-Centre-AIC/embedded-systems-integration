@@ -692,9 +692,9 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s10-f1-emu.webp" alt="BENTO Emulator บอร์ด BENTO RPi (reTerminal) เลข 4 ป้าย Eva: ไม่ได้ส่ง ไม่มีลิงก์ ที่ตำแหน่ง EVA_XY และปุ่ม F1 ในแผง Virtual Hardware Console" style="max-height:230px"></div>
-<div style="overflow:hidden;width:540px;height:150px;border-radius:10px;border:1px solid #cfd8dc;margin:.3em auto 0"><img src="img/guide/rb_reterminal_local_04.webp" alt="รายการหัวข้อที่ให้บอร์ดสั่งงานได้ ติ๊กหัวข้อคำสั่ง" style="display:block;max-width:none;width:1200px;margin:-462px 0 0 -330px;filter:none"></div>
-<div class="credit">บน: ไฟล์ link ใน hmi-machine-control-scene-mid บน BENTO Emulator ยังไม่ต่อ broker กด F1 แล้วป้าย Eva ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" (เลข 4 ตรงกับขั้น 4) · ล่าง: หัวข้อที่ผู้ควบคุมติ๊กไว้ (<code>gateway/status</code> และคำสั่งของตัวอย่าง) หัวข้อของ Eva ไม่ต้องติ๊ก (BENTO Scene)</div>
+<div class="shot"><img src="img/course/s10-relay-pair.webp" alt="ซ้าย แผงต่อบอร์ดของ Scene ที่แชร์แล้ว บรรทัด WebSocket ใต้กล่อง 5 บรรทัด ลงท้ายด้วย 8083/mqtt ขวา แบบฟอร์มจับคู่บอร์ด บทบาทผู้ควบคุม สั่งงานได้ และรายการหัวข้อที่ยังไม่ติ๊ก แถว farm/gateway/status" style="max-height:230px"></div>
+<div class="shot"><img src="img/course/s10-f1-emu.webp" alt="BENTO Emulator บอร์ด BENTO RPi (reTerminal) เลข 4 ป้าย Eva: ไม่ได้ส่ง ไม่มีลิงก์ ที่ตำแหน่ง EVA_XY และปุ่ม F1 ในแผง Virtual Hardware Console" style="max-height:200px"></div>
+<div class="credit">บน: BENTO Scene 0.6.7 ฟาร์มผักที่แชร์แล้ว ① บรรทัด WebSocket (IP ถูกปิดไว้ พอร์ตเป็นของเครื่องที่ถ่าย) ② จับคู่บอร์ดแบบผู้ควบคุม หัวข้อยังไม่ติ๊กให้ หัวข้อของ Eva ไม่ต้องติ๊ก · ล่าง: ไฟล์ link บน BENTO Emulator กด F1 แล้วป้าย Eva ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
