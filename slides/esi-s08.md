@@ -854,10 +854,10 @@ words, colour = judge(V["level"], fresh)
 <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="เส้นทาง MVP จากคาบ 8 ไป Scene คาบ 9 ถึง 11 และ Mobile App คาบ 12 ถึง Demo Day">
 <path d="M40 250 C 120 250 120 170 200 170 C 280 170 280 90 380 60" fill="none" stroke="#90a4ae" stroke-width="5" stroke-dasharray="10 8"/>
 <g text-anchor="middle" font-size="15" font-weight="700">
-<circle cx="40" cy="250" r="26" fill="#c62828"/><text x="40" y="256" fill="#fff">7</text><text x="40" y="294" fill="#37474f">IoT App</text>
-<circle cx="200" cy="170" r="26" fill="#5e35b1"/><text x="200" y="176" fill="#fff">8–10</text><text x="200" y="214" fill="#37474f">BENTO Scene</text>
-<circle cx="300" cy="118" r="26" fill="#ef6c00"/><text x="300" y="124" fill="#fff">11</text><text x="300" y="80" fill="#37474f">Mobile App</text>
-<circle cx="380" cy="60" r="26" fill="#2e7d32"/><text x="380" y="66" fill="#fff">14</text><text x="380" y="24" fill="#37474f">Demo Day</text>
+<circle cx="40" cy="250" r="26" fill="#c62828"/><text x="40" y="256" fill="#fff">8</text><text x="40" y="294" fill="#37474f">IoT App</text>
+<circle cx="200" cy="170" r="26" fill="#5e35b1"/><text x="200" y="176" fill="#fff">9–11</text><text x="200" y="214" fill="#37474f">BENTO Scene</text>
+<circle cx="300" cy="118" r="26" fill="#ef6c00"/><text x="300" y="124" fill="#fff">12</text><text x="300" y="80" fill="#37474f">Mobile App</text>
+<circle cx="380" cy="60" r="26" fill="#2e7d32"/><text x="380" y="66" fill="#fff">15</text><text x="380" y="24" fill="#37474f">Demo Day</text>
 </g>
 <g><animateMotion dur="5s" repeatCount="indefinite" path="M40 250 C 120 250 120 170 200 170 C 280 170 280 90 380 60"/><circle r="9" fill="#ffb020"/></g>
 </svg>

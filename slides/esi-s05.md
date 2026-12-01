@@ -1002,7 +1002,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>
-<div class="quest"><b class="lv">เพิ่มเติม B</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 3 · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> ทั้งไฟล์ (ปุ่มคัดลอกข้าง <b>Raw</b>) · บรรทัด 21 <code>DEVICE_ID = "eva-&lt;เลขโต๊ะ&gt;"</code> · เติม <code>import mqtt</code> กับบรรทัด <code>mqtt.connect(...)</code> ใต้บรรทัด 18 · บรรทัด 179 เปลี่ยน <code>print(report_line(...))</code> เป็น <code>mqtt.publish("bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry", report_line(...))</code> (ขั้นละเอียดในใบงาน)<br><b>ผ่านเมื่อ:</b> ตัวรับบนโน้ตบุ๊กเห็นข้อความทุก 3 วินาที และ <code>state</code> เปลี่ยนตามเสียง</div>
+<div class="quest"><b class="lv">เพิ่มเติม B</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 3 · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> ทั้งไฟล์ (ปุ่มคัดลอกข้าง <b>Raw</b>) · บรรทัด 21 <code>DEVICE_ID = "eva-&lt;เลขโต๊ะ&gt;"</code> · เติม <code>import mqtt</code> กับบรรทัด <code>mqtt.connect(...)</code> ใต้บรรทัด 18 · บรรทัด 172 เปลี่ยน <code>print(report_line(...))</code> เป็น <code>mqtt.publish("bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry", report_line(...))</code> (ขั้นละเอียดในใบงาน)<br><b>ผ่านเมื่อ:</b> ตัวรับบนโน้ตบุ๊กเห็นข้อความทุก 3 วินาที และ <code>state</code> เปลี่ยนตามเสียง</div>
 </div>
 </div>
 

@@ -1066,7 +1066,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="cards clipcards anim-in">
 <div class="card" style="background:#124e78"><b>a1 LVGL: สร้างครั้งเดียว ส่งเฉพาะค่าที่เปลี่ยน</b>ทำไมสร้างวิดเจ็ตครั้งเดียวตอนเริ่ม แล้วในลูปส่งค่าใหม่เฉพาะตอนที่ค่าเปลี่ยน และถ้าสร้างใหม่ทุกรอบจอจะเป็นอย่างไร<span class="where">อ่านที่ สไลด์ "Python สั่ง LVGL วาด: สองลอจิกตัดสินใจในบอร์ดเดียว" และ <code>aiot-s04-01-first-widgets</code></span></div>
 <div class="card" style="background:#6a1b9a"><b>a2 ui.poll() ทุกรอบ</b>การแตะจอไปรอในคิวของ LVGL อย่างไร ทำไมลืมเรียก ui.poll() แล้วจอดูเหมือนค้าง และทำไม Python มาถามช้า จอก็ตอบช้า<span class="where">อ่านที่ สไลด์ "ถ้า Python มาถามช้า จอจะตอบช้า" และ <code>tiny-tank</code></span></div>
-<div class="card" style="background:#00695c"><b>a3 บรรทัดเครื่องหมายของ HMI Studio</b>ส่วนไหนใน main.py ที่ Studio เขียนใหม่ทุกครั้งที่กด Generate ส่วนไหนเป็นของเรา และถ้าแก้ผิดฝั่งจะเกิดอะไร<span class="where">อ่านที่ สไลด์ "บรรทัดเครื่องหมาย: Studio ดูแลตรงไหน ของเราตรงไหน" และกิจกรรม 3 ในใบงาน</span></div>
+<div class="card" style="background:#00695c"><b>a3 บรรทัดเครื่องหมายของ HMI Studio</b>ส่วนไหนใน main.py ที่ Studio เขียนใหม่ทุกครั้งที่กดปุ่ม Emulator ใน Studio ส่วนไหนเป็นของเรา และถ้าแก้ผิดฝั่งจะเกิดอะไร<span class="where">อ่านที่ สไลด์ "บรรทัดเครื่องหมาย: Studio ดูแลตรงไหน ของเราตรงไหน" และกิจกรรม 3 ในใบงาน</span></div>
 <div class="card" style="background:#bf360c"><b>a4 จอที่อ่านออกใน 3 วินาที</b>เลือกวิดเจ็ตจากคำถามของคนที่ยืนดูอย่างไร และเลือกอธิบายมาตรฐาน Smart HMI 1 ถึง 2 ข้อว่าช่วยคนหน้างานตรงไหน<span class="where">อ่านที่ สไลด์ "เลือกวิดเจ็ตจากคำถามของคนที่ยืนดู" และ "มาตรฐาน Smart HMI 13 ข้อ"</span></div>
 </div>
 

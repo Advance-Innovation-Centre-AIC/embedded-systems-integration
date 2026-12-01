@@ -181,7 +181,7 @@ bento-esi/<device>/command     ขาลง: คนอื่นสั่งอ�
      import mqtt
      mqtt.connect("broker.hivemq.com", port=1883, client_id="bento-esi-eva-07", keepalive=60)
      ```
-  3) บรรทัด 179 (ใต้ `# timer 4` หลังเติมแล้ว) ลากเลือกเฉพาะข้อความ `print(report_line(level, warn_at, state, acked))` ไม่รวมช่องว่างหน้าบรรทัด แล้ววางทับด้วย:
+  3) บรรทัด 172 (ใต้ `# timer 4` หลังเติมสองบรรทัดแล้ว) ลากเลือกเฉพาะข้อความ `print(report_line(level, warn_at, state, acked))` ไม่รวมช่องว่างหน้าบรรทัด แล้ววางทับด้วย:
      ```python
      mqtt.publish("bento-esi/eva-07/telemetry", report_line(level, warn_at, state, acked))
      ```
