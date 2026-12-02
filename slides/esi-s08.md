@@ -871,7 +871,7 @@ words, colour = judge(V["level"], fresh)
 
 <div class="quest"><b class="lv">หน้างานของกลุ่ม</b> IoT App ตัวแรกใช้หน้างานของกลุ่ม และผ่านภารกิจ 1 ข้อ<br><b>ทำ:</b> ทำครบ 4 ขั้นกับ IoT App ของตัวเอง บน BENTO Emulator ที่ต่อ Scene ของกลุ่ม<br><b>ผ่านเมื่อ:</b> ภาพแท็บภารกิจขึ้น <b>ผ่าน</b> และโค้ดฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่เป็นของฉัน</div>
 
-<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② ค้น <code>def on_</code> แล้วรันบน Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบน Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 
 <div class="shot"><img src="img/course/myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อ" style="max-height:170px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 ส่วนเครื่องจักรโรงงาน หน้าตาของผลที่ต้องส่ง</div>

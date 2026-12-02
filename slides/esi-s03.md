@@ -1173,9 +1173,10 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 
 ## สนามของฉัน: เซนเซอร์ของ Eva Kit แทนอุปกรณ์หน้างาน
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่าภารกิจตัดสินจากค่าอะไร และเซนเซอร์ตัวไหนบน Eva Kit แทนค่านั้นได้<br><b>ทำ:</b> ในฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> หาค่าที่ใช้ตัดสิน แล้วเลือกเซนเซอร์บน Eva Kit ที่แทนได้ (ลูกบิด ไมค์ IMU หรือแถบสัมผัส) จากนั้นทำขั้น 4<br><b>ผ่านเมื่อ:</b> ตาราง 3 ช่อง ค่าในโค้ด, อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่าภารกิจตัดสินจากค่าอะไร และเซนเซอร์ตัวไหนบน Eva Kit แทนค่านั้นได้<br><b>ทำ:</b> ในฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> หาค่าที่ใช้ตัดสิน แล้วเลือกเซนเซอร์บน Eva Kit ที่แทนได้ (ลูกบิด POTEN, CAPSENSE หรือ TILT ในแผง HW) จากนั้นทำขั้น 4<br><b>ผ่านเมื่อ:</b> ตาราง 3 ช่อง ค่าในโค้ด, อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ</div>
 
-<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② ค้น <code>def on_</code> แล้วรันบน Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+<div class="duo"><figure><img src="img/course/myscene-s03-code.webp" alt="แผง OUTLINE และฟังก์ชัน on_curtain_stop" style="max-height:235px"></figure><figure><img src="img/course/myscene-s03-hw.webp" alt="Virtual Hardware Console: POTEN CAPSENSE TILT" style="max-height:235px"></figure></div>
+<div class="credit">ภาพจาก BENTO IDE ตัวอย่าง hmi-machine-control-scene-mid · ซ้าย ① คลิกชื่อฟังก์ชันใน OUTLINE ② ฟังก์ชันที่ตอบภารกิจ · ขวา แผง HW ① POTEN ② CAPSENSE ③ TILT</div>
 
 ---
 
