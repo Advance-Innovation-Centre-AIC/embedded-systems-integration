@@ -826,6 +826,21 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
+## สนามของฉัน: ภารกิจของกลุ่มบน reTerminal
+
+<div class="cols"><div>
+
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ภารกิจของกลุ่มตัวเองผ่านบน reTerminal ที่จับคู่แล้ว<br><b>ทำ:</b> 4 ขั้นของสนามของฉันกับตัวอย่างระดับกลางของกลุ่ม ใช้วิธีของกิจกรรม 1 ไม่ผ่านให้อ่าน <b>ค่าตอนตัดสิน</b> แล้วแก้ <code>on_&lt;id&gt;()</code> ทีละจุด<br><b>ผ่านเมื่อ:</b> ภาพแท็บภารกิจขึ้นผ่าน หรือบอกได้ว่าตกเพราะอะไร</div>
+
+<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+
+</div><div class="c40">
+<div class="shot"><img src="img/course/myscene-2.webp" alt="แผงต่อบอร์ดขึ้นบอร์ด bento-mc-mid และแท็บภารกิจขึ้นผ่าน" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ② บอร์ดของเรา ③ ผลของภารกิจ</div>
+</div></div>
+
+---
+
 ## ติดขัด? อาการที่เจอบ่อย
 
 | อาการ | ลองทำ |

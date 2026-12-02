@@ -536,6 +536,21 @@ Embedded Systems Integration · คาบ 15 / 15
 
 ---
 
+## สนามของฉัน: หลักฐานปิดเทอม
+
+<div class="cols"><div>
+
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รวมงานสนามของฉันตลอดเทอมเป็นหลักฐานของตัวเอง<br><b>ทำ:</b> ใส่ใน Portfolio ภาพแท็บภารกิจที่ดีที่สุด 1 ภาพ โค้ด <code>on_&lt;id&gt;()</code> ที่แก้เอง และ 2–3 ประโยคว่าแก้อะไร<br><b>ผ่านเมื่อ:</b> มีภาพผลภารกิจ โค้ดที่แก้ และคำอธิบายที่เป็นของตัวเอง</div>
+
+<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+
+</div><div class="c40">
+<div class="shot"><img src="img/course/myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที พร้อมข้อที่ตรวจ" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 หน้าตาของผลภารกิจที่ใส่ใน Portfolio</div>
+</div></div>
+
+---
+
 ## Portfolio จาก MVP
 
 <div class="cards anim-in">
