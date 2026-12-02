@@ -12,7 +12,7 @@
 | D1 สแกนและ dashboard | ร้านค้า | [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) | [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) | `fridge_door` |
 | D2 ส่งต่อกะและออเดอร์ | ปั๊มน้ำมัน หรือร้านค้า | [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) หรือ [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) | `order_fuel`, `fridge_door` |
 
-กลุ่ม A และ B ใช้ตัวอย่างระดับกลางบน Eva Kit ไม่ได้ จึงใช้ระดับพื้นฐานบน Eva Kit และระดับกลางบน reTerminal หรือ BENTO Emulator ทุกภารกิจในตารางผ่านการทดสอบสดกับ Scene 0.6.9 แล้ว BENTO Emulator ไม่มี Modbus (จอขึ้น PLC SIM) ภารกิจที่ PLC ต้องทำงาน เช่น `auto_fill` ของฟาร์ม จึงไม่ผ่านบน Emulator
+กลุ่ม A และ B ใช้ตัวอย่างระดับกลางบน Eva Kit ไม่ได้ จึงใช้ระดับพื้นฐานบน Eva Kit และระดับกลางบน reTerminal หรือ BENTO Emulator ทุกภารกิจในตารางผ่านการทดสอบสดกับ Scene 0.6.9 แล้ว และลองบนบอร์ดจริงแล้วว่าผ่าน: `curtain_stop` กับตัวอย่างระดับพื้นฐานบน Eva Kit (เปิดสวิตช์ 0 และ 1 ของ PLC ก่อน), ภารกิจเซนเซอร์ดินไม่ส่งข้อมูลของฟาร์มกับระดับพื้นฐานบน Eva Kit และ `auto_fill` กับระดับกลางบน reTerminal BENTO Emulator ไม่มี Modbus (จอขึ้น PLC SIM) ภารกิจที่ PLC ต้องทำงาน เช่น `auto_fill` ของฟาร์ม จึงไม่ผ่านบน Emulator
 
 ## สี่ขั้นของทุกคาบ
 
