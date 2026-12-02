@@ -265,7 +265,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s00-connect-copy.webp" alt="Scene ถังน้ำเล็ก แผงต่อบอร์ดเลื่อนลงแล้ว เห็นกล่องโค้ด 5 บรรทัด BROKER ถึง PREFIX และไอคอนคัดลอกมุมขวาบนของกล่อง" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.6 หลังเลื่อนแผงต่อบอร์ดลง · เลขในภาพตรงกับขั้นทางขวา · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 หลังเลื่อนแผงต่อบอร์ดลง · เลขในภาพตรงกับขั้นทางขวา · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
 </div>
 <div>
 <ol class="steps">
