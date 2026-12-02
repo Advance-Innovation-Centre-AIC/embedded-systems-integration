@@ -640,6 +640,22 @@ Embedded Systems Integration · คาบ 14 / 15
 
 ---
 
+## หน้าความปลอดภัยของ Scene: ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย
+
+<div class="play">
+<div class="shot"><img src="img/course/s14-security.webp" alt="หน้าความปลอดภัยของ BENTO Scene 0.6.9 สามจุด โหมดโบรกเกอร์ โหมด TLS และการเข้าถึง Modbus" style="max-height:470px"></div>
+<div>
+<ol class="steps">
+<li><span><b>ใครเชื่อมต่อได้:</b> โหมดโบรกเกอร์และแถว <b>รับการเชื่อมต่อจาก</b> บอกว่าเครื่องไหนต่อเข้ามาได้</span></li>
+<li><span><b>โหมด TLS ของโบรกเกอร์:</b> <b>ปิด</b> / <b>TLS ฝั่งโบรกเกอร์</b> / <b>mTLS</b> แล้วกด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b></span></li>
+<li><span><b>การเข้าถึง Modbus:</b> ช่อง <b>ระบบ</b> กับสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b> (ใช้ตอนเตรียมตัว)</span></li>
+</ol>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 IP ถูกปิดไว้</div>
+</div>
+</div>
+
+---
+
 ## ความสามารถเพิ่มเติม (ไม่บังคับ): กุญแจที่อยู่ใน Secure Core
 
 <div class="play">
