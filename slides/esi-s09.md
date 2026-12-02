@@ -617,7 +617,7 @@ PREFIX = "industry/"
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
 <div>
-<div class="shot"><img src="img/course/s08-pair-join.webp" alt="เลข 3 แผ่นรหัสจับคู่บอร์ดและปุ่มเสร็จ เลข 4 การ์ดบอร์ดขอเข้าร่วม และปุ่มรับเข้า" style="max-height:420px"></div>
+<div class="shot"><img src="img/course/s08-pair-join.webp" alt="เลข 3 แผ่นรหัสจับคู่บอร์ดและปุ่มเสร็จ เลข 4 การ์ดบอร์ดขอเข้าร่วม และปุ่มรับเข้า" style="max-height:340px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก · ซ้าย: แผ่นรหัสจับคู่ (รหัส คิวอาร์ และ IP ถูกปิดไว้) · ขวา: การ์ดจาก Eva Kit จริง รหัสชิปและ IP ถูกปิดไว้ · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
@@ -794,7 +794,7 @@ def send():           # ส่งสถานะไป Scene
 <div class="play" style="grid-template-columns:1.45fr 1fr">
 <div>
 <div class="shot"><img src="img/course/s08-pair-share.webp" alt="เลข 1 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ และปุ่มแชร์ตอนนี้ เลข 2 ฟอร์มจับคู่บอร์ด บทบาทผู้ควบคุม สั่งงานได้ กล่องหัวข้อที่ไม่ติ๊กไว้ให้ และปุ่มสร้างรหัส"></div>
-<div class="shot" style="margin-top:8px"><img src="img/course/s08-pair-join.webp" alt="เลข 3 แผ่นรหัสจับคู่บอร์ดและปุ่มเสร็จ เลข 4 การ์ดบอร์ดขอเข้าร่วม และปุ่มรับเข้า" style="max-height:200px"></div>
+<div class="shot" style="margin-top:8px"><img src="img/course/s08-pair-join.webp" alt="เลข 3 แผ่นรหัสจับคู่บอร์ดและปุ่มเสร็จ เลข 4 การ์ดบอร์ดขอเข้าร่วม และปุ่มรับเข้า" style="max-height:170px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 (ภาพใหญ่ในสไลด์ จับคู่ reTerminal) · การ์ดข้อ 4 จาก Eva Kit จริง · หัวข้อในภาพเป็นของฟาร์มผัก ของคุณคือ &lt;คำนำหน้า&gt;gateway/status · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
