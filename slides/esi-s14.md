@@ -640,6 +640,21 @@ Embedded Systems Integration · คาบ 14 / 15
 
 ---
 
+## สนามของฉัน: ภารกิจที่เริ่มด้วยของพัง
+
+<div class="cols"><div>
+
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ภารกิจที่เริ่มด้วยเหตุขัดข้องผ่าน และจอบอกเองว่าข้อมูลขาด<br><b>ทำ:</b> ① หาภารกิจที่ <b>เริ่มด้วย</b> ของพัง (กลุ่ม B: <code>fail_safe_soil</code>) ② คลิก <code>on_&lt;id&gt;()</code> ใน OUTLINE ดูว่าจับความเงียบด้วยอะไร ③ เริ่มภารกิจ ดูจอตอนเซนเซอร์เงียบ ④ กลุ่มอื่นกด <b>เซนเซอร์หยุดส่ง</b> ระหว่างภารกิจของตัวเอง<br><b>ผ่านเมื่อ:</b> ภาพผลภารกิจ และบอกได้ว่าจอรู้ได้อย่างไรว่าเซนเซอร์เงียบ</div>
+
+<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+
+</div><div class="c40">
+<div class="shot"><img src="img/course/myscene-s14-failsafe.webp" alt="เลข 1 แผง OUTLINE คลิก on_fail_safe_soil เลข 2 โค้ดบรรทัด 1014 ถึง 1015 return soil_stale เลข 3 ภารกิจเซนเซอร์ดินไม่ส่งข้อมูล ผ่าน ครบทุกข้อใน 18 วินาที ผ่านที่ 17.9 วินาที บอร์ดรายงาน soil_stale" style="max-height:380px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ① OUTLINE ② <code>soil_stale()</code> ③ ผ่านใน 18 วินาที</div>
+</div></div>
+
+---
+
 ## หน้าความปลอดภัยของ Scene: ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย
 
 <div class="play">
