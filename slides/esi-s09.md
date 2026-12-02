@@ -600,7 +600,7 @@ PREFIX = "industry/"
 ## จับคู่ reTerminal: 4 หน้าจอที่จะเห็น (1/2)
 
 <div class="shot"><img src="img/course/s08-pair-share.webp" alt="เลข 1 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ และปุ่มแชร์ตอนนี้ เลข 2 ฟอร์มจับคู่บอร์ด ret-07 บทบาทผู้ควบคุม สั่งงานได้ กล่องหัวข้อที่ไม่ติ๊กไว้ให้ และปุ่มสร้างรหัส" style="max-height:370px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 · ① ถ่ายบนถังน้ำเล็ก (หน้าต่างเดียวกันทุกระบบ) · ② ฟอร์ม จับคู่บอร์ด ของฟาร์มผัก ตัดช่วงรายการหัวข้อออก · เลขในภาพตรงกับขั้นข้างล่าง</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก · ① คำถามแชร์ในเครือข่ายนี้ ② ฟอร์ม จับคู่บอร์ด (ในภาพจับคู่ Eva Kit เป็นเซนเซอร์ ของเราเลือกตามขั้น) · เลขในภาพตรงกับขั้นข้างล่าง</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr;margin-top:.3em">
 <ol class="steps">
@@ -617,8 +617,8 @@ PREFIX = "industry/"
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
 <div>
-<div class="shot"><img src="img/course/s08-pair-join.webp" alt="เลข 3 หัวแผ่นรหัสจับคู่บอร์ด กับกรอบเตือนรุ่นเฟิร์มแวร์ เลข 4 การ์ดบอร์ดขอเข้าร่วม ชื่ออุปกรณ์ ret-07 บทบาทผู้ควบคุม และปุ่มรับเข้า" style="max-height:420px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 ฟาร์มผัก · บน: หัวแผ่นรหัส (รหัส คิวอาร์ IP และลายนิ้วมือ CA ถูกปิดไว้) · ล่าง: การ์ดจากบอร์ดทดสอบ (mock) ที่ส่งคำขอแทน reTerminal จริง รหัสชิปถูกเบลอ · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/course/s08-pair-join.webp" alt="เลข 3 แผ่นรหัสจับคู่บอร์ดและปุ่มเสร็จ เลข 4 การ์ดบอร์ดขอเข้าร่วม และปุ่มรับเข้า" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก · ซ้าย: แผ่นรหัสจับคู่ (รหัส คิวอาร์ และ IP ถูกปิดไว้) · ขวา: การ์ดจาก Eva Kit จริง รหัสชิปและ IP ถูกปิดไว้ · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 2">
@@ -772,7 +772,7 @@ def send():           # ส่งสถานะไป Scene
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s08-mission-farm.webp" alt="ฟาร์มผัก เลข 1 แท็บภารกิจ 10 และภารกิจเติมน้ำอัตโนมัติ เริ่มด้วยถังน้ำต่ำ 3 ข้อ เลข 2 ปุ่ม x10 และปุ่มเริ่ม เลข 3 ข้อกำลังนับและรอเงื่อนไข เลข 4 ไม่ผ่านข้อ 1 และทุกข้อหลังเลื่อนแผงลง" style="max-height:450px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 ฟาร์มผัก ×10 ยังไม่มีบอร์ด (ของคุณคือระบบของสายตัวเอง) · ล่างสุดคือผลเดียวกันหลังเลื่อนแผงลง · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก ×10 ยังไม่มีบอร์ด (ของคุณคือระบบของสายตัวเอง) · ซ้ายก่อนกดเริ่ม ขวาหลังกดเริ่ม · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
@@ -794,8 +794,8 @@ def send():           # ส่งสถานะไป Scene
 <div class="play" style="grid-template-columns:1.45fr 1fr">
 <div>
 <div class="shot"><img src="img/course/s08-pair-share.webp" alt="เลข 1 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ และปุ่มแชร์ตอนนี้ เลข 2 ฟอร์มจับคู่บอร์ด บทบาทผู้ควบคุม สั่งงานได้ กล่องหัวข้อที่ไม่ติ๊กไว้ให้ และปุ่มสร้างรหัส"></div>
-<div class="shot" style="margin-top:8px"><img src="img/course/s08-pair-join.webp" alt="เลข 3 หัวแผ่นรหัสจับคู่บอร์ด เลข 4 การ์ดบอร์ดขอเข้าร่วม และปุ่มรับเข้า" style="max-height:200px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 (ภาพใหญ่ในสไลด์ จับคู่ reTerminal) · การ์ดข้อ 4 จากบอร์ดทดสอบ (mock) · หัวข้อในภาพเป็นของฟาร์มผัก ของคุณคือ &lt;คำนำหน้า&gt;gateway/status · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot" style="margin-top:8px"><img src="img/course/s08-pair-join.webp" alt="เลข 3 แผ่นรหัสจับคู่บอร์ดและปุ่มเสร็จ เลข 4 การ์ดบอร์ดขอเข้าร่วม และปุ่มรับเข้า" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 (ภาพใหญ่ในสไลด์ จับคู่ reTerminal) · การ์ดข้อ 4 จาก Eva Kit จริง · หัวข้อในภาพเป็นของฟาร์มผัก ของคุณคือ &lt;คำนำหน้า&gt;gateway/status · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
