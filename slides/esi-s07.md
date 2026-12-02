@@ -919,9 +919,16 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 ## สนามของฉัน: PLC ของหน้างานฉัน
 
+<div class="cols"><div>
+
 <div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่าหน้างานของกลุ่มควรให้ PLC คุมอะไร และบอร์ดถามรีจิสเตอร์ไหน<br><b>ทำ:</b> กลุ่ม A และ B หาจุดที่ตัวอย่างอ่าน PLC แล้วเทียบค่ากับแผงรีจิสเตอร์ PLC ของ Scene กลุ่มอื่นเขียนว่าหน้างานของกลุ่มควรมี PLC คุมอะไร ใช้รีจิสเตอร์ชนิดไหน<br><b>ผ่านเมื่อ:</b> ตาราง 2 แถว รีจิสเตอร์, ชนิด, ค่าดิบ และหน่วย ของหน้างานฉัน</div>
 
 <div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② ค้น <code>def on_</code> แล้วรันบน Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+
+</div><div class="c40">
+<div class="shot"><img src="img/course/myscene-plc.webp" alt="แผงรีจิสเตอร์ PLC ของส่วนเครื่องจักรโรงงาน เลข 1 แท็บค่าวัด เลข 2 รีจิสเตอร์ที่อยู่ 0 ถึง 10" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ① แท็บค่าวัด ② รีจิสเตอร์ที่บอร์ดอ่านได้อย่างเดียว ที่อยู่ ชื่อ และค่าดิบ</div>
+</div></div>
 
 ---
 
