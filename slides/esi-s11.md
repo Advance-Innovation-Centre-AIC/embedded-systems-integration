@@ -790,6 +790,22 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ---
 
+## สนามของฉัน: ภารกิจของกลุ่มบน Eva Kit
+
+<div class="cols"><div>
+
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> Eva Kit ที่จับคู่แล้วรันตัวอย่างของกลุ่ม และให้ภารกิจตัดสิน<br><b>ทำ:</b> กลุ่ม A และ B ใช้ <code>-scene-basic</code> กลุ่ม C และ D ใช้ระดับกลาง กลุ่ม A เปิดสวิตช์ 0 และ 1 ของ PLC ก่อนเริ่ม<br><b>ผ่านเมื่อ:</b> ชื่อ Eva Kit ขึ้นในแผงต่อบอร์ด และมีภาพผลภารกิจพร้อมเหตุผล</div>
+
+<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+
+</div><div class="c40">
+<div class="shot"><img src="img/course/myscene-s11-eva-mc.webp" alt="bento-mc-basic ภารกิจม่านแสง ผ่าน 1 นาที" style="max-height:200px"></div>
+<div class="shot"><img src="img/course/myscene-s11-eva-farm.webp" alt="bento-farm-basic ภารกิจเซนเซอร์ดิน ผ่าน 14.3 วินาที" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 Eva Kit จริง บน: กลุ่ม A ล่าง: กลุ่ม B</div>
+</div></div>
+
+---
+
 ## ติดขัด? อาการที่เจอบ่อย
 
 | อาการ | ลองทำ |
