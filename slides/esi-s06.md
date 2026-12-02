@@ -1060,9 +1060,11 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ## สนามของฉัน: จอของหน้างานฉันใน HMI Studio
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> แต่งจอให้ใช้คำของหน้างานโดยไม่ทำให้ภารกิจพัง<br><b>ทำ:</b> เปิดตัวอย่างของกลุ่มใน HMI Studio เปลี่ยนคำบนจอ 1 จุดเป็นคำของหน้างานจริง กด <b>Emulator</b> แล้วดูว่า <code>on_&lt;id ของภารกิจ&gt;()</code> อยู่นอกช่วงบรรทัดเครื่องหมายของ Studio จากนั้นทำขั้น 4<br><b>ผ่านเมื่อ:</b> ภาพจอที่แก้ และแท็บภารกิจหลังแก้</div>
+<div class="duo"><figure><img src="img/course/myscene-s06-studio.webp" alt="HMI Studio ป้ายหัวจอ ช่องข้อความ ปุ่ม Emulator" style="max-height:200px"></figure><figure><img src="img/course/myscene-s06-marks.webp" alt="ช่วงที่ HMI Studio เขียนเองใน Python" style="max-height:200px"></figure><figure><img src="img/course/myscene-s06-handler.webp" alt="on_curtain_stop อยู่นอกช่วงของ Studio" style="max-height:120px"></figure><figure><img src="img/course/myscene-s06-result.webp" alt="ภารกิจยังผ่านหลังแก้จอ" style="max-height:120px"></figure></div>
 
-<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบน Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+<div class="tip">① คลิกป้ายหัวจอ ② แก้ช่องข้อความเป็นคำของหน้างาน ③ กด Emulator ④–⑤ ช่องที่ Studio เขียนเองใน Python ⑥ <code>on_&lt;id&gt;()</code> อยู่นอกช่วงนั้น ⑦ ภารกิจยังผ่าน · ขั้นเต็มในใบงานคาบ 6</div>
+
+<div class="credit">ภาพจาก BENTO HMI Studio, BENTO IDE และ BENTO Scene 0.6.9 ส่วนเครื่องจักรโรงงาน</div>
 
 ---
 
