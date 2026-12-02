@@ -721,6 +721,21 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 
 ---
 
+## สนามของฉัน: ยืนยัน N รอบ แล้วภารกิจยังผ่านไหม
+
+<div class="cols"><div>
+
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ใส่การยืนยัน N รอบลงใน <code>on_&lt;id&gt;()</code> แล้วดูว่ายังทันเวลา<br><b>ทำ:</b> ① จดเวลาจากข้อ <b>ภายใน … วินาที</b> ② นับรอบที่เงื่อนไขจริงติดกัน คืน <code>True</code> เมื่อครบ N ③ เริ่มภารกิจ ④ เพิ่ม N หาค่ามากสุดที่ยังผ่าน<br><b>ผ่านเมื่อ:</b> บอกได้ว่า N เท่าไรเริ่มไม่ทัน เพราะอะไร</div>
+
+<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+
+</div><div class="c40">
+<div class="shot"><img src="img/course/myscene-s13-confirm.webp" alt="เลข 1 on_curtain_stop ที่แก้ให้นับ lc_n แล้วคืน True เมื่อเห็นม่านถูกบัง 2 รอบติด เลข 2 ภารกิจม่านแสงถูกบัง ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที light_curtain_trip ผ่านที่ 0.7 วินาที ภายใน 3 วินาที" style="max-height:380px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ① N = 2 ② ยังผ่าน ทันที่ 0.7 วินาที</div>
+</div></div>
+
+---
+
 ## ติดขัด?
 
 <div class="cols">
