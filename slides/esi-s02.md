@@ -859,6 +859,14 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 <!-- /video:ldYzbV0NDp8 -->
 
+## สนามของฉัน: เลือกหน้างานและภารกิจของฉัน
+
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่ากลุ่มของเราใช้ระบบไหนใน Scene และภารกิจของฉันคืออะไร<br><b>ทำ:</b> เลือกกลุ่มและภารกิจ 1 ข้อจากตาราง แล้วทำขั้น 1 และ 2 รันตัวอย่างของกลุ่มบน BENTO Emulator ที่ต่อ Scene และบน Eva Kit ในโหมด SIM<br><b>ผ่านเมื่อ:</b> ภาพแท็บภารกิจที่เลือก และชื่อฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่ตอบภารกิจนั้น</div>
+
+<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② ค้น <code>def on_</code> แล้วรันบน Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+
+---
+
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 2: คลิปลงมือ
 

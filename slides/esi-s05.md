@@ -1038,6 +1038,14 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 ---
 
+## สนามของฉัน: ต้นไม้ topic ของหน้างานฉัน
+
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> อ่านได้ว่าข้อมูลของหน้างานวิ่งผ่าน topic ไหน และบอร์ดรายงานภารกิจไปที่ไหน<br><b>ทำ:</b> ทำขั้น 2 แล้วกดหยุดแผงข้อความ MQTT จด topic ของระบบกลุ่ม วาดเป็นต้นไม้ ชี้ว่า <code>on_&lt;id ของภารกิจ&gt;()</code> ใช้ค่าจาก topic ไหน และบอร์ดส่งผลไปที่ <code>&lt;คำนำหน้า&gt;gateway/status</code><br><b>ผ่านเมื่อ:</b> ภาพต้นไม้ topic ที่วงจุดที่ภารกิจใช้ และภาพแท็บภารกิจ</div>
+
+<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② ค้น <code>def on_</code> แล้วรันบน Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+
+---
+
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 5: คลิปความรู้
 

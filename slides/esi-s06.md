@@ -1058,6 +1058,14 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
+## สนามของฉัน: จอของหน้างานฉันใน HMI Studio
+
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> แต่งจอให้ใช้คำของหน้างานโดยไม่ทำให้ภารกิจพัง<br><b>ทำ:</b> เปิดตัวอย่างของกลุ่มใน HMI Studio เปลี่ยนคำบนจอ 1 จุดเป็นคำของหน้างานจริง กด <b>Emulator</b> แล้วดูว่า <code>on_&lt;id ของภารกิจ&gt;()</code> อยู่นอกช่วงบรรทัดเครื่องหมายของ Studio จากนั้นทำขั้น 4<br><b>ผ่านเมื่อ:</b> ภาพจอที่แก้ และแท็บภารกิจหลังแก้</div>
+
+<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② ค้น <code>def on_</code> แล้วรันบน Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+
+---
+
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 6: คลิปความรู้
 
