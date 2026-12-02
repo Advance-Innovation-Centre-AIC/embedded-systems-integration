@@ -426,7 +426,7 @@ listen()                     <span class="hljs-comment"># ② ข้อ 4: อ�
 <tr>
 <th>จอ</th>
 <th>สาย · <span class="dev ret">reTerminal</span> ตัวอย่างระดับกลาง</th>
-<th>ภารกิจที่แนะนำ (id · ชื่อบนจอดูในแท็บภารกิจ)</th>
+<th>ภารกิจที่แนะนำ (ไม่มีวงเล็บ Scene จำลอง = ผ่านการทดสอบสด · โค้ดอยู่ใน <code>on_&lt;id&gt;()</code>)</th>
 </tr>
 </thead>
 <tbody>
@@ -443,21 +443,21 @@ listen()                     <span class="hljs-comment"># ② ข้อ 4: อ�
 <tr>
 <td><img src="img/ex/hmi-healthcare-scene-mid.webp" alt="จอหอผู้ป่วย" style="height:50px;filter:none" /></td>
 <td>ดูแลคน <a href="https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid"><code>hmi-healthcare-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid"><code>hmi-medical-devices-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid"><code>hmi-elder-care-scene-mid</code></a></td>
-<td><code>pressor_handover</code> (medical ×1) · <code>fridge_excursion</code> (healthcare ×1) · ไม่ใช้ <code>desat_escalation</code></td>
+<td><code>pressor_handover</code> (medical ×1, Scene จำลอง) · <code>fridge_excursion</code> (healthcare ×1) · ไม่ใช้ <code>desat_escalation</code></td>
 </tr>
 <tr>
 <td><img src="img/ex/hmi-city-ops-scene-mid.webp" alt="จอศูนย์ปฏิบัติการเมือง" style="height:50px;filter:none" /></td>
-<td>อาคาร <a href="https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid"><code>hmi-city-ops-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-environment-scene-mid"><code>hmi-environment-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid"><code>hmi-datacenter-scene-mid</code></a> · บ้านโซลาร์ <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic"><code>hmi-energy-scene-basic</code></a></td>
-<td><code>overvoltage</code> (energy, แตะส่งสถานะ) · <code>pm_alert</code> (environment) · <code>hot_spot</code> (dc ×1) · <code>street_flood</code> (city)</td>
+<td>อาคาร <a href="https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid"><code>hmi-city-ops-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-environment-scene-mid"><code>hmi-environment-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid"><code>hmi-datacenter-scene-mid</code></a> · บ้านโซลาร์ <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-mid"><code>hmi-energy-scene-mid</code></a></td>
+<td><code>overvoltage</code> (energy mid) · <code>pm_alert</code> (environment, Scene จำลอง) · <code>hot_spot</code> (dc ×1) · <code>street_flood</code> (city, Scene จำลอง)</td>
 </tr>
 <tr>
 <td><img src="img/ex/hmi-logistics-scene-mid.webp" alt="จอห้องเย็น" style="height:50px;filter:none" /></td>
 <td>คลัง/ร้าน <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-mid"><code>hmi-logistics-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-security-scene-mid"><code>hmi-security-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-mid"><code>hmi-pos-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid"><code>hmi-fuel-station-scene-mid</code></a></td>
-<td><code>fridge_door</code> (pos mid) · <code>fire_sequence</code> (security) · <code>order_fuel</code> (fuel) · ไม่ใช้ <code>defrost_mask</code></td>
+<td><code>fridge_door</code> (pos mid) · <code>fire_sequence</code> (security) · <code>order_fuel</code> (fuel, Scene จำลอง) · ไม่ใช้ <code>defrost_mask</code></td>
 </tr>
 </tbody>
 </table>
-<div class="no">ไม่ใช้ทำกิจกรรม: <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-mid" target="_blank"><code>hmi-industry-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-building-scene-mid" target="_blank"><code>hmi-building-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-mid" target="_blank"><code>hmi-energy-scene-mid</code></a> · <code>hmi-cpap-scene-*</code> บนบอร์ดที่จับคู่</div>
+<div class="no">ไม่ใช้ทำกิจกรรม: <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-mid" target="_blank"><code>hmi-industry-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-building-scene-mid" target="_blank"><code>hmi-building-scene-mid</code></a> · <code>hmi-cpap-scene-*</code> บนบอร์ดที่จับคู่ · ภารกิจ tou_dispatch ของ <code>hmi-energy-scene-mid</code></div>
 <div class="tip">หน้างานจริงไม่ตรงกับระบบไหนเลย: ทำกิจกรรม 1–3 กับระบบที่ใกล้ที่สุด แล้วเลือก <b>กิจกรรมทางเลือก</b> สร้างหน้างานของทีมเองแทนกิจกรรม 4</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s10)" data-theme="default" lang="C" data-marpit-pagination="24" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s10);--theme:default;" data-marpit-pagination-total="36" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
