@@ -328,16 +328,16 @@ Embedded Systems Integration · คาบ 12 / 15
 
 <div class="play">
 <div>
-<div class="shot fit"><img src="img/course/s11-ws-port.webp" alt="ภาพตัดจากจอ Scene เดียวกัน ซ้ายแผงต่อบอร์ดช่อง MQTT 32601 ขวาบนบรรทัด WebSocket ws://127.0.0.1:38801/mqtt ขวาล่างแถบล่างสุด อุปกรณ์ 0 เว็บ 0"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.6 · ตัดสามส่วนจากจอเดียวกัน: ซ้าย = แผงต่อบอร์ดส่วนบน · ขวาบน = ส่วนที่อยู่ใต้กล่อง 5 บรรทัด · ขวาล่าง = แถบล่างสุดของหน้าต่าง · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
+<div class="shot"><img src="img/course/s12-ws-line.webp" alt="แผงต่อบอร์ด เลข 1 กล่อง 5 บรรทัด BROKER_PORT 6383 เลข 2 บรรทัด WebSocket ws://127.0.0.1:12583/mqtt" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 · ① กล่อง 5 บรรทัด ② บรรทัด WebSocket ใต้กล่อง · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> อ่านเลขช่อง <b>MQTT</b></span></li>
-<li><span>เลื่อนแผงลงใต้กล่องโค้ด 5 บรรทัด อ่านบรรทัด <b>WebSocket:</b></span></li>
+<li><span>แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> อ่าน <code>BROKER_PORT</code> ในกล่อง 5 บรรทัด ①</span></li>
+<li><span>เลื่อนแผงลงใต้กล่องโค้ด 5 บรรทัด อ่านบรรทัด <b>WebSocket:</b> ②</span></li>
 <li><span>ดูแถบล่างสุดซ้ายของหน้าต่าง ช่อง <b>อุปกรณ์</b> กับ <b>เว็บ</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> พอร์ต WebSocket ลบพอร์ต MQTT ได้ 6200 เสมอ (ในภาพ 32601 → 38801) · ช่อง <b>เว็บ</b> นับเบราว์เซอร์ที่ต่อ กิจกรรม 2 แอปเราจะทำให้เลขนี้เพิ่ม 1</div>
+<div class="see"><b>ควรเห็น</b> พอร์ต WebSocket ลบพอร์ต MQTT ได้ 6200 เสมอ (ในภาพ 6383 → 12583) · ช่อง <b>เว็บ</b> นับเบราว์เซอร์ที่ต่อ กิจกรรม 2 แอปเราจะทำให้เลขนี้เพิ่ม 1</div>
 </div>
 </div>
 
@@ -643,10 +643,10 @@ const CONFIG = {
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/guide/bs_connect.webp" alt="แผงต่อบอร์ดของ Scene มีช่อง MQTT และบรรทัด WebSocket"><figcaption>แผงต่อบอร์ด: MQTT + บรรทัด WebSocket</figcaption></figure>
+<figure><img src="img/course/s12-web-count.webp" alt="แถบล่างของ Scene อุปกรณ์ 0 เว็บ 0 ก่อนเปิดแอป อุปกรณ์ 1 เว็บ 1 หลังเปิด ป้ายแอป ต่อแล้ว Scene บนเครื่องนี้"><figcaption>① ก่อนเปิดแอป ② หลังเปิด ③ ป้าย ต่อแล้ว</figcaption></figure>
 <figure><img src="img/course/app-stale.webp" alt="ถอดสาย Eva Kit แล้วแอปขึ้นขาดการติดต่อ"><figcaption>ถอดสาย Eva Kit แล้วต้องเห็นแบบนี้</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Scene (คู่มือ BENTO Scene บทที่ 7) · แม่แบบ Mobile App</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 · แม่แบบ Mobile App</div>
 </div>
 <div>
 <ol class="steps">
@@ -655,7 +655,7 @@ const CONFIG = {
 <li><span>เปิด <code>?mode=scene</code> <b>บนโน้ตบุ๊กที่รัน Scene</b> · หมุนลูกบิด · ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b></span></li>
 <li><span>ดูแถบล่างสุดของ Scene ช่อง <b>เว็บ</b></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ตัวเลขตรงกับจอ Eva Kit ภายใน 5 วินาที · ถอดสาย Eva Kit แล้วขึ้น "ขาดการติดต่อ" ภายใน <code>STALE_S</code> · ช่อง เว็บ เพิ่มขึ้น</div>
+<div class="see"><b>ผ่านเมื่อ</b> ตัวเลขตรงกับจอ Eva Kit ภายใน 5 วินาที · ถอดสาย Eva Kit แล้วขึ้น "ขาดการติดต่อ" ภายใน <code>STALE_S</code> · ช่อง เว็บ และ อุปกรณ์ เพิ่มขึ้น 1</div>
 </div>
 </div>
 
@@ -768,14 +768,14 @@ clearTimeout(S.pending.timer);
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/course/s11-bridge.webp" alt="ตั้งค่า การเชื่อมต่อ โบรกเกอร์ภายนอก สวิตช์ส่งต่อไปยังโบรกเกอร์ภายนอก และช่องโบรกเกอร์สาธารณะ broker.emqx.io TLS 8883 wss 8084" style="background:#fff"><figcaption>ตั้งค่า › การเชื่อมต่อ › โบรกเกอร์ภายนอก</figcaption></figure>
+<figure><img src="img/course/s12-bridge.webp" alt="เลข 1 สวิตช์ส่งต่อไปยังโบรกเกอร์ภายนอก เลข 2 broker.emqx.io TLS 8883 wss 8084 เลข 3 รหัสกลุ่มที่ปิดไว้ ปุ่มรหัสใหม่"><figcaption>① สวิตช์ ② โบรกเกอร์สาธารณะ ③ รหัสกลุ่ม</figcaption></figure>
 <figure><img src="img/guide/bridge_filter_th.svg" alt="สะพานไม่ส่ง security sys online sim และหัวข้อที่มีคำว่า trust ใครรู้รหัสกลุ่มอ่านได้" style="background:#fff"><figcaption>สะพานกรองอะไร · ใครรู้รหัสกลุ่มอ่านได้</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.6 (ตอนสวิตช์ยังปิด) · ภาพขวาจากคู่มือ BENTO Scene ภาคผนวก สะพานไปยังโบรกเกอร์ภายนอก</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 (สวิตช์ยังปิด รหัสกลุ่มปิดไว้) · ภาพขวาจากคู่มือ BENTO Scene ภาคผนวก สะพานไปยังโบรกเกอร์ภายนอก</div>
 </div>
 <div>
 <ol class="steps">
-<li><span><b>ตั้งค่า</b> › การเชื่อมต่อ › <b>โบรกเกอร์ภายนอก</b> เปิดสวิตช์ <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b> จดรหัสกลุ่ม</span></li>
+<li><span><b>ตั้งค่า</b> › การเชื่อมต่อ › <b>โบรกเกอร์ภายนอก</b> เปิดสวิตช์ <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b> ① จดรหัสกลุ่ม ③</span></li>
 <li><span>จดชื่อและพอร์ต wss ในช่อง <b>โบรกเกอร์สาธารณะ</b> · บรรทัด <code>bridge: {</code> ใน <code>app.js</code>: <code>url</code> = <code>"wss://broker.emqx.io:8084/mqtt"</code> · <code>root</code> = <code>"bento/&lt;รหัสกลุ่ม&gt;/"</code></span></li>
 <li><span>มือถือ Wi-Fi วงเดียวกับโน้ตบุ๊ก เปิด <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=bridge</code> (IP = <code>SCENE_IP</code> ของคาบ 11)</span></li>
 <li><span>มือถือ<b>อ่านอย่างเดียว</b> สะพานไม่ส่งคำสั่งจากข้างนอกถึงบอร์ด กดรับทราบและดูคำตอบที่แอปบนโน้ตบุ๊ก</span></li>
