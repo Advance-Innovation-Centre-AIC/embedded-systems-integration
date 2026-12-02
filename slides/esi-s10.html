@@ -426,7 +426,7 @@ listen()                     <span class="hljs-comment"># ② ข้อ 4: อ�
 <tr>
 <th>จอ</th>
 <th>สาย · <span class="dev ret">reTerminal</span> ตัวอย่างระดับกลาง</th>
-<th>ภารกิจที่แนะนำ (ไม่มีวงเล็บ Scene จำลอง = ผ่านการทดสอบสด · โค้ดอยู่ใน <code>on_&lt;id&gt;()</code>)</th>
+<th>ภารกิจที่แนะนำ (ผ่านการทดสอบสดทุกตัว · โค้ดอยู่ใน <code>on_&lt;id&gt;()</code>)</th>
 </tr>
 </thead>
 <tbody>
@@ -443,12 +443,12 @@ listen()                     <span class="hljs-comment"># ② ข้อ 4: อ�
 <tr>
 <td><img src="img/ex/hmi-healthcare-scene-mid.webp" alt="จอหอผู้ป่วย" style="height:50px;filter:none" /></td>
 <td>ดูแลคน <a href="https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid"><code>hmi-healthcare-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid"><code>hmi-medical-devices-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid"><code>hmi-elder-care-scene-mid</code></a></td>
-<td><code>pressor_handover</code> (medical ×1, Scene จำลอง) · <code>fridge_excursion</code> (healthcare ×1) · ไม่ใช้ <code>desat_escalation</code></td>
+<td><code>pressor_handover</code> (medical ×1) · <code>fridge_excursion</code> (healthcare ×1) · ไม่ใช้ <code>desat_escalation</code></td>
 </tr>
 <tr>
 <td><img src="img/ex/hmi-city-ops-scene-mid.webp" alt="จอศูนย์ปฏิบัติการเมือง" style="height:50px;filter:none" /></td>
 <td>อาคาร <a href="https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid"><code>hmi-city-ops-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-environment-scene-mid"><code>hmi-environment-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid"><code>hmi-datacenter-scene-mid</code></a> · บ้านโซลาร์ <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-mid"><code>hmi-energy-scene-mid</code></a></td>
-<td><code>overvoltage</code> (energy mid) · <code>pm_alert</code> (environment, Scene จำลอง) · <code>hot_spot</code> (dc ×1) · <code>street_flood</code> (city, Scene จำลอง)</td>
+<td><code>overvoltage</code> (energy mid) · <code>pm_alert</code> (environment) · <code>hot_spot</code> (dc ×1) · <code>street_flood</code> (city)</td>
 </tr>
 <tr>
 <td><img src="img/ex/hmi-logistics-scene-mid.webp" alt="จอห้องเย็น" style="height:50px;filter:none" /></td>

@@ -7,12 +7,12 @@
 | กลุ่ม | ระบบใน Scene | ตัวอย่างบน Eva Kit | ตัวอย่างบน reTerminal และ BENTO Emulator | ภารกิจที่ใช้ได้ |
 |---|---|---|---|---|
 | A โรงงาน | ส่วนเครื่องจักรโรงงาน | [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) | `curtain_stop` |
-| B ฟาร์มและบ่อปลา | ฟาร์มผัก | [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) | `auto_fill`, `plc_offline` (ต้องใช้ PLC ขั้น 4 จึงทำบน reTerminal ตั้งแต่คาบ 9) |
-| C ดูแลผู้สูงอายุ | หอผู้ป่วย หรือเครื่องมือแพทย์ | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) หรือ [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) | `fridge_excursion` (ตรวจนานราว 12 นาทีที่ ×1), `pressor_handover` (ผ่านการทดสอบกับ Scene จำลอง) |
+| B ฟาร์มและบ่อปลา | ฟาร์มผัก | [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) | `fail_safe_soil` (ผ่านบน Emulator), `auto_fill` และ `plc_offline` (ใช้ PLC ขั้น 4 จึงทำบน reTerminal ตั้งแต่คาบ 9) |
+| C ดูแลผู้สูงอายุ | หอผู้ป่วย หรือเครื่องมือแพทย์ | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) หรือ [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) | `fridge_excursion` (ตรวจนานราว 12 นาทีที่ ×1), `pressor_handover` |
 | D1 สแกนและ dashboard | ร้านค้า | [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) | [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) | `fridge_door` |
 | D2 ส่งต่อกะและออเดอร์ | ปั๊มน้ำมัน หรือร้านค้า | [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) หรือ [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) | `order_fuel`, `fridge_door` |
 
-กลุ่ม A และ B ใช้ตัวอย่างระดับกลางบน Eva Kit ไม่ได้ จึงใช้ระดับพื้นฐานบน Eva Kit และระดับกลางบน reTerminal หรือ BENTO Emulator ภารกิจที่ไม่มีวงเล็บผ่านการทดสอบสดกับ Scene 0.6.9 แล้ว ส่วนที่มีวงเล็บใช้ได้ แต่ให้จดผลที่ได้จริง BENTO Emulator ไม่มี Modbus (จอขึ้น PLC SIM) ภารกิจที่ PLC ต้องทำงาน เช่น `auto_fill` ของฟาร์ม จึงไม่ผ่านบน Emulator
+กลุ่ม A และ B ใช้ตัวอย่างระดับกลางบน Eva Kit ไม่ได้ จึงใช้ระดับพื้นฐานบน Eva Kit และระดับกลางบน reTerminal หรือ BENTO Emulator ทุกภารกิจในตารางผ่านการทดสอบสดกับ Scene 0.6.9 แล้ว BENTO Emulator ไม่มี Modbus (จอขึ้น PLC SIM) ภารกิจที่ PLC ต้องทำงาน เช่น `auto_fill` ของฟาร์ม จึงไม่ผ่านบน Emulator
 
 ## สี่ขั้นของทุกคาบ
 
