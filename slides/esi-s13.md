@@ -519,6 +519,25 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 
 ---
 
+## ก่อนเช็กลิสต์: เลือกระบบของสาย แล้วหาข้อความของเรา
+
+<div class="play">
+<div>
+<figure class="shot"><img src="img/course/s13-switch-system.webp" alt="เลข 1 ปุ่มเปลี่ยนระบบ เลข 2 รายการเลือกระบบ ช่องค้นหาระบบ กลุ่มเกษตร อุตสาหกรรมและคลังสินค้า พลังงานและเมือง" style="max-height:400px"><figcaption>① <b>เปลี่ยนระบบ</b> ② รายการระบบ</figcaption></figure>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 (แผงข้อความจากระบบถังน้ำเล็ก)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>กด <b>เปลี่ยนระบบ</b> เลือกระบบของสายเรา (พิมพ์ในช่อง <b>ค้นหาระบบ</b> ได้)</span></li>
+<li><span>เปิดสวิตช์ <b>แผงช่าง</b> แผงข้อความ MQTT จะขึ้น</span></li>
+<li><span>กดปุ่ม <b>บอร์ด</b> ที่หัวแผง เหลือแถวที่บอร์ดส่ง หาแถวที่ขึ้นต้นด้วย PREFIX ของเรา</span></li>
+</ol>
+<figure><img src="img/course/s13-mqtt-source.webp" alt="แผงข้อความ MQTT แถวที่มา Scene และแถวที่มาบอร์ด tiny/pump/cmd"><figcaption>แผงข้อความ MQTT: ① ที่มา Scene ② ปุ่ม <b>บอร์ด</b> เหลือแถวจากบอร์ด</figcaption></figure>
+</div>
+</div>
+
+---
+
 ## กิจกรรม 1 อุ่นเครื่อง: เช็กลิสต์ระดับ 1
 
 <div class="play">
