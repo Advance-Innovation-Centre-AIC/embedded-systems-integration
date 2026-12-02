@@ -861,9 +861,12 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ## สนามของฉัน: เลือกหน้างานและภารกิจของฉัน
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่ากลุ่มของเราใช้ระบบไหนใน Scene และภารกิจของฉันคืออะไร<br><b>ทำ:</b> เลือกกลุ่มและภารกิจ 1 ข้อจากตาราง แล้วทำขั้น 1 และ 2 รันตัวอย่างของกลุ่มบน BENTO Emulator ที่ต่อ Scene และบน Eva Kit ในโหมด SIM<br><b>ผ่านเมื่อ:</b> ภาพแท็บภารกิจที่เลือก และชื่อฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่ตอบภารกิจนั้น</div>
-
-<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② ค้น <code>def on_</code> แล้วรันบน Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+<div class="cols"><div class="c40"><div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่ากลุ่มของเราใช้ระบบไหนใน Scene และภารกิจของฉันคืออะไร<br><b>ทำ:</b> เลือกกลุ่มและภารกิจ 1 ข้อจากตาราง แล้วทำขั้น 1 และ 2 รันตัวอย่างของกลุ่มบน BENTO Emulator ที่ต่อ Scene และบน Eva Kit ในโหมด SIM<br><b>ผ่านเมื่อ:</b> ภาพแท็บภารกิจที่เลือก และชื่อฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่ตอบภารกิจนั้น</div></div>
+<div>
+<div class="shot"><img src="img/course/myscene-card.webp" alt="แท็บภารกิจ การ์ดม่านแสงถูกบัง เครื่องอัดต้องหยุด บรรทัดเริ่มด้วย และหมายเหตุก่อนเริ่ม กับปุ่มเริ่ม" style="max-height:215px"></div>
+<div class="duo"><figure><img src="img/course/myscene-board.webp" alt="แผงต่อบอร์ดขึ้นบอร์ด bento-mc-mid ต่ออยู่" style="max-height:150px"></figure><figure><img src="img/course/myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที" style="max-height:150px"></figure></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ส่วนเครื่องจักรโรงงาน ① การ์ดภารกิจ: อ่านชื่อ บรรทัดเริ่มด้วย และก่อนเริ่ม ② บอร์ดจาก Emulator ขึ้นในแผงต่อบอร์ด ③ ผลหลังกดเริ่ม</div></div>
+</div></div>
 
 ---
 
