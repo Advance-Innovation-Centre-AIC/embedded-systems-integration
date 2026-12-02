@@ -873,6 +873,9 @@ words, colour = judge(V["level"], fresh)
 
 <div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② ค้น <code>def on_</code> แล้วรันบน Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 
+<div class="shot"><img src="img/course/myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อ" style="max-height:170px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ส่วนเครื่องจักรโรงงาน หน้าตาของผลที่ต้องส่ง</div>
+
 ---
 
 <!-- clip:begin -->
