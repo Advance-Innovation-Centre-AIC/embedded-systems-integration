@@ -211,14 +211,14 @@
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-3-12-%E0%B9%80%E0%B8%95%E0%B8%B4%E0%B8%A1%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94%E0%B8%AA%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88-%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%A2%E0%B8%B1%E0%B8%87%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5-%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B8%AA%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%9B%E0%B8%B1%E0%B9%8A%E0%B8%A1%E0%B9%80%E0%B8%AD%E0%B8%87">กิจกรรม 3 (1/2) เติมโค้ดสองที่ (ตัวอย่างยังไม่มี): บอร์ดสั่งปั๊มเอง</h2>
 <div class="play">
 <div>
-<p style="font-size:.72em;margin:0 0 .2em"><b>ที่ 1</b> คลิกบรรทัดว่าง 149 (เหนือ <code>def draw():</code> บรรทัด 150) แล้ววาง</p>
+<p style="font-size:.72em;margin:0 0 .2em"><b>ที่ 1</b> คลิกบรรทัดว่าง 154 (เหนือ <code>def draw():</code> บรรทัด 155) แล้ววาง</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">LOW, HIGH = <span class="hljs-number">20</span>, <span class="hljs-number">80</span>
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">auto</span>():
     <span class="hljs-keyword">if</span> V[<span class="hljs-string">&quot;level&quot;</span>] &lt;= LOW <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> V[<span class="hljs-string">&quot;cmd&quot;</span>]:
-        tapped()       <span class="hljs-comment"># สั่งเปิด</span>
+        on_first_fill()   <span class="hljs-comment"># สั่งเปิด</span>
     <span class="hljs-keyword">elif</span> V[<span class="hljs-string">&quot;level&quot;</span>] &gt;= HIGH <span class="hljs-keyword">and</span> V[<span class="hljs-string">&quot;cmd&quot;</span>]:
-        tapped()       <span class="hljs-comment"># สั่งปิด</span>
+        on_first_fill()   <span class="hljs-comment"># สั่งปิด</span>
 </code></pre>
 <p style="font-size:.72em;margin:.5em 0 .2em"><b>ที่ 2</b> ในลูปท้ายไฟล์ คลิกหน้าคำ <code>draw()</code> ที่อยู่ใต้ <code>simulate()</code> วางบรรทัดนี้ แล้วกด Enter</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">auto()  <span class="hljs-comment"># เรียกฟังก์ชัน auto() ทุก 1 วินาที</span>
@@ -227,7 +227,7 @@
 <div>
 <ol class="steps">
 <li><span>กด <b>Stop</b> ในแผง Emulator</span></li>
-<li><span>วาง <b>ที่ 1</b> บนบรรทัดว่าง 149</span></li>
+<li><span>วาง <b>ที่ 1</b> บนบรรทัดว่าง 154</span></li>
 <li><span>วาง <b>ที่ 2</b> หน้า <code>draw()</code> ใต้ <code>simulate()</code> แล้วกด Enter</span></li>
 <li><span>กด <b>Run on Emulator</b> อีกครั้ง ไม่ต้องแตะปุ่มบนจอจำลอง</span></li>
 </ol>

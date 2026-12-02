@@ -370,16 +370,16 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <div class="play">
 <div>
 
-<p style="font-size:.72em;margin:0 0 .2em"><b>ที่ 1</b> คลิกบรรทัดว่าง 149 (เหนือ <code>def draw():</code> บรรทัด 150) แล้ววาง</p>
+<p style="font-size:.72em;margin:0 0 .2em"><b>ที่ 1</b> คลิกบรรทัดว่าง 154 (เหนือ <code>def draw():</code> บรรทัด 155) แล้ววาง</p>
 
 ```python
 LOW, HIGH = 20, 80
 
 def auto():
     if V["level"] <= LOW and not V["cmd"]:
-        tapped()       # สั่งเปิด
+        on_first_fill()   # สั่งเปิด
     elif V["level"] >= HIGH and V["cmd"]:
-        tapped()       # สั่งปิด
+        on_first_fill()   # สั่งปิด
 ```
 
 <p style="font-size:.72em;margin:.5em 0 .2em"><b>ที่ 2</b> ในลูปท้ายไฟล์ คลิกหน้าคำ <code>draw()</code> ที่อยู่ใต้ <code>simulate()</code> วางบรรทัดนี้ แล้วกด Enter</p>
@@ -392,7 +392,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <div>
 <ol class="steps">
 <li><span>กด <b>Stop</b> ในแผง Emulator</span></li>
-<li><span>วาง <b>ที่ 1</b> บนบรรทัดว่าง 149</span></li>
+<li><span>วาง <b>ที่ 1</b> บนบรรทัดว่าง 154</span></li>
 <li><span>วาง <b>ที่ 2</b> หน้า <code>draw()</code> ใต้ <code>simulate()</code> แล้วกด Enter</span></li>
 <li><span>กด <b>Run on Emulator</b> อีกครั้ง ไม่ต้องแตะปุ่มบนจอจำลอง</span></li>
 </ol>

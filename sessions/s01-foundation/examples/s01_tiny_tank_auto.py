@@ -15,6 +15,8 @@ PREFIX = "tiny/"
 # โปรเจกต์แรก: ถัง T-1 กับปั๊ม P-1 (first project: tank T-1, pump P-1)
 # เกจระดับน้ำ ปุ่มเปิด/ปิดปั๊ม ไฟสถานะปั๊ม ป้าย SIM/LIVE
 # ไม่มี Modbus ในโปรเจกต์นี้: PLC_HOST, PLC_PORT ไม่ได้ใช้
+# ภารกิจของ Scene: on_first_fill() คือปุ่มเปิด/ปิดปั๊ม (the Scene mission is
+# answered by on_first_fill(), the pump button)
 import time, json, ui
 try:
     import mqtt
@@ -140,7 +142,10 @@ def simulate():              # ยังไม่มีค่าจริง: �
         V["level"] = max(0, V["level"] - 1)
 
 
-def tapped():
+def on_first_fill():
+    # Mission "Fill the tank, then stop the pump before it overflows":
+    # one tap switches the pump. Tap when the level is low (20 % or
+    # less) to start it, tap again when it is high (80 % or more).
     want = 0 if V["cmd"] else 1
     if L["live"] and L["link"]:
         L["n"] += 1
@@ -161,9 +166,9 @@ LOW, HIGH = 20, 80           # ถึง LOW หรือต่ำกว่า �
 def auto():
     # เปิดเมื่อต่ำ ปิดเมื่อสูง ระหว่างสองเส้นไม่สั่งอะไร ปั๊มจึงไม่ติดดับรัว
     if V["level"] <= LOW and not V["cmd"]:
-        tapped()             # ใช้ทางส่งคำสั่งเดิมของปุ่ม: สั่งเปิด
+        on_first_fill()      # ใช้ทางส่งคำสั่งเดิมของปุ่ม: สั่งเปิด
     elif V["level"] >= HIGH and V["cmd"]:
-        tapped()             # สั่งปิด
+        on_first_fill()      # สั่งปิด
 
 
 def draw():
@@ -193,7 +198,7 @@ while True:
         link()
     for e in ui.poll():
         if e["handle"] == btn.id() and e["type"] == "clicked":
-            tapped()
+            on_first_fill()
     listen()
     now = time.ticks_ms()
     if time.ticks_diff(now, t_draw) >= 1000:
