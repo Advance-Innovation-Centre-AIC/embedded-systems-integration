@@ -536,6 +536,14 @@ Embedded Systems Integration · คาบ 15 / 15
 
 ---
 
+## ผสมจริง + จำลอง ขั้น E: บอกกรรมการว่าอะไรจริง อะไรจำลอง
+
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> กรรมการเข้าใจว่าส่วนไหนของระบบเป็นบอร์ดจริง<br><b>ทำ:</b> เตรียม 1 ประโยคก่อนสาธิต: ค่า … มาจากบอร์ด ที่เหลือ Scene จำลอง แล้วชี้ป้าย <b>จริง</b> กับ <b>จำลอง</b> บนจอ Scene ตอนสาธิต<br><b>ผ่านเมื่อ:</b> กรรมการชี้ได้เองว่าค่าไหนมาจากบอร์ด</div>
+
+<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
+
+---
+
 ## สนามของฉัน: หลักฐานปิดเทอม
 
 <div class="cols"><div>

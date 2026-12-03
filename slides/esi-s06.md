@@ -1058,6 +1058,14 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
+## ผสมจริง + จำลอง ขั้น A: ค่าบนจอ reTerminal มาจากอุปกรณ์จำลองของ Scene
+
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> อ่านจอหน้างานโดยรู้ว่าค่าแต่ละค่ามาจากไหน<br><b>ทำ:</b> หลังจอขึ้น <b>LIVE</b> แล้ว เลือก 2 ค่าบนจอ หาแถวของแต่ละค่าในแผงข้อความ MQTT ดูคอลัมน์ <b>ที่มา</b> แล้วเขียนว่าในงานจริงค่านั้นควรมาจากบอร์ดตัวไหน<br><b>ผ่านเมื่อ:</b> ตาราง 2 แถว: ค่า · ที่มาตอนนี้ (Scene จำลอง) · บอร์ดที่จะมาแทนในงานจริง</div>
+
+<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
+
+---
+
 ## สนามของฉัน: จอของหน้างานฉันใน HMI Studio
 
 <div class="duo"><figure><img src="img/course/myscene-s06-studio.webp" alt="HMI Studio ป้ายหัวจอ ช่องข้อความ ปุ่ม Emulator" style="max-height:200px"></figure><figure><img src="img/course/myscene-s06-marks.webp" alt="ช่วงที่ HMI Studio เขียนเองใน Python" style="max-height:200px"></figure><figure><img src="img/course/myscene-s06-handler.webp" alt="on_curtain_stop อยู่นอกช่วงของ Studio" style="max-height:120px"></figure><figure><img src="img/course/myscene-s06-result.webp" alt="ภารกิจยังผ่านหลังแก้จอ" style="max-height:120px"></figure></div>

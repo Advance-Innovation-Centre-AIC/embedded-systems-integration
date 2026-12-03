@@ -1038,6 +1038,14 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 ---
 
+## ผสมจริง + จำลอง ขั้น A: ค่าจริงจาก Eva ข้างค่าจำลองของ Scene
+
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> แยกแถวที่ Eva ส่งจริงออกจากแถวที่ Scene จำลอง<br><b>ทำ:</b> ตอนงานรวมส่งค่าเข้า Scene แล้ว เปิดแผงข้อความ MQTT ฝั่งขวา <b>ที่เน้นดู</b> กด <b>+ ที่มา</b> พิมพ์ <code>บอร์ด</code> กด Enter แล้วลบชิปนั้น ทำซ้ำด้วย <code>scene</code><br><b>ผ่านเมื่อ:</b> บอกได้ว่าแถวไหนค่าจริงจาก Eva และแถวไหน Scene จำลอง</div>
+
+<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
+
+---
+
 ## สนามของฉัน: ต้นไม้ topic ของหน้างานฉัน
 
 <div class="quest"><b class="lv">หน้างานของกลุ่ม</b> อ่านได้ว่าข้อมูลของหน้างานวิ่งผ่าน topic ไหน และบอร์ดรายงานภารกิจไปที่ไหน<br><b>ทำ:</b> ทำขั้น 2 แล้วกดหยุดแผงข้อความ MQTT จด topic ของระบบกลุ่ม วาดเป็นต้นไม้ ชี้ว่า <code>on_&lt;id ของภารกิจ&gt;()</code> ใช้ค่าจาก topic ไหน และบอร์ดส่งผลไปที่ <code>&lt;คำนำหน้า&gt;gateway/status</code><br><b>ผ่านเมื่อ:</b> ภาพต้นไม้ topic ที่วงจุดที่ภารกิจใช้ และภาพแท็บภารกิจ</div>

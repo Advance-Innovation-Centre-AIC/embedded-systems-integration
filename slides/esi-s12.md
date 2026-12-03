@@ -328,7 +328,7 @@ Embedded Systems Integration · คาบ 12 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s12-ws-line.webp" alt="แผงต่อบอร์ด เลข 1 กล่อง 5 บรรทัด BROKER_PORT 6383 เลข 2 บรรทัด WebSocket ws://127.0.0.1:12583/mqtt" style="max-height:420px"></div>
+<div class="shot"><img src="img/course/s12-ws-line.webp" alt="แผงต่อบอร์ด เลข 1 กล่อง 5 บรรทัด เลข 2 ไอคอนคัดลอก เลข 4 บรรทัด WebSocket ใต้กล่อง" style="max-height:420px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 · ① กล่อง 5 บรรทัด ② บรรทัด WebSocket ใต้กล่อง · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
 </div>
 <div>
@@ -820,6 +820,14 @@ clearTimeout(S.pending.timer);
 <div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส · ทำให้อันตรายแบบนี้ แล้วดูว่าแจ้งเตือนขึ้นไหมตอนแอปอยู่เบื้องหลัง</div>
 </div>
 </div>
+
+---
+
+## ผสมจริง + จำลอง ขั้น A: แอปมือถือเห็นค่าผสม
+
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> ค่าบนแอปมีทั้งจริงและจำลอง<br><b>ทำ:</b> เปิดแอปโหมด scene เทียบค่า 2 ค่ากับแผงข้อความ MQTT ดูคอลัมน์ <b>ที่มา</b> ว่าค่าไหนจริงค่าไหนจำลอง แล้วเขียนไว้ใต้ภาพของแอป<br><b>ผ่านเมื่อ:</b> ภาพแอปพร้อมคำบรรยาย 2 ค่า: ค่า · ที่มา (จริง/จำลอง)</div>
+
+<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
 
 ---
 

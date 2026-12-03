@@ -859,6 +859,14 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 <!-- /video:ldYzbV0NDp8 -->
 
+## ผสมจริง + จำลอง ขั้น A: Emulator อ่านค่าจำลองของ Scene
+
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> เห็นว่าค่าบนจอ Smart HMI ที่ขึ้น LIVE มาจากอุปกรณ์จำลองของ Scene<br><b>ทำ:</b> ทำซ้ำวิธีกิจกรรม 1 ของคาบ 1 กับ Smart HMI ของสายตัวเอง (ตัวอย่างระดับ basic ในตารางสายของคาบ 9) วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ทับหัวไฟล์ กด <b>Run on Emulator</b> ป้ายเปลี่ยนเป็น <b>LIVE</b> แล้วเปิดแผงข้อความ MQTT ดูคอลัมน์ <b>ที่มา</b><br><b>ผ่านเมื่อ:</b> ชี้ได้ 1 ค่าบนจอที่มาจาก Scene (จำลอง) และชี้แถวของค่านั้นในแผงข้อความ MQTT ได้</div>
+
+<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
+
+---
+
 ## สนามของฉัน: เลือกหน้างานและภารกิจของฉัน
 
 <div class="cols"><div class="c40"><div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่ากลุ่มของเราใช้ระบบไหนใน Scene และภารกิจของฉันคืออะไร<br><b>ทำ:</b> เลือกกลุ่มและภารกิจ 1 ข้อจากตาราง แล้วทำขั้น 1 และ 2 รันตัวอย่างของกลุ่มบน BENTO Emulator ที่ต่อ Scene และบน Eva Kit ในโหมด SIM<br><b>ผ่านเมื่อ:</b> ภาพแท็บภารกิจที่เลือก และชื่อฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่ตอบภารกิจนั้น</div></div>

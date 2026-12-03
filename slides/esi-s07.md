@@ -917,6 +917,14 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 ---
 
+## ผสมจริง + จำลอง ขั้น B: ในจอเดียวมีทั้งค่าจริงและค่าจำลอง
+
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> เห็นสองที่มาในจอเดียว<br><b>ทำ:</b> จอ reTerminal อ่านทะเบียนจาก PLC จำลองของ Scene ทาง Modbus และรับค่าจาก Eva Kit ทาง MQTT ชี้ว่าค่าไหนมาทางไหน<br><b>ผ่านเมื่อ:</b> ชี้ได้ 1 ค่า <b>จริง</b> (จาก Eva) และ 1 ค่า <b>จำลอง</b> (PLC ของ Scene) บนจอหรือในแผงข้อความ MQTT</div>
+
+<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
+
+---
+
 ## สนามของฉัน: PLC ของหน้างานฉัน
 
 <div class="cols"><div>

@@ -826,6 +826,14 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
+## ผสมจริง + จำลอง ขั้น B: บอร์ดจริงสั่งอุปกรณ์จำลอง
+
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> เห็นว่าบอร์ดจริงสั่ง PLC จำลองได้ และ Scene เป็นคนตัดสิน<br><b>ทำ:</b> ใช้ภารกิจของกลุ่มจากสนามของฉัน (เช่น <code>auto_fill</code> ที่ reTerminal เติมถังผ่าน PLC จำลอง) เขียน 3 บรรทัด: ใครสั่ง ใครทำ ใครตัดสิน<br><b>ผ่านเมื่อ:</b> ตอบครบ 3 บรรทัด และแนบภาพภารกิจที่ขึ้น <b>ผ่าน</b></div>
+
+<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
+
+---
+
 ## สนามของฉัน: ภารกิจของกลุ่มบน reTerminal
 
 <div class="cols"><div>

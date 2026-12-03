@@ -721,6 +721,14 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 
 ---
 
+## ผสมจริง + จำลอง ขั้น C: Eva แทนเซนเซอร์ 1 ตัว
+
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> ค่าจริงจาก Eva ขึ้นแทนเซนเซอร์ 1 ตัวในระบบ ตัวอื่นยังจำลอง<br><b>ทำ:</b> ทำตามขั้น C ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> (ฟาร์มผัก ความชื้นดิน) ส่ง <code>{"soil": ค่า}</code> ไปหัวข้อ <code>farm/field/soil1</code> แล้วกด <b>ใช้ค่าจากบอร์ด</b> ที่แถว <b>ความชื้นดิน</b> กับดัก: คีย์ต้องเป็น <code>soil</code> ไม่ใช่ <code>moisture</code> ถ้าผิดอุปกรณ์ค้าง <b>รอบอร์ด</b><br><b>ผ่านเมื่อ:</b> ตัวนับขึ้น <code>จำลอง 3 · รอบอร์ด 0 · รับจากบอร์ดแล้ว 1</code> และเกจขึ้น <b>จริง</b> (ภาพถ่ายส่งโค้ช) สายอื่นเลือกเซนเซอร์ที่จดไว้ในคาบ 3 และถามโค้ชหาคีย์ของระบบ</div>
+
+<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
+
+---
+
 ## สนามของฉัน: ยืนยัน N รอบ แล้วภารกิจยังผ่านไหม
 
 <div class="cols"><div>

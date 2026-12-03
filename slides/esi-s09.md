@@ -854,6 +854,14 @@ def send():           # ส่งสถานะไป Scene
 
 ---
 
+## ผสมจริง + จำลอง ขั้น A: บอร์ดจริงอ่านเซนเซอร์จำลอง
+
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> reTerminal จริงอ่านค่าจากอุปกรณ์จำลองของ Scene<br><b>ทำ:</b> ฟาร์มผัก: ตัวอย่าง <code>hmi-farm-scene-basic</code> ฟังหัวข้อ <code>farm/field/soil1</code> ค่าอยู่ใต้คีย์ <code>soil</code> สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าค่าดิน (หรือค่าของสายตัวเอง) บนจอ reTerminal มาจากหัวข้อไหน และเป็นของ <b>จำลอง</b></div>
+
+<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
+
+---
+
 ## สนามของฉัน: ภารกิจของกลุ่มบนบอร์ดจริงครั้งแรก
 
 <div class="cols"><div>
