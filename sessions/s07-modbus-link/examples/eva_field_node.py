@@ -102,6 +102,7 @@ def ip_ok():
 
 # ---- โบรกเกอร์ห้องเรียน: พิมพ์ชื่อผู้ใช้กับรหัสผ่านบนจอ ----
 CRED = {"user": CLASS_USER, "pw": CLASS_PASSWORD}
+LOGIN_FAIL = "ต่อไม่ได้ รหัสผิดหรือไม่มีสิทธิ์ รันใหม่"   # ไม่เกิน 126 ไบต์ (ขีดจำกัด .text()) รหัสผิด ถูกเปลี่ยน หรือไม่มีสิทธิ์ แล้วรันใหม่เพื่อพิมพ์อีกครั้ง ไม่ลองซ้ำเอง
 
 
 def ask_login():
@@ -182,8 +183,8 @@ def link():
         lbl_note.text("BROKER ว่าง = SIM ไม่ส่งจริง")
         return
     if USE_CLASS_BROKER and not CRED["pw"]:
-        show_link("SIM")
-        lbl_note.text("ไม่มีรหัสผ่าน: รันโปรแกรมใหม่แล้วพิมพ์บนจอ")
+        show_link("LOST")
+        lbl_note.text(LOGIN_FAIL)
         return
     if wifi is not None and not wifi.is_connected():
         # บนบอร์ดจริงให้ต่อ Wi-Fi ที่การ์ด Wi-Fi Setting ก่อน ส่วนใน BENTO Emulator
@@ -210,10 +211,16 @@ def link():
         else:
             show_link("LOST")
             lbl_note.text("broker ปฏิเสธ ตรวจพอร์ตและ client id")
+            if USE_CLASS_BROKER:
+                CRED["pw"] = ""      # รหัสผิด: ไม่ลองซ้ำ ให้พิมพ์ใหม่
+                lbl_note.text(LOGIN_FAIL)
     except OSError:
         L["on"] = False
         show_link("LOST")
         lbl_note.text("ต่อ broker ไม่ได้ จะลองใหม่ใน 10 วินาที")
+        if USE_CLASS_BROKER:
+            CRED["pw"] = ""
+            lbl_note.text(LOGIN_FAIL)
 
 
 def listen():

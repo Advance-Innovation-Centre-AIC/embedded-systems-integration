@@ -92,6 +92,7 @@ def sy(v):                   # y บนกริด 398 เป็น y บนจ
 
 # ---- โบรกเกอร์ห้องเรียน: พิมพ์ชื่อผู้ใช้กับรหัสผ่านบนจอ ----
 CRED = {"user": CLASS_USER, "pw": CLASS_PASSWORD}
+LOGIN_FAIL = "ต่อไม่ได้ รหัสผิดหรือไม่มีสิทธิ์ รันใหม่"   # ไม่เกิน 126 ไบต์ (ขีดจำกัด .text()) รหัสผิด ถูกเปลี่ยน หรือไม่มีสิทธิ์ แล้วรันใหม่เพื่อพิมพ์อีกครั้ง ไม่ลองซ้ำเอง
 
 
 def ask_login():
@@ -161,7 +162,7 @@ def link():
     if mqtt is None or not BROKER:
         return
     if USE_CLASS_BROKER and not CRED["pw"]:
-        note.text("ไม่มีรหัสผ่าน: รันใหม่แล้วพิมพ์บนจอ")
+        note.text(LOGIN_FAIL)
         return
     try:
         if USE_CLASS_BROKER:
@@ -173,8 +174,14 @@ def link():
             CRED["pw"] = ""      # ล้างรหัสออกจากหน่วยความจำหลังต่อติด
             mqtt.subscribe(T_FIELD)
             note.text("ต่อ broker แล้ว รอ " + EVA)
+        elif USE_CLASS_BROKER:
+            CRED["pw"] = ""      # รหัสผิด: ไม่ลองซ้ำ ให้พิมพ์ใหม่
+            note.text(LOGIN_FAIL)
     except OSError:          # ต่อ broker ไม่ได้: SIM ต่อไป
         L["link"] = False
+        if USE_CLASS_BROKER:
+            CRED["pw"] = ""
+            note.text(LOGIN_FAIL)
 
 
 def check_link():            # ทุก 1 วินาที: ยังต่ออยู่ไหม
