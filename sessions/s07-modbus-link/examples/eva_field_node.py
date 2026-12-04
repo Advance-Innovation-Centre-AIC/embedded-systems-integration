@@ -39,6 +39,16 @@ SEND_MS = 2000               # ส่งห่าง broker สาธารณ�
 RETRY_MS = 10000             # ต่อไม่ได้: ลองใหม่ทุก 10 วินาที
 ACK_LED = 2                  # ไฟบนบอร์ดที่ติดเมื่อจอหน้างานรับทราบ
 ACK_SHOW_MS = 3000           # ไฟรับทราบติดนานเท่าไร
+# ---- โบรกเกอร์ห้องเรียน (ทางเลือก ดู tracks/CLASS_BROKER_th.md) ----
+# True = ใช้ broker.bentoedge.com พอร์ต 1884 กับ topic ในพื้นที่ของเรา
+# ยังไม่ได้ทดสอบบนบอร์ดนี้ (รอรอบทดสอบบอร์ด) ใช้ False ไปก่อนถ้าไม่แน่ใจ
+USE_CLASS_BROKER = False
+CLASS_USER = "51445964-<รหัสผู้เรียน>"   # พิมพ์เล็ก ใช้รหัสของตัวเอง
+CLASS_PASSWORD = ""          # ใส่ตอนทดสอบเท่านั้น ห้าม commit ห้ามส่งให้ใคร ส่งลงบอร์ดแล้วต้องส่งโปรแกรมที่ไม่มีรหัสทับก่อนคืนบอร์ด
+if USE_CLASS_BROKER:
+    BROKER = "broker.bentoedge.com"
+    BROKER_PORT = 1884
+    PREFIX = "bento/" + CLASS_USER + "/"
 
 DEVICE = "eva-" + DESK
 CLIENT = "bento-esi-" + DEVICE  # client id ต้องไม่ซ้ำใคร (ไม่เกิน 23 ไบต์)
@@ -128,6 +138,10 @@ def link():
         show_link("SIM")
         lbl_note.text("BROKER ว่าง = SIM ไม่ส่งจริง")
         return
+    if USE_CLASS_BROKER and not CLASS_PASSWORD:
+        show_link("SIM")
+        lbl_note.text("ใส่ CLASS_PASSWORD ก่อน (อย่าบันทึกลง GitHub)")
+        return
     if wifi is not None and not wifi.is_connected():
         # บนบอร์ดจริงให้ต่อ Wi-Fi ที่การ์ด Wi-Fi Setting ก่อน ส่วนใน BENTO Emulator
         # จะรายงานว่าไม่มี Wi-Fi แต่ยังต่อ broker ได้ จึงลองต่อต่อไป ถ้าไม่ได้จะลองใหม่เอง
@@ -139,7 +153,11 @@ def link():
     lbl_note.text("กำลังต่อ " + BROKER)
     ui.poll()
     try:
-        ok = mqtt.connect(BROKER, port=BROKER_PORT, client_id=CLIENT)
+        if USE_CLASS_BROKER:
+            ok = mqtt.connect(BROKER, port=BROKER_PORT, client_id=CLIENT,
+                              username=CLASS_USER, password=CLASS_PASSWORD)
+        else:
+            ok = mqtt.connect(BROKER, port=BROKER_PORT, client_id=CLIENT)
         L["on"] = bool(ok) and mqtt.is_connected()
         if L["on"]:
             mqtt.subscribe(T_ACK)

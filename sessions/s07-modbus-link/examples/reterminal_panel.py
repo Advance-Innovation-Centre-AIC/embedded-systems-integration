@@ -30,6 +30,16 @@ DESK = "00"                  # เลขโต๊ะของ Eva Kit ที่�
 LOW, HIGH = 20, 80           # ต่ำกว่า LOW หรือสูงกว่า HIGH = เตือน
 STALE_MS = 6000              # ไม่มีค่าใหม่นานเท่านี้ = ข้อมูลขาด
 RETRY_MS = 10000             # ต่อไม่ได้: ลองใหม่ทุก 10 วินาที
+# ---- โบรกเกอร์ห้องเรียน (ทางเลือก ดู tracks/CLASS_BROKER_th.md) ----
+# True = ใช้ broker.bentoedge.com พอร์ต 1884 กับ topic ในพื้นที่ของเรา
+# ยังไม่ได้ทดสอบบนบอร์ดนี้ (รอรอบทดสอบบอร์ด) ใช้ False ไปก่อนถ้าไม่แน่ใจ
+USE_CLASS_BROKER = False
+CLASS_USER = "51445964-<รหัสผู้เรียน>"   # พิมพ์เล็ก ใช้รหัสของตัวเอง
+CLASS_PASSWORD = ""          # ใส่ตอนทดสอบเท่านั้น ห้าม commit ห้ามส่งให้ใคร ส่งลงบอร์ดแล้วต้องส่งโปรแกรมที่ไม่มีรหัสทับก่อนคืนบอร์ด
+if USE_CLASS_BROKER:
+    BROKER = "broker.bentoedge.com"
+    BROKER_PORT = 1884
+    PREFIX = "bento/" + CLASS_USER + "/"
 
 EVA = "eva-" + DESK
 CLIENT = "bento-esi-ret-" + DESK   # client id ต้องไม่ซ้ำใครในห้อง (ไม่เกิน 23 ไบต์)
@@ -106,8 +116,15 @@ L = {"link": False, "live": False, "acks": 0}
 def link():
     if mqtt is None or not BROKER:
         return
+    if USE_CLASS_BROKER and not CLASS_PASSWORD:
+        note.text("ใส่ CLASS_PASSWORD ก่อน")
+        return
     try:
-        L["link"] = mqtt.connect(BROKER, BROKER_PORT, client_id=CLIENT)
+        if USE_CLASS_BROKER:
+            L["link"] = mqtt.connect(BROKER, BROKER_PORT, client_id=CLIENT,
+                                     username=CLASS_USER, password=CLASS_PASSWORD)
+        else:
+            L["link"] = mqtt.connect(BROKER, BROKER_PORT, client_id=CLIENT)
         if L["link"]:
             mqtt.subscribe(T_FIELD)
             note.text("ต่อ broker แล้ว รอ " + EVA)
