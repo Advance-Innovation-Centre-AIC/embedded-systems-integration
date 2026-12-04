@@ -45,6 +45,57 @@ try:
     import mqtt
 except ImportError:          # บอร์ดนี้ไม่มี MQTT: ค่าจากบอร์ดอย่างเดียว
     mqtt = None
+
+# ---- โบรกเกอร์ห้องเรียน (ทางเลือกของคาบนี้ ดู tracks/CLASS_BROKER_th.md) ----
+# False = จับคู่กับ Scene ตามเดิม (SCENE_IP) · True = ต่อ broker.bentoedge.com ด้วย TLS พอร์ต 8886
+# ชื่อผู้ใช้กับรหัสผ่านจาก /me พิมพ์บนจอตอนรัน ไม่เก็บลงไฟล์ และล้างรหัสออกจากหน่วยความจำหลังต่อติด
+# บรรทัดต่อ TLS ทดสอบบน Eva Kit จริงแล้ว ไฟล์นี้ทั้งไฟล์ยังไม่ได้ทดสอบ ต้องเฟิร์มแวร์ Eva Kit 1.13.4 ขึ้นไป
+USE_CLASS_BROKER = False
+# ใช้เฉพาะเมื่อพิมพ์บนจอไม่ได้ ถ้าใส่ทั้งสองค่าไว้ โปรแกรมข้ามฟอร์ม ถ้าพิมพ์บนจอได้ปล่อยว่างไว้
+# คำเตือน: ถ้าพิมพ์รหัสลงในไฟล์ ห้าม commit ห้ามส่งหรือแชร์ไฟล์ และต้องลบรหัสออกเมื่อเลิกคลาส
+CLASS_USER = ""              # ชื่อผู้ใช้ตามที่หน้า /me แสดง (พิมพ์เล็ก)
+CLASS_PASSWORD = ""
+CRED = {"user": CLASS_USER, "pw": CLASS_PASSWORD}
+LOGIN_FAIL = "ต่อไม่ได้ รหัสผิดหรือไม่มีสิทธิ์ รันใหม่"   # ไม่เกิน 126 ไบต์ (ขีดจำกัด .text()) ลองครั้งเดียวต่อหนึ่งรหัสที่พิมพ์
+
+
+def ask_login():
+    """ฟอร์มสองช่อง แป้นพิมพ์เดียว ไม่พิมพ์รหัสลงคอนโซล"""
+    if CRED["pw"] or not (hasattr(ui, "Keyboard") and hasattr(ui, "Textarea")):
+        return               # ใส่ค่าคงที่ไว้แล้ว หรือไม่มีแป้นพิมพ์: ใช้ค่าคงที่ข้างบน (ดูคำเตือน)
+    ui.screen()
+    ui.Label("บัญชีโบรกเกอร์ห้องเรียน", x=24, y=8, color=0xE8EAED, value=28)
+    ui.Label("ชื่อผู้ใช้", x=24, y=48, color=0x9AA3AF, value=20)
+    ta_user = ui.Textarea(text="", x=24, y=72, w=328, h=88, color=0xE8EAED)
+    ui.Label("รหัสผ่าน", x=384, y=48, color=0x9AA3AF, value=20)
+    ta_pw = ui.Textarea(text="", x=384, y=72, w=304, h=88, color=0xE8EAED)
+    ta_pw.prop(ui.PROP_PASSWORD, 1)      # โหมดดาว
+    ta_user.listen("focused")
+    ta_pw.listen("focused")
+    kb = ui.Keyboard(x=24, y=176, w=440, h=192, color=0xE8EAED)
+    kb.bind(ta_user)
+    kb.listen("ready", "cancel")
+    go = ui.Button("เชื่อมต่อ", x=496, y=280, w=192, h=88, color=0x30A46C, value=24)
+    fields = {ta_user.id(): ta_user, ta_pw.id(): ta_pw}
+    while True:
+        for ev in ui.poll():
+            if ev["type"] == "focused" and ev["handle"] in fields:
+                kb.bind(fields[ev["handle"]])
+            elif ev["type"] == "clicked" and ev["handle"] == go.id():
+                user = ta_user.text().strip().lower()
+                pw = ta_pw.text().strip()
+                if user and pw:
+                    CRED["user"] = user
+                    CRED["pw"] = pw
+                    return
+        time.sleep_ms(50)
+
+
+if USE_CLASS_BROKER:
+    ask_login()
+    BROKER = "broker.bentoedge.com"
+    BROKER_PORT = 8886
+    PREFIX = "bento/" + CRED["user"] + "/elder/"   # หัวข้อเต็ม bento/<ชื่อผู้ใช้>/elder/dev/<ชื่อบอร์ด>/...
 if not BROKER:  # SCENE_IP ว่าง: ไม่ต่อ (IP ที่ไม่มีอยู่ทำบอร์ดค้าง)
     print("ตั้งค่า SCENE_IP ก่อน / Set SCENE_IP first")
 
@@ -206,20 +257,31 @@ def link():  # ต่อ broker (ไม่ติด: ลองใหม่ทุ
     show(link_lbl, "link", "...ต่อ " + BROKER)  # connect บล็อกได้
     try:
         # จับคู่แล้ว: บอร์ดเข้าระบบด้วยชื่อที่จับคู่ และหัวข้อใช้ชื่อนั้น
-        p = hasattr(mqtt, "paired") and mqtt.paired()
-        link_id = None if p else CLIENT
-        if p and type(p) is dict and p.get("device_id"):
-            L["who"] = p["device_id"]
-            make_topics(L["who"])
-            show(head, "head", "อุปกรณ์หน้างาน " + L["who"])   # หัวจอบอกชื่อที่จับคู่จริง
-            show(topic_lbl, "topic", T["tele"])
-        # จับคู่ตอน Scene เปิด TLS: tls_port ไม่ใช่ 0 ต้องต่อ TLS เสมอ
-        # (ต้องใช้ Eva Kit 1.13.2 ขึ้นไป Scene 0.6.7 ไม่รับรุ่นเก่ากว่าที่จับคู่ตอนโหมด TLS ของโบรกเกอร์เปิด)
-        # (ใช้ host พอร์ต และ CA จากที่จับคู่ ห้ามส่งรหัสทางพอร์ตธรรมดา)
-        if type(p) is dict and p.get("tls_port"):
-            L["on"] = mqtt.connect(tls=True)
+        if USE_CLASS_BROKER:
+            if not CRED["pw"]:       # ลองแล้วหรือหลุดแล้ว: ไม่ลองซ้ำเอง ให้รันใหม่แล้วพิมพ์อีกครั้ง
+                show(note, "note", LOGIN_FAIL)
+                return
+            # รูปแบบที่ทดสอบแล้ว: tls เป็นคีย์เวิร์ดอย่างเดียว (ทางสำรองพอร์ต 1884: BROKER_PORT = 1884 และลบ tls=True)
+            L["on"] = mqtt.connect(broker=BROKER, port=BROKER_PORT,
+                                   username=CRED["user"], password=CRED["pw"], tls=True)
+            CRED["pw"] = ""          # ล้างรหัสออกจากหน่วยความจำ
+            if not L["on"]:
+                show(note, "note", LOGIN_FAIL)
         else:
-            L["on"] = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)
+            p = hasattr(mqtt, "paired") and mqtt.paired()
+            link_id = None if p else CLIENT
+            if p and type(p) is dict and p.get("device_id"):
+                L["who"] = p["device_id"]
+                make_topics(L["who"])
+                show(head, "head", "อุปกรณ์หน้างาน " + L["who"])   # หัวจอบอกชื่อที่จับคู่จริง
+                show(topic_lbl, "topic", T["tele"])
+            # จับคู่ตอน Scene เปิด TLS: tls_port ไม่ใช่ 0 ต้องต่อ TLS เสมอ
+            # (ต้องใช้ Eva Kit 1.13.2 ขึ้นไป Scene 0.6.7 ไม่รับรุ่นเก่ากว่าที่จับคู่ตอนโหมด TLS ของโบรกเกอร์เปิด)
+            # (ใช้ host พอร์ต และ CA จากที่จับคู่ ห้ามส่งรหัสทางพอร์ตธรรมดา)
+            if type(p) is dict and p.get("tls_port"):
+                L["on"] = mqtt.connect(tls=True)
+            else:
+                L["on"] = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)
         if L["on"]:
             mqtt.subscribe(T["cmd"])   # หัวข้อเดียว ไม่ใช้ wildcard
             listen()
@@ -228,6 +290,9 @@ def link():  # ต่อ broker (ไม่ติด: ลองใหม่ทุ
     except OSError:          # ไม่มี Wi-Fi หรือ broker ไม่ตอบ
         L["on"] = False
         L["live"] = False
+        if USE_CLASS_BROKER:
+            CRED["pw"] = ""      # ลองครั้งเดียวต่อหนึ่งรหัส
+            show(note, "note", LOGIN_FAIL)
     except ValueError:       # tls=True ใช้ได้เฉพาะกับ Scene ที่จับคู่ไว้
         L["on"] = False
         L["live"] = False
