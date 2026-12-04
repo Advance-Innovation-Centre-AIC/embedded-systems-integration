@@ -310,10 +310,10 @@ Embedded Systems Integration · คาบ 14 / 15
 <div>
 <ol class="steps">
 <li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
-<li><span>ไฟล์ต่อ broker ตัวอย่าง <code>192.168.1.50</code> (บรรทัด 23) ไม่ใช่ Scene ของเรา <b>สายตอนนี้</b> จึงขึ้น offline ดู <b>ครั้งถัดไปรออีก (ms)</b> และ <b>ลองมาแล้ว (ครั้ง)</b></span></li>
+<li><span>ชื่อผู้ใช้กับรหัสผ่านบรรทัด 26–27 ยังเป็นตัวยึด broker จึงปฏิเสธ <b>สายตอนนี้</b> จึงขึ้น offline ดู <b>ครั้งถัดไปรออีก (ms)</b> และ <b>ลองมาแล้ว (ครั้ง)</b></span></li>
 <li><span>อ่านกราฟล่าง: ขั้นบันไดคือระยะที่นัดไว้ 2 → 4 → 8 → 16 → 32 → 60 วินาที</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> 2000 → 4000 → 8000 … ไต่ขึ้นเองโดยไม่ต้องปิดอะไร · ในโค้ด บรรทัด 167 คือจุดคูณสอง บรรทัด 160 (ใต้ <code>if online:</code>) คือจุดรีเซ็ตเมื่อต่อได้</div>
+<div class="see"><b>ควรเห็น</b> 2000 → 4000 → 8000 … ไต่ขึ้นเองโดยไม่ต้องปิดอะไร · ในโค้ด บรรทัด 176 คือจุดคูณสอง บรรทัด 169 (ใต้ <code>if online:</code>) คือจุดรีเซ็ตเมื่อต่อได้</div>
 </div>
 </div>
 
@@ -397,7 +397,7 @@ Embedded Systems Integration · คาบ 14 / 15
 <ol class="steps">
 <li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline" target="_blank"><code>aiot-s12-05-hmi-survives-offline</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>ลากสไลเดอร์ <b>ลากเพื่อเปลี่ยนค่า</b> ดูเลข <b>ค่าที่กำลังเฝ้าดู</b> และเส้นฟ้าเปลี่ยนตามทันที</span></li>
-<li><span>ไฟล์ต่อ broker ตัวอย่าง <code>192.168.1.50</code> (บรรทัด 31) ไม่ใช่ Scene ของเรา จึงเหมือนเน็ตหลุดตั้งแต่เริ่ม ดู <b>net: offline</b> และ <b>ส่งไม่ออก</b></span></li>
+<li><span>ชื่อผู้ใช้กับรหัสผ่านบรรทัด 31–32 ยังเป็นตัวยึด broker จึงปฏิเสธ จึงเหมือนเน็ตหลุดตั้งแต่เริ่ม ดู <b>net: offline</b> และ <b>ส่งไม่ออก</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอไม่ค้างเลยแม้ส่งไม่ออก ตัวนับส่งไม่ออกไต่ขึ้นทุก 3 วินาที เส้นเขียว (ส่งออกจริง) อยู่ที่พื้น · คนหน้างานรู้ทั้ง "ค่าเท่าไร" และ "ออกไปแล้วหรือยัง"</div>
 </div>
@@ -512,8 +512,8 @@ Embedded Systems Integration · คาบ 14 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>รันตัวอย่างบน Emulator ไฟล์ต่อ broker ตัวอย่าง <code>192.168.1.50</code> จึงขึ้น offline เอง ดู 2000 → 4000 → 8000</span></li>
-<li><span>หาจุดคูณสอง (บรรทัด 167) และจุดรีเซ็ตใต้ <code>if online:</code> (บรรทัด 160)</span></li>
+<li><span>รันตัวอย่างบน Emulator โดยปล่อยบัญชีเป็นตัวยึด จึงขึ้น offline เอง ดู 2000 → 4000 → 8000</span></li>
+<li><span>หาจุดคูณสอง (บรรทัด 176) และจุดรีเซ็ตใต้ <code>if online:</code> (บรรทัด 169)</span></li>
 <li><span>ย้ายแนวคิดนี้เข้า Eva Kit ของ MVP เรา</span></li>
 <li><span>ตั้งเพดานเองพร้อมเหตุผล: ผู้ใช้เรารอได้นานแค่ไหน</span></li>
 </ol>

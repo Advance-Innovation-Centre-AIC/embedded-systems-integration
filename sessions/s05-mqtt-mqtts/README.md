@@ -58,7 +58,7 @@
 ### กติกาความลับ (ทุกกิจกรรมวันนี้)
 
 - **รหัส Wi-Fi** ใส่ได้ที่การ์ด Wi-Fi Setting บนบอร์ด หรือพิมพ์ในสำเนาโปรแกรมใน IDE ก่อนกด Program to Device ห้ามอยู่ในไฟล์ที่ commit, คลิป, ภาพหน้าจอ และแชตกลุ่ม
-- **รหัสผ่านของ broker (`/me`)** ใส่ได้ในสำเนาโปรแกรมบน IDE ก่อนกด Program to Device เท่านั้น ห้ามอยู่ในไฟล์ที่ commit, คลิป, ภาพหน้าจอ และแชตกลุ่ม ก่อนอัดคลิปหรือแชร์โค้ดต้องแก้กลับเป็น `"<รหัสผ่านของฉัน>"` และก่อนคืนบอร์ด ส่งโปรแกรมที่ไม่มีรหัสผ่านลงบอร์ดทับ
+- **รหัสผ่านของ broker (`/me`)** ใส่ได้ในสำเนาโปรแกรมบน IDE ก่อนกด Program to Device เท่านั้น ห้ามอยู่ในไฟล์ที่ commit, คลิป, ภาพหน้าจอ และแชตกลุ่ม ก่อนอัดคลิปหรือแชร์โค้ดต้องแก้กลับเป็นข้อความตัวยึดเดิมของไฟล์ (ตัวอย่างใน IDE ใช้ `PASSWORD = "รหัสผ่านจากบัตรหรือหน้า /me"`) และก่อนคืนบอร์ด ส่งโปรแกรมที่ไม่มีรหัสผ่านลงบอร์ดทับ
 - **รหัสลับของ Scene และรหัสจับคู่** ใส่ได้ที่หน้าต่าง Scene และ TERMINAL ของ IDE (`mqtt.pair`) ห้ามอยู่ที่เดียวกับข้างบน
 - แก้ `WIFI_PASS = "<รหัสผ่านของห้องเรียน>"` ในสำเนาบน IDE ได้ แต่ก่อนอัดคลิปหรือแชร์โค้ด ต้องเปลี่ยนกลับเป็นตัวยึดเดิมทุกครั้ง
 
@@ -112,31 +112,31 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 ### กิจกรรม 3 ส่งขึ้น broker.bentoedge.com: publish
 - **เป้า:** ค่าจากบอร์ดตัวเองไปขึ้นที่ตัวรับของเรา ผ่านพอร์ตเข้ารหัส ด้วย topic ที่ออกแบบไว้ แล้วส่งสำเนาให้โค้ชเห็นบนจอรวม
 - **ทำ:**
-  1) เปิดตัวรับค้างไว้**ก่อน**ส่งลงบอร์ด: MQTT Explorer ต่อ `broker.bentoedge.com` พอร์ต `8886` เปิด Encryption (tls) และตรวจใบรับรอง ชื่อผู้ใช้ `<ชื่อผู้ใช้>` รหัสผ่านที่ขอจาก `/me` แล้ว subscribe `bento/<ชื่อผู้ใช้>/eva-<เลขโต๊ะ>/#` หรือพิมพ์ใน Terminal (โต๊ะ 07 ตั้งไฟล์ค่าต่อตาม [ค่าที่ต้องใช้](../../tracks/CLASS_BROKER_th.md) ข้อ 5 ก่อน รหัสผ่านอยู่ในไฟล์นั้น ไม่อยู่ในบรรทัดคำสั่ง)
+  1) เปิดตัวรับค้างไว้**ก่อน**ส่งลงบอร์ด: MQTT Explorer ต่อ `broker.bentoedge.com` พอร์ต `8886` เปิด Encryption (tls) และตรวจใบรับรอง ชื่อผู้ใช้ `<ชื่อผู้ใช้>` รหัสผ่านที่ขอจาก `/me` แล้ว subscribe `bento/<ชื่อผู้ใช้>/#` หรือพิมพ์ใน Terminal (ตั้งไฟล์ค่าต่อตาม [ค่าที่ต้องใช้](../../tracks/CLASS_BROKER_th.md) ข้อ 5 ก่อน รหัสผ่านอยู่ในไฟล์นั้น ไม่อยู่ในบรรทัดคำสั่ง)
      ```
-     XDG_CONFIG_HOME=~/.config/bento-class mosquitto_sub -t "bento/<ชื่อผู้ใช้>/eva-07/#" -v
+     XDG_CONFIG_HOME=~/.config/bento-class mosquitto_sub -t "bento/<ชื่อผู้ใช้>/#" -v
      ```
-  2) เปิด [`aiot-s10-03-connect-and-publish`](https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish) แก้บรรทัด 17–18 `WIFI_SSID` `WIFI_PASS` ของห้อง, บรรทัด 19 `BROKER = "broker.bentoedge.com"`, บรรทัด 20 `DEVICE_ID = "bento-esi-eva-<เลขโต๊ะ>"`, บรรทัด 21 `MQTT_USER = "<ชื่อผู้ใช้>"`, บรรทัด 22 `MQTT_PASS` เป็นรหัสผ่านที่ขอจาก `/me` และบรรทัด 23 `TOPIC = "bento/<ชื่อผู้ใช้>/eva-<เลขโต๊ะ>/telemetry"`
-  3) บรรทัด 93 เปลี่ยน `port=1883` เป็น `port=8886` และบรรทัด 94 หน้า `keepalive=60)` เติม `tls=True, ` ให้เป็น `username=MQTT_USER, password=MQTT_PASS, tls=True, keepalive=60)` (`tls` ต้องเขียนเป็นคีย์เวิร์ด)
+  2) เปิด [`aiot-s10-03-connect-and-publish`](https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish) แล้วแก้ 4 บรรทัดบนสุดของค่าตั้ง: บรรทัด 18 `USERNAME` เป็น `<ชื่อผู้ใช้>` (จาก `/me` พิมพ์เล็กทั้งหมด) บรรทัด 19 `PASSWORD` เป็นรหัสผ่านที่ขอจาก `/me` บรรทัด 22 `WIFI_SSID` และบรรทัด 23 `WIFI_PASS` เป็นของห้อง ส่วน `BROKER = "broker.bentoedge.com"` (บรรทัด 24) `PORT = 8886` (บรรทัด 25) และ client id (`<ชื่อผู้ใช้>-board`) ตั้งให้แล้ว topic บรรทัด 26 คือ `bento/<ชื่อผู้ใช้>/telemetry` ไม่ต้องแก้
+  3) ไฟล์ต่อด้วยพอร์ต `8886` และ `tls=True` (บรรทัด 96) อยู่แล้ว **TLS** คือการใส่กุญแจให้ข้อมูลระหว่างบอร์ดกับ broker ใครดักสายก็อ่านไม่ออก ไม่ต้องแก้อะไรเพิ่ม
   4) กด **Program to Device** ป้าย WiFi, broker และ publish ต้องเขียวตามลำดับ แล้วนับข้อความที่ตัวรับ
-  5) ส่งสำเนาให้โค้ช: เปลี่ยนบรรทัด 23 เป็น `TOPIC = "class/<รหัสรุ่น>/<ชื่อผู้ใช้>/eva-<เลขโต๊ะ>/telemetry"` (พื้นที่กลางของห้อง) แล้วกด **Program to Device** อีกรอบเมื่อโค้ชบอก ตัวรับที่ subscribe `class/<รหัสรุ่น>/#` เห็นของตัวเองเช่นกัน
-  6) เสร็จแล้วแก้บรรทัด 18 กลับเป็น `"<รหัสผ่านของห้องเรียน>"` และบรรทัด 22 กลับเป็น `"<รหัสผ่านของฉัน>"` ทันที
-- **ผ่านเมื่อ:** ตัวรับของเราเห็นครบ 10 ข้อความใน topic ของตัวเอง ค่า `count` เรียง 1 ถึง 10 ไม่ข้าม และ `id` ตรงกับชื่ออุปกรณ์ จากนั้นโค้ชเห็นข้อความของเราบนจอรวมใต้ `class/<รหัสรุ่น>/<ชื่อผู้ใช้>/`
-- **ติดขัด:** ป้าย broker เป็นสีแดง แปลว่าชื่อผู้ใช้หรือรหัสผ่านผิด สะกดชื่อ broker ผิด หรือ Wi-Fi ของห้องปิดพอร์ต `8886` (จอบอกให้ตรวจพอร์ต 1883 ข้ามได้ เราใช้ `8886`) ถามโค้ช อย่ากดต่อซ้ำถี่ ๆ ต่อได้แต่ตัวรับเงียบ แปลว่า topic อยู่นอกพื้นที่ broker ทิ้งเงียบ ๆ ให้เทียบ topic ทีละชั้นกับชื่อผู้ใช้ของเรา
+  5) ส่งสำเนาให้โค้ช: เปลี่ยนบรรทัด 26 เป็น `TOPIC = "class/<รหัสรุ่น>/" + USERNAME + "/telemetry"` (พื้นที่กลางของห้อง `<รหัสรุ่น>` อ่านจาก `/me`) แล้วกด **Program to Device** อีกรอบเมื่อโค้ชบอก ตัวรับที่ subscribe `class/<รหัสรุ่น>/#` เห็นของตัวเองเช่นกัน
+  6) เสร็จแล้วแก้บรรทัด 19 `PASSWORD` และบรรทัด 23 `WIFI_PASS` กลับเป็นข้อความตัวยึดเดิม `"รหัสผ่านจากบัตรหรือหน้า /me"` และ `"<รหัสผ่านของห้องเรียน>"` ทันที
+- **ผ่านเมื่อ:** ตัวรับของเราเห็นครบ 10 ข้อความใน topic ของตัวเอง ค่า `count` เรียง 1 ถึง 10 ไม่ข้าม และ `id` ตรงกับชื่อผู้ใช้ของเรา จากนั้นโค้ชเห็นข้อความของเราบนจอรวมใต้ `class/<รหัสรุ่น>/<ชื่อผู้ใช้>/`
+- **ติดขัด:** ป้าย broker เป็นสีแดงและจอขึ้น "ปฏิเสธ" กับ "ตรวจชื่อผู้ใช้กับรหัสผ่านที่หน้า /me" แปลว่าชื่อผู้ใช้หรือรหัสผ่านผิด (หรือยังเป็นตัวยึดเดิม) หรือ Wi-Fi ของห้องปิดพอร์ต `8886` ถามโค้ช อย่ากดต่อซ้ำถี่ ๆ ต่อได้แต่ตัวรับเงียบ แปลว่า topic อยู่นอกพื้นที่ broker ทิ้งเงียบ ๆ ให้เทียบ topic ทีละชั้นกับชื่อผู้ใช้ของเรา
 
 ### กิจกรรม 4 รับคำสั่งกลับ และส่งแล้วไม่ได้แปลว่าถึง
 - **เป้า:** subscribe รับคำสั่งจากข้างนอกมาทำตาม และนับให้เห็นว่า `publish()` คืน True แต่ข้อความอาจไม่ถึง
 - **ทำ:**
-  1) เปิด [`aiot-s10-04-subscribe-command`](https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command) แก้บรรทัด 19–20 `WIFI_SSID` `WIFI_PASS` ของห้อง, บรรทัด 21 `BROKER = "broker.bentoedge.com"`, บรรทัด 22 `DEVICE_ID = "bento-esi-eva-<เลขโต๊ะ>"` และบรรทัด 25 `TOPIC_CMD = "bento/<ชื่อผู้ใช้>/eva-<เลขโต๊ะ>/command"` แล้วแก้ท่อนท้ายของบรรทัด 92 (หลัง `else`) จาก `mqtt.connect(BROKER, port=1883, client_id=CLIENT_ID)` เป็น `mqtt.connect(BROKER, port=8886, client_id=CLIENT_ID, username="<ชื่อผู้ใช้>", password="<รหัสผ่านของฉัน>", tls=True)` (ใส่รหัสผ่านจริงแทนตัวยึดเฉพาะตอนกดส่งลงบอร์ด) กด **Program to Device** รอไฟ MQTT มุมขวาบนเป็นสีเขียว
-  2) ส่ง `{"cmd":"count"}` 3 ครั้ง `{"cmd":"beep"}` 1 ครั้ง และ `hello` 1 ครั้ง ไปที่ `bento/<ชื่อผู้ใช้>/eva-<เลขโต๊ะ>/command` ดูป้าย "คำสั่งล่าสุดที่ได้รับ" ทุกครั้ง ส่งจาก Publish ของ MQTT Explorer หรือ Terminal ของ Mac หรือ Linux (โต๊ะ 07)
+  1) เปิด [`aiot-s10-04-subscribe-command`](https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command) แก้บรรทัด 21 `USERNAME` เป็น `<ชื่อผู้ใช้>` บรรทัด 22 `PASSWORD` เป็นรหัสผ่านจาก `/me` และบรรทัด 24–25 `WIFI_SSID` `WIFI_PASS` ของห้อง ส่วน `BROKER` `PORT = 8886` (TLS) และ client id ตั้งให้แล้ว (client id มีตัวท้ายสุ่มทุกรอบที่รัน บรรทัด 30) topic รับคำสั่งคือบรรทัด 31 `TOPIC_CMD = "bento/" + USERNAME + "/command"` กด **Program to Device** รอไฟ MQTT มุมขวาบนเป็นสีเขียว
+  2) ส่ง `{"cmd":"count"}` 3 ครั้ง `{"cmd":"beep"}` 1 ครั้ง และ `hello` 1 ครั้ง ไปที่ `bento/<ชื่อผู้ใช้>/command` ดูป้าย "คำสั่งล่าสุดที่ได้รับ" ทุกครั้ง ส่งจาก Publish ของ MQTT Explorer หรือ Terminal ของ Mac หรือ Linux
      ```
-     XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub -t "bento/<ชื่อผู้ใช้>/eva-07/command" -m '{"cmd":"count"}'
-     XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub -t "bento/<ชื่อผู้ใช้>/eva-07/command" -m '{"cmd":"beep"}'
-     XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub -t "bento/<ชื่อผู้ใช้>/eva-07/command" -m 'hello'
+     XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub -t "bento/<ชื่อผู้ใช้>/command" -m '{"cmd":"count"}'
+     XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub -t "bento/<ชื่อผู้ใช้>/command" -m '{"cmd":"beep"}'
+     XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub -t "bento/<ชื่อผู้ใช้>/command" -m 'hello'
      ```
-  3) รอบปกติ: เปิด [`aiot-s10-06-sent-is-not-delivered`](https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered) แก้บรรทัด 21–22 `WIFI_SSID` `WIFI_PASS` ของห้อง, บรรทัด 23 `BROKER = "broker.bentoedge.com"`, บรรทัด 24 `DEVICE_ID = "bento-esi-eva-<เลขโต๊ะ>"`, บรรทัด 29 `TOPIC_ECHO = "bento/<ชื่อผู้ใช้>/eva-<เลขโต๊ะ>/echo"` และท่อนท้ายของบรรทัด 87 (หลัง `else`) แก้ `mqtt.connect(BROKER, port=1883, client_id=CLIENT_ID)` เป็น `mqtt.connect(BROKER, port=8886, client_id=CLIENT_ID, username="<ชื่อผู้ใช้>", password="<รหัสผ่านของฉัน>", tls=True)` เหมือนข้อ 1 กด **Program to Device** รอจอขึ้น "ต่างกัน … ใบ" แล้วจดเลขซ้าย (บอกว่าส่งแล้ว) และเลขขวา (กลับมาจริง)
-  4) รอบถูกรบกวน: แก้บรรทัด 30 เป็น `N = 60` และบรรทัด 21–22 เป็น Hotspot มือถือของตัวเอง กด **Program to Device** พอเลขซ้ายถึงราว 10 ให้ปิด Hotspot รอจอสรุปแล้วจดเลข
-  5) แก้บรรทัด 21–22 กลับเป็นวงของห้อง กด **Program to Device** แล้วแก้บรรทัด 22 กลับเป็น `"<รหัสผ่านของห้องเรียน>"` และเปลี่ยนรหัสผ่านใน `mqtt.connect` ของทั้งสองไฟล์กลับเป็น `"<รหัสผ่านของฉัน>"` ทันที
+  3) รอบปกติ: เปิด [`aiot-s10-06-sent-is-not-delivered`](https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered) แก้บรรทัด 21–22 `WIFI_SSID` `WIFI_PASS` ของห้อง, บรรทัด 25 `USERNAME` เป็น `<ชื่อผู้ใช้>` และบรรทัด 26 `PASSWORD` เป็นรหัสผ่านจาก `/me` ส่วน `BROKER` `PORT = 8886` และ client id ตั้งให้แล้ว topic คือบรรทัด 33 `TOPIC_ECHO = "bento/" + USERNAME + "/echo"` ไฟล์รอ 1 วินาทีหลัง subscribe ก่อนส่งใบแรก กด **Program to Device** รอจอขึ้น "ต่างกัน … ใบ" แล้วจดเลขซ้าย (บอกว่าส่งแล้ว) และเลขขวา (กลับมาจริง)
+  4) รอบถูกรบกวน: แก้บรรทัด 34 เป็น `N = 60` และบรรทัด 21–22 เป็น Hotspot มือถือของตัวเอง กด **Program to Device** พอเลขซ้ายถึงราว 10 ให้ปิด Hotspot รอจอสรุปแล้วจดเลข
+  5) แก้บรรทัด 21–22 กลับเป็นวงของห้อง กด **Program to Device** แล้วแก้ `WIFI_PASS` (บรรทัด 22 ของ s10-06 และบรรทัด 25 ของ s10-04) กลับเป็น `"<รหัสผ่านของห้องเรียน>"` และ `PASSWORD` (บรรทัด 26 ของ s10-06 และบรรทัด 22 ของ s10-04) กลับเป็น `"รหัสผ่านจากบัตรหรือหน้า /me"` ทันที
 
   | รอบ | บอกว่าส่งแล้ว | กลับมาจริง | ผลต่าง |
   |---|---|---|---|
@@ -202,7 +202,7 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 - **ติดขัด:** Emulator ยังขึ้น SIM แปลว่ายังไม่ได้วาง 5 บรรทัด (หรือถ้า Scene แชร์แล้ว ยังไม่ได้จับคู่ BENTO IDE ดูขั้น 2 ของ [สนามของฉัน](../../tracks/MY_SCENE_th.md))จากแผงต่อบอร์ดของระบบกลุ่ม หรือยังไม่ได้กด Allow ใน Chrome
 
 ### ความสามารถเพิ่มเติม (ไม่บังคับ): ทำเพิ่มถ้าเสร็จเร็ว
-- **เพิ่มเติม A: หลุดแล้วต่อใหม่แบบเว้นระยะ** เปิด [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) แก้บรรทัด 21–22 เป็น Hotspot มือถือของตัวเอง, บรรทัด 23 `BROKER = "broker.bentoedge.com"`, บรรทัด 24 `DEVICE_ID = "bento-esi-eva-<เลขโต๊ะ>"` และท่อนท้ายของบรรทัด 108 (หลัง `else`) แก้ `mqtt.connect(BROKER, port=1883, client_id=CLIENT_ID)` เป็น `mqtt.connect(BROKER, port=8886, client_id=CLIENT_ID, username="<ชื่อผู้ใช้>", password="<รหัสผ่านของฉัน>", tls=True)` กด **Program to Device** รอป้ายบนซ้ายขึ้น online ปิด Hotspot ราว 30 วินาทีแล้วเปิดใหม่ จบแล้วแก้บรรทัด 22 และรหัสผ่านในบรรทัด 108 กลับเป็นตัวยึดเดิม **ผ่านเมื่อ:** จอแสดงระยะรอ 2000, 4000 แล้ว 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้
+- **เพิ่มเติม A: หลุดแล้วต่อใหม่แบบเว้นระยะ** เปิด [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) แก้บรรทัด 22–23 `WIFI_SSID` `WIFI_PASS` เป็น Hotspot มือถือของตัวเอง, บรรทัด 26 `USERNAME` เป็น `<ชื่อผู้ใช้>` และบรรทัด 27 `PASSWORD` เป็นรหัสผ่านจาก `/me` (ส่วน broker พอร์ต `8886` TLS และ client id ตั้งให้แล้ว) กด **Program to Device** รอป้ายบนซ้ายขึ้น online ปิด Hotspot ราว 30 วินาทีแล้วเปิดใหม่ จบแล้วแก้บรรทัด 23 และบรรทัด 27 กลับเป็นตัวยึดเดิม **ผ่านเมื่อ:** จอแสดงระยะรอ 2000, 4000 แล้ว 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้
 - **เพิ่มเติม B: ส่งค่าจากอุปกรณ์ภาคสนามคาบ 3** เปิดลิงก์ [`s03_field_watch.py`](../s03-eva-sense/examples/s03_field_watch.py) กด **Copy raw file** ข้างปุ่ม **Raw** แล้ววางทับทั้งไฟล์ในแท็บ **Python** (Ctrl+A แล้ว Ctrl+V)
   1) แก้บรรทัด 21 เป็น `DEVICE_ID = "eva-<เลขโต๊ะ>"`
   2) เติมสองบรรทัดนี้ใต้บรรทัด 18 `import time, json, ui, lcd, gpio, sensors, mic` (เลขโต๊ะของตัวเอง):
@@ -214,7 +214,7 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
      ```python
      mqtt.publish("bento/<ชื่อผู้ใช้>/eva-07/telemetry", report_line(level, warn_at, state, acked))
      ```
-  4) กด **Program to Device** แล้วดูตัวรับที่ subscribe `bento/<ชื่อผู้ใช้>/eva-<เลขโต๊ะ>/#` ไว้ (กิจกรรม 3) จบแล้วแก้รหัสผ่านในบรรทัด `mqtt.connect` กลับเป็น `"<รหัสผ่านของฉัน>"` ทันที
+  4) กด **Program to Device** แล้วดูตัวรับที่ subscribe `bento/<ชื่อผู้ใช้>/#` ไว้ (กิจกรรม 3) จบแล้วแก้รหัสผ่านในบรรทัด `mqtt.connect` กลับเป็น `"<รหัสผ่านของฉัน>"` ทันที
   **ผ่านเมื่อ:** ตัวรับเห็นข้อความทุก 3 วินาที และค่า `state` เปลี่ยนตามเสียง
 
 ## 5. Design Thinking สัปดาห์นี้
@@ -271,7 +271,7 @@ s05 | กิจกรรม _ | มั่นใจ _/5 | ติด: ____________
 | ต่อได้แต่ข้อความไม่ถึงใคร (ไม่มีข้อผิดพลาด) | topic อยู่นอกพื้นที่ของเรา broker ทิ้งเงียบ ๆ topic ต้องขึ้นต้น `bento/<ชื่อผู้ใช้>/` หรือ `class/<รหัสรุ่น>/<ชื่อผู้ใช้>/` ตรงตัว และห้ามติ๊ก retain |
 | ต่อ TLS ไม่ได้ (`TypeError` หรือ `no CA from pairing`) | TLS บนบอร์ดต่อได้เฉพาะ `broker.bentoedge.com` เช็กการสะกดโฮสต์ และเฟิร์มแวร์ Eva Kit ต้อง 1.13.4 ขึ้นไป ถ้าเก่ากว่านั้นอัปเดตเฟิร์มแวร์ หรือใช้ทางสำรองพอร์ต `1884` ตามคำเตือนใน [ค่าที่ต้องใช้](../../tracks/CLASS_BROKER_th.md) |
 | `TypeError` ที่ `mqtt.connect` | ใช้ `username=` และ `password=` ไม่ใช่ `user=` |
-| เพื่อนกับเราหลุดสลับกันไปมา | `client_id` ซ้ำกัน ใส่เลขโต๊ะ หรือใช้ตัวท้ายสุ่มแบบ [`aiot-s10-04-subscribe-command`](https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command) |
+| เพื่อนกับเราหลุดสลับกันไปมา | `client_id` ซ้ำกัน ตัวอย่างใน IDE ใช้ `<ชื่อผู้ใช้>-board` เมื่อรันสองบอร์ดด้วยบัญชีเดียวกันพร้อมกันต้องให้ client id ต่างกัน ใช้ตัวท้ายสุ่มแบบ [`aiot-s10-04-subscribe-command`](https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command) หรือใส่เลขโต๊ะ |
 | publish แล้วฝั่งรับไม่เห็น | ใส่ `+` หรือ `#` ใน topic ตอน publish หรือ subscribe ผิดชั้น เทียบตัวสะกดทีละชั้น |
 | `OSError` ตอน publish | บนบอร์ด ถ้ายังไม่ได้ต่อ publish จะโยน `OSError` ไม่ได้คืน False ให้ดักด้วย `try` |
 | ได้คำสั่งแต่ `json.loads` พัง | payload เป็น `bytes` ต้อง `.decode()` ก่อน ข้อความที่ไม่ใช่ JSON ต้องดัก `ValueError` |

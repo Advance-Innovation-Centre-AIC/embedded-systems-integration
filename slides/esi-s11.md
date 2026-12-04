@@ -388,7 +388,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="จอ aiot-s10-07 ออกกลางคันแล้วกลับมาใหม่ ห้าขั้น และชื่อ eva-team03 ว่างทันทีที่ส่งบอกลา"></div>
+<div class="shot"><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="จอ aiot-s10-07 ออกกลางคันแล้วกลับมาใหม่ ห้าขั้น และ client id ว่างทันทีที่ส่งบอกลา"></div>
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank">aiot-s10-07-disconnect-frees-id</a></div>
 </div>
 <div>

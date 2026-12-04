@@ -433,12 +433,12 @@
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank"><code>aiot-s10-03-connect-and-publish</code></a></p>
 <ol class="steps">
-<li><span>เปิดตัวรับค้างไว้<b>ก่อน</b>: ต่อ <code>broker.bentoedge.com</code> <code>8886</code> เปิด tls ด้วยบัญชี <code>/me</code> subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/eva-&lt;เลขโต๊ะ&gt;/#</code> (ในใบงาน)</span></li>
-<li><span>บรรทัด 17–18 Wi-Fi · 19 <code>BROKER = "broker.bentoedge.com"</code> · 20 <code>DEVICE_ID</code> · 21 <code>MQTT_USER</code> · 22 <code>MQTT_PASS</code> (จาก <code>/me</code>) · 23 <code>TOPIC = "bento/&lt;ชื่อผู้ใช้&gt;/eva-&lt;เลขโต๊ะ&gt;/telemetry"</code></span></li>
-<li><span>บรรทัด 93 <code>port=1883</code> เป็น <code>port=8886</code> · บรรทัด 94 เติม <code>tls=True, </code> ก่อน <code>keepalive=60)</code></span></li>
-<li><span>กด <b>Program to Device</b> ดูป้ายสามขั้นไล่เป็นสีเขียว นับข้อความที่ตัวรับ · ส่งสำเนาให้โค้ช: บรรทัด 23 เป็น <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/eva-&lt;เลขโต๊ะ&gt;/telemetry</code> แล้วส่งอีกรอบ · แก้บรรทัด 18, 22 กลับเป็นตัวยึด</span></li>
+<li><span>เปิดตัวรับค้างไว้<b>ก่อน</b>: ต่อ <code>broker.bentoedge.com</code> <code>8886</code> เปิด tls ด้วยบัญชี <code>/me</code> subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code> (ในใบงาน)</span></li>
+<li><span>บรรทัด 18 <code>USERNAME</code> · 19 <code>PASSWORD</code> (จาก <code>/me</code>) · 22–23 Wi-Fi ของห้อง · broker พอร์ต <code>8886</code> client id และ topic <code>bento/&lt;ชื่อผู้ใช้&gt;/telemetry</code> ตั้งให้แล้ว</span></li>
+<li><span><b>TLS</b> คือการใส่กุญแจให้ข้อมูลระหว่างบอร์ดกับ broker ไฟล์ตั้ง <code>tls=True</code> (บรรทัด 96) ให้แล้ว ไม่ต้องแก้</span></li>
+<li><span>กด <b>Program to Device</b> ดูป้ายสามขั้นไล่เป็นสีเขียว นับข้อความที่ตัวรับ · ส่งสำเนาให้โค้ช: บรรทัด 26 เป็น <code>"class/&lt;รหัสรุ่น&gt;/" + USERNAME + "/telemetry"</code> แล้วส่งอีกรอบ · แก้บรรทัด 19, 23 กลับเป็นตัวยึด</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ตัวรับของเราเห็นครบ 10 ข้อความ <code>count</code> เรียง 1 ถึง 10 ไม่ข้าม <code>id</code> ตรงกับชื่ออุปกรณ์ และโค้ชเห็นสำเนาบนจอรวม</div>
+<div class="see"><b>ผ่านเมื่อ</b> ตัวรับของเราเห็นครบ 10 ข้อความ <code>count</code> เรียง 1 ถึง 10 ไม่ข้าม <code>id</code> ตรงกับชื่อผู้ใช้ และโค้ชเห็นสำเนาบนจอรวม</div>
 </div>
 </div>
 <div class="tip">① ขั้น 2 แดง: ชื่อผู้ใช้หรือรหัสผ่านผิด สะกด broker ผิด หรือ Wi-Fi ปิดพอร์ต 8886 ② <code>client_id</code> ซ้ำเพื่อน สองบอร์ดเตะกันหลุด ③ ต่อได้แต่ตัวรับเงียบ: topic อยู่นอกพื้นที่ ถูกทิ้งเงียบ ๆ ④ เฟิร์มแวร์ต่ำกว่า 1.13.4: ทางสำรอง <code>port=1884</code> ไม่เข้ารหัส (ใบงาน)</div>
@@ -461,10 +461,10 @@ st_wifi.text(<span class="hljs-string">&quot;1) WiFi        IP &quot;</span> + w
 </div>
 <div>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># aiot-s10-03 (broker.bentoedge.com: TLS พอร์ต 8886)</span>
-ok = mqtt.connect(BROKER, port=<span class="hljs-number">8886</span>,
-                  client_id=DEVICE_ID,  <span class="hljs-comment"># ② ห้ามซ้ำเพื่อน</span>
-                  username=MQTT_USER, password=MQTT_PASS,
-                  tls=<span class="hljs-literal">True</span>, keepalive=<span class="hljs-number">60</span>)
+ok = mqtt.connect(BROKER, PORT, tls=<span class="hljs-literal">True</span>,   <span class="hljs-comment"># PORT = 8886</span>
+                  client_id=CLIENT_ID,   <span class="hljs-comment"># ② ห้ามซ้ำเพื่อน</span>
+                  username=USERNAME, password=PASSWORD,
+                  keepalive=<span class="hljs-number">60</span>)
 <span class="hljs-keyword">try</span>:
     sent = mqtt.publish(TOPIC, json.dumps(payload))
 <span class="hljs-keyword">except</span> OSError:      <span class="hljs-comment"># ③ ยังไม่ต่อ = โยน OSError ไม่ใช่คืน False</span>
@@ -499,10 +499,10 @@ mqtt.disconnect()    <span class="hljs-comment"># ปิดทุกครั้
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command" target="_blank"><code>aiot-s10-04-subscribe-command</code></a> แล้ว <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a></p>
 <ol class="steps">
-<li><span>s10-04 บรรทัด 19–20 Wi-Fi ของห้อง · 21–22 แบบกิจกรรม 3 · 25 <code>TOPIC_CMD = "bento/&lt;ชื่อผู้ใช้&gt;/eva-&lt;เลขโต๊ะ&gt;/command"</code> · 92 ท่อนหลัง <code>else</code> เป็น <code>port=8886</code> + <code>username</code> <code>password</code> <code>tls=True</code> → <b>Program to Device</b></span></li>
+<li><span>s10-04 บรรทัด 21 <code>USERNAME</code> · 22 <code>PASSWORD</code> · 24–25 Wi-Fi ของห้อง · topic คือบรรทัด 31 <code>bento/&lt;ชื่อผู้ใช้&gt;/command</code> (ตั้งให้แล้ว) → <b>Program to Device</b></span></li>
 <li><span>จากโน้ตบุ๊กส่ง <code>{"cmd":"count"}</code> 3 ครั้ง <code>{"cmd":"beep"}</code> และ <code>hello</code> อย่างละ 1 ครั้ง (ในใบงาน)</span></li>
-<li><span>s10-06 รอบปกติ: บรรทัด 21–24 แบบข้อ 1 · 29 <code>TOPIC_ECHO = "bento/&lt;ชื่อผู้ใช้&gt;/eva-&lt;เลขโต๊ะ&gt;/echo"</code> · 87 ท่อนหลัง <code>else</code> แบบข้อ 1 → <b>Program to Device</b> จดเลข</span></li>
-<li><span>รอบถูกรบกวน: บรรทัด 30 <code>N = 60</code> · 21–22 เป็น Hotspot · เลขซ้ายถึงราว 10 ปิด Hotspot จดเลข · ใส่วงห้องกลับ · แก้รหัสผ่านกลับเป็นตัวยึด</span></li>
+<li><span>s10-06 รอบปกติ: บรรทัด 21–22 Wi-Fi ของห้อง · 25 <code>USERNAME</code> · 26 <code>PASSWORD</code> · topic คือบรรทัด 33 <code>bento/&lt;ชื่อผู้ใช้&gt;/echo</code> (รอ 1 วินาทีหลัง subscribe) → <b>Program to Device</b> จดเลข</span></li>
+<li><span>รอบถูกรบกวน: บรรทัด 34 <code>N = 60</code> · 21–22 เป็น Hotspot · เลขซ้ายถึงราว 10 ปิด Hotspot จดเลข · ใส่วงห้องกลับ · แก้รหัสผ่านกลับเป็นตัวยึด</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบอร์ดเปลี่ยน "คำสั่งล่าสุด" ตามข้อความจากโน้ตบุ๊ก ข้อความที่ไม่ใช่ JSON ไม่ทำให้โปรแกรมตาย และตารางมีเลขสองรอบ</div>
 </div>
@@ -749,7 +749,7 @@ mqtt.publish(TOPIC, payload)                         <span class="hljs-comment">
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอหลุดแล้วต่อใหม่แบบเว้นระยะ พร้อมกราฟระยะรอ" style="max-height:290px" /></div>
-<div class="quest"><b class="lv">เพิ่มเติม A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> → <b>Open in Python</b> · บรรทัด 21–22 เป็น Hotspot มือถือ · 23 <code>BROKER = "broker.bentoedge.com"</code> · 24 <code>DEVICE_ID</code> แบบกิจกรรม 3 · 108 ท่อนหลัง <code>else</code> แบบกิจกรรม 4 → <b>Program to Device</b> · ขึ้น online แล้วปิด Hotspot ราว 30 วินาทีจึงเปิดใหม่<br /><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> → <b>Open in Python</b> · บรรทัด 22–23 เป็น Hotspot มือถือ · 26 <code>USERNAME</code> · 27 <code>PASSWORD</code> → <b>Program to Device</b> · ขึ้น online แล้วปิด Hotspot ราว 30 วินาทีจึงเปิดใหม่ · แก้บรรทัด 23, 27 กลับเป็นตัวยึด<br /><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>
