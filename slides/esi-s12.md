@@ -831,6 +831,14 @@ clearTimeout(S.pending.timer);
 
 ---
 
+## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
+
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> แอปมือถือต่อโบรกเกอร์ห้องเรียนผ่าน wss (หน้าเว็บต้องเข้ารหัส ใช้พอร์ต <code>1884</code> ไม่ได้)<br><b>ทำ:</b> ใน <code>app.js</code> ตั้ง <code>CLASS_USER</code> เป็น <code>51445964-&lt;รหัสผู้เรียน&gt;</code> (พิมพ์เล็กทั้งหมด) และ <code>USE_CLASS_BROKER: true</code> หรือเปิดหน้าแอปด้วย <code>?mode=class</code> แอปถามรหัสผ่านในช่องที่ไม่โชว์ตัวอักษร ไม่เขียนลงไฟล์ topic ของแอปขึ้นต้น <code>bento/51445964-&lt;รหัสผู้เรียน&gt;/</code> (บรรทัด topic ท้ายหน้าแอปบอกเต็ม เช่น <code>bento/51445964-&lt;รหัสผู้เรียน&gt;/elder/dev/eva-07/telemetry</code>) ให้ตัวส่ง (MQTT Explorer) ส่ง JSON ไปที่ topic นั้น เช่น <code>{"dev":"eva-07","seq":1,"level":50,"lvl":0}</code> ถ้า Chrome ถามบันทึกรหัสผ่าน กด <b>ไม่</b> <b>ห้าม commit รหัสผ่านลง repo หรือหน้าที่แชร์</b><br><b>ผ่านเมื่อ:</b> ป้ายหัวแอปขึ้น <code>ต่อแล้ว · โบรกเกอร์ห้องเรียน</code> และเห็นค่าที่ส่งเองบนหน้าแอป</div>
+
+<div class="tip">TESAIoT Dev Kit <b>ทดสอบแล้ว</b> บนพอร์ต <code>1884</code> (เฟิร์มแวร์ 2.8.6) โปรแกรมบนโน้ตบุ๊กใช้โปรโตคอลเดียวกันแต่ยังไม่ได้ลองทีละโปรแกรม Eva Kit กับ reTerminal <b>ยังไม่ได้ทดสอบ</b> ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+
+---
+
 ## สนามของฉัน: ผู้จัดการเห็นค่าที่ภารกิจใช้ตัดสิน
 
 <div class="quest"><b class="lv">หน้างานของกลุ่ม</b> แอปแสดงหัวข้อที่ภารกิจของกลุ่มใช้ตัดสิน<br><b>ทำ:</b> ① อ่าน <code>on_&lt;id&gt;()</code> ว่าใช้หัวข้อไหน หาแถวในแผงข้อความ MQTT ② <code>app.js</code> บรรทัด 46 <code>SCENE_TOPICS: ["machine_control/press/state"],</code> (ใส่คำนำหน้าด้วย) ③ โหลดแอป <code>?mode=scene</code> ดูส่วน <b>หน้างาน</b> ④ เริ่มภารกิจ ดูว่าค่าเปลี่ยนตอนไหน<br><b>ผ่านเมื่อ:</b> ภาพแอปที่ขึ้นหัวข้อของภารกิจ และบอกได้ว่าค่าไหนที่ภารกิจใช้ตัดสิน</div>

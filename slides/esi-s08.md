@@ -875,6 +875,14 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
+## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
+
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่ามีโบรกเกอร์ห้องเรียนสำหรับข้อมูลที่ไม่อยากให้ใครอ่าน<br><b>ทำ:</b> งานรวมคาบนี้ใช้ <code>broker.hivemq.com</code> ตามเดิม ห้ามส่งข้อมูลจริง ถ้าต้องการพื้นที่ส่วนตัว ใช้ <code>broker.bentoedge.com</code> พอร์ต <code>1884</code> ชื่อผู้ใช้ <code>51445964-&lt;รหัสผู้เรียน&gt;</code> และ topic ขึ้นต้น <code>bento/51445964-&lt;รหัสผู้เรียน&gt;/</code> พอร์ต <code>1884</code> ส่งรหัสผ่านไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน ห้ามใช้รหัสส่วนตัว Eva Kit (อุปกรณ์หน้างานของคาบนี้) <b>ยังไม่ได้ทดสอบ</b> กับโบรกเกอร์ห้องเรียน ใช้กับโปรแกรมบนโน้ตบุ๊กหรือ TESAIoT Dev Kit<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของงานตัวเองอยู่บน broker ไหน ใครอ่านได้</div>
+
+<div class="tip">TESAIoT Dev Kit <b>ทดสอบแล้ว</b> บนพอร์ต <code>1884</code> (เฟิร์มแวร์ 2.8.6) โปรแกรมบนโน้ตบุ๊กใช้โปรโตคอลเดียวกันแต่ยังไม่ได้ลองทีละโปรแกรม Eva Kit กับ reTerminal <b>ยังไม่ได้ทดสอบ</b> ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+
+---
+
 ## สนามของฉัน: IoT App ของฉันผ่านภารกิจของหน้างาน
 
 <div class="quest"><b class="lv">หน้างานของกลุ่ม</b> IoT App ตัวแรกใช้หน้างานของกลุ่ม และผ่านภารกิจ 1 ข้อ<br><b>ทำ:</b> ทำครบ 4 ขั้นกับ IoT App ของตัวเอง บน BENTO Emulator ที่ต่อ Scene ของกลุ่ม<br><b>ผ่านเมื่อ:</b> ภาพแท็บภารกิจขึ้น <b>ผ่าน</b> และโค้ดฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่เป็นของฉัน</div>

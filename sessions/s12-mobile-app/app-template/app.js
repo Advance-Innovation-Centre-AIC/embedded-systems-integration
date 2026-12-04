@@ -12,6 +12,7 @@
 //           <PREFIX>dev/<RET>/out/cmd -> <PREFIX>dev/<DEVICE>/cmd
 // เปิดแบบนี้: index.html?mode=demo   (ไม่ต่อเน็ต ข้อมูลทดลอง)
 //           index.html?mode=scene&device=eva-07&prefix=elder/&ret=ret-07
+//           index.html?mode=class   (โบรกเกอร์ห้องเรียน wss ต้องตั้ง CLASS_USER แอปถามรหัสผ่านตอนต่อ)
 //           ลองธีมกับภาพหลักโดยไม่แก้ไฟล์: index.html?mode=demo&theme=farm&visual=tank
 // ไม่มีรหัสผ่านในไฟล์นี้ และห้ามใส่ · broker สาธารณะใครก็อ่านและส่งได้ ห้ามส่งของลับ
 //
@@ -56,7 +57,14 @@ const CONFIG = {
     bridge: { name: "สะพาน Scene → broker สาธารณะ", url: "", root: "bento/<รหัสกลุ่ม>/" },
     // broker สาธารณะสำหรับทดสอบที่บ้าน (ใครก็อ่านและส่งได้)
     public: { name: "broker สาธารณะ (ทดสอบ)", url: "wss://broker.hivemq.com:8884/mqtt", root: "" },
+    // โบรกเกอร์ห้องเรียน (ต้องมีชื่อผู้ใช้กับรหัสผ่านจากอาจารย์) ส่งและฟังได้เฉพาะใต้ bento/<ชื่อผู้ใช้>/
+    // root ถูกเติมชื่อผู้ใช้ให้ตอนเริ่ม (ดู CLASS_USER) ห้ามใส่รหัสผ่านในไฟล์นี้ แอปจะถามตอนต่อ
+    class: { name: "โบรกเกอร์ห้องเรียน", url: "wss://broker.bentoedge.com/mqtt", root: "" },
   },
+  // สวิตช์เดียว: true = เริ่มที่โหมด class (host พอร์ต TLS ชื่อผู้ใช้ รหัสผ่าน และ topic นำหน้าเปลี่ยนพร้อมกัน)
+  USE_CLASS_BROKER: false,
+  // ชื่อผู้ใช้ = 51445964-<รหัสผู้เรียน> (พิมพ์เล็ก a-z 0-9 _ เท่านั้น) แก้เป็นของตัวเอง
+  CLASS_USER: "51445964-<รหัสผู้เรียน>",
 };
 
 // ===== 2) ตัวช่วยเล็ก ๆ =======================================================
@@ -73,13 +81,17 @@ function bytes(s) { return new TextEncoder().encode(s).length; }
 
 // ค่าจากที่อยู่หน้าเว็บทับ CONFIG ได้ (ตรวจรูปแบบก่อนใช้เสมอ)
 const qs = new URLSearchParams(location.search);
-const MODE = (qs.get("mode") in CONFIG.BROKERS) ? qs.get("mode") : CONFIG.DEFAULT_MODE;
+const MODE = (qs.get("mode") in CONFIG.BROKERS) ? qs.get("mode")
+  : (CONFIG.USE_CLASS_BROKER ? "class" : CONFIG.DEFAULT_MODE);
 const DEVICE = DEVICE_RE.test(qs.get("device") || "") ? qs.get("device") : CONFIG.DEVICE;
 const RET = DEVICE_RE.test(qs.get("ret") || "") ? qs.get("ret") : CONFIG.RET;
 const PREFIX = PREFIX_RE.test(qs.get("prefix") || "") ? qs.get("prefix") : CONFIG.PREFIX;
 const THEME = THEMES.includes(qs.get("theme")) ? qs.get("theme") : CONFIG.THEME;
 const VISUAL = VISUALS.includes(qs.get("visual")) ? qs.get("visual") : CONFIG.VISUAL;
 const BROKER = CONFIG.BROKERS[MODE];
+// โบรกเกอร์ห้องเรียนรับเฉพาะ bento/<ชื่อผู้ใช้>/# จึงต้องเติมชื่อผู้ใช้เป็น topic นำหน้า (placeholder ยังมี "<" = ยังไม่ได้ตั้ง)
+const CLASS_USER_RE = /^[a-z0-9_]{1,24}-[a-z0-9_]{1,24}$/;
+if (MODE === "class") BROKER.root = CLASS_USER_RE.test(CONFIG.CLASS_USER) ? "bento/" + CONFIG.CLASS_USER + "/" : "<ชื่อผู้ใช้>/";
 
 // ช่วงเกณฑ์ไว้ระบายสี คิดครั้งเดียวจาก CONFIG แล้วใช้ทั้งหน้าปัด ถัง และกราฟ
 // เป็นค่าในหน่วยของเรา: [{lvl:1, lo, hi} = แถบเฝ้าระวัง, {lvl:2, lo, hi} = แถบอันตราย]
@@ -342,18 +354,77 @@ function setRelay(live) {                       // ป้ายบนหัว�
 function connect() {
   if (MODE === "demo") { startDemo(); return; }
   if (!BROKER.url || BROKER.root.includes("<")) {
-    setConn("ยังไม่ได้ตั้งที่อยู่ broker ของโหมดนี้ใน app.js", "bad");
+    setConn(MODE === "class" ? "ตั้ง CLASS_USER ใน app.js ให้ครบ (พิมพ์เล็กทั้งหมด)" : "ยังไม่ได้ตั้งที่อยู่ broker ของโหมดนี้ใน app.js", "bad");
     return;
   }
   if (typeof window.mqtt === "undefined") { setConn("โหลด mqtt.js ไม่ได้ เช็กเน็ตแล้วโหลดหน้าใหม่", "bad"); return; }
   // client id สุ่มท้ายเสมอ ไม่ชนกับบอร์ด และไม่เกิน 23 ไบต์
   const rand = Math.random().toString(16).slice(2, 8).padEnd(6, "0");
   const clientId = ("app-" + DEVICE).slice(0, 16) + "-" + rand;
-  setConn("กำลังต่อ " + BROKER.name + "...", "warn");
-  const c = window.mqtt.connect(BROKER.url, {
+  const opts = {
     clientId, clean: true, keepalive: 30, connectTimeout: 10000,
     reconnectPeriod: 3000, resubscribe: false, protocolVersion: 4,
+  };
+  if (MODE === "class") {
+    // รหัสผ่านถามตอนต่อด้วยช่องแบบ password (ไม่โชว์ตัวอักษร) เก็บในตัวแปรนี้เท่านั้น ไม่เขียนลงไฟล์ ไม่ commit ไม่ใส่ในลิงก์
+    askPassword(CONFIG.CLASS_USER).then((pw) => {
+      if (!pw) { setConn("ยังไม่ได้ใส่รหัสผ่านโบรกเกอร์ห้องเรียน โหลดหน้าใหม่แล้วลองอีกครั้ง", "bad"); return; }
+      opts.username = CONFIG.CLASS_USER;
+      opts.password = pw;
+      opts.reconnectPeriod = 5000;   // ต่อใหม่ไม่ถี่กว่า 12 ครั้งต่อนาที (เกิน 15 ครั้งต่อนาที โดนแบน 5 นาที)
+      openLink(opts);
+    });
+    return;
+  }
+  openLink(opts);
+}
+
+// ช่องใส่รหัสผ่าน: <input type=password> ในกล่องโต้ตอบ ไม่โชว์รหัสบนจอฉาย (window.prompt โชว์ตัวอักษร)
+function askPassword(user) {
+  return new Promise((resolve) => {
+    const dlg = document.createElement("dialog");
+    dlg.style.cssText = "max-width:min(92vw,360px);border-radius:12px;padding:16px;border:1px solid currentColor";
+    const form = document.createElement("form");
+    form.addEventListener("submit", (ev) => { ev.preventDefault(); dlg.close("ok"); });   // Enter ในช่องรหัส = ต่อ
+    const label = document.createElement("label");
+    label.textContent = "รหัสผ่านโบรกเกอร์ห้องเรียนของ " + user;
+    label.style.display = "block";
+    const input = document.createElement("input");
+    input.type = "password";
+    input.autocomplete = "off";
+    input.style.cssText = "display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:8px;font-size:16px";
+    const ok = document.createElement("button");
+    ok.textContent = "ต่อ";
+    ok.type = "submit";
+    ok.value = "ok";
+    const cancel = document.createElement("button");
+    cancel.textContent = "ยกเลิก";
+    cancel.value = "cancel";
+    cancel.type = "button";
+    cancel.style.marginLeft = "8px";
+    cancel.onclick = () => dlg.close("cancel");
+    form.append(label, input, ok, cancel);
+    dlg.append(form);
+    dlg.addEventListener("close", () => {
+      const pw = dlg.returnValue === "ok" ? input.value : "";
+      input.value = "";
+      dlg.remove();
+      resolve(pw);
+    });
+    document.body.append(dlg);
+    try { dlg.showModal(); } catch (e) {   // เบราว์เซอร์เก่า (เช่น iOS ก่อน 15.4) ไม่มี showModal
+      dlg.remove();
+      setConn("เบราว์เซอร์นี้ถามรหัสผ่านไม่ได้ ใช้ Chrome หรือ Safari รุ่นใหม่", "bad");
+      resolve("");
+      return;
+    }
+    input.focus();
   });
+}
+
+function openLink(opts) {
+  setConn("กำลังต่อ " + BROKER.name + "...", "warn");
+  const c = window.mqtt.connect(BROKER.url, opts);
   S.client = c;
   c.on("connect", () => {
     const list = [T.tele, T.ack].concat(RELAY_ON ? [T.retCmd] : [], CONFIG.SCENE_TOPICS.map((t) => BROKER.root + t));
@@ -363,7 +434,15 @@ function connect() {
   });
   c.on("reconnect", () => setConn("หลุด กำลังต่อใหม่...", "warn"));
   c.on("offline", () => setConn(navigator.onLine === false ? "ไม่มีเน็ต" : "หลุด กำลังต่อใหม่...", "warn"));
-  c.on("error", (e) => setConn("ต่อไม่ได้: " + String(e && e.message || e).slice(0, 60), "bad"));
+  c.on("error", (e) => {
+    const m = String(e && e.message || e);
+    if (MODE === "class" && /auth|bad user|password/i.test(m)) {   // รหัสผ่านหรือชื่อผู้ใช้ผิด: หยุด อย่าวนต่อซ้ำ
+      c.end(true);
+      setConn("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูก ตรวจแล้วโหลดหน้าใหม่ (ถามอาจารย์ถ้ารหัสหาย)", "bad");
+      return;
+    }
+    setConn("ต่อไม่ได้: " + m.slice(0, 60), "bad");
+  });
   c.on("message", onMessage);
 }
 

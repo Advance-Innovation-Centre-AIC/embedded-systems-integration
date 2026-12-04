@@ -798,6 +798,14 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ---
 
+## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
+
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าคาบนี้ใช้ broker ของ Scene ที่จับคู่<br><b>ทำ:</b> Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน <b>ยังไม่ได้ทดสอบ</b> กับ Eva Kit และ reTerminal หน้าแอปคาบ 12 ใช้โหมด <code>class</code> ได้<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของทีมวิ่งผ่าน broker ของ Scene</div>
+
+<div class="tip">TESAIoT Dev Kit <b>ทดสอบแล้ว</b> บนพอร์ต <code>1884</code> (เฟิร์มแวร์ 2.8.6) โปรแกรมบนโน้ตบุ๊กใช้โปรโตคอลเดียวกันแต่ยังไม่ได้ลองทีละโปรแกรม Eva Kit กับ reTerminal <b>ยังไม่ได้ทดสอบ</b> ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+
+---
+
 ## สนามของฉัน: ภารกิจของกลุ่มบน Eva Kit
 
 <div class="cols"><div>

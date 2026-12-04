@@ -925,6 +925,14 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 ---
 
+## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
+
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าตัวอย่างคาบนี้ยังใช้ broker สาธารณะ และถ้าย้ายต้องเปลี่ยนอะไร<br><b>ทำ:</b> <code>eva_field_node.py</code> และ <code>reterminal_panel.py</code> ในคาบนี้ใช้ <code>broker.hivemq.com</code> ตามเดิม ถ้าย้ายไปโบรกเกอร์ห้องเรียน ต้องเปลี่ยน host พอร์ต (<code>1884</code>) ชื่อผู้ใช้ รหัสผ่าน <b>และ topic นำหน้า</b> เป็น <code>bento/51445964-&lt;รหัสผู้เรียน&gt;/...</code> Eva Kit และ reTerminal <b>ยังไม่ได้ทดสอบ</b> พอร์ต <code>1884</code> ส่งรหัสผ่านไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน ห้ามใช้รหัสส่วนตัว<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าตัวอย่างต่อ broker ไหน และ topic นำหน้าต้องเปลี่ยนเป็นอะไร</div>
+
+<div class="tip">TESAIoT Dev Kit <b>ทดสอบแล้ว</b> บนพอร์ต <code>1884</code> (เฟิร์มแวร์ 2.8.6) โปรแกรมบนโน้ตบุ๊กใช้โปรโตคอลเดียวกันแต่ยังไม่ได้ลองทีละโปรแกรม Eva Kit กับ reTerminal <b>ยังไม่ได้ทดสอบ</b> ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+
+---
+
 ## สนามของฉัน: PLC ของหน้างานฉัน
 
 <div class="cols"><div>
