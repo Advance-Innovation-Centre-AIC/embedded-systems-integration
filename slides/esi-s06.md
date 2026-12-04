@@ -1070,7 +1070,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 <div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าจอ reTerminal ไม่ต้องพิมพ์ broker<br><b>ทำ:</b> จอ reTerminal ต่อผ่าน Scene ที่จับคู่ (สนามของฉัน) ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน <b>ยังไม่ได้ทดสอบ</b> กับ reTerminal<br><b>ผ่านเมื่อ:</b> บอกได้ว่าค่าของจอมาจาก broker ของ Scene</div>
 
-<div class="tip">TESAIoT Dev Kit <b>ทดสอบแล้ว</b> บนพอร์ต <code>1884</code> (เฟิร์มแวร์ 2.8.6) โปรแกรมบนโน้ตบุ๊กใช้โปรโตคอลเดียวกันแต่ยังไม่ได้ลองทีละโปรแกรม Eva Kit กับ reTerminal <b>ยังไม่ได้ทดสอบ</b> ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+<div class="tip">TESAIoT Dev Kit <b>ทดสอบแล้ว</b> บนพอร์ต <code>1884</code> (เฟิร์มแวร์ 2.8.6) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วบนพอร์ตเดียวกัน MQTT Explorer ยังไม่ได้ทดสอบ Eva Kit กับ reTerminal <b>ยังไม่ได้ทดสอบ</b> ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
 ---
 

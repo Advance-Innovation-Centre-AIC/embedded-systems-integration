@@ -879,7 +879,7 @@ words, colour = judge(V["level"], fresh)
 
 <div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่ามีโบรกเกอร์ห้องเรียนสำหรับข้อมูลที่ไม่อยากให้ใครอ่าน<br><b>ทำ:</b> งานรวมคาบนี้ใช้ <code>broker.hivemq.com</code> ตามเดิม ห้ามส่งข้อมูลจริง ถ้าต้องการพื้นที่ส่วนตัว ใช้ <code>broker.bentoedge.com</code> พอร์ต <code>1884</code> ชื่อผู้ใช้ <code>51445964-&lt;รหัสผู้เรียน&gt;</code> และ topic ขึ้นต้น <code>bento/51445964-&lt;รหัสผู้เรียน&gt;/</code> พอร์ต <code>1884</code> ส่งรหัสผ่านไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน ห้ามใช้รหัสส่วนตัว Eva Kit (อุปกรณ์หน้างานของคาบนี้) <b>ยังไม่ได้ทดสอบ</b> กับโบรกเกอร์ห้องเรียน ใช้กับโปรแกรมบนโน้ตบุ๊กหรือ TESAIoT Dev Kit<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของงานตัวเองอยู่บน broker ไหน ใครอ่านได้</div>
 
-<div class="tip">TESAIoT Dev Kit <b>ทดสอบแล้ว</b> บนพอร์ต <code>1884</code> (เฟิร์มแวร์ 2.8.6) โปรแกรมบนโน้ตบุ๊กใช้โปรโตคอลเดียวกันแต่ยังไม่ได้ลองทีละโปรแกรม Eva Kit กับ reTerminal <b>ยังไม่ได้ทดสอบ</b> ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+<div class="tip">TESAIoT Dev Kit <b>ทดสอบแล้ว</b> บนพอร์ต <code>1884</code> (เฟิร์มแวร์ 2.8.6) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วบนพอร์ตเดียวกัน MQTT Explorer ยังไม่ได้ทดสอบ Eva Kit กับ reTerminal <b>ยังไม่ได้ทดสอบ</b> ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
 ---
 
