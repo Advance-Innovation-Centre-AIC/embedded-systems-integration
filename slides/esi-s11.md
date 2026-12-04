@@ -800,9 +800,9 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าคาบนี้ใช้ broker ของ Scene ที่จับคู่<br><b>ทำ:</b> Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน <b>ยังไม่ได้ทดสอบ</b> กับ Eva Kit และ reTerminal หน้าแอปคาบ 12 ใช้โหมด <code>class</code> ได้<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของทีมวิ่งผ่าน broker ของ Scene</div>
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าคาบนี้ใช้ broker ของ Scene ที่จับคู่<br><b>ทำ:</b> Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน กับ Eva Kit <b>ยังไม่ได้ทดสอบ</b> และ reTerminal ทดสอบโมดูล MQTT แล้ว (พอร์ต 1884 ไม่มี TLS) หน้าแอปคาบ 12 ใช้โหมด <code>class</code> ได้<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของทีมวิ่งผ่าน broker ของ Scene</div>
 
-<div class="tip">TESAIoT Dev Kit <b>ทดสอบแล้ว</b> บนพอร์ต <code>1884</code> (เฟิร์มแวร์ 2.8.6) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วบนพอร์ตเดียวกัน MQTT Explorer ยังไม่ได้ทดสอบ Eva Kit กับ reTerminal <b>ยังไม่ได้ทดสอบ</b> ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+<div class="tip">TESAIoT Dev Kit <b>ทดสอบแล้ว</b> บนพอร์ต <code>1884</code> (เฟิร์มแวร์ 2.8.6) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วบนพอร์ตเดียวกัน MQTT Explorer ยังไม่ได้ทดสอบ Eva Kit <b>ยังไม่ได้ทดสอบ</b> และ reTerminal ทดสอบโมดูล MQTT แล้ว (พอร์ต 1884 ไม่มี TLS) ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
 ---
 

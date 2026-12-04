@@ -652,7 +652,7 @@ Embedded Systems Integration · คาบ 14 / 15
 
 <div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าความปลอดภัยของ broker เป็นส่วนหนึ่งของงานทนทาน<br><b>ทำ:</b> โบรกเกอร์ห้องเรียนไม่รับคนไม่ระบุตัว ต้องมีรหัสผ่าน และถ้าบัญชีเดียวมีเกิน 5 การเชื่อมต่อ จะถูกตัดตัวใหม่ ลองอ่านตารางอาการต่อไม่ได้ในกล่องแล้วเลือก 2 อาการมาเขียนว่าจะเตือนผู้ใช้อย่างไร<br><b>ผ่านเมื่อ:</b> มี 2 อาการพร้อมข้อความเตือนที่คนทั่วไปเข้าใจ</div>
 
-<div class="tip">TESAIoT Dev Kit <b>ทดสอบแล้ว</b> บนพอร์ต <code>1884</code> (เฟิร์มแวร์ 2.8.6) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วบนพอร์ตเดียวกัน MQTT Explorer ยังไม่ได้ทดสอบ Eva Kit กับ reTerminal <b>ยังไม่ได้ทดสอบ</b> ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+<div class="tip">TESAIoT Dev Kit <b>ทดสอบแล้ว</b> บนพอร์ต <code>1884</code> (เฟิร์มแวร์ 2.8.6) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วบนพอร์ตเดียวกัน MQTT Explorer ยังไม่ได้ทดสอบ Eva Kit <b>ยังไม่ได้ทดสอบ</b> และ reTerminal ทดสอบโมดูล MQTT แล้ว (พอร์ต 1884 ไม่มี TLS) ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
 ---
 
