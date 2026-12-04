@@ -607,9 +607,9 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a> แต่ละไฟล์กด <b>Open in Python</b></p>
 <ol class="steps">
-<li><span>s10-01 บรรทัด 15 <code>DEVICE_ID = "eva-07"</code> (เลขโต๊ะตัวเอง) บรรทัด 16 <code>ROOT = "bento/&lt;ชื่อผู้ใช้&gt;"</code> → <b>Program to Device</b> ดู topic (เขียว) กับ wildcard (ส้ม)</span></li>
+<li><span>s10-01 บรรทัด 16 <code>USERNAME</code> เป็นชื่อผู้ใช้จาก <code>/me</code> (<code>ROOT = "bento"</code> ตั้งให้แล้ว) → <b>Program to Device</b> ดู topic (เขียว) กับ wildcard (ส้ม)</span></li>
 <li><span>เขียน topic 4 ตัวของหน้างานที่เลือก และ wildcard 2 ตัวที่ฝั่งรับจะใช้ ลงใบงาน</span></li>
-<li><span>s10-02 แก้ <code>good</code> บรรทัด 45–48 เป็น payload ของหน้างาน มี <code>id</code> มีหน่วย ตัวเลขเป็นตัวเลข ส่งใหม่แล้วดูขนาด</span></li>
+<li><span>s10-02 แก้ <code>good</code> บรรทัด 48–51 เป็น payload ของหน้างาน มี <code>id</code> มีหน่วย ตัวเลขเป็นตัวเลข ส่งใหม่แล้วดูขนาด</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดแสดง topic ที่ขึ้นต้น <code>bento/&lt;ชื่อผู้ใช้&gt;/eva-&lt;เลขโต๊ะ&gt;/</code> และตารางครบ 4 แถว พร้อมขนาดไบต์ที่อ่านจากจอบอร์ดจริง</div>
 </div>
