@@ -196,7 +196,7 @@
 
 ### ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 - **เป้า:** รู้ว่าคาบนี้ใช้ broker ของ Scene ที่จับคู่
-- **ทำ:** Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน กับ Eva Kit **ยังไม่ได้ทดสอบ** และ reTerminal ทดสอบโมดูล MQTT แล้ว (พอร์ต 1884 ไม่มี TLS) หน้าแอปคาบ 12 ใช้โหมด `class` ได้
+- **ทำ:** Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน กับ Eva Kit **ยังไม่ได้ทดสอบ** และ reTerminal ทดสอบโมดูล MQTT แล้ว (พอร์ต 1884 ไม่มี TLS) หน้าแอปคาบ 12 ใช้โหมด `class` ได้ บอร์ดต่อ TLS พอร์ต `8886` ได้เมื่อเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป (`mqtt.connect(tls=True)`) และเฉพาะ `broker.bentoedge.com` โฮสต์อื่นยังขึ้น `no CA from pairing` รุ่นต่ำกว่านั้นและ reTerminal ใช้พอร์ต `1884`
 - **ผ่านเมื่อ:** บอกได้ว่าข้อมูลของทีมวิ่งผ่าน broker ของ Scene
 - **อ่านต่อ:** [ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้](../../tracks/CLASS_BROKER_th.md)
 

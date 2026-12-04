@@ -1070,7 +1070,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 <div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าจอ reTerminal ไม่ต้องพิมพ์ broker<br><b>ทำ:</b> จอ reTerminal ต่อผ่าน Scene ที่จับคู่ (สนามของฉัน) ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน: ทดสอบโมดูล MQTT ของ reTerminal แล้ว (พอร์ต 1884 ไม่มี TLS) แต่คาบนี้ยังใช้ทางจับคู่กับ Scene<br><b>ผ่านเมื่อ:</b> บอกได้ว่าค่าของจอมาจาก broker ของ Scene</div>
 
-<div class="tip">TESAIoT Dev Kit <b>ทดสอบแล้ว</b> บนพอร์ต <code>1884</code> (เฟิร์มแวร์ 2.8.6) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วบนพอร์ตเดียวกัน MQTT Explorer ยังไม่ได้ทดสอบ Eva Kit <b>ยังไม่ได้ทดสอบ</b> และ reTerminal ทดสอบโมดูล MQTT แล้ว (พอร์ต 1884 ไม่มี TLS) ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+<div class="tip">TESAIoT Dev Kit <b>ทดสอบแล้ว</b> บนพอร์ต <code>1884</code> (เฟิร์มแวร์ 2.8.6) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วบนพอร์ตเดียวกัน MQTT Explorer ยังไม่ได้ทดสอบ Eva Kit <b>ยังไม่ได้ทดสอบ</b> และ reTerminal ทดสอบโมดูล MQTT แล้ว (พอร์ต 1884 ไม่มี TLS) บอร์ดต่อ TLS พอร์ต <code>8886</code> ได้เมื่อเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> ต่ำกว่านั้นใช้ <code>1884</code> ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
 ---
 
