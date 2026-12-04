@@ -177,7 +177,7 @@ Embedded Systems Integration · คาบ 12 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<div class="tip">แอปของเราต่อโบรกเกอร์ห้องเรียน <b>broker.bentoedge.com</b> ผ่าน <code>wss://</code> ด้วยบัญชีของตัวเอง (ขอรหัสผ่านที่ /me แล้วพิมพ์ในช่องรหัสผ่านของแอป)</div>
+<div class="tip">แอปของเราต่อโบรกเกอร์ห้องเรียน <b>broker.bentoedge.com</b> ผ่าน <code>wss://</code> ด้วยบัญชีของตัวเอง (ชื่อผู้ใช้จาก /me รหัสผ่านบนบัตร พิมพ์ในช่องรหัสผ่านของแอป)</div>
 
 <div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส (sessions/s12-mobile-app/app-template) ขนาดมือถือ โหมดทดลอง</div>
 
@@ -799,7 +799,7 @@ clearTimeout(S.pending.timer);
 </div>
 <div>
 <ol class="steps">
-<li><span>ขอรหัสผ่านที่ <b>broker.bentoedge.com/me</b> · <code>app.js</code>: <code>CLASS_USER</code> = <code>"&lt;ชื่อผู้ใช้&gt;"</code> แล้วเปิด <code>http://localhost:8000/</code> พิมพ์รหัสผ่านในช่องของแอป</span></li>
+<li><span>ชื่อผู้ใช้จาก <b>broker.bentoedge.com/me</b> รหัสผ่านบนบัตร · <code>app.js</code>: <code>CLASS_USER</code> = <code>"&lt;ชื่อผู้ใช้&gt;"</code> แล้วเปิด <code>http://localhost:8000/</code> พิมพ์รหัสผ่านในช่องของแอป</span></li>
 <li><span>ป้ายหัวแอปต้องขึ้น <b>ต่อแล้ว · โบรกเกอร์ห้องเรียน</b> · แทนบอร์ดด้วย MQTT Explorer (Port <code>8886</code> + Encryption) subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code></span></li>
 <li><span>Publish ไปหัวข้อท้ายหน้าแอป <code>.../elder/dev/eva-07/telemetry</code> เช่น <code>{"dev":"eva-07","seq":2,"level":92,"lvl":2,"alarms":["value_high"]}</code> (ไม่ติ๊ก retain)</span></li>
 <li><span>กด <b>รับทราบเตือน</b> แล้วตอบที่ <code>.../ack</code> ด้วย <code>{"id":1,"ok":1,"why":"acked"}</code> · มือถือ Wi-Fi วงเดียวกัน เปิด <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code> พิมพ์รหัสผ่านอีกครั้ง</span></li>
@@ -808,7 +808,7 @@ clearTimeout(S.pending.timer);
 </div>
 </div>
 
-<div class="tip">① ป้ายขึ้น "ตั้ง CLASS_USER ใน app.js ให้ครบ": ยังเป็นตัวยึด แก้เป็นชื่อผู้ใช้พิมพ์เล็ก ② auth หรือ password ผิด: หยุด อย่าลองวน ขอรหัสใหม่ที่ /me ③ ส่งแล้วแอปเงียบ: หัวข้อต้องตรงทุกตัวอักษร ④ ทาง A ไม่มีค่า: หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code></div>
+<div class="tip">① ป้ายขึ้น "ตั้ง CLASS_USER ใน app.js ให้ครบ": ยังเป็นตัวยึด แก้เป็นชื่อผู้ใช้พิมพ์เล็ก ② auth หรือ password ผิด: หยุด อย่าลองวน ตรวจรหัสผ่านบนบัตร ③ ส่งแล้วแอปเงียบ: หัวข้อต้องตรงทุกตัวอักษร ④ ทาง A ไม่มีค่า: หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code></div>
 
 ---
 
@@ -837,7 +837,7 @@ clearTimeout(S.pending.timer);
 
 ## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> แอปมือถือต่อโบรกเกอร์ห้องเรียนผ่าน wss (หน้าเว็บต้องเข้ารหัส ใช้พอร์ต <code>1884</code> ไม่ได้)<br><b>ทำ:</b> ใน <code>app.js</code> ตั้ง <code>CLASS_USER</code> เป็น <code>&lt;ชื่อผู้ใช้&gt;</code> (พิมพ์เล็กทั้งหมด) และ แอปเริ่มที่โหมด <code>class</code> อยู่แล้ว (<code>USE_CLASS_BROKER: true</code>) ขอรหัสผ่านที่ <b>broker.bentoedge.com/me</b> ก่อน แอปถามรหัสผ่านในช่องที่ไม่โชว์ตัวอักษร ไม่เขียนลงไฟล์ topic ของแอปขึ้นต้น <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> (บรรทัด topic ท้ายหน้าแอปบอกเต็ม เช่น <code>bento/&lt;ชื่อผู้ใช้&gt;/elder/dev/eva-07/telemetry</code>) ให้ตัวส่ง (MQTT Explorer) ส่ง JSON ไปที่ topic นั้น เช่น <code>{"dev":"eva-07","seq":1,"level":50,"lvl":0}</code> ถ้า Chrome ถามบันทึกรหัสผ่าน กด <b>ไม่</b> <b>ห้าม commit รหัสผ่านลง repo หรือหน้าที่แชร์</b><br><b>ผ่านเมื่อ:</b> ป้ายหัวแอปขึ้น <code>ต่อแล้ว · โบรกเกอร์ห้องเรียน</code> และเห็นค่าที่ส่งเองบนหน้าแอป</div>
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> แอปมือถือต่อโบรกเกอร์ห้องเรียนผ่าน wss (หน้าเว็บต้องเข้ารหัส ใช้พอร์ต <code>1884</code> ไม่ได้)<br><b>ทำ:</b> ใน <code>app.js</code> ตั้ง <code>CLASS_USER</code> เป็น <code>&lt;ชื่อผู้ใช้&gt;</code> (พิมพ์เล็กทั้งหมด) และ แอปเริ่มที่โหมด <code>class</code> อยู่แล้ว (<code>USE_CLASS_BROKER: true</code>) เตรียมชื่อผู้ใช้จาก <b>broker.bentoedge.com/me</b> กับรหัสผ่านบนบัตรก่อน แอปถามรหัสผ่านในช่องที่ไม่โชว์ตัวอักษร ไม่เขียนลงไฟล์ topic ของแอปขึ้นต้น <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> (บรรทัด topic ท้ายหน้าแอปบอกเต็ม เช่น <code>bento/&lt;ชื่อผู้ใช้&gt;/elder/dev/eva-07/telemetry</code>) ให้ตัวส่ง (MQTT Explorer) ส่ง JSON ไปที่ topic นั้น เช่น <code>{"dev":"eva-07","seq":1,"level":50,"lvl":0}</code> ถ้า Chrome ถามบันทึกรหัสผ่าน กด <b>ไม่</b> <b>ห้าม commit รหัสผ่านลง repo หรือหน้าที่แชร์</b><br><b>ผ่านเมื่อ:</b> ป้ายหัวแอปขึ้น <code>ต่อแล้ว · โบรกเกอร์ห้องเรียน</code> และเห็นค่าที่ส่งเองบนหน้าแอป</div>
 
 <div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วทั้งสองพอร์ต MQTT Explorer ยังไม่ได้ทดสอบ หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
