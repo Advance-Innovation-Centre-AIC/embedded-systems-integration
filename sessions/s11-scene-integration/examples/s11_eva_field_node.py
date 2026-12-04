@@ -135,7 +135,7 @@ def make_topics(who):        # พื้นที่ของบอร์ดเ�
 
 
 make_topics(DEVICE)
-if len(CLIENT) > 23:
+if not USE_CLASS_BROKER and len(CLIENT) > 23:   # โหมดโบรกเกอร์ห้องเรียนไม่ใช้ CLIENT
     print("CLIENT ยาวเกิน 23 ตัว ย่อ DEVICE / CLIENT longer than 23")
 
 
