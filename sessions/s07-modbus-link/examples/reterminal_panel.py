@@ -31,15 +31,13 @@ LOW, HIGH = 20, 80           # ต่ำกว่า LOW หรือสูง�
 STALE_MS = 6000              # ไม่มีค่าใหม่นานเท่านี้ = ข้อมูลขาด
 RETRY_MS = 10000             # ต่อไม่ได้: ลองใหม่ทุก 10 วินาที
 # ---- โบรกเกอร์ห้องเรียน (ทางเลือก ดู tracks/CLASS_BROKER_th.md) ----
-# True = ใช้ broker.bentoedge.com พอร์ต 1884 กับ topic ในพื้นที่ของเรา
-# ยังไม่ได้ทดสอบบนบอร์ดนี้ (รอรอบทดสอบบอร์ด) ใช้ False ไปก่อนถ้าไม่แน่ใจ
+# True = ใช้ broker.bentoedge.com พอร์ต 1884 ชื่อผู้ใช้กับรหัสผ่านพิมพ์บนจอตอนรัน
+# ไม่เก็บลงไฟล์ และล้างรหัสออกจากหน่วยความจำหลังต่อติด ยังไม่ได้ทดสอบบนบอร์ดนี้
 USE_CLASS_BROKER = False
-CLASS_USER = "51445964-<รหัสผู้เรียน>"   # พิมพ์เล็ก ใช้รหัสของตัวเอง
-CLASS_PASSWORD = ""          # ใส่ตอนทดสอบเท่านั้น ห้าม commit ห้ามส่งให้ใคร ส่งลงบอร์ดแล้วต้องส่งโปรแกรมที่ไม่มีรหัสทับก่อนคืนบอร์ด
-if USE_CLASS_BROKER:
-    BROKER = "broker.bentoedge.com"
-    BROKER_PORT = 1884
-    PREFIX = "bento/" + CLASS_USER + "/"
+# ใช้เฉพาะเมื่อเฟิร์มแวร์ไม่มีแป้นพิมพ์บนจอ (ui.Keyboard) ถ้ามีแป้นพิมพ์ปล่อยว่างไว้
+# คำเตือน: ถ้าพิมพ์รหัสลงในไฟล์ ห้าม commit ห้ามส่งหรือแชร์ไฟล์ และต้องลบรหัสออกเมื่อเลิกคลาส
+CLASS_USER = ""              # เช่น 51445964-<รหัสผู้เรียน> (พิมพ์เล็ก)
+CLASS_PASSWORD = ""
 
 EVA = "eva-" + DESK
 CLIENT = "bento-esi-ret-" + DESK   # client id ต้องไม่ซ้ำใครในห้อง (ไม่เกิน 23 ไบต์)
@@ -92,6 +90,52 @@ def sy(v):                   # y บนกริด 398 เป็น y บนจ
     return v * H // 398
 
 
+# ---- โบรกเกอร์ห้องเรียน: พิมพ์ชื่อผู้ใช้กับรหัสผ่านบนจอ ----
+CRED = {"user": CLASS_USER, "pw": CLASS_PASSWORD}
+
+
+def ask_login():
+    """ฟอร์มสองช่อง แป้นพิมพ์เดียว (รูปแบบเดียวกับตัวอย่าง aiot-s09-11) ไม่พิมพ์รหัสลงคอนโซล"""
+    if not (hasattr(ui, "Keyboard") and hasattr(ui, "Textarea")):
+        return               # ไม่มีแป้นพิมพ์: ใช้ค่าคงที่ข้างบน (ดูคำเตือน)
+    ui.screen()
+    ui.Panel(None, 0, 0, W, H, BG, BG, 0)
+    ui.Label("บัญชีโบรกเกอร์ห้องเรียน", x=sx(24), y=sy(8), color=T1, value=28)
+    ui.Label("ชื่อผู้ใช้", x=sx(24), y=sy(48), color=T2, value=20)
+    ta_user = ui.Textarea(text="", x=sx(24), y=sy(72), w=sx(328), h=sy(88), color=T1)
+    ui.Label("รหัสผ่าน", x=sx(384), y=sy(48), color=T2, value=20)
+    ta_pw = ui.Textarea(text="", x=sx(384), y=sy(72), w=sx(304), h=sy(88), color=T1)
+    ta_pw.prop(ui.PROP_PASSWORD, 1)      # โหมดดาว
+    ta_user.listen("focused")
+    ta_pw.listen("focused")
+    kb = ui.Keyboard(x=sx(24), y=sy(176), w=sx(440), h=sy(192), color=T1)
+    kb.bind(ta_user)
+    kb.listen("ready", "cancel")
+    go = ui.Button("เชื่อมต่อ", x=sx(496), y=sy(280), w=sx(192), h=sy(88), color=OK, value=24)
+    fields = {ta_user.id(): ta_user, ta_pw.id(): ta_pw}
+    while True:
+        for ev in ui.poll():
+            if ev["type"] == "focused" and ev["handle"] in fields:
+                kb.bind(fields[ev["handle"]])
+            elif ev["type"] == "clicked" and ev["handle"] == go.id():
+                user = ta_user.text().strip().lower()
+                pw = ta_pw.text().strip()
+                if user and pw:
+                    CRED["user"] = user
+                    CRED["pw"] = pw
+                    return
+        time.sleep_ms(50)
+
+
+if USE_CLASS_BROKER:
+    ask_login()
+    BROKER = "broker.bentoedge.com"
+    BROKER_PORT = 1884
+    PREFIX = "bento/" + CRED["user"] + "/"
+    T_FIELD = PREFIX + EVA + "/field"
+    T_ACK = PREFIX + EVA + "/ack"
+
+
 ui.screen()
 ui.Panel(None, 0, 0, W, H, BG, BG, 0)
 ui.Label("จอหน้างาน: ค่าจาก " + EVA, sx(100), sy(20), value=28, color=T1)
@@ -116,16 +160,17 @@ L = {"link": False, "live": False, "acks": 0}
 def link():
     if mqtt is None or not BROKER:
         return
-    if USE_CLASS_BROKER and not CLASS_PASSWORD:
-        note.text("ใส่ CLASS_PASSWORD ก่อน")
+    if USE_CLASS_BROKER and not CRED["pw"]:
+        note.text("ไม่มีรหัสผ่าน: รันใหม่แล้วพิมพ์บนจอ")
         return
     try:
         if USE_CLASS_BROKER:
             L["link"] = mqtt.connect(BROKER, BROKER_PORT, client_id=CLIENT,
-                                     username=CLASS_USER, password=CLASS_PASSWORD)
+                                     username=CRED["user"], password=CRED["pw"])
         else:
             L["link"] = mqtt.connect(BROKER, BROKER_PORT, client_id=CLIENT)
         if L["link"]:
+            CRED["pw"] = ""      # ล้างรหัสออกจากหน่วยความจำหลังต่อติด
             mqtt.subscribe(T_FIELD)
             note.text("ต่อ broker แล้ว รอ " + EVA)
     except OSError:          # ต่อ broker ไม่ได้: SIM ต่อไป
