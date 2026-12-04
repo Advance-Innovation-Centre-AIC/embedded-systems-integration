@@ -534,7 +534,7 @@ Embedded Systems Integration · คาบ 8 / 15
 
 <div class="budget"><span>broker <b>broker.bentoedge.com</b> : <b>8886</b> TLS</span><span>topic <b>bento/&lt;ชื่อผู้ใช้&gt;/…</b></span><span>Eva <b>bento-esi-eva-&lt;โต๊ะ&gt;</b></span><span>reTerminal <b>bento-esi-ret-&lt;โต๊ะ&gt;</b></span><span>ข้อความ <b>&lt; 255 ไบต์</b></span></div>
 
-<div class="tip"><b>ก่อนเริ่ม:</b> ชื่อผู้ใช้ดูที่ <code>broker.bentoedge.com/me</code> รหัสผ่านอยู่บนบัตร เก็บบัตรไว้กับตัว ไม่พิมพ์ลงไฟล์ ตั้ง <code>USE_CLASS_BROKER = True</code> แล้วพิมพ์ชื่อผู้ใช้กับรหัสผ่านบนจอ ทั้ง Eva และ reTerminal ใช้บัญชีเดียวกัน</div>
+<div class="tip"><b>ก่อนเริ่ม:</b> ชื่อผู้ใช้ดูที่ <code>broker.bentoedge.com/me</code> รหัสผ่านใช้รหัสบนบัตร (ไม่ได้รับบัตร บัตรหาย หรือลืม กด ขอรหัสผ่าน MQTT ใหม่ ที่ /me) เก็บรหัสไว้กับตัว ไม่พิมพ์ลงไฟล์ ตั้ง <code>USE_CLASS_BROKER = True</code> แล้วพิมพ์ชื่อผู้ใช้กับรหัสผ่านบนจอ ทั้ง Eva และ reTerminal ใช้บัญชีเดียวกัน</div>
 
 ---
 
@@ -879,7 +879,7 @@ words, colour = judge(V["level"], fresh)
 
 ## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> งานรวมของเราส่งข้อมูลผ่านโบรกเกอร์ห้องเรียน ที่แต่ละคนมีพื้นที่ topic ของตัวเอง<br><b>ทำ:</b> ① ดูชื่อผู้ใช้ที่ <code>broker.bentoedge.com/me</code> รหัสผ่านอยู่บนบัตรที่ผู้สอนแจก (ถ้าบัตรหายกด <b>ขอรหัสผ่าน MQTT ใหม่</b> รหัสเดิมใช้ไม่ได้ทันที) ② ตั้ง <code>USE_CLASS_BROKER = True</code> แล้วพิมพ์ชื่อผู้ใช้ <code>&lt;ชื่อผู้ใช้&gt;</code> กับรหัสผ่านบนจอ ทั้งสองบอร์ดใช้บัญชีเดียวกัน ③ topic ขึ้นต้น <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> เพื่อนอ่านไม่ได้ ถ้าอยากให้เพื่อนเห็น ส่งที่ <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/…</code> และฟัง <code>class/&lt;รหัสรุ่น&gt;/#</code> ④ ส่งแต่ค่าทดสอบ ห้ามข้อมูลส่วนตัวของใคร<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของงานตัวเองอยู่บน broker ไหน topic อะไร และใครอ่านได้บ้าง</div>
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> งานรวมของเราส่งข้อมูลผ่านโบรกเกอร์ห้องเรียน ที่แต่ละคนมีพื้นที่ topic ของตัวเอง<br><b>ทำ:</b> ① ดูชื่อผู้ใช้ที่ <code>broker.bentoedge.com/me</code> รหัสผ่านใช้รหัสบนบัตรที่ผู้สอนแจก (ไม่ได้รับบัตร บัตรหาย หรือลืม กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่ /me ได้รหัสใหม่ แสดงครั้งเดียว รหัสเดิมใช้ไม่ได้ทันที) ② ตั้ง <code>USE_CLASS_BROKER = True</code> แล้วพิมพ์ชื่อผู้ใช้ <code>&lt;ชื่อผู้ใช้&gt;</code> กับรหัสผ่านบนจอ ทั้งสองบอร์ดใช้บัญชีเดียวกัน ③ topic ขึ้นต้น <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> เพื่อนอ่านไม่ได้ ถ้าอยากให้เพื่อนเห็น ส่งที่ <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/…</code> และฟัง <code>class/&lt;รหัสรุ่น&gt;/#</code> ④ ส่งแต่ค่าทดสอบ ห้ามข้อมูลส่วนตัวของใคร<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของงานตัวเองอยู่บน broker ไหน topic อะไร และใครอ่านได้บ้าง</div>
 
 <div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วทั้งสองพอร์ต MQTT Explorer ยังไม่ได้ทดสอบ ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
