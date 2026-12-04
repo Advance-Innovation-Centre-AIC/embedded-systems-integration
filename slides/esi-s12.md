@@ -795,7 +795,7 @@ clearTimeout(S.pending.timer);
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s11-pathb-ide.webp" alt="BENTO IDE เลข 1 ที่บรรทัดตั้งค่าหัวไฟล์ เลข 2 ที่ปุ่ม Run on Emulator ป้าย LIVE และบรรทัดใน TERMINAL" style="max-height:300px"></div>
-<div class="credit">[รูปใหม่] ภาพนี้ยังเป็นของรุ่นเก่า รอเปลี่ยนเป็นภาพ MQTT Explorer ส่งค่าเข้า <code>bento/&lt;ชื่อผู้ใช้&gt;/…</code> และแอปขึ้น <b>ต่อแล้ว · โบรกเกอร์ห้องเรียน</b></div>
+<div class="credit">เลข 1 ที่บรรทัด <code>USE_CLASS_BROKER = True</code> เลข 2 ที่ปุ่ม Run on Emulator · ชื่อผู้ใช้ในภาพเป็นบัญชีตัวอย่าง · บรรทัดสถานะล่างจอในภาพเป็นข้อความรุ่นก่อน ตอนนี้ขึ้น <b>ต่อ broker ห้องเรียนแล้ว</b></div>
 </div>
 <div>
 <ol class="steps">

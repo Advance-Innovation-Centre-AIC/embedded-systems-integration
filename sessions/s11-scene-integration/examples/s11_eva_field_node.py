@@ -49,7 +49,8 @@ except ImportError:          # บอร์ดนี้ไม่มี MQTT: ค
 # ---- โบรกเกอร์ห้องเรียน (ทางเลือกของคาบนี้ ดู tracks/CLASS_BROKER_th.md) ----
 # False = จับคู่กับ Scene ตามเดิม (SCENE_IP) · True = ต่อ broker.bentoedge.com ด้วย TLS พอร์ต 8886
 # ชื่อผู้ใช้กับรหัสผ่านจาก /me พิมพ์บนจอตอนรัน ไม่เก็บลงไฟล์ และล้างรหัสออกจากหน่วยความจำหลังต่อติด
-# บรรทัดต่อ TLS ทดสอบบน Eva Kit จริงแล้ว ไฟล์นี้ทั้งไฟล์ยังไม่ได้ทดสอบ ต้องเฟิร์มแวร์ Eva Kit 1.13.4 ขึ้นไป
+# ทดสอบใน BENTO Emulator แล้ว 4 ธ.ค. (ต่อผ่าน WebSocket ไม่ได้ผ่าน TLS พอร์ต 8886) ไฟล์นี้ทั้งไฟล์ยังไม่ได้ทดสอบบนบอร์ดจริง
+# บรรทัดต่อ TLS ทดสอบบน Eva Kit จริงแล้ว (ไฟล์คาบ 7) ต้องเฟิร์มแวร์ Eva Kit 1.13.4 ขึ้นไป
 USE_CLASS_BROKER = False
 # ใช้เฉพาะเมื่อพิมพ์บนจอไม่ได้ ถ้าใส่ทั้งสองค่าไว้ โปรแกรมข้ามฟอร์ม ถ้าพิมพ์บนจอได้ปล่อยว่างไว้
 # คำเตือน: ถ้าพิมพ์รหัสลงในไฟล์ ห้าม commit ห้ามส่งหรือแชร์ไฟล์ และต้องลบรหัสออกเมื่อเลิกคลาส
@@ -235,7 +236,8 @@ def draw():
     if L["live"]:
         show(tag, "tag", "LIVE")
         tint(tag, "tagc", OK)
-        show(link_lbl, "link", "BENTO App: ต่อ Scene แล้ว ส่ง %d ครั้ง" % L["sent"])
+        where = "ต่อ broker ห้องเรียนแล้ว" if USE_CLASS_BROKER else "BENTO App: ต่อ Scene แล้ว"
+        show(link_lbl, "link", "%s ส่ง %d ครั้ง" % (where, L["sent"]))
     else:
         show(tag, "tag", "SIM")
         tint(tag, "tagc", SIM_C)
