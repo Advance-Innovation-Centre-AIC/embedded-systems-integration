@@ -156,7 +156,7 @@ note = ui.Label(" ", sx(420), sy(330), value=20, color=T3)
 
 # ---- 5) โปรแกรมหลัก ----
 V = {"level": 50, "call": 0, "n": 0, "at": time.ticks_ms()}
-L = {"link": False, "live": False, "acks": 0}
+L = {"link": False, "live": False, "acks": 0, "note": ""}   # note: wait / rx / lost = บรรทัดสถานะล่าง
 
 
 def link():
@@ -173,6 +173,7 @@ def link():
             CRED["pw"] = ""      # ล้างรหัสออกจากหน่วยความจำหลังต่อติด
             mqtt.subscribe(T_FIELD)
             note.text("ต่อ broker แล้ว รอ " + EVA)
+            L["note"] = "wait"
         elif USE_CLASS_BROKER:
             CRED["pw"] = ""      # รหัสผิด: ไม่ลองซ้ำ ให้พิมพ์ใหม่
             note.text(LOGIN_FAIL)
@@ -187,6 +188,7 @@ def check_link():            # ทุก 1 วินาที: ยังต่�
     if L["link"] and not mqtt.is_connected():
         L["link"] = False
         L["live"] = False
+        L["note"] = ""
         note.text("broker หลุด จะลองใหม่")
 
 
@@ -245,6 +247,13 @@ def draw():
     lamp.color(ALARM if (fresh and V["call"]) else OFF_C)
     word.text("ปุ่มเรียก: มีคนกด" if V["call"] else "ปุ่มเรียก: ว่าง")
     seen.text("ค่าล่าสุดเมื่อ %d วินาทีก่อน" % (age // 1000))
+    if L["link"]:            # บรรทัดล่างบอกตามที่รับค่าอยู่จริง เขียนใหม่เมื่อสถานะเปลี่ยนเท่านั้น (ข้อความรับทราบอยู่ต่อจนกว่าจะเปลี่ยน)
+        want = "rx" if (L["live"] and fresh) else ("lost" if L["live"] else "wait")
+        if want != L["note"]:
+            L["note"] = want
+            note.text({"rx": "รับค่าจาก " + EVA + " อยู่",
+                       "lost": "ค่าขาด รอ " + EVA,
+                       "wait": "ต่อ broker แล้ว รอ " + EVA}[want])
     if not L["live"]:
         tag.text("SIM")
         tag.color(WARN)
