@@ -162,7 +162,7 @@ Embedded Systems Integration · คาบ 5 / 15
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอ Eva Kit ไล่ป้ายสามขั้น WiFi broker publish เป็นสีเขียว"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> Eva Kit ส่งค่าขึ้น broker.hivemq.com</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอ Eva Kit ไล่ป้ายสามขั้น WiFi broker publish เป็นสีเขียว"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> Eva Kit ส่งค่าขึ้น broker.bentoedge.com (TLS 8886)</figcaption></figure>
 <figure><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอเทียบจำนวนที่ publish บอกว่าส่ง กับที่วนกลับมาจริง"><figcaption style="font-size:.74em"><b>กิจกรรม 4</b> นับเองว่าบอกว่าส่งกี่ใบ กลับมาจริงกี่ใบ</figcaption></figure>
 <figure><img src="img/guide/tls_status.webp" alt="หน้าตั้งค่าความปลอดภัยของ BENTO Scene ตารางสถานะ TLS"><figcaption style="font-size:.74em"><b>งานรวม</b> Scene บนโน้ตบุ๊กเปิด TLS แล้วรับ Eva Kit ทางพอร์ตเข้ารหัส</figcaption></figure>
 </div>
@@ -238,7 +238,7 @@ Embedded Systems Integration · คาบ 5 / 15
 ## broker ส่งต่อตามชื่อ topic ให้ทุกเครื่องที่แจ้งรับไว้
 
 <div class="fig">
-<svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:410px" role="img" aria-label="Eva Kit publish ไป broker.hivemq.com แล้ว broker ถ่ายสำเนาให้ผู้ที่ subscribe ตรง topic เท่านั้น">
+<svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:410px" role="img" aria-label="Eva Kit publish ไป broker.bentoedge.com แล้ว broker ถ่ายสำเนาให้ผู้ที่ subscribe ตรง topic ในพื้นที่ที่มีสิทธิ์เท่านั้น">
 <defs><g id="s04-env"><rect x="-24" y="-16" width="48" height="32" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-24 -16 L0 3 L24 -16" fill="none" stroke="#ef6c00" stroke-width="3"/></g></defs>
 <g fill="none" stroke-width="3" stroke-dasharray="7 6"><path d="M222 200 H448" stroke="#90a4ae"/><path d="M692 180 L828 72" stroke="#90a4ae"/><path d="M692 200 H828" stroke="#90a4ae"/><path d="M692 220 L828 328" stroke="#cfd8dc"/></g>
 <rect x="20" y="140" width="200" height="120" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
@@ -246,22 +246,22 @@ Embedded Systems Integration · คาบ 5 / 15
 <text x="166" y="186" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
 <text x="166" y="210" font-size="16" fill="#37474f" text-anchor="middle">eva-07</text>
 <text x="120" y="244" font-size="16" fill="#37474f" text-anchor="middle">publish</text>
-<text x="335" y="232" font-size="14" font-family="monospace" fill="#e65100" text-anchor="middle">bento-esi/eva-07/telemetry</text>
+<text x="335" y="228" font-size="13" font-family="monospace" fill="#e65100" text-anchor="middle">bento/&lt;ผู้ใช้&gt;/</text><text x="335" y="246" font-size="13" font-family="monospace" fill="#e65100" text-anchor="middle">eva-07/telemetry</text>
 <rect x="450" y="120" width="240" height="160" rx="18" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/><g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.35;0.40;0.45;1"/><rect x="443" y="113" width="254" height="174" rx="22" fill="none" stroke="#7e57c2" stroke-width="8"/></g>
-<g text-anchor="middle"><text x="570" y="176" font-size="21" font-weight="700" fill="#4527a0">broker.hivemq.com</text><text x="570" y="204" font-size="16" fill="#37474f">พอร์ต 1883</text><text x="570" y="232" font-size="16" fill="#37474f">ไม่เก็บ ไม่คิด</text><text x="570" y="258" font-size="16" fill="#37474f">ถ่ายสำเนาตาม topic</text></g>
+<g text-anchor="middle"><text x="570" y="176" font-size="19" font-weight="700" fill="#4527a0">broker.bentoedge.com</text><text x="570" y="204" font-size="16" fill="#37474f">TLS พอร์ต 8886</text><text x="570" y="232" font-size="16" fill="#37474f">ต้องมีบัญชี</text><text x="570" y="258" font-size="16" fill="#37474f">ถ่ายสำเนาตาม topic</text></g>
 <g text-anchor="middle">
 <rect x="830" y="20" width="260" height="104" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.74;0.76;0.95;1"/><rect x="830" y="20" width="260" height="104" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/></g>
 <text x="960" y="50" font-size="17" font-weight="700" fill="#e65100">MQTT Explorer บนโน้ตบุ๊ก</text>
-<text x="960" y="76" font-size="13" font-family="monospace" fill="#37474f">subscribe bento-esi/eva-07/#</text>
+<text x="960" y="76" font-size="13" font-family="monospace" fill="#37474f">subscribe bento/&lt;ผู้ใช้&gt;/eva-07/#</text>
 <text x="960" y="106" font-size="15" font-weight="700" fill="#2e7d32" opacity="0">ได้รับแล้ว<animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.75;0.76;0.95;1"/></text>
 <rect x="830" y="150" width="260" height="104" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.74;0.76;0.95;1"/><rect x="830" y="150" width="260" height="104" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/></g>
-<text x="960" y="180" font-size="17" font-weight="700" fill="#e65100">จอรวมของห้อง</text>
-<text x="960" y="206" font-size="13" font-family="monospace" fill="#37474f">subscribe bento-esi/+/telemetry</text>
+<text x="960" y="180" font-size="17" font-weight="700" fill="#e65100">ตัวรับอีกตัวของฉัน</text>
+<text x="960" y="206" font-size="13" font-family="monospace" fill="#37474f">subscribe bento/&lt;ผู้ใช้&gt;/+/telemetry</text>
 <text x="960" y="236" font-size="15" font-weight="700" fill="#2e7d32" opacity="0">ได้รับแล้ว<animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.75;0.76;0.95;1"/></text>
 <rect x="830" y="280" width="260" height="104" rx="14" fill="#eceff1" stroke="#b0bec5" stroke-width="3"/>
-<text x="960" y="310" font-size="17" font-weight="700" fill="#607d8b">บอร์ดของเพื่อน eva-08</text>
-<text x="960" y="336" font-size="13" font-family="monospace" fill="#607d8b">subscribe bento-esi/eva-08/#</text>
-<text x="960" y="366" font-size="15" fill="#78909c">topic ไม่ตรง ไม่ได้อะไรเลย</text>
+<text x="960" y="310" font-size="17" font-weight="700" fill="#607d8b">บัญชีของเพื่อน</text>
+<text x="960" y="336" font-size="13" font-family="monospace" fill="#607d8b">subscribe bento/&lt;ผู้ใช้เพื่อน&gt;/#</text>
+<text x="960" y="366" font-size="15" fill="#78909c">ไม่ใช่พื้นที่ของเขา ไม่ได้อะไรเลย</text>
 </g>
 <g opacity="0"><use href="#s04-env"/><text y="-24" font-size="15" font-family="monospace" fill="#e65100" text-anchor="middle">{"count":7}</text><animateMotion dur="6s" repeatCount="indefinite" path="M222 200 H448" keyPoints="0;0;1;1" keyTimes="0;0.05;0.35;1" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.04;0.05;0.35;0.37;1"/></g>
 <g opacity="0"><use href="#s04-env"/><animateMotion dur="6s" repeatCount="indefinite" path="M692 182 L828 74" keyPoints="0;0;1;1" keyTimes="0;0.45;0.74;1" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.44;0.45;0.74;0.76;1"/></g>
@@ -269,7 +269,9 @@ Embedded Systems Integration · คาบ 5 / 15
 </svg>
 </div>
 
-ผู้ส่งไม่รู้ว่าใครรับ ผู้รับไม่รู้ว่าใครส่ง รู้จักกันแค่ broker กับชื่อ topic · สะกด topic ผิดตัวเดียว ข้อความไปที่อื่นแบบเงียบ ๆ
+ผู้ส่งไม่รู้ว่าใครรับ ผู้รับไม่รู้ว่าใครส่ง รู้จักกันแค่ broker กับชื่อ topic · สะกด topic ผิดตัวเดียว หรือส่งนอกพื้นที่ของเรา ข้อความถูกทิ้งแบบเงียบ ๆ
+
+<div class="no"><b>ทำไมไม่ใช้ broker สาธารณะ</b> (เช่น <code>broker.hivemq.com</code>): ใครก็อ่านได้ ไม่มีบัญชี · ห้องเราใช้ <code>broker.bentoedge.com</code> มีบัญชีและพื้นที่ของแต่ละคน</div>
 
 <div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 1–2</div>
 
@@ -462,19 +464,19 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <div class="fig">
 <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:430px" role="img" aria-label="ข้อความเดียวกันบนพอร์ตธรรมดาถูกคนในวง Wi-Fi อ่านออก ส่วนบนพอร์ต TLS อ่านไม่ออก">
-<text x="20" y="30" font-size="21" font-weight="700" fill="#e65100">MQTT ธรรมดา · พอร์ต 1883</text>
+<text x="20" y="30" font-size="21" font-weight="700" fill="#e65100">MQTT ธรรมดา · ไม่เข้ารหัส (พอร์ตมาตรฐาน 1883)</text>
 <path d="M192 100 H908" stroke="#ffb74d" stroke-width="4" stroke-dasharray="10 8"/>
 <rect x="20" y="60" width="170" height="80" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
 <text x="105" y="108" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
 <rect x="910" y="60" width="170" height="80" rx="14" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
 <text x="995" y="96" font-size="20" font-weight="700" fill="#4527a0" text-anchor="middle">broker</text>
-<text x="995" y="122" font-size="14" fill="#37474f" text-anchor="middle">broker.hivemq.com</text>
+<text x="995" y="122" font-size="14" fill="#37474f" text-anchor="middle">พอร์ตธรรมดา</text>
 <rect x="522" y="148" width="56" height="36" rx="4" fill="#37474f"/><path d="M512 188 h76 l-7 8 h-62z" fill="#546e7a"/><ellipse cx="550" cy="166" rx="16" ry="9" fill="#fff"/><circle cx="550" cy="166" r="5" fill="#37474f"/>
 <text x="550" y="218" font-size="15" fill="#546e7a" text-anchor="middle">คนในวง Wi-Fi เดียวกัน</text>
 <g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.42;0.43;0.95;1"/>
 <path d="M550 114 V146" stroke="#c62828" stroke-width="3" stroke-dasharray="5 4"/>
 <rect x="600" y="146" width="300" height="60" rx="10" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
-<text x="614" y="170" font-size="14" font-family="monospace" fill="#37474f">bento-esi/eva-07/telemetry</text>
+<text x="614" y="170" font-size="14" font-family="monospace" fill="#37474f">bento/&lt;ผู้ใช้&gt;/eva-07/telemetry</text>
 <text x="614" y="195" font-size="17" font-weight="700" font-family="monospace" fill="#e65100">{"count":7}</text>
 <text x="888" y="195" font-size="17" font-weight="700" fill="#c62828" text-anchor="end">อ่านออกหมด</text>
 </g>
@@ -501,7 +503,7 @@ Embedded Systems Integration · คาบ 5 / 15
 </svg>
 </div>
 
-TLS ให้สองอย่าง: เข้ารหัสทางเดิน และตรวจว่าปลายทางเป็นตัวจริง · ค่าที่วัดผิดตั้งแต่ต้น ไปถึงก็ยังผิด
+TLS ให้สองอย่าง: เข้ารหัสทางเดิน และตรวจว่าปลายทางเป็นตัวจริง · ค่าที่วัดผิดตั้งแต่ต้น ไปถึงก็ยังผิด · กิจกรรม 3 ของเราใช้ท่อปิดผนึกนี้แล้ว: <code>broker.bentoedge.com</code> พอร์ต 8886
 
 <div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ท่อสองแบบ) · คู่มือ BENTO Scene พื้นฐานที่ 8</div>
 
@@ -559,11 +561,11 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 
 # กิจกรรมของวันนี้
 
-<div class="lead">ทำคนเดียวได้ทุกกิจกรรม กิจกรรม 3–4 ต้องเห็นข้อความของตัวเองบนจอรวมของห้อง</div>
+<div class="lead">ทำคนเดียวได้ทุกกิจกรรม กิจกรรม 3–4 ต้องเห็นข้อความของตัวเองที่ตัวรับ และส่งสำเนาเข้า <code>class/51445964/</code> ให้โค้ชเห็นบนจอรวม</div>
 
 <div class="flow"><b>กิจกรรม 1<br>Wi-Fi</b><i>→</i><b>กิจกรรม 2<br>topic + payload</b><i>→</i><b>กิจกรรม 3<br>publish</b><i>→</i><b>กิจกรรม 4<br>subscribe + echo</b><i>→</i><b>งานรวม<br>MQTTs</b></div>
 
-<div class="budget"><span>ชื่ออุปกรณ์ <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>broker <b>broker.hivemq.com</b> พอร์ต <b>1883</b></span><span>topic <b>bento-esi/eva-&lt;เลขโต๊ะ&gt;/…</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
+<div class="budget"><span>ชื่ออุปกรณ์ <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>broker <b>broker.bentoedge.com</b> TLS <b>8886</b></span><span>บัญชี <b>/me</b> (ขอรหัสผ่านก่อน)</span><span>topic <b>bento/51445964-&lt;รหัสผู้เรียน&gt;/eva-&lt;เลขโต๊ะ&gt;/…</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
 <div class="chal"><b>ท้าทาย:</b> payload ของหน้างานใครเล็กที่สุด แต่เพื่อนอ่านแล้วเข้าใจทุกคีย์โดยไม่ต้องถาม?</div>
 
@@ -605,11 +607,11 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a> แต่ละไฟล์กด <b>Open in Python</b></p>
 <ol class="steps">
-<li><span>s10-01 บรรทัด 15 <code>DEVICE_ID = "eva-07"</code> (เลขโต๊ะตัวเอง) บรรทัด 16 <code>ROOT = "bento-esi"</code> → <b>Program to Device</b> ดู topic (เขียว) กับ wildcard (ส้ม)</span></li>
+<li><span>s10-01 บรรทัด 15 <code>DEVICE_ID = "eva-07"</code> (เลขโต๊ะตัวเอง) บรรทัด 16 <code>ROOT = "bento/51445964-&lt;รหัสผู้เรียน&gt;"</code> → <b>Program to Device</b> ดู topic (เขียว) กับ wildcard (ส้ม)</span></li>
 <li><span>เขียน topic 4 ตัวของหน้างานที่เลือก และ wildcard 2 ตัวที่ฝั่งรับจะใช้ ลงใบงาน</span></li>
 <li><span>s10-02 แก้ <code>good</code> บรรทัด 45–48 เป็น payload ของหน้างาน มี <code>id</code> มีหน่วย ตัวเลขเป็นตัวเลข ส่งใหม่แล้วดูขนาด</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดแสดง topic ที่ขึ้นต้น <code>bento-esi/eva-&lt;เลขโต๊ะ&gt;/</code> และตารางครบ 4 แถว พร้อมขนาดไบต์ที่อ่านจากจอบอร์ดจริง</div>
+<div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดแสดง topic ที่ขึ้นต้น <code>bento/51445964-&lt;รหัสผู้เรียน&gt;/eva-&lt;เลขโต๊ะ&gt;/</code> และตารางครบ 4 แถว พร้อมขนาดไบต์ที่อ่านจากจอบอร์ดจริง</div>
 </div>
 </div>
 
@@ -627,16 +629,16 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank"><code>aiot-s10-03-connect-and-publish</code></a></p>
 <ol class="steps">
-<li><span>เปิดตัวรับบนโน้ตบุ๊กค้างไว้<b>ก่อน</b>: subscribe <code>bento-esi/eva-&lt;เลขโต๊ะ&gt;/#</code> (MQTT Explorer หรือ <code>mosquitto_sub</code> ในใบงาน)</span></li>
-<li><span>บรรทัด 17–18 Wi-Fi ของห้อง · 19 <code>BROKER = "broker.hivemq.com"</code> · 20 <code>DEVICE_ID = "bento-esi-eva-&lt;เลขโต๊ะ&gt;"</code> · 23 <code>TOPIC = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry"</code></span></li>
-<li><span>บรรทัด 94 ลบ <code>username=MQTT_USER, password=MQTT_PASS, </code> ให้เหลือ <code>keepalive=60)</code></span></li>
-<li><span>กด <b>Program to Device</b> ดูป้ายสามขั้นไล่เป็นสีเขียว นับข้อความที่ตัวรับ · แก้บรรทัด 18 กลับเป็นตัวยึด</span></li>
+<li><span>เปิดตัวรับค้างไว้<b>ก่อน</b>: ต่อ <code>broker.bentoedge.com</code> <code>8886</code> เปิด tls ด้วยบัญชี <code>/me</code> subscribe <code>bento/51445964-&lt;รหัสผู้เรียน&gt;/eva-&lt;เลขโต๊ะ&gt;/#</code> (ในใบงาน)</span></li>
+<li><span>บรรทัด 17–18 Wi-Fi · 19 <code>BROKER = "broker.bentoedge.com"</code> · 20 <code>DEVICE_ID</code> · 21 <code>MQTT_USER</code> · 22 <code>MQTT_PASS</code> (จาก <code>/me</code>) · 23 <code>TOPIC = "bento/51445964-&lt;รหัสผู้เรียน&gt;/eva-&lt;เลขโต๊ะ&gt;/telemetry"</code></span></li>
+<li><span>บรรทัด 93 <code>port=1883</code> เป็น <code>port=8886</code> · บรรทัด 94 เติม <code>tls=True, </code> ก่อน <code>keepalive=60)</code></span></li>
+<li><span>กด <b>Program to Device</b> ดูป้ายสามขั้นไล่เป็นสีเขียว นับข้อความที่ตัวรับ · ส่งสำเนาให้โค้ช: บรรทัด 23 เป็น <code>class/51445964/51445964-&lt;รหัสผู้เรียน&gt;/eva-&lt;เลขโต๊ะ&gt;/telemetry</code> แล้วส่งอีกรอบ · แก้บรรทัด 18, 22 กลับเป็นตัวยึด</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบนจอรวมครบ 10 ข้อความ <code>count</code> เรียง 1 ถึง 10 ไม่ข้าม และ <code>id</code> ตรงกับชื่ออุปกรณ์</div>
+<div class="see"><b>ผ่านเมื่อ</b> ตัวรับของเราเห็นครบ 10 ข้อความ <code>count</code> เรียง 1 ถึง 10 ไม่ข้าม <code>id</code> ตรงกับชื่ออุปกรณ์ และโค้ชเห็นสำเนาบนจอรวม</div>
 </div>
 </div>
 
-<div class="tip">① ขั้น 2 แดง: สะกดชื่อ broker ผิด หรือ Wi-Fi ห้องปิดพอร์ต 1883 ② ใช้ <code>username=</code> ไม่ใช่ <code>user=</code> ③ <code>client_id</code> ซ้ำเพื่อน สองบอร์ดจะเตะกันหลุดทั้งคาบ</div>
+<div class="tip">① ขั้น 2 แดง: ชื่อผู้ใช้หรือรหัสผ่านผิด สะกด broker ผิด หรือ Wi-Fi ปิดพอร์ต 8886 ② <code>client_id</code> ซ้ำเพื่อน สองบอร์ดเตะกันหลุด ③ ต่อได้แต่ตัวรับเงียบ: topic อยู่นอกพื้นที่ ถูกทิ้งเงียบ ๆ ④ เฟิร์มแวร์ต่ำกว่า 1.13.4: ทางสำรอง <code>port=1884</code> ไม่เข้ารหัส (ใบงาน)</div>
 
 ---
 
@@ -662,10 +664,11 @@ st_wifi.text("1) WiFi        IP " + wifi.ip())
 <div>
 
 ```python
-# aiot-s10-03 (broker.hivemq.com: ลบ username= password=)
-ok = mqtt.connect(BROKER, port=1883,
+# aiot-s10-03 (broker.bentoedge.com: TLS พอร์ต 8886)
+ok = mqtt.connect(BROKER, port=8886,
                   client_id=DEVICE_ID,  # ② ห้ามซ้ำเพื่อน
-                  keepalive=60)
+                  username=MQTT_USER, password=MQTT_PASS,
+                  tls=True, keepalive=60)
 try:
     sent = mqtt.publish(TOPIC, json.dumps(payload))
 except OSError:      # ③ ยังไม่ต่อ = โยน OSError ไม่ใช่คืน False
@@ -705,18 +708,18 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command" target="_blank"><code>aiot-s10-04-subscribe-command</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command" target="_blank"><code>aiot-s10-04-subscribe-command</code></a> แล้ว <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a></p>
 <ol class="steps">
-<li><span>s10-04 บรรทัด 19–20 Wi-Fi ของห้อง · 21 <code>BROKER</code> · 22 <code>DEVICE_ID</code> (แบบกิจกรรม 3) · 25 <code>TOPIC_CMD = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/command"</code> → <b>Program to Device</b></span></li>
-<li><span>จากโน้ตบุ๊กส่ง <code>{"cmd":"count"}</code> 3 ครั้ง <code>{"cmd":"beep"}</code> 1 ครั้ง และ <code>hello</code> 1 ครั้ง (MQTT Explorer หรือ <code>mosquitto_pub</code> ในใบงาน)</span></li>
-<li><span>s10-06 รอบปกติ: บรรทัด 21–24 แบบข้อ 1 · 29 <code>TOPIC_ECHO = "bento-esi/eva-&lt;เลขโต๊ะ&gt;/echo"</code> → <b>Program to Device</b> จดเลขซ้ายและขวา</span></li>
-<li><span>รอบถูกรบกวน: บรรทัด 30 <code>N = 60</code> · 21–22 เป็น Hotspot มือถือ · เลขซ้ายถึงราว 10 ปิด Hotspot จดเลข · แล้วใส่วงห้องกลับ ส่งอีกครั้ง</span></li>
+<li><span>s10-04 บรรทัด 19–20 Wi-Fi ของห้อง · 21–22 แบบกิจกรรม 3 · 25 <code>TOPIC_CMD = "bento/&lt;ชื่อผู้ใช้&gt;/eva-&lt;เลขโต๊ะ&gt;/command"</code> · 92 ท่อนหลัง <code>else</code> เป็น <code>port=8886</code> + <code>username</code> <code>password</code> <code>tls=True</code> → <b>Program to Device</b></span></li>
+<li><span>จากโน้ตบุ๊กส่ง <code>{"cmd":"count"}</code> 3 ครั้ง <code>{"cmd":"beep"}</code> และ <code>hello</code> อย่างละ 1 ครั้ง (ในใบงาน)</span></li>
+<li><span>s10-06 รอบปกติ: บรรทัด 21–24 แบบข้อ 1 · 29 <code>TOPIC_ECHO = "bento/&lt;ชื่อผู้ใช้&gt;/eva-&lt;เลขโต๊ะ&gt;/echo"</code> · 87 ท่อนหลัง <code>else</code> แบบข้อ 1 → <b>Program to Device</b> จดเลข</span></li>
+<li><span>รอบถูกรบกวน: บรรทัด 30 <code>N = 60</code> · 21–22 เป็น Hotspot · เลขซ้ายถึงราว 10 ปิด Hotspot จดเลข · ใส่วงห้องกลับ · แก้รหัสผ่านกลับเป็นตัวยึด</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบอร์ดเปลี่ยน "คำสั่งล่าสุด" ตามข้อความจากโน้ตบุ๊ก ข้อความที่ไม่ใช่ JSON ไม่ทำให้โปรแกรมตาย และตารางมีเลขจริงสองรอบ</div>
+<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบอร์ดเปลี่ยน "คำสั่งล่าสุด" ตามข้อความจากโน้ตบุ๊ก ข้อความที่ไม่ใช่ JSON ไม่ทำให้โปรแกรมตาย และตารางมีเลขสองรอบ</div>
 </div>
 </div>
 
-<div class="tip">① payload เป็น <code>bytes</code> ต้อง <code>.decode()</code> ก่อน ② บัฟเฟอร์มีช่องเดียว เรียก <code>get_message()</code> ถี่ ๆ อย่า sleep นาน ③ QoS 0 คือส่งแล้วจบ ไม่มีใครยืนยันว่าได้รับ</div>
+<div class="tip">① payload เป็น <code>bytes</code> ต้อง <code>.decode()</code> ② <code>get_message()</code> ถี่ ๆ อย่า sleep นาน ③ QoS 0 ไม่มีใครยืนยัน ④ เงียบ: topic ตรงทุกชั้น</div>
 
 ---
 
@@ -780,25 +783,25 @@ for i in range(1, N + 1):
 ## แผนที่พอร์ตของวันนี้: ใครคุยกับใคร ทางไหน
 
 <div class="fig">
-<svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:420px" role="img" aria-label="Eva Kit ต่อ broker.hivemq.com พอร์ต 1883 แบบธรรมดา และต่อ Scene ทางพอร์ต TLS ซึ่งเท่ากับพอร์ต MQTT บวก 7000 ส่วน reTerminal ก่อนรุ่น 2.3.3 ต่อ Scene ทางพอร์ต MQTT ธรรมดาในวง LAN ปิด">
+<svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:420px" role="img" aria-label="Eva Kit ต่อ broker.bentoedge.com ทาง TLS พอร์ต 8886 (กิจกรรม 3 และ 4) และต่อ Scene ทางพอร์ต TLS ซึ่งเท่ากับพอร์ต MQTT บวก 7000 ส่วน reTerminal ก่อนรุ่น 2.3.3 ต่อ Scene ทางพอร์ต MQTT ธรรมดาในวง LAN ปิด">
 <defs>
 <path id="s04-p1" d="M222 125 C 480 125 600 60 838 60"/>
 <path id="s04-p3" d="M222 195 C 480 195 600 330 838 330"/>
 <path id="s04-p4" d="M222 355 C 480 355 600 380 838 380"/>
 </defs>
-<use href="#s04-p1" fill="none" stroke="#ffb74d" stroke-width="4" stroke-dasharray="10 8"/>
+<use href="#s04-p1" fill="none" stroke="#a5d6a7" stroke-width="14"/><use href="#s04-p1" fill="none" stroke="#2e7d32" stroke-width="4"/>
 <use href="#s04-p3" fill="none" stroke="#a5d6a7" stroke-width="14"/><use href="#s04-p3" fill="none" stroke="#2e7d32" stroke-width="4"/>
 <use href="#s04-p4" fill="none" stroke="#b0bec5" stroke-width="4" stroke-dasharray="10 8"/>
-<g><animateMotion dur="2.8s" repeatCount="indefinite" path="M222 125 C 480 125 600 60 838 60"/><circle r="7" fill="#ef6c00"/></g>
+<g><animateMotion dur="2.8s" repeatCount="indefinite" path="M222 125 C 480 125 600 60 838 60"/><circle r="8" fill="#1b5e20" stroke="#fff" stroke-width="2"/></g>
 <g><animateMotion dur="3.6s" repeatCount="indefinite" path="M222 195 C 480 195 600 330 838 330"/><circle r="8" fill="#1b5e20" stroke="#fff" stroke-width="2"/></g>
 <g><animateMotion dur="3s" repeatCount="indefinite" path="M222 355 C 480 355 600 380 838 380"/><circle r="7" fill="#78909c"/></g>
 <g font-size="17" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
-<text x="540" y="70" fill="#e65100" text-anchor="middle">1883 · ธรรมดา · กิจกรรม 3–4</text>
+<text x="540" y="70" fill="#2e7d32" text-anchor="middle">8886 · TLS · กิจกรรม 3–4</text>
 <text x="360" y="286" fill="#2e7d32">TLS · พอร์ต MQTT + 7000 · งานรวม</text>
 <text x="540" y="406" fill="#607d8b" text-anchor="middle">พอร์ต MQTT ธรรมดา · วง LAN ปิดของ Scene</text>
 </g>
-<g fill="#2e7d32"><rect x="332" y="270" width="20" height="16" rx="3"/></g>
-<g fill="none" stroke="#2e7d32" stroke-width="3"><path d="M336 270 v-5 a6 6 0 0 1 12 0 v5"/></g>
+<g fill="#2e7d32"><rect x="332" y="270" width="20" height="16" rx="3"/><rect x="412" y="56" width="20" height="16" rx="3"/></g>
+<g fill="none" stroke="#2e7d32" stroke-width="3"><path d="M336 270 v-5 a6 6 0 0 1 12 0 v5"/><path d="M416 56 v-5 a6 6 0 0 1 12 0 v5"/></g>
 <g text-anchor="middle">
 <rect x="20" y="100" width="200" height="120" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
 <text x="120" y="150" font-size="23" font-weight="700" fill="#1565c0">Eva Kit</text>
@@ -807,8 +810,8 @@ for i in range(1, N + 1):
 <text x="120" y="350" font-size="21" font-weight="700" fill="#00695c">reTerminal</text>
 <text x="120" y="378" font-size="15" fill="#37474f">ก่อน 2.3.3 ไม่มี TLS</text>
 <rect x="840" y="15" width="245" height="90" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
-<text x="962" y="52" font-size="19" font-weight="700" fill="#4527a0">broker.hivemq.com</text>
-<text x="962" y="80" font-size="14" fill="#37474f">อินเทอร์เน็ต · ใครก็อ่านได้</text>
+<text x="962" y="52" font-size="18" font-weight="700" fill="#4527a0">broker.bentoedge.com</text>
+<text x="962" y="80" font-size="14" fill="#37474f">อินเทอร์เน็ต · ต้องมีบัญชี</text>
 <rect x="840" y="300" width="245" height="110" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
 <text x="962" y="336" font-size="20" font-weight="700" fill="#4527a0">BENTO Scene</text>
 <text x="962" y="362" font-size="15" fill="#37474f">บนโน้ตบุ๊ก</text>
@@ -998,11 +1001,11 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอหลุดแล้วต่อใหม่แบบเว้นระยะ พร้อมกราฟระยะรอ" style="max-height:290px"></div>
-<div class="quest"><b class="lv">เพิ่มเติม A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> → <b>Open in Python</b> · บรรทัด 21–22 เป็น Hotspot มือถือ · 23 <code>BROKER = "broker.hivemq.com"</code> · 24 <code>DEVICE_ID</code> แบบกิจกรรม 3 → <b>Program to Device</b> · ขึ้น online แล้วปิด Hotspot ราว 30 วินาทีจึงเปิดใหม่<br><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> → <b>Open in Python</b> · บรรทัด 21–22 เป็น Hotspot มือถือ · 23 <code>BROKER = "broker.bentoedge.com"</code> · 24 <code>DEVICE_ID</code> แบบกิจกรรม 3 · 108 ท่อนหลัง <code>else</code> แบบกิจกรรม 4 → <b>Program to Device</b> · ขึ้น online แล้วปิด Hotspot ราว 30 วินาทีจึงเปิดใหม่<br><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>
-<div class="quest"><b class="lv">เพิ่มเติม B</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 3 · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> ทั้งไฟล์ (ปุ่มคัดลอกข้าง <b>Raw</b>) · บรรทัด 21 <code>DEVICE_ID = "eva-&lt;เลขโต๊ะ&gt;"</code> · เติม <code>import mqtt</code> กับบรรทัด <code>mqtt.connect(...)</code> ใต้บรรทัด 18 · บรรทัด 172 เปลี่ยน <code>print(report_line(...))</code> เป็น <code>mqtt.publish("bento-esi/eva-&lt;เลขโต๊ะ&gt;/telemetry", report_line(...))</code> (ขั้นละเอียดในใบงาน)<br><b>ผ่านเมื่อ:</b> ตัวรับบนโน้ตบุ๊กเห็นข้อความทุก 3 วินาที และ <code>state</code> เปลี่ยนตามเสียง</div>
+<div class="quest"><b class="lv">เพิ่มเติม B</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 3 · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> ทั้งไฟล์ (ปุ่มคัดลอกข้าง <b>Raw</b>) · บรรทัด 21 <code>DEVICE_ID = "eva-&lt;เลขโต๊ะ&gt;"</code> · เติม <code>import mqtt</code> กับบรรทัด <code>mqtt.connect(...)</code> ใต้บรรทัด 18 · บรรทัด 172 เปลี่ยน <code>print(report_line(...))</code> เป็น <code>mqtt.publish("bento/51445964-&lt;รหัสผู้เรียน&gt;/eva-&lt;เลขโต๊ะ&gt;/telemetry", report_line(...))</code> และให้ <code>mqtt.connect(...)</code> เป็น <code>broker.bentoedge.com</code> <code>port=8886</code> <code>tls=True</code> พร้อมบัญชีจาก <code>/me</code> (ขั้นละเอียดในใบงาน)<br><b>ผ่านเมื่อ:</b> ตัวรับบนโน้ตบุ๊กเห็นข้อความทุก 3 วินาที และ <code>state</code> เปลี่ยนตามเสียง</div>
 </div>
 </div>
 
@@ -1048,7 +1051,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 ## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> ส่งและรับข้อความบน broker ที่มีรหัสผ่านและพื้นที่ของตัวเอง (broker สาธารณะใครก็อ่านได้)<br><b>ทำ:</b> MQTT Explorer ต่อ <code>broker.bentoedge.com</code> พอร์ต <code>8886</code> เปิด Encryption (tls) และตรวจใบรับรอง ชื่อผู้ใช้ <code>51445964-&lt;รหัสผู้เรียน&gt;</code> รหัสผ่าน <code>&lt;รหัสผ่านของฉัน&gt;</code> subscribe <code>bento/51445964-&lt;รหัสผู้เรียน&gt;/#</code> และ <code>class/51445964/#</code> แล้วส่งข้อความไป <code>bento/51445964-&lt;รหัสผู้เรียน&gt;/test</code> จากนั้นส่งไป <code>class/51445964/x</code> (ไม่มาเพราะ ACL ทิ้งเงียบ) เทียบกับ <code>class/51445964/51445964-&lt;รหัสผู้เรียน&gt;/x</code> (มา) กิจกรรม 3 และ 4 ใช้ <code>broker.hivemq.com</code> ตามเดิม ทางหลักบนโบรกเกอร์ห้องเรียนคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป และต่อได้เฉพาะ <code>broker.bentoedge.com</code> เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต <code>1884</code> (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน)<br><b>ผ่านเมื่อ:</b> เห็นข้อความของตัวเองใน <code>bento/&lt;ชื่อผู้ใช้&gt;/test</code> และ <code>class/51445964/&lt;ชื่อผู้ใช้&gt;/x</code> แต่ไม่เห็น <code>class/51445964/x</code> และอธิบายได้ว่าเพราะอะไร</div>
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> ส่งและรับข้อความบน broker ที่มีรหัสผ่านและพื้นที่ของตัวเอง (ต่างจาก broker สาธารณะที่ใครก็อ่านได้) ทำก่อนกิจกรรม 3 เพื่อรู้ว่าบัญชีใช้ได้<br><b>ทำ:</b> ขอรหัสผ่านที่ <code>/me</code> ก่อน แล้วเปิด MQTT Explorer ต่อ <code>broker.bentoedge.com</code> พอร์ต <code>8886</code> เปิด Encryption (tls) และตรวจใบรับรอง ชื่อผู้ใช้ <code>51445964-&lt;รหัสผู้เรียน&gt;</code> รหัสผ่าน <code>&lt;รหัสผ่านของฉัน&gt;</code> subscribe <code>bento/51445964-&lt;รหัสผู้เรียน&gt;/#</code> และ <code>class/51445964/#</code> แล้วส่งข้อความไป <code>bento/51445964-&lt;รหัสผู้เรียน&gt;/test</code> จากนั้นส่งไป <code>class/51445964/x</code> (ไม่มาเพราะ ACL ทิ้งเงียบ) เทียบกับ <code>class/51445964/51445964-&lt;รหัสผู้เรียน&gt;/x</code> (มา) กิจกรรม 3 และ 4 ใช้ broker และบัญชีเดียวกันนี้ ทางหลักบนโบรกเกอร์ห้องเรียนคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป และต่อได้เฉพาะ <code>broker.bentoedge.com</code> เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต <code>1884</code> (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน)<br><b>ผ่านเมื่อ:</b> เห็นข้อความของตัวเองใน <code>bento/&lt;ชื่อผู้ใช้&gt;/test</code> และ <code>class/51445964/&lt;ชื่อผู้ใช้&gt;/x</code> แต่ไม่เห็น <code>class/51445964/x</code> และอธิบายได้ว่าเพราะอะไร</div>
 
 <div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วทั้งสองพอร์ต MQTT Explorer ยังไม่ได้ทดสอบ ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 

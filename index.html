@@ -196,7 +196,7 @@ svg{flex:none}
 <li style="--c:var(--eva)"><b>Eva Kit</b> อุปกรณ์หน้างาน ส่งค่าให้ reTerminal และ Scene ทาง MQTT หรือ MQTTs</li>
 <li style="--c:var(--app)"><b>Mobile App</b> ฝั่งผู้จัดการ ต่อ broker ทาง WebSocket ดูค่าและสั่งได้ 1 คำสั่ง</li>
 </ol></div>
-<p class="cap">คาบ 5–8 บอร์ดคุยกันผ่าน broker สาธารณะ <code>broker.hivemq.com</code> (ใครก็อ่านได้ ส่งแต่ค่าทดสอบ) ยกเว้นงานรวม MQTTs คาบ 5 ที่ส่งเข้า Scene บนโน้ตบุ๊กของตัวเอง · ตั้งแต่คาบ 9 ใช้ broker ของ BENTO Scene ในวงแลนของห้อง</p>
+<p class="cap">คาบ 5–8 บอร์ดคุยกันผ่านโบรกเกอร์ห้องเรียน <code>broker.bentoedge.com</code> (ต้องมีบัญชีของตัวเองจากหน้า /me แต่ละคนมีพื้นที่ topic ของตัวเอง ส่งแต่ค่าทดสอบ) ยกเว้นงานรวม MQTTs คาบ 5 ที่ส่งเข้า Scene บนโน้ตบุ๊กของตัวเอง · ตั้งแต่คาบ 9 ใช้ broker ของ BENTO Scene ในวงแลนของห้อง</p>
 </section>
 
 <section class="block"><h2>เตรียมบอร์ดครั้งแรก</h2>
@@ -268,7 +268,7 @@ svg{flex:none}
 <article class="card" id="s05" style="--c:var(--eva)">
 <a href="slides/esi-s05.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/aiot-s10-03-connect-and-publish.webp" alt="" loading="lazy" width="640" height="360"></a>
 <h3 class="ct"><span class="no">คาบ 5</span> MQTT แล้วต่อด้วย MQTTs</h3>
-<p class="ch"><b class="dev">Eva Kit</b> · Wi-Fi · ตั้งชื่อ topic และ payload · publish และ subscribe ผ่าน broker.hivemq.com · งานรวม: ส่งแบบเข้ารหัสเข้า BENTO Scene หรือ TESAIoT CE · Define</p>
+<p class="ch"><b class="dev">Eva Kit</b> · Wi-Fi · ตั้งชื่อ topic และ payload · publish และ subscribe ผ่าน broker.bentoedge.com · งานรวม: ส่งแบบเข้ารหัสเข้า BENTO Scene หรือ TESAIoT CE · Define</p>
 <div class="btns">
 <a class="btn" href="slides/esi-s05.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
 <a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s05-mqtt-mqtts/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>

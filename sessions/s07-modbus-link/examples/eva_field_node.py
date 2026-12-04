@@ -8,11 +8,13 @@
 #           aiot-s09-04-ping-two-targets (wifi.ping คืน ms หรือ -1)
 #           tiny-tank (get_message + json.loads ในกรอบ try)
 # ทำอะไร : ลูกบิด POTEN = ระดับ (%) ของหน้างาน เช่น น้ำในถัง ดินชื้น
-#           แตะแผ่นสัมผัส = ปุ่มเรียก ส่ง JSON ไป bento-esi/eva-<โต๊ะ>/field
+#           แตะแผ่นสัมผัส = ปุ่มเรียก ส่ง JSON ไป bento/<ชื่อผู้ใช้>/eva-<โต๊ะ>/field
 #           ส่งทุก 2 วินาที และส่งทันทีเมื่อปุ่มเรียกเปลี่ยน
-#           ฟังคำว่า "รับทราบ" จากจอหน้างานที่ bento-esi/eva-<โต๊ะ>/ack
+#           ฟังคำว่า "รับทราบ" จากจอหน้างานที่ bento/<ชื่อผู้ใช้>/eva-<โต๊ะ>/ack
 # Wi-Fi  : บอร์ดต่อ Wi-Fi จากการตั้งค่าของบอร์ดเอง ไม่มีชื่อวงหรือรหัสในไฟล์นี้
-# ระวัง  : broker สาธารณะ ใครก็อ่านและส่งเข้าหัวข้อเราได้ ห้ามส่งข้อมูลจริงหรือข้อมูลส่วนตัว
+# Broker : broker.bentoedge.com ต่อแบบเข้ารหัส (TLS) พอร์ต 8886 ด้วยบัญชีของตัวเองจาก https://broker.bentoedge.com/me
+#           ต้องเฟิร์มแวร์ Eva Kit 1.13.4 ขึ้นไป ถ้าเก่ากว่านั้นใช้ทางสำรอง: พอร์ต 1884 และลบ tls=True (ไม่เข้ารหัส ใช้รหัสห้องเรียนเท่านั้น)
+# ระวัง  : ห้ามส่งข้อมูลจริงหรือข้อมูลส่วนตัว ห้ามพิมพ์รหัสผ่านลงในไฟล์นี้
 
 import json
 import time
@@ -29,27 +31,26 @@ except ImportError:          # บอร์ดนี้ไม่มี MQTT: ท
     mqtt = None
 
 # ---- 1) ตั้งค่า (แก้ได้) ----
-BROKER = "broker.hivemq.com" # broker สาธารณะแบบ Smart Farm (ว่าง = SIM ไม่ต่อใคร)
-BROKER_PORT = 1883           # broker สาธารณะใช้ 1883 · ตั้งแต่คาบ 9 ใช้พอร์ตจากแผงต่อบอร์ดของ Scene
-PREFIX = "bento-esi/"              # คำนำหน้าทุก topic ของห้องเรา
+BROKER = "broker.bentoedge.com"  # โบรกเกอร์ห้องเรียน (ว่าง = SIM ไม่ต่อใคร)
+BROKER_PORT = 8886           # 8886 = เข้ารหัส TLS (ทางหลัก) · ทางสำรองไม่เข้ารหัส = 1884
+PREFIX = "bento/"            # ต่อท้ายด้วยชื่อผู้ใช้ของเราตอนรัน (bento/<ชื่อผู้ใช้>/)
 DESK = "00"                  # เลขโต๊ะของฉัน 2 หลัก (ห้ามใช้ชื่อจริงหรือรหัสประจำตัว)
 PING_FIRST = True            # ทดสอบก่อนต่อ เฉพาะ BROKER ที่เป็นเลข IP
 READ_MS = 200                # วัดถี่ได้ ไม่กวนใคร
-SEND_MS = 2000               # ส่งห่าง broker สาธารณะใช้ร่วมกันทั้งโลก
+SEND_MS = 2000               # ส่งห่าง broker จำกัดความเร็วต่อการเชื่อมต่อ
 RETRY_MS = 10000             # ต่อไม่ได้: ลองใหม่ทุก 10 วินาที
 ACK_LED = 2                  # ไฟบนบอร์ดที่ติดเมื่อจอหน้างานรับทราบ
 ACK_SHOW_MS = 3000           # ไฟรับทราบติดนานเท่าไร
-# ---- โบรกเกอร์ห้องเรียน (ทางเลือก ดู tracks/CLASS_BROKER_th.md) ----
-# True = ใช้ broker.bentoedge.com พอร์ต 1884 ชื่อผู้ใช้กับรหัสผ่านพิมพ์บนจอตอนรัน
-# ไม่เก็บลงไฟล์ และล้างรหัสออกจากหน่วยความจำหลังต่อติด ยังไม่ได้ทดสอบบนบอร์ดนี้
-USE_CLASS_BROKER = False
+# ---- โบรกเกอร์ห้องเรียน (ทางหลัก ดู tracks/CLASS_BROKER_th.md) ----
+# True = ชื่อผู้ใช้กับรหัสผ่านจาก /me พิมพ์บนจอตอนรัน ไม่เก็บลงไฟล์ และล้างรหัสออกจากหน่วยความจำหลังต่อติด
+# (False = SIM ไม่ต่อใคร) บรรทัดต่อ TLS ทดสอบบน Eva Kit จริงแล้ว ไฟล์นี้ทั้งไฟล์ยังไม่ได้ทดสอบที่พอร์ต 8886
+USE_CLASS_BROKER = True
 # ใช้เฉพาะเมื่อพิมพ์บนจอไม่ได้ (ไม่มี ui.Keyboard หรือแป้นพิมพ์พิมพ์ตัวเลขไม่ได้ เช่น reTerminal runtime 2.3.5-1) ถ้าใส่ทั้งสองค่าไว้ โปรแกรมข้ามฟอร์มบนจอ ถ้าพิมพ์บนจอได้ปล่อยว่างไว้
 # คำเตือน: ถ้าพิมพ์รหัสลงในไฟล์ ห้าม commit ห้ามส่งหรือแชร์ไฟล์ และต้องลบรหัสออกเมื่อเลิกคลาส
 CLASS_USER = ""              # เช่น 51445964-<รหัสผู้เรียน> (พิมพ์เล็ก)
 CLASS_PASSWORD = ""
 
 DEVICE = "eva-" + DESK
-CLIENT = "bento-esi-" + DEVICE  # client id ต้องไม่ซ้ำใคร (ไม่เกิน 23 ไบต์)
 T_FIELD = PREFIX + DEVICE + "/field"   # Eva -> จอ
 T_ACK = PREFIX + DEVICE + "/ack"       # จอ -> Eva
 
@@ -139,11 +140,11 @@ def ask_login():
 
 if USE_CLASS_BROKER:
     ask_login()
-    BROKER = "broker.bentoedge.com"
-    BROKER_PORT = 1884
     PREFIX = "bento/" + CRED["user"] + "/"
     T_FIELD = PREFIX + DEVICE + "/field"
     T_ACK = PREFIX + DEVICE + "/ack"
+else:
+    BROKER = ""              # ไม่ใช้โบรกเกอร์ห้องเรียน: SIM ไม่ต่อใคร
 
 
 # ---- 4) หน้าจอ ----
@@ -197,11 +198,9 @@ def link():
     lbl_note.text("กำลังต่อ " + BROKER)
     ui.poll()
     try:
-        if USE_CLASS_BROKER:
-            ok = mqtt.connect(BROKER, port=BROKER_PORT, client_id=CLIENT,
-                              username=CRED["user"], password=CRED["pw"])
-        else:
-            ok = mqtt.connect(BROKER, port=BROKER_PORT, client_id=CLIENT)
+        # รูปแบบที่ทดสอบแล้ว: tls เป็นคีย์เวิร์ดอย่างเดียว (ทางสำรองพอร์ต 1884: ลบ tls=True)
+        ok = mqtt.connect(broker=BROKER, port=BROKER_PORT,
+                          username=CRED["user"], password=CRED["pw"], tls=True)
         L["on"] = bool(ok) and mqtt.is_connected()
         if L["on"]:
             CRED["pw"] = ""      # ล้างรหัสออกจากหน่วยความจำหลังต่อติด

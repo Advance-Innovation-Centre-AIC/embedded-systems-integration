@@ -6,11 +6,12 @@
 #           tiny-tank (ui.Arc, ui.Panel เป็นไฟ, mqtt.connect/subscribe/
 #           get_message, ป้าย SIM/LIVE, ต่อใหม่ทุก 10 วินาที, กริด 792x398)
 #           rt-keys-was-pressed (ปุ่ม F1 ของ reTerminal ด้วย gpio.button)
-# ทำอะไร : subscribe bento-esi/eva-<โต๊ะ>/field แสดงระดับ % และปุ่มเรียก
+# ทำอะไร : subscribe bento/<ชื่อผู้ใช้>/eva-<โต๊ะ>/field แสดงระดับ % และปุ่มเรียก
 #           ค่าไม่มาเกิน 6 วินาที = ป้าย "ข้อมูลขาด" ห้ามโชว์ค่าเก่าเหมือนปกติ
-#           แตะ "รับทราบ" หรือกด F1 = ส่ง {"ack": n} ไป bento-esi/eva-<โต๊ะ>/ack
-# MQTT   : ธรรมดา (ไม่เข้ารหัส) ใครก็อ่านได้ ส่งแต่ค่าทดสอบ ห้ามข้อมูลส่วนตัว
-#           reTerminal ก่อน 2.3.3 ไม่มี TLS · 2.3.3 ขึ้นไปใช้ TLS ได้หลังจับคู่กับ Scene
+#           แตะ "รับทราบ" หรือกด F1 = ส่ง {"ack": n} ไป bento/<ชื่อผู้ใช้>/eva-<โต๊ะ>/ack
+# MQTT   : broker.bentoedge.com พอร์ต 1884 ไม่เข้ารหัส เพราะโมดูล mqtt ของ reTerminal ไม่มี TLS
+#           คำเตือน: พอร์ตนี้ส่งรหัสผ่านแบบไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียนที่ได้จาก /me
+#           ห้ามใช้รหัสส่วนตัว และอย่าต่อบน Wi-Fi สาธารณะที่ไม่ไว้ใจ
 
 import time, json, ui
 try:
@@ -23,17 +24,17 @@ except ImportError:          # ไม่มีปุ่มจริง: ใช�
     gpio = None
 
 # ---- 1) ตั้งค่า (แก้ได้) ----
-BROKER = "broker.hivemq.com" # broker สาธารณะแบบ Smart Farm (ว่าง = SIM ไม่ต่อใคร)
-BROKER_PORT = 1883           # broker สาธารณะใช้ 1883 · ตั้งแต่คาบ 9 ใช้พอร์ตจากแผงต่อบอร์ดของ Scene
-PREFIX = "bento-esi/"              # คำนำหน้าทุก topic ของห้องเรา
+BROKER = "broker.bentoedge.com"  # โบรกเกอร์ห้องเรียน (ว่าง = SIM ไม่ต่อใคร)
+BROKER_PORT = 1884           # 1884 = ไม่เข้ารหัส (reTerminal ไม่มี TLS)
+PREFIX = "bento/"            # ต่อท้ายด้วยชื่อผู้ใช้ของเราตอนรัน (bento/<ชื่อผู้ใช้>/)
 DESK = "00"                  # เลขโต๊ะของ Eva Kit ที่จะฟัง (2 หลัก)
 LOW, HIGH = 20, 80           # ต่ำกว่า LOW หรือสูงกว่า HIGH = เตือน
 STALE_MS = 6000              # ไม่มีค่าใหม่นานเท่านี้ = ข้อมูลขาด
 RETRY_MS = 10000             # ต่อไม่ได้: ลองใหม่ทุก 10 วินาที
-# ---- โบรกเกอร์ห้องเรียน (ทางเลือก ดู tracks/CLASS_BROKER_th.md) ----
-# True = ใช้ broker.bentoedge.com พอร์ต 1884 ชื่อผู้ใช้กับรหัสผ่านพิมพ์บนจอตอนรัน
-# ไม่เก็บลงไฟล์ และล้างรหัสออกจากหน่วยความจำหลังต่อติด ยังไม่ได้ทดสอบบนบอร์ดนี้
-USE_CLASS_BROKER = False
+# ---- โบรกเกอร์ห้องเรียน (ทางหลัก ดู tracks/CLASS_BROKER_th.md) ----
+# True = ชื่อผู้ใช้กับรหัสผ่านจาก /me พิมพ์บนจอตอนรัน ไม่เก็บลงไฟล์ และล้างรหัสออกจากหน่วยความจำหลังต่อติด
+# (False = SIM ไม่ต่อใคร) reTerminal ยังไม่ได้ทดสอบเต็มชุด ที่วัดแล้วคือการต่อพอร์ต 1884 ด้วยชื่อผู้ใช้กับรหัสผ่าน
+USE_CLASS_BROKER = True
 # ใช้เฉพาะเมื่อพิมพ์บนจอไม่ได้ (ไม่มี ui.Keyboard หรือแป้นพิมพ์พิมพ์ตัวเลขไม่ได้ เช่น reTerminal runtime 2.3.5-1) ถ้าใส่ทั้งสองค่าไว้ โปรแกรมข้ามฟอร์มบนจอ ถ้าพิมพ์บนจอได้ปล่อยว่างไว้
 # คำเตือน: ถ้าพิมพ์รหัสลงในไฟล์ ห้าม commit ห้ามส่งหรือแชร์ไฟล์ และต้องลบรหัสออกเมื่อเลิกคลาส
 CLASS_USER = ""              # เช่น 51445964-<รหัสผู้เรียน> (พิมพ์เล็ก)
@@ -130,11 +131,11 @@ def ask_login():
 
 if USE_CLASS_BROKER:
     ask_login()
-    BROKER = "broker.bentoedge.com"
-    BROKER_PORT = 1884
     PREFIX = "bento/" + CRED["user"] + "/"
     T_FIELD = PREFIX + EVA + "/field"
     T_ACK = PREFIX + EVA + "/ack"
+else:
+    BROKER = ""              # ไม่ใช้โบรกเกอร์ห้องเรียน: SIM ไม่ต่อใคร
 
 
 ui.screen()
@@ -165,11 +166,9 @@ def link():
         note.text(LOGIN_FAIL)
         return
     try:
-        if USE_CLASS_BROKER:
-            L["link"] = mqtt.connect(BROKER, BROKER_PORT, client_id=CLIENT,
-                                     username=CRED["user"], password=CRED["pw"])
-        else:
-            L["link"] = mqtt.connect(BROKER, BROKER_PORT, client_id=CLIENT)
+        # reTerminal ไม่มี TLS: ไม่ใส่ tls (พอร์ต 1884 ไม่เข้ารหัส)
+        L["link"] = mqtt.connect(BROKER, BROKER_PORT, client_id=CLIENT,
+                                 username=CRED["user"], password=CRED["pw"])
         if L["link"]:
             CRED["pw"] = ""      # ล้างรหัสออกจากหน่วยความจำหลังต่อติด
             mqtt.subscribe(T_FIELD)

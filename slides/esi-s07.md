@@ -151,7 +151,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 
 # คาบ 07 สายสนาม
 
-## Modbus TCP บน reTerminal + ค่าจาก Eva Kit ทาง MQTT
+## Modbus TCP บน reTerminal + ค่าจาก Eva Kit ทาง MQTT บน broker.bentoedge.com
 
 > **ค่าไม่สด จอต้องบอก** อย่าปล่อยให้จอโชว์ค่าเก่าเหมือนเป็นค่าปกติ
 
@@ -163,7 +163,7 @@ Embedded Systems Integration · คาบ 7 / 15
 
 <div class="trio anim-in">
 <figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ T-201 ระดับน้ำ 51.8 เปอร์เซ็นต์ ระดับตั้ง 60 ปุ่มปั๊มเปิดปิด"><figcaption style="font-size:.74em"><b>กิจกรรม 1–2</b> reTerminal อ่านและสั่ง PLC ด้วย Modbus TCP</figcaption></figure>
-<figure><img src="img/course/s06-eva-plain.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม eva-07 ป้าย LIVE ส่งค่าลูกบิดทุก 2 วินาที"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> Eva Kit ส่งค่าจริงทาง MQTT ด้วย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a></figcaption></figure>
+<figure><img src="img/course/s06-eva-plain.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม eva-07 ป้าย LIVE ส่งค่าลูกบิดทุก 2 วินาที"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> Eva Kit ส่งค่าจริงทาง MQTT ไปที่ <b>broker.bentoedge.com</b> ด้วย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> [รูปใหม่]</figcaption></figure>
 <figure><img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน"><figcaption style="font-size:.74em"><b>กิจกรรม 4</b> จอบอกเมื่อข้อมูลขาด ด้วย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a></figcaption></figure>
 </div>
 
@@ -225,19 +225,19 @@ Embedded Systems Integration · คาบ 7 / 15
 ## วันนี้ใครคุยกับใคร ทางไหน
 
 <div class="fig">
-<svg viewBox="0 0 1100 390" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:390px" role="img" aria-label="Eva Kit ส่งค่าทาง MQTT ผ่าน broker.hivemq.com ไป reTerminal reTerminal ส่งคำรับทราบกลับ และคุยกับ PLC ด้วย Modbus TCP">
+<svg viewBox="0 0 1100 390" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:390px" role="img" aria-label="Eva Kit ส่งค่าทาง MQTT ผ่าน broker.bentoedge.com ไป reTerminal reTerminal ส่งคำรับทราบกลับ และคุยกับ PLC ด้วย Modbus TCP">
 <g fill="none" stroke-width="4"><path d="M220 150 C 330 150 360 70 450 70" stroke="#ffb74d" stroke-dasharray="9 7"/><path d="M650 70 C 740 70 770 150 860 150" stroke="#ffb74d" stroke-dasharray="9 7"/><path d="M860 180 C 760 180 740 110 650 110" stroke="#ef6c00" stroke-width="2.5" stroke-dasharray="4 5"/><path d="M450 110 C 360 110 330 180 220 180" stroke="#ef6c00" stroke-width="2.5" stroke-dasharray="4 5"/><path d="M960 220 V286" stroke="#78909c"/></g>
 <rect x="20" y="110" width="200" height="110" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
 <text x="120" y="152" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
 <text x="120" y="178" font-size="14" fill="#37474f" text-anchor="middle">ลูกบิด + แผ่นสัมผัส</text>
-<text x="120" y="204" font-size="13" font-family="monospace" fill="#37474f" text-anchor="middle">bento-esi-eva-07</text>
+<text x="120" y="204" font-size="13" font-family="monospace" fill="#37474f" text-anchor="middle">TLS 8886 · บัญชีของเรา</text>
 <rect x="450" y="30" width="200" height="110" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
-<text x="550" y="74" font-size="18" font-weight="700" fill="#4527a0" text-anchor="middle">broker.hivemq.com</text>
-<text x="550" y="100" font-size="15" fill="#37474f" text-anchor="middle">พอร์ต 1883 · ใครก็อ่านได้</text>
+<text x="550" y="74" font-size="17" font-weight="700" fill="#4527a0" text-anchor="middle">broker.bentoedge.com</text>
+<text x="550" y="100" font-size="15" fill="#37474f" text-anchor="middle">ต้องมีบัญชี · พื้นที่ของเรา</text>
 <rect x="860" y="110" width="210" height="110" rx="16" fill="#e0f2f1" stroke="#00897b" stroke-width="4"/>
 <text x="965" y="152" font-size="22" font-weight="700" fill="#00695c" text-anchor="middle">reTerminal</text>
 <text x="965" y="178" font-size="14" fill="#37474f" text-anchor="middle">จอหน้างาน · client</text>
-<text x="965" y="204" font-size="13" font-family="monospace" fill="#37474f" text-anchor="middle">bento-esi-ret-07</text>
+<text x="965" y="204" font-size="13" font-family="monospace" fill="#37474f" text-anchor="middle">1884 · บัญชีของเรา</text>
 <rect x="860" y="288" width="210" height="90" rx="14" fill="#eceff1" stroke="#455a64" stroke-width="4"/>
 <text x="965" y="326" font-size="21" font-weight="700" fill="#37474f" text-anchor="middle">PLC · server</text>
 <text x="965" y="354" font-size="14" fill="#37474f" text-anchor="middle">ในไฟล์ (SIM) หรือใน Scene</text>
@@ -250,15 +250,15 @@ Embedded Systems Integration · คาบ 7 / 15
 <g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.55;0.56;0.95;0.96;1"/><animateMotion dur="8s" repeatCount="indefinite" path="M860 180 C 760 180 740 110 650 110 L450 110 C 360 110 330 180 220 180" keyPoints="0;0;1;1" keyTimes="0;0.56;0.95;1" calcMode="linear"/><rect x="-28" y="-12" width="56" height="24" rx="5" fill="#ef6c00"/><text y="5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">ack 3</text></g>
 <g><animateMotion dur="1.6s" repeatCount="indefinite" path="M945 222 V286"/><circle r="7" fill="#455a64"/></g>
 <g><animateMotion dur="1.6s" repeatCount="indefinite" path="M975 286 V222"/><circle r="7" fill="#90a4ae"/></g>
-<text x="20" y="300" font-size="17" fill="#37474f">MQTT: ใครอยากส่งก็ส่ง broker ถ่ายสำเนาตาม topic</text>
+<text x="20" y="300" font-size="17" fill="#37474f">MQTT: ส่งเข้า topic ของเรา (bento/&lt;ชื่อผู้ใช้&gt;/...) broker ถ่ายสำเนาให้ผู้ฟัง</text>
 <text x="20" y="330" font-size="17" fill="#37474f">Modbus: ถาม 1 ตอบ 1 · PLC ไม่เคยพูดก่อน</text>
-<text x="20" y="360" font-size="15" fill="#78909c">client id ต้องไม่ซ้ำใคร ซ้ำเมื่อไร broker เตะตัวเก่าออก</text>
+<text x="20" y="360" font-size="15" fill="#78909c">client id ต้องไม่ซ้ำกันในบัญชีเดียว ซ้ำเมื่อไร broker เตะตัวเก่าออก</text>
 </svg>
 </div>
 
 ดูตามลูกศร Eva Kit ส่งค่าทาง MQTT ผ่าน broker ไปที่ reTerminal แล้ว reTerminal ส่งคำรับทราบกลับ และถาม PLC ด้วย Modbus TCP
 
-<div class="credit">คอร์สนี้ให้ reTerminal อ่าน PLC (ทุกบอร์ดมี modbus แบบผู้ถามเท่านั้น) · reTerminal ก่อน 2.3.3 ไม่มี TLS (2.3.3 ขึ้นไปใช้ TLS กับ Scene ที่จับคู่แล้ว)</div>
+<div class="credit">คอร์สนี้ให้ reTerminal อ่าน PLC (ทุกบอร์ดมี modbus แบบผู้ถามเท่านั้น) · Eva Kit ใช้ TLS พอร์ต 8886 · reTerminal ไม่มี TLS จึงใช้พอร์ต 1884 (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน)</div>
 
 ---
 
@@ -573,7 +573,7 @@ Embedded Systems Integration · คาบ 7 / 15
 
 <div class="flow"><b>กิจกรรม 1<br>PLC ตัดสินใจเอง</b><i>→</i><b>กิจกรรม 2<br>อ่านตาราง REGISTERS</b><i>→</i><b>กิจกรรม 3<br>Eva → reTerminal</b><i>→</i><b>กิจกรรม 4<br>ข้อมูลขาด + รับทราบ</b><i>→</i><b>งานรวม<br>สายสนามของฉัน</b></div>
 
-<div class="budget"><span>PLC <b>จำลองในไฟล์</b> (<code>SCENE_IP = ""</code>)</span><span>broker <b>broker.hivemq.com</b> : <b>1883</b></span><span><b>DESK</b> = เลขโต๊ะ 2 หลัก</span><span>วันนี้ผู้อ่าน PLC คือ <b>reTerminal</b></span></div>
+<div class="budget"><span>PLC <b>จำลองในไฟล์</b> (<code>SCENE_IP = ""</code>)</span><span>broker <b>broker.bentoedge.com</b> : <b>8886</b> (Eva) · <b>1884</b> (reTerminal)</span><span><b>DESK</b> = เลขโต๊ะ 2 หลัก</span><span>วันนี้ผู้อ่าน PLC คือ <b>reTerminal</b></span></div>
 
 <div class="chal"><b>ท้าทาย:</b> ใครอธิบายได้ในประโยคเดียวว่าทำไมปั๊มหยุด ทั้งที่แถวคำสั่งปั๊มยังขึ้น "เปิด"?</div>
 
@@ -672,9 +672,11 @@ def write(name, value):
 | PLC | **จำลองในไฟล์** (`SCENE_IP` ว่าง) | จอขึ้น "SIM PLC จำลองในไฟล์" ตารางเหมือน Scene |
 | PLC | **จำลองของ Emulator** (ใส่ `SCENE_IP` แล้ว Run on Emulator) | คนละโรงงานกับ Scene จอบอกว่า "ค่าไม่ตรงชุด" |
 | PLC | **BENTO Scene** (พอร์ต Modbus TCP ดูจากแผงต่อบอร์ด) | Scene ที่เพิ่งติดตั้งปิดเซิร์ฟเวอร์ Modbus ไว้ เปิดตามหน้าถัดไป ขั้น 1–5 |
-| broker | **broker.hivemq.com** : 1883 | ใครก็อ่านได้ ส่งแต่ค่าทดสอบ |
+| broker | **broker.bentoedge.com** : 8886 (Eva Kit, TLS) | ต้องมีบัญชีจาก /me · topic `bento/<ชื่อผู้ใช้>/...` ของเราเท่านั้น |
+| broker | **broker.bentoedge.com** : 1884 (reTerminal) | ไม่เข้ารหัส (reTerminal ไม่มี TLS) ใช้เฉพาะรหัสห้องเรียน ห้ามใช้รหัสส่วนตัว |
 | broker | **Scene** (พอร์ต MQTT ดูจากแผงต่อบอร์ด) | คาบ 9 เป็นต้นไป วงแลนปิดของห้อง |
 | ไม่มี | `BROKER = ""` | SIM ใช้ค่าจำลอง ไม่ต่อใคร |
+| แชร์กับเพื่อน | ส่งเข้า `class/51445964/<ชื่อผู้ใช้>/...` | เพื่อนฟังที่ `class/51445964/#` |
 
 ---
 
@@ -716,7 +718,7 @@ def write(name, value):
 
 <div class="flow"><b>ไฟล์ Eva<br>ตั้ง DESK</b><i>→</i><b>Program to Device<br>ลง Eva Kit</b><i>→</i><b>ไฟล์ reTerminal<br>DESK เดียวกัน</b><i>→</i><b>Program to Device<br>ลง reTerminal</b><i>→</i><b>หมุนลูกบิด<br>ดู LIVE</b></div>
 
-<div class="budget"><span>Eva <b>bento-esi-eva-07</b></span><span>reTerminal <b>bento-esi-ret-07</b></span><span>topic <b>bento-esi/eva-07/field</b> · <b>/ack</b></span></div>
+<div class="budget"><span>Eva <b>TLS 8886</b></span><span>reTerminal <b>bento-esi-ret-07</b> · <b>1884</b></span><span>topic <b>bento/&lt;ชื่อผู้ใช้&gt;/eva-07/field</b> · <b>/ack</b></span></div>
 
 ---
 
@@ -725,23 +727,23 @@ def write(name, value):
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/course/s06-eva-live.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม eva-07 ป้าย LIVE"><figcaption>ฝั่ง Eva: <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a></figcaption></figure>
+<figure><img src="img/course/s06-eva-live.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม eva-07 ป้าย LIVE"><figcaption>ฝั่ง Eva: <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> [รูปใหม่]</figcaption></figure>
 <figure><img src="img/course/s06-ret-live.webp" alt="จอ reTerminal ค่าจาก eva-07 ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์"><figcaption>ฝั่ง reTerminal: <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a></figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator ที่รันสองไฟล์ด้วย <code>DESK = "07"</code> · เลขในภาพตรงกับขั้นทางขวา · ไฟล์อยู่ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/tree/main/sessions/s07-modbus-link/examples" target="_blank">sessions/s07-modbus-link/examples/</a></div>
 </div>
 <div>
-<p style="font-size:.72em;margin:0 0 .3em">วางไฟล์: เปิดลิงก์ไฟล์ กดไอคอนคัดลอกข้างปุ่ม <b>Raw</b> (Copy raw file) · ในตัวแก้ไขของ IDE กด Ctrl+A แล้ว Ctrl+V (Mac: ⌘A ⌘V) วางทับทั้งไฟล์ · ไฟล์ Eva ได้ครบ 220 บรรทัด</p>
+<p style="font-size:.72em;margin:0 0 .3em">วางไฟล์: เปิดลิงก์ไฟล์ กดไอคอนคัดลอกข้างปุ่ม <b>Raw</b> (Copy raw file) · ในตัวแก้ไขของ IDE กด Ctrl+A แล้ว Ctrl+V (Mac: ⌘A ⌘V) วางทับทั้งไฟล์ · ไฟล์ Eva ได้ครบ 288 บรรทัด · ขอรหัสผ่านที่ <b>/me</b> ก่อน</p>
 <ol class="steps">
-<li><span><b>Welcome</b> เลือก <b>PSoC Edge Eval Kit</b> กด ✕ · เสียบสาย · <b>Connect</b> เลือก <b>KitProg3</b> · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> · บรรทัด 35 <code>DESK</code> เป็นเลขโต๊ะ · <b>Program to Device</b> → มุมขวาบนจอ Eva ต้องเป็น <b>LIVE</b></span></li>
-<li><span><b>Welcome</b> ค้น reTerminal เลือก <b>BENTO RPi (reTerminal)</b> กด ✕ · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · บรรทัด 29 <code>DESK</code> <b>เลขเดียวกับ Eva</b> · ถ้าขึ้น Disconnected กด <b>Connect</b> ใส่ PIN (คาบ 6) · <b>Program to Device</b> → ป้าย <b>LIVE</b></span></li>
+<li><span><b>Welcome</b> เลือก <b>PSoC Edge Eval Kit</b> กด ✕ · เสียบสาย · <b>Connect</b> เลือก <b>KitProg3</b> · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> · บรรทัด 37 <code>DESK</code> เป็นเลขโต๊ะ · <b>Program to Device</b> → พิมพ์บัญชีในฟอร์ม แตะ <b>เชื่อมต่อ</b> → มุมขวาบนจอ Eva ต้องเป็น <b>LIVE</b></span></li>
+<li><span><b>Welcome</b> ค้น reTerminal เลือก <b>BENTO RPi (reTerminal)</b> กด ✕ · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · บรรทัด 30 <code>DESK</code> <b>เลขเดียวกับ Eva</b> บัญชีเดียวกับ Eva · <b>แป้นพิมพ์ reTerminal พิมพ์ตัวเลขและแถว q-p, a-l ไม่ได้ ใส่ <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ในไฟล์ (ห้าม commit ห้ามแชร์ ลบเมื่อเลิกคลาส)</b> · <b>Program to Device</b> → ป้าย <b>LIVE</b></span></li>
 <li><span>หมุนลูกบิด POTEN บน Eva แล้วแตะแผ่นสัมผัส ดูวงโค้งและไฟปุ่มเรียกบน reTerminal</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> reTerminal ขึ้น <b>LIVE</b> วงโค้งขยับตามลูกบิดภายในราว 2 วินาที แตะแผ่นสัมผัสแล้วไฟ "ปุ่มเรียก" ติด และบอกได้ว่า client id ของสองบอร์ดคืออะไร ทำไมต้องไม่ซ้ำ</div>
 </div>
 </div>
 
-<div class="tip">① Eva ขึ้น LOST หรือ reTerminal ค้าง SIM: ยังต่อ broker ไม่ได้ (ลองใหม่เองทุก 10 วินาที) อ่านบรรทัดล่างของจอ Eva ② ค่าไม่มา: <code>DESK</code> หรือ <code>PREFIX</code> สองไฟล์ไม่ตรงกัน ③ client id ซ้ำ สองบอร์ดผลัดกันหลุด</div>
+<div class="tip">① Eva ขึ้น LOST หรือ reTerminal ค้าง SIM: ยังต่อ broker ไม่ได้ (ลองใหม่เองทุก 10 วินาที) อ่านบรรทัดล่างของจอ Eva ② ค่าไม่มา: <code>DESK</code> หรือบัญชีสองไฟล์ไม่ตรงกัน ③ client id ซ้ำ สองโปรแกรมของบัญชีเดียวผลัดกันหลุด ④ "รหัสผิด รันใหม่": ตรวจรหัสที่ /me แล้ว Program ใหม่</div>
 
 ---
 
@@ -752,7 +754,8 @@ def write(name, value):
 
 ```python
 # eva_field_node.py
-CLIENT = "bento-esi-" + DEVICE      # ① ไม่ซ้ำใคร ≤ 23 ไบต์
+mqtt.connect(broker=BROKER, port=8886,   # ① TLS 8886
+             username=USER, password=PASS, tls=True)
 T_FIELD = PREFIX + DEVICE + "/field"
 def need_send(now, last_at, call, last_call):
     if call != last_call:           # ② ปุ่มเรียกเปลี่ยน: ส่งทันที
@@ -784,7 +787,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 </div>
 
 <div class="anim-in">
-<p>① client id ซ้ำ broker เตะตัวเก่าออก · ② ส่งทุก 2 วินาทีแม้ค่านิ่ง ปลายทางจึงรู้ว่ายังอยู่ · ③ เวลาที่จดไว้ใช้ต่อในกิจกรรม 4 เพื่อบอกว่าค่ายังสดไหม</p>
+<p>① Eva ต่อแบบเข้ารหัส (<code>tls</code> เป็นคีย์เวิร์ด) ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป รหัสผ่านมาจาก /me ไม่เขียนลงไฟล์ · client id ซ้ำ broker เตะตัวเก่าออก · ② ส่งทุก 2 วินาทีแม้ค่านิ่ง ปลายทางจึงรู้ว่ายังอยู่ · ③ เวลาที่จดไว้ใช้ต่อในกิจกรรม 4 เพื่อบอกว่าค่ายังสดไหม</p>
 </div>
 
 ---
@@ -829,7 +832,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 <ol class="steps">
 <li><span>ถอดสาย USB ของ Eva จับเวลาจนจอ reTerminal ขึ้นป้าย <b>ขาด</b> · เสียบกลับ รอ LIVE</span></li>
 <li><span>แตะ <b>รับทราบ</b> บนจอ reTerminal (หรือกดปุ่ม <b>F1</b>) แล้วดูจอ Eva</span></li>
-<li><span>บรรทัด 31 <code>STALE_MS = 6000</code> แก้เป็น <code>4000</code> · บรรทัด 30 <code>LOW, HIGH = 20, 80</code> แก้เป็นเกณฑ์ของหน้างานเรา</span></li>
+<li><span>บรรทัด 32 <code>STALE_MS = 6000</code> แก้เป็น <code>4000</code> · บรรทัด 31 <code>LOW, HIGH = 20, 80</code> แก้เป็นเกณฑ์ของหน้างานเรา</span></li>
 <li><span><b>Program to Device</b> ลง reTerminal อีกครั้ง แล้วทดสอบข้อ 1 อีกครั้ง</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> Eva เงียบแล้ว reTerminal ขึ้น "ข้อมูลขาด ไปดูที่หน้างาน" <code>-- %</code> ป้าย "ขาด" ภายในเวลาที่ตั้ง · แตะรับทราบแล้ว Eva ขึ้น "จอหน้างานรับทราบแล้ว #n" ไฟติด · ข้ามเกณฑ์ใหม่แล้วคำเปลี่ยน</div>
@@ -882,7 +885,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 <g><animateMotion dur="4s" repeatCount="indefinite" path="M105 74 V100 H315 V74 M315 74 L260 130 L260 194 L315 250 L220 282 L105 282"/><circle r="8" fill="#ef6c00"/></g>
 </svg>
 </div>
-<div class="tip">ฝั่ง Eva แก้ให้ครบ 4 จุด: <code>return</code> บรรทัด 67 · บรรทัด 208 <code>level, call = v</code> · บรรทัด 213 <code>send(level, call)</code> · <code>send()</code> บรรทัด 179–181 · ฝั่ง reTerminal ป้ายใหม่สร้างครั้งเดียวในส่วน 4) หน้าจอ แล้วสั่ง <code>.text()</code> ใน <code>draw()</code></div>
+<div class="tip">ฝั่ง Eva แก้ให้ครบ 4 จุด: <code>return</code> บรรทัด 76 · บรรทัด 276 <code>level, call = v</code> · บรรทัด 281 <code>send(level, call)</code> · <code>send()</code> บรรทัด 247–249 · ฝั่ง reTerminal ป้ายใหม่สร้างครั้งเดียวในส่วน 4) หน้าจอ แล้วสั่ง <code>.text()</code> ใน <code>draw()</code></div>
 </div>
 </div>
 
@@ -892,7 +895,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 <div class="trio">
 <figure><img src="img/course/s06-regbrowser-plain.webp" alt="จอดูทุก register ของ PLC 8 แถว ค่าดิบและค่าที่แปลงแล้ว"><figcaption><b>เพิ่มเติม A PLC ตัวจริงใน Scene</b> โค้ชเปิดระบบ สายการผลิตบรรจุขวด PET เปิดเซิร์ฟเวอร์ Modbus ของระบบนั้น และเพิ่ม IP ของ reTerminal (ขั้น 1–5 หน้า "PLC ใน BENTO Scene") · เราใส่ IP ของโค้ชในบรรทัด 1 <code>SCENE_IP</code> และเลข Modbus TCP ของโค้ชในบรรทัด 5 <code>PLC_PORT</code> ของ <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> · ผ่านเมื่อครบ 8 แถว "อ่านสำเร็จ" เดินขึ้น และบอกได้ว่าทำไมจอนี้อ่านอย่างเดียว</figcaption></figure>
-<figure><img src="img/course/s06-eva-plain.webp" alt="จอ Eva ส่งค่าจริงออกไป ป้าย LIVE"><figcaption><b>เพิ่มเติม B ฝึกที่บ้านใน BENTO Emulator</b> สองแท็บ: PSoC Edge Eval Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> · BENTO RPi (reTerminal) รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · <code>PREFIX</code> คำแปลกเดียวกันทั้งสองไฟล์ · ผ่านเมื่อแท็บ reTerminal ขึ้น LIVE ตามลูกบิด</figcaption></figure>
+<figure><img src="img/course/s06-eva-plain.webp" alt="จอ Eva ส่งค่าจริงออกไป ป้าย LIVE"><figcaption><b>เพิ่มเติม B ฝึกที่บ้านใน BENTO Emulator</b> สองแท็บ: PSoC Edge Eval Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> · BENTO RPi (reTerminal) รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · ใส่บัญชีจาก /me เดียวกันทั้งสองแท็บ · ผ่านเมื่อแท็บ reTerminal ขึ้น LIVE ตามลูกบิด [รูปใหม่]</figcaption></figure>
 <figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ"><figcaption><b>เพิ่มเติม C ภาพรวมสายการผลิต</b> รัน <a href="https://ide.bentoedge.com/?example=modbus-line-overview" target="_blank"><code>modbus-line-overview</code></a> บน reTerminal ในโหมด SIM · ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
 </div>
 
@@ -910,7 +913,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 | คำถามของคนหน้าจอ | ค่าอะไร | วัดด้วยอะไร (Eva) | ส่งบ่อยแค่ไหน | topic | ถ้าค่าขาดจอบอกว่า |
 |---|---|---|---|---|---|
-| ถังจะหมดก่อนกะจบไหม | ระดับน้ำ % | ลูกบิดแทนเซนเซอร์ | ทุก 2 วินาที | `bento-esi/eva-07/field` | "ข้อมูลขาด ไปดูที่หน้างาน" |
+| ถังจะหมดก่อนกะจบไหม | ระดับน้ำ % | ลูกบิดแทนเซนเซอร์ | ทุก 2 วินาที | `bento/<ชื่อผู้ใช้>/eva-07/field` | "ข้อมูลขาด ไปดูที่หน้างาน" |
 | | | | | | |
 
 <div class="think">ถ้ามีคำสั่งที่ทำให้ของในหน้างานขยับ (ปั๊ม วาล์ว มอเตอร์) เขียนว่าใครตัดสินใจจริง: คน PLC หรือบอร์ด และปุ่มหยุดฉุกเฉินอยู่ที่ไหน · คาบ 8 จะใช้แผนที่นี้คิดไอเดีย</div>
@@ -927,9 +930,9 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 ## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าตัวอย่างคาบนี้ยังใช้ broker สาธารณะ และถ้าย้ายต้องเปลี่ยนอะไร<br><b>ทำ:</b> <code>eva_field_node.py</code> และ <code>reterminal_panel.py</code> ใช้ <code>broker.hivemq.com</code> ตามเดิม มีสวิตช์ <code>USE_CLASS_BROKER = False</code> ใต้ส่วนตั้งค่า เปลี่ยนเป็น <code>True</code> แล้วรันใหม่ บอร์ดจะขึ้นฟอร์มให้ <b>พิมพ์ชื่อผู้ใช้กับรหัสผ่านบนจอ</b> (ไม่เก็บลงไฟล์ และล้างรหัสออกจากหน่วยความจำหลังต่อติด) สวิตช์เปลี่ยน host พอร์ต (<code>1884</code>) และ <b>topic นำหน้า</b> เป็น <code>bento/&lt;ชื่อผู้ใช้&gt;/...</code> ให้เอง ถ้าพิมพ์บนจอไม่ได้ (reTerminal runtime 2.3.5-1 แป้นพิมพ์ยังพิมพ์ตัวเลขไม่ได้) ใส่ <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ในไฟล์แทน โปรแกรมจะข้ามฟอร์ม <b>ห้าม commit ห้ามส่งหรือแชร์ไฟล์ที่ใส่รหัสแล้ว และลบรหัสออกเมื่อเลิกคลาส</b> ถ้าต่อไม่ติด บอร์ดลองแค่ครั้งเดียวต่อหนึ่งรหัสที่พิมพ์ แล้วขึ้นข้อความ "รหัสผิดหรือไม่มีสิทธิ์ รันใหม่" ให้รันใหม่แล้วพิมพ์อีกครั้ง (หรือกลับเป็น <code>False</code>) ไฟล์ตัวอย่างนี้ใช้ทางสำรองพอร์ต <code>1884</code> เพราะไฟล์เดียวกันรันบน reTerminal ที่ไม่มี TLS (ส่งรหัสผ่านไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน ห้ามใช้รหัสส่วนตัว) บน Eva Kit ที่อยากเข้ารหัสให้ดูบรรทัด <code>mqtt.connect(... port=8886 ... tls=True)</code> ในลิงก์ค่าที่ต้องใช้ ทางหลักบนโบรกเกอร์ห้องเรียนคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป และต่อได้เฉพาะ <code>broker.bentoedge.com</code> เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต <code>1884</code> (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน)<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าตัวอย่างต่อ broker ไหน และ topic นำหน้าต้องเปลี่ยนเป็นอะไร</div>
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> ต่อ broker.bentoedge.com ด้วยบัญชีของตัวเอง และรู้ว่า topic ขึ้นต้นด้วยอะไร<br><b>ทำ:</b> ก่อนต่อ <b>ขอรหัสผ่านที่ /me</b> (broker.bentoedge.com/me) ไฟล์ <code>eva_field_node.py</code> และ <code>reterminal_panel.py</code> ตั้งไว้ที่ <code>broker.bentoedge.com</code> แล้ว สวิตช์ <code>USE_CLASS_BROKER = True</code> (<code>False</code> = SIM ไม่ต่อใคร) รันแล้วบอร์ดขึ้นฟอร์มให้ <b>พิมพ์ชื่อผู้ใช้กับรหัสผ่านบนจอ</b> (ไม่เก็บลงไฟล์ และล้างรหัสออกจากหน่วยความจำหลังต่อติด) และใส่ <b>topic นำหน้า</b> เป็น <code>bento/&lt;ชื่อผู้ใช้&gt;/...</code> ให้เอง ถ้าพิมพ์บนจอไม่ได้ (reTerminal runtime 2.3.5-1 แป้นพิมพ์พิมพ์ตัวเลขและแถวตัวอักษร q ถึง p กับ a ถึง l ไม่ได้) ใส่ <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ในไฟล์แทน โปรแกรมจะข้ามฟอร์ม <b>ห้าม commit ห้ามส่งหรือแชร์ไฟล์ที่ใส่รหัสแล้ว และลบรหัสออกเมื่อเลิกคลาส</b> ถ้าต่อไม่ติด บอร์ดลองแค่ครั้งเดียวต่อหนึ่งรหัสที่พิมพ์ แล้วขึ้น "รหัสผิดหรือไม่มีสิทธิ์ รันใหม่" ให้รันใหม่แล้วพิมพ์อีกครั้ง ไฟล์ Eva ใช้ <b>TLS พอร์ต <code>8886</code></b> (<code>mqtt.connect(broker=..., port=8886, username=..., password=..., tls=True)</code> ต้องเฟิร์มแวร์ Eva Kit 1.13.4 ขึ้นไป เก่ากว่านั้นใช้พอร์ต <code>1884</code> และลบ <code>tls=True</code>) ไฟล์ reTerminal ใช้พอร์ต <code>1884</code> ไม่เข้ารหัส เพราะ reTerminal ไม่มี TLS (ส่งรหัสผ่านไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน ห้ามใช้รหัสส่วนตัว อย่าต่อบน Wi-Fi สาธารณะที่ไม่ไว้ใจ)<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าไฟล์ Eva ต่อพอร์ตอะไรและเข้ารหัสหรือไม่ ไฟล์ reTerminal ต่อพอร์ตอะไรและทำไมต่างกัน และ topic ของเราต้องขึ้นต้นด้วยอะไร</div>
 
-<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วทั้งสองพอร์ต MQTT Explorer ยังไม่ได้ทดสอบ ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วทั้งสองพอร์ต MQTT Explorer ยังไม่ได้ทดสอบ (ตั้ง Port <code>8886</code> เปิด Encryption) บน reTerminal อย่าเชื่อค่าที่ <code>mqtt.subscribe</code> ส่งกลับ ให้ดูว่าข้อความแรกมาถึงจริงไหม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
 ---
 
@@ -973,9 +976,11 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 | จอ Modbus ขึ้น "PLC ไม่ตอบ: เปิด Modbus ใน Scene แล้วหรือยัง" | ทำขั้น 1–5 หน้า "PLC ใน BENTO Scene" (ช่อง ระบบ เป็นระบบที่อ่าน · สวิตช์ เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ · IP ของ reTerminal อยู่ใน เครื่องที่เชื่อมต่อได้) และตรวจ `PLC_PORT` ตรงกับช่อง Modbus TCP บนแผงต่อบอร์ด (ไม่ใช่ 502) |
 | "PLC ตอบผิดพลาด code 2" | อ่านหรือเขียนช่องที่ PLC ไม่มี ตรวจ address ใน `REGISTERS` (นับจาก 0) |
 | Eva ขึ้น "ยังไม่ต่อ Wi-Fi" | แตะการ์ด Wi-Fi Setting บนจอ Eva ไม่ต้องใส่ชื่อวงหรือรหัสในโค้ด |
-| reTerminal LIVE แต่ตัวเลขไม่ขยับ | `DESK` สองไฟล์ไม่ตรงกัน หรือไปฟัง Eva ของคนอื่น |
-| สองบอร์ดผลัดกันหลุด | client id ซ้ำกับเพื่อน ตรวจ `DESK` |
-| อยากใช้ MQTTs กับ reTerminal | ก่อน 2.3.3 ทำไม่ได้ · 2.3.3 ขึ้นไป: จับคู่กับ Scene แล้ว `mqtt.connect()` ใช้ TLS เอง (คาบ 9) |
+| reTerminal LIVE แต่ตัวเลขไม่ขยับ | `DESK` สองไฟล์ไม่ตรงกัน หรือสองไฟล์ใช้คนละบัญชี (คนละพื้นที่ topic) |
+| สองโปรแกรมผลัดกันหลุด | client id ซ้ำกันในบัญชีเดียว ตรวจ `DESK` (broker เติมชื่อผู้ใช้หน้า client id ให้ จึงไม่ชนกับเพื่อน) |
+| อยากใช้ MQTTs กับ reTerminal | ตอนนี้ทำไม่ได้ โมดูล `mqtt` ไม่มี TLS ใช้พอร์ต `1884` (ใช้เฉพาะรหัสห้องเรียน) · Eva Kit ใช้ TLS พอร์ต `8886` ได้ |
+| แป้นพิมพ์ reTerminal พิมพ์ชื่อผู้ใช้ไม่ได้ | พิมพ์ตัวเลขและแถว q-p, a-l ไม่ได้ ใส่ `CLASS_USER` กับ `CLASS_PASSWORD` ในไฟล์ (ห้าม commit ห้ามแชร์ ลบเมื่อเลิกคลาส) |
+| Eva ขึ้น "รหัสผิดหรือไม่มีสิทธิ์ รันใหม่" | ตรวจชื่อผู้ใช้ (พิมพ์เล็ก) กับรหัสที่ /me แล้ว Program to Device ใหม่ อย่าลองรหัสวนซ้ำ ๆ |
 
 <div class="no">ส่ง JSON แล้วจอไม่อ่าน: ข้อความเกิน 255 ไบต์ถูกตัด ใช้ชื่อคีย์สั้น ๆ · บอร์ดค้างตอนต่อ: ไฟล์ลองใหม่เองทุก 10 วินาที</div>
 

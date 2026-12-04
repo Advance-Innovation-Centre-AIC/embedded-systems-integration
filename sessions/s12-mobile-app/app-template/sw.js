@@ -6,7 +6,7 @@
 // แก้รายการไฟล์ด้านล่างเมื่อไร ให้เปลี่ยนเลขใน CACHE ด้วย (v1 -> v2) ของเก่าจะถูกลบเอง
 // service worker ทำงานได้เฉพาะหน้าที่เปิดจาก https หรือ http://localhost
 
-const CACHE = "esi-app-v2";
+const CACHE = "esi-app-v3";
 const SHELL = [
   "./",
   "./index.html",
