@@ -224,7 +224,7 @@ Embedded Systems Integration · คาบ 2 / 15
 <div class="card" style="background:#124e78"><b>โค้ช</b>สาธิตจากตัวอย่างจริงก่อน แล้วค่อยอธิบาย · เดินดูทุกโต๊ะ</div>
 <div class="card" style="background:#2e7d32"><b>นักกีฬา</b>ลงมือเอง ทุกกิจกรรมทำคนเดียวได้ · ต้องอธิบายและแก้โค้ดเองได้</div>
 <div class="card" style="background:#8e24aa"><b>หน้างานจริง</b>หน้างานหนึ่งที่ที่เลือกเอง · Design Thinking จนได้ MVP (ต้นแบบแรกที่ใช้งานได้จริง)</div>
-<div class="card" style="background:#ef6c00"><b>ซ้อมทุกสัปดาห์</b>คลิปแนวตั้ง 2–3 นาที · บันทึกท้ายคาบ 1 บรรทัด</div>
+<div class="card" style="background:#ef6c00"><b>ซ้อมทุกสัปดาห์</b>คลิปยาวไม่เกิน 2:00 นาที · บันทึกท้ายคาบ 1 บรรทัด</div>
 </div>
 
 <div class="anim-in" style="display:flex;align-items:flex-end;gap:8px;height:190px;margin-top:.5em">
@@ -881,7 +881,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 2: คลิปลงมือ
 
-<div class="clip"><b>โจทย์</b> เล่าให้เพื่อนที่เพิ่งแกะกล่องฟังว่าคุณพาตัวอย่างแรกขึ้น BENTO Emulator แล้วขึ้น Eva Kit หรือ reTerminal อย่างไร ป้าย SIM สีเหลืองบอกอะไร และหน้างานที่คุณสนใจใช้ 4 ชิ้นของคอร์สตรงไหน ทำคลิปแนวตั้ง 9:16 ยาว 2–3 นาที ส่งก่อนคาบ 3</div>
+<div class="clip"><b>โจทย์</b> เล่าให้เพื่อนที่เพิ่งแกะกล่องฟังว่าคุณพาตัวอย่างแรกขึ้น BENTO Emulator แล้วขึ้น Eva Kit หรือ reTerminal อย่างไร ป้าย SIM สีเหลืองบอกอะไร และหน้างานที่คุณสนใจใช้ 4 ชิ้นของคอร์สตรงไหน ทำคลิป ยาวไม่เกิน 2:00 นาที · แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) ส่งที่ space.bentoedge.com ส่งก่อนคาบ 3</div>
 
 <div class="cols">
 <div>
@@ -931,7 +931,7 @@ s02 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 <div class="goal">
 
 **ก่อนคาบ 3**
-- ส่งคลิปสัปดาห์ที่ 2
+- ส่งคลิปสัปดาห์ที่ 2 ที่ space.bentoedge.com
 - นัดคนหน้างานที่จะสัมภาษณ์
 - ลอง [`aiot-s01-11-lights-and-a-button`](https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button) ใน BENTO Emulator
 
