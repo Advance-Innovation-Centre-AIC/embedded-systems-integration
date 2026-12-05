@@ -1034,8 +1034,8 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 <div class="play">
 <div>
-<div class="shot"><div style="border:2px dashed #90a4ae;border-radius:10px;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;color:#546e7a;padding:1em;font-size:.85em">หน้าเข้าสู่ระบบและหน้าเลือกคลิปของ<br><b>space.bentoedge.com</b></div></div>
-<div class="credit">ภาพหน้าจอจริงจะมาแทนกรอบนี้ · ใช้บัญชี @go.buu.ac.th</div>
+<div class="shot" style="display:flex;gap:12px;justify-content:center"><img src="img/course/space-signin.webp" alt="หน้าแรกของ space.bentoedge.com บนมือถือ มีปุ่ม เข้าสู่ระบบด้วย Google" style="max-height:370px"><img src="img/course/space-pick.webp" alt="หน้า เลือกคลิป ขั้น 1/3 มีปุ่ม เลือกคลิปจากเครื่อง และข้อความ ยาวไม่เกิน 2:00 ไฟล์ไม่เกิน 500 MB" style="max-height:370px"></div>
+<div class="credit">ภาพจากมือถือ · ซ้าย: หน้าเข้าสู่ระบบ · ขวา: หน้าเลือกคลิป</div>
 </div>
 <div>
 <ol class="steps">
