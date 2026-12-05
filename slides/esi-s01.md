@@ -1032,21 +1032,25 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 ## ส่งคลิปที่ Creative & Sharing Space
 
-<div class="play">
-<div>
-<div class="shot" style="display:flex;gap:12px;justify-content:center"><img src="img/course/space-signin.webp" alt="หน้าแรกของ space.bentoedge.com บนมือถือ มีปุ่ม เข้าสู่ระบบด้วย Google" style="max-height:370px"><img src="img/course/space-pick.webp" alt="หน้า เลือกคลิป ขั้น 1/3 มีปุ่ม เลือกคลิปจากเครื่อง และข้อความ ยาวไม่เกิน 2:00 ไฟล์ไม่เกิน 500 MB" style="max-height:370px"></div>
-<div class="credit">ภาพจากมือถือ · ซ้าย: หน้าเข้าสู่ระบบ · ขวา: หน้าเลือกคลิป</div>
+<style scoped>
+.prow{display:flex;gap:14px;align-items:flex-start;margin-top:.3em}
+.pstep{flex:1 1 0;min-width:0;text-align:center}
+.pn{display:inline-flex;width:1.6em;height:1.6em;border-radius:50%;background:#124e78;color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:.25em}
+.pstep img{display:block;margin:0 auto;max-height:330px;max-width:100%;border-radius:12px;border:1px solid #cfd8dc}
+.phone-empty{margin:0 auto;height:330px;width:152px;border:2px dashed #90a4ae;border-radius:16px}
+.pcap{font-size:.62em;line-height:1.3;margin-top:.45em;text-align:left}
+.pdead{margin-top:.6em;font-size:.8em;text-align:center}
+</style>
+
+<div class="prow">
+<div class="pstep"><div class="pn">1</div><img src="img/course/space-signin.webp" alt="หน้าแรกของ space.bentoedge.com บนมือถือ มีปุ่ม เข้าสู่ระบบด้วย Google"><div class="pcap">เปิด <b>space.bentoedge.com</b> กด <b>เข้าสู่ระบบด้วย Google</b> ด้วยบัญชี @go.buu.ac.th</div></div>
+<div class="pstep"><div class="pn">2</div><img src="img/course/space-pick.webp" alt="หน้า เลือกคลิป ขั้น 1/3 มีปุ่ม เลือกคลิปจากเครื่อง และข้อความ ยาวไม่เกิน 2:00 ไฟล์ไม่เกิน 500 MB"><div class="pcap">กด <b>+ โพสต์คลิป</b> ในรอบ สัปดาห์ที่ 1 เลือกคลิป ยาวไม่เกิน <b>2:00</b> ไม่เกิน <b>500 MB</b></div></div>
+<div class="pstep"><div class="pn">3</div><div class="phone-empty"></div><div class="pcap"><b>กำลังแปลงไฟล์</b> ปิดหน้าไปได้ รอจนขึ้น <b>พร้อมแล้ว</b></div></div>
+<div class="pstep"><div class="pn">4</div><div class="phone-empty"></div><div class="pcap"><b>เลือกภาพปก</b> เลื่อนหาภาพที่ชอบ แล้วกด <b>ใช้ภาพนี้เป็นภาพปก</b> ไม่เลือก ระบบเลือกให้เอง</div></div>
+<div class="pstep"><div class="pn">5</div><div class="phone-empty"></div><div class="pcap"><b>ดูคลิปเพื่อน</b> กดให้ตามเกณฑ์ ไอเดียเด็ด · ใช้ได้จริง · เล่าเข้าใจ <b>3 ครั้ง/เกณฑ์/รอบ</b></div></div>
 </div>
-<div>
-<ol class="steps">
-<li><span>เปิด <b>space.bentoedge.com</b> กด <b>เข้าสู่ระบบด้วย Google</b> ด้วยบัญชี @go.buu.ac.th</span></li>
-<li><span>ในรอบ <b>สัปดาห์ที่ 1</b> กด <b>+ โพสต์คลิป</b> แล้วเลือกคลิป แนวตั้งหรือแนวนอนก็ได้ ยาวไม่เกิน <b>2:00</b> นาที ไม่เกิน <b>500 MB</b></span></li>
-<li><span>รอจนคลิปขึ้น <b>พร้อมแล้ว</b> ระหว่างที่ระบบแปลงไฟล์ ปิดหน้าไปได้</span></li>
-<li><span>ดูคลิปเพื่อน ให้ reaction ตามเกณฑ์ <b>ไอเดียเด็ด · ใช้ได้จริง · เล่าเข้าใจ</b> ได้ 3 ครั้งต่อเกณฑ์ต่อรอบ กดให้คลิปตัวเองไม่ได้</span></li>
-<li><span>ปิดรับ <b>พุธ 9 ธ.ค. 13:00</b> โพสต์ทันเวลา = คะแนนงาน · ให้ reaction = คะแนนโบนัส</span></li>
-</ol>
-</div>
-</div>
+
+<div class="see pdead"><b>รอบ สัปดาห์ที่ 1 ปิดพุธ 9 ธ.ค. 13:00</b> · โพสต์ทันเวลา = คะแนนงาน · ให้ reaction = คะแนนโบนัส · กดให้คลิปตัวเองไม่ได้</div>
 
 ---
 
