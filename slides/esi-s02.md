@@ -703,7 +703,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
-## กิจกรรม 3 เลือกหน้างานหนึ่งแถว ทุกแถวรันบน Eva Kit ได้
+## กิจกรรม 3 เลือกหน้างานหนึ่งแถว (ยกเว้นโรงงาน ทุกแถวรันบน Eva Kit ได้)
 
 <div class="tiles anim-in" style="grid-template-columns:repeat(5,1fr);gap:10px">
 <div class="tile"><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอสายบรรจุขวดในโรงงาน"><b class="t">โรงงาน</b><a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a></div>
