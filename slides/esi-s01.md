@@ -292,7 +292,8 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> หน้าต่างตัวอย่างขึ้น กด <b>Open in Python</b></span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> ครั้งแรกจะขึ้นกล่องข้อตกลง (EULA) กดยอมรับก่อน ไม่อย่างนั้นใช้ IDE ไม่ได้</span></li>
+<li><span>หน้าต่างตัวอย่างขึ้น กด <b>Open in Python</b><br>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ <code>tiny-tank</code> ในช่อง <b>Search examples...</b> แล้วคลิกการ์ด</span></li>
 <li><span>ถ้า IDE ให้เลือกบอร์ด (ครั้งแรกในเบราว์เซอร์นี้) คลิกการ์ด <b>PSoC Edge Eval Kit</b> คือ Eva Kit ของเรา</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> โค้ดขึ้นในแท็บ Python บรรทัด 1 คือ <code>SCENE_IP = ""</code></div>
@@ -475,7 +476,9 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <div>
 <ol class="steps">
 <li><span><b>Save Project</b> ก่อน · <b>Welcome</b> เลือก <b>PSoC Edge Eval Kit</b> · เสียบสาย · กด <b>Connect</b> (ขวาบน) เลือก <b>KitProg3</b></span></li>
-<li><span>ไฟล์จากกิจกรรม 3 → <b>Program to Device</b> (ถามแทนที่ กด Replace)</span></li>
+<li><span>เปิดแท็บ <b>Python</b> ก่อน (ถ้าอยู่แท็บ Blocks จะขึ้น "No code to program") แล้วกด <b>Program to Device</b></span></li>
+<li><span>ถ้าถาม "Replace ...?" แปลว่าบอร์ดมีโปรแกรมเดิมอยู่ กด <b>Replace</b> ไฟล์ของโปรแกรมเดิมจะถูกลบ</span></li>
+<li><span>รอประมาณ 40 วินาทีตอนบูตครั้งแรก ข้อความ <code>OPTIGA TIMEOUT</code> ไม่ใช่ error ของโปรแกรมคุณ</span></li>
 <li><span>ดูปั๊มจำลองเปิดปิดเองระหว่าง 20 กับ 80</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> อธิบายได้ว่าทำไมบอร์ดขึ้น SIM ทั้งที่ Emulator ขึ้น LIVE: <code>127.0.0.1</code> คือเครื่องตัวเอง สำหรับ Eva Kit คือตัวบอร์ด ไม่ใช่โน้ตบุ๊ก</div>
