@@ -363,8 +363,6 @@ Embedded Systems Integration · คาบ 3 / 15
 </div>
 </div>
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ข้อมูลมีหลายรูปแบบ รูปแบบบอกวิธีอ่าน)</div>
-
 ---
 
 <!-- _class: sec -->
@@ -376,7 +374,7 @@ Embedded Systems Integration · คาบ 3 / 15
 <div class="anim-in">
 <div class="flow"><b>ปุ่มเดียว<br>อ่านได้ 3 แบบ</b><i>→</i><b>ลูกบิด<br>deadband + ยึดขอบ</b><i>→</i><b>ลูปเดียว<br>หลายงาน</b><i>→</i><b>สอบเทียบ<br>ก่อนเชื่อ</b><i>→</i><b>ลอจิกตัดสินใจ<br>แยกจากฮาร์ดแวร์</b></div>
 <div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที ส่วนใหญ่ลองใน BENTO Emulator ได้ (แผง HW มีลูกบิด POTEN แผ่น TILT และปุ่ม Shake)</div>
-<p>แนวคิดจากคอร์ส Smart Farm คาบพิเศษ ส่วนที่ 1 วัด และคอร์ส Game Console คาบพิเศษ (นับรอบแทน sleep · ยึดขอบ)</p>
+<p>ยึดขอบ)</p>
 </div>
 
 ---
@@ -412,8 +410,6 @@ Embedded Systems Integration · คาบ 3 / 15
 </div>
 
 **ระดับ** บอกว่าตอนนี้กดอยู่ไหม · **ขอบ** บอกว่าเพิ่งเปลี่ยนจากปล่อยเป็นกด · **รูปแบบ** ต้องดูเวลาประกอบด้วย · กดค้างหนึ่งครั้งต้องนับเป็นหนึ่ง
-
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ปุ่มหนึ่งปุ่ม อ่านได้ 3 แบบ)</div>
 
 ---
 
@@ -474,7 +470,7 @@ Embedded Systems Integration · คาบ 3 / 15
 
 ขยับไม่เกิน deadband ถือว่าไม่ได้ขยับ ค่าที่รายงานจึงเป็นขั้นบันได ส่งข้อความน้อยลงหลายเท่า · ปลายสเกลจริงมักถึงไม่สุด ต้องยึดที่ 0 และ 100
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ลูกบิด ADC) และคอร์ส Game Console คาบพิเศษ (จำกัดขอบ clamp) · ตัวเลขในภาพเป็นตัวอย่าง</div>
+<div class="credit">ตัวเลขในภาพเป็นตัวอย่าง</div>
 
 ---
 
@@ -611,7 +607,7 @@ Embedded Systems Integration · คาบ 3 / 15
 
 แต่ละงานมีนัดของตัวเอง ทุกรอบถาม `ticks_diff(now, t_last) >= ทุกกี่ ms` ถึงนัดค่อยทำ แล้วจดเวลาใหม่ ปุ่มถูกอ่านทุก 50 ms จึงไม่พลาด
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ลูปเดียว หลายงาน) และคอร์ส Game Console คาบพิเศษ (เวลาคือการนับรอบ ไม่ใช่ sleep) · จังหวะจริงจาก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank">s03_field_watch.py</a></div>
+<div class="credit">จังหวะจริงจาก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank">s03_field_watch.py</a></div>
 
 ---
 
@@ -666,7 +662,7 @@ Embedded Systems Integration · คาบ 3 / 15
 
 ไมค์ทุกบอร์ดได้ยินเสียงโต๊ะข้าง ๆ ด้วย ค่าห้องเงียบของแต่ละโต๊ะจึงไม่เท่ากัน ตั้งเกณฑ์จากค่าที่วัดเองก่อน แล้วค่อยเชื่อป้าย "มีเสียง"
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (สอบเทียบก่อนเชื่อ: ชดเชย ตั้งศูนย์ สองจุด) · ตัวเลขเป็นตัวอย่าง</div>
+<div class="credit">ตัวเลขเป็นตัวอย่าง</div>
 
 ---
 

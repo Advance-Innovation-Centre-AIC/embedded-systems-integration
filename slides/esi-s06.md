@@ -308,7 +308,6 @@ Embedded Systems Integration · คาบ 6 / 15
 <div class="anim-in">
 <div class="flow"><b>เขียน · ลอง<br>· ติดตั้ง</b><i>→</i><b>Python สั่ง<br>LVGL วาด</b><i>→</i><b>เลือกวิดเจ็ต<br>จากคำถาม</b><i>→</i><b>HUD ในเกม<br>คือ HMI หน้างาน</b></div>
 <div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาทีบน BENTO Emulator ยังไม่ต้องใช้ reTerminal</div>
-<p>แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 7 · คอร์ส Smart Farm คาบพิเศษ · คาบพิเศษ "จากเกมสู่หน้าจอควบคุม"</p>
 </div>
 
 ---
@@ -406,8 +405,6 @@ Embedded Systems Integration · คาบ 6 / 15
 
 LVGL คือส่วนที่วาดจอในบอร์ด เราสร้างวิดเจ็ตครั้งเดียว ส่งไปเฉพาะค่าที่เปลี่ยน และเรียก <code>ui.poll()</code> ทุกรอบ ถ้าลืมเรียก แตะแล้วจะเงียบ จอดูเหมือนค้าง
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (Part 4 โชว์: สองลอจิกตัดสินใจ)</div>
-
 ---
 
 ## ลองเล่น: ถ้า Python มาถามช้า จอจะตอบช้า
@@ -442,7 +439,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 <div class="quest"><b>ค่านี้ยังสดไหม?</b><br><svg viewBox="0 0 200 60" style="height:70px;width:auto;margin:.2em 0"><rect x="5" y="14" width="56" height="32" rx="6" fill="#ffb020"/><text x="33" y="37" font-size="17" font-weight="700" fill="#1b232c" text-anchor="middle">SIM</text><rect x="70" y="14" width="60" height="32" rx="6" fill="#3ddc84"/><text x="100" y="37" font-size="17" font-weight="700" fill="#1b232c" text-anchor="middle">LIVE</text><rect x="139" y="14" width="56" height="32" rx="6" fill="#ef6c00"/><text x="167" y="37" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">LOST</text></svg><br>ข้อมูลขาด บอกว่าไม่รู้</div>
 </div>
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (เลือกวิดเจ็ตจากคำถามของคนดู) · สีตามแนว ISA-101</div>
+<div class="credit">สีตามแนว ISA-101</div>
 
 ---
 
@@ -500,7 +497,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 
 <div class="tip">กฎเดียวกัน: ตัวเลขสำคัญอยู่ที่เดิมเสมอ · อัปเดตเฉพาะตอนค่าเปลี่ยน · สีแดงมีความหมายเดียว</div>
 
-<div class="credit">แนวคิดจากคาบพิเศษ "กล่องเครื่องมือนักพัฒนาเกม จากเกมสู่หน้าจอควบคุม" · ภาพขวาจากคู่มือ BENTO Scene (จอ reTerminal)</div>
+<div class="credit">ภาพขวาเป็นจอ reTerminal</div>
 
 ---
 

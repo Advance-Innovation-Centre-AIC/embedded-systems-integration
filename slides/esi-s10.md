@@ -226,7 +226,6 @@ Embedded Systems Integration · คาบ 10 / 15
 <div class="anim-in">
 <div class="flow"><b>ภารกิจ<br>ตรวจอย่างไร</b><i>→</i><b>gateway/status<br>ชื่อคำเตือน</b><i>→</i><b>ภาษาสถานะ<br>สี จังหวะ คำ เสียง</b><i>→</i><b>รีจิสเตอร์ PLC<br>Modbus TCP</b><i>→</i><b>13 ข้อ<br>+ HMI Studio</b></div>
 <div class="lead">โค้ชรัน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> เปิดเครื่องอัดจากแท็บ สวิตช์ แล้วกด เริ่ม ภารกิจม่านแสง แล้วเปิดแผงรีจิสเตอร์ให้ดู ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
-<p>แนวคิดจากคู่มือ BENTO Scene บทที่ 5 ภารกิจ และคอร์ส Smart Farm คาบพิเศษ (ภาษาสถานะ)</p>
 </div>
 
 ---
@@ -265,8 +264,6 @@ Embedded Systems Integration · คาบ 10 / 15
 </div>
 
 ภารกิจไม่ได้ดูว่าจอสวยไหม ดูว่า**ข้อความที่บอร์ดส่ง**มาทันเวลาหลังเงื่อนไขเป็นจริงหรือเปล่า
-
-<div class="credit">แนวคิดจากคู่มือ BENTO Scene บทที่ 5 ภารกิจ (ภารกิจ first_fill ของถังน้ำเล็ก)</div>
 
 ---
 
@@ -391,8 +388,6 @@ msg = {"board": CLIENT, "n": L["n"],
 </div>
 
 ยิ่งรุนแรงยิ่งเร่ง ไม่พึ่งสีอย่างเดียว คนตาบอดสีอ่านจังหวะกับคำได้ · เตือนถี่เกินไป คนจะเลิกฟัง
-
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ภาษาสถานะ)</div>
 
 ---
 
@@ -761,7 +756,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 <div class="tip">สำเนาพาภารกิจและเหตุขัดข้องของต้นแบบมาด้วย ตัวอย่างระดับกลางของสายจึงยังใช้ได้ ส่วนฉากเปล่าต้องเริ่มเองทุกอย่าง</div>
 
-<div class="credit">ภาพจาก BENTO Scene · แนวคิดจากคู่มือ BENTO Scene บทที่ 11 สร้างโปรเจกต์ Scene ใหม่ และบทที่ 16 รวมทุกขั้น</div>
+<div class="credit">ภาพจาก BENTO Scene</div>
 
 ---
 

@@ -229,9 +229,9 @@ Embedded Systems Integration · คาบ 12 / 15
 <figure><img src="img/course/app-template-demo.webp" alt="แม่แบบ Mobile App"><figcaption style="font-size:.74em"><b>Mobile App</b> ของผู้จัดการ ← วันนี้</figcaption></figure>
 </div>
 
-แบบเดียวกับคอร์ส Smart Farm: ทุกโปรเจกต์มีจอบนบอร์ด และหน้าเว็บที่รับค่าจริงผ่าน MQTT เปิดบนมือถือได้
+ทุกโปรเจกต์มีจอบนบอร์ด และหน้าเว็บที่รับค่าจริงผ่าน MQTT เปิดบนมือถือได้
 
-<div class="credit">ภาพจาก BENTO Scene, BENTO Emulator และแม่แบบ Mobile App · แนวคิดจากคอร์ส Smart Farm คาบพิเศษ</div>
+<div class="credit">ภาพจาก BENTO Scene, BENTO Emulator และแม่แบบ Mobile App</div>
 
 ---
 
@@ -244,7 +244,6 @@ Embedded Systems Integration · คาบ 12 / 15
 <div class="anim-in">
 <div class="flow"><b>แอปคือ<br>ผู้รับอีกคน</b><i>→</i><b>4 ทางต่อ<br>ใครอ่านได้</b><i>→</i><b>JSON<br>ตรวจก่อนใช้</b><i>→</i><b>ค่าเก่า<br>ต้องดูออก</b><i>→</i><b>คำสั่งต้องมี<br>คำยืนยัน</b></div>
 <div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที บนแม่แบบแอป BENTO Scene หรือ BENTO Emulator</div>
-<p>แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 2, 3, 8 และคอร์ส Smart Farm คาบพิเศษ</p>
 </div>
 
 ---
@@ -306,7 +305,7 @@ Embedded Systems Integration · คาบ 12 / 15
 
 บอร์ดคุยกับ broker ทาง TCP แต่เบราว์เซอร์คุยได้แค่ WebSocket จึงต่อที่พอร์ต MQTT บวก 6200 ทาง `/mqtt` · reTerminal ฟังหัวข้อของ Eva Kit ตรง ๆ ไม่ได้ แอปบนโน้ตบุ๊ก Scene จึงส่งสำเนาให้ที่ `dev/ret-07/in/eva`
 
-<div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 2 และบทที่ 7 · หัวข้อตามสัญญาคาบ 11</div>
+<div class="credit">หัวข้อตามสัญญาคาบ 11</div>
 
 ---
 
@@ -460,7 +459,7 @@ Embedded Systems Integration · คาบ 12 / 15
 
 ไม่มีใครแจ้งว่าบอร์ดเงียบ แอปต้องจับเวลาเอง · ยังไม่มีค่าแรก ให้ขึ้น "ยังไม่มีข้อมูล" ห้ามขึ้น 0
 
-<div class="credit">แนวคิด "ส่งว่ายังอยู่" จากคอร์ส Smart Farm คาบพิเศษ · ทำงานด้วย <code>drawAge()</code> ในแม่แบบ ทุก 1 วินาที</div>
+<div class="credit">ทำงานด้วย <code>drawAge()</code> ในแม่แบบ ทุก 1 วินาที</div>
 
 ---
 
@@ -515,7 +514,6 @@ Embedded Systems Integration · คาบ 12 / 15
 <p><b>③ หมดเวลาแปลว่า "ไม่รู้"</b> ไม่ใช่ "สำเร็จ"</p>
 <p><b>④ กิจกรรมสุดท้ายอยู่ที่ตัวเครื่อง</b> บอร์ดตรวจคำสั่งเองอีกชั้น</p>
 </div>
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ทุกคำสั่งต้องมีคำยืนยัน)</div>
 </div>
 </div>
 

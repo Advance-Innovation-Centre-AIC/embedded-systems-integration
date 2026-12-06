@@ -258,7 +258,7 @@ Embedded Systems Integration · คาบ 11 / 15
 
 <span class="dev eva">Eva Kit</span> วัดและตัดสินเอง · <span class="dev ret">reTerminal</span> รวมค่า ให้คนสั่ง รายงาน Scene · <span class="dev scene">Scene</span> เป็นหน้างานและกรรมการ · <span class="dev app">App</span> บนโน้ตบุ๊ก Scene ส่งต่อระหว่างสองบอร์ด
 
-<div class="credit">สัญญาหัวข้อ v0 จากใบงานข้อ 4.1 · แนวคิดจากคู่มือ BENTO Scene "ใครส่งอะไรให้ใคร"</div>
+<div class="credit">สัญญาหัวข้อ v0 จากใบงานข้อ 4.1</div>
 
 ---
 
@@ -271,7 +271,6 @@ Embedded Systems Integration · คาบ 11 / 15
 <div class="anim-in">
 <div class="flow"><b>กติกาชื่อ topic<br>ข้อ 1–3</b><i>→</i><b>client id<br>≤ 23 ไบต์</b><i>→</i><b>สิทธิ์ตอนจับคู่<br>ข้อ 6</b><i>→</i><b>Modbus + subscribe<br>ข้อ 5 และ 7</b></div>
 <div class="lead">โค้ชรัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank">s11_eva_field_node.py</a> บน Eva Kit คู่กับ reTerminal และหน้าแอปส่งต่อบนโน้ตบุ๊ก Scene หมุนลูกบิดให้เตือน แล้วกด F1 บน reTerminal รับทราบ ให้ดูข้อความวิ่งครบวงในแผงข้อความ MQTT</div>
-<p>แนวคิดจากคู่มือ BENTO Scene (จับคู่บอร์ด กติกาชื่อ topic)</p>
 </div>
 
 ---

@@ -230,7 +230,6 @@ Embedded Systems Integration · คาบ 5 / 15
 <div class="anim-in">
 <div class="flow"><b>broker<br>กับ topic</b><i>→</i><b>publish<br>subscribe</b><i>→</i><b>JSON<br>ในข้อความ</b><i>→</i><b>ส่งเมื่อเปลี่ยน<br>+ ส่งว่ายังอยู่</b><i>→</i><b>ท่อเปิด<br>ท่อปิดผนึก</b></div>
 <div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาทีบน BENTO Scene หรือ BENTO Emulator ยังไม่ต้องใช้บอร์ด</div>
-<p>แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 1, 2, 3, 8 และคอร์ส Smart Farm คาบพิเศษ</p>
 </div>
 
 ---
@@ -272,8 +271,6 @@ Embedded Systems Integration · คาบ 5 / 15
 ผู้ส่งไม่รู้ว่าใครรับ ผู้รับไม่รู้ว่าใครส่ง รู้จักกันแค่ broker กับชื่อ topic · สะกด topic ผิดตัวเดียว หรือส่งนอกพื้นที่ของเรา ข้อความถูกทิ้งแบบเงียบ ๆ
 
 <div class="no"><b>ทำไมไม่ใช้ broker สาธารณะ</b> (เช่น <code>broker.hivemq.com</code>): ใครก็อ่านได้ ไม่มีบัญชี · ห้องเราใช้ <code>broker.bentoedge.com</code> มีบัญชีและพื้นที่ของแต่ละคน</div>
-
-<div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 1–2</div>
 
 ---
 
@@ -436,8 +433,6 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ค่านิ่งก็ยังส่ง heartbeat ตามรอบเวลา ปลายทางจึงแยกได้ว่า "ค่านิ่ง" หรือ "บอร์ดดับ"
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ</div>
-
 ---
 
 <!-- video:hvhtJORsE5Y -->
@@ -461,7 +456,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="จอ Emulator นับ beat alert และใบที่ถูกกลั้นไว้ พร้อมกราฟและเส้นเกณฑ์สีแดง"></div>
-<div class="credit">ภาพจาก BENTO Emulator · แนวคิดจากคอร์ส Smart Farm คาบพิเศษ</div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>
 <ol class="steps">
@@ -524,8 +519,6 @@ Embedded Systems Integration · คาบ 5 / 15
 </div>
 
 TLS ให้สองอย่าง: เข้ารหัสทางเดิน และตรวจว่าปลายทางเป็นตัวจริง · ค่าที่วัดผิดตั้งแต่ต้น ไปถึงก็ยังผิด · กิจกรรม 3 ของเราใช้ท่อปิดผนึกนี้แล้ว: <code>broker.bentoedge.com</code> พอร์ต 8886
-
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ท่อสองแบบ) · คู่มือ BENTO Scene พื้นฐานที่ 8</div>
 
 ---
 

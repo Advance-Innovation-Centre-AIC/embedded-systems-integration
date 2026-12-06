@@ -240,7 +240,7 @@ Embedded Systems Integration · คาบ 4 / 15
 
 เสียงจากไมค์และค่า IMU ดิบอยู่ในบอร์ดเท่านั้น สิ่งที่ออกได้คือคำตอบที่ผ่านประตูแล้ว
 
-<div class="credit">แนวคิดจากคู่มือ BENTO Scene ภาค Secure Edge AI · ส่วน SECURITY บนหัวไฟล์ <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a></div>
+<div class="credit">ส่วน SECURITY บนหัวไฟล์ <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a></div>
 
 ---
 
@@ -269,7 +269,6 @@ Embedded Systems Integration · คาบ 4 / 15
 <div class="anim-in">
 <div class="flow"><b>บันไดตัดสิน<br>6 ขั้น</b><i>→</i><b>กรอง<br>ก่อนตัดสิน</b><i>→</i><b>สามระดับ<br>+ ช่องว่าง</b><i>→</i><b>ประตู<br>ความมั่นใจ</b></div>
 <div class="lead">โค้ชเปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> บนบอร์ดจริง ชี้ส่วน SECURITY กับ <code>K, N</code> และ <code>DEF_TH</code> ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
-<p>แนวคิดจากคอร์ส Smart Farm คาบพิเศษ ส่วนที่ 2 ตัดสิน และคอร์ส Game Console คาบพิเศษ (ตัวควบคุมสามระดับ + ช่องว่าง)</p>
 </div>
 
 ---
@@ -285,7 +284,7 @@ Embedded Systems Integration · คาบ 4 / 15
 <div style="flex:1;height:100%;background:#fff3e0;border-top:5px solid #ef6c00;border-radius:10px 10px 0 0;padding:6px;font-size:.56em;line-height:1.25"><b style="font-size:1.25em">6 AI + ประตู</b><br>รูปแบบซับซ้อนเกินเขียนกฎเอง · แลก: ต้องตอบ "ไม่แน่ใจ" ได้<img src="img/ex/hmi-ai-cough-monitor.webp" alt="โมเดลนับเสียงไอ" style="width:100%;margin-top:6px;border-radius:6px;filter:none"><b>วันนี้</b></div>
 </div>
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (บันไดการตัดสินใจ 6 ขั้น) · ภาพจาก BENTO Emulator</div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
 
 ---
 
@@ -344,7 +343,7 @@ Embedded Systems Integration · คาบ 4 / 15
 
 ถ้าตัดสินจากค่าดิบ เราก็กำลังตัดสินจากสัญญาณรบกวน ต้องกรองให้ตรงรูปก่อน คะแนนของ AI ก็แกว่งแบบรูปซ้ายเหมือนกัน
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (สัญญาณรบกวนมี 3 รูป) · เส้นในภาพเป็นตัวอย่าง</div>
+<div class="credit">เส้นในภาพเป็นตัวอย่าง</div>
 
 ---
 
@@ -405,8 +404,6 @@ Embedded Systems Integration · คาบ 4 / 15
 </div>
 
 ตัวควบคุมที่ดีต้องรู้ว่า "ใกล้พอแล้ว" ช่องกลางกันวาล์วสั่นไปมา · AI ก็มีช่องกลางเหมือนกัน คือ "ไม่แน่ใจ" ไม่สั่งอะไร ให้คนไปดู
-
-<div class="credit">แนวคิดจากคอร์ส Game Console คาบพิเศษ (ตัวควบคุมสามระดับ และช่องว่าง)</div>
 
 ---
 
@@ -485,7 +482,7 @@ Embedded Systems Integration · คาบ 4 / 15
 
 คะแนนสูงครั้งเดียวยังไม่ใช่เหตุการณ์ ต้องได้คะแนนถึงเกณฑ์ confirm ครบ K ครั้งใน N ผลล่าสุด ระหว่างรอ ให้ตอบว่า "ไม่แน่ใจ"
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (AI ต้องมีสิทธิ์ตอบว่าไม่แน่ใจ) · ค่า K N enter confirm จาก <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> · คะแนนในภาพเป็นตัวอย่าง</div>
+<div class="credit">ค่า K N enter confirm จาก <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> · คะแนนในภาพเป็นตัวอย่าง</div>
 
 ---
 

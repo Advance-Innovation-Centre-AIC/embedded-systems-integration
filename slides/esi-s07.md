@@ -218,8 +218,6 @@ Embedded Systems Integration · คาบ 7 / 15
 </div>
 </div>
 
-<div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 4 PLC และ Modbus TCP</div>
-
 ---
 
 ## วันนี้ใครคุยกับใคร ทางไหน
@@ -271,7 +269,6 @@ Embedded Systems Integration · คาบ 7 / 15
 <div class="anim-in">
 <div class="flow"><b>PLC ตัดสินใจเอง<br>ถาม 1 ตอบ 1</b><i>→</i><b>รีจิสเตอร์<br>สี่ชนิด</b><i>→</i><b>ค่าดิบกับหน่วย<br>นับจาก 0</b><i>→</i><b>กรอบ 12 ไบต์<br>+ คำยืนยัน</b></div>
 <div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาทีบน BENTO Scene หรือ BENTO Emulator ยังไม่ต้องใช้บอร์ด</div>
-<p>แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 4–5 และคอร์ส Smart Farm คาบพิเศษ</p>
 </div>
 
 ---
@@ -323,7 +320,7 @@ Embedded Systems Integration · คาบ 7 / 15
 
 ควรเห็น reTerminal ขออ่าน Input 3 ได้ 599 (คือ 59.9 %) พอแตะ + ก็เขียน Holding 1 เป็น 750 แล้ว PLC ทวนค่ากลับมา
 
-<div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 4 (ภาพที่ 11 คำขอหนึ่งครั้ง คำตอบหนึ่งครั้ง) · ตาราง REGISTERS ของ <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a></div>
+<div class="credit">ตาราง REGISTERS ของ <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a></div>
 
 ---
 
@@ -506,7 +503,7 @@ Embedded Systems Integration · คาบ 7 / 15
 
 ช่อง 2 ไบต์เรียงไบต์สูงก่อน (big-endian) · ในโค้ดเราเรียกแค่ <code>write("level_sp", 75)</code> โมดูลสร้างกรอบให้
 
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (กรอบ Modbus TCP 12 ไบต์) · ช่องและค่าจากฟาร์มผักของ BENTO Scene</div>
+<div class="credit">ช่องและค่าจากฟาร์มผักของ BENTO Scene</div>
 
 ---
 
@@ -549,8 +546,6 @@ Embedded Systems Integration · คาบ 7 / 15
 </div>
 
 ควรเห็น กรณีปกติ PLC ทวนกลับ และค่าตั้งที่อ่านกลับมาตรงกัน · ถ้า PLC เงียบจนหมดเวลา จอต้องบอกว่าอ่านไม่ได้ ไม่โชว์ค่าเดิมค้างไว้
-
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ทุกคำสั่งต้องมีคำยืนยัน) · คู่มือ BENTO Scene พื้นฐานที่ 4–5</div>
 
 ---
 

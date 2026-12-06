@@ -246,7 +246,6 @@ Embedded Systems Integration · คาบ 14 / 15
 <div class="anim-in">
 <div class="flow"><b>ต่อใหม่<br>แบบถอยห่าง</b><i>→</i><b>heartbeat<br>แยกจาก alert</b><i>→</i><b>จอรอด<br>เน็ตหลุด</b><i>→</i><b>รับทราบ<br>ไม่เท่ากับแก้</b></div>
 <div class="lead">โค้ชถอดปลั๊กเราเตอร์ระหว่างรันสองตัวอย่าง ดูว่าอะไรรอด อะไรดับ แล้วเราลองเองทีละภาพ</div>
-<p>แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (ส่งว่ายังอยู่) และคู่มือ BENTO Scene บทที่ 9</p>
 </div>
 
 ---
@@ -331,7 +330,7 @@ Embedded Systems Integration · คาบ 14 / 15
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="beat 2 alert 1 กลั้นไว้ 1" style="max-height:280px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank">aiot-s12-04-heartbeat-and-alert</a> · แนวคิด "ส่งว่ายังอยู่" จากคอร์ส Smart Farm คาบพิเศษ</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank">aiot-s12-04-heartbeat-and-alert</a></div>
 </div>
 </div>
 

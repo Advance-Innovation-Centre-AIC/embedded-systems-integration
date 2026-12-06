@@ -328,7 +328,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 โค้ดชุดเดียวกันทั้งสามโซน สิ่งที่รันใน Emulator คือสิ่งที่จะลงบอร์ด แต่จะลงบอร์ดเมื่อกด Program to Device เท่านั้น
 
-<div class="credit">แนวคิดจากคู่มือ BENTO Scene พื้นฐานที่ 7 · แถบเครื่องมือจริงจาก BENTO IDE</div>
+<div class="credit">แถบเครื่องมือจริงจาก BENTO IDE</div>
 
 ---
 
@@ -386,7 +386,6 @@ Embedded Systems Integration · คาบ 2 / 15
 <div class="anim-in">
 <div class="flow"><b>สี่ชิ้น<br>ของระบบ</b><i>→</i><b>หัวใจดวงเดียว<br>วัด ตัดสิน ทำ โชว์</b><i>→</i><b>บทเรียนที่ 0<br>ทำงานได้ ≠ ปลอดภัย</b></div>
 <div class="lead">โค้ชเปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> ใน BENTO Emulator แล้วส่งลงบอร์ด ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
-<p>แนวคิดจากคู่มือ BENTO Scene บทเรียนที่ 0 คอร์ส Smart Farm คาบพิเศษ และคอร์ส Game Console คาบพิเศษ</p>
 </div>
 
 ---
@@ -495,8 +494,6 @@ Embedded Systems Integration · คาบ 2 / 15
 </div>
 
 เกมเรียก <code>update()</code> 30 ครั้งต่อวินาที เครื่องควบคุมในโรงงานก็วนแบบเดียวกัน ต่างกันแค่อะไรเข้า อะไรออก
-
-<div class="credit">แนวคิดจากคอร์ส Smart Farm คาบพิเศษ (วัด ตัดสิน ทำ โชว์) และคอร์ส Game Console คาบพิเศษ (หัวใจดวงเดียว)</div>
 
 ---
 
