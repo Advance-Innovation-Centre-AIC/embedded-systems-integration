@@ -160,10 +160,13 @@ Embedded Systems Integration · คาบ 4 / 15
 
 ## วันนี้เราจะได้อะไร
 
-<div class="trio anim-in">
-<figure><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าฟังเสียงไอ สถานะไอ คะแนน 97% และตัวนับครั้ง"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> โมเดลในบอร์ดนับเสียงไอ ผลคือคลาส + คะแนน</figcaption></figure>
-<figure><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟควบคุมด้วยท่าทาง ไฟเปิด และท่าล่าสุดคือเขย่า"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> วาดวงเปิดไฟ เขย่าแล้วไม่ทำอะไร</figcaption></figure>
-<figure><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเฝ้าฟังเสียงเด็กร้อง ร้องมา 5 วินาที ยังไม่ถึง 20 วินาที"><figcaption style="font-size:.74em"><b>กิจกรรม 4 + งานรวม</b> ปรับ AI ให้หน้างานของเรา ตอบ ใช่ · ไม่แน่ใจ · ไม่ใช่</figcaption></figure>
+<div class="tiles anim-in" style="grid-template-columns:repeat(3,1fr);gap:8px">
+<div class="tile" style="display:flex;gap:8px"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าฟังเสียงไอ สถานะไอ คะแนน 97% และตัวนับครั้ง" style="width:150px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 1 นับเสียงไอด้วยโมเดลในบอร์ด</b><code>hmi-ai-cough-monitor</code> · Scene <code>ai_cough_trend</code><br><b>ใช้จริง:</b> ตึกผู้ป่วยนับเสียงไอรายโซน ไม่อัดเสียง ไม่จดชื่อ</div></div>
+<div class="tile" style="display:flex;gap:8px"><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟควบคุมด้วยท่าทาง ไฟเปิด และท่าล่าสุดคือเขย่า" style="width:150px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 2 วาดวงในอากาศเพื่อเปิดไฟ</b><code>hmi-ai-gesture-lamp</code><br><b>ใช้จริง:</b> สั่งโคมไฟโดยไม่ต้องแตะ เวลามือเปียกหรือใส่ถุงมือ (วันนี้เป็นไฟบนจอ)</div></div>
+<div class="tile" style="display:flex;gap:8px"><img src="img/course/s03-gate.webp" alt="จอ s04_confidence_gate.py ช่อง AI ตอบว่า ตัวนับ ใช่ ไม่แน่ใจ ไม่ใช่ และบรรทัด K=3 N=5" style="width:150px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 3 วัดประตูความมั่นใจด้วยตัวเลข</b><code>s04_confidence_gate.py</code> (ไฟล์ของคอร์ส)<br><b>ใช้จริง:</b> ก่อนให้ AI เตือนคน ต้องรู้ว่ามันเตือนผิดกี่ครั้งใน 10 ครั้ง</div></div>
+<div class="tile" style="display:flex;gap:8px"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเฝ้าฟังเสียงเด็กร้อง ร้องมา 5 วินาที ยังไม่ถึง 20 วินาที" style="width:150px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 4 ปรับตัวเลขให้เข้ากับหน้างาน</b><code>hmi-ai-baby-cry-watch</code> · Scene <code>ai_baby_cry</code><br><b>ใช้จริง:</b> จอเฝ้าห้องเด็ก เตือนพ่อแม่เมื่อร้องนานเกินเกณฑ์</div></div>
+<div class="tile" style="display:flex;gap:8px"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น คะแนนผิดปกติ" style="width:150px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">เพิ่มเติม A ฟังเครื่องจักรสั่นผิดปกติ</b><code>hmi-ai-machine-vibration</code> · Scene <code>ai_motor_advisory</code><br><b>ใช้จริง:</b> โรงงานเตือนให้ซ่อม แต่คนกับเครื่องเป็นผู้ตัดสินใจหยุด</div></div>
+<div class="tile" style="background:#fff8e1;border-color:#ffe082"><b class="t">งานรวม สร้าง AI ที่ตอบว่าไม่แน่ใจได้</b><code>s04_confidence_gate.py</code> + ไฟ LED<br><b>ใช้จริง:</b> อุปกรณ์หน้างานของฉัน ใช่ = เตือน · ไม่แน่ใจ = ให้คนไปดู · ไม่ใช่ = เงียบ</div>
 </div>
 
 <div class="timeline">
@@ -175,7 +178,7 @@ Embedded Systems Integration · คาบ 4 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุปท้ายคาบ</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ใบงาน sessions/s04-eva-edge-ai/README.md</div>
+<div class="credit">ภาพจาก BENTO Emulator · ตัวอย่าง hmi-ai-* ใช้ได้เฉพาะ Eva Kit · บอร์ดยังไม่พร้อม ทุกกิจกรรมเริ่มบน Emulator ได้ · ภารกิจ Scene ดูผลในคาบ 9 (โค้ชเฉลยบนจอ)</div>
 
 ---
 
@@ -268,7 +271,7 @@ Embedded Systems Integration · คาบ 4 / 15
 
 <div class="anim-in">
 <div class="flow"><b>บันไดตัดสิน<br>6 ขั้น</b><i>→</i><b>กรอง<br>ก่อนตัดสิน</b><i>→</i><b>สามระดับ<br>+ ช่องว่าง</b><i>→</i><b>ประตู<br>ความมั่นใจ</b></div>
-<div class="lead">โค้ชเปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> บนบอร์ดจริง ชี้ส่วน SECURITY กับ <code>K, N</code> และ <code>DEF_TH</code> ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
+<div class="lead">โค้ชเปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> บนบอร์ดจริง ชี้ส่วน SECURITY กับ <code>K, N</code> (K ใน N ผลล่าสุด ไม่ต้องติดกัน) และ <code>DEF_TH</code> (เกณฑ์สำรอง) ถ้าบอร์ดไม่พร้อม โค้ชสาธิตบน Emulator · ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
 </div>
 
 ---
@@ -302,7 +305,7 @@ Embedded Systems Integration · คาบ 4 / 15
 <li><span>นับว่าป้ายไหนเปลี่ยนบ่อยกว่า</span></li>
 <li><span>อ่าน <code>CONFIRM_N = 3</code> กับ <code>LOOP_MS = 250</code> แล้วคิดว่าช้าไปกี่วินาที</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ค่ากระโดดวูบเดียว ป้ายซ้ายแดง ป้ายขวายังเขียว ราคาที่จ่ายคือช้าลง 3 × 250 ms = 0.75 วินาที · AI วันนี้ใช้ขั้นนี้ในรูป K ใน N คือต้องเห็น K ครั้งจาก N ผลล่าสุด</div>
+<div class="see"><b>ควรเห็น</b> ค่ากระโดดวูบเดียว ป้ายซ้ายแดง ป้ายขวายังเขียว ราคาที่จ่ายคือช้าลง 3 × 250 ms = 0.75 วินาที · AI วันนี้ใช้ขั้นนี้ในรูป K ใน N คือต้องเห็น K ครั้งจาก N ผลล่าสุด <b>ไม่ต้องติดกัน</b> (ไฟล์นี้นับติดกัน ต่างจากไฟล์ AI)</div>
 </div>
 </div>
 
@@ -482,7 +485,7 @@ Embedded Systems Integration · คาบ 4 / 15
 
 คะแนนสูงครั้งเดียวยังไม่ใช่เหตุการณ์ ต้องได้คะแนนถึงเกณฑ์ confirm ครบ K ครั้งใน N ผลล่าสุด ระหว่างรอ ให้ตอบว่า "ไม่แน่ใจ"
 
-<div class="credit">ค่า K N enter confirm จาก <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> · คะแนนในภาพเป็นตัวอย่าง</div>
+<div class="credit">K N จากบรรทัด 69 และ enter 40 / confirm 65 จาก <code>DEF_TH</code> บรรทัด 72 ของ <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> · <code>DEF_TH</code> เป็นเกณฑ์สำรอง บอร์ดอ่านเกณฑ์ของโมเดลก่อน (บรรทัด 258) · คะแนนในภาพเป็นตัวอย่าง</div>
 
 ---
 
@@ -512,15 +515,15 @@ Embedded Systems Integration · คาบ 4 / 15
 <div>
 <ol class="steps">
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>)<br>กด <b>Run on Emulator</b></span></li>
-<li><span>หาบรรทัด <code>K, N = 3, 5</code> และ <code>DEF_TH = (40, 65, 30)</code></span></li>
+<li><span>หาบรรทัด 69 <code>K, N = 3, 5</code> และบรรทัด 72 <code>DEF_TH = (40, 65, 30)</code></span></li>
 <li><span>ดูสถานะบนจอ สามแบบ: เงียบ · เหมือนเสียงไอ · ไอ !</span></li>
 <li><span>จับคู่สามสถานะกับ ไม่ใช่ · ไม่แน่ใจ · ใช่</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> "ยืนยันที่ 65%" บนจอคือเกณฑ์ confirm ช่วง "เหมือนเสียงไอ" คือไม่แน่ใจ ซึ่งมีอยู่ในทุกแถว AI</div>
+<div class="see"><b>ควรเห็น</b> "ยืนยันที่ 65%" บนจอคือเกณฑ์ confirm ช่วง "เหมือนเสียงไอ" คือไม่แน่ใจ ซึ่งมีอยู่ในทุกแถว AI · <code>K, N = 3, 5</code> อ่านว่า ถึงเกณฑ์ 3 ครั้งใน 5 ผลล่าสุด ไม่ต้องติดกัน · <code>DEF_TH</code> เป็นแค่ค่าสำรอง บอร์ดใช้เกณฑ์ของโมเดลก่อน</div>
 </div>
 </div>
 
-<div class="warn">ผลของ AI ใน Emulator เป็นผลจำลอง ผลจริงต้องดูบนบอร์ด · บน Eva Kit เฟิร์มแวร์ 1.13.2 โมเดล Cough Detection และ Motion Detection โหลดขึ้นแล้ว แต่การนับไอและท่าทางจริงยังไม่มีใครลอง ผลของเราจึงเป็นข้อมูลใหม่ จดไว้ให้ดี</div>
+<div class="warn">ผลของ AI ใน Emulator เป็นผลจำลอง ผลบนบอร์ดจริงอาจต่างจากภาพ จดตามที่เห็นจริงบนบอร์ดของเรา · บน Eva Kit เฟิร์มแวร์ 1.13.2 จอขึ้นชื่อโมเดล Cough Detection และ Motion Detection</div>
 
 ---
 
@@ -577,11 +580,11 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 <div class="tile"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ"><b class="t">ไอ · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a><br>กิจกรรม 1, 4 · มากับเฟิร์มแวร์</div>
 <div class="tile"><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟด้วยท่าทาง"><b class="t">ท่าทาง · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a><br>กิจกรรม 2, 4 · มากับเฟิร์มแวร์</div>
 <div class="tile"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้อง"><b class="t">เด็กร้อง · ไมค์</b><a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a><br>กิจกรรม 4, เพิ่มเติม B · มากับเฟิร์มแวร์</div>
-<div class="tile"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักร"><b class="t">เครื่องจักร · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a><br>เพิ่มเติม A · ติดตั้งจาก Edge AI Store ก่อน</div>
-<div class="tile" style="background:#eceff1;border-color:#cfd8dc"><img src="img/ex/hmi-ai-fall-watch.webp" alt="จอเฝ้าระวังการล้ม"><b class="t" style="color:#607d8b">ไม่ใช้วันนี้</b><a href="https://ide.bentoedge.com/?example=hmi-ai-fall-watch" target="_blank"><code>hmi-ai-fall-watch</code></a><br>หัวไฟล์บอกว่ายังไม่ยืนยันโมเดล</div>
+<div class="tile"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักร"><b class="t">เครื่องจักร · IMU</b><a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a><br>เพิ่มเติม A · ต้องติดตั้งจาก Edge AI Store ก่อน (<code>BUILTIN = False</code> บรรทัด 71)</div>
+<div class="tile" style="background:#eceff1;border-color:#cfd8dc"><img src="img/ex/hmi-ai-fall-watch.webp" alt="จอเฝ้าระวังการล้ม"><b class="t" style="color:#607d8b">ไม่ใช้วันนี้</b><a href="https://ide.bentoedge.com/?example=hmi-ai-fall-watch" target="_blank"><code>hmi-ai-fall-watch</code></a><br>ต้องติดตั้งโมเดล FallDetection จาก Store และ Emulator ยังไม่มีโมเดลนี้</div>
 </div>
 
-<div class="warn">แถว <code>devkit-1x-edge-ai-*</code> เป็นของ Dev Kit ไม่รันบน Eva Kit · ทุกแถวเป็นสาธิตการสอน ไม่ใช่อุปกรณ์การแพทย์ ไม่ใช่ระบบป้องกันเครื่องจักร</div>
+<div class="warn">แถว <code>hmi-ai-*</code> ใช้ได้เฉพาะ Eva Kit (บน reTerminal ไม่มีให้เลือก) · แถว <code>devkit-1x-edge-ai-*</code> เป็นของ Dev Kit เปิดอ่านใน Emulator ได้เท่านั้น ไม่มีขั้นลงมือบนบอร์ด · ทุกแถวเป็นสาธิตการสอน ไม่ใช่อุปกรณ์การแพทย์ ไม่ใช่ระบบป้องกันเครื่องจักร</div>
 
 <div class="credit">ภาพจาก BENTO Emulator</div>
 
@@ -673,9 +676,9 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 <div class="lead">ทำคนเดียวได้ทุกกิจกรรม AI จะตอบผิดบ้างเป็นเรื่องปกติ จดตามที่เห็นจริง ตารางที่มีเลขจริงบอกได้มากกว่าคำว่า "ใช้ได้"</div>
 
-<div class="flow"><b>กิจกรรม 1<br>นับเสียงไอ</b><i>→</i><b>กิจกรรม 2<br>วาดวงเปิดไฟ</b><i>→</i><b>กิจกรรม 3<br>ประตูความมั่นใจ</b><i>→</i><b>กิจกรรม 4<br>ปรับให้หน้างาน</b><i>→</i><b>งานรวม<br>ประตูสามทาง</b></div>
+<div class="flow"><b>กิจกรรม 1<br>นับเสียงไอ</b><i>→</i><b>กิจกรรม 2<br>วาดวงเปิดไฟ</b><i>→</i><b>กิจกรรม 3<br>วัดประตูด้วยเลข</b><i>→</i><b>กิจกรรม 4<br>ปรับให้หน้างาน</b><i>→</i><b>งานรวม<br>สร้างประตูสามทาง</b></div>
 
-<div class="budget"><span>คลิปเสียงไอ / เด็กร้องในมือถือ <b>เปิดเบา ๆ ใกล้ไมค์</b></span><span>บอร์ดรันโมเดลได้ <b>ทีละตัว</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
+<div class="budget"><span>คลิปเสียงไอ / เด็กร้องในมือถือ <b>เปิดเบา ๆ ใกล้ไมค์</b></span><span>บอร์ดรันโมเดลได้ <b>ทีละตัว</b></span><span>บอร์ดยังไม่พร้อม: ใช้ <b>Run on Emulator</b> ทุกกิจกรรม</span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
 <div class="tip"><b>ก่อนเริ่มทุกกิจกรรม</b> ใช้แท็บ IDE ที่ขวาบนขึ้น <b>Connected</b> เปิดตัวอย่างด้วย <b>Examples</b> → พิมพ์ชื่อใน <b>Search examples...</b> → คลิกการ์ด → <b>Open in Python</b> · <b>Program to Device</b> ถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b> · ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect ใช้ดูโค้ดหรือรันใน Emulator เท่านั้น · รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</div>
 
@@ -683,26 +686,27 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง: นับเสียงไอด้วยโมเดลในบอร์ด
+## กิจกรรม 1 นับเสียงไอด้วยโมเดลในบอร์ด
 
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ ชื่อโมเดล Cough Detection คะแนน และตัวนับครั้ง"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> · ใช้จริง: ตึกผู้ป่วยนับเสียงไอรายโซน (Scene <code>ai_cough_trend</code>)</div>
 </div>
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> ในแท็บที่ขึ้น <b>Connected</b> (<b>Examples</b> → <b>Open in Python</b>)</p>
 <ol class="steps">
-<li><span>ปล่อย <code>SCENE_IP = ""</code> ว่างไว้<br>บรรทัด 66 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ</span></li>
-<li><span>กด <b>Run on Emulator</b> ก่อน (ผลจำลอง)<br>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)<br>รอจอบอร์ดขึ้น "โมเดลบนบอร์ด: Cough Detection" (ถึงราว 15 วินาที)</span></li>
-<li><span>ไอ (หรือเปิดคลิปเสียงไอ) 5 ครั้ง<br>พูดปกติ 5 ครั้ง</span></li>
-<li><span>อ่านส่วน <code># SECURITY</code> จดว่าอะไรส่ง อะไรไม่ออกจากบอร์ด</span></li>
+<li><span>ปล่อยบรรทัด 1 <code>SCENE_IP = ""</code> ว่างไว้<br>บรรทัด 66 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ</span></li>
+<li><span>กด <b>Run on Emulator</b><br>ควรเห็นจอจำลองขึ้น "โมเดลบนบอร์ด: Cough Detection"</span></li>
+<li><span><b>ถ้าบอร์ดพร้อม</b> กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)<br>รอจอบอร์ดขึ้น "โมเดลบนบอร์ด: Cough Detection" (ถึงราว 15 วินาที)</span></li>
+<li><span><b>ถ้าบอร์ดพร้อม</b> ไอ (หรือเปิดคลิปเสียงไอ) 5 ครั้ง แล้วพูดปกติ 5 ครั้ง ดูตัวเลข "ครั้ง"<br>ไอครบ 5 ครั้งใน 1 นาที แถบแดง "ไอถี่" จะขึ้น (ปุ่ม "รับทราบ" ปิดได้)</span></li>
+<li><span>อ่านส่วน <code># SECURITY</code> บนหัวไฟล์ จดว่าอะไรส่ง อะไรไม่ออกจากบอร์ด</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดจริงขึ้นชื่อโมเดล ตัวเลข "ครั้ง" เดินตอนไอ ไม่เดินตอนพูด (หรือจดได้ว่าเดินผิดกี่ครั้ง) และตอบได้ว่าเสียงจากไมค์ออกจากบอร์ดไหม</div>
+<div class="see"><b>ควรเห็น</b> ชื่อโมเดลบนจอ · ตัวเลข "ครั้ง" เดินตอนไอ ไม่เดินตอนพูดปกติ (หรือจดได้ว่าเดินผิดกี่ครั้ง) · ตอบได้ว่าเสียงจากไมค์ออกจากบอร์ดไหม</div>
 </div>
 </div>
 
-<div class="tip">① ขึ้น "ไม่พบโมเดล" แปลว่าบอร์ดไม่มีโมเดลชื่อนี้ ให้แจ้งโค้ช ② "คะแนนไอ %" คือคะแนนของคลาสไอ ไม่ใช่ความดัง ③ ดูบรรทัด "ส่งเฉพาะชื่อคลาสกับคะแนน"</div>
+<div class="tip"><b>บอร์ดยังไม่พร้อม</b> ทำข้อ 1, 2, 5 บน Emulator ดูแผง <b>EDGE AI</b> (ป้าย จำลอง / SIM) ผลเป็นผลจำลอง · "ไม่พบโมเดล" แปลว่าบอร์ดไม่มีโมเดลชื่อนี้ แจ้งโค้ช · "คะแนนไอ %" คือคะแนนของคลาสไอ ไม่ใช่ความดัง</div>
 
 ---
 
@@ -711,21 +715,20 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟด้วยท่าทาง ไฟเปิด คะแนนท่า และท่าล่าสุด"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank">hmi-ai-gesture-lamp</a> (โมเดล Motion Detection: นิ่ง · วาดวง · เขย่า)</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank">hmi-ai-gesture-lamp</a> (โมเดล Motion Detection: นิ่ง · วาดวง · เขย่า) · ใช้จริง: สั่งโคมไฟโดยไม่แตะ ไฟในตัวอย่างอยู่บนจอ</div>
 </div>
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a> ในแท็บที่ขึ้น <b>Connected</b> (<b>Examples</b> → <b>Open in Python</b>)</p>
 <ol class="steps">
-<li><span>บรรทัด 67 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ<br>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) รอจนจอบอร์ดขึ้นหน้าจอ</span></li>
-<li><span>ถือบอร์ด (ระวังสาย USB)<br>วาดวงในอากาศ 1 รอบ ดูไฟบนจอสลับ</span></li>
-<li><span>เขย่าบอร์ด 5 วินาที ไฟต้อง <b>ไม่</b> สลับ</span></li>
-<li><span>วางนิ่ง 10 วินาที</span></li>
+<li><span>บรรทัด 67 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ<br>กด <b>Run on Emulator</b> ควรเห็นข้อความ "วาดวงในอากาศเพื่อสลับ" และ "โมเดลบนบอร์ด: Motion Detection"</span></li>
+<li><span><b>ถ้าบอร์ดพร้อม</b> กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) รอจนจอบอร์ดขึ้นหน้าจอ<br>ถือบอร์ด (ระวังสาย USB) วาดวงในอากาศ 1 รอบ</span></li>
+<li><span><b>ถ้าบอร์ดพร้อม</b> เขย่าบอร์ด 5 วินาที ไฟ <b>ไม่</b> สลับ<br>แล้ววางนิ่ง 10 วินาที</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบนบอร์ดจริงว่าวาดวง 3 ครั้ง ไฟบนจอสลับ 3 ครั้ง และเขย่า 5 วินาทีไฟไม่สลับ</div>
+<div class="see"><b>ควรเห็น</b> วาดวง 1 รอบ ไฟบนจอสลับ 1 ครั้ง ตัวนับเดินขึ้น · เขย่าไฟไม่สลับ · วาดวง 3 รอบ ไฟสลับ 3 ครั้ง</div>
 </div>
 </div>
 
-<div class="tip">① วาดวงช้า ๆ ใหญ่ ๆ ราว 1 วินาทีต่อรอบ ② <code>K, N = 3, 5</code> คือถึงเกณฑ์ 3 ครั้งใน 5 ผลล่าสุด ไม่ต้องติดกัน ③ เขย่าไม่ใช่คำสั่ง โปรแกรมจึงไม่ทำอะไร ซึ่งเป็นคำตอบที่ถูก</div>
+<div class="tip"><b>บอร์ดยังไม่พร้อม</b> ใน Emulator แตะปุ่ม "สลับไฟ (แตะ)" บนจอ ไฟเปิดปิดด้วยมือ (ไม่นับเป็นท่า) แล้วดูผลท่าจากแผง <b>EDGE AI</b> (จำลอง / SIM) · วาดวงช้า ๆ ใหญ่ ๆ ราว 1 วินาทีต่อรอบ · <code>K, N = 3, 5</code> (บรรทัด 70) คือถึงเกณฑ์ 3 ครั้งใน 5 ผลล่าสุด ไม่ต้องติดกัน · เขย่าไม่ใช่คำสั่ง โปรแกรมจึงไม่ทำอะไร ซึ่งเป็นคำตอบที่ถูก</div>
 
 ---
 
@@ -749,7 +752,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 ---
 
-## กิจกรรม 3 ประตูความมั่นใจ: วัดด้วยตัวเลข
+## กิจกรรม 3 วัดประตูความมั่นใจด้วยตัวเลข
 
 <div class="play">
 <div>
@@ -761,19 +764,20 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 | 3, 5 | __ / __ / __ | __ / __ / __ |
 | 1, 1 | __ / __ / __ | __ / __ / __ |
 
+<div class="see"><b>ควรเห็น</b> แถว "ออกจากบอร์ด: {...}" บนจอ (และบรรทัด JSON เดียวกันใน <b>TERMINAL</b> ทุก 3 วินาที) · ตัวนับ ใช่ / ไม่แน่ใจ / ไม่ใช่ ขึ้นตามคำตอบ · ตารางครบด้วยเลขที่เห็นจริง และบอกได้ว่า "เตือนผิด" เปลี่ยนไปเท่าไรเมื่อเปลี่ยน K, N</div>
+
 </div>
 <div>
 <p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-eva-edge-ai/examples/s04_confidence_gate.py" target="_blank"><code>s04_confidence_gate.py</code></a> วางลงแท็บ <b>Python</b> ตามหน้าก่อน (Copy raw file → Ctrl+A → Ctrl+V)</p>
 <ol class="steps">
-<li><span>บรรทัด 26 แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ<br>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)<br>แตะปุ่ม <b>Console</b> สีเขียวมุมขวาล่างของจอบอร์ด ดูรายชื่อโมเดลจริง<br>ถ้าไม่ตรง ให้แก้ <code>WANT</code> (บรรทัด 29–30) แล้วกด Program to Device อีกครั้ง</span></li>
-<li><span>ทดสอบเหตุการณ์จริง 10 ครั้ง จดช่อง "AI ตอบว่า" ทุกครั้ง<br>ทดสอบไม่ใช่เหตุการณ์ 10 ครั้ง (พูด ตบมือ เคาะโต๊ะ) จดช่องเดิม</span></li>
-<li><span>บรรทัด 31 ตั้ง <code>K, N = 1, 1</code><br>กด <b>Program to Device</b> อีกครั้ง<br>ทำซ้ำข้อ 2</span></li>
+<li><span>บรรทัด 26 แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ กด <b>Run on Emulator</b><br><b>ถ้าบอร์ดพร้อม</b> กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) แตะปุ่ม <b>Console</b> สีเขียวมุมขวาล่างของจอบอร์ด ดูรายชื่อโมเดลจริง ถ้าไม่ตรง แก้ <code>WANT</code> (บรรทัด 29–30) แล้วส่งอีกครั้ง</span></li>
+<li><span><b>ถ้าบอร์ดพร้อม</b> ทดสอบเหตุการณ์จริง 10 ครั้ง แล้วไม่ใช่เหตุการณ์ 10 ครั้ง (พูด ตบมือ เคาะโต๊ะ) จดช่อง "AI ตอบว่า" ทุกครั้ง</span></li>
+<li><span>บรรทัด 31 ตั้ง <code>K, N = 1, 1</code> กด <b>Run on Emulator</b> (ถ้าบอร์ดพร้อม กด <b>Program to Device</b>) แล้วทำซ้ำข้อ 2</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ตารางครบด้วยเลขจริงจากบอร์ด และบอกได้ว่า "เตือนผิด" เปลี่ยนไปเท่าไรเมื่อเปลี่ยน K, N</div>
 </div>
 </div>
 
-<div class="tip">① ไม่แน่ใจ คือคะแนนถึง enter แล้ว แต่ยังไม่ถึง confirm ครบ K ครั้ง ② ดูฟังก์ชัน <code>gate()</code> ในส่วน 3 ③ เว้น 3 วินาทีระหว่างครั้ง ให้กลับเป็น "ไม่ใช่" ก่อน</div>
+<div class="tip"><b>บอร์ดยังไม่พร้อม</b> ใช้ Emulator จดตารางเหมือนกัน ผลเป็นผลจำลอง ให้เขียนกำกับ "จำลอง" ท้ายตาราง · ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run ใหม่ บรรทัดที่ขึ้นทีหลังคือค่าที่ใช้ · ไม่แน่ใจ คือคะแนนถึง enter แล้ว แต่ยังไม่ถึง confirm ครบ K ครั้ง (ฟังก์ชัน <code>gate()</code>) · เว้น 3 วินาทีระหว่างครั้ง</div>
 
 ---
 
@@ -824,27 +828,27 @@ def gate(history, enter_at, confirm_at):
 
 | แถว | ตัวเลขที่ลองแก้ |
 |---|---|
-| [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) | `ALERT_N, ALERT_MS = 5, 60000` |
-| [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch) | `ALERT_MS` · `END_MS` |
-| [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) | `K, N = 3, 5` |
+| [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) | บรรทัด 76 `ALERT_N, ALERT_MS = 5, 60000` |
+| [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch) | บรรทัด 78 `ALERT_MS` · บรรทัด 73 `END_MS` |
+| [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) | บรรทัด 70 `K, N = 3, 5` |
 
 </div>
 <div>
 <p><b>เปิด</b> 1 แถวที่ใกล้หน้างานที่สุด ในแท็บที่ขึ้น <b>Connected</b> (<b>Examples</b> → <b>Open in Python</b>)</p>
 <ol class="steps">
 <li><span>หาตัวเลขในส่วน <code># ===== ตั้งค่า</code> ที่หน้างานของเราควรต่างไป</span></li>
-<li><span>แก้ตัวเลขนั้น<br>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)<br>ทดสอบบนบอร์ดจริง</span></li>
-<li><span>หา <code>ai_payload()</code> แล้วจดทุกช่องที่ส่งออก (<code>m</code> <code>e</code> <code>seq</code> ...) ว่าคืออะไร</span></li>
+<li><span>แก้ตัวเลขนั้น แล้วกด <b>Run on Emulator</b> ดูพฤติกรรมเปลี่ยน<br><b>ถ้าบอร์ดพร้อม</b> กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) แล้วทดสอบบนบอร์ดจริง</span></li>
+<li><span>หา <code>ai_payload()</code> (cough บรรทัด 117) แล้วจดทุกช่องที่ส่งออก (<code>m</code> <code>e</code> <code>seq</code> ...) ว่าคืออะไร</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> พฤติกรรมบนบอร์ดจริงเปลี่ยนตามที่แก้ มีเหตุผล 1 ประโยคที่อ้างหน้างานจริง และชี้ใน <code>ai_payload()</code> ได้ว่าไม่มีเสียงหรือค่าดิบในข้อความ</div>
+<div class="see"><b>ควรเห็น</b> พฤติกรรมบนจอเปลี่ยนตามตัวเลขที่แก้ (เด็กร้อง: แถบแดงขึ้นเมื่อร้องเกิน <code>ALERT_MS</code> = 20 วินาที) · มีเหตุผล 1 ประโยคที่อ้างหน้างานจริง · ชี้ใน <code>ai_payload()</code> ได้ว่าไม่มีเสียงหรือค่าดิบในข้อความ</div>
 </div>
 </div>
 
-<div class="tip">① ถามตัวเองว่า "ถ้าเตือนบ่อยไป คนหน้างานจะทำอะไร" ② <code>5, 60000</code> แปลว่า 5 ครั้งใน 60 วินาที ③ ดูคอมเมนต์ <code># one event row [model, class, onset ms, peak %, length ms, id]</code></div>
+<div class="tip"><b>บอร์ดยังไม่พร้อม</b> ข้อ 2 ทำบน Emulator ได้ทั้งหมด ผลเป็นผลจำลอง · ใช้จริง: จอเฝ้าห้องเด็กเตือนพ่อแม่ (Scene <code>ai_baby_cry</code>) · ① ถามตัวเองว่า "ถ้าเตือนบ่อยไป คนหน้างานจะทำอะไร" ② <code>5, 60000</code> แปลว่า 5 ครั้งใน 60 วินาที ③ ดูคอมเมนต์ <code># one event row [model, class, onset ms, peak %, length ms, id]</code></div>
 
 ---
 
-## งานรวม: AI ที่ตอบว่าไม่แน่ใจได้ ของหน้างานฉัน
+## งานรวม: สร้าง AI ที่ตอบว่าไม่แน่ใจได้ ให้หน้างานฉัน
 
 <div class="cols">
 <div class="c55">
@@ -855,10 +859,12 @@ def gate(history, enter_at, confirm_at):
 1. เลือกโมเดลที่ตรงกับหน้างาน (แก้ `WANT` คงไว้สองบรรทัด)
 2. "ไม่แน่ใจ" ที่หน้างานฉันต้องทำอะไร: เติม `action(verdict)` ใต้บรรทัด 110 คืน เงียบ / ให้คนไปดู / เตือน
 3. ไฟ LED 3 แบบ (แก้จากล่างขึ้นบน): ดับไฟใต้บรรทัด 214<br>เรียก `show_leds()` ใต้บรรทัด 202<br>เติมฟังก์ชัน `show_leds()` ใต้บรรทัด 94 (เจ็ดจุดเรียงในใบงาน)
-4. กด **Program to Device** แล้วทดสอบ 20 ครั้ง จากนั้นเลือก K, N พร้อมคำนวณว่าช้าลงอย่างน้อยกี่ ms
-5. หนึ่งบรรทัด: "สิ่งที่ออกจากบอร์ดคือ ___ สิ่งที่ไม่ออกคือ ___"
+4. กด **Run on Emulator** ดูว่าไม่มี error แล้ว **ถ้าบอร์ดพร้อม** กด **Program to Device** ทดสอบ 20 ครั้ง จากนั้นเลือก K, N พร้อมคำนวณว่าช้าลงอย่างน้อยกี่ ms
+5. อ่านบรรทัด JSON ใน **TERMINAL** (ทุก 3 วินาที) แล้วเขียนหนึ่งบรรทัด: "สิ่งที่ออกจากบอร์ดคือ ___ สิ่งที่ไม่ออกคือ ___"
 
-**ผ่านเมื่อ:** ① ไฟบนบอร์ดจริงแสดง 3 คำตอบถูก ② ตาราง 20 ครั้งเป็นเลขจริง ③ K, N พร้อมเหตุผลและเวลาที่ช้าลง 1 ประโยค ④ บรรทัดความเป็นส่วนตัวตรงกับ `summary()`
+**ควรเห็น:** ① ไฟ 3 แบบแสดง 3 คำตอบถูก (บนบอร์ดถ้าพร้อม) ② ตาราง 20 ครั้งเป็นเลขที่เห็นจริง ③ K, N พร้อมเหตุผลและเวลาที่ช้าลง 1 ประโยค ④ บรรทัดความเป็นส่วนตัวตรงกับ `summary()`
+
+**บอร์ดยังไม่พร้อม:** ทำข้อ 1 ถึง 4 และข้อ 5 บน Emulator ไฟ LED ดูได้เมื่อมีบอร์ด · ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run ใหม่ ผลจำลองเขียนกำกับ "จำลอง"
 
 </div>
 </div>
@@ -900,6 +906,7 @@ def gate(history, enter_at, confirm_at):
 <li><span>รอราว 25 วินาทีจนขึ้น <b>Loaded onto the board</b> (บอร์ดรีสตาร์ทเอง)<br>กด <b>Close</b> (ไม่ต้องกด reset)<br>กลับไป BENTO IDE กด <b>Connect</b> อีกครั้ง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> รันตัวอย่างใหม่แล้วจอขึ้นชื่อโมเดล ไม่ใช่ "ไม่พบโมเดล"</div>
+<div class="tip"><b>บอร์ดยังไม่พร้อม</b> เปิด <code>hmi-ai-machine-vibration</code> กด <b>Run on Emulator</b> ได้เลย ไม่ต้องติดตั้ง · ตัวอย่างนี้ตั้ง <code>BUILTIN = False</code> (บรรทัด 71) จึงต้องมีโมเดลจาก Store บนบอร์ดจริง</div>
 </div>
 </div>
 
@@ -910,11 +917,11 @@ def gate(history, enter_at, confirm_at):
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น คะแนนผิดปกติ"></div>
-<div class="quest"><b class="lv">เพิ่มเติม A</b> หมอฟังเครื่องจักร · ติดตั้งโมเดล Anomalous Vibration จาก Local Edge AI Store (หน้าก่อนหน้า) แล้วรัน <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> ติดบอร์ดบนพัดลมตั้งโต๊ะ<br><b>ผ่านเมื่อ:</b> คะแนนผิดปกติต่างกันชัด ระหว่างพัดลมปกติกับพัดลมที่ติดเทปถ่วงใบพัดข้างเดียว</div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> หมอฟังเครื่องจักร · ใช้จริง: โรงงานเตือนให้ซ่อม (Scene <code>ai_motor_advisory</code>) · ติดตั้งโมเดลจาก Store ก่อน แล้วรัน <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> (<b>ถ้าบอร์ดพร้อม</b> ติดบนพัดลมตั้งโต๊ะ)<br><b>ควรเห็น:</b> คะแนนผิดปกติต่างกันชัด ระหว่างพัดลมปกติกับพัดลมที่ติดเทปถ่วงใบพัด<br><b>บอร์ดยังไม่พร้อม:</b> Run on Emulator (ผลจำลอง)</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเสียงเด็กร้องกับปุ่มรับทราบ"></div>
-<div class="quest"><b class="lv">เพิ่มเติม B</b> เด็กร้องนานแค่ไหน · ส่ง <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> ลงบอร์ด เปิดคลิปเสียงเด็กร้องที่เตรียมไว้ 25 วินาที<br><b>ผ่านเมื่อ:</b> แถบแดงขึ้นหลังร้องนานเกินเกณฑ์ แตะ "รับทราบ" แล้วปิด และเล่าได้ว่าทำไม "รับทราบ" ไม่เท่ากับ "หายแล้ว"</div>
+<div class="quest"><b class="lv">เพิ่มเติม B</b> เด็กร้องนานแค่ไหน · ใช้จริง: เตือนพ่อแม่เมื่อเด็กร้องนาน (Scene <code>ai_baby_cry</code>) · ส่ง <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> ลงบอร์ด (<b>ถ้าบอร์ดพร้อม</b>) เปิดคลิปเด็กร้อง 25 วินาที<br><b>ควรเห็น:</b> แถบแดงขึ้นหลังร้องเกิน 20 วินาที แตะ "รับทราบ" แล้วปิด และเล่าได้ว่าทำไม "รับทราบ" ไม่เท่ากับ "หายแล้ว"<br><b>บอร์ดยังไม่พร้อม:</b> Run on Emulator ดู "ร้องมา __ วินาที"</div>
 </div>
 </div>
 
@@ -952,7 +959,7 @@ def gate(history, enter_at, confirm_at):
 
 ---
 
-## ผสมจริง + จำลอง (ถามไว้ก่อน): คำตอบของ AI จะแทนอุปกรณ์ตัวไหนใน Scene
+## ผสมจริง + จำลอง (ถามไว้ก่อน): เลือกอุปกรณ์ใน Scene ที่คำตอบของ AI จะแทนได้
 
 <div class="quest"><b class="lv">ผสมจริง + จำลอง</b> ตั้งคำถามที่จะใช้ในคาบ 11 และ 13<br><b>ทำ:</b> เปิด Scene ระบบของสายตัวเอง เลือก 1 อุปกรณ์ที่ผลของ AI (คลาสกับคะแนน) อาจมาแทนหรือไปสั่งได้ จดว่าแทนอะไร และสั่งอะไร<br><b>ผ่านเมื่อ:</b> เขียนได้ 1 บรรทัด และบอกได้ว่าถ้า AI ตอบ "ไม่แน่ใจ" อุปกรณ์นั้นควรทำอะไร</div>
 
@@ -960,9 +967,9 @@ def gate(history, enter_at, confirm_at):
 
 ---
 
-## สนามของฉัน: AI ช่วยภารกิจของฉันตรงไหน
+## สนามของฉัน: หาว่า AI ช่วยภารกิจของฉันตรงไหน
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> เห็นว่าผล AI ในบอร์ดเข้าไปอยู่ในการตัดสินของหน้างานอย่างไร<br><b>ทำ:</b> 1) ใน IDE เปิดตัวอย่างของกลุ่ม (ตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a>) ด้วย <b>Open in Python</b> 2) ในแผง <b>OUTLINE</b> หา <code>on_ai_…()</code> 3) ถ้ามี อ่านว่าผล AI แบบไหนทำให้เตือน 4) ถ้าไม่มี เขียนว่าโมเดลของวันนี้ช่วยภารกิจของฉันตรงไหน และประตูความมั่นใจควรตั้งเท่าไร<br><b>ผ่านเมื่อ:</b> คำอธิบาย 3 ประโยค เชื่อมผล AI กับภารกิจ และค่าความมั่นใจที่เลือก</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> เห็นว่าผล AI ในบอร์ดเข้าไปอยู่ในการตัดสินของหน้างานอย่างไร<br><b>ทำ:</b> 1) ใน IDE เปิดตัวอย่างของกลุ่ม (ตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a>) ด้วย <b>Open in Python</b> 2) ในแผง <b>OUTLINE</b> หา <code>on_ai_…()</code> 3) ถ้ามี อ่านว่าผล AI แบบไหนทำให้เตือน 4) ถ้าไม่มี เขียนว่าโมเดลของวันนี้ช่วยภารกิจของฉันตรงไหน และประตูความมั่นใจควรตั้งเท่าไร<br><b>ควรเห็น:</b> คำอธิบาย 3 ประโยค เชื่อมผล AI กับภารกิจ และค่าความมั่นใจที่เลือก<br><b>หมายเหตุ:</b> ตัวอย่างในภาพ <code>hmi-farm-scene-mid</code> เป็นของ Dev Kit ค้นบน Eva Kit ไม่เจอ เปิดอ่านด้วยลิงก์ใน Emulator ได้</div>
 
 <div class="duo"><figure><img src="img/course/myscene-s04-code.webp" alt="on_ai_pump_advisory ใน OUTLINE และเงื่อนไขผล AI" style="max-height:235px"></figure><figure><img src="img/course/myscene-s04-mission.webp" alt="ภารกิจ AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง" style="max-height:235px"></figure></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Scene 0.6.9 ฟาร์มผัก · ซ้าย ① ฟังก์ชันใน OUTLINE ② ผล AI ที่ทำให้เตือน · ขวา ① ภารกิจที่ฟังก์ชันนี้ตอบ</div>
