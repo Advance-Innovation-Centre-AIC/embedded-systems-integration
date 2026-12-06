@@ -372,7 +372,7 @@
 <div class="play">
 <div>
 <div class="shot tall"><img src="img/course/s04-security.webp" alt="บน แผงต่อบอร์ดของ Scene กรอบสีเหลือง MQTT เปิดเฉพาะเครื่องนี้ (ไม่เข้ารหัส) และลิงก์ตั้งค่าความปลอดภัย ล่าง หน้าตั้งค่า การเชื่อมต่อ ความปลอดภัย แถวโหมดโบรกเกอร์และโหมด TLS" /></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 ถังน้ำเล็กที่ยังไม่แชร์ · บน: แผงต่อบอร์ด · ล่าง: หน้าที่ลิงก์เปิด · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 ถังน้ำเล็กที่ยังไม่แชร์ · บน: แผงต่อบอร์ด · ล่าง: หน้าที่ลิงก์เปิด · เลขในภาพตรงกับขั้นทางขวา · ภาพจาก Scene รุ่นเก่า ชื่อปุ่มอาจต่างเล็กน้อย</div>
 </div>
 <div>
 <p><b>ก่อนเริ่ม</b> ใน Scene เลือก <b>ถังน้ำเล็ก</b> และเปิดสวิตช์ <b>แผงช่าง</b> (Scene ต้องยังไม่ได้แชร์ ถ้าแชร์แล้วจะไม่เห็นกรอบสีเหลือง)</p>
@@ -410,11 +410,11 @@
 <ol class="steps">
 <li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect" target="_blank"><code>aiot-s02-01-wifi-first-connect</code></a><br />รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</span></li>
 <li><span>กด <b>Open in Python</b></span></li>
-<li><span>บนบอร์ด เปิดการ์ด <b>Wi-Fi Setting</b> แล้วต่อ Wi-Fi ของห้องก่อน (แตะ Scan เลือกวง แตะ Connect พิมพ์รหัส แตะเครื่องหมายถูก)</span></li>
-<li><span>ที่บรรทัด 17 พิมพ์ชื่อวง Wi-Fi ของห้องใน <code>WIFI_SSID</code></span></li>
-<li><span>ที่บรรทัด 18 พิมพ์รหัสของห้องใน <code>WIFI_PASS</code></span></li>
+<li><span>บนบอร์ด เปิดการ์ด <b>Wi-Fi Setting</b> แล้วต่อ Wi-Fi ที่จะใช้ก่อน (Hotspot มือถือของทีม หรือวงที่โค้ชบอก) (แตะ Scan เลือกวง แตะ Connect พิมพ์รหัส แตะเครื่องหมายถูก)</span></li>
+<li><span>ที่บรรทัด 17 พิมพ์ชื่อวง Wi-Fi ที่บอร์ดใช้ได้ (Hotspot มือถือของทีม หรือวงที่โค้ชบอก) ใน <code>WIFI_SSID</code></span></li>
+<li><span>ที่บรรทัด 18 พิมพ์รหัสของวง Wi-Fi นั้นใน <code>WIFI_PASS</code></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> แท็บ Python มีโค้ดของไฟล์นี้ และบรรทัด 17 กับ 18 เป็นของห้องแล้ว</div>
+<div class="see"><b>ผ่านเมื่อ</b> แท็บ Python มีโค้ดของไฟล์นี้ และบรรทัด 17 กับ 18 เป็นของ Wi-Fi ที่บอร์ดใช้แล้ว</div>
 </div>
 </div>
 </section>
@@ -431,7 +431,7 @@
 <li><span>ตรวจว่าอยู่แท็บ <b>Python</b> (ถ้าอยู่แท็บ Blocks ปุ่ม Program to Device จะขึ้น "No code to program")</span></li>
 <li><span>กด <b>Program to Device</b> (ถ้าบอร์ดมีโปรแกรม C อยู่ จะถามว่า Replace โปรเจกต์ไหม และไฟล์ของโปรเจกต์นั้นจะถูกลบ)</span></li>
 <li><span>บูตครั้งแรกรอประมาณ 40 วินาที ข้อความ OPTIGA TIMEOUT ไม่ใช่ error ของโปรแกรมคุณ รอจนป้าย "กำลังต่อ" สีส้มขึ้น แล้วจอนิ่งจนเวลากับ IP ขึ้น</span></li>
-<li><span>จดเวลาที่ใช้ต่อ (ms) และ IP จากจอบอร์ด</span></li>
+<li><span>จดเวลาที่ใช้ต่อ (ms) และ IP จากจอบอร์ด<br />ถ้าบอร์ดต่อ Wi-Fi อยู่แล้ว จะได้ 0 ms นี่ปกติ ให้จด 0 ms ตามที่เห็น พร้อม IP</span></li>
 <li><span>ที่บรรทัด 18 แก้รหัสกลับเป็นตัวยึดเดิมทันที</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดจริงแสดง IP ของวงห้อง (ไม่ใช่ <code>0.0.0.0</code>) และเวลาที่ใช้ต่อ และสำเนาบน IDE ไม่มีรหัสจริงค้างอยู่แล้ว</div>
@@ -522,12 +522,12 @@
 <div>
 <ol class="steps">
 <li><span>ที่บรรทัด 19 พิมพ์รหัสผ่านบนบัตรใน <code>PASSWORD</code></span></li>
-<li><span>ที่บรรทัด 22 พิมพ์ชื่อวง Wi-Fi ของห้องใน <code>WIFI_SSID</code></span></li>
-<li><span>ที่บรรทัด 23 พิมพ์รหัสของห้องใน <code>WIFI_PASS</code></span></li>
+<li><span>ที่บรรทัด 22 พิมพ์ชื่อวง Wi-Fi ที่บอร์ดใช้ได้ (Hotspot มือถือของทีม หรือวงที่โค้ชบอก) ใน <code>WIFI_SSID</code></span></li>
+<li><span>ที่บรรทัด 23 พิมพ์รหัสของวง Wi-Fi นั้นใน <code>WIFI_PASS</code></span></li>
 <li><span>กด <b>Program to Device</b></span></li>
 <li><span>ดูป้ายสามขั้นบนจอบอร์ดไล่เป็นสีเขียว</span></li>
 <li><span>ดูที่ตัวรับ: ข้อความ 10 ใบ <code>count</code> เรียง 1 ถึง 10</span></li>
-<li><span>ส่งสำเนาให้โค้ช: แก้บรรทัด 26 เป็น <code>TOPIC = "class/&lt;รหัสรุ่น&gt;/" + USERNAME + "/telemetry"</code></span></li>
+<li><span>ส่งสำเนาให้โค้ช: แก้บรรทัด 26 เป็น <code>TOPIC = "class/&lt;รหัสรุ่น&gt;/" + USERNAME + "/telemetry"</code><br /><code>&lt;รหัสรุ่น&gt;</code> ดูที่หน้า /me ถ้าไม่ใส่หรือผิด ข้อความจะถูกทิ้งเงียบ ๆ ไม่มีข้อความผิดพลาด</span></li>
 <li><span>กด <b>Program to Device</b> อีกรอบ เมื่อโค้ชบอก</span></li>
 <li><span>แก้บรรทัด 19 และ 23 กลับเป็นตัวยึดเดิมทันที</span></li>
 </ol>
@@ -595,8 +595,8 @@ mqtt.disconnect()    <span class="hljs-comment"># ปิดทุกครั้
 <li><span>กด <b>Open in Python</b></span></li>
 <li><span>ที่บรรทัด 21 พิมพ์ชื่อผู้ใช้ใน <code>USERNAME</code></span></li>
 <li><span>ที่บรรทัด 22 พิมพ์รหัสผ่านบนบัตรใน <code>PASSWORD</code></span></li>
-<li><span>ที่บรรทัด 24 พิมพ์ชื่อวง Wi-Fi ของห้องใน <code>WIFI_SSID</code></span></li>
-<li><span>ที่บรรทัด 25 พิมพ์รหัสของห้องใน <code>WIFI_PASS</code></span></li>
+<li><span>ที่บรรทัด 24 พิมพ์ชื่อวง Wi-Fi ที่บอร์ดใช้ได้ (Hotspot มือถือของทีม หรือวงที่โค้ชบอก) ใน <code>WIFI_SSID</code></span></li>
+<li><span>ที่บรรทัด 25 พิมพ์รหัสของวง Wi-Fi นั้นใน <code>WIFI_PASS</code></span></li>
 <li><span>กด <b>Program to Device</b></span></li>
 <li><span>รอไฟ MQTT มุมขวาบนของจอบอร์ดเป็นสีเขียว</span></li>
 </ol>
@@ -641,7 +641,7 @@ mqtt.disconnect()    <span class="hljs-comment"># ปิดทุกครั้
 <ol class="steps">
 <li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a></span></li>
 <li><span>กด <b>Open in Python</b></span></li>
-<li><span>ที่บรรทัด 21 และ 22 พิมพ์ Wi-Fi ของห้องใน <code>WIFI_SSID</code> และ <code>WIFI_PASS</code></span></li>
+<li><span>ที่บรรทัด 21 และ 22 พิมพ์ Wi-Fi ที่บอร์ดใช้ได้ใน <code>WIFI_SSID</code> และ <code>WIFI_PASS</code></span></li>
 <li><span>ที่บรรทัด 25 พิมพ์ชื่อผู้ใช้ใน <code>USERNAME</code></span></li>
 <li><span>ที่บรรทัด 26 พิมพ์รหัสผ่านบนบัตรใน <code>PASSWORD</code></span></li>
 <li><span>กด <b>Program to Device</b> (topic บรรทัด 33 คือ <code>bento/&lt;ชื่อผู้ใช้&gt;/echo</code> ตั้งให้แล้ว ไฟล์รอ 1 วินาทีหลัง subscribe)</span></li>
@@ -667,7 +667,7 @@ mqtt.disconnect()    <span class="hljs-comment"># ปิดทุกครั้
 <li><span>กด <b>Program to Device</b></span></li>
 <li><span>พอเลขซ้ายถึงราว 10 ปิด Hotspot บนมือถือ</span></li>
 <li><span>รอจอสรุป แล้วจดเลขซ้ายกับขวาลงแถว "ถูกรบกวน"</span></li>
-<li><span>ที่บรรทัด 21 และ 22 ใส่ Wi-Fi ของห้องกลับ แล้วกด <b>Program to Device</b></span></li>
+<li><span>ที่บรรทัด 21 และ 22 ใส่ Wi-Fi ที่บอร์ดใช้กลับ แล้วกด <b>Program to Device</b></span></li>
 <li><span>แก้บรรทัด 22 และ 26 กลับเป็นตัวยึดเดิมทันที</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตารางมีเลขสองรอบ และรอบถูกรบกวนผลต่างมากกว่ารอบปกติ</div>
@@ -766,7 +766,7 @@ mqtt.subscribe(TOPIC_ECHO)     <span class="hljs-comment"># ฟัง topic ข�
 <div class="play" style="grid-template-columns:1.4fr 1fr">
 <div>
 <div class="shot"><img src="img/course/s04-share.webp" alt="ซ้าย ป้ายเครื่องนี้เท่านั้น หน้าต่างแชร์และจับคู่ และหน้าต่างตั้งรหัสลับของเจ้าของ ขวา หน้าต่างแชร์ในเครือข่ายนี้เลยไหม และป้ายแชร์แล้ว เฉพาะที่จับคู่ กับ IP เครื่องนี้" style="max-height:440px" /></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 ถังน้ำเล็ก เปิดแผงช่าง · ซ้าย ① ถึง ④ ขวา ⑤ ⑥ · IP ในภาพถูกปิดไว้ · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 ถังน้ำเล็ก เปิดแผงช่าง · ซ้าย ① ถึง ④ ขวา ⑤ ⑥ · IP ในภาพถูกปิดไว้ · เลขในภาพตรงกับขั้นทางขวา · ภาพจาก Scene รุ่นเก่า ชื่อปุ่มอาจต่างเล็กน้อย</div>
 </div>
 <div>
 <ol class="steps">
@@ -787,7 +787,7 @@ mqtt.subscribe(TOPIC_ECHO)     <span class="hljs-comment"># ฟัง topic ข�
 <div class="play" style="grid-template-columns:1.4fr 1fr">
 <div>
 <div class="shot"><img src="img/course/s04-tls-on.webp" alt="บน ปุ่มตั้งค่ามุมขวาบน ล่าง หน้าตั้งค่า การเชื่อมต่อ ความปลอดภัย เลือก TLS ฝั่งโบรกเกอร์ ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่ และสถานะ TLS แถวตอนนี้ขึ้นเปิด TLS ฝั่งโบรกเกอร์" style="max-height:400px" /></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 หลังกดบันทึก · บน: ปุ่มมุมขวาบนของหน้าต่าง · พอร์ตในภาพ (8883) เป็นของเครื่องที่ถ่าย ของคุณอาจต่างไป · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 หลังกดบันทึก · บน: ปุ่มมุมขวาบนของหน้าต่าง · พอร์ตในภาพ (8883) เป็นของเครื่องที่ถ่าย ของคุณอาจต่างไป · เลขในภาพตรงกับขั้นทางขวา · ภาพจาก Scene รุ่นเก่า ชื่อปุ่มอาจต่างเล็กน้อย</div>
 <div class="tip">ต้องใช้ Eva Kit 1.13.2 ขึ้นไปเมื่อจับคู่ตอนโหมด TLS ของโบรกเกอร์เปิด (Scene 0.6.7 ไม่รับรุ่นเก่ากว่า) · บอร์ดที่เคยจับคู่ตอน Scene เปิดโหมด TLS ด้วยเฟิร์มแวร์รุ่นเก่า ถอนสิทธิ์แล้วจับคู่ใหม่ · ขั้นจับคู่เองยังไม่เข้ารหัส จับคู่บนเครือข่ายของห้องที่ไว้ใจได้</div>
 </div>
 <div>
@@ -809,7 +809,7 @@ mqtt.subscribe(TOPIC_ECHO)     <span class="hljs-comment"># ฟัง topic ข�
 <div class="play" style="grid-template-columns:1fr 1.15fr">
 <div>
 <div class="shot"><img src="img/course/s04-pair.webp" alt="บน หน้าต่างแชร์และจับคู่ ปุ่มจับคู่บอร์ด ล่าง แบบฟอร์มจับคู่บอร์ด ช่องชื่อบอร์ด ชนิดอุปกรณ์ บทบาท และปุ่มสร้างรหัส" style="max-height:470px" /></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 ที่แชร์แล้ว · บน: หน้าต่างแชร์และจับคู่ · ล่าง: จับคู่บอร์ด · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 ที่แชร์แล้ว · บน: หน้าต่างแชร์และจับคู่ · ล่าง: จับคู่บอร์ด · เลขในภาพตรงกับขั้นทางขวา · ภาพจาก Scene รุ่นเก่า ชื่อปุ่มอาจต่างเล็กน้อย</div>
 </div>
 <div>
 <ol class="steps">
@@ -829,7 +829,7 @@ mqtt.subscribe(TOPIC_ECHO)     <span class="hljs-comment"># ฟัง topic ข�
 <div class="play" style="grid-template-columns:1.3fr 1fr">
 <div>
 <div class="shot"><img src="img/course/s04-pair-join.webp" alt="ซ้าย แผ่นรหัสจับคู่บอร์ด กรอบเตือนเฟิร์มแวร์ รหัส ที่อยู่สำหรับบอร์ดบน Wi-Fi และปุ่มเสร็จ ขวา การ์ดบอร์ดขอเข้าร่วม ชื่ออุปกรณ์ eva-07 และปุ่มรับเข้า" /></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 ที่เปิด TLS แล้ว · ซ้าย: แผ่นรหัส (รหัส คิวอาร์ IP และลายนิ้วมือ CA ถูกปิดไว้) · ขวา: การ์ดจากบอร์ดทดสอบ (mock) ที่ส่งคำขอแทน Eva Kit จริง · ขั้น ② ทำที่ TERMINAL จึงไม่มีในภาพ</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 ที่เปิด TLS แล้ว · ซ้าย: แผ่นรหัส (รหัส คิวอาร์ IP และลายนิ้วมือ CA ถูกปิดไว้) · ขวา: การ์ดจากบอร์ดทดสอบ (mock) ที่ส่งคำขอแทน Eva Kit จริง · ขั้น ② ทำที่ TERMINAL จึงไม่มีในภาพ · ภาพจาก Scene รุ่นเก่า ชื่อปุ่มอาจต่างเล็กน้อย</div>
 </div>
 <div>
 <ol class="steps">
@@ -849,7 +849,7 @@ mqtt.pair(<span class="hljs-string">&quot;&lt;รหัสจาก Scene&gt;&qu
 <div class="play" style="grid-template-columns:1.3fr 1fr">
 <div>
 <div class="shot"><img src="img/course/s04-pair-join.webp" alt="ซ้าย แผ่นรหัสจับคู่บอร์ด กรอบเตือนเฟิร์มแวร์ รหัส ที่อยู่สำหรับบอร์ดบน Wi-Fi และปุ่มเสร็จ ขวา การ์ดบอร์ดขอเข้าร่วม ชื่ออุปกรณ์ eva-07 และปุ่มรับเข้า" /></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 ที่เปิด TLS แล้ว · ซ้าย: แผ่นรหัส (รหัส คิวอาร์ IP และลายนิ้วมือ CA ถูกปิดไว้) · ขวา: การ์ดจากบอร์ดทดสอบ (mock) ที่ส่งคำขอแทน Eva Kit จริง · ขั้น ② ทำที่ TERMINAL จึงไม่มีในภาพ</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 ที่เปิด TLS แล้ว · ซ้าย: แผ่นรหัส (รหัส คิวอาร์ IP และลายนิ้วมือ CA ถูกปิดไว้) · ขวา: การ์ดจากบอร์ดทดสอบ (mock) ที่ส่งคำขอแทน Eva Kit จริง · ขั้น ② ทำที่ TERMINAL จึงไม่มีในภาพ · ภาพจาก Scene รุ่นเก่า ชื่อปุ่มอาจต่างเล็กน้อย</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 2">
@@ -984,7 +984,7 @@ mqtt.publish(TOPIC, payload)                         <span class="hljs-comment">
 <div class="quest"><b class="lv">หน้างานของกลุ่ม</b> อ่านได้ว่าข้อมูลของหน้างานวิ่งผ่าน topic ไหน และบอร์ดรายงานภารกิจไปที่ไหน<br /><b>ทำ:</b> ทำขั้น 2 แล้วกดหยุดแผงข้อความ MQTT จด topic ของระบบกลุ่ม วาดเป็นต้นไม้ ชี้ว่า <code>on_&lt;id ของภารกิจ&gt;()</code> ใช้ค่าจาก topic ไหน และบอร์ดส่งผลไปที่ <code>&lt;คำนำหน้า&gt;gateway/status</code><br /><b>ผ่านเมื่อ:</b> ภาพต้นไม้ topic ที่วงจุดที่ภารกิจใช้ และภาพแท็บภารกิจ</div>
 <div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบน Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 <div class="shot"><img src="img/course/myscene-mqtt.webp" alt="แผงข้อความ MQTT ของส่วนเครื่องจักรโรงงานที่กดหยุดแล้ว เลข 1 คอลัมน์หัวข้อ เลข 2 ปุ่มหยุด" style="max-height:210px" /></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ① คอลัมน์หัวข้อ (หัวข้อยาวถูกตัดท้าย คลิกแถวเพื่อดูเต็ม) ② ปุ่มหยุดรายการ</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ① คอลัมน์หัวข้อ (หัวข้อยาวถูกตัดท้าย คลิกแถวเพื่อดูเต็ม) ② ปุ่มหยุดรายการ · ภาพจาก Scene รุ่นเก่า ชื่อปุ่มอาจต่างเล็กน้อย</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="49" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s05)" data-theme="default" lang="C" data-marpit-pagination="49" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s05);--theme:default;" data-marpit-pagination-total="51" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s05">หน้าหลักคอร์ส</a></header>
