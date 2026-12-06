@@ -625,7 +625,7 @@ Embedded Systems Integration · คาบ 15 / 15
 
 <div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าวันสาธิตระบบต่อ broker ตัวไหน<br><b>ทำ:</b> ก่อนสาธิตเช็กว่าระบบต่อ broker ของ Scene หรือโบรกเกอร์ห้องเรียน และเก็บรหัสผ่านไว้นอกไฟล์และนอกสไลด์<br><b>ผ่านเมื่อ:</b> ไม่มีรหัสผ่านปรากฏบนจอหรือในไฟล์ที่ส่งกรรมการ</div>
 
-<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วทั้งสองพอร์ต MQTT Explorer ยังไม่ได้ทดสอบ ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ใช้ได้กับ Eva Kit · reTerminal โมดูล MQTT ใช้พอร์ต <code>1884</code> (ไม่เข้ารหัส) โค้ชบอกค่าที่ใช้ · Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ใช้ได้ทั้งสองพอร์ต ส่วน MQTT Explorer ให้ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
 ---
 
