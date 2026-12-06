@@ -609,7 +609,7 @@ Embedded Systems Integration · คาบ 2 / 15
 </div>
 </div>
 
-<div class="tip"><b>ใช้ได้จริง</b> เกจระดับน้ำในถังหรือหน้าปัดความเร็วเครื่องจักรทำงานแบบเดียวกัน คือ อ่านค่า แปลงเป็นเปอร์เซ็นต์ แล้วส่งให้หน้าปัด · บอร์ดยังไม่พร้อม กด Run on Emulator แล้วหมุนลูกบิดในแผง HW</div>
+<div class="tip"><b>ใช้ได้จริง</b> เกจระดับน้ำในถังหรือหน้าปัดความเร็วเครื่องจักรทำงานแบบเดียวกัน คือ อ่านค่า แปลงเป็นเปอร์เซ็นต์ แล้วส่งให้หน้าปัด · บอร์ดยังไม่พร้อม กด Run on Emulator แล้วหมุนลูกบิดในแผง HW · ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run ใหม่ บรรทัดค่าที่ขึ้นทีหลังคือค่าที่ใช้</div>
 
 ---
 
@@ -625,13 +625,13 @@ Embedded Systems Integration · คาบ 2 / 15
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=dash-capsense" target="_blank"><code>dash-capsense</code></a> ด้วย <b>Open in Python</b> แล้วกด <b>Program to Device</b></span></li>
 <li><span>แตะแผ่นสัมผัสสองแผ่นบนบอร์ดทีละแผ่น</span></li>
 <li><span>เลื่อนนิ้วบนแถบสัมผัสจากซ้ายไปขวา</span></li>
-<li><span>ดูบรรทัดล่างสุดของจอ ขึ้น <code>B0=… B1=… Slider=…%</code></span></li>
+<li><span>ดูบรรทัดล่างสุดของจอ ขึ้น <code>B0=… B1=… Slider=…%</code> ช่อง TERMINAL ขึ้น <code>Source: CapSense</code> (ถ้าขึ้น Simulated แปลว่าไม่ได้อ่านแผ่นสัมผัสจริง)</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ป้าย BTN 0 กับ BTN 1 เปลี่ยนเป็น TOUCHED เมื่อแตะ แถบ SLIDER POSITION และเปอร์เซ็นต์ตามนิ้ว และตัวนับ Touch Events เพิ่มขึ้น</div>
 </div>
 </div>
 
-<div class="tip"><b>ใช้ได้จริง</b> ปุ่มสัมผัสกับแถบเลื่อนหรี่ไฟบนเครื่องใช้ไฟฟ้า · โปรแกรมนี้ไม่หยุดเอง ไปข้อถัดไปส่งโปรแกรมใหม่ได้เลย · บอร์ดยังไม่พร้อม ใช้ CapSense ในแผง HW ของ Emulator</div>
+<div class="tip"><b>ใช้ได้จริง</b> ปุ่มสัมผัสกับแถบเลื่อนหรี่ไฟบนเครื่องใช้ไฟฟ้า · โปรแกรมนี้ไม่หยุดเอง ไปข้อถัดไปส่งโปรแกรมใหม่ได้เลย · บอร์ดยังไม่พร้อม ใช้ CapSense ในแผง HW ของ Emulator · ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run ใหม่ บรรทัดค่าที่ขึ้นทีหลังคือค่าที่ใช้</div>
 
 ---
 
@@ -644,7 +644,7 @@ Embedded Systems Integration · คาบ 2 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> ด้วย <b>Open in Python</b> กด <b>Run on Emulator</b> หมุนลูกบิด POTEN ในแผง HW (หรือกด Program to Device แล้วหมุนลูกบิดบนบอร์ด) ดูเลขออกซิเจนเปลี่ยน<br><small>ส่งลงบอร์ดรอราว 35 วินาที (อัปโหลดรูปและไฟล์ <code>bento_assets</code>) จอบอร์ดว่างระหว่างโหลด</small></span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> ด้วย <b>Open in Python</b> กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) แล้วหมุนลูกบิดบนบอร์ด ดูเลขออกซิเจนเปลี่ยน<br><small>รอราว 35 วินาที (อัปโหลดรูปและไฟล์ <code>bento_assets</code>) จอบอร์ดว่างระหว่างโหลด · บอร์ดยังไม่พร้อม กด Run on Emulator แล้วหมุนลูกบิด POTEN ในแผง HW</small></span></li>
 <li><span>ทำให้ออกซิเจนต่ำกว่า 4 ดูเครื่องตีน้ำเปิดเอง แล้วหมุนให้สูงเกิน 6 ดูเครื่องตีน้ำปิด</span></li>
 <li><span>เทียบกับไฟล์ถังน้ำของคาบ 1: <code>LOW, HIGH = 20, 80</code> กับ <code>LO = 4</code> <code>HI = 6</code> (ไฟล์บ่อปลา บรรทัด 28–29) เปิดตอนต่ำ ปิดตอนสูง</span></li>
 <li><span>เขียนทำนาย: ถ้าแก้ <code>HI</code> เป็น 8 เครื่องตีน้ำจะปิดตอนออกซิเจนเท่าไร แล้วแก้ กด Run อีกครั้ง ดูว่าตรงไหม</span></li>
