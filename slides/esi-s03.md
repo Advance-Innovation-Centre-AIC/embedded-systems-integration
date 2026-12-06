@@ -442,9 +442,9 @@ Embedded Systems Integration · คาบ 3 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b> แผง Virtual Hardware Console ขึ้นใต้จอจำลองเอง (ไม่ขึ้น กด <b>HW</b>)</span></li>
-<li><span>พอหัวแผงขึ้น <b>running</b> กด <b>USER BTN 1</b> ในแผงค้างไว้ทันที ดูไฟ <b>RGB</b> แล้วปล่อย (โปรแกรมอ่านปุ่มแค่ราว 4 วินาที ไม่ทัน กด Run on Emulator ใหม่)</span></li>
-<li><span>อ่านโค้ด 15 บรรทัด หา <code>is_pressed()</code> ใน <code>for</code> (บรรทัด 10–11) ที่อ่านปุ่ม 20 รอบ รอบละ 0.2 วินาที</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด)<br>กด <b>Open in Python</b><br>กด <b>Run on Emulator</b><br>แผง Virtual Hardware Console ขึ้นใต้จอจำลองเอง (ไม่ขึ้น กด <b>HW</b>)</span></li>
+<li><span>พอหัวแผงขึ้น <b>running</b> กด <b>USER BTN 1</b> ในแผงค้างไว้ทันที<br>ดูไฟ <b>RGB</b> แล้วปล่อย (โปรแกรมอ่านปุ่มแค่ราว 4 วินาที ไม่ทัน กด Run on Emulator ใหม่)</span></li>
+<li><span>อ่านโค้ด 15 บรรทัดในตัวแก้โค้ด<br>หา <code>is_pressed()</code> ใน <code>for</code> (บรรทัด 10–11) ที่อ่านปุ่ม 20 รอบ รอบละ 0.2 วินาที</span></li>
 <li><span>ถามตัวเอง: ถ้าจะนับว่ากดกี่ครั้ง ต้องจำค่าอะไรของรอบก่อน</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ไฟติดตลอดที่กดค้าง นี่คือ <b>ระดับ</b> ยังนับครั้งไม่ได้ กิจกรรม 1 จะนับด้วย <b>ขอบ</b></div>
@@ -487,8 +487,8 @@ Embedded Systems Integration · คาบ 3 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a> แล้ว Run on Emulator</span></li>
-<li><span>แผง <b>HW</b> หมุน <b>POTEN</b> ช้า ๆ แล้วปล่อยมือ</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a> ด้วย <b>Open in Python</b><br>กด <b>Run on Emulator</b></span></li>
+<li><span>ในแผง <b>HW</b> หมุน <b>POTEN</b> ช้า ๆ<br>ปล่อยมือ</span></li>
 <li><span>ดูเส้นต่อเนื่อง (ค่าดิบ) กับเส้นขั้นบันได (ค่าที่รายงาน)</span></li>
 <li><span>อ่านบรรทัดล่าง "อ่าน __ ครั้ง / รายงาน __ ครั้ง"</span></li>
 </ol>
@@ -625,9 +625,9 @@ Embedded Systems Integration · คาบ 3 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> กด <b>Run on Emulator</b> ดูเลข "ช้าสะสม" ในท่าที่ 1 แล้วท่าที่ 2</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ด้วย <b>Open in Python</b><br>กด <b>Run on Emulator</b><br>ดูเลข "ช้าสะสม" ในท่าที่ 1 แล้วท่าที่ 2</span></li>
 <li><span>ท่าที่ 1 หลับ 200 ms ทุกรอบ ท่าที่ 2 หักเวลางานออกก่อนหลับ</span></li>
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> กด Run on Emulator แล้วกด <b>USER BTN 1</b> ในแผง HW ระหว่างรอส่ง</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> ด้วย <b>Open in Python</b><br>กด <b>Run on Emulator</b><br>กด <b>USER BTN 1</b> ในแผง HW ระหว่างรอส่ง</span></li>
 <li><span>เทียบเลขรอบลูปกับเลขที่ส่งแล้ว</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ท่าที่ 1 ช้าสะสมโตทุกรอบ ท่าที่ 2 หยุดโต · ส่งทุก 5 วินาที แต่การกดยังถูกนับทันที</div>
@@ -679,9 +679,9 @@ Embedded Systems Integration · คาบ 3 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>ส่ง <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> ลงบอร์ดจริง ค่าห้องเงียบต้องวัดจากโต๊ะจริง</span></li>
-<li><span>ทั้งโต๊ะเงียบ 10 วินาที จดระดับที่เห็นบ่อยที่สุด</span></li>
-<li><span>ทำซ้ำอีก 2 ครั้ง เอาค่าที่สูงสุดของสามครั้ง</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> ในแท็บที่ขึ้น <b>Connected</b> (<b>Examples</b> → <b>Open in Python</b>)<br>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) ค่าห้องเงียบต้องวัดจากโต๊ะจริง</span></li>
+<li><span>ให้ทั้งโต๊ะเงียบ 10 วินาที<br>จดระดับที่เห็นบ่อยที่สุดบนจอ Eva</span></li>
+<li><span>ทำซ้ำอีก 2 ครั้ง<br>เอาค่าที่สูงสุดของสามครั้ง</span></li>
 <li><span>เขียนลงใบงาน: <code>QUIET</code> ของโต๊ะเรา = ค่านั้น + เผื่อเล็กน้อย</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ค่าห้องเงียบของแต่ละโต๊ะไม่เท่ากัน ป้าย "ห้องเงียบ / มีเสียง" จะถูกก็ต่อเมื่อเกณฑ์มาจากโต๊ะของเราเอง</div>
@@ -835,6 +835,8 @@ def level_of(value):
 
 <div class="budget"><span>บอร์ด <b>Eva Kit</b> + การ์ด <b>Playground</b></span><span>Emulator แผง <b>HW</b> ใช้แทนปุ่มและลูกบิด</span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
+<div class="tip"><b>ก่อนเริ่มทุกกิจกรรม</b> ใช้แท็บ IDE ที่ขวาบนขึ้น <b>Connected</b> เปิดตัวอย่างด้วย <b>Examples</b> → พิมพ์ชื่อใน <b>Search examples...</b> → คลิกการ์ด → <b>Open in Python</b> · "ส่งลงบอร์ด" คือกด <b>Program to Device</b> ถ้าถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b> · ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect ใช้ดูโค้ดอย่างเดียว</div>
+
 <div class="chal"><b>ท้าทาย:</b> ใครทำให้ <code>HYST = 0</code> สลับสถานะได้มากที่สุดใน 30 วินาที และใครทำให้ <code>HYST = 5</code> เหลือน้อยที่สุด?</div>
 
 ---
@@ -847,11 +849,11 @@ def level_of(value):
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank">aiot-s01-11-lights-and-a-button</a></div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a> ในแท็บที่ขึ้น <b>Connected</b> (<b>Examples</b> → <b>Open in Python</b>)</p>
 <ol class="steps">
-<li><span>กด <b>Program to Device</b> ดูสามท่า: ไฟวิ่ง · ไล่ความสว่าง · รอปุ่ม</span></li>
-<li><span>ท่าที่ 3 กดค้าง 3 วินาที 1 ครั้ง แล้วกดสั้น ๆ 5 ครั้ง</span></li>
-<li><span>แบบฝึกท้ายไฟล์ ให้ทุกการกดเลื่อนไปดวงถัดไป แก้จากล่างขึ้นบน: บรรทัด 215 <code>SHOW</code>→<code>cur</code> · ลบบรรทัด 206 · บรรทัด 201 แทนด้วย ดับ <code>leds[cur]</code> เลื่อน <code>cur</code> ติด <code>leds[cur]</code> · ใต้บรรทัด 182 เติม <code>cur = SHOW</code></span></li>
+<li><span>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)<br>ดูสามท่าบนบอร์ด: ไฟวิ่ง · ไล่ความสว่าง · รอปุ่ม</span></li>
+<li><span>ท่าที่ 3 กดปุ่มผู้ใช้ค้าง 3 วินาที 1 ครั้ง<br>กดสั้น ๆ 5 ครั้ง<br>ดูตัวนับการกดบนจอ</span></li>
+<li><span>แบบฝึกท้ายไฟล์ ให้ทุกการกดเลื่อนไปดวงถัดไป แก้จากล่างขึ้นบน<br>บรรทัด 215 <code>SHOW</code>→<code>cur</code><br>ลบบรรทัด 206<br>บรรทัด 201 แทนด้วย ดับ <code>leds[cur]</code> เลื่อน <code>cur</code> ติด <code>leds[cur]</code><br>ใต้บรรทัด 182 เติม <code>cur = SHOW</code><br>กด <b>Program to Device</b> อีกครั้ง แล้วลองกดปุ่ม</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> กดค้าง 1 ครั้งตัวนับขึ้น 1 (ไม่ใช่หลายสิบ) และหลังแก้ ทุกการกดไฟเลื่อนไปดวงถัดไปบนบอร์ดจริง</div>
 </div>
@@ -924,11 +926,11 @@ time.sleep_ms(LOOP_MS)
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank">aiot-s05-01-capsense-dimmer</a> และ <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank">aiot-s05-03-pot-setpoint-deadband</a></div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank"><code>aiot-s05-01-capsense-dimmer</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank"><code>aiot-s05-01-capsense-dimmer</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a> (ทีละไฟล์ด้วย <b>Examples</b> → <b>Open in Python</b>)</p>
 <ol class="steps">
-<li><span>ส่งไฟล์แรกลงบอร์ด ลากนิ้วบนแถบสัมผัส ดูไฟดวง <code>gpio.led(0)</code> หรี่ตาม ปล่อยนิ้วแล้วไฟต้องค้างระดับเดิม</span></li>
-<li><span>ส่งไฟล์ที่สอง หมุนลูกบิดช้า ๆ ดูเส้นขั้นบันไดกับเส้นค่าดิบ</span></li>
-<li><span>บรรทัด 35 แก้เป็น <code>DEAD_PCT = 0</code> ส่งใหม่ ดู "อ่านกี่ครั้ง รายงานจริงกี่ครั้ง" ตอนไม่แตะ</span></li>
+<li><span>เปิดไฟล์แรก กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)<br>ลากนิ้วบนแถบสัมผัส ดูไฟดวง <code>gpio.led(0)</code> หรี่ตาม<br>ปล่อยนิ้ว ไฟต้องค้างระดับเดิม</span></li>
+<li><span>เปิดไฟล์ที่สอง กด <b>Program to Device</b><br>หมุนลูกบิดช้า ๆ ดูเส้นขั้นบันไดกับเส้นค่าดิบ</span></li>
+<li><span>บรรทัด 35 แก้เป็น <code>DEAD_PCT = 0</code><br>กด <b>Program to Device</b> อีกครั้ง<br>ดู "อ่านกี่ครั้ง รายงานจริงกี่ครั้ง" ตอนไม่แตะ</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ไฟดวง <code>gpio.led(0)</code> หรี่ตามนิ้วบนบอร์ดจริง และบอกตัวเลข "รายงานจริง" ตอน <code>DEAD_PCT = 2.0</code> เทียบกับ <code>0</code> ได้ พร้อมอธิบายว่า deadband ช่วยเครือข่ายอย่างไร</div>
 </div>
@@ -947,12 +949,12 @@ time.sleep_ms(LOOP_MS)
 <div class="credit">ภาพจาก BENTO Emulator · aiot-s08-02 และ aiot-s01-07</div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> (ทีละไฟล์ด้วย <b>Examples</b> → <b>Open in Python</b>)</p>
 <ol class="steps">
-<li><span>ส่งไฟล์แรกลงบอร์ด จดระดับตอนเงียบ พูดปกติ และตบมือ</span></li>
-<li><span>บรรทัด 26 ตั้ง <code>QUIET</code> ให้สูงกว่าห้องเงียบของโต๊ะเล็กน้อย ส่งใหม่</span></li>
-<li><span>ส่งไฟล์ที่สอง ดู "ช้าสะสม" ท่าที่ 1 กับท่าที่ 2</span></li>
-<li><span>บรรทัด 18 ตั้ง <code>SWITCH_AT = 41</code> <b>ทำนายก่อนส่ง</b> ว่าช้าสะสมตอนจบราวเท่าไร แล้วส่งจริง</span></li>
+<li><span>เปิดไฟล์แรก กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)<br>จดระดับตอนเงียบ ตอนพูดปกติ และตอนตบมือ</span></li>
+<li><span>บรรทัด 26 ตั้ง <code>QUIET</code> ให้สูงกว่าห้องเงียบของโต๊ะเล็กน้อย (ค่าที่จดในหน้า "จดค่าห้องเงียบ")<br>กด <b>Program to Device</b> อีกครั้ง</span></li>
+<li><span>เปิดไฟล์ที่สอง กด <b>Program to Device</b><br>ดู "ช้าสะสม" ท่าที่ 1 กับท่าที่ 2</span></li>
+<li><span>บรรทัด 18 ตั้ง <code>SWITCH_AT = 41</code><br><b>ทำนายก่อนส่ง</b> ว่าช้าสะสมตอนจบราวเท่าไร จดลงตาราง<br>กด <b>Program to Device</b> แล้วจดค่าจริง</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ป้าย "ห้องเงียบ / มีเสียง" สลับถูกตามเสียงโต๊ะตัวเอง และตารางมีทั้งค่าทำนายกับค่าจริงจากบอร์ด</div>
 </div>
@@ -976,11 +978,11 @@ time.sleep_ms(LOOP_MS)
 
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a> (ทีละไฟล์ด้วย <b>Examples</b> → <b>Open in Python</b>)</p>
 <ol class="steps">
-<li><span>ส่งไฟล์แรกลงบอร์ด กดปุ่มผู้ใช้ 10 ครั้งระหว่างรอ นับว่าบอร์ดรับได้กี่ครั้ง</span></li>
-<li><span><b>ทดลองทำพัง</b> บรรทัด 38 ตั้ง <code>LOOP_MS = 5000</code> ส่งใหม่ แล้วกด 10 ครั้งเท่าเดิม (จดผลแล้วไปต่อ ไม่ต้องรอจบ)</span></li>
-<li><span>ส่งไฟล์ที่สอง ตัดบรรทัด 37–38 ไปวางเหนือบรรทัด 35 (เช็ก WARN ก่อน ALERT) ส่งใหม่ ดูผล แล้วย้ายกลับ</span></li>
+<li><span>เปิดไฟล์แรก กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)<br>กดปุ่มผู้ใช้ 10 ครั้งระหว่างรอ<br>อ่านเลข "รับได้: _ ครั้ง" บนจอ จดลงตาราง</span></li>
+<li><span><b>ทดลองทำพัง</b> บรรทัด 38 ตั้ง <code>LOOP_MS = 5000</code><br>กด <b>Program to Device</b> อีกครั้ง<br>กดปุ่มผู้ใช้ 10 ครั้งเท่าเดิม (จดผลแล้วไปต่อ ไม่ต้องรอจบ)</span></li>
+<li><span>เปิดไฟล์ที่สอง กด <b>Program to Device</b><br>ตัดบรรทัด 37–38 ไปวางเหนือบรรทัด 35 (เช็ก WARN ก่อน ALERT)<br>กด <b>Program to Device</b> อีกครั้ง ดูผลบนจอ<br>ย้ายบรรทัดกลับที่เดิม</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตารางมีเลขจริงสองแถว และบนจอ state machine ที่แก้ลำดับผิด ไม่เคยขึ้น ALERT (แล้วแก้กลับให้ถูก)</div>
 </div>
@@ -1013,9 +1015,9 @@ time.sleep_ms(LOOP_MS)
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b> มุมขวาบนของกรอบโค้ด</span></li>
+<li><span>เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> บน GitHub<br>กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b> มุมขวาบนของกรอบโค้ด</span></li>
 <li><span>ใน BENTO IDE กดแท็บ <b>Python</b> (ป้าย MICROPYTHON ขึ้น Editable)</span></li>
-<li><span>คลิกในตัวแก้โค้ด กด Ctrl+A (Mac ⌘A) แล้ว Ctrl+V (Mac ⌘V) วางทับทั้งไฟล์</span></li>
+<li><span>คลิกในตัวแก้โค้ด<br>กด Ctrl+A (Mac ⌘A)<br>กด Ctrl+V (Mac ⌘V) วางทับทั้งไฟล์</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้น <code># s03_field_watch.py</code> และไฟล์ยาว 189 บรรทัด</div>
 <div class="tip">ไฟล์นี้เป็นของคอร์ส ไม่มีใน Examples · วางโดยไม่กด Ctrl+A ก่อน โค้ดเก่าจะค้างปนอยู่ในไฟล์</div>
@@ -1034,13 +1036,43 @@ time.sleep_ms(LOOP_MS)
 <div>
 <p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> วางลงแท็บ <b>Python</b> ตามหน้าก่อน (Copy raw file → Ctrl+A → Ctrl+V)</p>
 <ol class="steps">
-<li><span>บรรทัด 21 แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ กด Run on Emulator ดูว่าไม่มี error แล้วกด Program to Device</span></li>
-<li><span>หมุนลูกบิดตั้งเกณฑ์ ทำเสียงให้ขึ้น <b>เฝ้าดู</b> แล้ว <b>เตือน!</b> ตอนเตือนไฟกะพริบ กดปุ่มที่จอบอกในบรรทัด "กด …" แล้วไฟนิ่ง</span></li>
-<li><span>บรรทัด 24 <code>HYST = 0</code> เทียบ <code>HYST = 5</code> นับการสลับในลิ้นชัก Console 30 วินาที</span></li>
-<li><span>เปลี่ยนเป็น <b>การสั่นจาก IMU</b> ตามโค้ดในใบงาน (บรรทัด 142 และใต้บรรทัด 64) ห้ามแตะส่วน 3)</span></li>
-<li><span>บรรทัด 27 <code>DRAW_MS = 5000</code> แล้วปุ่มยังรับทราบทันทีไหม เพราะอะไร</span></li>
+<li><span>บรรทัด 21 แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ<br>กด <b>Run on Emulator</b> ดูว่าไม่มี error<br>กด <b>Program to Device</b></span></li>
+<li><span>หมุนลูกบิดบนบอร์ดตั้งเกณฑ์ ทำเสียงให้ขึ้น <b>เฝ้าดู</b> แล้ว <b>เตือน!</b> ตอนเตือนไฟกะพริบ<br>กดปุ่มที่จอบอกในบรรทัด "กด …" แล้วไฟนิ่ง</span></li>
+<li><span>บรรทัด 24 ตั้ง <code>HYST = 0</code> กด <b>Program to Device</b><br>แตะปุ่ม <b>Console</b> สีเขียวมุมขวาล่างของจอบอร์ด นับการสลับใน 30 วินาที<br>ตั้ง <code>HYST = 5</code> แล้วทำซ้ำ</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบนบอร์ดจริง ① สามสถานะเปลี่ยนพร้อมไฟจริง ② กดรับทราบแล้วไฟหยุดกะพริบ ③ ตาราง HYST มีเลขจริง และส่วน 3) ไม่ถูกแก้ตอนเปลี่ยนเซนเซอร์</div>
+<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบนบอร์ดจริง ① สามสถานะเปลี่ยนพร้อมไฟจริง ② กดรับทราบแล้วไฟหยุดกะพริบ ③ ตาราง HYST 0 กับ 5 มีเลขจริง (แบบฝึกการสั่นอยู่หน้าถัดไป)</div>
+</div>
+</div>
+
+<div class="tip">ใน Emulator สถานะค้างที่ ปกติ เป็นเรื่องปกติ เพราะลูกบิด POTEN คุมทั้งเกณฑ์และเสียงจำลอง ให้ทดสอบสถานะบนบอร์ดจริง</div>
+
+---
+
+## งานรวม (ต่อ): เปลี่ยนเป็นวัดการสั่น แล้วลองหน่วงการวาดจอ
+
+<div class="play">
+<div>
+
+```python
+# เติมใต้บรรทัด 64 (ใต้ show_leds)
+def read_vibration():
+    # ความเร่งที่ต่างจากแรงโน้มถ่วง 9.8
+    # แปลงเป็น 0-100 (ตัวคูณ 20 ปรับได้)
+    try:
+        ax, ay, az, _, _, _ = sensors.bmi270.motion()
+    except OSError:
+        return 0
+    g = (ax * ax + ay * ay + az * az) ** 0.5
+    return min(100, int(abs(g - 9.8) * 20))
+```
+
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 3">
+<li><span>แก้บรรทัด 142 <code>level = mic.level()</code> เป็น <code>level = read_vibration()</code><br>เติมฟังก์ชันทางซ้ายใต้บรรทัด 64 (แก้จากล่างขึ้นบน เลขบรรทัดจะไม่เลื่อน) ห้ามแตะส่วน 3)<br>กด <b>Program to Device</b> แล้วเขย่าบอร์ดแทนการทำเสียง</span></li>
+<li><span>บรรทัด 27 ตั้ง <code>DRAW_MS = 5000</code> กด <b>Program to Device</b><br>กดปุ่มรับทราบ ดูว่ารับทันทีไหม แล้วตอบว่าเพราะอะไร</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบนบอร์ดจริงว่าเขย่าแล้วสถานะเปลี่ยน และส่วน 3) ไม่ถูกแก้ตอนเปลี่ยนเซนเซอร์</div>
 </div>
 </div>
 
@@ -1181,7 +1213,7 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 
 ## สนามของฉัน: เซนเซอร์ของ Eva Kit แทนอุปกรณ์หน้างาน
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่าภารกิจตัดสินจากค่าอะไร และเซนเซอร์ตัวไหนบน Eva Kit แทนค่านั้นได้<br><b>ทำ:</b> ในฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> หาค่าที่ใช้ตัดสิน แล้วเลือกเซนเซอร์บน Eva Kit ที่แทนได้ (ลูกบิด POTEN, CAPSENSE หรือ TILT ในแผง HW) จากนั้นทำขั้น 4<br><b>ผ่านเมื่อ:</b> ตาราง 3 ช่อง ค่าในโค้ด, อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่าภารกิจตัดสินจากค่าอะไร และเซนเซอร์ตัวไหนบน Eva Kit แทนค่านั้นได้<br><b>ทำ:</b> 1) ใน IDE เปิดตัวอย่างของกลุ่ม (ตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a>) ด้วย <b>Open in Python</b> 2) ในแผง <b>OUTLINE</b> คลิก <code>on_&lt;id ของภารกิจ&gt;()</code> หาค่าที่ใช้ตัดสิน 3) เลือกเซนเซอร์บน Eva Kit ที่แทนได้ แล้วลองขยับในแผง <b>HW</b> (ลูกบิด POTEN, CAPSENSE หรือ TILT) 4) ใน Scene แท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> ของภารกิจนั้น (Emulator ต้องต่อ Scene แล้ว ถ้ายังขึ้น SIM ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ก่อน)<br><b>ผ่านเมื่อ:</b> ตาราง 3 ช่อง ค่าในโค้ด, อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ</div>
 
 <div class="duo"><figure><img src="img/course/myscene-s03-code.webp" alt="แผง OUTLINE และฟังก์ชัน on_curtain_stop" style="max-height:235px"></figure><figure><img src="img/course/myscene-s03-hw.webp" alt="Virtual Hardware Console: POTEN CAPSENSE TILT" style="max-height:235px"></figure></div>
 <div class="credit">ภาพจาก BENTO IDE ตัวอย่าง hmi-machine-control-scene-mid · ซ้าย ① คลิกชื่อฟังก์ชันใน OUTLINE ② ฟังก์ชันที่ตอบภารกิจ · ขวา แผง HW ① POTEN ② CAPSENSE ③ TILT</div>
