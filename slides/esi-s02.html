@@ -482,7 +482,7 @@
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=dash-capsense" target="_blank"><code>dash-capsense</code></a> ด้วย <b>Open in Python</b> แล้วกด <b>Program to Device</b></span></li>
 <li><span>แตะแผ่นสัมผัสสองแผ่นบนบอร์ดทีละแผ่น</span></li>
 <li><span>เลื่อนนิ้วบนแถบสัมผัสจากซ้ายไปขวา</span></li>
-<li><span>ดูบรรทัดล่างสุดของจอ ขึ้น <code>B0=… B1=… Slider=…%</code> ช่อง TERMINAL ขึ้น <code>Source: CapSense</code> (ถ้าขึ้น Simulated แปลว่าไม่ได้อ่านแผ่นสัมผัสจริง)</span></li>
+<li><span>ดูบรรทัดล่างสุดของจอ ขึ้น <code>B0=… B1=… Slider=…%</code> ช่อง TERMINAL ขึ้น <code>Source: CapSense</code> (ข้อความคงที่ ไม่ได้ใช้พิสูจน์ว่าแตะจริง ให้ดูป้าย BTN เปลี่ยนตอนแตะ)</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ป้าย BTN 0 กับ BTN 1 เปลี่ยนเป็น TOUCHED เมื่อแตะ แถบ SLIDER POSITION และเปอร์เซ็นต์ตามนิ้ว และตัวนับ Touch Events เพิ่มขึ้น</div>
 </div>
@@ -502,12 +502,12 @@
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> ด้วย <b>Open in Python</b> กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) แล้วหมุนลูกบิดบนบอร์ด ดูเลขออกซิเจนเปลี่ยน<br /><small>รอราว 35 วินาที (อัปโหลดรูปและไฟล์ <code>bento_assets</code>) จอบอร์ดว่างระหว่างโหลด · บอร์ดยังไม่พร้อม กด Run on Emulator แล้วหมุนลูกบิด POTEN ในแผง HW</small></span></li>
 <li><span>ทำให้ออกซิเจนต่ำกว่า 4 ดูเครื่องตีน้ำเปิดเอง แล้วหมุนให้สูงเกิน 6 ดูเครื่องตีน้ำปิด</span></li>
 <li><span>เทียบกับไฟล์ถังน้ำของคาบ 1: <code>LOW, HIGH = 20, 80</code> กับ <code>LO = 4</code> <code>HI = 6</code> (ไฟล์บ่อปลา บรรทัด 28–29) เปิดตอนต่ำ ปิดตอนสูง</span></li>
-<li><span>เขียนทำนาย: ถ้าแก้ <code>HI</code> เป็น 8 เครื่องตีน้ำจะปิดตอนออกซิเจนเท่าไร แล้วแก้ กด Run อีกครั้ง ดูว่าตรงไหม</span></li>
+<li><span>เขียนทำนาย: ถ้าแก้ <code>HI</code> เป็น 8 เครื่องตีน้ำจะปิดตอนออกซิเจนเท่าไร แล้วแก้ กด Run อีกครั้ง ดูว่าตรงไหม (คำสถานะ ปลอดภัย/ต่ำ ใช้เกณฑ์ตายตัว ไม่ตาม <code>LO</code> ดูที่เครื่องตีน้ำ)</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> เลขออกซิเจนตามลูกบิด เครื่องตีน้ำเปิดเมื่อต่ำกว่า <code>LO</code> และปิดเมื่อเกิน <code>HI</code> ระหว่างสองเส้นไม่สั่งอะไร เหมือนปั๊มถังน้ำของคาบ 1</div>
 </div>
 </div>
-<div class="tip"><b>ใช้ได้จริง</b> ฟาร์มปลาตอนตีสามออกซิเจนตก เครื่องตีน้ำต้องเปิดเอง · กฎสูง-ต่ำสองเส้นกันเครื่องติดดับรัว · แถวบ่อปลาไม่มีหัว Scene</div>
+<div class="tip"><b>ใช้ได้จริง</b> ฟาร์มปลาตอนตีสามออกซิเจนตก เครื่องตีน้ำต้องเปิดเอง · กฎสูง-ต่ำสองเส้นกันเครื่องติดดับรัว · ถ้ากดปุ่มเครื่องตีน้ำเอง ลูกบิดจะไม่คุมอีก ติ๊ก "อัตโนมัติ" ใหม่ · แถวบ่อปลาไม่มีหัว Scene</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="25" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s02)" data-theme="default" lang="C" data-marpit-pagination="25" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s02);--theme:default;" data-marpit-pagination-total="44" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s02">หน้าหลักคอร์ส</a></header>
