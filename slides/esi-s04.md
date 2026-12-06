@@ -298,7 +298,7 @@ Embedded Systems Integration · คาบ 4 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> แล้ว Run on Emulator</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>)<br>กด <b>Run on Emulator</b></span></li>
 <li><span>ดูป้ายซ้าย "เชื่อทันที" กับป้ายขวา "ยืนยัน 3 รอบ" ตอนค่ากระโดดวูบเดียว</span></li>
 <li><span>นับว่าป้ายไหนเปลี่ยนบ่อยกว่า</span></li>
 <li><span>อ่าน <code>CONFIRM_N = 3</code> กับ <code>LOOP_MS = 250</code> แล้วคิดว่าช้าไปกี่วินาที</span></li>
@@ -357,9 +357,9 @@ Embedded Systems Integration · คาบ 4 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank"><code>aiot-s07-01-imu-vibration-monitor</code></a> แล้ว Run on Emulator</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank"><code>aiot-s07-01-imu-vibration-monitor</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>)<br>กด <b>Run on Emulator</b></span></li>
 <li><span>ปล่อยให้เก็บเส้นฐาน 3 หน้าต่างแรกก่อน</span></li>
-<li><span>แผง <b>HW</b> กด <b>Shake</b> แล้วดูเส้น RMS กับตัวเลขขวามือ</span></li>
+<li><span>ในแผง <b>HW</b> กด <b>Shake</b><br>ดูเส้น RMS กับตัวเลขขวามือ</span></li>
 <li><span>อ่านกับดักบนหัวไฟล์: เส้นฐานต้องเก็บตอนเครื่องเดินปกติ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ตัวเลขบอกเป็น "กี่เท่าของเส้นฐาน" ไม่ใช่ค่าดิบ จึงเทียบข้ามเครื่องได้ · ค่าเฉลี่ยของการสั่นเป็นศูนย์ จึงต้องใช้ RMS (ยกกำลังสอง หาค่าเฉลี่ย แล้วถอดราก)</div>
@@ -419,7 +419,7 @@ Embedded Systems Integration · คาบ 4 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> ปล่อย <code>SCENE_IP = ""</code> แล้ว Run on Emulator</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>)<br>ปล่อย <code>SCENE_IP = ""</code> ว่างไว้<br>กด <b>Run on Emulator</b></span></li>
 <li><span>ดูบรรทัด "ร้องมา __ วินาที" กับ "ยังไม่ถึง 20 วินาที"</span></li>
 <li><span>หา <code>ALERT_MS</code> กับ <code>END_MS</code> ใต้ <code># ===== ตั้งค่า</code></span></li>
 <li><span>ตอบ: ร้อง 10 วินาทีแล้วเงียบ จอควรทำอะไร</span></li>
@@ -514,7 +514,7 @@ Embedded Systems Integration · คาบ 4 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> แล้ว Run on Emulator</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>)<br>กด <b>Run on Emulator</b></span></li>
 <li><span>หาบรรทัด <code>K, N = 3, 5</code> และ <code>DEF_TH = (40, 65, 30)</code></span></li>
 <li><span>ดูสถานะบนจอ สามแบบ: เงียบ · เหมือนเสียงไอ · ไอ !</span></li>
 <li><span>จับคู่สามสถานะกับ ไม่ใช่ · ไม่แน่ใจ · ใช่</span></li>
@@ -680,6 +680,8 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 <div class="budget"><span>คลิปเสียงไอ / เด็กร้องในมือถือ <b>เปิดเบา ๆ ใกล้ไมค์</b></span><span>บอร์ดรันโมเดลได้ <b>ทีละตัว</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
+<div class="tip"><b>ก่อนเริ่มทุกกิจกรรม</b> ใช้แท็บ IDE ที่ขวาบนขึ้น <b>Connected</b> เปิดตัวอย่างด้วย <b>Examples</b> → พิมพ์ชื่อใน <b>Search examples...</b> → คลิกการ์ด → <b>Open in Python</b> · <b>Program to Device</b> ถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b> · ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect ใช้ดูโค้ดหรือรันใน Emulator เท่านั้น</div>
+
 <div class="chal"><b>ท้าทาย:</b> ใครได้ "เตือนผิด" น้อยที่สุดใน 10 ครั้ง โดยยังจับเหตุการณ์จริงได้ครบ?</div>
 
 ---
@@ -692,11 +694,11 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a></div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> ในแท็บที่ขึ้น <b>Connected</b> (<b>Examples</b> → <b>Open in Python</b>)</p>
 <ol class="steps">
-<li><span>ปล่อย <code>SCENE_IP = ""</code> ไว้ บรรทัด 66 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ</span></li>
-<li><span>กด Run on Emulator ก่อน (ผลจำลอง) → Program to Device รอ "โมเดลบนบอร์ด: Cough Detection" (ถึงราว 15 วินาที)</span></li>
-<li><span>ไอ (หรือเปิดคลิปเสียงไอ) 5 ครั้ง แล้วพูดปกติ 5 ครั้ง</span></li>
+<li><span>ปล่อย <code>SCENE_IP = ""</code> ว่างไว้<br>บรรทัด 66 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ</span></li>
+<li><span>กด <b>Run on Emulator</b> ก่อน (ผลจำลอง)<br>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)<br>รอจอบอร์ดขึ้น "โมเดลบนบอร์ด: Cough Detection" (ถึงราว 15 วินาที)</span></li>
+<li><span>ไอ (หรือเปิดคลิปเสียงไอ) 5 ครั้ง<br>พูดปกติ 5 ครั้ง</span></li>
 <li><span>อ่านส่วน <code># SECURITY</code> จดว่าอะไรส่ง อะไรไม่ออกจากบอร์ด</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดจริงขึ้นชื่อโมเดล ตัวเลข "ครั้ง" เดินตอนไอ ไม่เดินตอนพูด (หรือจดได้ว่าเดินผิดกี่ครั้ง) และตอบได้ว่าเสียงจากไมค์ออกจากบอร์ดไหม</div>
@@ -715,10 +717,10 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank">hmi-ai-gesture-lamp</a> (โมเดล Motion Detection: นิ่ง · วาดวง · เขย่า)</div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a></p>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a> ในแท็บที่ขึ้น <b>Connected</b> (<b>Examples</b> → <b>Open in Python</b>)</p>
 <ol class="steps">
-<li><span>บรรทัด 67 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ กด Program to Device</span></li>
-<li><span>ถือบอร์ด (ระวังสาย USB) วาดวงในอากาศ 1 รอบ ดูไฟบนจอสลับ</span></li>
+<li><span>บรรทัด 67 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ<br>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) รอจนจอบอร์ดขึ้นหน้าจอ</span></li>
+<li><span>ถือบอร์ด (ระวังสาย USB)<br>วาดวงในอากาศ 1 รอบ ดูไฟบนจอสลับ</span></li>
 <li><span>เขย่าบอร์ด 5 วินาที ไฟต้อง <b>ไม่</b> สลับ</span></li>
 <li><span>วางนิ่ง 10 วินาที</span></li>
 </ol>
@@ -739,9 +741,9 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-eva-edge-ai/examples/s04_confidence_gate.py" target="_blank"><code>s04_confidence_gate.py</code></a> กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b> มุมขวาบนของกรอบโค้ด</span></li>
+<li><span>เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-eva-edge-ai/examples/s04_confidence_gate.py" target="_blank"><code>s04_confidence_gate.py</code></a> บน GitHub<br>กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b> มุมขวาบนของกรอบโค้ด</span></li>
 <li><span>ใน BENTO IDE กดแท็บ <b>Python</b> (ป้าย MICROPYTHON ขึ้น Editable)</span></li>
-<li><span>คลิกในตัวแก้โค้ด กด Ctrl+A (Mac ⌘A) แล้ว Ctrl+V (Mac ⌘V) วางทับทั้งไฟล์</span></li>
+<li><span>คลิกในตัวแก้โค้ด<br>กด Ctrl+A (Mac ⌘A)<br>กด Ctrl+V (Mac ⌘V) วางทับทั้งไฟล์</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้น <code># s04_confidence_gate.py</code> และไฟล์ยาว 223 บรรทัด</div>
 <div class="tip">ไฟล์นี้เป็นของคอร์ส ไม่มีใน Examples · วางโดยไม่กด Ctrl+A ก่อน โค้ดเก่าจะค้างปนอยู่ในไฟล์</div>
@@ -766,9 +768,9 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div>
 <p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-eva-edge-ai/examples/s04_confidence_gate.py" target="_blank"><code>s04_confidence_gate.py</code></a> วางลงแท็บ <b>Python</b> ตามหน้าก่อน (Copy raw file → Ctrl+A → Ctrl+V)</p>
 <ol class="steps">
-<li><span>บรรทัด 26 แก้ <code>DEVICE_ID</code> กด Program to Device แตะปุ่ม <b>Console</b> สีเขียวมุมขวาล่าง ดูรายชื่อโมเดลจริง ไม่ตรงให้แก้ <code>WANT</code> (บรรทัด 29–30)</span></li>
-<li><span>ทดสอบเหตุการณ์จริง 10 ครั้ง + ไม่ใช่เหตุการณ์ 10 ครั้ง (พูด ตบมือ เคาะโต๊ะ) จดช่อง "AI ตอบว่า"</span></li>
-<li><span>บรรทัด 31 ตั้ง <code>K, N = 1, 1</code> ส่งใหม่ แล้วทำซ้ำ</span></li>
+<li><span>บรรทัด 26 แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ<br>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)<br>แตะปุ่ม <b>Console</b> สีเขียวมุมขวาล่างของจอบอร์ด ดูรายชื่อโมเดลจริง<br>ถ้าไม่ตรง ให้แก้ <code>WANT</code> (บรรทัด 29–30) แล้วกด Program to Device อีกครั้ง</span></li>
+<li><span>ทดสอบเหตุการณ์จริง 10 ครั้ง จดช่อง "AI ตอบว่า" ทุกครั้ง<br>ทดสอบไม่ใช่เหตุการณ์ 10 ครั้ง (พูด ตบมือ เคาะโต๊ะ) จดช่องเดิม</span></li>
+<li><span>บรรทัด 31 ตั้ง <code>K, N = 1, 1</code><br>กด <b>Program to Device</b> อีกครั้ง<br>ทำซ้ำข้อ 2</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตารางครบด้วยเลขจริงจากบอร์ด และบอกได้ว่า "เตือนผิด" เปลี่ยนไปเท่าไรเมื่อเปลี่ยน K, N</div>
 </div>
@@ -831,10 +833,10 @@ def gate(history, enter_at, confirm_at):
 
 </div>
 <div>
-<p><b>เปิด</b> 1 แถวที่ใกล้หน้างานที่สุด</p>
+<p><b>เปิด</b> 1 แถวที่ใกล้หน้างานที่สุด ในแท็บที่ขึ้น <b>Connected</b> (<b>Examples</b> → <b>Open in Python</b>)</p>
 <ol class="steps">
 <li><span>หาตัวเลขในส่วน <code># ===== ตั้งค่า</code> ที่หน้างานของเราควรต่างไป</span></li>
-<li><span>แก้ แล้วทดสอบบนบอร์ด</span></li>
+<li><span>แก้ตัวเลขนั้น<br>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)<br>ทดสอบบนบอร์ดจริง</span></li>
 <li><span>หา <code>ai_payload()</code> แล้วจดทุกช่องที่ส่งออก (<code>m</code> <code>e</code> <code>seq</code> ...) ว่าคืออะไร</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> พฤติกรรมบนบอร์ดจริงเปลี่ยนตามที่แก้ มีเหตุผล 1 ประโยคที่อ้างหน้างานจริง และชี้ใน <code>ai_payload()</code> ได้ว่าไม่มีเสียงหรือค่าดิบในข้อความ</div>
@@ -855,8 +857,8 @@ def gate(history, enter_at, confirm_at):
 
 1. เลือกโมเดลที่ตรงกับหน้างาน (แก้ `WANT` คงไว้สองบรรทัด)
 2. "ไม่แน่ใจ" ที่หน้างานฉันต้องทำอะไร: เติม `action(verdict)` ใต้บรรทัด 110 คืน เงียบ / ให้คนไปดู / เตือน
-3. ไฟ LED 3 แบบ: เติม `show_leds()` ใต้บรรทัด 94 เรียกใต้บรรทัด 202 ดับไฟใต้บรรทัด 214 (เจ็ดจุดเรียงในใบงาน)
-4. ทดสอบ 20 ครั้ง แล้วเลือก K, N พร้อมคำนวณว่าช้าลงอย่างน้อยกี่ ms
+3. ไฟ LED 3 แบบ (แก้จากล่างขึ้นบน): ดับไฟใต้บรรทัด 214<br>เรียก `show_leds()` ใต้บรรทัด 202<br>เติมฟังก์ชัน `show_leds()` ใต้บรรทัด 94 (เจ็ดจุดเรียงในใบงาน)
+4. กด **Program to Device** แล้วทดสอบ 20 ครั้ง จากนั้นเลือก K, N พร้อมคำนวณว่าช้าลงอย่างน้อยกี่ ms
 5. หนึ่งบรรทัด: "สิ่งที่ออกจากบอร์ดคือ ___ สิ่งที่ไม่ออกคือ ___"
 
 **ผ่านเมื่อ:** ① ไฟบนบอร์ดจริงแสดง 3 คำตอบถูก ② ตาราง 20 ครั้งเป็นเลขจริง ③ K, N พร้อมเหตุผลและเวลาที่ช้าลง 1 ประโยค ④ บรรทัดความเป็นส่วนตัวตรงกับ `summary()`
@@ -894,11 +896,11 @@ def gate(history, enter_at, confirm_at):
 <div>
 <ol class="steps">
 <li><span>BENTO IDE กด <b>Disconnect</b> (พอร์ตหนึ่งใช้ได้ทีละหน้าเว็บ)</span></li>
-<li><span>เปิด <b>edgeai-store.tesaiot.dev</b> ใน Chrome → <b>Sign in with GitHub</b> มุมขวาบน (ต้องมีบัญชี)</span></li>
-<li><span>เสียบ<b>เฉพาะบอร์ดที่จะติดตั้ง</b> → <b>Connect a board</b> → เลือกพอร์ต KitProg3</span></li>
+<li><span>เปิด <b>edgeai-store.tesaiot.dev</b> ใน Chrome<br>กด <b>Sign in with GitHub</b> มุมขวาบน (ต้องมีบัญชี)</span></li>
+<li><span>เสียบ<b>เฉพาะบอร์ดที่จะติดตั้ง</b><br>กด <b>Connect a board</b><br>เลือกพอร์ต KitProg3</span></li>
 <li><span>แถบ SENSOR ทางซ้ายกด <b>IMU / motion</b></span></li>
-<li><span>การ์ด <b>Anomalous Vibration</b> กด <b>Deploy →</b> แล้วกด <b>Deploy</b> ในหน้าต่างยืนยัน</span></li>
-<li><span>รอราว 25 วินาทีจนขึ้น <b>Loaded onto the board</b> (บอร์ดรีสตาร์ทเอง) แล้วกลับไป Connect ใน IDE</span></li>
+<li><span>การ์ด <b>Anomalous Vibration</b> กด <b>Deploy →</b><br>กด <b>Deploy</b> ในหน้าต่างยืนยัน</span></li>
+<li><span>รอราว 25 วินาทีจนขึ้น <b>Loaded onto the board</b> (บอร์ดรีสตาร์ทเอง)<br>กด <b>Close</b> (ไม่ต้องกด reset)<br>กลับไป BENTO IDE กด <b>Connect</b> อีกครั้ง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> รันตัวอย่างใหม่แล้วจอขึ้นชื่อโมเดล ไม่ใช่ "ไม่พบโมเดล"</div>
 </div>
@@ -963,7 +965,7 @@ def gate(history, enter_at, confirm_at):
 
 ## สนามของฉัน: AI ช่วยภารกิจของฉันตรงไหน
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> เห็นว่าผล AI ในบอร์ดเข้าไปอยู่ในการตัดสินของหน้างานอย่างไร<br><b>ทำ:</b> ในตัวอย่างของกลุ่ม หา <code>on_ai_…()</code> ในแผง OUTLINE ถ้ามี อ่านว่าผล AI แบบไหนทำให้เตือน ถ้าไม่มี เขียนว่าโมเดลของวันนี้ช่วยภารกิจของฉันตรงไหน และประตูความมั่นใจควรตั้งเท่าไร<br><b>ผ่านเมื่อ:</b> คำอธิบาย 3 ประโยค เชื่อมผล AI กับภารกิจ และค่าความมั่นใจที่เลือก</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> เห็นว่าผล AI ในบอร์ดเข้าไปอยู่ในการตัดสินของหน้างานอย่างไร<br><b>ทำ:</b> 1) ใน IDE เปิดตัวอย่างของกลุ่ม (ตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a>) ด้วย <b>Open in Python</b> 2) ในแผง <b>OUTLINE</b> หา <code>on_ai_…()</code> 3) ถ้ามี อ่านว่าผล AI แบบไหนทำให้เตือน 4) ถ้าไม่มี เขียนว่าโมเดลของวันนี้ช่วยภารกิจของฉันตรงไหน และประตูความมั่นใจควรตั้งเท่าไร<br><b>ผ่านเมื่อ:</b> คำอธิบาย 3 ประโยค เชื่อมผล AI กับภารกิจ และค่าความมั่นใจที่เลือก</div>
 
 <div class="duo"><figure><img src="img/course/myscene-s04-code.webp" alt="on_ai_pump_advisory ใน OUTLINE และเงื่อนไขผล AI" style="max-height:235px"></figure><figure><img src="img/course/myscene-s04-mission.webp" alt="ภารกิจ AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง" style="max-height:235px"></figure></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Scene 0.6.9 ฟาร์มผัก · ซ้าย ① ฟังก์ชันใน OUTLINE ② ผล AI ที่ทำให้เตือน · ขวา ① ภารกิจที่ฟังก์ชันนี้ตอบ</div>
