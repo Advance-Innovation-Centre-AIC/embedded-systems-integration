@@ -12,6 +12,12 @@ PREFIX = "tiny/"
 #   ปิดภายใน 10 วินาทีหลังน้ำถึง 80 % และน้ำต้องไม่ถึง 100 % (ใช้ >= ไม่ใช้ == เพราะค่าอาจกระโดดข้าม 80)
 # รันบน BENTO Emulator หรือ Eva Kit · SCENE_IP ว่าง = SIM (ถังจำลองในบอร์ด)
 # ต่อ Scene บนเครื่องเดียวกัน: วาง 5 บรรทัดจากแผง "ต่อบอร์ด" ของ Scene ทับ 5 บรรทัดบนสุดของไฟล์
+BROKER_USER = ""   # ว่าง = ไม่ล็อกอิน (Scene) / empty = no login
+BROKER_PASS = ""   # BENTO Edge Broker: ใส่ username กับรหัสจากบัตร
+# BENTO Edge Broker ต้องล็อกอิน: ใส่ BROKER_USER และ BROKER_PASS เอง
+# รหัสผ่านอยู่บนบัตรของคุณ อย่าส่งโค้ดที่ใส่รหัสแล้วให้ใคร
+# Edge Broker needs a login: type BROKER_USER and BROKER_PASS. The
+# password is on your card. Never share code that holds it.
 # โปรเจกต์แรก: ถัง T-1 กับปั๊ม P-1 (first project: tank T-1, pump P-1)
 # เกจระดับน้ำ ปุ่มเปิด/ปิดปั๊ม ไฟสถานะปั๊ม ป้าย SIM/LIVE
 # ไม่มี Modbus ในโปรเจกต์นี้: PLC_HOST, PLC_PORT ไม่ได้ใช้
@@ -22,6 +28,14 @@ try:
     import mqtt
 except ImportError:          # บอร์ดนี้ไม่มี MQTT: ค่าจำลองตลอด
     mqtt = None
+
+def broker_connect(link_id):
+    if BROKER_USER:
+        link = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id,
+                            username=BROKER_USER, password=BROKER_PASS)
+    else:
+        link = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)
+    return link
 if not BROKER:  # SCENE_IP ว่าง: ไม่ต่อ (IP ที่ไม่มีอยู่ทำบอร์ดค้าง)
     print("ตั้งค่า SCENE_IP ก่อน / Set SCENE_IP first")
 
@@ -84,7 +98,7 @@ def link():
         # paired with Scene: the board logs in as itself
         paired = hasattr(mqtt, "paired") and mqtt.paired()
         link_id = None if paired else CLIENT
-        L["link"] = (mqtt.connect(tls=True) if type(paired) is dict and paired.get("tls_port") else mqtt.connect(BROKER, BROKER_PORT, client_id=link_id))
+        L["link"] = (mqtt.connect(tls=True) if type(paired) is dict and paired.get("tls_port") else broker_connect(link_id))
         if L["link"]:
             if L["lost"]:    # ต่อใหม่ได้: subscribe ใหม่ทุกครั้งด้านล่าง
                 L["lost"] = False
