@@ -334,12 +334,14 @@ Embedded Systems Integration · คาบ 12 / 15
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 · ① กล่อง 5 บรรทัด ② บรรทัด WebSocket ใต้กล่อง · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
 </div>
 <div>
+<p><b>ก่อนเริ่ม</b> เปิดโปรแกรม <b>BENTO Scene</b> บนโน้ตบุ๊กค้างไว้</p>
 <ol class="steps">
-<li><span>แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> อ่าน <code>BROKER_PORT</code> ในกล่อง 5 บรรทัด ①</span></li>
+<li><span>มองแผง <b>ต่อบอร์ด</b> ทางซ้ายของ Scene ถ้าแถว <b>▸ วิธีต่อบอร์ดใหม่</b> พับอยู่ ให้กดชื่อแถวเพื่อเปิด<br>อ่านบรรทัด <code>BROKER_PORT</code> ในกล่อง 5 บรรทัด ①</span></li>
 <li><span>เลื่อนแผงลงใต้กล่องโค้ด 5 บรรทัด อ่านบรรทัด <b>WebSocket:</b> ②</span></li>
 <li><span>ดูแถบล่างสุดซ้ายของหน้าต่าง ช่อง <b>อุปกรณ์</b> กับ <b>เว็บ</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> พอร์ต WebSocket ลบพอร์ต MQTT ได้ 6200 เสมอ (ในภาพ 6383 → 12583) · ช่อง <b>เว็บ</b> นับเบราว์เซอร์ที่ต่อ กิจกรรม 2 แอปเราจะทำให้เลขนี้เพิ่ม 1</div>
+<div class="tip">เลขพอร์ตของเครื่องคุณไม่ตรงกับในภาพ เป็นเรื่องปกติ ให้ใช้เลขที่เห็นบนจอของตัวเอง</div>
 </div>
 </div>
 
@@ -373,13 +375,15 @@ Embedded Systems Integration · คาบ 12 / 15
 <div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส ขนาดมือถือ · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
+<p><b>ก่อนเริ่ม</b> ทำขั้น <b>เปิด</b> ของกิจกรรม 1 ให้เสร็จ: <code>python3 -m http.server 8000</code> ต้องรันค้างในโฟลเดอร์ <code>my-app</code></p>
 <ol class="steps">
-<li><span>เปิด <code>http://localhost:8000/?mode=demo</code> อ่านป้ายใต้ชื่อแอป: <b>ทดลอง · ข้อมูลปลอม ไม่ได้ต่อบอร์ด</b></span></li>
-<li><span>ปิด Scene แล้วเปลี่ยนเป็น <code>?mode=scene</code> โหลดใหม่</span></li>
+<li><span>เปิด Chrome พิมพ์ <code>http://localhost:8000/?mode=demo</code> ในช่องที่อยู่<br>อ่านป้ายใต้ชื่อแอป: <b>ทดลอง · ข้อมูลปลอม ไม่ได้ต่อบอร์ด</b></span></li>
+<li><span>ปิดโปรแกรม Scene<br>ในช่องที่อยู่ของ Chrome เปลี่ยน <code>mode=demo</code> เป็น <code>mode=scene</code> แล้วกดโหลดใหม่</span></li>
 <li><span>ดูป้ายบนหัวแอป และการ์ดค่าที่วัด</span></li>
-<li><span>เปิด Scene แล้วโหลดใหม่อีกครั้ง</span></li>
+<li><span>เปิดโปรแกรม Scene กลับมา<br>กลับไปที่แท็บของแอป แล้วกดโหลดใหม่</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ไม่มี Scene: ป้ายส้ม "หลุด กำลังต่อใหม่..." และการ์ดขึ้น "ยังไม่มีข้อมูล" <b>ไม่ใช่ 0</b> · มี Scene และพอร์ตใน <code>url</code> ของ <code>scene</code> ตรงแล้ว (กิจกรรม 2 ข้อ 1): ป้ายเป็น "ต่อแล้ว"</div>
+<div class="tip">เปิด Scene แล้วป้ายยังเป็น "หลุด กำลังต่อใหม่..." แปลว่าพอร์ตใน <code>url</code> ยังเป็นค่าเดิมของแม่แบบ (<code>app.js</code> บรรทัด 54) ให้แก้ตามกิจกรรม 2 ข้อ 1</div>
 </div>
 </div>
 
@@ -416,13 +420,15 @@ Embedded Systems Integration · คาบ 12 / 15
 <div class="credit">ภาพจากแม่แบบ Mobile App (เลข 1 ตรงกับขั้นที่ 1) และ BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 3</div>
 </div>
 <div>
+<p><b>ก่อนเริ่ม</b> เปิดแอป <code>?mode=scene</code> ค้างไว้บนโน้ตบุ๊กที่รัน Scene และให้ Eva Kit ส่ง telemetry อยู่ (ตามกิจกรรม 2)</p>
 <ol class="steps">
 <li><span>เลื่อนลงท้ายแอป อ่านบรรทัด <b>ฟัง … สั่งที่ …</b></span></li>
-<li><span>Scene เปิดสวิตช์ <b>แผงช่าง</b> แล้วในแผง <b>ข้อความ MQTT</b> คลิกแถว telemetry ของ Eva Kit</span></li>
+<li><span>ใน Scene เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน<br>ในแผง <b>ข้อความ MQTT</b> คลิกแถว telemetry ของ Eva Kit</span></li>
 <li><span>เทียบหัวข้อทีละตัวอักษร: คำนำหน้า <code>dev/</code> ชื่อบอร์ด</span></li>
 <li><span>หาคีย์ใน JSON ที่ตรงกับ <code>VALUE_KEY</code></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ตรงทุกตัวอักษร ค่าจึงขึ้นจอ · ต่างแม้ตัวเดียว แอปเงียบ ไม่มีใครเตือน</div>
+<div class="tip">ไม่เห็นแผง <b>ข้อความ MQTT</b> แปลว่ายังไม่ได้เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน</div>
 </div>
 </div>
 
@@ -483,12 +489,13 @@ Embedded Systems Integration · คาบ 12 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>Scene กด <b>เปลี่ยนระบบ</b> เลือก <b>ถังน้ำเล็ก</b> เปิดสวิตช์ <b>แผงช่าง</b> กด <b>×10</b></span></li>
-<li><span>แผง <b>เหตุขัดข้อง</b> แถว <b>เซนเซอร์หยุดส่ง</b> เปลี่ยนช่องเลือกจาก <code>sim</code> เป็น <b>ถังน้ำ</b> แล้วกด <b>หยุดส่งข้อมูล</b></span></li>
+<li><span>ใน Scene กด <b>เปลี่ยนระบบ</b> แล้วเลือก <b>ถังน้ำเล็ก</b><br>เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน<br>กด <b>×10</b></span></li>
+<li><span>แผง <b>เหตุขัดข้อง</b> แถว <b>เซนเซอร์หยุดส่ง</b> กดกล่องเลือกอุปกรณ์ (ตอนนี้เป็น <code>sim</code>) แล้วเลือก <b>tank</b><br>กด <b>หยุดส่งข้อมูล</b> ท้ายแถวเดียวกัน</span></li>
 <li><span>แผง <b>ข้อความ MQTT</b> ดูเวลาของแถว <code>tiny/tank</code> ปกติมาทุก 2 วินาที เงียบเกิน 3 รอบ (6 วินาที) คือเงียบจริง</span></li>
-<li><span>กด <b>รีเซ็ตระบบ</b></span></li>
+<li><span>กด <b>รีเซ็ตระบบ</b> ที่มุมขวาบนของแผง <b>เหตุขัดข้อง</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ไม่มีป้ายไหนบอกว่าเงียบ · กิจกรรม 2 ถอดสาย Eva Kit แล้วแอปต้องขึ้น "ขาดการติดต่อ" ภายใน <code>STALE_S</code></div>
+<div class="see"><b>ควรเห็น</b> ไม่มีป้ายไหนบอกว่าเงียบ · กิจกรรม 2 ถอดสาย Eva Kit แล้วแอปต้องขึ้น "ขาดการติดต่อ" ภายใน <code>STALE_S</code> และหลังรีเซ็ต แถว <code>tiny/tank</code> กลับมา</div>
+<div class="tip">ไม่เห็นแผง <b>ข้อความ MQTT</b> หรือ <b>เหตุขัดข้อง</b> แปลว่ายังไม่ได้เปิดสวิตช์ <b>แผงช่าง</b></div>
 </div>
 </div>
 
@@ -523,12 +530,13 @@ Embedded Systems Integration · คาบ 12 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a> กด <b>Open in Python</b> (ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b>) แล้วกด <b>▶ Run on Emulator</b> · เดโมรัน 30 วินาที</span></li>
-<li><span>คลิก <b>เปิดพัดลม</b> อ่านกล่องยืนยันทางขวา: <b>ยืนยัน เปิด · พัดลมจะเริ่มหมุนทันที</b></span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a> แล้วกด <b>Open in Python</b><br>ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b><br>กด <b>▶ Run on Emulator</b> (เดโมรัน 30 วินาที)</span></li>
+<li><span>คลิก <b>เปิดพัดลม</b> บนจอจำลอง<br>อ่านกล่องยืนยันทางขวา: <b>ยืนยัน เปิด · พัดลมจะเริ่มหมุนทันที</b></span></li>
 <li><span>คลิก <b>ปิดพัดลม</b> กล่องเปลี่ยนเป็น <b>ยืนยัน ปิด</b> แต่บรรทัด <b>ตอนนี้: พัดลมปิดอยู่</b> ยังไม่เปลี่ยน</span></li>
-<li><span>ปุ่ม <b>ตกลง</b> ในกล่องคือจุดเดียวที่สั่งจริง · บน BENTO Emulator ตอนนี้ปุ่มนี้ยังไม่ส่งเหตุการณ์ให้โค้ด บรรทัด ตอนนี้ จึงไม่เปลี่ยน ให้อ่านในโค้ดว่ากิ่ง <code>mb.id()</code> เปลี่ยนบรรทัดนี้อย่างไร</span></li>
+<li><span>ปุ่ม <b>ตกลง</b> ในกล่องคือจุดเดียวที่สั่งจริง (บน BENTO Emulator ตอนนี้ปุ่มนี้ยังไม่ส่งเหตุการณ์ให้โค้ด บรรทัด ตอนนี้ จึงไม่เปลี่ยน)<br>อ่านในโค้ดว่ากิ่ง <code>mb.id()</code> เปลี่ยนบรรทัดนี้อย่างไร</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> คลิกปุ่มซ้ายกี่ครั้งก็แค่เปลี่ยนข้อความในกล่อง ยังไม่สั่งอะไร · แม่แบบแอปของเราใช้หน้าต่างยืนยันแบบเดียวกันก่อนส่งรับทราบ</div>
+<div class="tip">เดโมหยุดเองหลัง 30 วินาที ถ้าจอนิ่งแล้วปุ่มไม่ตอบ ให้กด <b>▶ Run on Emulator</b> ใหม่</div>
 </div>
 </div>
 
@@ -588,12 +596,12 @@ Embedded Systems Integration · คาบ 12 / 15
 <div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส ขนาดมือถือ · เลขในภาพตรงกับขั้นทางขวา (ขั้น 2–3 ไม่มีในภาพ)</div>
 </div>
 <div>
-<p><b>เปิด</b> คัดลอก <code>app-template</code> เป็น <code>my-app</code> · ในโฟลเดอร์นั้นรัน <code>python3 -m http.server 8000</code></p>
+<p><b>เปิด</b> ก. คัดลอก <code>app-template</code> เปลี่ยนชื่อสำเนาเป็น <code>my-app</code> ข. เปิด Terminal (Windows: Command Prompt) ในโฟลเดอร์นั้น ค. รัน <code>python3 -m http.server 8000</code> ค้างไว้</p>
 <ol class="steps">
-<li><span>เปิด <code>http://localhost:8000/?mode=demo</code> ใน Chrome</span></li>
-<li><span>F12 (Mac: ⌘+⌥+I) → ปุ่มรูปมือถือ เลือกขนาดมือถือ</span></li>
-<li><span>แก้ <code>CONFIG</code>: <code>TITLE</code> <code>PREFIX</code> <code>DEVICE</code> <code>VALUE_KEY</code> <code>VALUE_TH</code> <code>UNIT</code> แล้วเลือก <code>THEME</code> <code>VISUAL</code></span></li>
-<li><span>โหลดใหม่ ดูชื่อ หน่วย และบรรทัดท้ายหน้า</span></li>
+<li><span>เปิด Chrome พิมพ์ <code>http://localhost:8000/?mode=demo</code> ในช่องที่อยู่</span></li>
+<li><span>กด F12 (Mac: ⌘+⌥+I)<br>กดปุ่มรูปมือถือ (<b>Toggle device toolbar</b>) แล้วเลือกขนาดมือถือ</span></li>
+<li><span>เปิดไฟล์ <code>app.js</code> ใน <code>my-app</code> ด้วยโปรแกรมแก้ไขข้อความ<br>แก้ <code>CONFIG</code> ให้ตรงไฟล์ Eva Kit ของคาบ 11: <code>TITLE</code> <code>PREFIX</code> <code>DEVICE</code> <code>VALUE_KEY</code> <code>VALUE_TH</code> <code>UNIT</code><br>เลือก <code>THEME</code> <code>VISUAL</code> แล้วบันทึกไฟล์</span></li>
+<li><span>กดโหลดหน้าใหม่ ดูชื่อ หน่วย และบรรทัดท้ายหน้า</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ขนาดมือถือแสดงชื่อและหน่วยของหน้างานตัวเอง ป้าย "โหมดทดลอง" ขึ้น และบรรทัดท้ายหน้าตรงกับตารางใน dt-4</div>
 </div>
@@ -654,16 +662,16 @@ const CONFIG = {
 </div>
 <div>
 <ol class="steps">
-<li><span><code>app.js</code> บรรทัด 54 แก้ <code>url</code> ของ <code>scene</code> เป็นบรรทัด <b>WebSocket:</b> จากแผงต่อบอร์ด เช่น <code>ws://127.0.0.1:38801/mqtt</code></span></li>
-<li><span>Eva Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank"><code>s11_eva_field_node.py</code></a> จนขึ้น LIVE</span></li>
-<li><span>เปิด <code>?mode=scene</code> <b>บนโน้ตบุ๊กที่รัน Scene</b> · หมุนลูกบิด · ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b></span></li>
-<li><span>ดูแถบล่างสุดของ Scene ช่อง <b>เว็บ</b></span></li>
+<li><span>เปิด <code>app.js</code> ไปที่บรรทัด 54 (<code>scene: { … url: … }</code>)<br>แก้ <code>url</code> เป็นบรรทัด <b>WebSocket:</b> จากแผง <b>ต่อบอร์ด</b> (หน้า "ลองเล่น: อ่านพอร์ต WebSocket") เช่น <code>ws://127.0.0.1:38801/mqtt</code> แล้วบันทึกไฟล์</span></li>
+<li><span>ให้ Eva Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank"><code>s11_eva_field_node.py</code></a> จนขึ้น LIVE (ตามกิจกรรม 2 คาบ 11: Program to Device แล้วป้ายเปลี่ยนจาก SIM เป็น LIVE)</span></li>
+<li><span>ดูเลขในช่อง <b>เว็บ</b> ที่แถบล่างสุดของ Scene จดไว้<br>เปิด <code>http://localhost:8000/?mode=scene</code> <b>บนโน้ตบุ๊กที่รัน Scene</b><br>หมุนลูกบิดบน Eva Kit ดูป้ายหัวแอปเป็น <b>ต่อแล้ว</b> และป้าย <b>ส่งต่อให้ reTerminal: เปิด</b></span></li>
+<li><span>ดูช่อง <b>เว็บ</b> และ <b>อุปกรณ์</b> ที่แถบล่างสุดของ Scene อีกครั้ง เทียบกับเลขที่จดไว้</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตัวเลขตรงกับจอ Eva Kit ภายใน 5 วินาที · ถอดสาย Eva Kit แล้วขึ้น "ขาดการติดต่อ" ภายใน <code>STALE_S</code> · ช่อง เว็บ และ อุปกรณ์ เพิ่มขึ้น 1</div>
 </div>
 </div>
 
-<div class="tip">① ต่อไม่ได้: ลืม +6200 หรือ <code>/mqtt</code> ② เปิดหน้าแอปจาก <code>http://localhost:8000</code> บนเครื่องที่รัน Scene เท่านั้น (Scene รับหน้าเว็บจากเครื่องนี้ทุกพอร์ต) ③ ต่อได้แต่ไม่มีค่า: เทียบบรรทัดท้ายแอปกับแผงข้อความ MQTT</div>
+<div class="tip">① ต่อไม่ได้: ลืม +6200 หรือ <code>/mqtt</code> ② เปิดหน้าแอปจาก <code>http://localhost:8000</code> บนเครื่องที่รัน Scene เท่านั้น (Scene รับหน้าเว็บจากเครื่องนี้ทุกพอร์ต) ③ ต่อได้แต่ไม่มีค่า: เทียบบรรทัดท้ายแอปกับแผงข้อความ MQTT ④ ชื่อ reTerminal ไม่ใช่ <code>ret-07</code>: เติม <code>&amp;ret=&lt;ชื่อที่จับคู่&gt;</code> ท้ายที่อยู่หน้าแอป</div>
 
 ---
 
@@ -679,12 +687,12 @@ const CONFIG = {
 </div>
 <div>
 <ol class="steps">
-<li><span>หมุนลูกบิดจนอันตราย แถบแดงบนแอปขึ้น</span></li>
-<li><span><b>รับทราบเตือน</b> → หน้าต่างยืนยันขึ้น <code>ส่ง "รับทราบเตือน" ไปที่ eva-07?</code> พร้อมหัวข้อและข้อมูล → <b>OK</b> · ใต้ปุ่มขึ้น "บอร์ดรับแล้ว คำสั่ง #n" จอ Eva Kit ขึ้น "รับทราบแล้ว"</span></li>
-<li><span>แผงข้อความ MQTT: แถว <code>…/cmd</code> แล้ว <code>…/ack</code> ที่ <code>id</code> ตรงกัน</span></li>
-<li><span>ปิด Eva Kit แล้วกดอีกครั้ง · เติมตาราง <b>ทุก topic ทุกคำสั่ง</b> เป็นคอมเมนต์ <code>//</code> ใต้บรรทัด 21 ของ <code>app.js</code></span></li>
+<li><span>หมุนลูกบิดบน Eva Kit จนอันตราย (85 ขึ้นไป) แถบแดงบนแอปขึ้น</span></li>
+<li><span>กดปุ่ม <b>รับทราบเตือน</b> ในแอป<br>อ่านหน้าต่างยืนยัน <code>ส่ง "รับทราบเตือน" ไปที่ eva-07?</code> พร้อมหัวข้อและข้อมูล แล้วกด <b>OK</b><br>ดูใต้ปุ่ม ขึ้น "บอร์ดรับแล้ว คำสั่ง #n" และจอ Eva Kit ขึ้น "รับทราบแล้ว"</span></li>
+<li><span>ใน Scene เปิดสวิตช์ <b>แผงช่าง</b> (ถ้ายังไม่เปิด)<br>แผง <b>ข้อความ MQTT</b> ดูแถว <code>…/cmd</code> แล้ว <code>…/ack</code> ที่ <code>id</code> ตรงกัน</span></li>
+<li><span>ถอดสาย Eva Kit แล้วกด <b>รับทราบเตือน</b> อีกครั้ง กด <b>OK</b><br>เปิด <code>app.js</code> คลิกท้ายบรรทัด 21 (<code>//   - ...</code>) กด Enter แล้วเติมตาราง <b>ทุก topic ทุกคำสั่ง</b> ทีละบรรทัด ขึ้นต้นด้วย <code>//</code></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ยืนยัน → ส่ง → <code>ack</code> ครบหนึ่งรอบ · บอร์ดปิดแล้วแอปไม่บอกว่าสำเร็จ · อธิบายตารางให้โค้ชฟังได้โดยไม่ต้องอ่าน</div>
+<div class="see"><b>ผ่านเมื่อ</b> ยืนยัน → ส่ง → <code>ack</code> ครบหนึ่งรอบ · บอร์ดปิดแล้วใต้ปุ่มขึ้น "ไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ" แอปไม่บอกว่าสำเร็จ · อธิบายตารางให้โค้ชฟังได้โดยไม่ต้องอ่าน</div>
 </div>
 </div>
 
@@ -742,8 +750,8 @@ clearTimeout(S.pending.timer);
 <ol class="steps">
 <li><span>เลือก 1 อย่างจากการบ้าน "ผู้จัดการอยากรู้ 3 อย่าง" เช่น <code>SCENE_TOPICS</code> นับครั้งที่อันตราย เวลารอรับทราบนานสุด CSV</span></li>
 <li><span>ใช้ AI ช่วยได้ วาง <code>CONFIG</code> กับตารางหัวข้อให้ก่อน อ่านทุกบรรทัด</span></li>
-<li><span>โหลดใหม่ F12 › Console ต้องไม่มีข้อความสีแดง → ทดสอบ demo และ scene</span></li>
-<li><span>Chrome › <b>ติดตั้ง</b> เป็นแอป · เขียนบันทึกการใช้ AI ทับบรรทัด 21 (<code>//   - ...</code>)</span></li>
+<li><span>กดโหลดแอปใหม่ เปิด F12 › Console ต้องไม่มีข้อความสีแดง<br>ทดสอบในโหมด demo แล้วทดสอบในโหมด scene</span></li>
+<li><span>เขียนบันทึกการใช้ AI ทับบรรทัด 21 (<code>//   - ...</code>) ของ <code>app.js</code><br>ใน Chrome เลือก <b>ติดตั้ง</b> เป็นแอป</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> สิ่งที่เพิ่มทำงานกับค่าจริงจาก Eva Kit · เปิดจากไอคอนได้ · โค้ชชี้บรรทัดที่ AI ช่วยเขียน 1 บรรทัด แล้วอธิบายได้</div>
 </div>
@@ -779,36 +787,55 @@ clearTimeout(S.pending.timer);
 </div>
 <div>
 <ol class="steps">
-<li><span><b>ตั้งค่า</b> › การเชื่อมต่อ › <b>โบรกเกอร์ภายนอก</b> เปิดสวิตช์ <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b> ① จดรหัสกลุ่ม ③</span></li>
-<li><span>จดชื่อและพอร์ต wss ในช่อง <b>โบรกเกอร์สาธารณะ</b> · บรรทัด <code>bridge: {</code> ใน <code>app.js</code>: <code>url</code> = <code>"wss://broker.emqx.io:8084/mqtt"</code> · <code>root</code> = <code>"bento/&lt;รหัสกลุ่ม&gt;/"</code></span></li>
-<li><span>มือถือ Wi-Fi วงเดียวกับโน้ตบุ๊ก เปิด <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=bridge</code> (IP = <code>SCENE_IP</code> ของคาบ 11)</span></li>
+<li><span>ใน Scene เปิด <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>โบรกเกอร์ภายนอก</b><br>เปิดสวิตช์ <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b> ①<br>จด <b>รหัสกลุ่ม</b> ③ (ขึ้นตั้งแต่สวิตช์ยังปิด)</span></li>
+<li><span>จดชื่อและพอร์ต wss ในช่อง <b>โบรกเกอร์สาธารณะ</b> ②<br>ใน <code>app.js</code> หาบรรทัด <code>bridge: {</code> (บรรทัด 57) ตั้ง <code>url</code> = <code>"wss://broker.emqx.io:8084/mqtt"</code><br>ตั้ง <code>root</code> = <code>"bento/&lt;รหัสกลุ่ม&gt;/"</code> แล้วบันทึกไฟล์</span></li>
+<li><span>ต่อมือถือเข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก<br>เปิดเบราว์เซอร์มือถือ พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=bridge</code> (IP คือเลขช่อง <b>IP เครื่องนี้</b> ในแผง <b>ต่อบอร์ด</b> ของ Scene เลขเดียวกับ <code>SCENE_IP</code> ของคาบ 11)</span></li>
 <li><span>มือถือ<b>อ่านอย่างเดียว</b> สะพานไม่ส่งคำสั่งจากข้างนอกถึงบอร์ด กดรับทราบและดูคำตอบที่แอปบนโน้ตบุ๊ก</span></li>
 </ol>
+<div class="see"><b>ควรเห็น</b> ป้ายหัวแอปบนมือถือขึ้น "ต่อแล้ว · สะพาน Scene → broker สาธารณะ" และค่าจาก Eva Kit ขึ้นตามจอ ถ้าไม่มีค่า หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code></div>
 <div class="warn"><b>รหัสกลุ่มไม่ใช่รหัสผ่าน</b> TLS กันแค่ทางระหว่าง Scene กับ broker · ใช้กับข้อมูลฝึกเท่านั้น</div>
 </div>
 </div>
 
 ---
 
-## งานรวม ทาง B: โบรกเกอร์ห้องเรียน broker.bentoedge.com
+## งานรวม ทาง B (1/2): ตั้งแอปให้ต่อโบรกเกอร์ห้องเรียน
+
+<div class="play">
+<div>
+<div class="see"><b>ควรเห็น</b> เมื่อจบ 3 ขั้น ป้ายหัวแอปเป็น <b>ต่อแล้ว · โบรกเกอร์ห้องเรียน</b> และการ์ดค่ายังขึ้น "ยังไม่มีข้อมูล" (ยังไม่มีบอร์ดส่ง ไม่ใช่ 0)</div>
+<div class="tip">① ป้ายขึ้น "ตั้ง CLASS_USER ใน app.js ให้ครบ": <code>CLASS_USER</code> ยังเป็นตัวยึด แก้เป็นชื่อผู้ใช้พิมพ์เล็ก แล้วโหลดหน้าใหม่ ② ขึ้น auth หรือ password ผิด: หยุด อย่าลองวน ตรวจรหัสผ่านบนบัตร ถ้าบัตรหาย กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่ /me (รหัสใหม่แสดงครั้งเดียว รหัสเดิมใช้ไม่ได้ทันที)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิด <b>broker.bentoedge.com/me</b> ดูชื่อผู้ใช้ของตัวเอง (รหัสผ่านอยู่บนบัตร ไม่เขียนลงไฟล์)</span></li>
+<li><span>เปิด <code>app.js</code> ตั้ง <code>CLASS_USER</code> = <code>"&lt;ชื่อผู้ใช้&gt;"</code> (พิมพ์เล็กทั้งหมด) แล้วบันทึกไฟล์</span></li>
+<li><span>เปิด <code>http://localhost:8000/</code> ใน Chrome<br>พิมพ์รหัสผ่านในช่องของแอป ถ้า Chrome ถามบันทึกรหัสผ่าน กด <b>ไม่</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## งานรวม ทาง B (2/2): แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ
 
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s11-pathb-ide.webp" alt="BENTO IDE เลข 1 ที่บรรทัดตั้งค่าหัวไฟล์ เลข 2 ที่ปุ่ม Run on Emulator ป้าย LIVE และบรรทัดใน TERMINAL" style="max-height:300px"></div>
 <div class="credit">เลข 1 ที่บรรทัด <code>USE_CLASS_BROKER = True</code> เลข 2 ที่ปุ่ม Run on Emulator · ชื่อผู้ใช้ในภาพเป็นบัญชีตัวอย่าง</div>
+<div class="see"><b>ควรเห็น</b> แถบแดงขึ้น กดรับทราบแล้วแอปขึ้น "บอร์ดรับแล้ว" · ใช้บอร์ดจริงแทน MQTT Explorer ได้ถ้าส่งเข้า <code>bento/&lt;ชื่อผู้ใช้&gt;/…</code> ตามเดียวกัน</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>ชื่อผู้ใช้จาก <b>broker.bentoedge.com/me</b> รหัสผ่านบนบัตร · <code>app.js</code>: <code>CLASS_USER</code> = <code>"&lt;ชื่อผู้ใช้&gt;"</code> แล้วเปิด <code>http://localhost:8000/</code> พิมพ์รหัสผ่านในช่องของแอป</span></li>
-<li><span>ป้ายหัวแอปต้องขึ้น <b>ต่อแล้ว · โบรกเกอร์ห้องเรียน</b> · แทนบอร์ดด้วย MQTT Explorer (Port <code>8886</code> + Encryption) subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code></span></li>
-<li><span>Publish ไปหัวข้อท้ายหน้าแอป <code>.../elder/dev/eva-07/telemetry</code> เช่น <code>{"dev":"eva-07","seq":2,"level":92,"lvl":2,"alarms":["value_high"]}</code> (ไม่ติ๊ก retain)</span></li>
-<li><span>กด <b>รับทราบเตือน</b> แล้วตอบที่ <code>.../ack</code> ด้วย <code>{"id":1,"ok":1,"why":"acked"}</code> · มือถือ Wi-Fi วงเดียวกัน เปิด <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code> พิมพ์รหัสผ่านอีกครั้ง</span></li>
+<li><span>เปิด MQTT Explorer สร้างการเชื่อมต่อใหม่: Host <code>broker.bentoedge.com</code> Port <code>8886</code> Username และ Password ของตัวเอง เปิด Encryption (tls)<br>กด Connect แล้ว subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code></span></li>
+<li><span>Publish ไปหัวข้อท้ายหน้าแอป <code>.../elder/dev/eva-07/telemetry</code> เช่น <code>{"dev":"eva-07","seq":2,"level":92,"lvl":2,"alarms":["value_high"]}</code> (ไม่ติ๊ก retain) แถบแดงต้องขึ้น</span></li>
+<li><span>กด <b>รับทราบเตือน</b> ในแอป กด <b>OK</b> ดูแถว <code>.../cmd</code> ใน MQTT Explorer<br>Publish ตอบที่ <code>.../ack</code> ด้วย <code>{"id":1,"ok":1,"why":"acked"}</code> (<code>id</code> ตรงกับใน <code>cmd</code>)</span></li>
+<li><span>ต่อมือถือเข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก<br>เปิดเบราว์เซอร์มือถือ พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code> แล้วพิมพ์รหัสผ่านในช่องของแอปอีกครั้ง</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> แถบแดงขึ้น กดรับทราบแล้วแอปขึ้น "บอร์ดรับแล้ว" · ใช้บอร์ดจริงแทน MQTT Explorer ได้ถ้าส่งเข้า <code>bento/&lt;ชื่อผู้ใช้&gt;/…</code> ตามเดียวกัน</div>
 </div>
 </div>
 
-<div class="tip">① ป้ายขึ้น "ตั้ง CLASS_USER ใน app.js ให้ครบ": ยังเป็นตัวยึด แก้เป็นชื่อผู้ใช้พิมพ์เล็ก ② auth หรือ password ผิด: หยุด อย่าลองวน ตรวจรหัสผ่านบนบัตร ③ ส่งแล้วแอปเงียบ: หัวข้อต้องตรงทุกตัวอักษร ④ ทาง A ไม่มีค่า: หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code></div>
+<div class="tip">① ส่งแล้วแอปเงียบ: หัวข้อต้องตรงทุกตัวอักษรกับบรรทัดท้ายหน้าแอป และขึ้นต้น <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> ② กดรับทราบแล้ว "ไม่มีคำตอบ": ยังไม่ได้ Publish ack ที่ <code>.../ack</code> ภายใน 5 วินาที กดใหม่แล้วตอบเร็วขึ้น ③ ทาง A ไม่มีค่า: หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code></div>
 
 ---
 
@@ -837,7 +864,7 @@ clearTimeout(S.pending.timer);
 
 ## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> แอปมือถือต่อโบรกเกอร์ห้องเรียนผ่าน wss (หน้าเว็บต้องเข้ารหัส ใช้พอร์ต <code>1884</code> ไม่ได้)<br><b>ทำ:</b> ใน <code>app.js</code> ตั้ง <code>CLASS_USER</code> เป็น <code>&lt;ชื่อผู้ใช้&gt;</code> (พิมพ์เล็กทั้งหมด) และ แอปเริ่มที่โหมด <code>class</code> อยู่แล้ว (<code>USE_CLASS_BROKER: true</code>) เตรียมชื่อผู้ใช้จาก <b>broker.bentoedge.com/me</b> กับรหัสผ่านบนบัตรก่อน แอปถามรหัสผ่านในช่องที่ไม่โชว์ตัวอักษร ไม่เขียนลงไฟล์ topic ของแอปขึ้นต้น <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> (บรรทัด topic ท้ายหน้าแอปบอกเต็ม เช่น <code>bento/&lt;ชื่อผู้ใช้&gt;/elder/dev/eva-07/telemetry</code>) ให้ตัวส่ง (MQTT Explorer) ส่ง JSON ไปที่ topic นั้น เช่น <code>{"dev":"eva-07","seq":1,"level":50,"lvl":0}</code> ถ้า Chrome ถามบันทึกรหัสผ่าน กด <b>ไม่</b> <b>ห้าม commit รหัสผ่านลง repo หรือหน้าที่แชร์</b><br><b>ผ่านเมื่อ:</b> ป้ายหัวแอปขึ้น <code>ต่อแล้ว · โบรกเกอร์ห้องเรียน</code> และเห็นค่าที่ส่งเองบนหน้าแอป</div>
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> แอปมือถือต่อโบรกเกอร์ห้องเรียนผ่าน wss (หน้าเว็บต้องเข้ารหัส ใช้พอร์ต <code>1884</code> ไม่ได้)<br><b>ทำ:</b><br>① เปิด <b>broker.bentoedge.com/me</b> ดูชื่อผู้ใช้ รหัสผ่านอยู่บนบัตร (บัตรหาย กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่หน้านั้น)<br>② ใน <code>app.js</code> ตั้ง <code>CLASS_USER</code> เป็น <code>&lt;ชื่อผู้ใช้&gt;</code> (พิมพ์เล็กทั้งหมด) แล้วบันทึกไฟล์ (แอปเริ่มที่โหมด <code>class</code> อยู่แล้ว: <code>USE_CLASS_BROKER: true</code>)<br>③ เปิดแอป พิมพ์รหัสผ่านในช่องที่ไม่โชว์ตัวอักษร ไม่เขียนลงไฟล์ ถ้า Chrome ถามบันทึกรหัสผ่าน กด <b>ไม่</b> <b>ห้าม commit รหัสผ่านลง repo หรือหน้าที่แชร์</b><br>④ topic ของแอปขึ้นต้น <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> (บรรทัด topic ท้ายหน้าแอปบอกเต็ม เช่น <code>bento/&lt;ชื่อผู้ใช้&gt;/elder/dev/eva-07/telemetry</code>) ให้ตัวส่ง (MQTT Explorer) ส่ง JSON ไปที่ topic นั้น เช่น <code>{"dev":"eva-07","seq":1,"level":50,"lvl":0}</code><br><b>ผ่านเมื่อ:</b> ป้ายหัวแอปขึ้น <code>ต่อแล้ว · โบรกเกอร์ห้องเรียน</code> และเห็นค่าที่ส่งเองบนหน้าแอป</div>
 
 <div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วทั้งสองพอร์ต MQTT Explorer ยังไม่ได้ทดสอบ หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
@@ -845,7 +872,7 @@ clearTimeout(S.pending.timer);
 
 ## สนามของฉัน: ผู้จัดการเห็นค่าที่ภารกิจใช้ตัดสิน
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> แอปแสดงหัวข้อที่ภารกิจของกลุ่มใช้ตัดสิน<br><b>ทำ:</b> ① อ่าน <code>on_&lt;id&gt;()</code> ว่าใช้หัวข้อไหน หาแถวในแผงข้อความ MQTT ② <code>app.js</code> บรรทัด 47 <code>SCENE_TOPICS: ["machine_control/press/state"],</code> (ใส่คำนำหน้าด้วย) ③ โหลดแอป <code>?mode=scene</code> ดูส่วน <b>หน้างาน</b> ④ เริ่มภารกิจ ดูว่าค่าเปลี่ยนตอนไหน<br><b>ผ่านเมื่อ:</b> ภาพแอปที่ขึ้นหัวข้อของภารกิจ และบอกได้ว่าค่าไหนที่ภารกิจใช้ตัดสิน</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> แอปแสดงหัวข้อที่ภารกิจของกลุ่มใช้ตัดสิน<br><b>ทำ:</b><br>① อ่าน <code>on_&lt;id&gt;()</code> ว่าใช้หัวข้อไหน แล้วหาแถวนั้นในแผง <b>ข้อความ MQTT</b> (เปิดสวิตช์ <b>แผงช่าง</b> ก่อน)<br>② ใน <code>app.js</code> บรรทัด 47 ใส่ <code>SCENE_TOPICS: ["machine_control/press/state"],</code> (ใส่คำนำหน้าด้วย) แล้วบันทึกไฟล์<br>③ โหลดแอป <code>?mode=scene</code> ใหม่ ดูส่วน <b>หน้างาน (ไม่บังคับ)</b><br>④ ใน Scene แผง <b>เหตุขัดข้อง</b> แท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> ดูว่าค่าเปลี่ยนตอนไหน<br><b>ผ่านเมื่อ:</b> ภาพแอปที่ขึ้นหัวข้อของภารกิจ และบอกได้ว่าค่าไหนที่ภารกิจใช้ตัดสิน</div>
 
 <div class="shot"><img src="img/course/myscene-s12-app.webp" alt="เลข 1 แอปคาบ 12 ส่วนหน้างาน บรรทัด machine_control/press/state พร้อมข้อมูล เลข 2 แถวเดียวกันในแผงข้อความ MQTT ของ Scene" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 ① ส่วนหน้างานของแอป ② แถวเดียวกันในแผงข้อความ MQTT</div>
