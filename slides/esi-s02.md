@@ -163,7 +163,7 @@ Embedded Systems Integration · คาบ 2 / 15
 <div class="trio anim-in">
 <figure><img src="img/ex/aiot-s01-01-first-line.webp" alt="จอ Playground ของ Eva Kit ขึ้นบรรทัดแรกที่เราส่งลงบอร์ด"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> โปรแกรมแรกของเราวิ่งบนบอร์ดจริง</figcaption></figure>
 <figure><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอ Eva Kit แสดงค่าเซนเซอร์ทุกตัวพร้อมกัน"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> เซนเซอร์ของ Eva ขยับค่าอะไรได้บ้าง</figcaption></figure>
-<figure><img src="img/ex/tiny-tank.webp" alt="จอถังน้ำ T-1 กับปั๊ม P-1 ในโหมด SIM"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> ถังน้ำกับปั๊ม หา วัด ตัดสิน ทำ โชว์ ในโค้ด</figcaption></figure>
+<figure><img src="img/ex/tiny-tank.webp" alt="จอถังน้ำ T-1 กับปั๊ม P-1 ในโหมด SIM"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> ถังน้ำจากคาบ 1 หา วัด ตัดสิน สั่ง โชว์ ในโค้ด</figcaption></figure>
 </div>
 
 <div class="timeline">
@@ -189,8 +189,8 @@ Embedded Systems Integration · คาบ 2 / 15
 |---|---|---|---|
 | <img src="img/ex/aiot-s01-01-first-line.webp" alt="จอบอร์ดขึ้นบรรทัดแรก" style="height:44px;filter:none"> | **1 เช็กเครื่องมือ: ส่งโปรแกรมแรกลงบอร์ด** (BENTO IDE ปุ่ม Program to Device) 10 นาที | ไฟบนบอร์ดกะพริบ และรู้ว่าข้อความขึ้นที่ไหนบ้าง | ก่อนทำงานจริง ต้องรู้ว่าเครื่องมือส่งโปรแกรมถึงบอร์ดได้ |
 | <img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอแสดงค่าเซนเซอร์ทุกตัวของ Eva Kit" style="height:44px;filter:none"> | **2 รู้จักเซนเซอร์บน Eva Kit** (บอร์ดจริง) 10 นาที | ตาราง 3 ช่อง: ทำอะไรกับบอร์ด ค่าไหนขยับ | รู้ว่าเซนเซอร์ตัวไหนใช้แทนอุปกรณ์ของหน้างานได้ |
-| <img src="img/ex/tiny-tank.webp" alt="จอถังน้ำกับปั๊มในโหมด SIM" style="height:44px;filter:none"> | **3 ถังน้ำกับปั๊ม: หา วัด ตัดสิน ทำ โชว์ ในโค้ด** (BENTO Emulator) | ระดับน้ำขึ้นเมื่อเปิดปั๊ม และปั๊มหยุดก่อนน้ำล้นถัง | ปั๊มน้ำของหมู่บ้านหรือฟาร์ม เปิดตอนน้ำต่ำ ปิดตอนน้ำสูง กันถังล้น |
-| <img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจของ BENTO Scene ขึ้นผ่าน" style="height:44px;filter:none"> | **4 ภารกิจของ Scene (หลังพัก 2:10)** (BENTO Scene แท็บ ภารกิจ) | แท็บภารกิจบอกว่า ผ่าน หรือ ไม่ผ่าน และบอร์ดต้องตอบอะไร | ภารกิจ คือโจทย์ที่หน้างานจำลองตั้งให้บอร์ดตอบ เช่น ประตูตู้แช่เปิดค้างต้องเตือน |
+| <img src="img/ex/tiny-tank.webp" alt="จอถังน้ำกับปั๊มในโหมด SIM" style="height:44px;filter:none"> | **3 ถังน้ำกับปั๊ม: ใช้ไฟล์จากคาบ 1 หา วัด ตัดสิน สั่ง โชว์ ในโค้ด** (BENTO Emulator) 10 นาที | เปลี่ยน LOW HIGH แล้วปั๊มเปิดปิดตามที่เราทำนาย | ปั๊มน้ำของหมู่บ้านหรือฟาร์ม เปิดตอนน้ำต่ำ ปิดตอนน้ำสูง กันถังล้น |
+| <img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจของ BENTO Scene ขึ้นผ่าน" style="height:44px;filter:none"> | **4 ภารกิจของ Scene (หลังพัก 2:10)** แถวของฉัน ไม่ใช่ภารกิจถังน้ำของคาบ 1 (BENTO Scene แท็บ ภารกิจ) | อ่านภารกิจแล้วบอกได้ว่าบอร์ดต้องตอบอะไร และฟังก์ชันไหนตอบ | ภารกิจ คือโจทย์ที่หน้างานจำลองตั้งให้บอร์ดตอบ เช่น ประตูตู้แช่เปิดค้างต้องเตือน |
 
 <div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene (ภาพแท็บภารกิจมาจาก Scene รุ่นเก่า ชื่อปุ่มอาจต่างเล็กน้อย) · ทำตามลำดับ 1 → 4 ติดข้อไหนเรียกโค้ช</div>
 
@@ -567,7 +567,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 <div class="lead">วันนี้มี 4 ภารกิจ ทำคนเดียวได้ทุกข้อ ภารกิจที่ผ่านคือระดับของวันนี้ ข้อ 4 เป็นภารกิจของ Scene ทำหลังพัก</div>
 
-<div class="flow"><b>ภารกิจ 1<br>เช็กเครื่องมือ</b><i>→</i><b>ภารกิจ 2<br>เซนเซอร์ Eva</b><i>→</i><b>ภารกิจ 3<br>ถังน้ำกับปั๊ม</b><i>→</i><b>ภารกิจ 4<br>ภารกิจของ Scene</b></div>
+<div class="flow"><b>ภารกิจ 1<br>เช็กเครื่องมือ</b><i>→</i><b>ภารกิจ 2<br>เซนเซอร์ Eva</b><i>→</i><b>ภารกิจ 3<br>ถังน้ำจากคาบ 1</b><i>→</i><b>ภารกิจ 4<br>ภารกิจของ Scene</b></div>
 
 <div class="budget"><span>ชื่อบอร์ด <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>ส่งลงบอร์ด <b>Program to Device</b></span><span>พัก <b>2:00</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
@@ -700,26 +700,25 @@ BROKER_PASS = ""   # ใส่เมื่อต่อ broker.bentoedge.com เ�
 
 ---
 
-## กิจกรรม 3 ถังน้ำกับปั๊ม: หา วัด ตัดสิน ทำ โชว์ ในไฟล์เดียว
+## กิจกรรม 3 ถังน้ำจากคาบ 1 (10 นาที): หา วัด ตัดสิน สั่ง โชว์ ในไฟล์เดียว
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/tiny-tank.webp" alt="จอถังน้ำ T-1 เกจระดับน้ำ ปุ่มเปิดปิดปั๊ม ไฟสถานะปั๊ม ป้าย SIM" style="max-height:260px"></div>
+<div class="shot"><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 เกจระดับน้ำ ปุ่มเปิดปิดปั๊ม ไฟสถานะปั๊ม ป้าย SIM" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a></div>
 </div>
 <div>
-<p><b>ก่อนเริ่ม</b> เปิดด้วย <b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b> (ไฟล์นี้ใช้ตั้งแต่คาบ 1)</p>
+<p><b>ใช้ไฟล์จากคาบ 1</b> คือ tiny-tank ที่เราเติม <code>auto()</code> ให้บอร์ดสั่งปั๊มเอง ไม่มีไฟล์ ถามโค้ชขอไฟล์เฉลยของคาบ 1</p>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> กด <b>Run on Emulator</b><br>ดูป้าย <b>SIM</b> เกจระดับน้ำ และไฟปั๊ม</span></li>
-<li><span>แตะปุ่มปั๊มตอนระดับน้ำต่ำ (20% หรือน้อยกว่า) ดูระดับน้ำขึ้น<br>แตะอีกครั้งตอนระดับสูง (80% หรือมากกว่า) ให้ปั๊มหยุดก่อนน้ำล้น</span></li>
-<li><span>เปิดแผง <b>OUTLINE</b> ข้างตัวแก้โค้ด หาสี่ฟังก์ชันนี้<br><code>simulate()</code> วัด · <code>on_first_fill()</code> ตัดสินและสั่งปั๊ม · <code>draw()</code> โชว์ · <code>listen()</code> รับค่าจริงเมื่อต่อ Scene</span></li>
-<li><span>เขียนบนกระดาษ: ถ้านี่คือถังน้ำของหมู่บ้านจริง ใครเป็นคนแตะปุ่ม และถ้าไม่มีใครแตะ น้ำจะเป็นอย่างไร</span></li>
+<li><span>เปิดไฟล์นั้น กด <b>Run on Emulator</b><br>ดูปั๊มเปิดเองเมื่อน้ำต่ำ ปิดเองเมื่อน้ำสูง</span></li>
+<li><span>เปิดแผง <b>OUTLINE</b> ข้างตัวแก้โค้ด ชี้สี่หน้าที่<br><code>simulate()</code> วัด · <code>auto()</code> ตัดสิน · <code>on_first_fill()</code> สั่ง · <code>draw()</code> โชว์</span></li>
+<li><span>เขียนทำนายก่อน: แก้ <code>LOW, HIGH = 20, 80</code> เป็น <code>30, 60</code> ปั๊มจะเปิดและปิดที่ระดับไหน<br>กด <b>Run on Emulator</b> ดูว่าตรงกับที่ทำนายไหม</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ปั๊มเปิดตอนน้ำต่ำและปิดตอนน้ำสูง ชี้ได้ว่าฟังก์ชันไหนวัด ตัดสิน ทำ โชว์ และตอบข้อ 4 ได้</div>
+<div class="see"><b>ผ่านเมื่อ</b> ชี้ได้ว่าฟังก์ชันไหนวัด ตัดสิน สั่ง โชว์ และบอกได้ว่าทำนายตรงหรือคลาดตรงไหน</div>
 </div>
 </div>
 
-<div class="tip"><b>ผลของภารกิจ <code>first_fill</code></b> ผ่านหรือไม่ผ่านมาจากแท็บภารกิจของ Scene ตอน 2:10 โค้ชเฉลยบนจอ · ① ป้าย SIM ถูกแล้ว ยังไม่ต่อ Scene ② คาบนี้รันใน Emulator พอ ไม่ต้องส่งไฟล์นี้ลงบอร์ด</div>
+<div class="tip">ภารกิจ <code>first_fill</code> ทำในคาบ 1 แล้ว วันนี้ภารกิจของ Scene ใช้แถวของเราเอง · ปั๊มน้ำของหมู่บ้านจริงก็ใช้เส้นสูงต่ำสองเส้นแบบนี้ กันปั๊มติดดับรัว · อย่าลืมแก้ <code>LOW, HIGH</code> กลับเป็น <code>20, 80</code></div>
 
 ---
 
@@ -753,7 +752,7 @@ BROKER_PASS = ""   # ใส่เมื่อต่อ broker.bentoedge.com เ�
 
 ## สนามของฉัน: เลือกหน้างานและภารกิจของฉัน
 
-<div class="cols"><div class="c40"><div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่ากลุ่มของเราใช้ระบบไหนใน Scene และภารกิจของฉันคืออะไร<br><b>ทำ:</b> 1) เลือกกลุ่มของเราจากตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> 2) ใน Scene เปิดระบบของกลุ่ม แผงล่างขวากดแท็บ <b>ภารกิจ</b> 3) เลือกภารกิจ 1 ข้อ อ่านชื่อ บรรทัด <b>เริ่มด้วย …</b> และหมายเหตุ <b>ก่อนเริ่ม:</b> 4) ใน IDE เปิดตัวอย่างของกลุ่ม (ตัวอย่างบน Eva Kit ในตาราง) ด้วย <b>Open in Python</b> 5) ในแผง <b>OUTLINE</b> ทางขวาของตัวแก้โค้ด คลิก <code>on_&lt;id ของภารกิจ&gt;()</code> 6) วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ทับบรรทัด 1–5 แล้วกด <b>Run on Emulator</b> (วิธีเดียวกับขั้น A ของหน้าก่อน) 7) ก่อนส่งลงบอร์ด คืน <code>SCENE_IP = ""</code> แล้วกด <b>Program to Device</b> ให้ Eva Kit รันโหมด SIM<br><b>ผ่านเมื่อ:</b> ภาพแท็บภารกิจที่เลือก และชื่อฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่ตอบภารกิจนั้น</div></div>
+<div class="cols"><div class="c40"><div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่ากลุ่มของเราใช้ระบบไหนใน Scene และภารกิจของฉันคืออะไร<br><b>ทำ:</b> 1) เลือกกลุ่มของเราจากตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> 2) ใน Scene เปิดระบบของกลุ่ม แผงล่างขวากดแท็บ <b>ภารกิจ</b> 3) เลือกภารกิจ 1 ข้อ อ่านชื่อ บรรทัด <b>เริ่มด้วย …</b> และหมายเหตุ <b>ก่อนเริ่ม:</b> 4) ใน IDE เปิดตัวอย่างของกลุ่ม (ตัวอย่างบน Eva Kit ในตาราง) ด้วย <b>Open in Python</b> 5) ในแผง <b>OUTLINE</b> ทางขวาของตัวแก้โค้ด คลิก <code>on_&lt;id ของภารกิจ&gt;()</code> 6) วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ทับบรรทัด 1–5 แล้วกด <b>Run on Emulator</b> (วิธีเดียวกับขั้น A ของหน้าก่อน) 7) ก่อนส่งลงบอร์ด คืน <code>SCENE_IP = ""</code> แล้วกด <b>Program to Device</b> ให้ Eva Kit รันโหมด SIM<br><b>ผ่านเมื่อ:</b> ภาพแท็บภารกิจที่เลือก และชื่อฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่ตอบภารกิจนั้น<br>เลือกภารกิจของแถวเรา ไม่ใช่ <code>first_fill</code> ที่ทำไปแล้วในคาบ 1 ผลผ่านหรือไม่ผ่านของภารกิจนั้น โค้ชเฉลยบนจอ</div></div>
 <div>
 <div class="shot"><img src="img/course/myscene-card.webp" alt="แท็บภารกิจ การ์ดม่านแสงถูกบัง เครื่องอัดต้องหยุด บรรทัดเริ่มด้วย และหมายเหตุก่อนเริ่ม กับปุ่มเริ่ม" style="max-height:215px"></div>
 <div class="duo"><figure><img src="img/course/myscene-board.webp" alt="แผงต่อบอร์ดขึ้นบอร์ด bento-mc-mid ต่ออยู่" style="max-height:150px"></figure><figure><img src="img/course/myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที" style="max-height:150px"></figure></div>
@@ -968,8 +967,8 @@ s02 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 <ol class="anim-in">
 <li>ฉันส่งโปรแกรมลงบอร์ด Eva ของฉันเอง และเห็นไฟบนบอร์ดเปลี่ยนตามที่ฉันแก้</li>
 <li>ฉันรู้ว่า Eva รับรู้อะไรได้บ้าง โดยขยับ แตะ หมุน แล้วจดว่าค่าไหนเปลี่ยน</li>
-<li>ฉันเปิดถังน้ำเล็กใน Emulator แล้วชี้ได้ว่าส่วนไหนของโค้ดวัด ตัดสิน สั่ง และโชว์</li>
-<li>ฉันดูแท็บภารกิจของ Scene แล้วบอกได้ว่าผ่านหรือไม่ผ่าน เพราะอะไร</li>
+<li>ฉันเปิดโค้ดถังน้ำจากคาบ 1 แล้วชี้ได้ว่าส่วนไหนวัด ตัดสิน สั่ง และโชว์ และเปลี่ยนเกณฑ์แล้วทำนายผลได้</li>
+<li>ฉันอ่านภารกิจของ Scene ของแถวฉัน แล้วบอกได้ว่าภารกิจขอให้บอร์ดทำอะไร และฟังก์ชันไหนในโค้ดตอบ</li>
 </ol>
 
 </div>
