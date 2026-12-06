@@ -161,11 +161,16 @@ Embedded Systems Integration · คาบ 12 / 15
 
 ## วันนี้เราจะได้อะไร
 
-<div class="trio anim-in">
-<figure><img src="img/course/app-template-demo.webp" alt="แม่แบบแอปขนาดมือถือในโหมดทดลอง มีป้ายบอกว่าเป็นค่าปลอม"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> แอปของหน้างานตัวเอง เปิดได้แม้ไม่มีบอร์ด</figcaption></figure>
-<figure><img src="img/course/app-danger.webp" alt="แอปขึ้นแถบแดงอันตราย ค่า 92 เปอร์เซ็นต์"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> ค่าจาก Eva Kit ขึ้นแถบแดงเมื่ออันตราย</figcaption></figure>
-<figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับแล้ว คำสั่งหมายเลข 1 ใน 405 มิลลิวินาที"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> กดรับทราบ แล้วรู้แน่ว่าบอร์ดได้รับ</figcaption></figure>
-</div>
+| ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
+|---|---|---|
+| <img src="img/course/app-template-demo.webp" alt="แม่แบบแอปขนาดมือถือในโหมดทดลอง มีป้ายบอกว่าเป็นค่าปลอม" style="height:38px;filter:none"> | **กิจกรรม 1 เปิดแอปของหน้างานตัวเองในโหมดทดลอง** (ไม่ต้องมีบอร์ด) | ผู้จัดการดูหน้างานจากมือถือโดยไม่ต้องยืนหน้าเครื่อง |
+| <img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุของตัวอย่าง hmi-elder-care-scene-basic" style="height:38px;filter:none"> | **กิจกรรม 2 อ่านค่าจริงจาก Eva Kit บนแอป** แล้วอ่านตัวอย่าง `hmi-elder-care-scene-basic` ใน Emulator | หัวหน้าเวรบ้านพักผู้สูงอายุเห็นระดับเตือนโดยไม่ต้องเดินไปที่จอ |
+| <img src="img/course/app-stale.webp" alt="การ์ดจางลง ขอบเส้นประ ขึ้นว่าขาดการติดต่อ ค่าเก่า" style="height:38px;filter:none"> | **กิจกรรม 2 ต่อ ทำให้ค่าเงียบ แล้วดูว่าแอปบอกว่าค่าเก่า** คู่กับภารกิจ `sec_takeover` ("ข้อมูลเรียกพยาบาลหายไป ต้องเตือนว่าไม่มีข้อมูล") ผลตัดสิน: โค้ชเฉลยบนจอ | ข้อมูลเรียกพยาบาลหายเงียบ ต้องไม่ดูเหมือนปลอดภัย |
+| <img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับแล้ว คำสั่งหมายเลข 1" style="height:38px;filter:none"> | **กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่ง แล้วรอบอร์ดตอบ** ดูแบบยืนยันก่อนสั่งใน `aiot-s04-13-confirm-before-acting` | หัวหน้าเวรกดรับทราบจากมือถือ แล้วรู้แน่ว่าบอร์ดได้รับ |
+| <img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม หัวจอเขียนว่ารีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="height:38px;filter:none"> | **กิจกรรม 3 ต่อ อ่านว่าจอห้ามสั่งอะไร** `hmi-security-scene-basic` (Emulator) | รีเซ็ตสัญญาณไฟไหม้ทำที่แผงเท่านั้น |
+| <img src="img/course/myscene-s12-app.webp" alt="ส่วนหน้างานของแอปขึ้นหัวข้อ machine_control/press/state" style="height:38px;filter:none"> | **กิจกรรม 4 และงานรวม เพิ่ม 1 อย่างที่ผู้จัดการอยากเห็น แล้วเปิดบนมือถือจริง** | หัวหน้างานเปิดแอปดูสถานะบนมือถือของตัวเอง |
+
+<div class="no">แอปมือถือของคาบนี้เป็นแม่แบบของคอร์สเอง ไม่มีบทเรียนสำเร็จรูปของ BENTO Scene เรื่องนี้ จึงผูกแต่ละกิจกรรมกับตัวอย่างและภารกิจที่ใกล้ที่สุด (คำสั่งที่ต้องรอคำยืนยัน · ค่าเก่า · <code>ack</code> ที่ <code>id</code> ตรงกับคำสั่ง)</div>
 
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
@@ -177,9 +182,7 @@ Embedded Systems Integration · คาบ 12 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<div class="tip">แอปของเราต่อโบรกเกอร์ห้องเรียน <b>broker.bentoedge.com</b> ผ่าน <code>wss://</code> ด้วยบัญชีของตัวเอง (ชื่อผู้ใช้จาก /me รหัสผ่านบนบัตร พิมพ์ในช่องรหัสผ่านของแอป)</div>
-
-<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส (sessions/s12-mobile-app/app-template) ขนาดมือถือ โหมดทดลอง</div>
+<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส (ขนาดมือถือ โหมดทดลอง) และ BENTO Emulator</div>
 
 ---
 
@@ -188,10 +191,10 @@ Embedded Systems Integration · คาบ 12 / 15
 <div class="trio anim-in">
 <figure><img src="img/course/app-template-demo.webp" alt="แม่แบบแอปในโหมดทดลอง"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> คัดลอกแม่แบบ เปิด <code>?mode=demo</code> ได้เลย ยังไม่ต้องมีบอร์ด</figcaption></figure>
 <figure><img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "คำสั่งต้องมีคำยืนยัน" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
-<figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับคำสั่งแล้ว"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: กดรับทราบ บอร์ดตอบกลับใน 405 ms</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับคำสั่งแล้ว"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: กดรับทราบ แล้วแอปบอกว่าบอร์ดรับแล้ว</figcaption></figure>
 </div>
 
-<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
+<div class="tip">ก่อนส่งงาน ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญของแอปทำอะไร (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
 
 <div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
@@ -531,7 +534,7 @@ Embedded Systems Integration · คาบ 12 / 15
 <li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a> แล้วกด <b>Open in Python</b><br>ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b><br>กด <b>▶ Run on Emulator</b> (เดโมรัน 30 วินาที)</span></li>
 <li><span>คลิก <b>เปิดพัดลม</b> บนจอจำลอง<br>อ่านกล่องยืนยันทางขวา: <b>ยืนยัน เปิด · พัดลมจะเริ่มหมุนทันที</b></span></li>
 <li><span>คลิก <b>ปิดพัดลม</b> กล่องเปลี่ยนเป็น <b>ยืนยัน ปิด</b> แต่บรรทัด <b>ตอนนี้: พัดลมปิดอยู่</b> ยังไม่เปลี่ยน</span></li>
-<li><span>ปุ่ม <b>ตกลง</b> ในกล่องคือจุดเดียวที่สั่งจริง (บน BENTO Emulator ตอนนี้ปุ่มนี้ยังไม่ส่งเหตุการณ์ให้โค้ด บรรทัด ตอนนี้ จึงไม่เปลี่ยน)<br>อ่านในโค้ดว่ากิ่ง <code>mb.id()</code> เปลี่ยนบรรทัดนี้อย่างไร</span></li>
+<li><span>ปุ่ม <b>ตกลง</b> ในกล่องคือจุดเดียวที่สั่งจริง (บน BENTO Emulator ตอนนี้ปุ่มนี้ยังไม่ส่งเหตุการณ์ให้โค้ด บรรทัด ตอนนี้ จึงไม่เปลี่ยน)<br>อ่านในโค้ดบรรทัด 79–86 ว่ากิ่ง <code>mb.id()</code> เปลี่ยนบรรทัดนี้อย่างไร (ตาราง <code>ACTION</code> อยู่บรรทัด 61–62)</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> คลิกปุ่มซ้ายกี่ครั้งก็แค่เปลี่ยนข้อความในกล่อง ยังไม่สั่งอะไร · แม่แบบแอปของเราใช้หน้าต่างยืนยันแบบเดียวกันก่อนส่งรับทราบ</div>
 <div class="tip">เดโมหยุดเองหลัง 30 วินาที ถ้าจอนิ่งแล้วปุ่มไม่ตอบ ให้กด <b>▶ Run on Emulator</b> ใหม่</div>
@@ -544,24 +547,26 @@ Embedded Systems Integration · คาบ 12 / 15
 
 <div class="trio anim-in">
 <figure><img src="img/course/app-wait.webp" alt="ส่งคำสั่งหมายเลข 1 แล้ว รอบอร์ดตอบ ปุ่มกดไม่ได้"><figcaption style="font-size:.76em"><b>รอ</b> "ส่งคำสั่ง #1 แล้ว รอบอร์ดตอบ..." ปุ่มกดซ้ำไม่ได้</figcaption></figure>
-<figure><img src="img/course/app-acked.webp" alt="บอร์ดรับแล้ว คำสั่งหมายเลข 1 405 มิลลิวินาที"><figcaption style="font-size:.76em"><b>ได้ ack</b> "บอร์ดรับแล้ว คำสั่ง #1 (405 ms)"</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="บอร์ดรับแล้ว คำสั่งหมายเลข 1 405 มิลลิวินาที"><figcaption style="font-size:.76em"><b>ได้ ack</b> "บอร์ดรับแล้ว คำสั่ง #1"</figcaption></figure>
 <figure><img src="img/course/app-noack.webp" alt="ไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ"><figcaption style="font-size:.76em"><b>เงียบ 5 วินาที</b> "ไม่มีคำตอบ … อย่าเชื่อว่าสำเร็จ"</figcaption></figure>
 </div>
 
 <div class="tip">บอร์ดปฏิเสธได้ด้วย <code>"ok":0</code> พร้อมเหตุผล แอปต้องบอกตามนั้น · คำสั่งส่งแบบ <code>retain: false</code> เสมอ ไม่อย่างนั้นใครต่อเข้ามาทีหลังจะได้คำสั่งเก่าซ้ำ</div>
 
-<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส · ภาพขวาปิดคำตอบของบอร์ดทดลองไว้ แทนการปิด Eva Kit</div>
+<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส · ภาพทั้งสามจากโหมดทดลอง ภาพขวาปิดคำตอบของบอร์ดทดลองไว้ แทนการปิด Eva Kit</div>
 
 ---
 
 ## สั่งอะไรได้จากมือถือ: ระบบจริงเขาขีดเส้นไว้แล้ว
 
 <div class="duo">
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน"><figcaption><b>สั่งได้</b> รับทราบเตือน (มีคนไปดูแล้ว) · ตั้งเกณฑ์ในช่วงที่บอร์ดตรวจ · ขอค่าล่าสุด</figcaption></figure>
-<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม หัวจอเขียนว่ารีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น"><figcaption><b>ห้ามสั่งจากแอป</b> เดินเครื่อง หยุดฉุกเฉิน ปลดล็อกประตู รีเซ็ตสัญญาณไฟไหม้</figcaption></figure>
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน"><figcaption><b>สั่งได้</b> รับทราบเตือน (มีคนไปดูแล้ว ไม่ใช่ปิดเหตุ) ปุ่มบนจอนี้คือ <code>ack()</code> บรรทัด 675</figcaption></figure>
+<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม หัวจอเขียนว่ารีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น"><figcaption><b>ห้ามสั่งจากจอนี้</b> รีเซ็ตสัญญาณไฟไหม้ (หัวจอ และคอมเมนต์บรรทัด 21) · กติกาคอร์ส: แอปสั่งได้แค่รับทราบ ไม่สั่งเดินเครื่อง หยุดฉุกเฉิน หรือปลดล็อกประตู</figcaption></figure>
 </div>
 
-<div class="warn">หยุดฉุกเฉินและอินเตอร์ล็อกอยู่ที่ตัวเครื่องเสมอ · ดูหัวจอขวา: "รีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น"</div>
+<div class="warn">หยุดฉุกเฉินและอินเตอร์ล็อกอยู่ที่ตัวเครื่องเสมอ · ดูหัวจอซ้าย: "รีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น"</div>
+
+<div class="try"><b>อ่านเอง ใน Emulator</b> · <code>hmi-security-scene-basic</code> บรรทัด 162 (ป้ายหัวจอ) · <code>hmi-home-ui-scene-mid</code> บรรทัด 550 <code>CONFIRM_MS = 60000</code> คำสั่งเสียงรอยืนยัน · <code>hmi-home-ui-scene-pro</code> เป็นของ Dev Kit อ่านใน Emulator เท่านั้น</div>
 
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> · <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank">hmi-security-scene-basic</a></div>
 
@@ -583,7 +588,7 @@ Embedded Systems Integration · คาบ 12 / 15
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง: แอปของฉันในโหมดทดลอง
+## กิจกรรม 1 เปิดแอปของฉันในโหมดทดลอง
 
 <div class="play">
 <div>
@@ -601,7 +606,7 @@ Embedded Systems Integration · คาบ 12 / 15
 <li><span>เปิดไฟล์ <code>app.js</code> ใน <code>my-app</code> ด้วยโปรแกรมแก้ไขข้อความ<br>แก้ <code>CONFIG</code> ให้ตรงไฟล์ Eva Kit ของคาบ 11: <code>TITLE</code> <code>PREFIX</code> <code>DEVICE</code> <code>VALUE_KEY</code> <code>VALUE_TH</code> <code>UNIT</code><br>เลือก <code>THEME</code> <code>VISUAL</code> แล้วบันทึกไฟล์</span></li>
 <li><span>กดโหลดหน้าใหม่ ดูชื่อ หน่วย และบรรทัดท้ายหน้า</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ขนาดมือถือแสดงชื่อและหน่วยของหน้างานตัวเอง ป้าย "โหมดทดลอง" ขึ้น และบรรทัดท้ายหน้าตรงกับตารางใน dt-4</div>
+<div class="see"><b>ควรเห็น</b> ชื่อและหน่วยของหน้างานตัวเอง ป้าย "โหมดทดลอง" และบรรทัดท้ายหน้าตรงกับตารางใน dt-4 · <b>ไม่มีบอร์ด</b> ทำได้เลย กิจกรรมนี้ไม่ใช้บอร์ด</div>
 </div>
 </div>
 
@@ -648,53 +653,86 @@ const CONFIG = {
 
 ---
 
-## กิจกรรม 2 ค่าจริงจากหน้างาน: โหมด Scene
+## กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene
 
 <div class="play">
 <div>
 <div class="duo">
 <figure><img src="img/course/s12-web-count.webp" alt="แถบล่างของ Scene อุปกรณ์ 0 เว็บ 0 ก่อนเปิดแอป อุปกรณ์ 1 เว็บ 1 หลังเปิด ป้ายแอป ต่อแล้ว Scene บนเครื่องนี้"><figcaption>① ก่อนเปิดแอป ② หลังเปิด ③ ป้าย ต่อแล้ว</figcaption></figure>
-<figure><img src="img/course/app-stale.webp" alt="ถอดสาย Eva Kit แล้วแอปขึ้นขาดการติดต่อ"><figcaption>ถอดสาย Eva Kit แล้วต้องเห็นแบบนี้</figcaption></figure>
+<figure><img src="img/course/app-stale.webp" alt="การ์ดค่าจางลง ขอบเส้นประ ขึ้นว่าขาดการติดต่อ 18 วินาที ค่าเก่า"><figcaption>ค่าเงียบ ต้องเห็นแบบนี้ (ภาพจากโหมดทดลองที่ปิดบอร์ดทดลอง)</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 · แม่แบบ Mobile App</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>เปิด <code>app.js</code> ไปที่บรรทัด 54 (<code>scene: { … url: … }</code>)<br>แก้ <code>url</code> เป็นบรรทัด <b>WebSocket:</b> จากแผง <b>ต่อบอร์ด</b> (หน้า "ลองเล่น: อ่านพอร์ต WebSocket") เช่น <code>ws://127.0.0.1:38801/mqtt</code> แล้วบันทึกไฟล์</span></li>
-<li><span>ให้ Eva Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank"><code>s11_eva_field_node.py</code></a> จนขึ้น LIVE (ตามกิจกรรม 2 คาบ 11: Program to Device แล้วป้ายเปลี่ยนจาก SIM เป็น LIVE)</span></li>
-<li><span>ดูเลขในช่อง <b>เว็บ</b> ที่แถบล่างสุดของ Scene จดไว้<br>เปิด <code>http://localhost:8000/?mode=scene</code> <b>บนโน้ตบุ๊กที่รัน Scene</b><br>หมุนลูกบิดบน Eva Kit ดูป้ายหัวแอปเป็น <b>ต่อแล้ว</b> และป้าย <b>ส่งต่อให้ reTerminal: เปิด</b></span></li>
+<li><span><b>Eva Kit:</b> รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank"><code>s11_eva_field_node.py</code></a> จนป้ายบนจอบอร์ดเปลี่ยนจาก SIM เป็น LIVE (ตามกิจกรรม 2 คาบ 11)</span></li>
+<li><span>ดูเลขในช่อง <b>เว็บ</b> ที่แถบล่างสุดของ Scene จดไว้<br>เปิด <code>http://localhost:8000/?mode=scene</code> <b>บนโน้ตบุ๊กที่รัน Scene</b><br>หมุนลูกบิดบน Eva Kit ดูตัวเลขบนแอปเปลี่ยนตาม</span></li>
 <li><span>ดูช่อง <b>เว็บ</b> และ <b>อุปกรณ์</b> ที่แถบล่างสุดของ Scene อีกครั้ง เทียบกับเลขที่จดไว้</span></li>
+<li><span><b>Eva Kit:</b> ถอดสายแล้วดูแอป</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ตัวเลขตรงกับจอ Eva Kit ภายใน 5 วินาที · ถอดสาย Eva Kit แล้วขึ้น "ขาดการติดต่อ" ภายใน <code>STALE_S</code> · ช่อง เว็บ และ อุปกรณ์ เพิ่มขึ้น 1</div>
+<div class="see"><b>ควรเห็น</b> ป้ายหัวแอปเป็น <b>ต่อแล้ว</b> · ตัวเลขบนแอปตรงกับจอ Eva Kit หลังบอร์ดส่งรอบถัดไป · ช่อง เว็บ และ อุปกรณ์ เพิ่มขึ้น 1 · ถอดสายแล้วการ์ดจางลงและขึ้น "ขาดการติดต่อ" เมื่อเงียบเกิน <code>STALE_S</code></div>
+<div class="tip"><b>ไม่มีบอร์ด</b> ข้ามขั้น 2–5 แล้วทำ <b>งานรวม ทาง B</b> (MQTT Explorer ส่ง telemetry แทนบอร์ด) · reTerminal: หน้าถัดไป</div>
 </div>
 </div>
+
+---
+
+## กิจกรรม 2 ต่อ ขั้นของ reTerminal และเมื่อต่อไม่ได้
+
+<div class="coach"><b>reTerminal: โค้ชสาธิต (ถ้าบอร์ดพร้อม)</b> โค้ชตั้ง <code>RET</code> ใน <code>CONFIG</code> เป็นชื่อที่จับคู่ของ reTerminal ให้ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b> ขึ้นบนแอป แล้วเปิดจอ reTerminal ดูว่าขึ้นค่าจาก Eva Kit หรือไม่ ผลดูบนจอจริงกับโค้ช ผู้เรียนไม่ต้องจับคู่เอง</div>
+
+<div class="tip"><b>ไม่มีบอร์ด หรือ reTerminal ไม่พร้อม</b> ดูภาพจอ reTerminal ในหน้าถัดไป (<code>hmi-elder-care-scene-basic</code> ใน Emulator)</div>
 
 <div class="tip">① ต่อไม่ได้: ลืม +6200 หรือ <code>/mqtt</code> ② เปิดหน้าแอปจาก <code>http://localhost:8000</code> บนเครื่องที่รัน Scene เท่านั้น (Scene รับหน้าเว็บจากเครื่องนี้ทุกพอร์ต) ③ ต่อได้แต่ไม่มีค่า: เทียบบรรทัดท้ายแอปกับแผงข้อความ MQTT ④ ชื่อ reTerminal ไม่ใช่ <code>ret-07</code>: เติม <code>&amp;ret=&lt;ชื่อที่จับคู่&gt;</code> ท้ายที่อยู่หน้าแอป</div>
 
 ---
 
-## กิจกรรม 3 คำสั่งที่ปลอดภัย 1 คำสั่ง: รับทราบเตือน
+## กิจกรรม 2 ต่อ อ่านค่าเก่าในตัวอย่างหน้างาน: hmi-elder-care-scene-basic
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ 20 เตียง มีเรียกที่ยังเปิด ป้ายสถานะมุมล่างซ้ายเป็น SIM และปุ่มรับทราบเตือน" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> · ป้ายมุมล่างซ้ายคือป้ายสถานะ (ในภาพเป็น SIM)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> กด <b>Open in Python</b><br>ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b> แล้วกด <b>▶ Run on Emulator</b></span></li>
+<li><span>ดูป้ายสถานะมุมล่างซ้ายของจอ</span></li>
+<li><span>อ่านโค้ด <code>draw_link()</code> บรรทัด 874–887: ป้ายมี 5 แบบ ยังไม่มีข้อมูล · SIM · LOST · STALE ค่าเก่า · LIVE<br>อ่านบรรทัด 78 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา</span></li>
+<li><span>อ่าน <code>on_sec_takeover()</code> บรรทัด 624–626: ถ้า <code>feed_lost()</code> ให้ใส่ <code>call_feed_lost</code> ในรายการเตือน</span></li>
+<li><span><b>โค้ชสาธิต:</b> ถ้า Scene เปิดระบบบ้านพักผู้สูงอายุอยู่ แผง <b>เหตุขัดข้อง</b> แท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> ที่ <code>sec_takeover</code></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ป้ายสถานะเป็นข้อความ ไม่ใช่เลขปกติ · ตัวเลขเวลาของตัวอย่างกับของแอปต่างกัน แต่หลักเดียวกัน: เงียบเกินเวลาที่ตั้ง ต้องขึ้นป้ายค่าเก่า · ผลของ <code>sec_takeover</code> ให้โค้ชเฉลยบนจอ Scene (ถ้าการ์ดขึ้น ยังตัดสินไม่ได้ เพราะรีเซ็ตหรือเปลี่ยนความเร็วระหว่างตรวจ นั่นไม่ใช่ ไม่ผ่าน ให้กด เริ่ม ใหม่)</div>
+<div class="tip"><b>ไม่มีบอร์ด</b> ขั้นนี้อ่านใน Emulator อยู่แล้ว ไม่ต้องใช้บอร์ด ป้ายจะเป็น SIM</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่งที่ปลอดภัย
 
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/course/s11-act3-acked.webp" alt="เลข 1 ที่แถบแดงอันตราย เลข 2 ที่ปุ่มรับทราบเตือนและข้อความบอร์ดรับแล้ว คำสั่ง 1"><figcaption>บอร์ดเปิด: ① แถบแดง ② กดแล้วได้ ack</figcaption></figure>
-<figure><img src="img/course/s11-act3-noack.webp" alt="เลข 4 ที่ข้อความไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ"><figcaption>④ ปิด Eva Kit: ต้องไม่บอกว่าสำเร็จ</figcaption></figure>
+<figure><img src="img/course/s11-act3-acked.webp" alt="เลข 1 ที่แถบแดงอันตราย เลข 2 ที่ปุ่มรับทราบเตือนและข้อความบอร์ดรับแล้ว คำสั่ง 1"><figcaption>ตอนบอร์ดตอบ: ① แถบแดง ② กดแล้วได้ ack</figcaption></figure>
+<figure><img src="img/course/s11-act3-noack.webp" alt="เลข 4 ที่ข้อความไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ"><figcaption>④ ตอนไม่มีคำตอบ: ต้องไม่บอกว่าสำเร็จ</figcaption></figure>
 </div>
 <div class="credit">ภาพจากแม่แบบ Mobile App ในโหมดทดลอง ขนาดมือถือ · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="tip"><b>ไม่มีบอร์ด</b> เปิด <code>?mode=demo</code> รอแถบแดง กดรับทราบเตือน ได้ครบยืนยัน ส่ง "บอร์ดรับแล้ว" (บอร์ดทดลองตอบให้) ขั้นเงียบทำใน <b>งานรวม ทาง B</b> โดยไม่ Publish <code>ack</code> · ตัวอย่าง <code>aiot-s04-13-confirm-before-acting</code> อยู่ในหน้า "ลองเล่น: สั่งของจริง"</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>หมุนลูกบิดบน Eva Kit จนอันตราย (85 ขึ้นไป) แถบแดงบนแอปขึ้น</span></li>
+<li><span><b>Eva Kit:</b> หมุนลูกบิดจนอันตราย (85 ขึ้นไป) แถบแดงบนแอปขึ้น</span></li>
 <li><span>กดปุ่ม <b>รับทราบเตือน</b> ในแอป<br>อ่านหน้าต่างยืนยัน <code>ส่ง "รับทราบเตือน" ไปที่ eva-07?</code> พร้อมหัวข้อและข้อมูล แล้วกด <b>OK</b><br>ดูใต้ปุ่ม ขึ้น "บอร์ดรับแล้ว คำสั่ง #n" และจอ Eva Kit ขึ้น "รับทราบแล้ว"</span></li>
 <li><span>ใน Scene เปิดสวิตช์ <b>แผงช่าง</b> (ถ้ายังไม่เปิด)<br>แผง <b>ข้อความ MQTT</b> ดูแถว <code>…/cmd</code> แล้ว <code>…/ack</code> ที่ <code>id</code> ตรงกัน</span></li>
-<li><span>ถอดสาย Eva Kit แล้วกด <b>รับทราบเตือน</b> อีกครั้ง กด <b>OK</b><br>เปิด <code>app.js</code> คลิกท้ายบรรทัด 21 (<code>//   - ...</code>) กด Enter แล้วเติมตาราง <b>ทุก topic ทุกคำสั่ง</b> ทีละบรรทัด ขึ้นต้นด้วย <code>//</code></span></li>
+<li><span><b>Eva Kit:</b> ถอดสายแล้วกด <b>รับทราบเตือน</b> อีกครั้ง กด <b>OK</b><br>เปิด <code>app.js</code> คลิกท้ายบรรทัด 21 (<code>//   - ...</code>) กด Enter แล้วเติมตาราง <b>ทุก topic ทุกคำสั่ง</b> ทีละบรรทัด ขึ้นต้นด้วย <code>//</code></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ยืนยัน → ส่ง → <code>ack</code> ครบหนึ่งรอบ · บอร์ดปิดแล้วใต้ปุ่มขึ้น "ไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ" แอปไม่บอกว่าสำเร็จ · อธิบายตารางให้โค้ชฟังได้โดยไม่ต้องอ่าน</div>
+<div class="see"><b>ควรเห็น</b> ยืนยัน → ส่ง → <code>ack</code> ครบหนึ่งรอบ · บอร์ดปิดแล้วใต้ปุ่มขึ้น "ไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ" แอปไม่บอกว่าสำเร็จ · อธิบายตารางให้โค้ชฟังได้โดยไม่ต้องอ่าน</div>
 </div>
 </div>
 
-<div class="tip">① ขึ้น "ยังไม่ได้ต่อ broker" แปลว่าป้ายยังไม่เป็น ต่อแล้ว ② มี <code>cmd</code> แต่ไม่มี <code>ack</code> แปลว่าหัวข้อ cmd ของแอปกับบอร์ดไม่ตรงกัน ③ ดูแบบใน <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a></div>
+<div class="tip">① ขึ้น "ยังไม่ได้ต่อ broker" แปลว่าป้ายยังไม่เป็น ต่อแล้ว ② มี <code>cmd</code> แต่ไม่มี <code>ack</code> แปลว่าหัวข้อ cmd ของแอปกับบอร์ดไม่ตรงกัน</div>
 
 ---
 
@@ -734,24 +772,25 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## กิจกรรม 4 แอปที่ผู้จัดการอยากใช้
+## กิจกรรม 4 เพิ่ม 1 อย่างที่ผู้จัดการอยากเห็น
 
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/course/app-footer.webp" alt="การ์ดหน้างานและบันทึกของแอป จุดต่อยอด"><figcaption>การ์ด <b>หน้างาน</b> และ <b>บันทึก</b> รอให้ต่อยอด</figcaption></figure>
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal นับเรียกที่ยังเปิด และค้างกี่วินาที"><figcaption>ไอเดียจากจอ reTerminal: เรียกที่ยังเปิด ค้างนานเท่าไร</figcaption></figure>
+<figure><img src="img/course/myscene-s12-app.webp" alt="ส่วนหน้างานของแอปขึ้นหัวข้อ machine_control/press/state เทียบกับแถวในแผงข้อความ MQTT" style="background:#0d1117"><figcaption>การ์ด <b>หน้างาน</b> ที่ใส่ <code>SCENE_TOPICS</code> แล้ว (ภาพจาก Scene 0.6.9)</figcaption></figure>
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal นับเรียกที่ยังเปิด และค้างกี่วินาที"><figcaption>ไอเดียจากจอตัวอย่าง <code>hmi-elder-care-scene-basic</code>: เรียกที่ยังเปิด ค้างนานเท่าไร</figcaption></figure>
 </div>
 <div class="credit">ภาพจากแม่แบบ Mobile App และ BENTO Emulator</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เลือก 1 อย่างจากการบ้าน "ผู้จัดการอยากรู้ 3 อย่าง" เช่น <code>SCENE_TOPICS</code> นับครั้งที่อันตราย เวลารอรับทราบนานสุด CSV</span></li>
-<li><span>ใช้ AI ช่วยได้ วาง <code>CONFIG</code> กับตารางหัวข้อให้ก่อน อ่านทุกบรรทัด</span></li>
+<li><span>เลือก 1 อย่างจากการบ้าน "ผู้จัดการอยากรู้ 3 อย่าง" เช่น <code>SCENE_TOPICS</code> (ใส่หัวข้อ <code>"elder/alarms"</code> ที่ตัวอย่าง <code>hmi-elder-care-scene-basic</code> ใช้ ตามบรรทัด 98) นับครั้งที่อันตราย เวลารอรับทราบนานสุด CSV</span></li>
+<li><span>เขียนโค้ดที่เพิ่มเอง ทีละอย่าง แล้วอ่านทุกบรรทัด อธิบายทุก topic ที่ใช้ได้</span></li>
 <li><span>กดโหลดแอปใหม่ เปิด F12 › Console ต้องไม่มีข้อความสีแดง<br>ทดสอบในโหมด demo แล้วทดสอบในโหมด scene</span></li>
-<li><span>เขียนบันทึกการใช้ AI ทับบรรทัด 21 (<code>//   - ...</code>) ของ <code>app.js</code><br>ใน Chrome เลือก <b>ติดตั้ง</b> เป็นแอป</span></li>
+<li><span>เขียนบันทึกการต่อยอดทับบรรทัด 21 (<code>//   - ...</code>) ของ <code>app.js</code>: เพิ่มอะไร ตัวเองแก้อะไร<br>ใน Chrome เลือก <b>ติดตั้ง</b> เป็นแอป</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> สิ่งที่เพิ่มทำงานกับค่าจริงจาก Eva Kit · เปิดจากไอคอนได้ · โค้ชชี้บรรทัดที่ AI ช่วยเขียน 1 บรรทัด แล้วอธิบายได้</div>
+<div class="see"><b>ควรเห็น</b> สิ่งที่เพิ่มขึ้นบนแอปในโหมด demo · มีบอร์ด: ทำงานกับค่าจริงจาก Eva Kit ด้วย · เปิดจากไอคอนที่ติดตั้งได้ · โค้ชชี้บรรทัดที่เพิ่ม 1 บรรทัด แล้วอธิบายได้</div>
+<div class="tip"><b>ไม่มีบอร์ด</b> ทำให้ครบในโหมด demo กับโหมด class (ส่ง JSON ด้วย MQTT Explorer แทนบอร์ด)</div>
 </div>
 </div>
 
@@ -763,13 +802,13 @@ clearTimeout(S.pending.timer);
 
 <div class="when">2:20 – 2:45 · งานรวม (ระดับ 5)</div>
 
-# งานรวม · แอปบนมือถือจริงของผู้จัดการ
+# งานรวม · เปิดแอปบนมือถือจริงของผู้จัดการ
 
 <div class="lead">ทาง B (โบรกเกอร์ห้องเรียน) เป็นทางหลัก ถ้าโค้ชยืนยันว่าสะพานของ Scene ใช้ได้ เลือกทาง A แทนก็ได้</div>
 
 <div class="flow"><b>ค่าเปลี่ยน</b><i>→</i><b>แถบแดง</b><i>→</i><b>รับทราบ</b><i>→</i><b>บอร์ดตอบ ack</b><i>→</i><b>อธิบายทุก topic</b></div>
 
-<div class="boss" style="color:#37474f"><b>ผ่านเมื่อ</b> มือถือจริงแสดงค่าจริง (ไม่ใช่ demo) แถบเตือน และรับทราบได้ <code>ack</code> · บอกได้ว่าทางที่เลือก ใครอ่านข้อมูลนี้ได้บ้าง · ทาง A มือถืออ่านอย่างเดียว กดรับทราบจากโน้ตบุ๊ก</div>
+<div class="boss" style="color:#37474f"><b>ไม่มีบอร์ด</b> ทาง B ใช้ MQTT Explorer ส่งค่าแทนบอร์ดได้ ทาง A ต้องมีค่าวิ่งใน Scene อยู่ก่อน · <b>ผ่านเมื่อ</b> มือถือจริงแสดงค่าจริง (ไม่ใช่ demo) แถบเตือน และรับทราบได้ <code>ack</code> · บอกได้ว่าทางที่เลือก ใครอ่านข้อมูลนี้ได้บ้าง · ทาง A มือถืออ่านอย่างเดียว กดรับทราบจากโน้ตบุ๊ก</div>
 
 ---
 
@@ -852,7 +891,7 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## ผสมจริง + จำลอง ขั้น A: แอปมือถือเห็นค่าผสม
+## ดูค่าผสมจริงกับจำลองบนแอปมือถือ (ขั้น A)
 
 <div class="quest"><b class="lv">ผสมจริง + จำลอง</b> ค่าบนแอปมีทั้งจริงและจำลอง<br><b>ทำ:</b> เปิดแอปโหมด scene เทียบค่า 2 ค่ากับแผงข้อความ MQTT ดูคอลัมน์ <b>ที่มา</b> ว่าค่าไหนจริงค่าไหนจำลอง แล้วเขียนไว้ใต้ภาพของแอป<br><b>ผ่านเมื่อ:</b> ภาพแอปพร้อมคำบรรยาย 2 ค่า: ค่า · ที่มา (จริง/จำลอง)</div>
 
@@ -860,7 +899,7 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
+## ต่อแอปเข้าโบรกเกอร์ห้องเรียน broker.bentoedge.com
 
 <div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> แอปมือถือต่อโบรกเกอร์ห้องเรียนผ่าน wss (หน้าเว็บต้องเข้ารหัส ใช้พอร์ต <code>1884</code> ไม่ได้)<br><b>ทำ:</b><br>① เปิด <b>broker.bentoedge.com/me</b> ดูชื่อผู้ใช้ รหัสผ่านอยู่บนบัตร (บัตรหาย กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่หน้านั้น)<br>② ใน <code>app.js</code> ตั้ง <code>CLASS_USER</code> เป็น <code>&lt;ชื่อผู้ใช้&gt;</code> (พิมพ์เล็กทั้งหมด) แล้วบันทึกไฟล์ (แอปเริ่มที่โหมด <code>class</code> อยู่แล้ว: <code>USE_CLASS_BROKER: true</code>)<br>③ เปิดแอป พิมพ์รหัสผ่านในช่องที่ไม่โชว์ตัวอักษร ไม่เขียนลงไฟล์ ถ้า Chrome ถามบันทึกรหัสผ่าน กด <b>ไม่</b> <b>ห้าม commit รหัสผ่านลง repo หรือหน้าที่แชร์</b><br>④ topic ของแอปขึ้นต้น <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> (บรรทัด topic ท้ายหน้าแอปบอกเต็ม เช่น <code>bento/&lt;ชื่อผู้ใช้&gt;/elder/dev/eva-07/telemetry</code>) ให้ตัวส่ง (MQTT Explorer) ส่ง JSON ไปที่ topic นั้น เช่น <code>{"dev":"eva-07","seq":1,"level":50,"lvl":0}</code><br><b>ผ่านเมื่อ:</b> ป้ายหัวแอปขึ้น <code>ต่อแล้ว · โบรกเกอร์ห้องเรียน</code> และเห็นค่าที่ส่งเองบนหน้าแอป</div>
 
@@ -868,7 +907,7 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## สนามของฉัน: ผู้จัดการเห็นค่าที่ภารกิจใช้ตัดสิน
+## ให้แอปแสดงค่าที่ภารกิจใช้ตัดสิน (สนามของฉัน)
 
 <div class="quest"><b class="lv">หน้างานของกลุ่ม</b> แอปแสดงหัวข้อที่ภารกิจของกลุ่มใช้ตัดสิน<br><b>ทำ:</b><br>① อ่าน <code>on_&lt;id&gt;()</code> ว่าใช้หัวข้อไหน แล้วหาแถวนั้นในแผง <b>ข้อความ MQTT</b> (เปิดสวิตช์ <b>แผงช่าง</b> ก่อน)<br>② ใน <code>app.js</code> บรรทัด 47 ใส่ <code>SCENE_TOPICS: ["machine_control/press/state"],</code> (ใส่คำนำหน้าด้วย) แล้วบันทึกไฟล์<br>③ โหลดแอป <code>?mode=scene</code> ใหม่ ดูส่วน <b>หน้างาน (ไม่บังคับ)</b><br>④ ใน Scene แผง <b>เหตุขัดข้อง</b> แท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> ดูว่าค่าเปลี่ยนตอนไหน<br><b>ผ่านเมื่อ:</b> ภาพแอปที่ขึ้นหัวข้อของภารกิจ และบอกได้ว่าค่าไหนที่ภารกิจใช้ตัดสิน</div>
 
