@@ -163,7 +163,7 @@ Embedded Systems Integration · คาบ 2 / 15
 <div class="trio anim-in">
 <figure><img src="img/ex/aiot-s01-01-first-line.webp" alt="จอ Playground ของ Eva Kit ขึ้นบรรทัดแรกที่เราส่งลงบอร์ด"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> โปรแกรมแรกของเราวิ่งบนบอร์ดจริง</figcaption></figure>
 <figure><img src="img/ex/hmi-ambient-evening.webp" alt="จอบรรยากาศหน้าต่างยามเย็น มีนาฬิกาใหญ่และปุ่มโคมไฟ"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> จอบรรยากาศ แตะโคมไฟแล้ว LED จริงติด</figcaption></figure>
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ Smart HMI บ้านพักผู้สูงอายุ มีป้าย SIM สีเหลืองมุมล่าง"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> Smart HMI ตัวแรกบน Eva Kit ในโหมด SIM</figcaption></figure>
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ Smart HMI บ้านพักผู้สูงอายุในโหมด SIM"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> Smart HMI ตัวแรกบน Eva Kit ในโหมด SIM</figcaption></figure>
 </div>
 
 <div class="timeline">
@@ -546,17 +546,17 @@ Embedded Systems Integration · คาบ 2 / 15
 
 <div class="play">
 <div>
-<div class="shot tall"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ ป้าย SIM Set SCENE_IP first สีเหลืองที่มุมล่างซ้าย"></div>
+<div class="shot tall"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุในโหมด SIM"></div>
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> (ตัวที่โค้ชสาธิต)</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>)<br>อ่านหกบรรทัดบนสุดของไฟล์</span></li>
 <li><span>เห็น <code>SCENE_IP = ""</code> ปล่อยว่างไว้<br>กด <b>Run on Emulator</b></span></li>
-<li><span>หาป้ายสีเหลืองมุมล่างซ้ายของจอจำลอง</span></li>
+<li><span>หาคำว่า <b>SIM</b> ในการ์ดสองใบของจอจำลอง (บรรทัดโมเดลกับบรรทัดอุปกรณ์)</span></li>
 <li><span>หา <code>CLIENT = "bento-care-basic"</code> ใต้ <code># ===== ตั้งค่า</code> ไว้ใช้ในกิจกรรม 3</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้าย <b>SIM</b> สีเหลือง ค่าบนจอเป็นค่าจำลองที่ขยับเอง และโปรแกรมลองต่อใหม่ทุก 10 วินาที</div>
+<div class="see"><b>ควรเห็น</b> คำว่า <b>SIM</b> เป็นตัวหนังสือธรรมดาในการ์ดสองใบ (บรรทัดโมเดลกับบรรทัดอุปกรณ์) มุมซ้ายล่างเป็นไอคอน Wi-Fi กับข้อความ "…ต่อ" ไม่มีป้ายสีเหลือง ค่าบนจอเป็นค่าจำลองที่ขยับเอง และโปรแกรมลองต่อใหม่ทุก 10 วินาที</div>
 </div>
 </div>
 
@@ -576,7 +576,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 <div class="budget"><span>ชื่อบอร์ด <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>ส่งลงบอร์ด <b>Program to Device</b></span><span>พัก <b>2:00</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
-<div class="tip"><b>ก่อนเริ่มทุกกิจกรรม</b> ใช้แท็บ IDE ที่ขวาบนขึ้น <b>Connected</b> เปิดตัวอย่างด้วย <b>Examples</b> → พิมพ์ชื่อใน <b>Search examples...</b> → คลิกการ์ด → <b>Open in Python</b> ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect ใช้ดูโค้ดหรือรันใน Emulator เท่านั้น · <b>Program to Device</b> ถามว่าแทนที่โปรแกรมเดิมบนบอร์ดไหม กด <b>Replace</b> · รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</div>
+<div class="tip"><b>ก่อนเริ่มทุกกิจกรรม</b> ใช้แท็บ IDE ที่ขวาบนขึ้น <b>Connected</b> เปิดตัวอย่างด้วย <b>Examples</b> → พิมพ์ชื่อใน <b>Search examples...</b> → คลิกการ์ด → <b>Open in Python</b> ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect ใช้ดูโค้ดหรือรันใน Emulator เท่านั้น · <b>Program to Device</b> ถามว่าแทนที่โปรแกรมเดิมบนบอร์ดไหม กด <b>Replace</b> (ครั้งแรกเท่านั้น ครั้งต่อไปในคาบเดียวกันไม่ถามอีก) · รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</div>
 
 <div class="chal"><b>ท้าทาย:</b> ใครส่งโปรแกรมลงบอร์ดจริงสำเร็จเป็นคนแรกของห้อง?</div>
 
@@ -593,7 +593,7 @@ Embedded Systems Integration · คาบ 2 / 15
 <p><b>ก่อนเริ่ม</b> แท็บ IDE ต้องขึ้น <b>Connected</b> เปิดตัวอย่างด้วย <b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b></p>
 <ol class="steps">
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a><br>กด <b>Run on Emulator</b><br>ดูไฟ RGB ในแผง Virtual Hardware Console (ไม่ขึ้นเอง กด <b>HW</b>) สลับ 10 ครั้งราว 5 วินาทีแล้วจบ</span></li>
-<li><span>กด <b>Program to Device</b> (ถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b>)<br>รอจนแถบความคืบหน้าจบ<br>ดูไฟสีน้ำเงินบนบอร์ดจริงกะพริบ</span></li>
+<li><span>กด <b>Program to Device</b> (ถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b> ถามครั้งแรกเท่านั้น ครั้งต่อไปในคาบเดียวกันไม่ถามอีก)<br>รอจนแถบความคืบหน้าจบ<br>ดูไฟสีน้ำเงินบนบอร์ดจริงกะพริบ</span></li>
 <li><span>บรรทัด 12 แก้ <code>0.5</code> เป็น <code>0.1</code><br>บรรทัด 10 แก้ <code>range(10)</code> เป็น <code>range(50)</code><br>เรียกโค้ชมาดู แล้วกด <b>Program to Device</b> อีกครั้ง</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ไฟบนบอร์ดกะพริบเร็วตามที่แก้ (ข้อความข้อถัดไปอยู่หน้าต่อไป)</div>
@@ -615,7 +615,7 @@ Embedded Systems Integration · คาบ 2 / 15
 <ol class="steps">
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-01-first-line" target="_blank"><code>aiot-s01-01-first-line</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>)</span></li>
 <li><span>แตะการ์ด <b>Playground</b> บนจอบอร์ด</span></li>
-<li><span>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)<br>รอจนแถบความคืบหน้าจบ</span></li>
+<li><span>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b> ครั้งแรกเท่านั้น)<br>รอจนแถบความคืบหน้าจบ</span></li>
 <li><span>แตะปุ่ม <b>Console</b> สีเขียวมุมขวาล่างของจอบอร์ด</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ชี้ได้ว่าข้อความขึ้นที่ ① ป้ายบนจอ ② ลิ้นชัก Console บนจอบอร์ด ③ ช่อง TERMINAL ของ BENTO IDE</div>
@@ -692,7 +692,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 <ol class="steps">
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ambient-evening" target="_blank"><code>hmi-ambient-evening</code></a><br>อ่านบรรทัด 1 <code>SCENE_IP = ""</code> แล้วปล่อยว่างไว้</span></li>
 <li><span>กด <b>Run on Emulator</b><br>แตะไอคอนโคมไฟบนจอจำลอง</span></li>
-<li><span>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) รอจนจอ Eva ขึ้นภาพ<br>แตะโคมไฟบนจอ Eva<br>ดู LED ดวงจริงบนบอร์ด</span></li>
+<li><span>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b> ครั้งแรกเท่านั้น) รอจนจอ Eva ขึ้นภาพ<br>แตะโคมไฟบนจอ Eva<br>ดู LED ดวงจริงบนบอร์ด</span></li>
 <li><span>แก้ประโยคไทยในแถวหนึ่งของ <code>LINES</code> (บรรทัด 63–65) เป็นประโยคของตัวเอง<br>กด <b>Program to Device</b> อีกครั้ง<br>หมุนลูกบิดบนบอร์ดจนประโยคนั้นขึ้นจอ</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> จอ Eva Kit ขึ้นภาพเต็มจอ แตะโคมไฟแล้ว LED บนบอร์ดเปิด/ปิดตาม และประโยคที่แก้ขึ้นจอเมื่อหมุนลูกบิด</div>
@@ -725,22 +725,22 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ ป้าย SIM สีเหลือง"></div>
-<div class="credit">ภาพจาก BENTO Emulator · แถวผู้สูงอายุ ป้าย SIM อยู่มุมล่างซ้ายทุกแถว</div>
+<div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุในโหมด SIM"></div>
+<div class="credit">ภาพจาก BENTO Emulator · แถวผู้สูงอายุ คำว่า SIM อยู่ในการ์ดสองใบ มุมซ้ายล่างเป็นไอคอน Wi-Fi กับ "…ต่อ"</div>
 </div>
 <div>
 <p><b>ก่อนเริ่ม</b> แท็บ IDE ต้องขึ้น <b>Connected</b> เปิดแถวที่เลือกจากหน้าก่อนด้วย <b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b></p>
 <ol class="steps">
-<li><span>กด <b>Run on Emulator</b><br>ดูป้าย <b>SIM สีเหลือง</b> มุมล่างซ้าย และค่าจำลองที่ขยับ</span></li>
+<li><span>กด <b>Run on Emulator</b><br>ดูคำว่า <b>SIM</b> ในการ์ดสองใบ (บรรทัดโมเดลกับบรรทัดอุปกรณ์) และค่าจำลองที่ขยับ</span></li>
 <li><span>หาบรรทัด <code>CLIENT = "..."</code> ใต้ <code># ===== ตั้งค่า =====</code><br>แก้ให้ลงท้ายด้วยเลขโต๊ะ เช่น <code>"bento-care-basic-07"</code></span></li>
-<li><span>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)<br>รอจนจอ Eva ขึ้นหน้างานของแถวที่เลือก ป้าย SIM อยู่มุมล่างซ้าย</span></li>
+<li><span>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b> ครั้งแรกเท่านั้น)<br>รอจนจอ Eva ขึ้นหน้างานของแถวที่เลือก คำว่า SIM อยู่ในการ์ดสองใบ</span></li>
 <li><span>จด 3 อย่างที่จอให้คนหน้างานเห็น<br>จด 1 ปุ่มที่กดได้</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> บอร์ดรันแถวที่เลือก มีป้าย SIM และตอบได้ว่า "ถ้าใส่ SCENE_IP แล้ว จอนี้จะไปฟังข้อมูลจากใคร"</div>
+<div class="see"><b>ผ่านเมื่อ</b> บอร์ดรันแถวที่เลือก มีคำว่า SIM ในการ์ดสองใบ และตอบได้ว่า "ถ้าใส่ SCENE_IP แล้ว จอนี้จะไปฟังข้อมูลจากใคร"</div>
 </div>
 </div>
 
-<div class="tip">① ป้าย SIM ถูกแล้วสำหรับวันนี้ เราต่อ Scene จริงคาบ 9 ② <code>CLIENT</code> อยู่ใต้ <code># ===== ตั้งค่า</code> ③ ถามโค้ชว่าแถวไหนเหมาะกับสายงานของเรา</div>
+<div class="tip">① ข้อความ SIM ถูกแล้วสำหรับวันนี้ เราต่อ Scene จริงคาบ 9 ② <code>CLIENT</code> อยู่ใต้ <code># ===== ตั้งค่า</code> ③ ถามโค้ชว่าแถวไหนเหมาะกับสายงานของเรา</div>
 
 ---
 
@@ -908,7 +908,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 2: คลิปลงมือ
 
-<div class="clip"><b>โจทย์</b> เล่าให้เพื่อนที่เพิ่งแกะกล่องฟังว่าคุณพาตัวอย่างแรกขึ้น BENTO Emulator แล้วขึ้น Eva Kit หรือ reTerminal อย่างไร ป้าย SIM สีเหลืองบอกอะไร และหน้างานที่คุณสนใจใช้ 4 ชิ้นของคอร์สตรงไหน ทำคลิป ยาวไม่เกิน 2:00 นาที · แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) ส่งที่ space.bentoedge.com ส่งก่อนคาบ 3</div>
+<div class="clip"><b>โจทย์</b> เล่าให้เพื่อนที่เพิ่งแกะกล่องฟังว่าคุณพาตัวอย่างแรกขึ้น BENTO Emulator แล้วขึ้น Eva Kit หรือ reTerminal อย่างไร คำว่า SIM บนจอบอกอะไร และหน้างานที่คุณสนใจใช้ 4 ชิ้นของคอร์สตรงไหน ทำคลิป ยาวไม่เกิน 2:00 นาที · แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) ส่งที่ space.bentoedge.com ส่งก่อนคาบ 3</div>
 
 <div class="cols">
 <div>
@@ -922,7 +922,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 </div>
 <div class="c40">
-<div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ Smart HMI บ้านพักผู้สูงอายุในโหมด SIM ป้ายสีเหลืองมุมล่าง" style="max-height:250px;background:#fff"></div>
+<div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ Smart HMI บ้านพักผู้สูงอายุในโหมด SIM" style="max-height:250px;background:#fff"></div>
 <div class="credit">ภาพตัวอย่าง: จอ Smart HMI ในโหมด SIM</div>
 </div>
 </div>
