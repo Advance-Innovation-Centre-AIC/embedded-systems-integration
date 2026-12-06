@@ -121,6 +121,7 @@ section .files .hw ~ .f a { color:#6d4c41; }
 .play .see { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin-top:.4em; font-size:.78em; }
 .duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
 .duo figure, .trio figure { margin:0; } .duo img, .trio img { border-radius:8px; border:1px solid #cfd8dc; filter:none; width:100%; max-height:300px; object-fit:contain; background:#0d1117; }
+.five { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; } .five figure { margin:0; } .five img { border-radius:8px; border:1px solid #cfd8dc; filter:none; width:100%; max-height:118px; object-fit:contain; background:#0d1117; } .five figcaption { font-size:.6em; line-height:1.28; } .five code { font-size:.8em; word-break:break-all; }
 figcaption { font-size:.52em; color:#546e7a; line-height:1.3; margin-top:.25em; }
 .anim-in > * { opacity:1; }
 .bespoke-marp-active .anim-in > * { animation:esi-rise .55s cubic-bezier(.2,.7,.2,1) both; }
@@ -161,10 +162,12 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ## วันนี้เราจะได้อะไร
 
-<div class="trio anim-in">
-<figure><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอ Eva Kit ไล่ป้ายสามขั้น WiFi broker publish เป็นสีเขียว"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> Eva Kit ส่งค่าขึ้น broker.bentoedge.com (TLS 8886)</figcaption></figure>
-<figure><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอเทียบจำนวนที่ publish บอกว่าส่ง กับที่วนกลับมาจริง"><figcaption style="font-size:.74em"><b>กิจกรรม 4</b> นับเองว่าบอกว่าส่งกี่ใบ กลับมาจริงกี่ใบ</figcaption></figure>
-<figure><img src="img/guide/tls_status.webp" alt="หน้าตั้งค่าความปลอดภัยของ BENTO Scene ตารางสถานะ TLS"><figcaption style="font-size:.74em"><b>งานรวม</b> Scene บนโน้ตบุ๊กเปิด TLS แล้วรับ Eva Kit ทางพอร์ตเข้ารหัส</figcaption></figure>
+<div class="five anim-in">
+<figure><img src="img/ex/aiot-s02-01-wifi-first-connect.webp" alt="จอ Eva Kit แสดงสถานะต่อ Wi-Fi สำเร็จ เวลาที่ใช้ต่อ และ IP"><figcaption><b>กิจกรรม 1 ต่อ Wi-Fi ให้บอร์ดได้ IP</b><br><code>aiot-s02-01-wifi-first-connect</code><br>ใช้จริง: เครื่องวัดในห้องเย็นต้องออกเน็ตได้ก่อนจะส่งค่า</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic สีเขียว publish ได้ สีส้ม wildcard"><figcaption><b>กิจกรรม 2 ตั้งชื่อ topic และรูปข้อความ</b><br><code>aiot-s10-01-topic-design</code> · <code>aiot-s10-02-payload-shape</code><br>ใช้จริง: ห้องเย็นหลายสาขา อ่านชื่อ topic ก็รู้ว่าค่ามาจากสาขาไหน</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอ Eva Kit ไล่ป้ายสามขั้น WiFi broker publish เป็นสีเขียว"><figcaption><b>กิจกรรม 3 ส่งค่าขึ้น broker</b><br><code>aiot-s10-03-connect-and-publish</code><br>ใช้จริง: เปิดดูอุณหภูมิห้องเย็นจากมือถือ</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอเทียบจำนวนที่ publish บอกว่าส่ง กับที่วนกลับมาจริง"><figcaption><b>กิจกรรม 4 รับคำสั่ง และนับว่าถึงจริงกี่ใบ</b><br><code>aiot-s10-04-subscribe-command</code> · <code>aiot-s10-06-sent-is-not-delivered</code><br>ใช้จริง: สั่งปั๊มจากไกล แล้วต้องรู้ว่าคำสั่งไปถึงจริง</figcaption></figure>
+<figure><img src="img/guide/tls_status.webp" alt="หน้าตั้งค่าความปลอดภัยของ BENTO Scene ตารางสถานะ TLS"><figcaption><b>งานรวม ล็อกสายด้วย MQTTS</b><br>Scene ถังน้ำเล็ก (<code>tiny/</code>)<br>ใช้จริง: ข้อมูลถังน้ำในโรงงาน คนในวง Wi-Fi เดียวกันดักอ่านไม่ออก</figcaption></figure>
 </div>
 
 <div class="timeline">
@@ -176,6 +179,8 @@ Embedded Systems Integration · คาบ 5 / 15
 <div style="flex:10;background:#f9a825"><b>2:40</b>DT<br>Define</div>
 <div style="flex:10;background:#37474f"><b>2:50</b>สรุปท้ายคาบ</div>
 </div>
+
+<div class="tip">ไม่มีบอร์ดหรือ Wi-Fi วันนี้: กิจกรรม 2 รันบน Emulator ได้เลย ส่วนกิจกรรม 3–4 และงานรวมให้ทำหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม" (Emulator + Scene ถังน้ำเล็ก <code>tiny-tank</code>)</div>
 
 <div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene · ใบงาน sessions/s05-mqtt-mqtts/README.md</div>
 
@@ -189,7 +194,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <figure><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอผลลัพธ์ บอกว่าส่ง 10 กลับมาจริง 10"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: บอกว่าส่ง 10 ใบ กลับมาจริง 10 ใบ</figcaption></figure>
 </div>
 
-<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
+<div class="tip">ก่อนส่งงาน ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
 
 <div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
@@ -585,7 +590,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div class="chal"><b>ท้าทาย:</b> payload ของหน้างานใครเล็กที่สุด แต่เพื่อนอ่านแล้วเข้าใจทุกคีย์โดยไม่ต้องถาม?</div>
 
 ---
-## กิจกรรม 1 (1/2) อุ่นเครื่อง: เปิดไฟล์และใส่ Wi-Fi
+## กิจกรรม 1 (1/2) ต่อ Wi-Fi ครั้งแรก: เปิดไฟล์และใส่ Wi-Fi
 
 <div class="play">
 <div>
@@ -602,12 +607,12 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <li><span>ที่บรรทัด 17 พิมพ์ชื่อวง Wi-Fi ที่บอร์ดใช้ได้ (Hotspot มือถือของทีม หรือวงที่โค้ชบอก) ใน <code>WIFI_SSID</code></span></li>
 <li><span>ที่บรรทัด 18 พิมพ์รหัสของวง Wi-Fi นั้นใน <code>WIFI_PASS</code></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> แท็บ Python มีโค้ดของไฟล์นี้ และบรรทัด 17 กับ 18 เป็นของ Wi-Fi ที่บอร์ดใช้แล้ว</div>
+<div class="see"><b>ควรเห็น</b> แท็บ Python บรรทัด 1 คือ <code># 01_wifi_first_connect.py</code> · <b>ผ่านเมื่อ</b> บรรทัด 17 กับ 18 เป็นของ Wi-Fi ที่บอร์ดใช้แล้ว<br><b>ไม่มีบอร์ดหรือ Wi-Fi:</b> ทำขั้น 1–2 แล้วไปหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม"</div>
 </div>
 </div>
 
 ---
-## กิจกรรม 1 (2/2) อุ่นเครื่อง: รัน อ่านผล และเก็บกวาด
+## กิจกรรม 1 (2/2) ต่อ Wi-Fi ครั้งแรก: รัน อ่านผล และเก็บกวาด
 
 <div class="play">
 <div>
@@ -622,14 +627,14 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <li><span>จดเวลาที่ใช้ต่อ (ms) และ IP จากจอบอร์ด<br>ถ้าบอร์ดต่อ Wi-Fi อยู่แล้ว จะได้ 0 ms นี่ปกติ ให้จด 0 ms ตามที่เห็น พร้อม IP</span></li>
 <li><span>ที่บรรทัด 18 แก้รหัสกลับเป็นตัวยึดเดิมทันที</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดจริงแสดง IP ของวงห้อง (ไม่ใช่ <code>0.0.0.0</code>) และเวลาที่ใช้ต่อ และสำเนาบน IDE ไม่มีรหัสจริงค้างอยู่แล้ว</div>
+<div class="see"><b>ควรเห็น</b> ป้าย "กำลังต่อ" สีส้มก่อน แล้วจอนิ่ง จากนั้นเวลาที่ใช้ต่อ (ms) กับ IP ขึ้นตัวใหญ่ · <b>ผ่านเมื่อ</b> จอบอร์ดจริงแสดง IP ของวงห้อง (ไม่ใช่ <code>0.0.0.0</code>) และเวลาที่ใช้ต่อ และสำเนาบน IDE ไม่มีรหัสจริงค้างอยู่แล้ว<br><b>ไม่มีบอร์ดหรือ Wi-Fi:</b> ดูภาพจอด้านซ้าย แล้วไปหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม"</div>
 </div>
 </div>
 
 <div class="tip">① จอนิ่งได้ถึงราว 85 วินาที ยังไม่ได้ค้าง รอก่อน ② ตอนยังไม่ต่อ wifi.ip() คืน <code>"0.0.0.0"</code> ซึ่ง <code>if</code> ถือว่าจริง ③ Authentication Failed คือรหัสผิด · Network Not Found คืออยู่นอกระยะ</div>
 
 ---
-## กิจกรรม 2 (1/2) ตั้งชื่อก่อนส่ง: topic
+## กิจกรรม 2 (1/2) ตั้งชื่อ topic ก่อนส่ง
 
 <div class="play">
 <div>
@@ -647,14 +652,14 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <li><span>เขียน topic 4 ตัวของหน้างานที่เลือกลงใบงาน</span></li>
 <li><span>เขียน wildcard 2 ตัวที่ฝั่งรับจะใช้ลงใบงาน</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดแสดง topic ขึ้นต้น <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> สีเขียว และ wildcard สีส้ม และใบงานมี topic ครบ 4 ตัว</div>
+<div class="see"><b>ควรเห็น</b> การ์ดเขียว 4 แถว <code>bento / ชื่อผู้ใช้ / telemetry · event · status · command</code> และการ์ดส้ม 2 แถว wildcard · <b>ผ่านเมื่อ</b> ใบงานมี topic ของหน้างานฉันครบ 4 ตัว<br><b>ไม่มีบอร์ด:</b> กด <b>▶ Run on Emulator</b> แทน <b>Program to Device</b> ไฟล์นี้ไม่ต่อเน็ต จอเหมือนกัน</div>
 </div>
 </div>
 
 <div class="tip">① wildcard ใช้ตอน subscribe เท่านั้น ใส่ตอน publish จะไม่มีใครได้รับ ② จอขึ้นแต่ชื่อผู้ใช้ตัวยึด: ยังไม่ได้แก้บรรทัด 16 หรือลืมกด <b>Program to Device</b> ③ อ่านกับดักบนหัวไฟล์</div>
 
 ---
-## กิจกรรม 2 (2/2) ตั้งชื่อก่อนส่ง: payload
+## กิจกรรม 2 (2/2) ตั้งรูปข้อความ (payload) ก่อนส่ง
 
 <div class="play">
 <div>
@@ -671,7 +676,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <li><span>แก้ <code>good</code> บรรทัด 48–51 เป็น payload ของหน้างาน มี <code>id</code> มีหน่วย ตัวเลขเป็นตัวเลข</span></li>
 <li><span>กด <b>Program to Device</b> อีกครั้ง แล้วจดขนาดใหม่ลงตาราง 4 แถวของใบงาน</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ตารางในใบงานครบ 4 แถว พร้อมขนาดไบต์ที่อ่านจากจอบอร์ดจริง</div>
+<div class="see"><b>ควรเห็น</b> แท่งสามแท่ง หลวมเกินไป · แน่นเกินไป · พอดี แต่ละแท่งมีขนาดเป็นไบต์ · <b>ผ่านเมื่อ</b> ตารางในใบงานครบ 4 แถว พร้อมขนาดไบต์ที่อ่านจากจอ<br><b>ไม่มีบอร์ด:</b> กด <b>▶ Run on Emulator</b> แทน ไฟล์นี้ไม่ต่อเน็ต อ่านขนาดไบต์จากจอ Emulator</div>
 </div>
 </div>
 
@@ -697,7 +702,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <li><span>กด <b>Open in Python</b></span></li>
 <li><span>ที่บรรทัด 18 พิมพ์ชื่อผู้ใช้ใน <code>USERNAME</code></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ตัวรับขึ้นสถานะเชื่อมต่อและ subscribe แล้ว และบรรทัด 18 ไม่ใช่ตัวยึดเดิม</div>
+<div class="see"><b>ควรเห็น</b> MQTT Explorer ขึ้นสถานะเชื่อมต่อ ยังเงียบเพราะบอร์ดยังไม่ส่ง · <b>ผ่านเมื่อ</b> subscribe แล้ว และบรรทัด 18 ไม่ใช่ตัวยึดเดิม<br><b>ไม่มีบอร์ด Wi-Fi หรือบัญชี:</b> โค้ชสาธิตกิจกรรม 3 บนโปรเจกเตอร์ แล้วทำหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม"</div>
 </div>
 </div>
 
@@ -714,20 +719,19 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div>
 <ol class="steps">
 <li><span>ที่บรรทัด 19 พิมพ์รหัสผ่านบนบัตรใน <code>PASSWORD</code></span></li>
-<li><span>ที่บรรทัด 22 พิมพ์ชื่อวง Wi-Fi ที่บอร์ดใช้ได้ (Hotspot มือถือของทีม หรือวงที่โค้ชบอก) ใน <code>WIFI_SSID</code></span></li>
-<li><span>ที่บรรทัด 23 พิมพ์รหัสของวง Wi-Fi นั้นใน <code>WIFI_PASS</code></span></li>
+<li><span>ที่บรรทัด 22 พิมพ์ชื่อวง Wi-Fi ที่บอร์ดใช้ได้ (Hotspot มือถือของทีม หรือวงที่โค้ชบอก) ใน <code>WIFI_SSID</code> และที่บรรทัด 23 พิมพ์รหัสวงนั้นใน <code>WIFI_PASS</code></span></li>
 <li><span>กด <b>Program to Device</b></span></li>
 <li><span>ดูป้ายสามขั้นบนจอบอร์ดไล่เป็นสีเขียว</span></li>
 <li><span>ดูที่ตัวรับ: ข้อความ 10 ใบ <code>count</code> เรียง 1 ถึง 10</span></li>
-<li><span>ส่งสำเนาให้โค้ช: แก้บรรทัด 26 เป็น <code>TOPIC = "class/&lt;รหัสรุ่น&gt;/" + USERNAME + "/telemetry"</code><br><code>&lt;รหัสรุ่น&gt;</code> ดูที่หน้า /me ถ้าไม่ใส่หรือผิด ข้อความจะถูกทิ้งเงียบ ๆ ไม่มีข้อความผิดพลาด</span></li>
+<li><span>ส่งสำเนาให้โค้ช: แก้บรรทัด 26 เป็น <code>TOPIC = "class/&lt;รหัสรุ่น&gt;/" + USERNAME + "/telemetry"</code><br><code>&lt;รหัสรุ่น&gt;</code> ดูที่ /me ผิดแล้วข้อความถูกทิ้งเงียบ ๆ</span></li>
 <li><span>กด <b>Program to Device</b> อีกรอบ เมื่อโค้ชบอก</span></li>
 <li><span>แก้บรรทัด 19 และ 23 กลับเป็นตัวยึดเดิมทันที</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ตัวรับของเราเห็นครบ 10 ข้อความ <code>count</code> เรียง 1 ถึง 10 ไม่ข้าม <code>id</code> ตรงกับชื่อผู้ใช้ และโค้ชเห็นสำเนาบนจอรวม</div>
+<div class="see"><b>ควรเห็น</b> ป้าย WiFi · broker · publish เขียวทีละขั้น ตัวรับขึ้น JSON (<code>id</code> <code>count</code> <code>uptime_s</code>) ใบละ 2 วินาที · <b>ผ่านเมื่อ</b> ครบ 10 ข้อความ <code>count</code> 1 ถึง 10 ไม่ข้าม และโค้ชเห็นสำเนาบนจอรวม<br><b>ไม่มีบอร์ด Wi-Fi หรือบัญชี:</b> ทำหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม"</div>
 </div>
 </div>
 
-<div class="tip">① ป้ายขั้น 2 แดง: ชื่อผู้ใช้หรือรหัสผ่านผิด สะกด broker ผิด หรือ Wi-Fi ปิดพอร์ต 8886 ② <code>client_id</code> ซ้ำเพื่อน สองบอร์ดเตะกันหลุด ③ ต่อได้แต่ตัวรับเงียบ: topic อยู่นอกพื้นที่ ถูกทิ้งเงียบ ๆ ④ TLS คือการใส่กุญแจให้ข้อมูลระหว่างบอร์ดกับ broker ไฟล์ตั้ง <code>tls=True</code> (บรรทัด 96) ให้แล้ว ไม่ต้องแก้ ⑤ เฟิร์มแวร์ต่ำกว่า 1.13.4: ทางสำรอง <code>port=1884</code> ไม่เข้ารหัส (ใบงาน)</div>
+<div class="tip">① ป้ายขั้น 2 แดง: ชื่อผู้ใช้ รหัสผ่าน หรือ broker สะกดผิด หรือ Wi-Fi ปิดพอร์ต 8886 ② <code>client_id</code> ซ้ำเพื่อน สองบอร์ดเตะกันหลุด ③ ต่อได้แต่ตัวรับเงียบ: topic อยู่นอกพื้นที่ ④ ไฟล์ตั้ง <code>tls=True</code> (บรรทัด 96) ให้แล้ว ⑤ เฟิร์มแวร์ต่ำกว่า 1.13.4: ใช้ทางสำรอง <code>port=1884</code> (ใบงาน)</div>
 
 ---
 
@@ -806,7 +810,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 <li><span>กด <b>Program to Device</b></span></li>
 <li><span>รอไฟ MQTT มุมขวาบนของจอบอร์ดเป็นสีเขียว</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ไฟ MQTT บนจอบอร์ดเป็นสีเขียว บอร์ดกำลังรอคำสั่งที่ topic <code>bento/&lt;ชื่อผู้ใช้&gt;/command</code> (บรรทัด 31 ตั้งให้แล้ว)</div>
+<div class="see"><b>ควรเห็น</b> จอขึ้น "กำลังรอคำสั่ง" มีจุดวิ่งและเลข "รอบที่" เพิ่มขึ้นเรื่อย ๆ · <b>ผ่านเมื่อ</b> ไฟ MQTT บนจอบอร์ดเป็นสีเขียว บอร์ดกำลังรอคำสั่งที่ topic <code>bento/&lt;ชื่อผู้ใช้&gt;/command</code> (บรรทัด 31 ตั้งให้แล้ว)<br><b>ไม่มีบอร์ด Wi-Fi หรือบัญชี:</b> ไปหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม" ดู <code>tiny/pump/cmd</code> คำสั่งที่บอร์ดส่ง</div>
 </div>
 </div>
 
@@ -831,14 +835,14 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 <li><span>ที่ IDE แก้บรรทัด 22 และ 25 กลับเป็นตัวยึดเดิมทันที</span></li>
 </ol>
 <p>ส่งจาก Terminal ของ Mac หรือ Linux ก็ได้ (คำสั่งอยู่ในใบงาน)</p>
-<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบอร์ดเปลี่ยน "คำสั่งล่าสุด" ตามข้อความจากโน้ตบุ๊ก และข้อความที่ไม่ใช่ JSON ไม่ทำให้โปรแกรมตาย</div>
+<div class="see"><b>ควรเห็น</b> <code>count</code> → ป้ายเป็น count เลขใหญ่ +1 (3 ครั้งได้ 3) · <code>beep</code> → ป้ายเป็น beep เลขเป็น 4 · <code>hello</code> → ป้ายแดง "ไม่รู้จัก:" และโปรแกรมไม่ตาย · <b>ผ่านเมื่อ</b> โค้ชเห็น "คำสั่งล่าสุด" เปลี่ยนตามที่ส่ง<br><b>ไม่มีบอร์ด Wi-Fi หรือบัญชี:</b> ทำหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม"</div>
 </div>
 </div>
 
 <div class="tip">① payload เป็น <code>bytes</code> ต้อง <code>.decode()</code> ② บอร์ดเงียบ: topic ที่ส่งต้องตรงกับ <code>TOPIC_CMD</code> ทุกชั้น และเป็นบัญชีเดียวกัน (topic นอกพื้นที่ถูกทิ้งเงียบ ๆ)</div>
 
 ---
-## กิจกรรม 4 (3/4) ส่งแล้วไม่ได้แปลว่าถึง: รอบปกติ
+## กิจกรรม 4 (3/4) นับว่าถึงจริงกี่ใบ: รอบปกติ
 
 <div class="play">
 <div>
@@ -855,14 +859,14 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 <li><span>กด <b>Program to Device</b> (topic บรรทัด 33 คือ <code>bento/&lt;ชื่อผู้ใช้&gt;/echo</code> ตั้งให้แล้ว ไฟล์รอ 1 วินาทีหลัง subscribe)</span></li>
 <li><span>รอจอขึ้น "ต่างกัน … ใบ" แล้วจดเลขซ้าย (บอกว่าส่งแล้ว) และเลขขวา (กลับมาจริง) ลงตาราง</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ตารางมีเลขรอบปกติ (ซ้ายกับขวาควรเท่ากันหรือใกล้กัน)</div>
+<div class="see"><b>ควรเห็น</b> เลขซ้าย (publish บอกว่าสำเร็จ) กับเลขขวา (กลับมาจริง) และ "ต่างกัน … ใบ" เขียวถ้าครบ แดงถ้าไม่ครบ · <b>ผ่านเมื่อ</b> ตารางมีเลขรอบปกติ<br><b>ไม่มีบอร์ด Wi-Fi หรือบัญชี:</b> ดูภาพจอด้านซ้าย (ส่ง 10 กลับมา 10) แล้วทำหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม"</div>
 </div>
 </div>
 
 <div class="tip">จอขึ้น "ปฏิเสธ": ตรวจชื่อผู้ใช้ที่หน้า /me และรหัสผ่านบนบัตร (ยังเป็นตัวยึดเดิมหรือเปล่า)</div>
 
 ---
-## กิจกรรม 4 (4/4) ส่งแล้วไม่ได้แปลว่าถึง: รอบถูกรบกวน
+## กิจกรรม 4 (4/4) นับว่าถึงจริงกี่ใบ: รอบถูกรบกวน
 
 <div class="play">
 <div>
@@ -879,7 +883,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 <li><span>ที่บรรทัด 21 และ 22 ใส่ Wi-Fi ที่บอร์ดใช้กลับ แล้วกด <b>Program to Device</b></span></li>
 <li><span>แก้บรรทัด 22 และ 26 กลับเป็นตัวยึดเดิมทันที</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ตารางมีเลขสองรอบ และรอบถูกรบกวนผลต่างมากกว่ารอบปกติ</div>
+<div class="see"><b>ควรเห็น</b> จอสรุปขึ้น "ต่างกัน … ใบ" · ถ้าเป็น 0 แปลว่าปิด Hotspot ช้าไป ทำรอบนี้ใหม่ · <b>ผ่านเมื่อ</b> ตารางมีเลขสองรอบ<br><b>ไม่มี Hotspot หรือบอร์ด:</b> โค้ชสาธิตรอบนี้บนโปรเจกเตอร์ นักเรียนจดเลขจากจอโค้ช</div>
 </div>
 </div>
 
@@ -927,6 +931,30 @@ for i in range(1, N + 1):
 </div>
 
 <div class="tip">① ข้อความใหม่ทับของเก่าเงียบ ๆ ถ้าถามไม่ทัน ② ข้อความที่ไม่ใช่ JSON ต้องไม่ทำให้โปรแกรมตาย ③ <code>claimed ≠ seen</code> เมื่อไร ป้ายผลต่างจะเป็นสีแดง</div>
+
+---
+
+## ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม: ทำแทนบน Emulator กับ Scene
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s00-ide-live.webp" alt="BENTO IDE: บรรทัด 1 ถึง 5 ที่วางจาก Scene ปุ่ม Run on Emulator ป้าย LIVE บนจอจำลอง และข้อความ connected to the real broker" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator (คาบ 1) · เลขในภาพ ① บรรทัดที่วางทับ ② Run on Emulator ③ ป้าย LIVE ④ ข้อความ connected · ใช้แทนกิจกรรม 3–4 และงานรวมเมื่อบอร์ด Wi-Fi หรือบัญชี broker ไม่พร้อม</div>
+</div>
+<div>
+<p><b>ก่อนเริ่ม</b> ตัวอย่าง <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> ส่งและรับ topic จริงกับ Scene บนโน้ตบุ๊กเครื่องเดียวกัน ไม่ใช้ Wi-Fi ห้อง ไม่ใช้บัญชี broker</p>
+<ol class="steps">
+<li><span>Scene: <b>ถังน้ำเล็ก</b> · <b>×10</b> · เปิด <b>แผงช่าง</b> · แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> · คัดลอก 5 บรรทัด (ขั้นละเอียดอยู่ในคาบ 1 กิจกรรม 1)</span></li>
+<li><span>IDE: เปิด <code>tiny-tank</code> › <b>Open in Python</b> · ลากเลือกบรรทัด 1–5 แล้ววางทับ</span></li>
+<li><span>กด <b>Run on Emulator</b> · Chrome ถาม Access other apps and services กด <b>Allow</b></span></li>
+<li><span>รอป้ายมุมขวาบนของจอจำลองเป็น <b>LIVE</b> แล้วแตะ <b>เปิด/ปิดปั๊ม</b> (ก่อน Stop แตะปิดปั๊มก่อน)</span></li>
+<li><span>ที่ Scene ดูแผง <b>ข้อความ MQTT</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> <code>tiny/tank</code> Scene ส่ง <code>{"level":…,"pump":…}</code> · <code>tiny/pump/cmd</code> บอร์ดส่ง <code>{"on":…}</code> · <code>tiny/pump/state</code> Scene ตอบกลับ คำสั่งกับคำตอบมาเป็นคู่</div>
+</div>
+</div>
+
+<div class="tip">ภารกิจ <b>เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น</b> (<code>first_fill</code>) ของถังน้ำเล็ก: ตัวอย่างที่ยังไม่แก้ และไม่มีใครแตะปุ่มปั๊ม Scene ตัดสิน <b>ไม่ผ่าน</b> (ปั๊มไม่เปิดภายใน 30 วินาทีหลังระดับ ≤ 20) วิธีทำให้ผ่านอยู่ในคาบ 1</div>
 
 ---
 
@@ -1141,7 +1169,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 <li><span>ตอบสามข้อลงใบงาน (หน้าถัดไป)</span></li>
 <li><span>reTerminal ก่อน 2.3.3: จบแล้วตั้ง <b>โหมด TLS ของโบรกเกอร์</b> กลับเป็น <b>ปิด</b> แล้วกด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b> (2.3.3 ขึ้นไปเปิดค้างได้)</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> จอ Eva Kit ขึ้น <b>LIVE</b> พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น <code>tiny/dev/eva-&lt;เลขโต๊ะ&gt;/telemetry</code> แผงต่อบอร์ดมีป้าย <b>TLS</b> ข้างชื่อ และถ้าส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที ถ้าจอยังไม่ขึ้น LIVE: รอ 5 ถึง 10 วินาทีให้ส่งรอบแรก ถ้ายังไม่ขึ้นตรวจ IP ที่บรรทัด 37 และว่าแผ่นรหัสจับคู่สำเร็จแล้ว</div>
+<div class="see"><b>ควรเห็น</b> (ถ้าบอร์ดพร้อม) จอ Eva Kit ขึ้น <b>LIVE</b> พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น <code>tiny/dev/eva-&lt;เลขโต๊ะ&gt;/telemetry</code> แผงต่อบอร์ดมีป้าย <b>TLS</b> ข้างชื่อ และถ้าส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที ถ้าจอยังไม่ขึ้น LIVE: รอ 5 ถึง 10 วินาทีให้ส่งรอบแรก ถ้ายังไม่ขึ้นตรวจ IP ที่บรรทัด 37 และว่าแผ่นรหัสจับคู่สำเร็จแล้ว<br><b>ไม่มีบอร์ด:</b> ขั้น 1–3 ทำที่ Scene ได้เลย ขั้น 4–6 โค้ชสาธิตบนโปรเจกเตอร์ แล้วตอบสามข้อจากหน้า "ท่อสองแบบ" กับ "ของจริง: คำสั่งเดียวกัน ดักได้จากสองพอร์ต"</div>
 
 </div>
 </div>
@@ -1182,7 +1210,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอหลุดแล้วต่อใหม่แบบเว้นระยะ พร้อมกราฟระยะรอ" style="max-height:290px"></div>
-<div class="quest"><b class="lv">เพิ่มเติม A</b> หลุดแล้วต่อใหม่แบบเว้นระยะ · <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> → <b>Open in Python</b> · บรรทัด 22–23 เป็น Hotspot มือถือ · 26 <code>USERNAME</code> · 27 <code>PASSWORD</code> → <b>Program to Device</b> · ขึ้น online แล้วปิด Hotspot ราว 30 วินาทีจึงเปิดใหม่ · แก้บรรทัด 23, 27 กลับเป็นตัวยึด<br><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> ต่อใหม่แบบเว้นระยะเมื่อสายหลุด · <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> → <b>Open in Python</b> · บรรทัด 22–23 เป็น Hotspot มือถือ · 26 <code>USERNAME</code> · 27 <code>PASSWORD</code> → <b>Program to Device</b> · ขึ้น online แล้วปิด Hotspot ราว 30 วินาทีจึงเปิดใหม่ · แก้บรรทัด 23, 27 กลับเป็นตัวยึด<br><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>
@@ -1222,7 +1250,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 ---
 
-## ผสมจริง + จำลอง ขั้น A: ค่าจริงจาก Eva ข้างค่าจำลองของ Scene
+## แยกค่าจริงจาก Eva ออกจากค่าจำลองของ Scene (ผสมจริง + จำลอง ขั้น A)
 
 <div class="quest"><b class="lv">ผสมจริง + จำลอง</b> แยกแถวที่ Eva ส่งจริงออกจากแถวที่ Scene จำลอง<br><b>ทำ:</b> ตอนงานรวมส่งค่าเข้า Scene แล้ว เปิดแผงข้อความ MQTT ฝั่งขวา <b>ที่เน้นดู</b> กด <b>+ ที่มา</b> พิมพ์ <code>บอร์ด</code> กด Enter แล้วลบชิปนั้น ทำซ้ำด้วย <code>scene</code><br><b>ผ่านเมื่อ:</b> บอกได้ว่าแถวไหนค่าจริงจาก Eva และแถวไหน Scene จำลอง</div>
 
@@ -1232,13 +1260,13 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 ## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> ส่งและรับข้อความบน broker ที่มีรหัสผ่านและพื้นที่ของตัวเอง (ต่างจาก broker สาธารณะที่ใครก็อ่านได้) ทำก่อนกิจกรรม 3 เพื่อรู้ว่าบัญชีใช้ได้<br><b>ทำ:</b> เตรียมชื่อผู้ใช้จาก <code>/me</code> กับรหัสผ่านบนบัตรก่อน แล้วเปิด MQTT Explorer ต่อ <code>broker.bentoedge.com</code> พอร์ต <code>8886</code> เปิด Encryption (tls) และตรวจใบรับรอง ชื่อผู้ใช้ <code>&lt;ชื่อผู้ใช้&gt;</code> รหัสผ่าน <code>&lt;รหัสผ่านของฉัน&gt;</code> subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code> และ <code>class/&lt;รหัสรุ่น&gt;/#</code> แล้วส่งข้อความไป <code>bento/&lt;ชื่อผู้ใช้&gt;/test</code> จากนั้นส่งไป <code>class/&lt;รหัสรุ่น&gt;/x</code> (ไม่มาเพราะ ACL ทิ้งเงียบ) เทียบกับ <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/x</code> (มา) กิจกรรม 3 และ 4 ใช้ broker และบัญชีเดียวกันนี้ ทางหลักบนโบรกเกอร์ห้องเรียนคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป และต่อได้เฉพาะ <code>broker.bentoedge.com</code> เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต <code>1884</code> (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน)<br><b>ผ่านเมื่อ:</b> เห็นข้อความของตัวเองใน <code>bento/&lt;ชื่อผู้ใช้&gt;/test</code> และ <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/x</code> แต่ไม่เห็น <code>class/&lt;รหัสรุ่น&gt;/x</code> และอธิบายได้ว่าเพราะอะไร</div>
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> ส่งและรับข้อความบน broker ที่มีรหัสผ่านและพื้นที่ของตัวเอง (ต่างจาก broker สาธารณะที่ใครก็อ่านได้) ทำก่อนกิจกรรม 3 เพื่อรู้ว่าบัญชีใช้ได้<br><b>ทำ:</b> เตรียมชื่อผู้ใช้จาก <code>/me</code> กับรหัสผ่านบนบัตรก่อน แล้วเปิด MQTT Explorer ต่อ <code>broker.bentoedge.com</code> พอร์ต <code>8886</code> เปิด Encryption (tls) และตรวจใบรับรอง ชื่อผู้ใช้ <code>&lt;ชื่อผู้ใช้&gt;</code> รหัสผ่าน <code>&lt;รหัสผ่านของฉัน&gt;</code> subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code> และ <code>class/&lt;รหัสรุ่น&gt;/#</code> แล้วส่งข้อความไป <code>bento/&lt;ชื่อผู้ใช้&gt;/test</code> จากนั้นส่งไป <code>class/&lt;รหัสรุ่น&gt;/x</code> (ไม่มาเพราะ ACL ทิ้งเงียบ) เทียบกับ <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/x</code> (มา) กิจกรรม 3 และ 4 ใช้ broker และบัญชีเดียวกันนี้<br><b>ควรเห็น</b> สองข้อความแรกขึ้นในตัวรับ ข้อความที่ส่งไป <code>class/&lt;รหัสรุ่น&gt;/x</code> ไม่ขึ้นเลย และไม่มีข้อผิดพลาด<br><b>ผ่านเมื่อ:</b> เห็นข้อความของตัวเองใน <code>bento/&lt;ชื่อผู้ใช้&gt;/test</code> และ <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/x</code> แต่ไม่เห็น <code>class/&lt;รหัสรุ่น&gt;/x</code> และอธิบายได้ว่าเพราะอะไร</div>
 
-<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วทั้งสองพอร์ต MQTT Explorer ยังไม่ได้ทดสอบ ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป และต่อได้เฉพาะ <code>broker.bentoedge.com</code> เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต <code>1884</code> (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) ถ้า MQTT Explorer ต่อไม่ได้ ใช้ <code>mosquitto_sub</code> กับ <code>mosquitto_pub</code> แทน หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
 ---
 
-## สนามของฉัน: ต้นไม้ topic ของหน้างานฉัน
+## วาดต้นไม้ topic ของหน้างานฉัน (สนามของฉัน)
 
 <div class="quest"><b class="lv">หน้างานของกลุ่ม</b> อ่านได้ว่าข้อมูลของหน้างานวิ่งผ่าน topic ไหน และบอร์ดรายงานภารกิจไปที่ไหน<br><b>ทำ:</b> ทำขั้น 2 แล้วกดหยุดแผงข้อความ MQTT จด topic ของระบบกลุ่ม วาดเป็นต้นไม้ ชี้ว่า <code>on_&lt;id ของภารกิจ&gt;()</code> ใช้ค่าจาก topic ไหน และบอร์ดส่งผลไปที่ <code>&lt;คำนำหน้า&gt;gateway/status</code><br><b>ผ่านเมื่อ:</b> ภาพต้นไม้ topic ที่วงจุดที่ภารกิจใช้ และภาพแท็บภารกิจ</div>
 
