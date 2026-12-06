@@ -161,11 +161,14 @@ Embedded Systems Integration · คาบ 7 / 15
 
 ## วันนี้เราจะได้อะไร
 
-<div class="trio anim-in">
-<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ T-201 ระดับน้ำ 51.8 เปอร์เซ็นต์ ระดับตั้ง 60 ปุ่มปั๊มเปิดปิด"><figcaption style="font-size:.74em"><b>กิจกรรม 1–2</b> reTerminal อ่านและสั่ง PLC ด้วย Modbus TCP</figcaption></figure>
-<figure><img src="img/course/s06-eva-plain.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม eva-00 ป้าย LIVE ส่งค่าลูกบิดทุก 2 วินาที"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> Eva Kit ส่งค่าจริงทาง MQTT ไปที่ <b>broker.bentoedge.com</b> ด้วย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a></figcaption></figure>
-<figure><img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน"><figcaption style="font-size:.74em"><b>กิจกรรม 4</b> จอบอกเมื่อข้อมูลขาด ด้วย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a></figcaption></figure>
-</div>
+| ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
+|---|---|---|
+| <img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ T-201 ระดับน้ำ 51.8 เปอร์เซ็นต์ ระดับตั้ง 60 ปุ่มปั๊มเปิดปิด" style="height:40px;filter:none"> | **กิจกรรม 1 ดูปั๊มตัดสินใจเอง** · <code>modbus-tank-pump</code> | ผู้คุมสถานีสูบน้ำรู้ว่าปั๊มหยุดเพราะ PLC สั่ง ไม่ใช่จอพัง |
+| <img src="img/course/s06-regbrowser-plain.webp" alt="จอดูทุก register ของ PLC 8 แถว ค่าดิบและค่าที่แปลงแล้ว" style="height:40px;filter:none"> | **ลองเล่น ดูค่าดิบเทียบค่าที่แปลงแล้ว** · <code>modbus-register-browser</code> | ช่างเปิดตารางรีจิสเตอร์ของ PLC ดูก่อนต่อจอ |
+| <img src="img/course/s06-face-plain.webp" alt="จอมอเตอร์สายพาน M-101 ความเร็ว 110 ขวดต่อนาที กระแส 9.4 A ป้าย SIM" style="height:40px;filter:none"> | **กิจกรรม 2 อ่านตารางรีจิสเตอร์สี่ชนิด** · <code>modbus-tank-pump</code> และ <code>modbus-motor-faceplate</code> (อ่านใน Emulator เท่านั้น ไม่มีบน Eva Kit) | ช่างอ่านค่าดิบ 74 ของมอเตอร์ว่าคือ 7.4 A |
+| <img src="img/course/s06-eva-plain.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม eva-00 ป้าย LIVE ส่งค่าลูกบิดทุก 2 วินาที" style="height:40px;filter:none"> | **กิจกรรม 3 ส่งค่าจาก Eva Kit ไปจอ reTerminal** · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> (ต้นแบบ <code>aiot-s10-08-real-sensor-leaves-the-board</code>) | ตัวส่งหน้างานส่งระดับน้ำไปจอห้องควบคุม |
+| <img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน" style="height:40px;filter:none"> | **กิจกรรม 4 ทำให้จอบอกว่าข้อมูลขาด** · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · ภารกิจ Scene ที่เกี่ยวข้อง <code>plc_offline</code> (โค้ชเฉลยบนจอ) | จอห้องควบคุมไม่โชว์ค่าเก่าเหมือนเป็นค่าปกติ |
+| <img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ" style="height:40px;filter:none"> | **งานรวม เพิ่มค่าใหม่ 1 ค่าแล้ววาดแผนที่ข้อมูล** · เพิ่มเติม <code>modbus-line-overview</code> (ไม่มีบน Eva Kit) | ทำจอสายงานของเราให้บอกที่มาของทุกตัวเลข |
 
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
@@ -177,16 +180,16 @@ Embedded Systems Integration · คาบ 7 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>DT<br>สรุปท้ายคาบ</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ใบงาน sessions/s07-modbus-link/README.md</div>
+<div class="credit">ทำบน BENTO Emulator ได้ทุกขั้น · ขั้นที่ใช้ reTerminal โค้ชสาธิต มีภาพสำรอง · Eva Kit ไม่มี Modbus (ใช้ MQTT) · ใบงาน sessions/s07-modbus-link/README.md</div>
 
 ---
 
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> ได้เลย (PLC จำลองอยู่ในไฟล์)<br><small>ครั้งแรกที่เปิด IDE จะมีหน้า EULA ให้กดยอมรับก่อน</small></figcaption></figure>
+<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> ได้เลย ไม่ต้องมีบอร์ด (PLC จำลองอยู่ในไฟล์)<br><small>ครั้งแรกที่เปิด IDE จะมีหน้า EULA ให้กดยอมรับก่อน</small></figcaption></figure>
 <figure><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์สี่ตารางของ PLC ในฟาร์มผัก" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "รีจิสเตอร์สี่ชนิดของ Modbus" หน้าเดียว แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
-<figure><img src="img/course/s06-face-plain.webp" alt="จอมอเตอร์สายพาน M-101 ความเร็ว 110 ขวดต่อนาที กระแส 9.4 A ป้าย SIM"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอนี้อ่านและสั่ง PLC บอกตัวเองว่ามันตอบคำถามอะไรให้คนหน้าเครื่อง</figcaption></figure>
+<figure><img src="img/course/s06-face-plain.webp" alt="จอมอเตอร์สายพาน M-101 ความเร็ว 110 ขวดต่อนาที กระแส 9.4 A ป้าย SIM"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอมอเตอร์ <code>modbus-motor-faceplate</code> (เปิดอ่านใน Emulator ได้ ไม่มีบน Eva Kit) บอกตัวเองว่ามันตอบคำถามอะไรให้คนหน้าเครื่อง</figcaption></figure>
 </div>
 
 <div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (ตาราง <code>REGISTERS</code> · <code>fresh = age &lt; STALE_MS</code> · <code>client_id</code>)</div>
@@ -256,7 +259,7 @@ Embedded Systems Integration · คาบ 7 / 15
 
 ดูตามลูกศร Eva Kit ส่งค่าทาง MQTT ผ่าน broker ไปที่ reTerminal แล้ว reTerminal ส่งคำรับทราบกลับ และถาม PLC ด้วย Modbus TCP
 
-<div class="credit">คอร์สนี้ให้ reTerminal อ่าน PLC (ทุกบอร์ดมี modbus แบบผู้ถามเท่านั้น) · Eva Kit ใช้ TLS พอร์ต 8886 · reTerminal ไม่มี TLS จึงใช้พอร์ต 1884 (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน)</div>
+<div class="credit">คอร์สนี้ให้ reTerminal อ่าน PLC (ตัวอย่าง Modbus ไม่มีบน Eva Kit จึงใช้ Eva วัดค่าแล้วส่ง MQTT) · Eva Kit ใช้ TLS พอร์ต 8886 · reTerminal ไม่มี TLS จึงใช้พอร์ต 1884 (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน)</div>
 
 ---
 
@@ -575,29 +578,29 @@ Embedded Systems Integration · คาบ 7 / 15
 
 # กิจกรรมของวันนี้
 
-<div class="lead">ทำคนเดียวบน reTerminal ของตัวเองได้ทุกกิจกรรม ติดเกิน 5 นาที ใช้คำใบ้ทีละขั้นก่อน</div>
+<div class="lead">ทำคนเดียวใน BENTO Emulator ได้ทุกกิจกรรม · กิจกรรม 3 ใช้ Eva Kit ถ้าบอร์ดพร้อม · ขั้นที่ใช้ reTerminal โค้ชสาธิต มีภาพสำรอง · ติดเกิน 5 นาที ใช้คำใบ้ทีละขั้นก่อน</div>
 
 <div class="flow"><b>กิจกรรม 1<br>PLC ตัดสินใจเอง</b><i>→</i><b>กิจกรรม 2<br>อ่านตาราง REGISTERS</b><i>→</i><b>กิจกรรม 3<br>Eva → reTerminal</b><i>→</i><b>กิจกรรม 4<br>ข้อมูลขาด + รับทราบ</b><i>→</i><b>งานรวม<br>สายสนามของฉัน</b></div>
 
-<div class="budget"><span>PLC <b>จำลองในไฟล์</b> (<code>SCENE_IP = ""</code>)</span><span>broker <b>broker.bentoedge.com</b> : <b>8886</b> (Eva) · <b>1884</b> (reTerminal)</span><span><b>DESK</b> = เลขโต๊ะ 2 หลัก</span><span>วันนี้ผู้อ่าน PLC คือ <b>reTerminal</b></span></div>
+<div class="budget"><span>PLC <b>จำลองในไฟล์</b> (<code>SCENE_IP = ""</code>)</span><span>broker <b>broker.bentoedge.com</b> : <b>8886</b> (Eva) · <b>1884</b> (reTerminal)</span><span><b>DESK</b> = เลขโต๊ะ 2 หลัก</span><span>ผู้อ่าน PLC คือ <b>reTerminal</b> (โค้ชสาธิต · เราลองใน Emulator)</span></div>
 
 <div class="chal"><b>ท้าทาย:</b> ใครอธิบายได้ในประโยคเดียวว่าทำไมปั๊มหยุด ทั้งที่แถวคำสั่งปั๊มยังขึ้น "เปิด"?</div>
 
 ---
 
-## กิจกรรม 1 (1/2) อุ่นเครื่อง: เปิดไฟล์และส่งลง reTerminal
+## กิจกรรม 1 (1/2) เปิดไฟล์และรันบน Emulator
 
-<p style="font-size:.78em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> reTerminal ต้องต่อกับ IDE แล้วเหมือนคาบ 6 (กด <b>Connect</b> แล้วใส่ PIN)</p>
+<p style="font-size:.78em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> ทำที่โน้ตบุ๊กใน BENTO Emulator ได้ทุกขั้น · ขั้น 1.6 โค้ชสาธิตบน reTerminal (โค้ชต่อ IDE ด้วย PIN เหมือนคาบ 6)</p>
 
 <ol class="steps">
-<li><span>1.1 เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> กด <b>Open in Python</b><br>1.2 ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง <b>Search boards...</b> แล้วคลิก <b>BENTO RPi (reTerminal)</b> (แถบล่างสุดของ IDE ต้องขึ้นชื่อนี้)<br>1.3 บรรทัด 1 <code>SCENE_IP = ""</code> ปล่อยว่างไว้ ไม่ต้องแก้<br>1.4 กด <b>▶ Run on Emulator</b> ดูจอบน Emulator ก่อน<br>1.5 เปิดแท็บ <b>Python</b> ก่อน (ถ้าอยู่แท็บ Blocks จะขึ้น No code to program) แล้วกด <b>Program to Device</b> ลง reTerminal<br><small>ถ้า reTerminal มีโปรแกรมภาษา C อยู่ IDE จะถาม Replace และไฟล์ของโปรเจกต์นั้นจะถูกลบ อ่านชื่อโปรเจกต์ก่อนกดยืนยัน</small><br>1.6 ป้ายขวาบนขึ้น "SIM PLC จำลองในไฟล์"</span></li>
+<li><span>1.1 เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> กด <b>Open in Python</b><br>1.2 ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง <b>Search boards...</b> แล้วคลิก <b>BENTO RPi (reTerminal)</b> (แถบล่างสุดของ IDE ต้องขึ้นชื่อนี้)<br>1.3 บรรทัด 1 <code>SCENE_IP = ""</code> ปล่อยว่างไว้ ไม่ต้องแก้<br>1.4 กด <b>▶ Run on Emulator</b><br>1.5 ดูป้ายขวาบนของจอ Emulator<br>1.6 <b>โค้ชสาธิต:</b> เปิดแท็บ <b>Python</b> (ถ้าอยู่แท็บ Blocks จะขึ้น No code to program) แล้วกด <b>Program to Device</b> ลง reTerminal ถ้าบอร์ดไม่พร้อม ดูภาพจาก Emulator หน้าถัดไปแทน<br><small>ถ้าบอร์ดมีโปรแกรมอยู่แล้ว IDE จะถาม Replace และไฟล์ของโปรเจกต์นั้นจะถูกลบ อ่านชื่อโปรเจกต์ก่อนกดยืนยัน</small></span></li>
 </ol>
 
-<div class="see"><b>ควรเห็น</b> ป้ายขวาบนของจอ reTerminal ขึ้น "SIM PLC จำลองในไฟล์" แล้วทำต่อหน้าถัดไป</div>
+<div class="see"><b>ควรเห็น</b> ป้ายขวาบนของจอ Emulator ขึ้น "SIM PLC จำลองในไฟล์" แล้วทำต่อหน้าถัดไป</div>
 
 ---
 
-## กิจกรรม 1 (2/2) อุ่นเครื่อง: ดูปั๊มตัดสินใจเอง
+## กิจกรรม 1 (2/2) ดูปั๊มตัดสินใจเอง
 
 <div class="play">
 <div>
@@ -608,9 +611,9 @@ Embedded Systems Integration · คาบ 7 / 15
 <ol class="steps" style="counter-reset:st 1">
 <li><span>แถว <b>คำสั่งปั๊ม</b> ต้องขึ้น <b>เปิด</b> (ค่าเริ่มต้น) · ถ้าขึ้น ปิด แตะปุ่ม <b>ปั๊ม เปิด / ปิด</b> หนึ่งครั้ง</span></li>
 <li><span>3.1 แตะ <b>-</b> จนระดับที่ตั้งต่ำกว่าระดับน้ำ ดูปั๊มหยุด<br>3.2 แตะ <b>+</b> จนระดับที่ตั้งสูงกว่าระดับน้ำ 5 % ขึ้นไป แล้วรอ</span></li>
-<li><span>ดูแถว <b>อัตราไหล</b> (40.0 L/min = เดิน · 0.0 = หยุด) จดว่าปั๊มเดินและหยุดเมื่อไร ทั้งที่คำสั่งปั๊มยังเปิด</span></li>
+<li><span>ดูแถว <b>อัตราไหล</b> (40.0 L/min = เดิน · 0.0 = หยุด) จดว่าปั๊มเดินและหยุดเมื่อไร ทั้งที่คำสั่งปั๊มยังเปิด<br><small>ถ้าบอร์ดพร้อม โค้ชทำซ้ำบน reTerminal ให้ดู</small></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นบน reTerminal ว่าปั๊มหยุดเองเมื่อน้ำถึงระดับตั้ง และอธิบายได้ว่า "Coil 1 คือการอนุญาตให้ปั๊มเดิน ไม่ใช่คำสั่งให้เดินตลอด"</div>
+<div class="see"><b>ควรเห็น</b> แถวอัตราไหลเปลี่ยนเป็น 0.0 ขณะแถวคำสั่งปั๊มยังขึ้น เปิด · <b>ผ่านเมื่อ</b> อธิบายได้ว่า "Coil 1 คือการอนุญาตให้ปั๊มเดิน ไม่ใช่คำสั่งให้เดินตลอด"</div>
 </div>
 </div>
 
@@ -658,7 +661,7 @@ def write(name, value):
 
 ---
 
-## กิจกรรม 2 รีจิสเตอร์สี่ชนิด: อ่านตารางให้ออก
+## กิจกรรม 2 อ่านตารางรีจิสเตอร์สี่ชนิดให้ออก
 
 <div class="play">
 <div>
@@ -670,14 +673,14 @@ def write(name, value):
 <ol class="steps">
 <li><span>กรอกตารางในใบงานจาก <code>REGISTERS</code>: ชนิด · address · อ่าน/เขียนด้วย FC อะไร · scale</span></li>
 <li><span>เดาก่อนรัน: ระดับตั้ง 75 % ส่งไป PLC เป็นค่าดิบเท่าไร</span></li>
-<li><span>3.1 กลับไปที่ไฟล์ modbus-tank-pump ในตัวแก้โค้ด (ถ้าปิดไปแล้ว เปิดใหม่และกด <b>Open in Python</b>)<br>3.2 บรรทัด 69 <code>LEVEL_STEP = 5</code> แก้เป็น <code>10</code><br>3.3 กด <b>Program to Device</b><br>3.4 แตะ <b>+</b> และ <b>-</b> บนจอ reTerminal ดูว่าขยับทีละ 10 %</span></li>
-<li><span>4.1 เปิด <a href="https://ide.bentoedge.com/?example=modbus-motor-faceplate" target="_blank"><code>modbus-motor-faceplate</code></a> กด <b>Open in Python</b><br>4.2 กด <b>▶ Run on Emulator</b><br>4.3 ใน <code>REGISTERS</code> หาว่า <code>current</code> อยู่ตารางไหน<br>4.4 ตอบว่าค่าดิบ 74 คือกี่แอมแปร์</span></li>
+<li><span>3.1 กลับไปที่ไฟล์ modbus-tank-pump ในตัวแก้โค้ด (ถ้าปิดไปแล้ว เปิดใหม่และกด <b>Open in Python</b>)<br>3.2 บรรทัด 69 <code>LEVEL_STEP = 5</code> แก้เป็น <code>10</code><br>3.3 กด <b>▶ Run on Emulator</b> อีกครั้ง<br>3.4 แตะ <b>+</b> และ <b>-</b> บนจอ Emulator ดูว่าขยับทีละ 10 %<br><small>โค้ชทำซ้ำบน reTerminal ด้วย Program to Device ถ้าบอร์ดพร้อม</small></span></li>
+<li><span>4.1 เปิด <a href="https://ide.bentoedge.com/?example=modbus-motor-faceplate" target="_blank"><code>modbus-motor-faceplate</code></a> กด <b>Open in Python</b> (ตัวอย่างนี้ไม่มีบน Eva Kit อ่านใน Emulator เท่านั้น)<br>4.2 กด <b>▶ Run on Emulator</b><br>4.3 ใน <code>REGISTERS</code> หาว่า <code>current</code> อยู่ตารางไหน<br>4.4 ตอบว่าค่าดิบ 74 คือกี่แอมแปร์</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ตารางถูก (โค้ชสุ่มตรวจ 3 แถว) แตะ + − บน reTerminal แล้วขยับทีละ 10 % และตอบได้ว่า 74 คือ 7.4 A เพราะเก็บเป็นสิบเท่า</div>
+<div class="see"><b>ควรเห็น</b> แตะ + − แล้วระดับตั้งขยับทีละ 10 % · <b>ผ่านเมื่อ</b> ตารางถูก (โค้ชสุ่มตรวจ 3 แถว) และตอบได้ว่า 74 คือ 7.4 A เพราะเก็บเป็นสิบเท่า</div>
 </div>
 </div>
 
-<div class="tip">① Coil สวิตช์ · Discrete ไฟแสดง · Input หน้าปัด · Holding ปุ่มหมุน ② อ่าน FC1 FC2 FC4 FC3 · เขียน Coil FC5 · Holding FC6 ③ ดูหน้า "รีจิสเตอร์สี่ชนิด" ④ แตะ + - แล้วไม่ขยับทีละ 10: ยังไม่ได้กด Program to Device หลังแก้บรรทัด 69</div>
+<div class="tip">① Coil สวิตช์ · Discrete ไฟแสดง · Input หน้าปัด · Holding ปุ่มหมุน ② อ่าน FC1 FC2 FC4 FC3 · เขียน Coil FC5 · Holding FC6 ③ ดูหน้า "รีจิสเตอร์สี่ชนิด" ④ แตะ + - แล้วไม่ขยับทีละ 10: ยังไม่ได้กด Run on Emulator ใหม่หลังแก้บรรทัด 69</div>
 
 ---
 
@@ -696,12 +699,12 @@ def write(name, value):
 
 ---
 
-## PLC ใน BENTO Scene: เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal
+## เพิ่มเติม A: เปิดเซิร์ฟเวอร์ Modbus ใน Scene ให้ reTerminal
 
 <div class="shot"><img src="img/course/s06-modbus-access.webp" alt="ซ้าย หน้าตั้งค่า การเข้าถึง Modbus ช่องระบบเลือกสายการผลิตบรรจุขวด PET สวิตช์เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ ช่องเพิ่มที่อยู่และปุ่มเพิ่ม ขวา หน้าต่างยืนยันว่าเป็นเจ้าของ ช่องรหัสลับของเจ้าของ ปุ่มยืนยัน และรายการเครื่องที่เชื่อมต่อได้ที่มีปุ่มลบ" style="max-height:330px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.7 สายการผลิตบรรจุขวด PET ที่แชร์แล้ว · ซ้าย: ก่อนเปิด · ขวา: หลังกด เพิ่ม และหลังกด ยืนยัน · IP ในภาพถูกปิดไว้ · เลขในภาพตรงกับขั้นด้านล่าง</div>
 
-<p style="font-size:.7em;margin:.35em 0 .2em">Scene ต้องแชร์แล้ว (<b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> › <b>ใครเชื่อมต่อได้</b> ขึ้น <b>ทุกเครื่องในเครือข่าย</b>) · เปิด <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> › เลื่อนลงถึง <b>การเข้าถึง Modbus</b></p>
+<p style="font-size:.7em;margin:.35em 0 .2em"><b>โค้ชทำให้ดู</b> (ใช้ reTerminal จริง) ถ้าไม่พร้อม ดูภาพข้างบนแล้วทำ "ลองเล่น (1/2)" ใน Emulator แทน · Scene ต้องแชร์แล้ว (<b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> › <b>ใครเชื่อมต่อได้</b> ขึ้น <b>ทุกเครื่องในเครือข่าย</b>) · เปิด <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> › เลื่อนลงถึง <b>การเข้าถึง Modbus</b></p>
 <div class="play" style="grid-template-columns:1fr 1fr;gap:18px">
 <ol class="steps">
 <li><span>ช่อง <b>ระบบ</b> เลือกระบบที่จะให้อ่าน (ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่ ต้องเลือกเอง)</span></li>
@@ -718,14 +721,16 @@ def write(name, value):
 
 ---
 
-## ไม่รู้ IP ของ reTerminal: ให้ Scene บอก
+## เพิ่มเติม A: ให้ Scene บอก IP ของ reTerminal
 
 <ol class="steps">
-<li><span>1.1 เปิด <code>modbus-register-browser</code> ที่ reTerminal<br>1.2 บรรทัด 1 ใส่ <code>SCENE_IP</code> เป็น IP ของโน้ตบุ๊กที่เปิด Scene<br>1.3 บรรทัด 5 ใส่ <code>PLC_PORT</code> เป็นเลข <b>Modbus TCP</b> บนแผงต่อบอร์ด<br>1.4 กด <b>Program to Device</b> ลง reTerminal</span></li>
+<li><span>1.1 <b>โค้ชทำให้ดู:</b> เปิด <code>modbus-register-browser</code> ที่ reTerminal<br>1.2 บรรทัด 1 ใส่ <code>SCENE_IP</code> เป็น IP ของโน้ตบุ๊กที่เปิด Scene<br>1.3 บรรทัด 5 ใส่ <code>PLC_PORT</code> เป็นเลข <b>Modbus TCP</b> บนแผงต่อบอร์ด<br>1.4 กด <b>Program to Device</b> ลง reTerminal</span></li>
 <li><span>2.1 ที่ Scene ดูด้านบนของแผงต่อบอร์ด ขึ้นข้อความ "Scene ปิดการเชื่อมต่อ Modbus จาก" ตามด้วย IP ของ reTerminal<br>2.2 กดปุ่ม <b>อนุญาตที่อยู่นี้</b> ช่อง <b>เพิ่มที่อยู่</b> จะมี IP ใส่ไว้ให้<br>2.3 ทำต่อจากขั้น 3 ของหน้าก่อน (กด <b>เพิ่ม</b> ยืนยันรหัสลับของเจ้าของ)</span></li>
 </ol>
 
 <div class="see"><b>ควรเห็น</b> <b>เครื่องที่เชื่อมต่อได้</b> มี IP ของ reTerminal พร้อมปุ่ม <b>ลบ</b> แล้ว reTerminal อ่านค่า PLC ได้ ถ้าไม่มีข้อความ "Scene ปิดการเชื่อมต่อ" แปลว่ายังไม่ได้เปิดสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b> หรือ <code>PLC_PORT</code> ไม่ตรงกับแผงต่อบอร์ด</div>
+
+<div class="no">ถ้าไม่มี reTerminal: ทำ "ลองเล่น (1/2)" ใน Emulator ใส่ <code>SCENE_IP = "127.0.0.1"</code> จะอ่าน PLC จำลองของ Emulator แทน</div>
 
 <div class="tip">เครื่องอื่นในเครือข่ายอ่านได้อย่างเดียวจนกว่าเจ้าของจะกำหนดช่วงรีจิสเตอร์ที่เขียนได้ (<b>ช่วงรีจิสเตอร์ที่เขียนได้</b> ในหน้า <b>การเข้าถึง Modbus</b>) งานในคาบนี้อ่านอย่างเดียวจึงไม่ต้องตั้ง</div>
 
@@ -745,15 +750,15 @@ def write(name, value):
 
 # สายแรก: Eva Kit → broker → reTerminal
 
-<div class="lead">ตั้ง DESK เลขเดียวกันทั้งสองไฟล์ แล้วค่าจริงจากโต๊ะเราจะขึ้นจอหน้างานของเรา</div>
+<div class="lead">ตั้ง DESK เลขเดียวกันทั้งสองไฟล์ แล้วค่าจริงจากโต๊ะเราจะขึ้นจอหน้างานของเรา · ฝั่ง Eva ใช้บอร์ดจริงหรือ Emulator · ฝั่ง reTerminal เราลองใน Emulator โค้ชสาธิตบนบอร์ดจริง</div>
 
-<div class="flow"><b>ไฟล์ Eva<br>ตั้ง DESK</b><i>→</i><b>Program to Device<br>ลง Eva Kit</b><i>→</i><b>ไฟล์ reTerminal<br>DESK เดียวกัน</b><i>→</i><b>Program to Device<br>ลง reTerminal</b><i>→</i><b>หมุนลูกบิด<br>ดู LIVE</b></div>
+<div class="flow"><b>ไฟล์ Eva<br>ตั้ง DESK</b><i>→</i><b>Program to Device<br>ลง Eva Kit</b><i>→</i><b>ไฟล์ reTerminal<br>DESK เดียวกัน</b><i>→</i><b>Run on Emulator<br>แท็บ reTerminal</b><i>→</i><b>หมุนลูกบิด<br>ดู LIVE</b></div>
 
 <div class="budget"><span>Eva <b>TLS 8886</b></span><span>reTerminal <b>bento-esi-ret-07</b> · <b>1884</b></span><span>topic <b>bento/&lt;ชื่อผู้ใช้&gt;/eva-07/field</b> · <b>/ack</b></span></div>
 
 ---
 
-## กิจกรรม 3 (1/4) ฝั่ง Eva: ส่งค่าขึ้น broker
+## กิจกรรม 3 (1/4) ส่งค่าจาก Eva ขึ้น broker
 
 <div class="play">
 <div>
@@ -761,11 +766,13 @@ def write(name, value):
 <div class="credit">ภาพจาก BENTO Emulator ที่รันด้วย <code>DESK = "07"</code> เลขในภาพตรงกับขั้นทางขวา ไฟล์อยู่ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/tree/main/sessions/s07-modbus-link/examples" target="_blank">sessions/s07-modbus-link/examples/</a></div>
 </div>
 <div>
-<p style="font-size:.72em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> มีชื่อผู้ใช้จาก /me กับรหัสผ่านบนบัตร และ Eva ต่อ Wi-Fi วงเดียวกับ reTerminal แล้ว (แตะการ์ด <b>Wi-Fi Setting</b> บนจอ Eva)</p>
+<p style="font-size:.72em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> มีชื่อผู้ใช้จาก /me กับรหัสผ่านบนบัตร และ Eva ต่อ Wi-Fi ที่ออกอินเทอร์เน็ตได้แล้ว (แตะการ์ด <b>Wi-Fi Setting</b> บนจอ Eva)</p>
 <ol class="steps">
 <li><span>1.1 กด <b>Welcome</b> เลือก <b>PSoC Edge Eval Kit</b> แล้วกด ✕<br>1.2 เสียบสาย USB กด <b>Connect</b> เลือก <b>KitProg3</b><br>1.3 เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b><br>1.4 คลิกในตัวแก้ไขของ IDE กด Ctrl+A แล้ว Ctrl+V (Mac: ⌘A ⌘V) วางทับทั้งไฟล์ ต้องได้ครบ 288 บรรทัด<br>1.5 บรรทัด 37 <code>DESK</code> แก้ 00 เป็นเลขโต๊ะ<br>1.6 กด <b>Program to Device</b><br>1.7 จอ Eva ขึ้นฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> พิมพ์ชื่อผู้ใช้กับรหัสผ่าน แล้วแตะ <b>เชื่อมต่อ</b><br>1.8 ดูมุมขวาบนจอ Eva ต้องเป็น <b>LIVE</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอ Eva ป้าย <b>LIVE</b> มุมขวาบน ถ้าขึ้น LOST แปลว่ายังต่อ broker ไม่ได้ (ลองใหม่เองทุก 10 วินาที) ให้อ่านบรรทัดล่างของจอ</div>
+
+<div class="no">ไม่มีบอร์ด Eva: ทำ 1.1 แล้ว 1.3–1.5 ในแท็บ IDE แล้วกด <b>▶ Run on Emulator</b> แทน 1.6 พิมพ์ชื่อผู้ใช้กับรหัสผ่านในฟอร์มบนจอ Emulator</div>
 </div>
 </div>
 
@@ -773,31 +780,31 @@ def write(name, value):
 
 ---
 
-## กิจกรรม 3 (2/4) ฝั่ง reTerminal: เลือกบอร์ดและวางไฟล์
+## กิจกรรม 3 (2/4) เลือกบอร์ดและวางไฟล์ฝั่ง reTerminal
 
-<p style="font-size:.78em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> Eva ขึ้น <b>LIVE</b> แล้ว และ reTerminal ต่อกับ IDE แล้วเหมือนคาบ 6 (กด <b>Connect</b> แล้วใส่ PIN)</p>
+<p style="font-size:.78em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> Eva ขึ้น <b>LIVE</b> แล้ว (หรือรันใน Emulator) · ขั้นนี้ทำในแท็บ IDE ที่สอง (เปิด <code>ide.bentoedge.com</code> อีกแท็บ) ไม่ต้องมี reTerminal · โค้ชทำซ้ำบน reTerminal จริงให้ดู</p>
 
 <ol class="steps" style="counter-reset:st 1">
 <li><span>2.1 กด <b>Welcome</b> พิมพ์ reTerminal ในช่อง <b>Search boards...</b> คลิก <b>BENTO RPi (reTerminal)</b> แล้วกด ✕<br>2.2 เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b><br>2.3 คลิกในตัวแก้ไขของ IDE กด Ctrl+A แล้ว Ctrl+V (Mac: ⌘A ⌘V) วางทับทั้งไฟล์<br>2.4 บรรทัด 30 <code>DESK</code> แก้เป็น<b>เลขเดียวกับ Eva</b></span></li>
 </ol>
 
-<div class="see"><b>ควรเห็น</b> ตัวแก้ไขแสดงไฟล์ <code>reterminal_panel.py</code> บรรทัด 30 เป็นเลขโต๊ะของเรา หน้าถัดไปใส่ชื่อผู้ใช้กับรหัสผ่านในไฟล์ แล้วส่งลงบอร์ด</div>
+<div class="see"><b>ควรเห็น</b> ตัวแก้ไขแสดงไฟล์ <code>reterminal_panel.py</code> บรรทัด 30 เป็นเลขโต๊ะของเรา หน้าถัดไปกด Run on Emulator แล้วใส่บัญชี</div>
 
 <div class="tip">วางโดยไม่กด Ctrl+A ก่อน โค้ดเก่าจะค้างปนอยู่ในไฟล์ <code>DESK</code> ของสองไฟล์ต้องเป็นเลขเดียวกัน ไม่งั้น reTerminal ไม่เห็นค่าจาก Eva</div>
 
 ---
 
-## กิจกรรม 3 (3/4) ฝั่ง reTerminal: ใส่บัญชีแล้วส่งลงบอร์ด
+## กิจกรรม 3 (3/4) รันฝั่ง reTerminal แล้วใส่บัญชี
 
 <p style="font-size:.78em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> ใช้ชื่อผู้ใช้จาก /me และรหัสผ่านบนบัตรชุดเดียวกับที่ใส่ใน Eva</p>
 
 <ol class="steps" style="counter-reset:st 1">
-<li><span>2.5 บรรทัด 40 <code>CLASS_USER</code> ใส่ชื่อผู้ใช้ ระหว่างเครื่องหมายคำพูด<br>2.6 บรรทัด 41 <code>CLASS_PASSWORD</code> ใส่รหัสผ่านบนบัตร ระหว่างเครื่องหมายคำพูด<br>2.7 กด <b>Program to Device</b><br>2.8 ดูป้าย <b>LIVE</b> บนจอ reTerminal</span></li>
+<li><span>2.5 กด <b>▶ Run on Emulator</b><br>2.6 ในฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> บนจอ พิมพ์ชื่อผู้ใช้กับรหัสผ่านชุดเดียวกับ Eva แล้วแตะ <b>เชื่อมต่อ</b><br>2.7 ดูป้าย <b>LIVE</b> บนจอ Emulator<br>2.8 <b>โค้ชสาธิต:</b> บน reTerminal จริงแป้นพิมพ์พิมพ์ตัวเลขและแถว q-p, a-l ไม่ได้ จึงใส่บรรทัด 40 <code>CLASS_USER</code> กับบรรทัด 41 <code>CLASS_PASSWORD</code> ในไฟล์ แล้วกด <b>Program to Device</b> ถ้าบอร์ดไม่พร้อม ดูภาพหน้าถัดไป</span></li>
 </ol>
 
-<div class="see"><b>ควรเห็น</b> จอ reTerminal ป้าย <b>LIVE</b> ถ้าค้างที่ SIM แปลว่ายังต่อ broker ไม่ได้ (ลองใหม่เองทุก 10 วินาที) ถ้าขึ้น "รหัสผิด รันใหม่" ให้ตรวจชื่อผู้ใช้กับรหัสที่ /me แล้ว Program ใหม่</div>
+<div class="see"><b>ควรเห็น</b> จอ Emulator ป้าย <b>LIVE</b> ถ้าค้างที่ SIM แปลว่ายังต่อ broker ไม่ได้ (ลองใหม่เองทุก 10 วินาที) ถ้าขึ้น "รหัสผิด รันใหม่" ให้ตรวจชื่อผู้ใช้กับรหัสที่ /me แล้ว Run ใหม่</div>
 
-<div class="warn">ไฟล์ที่ใส่รหัสแล้ว ห้าม commit ห้ามแชร์ และลบรหัสออกเมื่อเลิกคลาส ที่ต้องใส่ในไฟล์เพราะแป้นพิมพ์ reTerminal พิมพ์ตัวเลขและแถว q-p, a-l ไม่ได้</div>
+<div class="warn">ฟอร์มบนจอไม่เก็บรหัสลงไฟล์ ใน Emulator ปล่อย <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ว่างไว้ · ไฟล์ที่ใส่รหัสแล้ว (ที่โค้ชใช้กับบอร์ดจริง) ห้าม commit ห้ามแชร์ และลบรหัสออกเมื่อเลิกคลาส</div>
 
 ---
 
@@ -810,9 +817,9 @@ def write(name, value):
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 2">
-<li><span>3.1 หมุนลูกบิด POTEN บน Eva ดูวงโค้งบน reTerminal ขยับตาม<br>3.2 แตะแผ่นสัมผัสบน Eva ดูไฟ "ปุ่มเรียก" บน reTerminal ติด</span></li>
+<li><span>3.1 หมุนลูกบิด POTEN บน Eva ดูวงโค้งบนจอ reTerminal (แท็บ Emulator) ขยับตาม<br>3.2 แตะแผ่นสัมผัสบน Eva ดูไฟ "ปุ่มเรียก" ติด<br><small>ไม่มี Eva: ใช้แผงฮาร์ดแวร์จำลองของแท็บ Eva (ปุ่ม <b>HW</b>) หมุน POTEN แทน</small></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> reTerminal ขึ้น <b>LIVE</b> วงโค้งขยับตามลูกบิดภายในราว 2 วินาที แตะแผ่นสัมผัสแล้วไฟ "ปุ่มเรียก" ติด และบอกได้ว่า client id ของสองบอร์ดคืออะไร ทำไมต้องไม่ซ้ำ</div>
+<div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้น <b>LIVE</b> วงโค้งขยับตามลูกบิดภายในราว 2 วินาที แตะแผ่นสัมผัสแล้วไฟ "ปุ่มเรียก" ติด · <b>ผ่านเมื่อ</b> บอกได้ว่า client id ของสองบอร์ดคืออะไร ทำไมต้องไม่ซ้ำ</div>
 </div>
 </div>
 
@@ -894,9 +901,9 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 ---
 
-## กิจกรรม 4 จอบอกเมื่อข้อมูลขาด + คำรับทราบ
+## กิจกรรม 4 ทำให้จอบอกเมื่อข้อมูลขาด + คำรับทราบ
 
-<p style="font-size:.72em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> ใช้คู่ไฟล์จากกิจกรรม 3 ทั้ง Eva และ reTerminal ต้องขึ้น <b>LIVE</b> อยู่</p>
+<p style="font-size:.72em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> ใช้คู่ไฟล์จากกิจกรรม 3 ทั้ง Eva และจอ reTerminal (แท็บ Emulator) ต้องขึ้น <b>LIVE</b> อยู่</p>
 
 <div class="play">
 <div>
@@ -905,12 +912,12 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 </div>
 <div>
 <ol class="steps">
-<li><span>1.1 ถอดสาย USB ของ Eva แล้วจับเวลา<br>1.2 รอจนจอ reTerminal ขึ้นป้าย <b>ขาด</b><br>1.3 เสียบสาย USB กลับ รอป้าย <b>LIVE</b></span></li>
-<li><span>2.1 แตะ <b>รับทราบ</b> บนจอ reTerminal (หรือกดปุ่ม <b>F1</b>)<br>2.2 ดูจอ Eva</span></li>
+<li><span>1.1 ถอดสาย USB ของ Eva แล้วจับเวลา<br>1.2 รอจนจอ reTerminal ขึ้นป้าย <b>ขาด</b><br>1.3 เสียบสาย USB กลับ รอป้าย <b>LIVE</b><br><small>ไม่มี Eva: ปิดแท็บ Eva Emulator แทนถอดสาย แล้วรันใหม่เมื่อจะให้กลับมา</small></span></li>
+<li><span>2.1 แตะ <b>รับทราบ</b> บนจอ reTerminal (แท็บ Emulator)<br>2.2 ดูจอ Eva</span></li>
 <li><span>3.1 ในไฟล์ reterminal_panel.py บรรทัด 32 <code>STALE_MS = 6000</code> แก้เป็น <code>4000</code><br>3.2 บรรทัด 31 <code>LOW, HIGH = 20, 80</code> แก้เป็นเกณฑ์ของหน้างานเรา</span></li>
-<li><span>4.1 กด <b>Program to Device</b> ลง reTerminal อีกครั้ง<br>4.2 ทำข้อ 1 ซ้ำ ดูว่าป้าย <b>ขาด</b> ขึ้นเร็วขึ้น</span></li>
+<li><span>4.1 กด <b>▶ Run on Emulator</b> ในแท็บ reTerminal อีกครั้ง<br>4.2 ทำข้อ 1 ซ้ำ ดูว่าป้าย <b>ขาด</b> ขึ้นเร็วขึ้น<br><small>โค้ชสาธิตบน reTerminal จริง (Program to Device) ถ้าบอร์ดพร้อม</small></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> Eva เงียบแล้ว reTerminal ขึ้น "ข้อมูลขาด ไปดูที่หน้างาน" <code>-- %</code> ป้าย "ขาด" ภายในเวลาที่ตั้ง · แตะรับทราบแล้ว Eva ขึ้น "จอหน้างานรับทราบแล้ว #n" ไฟติด · ข้ามเกณฑ์ใหม่แล้วคำเปลี่ยน</div>
+<div class="see"><b>ควรเห็น</b> Eva เงียบแล้วจอ reTerminal ขึ้น "ข้อมูลขาด ไปดูที่หน้างาน" <code>-- %</code> ป้าย "ขาด" ภายในเวลาที่ตั้ง · แตะรับทราบแล้ว Eva ขึ้น "จอหน้างานรับทราบแล้ว #n" · <b>ผ่านเมื่อ</b> หมุนข้ามเกณฑ์ใหม่แล้วคำบนจอเปลี่ยน</div>
 </div>
 </div>
 
@@ -930,7 +937,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 ---
 
-## งานรวม: เพิ่มค่าใหม่ 1 ค่า แล้ววาดแผนที่ของข้อมูล
+## งานรวม เพิ่มค่าใหม่ 1 ค่า แล้ววาดแผนที่ของข้อมูล
 
 <div class="cols">
 <div>
@@ -938,11 +945,11 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 1. เลือก 1 คำถามของคนหน้าจอ (DT คาบ 6) ที่ Eva ตอบได้จริง
 2. Eva: เพิ่มค่าใหม่จากเซนเซอร์จริงลง JSON เช่น `slider` จาก `s["capsense"]` หรือ `s["bmi270"]["az"]` (รวม < 255 ไบต์)
-3. reTerminal: แสดงค่าใหม่ เปลี่ยนหัวจอ คำบนป้าย และเกณฑ์เป็นภาษาของหน้างาน
+3. reTerminal (รันในแท็บ Emulator): แสดงค่าใหม่ เปลี่ยนหัวจอ คำบนป้าย และเกณฑ์เป็นภาษาของหน้างาน
 4. วาดแผนที่ 1 หน้า: Eva (client id) → topic → broker (ชื่อ:พอร์ต) → topic → reTerminal และทางกลับของคำรับทราบ
-5. สาธิตให้โค้ชดู 2 นาที
+5. สาธิตให้โค้ชดู 2 นาที (ไม่มี Eva: ใช้แผงฮาร์ดแวร์จำลองของแท็บ Eva) โค้ชลงบอร์ด reTerminal จริงให้ดูถ้าพร้อม
 
-**ผ่านเมื่อ:** ค่าใหม่ขึ้นแบบ LIVE ขยับตามบอร์ดจริง · ใช้คำของหน้างาน · ข้อมูลขาดแล้วจอยังบอก · ชี้บรรทัดที่แก้ได้ทุกจุด · ตอบคำถามเรื่องแผนที่ได้ 1 ข้อ
+**ควรเห็น:** ค่าใหม่ขึ้นบนจอ reTerminal พร้อมป้าย LIVE ขยับตามบอร์ด Eva (หรือแผงจำลอง) · **ผ่านเมื่อ:** ค่าใหม่ขึ้นแบบ LIVE · ใช้คำของหน้างาน · ข้อมูลขาดแล้วจอยังบอก · ชี้บรรทัดที่แก้ได้ทุกจุด · ตอบคำถามเรื่องแผนที่ได้ 1 ข้อ
 
 </div>
 </div>
@@ -969,9 +976,9 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="trio">
-<figure><img src="img/course/s06-regbrowser-plain.webp" alt="จอดูทุก register ของ PLC 8 แถว ค่าดิบและค่าที่แปลงแล้ว"><figcaption><b>เพิ่มเติม A PLC ตัวจริงใน Scene</b> โค้ชเปิดระบบ สายการผลิตบรรจุขวด PET เปิดเซิร์ฟเวอร์ Modbus ของระบบนั้น และเพิ่ม IP ของ reTerminal (ขั้น 1–5 หน้า "PLC ใน BENTO Scene") · เราใส่ IP ของโค้ชในบรรทัด 1 <code>SCENE_IP</code> และเลข Modbus TCP ของโค้ชในบรรทัด 5 <code>PLC_PORT</code> ของ <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> · ผ่านเมื่อครบ 8 แถว "อ่านสำเร็จ" เดินขึ้น และบอกได้ว่าทำไมจอนี้อ่านอย่างเดียว</figcaption></figure>
+<figure><img src="img/course/s06-regbrowser-plain.webp" alt="จอดูทุก register ของ PLC 8 แถว ค่าดิบและค่าที่แปลงแล้ว"><figcaption><b>เพิ่มเติม A PLC ตัวจริงใน Scene (โค้ชสาธิตกับ reTerminal จริง ถ้าไม่พร้อมใช้ภาพนี้)</b> โค้ชเปิดระบบ สายการผลิตบรรจุขวด PET เปิดเซิร์ฟเวอร์ Modbus ของระบบนั้น และเพิ่ม IP ของ reTerminal (ขั้น 1–5 หน้า "PLC ใน BENTO Scene") · โค้ชใส่ IP ในบรรทัด 1 <code>SCENE_IP</code> และเลข Modbus TCP ในบรรทัด 5 <code>PLC_PORT</code> ของ <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> · ควรเห็นครบ 8 แถว "อ่านสำเร็จ" เดินขึ้น · เราใน Emulator ใส่ <code>SCENE_IP = "127.0.0.1"</code> · ผ่านเมื่อบอกได้ว่าทำไมจอนี้อ่านอย่างเดียว</figcaption></figure>
 <figure><img src="img/course/s06-eva-plain.webp" alt="จอ Eva ส่งค่าจริงออกไป ป้าย LIVE"><figcaption><b>เพิ่มเติม B ฝึกที่บ้านใน BENTO Emulator</b> สองแท็บ: PSoC Edge Eval Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> · BENTO RPi (reTerminal) รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · ใส่บัญชีจาก /me เดียวกันทั้งสองแท็บ · ผ่านเมื่อแท็บ reTerminal ขึ้น LIVE ตามลูกบิด</figcaption></figure>
-<figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ"><figcaption><b>เพิ่มเติม C ภาพรวมสายการผลิต</b> รัน <a href="https://ide.bentoedge.com/?example=modbus-line-overview" target="_blank"><code>modbus-line-overview</code></a> บน reTerminal ในโหมด SIM · ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
+<figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ"><figcaption><b>เพิ่มเติม C ภาพรวมสายการผลิต</b> เปิด <a href="https://ide.bentoedge.com/?example=modbus-line-overview" target="_blank"><code>modbus-line-overview</code></a> กด <b>Run on Emulator</b> (ไม่มีบน Eva Kit อ่านใน Emulator เท่านั้น) · ควรเห็นจอภาพรวมสายการผลิต · ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
 </div>
 
 <div class="credit">ภาพจาก BENTO Emulator · ความสามารถเพิ่มเติมไม่นับระดับ ทำได้หลังผ่านงานรวมแล้ว</div>
@@ -1005,9 +1012,9 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 ## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> ต่อ broker.bentoedge.com ด้วยบัญชีของตัวเอง และรู้ว่า topic ขึ้นต้นด้วยอะไร<br><b>ทำ:</b><br>1) เตรียมชื่อผู้ใช้จาก /me (พิมพ์เล็ก) กับรหัสผ่านบนบัตร<br>2) ไฟล์ <code>eva_field_node.py</code> และ <code>reterminal_panel.py</code> ตั้งไว้ที่ <code>broker.bentoedge.com</code> แล้ว สวิตช์ <code>USE_CLASS_BROKER = True</code> (<code>False</code> = SIM ไม่ต่อใคร)<br>3) Eva: กด <b>Program to Device</b> จอขึ้นฟอร์ม <b>พิมพ์ชื่อผู้ใช้กับรหัสผ่านบนจอ</b> แล้วแตะ <b>เชื่อมต่อ</b> (ไม่เก็บลงไฟล์ ล้างรหัสออกจากหน่วยความจำหลังต่อติด) ไฟล์ใส่ <b>topic นำหน้า</b> เป็น <code>bento/&lt;ชื่อผู้ใช้&gt;/...</code> ให้เอง<br>4) reTerminal: แป้นพิมพ์ (runtime 2.3.5-1) พิมพ์ตัวเลขและแถวตัวอักษร q ถึง p กับ a ถึง l ไม่ได้ ให้ใส่ <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ในไฟล์แทน โปรแกรมจะข้ามฟอร์ม <b>ห้าม commit ห้ามส่งหรือแชร์ไฟล์ที่ใส่รหัสแล้ว และลบรหัสออกเมื่อเลิกคลาส</b><br>5) ถ้าต่อไม่ติด บอร์ดลองแค่ครั้งเดียวต่อหนึ่งรหัสที่พิมพ์ แล้วขึ้น "รหัสผิดหรือไม่มีสิทธิ์ รันใหม่" ให้รันใหม่แล้วพิมพ์อีกครั้ง<br>6) ดูพอร์ตในไฟล์: Eva ใช้ <b>TLS พอร์ต <code>8886</code></b> (<code>mqtt.connect(broker=..., port=8886, username=..., password=..., tls=True)</code> ต้องเฟิร์มแวร์ Eva Kit 1.13.4 ขึ้นไป เก่ากว่านั้นใช้พอร์ต <code>1884</code> และลบ <code>tls=True</code>) reTerminal ใช้พอร์ต <code>1884</code> ไม่เข้ารหัส เพราะ reTerminal ไม่มี TLS (ส่งรหัสผ่านไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน ห้ามใช้รหัสส่วนตัว อย่าต่อบน Wi-Fi สาธารณะที่ไม่ไว้ใจ)<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าไฟล์ Eva ต่อพอร์ตอะไรและเข้ารหัสหรือไม่ ไฟล์ reTerminal ต่อพอร์ตอะไรและทำไมต่างกัน และ topic ของเราต้องขึ้นต้นด้วยอะไร</div>
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> ต่อ broker.bentoedge.com ด้วยบัญชีของตัวเอง และรู้ว่า topic ขึ้นต้นด้วยอะไร<br><b>ทำ:</b><br>1) เตรียมชื่อผู้ใช้จาก /me (พิมพ์เล็ก) กับรหัสผ่านบนบัตร<br>2) ไฟล์ <code>eva_field_node.py</code> และ <code>reterminal_panel.py</code> ตั้งไว้ที่ <code>broker.bentoedge.com</code> แล้ว สวิตช์ <code>USE_CLASS_BROKER = True</code> (<code>False</code> = SIM ไม่ต่อใคร)<br>3) Eva: กด <b>Program to Device</b> จอขึ้นฟอร์ม <b>พิมพ์ชื่อผู้ใช้กับรหัสผ่านบนจอ</b> แล้วแตะ <b>เชื่อมต่อ</b> (ไม่เก็บลงไฟล์ ล้างรหัสออกจากหน่วยความจำหลังต่อติด) ไฟล์ใส่ <b>topic นำหน้า</b> เป็น <code>bento/&lt;ชื่อผู้ใช้&gt;/...</code> ให้เอง<br>4) reTerminal จริง (โค้ชสาธิต): แป้นพิมพ์ (runtime 2.3.5-1) พิมพ์ตัวเลขและแถวตัวอักษร q ถึง p กับ a ถึง l ไม่ได้ ให้ใส่ <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ในไฟล์แทน โปรแกรมจะข้ามฟอร์ม <b>ห้าม commit ห้ามส่งหรือแชร์ไฟล์ที่ใส่รหัสแล้ว และลบรหัสออกเมื่อเลิกคลาส</b><br>5) ถ้าต่อไม่ติด บอร์ดลองแค่ครั้งเดียวต่อหนึ่งรหัสที่พิมพ์ แล้วขึ้น "รหัสผิดหรือไม่มีสิทธิ์ รันใหม่" ให้รันใหม่แล้วพิมพ์อีกครั้ง<br>6) ดูพอร์ตในไฟล์: Eva ใช้ <b>TLS พอร์ต <code>8886</code></b> (<code>mqtt.connect(broker=..., port=8886, username=..., password=..., tls=True)</code> ต้องเฟิร์มแวร์ Eva Kit 1.13.4 ขึ้นไป เก่ากว่านั้นใช้พอร์ต <code>1884</code> และลบ <code>tls=True</code>) reTerminal ใช้พอร์ต <code>1884</code> ไม่เข้ารหัส เพราะ reTerminal ไม่มี TLS (ส่งรหัสผ่านไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน ห้ามใช้รหัสส่วนตัว อย่าต่อบน Wi-Fi สาธารณะที่ไม่ไว้ใจ)<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าไฟล์ Eva ต่อพอร์ตอะไรและเข้ารหัสหรือไม่ ไฟล์ reTerminal ต่อพอร์ตอะไรและทำไมต่างกัน และ topic ของเราต้องขึ้นต้นด้วยอะไร</div>
 
-<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วทั้งสองพอร์ต MQTT Explorer ยังไม่ได้ทดสอบ (ตั้ง Port <code>8886</code> เปิด Encryption) บน reTerminal อย่าเชื่อค่าที่ <code>mqtt.subscribe</code> ส่งกลับ ให้ดูว่าข้อความแรกมาถึงจริงไหม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> สำหรับ Eva Kit (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ต้องเฟิร์มแวร์ Eva Kit 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) · reTerminal ใช้พอร์ต <code>1884</code> เพราะโมดูล MQTT ไม่มี TLS · บน reTerminal อย่าเชื่อค่าที่ <code>mqtt.subscribe</code> ส่งกลับ ให้ดูว่าข้อความแรกมาถึงจริงไหม · หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
 ---
 
