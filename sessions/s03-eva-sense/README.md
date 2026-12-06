@@ -12,7 +12,7 @@
 
 | ชอบลงมือก่อน | ชอบอ่านหลักก่อน | ชอบดูตัวอย่างก่อน |
 |---|---|---|
-| เปิด `aiot-s01-07-ticks-and-beat` กด Open in Python แล้วกด Run on Emulator | อ่านหน้า "ลูปเดียว หลายงาน" ในสไลด์ก่อน แล้วค่อยเริ่มกิจกรรม 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
+| เปิด [`aiot-s01-07-ticks-and-beat`](https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat) กด Open in Python แล้วกด Run on Emulator | อ่านหน้า "ลูปเดียว หลายงาน" ในสไลด์ก่อน แล้วค่อยเริ่มกิจกรรม 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
 
 ติดตรงไหนแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย
 <!-- /glance -->
@@ -72,7 +72,7 @@
 
 จดค่าจริงจากบอร์ดของตัวเองทุกครั้ง ถึงไม่ตรงกับที่คาดก็จดไว้ ติดเกิน 5 นาที ดูหัวข้อ "ติดขัด?" ท้ายใบงานฉบับเว็บ แล้วค่อยเรียกโค้ช
 
-**วิธีเปิดตัวอย่างทุกกิจกรรม** (ในแท็บที่ขวาบนขึ้น **Connected**): กด **Examples** > พิมพ์ id ในช่อง **Search examples...** > คลิกการ์ด > กด **Open in Python** คำว่า "ส่งลงบอร์ด" ในใบงานนี้คือกด **Program to Device** ถ้าถามว่าแทนที่โปรแกรมเดิมบนบอร์ดไหม ให้กด **Replace**
+**วิธีเปิดตัวอย่างทุกกิจกรรม** (ในแท็บที่ขวาบนขึ้น **Connected**): กด **Examples** > พิมพ์ id ในช่อง **Search examples...** > คลิกการ์ด > กด **Open in Python** ตัวอย่าง 4 ตัวนี้ยังค้นใน Search ไม่เจอ ให้เปิดจากลิงก์แทน (ถ้าจะส่งลงบอร์ด ให้ Connect ในแท็บที่เปิดก่อน): [`aiot-s01-07-ticks-and-beat`](https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat), [`aiot-s10-05-send-every-5s-still-listen`](https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen), [`aiot-s12-01-state-machine`](https://ide.bentoedge.com/?example=aiot-s12-01-state-machine), [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) คำว่า "ส่งลงบอร์ด" ในใบงานนี้คือกด **Program to Device** ถ้าถามว่าแทนที่โปรแกรมเดิมบนบอร์ดไหม ให้กด **Replace**
 
 ### กิจกรรม 1 อุ่นเครื่อง: ไฟจริงกับปุ่มจริง
 - **เป้า:** สั่ง LED และอ่านปุ่มจริงจาก Python และนับการกดด้วยขอบขาลง
@@ -186,7 +186,7 @@
 
 ### สนามของฉัน: เซนเซอร์ของ Eva Kit แทนอุปกรณ์หน้างาน
 - **เป้า:** รู้ว่าภารกิจตัดสินจากค่าอะไร และเซนเซอร์ตัวไหนบน Eva Kit แทนค่านั้นได้
-- **ทำ:** ในแผง **OUTLINE** คลิก `on_<id ของภารกิจ>()` ดูค่าที่ฟังก์ชันใช้ตัดสิน เช่น `on_curtain_stop()` ใช้ `L["lc"]` (สถานะม่านแสง) แล้วเลือกเซนเซอร์บน Eva Kit ที่แทนได้ ลองขยับตัวนั้นในแผง **HW** (Virtual Hardware Console) ของ Emulator เช่นลูกบิด **POTEN** แถบสัมผัส **CAPSENSE** หรือ **TILT · BMI270** (ไมค์อยู่ใต้ปุ่ม **Vision/Voice**) จากนั้นทำขั้น 4
+- **ทำ:** (กลุ่ม A เปิด [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) จากลิงก์ เพราะค้นคำว่า machine-control จะเจอแค่ hmi-machine-control-cnc) ในแผง **OUTLINE** คลิก `on_<id ของภารกิจ>()` ดูค่าที่ฟังก์ชันใช้ตัดสิน เช่น `on_curtain_stop()` ใช้ `L["lc"]` (สถานะม่านแสง) แล้วเลือกเซนเซอร์บน Eva Kit ที่แทนได้ ลองขยับตัวนั้นในแผง **HW** (Virtual Hardware Console) ของ Emulator เช่นลูกบิด **POTEN** แถบสัมผัส **CAPSENSE** หรือ **TILT · BMI270** (ไมค์อยู่ใต้ปุ่ม **Vision/Voice**) จากนั้นทำขั้น 4
 
   <img src="../../slides/img/course/myscene-s03-code.webp" alt="BENTO IDE แผง OUTLINE เลข 1 ที่ on_curtain_stop และเลข 2 ที่ตัวฟังก์ชันซึ่งคืนค่า L lc" width="640">
 
