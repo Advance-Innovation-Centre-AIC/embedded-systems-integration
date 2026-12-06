@@ -615,6 +615,7 @@ mqtt.disconnect()    <span class="hljs-comment"># ปิดทุกครั้
 </div>
 <div>
 <ol class="steps">
+<li><span>ดูจอบอร์ดก่อน ต้องขึ้น "กำลังรอคำสั่ง" (subscribe แล้ว) ส่งคำสั่งหลังจากนี้เท่านั้น ข้อความที่ส่งก่อนหน้านี้บอร์ดไม่ได้รับ</span></li>
 <li><span>ที่ MQTT Explorer เปิดช่อง Publish ตั้ง topic เป็น <code>bento/&lt;ชื่อผู้ใช้&gt;/command</code></span></li>
 <li><span>ส่ง <code>{"cmd":"count"}</code> 1 ครั้ง ดูป้าย "คำสั่งล่าสุดที่ได้รับ" บนจอบอร์ด</span></li>
 <li><span>ส่ง <code>{"cmd":"count"}</code> อีก 2 ครั้ง (รวม 3 ครั้ง)</span></li>

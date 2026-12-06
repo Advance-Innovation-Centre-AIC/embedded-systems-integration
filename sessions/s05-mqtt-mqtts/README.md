@@ -151,7 +151,7 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
   2) แก้บรรทัด 21 `USERNAME` เป็น `<ชื่อผู้ใช้>` และบรรทัด 22 `PASSWORD` เป็นรหัสผ่านบนบัตร
   3) แก้บรรทัด 24 `WIFI_SSID` และบรรทัด 25 `WIFI_PASS` เป็นของห้อง ส่วน broker พอร์ต 8886 (TLS) และ client id ตั้งให้แล้ว (client id มีตัวท้ายสุ่มทุกรอบที่รัน ที่ `SESSION_ID` บรรทัด 30)
   4) กด **Program to Device** รอไฟ MQTT มุมขวาบนเป็นสีเขียว (topic รับคำสั่งคือ `TOPIC_CMD` บรรทัด 31 เป็น bento/<ชื่อผู้ใช้>/command ตั้งให้แล้ว)
-  5) ส่ง `{"cmd":"count"}` 3 ครั้ง `{"cmd":"beep"}` 1 ครั้ง และ `hello` 1 ครั้ง ไปที่ `bento/<ชื่อผู้ใช้>/command` ทีละข้อความ ดูป้าย "คำสั่งล่าสุดที่ได้รับ" ทุกครั้ง ส่งจาก Publish ของ MQTT Explorer หรือ Terminal ของ Mac หรือ Linux
+  5) ส่งคำสั่งหลังจอบอร์ดขึ้น "กำลังรอคำสั่ง" (subscribe แล้ว) เท่านั้น ข้อความที่ส่งก่อนหน้านั้นบอร์ดไม่ได้รับ แล้วส่ง `{"cmd":"count"}` 3 ครั้ง `{"cmd":"beep"}` 1 ครั้ง และ `hello` 1 ครั้ง ไปที่ `bento/<ชื่อผู้ใช้>/command` ทีละข้อความ ดูป้าย "คำสั่งล่าสุดที่ได้รับ" ทุกครั้ง ส่งจาก Publish ของ MQTT Explorer หรือ Terminal ของ Mac หรือ Linux
      ```
      XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub -t "bento/<ชื่อผู้ใช้>/command" -m '{"cmd":"count"}'
      XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub -t "bento/<ชื่อผู้ใช้>/command" -m '{"cmd":"beep"}'
