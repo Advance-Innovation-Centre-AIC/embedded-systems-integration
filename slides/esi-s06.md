@@ -648,6 +648,8 @@ BROKER_PORT = 1884
 PLC_HOST = SCENE_IP
 PLC_PORT = 5020
 PREFIX = "elder/"
+BROKER_USER = ""   # ว่าง = ต่อ Scene แบบเดิม ไม่ล็อกอิน
+BROKER_PASS = ""   # ใส่เมื่อต่อ broker.bentoedge.com เท่านั้น
 ...                 # ใต้ # ===== ตั้งค่า =====
 CLIENT = "bento-care-07"   # ≤ 23 ตัว ห้ามซ้ำในห้อง
 ```

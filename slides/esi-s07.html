@@ -456,7 +456,7 @@ LEVEL_STEP = <span class="hljs-number">5</span>           <span class="hljs-comm
 <ol class="steps">
 <li><span>กรอกตารางในใบงานจาก <code>REGISTERS</code>: ชนิด · address · อ่าน/เขียนด้วย FC อะไร · scale</span></li>
 <li><span>เดาก่อนรัน: ระดับตั้ง 75 % ส่งไป PLC เป็นค่าดิบเท่าไร</span></li>
-<li><span>บรรทัด 55 <code>LEVEL_STEP = 5</code> แก้เป็น <code>10</code> → <b>Program to Device</b> · แตะ <b>+</b> <b>-</b> ดูว่าขยับทีละ 10 %</span></li>
+<li><span>บรรทัด 69 <code>LEVEL_STEP = 5</code> แก้เป็น <code>10</code> → <b>Program to Device</b> · แตะ <b>+</b> <b>-</b> ดูว่าขยับทีละ 10 %</span></li>
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=modbus-motor-faceplate" target="_blank"><code>modbus-motor-faceplate</code></a> → <b>▶ Run on Emulator</b> · ใน <code>REGISTERS</code> หาว่า <code>current</code> อยู่ตารางไหน และค่าดิบ 74 คือกี่แอมแปร์</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตารางถูก (โค้ชสุ่มตรวจ 3 แถว) แตะ + − บน reTerminal แล้วขยับทีละ 10 % และตอบได้ว่า 74 คือ 7.4 A เพราะเก็บเป็นสิบเท่า</div>

@@ -694,7 +694,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a></p>
 <ol class="steps">
-<li><span>ปล่อย <code>SCENE_IP = ""</code> ไว้ บรรทัด 52 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ</span></li>
+<li><span>ปล่อย <code>SCENE_IP = ""</code> ไว้ บรรทัด 66 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ</span></li>
 <li><span>กด Run on Emulator ก่อน (ผลจำลอง) → Program to Device รอ "โมเดลบนบอร์ด: Cough Detection" (ถึงราว 15 วินาที)</span></li>
 <li><span>ไอ (หรือเปิดคลิปเสียงไอ) 5 ครั้ง แล้วพูดปกติ 5 ครั้ง</span></li>
 <li><span>อ่านส่วน <code># SECURITY</code> จดว่าอะไรส่ง อะไรไม่ออกจากบอร์ด</span></li>
@@ -717,7 +717,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a></p>
 <ol class="steps">
-<li><span>บรรทัด 53 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ กด Program to Device</span></li>
+<li><span>บรรทัด 67 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ กด Program to Device</span></li>
 <li><span>ถือบอร์ด (ระวังสาย USB) วาดวงในอากาศ 1 รอบ ดูไฟบนจอสลับ</span></li>
 <li><span>เขย่าบอร์ด 5 วินาที ไฟต้อง <b>ไม่</b> สลับ</span></li>
 <li><span>วางนิ่ง 10 วินาที</span></li>

@@ -478,8 +478,11 @@ BROKER_PORT = <span class="hljs-number">1884</span>
 PLC_HOST = SCENE_IP
 PLC_PORT = <span class="hljs-number">5020</span>
 PREFIX = <span class="hljs-string">&quot;elder/&quot;</span>
-<span class="hljs-comment"># ... บรรทัด 7-46 ...</span>
-<span class="hljs-comment"># ===== ตั้งค่า =====        (บรรทัด 47)</span>
+<span class="hljs-comment"># ^ 5 บรรทัดบน วางทับจาก Scene</span>
+BROKER_USER = <span class="hljs-string">&quot;&quot;</span>   <span class="hljs-comment"># ว่าง = ต่อ Scene แบบเดิม ไม่ล็อกอิน</span>
+BROKER_PASS = <span class="hljs-string">&quot;&quot;</span>   <span class="hljs-comment"># ใส่เมื่อต่อ broker.bentoedge.com เท่านั้น</span>
+<span class="hljs-comment"># ... บรรทัด 10-70 ...</span>
+<span class="hljs-comment"># ===== ตั้งค่า =====        (บรรทัด 71)</span>
 CLIENT = <span class="hljs-string">&quot;bento-care-basic&quot;</span>  <span class="hljs-comment"># ห้ามซ้ำเพื่อน</span>
 </code></pre>
 <div class="anim-in">
@@ -504,7 +507,7 @@ CLIENT = <span class="hljs-string">&quot;bento-care-basic&quot;</span>  <span cl
 <li><span>อ่านบรรทัด 1 <code>SCENE_IP = ""</code> แล้วปล่อยว่างไว้</span></li>
 <li><span>กด <b>Run on Emulator</b> แตะไอคอนโคมไฟบนจอจำลอง</span></li>
 <li><span><b>Program to Device</b> แตะโคมไฟบนจอจริง ดู LED ดวงจริงบนบอร์ด</span></li>
-<li><span>แก้ประโยคไทยใน <code>LINES</code> (บรรทัด 49–51) หนึ่งแถวเป็นของตัวเอง ส่งใหม่ แล้วหมุนลูกบิดหา</span></li>
+<li><span>แก้ประโยคไทยใน <code>LINES</code> (บรรทัด 63–65) หนึ่งแถวเป็นของตัวเอง ส่งใหม่ แล้วหมุนลูกบิดหา</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> จอ Eva Kit ขึ้นภาพเต็มจอ แตะโคมไฟแล้ว LED บนบอร์ดเปิด/ปิดตาม และประโยคที่แก้ขึ้นจอเมื่อหมุนลูกบิด</div>
 </div>

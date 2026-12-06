@@ -572,6 +572,8 @@ PLC_HOST = SCENE_IP
 PLC_PORT = 5020
 PREFIX = "industry/"
 # ^ เลือกบรรทัด 1–6 แล้ววางทับด้วยกล่องจากแผง ต่อบอร์ด
+BROKER_USER = ""   # ว่าง = ต่อ Scene แบบเดิม ไม่ล็อกอิน
+BROKER_PASS = ""   # ใส่เมื่อต่อ broker.bentoedge.com เท่านั้น
 ```
 
 <div class="anim-in">

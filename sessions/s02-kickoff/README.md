@@ -94,7 +94,7 @@
   1. เปิด [`hmi-ambient-evening`](https://ide.bentoedge.com/?example=hmi-ambient-evening) (ชอบภาพอื่น ใช้ [`hmi-ambient-neon`](https://ide.bentoedge.com/?example=hmi-ambient-neon) หรือ [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune) ได้) บรรทัด 1 `SCENE_IP = ""` ปล่อยว่างไว้
   2. กด **Run on Emulator** แตะไอคอนโคมไฟบนจอจำลอง
   3. กด **Program to Device** แตะโคมไฟบนจอจริง ดูไฟ LED บนบอร์ด
-  4. แก้ประโยคไทยในแถวใดแถวหนึ่งของ `LINES` (บรรทัด 49–51) เป็นประโยคของตัวเอง แล้วกด Program to Device อีกครั้ง
+  4. แก้ประโยคไทยในแถวใดแถวหนึ่งของ `LINES` (บรรทัด 63–65) เป็นประโยคของตัวเอง แล้วกด Program to Device อีกครั้ง
   5. หมุนลูกบิดเลือกคำบรรยาย
 - **ผ่านเมื่อ:** บนจอ Eva Kit เห็นภาพเต็มจอ แตะโคมไฟแล้ว LED บนบอร์ดเปิด/ปิดตาม และประโยคที่แก้ขึ้นจอเมื่อหมุนลูกบิด
 - **ติดขัด:** หาประโยคไม่เจอ ประโยคอยู่ในทูเพิล `LINES` ทุกแถวมีสองภาษา
@@ -112,7 +112,7 @@
   | คีออสก์, คลังสินค้า และความปลอดภัย | [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic), [`hmi-logistics-scene-basic`](https://ide.bentoedge.com/?example=hmi-logistics-scene-basic), [`hmi-security-scene-basic`](https://ide.bentoedge.com/?example=hmi-security-scene-basic) |
 
   1. กด **Run on Emulator** ดูป้าย **SIM สีเหลือง** มุมล่างซ้ายของจอจำลอง และค่าจำลองที่ขยับ
-  2. หาบรรทัด `CLIENT = "..."` ใต้บรรทัด `# ===== ตั้งค่า =====` (ราวบรรทัด 43–53) แก้ให้ลงท้ายด้วยเลขโต๊ะของตัวเอง เช่น `"bento-care-basic-07"`
+  2. หาบรรทัด `CLIENT = "..."` ใต้บรรทัด `# ===== ตั้งค่า =====` (ราวบรรทัด 57–67) แก้ให้ลงท้ายด้วยเลขโต๊ะของตัวเอง เช่น `"bento-care-basic-07"`
   3. กด **Program to Device**
   4. จด 3 อย่างที่จอนี้ให้คนหน้างานเห็น และ 1 ปุ่มที่คนหน้างานกดได้
 - **ผ่านเมื่อ:** จอ Eva Kit รันแถวที่เลือกพร้อมป้าย SIM แถวบ่อปลาหมุนลูกบิดแล้วเครื่องตีน้ำเปิด/ปิดตามเกณฑ์ที่แก้ และตอบโค้ชได้ว่า "ถ้าใส่ SCENE_IP แล้ว จอนี้จะไปฟังข้อมูลจากใคร"

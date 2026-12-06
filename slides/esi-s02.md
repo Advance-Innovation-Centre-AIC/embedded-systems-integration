@@ -637,8 +637,11 @@ BROKER_PORT = 1884
 PLC_HOST = SCENE_IP
 PLC_PORT = 5020
 PREFIX = "elder/"
-# ... บรรทัด 7-46 ...
-# ===== ตั้งค่า =====        (บรรทัด 47)
+# ^ 5 บรรทัดบน วางทับจาก Scene
+BROKER_USER = ""   # ว่าง = ต่อ Scene แบบเดิม ไม่ล็อกอิน
+BROKER_PASS = ""   # ใส่เมื่อต่อ broker.bentoedge.com เท่านั้น
+# ... บรรทัด 10-70 ...
+# ===== ตั้งค่า =====        (บรรทัด 71)
 CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 ```
 
@@ -666,7 +669,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 <li><span>อ่านบรรทัด 1 <code>SCENE_IP = ""</code> แล้วปล่อยว่างไว้</span></li>
 <li><span>กด <b>Run on Emulator</b> แตะไอคอนโคมไฟบนจอจำลอง</span></li>
 <li><span><b>Program to Device</b> แตะโคมไฟบนจอจริง ดู LED ดวงจริงบนบอร์ด</span></li>
-<li><span>แก้ประโยคไทยใน <code>LINES</code> (บรรทัด 49–51) หนึ่งแถวเป็นของตัวเอง ส่งใหม่ แล้วหมุนลูกบิดหา</span></li>
+<li><span>แก้ประโยคไทยใน <code>LINES</code> (บรรทัด 63–65) หนึ่งแถวเป็นของตัวเอง ส่งใหม่ แล้วหมุนลูกบิดหา</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> จอ Eva Kit ขึ้นภาพเต็มจอ แตะโคมไฟแล้ว LED บนบอร์ดเปิด/ปิดตาม และประโยคที่แก้ขึ้นจอเมื่อหมุนลูกบิด</div>
 </div>
