@@ -436,13 +436,13 @@ msg = {"board": CLIENT, "n": L["n"],
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> ยังไม่ต่อ Scene</div>
 </div>
 <div>
-<p><b>ก่อนเริ่ม</b> BENTO IDE เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> อยู่ (ที่ <b>Welcome</b> ตามคาบ 8)</p>
+<p><b>ก่อนเริ่ม</b> BENTO IDE เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> อยู่ (ที่ <b>Welcome</b> ตามคาบ 8) · ต้องเปิดตัวอย่างจากลิงก์หรือกด <b>Open in Python</b> เสมอ ถ้าวางโค้ดลงช่องแก้โค้ดตรง ๆ แล้วกด Run on Emulator จะขึ้น <code>KeyError: picture 'mci_d0'</code></p>
 <ol class="steps">
-<li><span>กด <b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a><br>กด <b>Open in Python</b><br>กด <b>Run on Emulator</b></span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> (ค้นใน <b>Examples</b> ยังไม่เจอตัวนี้ ใช้ลิงก์เท่านั้น)<br>กด <b>Open in Python</b><br>กด <b>Run on Emulator</b></span></li>
 <li><span>หาคำบอกสถานะบนจอทุกคำ (มุมบน การ์ดน้ำมัน การ์ด PLC ปุ่มแถวล่าง) จดว่าแต่ละคำใช้สีอะไร</span></li>
 <li><span>ถ้าคนตาบอดสีดูจอนี้ ยังอ่านสถานะออกไหม</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ทุกสถานะมีคำกำกับ เช่น <b>ปกติ</b> สีเขียว <b>SIM NO BROKER</b> สีเหลือง <b>แผนที่ไม่ตรง (another map)</b> สีส้ม กิจกรรม 4 เราจะใช้หลักนี้ปรับจอของเราเอง</div>
+<div class="see"><b>ควรเห็น</b> ทุกสถานะมีคำกำกับ เช่น <b>ปกติ</b> สีเขียว <b>SIM  Set SCENE_IP first</b> สีเหลือง <b>แผนที่ไม่ตรง (another map)</b> สีส้ม กิจกรรม 4 เราจะใช้หลักนี้ปรับจอของเราเอง</div>
 </div>
 </div>
 
@@ -573,7 +573,7 @@ def send():
 </div>
 </div>
 
-<div class="credit"><a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a> · คู่มือฯ ตอนที่ 21 ขั้น 21.13 และ 21.25</div>
+<div class="credit"><a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a> (ค้นใน Examples ยังไม่เจอ เปิดจากลิงก์) · คู่มือฯ ตอนที่ 21 ขั้น 21.13 และ 21.25</div>
 
 ---
 
