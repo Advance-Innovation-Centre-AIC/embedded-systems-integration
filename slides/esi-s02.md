@@ -166,18 +166,18 @@ Embedded Systems Integration · คาบ 2 / 15
 <figure><img src="img/course/s00-auto-eva.webp" alt="จอ Eva Kit ถังน้ำ ป้าย SIM"><figcaption style="font-size:.74em"><b>③ บนบอร์ด</b> โปรแกรมเดียวกันขึ้นจอ Eva Kit ป้ายยังเป็น SIM</figcaption></figure>
 </div>
 
-<p style="font-size:1.1em;font-weight:600;margin:.4em 0">วันนี้ไฟล์ถังน้ำเดิมนี้ได้ <b>หน้าจอ Smart HMI ของตัวเอง</b> และเราเริ่มคิดว่า <b>เซนเซอร์จริงจะมาแทนค่าจำลอง</b> ได้อย่างไร</p>
+<p style="font-size:1.1em;font-weight:600;margin:.4em 0">วันนี้เอา <b>เซนเซอร์จริงของ Eva</b> มาขับหน้าจอ แล้วเจอ <b>กฎสูง-ต่ำเดียวกับถังน้ำของคาบ 1</b> ในบ่อปลา</p>
 
-<div class="see"><b>ควรเห็น</b> ไฟล์ถังน้ำของคาบ 1 ยังอยู่ในเครื่องเรา เปิดไว้ก่อนเริ่มกิจกรรม ไม่มีไฟล์ ถามโค้ชขอไฟล์เฉลยของคาบ 1</div>
+<div class="see"><b>ควรเห็น</b> ไฟล์ถังน้ำของคาบ 1 ยังอยู่ในเครื่องเรา เปิดไว้ก่อนเริ่มกิจกรรม 2 ไม่มีไฟล์ ถามโค้ชขอไฟล์เฉลยของคาบ 1</div>
 
 ---
 
 ## วันนี้เราจะได้อะไร
 
 <div class="trio anim-in">
-<figure><img src="img/course/s00-auto-eva.webp" alt="จอ Eva Kit ถังน้ำ ปั๊ม ป้าย SIM"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> ถังน้ำของคาบ 1 บนจอ Eva คือ Smart HMI ตัวแรกของเรา</figcaption></figure>
-<figure><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอ Eva Kit แสดงค่าเซนเซอร์ทุกตัวพร้อมกัน"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> เซนเซอร์ของ Eva ตัวไหนแทนระดับน้ำได้</figcaption></figure>
-<figure><img src="img/course/myscene-card.webp" alt="แท็บภารกิจของ BENTO Scene"><figcaption style="font-size:.74em"><b>ภารกิจของ Scene</b> หลังพักเที่ยง ใช้แถวของฉันเอง</figcaption></figure>
+<figure><img src="img/ex/aiot-lvgl-sec3-eva-ex02-arc-gauge.webp" alt="จอ Eva Kit หน้าปัดวงโค้งตามลูกบิด"><figcaption style="font-size:.74em"><b>กิจกรรม 1</b> ลูกบิดและแถบสัมผัสของ Eva ขับตัวเลขบนจอ</figcaption></figure>
+<figure><img src="img/ex/hmi-farm-fish-pond.webp" alt="จอบ่อปลา ออกซิเจนในน้ำ เครื่องตีน้ำ"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> บ่อปลา กฎสูง-ต่ำเดียวกับถังน้ำของคาบ 1</figcaption></figure>
+<figure><img src="img/course/myscene-card.webp" alt="แท็บภารกิจของ BENTO Scene"><figcaption style="font-size:.74em"><b>กิจกรรม 4</b> ภารกิจของ Scene หลังพักเที่ยง</figcaption></figure>
 </div>
 
 <div class="timeline">
@@ -199,18 +199,18 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ## ดูภารกิจของวันนี้ 4 ข้อ
 
-<p style="font-size:1.05em;font-weight:600;margin:.3em 0">เรื่องเดียวของวันนี้: <b>ไฟล์ถังน้ำที่เราทำในคาบ 1</b> ได้หน้าจอ Smart HMI ของตัวเอง และเราเริ่มคิดว่าเซนเซอร์จริงจะมาแทนค่าจำลองได้อย่างไร</p>
+<p style="font-size:1.05em;font-weight:600;margin:.3em 0">เรื่องเดียวของวันนี้: <b>เซนเซอร์จริงของ Eva ขับหน้าจอ</b> แล้วเจอ <b>กฎสูง-ต่ำเดียวกับถังน้ำของคาบ 1</b> และภารกิจของ Scene ตรวจว่าทำถูกไหม</p>
 
 | | ทำอะไร (เครื่องมือ) | เห็นอะไรเมื่อเสร็จ | ใช้ได้จริงตรงไหน |
 |---|---|---|---|
-| <img src="img/course/s00-auto-eva.webp" alt="จอ Eva ถังน้ำ" style="height:44px;filter:none"> | **1 เปิดจอถังน้ำของฉันบน Eva แล้วชี้ สี่หน้าที่** (BENTO IDE) 20 นาที | จอขึ้นเกจ ไฟปั๊ม ปุ่ม และป้าย SIM ชี้ได้ว่าส่วนไหนวัด ตัดสิน สั่ง โชว์ | จอหน้างานทุกเครื่องมีสี่หน้าที่นี้ |
-| <img src="img/ex/tiny-tank.webp" alt="โค้ดถังน้ำ" style="height:44px;filter:none"> | **2 หาว่าระดับน้ำมาจากไหน ทำไมยังเป็น SIM** (อ่านโค้ด) 10 นาที | ตอบได้ว่า SIM มาจากฟังก์ชันในบอร์ดเอง LIVE มาจาก Scene | รู้ก่อนว่าตัวเลขบนจอเป็นของจริงหรือของจำลอง |
-| <img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอแสดงค่าเซนเซอร์ทุกตัวของ Eva Kit" style="height:44px;filter:none"> | **3 ขยับเซนเซอร์ Eva แล้วจดว่าค่าไหนเปลี่ยน** (บอร์ดจริง) 15 นาที | ตาราง 3 ช่อง: ทำอะไรกับบอร์ด ค่าไหนขยับ | เลือกได้ว่าเซนเซอร์ตัวไหนน่าจะแทนค่าจำลองของหน้างานเรา |
-| <img src="img/course/myscene-card.webp" alt="แท็บภารกิจของ Scene" style="height:44px;filter:none"> | **4 ภารกิจของ Scene (หลังพัก 2:10)** แถวของฉัน ไม่ใช่ภารกิจถังน้ำของคาบ 1 | อ่านภารกิจแล้วบอกได้ว่าบอร์ดต้องตอบอะไร และฟังก์ชันไหนตอบ | ภารกิจ คือโจทย์ที่หน้างานจำลองตั้งให้บอร์ดตอบ เช่น ประตูตู้แช่เปิดค้างต้องเตือน |
+| <img src="img/ex/aiot-lvgl-sec3-eva-ex02-arc-gauge.webp" alt="หน้าปัดตามลูกบิด" style="height:44px;filter:none"> | **1 ลูกบิดและแถบสัมผัสของ Eva ขับตัวเลขบนจอ** (ส่งลงบอร์ดด้วย BENTO IDE) 25 นาที | หมุนหรือแตะ ตัวเลขและหน้าปัดบนจอเปลี่ยนตาม | ปุ่มหมุนและแถบสัมผัสบนเครื่องใช้ไฟฟ้า |
+| <img src="img/ex/hmi-farm-fish-pond.webp" alt="จอบ่อปลา" style="height:44px;filter:none"> | **2 บ่อปลา: ลูกบิดแทนหัววัดออกซิเจน กฎสูง-ต่ำเดียวกับถังน้ำ** (Emulator หรือบอร์ด) 20 นาที | ออกซิเจนต่ำ เครื่องตีน้ำเปิด สูงพอ เครื่องตีน้ำปิด | ฟาร์มปลาตอนตีสาม ออกซิเจนในบ่อตก |
+| <img src="img/course/s01-ret-pin.webp" alt="การ์ด reTerminal และ PIN" style="height:44px;filter:none"> | **3 ดูโค้ชส่งโปรแกรมไป reTerminal: BENTO IDE ตัวเดิม เปลี่ยนแค่การ์ดบอร์ด** 15 นาที | เห็นขั้นจับคู่ด้วย PIN 6 หลัก | จอหน้างานที่คนดูแลมองเห็นตลอด |
+| <img src="img/course/myscene-card.webp" alt="แท็บภารกิจของ Scene" style="height:44px;filter:none"> | **4 ภารกิจของ Scene (หลังพัก 2:10)** อ่านการ์ดภารกิจและแยกผลสามแบบ | ผ่าน ไม่ผ่าน หรือ ยังตัดสินไม่ได้ และรู้ว่าตัวเลขมาจากจริงหรือจำลอง | โจทย์ที่หน้างานจำลองตั้งให้บอร์ดตอบ เช่น แรงดันสูงต้องเตือน |
 
-<div class="credit">ภาพจาก BENTO Emulator, BENTO Scene · ทำตามลำดับ 1 → 4 ติดข้อไหนเรียกโค้ช</div>
+<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene · ทำตามลำดับ 1 → 4 ติดข้อไหนเรียกโค้ช</div>
 
-<div class="tip">reTerminal วันนี้แค่เปิดเครื่อง ตั้ง Wi-Fi กับวันเวลา และดูหน้า Home งานจริงกับ reTerminal ลองจริงคาบ 6 · หน้างานทั้ง 8 แถวรันจริงคาบ 9–10</div>
+<div class="tip">reTerminal วันนี้ดูโค้ชทำ ลองจับคู่จริงคาบ 6 · หน้างานทั้ง 8 แถวรันจริงคาบ 9–10</div>
 
 ---
 
@@ -247,9 +247,9 @@ Embedded Systems Integration · คาบ 2 / 15
 </div>
 
 <div class="anim-in" style="display:flex;align-items:flex-end;gap:8px;height:190px;margin-top:.5em">
-<div style="flex:1;height:30%;background:#90caf9;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25"><b>กิจกรรม 1</b><br>เปิดจอของฉัน · ระดับ 1</div>
-<div style="flex:1;height:44%;background:#64b5f6;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25"><b>กิจกรรม 2</b><br>หาที่มาของค่า · ระดับ 2</div>
-<div style="flex:1;height:58%;background:#42a5f5;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25;color:#fff"><b>กิจกรรม 3</b><br>ลองเซนเซอร์ · ระดับ 3</div>
+<div style="flex:1;height:30%;background:#90caf9;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25"><b>กิจกรรม 1</b><br>เซนเซอร์ขับจอ · ระดับ 1</div>
+<div style="flex:1;height:44%;background:#64b5f6;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25"><b>กิจกรรม 2</b><br>กฎสูง-ต่ำ · ระดับ 2</div>
+<div style="flex:1;height:58%;background:#42a5f5;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25;color:#fff"><b>กิจกรรม 4</b><br>ภารกิจ Scene · ระดับ 3</div>
 <div style="flex:1;height:100%;background:#c62828;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25;color:#fff"><b>งานรวม</b><br>รวมทุกอย่าง · ระดับ 5</div>
 <div style="flex:1;height:50%;background:#eceff1;border:2px dashed #90a4ae;border-radius:10px 10px 0 0;padding:6px 8px;font-size:.62em;line-height:1.25"><b>ความสามารถเพิ่มเติม</b><br>ไม่บังคับ</div>
 </div>
@@ -525,7 +525,7 @@ Embedded Systems Integration · คาบ 2 / 15
 <li><span>เลื่อนลงในตัวแก้โค้ดหา <code>while True:</code><br>ชี้ให้เจอ <code>ui.poll()</code> <code>knob()</code> <code>set_lamp()</code> <code>put()</code></span></li>
 <li><span>จับคู่สี่บรรทัดนี้กับ วัด ตัดสิน ทำ โชว์</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ทั้งหมดอยู่ในลูปเดียว แตะหรือหมุนเมื่อไร รอบถัดไปก็เห็นผล ไฟล์นี้ส่งลงบอร์ดจริงได้ในข้อเพิ่มเติม C (ไม่บังคับ)</div>
+<div class="see"><b>ควรเห็น</b> ทั้งหมดอยู่ในลูปเดียว แตะหรือหมุนเมื่อไร รอบถัดไปก็เห็นผล ไฟล์นี้ส่งลงบอร์ดจริงได้ในข้อเพิ่มเติม 6 (ไม่บังคับ)</div>
 </div>
 </div>
 
@@ -580,87 +580,203 @@ Embedded Systems Integration · คาบ 2 / 15
 
 # กิจกรรมของวันนี้
 
-<div class="lead">วันนี้เรื่องเดียว ถังน้ำของคาบ 1 ได้หน้าจอของตัวเอง แล้วเริ่มคิดเรื่องเซนเซอร์จริง ทำคนเดียวได้ทุกข้อ ข้อ 4 เป็นภารกิจของ Scene ทำหลังพัก</div>
+<div class="lead">วันนี้เรื่องเดียว เซนเซอร์จริงของ Eva ขับหน้าจอ แล้วเจอกฎสูง-ต่ำเดียวกับถังน้ำของคาบ 1 ทำคนเดียวได้ทุกข้อ ข้อ 4 เป็นภารกิจของ Scene ทำหลังพัก</div>
 
-<div class="flow"><b>ภารกิจ 1<br>เปิดจอถังน้ำของฉัน</b><i>→</i><b>ภารกิจ 2<br>หาที่มาของค่า</b><i>→</i><b>ภารกิจ 3<br>ลองเซนเซอร์ Eva</b><i>→</i><b>ภารกิจ 4<br>ภารกิจของ Scene</b></div>
+<div class="flow"><b>กิจกรรม 1<br>เซนเซอร์ขับจอ</b><i>→</i><b>กิจกรรม 2<br>บ่อปลา กฎสูง-ต่ำ</b><i>→</i><b>กิจกรรม 3<br>ดูโค้ช reTerminal</b><i>→</i><b>กิจกรรม 4<br>ภารกิจของ Scene</b></div>
 
 <div class="budget"><span>ชื่อบอร์ด <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>ส่งลงบอร์ด <b>Program to Device</b></span><span>พัก <b>2:00</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
 <div class="tip"><b>ก่อนเริ่มทุกกิจกรรม</b> ใช้แท็บ IDE ที่ขวาบนขึ้น <b>Connected</b> เปิดตัวอย่างด้วย <b>Examples</b> → พิมพ์ชื่อใน <b>Search examples...</b> → คลิกการ์ด → <b>Open in Python</b> · ต้องเปิดตัวอย่างจากลิงก์หรือกด <b>Open in Python</b> เสมอ ถ้าวางโค้ดลงช่องแก้โค้ดตรง ๆ แล้วกด Run on Emulator จะขึ้น <code>KeyError: picture 'mci_d0'</code> · ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect ใช้ดูโค้ดหรือรันใน Emulator เท่านั้น · <b>Program to Device</b> ถามว่าแทนที่โปรแกรมเดิมบนบอร์ดไหม กด <b>Replace</b> (ครั้งแรกเท่านั้น ครั้งต่อไปในคาบเดียวกันไม่ถามอีก) · รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</div>
 
-<div class="chal"><b>ท้าทาย:</b> ใครส่งโปรแกรมลงบอร์ดจริงสำเร็จเป็นคนแรกของห้อง?</div>
+<div class="chal"><b>ถ้าบอร์ดยังไม่พร้อม:</b> กด Run on Emulator แล้วหมุนลูกบิดหรือแตะแถบสัมผัสในแผง HW ของ Emulator แทน</div>
 
 ---
 
-## กิจกรรม 1 เปิดจอถังน้ำของฉันบน Eva แล้วชี้สี่หน้าที่ (20 นาที)
+## กิจกรรม 1 (1/3) อ่านค่าลูกบิดของ Eva ในช่อง TERMINAL (5 นาที)
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s00-auto-eva.webp" alt="จอถัง T-1 เกจระดับน้ำ ไฟปั๊ม ปุ่มเปิดปิดปั๊ม ป้าย SIM" style="max-height:260px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · ไฟล์ถังน้ำ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> ที่เติม <code>auto()</code> แล้วในคาบ 1</div>
+
+```python
+import sensors
+import lcd
+import sense
+sense.ready()
+r = sensors.pot.read()
+print(r)
+lcd.console(str(r))
+p = sensors.pot.percent()
+print(p)
+lcd.console(str(p))
+```
+
+<div class="credit">โค้ดทั้งไฟล์ · <a href="https://ide.bentoedge.com/?example=potentiometer-read" target="_blank"><code>potentiometer-read</code></a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดไฟล์ถังน้ำของเราจากคาบ 1 ไม่มี ถามโค้ชขอไฟล์เฉลยของคาบ 1</span></li>
-<li><span>ต่อ Eva กด <b>Connect</b> แล้ว <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) จอ Eva ยังขึ้นถังน้ำอยู่ ข้ามข้อนี้ได้</span></li>
-<li><span>อ่านจอ Eva: จด 3 อย่างที่จอให้คนหน้างานเห็น กับ 1 ปุ่มที่กดได้ นี่คือ <b>Smart HMI ตัวแรก</b> ของเรา</span></li>
-<li><span>เปิดแผง <b>OUTLINE</b> ชี้สี่หน้าที่<br><code>simulate()</code> วัด · <code>auto()</code> ตัดสิน · <code>on_first_fill()</code> สั่ง · <code>draw()</code> โชว์</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=potentiometer-read" target="_blank"><code>potentiometer-read</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>)</span></li>
+<li><span>หมุนลูกบิดบนบอร์ดจนสุดซ้าย แล้วกด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)</span></li>
+<li><span>ดูตัวเลขสองบรรทัดในช่อง <b>TERMINAL</b> ใต้ตัวแก้โค้ด ค่าแรกเป็นค่าดิบ ค่าที่สองเป็นเปอร์เซ็นต์</span></li>
+<li><span>หมุนลูกบิดไปสุดขวา กด <b>Program to Device</b> อีกครั้ง ดูตัวเลขใหม่</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอ Eva ขึ้นเกจระดับน้ำ ไฟปั๊ม ปุ่ม <b>เปิด/ปิดปั๊ม</b> และป้าย <b>SIM</b> ปั๊มเปิดเองที่ 20 ปิดเองที่ 80 · <b>ผ่านเมื่อ</b> ชี้ได้ว่าฟังก์ชันไหนวัด ตัดสิน สั่ง โชว์</div>
+<div class="see"><b>ควรเห็น</b> ตัวเลขใน TERMINAL เปลี่ยนตามตำแหน่งลูกบิด ไฟล์นี้อ่านค่าครั้งเดียวแล้วจบ</div>
 </div>
 </div>
 
-<div class="tip">รอบูตครั้งแรกราว 40 วินาที ข้อความ <code>OPTIGA TIMEOUT</code> ไม่ใช่ error ของโปรแกรมเรา · ปุ่ม Program to Device สีเทา แปลว่ายังไม่ Connect</div>
+<div class="tip"><b>ใช้ได้จริง</b> ลูกบิดนี้แทนหัววัดได้ เช่น หัววัดออกซิเจนในบ่อปลา · บอร์ดยังไม่พร้อม กด Run on Emulator แล้วหมุนลูกบิดในแผง HW</div>
 
 ---
 
-## กิจกรรม 2 หาว่าระดับน้ำมาจากไหน ทำไมป้ายยังเป็น SIM (10 นาที)
+## กิจกรรม 1 (2/3) หมุนลูกบิดให้หน้าปัดบนจอขยับตาม (10 นาที)
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 ป้าย SIM" style="max-height:230px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · อ่านโค้ดอย่างเดียว ไม่ต้องแก้อะไร</div>
+<div class="shot"><img src="img/ex/aiot-lvgl-sec3-eva-ex02-arc-gauge.webp" alt="จอ Eva Kit หน้าปัดวงโค้งตามลูกบิด" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank">aiot-lvgl-sec3-eva-ex02-arc-gauge</a></div>
 </div>
 <div>
 <ol class="steps">
-<li><span>ใกล้ต้นไฟล์หา <code>V = {"level": 40, ...}</code> ค่าเริ่มของระดับน้ำคือเท่าไร</span></li>
-<li><span>เปิด <code>simulate()</code> อ่านสองบรรทัด: ปั๊มเดิน ระดับขึ้นเท่าไรต่อวินาที ปั๊มหยุด ระดับลดเท่าไรต่อวินาที</span></li>
-<li><span>เปิด <code>listen()</code> หาว่าถ้าต่อ Scene ค่า <code>level</code> มาจากหัวข้ออะไร (ดู <code>T_TANK</code>)</span></li>
-<li><span>เขียนหนึ่งประโยค: ถ้าใช้เซนเซอร์จริง ค่าระดับน้ำจะมาจากที่ไหนแทน <code>simulate()</code></span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank"><code>aiot-lvgl-sec3-eva-ex02-arc-gauge</code></a> ด้วย <b>Open in Python</b> แล้วกด <b>Program to Device</b></span></li>
+<li><span>หมุนลูกบิดบนบอร์ดช้า ๆ จากสุดซ้ายไปสุดขวา</span></li>
+<li><span>เปิดแผง <b>OUTLINE</b> หา <code>read_raw()</code> กับ <code>show_percent()</code> ดูว่าค่าดิบถูกแปลงเป็น 0–100 ก่อนส่งให้วงโค้ง</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ตอบได้ว่าป้าย <b>SIM</b> แปลว่าตัวเลขมาจาก <code>simulate()</code> ในบอร์ดเอง ป้าย <b>LIVE</b> แปลว่ามาจากหัวข้อ <code>tiny/tank</code> ของ Scene · <b>ผ่านเมื่อ</b> เขียนประโยคข้อ 4 ได้</div>
+<div class="see"><b>ควรเห็น</b> วงโค้งและตัวเลขเปอร์เซ็นต์กลางวงขยับตามลูกบิด ตัวอย่างทำงานราว 2 นาทีแล้วจบ</div>
 </div>
 </div>
 
-<div class="tip">ปั๊มน้ำจริงของหมู่บ้านก็ต้องรู้ว่าระดับน้ำที่เห็นมาจากหัววัดจริงหรือค่าจำลอง ไม่งั้นเปิดปั๊มผิดเวลา · วันนี้ยังไม่ต้องต่อเซนเซอร์จริง</div>
+<div class="tip"><b>ใช้ได้จริง</b> เกจระดับน้ำในถังหรือหน้าปัดความเร็วเครื่องจักรทำงานแบบเดียวกัน คือ อ่านค่า แปลงเป็นเปอร์เซ็นต์ แล้วส่งให้หน้าปัด</div>
 
 ---
 
-## กิจกรรม 3 ขยับเซนเซอร์ Eva แล้วจดว่าค่าไหนเปลี่ยน (15 นาที)
+## กิจกรรม 1 (3/3) แตะแผ่นสัมผัสและเลื่อนนิ้ว ให้จอบอกว่าแตะที่ไหน (10 นาที)
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอแสดงค่า IMU CapSense ลูกบิด และตัวนับรอบ" style="max-height:250px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank">aiot-s01-12-every-sense-at-once</a></div>
-
-| ทำอะไรกับบอร์ด | ค่าไหนขยับ | ก่อน → หลัง |
-|---|---|---|
-| วางราบ → ตะแคง | | |
-| แตะปุ่มสัมผัสซ้าย / ขวา | | |
-| เลื่อนนิ้วบนแถบ · หมุนลูกบิด | | |
-
+<div class="shot"><img src="img/ex/dash-capsense.webp" alt="จอ Eva Kit CapSense Card ปุ่ม BTN 0 BTN 1 แถบ SLIDER POSITION และตัวนับ Touch Events" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=dash-capsense" target="_blank">dash-capsense</a></div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank"><code>aiot-s01-12-every-sense-at-once</code></a> ในแท็บที่ขึ้น <b>Connected</b> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>)</p>
 <ol class="steps">
-<li><span>บรรทัด 24 แก้เป็น <code>RUN_MS = 120000</code> (เดิมเดินแค่ 30 วินาที)<br>กด <b>Program to Device</b><br>รอค่าชุดแรกขึ้นบนจอ Eva (อาจถึงราว 13 วินาที)</span></li>
-<li><span>เอียงบอร์ด แตะแผ่นสัมผัส เลื่อนนิ้ว หมุนลูกบิด ทีละอย่าง ดูค่าที่ขยับบนจอ<br>กรอกตารางทีละแถว (จอขึ้น "จบแล้ว" ก่อนกรอกเสร็จ ให้กด <b>Program to Device</b> อีกครั้ง)</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=dash-capsense" target="_blank"><code>dash-capsense</code></a> ด้วย <b>Open in Python</b> แล้วกด <b>Program to Device</b></span></li>
+<li><span>แตะแผ่นสัมผัสสองแผ่นบนบอร์ดทีละแผ่น</span></li>
+<li><span>เลื่อนนิ้วบนแถบสัมผัสจากซ้ายไปขวา</span></li>
+<li><span>ดูบรรทัดล่างสุดของจอ ขึ้น <code>B0=… B1=… Slider=…%</code></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ตารางครบด้วยเลขจริงจากบอร์ด และบอกได้ว่าค่าไหนบนจอขยับเมื่อเราทำอะไรกับบอร์ด</div>
+<div class="see"><b>ควรเห็น</b> ป้าย BTN 0 กับ BTN 1 เปลี่ยนเป็น TOUCHED เมื่อแตะ แถบ SLIDER POSITION และเปอร์เซ็นต์ตามนิ้ว และตัวนับ Touch Events เพิ่มขึ้น</div>
 </div>
 </div>
 
-<div class="tip"><b>ทำไมต้องจดตาราง</b> ค่าที่ขยับในตารางนี้ คือค่าชนิดเดียวกับที่อุปกรณ์จริงในหน้างานของเราจะส่ง ถามตัวเองว่าค่าไหนพอจะแทนระดับน้ำได้ งานรวมให้เลือกว่าตัวไหนแทนอะไร · ① <code>OSError</code> ช่วงแรกหลังรีเซ็ตเป็นเรื่องปกติ ไฟล์ดักไว้แล้ว ② <code>az</code> ราว 9.8 คือแรงโน้มถ่วงตอนวางราบ ③ บน Eva ไม่ต้องเรียก <code>sensors.init()</code></div>
+<div class="tip"><b>ใช้ได้จริง</b> ปุ่มสัมผัสกับแถบเลื่อนหรี่ไฟบนเครื่องใช้ไฟฟ้า · โปรแกรมนี้ไม่หยุดเอง ไปข้อถัดไปส่งโปรแกรมใหม่ได้เลย · บอร์ดยังไม่พร้อม ใช้ CapSense ในแผง HW ของ Emulator</div>
+
+---
+
+## กิจกรรม 2 บ่อปลา: ลูกบิดแทนหัววัดออกซิเจน และกฎสูง-ต่ำเดียวกับถังน้ำคาบ 1 (20 นาที)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/hmi-farm-fish-pond.webp" alt="จอบ่อปลานิล ออกซิเจนในน้ำเป็นเลขใหญ่ เครื่องตีน้ำ และปุ่มให้อาหาร" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank">hmi-farm-fish-pond</a> (ไฟล์เดียวกับที่โค้ชสาธิต)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> ด้วย <b>Open in Python</b> กด <b>Run on Emulator</b> หมุนลูกบิด POTEN ในแผง HW (หรือกด Program to Device แล้วหมุนลูกบิดบนบอร์ด) ดูเลขออกซิเจนเปลี่ยน</span></li>
+<li><span>ทำให้ออกซิเจนต่ำกว่า 4 ดูเครื่องตีน้ำเปิดเอง แล้วหมุนให้สูงเกิน 6 ดูเครื่องตีน้ำปิด</span></li>
+<li><span>เทียบกับไฟล์ถังน้ำของคาบ 1: <code>LOW, HIGH = 20, 80</code> กับ <code>LO = 4</code> <code>HI = 6</code> (ไฟล์บ่อปลา บรรทัด 28–29) เปิดตอนต่ำ ปิดตอนสูง</span></li>
+<li><span>เขียนทำนาย: ถ้าแก้ <code>HI</code> เป็น 8 เครื่องตีน้ำจะปิดตอนออกซิเจนเท่าไร แล้วแก้ กด Run อีกครั้ง ดูว่าตรงไหม</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> เลขออกซิเจนตามลูกบิด เครื่องตีน้ำเปิดเมื่อต่ำกว่า <code>LO</code> และปิดเมื่อเกิน <code>HI</code> ระหว่างสองเส้นไม่สั่งอะไร เหมือนปั๊มถังน้ำของคาบ 1</div>
+</div>
+</div>
+
+<div class="tip"><b>ใช้ได้จริง</b> ฟาร์มปลาตอนตีสามออกซิเจนตก เครื่องตีน้ำต้องเปิดเอง · กฎสูง-ต่ำสองเส้นกันเครื่องติดดับรัว · แถวบ่อปลาไม่มีหัว Scene</div>
+
+---
+
+## กิจกรรม 3 ดูโค้ชส่งโปรแกรมไป reTerminal: BENTO IDE ตัวเดิม เปลี่ยนแค่การ์ดบอร์ด (ลองจริงคาบ 6)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s01-ret-pin.webp" alt="ซ้าย หน้า Welcome การ์ด BENTO RPi (reTerminal) ขวา ปุ่ม Connect และการ์ด Program your BENTO RPi ที่มี PIN 6 หลัก" style="max-height:290px"></div>
+<div class="credit">ภาพจาก BENTO IDE · ซ้ายเลือกการ์ดบอร์ด ขวาการ์ดที่มี PIN</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ต่อ reTerminal เข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก ที่ <b>Welcome</b> กด <b>›</b> ข้างแถวการ์ด คลิกการ์ด <b>BENTO RPi (reTerminal)</b> แล้วเปิดไฟล์ด้วย <b>Open in Python</b> เช่น <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a></span></li>
+<li><span>กด <b>Connect</b> (ขวาบน) IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อม PIN 6 หลัก หมดอายุใน 2 นาที</span></li>
+<li><span>ที่ reTerminal ไป <b>Settings › BENTO IDE</b> พิมพ์ PIN IDE ถาม <b>Is this your board?</b> กด <b>Yes</b></span></li>
+<li><span>กด <b>Program to Device</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้นแอปพร้อมป้าย SIM ขั้นส่งโปรแกรมเหมือนตอนส่งลง Eva ต่างกันที่การ์ดบอร์ดกับขั้นจับคู่ด้วย PIN</div>
+</div>
+</div>
+
+<div class="tip">วันนี้โค้ชทำให้ดูบน reTerminal 1 เครื่อง นักกีฬาจับคู่ของตัวเองจริงคาบ 6 ขั้นละเอียดอยู่ในใบงาน</div>
+
+---
+
+## กิจกรรม 4 (1/3) อ่านการ์ดภารกิจของ Scene แล้วแยกผลสามแบบ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/myscene-card.webp" alt="แท็บภารกิจ การ์ดภารกิจ ชื่อ บรรทัดเริ่มด้วย และหมายเหตุก่อนเริ่ม กับปุ่มเริ่ม" style="max-height:290px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ส่วนเครื่องจักรโรงงาน · ใช้ดูหน้าตาการ์ด ชื่อปุ่มของรุ่นใหม่อาจต่างเล็กน้อย</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน Scene แผงล่างขวา กดแท็บ <b>ภารกิจ</b> เลือกภารกิจ 1 ข้อ</span></li>
+<li><span>อ่านการ์ด: <b>ชื่อภารกิจ</b> · บรรทัด <b>เริ่มด้วย …</b> (เหตุที่ Scene เล่นให้) · หมายเหตุ <b>ก่อนเริ่ม:</b></span></li>
+<li><span>จำผลสามแบบ <b>ผ่าน</b> = ทุกข้อที่ตรวจผ่าน · <b>ไม่ผ่าน</b> = บอร์ดตอบไม่ตรงเกณฑ์บางข้อ</span></li>
+<li><span><b>ยังตัดสินไม่ได้</b> ไม่ใช่ ไม่ผ่าน แปลว่าการตรวจถูกขัดกลางทาง เช่น กดรีเซ็ต หยุดเวลา หรือเปลี่ยนความเร็ว ให้กดเริ่มใหม่</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> การ์ดภารกิจที่มีชื่อ บรรทัดเริ่มด้วย และก่อนเริ่ม · ตอบได้ว่าผลสามแบบต่างกันอย่างไร</div>
+</div>
+</div>
+
+<div class="tip">ภารกิจ คือโจทย์ที่หน้างานจำลองตั้งให้บอร์ดตอบ เช่น แรงดันสูงต้องเตือน · คาบ 1 เราเห็นผลแบบ ผ่าน ของภารกิจถังน้ำมาแล้ว วันนี้ดูอีกสองแบบ</div>
+
+---
+
+## กิจกรรม 4 (2/3) ต่อ Emulator เข้ากับ Scene ด้วยบ้านโซลาร์ (ไม่แก้โค้ด)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/hmi-energy-scene-basic.webp" alt="จอบ้านโซลาร์ใน Emulator" style="max-height:270px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a></div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน Scene เปิดระบบพลังงาน (บ้านโซลาร์) แผง <b>ต่อบอร์ด</b> (ซ้ายบน) กด <b>วิธีต่อบอร์ดใหม่</b> แล้วกดไอคอน <b>คัดลอก</b> ที่กล่องโค้ด 5 บรรทัด</span></li>
+<li><span>ใน IDE เปิด <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a> ด้วย <b>Open in Python</b></span></li>
+<li><span>ลากเลือกบรรทัด 1–5 (<code>SCENE_IP</code> ถึง <code>PLC_PORT</code>) แล้ววางทับ</span></li>
+<li><span>กด <b>Run on Emulator</b> Chrome ถามขอเข้าถึงอุปกรณ์ในเครือข่าย กด <b>Allow</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ป้ายบนจอจำลองเปลี่ยนจาก <b>SIM</b> เป็น <b>LIVE</b> และบอร์ดจาก Emulator ขึ้นในแผงต่อบอร์ดของ Scene</div>
+</div>
+</div>
+
+<div class="tip">วิธีเดียวกับที่ทำในคาบ 1 กับถังน้ำ ต่างที่ไฟล์ · ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
+
+---
+
+## กิจกรรม 4 (3/3) ดูว่าตัวเลขมาจากไหน แล้วเริ่มภารกิจบ้านโซลาร์
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อ" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ส่วนเครื่องจักรโรงงาน · ตัวอย่างหน้าตาผลภารกิจ ผลของบ้านโซลาร์ โค้ชเฉลยบนจอ</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน Scene กดสวิตช์ <b>แผงช่าง</b> เปิดแผง <b>ข้อความ MQTT</b> ดูคอลัมน์ <b>ที่มา</b> ว่าแถวไหนมาจาก <b>จริง</b> (บอร์ด) แถวไหนมาจาก <b>จำลอง</b> (Scene)</span></li>
+<li><span>แท็บ <b>ภารกิจ</b> เลือก <b>แจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง</b> อ่านชื่อ เริ่มด้วย และก่อนเริ่ม</span></li>
+<li><span>กด <b>เริ่ม</b> โดยไม่แก้โค้ด และไม่แตะอะไรจนครบเวลา</span></li>
+<li><span>อ่านผลและค่าที่ใช้ตัดสิน บอกว่าเป็น ผ่าน ไม่ผ่าน หรือ ยังตัดสินไม่ได้</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> การ์ดภารกิจขึ้นผลพร้อมค่าที่ใช้ตัดสิน และชี้ได้ 1 ค่าบนจอว่ามาจากไหน · ผลของภารกิจนี้ โค้ชเฉลยบนจอ</div>
+</div>
+</div>
+
+<div class="tip">ที่มา ตอบคำถามที่หน้างานถามเสมอ "ตัวเลขนี้มาจากเครื่องจริงหรือค่าจำลอง" ก่อนเชื่อตัวเลข</div>
 
 ---
 
@@ -682,27 +798,6 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ---
 
-<!-- /video:ldYzbV0NDp8 -->
-
-## ต่อ Emulator เข้ากับ Scene แล้วดูค่าจำลอง (ผสมจริง + จำลอง ขั้น A)
-
-<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> เห็นว่าค่าบนจอ Smart HMI ที่ขึ้น LIVE มาจากอุปกรณ์จำลองของ Scene<br><b>ก่อนเริ่ม:</b> เปิด Scene ระบบของสายตัวเอง ทำข้อ 1 ของกิจกรรม 1 คาบ 1 (ป้ายใต้แถบบนต้องเป็น <b>เครื่องนี้เท่านั้น</b>)<br><b>ทำ:</b> ① ใน Scene แผง <b>ต่อบอร์ด</b> (ซ้ายบน) กด <b>วิธีต่อบอร์ดใหม่</b> ② เลื่อนแผงลงจนเห็นกล่องโค้ด 5 บรรทัด กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง ③ ใน IDE เปิด Smart HMI ระดับ basic ของสายตัวเอง (ตารางสายของคาบ 9) ด้วย <b>Open in Python</b> ④ ลากเลือกบรรทัด 1–5 (ตั้งแต่ <code>SCENE_IP</code> ถึง <code>PLC_PORT</code>) แล้ววางทับ ⑤ กด <b>Run on Emulator</b> ⑥ Chrome ถามขอเข้าถึงอุปกรณ์ในเครือข่าย กด <b>Allow</b> ⑦ ป้ายเปลี่ยนจาก SIM เป็น <b>LIVE</b> ⑧ ใน Scene เปิดแผง <b>ข้อความ MQTT</b> ดูคอลัมน์ <b>ที่มา</b><br><b>ผ่านเมื่อ:</b> ชี้ได้ 1 ค่าบนจอที่มาจาก Scene (จำลอง) และชี้แถวของค่านั้นในแผงข้อความ MQTT ได้</div>
-
-<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
-
----
-
-## เลือกหน้างานและภารกิจของฉัน แล้วอ่านภารกิจ (ภารกิจ 4)
-
-<div class="cols"><div class="c40"><div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่ากลุ่มของเราใช้ระบบไหนใน Scene และภารกิจของฉันคืออะไร<br><b>ทำ:</b> 1) เลือกกลุ่มของเราจากตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> 2) ใน Scene เปิดระบบของกลุ่ม แผงล่างขวากดแท็บ <b>ภารกิจ</b> 3) เลือกภารกิจ 1 ข้อ อ่านชื่อ บรรทัด <b>เริ่มด้วย …</b> และหมายเหตุ <b>ก่อนเริ่ม:</b> 4) ใน IDE เปิดตัวอย่างของกลุ่ม (ตัวอย่างบน Eva Kit ในตาราง) ด้วย <b>Open in Python</b> 5) ในแผง <b>OUTLINE</b> ทางขวาของตัวแก้โค้ด คลิก <code>on_&lt;id ของภารกิจ&gt;()</code> 6) วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ทับบรรทัด 1–5 แล้วกด <b>Run on Emulator</b> (วิธีเดียวกับขั้น A ของหน้าก่อน) 7) ก่อนส่งลงบอร์ด คืน <code>SCENE_IP = ""</code> แล้วกด <b>Program to Device</b> ให้ Eva Kit รันโหมด SIM<br><b>ผ่านเมื่อ:</b> ภาพแท็บภารกิจที่เลือก และชื่อฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่ตอบภารกิจนั้น<br>เลือกภารกิจของแถวเรา ไม่ใช่ <code>first_fill</code> ที่ทำไปแล้วในคาบ 1 ผลผ่านหรือไม่ผ่านของภารกิจนั้น โค้ชเฉลยบนจอ</div></div>
-<div>
-<div class="shot"><img src="img/course/myscene-card.webp" alt="แท็บภารกิจ การ์ดม่านแสงถูกบัง เครื่องอัดต้องหยุด บรรทัดเริ่มด้วย และหมายเหตุก่อนเริ่ม กับปุ่มเริ่ม" style="max-height:215px"></div>
-<div class="duo"><figure><img src="img/course/myscene-board.webp" alt="แผงต่อบอร์ดขึ้นบอร์ด bento-mc-mid ต่ออยู่" style="max-height:150px"></figure><figure><img src="img/course/myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที" style="max-height:150px"></figure></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ส่วนเครื่องจักรโรงงาน ① การ์ดภารกิจ: อ่านชื่อ บรรทัดเริ่มด้วย และก่อนเริ่ม ② บอร์ดจาก Emulator ขึ้นในแผงต่อบอร์ด ③ ผลหลังกดเริ่ม</div></div>
-</div></div>
-
----
-
 ## ทำงานรวม: วาดแผนที่สี่บทบาท และเลือกเซนเซอร์ Eva ที่แทนค่าในหน้างานของฉัน
 
 <div class="cols">
@@ -716,7 +811,7 @@ Embedded Systems Integration · คาบ 2 / 15
 3. เลือกแถวจากหน้าภาพรวม 8 แถวที่ใกล้หน้างานนี้ที่สุด วางภาพหรือชื่อแถวไว้ข้างแผนที่ (รันจริงคาบ 9–10)
 4. เลือกเซนเซอร์ Eva 1 ตัวที่แทนค่าหลักของหน้างาน จดลงตารางด้านล่าง
 
-**ผ่านเมื่อ:** แผนที่ครบ 4 กล่อง ทุกกล่องเฉพาะเจาะจง (ไม่ใช่ "วัดค่า" ลอย ๆ) Eva ทำงานที่ทำได้จริงจากกิจกรรม 3 เลือกแถวที่ใกล้หน้างานแล้ว และบอกได้ว่าเซนเซอร์ Eva ตัวไหนแทนค่าอะไรในหน้างานของเรา
+**ผ่านเมื่อ:** แผนที่ครบ 4 กล่อง ทุกกล่องเฉพาะเจาะจง (ไม่ใช่ "วัดค่า" ลอย ๆ) Eva ทำงานที่ทำได้จริงจากกิจกรรม 1 เลือกแถวที่ใกล้หน้างานแล้ว และบอกได้ว่าเซนเซอร์ Eva ตัวไหนแทนค่าอะไรในหน้างานของเรา
 
 </div>
 | เซนเซอร์บน Eva Kit | แทนอะไรในหน้างานของฉัน (ตัวอย่าง) |
@@ -808,20 +903,46 @@ Embedded Systems Integration · คาบ 2 / 15
 
 <div class="cols">
 <div>
-<div class="shot"><img src="img/course/s01-ret-pin.webp" alt="ซ้าย หน้า Welcome การ์ด BENTO RPi (reTerminal) ขวา ปุ่ม Connect และการ์ด Program your BENTO RPi ที่มี PIN 6 หลัก" style="max-height:300px"></div>
-<div class="quest"><b class="lv">เพิ่มเติม A</b> จอเดียวกันบน reTerminal (ลองจริงคาบ 6) · ① ต่อ reTerminal เข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก ② กด <b>Welcome</b> แล้วกด <b>›</b> ข้างแถวการ์ดจนเห็น <b>BENTO RPi (reTerminal)</b> และคลิกการ์ดนั้น ③ เปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> ด้วย Open in Python ④ กด <b>Connect</b> (ขวาบน) IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อม PIN 6 หลัก (หมดอายุใน 2 นาที) ⑤ ที่ reTerminal ไปที่ <b>Settings › BENTO IDE</b> แล้วพิมพ์ PIN ⑥ IDE ถาม <b>Is this your board?</b> กด <b>Yes</b> ⑦ กด <b>Program to Device</b> (ขั้นละเอียดในใบงาน)<br><b>ผ่านเมื่อ:</b> จอ reTerminal ขึ้นแอปพร้อมป้าย SIM และเล่าได้ว่าต่างจากบน Eva อย่างไร</div>
+<div class="shot"><img src="img/ex/aiot-s01-10-board-knows-itself.webp" alt="จอบอร์ดตอบว่ามี LED 3 ดวง ปุ่ม 1 ปุ่ม และ machine ไม่มีคำสั่งใดบ้าง"></div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>
-<div class="shot"><img src="img/ex/aiot-s01-10-board-knows-itself.webp" alt="จอบอร์ดตอบว่ามี LED 3 ดวง ปุ่ม 1 ปุ่ม และ machine ไม่มีคำสั่งใดบ้าง"></div>
-<div class="quest"><b class="lv">เพิ่มเติม B</b> ถามบอร์ดว่ามีอะไร · ส่ง <a href="https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself" target="_blank"><code>aiot-s01-10-board-knows-itself</code></a> ลงบอร์ด<br><b>ผ่านเมื่อ:</b> บอกได้ว่า LED กี่ดวง ปุ่มกี่ปุ่ม และ <code>machine</code> ของบอร์ดนี้ไม่มีคำสั่งไหนที่โค้ดจากเน็ตชอบเรียก</div>
+<div class="quest"><b class="lv">เพิ่มเติม 2</b> ถามบอร์ดว่ามีอะไร · ส่ง <a href="https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself" target="_blank"><code>aiot-s01-10-board-knows-itself</code></a> ลงบอร์ด<br><b>ควรเห็น:</b> บอกได้ว่า LED กี่ดวง ปุ่มกี่ปุ่ม และ <code>machine</code> ของบอร์ดนี้ไม่มีคำสั่งไหนที่โค้ดจากเน็ตชอบเรียก</div>
+<div class="quest"><b class="lv">เพิ่มเติม 1</b> ทุกเซนเซอร์ในคำสั่งเดียว (หน้าถัดไป) · เอียงบอร์ดดูมุมบนหน้าปัดได้ด้วย <a href="https://ide.bentoedge.com/?example=dash-tilt-angle" target="_blank"><code>dash-tilt-angle</code></a></div>
 </div>
 </div>
-
-<div class="credit">ซ้าย: ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น ② ④ ⑤ · ขวา: ภาพจาก BENTO Emulator</div>
 
 ---
 
-## เพิ่มเติม E (ไม่บังคับ) ส่งไฟกะพริบลงบอร์ด 5 นาที
+## เพิ่มเติม 1 (ไม่บังคับ) ขยับเซนเซอร์ Eva ทุกตัว แล้วจดว่าค่าไหนเปลี่ยน
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอแสดงค่า IMU CapSense ลูกบิด และตัวนับรอบ" style="max-height:250px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank">aiot-s01-12-every-sense-at-once</a></div>
+
+| ทำอะไรกับบอร์ด | ค่าไหนขยับ | ก่อน → หลัง |
+|---|---|---|
+| วางราบ → ตะแคง | | |
+| แตะปุ่มสัมผัสซ้าย / ขวา | | |
+| เลื่อนนิ้วบนแถบ · หมุนลูกบิด | | |
+
+</div>
+<div>
+<p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank"><code>aiot-s01-12-every-sense-at-once</code></a> ในแท็บที่ขึ้น <b>Connected</b> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>)</p>
+<ol class="steps">
+<li><span>บรรทัด 24 แก้เป็น <code>RUN_MS = 120000</code> (เดิมเดินแค่ 30 วินาที)<br>กด <b>Program to Device</b><br>รอค่าชุดแรกขึ้นบนจอ Eva (อาจถึงราว 13 วินาที)</span></li>
+<li><span>เอียงบอร์ด แตะแผ่นสัมผัส เลื่อนนิ้ว หมุนลูกบิด ทีละอย่าง ดูค่าที่ขยับบนจอ<br>กรอกตารางทีละแถว (จอขึ้น "จบแล้ว" ก่อนกรอกเสร็จ ให้กด <b>Program to Device</b> อีกครั้ง)</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ตารางครบด้วยเลขจริงจากบอร์ด และบอกได้ว่าค่าไหนบนจอขยับเมื่อเราทำอะไรกับบอร์ด</div>
+</div>
+</div>
+
+<div class="tip"><b>ทำไมต้องจดตาราง</b> ค่าที่ขยับในตารางนี้ คือค่าชนิดเดียวกับที่อุปกรณ์จริงในหน้างานของเราจะส่ง ถามตัวเองว่าค่าไหนพอจะแทนระดับน้ำได้ งานรวมให้เลือกว่าตัวไหนแทนอะไร · ① <code>OSError</code> ช่วงแรกหลังรีเซ็ตเป็นเรื่องปกติ ไฟล์ดักไว้แล้ว ② <code>az</code> ราว 9.8 คือแรงโน้มถ่วงตอนวางราบ ③ บน Eva ไม่ต้องเรียก <code>sensors.init()</code></div>
+
+---
+
+## เพิ่มเติม 3 (ไม่บังคับ) ส่งไฟกะพริบลงบอร์ด 5 นาที
 
 <div class="play">
 <div>
@@ -842,7 +963,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ---
 
-## เพิ่มเติม F (ไม่บังคับ) หาข้อความที่ขึ้นในสามที่ 5 นาที
+## เพิ่มเติม 4 (ไม่บังคับ) หาข้อความที่ขึ้นในสามที่ 5 นาที
 
 <div class="play">
 <div>
@@ -864,7 +985,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ---
 
-## เพิ่มเติม G (ไม่บังคับ) อ่านโค้ดสามจุดที่ต้องอธิบายได้
+## เพิ่มเติม 5 (ไม่บังคับ) อ่านโค้ดสามจุดที่ต้องอธิบายได้
 
 <div class="cols">
 <div>
@@ -916,7 +1037,7 @@ BROKER_PASS = ""   # ใส่เมื่อต่อ broker.bentoedge.com เ�
 
 ---
 
-## เพิ่มเติม C (ไม่บังคับ) จอบรรยากาศ: Ambient บน Emulator และบนบอร์ด
+## เพิ่มเติม 6 (ไม่บังคับ) จอบรรยากาศ: Ambient บน Emulator และบนบอร์ด
 
 <div class="play">
 <div>
@@ -939,7 +1060,7 @@ BROKER_PASS = ""   # ใส่เมื่อต่อ broker.bentoedge.com เ�
 
 ---
 
-## เพิ่มเติม D (ไม่บังคับ) Smart HMI ตัวแรกของแถวที่ฉันสนใจ: โหมด SIM
+## เพิ่มเติม 7 (ไม่บังคับ) Smart HMI ตัวแรกของแถวที่ฉันสนใจ: โหมด SIM
 
 <div class="play">
 <div>
@@ -959,6 +1080,17 @@ BROKER_PASS = ""   # ใส่เมื่อต่อ broker.bentoedge.com เ�
 </div>
 
 <div class="tip">① ข้อความ SIM ถูกแล้วสำหรับวันนี้ เราต่อ Scene จริงคาบ 9 ② <code>CLIENT</code> อยู่ใต้ <code># ===== ตั้งค่า</code> ③ ถามโค้ชว่าแถวไหนเหมาะกับสายงานของเรา</div>
+
+---
+
+## เพิ่มเติม 8 (ไม่บังคับ) เลือกภารกิจของแถวตัวเอง แล้วอ่านภารกิจ
+
+<div class="cols"><div class="c40"><div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่ากลุ่มของเราใช้ระบบไหนใน Scene และภารกิจของฉันคืออะไร<br><b>ทำ:</b> 1) เลือกกลุ่มของเราจากตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> 2) ใน Scene เปิดระบบของกลุ่ม แผงล่างขวากดแท็บ <b>ภารกิจ</b> 3) เลือกภารกิจ 1 ข้อ อ่านชื่อ บรรทัด <b>เริ่มด้วย …</b> และหมายเหตุ <b>ก่อนเริ่ม:</b> 4) ใน IDE เปิดตัวอย่างของกลุ่ม (ตัวอย่างบน Eva Kit ในตาราง) ด้วย <b>Open in Python</b> 5) ในแผง <b>OUTLINE</b> ทางขวาของตัวแก้โค้ด คลิก <code>on_&lt;id ของภารกิจ&gt;()</code> 6) วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ทับบรรทัด 1–5 แล้วกด <b>Run on Emulator</b> (วิธีเดียวกับขั้น A ของหน้าก่อน) 7) ก่อนส่งลงบอร์ด คืน <code>SCENE_IP = ""</code> แล้วกด <b>Program to Device</b> ให้ Eva Kit รันโหมด SIM<br><b>ผ่านเมื่อ:</b> ภาพแท็บภารกิจที่เลือก และชื่อฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่ตอบภารกิจนั้น<br>เลือกภารกิจของแถวเรา ไม่ใช่ <code>first_fill</code> ที่ทำไปแล้วในคาบ 1 ผลผ่านหรือไม่ผ่านของภารกิจนั้น โค้ชเฉลยบนจอ</div></div>
+<div>
+<div class="shot"><img src="img/course/myscene-card.webp" alt="แท็บภารกิจ การ์ดม่านแสงถูกบัง เครื่องอัดต้องหยุด บรรทัดเริ่มด้วย และหมายเหตุก่อนเริ่ม กับปุ่มเริ่ม" style="max-height:215px"></div>
+<div class="duo"><figure><img src="img/course/myscene-board.webp" alt="แผงต่อบอร์ดขึ้นบอร์ด bento-mc-mid ต่ออยู่" style="max-height:150px"></figure><figure><img src="img/course/myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที" style="max-height:150px"></figure></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ส่วนเครื่องจักรโรงงาน ① การ์ดภารกิจ: อ่านชื่อ บรรทัดเริ่มด้วย และก่อนเริ่ม ② บอร์ดจาก Emulator ขึ้นในแผงต่อบอร์ด ③ ผลหลังกดเริ่ม</div></div>
+</div></div>
 
 ---
 
@@ -1002,10 +1134,10 @@ s02 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 **เมื่อจบคาบนี้**
 
 <ol class="anim-in">
-<li>ฉันส่งโปรแกรมลงบอร์ด Eva ของฉันเอง และเห็นไฟบนบอร์ดเปลี่ยนตามที่ฉันแก้</li>
-<li>ฉันรู้ว่า Eva รับรู้อะไรได้บ้าง โดยขยับ แตะ หมุน แล้วจดว่าค่าไหนเปลี่ยน</li>
-<li>ฉันเปิดโค้ดถังน้ำจากคาบ 1 แล้วชี้ได้ว่าส่วนไหนวัด ตัดสิน สั่ง และโชว์ และเปลี่ยนเกณฑ์แล้วทำนายผลได้</li>
-<li>ฉันอ่านภารกิจของ Scene ของแถวฉัน แล้วบอกได้ว่าภารกิจขอให้บอร์ดทำอะไร และฟังก์ชันไหนในโค้ดตอบ</li>
+<li>ฉันหมุนลูกบิดหรือแตะแถบสัมผัสของ Eva แล้วเห็นตัวเลขบนจอเปลี่ยนตามมือฉัน</li>
+<li>ฉันเห็นว่ากฎสูง-ต่ำของถังน้ำในคาบ 1 กับเครื่องตีน้ำในบ่อปลาเป็นกฎเดียวกัน และเปลี่ยนเกณฑ์แล้วทำนายผลได้</li>
+<li>ฉันรู้ว่า reTerminal ใช้ BENTO IDE ตัวเดิม เปลี่ยนแค่การ์ดบอร์ด และจับคู่ด้วย PIN 6 หลัก</li>
+<li>ฉันอ่านการ์ดภารกิจของ Scene แยกผล ผ่าน ไม่ผ่าน ยังตัดสินไม่ได้ ได้ และบอกได้ว่าตัวเลขมาจากจริงหรือจำลอง</li>
 </ol>
 
 </div>
