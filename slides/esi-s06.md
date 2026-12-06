@@ -184,7 +184,7 @@ Embedded Systems Integration · คาบ 6 / 15
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/hmi-ambient-dune.webp" alt="จอบรรยากาศเนินทราย"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank"><code>hmi-ambient-dune</code></a> แล้วกด Run on Emulator ได้เลย</figcaption></figure>
+<figure><img src="img/ex/hmi-ambient-dune.webp" alt="จอบรรยากาศเนินทราย"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank"><code>hmi-ambient-dune</code></a> แล้วกด <b>Run on Emulator</b> ได้เลย<br><small>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อ <code>hmi-ambient-dune</code> ในช่อง <b>Search examples...</b> แล้วคลิกการ์ด (หรือเปิดแท็บ <b>Python</b> แล้ววางโค้ดจากไฟล์นี้)</small></figcaption></figure>
 <figure><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="background:#fff;border:1px solid #cfd8dc;border-radius:8px" role="img" aria-label="Python สั่ง LVGL วาด">
 <rect x="14" y="40" width="150" height="160" rx="12" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/>
 <text x="89" y="80" font-size="20" font-weight="700" fill="#1565c0" text-anchor="middle">Python</text>
@@ -360,10 +360,13 @@ Embedded Systems Integration · คาบ 6 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span><b>Welcome</b> → กด <b>›</b> ทางขวาของแถวการ์ดจนเห็น <b>BENTO RPi (reTerminal)</b> แล้วคลิก ก่อนเปิดอะไร</span></li>
-<li><span><b>Examples</b> → พิมพ์ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> → กด <b>Open in Python</b></span></li>
-<li><span>กด <b>Compile</b> แล้ว <b>Run on Emulator</b></span></li>
-<li><span>อ่าน Terminal แล้วกด Stop ในแผง Emulator</span></li>
+<li><span>หน้าต่าง <b>Welcome</b> กด <b>›</b> ทางขวาของแถวการ์ด จนเห็น <b>BENTO RPi (reTerminal)</b><br><small>ครั้งแรกที่เปิด IDE จะมีหน้า EULA ให้กดยอมรับก่อน</small></span></li>
+<li><span>คลิกการ์ด <b>BENTO RPi (reTerminal)</b> ทำก่อนเปิดตัวอย่างทุกครั้ง</span></li>
+<li><span>กด <b>Examples</b> บนแถบเครื่องมือ พิมพ์ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> ในช่อง <b>Search examples...</b></span></li>
+<li><span>คลิกการ์ด <b>tiny-tank</b> แล้วกด <b>Open in Python</b></span></li>
+<li><span>กด <b>Run on Emulator</b> ที่หัวตัวแก้ไข <b>MICROPYTHON</b></span></li>
+<li><span>อ่านข้อความใน <b>TERMINAL</b> ด้านล่าง</span></li>
+<li><span>กด <b>■ Stop</b> ในแผง <b>BENTO EMULATOR</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> Emulator เป็นจอกว้าง 1280x720 ขึ้นป้าย <b>SIM</b> และ Terminal ขึ้น "ตั้งค่า SCENE_IP ก่อน / Set SCENE_IP first" ถูกแล้ว เพราะวันนี้ยังไม่ต่อ Scene</div>
 <div class="tip">เลือก reTerminal แล้ว IDE ซ่อนปุ่ม Flash Firmware ให้ เพราะ reTerminal อัปเดตจาก Settings ของตัวเอง</div>
@@ -416,10 +419,11 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 </div>
 <div>
 <ol class="steps">
-<li><span>ต่อจากหน้าที่แล้ว · <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> → Run on Emulator</span></li>
-<li><span>แตะ <b>เปิด/ปิดปั๊ม</b> ดูไฟปั๊มกับคำ "ปั๊ม P-1: เดิน"</span></li>
-<li><span>บรรทัดสุดท้าย แก้ <code>time.sleep_ms(50)</code> เป็น <code>3000</code> รันใหม่ แล้วแตะอีกครั้ง</span></li>
-<li><span>แก้กลับเป็น <code>50</code></span></li>
+<li><span>ต่อจากหน้าที่แล้ว <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> ยังเปิดอยู่ กด <b>Run on Emulator</b></span></li>
+<li><span>แตะปุ่ม <b>เปิด/ปิดปั๊ม</b> บนจอ Emulator ดูไฟปั๊มกับคำ "ปั๊ม P-1: เดิน"</span></li>
+<li><span>บรรทัดสุดท้ายของโปรแกรม แก้ <code>time.sleep_ms(50)</code> เป็น <code>3000</code></span></li>
+<li><span>กด <b>Run on Emulator</b> อีกครั้ง แล้วแตะ <b>เปิด/ปิดปั๊ม</b> อีกครั้ง</span></li>
+<li><span>แก้ <code>3000</code> กลับเป็น <code>50</code></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> รอบแรกจอตอบทันที บรรทัดล่างขึ้น "จำลองอยู่ ไม่ได้ส่งจริง" · พอหลับ 3 วินาที การแตะต้องรอในคิวจนกว่า <code>ui.poll()</code> รอบถัดไป</div>
 </div>
@@ -467,7 +471,9 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 </div>
 <div>
 <ol class="steps">
-<li><span>Welcome เลือก reTerminal → เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> → <b>Open in Python</b> → Run on Emulator</span></li>
+<li><span>ที่หน้าต่าง <b>Welcome</b> เลือกการ์ด <b>BENTO RPi (reTerminal)</b> (ถ้าเลือกไว้แล้ว ข้ามได้)</span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> แล้วกด <b>Open in Python</b><br><small>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อ <code>hmi-industry-scene-basic</code> ในช่อง <b>Search examples...</b> แล้วคลิกการ์ด (หรือเปิดแท็บ <b>Python</b> แล้ววางโค้ดจากไฟล์นี้)</small></span></li>
+<li><span>กด <b>Run on Emulator</b> ที่หัวตัวแก้ไข</span></li>
 <li><span>มองจอ 3 วินาที แล้วหันหน้าหนี</span></li>
 <li><span>ตอบ: ตอนนี้ผลิตกี่ขวดต่อนาที · ปกติไหม · ค่าจริงหรือจำลอง</span></li>
 <li><span>หันกลับมา ชี้วิดเจ็ตที่ตอบแต่ละข้อ</span></li>
@@ -507,7 +513,8 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a> → <b>Open in Python</b> → Run on Emulator (reTerminal)</span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a> แล้วกด <b>Open in Python</b> (Welcome ยังเป็น <b>BENTO RPi (reTerminal)</b>)<br><small>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อ <code>hmi-logistics-scene-basic</code> ในช่อง <b>Search examples...</b> แล้วคลิกการ์ด (หรือเปิดแท็บ <b>Python</b> แล้ววางโค้ดจากไฟล์นี้)</small></span></li>
+<li><span>กด <b>Run on Emulator</b> ที่หัวตัวแก้ไข</span></li>
 <li><span>ดู 30 วินาที จดว่าตัวเลขไหน <b>อยู่ที่เดิม</b> ตลอด</span></li>
 <li><span>หาแถบล่าง: ป้าย SIM และตัวนับ OK · WARN · ALARM</span></li>
 <li><span>เทียบกับ HUD ในเกม: อะไรคือ "คะแนน" อะไรคือ "ชีวิต"</span></li>
@@ -534,7 +541,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง: จอบรรยากาศบน reTerminal
+## กิจกรรม 1 (1/2) อุ่นเครื่อง: เปิดตัวอย่าง รัน และต่อ reTerminal
 
 <div class="play">
 <div>
@@ -543,18 +550,29 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 <div class="warn">อย่าให้เห็น PIN ในคลิปประจำสัปดาห์</div>
 </div>
 <div>
-<p><b>เปิด</b> ลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank"><code>hmi-ambient-dune</code></a> → <b>Open in Python</b> (IDE ให้เลือกบอร์ด: กด <b>›</b> แล้วคลิกการ์ด <b>BENTO RPi (reTerminal)</b>) · ภาพอื่น: <code>sky-stars</code> <code>nature-lake</code> <code>city-night</code> <code>season-spring</code></p>
+<p><b>ก่อนเริ่ม</b> reTerminal เปิดเครื่องแล้ว ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊ก (<b>Settings › Wi-Fi</b>)<br><b>เปิด</b> ลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank"><code>hmi-ambient-dune</code></a> แล้วกด <b>Open in Python</b> (ถ้า IDE ให้เลือกบอร์ด กด <b>›</b> แล้วคลิกการ์ด <b>BENTO RPi (reTerminal)</b>)<br><small>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อ <code>hmi-ambient-dune</code> ในช่อง <b>Search examples...</b> แล้วคลิกการ์ด (หรือเปิดแท็บ <b>Python</b> แล้ววางโค้ดจากไฟล์นี้)</small> · ภาพอื่น: <code>sky-stars</code> <code>nature-lake</code> <code>city-night</code> <code>season-spring</code></p>
 <ol class="steps">
-<li><span>Run on Emulator ดูภาพเต็มจอ</span></li>
-<li><span><b>Connect</b> → การ์ด <b>Program your BENTO RPi</b> ขึ้น PIN 6 หลัก → ที่ reTerminal <b>Settings › BENTO IDE</b> ช่อง <b>PIN from BENTO IDE</b> พิมพ์ PIN → IDE ถาม <b>Is this your board?</b> กด <b>Yes</b></span></li>
-<li><span><b>Program to Device</b> → "ส่งสำเร็จ 100%"</span></li>
-<li><span>แก้ <code>LINES[1]</code> เป็นประโยคของตัวเอง แล้วส่งใหม่</span></li>
+<li><span>กด <b>Run on Emulator</b> ดูภาพเต็มจอ</span></li>
+<li><span>กด <b>Connect</b> มุมขวาบนของ IDE การ์ด <b>Program your BENTO RPi</b> ขึ้น PIN 6 หลัก</span></li>
+<li><span>ที่ reTerminal เปิด <b>Settings › BENTO IDE</b> กดเลข PIN ในช่อง <b>PIN from BENTO IDE</b></span></li>
+<li><span>กลับมาที่ IDE การ์ด <b>Is this your board?</b> ขึ้น กด <b>Yes</b></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> reTerminal เป็นภาพเต็มจอ มีนาฬิกา และประโยคที่แก้ขึ้นทั้งไทยและอังกฤษ</div>
+<div class="see"><b>ควรเห็น</b> Terminal ใน IDE ขึ้นว่าต่อกับบอร์ดแล้ว (BENTO RPi, Remote Program) ถ้าไม่ขึ้นการ์ด <b>Is this your board?</b> แปลว่า PIN หมดอายุหรือกดผิด กด <b>Connect</b> ขอ PIN ใหม่</div>
 </div>
 </div>
 
-<div class="tip">① ไปหน้าขอ PIN แปลว่ายังไม่ได้ Connect ② <code>LINES</code> อยู่ใต้ <code>MONTHS</code> ตอนต้นไฟล์ ③ ถามเพื่อนข้าง ๆ ได้เลย</div>
+---
+
+## กิจกรรม 1 (2/2) ส่งลง reTerminal และแก้ประโยค
+
+<ol class="steps" start="5">
+<li><span>ดูว่าแท็บ <b>Python</b> เปิดอยู่ (แท็บ Blocks จะขึ้น No code to program) แล้วกด <b>Program to Device</b> รอข้อความ "ส่งสำเร็จ 100%"<br><small>ถ้าบอร์ดมีโปรแกรม C ค้างอยู่ IDE ถาม <code>Replace &lt;project&gt;?</code> และลบไฟล์ของโปรเจกต์นั้น ตอบให้แน่ใจก่อน</small></span></li>
+<li><span>แก้ <code>LINES[1]</code> (ทั้งไทยและอังกฤษ) เป็นประโยคของตัวเอง</span></li>
+<li><span>กด <b>Program to Device</b> อีกครั้ง</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> reTerminal เป็นภาพเต็มจอ มีนาฬิกา และประโยคที่แก้ขึ้นทั้งไทยและอังกฤษ</div>
+
+<div class="tip">① กด <b>Program to Device</b> แล้วไปหน้าขอ PIN แปลว่ายังไม่ได้ <b>Connect</b> ② <code>LINES</code> อยู่ใต้ <code>MONTHS</code> ตอนต้นไฟล์ ③ ถามเพื่อนข้าง ๆ ได้เลย</div>
 
 ---
 
@@ -621,11 +639,13 @@ def put(w, how, v):      # ③ สั่งจอเฉพาะเมื่อ�
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a></div>
 </div>
 <div>
-<p><b>เปิด</b> ลิงก์แถวที่เลือกจากหน้าที่แล้ว → <b>Open in Python</b></p>
+<p><b>ก่อนเริ่ม</b> reTerminal ต่อกับ IDE แล้วจากกิจกรรม 1 (ถ้าหลุด กด <b>Connect</b> ทำใหม่)</p>
 <ol class="steps">
-<li><span>เว้น <code>SCENE_IP = ""</code> ไว้ (วันนี้ยังไม่ต่อ Scene)</span></li>
+<li><span>เปิดลิงก์แถวที่เลือกจากหน้าที่แล้ว แล้วกด <b>Open in Python</b><br><small>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อแถวนั้นในช่อง <b>Search examples...</b> แล้วคลิกการ์ด (หรือเปิดแท็บ <b>Python</b> แล้ววางโค้ดจากไฟล์นี้)</small></span></li>
+<li><span>บรรทัดแรก <code>SCENE_IP = ""</code> ปล่อยว่างไว้ ไม่ต้องแก้ (วันนี้ยังไม่ต่อ Scene)</span></li>
 <li><span>แก้ <code>CLIENT</code> ให้ลงท้ายเลขโต๊ะ ยาวไม่เกิน 23 ตัว เช่น <code>"bento-care-07"</code></span></li>
-<li><span>Run on Emulator → Program to Device</span></li>
+<li><span>กด <b>Run on Emulator</b> ดูจอ</span></li>
+<li><span>กด <b>Program to Device</b></span></li>
 <li><span>จดในสมุด: ใครยืนดูจอ · จอตอบ 3 คำถามอะไร · วิดเจ็ตไหนตอบข้อไหน</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> reTerminal รันแถวที่เลือกเต็มจอ มีป้าย <b>SIM สีเหลือง</b> และชี้บนจอได้ว่าวิดเจ็ตไหนตอบคำถามไหน</div>
@@ -780,8 +800,8 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์แถวเดียวกับกิจกรรม 2 หน้าต่างตัวอย่างขึ้น กด <b>Open in HMI Studio</b></span></li>
-<li><span>กล่อง <b>ยินดีต้อนรับกลับ</b> ขึ้นมุมขวาบน กด <b>×</b> ปิด (อย่ากด เริ่มใหม่) กล่องนี้บังปุ่มบนแถบของ Studio</span></li>
+<li><span>เปิดลิงก์แถวเดียวกับกิจกรรม 2 หน้าต่างตัวอย่างขึ้น<br>กด <b>Open in HMI Studio</b><br><small>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อแถวเดิมในช่อง <b>Search examples...</b> แล้วคลิกการ์ด</small></span></li>
+<li><span>กล่อง <b>ยินดีต้อนรับกลับ</b> ขึ้นมุมขวาบน (กล่องนี้บังปุ่มบนแถบของ Studio)<br>กด <b>×</b> ปิด (อย่ากด เริ่มใหม่)</span></li>
 <li><span>ชื่อบอร์ดบนแถบบนของ Studio ต้องเป็น <b>BENTO RPi (reTerminal)</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ด้านล่างขึ้น "เปิด … แล้ว" และภาพจอทางซ้ายเป็นแถวที่เลือก</div>
@@ -804,7 +824,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <li><span>คลิกป้ายหัวจอบนภาพจอ แผงขวาเปิดแท็บ <b>ออกแบบ</b></span></li>
 <li><span>หัวข้อ <b>เนื้อหา</b> แก้ข้อความในช่อง <b>ข้อความ</b></span></li>
 <li><span>หัวข้อ <b>ตำแหน่งและขนาด</b> แก้ <b>x</b> หรือ <b>y</b> (ชิ้นของแม่แบบมีแค่สองช่องนี้)</span></li>
-<li><span>กด Esc (ไม่เลือกชิ้นไหน) แผงขวาขึ้น <b>หน้าจอ</b> กดช่อง <b>สีหลักของแอป</b> แล้วเลือก 1 สี</span></li>
+<li><span>กด <b>Esc</b> (ไม่เลือกชิ้นไหน) แผงขวาขึ้นหัวข้อ <b>หน้าจอ</b><br>กดช่อง <b>สีหลักของแอป</b><br>เลือก 1 สีจากชุด <b>สีหลัก</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ภาพจอเปลี่ยนตามทันที</div>
 <div class="tip">ช่องที่ขึ้น <b>โปรแกรมกำหนด</b> คือค่าที่โปรแกรมเปลี่ยนเองตอนรัน แก้ใน Studio ไม่ได้</div>
@@ -824,8 +844,8 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <ol class="steps">
 <li><span>กด <b>Emulator</b> ที่แถบบนของ Studio</span></li>
 <li><span>หน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> กด <b>แทนที่ด้วย …</b> (เก็บโค้ดเดิมไว้ในประวัติ)</span></li>
-<li><span>กด <b>✕</b> มุมขวาบนของ Studio ในตัวแก้ไขหา <code># &gt;&gt;&gt; HMI Studio: edits start</code></span></li>
-<li><span>แก้ <code>CLIENT</code> ให้ลงท้ายเลขโต๊ะอีกครั้ง แล้ว <b>Program to Device</b></span></li>
+<li><span>กด <b>✕</b> มุมขวาบนของ Studio ปิด Studio<br>ในตัวแก้ไขหา <code># &gt;&gt;&gt; HMI Studio: edits start</code> (บรรทัด 7)</span></li>
+<li><span>ใต้ <code># ===== ตั้งค่า =====</code> แก้ <code>CLIENT</code> ให้ลงท้ายเลขโต๊ะอีกครั้ง<br>กด <b>Program to Device</b> บนแถบเครื่องมือของ IDE</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> reTerminal แสดงสิ่งที่แก้ ชี้บรรทัดเครื่องหมายได้ และบอกได้ว่าส่วนไหนของใคร</div>
 <div class="tip">แทนที่แล้ว <code>CLIENT</code> กลับเป็นค่าของแม่แบบ จึงต้องแก้ใหม่ · ค้นคำว่า <code>HMI Studio:</code> ในตัวแก้ไข</div>
@@ -861,37 +881,55 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 </svg>
 </div>
 <ol class="steps" style="font-size:.74em;list-style:decimal;padding-left:1.2em">
-<li>แผง <b>ชั้น</b> คลิกปุ่มที่มีชื่อ (<code>btn_call</code>) → แท็บ <b>เหตุการณ์</b> → <b>+ เมื่อแตะ</b></li>
+<li>แผง <b>ชั้น</b> คลิกปุ่มที่มีชื่อ (<code>btn_call</code>)<br>แผงขวากดแท็บ <b>เหตุการณ์</b> แล้วกด <b>+ เมื่อแตะ</b></li>
 <li>กด <b>หรือตั้งเอง</b> (ไม่มีปุ่มนี้ กด <b>+ เพิ่มสิ่งที่ทำ</b>)</li>
 <li>ช่อง <b>เลือกชิ้น…</b> เลือกป้าย <code>lbl_call</code></li>
-<li>ช่องถัดไปเลือก <b>แสดงข้อความเป็น</b> แล้วพิมพ์ข้อความใหม่ (หรือ <b>แสดง/ซ่อน</b>) · กด <b>Emulator</b></li>
+<li>ช่องถัดไปเลือก <b>แสดงข้อความเป็น</b> (หรือ <b>แสดง/ซ่อน</b>)<br>พิมพ์ข้อความใหม่ในช่องที่ขึ้น<br>กด <b>Emulator</b> แล้วแตะปุ่มบนจอ Emulator</li>
 </ol>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 4 เหตุการณ์แบบไม่เขียนโค้ด + เก็บงานเป็น .zip
+## กิจกรรม 4 (1/2) เพิ่มวิดเจ็ตและตั้งเหตุการณ์แบบไม่เขียนโค้ด
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s05-studio-widgets.webp" alt="HMI Studio กรอบ 2 ปุ่ม วิดเจ็ต ที่แถบซ้าย และรายการ ปุ่ม กับ ข้อความ กรอบ 3 ช่อง ชื่อตัวแปร lbl_call" style="max-height:250px"></div>
+<div class="shot"><img src="img/course/s05-studio-widgets.webp" alt="HMI Studio กรอบ 2 ปุ่ม วิดเจ็ต ที่แถบซ้าย และรายการ ปุ่ม กับ ข้อความ กรอบ 3 ช่อง ชื่อตัวแปร lbl_call" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO IDE · HMI Studio แถว hmi-elder-care-scene-basic บน BENTO RPi (reTerminal) · เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<p><b>ก่อนเริ่ม</b> Studio ยังเปิดอยู่จากกิจกรรม 3 (ปิดไปแล้ว กด <b>BENTO HMI Studio</b> บนแถบเครื่องมือของ IDE)</p>
+<ol class="steps">
+<li><span>เลือก 1 คำถามจากสมุดกิจกรรม 2 ที่จอยังไม่ตอบ</span></li>
+<li><span>แถบซ้ายกด <b>วิดเจ็ต</b><br>กด <b>ปุ่ม</b> 1 ครั้ง แล้วกด <b>ข้อความ</b> 1 ครั้ง (ชิ้นใหม่วางกลางจอ ย้ายด้วย x y)</span></li>
+<li><span>เลือกแต่ละชิ้น ตั้ง <b>ชื่อตัวแปร</b> เช่น <code>btn_call</code> และ <code>lbl_call</code></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอทางซ้ายมีปุ่มกับป้ายใหม่ และแผง <b>ชั้น</b> มีชื่อ <code>btn_call</code> กับ <code>lbl_call</code> หน้าถัดไปต่อด้วยขั้น 4 และ 5</div>
+</div>
+</div>
+
+<div class="tip">① ชิ้นต้องมีชื่อ ไม่อย่างนั้นเหตุการณ์ใช้ชิ้นนั้นไม่ได้ ② อย่าวางทับป้ายสถานะหรือมุมซ้ายบน</div>
+
+---
+
+## กิจกรรม 4 (2/2) รันบน reTerminal และเก็บงานเป็น .zip
+
+<div class="play">
+<div>
 <div class="shot"><img src="img/course/s05-studio-save.webp" alt="HMI Studio กรอบ 5 ปุ่ม บันทึก บนแถบบน และข้อความ บันทึกแล้ว พร้อมชื่อไฟล์ zip" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO IDE · HMI Studio แถว hmi-elder-care-scene-basic บน BENTO RPi (reTerminal) · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
-<ol class="steps">
-<li><span>เลือก 1 คำถามจากสมุดกิจกรรม 2 ที่จอยังไม่ตอบ</span></li>
-<li><span>แถบซ้ายกด <b>วิดเจ็ต</b> → กด <b>ปุ่ม</b> 1 ครั้ง และ <b>ข้อความ</b> 1 ครั้ง (วางกลางจอ ย้ายด้วย x y)</span></li>
-<li><span>ตั้ง <b>ชื่อตัวแปร</b> ทั้งสองชิ้น เช่น <code>btn_call</code> <code>lbl_call</code></span></li>
-<li><span>ตั้งเหตุการณ์ (หน้าก่อน) → <b>Emulator</b> → ถ้าถามอีก กด <b>แทนที่ด้วย …</b> แล้วแก้ <code>CLIENT</code> ใหม่ → หา <code>added widgets start</code> → Program to Device แตะบนจอจริง</span></li>
-<li><span>กด <b>บันทึก</b> ที่แถบบนของ Studio · Chrome ถามที่เก็บไฟล์ ตั้งชื่อ <code>s06_ret-&lt;เลขโต๊ะ&gt;.zip</code></span></li>
+<ol class="steps" start="4">
+<li><span>4.1 ตั้งเหตุการณ์ของ <code>btn_call</code> ตามหน้า "ตั้งเหตุการณ์" ก่อนหน้า<br>4.2 กด <b>Emulator</b> ที่แถบบนของ Studio (ถ้าหน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> ขึ้น กด <b>แทนที่ด้วย …</b>)<br>4.3 กด <b>✕</b> ปิด Studio ใต้ <code># ===== ตั้งค่า =====</code> แก้ <code>CLIENT</code> ให้ลงท้ายเลขโต๊ะ<br>4.4 ค้น <code>added widgets start</code> ชิ้นที่เพิ่มอยู่ในช่วงนี้<br>4.5 กด <b>Program to Device</b> แล้วแตะปุ่มบนจอ reTerminal จริง</span></li>
+<li><span>5.1 กลับไป Studio (<b>BENTO HMI Studio</b> บนแถบเครื่องมือ) กด <b>บันทึก</b> ที่แถบบน<br>5.2 Chrome ถามที่เก็บไฟล์ ตั้งชื่อ <code>s06_ret-&lt;เลขโต๊ะ&gt;.zip</code> แล้วกดบันทึก</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> แตะบน reTerminal แล้วป้ายเปลี่ยน มีไฟล์ .zip และบอกได้ว่าวิดเจ็ตนี้ตอบคำถามข้อไหน</div>
+<div class="see"><b>ผ่านเมื่อ</b> แตะบน reTerminal แล้วป้ายเปลี่ยน Studio ขึ้น <b>บันทึกแล้ว</b> พร้อมชื่อไฟล์ .zip และบอกได้ว่าวิดเจ็ตนี้ตอบคำถามข้อไหน</div>
 </div>
 </div>
 
-<div class="tip">① ชิ้นต้องมีชื่อ ② อย่าวางทับป้ายสถานะหรือมุมซ้ายบน ③ เก็บไฟล์ .zip ไว้ คาบ 7–8 ใช้ต่อ · ห้ามมีรหัสผ่านในโค้ด</div>
+<div class="tip">① แตะแล้วป้ายไม่เปลี่ยน: ชิ้นยังไม่มีชื่อ หรือยังไม่ได้กด <b>Emulator</b> ใน Studio ใหม่ ② เก็บไฟล์ .zip ไว้ คาบ 7–8 ใช้ต่อ · ห้ามมีรหัสผ่านในโค้ด</div>
 
 ---
 
@@ -982,11 +1020,12 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div>
 <div class="boss">
 
-1. เปิด `main.py` ของงานกิจกรรม 4
+1. ใน BENTO IDE กดแท็บ **Python** เปิด `main.py` ของงานกิจกรรม 4
 2. กรอกตารางข้อ 1–9: ผ่าน/ไม่ผ่าน + **เลขบรรทัด** ที่เป็นหลักฐาน
 3. ข้อ 10–13 เขียนว่า "จะพิสูจน์ด้วยอะไร" ตอนต่อ Scene
 4. แก้ 1 ข้อที่ไม่ผ่าน หรือถ้าผ่านหมด ทำ **ทดสอบ 3 วินาที** แล้วแก้จอ 1 จุด
-5. ส่งลง reTerminal แล้วเล่าให้โค้ชฟัง 60 วินาที
+5. กด **Program to Device** ส่งลง reTerminal
+6. เล่าให้โค้ชฟัง 60 วินาที
 
 **ผ่านเมื่อ:** ตาราง 9 ข้อครบพร้อมเลขบรรทัด การแก้ 1 จุดเห็นผลบน reTerminal และเพื่อนตอบคำถาม 3 วินาทีถูก
 
@@ -1022,7 +1061,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 </div>
 <div class="c40">
 <div class="anim-in">
-<p style="font-size:.8em">เปิด <a href="https://ide.bentoedge.com/?example=hmi-environment-air-quality" target="_blank"><code>hmi-environment-air-quality</code></a> → <b>Open in Python</b> → Program to Device ลง reTerminal · ยังไม่ต่อ Scene = ค่าจำลอง (SIM) · reTerminal ไม่มีลูกบิด ค่าฝุ่นสุ่มเดินเอง · อยากหมุนเอง: Run on Emulator บอร์ด Eva Kit หมุน <b>POTEN</b> ในแผง Virtual Hardware Console (ไม่ขึ้น กด <b>HW</b>)</p>
+<p style="font-size:.8em">เปิด <a href="https://ide.bentoedge.com/?example=hmi-environment-air-quality" target="_blank"><code>hmi-environment-air-quality</code></a> → <b>Open in Python</b> (ไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อนี้ในช่อง <b>Search examples...</b> แล้วคลิกการ์ด) → กด <b>Program to Device</b> ลง reTerminal (ต่อไว้แล้วจากกิจกรรม 1) · ยังไม่ต่อ Scene = ค่าจำลอง (SIM) · reTerminal ไม่มีลูกบิด ค่าฝุ่นสุ่มเดินเอง · อยากหมุนเอง: Run on Emulator บอร์ด Eva Kit หมุน <b>POTEN</b> ในแผง Virtual Hardware Console (ไม่ขึ้น กด <b>HW</b>)</p>
 <p style="font-size:.8em">AQI ของไทยจาก PM2.5 เฉลี่ย 24 ชม. ตามเกณฑ์กรมควบคุมมลพิษ บอกด้วย <b>สี คำ และคำแนะนำ</b></p>
 <p style="font-size:.8em">แตะปุ่มกลุ่มผู้อ่าน สลับคำแนะนำของคนทั่วไปกับกลุ่มเสี่ยง</p>
 </div>
