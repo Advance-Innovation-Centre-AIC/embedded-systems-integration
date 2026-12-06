@@ -661,14 +661,15 @@ Embedded Systems Integration · คาบ 2 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s01-ret-pin.webp" alt="ซ้าย หน้า Welcome การ์ด BENTO RPi (reTerminal) ขวา ปุ่ม Connect และการ์ด Program your BENTO RPi ที่มี PIN 6 หลัก" style="max-height:290px"></div>
-<div class="credit">ภาพจาก BENTO IDE · ซ้ายเลือกการ์ดบอร์ด ขวาการ์ดที่มี PIN</div>
+<div class="shot"><img src="img/course/s01-ret-pin.webp" alt="ซ้าย หน้า Welcome การ์ด BENTO RPi (reTerminal) ขวา ปุ่ม Connect และการ์ด Program your BENTO RPi ที่มี PIN 6 หลัก" style="max-height:170px"></div>
+<div class="shot"><img src="img/course/s02-ret-pin-entry.webp" alt="จอ reTerminal หน้าต่าง Enter your BENTO PIN ช่อง PIN 6 หลักยังว่าง และปุ่มตัวเลข" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO IDE (บน ซ้ายเลือกการ์ดบอร์ด ขวาการ์ดที่มี PIN) และจอ reTerminal (ล่าง ช่องใส่ PIN ยังว่าง)</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>ต่อ reTerminal เข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก ที่ <b>Welcome</b> กด <b>›</b> ข้างแถวการ์ด คลิกการ์ด <b>BENTO RPi (reTerminal)</b> แล้วเปิดไฟล์ด้วย <b>Open in Python</b> เช่น <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a></span></li>
 <li><span>กด <b>Connect</b> (ขวาบน) IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อม PIN 6 หลัก หมดอายุใน 2 นาที</span></li>
-<li><span>ที่ reTerminal ไป <b>Settings › BENTO IDE</b> พิมพ์ PIN IDE ถาม <b>Is this your board?</b> กด <b>Yes</b></span></li>
+<li><span>ที่ reTerminal ไป <b>Settings › BENTO IDE</b> พิมพ์ PIN ในหน้าต่าง Enter your BENTO PIN (ภาพล่าง) IDE ถาม <b>Is this your board?</b> กด <b>Yes</b></span></li>
 <li><span>กด <b>Program to Device</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> การ์ดบอร์ด BENTO RPi (reTerminal) ในหน้า Welcome และการ์ดที่มี PIN 6 หลัก (ภาพซ้าย) ส่วนอื่นเหมือนส่งลง Eva ต่างกันที่การ์ดบอร์ดกับขั้นจับคู่ด้วย PIN</div>
