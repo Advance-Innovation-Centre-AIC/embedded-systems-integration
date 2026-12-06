@@ -85,6 +85,7 @@
 </tbody>
 </table>
 <div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene (ภาพแท็บภารกิจมาจาก Scene รุ่นเก่า ชื่อปุ่มอาจต่างเล็กน้อย) · ทำตามลำดับ 1 → 5 ติดข้อไหนเรียกโค้ช</div>
+<div class="tip">reTerminal วันนี้แค่เปิดเครื่อง ตั้ง Wi-Fi กับวันเวลา และดูหน้า Home งานจริงกับ reTerminal เริ่มคาบ 6–7</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s02)" data-theme="default" lang="C" data-marpit-pagination="4" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s02);--theme:default;" data-marpit-pagination-total="37" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s02">หน้าหลักคอร์ส</a></header>
@@ -342,7 +343,7 @@
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>) ตัวอย่างนี้ไม่มีบรรทัด <code>SCENE_IP</code> เพราะบ่อปลาไม่ต่อ Scene<br />กด <b>Run on Emulator</b></span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>) ตัวอย่างนี้ไม่มีบรรทัด <code>SCENE_IP</code> เพราะบ่อปลาไม่ต่อ Scene<br />เบราว์เซอร์ใหม่ IDE จะถามยอมรับเงื่อนไข (EULA) ให้กดยอมรับ แล้วถามเลือกบอร์ด ให้คลิกการ์ด <b>PSoC Edge Eval Kit</b> (คือ Eva Kit) ก่อนกด Open in Python<br />กด <b>Run on Emulator</b></span></li>
 <li><span>กด <b>HW</b> เปิดแผง Virtual Hardware Console แล้วหมุนลูกบิด <b>POTEN</b> ช้า ๆ (ลูกบิดแทนหัววัดออกซิเจน)<br />ดูเลขใหญ่ วงกลม และคำใต้เลข</span></li>
 <li><span>ลดลูกบิดจนเลขต่ำกว่า 4.0 แล้วดูการ์ดเครื่องตีน้ำ</span></li>
 <li><span>แตะปุ่มเครื่องตีน้ำ 1 ครั้ง แล้วแตะ <b>ให้อาหารตอนนี้</b></span></li>
@@ -631,7 +632,7 @@ CLIENT = <span class="hljs-string">&quot;bento-care-basic&quot;</span>  <span cl
 <div class="see"><b>ผ่านเมื่อ</b> ตารางครบด้วยเลขจริงจากบอร์ด และตอบได้ว่าตัวนับรอบที่เดินขึ้นบอกอะไรเรา</div>
 </div>
 </div>
-<div class="tip">① <code>OSError</code> ช่วงแรกหลังรีเซ็ตเป็นเรื่องปกติ ไฟล์ดักไว้แล้ว ② <code>az</code> ราว 9.8 คือแรงโน้มถ่วงตอนวางราบ ③ บน Eva ไม่ต้องเรียก <code>sensors.init()</code></div>
+<div class="tip"><b>ทำไมต้องจดตาราง</b> ค่าที่ขยับในตารางนี้ คือค่าชนิดเดียวกับที่อุปกรณ์จริงในหน้างานของเราจะส่ง งานรวมให้เลือกว่าตัวไหนแทนอะไร · ① <code>OSError</code> ช่วงแรกหลังรีเซ็ตเป็นเรื่องปกติ ไฟล์ดักไว้แล้ว ② <code>az</code> ราว 9.8 คือแรงโน้มถ่วงตอนวางราบ ③ บน Eva ไม่ต้องเรียก <code>sensors.init()</code></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s02)" data-theme="default" lang="C" data-marpit-pagination="28" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s02);--theme:default;" data-marpit-pagination-total="37" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s02">หน้าหลักคอร์ส</a></header>
@@ -652,23 +653,29 @@ CLIENT = <span class="hljs-string">&quot;bento-care-basic&quot;</span>  <span cl
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="30" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s02)" data-theme="default" lang="C" data-marpit-pagination="30" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s02);--theme:default;" data-marpit-pagination-total="37" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s02">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%A7%E0%B8%A1-%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%9A%E0%B8%97%E0%B8%9A%E0%B8%B2%E0%B8%97%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%89%E0%B8%B1%E0%B8%99%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88">งานรวม: แผนที่สี่บทบาทของหน้างานที่ฉันสนใจ</h2>
+<h2 id="%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%A7%E0%B8%A1-%E0%B9%83%E0%B8%9A%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88-%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%9A%E0%B8%97%E0%B8%9A%E0%B8%B2%E0%B8%97--%E0%B9%80%E0%B8%8B%E0%B8%99%E0%B9%80%E0%B8%8B%E0%B8%AD%E0%B8%A3%E0%B9%8C-eva-%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%81%E0%B8%97%E0%B8%99%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B9%83%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B1%E0%B8%99">งานรวม ใบภารกิจ: แผนที่สี่บทบาท + เซนเซอร์ Eva ที่แทนค่าในหน้างานของฉัน</h2>
 <div class="cols">
 <div class="c55">
 <div class="boss">
 <p><strong>ระดับ 5</strong> · ทำคนเดียว · เล่าให้โค้ชฟัง 60 วินาที</p>
 <ol>
 <li>เลือกหน้างานจริง 1 ที่</li>
-<li>วาด 4 กล่อง + ลูกศร บนกระดาษหนึ่งหน้า</li>
+<li>วาด 4 กล่อง + ลูกศร บนกระดาษหนึ่งหน้า (ถามตัวเองว่า &quot;ถ้าเน็ตหลุด ใครเดือดร้อนก่อน&quot;)</li>
 <li>รันแถว Smart HMI ที่ใกล้หน้างานนี้ที่สุดบน Eva Kit ไว้ข้างแผนที่</li>
+<li>เลือกเซนเซอร์ Eva 1 ตัวที่แทนค่าหลักของหน้างาน จดลงตารางด้านล่าง</li>
 </ol>
-<p><strong>ผ่านเมื่อ:</strong> แผนที่ครบ 4 กล่อง ทุกกล่องเฉพาะเจาะจง (ไม่ใช่ &quot;วัดค่า&quot; ลอย ๆ) Eva ทำงานที่ทำได้จริงจากกิจกรรม 4 และบอร์ดรันแถวที่เลือกอยู่ข้าง ๆ</p>
+<p><strong>ผ่านเมื่อ:</strong> แผนที่ครบ 4 กล่อง ทุกกล่องเฉพาะเจาะจง (ไม่ใช่ &quot;วัดค่า&quot; ลอย ๆ) Eva ทำงานที่ทำได้จริงจากกิจกรรม 4 บอร์ดรันแถวที่เลือกอยู่ข้าง ๆ และบอกได้ว่าเซนเซอร์ Eva ตัวไหนแทนค่าอะไรในหน้างานของเรา</p>
 </div>
-<div class="tip">① ดูตัวอย่างบ่อปลา ② ถามตัวเองว่า "ถ้าเน็ตหลุด ใครเดือดร้อนก่อน" ③ คุยกับเพื่อนสายเดียวกันได้ แต่แผนที่ต้องเป็นของเรา</div>
+| เซนเซอร์บน Eva Kit | แทนอะไรในหน้างานของฉัน (ตัวอย่าง) |
+|---|---|
+| ลูกบิด POTEN (0–100) | ค่าจากหัววัด เช่น ออกซิเจนในบ่อปลา (สไลด์บ่อปลาใช้ลูกบิดแทน) |
+| เอียงและสั่น (IMU BMI270) | เครื่องจักรสั่นผิดปกติ หรือของที่ถูกเอียง |
+| ปุ่มสัมผัส CAPSENSE ซ้าย / ขวา | สวิตช์ ประตูเปิด/ปิด ปุ่มเรียก |
+| แถบสัมผัส (slider) | ตัวปรับค่า เช่น ความเร็ว หรือระดับ |
 </div>
 <div>
 <div class="fig">
-<svg viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="แบบร่างแผนที่สี่กล่อง">
+<svg viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="แบบร่างแผนที่สี่กล่อง">
 <rect x="6" y="6" width="448" height="388" rx="10" fill="#fffdf5" stroke="#bcaaa4" stroke-width="2" />
 <g fill="none" stroke-width="3" stroke-dasharray="8 6"><rect x="24" y="24" width="412" height="96" rx="12" stroke="#5e35b1" /><rect x="24" y="150" width="190" height="110" rx="12" stroke="#1e88e5" /><rect x="246" y="150" width="190" height="110" rx="12" stroke="#00897b" /><rect x="100" y="292" width="260" height="84" rx="12" stroke="#ef6c00" /></g>
 <g stroke="#90a4ae" stroke-width="3"><path d="M214 205 H246" /><path d="M341 262 L300 292" /><path d="M230 120 V150" /></g>

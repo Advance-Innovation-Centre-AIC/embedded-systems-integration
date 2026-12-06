@@ -195,6 +195,8 @@ Embedded Systems Integration · คาบ 2 / 15
 
 <div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene (ภาพแท็บภารกิจมาจาก Scene รุ่นเก่า ชื่อปุ่มอาจต่างเล็กน้อย) · ทำตามลำดับ 1 → 5 ติดข้อไหนเรียกโค้ช</div>
 
+<div class="tip">reTerminal วันนี้แค่เปิดเครื่อง ตั้ง Wi-Fi กับวันเวลา และดูหน้า Home งานจริงกับ reTerminal เริ่มคาบ 6–7</div>
+
 ---
 
 ## ทำไมต้องสนใจ: ตีสามที่บ่อปลา
@@ -455,7 +457,7 @@ Embedded Systems Integration · คาบ 2 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>) ตัวอย่างนี้ไม่มีบรรทัด <code>SCENE_IP</code> เพราะบ่อปลาไม่ต่อ Scene<br>กด <b>Run on Emulator</b></span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>) ตัวอย่างนี้ไม่มีบรรทัด <code>SCENE_IP</code> เพราะบ่อปลาไม่ต่อ Scene<br>เบราว์เซอร์ใหม่ IDE จะถามยอมรับเงื่อนไข (EULA) ให้กดยอมรับ แล้วถามเลือกบอร์ด ให้คลิกการ์ด <b>PSoC Edge Eval Kit</b> (คือ Eva Kit) ก่อนกด Open in Python<br>กด <b>Run on Emulator</b></span></li>
 <li><span>กด <b>HW</b> เปิดแผง Virtual Hardware Console แล้วหมุนลูกบิด <b>POTEN</b> ช้า ๆ (ลูกบิดแทนหัววัดออกซิเจน)<br>ดูเลขใหญ่ วงกลม และคำใต้เลข</span></li>
 <li><span>ลดลูกบิดจนเลขต่ำกว่า 4.0 แล้วดูการ์ดเครื่องตีน้ำ</span></li>
 <li><span>แตะปุ่มเครื่องตีน้ำ 1 ครั้ง แล้วแตะ <b>ให้อาหารตอนนี้</b></span></li>
@@ -764,7 +766,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 </div>
 </div>
 
-<div class="tip">① <code>OSError</code> ช่วงแรกหลังรีเซ็ตเป็นเรื่องปกติ ไฟล์ดักไว้แล้ว ② <code>az</code> ราว 9.8 คือแรงโน้มถ่วงตอนวางราบ ③ บน Eva ไม่ต้องเรียก <code>sensors.init()</code></div>
+<div class="tip"><b>ทำไมต้องจดตาราง</b> ค่าที่ขยับในตารางนี้ คือค่าชนิดเดียวกับที่อุปกรณ์จริงในหน้างานของเราจะส่ง งานรวมให้เลือกว่าตัวไหนแทนอะไร · ① <code>OSError</code> ช่วงแรกหลังรีเซ็ตเป็นเรื่องปกติ ไฟล์ดักไว้แล้ว ② <code>az</code> ราว 9.8 คือแรงโน้มถ่วงตอนวางราบ ③ บน Eva ไม่ต้องเรียก <code>sensors.init()</code></div>
 
 ---
 
@@ -789,7 +791,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
-## งานรวม: แผนที่สี่บทบาทของหน้างานที่ฉันสนใจ
+## งานรวม ใบภารกิจ: แผนที่สี่บทบาท + เซนเซอร์ Eva ที่แทนค่าในหน้างานของฉัน
 
 <div class="cols">
 <div class="c55">
@@ -798,17 +800,23 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 **ระดับ 5** · ทำคนเดียว · เล่าให้โค้ชฟัง 60 วินาที
 
 1. เลือกหน้างานจริง 1 ที่
-2. วาด 4 กล่อง + ลูกศร บนกระดาษหนึ่งหน้า
+2. วาด 4 กล่อง + ลูกศร บนกระดาษหนึ่งหน้า (ถามตัวเองว่า "ถ้าเน็ตหลุด ใครเดือดร้อนก่อน")
 3. รันแถว Smart HMI ที่ใกล้หน้างานนี้ที่สุดบน Eva Kit ไว้ข้างแผนที่
+4. เลือกเซนเซอร์ Eva 1 ตัวที่แทนค่าหลักของหน้างาน จดลงตารางด้านล่าง
 
-**ผ่านเมื่อ:** แผนที่ครบ 4 กล่อง ทุกกล่องเฉพาะเจาะจง (ไม่ใช่ "วัดค่า" ลอย ๆ) Eva ทำงานที่ทำได้จริงจากกิจกรรม 4 และบอร์ดรันแถวที่เลือกอยู่ข้าง ๆ
+**ผ่านเมื่อ:** แผนที่ครบ 4 กล่อง ทุกกล่องเฉพาะเจาะจง (ไม่ใช่ "วัดค่า" ลอย ๆ) Eva ทำงานที่ทำได้จริงจากกิจกรรม 4 บอร์ดรันแถวที่เลือกอยู่ข้าง ๆ และบอกได้ว่าเซนเซอร์ Eva ตัวไหนแทนค่าอะไรในหน้างานของเรา
 
 </div>
-<div class="tip">① ดูตัวอย่างบ่อปลา ② ถามตัวเองว่า "ถ้าเน็ตหลุด ใครเดือดร้อนก่อน" ③ คุยกับเพื่อนสายเดียวกันได้ แต่แผนที่ต้องเป็นของเรา</div>
+| เซนเซอร์บน Eva Kit | แทนอะไรในหน้างานของฉัน (ตัวอย่าง) |
+|---|---|
+| ลูกบิด POTEN (0–100) | ค่าจากหัววัด เช่น ออกซิเจนในบ่อปลา (สไลด์บ่อปลาใช้ลูกบิดแทน) |
+| เอียงและสั่น (IMU BMI270) | เครื่องจักรสั่นผิดปกติ หรือของที่ถูกเอียง |
+| ปุ่มสัมผัส CAPSENSE ซ้าย / ขวา | สวิตช์ ประตูเปิด/ปิด ปุ่มเรียก |
+| แถบสัมผัส (slider) | ตัวปรับค่า เช่น ความเร็ว หรือระดับ |
 </div>
 <div>
 <div class="fig">
-<svg viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="แบบร่างแผนที่สี่กล่อง">
+<svg viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="แบบร่างแผนที่สี่กล่อง">
 <rect x="6" y="6" width="448" height="388" rx="10" fill="#fffdf5" stroke="#bcaaa4" stroke-width="2"/>
 <g fill="none" stroke-width="3" stroke-dasharray="8 6"><rect x="24" y="24" width="412" height="96" rx="12" stroke="#5e35b1"/><rect x="24" y="150" width="190" height="110" rx="12" stroke="#1e88e5"/><rect x="246" y="150" width="190" height="110" rx="12" stroke="#00897b"/><rect x="100" y="292" width="260" height="84" rx="12" stroke="#ef6c00"/></g>
 <g stroke="#90a4ae" stroke-width="3"><path d="M214 205 H246"/><path d="M341 262 L300 292"/><path d="M230 120 V150"/></g>
@@ -816,6 +824,7 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 <g font-size="15" fill="#546e7a" text-anchor="middle"><text x="230" y="88">เครื่อง ถัง ห้อง</text><text x="119" y="222">ติดตรงไหน วัดอะไร</text><text x="341" y="222">ใครดู กดอะไร</text><text x="230" y="354">อยู่ไหน อยากรู้อะไร</text></g>
 </svg>
 </div>
+
 </div>
 </div>
 
