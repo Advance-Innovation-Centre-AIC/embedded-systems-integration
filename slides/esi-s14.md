@@ -697,7 +697,7 @@ Embedded Systems Integration · คาบ 14 / 15
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/guide/w50_enrol_card.webp" alt="การ์ดคำขอของบอร์ด ลายนิ้วมือ CA ของ Scene และลายนิ้วมือกุญแจของบอร์ด ปุ่มอนุมัติ ปฏิเสธ"><figcaption>การ์ดคำขอ (ภาพนี้เป็นของ Dev Kit dk-01): เทียบลายนิ้วมือทีละกลุ่ม</figcaption></figure>
+<figure><img src="img/guide/w50_enrol_card.webp" alt="การ์ดคำขอของบอร์ด ลายนิ้วมือ CA ของ Scene และลายนิ้วมือกุญแจของบอร์ด ปุ่มรับเข้า ไม่รับ"><figcaption>การ์ดคำขอ (ภาพนี้เป็นของ Dev Kit dk-01 จาก Scene รุ่นก่อน ชื่อปุ่มใน Scene 0.7.3 คือ <b>รับเข้า</b> และ <b>ไม่รับ</b>): เทียบลายนิ้วมือทีละกลุ่ม</figcaption></figure>
 <figure><img src="img/guide/tls_mtls_th.svg" alt="ลำดับการเชื่อมต่อ TLS และ mTLS กับ Scene" style="background:#fff"><figcaption>mTLS: บอร์ดส่งใบรับรองของตัวเองด้วย</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene ตอนที่ 48 และหัวข้อตัวตนของอุปกรณ์</div>
@@ -706,8 +706,8 @@ Embedded Systems Integration · คาบ 14 / 15
 <ol class="steps">
 <li><span>Scene: กด <b>ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย</b><br>ที่ช่อง <b>โหมด TLS ของโบรกเกอร์</b> เลือก <b>mTLS: อุปกรณ์ต้องมีใบรับรอง</b><br>กด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b></span></li>
 <li><span>Eva Kit ที่จับคู่แล้ว: ที่ TERMINAL เรียก <code>mqtt.enrol()</code> พร้อมผู้สอน</span></li>
-<li><span>กลับไปหน้าเดียวกัน หัวข้อ <b>การรับบอร์ดเข้าระบบ</b> (คำขอรอ 10 นาที)<br>เปิดหน้า <b>Secure Core Security</b> บนจอ Eva Kit<br>เทียบลายนิ้วมือทีละกลุ่ม ต่างกลุ่มไหน กด <b>ปฏิเสธ</b></span></li>
-<li><span>ช่อง <b>ระดับกุญแจ</b> เลือกพร้อมผู้สอน<br>ตรงทุกกลุ่มแล้วกด <b>อนุมัติ</b> (ถ้าเวอร์ชันของคุณเขียนว่า <b>รับเข้า</b> ก็คือปุ่มเดียวกัน) แล้วใส่รหัสลับของเจ้าของเมื่อ Scene ถาม<br>รันไฟล์ทาง A ของคาบ 5 ใหม่</span></li>
+<li><span>กลับไปหน้าเดียวกัน หัวข้อ <b>การรับบอร์ดเข้าระบบ</b> (คำขอรอ 10 นาที)<br>เปิดหน้า <b>Secure Core Security</b> บนจอ Eva Kit<br>เทียบลายนิ้วมือทีละกลุ่ม ต่างกลุ่มไหน กด <b>ไม่รับ</b></span></li>
+<li><span>ช่อง <b>ระดับกุญแจ</b> เลือกพร้อมผู้สอน<br>ตรงทุกกลุ่มแล้วกด <b>รับเข้า</b> แล้วใส่รหัสลับของเจ้าของเมื่อ Scene ถาม<br>รันไฟล์ทาง A ของคาบ 5 ใหม่</span></li>
 </ol>
 <div class="warn"><code>mqtt.enrol()</code> ทำพร้อมผู้สอน · ต่ออายุด้วย <code>renew=True</code> ได้ครั้งละหนึ่งต่อการรีเซ็ต (เฟิร์มแวร์ Eva Kit 1.13.0 ขึ้นไป) · ใบรับรองบอกว่าบอร์ดไหนส่ง ไม่ได้บอกว่าเซนเซอร์วัดถูก · Eva Kit เก็บกุญแจใน secure core (Cortex-M33) เสียบ OPTIGA™ Trust M shield เพิ่มได้ (แยกซื้อ) · ห้ามปิด debug port ของบอร์ดห้อง (ย้อนกลับไม่ได้)</div>
 </div>
