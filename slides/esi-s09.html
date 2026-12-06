@@ -430,6 +430,7 @@ BROKER_PASS = <span class="hljs-string">&quot;&quot;</span>   <span class="hljs-
 <ol class="steps">
 <li><span>ป้าย <b>เครื่องนี้เท่านั้น</b> → <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b> → ตั้งรหัสลับ ≥ 12 ตัว (เก็บไว้เอง) → <b>แชร์ตอนนี้</b> ป้ายเป็น <b>แชร์แล้ว · เฉพาะที่จับคู่</b></span></li>
 </ol>
+<div class="see"><b>ควรเห็น</b> ป้ายเปลี่ยนเป็น <b>แชร์แล้ว · เฉพาะที่จับคู่</b> แล้วจึงมีปุ่ม <b>จับคู่บอร์ด</b> · ป้ายยังไม่เปลี่ยน: รหัสลับสั้นกว่า 12 ตัว ตั้งใหม่ให้ยาวพอ</div>
 <ol class="steps" style="counter-reset:st 1">
 <li><span>ป้าย <b>แชร์แล้ว</b> → <b>จับคู่บอร์ด</b> ชื่อ <code>ret-07</code> · <b>บอร์ด BENTO</b> · <b>ผู้ควบคุม (สั่งงานได้)</b> · หัวข้อไม่ติ๊กไว้ให้ ติ๊กหัวข้อที่โปรแกรมส่งเอง → เลื่อนลงกด <b>สร้างรหัส</b></span></li>
 </ol>
@@ -448,6 +449,7 @@ BROKER_PASS = <span class="hljs-string">&quot;&quot;</span>   <span class="hljs-
 <li><span>แผ่น <b>จับคู่บอร์ด</b> ขึ้นรหัส (ใช้ครั้งเดียว ภายใน 10 นาที) และ IP:พอร์ต → พิมพ์ที่ TERMINAL ของ reTerminal</span></li>
 <li><span>การ์ด <b>บอร์ดขอเข้าร่วม</b> ตรวจ <b>ชื่ออุปกรณ์</b> กับ <b>ที่อยู่ IP</b> → <b>รับเข้า</b> · การ์ดปิด กด <b>เสร็จ</b> ที่แผ่นรหัส</span></li>
 </ol>
+<div class="see"><b>ควรเห็น</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ขึ้นหลังพิมพ์ <code>mqtt.pair</code> ที่ TERMINAL ของ reTerminal · การ์ดไม่ขึ้น: ใส่ <code>timeout_ms</code> ผิดชนิดบอร์ด reTerminal ใช้ <code>timeout=120</code></div>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">import</span> mqtt
 mqtt.pair(<span class="hljs-string">&quot;&lt;รหัส&gt;&quot;</span>, <span class="hljs-string">&quot;&lt;IP&gt;&quot;</span>, &lt;พอร์ตบนแผ่น&gt;, timeout=<span class="hljs-number">120</span>)
 </code></pre>

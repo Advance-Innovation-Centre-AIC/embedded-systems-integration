@@ -633,6 +633,7 @@ mqtt.subscribe(TOPIC_ECHO)     <span class="hljs-comment"># ฟัง topic ข�
 <li><span>หัวข้อ <b>สถานะ TLS</b>: แถว <b>ตอนนี้</b> ต้องขึ้น <b>เปิด TLS ฝั่งโบรกเกอร์</b> · แถว <b>พอร์ต MQTT ผ่าน TLS</b> คือพอร์ต MQTT + 7000 (ต่างกันทุกเครื่อง ไม่ต้องพิมพ์ลงไฟล์)</span></li>
 <li><span>กด ✕</span></li>
 </ol>
+<div class="see"><b>ควรเห็น</b> แถว <b>ตอนนี้</b> ในหัวข้อ <b>สถานะ TLS</b> ขึ้น <b>เปิด TLS ฝั่งโบรกเกอร์</b> · ยังไม่ขึ้น: ยังไม่ได้กด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b> กดอีกครั้งแล้วดูแถวนี้อีกที</div>
 </div>
 </div>
 </section>
@@ -651,6 +652,7 @@ mqtt.subscribe(TOPIC_ECHO)     <span class="hljs-comment"># ฟัง topic ข�
 <li><span><b>ชนิดอุปกรณ์</b> เป็น <b>บอร์ด BENTO</b> · <b>บทบาท</b> เป็น <b>เซนเซอร์ (ส่งค่าอย่างเดียว)</b> (ค่าเริ่มต้นถูกแล้ว)</span></li>
 <li><span>กด <b>สร้างรหัส</b></span></li>
 </ol>
+<div class="see"><b>ควรเห็น</b> แผ่นรหัสจับคู่บอร์ดขึ้นรหัสหนึ่งชุด (หน้าถัดไป) · ไม่มีปุ่ม <b>จับคู่บอร์ด</b>: ป้ายยังเป็น <b>เครื่องนี้เท่านั้น</b> กลับไปแชร์ Scene ในขั้น 1 ก่อน</div>
 <div class="tip">ช่อง <b>เครือข่ายนี้เป็นของฉัน</b> ไม่ต้องติ๊ก Scene จะได้ถามให้กด <b>รับเข้า</b> ก่อน (หน้าถัดไป) · รหัสใช้ได้ครั้งเดียว ภายใน 10 นาที</div>
 </div>
 </div>
@@ -670,6 +672,7 @@ mqtt.subscribe(TOPIC_ECHO)     <span class="hljs-comment"># ฟัง topic ข�
 <li><span>การ์ด <b>บอร์ดขอเข้าร่วม</b> ขึ้น ตรวจ <b>ชื่ออุปกรณ์</b> และ <b>ที่อยู่ IP</b> ว่าเป็นบอร์ดของเรา แล้วกด <b>รับเข้า</b></span></li>
 <li><span>การ์ดปิด แผ่นรหัสยังเปิดอยู่ กด <b>เสร็จ</b></span></li>
 </ol>
+<div class="see"><b>ควรเห็น</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ขึ้นหลังพิมพ์สองบรรทัดที่ TERMINAL · การ์ดไม่ขึ้น: รหัสหมดอายุ (10 นาที) หรือเกินเวลารอ กด <b>สร้างรหัสใหม่</b> แล้วพิมพ์ใหม่</div>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">import</span> mqtt
 mqtt.pair(<span class="hljs-string">&quot;&lt;รหัสจาก Scene&gt;&quot;</span>, <span class="hljs-string">&quot;&lt;IP จากแผ่นรหัส&gt;&quot;</span>, <span class="hljs-number">8090</span>, timeout_ms=<span class="hljs-number">120000</span>)
 </code></pre>
