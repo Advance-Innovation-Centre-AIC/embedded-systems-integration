@@ -278,9 +278,10 @@ Embedded Systems Integration · คาบ 10 / 15
 <div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene บทที่ 5 "ลองทำ 3 นาที"</div>
 </div>
 <div>
+<p><b>ก่อนเริ่ม</b> เปิดโปรแกรม BENTO Scene</p>
 <ol class="steps">
-<li><span><b>ถังน้ำเล็ก</b> · เปิด <b>แผงช่าง</b> · กด ×10</span></li>
-<li><span>กด <b>ถังน้ำเกือบหมด</b> แล้วเริ่มจับเวลา 30 วินาที</span></li>
+<li><span>กด <b>เปลี่ยนระบบ</b> แล้วเลือก <b>ถังน้ำเล็ก</b><br>เปิดสวิตช์ <b>แผงช่าง</b><br>กด ×10</span></li>
+<li><span>กด <b>ถังน้ำเกือบหมด</b><br>เริ่มจับเวลา 30 วินาที</span></li>
 <li><span>ดูการ์ดปั๊ม และหาแถว <code>tiny/pump/cmd</code> ในแผงข้อความ</span></li>
 <li><span>ครบ 30 วินาที กด <b>รีเซ็ตระบบ</b></span></li>
 </ol>
@@ -346,7 +347,7 @@ msg = {"board": CLIENT, "n": L["n"],
 </div>
 <div>
 <ol class="steps">
-<li><span>แผงเหตุขัดข้อง → แท็บ <b>ภารกิจ</b> · ถ้าแท็บภารกิจขึ้นว่า "ภารกิจของระบบนี้เขียนสำหรับ ×N …" กดปุ่ม <b>ใช้ ×N</b> ก่อน</span></li>
+<li><span>เปิดแผงเหตุขัดข้อง แล้วกดแท็บ <b>ภารกิจ</b><br>ถ้าแท็บขึ้นว่า "ภารกิจของระบบนี้เขียนสำหรับ ×N …" กดปุ่ม <b>ใช้ ×N</b> ก่อน</span></li>
 <li><span>กด <b>เริ่ม</b> หัวแท็บขึ้น "กำลังตรวจ" (ระหว่างตรวจเปลี่ยนความเร็วไม่ได้ จึงต้องตั้งก่อน)</span></li>
 <li><span>ดูแต่ละข้อ: รอเงื่อนไข → กำลังนับ → ผ่าน หรือ ไม่ผ่าน</span></li>
 <li><span>อ่านบรรทัด <b>ค่าตอนตัดสิน</b> ถ้าผลต่างจากที่คิด</span></li>
@@ -435,8 +436,9 @@ msg = {"board": CLIENT, "n": L["n"],
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> ยังไม่ต่อ Scene</div>
 </div>
 <div>
+<p><b>ก่อนเริ่ม</b> BENTO IDE เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> อยู่ (ที่ <b>Welcome</b> ตามคาบ 8)</p>
 <ol class="steps">
-<li><span><b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> → <b>Open in Python</b> → <b>Run on Emulator</b></span></li>
+<li><span>กด <b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a><br>กด <b>Open in Python</b><br>กด <b>Run on Emulator</b></span></li>
 <li><span>หาคำบอกสถานะบนจอทุกคำ (มุมบน การ์ดน้ำมัน การ์ด PLC ปุ่มแถวล่าง) จดว่าแต่ละคำใช้สีอะไร</span></li>
 <li><span>ถ้าคนตาบอดสีดูจอนี้ ยังอ่านสถานะออกไหม</span></li>
 </ol>
@@ -468,8 +470,8 @@ msg = {"board": CLIENT, "n": L["n"],
 </div>
 <div>
 <ol class="steps">
-<li><span><b>เปลี่ยนระบบ</b> → <b>ฟาร์มผัก</b> · จุดข้างคำว่า PLC ต้องเป็นสีเขียว (แผงรีจิสเตอร์ขึ้น "ระบบนี้ไม่มี PLC หรือยังไม่ได้เปิดเซิร์ฟเวอร์ Modbus" = ทำหน้าถัดไปข้อ 1–3 ก่อน)</span></li>
-<li><span>เปิด <b>แผงช่าง</b> → แผงรีจิสเตอร์ PLC → แท็บ <b>ค่าวัด</b> (Input, FC4)</span></li>
+<li><span>กด <b>เปลี่ยนระบบ</b> แล้วเลือก <b>ฟาร์มผัก</b><br>ดูจุดข้างคำว่า PLC ต้องเป็นสีเขียว (แผงรีจิสเตอร์ขึ้น "ระบบนี้ไม่มี PLC หรือยังไม่ได้เปิดเซิร์ฟเวอร์ Modbus" = ทำหน้าถัดไปข้อ 1–3 ก่อน)</span></li>
+<li><span>เปิดสวิตช์ <b>แผงช่าง</b> แล้วหาแผงรีจิสเตอร์ PLC<br>กดแท็บ <b>ค่าวัด</b> (Input, FC4)</span></li>
 <li><span>อ่านแถว <b>ระดับถัง</b> ชี้เมาส์ที่ชื่อเพื่อดูชื่อเดิม</span></li>
 <li><span>หาร 10 แล้วเทียบกับการ์ด <b>ถังน้ำ T-101</b> บนภาพ</span></li>
 </ol>
@@ -488,7 +490,7 @@ msg = {"board": CLIENT, "n": L["n"],
 </div>
 <div>
 <ol class="steps">
-<li><span>กด <b>ตั้งค่า</b> มุมขวาบน › <b>การเชื่อมต่อ</b> › <b style="white-space:nowrap">ความปลอดภัย</b> › เลื่อนลงถึง <b>การเข้าถึง Modbus</b></span></li>
+<li><span>กด <b>ตั้งค่า</b> มุมขวาบน แล้วเลือก <b>การเชื่อมต่อ</b> › <b style="white-space:nowrap">ความปลอดภัย</b><br>เลื่อนลงถึง <b>การเข้าถึง Modbus</b></span></li>
 <li><span>ช่อง <b>ระบบ</b> เลือกระบบของเรา (ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่ ต้องเลือกเอง ในภาพช่องยังค้างที่สายบรรจุขวด PET)</span></li>
 <li><span>เปิดสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b></span></li>
 </ol>
@@ -513,7 +515,7 @@ msg = {"board": CLIENT, "n": L["n"],
 <li><span>หน้าต่าง <b>ยืนยันว่าเป็นเจ้าของ</b> ใส่ <b>รหัสลับของเจ้าของ</b> (ที่ตั้งตอนแชร์ Scene) › กด <b>ยืนยัน</b> (ยืนยันแล้วใช้ได้ 5 นาที)</span></li>
 <li><span>รายการ <b>เครื่องที่เชื่อมต่อได้</b> ขึ้น IP นั้นพร้อมปุ่ม <b>ลบ</b></span></li>
 <li><span>กด ✕</span></li>
-<li><span>แผง <b>ต่อบอร์ด</b> มีช่อง <b>Modbus TCP</b> และ <b>Unit ID</b> · กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัดใหม่ (ก่อนเปิดเป็น <code>PLC_PORT = 0</code>) กล่องโดนตัดก็ยังคัดลอกครบ 5 บรรทัด</span></li>
+<li><span>ที่แผง <b>ต่อบอร์ด</b> ดูว่ามีช่อง <b>Modbus TCP</b> และ <b>Unit ID</b> แล้ว<br>กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัดใหม่ (ก่อนเปิดเป็น <code>PLC_PORT = 0</code>) กล่องโดนตัดก็ยังคัดลอกครบ 5 บรรทัด</span></li>
 </ol>
 </div>
 </div>
@@ -637,7 +639,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง: ภารกิจแรกที่กรรมการตัดสิน
+## กิจกรรม 1 (1/2) อุ่นเครื่อง: ต่อ reTerminal เข้ากับระบบ
 
 <div class="play">
 <div>
@@ -645,12 +647,28 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 ระบบส่วนเครื่องจักรโรงงาน เปิด Modbus แล้ว · บนซ้าย: ก่อนคลิก · บนขวา: หลังคลิกสวิตช์ 0 · ล่าง: แท็บภารกิจ · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
-<p><b>เปิด</b> ตัวอย่างระดับกลางของสายตัวเอง</p>
+<p><b>ก่อนเริ่ม</b> reTerminal จับคู่กับ Scene แล้ว (คาบ 9) และต่อ BENTO IDE อยู่</p>
 <ol class="steps">
-<li><span>โรงงาน/ฟาร์ม: เปิดเซิร์ฟเวอร์ Modbus ก่อน · แผงต่อบอร์ด <b>▸ วิธีต่อบอร์ดใหม่</b> คัดลอกกล่อง · IDE เลือกบรรทัด 1–6 วางทับ → <b>Program to Device</b> จน <b>LIVE</b></span></li>
+<li><span>ใน BENTO IDE กด <b>Examples</b> ค้นตัวอย่างระดับกลางของสายตัวเองตามตาราง กด <b>Open in Python</b><br>โรงงาน/ฟาร์ม: ที่ Scene เปิดเซิร์ฟเวอร์ Modbus ก่อน (หน้า 17 และ 18)<br>ที่ Scene แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้วกดไอคอน <b>คัดลอก</b> ของกล่อง<br>ใน IDE เลือกบรรทัด 1–6 แล้ววางทับ<br>กด <b>Program to Device</b> รอจน <b>LIVE</b></span></li>
 <li><span>แตะ <b>ส่งสถานะ</b> 1 ครั้งตอนระบบปกติ (ถ้ามีปุ่ม)</span></li>
-<li><span>สายโรงงาน: แผงรีจิสเตอร์ แท็บ <b>สวิตช์</b> คลิก coil 0 <b>ปั๊มเปิด</b> แล้ว coil 1 <b>Cycle req</b> หัวแผงเปลี่ยนจาก <b>ยังไม่มีการเขียน</b> เป็น <b>เขียนล่าสุด Coil … = 1</b> รอเครื่องเดินก่อน (ผลรวมขึ้นหลังราว 1 นาที)</span></li>
-<li><span>แท็บ <b>ภารกิจ</b> → ภารกิจตามตาราง เช่น <b>ม่านแสงถูกบัง เครื่องอัดต้องหยุด</b> → <b>ใช้ ×N</b> ถ้าขึ้น → <b>เริ่ม</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ป้ายมุมจอ reTerminal เป็น <b>LIVE</b></div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 (2/2) อุ่นเครื่อง: ภารกิจแรกที่กรรมการตัดสิน
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s09-act1.webp" alt="บนซ้าย แผงรีจิสเตอร์ PLC แท็บสวิตช์ หัวแผงยังไม่มีการเขียน สวิตช์ 0 ปั๊มเปิด และ 1 Cycle req ยังเป็น 0 บนขวา หลังคลิกสวิตช์ 0 หัวแผงขึ้นเขียนล่าสุด Coil 0 = 1 ล่าง แท็บภารกิจ (12) ภารกิจม่านแสงถูกบัง เครื่องอัดต้องหยุด กับปุ่มเริ่ม" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ระบบส่วนเครื่องจักรโรงงาน เปิด Modbus แล้ว · บนซ้าย: ก่อนคลิก · บนขวา: หลังคลิกสวิตช์ 0 · ล่าง: แท็บภารกิจ · เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 2">
+<li><span>สายโรงงาน: เปิดแผงรีจิสเตอร์ แท็บ <b>สวิตช์</b><br>คลิก coil 0 <b>ปั๊มเปิด</b> แล้วคลิก coil 1 <b>Cycle req</b> หัวแผงเปลี่ยนจาก <b>ยังไม่มีการเขียน</b> เป็น <b>เขียนล่าสุด Coil … = 1</b><br>รอเครื่องเดินก่อน (ผลรวมขึ้นหลังราว 1 นาที)</span></li>
+<li><span>เปิดแท็บ <b>ภารกิจ</b> เลือกภารกิจตามตาราง เช่น <b>ม่านแสงถูกบัง เครื่องอัดต้องหยุด</b><br>กด <b>ใช้ ×N</b> ถ้าขึ้น<br>กด <b>เริ่ม</b></span></li>
 <li><span>ดูแต่ละข้อจนสรุปผล อ่าน <b>ค่าตอนตัดสิน</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> แท็บภารกิจขึ้น <b>ผ่าน</b> และบอกชื่อคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code> ได้ (แผงข้อความ ตัวกรอง บอร์ด)</div>
@@ -677,8 +695,8 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <ol class="steps">
 <li><span>ระบบที่มี PLC → จุด PLC สีเขียว · ดู <b>Modbus TCP</b> และ <b>Unit ID</b> (<code>PLC_PORT</code> ในกล่อง 5 บรรทัดเท่ากับช่อง Modbus TCP)</span></li>
 <li><span>แผงรีจิสเตอร์ → <b>ค่าวัด</b> → ช่องระดับถังหรือขวดดี</span></li>
-<li><span>ตัวอย่าง Modbus → <b>Open in Python</b> → เลือกบรรทัด 1–6 วางกล่อง 5 บรรทัดทับ → Program to Device</span></li>
-<li><span>เล่นเหตุ 1 อย่าง (เช่น ถังน้ำต่ำ) แล้วรีเซ็ต</span></li>
+<li><span>ใน BENTO IDE เปิดตัวอย่าง Modbus (ภาพล่าง) กด <b>Open in Python</b><br>เลือกบรรทัด 1–6 วางกล่อง 5 บรรทัดทับ<br>กด <b>Program to Device</b></span></li>
+<li><span>เล่นเหตุ 1 อย่าง (เช่น ถังน้ำต่ำ)<br>กด <b>รีเซ็ตระบบ</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตาราง 3 แถว (ก่อนเหตุ หลังเหตุ หลังรีเซ็ต) × 3 คอลัมน์ (การ์ด · แผง ÷10 · จอ) ต่างกันไม่เกิน 0.1 และการ์ด <b>บอร์ดอ่าน PLC</b> นับเพิ่ม</div>
 </div>
@@ -698,8 +716,8 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 </div>
 <div>
 <ol class="steps">
-<li><span>BENTO IDE → ตัวอย่างจากกิจกรรม 1 → กดไอคอน <b>Download .py</b> (ขวาของ Install BENTO) ได้ <code>main.py</code></span></li>
-<li><span>Scene (ระบบเดียวกัน) → <b>ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…</b> เลือกไฟล์</span></li>
+<li><span>ใน BENTO IDE เปิดตัวอย่างจากกิจกรรม 1<br>กดไอคอน <b>Download .py</b> (ขวาของ Install BENTO) ได้ <code>main.py</code></span></li>
+<li><span>ที่ Scene (ระบบเดียวกัน) เลือกเมนู <b>ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…</b><br>เลือกไฟล์ <code>main.py</code></span></li>
 <li><span>อ่าน 13 แถว แล้วเลือก 2 ข้อที่ PASS หาบรรทัดในโค้ด</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> มีภาพผลตรวจ จด 2 ข้อพร้อมเลขบรรทัด และตอบได้ว่าทำไม "ตรวจตอนรัน" ไม่ใช่ "ผ่าน"</div>
@@ -719,11 +737,11 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 </div>
 <div>
 <ol class="steps">
-<li><span>เลือกการเปลี่ยน 1 อย่างจากประโยคปัญหาคาบ 9 · <b>Examples</b> → ตัวอย่างจากกิจกรรม 1 → <b>Open in HMI Studio</b> (จอ 853×480 ขึ้นเอง)</span></li>
+<li><span>เลือกการเปลี่ยน 1 อย่างจากประโยคปัญหาคาบ 9<br>กด <b>Examples</b> เลือกตัวอย่างจากกิจกรรม 1<br>กด <b>Open in HMI Studio</b> (จอ 853×480 ขึ้นเอง)</span></li>
 <li><span>คลิกชิ้นที่จะเปลี่ยนบนจอ</span></li>
 <li><span>แก้ที่แผงขวา เช่นช่อง <b>ข้อความ</b> หรือ x y</span></li>
-<li><span>กด <b>Emulator</b> บนแถบของ Studio · บรรทัดที่วางจาก Scene ยังอยู่ · <b>Program to Device</b> ทดสอบกับเหตุเดิม</span></li>
-<li><span>Download .py → Scene <b>ตรวจอีกไฟล์</b> · <b>Save Project</b> เก็บ <code>.zip</code> ไว้คาบ 11</span></li>
+<li><span>กด <b>Emulator</b> บนแถบของ Studio (บรรทัดที่วางจาก Scene ยังอยู่)<br>กด <b>Program to Device</b> ทดสอบกับเหตุเดิม</span></li>
+<li><span>กด <b>Download .py</b> แล้วที่ Scene กด <b>ตรวจอีกไฟล์</b><br>กด <b>Save Project</b> เก็บ <code>.zip</code> ไว้คาบ 11</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> มีภาพจอก่อน/หลัง ผลตรวจครั้งที่สองไม่มีข้อไหนแย่ลง และบอกได้ 1 ประโยคว่าแก้เพื่อใคร</div>
 </div>
@@ -757,7 +775,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <div>
 <ol class="steps">
 <li><span><b>ไฟล์ › โปรเจกต์ Scene ใหม่…</b> (Shift+Cmd+N · Windows: Shift+Ctrl+N)</span></li>
-<li><span><b>เริ่มจากระบบที่มีอยู่</b> → ถังน้ำเล็ก · ชื่อ ถังน้ำของฉัน / My Tank → <b>สร้าง</b></span></li>
+<li><span>เลือก <b>เริ่มจากระบบที่มีอยู่</b> แล้วเลือกถังน้ำเล็ก<br>ตั้งชื่อ ถังน้ำของฉัน / My Tank<br>กด <b>สร้าง</b></span></li>
 <li><span>จด<b>คำนำหน้าหัวข้อ</b>ในแผงต่อบอร์ด</span></li>
 <li><span>สร้างซ้ำด้วยค่าเดิม แล้วจดอีกครั้ง</span></li>
 </ol>
@@ -799,8 +817,8 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 </div>
 <div>
 <ol class="steps">
-<li><span>จอที่ปรับแล้ว → reTerminal → <b>LIVE</b></span></li>
-<li><span>แตะ <b>ส่งสถานะ</b> 1 ครั้ง (โรงงาน: coil 0 แล้ว 1 ก่อน) → <b>ใช้ ×N</b> ถ้าขึ้น → <b>เริ่ม</b> ภารกิจเดิมอีกครั้ง</span></li>
+<li><span>กด <b>Program to Device</b> ส่งจอที่ปรับแล้วลง reTerminal รอป้าย <b>LIVE</b></span></li>
+<li><span>แตะ <b>ส่งสถานะ</b> 1 ครั้ง (โรงงาน: coil 0 แล้ว 1 ก่อน)<br>กด <b>ใช้ ×N</b> ถ้าขึ้น<br>กด <b>เริ่ม</b> ภารกิจเดิมอีกครั้ง</span></li>
 <li><span>ถ่ายวิดีโอ 10 วินาทีตอนจอเปลี่ยนเป็นเตือน</span></li>
 <li><span>เขียนหลักฐานข้อ 10–13 ว่าแต่ละข้อพิสูจน์ด้วยอะไร</span></li>
 </ol>
