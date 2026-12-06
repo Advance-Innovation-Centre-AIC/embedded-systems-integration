@@ -412,7 +412,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 กับปั๊ม P-1 วงโค้งระดับน้ำ ปุ่มเปิดปิดปั๊ม ป้าย SIM"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> บนจอ reTerminal</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> ภาพจากการรันใน Emulator</div>
 </div>
 <div>
 <ol class="steps">

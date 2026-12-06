@@ -77,7 +77,7 @@
 ### กิจกรรม 3 ต่อครบสาย: จอหน้างานใช้คำของหน้างานฉัน
 - **เป้า:** reTerminal รับค่าจาก Eva ของตัวเองแบบ LIVE และใช้คำของหน้างานจริง
 - **ก่อนเริ่ม:** reTerminal ต่อ BENTO IDE ด้วย PIN อยู่ (ตามคาบ 6: **Connect** แล้วพิมพ์ PIN ที่ reTerminal **Settings › BENTO IDE**) และตัวแก้ไขมี `reterminal_panel.py` ของคาบ 7
-- **ทำ:** แก้ `reterminal_panel.py` ของตัวเองจากคาบ 7 (แบบ API จาก [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank))
+- **ทำ:** แก้ `reterminal_panel.py` ของตัวเองจากคาบ 7 (แบบ API จาก [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank) เปิดดูใน Emulator ด้วยบอร์ด Dev Kit หรือ Eval Kit)
   1. แก้ `listen()` ให้อ่านคีย์ใหม่จากกิจกรรม 2
   2. เปลี่ยนหัวจอ คำบอกสถานะ และเกณฑ์ `LOW` `HIGH` (หรือคลาสที่ต้องเตือน) ตามคนหน้างานของตัวเอง
   3. ตั้ง `STALE_MS` ให้เหมาะกับงาน (งานเตือนคนล้มต้องสั้นกว่างานดูระดับน้ำ) และเขียนเหตุผลไว้ในคอมเมนต์

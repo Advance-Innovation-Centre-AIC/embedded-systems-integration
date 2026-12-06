@@ -163,7 +163,7 @@ Embedded Systems Integration · คาบ 8 / 15
 
 <div class="trio anim-in">
 <figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น"><figcaption style="font-size:.74em"><b>กิจกรรม 2</b> Eva Kit ส่งค่าที่ไอเดียของเราต้องใช้ ไปที่ broker.bentoedge.com (ภาพใกล้เคียง: ต้นแบบของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a>)</figcaption></figure>
-<figure><img src="img/ex/tiny-tank.webp" alt="จอ reTerminal วงโค้งระดับน้ำ ปุ่ม และป้ายสถานะ"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> reTerminal รับค่า LIVE ใช้คำของหน้างานเรา (ภาพใกล้เคียง: ต้นแบบของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a>)</figcaption></figure>
+<figure><img src="img/ex/tiny-tank.webp" alt="จอถังน้ำ วงโค้งระดับน้ำ ปุ่ม และป้ายสถานะ"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> reTerminal รับค่า LIVE ใช้คำของหน้างานเรา (ภาพใกล้เคียงจากตัวอย่าง tiny-tank ใน Emulator บน Dev Kit หรือ Eval Kit ต้นแบบของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a>)</figcaption></figure>
 <figure><img src="img/guide/ide_first-project_shots_studio-s9.webp" alt="HMI Studio เขียนโค้ดแล้วรันจอใน Emulator"><figcaption style="font-size:.74em"><b>กิจกรรม 4 → งานรวม</b> จอจาก HMI Studio แล้วสาธิต 3 นาที</figcaption></figure>
 </div>
 
@@ -615,8 +615,8 @@ S["rseq"] = r["seq"]
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/tiny-tank.webp" alt="จอ reTerminal ถัง T-1 วงโค้ง 38 เปอร์เซ็นต์ ปุ่มเปิดปิดปั๊ม ป้าย SIM"></div>
-<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> ต้นแบบ API ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a></div>
+<div class="shot"><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 วงโค้ง 38 เปอร์เซ็นต์ ปุ่มเปิดปิดปั๊ม ป้าย SIM"></div>
+<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator (เปิด tiny-tank ด้วยบอร์ด Dev Kit หรือ Eval Kit) · <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> ต้นแบบ API ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a></div>
 </div>
 <div>
 <p><b>ก่อนเริ่ม</b> reTerminal ต่อ BENTO IDE ด้วย PIN อยู่ (ตามคาบ 6) และตัวแก้ไขมี <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> ของคาบ 7</p>
@@ -886,7 +886,7 @@ words, colour = judge(V["level"], fresh)
 <figure><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="ฝั่ง Eva Kit"><figcaption>Eva Kit ของฉัน</figcaption></figure>
 <figure><img src="img/ex/tiny-tank.webp" alt="ฝั่ง reTerminal"><figcaption>reTerminal ของฉัน</figcaption></figure>
 </div>
-<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · วันจริงคือบอร์ดสองตัวของเราบนโต๊ะ</div>
+<div class="credit">ภาพใกล้เคียงจาก BENTO Emulator (tiny-tank บน Dev Kit หรือ Eval Kit) · วันจริงคือบอร์ดสองตัวของเราบนโต๊ะ</div>
 </div>
 </div>
 
