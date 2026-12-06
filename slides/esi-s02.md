@@ -671,11 +671,11 @@ Embedded Systems Integration · คาบ 2 / 15
 <li><span>ที่ reTerminal ไป <b>Settings › BENTO IDE</b> พิมพ์ PIN IDE ถาม <b>Is this your board?</b> กด <b>Yes</b></span></li>
 <li><span>กด <b>Program to Device</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้นแอปพร้อมป้าย SIM ขั้นส่งโปรแกรมเหมือนตอนส่งลง Eva ต่างกันที่การ์ดบอร์ดกับขั้นจับคู่ด้วย PIN</div>
+<div class="see"><b>ควรเห็น</b> การ์ดบอร์ด BENTO RPi (reTerminal) ในหน้า Welcome และการ์ดที่มี PIN 6 หลัก (ภาพซ้าย) ส่วนอื่นเหมือนส่งลง Eva ต่างกันที่การ์ดบอร์ดกับขั้นจับคู่ด้วย PIN</div>
 </div>
 </div>
 
-<div class="tip">วันนี้โค้ชทำให้ดูบน reTerminal 1 เครื่อง นักกีฬาจับคู่ของตัวเองจริงคาบ 6 ขั้นละเอียดอยู่ในใบงาน</div>
+<div class="tip">โค้ชทำให้ดู ถ้ารอนาน ให้ดูภาพขั้นตอนด้านซ้ายแล้วไปกิจกรรมถัดไปได้ ไม่ต้องรอให้จับคู่เสร็จ · นักกีฬาจับคู่ของตัวเองจริงคาบ 6 ขั้นละเอียดอยู่ในใบงาน</div>
 
 ---
 
@@ -874,7 +874,7 @@ Embedded Systems Integration · คาบ 2 / 15
 <div>
 <div class="quest"><b class="lv">เพิ่มเติม 2</b> ถามบอร์ดว่ามีอะไร · ส่ง <a href="https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself" target="_blank"><code>aiot-s01-10-board-knows-itself</code></a> ลงบอร์ด<br><b>ควรเห็น:</b> บอกได้ว่า LED กี่ดวง ปุ่มกี่ปุ่ม และ <code>machine</code> ของบอร์ดนี้ไม่มีคำสั่งไหนที่โค้ดจากเน็ตชอบเรียก</div>
 <div class="quest"><b class="lv">เพิ่มเติม 1</b> ทุกเซนเซอร์ในคำสั่งเดียว (หน้าถัดไป) · เอียงบอร์ดดูมุมบนหน้าปัดได้ด้วย <a href="https://ide.bentoedge.com/?example=dash-tilt-angle" target="_blank"><code>dash-tilt-angle</code></a></div>
-<div class="quest"><b class="lv">เพิ่มเติม 9</b> ลูกบิดเลือกสี (ถ้าบอร์ดพร้อม) · <a href="https://ide.bentoedge.com/?example=ui-potentiometer-rgb" target="_blank"><code>ui-potentiometer-rgb</code></a> หมุนลูกบิดแล้วดูสีบนจอเปลี่ยน · บอร์ดยังไม่พร้อม กด Run on Emulator แล้วหมุนลูกบิดในแผง HW</div>
+<div class="quest"><b class="lv">เพิ่มเติม 9</b> ลูกบิดเลือกสี (ถ้าบอร์ดพร้อม) · <a href="https://ide.bentoedge.com/?example=ui-potentiometer-rgb" target="_blank"><code>ui-potentiometer-rgb</code></a> <b>ควรเห็น:</b> สีหมุนตามลูกบิด และบรรทัด <code>Hue=… RGB(…)</code> ในช่อง TERMINAL ทุกวินาที (ไม่แสดงเลขดิบของลูกบิด) · ไม่พบลูกบิด โปรแกรมกวาดสีจำลองให้ · บอร์ดยังไม่พร้อม กด Run on Emulator แล้วหมุนลูกบิดในแผง HW</div>
 </div>
 </div>
 
