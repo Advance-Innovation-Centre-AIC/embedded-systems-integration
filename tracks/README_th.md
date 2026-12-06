@@ -47,7 +47,7 @@
 
 | ชุดระบบ (PREFIX) | ระดับ | id | Eva | reT | หมายเหตุ |
 |---|---|---|---|---|---|
-| สายบรรจุขวด PET (`industry/`) | พื้นฐาน | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) | ไม่ได้ | ได้ | MQTT อย่างเดียว เริ่มที่นี่ (ตัวกรองบอร์ด Eva ไม่แสดงตัวนี้ ใช้ Dev Kit หรือ reTerminal) |
+| สายบรรจุขวด PET (`industry/`) | พื้นฐาน | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) | ตัวกรองบอร์ด Eva ไม่แสดงตัวนี้ ใช้ Dev Kit หรือ reTerminal | ได้ | MQTT อย่างเดียว เริ่มที่นี่ |
 | | กลาง | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | ไม่ได้ | ได้ (มีปัญหา) | ไม่ส่งอะไรเลยจนกว่าทุก topic จะมาครบ (รวม `industry/ai/last`) |
 | | ขั้นสูง | [`hmi-industry-scene-pro`](https://ide.bentoedge.com/?example=hmi-industry-scene-pro) | ไม่ได้ | ได้ | Modbus, จอห้องควบคุม ISA-101 |
 | | reTerminal | [`hmi-industry-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal) | เฉพาะ reTerminal | ได้ | Modbus, จอ 3 ระดับ เต็มจอ 853x480 |
