@@ -124,10 +124,10 @@
 - **โค้ชทำให้ดู (ถ้ารอนาน ให้ดูภาพขั้นตอนในสไลด์แล้วไปกิจกรรมถัดไปได้ ไม่ต้องรอให้จับคู่เสร็จ):**
   1. ต่อ reTerminal เข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก ที่ **Welcome** กด **›** ข้างแถวการ์ด คลิกการ์ด **BENTO RPi (reTerminal)** แล้วเปิด [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) ด้วย **Open in Python**
   2. กด **Connect** (ขวาบน) IDE ขึ้นการ์ด **Program your BENTO RPi** พร้อม PIN 6 หลัก หมดอายุใน 2 นาที
-  3. ที่ reTerminal ไป **Settings › BENTO IDE** พิมพ์ PIN IDE ถาม **Is this your board?** กด **Yes**
+  3. ที่ reTerminal ไป **Settings › BENTO IDE** พิมพ์ PIN 6 หลักของ IDE แล้วใส่รหัส BENTO PIN 4 หลักของเครื่องที่ reTerminal ถาม (รหัสประจำเครื่อง โค้ชเป็นผู้แจ้ง) IDE ถาม **Is this your board?** กด **Yes**
   4. กด **Program to Device**
 - **ผ่านเมื่อ:** บอกได้ว่าขั้นไหนต่างจากส่งลง Eva (การ์ดบอร์ด กับ PIN) ไม่ต้องรอให้จับคู่เสร็จ
-- **ติดขัด:** reTerminal ถาม **ใส่ PIN ของ BENTO** อีกช่อง ให้เรียกโค้ช
+- **ติดขัด:** หลังพิมพ์ PIN 6 หลักของ IDE แล้ว reTerminal จะถามรหัส BENTO PIN 4 หลักของเครื่อง (รหัสประจำเครื่อง โค้ชเป็นผู้แจ้ง) ใส่แล้วจึงขึ้นการ์ด Is this your board?
 
 ### กิจกรรม 4 ภารกิจของ Scene: อ่านการ์ด ต่อ Emulator แล้วเริ่มภารกิจบ้านโซลาร์ (หลังพัก 2:10)
 - **เป้า:** อ่านการ์ดภารกิจ แยกผลสามแบบ และรู้ว่าตัวเลขบนจอมาจากจริงหรือจำลอง
