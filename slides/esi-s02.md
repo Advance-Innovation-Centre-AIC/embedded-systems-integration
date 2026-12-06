@@ -635,6 +635,22 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ---
 
+## กิจกรรม 2 (ภาพ 1/2) ค้นบ่อปลาใน Examples แล้วเปิดเป็นโค้ด Python
+
+<div class="duo"><figure><img src="img/course/eva-fish-1-card.webp" alt="① กด Examples พิมพ์ Fish Pond คลิกการ์ด Smart HMI: บ่อปลาอัจฉริยะ" style="max-height:300px"><figcaption>① กด Examples พิมพ์ Fish Pond คลิกการ์ด Smart HMI: บ่อปลาอัจฉริยะ</figcaption></figure><figure><img src="img/course/eva-fish-2-open.webp" alt="② แท็บ Screen คือภาพออกแบบของจอ (ไม่ใช่ภาพถ่ายบอร์ด) กด Open in Python" style="max-height:300px"><figcaption>② แท็บ Screen คือภาพออกแบบของจอ (ไม่ใช่ภาพถ่ายบอร์ด) กด Open in Python</figcaption></figure></div>
+
+<div class="tip">ภาพจาก BENTO IDE ที่ต่อ Eva Kit อยู่ · ไม่เจอการ์ด ให้เปิดจากลิงก์ id ในหน้าถัดไป</div>
+
+---
+
+## กิจกรรม 2 (ภาพ 2/2) ส่งลง Eva แล้วดูผลที่จอบอร์ด
+
+<div class="duo"><figure><img src="img/course/eva-fish-3-code.webp" alt="③ โค้ดขึ้นในตัวแก้โค้ด ป้ายขวาบนเป็น Connected กด Program to Device" style="max-height:300px"><figcaption>③ โค้ดขึ้นในตัวแก้โค้ด ป้ายขวาบนเป็น Connected กด Program to Device</figcaption></figure><figure><img src="img/course/eva-fish-4-running.webp" alt="④ ขึ้น Upload Successful และ Your program is running on the board กด OK" style="max-height:300px"><figcaption>④ ขึ้น Upload Successful และ Your program is running on the board กด OK</figcaption></figure></div>
+
+<div class="tip">ภาพจาก BENTO IDE · ใน TERMINAL ขึ้น Restarted MicroPython to run main.py แล้วหยุดที่ &gt;&gt;&gt; เพราะโปรแกรมนี้ไม่พิมพ์อะไร ผลอยู่ที่จอบอร์ด · ถ้าบอร์ดมีโปรแกรมเดิมอยู่ จะมีหน้าต่างถามแทนที่ กด Replace</div>
+
+---
+
 ## กิจกรรม 2 บ่อปลา: ลูกบิดแทนหัววัดออกซิเจน และกฎสูง-ต่ำเดียวกับถังน้ำคาบ 1 (20 นาที)
 
 <div class="play">
