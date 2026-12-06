@@ -12,7 +12,7 @@
 
 | ชอบลงมือก่อน | ชอบอ่านหลักก่อน | ชอบดูตัวอย่างก่อน |
 |---|---|---|
-| เปิด [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) จากลิงก์ (ค้นใน Examples ยังไม่เจอ) กด Open in Python แล้วกด Run on Emulator | อ่านหน้า "ภาษาสถานะ" ในสไลด์ก่อน แล้วค่อยเริ่มกิจกรรม 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
+| เปิด [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) จากลิงก์ (ใช้กับ Dev Kit หรือ reTerminal ถ้าเลือกบอร์ด Eva ช่องค้นหาจะไม่แสดง) กด Open in Python แล้วกด Run on Emulator | อ่านหน้า "ภาษาสถานะ" ในสไลด์ก่อน แล้วค่อยเริ่มกิจกรรม 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
 
 ติดตรงไหนแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย
 <!-- /glance -->
@@ -71,7 +71,7 @@
 
 ### 4.0 ตารางสายอุตสาหกรรม: ภารกิจ Modbus และตัวอย่างระดับกลาง
 
-ตอนนี้ค้นใน **Examples** ยังไม่เจอ `hmi-machine-control-scene-mid`, `hmi-industry-scene-basic`, `modbus-tank-pump` และ `modbus-register-browser` ให้เปิดจากลิงก์ในตาราง ต้องเปิดตัวอย่างจากลิงก์หรือกด **Open in Python** เสมอ ถ้าวางโค้ดลงช่องแก้โค้ดตรง ๆ แล้วกด Run on Emulator จะขึ้น `KeyError: picture 'mci_d0'`
+ตัวอย่าง Modbus (`modbus-tank-pump`, `modbus-register-browser`, `hmi-industry-scene-basic`) และ `hmi-machine-control-scene-mid` ใช้กับ Dev Kit หรือ reTerminal ถ้าเลือกบอร์ด Eva (Eval Kit) ช่องค้นหาจะไม่แสดง ให้เลือกบอร์ด Dev Kit ในตัวกรองบอร์ดก่อน หรือเปิดด้วยลิงก์ในตาราง `modbus-tank-pump` รันบน Dev Kit หรือ reTerminal เท่านั้น บน Eva จะขึ้น "ui: create failed" เพราะหน่วยความจำภาพไม่พอ ต้องเปิดตัวอย่างจากลิงก์หรือกด **Open in Python** เสมอ ถ้าวางโค้ดลงช่องแก้โค้ดตรง ๆ แล้วกด Run on Emulator จะขึ้น `KeyError: picture 'mci_d0'`
 
 | สาย | ตัวอย่างระดับกลางบน reTerminal | ภารกิจที่แนะนำ (id ในไฟล์ระบบ และความหมาย ส่วนชื่อบนจอดูในแท็บภารกิจ) | Modbus (กิจกรรม 2) | อย่าใช้ทำกิจกรรม และตัวที่ใช้แทน |
 |---|---|---|---|---|

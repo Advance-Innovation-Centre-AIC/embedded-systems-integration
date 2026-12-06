@@ -187,7 +187,7 @@ Embedded Systems Integration · คาบ 10 / 15
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอ hmi-machine-control-scene-mid เครื่องอัด PR-1"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> กด <b>Open in Python</b> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็รันได้ (ป้าย SIM)</figcaption></figure>
+<figure><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอ hmi-machine-control-scene-mid เครื่องอัด PR-1"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> กด <b>Open in Python</b> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็รันได้ (ป้าย SIM) · ใช้กับ Dev Kit หรือ reTerminal ถ้าเลือกบอร์ด Eva ช่องค้นหาจะไม่แสดง ให้เปิดด้วยลิงก์</figcaption></figure>
 <figure><svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" role="img" aria-label="ภาษาสถานะ สี่ระดับ" style="background:#fff;border-radius:8px;border:1px solid #cfd8dc;width:100%;max-height:300px">
 <text x="240" y="40" font-size="24" font-weight="700" fill="#263238" text-anchor="middle">ภาษาสถานะ</text>
 <rect x="40" y="64" width="150" height="42" rx="21" fill="#2e7d32"/><text x="115" y="93" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">ปกติ</text><text x="210" y="92" font-size="18" fill="#37474f">ติดนิ่ง</text>
@@ -438,7 +438,7 @@ msg = {"board": CLIENT, "n": L["n"],
 <div>
 <p><b>ก่อนเริ่ม</b> BENTO IDE เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> อยู่ (ที่ <b>Welcome</b> ตามคาบ 8) · ต้องเปิดตัวอย่างจากลิงก์หรือกด <b>Open in Python</b> เสมอ ถ้าวางโค้ดลงช่องแก้โค้ดตรง ๆ แล้วกด Run on Emulator จะขึ้น <code>KeyError: picture 'mci_d0'</code></p>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> (ค้นใน <b>Examples</b> ยังไม่เจอตัวนี้ ใช้ลิงก์เท่านั้น)<br>กด <b>Open in Python</b><br>กด <b>Run on Emulator</b></span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> (ตัวนี้ใช้กับ Dev Kit หรือ reTerminal ถ้าเลือกบอร์ด Eva ช่องค้นหาจะไม่แสดง ให้เลือกบอร์ด Dev Kit ในตัวกรองบอร์ดก่อน หรือเปิดด้วยลิงก์)<br>กด <b>Open in Python</b><br>กด <b>Run on Emulator</b></span></li>
 <li><span>หาคำบอกสถานะบนจอทุกคำ (มุมบน การ์ดน้ำมัน การ์ด PLC ปุ่มแถวล่าง) จดว่าแต่ละคำใช้สีอะไร</span></li>
 <li><span>ถ้าคนตาบอดสีดูจอนี้ ยังอ่านสถานะออกไหม</span></li>
 </ol>
@@ -573,7 +573,7 @@ def send():
 </div>
 </div>
 
-<div class="credit"><a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a> (ค้นใน Examples ยังไม่เจอ เปิดจากลิงก์) · คู่มือฯ ตอนที่ 21 ขั้น 21.13 และ 21.25</div>
+<div class="credit"><a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a> (ใช้กับ Dev Kit หรือ reTerminal ถ้าเลือกบอร์ด Eva ช่องค้นหาจะไม่แสดง ให้เปิดด้วยลิงก์) · คู่มือฯ ตอนที่ 21 ขั้น 21.13 และ 21.25</div>
 
 ---
 
@@ -689,7 +689,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <figure><img src="img/ex/modbus-tank-pump.webp" alt="จอ modbus-tank-pump สถานีสูบน้ำ ระดับน้ำ 51.8 เปอร์เซ็นต์"><figcaption><a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> (ฟาร์มผัก)</figcaption></figure>
 <figure><img src="img/ex/modbus-register-browser.webp" alt="จอ modbus-register-browser ตารางรีจิสเตอร์ทุกแถว"><figcaption><a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> (สายบรรจุขวด PET)</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Emulator · register-browser อ่านอย่างเดียว · tank-pump เขียนเมื่อแตะปุ่ม (ต้องเปิดช่วงรีจิสเตอร์ที่เขียนได้)</div>
+<div class="credit">ภาพจาก BENTO Emulator · register-browser อ่านอย่างเดียว · tank-pump เขียนเมื่อแตะปุ่ม (ต้องเปิดช่วงรีจิสเตอร์ที่เขียนได้)<br>ตัวอย่าง Modbus และ hmi-machine-control-scene-mid ใช้กับ Dev Kit หรือ reTerminal ถ้าเลือกบอร์ด Eva (Eval Kit) ช่องค้นหาจะไม่แสดง ให้เลือกบอร์ด Dev Kit ในตัวกรองบอร์ดก่อน หรือเปิดด้วยลิงก์ · modbus-tank-pump รันบน Dev Kit หรือ reTerminal เท่านั้น บน Eva จะขึ้น "ui: create failed" เพราะหน่วยความจำภาพไม่พอ</div>
 </div>
 <div>
 <ol class="steps">
