@@ -45,13 +45,16 @@
 **กล่องที่ได้:** Eva Kit 1 ตัวและ reTerminal 1 ตัวต่อคน
 
 - [ ] เปิด **BENTO IDE** ที่ `https://ide.bentoedge.com/` ด้วย **Chrome หรือ Edge**
-- [ ] กด **Welcome** (แถบบนสุด) คลิกการ์ด **PSoC Edge Eval Kit** แล้วปิดหน้า Welcome ช่อง **TERMINAL** ด้านล่างต้องขึ้น `Board: PSoC Edge E84 Eval Kit`
-- [ ] ลงเฟิร์มแวร์ใหม่เฉพาะเมื่อโค้ชบอก ขั้นอยู่ในหัวข้อ "ติดขัด?" ท้ายใบงานฉบับเว็บ
+- [ ] กด **Welcome** (แถบบนสุด) แล้วคลิกการ์ด **PSoC Edge Eval Kit** (คือ Eva Kit)
+- [ ] ลงเฟิร์มแวร์ใหม่เฉพาะเมื่อโค้ชบอก ปุ่ม **Flash this board →** อยู่ในหน้า Welcome นี้ ให้ทำก่อนปิดหน้า ขั้นอยู่ในหัวข้อ "ติดขัด?" ท้ายใบงานฉบับเว็บ
+- [ ] กด **×** ปิดหน้า Welcome ช่อง **TERMINAL** ด้านล่างต้องขึ้น `Board: PSoC Edge E84 Eval Kit`
 - [ ] เสียบ Eva Kit ด้วยสาย USB-C ที่ส่งข้อมูลได้ เข้าช่อง KitProg3 ที่โค้ชชี้ จอบอร์ดต้องขึ้นหน้าหลัก "BENTO Make Anything." มีการ์ด **Sensor Dashboard**, **Controls**, **Edge AI** ปัดขวาจะเจอ **Wi-Fi Setting** และ **Playground**
 - [ ] แตะการ์ด **Controls** แตะปุ่ม CAPSENSE ให้วงกลมเปลี่ยนจาก IDLE เป็น ACTIVE แล้วลากนิ้วบนสไลเดอร์ ถ้าไม่ขยับเลย แจ้งโค้ช
-- [ ] ใน IDE กด **Connect** (ขวาบน) เลือกพอร์ต **KitProg3 CMSIS-DAP** ป้ายข้างปุ่มต้องเปลี่ยนเป็น **Connected · PSoC Edge Eval Kit**
-- [ ] หาปุ่ม **Run on Emulator** (เหนือตัวแก้โค้ด หรือกด Ctrl+Enter) ที่รันในแผง **BENTO EMULATOR** ทางขวา และ **Program to Device** (ซ้ายบน) ที่ส่งลงบอร์ดจริง
-- [ ] เสียบไฟ **reTerminal** รอหน้า BENTO ขึ้น ถ้ายังไม่ได้ตั้ง ทำตามหน้าตั้งค่าครั้งแรก (Wi-Fi วันเวลา)
+- [ ] ใน IDE กด **Connect** (ขวาบน)
+- [ ] ในหน้าต่างของ Chrome เลือกพอร์ต **KitProg3 CMSIS-DAP** ป้ายข้างปุ่ม Connect ต้องเปลี่ยนเป็น **Connected · PSoC Edge Eval Kit**
+- [ ] หาปุ่ม **Run on Emulator** (เหนือตัวแก้โค้ด หรือกด Ctrl+Enter) ที่รันในแผง **BENTO EMULATOR** ทางขวา และ **Program to Device** (ซ้ายบน) ที่ส่งลงบอร์ดจริง ปุ่ม Run on Emulator อยู่ในแท็บ **Python**
+- [ ] เสียบไฟ **reTerminal** รอหน้า BENTO ขึ้น
+- [ ] ถ้า reTerminal ยังไม่ได้ตั้ง ทำตามหน้าตั้งค่าครั้งแรก (Wi-Fi วันเวลา)
 - [ ] จดลงสมุด: ชื่อบอร์ดของฉันคือ `eva-<เลขโต๊ะ>` และ `ret-<เลขโต๊ะ>` (ใช้เลขโต๊ะ **ไม่ใช้ชื่อจริงหรือรหัสประจำตัว**)
 
 ### ของบน Eva Kit ที่จะได้เจอในค่ายฝึก (คาบ 2–5)
@@ -74,34 +77,51 @@
 
 ครั้งแรกติดเรื่องสายกับการ Connect เป็นเรื่องปกติ ติดเกิน 5 นาที ดูหัวข้อ "ติดขัด?" ท้ายใบงานฉบับเว็บ แล้วค่อยเรียกโค้ช
 
-**วิธีเปิดตัวอย่างทุกกิจกรรม:** ในแท็บ IDE ที่ Connect บอร์ดไว้ กด **Examples** พิมพ์ id ในช่อง **Search examples...** คลิกการ์ดตัวอย่าง แล้วกด **Open in Python** ลิงก์ id ในใบงานเปิด IDE แท็บใหม่ที่ยังไม่ได้ Connect จึงใช้ดูโค้ดหรือลองบน Emulator เท่านั้น
+**วิธีเปิดตัวอย่างทุกกิจกรรม** (ทำในแท็บ IDE ที่ขวาบนขึ้น **Connected** แล้ว):
+1. กด **Examples**
+2. พิมพ์ id ในช่อง **Search examples...**
+3. คลิกการ์ดตัวอย่าง
+4. กด **Open in Python**
+
+ลิงก์ id ในใบงานเปิด IDE แท็บใหม่ที่ยังไม่ได้ Connect จึงใช้ดูโค้ดหรือลองบน Emulator เท่านั้น คำว่า "ส่งลงบอร์ด" คือกด **Program to Device** ซึ่งอาจถามว่าแทนที่โปรแกรมเดิมบนบอร์ดไหม ให้กด **Replace**
 
 ### กิจกรรม 1 อุ่นเครื่อง: ไฟดวงแรกบนบอร์ดของฉัน
 - **เป้า:** ส่งโปรแกรมลงบอร์ดจริงได้เอง และรู้ว่าข้อความจาก `print` ไปขึ้นที่ไหน
 - **ทำ:**
-  1. เปิด [`blink-led`](https://ide.bentoedge.com/?example=blink-led) กด **Run on Emulator** ดูไฟ **RGB** ในแผง **Virtual Hardware Console** ใต้จอจำลอง ไฟสลับ 10 ครั้งแล้วจบที่ไฟดับ
-  2. กด **Program to Device** (ถ้าถามว่าแทนที่โปรแกรมเดิมไหม กด Replace) ดูไฟบนบอร์ดจริงที่ติดสีน้ำเงิน
-  3. แก้บรรทัด 12 `time.sleep(0.5)` เป็น `time.sleep(0.1)`
-  4. แก้บรรทัด 10 `for i in range(10):` เป็น `for i in range(50):` เรียกโค้ชมาดู แล้วกด Program to Device อีกครั้ง
-  5. เปิด [`aiot-s01-01-first-line`](https://ide.bentoedge.com/?example=aiot-s01-01-first-line) แตะการ์ด **Playground** บนจอบอร์ดก่อน แล้วกด Program to Device
-  6. หาข้อความในสามที่: ป้ายบนจอบอร์ด ลิ้นชัก Console (แตะปุ่ม **Console** สีเขียวมุมขวาล่างของจอบอร์ด) และช่อง **TERMINAL** ใต้ตัวแก้โค้ดของ BENTO IDE
+  1. เปิด [`blink-led`](https://ide.bentoedge.com/?example=blink-led)
+  2. กด **Run on Emulator**
+  3. ดูไฟ **RGB** ในแผง **Virtual Hardware Console** ใต้จอจำลอง (ไม่ขึ้นเอง กด **HW**) ไฟสลับ 10 ครั้งแล้วจบที่ไฟดับ
+  4. กด **Program to Device** (ถ้าถามว่าแทนที่โปรแกรมเดิมบนบอร์ดไหม กด **Replace**) รอจนแถบความคืบหน้าจบ
+  5. ดูไฟบนบอร์ดจริงที่ติดสีน้ำเงิน
+  6. แก้บรรทัด 12 `time.sleep(0.5)` เป็น `time.sleep(0.1)`
+  7. แก้บรรทัด 10 `for i in range(10):` เป็น `for i in range(50):`
+  8. เรียกโค้ชมาดู แล้วกด **Program to Device** อีกครั้ง
+  9. เปิด [`aiot-s01-01-first-line`](https://ide.bentoedge.com/?example=aiot-s01-01-first-line)
+  10. แตะการ์ด **Playground** บนจอบอร์ด
+  11. กด **Program to Device**
+  12. หาข้อความในสามที่: ป้ายบนจอบอร์ด ลิ้นชัก Console (แตะปุ่ม **Console** สีเขียวมุมขวาล่างของจอบอร์ด) และช่อง **TERMINAL** ใต้ตัวแก้โค้ดของ BENTO IDE
 - **ผ่านเมื่อ:** โค้ชเห็นไฟบนบอร์ดกะพริบเร็วตามที่แก้ และชี้ได้ว่าข้อความขึ้นที่ไหนบ้างในสามที่นี้
-- **ติดขัด:** จอดำหรือเงียบ แปลว่ายังไม่ได้อยู่หน้า Playground แตะการ์ด Playground ก่อน แล้วส่งใหม่
+- **ติดขัด:** จอดำหรือเงียบ แปลว่ายังไม่ได้อยู่หน้า Playground แตะการ์ด Playground ก่อน แล้วส่งใหม่ ปุ่ม Program to Device สีเทา แปลว่ายังไม่ Connect
 
 ### กิจกรรม 2 จอบรรยากาศ: Ambient บน BENTO Emulator และบนบอร์ด
 - **เป้า:** เห็นว่าโปรแกรมชุดเดียวกันรันได้ทั้งใน BENTO Emulator และบนบอร์ดจริง และรู้จักหัวโปรแกรม 5 บรรทัดของ Smart HMI
 - **ทำ:**
-  1. เปิด [`hmi-ambient-evening`](https://ide.bentoedge.com/?example=hmi-ambient-evening) (ชอบภาพอื่น ใช้ [`hmi-ambient-neon`](https://ide.bentoedge.com/?example=hmi-ambient-neon) หรือ [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune) ได้) บรรทัด 1 `SCENE_IP = ""` ปล่อยว่างไว้
-  2. กด **Run on Emulator** แตะไอคอนโคมไฟบนจอจำลอง
-  3. กด **Program to Device** แตะโคมไฟบนจอจริง ดูไฟ LED บนบอร์ด
-  4. แก้ประโยคไทยในแถวใดแถวหนึ่งของ `LINES` (บรรทัด 63–65) เป็นประโยคของตัวเอง แล้วกด Program to Device อีกครั้ง
-  5. หมุนลูกบิดเลือกคำบรรยาย
+  1. เปิด [`hmi-ambient-evening`](https://ide.bentoedge.com/?example=hmi-ambient-evening) (ชอบภาพอื่น ใช้ [`hmi-ambient-neon`](https://ide.bentoedge.com/?example=hmi-ambient-neon) หรือ [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune) ได้)
+  2. อ่านบรรทัด 1 `SCENE_IP = ""` ปล่อยว่างไว้
+  3. กด **Run on Emulator**
+  4. แตะไอคอนโคมไฟบนจอจำลอง
+  5. กด **Program to Device** (ถามว่าแทนที่ กด **Replace**) รอจนจอ Eva ขึ้นภาพ
+  6. แตะโคมไฟบนจอ Eva
+  7. ดูไฟ LED ดวงจริงบนบอร์ด
+  8. แก้ประโยคไทยในแถวใดแถวหนึ่งของ `LINES` (บรรทัด 63–65) เป็นประโยคของตัวเอง
+  9. กด **Program to Device** อีกครั้ง
+  10. หมุนลูกบิดบนบอร์ดจนประโยคนั้นขึ้นจอ
 - **ผ่านเมื่อ:** บนจอ Eva Kit เห็นภาพเต็มจอ แตะโคมไฟแล้ว LED บนบอร์ดเปิด/ปิดตาม และประโยคที่แก้ขึ้นจอเมื่อหมุนลูกบิด
 - **ติดขัด:** หาประโยคไม่เจอ ประโยคอยู่ในทูเพิล `LINES` ทุกแถวมีสองภาษา
 
 ### กิจกรรม 3 Smart HMI ตัวแรก: หน้างานจำลองในโหมด SIM
 - **เป้า:** รัน Smart HMI ของหน้างานจริงหนึ่งที่บน Eva Kit และอ่านป้ายสถานะลิงก์ได้
-- **ทำ:** เปิดตัวอย่าง 1 แถวตามสายงานที่สนใจ ทุกแถวรันบน Eva Kit ได้
+- **ทำ:** เปิดตัวอย่าง 1 แถวตามสายงานที่สนใจ (ด้วย **Examples** → **Open in Python**) ทุกแถวรันบน Eva Kit ได้
 
   | สายงาน | id ใน Explorer |
   |---|---|
@@ -111,20 +131,26 @@
   | อาคาร, พลังงาน และเมือง | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic), [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic), [`hmi-city-ops-scene-basic`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic) |
   | คีออสก์, คลังสินค้า และความปลอดภัย | [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic), [`hmi-logistics-scene-basic`](https://ide.bentoedge.com/?example=hmi-logistics-scene-basic), [`hmi-security-scene-basic`](https://ide.bentoedge.com/?example=hmi-security-scene-basic) |
 
-  1. กด **Run on Emulator** ดูป้าย **SIM สีเหลือง** มุมล่างซ้ายของจอจำลอง และค่าจำลองที่ขยับ
-  2. หาบรรทัด `CLIENT = "..."` ใต้บรรทัด `# ===== ตั้งค่า =====` (ราวบรรทัด 57–67) แก้ให้ลงท้ายด้วยเลขโต๊ะของตัวเอง เช่น `"bento-care-basic-07"`
-  3. กด **Program to Device**
-  4. จด 3 อย่างที่จอนี้ให้คนหน้างานเห็น และ 1 ปุ่มที่คนหน้างานกดได้
+  1. กด **Run on Emulator**
+  2. ดูป้าย **SIM สีเหลือง** มุมล่างซ้ายของจอจำลอง และค่าจำลองที่ขยับ
+  3. หาบรรทัด `CLIENT = "..."` ใต้บรรทัด `# ===== ตั้งค่า =====` (ราวบรรทัด 60–72 ตามแถว)
+  4. แก้ให้ลงท้ายด้วยเลขโต๊ะของตัวเอง เช่น `"bento-care-basic-07"`
+  5. กด **Program to Device** (ถามว่าแทนที่ กด **Replace**) รอจนจอ Eva ขึ้นหน้างานของแถวที่เลือก ป้าย SIM อยู่มุมล่างซ้าย
+  6. จด 3 อย่างที่จอนี้ให้คนหน้างานเห็น
+  7. จด 1 ปุ่มที่คนหน้างานกดได้
 - **ผ่านเมื่อ:** จอ Eva Kit รันแถวที่เลือกพร้อมป้าย SIM แถวบ่อปลาหมุนลูกบิดแล้วเครื่องตีน้ำเปิด/ปิดตามเกณฑ์ที่แก้ และตอบโค้ชได้ว่า "ถ้าใส่ SCENE_IP แล้ว จอนี้จะไปฟังข้อมูลจากใคร"
 - **ติดขัด:** ป้ายขึ้น SIM ถูกต้องแล้วสำหรับวันนี้ เรายังไม่ต่อ Scene ต่อจริงในคาบ 9
 
 ### กิจกรรม 4 รู้จักอุปกรณ์ภาคสนามของฉัน: ทุกเซนเซอร์ในคำสั่งเดียว
 - **เป้า:** รู้ว่า Eva Kit วัดอะไรได้บ้าง ก่อนออกแบบงานจริง
 - **ทำ:**
-  1. เปิด [`aiot-s01-12-every-sense-at-once`](https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once) แก้บรรทัด 24 `RUN_MS = 30000` เป็น `RUN_MS = 120000` ให้เดิน 2 นาทีแทน 30 วินาที
-  2. กด **Program to Device** รอค่าชุดแรก (หลังเสียบไฟใหม่อาจรอถึงราว 13 วินาที)
-  3. เอียงบอร์ด แตะแผ่นสัมผัส หมุนลูกบิด แล้วกรอกตารางข้างล่าง
-  4. แก้บรรทัด 25 เป็น `TICK_MS = 1000` ส่งใหม่ แล้วดูว่าตัวนับรอบกระโดดทีละเท่าไร
+  1. เปิด [`aiot-s01-12-every-sense-at-once`](https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once)
+  2. แก้บรรทัด 24 `RUN_MS = 30000` เป็น `RUN_MS = 120000` ให้เดิน 2 นาทีแทน 30 วินาที
+  3. กด **Program to Device** (ถามว่าแทนที่ กด **Replace**)
+  4. รอค่าชุดแรกขึ้นบนจอ Eva (หลังเสียบไฟใหม่อาจรอถึงราว 13 วินาที)
+  5. เอียงบอร์ด แตะแผ่นสัมผัส เลื่อนนิ้วบนแถบ หมุนลูกบิด ทีละอย่าง แล้วกรอกตารางข้างล่าง
+  6. แก้บรรทัด 25 เป็น `TICK_MS = 1000`
+  7. กด **Program to Device** อีกครั้ง แล้วดูว่าตัวนับรอบกระโดดทีละเท่าไร
 
   | ทำอะไรกับบอร์ด | ค่าไหนขยับ | ตัวเลขก่อนและหลัง |
   |---|---|---|
@@ -152,13 +178,29 @@
 
 ### ผสมจริง + จำลอง ขั้น A: Emulator อ่านค่าจำลองของ Scene
 - **เป้า:** เห็นว่าค่าบนจอ Smart HMI ที่ขึ้น LIVE มาจากอุปกรณ์จำลองของ Scene
-- **ทำ:** ทำซ้ำวิธีกิจกรรม 1 ของคาบ 1 กับ Smart HMI ของสายตัวเอง (ตัวอย่างระดับ basic ในตารางสายของคาบ 9) วาง 5 บรรทัดจากแผง **ต่อบอร์ด** ทับหัวไฟล์ กด **Run on Emulator** ป้ายเปลี่ยนเป็น **LIVE** แล้วเปิดแผงข้อความ MQTT ดูคอลัมน์ **ที่มา**
+- **ก่อนเริ่ม:** เปิด Scene ระบบของสายตัวเอง ทำข้อ 1 ของกิจกรรม 1 คาบ 1 (ป้ายใต้แถบบนต้องเป็น **เครื่องนี้เท่านั้น**)
+- **ทำ:**
+  1. ใน Scene แผง **ต่อบอร์ด** (ซ้ายบน) กด **วิธีต่อบอร์ดใหม่**
+  2. เลื่อนแผงลงจนเห็นกล่องโค้ด 5 บรรทัด กดไอคอน **คัดลอก** มุมขวาบนของกล่อง
+  3. ใน IDE เปิด Smart HMI ระดับ basic ของสายตัวเอง (ตารางสายของคาบ 9) ด้วย **Open in Python**
+  4. ลากเลือกบรรทัด 1–5 (ตั้งแต่ `SCENE_IP` ถึง `PLC_PORT`) แล้ววางทับ
+  5. กด **Run on Emulator**
+  6. Chrome ถามขอเข้าถึงอุปกรณ์ในเครือข่าย กด **Allow**
+  7. ป้ายเปลี่ยนจาก SIM เป็น **LIVE**
+  8. ใน Scene เปิดแผง **ข้อความ MQTT** ดูคอลัมน์ **ที่มา**
 - **ผ่านเมื่อ:** ชี้ได้ 1 ค่าบนจอที่มาจาก Scene (จำลอง) และชี้แถวของค่านั้นในแผงข้อความ MQTT ได้
 - **อ่านต่อ:** [ผสมจริง + จำลอง](../../tracks/HYBRID_th.md)
 
 ### สนามของฉัน: เลือกหน้างานและภารกิจของฉัน
 - **เป้า:** รู้ว่ากลุ่มของเราใช้ระบบไหนใน Scene และภารกิจของฉันคืออะไร
-- **ทำ:** เลือกกลุ่มและภารกิจ 1 ข้อจากตาราง แล้วทำขั้น 1 และ 2 รันตัวอย่างของกลุ่มบน BENTO Emulator ที่ต่อ Scene และบน Eva Kit ในโหมด SIM วิธีทำทีละขั้นและตารางกลุ่มอยู่ในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md)
+- **ทำ:**
+  1. เลือกกลุ่มของเราจากตารางในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md)
+  2. ใน Scene เปิดระบบของกลุ่ม แผงล่างขวากดแท็บ **ภารกิจ**
+  3. เลือกภารกิจ 1 ข้อ อ่านชื่อ บรรทัด **เริ่มด้วย …** และหมายเหตุ **ก่อนเริ่ม:**
+  4. ใน IDE เปิดตัวอย่างของกลุ่ม (ตัวอย่างบน Eva Kit ในตาราง) ด้วย **Open in Python**
+  5. ในแผง **OUTLINE** ทางขวาของตัวแก้โค้ด คลิก `on_<id ของภารกิจ>()`
+  6. วาง 5 บรรทัดจากแผง **ต่อบอร์ด** ทับบรรทัด 1–5 แล้วกด **Run on Emulator** (วิธีเดียวกับขั้น A ด้านบน)
+  7. ก่อนส่งลงบอร์ด คืน `SCENE_IP = ""` แล้วกด **Program to Device** ให้ Eva Kit รันโหมด SIM
 - **ผ่านเมื่อ:** ภาพแท็บภารกิจที่เลือก และชื่อฟังก์ชัน `on_<id ของภารกิจ>()` ที่ตอบภารกิจนั้น
 - **ติดขัด:** Emulator ยังขึ้น SIM แปลว่ายังไม่ได้วาง 5 บรรทัดจากแผงต่อบอร์ดของระบบกลุ่ม หรือยังไม่ได้กด Allow ใน Chrome
 
@@ -166,15 +208,17 @@
 - **เพิ่มเติม A จอเดียวกันบน reTerminal:**
   - **ทำ:**
     1. ต่อ reTerminal เข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก (Settings › Wi-Fi)
-    2. ใน IDE กด **Welcome** กดลูกศร **›** ทางขวาของแถวการ์ดจนเห็นการ์ด **BENTO RPi (reTerminal)** แล้วคลิก ก่อนเปิดตัวอย่าง
-    3. กด **Examples** เปิด [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) ด้วย **Open in Python**
-    4. กด **Connect** (ขวาบน) IDE ขึ้นการ์ด **Program your BENTO RPi** พร้อม PIN 6 หลัก หมดอายุใน 2 นาที
-    5. ที่ reTerminal ไปที่ **Settings › BENTO IDE** พิมพ์ PIN นั้นในช่อง **PIN from BENTO IDE**
-    6. IDE ขึ้นการ์ด **Is this your board?** (IDE ภาษาไทยขึ้น ใช่บอร์ดของคุณไหม) กด **Yes**
-    7. กด **Program to Device**
+    2. ใน IDE กด **Welcome**
+    3. กดลูกศร **›** ทางขวาของแถวการ์ดจนเห็นการ์ด **BENTO RPi (reTerminal)** แล้วคลิกการ์ดนั้น (ก่อนเปิดตัวอย่าง)
+    4. กด **Examples** เปิด [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) ด้วย **Open in Python**
+    5. กด **Connect** (ขวาบน) IDE ขึ้นการ์ด **Program your BENTO RPi** พร้อม PIN 6 หลัก หมดอายุใน 2 นาที
+    6. ที่ reTerminal ไปที่ **Settings › BENTO IDE**
+    7. พิมพ์ PIN นั้นในช่อง **PIN from BENTO IDE**
+    8. IDE ขึ้นการ์ด **Is this your board?** (IDE ภาษาไทยขึ้น ใช่บอร์ดของคุณไหม) กด **Yes**
+    9. กด **Program to Device**
   - **ผ่านเมื่อ:** จอ reTerminal ขึ้นแอปพร้อมป้าย SIM และเล่าได้ว่าต่างจากบน Eva อย่างไร
   - **ติดขัด:** reTerminal ถาม **ใส่ PIN ของ BENTO** อีกช่อง ให้เรียกโค้ช
-- **เพิ่มเติม B ถามบอร์ดว่ามีอะไร:** เปิด [`aiot-s01-10-board-knows-itself`](https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself) แล้วกด Program to Device
+- **เพิ่มเติม B ถามบอร์ดว่ามีอะไร:** เปิด [`aiot-s01-10-board-knows-itself`](https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself) (ด้วย **Examples** → **Open in Python**) แล้วกด **Program to Device**
   - **ผ่านเมื่อ:** บอกได้ว่าบอร์ดมี LED กี่ดวง ปุ่มกี่ปุ่ม และ `machine` ของบอร์ดนี้ไม่มีคำสั่งใดที่โค้ดจากอินเทอร์เน็ตชอบเรียก
 
 ## 5. Design Thinking สัปดาห์นี้
