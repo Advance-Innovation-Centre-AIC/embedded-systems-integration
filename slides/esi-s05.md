@@ -184,7 +184,7 @@ Embedded Systems Integration · คาบ 5 / 15
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> ไฟล์นี้ไม่ต่อเน็ต ครั้งแรกที่เปิด IDE จะมีหน้า EULA ให้กดยอมรับก่อน ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อไฟล์ในช่อง Search examples...</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> ไฟล์นี้ไม่ต่อเน็ต ครั้งแรกที่เปิด IDE จะมีหน้า EULA ให้กดยอมรับก่อน</figcaption></figure>
 <figure><img src="img/guide/fnd_pubsub_th.svg" alt="แผนผัง publish และ subscribe ผ่านโบรกเกอร์" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า 6 "broker ส่งต่อตามชื่อ topic" หน้าเดียวพอ แล้วค่อยลงมือ</figcaption></figure>
 <figure><img src="img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอผลลัพธ์ บอกว่าส่ง 10 กลับมาจริง 10"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: บอกว่าส่ง 10 ใบ กลับมาจริง 10 ใบ</figcaption></figure>
 </div>
@@ -465,7 +465,7 @@ Embedded Systems Integration · คาบ 5 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a> (ครั้งแรกที่เปิด IDE จะมีหน้า EULA ให้กดยอมรับก่อน)<br><small>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อ <code>aiot-s12-04-heartbeat-and-alert</code> ในช่อง Search examples... แล้วคลิกการ์ด (หรือเปิดแท็บ <b>Python</b> แล้ววางโค้ดจากไฟล์นี้)</small></span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a> (ครั้งแรกที่เปิด IDE จะมีหน้า EULA ให้กดยอมรับก่อน)</span></li>
 <li><span>กด <b>Open in Python</b></span></li>
 <li><span>กด <b>▶ Run on Emulator</b> (ไฟล์นี้ไม่ต่อเน็ต ไม่ต้องมีบอร์ด)</span></li>
 <li><span>ดูเลข <b>beat</b> เดินตามรอบเวลา แม้ค่าไม่เปลี่ยน</span></li>
@@ -603,7 +603,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div>
 <p><b>ก่อนเริ่ม</b> ใน BENTO IDE กด <b>Connect</b> ต่อ Eva Kit ไว้แล้ว (คาบ 2)</p>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect" target="_blank"><code>aiot-s02-01-wifi-first-connect</code></a><br><small>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อ <code>aiot-s02-01-wifi-first-connect</code> ในช่อง Search examples... แล้วคลิกการ์ด (หรือเปิดแท็บ <b>Python</b> แล้ววางโค้ดจากไฟล์นี้)</small></span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect" target="_blank"><code>aiot-s02-01-wifi-first-connect</code></a></span></li>
 <li><span>กด <b>Open in Python</b></span></li>
 <li><span>บนบอร์ด เปิดการ์ด <b>Wi-Fi Setting</b> แล้วต่อ Wi-Fi ของห้องก่อน (แตะ Scan เลือกวง แตะ Connect พิมพ์รหัส แตะเครื่องหมายถูก)</span></li>
 <li><span>ที่บรรทัด 17 พิมพ์ชื่อวง Wi-Fi ของห้องใน <code>WIFI_SSID</code></span></li>
@@ -646,7 +646,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <div>
 <p><b>ก่อนเริ่ม</b> มีชื่อผู้ใช้ของฉันจากหน้า <code>broker.bentoedge.com/me</code> (เช่น <code>user07</code>) และ IDE กด <b>Connect</b> ต่อ Eva Kit ไว้แล้ว</p>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a><br><small>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อ <code>aiot-s10-01-topic-design</code> ในช่อง Search examples... แล้วคลิกการ์ด (หรือเปิดแท็บ <b>Python</b> แล้ววางโค้ดจากไฟล์นี้)</small></span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a></span></li>
 <li><span>กด <b>Open in Python</b></span></li>
 <li><span>ที่บรรทัด 16 พิมพ์ชื่อผู้ใช้ของฉันใน <code>USERNAME</code> (<code>ROOT = "bento"</code> ตั้งให้แล้ว)</span></li>
 <li><span>กด <b>Program to Device</b></span></li>
@@ -670,7 +670,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a><br><small>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อ <code>aiot-s10-02-payload-shape</code> ในช่อง Search examples... แล้วคลิกการ์ด (หรือเปิดแท็บ <b>Python</b> แล้ววางโค้ดจากไฟล์นี้)</small></span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a></span></li>
 <li><span>กด <b>Open in Python</b></span></li>
 <li><span>ที่บรรทัด 22 พิมพ์ชื่อผู้ใช้ของฉันใน <code>USERNAME</code> (ใช้ตัวอักษรอังกฤษสั้น ๆ)</span></li>
 <li><span>กด <b>Program to Device</b></span></li>
@@ -700,7 +700,7 @@ TLS ให้สองอย่าง: เข้ารหัสทางเด�
 <li><span>ใส่ชื่อผู้ใช้จาก <code>/me</code> และรหัสผ่านบนบัตร</span></li>
 <li><span>กด Connect</span></li>
 <li><span>Subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code> แล้วเปิดตัวรับค้างไว้</span></li>
-<li><span>ใน IDE เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank"><code>aiot-s10-03-connect-and-publish</code></a><br><small>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อ <code>aiot-s10-03-connect-and-publish</code> ในช่อง Search examples... แล้วคลิกการ์ด (หรือเปิดแท็บ <b>Python</b> แล้ววางโค้ดจากไฟล์นี้)</small></span></li>
+<li><span>ใน IDE เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish" target="_blank"><code>aiot-s10-03-connect-and-publish</code></a></span></li>
 <li><span>กด <b>Open in Python</b></span></li>
 <li><span>ที่บรรทัด 18 พิมพ์ชื่อผู้ใช้ใน <code>USERNAME</code></span></li>
 </ol>
@@ -804,7 +804,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 <div>
 <p><b>ก่อนเริ่ม</b> MQTT Explorer ยังต่อ broker ค้างไว้จากกิจกรรม 3 และ IDE กด <b>Connect</b> ต่อ Eva Kit ไว้แล้ว</p>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command" target="_blank"><code>aiot-s10-04-subscribe-command</code></a><br><small>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อ <code>aiot-s10-04-subscribe-command</code> ในช่อง Search examples... แล้วคลิกการ์ด (หรือเปิดแท็บ <b>Python</b> แล้ววางโค้ดจากไฟล์นี้)</small></span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command" target="_blank"><code>aiot-s10-04-subscribe-command</code></a></span></li>
 <li><span>กด <b>Open in Python</b></span></li>
 <li><span>ที่บรรทัด 21 พิมพ์ชื่อผู้ใช้ใน <code>USERNAME</code></span></li>
 <li><span>ที่บรรทัด 22 พิมพ์รหัสผ่านบนบัตรใน <code>PASSWORD</code></span></li>
@@ -854,7 +854,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a><br><small>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ชื่อ <code>aiot-s10-06-sent-is-not-delivered</code> ในช่อง Search examples... แล้วคลิกการ์ด (หรือเปิดแท็บ <b>Python</b> แล้ววางโค้ดจากไฟล์นี้)</small></span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a></span></li>
 <li><span>กด <b>Open in Python</b></span></li>
 <li><span>ที่บรรทัด 21 และ 22 พิมพ์ Wi-Fi ของห้องใน <code>WIFI_SSID</code> และ <code>WIFI_PASS</code></span></li>
 <li><span>ที่บรรทัด 25 พิมพ์ชื่อผู้ใช้ใน <code>USERNAME</code></span></li>

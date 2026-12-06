@@ -293,7 +293,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <div>
 <ol class="steps">
 <li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> ครั้งแรกจะขึ้นกล่องข้อตกลง (EULA) กดยอมรับก่อน ไม่อย่างนั้นใช้ IDE ไม่ได้</span></li>
-<li><span>หน้าต่างตัวอย่างขึ้น กด <b>Open in Python</b><br>ถ้าไม่ขึ้นตัวอย่าง: กด <b>Examples</b> พิมพ์ <code>tiny-tank</code> ในช่อง <b>Search examples...</b> แล้วคลิกการ์ด</span></li>
+<li><span>หน้าต่างตัวอย่างขึ้น กด <b>Open in Python</b></span></li>
 <li><span>ถ้า IDE ให้เลือกบอร์ด (ครั้งแรกในเบราว์เซอร์นี้) คลิกการ์ด <b>PSoC Edge Eval Kit</b> คือ Eva Kit ของเรา</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> โค้ดขึ้นในแท็บ Python บรรทัด 1 คือ <code>SCENE_IP = ""</code></div>

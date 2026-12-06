@@ -67,7 +67,7 @@
 ### กิจกรรม 1 อุ่นเครื่อง: PLC ตัดสินใจเอง
 - **เป้า:** เห็นว่าบอร์ดแค่ตั้งค่าและเฝ้าดู ส่วน PLC เป็นคนตัดสินใจ
 - **ทำ:**
-  0) เปิด [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) กด **Open in Python** (ถ้าไม่ขึ้นตัวอย่าง: กด **Examples** พิมพ์ชื่อ `modbus-tank-pump` ในช่อง **Search examples...** แล้วคลิกการ์ด (หรือเปิดแท็บ **Python** แล้ววางโค้ดจากไฟล์นี้) ครั้งแรกที่เปิด IDE จะมีหน้า EULA ให้กดยอมรับก่อน) ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง **Search boards...** แล้วคลิก **BENTO RPi (reTerminal)** (reTerminal ต้องต่อกับ IDE แล้วเหมือนคาบ 6: กด **Connect** แล้วใส่ PIN)
+  0) เปิด [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) กด **Open in Python** (ครั้งแรกที่เปิด IDE จะมีหน้า EULA ให้กดยอมรับก่อน) ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง **Search boards...** แล้วคลิก **BENTO RPi (reTerminal)** (reTerminal ต้องต่อกับ IDE แล้วเหมือนคาบ 6: กด **Connect** แล้วใส่ PIN)
   1) 1.1 บรรทัด 1 `SCENE_IP = ""` ปล่อยว่างไว้ ไม่ต้องแก้ 1.2 กด **▶ Run on Emulator** ดูจอบน Emulator ก่อน 1.3 เปิดแท็บ **Python** ก่อน (ถ้าอยู่แท็บ Blocks จะขึ้น No code to program) แล้วกด **Program to Device** ลง reTerminal (ถ้า reTerminal มีโปรแกรมภาษา C อยู่ IDE จะถาม Replace และไฟล์ของโปรเจกต์นั้นจะถูกลบ อ่านชื่อโปรเจกต์ก่อนกดยืนยัน) 1.4 ป้ายขวาบนของจอขึ้น "SIM PLC จำลองในไฟล์"
   2) แถว **คำสั่งปั๊ม** ทางขวาต้องขึ้น **เปิด** ถ้าขึ้น ปิด ให้แตะปุ่ม **ปั๊ม เปิด / ปิด** หนึ่งครั้ง
   3) 3.1 แตะ **-** ข้างเลขระดับที่ตั้งจนต่ำกว่าระดับน้ำ ดูปั๊มหยุด 3.2 แตะ **+** จนสูงกว่าระดับน้ำ 5 % ขึ้นไป แล้วรอ
@@ -94,7 +94,7 @@
 
   2) เดาก่อนรัน: ระดับตั้ง 75 % ส่งไป PLC เป็นค่าดิบเท่าไร (ดู `write()` บรรทัด `value = int(round(value / scale))`)
   3) 3.1 กลับไปที่ไฟล์ `modbus-tank-pump` ในตัวแก้โค้ด (ถ้าปิดไปแล้ว เปิดใหม่และกด **Open in Python**) 3.2 บรรทัด 69 `LEVEL_STEP = 5` แก้เป็น `LEVEL_STEP = 10` 3.3 กด **Program to Device** อีกครั้ง 3.4 แตะ **+** และ **-** บนจอ reTerminal ดูว่าระดับที่ตั้งขยับทีละ 10 %
-  4) 4.1 เปิด [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) กด **Open in Python** (ถ้าไม่ขึ้นตัวอย่าง: กด **Examples** พิมพ์ชื่อ `modbus-motor-faceplate` ในช่อง **Search examples...** แล้วคลิกการ์ด (หรือเปิดแท็บ **Python** แล้ววางโค้ดจากไฟล์นี้)) 4.2 กด **▶ Run on Emulator** 4.3 ใน `REGISTERS` ดูว่า `current` อยู่ตารางไหน 4.4 ตอบว่าค่าดิบ 74 คือกี่แอมแปร์
+  4) 4.1 เปิด [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) กด **Open in Python** 4.2 กด **▶ Run on Emulator** 4.3 ใน `REGISTERS` ดูว่า `current` อยู่ตารางไหน 4.4 ตอบว่าค่าดิบ 74 คือกี่แอมแปร์
 - **ผ่านเมื่อ:** ตารางถูกใน 3 แถวที่โค้ชสุ่มตรวจ แตะ + − บน reTerminal แล้วระดับตั้งขยับทีละ 10 % และตอบได้ว่าค่าดิบ 74 คือกี่แอมแปร์ เพราะอะไร
 - **ติดขัด:** แยกสี่ชนิดไม่ออก ให้นึกถึงของในตู้ควบคุม Coil คือสวิตช์ที่โยกได้ Discrete คือไฟแสดงที่ดูได้อย่างเดียว Input คือหน้าปัดที่อ่านได้อย่างเดียว Holding คือปุ่มหมุนตั้งค่าที่ทั้งอ่านและหมุนได้
 

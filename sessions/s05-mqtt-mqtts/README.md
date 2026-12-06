@@ -85,7 +85,7 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 - **เป้า:** บอร์ดได้ IP จาก Wi-Fi ของห้อง และรู้ว่า `wifi.connect()` บล็อกจอได้นาน
 - **ทำ:**
   1) ก่อนเริ่ม: ใน BENTO IDE กด **Connect** ต่อ Eva Kit ไว้แล้ว (เปิด IDE ครั้งแรกจะมีหน้า EULA ให้กดยอมรับก่อนจึงใช้งานได้)
-  2) เปิดลิงก์ [`aiot-s02-01-wifi-first-connect`](https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect) (ถ้าไม่ขึ้นตัวอย่าง: กด **Examples** พิมพ์ชื่อ `aiot-s02-01-wifi-first-connect` ในช่อง Search examples... แล้วคลิกการ์ด (หรือเปิดแท็บ **Python** แล้ววางโค้ดจากไฟล์นี้))
+  2) เปิดลิงก์ [`aiot-s02-01-wifi-first-connect`](https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect)
   3) กด **Open in Python**
   4) แก้บรรทัด 17 `WIFI_SSID` เป็นชื่อวง Wi-Fi ของห้อง
   5) แก้บรรทัด 18 `WIFI_PASS` เป็นรหัสของห้อง
@@ -100,7 +100,7 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 ### กิจกรรม 2 ตั้งชื่อก่อนส่ง: topic และ payload
 - **เป้า:** ออกแบบที่อยู่และรูปแบบของข้อความก่อนเขียนโค้ดส่ง
 - **ทำ:**
-  1) เปิดลิงก์ [`aiot-s10-01-topic-design`](https://ide.bentoedge.com/?example=aiot-s10-01-topic-design) (ถ้าไม่ขึ้นตัวอย่าง: กด **Examples** พิมพ์ชื่อ `aiot-s10-01-topic-design` ในช่อง Search examples... แล้วคลิกการ์ด (หรือเปิดแท็บ **Python** แล้ววางโค้ดจากไฟล์นี้))
+  1) เปิดลิงก์ [`aiot-s10-01-topic-design`](https://ide.bentoedge.com/?example=aiot-s10-01-topic-design)
   2) กด **Open in Python**
   3) แก้บรรทัด 16 `USERNAME` เป็น `<ชื่อผู้ใช้>` จาก `/me` (พิมพ์เล็กทั้งหมด) ไฟล์ตั้ง `ROOT = "bento"` (บรรทัด 17) ให้แล้ว ทุก topic จึงขึ้นต้นด้วย bento/<ชื่อผู้ใช้>/
   4) กด **Program to Device**
@@ -130,7 +130,7 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
      ```
      XDG_CONFIG_HOME=~/.config/bento-class mosquitto_sub -t "bento/<ชื่อผู้ใช้>/#" -v
      ```
-  2) เปิดลิงก์ [`aiot-s10-03-connect-and-publish`](https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish) (ถ้าไม่ขึ้นตัวอย่าง: กด **Examples** พิมพ์ชื่อ `aiot-s10-03-connect-and-publish` ในช่อง Search examples... แล้วคลิกการ์ด (หรือเปิดแท็บ **Python** แล้ววางโค้ดจากไฟล์นี้))
+  2) เปิดลิงก์ [`aiot-s10-03-connect-and-publish`](https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish)
   3) กด **Open in Python**
   4) แก้บรรทัด 18 `USERNAME` เป็น `<ชื่อผู้ใช้>` (จาก `/me` พิมพ์เล็กทั้งหมด)
   5) แก้บรรทัด 19 `PASSWORD` เป็นรหัสผ่านบนบัตร (ลืมรหัส: กด **ขอรหัสผ่าน MQTT ใหม่** ที่หน้า `/me` รหัสเดิมใช้ไม่ได้ทันที)
