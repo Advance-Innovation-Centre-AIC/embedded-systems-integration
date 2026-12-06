@@ -193,7 +193,7 @@
     | หมุนลูกบิดจากสุดซ้ายไปสุดขวา | | |
 
   - **ผ่านเมื่อ:** ตารางครบทุกแถวด้วยเลขจริงจากบอร์ด **ติดขัด:** จอขึ้น "จบแล้ว" ก่อนกรอกเสร็จ กด Program to Device อีกครั้ง · อยากดูมุมเอียงบนหน้าปัด เปิด [`dash-tilt-angle`](https://ide.bentoedge.com/?example=dash-tilt-angle)
-- **เพิ่มเติม 9 อ่านค่าลูกบิดครั้งเดียว (ถ้าบอร์ดพร้อม):** เปิดด้วยลิงก์ [`potentiometer-read`](https://ide.bentoedge.com/?example=potentiometer-read) (ค้นใน Examples อาจไม่เจอ) กด **Program to Device** ถ้าช่อง TERMINAL ไม่ขึ้นเลข ดูที่จอบอร์ด
+- **เพิ่มเติม 9 ลูกบิดเลือกสี (ถ้าบอร์ดพร้อม):** เปิด [`ui-potentiometer-rgb`](https://ide.bentoedge.com/?example=ui-potentiometer-rgb) แล้วกด **Program to Device** หมุนลูกบิดแล้วดูสีบนจอเปลี่ยน บอร์ดยังไม่พร้อม กด **Run on Emulator** แล้วหมุนลูกบิดในแผง **HW**
 - **เพิ่มเติม 2 ถามบอร์ดว่ามีอะไร:** เปิด [`aiot-s01-10-board-knows-itself`](https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself) (ด้วย **Examples** → **Open in Python**) แล้วกด **Program to Device**
   - **ผ่านเมื่อ:** บอกได้ว่าบอร์ดมี LED กี่ดวง ปุ่มกี่ปุ่ม และ `machine` ของบอร์ดนี้ไม่มีคำสั่งใดที่โค้ดจากอินเทอร์เน็ตชอบเรียก
 - **เพิ่มเติม 3 และ 4 เช็กเครื่องมืออีกรอบ 10 นาที:** ส่งไฟกะพริบลงบอร์ด (3) แล้วหาข้อความที่ขึ้นในสามที่ (4)

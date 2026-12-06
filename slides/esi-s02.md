@@ -874,7 +874,7 @@ Embedded Systems Integration · คาบ 2 / 15
 <div>
 <div class="quest"><b class="lv">เพิ่มเติม 2</b> ถามบอร์ดว่ามีอะไร · ส่ง <a href="https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself" target="_blank"><code>aiot-s01-10-board-knows-itself</code></a> ลงบอร์ด<br><b>ควรเห็น:</b> บอกได้ว่า LED กี่ดวง ปุ่มกี่ปุ่ม และ <code>machine</code> ของบอร์ดนี้ไม่มีคำสั่งไหนที่โค้ดจากเน็ตชอบเรียก</div>
 <div class="quest"><b class="lv">เพิ่มเติม 1</b> ทุกเซนเซอร์ในคำสั่งเดียว (หน้าถัดไป) · เอียงบอร์ดดูมุมบนหน้าปัดได้ด้วย <a href="https://ide.bentoedge.com/?example=dash-tilt-angle" target="_blank"><code>dash-tilt-angle</code></a></div>
-<div class="quest"><b class="lv">เพิ่มเติม 9</b> อ่านค่าลูกบิดครั้งเดียว (ถ้าบอร์ดพร้อม) · <a href="https://ide.bentoedge.com/?example=potentiometer-read" target="_blank"><code>potentiometer-read</code></a> ค้นใน Examples อาจไม่เจอ เปิดด้วยลิงก์ · ถ้าช่อง TERMINAL ไม่ขึ้นเลข ดูที่จอบอร์ด</div>
+<div class="quest"><b class="lv">เพิ่มเติม 9</b> ลูกบิดเลือกสี (ถ้าบอร์ดพร้อม) · <a href="https://ide.bentoedge.com/?example=ui-potentiometer-rgb" target="_blank"><code>ui-potentiometer-rgb</code></a> หมุนลูกบิดแล้วดูสีบนจอเปลี่ยน · บอร์ดยังไม่พร้อม กด Run on Emulator แล้วหมุนลูกบิดในแผง HW</div>
 </div>
 </div>
 
