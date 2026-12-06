@@ -163,11 +163,15 @@ Embedded Systems Integration · คาบ 9 / 15
 
 ## วันนี้เราจะได้อะไร
 
-<div class="trio anim-in">
-<figure><img src="img/guide/m_tiny_06_run_a_fault_th_dark.webp" alt="BENTO Scene ระบบถังน้ำเล็ก เหตุปั๊มค้างกำลังทำงาน ปุ่มเหตุเป็นสีแดง"><figcaption style="font-size:.74em"><b>กิจกรรม 1–2</b> เปิดหน้างานของสายตัวเอง เล่นเหตุขัดข้องแล้วรีเซ็ต</figcaption></figure>
-<figure><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจของ Scene ขึ้นว่าผ่านครบทุกข้อ"><figcaption style="font-size:.74em"><b>กิจกรรม 3</b> อ่านโจทย์ของกรรมการ: ภารกิจที่ Scene ตรวจให้</figcaption></figure>
-<figure><img src="img/guide/rb_reterminal_local_08.webp" alt="จอ reTerminal ขึ้นป้าย LIVE BENTO Scene"><figcaption style="font-size:.74em"><b>กิจกรรม 4 + งานรวม</b> reTerminal จับคู่กับ Scene แล้วขึ้น LIVE</figcaption></figure>
-</div>
+| ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
+|---|---|---|
+| <img src="img/guide/m_tiny_06_run_a_fault_th_dark.webp" alt="Scene ถังน้ำเล็ก เหตุปั๊มค้างทำงาน ปุ่มเหตุสีแดง" style="height:38px;filter:none"> | **โค้ชสาธิต เล่นเหตุปั๊มค้างบนถังน้ำเล็ก** · `tiny-tank` · ภารกิจ `first_fill` | ช่างเฝ้าถังน้ำเห็นว่าปั๊มไม่เดินก่อนน้ำหมด |
+| <img src="img/ex/hmi-industry-scene-basic.webp" alt="จอสายบรรจุขวดของ hmi-industry-scene-basic" style="height:38px;filter:none"> | **กิจกรรม 1 เปิดหน้างานของสายฉัน** · เช่น `hmi-industry-scene-basic` | ผู้คุมสายบรรจุขวดดูทั้งสายในหน้าเดียว |
+| <img src="img/guide/m_tiny_05_watch_the_mqtt_log_th_dark.webp" alt="แผงข้อความ MQTT และแผงเหตุขัดข้องของ Scene" style="height:38px;filter:none"> | **กิจกรรม 2 เล่นเหตุขัดข้องแล้วรีเซ็ต** · เหตุของสายตัวเอง | ซ้อมรับมือเครื่องเสียโดยไม่ต้องรอให้เสียจริง |
+| <img src="img/course/s09-mission-air-low-pass.webp" alt="การ์ดภารกิจ air_low ขึ้น Pass every check held" style="height:38px;filter:none"> | **กิจกรรม 3 อ่านภารกิจที่ Scene ตรวจให้** · เช่น `air_low` `med_cabinet` | ใบตรวจรับงาน: ระบบต้องแจ้งเตือนภายในเวลาที่กำหนด |
+| <img src="img/course/s08-pair-join.webp" alt="การ์ดบอร์ดขอเข้าร่วมและปุ่มรับเข้า" style="height:38px;filter:none"> | **กิจกรรม 4 ดูโค้ชจับคู่ reTerminal กับ Scene** (Emulator สำรอง) | ช่างลงทะเบียนจอหน้างาน รับเฉพาะเครื่องที่ผู้ดูแลกดรับเข้า |
+| <img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุของ hmi-elder-care-scene-basic" style="height:38px;filter:none"> | **งานรวม รันจอ `hmi-<ชุด>-scene-basic` ให้ป้ายขึ้น LIVE** · เช่น ภารกิจ `med_cabinet` | จอเคาน์เตอร์พยาบาลเตือนตู้ยาเปิดค้าง |
+| <img src="img/ex/hmi-farm-fish-pond.webp" alt="จอบ่อปลาอัจฉริยะ ค่าออกซิเจนจำลอง" style="height:38px;filter:none"> | **เพิ่มเติม (Eva Kit) เปิดจอบ่อปลา** · `hmi-farm-fish-pond` ไม่ต่อ Scene | ฟาร์มปลาเฝ้าออกซิเจนในน้ำและสั่งเครื่องตีน้ำ |
 
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>+ ถามสด</div>
@@ -180,7 +184,8 @@ Embedded Systems Integration · คาบ 9 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป<br>ท้ายคาบ</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Scene และจอ reTerminal · คู่มือ BENTO Scene · ใบงาน sessions/s09-scene-user/README.md</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (Emulator) และ BENTO Emulator · ทุกขั้นที่ใช้บอร์ดมี Emulator สำรอง · ใบงาน sessions/s09-scene-user/README.md</div>
+
 
 ---
 
@@ -192,7 +197,7 @@ Embedded Systems Integration · คาบ 9 / 15
 <figure><img src="img/guide/rb_reterminal_local_08.webp" alt="จอ reTerminal ขึ้น LIVE"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: จอ reTerminal ขึ้น LIVE (ภาพนี้คือระบบสภาพอากาศ ของคุณเป็นจอของสายตัวเอง)</figcaption></figure>
 </div>
 
-<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
+<div class="tip">หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ที่ 3 บรรทัดสำคัญ ชี้ให้เพื่อนดูได้ว่าแต่ละบรรทัดทำอะไร</div>
 
 <div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
@@ -632,17 +637,17 @@ BROKER_PASS = ""   # ใส่เมื่อต่อ broker.bentoedge.com เ�
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 2">
-<li><span>อ่านรหัส (ใช้ครั้งเดียว ภายใน 10 นาที) กับ IP:พอร์ตบนแผ่น <b>จับคู่บอร์ด</b><br>ที่ช่อง TERMINAL ของ BENTO IDE (ต่อ reTerminal แล้ว ดูหน้า 33) พิมพ์คำสั่งข้างล่าง ใส่รหัสและ IP:พอร์ตจากแผ่น</span></li>
+<li><span>อ่านรหัส (ใช้ครั้งเดียว) กับ IP:พอร์ตบนแผ่น <b>จับคู่บอร์ด</b><br>ที่ช่อง TERMINAL ของ BENTO IDE (ต่อ reTerminal แล้ว ดูหน้า 34) พิมพ์คำสั่งข้างล่าง ใส่รหัสและ IP:พอร์ตจากแผ่น</span></li>
 <li><span>ที่การ์ด <b>บอร์ดขอเข้าร่วม</b> ตรวจ <b>ชื่ออุปกรณ์</b> กับ <b>ที่อยู่ IP</b><br>กด <b>รับเข้า</b> (การ์ดปิดเอง)<br>กด <b>เสร็จ</b> ที่แผ่นรหัส</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ขึ้นหลังพิมพ์ <code>mqtt.pair</code> ที่ TERMINAL ของ reTerminal · การ์ดไม่ขึ้น: ใส่ <code>timeout_ms</code> ผิดชนิดบอร์ด reTerminal ใช้ <code>timeout=120</code></div>
+<div class="see"><b>ควรเห็น</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ขึ้นที่ Scene หลังพิมพ์ <code>mqtt.pair</code> (โค้ชสาธิต ภาพนี้คือภาพสำรอง) · ไม่ขึ้น: reTerminal ใช้ <code>timeout=120</code> ไม่ใช่ <code>timeout_ms</code></div>
 
 ```python
 import mqtt
 mqtt.pair("<รหัส>", "<IP>", <พอร์ตบนแผ่น>, timeout=120)
 ```
 
-<div class="tip">reTerminal ใช้ <code>timeout=120</code> (วินาที) · Eva Kit ใช้ <code>timeout_ms=120000</code> อย่าสลับกัน · กรอบเหลืองบนแผ่นเตือนว่า reTerminal ก่อน 2.3.3 ต้องอัปเดตก่อนจับคู่ (แผ่นขึ้นกรอบนี้ตอน Scene เปิด TLS)</div>
+<div class="tip">reTerminal ใช้ <code>timeout=120</code> · Eva Kit ใช้ <code>timeout_ms=120000</code> · reTerminal ก่อน 2.3.3 อัปเดตก่อนถ้า Scene เปิด TLS · <b>บอร์ดไม่พร้อม</b> โค้ชสาธิตที่ Emulator ด้วย QR</div>
 </div>
 </div>
 
@@ -668,7 +673,7 @@ mqtt.pair("<รหัส>", "<IP>", <พอร์ตบนแผ่น>, timeout
 <figure><img src="img/guide/rb_reterminal_local_09.webp" alt="จอ reTerminal ขึ้น LIVE BENTO Scene และส่งคำเตือนแล้ว"><figcaption>จับคู่แล้ว: ป้าย <b>LIVE</b> ค่ามาจาก Scene และส่งสถานะกลับได้</figcaption></figure>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator และจอ reTerminal · draw_link() และ send() ใน <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a></div>
+<div class="credit">ภาพจาก BENTO Emulator และจอ reTerminal ในคู่มือ (ระบบสภาพอากาศ) · draw_link() บรรทัด 714 และ send() บรรทัด 529 ใน <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a></div>
 
 ---
 
@@ -678,17 +683,16 @@ mqtt.pair("<รหัส>", "<IP>", <พอร์ตบนแผ่น>, timeout
 <div>
 
 ```python
-# link() ใน hmi-industry-scene-basic (ย่อ)
+# hmi-industry-scene-basic บรรทัด 288-294 (ย่อ)
 paired = hasattr(mqtt, "paired") and mqtt.paired()   # ①
 link_id = None if paired else CLIENT
-L["on"] = bool(BROKER) and mqtt.connect(BROKER, BROKER_PORT,
-                                        client_id=link_id)
-# reTerminal 2.3.3: จับคู่ตอน Scene เปิด TLS แล้ว connect() ต่อ TLS ให้เอง
+L["on"] = bool(BROKER) and (mqtt.connect(tls=True) if type(paired) is dict
+    and paired.get("tls_port") else broker_connect(link_id))
 if L["on"]:
     mqtt.subscribe(T_LINE)
     listen()          # ② อ่านก่อน subscribe ถัดไป
 
-def send():           # ส่งสถานะไป Scene
+def send():           # บรรทัด 529-532 (ย่อ)
     if not L["live"]: # ③ จำลองอยู่ ไม่ส่งค่าจำลอง
         return
 ```
@@ -704,6 +708,7 @@ def send():           # ส่งสถานะไป Scene
 </div>
 </div>
 
+
 ---
 
 <!-- _class: sec -->
@@ -714,7 +719,7 @@ def send():           # ส่งสถานะไป Scene
 
 <div class="lead">ทำคนเดียวได้ทุกกิจกรรม ติดเกิน 5 นาทีให้ไล่คำใบ้ทีละขั้นในใบงาน</div>
 
-<div class="flow"><b>กิจกรรม 1<br>เปิดหน้างาน</b><i>→</i><b>กิจกรรม 2<br>ทำให้เสีย</b><i>→</i><b>กิจกรรม 3<br>อ่านภารกิจ</b><i>→</i><b>กิจกรรม 4<br>จับคู่ reTerminal</b><i>→</i><b>งานรวม<br>LIVE</b></div>
+<div class="flow"><b>กิจกรรม 1<br>เปิดหน้างาน</b><i>→</i><b>กิจกรรม 2<br>ทำให้เสีย</b><i>→</i><b>กิจกรรม 3<br>อ่านภารกิจ</b><i>→</i><b>กิจกรรม 4<br>ดูโค้ชจับคู่ reTerminal</b><i>→</i><b>งานรวม<br>รันให้ขึ้น LIVE</b></div>
 
 <div class="budget"><span>ชื่อบอร์ด <b>ret-&lt;เลขโต๊ะ&gt;</b> · <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>ใบงาน <b>sessions/s09-scene-user/</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
@@ -722,19 +727,43 @@ def send():           # ส่งสถานะไป Scene
 
 ## สายของฉัน: วันนี้เปิดระบบไหน รันตัวอย่างไหน
 
-| หน้างาน | สาย · ระบบใน Scene | <span class="dev ret">reTerminal</span> (งานรวม) | <span class="dev eva">Eva Kit</span> (ความสามารถเพิ่มเติม) |
+| หน้างาน | สาย · ระบบใน Scene | <span class="dev ret">reTerminal</span> (งานรวม) | <span class="dev eva">Eva Kit</span> (เพิ่มเติม) |
 |---|---|---|---|
-| <img src="img/guide/w7_30_track_factory.webp" alt="ระบบส่วนเครื่องจักรโรงงานใน Scene" style="height:56px;filter:none"> | โรงงาน `industry/` `machine_control/` | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) · [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) | [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) · [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) |
-| <img src="img/guide/w7_31_track_farm.webp" alt="ระบบฟาร์มผักใน Scene" style="height:56px;filter:none"> | ฟาร์ม `farm/` | [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) | [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) (ไม่ต่อ Scene) |
-| <img src="img/guide/p7_elder-care_done.webp" alt="ระบบบ้านพักผู้สูงอายุใน Scene" style="height:56px;filter:none"> | ดูแลคน `elder/` `healthcare/` `medical_devices/` | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) · [`hmi-healthcare-scene-basic`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic) · [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) |
+| <img src="img/guide/w7_30_track_factory.webp" alt="ระบบส่วนเครื่องจักรโรงงานใน Scene" style="height:56px;filter:none"> | โรงงาน `industry/` `machine_control/` | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) · [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) | [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) · สองตัวซ้ายค้นบน Eva ไม่เจอ ดูใน Emulator เท่านั้น |
+| <img src="img/guide/w7_31_track_farm.webp" alt="ระบบฟาร์มผักใน Scene" style="height:56px;filter:none"> | ฟาร์ม `farm/` | [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) | [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) (ไม่ต่อ Scene) · `hmi-farm-scene-basic` ซ่อนบน Eva ดูใน Emulator เท่านั้น |
+| <img src="img/guide/p7_elder-care_done.webp" alt="ระบบบ้านพักผู้สูงอายุใน Scene" style="height:56px;filter:none"> | ดูแลคน `elder/` `healthcare/` `medical_devices/` | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) · [`hmi-healthcare-scene-basic`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic) · [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) · [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) (`hmi-healthcare-scene-basic` ซ่อนบน Eva) |
 | <img src="img/guide/w7_32_track_home.webp" alt="ระบบบ้านโซลาร์และแบตเตอรี่ใน Scene" style="height:56px;filter:none"> | อาคาร `building/` `energy/` `city/` `environment/` `dc/` | `hmi-<ชุด>-scene-basic` ของระบบนั้น | ตัวเดียวกัน |
 | <img src="img/guide/w7_35_track_shop.webp" alt="ระบบศูนย์กระจายสินค้าใน Scene" style="height:56px;filter:none"> | คลัง/ร้าน `logistics/` `security/` `pos/` `fuelstation/` | `hmi-<ชุด>-scene-basic` ของระบบนั้น | ตัวเดียวกัน |
 
-<div class="no">ไม่ใช้ทำกิจกรรม: <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-mid" target="_blank"><code>hmi-industry-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-weather-scene-basic" target="_blank"><code>hmi-weather-scene-basic</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-pet-scene-basic" target="_blank"><code>hmi-pet-scene-basic</code></a> · ชุดฟาร์มบน Eva Kit · <a href="https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic" target="_blank"><code>hmi-healthcare-scene-basic</code></a> บน Eva Kit</div>
+<div class="no">ไม่ใช้ทำกิจกรรม: [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) (Dev Kit เท่านั้น) · [`hmi-weather-scene-basic`](https://ide.bentoedge.com/?example=hmi-weather-scene-basic) · [`hmi-pet-scene-basic`](https://ide.bentoedge.com/?example=hmi-pet-scene-basic) · ตัวอย่างที่ใช้ Modbus บน Eva Kit (Modbus รันบน reTerminal เท่านั้น)</div>
+
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง: เปิดหน้างานของฉัน
+## ภารกิจของสาย: Scene ตรวจอะไร และหาในโค้ดตรงไหน
+
+<div style="font-size:.78em">
+
+| ตัวอย่าง · ภารกิจ | Scene ตรวจว่าบอร์ดแจ้ง | บรรทัดในโค้ด | ผลจาก Emulator |
+|---|---|---|---|
+| `hmi-industry-scene-basic` · `air_low` | `air_low` ใน 15 วินาที | `on_air_low()` 442–444 | ผ่าน |
+| `hmi-elder-care-scene-basic` · `med_cabinet` | `med_cabinet_open` ใน 2 นาทีในระบบ | `on_med_cabinet()` 619–621 | ผ่าน |
+| `hmi-building-scene-basic` · `server_room_hot` | `srv_temp_high` ใน 2 นาทีในระบบ | 811–812 | ผ่าน |
+| `hmi-energy-scene-basic` · `overvoltage` | `grid_overvoltage` ใน 10 นาทีในระบบ | `on_overvoltage()` 623–625 | ผ่าน |
+| `hmi-city-ops-scene-basic` · `ambulance_route` | `tr.route == 2` ใน 2 นาทีในระบบ | `ROUTE_TH` 110 | ผ่าน |
+| `hmi-logistics-scene-basic` · `man_trap` | `man_trap_FZ2` ใน 5 วินาที | `on_man_trap()` 552–554 | ผ่าน |
+| `hmi-security-scene-basic` · `supervisory` | `sprinkler_valve_closed` ใน 2 นาทีในระบบ | `on_supervisory()` 519–521 | ผ่าน |
+| `hmi-pos-scene-basic` · `fridge_door` | `fridge_door_open` ใน 4 นาทีในระบบ | `alarms()` 393–394 | ผ่าน |
+| ตัวอย่างอื่น (farm, healthcare, medical-devices, machine-control, environment, datacenter, fuel-station) | ดูในแท็บภารกิจของ Scene | ค้นชื่อ alarm ในโค้ด | โค้ชเฉลยบนจอ |
+
+</div>
+
+<p style="margin:.2em 0"><img src="img/course/s09-mission-air-low-pass.webp" alt="การ์ดภารกิจ Compressed air low ขึ้น Pass every check held in 2.2 s และข้อ Within 15 s the board reports the alarm air_low" style="height:70px;filter:none"> <img src="img/course/s09-mission-med-cabinet-pass.webp" alt="การ์ดภารกิจ The medication cabinet is left open ขึ้น Pass every check held in 3.6 s" style="height:70px;filter:none"></p>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (Emulator, ×10) · ผลในตาราง: ตัวอย่างไม่แก้ รอบเดียวต่อแถว · เลขบรรทัดคือบรรทัดในไฟล์ตัวอย่างนั้น · ผลบนบอร์ดจริง โค้ชเฉลยบนจอ</div>
+
+---
+
+## กิจกรรม 1 เปิดหน้างานของสายฉัน
 
 <div class="play">
 <div>
@@ -745,15 +774,16 @@ def send():           # ส่งสถานะไป Scene
 <ol class="steps">
 <li><span>ตรวจลายนิ้วมือไฟล์ (macOS <code>shasum -a 256</code> · Windows <code>Get-FileHash</code>) เทียบ <code>SHA256SUMS</code> ให้ตรงทุกหลัก (ติดตั้งแล้วข้ามได้)</span></li>
 <li><span>เปิด BENTO Scene</span></li>
-<li><span>กด <b>เปลี่ยนระบบ</b> แล้วเลือกระบบของสายตัวเอง</span></li>
-<li><span>ที่แผง <b>ต่อบอร์ด</b> อ่าน <b>คำนำหน้าหัวข้อ</b> เช่น <code>elder/</code></span></li>
+<li><span>กด <b>เปลี่ยนระบบ</b> แล้วเลือกระบบของสายตัวเอง (ดูหน้า "สายของฉัน") เช่น สายโรงงาน เลือก PET Bottling Line</span></li>
+<li><span>ที่แผง <b>ต่อบอร์ด</b> อ่าน <b>คำนำหน้าหัวข้อ</b> เช่น <code>industry/</code> หรือ <code>elder/</code></span></li>
 <li><span>ชี้เมาส์ที่อุปกรณ์ 3 ชิ้น อ่านการ์ดค่า 3 บรรทัด</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> บอกโค้ชได้ว่าคำนำหน้าหัวข้อคืออะไร และการ์ดทั้ง 3 ใบเขียนอะไร (ชื่อ ค่า เกณฑ์)</div>
+<div class="see"><b>ควรเห็น</b> คำนำหน้าเดียวกับบรรทัด <code>PREFIX</code> (บรรทัดที่ 6) ของตัวอย่างสายตัวเอง เช่น <code>"industry/"</code> ใน <code>hmi-industry-scene-basic</code> · <b>ผ่านเมื่อ</b> บอกโค้ชได้ว่าคำนำหน้าคืออะไร และการ์ดทั้ง 3 ใบเขียนอะไร (ชื่อ ค่า เกณฑ์)</div>
 </div>
 </div>
 
 <div class="tip">① การ์ดหายหมด ให้กดแป้น L ② ค่าไม่ขยับ = กดหยุดไว้ ปุ่มขึ้นว่า <b>เล่น</b> → กด <b>เล่น</b> <img src="img/course/s08-speed-pause.webp" alt="กลุ่มความเร็ว ซ้าย หยุดอยู่ ปุ่มซ้ายสุดเป็นเล่น ขวา เดินที่ x1 ปุ่มซ้ายสุดกลับเป็นหยุด" style="height:30px;vertical-align:middle;filter:none;border-radius:4px"> (หยุดอยู่ เวลากับค่าบนการ์ดไม่ขยับ แต่แถวข้อความ MQTT ยังเข้ามา) ③ macOS ไม่ยอมเปิด: System Settings › Privacy &amp; Security › Open Anyway</div>
+
 
 ---
 
@@ -768,10 +798,10 @@ def send():           # ส่งสถานะไป Scene
 <ol class="steps">
 <li><span>เปิดสวิตช์ <b>แผงช่าง</b></span></li>
 <li><span>ที่แผงข้อความ กดตัวกรอง <b>Scene</b><br>คลิกแถวหนึ่ง จด topic 1 ตัว คีย์ 2 คีย์</span></li>
-<li><span>ที่แผงเหตุขัดข้อง กด 1 ปุ่มของระบบตัวเอง<br>ดูการ์ดแดง และค่าในแถว topic เดิม</span></li>
+<li><span>ที่แผงเหตุขัดข้อง กด 1 ปุ่มของระบบตัวเอง เลือกเหตุที่ใกล้ภารกิจในหน้า "ภารกิจของสาย" ที่สุด (เช่น สายโรงงาน: ลมอัดตก คู่กับ <code>air_low</code>)<br>ดูการ์ดแดง และค่าในแถว topic เดิม</span></li>
 <li><span>กด <b>รีเซ็ตระบบ</b></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> สมุดมี <code>เหตุ __ → topic __ คีย์ __ เปลี่ยนจาก __ เป็น __</code> และระบบกลับปกติหลังรีเซ็ต</div>
+<div class="see"><b>ควรเห็น</b> ปุ่มเหตุขึ้นกรอบแดง การ์ดที่เกี่ยวข้องเป็นสีแดง ค่าในแถว topic เปลี่ยน หลังรีเซ็ตกลับปกติ · <b>ผ่านเมื่อ</b> สมุดมี <code>เหตุ __ → topic __ คีย์ __ เปลี่ยนจาก __ เป็น __</code> และระบบกลับปกติหลังรีเซ็ต</div>
 </div>
 </div>
 
@@ -788,12 +818,13 @@ def send():           # ส่งสถานะไป Scene
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดแผงเหตุขัดข้อง แล้วกดแท็บ <b>ภารกิจ (N)</b><br>เลือก 1 ภารกิจของระบบตัวเอง อ่าน <b>เริ่มด้วย … · N ข้อ</b> (คลิกแถวไม่ขยาย ข้อย่อยขึ้นหลังกดเริ่ม)</span></li>
+<li><span>เปิดแผงเหตุขัดข้อง แล้วกดแท็บ <b>ภารกิจ (N)</b><br>เลือกภารกิจของสายตัวเองตามหน้า "ภารกิจของสาย" เช่น <code>air_low</code> อ่าน <b>เริ่มด้วย … · N ข้อ</b> (คลิกแถวไม่ขยาย ข้อย่อยขึ้นหลังกดเริ่ม)</span></li>
 <li><span>ถ้าแท็บขึ้นว่า "ภารกิจของระบบนี้เขียนสำหรับ ×N …" กด <b>ใช้ ×N</b> (ภาพ: ฟาร์มผักที่ ×10 ไม่ขึ้น)<br>กด <b>เริ่ม</b> ตอนยังไม่มีบอร์ด</span></li>
 <li><span>อ่านทุกข้อ: <b>ภายใน … หลัง …</b> · <b>ต้องไม่เกิด:</b> (ขึ้น <b>เฝ้าดู</b>) · แผงเตี้ย เลื่อนลงจนเห็นข้อสุดท้าย</span></li>
-<li><span>เขียนเป็นภาษาคน 3 บรรทัด แบบถังน้ำเล็ก แล้วดูผล: ไม่มีบอร์ด ขึ้น <b>ไม่ผ่าน</b> ทันทีที่ข้อแรกหมดเวลา</span></li>
+<li><span>เขียนเป็นภาษาคน 3 บรรทัด แบบถังน้ำเล็ก แล้วดูผล (ผลของสายตัวเอง: โค้ชเฉลยบนจอ ถังน้ำเล็กขึ้น <b>ไม่ผ่าน</b> เพราะไม่มีบอร์ดสั่งปั๊ม)</span></li>
+<li><span>ถ้าสายอยู่ในตาราง: เปิดตัวอย่างของสาย กด <b>Run on Emulator</b> แล้วกด <b>เริ่ม</b> ภารกิจอีกรอบ (Scene เปิดอยู่)</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> มีภาษาคน 3 บรรทัด และอธิบายได้ว่าทำไมขึ้น <b>ไม่ผ่าน</b> และ <b>ยังตัดสินไม่ได้</b> ต่างจาก ไม่ผ่าน อย่างไร</div>
+<div class="see"><b>ควรเห็น</b> สายที่มี <b>ผ่าน</b> ในตาราง ขึ้น <b>ผ่าน</b> (Scene 0.7.3 Emulator) สายอื่นโค้ชเฉลยบนจอ · <b>ผ่านเมื่อ</b> มีภาษาคน 3 บรรทัด และอธิบายได้ว่าทำไมขึ้น <b>ไม่ผ่าน</b> และ <b>ยังตัดสินไม่ได้</b> ต่างจาก ไม่ผ่าน อย่างไร</div>
 </div>
 </div>
 
@@ -819,49 +850,52 @@ def send():           # ส่งสถานะไป Scene
 
 ---
 
-## กิจกรรม 4 (2/2) พาจอหน้างานเข้าระบบ: ใส่รหัสที่ reTerminal แล้วรับเข้า
+## กิจกรรม 4 (2/2) ดูโค้ชใส่รหัสที่ reTerminal แล้วกดรับเข้า
 
 <div class="play" style="grid-template-columns:1.45fr 1fr">
 <div>
 <div class="shot"><img src="img/course/s08-pair-join.webp" alt="เลข 3 แผ่นรหัสจับคู่บอร์ดและปุ่มเสร็จ เลข 4 การ์ดบอร์ดขอเข้าร่วม และปุ่มรับเข้า" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 · การ์ดข้อ 4 จาก Eva Kit จริง · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพสำรองจาก BENTO Scene 0.6.9 · การ์ดข้อ 4 จาก Eva Kit จริง · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
-<p><b>ก่อนเริ่ม</b> ต่อ reTerminal กับ BENTO IDE ให้เสร็จ: กด <b>Connect</b> จะขึ้น PIN 6 หลัก แล้วที่ reTerminal เปิด <b>Settings › BENTO IDE</b> พิมพ์ PIN (IDE ถาม <b>Is this your board?</b> ให้กด <b>Yes</b>)</p>
+<p><b>โค้ชสาธิตข้อ 1–2 บน reTerminal ของโค้ช</b> บอร์ดพร้อมแล้วทำตามได้ · ก่อนเริ่มต่อ reTerminal กับ BENTO IDE: กด <b>Connect</b> จะขึ้น PIN 6 หลัก (ใช้ได้ 2 นาที) ที่ reTerminal เปิด <b>Settings › BENTO IDE</b> พิมพ์ PIN แล้ว reTerminal ถาม PIN 4 หลักของเครื่อง (โค้ชบอก) แล้ว IDE ถาม <b>Is this your board?</b> กด <b>Yes</b></p>
 <ol class="steps" style="counter-reset:st 2">
 <li><span>ที่ช่อง TERMINAL ของ BENTO IDE พิมพ์ <code>mqtt.pair(..., timeout=120)</code><br>ใส่รหัสและ IP:พอร์ตจากแผ่นรหัส</span></li>
 <li><span>ที่ Scene กด <b>รับเข้า</b> ในการ์ด <b>บอร์ดขอเข้าร่วม</b><br>กด <b>เสร็จ</b></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ชื่อ <code>ret-&lt;เลขโต๊ะ&gt;</code> ขึ้นใน <b>บอร์ดและเบราว์เซอร์ที่จับคู่แล้ว</b> และ TERMINAL แสดงผลที่มี <code>device_id</code></div>
+<div class="see"><b>ควรเห็น</b> ชื่อ <code>ret-&lt;เลขโต๊ะ&gt;</code> ขึ้นใน <b>บอร์ดและเบราว์เซอร์ที่จับคู่แล้ว</b> · <b>บอร์ดไม่พร้อม</b> ดูภาพนี้ และดูโค้ชจับคู่ที่ Emulator ด้วย QR บนแผ่นรหัส</div>
 </div>
 </div>
 
 <div class="tip">① <code>cannot reach</code> แปลว่า Wi-Fi คนละวง หรือไฟร์วอลล์ของ Mac กันไว้ ② รหัสหมดอายุ ให้สร้างรหัสใหม่ ③ reTerminal ใช้ <code>timeout=</code> (วินาที) อย่าสลับกับ Eva Kit</div>
 
+
 ---
 
-## งานรวม (ระดับ 5): จอหน้างานของฉันขึ้น LIVE
+## งานรวม (ระดับ 5): รันจอหน้างานให้ขึ้น LIVE
 
-<div class="play">
+<div class="play" style="grid-template-columns:.55fr 1.45fr">
 <div>
-<div class="shot"><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic สายบรรจุขวด PET" style="max-height:215px"></div>
-<div class="shot"><img src="img/guide/rb_reterminal_local_10.webp" alt="Scene ตอนบอร์ดจับคู่แล้วต่ออยู่ และภารกิจผ่านครบทุกข้อ" style="max-height:215px"></div>
-<div class="credit">บน: ภาพจาก BENTO Emulator (ยังเป็น SIM) · ล่าง: ภาพจาก BENTO Scene บอร์ดจับคู่แล้ว ภารกิจผ่าน (ระบบสภาพอากาศในคู่มือ)</div>
+<div class="shot"><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic สายบรรจุขวด PET" style="max-height:120px"></div>
+<div class="shot"><img src="img/guide/rb_reterminal_local_10.webp" alt="Scene ตอนบอร์ดจับคู่แล้วต่ออยู่ และภารกิจผ่านครบทุกข้อ" style="max-height:120px"></div>
+<div class="credit">บน: ภาพจาก BENTO Emulator (ยังเป็น SIM) · ล่าง: ภาพจากคู่มือ BENTO Scene บอร์ดจับคู่แล้ว (ระบบสภาพอากาศ)</div>
 </div>
 <div>
-<p><b>ก่อนเริ่ม</b> reTerminal จับคู่กับ Scene แล้ว (กิจกรรม 4) และต่อ BENTO IDE อยู่</p>
-<ol class="steps">
-<li><span>ใน BENTO IDE กด <b>Examples</b> ค้น <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของสายตัวเอง<br>กด <b>Open in Python</b></span></li>
-<li><span>ที่ Scene แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> เลื่อนลง กดไอคอน <b>คัดลอก</b> ของกล่อง<br>ใน IDE ลากเลือกบรรทัด 1–6 แล้ววางทับ (ไม่แก้ <code>mqtt.connect</code>)</span></li>
-<li><span>กด <b>Program to Device</b> แล้วรอป้ายมุมจอเปลี่ยน <b>SIM</b> เป็น <b>LIVE</b></span></li>
-<li><span>แตะ <b>ส่งสถานะ</b> บนจอ reTerminal<br>ที่ Scene แผงข้อความ กดตัวกรอง <b>บอร์ด</b></span></li>
-<li><span>เล่นเหตุจากกิจกรรม 2 ดูว่าจอเปลี่ยนตามไหม<br>กด <b>รีเซ็ตระบบ</b></span></li>
+<p style="font-size:.9em"><b>ก่อนเริ่ม</b> reTerminal จับคู่กับ Scene แล้ว และต่อ BENTO IDE อยู่</p>
+<ol class="steps" style="font-size:.88em">
+<li><span>ใน BENTO IDE กด <b>Examples</b> ค้น <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของสาย (id ตามหน้า "สายของฉัน") กด <b>Open in Python</b></span></li>
+<li><span>ที่ Scene แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> กดไอคอน <b>คัดลอก</b> ของกล่อง ใน IDE ลากเลือกบรรทัด 1–6 แล้ววางทับ</span></li>
+<li><span>กด <b>Program to Device</b> (ถ้าถาม <b>Replace main.py on the board?</b> กด Replace) แล้วรอป้ายมุมจอเปลี่ยน <b>SIM</b> เป็น <b>LIVE</b></span></li>
+<li><span>แตะ <b>ส่งสถานะ</b> บนจอ ที่ Scene แผงข้อความ กดตัวกรอง <b>บอร์ด</b></span></li>
+<li><span>เล่นเหตุจากกิจกรรม 2 ดูว่าจอเปลี่ยนตามไหม แล้วกด <b>รีเซ็ตระบบ</b></span></li>
 </ol>
-<div class="boss"><b>ผ่านเมื่อ (โค้ชเห็นครบ 3):</b> ป้าย LIVE บนจอ · ชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> ในแผงต่อบอร์ด · แถว <code>gateway/status</code> ที่มาจากบอร์ด</div>
+<div class="boss" style="font-size:.88em"><b>ควรเห็น (โค้ชเห็นครบ 3 = ผ่าน):</b> ป้าย LIVE บนจอ · ชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> ในแผงต่อบอร์ด · แถว <code>gateway/status</code> ที่มาจากบอร์ด</div>
+<div class="see" style="font-size:.88em"><b>บอร์ดไม่พร้อม</b> ข้อ 3 กด <b>Run on Emulator</b> แทน แล้วกด <b>เริ่ม</b> ภารกิจของสายที่ Scene ควรเห็น <b>ผ่าน</b> ถ้าสายอยู่ในหน้า "ภารกิจของสาย" (Scene 0.7.3 Emulator) สายอื่น โค้ชเฉลยบนจอ</div>
 </div>
 </div>
 
-<div class="tip">① ค้าง SIM แปลว่า 5 บรรทัดยังเก่า (วางโดยไม่เลือกบรรทัด 1–6) หรือ Scene ยังไม่แชร์ ② หลุดตอนแตะส่งสถานะ แปลว่าจับคู่ไว้ไม่ใช่ผู้ควบคุม หรือไม่ได้ติ๊ก <code>gateway/status</code> ③ ดูใบงานข้อ 8</div>
+<div class="tip" style="font-size:.9em">① ค้าง SIM: 5 บรรทัดยังเก่า หรือ Scene ยังไม่แชร์ ② หลุดตอนแตะส่งสถานะ: จับคู่ไว้ไม่ใช่ผู้ควบคุม หรือไม่ได้ติ๊ก <code>gateway/status</code> ③ TERMINAL ไม่ขึ้นบรรทัดแรก ๆ หลัง Restarted MicroPython: ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run อีกครั้ง ④ ใบงานข้อ 8</div>
+
 
 ---
 
@@ -870,11 +904,11 @@ def send():           # ส่งสถานะไป Scene
 <div class="cols">
 <div>
 <div class="shot"><img src="img/guide/rb_eva_local_03.webp" alt="แผงต่อบอร์ดของ Scene มีบอร์ดสองตัวขึ้นพร้อมกัน" style="max-height:250px"></div>
-<div class="quest"><b class="lv">เพิ่มเติม 1</b> <span class="dev eva">Eva Kit</span> เข้าหน้างานด้วย · <b>จับคู่บอร์ด</b> อีกครั้งชื่อ <code>eva-&lt;โต๊ะ&gt;</code> → <b>สร้างรหัส</b> (รหัสใช้ครั้งเดียว) → TERMINAL ของ Eva Kit <code>mqtt.pair(..., timeout_ms=120000)</code> → <b>รับเข้า</b> → วาง 5 บรรทัดแบบงานรวม ไม่ต้องแก้ <code>CLIENT</code><br><b>ผ่านเมื่อ:</b> บอร์ดสองตัวขึ้นในรายการพร้อมกัน</div>
+<div class="quest"><b class="lv">เพิ่มเติม 1</b> <span class="dev eva">Eva Kit</span> เข้าหน้างานด้วย (โค้ชสาธิตก่อน) · <b>จับคู่บอร์ด</b> อีกครั้งชื่อ <code>eva-&lt;โต๊ะ&gt;</code> → <b>สร้างรหัส</b> (รหัสใช้ครั้งเดียว) → TERMINAL ของ Eva Kit <code>mqtt.pair(..., timeout_ms=120000)</code> → <b>รับเข้า</b> → เปิดตัวอย่างจากช่อง Eva Kit ในหน้า "สายของฉัน" วาง 5 บรรทัดแบบงานรวม ไม่ต้องแก้ <code>CLIENT</code><br><b>ควรเห็น:</b> บอร์ดสองตัวขึ้นในรายการพร้อมกัน · <b>Eva Kit ไม่พร้อม:</b> ดูภาพนี้ แล้ว <b>Run on Emulator</b> ตัวอย่างเดิมแทน</div>
 </div>
 <div>
 <div style="overflow:hidden;width:508px;height:186px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อ" style="display:block;max-width:none;width:1200px;margin:-640px 0 0 -680px;filter:none"></div>
-<div class="quest"><b class="lv">เพิ่มเติม 2</b> <span class="dev scene">Scene</span> ให้ Scene ตัดสิน · กด ใช้ ×N ถ้าขึ้น แล้วกด เริ่ม ภารกิจจากกิจกรรม 3 ตอน reTerminal LIVE แล้วบอกได้ว่าตัวอย่าง basic ขาดคำเตือนอะไร</div>
+<div class="quest"><b class="lv">เพิ่มเติม 2</b> <span class="dev scene">Scene</span> ให้ Scene ตัดสิน · กด ใช้ ×N ถ้าขึ้น แล้วกด เริ่ม ภารกิจจากกิจกรรม 3 ตอน reTerminal LIVE แล้วบอกได้ว่าตัวอย่าง basic ขาดคำเตือนอะไร (ผลของสายนอกตาราง: โค้ชเฉลยบนจอ)</div>
 <div class="quest"><b class="lv">เพิ่มเติม 3</b> สลับ ×1 กับ ×10 จับเวลาว่าค่าหลักบนการ์ดเปลี่ยนเร็วขึ้นราวกี่เท่า เขียน 1 ประโยคว่าทำไมภารกิจที่ ×10 จบใน 1–2 นาที</div>
 </div>
 </div>
@@ -883,9 +917,31 @@ def send():           # ส่งสถานะไป Scene
 
 ---
 
+## เพิ่มเติม 4 (Eva Kit) เปิดจอบ่อปลา ไม่ต่อ Scene
+
+<div class="play">
+<div>
+<div class="duo"><figure><img src="img/course/eva-fish-2-open.webp" alt="การ์ดบ่อปลาอัจฉริยะใน Examples และปุ่ม Open in Python" style="max-height:200px"></figure><figure><img src="img/course/eva-fish-4-running.webp" alt="ขึ้น Upload Successful และ Your program is running on the board" style="max-height:200px"></figure></div>
+<div class="credit">ภาพจาก BENTO IDE ที่ต่อ Eva Kit อยู่ · ตัวอย่าง <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a></div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ที่ BENTO IDE ต่อ Eva Kit ให้ป้ายเป็น <b>Connected</b> (Welcome › PSoC Edge Eval Kit › Connect › KitProg3)</span></li>
+<li><span>กด <b>Examples</b> พิมพ์ <code>Fish Pond</code> คลิกการ์ด แล้วกด <b>Open in Python</b></span></li>
+<li><span>กด <b>Program to Device</b> (ถ้าถาม Replace กด Replace)</span></li>
+<li><span>หมุนลูกบิด POTEN แทนหัววัดออกซิเจน ดูค่าออกซิเจนบนจอ แล้วแตะ <b>ให้อาหารตอนนี้</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ขึ้น Upload Successful และโปรแกรมรันบนบอร์ด · TERMINAL หยุดที่ <code>&gt;&gt;&gt;</code> เพราะโปรแกรมนี้ไม่พิมพ์อะไร ผลอยู่ที่จอบอร์ด · จอนี้ไม่มีป้าย SIM/LIVE เพราะไม่ต่อ Scene · <b>Eva Kit ไม่พร้อม:</b> กด <b>Run on Emulator</b> แล้วหมุนลูกบิดในแผง 🔌 HW</div>
+<div class="tip">ใช้จริง: ฟาร์มปลาเฝ้าออกซิเจนในน้ำและสั่งเครื่องตีน้ำ ค่า pH กับอุณหภูมิบนจอเป็นค่าจำลอง Eva Kit ไม่มีเซนเซอร์อุณหภูมิ</div>
+</div>
+</div>
+
+
+---
+
 ## ผสมจริง + จำลอง ขั้น A: บอร์ดจริงอ่านเซนเซอร์จำลอง
 
-<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> reTerminal จริงอ่านค่าจากอุปกรณ์จำลองของ Scene<br><b>ทำ:</b> ฟาร์มผัก: ตัวอย่าง <code>hmi-farm-scene-basic</code> ฟังหัวข้อ <code>farm/field/soil1</code> ค่าอยู่ใต้คีย์ <code>soil</code> สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าค่าดิน (หรือค่าของสายตัวเอง) บนจอ reTerminal มาจากหัวข้อไหน และเป็นของ <b>จำลอง</b></div>
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> reTerminal จริงอ่านค่าจากอุปกรณ์จำลองของ Scene<br><b>ทำ:</b> ฟาร์มผัก: ตัวอย่าง <code>hmi-farm-scene-basic</code> ฟังหัวข้อ <code>farm/field/soil1</code> ค่าอยู่ใต้คีย์ <code>soil</code> สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์<br><b>ควรเห็น:</b> แถว <code>farm/field/soil1</code> ในแผงข้อความ MQTT (<code>T_SOIL</code> บรรทัด 80 ของ <code>hmi-farm-scene-basic</code>) · <b>ผ่านเมื่อ:</b> ชี้ได้ว่าค่าดิน (หรือค่าของสายตัวเอง) บนจอ reTerminal มาจากหัวข้อไหน และเป็นของ <b>จำลอง</b> · <b>บอร์ดไม่พร้อม:</b> กด Run on Emulator ตัวอย่างเดียวกัน แล้วดูแถวเดียวกันในแผงข้อความ</div>
 
 <div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
 
@@ -895,7 +951,7 @@ def send():           # ส่งสถานะไป Scene
 
 <div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าบอร์ดและจอใช้ broker ของ Scene ที่จับคู่<br><b>ทำ:</b> Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของงานผ่าน broker ของ Scene ที่จับคู่</div>
 
-<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วทั้งสองพอร์ต MQTT Explorer ยังไม่ได้ทดสอบ ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไปและต่อได้เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) · reTerminal ใช้ทางสำรอง <code>1884</code> · <code>mosquitto</code> และ Python (paho 2) ใช้ได้ทั้งสองพอร์ต · ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
 ---
 
@@ -908,8 +964,8 @@ def send():           # ส่งสถานะไป Scene
 <div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 
 </div><div class="c40">
-<div class="shot"><img src="img/course/myscene-s09-ret.webp" alt="แถวบอร์ด bento-farm-mid และภารกิจเติมน้ำอัตโนมัติ ผ่าน ครบทุกข้อใน 3 นาที 0 วินาที" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ① reTerminal ของเรา ② auto_fill ผ่านบน reTerminal จริง</div>
+<div class="shot"><img src="img/course/myscene-s09-ret.webp" alt="แถวบอร์ด bento-farm-mid และการ์ดผลภารกิจเติมน้ำอัตโนมัติ (ภาพตัวอย่างจาก Scene 0.6.9)" style="max-height:360px"></div>
+<div class="credit">ภาพตัวอย่างหน้าตาการ์ดจาก BENTO Scene 0.6.9 ① แถวบอร์ดในแผงต่อบอร์ด ② การ์ดผลภารกิจ auto_fill · ผลของกลุ่มเรา โค้ชเฉลยบนจอ</div>
 </div></div>
 
 ---

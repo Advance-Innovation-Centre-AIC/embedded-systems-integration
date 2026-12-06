@@ -29,7 +29,7 @@
 - **LO2** อ่านการ์ดค่า 3 ใบได้ว่า ชื่อ ค่า และเกณฑ์คืออะไร
 - **LO3** เล่นเหตุขัดข้อง 1 อย่าง ชี้ได้ว่าข้อความ MQTT แถวไหนเปลี่ยน แล้วรีเซ็ตระบบกลับได้
 - **LO4** อ่านภารกิจ 1 ข้อ แล้วแปลเป็นภาษาคนได้ (เริ่มด้วยเหตุอะไร ต้องเห็นอะไร ภายในกี่วินาที)
-- **LO5** จับคู่ reTerminal กับ Scene และรันตัวอย่าง `hmi-<ชุด>-scene-basic` ของสายตัวเองจนป้ายเป็น **LIVE**
+- **LO5** ดูโค้ชจับคู่ reTerminal กับ Scene และรันตัวอย่าง `hmi-<ชุด>-scene-basic` ของสายตัวเองจนป้ายเป็น **LIVE** (บอร์ดไม่พร้อม ใช้ Emulator แทน)
 - **LO6** ทวน Design Thinking ขั้น Empathize จากมุมของคนหน้างานใน Scene
 
 ## 2. จังหวะ 3 ชั่วโมง (โค้ชกับนักกีฬา)
@@ -37,7 +37,7 @@
 | เวลา | ช่วง | ใครทำอะไร |
 |---|---|---|
 | 0:00 | ดูคลิปเพื่อนและโค้ชสุ่มถามสด | เปิดคลิปลงมือ IoT App ตัวแรก 2–3 คลิป โค้ชถามคนละ 1 ข้อ |
-| 0:20 | โค้ชสาธิตจากตัวอย่างจริง | โค้ชเปิด Scene ระบบ **ถังน้ำเล็ก** เล่นเหตุ "ถังน้ำเกือบหมด" ให้ดูการ์ดแดงกับแถว `tiny/tank` แล้วจับคู่ reTerminal ให้ดูหนึ่งรอบ |
+| 0:20 | โค้ชสาธิตจากตัวอย่างจริง | โค้ชเปิด Scene ระบบ **ถังน้ำเล็ก** (`tiny-tank` ภารกิจ `first_fill`) เล่นเหตุ "ถังน้ำเกือบหมด" ให้ดูการ์ดแดงกับแถว `tiny/tank` แล้วจับคู่ reTerminal ให้ดูหนึ่งรอบ |
 | 0:50 | ลงมือ: กิจกรรม 1, 2, 3 และ 4 ตามลำดับ | นักกีฬาทำคนเดียวบนโน้ตบุ๊กและ reTerminal ของตัวเอง พัก 10 นาทีหลังกิจกรรม 2 |
 | 2:20 | งานรวม | `hmi-<ชุด>-scene-basic` บน reTerminal ขึ้น LIVE และส่งสถานะถึง Scene |
 | 2:35 | Design Thinking | Empathize อีกรอบจากมุมหน้างาน (ข้อ 5) |
@@ -58,17 +58,37 @@
 
 ### 4.0 ตารางสายอุตสาหกรรม: วันนี้เปิดอะไร รันบนบอร์ดไหน
 
-| สาย | ระบบใน Scene (คำนำหน้าหัวข้อ) | บน reTerminal (งานรวม) | บน Eva Kit (ความสามารถเพิ่มเติม) | อย่าใช้ทำกิจกรรม และตัวที่ใช้แทน |
+| สาย | ระบบใน Scene (คำนำหน้าหัวข้อ) | บน reTerminal (งานรวม) | บน Eva Kit (เพิ่มเติม) | อย่าใช้ทำกิจกรรม และตัวที่ใช้แทน |
 |---|---|---|---|---|
-| โรงงานและเครื่องจักร | สายบรรจุขวด PET (`industry/`) หรือ ส่วนเครื่องจักร (`machine_control/`) | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) หรือ [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) | [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) หรือ [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) (Edge AI จาก IMU) | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) ให้ใช้ [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) แทน |
-| ฟาร์มและบ่อปลา | ฟาร์มผัก (`farm/`) | [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) (ชุดฟาร์มรันบน reTerminal เท่านั้น) | [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) (บ่อปลา รันเองไม่ต่อ Scene หมุนลูกบิดแทนหัววัดออกซิเจน) | ไม่มี |
-| ดูแลผู้สูงอายุและสุขภาพ | บ้านพักผู้สูงอายุ (`elder/`), หอผู้ป่วย (`healthcare/`), ICU 8 เตียง (`medical_devices/`) หรือ CPAP (`cpap/`) | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) หรือ [`hmi-healthcare-scene-basic`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic) หรือ [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) หรือ [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) | [`hmi-healthcare-scene-basic`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic) ไม่มีบน Eva บน Eva จึงใช้ [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) แทน |
-| อาคาร พลังงาน และเมือง | อาคาร (`building/`), บ้านโซลาร์ (`energy/`), เมือง (`city/`), คลองแสนแสบ (`environment/`) หรือศูนย์ข้อมูล (`dc/`) | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic), [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic), [`hmi-city-ops-scene-basic`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic), [`hmi-environment-scene-basic`](https://ide.bentoedge.com/?example=hmi-environment-scene-basic) หรือ [`hmi-datacenter-scene-basic`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-basic) | ตัวเดียวกับช่องซ้าย (ทุกตัวมีบน Eva) | [`hmi-weather-scene-basic`](https://ide.bentoedge.com/?example=hmi-weather-scene-basic) ให้ใช้ [`hmi-environment-scene-basic`](https://ide.bentoedge.com/?example=hmi-environment-scene-basic) แทน |
-| คลังสินค้า ความปลอดภัย และร้านค้า | ห้องเย็น (`logistics/`), ความปลอดภัยโรงงาน (`security/`), ร้านกาแฟสาขา (`pos/`) หรือปั๊มน้ำมัน (`fuelstation/`) | [`hmi-logistics-scene-basic`](https://ide.bentoedge.com/?example=hmi-logistics-scene-basic), [`hmi-security-scene-basic`](https://ide.bentoedge.com/?example=hmi-security-scene-basic), [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) หรือ [`hmi-fuel-station-scene-basic`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-basic) | ตัวเดียวกับช่องซ้าย (ทุกตัวมีบน Eva) | [`hmi-pet-scene-basic`](https://ide.bentoedge.com/?example=hmi-pet-scene-basic) ให้ใช้ [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) แทน |
+| โรงงานและเครื่องจักร | สายบรรจุขวด PET (`industry/`) หรือ ส่วนเครื่องจักร (`machine_control/`) | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) หรือ [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) | [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) (Edge AI จาก IMU) · สองตัวทางซ้ายค้นบน Eva ไม่เจอ ดูใน Emulator เท่านั้น | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) (Dev Kit เท่านั้น) ให้ใช้ [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) แทน |
+| ฟาร์มและบ่อปลา | ฟาร์มผัก (`farm/`) | [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) (ใช้ Modbus จึงรันบน reTerminal เท่านั้น) | [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) (บ่อปลา รันเองไม่ต่อ Scene หมุนลูกบิดแทนหัววัดออกซิเจน) · `hmi-farm-scene-basic` ซ่อนบน Eva ดูใน Emulator เท่านั้น | ไม่มี |
+| ดูแลผู้สูงอายุและสุขภาพ | บ้านพักผู้สูงอายุ (`elder/`), หอผู้ป่วย (`healthcare/`), ICU 8 เตียง (`medical_devices/`) หรือ CPAP (`cpap/`) | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) หรือ [`hmi-healthcare-scene-basic`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic) หรือ [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) หรือ [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) | [`hmi-healthcare-scene-basic`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic) ซ่อนบน Eva บน Eva ใช้ [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) แทน |
+| อาคาร พลังงาน และเมือง | อาคาร (`building/`), บ้านโซลาร์ (`energy/`), เมือง (`city/`), คลองแสนแสบ (`environment/`) หรือศูนย์ข้อมูล (`dc/`) | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic), [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic), [`hmi-city-ops-scene-basic`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic), [`hmi-environment-scene-basic`](https://ide.bentoedge.com/?example=hmi-environment-scene-basic) หรือ [`hmi-datacenter-scene-basic`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-basic) | ตัวเดียวกับช่องซ้าย | [`hmi-weather-scene-basic`](https://ide.bentoedge.com/?example=hmi-weather-scene-basic) ให้ใช้ [`hmi-environment-scene-basic`](https://ide.bentoedge.com/?example=hmi-environment-scene-basic) แทน |
+| คลังสินค้า ความปลอดภัย และร้านค้า | ห้องเย็น (`logistics/`), ความปลอดภัยโรงงาน (`security/`), ร้านกาแฟสาขา (`pos/`) หรือปั๊มน้ำมัน (`fuelstation/`) | [`hmi-logistics-scene-basic`](https://ide.bentoedge.com/?example=hmi-logistics-scene-basic), [`hmi-security-scene-basic`](https://ide.bentoedge.com/?example=hmi-security-scene-basic), [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) หรือ [`hmi-fuel-station-scene-basic`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-basic) | ตัวเดียวกับช่องซ้าย | [`hmi-pet-scene-basic`](https://ide.bentoedge.com/?example=hmi-pet-scene-basic) ให้ใช้ [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) แทน |
 
 > ทุกตัวอย่างในตารางเป็นงานสาธิตการสอน ไม่ใช่ระบบควบคุมหรืออุปกรณ์การแพทย์จริง
 
-### กิจกรรม 1 อุ่นเครื่อง: เปิดหน้างานของฉัน
+### 4.1 ภารกิจของสาย: Scene ตรวจอะไร และหาในโค้ดตรงไหน
+
+ผลในตารางมาจากการรัน BENTO IDE Emulator ต่อ Scene 0.7.3 ด้วยตัวอย่างที่ไม่แก้ รอบเดียวต่อแถว เลขบรรทัดคือบรรทัดในไฟล์ตัวอย่างนั้น ผลบนบอร์ดจริงและแถวที่ไม่มีผล โค้ชเฉลยบนจอ
+
+| ตัวอย่าง | ภารกิจ | Scene ตรวจว่าบอร์ดแจ้ง | บรรทัดในโค้ด | ผลจาก Emulator |
+|---|---|---|---|---|
+| `hmi-industry-scene-basic` | `air_low` | `air_low` ภายใน 15 วินาที | `on_air_low()` 442–444 | ผ่าน |
+| `hmi-elder-care-scene-basic` | `med_cabinet` | `med_cabinet_open` ภายใน 2 นาทีในระบบ | `on_med_cabinet()` 619–621 | ผ่าน |
+| `hmi-building-scene-basic` | `server_room_hot` | `srv_temp_high` ภายใน 2 นาทีในระบบ | 811–812 | ผ่าน |
+| `hmi-energy-scene-basic` | `overvoltage` | `grid_overvoltage` ภายใน 10 นาทีในระบบ | `on_overvoltage()` 623–625 | ผ่าน |
+| `hmi-city-ops-scene-basic` | `ambulance_route` | `tr.route == 2` ภายใน 2 นาทีในระบบ | `ROUTE_TH` 110 | ผ่าน |
+| `hmi-logistics-scene-basic` | `man_trap` | `man_trap_FZ2` ภายใน 5 วินาที | `on_man_trap()` 552–554 | ผ่าน |
+| `hmi-security-scene-basic` | `supervisory` | `sprinkler_valve_closed` ภายใน 2 นาทีในระบบ | `on_supervisory()` 519–521 | ผ่าน |
+| `hmi-pos-scene-basic` | `fridge_door` | `fridge_door_open` ภายใน 4 นาทีในระบบ | `alarms()` 393–394 | ผ่าน |
+| ตัวอย่างอื่น (farm, healthcare, medical-devices, machine-control, environment, datacenter, fuel-station) | ดูแท็บภารกิจ | ดูในแท็บภารกิจของ Scene | ค้นชื่อ alarm ในโค้ด | โค้ชเฉลยบนจอ |
+
+<img src="../../slides/img/course/s09-mission-air-low-pass.webp" alt="การ์ดภารกิจ Compressed air low ขึ้น Pass every check held in 2.2 s" width="520"> <img src="../../slides/img/course/s09-mission-med-cabinet-pass.webp" alt="การ์ดภารกิจ The medication cabinet is left open ขึ้น Pass every check held in 3.6 s" width="520">
+
+ภาพจาก BENTO Scene 0.7.3 (Emulator, ×10, ตัวอย่างไม่แก้) หน้าจอภาษาอังกฤษ
+
+### กิจกรรม 1 เปิดหน้างานของสายฉัน
 - **เป้า:** ติดตั้ง Scene เปิดระบบของสายตัวเอง และอ่านการ์ดค่าได้
 - **ทำ:**
   1) ตรวจลายนิ้วมือไฟล์ก่อนเปิด ตัวเลขสองชุดต้องตรงกันทุกหลัก
@@ -78,6 +98,7 @@
   3) กด **เปลี่ยนระบบ** ข้างชื่อระบบที่แถบบน พิมพ์ชื่อระบบของสายตัวเอง แล้วคลิก
   4) แผง **ต่อบอร์ด** ทางซ้าย ช่อง **คำนำหน้าหัวข้อ** ต้องเปลี่ยนเป็นของระบบนี้ เช่น `elder/`
   5) ชี้เมาส์ที่อุปกรณ์ 3 ชิ้น อ่านการ์ดค่า 3 บรรทัด ได้แก่ ชื่อกับรหัส ค่าตัวใหญ่ และเกณฑ์หรือสถานะ
+- **ควรเห็น:** คำนำหน้าเดียวกับบรรทัด `PREFIX` (บรรทัดที่ 6) ของตัวอย่างสายตัวเอง เช่น `"industry/"` ใน `hmi-industry-scene-basic`
 - **ผ่านเมื่อ:** บอกโค้ชได้ว่าคำนำหน้าหัวข้อคืออะไร และการ์ดทั้ง 3 ใบเขียนอะไร
 - **ติดขัด:** macOS ไม่ยอมเปิด Scene ไปที่ System Settings › Privacy & Security › Open Anyway
 
@@ -86,9 +107,10 @@
 - **ทำ:** ใช้ระบบของสายตัวเองต่อจากกิจกรรม 1
   1) เปิดสวิตช์ **แผงช่าง** ที่แถบบน แผงข้อความ MQTT และแผงเหตุขัดข้องขึ้นด้านล่าง
   2) แผงข้อความ MQTT กดตัวกรอง **Scene** คลิกแถวหนึ่ง จด topic กับคีย์ 2 คีย์จากข้อความเต็ม
-  3) กดปุ่มเหตุขัดข้อง 1 ปุ่มของระบบตัวเอง ปุ่มขึ้นกรอบแดง หัวแผงเขียนชื่อเหตุ
+  3) กดปุ่มเหตุขัดข้อง 1 ปุ่มของระบบตัวเอง เลือกเหตุที่ใกล้ภารกิจในตาราง 4.1 ที่สุด (เช่น สายโรงงาน: ลมอัดตก คู่กับ `air_low`) ปุ่มขึ้นกรอบแดง หัวแผงเขียนชื่อเหตุ
   4) ดูการ์ดที่เกี่ยวข้องเปลี่ยนเป็นสีแดง และดูว่าแถว topic เดิมค่าไหนเปลี่ยน
   5) กด **รีเซ็ตระบบ** ทุกปุ่มกลับเป็นสีปกติ
+- **ควรเห็น:** ปุ่มเหตุกรอบแดง การ์ดที่เกี่ยวข้องเป็นสีแดง ค่าในแถว topic เปลี่ยน หลังรีเซ็ตกลับปกติ
 - **ผ่านเมื่อ:** จดลงสมุดได้ 1 บรรทัด `เหตุ ____ → topic ____ คีย์ ____ เปลี่ยนจาก ____ เป็น ____` และระบบกลับปกติหลังรีเซ็ต
 - **ติดขัด:** รายการไม่เลื่อน แปลว่าปุ่มสองขีด (หยุดชั่วคราว) ถูกกดค้าง กดอีกครั้ง
 
@@ -96,22 +118,24 @@
 - **เป้า:** รู้ว่า Scene ตัดสินว่า "ผ่าน" ด้วยอะไร ก่อนจะต่อบอร์ดเข้า Scene
 - **ทำ:** ทำตอนที่ยังไม่มีบอร์ดต่อ
   1) เปิดแผงเหตุขัดข้อง แล้วกดแท็บ **ภารกิจ (N)**
-     - เลือกภารกิจ 1 ข้อของระบบตัวเอง
+     - เลือกภารกิจของสายตัวเองจากตาราง 4.1 เช่น `air_low`
      - อ่านบรรทัด **เริ่มด้วย … · N ข้อ** ใต้ชื่อภารกิจ ว่า Scene จะเล่นเหตุอะไรและมีกี่ข้อ
   2) ถ้าขึ้นว่า "ภารกิจของระบบนี้เขียนสำหรับ ×N …" กด **ใช้ ×N** ก่อน
      - จากนั้นกด **เริ่ม** ของภารกิจนั้น
   3) อ่านทุกข้อในแท็บ ข้อแบบ **ภายใน … วินาที หลัง …** คือหลังเกิดอะไร ต้องเห็นอะไรภายในกี่วินาที ข้อแบบ **ต้องไม่เกิด:** คือห้ามเกิดตลอดภารกิจ (ขึ้น **เฝ้าดู**) ข้อที่กำลังตรวจขึ้น **กำลังนับ เหลือ … วินาที** ข้อที่ยังรอเหตุขึ้น **รอเงื่อนไข**
-  4) เขียนเป็นภาษาคน 3 บรรทัด เหมือนตัวอย่างถังน้ำเล็ก "เมื่อระดับน้ำลงถึง 20 % บอร์ดต้องสั่งเปิดปั๊มภายใน 30 วินาที" แล้วดูผลกับบรรทัด **ค่าตอนตัดสิน:**
+  4) เขียนเป็นภาษาคน 3 บรรทัด เหมือนตัวอย่างถังน้ำเล็ก "เมื่อระดับน้ำลงถึง 20 % บอร์ดต้องสั่งเปิดปั๊มภายใน 30 วินาที" แล้วดูผลกับบรรทัด **ค่าตอนตัดสิน:** (ผลของสายตัวเอง โค้ชเฉลยบนจอ ถังน้ำเล็กในสไลด์ขึ้น **ไม่ผ่าน** เพราะไม่มีบอร์ดสั่งปั๊ม)
+  5) ถ้าสายอยู่ในตาราง 4.1: เปิดตัวอย่างของสาย กด **Run on Emulator** แล้วกด **เริ่ม** ภารกิจอีกรอบ (Scene เปิดอยู่)
 
   <img src="../../slides/img/course/s08-mission-farm.webp" alt="ฟาร์มผัก แท็บภารกิจ (10) เลข 1 การ์ดเติมน้ำอัตโนมัติ เริ่มด้วยถังน้ำต่ำ 3 ข้อ เลข 2 ปุ่มเริ่ม เลข 3 หลังกดเริ่ม ข้อที่กำลังนับ รอเงื่อนไข และเฝ้าดู" width="600">
 
   ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก ×10 ตอนยังไม่มีบอร์ด ซ้ายคือก่อนกดเริ่ม ขวาคือหลังกดเริ่ม เลขในภาพตรงกับข้อ 1–3
+- **ควรเห็น:** สายที่มี **ผ่าน** ในตาราง 4.1 ขึ้น **ผ่าน** (Scene 0.7.3 Emulator) สายอื่น โค้ชเฉลยบนจอ
 - **ผ่านเมื่อ:** ภารกิจเขียนเป็นภาษาคนครบ 3 บรรทัด และอธิบายได้ว่าทำไมตอนนี้ Scene ขึ้น **ไม่ผ่าน** และ **ยังตัดสินไม่ได้** ต่างจาก ไม่ผ่าน อย่างไร
 - **ติดขัด:** คลิกแถวภารกิจแล้วแถวไม่ขยาย ถูกแล้ว ข้อย่อยขึ้นหลังกด **เริ่ม**
 
-### กิจกรรม 4 พาจอหน้างานเข้าระบบ: จับคู่ reTerminal
+### กิจกรรม 4 พาจอหน้างานเข้าระบบ: ดูโค้ชจับคู่ reTerminal
 - **เป้า:** reTerminal ขึ้นเป็นอุปกรณ์ที่จับคู่แล้วของ Scene ของฉัน
-- **ทำ:** ใช้ Scene ของเรา และ BENTO IDE ที่ต่อ reTerminal ด้วย PIN แล้ว
+- **ทำ:** ข้อ 1–2 ทำที่ Scene ของเรา ข้อ 3–4 โค้ชสาธิตบน reTerminal ของโค้ช บอร์ดพร้อมแล้วทำตามได้ (ใช้ BENTO IDE ที่ต่อ reTerminal ด้วย PIN แล้ว) บอร์ดไม่พร้อม โค้ชสาธิตจับคู่ที่ Emulator ด้วย QR บนแผ่นรหัสให้ดู และมีภาพสำรองด้านล่าง
   0) ตรวจรุ่น reTerminal ที่ TERMINAL พิมพ์ `import bento; print(bento.board.info()["bento_version"])` หรือบนจอ reTerminal แตะ **Settings** เมนู **Software** ดูแถว **This version**
      - **ก่อน 2.3.3:** ใน Scene ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย › **โหมด TLS ของโบรกเกอร์** เป็น **ปิด** แล้วกด **บันทึกและเริ่มโบรกเกอร์ใหม่**
      - **2.3.3 ขึ้นไป:** เปิด TLS ไว้ได้ ไม่ต้องแก้อะไร
@@ -129,7 +153,7 @@
      - ช่อง **บทบาท** เลือก **ผู้ควบคุม (สั่งงานได้)**
      - กล่อง **ให้บอร์ดสั่งงานที่หัวข้อเหล่านี้ได้ (ไม่ติ๊กไว้ให้)** ติ๊ก `<คำนำหน้า>gateway/status` เอง และหัวข้อคำสั่งที่ตัวอย่างของสายตัวเองส่ง (ดูหัวไฟล์ของตัวอย่าง)
      - เลื่อนลงกด **สร้างรหัส**
-  3) BENTO IDE: ถ้ายังไม่ได้ต่อ reTerminal กด **Connect** ขึ้น PIN 6 หลัก แล้วที่ reTerminal เปิด **Settings › BENTO IDE** พิมพ์ PIN (IDE ถาม **Is this your board?** กด **Yes**) จากนั้นเปิด TERMINAL พิมพ์ทีละบรรทัด:
+  3) BENTO IDE: ถ้ายังไม่ได้ต่อ reTerminal กด **Connect** ขึ้น PIN 6 หลัก (ใช้ได้ 2 นาที) แล้วที่ reTerminal เปิด **Settings › BENTO IDE** พิมพ์ PIN จากนั้น reTerminal ถาม PIN 4 หลักของเครื่อง (โค้ชบอก) แล้ว IDE ถาม **Is this your board?** กด **Yes** จากนั้นเปิด TERMINAL พิมพ์ทีละบรรทัด:
      ```python
      import mqtt
      mqtt.pair("<รหัสจาก Scene>", "<IP ของเครื่องที่เปิด Scene>", <พอร์ตบนแผ่นจับคู่>, timeout=120)
@@ -145,10 +169,11 @@
   <img src="../../slides/img/course/s08-pair-join.webp" alt="เลข 3 แผ่นรหัสจับคู่บอร์ดและปุ่มเสร็จ เลข 4 การ์ดบอร์ดขอเข้าร่วม ชื่ออุปกรณ์ บทบาท และปุ่มรับเข้า" width="560">
 
   ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก ในภาพจับคู่ Eva Kit ชื่อ `dk-01` บทบาทเซนเซอร์ ของเราตั้งชื่อ `ret-<เลขโต๊ะ>` และเลือกบทบาทผู้ควบคุม หน้าตาฟอร์มเหมือนกัน รหัส คิวอาร์ IP และรหัสชิปถูกปิดไว้ เลขในภาพตรงกับข้อ 1–4
-- **ผ่านเมื่อ:** ชื่อ `ret-<เลขโต๊ะ>` ขึ้นในรายการ **บอร์ดและเบราว์เซอร์ที่จับคู่แล้ว** และ TERMINAL ของ reTerminal แสดงผลที่มี `device_id`
+- **ควรเห็น:** ชื่อ `ret-<เลขโต๊ะ>` ขึ้นในรายการ **บอร์ดและเบราว์เซอร์ที่จับคู่แล้ว** และ TERMINAL แสดงผลที่มี `device_id`
+- **ผ่านเมื่อ:** เห็นชื่อบอร์ดในรายการที่จับคู่แล้ว (ของโค้ช หรือของเราเมื่อบอร์ดพร้อม)
 - **ติดขัด:** ขึ้น `cannot reach the Scene` แปลว่า IP ไม่อยู่วงเดียวกัน หรือไฟร์วอลล์ของ Mac ยังไม่อนุญาต (System Settings › Network › Firewall › Options)
 
-### งานรวม (ระดับ 5): จอหน้างานของฉันขึ้น LIVE
+### งานรวม (ระดับ 5): รันจอหน้างานให้ขึ้น LIVE
 - **เป้า:** ตัวอย่าง `hmi-<ชุด>-scene-basic` ของสายตัวเองรันบน reTerminal ด้วยค่าจริงจาก Scene และส่งสถานะกลับให้ Scene ได้
 - **ทำ:**
   0) ใน IDE กด **Examples** พิมพ์ id จากช่อง "บน reTerminal" ของตาราง 4.0 ในช่องค้นหา แล้วกด **Open in Python**
@@ -159,21 +184,24 @@
      - ใน IDE ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
      - วางทับ
   2) **ไม่ต้องแก้บรรทัด `mqtt.connect(...)`** ตัวอย่างเข้าระบบด้วยชื่อที่จับคู่ไว้เอง
-  3) **Program to Device** ลง reTerminal รอจนป้ายมุมจอเปลี่ยนจาก **SIM** เป็น **LIVE**
+  3) **Program to Device** ลง reTerminal (ถาม **Replace main.py on the board?** กด Replace) รอจนป้ายมุมจอเปลี่ยนจาก **SIM** เป็น **LIVE** TERMINAL อาจไม่ขึ้นบรรทัดแรก ๆ หลัง Restarted MicroPython ให้ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run อีกครั้ง
   4) แตะ **ส่งสถานะ** บนจอ แล้วในแผงข้อความ MQTT กดตัวกรอง **บอร์ด** ต้องเห็นแถว `<คำนำหน้า>gateway/status`
   5) เล่นเหตุขัดข้องเดิมจากกิจกรรม 2 ดูว่าจอ reTerminal เปลี่ยนตามไหม แล้วรีเซ็ต
-- **ผ่านเมื่อ:** โค้ชเห็นป้าย LIVE บนจอ ชื่อบอร์ดขึ้นใต้หัวข้อ **บอร์ด** ในแผงต่อบอร์ด และแถว `gateway/status` ที่มาจากบอร์ดในแผงข้อความ MQTT
+- **ควรเห็น (ผ่านเมื่อโค้ชเห็นครบ 3):** ป้าย LIVE บนจอ ชื่อบอร์ดขึ้นใต้หัวข้อ **บอร์ด** ในแผงต่อบอร์ด และแถว `gateway/status` ที่มาจากบอร์ดในแผงข้อความ MQTT
+- **บอร์ดไม่พร้อม:** ข้อ 3 กด **Run on Emulator** แทน แล้วทำข้อ 4–5 ที่ Scene กด **เริ่ม** ภารกิจของสาย ควรเห็นการ์ดภารกิจในตาราง 4.1 ขึ้น **ผ่าน** (Scene 0.7.3 Emulator) สายนอกตาราง โค้ชเฉลยบนจอ
 - **ติดขัด:** ค้าง SIM แปลว่า 5 บรรทัดยังเป็นค่าเดิม (ยังไม่ได้เลือกบรรทัด 1–6 ก่อนวาง) หรือ Scene ยังไม่แชร์
 
 ### ผสมจริง + จำลอง ขั้น A: บอร์ดจริงอ่านเซนเซอร์จำลอง
 - **เป้า:** reTerminal จริงอ่านค่าจากอุปกรณ์จำลองของ Scene
 - **ทำ:** ฟาร์มผัก: ตัวอย่าง `hmi-farm-scene-basic` ฟังหัวข้อ `farm/field/soil1` ค่าอยู่ใต้คีย์ `soil` สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์
+- **ควรเห็น:** แถว `farm/field/soil1` ในแผงข้อความ MQTT (`T_SOIL` บรรทัด 80 ของ `hmi-farm-scene-basic`)
 - **ผ่านเมื่อ:** ชี้ได้ว่าค่าดิน (หรือค่าของสายตัวเอง) บนจอ reTerminal มาจากหัวข้อไหน และเป็นของ **จำลอง**
+- **บอร์ดไม่พร้อม:** กด Run on Emulator ตัวอย่างเดียวกัน แล้วดูแถวเดียวกันในแผงข้อความ
 - **อ่านต่อ:** [ผสมจริง + จำลอง](../../tracks/HYBRID_th.md)
 
 ### ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 - **เป้า:** รู้ว่าบอร์ดและจอใช้ broker ของ Scene ที่จับคู่
-- **ทำ:** Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน ทางหลักบนโบรกเกอร์ห้องเรียนคือ TLS พอร์ต `8886` (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต `1884` ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป และต่อได้เฉพาะ `broker.bentoedge.com` โฮสต์อื่นยังขึ้น `no CA from pairing` เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต `1884` (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) รูปแบบเต็มอยู่ในลิงก์ "ค่าที่ต้องใช้" ด้านล่าง
+- **ทำ:** Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน ทางหลักบนโบรกเกอร์ห้องเรียนคือ TLS พอร์ต `8886` (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป และต่อได้เฉพาะ `broker.bentoedge.com` โฮสต์อื่นยังขึ้น `no CA from pairing` เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต `1884` (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) รูปแบบเต็มอยู่ในลิงก์ "ค่าที่ต้องใช้" ด้านล่าง
 - **ผ่านเมื่อ:** บอกได้ว่าข้อมูลของงานผ่าน broker ของ Scene ที่จับคู่
 - **อ่านต่อ:** [ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้](../../tracks/CLASS_BROKER_th.md)
 
@@ -181,22 +209,32 @@
 - **เป้า:** ย้ายตัวอย่างของกลุ่มจาก Emulator ขึ้น reTerminal ที่จับคู่แล้ว และให้ภารกิจของกลุ่มตัดสินบนบอร์ดจริง
 - **ทำ:** ทำ 4 ขั้นในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md) กับตัวอย่างระดับกลางของกลุ่ม แต่ขั้น 2 วาง 5 บรรทัดจากแผงต่อบอร์ดของ Scene ที่แชร์แล้ว (บรรทัด `BROKER` เป็น IP ของโน้ตบุ๊ก) แล้วรันบน reTerminal กลุ่ม B ที่ใช้ `auto_fill` ทำได้ตั้งแต่คาบนี้ เพราะบอร์ดจริงคุยกับ PLC ได้
 
-  <img src="../../slides/img/course/myscene-s09-ret.webp" alt="เลข 1 แถวบอร์ด bento-farm-mid ต่ออยู่ เลข 2 ภารกิจเติมน้ำอัตโนมัติ ผ่าน ครบทุกข้อใน 3 นาที 0 วินาที" width="560">
+  <img src="../../slides/img/course/myscene-s09-ret.webp" alt="เลข 1 แถวบอร์ด bento-farm-mid เลข 2 การ์ดผลภารกิจเติมน้ำอัตโนมัติ (ภาพตัวอย่างจาก Scene 0.6.9)" width="560">
 
-  *① reTerminal ของเราในแผงต่อบอร์ด ② ผลภารกิจ ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก ภารกิจ auto_fill บน reTerminal จริง IP ถูกปิดไว้*
+  *ภาพตัวอย่างหน้าตาการ์ดจาก BENTO Scene 0.6.9 ฟาร์มผัก ① แถวบอร์ดในแผงต่อบอร์ด ② การ์ดผลภารกิจ auto_fill IP ถูกปิดไว้ ผลของกลุ่มเรา โค้ชเฉลยบนจอ*
 
-- **ผ่านเมื่อ:** ชื่อ reTerminal ของเราขึ้นในแผงต่อบอร์ด และมีภาพผลภารกิจของกลุ่ม ผ่านหรือไม่ผ่านก็ได้ ขอให้บอกได้ว่าเพราะอะไร
+- **ควรเห็น:** ชื่อ reTerminal ของเราขึ้นในแผงต่อบอร์ด (บอร์ดไม่พร้อม: ทำขั้น 2 ที่ Emulator ที่ต่อ Scene แทน)
+- **ผ่านเมื่อ:** มีภาพผลภารกิจของกลุ่ม ผ่านหรือไม่ผ่านก็ได้ ขอให้บอกได้ว่าเพราะอะไร (ผลของกลุ่ม โค้ชเฉลยบนจอ)
 - **ติดขัด:** แผงต่อบอร์ดไม่ขึ้นชื่อ reTerminal ให้เทียบ 5 บรรทัดบนสุดของไฟล์กับแผงต่อบอร์ดอีกครั้ง Scene ต้องแชร์ในเครือข่ายแล้ว (กิจกรรมก่อนหน้า)
 
 ### ความสามารถเพิ่มเติม (ไม่บังคับ)
-- **เพิ่มเติม 1: Eva Kit เข้าหน้างานด้วย** รหัสจับคู่ใช้ได้ครั้งเดียว Eva Kit จึงต้องได้รหัสใหม่ของตัวเอง
+- **เพิ่มเติม 1: Eva Kit เข้าหน้างานด้วย** (โค้ชสาธิตก่อน) รหัสจับคู่ใช้ได้ครั้งเดียว Eva Kit จึงต้องได้รหัสใหม่ของตัวเอง
   1) ที่ Scene กดป้าย **แชร์แล้ว** แล้วกด **จับคู่บอร์ด** ชื่อ `eva-<เลขโต๊ะ>` ตั้งบทบาทและหัวข้อแบบกิจกรรม 4 ข้อ 2 แล้วกด **สร้างรหัส**
   2) ใน IDE ที่ **Welcome** เลือก **PSoC Edge Eval Kit** เสียบสาย กด **Connect** เลือก **KitProg3** แล้วที่ TERMINAL พิมพ์ `import mqtt` และ `mqtt.pair("<รหัส>", "<IP ของเครื่องที่เปิด Scene>", <พอร์ตบนแผ่นจับคู่>, timeout_ms=120000)` แล้วกลับไปที่ Scene กด **รับเข้า**
   3) เปิดตัวอย่างในช่อง "บน Eva Kit" ของตาราง 4.0 กด **Open in Python** วาง 5 บรรทัดแบบงานรวมข้อ 1 แล้ว **Program to Device** ไม่ต้องแก้ `CLIENT`
 
-  **ผ่านเมื่อ:** บอร์ดสองตัวขึ้นในรายการบอร์ดพร้อมกัน **ติดขัด:** จับคู่ไม่ได้ ให้จดข้อความที่ขึ้นไว้แล้วหยุดที่ขั้นนี้ เพราะ Scene ที่แชร์แบบเฉพาะที่จับคู่ไม่รับบอร์ดที่ยังไม่จับคู่
-- **เพิ่มเติม 2: ให้ Scene ตัดสิน** ตอนที่ reTerminal LIVE อยู่ กด **ใช้ ×N** ถ้าขึ้น แล้วกด **เริ่ม** ภารกิจจากกิจกรรม 3 **ผ่านเมื่อ:** ภารกิจจบ และถ้าภารกิจต้องการคำเตือนที่ตัวอย่าง basic ไม่ได้ส่ง บอกได้ว่าขาดคำเตือนอะไร
+  **ควรเห็น:** บอร์ดสองตัวขึ้นในรายการบอร์ดพร้อมกัน **Eva Kit ไม่พร้อม:** ดูภาพ แล้ว Run on Emulator ตัวอย่างเดิมแทน **ติดขัด:** จับคู่ไม่ได้ ให้จดข้อความที่ขึ้นไว้แล้วหยุดที่ขั้นนี้ เพราะ Scene ที่แชร์แบบเฉพาะที่จับคู่ไม่รับบอร์ดที่ยังไม่จับคู่
+- **เพิ่มเติม 2: ให้ Scene ตัดสิน** ตอนที่ reTerminal LIVE อยู่ กด **ใช้ ×N** ถ้าขึ้น แล้วกด **เริ่ม** ภารกิจจากกิจกรรม 3 **ผ่านเมื่อ:** ภารกิจจบ และถ้าภารกิจต้องการคำเตือนที่ตัวอย่าง basic ไม่ได้ส่ง บอกได้ว่าขาดคำเตือนอะไร (ผลของสายนอกตาราง 4.1: โค้ชเฉลยบนจอ)
 - **เพิ่มเติม 3: ความเร็วของเวลา** สลับ **×1** กับ **×10** แล้วจับเวลาว่าค่าหลักบนการ์ดของระบบเปลี่ยนเร็วขึ้นราวกี่เท่า **ผ่านเมื่อ:** เขียน 1 ประโยคว่าทำไมภารกิจที่ ×10 จึงจบได้ใน 1–2 นาที
+- **เพิ่มเติม 4: เปิดจอบ่อปลาบน Eva Kit (ไม่ต่อ Scene)** ตัวอย่าง [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) ใช้จริง: ฟาร์มปลาเฝ้าออกซิเจนในน้ำและสั่งเครื่องตีน้ำ
+  1) ใน IDE ต่อ Eva Kit ให้ป้ายเป็น **Connected** (Welcome › PSoC Edge Eval Kit › Connect › KitProg3)
+  2) กด **Examples** พิมพ์ `Fish Pond` คลิกการ์ด แล้วกด **Open in Python**
+  3) กด **Program to Device** (ถ้าถาม Replace กด Replace)
+  4) หมุนลูกบิด POTEN แทนหัววัดออกซิเจน ดูค่าออกซิเจนบนจอ แล้วแตะ **ให้อาหารตอนนี้**
+
+  <img src="../../slides/img/course/eva-fish-2-open.webp" alt="การ์ดบ่อปลาอัจฉริยะใน Examples และปุ่ม Open in Python" width="420"> <img src="../../slides/img/course/eva-fish-4-running.webp" alt="ขึ้น Upload Successful และ Your program is running on the board" width="420">
+
+  **ควรเห็น:** ขึ้น Upload Successful และโปรแกรมรันบนบอร์ด TERMINAL หยุดที่ `>>>` เพราะโปรแกรมนี้ไม่พิมพ์อะไร ผลอยู่ที่จอบอร์ด จอนี้ไม่มีป้าย SIM/LIVE เพราะไม่ต่อ Scene ค่า pH กับอุณหภูมิบนจอเป็นค่าจำลอง **Eva Kit ไม่พร้อม:** กด **Run on Emulator** แล้วหมุนลูกบิดในแผง HW
 
 ## 5. Design Thinking สัปดาห์นี้
 
@@ -276,7 +314,7 @@ s09 | กิจกรรม _/5 | มั่นใจ _/5 | สาย ____ ระ
 | reTerminal ก่อน 2.3.3 ต่อ Scene ที่เปิด TLS ไม่ได้ | ปิด **โหมด TLS ของโบรกเกอร์** แล้วกด **บันทึกและเริ่มโบรกเกอร์ใหม่** ถ้าจับคู่ตอนยังเปิดอยู่ ต้องจับคู่ใหม่ |
 | TERMINAL ขึ้น `mqtt: paired over TLS, so port … (plain) becomes TLS port … with the pinned CA` | เป็นเรื่องปกติของรุ่น 2.3.3 ขึ้นไป หลังจับคู่ `mqtt.connect()` ต่อพอร์ต TLS ให้เอง ไม่ต้องแก้อะไร |
 | จะจับคู่บนเครือข่ายอื่นนอกห้องเรียน | ขั้นจับคู่ยังไม่เข้ารหัสบนเฟิร์มแวร์ทุกรุ่นที่ออกแล้ว (Eva Kit, Dev Kit และ reTerminal) แม้ Scene จะเปิดโหมด TLS อยู่ ใครในวงเดียวกันที่ดักฟังได้อาจเห็นรหัสจับคู่ ให้จับคู่บนเครือข่ายของห้องที่ไว้ใจได้เท่านั้น |
-| รหัสจับคู่ใช้ไม่ได้แล้ว | รหัสใช้ได้ครั้งเดียว ภายใน 10 นาที กด สร้างรหัสใหม่ บน Scene |
+| รหัสจับคู่ใช้ไม่ได้แล้ว | รหัสใช้ได้ครั้งเดียว กด สร้างรหัสใหม่ บน Scene |
 | ไม่แน่ใจว่าใส่ `timeout=` หรือ `timeout_ms=` | reTerminal ใช้ `timeout=` เป็นวินาที ส่วน Eva Kit ใช้ `timeout_ms=` อย่าสลับกัน |
 | Scene เป็นภาษาอังกฤษ หาปุ่ม **รับเข้า** ไม่เจอ | หน้าจอภาษาอังกฤษเขียนว่า Let in |
 | กด **รับเข้า** แล้วแผ่นรหัสยังเปิดอยู่ | การ์ดปิดไปแล้ว กด **เสร็จ** ที่แผ่นรหัส แผ่นนี้มี QR ด้วย แต่วันนี้เราพิมพ์รหัสเองที่ TERMINAL |
