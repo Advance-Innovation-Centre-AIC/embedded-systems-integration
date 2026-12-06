@@ -172,26 +172,28 @@ Embedded Systems Integration · คาบ 2 / 15
 <div style="flex:15;background:#8e24aa"><b>0:45</b>โค้ช<br>สาธิต</div>
 <div style="flex:60;background:#2e7d32"><b>1:00</b>ลงมือ<br>กิจกรรม 1 → 4</div>
 <div style="flex:10;background:#ff9f1c"><b>2:00</b>พัก</div>
-<div style="flex:30;background:#c62828"><b>2:10</b>งานรวม<br>แผนที่สี่บทบาท</div>
+<div style="flex:30;background:#c62828"><b>2:10</b>ภารกิจ Scene<br>+ งานรวม</div>
 <div style="flex:10;background:#f9a825"><b>2:40</b>DT</div>
 <div style="flex:10;background:#37474f"><b>2:50</b>สรุปท้ายคาบ</div>
 </div>
+
+<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว) · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
 <div class="credit">ภาพจาก BENTO Emulator · ใบงาน sessions/s02-kickoff/README.md</div>
 
 ---
 
-## เริ่มตรงไหนดี เลือกประตูที่ถนัด
+## ภารกิจของวันนี้: ทำ 5 อย่าง จบด้วยภารกิจของ Scene 1 ข้อ
 
-<div class="trio anim-in">
-<figure><img src="img/ex/blink-led.webp" alt="แผงฮาร์ดแวร์จำลองของ BENTO Emulator ไฟ RGB สีแดงติด"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a> กด Open in Python แล้วกด Run on Emulator ได้เลย ยังไม่ต้องต่อบอร์ด</figcaption></figure>
-<figure><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px;background:#fff;border:1px solid #cfd8dc;border-radius:8px" role="img" aria-label="ภาพย่อสี่ชิ้นของระบบ Scene Eva Kit reTerminal และ Mobile App"><rect x="12" y="12" width="376" height="140" rx="12" fill="#f3eefb" stroke="#5e35b1" stroke-width="2"/><text x="24" y="36" font-size="16" font-weight="700" fill="#5e35b1">BENTO Scene = หน้างานจำลอง</text><path d="M128 95 H150 M260 95 H282 M205 135 V178" stroke="#90a4ae" stroke-width="3"/><rect x="28" y="55" width="100" height="80" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><rect x="150" y="55" width="110" height="80" rx="10" fill="#e0f2f1" stroke="#00897b" stroke-width="3"/><rect x="282" y="55" width="92" height="80" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="3"/><rect x="95" y="178" width="220" height="48" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><g font-size="16" font-weight="700" text-anchor="middle"><text x="78" y="100" fill="#1565c0">Eva Kit</text><text x="205" y="100" fill="#00695c">reTerminal</text><text x="328" y="100" fill="#4527a0">PLC</text><text x="205" y="208" fill="#e65100">Mobile App</text></g></svg><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "สี่ชิ้นของระบบ" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ Smart HMI บ้านพักผู้สูงอายุในโหมด SIM"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้ ถามตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</figcaption></figure>
-</div>
+| | ทำอะไร (เครื่องมือ) | เห็นอะไรเมื่อเสร็จ | ใช้ได้จริงตรงไหน |
+|---|---|---|---|
+| <img src="img/ex/aiot-s01-01-first-line.webp" alt="จอบอร์ดขึ้นบรรทัดแรก" style="height:44px;filter:none"> | **1 ส่งโปรแกรมแรกลงบอร์ด** (BENTO IDE ปุ่ม Program to Device) | ไฟบนบอร์ดกะพริบตามที่เราแก้ | ก่อนทำงานจริง ต้องรู้ว่าเครื่องมือส่งโปรแกรมถึงบอร์ดได้ |
+| <img src="img/ex/hmi-ambient-evening.webp" alt="จอบรรยากาศหน้าต่างยามเย็น" style="height:44px;filter:none"> | **2 หา "ลูปเดียว" ในจอบรรยากาศ** (BENTO Emulator) | แตะโคมไฟบนจอ แล้วโคมไฟเปลี่ยนในรอบถัดไป | อุปกรณ์หน้างานทุกชิ้นวนรอบแบบเดียวกัน คือ วัด ตัดสิน ทำ โชว์ |
+| <img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ Smart HMI ในโหมด SIM" style="height:44px;filter:none"> | **3 เลือกหน้างานของฉัน 1 แถว แล้วรันจอ Smart HMI** (Emulator) | ป้าย SIM = ยังไม่ต่อ Scene ใช้ค่าจำลองไปก่อน | ดูหน้างานที่เราสนใจได้ก่อนมีอุปกรณ์จริง |
+| <img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอแสดงค่าเซนเซอร์ทุกตัวของ Eva Kit" style="height:44px;filter:none"> | **4 รู้จักเซนเซอร์บน Eva Kit** (บอร์ดจริง) | ตาราง 3 ช่อง: ทำอะไรกับบอร์ด ค่าไหนขยับ | รู้ว่าเซนเซอร์ตัวไหนใช้แทนอุปกรณ์ของหน้างานได้ |
+| <img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจของ BENTO Scene ขึ้นผ่าน" style="height:44px;filter:none"> | **5 ภารกิจของ Scene (หลังพัก 2:10)** (BENTO Scene แท็บ ภารกิจ) | แท็บภารกิจบอกว่า ผ่าน หรือ ไม่ผ่าน และบอร์ดต้องตอบอะไร | ภารกิจ คือโจทย์ที่หน้างานจำลองตั้งให้บอร์ดตอบ เช่น ประตูตู้แช่เปิดค้างต้องเตือน |
 
-<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
-
-<div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene (ภาพแท็บภารกิจมาจาก Scene รุ่นเก่า ชื่อปุ่มอาจต่างเล็กน้อย) · ทำตามลำดับ 1 → 5 ติดข้อไหนเรียกโค้ช</div>
 
 ---
 
@@ -444,8 +446,6 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ---
 
-<!-- /video:RfhgL6lJMj0 -->
-
 ## ลองเล่น ตัวอย่างแผนที่: บ่อปลานิล
 
 <div class="play">
@@ -454,16 +454,14 @@ Embedded Systems Integration · คาบ 2 / 15
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank">hmi-farm-fish-pond</a> (แถวบ่อปลาของกิจกรรม 3)</div>
 </div>
 <div>
-
-| บทบาท | ในบ่อปลา |
-|---|---|
-| **Scene** | บ่อ 3 บ่อ เครื่องตีน้ำ เครื่องให้อาหาร |
-| **reTerminal** | จอในโรงเก็บอาหาร ดูออกซิเจนทุกบ่อ กดเปิดตีน้ำเอง |
-| **Eva Kit** | ติดเครื่องตีน้ำ ฟังเสียงมอเตอร์ วัดการสั่น |
-| **Mobile App** | เจ้าของอยู่บ้าน รู้ทันทีถ้าออกซิเจนต่ำ |
-
-<div class="see"><b>สังเกต</b> Eva Kit ไม่ได้วัดออกซิเจน เพราะไม่มีหัววัดนั้น จึงทำงานที่ทำได้จริง คือฟังเสียงและวัดการสั่นของเครื่อง</div>
-
+<ol class="steps">
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>) ตัวอย่างนี้ไม่มีบรรทัด <code>SCENE_IP</code> เพราะบ่อปลาไม่ต่อ Scene<br>กด <b>Run on Emulator</b></span></li>
+<li><span>กด <b>HW</b> เปิดแผง Virtual Hardware Console แล้วหมุนลูกบิด <b>POTEN</b> ช้า ๆ (ลูกบิดแทนหัววัดออกซิเจน)<br>ดูเลขใหญ่ วงกลม และคำใต้เลข</span></li>
+<li><span>ลดลูกบิดจนเลขต่ำกว่า 4.0 แล้วดูการ์ดเครื่องตีน้ำ</span></li>
+<li><span>แตะปุ่มเครื่องตีน้ำ 1 ครั้ง แล้วแตะ <b>ให้อาหารตอนนี้</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> เลขต่ำกว่า 5.0 คำเปลี่ยนเป็น "เริ่มต่ำ ปลาเครียด" ต่ำกว่า 3.0 เป็น "ต่ำมาก ปลาลอยหัว" ต่ำกว่า 4.0 เครื่องตีน้ำเปิดเองเพราะช่องตีน้ำอัตโนมัติถูกติ๊กอยู่ แตะปุ่มตีน้ำแล้วช่องนั้นถูกปลดติ๊ก (สั่งเอง) แตะให้อาหารแล้วการ์ดขึ้น "กำลังให้อาหาร" ราว 5 วินาที</div>
+<div class="tip"><b>สังเกต</b> Scene ดูแลบ่อ เครื่องตีน้ำ และเครื่องให้อาหาร · reTerminal ดูออกซิเจนทุกบ่อ · Eva Kit ไม่มีหัววัดออกซิเจน จึงฟังเสียงมอเตอร์และวัดการสั่นแทน · Mobile App แจ้งเจ้าของเมื่อออกซิเจนต่ำ</div>
 </div>
 </div>
 
@@ -567,9 +565,9 @@ Embedded Systems Integration · คาบ 2 / 15
 
 # กิจกรรมของวันนี้
 
-<div class="lead">ทำคนเดียวได้ทุกกิจกรรม เลขกิจกรรมที่ผ่านคือระดับของวันนี้</div>
+<div class="lead">วันนี้มี 5 ภารกิจ ทำคนเดียวได้ทุกข้อ ภารกิจที่ผ่านคือระดับของวันนี้ ข้อ 5 เป็นภารกิจของ Scene ทำหลังพัก</div>
 
-<div class="flow"><b>กิจกรรม 1<br>ไฟดวงแรก</b><i>→</i><b>กิจกรรม 2<br>Ambient</b><i>→</i><b>กิจกรรม 3<br>Smart HMI SIM</b><i>→</i><b>กิจกรรม 4<br>ทุกเซนเซอร์</b><i>→</i><b>งานรวม<br>แผนที่สี่บทบาท</b></div>
+<div class="flow"><b>ภารกิจ 1<br>ไฟดวงแรก</b><i>→</i><b>ภารกิจ 2<br>ลูปเดียว Ambient</b><i>→</i><b>ภารกิจ 3<br>Smart HMI SIM</b><i>→</i><b>ภารกิจ 4<br>ทุกเซนเซอร์</b><i>→</i><b>ภารกิจ 5<br>ภารกิจของ Scene</b></div>
 
 <div class="budget"><span>ชื่อบอร์ด <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>ส่งลงบอร์ด <b>Program to Device</b></span><span>พัก <b>2:00</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
@@ -770,6 +768,27 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
+<!-- /video:ldYzbV0NDp8 -->
+
+## ผสมจริง + จำลอง ขั้น A: Emulator อ่านค่าจำลองของ Scene
+
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> เห็นว่าค่าบนจอ Smart HMI ที่ขึ้น LIVE มาจากอุปกรณ์จำลองของ Scene<br><b>ก่อนเริ่ม:</b> เปิด Scene ระบบของสายตัวเอง ทำข้อ 1 ของกิจกรรม 1 คาบ 1 (ป้ายใต้แถบบนต้องเป็น <b>เครื่องนี้เท่านั้น</b>)<br><b>ทำ:</b> ① ใน Scene แผง <b>ต่อบอร์ด</b> (ซ้ายบน) กด <b>วิธีต่อบอร์ดใหม่</b> ② เลื่อนแผงลงจนเห็นกล่องโค้ด 5 บรรทัด กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง ③ ใน IDE เปิด Smart HMI ระดับ basic ของสายตัวเอง (ตารางสายของคาบ 9) ด้วย <b>Open in Python</b> ④ ลากเลือกบรรทัด 1–5 (ตั้งแต่ <code>SCENE_IP</code> ถึง <code>PLC_PORT</code>) แล้ววางทับ ⑤ กด <b>Run on Emulator</b> ⑥ Chrome ถามขอเข้าถึงอุปกรณ์ในเครือข่าย กด <b>Allow</b> ⑦ ป้ายเปลี่ยนจาก SIM เป็น <b>LIVE</b> ⑧ ใน Scene เปิดแผง <b>ข้อความ MQTT</b> ดูคอลัมน์ <b>ที่มา</b><br><b>ผ่านเมื่อ:</b> ชี้ได้ 1 ค่าบนจอที่มาจาก Scene (จำลอง) และชี้แถวของค่านั้นในแผงข้อความ MQTT ได้</div>
+
+<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
+
+---
+
+## สนามของฉัน: เลือกหน้างานและภารกิจของฉัน
+
+<div class="cols"><div class="c40"><div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่ากลุ่มของเราใช้ระบบไหนใน Scene และภารกิจของฉันคืออะไร<br><b>ทำ:</b> 1) เลือกกลุ่มของเราจากตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> 2) ใน Scene เปิดระบบของกลุ่ม แผงล่างขวากดแท็บ <b>ภารกิจ</b> 3) เลือกภารกิจ 1 ข้อ อ่านชื่อ บรรทัด <b>เริ่มด้วย …</b> และหมายเหตุ <b>ก่อนเริ่ม:</b> 4) ใน IDE เปิดตัวอย่างของกลุ่ม (ตัวอย่างบน Eva Kit ในตาราง) ด้วย <b>Open in Python</b> 5) ในแผง <b>OUTLINE</b> ทางขวาของตัวแก้โค้ด คลิก <code>on_&lt;id ของภารกิจ&gt;()</code> 6) วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ทับบรรทัด 1–5 แล้วกด <b>Run on Emulator</b> (วิธีเดียวกับขั้น A ของหน้าก่อน) 7) ก่อนส่งลงบอร์ด คืน <code>SCENE_IP = ""</code> แล้วกด <b>Program to Device</b> ให้ Eva Kit รันโหมด SIM<br><b>ผ่านเมื่อ:</b> ภาพแท็บภารกิจที่เลือก และชื่อฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่ตอบภารกิจนั้น</div></div>
+<div>
+<div class="shot"><img src="img/course/myscene-card.webp" alt="แท็บภารกิจ การ์ดม่านแสงถูกบัง เครื่องอัดต้องหยุด บรรทัดเริ่มด้วย และหมายเหตุก่อนเริ่ม กับปุ่มเริ่ม" style="max-height:215px"></div>
+<div class="duo"><figure><img src="img/course/myscene-board.webp" alt="แผงต่อบอร์ดขึ้นบอร์ด bento-mc-mid ต่ออยู่" style="max-height:150px"></figure><figure><img src="img/course/myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที" style="max-height:150px"></figure></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ส่วนเครื่องจักรโรงงาน ① การ์ดภารกิจ: อ่านชื่อ บรรทัดเริ่มด้วย และก่อนเริ่ม ② บอร์ดจาก Emulator ขึ้นในแผงต่อบอร์ด ③ ผลหลังกดเริ่ม</div></div>
+</div></div>
+
+---
+
 ## งานรวม: แผนที่สี่บทบาทของหน้างานที่ฉันสนใจ
 
 <div class="cols">
@@ -799,23 +818,6 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 </div>
 </div>
 </div>
-
----
-
-## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
-
-<div class="cols">
-<div>
-<div class="shot"><img src="img/course/s01-ret-pin.webp" alt="ซ้าย หน้า Welcome การ์ด BENTO RPi (reTerminal) ขวา ปุ่ม Connect และการ์ด Program your BENTO RPi ที่มี PIN 6 หลัก" style="max-height:300px"></div>
-<div class="quest"><b class="lv">เพิ่มเติม A</b> จอเดียวกันบน reTerminal · ① ต่อ reTerminal เข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก ② กด <b>Welcome</b> แล้วกด <b>›</b> ข้างแถวการ์ดจนเห็น <b>BENTO RPi (reTerminal)</b> และคลิกการ์ดนั้น ③ เปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> ด้วย Open in Python ④ กด <b>Connect</b> (ขวาบน) IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อม PIN 6 หลัก (หมดอายุใน 2 นาที) ⑤ ที่ reTerminal ไปที่ <b>Settings › BENTO IDE</b> แล้วพิมพ์ PIN ⑥ IDE ถาม <b>Is this your board?</b> กด <b>Yes</b> ⑦ กด <b>Program to Device</b> (ขั้นละเอียดในใบงาน)<br><b>ผ่านเมื่อ:</b> จอ reTerminal ขึ้นแอปพร้อมป้าย SIM และเล่าได้ว่าต่างจากบน Eva อย่างไร</div>
-</div>
-<div>
-<div class="shot"><img src="img/ex/aiot-s01-10-board-knows-itself.webp" alt="จอบอร์ดตอบว่ามี LED 3 ดวง ปุ่ม 1 ปุ่ม และ machine ไม่มีคำสั่งใดบ้าง"></div>
-<div class="quest"><b class="lv">เพิ่มเติม B</b> ถามบอร์ดว่ามีอะไร · ส่ง <a href="https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself" target="_blank"><code>aiot-s01-10-board-knows-itself</code></a> ลงบอร์ด<br><b>ผ่านเมื่อ:</b> บอกได้ว่า LED กี่ดวง ปุ่มกี่ปุ่ม และ <code>machine</code> ของบอร์ดนี้ไม่มีคำสั่งไหนที่โค้ดจากเน็ตชอบเรียก</div>
-</div>
-</div>
-
-<div class="credit">ซ้าย: ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น ② ④ ⑤ · ขวา: ภาพจาก BENTO Emulator</div>
 
 ---
 
@@ -881,24 +883,20 @@ CLIENT = "bento-care-basic"  # ห้ามซ้ำเพื่อน
 
 ---
 
-<!-- /video:ldYzbV0NDp8 -->
+## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
-## ผสมจริง + จำลอง ขั้น A: Emulator อ่านค่าจำลองของ Scene
-
-<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> เห็นว่าค่าบนจอ Smart HMI ที่ขึ้น LIVE มาจากอุปกรณ์จำลองของ Scene<br><b>ก่อนเริ่ม:</b> เปิด Scene ระบบของสายตัวเอง ทำข้อ 1 ของกิจกรรม 1 คาบ 1 (ป้ายใต้แถบบนต้องเป็น <b>เครื่องนี้เท่านั้น</b>)<br><b>ทำ:</b> ① ใน Scene แผง <b>ต่อบอร์ด</b> (ซ้ายบน) กด <b>วิธีต่อบอร์ดใหม่</b> ② เลื่อนแผงลงจนเห็นกล่องโค้ด 5 บรรทัด กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง ③ ใน IDE เปิด Smart HMI ระดับ basic ของสายตัวเอง (ตารางสายของคาบ 9) ด้วย <b>Open in Python</b> ④ ลากเลือกบรรทัด 1–5 (ตั้งแต่ <code>SCENE_IP</code> ถึง <code>PLC_PORT</code>) แล้ววางทับ ⑤ กด <b>Run on Emulator</b> ⑥ Chrome ถามขอเข้าถึงอุปกรณ์ในเครือข่าย กด <b>Allow</b> ⑦ ป้ายเปลี่ยนจาก SIM เป็น <b>LIVE</b> ⑧ ใน Scene เปิดแผง <b>ข้อความ MQTT</b> ดูคอลัมน์ <b>ที่มา</b><br><b>ผ่านเมื่อ:</b> ชี้ได้ 1 ค่าบนจอที่มาจาก Scene (จำลอง) และชี้แถวของค่านั้นในแผงข้อความ MQTT ได้</div>
-
-<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
-
----
-
-## สนามของฉัน: เลือกหน้างานและภารกิจของฉัน
-
-<div class="cols"><div class="c40"><div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่ากลุ่มของเราใช้ระบบไหนใน Scene และภารกิจของฉันคืออะไร<br><b>ทำ:</b> 1) เลือกกลุ่มของเราจากตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> 2) ใน Scene เปิดระบบของกลุ่ม แผงล่างขวากดแท็บ <b>ภารกิจ</b> 3) เลือกภารกิจ 1 ข้อ อ่านชื่อ บรรทัด <b>เริ่มด้วย …</b> และหมายเหตุ <b>ก่อนเริ่ม:</b> 4) ใน IDE เปิดตัวอย่างของกลุ่ม (ตัวอย่างบน Eva Kit ในตาราง) ด้วย <b>Open in Python</b> 5) ในแผง <b>OUTLINE</b> ทางขวาของตัวแก้โค้ด คลิก <code>on_&lt;id ของภารกิจ&gt;()</code> 6) วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ทับบรรทัด 1–5 แล้วกด <b>Run on Emulator</b> (วิธีเดียวกับขั้น A ของหน้าก่อน) 7) ก่อนส่งลงบอร์ด คืน <code>SCENE_IP = ""</code> แล้วกด <b>Program to Device</b> ให้ Eva Kit รันโหมด SIM<br><b>ผ่านเมื่อ:</b> ภาพแท็บภารกิจที่เลือก และชื่อฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่ตอบภารกิจนั้น</div></div>
+<div class="cols">
 <div>
-<div class="shot"><img src="img/course/myscene-card.webp" alt="แท็บภารกิจ การ์ดม่านแสงถูกบัง เครื่องอัดต้องหยุด บรรทัดเริ่มด้วย และหมายเหตุก่อนเริ่ม กับปุ่มเริ่ม" style="max-height:215px"></div>
-<div class="duo"><figure><img src="img/course/myscene-board.webp" alt="แผงต่อบอร์ดขึ้นบอร์ด bento-mc-mid ต่ออยู่" style="max-height:150px"></figure><figure><img src="img/course/myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที" style="max-height:150px"></figure></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ส่วนเครื่องจักรโรงงาน ① การ์ดภารกิจ: อ่านชื่อ บรรทัดเริ่มด้วย และก่อนเริ่ม ② บอร์ดจาก Emulator ขึ้นในแผงต่อบอร์ด ③ ผลหลังกดเริ่ม</div></div>
-</div></div>
+<div class="shot"><img src="img/course/s01-ret-pin.webp" alt="ซ้าย หน้า Welcome การ์ด BENTO RPi (reTerminal) ขวา ปุ่ม Connect และการ์ด Program your BENTO RPi ที่มี PIN 6 หลัก" style="max-height:300px"></div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> จอเดียวกันบน reTerminal · ① ต่อ reTerminal เข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก ② กด <b>Welcome</b> แล้วกด <b>›</b> ข้างแถวการ์ดจนเห็น <b>BENTO RPi (reTerminal)</b> และคลิกการ์ดนั้น ③ เปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> ด้วย Open in Python ④ กด <b>Connect</b> (ขวาบน) IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อม PIN 6 หลัก (หมดอายุใน 2 นาที) ⑤ ที่ reTerminal ไปที่ <b>Settings › BENTO IDE</b> แล้วพิมพ์ PIN ⑥ IDE ถาม <b>Is this your board?</b> กด <b>Yes</b> ⑦ กด <b>Program to Device</b> (ขั้นละเอียดในใบงาน)<br><b>ผ่านเมื่อ:</b> จอ reTerminal ขึ้นแอปพร้อมป้าย SIM และเล่าได้ว่าต่างจากบน Eva อย่างไร</div>
+</div>
+<div>
+<div class="shot"><img src="img/ex/aiot-s01-10-board-knows-itself.webp" alt="จอบอร์ดตอบว่ามี LED 3 ดวง ปุ่ม 1 ปุ่ม และ machine ไม่มีคำสั่งใดบ้าง"></div>
+<div class="quest"><b class="lv">เพิ่มเติม B</b> ถามบอร์ดว่ามีอะไร · ส่ง <a href="https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself" target="_blank"><code>aiot-s01-10-board-knows-itself</code></a> ลงบอร์ด<br><b>ผ่านเมื่อ:</b> บอกได้ว่า LED กี่ดวง ปุ่มกี่ปุ่ม และ <code>machine</code> ของบอร์ดนี้ไม่มีคำสั่งไหนที่โค้ดจากเน็ตชอบเรียก</div>
+</div>
+</div>
+
+<div class="credit">ซ้าย: ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น ② ④ ⑤ · ขวา: ภาพจาก BENTO Emulator</div>
 
 ---
 
