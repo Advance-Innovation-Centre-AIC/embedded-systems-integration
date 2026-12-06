@@ -352,10 +352,13 @@ Embedded Systems Integration · คาบ 8 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a> → <b>Open in Python</b> → <b>Run on Emulator</b></span></li>
+<li><span>คลิกลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a> ให้ BENTO IDE เปิดตัวอย่างนี้</span></li>
+<li><span>กด <b>Open in Python</b></span></li>
+<li><span>กด <b>Run on Emulator</b></span></li>
 <li><span>ดูป้ายสถานะตัวใหญ่เปลี่ยน OK → WARN → ALERT ตามเส้นส้มและเส้นแดง</span></li>
 <li><span>เปิดลิ้นชัก Console ดูว่าบันทึกเฉพาะตอนสถานะเปลี่ยน</span></li>
-<li><span>ใน <code>level_of()</code> สลับให้ตรวจ <code>WARN_LIMIT</code> ก่อน <code>ALERT_LIMIT</code> แล้วรันใหม่</span></li>
+<li><span>ใน <code>level_of()</code> สลับให้ตรวจ <code>WARN_LIMIT</code> ก่อน <code>ALERT_LIMIT</code></span></li>
+<li><span>กด <b>Run on Emulator</b> อีกครั้ง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จบชุดข้อมูลเปลี่ยนสถานะ 4 ครั้งจาก 15 รอบ · พอสลับลำดับ ป้ายไม่มีทางเป็น ALERT เลย จึงต้องไล่จากเข้มที่สุดลงมา</div>
 </div>
@@ -394,7 +397,7 @@ Embedded Systems Integration · คาบ 8 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span><b>Welcome</b> ค้น <code>reTerminal</code> คลิก <b>BENTO RPi (reTerminal)</b> ปิด ✕ → เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> → <b>Open in Python</b> → <b>Run on Emulator</b></span></li>
+<li><span>กด <b>Welcome</b> แล้วพิมพ์ <code>reTerminal</code> ในช่อง <b>Search boards...</b><br>คลิกการ์ด <b>BENTO RPi (reTerminal)</b> แล้วกด ✕ ปิดหน้าต่าง<br>คลิกลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> ให้ IDE เปิดตัวอย่าง<br>กด <b>Open in Python</b><br>กด <b>Run on Emulator</b></span></li>
 <li><span>มองจอ 3 วินาที แล้วหันหน้าหนี ตอบ: ปกติไหม ต้องทำอะไร</span></li>
 <li><span>ชี้ 4 อย่าง: ป้ายสถานะ · ตัวเลขใหญ่ · คำบอก · ปุ่มรับทราบ</span></li>
 <li><span>จดว่าจอของเราวันนี้จะวางสี่อย่างนี้ตรงไหน</span></li>
@@ -534,7 +537,7 @@ Embedded Systems Integration · คาบ 8 / 15
 
 <div class="budget"><span>broker <b>broker.bentoedge.com</b> : <b>8886</b> TLS</span><span>topic <b>bento/&lt;ชื่อผู้ใช้&gt;/…</b></span><span>Eva <b>bento-esi-eva-&lt;โต๊ะ&gt;</b></span><span>reTerminal <b>bento-esi-ret-&lt;โต๊ะ&gt;</b></span><span>ข้อความ <b>&lt; 255 ไบต์</b></span></div>
 
-<div class="tip"><b>ก่อนเริ่ม:</b> ชื่อผู้ใช้ดูที่ <code>broker.bentoedge.com/me</code> รหัสผ่านใช้รหัสบนบัตร (ไม่ได้รับบัตร บัตรหาย หรือลืม กด ขอรหัสผ่าน MQTT ใหม่ ที่ /me) เก็บรหัสไว้กับตัว ไม่พิมพ์ลงไฟล์ ตั้ง <code>USE_CLASS_BROKER = True</code> แล้วพิมพ์ชื่อผู้ใช้กับรหัสผ่านบนจอ ทั้ง Eva และ reTerminal ใช้บัญชีเดียวกัน</div>
+<div class="tip"><b>ก่อนเริ่ม:</b> ชื่อผู้ใช้ดูที่ <code>broker.bentoedge.com/me</code> (เข้าด้วยบัญชี Google ที่ผู้สอนลงทะเบียนไว้) รหัสผ่านใช้รหัสบนบัตร (ไม่ได้รับบัตร บัตรหาย หรือลืม กด ขอรหัสผ่าน MQTT ใหม่ ที่ /me) เก็บรหัสไว้กับตัว ไม่พิมพ์ลงไฟล์ (ยกเว้น reTerminal ที่พิมพ์ตัวเลขบนจอไม่ได้ ใส่ <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ในไฟล์ตามคาบ 7) ในไฟล์ต้องเป็น <code>USE_CLASS_BROKER = True</code> แล้วพิมพ์ชื่อผู้ใช้กับรหัสผ่านบนจอ Eva ทั้ง Eva และ reTerminal ใช้บัญชีเดียวกัน</div>
 
 ---
 
@@ -546,17 +549,19 @@ Embedded Systems Integration · คาบ 8 / 15
 <div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board" target="_blank">aiot-s10-08-real-sensor-leaves-the-board</a> ต้นแบบ API ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a></div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> ของตัวเองจากคาบ 7</p>
+<p><b>ก่อนเริ่ม</b> Eva ต่อ BENTO IDE อยู่ (<b>Connect</b> เลือก <b>KitProg3</b> ตามคาบ 7) และตัวแก้ไขมี <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> ของคาบ 7 (เลขบรรทัดข้างล่างนับจากไฟล์ที่ยังไม่แก้)</p>
 <ol class="steps">
-<li><span><code>read_field()</code> (บรรทัด 54–67) คืนค่าที่ไอเดียต้องใช้ (ลูกบิด แผ่นสัมผัส IMU หรือผล Edge AI)</span></li>
-<li><span>คีย์ JSON ใน <code>send()</code> (บรรทัด 180–181) สั้นและมีความหมาย รวมไม่เกิน 255 ไบต์</span></li>
-<li><span>แก้ป้ายบรรทัด 102 และ 106 ให้บอกว่าวัดอะไร แล้วส่งลงบอร์ด</span></li>
+<li><span>แก้ <code>read_field()</code> (บรรทัด 63–76) ให้คืนค่าที่ไอเดียต้องใช้ (ลูกบิด แผ่นสัมผัส IMU หรือผล Edge AI)</span></li>
+<li><span>แก้คีย์ JSON ใน <code>send()</code> (บรรทัด 248–249) ให้สั้นและมีความหมาย รวมไม่เกิน 255 ไบต์</span></li>
+<li><span>แก้ป้ายบรรทัด 157 และ 161 ให้บอกว่าวัดอะไร</span></li>
+<li><span>กด <b>Program to Device</b></span></li>
+<li><span>จอ Eva ขึ้นฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> พิมพ์ชื่อผู้ใช้จาก /me กับรหัสผ่านบนบัตร แล้วแตะ <b>เชื่อมต่อ</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> จอ Eva ขึ้น <b>LIVE</b> ค่าขยับตามสิ่งที่ทำกับบอร์ดจริง "ส่งแล้ว n ครั้ง" เดินขึ้น และอธิบายได้ว่า <code>read_field()</code> อ่านอะไร จากเซนเซอร์ไหน</div>
 </div>
 </div>
 
-<div class="tip">① คีย์ของ <code>sensors.snapshot()</code> อยู่หน้า "Eva Kit วัดอะไรได้จริง" ② ผล AI: ดู <code>poll_ai()</code> ใน <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> ③ แก้แล้วพัง กลับไปไฟล์คาบ 7 ที่รันได้ แล้วแก้ทีละบรรทัด</div>
+<div class="tip">① คีย์ของ <code>sensors.snapshot()</code> อยู่หน้า "Eva Kit วัดอะไรได้จริง" ② ผล AI: ดู <code>poll_ai()</code> ใน <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> ③ แก้แล้วพัง กลับไปไฟล์คาบ 7 ที่รันได้ แล้วแก้ทีละบรรทัด ④ ถ้าค่าที่คืนเปลี่ยนจำนวน แก้ <code>level, call = v</code> ในลูปหลัก (บรรทัด 276) ให้ตรงด้วย</div>
 
 ---
 
@@ -614,12 +619,14 @@ S["rseq"] = r["seq"]
 <div class="credit">ภาพใกล้เคียงจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> ต้นแบบ API ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a></div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> ของตัวเองจากคาบ 7</p>
+<p><b>ก่อนเริ่ม</b> reTerminal ต่อ BENTO IDE ด้วย PIN อยู่ (ตามคาบ 6) และตัวแก้ไขมี <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> ของคาบ 7</p>
 <ol class="steps">
-<li><span><code>listen()</code> อ่านคีย์ใหม่จากกิจกรรม 2</span></li>
+<li><span>แก้ <code>listen()</code> ให้อ่านคีย์ใหม่จากกิจกรรม 2</span></li>
 <li><span>เปลี่ยนหัวจอ คำบอกสถานะ และ <code>LOW</code> <code>HIGH</code> ตามคนหน้างานของเรา</span></li>
 <li><span>ตั้ง <code>STALE_MS</code> ให้เหมาะกับงาน พร้อมเหตุผลในคอมเมนต์</span></li>
-<li><span>ส่งลง reTerminal แล้วทดสอบ 3 วินาทีกับเพื่อน 1 คน</span></li>
+<li><span>ใส่ <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ในไฟล์ (ตามคาบ 7 เพราะแป้นพิมพ์ reTerminal พิมพ์ตัวเลขไม่ได้ ห้ามแชร์ไฟล์ ลบเมื่อเลิกคลาส)</span></li>
+<li><span>กด <b>Program to Device</b> แล้วรอป้ายมุมจอเป็น <b>LIVE</b></span></li>
+<li><span>ทดสอบ 3 วินาทีกับเพื่อน 1 คน</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> reTerminal <b>LIVE</b> ค่าขยับตาม Eva ของตัวเอง ข้ามเกณฑ์แล้วคำเตือนขึ้น ถอด Eva แล้วขึ้น "ข้อมูลขาด" และเพื่อนตอบถูกใน 3 วินาที</div>
 </div>
@@ -673,36 +680,95 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
-## กิจกรรม 4 (1/2): ออกแบบจอใน HMI Studio
+## กิจกรรม 4 (1/5): เก็บสำเนา แล้วเปิด HMI Studio
 
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s07-studio-design.webp" alt="บน: Welcome ช่องค้นหา reTerminal การ์ด BENTO RPi (reTerminal) ปุ่ม BENTO HMI Studio การ์ดเริ่มจากจอว่าง ล่าง: แถบวิดเจ็ต ช่องชื่อตัวแปร tag แท็บเหตุการณ์ เรียกฟังก์ชันของฉัน on_tap และเหตุการณ์ของหน้าจอ ทุก 1 วินาที" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO IDE + HMI Studio บนบอร์ด BENTO RPi (reTerminal) · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO IDE + HMI Studio บนบอร์ด BENTO RPi (reTerminal) · เลขในภาพตรงกับขั้นทางขวา ขั้นนี้คือเลข ①</div>
 </div>
 <div>
+<p><b>ก่อนเริ่ม</b> ตัวแก้ไขมี <code>reterminal_panel.py</code> ที่ส่งลง reTerminal แล้วขึ้น LIVE (กิจกรรม 3)</p>
 <ol class="steps">
-<li><span>เก็บสำเนา <code>reterminal_panel.py</code> ในโปรแกรมแก้ข้อความ · <b>Welcome</b> ค้น <code>reTerminal</code> คลิก <b>BENTO RPi (reTerminal)</b> ปิด ✕ → <b>BENTO HMI Studio</b> → <b>เริ่มจากจอว่าง</b></span></li>
-<li><span><b>วิดเจ็ต</b> (แถบซ้าย) วางชิ้น แล้วตั้ง <b>ชื่อตัวแปร</b> (แท็บ <b>ออกแบบ</b>) ตรงไฟล์คาบ 7: <code>tag gauge pct state lamp word btn seen note</code></span></li>
-<li><span><b>เหตุการณ์</b>: <code>btn</code> <b>เมื่อแตะ</b> → <b>เรียกฟังก์ชันของฉัน</b> <code>on_tap</code> · คลิกนอกจอ: <b>+ เมื่อ เริ่ม</b> <code>on_start</code> · <b>+ เมื่อ ทุก 1 วินาที</b> แก้เป็น 0.1 <code>on_listen</code> · อีกอันคง 1 <code>on_tick</code></span></li>
+<li><span>กด <b>Save Project</b><br>คลิกในโค้ด กด Cmd+A แล้ว Cmd+C (Windows: Ctrl+A แล้ว Ctrl+C)<br>วางเก็บใน TextEdit หรือ Notepad ไว้ใช้ในขั้น 5<br>กด <b>Welcome</b> แล้วพิมพ์ <code>reTerminal</code> ในช่อง <b>Search boards...</b><br>คลิกการ์ด <b>BENTO RPi (reTerminal)</b> แล้วกด ✕ ปิดหน้าต่าง<br>กด <b>BENTO HMI Studio</b> (กล่อง <b>เริ่มจากแม่แบบ</b> ขึ้นมาเอง)<br>กดการ์ด <b>เริ่มจากจอว่าง</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ช่อง <b>เจ้าของเหตุการณ์</b> ใต้จอมี 4 แถว: btn · เมื่อแตะ · หน้าจอ · เมื่อเริ่ม · ทุก 0.1 วินาที · ทุก 1 วินาที</div>
+<div class="see"><b>ควรเห็น</b> หน้า HMI Studio เป็นจอว่าง มีแถบ <b>วิดเจ็ต</b> ทางซ้าย</div>
+<div class="tip">ลืมเก็บสำเนาก่อนเปิด Studio: เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> จากลิงก์ แล้ววางเก็บสำเนาใหม่</div>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 4 (2/2): ส่งโค้ดลงตัวแก้ไข แล้วเติมส่วนของเรา
+## กิจกรรม 4 (2/5): วางวิดเจ็ต แล้วตั้งชื่อตัวแปร
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s07-studio-design.webp" alt="บน: Welcome ช่องค้นหา reTerminal การ์ด BENTO RPi (reTerminal) ปุ่ม BENTO HMI Studio การ์ดเริ่มจากจอว่าง ล่าง: แถบวิดเจ็ต ช่องชื่อตัวแปร tag แท็บเหตุการณ์ เรียกฟังก์ชันของฉัน on_tap และเหตุการณ์ของหน้าจอ ทุก 1 วินาที" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO IDE + HMI Studio บนบอร์ด BENTO RPi (reTerminal) · เลขในภาพตรงกับขั้นทางขวา ขั้นนี้คือเลข ②</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 1">
+<li><span>กด <b>วิดเจ็ต</b> ที่แถบซ้าย<br>กดชิ้นที่ต้องการ แล้วลากไปวางบนจอ<br>คลิกชิ้นนั้น แล้วพิมพ์ <b>ชื่อตัวแปร</b> ที่แท็บ <b>ออกแบบ</b> ตามตาราง<br>ทำซ้ำจนครบ 9 ชื่อ</span></li>
+</ol>
+<table><thead><tr><th>ชื่อตัวแปร</th><th>ชนิดวิดเจ็ต</th></tr></thead><tbody>
+<tr><td><code>tag pct state word seen note</code></td><td>ข้อความ <code>ui.Label</code></td></tr>
+<tr><td><code>gauge</code></td><td>วงโค้ง <code>ui.Arc</code></td></tr>
+<tr><td><code>lamp</code></td><td>กล่องพื้น <code>ui.Panel</code> (ตั้ง <b>กว้าง</b> และ <b>สูง</b> เป็น 40)</td></tr>
+<tr><td><code>btn</code></td><td>ปุ่ม <code>ui.Button</code></td></tr>
+</tbody></table>
+<div class="see"><b>ควรเห็น</b> บนจอมีชิ้นครบ 9 ชื่อ: <code>tag gauge pct state lamp word btn seen note</code></div>
+<div class="tip">จอไม่ขยับตอนทดสอบ: ชื่อตัวแปรไม่ตรงกับชื่อที่ฟังก์ชันของเราใช้ (พิมพ์เล็กทั้งหมด)</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 (3/5): ตั้งเหตุการณ์ 4 อย่าง
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s07-studio-design.webp" alt="บน: Welcome ช่องค้นหา reTerminal การ์ด BENTO RPi (reTerminal) ปุ่ม BENTO HMI Studio การ์ดเริ่มจากจอว่าง ล่าง: แถบวิดเจ็ต ช่องชื่อตัวแปร tag แท็บเหตุการณ์ เรียกฟังก์ชันของฉัน on_tap และเหตุการณ์ของหน้าจอ ทุก 1 วินาที" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO IDE + HMI Studio บนบอร์ด BENTO RPi (reTerminal) · เลขในภาพตรงกับขั้นทางขวา ขั้นนี้คือเลข ③</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 2;font-size:.86em">
+<li><span>คลิกปุ่ม <code>btn</code> บนจอ แล้วกดแท็บ <b>เหตุการณ์</b><br>กด <b>เมื่อแตะ</b> เลือก <b>เรียกฟังก์ชันของฉัน</b> แก้ชื่อ <code>my_func</code> เป็น <code>on_tap</code><br>คลิกพื้นสีเทานอกจอ แล้วกด Esc<br>กด <b>+ เมื่อ เริ่ม</b> เลือก <b>เรียกฟังก์ชันของฉัน</b> พิมพ์ <code>on_start</code><br>กด <b>+ เมื่อ ทุก 1 วินาที</b> แก้เลข 1 เป็น 0.1 เลือก <b>เรียกฟังก์ชันของฉัน</b> พิมพ์ <code>on_listen</code><br>กด <b>+ เมื่อ ทุก 1 วินาที</b> อีกครั้ง (คงเลข 1) เลือก <b>เรียกฟังก์ชันของฉัน</b> พิมพ์ <code>on_tick</code></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ช่อง <b>เจ้าของเหตุการณ์</b> ใต้จอมี 4 แถว: btn · เมื่อแตะ · หน้าจอ · เมื่อเริ่ม · ทุก 0.1 วินาที · ทุก 1 วินาที</div>
+<div class="tip">แถวไม่ครบ 4: ลืมคลิกพื้นสีเทานอกจอก่อนกด <b>+</b> ของหน้าจอ</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 (4/5): ส่งโค้ดจาก Studio ลงตัวแก้ไข
 
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s07-studio-code.webp" alt="บน: ปุ่ม Emulator ของ Studio และกล่องตัวแก้ไขมีโค้ดอยู่แล้ว ปุ่มแทนที่ทั้งโปรแกรม ล่าง: ตัวแก้ไขที่วางส่วนของเราเหนือบรรทัด screen start ปุ่ม Program to Device และฟังก์ชัน on_start on_listen on_tick ใต้ screen end" style="max-height:440px"></div>
-<div class="credit">ภาพจาก BENTO IDE + HMI Studio บนบอร์ด BENTO RPi (reTerminal) · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO IDE + HMI Studio บนบอร์ด BENTO RPi (reTerminal) · เลขในภาพตรงกับขั้นทางขวา ขั้นนี้คือเลข ④ (ภาพบน)</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 3">
-<li><span>ปุ่ม <b>Emulator</b> ที่แถบของ Studio → <b>แทนที่ทั้งโปรแกรม</b> → ✕ ปิด Studio กลับไปที่ตัวแก้ไข</span></li>
-<li><span>บรรทัด 1 กด Enter 3 ครั้ง · วางบรรทัด 16–75 ที่บรรทัด 1 · วางบรรทัด 158–256 ที่บรรทัดว่างติดเหนือ <code>screen start</code> · แทนฟังก์ชันว่าง <code>on_*</code> ใต้ <code>screen end</code> → <b>Program to Device</b> → <b>Save Project</b></span></li>
+<li><span>กดปุ่ม <b>Emulator</b> ที่แถบของ Studio (กล่อง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> ขึ้นมา)<br>กด <b>แทนที่ทั้งโปรแกรม</b><br>กด ✕ มุมขวาของแถบ Studio กลับไปที่ตัวแก้ไข</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ตัวแก้ไขมีโค้ดของ Studio บรรทัดแรกคือ <code># &gt;&gt;&gt; HMI Studio: screen start</code></div>
+<div class="tip">ในกล่องนั้นมีอีกปุ่มให้คัดลอกไปวางเอง ถ้ากดปุ่มนั้น โค้ดในตัวแก้ไขไม่เปลี่ยน กลับไปกด <b>Emulator</b> ใหม่</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 (5/5): วางส่วนของเรา แล้วส่งลงบอร์ด
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s07-studio-code.webp" alt="บน: ปุ่ม Emulator ของ Studio และกล่องตัวแก้ไขมีโค้ดอยู่แล้ว ปุ่มแทนที่ทั้งโปรแกรม ล่าง: ตัวแก้ไขที่วางส่วนของเราเหนือบรรทัด screen start ปุ่ม Program to Device และฟังก์ชัน on_start on_listen on_tick ใต้ screen end" style="max-height:440px"></div>
+<div class="credit">ภาพจาก BENTO IDE + HMI Studio บนบอร์ด BENTO RPi (reTerminal) · เลขในภาพตรงกับขั้นทางขวา ขั้นนี้คือเลข ⑤ (ภาพล่าง)</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4;font-size:.86em">
+<li><span>คลิกต้นบรรทัด 1 แล้วกด Enter 3 ครั้ง<br>จากสำเนา คัดลอกบรรทัด 16–138 (<code>import time, json, ui</code> ถึง <code>BROKER = ""</code> ท้ายบล็อก <code>else:</code>) วางที่บรรทัด 1<br>คัดลอกบรรทัด 158–265 (<code>V = {"level": 50</code> ถึงจบ <code>draw()</code>) วางที่บรรทัดว่างติดเหนือ <code>screen start</code><br>แทนฟังก์ชันว่าง <code>on_*</code> ใต้ <code>screen end</code> ด้วยโค้ดหน้าถัดไป<br>กด <b>Program to Device</b><br>กด <b>Save Project</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> โค้ดมี <code># &gt;&gt;&gt; HMI Studio: screen start</code> จอรับค่า LIVE จาก Eva แตะปุ่มแล้ว Eva ได้คำรับทราบ และมีไฟล์ .zip</div>
 </div>
@@ -879,7 +945,7 @@ words, colour = judge(V["level"], fresh)
 
 ## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> งานรวมของเราส่งข้อมูลผ่านโบรกเกอร์ห้องเรียน ที่แต่ละคนมีพื้นที่ topic ของตัวเอง<br><b>ทำ:</b> ① ดูชื่อผู้ใช้ที่ <code>broker.bentoedge.com/me</code> รหัสผ่านใช้รหัสบนบัตรที่ผู้สอนแจก (ไม่ได้รับบัตร บัตรหาย หรือลืม กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่ /me ได้รหัสใหม่ แสดงครั้งเดียว รหัสเดิมใช้ไม่ได้ทันที) ② ตั้ง <code>USE_CLASS_BROKER = True</code> แล้วพิมพ์ชื่อผู้ใช้ <code>&lt;ชื่อผู้ใช้&gt;</code> กับรหัสผ่านบนจอ ทั้งสองบอร์ดใช้บัญชีเดียวกัน ③ topic ขึ้นต้น <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> เพื่อนอ่านไม่ได้ ถ้าอยากให้เพื่อนเห็น ส่งที่ <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/…</code> และฟัง <code>class/&lt;รหัสรุ่น&gt;/#</code> ④ ส่งแต่ค่าทดสอบ ห้ามข้อมูลส่วนตัวของใคร<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของงานตัวเองอยู่บน broker ไหน topic อะไร และใครอ่านได้บ้าง</div>
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> งานรวมของเราส่งข้อมูลผ่านโบรกเกอร์ห้องเรียน ที่แต่ละคนมีพื้นที่ topic ของตัวเอง<br><b>ทำ:</b> ① ดูชื่อผู้ใช้ที่ <code>broker.bentoedge.com/me</code> (เข้าด้วยบัญชี Google ที่ผู้สอนลงทะเบียนไว้) รหัสผ่านใช้รหัสบนบัตรที่ผู้สอนแจก (ไม่ได้รับบัตร บัตรหาย หรือลืม กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่ /me ได้รหัสใหม่ แสดงครั้งเดียว รหัสเดิมใช้ไม่ได้ทันที) ② ในไฟล์ต้องเป็น <code>USE_CLASS_BROKER = True</code> แล้วพิมพ์ชื่อผู้ใช้ <code>&lt;ชื่อผู้ใช้&gt;</code> กับรหัสผ่านบนจอ Eva (reTerminal พิมพ์ตัวเลขบนจอไม่ได้ ใส่ <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ในไฟล์) ทั้งสองบอร์ดใช้บัญชีเดียวกัน ③ topic ขึ้นต้น <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> เพื่อนอ่านไม่ได้ ถ้าอยากให้เพื่อนเห็น ส่งที่ <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/…</code> และฟัง <code>class/&lt;รหัสรุ่น&gt;/#</code> ④ ส่งแต่ค่าทดสอบ ห้ามข้อมูลส่วนตัวของใคร<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของงานตัวเองอยู่บน broker ไหน topic อะไร และใครอ่านได้บ้าง</div>
 
 <div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ทดสอบแล้ว: TESAIoT Dev Kit, Eva Kit (2026-12-04) · reTerminal ยังไม่ได้ทดสอบ (โมดูล MQTT ทดสอบเฉพาะพอร์ต <code>1884</code> ไม่มี TLS) บอร์ดต้องเฟิร์มแวร์ Dev Kit 2.8.7 / Eva Kit 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ทดสอบแล้วทั้งสองพอร์ต MQTT Explorer ยังไม่ได้ทดสอบ ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
