@@ -321,12 +321,14 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์จอพื้นฐานของสายเรา เช่น <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank"><code>hmi-security-scene-basic</code></a> กด <b>Open in Python</b> · ถ้าขึ้นหน้าเลือกบอร์ด กดลูกศร <b>›</b> ขวาของแถวการ์ด แล้วเลือก <b>BENTO RPi (reTerminal)</b> · กด <b>▶ Run on Emulator</b></span></li>
+<li><span>เปิดลิงก์จอพื้นฐานของสายเรา เช่น <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank"><code>hmi-security-scene-basic</code></a><br>กด <b>Open in Python</b><br>ถ้าขึ้นหน้าเลือกบอร์ด กดลูกศร <b>›</b> ขวาของแถวการ์ด แล้วเลือก <b>BENTO RPi (reTerminal)</b><br>กด <b>▶ Run on Emulator</b></span></li>
 <li><span>ดูมุมซ้ายล่าง ป้ายสีเหลือง <b>SIM  Set SCENE_IP first</b> กับแถว <b>OK … WARN … ALARM …</b> มุมขวาล่าง</span></li>
-<li><span>แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> เลื่อนลง กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง 5 บรรทัด · ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX</code>) แล้ววางทับ · reTerminal ที่จับคู่แล้ว (คาบ 9) กด <b>Program to Device</b></span></li>
-<li><span>Scene เปิดสวิตช์ <b>แผงช่าง</b> แล้วดูแผงข้อความ MQTT หาแถวที่หัวข้อขึ้นต้นด้วย PREFIX ของเรา</span></li>
+<li><span>ใน Scene แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้วเลื่อนลง<br>กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง 5 บรรทัด<br>ใน IDE ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX</code>) แล้ววางทับ<br>กด <b>Program to Device</b> (reTerminal ที่จับคู่แล้วในคาบ 9)</span></li>
+<li><span>ใน Scene เปิดสวิตช์ <b>แผงช่าง</b> (แถบบน) แล้วหาแถวใน MQTT ที่หัวข้อขึ้นต้นด้วย PREFIX ของเรา</span></li>
 </ol>
+<p style="font-size:.8em;margin:.2em 0"><b>ก่อนเริ่ม</b> Scene เปิดอยู่ แชร์แล้ว และเปิดระบบของสายเรา</p>
 <div class="see"><b>ควรเห็น</b> ไม่มี Scene จอยังเดินด้วยค่าจำลอง ป้ายเหลืองบอกตรง ๆ · ต่อได้แล้วป้ายเป็น <b>LIVE</b> และแถวของเราโผล่ในแผงข้อความ MQTT</div>
+<div class="tip">ป้ายเหลืองไม่หาย: ยังไม่ได้เลือกบรรทัด 1–6 ก่อนวาง หรือ Wi-Fi คนละวง</div>
 </div>
 </div>
 
@@ -392,12 +394,13 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> กด <b>Open in Python</b> (ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b>) แล้วกด <b>▶ Run on Emulator</b> รอจนช่องสถานะมุมขวาบนของแผงขึ้น <b>done</b></span></li>
-<li><span>ดูป้ายซ้าย <b>เชื่อทันที</b> กับป้ายขวา <b>ยืนยัน 3 รอบ</b> ตอนค่ากระโดด</span></li>
-<li><span>ดูแถบ <b>streak</b> สะสม แล้วรีเซ็ตเมื่อค่ากลับมา</span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a><br>กด <b>Open in Python</b> (ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b>)<br>กด <b>▶ Run on Emulator</b> แล้วรอจนช่องสถานะมุมขวาบนของแผงขึ้น <b>done</b></span></li>
+<li><span>ดูป้ายซ้าย <b>เชื่อทันที</b> กับป้ายขวา <b>ยืนยัน 3 รอบ</b> ตอนค่ากระโดดวูบเดียว</span></li>
+<li><span>ดูแถบ <b>streak</b> เต็มขึ้นทีละรอบตอนค่าเกิน และลดลงเมื่อค่ากลับมาปกติ</span></li>
 <li><span>อ่านบรรทัดล่าง: เชื่อทันทีเปลี่ยนกี่ครั้ง ยืนยันกี่ครั้ง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> บรรทัดล่างจบที่ "ทันที 6 ครั้ง - ยืนยัน 1 ครั้ง - ต่างกัน 5 สาย" · ต่างกัน 5 ครั้งคือเตือนผิดที่กันได้</div>
+<div class="tip">ไม่เห็นป้ายสองใบ: เลือกบอร์ดผิด ให้เลือก <b>PSoC Edge Eval Kit</b> แล้วกด <b>Run on Emulator</b> ใหม่</div>
 </div>
 </div>
 
@@ -494,8 +497,9 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 </div>
 <div>
 <ol class="steps">
-<li><span>ฟังพูดเปิด: "วันนี้เราทดสอบ<b>ระบบ</b> ไม่ได้ทดสอบคุณ ช่วยพูดออกมาดัง ๆ"</span></li>
-<li><span>งาน 1 อ่านสถานะ · งาน 2 รับมือเหตุ · งาน 3 สั่งจากไกล</span></li>
+<li><span>เปิดใบงาน <code>design-thinking/dt-5-test_th.md</code> ไว้ข้างตัวเพื่อจด</span></li>
+<li><span>ฟังโค้ชพูดเปิด: "วันนี้เราทดสอบ<b>ระบบ</b> ไม่ได้ทดสอบคุณ ช่วยพูดออกมาดัง ๆ"</span></li>
+<li><span>ดูโค้ชยื่นงานให้อาสาสมัครทีละงาน: งาน 1 อ่านสถานะ, งาน 2 รับมือเหตุ, งาน 3 สั่งจากไกล</span></li>
 <li><span>จดทุกครั้งที่อาสาสมัครลังเล หรือแตะผิดที่</span></li>
 <li><span>ฟังคำถามหลังทดสอบ: อะไรสับสนที่สุด ถ้าแก้ได้อย่างเดียวจะแก้อะไร</span></li>
 </ol>
@@ -528,10 +532,14 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 </div>
 <div>
 <ol class="steps">
-<li><span>กด <b>เปลี่ยนระบบ</b> เลือกระบบของสายเรา (พิมพ์ในช่อง <b>ค้นหาระบบ</b> ได้)</span></li>
-<li><span>เปิดสวิตช์ <b>แผงช่าง</b> แผงข้อความ MQTT จะขึ้น</span></li>
-<li><span>ฝั่งขวา <b>ที่เน้นดู</b> กด <b>+ หัวข้อ</b> พิมพ์ PREFIX ของเรา แล้วกด Enter เหลือแถวที่ขึ้นต้นด้วย PREFIX ดูคอลัมน์ <b>ที่มา</b> ว่าใครส่ง</span></li>
+<li><span>กดปุ่ม <b>เปลี่ยนระบบ</b> (ภาพบน ①)</span></li>
+<li><span>เลือกระบบของสายเราจากรายการ (พิมพ์ในช่อง <b>ค้นหาระบบ</b> ได้) (ภาพบน ②)</span></li>
+<li><span>เปิดสวิตช์ <b>แผงช่าง</b> (แถบบน) แผงข้อความ MQTT จะขึ้น</span></li>
+<li><span>ฝั่งขวา <b>ที่เน้นดู</b> กด <b>+ หัวข้อ</b> (ภาพล่าง ①)</span></li>
+<li><span>พิมพ์ PREFIX ของเรา (ค่าหลัง <code>PREFIX =</code> ในไฟล์ เช่น <code>security/</code>) แล้วกด Enter ชิปตัวกรองขึ้น (ภาพล่าง ②)</span></li>
+<li><span>ดูคอลัมน์ <b>ที่มา</b> ว่าใครส่ง แถวจากบอร์ดต้องเป็น <b>บอร์ด</b> (ภาพล่าง ③)</span></li>
 </ol>
+<div class="tip">ไม่มีแถวของเรา: พิมพ์ PREFIX ไม่ตรง (ลืม <code>/</code> ท้าย) หรือบอร์ดยังไม่ได้ Program to Device</div>
 <figure><img src="img/course/s13-mqtt-split.webp" alt="แผงข้อความ MQTT สองฝั่ง ซ้ายทั้งหมด ขวาที่เน้นดู ชิปตัวกรองหัวข้อ และคอลัมน์ที่มา"><figcaption>แผงข้อความ MQTT สองฝั่ง: ① <b>+ หัวข้อ</b> ② ชิปตัวกรอง ③ คอลัมน์ <b>ที่มา</b></figcaption></figure>
 </div>
 </div>
@@ -550,36 +558,60 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 <li><span>ช่อง <b>คำนำหน้าหัวข้อ</b> ① ต้องตรงกับ <code>PREFIX</code> ในไฟล์ของเรา</span></li>
 <li><span>ใต้หัวข้อ <b>บอร์ด</b> ② ชื่อบอร์ดของเราต้องขึ้น และไม่ซ้ำกับเพื่อน</span></li>
 </ol>
+<div class="see"><b>ควรเห็น</b> ช่องคำนำหน้าเท่ากับค่าหลัง <code>PREFIX =</code> ในไฟล์ (ระบบถังน้ำเล็กคือ <code>tiny/</code>) และมีชื่อบอร์ดของเรา 1 แถว</div>
 <div class="tip">พอมีบอร์ดต่อ กล่อง <b>วิธีต่อบอร์ดใหม่</b> จะปิดเอง ถ้าไม่เห็นช่องคำนำหน้า คลิก <b>▸ วิธีต่อบอร์ดใหม่</b> หนึ่งครั้ง</div>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 1 อุ่นเครื่อง: เช็กลิสต์ระดับ 1
+## กิจกรรม 1 อุ่นเครื่อง: เช็กลิสต์ระดับ 1 (1/2) Eva Kit และ Scene
 
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอ Eva Kit วัด ตัดสิน สั่ง รายงาน"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report" target="_blank"><code>aiot-s12-06-sense-decide-act-report</code></a> ครบในไฟล์เดียว</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอ Eva Kit วัด ตัดสิน สั่ง รายงาน"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report" target="_blank"><code>aiot-s12-06-sense-decide-act-report</code></a> ดูโครง 4 ขั้นในไฟล์เดียว (ไม่ต่อ Scene)</figcaption></figure>
 <figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอพื้นฐานสายรักษาความปลอดภัย"><figcaption>จอพื้นฐานของสายเรา เช่น <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank"><code>hmi-security-scene-basic</code></a></figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>
+<p style="font-size:.8em;margin:.1em 0"><b>ก่อนเริ่ม</b> Scene เปิดอยู่และแชร์แล้ว, Eva Kit จับคู่แล้ว (คาบ 11), มีไฟล์ Eva ของเราจากคาบ 11 (<code>s11_eva_field_node.py</code> ที่แก้แล้ว)</p>
 <ol class="steps">
-<li><span><b>Eva Kit</b> ข้อความของเราในแผงข้อความ MQTT ขึ้นต้นด้วย PREFIX (เปิด <b>แผงช่าง</b> ก่อน)</span></li>
-<li><span><b>Scene</b> ชื่ออุปกรณ์ของเราใต้หัวข้อ <b>บอร์ด</b> ในแผงต่อบอร์ด ไม่ซ้ำเพื่อน</span></li>
-<li><span><b>reTerminal</b> ค่าจาก Eva Kit บนจอ (แอปโหมด scene เปิดค้าง ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b>) ป้ายเปลี่ยนเมื่อข้อมูลหาย</span></li>
-<li><span><b>Mobile App</b> ค่าเดียวกับจอ · กด <b>รับทราบเตือน</b> บนแอปโหมด scene บนโน้ตบุ๊ก Scene (หรือ F1 บน reTerminal) แล้วบอร์ดตอบ</span></li>
+<li><span><b>Eva Kit:</b> ใน IDE เปิดไฟล์ Eva ของเรา กด <b>Program to Device</b></span></li>
+<li><span><b>Scene:</b> เปิดสวิตช์ <b>แผงช่าง</b> (แถบบน) แผงข้อความ MQTT จะขึ้น</span></li>
+<li><span><b>Scene:</b> กรองด้วย PREFIX ของเรา (วิธีอยู่หน้า "ก่อนเช็กลิสต์") หาแถว <code>…/telemetry</code> ที่ <b>ที่มา</b> เป็น <b>บอร์ด</b></span></li>
+<li><span><b>Scene:</b> แผง <b>ต่อบอร์ด</b> ใต้หัวข้อ <b>บอร์ด</b> ต้องมีชื่ออุปกรณ์ของเรา 1 แถว ไม่ซ้ำเพื่อน</span></li>
 </ol>
+<div class="see"><b>ควรเห็น</b> ราว 5 วินาทีมีแถว <code>…/telemetry</code> จากบอร์ดเข้ามา และชื่อ Eva Kit ของเราอยู่ใต้หัวข้อ <b>บอร์ด</b></div>
+</div>
+</div>
+
+<div class="tip">ไม่เห็นแถว: ① ไล่จาก Eva ไป Scene ก่อน อย่าเริ่มที่มือถือ ② PREFIX และ topic ที่ส่งกับที่ subscribe สะกดตรงกันทุกตัวไหม ③ เทียบตาราง topic ใน dt-4 หรือให้เพื่อนสายเดียวกันดู</div>
+
+---
+
+## กิจกรรม 1 อุ่นเครื่อง: เช็กลิสต์ระดับ 1 (2/2) reTerminal และ Mobile App
+
+<div class="play">
+<div>
+<p style="font-size:.8em;margin:.1em 0"><b>ก่อนเริ่ม</b> ทำขั้น 1–4 ผ่านแล้ว, reTerminal จับคู่แล้ว (คาบ 9) และมีไฟล์ของเราจากคาบ 11 (จอฐาน + <code>s11_reterminal_eva_link.py</code>)</p>
+<ol class="steps" style="counter-reset:st 4">
+<li><span><b>reTerminal:</b> ใน IDE เปิดไฟล์ reTerminal ของเรา กด <b>Program to Device</b></span></li>
+<li><span><b>โน้ตบุ๊ก Scene:</b> เปิดแอปคาบ 12 ในโหมด scene ค้างไว้ ป้ายต้องเป็น <b>ส่งต่อให้ reTerminal: เปิด</b></span></li>
+<li><span><b>reTerminal:</b> ดูป้าย Eva บนจอ ค่าต้องตรงกับที่ Eva ส่ง</span></li>
+<li><span><b>reTerminal:</b> ปิดแท็บแอปโหมด scene 10 วินาที ป้ายเปลี่ยนเป็น <b>Eva: ข้อมูลขาด</b> แล้วเปิดแท็บกลับ</span></li>
+<li><span><b>Eva Kit:</b> หมุนลูกบิดจนถึงระดับอันตราย</span></li>
+<li><span><b>Mobile App:</b> บนแอปโหมด scene ดูค่าเดียวกับจอ แล้วกด <b>รับทราบเตือน</b></span></li>
+<li><span>กด <b>ตกลง</b> (OK) ในหน้าต่างยืนยัน ใต้ปุ่มต้องขึ้น "บอร์ดรับแล้ว คำสั่ง #n" (หรือกด F1 บน reTerminal แทน)</span></li>
+</ol>
+</div>
+<div>
 <div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นค่าเดียวกันบน 3 ที่ (แผง MQTT จอ reTerminal มือถือ) และคำสั่งรับทราบ 1 คำสั่งทำให้บอร์ดเปลี่ยน</div>
-</div>
-</div>
-
-<div class="tip">① ไล่ Eva → Scene ก่อน อย่าเริ่มที่มือถือ ② topic ที่ส่งกับที่ subscribe สะกดตรงกันทุกตัวไหม ③ เทียบตาราง topic ใน dt-4 หรือให้เพื่อนสายเดียวกันดู</div>
-
+<div class="tip">ป้าย Eva ไม่ขยับ: แท็บแอปโหมด scene ปิดอยู่ หรือ <code>ret=</code> ไม่ตรงชื่อที่จับคู่ ปิดแท็บเมื่อไร reTerminal จะไม่เห็นค่าของ Eva Kit</div>
 <div class="no">มือถือทางสะพานอ่านอย่างเดียว คำสั่ง (รับทราบ) ส่งจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจากจอ reTerminal</div>
+</div>
+</div>
 
 ---
 
@@ -610,10 +642,12 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 </div>
 <div>
 <ol class="steps">
-<li><span>รันตัวอย่าง ดูป้ายสองใบตอนค่ากระโดด</span></li>
-<li><span>ใส่แนวคิดเดียวกันในกฎของ MVP บน <b>Eva Kit</b></span></li>
+<li><span>กดลิงก์ <code>aiot-s12-02-confirm-n</code> ข้างซ้าย กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> ดูป้ายสองใบตอนค่ากระโดดวูบเดียว</span></li>
+<li><span>ใน IDE เปิดไฟล์ Eva ของเรา (<code>s11_eva_field_node.py</code>) หาบรรทัด <code>V["level"] = judge(...)</code> ในลูปหลัก</span></li>
+<li><span>เติมตัวนับ streak แบบ <code>aiot-s12-02-confirm-n</code>: ระดับใหม่ต้องซ้ำ N รอบติดก่อนจึงเปลี่ยน และรีเซ็ตเมื่อค่ากลับมา</span></li>
 <li><span>ตั้ง N เอง คำนวณว่าเตือนช้าลงกี่วินาที (N × รอบอ่านค่า เช่นอ่านทุก 500 ms N = 3 ช้า 1.5 วิ)</span></li>
-<li><span>เขียนเหตุผลของ N ในหัวไฟล์</span></li>
+<li><span>เขียนเหตุผลของ N ในหัวไฟล์ แล้วกด <b>Program to Device</b></span></li>
+<li><span>หมุนลูกบิดข้ามเกณฑ์แล้วรีบหมุนกลับ จอต้องไม่เตือน หมุนค้างไว้ จอต้องเตือน</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> สาธิต 2 กรณี: ค่าเกินวูบเดียวไม่เตือน ค่าเกินต่อเนื่องเตือน และตอบได้ว่า "ช้าไปกี่วินาที"</div>
 </div>
@@ -640,10 +674,11 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 </div>
 <div>
 <ol class="steps">
-<li><span><b>อ่านสถานะ</b> "ตอนนี้ห้องแช่แข็งปกติไหม ดูจากจอนี้"</span></li>
-<li><span><b>รับมือเหตุ</b> (ทำให้เกิดเหตุ) "ถ้าคุณเป็นหัวหน้ากะ ตอนนี้จะทำอะไร"</span></li>
-<li><span><b>สั่งจากไกล</b> "สมมติคุณอยู่ที่ออฟฟิศ ใช้แอปนี้รับทราบเหตุ" (ยื่นแอปโหมด scene บนโน้ตบุ๊ก Scene ให้)</span></li>
-<li><span>ตรวจคำเทคนิค แล้วซ้อมพูดเปิดกับเพื่อนข้าง ๆ 1 รอบ</span></li>
+<li><span>เปิด <code>project/USER_TEST_SCRIPT_th.md</code> ข้อ 3 แล้วเขียนงาน 1 <b>อ่านสถานะ</b> "ตอนนี้ห้องแช่แข็งปกติไหม ดูจากจอนี้"</span></li>
+<li><span>เขียนงาน 2 <b>รับมือเหตุ</b> "ถ้าคุณเป็นหัวหน้ากะ ตอนนี้จะทำอะไร" (ก่อนให้ทำ คุณทำให้เกิดเหตุเอง เช่น หมุนลูกบิดบน Eva Kit ถึงระดับอันตราย)</span></li>
+<li><span>เขียนงาน 3 <b>สั่งจากไกล</b> "สมมติคุณอยู่ที่ออฟฟิศ ใช้แอปนี้รับทราบเหตุ" (ยื่นแอปโหมด scene บนโน้ตบุ๊ก Scene ให้)</span></li>
+<li><span>อ่านทั้ง 3 งานทวนหาคำเทคนิค แล้วเขียนใหม่ให้เป็นคำของผู้ใช้</span></li>
+<li><span>ซ้อมพูดเปิดกับเพื่อนข้าง ๆ 1 รอบ</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> โค้ชอ่านแล้วไม่มีคำเทคนิค และทุกงานวัดผลได้ (สำเร็จ / ไม่สำเร็จ / เวลา)</div>
 </div>
@@ -668,11 +703,14 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 </div>
 <div>
 <ol class="steps">
-<li><span>จับคู่<b>ต่างสาย</b> A ทดสอบของ B แล้วสลับ คนละ 15 นาที (สามคน A→B→C→A คนละ 10 นาที)</span></li>
-<li><span>ทำตามสคริปต์ ไม่ชี้ ไม่ใบ้ ไม่แก้ตัว</span></li>
-<li><span>จด: สำเร็จไหม · เวลา · ลังเลตรงไหน · <b>คำพูดคำต่อคำ</b></span></li>
+<li><span>จับคู่<b>ต่างสาย</b> A เป็นผู้ใช้ ลองของ B แล้วสลับ คนละ 15 นาที (สามคน A→B→C→A คนละ 10 นาที)</span></li>
+<li><span>B เปิดชุดของตัวเองให้ทำงาน (Eva Kit, reTerminal, Scene, แอปโหมด scene) แล้วให้ A นั่งหน้าจอ</span></li>
+<li><span>B พูดเปิดตามสคริปต์ แล้วยื่นงาน 1, 2, 3 ทีละงาน ไม่ชี้ ไม่ใบ้ ไม่แก้ตัว</span></li>
+<li><span>B จดลงใบงาน DT ขั้น 5 (<code>dt-5-test_th.md</code>): สำเร็จไหม, เวลา, ลังเลตรงไหน, <b>คำพูดคำต่อคำ</b> ของ A</span></li>
+<li><span>ครบเวลาแล้วสลับบทบาท</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ใบงาน DT ขั้น 5 มีผลครบ 3 งาน และคำพูดของผู้ทดสอบอย่างน้อย 2 ประโยค</div>
+<div class="tip">ติดเกิน 2 นาที: พูดว่า "ไม่เป็นไร ไปงานต่อไป" แล้วจดว่างานไหนติด</div>
 <div class="warn">ไม่จดชื่อ ใช้บทบาทแทน · ขออนุญาตก่อนอัด · มีคนหน้างานจริง ทดสอบกับเขาแทน (โทรวิดีโอได้)</div>
 </div>
 </div>
@@ -741,9 +779,9 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 
 <div class="cols"><div>
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ใส่การยืนยัน N รอบลงใน <code>on_&lt;id&gt;()</code> แล้วดูว่ายังทันเวลา<br><b>ทำ:</b> ① จดเวลาจากข้อ <b>ภายใน … วินาที</b> ② นับรอบที่เงื่อนไขจริงติดกัน คืน <code>True</code> เมื่อครบ N ③ เริ่มภารกิจ ④ เพิ่ม N หาค่ามากสุดที่ยังผ่าน<br><b>ผ่านเมื่อ:</b> บอกได้ว่า N เท่าไรเริ่มไม่ทัน เพราะอะไร</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ใส่การยืนยัน N รอบลงใน <code>on_&lt;id&gt;()</code> แล้วดูว่ายังทันเวลา<br><b>ทำ:</b> ① จดเวลาจากข้อ <b>ภายใน … วินาที</b> ② นับรอบที่เงื่อนไขจริงติดกัน คืน <code>True</code> เมื่อครบ N ③ รันบน Emulator ที่ต่อ Scene แล้วกด <b>เริ่ม</b> ของภารกิจ ④ เพิ่ม N หาค่ามากสุดที่ยังผ่าน<br><b>ผ่านเมื่อ:</b> บอกได้ว่า N เท่าไรเริ่มไม่ทัน เพราะอะไร</div>
 
-<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+<div class="tip">กด <b>เริ่ม</b> แล้วภารกิจไม่นับ: สลับสวิตช์ <b>Cycle req</b> ในแผงรีจิสเตอร์ PLC ใหม่หนึ่งครั้ง<br>สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 
 </div><div class="c40">
 <div class="shot"><img src="img/course/myscene-s13-confirm.webp" alt="เลข 1 on_curtain_stop ที่แก้ให้นับ lc_n แล้วคืน True เมื่อเห็นม่านถูกบัง 2 รอบติด เลข 2 ภารกิจม่านแสงถูกบัง ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที light_curtain_trip ผ่านที่ 0.7 วินาที ภายใน 3 วินาที" style="max-height:380px"></div>
