@@ -163,12 +163,14 @@ Embedded Systems Integration · คาบ 10 / 15
 
 ## วันนี้เราจะได้อะไร
 
-<div class="anim-in" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
-<figure style="margin:0"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อ" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 1</b> ภารกิจแรกที่ Scene ตัดสินว่าผ่าน</figcaption></figure>
-<figure style="margin:0"><img src="img/guide/bs_modbus.webp" alt="ฟาร์มผักกับแผงรีจิสเตอร์ PLC แท็บค่าวัด" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 2</b> ค่าเดียวกันสามที่: การ์ด รีจิสเตอร์ จอ reTerminal</figcaption></figure>
-<figure style="margin:0"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน 13 ข้อ" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 3</b> ผลตรวจมาตรฐาน 13 ข้อ</figcaption></figure>
-<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้หน้าจอแล้วกด Emulator" style="filter:none;border-radius:8px;width:100%;height:190px;object-fit:contain;background:#0d1117"><figcaption style="font-size:.66em"><b>กิจกรรม 4 + งานรวม</b> ปรับจอใน HMI Studio แล้วยังผ่าน</figcaption></figure>
-</div>
+| ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
+|---|---|---|
+| <img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด PR-1 ของตัวอย่าง hmi-machine-control-scene-mid" style="height:40px;filter:none"> | **โค้ชสาธิต ม่านแสงทำให้เครื่องอัดหยุด** · <code>hmi-machine-control-scene-mid</code> (อ่านใน Emulator เท่านั้น) | ม่านแสงหน้าเครื่องอัดถูกบัง เครื่องต้องหยุดก่อนมือคนถึง |
+| <img src="img/course/s10-pos-door-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น ผ่าน ภารกิจประตูตู้แช่เปิดค้าง" style="height:40px;filter:none"> | **กิจกรรม 1 รันตัวอย่างของสายเรา แล้วอ่านผลที่ Scene ตัดสิน** · เช่น <code>hmi-pos-scene-mid</code> (ภารกิจ <code>fridge_door</code>) | ร้านกาแฟรู้ว่าตู้แช่เปิดค้างก่อนนมเสีย |
+| <img src="img/course/s10-pos-door-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail เพราะชื่อคำเตือนสะกดผิดหนึ่งตัวอักษร" style="height:40px;filter:none"> | **กิจกรรม 1 ต่อ ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร** · <code>hmi-pos-scene-basic</code> | ชื่อเตือนผิดตัวเดียว ระบบเฝ้าระวังก็มองไม่เห็นเหตุ |
+| <img src="img/guide/bs_modbus.webp" alt="ฟาร์มผักกับแผงรีจิสเตอร์ PLC แท็บค่าวัด" style="height:40px;filter:none"> | **กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่** · <code>modbus-register-browser</code> (อ่านใน Emulator เท่านั้น) | ช่างเทียบตัวเลขบนจอกับตู้ PLC ก่อนเชื่อตัวเลข |
+| <img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน 13 ข้อ" style="height:40px;filter:none"> | **กิจกรรม 3 ตรวจจอตามรายการ 13 ข้อ** | ตรวจจอก่อนส่งมอบให้ลูกค้า |
+| <img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้หน้าจอแล้วกด Emulator" style="height:40px;filter:none"> | **กิจกรรม 4 ปรับจอใน HMI Studio** แล้วให้ Scene ตรวจซ้ำ (งานรวมของคาบ) | คนหน้างานอ่านตัวเลขสำคัญได้จากอีกฝั่งห้อง |
 
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
@@ -180,14 +182,14 @@ Embedded Systems Integration · คาบ 10 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE · คู่มือ BENTO Scene · ใบงาน sessions/s10-scene-missions/README.md</div>
+<div class="credit">ภาพภารกิจจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) · ขั้นที่ลงบอร์ดจริงและขั้นต่อ PLC โค้ชสาธิต มีขั้นสำรองบน BENTO Emulator · ตัวอย่างที่ Eva ไม่มีอ่านใน Emulator เท่านั้น · ใบงาน sessions/s10-scene-missions/README.md</div>
 
 ---
 
 ## เริ่มตรงไหนดี เลือกประตูที่ถนัด
 
 <div class="trio anim-in">
-<figure><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอ hmi-machine-control-scene-mid เครื่องอัด PR-1"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> กด <b>Open in Python</b> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็รันได้ (ป้าย SIM) · ใช้กับ Dev Kit หรือ reTerminal ถ้าเลือกบอร์ด Eva ช่องค้นหาจะไม่แสดง ให้เปิดด้วยลิงก์</figcaption></figure>
+<figure><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอ hmi-machine-control-scene-mid เครื่องอัด PR-1"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> กด <b>Open in Python</b> แล้วกด Run on Emulator ได้เลย ยังไม่มี Scene ก็รันได้ (ป้าย SIM) · อ่านใน Emulator เท่านั้น: ตัวอย่างนี้เป็นของ Dev Kit ไม่ขึ้นในช่องค้นหาของ Eva ให้เปิดด้วยลิงก์</figcaption></figure>
 <figure><svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" role="img" aria-label="ภาษาสถานะ สี่ระดับ" style="background:#fff;border-radius:8px;border:1px solid #cfd8dc;width:100%;max-height:300px">
 <text x="240" y="40" font-size="24" font-weight="700" fill="#263238" text-anchor="middle">ภาษาสถานะ</text>
 <rect x="40" y="64" width="150" height="42" rx="21" fill="#2e7d32"/><text x="115" y="93" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">ปกติ</text><text x="210" y="92" font-size="18" fill="#37474f">ติดนิ่ง</text>
@@ -198,7 +200,7 @@ Embedded Systems Integration · คาบ 10 / 15
 <figure><div style="overflow:hidden;height:200px;border-radius:8px;background:#0d1117"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจขึ้นผ่านครบทุกข้อ" style="display:block;max-width:none;max-height:none;height:auto;width:1000px;margin:-533px 0 0 -567px;border:0;border-radius:0;object-fit:fill"></div><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: แท็บภารกิจขึ้น <b>ผ่าน</b> กับจอที่คุณปรับเอง</figcaption></figure>
 </div>
 
-<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยแก้จอ: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดที่ทำให้ภารกิจผ่านอยู่ตรงไหน (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
+<div class="tip">ก่อนส่งจอให้ใครช่วยแก้: ชี้ให้ดูได้ว่า 3 บรรทัดที่ทำให้ภารกิจผ่านอยู่ตรงไหน (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
 
 <div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
@@ -225,7 +227,7 @@ Embedded Systems Integration · คาบ 10 / 15
 
 <div class="anim-in">
 <div class="flow"><b>ภารกิจ<br>ตรวจอย่างไร</b><i>→</i><b>gateway/status<br>ชื่อคำเตือน</b><i>→</i><b>ภาษาสถานะ<br>สี จังหวะ คำ เสียง</b><i>→</i><b>รีจิสเตอร์ PLC<br>Modbus TCP</b><i>→</i><b>13 ข้อ<br>+ HMI Studio</b></div>
-<div class="lead">โค้ชรัน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> เปิดเครื่องอัดจากแท็บ สวิตช์ แล้วกด เริ่ม ภารกิจม่านแสง แล้วเปิดแผงรีจิสเตอร์ให้ดู ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
+<div class="lead">โค้ชรัน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> เปิดเครื่องอัดจากแท็บ สวิตช์ แล้วกด เริ่ม ภารกิจม่านแสง แล้วเปิดแผงรีจิสเตอร์ให้ดู (อ่านใน Emulator เท่านั้น: โค้ชเฉลยผลบนจอ) ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
 </div>
 
 ---
@@ -297,11 +299,9 @@ Embedded Systems Integration · คาบ 10 / 15
 <div>
 
 ```python
-# send() ใน hmi-machine-control-scene-mid
-msg = {"board": CLIENT, "n": L["n"],
-       "alarms": a, "cnc2": cnc2(),     # ① ชื่อคำเตือน
-       "bar": int(V["bar"]),
-       "oil": _rnd(V["oil"], 1)}
+# send() ใน hmi-machine-control-scene-mid บรรทัด 847-848
+msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื่อคำเตือน
+       "bar": int(V["bar"]), "oil": _rnd(V["oil"], 1)}
 ```
 
 </div>
@@ -314,7 +314,7 @@ msg = {"board": CLIENT, "n": L["n"],
 </div>
 </div>
 
-<div class="credit">คู่มือ BENTO Scene "บอร์ดตัดสิน แล้วรายงานทาง gateway/status" · send() ใน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a></div>
+<div class="credit">คู่มือ BENTO Scene "บอร์ดตัดสิน แล้วรายงานทาง gateway/status" · send() (อ่านใน Emulator เท่านั้น) ใน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a></div>
 
 ---
 
@@ -433,7 +433,7 @@ msg = {"board": CLIENT, "n": L["n"],
 <div>
 <p><b>ก่อนเริ่ม</b> BENTO IDE เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> อยู่ (ที่ <b>Welcome</b> ตามคาบ 8) · ต้องเปิดตัวอย่างจากลิงก์หรือกด <b>Open in Python</b> เสมอ ถ้าวางโค้ดลงช่องแก้โค้ดตรง ๆ แล้วกด Run on Emulator จะขึ้น <code>KeyError: picture 'mci_d0'</code></p>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> (ตัวนี้ใช้กับ Dev Kit หรือ reTerminal ถ้าเลือกบอร์ด Eva ช่องค้นหาจะไม่แสดง ให้เลือกบอร์ด Dev Kit ในตัวกรองบอร์ดก่อน หรือเปิดด้วยลิงก์)<br>กด <b>Open in Python</b><br>กด <b>Run on Emulator</b></span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> (อ่านใน Emulator เท่านั้น: ตัวนี้เป็นของ Dev Kit ไม่ขึ้นในช่องค้นหาของ Eva เปิดด้วยลิงก์นี้เลย)<br>กด <b>Open in Python</b><br>กด <b>Run on Emulator</b></span></li>
 <li><span>หาคำบอกสถานะบนจอทุกคำ (มุมบน การ์ดน้ำมัน การ์ด PLC ปุ่มแถวล่าง) จดว่าแต่ละคำใช้สีอะไร</span></li>
 <li><span>ถ้าคนตาบอดสีดูจอนี้ ยังอ่านสถานะออกไหม</span></li>
 </ol>
@@ -450,7 +450,7 @@ msg = {"board": CLIENT, "n": L["n"],
 <figure><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์สี่ชนิดของ PLC ในฟาร์มผัก" style="background:#fff;max-height:280px"><figcaption>รีจิสเตอร์ 4 ชนิด ที่อยู่เริ่มจาก 0 · Coil 1 กับ Holding 1 เป็นคนละช่อง</figcaption></figure>
 </div>
 
-<div class="warn">Modbus TCP ไม่มีการล็อกอินในตัว ใครเข้าถึงพอร์ตได้ก็สั่งได้ ตัวอย่างส่วนใหญ่ในคาบนี้อ่านอย่างเดียว ส่วน <code>hmi-farm-scene-mid</code> กับ <code>modbus-tank-pump</code> เขียน coil ได้เมื่อเปิดช่วงที่เขียนได้ ระบบหยุดฉุกเฉินอยู่ที่ตัวเครื่องเสมอ</div>
+<div class="warn">Modbus TCP ไม่มีการล็อกอินในตัว ใครเข้าถึงพอร์ตได้ก็สั่งได้ ตัวอย่างส่วนใหญ่ในคาบนี้อ่านอย่างเดียว ส่วน <code>hmi-farm-scene-mid</code> (บรรทัด 542) <code>hmi-machine-control-scene-mid</code> (บรรทัด 762 และ 784 สั่ง coil 0 ปั๊ม HPU) และ <code>modbus-tank-pump</code> (บรรทัด 223 และ 225) เขียนได้เมื่อเปิดช่วงที่เขียนได้ ระบบหยุดฉุกเฉินอยู่ที่ตัวเครื่องเสมอ</div>
 
 <div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 4 (PLC และ Modbus TCP) และ 5 (รีจิสเตอร์สี่ชนิด)</div>
 
@@ -493,6 +493,8 @@ msg = {"board": CLIENT, "n": L["n"],
 </div>
 </div>
 
+<div class="tip"><b>ขั้นของบอร์ด</b> หน้านี้ทำที่ Scene อย่างเดียว ทำได้ทุกคน · ส่วนที่ให้ reTerminal ถาม PLC โค้ชสาธิต · <b>ไม่มีบอร์ด</b> อ่านใน Emulator เท่านั้น: ตัวอย่างขึ้นป้าย SIM (ค่าจำลอง) ใช้อ่านโค้ดและหน้าจอได้</div>
+
 <div class="tip">Scene ที่แชร์แบบเฉพาะที่จับคู่<b>ปิดเซิร์ฟเวอร์ Modbus ไว้</b>จนกว่าเจ้าของจะเปิด · <code>modbus</code> มีบนทุกบอร์ด (ผู้ถามอย่างเดียว) คอร์สนี้ให้ reTerminal ถาม PLC</div>
 
 ---
@@ -514,6 +516,8 @@ msg = {"board": CLIENT, "n": L["n"],
 </ol>
 </div>
 </div>
+
+<div class="tip"><b>ไม่มีบอร์ด</b> ข้ามหน้านี้ได้ (IP ที่เพิ่มเป็นของ reTerminal ที่โค้ชใช้สาธิต) แล้วอ่านใน Emulator เท่านั้น ตัวอย่างขึ้นป้าย SIM</div>
 
 <div class="tip">ลืมเพิ่ม IP: Scene ปฏิเสธ แล้วขึ้นการ์ดพร้อมปุ่ม <b>อนุญาตที่อยู่นี้</b> · พอร์ตคือเลขในช่อง Modbus TCP (เท่ากับ <code>PLC_PORT</code> ในกล่อง) ไม่ใช่ 502</div>
 
@@ -545,16 +549,17 @@ msg = {"board": CLIENT, "n": L["n"],
 <div>
 
 ```python
-PLC_HOST = SCENE_IP          # ข้อ 1: บรรทัด Connect ครบ 5
-PREFIX = "industry/"         # ① ข้อ 2: ทุกหัวข้อขึ้นต้นด้วย PREFIX
-T_LINE = PREFIX + "line/status"
+# hmi-industry-scene-basic (ตัดบางบรรทัด) เลขท้ายคือเลขบรรทัดจริง
+PLC_HOST = SCENE_IP          # 4   ข้อ 1: บรรทัด Connect ครบ 5 (บรรทัด 1-5)
+PREFIX = "industry/"         # 6   ① ข้อ 2: ทุกหัวข้อขึ้นต้นด้วย PREFIX
+T_LINE = PREFIX + "line/status"   # 89
 
-mqtt.subscribe(T_LINE)
-listen()                     # ② ข้อ 4: อ่านก่อน subscribe ถัดไป
+mqtt.subscribe(T_LINE)       # 293
+listen()                     # 294 ② ข้อ 4: อ่านก่อน subscribe ถัดไป
 
-def send():
-    if not L["live"]:        # ③ ข้อ 6: ไม่ส่งค่าจำลองไป Scene
-        show(note_lbl, "note", "จำลองอยู่ ไม่ส่งค่าจำลองให้ Scene")
+def send():                  # 529
+    if not L["live"]:        # 530 ③ ข้อ 6: ไม่ส่งค่าจำลองไป Scene
+        show(note_lbl, "note", "จำลองอยู่ ไม่ส่งค่าจำลองให้ Scene")  # 531
         return
 ```
 
@@ -563,12 +568,12 @@ def send():
 <div class="anim-in">
 <p>① topic ที่ต่อสตริงหลายชั้นจนอ่านจากโค้ดไม่ได้ ข้อ 2 จะ FAIL ใช้ <code>PREFIX + "&lt;หัวข้อ&gt;"</code> ตรง ๆ</p>
 <p>② ช่องรับข้อความมีช่องเดียว อ่านก่อน subscribe ตัวถัดไป</p>
-<p>③ ข้อ 5: ป้ายเริ่มต้นต้องมีทั้ง "ยังไม่มีข้อมูล / No data yet"</p>
+<p>③ ข้อ 5: ป้ายเริ่มต้นต้องมีทั้ง "ยังไม่มีข้อมูล / No data yet" (ตัวอย่างนี้บรรทัด 719)</p>
 </div>
 </div>
 </div>
 
-<div class="credit"><a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a> (ใช้กับ Dev Kit หรือ reTerminal ถ้าเลือกบอร์ด Eva ช่องค้นหาจะไม่แสดง ให้เปิดด้วยลิงก์) · คู่มือฯ ตอนที่ 21 ขั้น 21.13 และ 21.25</div>
+<div class="credit"><a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a> (อ่านใน Emulator เท่านั้น: ไม่ขึ้นในช่องค้นหาของ Eva เปิดด้วยลิงก์) · คู่มือฯ ตอนที่ 21 ขั้น 21.13 และ 21.25</div>
 
 ---
 
@@ -612,61 +617,90 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 <div class="lead">ภารกิจไม่ผ่านรอบแรกเป็นเรื่องปกติ อ่าน "ค่าตอนตัดสิน" ก่อน แล้วแก้ทีละจุด จะรู้ต้นเหตุเร็วกว่าการเดา</div>
 
-<div class="flow"><b>กิจกรรม 1<br>ภารกิจแรก</b><i>→</i><b>กิจกรรม 2<br>ตู้ PLC</b><i>→</i><b>กิจกรรม 3<br>ตรวจ 13 ข้อ</b><i>→</i><b>กิจกรรม 4<br>HMI Studio</b><i>→</i><b>งานรวม<br>ผ่านทั้งคู่</b></div>
+<div class="flow"><b>กิจกรรม 1<br>รันภารกิจแรก<br>+ ลองพัง</b><i>→</i><b>กิจกรรม 2<br>อ่านค่า PLC</b><i>→</i><b>กิจกรรม 3<br>ตรวจ 13 ข้อ</b><i>→</i><b>กิจกรรม 4<br>ปรับจอใน Studio</b><i>→</i><b>งานรวม<br>ผ่านทั้งคู่</b></div>
 
 <div class="budget"><span>ทำคนเดียว <b>ทุกกิจกรรม</b></span><span>ใบงาน <b>sessions/s10-scene-missions/</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
 ---
 
-## สายของฉัน: ตัวอย่างระดับกลาง + ภารกิจ
+## เลือกสายของเรา (1/2): ตัวอย่างระดับกลางที่ Eva และ reTerminal เปิดได้
 
-| จอ | สาย · <span class="dev ret">reTerminal</span> ตัวอย่างระดับกลาง | ภารกิจที่แนะนำ (ผ่านการทดสอบสดทุกตัว · โค้ดอยู่ใน <code>on_&lt;id&gt;()</code>) |
-|---|---|---|
-| <img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด" style="height:50px;filter:none"> | โรงงาน [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) | `curtain_stop` ม่านแสงถูกบัง เครื่องอัดต้องหยุด (×1) |
-| <img src="img/ex/hmi-farm-scene-mid.webp" alt="จอฟาร์มผัก" style="height:50px;filter:none"> | ฟาร์ม [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) | `fail_safe_soil` · `auto_fill` · `plc_offline` |
-| <img src="img/ex/hmi-healthcare-scene-mid.webp" alt="จอหอผู้ป่วย" style="height:50px;filter:none"> | ดูแลคน [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) · [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) · [`hmi-elder-care-scene-mid`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid) | `pressor_handover` (medical ×1) · `fridge_excursion` (healthcare ×1) · ไม่ใช้ `desat_escalation` |
-| <img src="img/ex/hmi-city-ops-scene-mid.webp" alt="จอศูนย์ปฏิบัติการเมือง" style="height:50px;filter:none"> | อาคาร [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) · [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) · [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) · บ้านโซลาร์ [`hmi-energy-scene-mid`](https://ide.bentoedge.com/?example=hmi-energy-scene-mid) | `overvoltage` (energy mid) · `pm_alert` (environment) · `hot_spot` (dc ×1) · `street_flood` (city) |
-| <img src="img/ex/hmi-logistics-scene-mid.webp" alt="จอห้องเย็น" style="height:50px;filter:none"> | คลัง/ร้าน [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid) · [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid) · [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) · [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `fridge_door` (pos mid) · `fire_sequence` (security) · `order_fuel` (fuel) · ไม่ใช้ `defrost_mask` |
+<style scoped>table{font-size:.72em} td,th{padding:2px 8px} td img{height:28px !important}</style>
 
-<div class="no">ไม่ใช้ทำกิจกรรม: <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-mid" target="_blank"><code>hmi-industry-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-building-scene-mid" target="_blank"><code>hmi-building-scene-mid</code></a> · <code>hmi-cpap-scene-*</code> บนบอร์ดที่จับคู่ · ภารกิจ tou_dispatch ของ <code>hmi-energy-scene-mid</code></div>
+<div class="tip" style="font-size:.7em"><b>ผลที่โค้ชรันจริง</b> คือภารกิจของระบบเดียวกันกับตัว basic ใน Emulator (Scene 0.7.3) · <b>ตัว mid ทุกแถว</b> โค้ชเฉลยบนจอ</div>
+
+| จอ | ตัวอย่างระดับกลาง | ภารกิจ | ผลที่โค้ชรันจริง |
+|---|---|---|---|
+| <img src="img/ex/hmi-logistics-scene-mid.webp" alt="จอห้องเย็น" style="height:34px;filter:none"> | [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid) | `man_trap` คนติดในห้องแช่แข็ง | ผ่าน · แก้ชื่อแล้วไม่ผ่าน |
+|  | [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) | `fridge_door` ประตูตู้แช่เปิดค้าง | ผ่าน · แก้ชื่อแล้วไม่ผ่าน |
+|  | [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid) | `supervisory` วาล์วสปริงเกอร์ปิด · `fire_sequence` | supervisory ผ่าน · fire_sequence โค้ชเฉลยบนจอ |
+|  | [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `order_fuel` | โค้ชเฉลยบนจอ |
+| <img src="img/ex/hmi-elder-care-scene-mid.webp" alt="จอบ้านพักผู้สูงอายุ" style="height:34px;filter:none"> | [`hmi-elder-care-scene-mid`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid) | `med_cabinet` ตู้ยาเปิดค้าง | ผ่าน |
+| <img src="img/ex/hmi-healthcare-scene-mid.webp" alt="จอหอผู้ป่วย" style="height:34px;filter:none"> | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) | `fridge_excursion` | โค้ชเฉลยบนจอ |
+|  | [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) | `pressor_handover` | โค้ชเฉลยบนจอ |
+| <img src="img/ex/hmi-city-ops-scene-mid.webp" alt="จอศูนย์ปฏิบัติการเมือง" style="height:34px;filter:none"> | [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) | `ambulance_route` รถพยาบาล · `street_flood` | ambulance_route ผ่าน · แก้ชื่อแล้วไม่ผ่าน · street_flood โค้ชเฉลยบนจอ |
+|  | [`hmi-building-scene-mid`](https://ide.bentoedge.com/?example=hmi-building-scene-mid) | `server_room_hot` ห้องเซิร์ฟเวอร์ร้อน | ผ่าน · แก้ชื่อแล้วไม่ผ่าน |
+|  | [`hmi-energy-scene-mid`](https://ide.bentoedge.com/?example=hmi-energy-scene-mid) | `overvoltage` แรงดันไฟสูง | ผ่าน · แก้ชื่อแล้วไม่ผ่าน |
+|  | [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) | `pm_alert` ฝุ่น PM2.5 | โค้ชเฉลยบนจอ |
+| <img src="img/ex/hmi-datacenter-scene-mid.webp" alt="จอห้องเซิร์ฟเวอร์" style="height:34px;filter:none"> | [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) | `hot_spot` จุดร้อนห้องเครื่อง | โค้ชเฉลยบนจอ |
+
+<div class="no" style="font-size:.7em">ไม่ใช้ทำกิจกรรม: <code>desat_escalation</code> · <code>defrost_mask</code> · <code>tou_dispatch</code> · <code>hmi-cpap-scene-*</code></div>
+
+---
+
+## เลือกสายของเรา (2/2): อ่านใน Emulator เท่านั้น
+
+<div class="warn" style="font-size:.78em">ตัวอย่างข้างล่างเป็นของ Dev Kit หรือต้องใช้ Modbus ซึ่งไม่มีบน Eva · <b>อ่านใน Emulator เท่านั้น</b> ไม่ใช่ขั้นลงบอร์ดของใคร (reTerminal: โค้ชสาธิต)</div>
+
+| จอ | ตัวอย่าง | ภารกิจ | ผลที่โค้ชรันจริง |
+|---|---|---|---|
+| <img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด" style="height:34px;filter:none"> | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) | `curtain_stop` ม่านแสงถูกบัง | โค้ชเฉลยบนจอ |
+| <img src="img/ex/hmi-farm-scene-mid.webp" alt="จอฟาร์มผัก" style="height:34px;filter:none"> | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) | `fail_safe_soil` · `auto_fill` · `plc_offline` | โค้ชเฉลยบนจอ |
+|  | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก | ตัว basic ผ่าน · แก้ชื่อแล้วไม่ผ่าน · ตัว mid โค้ชเฉลยบนจอ |
+| <img src="img/ex/modbus-register-browser.webp" alt="จอตารางรีจิสเตอร์" style="height:34px;filter:none"> | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) | อ่านรีจิสเตอร์ (ไม่มีภารกิจ) | อ่านอย่างเดียว |
+| <img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ" style="height:34px;filter:none"> | [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) | เติมน้ำผ่าน PLC (เขียน coil บรรทัด 223) | เขียนได้เมื่อเปิดช่วงที่เขียนได้ |
 
 <div class="tip">หน้างานจริงไม่ตรงกับระบบไหนเลย: ทำกิจกรรม 1–3 กับระบบที่ใกล้ที่สุด แล้วเลือก <b>กิจกรรมทางเลือก</b> สร้างหน้างานของทีมเองแทนกิจกรรม 4</div>
 
 ---
 
-## กิจกรรม 1 (1/2) อุ่นเครื่อง: ต่อ reTerminal เข้ากับระบบ
+## กิจกรรม 1 (1/3) ต่อ Emulator เข้ากับระบบ: รันตัวอย่างของสายเรา
 
-<div class="play">
+<div class="play" style="grid-template-columns:.8fr 1.2fr">
 <div>
-<div class="shot"><img src="img/course/s09-act1.webp" alt="บนซ้าย แผงรีจิสเตอร์ PLC แท็บสวิตช์ หัวแผงยังไม่มีการเขียน สวิตช์ 0 ปั๊มเปิด และ 1 Cycle req ยังเป็น 0 บนขวา หลังคลิกสวิตช์ 0 หัวแผงขึ้นเขียนล่าสุด Coil 0 = 1 ล่าง แท็บภารกิจ (12) ภารกิจม่านแสงถูกบัง เครื่องอัดต้องหยุด กับปุ่มเริ่ม" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ระบบส่วนเครื่องจักรโรงงาน เปิด Modbus แล้ว · บนซ้าย: ก่อนคลิก · บนขวา: หลังคลิกสวิตช์ 0 · ล่าง: แท็บภารกิจ · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/course/s10-pos-board-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ด bento-pos-basic พร้อมคำว่า Connected" style="max-height:430px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) ตัวอย่าง hmi-pos-scene-basic รันใน Emulator · ท้ายชื่อบอร์ดเป็นรหัสสุ่ม ของคุณจะต่างไป</div>
 </div>
 <div>
-<p><b>ก่อนเริ่ม</b> reTerminal จับคู่กับ Scene แล้ว (คาบ 9) และต่อ BENTO IDE อยู่</p>
+<p><b>ก่อนเริ่ม</b> เลือกตัวอย่างระดับกลางของสายเราจากตารางหน้าก่อน (ตัวที่ Eva เปิดได้) · ตัวอื่นอ่านใน Emulator เท่านั้น</p>
 <ol class="steps">
-<li><span>ใน BENTO IDE กด <b>Examples</b> ค้นตัวอย่างระดับกลางของสายตัวเองตามตาราง กด <b>Open in Python</b><br>โรงงาน/ฟาร์ม: ที่ Scene เปิดเซิร์ฟเวอร์ Modbus ก่อน (หน้า 17 และ 18)<br>ที่ Scene แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้วกดไอคอน <b>คัดลอก</b> ของกล่อง<br>ใน IDE เลือกบรรทัด 1–6 แล้ววางทับ<br>กด <b>Program to Device</b> รอจน <b>LIVE</b></span></li>
-<li><span>แตะ <b>ส่งสถานะ</b> 1 ครั้งตอนระบบปกติ (ถ้ามีปุ่ม)</span></li>
+<li><span>ใน BENTO IDE กด <b>Examples</b> ค้น id ของสายเรา กด <b>Open in Python</b></span></li>
+<li><span>ที่ Scene กด <b>เปลี่ยนระบบ</b> เลือกระบบของสายเรา แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้วกดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด</span></li>
+<li><span>ใน IDE เลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code> แล้ววางทับ กด <b>Run on Emulator</b></span></li>
+<li><span><b>ถ้าบอร์ดพร้อม (โค้ชสาธิตกับ reTerminal)</b> กด <b>Program to Device</b> รอจนป้ายมุมจอเป็น <b>LIVE</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้ายมุมจอ reTerminal เป็น <b>LIVE</b></div>
+<div class="see"><b>ควรเห็น</b> แผง <b>ต่อบอร์ด</b> ของ Scene ขึ้นชื่อบอร์ดของตัวอย่าง (ในภาพ <code>bento-pos-basic-…</code>) พร้อมคำว่า <b>Connected</b> · ถ้าลงบอร์ด ป้ายมุมจอ reTerminal เป็น LIVE</div>
+<div class="tip"><b>ไม่มีบอร์ด</b> ทำขั้น 1–3 ด้วย Emulator แล้วข้ามขั้น 4 ผลของ Scene ในหน้าถัดไปได้เหมือนกัน</div>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 1 (2/2) อุ่นเครื่อง: ภารกิจแรกที่กรรมการตัดสิน
+## กิจกรรม 1 (2/3) ให้ Scene ตัดสินภารกิจแรก
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s09-act1.webp" alt="บนซ้าย แผงรีจิสเตอร์ PLC แท็บสวิตช์ หัวแผงยังไม่มีการเขียน สวิตช์ 0 ปั๊มเปิด และ 1 Cycle req ยังเป็น 0 บนขวา หลังคลิกสวิตช์ 0 หัวแผงขึ้นเขียนล่าสุด Coil 0 = 1 ล่าง แท็บภารกิจ (12) ภารกิจม่านแสงถูกบัง เครื่องอัดต้องหยุด กับปุ่มเริ่ม" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ระบบส่วนเครื่องจักรโรงงาน เปิด Modbus แล้ว · บนซ้าย: ก่อนคลิก · บนขวา: หลังคลิกสวิตช์ 0 · ล่าง: แท็บภารกิจ · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/course/s10-pos-door-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 31.7 s ภารกิจ Chiller door left open" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) · โค้ชรัน <code>hmi-pos-scene-basic</code> ใน Emulator ที่ ×10 · "Pass" = ผ่าน</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 2">
-<li><span>สายโรงงาน: เปิดแผงรีจิสเตอร์ แท็บ <b>สวิตช์</b><br>คลิก coil 0 <b>ปั๊มเปิด</b> แล้วคลิก coil 1 <b>Cycle req</b> หัวแผงเปลี่ยนจาก <b>ยังไม่มีการเขียน</b> เป็น <b>เขียนล่าสุด Coil … = 1</b><br>รอเครื่องเดินก่อน (ผลรวมขึ้นหลังราว 1 นาที)</span></li>
-<li><span>เปิดแท็บ <b>ภารกิจ</b> เลือกภารกิจตามตาราง เช่น <b>ม่านแสงถูกบัง เครื่องอัดต้องหยุด</b><br>กด <b>ใช้ ×N</b> ถ้าขึ้น<br>กด <b>เริ่ม</b></span></li>
-<li><span>ดูแต่ละข้อจนสรุปผล อ่าน <b>ค่าตอนตัดสิน</b></span></li>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>บนจอตัวอย่าง แตะ <b>ส่งสถานะ</b> 1 ครั้งตอนระบบปกติ (ถ้ามีปุ่ม)</span></li>
+<li><span>ที่ Scene เปิดแผงเหตุขัดข้อง แล้วกดแท็บ <b>ภารกิจ</b> เลือกภารกิจของสายเราตามตาราง<br>กด <b>ใช้ ×N</b> ถ้าขึ้น แล้วกด <b>เริ่ม</b></span></li>
+<li><span>ดูแต่ละข้อจนสรุปผล อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> แท็บภารกิจขึ้น <b>ผ่าน</b> และบอกชื่อคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code> ได้ (แผงข้อความ ตัวกรอง บอร์ด)</div>
+<div class="see"><b>ควรเห็น</b> การ์ดสรุปขึ้นผลอย่างใดอย่างหนึ่ง: <b>ผ่าน</b> · <b>ไม่ผ่าน</b> · <b>ยังตัดสินไม่ได้</b> · ตัวอย่างจริงของโค้ช (<code>hmi-pos-scene-basic</code> ภารกิจ <code>fridge_door</code>) ขึ้นว่าผ่านทุกข้อใน 31.7 วินาที · ตัว mid ของสายเรา: โค้ชเฉลยบนจอ</div>
+<div class="boss"><b>ผ่านเมื่อ:</b> จดผลที่ขึ้นจริง และบอกชื่อคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code> ได้ (แผงข้อความ ตัวกรอง บอร์ด)</div>
 </div>
 </div>
 
@@ -674,26 +708,48 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## กิจกรรม 2 เปิดตู้ PLC: ค่าเดียวกันสามที่
+## กิจกรรม 1 (3/3) ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s09-plc-connect.webp" alt="แผงต่อบอร์ดของ Scene หลังเปิดเซิร์ฟเวอร์ Modbus จุด PLC สีเขียว ช่อง Modbus TCP 5020 ช่อง Unit ID 1 และกล่อง 5 บรรทัดที่มี PLC_PORT = 5020" style="max-height:230px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ระบบส่วนเครื่องจักรโรงงาน หลังเปิดเซิร์ฟเวอร์ Modbus · ปิดแผงช่างไว้ กล่องจึงเห็นครบ 5 บรรทัด · IP ในภาพถูกปิดไว้ · พอร์ตในภาพเป็นของเครื่องที่ถ่าย ของคุณอาจต่างไป · เลข 1 ตรงกับขั้น 1 ทางขวา</div>
+<div class="shot"><img src="img/course/s10-pos-door-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail step 1 the board reports the alarm fridge_door_open did not happen within 4 system min และ Values then gateway.status.alarms has fridge_door_open เป็น false" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) · โค้ชแก้แล้วรันจริงใน Emulator · "Fail" = ไม่ผ่าน · "Values then" = ค่าตอนตัดสิน</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a> กด <b>Open in Python</b> วาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 กด <b>Run on Emulator</b> แล้วให้ภารกิจ <code>fridge_door</code> ตัดสินก่อน 1 ครั้งโดยยังไม่แก้</span></li>
+<li><span>แก้บรรทัด 394 จาก <code>a.append("fridge_door_open")</code> เป็น <code>a.append("fridge_door_opn")</code> (ตัวอักษร e หายไป 1 ตัว)</span></li>
+<li><span>กด <b>Run on Emulator</b> อีกครั้ง ที่ Scene กด <b>เริ่ม</b> ภารกิจ <code>fridge_door</code> ใหม่ อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> การ์ดขึ้น <b>ไม่ผ่าน</b> ข้อ 1 และค่าตอนตัดสินบอกว่า <code>gateway.status.alarms</code> ไม่มี <code>fridge_door_open</code> · แถบบนของ Scene ขึ้นชื่อที่สะกดผิด <code>fridge_door_opn</code> · <b>ไม่มีบอร์ด</b> ขั้นนี้ใช้ Emulator อยู่แล้ว ไม่ต้องใช้บอร์ด</div>
+</div>
+</div>
+
+<div class="tip">โค้ชแก้ชื่อแล้วรันจริงแล้วได้ไม่ผ่านอีก 5 ตัว (ใช้ตัว basic ของระบบเดียวกัน): <code>grid_overvoltage</code>→<code>grid_overvolt</code> · <code>air_low</code>→<code>air_lo</code> · <code>srv_temp_high</code>→<code>srv_temp_hi</code> · <code>man_trap_FZ2</code>→<code>man_trap_FZ3</code> (บรรทัด 554 ของ <code>hmi-logistics-scene-basic</code>) · <code>{"route":</code>→<code>{"rte":</code> (บรรทัด 675 ของ <code>hmi-city-ops-scene-basic</code>) · ค้นชื่อด้วย Ctrl+F · ส่วน supervisory (security) กับ med_cabinet (elder care) ไม่มีผลแก้ชื่อที่ใช้ได้ อย่าใช้สองตัวนี้ทำกิจกรรมนี้</div>
+
+---
+
+## กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s09-plc-connect.webp" alt="แผงต่อบอร์ดของ Scene หลังเปิดเซิร์ฟเวอร์ Modbus จุด PLC สีเขียว ช่อง Modbus TCP 5020 ช่อง Unit ID 1 และกล่อง 5 บรรทัดที่มี PLC_PORT = 5020" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ระบบส่วนเครื่องจักรโรงงาน หลังเปิดเซิร์ฟเวอร์ Modbus · IP ในภาพถูกปิดไว้ · พอร์ตในภาพเป็นของเครื่องที่ถ่าย ของคุณอาจต่างไป · เลข 1 ตรงกับขั้น 1 ทางขวา</div>
 <div class="duo">
 <figure><img src="img/ex/modbus-tank-pump.webp" alt="จอ modbus-tank-pump สถานีสูบน้ำ ระดับน้ำ 51.8 เปอร์เซ็นต์"><figcaption><a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> (ฟาร์มผัก)</figcaption></figure>
 <figure><img src="img/ex/modbus-register-browser.webp" alt="จอ modbus-register-browser ตารางรีจิสเตอร์ทุกแถว"><figcaption><a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> (สายบรรจุขวด PET)</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Emulator · register-browser อ่านอย่างเดียว · tank-pump เขียนเมื่อแตะปุ่ม (ต้องเปิดช่วงรีจิสเตอร์ที่เขียนได้)<br>ตัวอย่าง Modbus และ hmi-machine-control-scene-mid ใช้กับ Dev Kit หรือ reTerminal ถ้าเลือกบอร์ด Eva (Eval Kit) ช่องค้นหาจะไม่แสดง ให้เลือกบอร์ด Dev Kit ในตัวกรองบอร์ดก่อน หรือเปิดด้วยลิงก์ · modbus-tank-pump รันบน Dev Kit หรือ reTerminal เท่านั้น บน Eva จะขึ้น "ui: create failed" เพราะหน่วยความจำภาพไม่พอ</div>
+<div class="credit">ภาพจาก BENTO Emulator · register-browser อ่านอย่างเดียว · tank-pump เขียนเมื่อแตะปุ่ม (ต้องเปิดช่วงรีจิสเตอร์ที่เขียนได้)<br>ตัวอย่าง Modbus ทุกตัวอ่านใน Emulator เท่านั้น ไม่ขึ้นในช่องค้นหาของ Eva ให้เปิดด้วยลิงก์ · modbus-tank-pump บน Eva จะขึ้น "ui: create failed" เพราะหน่วยความจำภาพไม่พอ</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>ระบบที่มี PLC → จุด PLC สีเขียว · ดู <b>Modbus TCP</b> และ <b>Unit ID</b> (<code>PLC_PORT</code> ในกล่อง 5 บรรทัดเท่ากับช่อง Modbus TCP)</span></li>
-<li><span>แผงรีจิสเตอร์ → <b>ค่าวัด</b> → ช่องระดับถังหรือขวดดี</span></li>
-<li><span>ใน BENTO IDE เปิดตัวอย่าง Modbus (ภาพล่าง) กด <b>Open in Python</b><br>เลือกบรรทัด 1–6 วางกล่อง 5 บรรทัดทับ<br>กด <b>Program to Device</b></span></li>
-<li><span>เล่นเหตุ 1 อย่าง (เช่น ถังน้ำต่ำ)<br>กด <b>รีเซ็ตระบบ</b></span></li>
+<li><span>ที่ Scene เปิดระบบที่มี PLC (ฟาร์มผักหรือสายบรรจุขวด PET) จุดข้างคำว่า PLC ต้องเป็นสีเขียว ดู <b>Modbus TCP</b> และ <b>Unit ID</b> (<code>PLC_PORT</code> ในกล่อง 5 บรรทัดเท่ากับช่อง Modbus TCP)</span></li>
+<li><span>แผงรีจิสเตอร์ → <b>ค่าวัด</b> → ช่องระดับถังหรือขวดดี หาร 10 แล้วเทียบกับการ์ดบนภาพ</span></li>
+<li><span>ใน BENTO IDE เปิดตัวอย่าง Modbus (ภาพล่าง) กด <b>Open in Python</b> กด <b>Run on Emulator</b> อ่านโค้ดและหน้าจอ (ป้าย SIM = ค่าจำลอง)</span></li>
+<li><span><b>ถ้าบอร์ดพร้อม (โค้ชสาธิตกับ reTerminal)</b> วางกล่อง 5 บรรทัดทับบรรทัด 1–6 กด <b>Program to Device</b></span></li>
+<li><span>เล่นเหตุ 1 อย่าง (เช่น ถังน้ำต่ำ) กด <b>รีเซ็ตระบบ</b></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ตาราง 3 แถว (ก่อนเหตุ หลังเหตุ หลังรีเซ็ต) × 3 คอลัมน์ (การ์ด · แผง ÷10 · จอ) ต่างกันไม่เกิน 0.1 และการ์ด <b>บอร์ดอ่าน PLC</b> นับเพิ่ม</div>
+<div class="see"><b>ควรเห็น</b> ตาราง 3 แถว (ก่อนเหตุ หลังเหตุ หลังรีเซ็ต) × 2 คอลัมน์ (การ์ด · แผง ÷10) ต่างกันไม่เกิน 0.1 · ถ้าลงบอร์ด มีคอลัมน์ที่ 3 คือจอ reTerminal และการ์ด <b>บอร์ดอ่าน PLC</b> นับเพิ่ม · <b>ไม่มีบอร์ด</b> ข้ามขั้น 4 ใช้สองคอลัมน์ที่เหลือ</div>
 </div>
 </div>
 
@@ -723,22 +779,22 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
-## กิจกรรม 4 ปรับจอให้คนหน้างาน: HMI Studio
+## กิจกรรม 4 ปรับจอให้คนหน้างานใน HMI Studio
 
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s09-studio-edit.webp" alt="HMI Studio บอร์ด BENTO RPi (reTerminal) จอเครื่องอัด PR-1 เลข 2 ป้ายหัวจอที่เลือก เลข 3 ช่องข้อความในแผงขวา เลข 4 ปุ่ม Emulator บนแถบของ Studio" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO IDE (HMI Studio) เปิด hmi-machine-control-scene-mid · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO IDE (HMI Studio) เปิด hmi-machine-control-scene-mid (อ่านใน Emulator เท่านั้น) · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>เลือกการเปลี่ยน 1 อย่างจากประโยคปัญหาคาบ 9<br>กด <b>Examples</b> เลือกตัวอย่างจากกิจกรรม 1<br>กด <b>Open in HMI Studio</b> (จอ 853×480 ขึ้นเอง)</span></li>
 <li><span>คลิกชิ้นที่จะเปลี่ยนบนจอ</span></li>
 <li><span>แก้ที่แผงขวา เช่นช่อง <b>ข้อความ</b> หรือ x y</span></li>
-<li><span>กด <b>Emulator</b> บนแถบของ Studio (บรรทัดที่วางจาก Scene ยังอยู่)<br>กด <b>Program to Device</b> ทดสอบกับเหตุเดิม</span></li>
+<li><span>กด <b>Emulator</b> บนแถบของ Studio (บรรทัดที่วางจาก Scene ยังอยู่) แล้วทดสอบกับเหตุเดิม<br><b>ถ้าบอร์ดพร้อม (โค้ชสาธิต)</b> กด <b>Program to Device</b></span></li>
 <li><span>กด <b>Download .py</b> แล้วที่ Scene กด <b>ตรวจอีกไฟล์</b><br>กด <b>Save Project</b> เก็บ <code>.zip</code> ไว้คาบ 11</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> มีภาพจอก่อน/หลัง ผลตรวจครั้งที่สองไม่มีข้อไหนแย่ลง และบอกได้ 1 ประโยคว่าแก้เพื่อใคร</div>
+<div class="see"><b>ควรเห็น</b> จอใน Emulator เปลี่ยนตามที่แก้ และบรรทัด 1–6 ที่วางจาก Scene ยังอยู่ · <b>ไม่มีบอร์ด</b> ใช้ผลบน Emulator แทน<br><b>ผ่านเมื่อ</b> มีภาพจอก่อน/หลัง ผลตรวจครั้งที่สองไม่มีข้อไหนแย่ลง และบอกได้ 1 ประโยคว่าแก้เพื่อใคร</div>
 </div>
 </div>
 
@@ -792,9 +848,9 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <li><span><b>ทั้งทีม</b> สร้างสำเนา 1 ไฟล์ → <b>Cmd+S</b> (Windows: Ctrl+S) → ส่ง <code>.bentoscene</code> ให้เพื่อน</span></li>
 <li><span><b>งานของฉัน</b> เปิดบนเครื่องตัวเอง → <b>B</b> → วางชิ้นของจุดที่ฉันดูแล → <b>Enter</b> ตั้งชื่อ</span></li>
 <li><span>เลือกชิ้นเดียว → <b>เพิ่มอุปกรณ์</b> ติ๊ก 1 ตัว → <b>B</b> → <b>Cmd+S</b></span></li>
-<li><span>คัดลอก 5 บรรทัดใหม่ เลือกบรรทัด 1–6 วางทับ → จับคู่ reTerminal ใหม่ → <b>LIVE</b></span></li>
+<li><span>คัดลอก 5 บรรทัดใหม่ เลือกบรรทัด 1–6 วางทับ → <b>Run on Emulator</b> · ถ้าบอร์ดพร้อม (โค้ชสาธิต): จับคู่ reTerminal ใหม่ → <b>LIVE</b></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> แถบบนเป็นชื่อหน้างานของทีม · ชิ้นของฉันมีแถวใน <b>อุปกรณ์และเซนเซอร์ที่ผูก</b> · บอกได้ว่าคนหน้างานต้องรู้อะไรจากจุดนั้น</div>
+<div class="see"><b>ผ่านเมื่อ</b> แถบบนเป็นชื่อหน้างานของทีม · ชิ้นของฉันมีแถวใน <b>อุปกรณ์และเซนเซอร์ที่ผูก</b> · บอกได้ว่าคนหน้างานต้องรู้อะไรจากจุดนั้น · <b>ไม่มีบอร์ด</b> ใช้ Emulator ได้ครบทุกขั้น</div>
 </div>
 </div>
 
@@ -812,12 +868,13 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 </div>
 <div>
 <ol class="steps">
-<li><span>กด <b>Program to Device</b> ส่งจอที่ปรับแล้วลง reTerminal รอป้าย <b>LIVE</b></span></li>
-<li><span>แตะ <b>ส่งสถานะ</b> 1 ครั้ง (โรงงาน: coil 0 แล้ว 1 ก่อน)<br>กด <b>ใช้ ×N</b> ถ้าขึ้น<br>กด <b>เริ่ม</b> ภารกิจเดิมอีกครั้ง</span></li>
+<li><span>กด <b>Run on Emulator</b> กับจอที่ปรับแล้ว (ถ้าบอร์ดพร้อม โค้ชสาธิต: <b>Program to Device</b> ลง reTerminal รอป้าย <b>LIVE</b>)</span></li>
+<li><span>แตะ <b>ส่งสถานะ</b> 1 ครั้ง<br>กด <b>ใช้ ×N</b> ถ้าขึ้น<br>กด <b>เริ่ม</b> ภารกิจเดิมอีกครั้ง</span></li>
 <li><span>ถ่ายวิดีโอ 10 วินาทีตอนจอเปลี่ยนเป็นเตือน</span></li>
 <li><span>เขียนหลักฐานข้อ 10–13 ว่าแต่ละข้อพิสูจน์ด้วยอะไร</span></li>
 </ol>
-<div class="boss"><b>ผ่านเมื่อ:</b> ภารกิจ <b>ผ่าน</b> กับจอที่ปรับแล้ว · ผลตรวจ 13 ข้อสองครั้ง (ก่อน/หลังแก้) · หลักฐานข้อ 10–13 อย่างน้อย 3 ข้อ</div>
+<div class="see"><b>ควรเห็น</b> ภารกิจตัดสินซ้ำกับจอที่ปรับแล้ว · ผลของตัวเราเทียบกับก่อนแก้ได้ · <b>ไม่มีบอร์ด</b> ใช้ Emulator ได้ครบ</div>
+<div class="boss"><b>ผ่านเมื่อ:</b> ผลภารกิจหลังแก้ไม่แย่ลงกว่าก่อนแก้ (ผ่านเหมือนเดิม หรืออธิบายจากค่าตอนตัดสินว่าไม่ผ่านเพราะอะไร) · ผลตรวจ 13 ข้อสองครั้ง (ก่อน/หลังแก้) · หลักฐานข้อ 10–13 อย่างน้อย 3 ข้อ</div>
 </div>
 </div>
 
@@ -833,7 +890,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <figure><img src="img/guide/l23_lamp_alarm.webp" alt="ถังน้ำขึ้นสีที่เลือกเมื่อค่าถึงเกณฑ์"><figcaption>กฎเปลี่ยนแค่สีในภาพ เสียงจริงมาจากหัวข้อ <b>เตือน</b> ของชิ้นกับปุ่มกระดิ่ง</figcaption></figure>
 </div>
 
-<div class="quest"><b class="lv">เพิ่มเติม 3</b> ภารกิจยาก: <code>fail_safe_soil</code> (ฟาร์ม) หรือม่านแสงที่ ×1 กับ ×10 (โรงงาน) · <b class="lv">เพิ่มเติม 4</b> <span class="dev eva">Eva Kit</span> จับคู่ Eva Kit (คาบ 9 เพิ่มเติม 1) แล้วรันตัวอย่าง basic คู่กับ reTerminal แล้วดูว่าภารกิจนับข้อความจากบอร์ดไหน</div>
+<div class="quest"><b class="lv">เพิ่มเติม 3</b> ภารกิจยาก (อ่านใน Emulator เท่านั้น ตัวอย่างของ Dev Kit ผลตัดสิน: โค้ชเฉลยบนจอ): <code>fail_safe_soil</code> (ฟาร์ม) หรือม่านแสงที่ ×1 กับ ×10 (โรงงาน) · <b class="lv">เพิ่มเติม 4</b> <span class="dev eva">Eva Kit</span> จับคู่ Eva Kit (คาบ 9 เพิ่มเติม 1) แล้วรันตัวอย่าง basic ที่ขึ้นในช่องค้นหาของ Eva (ยกเว้น <code>hmi-farm-scene-basic</code> กับ <code>hmi-healthcare-scene-basic</code> ที่ซ่อนบน Eva และ <code>hmi-industry-scene-basic</code> ที่ต้องเปิดด้วยลิงก์) แล้วดูว่าภารกิจนับข้อความจากบอร์ดไหน · ไม่มี Eva: ทำใน Emulator</div>
 
 <div class="credit">ภาพจาก BENTO Scene · คู่มือฯ ส่วนที่ 3 บทที่ 19 22 23 · สำเนาระบบมีคำนำหน้าของตัวเอง ต้องคัดลอก 5 บรรทัดและจับคู่ใหม่</div>
 
@@ -841,7 +898,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ## ผสมจริง + จำลอง ขั้น B: บอร์ดจริงสั่งอุปกรณ์จำลอง
 
-<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> เห็นว่าบอร์ดจริงสั่ง PLC จำลองได้ และ Scene เป็นคนตัดสิน<br><b>ทำ:</b> ใช้ภารกิจของกลุ่มจากสนามของฉัน (เช่น <code>auto_fill</code> ที่ reTerminal เติมถังผ่าน PLC จำลอง) เขียน 3 บรรทัด: ใครสั่ง ใครทำ ใครตัดสิน<br><b>ผ่านเมื่อ:</b> ตอบครบ 3 บรรทัด และแนบภาพภารกิจที่ขึ้น <b>ผ่าน</b></div>
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> เห็นว่าบอร์ดจริงสั่ง PLC จำลองได้ และ Scene เป็นคนตัดสิน<br><b>ทำ:</b> ใช้ภารกิจของกลุ่มจากสนามของฉัน (เช่น <code>auto_fill</code> ที่เติมถังผ่าน PLC จำลอง อ่านใน Emulator เท่านั้น ผลตัดสิน: โค้ชเฉลยบนจอ) เขียน 3 บรรทัด: ใครสั่ง ใครทำ ใครตัดสิน<br><b>ผ่านเมื่อ:</b> ตอบครบ 3 บรรทัด และแนบภาพการ์ดผลของภารกิจ (ผ่านหรือไม่ผ่านก็ได้ พร้อมค่าตอนตัดสิน)</div>
 
 <div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
 
@@ -876,7 +933,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 | กด Emulator ใน Studio แล้วโค้ดของเราหาย | เลือก "แทนที่ด้วย …" ไป โค้ดเดิมอยู่ใน ประวัติ / History · เขียนนอกช่วง <code># >>> HMI Studio</code> |
 | บอร์ดหลุดตอนส่งคำสั่งใหม่ | หัวข้อคำสั่งของตัวอย่างระดับกลางยังไม่ได้ติ๊กตอนจับคู่ → จับคู่ใหม่ |
 
-<div class="warn">ตัวอย่างส่วนใหญ่ในคาบนี้อ่าน PLC อย่างเดียว (ฟาร์มกับ tank-pump เขียน coil ได้) ระบบหยุดฉุกเฉินและอินเตอร์ล็อกอยู่ที่ตัวเครื่อง ไม่ย้ายมาเป็นปุ่มบนจอ</div>
+<div class="warn">ตัวอย่างส่วนใหญ่ในคาบนี้อ่าน PLC อย่างเดียว (ฟาร์ม machine-control และ tank-pump เขียน coil ได้) ระบบหยุดฉุกเฉินและอินเตอร์ล็อกอยู่ที่ตัวเครื่อง ไม่ย้ายมาเป็นปุ่มบนจอ</div>
 
 ---
 
