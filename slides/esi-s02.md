@@ -592,42 +592,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ---
 
-## กิจกรรม 1 (1/3) อ่านค่าลูกบิดของ Eva ในช่อง TERMINAL (5 นาที)
-
-<div class="play">
-<div>
-
-```python
-import sensors
-import lcd
-import sense
-sense.ready()
-r = sensors.pot.read()
-print(r)
-lcd.console(str(r))
-p = sensors.pot.percent()
-print(p)
-lcd.console(str(p))
-```
-
-<div class="credit">โค้ดทั้งไฟล์ · <a href="https://ide.bentoedge.com/?example=potentiometer-read" target="_blank"><code>potentiometer-read</code></a></div>
-</div>
-<div>
-<ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=potentiometer-read" target="_blank"><code>potentiometer-read</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>)</span></li>
-<li><span>หมุนลูกบิดบนบอร์ดจนสุดซ้าย แล้วกด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)</span></li>
-<li><span>ดูตัวเลขสองบรรทัดในช่อง <b>TERMINAL</b> ใต้ตัวแก้โค้ด ค่าแรกเป็นค่าดิบ ค่าที่สองเป็นเปอร์เซ็นต์</span></li>
-<li><span>หมุนลูกบิดไปสุดขวา กด <b>Program to Device</b> อีกครั้ง ดูตัวเลขใหม่</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ตัวเลขใน TERMINAL เปลี่ยนตามตำแหน่งลูกบิด ไฟล์นี้อ่านค่าครั้งเดียวแล้วจบ</div>
-</div>
-</div>
-
-<div class="tip"><b>ใช้ได้จริง</b> ลูกบิดนี้แทนหัววัดได้ เช่น หัววัดออกซิเจนในบ่อปลา · บอร์ดยังไม่พร้อม กด Run on Emulator แล้วหมุนลูกบิดในแผง HW</div>
-
----
-
-## กิจกรรม 1 (2/3) หมุนลูกบิดให้หน้าปัดบนจอขยับตาม (10 นาที)
+## กิจกรรม 1 (1/2) หมุนลูกบิดให้หน้าปัดบนจอขยับตาม (15 นาที)
 
 <div class="play">
 <div>
@@ -636,7 +601,7 @@ lcd.console(str(p))
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank"><code>aiot-lvgl-sec3-eva-ex02-arc-gauge</code></a> ด้วย <b>Open in Python</b> แล้วกด <b>Program to Device</b></span></li>
+<li><span>เปิดจากลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank"><code>aiot-lvgl-sec3-eva-ex02-arc-gauge</code></a> กด <b>Open in Python</b> แล้วกด <b>Connect</b> ในแท็บนั้น (ปิดแท็บ IDE อื่นก่อน สาย USB ใช้ได้ทีละแท็บ) กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)</span></li>
 <li><span>หมุนลูกบิดบนบอร์ดช้า ๆ จากสุดซ้ายไปสุดขวา</span></li>
 <li><span>เปิดแผง <b>OUTLINE</b> หา <code>read_raw()</code> กับ <code>show_percent()</code> ดูว่าค่าดิบถูกแปลงเป็น 0–100 ก่อนส่งให้วงโค้ง</span></li>
 </ol>
@@ -644,11 +609,11 @@ lcd.console(str(p))
 </div>
 </div>
 
-<div class="tip"><b>ใช้ได้จริง</b> เกจระดับน้ำในถังหรือหน้าปัดความเร็วเครื่องจักรทำงานแบบเดียวกัน คือ อ่านค่า แปลงเป็นเปอร์เซ็นต์ แล้วส่งให้หน้าปัด</div>
+<div class="tip"><b>ใช้ได้จริง</b> เกจระดับน้ำในถังหรือหน้าปัดความเร็วเครื่องจักรทำงานแบบเดียวกัน คือ อ่านค่า แปลงเป็นเปอร์เซ็นต์ แล้วส่งให้หน้าปัด · บอร์ดยังไม่พร้อม กด Run on Emulator แล้วหมุนลูกบิดในแผง HW</div>
 
 ---
 
-## กิจกรรม 1 (3/3) แตะแผ่นสัมผัสและเลื่อนนิ้ว ให้จอบอกว่าแตะที่ไหน (10 นาที)
+## กิจกรรม 1 (2/2) แตะแผ่นสัมผัสและเลื่อนนิ้ว ให้จอบอกว่าแตะที่ไหน (10 นาที)
 
 <div class="play">
 <div>
@@ -679,7 +644,7 @@ lcd.console(str(p))
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> ด้วย <b>Open in Python</b> กด <b>Run on Emulator</b> หมุนลูกบิด POTEN ในแผง HW (หรือกด Program to Device แล้วหมุนลูกบิดบนบอร์ด) ดูเลขออกซิเจนเปลี่ยน</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> ด้วย <b>Open in Python</b> กด <b>Run on Emulator</b> หมุนลูกบิด POTEN ในแผง HW (หรือกด Program to Device แล้วหมุนลูกบิดบนบอร์ด) ดูเลขออกซิเจนเปลี่ยน<br><small>ส่งลงบอร์ดรอราว 35 วินาที (อัปโหลดรูปและไฟล์ <code>bento_assets</code>) จอบอร์ดว่างระหว่างโหลด</small></span></li>
 <li><span>ทำให้ออกซิเจนต่ำกว่า 4 ดูเครื่องตีน้ำเปิดเอง แล้วหมุนให้สูงเกิน 6 ดูเครื่องตีน้ำปิด</span></li>
 <li><span>เทียบกับไฟล์ถังน้ำของคาบ 1: <code>LOW, HIGH = 20, 80</code> กับ <code>LO = 4</code> <code>HI = 6</code> (ไฟล์บ่อปลา บรรทัด 28–29) เปิดตอนต่ำ ปิดตอนสูง</span></li>
 <li><span>เขียนทำนาย: ถ้าแก้ <code>HI</code> เป็น 8 เครื่องตีน้ำจะปิดตอนออกซิเจนเท่าไร แล้วแก้ กด Run อีกครั้ง ดูว่าตรงไหม</span></li>
@@ -909,6 +874,7 @@ lcd.console(str(p))
 <div>
 <div class="quest"><b class="lv">เพิ่มเติม 2</b> ถามบอร์ดว่ามีอะไร · ส่ง <a href="https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself" target="_blank"><code>aiot-s01-10-board-knows-itself</code></a> ลงบอร์ด<br><b>ควรเห็น:</b> บอกได้ว่า LED กี่ดวง ปุ่มกี่ปุ่ม และ <code>machine</code> ของบอร์ดนี้ไม่มีคำสั่งไหนที่โค้ดจากเน็ตชอบเรียก</div>
 <div class="quest"><b class="lv">เพิ่มเติม 1</b> ทุกเซนเซอร์ในคำสั่งเดียว (หน้าถัดไป) · เอียงบอร์ดดูมุมบนหน้าปัดได้ด้วย <a href="https://ide.bentoedge.com/?example=dash-tilt-angle" target="_blank"><code>dash-tilt-angle</code></a></div>
+<div class="quest"><b class="lv">เพิ่มเติม 9</b> อ่านค่าลูกบิดครั้งเดียว (ถ้าบอร์ดพร้อม) · <a href="https://ide.bentoedge.com/?example=potentiometer-read" target="_blank"><code>potentiometer-read</code></a> ค้นใน Examples อาจไม่เจอ เปิดด้วยลิงก์ · ถ้าช่อง TERMINAL ไม่ขึ้นเลข ดูที่จอบอร์ด</div>
 </div>
 </div>
 
