@@ -576,7 +576,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 <div class="budget"><span>ชื่อบอร์ด <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>ส่งลงบอร์ด <b>Program to Device</b></span><span>พัก <b>2:00</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
-<div class="tip"><b>ก่อนเริ่มทุกกิจกรรม</b> ใช้แท็บ IDE ที่ขวาบนขึ้น <b>Connected</b> เปิดตัวอย่างด้วย <b>Examples</b> → พิมพ์ชื่อใน <b>Search examples...</b> → คลิกการ์ด → <b>Open in Python</b> ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect ใช้ดูโค้ดหรือรันใน Emulator เท่านั้น · <b>Program to Device</b> ถามว่าแทนที่โปรแกรมเดิมบนบอร์ดไหม กด <b>Replace</b></div>
+<div class="tip"><b>ก่อนเริ่มทุกกิจกรรม</b> ใช้แท็บ IDE ที่ขวาบนขึ้น <b>Connected</b> เปิดตัวอย่างด้วย <b>Examples</b> → พิมพ์ชื่อใน <b>Search examples...</b> → คลิกการ์ด → <b>Open in Python</b> ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect ใช้ดูโค้ดหรือรันใน Emulator เท่านั้น · <b>Program to Device</b> ถามว่าแทนที่โปรแกรมเดิมบนบอร์ดไหม กด <b>Replace</b> · รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</div>
 
 <div class="chal"><b>ท้าทาย:</b> ใครส่งโปรแกรมลงบอร์ดจริงสำเร็จเป็นคนแรกของห้อง?</div>
 

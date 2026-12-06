@@ -680,7 +680,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 <div class="budget"><span>คลิปเสียงไอ / เด็กร้องในมือถือ <b>เปิดเบา ๆ ใกล้ไมค์</b></span><span>บอร์ดรันโมเดลได้ <b>ทีละตัว</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
-<div class="tip"><b>ก่อนเริ่มทุกกิจกรรม</b> ใช้แท็บ IDE ที่ขวาบนขึ้น <b>Connected</b> เปิดตัวอย่างด้วย <b>Examples</b> → พิมพ์ชื่อใน <b>Search examples...</b> → คลิกการ์ด → <b>Open in Python</b> · <b>Program to Device</b> ถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b> · ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect ใช้ดูโค้ดหรือรันใน Emulator เท่านั้น</div>
+<div class="tip"><b>ก่อนเริ่มทุกกิจกรรม</b> ใช้แท็บ IDE ที่ขวาบนขึ้น <b>Connected</b> เปิดตัวอย่างด้วย <b>Examples</b> → พิมพ์ชื่อใน <b>Search examples...</b> → คลิกการ์ด → <b>Open in Python</b> · <b>Program to Device</b> ถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b> · ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect ใช้ดูโค้ดหรือรันใน Emulator เท่านั้น · รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</div>
 
 <div class="chal"><b>ท้าทาย:</b> ใครได้ "เตือนผิด" น้อยที่สุดใน 10 ครั้ง โดยยังจับเหตุการณ์จริงได้ครบ?</div>
 
