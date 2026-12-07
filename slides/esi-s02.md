@@ -205,12 +205,12 @@ Embedded Systems Integration · คาบ 2 / 15
 |---|---|---|---|
 | <img src="img/ex/aiot-lvgl-sec3-eva-ex02-arc-gauge.webp" alt="หน้าปัดตามลูกบิด" style="height:44px;filter:none"> | **1 ลูกบิดและแถบสัมผัสของ Eva ขับตัวเลขบนจอ** (ส่งลงบอร์ดด้วย BENTO IDE) 25 นาที | หมุนหรือแตะ ตัวเลขและหน้าปัดบนจอเปลี่ยนตาม | ปุ่มหมุนและแถบสัมผัสบนเครื่องใช้ไฟฟ้า |
 | <img src="img/ex/hmi-farm-fish-pond.webp" alt="จอบ่อปลา" style="height:44px;filter:none"> | **2 บ่อปลา: ลูกบิดแทนหัววัดออกซิเจน กฎสูง-ต่ำเดียวกับถังน้ำ** (Emulator หรือบอร์ด) 20 นาที | ออกซิเจนต่ำ เครื่องตีน้ำเปิด สูงพอ เครื่องตีน้ำปิด | ฟาร์มปลาตอนตีสาม ออกซิเจนในบ่อตก |
-| <img src="img/course/s01-ret-pin.webp" alt="การ์ด reTerminal และ PIN" style="height:44px;filter:none"> | **3 ดูโค้ชส่งโปรแกรมไป reTerminal: BENTO IDE ตัวเดิม เปลี่ยนแค่การ์ดบอร์ด** 15 นาที | เห็นขั้นจับคู่ด้วย PIN 6 หลัก | จอหน้างานที่คนดูแลมองเห็นตลอด |
+| <img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุบน reTerminal" style="height:44px;filter:none"> | **3 จับคู่ reTerminal แล้วส่งโปรแกรมลงจอ: BENTO IDE ตัวเดิม เปลี่ยนแค่การ์ดบอร์ด** 15 นาที | จอ reTerminal ขึ้นจอบ้านพักผู้สูงอายุ มีป้าย SIM | จอหน้างานที่คนดูแลมองเห็นตลอด |
 | <img src="img/course/myscene-card.webp" alt="แท็บภารกิจของ Scene" style="height:44px;filter:none"> | **4 ภารกิจของ Scene (หลังพัก 2:10)** อ่านการ์ดภารกิจและแยกผลสามแบบ | ผ่าน ไม่ผ่าน หรือ ยังตัดสินไม่ได้ และรู้ว่าตัวเลขมาจากจริงหรือจำลอง | โจทย์ที่หน้างานจำลองตั้งให้บอร์ดตอบ เช่น แรงดันสูงต้องเตือน |
 
 <div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene · ทำตามลำดับ 1 → 4 ติดข้อไหนเรียกโค้ช</div>
 
-<div class="tip">reTerminal วันนี้ดูโค้ชทำ ลองจับคู่จริงคาบ 6 · หน้างานทั้ง 8 แถวรันจริงคาบ 9–10</div>
+<div class="tip">reTerminal วันนี้จับคู่และส่งหนึ่งตัวอย่าง คาบ 6 ทำเต็มชุด · หน้างานทั้ง 8 แถวรันจริงคาบ 9–10</div>
 
 ---
 
@@ -305,7 +305,7 @@ Embedded Systems Integration · คาบ 2 / 15
 <figure><img src="img/guide/board_reterminal_th.svg" alt="reTerminal ต่อ BENTO Scene มี Modbus ส่งโปรแกรมด้วย PIN 6 หลัก" style="background:#fff"><figcaption><b>reTerminal</b> จอ 853x480 ติดผนังหน้างาน · ต่อ IDE ด้วย PIN 6 หลัก · คุย PLC ด้วย Modbus TCP (คาบ 6–7)</figcaption></figure>
 </div>
 
-<div class="think">วันนี้ reTerminal แค่ <b>เปิดเครื่อง ตั้ง Wi-Fi และวันเวลา</b> ตามหน้าตั้งค่าครั้งแรก แล้วดูหน้า Home</div>
+<div class="think">วันนี้ reTerminal <b>เปิดเครื่อง ตั้ง Wi-Fi และวันเวลา</b> ตามหน้าตั้งค่าครั้งแรก แล้ว <b>จับคู่กับ IDE</b> ในกิจกรรม 3</div>
 
 <div class="credit">คู่มือ BENTO Scene ภาพบอร์ดแต่ละรุ่น</div>
 
@@ -403,7 +403,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 <div class="anim-in">
 <div class="flow"><b>สี่ชิ้น<br>ของระบบ</b><i>→</i><b>หัวใจดวงเดียว<br>วัด ตัดสิน ทำ โชว์</b><i>→</i><b>บทเรียนที่ 0<br>ทำงานได้ ≠ ปลอดภัย</b></div>
-<div class="lead">โค้ชเปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> ใน BENTO Emulator แล้วส่งลงบอร์ด ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
+<div class="lead">โค้ชเปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> ใน BENTO Emulator แล้วชี้ป้าย SIM (ส่งลง reTerminal ทำในกิจกรรม 3) ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
 </div>
 
 ---
@@ -582,7 +582,7 @@ Embedded Systems Integration · คาบ 2 / 15
 
 <div class="lead">วันนี้เรื่องเดียว เซนเซอร์จริงของ Eva ขับหน้าจอ แล้วเจอกฎสูง-ต่ำเดียวกับถังน้ำของคาบ 1 ทำคนเดียวได้ทุกข้อ ข้อ 4 เป็นภารกิจของ Scene ทำหลังพัก</div>
 
-<div class="flow"><b>กิจกรรม 1<br>เซนเซอร์ขับจอ</b><i>→</i><b>กิจกรรม 2<br>บ่อปลา กฎสูง-ต่ำ</b><i>→</i><b>กิจกรรม 3<br>ดูโค้ช reTerminal</b><i>→</i><b>กิจกรรม 4<br>ภารกิจของ Scene</b></div>
+<div class="flow"><b>กิจกรรม 1<br>เซนเซอร์ขับจอ</b><i>→</i><b>กิจกรรม 2<br>บ่อปลา กฎสูง-ต่ำ</b><i>→</i><b>กิจกรรม 3<br>จับคู่ reTerminal</b><i>→</i><b>กิจกรรม 4<br>ภารกิจของ Scene</b></div>
 
 <div class="budget"><span>ชื่อบอร์ด <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>ส่งลงบอร์ด <b>Program to Device</b></span><span>พัก <b>2:00</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
@@ -673,26 +673,53 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ---
 
-## กิจกรรม 3 ดูโค้ชส่งโปรแกรมไป reTerminal: BENTO IDE ตัวเดิม เปลี่ยนแค่การ์ดบอร์ด (ลองจริงคาบ 6)
+## กิจกรรม 3 (1/2) จับคู่ reTerminal กับ BENTO IDE: ใช้ IDE ตัวเดิม เปลี่ยนแค่การ์ดบอร์ด
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s01-ret-pin.webp" alt="ซ้าย หน้า Welcome การ์ด BENTO RPi (reTerminal) ขวา ปุ่ม Connect และการ์ด Program your BENTO RPi ที่มี PIN 6 หลัก" style="max-height:170px"></div>
-<div class="shot"><img src="img/course/s02-ret-pin-entry.webp" alt="จอ reTerminal หน้าต่าง Enter your BENTO PIN ช่อง PIN 6 หลักยังว่าง และปุ่มตัวเลข" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO IDE (บน ซ้ายเลือกการ์ดบอร์ด ขวาการ์ดที่มี PIN) และจอ reTerminal (ล่าง ช่องใส่ PIN ยังว่าง)</div>
+<div class="duo">
+<figure><img src="img/course/rt_step2_ide_pin_card_masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE พร้อมช่อง PIN 6 หลักที่ถูกปิดไว้" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ A · IDE ขึ้น PIN 6 หลัก</figcaption></figure>
+<figure><img src="img/course/rt_step1_settings_bento_ide.webp" alt="จอ reTerminal หน้า Settings BENTO IDE ช่อง PIN from BENTO IDE ว่าง 6 ช่อง" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ B · reTerminal Settings › BENTO IDE</figcaption></figure>
+</div>
+<div class="duo">
+<figure><img src="img/course/rt_step3_board_pin_pad_empty.webp" alt="จอ reTerminal หน้าต่าง Enter your BENTO PIN ช่องยังว่าง" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ C · reTerminal ถาม BENTO PIN</figcaption></figure>
+<figure><img src="img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ด Is this your board? ใน IDE ปุ่ม No และ Yes" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ D · IDE ถาม Is this your board?</figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO IDE และจอ reTerminal · ซ่อน PIN และชื่ออุปกรณ์แล้ว</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>ต่อ reTerminal เข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก ที่ <b>Welcome</b> กด <b>›</b> ข้างแถวการ์ด คลิกการ์ด <b>BENTO RPi (reTerminal)</b> แล้วเปิดไฟล์ด้วย <b>Open in Python</b> เช่น <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a></span></li>
-<li><span>กด <b>Connect</b> (ขวาบน) IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อม PIN 6 หลัก หมดอายุใน 2 นาที</span></li>
-<li><span>ที่ reTerminal ไป <b>Settings › BENTO IDE</b> พิมพ์ PIN 6 หลักของ IDE ในหน้าต่าง Enter your BENTO PIN (ภาพล่าง) เครื่อง reTerminal จะถามรหัส BENTO PIN 4 หลักของเครื่อง (รหัสประจำเครื่อง โค้ชเป็นผู้แจ้ง) ใส่แล้วจึงขึ้นการ์ด <b>Is this your board?</b> กด <b>Yes</b></span></li>
-<li><span>กด <b>Program to Device</b></span></li>
+<li><span>ต่อ reTerminal เข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก ที่ <b>Welcome</b> กด <b>›</b> ข้างแถวการ์ด คลิกการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
+<li><span>กด <b>Examples</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> ด้วย <b>Open in Python</b></span></li>
+<li><span>กด <b>Program to Device</b> IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อม PIN 6 หลัก หมดอายุใน 2 นาที (ภาพ A)</span></li>
+<li><span>ที่ reTerminal เปิด <b>Settings › BENTO IDE</b> พิมพ์ PIN 6 หลักจากการ์ดลงช่อง <b>PIN from BENTO IDE</b> (ภาพ B)</span></li>
+<li><span>reTerminal ถาม <b>Enter your BENTO PIN</b> (ภาพ C) ใส่ BENTO PIN ของเจ้าของเครื่อง โค้ชเป็นผู้แจ้ง ไม่จดลงใบงานหรือคลิป</span></li>
+<li><span>กลับมาที่ IDE การ์ด <b>Is this your board?</b> ขึ้น กด <b>Yes</b> (ภาพ D)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> การ์ดบอร์ด BENTO RPi (reTerminal) ในหน้า Welcome การ์ดที่มี PIN 6 หลัก และหน้าต่างใส่ PIN บนจอ reTerminal (ภาพ) ส่วนอื่นเหมือนส่งลง Eva ต่างกันที่การ์ดบอร์ดกับขั้นจับคู่ด้วย PIN</div>
+<div class="see"><b>ควรเห็น</b> การ์ด <b>Is this your board?</b> ขึ้นใน IDE หลังใส่ BENTO PIN ที่ reTerminal · ส่วนอื่นเหมือนส่งลง Eva ต่างกันที่การ์ดบอร์ดกับขั้นจับคู่ด้วย PIN</div>
+<div class="tip">PIN หมดอายุ ให้กด <b>Program to Device</b> ใหม่เพื่อขอ PIN ใหม่ · จับคู่ครั้งเดียวต่อคาบ · บอร์ดไม่พร้อม ข้ามไปกิจกรรม 4 แล้วดูจอเดียวกันบน Emulator</div>
 </div>
 </div>
 
-<div class="tip">โค้ชทำให้ดู ถ้ารอนาน ให้ดูภาพขั้นตอนด้านซ้ายแล้วไปกิจกรรมถัดไปได้ ไม่ต้องรอให้จับคู่เสร็จ · นักกีฬาจับคู่ของตัวเองจริงคาบ 6 ขั้นละเอียดอยู่ในใบงาน</div>
+---
+
+## กิจกรรม 3 (2/2) ส่งโปรแกรมลง reTerminal และดูจอบอร์ด
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุ 20 เตียง ป้าย SIM Set SCENE_IP first มุมล่างซ้าย" style="max-height:330px"></div>
+<div class="credit">ภาพจากจอ reTerminal จริง · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> · ซ่อนข้อมูลส่วนตัวแล้ว</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>หลังกด <b>Yes</b> ดูช่อง <b>TERMINAL</b> ของ IDE ถ้าโปรแกรมยังไม่ขึ้นบอร์ด กด <b>Program to Device</b> อีกครั้ง</span></li>
+<li><span>มองจอ reTerminal จนเห็นจอของตัวอย่าง</span></li>
+<li><span>หาป้าย <b>SIM</b> มุมล่างซ้ายของจอ บอกเพื่อนข้าง ๆ ว่าแปลว่าอะไร</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> IDE ขึ้น <b>Upload Successful</b> บอร์ดรันโปรแกรม · TERMINAL ขึ้นบรรทัด <code>Checking the pictures on the board...</code> · จอ reTerminal ขึ้นจอบ้านพักผู้สูงอายุ 20 เตียง มีป้าย <b>SIM Set SCENE_IP first</b> (ภาพ)</div>
+<div class="tip"><b>SIM</b> แปลว่ายังไม่ต่อ Scene จอใช้ค่าจำลอง · ป้ายประตูทับไอคอนเล็กน้อยบนจอ reTerminal เหมือนในภาพ ไม่ใช่เพราะเราทำผิด · บอร์ดไม่พร้อม: กด <b>Run on Emulator</b> ดูจอเดียวกันบน Emulator (หน้า "โหมด SIM") ได้</div>
+</div>
+</div>
 
 ---
 
