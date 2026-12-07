@@ -90,7 +90,7 @@
 
 ### 4.0 ตารางสายอุตสาหกรรม: ภารกิจ Modbus และตัวอย่างระดับกลาง
 
-**ผลที่โค้ชรันจริง** (Scene 0.7.3 ใน Emulator) คือภารกิจของระบบเดียวกันกับตัว **basic** ที่ไม่แก้โค้ด ผ่านทั้ง 8 ภารกิจ (`overvoltage`, `fridge_door`, `air_low`, `server_room_hot`, `man_trap`, `ambulance_route`, `supervisory`, `med_cabinet`) และเมื่อแก้ชื่อคำเตือน 1 ตัวอักษรแล้วไม่ผ่านจริง 6 ภารกิจ (ทุกตัวยกเว้น `supervisory` กับ `med_cabinet` ที่ไม่มีผลแก้ชื่อที่ใช้ได้) **ตัว mid ทุกแถว และภารกิจที่ไม่อยู่ในรายการนี้ โค้ชเฉลยบนจอ** ห้ามเขียนผลผ่านหรือไม่ผ่านล่วงหน้า ยกเว้นภารกิจที่ตารางข้างล่างเขียนผลไว้ ซึ่งผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตามตัวอย่างในแถวนั้น (`ai_cough_trend` · `stale_gauge` · `ai_baby_cry` · `ai_motor_advisory` · `drive_trip` · `oee_unknown` · `fail_safe_soil` · `auto_fill` · `plc_offline` · `valve_stuck`)
+**ผลที่โค้ชรันจริง** (Scene 0.7.3 ใน Emulator) คือภารกิจของระบบเดียวกันกับตัว **basic** ที่ไม่แก้โค้ด ผ่านทั้ง 8 ภารกิจ (`overvoltage`, `fridge_door`, `air_low`, `server_room_hot`, `man_trap`, `ambulance_route`, `supervisory`, `med_cabinet`) และเมื่อแก้ชื่อคำเตือน 1 ตัวอักษรแล้วไม่ผ่านจริง 6 ภารกิจ (ทุกตัวยกเว้น `supervisory` กับ `med_cabinet` ที่ไม่มีผลแก้ชื่อที่ใช้ได้) **ตัว mid ทุกแถว และภารกิจที่ไม่อยู่ในรายการนี้ โค้ชเฉลยบนจอ** ห้ามเขียนผลผ่านหรือไม่ผ่านล่วงหน้า ยกเว้นภารกิจที่ตารางข้างล่างเขียนผลไว้ ซึ่งผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตามตัวอย่างในแถวนั้น (`stale_gauge` · `ai_motor_advisory` · `drive_trip` · `oee_unknown` · `fail_safe_soil` · `auto_fill` · `plc_offline` · `valve_stuck`)
 
 **ตัวอย่างที่ Eva และ reTerminal เปิดได้** (ขึ้นในช่องค้นหาของบอร์ด Eva ได้ เปิดด้วยลิงก์ได้ทุกตัว):
 
