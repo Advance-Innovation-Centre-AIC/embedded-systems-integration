@@ -45,7 +45,7 @@
 - [ ] ถ้าบอร์ดพร้อม (โค้ชสาธิต): Scene แชร์แล้ว และ reTerminal จับคู่แล้วเป็น **ผู้ควบคุม** (จากคาบ 9) และขึ้นในรายการบอร์ด
 - [ ] รู้ตัวอย่างระดับกลางของสายตัวเอง (ตาราง 4.0)
 - [ ] **ถ้ามี reTerminal:** จับคู่ BENTO IDE กับบอร์ด แล้วลง `hmi-pos-scene-basic` (ทำครั้งเดียวต่อคาบ ไม่มีบอร์ดข้ามได้ ใช้ Emulator กับตัวอย่างเดียวกัน)
-  1) ใน BENTO IDE ที่ **Welcome** เลือกการ์ด **BENTO RPi (reTerminal)** กด **Examples** ค้น `hmi-pos-scene-basic` กด **Open in Editor** (ปุ่มเดียวกับ Open in Python)
+  1) ใน BENTO IDE ที่ **Welcome** เลือกการ์ด **BENTO RPi (reTerminal)** กด **Examples** ค้น `hmi-pos-scene-basic` กด **Open in Python**
   2) กด **Program to Device** IDE ขึ้นการ์ด **Program your BENTO RPi** พร้อมรหัส PIN 6 หลัก หมดอายุใน 2 นาที
   3) ที่จอ reTerminal เปิด **Settings** เลือก **BENTO IDE** แตะตัวเลขใส่รหัสจากการ์ด
   4) จอ reTerminal ถาม **Enter your BENTO PIN** ใส่ PIN ของเจ้าของบอร์ดเอง (โค้ชบอก ไม่ต้องจดลงใบงานหรือถ่ายภาพ) แล้วกด **OK**

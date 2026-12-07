@@ -679,7 +679,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 </div>
 <div>
 <ol class="steps">
-<li><span>ใน BENTO IDE ที่ <b>Welcome</b> เลือกการ์ด <b>BENTO RPi (reTerminal)</b> กด <b>Examples</b> ค้น <code>hmi-pos-scene-basic</code> กด <b>Open in Editor</b> (ปุ่มเดียวกับ Open in Python)</span></li>
+<li><span>ใน BENTO IDE ที่ <b>Welcome</b> เลือกการ์ด <b>BENTO RPi (reTerminal)</b> กด <b>Examples</b> ค้น <code>hmi-pos-scene-basic</code> กด <b>Open in Python</b></span></li>
 <li><span>กด <b>Program to Device</b> IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อมรหัส PIN 6 หลัก หมดอายุใน 2 นาที</span></li>
 <li><span>ที่จอ reTerminal เปิด <b>Settings</b> เลือก <b>BENTO IDE</b> แตะตัวเลขใส่รหัสจากการ์ด</span></li>
 <li><span>จอ reTerminal ถาม <b>Enter your BENTO PIN</b> ใส่ PIN ของเจ้าของบอร์ดเอง (โค้ชบอก ไม่ต้องจดลงใบงานหรือถ่ายภาพ) แล้วกด <b>OK</b></span></li>
