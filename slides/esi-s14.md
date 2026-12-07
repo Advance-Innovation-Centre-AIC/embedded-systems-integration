@@ -243,18 +243,19 @@ Embedded Systems Integration · คาบ 14 / 15
 
 <div class="when">0:20 – 0:50 · โค้ชสาธิต: ถอดปลั๊กเราเตอร์</div>
 
-# ปูพื้นก่อนลงมือ: สี่ภาพของความเสถียร
+# ปูพื้นก่อนลงมือ: ห้าภาพของความเสถียร
 
 <div class="anim-in">
-<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.68em;line-height:1.3;color:#fff">
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.62em;line-height:1.25;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>1 ต่อใหม่แบบถอยห่าง</b></td><td>ถอดปลั๊กเราเตอร์ระหว่างรัน ถามห้องว่า "บอร์ดควรรอกี่วินาทีก่อนลองต่อใหม่"</td><td>เปิด <code>aiot-s12-03-reconnect-backoff</code> กด Run on Emulator ดู ครั้งถัดไปรออีก (ms) ไต่ 2000 → 4000 → 8000</td><td>เขียนลูปต่อใหม่ที่ไม่รัว broker และกลับมารอสั้นเมื่อต่อได้แล้ว</td></tr>
-<tr><td><b>2 heartbeat กับ alert</b></td><td>ชี้สามการ์ด ถามห้องว่า "ค่านิ่งเพราะสบายดี หรือเพราะบอร์ดหลุด ดูจากอะไร"</td><td>เปิด <code>aiot-s12-04-heartbeat-and-alert</code> ดู beat เพิ่มสม่ำเสมอ alert ขึ้นเฉพาะตอนค่าข้ามเส้นแดง</td><td>แยกสัญญาณ "ยังอยู่" ออกจาก "เปลี่ยน" จอจึงบอกได้ว่าบอร์ดหลุด ไม่ใช่แค่ค่านิ่ง</td></tr>
-<tr><td><b>3 จอรอดเน็ตหลุด</b></td><td>ชี้เส้นฟ้ากับเส้นเขียว ถามห้องว่า "จอโชว์ -19 °C เฉย ๆ ตอนเน็ตหลุด คนหน้างานเข้าใจว่าอะไร"</td><td>เปิด <code>aiot-s12-05-hmi-survives-offline</code> ลากสไลเดอร์ ดูค่าบนจอเปลี่ยนทันที ส่วน ส่งไม่ออก ไต่ขึ้น</td><td>จอหน้างานใช้ได้ต่อตอนเน็ตหลุด และบอกคนหน้างานว่าค่านี้ค้างมานานเท่าไร</td></tr>
-<tr><td><b>4 รับทราบไม่เท่ากับแก้</b></td><td>ชี้ภาพแถบหายแต่โล่ยังแดง ถามห้องว่า "กดรับทราบแล้ว ปัญหาหายไหม"</td><td>ใน Scene เลือก ถังน้ำเล็ก เปิดแผงช่าง กด ใบรับรองของ VT-1 หมดอายุ แล้วกด รับทราบ</td><td>ทำปุ่มรับทราบที่ปิดเสียงได้ แต่สถานะเตือนอยู่จนเหตุหายจริง</td></tr>
+<tr><td><b>1 ต่อจากคาบ 13</b></td><td>เปิดสรุปท้ายคาบ 13 ของห้อง ถามว่าผู้ใช้ลังเลตรงไหนบ้าง แล้วบอกว่าวันนี้ไม่เพิ่มชิ้นใหม่ แต่ทำให้ MVP ชุดเดิมไม่พัง</td><td>เปิดสำเนา <code>v_ok</code> ที่เซฟไว้ในคาบ 13 กด Run on Emulator แล้วจดจุดที่ผู้ใช้ลังเลมา 1 จุด</td><td>ทำให้ MVP ชุดเดิมทนเน็ตหลุดและชื่อชน แล้วปิดช่องทางให้ปลอดภัย โดยไม่เพิ่มชิ้นใหม่</td></tr>
+<tr><td><b>2 ต่อใหม่แบบถอยห่าง</b></td><td>ถอดปลั๊กเราเตอร์ระหว่างรัน ถามห้องว่า "บอร์ดควรรอกี่วินาทีก่อนลองต่อใหม่"</td><td>เปิด <code>aiot-s12-03-reconnect-backoff</code> กด Run on Emulator ดู ครั้งถัดไปรออีก (ms) ไต่ 2000 → 4000 → 8000</td><td>เขียนลูปต่อใหม่ที่ไม่รัว broker และกลับมารอสั้นเมื่อต่อได้แล้ว</td></tr>
+<tr><td><b>3 heartbeat กับ alert</b></td><td>ชี้สามการ์ด ถามห้องว่า "ค่านิ่งเพราะสบายดี หรือเพราะบอร์ดหลุด ดูจากอะไร"</td><td>เปิด <code>s11_eva_field_node.py</code> (คาบ 11 ส่งทุก <code>SEND_MS</code> และทันทีเมื่อระดับเปลี่ยน) หา <code>SEND_MS</code> แล้วตอบว่าฝั่งรับควรรอกี่วินาทีก่อนขึ้น "Eva เงียบ"</td><td>แยกสัญญาณ "ยังอยู่" ออกจาก "เปลี่ยน" จอจึงบอกได้ว่าบอร์ดหลุด ไม่ใช่แค่ค่านิ่ง</td></tr>
+<tr><td><b>4 จอรอดเน็ตหลุด</b></td><td>ชี้เส้นฟ้ากับเส้นเขียว ถามห้องว่า "จอโชว์ -19 °C เฉย ๆ ตอนเน็ตหลุด คนหน้างานเข้าใจว่าอะไร"</td><td>เปิด <code>aiot-s12-05-hmi-survives-offline</code> ลากสไลเดอร์ ดูค่าบนจอเปลี่ยนทันที ส่วน ส่งไม่ออก ไต่ขึ้น</td><td>จอหน้างานใช้ได้ต่อตอนเน็ตหลุด และบอกคนหน้างานว่าค่านี้ค้างมานานเท่าไร</td></tr>
+<tr><td><b>5 รับทราบไม่เท่ากับแก้</b></td><td>ชี้ภาพแถบหายแต่โล่ยังแดง ถามห้องว่า "กดรับทราบแล้ว ปัญหาหายไหม"</td><td>ใน Scene เลือก ถังน้ำเล็ก เปิดแผงช่าง กด ใบรับรองของ VT-1 หมดอายุ แล้วกด รับทราบ</td><td>ทำปุ่มรับทราบที่ปิดเสียงได้ แต่สถานะเตือนอยู่จนเหตุหายจริง</td></tr>
 </tbody></table>
-<p style="font-size:.8em;margin-top:.5em">รวมราว 16 นาที · วิดีโอ 2 คลิป ดูเป็นการบ้าน</p>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 20 นาที · วิดีโอ 2 คลิป ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -320,30 +321,11 @@ Embedded Systems Integration · คาบ 14 / 15
 <div class="card" style="background:#c62828;font-size:.8em;margin-bottom:10px"><b>alert · เดินตามเหตุการณ์</b>ส่งเฉพาะตอนสถานะเปลี่ยน มีช่วงเว้น ไม่ยิงรัวตอนค่าแกว่งแถวเกณฑ์</div>
 <div class="card" style="background:#124e78;font-size:.8em"><b>ตัวเฝ้าลูป (ระดับแอป)</b>เก็บเวลารอบล่าสุดของลูปหลัก ถ้าลูปไม่เดินเกินกำหนด ให้เตือน "ลูปค้าง"</div>
 </div>
+<p style="font-size:.78em;margin:.5em 0 0">คาบ 5 เราเล่นสอง timer นี้แล้ว (<code>aiot-s12-04-heartbeat-and-alert</code>) วันนี้เพิ่มฝั่งรับ: เงียบเกิน 3 เท่าของคาบส่งให้ขึ้น "Eva เงียบ" และตัวเฝ้าลูป</p>
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="beat 2 alert 1 กลั้นไว้ 1" style="max-height:280px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank">aiot-s12-04-heartbeat-and-alert</a></div>
-</div>
-</div>
-
----
-
-## ลองเล่น: สอง timer ในบอร์ดเดียว
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="สถานะ OK ค่า 1.0 beat 2 alert 1 กลั้นไว้ 1 แถบถึง heartbeat ใบถัดไป"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank">aiot-s12-04-heartbeat-and-alert</a> (ไฟล์นี้ไม่ต่อเน็ต)</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a><br>กด <b>Open in Python</b><br>กด <b>Run on Emulator</b></span></li>
-<li><span>ดูแถบ <b>ถึง heartbeat ใบถัดไป</b> เต็มแล้ว beat เพิ่ม 1</span></li>
-<li><span>ดู <b>alert</b> ขึ้นเฉพาะตอนค่าข้ามเส้นแดง ข้ามซ้ำเร็วไปจะถูก <b>กลั้นไว้</b></span></li>
-<li><span>ถามตัวเอง: ถ้า beat หยุด ฝั่งรับควรรอนานเท่าไรก่อนขึ้น "Eva เงียบ"</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> beat มาสม่ำเสมอ alert มาเป็นครั้งคราว · ภาพนี้จบที่ beat 2 · alert 1 · กลั้นไว้ 1</div>
 </div>
 </div>
 
@@ -473,7 +455,7 @@ Embedded Systems Integration · คาบ 14 / 15
 </svg>
 </div>
 
-ถ้าไม่เรียก `mqtt.disconnect()` ตอนเลิกใช้ ชื่อเดิมจะยังถูกจองจนครบเวลา keepalive · ความลับไม่อยู่ในโค้ด รหัส Wi-Fi ตั้งบนบอร์ดเท่านั้น
+ทวนจากคาบ 11: client id ไม่เกิน 23 ไบต์ ห้ามซ้ำ และบอกลาก่อนออกชื่อจึงว่างทันที · วันนี้ใช้ต่อ: ถ้าไม่เรียก `mqtt.disconnect()` ชื่อเดิมยังถูกจองจนครบ keepalive · ความลับไม่อยู่ในโค้ด รหัส Wi-Fi ตั้งบนบอร์ดเท่านั้น
 
 <div class="credit">คู่มือ BENTO Scene ตอนที่ 43 ชื่อและตัวตน</div>
 
