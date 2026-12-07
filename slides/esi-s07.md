@@ -142,6 +142,19 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 .vid div{font-size:.6em;line-height:1.35;min-width:0}
 .vid p{margin:.15em 0}
 .vid b{font-size:1.05em}
+/* ---- v3: หน้าขั้นตอน ด่าน ศัพท์ ---- */
+.miss { background:#fff3e0; border-left:6px solid #ef6c00; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#5d4037; }
+.vocab { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:.3em; }
+.vocab div { background:#f6f8fa; border:1px solid #cfd8dc; border-radius:12px; padding:8px 10px; font-size:.66em; line-height:1.35; }
+.vocab b { display:block; font-size:1.3em; color:#124e78; margin:.25em 0 .15em; }
+.vocab img, .vocab svg { width:100%; height:150px; object-fit:contain; background:#0d1117; border-radius:8px; filter:none; }
+.ticks { list-style:none; padding:0; margin:.3em 0; font-size:.86em; }
+.ticks li { display:flex; gap:12px; align-items:flex-start; margin:.45em 0; }
+.ticks li::before { content:""; flex:0 0 26px; height:26px; border:3px solid #124e78; border-radius:5px; background:#fff; margin-top:2px; }
+.hw { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.hw > div { background:#f3f6fb; border:1px solid #d6deea; border-radius:10px; padding:8px; font-size:.6em; line-height:1.35; }
+.hw iframe { width:100%; height:190px; border-radius:6px; }
+.hw p { margin:.2em 0; }
 </style>
 
 <!-- _class: cover -->
@@ -156,92 +169,81 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 
 > **ค่าไม่สด จอต้องบอก** อย่าปล่อยให้จอโชว์ค่าเก่าเหมือนเป็นค่าปกติ
 
-Embedded Systems Integration · คาบ 7 / 15
+Embedded Systems Integration คาบ 7 / 15
 
 ---
 
-## วันนี้เราจะได้อะไร
+## วันนี้ทำอะไร
 
-| ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
-|---|---|---|
-| <img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ T-201 ระดับน้ำ 51.8 เปอร์เซ็นต์ ระดับตั้ง 60 ปุ่มปั๊มเปิดปิด" style="height:40px;filter:none"> | **กิจกรรม 1 ดูปั๊มตัดสินใจเอง** · <code>modbus-tank-pump</code> | ผู้คุมสถานีสูบน้ำรู้ว่าปั๊มหยุดเพราะ PLC สั่ง ไม่ใช่จอพัง |
-| <img src="img/course/s06-regbrowser-plain.webp" alt="จอดูทุก register ของ PLC 8 แถว ค่าดิบและค่าที่แปลงแล้ว" style="height:40px;filter:none"> | **ลองเล่น ดูค่าดิบเทียบค่าที่แปลงแล้ว** · <code>modbus-register-browser</code> | ช่างเปิดตารางรีจิสเตอร์ของ PLC ดูก่อนต่อจอ |
-| <img src="img/course/s06-face-plain.webp" alt="จอมอเตอร์สายพาน M-101 ความเร็ว 110 ขวดต่อนาที กระแส 9.4 A ป้าย SIM" style="height:40px;filter:none"> | **กิจกรรม 2 อ่านตารางรีจิสเตอร์สี่ชนิด** · <code>modbus-tank-pump</code> และ <code>modbus-motor-faceplate</code> (อ่านใน Emulator เท่านั้น ไม่มีบน Eva Kit) | ช่างอ่านค่าดิบ 74 ของมอเตอร์ว่าคือ 7.4 A |
-| <img src="img/course/s06-eva-plain.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม eva-00 ป้าย LIVE ส่งค่าลูกบิดทุก 2 วินาที" style="height:40px;filter:none"> | **กิจกรรม 3 ส่งค่าจาก Eva Kit ไปจอ reTerminal** · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> (ต้นแบบ <code>aiot-s10-08-real-sensor-leaves-the-board</code>) | ตัวส่งหน้างานส่งระดับน้ำไปจอห้องควบคุม |
-| <img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน" style="height:40px;filter:none"> | **กิจกรรม 4 ทำให้จอบอกว่าข้อมูลขาด** · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · ภารกิจ Scene ที่เกี่ยวข้อง <code>plc_offline</code> (ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-farm-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ไม่ใช่ไฟล์นี้) | จอห้องควบคุมไม่โชว์ค่าเก่าเหมือนเป็นค่าปกติ |
-| <img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ" style="height:40px;filter:none"> | **งานรวม เพิ่มค่าใหม่ 1 ค่าแล้ววาดแผนที่ข้อมูล** · เพิ่มเติม <code>modbus-line-overview</code> (ไม่มีบน Eva Kit) | ทำจอสายงานของเราให้บอกที่มาของทุกตัวเลข |
+<div class="think" style="margin-top:0"><b>ทำไม:</b> คนหน้างานกดเปิดปั๊มบนจอ ปั๊มเดินครู่หนึ่งแล้วหยุดเอง ทั้งที่จอยังบอกว่า "เปิด" จอไม่ได้พัง PLC ในตู้ควบคุมเป็นคนตัดสินใจ วันนี้เราทำจอที่อ่าน PLC ให้ถูก และบอกตรง ๆ เมื่อข้อมูลไม่สด</div>
+
+<div class="tiles anim-in" style="grid-template-columns:repeat(3,1fr);gap:8px">
+<div class="tile" style="display:flex;gap:8px"><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ T-201 ระดับน้ำ ระดับตั้ง ปุ่มปั๊มเปิดปิด" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 1 ดูปั๊มตัดสินใจเอง</b><code>modbus-tank-pump</code><br>ใช้จริง: ผู้คุมสถานีสูบน้ำรู้ว่าปั๊มหยุดเพราะ PLC สั่ง ไม่ใช่จอพัง</div></div>
+<div class="tile" style="display:flex;gap:8px"><img src="img/course/s06-face-plain.webp" alt="จอมอเตอร์สายพาน M-101 ความเร็ว กระแส ป้าย SIM" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 2 อ่านตารางรีจิสเตอร์สี่ชนิด</b><code>modbus-tank-pump</code> และ <code>modbus-motor-faceplate</code><br>ใช้จริง: ช่างอ่านค่าดิบ 74 ของมอเตอร์ว่าคือ 7.4 A</div></div>
+<div class="tile" style="display:flex;gap:8px"><img src="img/course/s06-eva-plain.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม ป้าย LIVE" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 3 ส่งค่าจาก Eva Kit ไปจอ reTerminal</b><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> (ต้นแบบ <code>aiot-s10-08-real-sensor-leaves-the-board</code>)<br>ใช้จริง: ตัวส่งหน้างานส่งระดับน้ำไปจอห้องควบคุม</div></div>
+<div class="tile" style="display:flex;gap:8px"><img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อมูลขาด ไปดูที่หน้างาน" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 4 ทำให้จอบอกว่าข้อมูลขาด</b><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a><br>ใช้จริง: จอห้องควบคุมไม่โชว์ค่าเก่าเหมือนเป็นค่าปกติ</div></div>
+<div class="tile" style="background:#fff8e1;border-color:#ffe082"><b class="t">งานรวม เพิ่มค่าใหม่ 1 ค่าแล้ววาดแผนที่ข้อมูล</b>คู่ไฟล์ Eva Kit กับ reTerminal ของกิจกรรม 3<br>ใช้จริง: จอสายงานของเราบอกที่มาของทุกตัวเลขได้</div>
+<div class="tile" style="display:flex;gap:8px"><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">เพิ่มเติม และตัวอย่างเปิดโลก</b><code>modbus-line-overview</code> (ไม่มีบน Eva Kit)<br>ทำถ้าเสร็จเร็ว</div></div>
+</div>
+
+<div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> กด <b>Open in Python</b> แล้ว <b>▶ Run on Emulator</b> ได้เลย (PLC จำลองอยู่ในไฟล์ ครั้งแรกที่เปิด IDE มีหน้า EULA ให้กดยอมรับ)<br>ชอบอ่านหลัก: อ่านหน้า "ทวนจากคาบ 1: รีจิสเตอร์สี่ชนิดของ Modbus นึกถึงแผงหน้าตู้ควบคุม" ก่อน<br>ชอบดูตัวอย่าง: ดูภาพกิจกรรม 2 แล้วถามว่าจอมอเตอร์นี้ตอบคำถามอะไรให้คนหน้าเครื่อง</div>
 
 <div class="timeline">
-<div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
-<div style="flex:30;background:#00897b"><b>0:20</b>โค้ชสาธิต<br>ปูพื้น + ลองเล่น</div>
-<div style="flex:45;background:#1e88e5"><b>0:50</b>กิจกรรม 1 → 2<br>Modbus</div>
-<div style="flex:10;background:#ff9f1c"><b>1:35</b>พัก</div>
-<div style="flex:35;background:#8e24aa"><b>1:45</b>กิจกรรม 3 → 4<br>Eva → reTerminal</div>
-<div style="flex:25;background:#c62828"><b>2:20</b>งานรวม<br>สายสนาม</div>
-<div style="flex:15;background:#37474f"><b>2:45</b>DT<br>สรุปท้ายคาบ</div>
+<div style="flex:10;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
+<div style="flex:20;background:#00897b"><b>0:10</b>ปูพื้น + ลองเล่น</div>
+<div style="flex:50;background:#1e88e5"><b>0:30</b>กิจกรรม 1 → 2 Modbus</div>
+<div style="flex:10;background:#ff9f1c"><b>1:20</b>พัก</div>
+<div style="flex:45;background:#8e24aa"><b>1:30</b>กิจกรรม 3 → 4 Eva → reTerminal</div>
+<div style="flex:30;background:#c62828"><b>2:15</b>งานรวม + ด่าน</div>
+<div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<div class="credit">ทำบน BENTO Emulator ได้ทุกขั้น · ขั้นที่ใช้ reTerminal โค้ชสาธิต มีภาพสำรอง · Eva Kit ไม่มี Modbus (ใช้ MQTT) · ใบงาน sessions/s07-modbus-link/README.md</div>
+<div class="credit">ทำบน BENTO Emulator ได้ทุกขั้น ขั้นที่ใช้ reTerminal โค้ชสาธิต มีภาพสำรอง Eva Kit ไม่มี Modbus จึงส่งค่าทาง MQTT ตัวอย่าง modbus-* เปิดอ่านและรันใน Emulator ได้ ไม่มีบน Eva Kit ภารกิจ Scene ที่เกี่ยวข้องกับกิจกรรม 4 คือ <code>plc_offline</code> (ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-farm-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ไม่ใช่ไฟล์ reterminal_panel.py) ใบงาน sessions/s07-modbus-link/README.md</div>
 
 ---
 
-## เริ่มตรงไหนดี เลือกประตูที่ถนัด
+## คำศัพท์ 5 คำ
 
-<div class="trio anim-in">
-<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> ได้เลย ไม่ต้องมีบอร์ด (PLC จำลองอยู่ในไฟล์)<br><small>ครั้งแรกที่เปิด IDE จะมีหน้า EULA ให้กดยอมรับก่อน</small></figcaption></figure>
-<figure><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์สี่ตารางของ PLC ในฟาร์มผัก" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "รีจิสเตอร์สี่ชนิดของ Modbus" หน้าเดียว แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
-<figure><img src="img/course/s06-face-plain.webp" alt="จอมอเตอร์สายพาน M-101 ความเร็ว 110 ขวดต่อนาที กระแส 9.4 A ป้าย SIM"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอมอเตอร์ <code>modbus-motor-faceplate</code> (เปิดอ่านใน Emulator ได้ ไม่มีบน Eva Kit) บอกตัวเองว่ามันตอบคำถามอะไรให้คนหน้าเครื่อง</figcaption></figure>
+<div class="vocab anim-in">
+<div><img src="img/guide/ep_farm_plc_state.webp" alt="BENTO Scene ฟาร์มผัก แผงรีจิสเตอร์ PLC"><b>PLC</b>คอมพิวเตอร์ในตู้ควบคุมที่ตัดสินใจเองตามโปรแกรม บอร์ดของเราแค่ตั้งค่าและเฝ้าดู</div>
+<div><img src="img/guide/fnd_modbus_th.svg" alt="บอร์ดส่งคำขอหนึ่งครั้ง PLC ตอบหนึ่งครั้ง" style="background:#fff"><b>Modbus TCP</b>บอร์ดถาม (client) PLC ตอบ (server) ถาม 1 ครั้ง ตอบ 1 ครั้ง PLC ไม่เคยส่งมาเอง</div>
+<div><img src="img/guide/fnd_registers_th.svg" alt="รีจิสเตอร์สี่ตารางของ PLC ในฟาร์มผัก" style="background:#fff"><b>รีจิสเตอร์สี่ชนิด</b>Coil, Discrete input, Input register, Holding register แต่ละชนิดเป็นตารางแยก นับที่อยู่จาก 0</div>
+<div><img src="img/course/s06-regbrowser-plain.webp" alt="ตาราง raw กับ value ของ PLC 8 แถว"><b>ค่าดิบกับ scale</b>รีจิสเตอร์เก็บแต่จำนวนเต็ม ค่าดิบ 599 คูณ scale 0.1 ได้ 59.9 % แปลงหน่วยที่บอร์ด</div>
+<div><img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อมูลขาด"><b>ค่าไม่สด</b>ไม่มีค่าใหม่นานเกิน <code>STALE_MS</code> จอต้องขึ้นว่าข้อมูลขาด ไม่ค้างเลขเดิม</div>
 </div>
 
-<div class="tip">ถ้าใช้เครื่องมือ AI ช่วยเขียน: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (ตาราง <code>REGISTERS</code> · <code>fresh = age &lt; STALE_MS</code> · <code>client_id</code>)</div>
-
-<div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="credit">ภาพจาก BENTO Scene (ฟาร์มผัก) และ BENTO Emulator ภาพที่ 2 และ 3 เป็นแผนภาพจากคู่มือ BENTO Scene พื้นฐานที่ 4 และ 5</div>
 
 ---
 
-## ทำไมต้องสนใจ: กดเปิดปั๊มแล้ว ปั๊มหยุดเอง
-
-<div class="cols">
-<div class="c55">
-<div class="shot"><img src="img/guide/ep_farm_plc_state.webp" alt="BENTO Scene ฟาร์มผัก แผงรีจิสเตอร์ PLC ขณะเหตุขัดข้องทำงาน" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO Scene · ฟาร์มผักกับแผงรีจิสเตอร์ PLC (คู่มือ BENTO Scene)</div>
-</div>
-<div>
-<div class="think">
-
-คนหน้างานสั่ง **เปิดปั๊ม** บนจอ ปั๊มเดินอยู่ครู่หนึ่งแล้ว **หยุดเอง** ทั้งที่จอยังบอกว่าคำสั่งปั๊ม "เปิด"
-
-จอพัง? หรือมีใครอีกคนตัดสินใจอยู่?
-
-</div>
-<div class="goal">
-
-ในตู้ควบคุม **PLC เป็นคนตัดสินใจ** บอร์ดของเราแค่ตั้งค่าและเฝ้าดู ถ้าไม่รู้ว่าใครตัดสิน เราจะไล่แก้ผิดที่ทั้งวัน
-
-</div>
-</div>
-</div>
-
----
-
-## วันนี้ใครคุยกับใคร ทางไหน
+## สายโซ่ของวันนี้: Eva Kit → broker → reTerminal และ PLC
 
 <div class="fig">
-<svg viewBox="0 0 1100 390" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:390px" role="img" aria-label="Eva Kit ส่งค่าทาง MQTT ผ่าน broker.bentoedge.com ไป reTerminal reTerminal ส่งคำรับทราบกลับ และคุยกับ PLC ด้วย Modbus TCP">
+<svg viewBox="0 0 1100 460" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="สายโซ่ของคอร์ส I/O ไป Eva Kit ไปจอ reTerminal แล้วไป BENTO Scene วันนี้ทำสามกล่องแรก Eva Kit ส่งค่าทาง MQTT ผ่าน broker.bentoedge.com ไป reTerminal reTerminal ส่งคำรับทราบกลับ และถาม PLC ด้วย Modbus TCP">
+<rect x="10" y="2" width="790" height="56" rx="12" fill="#f4f8fc" stroke="#124e78" stroke-width="2" stroke-dasharray="6 5"/>
+<g font-size="15" font-weight="700" text-anchor="middle">
+<rect x="20" y="10" width="230" height="40" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2.5"/><text x="135" y="36" fill="#e65100">I/O ลูกบิด แผ่นสัมผัส</text>
+<rect x="290" y="10" width="230" height="40" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2.5"/><text x="405" y="36" fill="#1565c0">Eva Kit อุปกรณ์ IoT</text>
+<rect x="560" y="10" width="230" height="40" rx="8" fill="#e0f2f1" stroke="#00897b" stroke-width="2.5"/><text x="675" y="36" fill="#00695c">จอ HMI บน reTerminal</text>
+<rect x="840" y="10" width="240" height="40" rx="8" fill="#f5f5f5" stroke="#b0bec5" stroke-width="2" stroke-dasharray="5 4"/><text x="960" y="36" fill="#90a4ae">BENTO Scene (คาบ 9)</text>
+</g>
+<g stroke="#455a64" stroke-width="3"><path d="M252 30 H284"/><path d="M522 30 H554"/><path d="M792 30 H834" stroke="#b0bec5"/></g>
+<text x="805" y="72" font-size="13" fill="#124e78" text-anchor="end">กรอบประ = ส่วนที่ทำวันนี้</text>
+<g transform="translate(0 70)">
 <g fill="none" stroke-width="4"><path d="M220 150 C 330 150 360 70 450 70" stroke="#ffb74d" stroke-dasharray="9 7"/><path d="M650 70 C 740 70 770 150 860 150" stroke="#ffb74d" stroke-dasharray="9 7"/><path d="M860 180 C 760 180 740 110 650 110" stroke="#ef6c00" stroke-width="2.5" stroke-dasharray="4 5"/><path d="M450 110 C 360 110 330 180 220 180" stroke="#ef6c00" stroke-width="2.5" stroke-dasharray="4 5"/><path d="M960 220 V286" stroke="#78909c"/></g>
 <rect x="20" y="110" width="200" height="110" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
 <text x="120" y="152" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
 <text x="120" y="178" font-size="14" fill="#37474f" text-anchor="middle">ลูกบิด + แผ่นสัมผัส</text>
-<text x="120" y="204" font-size="13" font-family="monospace" fill="#37474f" text-anchor="middle">TLS 8886 · บัญชีของเรา</text>
+<text x="120" y="204" font-size="13" font-family="monospace" fill="#37474f" text-anchor="middle">TLS 8886 บัญชีของเรา</text>
 <rect x="450" y="30" width="200" height="110" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
 <text x="550" y="74" font-size="17" font-weight="700" fill="#4527a0" text-anchor="middle">broker.bentoedge.com</text>
-<text x="550" y="100" font-size="15" fill="#37474f" text-anchor="middle">ต้องมีบัญชี · พื้นที่ของเรา</text>
+<text x="550" y="100" font-size="15" fill="#37474f" text-anchor="middle">ต้องมีบัญชี พื้นที่ของเรา</text>
 <rect x="860" y="110" width="210" height="110" rx="16" fill="#e0f2f1" stroke="#00897b" stroke-width="4"/>
 <text x="965" y="152" font-size="22" font-weight="700" fill="#00695c" text-anchor="middle">reTerminal</text>
-<text x="965" y="178" font-size="14" fill="#37474f" text-anchor="middle">จอหน้างาน · client</text>
-<text x="965" y="204" font-size="13" font-family="monospace" fill="#37474f" text-anchor="middle">1884 · บัญชีของเรา</text>
+<text x="965" y="178" font-size="14" fill="#37474f" text-anchor="middle">จอหน้างาน client</text>
+<text x="965" y="204" font-size="13" font-family="monospace" fill="#37474f" text-anchor="middle">1884 บัญชีของเรา</text>
 <rect x="860" y="288" width="210" height="90" rx="14" fill="#eceff1" stroke="#455a64" stroke-width="4"/>
-<text x="965" y="326" font-size="21" font-weight="700" fill="#37474f" text-anchor="middle">PLC · server</text>
+<text x="965" y="326" font-size="21" font-weight="700" fill="#37474f" text-anchor="middle">PLC server</text>
 <text x="965" y="354" font-size="14" fill="#37474f" text-anchor="middle">ในไฟล์ (SIM) หรือใน Scene</text>
 <text x="985" y="262" font-size="15" font-weight="700" fill="#455a64">Modbus TCP</text>
 <g font-size="14" font-family="monospace" paint-order="stroke" stroke="#fff" stroke-width="5">
@@ -252,96 +254,196 @@ Embedded Systems Integration · คาบ 7 / 15
 <g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.55;0.56;0.95;0.96;1"/><animateMotion dur="8s" repeatCount="indefinite" path="M860 180 C 760 180 740 110 650 110 L450 110 C 360 110 330 180 220 180" keyPoints="0;0;1;1" keyTimes="0;0.56;0.95;1" calcMode="linear"/><rect x="-28" y="-12" width="56" height="24" rx="5" fill="#ef6c00"/><text y="5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">ack 3</text></g>
 <g><animateMotion dur="1.6s" repeatCount="indefinite" path="M945 222 V286"/><circle r="7" fill="#455a64"/></g>
 <g><animateMotion dur="1.6s" repeatCount="indefinite" path="M975 286 V222"/><circle r="7" fill="#90a4ae"/></g>
-<text x="20" y="300" font-size="17" fill="#37474f">MQTT: ส่งเข้า topic ของเรา (bento/&lt;ชื่อผู้ใช้&gt;/...) broker ถ่ายสำเนาให้ผู้ฟัง</text>
-<text x="20" y="330" font-size="17" fill="#37474f">Modbus: ถาม 1 ตอบ 1 · PLC ไม่เคยพูดก่อน</text>
-<text x="20" y="360" font-size="15" fill="#78909c">client id ต้องไม่ซ้ำกันในบัญชีเดียว ซ้ำเมื่อไร broker เตะตัวเก่าออก</text>
+<text x="20" y="290" font-size="17" fill="#37474f">MQTT: ส่งเข้า topic ของเรา (bento/&lt;ชื่อผู้ใช้&gt;/...) broker ถ่ายสำเนาให้ผู้ฟัง</text>
+<text x="20" y="320" font-size="17" fill="#37474f">Modbus: ถาม 1 ตอบ 1 PLC ไม่เคยพูดก่อน</text>
+<text x="20" y="350" font-size="16" fill="#124e78">โหมดของวันนี้: broker ห้องเรียนอยู่นอกห้อง ทำหน้าที่แบบการ์ด "ห้องร่วม" ของ Scene (คาบ 9)</text>
+</g>
 </svg>
 </div>
 
-ดูตามลูกศร Eva Kit ส่งค่าทาง MQTT ผ่าน broker ไปที่ reTerminal แล้ว reTerminal ส่งคำรับทราบกลับ และถาม PLC ด้วย Modbus TCP
-
-<div class="credit">คอร์สนี้ให้ reTerminal อ่าน PLC (ตัวอย่าง Modbus ไม่มีบน Eva Kit จึงใช้ Eva วัดค่าแล้วส่ง MQTT) · Eva Kit ใช้ TLS พอร์ต 8886 · reTerminal ไม่มี TLS จึงใช้พอร์ต 1884 (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน)</div>
+<div class="credit">Eva Kit ใช้ TLS พอร์ต 8886 reTerminal ไม่มี TLS จึงใช้พอร์ต 1884 (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) client id ต้องไม่ซ้ำกันในบัญชีเดียว ซ้ำเมื่อไร broker เตะตัวเก่าออก รายละเอียดโบรกเกอร์ห้องเรียนอยู่ในคาบ 5 และ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
 ---
 
 <!-- _class: sec -->
 
-<div class="when">0:20 – 0:50 · โค้ชสาธิต + ลองเล่น</div>
+<div class="when">0:10 – 0:30 โค้ชสาธิตและลองเล่น</div>
 
 # ปูพื้นก่อนลงมือ: สามภาพที่ต้องมีในหัว
 
 <div class="anim-in">
-<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.62em;line-height:1.3;color:#fff">
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.6em;line-height:1.3;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>1 ต่อจากคาบ 1</b></td><td>ทวนว่าคาบ 1 ปั๊ม P-2 หยุดเองที่ 60 % ทั้งที่ Coil 1 ยังเป็น 1 เพราะ PLC ตัดสินเอง แล้วชี้การ์ดสี่ใบ (Coil · Discrete · Input · Holding) ถามห้องว่า "ชนิดไหนอ่านได้อย่างเดียว"</td><td>เปิด BENTO Scene ฟาร์มผักที่เปิดเซิร์ฟเวอร์ Modbus ไว้ตั้งแต่คาบ 1 ที่แท็บ ค่าตั้ง ดับเบิลคลิก Level sp พิมพ์ 950 กด Enter แล้วลองคลิกแก้แถว ถังสูง</td><td>วันนี้เพิ่มสามอย่างบนฐานเดิม: แปลงค่าดิบเป็นหน่วย อ่านกรอบที่ส่งจริง และทำให้จอบอกเมื่อ PLC เงียบ</td></tr>
-<tr><td><b>2 ค่าดิบกับหน่วย</b></td><td>ชี้สมการ 599 ÷ 10 = 59.9 % ถามห้องว่า "ถ้าลืมหาร จอจะเขียนว่าอะไร"</td><td>เปิด <code>modbus-register-browser</code> รันใน Emulator เทียบคอลัมน์ raw กับ value ทีละแถว</td><td>เห็นเลขที่เป็นไปไม่ได้ (น้ำ 599 %) แล้วรู้ทันทีว่าลืมแปลงหน่วย หรือนับที่อยู่ผิด</td></tr>
-<tr><td><b>3 กรอบ 12 ไบต์ + คำยืนยัน</b></td><td>ชี้กรอบคำขอ "ตั้งระดับ 75 %" และกรณี PLC เงียบ ถามห้องว่า "จอควรโชว์อะไรตอนนั้น"</td><td>เปิด <code>modbus-tank-pump</code> รัน แตะ + สองครั้ง แล้วหาบรรทัดที่อ่าน <code>level_sp</code> กลับมาทุกรอบ</td><td>ไม่เชื่อว่าสั่งแล้วสำเร็จ ให้อ่านกลับมายืนยัน และให้จอบอกเมื่ออ่านไม่ได้</td></tr>
+<tr><td><img src="img/guide/fnd_registers_th.svg" alt="รีจิสเตอร์สี่ตาราง" style="height:54px;background:#fff;filter:none;border-radius:4px"><br><b>1 รีจิสเตอร์สี่ชนิด</b></td><td>ทวนว่าคาบ 1 ปั๊ม P-2 หยุดเองที่ 60 % ทั้งที่ Coil 1 ยังเป็น 1 แล้วถามห้องว่า "ชนิดไหนอ่านได้อย่างเดียว"</td><td>เปิด BENTO Scene ฟาร์มผักที่เปิดเซิร์ฟเวอร์ Modbus ไว้ตั้งแต่คาบ 1 ที่แท็บ ค่าตั้ง ดับเบิลคลิก Level sp พิมพ์ 950 กด Enter แล้วลองคลิกแก้แถว ถังสูง</td><td>รู้ว่าแถวไหนเขียนได้ แถวไหนอ่านได้อย่างเดียว</td></tr>
+<tr><td><img src="img/course/s06-regbrowser-plain.webp" alt="ตาราง raw กับ value" style="height:54px;filter:none;border-radius:4px"><br><b>2 ค่าดิบกับหน่วย</b></td><td>ชี้สมการ 599 ÷ 10 = 59.9 % ถามห้องว่า "ถ้าลืมหาร จอจะเขียนว่าอะไร"</td><td>เปิด <code>modbus-register-browser</code> รันใน Emulator เทียบคอลัมน์ raw กับ value ทีละแถว</td><td>เห็นเลขที่เป็นไปไม่ได้ (น้ำ 599 %) แล้วรู้ทันทีว่าลืมแปลงหน่วย</td></tr>
+<tr><td><img src="img/course/s06-tank-plain.webp" alt="จอสถานีสูบน้ำ" style="height:54px;filter:none;border-radius:4px"><br><b>3 อ่านกลับยืนยัน</b></td><td>ถามห้องว่า "แตะ + แล้วเลขบนจอเปลี่ยน เพราะปุ่มหรือเพราะ PLC"</td><td>เปิด <code>modbus-tank-pump</code> รัน แตะ + สองครั้ง แล้วหาบรรทัดที่อ่าน <code>level_sp</code> กลับมาทุกรอบ</td><td>ไม่เชื่อว่าสั่งแล้วสำเร็จ ต้องอ่านกลับมายืนยัน</td></tr>
 </tbody></table>
-<p style="font-size:.8em;margin-top:.5em">รวมราว 12 นาที · วิดีโอ Modbus 3 คลิป ดูเป็นการบ้าน</p>
+<p style="font-size:.8em;margin-top:.5em">แถว 1 อยู่หน้าถัดไป แถว 2 คือลองเล่น (1/2) และ (2/2) แถว 3 คือลองเล่น "ตัวเลขบนจอมาจาก PLC" วิดีโอ Modbus 3 คลิปอยู่ในหน้า การบ้าน</p>
 </div>
 
 ---
 
 ## ทวนจากคาบ 1: รีจิสเตอร์สี่ชนิดของ Modbus นึกถึงแผงหน้าตู้ควบคุม
 
-<p style="font-size:.85em;margin:.2em 0 .1em">คาบ 1 เรากด ถังน้ำต่ำ แล้วปั๊ม P-2 หยุดเองที่ 60 % ทั้งที่ Coil 1 ยังเป็น 1 เพราะ PLC ตัดสินเอง · Modbus TCP ถามหนึ่งครั้ง ตอบหนึ่งครั้ง ฝ่ายถามคือ reTerminal</p>
+<p style="font-size:.85em;margin:.2em 0 .1em">คาบ 1 เรากด ถังน้ำต่ำ แล้วปั๊ม P-2 หยุดเองที่ 60 % ทั้งที่ Coil 1 ยังเป็น 1 เพราะ PLC ตัดสินเอง Modbus TCP ถามหนึ่งครั้ง ตอบหนึ่งครั้ง ฝ่ายถามคือ reTerminal</p>
 
 <div class="cards anim-in" style="gap:14px;margin-top:.5em">
-<div class="card" style="background:#fff;color:#263238;border:3px solid #ef6c00;font-size:.98em"><svg viewBox="0 0 120 90" style="height:120px;width:auto;display:block;margin:0 auto"><rect x="30" y="10" width="60" height="70" rx="10" fill="#eceff1" stroke="#455a64" stroke-width="3"/><g><animateTransform attributeName="transform" type="rotate" values="-20 60 60;20 60 60;20 60 60;-20 60 60;-20 60 60" keyTimes="0;0.1;0.5;0.6;1" dur="4s" repeatCount="indefinite"/><rect x="54" y="18" width="12" height="44" rx="6" fill="#ef6c00"/></g></svg><b style="color:#e65100">Coil</b>สวิตช์ที่โยกได้<br>1 บิต · อ่าน <b style="display:inline;font-size:1em">FC1</b> เขียน <b style="display:inline;font-size:1em">FC5</b><br><code>1 pump_run</code></div>
-<div class="card" style="background:#fff;color:#263238;border:3px solid #2e7d32;font-size:.98em"><svg viewBox="0 0 120 90" style="height:120px;width:auto;display:block;margin:0 auto"><circle cx="60" cy="45" r="30" fill="#c8e6c9" stroke="#455a64" stroke-width="3"/><g><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/><circle cx="60" cy="45" r="20" fill="#2e7d32"/></g></svg><b style="color:#2e7d32">Discrete input</b>ไฟแสดง ดูได้อย่างเดียว<br>1 บิต · อ่าน <b style="display:inline;font-size:1em">FC2</b> เขียนไม่ได้<br><code>2 tank_high</code></div>
-<div class="card" style="background:#fff;color:#263238;border:3px solid #1565c0;font-size:.98em"><svg viewBox="0 0 120 90" style="height:120px;width:auto;display:block;margin:0 auto"><path d="M20 72 A40 40 0 0 1 100 72" fill="none" stroke="#455a64" stroke-width="5"/><g><animateTransform attributeName="transform" type="rotate" values="-60 60 72;40 60 72;-60 60 72" dur="4s" repeatCount="indefinite"/><path d="M60 72 V38" stroke="#1565c0" stroke-width="5"/></g><circle cx="60" cy="72" r="6" fill="#1565c0"/></svg><b style="color:#1565c0">Input register</b>หน้าปัด อ่านได้อย่างเดียว<br>16 บิต · อ่าน <b style="display:inline;font-size:1em">FC4</b> เขียนไม่ได้<br><code>3 tank_level</code></div>
-<div class="card" style="background:#fff;color:#263238;border:3px solid #6a1b9a;font-size:.98em"><svg viewBox="0 0 120 90" style="height:120px;width:auto;display:block;margin:0 auto"><circle cx="60" cy="45" r="32" fill="#ede7f6" stroke="#455a64" stroke-width="3"/><g><animateTransform attributeName="transform" type="rotate" values="0 60 45;90 60 45;90 60 45;0 60 45" keyTimes="0;0.3;0.7;1" dur="4s" repeatCount="indefinite"/><path d="M60 45 V18" stroke="#6a1b9a" stroke-width="6" stroke-linecap="round"/></g></svg><b style="color:#6a1b9a">Holding register</b>ปุ่มหมุนตั้งค่า อ่านและหมุนได้<br>16 บิต · อ่าน <b style="display:inline;font-size:1em">FC3</b> เขียน <b style="display:inline;font-size:1em">FC6 / FC16</b><br><code>1 level_sp</code></div>
+<div class="card" style="background:#fff;color:#263238;border:3px solid #ef6c00;font-size:.98em"><svg viewBox="0 0 120 90" style="height:120px;width:auto;display:block;margin:0 auto"><rect x="30" y="10" width="60" height="70" rx="10" fill="#eceff1" stroke="#455a64" stroke-width="3"/><g><animateTransform attributeName="transform" type="rotate" values="-20 60 60;20 60 60;20 60 60;-20 60 60;-20 60 60" keyTimes="0;0.1;0.5;0.6;1" dur="4s" repeatCount="indefinite"/><rect x="54" y="18" width="12" height="44" rx="6" fill="#ef6c00"/></g></svg><b style="color:#e65100">Coil</b>สวิตช์ที่โยกได้<br>1 บิต อ่าน <b style="display:inline;font-size:1em">FC1</b> เขียน <b style="display:inline;font-size:1em">FC5</b><br><code>1 pump_run</code></div>
+<div class="card" style="background:#fff;color:#263238;border:3px solid #2e7d32;font-size:.98em"><svg viewBox="0 0 120 90" style="height:120px;width:auto;display:block;margin:0 auto"><circle cx="60" cy="45" r="30" fill="#c8e6c9" stroke="#455a64" stroke-width="3"/><g><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/><circle cx="60" cy="45" r="20" fill="#2e7d32"/></g></svg><b style="color:#2e7d32">Discrete input</b>ไฟแสดง ดูได้อย่างเดียว<br>1 บิต อ่าน <b style="display:inline;font-size:1em">FC2</b> เขียนไม่ได้<br><code>2 tank_high</code></div>
+<div class="card" style="background:#fff;color:#263238;border:3px solid #1565c0;font-size:.98em"><svg viewBox="0 0 120 90" style="height:120px;width:auto;display:block;margin:0 auto"><path d="M20 72 A40 40 0 0 1 100 72" fill="none" stroke="#455a64" stroke-width="5"/><g><animateTransform attributeName="transform" type="rotate" values="-60 60 72;40 60 72;-60 60 72" dur="4s" repeatCount="indefinite"/><path d="M60 72 V38" stroke="#1565c0" stroke-width="5"/></g><circle cx="60" cy="72" r="6" fill="#1565c0"/></svg><b style="color:#1565c0">Input register</b>หน้าปัด อ่านได้อย่างเดียว<br>16 บิต อ่าน <b style="display:inline;font-size:1em">FC4</b> เขียนไม่ได้<br><code>3 tank_level</code></div>
+<div class="card" style="background:#fff;color:#263238;border:3px solid #6a1b9a;font-size:.98em"><svg viewBox="0 0 120 90" style="height:120px;width:auto;display:block;margin:0 auto"><circle cx="60" cy="45" r="32" fill="#ede7f6" stroke="#455a64" stroke-width="3"/><g><animateTransform attributeName="transform" type="rotate" values="0 60 45;90 60 45;90 60 45;0 60 45" keyTimes="0;0.3;0.7;1" dur="4s" repeatCount="indefinite"/><path d="M60 45 V18" stroke="#6a1b9a" stroke-width="6" stroke-linecap="round"/></g></svg><b style="color:#6a1b9a">Holding register</b>ปุ่มหมุนตั้งค่า อ่านและหมุนได้<br>16 บิต อ่าน <b style="display:inline;font-size:1em">FC3</b> เขียน <b style="display:inline;font-size:1em">FC6 / FC16</b><br><code>1 level_sp</code></div>
 </div>
 
-<div class="tip">ต่างจากแผงจริงตรงที่ แต่ละชนิดเป็น <b>ตารางแยกกัน</b> และนับที่อยู่จาก 0 ใหม่ทุกตาราง · Coil 1 กับ Holding 1 จึงเป็นคนละช่อง · ลองซ้ำใน Scene ฟาร์มผัก: ค่าตั้ง Level sp เป็น 950 แล้วดูไฟ ถังสูง จบแล้วคืน Level sp เป็น 600 และสวิตช์ ทำงานปั๊ม เป็น 0 (ถ้าแผงรีจิสเตอร์ว่าง เปิดเซิร์ฟเวอร์ Modbus ตามคาบ 1 กิจกรรม 4)</div>
+<div class="tip">ต่างจากแผงจริงตรงที่ แต่ละชนิดเป็น <b>ตารางแยกกัน</b> และนับที่อยู่จาก 0 ใหม่ทุกตาราง Coil 1 กับ Holding 1 จึงเป็นคนละช่อง ลองซ้ำใน Scene ฟาร์มผัก: ค่าตั้ง Level sp เป็น 950 แล้วดูไฟ ถังสูง จบแล้วคืน Level sp เป็น 600 และสวิตช์ ทำงานปั๊ม เป็น 0 (ถ้าแผงรีจิสเตอร์ว่าง เปิดเซิร์ฟเวอร์ Modbus ตามคาบ 1 กิจกรรม 4)</div>
 
-<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 5 รีจิสเตอร์สี่ชนิดของ Modbus · ตัวอย่างช่องจากฟาร์มผัก</div>
-
----
-
-## ค่าดิบกับหน่วย และที่อยู่เริ่มจาก 0
-
-<div class="cols">
-<div class="anim-in">
-<div class="quest"><b>ไม่มีทศนิยมในรีจิสเตอร์</b><br>16 บิตเก็บได้แค่จำนวนเต็ม 0 ถึง 65535 · <code>tank_level</code> <b>599</b> ÷ 10 = <b>59.9 %</b></div>
-<div class="warn">ลืมหาร จอเขียนว่าน้ำ <b>599 %</b> เลขที่เป็นไปไม่ได้คือสัญญาณให้ย้อนดู</div>
-</div>
-<div class="anim-in">
-<div class="quest"><b>นับจาก 0 หรือ 1?</b><br>Scene และโมดูล <code>modbus</code> นับจาก 0 · เอกสาร PLC หลายยี่ห้อนับจาก 1 เช่น <code>40002</code> = Holding 1</div>
-<div class="tip">คาบ 1 เรารู้แล้วว่าแต่ละชนิดเป็นตารางแยกกัน วันนี้ดูว่าเลขในตารางต้องแปลงก่อนเอาไปวางบนจอ</div>
-</div>
-</div>
+<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 5 รีจิสเตอร์สี่ชนิดของ Modbus ตัวอย่างช่องจากฟาร์มผัก</div>
 
 ---
 
 ## ลองเล่น: ดูค่าดิบเทียบค่าที่แปลงแล้ว (1/2) เปิดและรัน
 
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s07/s07-p9-gap.webp" alt="BENTO IDE เปิด modbus-register-browser บอร์ด BENTO RPi reTerminal บรรทัด 1 SCENE_IP 127.0.0.1 ปุ่ม Run on Emulator และหัวจอ PLC 127.0.0.1 ตอบ" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<div class="think" style="margin-top:0"><b>ทาย:</b> PLC เก็บระดับน้ำ 59.9 % เป็นเลขอะไรในรีจิสเตอร์</div>
 <ol class="steps">
-<li><span>1.1 เปิด <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> กด <b>Open in Python</b> (รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง)<br>1.2 ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง <b>Search boards...</b> คลิก <b>BENTO RPi (reTerminal)</b><br>1.3 บรรทัด 1 แก้เป็น <code>SCENE_IP = "127.0.0.1"</code><br>1.4 กด <b>▶ Run on Emulator</b><br>1.5 หัวจอขึ้น "PLC 127.0.0.1 ตอบ แต่ค่าไม่ตรงชุด industry"</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> กด <b>Open in Python</b> (รอ 2-7 วินาทีให้ตัวอย่างโหลด)</span></li>
+<li><span>ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง <b>Search boards...</b> คลิก <b>BENTO RPi (reTerminal)</b></span></li>
+<li><span>บรรทัด 1 แก้เป็น <code>SCENE_IP = "127.0.0.1"</code></span></li>
+<li><span>กด <b>▶ Run on Emulator</b></span></li>
+<li><span>ควรเห็นหัวจอขึ้น "PLC 127.0.0.1 ตอบ แต่ค่าไม่ตรงชุด industry"</span></li>
 </ol>
-
 <div class="see"><b>ควรเห็น</b> หัวจอ Emulator ขึ้น "PLC 127.0.0.1 ตอบ แต่ค่าไม่ตรงชุด industry" และตารางมี 8 แถว</div>
-
-<div class="no">ครั้งแรกที่เปิด IDE จะมีหน้า EULA ให้กดยอมรับก่อน · ใน Emulator ใส่ IP อะไรก็ได้ Emulator ใช้ PLC จำลองของตัวเอง (TERMINAL ขึ้น <code>modbus: simulated PLC, HOST not used</code>) · เว้น <code>SCENE_IP</code> ว่าง จอขึ้น "ต่อ PLC ไม่ได้" ทุกแถวเป็น -</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น "ต่อ PLC ไม่ได้" ทุกแถวเป็น - แปลว่า <code>SCENE_IP</code> ยังว่าง ใส่ "127.0.0.1" แล้วรันใหม่ (Emulator ใช้ PLC จำลองของตัวเอง TERMINAL ขึ้น <code>modbus: simulated PLC, HOST not used</code>) ถ้าขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</div>
+</div>
+</div>
 
 ---
 
-## ลองเล่น: ดูค่าดิบเทียบค่าที่แปลงแล้ว (2/2) อ่านตาราง
+## ลองเล่น: ดูค่าดิบเทียบค่าที่แปลงแล้ว (2/2) ค่าดิบกับหน่วย และที่อยู่เริ่มจาก 0
 
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s06-regbrowser-emu.webp" alt="จอดูทุก register ของ PLC ใน BENTO Emulator หัวจอ PLC 127.0.0.1 ตอบ แต่ค่าไม่ตรงชุด industry ตาราง raw และ value 8 แถว และบรรทัดอ่านสำเร็จ"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank">modbus-register-browser</a> คุยกับ PLC จำลองของ Emulator · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank">modbus-register-browser</a> คุยกับ PLC จำลองของ Emulator เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="quest" style="margin-top:.4em"><b>ไม่มีทศนิยมในรีจิสเตอร์</b> 16 บิตเก็บได้แค่จำนวนเต็ม 0 ถึง 65535 <code>tank_level</code> <b>599</b> ÷ 10 = <b>59.9 %</b> ลืมหาร จอจะเขียนว่าน้ำ 599 % เลขที่เป็นไปไม่ได้คือสัญญาณให้ย้อนดู</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 1">
 <li><span>อ่านคอลัมน์ <b>raw</b> กับ <b>value</b> ทีละแถว หาแถวที่ค่าดิบถูกคูณก่อนแสดง</span></li>
 <li><span>ดูแถว <code>power_kw</code> ใช้สองช่องติดกัน: <code>in 8</code> กับ <code>in 9</code></span></li>
-<li><span>ดูบรรทัดล่าง: อ่านสำเร็จ · ผิดพลาด · รอบละกี่ ms</span></li>
+<li><span>ดูบรรทัดล่าง: อ่านสำเร็จ ผิดพลาด และรอบละกี่ ms</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> <code>batch_target</code> ค่าดิบ 500 × 100 = 50000 btl · <code>power_kw</code> สองช่อง 16461 37224 รวมเป็น 3.212 kW · ป้ายเหลืองเพราะ PLC จำลองของ Emulator คนละโรงงานกับ Scene</div>
-<div class="no">บน reTerminal จริงต้องต่อ Scene (ความสามารถเพิ่มเติม A)</div>
+<div class="see"><b>ควรเห็น</b> <code>batch_target</code> ค่าดิบ 500 × 100 = 50000 btl ส่วน <code>power_kw</code> สองช่อง 16461 37224 รวมเป็น 3.212 kW ป้ายเหลืองเพราะ PLC จำลองของ Emulator คนละโรงงานกับ Scene</div>
+<div class="tip"><b>นับจาก 0 หรือ 1?</b> Scene และโมดูล <code>modbus</code> นับจาก 0 เอกสาร PLC หลายยี่ห้อนับจาก 1 เช่น <code>40002</code> = Holding 1</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายเหลืองไม่ใช่ข้อผิดพลาด ถ้าบรรทัดล่าง "ผิดพลาด" เดินขึ้น กด <b>Stop</b> แล้ว <b>▶ Run on Emulator</b> ใหม่ ถ้ามีบอร์ด reTerminal จริงต้องต่อ Scene ตามหน้า "เพิ่มเติม A: ต่อ Scene เปิด Modbus ให้ reTerminal"</div>
+</div>
+</div>
+
+---
+
+## ลองเล่น: ตัวเลขบนจอมาจาก PLC ไม่ใช่จากปุ่ม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s06-tank-plain.webp" alt="จอสถานีสูบน้ำ T-201 ป้าย SIM ระดับที่ตั้ง 60 เปอร์เซ็นต์ ปุ่มลบและบวก ปุ่มปั๊มเปิดปิด"></div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a> ในโหมด SIM</div>
+</div>
+<div>
+<div class="think" style="margin-top:0"><b>ทาย:</b> แตะ + แล้วเลข "ระดับที่ตั้ง" เปลี่ยน เพราะปุ่ม หรือเพราะ PLC</div>
+<ol class="steps">
+<li><span>1.1 เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> กด <b>Open in Python</b><br>1.2 ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง <b>Search boards...</b> แล้วคลิก <b>BENTO RPi (reTerminal)</b><br>1.3 กด <b>▶ Run on Emulator</b></span></li>
+<li><span>แตะ <b>+</b> สองครั้ง ดู "ระดับที่ตั้ง" ขยับทีละ 5 %</span></li>
+<li><span>ในตัวแก้โค้ด หาบรรทัด 546 <code>sp = min(100, max(0, read("level_sp") + step))</code></span></li>
+<li><span>ใน <code>refresh()</code> หาบรรทัด 551 ที่อ่าน <code>level_sp</code> กลับมาทุกรอบ</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ปุ่มแค่ขอเขียน ตัวเลขบนจอมาจากการ <b>อ่านกลับ</b> จาก PLC ทุกรอบ ถ้า PLC ไม่รับ จอก็ไม่เปลี่ยน เงียบจึงไม่ใช่สำเร็จ</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แตะ + แล้วเลขไม่ขยับ โปรแกรมอาจหยุดไปแล้ว กด <b>▶ Run on Emulator</b> อีกครั้ง หาบรรทัดไม่เจอ กด Ctrl+F (Mac: ⌘F) พิมพ์ <code>level_sp</code></div>
+</div>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:30 – 1:20 ลงมือ กิจกรรม 1 → 2 (Modbus)</div>
+
+# กิจกรรมของวันนี้
+
+<div class="lead">ทำคนเดียวใน BENTO Emulator ได้ทุกกิจกรรม ทุกกิจกรรมเริ่มด้วย ทาย 1 ประโยค แล้วรัน อ่าน แก้ 1 จุด และทำเอง กิจกรรม 1 บอกทุกขั้น แล้วค่อย ๆ เหลือแค่คำใบ้จนถึงกิจกรรม 4</div>
+
+<div class="flow"><b>กิจกรรม 1<br>PLC ตัดสินใจเอง</b><i>→</i><b>กิจกรรม 2<br>อ่านตาราง REGISTERS</b><i>→</i><b>กิจกรรม 3<br>Eva → reTerminal</b><i>→</i><b>กิจกรรม 4<br>ข้อมูลขาด + รับทราบ</b><i>→</i><b>งานรวม<br>สายสนามของฉัน</b></div>
+
+<div class="budget"><span>PLC <b>จำลองในไฟล์</b> (<code>SCENE_IP = ""</code>)</span><span>broker <b>broker.bentoedge.com</b> : <b>8886</b> (Eva) และ <b>1884</b> (reTerminal)</span><span><b>DESK</b> = เลขโต๊ะ 2 หลัก</span><span>ผู้อ่าน PLC คือ <b>reTerminal</b> (โค้ชสาธิต เราลองใน Emulator)</span></div>
+
+<div class="chal"><b>ท้าทาย:</b> ใครอธิบายได้ในประโยคเดียวว่าทำไมปั๊มหยุด ทั้งที่แถวคำสั่งปั๊มยังขึ้น "เปิด"? ติดเกิน 5 นาที ใช้คำใบ้ทีละขั้นก่อน แล้วค่อยเรียกโค้ช</div>
+
+---
+
+## กิจกรรม 1 (1/2) เปิดไฟล์และรันบน Emulator
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s07/s07-p15-gap.webp" alt="BENTO IDE เปิด modbus-tank-pump บอร์ด BENTO RPi reTerminal บรรทัด 1 SCENE_IP ว่าง ปุ่ม Run on Emulator และป้าย SIM PLC จำลองในไฟล์" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<div class="think" style="margin-top:0"><b>ทาย:</b> ถ้าปล่อยคำสั่งปั๊ม "เปิด" ไว้ ปั๊มจะเดินตลอดไหม</div>
+<ol class="steps">
+<li><span>1.1 เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> กด <b>Open in Python</b><br>1.2 ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง <b>Search boards...</b> แล้วคลิก <b>BENTO RPi (reTerminal)</b> (แถบล่างสุดของ IDE ต้องขึ้นชื่อนี้)<br>1.3 บรรทัด 1 <code>SCENE_IP = ""</code> ปล่อยว่างไว้ ไม่ต้องแก้<br>1.4 กด <b>▶ Run on Emulator</b><br>1.5 ดูป้ายขวาบนของจอ Emulator</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ป้ายขวาบนของจอ Emulator ขึ้น "SIM PLC จำลองในไฟล์" แล้วทำต่อหน้าถัดไป</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แถบล่างสุดของ IDE ไม่ขึ้น BENTO RPi (reTerminal) กด <b>Welcome</b> เลือกการ์ดนี้ กด ✕ แล้วเปิดลิงก์ตัวอย่างอีกครั้ง</div>
+<div class="tip"><b>ถ้ามีบอร์ด</b> โค้ชเปิดแท็บ <b>Python</b> (ถ้าอยู่แท็บ Blocks จะขึ้น No code to program) แล้วกด <b>Program to Device</b> ลง reTerminal ที่ต่อ IDE ด้วย PIN เหมือนคาบ 6 ถ้าถาม Replace อ่านชื่อโปรเจกต์ก่อนกด เพราะไฟล์ของโปรเจกต์เดิมจะถูกลบ</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 (2/2) ดูปั๊มตัดสินใจเอง
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s06-tank-sim.webp" alt="จอ modbus-tank-pump ในโหมด SIM: ป้าย SIM PLC จำลองในไฟล์ แถวคำสั่งปั๊มเปิด ปุ่มลบและบวก แถวอัตราไหล 0.0 L/min"></div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a> ในโหมด SIM ขณะน้ำ 60.7 % ปั๊มหยุด ทั้งที่คำสั่งปั๊มยังเปิด เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 1">
+<li><span>แถว <b>คำสั่งปั๊ม</b> ต้องขึ้น <b>เปิด</b> (ค่าเริ่มต้น) ถ้าขึ้น ปิด แตะปุ่ม <b>ปั๊ม เปิด / ปิด</b> หนึ่งครั้ง</span></li>
+<li><span>3.1 แตะ <b>-</b> จนระดับที่ตั้งต่ำกว่าระดับน้ำ ดูปั๊มหยุด<br>3.2 แตะ <b>+</b> จนระดับที่ตั้งสูงกว่าระดับน้ำ 5 % ขึ้นไป แล้วรอ</span></li>
+<li><span>ดูแถว <b>อัตราไหล</b> (40.0 L/min = เดิน, 0.0 = หยุด) จดว่าปั๊มเดินและหยุดเมื่อไร ทั้งที่คำสั่งปั๊มยังเปิด</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> แถวอัตราไหลเปลี่ยนเป็น 0.0 ขณะแถวคำสั่งปั๊มยังขึ้น เปิด <b>ผ่านเมื่อ</b> อธิบายได้ว่า "Coil 1 คือการอนุญาตให้ปั๊มเดิน ไม่ใช่คำสั่งให้เดินตลอด"</div>
+<div class="tip"><b>อ่าน:</b> <code>sim_step()</code> บรรทัด <code>if not c[1] or level &gt;= sp:</code> <b>แก้ 1 จุด:</b> ปั๊มเดินใหม่เมื่อน้ำต่ำกว่า <code>sp - 2</code> ลองเดาก่อนว่าถ้าเปลี่ยนเป็น <code>sp - 10</code> ปั๊มจะเดินถี่ขึ้นหรือห่างขึ้น</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แตะ + แล้วปั๊มยังไม่เดิน แตะต่อจนระดับที่ตั้งสูงกว่าระดับน้ำ 5 % ขึ้นไป แล้วรอ</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 อ่านตารางรีจิสเตอร์สี่ชนิดให้ออก (10 นาที)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s06-act2-tank.webp" alt="จอสถานีสูบน้ำ ปุ่มลบและบวกของระดับที่ตั้ง" style="max-height:200px"></div>
+<div class="shot"><img src="img/course/s06-act2-face.webp" alt="จอมอเตอร์สายพาน M-101 ป้าย SIM ช่องกระแส A" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a> (บน ขั้น 3) และ <a href="https://ide.bentoedge.com/?example=modbus-motor-faceplate" target="_blank">modbus-motor-faceplate</a> (ล่าง ขั้น 4)</div>
+</div>
+<div>
+<div class="think" style="margin-top:0"><b>ทาย:</b> ระดับตั้ง 75 % ส่งไป PLC เป็นค่าดิบเท่าไร</div>
+<ol class="steps">
+<li><span>กรอกตารางในใบงานจาก <code>REGISTERS</code> ของ <code>modbus-tank-pump</code>: ชนิด, address, FC ที่อ่าน/เขียน และ scale</span></li>
+<li><span>ตรวจคำทายใน <code>write()</code> บรรทัด <code>value = int(round(value / scale))</code></span></li>
+<li><span>บรรทัด 69 <code>LEVEL_STEP = 5</code> แก้เป็น <code>10</code> แล้วกด <b>▶ Run on Emulator</b> ใหม่ แตะ + และ - ดูว่าขยับทีละเท่าไร</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=modbus-motor-faceplate" target="_blank"><code>modbus-motor-faceplate</code></a> รันใน Emulator หาว่า <code>current</code> อยู่ตารางไหน ค่าดิบ 74 คือกี่แอมแปร์</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ตารางถูก (โค้ชสุ่มตรวจ 3 แถว) และตอบได้ว่า 74 คือ 7.4 A เพราะเก็บเป็นสิบเท่า</div>
+<div class="tip"><b>อ่าน:</b> แต่ละแถวของ <code>REGISTERS</code> คือ (ตาราง, address, จำนวน, scale, หน่วย) <code>"pump"</code> คือ Coil 1 ส่วน <code>"level_sp"</code> คือ Holding 1 คนละช่องเพราะคนละตาราง แปลงหน่วยที่บอร์ด เพราะ PLC เก็บแต่จำนวนเต็ม</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แตะ + - แล้วไม่ขยับทีละ 10 ยังไม่ได้กด Run on Emulator ใหม่หลังแก้บรรทัด 69</div>
 </div>
 </div>
 
@@ -351,8 +453,8 @@ Embedded Systems Integration · คาบ 7 / 15
 
 <div class="fig">
 <svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:360px" role="img" aria-label="คำขอเขียน Holding 1 เป็น 750 สิบสองไบต์ MBAP เจ็ดไบต์ PDU ห้าไบต์ PLC ทวนกลับครบ หรือตอบ 86 ตามด้วยรหัสข้อยกเว้น">
-<rect x="20" y="24" width="606" height="34" rx="8" fill="#ede7f6"/><text x="323" y="47" font-size="17" font-weight="700" fill="#4527a0" text-anchor="middle">MBAP header · 7 ไบต์ (หัวของ TCP)</text>
-<rect x="634" y="24" width="446" height="34" rx="8" fill="#fff3e0"/><text x="857" y="47" font-size="17" font-weight="700" fill="#e65100" text-anchor="middle">PDU · 5 ไบต์ (ตัวคำสั่ง)</text>
+<rect x="20" y="24" width="606" height="34" rx="8" fill="#ede7f6"/><text x="323" y="47" font-size="17" font-weight="700" fill="#4527a0" text-anchor="middle">MBAP header 7 ไบต์ (หัวของ TCP)</text>
+<rect x="634" y="24" width="446" height="34" rx="8" fill="#fff3e0"/><text x="857" y="47" font-size="17" font-weight="700" fill="#e65100" text-anchor="middle">PDU 5 ไบต์ (ตัวคำสั่ง)</text>
 <g font-family="monospace" font-size="26" font-weight="700" text-anchor="middle">
 <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.02;0.03;1"/><rect x="20" y="70" width="80" height="60" rx="8" fill="#5e35b1"/><text x="60" y="110" fill="#fff">00</text><rect x="106" y="70" width="80" height="60" rx="8" fill="#5e35b1"/><text x="146" y="110" fill="#fff">01</text></g>
 <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.07;0.08;1"/><rect x="192" y="70" width="80" height="60" rx="8" fill="#7e57c2"/><text x="232" y="110" fill="#fff">00</text><rect x="278" y="70" width="80" height="60" rx="8" fill="#7e57c2"/><text x="318" y="110" fill="#fff">00</text></g>
@@ -381,246 +483,113 @@ Embedded Systems Integration · คาบ 7 / 15
 <rect x="20" y="282" width="1060" height="58" rx="12" fill="#ffebee" stroke="#c62828" stroke-width="3"/>
 <text x="40" y="318" font-size="19" font-weight="700" fill="#c62828">ไม่ยอมทำ</text>
 <text x="160" y="318" font-size="20" font-family="monospace" fill="#b71c1c">00 01 00 00 00 03 01 86 02</text>
-<text x="1060" y="318" font-size="17" fill="#c62828" text-anchor="end">06 ติดบิตสูง = 86 · รหัส 02 = ไม่มีช่องนี้</text>
+<text x="1060" y="318" font-size="17" fill="#c62828" text-anchor="end">06 ติดบิตสูง = 86 รหัส 02 = ไม่มีช่องนี้</text>
 </g>
 </svg>
 </div>
 
-ช่อง 2 ไบต์เรียงไบต์สูงก่อน (big-endian) · ในโค้ดเราเรียกแค่ <code>write("level_sp", 75)</code> โมดูลสร้างกรอบให้
+คำตอบของคำทายในกิจกรรม 2 อยู่ในกรอบนี้: 75 % ส่งเป็น 750 (0x02EE) ช่อง 2 ไบต์เรียงไบต์สูงก่อน (big-endian) ในโค้ดเราเรียกแค่ <code>write("level_sp", 75)</code> โมดูลสร้างกรอบให้
 
 <div class="credit">ช่องและค่าจากฟาร์มผักของ BENTO Scene</div>
 
 ---
 
-## ทุกคำสั่งต้องมีคำยืนยัน: เงียบ ไม่ใช่สำเร็จ
+## ทุกคำสั่งต้องมีคำยืนยัน: LVGL ขั้น 6 ถามคนก่อนสั่ง อ่านกลับหลังสั่ง
 
 <div class="fig">
-<svg viewBox="0 0 1100 350" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:350px" role="img" aria-label="กรณีปกติ PLC ทวนกลับและอ่านค่าตั้งกลับมาตรงกัน กรณี PLC เงียบ หมดเวลา จอบอกว่าอ่านไม่ได้ ไม่โชว์ค่าเดิมค้าง">
-<text x="20" y="40" font-size="20" font-weight="700" fill="#2e7d32">A · ปกติ</text>
-<path d="M140 80 H1080" stroke="#cfd8dc" stroke-width="3"/>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.04;0.05;1"/><rect x="140" y="56" width="200" height="48" rx="10" fill="#1e88e5"/><text x="240" y="86" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">เขียน level_sp 750</text></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.14;0.15;1"/><rect x="380" y="56" width="200" height="48" rx="10" fill="#00897b"/><text x="480" y="86" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">PLC ทวนกลับ 750</text></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.24;0.25;1"/><rect x="620" y="56" width="200" height="48" rx="10" fill="#5e35b1"/><text x="720" y="86" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">อ่านกลับ FC3 = 750</text></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.32;0.33;1"/><rect x="860" y="56" width="220" height="48" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/><text x="970" y="86" font-size="17" font-weight="700" fill="#2e7d32" text-anchor="middle">ตรงกัน: ยืนยันแล้ว</text></g>
-<text x="20" y="190" font-size="20" font-weight="700" fill="#c62828">B · PLC เงียบ</text>
-<path d="M140 230 H1080" stroke="#cfd8dc" stroke-width="3"/>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.44;0.45;1"/><rect x="140" y="206" width="200" height="48" rx="10" fill="#1e88e5"/><text x="240" y="236" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">อ่าน level (FC4)</text></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.5;0.51;1"/><rect x="380" y="206" width="200" height="48" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="3" stroke-dasharray="6 5"/><text x="480" y="236" font-size="16" fill="#78909c" text-anchor="middle">… ไม่มีคำตอบ</text></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.6;0.61;1"/><rect x="620" y="206" width="200" height="48" rx="10" fill="#ffe0b2"/><text x="720" y="236" font-size="16" font-weight="700" fill="#e65100" text-anchor="middle">หมดเวลา 1 วินาที</text></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.7;0.71;1"/><rect x="860" y="206" width="220" height="48" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="3"/><text x="970" y="236" font-size="17" font-weight="700" fill="#c62828" text-anchor="middle">จอ: "PLC ไม่ตอบ"</text></g>
-<g><animateMotion dur="10s" repeatCount="indefinite" path="M0 0 H940" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear"/><path d="M140 20 V330" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
-<text x="140" y="300" font-size="16" fill="#37474f">PLC ตอบ exception = <tspan font-family="monospace">modbus.ModbusError</tspan> · ไม่ตอบในเวลา = <tspan font-family="monospace">OSError</tspan></text>
-<text x="140" y="326" font-size="16" font-weight="700" fill="#c62828">ทั้งสองกรณี จอต้องบอกว่าอ่านไม่ได้ ห้ามโชว์ค่าเดิมค้าง</text>
+<svg viewBox="0 0 1100 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:225px" role="img" aria-label="กรณีปกติ คนแตะเดิน กล่องยืนยันบอกสิ่งที่จะเกิด เขียน Coil 0 PLC ทวนกลับ อ่านกลับ running เท่ากับ 1 จึงยืนยัน กรณี PLC เงียบ หมดเวลา 1 วินาที จอบอกว่า PLC ไม่ตอบ">
+<text x="20" y="26" font-size="18" font-weight="700" fill="#2e7d32">A ปกติ</text>
+<g font-size="15" font-weight="700" text-anchor="middle">
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.03;0.04;1"/><rect x="20" y="38" width="190" height="56" rx="10" fill="#546e7a"/><text x="115" y="62" fill="#fff">คนแตะ เดิน</text><text x="115" y="84" font-size="13" font-weight="400" fill="#fff">บนจอ reTerminal</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.11;0.12;1"/><rect x="238" y="38" width="190" height="56" rx="10" fill="#fff8e1" stroke="#f5a623" stroke-width="3"/><text x="333" y="62" fill="#e65100">กล่องยืนยันบอก</text><text x="333" y="84" fill="#e65100">สิ่งที่จะเกิด</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.19;0.2;1"/><rect x="456" y="38" width="190" height="56" rx="10" fill="#1e88e5"/><text x="551" y="62" fill="#fff">เขียน run</text><text x="551" y="84" font-size="13" font-weight="400" fill="#fff">Coil 0 (FC5)</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.27;0.28;1"/><rect x="674" y="38" width="190" height="56" rx="10" fill="#00897b"/><text x="769" y="62" fill="#fff">PLC ทวนกลับ</text><text x="769" y="84" font-size="13" font-weight="400" fill="#fff">คำสั่งเดียวกัน</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.35;0.36;1"/><rect x="892" y="38" width="190" height="56" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/><text x="987" y="62" fill="#2e7d32">อ่านกลับ running</text><text x="987" y="84" fill="#2e7d32">= 1 ยืนยันแล้ว</text></g>
+</g>
+<g font-size="14" fill="#124e78" text-anchor="middle"><path d="M20 104 H428" stroke="#f5a623" stroke-width="3"/><text x="224" y="124" font-weight="700" fill="#e65100">ขั้น 1 ถามคน (ui.MsgBox)</text><path d="M456 104 H1082" stroke="#1e88e5" stroke-width="3"/><text x="769" y="124" font-weight="700">ขั้น 2 ถามเครื่อง (อ่านกลับจาก PLC)</text></g>
+<text x="20" y="160" font-size="18" font-weight="700" fill="#c62828">B PLC เงียบ</text>
+<g font-size="15" font-weight="700" text-anchor="middle">
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.5;0.51;1"/><rect x="20" y="172" width="245" height="48" rx="10" fill="#1e88e5"/><text x="142" y="202" fill="#fff">เขียนหรืออ่าน</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.58;0.59;1"/><rect x="293" y="172" width="245" height="48" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="3" stroke-dasharray="6 5"/><text x="415" y="202" font-weight="400" fill="#78909c">… ไม่มีคำตอบ</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.66;0.67;1"/><rect x="566" y="172" width="245" height="48" rx="10" fill="#ffe0b2"/><text x="688" y="202" fill="#e65100">หมดเวลา 1 วินาที</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.74;0.75;1"/><rect x="839" y="172" width="243" height="48" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="3"/><text x="960" y="202" fill="#c62828">จอ: "PLC ไม่ตอบ"</text></g>
+</g>
+<text x="20" y="244" font-size="15" font-weight="700" fill="#c62828">ห้ามโชว์ว่าเดินแล้วจนกว่าจะอ่านกลับได้ และห้ามค้างค่าเดิมเมื่อ PLC เงียบ</text>
 </svg>
 </div>
 
-ควรเห็น กรณีปกติ PLC ทวนกลับ และค่าตั้งที่อ่านกลับมาตรงกัน · ถ้า PLC เงียบจนหมดเวลา จอต้องบอกว่าอ่านไม่ได้ ไม่โชว์ค่าเดิมค้างไว้
-
----
-
-## ลองเล่น: ตัวเลขบนจอมาจาก PLC ไม่ใช่จากปุ่ม
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s06-tank-plain.webp" alt="จอสถานีสูบน้ำ T-201 ป้าย SIM ระดับที่ตั้ง 60 เปอร์เซ็นต์ ปุ่มลบและบวก ปุ่มปั๊มเปิดปิด"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a> ในโหมด SIM</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>1.1 เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> กด <b>Open in Python</b><br>1.2 ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง <b>Search boards...</b> แล้วคลิก <b>BENTO RPi (reTerminal)</b><br>1.3 กด <b>▶ Run on Emulator</b></span></li>
-<li><span>แตะ <b>+</b> สองครั้ง ดู "ระดับที่ตั้ง" ขยับทีละ 5 %</span></li>
-<li><span>ในตัวแก้โค้ด หาบรรทัด 546 <code>sp = min(100, max(0, read("level_sp") + step))</code></span></li>
-<li><span>ใน <code>refresh()</code> หาบรรทัด 551 ที่อ่าน <code>level_sp</code> กลับมาทุกรอบ</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ปุ่มแค่ขอเขียน ตัวเลขบนจอมาจากการ <b>อ่านกลับ</b> จาก PLC ทุกรอบ ถ้า PLC ไม่รับ จอก็ไม่เปลี่ยน</div>
-</div>
-</div>
-
----
-
-<!-- _class: sec -->
-
-<div class="when">0:50 – 1:35 · ลงมือ กิจกรรม 1 → 2 (Modbus)</div>
-
-# กิจกรรมของวันนี้
-
-<div class="lead">ทำคนเดียวใน BENTO Emulator ได้ทุกกิจกรรม · กิจกรรม 3 ใช้ Eva Kit ถ้าบอร์ดพร้อม · ขั้นที่ใช้ reTerminal โค้ชสาธิต มีภาพสำรอง · ติดเกิน 5 นาที ใช้คำใบ้ทีละขั้นก่อน</div>
-
-<div class="flow"><b>กิจกรรม 1<br>PLC ตัดสินใจเอง</b><i>→</i><b>กิจกรรม 2<br>อ่านตาราง REGISTERS</b><i>→</i><b>กิจกรรม 3<br>Eva → reTerminal</b><i>→</i><b>กิจกรรม 4<br>ข้อมูลขาด + รับทราบ</b><i>→</i><b>งานรวม<br>สายสนามของฉัน</b></div>
-
-<div class="budget"><span>PLC <b>จำลองในไฟล์</b> (<code>SCENE_IP = ""</code>)</span><span>broker <b>broker.bentoedge.com</b> : <b>8886</b> (Eva) · <b>1884</b> (reTerminal)</span><span><b>DESK</b> = เลขโต๊ะ 2 หลัก</span><span>ผู้อ่าน PLC คือ <b>reTerminal</b> (โค้ชสาธิต · เราลองใน Emulator)</span></div>
-
-<div class="chal"><b>ท้าทาย:</b> ใครอธิบายได้ในประโยคเดียวว่าทำไมปั๊มหยุด ทั้งที่แถวคำสั่งปั๊มยังขึ้น "เปิด"?</div>
-
----
-
-## กิจกรรม 1 (1/2) เปิดไฟล์และรันบน Emulator
-
-<p style="font-size:.78em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> ทำที่โน้ตบุ๊กใน BENTO Emulator ได้ทุกขั้น · ขั้น 1.6 โค้ชสาธิตบน reTerminal (โค้ชต่อ IDE ด้วย PIN เหมือนคาบ 6)</p>
-
-<ol class="steps">
-<li><span>1.1 เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> กด <b>Open in Python</b><br>1.2 ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง <b>Search boards...</b> แล้วคลิก <b>BENTO RPi (reTerminal)</b> (แถบล่างสุดของ IDE ต้องขึ้นชื่อนี้)<br>1.3 บรรทัด 1 <code>SCENE_IP = ""</code> ปล่อยว่างไว้ ไม่ต้องแก้<br>1.4 กด <b>▶ Run on Emulator</b><br>1.5 ดูป้ายขวาบนของจอ Emulator<br>1.6 <b>โค้ชสาธิต:</b> เปิดแท็บ <b>Python</b> (ถ้าอยู่แท็บ Blocks จะขึ้น No code to program) แล้วกด <b>Program to Device</b> ลง reTerminal ถ้าบอร์ดไม่พร้อม ดูภาพจาก Emulator หน้าถัดไปแทน<br><small>ถ้าบอร์ดมีโปรแกรมอยู่แล้ว IDE จะถาม Replace และไฟล์ของโปรเจกต์นั้นจะถูกลบ อ่านชื่อโปรเจกต์ก่อนกดยืนยัน</small></span></li>
-</ol>
-
-<div class="see"><b>ควรเห็น</b> ป้ายขวาบนของจอ Emulator ขึ้น "SIM PLC จำลองในไฟล์" แล้วทำต่อหน้าถัดไป</div>
-
----
-
-## กิจกรรม 1 (2/2) ดูปั๊มตัดสินใจเอง
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s06-tank-sim.webp" alt="จอ modbus-tank-pump ในโหมด SIM: ป้าย SIM PLC จำลองในไฟล์ แถวคำสั่งปั๊มเปิด ปุ่มลบและบวก แถวอัตราไหล 0.0 L/min"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a> ในโหมด SIM ขณะน้ำ 60.7 % ปั๊มหยุด ทั้งที่คำสั่งปั๊มยังเปิด · เลขในภาพตรงกับขั้นทางขวา</div>
-</div>
-<div>
-<ol class="steps" style="counter-reset:st 1">
-<li><span>แถว <b>คำสั่งปั๊ม</b> ต้องขึ้น <b>เปิด</b> (ค่าเริ่มต้น) · ถ้าขึ้น ปิด แตะปุ่ม <b>ปั๊ม เปิด / ปิด</b> หนึ่งครั้ง</span></li>
-<li><span>3.1 แตะ <b>-</b> จนระดับที่ตั้งต่ำกว่าระดับน้ำ ดูปั๊มหยุด<br>3.2 แตะ <b>+</b> จนระดับที่ตั้งสูงกว่าระดับน้ำ 5 % ขึ้นไป แล้วรอ</span></li>
-<li><span>ดูแถว <b>อัตราไหล</b> (40.0 L/min = เดิน · 0.0 = หยุด) จดว่าปั๊มเดินและหยุดเมื่อไร ทั้งที่คำสั่งปั๊มยังเปิด<br><small>ถ้าบอร์ดพร้อม โค้ชทำซ้ำบน reTerminal ให้ดู</small></span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> แถวอัตราไหลเปลี่ยนเป็น 0.0 ขณะแถวคำสั่งปั๊มยังขึ้น เปิด · <b>ผ่านเมื่อ</b> อธิบายได้ว่า "Coil 1 คือการอนุญาตให้ปั๊มเดิน ไม่ใช่คำสั่งให้เดินตลอด"</div>
-</div>
-</div>
-
-<div class="tip">① ดู <code>sim_step()</code> บรรทัด <code>if not c[1] or level &gt;= sp:</code> ② ปั๊มเดินใหม่เมื่อน้ำต่ำกว่า <code>sp - 2</code> ③ ถามเพื่อนว่าเห็นเหมือนกันไหม ④ แตะ + แล้วปั๊มยังไม่เดิน: แตะต่อจนระดับที่ตั้งสูงกว่าระดับน้ำ 5 % ขึ้นไป</div>
-
----
-
-## หัวใจของโค้ด กิจกรรม 1–2: อ่านและเขียนตามชื่อ ไม่ใช่ตามเลข
-
 <div class="cols">
-<div>
-
-```python
-# modbus-tank-pump
-# ชื่อ: (ตาราง, address, จำนวน, scale, หน่วย)
-REGISTERS = {
-    "pump":     ("coil", 1, 1, None, ""),      # ①
-    "high":     ("discrete", 2, 1, None, ""),
-    "low":      ("discrete", 3, 1, None, ""),
-    "level_sp": ("holding", 1, 1, 0.1, "%"),   # ②
-    "level":    ("input", 3, 1, 0.1, "%"),
-    "flow":     ("input", 4, 1, 0.1, "L/min"),
-}
-LEVEL_STEP = 5           # แตะ - + ครั้งละ 5%
-```
-
-```python
-def write(name, value):
-    table, addr, n, scale, unit = REGISTERS[name]
-    ...
-        value = int(round(value / scale))     # ③ 75 -> 750
-```
-
-</div>
-<div class="c40">
-<div class="anim-in">
-<p>① Coil 1 คือการอนุญาตให้ปั๊มเดิน ตรงกับฟาร์มผักของ Scene</p>
-<p>② Holding 1 คนละช่องกับ Coil 1 เพราะคนละตาราง</p>
-<p>③ แปลงหน่วยที่บอร์ด เพราะ PLC เก็บแต่จำนวนเต็ม</p>
-</div>
-<div class="shot"><img src="img/guide/fnd_modbus_th.svg" alt="คำขอหนึ่งครั้ง คำตอบหนึ่งครั้ง Unit 1 FC4 ที่อยู่ 3 ได้ 599" style="max-height:200px;background:#fff"></div>
-<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 4 · ภาพที่ 11</div>
-</div>
-</div>
-
----
-
-## กิจกรรม 2 อ่านตารางรีจิสเตอร์สี่ชนิดให้ออก
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s06-act2-tank.webp" alt="จอสถานีสูบน้ำ ปุ่มลบและบวกของระดับที่ตั้ง" style="max-height:215px"></div>
-<div class="shot"><img src="img/course/s06-act2-face.webp" alt="จอมอเตอร์สายพาน M-101 ป้าย SIM ช่องกระแส A" style="max-height:215px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a> (บน ขั้น 3) · <a href="https://ide.bentoedge.com/?example=modbus-motor-faceplate" target="_blank">modbus-motor-faceplate</a> (ล่าง ขั้น 4)</div>
+<div class="c45">
+<div class="shot"><img src="img/ex/aiot-s04-13-confirm-before-acting.webp" alt="จอ สั่งของจริง ต้องยืนยันก่อน ปุ่มเปิดพัดลมและปิดพัดลมแยกกัน กล่องยืนยันบอกว่าพัดลมจะเริ่มหมุนทันที ปุ่มตกลง" style="max-height:190px"></div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank">aiot-s04-13-confirm-before-acting</a> บน PSoC Edge Eval Kit</div>
 </div>
 <div>
-<ol class="steps">
-<li><span>กรอกตารางในใบงานจาก <code>REGISTERS</code>: ชนิด · address · อ่าน/เขียนด้วย FC อะไร · scale</span></li>
-<li><span>เดาก่อนรัน: ระดับตั้ง 75 % ส่งไป PLC เป็นค่าดิบเท่าไร</span></li>
-<li><span>3.1 กลับไปที่ไฟล์ modbus-tank-pump ในตัวแก้โค้ด (ถ้าปิดไปแล้ว เปิดใหม่และกด <b>Open in Python</b>)<br>3.2 บรรทัด 69 <code>LEVEL_STEP = 5</code> แก้เป็น <code>10</code><br>3.3 กด <b>▶ Run on Emulator</b> อีกครั้ง<br>3.4 แตะ <b>+</b> และ <b>-</b> บนจอ Emulator ดูว่าขยับทีละ 10 %<br><small>โค้ชทำซ้ำบน reTerminal ด้วย Program to Device ถ้าบอร์ดพร้อม</small></span></li>
-<li><span>4.1 เปิด <a href="https://ide.bentoedge.com/?example=modbus-motor-faceplate" target="_blank"><code>modbus-motor-faceplate</code></a> กด <b>Open in Python</b> (ตัวอย่างนี้ไม่มีบน Eva Kit อ่านใน Emulator เท่านั้น)<br>4.2 กด <b>▶ Run on Emulator</b><br>4.3 ใน <code>REGISTERS</code> หาว่า <code>current</code> อยู่ตารางไหน<br>4.4 ตอบว่าค่าดิบ 74 คือกี่แอมแปร์</span></li>
+<div class="think" style="margin:0"><b>ทาย:</b> ถ้ากล่องเขียนแค่ "ยืนยันไหม" คนหน้าเครื่องจะหยุดคิดก่อนกดไหม</div>
+<ol class="steps" style="font-size:.74em;margin:.2em 0">
+<li>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a> (บอร์ด PSoC Edge Eval Kit) กด <b>▶ Run on Emulator</b> คลิก <b>เปิดพัดลม</b> อ่านกล่องขวา แล้วคลิก <b>ตกลง</b></li>
+<li>แก้ 1 จุด: บรรทัด 75 เปลี่ยนเป็น <code>mb.text("ยืนยันไหม")</code> รันใหม่ แล้วเทียบกับของเดิม</li>
 </ol>
-<div class="see"><b>ควรเห็น</b> แตะ + − แล้วระดับตั้งขยับทีละ 10 % · <b>ผ่านเมื่อ</b> ตารางถูก (โค้ชสุ่มตรวจ 3 แถว) และตอบได้ว่า 74 คือ 7.4 A เพราะเก็บเป็นสิบเท่า</div>
+<div class="no" style="margin:.2em 0">กล่องยืนยันใช้ <code>ui.ButtonMatrix</code> กับ <code>ui.MsgBox</code> ซึ่งมีในโมดูล <code>ui</code> บน Eva Kit โมดูล <code>ui</code> แค่ฝากคำสั่งเข้าคิว งานวาดจอเป็นงานเดียวที่แตะ LVGL (คาบ 4) แผงมอเตอร์ <code>modbus-motor-faceplate</code> อ่านกลับจาก PLC ทุก 0.5 วินาทีแล้ว (ขั้น 2) แต่แตะ เดิน แล้วเขียนทันที ยังไม่มีขั้น 1</div>
 </div>
 </div>
 
-<div class="tip">① Coil สวิตช์ · Discrete ไฟแสดง · Input หน้าปัด · Holding ปุ่มหมุน ② อ่าน FC1 FC2 FC4 FC3 · เขียน Coil FC5 · Holding FC6 ③ ดูหน้า "รีจิสเตอร์สี่ชนิด" ④ แตะ + - แล้วไม่ขยับทีละ 10: ยังไม่ได้กด Run on Emulator ใหม่หลังแก้บรรทัด 69</div>
+---
+
+## จอแย่ vs จอดี: ช่างหน้าเครื่องต้องรู้เลขรีจิสเตอร์ไหม
+
+<div class="duo">
+<figure><img src="img/steps/s07/s07-pvg-poor.webp" alt="จอ modbus-register-browser บน Emulator ตารางรีจิสเตอร์ดิบ ชื่อ ตาราง ที่อยู่ ค่าดิบ ค่าที่แปลงแล้ว" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอแย่</b> <code>modbus-register-browser</code> ตารางรีจิสเตอร์ดิบ คนอ่านต้องรู้ว่า <code>in 1</code> คือกระแสมอเตอร์ และต้องรู้เองว่าค่าไหนผิดปกติ ใช้ดีตอนช่างต่อระบบ ไม่ใช่ตอนคุมเครื่อง</figcaption></figure>
+<figure><img src="img/steps/s07/s07-pvg-good.webp" alt="จอ modbus-motor-faceplate บน Emulator แผงหน้าเครื่องมอเตอร์สายพาน ภาพเครื่อง หน้าปัดความเร็ว ค่าตั้ง กระแส อุณหภูมิ ปุ่มเดิน หยุด รีเซ็ต" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอดี</b> <code>modbus-motor-faceplate</code> แผงหน้าเครื่องของมอเตอร์ตัวเดียว ชื่อเครื่อง หน้าปัดความเร็ว ค่าตั้ง กระแส อุณหภูมิ ปุ่มเดิน หยุด รีเซ็ต แยกกันคนละปุ่ม ข้อมูลชุดเดียวกับจอซ้าย ถ้าเพิ่มกล่องยืนยันจากหน้าก่อน จะครบทั้งสองขั้น</figcaption></figure>
+</div>
+
+<div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b> คุยกับเพื่อนข้างตัว 1 นาที แล้วตอบเป็นประโยคเดียว</div>
+
+<div class="goal"><b>ลูกค้าจ่ายเพื่อ:</b> ช่างหน้างานสั่งได้โดยไม่ต้องรู้เลขรีจิสเตอร์ และไม่สั่งพลาด</div>
+
+<div class="credit">ภาพจาก BENTO Emulator ทั้งสองจอเป็น reTerminal อ่าน PLC จำลองชุดเดียวกัน ต่างกันแค่วิธีแสดง</div>
 
 ---
 
-## ได้ PLC และ broker จากไหน (ก่อนเรียน BENTO Scene คาบ 9)
+## เพิ่มเติม A: ต่อ Scene เปิด Modbus ให้ reTerminal
 
-| ของ | ที่ได้มา | ข้อควรรู้ |
-|---|---|---|
-| PLC | **จำลองในไฟล์** (`SCENE_IP` ว่าง) | จอขึ้น "SIM PLC จำลองในไฟล์" ตารางเหมือน Scene |
-| PLC | **จำลองของ Emulator** (ใส่ `SCENE_IP` แล้ว Run on Emulator) | คนละโรงงานกับ Scene จอบอกว่า "ค่าไม่ตรงชุด" |
-| PLC | **BENTO Scene** (พอร์ต Modbus TCP ดูจากแผงต่อบอร์ด) | Scene ที่เพิ่งติดตั้งปิดเซิร์ฟเวอร์ Modbus ไว้ เปิดตามหน้าถัดไป ขั้น 1–5 |
-| broker | **broker.bentoedge.com** : 8886 (Eva Kit, TLS) | ต้องมีบัญชีจาก /me · topic `bento/<ชื่อผู้ใช้>/...` ของเราเท่านั้น |
-| broker | **broker.bentoedge.com** : 1884 (reTerminal) | ไม่เข้ารหัส (reTerminal ไม่มี TLS) ใช้เฉพาะรหัสห้องเรียน ห้ามใช้รหัสส่วนตัว |
-| broker | **Scene** (พอร์ต MQTT ดูจากแผงต่อบอร์ด) | คาบ 9 เป็นต้นไป วงแลนปิดของห้อง |
-| ไม่มี | `BROKER = ""` | SIM ใช้ค่าจำลอง ไม่ต่อใคร |
-| แชร์กับเพื่อน | ส่งเข้า `class/<รหัสรุ่น>/<ชื่อผู้ใช้>/...` | เพื่อนฟังที่ `class/<รหัสรุ่น>/#` |
+<p style="font-size:.62em;margin:0 0 .2em"><b>ถ้ามีบอร์ด โค้ชทำให้ดู</b> ไม่มีบอร์ด: ทำหน้า "ลองเล่น: ดูค่าดิบเทียบค่าที่แปลงแล้ว (1/2) เปิดและรัน" ใน Emulator แทน PLC มีสามที่: <b>จำลองในไฟล์</b> (<code>SCENE_IP</code> ว่าง จอขึ้น SIM) <b>จำลองของ Emulator</b> (ใส่ 127.0.0.1 คนละโรงงานกับ Scene) และ <b>BENTO Scene</b> (หน้านี้ Scene ที่เพิ่งติดตั้งปิดเซิร์ฟเวอร์ Modbus ไว้)</p>
 
----
+<div class="shot"><img src="img/course/s06-modbus-access.webp" alt="ซ้าย หน้าตั้งค่า การเข้าถึง Modbus ช่องระบบ สวิตช์เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ ช่องเพิ่มที่อยู่และปุ่มเพิ่ม ขวา หน้าต่างยืนยันว่าเป็นเจ้าของ และรายการเครื่องที่เชื่อมต่อได้ที่มีปุ่มลบ" style="max-height:130px"></div>
 
-## เพิ่มเติม A: เปิดเซิร์ฟเวอร์ Modbus ใน Scene ให้ reTerminal
-
-<div class="shot"><img src="img/course/s06-modbus-access.webp" alt="ซ้าย หน้าตั้งค่า การเข้าถึง Modbus ช่องระบบเลือกสายการผลิตบรรจุขวด PET สวิตช์เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ ช่องเพิ่มที่อยู่และปุ่มเพิ่ม ขวา หน้าต่างยืนยันว่าเป็นเจ้าของ ช่องรหัสลับของเจ้าของ ปุ่มยืนยัน และรายการเครื่องที่เชื่อมต่อได้ที่มีปุ่มลบ" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 สายการผลิตบรรจุขวด PET ที่แชร์แล้ว · ซ้าย: ก่อนเปิด · ขวา: หลังกด เพิ่ม และหลังกด ยืนยัน · IP ในภาพถูกปิดไว้ · เลขในภาพตรงกับขั้นด้านล่าง</div>
-
-<p style="font-size:.7em;margin:.35em 0 .2em"><b>โค้ชทำให้ดู</b> (ใช้ reTerminal จริง) ถ้าไม่พร้อม ดูภาพข้างบนแล้วทำ "ลองเล่น (1/2)" ใน Emulator แทน · Scene ต้องแชร์แล้ว (<b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> › <b>ใครเชื่อมต่อได้</b> ขึ้น <b>ทุกเครื่องในเครือข่าย</b>) · เปิด <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> › เลื่อนลงถึง <b>การเข้าถึง Modbus</b></p>
-<div class="play" style="grid-template-columns:1fr 1fr;gap:18px">
-<ol class="steps">
-<li><span>ช่อง <b>ระบบ</b> เลือกระบบที่จะให้อ่าน (ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่ ต้องเลือกเอง)</span></li>
+<div class="play" style="grid-template-columns:1fr 1.15fr;gap:16px">
+<div class="duo" style="gap:8px">
+<figure><img src="img/guide/w8_modbus_access.webp" alt="BENTO Scene หน้าต่างตั้งค่า การเชื่อมต่อ ความปลอดภัย หัวข้อการเข้าถึง Modbus" style="max-height:130px"><figcaption>ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย</figcaption></figure>
+<figure><img src="img/guide/w9_modbus_refused.webp" alt="BENTO Scene แผงต่อบอร์ด กล่อง Scene ปิดการเชื่อมต่อ Modbus จาก ปุ่มอนุญาตที่อยู่นี้ และช่อง Modbus TCP" style="max-height:130px"><figcaption>แผงต่อบอร์ดบอก IP ที่ถูกปิด (ขั้น 6)</figcaption></figure>
+</div>
+<div>
+<ol class="steps" style="font-size:.58em;margin:0">
+<li><span>Scene ต้องแชร์แล้ว แล้วเปิด <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> › <b>การเข้าถึง Modbus</b> ช่อง <b>ระบบ</b> เลือกระบบที่จะให้อ่าน (ไม่เปลี่ยนตามระบบที่เปิดอยู่)</span></li>
 <li><span>เปิดสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b></span></li>
-<li><span>3.1 ช่อง <b>เพิ่มที่อยู่</b> พิมพ์ IP ของ reTerminal<br>3.2 กด <b>เพิ่ม</b></span></li>
-</ol>
-<ol class="steps" style="counter-reset:st 3">
-<li><span>4.1 หน้าต่าง <b>ยืนยันว่าเป็นเจ้าของ</b> พิมพ์ <b>รหัสลับของเจ้าของ</b> (ที่ตั้งตอนแชร์ Scene)<br>4.2 กด <b>ยืนยัน</b></span></li>
-<li><span>5.1 หน้าเลื่อนไปล่างสุดเอง เลื่อนกลับขึ้นมาดู <b>เครื่องที่เชื่อมต่อได้</b> ต้องขึ้น IP นั้นพร้อมปุ่ม <b>ลบ</b><br>5.2 กด ✕ ปิดหน้าตั้งค่า</span></li>
+<li><span>ช่อง <b>เพิ่มที่อยู่</b> พิมพ์ IP ของ reTerminal แล้วกด <b>เพิ่ม</b></span></li>
+<li><span>หน้าต่าง <b>ยืนยันว่าเป็นเจ้าของ</b> พิมพ์ <b>รหัสลับของเจ้าของ</b> แล้วกด <b>ยืนยัน</b></span></li>
+<li><span>เลื่อนขึ้นดู <b>เครื่องที่เชื่อมต่อได้</b> ต้องมี IP นั้นพร้อมปุ่ม <b>ลบ</b> แล้วกด ✕</span></li>
+<li><span>ไม่รู้ IP: ลง <code>modbus-register-browser</code> ที่ reTerminal ก่อน (บรรทัด 1 <code>SCENE_IP</code> = IP ของ Scene บรรทัด 5 <code>PLC_PORT</code> = เลข <b>Modbus TCP</b> บนแผงต่อบอร์ด) แผงต่อบอร์ดจะขึ้น "Scene ปิดการเชื่อมต่อ Modbus จาก" กด <b>อนุญาตที่อยู่นี้</b> แล้วทำต่อขั้น 3</span></li>
 </ol>
 </div>
+</div>
 
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีข้อความ "Scene ปิดการเชื่อมต่อ" แปลว่ายังไม่เปิดสวิตช์ในขั้น 2 หรือ <code>PLC_PORT</code> ไม่ตรงกับแผงต่อบอร์ด (ไม่ใช่ 502) งานคาบนี้อ่านอย่างเดียว จึงไม่ต้องตั้ง <b>ช่วงรีจิสเตอร์ที่เขียนได้</b></div>
 
-
----
-
-## เพิ่มเติม A: ให้ Scene บอก IP ของ reTerminal
-
-<ol class="steps">
-<li><span>1.1 <b>โค้ชทำให้ดู:</b> เปิด <code>modbus-register-browser</code> ที่ reTerminal<br>1.2 บรรทัด 1 ใส่ <code>SCENE_IP</code> เป็น IP ของโน้ตบุ๊กที่เปิด Scene<br>1.3 บรรทัด 5 ใส่ <code>PLC_PORT</code> เป็นเลข <b>Modbus TCP</b> บนแผงต่อบอร์ด<br>1.4 กด <b>Program to Device</b> ลง reTerminal</span></li>
-<li><span>2.1 ที่ Scene ดูด้านบนของแผงต่อบอร์ด ขึ้นข้อความ "Scene ปิดการเชื่อมต่อ Modbus จาก" ตามด้วย IP ของ reTerminal<br>2.2 กดปุ่ม <b>อนุญาตที่อยู่นี้</b> ช่อง <b>เพิ่มที่อยู่</b> จะมี IP ใส่ไว้ให้<br>2.3 ทำต่อจากขั้น 3 ของหน้าก่อน (กด <b>เพิ่ม</b> ยืนยันรหัสลับของเจ้าของ)</span></li>
-</ol>
-
-<div class="see"><b>ควรเห็น</b> <b>เครื่องที่เชื่อมต่อได้</b> มี IP ของ reTerminal พร้อมปุ่ม <b>ลบ</b> แล้ว reTerminal อ่านค่า PLC ได้ ถ้าไม่มีข้อความ "Scene ปิดการเชื่อมต่อ" แปลว่ายังไม่ได้เปิดสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b> หรือ <code>PLC_PORT</code> ไม่ตรงกับแผงต่อบอร์ด</div>
-
-<div class="no">ถ้าไม่มี reTerminal: ทำ "ลองเล่น (1/2)" ใน Emulator ใส่ <code>SCENE_IP = "127.0.0.1"</code> จะอ่าน PLC จำลองของ Emulator แทน</div>
-
-<div class="tip">เครื่องอื่นในเครือข่ายอ่านได้อย่างเดียวจนกว่าเจ้าของจะกำหนดช่วงรีจิสเตอร์ที่เขียนได้ (<b>ช่วงรีจิสเตอร์ที่เขียนได้</b> ในหน้า <b>การเข้าถึง Modbus</b>) งานในคาบนี้อ่านอย่างเดียวจึงไม่ต้องตั้ง</div>
-
----
-
-<!-- _class: brk -->
-
-# พัก 10 นาที
-
-กลับมาแล้วต่อกิจกรรม 3: สายแรกจาก Eva Kit ถึง reTerminal
+<div class="credit">ภาพจาก BENTO Scene 0.6.7 สายการผลิตบรรจุขวด PET และฟาร์มผัก IP ในภาพถูกปิดไว้ เลขในภาพบนตรงกับขั้น 1 ถึง 5</div>
 
 ---
 
 <!-- _class: sec -->
 
-<div class="when">1:45 – 2:20 · ลงมือ กิจกรรม 3 → 4 (Eva → reTerminal)</div>
+<div class="when">1:20 พัก 10 นาที แล้ว 1:30 – 2:15 ลงมือ กิจกรรม 3 → 4</div>
 
-# สายแรก: Eva Kit → broker → reTerminal
+# พัก 10 นาที แล้วต่อสายแรก: Eva Kit → broker → reTerminal
 
-<div class="lead">ตั้ง DESK เลขเดียวกันทั้งสองไฟล์ แล้วค่าจริงจากโต๊ะเราจะขึ้นจอหน้างานของเรา · ฝั่ง Eva ใช้บอร์ดจริงหรือ Emulator · ฝั่ง reTerminal เราลองใน Emulator โค้ชสาธิตบนบอร์ดจริง</div>
+<div class="lead">ตั้ง DESK เลขเดียวกันทั้งสองไฟล์ แล้วค่าจากโต๊ะเราจะขึ้นจอหน้างานของเรา ทั้งสองฝั่งรันใน Emulator ได้ ถ้ามีบอร์ด Eva ลงบอร์ดจริง ฝั่ง reTerminal โค้ชสาธิตบนบอร์ดจริง</div>
 
-<div class="flow"><b>ไฟล์ Eva<br>ตั้ง DESK</b><i>→</i><b>Program to Device<br>ลง Eva Kit</b><i>→</i><b>ไฟล์ reTerminal<br>DESK เดียวกัน</b><i>→</i><b>Run on Emulator<br>แท็บ reTerminal</b><i>→</i><b>หมุนลูกบิด<br>ดู LIVE</b></div>
+<div class="flow"><b>แท็บ 1<br>Eva ตั้ง DESK</b><i>→</i><b>Run on Emulator<br>ใส่บัญชี</b><i>→</i><b>แท็บ 2<br>reTerminal DESK เดียวกัน</b><i>→</i><b>Run on Emulator<br>ใส่บัญชี</b><i>→</i><b>หมุนลูกบิด<br>ดู LIVE</b></div>
 
-<div class="budget"><span>Eva <b>TLS 8886</b></span><span>reTerminal <b>bento-esi-ret-07</b> · <b>1884</b></span><span>topic <b>bento/&lt;ชื่อผู้ใช้&gt;/eva-07/field</b> · <b>/ack</b></span></div>
+<div class="budget"><span>Eva <b>TLS 8886</b></span><span>reTerminal <b>bento-esi-ret-07</b> พอร์ต <b>1884</b></span><span>topic <b>bento/&lt;ชื่อผู้ใช้&gt;/eva-07/field</b> และ <b>/ack</b></span></div>
 
 ---
 
@@ -629,48 +598,55 @@ def write(name, value):
 <div class="play">
 <div>
 <figure><img src="img/course/s06-eva-live.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม eva-00 ป้าย LIVE"><figcaption>ฝั่ง Eva: <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a></figcaption></figure>
-<div class="credit">ภาพจาก BENTO Emulator ที่รันด้วย <code>DESK = "07"</code> เลขในภาพตรงกับขั้นทางขวา ไฟล์อยู่ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/tree/main/sessions/s07-modbus-link/examples" target="_blank">sessions/s07-modbus-link/examples/</a></div>
+<div class="credit">ภาพจาก BENTO Emulator เลขในภาพตรงกับขั้นทางขวา ไฟล์อยู่ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/tree/main/sessions/s07-modbus-link/examples" target="_blank">sessions/s07-modbus-link/examples/</a></div>
 </div>
 <div>
-<p style="font-size:.72em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> มีชื่อผู้ใช้จาก /me กับรหัสผ่านบนบัตร และ Eva ต่อ Wi-Fi ที่ออกอินเทอร์เน็ตได้แล้ว (แตะการ์ด <b>Wi-Fi Setting</b> บนจอ Eva)</p>
+<div class="think" style="margin-top:0"><b>ทาย:</b> ถ้าสองไฟล์ตั้ง DESK ไม่ตรงกัน จอ reTerminal จะเห็นอะไร</div>
 <ol class="steps">
-<li><span>1.1 กด <b>Welcome</b> เลือก <b>PSoC Edge Eval Kit</b> แล้วกด ✕<br>1.2 เสียบสาย USB กด <b>Connect</b> เลือก <b>KitProg3</b><br>1.3 เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b><br>1.4 คลิกในตัวแก้ไขของ IDE กด Ctrl+A แล้ว Ctrl+V (Mac: ⌘A ⌘V) วางทับทั้งไฟล์ ต้องได้ครบ 288 บรรทัด<br>1.5 บรรทัด 37 <code>DESK</code> แก้ 00 เป็นเลขโต๊ะ<br>1.6 กด <b>Program to Device</b><br>1.7 จอ Eva ขึ้นฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> พิมพ์ชื่อผู้ใช้กับรหัสผ่าน แล้วแตะ <b>เชื่อมต่อ</b><br>1.8 ดูมุมขวาบนจอ Eva ต้องเป็น <b>LIVE</b></span></li>
+<li><span>1.1 <b>Welcome</b> › <b>PSoC Edge Eval Kit</b> › ✕<br>1.2 วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> ทับทั้งไฟล์ (<b>Copy raw file</b> แล้ว Ctrl+A, Ctrl+V) ต้องได้ 288 บรรทัด<br>1.3 บรรทัด 37 <code>DESK</code> แก้ 00 เป็นเลขโต๊ะ<br>1.4 <b>▶ Run on Emulator</b> พิมพ์ชื่อผู้ใช้จาก /me กับรหัสบนบัตรในฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> แล้วแตะ <b>เชื่อมต่อ</b><br>1.5 ดูมุมขวาบนต้องเป็น <b>LIVE</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอ Eva ป้าย <b>LIVE</b> มุมขวาบน ถ้าขึ้น LOST แปลว่ายังต่อ broker ไม่ได้ (ลองใหม่เองทุก 10 วินาที) ให้อ่านบรรทัดล่างของจอ</div>
-
-<div class="no">ไม่มีบอร์ด Eva: ทำ 1.1 แล้ว 1.3–1.5 ในแท็บ IDE แล้วกด <b>▶ Run on Emulator</b> แทน 1.6 พิมพ์ชื่อผู้ใช้กับรหัสผ่านในฟอร์มบนจอ Emulator</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น LOST แปลว่ายังต่อ broker ไม่ได้ อ่านบรรทัดล่างของจอ ถ้าเป็น "รหัสผิด รันใหม่" ตรวจชื่อผู้ใช้ (พิมพ์เล็ก) กับรหัสที่ /me แล้วรันใหม่ ไฟล์ไม่ครบ 288 บรรทัด วางใหม่โดยกด Ctrl+A ก่อน</div>
+<div class="tip"><b>ถ้ามีบอร์ด</b> Eva ต่อ Wi-Fi ที่ออกอินเทอร์เน็ตได้ก่อน (แตะการ์ด <b>Wi-Fi Setting</b> บนจอ Eva) เสียบ USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> แทน Run on Emulator ใส่บัญชีในฟอร์มบนจอ Eva</div>
 </div>
 </div>
-
-<div class="tip">① "ยังไม่ต่อ Wi-Fi": แตะการ์ด Wi-Fi Setting บนจอ Eva ② "รหัสผิด รันใหม่": ตรวจชื่อผู้ใช้กับรหัสที่ /me แล้วกด Program to Device ใหม่ ③ ไฟล์ Eva ได้ไม่ครบ 288 บรรทัด: วางโดยไม่กด Ctrl+A ก่อน กลับไปวางใหม่</div>
 
 ---
 
 ## กิจกรรม 3 (2/4) เลือกบอร์ดและวางไฟล์ฝั่ง reTerminal
 
-<p style="font-size:.78em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> Eva ขึ้น <b>LIVE</b> แล้ว (หรือรันใน Emulator) · ขั้นนี้ทำในแท็บ IDE ที่สอง (เปิด <code>ide.bentoedge.com</code> อีกแท็บ) ไม่ต้องมี reTerminal · โค้ชทำซ้ำบน reTerminal จริงให้ดู</p>
-
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s07/s07-p25-gap.webp" alt="แท็บ IDE ที่สอง หน้าต่างเลือกบอร์ด ช่อง Search boards พิมพ์ reTerminal การ์ด BENTO RPi reTerminal และตัวแก้ไขที่วาง reterminal_panel.py บรรทัด 30 DESK" style="max-height:340px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<p style="font-size:.72em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> Eva ขึ้น <b>LIVE</b> แล้ว เปิด <code>ide.bentoedge.com</code> อีกแท็บ ขั้นนี้ไม่ต้องมี reTerminal</p>
 <ol class="steps" style="counter-reset:st 1">
-<li><span>2.1 กด <b>Welcome</b> พิมพ์ reTerminal ในช่อง <b>Search boards...</b> คลิก <b>BENTO RPi (reTerminal)</b> แล้วกด ✕<br>2.2 เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b><br>2.3 คลิกในตัวแก้ไขของ IDE กด Ctrl+A แล้ว Ctrl+V (Mac: ⌘A ⌘V) วางทับทั้งไฟล์<br>2.4 บรรทัด 30 <code>DESK</code> แก้เป็น<b>เลขเดียวกับ Eva</b></span></li>
+<li><span>2.1 <b>Welcome</b> พิมพ์ reTerminal ในช่อง <b>Search boards...</b> คลิก <b>BENTO RPi (reTerminal)</b> › ✕<br>2.2 วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> ทับทั้งไฟล์ (Ctrl+A, Ctrl+V)<br>2.3 บรรทัด 30 <code>DESK</code> แก้เป็น<b>เลขเดียวกับ Eva</b></span></li>
 </ol>
-
-<div class="see"><b>ควรเห็น</b> ตัวแก้ไขแสดงไฟล์ <code>reterminal_panel.py</code> บรรทัด 30 เป็นเลขโต๊ะของเรา หน้าถัดไปกด Run on Emulator แล้วใส่บัญชี</div>
-
-<div class="tip">วางโดยไม่กด Ctrl+A ก่อน โค้ดเก่าจะค้างปนอยู่ในไฟล์ <code>DESK</code> ของสองไฟล์ต้องเป็นเลขเดียวกัน ไม่งั้น reTerminal ไม่เห็นค่าจาก Eva</div>
+<div class="see"><b>ควรเห็น</b> ตัวแก้ไขแสดง <code>reterminal_panel.py</code> บรรทัด 30 เป็นเลขโต๊ะของเรา แถบล่างของ IDE ขึ้น BENTO RPi (reTerminal)</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> วางโดยไม่กด Ctrl+A ก่อน โค้ดเก่าจะค้างปนอยู่ ไม่เห็นการ์ด BENTO RPi (reTerminal) เพราะอยู่ท้ายแถว พิมพ์ reTerminal ในช่องค้นหา</div>
+</div>
+</div>
 
 ---
 
 ## กิจกรรม 3 (3/4) รันฝั่ง reTerminal แล้วใส่บัญชี
 
-<p style="font-size:.78em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> ใช้ชื่อผู้ใช้จาก /me และรหัสผ่านบนบัตรชุดเดียวกับที่ใส่ใน Eva</p>
-
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s07/s07-p26-gap.webp" alt="BENTO Emulator แท็บ reTerminal ฟอร์มบัญชีโบรกเกอร์ห้องเรียน ช่องชื่อผู้ใช้ ช่องรหัสผ่าน ปุ่มเชื่อมต่อ และป้าย LIVE หลังต่อติด" style="max-height:340px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ชื่อผู้ใช้และรหัสผ่านในภาพถูกปิดด้วยกล่องทึบ เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
 <ol class="steps" style="counter-reset:st 1">
-<li><span>2.5 กด <b>▶ Run on Emulator</b><br>2.6 ในฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> บนจอ พิมพ์ชื่อผู้ใช้กับรหัสผ่านชุดเดียวกับ Eva แล้วแตะ <b>เชื่อมต่อ</b><br>2.7 ดูป้าย <b>LIVE</b> บนจอ Emulator<br>2.8 <b>โค้ชสาธิต:</b> บน reTerminal จริงแป้นพิมพ์พิมพ์ตัวเลขและแถว q-p, a-l ไม่ได้ จึงใส่บรรทัด 40 <code>CLASS_USER</code> กับบรรทัด 41 <code>CLASS_PASSWORD</code> ในไฟล์ แล้วกด <b>Program to Device</b> ถ้าบอร์ดไม่พร้อม ดูภาพหน้าถัดไป</span></li>
+<li><span>2.4 กด <b>▶ Run on Emulator</b><br>2.5 ฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> พิมพ์ชื่อผู้ใช้กับรหัสชุดเดียวกับ Eva แล้วแตะ <b>เชื่อมต่อ</b><br>2.6 ดูป้าย <b>LIVE</b> บนจอ Emulator</span></li>
 </ol>
-
-<div class="see"><b>ควรเห็น</b> จอ Emulator ป้าย <b>LIVE</b> ถ้าค้างที่ SIM แปลว่ายังต่อ broker ไม่ได้ (ลองใหม่เองทุก 10 วินาที) ถ้าขึ้น "รหัสผิด รันใหม่" ให้ตรวจชื่อผู้ใช้กับรหัสที่ /me แล้ว Run ใหม่</div>
-
-<div class="warn">ฟอร์มบนจอไม่เก็บรหัสลงไฟล์ ใน Emulator ปล่อย <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ว่างไว้ · ไฟล์ที่ใส่รหัสแล้ว (ที่โค้ชใช้กับบอร์ดจริง) ห้าม commit ห้ามแชร์ และลบรหัสออกเมื่อเลิกคลาส</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ค้างที่ SIM แปลว่ายังต่อ broker ไม่ได้ (ลองใหม่เองทุก 10 วินาที) ขึ้น "รหัสผิด รันใหม่" ตรวจชื่อผู้ใช้กับรหัสที่ /me แล้วรันใหม่</div>
+<div class="tip"><b>ถ้ามีบอร์ด</b> แป้นพิมพ์บนจอ reTerminal จริงพิมพ์ตัวเลขและแถว q-p, a-l ไม่ได้ โค้ชจึงใส่บรรทัด 40 <code>CLASS_USER</code> กับบรรทัด 41 <code>CLASS_PASSWORD</code> ในไฟล์ แล้วกด <b>Program to Device</b></div>
+<div class="warn">ฟอร์มบนจอไม่เก็บรหัสลงไฟล์ ใน Emulator ปล่อย <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ว่างไว้ ไฟล์ที่ใส่รหัสแล้วห้าม commit ห้ามแชร์ และลบรหัสออกเมื่อเลิกคลาส</div>
+</div>
+</div>
 
 ---
 
@@ -679,17 +655,16 @@ def write(name, value):
 <div class="play">
 <div>
 <figure><img src="img/course/s06-ret-live.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์ บรรทัดสถานะ รับค่าจาก eva-00 อยู่"><figcaption>ฝั่ง reTerminal: <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a></figcaption></figure>
-<div class="credit">ภาพจาก BENTO Emulator ที่รันด้วย <code>DESK = "07"</code> เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO Emulator เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 2">
-<li><span>3.1 หมุนลูกบิด POTEN บน Eva ดูวงโค้งบนจอ reTerminal (แท็บ Emulator) ขยับตาม<br>3.2 แตะแผ่นสัมผัสบน Eva ดูไฟ "ปุ่มเรียก" ติด<br><small>ไม่มี Eva: ใช้แผงฮาร์ดแวร์จำลองของแท็บ Eva (ปุ่ม <b>HW</b>) หมุน POTEN แทน</small></span></li>
+<li><span>3.1 หมุนลูกบิด POTEN ดูวงโค้งบนจอ reTerminal ขยับตาม<br>3.2 แตะแผ่นสัมผัส ดูไฟ "ปุ่มเรียก" ติด<br><small>ใน Emulator ใช้แผงฮาร์ดแวร์จำลองของแท็บ Eva (ปุ่ม <b>HW</b>)</small></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้น <b>LIVE</b> วงโค้งขยับตามลูกบิดภายในราว 2 วินาที แตะแผ่นสัมผัสแล้วไฟ "ปุ่มเรียก" ติด · <b>ผ่านเมื่อ</b> บอกได้ว่า client id ของสองบอร์ดคืออะไร ทำไมต้องไม่ซ้ำ</div>
+<div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้น <b>LIVE</b> วงโค้งขยับตามลูกบิดภายในราว 2 วินาที <b>ผ่านเมื่อ</b> บอกได้ว่า client id ของสองบอร์ดคืออะไร ทำไมต้องไม่ซ้ำ</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> LIVE แต่ค่าไม่ขยับ <code>DESK</code> หรือบัญชีของสองไฟล์ไม่ตรงกัน สองโปรแกรมผลัดกันหลุด client id ซ้ำ Eva ขึ้น LOST กลับไปหน้า (1/4)</div>
 </div>
 </div>
-
-<div class="tip">① ค่าไม่ขยับ: <code>DESK</code> หรือบัญชีสองไฟล์ไม่ตรงกัน ② client id ซ้ำ สองโปรแกรมของบัญชีเดียวผลัดกันหลุด ③ Eva ขึ้น LOST: กลับไปหน้า (1/4) อ่านบรรทัดล่างของจอ Eva</div>
 
 ---
 
@@ -733,7 +708,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 </div>
 
 <div class="anim-in">
-<p>① Eva ต่อแบบเข้ารหัส (<code>tls</code> เป็นคีย์เวิร์ด) ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป รหัสผ่านใช้รหัสบนบัตร (ไม่มีบัตร ขอใหม่ที่ /me) ไม่เขียนลงไฟล์ · client id ซ้ำ broker เตะตัวเก่าออก · ② ส่งทุก 2 วินาทีแม้ค่านิ่ง ปลายทางจึงรู้ว่ายังอยู่ · ③ เวลาที่จดไว้ใช้ต่อในกิจกรรม 4 เพื่อบอกว่าค่ายังสดไหม</p>
+<p>① Eva ต่อแบบเข้ารหัส (<code>tls</code> เป็นคีย์เวิร์ด) ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป รหัสผ่านใช้รหัสบนบัตร (ไม่มีบัตร ขอใหม่ที่ /me) ไม่เขียนลงไฟล์ client id ซ้ำ broker เตะตัวเก่าออก ② ส่งทุก 2 วินาทีแม้ค่านิ่ง ปลายทางจึงรู้ว่ายังอยู่ ③ เวลาที่จดไว้ใช้ต่อในกิจกรรม 4 เพื่อบอกว่าค่ายังสดไหม</p>
 </div>
 
 ---
@@ -757,71 +732,61 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 <rect x="200" y="244" width="880" height="28" rx="14" fill="#eceff1"/>
 <path d="M786 236 V282" stroke="#c62828" stroke-width="4"/><text x="786" y="302" font-size="16" font-weight="700" fill="#c62828" text-anchor="middle">STALE_MS 6000</text>
 <g transform="translate(200 244)"><g><animateTransform attributeName="transform" type="scale" dur="12s" repeatCount="indefinite" values="1 1;195 1;1 1;860 1;860 1" keyTimes="0;0.1666;0.1667;0.9;1"/><rect x="0" y="0" width="1" height="28" fill="#ffb74d"/></g></g>
-<text x="200" y="336" font-size="17" fill="#37474f"><tspan font-family="monospace">fresh = age &lt; STALE_MS</tspan> · ไม่สด = โชว์ <tspan font-family="monospace">-- %</tspan> ป้าย "ขาด" ไม่ค้างค่าเก่า</text>
+<text x="200" y="336" font-size="17" fill="#37474f"><tspan font-family="monospace">fresh = age &lt; STALE_MS</tspan> ไม่สด = โชว์ <tspan font-family="monospace">-- %</tspan> ป้าย "ขาด" ไม่ค้างค่าเก่า</text>
 </svg>
 </div>
 
 ควรเห็น Eva ส่งค่าทุก 2 วินาที พอถอดสาย อายุของค่าล่าสุดเพิ่มขึ้นเรื่อย ๆ จนเกิน STALE_MS แล้วจอเปลี่ยนเป็น "ข้อมูลขาด"
 
-<div class="credit"><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a> ฟังก์ชัน draw() · หลักเดียวกับ SIM / LIVE / LOST ของคาบ 6</div>
+<div class="credit"><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a> ฟังก์ชัน draw() หลักเดียวกับ SIM / LIVE / LOST ของคาบ 6</div>
 
 ---
 
 ## กิจกรรม 4 ทำให้จอบอกเมื่อข้อมูลขาด + คำรับทราบ
 
-<p style="font-size:.72em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> ใช้คู่ไฟล์จากกิจกรรม 3 ทั้ง Eva และจอ reTerminal (แท็บ Emulator) ต้องขึ้น <b>LIVE</b> อยู่</p>
-
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s06-ret-stale.webp" alt="จอ reTerminal เมื่อ Eva เงียบ ป้ายขาด ข้อมูลขาด ไปดูที่หน้างาน ขีดขีดเปอร์เซ็นต์ ปุ่มรับทราบ" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO Emulator 10 วินาทีหลัง Eva หยุดส่ง · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/course/s06-ret-stale.webp" alt="จอ reTerminal เมื่อ Eva เงียบ ป้ายขาด ข้อมูลขาด ไปดูที่หน้างาน ขีดขีดเปอร์เซ็นต์ ปุ่มรับทราบ" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO Emulator 10 วินาทีหลัง Eva หยุดส่ง เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
+<div class="think" style="margin-top:0"><b>ทาย:</b> Eva เงียบไปกี่วินาที จอถึงจะขึ้น "ขาด"</div>
+<p style="font-size:.72em;margin:0 0 .2em"><b>เป้า</b> ใช้คู่ไฟล์จากกิจกรรม 3 ที่ขึ้น <b>LIVE</b> อยู่ ทำให้จอบอกเมื่อ Eva เงียบ และให้คนหน้างานตอบกลับได้</p>
 <ol class="steps">
-<li><span>1.1 ถอดสาย USB ของ Eva แล้วจับเวลา<br>1.2 รอจนจอ reTerminal ขึ้นป้าย <b>ขาด</b><br>1.3 เสียบสาย USB กลับ รอป้าย <b>LIVE</b><br><small>ไม่มี Eva: ปิดแท็บ Eva Emulator แทนถอดสาย แล้วรันใหม่เมื่อจะให้กลับมา</small></span></li>
-<li><span>2.1 แตะ <b>รับทราบ</b> บนจอ reTerminal (แท็บ Emulator)<br>2.2 ดูจอ Eva</span></li>
-<li><span>3.1 ในไฟล์ reterminal_panel.py บรรทัด 32 <code>STALE_MS = 6000</code> แก้เป็น <code>4000</code><br>3.2 บรรทัด 31 <code>LOW, HIGH = 20, 80</code> แก้เป็นเกณฑ์ของหน้างานเรา</span></li>
-<li><span>4.1 กด <b>▶ Run on Emulator</b> ในแท็บ reTerminal อีกครั้ง<br>4.2 ทำข้อ 1 ซ้ำ ดูว่าป้าย <b>ขาด</b> ขึ้นเร็วขึ้น<br><small>โค้ชสาธิตบน reTerminal จริง (Program to Device) ถ้าบอร์ดพร้อม</small></span></li>
+<li><span>ทำให้ Eva เงียบ (ปิดแท็บ Eva หรือถอด USB) จับเวลาจนป้ายขึ้น <b>ขาด</b> แล้วทำให้กลับมา <b>LIVE</b></span></li>
+<li><span>แตะ <b>รับทราบ</b> แล้วดูว่า Eva เห็นอะไร</span></li>
+<li><span>แก้ <code>STALE_MS</code> และ <code>LOW, HIGH</code> ให้เป็นของหน้างานเรา</span></li>
+<li><span>รันใหม่ ทำข้อ 1 ซ้ำ ดูว่าป้าย <b>ขาด</b> ขึ้นตามเวลาที่ตั้ง</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> Eva เงียบแล้วจอ reTerminal ขึ้น "ข้อมูลขาด ไปดูที่หน้างาน" <code>-- %</code> ป้าย "ขาด" ภายในเวลาที่ตั้ง · แตะรับทราบแล้ว Eva ขึ้น "จอหน้างานรับทราบแล้ว #n" · <b>ผ่านเมื่อ</b> หมุนข้ามเกณฑ์ใหม่แล้วคำบนจอเปลี่ยน</div>
+<div class="see"><b>ผ่านเมื่อ</b> จอขึ้น "ข้อมูลขาด ไปดูที่หน้างาน" <code>-- %</code> ภายในเวลาที่ตั้ง แตะรับทราบแล้ว Eva ขึ้น "จอหน้างานรับทราบแล้ว #n" และหมุนข้ามเกณฑ์ใหม่แล้วคำบนจอเปลี่ยน</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> คำใบ้อยู่ใน <code>draw()</code> บรรทัด <code>fresh = age &lt; STALE_MS</code> และคำรับทราบไปที่ <code>T_ACK</code> ซึ่ง Eva ต้อง subscribe ไว้ใน <code>link()</code></div>
 </div>
 </div>
 
-<div class="tip">① ดู <code>draw()</code> บรรทัด <code>fresh = age &lt; STALE_MS</code> ② คำรับทราบไปที่ <code>T_ACK</code> Eva ต้อง subscribe ไว้ (ดู <code>link()</code>) ③ ดูหน้า "ค่าไม่สด จอต้องบอก"</div>
-
 ---
 
-<!-- _class: sec -->
-
-<div class="when">2:20 – 2:45 · งานรวม (ระดับ 5)</div>
-
-# งานรวม · สายสนามของสายงานฉัน
-
-<div class="lead">เปลี่ยนคู่ไฟล์เริ่มต้นให้เป็นเรื่องของหน้างานตัวเอง และอธิบายได้ทุกทางที่ข้อมูลเดิน</div>
-
-<div class="flow"><b>Eva<br>read_field()</b><i>→</i><b>Eva<br>send() JSON</b><i>→</i><b>broker<br>topic</b><i>→</i><b>reTerminal<br>listen()</b><i>→</i><b>reTerminal<br>draw()</b></div>
-
----
-
-## งานรวม เพิ่มค่าใหม่ 1 ค่า แล้ววาดแผนที่ของข้อมูล
+## งานรวม: สายสนามของสายงานฉัน เพิ่มค่าใหม่ 1 ค่า แล้ววาดแผนที่ของข้อมูล
 
 <div class="cols">
 <div>
 <div class="boss">
 
+**เป้า** เปลี่ยนคู่ไฟล์เริ่มต้นให้เป็นเรื่องของหน้างานตัวเอง และอธิบายได้ทุกทางที่ข้อมูลเดิน (2:15 – 2:45)
+
 1. เลือก 1 คำถามของคนหน้าจอ (DT คาบ 6) ที่ Eva ตอบได้จริง
 2. Eva: เพิ่มค่าใหม่จากเซนเซอร์จริงลง JSON เช่น `slider` จาก `s["capsense"]` หรือ `s["bmi270"]["az"]` (รวม < 255 ไบต์)
 3. reTerminal (รันในแท็บ Emulator): แสดงค่าใหม่ เปลี่ยนหัวจอ คำบนป้าย และเกณฑ์เป็นภาษาของหน้างาน
 4. วาดแผนที่ 1 หน้า: Eva (client id) → topic → broker (ชื่อ:พอร์ต) → topic → reTerminal และทางกลับของคำรับทราบ
-5. สาธิตให้โค้ชดู 2 นาที (ไม่มี Eva: ใช้แผงฮาร์ดแวร์จำลองของแท็บ Eva) โค้ชลงบอร์ด reTerminal จริงให้ดูถ้าพร้อม
+5. สาธิตให้โค้ชดู 2 นาที
 
-**ควรเห็น:** ค่าใหม่ขึ้นบนจอ reTerminal พร้อมป้าย LIVE ขยับตามบอร์ด Eva (หรือแผงจำลอง) · **ผ่านเมื่อ:** ค่าใหม่ขึ้นแบบ LIVE · ใช้คำของหน้างาน · ข้อมูลขาดแล้วจอยังบอก · ชี้บรรทัดที่แก้ได้ทุกจุด · ตอบคำถามเรื่องแผนที่ได้ 1 ข้อ
+**ผ่านเมื่อ:** ค่าใหม่ขึ้นแบบ LIVE ใช้คำของหน้างาน ข้อมูลขาดแล้วจอยังบอก ชี้บรรทัดที่แก้ได้ทุกจุด และตอบคำถามเรื่องแผนที่ได้ 1 ข้อ
 
 </div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> บรรทัด 276 หยุดด้วย ValueError แปลว่าแก้ฝั่ง Eva ไม่ครบ 4 จุด ค่าใหม่ไม่ขึ้นบน reTerminal ป้ายใหม่ต้องสร้างครั้งเดียวในส่วน 4) หน้าจอ แล้วสั่ง <code>.text()</code> ใน <code>draw()</code></div>
 </div>
 <div class="c40">
 <div class="fig">
-<svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="สี่จุดที่ต้องแก้ เพิ่มค่าใน read_field และ send ฝั่ง Eva อ่านด้วย d.get ใน listen และสั่ง text ใน draw ฝั่ง reTerminal">
+<svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:200px" role="img" aria-label="สี่จุดที่ต้องแก้ เพิ่มค่าใน read_field และ send ฝั่ง Eva อ่านด้วย d.get ใน listen และสั่ง text ใน draw ฝั่ง reTerminal">
 <g font-size="17" font-weight="700" text-anchor="middle">
 <rect x="10" y="10" width="190" height="64" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><text x="105" y="38" fill="#1565c0">1 read_field()</text><text x="105" y="62" font-size="14" font-weight="400" fill="#37474f">อ่านค่าใหม่</text>
 <rect x="220" y="10" width="190" height="64" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><text x="315" y="38" fill="#1565c0">2 send()</text><text x="315" y="62" font-size="14" font-weight="400" fill="#37474f">ใส่ลง JSON</text>
@@ -833,7 +798,27 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 <g><animateMotion dur="4s" repeatCount="indefinite" path="M105 74 V100 H315 V74 M315 74 L260 130 L260 194 L315 250 L220 282 L105 282"/><circle r="8" fill="#ef6c00"/></g>
 </svg>
 </div>
-<div class="tip">ฝั่ง Eva แก้ให้ครบ 4 จุด: <code>return</code> บรรทัด 76 · บรรทัด 276 <code>level, call = v</code> · บรรทัด 281 <code>send(level, call)</code> · <code>send()</code> บรรทัด 247–249 · ฝั่ง reTerminal ป้ายใหม่สร้างครั้งเดียวในส่วน 4) หน้าจอ แล้วสั่ง <code>.text()</code> ใน <code>draw()</code></div>
+<div class="shot"><img src="img/steps/s07/s07-p32-gap.webp" alt="จอ reTerminal บน Emulator ป้าย LIVE ค่าใหม่จาก Eva ที่ผู้เรียนเพิ่ม หัวจอและคำบนป้ายเป็นภาษาของหน้างาน" style="max-height:150px"></div>
+<div class="tip">ฝั่ง Eva แก้ให้ครบ 4 จุด: <code>return</code> บรรทัด 76, บรรทัด 276 <code>level, call = v</code>, บรรทัด 281 <code>send(level, call)</code> และ <code>send()</code> บรรทัด 247–249</div>
+</div>
+</div>
+
+---
+
+## ด่านของคาบ: โค้ชติ๊ก 3 ข้อ
+
+<ul class="ticks">
+<li><span><b>ด่าน 0 (10 นาทีแรกของงานลงมือ)</b> จอ <code>modbus-tank-pump</code> บน Emulator ขึ้น "SIM PLC จำลองในไฟล์" และชี้ได้ว่าแถวไหนคือคำสั่งปั๊ม แถวไหนคืออัตราไหล</span></li>
+<li><span><b>กิจกรรม 2</b> ตาราง <code>REGISTERS</code> ถูก 3 แถวที่โค้ชสุ่ม และตอบได้ว่าค่าดิบ 74 ของ <code>current</code> คือ 7.4 A เพราะอะไร</span></li>
+<li><span><b>กิจกรรม 4 และงานรวม</b> ทำให้ Eva เงียบแล้วจอ reTerminal ขึ้น "ขาด" ภายในเวลาที่ตั้ง และชี้บรรทัด <code>fresh = age &lt; STALE_MS</code> ได้</span></li>
+</ul>
+
+<div class="cols">
+<div>
+<div class="goal"><b>แฟ้มหลักฐาน 3 ชิ้น</b><br>1. ภาพจอ reTerminal (Emulator หรือบอร์ด) ที่ขึ้น LIVE และขึ้น ขาด<br>2. บรรทัดที่แก้ เช่น <code>STALE_MS</code> หรือค่าใหม่ใน JSON<br>3. แผนที่การเดินทางของข้อมูล 1 หน้า</div>
+</div>
+<div>
+<div class="coach"><b>ไปต่อ 1 ข้อ</b> โค้ชเขียน 1 บรรทัดในแฟ้มหลักฐาน ว่าคาบหน้าควรลองอะไรเพิ่ม<br><br>ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 </div>
 </div>
 
@@ -842,45 +827,12 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="trio">
-<figure><img src="img/course/s06-regbrowser-plain.webp" alt="จอดูทุก register ของ PLC 8 แถว ค่าดิบและค่าที่แปลงแล้ว"><figcaption><b>เพิ่มเติม A PLC ตัวจริงใน Scene (โค้ชสาธิตกับ reTerminal จริง ถ้าไม่พร้อมใช้ภาพนี้)</b> โค้ชเปิดระบบ สายการผลิตบรรจุขวด PET เปิดเซิร์ฟเวอร์ Modbus ของระบบนั้น และเพิ่ม IP ของ reTerminal (ขั้น 1–5 หน้า "เพิ่มเติม A: เปิดเซิร์ฟเวอร์ Modbus ใน Scene ให้ reTerminal") · โค้ชใส่ IP ในบรรทัด 1 <code>SCENE_IP</code> และเลข Modbus TCP ในบรรทัด 5 <code>PLC_PORT</code> ของ <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> · ควรเห็นครบ 8 แถว "อ่านสำเร็จ" เดินขึ้น · เราใน Emulator ใส่ <code>SCENE_IP = "127.0.0.1"</code> · ผ่านเมื่อบอกได้ว่าทำไมจอนี้อ่านอย่างเดียว</figcaption></figure>
-<figure><img src="img/course/s06-eva-plain.webp" alt="จอ Eva ส่งค่าจริงออกไป ป้าย LIVE"><figcaption><b>เพิ่มเติม B ฝึกที่บ้านใน BENTO Emulator</b> สองแท็บ: PSoC Edge Eval Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> · BENTO RPi (reTerminal) รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> · ใส่บัญชีจาก /me เดียวกันทั้งสองแท็บ · ผ่านเมื่อแท็บ reTerminal ขึ้น LIVE ตามลูกบิด</figcaption></figure>
-<figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ"><figcaption><b>เพิ่มเติม C ภาพรวมสายการผลิต</b> เปิด <a href="https://ide.bentoedge.com/?example=modbus-line-overview" target="_blank"><code>modbus-line-overview</code></a> กด <b>Run on Emulator</b> (ไม่มีบน Eva Kit อ่านใน Emulator เท่านั้น) · ควรเห็นจอภาพรวมสายการผลิต · ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
+<figure><img src="img/course/s06-regbrowser-plain.webp" alt="จอดูทุก register ของ PLC 8 แถว ค่าดิบและค่าที่แปลงแล้ว"><figcaption><b>เพิ่มเติม A PLC ตัวจริงใน Scene (ถ้ามีบอร์ด โค้ชสาธิตกับ reTerminal จริง)</b> โค้ชเปิดระบบ สายการผลิตบรรจุขวด PET แล้วทำขั้น 1–5 หน้า "เพิ่มเติม A: ต่อ Scene เปิด Modbus ให้ reTerminal" ใส่ IP ในบรรทัด 1 <code>SCENE_IP</code> และเลข Modbus TCP ในบรรทัด 5 <code>PLC_PORT</code> ของ <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> ควรเห็นครบ 8 แถว "อ่านสำเร็จ" เดินขึ้น เราใน Emulator ใส่ <code>SCENE_IP = "127.0.0.1"</code> ผ่านเมื่อบอกได้ว่าทำไมจอนี้อ่านอย่างเดียว</figcaption></figure>
+<figure><img src="img/course/s06-eva-plain.webp" alt="จอ Eva ส่งค่าจริงออกไป ป้าย LIVE"><figcaption><b>เพิ่มเติม B ฝึกที่บ้านใน BENTO Emulator</b> สองแท็บ: PSoC Edge Eval Kit รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> และ BENTO RPi (reTerminal) รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> ใส่บัญชีจาก /me เดียวกันทั้งสองแท็บ ผ่านเมื่อแท็บ reTerminal ขึ้น LIVE ตามลูกบิด</figcaption></figure>
+<figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ"><figcaption><b>เพิ่มเติม C ตัวอย่างเปิดโลก: ภาพรวมสายการผลิต</b> <a href="https://ide.bentoedge.com/?example=modbus-line-overview" target="_blank">ลองต่อเอง</a> เปิด <code>modbus-line-overview</code> กด <b>Run on Emulator</b> (ไม่มีบน Eva Kit อ่านใน Emulator เท่านั้น) จอเดียวเห็นทั้งสาย ไม่ใช่แค่เครื่องเดียว ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ความสามารถเพิ่มเติมไม่นับระดับ ทำได้หลังผ่านงานรวมแล้ว</div>
-
----
-
-## Design Thinking: แผนที่การเดินทางของข้อมูล
-
-<div class="dt">
-
-**ขั้น Define (ต่อ)** · `design-thinking/dt-2-define_th.md` ข้อ 4 · นำ 3 คำถามของคนหน้าจอจากคาบ 6 มาเขียนทีละคำถาม
-
-</div>
-
-| คำถามของคนหน้าจอ | ค่าอะไร | วัดด้วยอะไร (Eva) | ส่งบ่อยแค่ไหน | topic | ถ้าค่าขาดจอบอกว่า |
-|---|---|---|---|---|---|
-| ถังจะหมดก่อนกะจบไหม | ระดับน้ำ % | ลูกบิดแทนเซนเซอร์ | ทุก 2 วินาที | `bento/<ชื่อผู้ใช้>/eva-07/field` | "ข้อมูลขาด ไปดูที่หน้างาน" |
-| | | | | | |
-
-<div class="think">ถ้ามีคำสั่งที่ทำให้ของในหน้างานขยับ (ปั๊ม วาล์ว มอเตอร์) เขียนว่าใครตัดสินใจจริง: คน PLC หรือบอร์ด และปุ่มหยุดฉุกเฉินอยู่ที่ไหน · คาบ 8 จะใช้แผนที่นี้คิดไอเดีย</div>
-
----
-
-## ผสมจริง + จำลอง ขั้น B: ในจอเดียวมีทั้งค่าจริงและค่าจำลอง
-
-<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> เห็นสองที่มาในจอเดียว<br><b>ทำ:</b> จอ reTerminal อ่านทะเบียนจาก PLC จำลองของ Scene ทาง Modbus และรับค่าจาก Eva Kit ทาง MQTT ชี้ว่าค่าไหนมาทางไหน<br><b>ผ่านเมื่อ:</b> ชี้ได้ 1 ค่า <b>จริง</b> (จาก Eva) และ 1 ค่า <b>จำลอง</b> (PLC ของ Scene) บนจอหรือในแผงข้อความ MQTT</div>
-
-<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
-
----
-
-## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
-
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> ต่อ broker.bentoedge.com ด้วยบัญชีของตัวเอง และรู้ว่า topic ขึ้นต้นด้วยอะไร<br><b>ทำ:</b><br>1) เตรียมชื่อผู้ใช้จาก /me (พิมพ์เล็ก) กับรหัสผ่านบนบัตร<br>2) ไฟล์ <code>eva_field_node.py</code> และ <code>reterminal_panel.py</code> ตั้งไว้ที่ <code>broker.bentoedge.com</code> แล้ว สวิตช์ <code>USE_CLASS_BROKER = True</code> (<code>False</code> = SIM ไม่ต่อใคร)<br>3) Eva: กด <b>Program to Device</b> จอขึ้นฟอร์ม <b>พิมพ์ชื่อผู้ใช้กับรหัสผ่านบนจอ</b> แล้วแตะ <b>เชื่อมต่อ</b> (ไม่เก็บลงไฟล์ ล้างรหัสออกจากหน่วยความจำหลังต่อติด) ไฟล์ใส่ <b>topic นำหน้า</b> เป็น <code>bento/&lt;ชื่อผู้ใช้&gt;/...</code> ให้เอง<br>4) reTerminal จริง (โค้ชสาธิต): แป้นพิมพ์ (runtime 2.3.5-1) พิมพ์ตัวเลขและแถวตัวอักษร q ถึง p กับ a ถึง l ไม่ได้ ให้ใส่ <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ในไฟล์แทน โปรแกรมจะข้ามฟอร์ม <b>ห้าม commit ห้ามส่งหรือแชร์ไฟล์ที่ใส่รหัสแล้ว และลบรหัสออกเมื่อเลิกคลาส</b><br>5) ถ้าต่อไม่ติด บอร์ดลองแค่ครั้งเดียวต่อหนึ่งรหัสที่พิมพ์ แล้วขึ้น "รหัสผิดหรือไม่มีสิทธิ์ รันใหม่" ให้รันใหม่แล้วพิมพ์อีกครั้ง<br>6) ดูพอร์ตในไฟล์: Eva ใช้ <b>TLS พอร์ต <code>8886</code></b> (<code>mqtt.connect(broker=..., port=8886, username=..., password=..., tls=True)</code> ต้องเฟิร์มแวร์ Eva Kit 1.13.4 ขึ้นไป เก่ากว่านั้นใช้พอร์ต <code>1884</code> และลบ <code>tls=True</code>) reTerminal ใช้พอร์ต <code>1884</code> ไม่เข้ารหัส เพราะ reTerminal ไม่มี TLS (ส่งรหัสผ่านไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน ห้ามใช้รหัสส่วนตัว อย่าต่อบน Wi-Fi สาธารณะที่ไม่ไว้ใจ)<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าไฟล์ Eva ต่อพอร์ตอะไรและเข้ารหัสหรือไม่ ไฟล์ reTerminal ต่อพอร์ตอะไรและทำไมต่างกัน และ topic ของเราต้องขึ้นต้นด้วยอะไร</div>
-
-<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> สำหรับ Eva Kit (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ต้องเฟิร์มแวร์ Eva Kit 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) · reTerminal ใช้พอร์ต <code>1884</code> เพราะโมดูล MQTT ไม่มี TLS · บน reTerminal อย่าเชื่อค่าที่ <code>mqtt.subscribe</code> ส่งกลับ ให้ดูว่าข้อความแรกมาถึงจริงไหม · หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+<div class="credit">ภาพจาก BENTO Emulator ความสามารถเพิ่มเติมไม่นับระดับ ทำได้หลังผ่านงานรวมแล้ว</div>
 
 ---
 
@@ -888,12 +840,18 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 <div class="cols"><div>
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่าหน้างานของกลุ่มควรให้ PLC คุมอะไร และบอร์ดถามรีจิสเตอร์ไหน<br><b>ทำ:</b> กลุ่ม A และ B หาจุดที่ตัวอย่างอ่าน PLC แล้วเทียบค่ากับแผงรีจิสเตอร์ PLC ของ Scene กลุ่มอื่นเขียนว่าหน้างานของกลุ่มควรมี PLC คุมอะไร ใช้รีจิสเตอร์ชนิดไหน<br><b>ผ่านเมื่อ:</b> ตาราง 2 แถว รีจิสเตอร์, ชนิด, ค่าดิบ และหน่วย ของหน้างานฉัน</div>
+<table style="font-size:.6em;width:100%">
+<thead><tr><th style="width:22%">แถว</th><th>ทำ</th><th style="width:30%">ผ่านเมื่อ</th></tr></thead>
+<tbody>
+<tr><td><b>หน้างานของกลุ่ม</b></td><td>กลุ่ม A และ B หาจุดที่ตัวอย่างอ่าน PLC แล้วเทียบกับแผงรีจิสเตอร์ PLC ของ Scene กลุ่มอื่นเขียนว่าหน้างานควรมี PLC คุมอะไร ใช้รีจิสเตอร์ชนิดไหน</td><td>ตาราง 2 แถว รีจิสเตอร์, ชนิด, ค่าดิบ และหน่วย ของหน้างานฉัน</td></tr>
+<tr><td><b>ผสมจริง + จำลอง ขั้น B</b></td><td>จอ reTerminal อ่านรีจิสเตอร์จาก PLC จำลองของ Scene ทาง Modbus และรับค่าจาก Eva Kit ทาง MQTT</td><td>ชี้ได้ 1 ค่า <b>จริง</b> (จาก Eva) และ 1 ค่า <b>จำลอง</b> (PLC ของ Scene)</td></tr>
+<tr><td><b>Design Thinking (Define ต่อ)</b></td><td>เขียนแผนที่การเดินทางของข้อมูล 3 คำถามของคนหน้าจอจากคาบ 6 ใน <code>design-thinking/dt-2-define_th.md</code> ข้อ 4 ถ้ามีคำสั่งที่ทำให้ของขยับ เขียนว่าใครตัดสินใจจริง และปุ่มหยุดฉุกเฉินอยู่ที่ไหน</td><td>ครบ 6 ช่อง: คำถาม ค่า วัดด้วยอะไร ส่งบ่อยแค่ไหน topic และถ้าค่าขาดจอบอกว่าอะไร</td></tr>
+</tbody></table>
 
-<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบน Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบน Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> ขั้นเต็มของผสมจริง + จำลองอยู่ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
 
 </div><div class="c40">
-<div class="shot"><img src="img/course/myscene-plc.webp" alt="แผงรีจิสเตอร์ PLC ของส่วนเครื่องจักรโรงงาน เลข 1 แท็บค่าวัด เลข 2 รีจิสเตอร์ที่อยู่ 0 ถึง 10" style="max-height:400px"></div>
+<div class="shot"><img src="img/course/myscene-plc.webp" alt="แผงรีจิสเตอร์ PLC ของส่วนเครื่องจักรโรงงาน เลข 1 แท็บค่าวัด เลข 2 รีจิสเตอร์ที่อยู่ 0 ถึง 10" style="max-height:330px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 ① แท็บค่าวัด ② รีจิสเตอร์ที่บอร์ดอ่านได้อย่างเดียว ที่อยู่ ชื่อ และค่าดิบ</div>
 </div></div>
 
@@ -921,66 +879,50 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 | อาการ | ลองทำ |
 |---|---|
-| จอ Modbus ขึ้น "PLC ไม่ตอบ: เปิด Modbus ใน Scene แล้วหรือยัง" | ทำขั้น 1–5 หน้า "เพิ่มเติม A: เปิดเซิร์ฟเวอร์ Modbus ใน Scene ให้ reTerminal" (ช่อง ระบบ เป็นระบบที่อ่าน · สวิตช์ เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ · IP ของ reTerminal อยู่ใน เครื่องที่เชื่อมต่อได้) และตรวจ `PLC_PORT` ตรงกับช่อง Modbus TCP บนแผงต่อบอร์ด (ไม่ใช่ 502) (ไม่รู้ IP ดูหน้า "เพิ่มเติม A: ให้ Scene บอก IP ของ reTerminal") |
+| จอ Modbus ขึ้น "PLC ไม่ตอบ: เปิด Modbus ใน Scene แล้วหรือยัง" | ทำขั้น 1–5 หน้า "เพิ่มเติม A: ต่อ Scene เปิด Modbus ให้ reTerminal" (ช่อง ระบบ เป็นระบบที่อ่าน, สวิตช์ เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้, IP ของ reTerminal อยู่ใน เครื่องที่เชื่อมต่อได้) และตรวจ `PLC_PORT` ตรงกับช่อง Modbus TCP บนแผงต่อบอร์ด (ไม่ใช่ 502) ไม่รู้ IP ดูขั้น 6 หน้าเดียวกัน |
 | "PLC ตอบผิดพลาด code 2" | อ่านหรือเขียนช่องที่ PLC ไม่มี ตรวจ address ใน `REGISTERS` (นับจาก 0) |
 | Eva ขึ้น "ยังไม่ต่อ Wi-Fi" | แตะการ์ด Wi-Fi Setting บนจอ Eva ไม่ต้องใส่ชื่อวงหรือรหัสในโค้ด |
 | reTerminal LIVE แต่ตัวเลขไม่ขยับ | `DESK` สองไฟล์ไม่ตรงกัน หรือสองไฟล์ใช้คนละบัญชี (คนละพื้นที่ topic) |
 | สองโปรแกรมผลัดกันหลุด | client id ซ้ำกันในบัญชีเดียว ตรวจ `DESK` (broker เติมชื่อผู้ใช้หน้า client id ให้ จึงไม่ชนกับเพื่อน) |
-| อยากใช้ MQTTs กับ reTerminal | ตอนนี้ทำไม่ได้ โมดูล `mqtt` ไม่มี TLS ใช้พอร์ต `1884` (ใช้เฉพาะรหัสห้องเรียน) · Eva Kit ใช้ TLS พอร์ต `8886` ได้ |
+| อยากใช้ MQTTs กับ reTerminal | ตอนนี้ทำไม่ได้ โมดูล `mqtt` ไม่มี TLS ใช้พอร์ต `1884` (ใช้เฉพาะรหัสห้องเรียน) ส่วน Eva Kit ใช้ TLS พอร์ต `8886` ได้ |
 | แป้นพิมพ์ reTerminal พิมพ์ชื่อผู้ใช้ไม่ได้ | พิมพ์ตัวเลขและแถว q-p, a-l ไม่ได้ ใส่ `CLASS_USER` กับ `CLASS_PASSWORD` ในไฟล์ (ห้าม commit ห้ามแชร์ ลบเมื่อเลิกคลาส) |
 | Eva ขึ้น "รหัสผิดหรือไม่มีสิทธิ์ รันใหม่" | ตรวจชื่อผู้ใช้ (พิมพ์เล็ก) กับรหัสที่ /me แล้ว Program to Device ใหม่ อย่าลองรหัสวนซ้ำ ๆ |
 
-<div class="no">ส่ง JSON แล้วจอไม่อ่าน: ข้อความเกิน 255 ไบต์ถูกตัด ใช้ชื่อคีย์สั้น ๆ · บอร์ดค้างตอนต่อ: ไฟล์ลองใหม่เองทุก 10 วินาที</div>
+<div class="no">ส่ง JSON แล้วจอไม่อ่าน: ข้อความเกิน 255 ไบต์ถูกตัด ใช้ชื่อคีย์สั้น ๆ<br>บอร์ดค้างตอนต่อ: ไฟล์ลองใหม่เองทุก 10 วินาที</div>
 
 ---
 
+## การบ้าน
+
+<div class="hw">
+<div>
 <!-- video:txi2p5_OjKU -->
-## การบ้าน ดูวิดีโอ: What is Modbus and How does it Work?
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/txi2p5_OjKU" title="What is Modbus and How does it Work?" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>What is Modbus and How does it Work?</b><br>ช่อง RealPars · ราว 9 นาที<br><a href="https://www.youtube.com/watch?v=txi2p5_OjKU" target="_blank" rel="noopener">youtube.com/watch?v=txi2p5_OjKU</a></p>
-<p><b>ดูอะไร:</b> ดูภาพผู้ถามกับผู้ตอบ ว่าฝั่งผู้ถามต้องขอทุกครั้ง ฝั่งผู้ตอบไม่ส่งมาเอง</p>
+<iframe src="https://www.youtube.com/embed/txi2p5_OjKU" title="What is Modbus and How does it Work?" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<p><b>What is Modbus and How does it Work?</b> ช่อง RealPars ราว 9 นาที<br><a href="https://www.youtube.com/watch?v=txi2p5_OjKU" target="_blank" rel="noopener">youtube.com/watch?v=txi2p5_OjKU</a></p>
 <p><b>ดูแล้วตอบ:</b> ใน Modbus TCP ของเรา reTerminal อยู่ฝั่งไหน และ PLC อยู่ฝั่งไหน</p>
-</div>
-</div>
-
----
-
 <!-- /video:txi2p5_OjKU -->
-
+</div>
+<div>
 <!-- video:8FYFai21JPA -->
-## การบ้าน ดูวิดีโอ: Modbus Data structure
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/8FYFai21JPA" title="Modbus Data structure" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Modbus Data structure</b><br>ช่อง RealTimeAutomation · ราว 10 นาที<br><a href="https://www.youtube.com/watch?v=8FYFai21JPA" target="_blank" rel="noopener">youtube.com/watch?v=8FYFai21JPA</a></p>
-<p><b>ดูอะไร:</b> แยกให้ออกว่า coil, discrete input, input register และ holding register ต่างกันตรงไหน</p>
+<iframe src="https://www.youtube.com/embed/8FYFai21JPA" title="Modbus Data structure" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<p><b>Modbus Data structure</b> ช่อง RealTimeAutomation ราว 10 นาที<br><a href="https://www.youtube.com/watch?v=8FYFai21JPA" target="_blank" rel="noopener">youtube.com/watch?v=8FYFai21JPA</a></p>
 <p><b>ดูแล้วตอบ:</b> ถ้าจะอ่านระดับน้ำในถัง และสั่งเปิดปั๊ม เราใช้ตารางไหนสำหรับแต่ละงาน</p>
-</div>
-</div>
-
----
-
 <!-- /video:8FYFai21JPA -->
-
-<!-- video:kXxFv9N8ZB4 -->
-## การบ้าน ดูวิดีโอ: สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/kXxFv9N8ZB4" title="สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video" loading="lazy" frameborder="0" allowfullscreen></iframe>
+</div>
 <div>
-<p><b>สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video</b><br>ช่อง Factonation · ราว 11 นาที<br><a href="https://www.youtube.com/watch?v=kXxFv9N8ZB4" target="_blank" rel="noopener">youtube.com/watch?v=kXxFv9N8ZB4</a></p>
-<p><b>ดูอะไร:</b> คลิปภาษาไทย ทบทวนภาพรวม Modbus ครบในคลิปเดียว</p>
+<!-- video:kXxFv9N8ZB4 -->
+<iframe src="https://www.youtube.com/embed/kXxFv9N8ZB4" title="สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<p><b>สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video</b> ช่อง Factonation ราว 11 นาที<br><a href="https://www.youtube.com/watch?v=kXxFv9N8ZB4" target="_blank" rel="noopener">youtube.com/watch?v=kXxFv9N8ZB4</a></p>
 <p><b>ดูแล้วตอบ:</b> เล่าให้เพื่อนฟังใน 3 ประโยคว่า Modbus ถามตอบกันอย่างไร โดยใช้ reTerminal กับ PLC ในหน้างานเราเป็นตัวอย่าง</p>
+<!-- /video:kXxFv9N8ZB4 -->
 </div>
 </div>
+
+<div class="clip"><b>คลิปประจำสัปดาห์:</b> ทำคลิปตามหัวข้อที่โค้ชสุ่มให้จากหน้า "คลิปประจำสัปดาห์ที่ 7: คลิปความรู้" ส่งที่ space.bentoedge.com ก่อนคาบ 8</div>
+
+<div class="goal"><b>ก่อนคาบ 8</b> แผนที่ข้อมูลใน <code>dt-2-define_th.md</code> เก็บคู่ไฟล์ที่แก้แล้ว และไฟล์ .zip ของจอคาบ 6 ไว้ใกล้มือ</div>
 
 ---
-
-<!-- /video:kXxFv9N8ZB4 -->
 
 ## สรุปท้ายคาบ (5 นาที)
 
@@ -998,7 +940,8 @@ s07 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 <li>Modbus <b>ถาม 1 ตอบ 1</b> PLC ไม่พูดก่อน</li>
 <li>สี่ตาราง <b>นับจาก 0</b> ทุกตาราง</li>
 <li>ค่าดิบ <b>แปลงหน่วยที่บอร์ด</b></li>
-<li>เงียบ <b>ไม่ใช่</b> สำเร็จ · ค่าไม่สด <b>จอต้องบอก</b></li>
+<li>สั่งเครื่องจริง <b>ถามคนก่อน อ่านกลับหลังสั่ง</b></li>
+<li>เงียบ <b>ไม่ใช่</b> สำเร็จ ค่าไม่สด <b>จอต้องบอก</b></li>
 </ul>
 
 </div>
@@ -1015,7 +958,7 @@ s07 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 
 <div class="goal">
 
-**ก่อนคาบ 8** ส่งคลิปที่ space.bentoedge.com · แผนที่ข้อมูลใน `dt-2-define_th.md` · เก็บคู่ไฟล์ที่แก้แล้ว + .zip จอคาบ 6
+**นัดคุย 15 นาที** เรื่องทุนและแล็บ ลงชื่อในตารางนัดที่โค้ชเปิดไว้ ภายในคาบ 8
 
 </div>
 
