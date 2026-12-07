@@ -90,7 +90,7 @@
 
 ### 4.0 ตารางสายอุตสาหกรรม: ภารกิจ Modbus และตัวอย่างระดับกลาง
 
-**ผลที่โค้ชรันจริง** (Scene 0.7.3 ใน Emulator) คือภารกิจของระบบเดียวกันกับตัว **basic** ที่ไม่แก้โค้ด ผ่านทั้ง 8 ภารกิจ (`overvoltage`, `fridge_door`, `air_low`, `server_room_hot`, `man_trap`, `ambulance_route`, `supervisory`, `med_cabinet`) และเมื่อแก้ชื่อคำเตือน 1 ตัวอักษรแล้วไม่ผ่านจริง 6 ภารกิจ (ทุกตัวยกเว้น `supervisory` กับ `med_cabinet` ที่ไม่มีผลแก้ชื่อที่ใช้ได้) **ตัว mid ทุกแถว และภารกิจที่ไม่อยู่ในรายการนี้ โค้ชเฉลยบนจอ** ห้ามเขียนผลผ่านหรือไม่ผ่านล่วงหน้า ยกเว้น `hmi-farm-scene-mid` ที่ `fail_safe_soil` · `auto_fill` · `plc_offline` ผ่านเมื่อรันตัวอย่างเดิมใน Emulator
+**ผลที่โค้ชรันจริง** (Scene 0.7.3 ใน Emulator) คือภารกิจของระบบเดียวกันกับตัว **basic** ที่ไม่แก้โค้ด ผ่านทั้ง 8 ภารกิจ (`overvoltage`, `fridge_door`, `air_low`, `server_room_hot`, `man_trap`, `ambulance_route`, `supervisory`, `med_cabinet`) และเมื่อแก้ชื่อคำเตือน 1 ตัวอักษรแล้วไม่ผ่านจริง 6 ภารกิจ (ทุกตัวยกเว้น `supervisory` กับ `med_cabinet` ที่ไม่มีผลแก้ชื่อที่ใช้ได้) **ตัว mid ทุกแถว และภารกิจที่ไม่อยู่ในรายการนี้ โค้ชเฉลยบนจอ** ห้ามเขียนผลผ่านหรือไม่ผ่านล่วงหน้า ยกเว้นภารกิจที่ตารางข้างล่างเขียนผลไว้ ซึ่งผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตามตัวอย่างในแถวนั้น (`ai_cough_trend` · `stale_gauge` · `ai_baby_cry` · `ai_motor_advisory` · `drive_trip` · `oee_unknown` · `fail_safe_soil` · `auto_fill` · `plc_offline` · `valve_stuck`)
 
 **ตัวอย่างที่ Eva และ reTerminal เปิดได้** (ขึ้นในช่องค้นหาของบอร์ด Eva ได้ เปิดด้วยลิงก์ได้ทุกตัว):
 
@@ -101,11 +101,11 @@
 | ความปลอดภัย | [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid) | `supervisory` วาล์วสปริงเกอร์ปิด · `fire_sequence` | supervisory ผ่าน (ไม่มีผลแก้ชื่อ) · fire_sequence โค้ชเฉลยบนจอ |
 | ปั๊มน้ำมัน | [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `order_fuel` แก๊สโซฮอล์ 95 ต่ำกว่า 20 % | โค้ชเฉลยบนจอ |
 | ผู้สูงอายุ | [`hmi-elder-care-scene-mid`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid) | `med_cabinet` ตู้ยาเปิดค้าง | ผ่าน (ไม่มีผลแก้ชื่อ) |
-| สุขภาพ | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) · [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) | `fridge_excursion` ตู้ยาเกิน 8 °C · `pressor_handover` ยาใกล้หมดตอนส่งเวร | โค้ชเฉลยบนจอ |
+| สุขภาพ | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) · [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) | `fridge_excursion` ตู้ยาเกิน 8 °C · `pressor_handover` ยาใกล้หมดตอนส่งเวร · `ai_cough_trend` (ของ `hmi-healthcare-scene-mid`) | `ai_cough_trend` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (อ่านและรันใน Emulator เท่านั้น) · ภารกิจที่เหลือ โค้ชเฉลยบนจอ |
 | เมือง | [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) | `ambulance_route` รถพยาบาลต้องเปิดเส้นทางพิเศษ · `street_flood` | ambulance_route ผ่าน · แก้ `{"route":`→`{"rte":` (ตัว basic: บรรทัด 675) แล้วไม่ผ่าน · street_flood โค้ชเฉลยบนจอ |
 | อาคาร | [`hmi-building-scene-mid`](https://ide.bentoedge.com/?example=hmi-building-scene-mid) | `server_room_hot` ห้องเซิร์ฟเวอร์ร้อน | ผ่าน · แก้ `srv_temp_high`→`srv_temp_hi` แล้วไม่ผ่าน |
 | พลังงาน | [`hmi-energy-scene-mid`](https://ide.bentoedge.com/?example=hmi-energy-scene-mid) | `overvoltage` อินเวอร์เตอร์ตัดเพราะแรงดันสูง | ผ่าน · แก้ `grid_overvoltage`→`grid_overvolt` แล้วไม่ผ่าน |
-| สิ่งแวดล้อม | [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) | `pm_alert` เตือนฝุ่น PM2.5 | โค้ชเฉลยบนจอ |
+| สิ่งแวดล้อม | [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) | `pm_alert` เตือนฝุ่น PM2.5 · `stale_gauge` ข้อมูลค้างต้องบอกว่าค้าง | `stale_gauge` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (อ่านและรันใน Emulator เท่านั้น) · `pm_alert` โค้ชเฉลยบนจอ |
 | ห้องเซิร์ฟเวอร์ | [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) | `hot_spot` แอร์ห้องเครื่องเสีย ต้องรายงานจุดร้อน | โค้ชเฉลยบนจอ |
 
 **อ่านใน Emulator เท่านั้น** (เป็นตัวอย่างของ Dev Kit หรือต้องใช้ Modbus ซึ่งไม่มีบน Eva ห้ามใช้เป็นขั้นลงบอร์ด reTerminal ของนักเรียน ให้โค้ชสาธิต):
@@ -113,8 +113,9 @@
 | สาย | ตัวอย่าง | ภารกิจ | ผลที่โค้ชรันจริง |
 |---|---|---|---|
 | โรงงานและเครื่องจักร | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) (ระบบ ส่วนเครื่องจักร มี PLC เครื่องอัด unit 1) | `curtain_stop` ม่านแสงถูกบัง เครื่องอัดต้องหยุด | โค้ชเฉลยบนจอ |
-| ฟาร์มและบ่อปลา | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) (ระบบ ฟาร์มผัก มี PLC ถังน้ำ unit 1) | `fail_safe_soil` · `auto_fill` · `plc_offline` · `valve_stuck` | ผ่านเมื่อรันตัวอย่างเดิมใน Emulator |
-| สายบรรจุขวด | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก · `ai_motor_advisory` · `drive_trip` | `ai_motor_advisory` กับ `drive_trip` โค้ชพาอ่านโค้ด · `air_low` ตัว basic ผ่าน แก้ `air_low`→`air_lo` แล้วไม่ผ่าน ตัว mid โค้ชเฉลยบนจอ |
+| ฟาร์มและบ่อปลา | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) (ระบบ ฟาร์มผัก มี PLC ถังน้ำ unit 1) | `fail_safe_soil` · `auto_fill` · `plc_offline` · `valve_stuck` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
+| สายบรรจุขวด | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก · `ai_motor_advisory` · `drive_trip` · `oee_unknown` | `ai_motor_advisory` · `drive_trip` · `oee_unknown` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 · `air_low` ตัว basic ผ่าน แก้ `air_low`→`air_lo` แล้วไม่ผ่าน ตัว mid โค้ชเฉลยบนจอ |
+| บ้านและเด็กเล็ก | [`hmi-living-scene-mid`](https://ide.bentoedge.com/?example=hmi-living-scene-mid) | `ai_baby_cry` AI ได้ยินเสียงลูกร้อง ส่งแจ้งเตือนพ่อแม่ | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | Modbus (กิจกรรม 2) | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (อ่านอย่างเดียว) · `modbus-line-overview` (อ่านอย่างเดียว) · [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (เขียน coil บรรทัด 223) | ไม่มีภารกิจของตัวเอง | อ่านใน Emulator เท่านั้น |
 
 **ไม่ใช้ทำกิจกรรม:** `desat_escalation` (healthcare และ medical devices) · `defrost_mask` (logistics) · `tou_dispatch` (energy) · `hmi-cpap-scene-*`
@@ -278,7 +279,7 @@
 
 ### ผสมจริง + จำลอง ขั้น B: บอร์ดจริงสั่งอุปกรณ์จำลอง
 - **เป้า:** เห็นว่าบอร์ดจริงสั่ง PLC จำลองได้ และ Scene เป็นคนตัดสิน
-- **ทำ:** ใช้ภารกิจของกลุ่มจากสนามของฉัน (เช่น `auto_fill` ที่เติมถังผ่าน PLC จำลอง อ่านใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างเดิมใน Emulator คือ `hmi-farm-scene-mid`) เขียน 3 บรรทัด: ใครสั่ง ใครทำ ใครตัดสิน
+- **ทำ:** ใช้ภารกิจของกลุ่มจากสนามของฉัน (เช่น `auto_fill` ที่เติมถังผ่าน PLC จำลอง อ่านใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-farm-scene-mid`) เขียน 3 บรรทัด: ใครสั่ง ใครทำ ใครตัดสิน
 - **ผ่านเมื่อ:** ตอบครบ 3 บรรทัด และแนบภาพการ์ดผลของภารกิจ (ผ่านหรือไม่ผ่านก็ได้ พร้อมค่าตอนตัดสิน)
 - **อ่านต่อ:** [ผสมจริง + จำลอง](../../tracks/HYBRID_th.md)
 
@@ -296,7 +297,7 @@
 ### ความสามารถเพิ่มเติม (ไม่บังคับ)
 - **เพิ่มเติม 1: ตัวจำลองอุปกรณ์** กดปุ่ม **ตัวจำลองอุปกรณ์** ท้ายแถบสถานะ ติ๊ก **แสดงภาพและการ์ด AI ที่ส่งมาทาง MQTT** หาป้ายที่มีผล AI ในระบบของสายตัวเอง อ่านแท็ก **จำลอง / ทดสอบ / ลิงก์ยังไม่ยืนยัน** แล้วอธิบายว่าทำไมผล AI ที่มาทาง MQTT ธรรมดายังเชื่อไม่ได้เต็มที่ ปิดสวิตช์เมื่อเสร็จ
 - **เพิ่มเติม 2: กฎสถานะของชิ้น** ทำสำเนาระบบตามกิจกรรมทางเลือกข้อ 1 (ระบบที่มากับแอปบันทึกได้เป็นสำเนาเท่านั้น) เข้าโหมด **สร้าง** (แป้น B) เลือกชิ้นหนึ่ง ใส่กฎ เช่น `ระดับ ≥ 90 → แดง` กด ดูตัวอย่าง แล้ว + เพิ่มเงื่อนไข บันทึกด้วย Cmd+S (Windows: Ctrl+S) แล้วอธิบายว่ากฎเปลี่ยนแค่สี ส่วนเสียงเตือนจริงมาจากหัวข้อ **เตือน** ของชิ้นและปุ่มกระดิ่ง **สำเนามีคำนำหน้าหัวข้อของตัวเอง** บอร์ดต้องคัดลอก 5 บรรทัดและจับคู่ใหม่
-- **เพิ่มเติม 3: ภารกิจยาก** สายฟาร์มลอง `fail_safe_soil` (เซนเซอร์ดินไม่ส่งข้อมูล ต้องหยุดรดน้ำ) กับ [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) ส่วนสายโรงงานลอง ม่านแสง ซ้ำที่ ×1 และ ×10 แล้วเทียบผล (สองตัวอย่างนี้อ่านใน Emulator เท่านั้น `fail_safe_soil` ผ่านเมื่อรันตัวอย่างเดิมใน Emulator คือ `hmi-farm-scene-mid` ส่วนม่านแสง ผลตัดสิน: โค้ชเฉลยบนจอ)
+- **เพิ่มเติม 3: ภารกิจยาก** สายฟาร์มลอง `fail_safe_soil` (เซนเซอร์ดินไม่ส่งข้อมูล ต้องหยุดรดน้ำ) กับ [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) ส่วนสายโรงงานลอง ม่านแสง ซ้ำที่ ×1 และ ×10 แล้วเทียบผล (สองตัวอย่างนี้อ่านใน Emulator เท่านั้น `fail_safe_soil` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-farm-scene-mid` ส่วนม่านแสง ผลตัดสิน: โค้ชเฉลยบนจอ)
 - **เพิ่มเติม 4: Eva Kit ดูภารกิจ** จับคู่ Eva Kit ตามความสามารถเพิ่มเติม 1 ของคาบ 9 แล้วรันตัวอย่าง basic ของสายตัวเองบน Eva Kit (เลือกตัวที่ขึ้นในช่องค้นหาของ Eva ยกเว้น `hmi-farm-scene-basic` กับ `hmi-healthcare-scene-basic` ที่ซ่อนบน Eva และ `hmi-industry-scene-basic` ที่ต้องเปิดด้วยลิงก์) ดูว่าภารกิจนับข้อความจากบอร์ดไหน ไม่มี Eva: ทำใน Emulator
 
 ## 5. Design Thinking สัปดาห์นี้
