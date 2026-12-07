@@ -115,6 +115,7 @@
   | `hmi-logistics-scene-basic` | `man_trap` | ผ่านทุกข้อ ในภาพขึ้น 0.1 วินาที (เวลาระบบ) |
   | `hmi-security-scene-basic` | `supervisory` | ผ่านทุกข้อ ในภาพขึ้น 1.6 วินาที |
   | `hmi-industry-scene-basic` · `hmi-building-scene-basic` · `hmi-energy-scene-basic` · `hmi-pos-scene-basic` | `air_low` · `server_room_hot` · `overvoltage` · `fridge_door` | ผ่าน |
+  | `hmi-building-scene-basic` · `hmi-energy-scene-basic` | `meter_comm` · `sec_retained` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
   | `hmi-farm-scene-basic` · `hmi-medical-devices-scene-basic` · สายอื่น | ภารกิจของสาย | โค้ชเฉลยบนจอ |
 
   <img src="../../slides/img/course/s13-mission-man-trap-pass.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 0.1 s ภารกิจ Person trapped in a freezer" width="640">
