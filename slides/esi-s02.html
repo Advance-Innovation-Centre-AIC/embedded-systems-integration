@@ -482,9 +482,9 @@
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=dash-capsense" target="_blank"><code>dash-capsense</code></a> ด้วย <b>Open in Python</b> แล้วกด <b>Program to Device</b></span></li>
 <li><span>แตะแผ่นสัมผัสสองแผ่นบนบอร์ดทีละแผ่น</span></li>
 <li><span>เลื่อนนิ้วบนแถบสัมผัสจากซ้ายไปขวา</span></li>
-<li><span>ดูบรรทัดล่างสุดของจอ ขึ้น <code>B0=… B1=… Slider=…%</code> ช่อง TERMINAL ขึ้น <code>Source: CapSense</code> (ข้อความคงที่ ไม่ได้ใช้พิสูจน์ว่าแตะจริง ให้ดูป้าย BTN เปลี่ยนตอนแตะ)</span></li>
+<li><span>ดูบรรทัดล่างสุดของจอ ขึ้น <code>B0=… B1=… Slider=…%</code> ช่อง TERMINAL ขึ้น <code>Source: CapSense</code> (ข้อความคงที่ โปรแกรมนี้ไม่พิมพ์อะไรตอนแตะ ให้แตะแผ่นสัมผัสแล้วดูที่จอบอร์ด)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้าย BTN 0 กับ BTN 1 เปลี่ยนเป็น TOUCHED เมื่อแตะ แถบ SLIDER POSITION และเปอร์เซ็นต์ตามนิ้ว และตัวนับ Touch Events เพิ่มขึ้น</div>
+<div class="see"><b>ควรเห็น</b> จอ Eva Kit เป็น CapSense Card มีป้าย BTN 0 BTN 1 แถบ SLIDER POSITION และตัวนับ Touch Events ให้แตะแล้วดูว่าจอตอบสนองอย่างไร</div>
 </div>
 </div>
 <div class="tip"><b>ใช้ได้จริง</b> ปุ่มสัมผัสกับแถบเลื่อนหรี่ไฟบนเครื่องใช้ไฟฟ้า · โปรแกรมนี้ไม่หยุดเอง ไปข้อถัดไปส่งโปรแกรมใหม่ได้เลย · บอร์ดยังไม่พร้อม ใช้ CapSense ในแผง HW ของ Emulator · ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run ใหม่ บรรทัดค่าที่ขึ้นทีหลังคือค่าที่ใช้</div>
