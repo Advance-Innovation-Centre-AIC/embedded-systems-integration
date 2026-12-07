@@ -358,8 +358,8 @@ Embedded Systems Integration คาบ 7 / 15
 <ol class="steps">
 <li><span>1.1 เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> กด <b>Open in Python</b><br>1.2 ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง <b>Search boards...</b> แล้วคลิก <b>BENTO RPi (reTerminal)</b><br>1.3 กด <b>▶ Run on Emulator</b></span></li>
 <li><span>แตะ <b>+</b> สองครั้ง ดู "ระดับที่ตั้ง" ขยับทีละ 5 %</span></li>
-<li><span>ในตัวแก้โค้ด หาบรรทัด 546 <code>sp = min(100, max(0, read("level_sp") + step))</code></span></li>
-<li><span>ใน <code>refresh()</code> หาบรรทัด 551 ที่อ่าน <code>level_sp</code> กลับมาทุกรอบ</span></li>
+<li><span>ในตัวแก้โค้ด กด Ctrl+F (Mac: ⌘F) หาบรรทัด <code>sp = min(100, max(0, read("level_sp") + step))</code></span></li>
+<li><span>ใน <code>refresh()</code> หาบรรทัดที่อ่าน <code>level_sp</code> กลับมาทุกรอบ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ปุ่มแค่ขอเขียน ตัวเลขบนจอมาจากการ <b>อ่านกลับ</b> จาก PLC ทุกรอบ ถ้า PLC ไม่รับ จอก็ไม่เปลี่ยน เงียบจึงไม่ใช่สำเร็จ</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แตะ + แล้วเลขไม่ขยับ โปรแกรมอาจหยุดไปแล้ว กด <b>▶ Run on Emulator</b> อีกครั้ง หาบรรทัดไม่เจอ กด Ctrl+F (Mac: ⌘F) พิมพ์ <code>level_sp</code></div>
@@ -538,15 +538,15 @@ Embedded Systems Integration คาบ 7 / 15
 ## จอแย่ vs จอดี: ช่างหน้าเครื่องต้องรู้เลขรีจิสเตอร์ไหม
 
 <div class="duo">
-<figure><img src="img/steps/s07/s07-pvg-poor.webp" alt="จอ modbus-register-browser บน Emulator ตารางรีจิสเตอร์ดิบ ชื่อ ตาราง ที่อยู่ ค่าดิบ ค่าที่แปลงแล้ว" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอแย่</b> <code>modbus-register-browser</code> ตารางรีจิสเตอร์ดิบ คนอ่านต้องรู้ว่า <code>in 1</code> คือกระแสมอเตอร์ และต้องรู้เองว่าค่าไหนผิดปกติ ใช้ดีตอนช่างต่อระบบ ไม่ใช่ตอนคุมเครื่อง</figcaption></figure>
-<figure><img src="img/steps/s07/s07-pvg-good.webp" alt="จอ modbus-motor-faceplate บน Emulator แผงหน้าเครื่องมอเตอร์สายพาน ภาพเครื่อง หน้าปัดความเร็ว ค่าตั้ง กระแส อุณหภูมิ ปุ่มเดิน หยุด รีเซ็ต" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอดี</b> <code>modbus-motor-faceplate</code> แผงหน้าเครื่องของมอเตอร์ตัวเดียว ชื่อเครื่อง หน้าปัดความเร็ว ค่าตั้ง กระแส อุณหภูมิ ปุ่มเดิน หยุด รีเซ็ต แยกกันคนละปุ่ม ข้อมูลชุดเดียวกับจอซ้าย ถ้าเพิ่มกล่องยืนยันจากหน้าก่อน จะครบทั้งสองขั้น</figcaption></figure>
+<figure><img src="img/steps/s07/s07-pvg-poor.webp" alt="จอ modbus-register-browser บน Emulator ตารางรีจิสเตอร์ดิบ ชื่อ ตาราง ที่อยู่ ค่าดิบ ค่าที่แปลงแล้ว" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอแย่</b> <code>modbus-register-browser</code> ตารางรีจิสเตอร์ดิบ คนอ่านต้องรู้เองว่าแต่ละแถวคือค่าอะไร และค่าไหนผิดปกติ ใช้ดีตอนช่างต่อระบบ ไม่ใช่ตอนคุมเครื่อง</figcaption></figure>
+<figure><img src="img/steps/s07/s07-pvg-good.webp" alt="จอ modbus-motor-faceplate บน Emulator แผงหน้าเครื่องมอเตอร์สายพาน ภาพเครื่อง หน้าปัดความเร็ว ค่าตั้ง กระแส อุณหภูมิ ปุ่มเดิน หยุด รีเซ็ต" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอดี</b> <code>modbus-motor-faceplate</code> แผงหน้าเครื่องของมอเตอร์ตัวเดียว ชื่อเครื่อง หน้าปัดความเร็ว ค่าตั้ง กระแส อุณหภูมิ ปุ่มเดิน หยุด รีเซ็ต แยกกันคนละปุ่ม เป็นจอ reTerminal ที่อ่าน PLC จำลองเหมือนกัน แต่ไม่ได้ใช้ชุดรีจิสเตอร์เดียวกัน ตัวอย่างนี้เขียนค่าทันทีที่แตะ ไม่มีกล่องยืนยัน</figcaption></figure>
 </div>
 
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b> คุยกับเพื่อนข้างตัว 1 นาที แล้วตอบเป็นประโยคเดียว</div>
 
-<div class="goal"><b>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):</b> ช่างหน้างานสั่งได้โดยไม่ต้องรู้เลขรีจิสเตอร์ และไม่สั่งพลาด. เห็นด้วยไหม เพราะอะไร</div>
+<div class="goal"><b>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):</b> ช่างหน้างานสั่งได้โดยไม่ต้องรู้เลขรีจิสเตอร์ และปุ่มแยกกันทำให้กดผิดน้อยลง. เห็นด้วยไหม เพราะอะไร</div>
 
-<div class="credit">ภาพจาก BENTO Emulator ทั้งสองจอเป็น reTerminal อ่าน PLC จำลองชุดเดียวกัน ต่างกันแค่วิธีแสดง</div>
+<div class="credit">ภาพจาก BENTO Emulator ทั้งสองจอเป็น reTerminal อ่านค่าจาก PLC จำลอง (คนละตัวอย่าง คนละชุดรีจิสเตอร์) เทียบกันที่วิธีแสดงผล</div>
 
 ---
 
