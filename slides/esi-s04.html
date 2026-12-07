@@ -158,12 +158,13 @@
 <div class="think" style="margin-top:0"><b>ทาย:</b> เด็กร้อง 10 วินาทีแล้วเงียบ จอควรเตือนพ่อแม่ไหม</div>
 <ol class="steps">
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> ปล่อย <code>SCENE_IP = ""</code> ว่างไว้ กด <b>Run on Emulator</b></span></li>
+<li><span>เปิดแผง <b>EDGE AI</b> ใต้จอจำลอง กด <b>Start</b> ที่ <b>Audio in</b> เลือก <b>Test siren</b> (ตัวเลือกมี Off, Microphone, Test siren, Audio file) แล้วดูว่าตัวเลขเดิน</span></li>
 <li><span>ดูบรรทัด "ร้องมา __ วินาที" กับ "ยังไม่ถึง 20 วินาที"</span></li>
 <li><span>หา <code>ALERT_MS</code> กับ <code>END_MS</code> ใต้ <code># ===== ตั้งค่า</code></span></li>
 <li><span>ตอบ: ร้อง 10 วินาทีแล้วเงียบ จอควรทำอะไร</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ร้องแล้วแต่ยังไม่นานพอ คือช่องกลาง ยังไม่เตือน เงียบนานพอจึงนับว่าจบรอบร้อง AI ก็มีช่องกลางแบบนี้ คือ "ไม่แน่ใจ"</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวเลขไม่เดิน ดูแผง <b>EDGE AI</b> ใต้จอจำลอง (ป้าย จำลอง / SIM) ผลใน Emulator เป็นผลจำลอง</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวเลขไม่เดิน กลับไปดูว่าแผง <b>EDGE AI</b> กด <b>Start</b> แล้ว และ <b>Audio in</b> ไม่ได้เป็น Off ผลบน Emulator มีป้าย จำลอง / SIM เป็นผลจำลอง ตัวเลขเดินตามความดังของเสียง แยกชนิดเสียงจริงทำบนบอร์ด</div>
 </div>
 </div>
 </section>
@@ -241,8 +242,8 @@
 <header><a href="../index.html#s04">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%88%E0%B8%AD%E0%B9%81%E0%B8%A2%E0%B9%88-vs-%E0%B8%88%E0%B8%AD%E0%B8%94%E0%B8%B5-%E0%B8%9C%E0%B8%A5-ai-%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B9%84%E0%B8%AB%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%84%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD">จอแย่ vs จอดี: ผล AI แบบไหนที่คนหน้างานเชื่อ</h2>
 <div class="duo">
-<figure><img src="img/steps/s04/s04-pvg-poor.webp" alt="TERMINAL ของ BENTO IDE พิมพ์ชื่อคลาสอย่างเดียวทีละบรรทัด ไม่มีคะแนน" style="max-height:270px" /><figcaption style="font-size:.6em"><b>จอแย่</b> ฉบับที่พิมพ์ชื่อคลาสอย่างเดียวใน TERMINAL (ระดับ 4 ข้อความ serial) ไม่มีคะแนน ไม่มีเกณฑ์ ไม่เคยบอกว่าไม่แน่ใจ</figcaption></figure>
-<figure><img src="img/steps/s04/s04-pvg-good.webp" alt="จอ hmi-ai-cough-monitor บน Emulator มีคะแนน เกณฑ์ยืนยัน และสถานะไม่แน่ใจ" style="max-height:270px" /><figcaption style="font-size:.6em"><b>จอดี</b> <code>hmi-ai-cough-monitor</code> บนจอ Eva (ระดับ 2) มีคะแนน มีเกณฑ์ยืนยัน มีช่องกลางที่บอกว่ายังไม่แน่ใจ ตอนปกติจุดเป็นสีเทา สีแดงขึ้นเฉพาะตอนไอ</figcaption></figure>
+<figure><img src="img/steps/s04/s04-pvg-poor.webp" alt="TERMINAL ของ BENTO IDE พิมพ์ชื่อคลาสอย่างเดียวทีละบรรทัด ไม่มีคะแนน" style="max-height:270px" /><figcaption style="font-size:.6em"><b>จอแย่</b> สำเนาของ <code>hmi-ai-cough-monitor</code> ที่ทำขึ้นเพื่อเทียบเท่านั้น (ใน <code>while True</code> เหลือบรรทัดเดียว <code>print(class_name)</code>) ผลใน TERMINAL (ระดับ 4) ไม่มีคะแนน ไม่มีเกณฑ์ ไม่เคยบอกว่าไม่แน่ใจ</figcaption></figure>
+<figure><img src="img/steps/s04/s04-pvg-good.webp" alt="จอ hmi-ai-cough-monitor บน Emulator มีคะแนน เกณฑ์ยืนยัน และสถานะ เงียบ / เหมือนเสียงไอ / ไอ !" style="max-height:270px" /><figcaption style="font-size:.6em"><b>จอดี</b> <code>hmi-ai-cough-monitor</code> บนจอ Eva (ระดับ 2) มีคะแนน มีเกณฑ์ยืนยัน มีช่องกลางที่บอกว่ายังไม่แน่ใจ ตอนปกติจุดเป็นสีเทา สีเหลืองเมื่อ "เหมือนเสียงไอ" สีแดงเมื่อไอถี่ครบ 5 ครั้งใน 1 นาที</figcaption></figure>
 </div>
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b> คุยกับเพื่อนข้างตัว 1 นาที แล้วตอบเป็นประโยคเดียว</div>
 <div class="goal"><b>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):</b> พยาบาลเชื่อจอ เพราะจอยอมรับเมื่อไม่แน่ใจ เตือนผิดน้อยลง. เห็นด้วยไหม เพราะอะไร</div>
@@ -271,11 +272,12 @@
 <ol class="steps">
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> ปล่อยบรรทัด 1 <code>SCENE_IP = ""</code> ว่างไว้</span></li>
 <li><span>บรรทัด 66 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ แล้วกด <b>Run on Emulator</b></span></li>
+<li><span>เปิดแผง <b>EDGE AI</b> ใต้จอจำลอง กด <b>Start</b> ที่ <b>Audio in</b> เลือก <b>Test siren</b> หรือ <b>Audio file</b> ที่โค้ชแจก</span></li>
 <li><span>ควรเห็นจอขึ้น "โมเดลบนบอร์ด: Cough Detection" ดูสถานะซ้ายกับตัวเลข "ครั้ง" ขวา</span></li>
 <li><span>อ่านส่วน <code># SECURITY</code> บนหัวไฟล์ จดว่าอะไรส่ง อะไรไม่ออกจากบอร์ด</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ชื่อโมเดลบนจอ ตัวเลข "ครั้ง" เดินตอนไอ ไม่เดินตอนพูดปกติ (หรือจดได้ว่าเดินผิดกี่ครั้ง) ตอบได้ว่าเสียงจากไมค์ออกจากบอร์ดไหม</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> "ไม่พบโมเดล" แปลว่าบอร์ดไม่มีโมเดลชื่อนี้ แจ้งโค้ช "คะแนนไอ %" คือคะแนนของคลาสไอ ไม่ใช่ความดัง</div>
+<div class="see"><b>ควรเห็น</b> ชื่อโมเดลบนจอ ตัวเลข "ครั้ง" เดิน (บน Emulator เดินตามความดังของเสียง ไม่ได้แยกไอกับพูด การแยกจริงทำบนบอร์ด) ตอบได้ว่าเสียงจากไมค์ออกจากบอร์ดไหม</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> "ไม่พบโมเดล" แปลว่าบอร์ดไม่มีโมเดลชื่อนี้ แจ้งโค้ช "คะแนนไอ %" คือคะแนนของคลาสไอ ไม่ใช่ความดัง ตัวเลขที่จดบน Emulator ให้เขียนกำกับว่าเป็นผลจำลอง</div>
 </div>
 </div>
 <div class="tip"><b>ถ้ามีบอร์ด</b> กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) รอจอบอร์ดขึ้นชื่อโมเดล (ถึงราว 15 วินาที) ไอ (หรือเปิดคลิปเสียงไอ) 5 ครั้ง แล้วพูดปกติ 5 ครั้ง ไอครบ 5 ครั้งใน 1 นาที แถบแดง "ไอถี่" จะขึ้น ปุ่ม "รับทราบ" ปิดได้ บน Emulator ผลมาจากแผง <b>EDGE AI</b> (ป้าย จำลอง / SIM)</div>
@@ -666,7 +668,7 @@ p = <span class="hljs-built_in">int</span>(sc[e] * <span class="hljs-number">100
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s03-store.webp" alt="หน้า Local Edge AI Store กรอบ 2 Sign in with GitHub กรอบ 3 Connect a board กรอบ 4 ตัวกรอง IMU / motion กรอบ 5 ปุ่ม Deploy ของการ์ด Anomalous Vibration" style="max-height:420px" /></div>
-<div class="credit">ภาพจาก Local Edge AI Store ใน Chrome ตอนยังไม่ต่อบอร์ด เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก Local Edge AI Store ใน Chrome ตอนยังไม่ต่อบอร์ด เลขในภาพตรงกับขั้นทางขวา การ์ดในภาพเป็นแค่ตัวอย่างตำแหน่งปุ่ม Deploy ห้าม Deploy การ์ดที่มีป้าย "For Research Only"</div>
 </div>
 <div>
 <p style="font-size:.74em;margin:0">ใช้กับเพิ่มเติม A เท่านั้น และต้องมีบอร์ด</p>
