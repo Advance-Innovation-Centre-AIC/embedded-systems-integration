@@ -193,7 +193,9 @@
 | ร้านค้า | `hmi-pos-scene-basic` | `fridge_door` | ผ่าน · แก้ `fridge_door_open`→`fridge_door_opn` ไม่ผ่าน |
 | โรงงาน | `hmi-industry-scene-basic` (อ่านใน Emulator เท่านั้น: ไม่ขึ้นในช่องค้นหาของ Eva เปิดด้วยลิงก์) | `air_low` | ผ่าน · แก้ `air_low`→`air_lo` ไม่ผ่าน |
 | อาคาร | `hmi-building-scene-basic` | `server_room_hot` | ผ่าน · แก้ `srv_temp_high`→`srv_temp_hi` ไม่ผ่าน |
+| อาคาร | `hmi-building-scene-basic` | `meter_comm` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | พลังงาน | `hmi-energy-scene-basic` | `overvoltage` | ผ่าน · แก้ `grid_overvoltage`→`grid_overvolt` ไม่ผ่าน |
+| พลังงาน | `hmi-energy-scene-basic` | `sec_retained` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | เมือง | `hmi-city-ops-scene-basic` | `ambulance_route` | ผ่าน · แก้ `{"route":`→`{"rte":` ไม่ผ่าน |
 | ความปลอดภัย | `hmi-security-scene-basic` | `supervisory` | ผ่าน (ไม่มีผลแก้ชื่อที่ใช้ได้) |
 | ผู้สูงอายุ | `hmi-elder-care-scene-basic` | `med_cabinet` | ผ่าน (ไม่มีผลแก้ชื่อที่ใช้ได้) |
