@@ -108,7 +108,7 @@
   *ภาพสำรอง ถ่ายจาก BENTO Emulator: LIVE (ซ้าย) และ ขาด (ขวา)*
 - **ซ้อมส่งตัวอย่างเล็กลง reTerminal จริง ก่อนส่งงานของเรา:**
   1. ที่หน้า **Welcome** ของ BENTO IDE กดการ์ด **BENTO RPi (reTerminal)**
-  2. กด **Examples** ค้น `tiny-tank` กด **Open in Editor**
+  2. กด **Examples** ค้น `tiny-tank` กด **Open in Python**
   3. กด **Program to Device** ครั้งแรกในคาบ IDE ให้จับคู่ด้วย PIN ก่อน เหมือนคาบ 6 (PIN ของเจ้าของบอร์ด โค้ชบอก)
   4. ดูจอ reTerminal เพราะ TERMINAL ไม่ขึ้นข้อความของตัวอย่างนี้
   - **ควรเห็น:** IDE ขึ้น **Upload Successful** และโปรแกรมทำงานบนบอร์ด จอ reTerminal ขึ้นวงโค้งระดับน้ำ ข้อความ **ปั๊ม P-1: หยุด** ปุ่ม **เปิด/ปิดปั๊ม** และป้าย **SIM**
