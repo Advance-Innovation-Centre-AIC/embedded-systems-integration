@@ -231,7 +231,7 @@ Embedded Systems Integration · คาบ 10 / 15
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.64em;line-height:1.3;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>1 ภารกิจตรวจอย่างไร</b></td><td>ชี้กราฟนับเวลา บอกว่าภารกิจดูข้อความที่บอร์ดส่ง ไม่ได้ดูว่าจอสวยไหม</td><td>เลือก <b>ถังน้ำเล็ก</b> กด ×10 กด <b>ถังน้ำเกือบหมด</b> แล้วหาแถว <code>tiny/pump/cmd</code> ในแผงข้อความ</td><td>รู้ว่าภารกิจนับจากข้อความที่บอร์ดส่งทันเวลา จึงแก้ที่การส่ง ไม่ใช่แต่งจอเพิ่ม</td></tr>
+<tr><td><b>1 ต่อจากคาบ 9 ภารกิจตรวจอย่างไร</b></td><td>ชี้กราฟนับเวลา ทวนว่าคาบ 9 ภารกิจถังน้ำเล็กขึ้น ไม่ผ่าน เพราะไม่มีบอร์ดสั่งปั๊มทัน</td><td>เปิด Scene ที่ใช้ในคาบ 9 เลือก <b>ถังน้ำเล็ก</b> กด ×10 กด <b>ถังน้ำเกือบหมด</b> แล้วหาแถว <code>tiny/pump/cmd</code> ในแผงข้อความ</td><td>วันนี้เพิ่มภารกิจที่ตรวจ <b>ชื่อคำเตือน</b> ที่บอร์ดส่ง และจอที่ต้องบอกสถานะ ต่อยอดจากภารกิจที่เปิดดูแล้วในคาบ 9</td></tr>
 <tr><td><b>2 ชื่อคำเตือนที่บอร์ดส่ง</b></td><td>เปิด <code>hmi-machine-control-scene-mid</code> ชี้ <code>send()</code> ที่ใส่ชื่อคำเตือนลงข้อความ</td><td>เปิดแท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> แล้วอ่านบรรทัด <b>ค่าตอนตัดสิน</b></td><td>รู้ว่าจอเตือนอย่างเดียวไม่พอ ต้องส่งชื่อคำเตือนด้วย และดูค่าตอนตัดสินเมื่อผลไม่ตรงที่คิด</td></tr>
 <tr><td><b>3 ภาษาสถานะ</b></td><td>ชี้ภาพสี จังหวะ คำ เสียง ถามห้องว่าคนตาบอดสีอ่านจอนี้ได้ไหม</td><td>เปิด <code>hmi-machine-control-scene-mid</code> ใน Emulator หาคำบอกสถานะทุกคำบนจอ จดว่าแต่ละคำใช้สีอะไร</td><td>ออกแบบจอให้บอกสถานะด้วยคำและจังหวะด้วย ไม่พึ่งสีอย่างเดียว</td></tr>
 <tr><td><b>4 รีจิสเตอร์ PLC</b></td><td>ชี้ภาพบอร์ดถาม PLC ทีละครั้ง ได้ 599 หาร 10 เป็น 59.9 % แล้วสาธิตเปิดเซิร์ฟเวอร์ Modbus</td><td>เลือก <b>ฟาร์มผัก</b> เปิดแผงรีจิสเตอร์ PLC แท็บ <b>ค่าวัด</b> อ่านแถว <b>ระดับถัง</b> หาร 10 เทียบกับการ์ด</td><td>อ่านค่าจาก PLC แล้วแปลงเป็นหน่วยจริงได้ ก่อนเชื่อตัวเลขบนจอ</td></tr>
@@ -242,7 +242,7 @@ Embedded Systems Integration · คาบ 10 / 15
 
 ---
 
-## Scene ตรวจภารกิจอย่างไร: นับเวลาจากเงื่อนไข
+## ทวนจากคาบ 9: ภารกิจนับเวลาจากเงื่อนไข
 
 <div class="fig">
 <svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="Scene ตรวจภารกิจถังน้ำเล็ก: ระดับลงถึง 20 เปอร์เซ็นต์ เริ่มนับ 30 วินาที บอร์ดสั่งเปิดปั๊มทัน ข้อ 1 ผ่าน ระดับถึง 80 เริ่มนับ 10 วินาที บอร์ดสั่งปิดทัน ข้อ 2 ผ่าน และน้ำไม่ถึง 100">
@@ -275,29 +275,9 @@ Embedded Systems Integration · คาบ 10 / 15
 </svg>
 </div>
 
-ภารกิจไม่ได้ดูว่าจอสวยไหม ดูว่า**ข้อความที่บอร์ดส่ง**มาทันเวลาหลังเงื่อนไขเป็นจริงหรือเปล่า
+คาบ 9 เรากดเริ่มภารกิจถังน้ำเล็กตอนยังไม่มีบอร์ด ได้ **ไม่ผ่าน** เพราะไม่มีแถว `tiny/pump/cmd` · ภารกิจไม่ได้ดูว่าจอสวยไหม ดูว่า**ข้อความที่บอร์ดส่ง**มาทันเวลาหลังเงื่อนไขเป็นจริงหรือเปล่า
 
----
-
-## ลองเล่น: ตรวจภารกิจด้วยมือ ยังไม่ต้องมีบอร์ด
-
-<div class="play">
-<div>
-<div class="shot tall"><img src="img/guide/bs_mission.webp" alt="ถังน้ำเล็กตอนเหตุถังน้ำเกือบหมดกำลังเกิด การ์ดถังเป็นสีแดง" style="max-height:420px"></div>
-<div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene บทที่ 5 "ลองทำ 3 นาที"</div>
-</div>
-<div>
-<p><b>ก่อนเริ่ม</b> เปิดโปรแกรม BENTO Scene</p>
-<ol class="steps">
-<li><span>กด <b>เปลี่ยนระบบ</b> แล้วเลือก <b>ถังน้ำเล็ก</b><br>เปิดสวิตช์ <b>แผงช่าง</b><br>กด ×10</span></li>
-<li><span>กด <b>ถังน้ำเกือบหมด</b><br>เริ่มจับเวลา 30 วินาที</span></li>
-<li><span>ดูการ์ดปั๊ม และหาแถว <code>tiny/pump/cmd</code> ในแผงข้อความ</span></li>
-<li><span>ครบ 30 วินาที กด <b>รีเซ็ตระบบ</b></span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ไม่มีแถว <code>tiny/pump/cmd</code> เลย การ์ดปั๊มยังเขียน "หยุด รอคำสั่งจากบอร์ด" แปลว่าข้อ 1 <b>ไม่ผ่าน</b> ซึ่งถูกต้องเมื่อยังไม่มี BENTO App</div>
-<div class="tip">ตรวจภารกิจที่ ×10 ได้ (ราว 1–2 นาที) แต่บอร์ดต้องสั่งปิดทันทีที่ถึง 80 % เพราะที่ ×10 น้ำจาก 80 ถึง 100 % ใช้แค่ราว 7 วินาที</div>
-</div>
-</div>
+<div class="tip">ลองทวน: ถังน้ำเล็ก เปิดสวิตช์ <b>แผงช่าง</b> กด ×10 แล้วกด <b>ถังน้ำเกือบหมด</b> หาแถว <code>tiny/pump/cmd</code> ใน 30 วินาที ไม่มีแถวนี้ ข้อ 1 ก็ไม่ผ่าน · ที่ ×10 บอร์ดต้องสั่งปิดทันทีที่ถึง 80 % เพราะน้ำจาก 80 ถึง 100 % ใช้แค่ราว 7 วินาที</div>
 
 ---
 
@@ -320,32 +300,12 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <p>① ภารกิจดูว่า <b>ชื่อ</b>ที่ต้องการอยู่ใน <code>alarms</code> ภายในเวลาไหม</p>
 <p>② ถ้าจอเตือนอย่างเดียวแต่ไม่ส่ง <code>gateway/status</code> ภารกิจจะไม่ผ่าน</p>
 <p>③ แตะ <b>ส่งสถานะ</b> 1 ครั้งตอนปกติก่อนกดเริ่ม</p>
+<p>④ ที่แท็บ <b>ภารกิจ</b> (เหมือนคาบ 9) กด <b>เริ่ม</b> ถ้าขึ้น <b>ใช้ ×N</b> กดก่อน แล้วอ่านบรรทัด <b>ค่าตอนตัดสิน</b> ถ้าผลต่างจากที่คิด</p>
 </div>
 </div>
 </div>
 
 <div class="credit">คู่มือ BENTO Scene "บอร์ดตัดสิน แล้วรายงานทาง gateway/status" · send() (อ่านใน Emulator เท่านั้น) ใน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a></div>
-
----
-
-## ลองเล่น: ให้ Scene ตรวจให้ แล้วอ่าน "ค่าตอนตัดสิน"
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s09-speed.webp" alt="แท็บภารกิจของ Scene 0.6.7 ขึ้นว่า ภารกิจของระบบนี้เขียนสำหรับ ×10 ตอนนี้ระบบเดินที่ ×1 พร้อมปุ่ม ใช้ ×10 และปุ่มเริ่ม" style="max-height:170px"></div>
-<div style="overflow:hidden;width:584px;height:214px;border-radius:10px;border:1px solid #cfd8dc;margin-top:10px"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจผ่านครบทุกข้อใน 1 นาที 0 วินาที" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div>
-<div class="credit">บน: Scene 0.6.7 ถังน้ำเล็กที่เดิน ×1 ขณะภารกิจเขียนสำหรับ ×10 (① แท็บภารกิจและปุ่ม ใช้ ×N ② เริ่ม) · ล่าง: ภารกิจผ่าน (ขยายจากแท็บภารกิจ)</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>เปิดแผงเหตุขัดข้อง แล้วกดแท็บ <b>ภารกิจ</b><br>ถ้าแท็บขึ้นว่า "ภารกิจของระบบนี้เขียนสำหรับ ×N …" กดปุ่ม <b>ใช้ ×N</b> ก่อน</span></li>
-<li><span>กด <b>เริ่ม</b> หัวแท็บขึ้น "กำลังตรวจ" (ระหว่างตรวจเปลี่ยนความเร็วไม่ได้ จึงต้องตั้งก่อน)</span></li>
-<li><span>ดูแต่ละข้อ: รอเงื่อนไข → กำลังนับ → ผ่าน หรือ ไม่ผ่าน</span></li>
-<li><span>อ่านบรรทัด <b>ค่าตอนตัดสิน</b> ถ้าผลต่างจากที่คิด</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ระหว่างตรวจ ปุ่มความเร็วกดไม่ได้ · กดรีเซ็ตกลางทาง ผลเป็น <b>ยังตัดสินไม่ได้</b> (ไม่ใช่ ไม่ผ่าน) กด <b>ตรวจอีกครั้ง</b></div>
-</div>
-</div>
 
 ---
 
@@ -404,17 +364,15 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 </div>
 
 ---
+## ทวนจากคาบ 7: บอร์ดถาม PLC ตอบ ทุกครั้ง
 
-## PLC ไม่ส่งค่ามาเอง บอร์ดต้องถามทุกครั้ง
+<div class="fig"><img src="img/guide/fnd_modbus_th.svg" alt="บอร์ดถาม PLC ใน Scene Unit 1 FC4 ที่อยู่ 3 ได้คำตอบ 599" style="background:#fff;max-height:280px"></div>
 
-<div class="duo">
-<figure><img src="img/guide/fnd_modbus_th.svg" alt="บอร์ดถาม PLC ใน Scene Unit 1 FC4 ที่อยู่ 3 ได้คำตอบ 599" style="background:#fff;max-height:280px"><figcaption>คำขอหนึ่งครั้ง คำตอบหนึ่งครั้ง · 599 ÷ 10 = 59.9 %</figcaption></figure>
-<figure><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์สี่ชนิดของ PLC ในฟาร์มผัก" style="background:#fff;max-height:280px"><figcaption>รีจิสเตอร์ 4 ชนิด ที่อยู่เริ่มจาก 0 · Coil 1 กับ Holding 1 เป็นคนละช่อง</figcaption></figure>
-</div>
+คาบ 7 เรารู้แล้วว่า PLC ไม่ส่งค่ามาเอง คำขอหนึ่งครั้ง คำตอบหนึ่งครั้ง · 599 ÷ 10 = 59.9 % · รีจิสเตอร์ 4 ชนิดที่อยู่เริ่มจาก 0 วันนี้ต่างตรงที่ PLC อยู่ใน Scene ของเรา ดูแผงรีจิสเตอร์ได้เลย
 
 <div class="warn">Modbus TCP ไม่มีการล็อกอินในตัว ใครเข้าถึงพอร์ตได้ก็สั่งได้ ตัวอย่างส่วนใหญ่ในคาบนี้อ่านอย่างเดียว ส่วน <code>hmi-farm-scene-mid</code> (บรรทัด 542) <code>hmi-machine-control-scene-mid</code> (บรรทัด 762 และ 784 สั่ง coil 0 ปั๊ม HPU) และ <code>modbus-tank-pump</code> (บรรทัด 223 และ 225) เขียนได้เมื่อเปิดช่วงที่เขียนได้ ระบบหยุดฉุกเฉินอยู่ที่ตัวเครื่องเสมอ</div>
 
-<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 4 (PLC และ Modbus TCP) และ 5 (รีจิสเตอร์สี่ชนิด)</div>
+<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 4 (PLC และ Modbus TCP) และ 5 (รีจิสเตอร์สี่ชนิด) · ภาพจากคาบ 7</div>
 
 ---
 
@@ -485,7 +443,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 ---
 
-## มาตรฐาน 13 ข้อ: ข้อ 1–9 อ่านจากโค้ด ข้อ 10–13 ต้องรันจริง
+## ต่อจากคาบ 6: มาตรฐาน 13 ข้อ วันนี้ถึงข้อ 10–13 ที่ต้องรันจริง
 
 <div class="cols">
 <div class="c55">
@@ -495,6 +453,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 </div>
 <div>
 <div class="anim-in">
+<p style="font-size:.78em">คาบ 6 เราตรวจข้อ 1–9 จากโค้ดเอง วันนี้ Scene ตรวจให้ในรายงานเดียว</p>
 <p style="font-size:.78em"><b style="color:#2e7d32">PASS</b> · <b style="color:#c62828">FAIL</b> · N/A อ่านจากโค้ด แต่ละข้อที่ FAIL บอกเลขบรรทัดให้</p>
 <p style="font-size:.78em"><b>ตรวจตอนรัน</b> แปลว่าโค้ดไม่พอ ต้องรันบนบอร์ดจริง แล้วเก็บหลักฐานเอง</p>
 <p style="font-size:.78em">ข้อ 10 ชื่อขึ้นในรายการบอร์ด · 11 ค่าบนจอเปลี่ยนตาม Scene · 12 ทุกคำสั่งได้คำตอบ · 13 เกิดเหตุแล้วเตือนตามคาด</p>
@@ -538,15 +497,7 @@ def send():                  # 529
 <div class="credit"><a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a> (อ่านใน Emulator เท่านั้น: ไม่ขึ้นในช่องค้นหาของ Eva เปิดด้วยลิงก์) · คู่มือฯ ตอนที่ 21 ขั้น 21.13 และ 21.25</div>
 
 ---
-
-## HMI Studio: แก้หน้าจอด้วยการคลิก โค้ดของเรายังอยู่
-
-<div class="anim-in" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
-<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s1.webp" alt="HMI Studio หน้าต่างเริ่มจากแม่แบบ" style="filter:none;border-radius:8px;width:100%;height:150px;object-fit:cover;object-position:0 0"><figcaption>ปุ่ม <b>BENTO HMI Studio</b> เริ่มจากแม่แบบ · ตัวอย่างใช้ <b>Open in HMI Studio</b></figcaption></figure>
-<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s3.webp" alt="วางวงโค้งบนจอ" style="filter:none;border-radius:8px;width:100%;height:150px;object-fit:cover;object-position:40% 40%"><figcaption>วางวิดเจ็ต ปรับขนาด สีตามโทเคน</figcaption></figure>
-<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s7.webp" alt="เหตุการณ์ของปุ่ม เมื่อแตะเรียกฟังก์ชันของเรา" style="filter:none;border-radius:8px;width:100%;height:150px;object-fit:cover;object-position:100% 30%"><figcaption>เหตุการณ์ "เมื่อแตะ → เรียกฟังก์ชันของฉัน"</figcaption></figure>
-<figure style="margin:0"><img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="แก้หน้าจอแล้วกด Emulator จอใน Emulator เปลี่ยนตาม" style="filter:none;border-radius:8px;width:100%;height:150px;object-fit:cover;object-position:100% 40%"><figcaption>กด <b>Emulator</b> ใน Studio จอเปลี่ยน โค้ดของเรายังอยู่</figcaption></figure>
-</div>
+## ทวนจากคาบ 6 และ 8: HMI Studio ตัวเดิม โค้ดของเรายังอยู่
 
 <div class="cols">
 <div>
@@ -562,12 +513,16 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 ```
 
 </div>
-<div class="c40">
+<div class="c45">
+<div class="anim-in">
+<p>คาบ 6 เราแต่งจอใน Studio คาบ 8 ส่งโค้ดจาก Studio ลงบอร์ด วันนี้ใช้ตัวเดิมกับตัวอย่างของสายเรา</p>
+<p>ที่ใหม่วันนี้: เปิดด้วย <b>Open in HMI Studio</b> จากตัวอย่าง แล้วให้ Scene ตรวจซ้ำหลังแก้</p>
+</div>
 <div class="tip"><b>Save project</b> เก็บเป็น <code>.zip</code> ไว้ใช้คาบ 11 · ภาษาไทยใช้ตัวอักษร 20 px ขึ้นไป</div>
 </div>
 </div>
 
-<div class="credit">ภาพจาก BENTO IDE · คู่มือฯ ส่วนที่ 2 "โปรเจกต์แรกด้วย HMI Studio" ขั้น s1 s3 s7 s13</div>
+<div class="credit">ภาพ Studio และบรรทัดเครื่องหมายสอนแล้วในคาบ 6 (บรรทัดเครื่องหมาย) และคาบ 8 (ส่งโค้ดจาก Studio ลงบอร์ด)</div>
 
 ---
 
@@ -628,35 +583,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <div class="tip">หน้างานจริงไม่ตรงกับระบบไหนเลย: ทำกิจกรรม 1–3 กับระบบที่ใกล้ที่สุด แล้วเลือก <b>กิจกรรมทางเลือก</b> สร้างหน้างานของทีมเองแทนกิจกรรม 4</div>
 
 ---
-
-## ลงตัวอย่างบน reTerminal (1/2): จับคู่ BENTO IDE กับบอร์ด
-
-<div class="play" style="grid-template-columns:1.25fr 1fr">
-<div>
-<div class="duo">
-<figure><img src="img/course/rt_step2_ide_pin_card_masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE บอกให้เปิด Settings > BENTO IDE บนบอร์ด แล้วใส่รหัส PIN 6 หลัก (ปิดไว้) หมดอายุใน 2 นาที" style="max-height:150px"><figcaption style="font-size:.7em">ขั้น 2 การ์ดใน IDE</figcaption></figure>
-<figure><img src="img/course/rt_step1_settings_bento_ide.webp" alt="จอ reTerminal หน้า Settings เมนู BENTO IDE มีช่องใส่ PIN from BENTO IDE หกช่อง และปุ่มตัวเลข" style="max-height:150px"><figcaption style="font-size:.7em">ขั้น 3 Settings › BENTO IDE</figcaption></figure>
-<figure><img src="img/course/rt_step3_board_pin_pad_empty.webp" alt="จอ reTerminal ถาม Enter your BENTO PIN พร้อมปุ่มตัวเลข ช่องว่าง" style="max-height:150px"><figcaption style="font-size:.7em">ขั้น 4 PIN ของเจ้าของบอร์ด</figcaption></figure>
-<figure><img src="img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ดใน IDE ถามว่า Is this your board? มีปุ่ม No และ Yes ชื่อบอร์ดถูกปิดไว้" style="max-height:150px"><figcaption style="font-size:.7em">ขั้น 5 Is this your board?</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO IDE และจอ reTerminal จริง · เลขรหัสและชื่อบอร์ดในภาพถูกปิดไว้</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>ใน BENTO IDE ที่ <b>Welcome</b> เลือกการ์ด <b>BENTO RPi (reTerminal)</b> กด <b>Examples</b> ค้น <code>hmi-pos-scene-basic</code> กด <b>Open in Python</b></span></li>
-<li><span>กด <b>Program to Device</b> IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อมรหัส PIN 6 หลัก หมดอายุใน 2 นาที</span></li>
-<li><span>ที่จอ reTerminal เปิด <b>Settings</b> เลือก <b>BENTO IDE</b> แตะตัวเลขใส่รหัสจากการ์ด</span></li>
-<li><span>จอ reTerminal ถาม <b>Enter your BENTO PIN</b> ใส่ PIN ของเจ้าของบอร์ดเอง (โค้ชบอก ไม่ต้องจดลงใบงานหรือถ่ายภาพ) แล้วกด <b>OK</b></span></li>
-<li><span>IDE ขึ้นการ์ด <b>Is this your board?</b> ถ้าใช่บอร์ดของเรากด <b>Yes</b></span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> การ์ด <b>Is this your board?</b> ขึ้นใน IDE หลังใส่ PIN บนบอร์ดครบ</div>
-<div class="tip"><b>ไม่มีบอร์ด</b> ข้ามสองหน้านี้ ใช้ <b>Run on Emulator</b> กับตัวอย่างเดียวกัน กิจกรรม 1 ทำต่อได้ทุกขั้น</div>
-</div>
-</div>
-
----
-
-## ลงตัวอย่างบน reTerminal (2/2): ดูจอบอร์ดกับ TERMINAL
+## ทวนจากคาบ 6 และ 9: ลงตัวอย่างบน reTerminal ด้วย Program to Device
 
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
@@ -664,13 +591,14 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <div class="credit">ภาพจากจอ reTerminal จริง ตัวอย่าง hmi-pos-scene-basic หลัง Program to Device · ป้ายมุมล่างซ้าย SIM = ยังไม่ได้ใส่ที่อยู่ Scene จอใช้ค่าจำลอง</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 5">
-<li><span>ดูแผง <b>TERMINAL</b> ใน IDE รอจนขึ้น <b>Upload Successful</b> แล้วเปิดจอ reTerminal</span></li>
-<li><span>ดูป้ายมุมล่างซ้ายของจอ reTerminal ว่าเป็น <b>SIM  Set SCENE_IP first</b></span></li>
-<li><span>อ่านบรรทัด <b>Picture memory</b> ใน TERMINAL บอกขนาดภาพที่จอนี้ใช้</span></li>
+<p style="font-size:.85em">จับคู่ PIN ทำแล้วในคาบ 6 และคาบ 9 (ใบงานหัวข้อ 3 มีภาพทุกขั้น) ทำครั้งเดียวต่อคาบ</p>
+<ol class="steps">
+<li><span>ใน BENTO IDE ที่ <b>Welcome</b> เลือกการ์ด <b>BENTO RPi (reTerminal)</b> กด <b>Examples</b> ค้น <code>hmi-pos-scene-basic</code> กด <b>Open in Python</b></span></li>
+<li><span>กด <b>Program to Device</b> ใส่ PIN จากการ์ดที่ <b>Settings › BENTO IDE</b> บนบอร์ด แล้วใส่ PIN ของเจ้าของบอร์ดเอง (โค้ชบอก ไม่ต้องจดหรือถ่ายภาพ) ถ้าการ์ด <b>Is this your board?</b> ขึ้น กด <b>Yes</b></span></li>
+<li><span>ดูแผง <b>TERMINAL</b> รอจนขึ้น <b>Upload Successful</b> แล้วดูป้ายมุมล่างซ้ายของจอ reTerminal ว่าเป็น <b>SIM  Set SCENE_IP first</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> TERMINAL ขึ้น <b>Upload Successful</b> และไม่มี <code>Traceback</code> · จอ reTerminal ขึ้นร้านกาแฟสาขาตามภาพ ป้ายมุมล่างซ้ายเป็น SIM</div>
-<div class="tip">จับคู่แล้ว ลงตัวอย่างอื่นต่อในคาบเดียวกันได้ด้วย <b>Program to Device</b> ไม่ต้องจับคู่ใหม่ · TERMINAL อาจไม่โชว์บรรทัดแรก ๆ หลัง <code>Restarted MicroPython</code> ให้ดูที่จอบอร์ด หรือกด <b>Ctrl+C</b> แล้ว Run ใหม่</div>
+<div class="tip"><b>ไม่มีบอร์ด</b> ข้ามหน้านี้ ใช้ <b>Run on Emulator</b> กับตัวอย่างเดียวกัน กิจกรรม 1 ทำต่อได้ทุกขั้น · จับคู่แล้ว ลงตัวอย่างอื่นต่อได้ ไม่ต้องจับคู่ใหม่</div>
 <div class="coach"><b>โค้ชสาธิต</b> ขั้นที่ต่อ Scene จริงบน reTerminal (ป้ายเป็น <b>LIVE</b>) อยู่ในกิจกรรม 1 ข้อ 4</div>
 </div>
 </div>
@@ -690,7 +618,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <li><span>ใน BENTO IDE กด <b>Examples</b> ค้น id ของสายเรา กด <b>Open in Python</b></span></li>
 <li><span>ที่ Scene กด <b>เปลี่ยนระบบ</b> เลือกระบบของสายเรา แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้วกดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด</span></li>
 <li><span>ใน IDE เลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code> แล้ววางทับ กด <b>Run on Emulator</b></span></li>
-<li><span><b>โค้ชสาธิต (ต่อ Scene จริงบน reTerminal ที่จับคู่แล้ว)</b> กด <b>Program to Device</b> รอจนป้ายมุมจอเป็น <b>LIVE</b> (ลงตัวอย่างเปล่าที่ยังเป็น SIM ทำเองได้ตามสองหน้าก่อน)</span></li>
+<li><span><b>โค้ชสาธิต (ต่อ Scene จริงบน reTerminal ที่จับคู่แล้ว)</b> กด <b>Program to Device</b> รอจนป้ายมุมจอเป็น <b>LIVE</b> (ลงตัวอย่างเปล่าที่ยังเป็น SIM ทำเองได้ตามหน้าก่อน)</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แผง <b>ต่อบอร์ด</b> ของ Scene ขึ้นชื่อบอร์ดของตัวอย่าง (ในภาพ <code>bento-pos-basic-…</code>) พร้อมคำว่า <b>Connected</b> · ถ้าลงบอร์ด ป้ายมุมจอ reTerminal เป็น LIVE</div>
 <div class="tip"><b>ไม่มีบอร์ด</b> ทำขั้น 1–3 ด้วย Emulator แล้วข้ามขั้น 4 ผลของ Scene ในหน้าถัดไปได้เหมือนกัน</div>
