@@ -1013,11 +1013,11 @@ time.sleep_ms(LOOP_MS)
 <div class="play">
 <div>
 
-| ภารกิจใน Scene | เปิดตัวอย่างนี้ | บอร์ดต้องรายงาน |
-|---|---|---|
-| <code>room_hot</code> ห้องร้อนเกิน 30 °C ต้องเตือน | <a href="https://ide.bentoedge.com/?example=hmi-ambient-evening" target="_blank"><code>hmi-ambient-evening</code></a> | <code>room_too_hot</code> |
-| <code>plant_water</code> ต้นไม้ขาดน้ำ ต้องบอกให้รดน้ำ | <a href="https://ide.bentoedge.com/?example=hmi-ambient-nature-lake" target="_blank"><code>hmi-ambient-nature-lake</code></a> | <code>plant_dry</code> |
-| <code>stuffy_air</code> CO2 เกิน 1200 ppm ต้องบอกให้เปิดหน้าต่าง | <a href="https://ide.bentoedge.com/?example=hmi-ambient-kinder-clock" target="_blank"><code>hmi-ambient-kinder-clock</code></a> | <code>co2_high</code> |
+| ภารกิจใน Scene | เปิดตัวอย่างนี้ | บอร์ดต้องรายงาน | ผลที่ Scene ตัดสิน |
+|---|---|---|---|
+| <code>room_hot</code> ห้องร้อนเกิน 30 °C ต้องเตือน | <a href="https://ide.bentoedge.com/?example=hmi-ambient-evening" target="_blank"><code>hmi-ambient-evening</code></a> | <code>room_too_hot</code> | ผ่าน |
+| <code>plant_water</code> ต้นไม้ขาดน้ำ ต้องบอกให้รดน้ำ | <a href="https://ide.bentoedge.com/?example=hmi-ambient-nature-lake" target="_blank"><code>hmi-ambient-nature-lake</code></a> | <code>plant_dry</code> | ผ่าน |
+| <code>stuffy_air</code> CO2 เกิน 1200 ppm ต้องบอกให้เปิดหน้าต่าง | <a href="https://ide.bentoedge.com/?example=hmi-ambient-kinder-clock" target="_blank"><code>hmi-ambient-kinder-clock</code></a> | <code>co2_high</code> | ผ่าน |
 
 <div style="display:flex;gap:6px;margin:6px 0"><img src="img/course/s03-room-hot-pass.webp" alt="การ์ดภารกิจ room_hot ใน Scene ขึ้น Pass" style="height:92px;width:auto;max-width:none;filter:none"><img src="img/course/s03-plant-water-pass.webp" alt="การ์ดภารกิจ plant_water ใน Scene ขึ้น Pass" style="height:92px;width:auto;max-width:none;filter:none"><img src="img/course/s03-stuffy-air-pass.webp" alt="การ์ดภารกิจ stuffy_air ใน Scene ขึ้น Pass" style="height:92px;width:auto;max-width:none;filter:none"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจออังกฤษ) การ์ดภารกิจขึ้น Pass</div>
@@ -1027,7 +1027,7 @@ time.sleep_ms(LOOP_MS)
 </div>
 <div>
 <div class="tip"><b>ขั้นตอนทีละข้อ</b> อยู่หน้าถัดไป ทำตามหนังสือตอน E03 (ห้องของฉัน) แล้วดูภารกิจในแท็บภารกิจ · ถ้ากดเริ่มภารกิจโดยไม่ได้รันตัวอย่าง การ์ดจะขึ้น <b>Fail</b> เพราะไม่มีบอร์ดรายงาน</div>
-<div class="see"><b>ผ่านเมื่อ</b> รันตัวอย่างที่ผูกกับภารกิจจาก Explorer แล้วการ์ดของภารกิจนั้นขึ้นผ่าน</div>
+<div class="see"><b>ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10</b> แล้วการ์ดของภารกิจนั้นขึ้นผ่าน</div>
 </div>
 </div>
 

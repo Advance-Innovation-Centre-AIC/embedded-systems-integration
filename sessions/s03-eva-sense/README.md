@@ -180,15 +180,15 @@
   6. ใน Scene เปิดแท็บ **ภารกิจ** (Missions) ของแผงเหตุขัดข้อง กดเริ่ม (**Start**) ภารกิจที่ตรงกับตัวอย่าง (ควรเห็น การ์ดภารกิจขึ้น **Pass**) ถ้ากดเริ่มโดยไม่ได้รันตัวอย่าง การ์ดจะขึ้น **Fail** เพราะไม่มีบอร์ดรายงาน
   - **ติดขัด:** TERMINAL ขึ้น `refused` แปลว่า IDE ยังไม่ได้จับคู่กับระบบที่เปิดอยู่ ให้จับคู่ใหม่ที่ขั้น 3 ถ้าสลับระบบใน Scene ก็ต้องจับคู่ใหม่
 
-  | ภารกิจใน Scene | เปิดตัวอย่างนี้ | บอร์ดต้องรายงาน |
-  |---|---|---|
-  | `room_hot` ห้องร้อนเกิน 30 °C ต้องเตือน | [`hmi-ambient-evening`](https://ide.bentoedge.com/?example=hmi-ambient-evening) | `room_too_hot` |
-  | `plant_water` ต้นไม้ขาดน้ำ ต้องบอกให้รดน้ำ | [`hmi-ambient-nature-lake`](https://ide.bentoedge.com/?example=hmi-ambient-nature-lake) | `plant_dry` |
-  | `stuffy_air` CO2 เกิน 1200 ppm ต้องบอกให้เปิดหน้าต่าง | [`hmi-ambient-kinder-clock`](https://ide.bentoedge.com/?example=hmi-ambient-kinder-clock) | `co2_high` |
+  | ภารกิจใน Scene | เปิดตัวอย่างนี้ | บอร์ดต้องรายงาน | ผลที่ Scene ตัดสิน |
+  |---|---|---|---|
+  | `room_hot` ห้องร้อนเกิน 30 °C ต้องเตือน | [`hmi-ambient-evening`](https://ide.bentoedge.com/?example=hmi-ambient-evening) | `room_too_hot` | ผ่าน |
+  | `plant_water` ต้นไม้ขาดน้ำ ต้องบอกให้รดน้ำ | [`hmi-ambient-nature-lake`](https://ide.bentoedge.com/?example=hmi-ambient-nature-lake) | `plant_dry` | ผ่าน |
+  | `stuffy_air` CO2 เกิน 1200 ppm ต้องบอกให้เปิดหน้าต่าง | [`hmi-ambient-kinder-clock`](https://ide.bentoedge.com/?example=hmi-ambient-kinder-clock) | `co2_high` | ผ่าน |
 
 - **ควรเห็น:** การ์ดของภารกิจนั้นขึ้น **ผ่าน**
 - **บอร์ดยังไม่พร้อม:** ไม่ต้องรอบอร์ด ทางนี้รันบน Emulator อยู่แล้ว
-- **ผ่านเมื่อ:** รันตัวอย่างที่ผูกกับภารกิจจาก Explorer แล้วการ์ดของภารกิจนั้นขึ้นผ่าน
+- ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 แล้วการ์ดของภารกิจนั้นขึ้นผ่าน
 - **ติดขัด:** การ์ดไม่ขึ้นผ่าน ตรวจว่าเปิดตัวอย่างที่ตรงกับแถวในตาราง และยังไม่ได้แก้ข้อความในไฟล์
 
 ### งานรวม: ประกอบอุปกรณ์ภาคสนามตัวแรก ที่ฟังเสียงเครื่องจักร ตัดสิน เตือน และรอรับทราบ (ระดับ 5)
