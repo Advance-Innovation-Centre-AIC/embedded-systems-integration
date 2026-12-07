@@ -252,7 +252,7 @@ Embedded Systems Integration คาบ 4 / 15
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ค่ากระโดดขึ้นวูบเดียวแล้วลง ป้ายไหนจะเปลี่ยนสี</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>) กด <b>Run on Emulator</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>) กด <b>Run on Emulator</b></span></li>
 <li><span>ดูป้ายซ้าย "เชื่อทันที" กับป้ายขวา "ยืนยัน 3 รอบ" นับว่าป้ายไหนเปลี่ยนบ่อยกว่า</span></li>
 <li><span>อ่าน บรรทัด 16 <code>CONFIRM_N = 3</code> กับบรรทัด 17 <code>LOOP_MS = 250</code> แล้วคิดว่าช้าไปกี่วินาที</span></li>
 <li><span>แก้ <code>CONFIRM_N</code> เป็น 1 กด <b>Run on Emulator</b> อีกครั้ง ป้ายขวาเป็นอย่างไร</span></li>
@@ -294,7 +294,7 @@ Embedded Systems Integration คาบ 4 / 15
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> เครื่องสองเครื่องสั่นไม่เท่ากันตอนปกติ ตัวเลขแบบไหนเทียบกันได้</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank"><code>aiot-s07-01-imu-vibration-monitor</code></a> กด <b>Run on Emulator</b> ปล่อยนิ่งให้เก็บเส้นฐาน 3 หน้าต่างแรก</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank"><code>aiot-s07-01-imu-vibration-monitor</code></a> กด <b>Run on Emulator</b> ปล่อยนิ่งให้เก็บเส้นฐาน 3 หน้าต่างแรก</span></li>
 <li><span>ในแผง <b>HW</b> กด <b>Shake</b> ดูเส้น RMS กับตัวเลขขวามือ</span></li>
 <li><span>อ่านกับดักบนหัวไฟล์: เส้นฐานต้องเก็บตอนเครื่องเดินปกติ</span></li>
 </ol>
@@ -329,7 +329,7 @@ Embedded Systems Integration คาบ 4 / 15
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> เด็กร้อง 10 วินาทีแล้วเงียบ จอควรเตือนพ่อแม่ไหม</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> ปล่อย <code>SCENE_IP = ""</code> ว่างไว้ กด <b>Run on Emulator</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> ปล่อย <code>SCENE_IP = ""</code> ว่างไว้ กด <b>Run on Emulator</b></span></li>
 <li><span>เปิดแผง <b>EDGE AI</b> ใต้จอจำลอง กด <b>Start</b> ที่ <b>Audio in</b> เลือก <b>Test siren</b> (ตัวเลือกมี Off, Microphone, Test siren, Audio file) แล้วดูว่าตัวเลขเดิน</span></li>
 <li><span>ดูบรรทัด "ร้องมา __ วินาที" กับ "ยังไม่ถึง 20 วินาที"</span></li>
 <li><span>หา <code>ALERT_MS</code> กับ <code>END_MS</code> ใต้ <code># ===== ตั้งค่า</code></span></li>
@@ -403,7 +403,7 @@ Embedded Systems Integration คาบ 4 / 15
 <div>
 <p style="font-size:.78em;margin:0"><b>ลองเล่น: หา K, N และ DEF_TH ในจอนับเสียงไอ</b> คะแนนสูงครั้งเดียวยังไม่ใช่เหตุการณ์</p>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> กด <b>Run on Emulator</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> กด <b>Run on Emulator</b></span></li>
 <li><span>หาบรรทัด 69 <code>K, N = 3, 5</code> และบรรทัด 72 <code>DEF_TH = (40, 65, 30)</code></span></li>
 <li><span>ดูสถานะบนจอ สามแบบ: เงียบ, เหมือนเสียงไอ, ไอ ! แล้วจับคู่กับ ไม่ใช่, ไม่แน่ใจ, ใช่</span></li>
 </ol>
@@ -457,7 +457,7 @@ Embedded Systems Integration คาบ 4 / 15
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> พูดปกติใกล้ไมค์ ตัวเลข "ครั้ง" จะเดินไหม</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> ปล่อยบรรทัด 1 <code>SCENE_IP = ""</code> ว่างไว้</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> ปล่อยบรรทัด 1 <code>SCENE_IP = ""</code> ว่างไว้</span></li>
 <li><span>บรรทัด 66 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>เปิดแผง <b>EDGE AI</b> ใต้จอจำลอง กด <b>Start</b> ที่ <b>Audio in</b> เลือก <b>Test siren</b> หรือ <b>Audio file</b> ที่โค้ชแจก</span></li>
 <li><span>ควรเห็นจอขึ้น "โมเดลบนบอร์ด: Cough Detection" ดูสถานะซ้ายกับตัวเลข "ครั้ง" ขวา</span></li>

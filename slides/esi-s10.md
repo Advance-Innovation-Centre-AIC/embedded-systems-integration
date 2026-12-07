@@ -443,7 +443,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ชื่อคำเตือนหายไป 1 ตัวอักษร จอยังเตือนอยู่ไหม แล้วภารกิจจะตัดสินว่าอะไร</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a> กด <b>Open in Python</b> วาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 กด <b>Run on Emulator</b> แล้วให้ภารกิจ <code>fridge_door</code> ตัดสินก่อน 1 ครั้งโดยยังไม่แก้</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a> กด <b>Open in Python</b> วาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 กด <b>Run on Emulator</b> แล้วให้ภารกิจ <code>fridge_door</code> ตัดสินก่อน 1 ครั้งโดยยังไม่แก้</span></li>
 <li><span>แก้บรรทัด 394 จาก <code>a.append("fridge_door_open")</code> เป็น <code>a.append("fridge_door_opn")</code> (ตัวอักษร e หายไป 1 ตัว)</span></li>
 <li><span>กด <b>Run on Emulator</b> อีกครั้ง ที่ Scene กด <b>เริ่ม</b> ภารกิจ <code>fridge_door</code> ใหม่ อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span></li>
 </ol>
@@ -628,7 +628,7 @@ def send():            # 529
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> คนตาบอดสีดูจอนี้แล้ว จะยังอ่านสถานะออกไหม</div>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> (ตัวนี้เป็นของ Dev Kit ไม่ขึ้นในช่องค้นหาของ Eva) กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> (ตัวนี้เป็นของ Dev Kit ไม่ขึ้นในช่องค้นหาของ Eva) กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b></span></li>
 <li><span>หาคำบอกสถานะบนจอทุกคำ (มุมบน การ์ดน้ำมัน การ์ด PLC ปุ่มแถวล่าง) จดว่าแต่ละคำใช้สีอะไร</span></li>
 <li><span>วงคำที่ใช้สีขัดกับหลัก "ปกติเป็นสีเทา" เก็บไว้เป็นตัวเลือกของกิจกรรม 4</span></li>
 </ol>

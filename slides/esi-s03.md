@@ -268,7 +268,7 @@ Embedded Systems Integration คาบ 3 / 15
 <div>
 <div class="think"><b>ทายก่อนรัน</b> กด USER BTN 1 ค้างไว้ ไฟ RGB จะติดค้าง กะพริบ หรือติดแวบเดียว</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด) กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด) กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>พอหัวแผงขึ้น <b>running</b> กด <b>USER BTN 1</b> ในแผงค้างไว้ ดูไฟ <b>RGB</b> แล้วปล่อย</span></li>
 <li><span>อ่านโค้ด: หา <code>is_pressed()</code> ใน <code>for</code> (บรรทัด 10–11) ที่อ่านปุ่ม 20 รอบ รอบละ 0.2 วินาที</span></li>
 <li><span>ถามตัวเอง: ถ้าจะนับว่ากดกี่ครั้ง ต้องจำค่าอะไรของรอบก่อน</span></li>
@@ -305,7 +305,7 @@ Embedded Systems Integration คาบ 3 / 15
 <div>
 <div class="think"><b>ทายก่อนรัน</b> ปล่อยลูกบิดไว้เฉย ๆ โปรแกรมจะรายงานค่าใหม่บ่อยแค่ไหน</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a> ด้วย <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a> ด้วย <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>ในแผง <b>HW</b> หมุน <b>POTEN</b> ช้า ๆ แล้วปล่อยมือ ดูเส้นต่อเนื่อง (ค่าดิบ) กับเส้นขั้นบันได (ค่าที่รายงาน)</span></li>
 <li><span>อ่านบรรทัดล่าง "อ่าน __ ครั้ง / รายงาน __ ครั้ง" แล้วจดไว้</span></li>
 <li><span>แก้ 1 จุด: บรรทัด 35 เป็น <code>DEAD_PCT = 0</code> กด <b>Run on Emulator</b> อีกครั้ง (ถ้ามีบอร์ด กด <b>Program to Device</b> ถามว่าแทนที่ กด <b>Replace</b>) ดู "อ่านกี่ครั้ง รายงานจริงกี่ครั้ง" ตอนมือไม่ได้แตะ</span></li>
@@ -437,7 +437,7 @@ Embedded Systems Integration คาบ 3 / 15
 <div>
 <div class="think"><b>ทายก่อนรัน</b> ลูปที่หลับ 200 ms ทุกรอบ ผ่านไป 40 รอบ จะช้ากว่านาฬิกาไหม</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ด้วย <b>Open in Python</b> กด <b>Run on Emulator</b> ดูเลข "ช้าสะสม" ท่าที่ 1 แล้วท่าที่ 2</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ด้วย <b>Open in Python</b> กด <b>Run on Emulator</b> ดูเลข "ช้าสะสม" ท่าที่ 1 แล้วท่าที่ 2</span></li>
 <li><span>อ่าน: ท่าที่ 1 หลับ 200 ms ทุกรอบ ท่าที่ 2 หักเวลางานออกก่อนหลับ</span></li>
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> กด <b>Run on Emulator</b> แล้วกด <b>USER BTN 1</b> ในแผง HW ระหว่างรอส่ง</span></li>
 <li><span>เทียบเลขรอบลูปกับเลขที่ส่งแล้ว</span></li>
@@ -611,7 +611,7 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 <p style="font-size:.7em;margin:.1em 0"><b>เปิด</b> ทีละไฟล์ด้วย <b>Examples</b> → <b>Open in Python</b> แล้วกด <b>Run on Emulator</b> (ถ้ามีบอร์ด กด <b>Program to Device</b>) <b>ใช้จริง:</b> ปุ่มบนจอสั่งไฟหน้าเครื่อง และไฟสถานะบนจอที่ตามปุ่มจริง</p>
 <div class="think"><b>ทายก่อนรัน</b> แตะปุ่ม ON บนจอ ไฟดวงไหนติด และโปรแกรมรู้ได้อย่างไรว่ามีคนแตะ</div>
 <ol class="steps" style="font-size:.7em">
-<li><span><a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control" target="_blank"><code>aiot-lvgl-sec2-eva-ex06-hw-led-control</code></a> แตะ <b>ON</b> / <b>OFF</b> บนจอ แล้วเลื่อนแถบ ดูไฟในแผง <b>HW</b> ที่ติดและหรี่ตาม</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control" target="_blank"><code>aiot-lvgl-sec2-eva-ex06-hw-led-control</code></a> แตะ <b>ON</b> / <b>OFF</b> บนจอ แล้วเลื่อนแถบ ดูไฟในแผง <b>HW</b> ที่ติดและหรี่ตาม</span></li>
 <li><span><a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex07-hw-button-status" target="_blank"><code>aiot-lvgl-sec2-eva-ex07-hw-button-status</code></a> กด <b>USER BTN 1</b> และแตะแผ่น <b>CAPSENSE</b> ในแผง <b>HW</b> (ในโค้ดชื่อ CapSense BTN0) ดูป้าย <b>PRESSED</b> / <b>Released</b></span></li>
 <li><span>อ่าน: ex06 รับ event <code>"clicked"</code> กับ <code>"value_changed"</code> จาก <code>ui.poll()</code> ส่วน ex07 อ่านปุ่มทุก 50 ms แล้วแก้จอเฉพาะตอนค่าเปลี่ยน</span></li>
 <li><span>ทำเอง: <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex11-capsense-hardware" target="_blank"><code>aiot-lvgl-sec2-eva-ex11-capsense-hardware</code></a> ลากแถบสัมผัส แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank"><code>aiot-s05-01-capsense-dimmer</code></a> ลากแบบเดียวกัน ปล่อยนิ้วแล้วไฟของสองไฟล์ทำเหมือนกันไหม หาบรรทัดที่ทำให้ต่าง</span></li>
@@ -725,7 +725,7 @@ def level_of(value):
 <div>
 <p style="font-size:.78em;margin:.2em 0"><b>เป้า:</b> สองงานต่างรอบเวลาในลูปเดียวโดยไม่พลาดการกด และแยกค่าที่วัดออกจากสถานะที่ตัดสิน <b>ใช้จริง:</b> ป้ายเตือนห้องเซิร์ฟเวอร์ Scene <code>room_hot</code> (ทำต่อในหน้าภารกิจ My Room)</p>
 <ol class="steps" style="font-size:.76em">
-<li><span><a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a>: รัน กด <b>USER BTN 1</b> 10 ครั้งระหว่างรอ จด "รับได้: _ ครั้ง"</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a>: รัน กด <b>USER BTN 1</b> 10 ครั้งระหว่างรอ จด "รับได้: _ ครั้ง"</span></li>
 <li><span><b>ทดลองทำพัง</b> บรรทัด 38 <code>LOOP_MS = 5000</code> รันใหม่ กด 10 ครั้งเท่าเดิม (จดแล้วไปต่อ ไม่ต้องรอจบ)</span></li>
 <li><span><a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a>: ตัดบรรทัด 37–38 ไปวางเหนือบรรทัด 35 รัน ดูป้าย แล้วย้ายกลับ</span></li>
 </ol>

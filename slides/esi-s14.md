@@ -414,7 +414,7 @@ Embedded Systems Integration คาบ 14 / 15
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> รันตัวอย่างซ้ำทันทีด้วยชื่อเดิม broker จะรับไหม</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> กด <b>Open in Python</b> ใส่บัญชีห้องเรียนที่ <code>USERNAME</code> <code>PASSWORD</code> บรรทัด 21–22 แล้ว <b>Run on Emulator</b> ก่อนส่งงานคืนสองบรรทัดนั้นเป็นเดิม</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> กด <b>Open in Python</b> ใส่บัญชีห้องเรียนที่ <code>USERNAME</code> <code>PASSWORD</code> บรรทัด 21–22 แล้ว <b>Run on Emulator</b> ก่อนส่งงานคืนสองบรรทัดนั้นเป็นเดิม</span></li>
 <li><span>เขียนตารางชื่อ 3 ชิ้น: Eva Kit, reTerminal, Mobile App บอร์ดที่จับคู่แล้วต่อด้วย <code>client_id=None</code> (กติกาข้อ 4 ตาราง 4.0 ของคาบ 11) Mobile App ใช้ <code>app-&lt;ชื่อบอร์ด&gt;-&lt;เลขสุ่ม&gt;</code> ไม่เกิน 23 ไบต์</span></li>
 <li><span>ค้นทุกไฟล์ด้วย <code>password</code> <code>pass</code> <code>ssid</code> ต้องไม่มีค่าจริง และไม่มีชิ้นไหนส่งเข้า <code>&lt;prefix&gt;sys/</code> เอง (กติกาข้อ 2)</span></li>
 </ol>
@@ -524,7 +524,7 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ป้ายสถานะเน็ตบนจอ ควรสร้างภาพใหม่ทุกครั้งที่สถานะเปลี่ยน หรือใช้ภาพเดิม</div>
 <ol class="steps" style="font-size:.74em">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=ui-image" target="_blank"><code>ui-image</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=ui-image" target="_blank"><code>ui-image</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b></span></li>
 <li><span>แตะ <b>7.Status Icons</b> ดูไอคอน check กับ cross แล้วแตะ <b>&lt; Menu</b></span></li>
 <li><span>แตะ <b>4.Switch Icons</b> ภาพเดียวเปลี่ยนไอคอนทีละชื่อ ไม่ได้สร้างใหม่</span></li>
 </ol>

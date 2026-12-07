@@ -292,7 +292,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> ครั้งแรกจะขึ้นกล่องข้อตกลง (EULA) กดยอมรับก่อน ไม่อย่างนั้นใช้ IDE ไม่ได้</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิดลิงก์ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> ครั้งแรกจะขึ้นกล่องข้อตกลง (EULA) กดยอมรับก่อน ไม่อย่างนั้นใช้ IDE ไม่ได้</span></li>
 <li><span>หน้าต่างตัวอย่างขึ้น กด <b>Open in Python</b><br>รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</span></li>
 <li><span>ถ้า IDE ให้เลือกบอร์ด (ครั้งแรกในเบราว์เซอร์นี้) คลิกการ์ด <b>PSoC Edge Eval Kit</b> คือ Eva Kit ของเรา</span></li>
 </ol>
@@ -927,7 +927,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 <div>
 <ol class="steps">
 <li><span><b>Welcome</b> เลือก <b>PSoC Edge Eval Kit</b> (ยังไม่ต้องเสียบบอร์ด)</span></li>
-<li><span><b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> แล้วกด <b>Open in Python</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> แล้วกด <b>Open in Python</b></span></li>
 <li><span><b>Compile</b> แล้ว <b>Run on Emulator</b> (Ctrl+Enter)</span></li>
 <li><span><b>Stop</b> แล้ว <b>Save Project</b> ได้ .zip</span></li>
 </ol>

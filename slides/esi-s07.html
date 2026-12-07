@@ -140,7 +140,7 @@
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> PLC เก็บระดับน้ำ 59.9 % เป็นเลขอะไรในรีจิสเตอร์</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> กด <b>Open in Python</b> (รอ 2-7 วินาทีให้ตัวอย่างโหลด)</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> กด <b>Open in Python</b> (รอ 2-7 วินาทีให้ตัวอย่างโหลด)</span></li>
 <li><span>ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง <b>Search boards...</b> คลิก <b>BENTO RPi (reTerminal)</b></span></li>
 <li><span>บรรทัด 1 แก้เป็น <code>SCENE_IP = "127.0.0.1"</code></span></li>
 <li><span>กด <b>▶ Run on Emulator</b></span></li>
@@ -256,7 +256,7 @@
 <li><span>กรอกตารางในใบงานจาก <code>REGISTERS</code> ของ <code>modbus-tank-pump</code>: ชนิด, address, FC ที่อ่าน/เขียน และ scale</span></li>
 <li><span>ตรวจคำทายใน <code>write()</code> บรรทัด <code>value = int(round(value / scale))</code></span></li>
 <li><span>บรรทัด 69 <code>LEVEL_STEP = 5</code> แก้เป็น <code>10</code> แล้วกด <b>▶ Run on Emulator</b> ใหม่ แตะ + และ - ดูว่าขยับทีละเท่าไร</span></li>
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=modbus-motor-faceplate" target="_blank"><code>modbus-motor-faceplate</code></a> รันใน Emulator หาว่า <code>current</code> อยู่ตารางไหน ค่าดิบ 74 คือกี่แอมแปร์</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=modbus-motor-faceplate" target="_blank"><code>modbus-motor-faceplate</code></a> รันใน Emulator หาว่า <code>current</code> อยู่ตารางไหน ค่าดิบ 74 คือกี่แอมแปร์</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตารางถูก (โค้ชสุ่มตรวจ 3 แถว) และตอบได้ว่า 74 คือ 7.4 A เพราะเก็บเป็นสิบเท่า</div>
 <div class="tip"><b>อ่าน:</b> แต่ละแถวของ <code>REGISTERS</code> คือ (ตาราง, address, จำนวน, scale, หน่วย) <code>"pump"</code> คือ Coil 1 ส่วน <code>"level_sp"</code> คือ Holding 1 คนละช่องเพราะคนละตาราง แปลงหน่วยที่บอร์ด เพราะ PLC เก็บแต่จำนวนเต็ม</div>

@@ -307,7 +307,7 @@ Embedded Systems Integration คาบ 6 จาก 15
 <div>
 <div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> ถ้าโปรแกรมหลับ 3 วินาทีทุกรอบ แตะปุ่มบนจอแล้วจะเกิดอะไร</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>แตะปุ่ม <b>เปิด/ปิดปั๊ม</b> บนจอ Emulator ดูคำ "ปั๊ม P-1: เดิน"</span></li>
 <li><span>แก้ 1 จุด: บรรทัดสุดท้าย <code>time.sleep_ms(50)</code> เป็น <code>3000</code> กด <b>Run on Emulator</b> แล้วแตะปุ่มอีกครั้ง</span></li>
 <li><span>แก้ <code>3000</code> กลับเป็น <code>50</code></span></li>

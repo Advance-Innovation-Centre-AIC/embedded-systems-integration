@@ -534,7 +534,7 @@ pending, streak = <span class="hljs-number">0</span>, <span class="hljs-number">
 <div class="flow" style="margin-top:0"><b>เห็นอะไร<br />ข้อเท็จจริง</b><i>→</i><b>แปลว่าอะไร<br />ตีความ</b><i>→</i><b>จะแก้อะไร<br />1 จุด</b><i>→</i><b>ทดสอบซ้ำ<br />จับเวลา</b></div>
 <ol class="steps" style="font-size:.7em">
 <li><span>เขียนตาราง เห็นอะไร แปลว่าอะไร จะแก้อะไร ลง <code>project/USER_TEST_SCRIPT_th.md</code> ข้อ 6 เลือกแถวที่ทำให้งานติดนานที่สุด 1 แถว</span></li>
-<li><span>แก้ 1 บรรทัดในไฟล์จอของเรา ตัวอย่าง: เปิด <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a> กด <b>Open in Python</b> บรรทัด 182 <code>label("เตือนเกิน -18", ...)</code> เปลี่ยน <code>20, T3</code> เป็น <code>24, T1</code></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วแก้ 1 บรรทัดในไฟล์จอของเรา ตัวอย่าง: เปิด <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a> กด <b>Open in Python</b> บรรทัด 182 <code>label("เตือนเกิน -18", ...)</code> เปลี่ยน <code>20, T3</code> เป็น <code>24, T1</code></span></li>
 <li><span>กด <b>▶ Run on Emulator</b> ควรเห็นจุดที่แก้เปลี่ยนบนจอ (ตัวอย่าง: ป้ายเตือนเกิน -18 ใหญ่และสว่างเท่าป้ายสูงสุด) และค่าของเรายังขึ้นในแผงข้อความ MQTT</span></li>
 <li><span>ให้ผู้ทดสอบทำงานเดิมอีกรอบ จับเวลา จดในใบงาน dt-5 ข้อ 2 แถวของงานนั้น ช่อง <b>ใช้เวลา</b> เป็น "รอบ 1 / รอบ 2"</span></li>
 </ol>

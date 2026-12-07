@@ -304,7 +304,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div>
 <div class="think" style="font-size:.7em"><b>ทาย</b> หมุนลูกบิดเกิน 70 ชิ้น Eva Kit ใน Scene จะเปลี่ยนอย่างไร</div>
 <ol class="steps">
-<li><span>ใน IDE กด <b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=esi-eva-board-to-scene" target="_blank"><code>esi-eva-board-to-scene</code></a> กด <b>Open in Python</b> หาไม่เจอ: เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>sessions/s11-scene-integration/eva-board-to-scene.py</code></a> ในรีโปคอร์ส คัดลอกทั้งไฟล์วางแทนโค้ดในแท็บ <b>Python</b></span></li>
+<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> (ถ้ายังไม่เลือก ลิงก์จะขึ้น "Pick your board first") แล้วกด <b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=esi-eva-board-to-scene" target="_blank"><code>esi-eva-board-to-scene</code></a> กด <b>Open in Python</b> หาไม่เจอ: เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>sessions/s11-scene-integration/eva-board-to-scene.py</code></a> ในรีโปคอร์ส คัดลอกทั้งไฟล์วางแทนโค้ดในแท็บ <b>Python</b></span></li>
 <li><span>ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code>) แล้ววาง 5 บรรทัดที่คัดลอกมาทับ</span></li>
 <li><span>เลือกบอร์ด <b>PSoC Edge Eval Kit</b> แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>หมุน POTEN ที่แผง <b>Virtual Hardware Console</b> ไป 50 แล้วหมุนต่อเกิน 70</span></li>
@@ -328,7 +328,7 @@ Embedded Systems Integration คาบ 11 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>ใน IDE กด <b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=esi-reterminal-board-to-scene" target="_blank"><code>esi-reterminal-board-to-scene</code></a> กด <b>Open in Python</b> หาไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/reterminal-board-to-scene.py" target="_blank"><code>sessions/s11-scene-integration/reterminal-board-to-scene.py</code></a> จากรีโปคอร์สมาวางแทน แล้ววาง 5 บรรทัดเดิมทับบรรทัด 1–6</span></li>
+<li><span><b>เลือกบอร์ด BENTO RPi (reTerminal) ในหน้า Welcome ก่อน</b> (ถ้ายังไม่เลือก ลิงก์จะขึ้น "Pick your board first") แล้วกด <b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=esi-reterminal-board-to-scene" target="_blank"><code>esi-reterminal-board-to-scene</code></a> กด <b>Open in Python</b> หาไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/reterminal-board-to-scene.py" target="_blank"><code>sessions/s11-scene-integration/reterminal-board-to-scene.py</code></a> จากรีโปคอร์สมาวางแทน แล้ววาง 5 บรรทัดเดิมทับบรรทัด 1–6</span></li>
 <li><span>เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>กด <b>F1</b> ค้างไว้ในแผง <b>Virtual Hardware Console</b> (แถว USER BUTTONS)</span></li>
 <li><span>ใน Scene กด <b>แผงช่าง</b> (รูปประแจ) แล้วดูแผงข้อความ MQTT</span></li>
@@ -404,7 +404,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 </div>
 <div>
 <ol class="steps">
-<li><span>ใน BENTO IDE กด <b>Examples</b> แล้วค้น <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> (หรือกดลิงก์นี้) แล้วกด <b>Open in Python</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วใน BENTO IDE กด <b>Examples</b> แล้วค้น <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> (หรือกดลิงก์นี้) แล้วกด <b>Open in Python</b></span></li>
 <li><span>พิมพ์ <code>USERNAME</code> กับ <code>PASSWORD</code> ของบัญชีห้องเรียนที่บรรทัด 21–22 (ชื่อจากหน้า /me รหัสจากบัตร) หลังรันให้คืนเป็นข้อความเดิมก่อนบันทึกหรือส่งงาน</span></li>
 <li><span>กด <b>Run on Emulator</b></span></li>
 <li><span>อ่านห้าบรรทัดบนจอ: ต่อ ส่ง ตัด ต่อกลับชื่อเดิม ส่งหลังตัด</span></li>

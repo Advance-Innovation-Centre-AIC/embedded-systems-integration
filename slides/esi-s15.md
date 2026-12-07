@@ -759,7 +759,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 </div>
 <div>
 <ol class="steps" style="font-size:.66em">
-<li><span>เปิดลิงก์ <code>ide.bentoedge.com/?example=hmi-ev-scene-pro</code> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b> อีกสองไซต์ดูจากภาพ</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิดลิงก์ <code>ide.bentoedge.com/?example=hmi-ev-scene-pro</code> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b> อีกสองไซต์ดูจากภาพ</span></li>
 <li><span>ดูแถบปุ่มล่างของจอ แล้วบอกว่าแต่ละหน้าตอบคำถามอะไรของหัวหน้าที่ดูหลายไซต์</span></li>
 </ol>
 </div>

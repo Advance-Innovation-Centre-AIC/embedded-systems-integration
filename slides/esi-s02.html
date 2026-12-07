@@ -222,7 +222,7 @@
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ambient-evening" target="_blank"><code>hmi-ambient-evening</code></a> กด <b>Open in Python</b> บรรทัด 1 <code>SCENE_IP = ""</code> ปล่อยว่าง กด <b>Run on Emulator</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-ambient-evening" target="_blank"><code>hmi-ambient-evening</code></a> กด <b>Open in Python</b> บรรทัด 1 <code>SCENE_IP = ""</code> ปล่อยว่าง กด <b>Run on Emulator</b></span></li>
 <li><span>แตะไอคอนโคมไฟบนจอจำลอง ดูโคมไฟเปลี่ยนเป็นเปิด</span></li>
 <li><span>หา <code>while True:</code> แล้วชี้ <code>ui.poll()</code> <code>knob()</code> <code>set_lamp()</code> <code>put()</code></span></li>
 <li><span>จับคู่สี่บรรทัดนี้กับ วัด ตัดสิน ทำ โชว์</span></li>
@@ -287,7 +287,7 @@ val_l.text(<span class="hljs-built_in">str</span>(p) + <span class="hljs-string"
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-ex01-hello-world" target="_blank"><code>aiot-lvgl-sec2-ex01-hello-world</code></a> กด <b>Open in Python</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-ex01-hello-world" target="_blank"><code>aiot-lvgl-sec2-ex01-hello-world</code></a> กด <b>Open in Python</b></span></li>
 <li><span><b>ทาย</b> นับ <code>ui.Label(</code> ในโค้ด แล้วจดว่าบนจอจะมีข้อความกี่บรรทัด และบรรทัดไหนอยู่กลางจอ</span></li>
 <li><span><b>รัน</b> กด <b>Run on Emulator</b> นับข้อความบนจอจำลอง เทียบกับที่ทาย</span></li>
 <li><span><b>แก้ 1 จุด</b> เปลี่ยน <code>"Hello BUU!"</code> เป็น <code>"Hello Table 07"</code> (ใช้เลขโต๊ะของเรา) กด <b>Run on Emulator</b> อีกครั้ง</span></li>
@@ -307,7 +307,7 @@ val_l.text(<span class="hljs-built_in">str</span>(p) + <span class="hljs-string"
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank"><code>aiot-lvgl-sec3-eva-ex02-arc-gauge</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank"><code>aiot-lvgl-sec3-eva-ex02-arc-gauge</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>กด <b>HW</b> หมุนลูกบิด <b>POTEN</b> ช้า ๆ จากซ้ายสุดไปขวาสุด</span></li>
 <li><span><b>อ่าน</b> ในแผง <b>OUTLINE</b> คลิก <code>read_raw()</code> แล้ว <code>show_percent()</code> ค่าดิบ 0–4095 ถูกแปลงเป็น 0–100 ก่อนส่งให้ <code>arc.value(p)</code></span></li>
 <li><span><b>แก้ 1 จุด</b> ทายก่อนว่าอะไรจะเปลี่ยน แล้วแก้ <code>COL_ARC = 0x00BCD4</code> เป็น <code>0x9E9E9E</code> (สีเทา) กด Run อีกครั้ง</span></li>
@@ -328,7 +328,7 @@ val_l.text(<span class="hljs-built_in">str</span>(p) + <span class="hljs-string"
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=dash-capsense" target="_blank"><code>dash-capsense</code></a> กด <b>Run on Emulator</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=dash-capsense" target="_blank"><code>dash-capsense</code></a> กด <b>Run on Emulator</b></span></li>
 <li><span>ในแผง HW แตะปุ่ม CapSense ทีละปุ่ม แล้วเลื่อนแถบจากซ้ายไปขวา</span></li>
 <li><span><b>ทำเอง</b> ดูบรรทัดล่างสุด <code>B0=… B1=… Slider=…%</code> จดว่าแตะอะไรแล้วตัวเลขไหนเปลี่ยน</span></li>
 </ol>
@@ -391,7 +391,7 @@ val_l.text(<span class="hljs-built_in">str</span>(p) + <span class="hljs-string"
 <div>
 <ol class="steps">
 <li><span>ต่อ reTerminal เข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก ที่ <b>Welcome</b> กด <b>›</b> คลิกการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> ด้วย <b>Open in Python</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> ด้วย <b>Open in Python</b></span></li>
 <li><span>กด <b>Program to Device</b> การ์ด <b>Program your BENTO RPi</b> ขึ้น PIN หมดอายุใน 2 นาที (ภาพ A)</span></li>
 <li><span>ที่ reTerminal เปิด <b>Settings › BENTO IDE</b> พิมพ์ PIN ลงช่อง <b>PIN from BENTO IDE</b> (ภาพ B)</span></li>
 <li><span><b>Enter your BENTO PIN</b> (ภาพ C) ใส่ BENTO PIN ที่โค้ชแจ้ง ไม่จดลงใบงานหรือคลิป</span></li>
@@ -452,7 +452,7 @@ val_l.text(<span class="hljs-built_in">str</span>(p) + <span class="hljs-string"
 <p style="font-size:.82em"><b>เป้า</b> ป้ายบนจอจำลองเปลี่ยนจาก SIM เป็น LIVE ด้วยโหมด ก ที่เห็นในกิจกรรม 2</p>
 <ol class="steps">
 <li><span>Scene เปิดระบบพลังงาน (บ้านโซลาร์) แผง <b>ต่อบอร์ด</b> กด <b>วิธีต่อบอร์ดใหม่</b> กดไอคอน <b>คัดลอก</b> ที่กล่องโค้ด 5 บรรทัด</span></li>
-<li><span>IDE เปิด <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a> ด้วย <b>Open in Python</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วIDE เปิด <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a> ด้วย <b>Open in Python</b></span></li>
 <li><span>วางทับบรรทัด 1–5 (<code>SCENE_IP</code> ถึง <code>PLC_PORT</code>)</span></li>
 <li><span>กด <b>Run on Emulator</b> Chrome ถาม กด <b>Allow</b></span></li>
 </ol>
@@ -554,7 +554,7 @@ val_l.text(<span class="hljs-built_in">str</span>(p) + <span class="hljs-string"
 <figure><img src="img/course/eva-fish-4-running.webp" alt="④ ขึ้น Upload Successful และ Your program is running on the board กด OK" /><figcaption>④ Upload Successful กด OK</figcaption></figure>
 </div>
 <ol style="font-size:.74em;margin:.3em 0 .3em 1.3em">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> (ภาพ ① ②) กด <b>Run on Emulator</b> แล้วกด <b>HW</b> หมุน <b>POTEN</b> ดูเลขออกซิเจน ถ้ามีบอร์ด กด Program to Device (ภาพ ③ ④) รอราว 35 วินาที</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> (ภาพ ① ②) กด <b>Run on Emulator</b> แล้วกด <b>HW</b> หมุน <b>POTEN</b> ดูเลขออกซิเจน ถ้ามีบอร์ด กด Program to Device (ภาพ ③ ④) รอราว 35 วินาที</span></li>
 <li><span>ทำให้ออกซิเจนต่ำกว่า 4 ดูเครื่องตีน้ำเปิดเอง แล้วหมุนให้สูงเกิน 6 ดูเครื่องตีน้ำปิด</span></li>
 <li><span>เทียบไฟล์ถังน้ำคาบ 1 <code>LOW, HIGH = 20, 80</code> กับ <code>LO = 4</code> <code>HI = 6</code> (ไฟล์บ่อปลา บรรทัด 28–29) เปิดตอนต่ำ ปิดตอนสูง</span></li>
 <li><span><b>ทาย</b> ถ้าแก้ <code>HI</code> เป็น 8 เครื่องตีน้ำจะปิดที่เท่าไร แล้วแก้ กด Run ดูว่าตรงไหม</span></li>
@@ -591,7 +591,7 @@ val_l.text(<span class="hljs-built_in">str</span>(p) + <span class="hljs-string"
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a> กด <b>Run on Emulator</b> ดูไฟ RGB ในแผง Virtual Hardware Console (ไม่ขึ้นเอง กด <b>HW</b>) สลับ 10 ครั้งแล้วจบ</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a> กด <b>Run on Emulator</b> ดูไฟ RGB ในแผง Virtual Hardware Console (ไม่ขึ้นเอง กด <b>HW</b>) สลับ 10 ครั้งแล้วจบ</span></li>
 <li><span>ถ้ามีบอร์ด กด <b>Program to Device</b> (ถาม กด <b>Replace</b>) รอแถบความคืบหน้าจบ ดูไฟสีน้ำเงินบนบอร์ดกะพริบ</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ไฟกะพริบ อยากให้เร็วขึ้น แก้ <code>0.5</code> เป็น <code>0.1</code> ที่บรรทัด 12 แล้วส่งใหม่</div>

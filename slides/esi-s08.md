@@ -467,7 +467,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 <div>
 <div class="think" style="margin-top:0"><b>ทาย</b> ก่อนรัน Eva วัดได้กี่อย่างบนจอเดียว จดตัวเลขไว้</div>
 <ol class="steps">
-<li><span><b>รัน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank"><code>aiot-s01-12-every-sense-at-once</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b> นับว่าวัดอะไรได้บ้าง</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<b>รัน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank"><code>aiot-s01-12-every-sense-at-once</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b> นับว่าวัดอะไรได้บ้าง</span></li>
 <li><span><b>อ่าน</b> คำถาม HMW ข้อที่ชอบที่สุดจากขั้น Define แล้วทำ Crazy 8s ทุกช่องมี "Eva วัดอะไร" "จอบอกใคร"</span></li>
 <li><span><b>แก้</b> คัดเหลือ 3 ให้คะแนนตามตาราง (ข้อ 4: ทันใน 75 นาทีด้วยคู่ไฟล์คาบ 7)</span></li>
 <li><span><b>ทำเอง</b> เขียนประโยคเดียว: "IoT App ของฉันช่วย ___ (ใคร) ให้รู้ ___ (อะไร) ทันที เมื่อ ___ (เหตุการณ์)"</span></li>

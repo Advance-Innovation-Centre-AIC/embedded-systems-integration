@@ -255,7 +255,7 @@ Embedded Systems Integration · คาบ 5 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a> กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> (ไฟล์นี้ไม่ต่อเน็ต ไม่ต้องมีบอร์ด)</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a> กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> (ไฟล์นี้ไม่ต่อเน็ต ไม่ต้องมีบอร์ด)</span></li>
 <li><span>ดูเลข <b>beat</b> เดินตามรอบเวลา แม้ค่าไม่เปลี่ยน</span></li>
 <li><span>ดูเลข <b>alert</b> ขึ้นเฉพาะตอนค่าข้ามเส้นแดง ข้ามซ้ำเร็วเกินไปจะถูก <b>กลั้นไว้</b></span></li>
 <li><span>เปิดลิ้นชัก Console ดูทุกใบที่ส่งออกจริง</span></li>
@@ -297,7 +297,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <div>
 <p><b>ก่อนเริ่ม</b> ใน BENTO IDE กด <b>Connect</b> ต่อ Eva Kit ไว้แล้ว (คาบ 2)</p>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect" target="_blank"><code>aiot-s02-01-wifi-first-connect</code></a> แล้วกด <b>Open in Python</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect" target="_blank"><code>aiot-s02-01-wifi-first-connect</code></a> แล้วกด <b>Open in Python</b></span></li>
 <li><span>บนบอร์ด เปิดการ์ด <b>Wi-Fi Setting</b> ต่อวงที่จะใช้ก่อน (Hotspot มือถือของทีม หรือวงที่โค้ชบอก): แตะ Scan เลือกวง แตะ Connect พิมพ์รหัส แตะเครื่องหมายถูก</span></li>
 <li><span>ที่บรรทัด 17 พิมพ์ชื่อวงนั้นใน <code>WIFI_SSID</code></span></li>
 <li><span>ที่บรรทัด 18 พิมพ์รหัสของวงนั้นใน <code>WIFI_PASS</code></span></li>
@@ -345,7 +345,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <div>
 <p><b>ก่อนเริ่ม</b> มีชื่อผู้ใช้ของฉันจากหน้า <code>broker.bentoedge.com/me</code> (เช่น <code>&lt;ชื่อผู้ใช้&gt;</code>)</p>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> แล้วกด <b>Open in Python</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> แล้วกด <b>Open in Python</b></span></li>
 <li><span>ที่บรรทัด 16 พิมพ์ชื่อผู้ใช้ของฉันใน <code>USERNAME</code> (<code>ROOT = "bento"</code> ตั้งให้แล้ว) แล้วกด <b>Program to Device</b></span></li>
 <li><span>ดูจอบอร์ด: topic ที่ publish ได้ (เขียว) กับ wildcard (ส้ม)</span></li>
 <li><span>เขียน topic 4 ตัวของหน้างานที่เลือก และ wildcard 2 ตัวที่ฝั่งรับจะใช้ลงใบงาน</span></li>
@@ -367,7 +367,7 @@ Embedded Systems Integration · คาบ 5 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a> แล้วกด <b>Open in Python</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape" target="_blank"><code>aiot-s10-02-payload-shape</code></a> แล้วกด <b>Open in Python</b></span></li>
 <li><span>ที่บรรทัด 22 พิมพ์ชื่อผู้ใช้ใน <code>USERNAME</code> (ตัวอักษรอังกฤษสั้น ๆ) กด <b>Program to Device</b> แล้วจดขนาดไบต์ของแท่งทั้งสาม</span></li>
 <li><span>แก้ 1 จุด: <code>good</code> บรรทัด 48–51 เป็น payload ของหน้างาน มี <code>id</code> มีหน่วย ตัวเลขเป็นตัวเลข</span></li>
 <li><span>กด <b>Program to Device</b> อีกครั้ง แล้วจดขนาดใหม่ลงตาราง 4 แถวของใบงาน</span></li>
@@ -569,7 +569,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command" target="_blank"><code>aiot-s10-04-subscribe-command</code></a> ด้วย <b>Open in Python</b> · บรรทัด 21 <code>USERNAME</code> 22 <code>PASSWORD</code> 24 <code>WIFI_SSID</code> 25 <code>WIFI_PASS</code></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command" target="_blank"><code>aiot-s10-04-subscribe-command</code></a> ด้วย <b>Open in Python</b> · บรรทัด 21 <code>USERNAME</code> 22 <code>PASSWORD</code> 24 <code>WIFI_SSID</code> 25 <code>WIFI_PASS</code></span></li>
 <li><span>กด <b>Program to Device</b> รอไฟ MQTT มุมขวาบนเป็นสีเขียว และจอขึ้น "กำลังรอคำสั่ง" (ส่งก่อนหน้านี้บอร์ดไม่ได้รับ)</span></li>
 <li><span>ที่ MQTT Explorer ช่อง Publish topic <code>bento/&lt;ชื่อผู้ใช้&gt;/command</code> ส่ง <code>{"cmd":"count"}</code> 3 ครั้ง <code>{"cmd":"beep"}</code> 1 ครั้ง และ <code>hello</code> 1 ครั้ง</span></li>
 <li><span>แก้บรรทัด 22 และ 25 กลับเป็นตัวยึดเดิมทันที</span></li>
@@ -607,7 +607,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 <div>
 <p><b>เป้า</b> ให้บอร์ดส่งข้อความหาตัวเอง แล้วนับว่ากลับมาจริงกี่ใบ</p>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a> ด้วย <b>Open in Python</b> · บรรทัด 21–22 Wi-Fi · 25 <code>USERNAME</code> · 26 <code>PASSWORD</code></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a> ด้วย <b>Open in Python</b> · บรรทัด 21–22 Wi-Fi · 25 <code>USERNAME</code> · 26 <code>PASSWORD</code></span></li>
 <li><span>กด <b>Program to Device</b> (topic บรรทัด 33 <code>bento/&lt;ชื่อผู้ใช้&gt;/echo</code> ตั้งให้แล้ว)</span></li>
 <li><span>รอจอขึ้น "ต่างกัน … ใบ" จดเลขซ้าย (บอกว่าส่งแล้ว) และเลขขวา (กลับมาจริง) ลงตาราง</span></li>
 </ol>
