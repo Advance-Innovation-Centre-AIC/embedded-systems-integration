@@ -817,7 +817,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 <div>
 <ol class="steps">
 <li><span>ถ้ายังไม่เคยจับคู่ BENTO IDE กับ reTerminal ในคาบนี้ ทำตามหน้า <b>ลงตัวอย่างบน reTerminal (1/2)</b> ของคาบ 10 ก่อน (PIN จากการ์ดใน IDE ใส่ที่ <b>Settings</b> › <b>BENTO IDE</b> · PIN ของเจ้าของบอร์ดโค้ชบอก · ตอบ <b>Yes</b> ที่ <b>Is this your board?</b>)</span></li>
-<li><span>ใน BENTO IDE เลือกการ์ด <b>BENTO RPi (reTerminal)</b> กด <b>Examples</b> ค้น <code>hmi-elder-care-scene-basic</code> กด <b>Open in Editor</b></span></li>
+<li><span>ใน BENTO IDE เลือกการ์ด <b>BENTO RPi (reTerminal)</b> กด <b>Examples</b> ค้น <code>hmi-elder-care-scene-basic</code> กด <b>Open in Python</b></span></li>
 <li><span>กด <b>Program to Device</b> แล้วดูแผง <b>TERMINAL</b> กับจอ reTerminal</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> TERMINAL ขึ้น <b>Upload Successful</b> และไม่มี <code>Traceback</code> · จอ reTerminal ขึ้นบ้านพักผู้สูงอายุ 20 เตียง มีปุ่ม <b>รับทราบเตือน</b> ป้ายมุมล่างซ้ายเป็น <b>SIM  Set SCENE_IP first</b></div>
