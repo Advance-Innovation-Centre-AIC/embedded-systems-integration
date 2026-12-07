@@ -1000,7 +1000,7 @@ clearTimeout(S.pending.timer);
 <div class="card" style="background:#455a64"><b>a5 คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ</b>คำสั่งเดียวมีผลได้สามแบบอะไรบ้าง ทำไมต้องรอคำยืนยัน และระบบจริงขีดเส้นไว้อย่างไรว่ามือถือสั่งอะไรได้<span class="where">อ่านที่ สไลด์ "คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ" และ "สั่งอะไรได้จากมือถือ"</span></div>
 </div>
 
-<div class="tip"><b>เล่า 3 เรื่อง</b> ① มันคืออะไร ② มีประโยชน์อย่างไร ③ เทคนิคง่าย ๆ ที่ช่วยให้เข้าใจ เช่น เปรียบเทียบกับของใกล้ตัว<br>ใช้ AI ช่วยทำภาพ เสียง หรือบทได้ แต่ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
+<div class="tip"><b>เล่า 3 เรื่อง</b> ① มันคืออะไร ② มีประโยชน์อย่างไร ③ เทคนิคง่าย ๆ ที่ช่วยให้เข้าใจ เช่น เปรียบเทียบกับของใกล้ตัว<br>ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
 
 ---
 
