@@ -584,7 +584,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 ## จอแย่ vs จอดี: "ส่งแล้ว" กับ "ถึงจริงกี่ใบ"
 
 <div class="duo">
-<figure><img src="img/steps/s05/s05-pvg-poor.webp" alt="จอ Emulator ของ aiot-s10-03 ขึ้นว่าส่งแล้ว ไม่บอกว่าถึงหรือไม่"><figcaption><b>จอแย่</b> จอขึ้น "ส่งแล้ว" ฉากของ <code>aiot-s10-03-connect-and-publish</code> · ส่งแล้ว = ถึง?</figcaption></figure>
+<figure><img src="img/steps/s05/s05-pvg-poor.webp" alt="จอ Emulator ของ aiot-s10-03 ขึ้นตัวนับ ส่งไปแล้วกี่ใบ และบรรทัดสถานะ broker ปฏิเสธ โดยไม่มีตัวเลขว่าถึงปลายทางกี่ใบ"><figcaption><b>จอแย่</b> <code>aiot-s10-03-connect-and-publish</code> มีตัวนับ "ส่งไปแล้วกี่ใบ" แต่ไม่มีเลขว่าถึงปลายทางกี่ใบ ข้อความ "ปฏิเสธ" อยู่ในบรรทัดเล็ก ๆ · ส่งแล้ว = ถึง?</figcaption></figure>
 <figure><img src="img/steps/s05/s05-pvg-good.webp" alt="จอ Emulator ของ aiot-s10-06 เทียบจำนวนที่บอกว่าส่งกับที่กลับมาจริง"><figcaption><b>จอดี</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a> นับว่าถึงจริงกี่ใบ วางสองเลขเทียบกัน</figcaption></figure>
 </div>
 
