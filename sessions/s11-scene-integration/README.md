@@ -3,6 +3,7 @@
 - **หลักสูตร:** Embedded Systems Integration
 - **คาบที่:** 11 จาก 15 ใช้เวลา 3 ชั่วโมง
 - **อุปกรณ์:** Eva Kit, reTerminal และ BENTO Scene บนโน้ตบุ๊ก ทุกขั้นทำบน BENTO Emulator ได้ ลงจอฐานบน reTerminal ได้เองถ้ามีบอร์ด ส่วนขั้นที่ต่อ Scene และรับค่า Eva Kit บน reTerminal จริงเป็นโค้ชสาธิต มีภาพสำรอง
+- **ไฟล์ Scene ของกิจกรรม 1:** [esi-board-live.bentoscene](esi-board-live.bentoscene) (ระบบ "บอร์ดจริงในซีน" มีชิ้น Eva Kit กับ reTerminal วางไว้แล้ว)
 - **สไลด์:** [slides/esi-s11.html](../../slides/esi-s11.html)
 
 <!-- glance -->
@@ -22,10 +23,13 @@
 คาบ 8 เราทำ IoT App ตัวแรก (Eva Kit กับ reTerminal) บนโบรกเกอร์ห้องเรียน `broker.bentoedge.com` (topic ขึ้นต้น `bento/<ชื่อผู้ใช้>/`)
 วันนี้ย้ายทั้งชุดเข้าหน้างานจำลองของสายตัวเอง Eva Kit เป็นอุปกรณ์หน้างาน reTerminal เป็นจอหน้างาน Scene เป็นหน้างาน เมื่อทั้งสามขึ้นพร้อมกัน เราได้ **ต้นแบบ v0**
 
+เริ่มคาบด้วยของที่เห็นกับตาก่อน: เปิดไฟล์ Scene ที่มีชิ้น Eva Kit กับ reTerminal วางไว้ แล้วรันตัวอย่างบน Emulator ให้ค่าลูกบิดกับปุ่ม F1 ไปขึ้นบนชิ้นทันที จากนั้นค่อยเรียนกติกาของหน้างานและรวมเป็นต้นแบบ v0
+
 วันนี้ส่วนใหญ่จะติดกันที่ชื่อ topic กับสิทธิ์ตอนจับคู่ เป็นเรื่องปกติของการย้ายเข้าหน้างาน ลองดูก่อนนะ ถ้าติด เปิดแผงข้อความ MQTT แล้วเราค่อย ๆ ไล่ด้วยกันทีละแถว
 
 ## 1. เมื่อจบคาบ ทำอะไรได้
 
+- **LO0** วางชิ้น `board.evakit` และ `board.reterminal` ใน Scene แล้วให้ค่าจากตัวอย่างบน Emulator ไปขึ้นบนชิ้น และบอกได้ว่าแถวไหนในแผงข้อความ MQTT มาจาก **บอร์ด** แถวไหน Scene สร้างเอง
 - **LO1** ตรวจและแก้ topic ของ IoT App ตัวเองตามกติกาของ Scene ได้ครบ 7 ข้อ (คำนำหน้า, `sys/` ที่สงวนไว้, ตัวพิมพ์, ความยาว, client id ไม่เกิน 23 ไบต์, พอร์ต Modbus ตามแผงต่อบอร์ด, สิทธิ์ตอนจับคู่)
 - **LO2** ให้ Eva Kit ส่งค่าจากลูกบิดไปที่ `<PREFIX>dev/<ชื่อบอร์ด>/telemetry` และรับคำสั่งที่ `.../cmd` แล้วตอบที่ `.../ack`
 - **LO3** ให้ reTerminal แสดงค่าจาก Eva Kit คู่กับค่าของหน้างาน และส่งคำสั่งที่ปลอดภัย 1 คำสั่งไป Eva Kit ได้ ผ่านหน้า Mobile App ที่ส่งต่อข้อความบนโน้ตบุ๊ก Scene (ฝั่ง reTerminal จริงโค้ชสาธิต ผู้เรียนลองบน Emulator)
@@ -37,14 +41,18 @@
 | เวลา | ช่วง | ใครทำอะไร |
 |---|---|---|
 | 0:00 | ดูคลิปเพื่อนและโค้ชสุ่มถามสด | เปิดคลิปลงมือของคาบ 10 สัก 2–3 คลิป ถามคนละ 1 ข้อ |
-| 0:20 | ปูพื้นก่อนลงมือ 4 ภาพ ภาพละราว 4 นาที (โค้ชทำ 1 นาที ผู้เรียนลอง 3 นาที) | ① ต่อจากคาบ 10 กติกาชื่อ topic: โค้ชทวนว่าคาบ 10 ภารกิจตรวจชื่อคำเตือนใน `gateway/status` ผู้เรียนเปิด Scene ที่ใช้ในคาบ 10 อ่านคอลัมน์หัวข้อในแผงข้อความของถังน้ำเล็ก หาแถว `tiny/device/vb1/ai` แล้วเทียบกับ topic ใน IoT App คาบ 8 ② client id ห้ามซ้ำ: ผู้เรียนรัน `aiot-s10-07-disconnect-frees-id` ใน Emulator ดูว่าชื่อว่างเมื่อไร ③ สิทธิ์ตอนจับคู่: ผู้เรียนดูฟอร์มจับคู่ แล้วตอบว่าหัวข้อไหนต้องติ๊ก ④ Modbus กับ subscribe: โค้ชรัน `examples/s11_eva_field_node.py` บน Eva Kit คู่กับ reTerminal หมุนลูกบิดให้เตือน แล้วกด F1 รับทราบ ให้ดูข้อความวิ่งในแผงข้อความ MQTT (ถ้าบอร์ดไม่พร้อม โค้ชรันบน BENTO Emulator และเปิดภาพสำรองในสไลด์) ผู้เรียนตอบว่าทำไมใช้หัวข้อเต็มแทน wildcard วิดีโอ MQTT 3 เรื่อง ดูเป็นการบ้าน |
-| 0:50 | ลงมือ: กิจกรรม 1, 2, 3 และ 4 ตามลำดับ | ทำคนเดียว พัก 10 นาทีหลังกิจกรรม 2 |
-| 2:15 | งานรวม: ต้นแบบ v0 | สาธิตให้โค้ชดู 2 นาที |
-| 2:35 | Design Thinking: Prototype | เติมใบงาน dt-4 |
-| 2:45 | สรุปท้ายคาบ | บันทึก 1 บรรทัด และรับโจทย์คลิปสัปดาห์นี้ |
+| 0:10 | ลงมือทันที: กิจกรรม 1 วางบอร์ดใน Scene แล้วดูค่าสด | ทำคนเดียวบน BENTO Emulator กับ Scene เครื่องเดียวกัน ไม่ต้องจับคู่ ไม่ต้องใช้บอร์ด |
+| 0:45 | ปูพื้นก่อนกิจกรรม 2–4 รวม 4 ภาพ ภาพละราว 4 นาที (โค้ชทำ 1 นาที ผู้เรียนลอง 3 นาที) | ① client id ห้ามซ้ำ: ผู้เรียนรัน `aiot-s10-07-disconnect-frees-id` ใน Emulator ดูว่าชื่อว่างเมื่อไร ② สิทธิ์ตอนจับคู่ Modbus และ subscribe: ผู้เรียนดูฟอร์มจับคู่ แล้วตอบว่าหัวข้อไหนต้องติ๊ก และทำไม Eva Kit อ่าน PLC ไม่ได้ ③ สัญญาหัวข้อ v0: ไล่ข้อความบนผังหนึ่งรอบ ④ หัวใจของโค้ด: โค้ชรัน `examples/s11_eva_field_node.py` บน Eva Kit คู่กับ reTerminal หมุนลูกบิดให้เตือน แล้วกด F1 รับทราบ ให้ดูข้อความวิ่งในแผงข้อความ MQTT (ถ้าบอร์ดไม่พร้อม โค้ชรันบน BENTO Emulator และเปิดภาพสำรองในสไลด์) ผู้เรียนตอบว่าทำไมใช้หัวข้อเต็มแทน wildcard วิดีโอ MQTT 3 เรื่อง ดูเป็นการบ้าน |
+| 1:05 | ลงมือ: กิจกรรม 2 | ทำคนเดียว พัก 10 นาทีหลังกิจกรรม 2 |
+| 1:45 | ลงมือ: กิจกรรม 3 และ 4 | ขั้นบน reTerminal จริงโค้ชสาธิต |
+| 2:20 | งานรวม: ต้นแบบ v0 | สาธิตให้โค้ชดู 2 นาที |
+| 2:35 | จอแย่ vs จอดี และ LVGL ขั้น 9 | เทียบจอที่ขึ้นเลขค้างโดยไม่บอก กับจอที่บอกว่าค่ายังส่งออกไม่ได้ แล้วเติมใบงาน dt-4 |
+| 2:45 | สรุปท้ายคาบ | ด่านของคาบ บันทึก 1 บรรทัด และรับโจทย์คลิปสัปดาห์นี้ |
 
 ## 3. เตรียมสนาม (ทำก่อนเริ่มกิจกรรม)
 
+- [ ] ไฟล์ [esi-board-live.bentoscene](esi-board-live.bentoscene) อยู่ในเครื่องที่รัน Scene (กิจกรรม 1) อย่าแตกหรือแก้ไฟล์นี้
+- [ ] เปิด BENTO IDE ได้ และหาตัวอย่าง `esi-eva-board-to-scene` กับ `esi-reterminal-board-to-scene` ใน Examples เจอ (กิจกรรม 1)
 - [ ] โค้ด IoT App ของตัวเองจากคาบ 8 (ฝั่ง Eva Kit และฝั่ง reTerminal) เปิดได้ใน BENTO IDE
 - [ ] โปรเจกต์ HMI Studio ที่บันทึกในคาบ 10 (`.zip`) หรือตัวอย่าง `-scene-basic` หรือ `-scene-mid` ของสายตัวเอง
 - [ ] Scene แชร์แล้ว เปิดระบบของสายตัวเอง (หรือหน้างานของทีมจากคาบ 10) ส่วน reTerminal จับคู่เป็นผู้ควบคุมโดยโค้ช (สาธิต) ใครไม่มี reTerminal ใช้บอร์ด **BENTO RPi (reTerminal)** ใน BENTO Emulator แทน
@@ -56,9 +64,60 @@
 
 ## 4. กิจกรรมของวันนี้ (ทำคนเดียวได้ทุกกิจกรรม)
 
-กิจกรรมที่ผ่านคือระดับของวันนี้ (0–5) จดไว้ตอนสรุปท้ายคาบ ติดเกิน 5 นาที ดูหัวข้อ "ติดขัด?" ท้ายใบงานฉบับเว็บ แล้วค่อยเรียกโค้ช
+กิจกรรมที่ผ่านคือระดับของวันนี้ (0–5) จดไว้ตอนสรุปท้ายคาบ ติดเกิน 5 นาที ดูหัวข้อ "ติดขัด?" ท้ายใบงานฉบับเว็บ แล้วค่อยเรียกโค้ช ทางหลักของทุกกิจกรรมคือ BENTO Emulator ต่อ Scene บนเครื่องเดียวกัน ข้อที่เขียนว่า "ถ้ามีบอร์ด" ทำต่อเมื่อมี Eva Kit หรือ reTerminal
 
-### 4.0 กติกา 7 ข้อของหน้างาน (ใช้ทุกกิจกรรม)
+### ด่านของคาบ (โค้ชติ๊ก)
+- [ ] **ด่าน 0** (ต้นคาบ) เปิดไฟล์ `esi-board-live.bentoscene` ใน Scene แล้วชี้ชิ้น Eva Kit กับชิ้น reTerminal ให้โค้ชดู (กิจกรรม 1)
+- [ ] **ด่าน 1** โค้ชเห็นเลข **ปุ่มหมุน (%)** บนชิ้น Eva Kit เปลี่ยนตามลูกบิดของ Emulator และแถว `esi/rt1/state` ที่ช่อง **ที่มา** เป็น **บอร์ด** (กิจกรรม 1)
+- [ ] **ด่าน 2** ตาราง topic ในใบงาน dt-4 ข้อ 2 ติ๊กผ่านครบ 7 กติกา และบอกได้ว่า telemetry ของเราคือ `<PREFIX>dev/<ชื่อ>/telemetry` (กิจกรรม 2)
+- [ ] **ด่าน 3** ชี้เส้นทาง 6 ขั้นของต้นแบบ v0 บนผังได้ครบ และป้าย Eva ขึ้น **Eva: ข้อมูลขาด** ตอนปิดหน้าแอปส่งต่อ (งานรวม ไม่มีบอร์ด: ชี้บนผังพอ)
+
+ข้อไหนยังไม่ผ่าน โค้ชเขียน "ไปต่อ 1 ข้อ" ให้หนึ่งบรรทัด แฟ้มหลักฐานของคาบนี้มี 3 ชิ้น: ภาพ Scene ที่ชิ้น Eva Kit ขึ้นค่าลูกบิด (ปิดชื่อเครื่องด้วยกล่องทึบ) ตาราง topic ที่ติ๊กครบ และผังเส้นทาง 6 ขั้นของต้นแบบ v0
+
+### คำศัพท์ 5 คำ
+| คำ | ความหมาย |
+|---|---|
+| ชิ้น | ของบนพื้นของ Scene ที่แทนอุปกรณ์จริง ชนิด `board.evakit` คือ Eva Kit ชนิด `board.reterminal` คือ reTerminal |
+| topic | ชื่อที่อยู่ของข้อความ เช่น `esi/eva1/state` ตัวพิมพ์ต่างกันก็เป็นคนละ topic |
+| client id | ชื่อของบอร์ดตอนต่อ broker ห้ามซ้ำกับบอร์ดอื่น ยาวไม่เกิน 23 ไบต์ |
+| ที่มา | ช่องในแผงข้อความ MQTT บอกว่าแถวนั้นมาจาก **บอร์ด** หรือ **Scene** สร้างเอง (ป้าย **จำลอง**) |
+| ข้อมูลเก่า | ค่าที่หยุดอัปเดตแล้ว จอต้องบอกให้รู้ ห้ามแสดงเหมือนค่าปกติ |
+
+### กิจกรรม 1 วางบอร์ดใน Scene แล้วดูค่าสด (Eva Kit และ reTerminal)
+- **เป้า:** ค่าลูกบิดของ Eva Kit และปุ่ม F1 ของ reTerminal จากตัวอย่างบน BENTO Emulator ไปขึ้นบนชิ้นบอร์ดใน Scene ให้เห็นกับตา กิจกรรมนี้ยังไม่ต้องใช้กติกาในตาราง 4.0
+- **ทาง:** โหมด 1 ของคาบ 9 (Emulator บนเครื่องเดียวกัน) **ไม่จับคู่ BENTO IDE** ใช้ไฟล์ [esi-board-live.bentoscene](esi-board-live.bentoscene) ซึ่งผูกชิ้น Eva Kit ไว้กับหัวข้อ `esi/eva1/state` และชิ้น reTerminal ไว้กับ `esi/rt1/state`
+- **ทาย:** ก่อนมีโปรแกรมไหนส่งข้อความมา การ์ดค่าของสองชิ้นจะขึ้นเลขอะไร หมุนลูกบิดเกิน 70 แล้วชิ้น Eva Kit จะเปลี่ยนอย่างไร
+- **ทำ:**
+  1) ใน Scene กด **ไฟล์** › **เปิด…** เลือก `esi-board-live.bentoscene` แล้วกด **เปิด**
+  2) หาชิ้น Eva Kit: ที่แท็บ **อุปกรณ์** ด้านล่าง ① พิมพ์ `Evaluation` ในช่องค้น (ไม่เห็นแถบนี้ กด **B**) ② การ์ด **บอร์ด PSoC Edge Evaluation Kit** คือชิ้นนี้ ③ คลิกชิ้น Eva Kit บนพื้น ④ แผงขวาบรรทัด **ชนิด** เป็น `board.evakit` และ **รหัสในไฟล์** เป็น `eva1`
+
+     <img src="../../slides/img/steps/s11/s11-place-1-palette-eva.webp" alt="Scene เลข 1 ช่องค้นพิมพ์ Evaluation เลข 2 การ์ดบอร์ด PSoC Edge Evaluation Kit เลข 3 ชิ้น Eva Kit บนพื้น เลข 4 ชนิด board.evakit" width="640">
+
+  3) หาชิ้น reTerminal: ① พิมพ์ `reTerminal` ② การ์ด **เกตเวย์ BENTO IIoT (reTerminal)** ที่มีป้าย TESAIoT (ไม่ใช่ **จอ reTerminal (เกตเวย์ HMI)**) ③ คลิกชิ้น reTerminal ④ **ชนิด** เป็น `board.reterminal` และ **รหัสในไฟล์** เป็น `rt1`
+
+     <img src="../../slides/img/steps/s11/s11-place-2-palette-reterminal.webp" alt="Scene เลข 1 ช่องค้นพิมพ์ reTerminal เลข 2 การ์ดเกตเวย์ BENTO IIoT (reTerminal) เลข 3 ชิ้น reTerminal ป้ายไม่ส่งข้อมูล เลข 4 ชนิด board.reterminal" width="640">
+
+  4) เลือกโหมด 1: กด **ตั้งค่า** › **การเชื่อมต่อ** › **เครือข่าย** › **เปิดตัวช่วยตั้งค่า** เลือกการ์ด **Emulator บนเครื่องเดียวกัน** แล้วที่แผง **ต่อบอร์ด** กด **▸ วิธีต่อบอร์ดใหม่** เลื่อนลงถึงกล่องโค้ด 5 บรรทัด กดไอคอน **คัดลอก**
+  5) เปิด [`esi-eva-board-to-scene`](https://ide.bentoedge.com/?example=esi-eva-board-to-scene) กด **Open in Python** ลากเลือกบรรทัด 1–6 (`SCENE_IP = ""` ถึง `PREFIX = "esi/"`) วาง 5 บรรทัดที่คัดลอกมาทับ เลือกบอร์ด **PSoC Edge Eval Kit** แล้วกด **Run on Emulator** หมุน POTEN ที่แผง **Virtual Hardware Console** ไป 50 แล้วหมุนต่อเกิน 70
+
+     <img src="../../slides/img/steps/s11/s11-live-1-pot-50.webp" alt="ซ้าย Emulator Eva Kit ลูกบิด 50 เปอร์เซ็นต์ ขวา Scene ชิ้น Eva Kit ปุ่มหมุน 50 เลข 1 และ 2" width="640">
+
+     <img src="../../slides/img/steps/s11/s11-live-2-pot-high-warning.webp" alt="ซ้าย Emulator ลูกบิด 91 warning 1 ขวา Scene ปุ่มหมุน 91 และสามเหลี่ยมเตือนสีเหลืองบนชิ้น" width="640">
+
+  6) เปิด [`esi-reterminal-board-to-scene`](https://ide.bentoedge.com/?example=esi-reterminal-board-to-scene) กด **Open in Python** วาง 5 บรรทัดเดิมทับบรรทัด 1–6 เลือกบอร์ด **BENTO RPi (reTerminal)** กด **Run on Emulator** แล้วกด **F1** ค้างไว้ในแผง **Virtual Hardware Console** (แถว USER BUTTONS) จากนั้นใน Scene กด **แผงช่าง** (รูปประแจ) ดูแผงข้อความ MQTT
+
+     <img src="../../slides/img/steps/s11/s11-live-3-reterminal-f1.webp" alt="ซ้าย Emulator reTerminal กด F1 ค้าง ไฟ USR ติด ขวา Scene ชิ้น reTerminal ปุ่ม F1 1 และไฟ USR 1" width="640">
+
+     <img src="../../slides/img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT เลข 1 ช่องที่มา เลข 2 แถวบอร์ด esi/rt1/state เลข 3 แถว Scene ป้ายจำลอง esi/rt1/seen" width="640">
+
+  7) **อ่าน:** หา `contract()` ในตัวอย่าง Eva Kit คีย์ `pot` คือเลขบนการ์ด **ปุ่มหมุน** ส่งไปที่ `esi/eva1/state` **แก้ 1 จุด:** แก้ `WARN_POT = 70` เป็น 50 ทายก่อนว่าเตือนจะขึ้นที่เท่าไร แล้วรันใหม่ **ลองแล้วจด:** กด **Stop** ที่ตัวอย่าง Eva Kit แล้วจดว่าชิ้น Eva ใน Scene ขึ้นอะไร ค้างเลขเดิม หรือบอกว่าออฟไลน์ (ใช้ต่อในหัวข้อ "จอแย่ vs จอดี")
+  8) **ทำเอง (หน้างานของทีม):** **ไฟล์ › เปิดล่าสุด** เลือกหน้างานของทีมจากคาบ 10 (ยังไม่มี ใช้ **ถังน้ำของฉัน** ไฟล์ที่เพื่อนส่งมาใช้ **ไฟล์ › เปิด…**) กด **B** ค้น `Evaluation` แล้วลากการ์ดลงจุดที่ Eva Kit ของฉันแทนในหน้างานจริง กด **Enter** ตั้งชื่อให้มีชื่อบอร์ด เช่น `ทุ่นวัดน้ำ eva-07` ข้างบ่อ, `จุดแพ็ก eva-07` ที่สายพาน หรือ `RFID สถานี 2 eva-07` แล้วกด **B** ออก กด **Cmd+S** (Windows: Ctrl+S) ดูข้อความ **บันทึกโปรเจกต์แล้ว** จากนั้นกด **เปลี่ยนระบบ** เลือก **ฟาร์มผัก** แล้ว **ไฟล์ › เปิดล่าสุด** กลับมาที่โปรเจกต์เดิม หน้างานที่ต้องสแกน เช่น ออเดอร์ หรือแม่พิมพ์ ใช้ลูกบิดหรือปุ่มบน Eva Kit แทนไปก่อน แล้วจดในใบงาน dt-4 ข้อ 4 ว่าเป็นของที่ยังปลอม
+- **ควรเห็น:** หลังเปิดไฟล์ ชิ้น Eva Kit กับ reTerminal อยู่บนพื้น การ์ดค่าทุกช่องเป็น 0 ป้ายข้างชิ้น reTerminal เขียน **ไม่ส่งข้อมูล** หลังรันตัวอย่าง Eva Kit ช่อง **Pot** บนจอกับ **ปุ่มหมุน (%)** บนชิ้นเป็นเลขเดียวกัน เกิน 70 ช่อง Scene บนจอขึ้น **warning: 1** และชิ้นมีสามเหลี่ยมเตือนสีเหลือง กด F1 ค้างแล้วชิ้น reTerminal ขึ้น **ปุ่ม F1 1** และ **ไฟ USR 1** แผงข้อความ MQTT มีแถว `esi/rt1/state` ที่ช่อง **ที่มา** เป็น **บอร์ด** และแถว `esi/rt1/seen` เป็น **Scene** ป้าย **จำลอง** หน้างานของทีมเปิดกลับมาแล้วชิ้นยังอยู่ คำนำหน้าหัวข้อยังเป็นค่าเดิม
+- **ผ่านเมื่อ:** โค้ชเห็นเลขบนชิ้น Eva Kit เปลี่ยนตามลูกบิด และผู้เรียนชี้ได้ว่าแถวไหนมาจาก **บอร์ด** แถวไหน Scene สร้างเอง
+- **ติดขัด:** ชิ้นค้าง 0 ทั้งที่รันตัวอย่างแล้ว ดูว่าไม่ได้กด **จับคู่ BENTO IDE** ถ้าจับคู่ไว้ ค่าจะไปที่หัวข้ออื่น ชิ้นจึงค้าง 0 ให้ใช้โหมด 1 แล้ววาง 5 บรรทัดจากแผง **ต่อบอร์ด** ทับบรรทัดบนของตัวอย่างใหม่ จอตัวอย่างขึ้น **NO BROKER** แปลว่ายังไม่ได้วาง 5 บรรทัด อย่าแก้ **รหัสในไฟล์** ของชิ้น เพราะหัวข้อ MQTT จะเปลี่ยนตาม ชิ้นที่ลากลงเองในหน้างานของทีมยังไม่ผูกกับหัวข้อ ค่าจึงไม่ขึ้น เป็นเรื่องปกติของวันนี้
+- **ยังไม่ได้ลองในห้อง:** ขั้นคัดลอก 5 บรรทัดในโหมด 1 กับไฟล์นี้ และผลเมื่อกด Stop เขียนตามที่ผู้ทำไฟล์อ่านจากโค้ด ถ้าเห็นต่างจากที่เขียน จดบอกโค้ช
+
+### 4.0 กติกา 7 ข้อของหน้างาน (ใช้กิจกรรม 2 ถึงงานรวม)
 
 เปิดตารางนี้ค้างไว้ได้เลย Scene ไม่ได้บอกเราทุกครั้งว่าตั้งชื่อผิด บางข้อพลาดแล้วแค่ไม่มีข้อความมาเฉย ๆ
 
@@ -99,11 +158,11 @@
 
 | สาย | Eva Kit วัดอะไร (อิงตัวอย่าง) | `VALUE_KEY` ที่แนะนำ | reTerminal: จอฐาน | ภารกิจของ Scene ที่ใช้ตรวจซ้ำ |
 |---|---|---|---|---|
-| โรงงานและเครื่องจักร | การสั่นจาก IMU [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor) (เพิ่มเติม: Edge AI [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration)) | `vib_rms` | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) หรือจอ Studio จากคาบ 10 | `air_low` ของ `hmi-industry-scene-basic` ผ่านแล้ว · `curtain_stop` โค้ชเฉลยบนจอ |
+| โรงงานและเครื่องจักร | การสั่นจาก IMU [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor) (เพิ่มเติม: Edge AI [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration)) | `vib_rms` | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) หรือจอ Studio จากคาบ 10 | `air_low` ของ `hmi-industry-scene-basic` ผ่านแล้ว, `curtain_stop` โค้ชเฉลยบนจอ |
 | ฟาร์มและบ่อปลา | ลูกบิดแทนหัววัดออกซิเจนในน้ำ ([`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond)) | `soil_pct` หรือ `do_pct` | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) | `fail_safe_soil` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| ดูแลผู้สูงอายุและสุขภาพ | การล้มจาก IMU [`aiot-s06-02-imu-fall-detection`](https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection) หรือเสียงไอ [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) | `fall` หรือ `tilt_deg` | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid), [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) หรือ [`hmi-elder-care-scene-mid`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid) | `med_cabinet` ของ `hmi-elder-care-scene-basic` ผ่านแล้ว · `ai_cough_trend` ของ `hmi-healthcare-scene-mid` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 · `stale_not_normal` ของ `hmi-healthcare-scene-mid` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| อาคาร พลังงาน และเมือง | ระดับเสียงจากไมค์ [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter), ลูกบิดแทน CO2 หรือลูกบิดแทนฝุ่น PM2.5 (เกณฑ์จากความสามารถเพิ่มเติม C ของคาบ 3 [`s03_pm25_alert.py`](../s03-eva-sense/examples/s03_pm25_alert.py) ส่งค่าเฉลี่ย ไม่ใช่ค่าทันที) | `noise_db` `co2_ppm` หรือ `pm25` | [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid), [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid), [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid), [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) หรือ [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | `overvoltage` ของ `hmi-energy-scene-basic` และ `server_room_hot` ของ `hmi-building-scene-basic` ผ่านแล้ว · `stale_gauge` ของ `hmi-environment-scene-mid` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 · `meter_comm` ของ `hmi-building-scene-basic` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 · `sec_retained` ของ `hmi-energy-scene-basic` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| คลังสินค้า ความปลอดภัย และร้านค้า | ลูกบิดแทนอุณหภูมิห้องเย็น ([`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board)) หรือการเอียงกล่องจาก IMU | `temp_c` หรือ `tilt_deg` | [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid), [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid), [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) หรือ [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `fridge_door` ของ `hmi-pos-scene-basic` ผ่านแล้ว · `order_fuel` โค้ชเฉลยบนจอ |
+| ดูแลผู้สูงอายุและสุขภาพ | การล้มจาก IMU [`aiot-s06-02-imu-fall-detection`](https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection) หรือเสียงไอ [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) | `fall` หรือ `tilt_deg` | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid), [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) หรือ [`hmi-elder-care-scene-mid`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid) | `med_cabinet` ของ `hmi-elder-care-scene-basic` ผ่านแล้ว, `ai_cough_trend` ของ `hmi-healthcare-scene-mid` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, `stale_not_normal` ของ `hmi-healthcare-scene-mid` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
+| อาคาร พลังงาน และเมือง | ระดับเสียงจากไมค์ [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter), ลูกบิดแทน CO2 หรือลูกบิดแทนฝุ่น PM2.5 (เกณฑ์จากความสามารถเพิ่มเติม C ของคาบ 3 [`s03_pm25_alert.py`](../s03-eva-sense/examples/s03_pm25_alert.py) ส่งค่าเฉลี่ย ไม่ใช่ค่าทันที) | `noise_db` `co2_ppm` หรือ `pm25` | [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid), [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid), [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid), [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) หรือ [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | `overvoltage` ของ `hmi-energy-scene-basic` และ `server_room_hot` ของ `hmi-building-scene-basic` ผ่านแล้ว, `stale_gauge` ของ `hmi-environment-scene-mid` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, `meter_comm` ของ `hmi-building-scene-basic` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, `sec_retained` ของ `hmi-energy-scene-basic` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
+| คลังสินค้า ความปลอดภัย และร้านค้า | ลูกบิดแทนอุณหภูมิห้องเย็น ([`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board)) หรือการเอียงกล่องจาก IMU | `temp_c` หรือ `tilt_deg` | [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid), [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid), [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) หรือ [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `fridge_door` ของ `hmi-pos-scene-basic` ผ่านแล้ว, `order_fuel` โค้ชเฉลยบนจอ |
 
 > **อ่านตารางนี้:** คำว่า "ผ่านแล้ว" หมายถึงรันตัวอย่างระดับพื้นฐานของสายนั้นเดี่ยว ๆ ใน BENTO Emulator โดยไม่แก้โค้ดแล้วการ์ดภารกิจขึ้นผ่าน (ภารกิจของคาบ 10) ส่วนภารกิจที่เขียนว่า "ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10" หมายถึงรันตัวอย่างของแถวนั้นจาก Explorer ใน Emulator ที่ ×10 โดยไม่แก้โค้ด (ตัว mid อ่านและรันใน Emulator เท่านั้น) ส่วนภารกิจที่เขียนว่า "โค้ชเฉลยบนจอ" และผลเมื่อรวมกับ Eva Kit กับ reTerminal จริง ให้ดูผลบนจอ Scene กับโค้ช ห้ามเดาว่าจะผ่าน
 >
@@ -111,49 +170,30 @@
 >
 > **จอฐานฝั่ง reTerminal:** `hmi-machine-control-scene-mid`, `hmi-farm-scene-mid` และ `hmi-industry-scene-basic` ค้นไม่เจอใน Examples บน Eva Kit (เปิดบน reTerminal หรือ BENTO Emulator ด้วยลิงก์) `hmi-farm-scene-basic` ถูกซ่อนบน Eva Kit เพราะหน่วยความจำภาพ
 >
-> สร้างหน้างานของทีมไว้แล้วในคาบ 10 ทำทุกกิจกรรมวันนี้บนหน้างานของทีมได้ อ่าน **กิจกรรมทางเลือก: วางชิ้นของ Eva Kit ในหน้างานของทีม** ก่อนเริ่มกิจกรรม 2
+> หน้างานของทีมจากคาบ 10 ใช้ทำทุกกิจกรรมวันนี้ได้ วางชิ้น Eva Kit ของตัวเองตามขั้น 8 ของกิจกรรม 1 ก่อน แล้วเปิดโปรเจกต์นั้นไว้ตลอดจนจบงานรวม
 
-### กิจกรรม 1 อุ่นเครื่อง: ตรวจชื่อ topic ของ IoT App ตัวเองให้ครบกติกา 7 ข้อ
-- **เป้า:** รู้ว่า IoT App จากคาบ 8 ผิดกติกาข้อไหน ก่อนส่งลงหน้างาน
-- **ทำ:**
-  1) เปิดโค้ด IoT App คาบ 8 ของตัวเอง จดทุกบรรทัดที่มี `publish(` `subscribe(` `client_id=` และ `PLC_PORT` ลงตารางข้อ 2 ของใบงาน dt-4
-  2) เทียบกับกติกา 7 ข้อในตาราง 4.0 ทีละแถว ติ๊กว่าผ่านหรือไม่ผ่าน
-  3) เขียนชื่อใหม่ทุกตัวที่ไม่ผ่าน ให้เป็นรูปตามตาราง 4.1 ทวนวิธีตั้งชื่อได้จาก [`aiot-s10-01-topic-design`](https://ide.bentoedge.com/?example=aiot-s10-01-topic-design) และ [`aiot-s10-02-payload-shape`](https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape) (**Examples** → **Open in Python** → **Run on Emulator**)
-  4) นับความยาว client id ทีละตัวอักษร (ต้องไม่เกิน 23)
-- **ควรเห็น:** ตาราง topic ในใบงาน dt-4 ข้อ 2 ครบทุกหัวข้อที่โค้ดใช้ และทุกแถวติ๊กผ่านครบ 7 กติกา (กิจกรรมนี้ไม่ต้องใช้บอร์ด ทำบน BENTO Emulator ได้ทั้งหมด)
-- **ผ่านเมื่อ:** โค้ชสุ่มชี้ 2 แถวแล้วผู้เรียนบอกได้ว่าใครส่ง ใครรับ
-- **ติดขัด:** topic ที่สร้างจากการต่อสตริงหลายชั้น ให้พิมพ์ออกมาดูด้วย `print()`
-
-### กิจกรรมทางเลือก (ทำก่อนกิจกรรม 2): วางชิ้นของ Eva Kit ในหน้างานของทีม
-- **เป้า:** Eva Kit และ reTerminal ของฉันต่อเข้าหน้างานของทีม และในภาพมีชิ้นที่บอกว่า Eva Kit ของฉันวัดอยู่ตรงไหนของหน้างาน
-- **ทำ:** สำหรับคนที่สร้างหน้างานของทีมไว้ในคาบ 10 ใช้ไฟล์ `.bentoscene` ของทีม (ยังไม่มี ทำกิจกรรมทางเลือกของคาบ 10 ข้อ 1–2 ก่อน) และดูหน้า "ลองเล่น: บันทึกแล้วเปิดกลับมา" ในสไลด์
-  1) **ไฟล์ › เปิดล่าสุด** เลือกหน้างานของทีม (ไฟล์ที่เพื่อนส่งมาใช้ **ไฟล์ › เปิด…**) แล้วแชร์ Scene ตามเดิม
-  2) **งานของฉัน:** กด **B** วางชิ้นตรงจุดที่ Eva Kit ของฉันแทนในหน้างานจริง กด **Enter** ตั้งชื่อให้มีชื่อบอร์ด เช่น `ทุ่นวัดน้ำ eva-07` ข้างบ่อ, `จุดแพ็ก eva-07` ที่สายพาน หรือ `RFID สถานี 2 eva-07` แล้วกด **B** ออก และกด **Cmd+S** (Windows: Ctrl+S)
-  3) ทำกิจกรรม 2 ถึงงานรวมโดยเปิดโปรเจกต์นี้ไว้ตลอด จับคู่ทุกบอร์ดใหม่ เปิดหน้าแอปส่งต่อด้วย `prefix=` ใหม่ และวาง 5 บรรทัดของโปรเจกต์นี้ ในกิจกรรม 4 ภารกิจที่ต้องยังผ่านคือภารกิจที่ติดมากับสำเนา
-  4) หน้างานที่ต้องสแกน เช่น ออเดอร์ หรือแม่พิมพ์ ใช้ลูกบิดหรือปุ่มบน Eva Kit แทนไปก่อน แล้วจดในใบงาน dt-4 ข้อ 4 ว่าเป็นของที่ยังปลอม
-- **ควรเห็น:** แถบบนเป็นชื่อหน้างานของทีม, Eva Kit และ reTerminal อยู่ในรายการบอร์ดพร้อมกัน, แผงข้อความ MQTT มีแถว `<คำนำหน้าใหม่>dev/eva-…/telemetry` จาก **บอร์ด**
-- **ไม่มีบอร์ด (Emulator):** ทำขั้น 1–3 ได้ครบ (ขั้นวางชิ้นและบันทึกไม่ใช้บอร์ด) ส่วนรายการบอร์ดและแถว telemetry จากบอร์ดให้ดูจากภาพสำรองที่โค้ชเปิด หรือจากกิจกรรม 2 บน Emulator
-- **ผ่านเมื่อ:** ชี้ชิ้นที่มีชื่อบอร์ดของตัวเองได้ และบอกได้ว่าค่าที่ Eva Kit ส่งแทนอะไรในหน้างานจริง
-- **ติดขัด:** บอร์ดถูกปฏิเสธทั้งที่เคยต่อได้ แปลว่ายังจับคู่ไว้กับระบบเดิม จับคู่ใหม่ขณะเปิดโปรเจกต์ของทีม
-
-### กิจกรรม 2 ส่งค่าลูกบิดของ Eva Kit เข้า Scene
-- **เป้า:** Eva Kit ส่งค่าจากลูกบิดเข้า Scene ของฉัน และรับคำสั่งได้ (ใช้ [`examples/s11_eva_field_node.py`](examples/s11_eva_field_node.py) ซึ่งยืมวิธีอ่านลูกบิดจาก [`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board) ใช้ลูกบิดได้บน Eva Kit เท่านั้น reTerminal ไม่มีลูกบิด)
-- **ทำ:**
-  1) ต่อ Eva Kit กับ IDE: **Welcome** เลือก **PSoC Edge Eval Kit** (คือ Eva Kit) กด ✕ มุมขวาบนของหน้าต่าง เสียบสาย กด **Connect** เลือก **KitProg3**
-  2) จับคู่ Eva Kit กับ Scene: กดป้าย **แชร์แล้ว** → **จับคู่บอร์ด** ชื่อ `eva-<เลขโต๊ะ>` บทบาท **เซนเซอร์ (ส่งค่าอย่างเดียว)** ไม่ต้องติ๊กหัวข้อ แล้วกด **สร้างรหัส** จากนั้นพิมพ์ที่ช่อง **TERMINAL** ของ IDE (ถ้าไม่เห็น `>>>` กด **Stop** ก่อน) โดยแทน `<พอร์ตบนแผ่นจับคู่>` ด้วยเลขพอร์ตที่แผ่นจับคู่ของ Scene แสดง (อยู่ในช่วง 8090–8099)
+### กิจกรรม 2 ตรวจชื่อ topic ตามกติกา 7 ข้อ แล้วส่งค่าลูกบิดของ Eva Kit เข้า Scene
+- **เป้า:** IoT App จากคาบ 8 ผ่านกติกา 7 ข้อ แล้ว Eva Kit ส่งค่าจากลูกบิดเข้า Scene ของฉันและรับคำสั่งได้ (ใช้ [`examples/s11_eva_field_node.py`](examples/s11_eva_field_node.py) ซึ่งยืมวิธีอ่านลูกบิดจาก [`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board) ลูกบิดมีบน Eva Kit เท่านั้น reTerminal ไม่มี)
+- **ทาย:** หัวข้อ telemetry ของบอร์ดเราจะชื่ออะไร เขียนลงใบงานก่อนรัน
+- **ทำ (ตรวจชื่อ ไม่ต้องใช้บอร์ด):**
+  1) เปิดโค้ด IoT App คาบ 8 ของตัวเอง จดทุกบรรทัดที่มี `publish(` `subscribe(` `client_id=` และ `PLC_PORT` ลงตารางข้อ 2 ของใบงาน dt-4 แล้วเทียบกับตาราง 4.0 ทีละแถว
+  2) ชื่อที่ไม่ผ่าน เขียนใหม่ตามรูปในตาราง 4.1 ทวนได้จาก [`aiot-s10-01-topic-design`](https://ide.bentoedge.com/?example=aiot-s10-01-topic-design) และ [`aiot-s10-02-payload-shape`](https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape) นับ client id ทีละตัวอักษร ต้องไม่เกิน 23
+- **ทำ (ส่งค่าบน Emulator):**
+  3) เปิด [`examples/s11_eva_field_node.py`](examples/s11_eva_field_node.py) (หรือ IoT App ฝั่ง Eva ที่แก้แล้ว) วางแทนโค้ดในแท็บ Python แก้ส่วน `1) ตั้งค่า` คือ `DEVICE`, `VALUE_KEY`, `VALUE_TH`, `UNIT` และเกณฑ์ ให้ตรงกับสายของตัวเอง (ตาราง 4.2)
+  4) เลือกบอร์ด **PSoC Edge Eval Kit** กด **Run on Emulator** หมุน POTEN ข้าม 70 และ 85 แล้วแตะ **รับทราบเตือน**
+- **ทำ (ถ้ามีบอร์ด):**
+  5) ต่อ Eva Kit กับ IDE: **Welcome** เลือก **PSoC Edge Eval Kit** (คือ Eva Kit) กด ✕ มุมขวาบนของหน้าต่าง เสียบสาย กด **Connect** เลือก **KitProg3**
+  6) จับคู่ Eva Kit กับ Scene: กดป้าย **แชร์แล้ว** → **จับคู่บอร์ด** ชื่อ `eva-<เลขโต๊ะ>` บทบาท **เซนเซอร์ (ส่งค่าอย่างเดียว)** ไม่ต้องติ๊กหัวข้อ แล้วกด **สร้างรหัส** จากนั้นพิมพ์ที่ช่อง **TERMINAL** ของ IDE (ถ้าไม่เห็น `>>>` กด **Stop** ก่อน) โดยแทน `<พอร์ตบนแผ่นจับคู่>` ด้วยเลขพอร์ตที่แผ่นจับคู่ของ Scene แสดง (อยู่ในช่วง 8090–8099)
      ```python
      import mqtt
      mqtt.pair("<รหัสจาก Scene>", "<IP ของเครื่องที่เปิด Scene>", <พอร์ตบนแผ่นจับคู่>, timeout_ms=120000)
      ```
      แล้วกด **รับเข้า** ใน Scene เมื่อ Scene ถาม ควรเห็น `[PAIR] paired as` ตามด้วยชื่อบอร์ดใน TERMINAL
-  3) เปิด [`examples/s11_eva_field_node.py`](examples/s11_eva_field_node.py) (หรือ IoT App ฝั่ง Eva ของตัวเองที่แก้ตามกิจกรรม 1) คัดลอกทั้งไฟล์ไปวางแทนโค้ดในแท็บ Python แล้วแก้ส่วน `1) ตั้งค่า` ได้แก่ `DEVICE`, `VALUE_KEY`, `VALUE_TH`, `UNIT` และเกณฑ์ ให้ตรงกับสายของตัวเอง (ตาราง 4.2)
-  4) คัดลอกกล่อง 5 บรรทัดจากแผง **ต่อบอร์ด** แล้วใน IDE ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"` แล้ววางทับ Eva Kit ไม่อ่าน PLC ค่า `PLC_PORT` เป็นเท่าไรก็ได้
-  5) **Program to Device** ลง Eva Kit รอป้าย **SIM → LIVE**
-  6) ใน Scene กด **แผงช่าง** (ถ้าแผงข้อความ MQTT ยังไม่ขึ้น) แล้วกดตัวกรอง **บอร์ด** หาแถว `<PREFIX>dev/eva-…/telemetry` หมุนลูกบิดให้ข้ามเกณฑ์ ดู `lvl` เปลี่ยน
-- **ควรเห็น:** แถว telemetry มาจาก **บอร์ด** ทุกราว 5 วินาที และมาทันทีเมื่อระดับเปลี่ยน ชื่อ Eva Kit ขึ้นในรายการบอร์ด ป้ายมุมขวาบนบนจอบอร์ดเป็น **LIVE**
-- **ไม่มีบอร์ด (Emulator):** เลือกบอร์ด **PSoC Edge Eval Kit** กด **Run on Emulator** โดยไม่ต้องวาง 5 บรรทัด ป้ายมุมขวาบนเป็น **SIM** หมุน POTEN ที่แผง **Virtual Hardware Console** เลขใหญ่ตามลูกบิด ข้าม 70 สถานะขึ้น เฝ้าระวัง ข้าม 85 ขึ้น อันตราย แตะ **รับทราบเตือน** แล้วขึ้น "อันตราย (รับทราบแล้ว)"
-- **ผ่านเมื่อ:** สถานะเปลี่ยนครบ 3 ระดับตามลูกบิด และบอกได้ว่าหัวข้อ telemetry ของบอร์ดเราคือ `<PREFIX>dev/<ชื่อที่จับคู่>/telemetry` (อ่านจากบรรทัดบนจอ)
-- **ติดขัด:** ค้าง SIM แปลว่ายังไม่ได้วาง 5 บรรทัด หรือวางโดยไม่เลือกบรรทัด 1–6 บรรทัดเดิม `BROKER = SCENE_IP` จึงทับค่าใหม่ หรือ Eva Kit ยังไม่อยู่ Wi-Fi วงเดียวกัน
+  7) คัดลอกกล่อง 5 บรรทัดจากแผง **ต่อบอร์ด** แล้วใน IDE ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"` แล้ววางทับ (Eva Kit ไม่อ่าน PLC ค่า `PLC_PORT` เป็นเท่าไรก็ได้) กด **Program to Device** รอป้าย **SIM → LIVE**
+  8) ใน Scene กด **แผงช่าง** แล้วกดตัวกรอง **บอร์ด** หาแถว `<PREFIX>dev/eva-…/telemetry` หมุนลูกบิดให้ข้ามเกณฑ์ ดู `lvl` เปลี่ยน
+- **ควรเห็น:** ตาราง topic ในใบงาน dt-4 ข้อ 2 ครบทุกหัวข้อที่โค้ดใช้และติ๊กผ่านครบ 7 กติกา บน Emulator ป้ายมุมขวาบนเป็น **SIM** เลขใหญ่ตามลูกบิด ข้าม 70 สถานะขึ้น เฝ้าระวัง ข้าม 85 ขึ้น อันตราย แตะ **รับทราบเตือน** แล้วขึ้น "อันตราย (รับทราบแล้ว)" ถ้ามีบอร์ด แถว telemetry มาจาก **บอร์ด** ทุกราว 5 วินาที และมาทันทีเมื่อระดับเปลี่ยน ป้ายบนจอบอร์ดเป็น **LIVE**
+- **ผ่านเมื่อ:** โค้ชสุ่มชี้ 2 แถวในตาราง topic แล้วผู้เรียนบอกได้ว่าใครส่ง ใครรับ สถานะเปลี่ยนครบ 3 ระดับตามลูกบิด และบอกได้ว่าหัวข้อ telemetry ของบอร์ดเราคือ `<PREFIX>dev/<ชื่อที่จับคู่>/telemetry` (อ่านจากบรรทัดบนจอ)
+- **ติดขัด:** topic ที่สร้างจากการต่อสตริงหลายชั้น ให้พิมพ์ออกมาดูด้วย `print()` บนบอร์ดจริงค้าง SIM แปลว่ายังไม่ได้วาง 5 บรรทัด หรือวางโดยไม่เลือกบรรทัด 1–6 บรรทัดเดิม `BROKER = SCENE_IP` จึงทับค่าใหม่ หรือ Eva Kit ยังไม่อยู่ Wi-Fi วงเดียวกัน บอร์ดถูกปฏิเสธทั้งที่เคยต่อได้ แปลว่ายังจับคู่ไว้กับระบบเดิม จับคู่ใหม่ขณะเปิดโปรเจกต์ของทีม
 
 ### กิจกรรม 3 ดูค่าของ Eva Kit บนจอ reTerminal และสั่งรับทราบ 1 คำสั่ง
 - **เป้า:** จอหน้างานแสดงค่าจากอุปกรณ์หน้างาน และคนหน้างานกด F1 รับทราบเตือนของอุปกรณ์ได้
@@ -211,6 +251,18 @@
 - **ผ่านเมื่อ:** โค้ชเห็นครบ 6 ขั้นภายใน 2 นาที (หรือชี้เส้นทางครบบนผังถ้าไม่มีบอร์ด) และใบงาน dt-4 ข้อ 1 ข้อ 2 และเช็กลิสต์ v0 ข้อ 1, 2, 3, 5 ติ๊กครบ ข้อ Mobile App ทำคาบ 12
 - **ติดขัด:** ขั้นไหนพัง ให้บอกโค้ชว่าพังตรงไหนและเห็นจากแถวไหนในแผงข้อความ MQTT
 
+### จอแย่ vs จอดี: เลขค้างที่ไม่บอก กับจอที่บอกว่าค่ายังออกไม่ได้ (LVGL ขั้น 9)
+
+<img src="../../slides/img/steps/s11/s11-pvg-poor.webp" alt="ก่อน จอ Eva Kit กับจอ reTerminal ขึ้นเลขไม่ตรงกัน ไม่มีจอไหนบอกว่าเลขไหนเก่า" width="420"> <img src="../../slides/img/steps/s11/s11-pvg-good.webp" alt="หลัง จอ aiot-s12-05-hmi-survives-offline บน Emulator ป้าย net และตัวนับส่งไม่ออก" width="420">
+
+*ซ้าย (ก่อน): จอ Eva Kit กับจอ reTerminal ขึ้นเลขไม่ตรงกัน แต่ไม่มีจอไหนบอกว่าเลขไหนเก่า ขวา (หลัง): [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline) จอยังวาดค่าต่อ ป้าย **net** กับตัวนับ **ส่งไม่ออก** บอกว่าค่านี้ออกไปแล้วหรือยัง*
+
+- **LVGL ขั้น 9:** ค่าเดินทาง Eva Kit → reTerminal → Scene ทุกจอต้องบอกได้ว่าค่าที่เห็นยังสดอยู่ไหม ในโมดูล `ui` ทำได้ด้วยป้ายข้อความกับ `.color()` ที่เปลี่ยนเฉพาะตอนค่าเก่า ค่าปกติเป็นสีเทา ห้ามขึ้น 0 ให้ขึ้น "ไม่ทราบ" หรือ "ยังไม่มีข้อมูล"
+- **ลอง:** เปิดตัวอย่างข้างบน กด **Run on Emulator** ลากแถบ แล้วอ่านหัวไฟล์ว่าเส้นฟ้า (ค่าบนจอ) กับเส้นเขียว (ค่าที่ส่งออกไปจริง) ต่างกันอย่างไร เทียบกับที่จดตอนกด Stop ในกิจกรรม 1
+- **ถามตัวเอง:** อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร
+- **ลูกค้าจ่ายเพื่อ:** ไม่มีใครตัดสินใจจากเลขเก่าโดยไม่รู้ตัว
+- **ที่มา:** ตัวเลขจากผู้ผลิต: ABB (2017) เขียนว่าผู้ควบคุมที่ใช้จอแบบ high-performance HMI มีโอกาสเห็นความผิดปกติก่อนสัญญาณเตือนมากกว่าราว 5 เท่า โดยอ้างงานวิจัยที่ไม่ระบุชื่อ
+
 ### ผสมจริง + จำลอง ขั้น B: สั่งเครื่องจำลองด้วย Eva Kit
 - **เป้า:** บอร์ด Eva สั่งอุปกรณ์จำลองของระบบ
 - **ทำ:** ภารกิจกลุ่มเครื่องจักร `curtain_stop` (ผลโค้ชเฉลยบนจอ) ใช้ Eva Kit สั่งเครื่องจำลองหยุด ส่วนสายอื่นหาภารกิจที่ Eva สั่งได้ในตารางสนามของฉัน แล้วชี้ว่าอุปกรณ์ไหนในระบบเป็นของจำลอง ถ้าไม่มีบอร์ด ใช้ Eva Kit ใน BENTO Emulator แทนแล้วดูป้ายอุปกรณ์ในแผงต่อบอร์ดกับโค้ช
@@ -219,7 +271,7 @@
 
 ### ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 - **เป้า:** รู้ว่าคาบนี้ใช้ broker ของ Scene ที่จับคู่
-- **ทำ:** Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน หน้าแอปคาบ 12 ใช้โหมด `class` ได้ ทางหลักบนโบรกเกอร์ห้องเรียนคือ TLS พอร์ต `8886` (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ใช้ได้กับ Eva Kit · reTerminal โมดูล MQTT ใช้พอร์ต `1884` (ไม่เข้ารหัส) โค้ชบอกค่าที่ใช้ · Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป และต่อได้เฉพาะ `broker.bentoedge.com` โฮสต์อื่นยังขึ้น `no CA from pairing` เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต `1884` (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) รูปแบบเต็มอยู่ในลิงก์ "ค่าที่ต้องใช้" ด้านล่าง ไฟล์ `s11_eva_field_node.py` มีสวิตช์ `USE_CLASS_BROKER` (ค่าเริ่มต้น `False` = จับคู่กับ Scene ตามเดิม) ตั้งเป็น `True` กด **Program to Device** บอร์ดจะขึ้นฟอร์ม **บัญชีโบรกเกอร์ห้องเรียน** แตะช่อง **ชื่อผู้ใช้** (ชื่อที่หน้า `/me` แสดง) แล้วแตะช่อง **รหัสผ่าน** (รหัสบนบัตร ถ้ารหัสหาย กด **ขอรหัสผ่าน MQTT ใหม่** ที่ `/me` รหัสใหม่แสดงครั้งเดียว รหัสเก่าใช้ไม่ได้) แล้วแตะ **เชื่อมต่อ** จากนั้นต่อ `broker.bentoedge.com` ด้วย TLS พอร์ต `8886` ส่งเข้า `bento/<ชื่อผู้ใช้>/elder/dev/<ชื่อบอร์ด>/...` (ต้องเฟิร์มแวร์ Eva Kit 1.13.4 ขึ้นไป ถ้ารหัสผิด จอขึ้น "ต่อไม่ได้ รหัสผิดหรือไม่มีสิทธิ์ รันใหม่" ลองได้ครั้งเดียวต่อรหัสที่พิมพ์ ให้กด **Program to Device** ใหม่)
+- **ทำ:** Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน หน้าแอปคาบ 12 ใช้โหมด `class` ได้ ทางหลักบนโบรกเกอร์ห้องเรียนคือ TLS พอร์ต `8886` (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ใช้ได้กับ Eva Kit ส่วน reTerminal โมดูล MQTT ใช้พอร์ต `1884` (ไม่เข้ารหัส) โค้ชบอกค่าที่ใช้ ฝั่ง Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป และต่อได้เฉพาะ `broker.bentoedge.com` โฮสต์อื่นยังขึ้น `no CA from pairing` เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต `1884` (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) รูปแบบเต็มอยู่ในลิงก์ "ค่าที่ต้องใช้" ด้านล่าง ไฟล์ `s11_eva_field_node.py` มีสวิตช์ `USE_CLASS_BROKER` (ค่าเริ่มต้น `False` = จับคู่กับ Scene ตามเดิม) ตั้งเป็น `True` กด **Program to Device** บอร์ดจะขึ้นฟอร์ม **บัญชีโบรกเกอร์ห้องเรียน** แตะช่อง **ชื่อผู้ใช้** (ชื่อที่หน้า `/me` แสดง) แล้วแตะช่อง **รหัสผ่าน** (รหัสบนบัตร ถ้ารหัสหาย กด **ขอรหัสผ่าน MQTT ใหม่** ที่ `/me` รหัสใหม่แสดงครั้งเดียว รหัสเก่าใช้ไม่ได้) แล้วแตะ **เชื่อมต่อ** จากนั้นต่อ `broker.bentoedge.com` ด้วย TLS พอร์ต `8886` ส่งเข้า `bento/<ชื่อผู้ใช้>/elder/dev/<ชื่อบอร์ด>/...` (ต้องเฟิร์มแวร์ Eva Kit 1.13.4 ขึ้นไป ถ้ารหัสผิด จอขึ้น "ต่อไม่ได้ รหัสผิดหรือไม่มีสิทธิ์ รันใหม่" ลองได้ครั้งเดียวต่อรหัสที่พิมพ์ ให้กด **Program to Device** ใหม่)
 - **ผ่านเมื่อ:** บอกได้ว่าข้อมูลของทีมวิ่งผ่าน broker ของ Scene
 - **ไม่มีบอร์ด:** ข้ามส่วนนี้ได้ กิจกรรม 2 บน BENTO Emulator ไม่ต้องใช้ broker
 - **อ่านต่อ:** [ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้](../../tracks/CLASS_BROKER_th.md)
@@ -240,13 +292,14 @@
 - **เพิ่มเติม 1: ผล AI ขึ้นป้ายของ Scene** (Eva Kit เท่านั้น `hmi-ai-*` ซ่อนบน reTerminal) ส่งผล Edge AI ของ Eva Kit ไปที่ `<PREFIX>device/<รหัสบอร์ด>/ai/inference` ตามรูปแบบใน `ai_topic()` และ `ai_payload()` ของ [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) แล้วเปิดสวิตช์ในหน้าต่าง **ตัวจำลองอุปกรณ์** ให้การ์ด AI ขึ้น ป้ายต้องขึ้นแท็ก **ลิงก์ยังไม่ยืนยัน** อธิบายได้ว่าทำไม
 - **เพิ่มเติม 2: รู้เมื่อ Eva Kit เงียบ** ให้ reTerminal ขึ้น "Eva Kit ขาดการติดต่อ" เมื่อไม่มี telemetry เกิน 15 วินาที ลองถอดสาย Eva Kit ดู (ไม่มีบอร์ด: กด Stop ที่แท็บ Emulator ของ Eva) ภารกิจที่ตรงเรื่องนี้คือ `stale_gauge` (`hmi-environment-scene-mid`), `stale_not_normal` (`hmi-healthcare-scene-mid`) และ `fail_safe_soil` (ฟาร์ม ดินเงียบต้องหยุดรดน้ำ) `stale_gauge` กับ `fail_safe_soil` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ส่วน `stale_not_normal` (`hmi-healthcare-scene-mid`) ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 อิง [`aiot-s12-04-heartbeat-and-alert`](https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert) และ [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline)
 - **เพิ่มเติม 3: คำสั่งที่สอง** เพิ่มปุ่มตั้งเกณฑ์ `{"cmd":"set","warn":60,"id":n}` พร้อมหน้าต่างยืนยันก่อนส่ง อิง [`aiot-s04-13-confirm-before-acting`](https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting) และแสดงผลจาก `.../ack` ว่า Eva Kit รับหรือปฏิเสธ
+- **ลองต่อเอง:** [`hmi-appliances-scene-basic`](https://ide.bentoedge.com/?example=hmi-appliances-scene-basic) กด **Run on Emulator** แล้วดูว่าหน้างานเครื่องใช้ไฟฟ้าส่งค่าอะไรเข้า Scene และวางชิ้นของ Eva Kit ไว้ตรงไหนได้บ้าง
 
 ## 5. Design Thinking สัปดาห์นี้
 
 ขั้น: **Prototype** ใช้ใบงาน [design-thinking/dt-4-prototype_th.md](../../design-thinking/dt-4-prototype_th.md)
 
 1. ข้อ 1 ผังข้อมูล: เติมชื่อ topic จริงจากตาราง 4.1 ลงในผัง (ช่อง Mobile App วันนี้ใส่หน้าที่ส่งต่อ ส่วนหน้าจอของผู้จัดการเติมในคาบ 12)
-2. ข้อ 2 ตาราง topic: ใช้ตารางจากกิจกรรม 1
+2. ข้อ 2 ตาราง topic: ใช้ตารางจากกิจกรรม 2
 3. ข้อ 3 เช็กลิสต์ v0: ติ๊กตามที่สาธิตในงานรวม
 4. ข้อ 4 สิ่งที่ยังปลอมอยู่ เช่น ลูกบิดแทนเซนเซอร์จริง ภารกิจของ Scene แทนเหตุจริง ผล Edge AI ที่ยืมจากตัวอย่าง (ถ้าใช้) ตัวส่งต่อบนโน้ตบุ๊ก Scene ที่ไม่มีใครตรวจตัวตน ของปลอมใช้ได้ในต้นแบบ แต่ต้องเขียนไว้ให้ครบ
 5. เขียน 1 ประโยค: "ต้นแบบ v0 ของฉันช่วย __(คน)__ ให้รู้ __(อะไร)__ ได้เร็วขึ้นจาก __ เป็น __"
@@ -284,6 +337,9 @@ s11 | กิจกรรม _/5 | มั่นใจ _/5 | v0: Eva ☐ reTermina
 | ต่อ TLS ไม่ได้ และ TERMINAL ขึ้น `tls: this Scene needs a client certificate; run mqtt.enrol() first` | Scene เปิดโหมด mTLS อยู่ บอร์ดต้องมีใบรับรองของตัวเองก่อน ทำขั้น `mqtt.enrol()` ในความสามารถเพิ่มเติมของคาบ 14 พร้อมผู้สอน หรือเปลี่ยนโหมดกลับเป็น TLS ฝั่งโบรกเกอร์ (ไฟล์ของคอร์สจับ error นี้ไว้และขึ้นแค่ "ต่อ TLS ไม่ได้" จึงต้องดูข้อความเต็มที่ TERMINAL) |
 | Eva Kit ต่อไม่ได้หลังเปิดหรือปิดโหมด TLS ของ Scene หรือขึ้น `tls: no CA from pairing` | บอร์ดจำโหมด TLS ตอนจับคู่ไว้ ถอนสิทธิ์บอร์ดใน Scene แล้วจับคู่ใหม่ในโหมดที่จะใช้ |
 | Eva Kit ค้าง SIM | `SCENE_IP` ว่าง หรือ Eva Kit ไม่อยู่ Wi-Fi วงเดียวกัน ให้ลองต่อจากการ์ด Wi-Fi Setting ใหม่ |
+| กิจกรรม 1: ชิ้น Eva Kit หรือ reTerminal ค้าง 0 ทั้งที่รันตัวอย่างแล้ว | น่าจะกด **จับคู่ BENTO IDE** ไว้ ค่าจึงไปที่หัวข้ออื่น ใช้โหมด 1 แล้ววาง 5 บรรทัดจากแผง **ต่อบอร์ด** ทับบรรทัด 1–6 ของตัวอย่าง รันใหม่ |
+| กิจกรรม 1: จอตัวอย่างขึ้น **NO BROKER** | ยังไม่ได้วาง 5 บรรทัดจากแผง **ต่อบอร์ด** หรือ Scene ยังไม่แชร์ ทำขั้น 4–5 ของกิจกรรม 1 ใหม่ |
+| กิจกรรม 1: หาไฟล์ `esi-board-live.bentoscene` ไม่เจอ หรือเปิดแล้วไม่มีชิ้นบอร์ด | ดาวน์โหลดไฟล์จากโฟลเดอร์ใบงานคาบ 11 ใหม่ แล้วเปิดด้วย **ไฟล์** › **เปิด…** ใน Scene อย่าดับเบิลคลิกจาก Finder หรือ File Explorer เพราะยังไม่มีใครลองทางนั้น |
 | สองบอร์ดผลัดกันหลุด | client id ซ้ำ ดูกติกาข้อ 4 |
 | Eva Kit ต่อได้ แต่หลุดตอนส่งแถวแรก | หัวข้ออยู่นอกพื้นที่ของบอร์ด ต้องขึ้นต้นด้วย `<PREFIX>dev/<ชื่อที่จับคู่>/` ถ้าตรงแล้วยังหลุด จดข้อความในแผงต่อบอร์ด แจ้งโค้ช |
 | reTerminal ไม่เห็นค่าจาก Eva Kit | หน้าแอปส่งต่อบนโน้ตบุ๊ก Scene ปิดอยู่ หรือป้ายไม่ใช่ **เปิด**<br>`ret=` ไม่ตรงกับชื่อที่จับคู่ของ reTerminal<br>สะกด topic ไม่ตรงตัวต่อตัว<br>subscribe ก่อนต่อสำเร็จ<br>ลืม `listen()` หลัง subscribe |
