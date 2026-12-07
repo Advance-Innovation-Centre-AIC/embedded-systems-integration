@@ -1116,7 +1116,7 @@ BROKER_PASS = ""   # ใส่เมื่อต่อ broker.bentoedge.com เ�
 <div class="card" style="background:#bf360c"><b>a4 เซนเซอร์ของหน้างานที่คุณสนใจ: วัดอะไร และ Eva ตัวไหนแทนได้</b>เลือกหน้างาน 1 ที่ หาว่าจริง ๆ ใช้เซนเซอร์ชนิดไหน วัดค่าอะไร ช่วงค่าเท่าไร แล้วเลือกว่าลูกบิดหรือแถบสัมผัสของ Eva ตัวไหนใช้แทนในห้องเรียนได้ดีที่สุด และแทนไม่ได้ตรงไหน<span class="where">อ่านที่ กิจกรรม 1 กับ "งานรวม" และข้อเพิ่มเติม 1</span></div>
 </div>
 
-<div class="tip"><b>เล่า 3 เรื่อง</b> ① มันคืออะไร ② มีประโยชน์อย่างไร ③ เทคนิคง่าย ๆ ที่ช่วยให้เข้าใจ เช่น เปรียบเทียบกับของใกล้ตัว<br>ใช้ AI ช่วยทำภาพ เสียง หรือบทได้ แต่ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
+<div class="tip"><b>เล่า 3 เรื่อง</b> ① มันคืออะไร ② มีประโยชน์อย่างไร ③ เทคนิคง่าย ๆ ที่ช่วยให้เข้าใจ เช่น เปรียบเทียบกับของใกล้ตัว<br>ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
 
 ---
 
