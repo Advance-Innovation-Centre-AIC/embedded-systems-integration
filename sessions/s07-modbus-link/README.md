@@ -35,7 +35,7 @@
 | <img src="../../slides/img/course/s06-regbrowser-plain.webp" alt="จอดูทุก register ของ PLC 8 แถว ค่าดิบและค่าที่แปลงแล้ว" width="120"> | ลองเล่น ดูค่าดิบเทียบค่าที่แปลงแล้ว | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) | ช่างเปิดตารางรีจิสเตอร์ของ PLC ดูก่อนต่อจอ |
 | <img src="../../slides/img/course/s06-face-plain.webp" alt="จอมอเตอร์สายพาน M-101 กระแส 9.4 A ป้าย SIM" width="120"> | กิจกรรม 2 อ่านตารางรีจิสเตอร์สี่ชนิด | `modbus-tank-pump` และ [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) (อ่านใน Emulator เท่านั้น ไม่มีบน Eva Kit) | ช่างอ่านค่าดิบ 74 ของมอเตอร์ว่าคือ 7.4 A |
 | <img src="../../slides/img/course/s06-eva-plain.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม ป้าย LIVE" width="120"> | กิจกรรม 3 ส่งค่าจาก Eva Kit ไปจอ reTerminal | [`eva_field_node.py`](examples/eva_field_node.py) (ต้นแบบ `aiot-s10-08-real-sensor-leaves-the-board`) | ตัวส่งหน้างานส่งระดับน้ำไปจอห้องควบคุม |
-| <img src="../../slides/img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อมูลขาด ไปดูที่หน้างาน" width="120"> | กิจกรรม 4 ทำให้จอบอกว่าข้อมูลขาด | [`reterminal_panel.py`](examples/reterminal_panel.py) · ภารกิจ Scene ที่เกี่ยวข้อง `plc_offline` (โค้ชเฉลยบนจอ) | จอห้องควบคุมไม่โชว์ค่าเก่าเหมือนเป็นค่าปกติ |
+| <img src="../../slides/img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อมูลขาด ไปดูที่หน้างาน" width="120"> | กิจกรรม 4 ทำให้จอบอกว่าข้อมูลขาด | [`reterminal_panel.py`](examples/reterminal_panel.py) · ภารกิจ Scene ที่เกี่ยวข้อง `plc_offline` (ผ่านเมื่อรันตัวอย่างเดิมใน Emulator คือ `hmi-farm-scene-mid` อ่านและรันใน Emulator เท่านั้น ไม่ใช่ไฟล์นี้) | จอห้องควบคุมไม่โชว์ค่าเก่าเหมือนเป็นค่าปกติ |
 | <img src="../../slides/img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ" width="120"> | งานรวม เพิ่มค่าใหม่ 1 ค่าแล้ววาดแผนที่ข้อมูล · เพิ่มเติม C | [`modbus-line-overview`](https://ide.bentoedge.com/?example=modbus-line-overview) (ไม่มีบน Eva Kit) | ทำจอสายงานของเราให้บอกที่มาของทุกตัวเลข |
 
 ## 2. จังหวะ 3 ชั่วโมง (โค้ชกับนักกีฬา)
@@ -131,7 +131,7 @@
 - **ผ่านเมื่อ:** เห็นครบตามนี้ และบอกโค้ชได้ว่า topic ของเราขึ้นต้นด้วยอะไร และทำไมสองโปรแกรมของบัญชีเดียวกันต้องใช้ client id ไม่ซ้ำกัน
 - **ติดขัด:** Eva ขึ้น LOST หรือ reTerminal ค้าง SIM แปลว่ายังต่อ broker ไม่ได้ อ่านข้อความบรรทัดล่างของจอ Eva ถ้าเป็น "ต่อไม่ได้ รหัสผิดหรือไม่มีสิทธิ์ รันใหม่" โปรแกรมลองแค่ครั้งเดียวต่อหนึ่งรหัสที่พิมพ์ ให้ตรวจชื่อผู้ใช้ (พิมพ์เล็ก) กับรหัสผ่านบนบัตร แล้วกด Program to Device ใหม่ ถ้าเป็นข้อความอื่นไฟล์ลองใหม่เองทุก 10 วินาที
 
-### กิจกรรม 4 ทำให้จอบอกเมื่อข้อมูลขาด และส่งคำรับทราบ (`reterminal_panel.py` · ภารกิจ Scene ที่เกี่ยวข้อง `plc_offline` โค้ชเฉลยบนจอ)
+### กิจกรรม 4 ทำให้จอบอกเมื่อข้อมูลขาด และส่งคำรับทราบ (`reterminal_panel.py` · ภารกิจ Scene ที่เกี่ยวข้อง `plc_offline` ผ่านเมื่อรันตัวอย่างเดิมใน Emulator คือ `hmi-farm-scene-mid` อ่านและรันใน Emulator เท่านั้น ไม่ใช่ไฟล์นี้)
 - **เป้า:** จอบอกตรง ๆ เมื่อข้อมูลขาด และคนหน้างานตอบกลับไปที่ภาคสนามได้
 - **ทำ:** ใช้คู่ไฟล์จากกิจกรรม 3
   ก่อนเริ่ม: Eva และจอ reTerminal (แท็บ Emulator) ต้องขึ้น **LIVE** อยู่จากกิจกรรม 3
