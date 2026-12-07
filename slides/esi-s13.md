@@ -731,7 +731,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 <div>
 <ol class="steps">
 <li><span>จับคู่<b>ต่างสาย</b> A เป็นผู้ใช้ ลองของ B แล้วสลับ คนละ 15 นาที (สามคน A→B→C→A คนละ 10 นาที)</span></li>
-<li><span>B เปิดชุดของตัวเองให้ทำงาน (Eva Kit, reTerminal, Scene, แอปโหมด scene) แล้วให้ A นั่งหน้าจอ<br><b>ไม่มีบอร์ด:</b> เปิดจอพื้นฐานของสายใน Emulator (ป้าย SIM) ให้ A ลองงาน 1 กับ 2 ส่วนงาน 3 รอโค้ชสาธิตบอร์ด</span></li>
+<li><span>B เปิดชุดของตัวเองให้ทำงาน (Eva Kit, reTerminal, Scene, แอปโหมด scene) แล้วให้ A นั่งหน้าจอ<br><b>ไม่มีบอร์ด:</b> เปิดจอพื้นฐานของสายใน Emulator (ป้าย SIM) ให้ A ลองงาน 1 กับ 2 ส่วนงาน 3 รอโค้ชสาธิตบอร์ด<br>ลงจอเพื่อนบน reTerminal: ดู 2 หน้าถัดไป</span></li>
 <li><span>B พูดเปิดตามสคริปต์ แล้วยื่นงาน 1, 2, 3 ทีละงาน ไม่ชี้ ไม่ใบ้ ไม่แก้ตัว</span></li>
 <li><span>B จดลงใบงาน DT ขั้น 5 (<code>dt-5-test_th.md</code>): สำเร็จไหม, เวลา, ลังเลตรงไหน, <b>คำพูดคำต่อคำ</b> ของ A</span></li>
 <li><span>ครบเวลาแล้วสลับบทบาท</span></li>
@@ -739,6 +739,56 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 <div class="see"><b>ควรเห็น</b> A ทำงานเองโดยไม่ถูกชี้ และใบงานมีเวลา กับคำพูดคำต่อคำ · <b>ผ่านเมื่อ</b> ใบงาน DT ขั้น 5 มีผลครบ 3 งาน และคำพูดของผู้ทดสอบอย่างน้อย 2 ประโยค</div>
 <div class="tip">ติดเกิน 2 นาที: พูดว่า "ไม่เป็นไร ไปงานต่อไป" แล้วจดว่างานไหนติด</div>
 <div class="warn">ไม่จดชื่อ ใช้บทบาทแทน · ขออนุญาตก่อนอัด · มีคนหน้างานจริง ทดสอบกับเขาแทน (โทรวิดีโอได้)</div>
+</div>
+</div>
+
+---
+
+## ลงจอของเพื่อนต่างสายบน reTerminal (1/2) เปิดตัวอย่างแล้ว Program to Device
+
+<div class="play">
+<div>
+<figure><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal ขึ้นจอบ้านพักผู้สูงอายุ ป้าย SIM Set SCENE_IP first มุมซ้ายล่าง" style="max-height:260px"><figcaption style="font-size:.7em">จอบน reTerminal หลัง Program to Device ของ <code>hmi-elder-care-scene-basic</code></figcaption></figure>
+<div class="credit">ภาพจาก reTerminal จริง (BENTO RPi reTerminal)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน BENTO IDE ที่หน้า Welcome กดการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
+<li><span>ในหน้าตัวอย่าง (Examples) กดการ์ด <code>hmi-elder-care-scene-basic</code> แล้วกด <b>Open in Editor</b></span></li>
+<li><span>กด <b>Program to Device</b></span></li>
+<li><span>ถ้า IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> ทำตามหน้าถัดไป</span></li>
+<li><span>ดู TERMINAL จนขึ้น <b>Upload Successful</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้นจอบ้านพักผู้สูงอายุ ป้ายมุมซ้ายล่างเป็น <b>SIM  Set SCENE_IP first</b> (ยังไม่ได้ใส่ที่อยู่ Scene จอจึงวิ่งด้วยค่าจำลอง) · <b>ไม่มีบอร์ด:</b> เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> แล้วกด <b>▶ Run on Emulator</b></div>
+<div class="tip">ตัวอย่างลงบอร์ดจริงแล้วมี 3 ตัว: <code>hmi-elder-care-scene-basic</code> · <code>hmi-industry-scene-basic</code> · <code>hmi-pos-scene-basic</code> สายอื่น ใช้ Emulator หรือให้โค้ชสาธิต</div>
+</div>
+</div>
+
+---
+
+## ลงจอของเพื่อนต่างสายบน reTerminal (2/2) จับคู่บอร์ดกับ IDE
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/course/rt_step1_settings_bento_ide.webp" alt="จอ reTerminal หน้า Settings เลือก BENTO IDE มีกล่องว่าง 6 ช่อง" style="max-height:150px"><figcaption style="font-size:.66em">① Settings > BENTO IDE</figcaption></figure>
+<figure><img src="img/course/rt_step2_ide_pin_card_masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE ปิดเลข PIN ไว้" style="max-height:150px"><figcaption style="font-size:.66em">② การ์ดใน IDE</figcaption></figure>
+</div>
+<div class="duo">
+<figure><img src="img/course/rt_step3_board_pin_pad_empty.webp" alt="จอ reTerminal ขอ Enter your BENTO PIN ช่องว่าง" style="max-height:150px"><figcaption style="font-size:.66em">③ จอบอร์ดขอ BENTO PIN</figcaption></figure>
+<figure><img src="img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ด Is this your board? ปุ่ม No และ Yes" style="max-height:150px"><figcaption style="font-size:.66em">④ Is this your board?</figcaption></figure>
+</div>
+<div class="credit">ภาพจาก reTerminal และ IDE จริง ปิดเลข PIN แล้ว</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>บน reTerminal กด <b>Settings</b> แล้วเลือก <b>BENTO IDE</b> จะเห็นกล่อง PIN 6 ช่อง</span></li>
+<li><span>ดู PIN 6 หลักในการ์ด <b>Program your BENTO RPi</b> ของ IDE แล้วพิมพ์ลงกล่องบนจอ reTerminal (PIN หมดอายุใน 2 นาที)</span></li>
+<li><span>จอ reTerminal ขึ้น <b>Enter your BENTO PIN</b> ให้เจ้าของบอร์ดพิมพ์ BENTO PIN ของตัวเอง (โค้ชบอก ไม่จดลงใบงาน) แล้วกด <b>OK</b></span></li>
+<li><span>ใน IDE เมื่อการ์ด <b>Is this your board?</b> ขึ้น กด <b>Yes</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> การ์ด <b>Is this your board?</b> ขึ้นหลังพิมพ์ PIN ครบ · กด <b>Yes</b> แล้ว TERMINAL ขึ้น <b>Upload Successful</b> · <b>ไม่มีบอร์ด:</b> ข้ามหน้านี้ ใช้ <b>▶ Run on Emulator</b></div>
+<div class="warn">ไม่ถ่ายรูปหรือจดเลข PIN ไว้ในใบงานหรือสไลด์</div>
 </div>
 </div>
 

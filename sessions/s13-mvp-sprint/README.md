@@ -25,14 +25,14 @@
 
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
 |---|---|---|
-| <img src="../../slides/img/img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็น" height="46"> | **โค้ชสาธิต ทดสอบกับผู้ใช้สด 10 นาที** · `hmi-logistics-scene-basic` (ภารกิจ `man_trap`) | คนติดในห้องแช่แข็ง หัวหน้ากะต้องอ่านจอแล้วรู้ว่าทำอะไรต่อ |
-| <img src="../../slides/img/img/course/s13-mission-supervisory-pass.webp" alt="การ์ดภารกิจ Scene ขึ้น Pass" height="46"> | **กิจกรรม 1 เช็กค่าเดียวกันครบ 4 ชิ้น แล้วให้ Scene ตัดสินภารกิจของสายเรา** · `aiot-s12-06-sense-decide-act-report` (Eva Kit) · `hmi-security-scene-basic` (ภารกิจ `supervisory`) | โรงงานต้องแจ้งก่อนเข้ากะว่าวาล์วสปริงเกอร์ปิดอยู่ |
-| <img src="../../slides/img/img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ" height="46"> | **กิจกรรม 2 กันเตือนผิดด้วยการยืนยัน N รอบ** · `aiot-s12-02-confirm-n` · `aiot-s12-01-state-machine` | ค่าเซนเซอร์สะดุดวูบเดียว ห้องเย็นไม่ควรเตือนผิด |
-| <img src="../../slides/img/img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ" height="46"> | **กิจกรรม 3–4 เขียนสคริปต์ 3 งาน แล้วให้เพื่อนต่างสายลองจริง** · จอของเพื่อน เช่น `hmi-elder-care-scene-basic` (ภารกิจ `med_cabinet`) | ตู้ยาเปิดค้าง ผู้ดูแลต้องรู้เอง โดยไม่ต้องถามคนทำจอ |
-| <img src="../../slides/img/img/course/hybrid-real-value.webp" alt="Scene ฟาร์มผัก เกจความชื้นดินขึ้นจริง" height="46"> | **ถ้ามีเวลา ส่งค่า Eva แทนเซนเซอร์ความชื้นดิน 1 ตัว** · ระบบฟาร์มผักของ Scene ขั้น C (Eva Kit เท่านั้น) | ฟาร์มเริ่มจากเซนเซอร์จริงตัวเดียว ที่เหลือยังจำลอง |
-| <img src="../../slides/img/img/course/myscene-s13-confirm.webp" alt="on_curtain_stop ที่แก้ให้นับรอบ" height="46"> | **ถ้ามีเวลา ใส่ยืนยัน N รอบใน `on_<id>()` แล้วดูว่าภารกิจของสายเรายังทันเวลา** (ผลของสายเรา โค้ชเฉลยบนจอ) | เตือนช้าลงเท่าไรจึงยังทันเวลาที่ภารกิจกำหนด |
+| <img src="../../slides/img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็น" height="46"> | **โค้ชสาธิต ทดสอบกับผู้ใช้สด 10 นาที** · `hmi-logistics-scene-basic` (ภารกิจ `man_trap`) | คนติดในห้องแช่แข็ง หัวหน้ากะต้องอ่านจอแล้วรู้ว่าทำอะไรต่อ |
+| <img src="../../slides/img/course/s13-mission-supervisory-pass.webp" alt="การ์ดภารกิจ Scene ขึ้น Pass" height="46"> | **กิจกรรม 1 เช็กค่าเดียวกันครบ 4 ชิ้น แล้วให้ Scene ตัดสินภารกิจของสายเรา** · `aiot-s12-06-sense-decide-act-report` (Eva Kit) · `hmi-security-scene-basic` (ภารกิจ `supervisory`) | โรงงานต้องแจ้งก่อนเข้ากะว่าวาล์วสปริงเกอร์ปิดอยู่ |
+| <img src="../../slides/img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ" height="46"> | **กิจกรรม 2 กันเตือนผิดด้วยการยืนยัน N รอบ** · `aiot-s12-02-confirm-n` · `aiot-s12-01-state-machine` | ค่าเซนเซอร์สะดุดวูบเดียว ห้องเย็นไม่ควรเตือนผิด |
+| <img src="../../slides/img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ" height="46"> | **กิจกรรม 3–4 เขียนสคริปต์ 3 งาน แล้วให้เพื่อนต่างสายลองจริง** · จอของเพื่อน เช่น `hmi-elder-care-scene-basic` (ภารกิจ `med_cabinet`) | ตู้ยาเปิดค้าง ผู้ดูแลต้องรู้เอง โดยไม่ต้องถามคนทำจอ |
+| <img src="../../slides/img/course/hybrid-real-value.webp" alt="Scene ฟาร์มผัก เกจความชื้นดินขึ้นจริง" height="46"> | **ถ้ามีเวลา ส่งค่า Eva แทนเซนเซอร์ความชื้นดิน 1 ตัว** · ระบบฟาร์มผักของ Scene ขั้น C (Eva Kit เท่านั้น) | ฟาร์มเริ่มจากเซนเซอร์จริงตัวเดียว ที่เหลือยังจำลอง |
+| <img src="../../slides/img/course/myscene-s13-confirm.webp" alt="on_curtain_stop ที่แก้ให้นับรอบ" height="46"> | **ถ้ามีเวลา ใส่ยืนยัน N รอบใน `on_<id>()` แล้วดูว่าภารกิจของสายเรายังทันเวลา** (ผลของสายเรา โค้ชเฉลยบนจอ) | เตือนช้าลงเท่าไรจึงยังทันเวลาที่ภารกิจกำหนด |
 
-ไม่มีบอร์ด: ทุกขั้นที่ใช้บอร์ดมีขั้นสำรองบน BENTO Emulator ขั้นที่ใช้ reTerminal โค้ชสาธิต
+ไม่มีบอร์ด: ทุกขั้นที่ใช้บอร์ดมีขั้นสำรองบน BENTO Emulator ขั้นที่ reTerminal ต่อ Scene หรือรับค่าจาก Eva Kit โค้ชสาธิต ส่วนการลงจอพื้นฐานของเพื่อนบน reTerminal ทำเองได้ (ดูกิจกรรม 4)
 
 ## 1. เมื่อจบคาบ ทำอะไรได้
 - **LO1** สาธิตเส้นทางข้อมูลครบ 4 ชิ้น (จาก Eva Kit ผ่าน Scene และ reTerminal ไปถึง Mobile App) และคำสั่งกลับ 1 คำสั่ง ตามเช็กลิสต์ระดับ 1 ของ [โจทย์ MVP](../../project/MVP_BRIEF_th.md)
@@ -159,12 +159,44 @@
 - **ทำ:**
   1) จับคู่กับเพื่อน **ต่างสาย** คนหนึ่งเป็นผู้ใช้ อีกคนเป็นเจ้าของชุดที่ถูกทดสอบ ผลัดกันคนละ 15 นาที
   2) เจ้าของชุดเปิดชุดของตัวเองให้ทำงาน (Eva Kit, reTerminal, Scene, แอปโหมด scene) แล้วให้ผู้ใช้นั่งหน้าจอ (ไม่มีบอร์ด: เปิดจอพื้นฐานของสายใน Emulator ป้าย SIM ให้ผู้ใช้ลองงาน 1 กับ 2 ส่วนงาน 3 รอโค้ชสาธิตบอร์ด) ตัวอย่างจอของเพื่อนต่างสาย: `hmi-elder-care-scene-basic`
+     (ถ้ามี reTerminal ลงจอของเพื่อนเอง ดูหัวข้อ "ลงจอของเพื่อนต่างสายบน reTerminal" ด้านล่าง)
   3) เจ้าของชุดพูดเปิดตามสคริปต์ แล้วยื่นงาน 1, 2, 3 ทีละงาน ไม่ชี้ ไม่ใบ้ ไม่แก้ตัว
   4) เจ้าของชุดจดลงใบงาน DT ขั้น 5 ทั้งความสำเร็จ เวลา และคำพูดคำต่อคำของผู้ใช้
   5) ครบเวลาแล้วสลับบทบาท
 - **ควรเห็น:** ผู้ใช้ทำงานเองโดยไม่ถูกชี้ และใบงานมีเวลา กับคำพูดคำต่อคำ
 - **ผ่านเมื่อ:** ใบงาน DT ขั้น 5 มีผลครบ 3 งาน และมีคำพูดของผู้ทดสอบอย่างน้อย 2 ประโยค
 - **ติดขัด:** ถ้าอยากช่วย ให้ถามกลับว่า "คุณคิดว่ามันทำอะไร" ถ้าผู้ใช้ติดเกิน 2 นาที พูดว่า "ไม่เป็นไร ไปงานต่อไป" แล้วจดว่างานไหนติด
+
+#### ลงจอของเพื่อนต่างสายบน reTerminal
+- **เป้า:** ลงจอพื้นฐานของเพื่อนบน reTerminal ให้ผู้ใช้ลอง
+- **ทำ:**
+  1) ใน BENTO IDE ที่หน้า Welcome กดการ์ด **BENTO RPi (reTerminal)**
+  2) ในหน้าตัวอย่าง (Examples) กดการ์ด `hmi-elder-care-scene-basic` แล้วกด **Open in Editor** (ตัวอย่างอื่นที่ลงบอร์ดจริงแล้ว: `hmi-industry-scene-basic` และ `hmi-pos-scene-basic`)
+  3) กด **Program to Device**
+  4) ถ้า IDE ขึ้นการ์ด **Program your BENTO RPi** ให้จับคู่ตามข้างล่าง แล้วกลับมาทำข้อ 5
+  5) ดู TERMINAL จนขึ้น **Upload Successful**
+- **ควรเห็น:** จอ reTerminal ขึ้นจอบ้านพักผู้สูงอายุ ป้ายมุมซ้ายล่างเป็น `SIM  Set SCENE_IP first` (ยังไม่ได้ใส่ที่อยู่ Scene จอจึงวิ่งด้วยค่าจำลอง)
+- **ไม่มีบอร์ด:** เลือกบอร์ด **BENTO RPi (reTerminal)** แล้วกด **▶ Run on Emulator**
+
+  <img src="../../slides/img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal ขึ้นจอบ้านพักผู้สูงอายุ ป้าย SIM Set SCENE_IP first มุมซ้ายล่าง" width="560">
+
+  *จอบน reTerminal หลัง Program to Device ของ `hmi-elder-care-scene-basic` ภาพจาก reTerminal จริง*
+
+จับคู่บอร์ดกับ IDE (ถ้าการ์ดขึ้น):
+  1) บน reTerminal กด **Settings** แล้วเลือก **BENTO IDE** จะเห็นกล่อง PIN 6 ช่อง
+  2) ดู PIN 6 หลักในการ์ด **Program your BENTO RPi** ของ IDE แล้วพิมพ์ลงกล่องบนจอ reTerminal (PIN หมดอายุใน 2 นาที)
+  3) จอ reTerminal ขึ้น **Enter your BENTO PIN** ให้เจ้าของบอร์ดพิมพ์ BENTO PIN ของตัวเอง (โค้ชบอก ไม่จดลงใบงาน) แล้วกด **OK**
+  4) ใน IDE เมื่อการ์ด **Is this your board?** ขึ้น กด **Yes**
+
+  <img src="../../slides/img/course/rt_step1_settings_bento_ide.webp" alt="จอ reTerminal หน้า Settings เลือก BENTO IDE มีกล่องว่าง 6 ช่อง" width="420">
+  <img src="../../slides/img/course/rt_step2_ide_pin_card_masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE ปิดเลข PIN ไว้" width="260">
+  <img src="../../slides/img/course/rt_step3_board_pin_pad_empty.webp" alt="จอ reTerminal ขอ Enter your BENTO PIN ช่องว่าง" width="420">
+  <img src="../../slides/img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ด Is this your board? ปุ่ม No และ Yes" width="320">
+
+  *① Settings > BENTO IDE ② การ์ดใน IDE ③ จอบอร์ดขอ BENTO PIN ④ Is this your board? ภาพจริง ปิดเลข PIN แล้ว*
+- **ควรเห็น:** การ์ด **Is this your board?** ขึ้นหลังพิมพ์ PIN ครบ กด **Yes** แล้ว TERMINAL ขึ้น **Upload Successful**
+- **ไม่มีบอร์ด:** ข้ามหัวข้อนี้ ใช้ **▶ Run on Emulator**
+- **ติดขัด:** ไม่จดหรือถ่ายรูปเลข PIN ไว้ในใบงาน
 
 ### งานรวม (ระดับ 5): แก้ 1 จุด แล้วทดสอบซ้ำ
 - **เป้า:** แสดงว่าหลังแก้แล้ว ผู้ใช้ทำงานเดิมได้สำเร็จหรือเร็วขึ้น
