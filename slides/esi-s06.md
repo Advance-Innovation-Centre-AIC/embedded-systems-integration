@@ -1191,7 +1191,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="card" style="background:#bf360c"><b>a4 จอที่อ่านออกใน 3 วินาที</b>เลือกวิดเจ็ตจากคำถามของคนที่ยืนดูอย่างไร และเลือกอธิบายมาตรฐาน Smart HMI 1 ถึง 2 ข้อว่าช่วยคนหน้างานตรงไหน<span class="where">อ่านที่ สไลด์ "เลือกวิดเจ็ตจากคำถามของคนที่ยืนดู" และ "มาตรฐาน Smart HMI 13 ข้อ"</span></div>
 </div>
 
-<div class="tip"><b>เล่า 3 เรื่อง</b> ① มันคืออะไร ② มีประโยชน์อย่างไร ③ เทคนิคง่าย ๆ ที่ช่วยให้เข้าใจ เช่น เปรียบเทียบกับของใกล้ตัว<br>ใช้ AI ช่วยทำภาพ เสียง หรือบทได้ แต่ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
+<div class="tip"><b>เล่า 3 เรื่อง</b> ① มันคืออะไร ② มีประโยชน์อย่างไร ③ เทคนิคง่าย ๆ ที่ช่วยให้เข้าใจ เช่น เปรียบเทียบกับของใกล้ตัว<br>ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
 
 ---
 
