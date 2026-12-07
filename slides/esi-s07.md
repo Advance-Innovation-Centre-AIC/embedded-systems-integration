@@ -388,7 +388,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-p15-gap.webp" alt="BENTO IDE เปิด modbus-tank-pump บอร์ด BENTO RPi reTerminal บรรทัด 1 SCENE_IP ว่าง ปุ่ม Run on Emulator และป้าย SIM PLC จำลองในไฟล์" style="max-height:330px"></div>
+<div class="shot"><img src="img/steps/s07/s07-p15-gap.webp" alt="BENTO IDE เปิด modbus-tank-pump บอร์ด BENTO RPi reTerminal บรรทัด 1 SCENE_IP ว่าง ปุ่ม Run on Emulator และป้าย SIM PLC จำลองในไฟล์" style="max-height:480px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
@@ -616,8 +616,8 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-p25-gap.webp" alt="แท็บ IDE ที่สอง หน้าต่างเลือกบอร์ด ช่อง Search boards พิมพ์ reTerminal การ์ด BENTO RPi reTerminal และตัวแก้ไขที่วาง reterminal_panel.py บรรทัด 30 DESK" style="max-height:340px"></div>
-<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/steps/s07/s07-p25-gap.webp" alt="แท็บ IDE ที่สอง เลข 2.1 ช่อง Search boards พิมพ์ reTerminal การ์ด BENTO RPi reTerminal และปุ่ม X เลข 2.2 ไฟล์ reterminal_panel.py ที่วางทับ เลข 2.3 บรรทัด 30 DESK และแถบล่างบอกบอร์ด" style="max-height:340px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับขั้นทางขวา (ค่า DESK "07" เป็นเลขสมมติ ใส่เลขโต๊ะของตัวเอง)</div>
 </div>
 <div>
 <p style="font-size:.72em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> Eva ขึ้น <b>LIVE</b> แล้ว เปิด <code>ide.bentoedge.com</code> อีกแท็บ ขั้นนี้ไม่ต้องมี reTerminal</p>
@@ -635,8 +635,8 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-p26-gap.webp" alt="BENTO Emulator แท็บ reTerminal ฟอร์มบัญชีโบรกเกอร์ห้องเรียน ช่องชื่อผู้ใช้ ช่องรหัสผ่าน ปุ่มเชื่อมต่อ และป้าย LIVE หลังต่อติด" style="max-height:340px"></div>
-<div class="credit">ภาพจาก BENTO Emulator ชื่อผู้ใช้และรหัสผ่านในภาพถูกปิดด้วยกล่องทึบ เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/steps/s07/s07-p26-gap.webp" alt="BENTO Emulator แท็บ reTerminal เลข 2.4 ปุ่ม Run on Emulator เลข 2.5 ฟอร์มบัญชีโบรกเกอร์ห้องเรียน ช่องชื่อผู้ใช้และรหัสผ่านว่าง กับปุ่มเชื่อมต่อ" style="max-height:340px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ช่องชื่อผู้ใช้และรหัสผ่านในภาพว่างเปล่า ไม่มีข้อมูลจริง เลข 2.4 และ 2.5 ตรงกับขั้นทางขวา ส่วน 2.6 ภาพหลังต่อติดจะเห็นในห้องเรียนเมื่อใช้บัญชีของตัวเอง (ตัวอย่างจอที่ขึ้น LIVE ดูหน้าถัดไป)</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 1">
@@ -798,7 +798,8 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 <g><animateMotion dur="4s" repeatCount="indefinite" path="M105 74 V100 H315 V74 M315 74 L260 130 L260 194 L315 250 L220 282 L105 282"/><circle r="8" fill="#ef6c00"/></g>
 </svg>
 </div>
-<div class="shot"><img src="img/steps/s07/s07-p32-gap.webp" alt="จอ reTerminal บน Emulator ป้าย LIVE ค่าใหม่จาก Eva ที่ผู้เรียนเพิ่ม หัวจอและคำบนป้ายเป็นภาษาของหน้างาน" style="max-height:150px"></div>
+<div class="shot"><img src="img/steps/s07/s07-p32-gap.webp" alt="ค่าจำลองจาก Scene ทดสอบ ไม่ใช่ค่าใหม่จากผู้เรียน: จอ reTerminal บน Emulator ป้าย LIVE ค่า 72 % และบรรทัด รับค่าจาก eva-07 อยู่" style="max-height:230px"></div>
+<div class="credit">ตัวอย่างจอ reTerminal ที่ขึ้น LIVE ค่ามาจาก Scene ทดสอบ ไม่ใช่บอร์ด Eva จริง และไม่ใช่ค่าใหม่จากผู้เรียน</div>
 <div class="tip">ฝั่ง Eva แก้ให้ครบ 4 จุด: <code>return</code> บรรทัด 76, บรรทัด 276 <code>level, call = v</code>, บรรทัด 281 <code>send(level, call)</code> และ <code>send()</code> บรรทัด 247–249</div>
 </div>
 </div>
