@@ -275,7 +275,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ผู้ส่งไม่รู้ว่าใครรับ ผู้รับไม่รู้ว่าใครส่ง รู้จักกันแค่ broker กับชื่อ topic · สะกด topic ผิดตัวเดียว หรือส่งนอกพื้นที่ของเรา ข้อความถูกทิ้งแบบเงียบ ๆ
 
-<div class="no"><b>ทำไมไม่ใช้ broker สาธารณะ</b> (เช่น <code>broker.hivemq.com</code>): ใครก็อ่านได้ ไม่มีบัญชี · ห้องเราใช้ <code>broker.bentoedge.com</code> มีบัญชีและพื้นที่ของแต่ละคน</div>
+<div class="no"><b>ทำไมไม่ใช้ broker สาธารณะที่ใครก็ใช้ได้</b>: ใครก็อ่านข้อความเราได้ ไม่มีบัญชี · ห้องเราใช้ <code>broker.bentoedge.com</code> มีบัญชีและพื้นที่ของแต่ละคน</div>
 
 ---
 
@@ -1289,7 +1289,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 <div class="card" style="background:#bf360c"><b>a4 MQTT ซองเปิด กับ MQTTs ท่อปิดผนึก</b>TLS กันอะไรได้และกันอะไรไม่ได้ และ reTerminal ก่อนกับหลังรุ่น 2.3.3 ต่างกันอย่างไรเรื่อง TLS<span class="where">อ่านที่ สไลด์ "ท่อสองแบบ" กับ "แผนที่พอร์ตของวันนี้" และงานรวมในใบงาน</span></div>
 </div>
 
-<div class="tip"><b>เล่า 3 เรื่อง</b> ① มันคืออะไร ② มีประโยชน์อย่างไร ③ เทคนิคง่าย ๆ ที่ช่วยให้เข้าใจ เช่น เปรียบเทียบกับของใกล้ตัว<br>ใช้ AI ช่วยทำภาพ เสียง หรือบทได้ แต่ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
+<div class="tip"><b>เล่า 3 เรื่อง</b> ① มันคืออะไร ② มีประโยชน์อย่างไร ③ เทคนิคง่าย ๆ ที่ช่วยให้เข้าใจ เช่น เปรียบเทียบกับของใกล้ตัว<br>ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
 
 ---
 
