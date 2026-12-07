@@ -164,7 +164,7 @@ Embedded Systems Integration · คาบ 12 / 15
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
 |---|---|---|
 | <img src="img/course/app-template-demo.webp" alt="แม่แบบแอปขนาดมือถือในโหมดทดลอง มีป้ายบอกว่าเป็นค่าปลอม" style="height:38px;filter:none"> | **กิจกรรม 1 เปิดแอปของหน้างานตัวเองในโหมดทดลอง** (ไม่ต้องมีบอร์ด) | ผู้จัดการดูหน้างานจากมือถือโดยไม่ต้องยืนหน้าเครื่อง |
-| <img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุของตัวอย่าง hmi-elder-care-scene-basic" style="height:38px;filter:none"> | **กิจกรรม 2 อ่านค่าจริงจาก Eva Kit บนแอป** แล้วอ่านตัวอย่าง `hmi-elder-care-scene-basic` ใน Emulator | หัวหน้าเวรบ้านพักผู้สูงอายุเห็นระดับเตือนโดยไม่ต้องเดินไปที่จอ |
+| <img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุของตัวอย่าง hmi-elder-care-scene-basic" style="height:38px;filter:none"> | **กิจกรรม 2 อ่านค่าจริงจาก Eva Kit บนแอป** แล้วอ่านตัวอย่าง `hmi-elder-care-scene-basic` ใน Emulator (ลงบน reTerminal ได้ถ้ามีบอร์ด) | หัวหน้าเวรบ้านพักผู้สูงอายุเห็นระดับเตือนโดยไม่ต้องเดินไปที่จอ |
 | <img src="img/course/app-stale.webp" alt="การ์ดจางลง ขอบเส้นประ ขึ้นว่าขาดการติดต่อ ค่าเก่า" style="height:38px;filter:none"> | **กิจกรรม 2 ต่อ ทำให้ค่าเงียบ แล้วดูว่าแอปบอกว่าค่าเก่า** คู่กับภารกิจ `sec_takeover` ("ข้อมูลเรียกพยาบาลหายไป ต้องเตือนว่าไม่มีข้อมูล") ผลตัดสิน: โค้ชเฉลยบนจอ | ข้อมูลเรียกพยาบาลหายเงียบ ต้องไม่ดูเหมือนปลอดภัย |
 | <img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับแล้ว คำสั่งหมายเลข 1" style="height:38px;filter:none"> | **กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่ง แล้วรอบอร์ดตอบ** ดูแบบยืนยันก่อนสั่งใน `aiot-s04-13-confirm-before-acting` | หัวหน้าเวรกดรับทราบจากมือถือ แล้วรู้แน่ว่าบอร์ดได้รับ |
 | <img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม หัวจอเขียนว่ารีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="height:38px;filter:none"> | **กิจกรรม 3 ต่อ อ่านว่าจอห้ามสั่งอะไร** `hmi-security-scene-basic` (Emulator) | รีเซ็ตสัญญาณไฟไหม้ทำที่แผงเท่านั้น |
@@ -182,7 +182,7 @@ Embedded Systems Integration · คาบ 12 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส (ขนาดมือถือ โหมดทดลอง) และ BENTO Emulator</div>
+<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส (ขนาดมือถือ โหมดทดลอง) BENTO Emulator และจอ reTerminal จริง</div>
 
 ---
 
@@ -559,7 +559,7 @@ Embedded Systems Integration · คาบ 12 / 15
 
 ## สั่งอะไรได้จากมือถือ: ระบบจริงเขาขีดเส้นไว้แล้ว
 
-<div class="duo">
+<div class="duo" style="grid-template-columns:1fr">
 <figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน"><figcaption><b>สั่งได้</b> รับทราบเตือน (มีคนไปดูแล้ว ไม่ใช่ปิดเหตุ) ปุ่มบนจอนี้คือ <code>ack()</code> บรรทัด 675</figcaption></figure>
 <figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม หัวจอเขียนว่ารีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น"><figcaption><b>ห้ามสั่งจากจอนี้</b> รีเซ็ตสัญญาณไฟไหม้ (หัวจอ และคอมเมนต์บรรทัด 21) · กติกาคอร์ส: แอปสั่งได้แค่รับทราบ ไม่สั่งเดินเครื่อง หยุดฉุกเฉิน หรือปลดล็อกประตู</figcaption></figure>
 </div>
@@ -682,7 +682,7 @@ const CONFIG = {
 
 <div class="coach"><b>reTerminal: โค้ชสาธิต (ถ้าบอร์ดพร้อม)</b> โค้ชตั้ง <code>RET</code> ใน <code>CONFIG</code> เป็นชื่อที่จับคู่ของ reTerminal ให้ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b> ขึ้นบนแอป แล้วเปิดจอ reTerminal ดูว่าขึ้นค่าจาก Eva Kit หรือไม่ ผลดูบนจอจริงกับโค้ช ผู้เรียนไม่ต้องจับคู่เอง</div>
 
-<div class="tip"><b>ไม่มีบอร์ด หรือ reTerminal ไม่พร้อม</b> ดูภาพจอ reTerminal ในหน้าถัดไป (<code>hmi-elder-care-scene-basic</code> ใน Emulator)</div>
+<div class="tip"><b>ไม่มีบอร์ด หรือ reTerminal ไม่พร้อม</b> ดูภาพจอ reTerminal ในหน้าถัดไป (<code>hmi-elder-care-scene-basic</code> มีภาพจากบอร์ดจริงและจาก Emulator)</div>
 
 <div class="tip">① ต่อไม่ได้: ลืม +6200 หรือ <code>/mqtt</code> ② เปิดหน้าแอปจาก <code>http://localhost:8000</code> บนเครื่องที่รัน Scene เท่านั้น (Scene รับหน้าเว็บจากเครื่องนี้ทุกพอร์ต) ③ ต่อได้แต่ไม่มีค่า: เทียบบรรทัดท้ายแอปกับแผงข้อความ MQTT ④ ชื่อ reTerminal ไม่ใช่ <code>ret-07</code>: เติม <code>&amp;ret=&lt;ชื่อที่จับคู่&gt;</code> ท้ายที่อยู่หน้าแอป</div>
 
@@ -690,21 +690,25 @@ const CONFIG = {
 
 ## กิจกรรม 2 ต่อ อ่านค่าเก่าในตัวอย่างหน้างาน: hmi-elder-care-scene-basic
 
-<div class="play">
+<div class="play" style="grid-template-columns:.8fr 1.5fr">
 <div>
-<div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ 20 เตียง มีเรียกที่ยังเปิด ป้ายสถานะมุมล่างซ้ายเป็น SIM และปุ่มรับทราบเตือน" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> · ป้ายมุมล่างซ้ายคือป้ายสถานะ (ในภาพเป็น SIM)</div>
+<div class="duo" style="grid-template-columns:1fr">
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ 20 เตียง มีเรียกที่ยังเปิด ป้ายสถานะมุมล่างซ้ายเป็น SIM และปุ่มรับทราบเตือน" style="max-height:150px"><figcaption style="font-size:.7em">Emulator (ขั้น 1)</figcaption></figure>
+<figure><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal จริงของตัวอย่าง hmi-elder-care-scene-basic ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" style="max-height:150px"><figcaption style="font-size:.7em">reTerminal จริง (ขั้น 3)</figcaption></figure>
+</div>
+<div class="credit">ภาพจาก Emulator และจอ reTerminal จริง · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> · ป้ายมุมล่างซ้ายคือป้ายสถานะ (SIM ทั้งคู่)</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> กด <b>Open in Python</b><br>ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b> แล้วกด <b>▶ Run on Emulator</b></span></li>
 <li><span>ดูป้ายสถานะมุมล่างซ้ายของจอ</span></li>
+<li><span><b>ถ้ามี reTerminal ที่จับคู่แล้ว</b> (ตามหน้าคาบ 10) เลือกการ์ด <b>BENTO RPi (reTerminal)</b> เปิดตัวอย่างเดียวกัน กด <b>Open in Editor</b> แล้ว <b>Program to Device</b> ดูป้ายมุมล่างซ้ายบนจอบอร์ด</span></li>
 <li><span>อ่านโค้ด <code>draw_link()</code> บรรทัด 874–887: ป้ายมี 5 แบบ ยังไม่มีข้อมูล · SIM · LOST · STALE ค่าเก่า · LIVE<br>อ่านบรรทัด 78 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา</span></li>
 <li><span>อ่าน <code>on_sec_takeover()</code> บรรทัด 624–626: ถ้า <code>feed_lost()</code> ให้ใส่ <code>call_feed_lost</code> ในรายการเตือน</span></li>
 <li><span><b>โค้ชสาธิต:</b> ถ้า Scene เปิดระบบบ้านพักผู้สูงอายุอยู่ แผง <b>เหตุขัดข้อง</b> แท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> ที่ <code>sec_takeover</code></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้ายสถานะเป็นข้อความ ไม่ใช่เลขปกติ · ตัวเลขเวลาของตัวอย่างกับของแอปต่างกัน แต่หลักเดียวกัน: เงียบเกินเวลาที่ตั้ง ต้องขึ้นป้ายค่าเก่า · ผลของ <code>sec_takeover</code> ให้โค้ชเฉลยบนจอ Scene (ถ้าการ์ดขึ้น ยังตัดสินไม่ได้ เพราะรีเซ็ตหรือเปลี่ยนความเร็วระหว่างตรวจ นั่นไม่ใช่ ไม่ผ่าน ให้กด เริ่ม ใหม่)</div>
-<div class="tip"><b>ไม่มีบอร์ด</b> ขั้นนี้อ่านใน Emulator อยู่แล้ว ไม่ต้องใช้บอร์ด ป้ายจะเป็น SIM</div>
+<div class="see"><b>ควรเห็น</b> ป้ายสถานะเป็นข้อความ ไม่ใช่เลขปกติ (บอร์ดจริง: <b>SIM  Set SCENE_IP first</b>) · ตัวเลขเวลาของตัวอย่างกับของแอปต่างกัน แต่หลักเดียวกัน: เงียบเกินเวลาที่ตั้ง ต้องขึ้นป้ายค่าเก่า · ผลของ <code>sec_takeover</code> ให้โค้ชเฉลยบนจอ Scene (ถ้าการ์ดขึ้น ยังตัดสินไม่ได้ เพราะรีเซ็ตหรือเปลี่ยนความเร็วระหว่างตรวจ นั่นไม่ใช่ ไม่ผ่าน ให้กด เริ่ม ใหม่)</div>
+<div class="tip"><b>ไม่มีบอร์ด</b> ข้ามข้อ 3 ขั้นอื่นอ่านใน Emulator อยู่แล้ว ป้ายจะเป็น SIM</div>
 </div>
 </div>
 
