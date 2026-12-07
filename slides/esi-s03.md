@@ -40,6 +40,7 @@ section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
 section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
 section.sec a { color:#fff; text-decoration:underline; }
 section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+section.sec table.prep th, section.sec table.prep td { background:rgba(0,0,0,.28); color:#fff; border:1px solid rgba(255,255,255,.4); padding:.3em .5em; text-align:left; vertical-align:top; } section.sec table.prep th { background:rgba(0,0,0,.5); } section.sec table.prep tr { background:none; }
 .chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
 .chal b { color:#bf360c; }
 section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
@@ -382,9 +383,16 @@ Embedded Systems Integration · คาบ 3 / 15
 # ปูพื้นก่อนลงมือ: ห้าภาพของการวัด
 
 <div class="anim-in">
-<div class="flow"><b>ปุ่มเดียว<br>อ่านได้ 3 แบบ</b><i>→</i><b>ลูกบิด<br>deadband + ยึดขอบ</b><i>→</i><b>ลูปเดียว<br>หลายงาน</b><i>→</i><b>สอบเทียบ<br>ก่อนเชื่อ</b><i>→</i><b>ลอจิกตัดสินใจ<br>แยกจากฮาร์ดแวร์</b></div>
-<div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที ส่วนใหญ่ลองใน BENTO Emulator ได้ (แผง HW มีลูกบิด POTEN แผ่น TILT และปุ่ม Shake)</div>
-<p>ยึดขอบ)</p>
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.7em;line-height:1.3;color:#fff">
+<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<tbody>
+<tr><td><b>1 ปุ่มเดียว อ่านได้ 3 แบบ</b></td><td>ชี้กราฟระดับ ขอบ รูปแบบ ถามห้องว่า "กดค้างครั้งเดียว ควรนับกี่ครั้ง"</td><td>เปิด <code>button-press</code> กด USER BTN 1 ค้างบน Emulator แล้วหา <code>is_pressed()</code> ในลูป</td><td>แยกได้ว่า "กดอยู่" ต่างจาก "เพิ่งกด" ก่อนเขียนโค้ดนับจำนวนครั้ง</td></tr>
+<tr><td><b>2 ลูกบิด deadband + ยึดขอบ</b></td><td>ชี้เส้นค่าดิบกับเส้นขั้นบันไดในภาพ</td><td>เปิด <code>aiot-s05-03-pot-setpoint-deadband</code> หมุน POTEN ช้า ๆ อ่านบรรทัด "อ่าน __ ครั้ง / รายงาน __ ครั้ง"</td><td>ลูกบิดที่สั่นตลอดส่งข้อความน้อยลงหลายเท่า และปลายสเกลยังถึง 0 และ 100</td></tr>
+<tr><td><b>3 ลูปเดียว หลายงาน</b></td><td>เปิด <code>aiot-s01-07-ticks-and-beat</code> ชี้เลข "ช้าสะสม" ท่าที่ 1 กับท่าที่ 2</td><td>เปิด <code>aiot-s10-05-send-every-5s-still-listen</code> กด USER BTN 1 ระหว่างรอส่ง เทียบเลขรอบลูปกับเลขที่ส่ง</td><td>ลูปที่ส่งข้อมูลทุก 5 วินาทียังนับการกดทุกครั้ง ไม่ต้องหยุดรอด้วย sleep</td></tr>
+<tr><td><b>4 สอบเทียบ ก่อนเชื่อ</b></td><td>ชี้ภาพไมค์ ถามห้องว่า "ห้องเงียบของโต๊ะเรา เท่าโต๊ะข้าง ๆ ไหม"</td><td>เปิด <code>aiot-s08-02-mic-sound-level-meter</code> ส่งลง Eva ให้โต๊ะเงียบ 10 วินาที จดระดับที่เห็นบ่อยสุด</td><td>ตั้งเกณฑ์ "มีเสียง" จากค่าที่วัดเองที่โต๊ะ ไม่ใช้เลขของคนอื่น</td></tr>
+<tr><td><b>5 ลอจิกตัดสินใจ แยกจากฮาร์ดแวร์</b></td><td>ชี้ฟังก์ชัน <code>level_of</code> ใน <code>aiot-s12-01-state-machine</code> ถามว่า "สลับ if ให้เช็ก WARN ก่อน จอจะขึ้น ALERT ได้ไหม"</td><td>เดาคำตอบเดียวกัน แล้วดูภาพ hysteresis ว่าเกณฑ์เปิดกับเกณฑ์ปิดต่างกันอย่างไร</td><td>เขียนและทดสอบลอจิกตัดสินได้โดยไม่ต้องมีบอร์ด และกันรีเลย์เปิดปิดรัวที่เกณฑ์เดียว</td></tr>
+</tbody></table>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 20 นาที · วิดีโอ 3 เรื่อง ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -422,22 +430,6 @@ Embedded Systems Integration · คาบ 3 / 15
 **ระดับ** บอกว่าตอนนี้กดอยู่ไหม · **ขอบ** บอกว่าเพิ่งเปลี่ยนจากปล่อยเป็นกด · **รูปแบบ** ต้องดูเวลาประกอบด้วย · กดค้างหนึ่งครั้งต้องนับเป็นหนึ่ง
 
 ---
-
-<!-- video:IvU8m_30iK0 -->
-## ดูวิดีโอ: What is Switch Bounce and How to Debounce – ATM | Digi-Key Electronics
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/IvU8m_30iK0" title="What is Switch Bounce and How to Debounce – ATM | Digi-Key Electronics" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>What is Switch Bounce and How to Debounce – ATM | Digi-Key Electronics</b><br>ช่อง DigiKey · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=IvU8m_30iK0" target="_blank" rel="noopener">youtube.com/watch?v=IvU8m_30iK0</a></p>
-<p><b>ดูอะไร:</b> ดูกราฟตอนกดปุ่มครั้งเดียว แต่สัญญาณเด้งขึ้นลงหลายรอบ</p>
-<p><b>ดูแล้วตอบ:</b> ถ้าไม่ debounce ปุ่มบน Eva Kit กดครั้งเดียวอาจถูกนับเป็นกี่ครั้ง และจะกระทบงานเราอย่างไร</p>
-</div>
-</div>
-
----
-
-<!-- /video:IvU8m_30iK0 -->
 
 ## ลองเล่น: ปุ่มที่อ่านแค่ระดับ
 
@@ -768,22 +760,6 @@ def level_of(value):
 
 ---
 
-<!-- video:GYd6gmAnNn4 -->
-## ดูวิดีโอ: Temperature hysteresis
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/GYd6gmAnNn4" title="Temperature hysteresis" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Temperature hysteresis</b><br>ช่อง Texas Instruments · ราว 7 นาที<br><a href="https://www.youtube.com/watch?v=GYd6gmAnNn4" target="_blank" rel="noopener">youtube.com/watch?v=GYd6gmAnNn4</a></p>
-<p><b>ดูอะไร:</b> สังเกตว่าเกณฑ์เปิดกับเกณฑ์ปิดแยกกัน เพื่อไม่ให้สถานะสลับไปมาตอนค่าอยู่ใกล้เส้น</p>
-<p><b>ดูแล้วตอบ:</b> ถ้าตั้งเตือนที่ค่าเดียวพอดี แล้วค่าลูกบิดสั่นอยู่แถวนั้น จะเกิดอะไรกับข้อความที่ส่งออกไป</p>
-</div>
-</div>
-
----
-
-<!-- /video:GYd6gmAnNn4 -->
-
 ## สะพานไป FreeRTOS: บอร์ดนี้มีหลายงานเดินพร้อมกันอยู่แล้ว
 
 <div class="fig">
@@ -812,22 +788,6 @@ def level_of(value):
 <div class="coach">เทียบแนวคิดกับ FreeRTOS ท่าที่ 1 ของ <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ใกล้กับ <code>vTaskDelay()</code> ส่วนท่าที่ 2 ใกล้กับ <code>vTaskDelayUntil()</code> · คอร์สนี้ไม่ให้เขียน C ของ FreeRTOS แต่เราต้องเล่าได้ว่าทำไมจังหวะเวลาสำคัญ</div>
 
 ---
-
-<!-- video:oq1fLK5vn-g -->
-## ดูวิดีโอ: Why MicroPython is a Game Changer for Embedded Engineers
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/oq1fLK5vn-g" title="Why MicroPython is a Game Changer for Embedded Engineers" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Why MicroPython is a Game Changer for Embedded Engineers</b><br>ช่อง SparkFun Electronics · ราว 8 นาที<br><a href="https://www.youtube.com/watch?v=oq1fLK5vn-g" target="_blank" rel="noopener">youtube.com/watch?v=oq1fLK5vn-g</a></p>
-<p><b>ดูอะไร:</b> ดูว่า MicroPython ให้ลองโค้ดสดบนบอร์ดได้ทันที ไม่ต้องคอมไพล์ใหม่ทุกครั้ง</p>
-<p><b>ดูแล้วตอบ:</b> งานอ่านเซนเซอร์วันนี้ ส่วนไหนที่ลองใน REPL ก่อนจะช่วยให้เราหาเกณฑ์ได้เร็วขึ้น</p>
-</div>
-</div>
-
----
-
-<!-- /video:oq1fLK5vn-g -->
 
 <!-- _class: sec -->
 
@@ -1294,6 +1254,54 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 ---
 
 <!-- clip:end -->
+
+<!-- video:IvU8m_30iK0 -->
+## การบ้าน ดูวิดีโอ: What is Switch Bounce and How to Debounce – ATM | Digi-Key Electronics
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/IvU8m_30iK0" title="What is Switch Bounce and How to Debounce – ATM | Digi-Key Electronics" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>What is Switch Bounce and How to Debounce – ATM | Digi-Key Electronics</b><br>ช่อง DigiKey · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=IvU8m_30iK0" target="_blank" rel="noopener">youtube.com/watch?v=IvU8m_30iK0</a></p>
+<p><b>ดูอะไร:</b> ดูกราฟตอนกดปุ่มครั้งเดียว แต่สัญญาณเด้งขึ้นลงหลายรอบ</p>
+<p><b>ดูแล้วตอบ:</b> ถ้าไม่ debounce ปุ่มบน Eva Kit กดครั้งเดียวอาจถูกนับเป็นกี่ครั้ง และจะกระทบงานเราอย่างไร</p>
+</div>
+</div>
+
+---
+
+<!-- /video:IvU8m_30iK0 -->
+
+<!-- video:GYd6gmAnNn4 -->
+## การบ้าน ดูวิดีโอ: Temperature hysteresis
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/GYd6gmAnNn4" title="Temperature hysteresis" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Temperature hysteresis</b><br>ช่อง Texas Instruments · ราว 7 นาที<br><a href="https://www.youtube.com/watch?v=GYd6gmAnNn4" target="_blank" rel="noopener">youtube.com/watch?v=GYd6gmAnNn4</a></p>
+<p><b>ดูอะไร:</b> สังเกตว่าเกณฑ์เปิดกับเกณฑ์ปิดแยกกัน เพื่อไม่ให้สถานะสลับไปมาตอนค่าอยู่ใกล้เส้น</p>
+<p><b>ดูแล้วตอบ:</b> ถ้าตั้งเตือนที่ค่าเดียวพอดี แล้วค่าลูกบิดสั่นอยู่แถวนั้น จะเกิดอะไรกับข้อความที่ส่งออกไป</p>
+</div>
+</div>
+
+---
+
+<!-- /video:GYd6gmAnNn4 -->
+
+<!-- video:oq1fLK5vn-g -->
+## การบ้าน ดูวิดีโอ: Why MicroPython is a Game Changer for Embedded Engineers
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/oq1fLK5vn-g" title="Why MicroPython is a Game Changer for Embedded Engineers" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Why MicroPython is a Game Changer for Embedded Engineers</b><br>ช่อง SparkFun Electronics · ราว 8 นาที<br><a href="https://www.youtube.com/watch?v=oq1fLK5vn-g" target="_blank" rel="noopener">youtube.com/watch?v=oq1fLK5vn-g</a></p>
+<p><b>ดูอะไร:</b> ดูว่า MicroPython ให้ลองโค้ดสดบนบอร์ดได้ทันที ไม่ต้องคอมไพล์ใหม่ทุกครั้ง</p>
+<p><b>ดูแล้วตอบ:</b> งานอ่านเซนเซอร์วันนี้ ส่วนไหนที่ลองใน REPL ก่อนจะช่วยให้เราหาเกณฑ์ได้เร็วขึ้น</p>
+</div>
+</div>
+
+---
+
+<!-- /video:oq1fLK5vn-g -->
 
 ## สรุปท้ายคาบ (5 นาที)
 
