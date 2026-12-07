@@ -40,6 +40,7 @@ section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
 section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
 section.sec a { color:#fff; text-decoration:underline; }
 section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+section.sec table.prep th, section.sec table.prep td { background:rgba(0,0,0,.28); color:#fff; border:1px solid rgba(255,255,255,.4); padding:.3em .5em; text-align:left; vertical-align:top; } section.sec table.prep th { background:rgba(0,0,0,.5); } section.sec table.prep tr { background:none; }
 .chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
 .chal b { color:#bf360c; }
 section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
@@ -270,8 +271,15 @@ Embedded Systems Integration · คาบ 7 / 15
 # ปูพื้นก่อนลงมือ: สี่ภาพที่ต้องมีในหัว
 
 <div class="anim-in">
-<div class="flow"><b>PLC ตัดสินใจเอง<br>ถาม 1 ตอบ 1</b><i>→</i><b>รีจิสเตอร์<br>สี่ชนิด</b><i>→</i><b>ค่าดิบกับหน่วย<br>นับจาก 0</b><i>→</i><b>กรอบ 12 ไบต์<br>+ คำยืนยัน</b></div>
-<div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาทีบน BENTO Scene หรือ BENTO Emulator ยังไม่ต้องใช้บอร์ด</div>
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.62em;line-height:1.3;color:#fff">
+<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<tbody>
+<tr><td><b>1 Modbus TCP ถาม ตอบ ทีละคู่</b></td><td>ชี้ภาพ reTerminal ขออ่านระดับน้ำ แล้วแตะ + เพื่อเขียนค่าตั้ง ถามห้องว่า "ใครเป็นฝ่ายถาม"</td><td>เปิด BENTO Scene เลือกฟาร์มผัก กด ×60 เปิดแผงช่าง กด ถังน้ำต่ำ แล้วคลิกสวิตช์ทำงานปั๊ม ดูปั๊ม P-2 หยุดเอง</td><td>แยกได้ว่า PLC ตัดสินใจเอง บอร์ดมีหน้าที่ถามและขอเปลี่ยนค่า ไม่ได้สั่งปั๊มตรง ๆ</td></tr>
+<tr><td><b>2 รีจิสเตอร์สี่ชนิด</b></td><td>ชี้การ์ดสี่ใบ (Coil · Discrete · Input · Holding) ถามห้องว่า "ชนิดไหนอ่านได้อย่างเดียว"</td><td>ที่แท็บ ค่าตั้ง ดับเบิลคลิก Level sp พิมพ์ 950 กด Enter แล้วลองคลิกแก้แถว ถังสูง</td><td>เลือกชนิดรีจิสเตอร์ถูกว่าจะอ่านหรือจะสั่ง และรู้ว่าค่าที่มาจากระบบ เราแก้ไม่ได้</td></tr>
+<tr><td><b>3 ค่าดิบกับหน่วย</b></td><td>ชี้สมการ 599 ÷ 10 = 59.9 % ถามห้องว่า "ถ้าลืมหาร จอจะเขียนว่าอะไร"</td><td>เปิด <code>modbus-register-browser</code> รันใน Emulator เทียบคอลัมน์ raw กับ value ทีละแถว</td><td>เห็นเลขที่เป็นไปไม่ได้ (น้ำ 599 %) แล้วรู้ทันทีว่าลืมแปลงหน่วย หรือนับที่อยู่ผิด</td></tr>
+<tr><td><b>4 กรอบ 12 ไบต์ + คำยืนยัน</b></td><td>ชี้กรอบคำขอ "ตั้งระดับ 75 %" และกรณี PLC เงียบ ถามห้องว่า "จอควรโชว์อะไรตอนนั้น"</td><td>เปิด <code>modbus-tank-pump</code> รัน แตะ + สองครั้ง แล้วหาบรรทัดที่อ่าน <code>level_sp</code> กลับมาทุกรอบ</td><td>ไม่เชื่อว่าสั่งแล้วสำเร็จ ให้อ่านกลับมายืนยัน และให้จอบอกเมื่ออ่านไม่ได้</td></tr>
+</tbody></table>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 16 นาที · วิดีโอ Modbus 3 คลิป ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -327,22 +335,6 @@ Embedded Systems Integration · คาบ 7 / 15
 
 ---
 
-<!-- video:txi2p5_OjKU -->
-## ดูวิดีโอ: What is Modbus and How does it Work?
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/txi2p5_OjKU" title="What is Modbus and How does it Work?" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>What is Modbus and How does it Work?</b><br>ช่อง RealPars · ราว 9 นาที<br><a href="https://www.youtube.com/watch?v=txi2p5_OjKU" target="_blank" rel="noopener">youtube.com/watch?v=txi2p5_OjKU</a></p>
-<p><b>ดูอะไร:</b> ดูภาพผู้ถามกับผู้ตอบ ว่าฝั่งผู้ถามต้องขอทุกครั้ง ฝั่งผู้ตอบไม่ส่งมาเอง</p>
-<p><b>ดูแล้วตอบ:</b> ใน Modbus TCP ของเรา reTerminal อยู่ฝั่งไหน และ PLC อยู่ฝั่งไหน</p>
-</div>
-</div>
-
----
-
-<!-- /video:txi2p5_OjKU -->
-
 ## ลองเล่น: PLC ตัดสินใจเอง (BENTO Scene ไม่ต้องมีบอร์ด)
 
 <div class="play">
@@ -379,22 +371,6 @@ Embedded Systems Integration · คาบ 7 / 15
 <div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 5 รีจิสเตอร์สี่ชนิดของ Modbus · ตัวอย่างช่องจากฟาร์มผัก</div>
 
 ---
-
-<!-- video:8FYFai21JPA -->
-## ดูวิดีโอ: Modbus Data structure
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/8FYFai21JPA" title="Modbus Data structure" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Modbus Data structure</b><br>ช่อง RealTimeAutomation · ราว 10 นาที<br><a href="https://www.youtube.com/watch?v=8FYFai21JPA" target="_blank" rel="noopener">youtube.com/watch?v=8FYFai21JPA</a></p>
-<p><b>ดูอะไร:</b> แยกให้ออกว่า coil, discrete input, input register และ holding register ต่างกันตรงไหน</p>
-<p><b>ดูแล้วตอบ:</b> ถ้าจะอ่านระดับน้ำในถัง และสั่งเปิดปั๊ม เราใช้ตารางไหนสำหรับแต่ละงาน</p>
-</div>
-</div>
-
----
-
-<!-- /video:8FYFai21JPA -->
 
 ## ลองเล่น: ยกค่าตั้งแล้วดูไฟ ถังสูง
 
@@ -509,22 +485,6 @@ Embedded Systems Integration · คาบ 7 / 15
 <div class="credit">ช่องและค่าจากฟาร์มผักของ BENTO Scene</div>
 
 ---
-
-<!-- video:kXxFv9N8ZB4 -->
-## ดูวิดีโอ: สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/kXxFv9N8ZB4" title="สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video</b><br>ช่อง Factonation · ราว 11 นาที<br><a href="https://www.youtube.com/watch?v=kXxFv9N8ZB4" target="_blank" rel="noopener">youtube.com/watch?v=kXxFv9N8ZB4</a></p>
-<p><b>ดูอะไร:</b> คลิปภาษาไทย ทบทวนภาพรวม Modbus ครบในคลิปเดียว</p>
-<p><b>ดูแล้วตอบ:</b> เล่าให้เพื่อนฟังใน 3 ประโยคว่า Modbus ถามตอบกันอย่างไร โดยใช้ reTerminal กับ PLC ในหน้างานเราเป็นตัวอย่าง</p>
-</div>
-</div>
-
----
-
-<!-- /video:kXxFv9N8ZB4 -->
 
 ## ทุกคำสั่งต้องมีคำยืนยัน: เงียบ ไม่ใช่สำเร็จ
 
@@ -1068,6 +1028,53 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 ---
 
+<!-- video:txi2p5_OjKU -->
+## การบ้าน ดูวิดีโอ: What is Modbus and How does it Work?
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/txi2p5_OjKU" title="What is Modbus and How does it Work?" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>What is Modbus and How does it Work?</b><br>ช่อง RealPars · ราว 9 นาที<br><a href="https://www.youtube.com/watch?v=txi2p5_OjKU" target="_blank" rel="noopener">youtube.com/watch?v=txi2p5_OjKU</a></p>
+<p><b>ดูอะไร:</b> ดูภาพผู้ถามกับผู้ตอบ ว่าฝั่งผู้ถามต้องขอทุกครั้ง ฝั่งผู้ตอบไม่ส่งมาเอง</p>
+<p><b>ดูแล้วตอบ:</b> ใน Modbus TCP ของเรา reTerminal อยู่ฝั่งไหน และ PLC อยู่ฝั่งไหน</p>
+</div>
+</div>
+
+---
+
+<!-- /video:txi2p5_OjKU -->
+
+<!-- video:8FYFai21JPA -->
+## การบ้าน ดูวิดีโอ: Modbus Data structure
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/8FYFai21JPA" title="Modbus Data structure" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Modbus Data structure</b><br>ช่อง RealTimeAutomation · ราว 10 นาที<br><a href="https://www.youtube.com/watch?v=8FYFai21JPA" target="_blank" rel="noopener">youtube.com/watch?v=8FYFai21JPA</a></p>
+<p><b>ดูอะไร:</b> แยกให้ออกว่า coil, discrete input, input register และ holding register ต่างกันตรงไหน</p>
+<p><b>ดูแล้วตอบ:</b> ถ้าจะอ่านระดับน้ำในถัง และสั่งเปิดปั๊ม เราใช้ตารางไหนสำหรับแต่ละงาน</p>
+</div>
+</div>
+
+---
+
+<!-- /video:8FYFai21JPA -->
+
+<!-- video:kXxFv9N8ZB4 -->
+## การบ้าน ดูวิดีโอ: สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/kXxFv9N8ZB4" title="สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>สอน MODBUS แบบคลิปเดียวจบ | Understand MODBUS in one video</b><br>ช่อง Factonation · ราว 11 นาที<br><a href="https://www.youtube.com/watch?v=kXxFv9N8ZB4" target="_blank" rel="noopener">youtube.com/watch?v=kXxFv9N8ZB4</a></p>
+<p><b>ดูอะไร:</b> คลิปภาษาไทย ทบทวนภาพรวม Modbus ครบในคลิปเดียว</p>
+<p><b>ดูแล้วตอบ:</b> เล่าให้เพื่อนฟังใน 3 ประโยคว่า Modbus ถามตอบกันอย่างไร โดยใช้ reTerminal กับ PLC ในหน้างานเราเป็นตัวอย่าง</p>
+</div>
+</div>
+
+---
+
+<!-- /video:kXxFv9N8ZB4 -->
 
 ## สรุปท้ายคาบ (5 นาที)
 
