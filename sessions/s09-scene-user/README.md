@@ -49,7 +49,7 @@
 - [ ] ไฟล์ติดตั้ง BENTO Scene และ `SHA256SUMS` ที่อาจารย์แจกตั้งแต่คาบ 5 ใครติดตั้งแล้ว ข้ามขั้นตรวจลายนิ้วมือในกิจกรรม 1 ได้
 - [ ] โน้ตบุ๊ก reTerminal และ Eva Kit อยู่ **Wi-Fi วงเดียวกัน** ของห้องเรียน
 - [ ] reTerminal มีแพ็กเกจ BENTO รุ่นปัจจุบัน (หน้า Settings ส่วน Software)
-- [ ] เปิด BENTO IDE ด้วย Chrome หรือ Edge แล้ว Connect reTerminal ด้วย PIN 6 หลักตามคาบ 6
+- [ ] เปิด BENTO IDE ด้วย Chrome หรือ Edge แล้วต่อ reTerminal ด้วย PIN 6 หลักตามหัวข้อ "ต่อ reTerminal กับ BENTO IDE ด้วย PIN" ในกิจกรรม 4 (โค้ชบอก PIN ของเจ้าของบอร์ดตอนต่อ)
 - [ ] ชื่อบอร์ดของฉัน `eva-<เลขโต๊ะ>` และ `ret-<เลขโต๊ะ>` ใช้เลขโต๊ะ ไม่ใช้ชื่อจริงหรือรหัสประจำตัว
 
 ## 4. กิจกรรมของวันนี้ (ทำคนเดียวได้ทุกกิจกรรม)
@@ -133,6 +133,22 @@
 - **ผ่านเมื่อ:** ภารกิจเขียนเป็นภาษาคนครบ 3 บรรทัด และอธิบายได้ว่าทำไมตอนนี้ Scene ขึ้น **ไม่ผ่าน** และ **ยังตัดสินไม่ได้** ต่างจาก ไม่ผ่าน อย่างไร
 - **ติดขัด:** คลิกแถวภารกิจแล้วแถวไม่ขยาย ถูกแล้ว ข้อย่อยขึ้นหลังกด **เริ่ม**
 
+### ต่อ reTerminal กับ BENTO IDE ด้วย PIN (ทำครั้งเดียวต่อคาบ)
+- **เป้า:** ส่งตัวอย่างลง reTerminal ของเราได้ และ TERMINAL ของ IDE ต่อบอร์ดอยู่
+- **ทำ:**
+  1) ที่หน้า **Welcome** ของ BENTO IDE กดการ์ด **BENTO RPi (reTerminal)**
+  2) กด **Examples** ค้น `hmi-industry-scene-basic` (หรือตัวอย่างของสายตัวเอง) กด **Open in Editor**
+  3) กด **Program to Device** การ์ด **Program your BENTO RPi** ขึ้นพร้อม PIN 6 หลัก (หมดอายุใน 2 นาที)
+  4) ที่ reTerminal เปิด **Settings › BENTO IDE** พิมพ์ PIN 6 หลักจาก IDE
+  5) reTerminal ถาม **Enter your BENTO PIN** พิมพ์ PIN ของเจ้าของบอร์ด (โค้ชบอก ไม่จดลงไฟล์หรือใบงาน) แล้วแตะ **OK**
+  6) ที่ IDE ถาม **Is this your board?** กด **Yes**
+
+  <img src="../../slides/img/course/rt_step2_ide_pin_card_masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE บอกให้เปิด Settings BENTO IDE ที่ reTerminal และพิมพ์ PIN 6 หลัก ตัวเลขถูกปิดไว้" width="230"> <img src="../../slides/img/course/rt_step1_settings_bento_ide.webp" alt="หน้า Settings BENTO IDE บน reTerminal มีช่องว่าง 6 ช่องสำหรับ PIN จาก IDE และแป้นตัวเลข" width="300"> <img src="../../slides/img/course/rt_step3_board_pin_pad_empty.webp" alt="หน้าจอ reTerminal Enter your BENTO PIN พร้อมแป้นตัวเลข ยังไม่มีตัวเลข" width="300"> <img src="../../slides/img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ด Is this your board? ใน IDE มีปุ่ม No และ Yes ชื่อบอร์ดถูกปิดไว้" width="230">
+
+  ภาพจาก BENTO IDE และจอ reTerminal จริง ตามลำดับข้อ 3 4 5 6 ตัวเลข PIN และชื่อบอร์ดถูกปิดไว้
+- **ควรเห็น:** TERMINAL ของ IDE ขึ้น **Upload Successful** และโปรแกรมทำงานบนบอร์ด จอ reTerminal ขึ้นหน้าจอของตัวอย่าง
+- **บอร์ดไม่พร้อม:** กด **Run on Emulator** แล้วทำกิจกรรม 4 ต่อบน Emulator
+
 ### กิจกรรม 4 พาจอหน้างานเข้าระบบ: ดูโค้ชจับคู่ reTerminal
 - **เป้า:** reTerminal ขึ้นเป็นอุปกรณ์ที่จับคู่แล้วของ Scene ของฉัน
 - **ทำ:** ข้อ 1–2 ทำที่ Scene ของเรา ข้อ 3–4 โค้ชสาธิตบน reTerminal ของโค้ช บอร์ดพร้อมแล้วทำตามได้ (ใช้ BENTO IDE ที่ต่อ reTerminal ด้วย PIN แล้ว) บอร์ดไม่พร้อม โค้ชสาธิตจับคู่ที่ Emulator ด้วย QR บนแผ่นรหัสให้ดู และมีภาพสำรองด้านล่าง
@@ -153,7 +169,7 @@
      - ช่อง **บทบาท** เลือก **ผู้ควบคุม (สั่งงานได้)**
      - กล่อง **ให้บอร์ดสั่งงานที่หัวข้อเหล่านี้ได้ (ไม่ติ๊กไว้ให้)** ติ๊ก `<คำนำหน้า>gateway/status` เอง และหัวข้อคำสั่งที่ตัวอย่างของสายตัวเองส่ง (ดูหัวไฟล์ของตัวอย่าง)
      - เลื่อนลงกด **สร้างรหัส**
-  3) BENTO IDE: ถ้ายังไม่ได้ต่อ reTerminal กด **Connect** ขึ้น PIN 6 หลัก (ใช้ได้ 2 นาที) แล้วที่ reTerminal เปิด **Settings › BENTO IDE** พิมพ์ PIN จากนั้น reTerminal ถาม PIN 4 หลักของเครื่อง (โค้ชบอก) แล้ว IDE ถาม **Is this your board?** กด **Yes** จากนั้นเปิด TERMINAL พิมพ์ทีละบรรทัด:
+  3) BENTO IDE: ต่อ reTerminal ให้เสร็จตามหัวข้อ "ต่อ reTerminal กับ BENTO IDE ด้วย PIN" ด้านบน (ถ้ายังไม่ได้ต่อ) จากนั้นเปิด TERMINAL พิมพ์ทีละบรรทัด:
      ```python
      import mqtt
      mqtt.pair("<รหัสจาก Scene>", "<IP ของเครื่องที่เปิด Scene>", <พอร์ตบนแผ่นจับคู่>, timeout=120)
@@ -176,8 +192,12 @@
 ### งานรวม (ระดับ 5): รันจอหน้างานให้ขึ้น LIVE
 - **เป้า:** ตัวอย่าง `hmi-<ชุด>-scene-basic` ของสายตัวเองรันบน reTerminal ด้วยค่าจริงจาก Scene และส่งสถานะกลับให้ Scene ได้
 - **ทำ:**
-  0) ใน IDE กด **Examples** พิมพ์ id จากช่อง "บน reTerminal" ของตาราง 4.0 ในช่องค้นหา แล้วกด **Open in Python**
-  1) คัดลอก 5 บรรทัดจาก Scene วางใน IDE
+  0) ใน IDE กด **Examples** พิมพ์ id จากช่อง "บน reTerminal" ของตาราง 4.0 ในช่องค้นหา แล้วกด **Open in Editor** ถ้ายังไม่ได้ส่งตัวอย่างลงบอร์ด กด **Program to Device** ตามหัวข้อ "ต่อ reTerminal กับ BENTO IDE ด้วย PIN" จอบอร์ดจะขึ้นป้ายมุมล่างซ้าย **SIM Set SCENE_IP first** ก่อนใส่ที่อยู่ Scene (ภาพด้านล่าง)
+
+     <img src="../../slides/img/course/rt_board_hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic สายบรรจุขวด PET บน reTerminal ป้ายล่างซ้าย SIM Set SCENE_IP first" width="380"> <img src="../../slides/img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ hmi-elder-care-scene-basic บ้านพักผู้สูงอายุ บน reTerminal ป้ายล่างซ้าย SIM Set SCENE_IP first" width="380">
+
+     ภาพจอ reTerminal จริงหลัง Program to Device (`hmi-industry-scene-basic` ซ้าย `hmi-elder-care-scene-basic` ขวา)
+  1) ต่อ Scene (โค้ชสาธิตก่อน): คัดลอก 5 บรรทัดจาก Scene วางใน IDE
      - แผง **ต่อบอร์ด** ของ Scene กด **▸ วิธีต่อบอร์ดใหม่**
      - เลื่อนแผงลงจนเห็นกล่องโค้ด 5 บรรทัด
      - กดไอคอน **คัดลอก** มุมขวาบนของกล่อง

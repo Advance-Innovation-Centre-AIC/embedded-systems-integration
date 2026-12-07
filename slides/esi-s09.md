@@ -170,7 +170,7 @@ Embedded Systems Integration · คาบ 9 / 15
 | <img src="img/guide/m_tiny_05_watch_the_mqtt_log_th_dark.webp" alt="แผงข้อความ MQTT และแผงเหตุขัดข้องของ Scene" style="height:38px;filter:none"> | **กิจกรรม 2 เล่นเหตุขัดข้องแล้วรีเซ็ต** · เหตุของสายตัวเอง | ซ้อมรับมือเครื่องเสียโดยไม่ต้องรอให้เสียจริง |
 | <img src="img/course/s09-mission-air-low-pass.webp" alt="การ์ดภารกิจ air_low ขึ้น Pass every check held" style="height:38px;filter:none"> | **กิจกรรม 3 อ่านภารกิจที่ Scene ตรวจให้** · เช่น `air_low` `med_cabinet` | ใบตรวจรับงาน: ระบบต้องแจ้งเตือนภายในเวลาที่กำหนด |
 | <img src="img/course/s08-pair-join.webp" alt="การ์ดบอร์ดขอเข้าร่วมและปุ่มรับเข้า" style="height:38px;filter:none"> | **กิจกรรม 4 ดูโค้ชจับคู่ reTerminal กับ Scene** (Emulator สำรอง) | ช่างลงทะเบียนจอหน้างาน รับเฉพาะเครื่องที่ผู้ดูแลกดรับเข้า |
-| <img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุของ hmi-elder-care-scene-basic" style="height:38px;filter:none"> | **งานรวม รันจอ `hmi-<ชุด>-scene-basic` ให้ป้ายขึ้น LIVE** · เช่น ภารกิจ `med_cabinet` | จอเคาน์เตอร์พยาบาลเตือนตู้ยาเปิดค้าง |
+| <img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุของ hmi-elder-care-scene-basic บน reTerminal" style="height:38px;filter:none"> | **งานรวม ส่งจอ `hmi-<ชุด>-scene-basic` ลง reTerminal แล้วต่อ Scene ให้ป้ายขึ้น LIVE** · เช่น ภารกิจ `med_cabinet` | จอเคาน์เตอร์พยาบาลเตือนตู้ยาเปิดค้าง |
 | <img src="img/ex/hmi-farm-fish-pond.webp" alt="จอบ่อปลาอัจฉริยะ ค่าออกซิเจนจำลอง" style="height:38px;filter:none"> | **เพิ่มเติม (Eva Kit) เปิดจอบ่อปลา** · `hmi-farm-fish-pond` ไม่ต่อ Scene | ฟาร์มปลาเฝ้าออกซิเจนในน้ำและสั่งเครื่องตีน้ำ |
 
 <div class="timeline">
@@ -184,7 +184,7 @@ Embedded Systems Integration · คาบ 9 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป<br>ท้ายคาบ</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (Emulator) และ BENTO Emulator · ทุกขั้นที่ใช้บอร์ดมี Emulator สำรอง · ใบงาน sessions/s09-scene-user/README.md</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (Emulator) BENTO Emulator และจอ reTerminal จริง (แถวงานรวม) · ทุกขั้นที่ใช้บอร์ดมี Emulator สำรอง · ใบงาน sessions/s09-scene-user/README.md</div>
 
 
 ---
@@ -637,7 +637,7 @@ BROKER_PASS = ""   # ใส่เมื่อต่อ broker.bentoedge.com เ�
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 2">
-<li><span>อ่านรหัส (ใช้ครั้งเดียว) กับ IP:พอร์ตบนแผ่น <b>จับคู่บอร์ด</b><br>ที่ช่อง TERMINAL ของ BENTO IDE (ต่อ reTerminal แล้ว ดูหน้า 34) พิมพ์คำสั่งข้างล่าง ใส่รหัสและ IP:พอร์ตจากแผ่น</span></li>
+<li><span>อ่านรหัส (ใช้ครั้งเดียว) กับ IP:พอร์ตบนแผ่น <b>จับคู่บอร์ด</b><br>ที่ช่อง TERMINAL ของ BENTO IDE (ต่อ reTerminal กับ IDE แล้ว ดูหน้า &quot;ต่อ reTerminal กับ BENTO IDE ด้วย PIN&quot;) พิมพ์คำสั่งข้างล่าง ใส่รหัสและ IP:พอร์ตจากแผ่น</span></li>
 <li><span>ที่การ์ด <b>บอร์ดขอเข้าร่วม</b> ตรวจ <b>ชื่ออุปกรณ์</b> กับ <b>ที่อยู่ IP</b><br>กด <b>รับเข้า</b> (การ์ดปิดเอง)<br>กด <b>เสร็จ</b> ที่แผ่นรหัส</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ขึ้นที่ Scene หลังพิมพ์ <code>mqtt.pair</code> (โค้ชสาธิต ภาพนี้คือภาพสำรอง) · ไม่ขึ้น: reTerminal ใช้ <code>timeout=120</code> ไม่ใช่ <code>timeout_ms</code></div>
@@ -832,7 +832,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 ---
 
-## กิจกรรม 4 (1/2) พาจอหน้างานเข้าระบบ: แชร์ Scene แล้วสร้างรหัส
+## กิจกรรม 4 (1/3) พาจอหน้างานเข้าระบบ: แชร์ Scene แล้วสร้างรหัส
 
 <div class="play" style="grid-template-columns:1.45fr 1fr">
 <div>
@@ -850,7 +850,28 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 ---
 
-## กิจกรรม 4 (2/2) ดูโค้ชใส่รหัสที่ reTerminal แล้วกดรับเข้า
+## กิจกรรม 4 (2/3) ต่อ reTerminal กับ BENTO IDE ด้วย PIN
+
+<p style="font-size:.9em"><b>ทำครั้งเดียวต่อคาบ</b> ตอนส่งตัวอย่างลงบอร์ดครั้งแรก IDE จะขอให้จับคู่ก่อน</p>
+
+<ol class="steps" style="font-size:.82em;margin:.1em 0;padding-left:1.3em">
+<li><span>ที่หน้า <b>Welcome</b> ของ BENTO IDE กดการ์ด <b>BENTO RPi (reTerminal)</b> กด <b>Examples</b> ค้น <code>hmi-industry-scene-basic</code> (หรือตัวอย่างของสายตัวเอง) กด <b>Open in Editor</b> แล้วกด <b>Program to Device</b></span></li>
+</ol>
+
+<div class="trio" style="grid-template-columns:repeat(4,1fr);gap:10px;font-size:.95em">
+<figure><img src="img/course/rt_step2_ide_pin_card_masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE บอกให้เปิด Settings BENTO IDE ที่ reTerminal และพิมพ์ PIN 6 หลัก ตัวเลขถูกปิดไว้" style="max-height:210px"><figcaption><b>① IDE</b> ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อม PIN 6 หลัก (หมดอายุใน 2 นาที)</figcaption></figure>
+<figure><img src="img/course/rt_step1_settings_bento_ide.webp" alt="หน้า Settings BENTO IDE บน reTerminal มีช่องว่าง 6 ช่องสำหรับ PIN จาก IDE และแป้นตัวเลข" style="max-height:210px"><figcaption><b>② reTerminal</b> เปิด <b>Settings › BENTO IDE</b> พิมพ์ PIN 6 หลักจาก IDE</figcaption></figure>
+<figure><img src="img/course/rt_step3_board_pin_pad_empty.webp" alt="หน้าจอ reTerminal Enter your BENTO PIN พร้อมแป้นตัวเลข ยังไม่มีตัวเลข" style="max-height:210px"><figcaption><b>③ reTerminal</b> ถาม <b>Enter your BENTO PIN</b> พิมพ์ PIN ของเจ้าของบอร์ด (โค้ชบอก) แล้วแตะ <b>OK</b></figcaption></figure>
+<figure><img src="img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ด Is this your board? ใน IDE มีปุ่ม No และ Yes ชื่อบอร์ดถูกปิดไว้" style="max-height:210px"><figcaption><b>④ IDE</b> ถาม <b>Is this your board?</b> กด <b>Yes</b></figcaption></figure>
+</div>
+
+<div class="see" style="background:#e8f5e9;border-left:6px solid #2e7d32;border-radius:8px;padding:.25em .7em;margin-top:.4em;font-size:.78em"><b>ควรเห็น</b> TERMINAL ของ IDE ขึ้น <b>Upload Successful</b> และโปรแกรมทำงานบนบอร์ด จอ reTerminal ขึ้นหน้าจอของตัวอย่าง · <b>บอร์ดไม่พร้อม</b> กด <b>Run on Emulator</b> แล้วทำต่อที่หน้าถัดไปบน Emulator</div>
+
+<div class="credit">ภาพจาก BENTO IDE และจอ reTerminal จริง (ตัวเลข PIN และชื่อบอร์ดถูกปิดไว้) · อย่าจด PIN ลงไฟล์ ใบงาน หรือภาพที่จะส่ง</div>
+
+---
+
+## กิจกรรม 4 (3/3) ดูโค้ชใส่รหัสที่ reTerminal แล้วกดรับเข้า
 
 <div class="play" style="grid-template-columns:1.45fr 1fr">
 <div>
@@ -858,7 +879,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 <div class="credit">ภาพสำรองจาก BENTO Scene 0.6.9 · การ์ดข้อ 4 จาก Eva Kit จริง · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
-<p><b>โค้ชสาธิตข้อ 1–2 บน reTerminal ของโค้ช</b> บอร์ดพร้อมแล้วทำตามได้ · ก่อนเริ่มต่อ reTerminal กับ BENTO IDE: กด <b>Connect</b> จะขึ้น PIN 6 หลัก (ใช้ได้ 2 นาที) ที่ reTerminal เปิด <b>Settings › BENTO IDE</b> พิมพ์ PIN แล้ว reTerminal ถาม PIN 4 หลักของเครื่อง (โค้ชบอก) แล้ว IDE ถาม <b>Is this your board?</b> กด <b>Yes</b></p>
+<p><b>โค้ชสาธิตข้อ 1–2 บน reTerminal ของโค้ช</b> บอร์ดพร้อมแล้วทำตามได้ · ก่อนเริ่ม ต่อ reTerminal กับ BENTO IDE ให้เสร็จตามหน้าก่อนหน้า (PIN จาก IDE และ PIN ของเจ้าของบอร์ด) แล้วกด <b>Yes</b> ที่ <b>Is this your board?</b></p>
 <ol class="steps" style="counter-reset:st 2">
 <li><span>ที่ช่อง TERMINAL ของ BENTO IDE พิมพ์ <code>mqtt.pair(..., timeout=120)</code><br>ใส่รหัสและ IP:พอร์ตจากแผ่นรหัส</span></li>
 <li><span>ที่ Scene กด <b>รับเข้า</b> ในการ์ด <b>บอร์ดขอเข้าร่วม</b><br>กด <b>เสร็จ</b></span></li>
@@ -872,19 +893,19 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 ---
 
-## งานรวม (ระดับ 5): รันจอหน้างานให้ขึ้น LIVE
+## งานรวม (ระดับ 5): ส่งจอลง reTerminal แล้วต่อ Scene ให้ขึ้น LIVE
 
 <div class="play" style="grid-template-columns:.55fr 1.45fr">
 <div>
-<div class="shot"><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic สายบรรจุขวด PET" style="max-height:120px"></div>
+<div class="shot"><img src="img/course/rt_board_hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic สายบรรจุขวด PET บน reTerminal ป้ายล่างซ้าย SIM Set SCENE_IP first" style="max-height:120px"></div>
 <div class="shot"><img src="img/guide/rb_reterminal_local_10.webp" alt="Scene ตอนบอร์ดจับคู่แล้วต่ออยู่ และภารกิจผ่านครบทุกข้อ" style="max-height:120px"></div>
-<div class="credit">บน: ภาพจาก BENTO Emulator (ยังเป็น SIM) · ล่าง: ภาพจากคู่มือ BENTO Scene บอร์ดจับคู่แล้ว (ระบบสภาพอากาศ)</div>
+<div class="credit">บน: จอ reTerminal จริงหลัง Program to Device ก่อนใส่ที่อยู่ Scene (ป้ายล่างซ้าย SIM Set SCENE_IP first) · ล่าง: ภาพจากคู่มือ BENTO Scene บอร์ดจับคู่แล้ว (ระบบสภาพอากาศ)</div>
 </div>
 <div>
 <p style="font-size:.9em"><b>ก่อนเริ่ม</b> reTerminal จับคู่กับ Scene แล้ว และต่อ BENTO IDE อยู่</p>
 <ol class="steps" style="font-size:.88em">
-<li><span>ใน BENTO IDE กด <b>Examples</b> ค้น <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของสาย (id ตามหน้า "สายของฉัน") กด <b>Open in Python</b></span></li>
-<li><span>ที่ Scene แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> กดไอคอน <b>คัดลอก</b> ของกล่อง ใน IDE ลากเลือกบรรทัด 1–6 แล้ววางทับ</span></li>
+<li><span>ถ้ายังไม่ได้ส่งตัวอย่างลงบอร์ด ทำตามหน้า "ต่อ reTerminal กับ BENTO IDE ด้วย PIN": กด <b>Examples</b> ค้น <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของสาย (id ตามหน้า "สายของฉัน") กด <b>Open in Editor</b> แล้ว <b>Program to Device</b> จอจะขึ้นป้าย <b>SIM</b> ก่อน</span></li>
+<li><span>ต่อ Scene (โค้ชสาธิตก่อน): ที่ Scene แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> กดไอคอน <b>คัดลอก</b> ของกล่อง ใน IDE ลากเลือกบรรทัด 1–6 แล้ววางทับ</span></li>
 <li><span>กด <b>Program to Device</b> (ถ้าถาม <b>Replace main.py on the board?</b> กด Replace) แล้วรอป้ายมุมจอเปลี่ยน <b>SIM</b> เป็น <b>LIVE</b></span></li>
 <li><span>แตะ <b>ส่งสถานะ</b> บนจอ ที่ Scene แผงข้อความ กดตัวกรอง <b>บอร์ด</b></span></li>
 <li><span>เล่นเหตุจากกิจกรรม 2 ดูว่าจอเปลี่ยนตามไหม แล้วกด <b>รีเซ็ตระบบ</b></span></li>
