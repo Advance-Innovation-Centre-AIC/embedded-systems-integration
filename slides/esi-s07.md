@@ -268,96 +268,24 @@ Embedded Systems Integration · คาบ 7 / 15
 
 <div class="when">0:20 – 0:50 · โค้ชสาธิต + ลองเล่น</div>
 
-# ปูพื้นก่อนลงมือ: สี่ภาพที่ต้องมีในหัว
+# ปูพื้นก่อนลงมือ: สามภาพที่ต้องมีในหัว
 
 <div class="anim-in">
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.62em;line-height:1.3;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>1 Modbus TCP ถาม ตอบ ทีละคู่</b></td><td>ชี้ภาพ reTerminal ขออ่านระดับน้ำ แล้วแตะ + เพื่อเขียนค่าตั้ง ถามห้องว่า "ใครเป็นฝ่ายถาม"</td><td>เปิด BENTO Scene เลือกฟาร์มผัก กด ×60 เปิดแผงช่าง กด ถังน้ำต่ำ แล้วคลิกสวิตช์ทำงานปั๊ม ดูปั๊ม P-2 หยุดเอง</td><td>แยกได้ว่า PLC ตัดสินใจเอง บอร์ดมีหน้าที่ถามและขอเปลี่ยนค่า ไม่ได้สั่งปั๊มตรง ๆ</td></tr>
-<tr><td><b>2 รีจิสเตอร์สี่ชนิด</b></td><td>ชี้การ์ดสี่ใบ (Coil · Discrete · Input · Holding) ถามห้องว่า "ชนิดไหนอ่านได้อย่างเดียว"</td><td>ที่แท็บ ค่าตั้ง ดับเบิลคลิก Level sp พิมพ์ 950 กด Enter แล้วลองคลิกแก้แถว ถังสูง</td><td>เลือกชนิดรีจิสเตอร์ถูกว่าจะอ่านหรือจะสั่ง และรู้ว่าค่าที่มาจากระบบ เราแก้ไม่ได้</td></tr>
-<tr><td><b>3 ค่าดิบกับหน่วย</b></td><td>ชี้สมการ 599 ÷ 10 = 59.9 % ถามห้องว่า "ถ้าลืมหาร จอจะเขียนว่าอะไร"</td><td>เปิด <code>modbus-register-browser</code> รันใน Emulator เทียบคอลัมน์ raw กับ value ทีละแถว</td><td>เห็นเลขที่เป็นไปไม่ได้ (น้ำ 599 %) แล้วรู้ทันทีว่าลืมแปลงหน่วย หรือนับที่อยู่ผิด</td></tr>
-<tr><td><b>4 กรอบ 12 ไบต์ + คำยืนยัน</b></td><td>ชี้กรอบคำขอ "ตั้งระดับ 75 %" และกรณี PLC เงียบ ถามห้องว่า "จอควรโชว์อะไรตอนนั้น"</td><td>เปิด <code>modbus-tank-pump</code> รัน แตะ + สองครั้ง แล้วหาบรรทัดที่อ่าน <code>level_sp</code> กลับมาทุกรอบ</td><td>ไม่เชื่อว่าสั่งแล้วสำเร็จ ให้อ่านกลับมายืนยัน และให้จอบอกเมื่ออ่านไม่ได้</td></tr>
+<tr><td><b>1 ต่อจากคาบ 1</b></td><td>ทวนว่าคาบ 1 ปั๊ม P-2 หยุดเองที่ 60 % ทั้งที่ Coil 1 ยังเป็น 1 เพราะ PLC ตัดสินเอง แล้วชี้การ์ดสี่ใบ (Coil · Discrete · Input · Holding) ถามห้องว่า "ชนิดไหนอ่านได้อย่างเดียว"</td><td>เปิด BENTO Scene ฟาร์มผักที่เปิดเซิร์ฟเวอร์ Modbus ไว้ตั้งแต่คาบ 1 ที่แท็บ ค่าตั้ง ดับเบิลคลิก Level sp พิมพ์ 950 กด Enter แล้วลองคลิกแก้แถว ถังสูง</td><td>วันนี้เพิ่มสามอย่างบนฐานเดิม: แปลงค่าดิบเป็นหน่วย อ่านกรอบที่ส่งจริง และทำให้จอบอกเมื่อ PLC เงียบ</td></tr>
+<tr><td><b>2 ค่าดิบกับหน่วย</b></td><td>ชี้สมการ 599 ÷ 10 = 59.9 % ถามห้องว่า "ถ้าลืมหาร จอจะเขียนว่าอะไร"</td><td>เปิด <code>modbus-register-browser</code> รันใน Emulator เทียบคอลัมน์ raw กับ value ทีละแถว</td><td>เห็นเลขที่เป็นไปไม่ได้ (น้ำ 599 %) แล้วรู้ทันทีว่าลืมแปลงหน่วย หรือนับที่อยู่ผิด</td></tr>
+<tr><td><b>3 กรอบ 12 ไบต์ + คำยืนยัน</b></td><td>ชี้กรอบคำขอ "ตั้งระดับ 75 %" และกรณี PLC เงียบ ถามห้องว่า "จอควรโชว์อะไรตอนนั้น"</td><td>เปิด <code>modbus-tank-pump</code> รัน แตะ + สองครั้ง แล้วหาบรรทัดที่อ่าน <code>level_sp</code> กลับมาทุกรอบ</td><td>ไม่เชื่อว่าสั่งแล้วสำเร็จ ให้อ่านกลับมายืนยัน และให้จอบอกเมื่ออ่านไม่ได้</td></tr>
 </tbody></table>
-<p style="font-size:.8em;margin-top:.5em">รวมราว 16 นาที · วิดีโอ Modbus 3 คลิป ดูเป็นการบ้าน</p>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 12 นาที · วิดีโอ Modbus 3 คลิป ดูเป็นการบ้าน</p>
 </div>
 
 ---
 
-## Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่
+## ทวนจากคาบ 1: รีจิสเตอร์สี่ชนิดของ Modbus นึกถึงแผงหน้าตู้ควบคุม
 
-<div class="fig">
-<svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="reTerminal ขออ่าน Input 3 ได้ 599 คือ 59.9 เปอร์เซ็นต์ แล้วแตะบวก เขียน Holding 1 เป็น 750 PLC ทวนกลับ">
-<rect x="20" y="40" width="300" height="300" rx="18" fill="#cfd8dc" stroke="#78909c" stroke-width="3"/>
-<rect x="38" y="60" width="264" height="260" rx="8" fill="#1b232c"/>
-<text x="170" y="34" font-size="19" font-weight="700" fill="#00695c" text-anchor="middle">reTerminal · client ผู้ถาม</text>
-<text x="56" y="96" font-size="15" fill="#90a4ae">ระดับน้ำ T-201</text>
-<g><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.33;0.331;1"/><text x="56" y="150" font-size="44" font-weight="700" fill="#607d8b">-- %</text></g>
-<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.33;0.331;1"/><text x="56" y="150" font-size="44" font-weight="700" fill="#fff">59.9 %</text></g>
-<text x="56" y="200" font-size="15" fill="#90a4ae">ระดับที่ตั้ง</text>
-<g><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.76;0.761;1"/><text x="56" y="240" font-size="30" font-weight="700" fill="#4fc3f7">60 %</text></g>
-<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.76;0.761;1"/><text x="56" y="240" font-size="30" font-weight="700" fill="#4fc3f7">75 %</text></g>
-<rect x="180" y="214" width="50" height="40" rx="8" fill="#37474f"/><text x="205" y="242" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">−</text>
-<rect x="240" y="214" width="50" height="40" rx="8" fill="#37474f"/><text x="265" y="242" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">+</text>
-<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.42;0.421;0.47;0.471;1"/><circle cx="265" cy="234" r="24" fill="none" stroke="#ffd54f" stroke-width="6"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.76;0.761;1"/><text x="56" y="296" font-size="16" font-weight="700" fill="#3ddc84">PLC ยืนยันแล้ว</text></g>
-<rect x="760" y="40" width="320" height="300" rx="18" fill="#eceff1" stroke="#455a64" stroke-width="4"/>
-<text x="920" y="34" font-size="19" font-weight="700" fill="#37474f" text-anchor="middle">PLC · server ผู้ตอบ · Unit 1</text>
-<text x="780" y="76" font-size="15" font-weight="700" fill="#37474f">Input (อ่านอย่างเดียว)</text>
-<rect x="780" y="86" width="280" height="40" rx="6" fill="#fff" stroke="#b0bec5"/>
-<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.15;0.151;0.22;0.221;1"/><rect x="780" y="86" width="280" height="40" rx="6" fill="#fff59d" stroke="#f9a825" stroke-width="3"/></g>
-<text x="792" y="112" font-size="16" font-family="monospace" fill="#37474f">3  tank_level   599</text>
-<text x="780" y="160" font-size="15" font-weight="700" fill="#37474f">Holding (อ่านและเขียน)</text>
-<rect x="780" y="170" width="280" height="40" rx="6" fill="#fff" stroke="#b0bec5"/>
-<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6;0.601;0.7;0.701;1"/><rect x="780" y="170" width="280" height="40" rx="6" fill="#fff59d" stroke="#f9a825" stroke-width="3"/></g>
-<text x="792" y="196" font-size="16" font-family="monospace" fill="#37474f">1  level_sp</text>
-<g><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.6;0.601;1"/><text x="1000" y="196" font-size="16" font-family="monospace" fill="#37474f">600</text></g>
-<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.6;0.601;1"/><text x="1000" y="196" font-size="16" font-weight="700" font-family="monospace" fill="#e65100">750</text></g>
-<text x="780" y="244" font-size="15" font-weight="700" fill="#37474f">Coil (สวิตช์)</text>
-<rect x="780" y="254" width="280" height="40" rx="6" fill="#fff" stroke="#b0bec5"/>
-<text x="792" y="280" font-size="16" font-family="monospace" fill="#37474f">1  pump_run     1</text>
-<text x="920" y="326" font-size="14" fill="#546e7a" text-anchor="middle">โปรแกรมใน PLC ตัดสินใจเองทุกรอบ</text>
-<g fill="none" stroke-width="4"><path d="M322 120 H758" stroke="#1e88e5"/><path d="M758 260 H322" stroke="#00897b"/></g>
-<path d="M746 112 l14 8 l-14 8z" fill="#1e88e5"/><path d="M334 252 l-14 8 l14 8z" fill="#00897b"/>
-<g font-size="16" font-weight="700"><text x="540" y="106" fill="#1565c0" text-anchor="middle">คำขอ</text><text x="540" y="290" fill="#00695c" text-anchor="middle">คำตอบ</text></g>
-<g opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M322 140 H758" keyPoints="0;0;1;1" keyTimes="0;0.02;0.15;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.019;0.02;0.15;0.151;1"/><rect x="-10" y="-14" width="200" height="30" rx="6" fill="#1e88e5"/><text x="90" y="6" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">FC4 · Input 3 · 1 ช่อง</text></g>
-<g opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M690 240 H322" keyPoints="0;0;1;1" keyTimes="0;0.2;0.33;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.199;0.2;0.33;0.331;1"/><rect x="0" y="-14" width="70" height="30" rx="6" fill="#00897b"/><text x="35" y="6" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">[599]</text></g>
-<g opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M322 140 H758" keyPoints="0;0;1;1" keyTimes="0;0.47;0.6;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.469;0.47;0.6;0.601;1"/><rect x="-10" y="-14" width="230" height="30" rx="6" fill="#1e88e5"/><text x="105" y="6" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">FC6 · Holding 1 = 750</text></g>
-<g opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M640 240 H322" keyPoints="0;0;1;1" keyTimes="0;0.63;0.76;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.629;0.63;0.76;0.761;1"/><rect x="0" y="-14" width="120" height="30" rx="6" fill="#00897b"/><text x="60" y="6" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">ทวนกลับ 750</text></g>
-<text x="540" y="340" font-size="16" fill="#37474f" text-anchor="middle">599 ÷ 10 = 59.9 % · 75 % ส่งไปเป็น 750</text>
-<text x="540" y="372" font-size="16" font-weight="700" fill="#c62828" text-anchor="middle">PLC ไม่เคยพูดก่อน ถ้าบอร์ดไม่ถาม บอร์ดก็ไม่รู้</text>
-</svg>
-</div>
-
-ควรเห็น reTerminal ขออ่าน Input 3 ได้ 599 (คือ 59.9 %) พอแตะ + ก็เขียน Holding 1 เป็น 750 แล้ว PLC ทวนค่ากลับมา
-
-<div class="credit">ตาราง REGISTERS ของ <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank">modbus-tank-pump</a></div>
-
----
-
-## ลองเล่น: PLC ตัดสินใจเอง (BENTO Scene ไม่ต้องมีบอร์ด)
-
-<div class="play">
-<div>
-<div class="shot tall"><img src="img/course/s00-plc.webp" alt="ฟาร์มผัก: ปุ่มเปลี่ยนระบบ ×60 แผงช่าง ปุ่มถังน้ำต่ำ แท็บสวิตช์ของ PLC และการ์ดปั๊มเติมน้ำ P-2 กับถัง T-101"></div>
-<div class="credit">ภาพจาก BENTO Scene · เลขในภาพตรงกับขั้นทางขวา: ① เปลี่ยนระบบ · ×60 · แผงช่าง ② ถังน้ำต่ำ ③ แท็บสวิตช์ ④ การ์ดปั๊มเติมน้ำ P-2 กับถัง T-101</div>
-</div>
-<div>
-<p style="font-size:.72em;margin:0 0 .3em">ต้องเปิดเซิร์ฟเวอร์ Modbus ของฟาร์มผักก่อน (ทำแล้วในคาบ 1 กิจกรรม 4 ข้ามได้): <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> › เลื่อนลงถึง <b>การเข้าถึง Modbus</b> › ช่อง <b>ระบบ</b> เลือกฟาร์มผักเอง (ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่) › เปิดสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b> › กด ✕ · บนจอเป็นชื่อไทย เช่น Coil 1 <code>pump_run</code> คือแถว 1 ทำงานปั๊ม</p>
-<ol class="steps">
-<li><span>1.1 ที่ Scene กด <b>เปลี่ยนระบบ</b> แล้วเลือก <b>ฟาร์มผัก</b><br>1.2 กดปุ่ม <b>×60</b> ที่แถบความเร็ว<br>1.3 เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบด้านบน</span></li>
-<li><span>ที่แผง <b>เหตุขัดข้อง</b> กดปุ่ม <b>ถังน้ำต่ำ</b> ถัง T-101 ลดเหลือราว 18 %</span></li>
-<li><span>3.1 ที่แผง <b>รีจิสเตอร์ PLC</b> คลิกแท็บ <b>สวิตช์</b><br>3.2 คลิกสวิตช์ของแถว 1 <b>ทำงานปั๊ม</b> ให้เป็น 1</span></li>
-<li><span>ดูการ์ด <b>ปั๊มเติมน้ำ P-2</b> เดิน 40 L/min แล้วหยุดเองที่ราว 60 %</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ปั๊ม P-2 <b>หยุดเองที่ 60 %</b> ทั้งที่สวิตช์ทำงานปั๊มยังเป็น 1 · Coil 1 คือ "อนุญาตให้เดิน" ไม่ใช่ "เดินตลอด" ถ้าไม่เห็นแท็บ รีจิสเตอร์ PLC หรือปุ่ม ถังน้ำต่ำ แปลว่ายังไม่ได้เปิดสวิตช์ <b>แผงช่าง</b></div>
-<div class="warn">กดรีเซ็ตระบบแล้วรีจิสเตอร์ไม่กลับเป็นค่าเดิม จบแล้วต้องคืนสวิตช์แถว 1 ทำงานปั๊ม เป็น 0 เอง (หน้าถัดไปขั้น 4)</div>
-</div>
-</div>
-
----
-
-## รีจิสเตอร์สี่ชนิดของ Modbus: นึกถึงแผงหน้าตู้ควบคุม
+<p style="font-size:.85em;margin:.2em 0 .1em">คาบ 1 เรากด ถังน้ำต่ำ แล้วปั๊ม P-2 หยุดเองที่ 60 % ทั้งที่ Coil 1 ยังเป็น 1 เพราะ PLC ตัดสินเอง · Modbus TCP ถามหนึ่งครั้ง ตอบหนึ่งครั้ง ฝ่ายถามคือ reTerminal</p>
 
 <div class="cards anim-in" style="gap:14px;margin-top:.5em">
 <div class="card" style="background:#fff;color:#263238;border:3px solid #ef6c00;font-size:.98em"><svg viewBox="0 0 120 90" style="height:120px;width:auto;display:block;margin:0 auto"><rect x="30" y="10" width="60" height="70" rx="10" fill="#eceff1" stroke="#455a64" stroke-width="3"/><g><animateTransform attributeName="transform" type="rotate" values="-20 60 60;20 60 60;20 60 60;-20 60 60;-20 60 60" keyTimes="0;0.1;0.5;0.6;1" dur="4s" repeatCount="indefinite"/><rect x="54" y="18" width="12" height="44" rx="6" fill="#ef6c00"/></g></svg><b style="color:#e65100">Coil</b>สวิตช์ที่โยกได้<br>1 บิต · อ่าน <b style="display:inline;font-size:1em">FC1</b> เขียน <b style="display:inline;font-size:1em">FC5</b><br><code>1 pump_run</code></div>
@@ -366,44 +294,22 @@ Embedded Systems Integration · คาบ 7 / 15
 <div class="card" style="background:#fff;color:#263238;border:3px solid #6a1b9a;font-size:.98em"><svg viewBox="0 0 120 90" style="height:120px;width:auto;display:block;margin:0 auto"><circle cx="60" cy="45" r="32" fill="#ede7f6" stroke="#455a64" stroke-width="3"/><g><animateTransform attributeName="transform" type="rotate" values="0 60 45;90 60 45;90 60 45;0 60 45" keyTimes="0;0.3;0.7;1" dur="4s" repeatCount="indefinite"/><path d="M60 45 V18" stroke="#6a1b9a" stroke-width="6" stroke-linecap="round"/></g></svg><b style="color:#6a1b9a">Holding register</b>ปุ่มหมุนตั้งค่า อ่านและหมุนได้<br>16 บิต · อ่าน <b style="display:inline;font-size:1em">FC3</b> เขียน <b style="display:inline;font-size:1em">FC6 / FC16</b><br><code>1 level_sp</code></div>
 </div>
 
-<div class="tip">ต่างจากแผงจริงตรงที่ แต่ละชนิดเป็น <b>ตารางแยกกัน</b> และนับที่อยู่จาก 0 ใหม่ทุกตาราง · Coil 1 กับ Holding 1 จึงเป็นคนละช่อง</div>
+<div class="tip">ต่างจากแผงจริงตรงที่ แต่ละชนิดเป็น <b>ตารางแยกกัน</b> และนับที่อยู่จาก 0 ใหม่ทุกตาราง · Coil 1 กับ Holding 1 จึงเป็นคนละช่อง · ลองซ้ำใน Scene ฟาร์มผัก: ค่าตั้ง Level sp เป็น 950 แล้วดูไฟ ถังสูง จบแล้วคืน Level sp เป็น 600 และสวิตช์ ทำงานปั๊ม เป็น 0 (ถ้าแผงรีจิสเตอร์ว่าง เปิดเซิร์ฟเวอร์ Modbus ตามคาบ 1 กิจกรรม 4)</div>
 
 <div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 5 รีจิสเตอร์สี่ชนิดของ Modbus · ตัวอย่างช่องจากฟาร์มผัก</div>
-
----
-
-## ลองเล่น: ยกค่าตั้งแล้วดูไฟ ถังสูง
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s00-setpoint.webp" alt="แผงรีจิสเตอร์ PLC ของฟาร์มผัก แท็บค่าตั้ง ดับเบิลคลิกเลข 600 ของแถว Level sp แล้วกลายเป็นช่องพิมพ์" style="max-height:420px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.6 ขณะดับเบิลคลิกเลข 600 · ① แท็บสวิตช์ ② แท็บค่าตั้งและช่องพิมพ์ของ Level sp ③ แท็บสถานะ</div>
-</div>
-<div>
-<p style="font-size:.72em;margin:0 0 .3em">ต่อจากหน้าที่แล้ว (เซิร์ฟเวอร์ Modbus ของฟาร์มผักเปิดอยู่) · บนจอเป็นชื่อไทย เช่น Discrete 2 <code>tank_high</code> คือแถว 2 ถังสูง</p>
-<ol class="steps">
-<li><span>1.1 ที่แผง <b>รีจิสเตอร์ PLC</b> คลิกแท็บ <b>สวิตช์</b><br>1.2 ดูแถว 1 <b>ทำงานปั๊ม</b> ต้องเป็น 1 (ถ้ายังเป็น 0 คลิกสวิตช์)</span></li>
-<li><span>2.1 คลิกแท็บ <b>ค่าตั้ง</b><br>2.2 ดับเบิลคลิกเลข 600 ของแถว 1 <b>Level sp</b><br>2.3 พิมพ์ 950<br>2.4 กด <b>Enter</b> (คลิกที่อื่นแทน Enter ค่าไม่บันทึก)</span></li>
-<li><span>3.1 คลิกแท็บ <b>สถานะ</b><br>3.2 รอแถว 2 <b>ถังสูง</b> เป็น 1 (น้ำถึง 90 %)<br>3.3 ลองคลิกสวิตช์ของแถวนี้ ดูว่าแก้ไม่ได้</span></li>
-<li><span>4.1 แท็บ <b>ค่าตั้ง</b> ดับเบิลคลิก <b>Level sp</b> พิมพ์ 600 กด <b>Enter</b><br>4.2 แท็บ <b>สวิตช์</b> คลิกแถว <b>ทำงานปั๊ม</b> ให้เป็น 0</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> บรรทัดบนสุดของแผงขึ้น "เขียนล่าสุด HR 1 = 950" ปั๊มกลับมาเดิน · <b>ถังสูง</b> ติดที่ 90 % และคลิกแก้ไม่ได้ เพราะ Discrete มาจากระบบ ถ้าเลขไม่เปลี่ยนเป็น 950 แปลว่าคลิกที่อื่นก่อนกด Enter ให้ดับเบิลคลิกแล้วพิมพ์ใหม่</div>
-</div>
-</div>
 
 ---
 
 ## ค่าดิบกับหน่วย และที่อยู่เริ่มจาก 0
 
 <div class="cols">
-<div class="c60">
-<div class="fig"><img src="img/guide/fnd_registers_th.svg" alt="แผนที่รีจิสเตอร์ของ PLC ในฟาร์มผัก สี่ตาราง ตัวหนาคือช่องที่ฟาร์มผักใช้" style="max-height:400px;background:#fff"></div>
-<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 5 · ภาพที่ 13</div>
-</div>
 <div class="anim-in">
 <div class="quest"><b>ไม่มีทศนิยมในรีจิสเตอร์</b><br>16 บิตเก็บได้แค่จำนวนเต็ม 0 ถึง 65535 · <code>tank_level</code> <b>599</b> ÷ 10 = <b>59.9 %</b></div>
 <div class="warn">ลืมหาร จอเขียนว่าน้ำ <b>599 %</b> เลขที่เป็นไปไม่ได้คือสัญญาณให้ย้อนดู</div>
+</div>
+<div class="anim-in">
 <div class="quest"><b>นับจาก 0 หรือ 1?</b><br>Scene และโมดูล <code>modbus</code> นับจาก 0 · เอกสาร PLC หลายยี่ห้อนับจาก 1 เช่น <code>40002</code> = Holding 1</div>
+<div class="tip">คาบ 1 เรารู้แล้วว่าแต่ละชนิดเป็นตารางแยกกัน วันนี้ดูว่าเลขในตารางต้องแปลงก่อนเอาไปวางบนจอ</div>
 </div>
 </div>
 
@@ -999,7 +905,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 <div class="clip"><b>โค้ชสุ่มให้คุณ 1 หัวข้อจากการ์ดข้างล่าง</b> ทำคลิป ยาวไม่เกิน 2:00 นาที · แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) อธิบายให้เพื่อนเข้าใจ แล้วส่งที่ space.bentoedge.com ส่งก่อนคาบ 8 หัวข้อหนึ่งมีคนได้ 3–4 คนรวมคุณ จึงต้องยกตัวอย่างจากหน้างานของตัวเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in">
-<div class="card" style="background:#124e78"><b>a1 Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่</b>ใครเป็น client ใครเป็น server ทำไม PLC ตัดสินใจเองได้แม้ไม่มีจอ และพอร์ต Modbus ที่แผงต่อบอร์ดของ Scene แสดงคืออะไร<span class="where">อ่านที่ สไลด์ "Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่" และ <code>modbus-tank-pump</code></span></div>
+<div class="card" style="background:#124e78"><b>a1 Modbus TCP: บอร์ดถาม PLC ตอบ ทีละคู่</b>ใครเป็น client ใครเป็น server ทำไม PLC ตัดสินใจเองได้แม้ไม่มีจอ และพอร์ต Modbus ที่แผงต่อบอร์ดของ Scene แสดงคืออะไร<span class="where">อ่านที่ สไลด์ "ทวนจากคาบ 1: รีจิสเตอร์สี่ชนิดของ Modbus" (ข้อความ "ถามหนึ่ง ตอบหนึ่ง" อยู่บรรทัดแรกของหน้า) และ <code>modbus-tank-pump</code></span></div>
 <div class="card" style="background:#6a1b9a"><b>a2 รีจิสเตอร์สี่ชนิด</b>Coil, Discrete input, Input register และ Holding register ต่างกันอย่างไร ชนิดไหนอ่านอย่างเดียว ชนิดไหนเขียนได้ และใช้รหัสฟังก์ชันอะไร<span class="where">อ่านที่ สไลด์ "รีจิสเตอร์สี่ชนิดของ Modbus" และ <code>modbus-register-browser</code></span></div>
 <div class="card" style="background:#00695c"><b>a3 ค่าดิบกับหน่วย</b>ทำไม PLC เก็บ 599 แทน 59.9 % แปลงกลับอย่างไร และทำไมที่อยู่ของรีจิสเตอร์เริ่มนับจาก 0<span class="where">อ่านที่ สไลด์ "ค่าดิบกับหน่วย และที่อยู่เริ่มจาก 0" และตาราง REGISTERS ใน <code>modbus-tank-pump</code></span></div>
 <div class="card" style="background:#bf360c"><b>a4 ค่าไม่สด จอต้องบอก</b>จอรู้ได้อย่างไรว่า PLC หรือ Eva Kit เงียบไป ทำไมต้องขึ้นว่าข้อมูลขาดแทนการค้างเลขเดิม และคำรับทราบบอกอะไรกับคนภาคสนาม<span class="where">อ่านที่ สไลด์ "ค่าไม่สด จอต้องบอก" กับ "ทุกคำสั่งต้องมีคำยืนยัน" และกิจกรรม 4 ในใบงาน</span></div>
