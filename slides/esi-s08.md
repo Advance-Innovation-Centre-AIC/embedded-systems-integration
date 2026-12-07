@@ -642,6 +642,28 @@ S["rseq"] = r["seq"]
 
 ---
 
+## ซ้อมส่งตัวอย่างเล็กลง reTerminal จริง ก่อนส่งงานของเรา
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/rt_board_tiny-tank.webp" alt="จอ tiny-tank บน reTerminal วงโค้งระดับน้ำ ข้อความปั๊ม P-1 หยุด ปุ่มเปิด/ปิดปั๊ม และป้าย SIM มุมขวาบน" style="max-height:220px"></div>
+<div class="credit">จอ reTerminal จริงหลัง Program to Device ของ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> · ยังไม่ต่อ broker จึงเป็นป้าย SIM</div>
+</div>
+<div>
+<ol class="steps" style="font-size:.84em">
+<li><span>ที่หน้า <b>Welcome</b> ของ BENTO IDE กดการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
+<li><span>กด <b>Examples</b> ค้น <code>tiny-tank</code> กด <b>Open in Editor</b></span></li>
+<li><span>กด <b>Program to Device</b> ครั้งแรกในคาบ IDE ให้จับคู่ด้วย PIN ก่อน เหมือนคาบ 6 (PIN ของเจ้าของบอร์ด โค้ชบอก)</span></li>
+<li><span>ดูจอ reTerminal เพราะ TERMINAL ไม่ขึ้นข้อความของตัวอย่างนี้</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> IDE ขึ้น <b>Upload Successful</b> และโปรแกรมทำงานบนบอร์ด · จอ reTerminal ขึ้นวงโค้งระดับน้ำ ข้อความ <b>ปั๊ม P-1: หยุด</b> ปุ่ม <b>เปิด/ปิดปั๊ม</b> และป้าย <b>SIM</b><br><b>บอร์ดไม่พร้อม</b> กด <b>Run on Emulator</b> ตัวอย่างเดิม แล้วดูจอเดียวกันบน Emulator</div>
+</div>
+</div>
+
+<div class="tip">ซ้อมนี้ใช้เส้นทางเดียวกับตอนโค้ชส่งงานของเราลงบอร์ด · ส่งงานของเราที่ต่อ Eva ผ่าน broker โค้ชสาธิตตามหน้าก่อนหน้า</div>
+
+---
+
 ## หัวใจของโค้ด กิจกรรม 3: ตัดสินที่เดียว ไล่จากเข้มที่สุด
 
 <div class="cols">

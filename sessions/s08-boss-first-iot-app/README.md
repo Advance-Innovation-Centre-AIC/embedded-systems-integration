@@ -106,6 +106,17 @@
   <img src="../../slides/img/course/s06-ret-live.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์ ปุ่มรับทราบ" width="380"> <img src="../../slides/img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน" width="380">
 
   *ภาพสำรอง ถ่ายจาก BENTO Emulator: LIVE (ซ้าย) และ ขาด (ขวา)*
+- **ซ้อมส่งตัวอย่างเล็กลง reTerminal จริง ก่อนส่งงานของเรา:**
+  1. ที่หน้า **Welcome** ของ BENTO IDE กดการ์ด **BENTO RPi (reTerminal)**
+  2. กด **Examples** ค้น `tiny-tank` กด **Open in Editor**
+  3. กด **Program to Device** ครั้งแรกในคาบ IDE ให้จับคู่ด้วย PIN ก่อน เหมือนคาบ 6 (PIN ของเจ้าของบอร์ด โค้ชบอก)
+  4. ดูจอ reTerminal เพราะ TERMINAL ไม่ขึ้นข้อความของตัวอย่างนี้
+  - **ควรเห็น:** IDE ขึ้น **Upload Successful** และโปรแกรมทำงานบนบอร์ด จอ reTerminal ขึ้นวงโค้งระดับน้ำ ข้อความ **ปั๊ม P-1: หยุด** ปุ่ม **เปิด/ปิดปั๊ม** และป้าย **SIM**
+
+    <img src="../../slides/img/course/rt_board_tiny-tank.webp" alt="จอ tiny-tank บน reTerminal วงโค้งระดับน้ำ ข้อความปั๊ม P-1 หยุด ปุ่มเปิด/ปิดปั๊ม และป้าย SIM มุมขวาบน" width="380">
+
+    ภาพจอ reTerminal จริงหลัง Program to Device ของ `tiny-tank` (ยังไม่ต่อ broker จึงเป็นป้าย SIM)
+  - **บอร์ดไม่พร้อม:** กด **Run on Emulator** ตัวอย่างเดิม แล้วดูจอเดียวกันบน Emulator
 - **ทำ (โค้ชสาธิตบน reTerminal ถ้าบอร์ดพร้อม):** โค้ชกด **Program to Device** ส่งงานของเรา 1 คนลงบอร์ด **ถ้าบอร์ดไม่พร้อม:** ดูภาพสำรองด้านบนและจอ Emulator ในขั้น 5
 - **ผ่านเมื่อ:** จอขึ้นคำของหน้างานเรา (บน Emulator หรือบน reTerminal ที่โค้ชสาธิต) เกินเกณฑ์แล้วคำเตือนขึ้น และเพื่อนดูจอ 3 วินาทีแล้วตอบถูกว่า "ปกติไหม ต้องทำอะไร"
 - **ติดขัด:** ค่าไม่มา ให้ดูว่า `DESK` ในสองไฟล์ตรงกันไหม และสองบอร์ดใส่ชื่อผู้ใช้เดียวกัน (topic นำหน้าเป็น `bento/<ชื่อผู้ใช้>/` ตามบัญชีที่พิมพ์บนจอ)
