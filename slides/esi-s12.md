@@ -79,7 +79,7 @@ section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 
 .card b { display:block; font-size:1.3em; margin-bottom:.2em; }
 .card a { color:#fff; text-decoration:underline; }
 .no { background:#eceff1; border-left:6px solid #78909c; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; color:#455a64; }
-/* ---- หน้าเปิดส่วน/กิจกรรม: หลักการ · ขั้นตอน · เวลา · ไฟล์ (รูปแบบเดียวกันทุกคาบ) ---- */
+/* ---- หน้าเปิดส่วน/กิจกรรม: หลักการ ขั้นตอน เวลา ไฟล์ (รูปแบบเดียวกันทุกคาบ) ---- */
 section.sec .when { font-weight:700; }
 .lead { background:rgba(255,255,255,.15); border-left:6px solid #ffd54f; border-radius:10px; padding:.22em .8em; margin:.15em 0 .5em; font-size:1.02em; font-weight:700; line-height:1.35; color:#fff; }
 .flow { display:flex; align-items:center; gap:8px; margin:.15em 0 .5em; }
@@ -142,6 +142,20 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 .vid div{font-size:.6em;line-height:1.35;min-width:0}
 .vid p{margin:.15em 0}
 .vid b{font-size:1.05em}
+/* ---- รอบเขียนใหม่ 12-07: ด่าน ศัพท์ ถ้าไม่เห็นแบบนี้ ถ้ามีบอร์ด ---- */
+.ifnot { background:#fff3e0; border-left:6px solid #ef6c00; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#5d4037; }
+.hasb { background:#f0faf8; border:2px dashed #00897b; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#004d40; }
+.gate { list-style:none; padding:0; margin:.3em 0; font-size:.9em; }
+.gate li { display:flex; gap:12px; align-items:flex-start; background:#f4f8fc; border:2px solid #124e78; border-radius:12px; padding:.35em .8em; margin:.35em 0; }
+.gate li::before { content:"\2610"; font-size:1.5em; line-height:1; color:#124e78; }
+.doors { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:.3em 0; }
+.doors div { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.2em .6em; font-size:.66em; line-height:1.3; color:#33691e; }
+.vocab { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+.vocab .tile img { height:110px; }
+.vocab .tile svg { width:100%; height:110px; background:#fff; border-radius:8px; }
+.hw3 .vid { padding:6px 8px; margin:.3em 0; }
+.hw3 .vid iframe { width:208px; height:117px; }
+.hw3 .vid div { font-size:.62em; }
 </style>
 
 <!-- _class: cover -->
@@ -156,58 +170,79 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 
 > **แอปต้องบอกได้ว่าค่าสดไหม และคำสั่งถึงบอร์ดหรือยัง**
 
-Embedded Systems Integration · คาบ 12 / 15
+Embedded Systems Integration คาบ 12 จาก 15
 
 ---
 
-<style scoped>section table{font-size:.72em} section td,section th{padding:2px 8px}</style>
+<style scoped>section table{font-size:.64em} section td,section th{padding:2px 8px}</style>
 
-## วันนี้เราจะได้อะไร
+## วันนี้ทำอะไร: แอปของผู้จัดการ ค่าสด และคำสั่งที่ปลอดภัย 1 คำสั่ง
 
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
 |---|---|---|
-| <img src="img/course/app-template-demo.webp" alt="แม่แบบแอปขนาดมือถือในโหมดทดลอง มีป้ายบอกว่าเป็นค่าปลอม" style="height:38px;filter:none"> | **กิจกรรม 1 เปิดแอปของหน้างานตัวเองในโหมดทดลอง** (ไม่ต้องมีบอร์ด) | ผู้จัดการดูหน้างานจากมือถือโดยไม่ต้องยืนหน้าเครื่อง |
-| <img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุของตัวอย่าง hmi-elder-care-scene-basic" style="height:38px;filter:none"> | **กิจกรรม 2 อ่านค่าจริงจาก Eva Kit บนแอป** แล้วอ่านตัวอย่าง `hmi-elder-care-scene-basic` ใน Emulator (ลงบน reTerminal ได้ถ้ามีบอร์ด) | หัวหน้าเวรบ้านพักผู้สูงอายุเห็นระดับเตือนโดยไม่ต้องเดินไปที่จอ |
-| <img src="img/course/app-stale.webp" alt="การ์ดจางลง ขอบเส้นประ ขึ้นว่าขาดการติดต่อ ค่าเก่า" style="height:38px;filter:none"> | **กิจกรรม 2 ต่อ ทำให้ค่าเงียบ แล้วดูว่าแอปบอกว่าค่าเก่า** คู่กับภารกิจ `sec_takeover` ("ข้อมูลเรียกพยาบาลหายไป ต้องเตือนว่าไม่มีข้อมูล") ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 | ข้อมูลเรียกพยาบาลหายเงียบ ต้องไม่ดูเหมือนปลอดภัย |
-| <img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับแล้ว คำสั่งหมายเลข 1" style="height:38px;filter:none"> | **กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่ง แล้วรอบอร์ดตอบ** ดูแบบยืนยันก่อนสั่งใน `aiot-s04-13-confirm-before-acting` | หัวหน้าเวรกดรับทราบจากมือถือ แล้วรู้แน่ว่าบอร์ดได้รับ |
-| <img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม หัวจอเขียนว่ารีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="height:38px;filter:none"> | **กิจกรรม 3 ต่อ อ่านว่าจอห้ามสั่งอะไร** `hmi-security-scene-basic` (Emulator) | รีเซ็ตสัญญาณไฟไหม้ทำที่แผงเท่านั้น |
-| <img src="img/course/myscene-s12-app.webp" alt="ส่วนหน้างานของแอปขึ้นหัวข้อ machine_control/press/state" style="height:38px;filter:none"> | **กิจกรรม 4 และงานรวม เพิ่ม 1 อย่างที่ผู้จัดการอยากเห็น แล้วเปิดบนมือถือจริง** | หัวหน้างานเปิดแอปดูสถานะบนมือถือของตัวเอง |
-
-<div class="no">แอปมือถือของคาบนี้เป็นแม่แบบของคอร์สเอง ไม่มีบทเรียนสำเร็จรูปของ BENTO Scene เรื่องนี้ จึงผูกแต่ละกิจกรรมกับตัวอย่างและภารกิจที่ใกล้ที่สุด (คำสั่งที่ต้องรอคำยืนยัน · ค่าเก่า · <code>ack</code> ที่ <code>id</code> ตรงกับคำสั่ง)</div>
+| <img src="img/course/app-template-demo.webp" alt="แม่แบบแอปขนาดมือถือในโหมดทดลอง มีป้ายบอกว่าเป็นค่าปลอม" style="height:34px;filter:none"> | **กิจกรรม 1 เปิดแอปของหน้างานตัวเองในโหมดทดลอง** (ไม่ต้องมีบอร์ด ทำเป็นอย่างแรก) | ผู้จัดการดูหน้างานจากมือถือโดยไม่ต้องยืนหน้าเครื่อง |
+| <img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุของตัวอย่าง hmi-elder-care-scene-basic" style="height:34px;filter:none"> | **กิจกรรม 2 ต่อแอปเข้า Scene แล้วอ่านค่าจริงจาก Eva Kit** (ไม่มีบอร์ด ส่งค่าแทนด้วย MQTT Explorer) | หัวหน้าเวรบ้านพักผู้สูงอายุเห็นระดับเตือนโดยไม่ต้องเดินไปที่จอ |
+| <img src="img/course/app-stale.webp" alt="การ์ดจางลง ขอบเส้นประ ขึ้นว่าขาดการติดต่อ ค่าเก่า" style="height:34px;filter:none"> | **กิจกรรม 2 ต่อ โค้ชสาธิต: ทำให้ค่าเงียบ แล้วดูว่าจอบอกว่าค่าเก่า** คู่กับภารกิจ `sec_takeover` ("ข้อมูลเรียกพยาบาลหายไป ต้องเตือนว่าไม่มีข้อมูล") ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 | ข้อมูลเรียกพยาบาลหายเงียบ ต้องไม่ดูเหมือนปลอดภัย |
+| <img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับแล้ว คำสั่งหมายเลข 1" style="height:34px;filter:none"> | **กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่ง แล้วรอบอร์ดตอบ** ดูแบบยืนยันก่อนสั่งใน `aiot-s04-13-confirm-before-acting` | หัวหน้าเวรกดรับทราบจากมือถือ แล้วรู้แน่ว่าบอร์ดได้รับ |
+| <img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม หัวจอเขียนว่ารีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="height:34px;filter:none"> | **อ่านว่าจอห้ามสั่งอะไร** `hmi-security-scene-basic` (Emulator) | รีเซ็ตสัญญาณไฟไหม้ทำที่แผงเท่านั้น |
+| <img src="img/course/myscene-s12-app.webp" alt="ส่วนหน้างานของแอปขึ้นหัวข้อ machine_control/press/state" style="height:34px;filter:none"> | **กิจกรรม 4 และงานรวม เพิ่ม 1 อย่างที่ผู้จัดการอยากเห็น แล้วเปิดบนมือถือจริง** | หัวหน้างานเปิดแอปดูสถานะบนมือถือของตัวเอง |
 
 <div class="timeline">
-<div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
-<div style="flex:30;background:#8e24aa"><b>0:20</b>โค้ชสาธิต<br>ปูพื้น + ลองเล่น</div>
-<div style="flex:45;background:#1e88e5"><b>0:50</b>กิจกรรม 1–2<br>ทดลอง · ค่าจริง</div>
+<div style="flex:15;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
+<div style="flex:20;background:#f9a825"><b>0:15</b>กิจกรรม 1<br>โหมดทดลอง</div>
+<div style="flex:30;background:#8e24aa"><b>0:35</b>ปูพื้น<br>+ ลองเล่น</div>
+<div style="flex:30;background:#1e88e5"><b>1:05</b>กิจกรรม 2<br>ค่าจริง</div>
 <div style="flex:10;background:#ff9f1c"><b>1:35</b>พัก</div>
-<div style="flex:35;background:#00897b"><b>1:45</b>กิจกรรม 3–4<br>คำสั่ง · ต่อยอด</div>
-<div style="flex:25;background:#c62828"><b>2:20</b>งานรวม<br>มือถือจริง</div>
+<div style="flex:35;background:#00897b"><b>1:45</b>กิจกรรม 3–4</div>
+<div style="flex:25;background:#c62828"><b>2:20</b>งานรวม</div>
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส (ขนาดมือถือ โหมดทดลอง) BENTO Emulator และจอ reTerminal จริง</div>
-
----
-
-## เริ่มตรงไหนดี เลือกประตูที่ถนัด
-
-<div class="trio anim-in">
-<figure><img src="img/course/app-template-demo.webp" alt="แม่แบบแอปในโหมดทดลอง"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> คัดลอกแม่แบบ เปิด <code>?mode=demo</code> ได้เลย ยังไม่ต้องมีบอร์ด</figcaption></figure>
-<figure><img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้" style="background:#fff"><figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "คำสั่งต้องมีคำยืนยัน" หน้าเดียวพอ แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
-<figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับคำสั่งแล้ว"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> ปลายทางของวันนี้: กดรับทราบ แล้วแอปบอกว่าบอร์ดรับแล้ว</figcaption></figure>
+<div class="doors">
+<div><b>ชอบลงมือก่อน</b><br>เริ่มกิจกรรม 1 เปิด <code>?mode=demo</code> ได้เลย ยังไม่ต้องมีบอร์ด</div>
+<div><b>ชอบอ่านหลักก่อน</b><br>อ่านหน้า "คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ" หน้าเดียวพอ</div>
+<div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "จอแย่ vs จอดี: JSON ดิบ กับการ์ดที่บอกอายุของค่า"</div>
 </div>
 
-<div class="tip">ก่อนส่งงาน ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญของแอปทำอะไร (หน้าโค้ดวันนี้ติดเลข ① ② ③ ไว้ให้แล้ว)</div>
-
-<div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส (ขนาดมือถือ โหมดทดลอง) และ BENTO Emulator ใบงาน sessions/s12-mobile-app/README.md</div>
 
 ---
 
-## ทำไมต้องสนใจ: เลขที่ค้างอยู่ 10 นาที
+## ด่านของคาบ: โค้ชติ๊ก 3 ข้อ
 
+<div class="think"><b>ด่าน 0 (ต้นคาบ)</b> เปิดโปรแกรม BENTO Scene ค้างไว้ แล้วหาโฟลเดอร์ <code>my-app</code> จากคาบ 11 (ไม่มี คัดลอก <code>app-template</code> ใหม่) โชว์เพื่อน 1 คน</div>
+
+<ul class="gate">
+<li><span><b>ด่าน 1</b> แอปของหน้างานตัวเองเปิดใน <code>?mode=demo</code> ขนาดมือถือ ชื่อ หน่วย และหัวข้อท้ายหน้าเป็นของตัวเอง (กิจกรรม 1)</span></li>
+<li><span><b>ด่าน 2</b> ป้ายหัวแอปในโหมด scene เป็น <b>ต่อแล้ว</b> ค่าบนแอปตรงกับจอ Eva Kit หรือค่าที่ส่งจาก MQTT Explorer และเมื่อค่าเงียบ การ์ดขึ้น "ขาดการติดต่อ" (กิจกรรม 2)</span></li>
+<li><span><b>ด่าน 3</b> กดรับทราบแล้วได้ "บอร์ดรับแล้ว" ตอนไม่มีคำตอบแอปไม่บอกว่าสำเร็จ และอธิบายตารางทุก topic ในหัว <code>app.js</code> ได้โดยไม่ต้องอ่าน (กิจกรรม 3)</span></li>
+</ul>
+
+<div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช<br><b>ผ่าน</b> ดูจากสิ่งที่โค้ชเห็นบนจอ คำว่า "เข้าใจแล้ว" ไม่นับ ท้ายคาบโค้ชเขียน "ไปต่อ 1 ข้อ" ลงแฟ้มหลักฐานของเรา ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+
+---
+
+## คำศัพท์ 5 คำของวันนี้
+
+<div class="vocab">
+<div class="tile"><img src="img/course/s12-ws-line.webp" alt="แผงต่อบอร์ดของ Scene บรรทัด WebSocket ใต้กล่อง 5 บรรทัด" style="object-position:top"><b class="t">WebSocket</b>ทางที่เบราว์เซอร์ใช้คุย MQTT ได้ ของ Scene อยู่ที่พอร์ต MQTT บวก 6200 ทาง <code>/mqtt</code></div>
+<div class="tile"><img src="img/course/app-stale.webp" alt="การ์ดจางลง ขอบเส้นประ ขาดการติดต่อ ค่าเก่า" style="object-position:top"><b class="t">ค่าเก่า (STALE_S)</b>บอร์ดเงียบเกิน <code>STALE_S</code> วินาที แอปต้องบอกว่าขาดการติดต่อ ไม่โชว์เลขเดิมเหมือนค่าสด</div>
+<div class="tile"><img src="img/course/app-acked.webp" alt="แอปขึ้นว่าบอร์ดรับแล้ว คำสั่งหมายเลข 1" style="object-position:bottom"><b class="t">ack กับ id</b>คำตอบจากบอร์ดว่ารับคำสั่งแล้ว แอปนับเฉพาะ <code>ack</code> ที่ <code>id</code> ตรงกับคำสั่งที่ส่ง</div>
+<div class="tile"><svg viewBox="0 0 200 110" role="img" aria-label="หน้า https บนมือถือต่อ wss ได้ ต่อ ws ไม่ได้"><text x="100" y="36" font-size="17" font-weight="700" text-anchor="middle" fill="#2e7d32">wss:// ต่อได้</text><text x="100" y="66" font-size="17" font-weight="700" text-anchor="middle" fill="#c62828">ws:// ต่อไม่ได้</text><text x="100" y="94" font-size="13" text-anchor="middle" fill="#546e7a">จากหน้า https บนมือถือ</text></svg><b class="t">wss</b>WebSocket ที่เข้ารหัส หน้าเว็บ https ต่อได้แค่ <code>wss://</code> เช่น <code>wss://broker.bentoedge.com/mqtt</code></div>
+<div class="tile"><img src="img/course/app-template-demo.webp" alt="แม่แบบแอปขนาดมือถือ หัวแอปและการ์ดค่าที่วัด" style="object-position:top"><b class="t">PWA</b>หน้าเว็บที่ติดตั้งลงเครื่องได้เหมือนแอป ด้วยไฟล์ <code>manifest.webmanifest</code> และ <code>sw.js</code></div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene และแม่แบบ Mobile App ของคอร์ส</div>
+
+---
+
+## ทำไมต้องสนใจ: เลขที่ค้างอยู่ 10 นาทีบนชิ้นที่ 4 ของระบบ
+
+<div class="cols">
+<div class="c55">
 <div class="duo">
 <figure>
-<svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px;width:100%;background:#0d1117;border-radius:8px" role="img" aria-label="แอปที่โชว์เลข 42 ปกติ โดยไม่บอกว่าได้ยินบอร์ดครั้งล่าสุดเมื่อไร">
+<svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:250px;width:100%;background:#0d1117;border-radius:8px" role="img" aria-label="แอปที่โชว์เลข 42 ปกติ โดยไม่บอกว่าได้ยินบอร์ดครั้งล่าสุดเมื่อไร">
 <rect x="70" y="20" width="160" height="380" rx="24" fill="#0b1220" stroke="#546e7a" stroke-width="4"/>
 <text x="150" y="62" font-size="16" font-weight="700" fill="#e3f2fd" text-anchor="middle">หน้างานของฉัน</text>
 <rect x="86" y="84" width="128" height="140" rx="12" fill="#101b2e" stroke="#64b5f6" stroke-width="3"/>
@@ -219,328 +254,23 @@ Embedded Systems Integration · คาบ 12 / 15
 </svg>
 <figcaption>แอปที่ไม่บอกอายุของค่า: ดูปกติทุกอย่าง</figcaption>
 </figure>
-<figure><img src="img/course/app-stale.webp" alt="แม่แบบของคอร์ส การ์ดจางลง ขอบเส้นประ ขึ้นว่าขาดการติดต่อ 18 วินาที ค่าเก่า"><figcaption>แม่แบบของเรา: การ์ดจาง ขอบเส้นประ บอกว่าเงียบมากี่วินาที</figcaption></figure>
+<figure><img src="img/course/app-stale.webp" alt="แม่แบบของคอร์ส การ์ดจางลง ขอบเส้นประ ขึ้นว่าขาดการติดต่อ 18 วินาที ค่าเก่า" style="max-height:250px"><figcaption>แม่แบบของเรา: การ์ดจาง ขอบเส้นประ บอกว่าเงียบมากี่วินาที</figcaption></figure>
+</div>
+</div>
+<div>
+<p style="font-size:.74em;margin:0 0 .3em"><b>สายโซ่ของวันนี้</b> ค่าเดินจาก Eva Kit และ reTerminal ผ่าน broker ไปถึงมือถือผู้จัดการ</p>
+<div class="duo" style="gap:8px">
+<figure><img src="img/guide/bs_board.webp" alt="BENTO Scene ถังน้ำเล็กหลังบอร์ดต่อเข้ามา" style="max-height:90px"><figcaption><b>BENTO Scene</b> หน้างานจำลอง + broker</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอ Eva Kit ไล่สามขั้น WiFi broker publish" style="max-height:90px"><figcaption><b>Eva Kit</b> วัด ตัดสิน ส่ง</figcaption></figure>
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน" style="max-height:90px"><figcaption><b>reTerminal</b> จอของคนหน้างาน</figcaption></figure>
+<figure><img src="img/course/app-template-demo.webp" alt="แม่แบบ Mobile App" style="max-height:90px"><figcaption><b>Mobile App</b> ของผู้จัดการ ชิ้นที่ 4 ทำวันนี้</figcaption></figure>
+</div>
+</div>
 </div>
 
 <div class="think">ผู้จัดการไม่ได้ยืนหน้าเครื่อง เขาเชื่อสิ่งที่เห็นบนมือถือ <b>ค่าเก่าที่ดูเหมือนค่าสด อันตรายกว่าไม่มีค่า</b></div>
 
----
-
-## วันนี้เราเติมชิ้นที่ 4 ของระบบ
-
-<div class="trio anim-in" style="grid-template-columns:repeat(4,1fr)">
-<figure><img src="img/guide/bs_board.webp" alt="BENTO Scene ถังน้ำเล็กหลังบอร์ดต่อเข้ามา"><figcaption style="font-size:.74em"><b>BENTO Scene</b> หน้างานจำลอง + broker</figcaption></figure>
-<figure><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอ Eva Kit ไล่สามขั้น WiFi broker publish"><figcaption style="font-size:.74em"><b>Eva Kit</b> วัด ตัดสิน ส่ง</figcaption></figure>
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน"><figcaption style="font-size:.74em"><b>reTerminal</b> จอของคนหน้างาน</figcaption></figure>
-<figure><img src="img/course/app-template-demo.webp" alt="แม่แบบ Mobile App"><figcaption style="font-size:.74em"><b>Mobile App</b> ของผู้จัดการ ← วันนี้</figcaption></figure>
-</div>
-
-ทุกโปรเจกต์มีจอบนบอร์ด และหน้าเว็บที่รับค่าจริงผ่าน MQTT เปิดบนมือถือได้
-
 <div class="credit">ภาพจาก BENTO Scene, BENTO Emulator และแม่แบบ Mobile App</div>
-
----
-
-<!-- _class: sec -->
-
-<div class="when">0:20 – 0:50 · โค้ชสาธิต + ลองเล่น</div>
-
-# ปูพื้นก่อนลงมือ: ห้าภาพจากฝั่งแอป
-
-<div class="anim-in">
-<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.7em;line-height:1.3;color:#fff">
-<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
-<tbody>
-<tr><td><b>1 ต่อจากคาบ 11 แอปคือผู้รับอีกคน</b></td><td>ชี้ภาพ Eva Kit → broker → แอป ทวนว่าคาบ 11 แอปส่งต่อบนโน้ตบุ๊กพาค่า Eva Kit ไปให้ reTerminal ถามห้องว่า "ทำไมเบราว์เซอร์ต่อ broker ตรง ๆ ไม่ได้"</td><td>ในแผงต่อบอร์ดของ Scene ที่ใช้ในคาบ 11 อ่านพอร์ต <code>BROKER_PORT</code> กับบรรทัด WebSocket (เลขเดียวกับ <code>url</code> ที่แก้ใน <code>app.js</code>) แล้วดูช่อง เว็บ ที่แถบล่าง</td><td>แอปตัวเดิมจากคาบ 11 ต่อ Scene ทาง WebSocket อยู่แล้ว วันนี้ให้ผู้จัดการเปิดบนมือถือ หาพอร์ตได้เอง ไม่ต้องเดา</td></tr>
-<tr><td><b>2 สี่ทางต่อ ใครอ่านได้</b></td><td>ชี้การ์ดสี่ทาง ถามห้องว่า "ทางไหนมีคนอ่านค่าได้มากที่สุด"</td><td>เปิดแอป <code>?mode=demo</code> แล้วปิด Scene ลอง <code>?mode=scene</code> ดูป้ายบนหัวแอป</td><td>ดูป้ายแล้วรู้ทันทีว่าเลขบนจอเป็นค่าปลอม ค่าจริง หรือยังต่อไม่ได้</td></tr>
-<tr><td><b>3 JSON ตรวจก่อนใช้</b></td><td>ชี้สี่ข้อบนจอ ถามห้องว่า "JSON พังมา แอปควรตายไหม"</td><td>อ่านบรรทัด ฟัง … สั่งที่ … ท้ายแอป แล้วเทียบกับแถว telemetry ในแผงข้อความ MQTT ของ Scene</td><td>ตรวจข้อความจากเน็ตก่อนใช้ และไล่หาเองได้ว่าทำไมค่าไม่ขึ้นจอ</td></tr>
-<tr><td><b>4 ค่าเก่าต้องดูออก (ทวนคาบ 5)</b></td><td>ชี้ภาพ ถามห้องว่า "บอร์ดเงียบไป ใครบอกแอป"</td><td>ใน Scene เลือก ถังน้ำเล็ก กด หยุดส่งข้อมูล ดูแถว <code>tiny/tank</code> เงียบเกิน 6 วินาที แล้วกด รีเซ็ตระบบ</td><td>จอไม่โชว์เลขค้างโดยไม่บอก และไม่โชว์ 0 ตอนยังไม่มีข้อมูล</td></tr>
-<tr><td><b>5 คำสั่งต้องมีคำยืนยัน (ต่อจากคาบ 5 และ 7)</b></td><td>ชี้สามผลของคำสั่ง (รอ · ได้ ack · เงียบ) ถามห้องว่า "เงียบ 5 วินาที แปลว่าสำเร็จไหม"</td><td>เปิด <code>aiot-s04-13-confirm-before-acting</code> คลิก เปิดพัดลม กับ ปิดพัดลม ดูกล่องยืนยันก่อนกด ตกลง</td><td>ทำปุ่มสั่งงานที่ให้ยืนยันก่อน และไม่เชื่อว่าสำเร็จจนกว่าบอร์ดตอบ</td></tr>
-</tbody></table>
-<p style="font-size:.8em;margin-top:.5em">รวมราว 20 นาที · วิดีโอ 2 คลิป ดูเป็นการบ้าน</p>
-</div>
-
----
-
-## แอปก็เป็นแค่ผู้รับอีกคนของ broker เดียวกัน
-
-<div class="fig">
-<svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:415px" role="img" aria-label="Eva Kit ส่ง telemetry ไป broker ของ Scene ซึ่งถ่ายสำเนาให้แอปทาง WebSocket แอปส่งสำเนาต่อให้ reTerminal ทาง TCP แอปส่งคำสั่งรับทราบพร้อม id กลับไปที่ Eva Kit แล้วรอ ack ที่ id ตรงกัน">
-<defs>
-<g id="s11-et"><rect x="-22" y="-15" width="44" height="30" rx="4" fill="#fff" stroke="#1e88e5" stroke-width="3"/><path d="M-22 -15 L0 3 L22 -15" fill="none" stroke="#1e88e5" stroke-width="3"/></g>
-<g id="s11-ec"><rect x="-22" y="-15" width="44" height="30" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-22 -15 L0 3 L22 -15" fill="none" stroke="#ef6c00" stroke-width="3"/></g>
-<g id="s11-ea"><rect x="-22" y="-15" width="44" height="30" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="3"/><path d="M-22 -15 L0 3 L22 -15" fill="none" stroke="#2e7d32" stroke-width="3"/></g>
-</defs>
-<g fill="none" stroke="#b0bec5" stroke-width="3" stroke-dasharray="7 6"><path d="M222 205 H438"/><path d="M662 175 L868 135"/><path d="M662 250 L868 330"/></g>
-<g font-size="15" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round" text-anchor="middle">
-<text x="330" y="180" fill="#546e7a">TCP · พอร์ต MQTT</text>
-<text x="752" y="138" fill="#5e35b1">WebSocket · +6200 /mqtt</text>
-<text x="752" y="318" fill="#546e7a">TCP · พอร์ต MQTT</text>
-<text x="752" y="342" font-size="13" fill="#e65100">สำเนาที่แอปส่งต่อ · in/eva</text>
-</g>
-<rect x="20" y="130" width="200" height="150" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
-<rect x="34" y="150" width="96" height="56" rx="6" fill="#0d1117"/>
-<text x="82" y="184" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">62 %<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.03;0.035;0.995;1"/></text>
-<text x="82" y="184" font-size="15" font-weight="700" fill="#ef5350" text-anchor="middle" opacity="0">อันตราย<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.03;0.035;0.56;0.565;1"/></text>
-<text x="82" y="184" font-size="13" font-weight="700" fill="#66bb6a" text-anchor="middle" opacity="0">รับทราบแล้ว<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.56;0.565;0.995;1"/></text>
-<text x="176" y="176" font-size="21" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
-<text x="176" y="200" font-size="15" fill="#37474f" text-anchor="middle">eva-07</text>
-<text x="120" y="262" font-size="14" fill="#37474f" text-anchor="middle">ส่งค่าทุก 5 วินาที</text>
-<rect x="440" y="120" width="220" height="160" rx="18" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
-<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;0;0;1;0;0;1;0;0" keyTimes="0;0.115;0.125;0.14;0.455;0.465;0.48;0.69;0.70;0.715;1"/><rect x="433" y="113" width="234" height="174" rx="22" fill="none" stroke="#7e57c2" stroke-width="8"/></g>
-<g text-anchor="middle"><text x="550" y="164" font-size="21" font-weight="700" fill="#4527a0">BENTO Scene</text><text x="550" y="190" font-size="15" fill="#37474f">broker บนโน้ตบุ๊ก</text><text x="550" y="222" font-size="14" font-family="monospace" fill="#37474f">MQTT เช่น 32601</text><text x="550" y="248" font-size="14" font-family="monospace" fill="#5e35b1">WebSocket เช่น 38801</text></g>
-<rect x="870" y="20" width="170" height="232" rx="24" fill="#0b1220" stroke="#546e7a" stroke-width="4"/>
-<text x="955" y="52" font-size="14" font-weight="700" fill="#90caf9" text-anchor="middle">แอปผู้จัดการ</text>
-<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.24;0.245;0.995;1"/><rect x="886" y="64" width="138" height="86" rx="10" fill="none" stroke="#ef5350" stroke-width="3"/></g>
-<text x="955" y="112" font-size="38" font-weight="700" fill="#cfd8dc" text-anchor="middle">--<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.24;0.245;0.995;1"/></text>
-<text x="955" y="112" font-size="38" font-weight="700" fill="#fff" text-anchor="middle" opacity="0">92<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.24;0.245;0.995;1"/></text>
-<text x="955" y="140" font-size="14" fill="#90a4ae" text-anchor="middle">ยังไม่มีข้อมูล<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.24;0.245;0.995;1"/></text>
-<text x="955" y="140" font-size="16" font-weight="700" fill="#ef5350" text-anchor="middle" opacity="0">อันตราย<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.24;0.245;0.995;1"/></text>
-<rect x="888" y="160" width="134" height="30" rx="8" fill="#64b5f6"/>
-<text x="955" y="181" font-size="14" font-weight="700" fill="#0d1117" text-anchor="middle">รับทราบเตือน</text>
-<text x="955" y="220" font-size="13" fill="#ffb74d" text-anchor="middle" opacity="0">รอบอร์ดตอบ...<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.38;0.385;0.80;0.805;1"/></text>
-<text x="955" y="220" font-size="13" font-weight="700" fill="#66bb6a" text-anchor="middle" opacity="0">บอร์ดรับแล้ว #7<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.80;0.805;0.995;1"/></text>
-<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.30;0.305;0.375;0.38;1"/><rect x="880" y="118" width="150" height="92" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="2"/><text x="955" y="146" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">ส่ง รับทราบเตือน?</text><text x="955" y="168" font-size="13" fill="#455a64" text-anchor="middle">ไป eva-07 · id 7</text><text x="955" y="196" font-size="15" font-weight="700" fill="#1565c0" text-anchor="middle">ตกลง</text></g>
-<text x="955" y="276" font-size="15" font-weight="700" fill="#37474f" text-anchor="middle">Mobile App</text>
-<rect x="870" y="290" width="170" height="80" rx="14" fill="#e0f2f1" stroke="#00897b" stroke-width="4"/>
-<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.35;0.355;0.47;0.475;1"/><rect x="870" y="290" width="170" height="80" rx="14" fill="#c8e6c9" stroke="#2e7d32" stroke-width="4"/></g>
-<text x="955" y="324" font-size="19" font-weight="700" fill="#00695c" text-anchor="middle">reTerminal</text>
-<text x="955" y="350" font-size="14" fill="#37474f" text-anchor="middle">จอหน้างาน</text>
-<g opacity="0"><use href="#s11-et"/><text y="-22" font-size="13" font-family="monospace" fill="#1565c0" text-anchor="middle">{"level":92,"lvl":2}</text><animateMotion dur="12s" repeatCount="indefinite" path="M222 190 H438" keyPoints="0;0;1;1" keyTimes="0;0.03;0.12;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.12;0.125;1"/></g>
-<g opacity="0"><use href="#s11-et"/><animateMotion dur="12s" repeatCount="indefinite" path="M662 170 L868 128" keyPoints="0;0;1;1" keyTimes="0;0.14;0.24;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.135;0.14;0.24;0.245;1"/></g>
-<g opacity="0"><use href="#s11-et"/><animateMotion dur="12s" repeatCount="indefinite" path="M662 250 L868 330" keyPoints="0;0;1;1" keyTimes="0;0.25;0.35;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.245;0.25;0.35;0.355;1"/></g>
-<g opacity="0"><use href="#s11-ec"/><text y="-22" font-size="13" font-family="monospace" fill="#e65100" text-anchor="middle">{"cmd":"ack","id":7}</text><animateMotion dur="12s" repeatCount="indefinite" path="M868 150 L662 192" keyPoints="0;0;1;1" keyTimes="0;0.38;0.46;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.375;0.38;0.46;0.465;1"/></g>
-<g opacity="0"><use href="#s11-ec"/><animateMotion dur="12s" repeatCount="indefinite" path="M438 205 H222" keyPoints="0;0;1;1" keyTimes="0;0.48;0.56;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.475;0.48;0.56;0.565;1"/></g>
-<g opacity="0"><use href="#s11-ea"/><text y="26" font-size="13" font-family="monospace" fill="#2e7d32" text-anchor="middle">{"id":7,"ok":1}</text><animateMotion dur="12s" repeatCount="indefinite" path="M222 226 H438" keyPoints="0;0;1;1" keyTimes="0;0.62;0.70;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.615;0.62;0.70;0.705;1"/></g>
-<g opacity="0"><use href="#s11-ea"/><animateMotion dur="12s" repeatCount="indefinite" path="M662 210 L868 170" keyPoints="0;0;1;1" keyTimes="0;0.72;0.80;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.715;0.72;0.80;0.805;1"/></g>
-<g font-size="15" fill="#37474f" font-family="monospace"><use href="#s11-et" x="40" y="408"/><text x="72" y="413">…/dev/eva-07/telemetry</text><use href="#s11-ec" x="400" y="408"/><text x="432" y="413">…/cmd</text><use href="#s11-ea" x="560" y="408"/><text x="592" y="413">…/ack (id ต้องตรงกับคำสั่ง)</text></g>
-</svg>
-</div>
-
-บอร์ดคุยกับ broker ทาง TCP แต่เบราว์เซอร์คุยได้แค่ WebSocket จึงต่อที่พอร์ต MQTT บวก 6200 ทาง `/mqtt` · reTerminal ฟังหัวข้อของ Eva Kit ตรง ๆ ไม่ได้ แอปบนโน้ตบุ๊ก Scene จึงส่งสำเนาให้ที่ `dev/ret-07/in/eva`
-
-<div class="credit">หัวข้อตามสัญญาคาบ 11</div>
-
----
-
-## ลองเล่น: อ่านพอร์ต WebSocket และช่อง "เว็บ" จาก Scene
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s12-ws-line.webp" alt="แผงต่อบอร์ด เลข 1 กล่อง 5 บรรทัด เลข 2 ไอคอนคัดลอก เลข 4 บรรทัด WebSocket ใต้กล่อง" style="max-height:420px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 · ① กล่อง 5 บรรทัด ② บรรทัด WebSocket ใต้กล่อง · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
-</div>
-<div>
-<p><b>ก่อนเริ่ม</b> เปิดโปรแกรม <b>BENTO Scene</b> บนโน้ตบุ๊กค้างไว้</p>
-<ol class="steps">
-<li><span>มองแผง <b>ต่อบอร์ด</b> ทางซ้ายของ Scene ถ้าแถว <b>▸ วิธีต่อบอร์ดใหม่</b> พับอยู่ ให้กดชื่อแถวเพื่อเปิด<br>อ่านบรรทัด <code>BROKER_PORT</code> ในกล่อง 5 บรรทัด ①</span></li>
-<li><span>เลื่อนแผงลงใต้กล่องโค้ด 5 บรรทัด อ่านบรรทัด <b>WebSocket:</b> ②</span></li>
-<li><span>ดูแถบล่างสุดซ้ายของหน้าต่าง ช่อง <b>อุปกรณ์</b> กับ <b>เว็บ</b></span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> พอร์ต WebSocket ลบพอร์ต MQTT ได้ 6200 เสมอ (ในภาพ 6383 → 12583) · ช่อง <b>เว็บ</b> นับเบราว์เซอร์ที่ต่อ กิจกรรม 2 แอปเราจะทำให้เลขนี้เพิ่ม 1</div>
-<div class="tip">เลขพอร์ตของเครื่องคุณไม่ตรงกับในภาพ เป็นเรื่องปกติ ให้ใช้เลขที่เห็นบนจอของตัวเอง</div>
-</div>
-</div>
-
----
-
-## เบราว์เซอร์ต่อได้ 4 ทาง ยิ่งไกล ยิ่งมีคนอ่านได้มาก
-
-<div class="cards anim-in">
-<div class="card" style="background:#546e7a"><b>demo</b>ไม่ต่อเน็ต ค่าปลอม<br><code style="color:#fff;background:rgba(0,0,0,.25)">?mode=demo</code><br><br>ใครอ่านได้: <b style="display:inline">ไม่มี</b><div style="height:8px;width:6%;background:#fff;border-radius:4px;margin-top:8px"></div></div>
-<div class="card" style="background:#00897b"><b>class</b>โบรกเกอร์ห้องเรียน (โหมดเริ่มต้น)<br><code style="color:#fff;background:rgba(0,0,0,.25)">wss://broker.bentoedge.com/mqtt</code><br><br>ใครอ่านได้: <b style="display:inline">เจ้าของบัญชี</b><div style="height:8px;width:18%;background:#fff;border-radius:4px;margin-top:8px"></div></div>
-<div class="card" style="background:#5e35b1"><b>scene</b>Scene บนเครื่องนี้<br><code style="color:#fff;background:rgba(0,0,0,.25)">ws://127.0.0.1:&lt;MQTT+6200&gt;/mqtt</code><br><br>ใครอ่านได้: <b style="display:inline">คนในเครื่องนี้</b><div style="height:8px;width:30%;background:#fff;border-radius:4px;margin-top:8px"></div></div>
-<div class="card" style="background:#ef6c00"><b>bridge</b>สะพานของ Scene ไป broker ภายนอก<br><code style="color:#fff;background:rgba(0,0,0,.25)">bento/&lt;รหัสกลุ่ม&gt;/</code><br><br>ใครอ่านได้: <b style="display:inline">ใครรู้รหัสกลุ่ม</b><div style="height:8px;width:65%;background:#fff;border-radius:4px;margin-top:8px"></div></div>
-</div>
-
-<div class="fig" style="margin-top:.4em"><img src="img/guide/board_emulator_th.svg" alt="Emulator ใน BENTO IDE ต่อ BENTO Scene ผ่าน WebSocket ที่พอร์ต MQTT บวก 6200" style="max-height:170px;background:#fff;border-radius:8px"></div>
-
-<div class="warn">มือถือต่อ broker ของ Scene ตรง ๆ ไม่ได้ (รับเฉพาะเครื่องนี้และบอร์ดที่จับคู่แล้ว) และหน้า https ต่อ <code>ws://</code> ไม่ได้ ต้อง <code>wss://</code></div>
-
-<div class="credit">คู่มือ BENTO Scene ส่วนที่ 2 ติดตั้งและเปิดครั้งแรก · บทที่ 7 ต่อบอร์ด · ภาคผนวก สะพานไปยังโบรกเกอร์ภายนอก</div>
-
----
-
-## ลองเล่น: ป้ายบนหัวแอปบอกความจริงเสมอ
-
-<div class="play">
-<div>
-<div class="duo">
-<figure><img src="img/course/s11-badge-demo.webp" alt="เลข 1 ที่ป้ายใต้ชื่อแอป ทดลอง ข้อมูลปลอม ไม่ได้ต่อบอร์ด"><figcaption>① <code>?mode=demo</code> ป้ายบอกว่าค่าปลอม</figcaption></figure>
-<figure><img src="img/course/s11-badge-scene.webp" alt="เลข 3 ที่ป้าย หลุด กำลังต่อใหม่ และการ์ดค่าที่วัดซึ่งขึ้นว่ายังไม่มีข้อมูล"><figcaption>③ <code>?mode=scene</code> ตอนยังไม่เปิด Scene</figcaption></figure>
-</div>
-<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส ขนาดมือถือ · เลขในภาพตรงกับขั้นทางขวา</div>
-</div>
-<div>
-<p><b>ก่อนเริ่ม</b> ทำขั้น <b>เปิด</b> ของกิจกรรม 1 ให้เสร็จ: <code>python3 -m http.server 8000</code> ต้องรันค้างในโฟลเดอร์ <code>my-app</code></p>
-<ol class="steps">
-<li><span>เปิด Chrome พิมพ์ <code>http://localhost:8000/?mode=demo</code> ในช่องที่อยู่<br>อ่านป้ายใต้ชื่อแอป: <b>ทดลอง · ข้อมูลปลอม ไม่ได้ต่อบอร์ด</b></span></li>
-<li><span>ปิดโปรแกรม Scene<br>ในช่องที่อยู่ของ Chrome เปลี่ยน <code>mode=demo</code> เป็น <code>mode=scene</code> แล้วกดโหลดใหม่</span></li>
-<li><span>ดูป้ายบนหัวแอป และการ์ดค่าที่วัด</span></li>
-<li><span>เปิดโปรแกรม Scene กลับมา<br>กลับไปที่แท็บของแอป แล้วกดโหลดใหม่</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ไม่มี Scene: ป้ายส้ม "หลุด กำลังต่อใหม่..." และการ์ดขึ้น "ยังไม่มีข้อมูล" <b>ไม่ใช่ 0</b> · มี Scene และพอร์ตใน <code>url</code> ของ <code>scene</code> ตรงแล้ว (กิจกรรม 2 ข้อ 1): ป้ายเป็น "ต่อแล้ว"</div>
-<div class="tip">เปิด Scene แล้วป้ายยังเป็น "หลุด กำลังต่อใหม่..." แปลว่าพอร์ตใน <code>url</code> ยังเป็นค่าเดิมของแม่แบบ (<code>app.js</code> บรรทัด 54) ให้แก้ตามกิจกรรม 2 ข้อ 1</div>
-</div>
-</div>
-
----
-
-## JSON จากเน็ต ตรวจก่อนใช้ทุกครั้ง
-
-คาบ 5 เราอ่านโครง JSON ของข้อความแล้ว วันนี้แอปต้องตรวจก่อนใช้ เพราะข้อความมาจากเครือข่าย
-
-<div class="cols">
-<div>
-<ul class="anim-in" style="font-size:.86em">
-<li>ใหญ่เกิน 4096 ไบต์ → <b>ไม่อ่าน</b></li>
-<li>JSON พัง → <b>ข้ามข้อความนั้น</b> แอปไม่ตาย</li>
-<li>คีย์ไม่รู้จัก หรือ <code>lvl</code> นอก 0–2 → <b>ทิ้ง</b></li>
-<li>ขึ้นจอด้วย <code>textContent</code> เสมอ ห้าม <code>innerHTML</code></li>
-</ul>
-<div class="think">ข้อความจากเครือข่ายผิดได้เสมอ: โค้ดของเราเอง หรือสะพานที่ใครรู้รหัสกลุ่มก็ส่งเข้ามาได้</div>
-</div>
-</div>
-
----
-
-## ลองเล่น: เทียบหัวข้อท้ายแอปกับแถวในแผงข้อความ MQTT
-
-<div class="play">
-<div>
-<div class="duo">
-<figure><img src="img/course/s11-topics-footer.webp" alt="เลข 1 ที่บรรทัดท้ายแอป ฟัง elder/dev/eva-07/telemetry และ elder/dev/eva-07/ack สั่งที่ elder/dev/eva-07/cmd"><figcaption>① ท้ายแอป: ฟังอะไร สั่งที่ไหน</figcaption></figure>
-<figure><img src="img/guide/bs_log_row.webp" alt="BENTO Scene เปิดกล่องข้อความหนึ่งแถว เห็นหัวข้อและ JSON"><figcaption>Scene: คลิกแถว เห็นหัวข้อ + JSON</figcaption></figure>
-</div>
-<div class="credit">ภาพจากแม่แบบ Mobile App (เลข 1 ตรงกับขั้นที่ 1) และ BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 3</div>
-</div>
-<div>
-<p><b>ก่อนเริ่ม</b> เปิดแอป <code>?mode=scene</code> ค้างไว้บนโน้ตบุ๊กที่รัน Scene และให้ Eva Kit ส่ง telemetry อยู่ (ตามกิจกรรม 2)</p>
-<ol class="steps">
-<li><span>เลื่อนลงท้ายแอป อ่านบรรทัด <b>ฟัง … สั่งที่ …</b></span></li>
-<li><span>ใน Scene เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน<br>ในแผง <b>ข้อความ MQTT</b> คลิกแถว telemetry ของ Eva Kit</span></li>
-<li><span>เทียบหัวข้อทีละตัวอักษร: คำนำหน้า <code>dev/</code> ชื่อบอร์ด</span></li>
-<li><span>หาคีย์ใน JSON ที่ตรงกับ <code>VALUE_KEY</code></span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ตรงทุกตัวอักษร ค่าจึงขึ้นจอ · ต่างแม้ตัวเดียว แอปเงียบ ไม่มีใครเตือน</div>
-<div class="tip">ไม่เห็นแผง <b>ข้อความ MQTT</b> แปลว่ายังไม่ได้เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน</div>
-</div>
-</div>
-
----
-
-## ค่าเก่าต้องดูออกว่าเก่า: แอปนับความเงียบเอง (ทวนจากคาบ 5 และ 7)
-
-<div class="fig">
-<svg viewBox="0 0 1100 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="ข้อความมาทุก 5 วินาที บอร์ดดับที่วินาทีที่ 22 แอปนับต่อ เมื่อเงียบเกิน 15 วินาที การ์ดเปลี่ยนเป็นค่าเก่า">
-<text x="80" y="40" font-size="17" font-weight="700" fill="#37474f">telemetry ที่แอปได้รับ (บอร์ดส่งทุก 5 วินาที)</text>
-<line x1="80" y1="100" x2="1040" y2="100" stroke="#90a4ae" stroke-width="2"/>
-<g font-size="15" fill="#546e7a" text-anchor="middle"><text x="80" y="122">0</text><text x="320" y="122">10</text><text x="560" y="122">20</text><text x="800" y="122">30</text><text x="1040" y="122">40 วิ</text></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.000;0.004;1"/><circle cx="80" cy="78" r="10" fill="#1e88e5"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.112;0.116;1"/><circle cx="200" cy="78" r="10" fill="#1e88e5"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.225;0.229;1"/><circle cx="320" cy="78" r="10" fill="#1e88e5"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.337;0.341;1"/><circle cx="440" cy="78" r="10" fill="#1e88e5"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.450;0.454;1"/><circle cx="560" cy="78" r="10" fill="#1e88e5"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.495;0.499;1"/><path d="M596 66 l24 24 M620 66 l-24 24" stroke="#c62828" stroke-width="5"/><text x="608" y="56" font-size="16" font-weight="700" fill="#c62828" text-anchor="middle">บอร์ดดับ</text></g>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.455;0.459;1"/><path d="M560 136 v10 H920 v-10" fill="none" stroke="#ef6c00" stroke-width="3"/><text x="740" y="170" font-size="16" font-weight="700" fill="#e65100" text-anchor="middle">STALE_S = 15 วินาที = พลาด 3 รอบ</text></g>
-<rect x="330" y="190" width="440" height="90" rx="14" fill="#0d1117" stroke="#64b5f6" stroke-width="3"/>
-<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.7875;0.79;1"/><rect x="330" y="190" width="440" height="90" rx="14" fill="#0d1117" stroke="#66bb6a" stroke-width="3" stroke-dasharray="9 7"/></g>
-<text x="410" y="250" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">68<animate attributeName="fill" dur="10s" repeatCount="indefinite" values="#ffffff;#ffffff;#607d8b;#607d8b" keyTimes="0;0.7875;0.79;1"/></text>
-<text x="490" y="242" font-size="16" fill="#b0bec5" opacity="0">อัปเดต 1 วินาทีที่แล้ว<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.55;0.555;1"/></text>
-<text x="490" y="242" font-size="16" fill="#b0bec5" opacity="0">อัปเดต 9 วินาทีที่แล้ว<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.55;0.555;0.7875;0.79;1"/></text>
-<text x="490" y="242" font-size="16" font-weight="700" fill="#ef9a9a" opacity="0">ขาดการติดต่อ 15 วินาที (ค่าเก่า)<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.7875;0.79;1"/></text>
-<g><animateMotion dur="10s" repeatCount="indefinite" path="M0 0 H960" keyPoints="0;1;1" keyTimes="0;0.9;1" calcMode="linear"/><line x1="80" y1="56" x2="80" y2="150" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
-</svg>
-</div>
-
-ไม่มีใครแจ้งว่าบอร์ดเงียบ แอปต้องจับเวลาเอง · ยังไม่มีค่าแรก ให้ขึ้น "ยังไม่มีข้อมูล" ห้ามขึ้น 0
-
-<div class="tip">ทวนคาบ 5: ถังน้ำเล็ก เปิดสวิตช์ <b>แผงช่าง</b> กด ×10 แล้วกด <b>หยุดส่งข้อมูล</b> ที่แถว <b>เซนเซอร์หยุดส่ง</b> (เลือก <b>tank</b>) แถว <code>tiny/tank</code> เงียบเกิน 3 รอบ (6 วินาที) คือเงียบจริง ไม่มีป้ายไหนบอก · กด <b>รีเซ็ตระบบ</b> เมื่อเสร็จ · คาบ 7 จอ reTerminal ขึ้น "ข้อมูลขาด" เมื่ออายุของค่าเกิน <code>STALE_MS</code> วันนี้แอปทำแบบเดียวกัน</div>
-
-<div class="credit">ทำงานด้วย <code>drawAge()</code> ในแม่แบบ ทุก 1 วินาที</div>
-
----
-
-## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ
-
-คาบ 5 7 และ 9 เรารู้แล้วว่าคำสั่งที่ไม่มีคำตอบคือคำสั่งที่ยังไม่สำเร็จ วันนี้เพิ่มปุ่มบนมือถือที่ต้องถามยืนยันก่อนส่ง
-
-<div class="cols">
-<div>
-<div class="anim-in" style="font-size:.86em">
-<p><b>① ยืนยันก่อนส่ง</b> คนต้องรู้ว่าสั่งอะไร ไปที่ไหน</p>
-<p><b>② ส่งพร้อม id</b> แล้วรอ <code>ack</code> ที่ id ตรงกัน</p>
-<p><b>③ หมดเวลาแปลว่า "ไม่รู้"</b> ไม่ใช่ "สำเร็จ"</p>
-<p><b>④ กิจกรรมสุดท้ายอยู่ที่ตัวเครื่อง</b> บอร์ดตรวจคำสั่งเองอีกชั้น</p>
-</div>
-</div>
-</div>
-
----
-
-## ลองเล่น: สั่งของจริง ต้องยืนยันก่อน
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s11-confirm-ide.webp" alt="BENTO IDE เลข 1 ที่ปุ่ม Run on Emulator เลข 2 ที่ปุ่มเปิดพัดลมและกล่องยืนยัน เปิด พัดลมจะเริ่มหมุนทันที เลข 3 ที่ปุ่มปิดพัดลมและบรรทัด ตอนนี้ พัดลมปิดอยู่ เลข 4 ที่ปุ่มตกลง"></div>
-<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator (PSoC Edge Eval Kit) หลังคลิกเปิดพัดลม · <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank">aiot-s04-13-confirm-before-acting</a> · เลขในภาพตรงกับขั้นทางขวา</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a> แล้วกด <b>Open in Python</b><br>ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b><br>กด <b>▶ Run on Emulator</b> (เดโมรัน 30 วินาที)</span></li>
-<li><span>คลิก <b>เปิดพัดลม</b> บนจอจำลอง<br>อ่านกล่องยืนยันทางขวา: <b>ยืนยัน เปิด · พัดลมจะเริ่มหมุนทันที</b></span></li>
-<li><span>คลิก <b>ปิดพัดลม</b> กล่องเปลี่ยนเป็น <b>ยืนยัน ปิด</b> แต่บรรทัด <b>ตอนนี้: พัดลมปิดอยู่</b> ยังไม่เปลี่ยน</span></li>
-<li><span>ปุ่ม <b>ตกลง</b> ในกล่องคือจุดเดียวที่สั่งจริง (บน BENTO Emulator ตอนนี้ปุ่มนี้ยังไม่ส่งเหตุการณ์ให้โค้ด บรรทัด ตอนนี้ จึงไม่เปลี่ยน)<br>อ่านในโค้ดบรรทัด 79–86 ว่ากิ่ง <code>mb.id()</code> เปลี่ยนบรรทัดนี้อย่างไร (ตาราง <code>ACTION</code> อยู่บรรทัด 61–62)</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> คลิกปุ่มซ้ายกี่ครั้งก็แค่เปลี่ยนข้อความในกล่อง ยังไม่สั่งอะไร · แม่แบบแอปของเราใช้หน้าต่างยืนยันแบบเดียวกันก่อนส่งรับทราบ</div>
-<div class="tip">เดโมหยุดเองหลัง 30 วินาที ถ้าจอนิ่งแล้วปุ่มไม่ตอบ ให้กด <b>▶ Run on Emulator</b> ใหม่</div>
-</div>
-</div>
-
----
-
-## ของจริงในแอป: คำสั่งเดียว ผลได้สามแบบ
-
-<div class="trio anim-in">
-<figure><img src="img/course/app-wait.webp" alt="ส่งคำสั่งหมายเลข 1 แล้ว รอบอร์ดตอบ ปุ่มกดไม่ได้"><figcaption style="font-size:.76em"><b>รอ</b> "ส่งคำสั่ง #1 แล้ว รอบอร์ดตอบ..." ปุ่มกดซ้ำไม่ได้</figcaption></figure>
-<figure><img src="img/course/app-acked.webp" alt="บอร์ดรับแล้ว คำสั่งหมายเลข 1 405 มิลลิวินาที"><figcaption style="font-size:.76em"><b>ได้ ack</b> "บอร์ดรับแล้ว คำสั่ง #1"</figcaption></figure>
-<figure><img src="img/course/app-noack.webp" alt="ไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ"><figcaption style="font-size:.76em"><b>เงียบ 5 วินาที</b> "ไม่มีคำตอบ … อย่าเชื่อว่าสำเร็จ"</figcaption></figure>
-</div>
-
-<div class="tip">บอร์ดปฏิเสธได้ด้วย <code>"ok":0</code> พร้อมเหตุผล แอปต้องบอกตามนั้น · คำสั่งส่งแบบ <code>retain: false</code> เสมอ ไม่อย่างนั้นใครต่อเข้ามาทีหลังจะได้คำสั่งเก่าซ้ำ</div>
-
-<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส · ภาพทั้งสามจากโหมดทดลอง ภาพขวาปิดคำตอบของบอร์ดทดลองไว้ แทนการปิด Eva Kit</div>
-
----
-
-## สั่งอะไรได้จากมือถือ: ระบบจริงเขาขีดเส้นไว้แล้ว
-
-<div class="duo" style="grid-template-columns:1fr">
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน" style="max-height:180px;object-fit:contain"><figcaption><b>สั่งได้</b> รับทราบเตือน (มีคนไปดูแล้ว ไม่ใช่ปิดเหตุ) ปุ่มบนจอนี้คือ <code>ack()</code> บรรทัด 675</figcaption></figure>
-<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม หัวจอเขียนว่ารีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="max-height:180px;object-fit:contain"><figcaption><b>ห้ามสั่งจากจอนี้</b> รีเซ็ตสัญญาณไฟไหม้ (หัวจอ และคอมเมนต์บรรทัด 21) · กติกาคอร์ส: แอปสั่งได้แค่รับทราบ ไม่สั่งเดินเครื่อง หยุดฉุกเฉิน หรือปลดล็อกประตู</figcaption></figure>
-</div>
-
-<div class="warn">หยุดฉุกเฉินและอินเตอร์ล็อกอยู่ที่ตัวเครื่องเสมอ · ดูหัวจอซ้าย: "รีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น"</div>
-
-<div class="try"><b>อ่านเอง ใน Emulator</b> · <code>hmi-security-scene-basic</code> บรรทัด 162 (ป้ายหัวจอ) · <code>hmi-home-ui-scene-mid</code> บรรทัด 550 <code>CONFIRM_MS = 60000</code> คำสั่งเสียงรอยืนยัน · <code>hmi-home-ui-scene-pro</code> เป็นของ Dev Kit อ่านใน Emulator เท่านั้น</div>
-
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> · <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank">hmi-security-scene-basic</a></div>
-
----
-
-<!-- _class: sec -->
-
-<div class="when">0:50 – 2:20 · ลงมือ กิจกรรม 1 → 4 (พักหลังกิจกรรม 2)</div>
-
-# กิจกรรมของวันนี้
-
-<div class="lead">ทำคนเดียวได้ทุกกิจกรรม กิจกรรมที่ผ่านคือระดับของวันนี้ (0–5)</div>
-
-<div class="flow"><b>กิจกรรม 1<br>โหมดทดลอง</b><i>→</i><b>กิจกรรม 2<br>ค่าจริง</b><i>→</i><b>กิจกรรม 3<br>คำสั่ง 1 คำสั่ง</b><i>→</i><b>กิจกรรม 4<br>ที่ผู้จัดการอยากได้</b><i>→</i><b>งานรวม<br>มือถือจริง</b></div>
-
-<div class="budget"><span>แม่แบบ <b>sessions/s12-mobile-app/app-template/</b></span><span>เปิดผ่าน <b>http://localhost:8000</b></span><span>Scene: พอร์ต MQTT <b>+ 6200</b> ที่ <b>/mqtt</b></span></div>
-
-<div class="chal"><b>ท้าทาย:</b> แอปของใครตอบคำถามของผู้จัดการได้ในแวบเดียว โดยไม่ต้องเลื่อนจอ?</div>
 
 ---
 
@@ -552,21 +282,22 @@ Embedded Systems Integration · คาบ 12 / 15
 <figure><img src="img/course/s11-act1-demo.webp" alt="เลข 1 ที่ป้ายทดลองและแถบโหมดทดลอง เลข 4 ที่ชื่อแอปและชื่อค่าพร้อมหน่วย"><figcaption>หัวแอป: ① ป้ายโหมดทดลอง ④ ชื่อ หน่วย</figcaption></figure>
 <figure><img src="img/course/s11-act1-footer.webp" alt="เลข 4 ที่บรรทัดหัวข้อท้ายแอป"><figcaption>④ ท้ายแอป: หัวข้อของตัวเอง</figcaption></figure>
 </div>
-<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส ขนาดมือถือ · เลขในภาพตรงกับขั้นทางขวา (ขั้น 2–3 ไม่มีในภาพ)</div>
+<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส ขนาดมือถือ เลขในภาพตรงกับขั้นทางขวา (ขั้น 2–3 ไม่มีในภาพ)</div>
 </div>
 <div>
-<p><b>เปิด</b> ถ้ายังมี <code>my-app</code> กับ <code>http.server</code> จากคาบ 11 ใช้ต่อได้ ไม่งั้น ก. คัดลอก <code>app-template</code> เปลี่ยนชื่อสำเนาเป็น <code>my-app</code> ข. เปิด Terminal (Windows: Command Prompt) ในโฟลเดอร์นั้น ค. รัน <code>python3 -m http.server 8000</code> ค้างไว้</p>
-<ol class="steps">
-<li><span>เปิด Chrome พิมพ์ <code>http://localhost:8000/?mode=demo</code> ในช่องที่อยู่</span></li>
-<li><span>กด F12 (Mac: ⌘+⌥+I)<br>กดปุ่มรูปมือถือ (<b>Toggle device toolbar</b>) แล้วเลือกขนาดมือถือ</span></li>
-<li><span>เปิดไฟล์ <code>app.js</code> ใน <code>my-app</code> ด้วยโปรแกรมแก้ไขข้อความ<br>แก้ <code>CONFIG</code> ให้ตรงไฟล์ Eva Kit ของคาบ 11: <code>TITLE</code> <code>PREFIX</code> <code>DEVICE</code> <code>VALUE_KEY</code> <code>VALUE_TH</code> <code>UNIT</code><br>เลือก <code>THEME</code> <code>VISUAL</code> แล้วบันทึกไฟล์</span></li>
-<li><span>กดโหลดหน้าใหม่ ดูชื่อ หน่วย และบรรทัดท้ายหน้า</span></li>
+<p style="font-size:.74em"><b>เปิด</b> ถ้ายังมี <code>my-app</code> กับ <code>http.server</code> จากคาบ 11 ใช้ต่อได้ ไม่งั้น ก. คัดลอก <code>app-template</code> เปลี่ยนชื่อสำเนาเป็น <code>my-app</code> ข. เปิด Terminal (Windows: Command Prompt) ในโฟลเดอร์นั้น ค. รัน <code>python3 -m http.server 8000</code> ค้างไว้</p>
+<div class="think" style="margin-top:0"><b>ทาย</b> ก่อนเปิด แอปที่ยังไม่ต่อบอร์ดเลยจะโชว์ตัวเลขไหม ถ้าโชว์ จะบอกเราอย่างไรว่าเป็นเลขปลอม</div>
+<ol class="steps" style="font-size:.74em">
+<li><span><b>รัน</b> เปิด Chrome พิมพ์ <code>http://localhost:8000/?mode=demo</code> ในช่องที่อยู่</span></li>
+<li><span><b>อ่าน</b> กด F12 (Mac: ⌘+⌥+I)<br>กดปุ่มรูปมือถือ (<b>Toggle device toolbar</b>) แล้วเลือกขนาดมือถือ</span></li>
+<li><span><b>แก้</b> เปิดไฟล์ <code>app.js</code> ใน <code>my-app</code> ด้วยโปรแกรมแก้ไขข้อความ<br>แก้ <code>CONFIG</code> ให้ตรงไฟล์ Eva Kit ของคาบ 11: <code>TITLE</code> <code>PREFIX</code> <code>DEVICE</code> <code>VALUE_KEY</code> <code>VALUE_TH</code> <code>UNIT</code><br>เลือก <code>THEME</code> <code>VISUAL</code> แล้วบันทึกไฟล์</span></li>
+<li><span><b>ดูผล</b> กดโหลดหน้าใหม่ ดูชื่อ หน่วย และบรรทัดท้ายหน้า</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ชื่อและหน่วยของหน้างานตัวเอง ป้าย "โหมดทดลอง" และบรรทัดท้ายหน้าตรงกับตารางใน dt-4 · <b>ไม่มีบอร์ด</b> ทำได้เลย กิจกรรมนี้ไม่ใช้บอร์ด</div>
+<div class="see"><b>ควรเห็น</b> ชื่อและหน่วยของหน้างานตัวเอง ป้าย "โหมดทดลอง" และบรรทัดท้ายหน้าตรงกับตารางใน dt-4 <b>ไม่มีบอร์ด</b> ทำได้เลย กิจกรรมนี้ไม่ใช้บอร์ด</div>
 </div>
 </div>
 
-<div class="tip">① หน้าว่าง แปลว่าเปิดด้วย <code>file://</code> ② แก้แล้วไม่เปลี่ยน กด Shift+โหลดใหม่ (เบราว์เซอร์เก็บไฟล์เก่า) ③ ดู F12 › Console ④ Windows ใช้ <code>py -m http.server 8000</code></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① หน้าว่าง แปลว่าเปิดด้วย <code>file://</code> ② แก้แล้วไม่เปลี่ยน กด Shift+โหลดใหม่ (เบราว์เซอร์เก็บไฟล์เก่า) ③ ดู F12 › Console ④ Windows ใช้ <code>py -m http.server 8000</code></div>
 
 ---
 
@@ -598,14 +329,291 @@ const CONFIG = {
 <div class="shot"><img src="img/course/app-template-demo.webp" alt="หัวแอปและการ์ดค่าที่วัด" style="max-height:240px"></div>
 <div class="anim-in" style="font-size:.74em">
 <p>① <code>TITLE</code> → หัวแอป</p>
-<p>② <code>DEVICE</code> · <code>PREFIX</code> → บรรทัดใต้หัว และหัวข้อท้ายหน้า</p>
+<p>② <code>DEVICE</code> และ <code>PREFIX</code> → บรรทัดใต้หัว และหัวข้อท้ายหน้า</p>
 <p>③ ถ้า <code>VALUE_KEY</code> สะกดต่างจากฝั่ง Eva Kit การ์ดจะว่างตลอด</p>
 <p>④ <code>CLASS_USER</code> → ชื่อผู้ใช้โบรกเกอร์ห้องเรียน</p>
 </div>
 </div>
 </div>
 
-<div class="tip">ทับค่าทางที่อยู่ได้ <code>?mode=scene&amp;device=eva-07&amp;prefix=elder/</code> · แอปตรวจรูปแบบก่อนใช้เสมอ (ชื่อบอร์ดไม่เกิน 23 ตัว · คำนำหน้าพิมพ์เล็กมี <code>/</code>)</div>
+<div class="tip">ทับค่าทางที่อยู่ได้ <code>?mode=scene&amp;device=eva-07&amp;prefix=elder/</code> แอปตรวจรูปแบบก่อนใช้เสมอ (ชื่อบอร์ดไม่เกิน 23 ตัว คำนำหน้าพิมพ์เล็กมี <code>/</code>)</div>
+
+---
+
+## จอแย่ vs จอดี: JSON ดิบ กับการ์ดที่บอกอายุของค่า
+
+<div class="duo">
+<figure><img src="img/steps/s12/s12-pvg-poor.webp" alt="แอป app-template ส่วนหน้างานขึ้น JSON ดิบ วงจุดที่อ่านยาก" style="height:230px"><figcaption><b>ก่อน</b> ส่วน <b>หน้างาน</b> ของแอปที่ใส่ <code>SCENE_TOPICS</code> ขึ้นชื่อหัวข้อตามด้วย JSON ทั้งก้อน ผู้จัดการต้องอ่านวงเล็บและชื่อคีย์เอง และไม่รู้ว่าข้อความนี้เก่าแค่ไหน</figcaption></figure>
+<figure><img src="img/steps/s12/s12-pvg-good.webp" alt="การ์ดผู้จัดการของ app-template คู่กับจอ hmi-elder-care-scene-basic วงจุดที่อ่านง่าย" style="height:230px"><figcaption><b>หลัง</b> การ์ดผู้จัดการของ <code>app-template</code> มีชื่อค่า หน่วย ระดับ และบรรทัด "อัปเดต n วินาทีที่แล้ว" วางคู่กับจอ <code>hmi-elder-care-scene-basic</code> ที่คนหน้างานใช้</figcaption></figure>
+</div>
+
+<div style="font-size:.72em;line-height:1.35;margin:.3em 0">
+<p>การ์ดที่ดีตอบ 3 อย่างในแวบเดียว: ค่าเท่าไร ปกติไหม และค่านี้สดแค่ไหน ข้อความดิบเหมาะกับช่างที่ไล่หาสาเหตุ ไม่ใช่กับผู้จัดการ</p>
+<p>ลองเองตอนนี้: แอปจากกิจกรรม 1 ยังเปิดอยู่ ดูการ์ดค่าที่วัดแล้วหาบรรทัด "อัปเดต"</p>
+</div>
+
+<div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b><br>ลูกค้าจ่ายเพื่อ: ผู้จัดการเปิดดูจากที่ไหนก็ได้ และเชื่อตัวเลขที่เห็น</div>
+
+<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส และ BENTO Emulator</div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">0:35 – 1:05 โค้ชสาธิต + ลองเล่น</div>
+
+# ปูพื้นก่อนลงมือ: หกภาพจากฝั่งแอป
+
+<div class="anim-in">
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.6em;line-height:1.28;color:#fff">
+<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<tbody>
+<tr><td><b>1 แอปคือผู้รับอีกคน ต่อได้ 4 ทาง</b></td><td>ชี้ภาพ Eva Kit → broker → แอป ทวนว่าคาบ 11 แอปบนโน้ตบุ๊กส่งค่า Eva Kit ต่อให้ reTerminal ถามห้องว่า "ทำไมเบราว์เซอร์ต่อ broker ตรง ๆ ไม่ได้"</td><td>ดูการ์ด 4 ทางต่อ แล้วบอกเพื่อนว่าทางไหนมีคนอ่านค่าได้มากที่สุด</td><td>รู้ว่าแอปต่อทาง WebSocket และแต่ละทางใครอ่านได้บ้าง</td></tr>
+<tr><td><b>2 พอร์ต WebSocket และป้ายหัวแอป</b></td><td>เปิดแผง ต่อบอร์ด ของ Scene ชี้บรรทัด WebSocket</td><td>อ่าน <code>BROKER_PORT</code> กับบรรทัด WebSocket แล้วปิด Scene ลอง <code>?mode=scene</code> ดูป้ายบนหัวแอป</td><td>หาพอร์ตได้เอง และดูป้ายแล้วรู้ว่าเลขบนจอเป็นค่าปลอม ค่าจริง หรือยังต่อไม่ได้</td></tr>
+<tr><td><b>3 JSON ตรวจก่อนใช้</b></td><td>ชี้สี่ข้อบนจอ ถามห้องว่า "JSON พังมา แอปควรตายไหม"</td><td>อ่านบรรทัด ฟัง … สั่งที่ … ท้ายแอป แล้วเทียบกับแถวในแผงข้อความ MQTT ของ Scene</td><td>ตรวจข้อความจากเน็ตก่อนใช้ และไล่หาเองได้ว่าทำไมค่าไม่ขึ้นจอ</td></tr>
+<tr><td><b>4 ค่าเก่าต้องดูออก (ทวนคาบ 5)</b></td><td>ชี้ภาพ ถามห้องว่า "บอร์ดเงียบไป ใครบอกแอป"</td><td>ใน Scene เลือก ถังน้ำเล็ก กด หยุดส่งข้อมูล ดูแถว <code>tiny/tank</code> เงียบเกิน 6 วินาที แล้วกด รีเซ็ตระบบ</td><td>จอไม่โชว์เลขค้างโดยไม่บอก และไม่โชว์ 0 ตอนยังไม่มีข้อมูล</td></tr>
+<tr><td><b>5 คำสั่งต้องมีคำยืนยัน (ต่อจากคาบ 5 และ 7)</b></td><td>ชี้สามผลของคำสั่ง (รอ ได้ ack เงียบ) ถามห้องว่า "เงียบ 5 วินาที แปลว่าสำเร็จไหม"</td><td>เปิด <code>aiot-s04-13-confirm-before-acting</code> คลิก เปิดพัดลม กับ ปิดพัดลม ดูกล่องยืนยันก่อนกด ตกลง</td><td>ทำปุ่มสั่งงานที่ให้ยืนยันก่อน และไม่เชื่อว่าสำเร็จจนกว่าบอร์ดตอบ</td></tr>
+<tr><td><b>6 ของจริงในแอป และสั่งอะไรได้</b></td><td>ชี้สามภาพของแอป ถามห้องว่า "ปุ่มไหนที่ห้ามมีบนมือถือ"</td><td>อ่านหัวจอ <code>hmi-security-scene-basic</code> ว่ารีเซ็ตไฟไหม้ทำที่ไหน</td><td>เลือกคำสั่งที่ปลอดภัยพอให้สั่งจากมือถือ</td></tr>
+</tbody></table>
+<p style="font-size:.8em;margin-top:.4em">รวมราว 25 นาที วิดีโอ 3 คลิปอยู่ในหน้าการบ้าน</p>
+</div>
+
+---
+
+## แอปก็เป็นแค่ผู้รับอีกคนของ broker เดียวกัน
+
+<div class="fig">
+<svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:235px" role="img" aria-label="Eva Kit ส่ง telemetry ไป broker ของ Scene ซึ่งถ่ายสำเนาให้แอปทาง WebSocket แอปส่งสำเนาต่อให้ reTerminal ทาง TCP แอปส่งคำสั่งรับทราบพร้อม id กลับไปที่ Eva Kit แล้วรอ ack ที่ id ตรงกัน">
+<defs>
+<g id="s11-et"><rect x="-22" y="-15" width="44" height="30" rx="4" fill="#fff" stroke="#1e88e5" stroke-width="3"/><path d="M-22 -15 L0 3 L22 -15" fill="none" stroke="#1e88e5" stroke-width="3"/></g>
+<g id="s11-ec"><rect x="-22" y="-15" width="44" height="30" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-22 -15 L0 3 L22 -15" fill="none" stroke="#ef6c00" stroke-width="3"/></g>
+<g id="s11-ea"><rect x="-22" y="-15" width="44" height="30" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="3"/><path d="M-22 -15 L0 3 L22 -15" fill="none" stroke="#2e7d32" stroke-width="3"/></g>
+</defs>
+<g fill="none" stroke="#b0bec5" stroke-width="3" stroke-dasharray="7 6"><path d="M222 205 H438"/><path d="M662 175 L868 135"/><path d="M662 250 L868 330"/></g>
+<g font-size="15" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round" text-anchor="middle">
+<text x="330" y="180" fill="#546e7a">TCP พอร์ต MQTT</text>
+<text x="752" y="138" fill="#5e35b1">WebSocket +6200 /mqtt</text>
+<text x="752" y="318" fill="#546e7a">TCP พอร์ต MQTT</text>
+<text x="752" y="342" font-size="13" fill="#e65100">สำเนาที่แอปส่งต่อ in/eva</text>
+</g>
+<rect x="20" y="130" width="200" height="150" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
+<rect x="34" y="150" width="96" height="56" rx="6" fill="#0d1117"/>
+<text x="82" y="184" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">62 %<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.03;0.035;0.995;1"/></text>
+<text x="82" y="184" font-size="15" font-weight="700" fill="#ef5350" text-anchor="middle" opacity="0">อันตราย<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.03;0.035;0.56;0.565;1"/></text>
+<text x="82" y="184" font-size="13" font-weight="700" fill="#66bb6a" text-anchor="middle" opacity="0">รับทราบแล้ว<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.56;0.565;0.995;1"/></text>
+<text x="176" y="176" font-size="21" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
+<text x="176" y="200" font-size="15" fill="#37474f" text-anchor="middle">eva-07</text>
+<text x="120" y="262" font-size="14" fill="#37474f" text-anchor="middle">ส่งค่าทุก 5 วินาที</text>
+<rect x="440" y="120" width="220" height="160" rx="18" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;0;0;1;0;0;1;0;0" keyTimes="0;0.115;0.125;0.14;0.455;0.465;0.48;0.69;0.70;0.715;1"/><rect x="433" y="113" width="234" height="174" rx="22" fill="none" stroke="#7e57c2" stroke-width="8"/></g>
+<g text-anchor="middle"><text x="550" y="164" font-size="21" font-weight="700" fill="#4527a0">BENTO Scene</text><text x="550" y="190" font-size="15" fill="#37474f">broker บนโน้ตบุ๊ก</text><text x="550" y="222" font-size="14" font-family="monospace" fill="#37474f">MQTT เช่น 32601</text><text x="550" y="248" font-size="14" font-family="monospace" fill="#5e35b1">WebSocket เช่น 38801</text></g>
+<rect x="870" y="20" width="170" height="232" rx="24" fill="#0b1220" stroke="#546e7a" stroke-width="4"/>
+<text x="955" y="52" font-size="14" font-weight="700" fill="#90caf9" text-anchor="middle">แอปผู้จัดการ</text>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.24;0.245;0.995;1"/><rect x="886" y="64" width="138" height="86" rx="10" fill="none" stroke="#ef5350" stroke-width="3"/></g>
+<text x="955" y="112" font-size="38" font-weight="700" fill="#cfd8dc" text-anchor="middle">--<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.24;0.245;0.995;1"/></text>
+<text x="955" y="112" font-size="38" font-weight="700" fill="#fff" text-anchor="middle" opacity="0">92<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.24;0.245;0.995;1"/></text>
+<text x="955" y="140" font-size="14" fill="#90a4ae" text-anchor="middle">ยังไม่มีข้อมูล<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.24;0.245;0.995;1"/></text>
+<text x="955" y="140" font-size="16" font-weight="700" fill="#ef5350" text-anchor="middle" opacity="0">อันตราย<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.24;0.245;0.995;1"/></text>
+<rect x="888" y="160" width="134" height="30" rx="8" fill="#64b5f6"/>
+<text x="955" y="181" font-size="14" font-weight="700" fill="#0d1117" text-anchor="middle">รับทราบเตือน</text>
+<text x="955" y="220" font-size="13" fill="#ffb74d" text-anchor="middle" opacity="0">รอบอร์ดตอบ...<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.38;0.385;0.80;0.805;1"/></text>
+<text x="955" y="220" font-size="13" font-weight="700" fill="#66bb6a" text-anchor="middle" opacity="0">บอร์ดรับแล้ว #7<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.80;0.805;0.995;1"/></text>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.30;0.305;0.375;0.38;1"/><rect x="880" y="118" width="150" height="92" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="2"/><text x="955" y="146" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">ส่ง รับทราบเตือน?</text><text x="955" y="168" font-size="13" fill="#455a64" text-anchor="middle">ไป eva-07 id 7</text><text x="955" y="196" font-size="15" font-weight="700" fill="#1565c0" text-anchor="middle">ตกลง</text></g>
+<text x="955" y="276" font-size="15" font-weight="700" fill="#37474f" text-anchor="middle">Mobile App</text>
+<rect x="870" y="290" width="170" height="80" rx="14" fill="#e0f2f1" stroke="#00897b" stroke-width="4"/>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.35;0.355;0.47;0.475;1"/><rect x="870" y="290" width="170" height="80" rx="14" fill="#c8e6c9" stroke="#2e7d32" stroke-width="4"/></g>
+<text x="955" y="324" font-size="19" font-weight="700" fill="#00695c" text-anchor="middle">reTerminal</text>
+<text x="955" y="350" font-size="14" fill="#37474f" text-anchor="middle">จอหน้างาน</text>
+<g opacity="0"><use href="#s11-et"/><text y="-22" font-size="13" font-family="monospace" fill="#1565c0" text-anchor="middle">{"level":92,"lvl":2}</text><animateMotion dur="12s" repeatCount="indefinite" path="M222 190 H438" keyPoints="0;0;1;1" keyTimes="0;0.03;0.12;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.12;0.125;1"/></g>
+<g opacity="0"><use href="#s11-et"/><animateMotion dur="12s" repeatCount="indefinite" path="M662 170 L868 128" keyPoints="0;0;1;1" keyTimes="0;0.14;0.24;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.135;0.14;0.24;0.245;1"/></g>
+<g opacity="0"><use href="#s11-et"/><animateMotion dur="12s" repeatCount="indefinite" path="M662 250 L868 330" keyPoints="0;0;1;1" keyTimes="0;0.25;0.35;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.245;0.25;0.35;0.355;1"/></g>
+<g opacity="0"><use href="#s11-ec"/><text y="-22" font-size="13" font-family="monospace" fill="#e65100" text-anchor="middle">{"cmd":"ack","id":7}</text><animateMotion dur="12s" repeatCount="indefinite" path="M868 150 L662 192" keyPoints="0;0;1;1" keyTimes="0;0.38;0.46;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.375;0.38;0.46;0.465;1"/></g>
+<g opacity="0"><use href="#s11-ec"/><animateMotion dur="12s" repeatCount="indefinite" path="M438 205 H222" keyPoints="0;0;1;1" keyTimes="0;0.48;0.56;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.475;0.48;0.56;0.565;1"/></g>
+<g opacity="0"><use href="#s11-ea"/><text y="26" font-size="13" font-family="monospace" fill="#2e7d32" text-anchor="middle">{"id":7,"ok":1}</text><animateMotion dur="12s" repeatCount="indefinite" path="M222 226 H438" keyPoints="0;0;1;1" keyTimes="0;0.62;0.70;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.615;0.62;0.70;0.705;1"/></g>
+<g opacity="0"><use href="#s11-ea"/><animateMotion dur="12s" repeatCount="indefinite" path="M662 210 L868 170" keyPoints="0;0;1;1" keyTimes="0;0.72;0.80;1" calcMode="linear"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.715;0.72;0.80;0.805;1"/></g>
+<g font-size="15" fill="#37474f" font-family="monospace"><use href="#s11-et" x="40" y="408"/><text x="72" y="413">…/dev/eva-07/telemetry</text><use href="#s11-ec" x="400" y="408"/><text x="432" y="413">…/cmd</text><use href="#s11-ea" x="560" y="408"/><text x="592" y="413">…/ack (id ต้องตรงกับคำสั่ง)</text></g>
+</svg>
+</div>
+
+<p style="font-size:.7em;margin:.1em 0">บอร์ดคุยกับ broker ทาง TCP แต่เบราว์เซอร์คุยได้แค่ WebSocket จึงต่อที่พอร์ต MQTT บวก 6200 ทาง <code>/mqtt</code> reTerminal ฟังหัวข้อของ Eva Kit ตรง ๆ ไม่ได้ แอปบนโน้ตบุ๊ก Scene จึงส่งสำเนาให้ที่ <code>dev/ret-07/in/eva</code></p>
+
+<h3 style="font-size:.8em">ต่อได้ 4 ทาง ยิ่งไกล ยิ่งมีคนอ่านได้มาก</h3>
+
+<div class="cards anim-in" style="font-size:.78em">
+<div class="card" style="background:#546e7a;padding:6px 10px"><b>demo</b>ไม่ต่อเน็ต ค่าปลอม <code style="color:#fff;background:rgba(0,0,0,.25)">?mode=demo</code><br>ใครอ่านได้: <b style="display:inline">ไม่มี</b><div style="height:7px;width:6%;background:#fff;border-radius:4px;margin-top:5px"></div></div>
+<div class="card" style="background:#00897b;padding:6px 10px"><b>class</b>โบรกเกอร์ห้องเรียน (โหมดเริ่มต้น) <code style="color:#fff;background:rgba(0,0,0,.25)">wss://broker.bentoedge.com/mqtt</code><br>ใครอ่านได้: <b style="display:inline">เจ้าของบัญชี</b><div style="height:7px;width:18%;background:#fff;border-radius:4px;margin-top:5px"></div></div>
+<div class="card" style="background:#5e35b1;padding:6px 10px"><b>scene</b>Scene บนเครื่องนี้ <code style="color:#fff;background:rgba(0,0,0,.25)">ws://127.0.0.1:&lt;MQTT+6200&gt;/mqtt</code><br>ใครอ่านได้: <b style="display:inline">คนในเครื่องนี้</b><div style="height:7px;width:30%;background:#fff;border-radius:4px;margin-top:5px"></div></div>
+<div class="card" style="background:#ef6c00;padding:6px 10px"><b>bridge</b>สะพานของ Scene ไป broker ภายนอก <code style="color:#fff;background:rgba(0,0,0,.25)">bento/&lt;รหัสกลุ่ม&gt;/</code><br>ใครอ่านได้: <b style="display:inline">ใครรู้รหัสกลุ่ม</b><div style="height:7px;width:65%;background:#fff;border-radius:4px;margin-top:5px"></div></div>
+</div>
+
+<div class="warn">มือถือต่อ broker ของ Scene ตรง ๆ ไม่ได้ (รับเฉพาะเครื่องนี้และบอร์ดที่จับคู่แล้ว) และหน้า https ต่อ <code>ws://</code> ไม่ได้ ต้อง <code>wss://</code></div>
+
+<div class="credit">หัวข้อตามสัญญาคาบ 11 ทางต่อตามคู่มือ BENTO Scene บทที่ 7 ต่อบอร์ด และภาคผนวก สะพานไปยังโบรกเกอร์ภายนอก</div>
+
+---
+
+## ลองเล่น: อ่านพอร์ต WebSocket แล้วดูป้ายบนหัวแอป
+
+<div class="play" style="grid-template-columns:1.1fr 1fr">
+<div>
+<div class="trio" style="gap:8px">
+<figure><img src="img/course/s12-ws-line.webp" alt="แผงต่อบอร์ด เลข 1 กล่อง 5 บรรทัด เลข 2 ไอคอนคัดลอก เลข 3 ข้อความแนะนำ เลข 4 บรรทัด WebSocket เลข 5 หน้าเว็บที่ใช้ WebSocket ได้" style="max-height:340px"><figcaption>ภาพซ้าย: ① กล่อง 5 บรรทัด ④ บรรทัด WebSocket</figcaption></figure>
+<figure><img src="img/course/s11-badge-demo.webp" alt="เลข 1 ที่ป้ายใต้ชื่อแอป ทดลอง ข้อมูลปลอม ไม่ได้ต่อบอร์ด" style="max-height:340px"><figcaption>ภาพกลาง: ① <code>?mode=demo</code></figcaption></figure>
+<figure><img src="img/course/s11-badge-scene.webp" alt="เลข 3 ที่ป้าย หลุด กำลังต่อใหม่ และการ์ดค่าที่วัดซึ่งขึ้นว่ายังไม่มีข้อมูล" style="max-height:340px"><figcaption>ภาพขวา: ③ <code>?mode=scene</code> ตอนปิด Scene</figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Scene และแม่แบบ Mobile App ของคอร์ส พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
+</div>
+<div>
+<div class="think" style="margin-top:0"><b>ทาย</b> ถ้าปิด Scene แล้วเปิดแอปโหมด scene การ์ดจะขึ้น 0 หรือขึ้นอะไร</div>
+<ol class="steps" style="font-size:.74em">
+<li><span>ใน Scene แผง <b>ต่อบอร์ด</b> ถ้าแถว <b>▸ วิธีต่อบอร์ดใหม่</b> พับอยู่ กดชื่อแถวเพื่อเปิด<br>อ่าน <code>BROKER_PORT</code> ในกล่อง (ภาพซ้าย ①) และบรรทัด <b>WebSocket:</b> (ภาพซ้าย ④) จดไว้</span></li>
+<li><span>ดูแถบล่างสุดซ้ายของ Scene ช่อง <b>อุปกรณ์</b> กับ <b>เว็บ</b></span></li>
+<li><span>ใน Chrome เปิด <code>http://localhost:8000/?mode=demo</code> อ่านป้ายใต้ชื่อแอป (ภาพกลาง ①)</span></li>
+<li><span>ปิด Scene เปลี่ยน <code>mode=demo</code> เป็น <code>mode=scene</code> แล้วโหลดใหม่ ดูป้ายและการ์ด (ภาพขวา ③)<br>เปิด Scene กลับมา แล้วโหลดแอปใหม่</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> พอร์ต WebSocket ลบพอร์ต MQTT ได้ 6200 เสมอ (ในภาพ 6383 → 12583) ไม่มี Scene: ป้ายส้ม "หลุด กำลังต่อใหม่..." และการ์ดขึ้น "ยังไม่มีข้อมูล" <b>ไม่ใช่ 0</b></div>
+</div>
+</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เปิด Scene แล้วป้ายยังเป็น "หลุด กำลังต่อใหม่..." แปลว่าพอร์ตใน <code>url</code> ยังเป็นค่าเดิมของแม่แบบ (<code>app.js</code> บรรทัด 54) แก้ในกิจกรรม 2 ขั้น 1 เลขพอร์ตของเครื่องเราไม่ตรงกับในภาพเป็นเรื่องปกติ</div>
+
+---
+
+## JSON จากเน็ต ตรวจก่อนใช้ทุกครั้ง
+
+<div class="play">
+<div>
+<p style="font-size:.74em;margin-top:0">คาบ 5 เราอ่านโครง JSON ของข้อความแล้ว วันนี้แอปต้องตรวจก่อนใช้ เพราะข้อความมาจากเครือข่าย</p>
+<ul class="anim-in" style="font-size:.78em">
+<li>ใหญ่เกิน 4096 ไบต์ → <b>ไม่อ่าน</b></li>
+<li>JSON พัง → <b>ข้ามข้อความนั้น</b> แอปไม่ตาย</li>
+<li>คีย์ไม่รู้จัก หรือ <code>lvl</code> นอก 0–2 → <b>ทิ้ง</b></li>
+<li>ขึ้นจอด้วย <code>textContent</code> เสมอ ห้าม <code>innerHTML</code></li>
+</ul>
+<div class="think">ข้อความจากเครือข่ายผิดได้เสมอ: โค้ดของเราเอง หรือสะพานที่ใครรู้รหัสกลุ่มก็ส่งเข้ามาได้</div>
+<div class="tip"><b>จอบอร์ดก็ทำแบบเดียวกัน</b> <code>s11_eva_field_node.py</code> แกะคำสั่งด้วย <code>json.loads</code> ใน <code>try</code> ข้อความที่ไม่ใช่ JSON ไม่ทำอะไร และ <code>handle()</code> รับเกณฑ์ใหม่เฉพาะ 10–90 ก่อนแตะจอ</div>
+</div>
+<div>
+<div class="duo">
+<figure><img src="img/course/s11-topics-footer.webp" alt="เลข 1 ที่บรรทัดท้ายแอป ฟัง elder/dev/eva-07/telemetry และ elder/dev/eva-07/ack สั่งที่ elder/dev/eva-07/cmd" style="max-height:170px"><figcaption>① ท้ายแอป: ฟังอะไร สั่งที่ไหน</figcaption></figure>
+<figure><img src="img/guide/bs_log_row.webp" alt="BENTO Scene เปิดกล่องข้อความหนึ่งแถว เห็นหัวข้อและ JSON" style="max-height:170px"><figcaption>Scene: คลิกแถว เห็นหัวข้อ + JSON</figcaption></figure>
+</div>
+<ol class="steps" style="font-size:.72em">
+<li><span>เลื่อนลงท้ายแอป อ่านบรรทัด <b>ฟัง … สั่งที่ …</b> ①</span></li>
+<li><span>ใน Scene เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน ในแผง <b>ข้อความ MQTT</b> คลิกแถวหนึ่ง</span></li>
+<li><span>เทียบโครงหัวข้อ: คำนำหน้า <code>dev/</code> ชื่อบอร์ด แล้วหาคีย์ที่ตรงกับ <code>VALUE_KEY</code></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ในกิจกรรม 2 หัวข้อของ Eva Kit ตรงกับท้ายแอปทุกตัวอักษร ค่าจึงขึ้นจอ ต่างแม้ตัวเดียว แอปเงียบ ไม่มีใครเตือน</div>
+</div>
+</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่เห็นแผง <b>ข้อความ MQTT</b> แปลว่ายังไม่ได้เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน</div>
+
+<div class="credit">ภาพจากแม่แบบ Mobile App และ BENTO Scene คู่มือ BENTO Scene พื้นฐานที่ 3</div>
+
+---
+
+## ค่าเก่าต้องดูออกว่าเก่า: แอปนับความเงียบเอง
+
+<div class="fig">
+<svg viewBox="0 0 1100 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="ข้อความมาทุก 5 วินาที บอร์ดดับที่วินาทีที่ 22 แอปนับต่อ เมื่อเงียบเกิน 15 วินาที การ์ดเปลี่ยนเป็นค่าเก่า">
+<text x="80" y="40" font-size="17" font-weight="700" fill="#37474f">telemetry ที่แอปได้รับ (บอร์ดส่งทุก 5 วินาที)</text>
+<line x1="80" y1="100" x2="1040" y2="100" stroke="#90a4ae" stroke-width="2"/>
+<g font-size="15" fill="#546e7a" text-anchor="middle"><text x="80" y="122">0</text><text x="320" y="122">10</text><text x="560" y="122">20</text><text x="800" y="122">30</text><text x="1040" y="122">40 วิ</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.000;0.004;1"/><circle cx="80" cy="78" r="10" fill="#1e88e5"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.112;0.116;1"/><circle cx="200" cy="78" r="10" fill="#1e88e5"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.225;0.229;1"/><circle cx="320" cy="78" r="10" fill="#1e88e5"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.337;0.341;1"/><circle cx="440" cy="78" r="10" fill="#1e88e5"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.450;0.454;1"/><circle cx="560" cy="78" r="10" fill="#1e88e5"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.495;0.499;1"/><path d="M596 66 l24 24 M620 66 l-24 24" stroke="#c62828" stroke-width="5"/><text x="608" y="56" font-size="16" font-weight="700" fill="#c62828" text-anchor="middle">บอร์ดดับ</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.455;0.459;1"/><path d="M560 136 v10 H920 v-10" fill="none" stroke="#ef6c00" stroke-width="3"/><text x="740" y="170" font-size="16" font-weight="700" fill="#e65100" text-anchor="middle">STALE_S = 15 วินาที = พลาด 3 รอบ</text></g>
+<rect x="330" y="190" width="440" height="90" rx="14" fill="#0d1117" stroke="#64b5f6" stroke-width="3"/>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.7875;0.79;1"/><rect x="330" y="190" width="440" height="90" rx="14" fill="#0d1117" stroke="#66bb6a" stroke-width="3" stroke-dasharray="9 7"/></g>
+<text x="410" y="250" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">68<animate attributeName="fill" dur="10s" repeatCount="indefinite" values="#ffffff;#ffffff;#607d8b;#607d8b" keyTimes="0;0.7875;0.79;1"/></text>
+<text x="490" y="242" font-size="16" fill="#b0bec5" opacity="0">อัปเดต 1 วินาทีที่แล้ว<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.55;0.555;1"/></text>
+<text x="490" y="242" font-size="16" fill="#b0bec5" opacity="0">อัปเดต 9 วินาทีที่แล้ว<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.55;0.555;0.7875;0.79;1"/></text>
+<text x="490" y="242" font-size="16" font-weight="700" fill="#ef9a9a" opacity="0">ขาดการติดต่อ 15 วินาที (ค่าเก่า)<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.7875;0.79;1"/></text>
+<g><animateMotion dur="10s" repeatCount="indefinite" path="M0 0 H960" keyPoints="0;1;1" keyTimes="0;0.9;1" calcMode="linear"/><line x1="80" y1="56" x2="80" y2="150" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+</svg>
+</div>
+
+ไม่มีใครแจ้งว่าบอร์ดเงียบ แอปต้องจับเวลาเอง ยังไม่มีค่าแรก ให้ขึ้น "ยังไม่มีข้อมูล" ห้ามขึ้น 0
+
+<div class="tip">ทวนคาบ 5: ถังน้ำเล็ก เปิดสวิตช์ <b>แผงช่าง</b> กด ×10 แล้วกด <b>หยุดส่งข้อมูล</b> ที่แถว <b>เซนเซอร์หยุดส่ง</b> (เลือก <b>tank</b>) แถว <code>tiny/tank</code> เงียบเกิน 3 รอบ (6 วินาที) คือเงียบจริง ไม่มีป้ายไหนบอก กด <b>รีเซ็ตระบบ</b> เมื่อเสร็จ คาบ 7 จอ reTerminal ขึ้น "ข้อมูลขาด" เมื่ออายุของค่าเกิน <code>STALE_MS</code> วันนี้แอปทำแบบเดียวกัน</div>
+
+<div class="credit">ทำงานด้วย <code>drawAge()</code> ในแม่แบบ ทุก 1 วินาที</div>
+
+---
+
+## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s11-confirm-ide.webp" alt="BENTO IDE เลข 1 ที่ปุ่ม Run on Emulator เลข 2 ที่ปุ่มเปิดพัดลมและกล่องยืนยัน เปิด พัดลมจะเริ่มหมุนทันที เลข 3 ที่ปุ่มปิดพัดลมและบรรทัด ตอนนี้ พัดลมปิดอยู่ เลข 4 ที่ปุ่มตกลง" style="max-height:230px"></div>
+<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator (PSoC Edge Eval Kit) หลังคลิกเปิดพัดลม <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank">aiot-s04-13-confirm-before-acting</a> เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="anim-in" style="font-size:.72em">
+<p><b>ก. ยืนยันก่อนส่ง</b> คนต้องรู้ว่าสั่งอะไร ไปที่ไหน</p>
+<p><b>ข. ส่งพร้อม id</b> แล้วรอ <code>ack</code> ที่ id ตรงกัน</p>
+<p><b>ค. หมดเวลาแปลว่า "ไม่รู้"</b> ไม่ใช่ "สำเร็จ"</p>
+<p><b>ง. ด่านสุดท้ายอยู่ที่ตัวเครื่อง</b> บอร์ดตรวจคำสั่งเองอีกชั้น</p>
+</div>
+</div>
+<div>
+<div class="think" style="margin-top:0"><b>ทาย</b> คลิกปุ่มเปิดพัดลมบนจอ แล้วพัดลมจะหมุนทันทีไหม</div>
+<ol class="steps" style="font-size:.72em">
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a> แล้วกด <b>Open in Python</b> ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b><br>กด <b>▶ Run on Emulator</b> (เดโมรัน 30 วินาที)</span></li>
+<li><span>คลิก <b>เปิดพัดลม</b> บนจอจำลอง อ่านกล่องยืนยันทางขวา: <b>ยืนยัน เปิด</b> และ <b>พัดลมจะเริ่มหมุนทันที</b></span></li>
+<li><span>คลิก <b>ปิดพัดลม</b> กล่องเปลี่ยนเป็น <b>ยืนยัน ปิด</b> แต่บรรทัด <b>ตอนนี้: พัดลมปิดอยู่</b> ยังไม่เปลี่ยน</span></li>
+<li><span>ปุ่ม <b>ตกลง</b> ในกล่องคือจุดเดียวที่สั่งจริง (บน BENTO Emulator ตอนนี้ปุ่มนี้ยังไม่ส่งเหตุการณ์ให้โค้ด บรรทัด ตอนนี้ จึงไม่เปลี่ยน)<br>อ่านในโค้ดบรรทัด 79–86 ว่ากิ่ง <code>mb.id()</code> เปลี่ยนบรรทัดนี้อย่างไร (ตาราง <code>ACTION</code> อยู่บรรทัด 61–62)</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> คลิกปุ่มซ้ายกี่ครั้งก็แค่เปลี่ยนข้อความในกล่อง ยังไม่สั่งอะไร แม่แบบแอปของเราใช้หน้าต่างยืนยันแบบเดียวกันก่อนส่งรับทราบ</div>
+</div>
+</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เดโมหยุดเองหลัง 30 วินาที ถ้าจอนิ่งแล้วปุ่มไม่ตอบ ให้กด <b>▶ Run on Emulator</b> ใหม่</div>
+
+---
+
+## ของจริงในแอป: คำสั่งเดียว ผลได้สามแบบ และสั่งอะไรได้จากมือถือ
+
+<div class="cols">
+<div class="c55">
+<div class="trio anim-in">
+<figure><img src="img/course/app-wait.webp" alt="ส่งคำสั่งหมายเลข 1 แล้ว รอบอร์ดตอบ ปุ่มกดไม่ได้" style="max-height:250px"><figcaption style="font-size:.72em"><b>รอ</b> "ส่งคำสั่ง #1 แล้ว รอบอร์ดตอบ..." ปุ่มกดซ้ำไม่ได้</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="บอร์ดรับแล้ว คำสั่งหมายเลข 1 405 มิลลิวินาที" style="max-height:250px"><figcaption style="font-size:.72em"><b>ได้ ack</b> "บอร์ดรับแล้ว คำสั่ง #1"</figcaption></figure>
+<figure><img src="img/course/app-noack.webp" alt="ไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ" style="max-height:250px"><figcaption style="font-size:.72em"><b>เงียบ 5 วินาที</b> "ไม่มีคำตอบ … อย่าเชื่อว่าสำเร็จ"</figcaption></figure>
+</div>
+<div class="tip">บอร์ดปฏิเสธได้ด้วย <code>"ok":0</code> พร้อมเหตุผล แอปต้องบอกตามนั้น คำสั่งส่งแบบ <code>retain: false</code> เสมอ ไม่อย่างนั้นใครต่อเข้ามาทีหลังจะได้คำสั่งเก่าซ้ำ</div>
+</div>
+<div>
+<div class="duo" style="grid-template-columns:1fr">
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน" style="max-height:110px;object-fit:contain"><figcaption><b>สั่งได้</b> รับทราบเตือน (มีคนไปดูแล้ว ไม่ใช่ปิดเหตุ) ปุ่มบนจอนี้คือ <code>ack()</code> บรรทัด 675</figcaption></figure>
+<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม หัวจอเขียนว่ารีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="max-height:110px;object-fit:contain"><figcaption><b>ห้ามสั่งจากจอนี้</b> รีเซ็ตสัญญาณไฟไหม้ (หัวจอ และคอมเมนต์บรรทัด 21) กติกาคอร์ส: แอปสั่งได้แค่รับทราบ ไม่สั่งเดินเครื่อง หยุดฉุกเฉิน หรือปลดล็อกประตู</figcaption></figure>
+</div>
+</div>
+</div>
+
+<div class="warn">หยุดฉุกเฉินและอินเตอร์ล็อกอยู่ที่ตัวเครื่องเสมอ ดูหัวจอป้อมยาม: "รีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น"</div>
+
+<div class="try" style="font-size:.7em"><b>อ่านเอง ใน Emulator</b> <code>hmi-security-scene-basic</code> บรรทัด 162 (ป้ายหัวจอ) และ <code>hmi-home-ui-scene-mid</code> บรรทัด 550 <code>CONFIRM_MS = 60000</code> คำสั่งเสียงรอยืนยัน ส่วน <code>hmi-home-ui-scene-pro</code> เป็นของ Dev Kit อ่านใน Emulator เท่านั้น</div>
+
+<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส (โหมดทดลอง ภาพขวาปิดคำตอบของบอร์ดทดลองไว้) และ BENTO Emulator <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank">hmi-security-scene-basic</a></div>
+
+---
+
+<!-- _class: sec -->
+
+<div class="when">1:05 – 2:20 ลงมือ กิจกรรม 2 → 4 (พักหลังกิจกรรม 2)</div>
+
+# กิจกรรมของวันนี้
+
+<div class="lead">ทำคนเดียวได้ทุกกิจกรรม กิจกรรมที่ผ่านคือระดับของวันนี้ (0–5) ขั้นในหน้าจะสั้นลงเรื่อย ๆ กิจกรรม 4 กับงานรวมเหลือแค่เป้าและคำใบ้</div>
+
+<div class="flow"><b>กิจกรรม 1<br>โหมดทดลอง (ทำแล้ว)</b><i>→</i><b>กิจกรรม 2<br>ค่าจริง</b><i>→</i><b>กิจกรรม 3<br>คำสั่ง 1 คำสั่ง</b><i>→</i><b>กิจกรรม 4<br>ที่ผู้จัดการอยากได้</b><i>→</i><b>งานรวม<br>มือถือจริง</b></div>
+
+<div class="budget"><span>แม่แบบ <b>sessions/s12-mobile-app/app-template/</b></span><span>เปิดผ่าน <b>http://localhost:8000</b></span><span>Scene: พอร์ต MQTT <b>+ 6200</b> ที่ <b>/mqtt</b></span></div>
+
+<div class="chal"><b>ท้าทาย:</b> แอปของใครตอบคำถามของผู้จัดการได้ในแวบเดียว โดยไม่ต้องเลื่อนจอ?</div>
 
 ---
 
@@ -617,34 +625,43 @@ const CONFIG = {
 <figure><img src="img/course/s12-web-count.webp" alt="แถบล่างของ Scene อุปกรณ์ 0 เว็บ 0 ก่อนเปิดแอป อุปกรณ์ 1 เว็บ 1 หลังเปิด ป้ายแอป ต่อแล้ว Scene บนเครื่องนี้"><figcaption>① ก่อนเปิดแอป ② หลังเปิด ③ ป้าย ต่อแล้ว</figcaption></figure>
 <figure><img src="img/course/app-stale.webp" alt="การ์ดค่าจางลง ขอบเส้นประ ขึ้นว่าขาดการติดต่อ 18 วินาที ค่าเก่า"><figcaption>ค่าเงียบ ต้องเห็นแบบนี้ (ภาพจากโหมดทดลองที่ปิดบอร์ดทดลอง)</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 · แม่แบบ Mobile App</div>
+<div class="credit">ภาพจาก BENTO Scene และแม่แบบ Mobile App</div>
 </div>
 <div>
-<ol class="steps">
-<li><span>เปิด <code>app.js</code> ไปที่บรรทัด 54 (<code>scene: { … url: … }</code>)<br>แก้ <code>url</code> เป็นบรรทัด <b>WebSocket:</b> จากแผง <b>ต่อบอร์ด</b> (หน้า "ลองเล่น: อ่านพอร์ต WebSocket") เช่น <code>ws://127.0.0.1:38801/mqtt</code> แล้วบันทึกไฟล์</span></li>
-<li><span><b>Eva Kit:</b> รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank"><code>s11_eva_field_node.py</code></a> จนป้ายบนจอบอร์ดเปลี่ยนจาก SIM เป็น LIVE (ตามกิจกรรม 2 คาบ 11)</span></li>
-<li><span>ดูเลขในช่อง <b>เว็บ</b> ที่แถบล่างสุดของ Scene จดไว้<br>เปิด <code>http://localhost:8000/?mode=scene</code> <b>บนโน้ตบุ๊กที่รัน Scene</b><br>หมุนลูกบิดบน Eva Kit ดูตัวเลขบนแอปเปลี่ยนตาม</span></li>
-<li><span>ดูช่อง <b>เว็บ</b> และ <b>อุปกรณ์</b> ที่แถบล่างสุดของ Scene อีกครั้ง เทียบกับเลขที่จดไว้</span></li>
-<li><span><b>Eva Kit:</b> ถอดสายแล้วดูแอป</span></li>
+<div class="think" style="margin-top:0"><b>ทาย</b> เปิดแอปโหมด scene แล้ว ช่อง <b>เว็บ</b> ของ Scene จะเพิ่มเท่าไร และช่อง <b>อุปกรณ์</b> เปลี่ยนไหม</div>
+<ol class="steps" style="font-size:.74em">
+<li><span>เปิด <code>app.js</code> ไปที่บรรทัด 54 (<code>scene: { … url: … }</code>) แก้ <code>url</code> เป็นบรรทัด <b>WebSocket:</b> ที่จดไว้ เช่น <code>ws://127.0.0.1:38801/mqtt</code> แล้วบันทึกไฟล์</span></li>
+<li><span>จดเลขช่อง <b>เว็บ</b> ที่แถบล่างสุดของ Scene ①<br>เปิด <code>http://localhost:8000/?mode=scene</code> <b>บนโน้ตบุ๊กที่รัน Scene</b></span></li>
+<li><span>ดูช่อง <b>เว็บ</b> และ <b>อุปกรณ์</b> อีกครั้ง ② และป้ายหัวแอป ③</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้ายหัวแอปเป็น <b>ต่อแล้ว</b> · ตัวเลขบนแอปตรงกับจอ Eva Kit หลังบอร์ดส่งรอบถัดไป · ช่อง เว็บ และ อุปกรณ์ เพิ่มขึ้น 1 · ถอดสายแล้วการ์ดจางลงและขึ้น "ขาดการติดต่อ" เมื่อเงียบเกิน <code>STALE_S</code></div>
-<div class="tip"><b>ไม่มีบอร์ด</b> ข้ามขั้น 2–5 แล้วทำ <b>งานรวม ทาง B</b> (MQTT Explorer ส่ง telemetry แทนบอร์ด) · reTerminal: หน้าถัดไป</div>
+<div class="see"><b>ควรเห็น</b> ป้ายหัวแอปเป็น <b>ต่อแล้ว</b> ช่อง เว็บ และ อุปกรณ์ เพิ่มขึ้น 1 การ์ดขึ้น "ยังไม่มีข้อมูล" จนกว่าจะมีค่าแรก</div>
 </div>
 </div>
+
+<div class="hasb"><b>ถ้ามีบอร์ด</b> <b>Eva Kit:</b> รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank"><code>s11_eva_field_node.py</code></a> จนป้ายบนจอบอร์ดเปลี่ยนจาก SIM เป็น LIVE (ตามกิจกรรม 2 คาบ 11) หมุนลูกบิดดูตัวเลขบนแอปเปลี่ยนตาม แล้ว <b>Eva Kit:</b> ถอดสายแล้วดูแอป ควรเห็นตัวเลขตรงกับจอ Eva Kit หลังบอร์ดส่งรอบถัดไป และถอดสายแล้วการ์ดจางลง ขึ้น "ขาดการติดต่อ" เมื่อเงียบเกิน <code>STALE_S</code></div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายค้างที่ "หลุด กำลังต่อใหม่..." พอร์ตต้องเป็นพอร์ต MQTT บวก 6200 และมี <code>/mqtt</code> <b>ไม่มีบอร์ด</b> ส่ง telemetry แทนบอร์ดด้วย MQTT Explorer ใน <b>งานรวม ทาง B</b> หยุดส่งแล้วรอ <code>STALE_S</code> ก็เห็นค่าเก่าแบบเดียวกัน reTerminal: หน้าถัดไป</div>
 
 ---
 
 ## กิจกรรม 2 ต่อ ขั้นของ reTerminal และเมื่อต่อไม่ได้
 
-<div class="coach"><b>reTerminal: โค้ชสาธิต (ถ้าบอร์ดพร้อม)</b> โค้ชตั้ง <code>RET</code> ใน <code>CONFIG</code> เป็นชื่อที่จับคู่ของ reTerminal ให้ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b> ขึ้นบนแอป แล้วเปิดจอ reTerminal ดูว่าขึ้นค่าจาก Eva Kit หรือไม่ ผลดูบนจอจริงกับโค้ช ผู้เรียนไม่ต้องจับคู่เอง</div>
-
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s12/s12-p22-gap.webp" alt="แอปโหมด scene ป้ายส่งต่อให้ reTerminal เปิด และจอ reTerminal ขึ้นค่าจาก Eva Kit เลขขั้นตามหน้านี้" style="height:300px"></div>
+<div class="credit">เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<div class="coach"><b>reTerminal: โค้ชสาธิต (ถ้าบอร์ดพร้อม)</b><br>① โค้ชตั้ง <code>RET</code> ใน <code>CONFIG</code> เป็นชื่อที่จับคู่ของ reTerminal<br>② ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b> ขึ้นบนแอป<br>③ เปิดจอ reTerminal ดูว่าขึ้นค่าจาก Eva Kit หรือไม่<br>ผลดูบนจอจริงกับโค้ช ผู้เรียนไม่ต้องจับคู่เอง</div>
 <div class="tip"><b>ไม่มีบอร์ด หรือ reTerminal ไม่พร้อม</b> ดูภาพจอ reTerminal ในหน้าถัดไป (<code>hmi-elder-care-scene-basic</code> มีภาพจากบอร์ดจริงและจาก Emulator)</div>
+</div>
+</div>
 
-<div class="tip">① ต่อไม่ได้: ลืม +6200 หรือ <code>/mqtt</code> ② เปิดหน้าแอปจาก <code>http://localhost:8000</code> บนเครื่องที่รัน Scene เท่านั้น (Scene รับหน้าเว็บจากเครื่องนี้ทุกพอร์ต) ③ ต่อได้แต่ไม่มีค่า: เทียบบรรทัดท้ายแอปกับแผงข้อความ MQTT ④ ชื่อ reTerminal ไม่ใช่ <code>ret-07</code>: เติม <code>&amp;ret=&lt;ชื่อที่จับคู่&gt;</code> ท้ายที่อยู่หน้าแอป</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ต่อไม่ได้: ลืม +6200 หรือ <code>/mqtt</code> ② เปิดหน้าแอปจาก <code>http://localhost:8000</code> บนเครื่องที่รัน Scene เท่านั้น (Scene รับหน้าเว็บจากเครื่องนี้ทุกพอร์ต) ③ ต่อได้แต่ไม่มีค่า: เทียบบรรทัดท้ายแอปกับแผงข้อความ MQTT ④ ชื่อ reTerminal ไม่ใช่ <code>ret-07</code>: เติม <code>&amp;ret=&lt;ชื่อที่จับคู่&gt;</code> ท้ายที่อยู่หน้าแอป</div>
 
 ---
 
-## กิจกรรม 2 ต่อ อ่านค่าเก่าในตัวอย่างหน้างาน: hmi-elder-care-scene-basic
+## กิจกรรม 2 ต่อ โค้ชสาธิต 5 นาที: ค่าเก่าในตัวอย่างหน้างาน hmi-elder-care-scene-basic
 
 <div class="play" style="grid-template-columns:.8fr 1.5fr">
 <div>
@@ -652,19 +669,20 @@ const CONFIG = {
 <figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ 20 เตียง มีเรียกที่ยังเปิด ป้ายสถานะมุมล่างซ้ายเป็น SIM และปุ่มรับทราบเตือน" style="max-height:150px"><figcaption style="font-size:.7em">Emulator (ขั้น 1)</figcaption></figure>
 <figure><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal จริงของตัวอย่าง hmi-elder-care-scene-basic ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" style="max-height:150px"><figcaption style="font-size:.7em">reTerminal จริง (ขั้น 3)</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก Emulator และจอ reTerminal จริง · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> · ป้ายมุมล่างซ้ายคือป้ายสถานะ (SIM ทั้งคู่)</div>
+<div class="credit">ภาพจาก Emulator และจอ reTerminal จริง <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> ป้ายมุมล่างซ้ายคือป้ายสถานะ (SIM ทั้งคู่)</div>
 </div>
 <div>
-<ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> กด <b>Open in Python</b><br>ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b> แล้วกด <b>▶ Run on Emulator</b></span></li>
+<div class="think" style="margin-top:0"><b>ทาย</b> ถ้าข้อมูลเรียกพยาบาลหายไป จอนี้จะโชว์ตัวเลขปกติ หรือขึ้นป้ายอะไร</div>
+<p style="font-size:.72em;margin:.1em 0">โค้ชทำบนจอหน้าห้อง ผู้เรียนดูตาม หรือเปิดตัวอย่างเดียวกันบน Emulator ของตัวเอง</p>
+<ol class="steps" style="font-size:.7em">
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> กด <b>Open in Python</b> ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b> แล้วกด <b>▶ Run on Emulator</b></span></li>
 <li><span>ดูป้ายสถานะมุมล่างซ้ายของจอ</span></li>
 <li><span><b>ถ้ามี reTerminal ที่จับคู่แล้ว</b> (ตามหน้าคาบ 10) เลือกการ์ด <b>BENTO RPi (reTerminal)</b> เปิดตัวอย่างเดียวกัน กด <b>Open in Python</b> แล้ว <b>Program to Device</b> ดูป้ายมุมล่างซ้ายบนจอบอร์ด</span></li>
-<li><span>อ่านโค้ด <code>draw_link()</code> บรรทัด 874–887: ป้ายมี 5 แบบ ยังไม่มีข้อมูล · SIM · LOST · STALE ค่าเก่า · LIVE<br>อ่านบรรทัด 78 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา</span></li>
+<li><span>อ่านโค้ด <code>draw_link()</code> บรรทัด 874–887: ป้ายมี 5 แบบ ยังไม่มีข้อมูล SIM LOST STALE ค่าเก่า LIVE<br>อ่านบรรทัด 78 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา</span></li>
 <li><span>อ่าน <code>on_sec_takeover()</code> บรรทัด 624–626: ถ้า <code>feed_lost()</code> ให้ใส่ <code>call_feed_lost</code> ในรายการเตือน</span></li>
 <li><span>กด <b>เริ่ม</b> ที่ภารกิจ <code>sec_takeover</code> ในแท็บ <b>ภารกิจ</b> ของ Scene แล้วดูการ์ดผ่าน</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้ายสถานะเป็นข้อความ ไม่ใช่เลขปกติ (บอร์ดจริง: <b>SIM  Set SCENE_IP first</b>) · ตัวเลขเวลาของตัวอย่างกับของแอปต่างกัน แต่หลักเดียวกัน: เงียบเกินเวลาที่ตั้ง ต้องขึ้นป้ายค่าเก่า · <code>sec_takeover</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10</div>
-<div class="tip"><b>ไม่มีบอร์ด</b> ข้ามข้อ 3 ขั้นอื่นอ่านใน Emulator อยู่แล้ว ป้ายจะเป็น SIM</div>
+<div class="see"><b>ควรเห็น</b> ป้ายสถานะเป็นข้อความ ไม่ใช่เลขปกติ (บอร์ดจริง: <b>SIM  Set SCENE_IP first</b>) ตัวเลขเวลาของตัวอย่างกับของแอปต่างกัน แต่หลักเดียวกัน: เงียบเกินเวลาที่ตั้ง ต้องขึ้นป้ายค่าเก่า <code>sec_takeover</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10</div>
 </div>
 </div>
 
@@ -678,21 +696,22 @@ const CONFIG = {
 <figure><img src="img/course/s11-act3-acked.webp" alt="เลข 1 ที่แถบแดงอันตราย เลข 2 ที่ปุ่มรับทราบเตือนและข้อความบอร์ดรับแล้ว คำสั่ง 1"><figcaption>ตอนบอร์ดตอบ: ① แถบแดง ② กดแล้วได้ ack</figcaption></figure>
 <figure><img src="img/course/s11-act3-noack.webp" alt="เลข 4 ที่ข้อความไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ"><figcaption>④ ตอนไม่มีคำตอบ: ต้องไม่บอกว่าสำเร็จ</figcaption></figure>
 </div>
-<div class="credit">ภาพจากแม่แบบ Mobile App ในโหมดทดลอง ขนาดมือถือ · เลขในภาพตรงกับขั้นทางขวา</div>
-<div class="tip"><b>ไม่มีบอร์ด</b> เปิด <code>?mode=demo</code> รอแถบแดง กดรับทราบเตือน ได้ครบยืนยัน ส่ง "บอร์ดรับแล้ว" (บอร์ดทดลองตอบให้) ขั้นเงียบทำใน <b>งานรวม ทาง B</b> โดยไม่ Publish <code>ack</code> · ตัวอย่าง <code>aiot-s04-13-confirm-before-acting</code> อยู่ในหน้า "ลองเล่น: สั่งของจริง"</div>
+<div class="credit">ภาพจากแม่แบบ Mobile App ในโหมดทดลอง ขนาดมือถือ เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="tip"><b>ไม่มีบอร์ด</b> เปิด <code>?mode=demo</code> รอแถบแดง กดรับทราบเตือน ได้ครบยืนยัน ส่ง "บอร์ดรับแล้ว" (บอร์ดทดลองตอบให้) ขั้นเงียบทำใน <b>งานรวม ทาง B</b> โดยไม่ Publish <code>ack</code> ตัวอย่าง <code>aiot-s04-13-confirm-before-acting</code> อยู่ในหน้า "คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ"</div>
 </div>
 <div>
-<ol class="steps">
+<div class="think" style="margin-top:0"><b>ทาย</b> ถอดสาย Eva Kit แล้วกดรับทราบ แอปจะขึ้นอะไรหลัง 5 วินาที</div>
+<ol class="steps" style="font-size:.74em">
 <li><span><b>Eva Kit:</b> หมุนลูกบิดจนอันตราย (85 ขึ้นไป) แถบแดงบนแอปขึ้น</span></li>
-<li><span>กดปุ่ม <b>รับทราบเตือน</b> ในแอป<br>อ่านหน้าต่างยืนยัน <code>ส่ง "รับทราบเตือน" ไปที่ eva-07?</code> พร้อมหัวข้อและข้อมูล แล้วกด <b>OK</b><br>ดูใต้ปุ่ม ขึ้น "บอร์ดรับแล้ว คำสั่ง #n" และจอ Eva Kit ขึ้น "รับทราบแล้ว"</span></li>
-<li><span>ใน Scene เปิดสวิตช์ <b>แผงช่าง</b> (ถ้ายังไม่เปิด)<br>แผง <b>ข้อความ MQTT</b> ดูแถว <code>…/cmd</code> แล้ว <code>…/ack</code> ที่ <code>id</code> ตรงกัน</span></li>
-<li><span><b>Eva Kit:</b> ถอดสายแล้วกด <b>รับทราบเตือน</b> อีกครั้ง กด <b>OK</b><br>เปิด <code>app.js</code> คลิกท้ายบรรทัด 21 (<code>//   - ...</code>) กด Enter แล้วเติมตาราง <b>ทุก topic ทุกคำสั่ง</b> ทีละบรรทัด ขึ้นต้นด้วย <code>//</code></span></li>
+<li><span>กด <b>รับทราบเตือน</b> อ่านหน้าต่างยืนยัน <code>ส่ง "รับทราบเตือน" ไปที่ eva-07?</code> แล้วกด <b>OK</b><br>ใต้ปุ่มขึ้น "บอร์ดรับแล้ว คำสั่ง #n" จอ Eva Kit ขึ้น "รับทราบแล้ว"</span></li>
+<li><span>Scene แผง <b>ข้อความ MQTT</b> (เปิด <b>แผงช่าง</b> ก่อน) ดูแถว <code>…/cmd</code> แล้ว <code>…/ack</code> ที่ <code>id</code> ตรงกัน</span></li>
+<li><span><b>Eva Kit:</b> ถอดสายแล้วกด <b>รับทราบเตือน</b> อีกครั้ง กด <b>OK</b><br>ใน <code>app.js</code> คลิกท้ายบรรทัด 21 (<code>//   - ...</code>) กด Enter เติมตาราง <b>ทุก topic ทุกคำสั่ง</b> ทีละบรรทัด ขึ้นต้นด้วย <code>//</code></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ยืนยัน → ส่ง → <code>ack</code> ครบหนึ่งรอบ · บอร์ดปิดแล้วใต้ปุ่มขึ้น "ไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ" แอปไม่บอกว่าสำเร็จ · อธิบายตารางให้โค้ชฟังได้โดยไม่ต้องอ่าน</div>
+<div class="see"><b>ควรเห็น</b> ยืนยัน → ส่ง → <code>ack</code> ครบหนึ่งรอบ บอร์ดปิดแล้วใต้ปุ่มขึ้น "ไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ" อธิบายตารางให้โค้ชฟังได้โดยไม่ต้องอ่าน</div>
 </div>
 </div>
 
-<div class="tip">① ขึ้น "ยังไม่ได้ต่อ broker" แปลว่าป้ายยังไม่เป็น ต่อแล้ว ② มี <code>cmd</code> แต่ไม่มี <code>ack</code> แปลว่าหัวข้อ cmd ของแอปกับบอร์ดไม่ตรงกัน</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ขึ้น "ยังไม่ได้ต่อ broker" แปลว่าป้ายยังไม่เป็น ต่อแล้ว ② มี <code>cmd</code> แต่ไม่มี <code>ack</code> แปลว่าหัวข้อ cmd ของแอปกับบอร์ดไม่ตรงกัน</div>
 
 ---
 
@@ -737,38 +756,71 @@ clearTimeout(S.pending.timer);
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/course/myscene-s12-app.webp" alt="ส่วนหน้างานของแอปขึ้นหัวข้อ machine_control/press/state เทียบกับแถวในแผงข้อความ MQTT" style="background:#0d1117"><figcaption>การ์ด <b>หน้างาน</b> ที่ใส่ <code>SCENE_TOPICS</code> แล้ว (ภาพจาก Scene 0.6.9)</figcaption></figure>
+<figure><img src="img/course/myscene-s12-app.webp" alt="ส่วนหน้างานของแอปขึ้นหัวข้อ machine_control/press/state เทียบกับแถวในแผงข้อความ MQTT" style="background:#0d1117"><figcaption>การ์ด <b>หน้างาน</b> ที่ใส่ <code>SCENE_TOPICS</code> แล้ว</figcaption></figure>
 <figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal นับเรียกที่ยังเปิด และค้างกี่วินาที"><figcaption>ไอเดียจากจอตัวอย่าง <code>hmi-elder-care-scene-basic</code>: เรียกที่ยังเปิด ค้างนานเท่าไร</figcaption></figure>
 </div>
 <div class="credit">ภาพจากแม่แบบ Mobile App และ BENTO Emulator</div>
 </div>
 <div>
-<ol class="steps">
-<li><span>เลือก 1 อย่างจากการบ้าน "ผู้จัดการอยากรู้ 3 อย่าง" เช่น <code>SCENE_TOPICS</code> (ใส่หัวข้อ <code>"elder/alarms"</code> ที่ตัวอย่าง <code>hmi-elder-care-scene-basic</code> ใช้ ตามบรรทัด 98) นับครั้งที่อันตราย เวลารอรับทราบนานสุด CSV</span></li>
-<li><span>เขียนโค้ดที่เพิ่มเอง ทีละอย่าง แล้วอ่านทุกบรรทัด อธิบายทุก topic ที่ใช้ได้</span></li>
-<li><span>กดโหลดแอปใหม่ เปิด F12 › Console ต้องไม่มีข้อความสีแดง<br>ทดสอบในโหมด demo แล้วทดสอบในโหมด scene</span></li>
-<li><span>เขียนบันทึกการต่อยอดทับบรรทัด 21 (<code>//   - ...</code>) ของ <code>app.js</code>: เพิ่มอะไร ตัวเองแก้อะไร<br>ใน Chrome เลือก <b>ติดตั้ง</b> เป็นแอป</span></li>
+<div class="think" style="margin-top:0"><b>ทำเอง</b> เป้า: ผู้จัดการเห็นสิ่งที่เขาอยากรู้เพิ่ม 1 อย่าง โดยไม่ต้องเลื่อนจอ</div>
+<ol class="steps" style="font-size:.76em">
+<li><span>เลือก 1 อย่างจากการบ้าน "ผู้จัดการอยากรู้ 3 อย่าง" เช่น <code>SCENE_TOPICS</code> (หัวข้อ <code>"elder/alarms"</code> ที่ <code>hmi-elder-care-scene-basic</code> ใช้ ตามบรรทัด 98) นับครั้งที่อันตราย เวลารอรับทราบนานสุด CSV</span></li>
+<li><span>เขียนเองทีละอย่าง อธิบายทุก topic ที่ใช้ได้</span></li>
+<li><span>F12 › Console ไม่มีสีแดง ทดสอบโหมด demo แล้วโหมด scene</span></li>
+<li><span>บันทึกการต่อยอดทับบรรทัด 21 (<code>//   - ...</code>) ของ <code>app.js</code> แล้วใน Chrome เลือก <b>ติดตั้ง</b> เป็นแอป</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> สิ่งที่เพิ่มขึ้นบนแอปในโหมด demo · มีบอร์ด: ทำงานกับค่าจริงจาก Eva Kit ด้วย · เปิดจากไอคอนที่ติดตั้งได้ · โค้ชชี้บรรทัดที่เพิ่ม 1 บรรทัด แล้วอธิบายได้</div>
+<div class="see"><b>ผ่านเมื่อ</b> สิ่งที่เพิ่มทำงานในโหมด demo (มีบอร์ด: กับค่าจริงด้วย) เปิดจากไอคอนที่ติดตั้งได้ โค้ชชี้บรรทัดที่เพิ่ม 1 บรรทัด แล้วอธิบายได้</div>
 <div class="tip"><b>ไม่มีบอร์ด</b> ทำให้ครบในโหมด demo กับโหมด class (ส่ง JSON ด้วย MQTT Explorer แทนบอร์ด)</div>
 </div>
 </div>
 
-<div class="tip">① ข้อความจาก MQTT ขึ้นจอด้วย <code>textContent</code> ② ไม่เห็นเมนูติดตั้ง: ต้องเปิดจาก <code>http://localhost</code> หรือ https ③ ทีละอย่าง ทดสอบทีละอย่าง</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ข้อความจาก MQTT ขึ้นจอด้วย <code>textContent</code> ② ไม่เห็นเมนูติดตั้ง: ต้องเปิดจาก <code>http://localhost</code> หรือ https ③ ทีละอย่าง ทดสอบทีละอย่าง</div>
 
 ---
 
-<!-- _class: sec -->
+## งานรวม: เปิดแอปบนมือถือจริงของผู้จัดการ
 
-<div class="when">2:20 – 2:45 · งานรวม (ระดับ 5)</div>
+<div class="play" style="grid-template-columns:.8fr 1.4fr">
+<div>
+<div class="shot"><img src="img/steps/s12/s12-p27-gap.webp" alt="มือถือจริงเปิดแอปผู้จัดการ ป้ายต่อแล้ว แถบเตือน และบอร์ดรับแล้ว เลขขั้นตามหน้านี้" style="height:360px"></div>
+<div class="credit">เลขในภาพตรงกับลำดับสาธิตทางขวา</div>
+</div>
+<div>
+<div class="lead" style="background:#e3f2fd;color:#124e78">ทาง B (โบรกเกอร์ห้องเรียน) เป็นทางหลัก ถ้าโค้ชยืนยันว่าสะพานของ Scene ใช้ได้ เลือกทาง A แทนก็ได้</div>
+<div class="flow"><b>① ค่าเปลี่ยน</b><i>→</i><b>② แถบแดง</b><i>→</i><b>③ รับทราบ</b><i>→</i><b>④ บอร์ดตอบ ack</b><i>→</i><b>⑤ อธิบายทุก topic</b></div>
+<div class="boss" style="color:#37474f"><b>ไม่มีบอร์ด</b> ทาง B ใช้ MQTT Explorer ส่งค่าแทนบอร์ดได้ ทาง A ต้องมีค่าวิ่งใน Scene อยู่ก่อน<br><b>ผ่านเมื่อ</b> มือถือจริงแสดงค่าจริง (ไม่ใช่ demo) แถบเตือน และรับทราบได้ <code>ack</code> บอกได้ว่าทางที่เลือก ใครอ่านข้อมูลนี้ได้บ้าง ทาง A มือถืออ่านอย่างเดียว กดรับทราบจากโน้ตบุ๊ก</div>
+</div>
+</div>
 
-# งานรวม · เปิดแอปบนมือถือจริงของผู้จัดการ
+---
 
-<div class="lead">ทาง B (โบรกเกอร์ห้องเรียน) เป็นทางหลัก ถ้าโค้ชยืนยันว่าสะพานของ Scene ใช้ได้ เลือกทาง A แทนก็ได้</div>
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ
 
-<div class="flow"><b>ค่าเปลี่ยน</b><i>→</i><b>แถบแดง</b><i>→</i><b>รับทราบ</b><i>→</i><b>บอร์ดตอบ ack</b><i>→</i><b>อธิบายทุก topic</b></div>
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/steps/s12/s12-p29-gap.webp" alt="แอปตั้ง CLASS_USER แล้ว ป้ายต่อแล้ว โบรกเกอร์ห้องเรียน การ์ดยังไม่มีข้อมูล เลขขั้นตามหน้านี้" style="height:230px"><figcaption>ขั้น 1–3: ตั้งแอปให้ต่อโบรกเกอร์ห้องเรียน</figcaption></figure>
+<figure><img src="img/course/s11-pathb-ide.webp" alt="BENTO IDE เลข 1 ที่บรรทัดตั้งค่าหัวไฟล์ เลข 2 ที่ปุ่ม Run on Emulator ป้าย LIVE และบรรทัดใน TERMINAL" style="max-height:230px"><figcaption>ใช้บอร์ดแทน MQTT Explorer ได้: เลข 1 <code>USE_CLASS_BROKER = True</code> เลข 2 Run on Emulator</figcaption></figure>
+</div>
+<div class="credit">ชื่อผู้ใช้ในภาพเป็นบัญชีตัวอย่าง</div>
+</div>
+<div>
+<ol class="steps" style="font-size:.7em">
+<li><span>เปิด <b>broker.bentoedge.com/me</b> ดูชื่อผู้ใช้ (รหัสผ่านอยู่บนบัตร ไม่เขียนลงไฟล์)</span></li>
+<li><span><code>app.js</code> ตั้ง <code>CLASS_USER</code> = <code>"&lt;ชื่อผู้ใช้&gt;"</code> (พิมพ์เล็ก) บันทึกไฟล์</span></li>
+<li><span>เปิด <code>http://localhost:8000/</code> พิมพ์รหัสผ่านในช่องของแอป Chrome ถามบันทึกรหัสผ่าน กด <b>ไม่</b></span></li>
+<li><span>MQTT Explorer: Host <code>broker.bentoedge.com</code> Port <code>8886</code> ชื่อผู้ใช้และรหัสผ่านของตัวเอง เปิด Encryption (tls) กด Connect แล้ว subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code></span></li>
+<li><span>Publish ไปหัวข้อท้ายหน้าแอป <code>.../elder/dev/eva-07/telemetry</code> เช่น <code>{"dev":"eva-07","seq":2,"level":92,"lvl":2,"alarms":["value_high"]}</code> (ไม่ติ๊ก retain)</span></li>
+<li><span>กด <b>รับทราบเตือน</b> กด <b>OK</b> ดูแถว <code>.../cmd</code> แล้วตอบที่ <code>.../ack</code> ด้วย <code>{"id":1,"ok":1,"why":"acked"}</code> (<code>id</code> ตรงกับใน <code>cmd</code>)</span></li>
+<li><span>มือถือเข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก เปิด <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code> พิมพ์รหัสผ่านอีกครั้ง</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ขั้น 3 ป้ายหัวแอปเป็น <b>ต่อแล้ว</b> โบรกเกอร์ห้องเรียน การ์ด "ยังไม่มีข้อมูล" (ไม่ใช่ 0) ขั้น 5 แถบแดงขึ้น ขั้น 6 "บอร์ดรับแล้ว"</div>
+</div>
+</div>
 
-<div class="boss" style="color:#37474f"><b>ไม่มีบอร์ด</b> ทาง B ใช้ MQTT Explorer ส่งค่าแทนบอร์ดได้ ทาง A ต้องมีค่าวิ่งใน Scene อยู่ก่อน · <b>ผ่านเมื่อ</b> มือถือจริงแสดงค่าจริง (ไม่ใช่ demo) แถบเตือน และรับทราบได้ <code>ack</code> · บอกได้ว่าทางที่เลือก ใครอ่านข้อมูลนี้ได้บ้าง · ทาง A มือถืออ่านอย่างเดียว กดรับทราบจากโน้ตบุ๊ก</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายขึ้น "ตั้ง CLASS_USER ใน app.js ให้ครบ" แก้ตัวยึดเป็นชื่อผู้ใช้พิมพ์เล็ก ขึ้น auth หรือ password ผิด: หยุด อย่าลองวน ตรวจบัตร บัตรหาย กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่ /me ส่งแล้วแอปเงียบ: หัวข้อต้องตรงกับท้ายหน้าแอปทุกตัวอักษร "ไม่มีคำตอบ": ตอบ ack ภายใน 5 วินาที</div>
+
+<div class="tip" style="font-size:.66em">หน้าเว็บต้องใช้ <code>wss</code> ใช้พอร์ต <code>1884</code> ไม่ได้ TLS พอร์ต <code>8886</code> ใช้ได้กับ Eva Kit เฟิร์มแวร์ 1.13.4 ขึ้นไป reTerminal โมดูล MQTT ใช้พอร์ต <code>1884</code> (ไม่เข้ารหัส) โค้ชบอกค่าที่ใช้ <b>ห้าม commit รหัสผ่านลง repo หรือหน้าที่แชร์</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
 ---
 
@@ -778,103 +830,53 @@ clearTimeout(S.pending.timer);
 <div>
 <div class="duo">
 <figure><img src="img/course/s12-bridge.webp" alt="เลข 1 สวิตช์ส่งต่อไปยังโบรกเกอร์ภายนอก เลข 2 broker.emqx.io TLS 8883 wss 8084 เลข 3 รหัสกลุ่มที่ปิดไว้ ปุ่มรหัสใหม่"><figcaption>① สวิตช์ ② โบรกเกอร์สาธารณะ ③ รหัสกลุ่ม</figcaption></figure>
-<figure><img src="img/guide/bridge_filter_th.svg" alt="สะพานไม่ส่ง security sys online sim และหัวข้อที่มีคำว่า trust ใครรู้รหัสกลุ่มอ่านได้" style="background:#fff"><figcaption>สะพานกรองอะไร · ใครรู้รหัสกลุ่มอ่านได้</figcaption></figure>
+<figure><img src="img/guide/bridge_filter_th.svg" alt="สะพานไม่ส่ง security sys online sim และหัวข้อที่มีคำว่า trust ใครรู้รหัสกลุ่มอ่านได้" style="background:#fff"><figcaption>สะพานกรองอะไร ใครรู้รหัสกลุ่มอ่านได้</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 (สวิตช์ยังปิด รหัสกลุ่มปิดไว้) · ภาพขวาจากคู่มือ BENTO Scene ภาคผนวก สะพานไปยังโบรกเกอร์ภายนอก</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 (สวิตช์ยังปิด รหัสกลุ่มปิดไว้) ภาพขวาจากคู่มือ BENTO Scene ภาคผนวก สะพานไปยังโบรกเกอร์ภายนอก</div>
 </div>
 <div>
-<ol class="steps">
-<li><span>ใน Scene เปิด <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>โบรกเกอร์ภายนอก</b><br>เปิดสวิตช์ <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b> ①<br>จด <b>รหัสกลุ่ม</b> ③ (ขึ้นตั้งแต่สวิตช์ยังปิด)</span></li>
-<li><span>จดชื่อและพอร์ต wss ในช่อง <b>โบรกเกอร์สาธารณะ</b> ②<br>ใน <code>app.js</code> หาบรรทัด <code>bridge: {</code> (บรรทัด 57) ตั้ง <code>url</code> = <code>"wss://broker.emqx.io:8084/mqtt"</code><br>ตั้ง <code>root</code> = <code>"bento/&lt;รหัสกลุ่ม&gt;/"</code> แล้วบันทึกไฟล์</span></li>
-<li><span>ต่อมือถือเข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก<br>เปิดเบราว์เซอร์มือถือ พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=bridge</code> (IP คือเลขช่อง <b>IP เครื่องนี้</b> ในแผง <b>ต่อบอร์ด</b> ของ Scene เลขเดียวกับ <code>SCENE_IP</code> ของคาบ 11)</span></li>
-<li><span>มือถือ<b>อ่านอย่างเดียว</b> สะพานไม่ส่งคำสั่งจากข้างนอกถึงบอร์ด กดรับทราบและดูคำตอบที่แอปบนโน้ตบุ๊ก</span></li>
+<ol class="steps" style="font-size:.74em">
+<li><span>Scene <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>โบรกเกอร์ภายนอก</b> เปิดสวิตช์ <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b> ① จด <b>รหัสกลุ่ม</b> ③</span></li>
+<li><span>ใน <code>app.js</code> บรรทัด <code>bridge: {</code> (บรรทัด 57) ตั้ง <code>url</code> = <code>"wss://broker.emqx.io:8084/mqtt"</code> ตามช่อง <b>โบรกเกอร์สาธารณะ</b> ② และ <code>root</code> = <code>"bento/&lt;รหัสกลุ่ม&gt;/"</code></span></li>
+<li><span>มือถือเข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก เปิด <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=bridge</code> (IP คือช่อง <b>IP เครื่องนี้</b> ในแผง <b>ต่อบอร์ด</b>)</span></li>
+<li><span>มือถือ<b>อ่านอย่างเดียว</b> กดรับทราบและดูคำตอบที่แอปบนโน้ตบุ๊ก</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้ายหัวแอปบนมือถือขึ้น "ต่อแล้ว · สะพาน Scene → broker สาธารณะ" และค่าจาก Eva Kit ขึ้นตามจอ ถ้าไม่มีค่า หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code></div>
-<div class="warn"><b>รหัสกลุ่มไม่ใช่รหัสผ่าน</b> TLS กันแค่ทางระหว่าง Scene กับ broker · ใช้กับข้อมูลฝึกเท่านั้น</div>
+<div class="see"><b>ควรเห็น</b> ป้ายหัวแอปบนมือถือขึ้น "ต่อแล้ว" พร้อมชื่อทาง สะพาน Scene → broker สาธารณะ และค่าจาก Eva Kit ขึ้นตามจอ</div>
+<div class="warn"><b>รหัสกลุ่มไม่ใช่รหัสผ่าน</b> TLS กันแค่ทางระหว่าง Scene กับ broker ใช้กับข้อมูลฝึกเท่านั้น</div>
 </div>
 </div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีค่า หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code> มือถือเปิดหน้าแอปได้แต่ต่อ broker ไม่ได้ ดูว่า <code>url</code> ขึ้นต้นด้วย <code>wss://</code></div>
 
 ---
 
-## งานรวม ทาง B (1/2): ตั้งแอปให้ต่อโบรกเกอร์ห้องเรียน
-
-<div class="play">
-<div>
-<div class="see"><b>ควรเห็น</b> เมื่อจบ 3 ขั้น ป้ายหัวแอปเป็น <b>ต่อแล้ว · โบรกเกอร์ห้องเรียน</b> และการ์ดค่ายังขึ้น "ยังไม่มีข้อมูล" (ยังไม่มีบอร์ดส่ง ไม่ใช่ 0)</div>
-<div class="tip">① ป้ายขึ้น "ตั้ง CLASS_USER ใน app.js ให้ครบ": <code>CLASS_USER</code> ยังเป็นตัวยึด แก้เป็นชื่อผู้ใช้พิมพ์เล็ก แล้วโหลดหน้าใหม่ ② ขึ้น auth หรือ password ผิด: หยุด อย่าลองวน ตรวจรหัสผ่านบนบัตร ถ้าบัตรหาย กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่ /me (รหัสใหม่แสดงครั้งเดียว รหัสเดิมใช้ไม่ได้ทันที)</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>เปิด <b>broker.bentoedge.com/me</b> ดูชื่อผู้ใช้ของตัวเอง (รหัสผ่านอยู่บนบัตร ไม่เขียนลงไฟล์)</span></li>
-<li><span>เปิด <code>app.js</code> ตั้ง <code>CLASS_USER</code> = <code>"&lt;ชื่อผู้ใช้&gt;"</code> (พิมพ์เล็กทั้งหมด) แล้วบันทึกไฟล์</span></li>
-<li><span>เปิด <code>http://localhost:8000/</code> ใน Chrome<br>พิมพ์รหัสผ่านในช่องของแอป ถ้า Chrome ถามบันทึกรหัสผ่าน กด <b>ไม่</b></span></li>
-</ol>
-</div>
-</div>
-
----
-
-## งานรวม ทาง B (2/2): แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s11-pathb-ide.webp" alt="BENTO IDE เลข 1 ที่บรรทัดตั้งค่าหัวไฟล์ เลข 2 ที่ปุ่ม Run on Emulator ป้าย LIVE และบรรทัดใน TERMINAL" style="max-height:300px"></div>
-<div class="credit">เลข 1 ที่บรรทัด <code>USE_CLASS_BROKER = True</code> เลข 2 ที่ปุ่ม Run on Emulator · ชื่อผู้ใช้ในภาพเป็นบัญชีตัวอย่าง</div>
-<div class="see"><b>ควรเห็น</b> แถบแดงขึ้น กดรับทราบแล้วแอปขึ้น "บอร์ดรับแล้ว" · ใช้บอร์ดจริงแทน MQTT Explorer ได้ถ้าส่งเข้า <code>bento/&lt;ชื่อผู้ใช้&gt;/…</code> ตามเดียวกัน</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>เปิด MQTT Explorer สร้างการเชื่อมต่อใหม่: Host <code>broker.bentoedge.com</code> Port <code>8886</code> Username และ Password ของตัวเอง เปิด Encryption (tls)<br>กด Connect แล้ว subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code></span></li>
-<li><span>Publish ไปหัวข้อท้ายหน้าแอป <code>.../elder/dev/eva-07/telemetry</code> เช่น <code>{"dev":"eva-07","seq":2,"level":92,"lvl":2,"alarms":["value_high"]}</code> (ไม่ติ๊ก retain) แถบแดงต้องขึ้น</span></li>
-<li><span>กด <b>รับทราบเตือน</b> ในแอป กด <b>OK</b> ดูแถว <code>.../cmd</code> ใน MQTT Explorer<br>Publish ตอบที่ <code>.../ack</code> ด้วย <code>{"id":1,"ok":1,"why":"acked"}</code> (<code>id</code> ตรงกับใน <code>cmd</code>)</span></li>
-<li><span>ต่อมือถือเข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก<br>เปิดเบราว์เซอร์มือถือ พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code> แล้วพิมพ์รหัสผ่านในช่องของแอปอีกครั้ง</span></li>
-</ol>
-</div>
-</div>
-
-<div class="tip">① ส่งแล้วแอปเงียบ: หัวข้อต้องตรงทุกตัวอักษรกับบรรทัดท้ายหน้าแอป และขึ้นต้น <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> ② กดรับทราบแล้ว "ไม่มีคำตอบ": ยังไม่ได้ Publish ack ที่ <code>.../ack</code> ภายใน 5 วินาที กดใหม่แล้วตอบเร็วขึ้น ③ ทาง A ไม่มีค่า: หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code></div>
-
----
-
-## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
+## ความสามารถเพิ่มเติม (ไม่บังคับ) และลองต่อเอง
 
 <div class="cols">
 <div>
-<div class="quest"><b class="lv">เพิ่มเติม 1</b> แจ้งเตือนบนเครื่อง: กด "เปิดการแจ้งเตือนบนเครื่องนี้" ทำให้อันตราย · ปิดแอปแล้วยังเตือนไหม ต่างจาก push จากเซิร์ฟเวอร์อย่างไร</div>
+<div class="quest"><b class="lv">เพิ่มเติม 1</b> แจ้งเตือนบนเครื่อง: กด "เปิดการแจ้งเตือนบนเครื่องนี้" ทำให้อันตราย ปิดแอปแล้วยังเตือนไหม ต่างจาก push จากเซิร์ฟเวอร์อย่างไร</div>
 <div class="quest"><b class="lv">เพิ่มเติม 2</b> ดู Eva Kit 2 ตัว (เพื่อนสายเดียวกันที่ยินยอม) ด้วย <code>DEVICE</code> สองค่า โดยไม่ใช้ wildcard</div>
+<div class="quest"><b class="lv">ภารกิจกลุ่ม D1</b> ติดตามแม่พิมพ์: พิมพ์รหัสแม่พิมพ์บนจอ reTerminal แบบ <a href="https://ide.bentoedge.com/?example=aiot-s09-11-two-fields-one-keyboard" target="_blank"><code>aiot-s09-11-two-fields-one-keyboard</code></a> ส่งเป็น JSON แล้วให้แอปแสดงรหัสล่าสุดผ่าน <code>SCENE_TOPICS</code> ผู้จัดการเห็นว่าแม่พิมพ์ไหนอยู่ที่เครื่องไหน</div>
 </div>
 <div>
-<div class="shot"><img src="img/course/app-danger.webp" alt="แอปขณะแถบแดงอันตรายขึ้น" style="max-height:330px"></div>
-<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส · ทำให้อันตรายแบบนี้ แล้วดูว่าแจ้งเตือนขึ้นไหมตอนแอปอยู่เบื้องหลัง</div>
+<div class="shot"><img src="img/ex/aiot-s12-07-spangroup-event-log.webp" alt="แถบบันทึกเหตุการณ์บนจอ เวลาและเหตุ" style="max-height:240px"></div>
+<div class="quest"><b class="lv">ลองต่อเอง</b> บันทึกเหตุการณ์บนจอ <a href="https://ide.bentoedge.com/?example=aiot-s12-07-spangroup-event-log" target="_blank"><code>aiot-s12-07-spangroup-event-log</code></a> แถบเวลาและเหตุ ถ้าแอปมีรายการแบบนี้ ผู้จัดการย้อนดูได้ว่าอะไรเกิดก่อนหลัง</div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 </div>
 
 ---
 
-## ดูค่าผสมจริงกับจำลองบนแอปมือถือ (ขั้น A)
+## สนามของฉัน: ให้แอปแสดงค่าที่ภารกิจใช้ตัดสิน และผสมจริง + จำลอง ขั้น A
 
-<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> ค่าบนแอปมีทั้งจริงและจำลอง<br><b>ทำ:</b> เปิดแอปโหมด scene เทียบค่า 2 ค่ากับแผงข้อความ MQTT ดูคอลัมน์ <b>ที่มา</b> ว่าค่าไหนจริงค่าไหนจำลอง แล้วเขียนไว้ใต้ภาพของแอป<br><b>ผ่านเมื่อ:</b> ภาพแอปพร้อมคำบรรยาย 2 ค่า: ค่า · ที่มา (จริง/จำลอง)</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> แอปแสดงหัวข้อที่ภารกิจของกลุ่มใช้ตัดสิน<br><b>ทำ:</b> ① อ่าน <code>on_&lt;id&gt;()</code> ว่าใช้หัวข้อไหน แล้วหาแถวนั้นในแผง <b>ข้อความ MQTT</b> (เปิดสวิตช์ <b>แผงช่าง</b> ก่อน) ② ใน <code>app.js</code> บรรทัด 47 ใส่ <code>SCENE_TOPICS: ["machine_control/press/state"],</code> (ใส่คำนำหน้าด้วย) แล้วบันทึกไฟล์ ③ โหลดแอป <code>?mode=scene</code> ใหม่ ดูส่วน <b>หน้างาน (ไม่บังคับ)</b> ④ ใน Scene แผง <b>เหตุขัดข้อง</b> แท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> ดูว่าค่าเปลี่ยนตอนไหน<br><b>ผ่านเมื่อ:</b> ภาพแอปที่ขึ้นหัวข้อของภารกิจ และบอกได้ว่าค่าไหนที่ภารกิจใช้ตัดสิน</div>
 
-<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
-
----
-
-## ต่อแอปเข้าโบรกเกอร์ห้องเรียน broker.bentoedge.com
-
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> แอปมือถือต่อโบรกเกอร์ห้องเรียนผ่าน wss (หน้าเว็บต้องเข้ารหัส ใช้พอร์ต <code>1884</code> ไม่ได้)<br><b>ทำ:</b><br>① เปิด <b>broker.bentoedge.com/me</b> ดูชื่อผู้ใช้ รหัสผ่านอยู่บนบัตร (บัตรหาย กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่หน้านั้น)<br>② ใน <code>app.js</code> ตั้ง <code>CLASS_USER</code> เป็น <code>&lt;ชื่อผู้ใช้&gt;</code> (พิมพ์เล็กทั้งหมด) แล้วบันทึกไฟล์ (แอปเริ่มที่โหมด <code>class</code> อยู่แล้ว: <code>USE_CLASS_BROKER: true</code>)<br>③ เปิดแอป พิมพ์รหัสผ่านในช่องที่ไม่โชว์ตัวอักษร ไม่เขียนลงไฟล์ ถ้า Chrome ถามบันทึกรหัสผ่าน กด <b>ไม่</b> <b>ห้าม commit รหัสผ่านลง repo หรือหน้าที่แชร์</b><br>④ topic ของแอปขึ้นต้น <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> (บรรทัด topic ท้ายหน้าแอปบอกเต็ม เช่น <code>bento/&lt;ชื่อผู้ใช้&gt;/elder/dev/eva-07/telemetry</code>) ให้ตัวส่ง (MQTT Explorer) ส่ง JSON ไปที่ topic นั้น เช่น <code>{"dev":"eva-07","seq":1,"level":50,"lvl":0}</code><br><b>ผ่านเมื่อ:</b> ป้ายหัวแอปขึ้น <code>ต่อแล้ว · โบรกเกอร์ห้องเรียน</code> และเห็นค่าที่ส่งเองบนหน้าแอป</div>
-
-<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ใช้ได้กับ Eva Kit · reTerminal โมดูล MQTT ใช้พอร์ต <code>1884</code> (ไม่เข้ารหัส) โค้ชบอกค่าที่ใช้ · Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ใช้ได้ทั้งสองพอร์ต ส่วน MQTT Explorer หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
-
----
-
-## ให้แอปแสดงค่าที่ภารกิจใช้ตัดสิน (สนามของฉัน)
-
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> แอปแสดงหัวข้อที่ภารกิจของกลุ่มใช้ตัดสิน<br><b>ทำ:</b><br>① อ่าน <code>on_&lt;id&gt;()</code> ว่าใช้หัวข้อไหน แล้วหาแถวนั้นในแผง <b>ข้อความ MQTT</b> (เปิดสวิตช์ <b>แผงช่าง</b> ก่อน)<br>② ใน <code>app.js</code> บรรทัด 47 ใส่ <code>SCENE_TOPICS: ["machine_control/press/state"],</code> (ใส่คำนำหน้าด้วย) แล้วบันทึกไฟล์<br>③ โหลดแอป <code>?mode=scene</code> ใหม่ ดูส่วน <b>หน้างาน (ไม่บังคับ)</b><br>④ ใน Scene แผง <b>เหตุขัดข้อง</b> แท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> ดูว่าค่าเปลี่ยนตอนไหน<br><b>ผ่านเมื่อ:</b> ภาพแอปที่ขึ้นหัวข้อของภารกิจ และบอกได้ว่าค่าไหนที่ภารกิจใช้ตัดสิน</div>
-
-<div class="shot"><img src="img/course/myscene-s12-app.webp" alt="เลข 1 แอปคาบ 12 ส่วนหน้างาน บรรทัด machine_control/press/state พร้อมข้อมูล เลข 2 แถวเดียวกันในแผงข้อความ MQTT ของ Scene" style="max-height:200px"></div>
+<div class="shot"><img src="img/course/myscene-s12-app.webp" alt="เลข 1 แอปคาบ 12 ส่วนหน้างาน บรรทัด machine_control/press/state พร้อมข้อมูล เลข 2 แถวเดียวกันในแผงข้อความ MQTT ของ Scene" style="max-height:150px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 ① ส่วนหน้างานของแอป ② แถวเดียวกันในแผงข้อความ MQTT</div>
 
-<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> ค่าบนแอปมีทั้งที่มาจากบอร์ดและที่ Scene จำลอง<br><b>ทำ:</b> เปิดแอปโหมด scene เทียบค่า 2 ค่ากับแผงข้อความ MQTT ดูคอลัมน์ <b>ที่มา</b>: <b>บอร์ด</b> คือมาจากบอร์ดหรือโปรแกรมที่จับคู่ <b>Scene</b> พร้อมป้าย <b>จำลอง</b> คือ Scene สร้างเอง (แท็บกรอง ทั้งหมด บอร์ด Scene) แล้วเขียนไว้ใต้ภาพของแอป<br><b>ผ่านเมื่อ:</b> ภาพแอปพร้อมคำบรรยาย 2 ค่า: ค่า และที่มา (บอร์ด หรือ Scene จำลอง)</div>
+
+<div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
 
 ---
 
@@ -887,73 +889,30 @@ clearTimeout(S.pending.timer);
 |---|---|
 | หน้าว่าง | เปิดผ่าน `http://localhost:8000` ไม่ใช่ `file://` |
 | "โหลด mqtt.js ไม่ได้" | ไม่มีเน็ต หรือแก้ `<script>` จน SRI ไม่ตรง |
-| โหมด scene ต่อไม่ได้ | +6200 · `/mqtt` · เปิดบนเครื่องที่รัน Scene |
+| โหมด scene ต่อไม่ได้ | +6200 กับ `/mqtt` และเปิดบนเครื่องที่รัน Scene |
 | แก้แล้วไม่เปลี่ยน | Shift+โหลดใหม่ หรือเปลี่ยนเลข `CACHE` ใน `sw.js` |
 | มือถือ (https) ต่อ `ws://` ไม่ได้ | ใช้ `wss://` (ทาง B หรือ A) |
 
 </div>
 <div>
 <div class="shot"><img src="img/course/app-scene-noconn.webp" alt="โหมด scene ต่อ Scene ไม่ได้ ป้ายบนหัวแอปขึ้นว่าหลุด กำลังต่อใหม่ การ์ดยังไม่มีข้อมูล" style="max-height:250px"></div>
-<div class="credit">ภาพจากแม่แบบ Mobile App · โหมด scene ต่อไม่ได้: ป้าย "หลุด กำลังต่อใหม่..." ค้าง ดูพอร์ตใน <code>url</code> ให้ตรงบรรทัด WebSocket ของแผงต่อบอร์ด</div>
+<div class="credit">ภาพจากแม่แบบ Mobile App โหมด scene ต่อไม่ได้: ป้าย "หลุด กำลังต่อใหม่..." ค้าง ดูพอร์ตใน <code>url</code> ให้ตรงบรรทัด WebSocket ของแผงต่อบอร์ด</div>
 </div>
 </div>
 
 ---
-
-## Design Thinking: เติม Mobile App ในต้นแบบ
-
-<div class="dt">
-
-**ใบงาน:** `design-thinking/dt-4-prototype_th.md` และเตรียม `dt-5-test_th.md`
-
-</div>
-
-<div class="cols">
-<div>
-
-1. ผังข้อมูล dt-4: เติมช่อง Mobile App ด้วยหัวข้อจริงของโหมดที่ใช้
-2. ติ๊ก "Mobile App เห็นค่าเดียวกัน"
-3. ผู้จัดการอยากรู้ 3 อย่าง แอปตอบได้กี่อย่าง ที่เหลือเป็นงานสปรินต์คาบ 13
-
-</div>
-<div>
-
-4. เลือกคน 1 คน (บอกแค่บทบาท) ที่จะให้ลองแอปคาบ 13 และงาน 1 อย่างที่จะให้เขาทำ
-
-<div class="shot"><img src="img/course/app-danger.webp" alt="แอปขณะแถบแดงขึ้น" style="max-height:200px"></div>
-
-</div>
-</div>
-
----
-
-<!-- video:sFsRylCQblw -->
-## ดูวิดีโอ: Progressive Web Apps in 100 Seconds // Build a PWA from Scratch
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/sFsRylCQblw" title="Progressive Web Apps in 100 Seconds // Build a PWA from Scratch" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Progressive Web Apps in 100 Seconds // Build a PWA from Scratch</b><br>ช่อง Fireship · ราว 8 นาที<br><a href="https://www.youtube.com/watch?v=sFsRylCQblw" target="_blank" rel="noopener">youtube.com/watch?v=sFsRylCQblw</a></p>
-<p><b>ดูอะไร:</b> ดูว่า manifest และ service worker ทำให้เว็บติดตั้งบนมือถือและเปิดได้แม้เน็ตไม่ดี</p>
-<p><b>ดูแล้วตอบ:</b> แอปผู้จัดการของเราต้องมีอะไรบ้าง จึงจะเพิ่มลงหน้าจอโทรศัพท์ได้เหมือนแอปทั่วไป</p>
-</div>
-</div>
-
----
-
-<!-- /video:sFsRylCQblw -->
 
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 12: คลิปความรู้
 
-<div class="clip"><b>โค้ชสุ่มให้คุณ 1 หัวข้อจากการ์ดข้างล่าง</b> ทำคลิป ยาวไม่เกิน 2:00 นาที · แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) อธิบายให้เพื่อนเข้าใจ แล้วส่งที่ space.bentoedge.com ส่งก่อนคาบ 13 หัวข้อหนึ่งมีคนได้ 2–3 คนรวมคุณ จึงต้องยกตัวอย่างจากหน้างานของตัวเอง คลิปจะได้ไม่ซ้ำกัน</div>
+<div class="clip"><b>โค้ชสุ่มให้คุณ 1 หัวข้อจากการ์ดข้างล่าง</b> ทำคลิป ยาวไม่เกิน 2:00 นาที แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) อธิบายให้เพื่อนเข้าใจ แล้วส่งที่ space.bentoedge.com ส่งก่อนคาบ 13 หัวข้อหนึ่งมีคนได้ 2–3 คนรวมคุณ จึงต้องยกตัวอย่างจากหน้างานของตัวเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in" style="grid-template-columns:repeat(5,1fr)">
-<div class="card" style="background:#124e78"><b>a1 แอปเป็นผู้รับอีกคนของ broker: MQTT ผ่าน WebSocket</b>ทำไมเบราว์เซอร์ต่อ MQTT ตรง ๆ ไม่ได้ ต้องผ่าน WebSocket และพอร์ต WebSocket ของ Scene หาได้จากตรงไหน<span class="where">อ่านที่ สไลด์ "แอปก็เป็นแค่ผู้รับอีกคนของ broker เดียวกัน"</span></div>
-<div class="card" style="background:#6a1b9a"><b>a2 เบราว์เซอร์ต่อได้ 4 ทาง ใครอ่านได้บ้าง</b>สี่ทางต่อต่างกันอย่างไร ทำไมยิ่งไกลยิ่งมีคนอ่านได้มาก และทำไมมือถือผ่านสะพานอ่านได้อย่างเดียว<span class="where">อ่านที่ สไลด์ "เบราว์เซอร์ต่อได้ 4 ทาง ยิ่งไกล ยิ่งมีคนอ่านได้มาก"</span></div>
+<div class="card" style="background:#124e78"><b>a1 แอปเป็นผู้รับอีกคนของ broker: MQTT ผ่าน WebSocket</b>ทำไมเบราว์เซอร์ต่อ MQTT ตรง ๆ ไม่ได้ ต้องผ่าน WebSocket และพอร์ต WebSocket ของ Scene หาได้จากตรงไหน<span class="where">อ่านที่ สไลด์ "แอปก็เป็นแค่ผู้รับอีกคนของ broker เดียวกัน" และ "ลองเล่น: อ่านพอร์ต WebSocket แล้วดูป้ายบนหัวแอป"</span></div>
+<div class="card" style="background:#6a1b9a"><b>a2 เบราว์เซอร์ต่อได้ 4 ทาง ใครอ่านได้บ้าง</b>สี่ทางต่อต่างกันอย่างไร ทำไมยิ่งไกลยิ่งมีคนอ่านได้มาก และทำไมมือถือผ่านสะพานอ่านได้อย่างเดียว<span class="where">อ่านที่ สไลด์ "แอปก็เป็นแค่ผู้รับอีกคนของ broker เดียวกัน" (ส่วน ต่อได้ 4 ทาง)</span></div>
 <div class="card" style="background:#00695c"><b>a3 JSON จากเน็ต: ตรวจก่อนใช้ทุกครั้ง</b>ข้อความที่มาจากเครือข่ายผิดได้แบบไหนบ้าง และแอปควรตรวจอะไรก่อนเอาค่าไปแสดง<span class="where">อ่านที่ สไลด์ "JSON จากเน็ต ตรวจก่อนใช้ทุกครั้ง"</span></div>
 <div class="card" style="background:#bf360c"><b>a4 ค่าเก่าต้องดูออกว่าเก่า</b>ทำไมเลขที่ค้างอยู่ 10 นาทีอันตราย แอปนับความเงียบอย่างไร และควรแสดงอะไรเมื่อข้อมูลขาด<span class="where">อ่านที่ สไลด์ "ค่าเก่าต้องดูออกว่าเก่า: แอปนับความเงียบเอง"</span></div>
-<div class="card" style="background:#455a64"><b>a5 คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ</b>คำสั่งเดียวมีผลได้สามแบบอะไรบ้าง ทำไมต้องรอคำยืนยัน และระบบจริงขีดเส้นไว้อย่างไรว่ามือถือสั่งอะไรได้<span class="where">อ่านที่ สไลด์ "คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ" และ "สั่งอะไรได้จากมือถือ"</span></div>
+<div class="card" style="background:#455a64"><b>a5 คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ</b>คำสั่งเดียวมีผลได้สามแบบอะไรบ้าง ทำไมต้องรอคำยืนยัน และระบบจริงขีดเส้นไว้อย่างไรว่ามือถือสั่งอะไรได้<span class="where">อ่านที่ สไลด์ "คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ" และ "ของจริงในแอป: คำสั่งเดียว ผลได้สามแบบ และสั่งอะไรได้จากมือถือ"</span></div>
 </div>
 
 <div class="tip"><b>เล่า 3 เรื่อง</b> ① มันคืออะไร ② มีประโยชน์อย่างไร ③ เทคนิคง่าย ๆ ที่ช่วยให้เข้าใจ เช่น เปรียบเทียบกับของใกล้ตัว<br>ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
@@ -962,37 +921,41 @@ clearTimeout(S.pending.timer);
 
 <!-- clip:end -->
 
-<!-- video:pabKK_ZYI40 -->
-## การบ้าน ดูวิดีโอ: MQTT vs. WebSockets for IoT
+## การบ้าน: ดูวิดีโอ 3 เรื่อง แล้วตอบเรื่องละ 1 ข้อ
 
+<div class="hw3">
+<!-- video:sFsRylCQblw -->
 <div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/pabKK_ZYI40" title="MQTT vs. WebSockets for IoT" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<iframe width="208" height="117" src="https://www.youtube.com/embed/sFsRylCQblw" title="Progressive Web Apps in 100 Seconds // Build a PWA from Scratch" loading="lazy" frameborder="0" allowfullscreen></iframe>
 <div>
-<p><b>MQTT vs. WebSockets for IoT</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=pabKK_ZYI40" target="_blank" rel="noopener">youtube.com/watch?v=pabKK_ZYI40</a></p>
-<p><b>ดูอะไร:</b> แยกให้ออกว่า WebSocket คือทางเชื่อม ส่วน MQTT คือภาษาที่คุยกันบนทางนั้น</p>
+<p><b>Progressive Web Apps in 100 Seconds // Build a PWA from Scratch</b> ช่อง Fireship ราว 8 นาที <a href="https://www.youtube.com/watch?v=sFsRylCQblw" target="_blank" rel="noopener">youtube.com/watch?v=sFsRylCQblw</a></p>
+<p><b>ดูแล้วตอบ:</b> แอปผู้จัดการของเราต้องมีอะไรบ้าง จึงจะเพิ่มลงหน้าจอโทรศัพท์ได้เหมือนแอปทั่วไป</p>
+</div>
+</div>
+<!-- /video:sFsRylCQblw -->
+<!-- video:pabKK_ZYI40 -->
+<div class="vid">
+<iframe width="208" height="117" src="https://www.youtube.com/embed/pabKK_ZYI40" title="MQTT vs. WebSockets for IoT" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>MQTT vs. WebSockets for IoT</b> ช่อง HiveMQ ราว 6 นาที <a href="https://www.youtube.com/watch?v=pabKK_ZYI40" target="_blank" rel="noopener">youtube.com/watch?v=pabKK_ZYI40</a></p>
 <p><b>ดูแล้วตอบ:</b> ทำไมเบราว์เซอร์ต่อ broker ด้วย MQTT ธรรมดาไม่ได้ ต้องผ่าน WebSocket</p>
 </div>
 </div>
-
----
-
 <!-- /video:pabKK_ZYI40 -->
-
 <!-- video:cTtc90jCULU -->
-## การบ้าน ดูวิดีโอ: Usability Heuristic 1: Visibility of System Status
-
 <div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/cTtc90jCULU" title="Usability Heuristic 1: Visibility of System Status" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<iframe width="208" height="117" src="https://www.youtube.com/embed/cTtc90jCULU" title="Usability Heuristic 1: Visibility of System Status" loading="lazy" frameborder="0" allowfullscreen></iframe>
 <div>
-<p><b>Usability Heuristic 1: Visibility of System Status</b><br>ช่อง NNgroup · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=cTtc90jCULU" target="_blank" rel="noopener">youtube.com/watch?v=cTtc90jCULU</a></p>
-<p><b>ดูอะไร:</b> ดูว่าระบบที่ดีบอกผู้ใช้เสมอว่าตอนนี้เกิดอะไรขึ้น</p>
+<p><b>Usability Heuristic 1: Visibility of System Status</b> ช่อง NNgroup ราว 3 นาที <a href="https://www.youtube.com/watch?v=cTtc90jCULU" target="_blank" rel="noopener">youtube.com/watch?v=cTtc90jCULU</a></p>
 <p><b>ดูแล้วตอบ:</b> ถ้าค่าบนแอปค้างมา 10 นาที แอปเราบอกผู้ใช้อย่างไรว่าค่านี้เก่าแล้ว</p>
 </div>
 </div>
+<!-- /video:cTtc90jCULU -->
+</div>
+
+<div class="tip" style="font-size:.7em"><b>คลิปสัปดาห์ที่ 12</b> ดูโจทย์ในหน้าก่อน ส่งก่อนคาบ 13</div>
 
 ---
-
-<!-- /video:cTtc90jCULU -->
 
 ## สรุปท้ายคาบ (5 นาที)
 
@@ -1006,11 +969,13 @@ s12 | กิจกรรม _/5 | มั่นใจ _/5 | โหมดที่
 **กฎหนึ่งบรรทัดของวันนี้**
 
 <ul class="anim-in">
-<li>เบราว์เซอร์ต่อ MQTT ผ่าน <b>WebSocket</b> (+6200 ที่ <code>/mqtt</code> · หน้า https ใช้ wss)</li>
+<li>เบราว์เซอร์ต่อ MQTT ผ่าน <b>WebSocket</b> (+6200 ที่ <code>/mqtt</code> หน้า https ใช้ wss)</li>
 <li><b>ค่าเก่าต้องดูออกว่าเก่า</b> ยังไม่มีค่า ห้ามขึ้น 0</li>
 <li>คำสั่ง: <b>ยืนยัน → id → รอ ack</b> เงียบไม่ใช่สำเร็จ</li>
 <li>ใช้สะพานหรือโบรกเกอร์ ต้องรู้ <b>ใครอ่านได้บ้าง</b></li>
 </ul>
+
+<div class="dt" style="font-size:.7em"><b>Design Thinking</b> ใบงาน <code>design-thinking/dt-4-prototype_th.md</code> และเตรียม <code>dt-5-test_th.md</code>: ① เติมช่อง Mobile App ในผังข้อมูล dt-4 ด้วยหัวข้อจริงของโหมดที่ใช้ ② ติ๊ก "Mobile App เห็นค่าเดียวกัน" ③ ผู้จัดการอยากรู้ 3 อย่าง แอปตอบได้กี่อย่าง ที่เหลือเป็นงานสปรินต์คาบ 13 ④ เลือกคน 1 คน (บอกแค่บทบาท) ที่จะให้ลองแอปคาบ 13 และงาน 1 อย่างที่จะให้เขาทำ</div>
 
 </div>
 <div class="c40">
@@ -1024,7 +989,7 @@ s12 | กิจกรรม _/5 | มั่นใจ _/5 | โหมดที่
 
 </div>
 
-<div class="shot"><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับแล้ว" style="max-height:230px"></div>
+<div class="shot"><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับแล้ว" style="max-height:200px"></div>
 
 </div>
 </div>
