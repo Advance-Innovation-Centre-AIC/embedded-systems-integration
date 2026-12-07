@@ -40,6 +40,7 @@ section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
 section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
 section.sec a { color:#fff; text-decoration:underline; }
 section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+section.sec table.prep th, section.sec table.prep td { background:rgba(0,0,0,.28); color:#fff; border:1px solid rgba(255,255,255,.4); padding:.3em .5em; text-align:left; vertical-align:top; } section.sec table.prep th { background:rgba(0,0,0,.5); } section.sec table.prep tr { background:none; }
 .chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
 .chal b { color:#bf360c; }
 section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
@@ -292,8 +293,13 @@ Embedded Systems Integration · คาบ 8 / 15
 # ปูพื้นก่อนลงมือ: สองภาพที่ใช้ทั้งคาบ
 
 <div class="anim-in">
-<div class="flow"><b>เครื่องสถานะ<br>อยู่ในสถานะเดียวเสมอ</b><i>→</i><b>SIM · LIVE · ขาด<br>บนจอของเรา</b><i>→</i><b>HUD ในเกม<br>คือ HMI ของฉัน</b><i>→</i><b>ทดสอบ 3 วินาที<br>ก่อนสาธิต</b></div>
-<div class="lead">ทั้งสองภาพมีหน้า "ลองเล่น" ราว 3 นาทีบน BENTO Emulator</div>
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.78em;line-height:1.3;color:#fff">
+<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<tbody>
+<tr><td><b>1 เครื่องสถานะ</b></td><td>ชี้ภาพป้าย SIM → LIVE → ขาด ถามห้องว่า "ป้ายบนจอเราเป็นได้กี่สถานะพร้อมกัน"</td><td>เปิด <code>aiot-s12-01-state-machine</code> รัน ดูป้าย OK → WARN → ALERT แล้วสลับลำดับตรวจใน <code>level_of()</code> รันซ้ำ</td><td>เขียนเงื่อนไขเตือนหลายระดับให้ถูกลำดับ: ตรวจระดับเข้มสุดก่อน ไม่งั้นป้ายแดงไม่มีวันขึ้น</td></tr>
+<tr><td><b>2 HUD ในเกม = HMI ของฉัน</b></td><td>ชี้จอ reTerminal ฟาร์มบ้านสวน ถามห้องว่า "ใน 3 วินาที เห็นอะไรก่อน" แล้วไล่สี่อย่างที่ต้องเห็น</td><td>เปิด <code>hmi-ai-machine-vibration</code> รัน มอง 3 วินาที หันหนี ตอบว่าปกติไหม ต้องทำอะไร แล้วชี้สี่อย่างบนจอ</td><td>วางป้ายสถานะ ตัวเลขใหญ่ คำบอก และปุ่มรับทราบบนจอของเรา ให้คนอ่านรู้เรื่องใน 3 วินาที</td></tr>
+</tbody></table>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 8 นาที · วิดีโอ State Machines ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -331,22 +337,6 @@ Embedded Systems Integration · คาบ 8 / 15
 <div class="credit">ป้าย SIM / LIVE / ขาด ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a></div>
 
 ---
-
-<!-- video:-Yicg2TTMPs -->
-## ดูวิดีโอ: Understanding State Machines, Part 1: What Are They?
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/-Yicg2TTMPs" title="Understanding State Machines, Part 1: What Are They?" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Understanding State Machines, Part 1: What Are They?</b><br>ช่อง MATLAB · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=-Yicg2TTMPs" target="_blank" rel="noopener">youtube.com/watch?v=-Yicg2TTMPs</a></p>
-<p><b>ดูอะไร:</b> ดูว่าระบบอยู่ในสถานะเดียวเสมอ และเปลี่ยนสถานะเมื่อมีเหตุการณ์ตามเงื่อนไข</p>
-<p><b>ดูแล้วตอบ:</b> จอของเรามีสถานะอะไรบ้าง และเหตุการณ์ไหนพาจากสถานะหนึ่งไปอีกสถานะ</p>
-</div>
-</div>
-
----
-
-<!-- /video:-Yicg2TTMPs -->
 
 ## ลองเล่น: สามสถานะกับเส้นแบ่ง
 
@@ -1062,6 +1052,21 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
+<!-- video:-Yicg2TTMPs -->
+## การบ้าน ดูวิดีโอ: Understanding State Machines, Part 1: What Are They?
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/-Yicg2TTMPs" title="Understanding State Machines, Part 1: What Are They?" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Understanding State Machines, Part 1: What Are They?</b><br>ช่อง MATLAB · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=-Yicg2TTMPs" target="_blank" rel="noopener">youtube.com/watch?v=-Yicg2TTMPs</a></p>
+<p><b>ดูอะไร:</b> ดูว่าระบบอยู่ในสถานะเดียวเสมอ และเปลี่ยนสถานะเมื่อมีเหตุการณ์ตามเงื่อนไข</p>
+<p><b>ดูแล้วตอบ:</b> จอของเรามีสถานะอะไรบ้าง และเหตุการณ์ไหนพาจากสถานะหนึ่งไปอีกสถานะ</p>
+</div>
+</div>
+
+---
+
+<!-- /video:-Yicg2TTMPs -->
 
 ## สรุปท้ายคาบ (5 นาที)
 
