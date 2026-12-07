@@ -178,7 +178,7 @@ Embedded Systems Integration · คาบ 4 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุปท้ายคาบ</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ตัวอย่าง hmi-ai-* ใช้ได้เฉพาะ Eva Kit · บอร์ดยังไม่พร้อม ทุกกิจกรรมเริ่มบน Emulator ได้ · ภารกิจ Scene ดูผลในคาบ 9 · <code>ai_baby_cry</code> (<code>hmi-living-scene-mid</code>) · <code>ai_motor_advisory</code> (<code>hmi-industry-scene-mid</code>) · <code>ai_cough_trend</code> (<code>hmi-healthcare-scene-mid</code>) โค้ชพาอ่านโค้ด อ่านและรันใน Emulator เท่านั้น ไม่ใช่ตัวอย่าง hmi-ai-*</div>
+<div class="credit">ภาพจาก BENTO Emulator · ตัวอย่าง hmi-ai-* ใช้ได้เฉพาะ Eva Kit · บอร์ดยังไม่พร้อม ทุกกิจกรรมเริ่มบน Emulator ได้ · ภารกิจ Scene ดูผลในคาบ 9 · <code>ai_baby_cry</code> (<code>hmi-living-scene-mid</code>) · <code>ai_motor_advisory</code> (<code>hmi-industry-scene-mid</code>) · <code>ai_cough_trend</code> (<code>hmi-healthcare-scene-mid</code>) ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 อ่านและรันใน Emulator เท่านั้น ไม่ใช่ตัวอย่าง hmi-ai-*</div>
 
 ---
 
@@ -691,7 +691,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ ชื่อโมเดล Cough Detection คะแนน และตัวนับครั้ง"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> · ใช้จริง: ตึกผู้ป่วยนับเสียงไอรายโซน (ภารกิจ Scene <code>ai_cough_trend</code> ตัวอย่างของภารกิจคือ <code>hmi-healthcare-scene-mid</code> อ่านและรันใน Emulator เท่านั้น โค้ชพาอ่านโค้ด)</div>
+<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> · ใช้จริง: ตึกผู้ป่วยนับเสียงไอรายโซน (ภารกิจ Scene <code>ai_cough_trend</code> ตัวอย่างของภารกิจคือ <code>hmi-healthcare-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10)</div>
 </div>
 <div>
 <p><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> ในแท็บที่ขึ้น <b>Connected</b> (<b>Examples</b> → <b>Open in Python</b>)</p>
@@ -844,7 +844,7 @@ def gate(history, enter_at, confirm_at):
 </div>
 </div>
 
-<div class="tip"><b>บอร์ดยังไม่พร้อม</b> ข้อ 2 ทำบน Emulator ได้ทั้งหมด ผลเป็นผลจำลอง · ใช้จริง: จอเฝ้าห้องเด็กเตือนพ่อแม่ (Scene <code>ai_baby_cry</code> ใช้ตัวอย่างชื่อ <code>hmi-living-scene-mid</code> อ่านและรันใน Emulator เท่านั้น โค้ชพาอ่านโค้ด) · ① ถามตัวเองว่า "ถ้าเตือนบ่อยไป คนหน้างานจะทำอะไร" ② <code>5, 60000</code> แปลว่า 5 ครั้งใน 60 วินาที ③ ดูคอมเมนต์ <code># one event row [model, class, onset ms, peak %, length ms, id]</code></div>
+<div class="tip"><b>บอร์ดยังไม่พร้อม</b> ข้อ 2 ทำบน Emulator ได้ทั้งหมด ผลเป็นผลจำลอง · ใช้จริง: จอเฝ้าห้องเด็กเตือนพ่อแม่ (Scene <code>ai_baby_cry</code> ใช้ตัวอย่างชื่อ <code>hmi-living-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10) · ① ถามตัวเองว่า "ถ้าเตือนบ่อยไป คนหน้างานจะทำอะไร" ② <code>5, 60000</code> แปลว่า 5 ครั้งใน 60 วินาที ③ ดูคอมเมนต์ <code># one event row [model, class, onset ms, peak %, length ms, id]</code></div>
 
 ---
 
@@ -925,7 +925,7 @@ def gate(history, enter_at, confirm_at):
 </div>
 </div>
 
-<div class="credit" style="padding-right:60px">ภาพจาก BENTO Emulator<br><code>ai_motor_advisory</code> (<code>hmi-industry-scene-mid</code>) และ <code>ai_baby_cry</code> (<code>hmi-living-scene-mid</code>) โค้ชพาอ่านโค้ด อ่านและรันใน Emulator เท่านั้น</div>
+<div class="credit" style="padding-right:60px">ภาพจาก BENTO Emulator<br><code>ai_motor_advisory</code> (<code>hmi-industry-scene-mid</code>) และ <code>ai_baby_cry</code> (<code>hmi-living-scene-mid</code>) ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 อ่านและรันใน Emulator เท่านั้น</div>
 
 ---
 

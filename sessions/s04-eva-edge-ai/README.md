@@ -30,7 +30,7 @@
 | <img src="../../slides/img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น" width="150"> | **เพิ่มเติม A** ฟังเครื่องจักรสั่นผิดปกติ | โรงงานเตือนให้ซ่อม แต่คนกับเครื่องเป็นผู้ตัดสินใจหยุด | [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) · Scene `ai_motor_advisory` |
 | (ไม่มีภาพ) | **งานรวม** สร้าง AI ที่ตอบว่าไม่แน่ใจได้ | อุปกรณ์หน้างานของฉัน ใช่ = เตือน · ไม่แน่ใจ = ให้คนไปดู · ไม่ใช่ = เงียบ | [`s04_confidence_gate.py`](examples/s04_confidence_gate.py) + ไฟ LED |
 
-บอร์ดยังไม่พร้อม: ทุกกิจกรรมเริ่มบน **Run on Emulator** ได้ ผลของ AI เป็นผลจำลอง ภารกิจ Scene ข้างบนดูผลในคาบ 9 · `ai_baby_cry` (`hmi-living-scene-mid`) · `ai_motor_advisory` (`hmi-industry-scene-mid`) · `ai_cough_trend` (`hmi-healthcare-scene-mid`) โค้ชพาอ่านโค้ด อ่านและรันใน Emulator เท่านั้น ไม่ใช่ตัวอย่าง `hmi-ai-*` ในตาราง วันนี้ `SCENE_IP` ว่าง
+บอร์ดยังไม่พร้อม: ทุกกิจกรรมเริ่มบน **Run on Emulator** ได้ ผลของ AI เป็นผลจำลอง ภารกิจ Scene ข้างบนดูผลในคาบ 9 · `ai_baby_cry` (`hmi-living-scene-mid`) · `ai_motor_advisory` (`hmi-industry-scene-mid`) · `ai_cough_trend` (`hmi-healthcare-scene-mid`) ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 อ่านและรันใน Emulator เท่านั้น ไม่ใช่ตัวอย่าง `hmi-ai-*` ในตาราง วันนี้ `SCENE_IP` ว่าง
 
 ## 1. เมื่อจบคาบ ทำอะไรได้
 
@@ -98,7 +98,7 @@
 **วิธีเปิดตัวอย่างทุกกิจกรรม** (ใน IDE แท็บที่ขวาบนขึ้น **Connected**): กด **Examples** > พิมพ์ id ในช่อง **Search examples...** > คลิกการ์ด > กด **Open in Python** ถ้า **Program to Device** ถามว่าแทนที่โปรแกรมเดิมบนบอร์ดไหม ให้กด **Replace** ลิงก์ id ในใบงานเปิด IDE แท็บใหม่ที่ยังไม่ได้ Connect จึงใช้ดูโค้ดหรือลองบน Emulator เท่านั้น
 
 ### กิจกรรม 1 นับเสียงไอด้วยโมเดลในบอร์ด
-- **ตัวอย่าง:** [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) · ใช้จริง: ตึกผู้ป่วยนับเสียงไอรายโซน (ภารกิจ Scene `ai_cough_trend` ตัวอย่างของภารกิจคือ `hmi-healthcare-scene-mid` อ่านและรันใน Emulator เท่านั้น โค้ชพาอ่านโค้ด)
+- **ตัวอย่าง:** [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) · ใช้จริง: ตึกผู้ป่วยนับเสียงไอรายโซน (ภารกิจ Scene `ai_cough_trend` ตัวอย่างของภารกิจคือ `hmi-healthcare-scene-mid` อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10)
 - **เป้า:** เห็น AI ในบอร์ดทำงาน และรู้ว่าผลของมันคือ "คลาสกับคะแนน"
 - **ทำ:**
   1. เปิด [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) ปล่อยบรรทัด 1 `SCENE_IP = ""` ว่างไว้
@@ -155,7 +155,7 @@
 - **ติดขัด:** ทดสอบติดกันเร็วไป ให้เว้นครั้งละ 3 วินาทีจนคำตอบกลับเป็น "ไม่ใช่" ก่อนครั้งถัดไป
 
 ### กิจกรรม 4 ปรับ AI ให้เข้ากับหน้างานของฉัน
-- **ตัวอย่าง:** เลือก 1 แถว · ใช้จริง: จอเฝ้าห้องเด็กเตือนพ่อแม่ (Scene `ai_baby_cry` ใช้ตัวอย่างชื่อ `hmi-living-scene-mid` อ่านและรันใน Emulator เท่านั้น โค้ชพาอ่านโค้ด) หรือจอเฝ้าไอรายโซน (ภารกิจ Scene `ai_cough_trend` ตัวอย่างของภารกิจคือ `hmi-healthcare-scene-mid` อ่านและรันใน Emulator เท่านั้น โค้ชพาอ่านโค้ด)
+- **ตัวอย่าง:** เลือก 1 แถว · ใช้จริง: จอเฝ้าห้องเด็กเตือนพ่อแม่ (Scene `ai_baby_cry` ใช้ตัวอย่างชื่อ `hmi-living-scene-mid` อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10) หรือจอเฝ้าไอรายโซน (ภารกิจ Scene `ai_cough_trend` ตัวอย่างของภารกิจคือ `hmi-healthcare-scene-mid` อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10)
 - **เป้า:** เปลี่ยนตัวเลขหนึ่งตัวในโปรแกรม AI ด้วยเหตุผลจากหน้างานจริงในบทสัมภาษณ์ และชี้ได้ว่าอะไรออกจากบอร์ด
 - **ทำ:**
   1. เปิด 1 แถวที่ใกล้หน้างานที่สุด
@@ -247,7 +247,7 @@
 - **เพิ่มเติม A ฟังเครื่องจักรสั่นผิดปกติ (สายโรงงาน):** ใช้จริง: โรงงานเตือนให้ซ่อม (Scene `ai_motor_advisory` ใช้ตัวอย่างชื่อ `hmi-industry-scene-mid` อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10) ติดตั้งโมเดล Anomalous Vibration ตามหัวข้อ "ติดตั้งโมเดลจาก Local Edge AI Store" แล้วรัน [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) (ตั้ง `BUILTIN = False` บรรทัด 71 จึงต้องมีโมเดลจาก Store บนบอร์ด) **ถ้าบอร์ดพร้อม** ติดบอร์ดบนพัดลมตั้งโต๊ะ
   - **ควรเห็น:** คะแนนผิดปกติต่างกันชัดระหว่างพัดลมปกติกับพัดลมที่ติดเทปถ่วงใบพัดข้างเดียว
   - **บอร์ดยังไม่พร้อม:** กด **Run on Emulator** ดูจอ "โมเดล AnomalousVibration ทำงานอยู่" ผลเป็นผลจำลอง
-- **เพิ่มเติม B เด็กร้องนานแค่ไหน:** ใช้จริง: เตือนพ่อแม่เมื่อเด็กร้องนาน (Scene `ai_baby_cry` ใช้ตัวอย่างชื่อ `hmi-living-scene-mid` อ่านและรันใน Emulator เท่านั้น โค้ชพาอ่านโค้ด) **ถ้าบอร์ดพร้อม** ส่ง [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch) ลงบอร์ด เปิดคลิปเสียงเด็กร้องที่เตรียมไว้ (ข้อ 3) ต่อเนื่อง 25 วินาที
+- **เพิ่มเติม B เด็กร้องนานแค่ไหน:** ใช้จริง: เตือนพ่อแม่เมื่อเด็กร้องนาน (Scene `ai_baby_cry` ใช้ตัวอย่างชื่อ `hmi-living-scene-mid` อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10) **ถ้าบอร์ดพร้อม** ส่ง [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch) ลงบอร์ด เปิดคลิปเสียงเด็กร้องที่เตรียมไว้ (ข้อ 3) ต่อเนื่อง 25 วินาที
   - **ควรเห็น:** แถบแดงขึ้นหลังร้องเกิน 20 วินาที แตะ "รับทราบ" แล้วปิด และเล่าได้ว่าทำไม "รับทราบ" ไม่เท่ากับ "หายแล้ว"
   - **บอร์ดยังไม่พร้อม:** กด **Run on Emulator** ดูบรรทัด "ร้องมา __ วินาที"
 
