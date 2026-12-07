@@ -188,7 +188,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 | | กิจกรรม | ควรเห็นเมื่อเสร็จ |
 |---|---|---|
 | <img src="img/course/s13-mission-supervisory-pass.webp" alt="การ์ดภารกิจของ Scene ขึ้น Pass" style="height:34px;filter:none"> | **1 เช็กลิสต์ระดับ 1** ค่าเดียวกันครบ 4 ชิ้น แล้วให้ Scene ตัดสินภารกิจของสาย | แถวของเราในแผงข้อความ MQTT และการ์ดภารกิจที่สรุปผลแล้ว |
-| <img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ" style="height:34px;filter:none"> | **2 กันเตือนผิด** ยืนยัน N รอบ | ค่าวูบเดียวไม่เตือน และตอบได้ว่าเตือนช้าลงกี่วินาที |
+| <img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ" style="height:34px;filter:none"> | **2 กันเตือนผิด** ยืนยัน N รอบ | ค่าวูบเดียวไม่นับ เตือนน้อยครั้งกว่า และตอบได้ว่าเตือนช้าลงกี่วินาที |
 | <img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นที่ผู้ทดสอบเห็น" style="height:34px;filter:none"> | **3 สคริปต์ทดสอบ 3 งาน** | 3 ประโยคเป็นคำของผู้ใช้ ไม่มีคำเทคนิค |
 | <img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับคำสั่งแล้ว" style="height:34px;filter:none"> | **4 ทดสอบกับผู้ใช้ 1 คน** เพื่อนต่างสาย | ใบงาน dt-5 มีผลครบ 3 งาน และคำพูดคำต่อคำ |
 | <img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอที่แก้ปุ่มรับทราบให้อยู่ใต้กล่องเตือน" style="height:34px;filter:none"> | **งานรวม** แก้ 1 จุด แล้วทดสอบซ้ำ | งานที่เคยติด รอบ 2 สำเร็จหรือเร็วขึ้น |
@@ -494,8 +494,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="play">
 <div>
-<div style="border:2px dashed #90a4ae;border-radius:10px;padding:.3em .6em;font-size:.56em;color:#546e7a;margin-bottom:.3em">ภาพขั้น 5–7 (จอ reTerminal ใน Emulator กับแอปที่ขึ้นค่าเดียวกัน) ยังไม่มี รอภาพจริง ระหว่างนี้ป้าย SIM ดูได้ในหน้า "ชิ้นไหนไม่ขึ้น? ไล่จากต้นทาง แก้จุดพังแรกก่อน"</div>
-<figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับคำสั่งแล้ว" style="max-height:165px;display:block;margin:0 auto"><figcaption style="text-align:center">ขั้น 8: แอปขึ้น "บอร์ดรับแล้ว คำสั่ง #n" (แม่แบบ Mobile App ของคอร์ส)</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับคำสั่งแล้ว" style="max-height:165px;display:block;margin:0 auto"><figcaption style="text-align:center">ขั้น 8: แอปขึ้น "บอร์ดรับแล้ว คำสั่ง #n" (แม่แบบ Mobile App ของคอร์ส โหมดทดลอง ข้อมูลจำลอง)</figcaption></figure>
 <div class="hasb" style="font-size:.6em"><b>ถ้ามีบอร์ด (โค้ชสาธิตบน reTerminal ของโค้ช)</b>
 <ol style="margin:.1em 0;padding-left:1.4em">
 <li>เปิดไฟล์ reTerminal ของเรา กด <b>Program to Device</b> แอปโหมด scene เปิดค้างไว้ ป้ายต้องเป็น <b>ส่งต่อให้ reTerminal: เปิด</b></li>
@@ -559,7 +558,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="play">
 <div>
-<figure style="margin:0"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ" style="max-height:150px;display:block;margin:0 auto;filter:none"><figcaption>ขั้น 1: <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> ภาพจาก BENTO Emulator</figcaption></figure>
+<figure style="margin:0"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ" style="max-height:150px;display:block;margin:0 auto;filter:none"><figcaption>ขั้น 1: <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> ภาพจาก BENTO Emulator ภาพท้ายรอบ: เชื่อทันทีเตือน 6 ครั้ง ยืนยัน 3 รอบเตือน 1 ครั้ง</figcaption></figure>
 
 ```python
 # ขั้น 3 ก: วางเหนือบรรทัด while True:
@@ -579,7 +578,7 @@ pending, streak = 0, 0
 <div>
 <div class="think" style="font-size:.72em"><b>ทาย</b> ค่ากระโดดวูบเดียว ป้ายซ้ายกับป้ายขวาจะต่างกันอย่างไร</div>
 <ol class="steps" style="font-size:.72em">
-<li><span><b>รัน</b> เปิด <code>aiot-s12-02-confirm-n</code> กด <b>Open in Python</b> แล้ว <b>▶ Run on Emulator</b> รอช่องสถานะมุมขวาบนขึ้น <b>done</b> ดูป้ายสองใบตอนค่าวูบ</span></li>
+<li><span><b>รัน</b> เปิด <code>aiot-s12-02-confirm-n</code> กด <b>Open in Python</b> แล้ว <b>▶ Run on Emulator</b> รอช่องสถานะมุมขวาบนขึ้น <b>done</b> ดูป้ายสองใบตอนค่าวูบ แล้วอ่านตัวเลข <b>เปลี่ยนแล้ว</b> ใต้ป้ายท้ายรอบ</span></li>
 <li><span><b>อ่าน</b> ในตัวอย่าง บรรทัด 87–88 (<code>pending</code> <code>streak</code>) และ 103–110 (นับ streak เปลี่ยนเมื่อครบ <code>CONFIRM_N</code>) แล้วในไฟล์ Eva ของเรา หาบรรทัด <code>V["level"] = judge(...)</code> (ราวบรรทัด 378)</span></li>
 <li><span><b>แก้</b> ใส่โค้ดในกรอบซ้ายตามจุด ก กับ ข ตั้ง N เอง เขียนเหตุผลของ N ในหัวไฟล์ แล้ว <b>▶ Run on Emulator</b></span></li>
 <li><span><b>ทำ</b> ที่แผง <b>HW</b> หมุนลูกบิดข้ามเกณฑ์แล้วรีบหมุนกลับ จอต้องไม่เตือน หมุนค้างไว้ จอต้องเตือน</span></li>
@@ -632,8 +631,8 @@ pending, streak = 0, 0
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุ"><figcaption>จอของเพื่อนต่างสาย เช่น <code>hmi-elder-care-scene-basic</code>: เราไม่เคยเห็น เหมือนผู้ใช้จริง</figcaption></figure>
-<figure><img src="img/course/app-acked.webp" alt="แอปรับทราบแล้ว บอร์ดรับแล้ว"><figcaption>งาน 3: รับทราบจากแอปบนโน้ตบุ๊ก Scene</figcaption></figure>
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ Emulator ตัวอย่างบ้านพักผู้สูงอายุ"><figcaption>จอของเพื่อนต่างสาย เช่น <code>hmi-elder-care-scene-basic</code>: เราไม่เคยเห็น เหมือนผู้ใช้จริง</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="แอปรับทราบแล้ว บอร์ดรับแล้ว"><figcaption>งาน 3: รับทราบจากแอปบนโน้ตบุ๊ก Scene (ภาพโหมดทดลอง ข้อมูลจำลอง)</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator และแม่แบบ Mobile App</div>
 </div>

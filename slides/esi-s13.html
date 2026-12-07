@@ -40,7 +40,7 @@
 <tr>
 <td><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ" style="height:34px;filter:none" /></td>
 <td><strong>2 กันเตือนผิด</strong> ยืนยัน N รอบ</td>
-<td>ค่าวูบเดียวไม่เตือน และตอบได้ว่าเตือนช้าลงกี่วินาที</td>
+<td>ค่าวูบเดียวไม่นับ เตือนน้อยครั้งกว่า และตอบได้ว่าเตือนช้าลงกี่วินาที</td>
 </tr>
 <tr>
 <td><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นที่ผู้ทดสอบเห็น" style="height:34px;filter:none" /></td>
@@ -321,8 +321,7 @@
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-1-%E0%B9%80%E0%B8%8A%E0%B9%87%E0%B8%81%E0%B8%A5%E0%B8%B4%E0%B8%AA%E0%B8%95%E0%B9%8C%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A-1-23-reterminal-%E0%B9%81%E0%B8%A5%E0%B8%B0-mobile-app">กิจกรรม 1 เช็กลิสต์ระดับ 1 (2/3) reTerminal และ Mobile App</h2>
 <div class="play">
 <div>
-<div style="border:2px dashed #90a4ae;border-radius:10px;padding:.3em .6em;font-size:.56em;color:#546e7a;margin-bottom:.3em">ภาพขั้น 5–7 (จอ reTerminal ใน Emulator กับแอปที่ขึ้นค่าเดียวกัน) ยังไม่มี รอภาพจริง ระหว่างนี้ป้าย SIM ดูได้ในหน้า "ชิ้นไหนไม่ขึ้น? ไล่จากต้นทาง แก้จุดพังแรกก่อน"</div>
-<figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับคำสั่งแล้ว" style="max-height:165px;display:block;margin:0 auto" /><figcaption style="text-align:center">ขั้น 8: แอปขึ้น "บอร์ดรับแล้ว คำสั่ง #n" (แม่แบบ Mobile App ของคอร์ส)</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับคำสั่งแล้ว" style="max-height:165px;display:block;margin:0 auto" /><figcaption style="text-align:center">ขั้น 8: แอปขึ้น "บอร์ดรับแล้ว คำสั่ง #n" (แม่แบบ Mobile App ของคอร์ส โหมดทดลอง ข้อมูลจำลอง)</figcaption></figure>
 <div class="hasb" style="font-size:.6em"><b>ถ้ามีบอร์ด (โค้ชสาธิตบน reTerminal ของโค้ช)</b>
 <ol style="margin:.1em 0;padding-left:1.4em">
 <li>เปิดไฟล์ reTerminal ของเรา กด <b>Program to Device</b> แอปโหมด scene เปิดค้างไว้ ป้ายต้องเป็น <b>ส่งต่อให้ reTerminal: เปิด</b></li>
@@ -382,7 +381,7 @@
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-2-%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%95%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B8%9C%E0%B8%B4%E0%B8%94-%E0%B8%A2%E0%B8%B7%E0%B8%99%E0%B8%A2%E0%B8%B1%E0%B8%99-n-%E0%B8%A3%E0%B8%AD%E0%B8%9A">กิจกรรม 2 กันเตือนผิด: ยืนยัน N รอบ</h2>
 <div class="play">
 <div>
-<figure style="margin:0"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ" style="max-height:150px;display:block;margin:0 auto;filter:none" /><figcaption>ขั้น 1: <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> ภาพจาก BENTO Emulator</figcaption></figure>
+<figure style="margin:0"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ" style="max-height:150px;display:block;margin:0 auto;filter:none" /><figcaption>ขั้น 1: <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> ภาพจาก BENTO Emulator ภาพท้ายรอบ: เชื่อทันทีเตือน 6 ครั้ง ยืนยัน 3 รอบเตือน 1 ครั้ง</figcaption></figure>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># ขั้น 3 ก: วางเหนือบรรทัด while True:</span>
 CONFIRM_N = <span class="hljs-number">3</span>              <span class="hljs-comment"># ช้าลง 3 x READ_MS</span>
 pending, streak = <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
@@ -399,7 +398,7 @@ pending, streak = <span class="hljs-number">0</span>, <span class="hljs-number">
 <div>
 <div class="think" style="font-size:.72em"><b>ทาย</b> ค่ากระโดดวูบเดียว ป้ายซ้ายกับป้ายขวาจะต่างกันอย่างไร</div>
 <ol class="steps" style="font-size:.72em">
-<li><span><b>รัน</b> เปิด <code>aiot-s12-02-confirm-n</code> กด <b>Open in Python</b> แล้ว <b>▶ Run on Emulator</b> รอช่องสถานะมุมขวาบนขึ้น <b>done</b> ดูป้ายสองใบตอนค่าวูบ</span></li>
+<li><span><b>รัน</b> เปิด <code>aiot-s12-02-confirm-n</code> กด <b>Open in Python</b> แล้ว <b>▶ Run on Emulator</b> รอช่องสถานะมุมขวาบนขึ้น <b>done</b> ดูป้ายสองใบตอนค่าวูบ แล้วอ่านตัวเลข <b>เปลี่ยนแล้ว</b> ใต้ป้ายท้ายรอบ</span></li>
 <li><span><b>อ่าน</b> ในตัวอย่าง บรรทัด 87–88 (<code>pending</code> <code>streak</code>) และ 103–110 (นับ streak เปลี่ยนเมื่อครบ <code>CONFIRM_N</code>) แล้วในไฟล์ Eva ของเรา หาบรรทัด <code>V["level"] = judge(...)</code> (ราวบรรทัด 378)</span></li>
 <li><span><b>แก้</b> ใส่โค้ดในกรอบซ้ายตามจุด ก กับ ข ตั้ง N เอง เขียนเหตุผลของ N ในหัวไฟล์ แล้ว <b>▶ Run on Emulator</b></span></li>
 <li><span><b>ทำ</b> ที่แผง <b>HW</b> หมุนลูกบิดข้ามเกณฑ์แล้วรีบหมุนกลับ จอต้องไม่เตือน หมุนค้างไว้ จอต้องเตือน</span></li>
@@ -446,8 +445,8 @@ pending, streak = <span class="hljs-number">0</span>, <span class="hljs-number">
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุ" /><figcaption>จอของเพื่อนต่างสาย เช่น <code>hmi-elder-care-scene-basic</code>: เราไม่เคยเห็น เหมือนผู้ใช้จริง</figcaption></figure>
-<figure><img src="img/course/app-acked.webp" alt="แอปรับทราบแล้ว บอร์ดรับแล้ว" /><figcaption>งาน 3: รับทราบจากแอปบนโน้ตบุ๊ก Scene</figcaption></figure>
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ Emulator ตัวอย่างบ้านพักผู้สูงอายุ" /><figcaption>จอของเพื่อนต่างสาย เช่น <code>hmi-elder-care-scene-basic</code>: เราไม่เคยเห็น เหมือนผู้ใช้จริง</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="แอปรับทราบแล้ว บอร์ดรับแล้ว" /><figcaption>งาน 3: รับทราบจากแอปบนโน้ตบุ๊ก Scene (ภาพโหมดทดลอง ข้อมูลจำลอง)</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator และแม่แบบ Mobile App</div>
 </div>

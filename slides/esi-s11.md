@@ -391,7 +391,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="จอ aiot-s10-07 ออกกลางคันแล้วกลับมาใหม่ ห้าขั้น และ client id ว่างทันทีที่ส่งบอกลา" style="max-height:220px"></div>
-<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank">aiot-s10-07-disconnect-frees-id</a></div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank">aiot-s10-07-disconnect-frees-id</a> หลังใส่บัญชีห้องเรียนที่บรรทัด 21–22 (ชื่อ user07 เป็นชื่อสมมติ) ถ้าไม่ใส่ จะหยุดที่ขั้น 1 "ต่อ broker ไม่ได้"</div>
 
 ```python
 DEVICE = "eva-07"                     # เลขโต๊ะ ไม่ใช้ชื่อจริงหรือรหัสประจำตัว
@@ -403,11 +403,12 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 <div>
 <ol class="steps">
 <li><span>ใน BENTO IDE กด <b>Examples</b> แล้วค้น <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> (หรือกดลิงก์นี้) แล้วกด <b>Open in Python</b></span></li>
+<li><span>พิมพ์ <code>USERNAME</code> กับ <code>PASSWORD</code> ของบัญชีห้องเรียนที่บรรทัด 21–22 (ชื่อจากหน้า /me รหัสจากบัตร) หลังรันให้คืนเป็นข้อความเดิมก่อนบันทึกหรือส่งงาน</span></li>
 <li><span>กด <b>Run on Emulator</b></span></li>
 <li><span>อ่านห้าบรรทัดบนจอ: ต่อ ส่ง ตัด ต่อกลับชื่อเดิม ส่งหลังตัด</span></li>
 <li><span>อ่านบรรทัดล่าง ชื่อว่างเมื่อไร</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> "ชื่อ … ว่างทันทีหลังบอกลา" (<code>disconnect()</code>) แล้วต่อกลับด้วยชื่อเดิมได้</div>
+<div class="see"><b>ควรเห็น</b> ใส่บัญชีแล้ว: ห้าขั้นเป็นสีเขียว และ "ชื่อ … ว่างทันทีหลังบอกลา" (<code>disconnect()</code>) แล้วต่อกลับด้วยชื่อเดิมได้ ยังไม่ใส่บัญชี: ขั้น 1 ขึ้น "ต่อ broker ไม่ได้" แล้วหยุด (ปกติ ยังไม่ใช่โค้ดพัง)</div>
 <p style="font-size:.7em;margin:.3em 0"><b>กติกาข้อ 4</b> client id ไม่เกิน 23 ไบต์ ใช้ได้ A-Z a-z 0-9 <code>_</code> <code>-</code> จับคู่แล้ว <b>client id ต้องเท่ากับชื่อที่จับคู่</b> ไม่อย่างนั้น Scene ไม่ให้เข้า สองตัวใช้ id เดียวกัน ตัวเก่าถูกเตะออก <b>ผลัดกันหลุดทั้งคาบ</b></p>
 </div>
 </div>
@@ -698,7 +699,26 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายเขียน <b>ปิด</b> ตรวจว่า <code>http.server</code> ยังรันอยู่ และ <code>url</code> ตรงกับบรรทัด <b>WebSocket:</b> ติ๊กหัวข้อไม่ครบ reTerminal จะถูกตัดตอนกดสั่ง ให้จับคู่ใหม่ (ไม่มีบอร์ด: ดูภาพซ้ายแล้วชี้ว่าต้องติ๊กหัวข้อไหน)</div>
 
 ---
-## กิจกรรม 3 (2/4) วางโค้ดรับค่า Eva Kit ใน reTerminal
+## กิจกรรม 3 (2/4) ลงจอฐานบน reTerminal ก่อนต่อ Eva
+
+<div class="play" style="grid-template-columns:1.1fr 1fr">
+<div>
+<div class="shot"><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal ตัวอย่าง hmi-elder-care-scene-basic บ้านพักผู้สูงอายุ 20 เตียง มีปุ่มรับทราบเตือน ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" style="max-height:300px"></div>
+<div class="credit">ภาพจากจอ reTerminal จริง ตัวอย่าง hmi-elder-care-scene-basic หลัง Program to Device ป้ายมุมล่างซ้าย SIM = ยังไม่ได้ใส่ที่อยู่ Scene ข้อความบนชิปประตูซ้อนกับไอคอนในจอนี้</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ถ้ายังไม่เคยจับคู่ BENTO IDE กับ reTerminal ในคาบนี้ ทำตามหน้า "กิจกรรม 1 ขั้น 2 (ถ้ามีบอร์ด): จับคู่ reTerminal กับ BENTO IDE ด้วย PIN" ของคาบ 6 ก่อน (PIN จากการ์ดใน IDE ใส่ที่ <b>Settings</b> › <b>BENTO IDE</b> PIN ของเจ้าของบอร์ดโค้ชบอก ตอบ <b>Yes</b> ที่ <b>Is this your board?</b>)</span></li>
+<li><span>ใน BENTO IDE เลือกการ์ด <b>BENTO RPi (reTerminal)</b> กด <b>Examples</b> ค้น <code>hmi-elder-care-scene-basic</code> กด <b>Open in Python</b></span></li>
+<li><span>กด <b>Program to Device</b> แล้วดูแผง <b>TERMINAL</b> กับจอ reTerminal</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> TERMINAL ขึ้น <b>Upload Successful</b> และไม่มี <code>Traceback</code> จอ reTerminal ขึ้นบ้านพักผู้สูงอายุ 20 เตียง มีปุ่ม <b>รับทราบเตือน</b> ป้ายมุมล่างซ้ายเป็น <b>SIM  Set SCENE_IP first</b></div>
+<div class="hasb"><b>ไม่มีบอร์ด</b> กด <b>Run on Emulator</b> กับตัวอย่างเดียวกัน แล้วทำต่อหน้าถัดไปได้ หน้านี้ลงจอฐานเท่านั้น ขั้นวางโค้ดรับค่าจาก Eva Kit อยู่หน้าถัดไป</div>
+</div>
+</div>
+
+---
+## กิจกรรม 3 (3/4) วางโค้ดรับค่า Eva Kit เหนือ while True
 
 <div class="play">
 <div>
@@ -715,7 +735,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 <div>
 <ol class="steps">
 <li><span>เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_reterminal_eva_link.py" target="_blank"><code>s11_reterminal_eva_link.py</code></a> คัดลอกทั้งไฟล์</span></li>
-<li><span>ในโค้ด reTerminal ของสาย คลิกต้นบรรทัด <code>while True:</code> ของลูปหลัก (ชิดซ้าย ใกล้ท้ายไฟล์ นอกเครื่องหมายของ HMI Studio) กด <b>Enter</b> แล้ววางทั้งไฟล์ในบรรทัดว่างนั้น</span></li>
+<li><span>ในตัวอย่างที่เปิดค้างไว้จากหน้าที่แล้ว คลิกต้นบรรทัด <code>while True:</code> ของลูปหลัก (ชิดซ้าย ใกล้ท้ายไฟล์ นอกเครื่องหมายของ HMI Studio) กด <b>Enter</b> แล้ววางทั้งไฟล์ในบรรทัดว่างนั้น</span></li>
 <li><span>แก้ <code>ret-07</code> ทั้งสามบรรทัดเป็นชื่อที่จับคู่ของ reTerminal ตัวเอง</span></li>
 <li><span>ถ้าเปลี่ยน <code>VALUE_KEY</code> ในกิจกรรม 2 ให้แก้ <code>d.get("level")</code> เป็นคีย์เดียวกัน</span></li>
 </ol>
@@ -724,26 +744,6 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> วางผิดที่ (ในช่วงที่ HMI Studio เขียน) โค้ดหายตอนเปิดโปรเจกต์ซ้ำ ให้วางใหม่เหนือ <code>while True:</code> ของลูปหลักเท่านั้น</div>
-
----
-
-## กิจกรรม 3 (3/4) ลงจอฐานบน reTerminal ก่อนต่อ Eva
-
-<div class="play" style="grid-template-columns:1.1fr 1fr">
-<div>
-<div class="shot"><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal ตัวอย่าง hmi-elder-care-scene-basic บ้านพักผู้สูงอายุ 20 เตียง มีปุ่มรับทราบเตือน ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" style="max-height:300px"></div>
-<div class="credit">ภาพจากจอ reTerminal จริง ตัวอย่าง hmi-elder-care-scene-basic หลัง Program to Device ป้ายมุมล่างซ้าย SIM = ยังไม่ได้ใส่ที่อยู่ Scene ข้อความบนชิปประตูซ้อนกับไอคอนในจอนี้</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>ถ้ายังไม่เคยจับคู่ BENTO IDE กับ reTerminal ในคาบนี้ ทำตามหน้า "กิจกรรม 1 ขั้น 2 (ถ้ามีบอร์ด): จับคู่ reTerminal กับ BENTO IDE ด้วย PIN" ของคาบ 6 ก่อน (PIN จากการ์ดใน IDE ใส่ที่ <b>Settings</b> › <b>BENTO IDE</b> PIN ของเจ้าของบอร์ดโค้ชบอก ตอบ <b>Yes</b> ที่ <b>Is this your board?</b>)</span></li>
-<li><span>ใน BENTO IDE เลือกการ์ด <b>BENTO RPi (reTerminal)</b> กด <b>Examples</b> ค้น <code>hmi-elder-care-scene-basic</code> กด <b>Open in Python</b></span></li>
-<li><span>กด <b>Program to Device</b> แล้วดูแผง <b>TERMINAL</b> กับจอ reTerminal</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> TERMINAL ขึ้น <b>Upload Successful</b> และไม่มี <code>Traceback</code> จอ reTerminal ขึ้นบ้านพักผู้สูงอายุ 20 เตียง มีปุ่ม <b>รับทราบเตือน</b> ป้ายมุมล่างซ้ายเป็น <b>SIM  Set SCENE_IP first</b></div>
-<div class="hasb"><b>ไม่มีบอร์ด</b> กด <b>Run on Emulator</b> กับตัวอย่างเดียวกัน แล้วทำต่อหน้าถัดไปได้ หน้านี้ลงจอฐานเท่านั้น ขั้นที่จอรับค่าจาก Eva Kit อยู่หน้าถัดไป</div>
-</div>
-</div>
 
 ---
 ## กิจกรรม 3 (4/4) ลองใน Emulator แล้วดูโค้ชสาธิตบนบอร์ดจริง

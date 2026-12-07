@@ -248,7 +248,7 @@
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-1-%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%AD%E0%B8%B8%E0%B8%9B%E0%B8%81%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%8A%E0%B8%99%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B9%83%E0%B8%84%E0%B8%A3">กิจกรรม 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร</h2>
 <div class="play" style="grid-template-columns:.9fr 1.1fr">
 <div>
-<div class="shot"><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="บอกลาให้ถูกวิธี ชื่อว่างทันทีหลังบอกลา" style="max-height:170px" /></div>
+<div class="shot"><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="บอกลาให้ถูกวิธี ชื่อว่างทันทีหลังบอกลา" style="max-height:140px" /></div>
 <div class="think" style="font-size:.68em"><b>ทำไมชื่อต้องไม่ซ้ำ</b> broker ให้ชื่อละหนึ่งที่ สองบอร์ดใช้ client id เดียวกัน ตัวใหม่เข้ามา ตัวเก่าถูกเตะออก แล้วตัวเก่าต่อใหม่ก็เตะอีกตัว วนไปเรื่อย ๆ ถ้าไม่เรียก <code>mqtt.disconnect()</code> ชื่อเดิมยังถูกจองจนครบ keepalive</div>
 <svg viewBox="0 0 1000 260" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:110px" role="img" aria-label="สองบอร์ดใช้ client id เดียวกัน ต่อเข้า broker สลับกัน ตัวใหม่เข้ามาตัวเก่าถูกเตะออก">
 <rect x="30" y="20" width="230" height="80" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3" /><text x="145" y="70" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">id: eva-07</text>
@@ -259,16 +259,16 @@
 <g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.45;0.46;0.95;0.96;1"/><path d="M262 60 C 450 60 500 110 638 120" stroke="#c62828" stroke-dasharray="10 8" /><path d="M262 200 C 450 200 500 150 638 140" stroke="#2e7d32" /></g>
 </g>
 </svg>
-<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank">aiot-s10-07-disconnect-frees-id</a> กติกาชื่อทวนจากคาบ 11</div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank">aiot-s10-07-disconnect-frees-id</a> กติกาชื่อทวนจากคาบ 11 ภาพหลังใส่บัญชีห้องเรียนที่บรรทัด 21–22 (ชื่อ user07 เป็นชื่อสมมติ)</div>
 </div>
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> รันตัวอย่างซ้ำทันทีด้วยชื่อเดิม broker จะรับไหม</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b> ดูรายการขั้นเปลี่ยนเป็นเขียวทีละข้อ</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> กด <b>Open in Python</b> ใส่บัญชีห้องเรียนที่ <code>USERNAME</code> <code>PASSWORD</code> บรรทัด 21–22 แล้ว <b>Run on Emulator</b> ก่อนส่งงานคืนสองบรรทัดนั้นเป็นเดิม</span></li>
 <li><span>เขียนตารางชื่อ 3 ชิ้น: Eva Kit, reTerminal, Mobile App บอร์ดที่จับคู่แล้วต่อด้วย <code>client_id=None</code> (กติกาข้อ 4 ตาราง 4.0 ของคาบ 11) Mobile App ใช้ <code>app-&lt;ชื่อบอร์ด&gt;-&lt;เลขสุ่ม&gt;</code> ไม่เกิน 23 ไบต์</span></li>
 <li><span>ค้นทุกไฟล์ด้วย <code>password</code> <code>pass</code> <code>ssid</code> ต้องไม่มีค่าจริง และไม่มีชิ้นไหนส่งเข้า <code>&lt;prefix&gt;sys/</code> เอง (กติกาข้อ 2)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> บรรทัด "ชื่อ … ว่างทันทีหลังบอกลา" และ "publish ตอนไม่ได้ต่อ = OSError ไม่ใช่ False" บนจอ Emulator</div>
+<div class="see"><b>ควรเห็น</b> ใส่บัญชีแล้วขึ้น "ชื่อ … ว่างทันทีหลังบอกลา" และ "publish ตอนไม่ได้ต่อ = OSError ไม่ใช่ False" ไม่ใส่: ขั้น 1 "ต่อ broker ไม่ได้" แล้วหยุด (ปกติ)</div>
 <div class="hasb"><b>ถ้ามีบอร์ด (Eva Kit)</b> กดรันบอร์ดซ้ำทันที ดูรายการ <b>บอร์ด</b> ใน Scene มีชื่อเราชื่อเดียวและไม่หลุดสลับ</div>
 <div class="boss"><b>ผ่านเมื่อ</b> ตารางชื่อไม่ซ้ำกัน โค้ดไม่มีรหัสผ่าน และบอกเพื่อนได้ว่าทำไมต้องเรียก <code>mqtt.disconnect()</code></div>
 </div>
@@ -605,7 +605,7 @@ net_icon.color(<span class="hljs-number">0xE5484D</span>)
 </div>
 <div class="trio" style="margin-top:.5em">
 <figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอขึ้น SIM NO BROKER" /><figcaption style="font-size:.7em">ปิด Scene: ป้าย SIM สีเหลือง</figcaption></figure>
-<figure><img src="img/course/app-stale.webp" alt="แอปขึ้นขาดการติดต่อ ค่าเก่า" /><figcaption style="font-size:.7em">ถอดไฟ Eva: "ขาดการติดต่อ"</figcaption></figure>
+<figure><img src="img/course/app-stale.webp" alt="แอปขึ้นขาดการติดต่อ ค่าเก่า" /><figcaption style="font-size:.7em">ถอดไฟ Eva: "ขาดการติดต่อ" (ภาพโหมดทดลอง ข้อมูลจำลอง)</figcaption></figure>
 <figure><img src="img/course/app-scene-noconn.webp" alt="แอปป้ายหลุด กำลังต่อใหม่" /><figcaption style="font-size:.7em">หลุดจาก broker: ป้าย "หลุด กำลังต่อใหม่..." (มือถือไม่มีเน็ตเลย ป้ายขึ้น "ไม่มีเน็ต")</figcaption></figure>
 </div>
 </section>

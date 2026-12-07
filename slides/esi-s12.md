@@ -623,7 +623,7 @@ const CONFIG = {
 <div>
 <div class="duo">
 <figure><img src="img/course/s12-web-count.webp" alt="แถบล่างของ Scene อุปกรณ์ 0 เว็บ 0 ก่อนเปิดแอป อุปกรณ์ 1 เว็บ 1 หลังเปิด ป้ายแอป ต่อแล้ว Scene บนเครื่องนี้"><figcaption>① ก่อนเปิดแอป ② หลังเปิด ③ ป้าย ต่อแล้ว</figcaption></figure>
-<figure><img src="img/course/app-stale.webp" alt="การ์ดค่าจางลง ขอบเส้นประ ขึ้นว่าขาดการติดต่อ 18 วินาที ค่าเก่า"><figcaption>ค่าเงียบ ต้องเห็นแบบนี้ (ภาพจากโหมดทดลองที่ปิดบอร์ดทดลอง)</figcaption></figure>
+<figure><img src="img/course/app-stale.webp" alt="การ์ดค่าจางลง ขอบเส้นประ ขึ้นว่าขาดการติดต่อ 18 วินาที ค่าเก่า"><figcaption>ค่าเงียบ ต้องเห็นแบบนี้ (ภาพจากโหมดทดลองที่ปิดบอร์ดทดลอง ข้อมูลจำลอง)</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Scene และแม่แบบ Mobile App</div>
 </div>
@@ -809,7 +809,7 @@ clearTimeout(S.pending.timer);
 <figure><img src="img/steps/s12/s12-p29-gap.webp" alt="แอปที่ตั้งชื่อผู้ใช้แล้ว ป้ายต่อแล้ว โบรกเกอร์ห้องเรียน ป้ายรอ eva-07 และการ์ดขึ้น ยังไม่มีข้อมูล (③)" style="height:260px"><figcaption>ผลของขั้น 3 (เลข ③ ในภาพ): ป้ายต่อแล้ว การ์ดยังไม่มีข้อมูล ขั้น 1–2 ทำในไฟล์ ไม่อยู่ในภาพ</figcaption></figure>
 <figure><img src="img/course/s11-pathb-ide.webp" alt="BENTO IDE เลข 1 ที่บรรทัดตั้งค่าหัวไฟล์ เลข 2 ที่ปุ่ม Run on Emulator ป้าย LIVE และบรรทัดใน TERMINAL" style="max-height:230px"><figcaption>ใช้บอร์ดแทน MQTT Explorer ได้: เลข 1 <code>USE_CLASS_BROKER = True</code> เลข 2 Run on Emulator</figcaption></figure>
 </div>
-<div class="credit">ชื่อผู้ใช้ในภาพเป็นบัญชีตัวอย่าง</div>
+<div class="credit">ชื่อผู้ใช้ในหัวข้อบนจอถูกปิดด้วยกล่องทึบ ชื่อจริงของคุณมาจากหน้า /me (ใช้ได้เฉพาะ a-z 0-9 และ _ ไม่มีขีดกลาง)</div>
 </div>
 <div>
 <ol class="steps" style="font-size:.67em">

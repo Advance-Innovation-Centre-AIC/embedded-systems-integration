@@ -306,7 +306,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div class="trio anim-in" style="grid-template-columns:repeat(6,1fr);gap:8px">
 <figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ hmi-logistics-scene-basic ขึ้น ทุกห้องปกติ" style="max-height:92px"><figcaption style="font-size:.66em"><b>1 ปกติ</b> จอขึ้น "ทุกห้องปกติ"</figcaption></figure>
 <figure><img src="img/course/s15-man-trap-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass ภารกิจ man_trap" style="max-height:92px"><figcaption style="font-size:.66em"><b>2 เกิดเหตุ</b> Scene ก่อเหตุ บอร์ดเตือนทัน</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ค่ากระโดดวูบเดียว ยืนยัน 3 รอบยังไม่เตือน" style="max-height:92px"><figcaption style="font-size:.66em"><b>3 ไม่ควรเตือน</b> ค่าวูบเดียว ไม่เตือน</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอ aiot-s12-02-confirm-n ท้ายรอบ ป้ายเชื่อทันทีเตือน 6 ครั้ง ป้ายยืนยัน 3 รอบเตือน 1 ครั้ง" style="max-height:92px"><figcaption style="font-size:.66em"><b>3 ยืนยันกันเตือนผิด</b> ท้ายรอบ: เชื่อทันทีเตือน 6 ยืนยัน 3 รอบเตือน 1</figcaption></figure>
 <figure><img src="img/steps/s15/s15-phone-live.webp" alt="แอปมือถือกับจอ HMI วางคู่กัน ทั้งสองขึ้น −23.2 °C ตรงกัน ป้าย SIM บนจอ HMI" style="max-height:92px"><figcaption style="font-size:.66em"><b>4 มือถือ</b> ค่าเดียวกับจอบอร์ด (ตัวจำลอง SIM) *</figcaption></figure>
 <figure><img src="img/course/app-acked.webp" alt="แอปในโหมดสาธิต ปุ่มรับทราบเตือนและข้อความบอร์ดรับแล้ว" style="max-height:92px"><figcaption style="font-size:.66em"><b>5 สั่งกลับ</b> บอร์ดตอบรับ *</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอ aiot-s12-05 ป้าย net: online" style="max-height:92px"><figcaption style="font-size:.66em"><b>ระดับ 2</b> ของพังแล้วจอบอก</figcaption></figure>
@@ -395,7 +395,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div>
 <div class="duo">
 <figure><img src="img/course/s15-man-trap-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 0.1 s ภารกิจ Person trapped in a freezer" style="filter:none"><figcaption>ข้อ 2 <code>man_trap</code> บอร์ดเตือนทัน Scene ตัดสิน <b>ผ่าน</b></figcaption></figure>
-<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ ตอนค่ากระโดดวูบเดียว"><figcaption>ข้อ 3 ค่าวูบเดียว ป้าย "ยืนยัน 3 รอบ" ไม่เปลี่ยน</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอ aiot-s12-02-confirm-n ท้ายรอบ ป้ายซ้ายเชื่อทันที ป้ายขวายืนยัน 3 รอบ และตัวเลข เปลี่ยนแล้ว ใต้ป้าย"><figcaption>ข้อ 3 ภาพท้ายรอบ: เชื่อทันทีเตือน 6 ครั้ง ยืนยัน 3 รอบเตือน 1 ครั้ง ตัวเลข "เปลี่ยนแล้ว" ใต้ป้ายต่างกันเพราะค่าวูบเดียวไม่นับ</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) ที่โค้ชรันใน Emulator และ BENTO Emulator</div>
 </div>
@@ -404,7 +404,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <ol class="steps" style="font-size:.74em">
 <li><span>กด <b>Run on Emulator</b> ไฟล์ที่วางกล่อง 5 บรรทัดแล้ว จอขึ้น "ทุกห้องปกติ"</span></li>
 <li><span>ที่ Scene แท็บ <b>ภารกิจ</b> เลือก <code>man_trap</code> กด <b>เริ่ม</b> Scene ก่อเหตุให้เอง แล้วชี้คำเตือนบนจอ</span></li>
-<li><span>ตัวซ้อม: เปิด <code>aiot-s12-02-confirm-n</code> กด <b>Run on Emulator</b> รอค่าวูบเดียว ป้ายซ้าย "เชื่อทันที" เปลี่ยน ป้ายขวา "ยืนยัน 3 รอบ" ไม่เปลี่ยน (MVP ของเรา: ชี้บรรทัดที่ยืนยัน)</span></li>
+<li><span>ตัวซ้อม: เปิด <code>aiot-s12-02-confirm-n</code> กด <b>Run on Emulator</b> รอช่องสถานะขึ้น <b>finished</b> แล้วดูตัวเลข <b>เปลี่ยนแล้ว</b> ใต้ป้าย: "เชื่อทันที" เปลี่ยนบ่อยกว่า "ยืนยัน 3 รอบ" มาก (ท้ายรอบในภาพ 6 ต่อ 1) แล้วชี้บรรทัดที่ยืนยัน</span></li>
 <li><span>ชี้จอแอปสดบนมือถือของเรา ว่าค่าตรงกับจอบอร์ด</span></li>
 <li><span><b>บนบอร์ดจริง</b> กด <b>รับทราบเตือน</b> ในแอปโหมด scene แล้ว Eva Kit ตอบรับ</span></li>
 </ol>
@@ -445,12 +445,12 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> เน็ตหลุดแล้ว จอของเราจะเปลี่ยนตรงไหนก่อน</div>
 <ol class="steps" style="font-size:.74em">
-<li><span><b>บนบอร์ดจริง</b> ถอดเน็ตของบอร์ด ชี้ป้ายออฟไลน์ (ตัวอย่าง <code>net: offline</code> บรรทัด 155) แล้วรอให้ต่อกลับเอง<br><b>Emulator</b> เปิด <code>aiot-s10-03-connect-and-publish</code> ปล่อยชื่อผู้ใช้และรหัสผ่านเป็นตัวยึดเดิม กด <b>Run on Emulator</b> ชี้บรรทัด "2) broker ปฏิเสธ"</span></li>
+<li><span><b>บนบอร์ดจริง</b> ถอดเน็ตของบอร์ด ชี้ป้ายออฟไลน์ (ตัวอย่าง <code>net: offline</code> บรรทัด 155) ตัวอย่างนี้ไม่ต่อกลับเอง ถ้าอยากเห็นต่อกลับเองให้ดู <code>aiot-s12-03-reconnect-backoff</code><br><b>Emulator</b> เปิด <code>aiot-s10-03-connect-and-publish</code> ปล่อยชื่อผู้ใช้และรหัสผ่านเป็นตัวยึดเดิม กด <b>Run on Emulator</b> ชี้บรรทัด "2) broker ปฏิเสธ"</span></li>
 <li><span>บอกกรรมการว่าจอบอกว่าพังตรงไหน</span></li>
 <li><span>เล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้ ด้วยภาพก่อนและหลัง</span></li>
 <li><span>บอกของที่ฉันทำเอง 3 อย่าง ชี้ในโค้ด</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอไม่ค้างและบอกว่าพังตรงไหน (บอร์ดจริง: ตัวนับ <code>ส่งไม่ออก:</code> บรรทัด 158 ต่อกลับแล้วป้ายเป็น <code>net: online</code> บรรทัด 152) <b>ผ่านเมื่อ</b> ครบ 4 ข้อ และสาธิตทั้งหมดจบภายใน 5:00</div>
+<div class="see"><b>ควรเห็น</b> จอไม่ค้างและบอกว่าพังตรงไหน (บอร์ดจริง: ตัวนับ <code>ส่งไม่ออก:</code> บรรทัด 158 เพิ่มขึ้นตอนเน็ตหลุด) <b>ผ่านเมื่อ</b> ครบ 4 ข้อ และสาธิตทั้งหมดจบภายใน 5:00</div>
 </div>
 </div>
 

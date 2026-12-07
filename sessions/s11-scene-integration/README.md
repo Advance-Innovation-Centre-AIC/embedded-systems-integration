@@ -200,7 +200,7 @@
 
 ### กิจกรรม 3 ดูค่าของ Eva Kit บนจอ reTerminal และสั่งรับทราบ 1 คำสั่ง
 - **เป้า:** จอหน้างานแสดงค่าจากอุปกรณ์หน้างาน และคนหน้างานกด F1 รับทราบเตือนของอุปกรณ์ได้
-- **ทำ:** ขั้น 1, 3, 4 ทำที่โน้ตบุ๊กได้ ขั้น 2 และขั้น 5 โค้ชสาธิตบน reTerminal จริง (ถ้าบอร์ดพร้อม) ใช้โปรเจกต์ HMI Studio จากคาบ 10 หรือตัวอย่าง `-scene-*` ของสายตัวเอง (เช่น [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic)) (ใช้ฟังก์ชัน `link()` `listen()` `take()` ที่มีอยู่แล้ว) และหน้าแอปส่งต่อ [`app-template/`](../s12-mobile-app/app-template/) ของคาบ 12 (ส่วน 7 ของ `app.js`)
+- **ทำ:** ขั้น 1, 3, 4, 5 ทำที่โน้ตบุ๊กได้ ขั้น 2 และขั้น 6 โค้ชสาธิตบน reTerminal จริง (ถ้าบอร์ดพร้อม) ใช้โปรเจกต์ HMI Studio จากคาบ 10 หรือตัวอย่าง `-scene-*` ของสายตัวเอง (เช่น [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic)) (ใช้ฟังก์ชัน `link()` `listen()` `take()` ที่มีอยู่แล้ว) และหน้าแอปส่งต่อ [`app-template/`](../s12-mobile-app/app-template/) ของคาบ 12 (ส่วน 7 ของ `app.js`)
   1) เปิดหน้าแอปส่งต่อบน **โน้ตบุ๊กเครื่องที่รัน Scene**
      - คัดลอกโฟลเดอร์ `sessions/s12-mobile-app/app-template/` ของรีโปคอร์สเป็น `my-app` บน macOS เปิด Terminal แล้ว `cd` ไปโฟลเดอร์รีโป พิมพ์ `rsync -a sessions/s12-mobile-app/app-template/ my-app/` บน Windows คัดลอกโฟลเดอร์ใน File Explorer แล้วเปลี่ยนชื่อเป็น `my-app`
      - เปิด `my-app/app.js` หาบรรทัด `scene:` แล้วแก้ `url` ให้ตรงกับบรรทัด **WebSocket:** ใต้กล่อง 5 บรรทัดในแผงต่อบอร์ด เช่น `ws://<IP เครื่องนี้>:8083/mqtt` แล้วบันทึก
@@ -212,20 +212,20 @@
      <img src="../../slides/img/course/s10-relay-pair.webp" alt="แผงต่อบอร์ดของ Scene ที่แชร์แล้ว เลข 1 บรรทัด WebSocket ใต้กล่อง 5 บรรทัด เลข 2 ฟอร์มจับคู่บอร์ด ret-07 บทบาทผู้ควบคุม และหัวข้อ farm/gateway/status ที่ติ๊กไว้ให้แล้ว" width="560">
 
      *เลข 1–2 ในภาพตรงกับขั้น*
-  3) เปิด [`s11_reterminal_eva_link.py`](examples/s11_reterminal_eva_link.py) คัดลอกทั้งไฟล์ ในโค้ด reTerminal ของสายคุณ คลิกต้นบรรทัด `while True:` ของลูปหลัก (ชิดซ้าย ใกล้ท้ายไฟล์ อยู่นอกช่วงที่ HMI Studio เขียนเสมอ) กด Enter ให้มีบรรทัดว่างด้านบน แล้ววางทั้งไฟล์ลงบรรทัดว่างนั้น แก้ `ret-07` ในสามบรรทัด `T_EVA` `T_EVA_ACK` `T_EVA_CMD` (บรรทัด 14–16 ของไฟล์ link) เป็นชื่อที่จับคู่ของ reTerminal ตัวเอง ถ้าเปลี่ยน `VALUE_KEY` ในกิจกรรม 2 ให้แก้ `d.get("level")` (บรรทัด 41 ของไฟล์ link) เป็นคีย์เดียวกัน
-     - **ถ้ามี reTerminal ลงจอฐานก่อน (ทำเองได้):** ถ้ายังไม่เคยจับคู่ BENTO IDE กับบอร์ดในคาบนี้ ทำตามหัวข้อ "ถ้ามี reTerminal" ในส่วนเตรียมสนามของใบงานคาบ 10 ก่อน แล้วใน IDE เลือกการ์ด **BENTO RPi (reTerminal)** กด **Examples** ค้น `hmi-elder-care-scene-basic` กด **Open in Python** กด **Program to Device** ดูแผง **TERMINAL** กับจอ reTerminal
+  3) ลงจอฐานก่อน (เปิดตัวอย่างของสายใน IDE) ถ้ายังไม่เคยจับคู่ BENTO IDE กับบอร์ดในคาบนี้ ทำตามหัวข้อ "ถ้ามี reTerminal" ในส่วนเตรียมสนามของใบงานคาบ 10 ก่อน แล้วใน IDE เลือกการ์ด **BENTO RPi (reTerminal)** กด **Examples** ค้น `hmi-elder-care-scene-basic` กด **Open in Python** กด **Program to Device** ดูแผง **TERMINAL** กับจอ reTerminal
 
        <img src="../../slides/img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal ตัวอย่าง hmi-elder-care-scene-basic บ้านพักผู้สูงอายุ 20 เตียง มีปุ่มรับทราบเตือน ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" width="480">
 
        *ภาพจากจอ reTerminal จริงหลัง Program to Device ป้ายมุมล่างซ้าย SIM = ยังไม่ได้ใส่ที่อยู่ Scene ข้อความบนชิปประตูซ้อนกับไอคอนในจอนี้*
-     - **ควรเห็น:** TERMINAL ขึ้น **Upload Successful** และไม่มี `Traceback` จอ reTerminal ขึ้นบ้านพักผู้สูงอายุ 20 เตียง ตามภาพ หน้านี้ลงจอฐานเท่านั้น ขั้นที่จอรับค่าจาก Eva Kit กับขั้น F1 บน reTerminal ยังเป็นโค้ชสาธิต (ขั้น 5)
+     - **ควรเห็น:** TERMINAL ขึ้น **Upload Successful** และไม่มี `Traceback` จอ reTerminal ขึ้นบ้านพักผู้สูงอายุ 20 เตียง ตามภาพ ขั้นนี้ลงจอฐานเท่านั้น ขั้นวางโค้ดรับค่า Eva Kit อยู่ขั้น 4 และขั้น F1 บน reTerminal เป็นโค้ชสาธิต (ขั้น 6) ไม่มีบอร์ด: กด **Run on Emulator** กับตัวอย่างเดียวกันแล้วไปขั้น 4
+  4) เปิด [`s11_reterminal_eva_link.py`](examples/s11_reterminal_eva_link.py) คัดลอกทั้งไฟล์ ในตัวอย่างที่เปิดค้างไว้จากขั้น 3 คลิกต้นบรรทัด `while True:` ของลูปหลัก (ชิดซ้าย ใกล้ท้ายไฟล์ อยู่นอกช่วงที่ HMI Studio เขียนเสมอ) กด Enter ให้มีบรรทัดว่างด้านบน แล้ววางทั้งไฟล์ลงบรรทัดว่างนั้น แก้ `ret-07` ในสามบรรทัด `T_EVA` `T_EVA_ACK` `T_EVA_CMD` (บรรทัด 14–16 ของไฟล์ link) เป็นชื่อที่จับคู่ของ reTerminal ตัวเอง ถ้าเปลี่ยน `VALUE_KEY` ในกิจกรรม 2 ให้แก้ `d.get("level")` (บรรทัด 41 ของไฟล์ link) เป็นคีย์เดียวกัน
+  5) ตั้ง `EVA_XY` ให้ป้าย Eva อยู่ในที่ว่างของจอสายคุณ กด Run on Emulator ดูก่อน (ส่วนเครื่องจักรใช้ `(640, 130)` และบ้านพักผู้สูงอายุใช้ `(280, 14)`)
      - ลองบน BENTO Emulator ก่อนได้ (บอร์ด **BENTO RPi (reTerminal)**) ปุ่ม **F1** อยู่ในแผง **Virtual Hardware Console** แถว USER BUTTONS ตอนยังไม่ต่อ broker กด F1 แล้วป้าย Eva ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" แปลว่า F1 ทำงานแล้ว
 
        <img src="../../slides/img/course/s10-f1-emu.webp" alt="BENTO Emulator บอร์ด BENTO RPi (reTerminal) รัน hmi-machine-control-scene-mid เลข 1 หัวไฟล์ link ที่วางไว้เหนือลูปหลัก เลข 2 ป้าย Eva ไม่ได้ส่ง ไม่มีลิงก์ เลข 3 ปุ่ม F1 ในแผง Virtual Hardware Console" width="480">
-  4) ตั้ง `EVA_XY` ให้ป้าย Eva อยู่ในที่ว่างของจอสายคุณ กด Run on Emulator ดูก่อน (ส่วนเครื่องจักรใช้ `(640, 130)` และบ้านพักผู้สูงอายุใช้ `(280, 14)`)
-  5) (โค้ชสาธิต) Program to Device ลง reTerminal หมุนลูกบิดบน Eva Kit ให้ถึงอันตราย แล้วกด **F1** บน reTerminal (ปุ่มรับทราบบนจอยังเป็นของ Scene) ป้าย Eva ขึ้นคำตอบค้าง 5 วินาที เช่น "Eva รับแล้ว #1001"
+  6) (โค้ชสาธิต) Program to Device ลง reTerminal หมุนลูกบิดบน Eva Kit ให้ถึงอันตราย แล้วกด **F1** บน reTerminal (ปุ่มรับทราบบนจอยังเป็นของ Scene) ป้าย Eva ขึ้นคำตอบค้าง 5 วินาที เช่น "Eva รับแล้ว #1001"
 - **ควรเห็น (โค้ชสาธิต):** หมุนลูกบิดแล้วป้าย Eva บน reTerminal เปลี่ยนตามค่า หมุนต่อจนถึงอันตรายที่ค่า 85 ขึ้นไป แล้วกด F1 Eva Kit ขึ้น "อันตราย (รับทราบแล้ว)" และแผงข้อความ MQTT มีแถว `…/ret-07/out/cmd`, `…/eva-07/cmd`, `…/eva-07/ack` และ `…/ret-07/in/ack` ตามลำดับ ที่ `id` ตรงกัน
-- **ไม่มีบอร์ด (Emulator และภาพสำรอง):** ทำขั้น 3–4 แล้วกด Run on Emulator เลือกบอร์ด **BENTO RPi (reTerminal)** กด **F1** ป้าย Eva ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" (ภาพด้านบน) ตอนไม่มีหน้าแอปส่งต่อ ป้ายนี้จะกลับเป็น "Eva: ข้อมูลขาด" ตามโค้ดใน `draw()` ของไฟล์ link ส่วนภาพ reTerminal ที่ขึ้นค่าจาก Eva Kit ดูภาพสำรองในสไลด์
+- **ไม่มีบอร์ด (Emulator และภาพสำรอง):** ทำขั้น 3–5 แล้วกด Run on Emulator เลือกบอร์ด **BENTO RPi (reTerminal)** กด **F1** ป้าย Eva ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" (ภาพด้านบน) ตอนไม่มีหน้าแอปส่งต่อ ป้ายนี้จะกลับเป็น "Eva: ข้อมูลขาด" ตามโค้ดใน `draw()` ของไฟล์ link ส่วนภาพ reTerminal ที่ขึ้นค่าจาก Eva Kit ดูภาพสำรองในสไลด์
 - **ผ่านเมื่อ:** กด F1 บน Emulator แล้วป้าย Eva ขึ้นข้อความตามภาพ ไฟล์ link ไม่มีบรรทัดแดงใน IDE และอธิบายได้ว่าแถว `out/cmd` → `cmd` → `ack` → `in/ack` แต่ละแถวใครส่งให้ใคร
 - **ติดขัด:** ป้าย Eva ไม่ขยับ ดูป้ายบนหัวแอปส่งต่อก่อนว่าเป็น **เปิด** และ `ret=` ตรงกับชื่อที่จับคู่ของ reTerminal แล้วเทียบชื่อหัวข้อตัวต่อตัวกับแถวในแผงข้อความ MQTT
 
