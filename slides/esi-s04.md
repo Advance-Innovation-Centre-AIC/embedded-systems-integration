@@ -417,7 +417,7 @@ Embedded Systems Integration คาบ 4 / 15
 ## จอแย่ vs จอดี: ผล AI แบบไหนที่คนหน้างานเชื่อ
 
 <div class="duo">
-<figure><img src="img/steps/s04/s04-pvg-poor.webp" alt="TERMINAL ของ BENTO IDE พิมพ์ชื่อคลาสอย่างเดียวทีละบรรทัด ไม่มีคะแนน" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอแย่</b> สำเนาของ <code>hmi-ai-cough-monitor</code> ที่ทำขึ้นเพื่อเทียบเท่านั้น (ใน <code>while True</code> เหลือบรรทัดเดียว <code>print(class_name)</code>) ผลใน TERMINAL (ระดับ 4) ไม่มีคะแนน ไม่มีเกณฑ์ ไม่เคยบอกว่าไม่แน่ใจ</figcaption></figure>
+<figure><img src="img/steps/s04/s04-pvg-poor.webp" alt="TERMINAL ของ BENTO IDE พิมพ์ชื่อคลาสอย่างเดียวทีละบรรทัด ไม่มีคะแนน" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอแย่</b> สำเนาของ <code>hmi-ai-cough-monitor</code> ที่ทำขึ้นเพื่อเทียบเท่านั้น (ใน <code>while True</code> เหลือบรรทัดเดียว <code>print(label)</code>) ผลใน TERMINAL (ระดับ 4) ขึ้นแค่ <code>cough</code> / <code>unlabelled</code> ไม่มีคะแนน ไม่มีเกณฑ์ ไม่เคยบอกว่าไม่แน่ใจ</figcaption></figure>
 <figure><img src="img/steps/s04/s04-pvg-good.webp" alt="จอ hmi-ai-cough-monitor บน Emulator มีคะแนน เกณฑ์ยืนยัน และสถานะ เงียบ / เหมือนเสียงไอ / ไอ !" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอดี</b> <code>hmi-ai-cough-monitor</code> บนจอ Eva (ระดับ 2) มีคะแนน มีเกณฑ์ยืนยัน มีช่องกลางที่บอกว่ายังไม่แน่ใจ ตอนปกติจุดเป็นสีเทา สีเหลืองเมื่อ "เหมือนเสียงไอ" สีแดงเมื่อไอถี่ครบ 5 ครั้งใน 1 นาที</figcaption></figure>
 </div>
 
