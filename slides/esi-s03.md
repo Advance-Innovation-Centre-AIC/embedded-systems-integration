@@ -171,7 +171,7 @@ Embedded Systems Integration · คาบ 3 / 15
 | <img src="img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอไฟจริงกับปุ่มจริง" style="height:40px;width:auto;max-width:none;filter:none"> | **1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด** `aiot-s01-11-lights-and-a-button` | กดค้างครั้งเดียว ตัวนับขึ้น 1 | ปุ่มเรียกลิฟต์ นับ "กี่ครั้ง" ไม่ใช่ "นานแค่ไหน" |
 | <img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="ลูกบิดกับ deadband" style="height:40px;width:auto;max-width:none;filter:none"> | **2 ลากนิ้ว หมุนลูกบิด และดูว่าค่าไหนถูกส่งจริง** `aiot-s05-01-capsense-dimmer` `aiot-s05-03-pot-setpoint-deadband` | ไฟหรี่ตามนิ้ว ลูกบิดสั่นเองแต่ค่าที่ส่งนิ่ง | ตัวหรี่ไฟแบบแตะ ปุ่มหมุนตั้งอุณหภูมิ |
 | <img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดเสียง" style="height:40px;width:auto;max-width:none;filter:none"> | **3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า** `aiot-s08-02-mic-sound-level-meter` `aiot-s01-07-ticks-and-beat` | ป้าย ห้องเงียบ / มีเสียง · ช้าสะสมโตทุกรอบ | เครื่องวัดเสียงโรงงาน ปุ่มหยุดฉุกเฉินที่ลูปหลับจนไม่ตอบ |
-| <img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอเครื่องสถานะสามสถานะ" style="height:40px;width:auto;max-width:none;filter:none"> | **4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ** `aiot-s10-05-send-every-5s-still-listen` `aiot-s12-01-state-machine` · ต่อยอดภารกิจ Scene `room_hot` (โค้ชเฉลยบนจอ) | กดทุกครั้งถูกนับ · ป้ายเปลี่ยน OK → WARN → ALERT | ป้ายเตือนเหลือง/แดงของห้องเซิร์ฟเวอร์ |
+| <img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอเครื่องสถานะสามสถานะ" style="height:40px;width:auto;max-width:none;filter:none"> | **4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ** `aiot-s10-05-send-every-5s-still-listen` `aiot-s12-01-state-machine` · ต่อยอดภารกิจ Scene `room_hot` (ดูหน้าภารกิจ My Room) | กดทุกครั้งถูกนับ · ป้ายเปลี่ยน OK → WARN → ALERT | ป้ายเตือนเหลือง/แดงของห้องเซิร์ฟเวอร์ |
 | <img src="img/course/s02-field-watch-screen.webp" alt="จอเฝ้าเครื่องด้วยเสียง" style="height:40px;width:auto;max-width:none;filter:none"> | **งานรวม ประกอบอุปกรณ์ที่ฟังเสียงเครื่อง ตัดสิน เตือน และรอรับทราบ** `s03_field_watch.py` (ไฟล์ของคอร์ส) | ปกติ → เฝ้าดู → เตือน! กดรับทราบแล้วไฟนิ่ง | เฝ้าเสียงมอเตอร์หรือปั๊มตอนไม่มีคนอยู่ |
 
 <div class="timeline">
@@ -992,7 +992,7 @@ time.sleep_ms(LOOP_MS)
 </div>
 <div>
 <p style="font-size:.74em;margin:.1em 0"><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a> (ทีละไฟล์ด้วย <b>Examples</b> → <b>Open in Python</b>)</p>
-<div class="use"><b>ใช้จริง:</b> ป้ายเตือนห้องเซิร์ฟเวอร์ · Scene <code>room_hot</code> (โค้ชเฉลยบนจอ)</div>
+<div class="use"><b>ใช้จริง:</b> ป้ายเตือนห้องเซิร์ฟเวอร์ · Scene <code>room_hot</code> (ทำต่อในหน้าภารกิจ My Room)</div>
 <ol class="steps">
 <li><span>เปิดไฟล์แรก ถ้าบอร์ดพร้อม กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>)<br>กดปุ่มผู้ใช้ 10 ครั้งระหว่างรอ<br>อ่านเลข "รับได้: _ ครั้ง" บนจอ จดลงตาราง</span></li>
 <li><span><b>ทดลองทำพัง</b> บรรทัด 38 ตั้ง <code>LOOP_MS = 5000</code><br>กด <b>Program to Device</b> อีกครั้ง<br>กดปุ่มผู้ใช้ 10 ครั้งเท่าเดิม (จดผลแล้วไปต่อ ไม่ต้องรอจบ)</span></li>
@@ -1003,6 +1003,38 @@ time.sleep_ms(LOOP_MS)
 </div>
 
 <div class="tip">① ปุ่มถูกอ่านแค่ตอนที่ลูปตื่น ② <code>t_last</code> เก็บ "ทำครั้งล่าสุดเมื่อไร" ไม่ได้สั่งให้หลับ ③ กับดักอยู่บนหัวไฟล์ <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></div>
+
+---
+
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: เปิดตัวอย่างที่ผูกกับภารกิจ แล้วอ่านผลที่การ์ดใน Scene
+
+<style scoped>table{font-size:.6em} .steps{font-size:.64em}</style>
+
+<div class="play">
+<div>
+
+| ภารกิจใน Scene | เปิดตัวอย่างนี้ | บอร์ดต้องรายงาน |
+|---|---|---|
+| <code>room_hot</code> ห้องร้อนเกิน 30 °C ต้องเตือน | <a href="https://ide.bentoedge.com/?example=hmi-ambient-evening" target="_blank"><code>hmi-ambient-evening</code></a> | <code>room_too_hot</code> |
+| <code>plant_water</code> ต้นไม้ขาดน้ำ ต้องบอกให้รดน้ำ | <a href="https://ide.bentoedge.com/?example=hmi-ambient-nature-lake" target="_blank"><code>hmi-ambient-nature-lake</code></a> | <code>plant_dry</code> |
+| <code>stuffy_air</code> CO2 เกิน 1200 ppm ต้องบอกให้เปิดหน้าต่าง | <a href="https://ide.bentoedge.com/?example=hmi-ambient-kinder-clock" target="_blank"><code>hmi-ambient-kinder-clock</code></a> | <code>co2_high</code> |
+
+<div style="display:flex;gap:6px;margin:6px 0"><img src="img/course/s03-room-hot-pass.webp" alt="การ์ดภารกิจ room_hot ใน Scene ขึ้น Pass" style="height:92px;width:auto;max-width:none;filter:none"><img src="img/course/s03-plant-water-pass.webp" alt="การ์ดภารกิจ plant_water ใน Scene ขึ้น Pass" style="height:92px;width:auto;max-width:none;filter:none"><img src="img/course/s03-stuffy-air-pass.webp" alt="การ์ดภารกิจ stuffy_air ใน Scene ขึ้น Pass" style="height:92px;width:auto;max-width:none;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจออังกฤษ) การ์ดภารกิจขึ้น Pass</div>
+
+<div class="use"><b>ใช้จริง:</b> <code>room_hot</code> เทอร์โมสตัทที่ต้องไม่เตือนจากค่าเดียวที่กระโดด · <code>plant_water</code> แจ้งเตือนความชื้นดินในเรือนกระจกหรือต้นไม้ในออฟฟิศ · <code>stuffy_air</code> เตือนเปิดหน้าต่างเมื่อ CO2 สูง</div>
+<div class="tip">ทำทีละภารกิจ ไม่ต้องแก้ข้อความในไฟล์ · ถ้าบอร์ดไม่พร้อมก็ทำได้ครบ เพราะทางนี้รันบน Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน Scene My Room กด <b>Pair BENTO IDE</b> (ถ้ายังไม่แชร์ในเครือข่าย ทำ <b>Let boards and the Emulator connect</b> ก่อน) กด <b>Copy</b> ที่แถว <b>the IDE on this computer</b><br>ใน IDE กดปุ่ม <b>BENTO Scene</b> บนแถบเครื่องมือ วางที่ช่อง <b>QR text</b> แล้วกด <b>Pair</b><br><b>ควรเห็น</b> IDE บอกว่าจับคู่กับ Scene แล้ว</span></li>
+<li><span>กดลิงก์ตัวอย่างจากตาราง (เปิดใน Chrome หรือ Edge) กด <b>Open in Python</b> (ถ้าถาม Replace the code? กดปุ่มที่ขึ้นต้นด้วย Open)<br><b>ควรเห็น</b> โค้ดขึ้นในแท็บ <b>Python</b></span></li>
+<li><span>กด <b>Run on Emulator</b> โดยไม่แก้ข้อความในไฟล์ (ถ้า Chrome ถามเครือข่ายภายใน กด <b>Allow</b>)<br><b>ควรเห็น</b> โปรแกรมรันอยู่ ไม่ขึ้น Traceback</span></li>
+<li><span>ใน Scene แท็บ <b>Missions</b> กด <b>Start</b> ของภารกิจนั้น<br><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>Pass</b></span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> รันตัวอย่างที่ผูกกับภารกิจจาก Explorer แล้วการ์ดของภารกิจนั้นขึ้นผ่าน</div>
+</div>
+</div>
 
 ---
 
@@ -1139,7 +1171,7 @@ time.sleep_ms(LOOP_MS)
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอยืนยันสามรอบก่อนเชื่อ เทียบสถานะทันทีกับสถานะที่ยืนยันแล้ว"></div>
-<div class="quest"><b class="lv">เพิ่มเติม A</b> ยืนยัน N รอบก่อนเปลี่ยนสถานะ · เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> แล้วเพิ่มการยืนยัน 3 รอบให้ <code>judge()</code> ของงานรวม · ใช้จริง: ห้องร้อนต้องไม่เตือนเพราะค่าเดียวที่กระโดด (ภารกิจ Scene <code>room_hot</code> โค้ชเฉลยบนจอ)<br><b>ผ่านเมื่อ:</b> ตบมือครั้งเดียวไม่ทำให้ขึ้น "เตือน!" แต่เสียงดังต่อเนื่องยังเตือน</div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> ยืนยัน N รอบก่อนเปลี่ยนสถานะ · เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> แล้วเพิ่มการยืนยัน 3 รอบให้ <code>judge()</code> ของงานรวม · ใช้จริง: ห้องร้อนต้องไม่เตือนเพราะค่าเดียวที่กระโดด (ภารกิจ Scene <code>room_hot</code> ทำจริงในหน้าภารกิจ My Room)<br><b>ผ่านเมื่อ:</b> ตบมือครั้งเดียวไม่ทำให้ขึ้น "เตือน!" แต่เสียงดังต่อเนื่องยังเตือน</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s06-02-imu-fall-detection.webp" alt="จอตรวจการล้ม ลำดับสามขั้น ตกอิสระ กระแทก นิ่ง"></div>
@@ -1227,7 +1259,7 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 
 ## สนามของฉัน: เลือกเซนเซอร์ของ Eva Kit ที่แทนอุปกรณ์หน้างาน
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่าภารกิจตัดสินจากค่าอะไร และเซนเซอร์ตัวไหนบน Eva Kit แทนค่านั้นได้<br><b>ทำ:</b> 1) ใน IDE เปิดตัวอย่างของกลุ่ม (กลุ่ม A ใช้ลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> เป็นตัวอย่างเฉพาะ Dev Kit ค้นจาก Eva ไม่เจอ อ่านโค้ดและลองใน Emulator เท่านั้น ห้ามส่งลงบอร์ด Eva · ตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a>) ด้วย <b>Open in Python</b> 2) ในแผง <b>OUTLINE</b> คลิก <code>on_&lt;id ของภารกิจ&gt;()</code> หาค่าที่ใช้ตัดสิน 3) เลือกเซนเซอร์บน Eva Kit ที่แทนได้ แล้วลองขยับในแผง <b>HW</b> (ลูกบิด POTEN, CAPSENSE หรือ TILT) 4) ใน Scene แท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> ของภารกิจนั้น (Emulator ต้องต่อ Scene แล้ว ถ้ายังขึ้น SIM ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ก่อน ระหว่างขึ้น SIM ค่าใน <code>on_*()</code> มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า) ผลของภารกิจ โค้ชเฉลยบนจอ<br><b>ผ่านเมื่อ:</b> ตาราง 3 ช่อง ค่าในโค้ด, อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่าภารกิจตัดสินจากค่าอะไร และเซนเซอร์ตัวไหนบน Eva Kit แทนค่านั้นได้<br><b>ทำ:</b> 1) ใน IDE เปิดตัวอย่างของกลุ่ม (กลุ่ม A ใช้ลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> เป็นตัวอย่างเฉพาะ Dev Kit ค้นจาก Eva ไม่เจอ อ่านโค้ดและลองใน Emulator เท่านั้น ห้ามส่งลงบอร์ด Eva · ตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a>) ด้วย <b>Open in Python</b> 2) ในแผง <b>OUTLINE</b> คลิก <code>on_&lt;id ของภารกิจ&gt;()</code> หาค่าที่ใช้ตัดสิน 3) เลือกเซนเซอร์บน Eva Kit ที่แทนได้ แล้วลองขยับในแผง <b>HW</b> (ลูกบิด POTEN, CAPSENSE หรือ TILT) 4) ใน Scene แท็บ <b>Missions</b> กด <b>Start</b> ของภารกิจนั้น (Emulator ต้องต่อ Scene แล้ว ถ้ายังขึ้น SIM ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ก่อน ระหว่างขึ้น SIM ค่าใน <code>on_*()</code> มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า) ผลของภารกิจ โค้ชเฉลยบนจอ<br><b>ผ่านเมื่อ:</b> ตาราง 3 ช่อง ค่าในโค้ด, อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ</div>
 
 <div class="duo"><figure><img src="img/course/myscene-s03-code.webp" alt="แผง OUTLINE และฟังก์ชัน on_curtain_stop" style="max-height:235px"></figure><figure><img src="img/course/myscene-s03-hw.webp" alt="Virtual Hardware Console: POTEN CAPSENSE TILT" style="max-height:235px"></figure></div>
 <div class="credit">ภาพจาก BENTO IDE ตัวอย่าง hmi-machine-control-scene-mid · ซ้าย ① คลิกชื่อฟังก์ชันใน OUTLINE ② ฟังก์ชันที่ตอบภารกิจ · ขวา แผง HW ① POTEN ② CAPSENSE ③ TILT</div>

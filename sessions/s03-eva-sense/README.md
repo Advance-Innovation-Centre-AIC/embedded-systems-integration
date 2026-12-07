@@ -28,7 +28,7 @@
 | <img src="../../slides/img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอไฟจริงกับปุ่มจริง" width="90"> | **1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด** [`aiot-s01-11-lights-and-a-button`](https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button) | กดค้างครั้งเดียว ตัวนับขึ้น 1 | ปุ่มเรียกลิฟต์ นับ "กี่ครั้ง" ไม่ใช่ "นานแค่ไหน" |
 | <img src="../../slides/img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="ลูกบิดกับ deadband" width="90"> | **2 ลากนิ้ว หมุนลูกบิด และดูว่าค่าไหนถูกส่งจริง** [`aiot-s05-01-capsense-dimmer`](https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer), [`aiot-s05-03-pot-setpoint-deadband`](https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband) (เฉพาะ Eva Kit) | ไฟหรี่ตามนิ้ว ลูกบิดสั่นเองแต่ค่าที่ส่งนิ่ง | ตัวหรี่ไฟแบบแตะ ปุ่มหมุนตั้งอุณหภูมิ |
 | <img src="../../slides/img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดเสียง" width="90"> | **3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า** [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter), [`aiot-s01-07-ticks-and-beat`](https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat) | ป้าย ห้องเงียบ / มีเสียง · ช้าสะสมโตทุกรอบ | เครื่องวัดเสียงโรงงาน ปุ่มหยุดฉุกเฉินที่ลูปหลับจนไม่ตอบ |
-| <img src="../../slides/img/ex/aiot-s12-01-state-machine.webp" alt="จอเครื่องสถานะสามสถานะ" width="90"> | **4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ** [`aiot-s10-05-send-every-5s-still-listen`](https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen), [`aiot-s12-01-state-machine`](https://ide.bentoedge.com/?example=aiot-s12-01-state-machine) · ต่อยอดภารกิจ Scene `room_hot` ห้องร้อนเกิน 30 °C ต้องเตือน (โค้ชเฉลยบนจอ) | กดทุกครั้งถูกนับ · ป้ายเปลี่ยน OK → WARN → ALERT | ป้ายเตือนเหลือง/แดงของห้องเซิร์ฟเวอร์ |
+| <img src="../../slides/img/ex/aiot-s12-01-state-machine.webp" alt="จอเครื่องสถานะสามสถานะ" width="90"> | **4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ** [`aiot-s10-05-send-every-5s-still-listen`](https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen), [`aiot-s12-01-state-machine`](https://ide.bentoedge.com/?example=aiot-s12-01-state-machine) · ต่อยอดภารกิจ Scene `room_hot` ห้องร้อนเกิน 30 °C ต้องเตือน (ทำต่อในหัวข้อภารกิจ My Room) | กดทุกครั้งถูกนับ · ป้ายเปลี่ยน OK → WARN → ALERT | ป้ายเตือนเหลือง/แดงของห้องเซิร์ฟเวอร์ |
 | <img src="../../slides/img/course/s02-field-watch-screen.webp" alt="จอเฝ้าเครื่องด้วยเสียง" width="90"> | **งานรวม ประกอบอุปกรณ์ที่ฟังเสียงเครื่อง ตัดสิน เตือน และรอรับทราบ** [`s03_field_watch.py`](examples/s03_field_watch.py) (ไฟล์ของคอร์ส) | ปกติ → เฝ้าดู → เตือน! กดรับทราบแล้วไฟนิ่ง | เฝ้าเสียงมอเตอร์หรือปั๊มตอนไม่มีคนอยู่ |
 
 ## 1. เมื่อจบคาบ ทำอะไรได้
@@ -147,7 +147,7 @@
 
 ### กิจกรรม 4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ
 - **เป้า:** ทำสองงานที่รอบเวลาต่างกันในลูปเดียวโดยไม่พลาดการกดปุ่ม และแยก "ค่าที่วัด" ออกจาก "สถานะที่ตัดสิน"
-- **ใช้จริง:** ป้ายเตือนเหลือง/แดงของห้องเซิร์ฟเวอร์ ต่อยอดภารกิจ Scene `room_hot` (ห้องร้อนเกิน 30 °C ต้องเตือน) โค้ชเฉลยบนจอ
+- **ใช้จริง:** ป้ายเตือนเหลือง/แดงของห้องเซิร์ฟเวอร์ ต่อยอดภารกิจ Scene `room_hot` (ห้องร้อนเกิน 30 °C ต้องเตือน) ทำต่อในหัวข้อภารกิจ My Room ถัดไป
 - **ทำ:**
   1. เปิด [`aiot-s10-05-send-every-5s-still-listen`](https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen) แล้วถ้าบอร์ดพร้อม กด **Program to Device**
   2. กดปุ่มผู้ใช้ 10 ครั้งระหว่างรอ จดเลขในบรรทัด "รับได้: _ ครั้ง" บนจอ
@@ -166,6 +166,27 @@
 - **บอร์ดยังไม่พร้อม:** กด **Run on Emulator** แล้วกด **USER BTN 1** ในแผง **HW** 10 ครั้ง (ไฟล์สองใช้ค่าจำลองในโค้ดอยู่แล้ว) ถ้า TERMINAL ไม่มีบรรทัดแรก ๆ ที่โปรแกรมพิมพ์ (ช่วงหลัง Restarted MicroPython อาจหาย) ให้ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run ซ้ำ
 - **ผ่านเมื่อ:** ตารางมีเลขจริงสองแถว และบนจอ state machine ที่แก้ลำดับผิด ไม่เคยขึ้น ALERT แล้วแก้กลับให้ถูก
 - **ติดขัด:** อ่านโค้ด timer ไม่ออก `t_last` เก็บว่าทำครั้งล่าสุดเมื่อไร ไม่ได้สั่งให้หลับ
+
+### กิจกรรม 4 (ต่อ) ภารกิจ My Room: เปิดตัวอย่างที่ผูกกับภารกิจ แล้วอ่านผลที่การ์ดใน Scene
+- **เป้า:** รันตัวอย่างที่ผูกกับภารกิจ แล้วอ่านผลที่การ์ดภารกิจใน Scene
+- **ใช้จริง:** `room_hot` เทอร์โมสตัทที่ต้องไม่เตือนจากค่าเดียวที่กระโดด · `plant_water` แจ้งเตือนความชื้นดินในเรือนกระจกหรือต้นไม้ในออฟฟิศ · `stuffy_air` เตือนเปิดหน้าต่างเมื่อ CO2 สูง
+- **ทำ:** ทำทีละภารกิจ
+  <img src="../../slides/img/course/s03-room-hot-pass.webp" alt="การ์ดภารกิจ room_hot ใน Scene ขึ้น Pass" height="90"> <img src="../../slides/img/course/s03-plant-water-pass.webp" alt="การ์ดภารกิจ plant_water ใน Scene ขึ้น Pass" height="90"> <img src="../../slides/img/course/s03-stuffy-air-pass.webp" alt="การ์ดภารกิจ stuffy_air ใน Scene ขึ้น Pass" height="90">
+  1. ใน Scene My Room กด **Pair BENTO IDE** (ถ้ายังไม่แชร์ในเครือข่าย ทำ **Let boards and the Emulator connect** ก่อน) กด **Copy** ที่แถว **the IDE on this computer** ใน IDE กดปุ่ม **BENTO Scene** บนแถบเครื่องมือ วางที่ช่อง **QR text** แล้วกด **Pair** (ควรเห็น IDE บอกว่าจับคู่กับ Scene แล้ว)
+  2. กดลิงก์ตัวอย่างจากตาราง (เปิดใน Chrome หรือ Edge) กด **Open in Python** ถ้าถาม Replace the code? กดปุ่มที่ขึ้นต้นด้วย Open (ควรเห็น โค้ดขึ้นในแท็บ **Python**)
+  3. กด **Run on Emulator** โดยไม่แก้ข้อความในไฟล์ ถ้า Chrome ถามเครือข่ายภายใน กด **Allow** (ควรเห็น โปรแกรมรันอยู่ ไม่ขึ้น Traceback)
+  4. ใน Scene แท็บ **Missions** กด **Start** ของภารกิจนั้น แล้วอ่านการ์ดภารกิจ (ควรเห็น การ์ดขึ้น **Pass**)
+
+  | ภารกิจใน Scene | เปิดตัวอย่างนี้ | บอร์ดต้องรายงาน |
+  |---|---|---|
+  | `room_hot` ห้องร้อนเกิน 30 °C ต้องเตือน | [`hmi-ambient-evening`](https://ide.bentoedge.com/?example=hmi-ambient-evening) | `room_too_hot` |
+  | `plant_water` ต้นไม้ขาดน้ำ ต้องบอกให้รดน้ำ | [`hmi-ambient-nature-lake`](https://ide.bentoedge.com/?example=hmi-ambient-nature-lake) | `plant_dry` |
+  | `stuffy_air` CO2 เกิน 1200 ppm ต้องบอกให้เปิดหน้าต่าง | [`hmi-ambient-kinder-clock`](https://ide.bentoedge.com/?example=hmi-ambient-kinder-clock) | `co2_high` |
+
+- **ควรเห็น:** การ์ดของภารกิจนั้นขึ้น **ผ่าน**
+- **บอร์ดยังไม่พร้อม:** ไม่ต้องรอบอร์ด ทางนี้รันบน Emulator อยู่แล้ว
+- **ผ่านเมื่อ:** รันตัวอย่างที่ผูกกับภารกิจจาก Explorer แล้วการ์ดของภารกิจนั้นขึ้นผ่าน
+- **ติดขัด:** การ์ดไม่ขึ้นผ่าน ตรวจว่าเปิดตัวอย่างที่ตรงกับแถวในตาราง และยังไม่ได้แก้ข้อความในไฟล์
 
 ### งานรวม: ประกอบอุปกรณ์ภาคสนามตัวแรก ที่ฟังเสียงเครื่องจักร ตัดสิน เตือน และรอรับทราบ (ระดับ 5)
 - **เป้า:** ประกอบทุกอย่างของวันนี้เป็นอุปกรณ์ภาคสนามหนึ่งตัวที่หน้างานใช้ได้จริง
@@ -224,7 +245,7 @@
 - **ติดขัด:** Emulator ยังขึ้น SIM แปลว่ายังไม่ได้วาง 5 บรรทัดจากแผงต่อบอร์ดของระบบกลุ่ม หรือยังไม่ได้กด Allow ใน Chrome
 
 ### ความสามารถเพิ่มเติม (ไม่บังคับ) สำหรับคนที่ทำเสร็จก่อน
-- **เพิ่มเติม A ยืนยัน N รอบก่อนเปลี่ยนสถานะ:** เปิด [`aiot-s12-02-confirm-n`](https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n) แล้วเพิ่มการยืนยัน 3 รอบให้ `judge()` ของงานรวม ใช้จริง: ห้องร้อนต้องไม่เตือนเพราะค่าเดียวที่กระโดด (ภารกิจ Scene `room_hot` โค้ชเฉลยบนจอ)
+- **เพิ่มเติม A ยืนยัน N รอบก่อนเปลี่ยนสถานะ:** เปิด [`aiot-s12-02-confirm-n`](https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n) แล้วเพิ่มการยืนยัน 3 รอบให้ `judge()` ของงานรวม ใช้จริง: ห้องร้อนต้องไม่เตือนเพราะค่าเดียวที่กระโดด (ภารกิจ Scene `room_hot` ทำจริงในหัวข้อภารกิจ My Room)
   - **ผ่านเมื่อ:** ตบมือครั้งเดียวไม่ทำให้ขึ้น "เตือน!" แต่เสียงดังต่อเนื่องยังเตือน
 - **เพิ่มเติม B ตรวจการล้ม:** รัน [`aiot-s06-02-imu-fall-detection`](https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection) ปล่อยบอร์ดลงเบาะนุ่ม (บอร์ดยังไม่พร้อม ใช้ **TILT** กับ Shake ในแผง **HW**) ใช้จริง: นาฬิกาเตือนผู้สูงอายุล้ม
   - **ผ่านเมื่อ:** อธิบายได้ว่าทำไมต้องตรวจสามขั้น "ตกอิสระ กระแทก และนิ่ง" ตามลำดับ ดูแรงกระแทกอย่างเดียวไม่พอ
