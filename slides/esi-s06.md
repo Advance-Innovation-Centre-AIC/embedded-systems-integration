@@ -40,6 +40,7 @@ section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
 section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
 section.sec a { color:#fff; text-decoration:underline; }
 section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+section.sec table.prep th, section.sec table.prep td { background:rgba(0,0,0,.28); color:#fff; border:1px solid rgba(255,255,255,.4); padding:.3em .5em; text-align:left; vertical-align:top; } section.sec table.prep th { background:rgba(0,0,0,.5); } section.sec table.prep tr { background:none; }
 .chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
 .chal b { color:#bf360c; }
 section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
@@ -309,8 +310,15 @@ Embedded Systems Integration · คาบ 6 / 15
 # ปูพื้นก่อนลงมือ: สี่ภาพที่ต้องมีในหัว
 
 <div class="anim-in">
-<div class="flow"><b>เขียน · ลอง<br>· ติดตั้ง</b><i>→</i><b>Python สั่ง<br>LVGL วาด</b><i>→</i><b>เลือกวิดเจ็ต<br>จากคำถาม</b><i>→</i><b>HUD ในเกม<br>คือ HMI หน้างาน</b></div>
-<div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาทีบน BENTO Emulator ยังไม่ต้องใช้ reTerminal</div>
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.66em;line-height:1.3;color:#fff">
+<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<tbody>
+<tr><td><b>1 โต๊ะช่างสามโซน</b></td><td>ชี้ภาพสามโซน เขียน · ลอง · ติดตั้ง ถามห้องว่า "ที่รันบนโน้ตบุ๊กแล้ว จะเป็นโค้ดเดียวกับที่ลงบอร์ดไหม"</td><td>เปิด <code>tiny-tank</code> กด Run on Emulator อ่านข้อความใน TERMINAL แล้วกด Stop</td><td>ลองโค้ดบนโน้ตบุ๊กได้ก่อนแตะบอร์ด แล้วส่งโค้ดเดิมลง reTerminal ได้เลย</td></tr>
+<tr><td><b>2 Python สั่ง LVGL วาด</b></td><td>ชี้ภาพสองลอจิก (Python สั่ง · LVGL วาด) ถามห้องว่า "ถ้าลืมเรียก <code>ui.poll()</code> แตะจอแล้วจะเป็นอย่างไร"</td><td>แตะปุ่มเปิด/ปิดปั๊มใน <code>tiny-tank</code> แก้ <code>sleep_ms(50)</code> เป็น <code>3000</code> แล้วแตะอีกครั้ง ดูจอตอบช้า</td><td>รู้ว่าจอที่ "ค้าง" มักเกิดจากโปรแกรมหลับนานหรือลืม <code>ui.poll()</code> ก่อนไปโทษบอร์ด</td></tr>
+<tr><td><b>3 เลือกวิดเจ็ตจากคำถาม</b></td><td>ชี้คำถามของคนยืนดู 6 ข้อ แล้วถามว่า "ถ้าเขาถามว่าค่านี้ยังสดไหม จะวางอะไรบนจอ"</td><td>เปิด <code>hmi-industry-scene-basic</code> รัน มองจอ 3 วินาที หันหน้าหนี แล้วตอบว่ากี่ขวดต่อนาที ปกติไหม ค่าจริงหรือจำลอง</td><td>เลือกวิดเจ็ตตามสิ่งที่คนดูอยากรู้ และทดสอบได้ว่าจอของเราอ่านรู้เรื่องใน 3 วินาที</td></tr>
+<tr><td><b>4 HUD ในเกม = HMI หน้างาน</b></td><td>วางจอเกมคู่กับจอ reTerminal ถามห้องว่า "ตัวเลขสำคัญอยู่มุมไหนทั้งสองจอ"</td><td>เปิด <code>hmi-logistics-scene-basic</code> รัน ดู 30 วินาที จดว่าตัวเลขไหนอยู่ที่เดิมตลอด และหาแถบล่าง</td><td>วางตัวเลขสำคัญไว้ที่เดิมทุกจอ คนหน้างานเงยหน้ามาก็หาเจอ ไม่ต้องไล่อ่าน</td></tr>
+</tbody></table>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 16 นาที · วิดีโอ High-Performance HMI Design Basics ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -441,22 +449,6 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 <div class="credit">สีตามแนว ISA-101</div>
 
 ---
-
-<!-- video:HCrCrpF7mUo -->
-## ดูวิดีโอ: High-Performance HMI Design Basics
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/HCrCrpF7mUo" title="High-Performance HMI Design Basics" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>High-Performance HMI Design Basics</b><br>ช่อง RealPars · ราว 8 นาที<br><a href="https://www.youtube.com/watch?v=HCrCrpF7mUo" target="_blank" rel="noopener">youtube.com/watch?v=HCrCrpF7mUo</a></p>
-<p><b>ดูอะไร:</b> ดูว่าการจัดลำดับข้อมูลบนจอ ช่วยให้คนมองแล้วรู้สถานะได้ในไม่กี่วินาที</p>
-<p><b>ดูแล้วตอบ:</b> บนจอของเรา สิ่งไหนต้องเห็นเป็นอย่างแรกใน 3 วินาที และวางไว้ตรงไหน</p>
-</div>
-</div>
-
----
-
-<!-- /video:HCrCrpF7mUo -->
 
 ## ลองเล่น: อ่านจอโรงงานใน 3 วินาที
 
@@ -1211,6 +1203,21 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
+<!-- video:HCrCrpF7mUo -->
+## การบ้าน ดูวิดีโอ: High-Performance HMI Design Basics
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/HCrCrpF7mUo" title="High-Performance HMI Design Basics" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>High-Performance HMI Design Basics</b><br>ช่อง RealPars · ราว 8 นาที<br><a href="https://www.youtube.com/watch?v=HCrCrpF7mUo" target="_blank" rel="noopener">youtube.com/watch?v=HCrCrpF7mUo</a></p>
+<p><b>ดูอะไร:</b> ดูว่าการจัดลำดับข้อมูลบนจอ ช่วยให้คนมองแล้วรู้สถานะได้ในไม่กี่วินาที</p>
+<p><b>ดูแล้วตอบ:</b> บนจอของเรา สิ่งไหนต้องเห็นเป็นอย่างแรกใน 3 วินาที และวางไว้ตรงไหน</p>
+</div>
+</div>
+
+---
+
+<!-- /video:HCrCrpF7mUo -->
 
 ## สรุปท้ายคาบ (5 นาที)
 
