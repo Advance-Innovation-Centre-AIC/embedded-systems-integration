@@ -988,7 +988,7 @@ def gate(history, enter_at, confirm_at):
 <div class="card" style="background:#bf360c"><b>a4 อะไรออกจากบอร์ด: Edge AI กับความเป็นส่วนตัว</b>ทำไมเสียงดิบกับค่า IMU ดิบอยู่ในบอร์ด ส่งออกแค่ชื่อคลาสกับคะแนน และชี้ในโค้ดได้อย่างไรว่าอะไรออกไปบ้าง<span class="where">อ่านที่ สไลด์ "อะไรออกจากบอร์ด" และฟังก์ชัน ai_payload() ใน <code>hmi-ai-cough-monitor</code></span></div>
 </div>
 
-<div class="tip"><b>เล่า 3 เรื่อง</b> ① มันคืออะไร ② มีประโยชน์อย่างไร ③ เทคนิคง่าย ๆ ที่ช่วยให้เข้าใจ เช่น เปรียบเทียบกับของใกล้ตัว<br>ใช้ AI ช่วยทำภาพ เสียง หรือบทได้ แต่ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
+<div class="tip"><b>เล่า 3 เรื่อง</b> ① มันคืออะไร ② มีประโยชน์อย่างไร ③ เทคนิคง่าย ๆ ที่ช่วยให้เข้าใจ เช่น เปรียบเทียบกับของใกล้ตัว<br>ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
 
 ---
 
