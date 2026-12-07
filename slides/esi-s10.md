@@ -657,7 +657,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 |---|---|---|---|
 | <img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด" style="height:34px;filter:none"> | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) | `curtain_stop` ม่านแสงถูกบัง | โค้ชเฉลยบนจอ |
 | <img src="img/ex/hmi-farm-scene-mid.webp" alt="จอฟาร์มผัก" style="height:34px;filter:none"> | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) | `fail_safe_soil` · `auto_fill` · `plc_offline` · `valve_stuck` | ผ่านเมื่อรันตัวอย่างเดิมใน Emulator |
-|  | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก · `ai_motor_advisory` · `drive_trip` | `ai_motor_advisory` กับ `drive_trip` ผ่านเมื่อรันตัวอย่างเดิมใน Emulator · `air_low` ตัว basic ผ่าน แก้ชื่อแล้วไม่ผ่าน ตัว mid โค้ชเฉลยบนจอ |
+|  | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก · `ai_motor_advisory` · `drive_trip` | `ai_motor_advisory` กับ `drive_trip` โค้ชพาอ่านโค้ด · `air_low` ตัว basic ผ่าน แก้ชื่อแล้วไม่ผ่าน ตัว mid โค้ชเฉลยบนจอ |
 | <img src="img/ex/modbus-register-browser.webp" alt="จอตารางรีจิสเตอร์" style="height:34px;filter:none"> | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) | อ่านรีจิสเตอร์ (ไม่มีภารกิจ) | อ่านอย่างเดียว |
 | <img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ" style="height:34px;filter:none"> | [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) | เติมน้ำผ่าน PLC (เขียน coil บรรทัด 223) | เขียนได้เมื่อเปิดช่วงที่เขียนได้ |
 

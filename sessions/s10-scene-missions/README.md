@@ -114,7 +114,7 @@
 |---|---|---|---|
 | โรงงานและเครื่องจักร | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) (ระบบ ส่วนเครื่องจักร มี PLC เครื่องอัด unit 1) | `curtain_stop` ม่านแสงถูกบัง เครื่องอัดต้องหยุด | โค้ชเฉลยบนจอ |
 | ฟาร์มและบ่อปลา | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) (ระบบ ฟาร์มผัก มี PLC ถังน้ำ unit 1) | `fail_safe_soil` · `auto_fill` · `plc_offline` · `valve_stuck` | ผ่านเมื่อรันตัวอย่างเดิมใน Emulator |
-| สายบรรจุขวด | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก · `ai_motor_advisory` · `drive_trip` | `ai_motor_advisory` กับ `drive_trip` ผ่านเมื่อรันตัวอย่างเดิมใน Emulator · `air_low` ตัว basic ผ่าน แก้ `air_low`→`air_lo` แล้วไม่ผ่าน ตัว mid โค้ชเฉลยบนจอ |
+| สายบรรจุขวด | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก · `ai_motor_advisory` · `drive_trip` | `ai_motor_advisory` กับ `drive_trip` โค้ชพาอ่านโค้ด · `air_low` ตัว basic ผ่าน แก้ `air_low`→`air_lo` แล้วไม่ผ่าน ตัว mid โค้ชเฉลยบนจอ |
 | Modbus (กิจกรรม 2) | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (อ่านอย่างเดียว) · `modbus-line-overview` (อ่านอย่างเดียว) · [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (เขียน coil บรรทัด 223) | ไม่มีภารกิจของตัวเอง | อ่านใน Emulator เท่านั้น |
 
 **ไม่ใช้ทำกิจกรรม:** `desat_escalation` (healthcare และ medical devices) · `defrost_mask` (logistics) · `tou_dispatch` (energy) · `hmi-cpap-scene-*`
