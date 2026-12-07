@@ -533,7 +533,7 @@
 <ol class="steps">
 <li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> กด <b>Open in Python</b><br />ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b> แล้วกด <b>▶ Run on Emulator</b></span></li>
 <li><span>ดูป้ายสถานะมุมล่างซ้ายของจอ</span></li>
-<li><span><b>ถ้ามี reTerminal ที่จับคู่แล้ว</b> (ตามหน้าคาบ 10) เลือกการ์ด <b>BENTO RPi (reTerminal)</b> เปิดตัวอย่างเดียวกัน กด <b>Open in Editor</b> แล้ว <b>Program to Device</b> ดูป้ายมุมล่างซ้ายบนจอบอร์ด</span></li>
+<li><span><b>ถ้ามี reTerminal ที่จับคู่แล้ว</b> (ตามหน้าคาบ 10) เลือกการ์ด <b>BENTO RPi (reTerminal)</b> เปิดตัวอย่างเดียวกัน กด <b>Open in Python</b> แล้ว <b>Program to Device</b> ดูป้ายมุมล่างซ้ายบนจอบอร์ด</span></li>
 <li><span>อ่านโค้ด <code>draw_link()</code> บรรทัด 874–887: ป้ายมี 5 แบบ ยังไม่มีข้อมูล · SIM · LOST · STALE ค่าเก่า · LIVE<br />อ่านบรรทัด 78 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา</span></li>
 <li><span>อ่าน <code>on_sec_takeover()</code> บรรทัด 624–626: ถ้า <code>feed_lost()</code> ให้ใส่ <code>call_feed_lost</code> ในรายการเตือน</span></li>
 <li><span><b>โค้ชสาธิต:</b> ถ้า Scene เปิดระบบบ้านพักผู้สูงอายุอยู่ แผง <b>เหตุขัดข้อง</b> แท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> ที่ <code>sec_takeover</code></span></li>

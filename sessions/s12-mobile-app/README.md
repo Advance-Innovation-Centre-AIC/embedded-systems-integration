@@ -144,7 +144,7 @@
 - **ทำ:**
   1) เปิด [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) กด **Open in Python** ถ้าขึ้นหน้าเลือกบอร์ด เลือก **PSoC Edge Eval Kit** แล้วกด **▶ Run on Emulator**
   2) ดูป้ายสถานะมุมล่างซ้ายของจอ
-  3) **ถ้ามี reTerminal ที่จับคู่แล้ว** (จับคู่ตามหัวข้อ "ถ้ามี reTerminal" ในส่วนเตรียมสนามของใบงานคาบ 10) ใน IDE เลือกการ์ด **BENTO RPi (reTerminal)** เปิดตัวอย่างเดียวกัน กด **Open in Editor** แล้วกด **Program to Device** ดูแผง **TERMINAL** กับป้ายมุมล่างซ้ายบนจอบอร์ด
+  3) **ถ้ามี reTerminal ที่จับคู่แล้ว** (จับคู่ตามหัวข้อ "ถ้ามี reTerminal" ในส่วนเตรียมสนามของใบงานคาบ 10) ใน IDE เลือกการ์ด **BENTO RPi (reTerminal)** เปิดตัวอย่างเดียวกัน กด **Open in Python** แล้วกด **Program to Device** ดูแผง **TERMINAL** กับป้ายมุมล่างซ้ายบนจอบอร์ด
 
      <img src="../../slides/img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal จริงของตัวอย่าง hmi-elder-care-scene-basic ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" width="480">
 
