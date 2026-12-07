@@ -230,8 +230,8 @@ Embedded Systems Integration คาบ 8 จาก 15
 <div class="tile"><img src="img/course/s06-eva-live.webp" alt="จอ Eva Kit ป้าย LIVE ส่งแล้ว 16 ครั้ง"><b class="t">ครบสาย</b>ค่าเดินจากเซนเซอร์ ผ่าน Eva และ broker ไปถึงจอหน้างาน แล้วคำรับทราบเดินกลับมาถึง Eva</div>
 <div class="tile"><img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน"><b class="t">ข้อมูลขาด (STALE_MS)</b>ไม่มีค่าใหม่นานเกิน <code>STALE_MS</code> จอต้องบอกว่าขาด ไม่ค้างค่าเก่าไว้</div>
 <div class="tile"><img src="img/course/s06-ret-live.webp" alt="จอ reTerminal มีปุ่มรับทราบด้านล่าง"><b class="t">รับทราบ (ack)</b>คนหน้างานแตะปุ่ม แล้วข้อความวิ่งกลับไปบอกอุปกรณ์ว่ามีคนเห็นแล้ว</div>
-<div class="tile"><svg viewBox="0 0 200 110" role="img" aria-label="แถบนับ widget ใช้ไป 9 จากงบ 12"><rect x="10" y="44" width="180" height="22" rx="6" fill="#eceff1" stroke="#90a4ae" stroke-width="2"/><rect x="10" y="44" width="135" height="22" rx="6" fill="#90a4ae"/><text x="100" y="30" font-size="15" text-anchor="middle" fill="#37474f">ใช้ไป 9 จากงบ 12</text><text x="100" y="92" font-size="13" text-anchor="middle" fill="#546e7a">นับก่อนวาด</text></svg><b class="t">งบ widget</b>จำนวนชิ้นบนจอเดียวที่เราตั้งไว้เองก่อนวาด เกินงบให้แยกเป็นแท็บหรือหน้าใหม่</div>
-<div class="tile"><svg viewBox="0 0 200 110" role="img" aria-label="Python ฝากคำสั่ง งานวาดจอตัวเดียวเป็นคนวาด"><rect x="6" y="30" width="62" height="44" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/><text x="37" y="57" font-size="13" text-anchor="middle" fill="#1565c0">Python</text><path d="M70 52 H120" stroke="#90a4ae" stroke-width="3"/><path d="M116 46 l8 6 l-8 6z" fill="#90a4ae"/><text x="96" y="42" font-size="11" text-anchor="middle" fill="#546e7a">คำสั่ง</text><rect x="126" y="30" width="68" height="44" rx="6" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/><text x="160" y="50" font-size="12" text-anchor="middle" fill="#4527a0">GFX</text><text x="160" y="66" font-size="11" text-anchor="middle" fill="#4527a0">วาดคนเดียว</text></svg><b class="t">งานวาดจอ (GFX)</b>LVGL ให้แตะได้ทีละงาน บน Eva โค้ดของเราฝากคำสั่งไป งาน GFX ตัวเดียวเป็นคนวาด ลูปจึงต้องกลับมาเรียก <code>ui.poll()</code> เร็ว ๆ อย่ารอ broker นาน</div>
+<div class="tile"><svg viewBox="0 0 200 110" role="img" aria-label="แถบนับ widget ใช้ไป 9 จากงบของฉัน 12 งบของคอร์ส 32"><rect x="10" y="44" width="180" height="22" rx="6" fill="#eceff1" stroke="#90a4ae" stroke-width="2"/><rect x="10" y="44" width="135" height="22" rx="6" fill="#90a4ae"/><text x="100" y="30" font-size="15" text-anchor="middle" fill="#37474f">ใช้ไป 9 จากงบของฉัน 12</text><text x="100" y="92" font-size="13" text-anchor="middle" fill="#546e7a">งบของคอร์ส 32</text></svg><b class="t">งบ widget</b>จำนวนชิ้นบนจอเดียวที่เราตั้งเองก่อนวาด ต้องไม่เกินงบของคอร์ส 32 เกินงบให้แยกเป็นแท็บหรือหน้าใหม่</div>
+<div class="tile"><svg viewBox="0 0 200 110" role="img" aria-label="Python ฝากคำสั่ง งานวาดจอตัวเดียวเป็นคนวาด"><rect x="6" y="30" width="62" height="44" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/><text x="37" y="57" font-size="13" text-anchor="middle" fill="#1565c0">Python</text><path d="M70 52 H120" stroke="#90a4ae" stroke-width="3"/><path d="M116 46 l8 6 l-8 6z" fill="#90a4ae"/><text x="96" y="42" font-size="11" text-anchor="middle" fill="#546e7a">คำสั่ง</text><rect x="126" y="30" width="68" height="44" rx="6" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/><text x="160" y="50" font-size="12" text-anchor="middle" fill="#4527a0">GFX</text><text x="160" y="66" font-size="11" text-anchor="middle" fill="#4527a0">วาดคนเดียว</text></svg><b class="t">งานวาดจอ (GFX)</b>บน Eva มีงานเดียวที่วาดจอ ชื่อ GFX โค้ดของเราแค่ส่งคำสั่งไปให้ ลูปต้องเรียก <code>ui.poll()</code> ทุกรอบ ถ้าลูปค้างรอ broker จอก็ค้างด้วย</div>
 </div>
 
 <div class="credit">ภาพจาก BENTO Emulator</div>
@@ -359,8 +359,8 @@ Embedded Systems Integration คาบ 8 จาก 15
 ## จอแย่ vs จอดี: 28 ชิ้นบนจอเดียว กับแท็บละเรื่อง
 
 <div class="duo">
-<figure><img src="img/steps/s08/s08-pvg-poor.webp" alt="จอ dash-ctrl-full ทุก widget บนจอเดียว วงจุดที่อ่านยาก" style="height:220px"><figcaption><b>ก่อน</b> <code>dash-ctrl-full</code> ไฟ ปุ่ม แผ่นสัมผัส และลูกบิด 28 ชิ้นบนจอเดียว ตาต้องกวาดทั้งจอก่อนจะเจอค่าที่อยากรู้</figcaption></figure>
-<figure><img src="img/steps/s08/s08-pvg-good.webp" alt="จอ aiot-lvgl-sec3-eva-ex08-real-dashboard แยกแท็บ วงจุดที่อ่านง่าย" style="height:220px"><figcaption><b>หลัง</b> <code>aiot-lvgl-sec3-eva-ex08-real-dashboard</code> แยกเป็นแท็บ ADC Accel Gyro แท็บละเรื่อง แท็บ ADC มีแค่หัวข้อ แถบ และตัวเลข</figcaption></figure>
+<figure><img src="img/steps/s08/s08-pvg-poor.webp" alt="จอ dash-ctrl-full ทุก widget บนจอเดียว วงจุดที่อ่านยาก" style="height:220px"><figcaption><b>ก่อน</b> <code>dash-ctrl-full</code> การ์ด 4 ใบ (ไฟ ปุ่ม แผ่นสัมผัส ลูกบิด) รวม 28 ชิ้นบนจอเดียว วงในภาพคือจุดที่อ่านยาก ตาต้องกวาดทั้งจอก่อนจะเจอค่าที่อยากรู้</figcaption></figure>
+<figure><img src="img/steps/s08/s08-pvg-good.webp" alt="จอ aiot-lvgl-sec3-eva-ex08-real-dashboard 3 แท็บ ADC Accel Gyro วงที่แถบแท็บ" style="height:220px"><figcaption><b>หลัง</b> <code>aiot-lvgl-sec3-eva-ex08-real-dashboard</code> 3 แท็บ ADC Accel Gyro แท็บละเรื่อง วงในภาพชี้แถบแท็บ แท็บ ADC มีแค่หัวข้อ แถบ และตัวเลข</figcaption></figure>
 </div>
 
 <div style="font-size:.72em;line-height:1.35;margin:.3em 0">
@@ -368,7 +368,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 <p><b>ระดับของจอ</b> Scene ทั้งหน้างาน = L1 จอหลักของ Eva = L2 หน้าค่าเซนเซอร์หนึ่งตัว = L3 serial ใน TERMINAL = L4 จอที่รวมทุกชิ้นเหมาะกับช่างที่ L3 ไม่ใช่จอที่คนหน้างานมองทั้งวัน</p>
 </div>
 
-<div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b><br>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง): จอที่ใช้ได้ภายใน 3 วินาทีโดยไม่ต้องอบรม. เห็นด้วยไหม เพราะอะไร</div>
+<div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b><br>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง): จอที่คนหน้างานมองแวบเดียวแล้วรู้ว่าต้องทำอะไร โดยไม่ต้องอบรม เห็นด้วยไหม เพราะอะไร</div>
 
 <div class="credit">ภาพจาก BENTO Emulator</div>
 
@@ -394,7 +394,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 </svg>
 </div>
 <ol style="font-size:.74em">
-<li><b>ตั้งงบก่อนวาด</b> เขียนลงใบงานว่าจอเดียวกี่ชิ้น จอของเราในกิจกรรม 4 ใช้ 9 ชิ้น</li>
+<li><b>ตั้งงบก่อนวาด</b> เขียนลงใบงานว่าจอเดียวกี่ชิ้น ไม่เกินงบของคอร์ส 32 จอของเราในกิจกรรม 4 ใช้ 9 ชิ้น จึงตั้งงบของฉันไว้ 12</li>
 <li><b>เกินงบ แยกเรื่อง</b> ย้ายค่าที่ช่างดูไปอีกแท็บหรืออีกหน้า แบบ <code>aiot-lvgl-sec3-eva-ex08-real-dashboard</code> ที่ใช้ <code>ui.Tabview</code> กับ <code>parent=</code></li>
 <li><b>สร้างครั้งเดียว แล้วแก้ค่า</b> ใน <code>draw()</code> สั่ง <code>.text()</code> หรือ <code>.value()</code> ไม่สร้างชิ้นใหม่ทุกรอบ</li>
 </ol>
@@ -515,7 +515,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 </div>
 </div>
 
-<div class="hasb"><b>ถ้ามีบอร์ด</b> Eva ต่อ BENTO IDE (<b>Connect</b> เลือก <b>KitProg3</b> ตามคาบ 7) ตั้ง <code>USE_CLASS_BROKER = True</code> กด <b>Program to Device</b> จอ Eva ขึ้นฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> พิมพ์ชื่อผู้ใช้จาก /me กับรหัสผ่านบนบัตร แล้วแตะ <b>เชื่อมต่อ</b> ควรเห็นป้าย <b>LIVE</b> และ "ส่งแล้ว n ครั้ง" เดินขึ้นทุก 2 วินาที</div>
+<div class="hasb"><b>ถ้ามีบอร์ด</b> (Eva เฟิร์มแวร์ 1.13.4 ขึ้นไป จึงต่อ TLS พอร์ต 8886 ได้) Eva ต่อ BENTO IDE (<b>Connect</b> เลือก <b>KitProg3</b> ตามคาบ 7) ตั้ง <code>USE_CLASS_BROKER = True</code> กด <b>Program to Device</b> จอ Eva ขึ้นฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> พิมพ์ชื่อผู้ใช้จาก /me กับรหัสผ่านบนบัตร แล้วแตะ <b>เชื่อมต่อ</b> ควรเห็นป้าย <b>LIVE</b> และ "ส่งแล้ว n ครั้ง" เดินขึ้นทุก 2 วินาที</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้วพัง กลับไปไฟล์คาบ 7 ที่รันได้ แล้วแก้ทีละบรรทัด ถ้าค่าที่คืนเปลี่ยนจำนวน แก้ <code>level, call = v</code> ในลูปหลัก (บรรทัด 276) ให้ตรงด้วย ส่งไม่ออก ดูว่าข้อความเกิน 255 ไบต์ไหม</div>
 
@@ -545,11 +545,13 @@ payload = json.dumps({"dev": DEVICE, "n": L["n"] + 1,
 <div>
 
 ```python
-# ถ้าไอเดียใช้ผล Edge AI (hmi-ai-machine-vibration)
-r = edge_ai.result()
-if not r or r["label"] is None or r["seq"] == S["rseq"]:
-    return                      # ยังไม่มีผลใหม่
-S["rseq"] = r["seq"]
+# ถ้าไอเดียใช้ผล Edge AI (poll_ai ของ hmi-ai-machine-vibration ย่อ)
+def poll_ai(now):
+    r = edge_ai.result()
+    if not r or r["label"] is None or r["seq"] == S["rseq"]:
+        return                  # ยังไม่มีผลใหม่
+    S["rseq"] = r["seq"]
+    ...
 # ส่งแค่ชื่อคลาสกับ % เช่น
 # {"dev": "eva-07", "n": 5, "label": "cough", "pct": 87}
 ```
@@ -600,7 +602,7 @@ S["rseq"] = r["seq"]
 <div class="credit">จอ reTerminal จริงหลัง Program to Device ของ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> ยังไม่ต่อ broker จึงเป็นป้าย SIM</div>
 </div>
 <div>
-<div class="hasb" style="margin-top:0"><b>ถ้ามีบอร์ด</b> หน้านี้ใช้เส้นทางเดียวกับตอนโค้ชส่งงานของเราลงบอร์ด</div>
+<div class="hasb" style="margin-top:0"><b>ดูโค้ชทำ</b> โค้ชทำหน้านี้บน reTerminal ให้ดู เป็นเส้นทางเดียวกับตอนส่งงานของเราลงบอร์ด ผู้เรียนดูขั้นและจอที่ควรเห็น</div>
 <ol class="steps" style="font-size:.8em">
 <li><span>ที่หน้า <b>Welcome</b> ของ BENTO IDE กดการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
 <li><span>กด <b>Examples</b> ค้น <code>tiny-tank</code> กด <b>Open in Python</b></span></li>
@@ -695,7 +697,15 @@ words, colour = judge(V["level"], fresh)
 
 <div class="play" style="grid-template-columns:1fr;gap:0">
 <ol class="steps" style="counter-reset:st 2;font-size:.74em">
-<li><span>ตั้ง 4 เหตุการณ์แบบหน้า "กิจกรรม 4 ขั้น 2: ตั้งเหตุการณ์ แตะปุ่มแล้วป้ายเปลี่ยนข้อความ" ของคาบ 6 ทุกแถวเลือก <b>เรียกฟังก์ชันของฉัน</b>: <code>btn</code> <b>เมื่อแตะ</b> → <code>on_tap</code> แล้วคลิกพื้นสีเทานอกจอ กด Esc ต่อด้วย <b>+ เมื่อ เริ่ม</b> → <code>on_start</code>, <b>+ เมื่อ ทุก 1 วินาที</b> แก้เป็น 0.1 → <code>on_listen</code>, <b>+ เมื่อ ทุก 1 วินาที</b> คงเลข 1 → <code>on_tick</code></span></li>
+<li><span>แท็บ <b>เหตุการณ์</b> ตั้ง 4 แถวตามตาราง ทุกแถวเลือก <b>เรียกฟังก์ชันของฉัน</b> (ทำแบบคาบ 6 หน้า "กิจกรรม 4 ขั้น 2: ตั้งเหตุการณ์ แตะปุ่มแล้วป้ายเปลี่ยนข้อความ")</span></li>
+</ol>
+<table style="font-size:.66em;margin:.1em 0 .1em 2.2em"><thead><tr><th>เลือกก่อน</th><th>เหตุการณ์</th><th>ฟังก์ชัน</th></tr></thead><tbody>
+<tr><td>คลิก <code>btn</code></td><td><b>เมื่อแตะ</b></td><td><code>on_tap</code></td></tr>
+<tr><td>คลิกพื้นสีเทานอกจอ กด Esc</td><td><b>+ เมื่อ เริ่ม</b></td><td><code>on_start</code></td></tr>
+<tr><td>หน้าจอ (เหมือนแถวบน)</td><td><b>+ เมื่อ ทุก 1 วินาที</b> แก้เลขเป็น 0.1</td><td><code>on_listen</code></td></tr>
+<tr><td>หน้าจอ (เหมือนแถวบน)</td><td><b>+ เมื่อ ทุก 1 วินาที</b> คงเลข 1</td><td><code>on_tick</code></td></tr>
+</tbody></table>
+<ol class="steps" style="counter-reset:st 3;font-size:.74em">
 <li><span>กด <b>Emulator</b> ที่แถบของ Studio กล่อง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> ขึ้น กด <b>แทนที่ทั้งโปรแกรม</b> แล้วกด ✕ กลับไปที่ตัวแก้ไข</span></li>
 </ol>
 </div>
@@ -716,8 +726,11 @@ words, colour = judge(V["level"], fresh)
 <div style="min-width:0">
 <div class="think" style="margin-top:0"><b>เป้า</b> จอจาก Studio ยังรับค่าและรับทราบได้เหมือนไฟล์คาบ 7</div>
 <ol class="steps" style="counter-reset:st 4;font-size:.74em">
-<li><span>คลิกต้นบรรทัด 1 กด Enter 3 ครั้ง วางบรรทัด 16–138 ของสำเนา (<code>import time, json, ui</code> ถึง <code>BROKER = ""</code>) ที่บรรทัด 1 แล้ววางบรรทัด 158–265 (<code>V = {"level": 50</code> ถึงจบ <code>draw()</code>) ติดเหนือ <code>screen start</code> แทน <code>pass</code> ใต้ <code>screen end</code> ตามตาราง แล้วกด <b>Run on Emulator</b> และ <b>Save Project</b></span></li>
+<li><span>คลิกต้นบรรทัด 1 กด Enter 3 ครั้ง วาง <b>ก้อน A</b> ที่บรรทัด 1 แล้ววาง <b>ก้อน B</b> ที่บรรทัดว่างติดเหนือ <code>screen start</code></span></li>
+<li><span>ใต้ <code>screen end</code> แทน <code>pass</code> ของแต่ละฟังก์ชันตามตาราง</span></li>
+<li><span>กด <b>Run on Emulator</b> แล้วกด <b>Save Project</b></span></li>
 </ol>
+<div class="tip" style="font-size:.66em;margin:.2em 0"><b>ก้อน A</b> สำเนาบรรทัด 16–138: ตั้งแต่ <code>import time, json, ui</code> ถึง <code>BROKER = ""</code><br><b>ก้อน B</b> สำเนาบรรทัด 158–265: ตั้งแต่ <code>V = {"level": 50</code> ถึงจบ <code>draw()</code></div>
 
 <div style="font-size:.86em">
 
@@ -767,7 +780,7 @@ words, colour = judge(V["level"], fresh)
 </div>
 </div>
 <div class="c45">
-<div class="tip" style="font-size:.7em">① ก่อนถึงคิว โชว์เพื่อน 1 คน 60 วินาที ② ตรวจจอตามหน้า "มาตรฐาน Smart HMI 13 ข้อ" ของคาบ 6 ③ เปิดไฟล์ไว้ที่บรรทัดที่จะชี้ ④ ระบบล่ม ดูป้าย SIM/LIVE/ขาด บอกว่าล่มตรงไหน แล้วสาธิตใหม่ได้ 1 ครั้งท้ายรอบ ⑤ reTerminal ไม่พร้อม สาธิตฝั่งจอบน Emulator โค้ชบอกวิธีให้คะแนนข้อ 1 หน้าห้อง</div>
+<div class="tip" style="font-size:.7em">① ก่อนถึงคิว โชว์เพื่อน 1 คน 60 วินาที ② ตรวจจอตามหน้า "มาตรฐาน Smart HMI 13 ข้อ" ของคาบ 6 ③ เปิดไฟล์ไว้ที่บรรทัดที่จะชี้ ④ ระบบล่ม ดูป้าย SIM/LIVE/ขาด บอกว่าล่มตรงไหน แล้วสาธิตใหม่ได้ 1 ครั้งท้ายรอบ ⑤ reTerminal ไม่พร้อม สาธิตฝั่งจอบน Emulator โค้ชบอกวิธีให้คะแนนข้อ 1 หน้าห้อง ⑥ รอบนี้ทันราว 10 คน (สาธิต 3 นาที แก้สด 2 นาที) คนที่ไม่ทันคิว สาธิตต้นคาบ 9 ด้วยเกณฑ์เดียวกัน</div>
 </div>
 </div>
 
