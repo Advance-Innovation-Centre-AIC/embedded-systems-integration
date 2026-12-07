@@ -181,7 +181,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 ---
 
-## วันนี้ทำอะไร: เล่นหน้างานใน Scene อธิบาย 3 โหมด แล้วพาจอขึ้น LIVE
+## วันนี้ทำอะไร: เล่นหน้างานใน Scene อธิบาย 3 โหมด แล้วต่อจอเข้า Scene
 
 <p style="font-size:.8em;margin:.15em 0"><b>ทำไม</b> หน้างานจริงมีเครื่องจักร PLC และคน และเสียได้ทุกเมื่อ Scene จำลองหน้างานไว้บนโน้ตบุ๊ก เรากดให้เสียได้ทุกสัปดาห์ โดยบอร์ดได้ข้อความแบบเดียวกับตอนเครื่องเสียจริง</p>
 
@@ -193,7 +193,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 | <img src="img/guide/m_tiny_05_watch_the_mqtt_log_th_dark.webp" alt="แผงข้อความ MQTT และแผงเหตุขัดข้อง" style="height:36px;filter:none"> | **2 ทำให้หน้างานเสีย** เล่นเหตุแล้วรีเซ็ต | จดได้ว่าเหตุนั้นเปลี่ยนคีย์ไหนของ topic ไหน |
 | <img src="img/course/s09-mission-air-low-pass.webp" alt="การ์ดภารกิจขึ้นผ่าน" style="height:36px;filter:none"> | **3 อ่านโจทย์ของกรรมการ** ภารกิจ | ภารกิจของสายเป็นภาษาคน 3 บรรทัด |
 | <img src="img/steps/s09/s09-modes-2-wifi.webp" alt="ตัวช่วยตั้งค่าของ Scene การ์ดสามใบ" style="height:36px;filter:none"> | **4 สามโหมดของ Scene** (20 นาที) | อธิบายให้เพื่อนฟังครบ 3 โหมดใน 2 นาที |
-| <img src="img/steps/s02/s02-07-scene-source-column.webp" alt="แผงข้อความ MQTT คอลัมน์ที่มาขึ้นบอร์ด" style="height:36px;filter:none"> | **งานรวม** จอของสายขึ้น LIVE | ป้าย LIVE และแถวที่มา <b>บอร์ด</b> ใน Scene |
+| <img src="img/steps/s09/s09-pair-2-scene-same-line.webp" alt="Scene สายการผลิตบรรจุขวด PET มีบอร์ดหนึ่งตัวในแผงต่อบอร์ด" style="height:36px;filter:none"> | **งานรวม** ต่อจอของสายเข้า Scene | จอกับ Scene ใช้สายเดียวกัน (industry/) และจอต่อกับ Scene ได้ |
 
 </div>
 
@@ -203,7 +203,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 <div style="flex:45;background:#1e88e5"><b>0:35</b>กิจกรรม 1–3</div>
 <div style="flex:10;background:#ff9f1c"><b>1:20</b>พัก</div>
 <div style="flex:20;background:#00897b"><b>1:30</b>กิจกรรม 4<br>3 โหมด</div>
-<div style="flex:35;background:#c62828"><b>1:50</b>งานรวม<br>LIVE</div>
+<div style="flex:35;background:#c62828"><b>1:50</b>งานรวม<br>ต่อ Scene</div>
 <div style="flex:15;background:#6a1b9a"><b>2:25</b>จอแย่<br>vs จอดี</div>
 <div style="flex:10;background:#f9a825"><b>2:40</b>สนาม<br>ของฉัน</div>
 <div style="flex:10;background:#37474f"><b>2:50</b>สรุป</div>
@@ -226,12 +226,12 @@ Embedded Systems Integration คาบ 9 จาก 15
 <ul class="gate">
 <li><span><b>ด่าน 1</b> สมุดมีบรรทัด <code>เหตุ __ → topic __ คีย์ __ เปลี่ยนจาก __ เป็น __</code> และระบบกลับปกติหลังรีเซ็ต (กิจกรรม 2)</span></li>
 <li><span><b>ด่าน 2</b> อธิบายให้เพื่อน 1 คนฟังครบ 3 โหมดใน 2 นาที พร้อมภาพวาดเส้นทางข้อมูล 3 ช่อง และคำตอบ 3 ข้อ (กิจกรรม 4)</span></li>
-<li><span><b>ด่าน 3</b> โค้ชเห็นครบ 3 อย่าง: ป้าย LIVE บนจอ ชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> และแถว <code>gateway/status</code> ที่ช่อง <b>ที่มา</b> เป็น <b>บอร์ด</b> (งานรวม)</span></li>
+<li><span><b>ด่าน 3</b> จอกับ Scene ใช้สายเดียวกัน (industry/) และจอต่อกับ Scene ได้ โค้ชเทียบกับภาพ ① ② ③ ในหน้างานรวม (งานรวม)</span></li>
 </ul>
 
 <div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช<br><b>ผ่าน</b> ดูจากสิ่งที่โค้ชเห็นบนจอ ข้อไหนยังไม่ผ่าน โค้ชเขียน "ไปต่อ 1 ข้อ" ให้หนึ่งบรรทัด</div>
 
-<div class="tip"><b>แฟ้มหลักฐานของคาบนี้ 3 ชิ้น:</b> ภาพจอที่ขึ้น LIVE (ปิดชื่อบอร์ดและ IP ด้วยกล่องทึบ) ภาพวาด 3 โหมด และคำอธิบาย 2 บรรทัดว่าห้องเราใช้โหมดไหนเพราะอะไร</div>
+<div class="tip"><b>แฟ้มหลักฐานของคาบนี้ 3 ชิ้น:</b> ภาพจอคู่กับ Scene แบบหน้างานรวม (ปิดชื่อบอร์ดและ IP ด้วยกล่องทึบ) ภาพวาด 3 โหมด และคำอธิบาย 2 บรรทัดว่าห้องเราใช้โหมดไหนเพราะอะไร</div>
 
 ---
 
@@ -245,7 +245,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 <div class="tile"><img src="img/guide/hmi-industry-3level-reterminal.webp" alt="จอภาพรวมโรงงานบน reTerminal"><b class="t">ลำดับจอ</b>จอแบ่งเป็นภาพรวม พื้นที่ และหน้าเครื่อง แตะลงลึกทีละระดับ</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Scene และจอ reTerminal จริง</div>
+<div class="credit">ภาพจาก BENTO Scene ภาพลำดับจอเป็นภาพจากการจำลอง</div>
 
 ---
 
@@ -265,7 +265,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 <tr><td><b>4 แผงข้อความ MQTT</b></td><td>ชี้ปุ่มกรอง <b>ทั้งหมด</b> <b>บอร์ด</b> <b>Scene</b> และช่อง <b>ที่มา</b></td><td>คลิกแถว <code>tiny/tank</code> อ่านข้อความเต็ม ดูป้าย <b>จำลอง</b></td><td>แยกได้ว่าแถวไหนบอร์ดส่ง แถวไหน Scene สร้าง</td></tr>
 <tr><td><b>5 ภารกิจ</b></td><td>อ่านเงื่อนไขภารกิจเป็นภาษาคน</td><td>กด <b>×10</b> แล้ว <b>เริ่ม</b> ทั้งที่ยังไม่มีบอร์ด ทายก่อนว่าจะได้ผลอะไร</td><td>รู้ว่าภารกิจตัดสินจากอะไร</td></tr>
 </tbody></table>
-<p style="font-size:.78em;margin-top:.5em">รวมราว 20 นาที วิดีโอเรื่อง digital twin และ Hardware in the Loop ดูเป็นการบ้าน</p>
+<p style="font-size:.78em;margin-top:.5em">5 ภาพรวมราว 20 นาที อีก 5 นาทีเผื่อเปิด Scene และถามตอบ วิดีโอเรื่อง digital twin และ Hardware in the Loop ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -415,7 +415,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 # กิจกรรมของวันนี้
 
-<div class="flow"><b>กิจกรรม 1<br>เปิดหน้างาน</b><i>→</i><b>กิจกรรม 2<br>ทำให้เสีย</b><i>→</i><b>กิจกรรม 3<br>อ่านภารกิจ</b><i>→</i><b>กิจกรรม 4<br>สามโหมดของ Scene</b><i>→</i><b>งานรวม<br>ขึ้น LIVE</b></div>
+<div class="flow"><b>กิจกรรม 1<br>เปิดหน้างาน</b><i>→</i><b>กิจกรรม 2<br>ทำให้เสีย</b><i>→</i><b>กิจกรรม 3<br>อ่านภารกิจ</b><i>→</i><b>กิจกรรม 4<br>สามโหมดของ Scene</b><i>→</i><b>งานรวม<br>ต่อจอเข้า Scene</b></div>
 
 <div class="lead">ทางหลักคือ BENTO Emulator ต่อ Scene บนเครื่องเดียวกัน ถ้ามีบอร์ด ทำกล่อง "ถ้ามีบอร์ด" ต่อ ทำคนเดียวได้ทุกกิจกรรม</div>
 
@@ -548,25 +548,27 @@ Embedded Systems Integration คาบ 9 จาก 15
 <div class="credit">ภาพ ก ตัวช่วยตั้งค่า การ์ดโหมด 2</div>
 </div>
 <div>
-<ol class="steps" style="font-size:.72em;list-style:decimal;padding-left:1.3em">
+<ol class="steps" style="font-size:.66em;list-style:decimal;padding-left:1.3em">
 <li><b>ภาพ ก</b> ① กด <b>เลือก</b> ที่การ์ด <b>บอร์ดจริงใน Wi-Fi เดียวกัน</b> ② ข้อ 2 ขึ้น <b>✗ ไม่ผ่าน</b> เพราะ Scene ยังเป็น <b>เครื่องนี้เท่านั้น</b> ข้อ 3 เตือนว่า IP ที่บอร์ดใช้ต้องเป็น IP ของ Wi-Fi/LAN ไม่ใช่ <code>127.0.0.1</code> จดลงช่องโหมด 2</li>
-<li>③ วิธีแก้ในการ์ดยังไม่บอกขั้นตั้งรหัสลับ ปิดตัวช่วย แล้วกดป้าย <b>เครื่องนี้เท่านั้น</b> ที่แผง <b>ต่อบอร์ด</b> หน้าต่าง <b>แชร์และจับคู่</b> ขึ้น <b>ภาพ ข</b> ① กด <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b></li>
-<li><b>ภาพ ค</b> หน้า <b>ตั้งรหัสลับของเจ้าของ</b> ① พิมพ์ <b>รหัสลับ</b> อย่างน้อย 12 ตัวอักษร ② พิมพ์ซ้ำในช่อง <b>พิมพ์ซ้ำ</b> ③ กด <b>ตั้งรหัสลับและล็อกเลย</b></li>
-<li><b>ภาพ ง</b> หน้า <b>แชร์ในเครือข่ายนี้เลยไหม</b> ① กด <b>แชร์ตอนนี้</b></li>
+<li>③ วิธีแก้ในการ์ดเขียนว่า <b>เลือก ทุกเครื่องในเครือข่าย แล้วกด บันทึกและเริ่มใหม่</b> แต่ Scene ที่ยังไม่ตั้งรหัสลับจะยังแชร์ไม่ได้ ปิดตัวช่วย แล้วกดป้าย <b>เครื่องนี้เท่านั้น</b> บนแถบสถานะใต้แถบบน (ข้างป้ายนับ <b>อันตราย</b> <b>ควรดู</b>) หน้าต่าง <b>แชร์และจับคู่</b> ขึ้น <b>ภาพ ข</b> ① กด <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b></li>
+<li><b>ภาพ ค</b> หน้า <b>ตั้งรหัสลับของเจ้าของ</b> ① พิมพ์ <b>รหัสลับ</b> อย่างน้อย 12 ตัวอักษร (หรือกด <b>สร้างให้</b> แล้ว <b>คัดลอก</b>) ② พิมพ์ซ้ำในช่อง <b>พิมพ์ซ้ำ</b> ③ กด <b>ตั้งรหัสลับและล็อกเลย</b></li>
+<li><b>ภาพ ง</b> หน้า <b>แชร์ในเครือข่ายนี้เลยไหม</b> อ่านกล่องแดงข้างล่างก่อน แล้ว ① กด <b>แชร์ตอนนี้</b></li>
 </ol>
 </div>
 </div>
 
 <div class="quad">
-<figure><img src="img/steps/s09/s09-mode2-1-share-sheet.webp" alt="ภาพ ข หน้าต่างแชร์และจับคู่ เลข 1 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้"><figcaption>ภาพ ข แชร์และจับคู่</figcaption></figure>
-<figure><img src="img/steps/s09/s09-mode2-2-owner-secret.webp" alt="ภาพ ค ตั้งรหัสลับของเจ้าของ เลข 1 ช่องรหัสลับ เลข 2 ช่องพิมพ์ซ้ำ เลข 3 ปุ่มตั้งรหัสลับและล็อกเลย"><figcaption>ภาพ ค ตั้งรหัสลับของเจ้าของ</figcaption></figure>
-<figure><img src="img/steps/s09/s09-mode2-3-share-now.webp" alt="ภาพ ง แชร์ในเครือข่ายนี้เลยไหม เลข 1 ปุ่มแชร์ตอนนี้"><figcaption>ภาพ ง แชร์ตอนนี้</figcaption></figure>
-<figure><img src="img/steps/s09/s09-mode2-4-pair-hub.webp" alt="ภาพ จ แชร์และจับคู่หลังแชร์แล้ว ปุ่มจับคู่บอร์ด เปิดห้องด้วยรหัส และเลข 1 จับคู่ BENTO IDE"><figcaption>ภาพ จ ควรเห็นหลังแชร์</figcaption></figure>
+<figure><img style="max-height:100px" src="img/steps/s09/s09-mode2-1-share-sheet.webp" alt="ภาพ ข หน้าต่างแชร์และจับคู่ เลข 1 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้"><figcaption>ภาพ ข แชร์และจับคู่</figcaption></figure>
+<figure><img style="max-height:100px" src="img/steps/s09/s09-mode2-2-owner-secret.webp" alt="ภาพ ค ตั้งรหัสลับของเจ้าของ เลข 1 ช่องรหัสลับ เลข 2 ช่องพิมพ์ซ้ำ เลข 3 ปุ่มตั้งรหัสลับและล็อกเลย"><figcaption>ภาพ ค ตั้งรหัสลับของเจ้าของ</figcaption></figure>
+<figure><img style="max-height:100px" src="img/steps/s09/s09-mode2-3-share-now.webp" alt="ภาพ ง แชร์ในเครือข่ายนี้เลยไหม เลข 1 ปุ่มแชร์ตอนนี้"><figcaption>ภาพ ง แชร์ตอนนี้</figcaption></figure>
+<figure><img style="max-height:100px" src="img/steps/s09/s09-mode2-4-pair-hub.webp" alt="ภาพ จ แชร์และจับคู่หลังแชร์แล้ว ปุ่มจับคู่บอร์ด เปิดห้องด้วยรหัส และเลข 1 จับคู่ BENTO IDE"><figcaption>ภาพ จ ควรเห็นหลังแชร์</figcaption></figure>
 </div>
 
-<div class="see" style="background:#e8f5e9;border-left:6px solid #2e7d32;border-radius:8px;padding:.2em .7em;margin-top:.3em;font-size:.7em"><b>ควรเห็น (ภาพ จ)</b> หัวหน้าต่างเขียน <b>แชร์แล้ว · เฉพาะที่จับคู่</b> มี 3 ปุ่ม <b>จับคู่บอร์ด</b> <b>เปิดห้องด้วยรหัส</b> และ <b>จับคู่ BENTO IDE</b> วันนี้ยังไม่กดปุ่มไหน</div>
+<div class="warn" style="font-size:.62em;margin:.2em 0"><b>ก่อนกด แชร์ตอนนี้:</b> บอร์ดที่ต่ออยู่จะหลุดแล้วต่อใหม่ และเครื่องใน Wi-Fi/LAN เดียวกันจะเห็น Scene (เข้าได้เฉพาะที่จับคู่) Scene ไม่แสดงรหัสลับอีก เก็บไว้ในที่ปลอดภัย อย่าใช้รหัสผ่านจริงของตัวเอง</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ปุ่ม <b>ตั้งรหัสลับและล็อกเลย</b> ไม่ทำงาน ตรวจว่าสองช่องพิมพ์ตรงกันและยาวพอ บอร์ดที่ต่ออยู่จะหลุดแล้วต่อใหม่หลังกด <b>แชร์ตอนนี้</b> นั่นคือปกติ อย่าใส่รหัสลับในภาพหรือคลิป</div>
+<div class="see" style="background:#e8f5e9;border-left:6px solid #2e7d32;border-radius:8px;padding:.2em .7em;margin-top:.2em;font-size:.62em"><b>ควรเห็น (ภาพ จ)</b> หัวหน้าต่างเขียน <b>แชร์แล้ว · เฉพาะที่จับคู่</b> มี 3 ปุ่ม <b>จับคู่บอร์ด</b> <b>เปิดห้องด้วยรหัส</b> และ <b>จับคู่ BENTO IDE</b> วันนี้ยังไม่กดปุ่มไหน กลับไปตัวช่วย กด <b>ตรวจอีกครั้ง</b> ข้อ 2 เปลี่ยนเป็น ✓<br><b>เลิกแชร์</b> (ก่อนงานรวมทาง Emulator และก่อนปิดเครื่อง): <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> › <b>ใครเชื่อมต่อได้</b> เลือก <b>เครื่องนี้เท่านั้น</b> › กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b> ป้ายกลับเป็น <b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b></div>
+
+<div class="ifnot" style="font-size:.64em"><b>ถ้าไม่เห็นแบบนี้:</b> ปุ่ม <b>ตั้งรหัสลับและล็อกเลย</b> ไม่ทำงาน ตรวจว่าสองช่องพิมพ์ตรงกันและยาวพอ อย่าใส่รหัสลับในภาพหรือคลิป</div>
 
 ---
 
@@ -589,7 +591,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> การ์ดห้องร่วมเขียนพอร์ตปกติ 8883 แต่โบรกเกอร์ห้องเราคือ <code>broker.bentoedge.com</code> TLS พอร์ต <code>8886</code> (คาบ 5) ตอบข้อ ค ไม่ได้ อ่านข้อควรรู้ของโหมด 2 ข้อ 1 เรื่อง Wi-Fi ที่กันไม่ให้เครื่องเห็นกัน</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> วันนี้ไม่ต้องกรอกช่องใดในการ์ดห้องร่วม ค่าของโบรกเกอร์ห้องเรียนอยู่ในหน้า "ผสมจริง + จำลอง ขั้น A และโบรกเกอร์ห้องเรียน broker.bentoedge.com" ตอบข้อ ค ไม่ได้ อ่านข้อควรรู้ของโหมด 2 ข้อ 1 เรื่อง Wi-Fi ที่กันไม่ให้เครื่องเห็นกัน</div>
 
 ---
 
@@ -609,7 +611,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 <figure><img src="img/course/rt_step3_board_pin_pad_empty.webp" alt="หน้าจอ reTerminal Enter your BENTO PIN"><figcaption>ค PIN ของเจ้าของ</figcaption></figure>
 <figure><img src="img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ด Is this your board? ใน IDE ชื่อบอร์ดถูกปิดไว้"><figcaption>ง กด Yes</figcaption></figure>
 </div>
-<p style="font-size:.6em;margin:.2em 0"><b>ก่อนข้อ 3</b> ต่อ IDE กับ reTerminal: <b>Welcome</b> › <b>BENTO RPi (reTerminal)</b> › เปิดตัวอย่าง › <b>Program to Device</b> แล้วทำตามภาพ ก ถึง ง</p>
+<p style="font-size:.6em;margin:.2em 0"><b>ก่อนข้อ 3</b> ต่อ IDE กับ reTerminal: <b>Welcome</b> › <b>BENTO RPi (reTerminal)</b> › เปิด <code>hmi-industry-3level-reterminal</code> (หรือ farm, building ของสาย) › <b>Program to Device</b> แล้วทำตามภาพ ก ถึง ง ตัว <code>-scene-basic</code> ทำไว้สำหรับ Eva Kit / Dev Kit</p>
 </div>
 <div>
 <div class="shot"><img src="img/course/s08-pair-share.webp" alt="เลข 1 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ และปุ่มแชร์ตอนนี้ เลข 2 ฟอร์มจับคู่บอร์ด บทบาทผู้ควบคุม สั่งงานได้ กล่องหัวข้อที่ไม่ติ๊กไว้ให้ และปุ่มสร้างรหัส" style="max-height:190px"></div>
@@ -679,26 +681,27 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 ---
 
-## งานรวม (ระดับ 5): ส่งจอของสายขึ้น LIVE แล้วให้ภารกิจตัดสิน
+## งานรวม (ระดับ 5): ต่อจอของสายเข้า Scene แล้วให้ภารกิจตัดสิน
 
-<div class="play" style="grid-template-columns:.9fr 1.1fr">
+<div class="play" style="grid-template-columns:1fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s02/s02-07-scene-source-column.webp" alt="Scene ที่แชร์แล้ว เลข 3 บอร์ดต่ออยู่ที่ 127.0.0.1 เลข 1 ช่องที่มา เลข 2 แถวที่มาบอร์ด" style="max-height:380px"></div>
-<div class="credit">ภาพจาก BENTO Scene ตัวกรอง <b>บอร์ด</b> ตอน Emulator ต่ออยู่ ① ② ③ ตรงกับ "ควรเห็น"</div>
+<div class="shot"><img src="img/steps/s09/s09-pair-1-hmi-emulator.webp" alt="จอสายบรรจุขวด PET ภาพรวมโรงงานบน Emulator เลข 1 ชื่อสายบนหัวจอ" style="max-height:180px"></div>
+<div class="shot"><img src="img/steps/s09/s09-pair-2-scene-same-line.webp" alt="BENTO Scene เลข 2 ระบบสายการผลิตบรรจุขวด PET เลข 3 บอร์ด bento-industry-3level-emu ต่อแล้ว รอค่าแรก ในแผงต่อบอร์ด" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Emulator (บน) และ BENTO Scene (ล่าง) สายโรงงาน ตัวอย่าง <code>hmi-industry-3level-reterminal</code> Scene ยังไม่แชร์ ① ② ③ ตรงกับ "ควรเห็น" จอของสายอื่นหน้าตาต่างไป</div>
 </div>
 <div>
-<ol class="steps" style="font-size:.76em">
+<ol class="steps" style="font-size:.7em">
+<li><span>ทางหลักใช้ Scene ที่ไม่แชร์ แบบภาพล่าง ถ้าแชร์ไว้จากกิจกรรม 4 ให้ <b>เลิกแชร์</b> ก่อน (ขั้นอยู่ในหน้ากิจกรรม 4 (2/3))</span></li>
 <li><span>เปิดตัวอย่าง <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของสาย กด <b>Open in Python</b></span></li>
-<li><span>แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> คัดลอกกล่อง ลากเลือกบรรทัด 1–6 ใน IDE แล้ววางทับ บรรทัด <code>BROKER</code> ต้องเป็น <code>127.0.0.1</code> (ข้อควรรู้ในการ์ดโหมด 1)</span></li>
-<li><span>กด <b>Run on Emulator</b> รอป้าย <b>SIM</b> เป็น <b>LIVE</b> แตะ <b>ส่งสถานะ</b></span></li>
-<li><span>กด <b>เริ่ม</b> ภารกิจของสาย</span></li>
+<li><span>แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> คัดลอกกล่อง ลากเลือกบรรทัด 1–6 ใน IDE แล้ววางทับ บรรทัด <code>BROKER</code> ต้องเป็น <code>127.0.0.1</code></span></li>
+<li><span>กด <b>Run on Emulator</b> แล้วกด <b>เริ่ม</b> ภารกิจของสาย</span></li>
 </ol>
-<div class="boss" style="font-size:.76em"><b>ควรเห็น (โค้ชเห็นครบ 3 = ผ่าน):</b> ป้าย LIVE บนจอ, ③ ชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b>, ① ② แถว <code>gateway/status</code> ที่ช่อง <b>ที่มา</b> เป็น <b>บอร์ด</b> สายที่อยู่ในตารางขึ้น <b>ผ่าน</b> สายอื่น โค้ชเฉลยบนจอ</div>
-<div class="hasb"><b>ถ้ามีบอร์ด</b> ทำการ์ดจับคู่ reTerminal ให้เสร็จ วาง 5 บรรทัดแบบข้อ 2 แต่ปล่อย <code>BROKER</code> เป็น IP ที่แผงแสดง (ไม่ใช่ <code>127.0.0.1</code>) แล้วกด <b>Program to Device</b> (ถาม <b>Replace main.py on the board?</b> กด Replace) ไม่ต้องแก้บรรทัด <code>mqtt.connect(...)</code></div>
+<div class="boss" style="font-size:.72em"><b>ผ่านเมื่อ (โค้ชดู):</b> จอกับ Scene ใช้สายเดียวกัน (industry/) และจอต่อกับ Scene ได้<br>① ชื่อสายบนหัวจอ ② ระบบใน Scene ③ ชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจ โค้ชเฉลยบนจอ</div>
+<div class="hasb"><b>ถ้ามีบอร์ด reTerminal</b> ข้ามข้อ 1 (บอร์ดจริงต้องใช้ Scene ที่แชร์) ทำการ์ดจับคู่ reTerminal ให้เสร็จ ที่ <b>Welcome</b> เลือก <b>BENTO RPi (reTerminal)</b> เปิด <code>hmi-industry-3level-reterminal</code> (หรือ farm, building) วาง 5 บรรทัดแบบข้อ 3 แต่ปล่อย <code>BROKER</code> เป็น IP ที่แผงแสดง แล้วกด <b>Program to Device</b> (ถาม Replace กด Replace) สายอื่นใช้ Eva Kit (เพิ่มเติม 1)</div>
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ค้าง SIM แปลว่า 5 บรรทัดยังเก่า (ยังไม่ได้เลือกบรรทัด 1–6 ก่อนวาง) หลุดตอนแตะส่งสถานะ แปลว่าจับคู่ไว้ไม่ใช่ผู้ควบคุม หรือไม่ได้ติ๊ก <code>gateway/status</code> TERMINAL ไม่ขึ้นบรรทัดแรก ๆ ดูที่จอ หรือกด Ctrl+C แล้ว Run อีกครั้ง</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> แปลว่า 5 บรรทัดยังเก่า (ยังไม่ได้เลือกบรรทัด 1–6 ก่อนวาง) หรือเปิด Scene คนละระบบ TERMINAL ไม่ขึ้นบรรทัดแรก ๆ ดูที่จอ หรือกด Ctrl+C แล้ว Run อีกครั้ง</div>
 
 ---
 
@@ -714,9 +717,9 @@ def send():           # บรรทัด 529-532 (ย่อ)
 <p><b>ระดับของจอทั้งระบบ</b> Scene ทั้งหน้างาน = L1 จอหลักของ Eva = L2 หน้าค่าเซนเซอร์หนึ่งตัว = L3 ช่อง TERMINAL = L4 สายฟาร์มเทียบ <code>hmi-farm-scene-basic</code> กับ <code>hmi-farm-3level-reterminal</code> สายอาคารเทียบ <code>hmi-building-scene-basic</code> กับ <code>hmi-building-3level-reterminal</code></p>
 </div>
 
-<div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b><br>ลูกค้าจ่ายเพื่อ: คนตาบอดสีอ่านจอได้ ลดความเสี่ยงด้านความปลอดภัย</div>
+<div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b><br>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง): คนตาบอดสีอ่านจอได้ ลดความเสี่ยงด้านความปลอดภัย. เห็นด้วยไหม เพราะอะไร</div>
 
-<div class="credit">ภาพจาก BENTO Emulator สีเทาเป็นปกติ: ABB (2017) และ ASM Consortium ห้ามใช้สีอย่างเดียว: WCAG 1.4.1<br>ตัวเลขจากผู้ผลิต: ABB (2017) เขียนว่าผู้ควบคุมที่ใช้จอแบบ high-performance HMI มีโอกาสเห็นความผิดปกติก่อนสัญญาณเตือนมากกว่าราว 5 เท่า โดยอ้างงานวิจัยที่ไม่ระบุชื่อ</div>
+<div class="credit">ภาพจาก BENTO Emulator สีเทาเป็นปกติ: ABB (2017) และ ASM Consortium ห้ามใช้สีอย่างเดียว: WCAG 1.4.1<br>ตัวเลขจากผู้ผลิต (ABB 2017): ผู้ควบคุมที่ใช้จอแบบ high-performance HMI มีโอกาสเห็นความผิดปกติก่อนสัญญาณเตือนมากกว่าราว 5 เท่า ABB อ้างงานวิจัยที่ไม่ระบุชื่อ <a href="https://library.e.abb.com/public/586c4f81ad7c481399ca9ff22a38d966/2VAA008549_Four%20pillars%20of%20operator%20effectiveness_082017.pdf" target="_blank">ABB, Four pillars of operator effectiveness (2017)</a></div>
 
 ---
 
@@ -743,9 +746,9 @@ def send():           # บรรทัด 529-532 (ย่อ)
 </div>
 <div>
 <div class="shot"><img src="img/guide/hmi-industry-3level-reterminal.webp" alt="จอ reTerminal ภาพรวมโรงงาน ระดับ 1 ค่าปกติเป็นสีเทา ตัวนับเตือน 3 ช่องเป็น 0 และคำว่าไม่มีเตือน" style="max-height:170px"></div>
-<div class="credit">จอ reTerminal จริง ระดับ 1 ภาพรวมโรงงาน มุมล่างซ้าย: ตัวนับเตือน 3 ช่องเป็น 0 และคำว่า ไม่มีเตือน</div>
+<div class="credit">ภาพจากการจำลอง จอ reTerminal ระดับ 1 ภาพรวมโรงงาน มุมล่างซ้าย: ตัวนับเตือน 3 ช่องเป็น 0 และคำว่า ไม่มีเตือน</div>
 <ol class="steps" style="font-size:.66em;list-style:decimal;padding-left:1.3em">
-<li>เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal" target="_blank"><code>hmi-industry-3level-reterminal</code></a> (หรือ farm, building ของสาย) กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b></li>
+<li>ที่ <b>Welcome</b> เลือก <b>BENTO RPi (reTerminal)</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal" target="_blank"><code>hmi-industry-3level-reterminal</code></a> (หรือ farm, building ของสาย) กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b></li>
 <li><b>ทาย</b> แตะหมุดใต้ป้ายเครื่องหนึ่งตัวแล้วจะไปหน้าไหน แล้วแตะจริง ลงถึงระดับ 3 กด <b>&lt; กลับ</b></li>
 <li><b>อ่าน</b> หัวไฟล์บรรทัดที่เขียน ISA-18.2 จดว่าสีไหนคู่กับรูปทรงอะไร</li>
 </ol>
@@ -764,7 +767,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 <div class="quest"><b class="lv">เพิ่มเติม 1</b> <span class="dev eva">Eva Kit</span> เข้าหน้างานด้วย ทำการ์ดจับคู่ชื่อ <code>eva-&lt;โต๊ะ&gt;</code> (รหัสใหม่ เพราะรหัสใช้ครั้งเดียว) Eva Kit ใช้ <code>mqtt.pair(..., timeout_ms=120000)</code> แล้ววาง 5 บรรทัดแบบงานรวม ไม่ต้องแก้ <code>CLIENT</code><br><b>ควรเห็น:</b> บอร์ดสองตัวขึ้นในรายการพร้อมกัน</div>
 </div>
 <div>
-<div class="quest"><b class="lv">เพิ่มเติม 2</b> <span class="dev scene">Scene</span> ตอนจอ LIVE แล้ว กด <b>ใช้ ×N</b> ถ้าขึ้น แล้ว <b>เริ่ม</b> ภารกิจจากกิจกรรม 3 บอกได้ว่าตัวอย่าง basic ขาดคำเตือนอะไร</div>
+<div class="quest"><b class="lv">เพิ่มเติม 2</b> <span class="dev scene">Scene</span> ตอนจอต่อ Scene แล้ว กด <b>ใช้ ×N</b> ถ้าขึ้น แล้ว <b>เริ่ม</b> ภารกิจจากกิจกรรม 3 บอกได้ว่าตัวอย่าง basic ขาดคำเตือนอะไร</div>
 <div class="quest"><b class="lv">เพิ่มเติม 3</b> สลับ ×1 กับ ×10 จับเวลาว่าค่าหลักบนการ์ดเปลี่ยนเร็วขึ้นราวกี่เท่า เขียน 1 ประโยคว่าทำไมภารกิจที่ ×10 จบใน 1–2 นาที</div>
 <div class="quest"><b class="lv">เพิ่มเติม 4</b> <span class="dev eva">Eva Kit</span> เปิดจอบ่อปลา <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> ไม่ต่อ Scene หมุนลูกบิด POTEN แทนหัววัดออกซิเจน แล้วแตะ <b>ให้อาหารตอนนี้</b> ไม่มีบอร์ด กด <b>Run on Emulator</b> แล้วหมุนลูกบิดในแผง HW</div>
 <div class="quest" style="background:#f1f8e9;border-color:#7cb342"><b class="lv" style="background:#558b2f">ลองต่อเอง</b> เมนูตั้งค่าแบบต้นไม้ <a href="https://ide.bentoedge.com/?example=aiot-s04-11-menu-settings-tree" target="_blank"><code>aiot-s04-11-menu-settings-tree</code></a> เมนูซ้อนเป็นชั้น ๆ คือหลักเดียวกับลำดับจอ 3 ระดับ ลองเพิ่มเมนูย่อย 1 ข้อ</div>
@@ -781,7 +784,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="tip">ช่อง <b>ที่มา</b> บอกว่าค่ามาจากไหน: <b>บอร์ด</b> มาจากบอร์ดหรือโปรแกรมที่จับคู่ <b>Scene</b> กับป้าย <b>จำลอง</b> คือ Scene สร้างเอง ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
 
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าบอร์ดและจอใช้ broker ของ Scene ที่จับคู่<br><b>ทำ:</b> Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน โบรกเกอร์ห้องเรียนคือแบบการ์ด <b>ห้องร่วม</b> ในกิจกรรม 4<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของงานผ่าน broker ของ Scene ที่จับคู่</div>
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าบอร์ดและจอใช้ broker ของ Scene ที่จับคู่<br><b>ทำ:</b> Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน โบรกเกอร์ห้องเรียนทำหน้าที่เดียวกับการ์ด <b>ห้องร่วม</b> ในกิจกรรม 4 คือเป็นจุดกลางที่ทุกเครื่องมาพบกัน<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของงานผ่าน broker ของ Scene ที่จับคู่</div>
 
 <div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไปและต่อได้เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) reTerminal ใช้ทางสำรอง <code>1884</code> <code>mosquitto</code> และ Python (paho 2) ใช้ได้ทั้งสองพอร์ต หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
@@ -791,7 +794,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="cols"><div>
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ย้ายตัวอย่างของกลุ่มจาก Emulator ขึ้น reTerminal ที่จับคู่แล้ว<br><b>ทำ:</b> 4 ขั้นของสนามของฉัน แต่ใช้ 5 บรรทัดของ Scene ที่แชร์แล้ว (<code>BROKER</code> เป็น IP ของโน้ตบุ๊ก) กลุ่ม B ทำ <code>auto_fill</code> ได้ตั้งแต่คาบนี้ (ผลที่ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 เป็นของ <code>hmi-farm-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ไม่ใช่ผลบน reTerminal)<br><b>ผ่านเมื่อ:</b> ชื่อ reTerminal ขึ้นในแผงต่อบอร์ด และมีภาพผลภารกิจพร้อมเหตุผล</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ย้ายตัวอย่างของกลุ่มจาก Emulator ขึ้นบอร์ดที่จับคู่แล้ว ตัวอย่างในตารางทำไว้สำหรับ Eva Kit / Dev Kit (reTerminal ใช้ <code>hmi-&lt;ชุด&gt;-3level-reterminal</code>)<br><b>ทำ:</b> แชร์ Scene อีกครั้ง (<b>ใครเชื่อมต่อได้</b> เลือก <b>ทุกเครื่องในเครือข่าย</b> แล้วกด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b>) ทำ 4 ขั้นของสนามของฉัน แต่ใช้ 5 บรรทัดของ Scene ที่แชร์แล้ว (<code>BROKER</code> เป็น IP ของโน้ตบุ๊ก) กลุ่ม B ทำ <code>auto_fill</code> ได้ตั้งแต่คาบนี้ (ผลที่ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 เป็นของ <code>hmi-farm-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ไม่ใช่ผลบน reTerminal)<br><b>ผ่านเมื่อ:</b> ชื่อบอร์ดของเราขึ้นในแผงต่อบอร์ด และมีภาพผลภารกิจพร้อมเหตุผล</div>
 
 <div style="font-size:.6em">
 
@@ -799,7 +802,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 |---|---|
 | บอร์ดตัดสินเองก่อนส่ง: อ่าน ตัดสิน ลงมือ รายงาน | `aiot-s12-06-sense-decide-act-report` (Eva Kit) |
 | ฟาร์มอัตโนมัติ `auto_fill` `fail_safe_soil`: ลูกบิดแทนความชื้นดิน | `aiot-s05-03-pot-setpoint-deadband` กับ `hmi-farm-scene-basic` |
-| ติดตามแม่พิมพ์: พิมพ์รหัสบนจอ reTerminal แล้วส่งไป Scene | `aiot-s09-11-two-fields-one-keyboard` |
+| ติดตามแม่พิมพ์: พิมพ์รหัสบนจอ Eva Kit แล้วส่งไป Scene | `aiot-s09-11-two-fields-one-keyboard` (Eva Kit) |
 | ระบบที่เชื่อมกัน `order_fuel` `fridge_door` | `hmi-fuel-station-scene-basic` `hmi-appliances-scene-basic` |
 
 </div>
@@ -843,7 +846,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 <div class="clip"><b>โค้ชสุ่มให้คุณ 1 หัวข้อจากการ์ดข้างล่าง</b> ทำคลิป ยาวไม่เกิน 2:00 นาที แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) อธิบายให้เพื่อนเข้าใจ แล้วส่งที่ space.bentoedge.com ส่งก่อนคาบ 10 หัวข้อหนึ่งมีคนได้ 3–4 คนรวมคุณ จึงต้องยกตัวอย่างจากหน้างานของตัวเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in">
-<div class="card" style="background:#124e78"><b>a1 หน้างานจำลอง: ทำไมต้องลองกับ Scene ก่อนหน้างานจริง</b>หน้างานจำลองต่างจากหน้างานจริงตรงไหน ลองอะไรได้ที่หน้างานจริงลองไม่ได้ และอะไรที่หน้างานจำลองยังบอกไม่ได้<span class="where">อ่านที่ สไลด์ "วันนี้ทำอะไร: เล่นหน้างานใน Scene อธิบาย 3 โหมด แล้วพาจอขึ้น LIVE"</span></div>
+<div class="card" style="background:#124e78"><b>a1 หน้างานจำลอง: ทำไมต้องลองกับ Scene ก่อนหน้างานจริง</b>หน้างานจำลองต่างจากหน้างานจริงตรงไหน ลองอะไรได้ที่หน้างานจริงลองไม่ได้ และอะไรที่หน้างานจำลองยังบอกไม่ได้<span class="where">อ่านที่ สไลด์ "วันนี้ทำอะไร: เล่นหน้างานใน Scene อธิบาย 3 โหมด แล้วต่อจอเข้า Scene"</span></div>
 <div class="card" style="background:#6a1b9a"><b>a2 ใครต่อ Scene ได้บ้าง: เครื่องนี้เท่านั้น กับ แชร์เฉพาะที่จับคู่</b>สองสภาพนี้ต่างกันอย่างไร รหัสลับของเจ้าของใช้ทำอะไร และบทเรียนที่ 0 บอกอะไรเรื่องระบบที่ทำงานได้แต่ยังไม่ได้ล็อก<span class="where">อ่านที่ สไลด์ "ทวนจากคาบก่อน: 6 เรื่องที่วันนี้ใช้ต่อ" และ "กิจกรรม 4 (2/3) โหมด 2 บอร์ดจริงใน Wi-Fi เดียวกัน: แชร์ Scene ด้วยรหัสลับ"</span></div>
 <div class="card" style="background:#00695c"><b>a3 การจับคู่บอร์ด: รหัสใช้ครั้งเดียว บทบาท และหัวข้อที่สั่งได้</b>ทำไมรหัสจับคู่ใช้ได้ครั้งเดียว บทบาทของบอร์ดกำหนดอะไร และตัวอย่างรู้เองได้อย่างไรว่าจับคู่แล้วหรือยัง<span class="where">อ่านที่ สไลด์ "การ์ดจับคู่ reTerminal: 4 ขั้น ใช้ซ้ำทุกคาบ (ถ้ามีบอร์ด)" และ "หัวใจของโค้ด: ตัวอย่างรู้เองว่าจับคู่แล้วหรือยัง"</span></div>
 <div class="card" style="background:#bf360c"><b>a4 ภารกิจ: Scene ตรวจงานให้อย่างไร</b>ข้อแบบ "ภายใน … วินาที หลัง …" กับ "ต้องไม่เกิด" ต่างกันอย่างไร ทำไมต้องเดินที่ความเร็วที่ภารกิจเขียนไว้ (ปุ่ม ใช้ ×N) และภารกิจไม่ผ่านบอกอะไรเราได้บ้าง<span class="where">อ่านที่ สไลด์ "ภารกิจ คือโจทย์ภาคปฏิบัติที่ Scene ตรวจให้"</span></div>
@@ -917,7 +920,7 @@ s09 | กิจกรรม _/5 | มั่นใจ _/5 | สาย ____ ระ
 
 ภารกิจระดับกลางของสายตัวเอง แผงรีจิสเตอร์ PLC และปรับ Smart HMI ใน HMI Studio ตามมาตรฐาน 13 ข้อ
 
-<div class="tip">ก่อนคาบหน้า: ทำหน้า "การบ้าน" และเปิดแท็บภารกิจของระบบตัวเอง อ่านชื่อภารกิจและบรรทัด เริ่มด้วย … ให้ครบทุกข้อ</div>
+<div class="tip">ก่อนปิดเครื่อง: ถ้า Scene ยังแชร์อยู่ ให้ <b>เลิกแชร์</b> ตามหน้ากิจกรรม 4 (2/3) ก่อนคาบหน้า: ทำหน้า "การบ้าน" และเปิดแท็บภารกิจของระบบตัวเอง อ่านชื่อภารกิจและบรรทัด เริ่มด้วย … ให้ครบทุกข้อ</div>
 
 <div class="coach"><b>เรื่องจากหน้างาน</b> โค้ชเล่า 1 เรื่องจริงที่จอเตือนด้วยสีอย่างเดียวแล้วคนมองไม่เห็น</div>
 
