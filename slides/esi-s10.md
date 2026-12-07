@@ -628,7 +628,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 <style scoped>table{font-size:.72em} td,th{padding:2px 8px} td img{height:28px !important}</style>
 
-<div class="tip" style="font-size:.7em"><b>ผลที่โค้ชรันจริง</b> คือภารกิจของระบบเดียวกันกับตัว basic ใน Emulator (Scene 0.7.3) · <b>ตัว mid แถวที่ไม่ได้เขียนผลไว้</b> โค้ชเฉลยบนจอ · <code>ai_cough_trend</code> โค้ชพาอ่านโค้ด · <code>stale_gauge</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (อ่านและรันใน Emulator เท่านั้น)</div>
+<div class="tip" style="font-size:.7em"><b>ผลที่โค้ชรันจริง</b> คือภารกิจของระบบเดียวกันกับตัว basic ใน Emulator (Scene 0.7.3) · <b>ตัว mid แถวที่ไม่ได้เขียนผลไว้</b> โค้ชเฉลยบนจอ · <code>ai_cough_trend</code> กับ <code>stale_gauge</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (อ่านและรันใน Emulator เท่านั้น)</div>
 
 | จอ | ตัวอย่างระดับกลาง | ภารกิจ | ผลที่โค้ชรันจริง |
 |---|---|---|---|
@@ -660,7 +660,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 | <img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด" style="height:34px;filter:none"> | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) | `curtain_stop` ม่านแสงถูกบัง | โค้ชเฉลยบนจอ |
 | <img src="img/ex/hmi-farm-scene-mid.webp" alt="จอฟาร์มผัก" style="height:34px;filter:none"> | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) | `fail_safe_soil` · `auto_fill` · `plc_offline` · `valve_stuck` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 |  | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก · `ai_motor_advisory` · `drive_trip` · `oee_unknown` | `ai_motor_advisory` · `drive_trip` · `oee_unknown` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 · `air_low` ตัว basic ผ่าน แก้ชื่อแล้วไม่ผ่าน ตัว mid โค้ชเฉลยบนจอ |
-| | [`hmi-living-scene-mid`](https://ide.bentoedge.com/?example=hmi-living-scene-mid) | `ai_baby_cry` AI ได้ยินเสียงลูกร้อง | โค้ชพาอ่านโค้ด |
+| | [`hmi-living-scene-mid`](https://ide.bentoedge.com/?example=hmi-living-scene-mid) | `ai_baby_cry` AI ได้ยินเสียงลูกร้อง | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | <img src="img/ex/modbus-register-browser.webp" alt="จอตารางรีจิสเตอร์" style="height:34px;filter:none"> | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) | อ่านรีจิสเตอร์ (ไม่มีภารกิจ) | อ่านอย่างเดียว |
 | <img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ" style="height:34px;filter:none"> | [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) | เติมน้ำผ่าน PLC (เขียน coil บรรทัด 223) | เขียนได้เมื่อเปิดช่วงที่เขียนได้ |
 
