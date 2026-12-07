@@ -235,7 +235,7 @@ Embedded Systems Integration · คาบ 15 / 15
 <figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ถอยห่างแล้วรีเซ็ต"><figcaption style="font-size:.76em"><b>broker กลับมา</b> ต่อใหม่เอง ระยะรอรีเซ็ต · <code>aiot-s12-03-reconnect-backoff</code></figcaption></figure>
 </div>
 
-<div class="rule" style="font-size:1em">วันนี้ไม่มีเรื่องใหม่ เป็นวันโชว์ของที่ทำมาทั้งช่วง · ทำตามลำดับที่ซ้อมในคาบ 14</div>
+<div class="rule" style="font-size:1em">วันนี้ไม่มีเรื่องใหม่ เป็นวันโชว์ของที่ทำมาทั้งช่วง · ทำตามลำดับที่ซ้อมในคาบ 14 · สิ่งที่ผู้ใช้สอนในคาบ 13 เอามาเล่าในกิจกรรม 4</div>
 
 <div class="credit">ภาพจาก BENTO Emulator และแม่แบบ Mobile App ของคอร์ส</div>
 
@@ -446,6 +446,8 @@ Embedded Systems Integration · คาบ 15 / 15
 <div class="see"><b>ควรเห็น</b> ข้อ 3 การ์ดขึ้น <b>ผ่าน</b> · ข้อ 4 ขึ้น <b>ไม่ผ่าน</b> ข้อ 1 และค่าตอนตัดสินบอกว่าไม่มี <code>man_trap_FZ2</code> · ข้อ 5 เป็นโค้ดเดิม ควรได้ผลเหมือนข้อ 3 <b>ไม่มีบอร์ด</b> ใช้ Emulator ได้ครบ</div>
 </div>
 </div>
+
+<div class="tip">คาบ 10 เราแก้ชื่อคำเตือน 1 ตัวอักษรให้ภารกิจไม่ผ่านมาแล้ว (กิจกรรม 1 ตอน 3/3 กับ <code>hmi-pos-scene-basic</code>) วันนี้ซ้อมวิธีเดียวกันเป็นแก้สดจับเวลา 2 นาที บนจอของสายเรา</div>
 
 ---
 
