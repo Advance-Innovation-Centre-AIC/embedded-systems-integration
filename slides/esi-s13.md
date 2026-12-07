@@ -79,7 +79,7 @@ section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 
 .card b { display:block; font-size:1.3em; margin-bottom:.2em; }
 .card a { color:#fff; text-decoration:underline; }
 .no { background:#eceff1; border-left:6px solid #78909c; border-radius:8px; padding:.25em .7em; margin:.25em 0; font-size:.82em; color:#455a64; }
-/* ---- หน้าเปิดส่วน/กิจกรรม: หลักการ · ขั้นตอน · เวลา · ไฟล์ (รูปแบบเดียวกันทุกคาบ) ---- */
+/* ---- หน้าเปิดส่วน/กิจกรรม: หลักการ ขั้นตอน เวลา ไฟล์ (รูปแบบเดียวกันทุกคาบ) ---- */
 section.sec .when { font-weight:700; }
 .lead { background:rgba(255,255,255,.15); border-left:6px solid #ffd54f; border-radius:10px; padding:.22em .8em; margin:.15em 0 .5em; font-size:1.02em; font-weight:700; line-height:1.35; color:#fff; }
 .flow { display:flex; align-items:center; gap:8px; margin:.15em 0 .5em; }
@@ -142,6 +142,25 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 .vid div{font-size:.6em;line-height:1.35;min-width:0}
 .vid p{margin:.15em 0}
 .vid b{font-size:1.05em}
+/* ---- v3: ด่าน คำศัพท์ กล่องถ้าไม่เห็น ทางถ้ามีบอร์ด การบ้าน ---- */
+.ifnot { background:#fff3e0; border-left:6px solid #ef6c00; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#5d4037; }
+.hasb { background:#f0faf8; border:2px dashed #00897b; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#004d40; }
+.gate { list-style:none; padding:0; margin:.3em 0; font-size:.9em; }
+.gate li { display:flex; gap:12px; align-items:flex-start; background:#f4f8fc; border:2px solid #124e78; border-radius:12px; padding:.35em .8em; margin:.35em 0; }
+.gate li::before { content:"\2610"; font-size:1.5em; line-height:1; color:#124e78; }
+.doors { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:.3em 0; }
+.doors div { background:#f1f8e9; border-left:6px solid #7cb342; border-radius:8px; padding:.2em .6em; font-size:.66em; line-height:1.3; color:#33691e; }
+.vocab { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+.vocab .tile img { height:110px; }
+.vocab .tile svg { width:100%; height:110px; background:#fff; border-radius:8px; }
+.hw3 .vid { padding:6px 8px; margin:.3em 0; }
+.hw3 .vid iframe { width:208px; height:117px; }
+.hw3 .vid div { font-size:.62em; }
+.quad { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.quad figure { margin:0; } .quad img { width:100%; max-height:120px; object-fit:contain; border-radius:6px; border:1px solid #cfd8dc; filter:none; background:#1c232c; }
+.quad figcaption { font-size:.5em; }
+.lines { width:100%; border-collapse:collapse; font-size:.5em; line-height:1.25; margin-top:.3em; }
+.lines td { border-bottom:1px solid #eceff1; padding:.1em .3em; vertical-align:top; }
 </style>
 
 <!-- _class: cover -->
@@ -156,137 +175,160 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 
 > **ผู้ใช้กดผิด ให้แก้ที่จอของเรา**
 
-Embedded Systems Integration · คาบ 13 / 15 · Design Thinking ขั้น Test
+Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้น Test
 
 ---
 
-## วันนี้เราจะได้อะไร
+## วันนี้ทำอะไร: ทำ MVP ให้ครบระดับ 1 แล้วให้คนต่างสายลองใช้
 
-| ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
+<p style="font-size:.8em;margin:.15em 0"><b>ทำไม</b> เราเห็นจอของตัวเองทุกวันจนมองไม่ออกว่าตรงไหนงง วันนี้ให้คนที่ไม่เคยเห็นจอเรามาลองทำงานจริง แล้วแก้จากสิ่งที่เขาทำ ไม่ใช่จากสิ่งที่เราคิดเอง</p>
+
+<div style="font-size:.84em">
+
+| | กิจกรรม | ควรเห็นเมื่อเสร็จ |
 |---|---|---|
-| <img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ reTerminal ห้องเย็นบางนา-ตราด อุณหภูมิห้องแช่แข็ง" style="height:38px;filter:none"> | **โค้ชสาธิต ทดสอบกับผู้ใช้สด 10 นาที** · <code>hmi-logistics-scene-basic</code> (ภารกิจ <code>man_trap</code>) | คนติดในห้องแช่แข็ง หัวหน้ากะต้องอ่านจอแล้วรู้ว่าทำอะไรต่อ |
-| <img src="img/course/s13-mission-supervisory-pass.webp" alt="การ์ดภารกิจของ Scene ขึ้น Pass ภารกิจ Report a closed sprinkler valve" style="height:38px;filter:none"> | **กิจกรรม 1 เช็กค่าเดียวกันครบ 4 ชิ้น แล้วให้ Scene ตัดสินภารกิจของสายเรา** · <code>aiot-s12-06-sense-decide-act-report</code> (Eva Kit) · <code>hmi-security-scene-basic</code> (ภารกิจ <code>supervisory</code>) | โรงงานต้องแจ้งก่อนเข้ากะว่าวาล์วสปริงเกอร์ปิดอยู่ |
-| <img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายซ้ายเชื่อทันที ป้ายขวายืนยัน 3 รอบ" style="height:38px;filter:none"> | **กิจกรรม 2 กันเตือนผิดด้วยการยืนยัน N รอบ** · <code>aiot-s12-02-confirm-n</code> · <code>aiot-s12-01-state-machine</code> | ค่าเซนเซอร์สะดุดวูบเดียว ห้องเย็นไม่ควรเตือนผิด |
-| <img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุ" style="height:38px;filter:none"> | **กิจกรรม 3–4 เขียนสคริปต์ 3 งาน แล้วให้เพื่อนต่างสายลองจริง** · จอของเพื่อน เช่น <code>hmi-elder-care-scene-basic</code> (ภารกิจ <code>med_cabinet</code>) | ตู้ยาเปิดค้าง ผู้ดูแลต้องรู้เอง โดยไม่ต้องถามคนทำจอ |
-| <img src="img/course/hybrid-real-value.webp" alt="Scene ฟาร์มผัก ตัวนับ จำลอง 3 รอบอร์ด 0 รับจากบอร์ดแล้ว 1 เกจความชื้นดินขึ้นจริง" style="height:38px;filter:none"> | **ถ้ามีเวลา ส่งค่า Eva แทนเซนเซอร์ความชื้นดิน 1 ตัว** · ระบบฟาร์มผักของ Scene ขั้น C (Eva Kit เท่านั้น) | ฟาร์มเริ่มจากเซนเซอร์จริงตัวเดียว ที่เหลือยังจำลอง |
-| <img src="img/course/myscene-s13-confirm.webp" alt="on_curtain_stop ที่แก้ให้นับรอบ กับการ์ดภารกิจของ Scene" style="height:38px;filter:none"> | **ถ้ามีเวลา ใส่ยืนยัน N รอบใน <code>on_&lt;id&gt;()</code> แล้วดูว่าภารกิจของสายเรายังทันเวลา** (ผลของสายเรา โค้ชเฉลยบนจอ) | เตือนช้าลงเท่าไรจึงยังทันเวลาที่ภารกิจกำหนด |
+| <img src="img/course/s13-mission-supervisory-pass.webp" alt="การ์ดภารกิจของ Scene ขึ้น Pass" style="height:34px;filter:none"> | **1 เช็กลิสต์ระดับ 1** ค่าเดียวกันครบ 4 ชิ้น แล้วให้ Scene ตัดสินภารกิจของสาย | แถวของเราในแผงข้อความ MQTT และการ์ดภารกิจที่สรุปผลแล้ว |
+| <img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ" style="height:34px;filter:none"> | **2 กันเตือนผิด** ยืนยัน N รอบ | ค่าวูบเดียวไม่เตือน และตอบได้ว่าเตือนช้าลงกี่วินาที |
+| <img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นที่ผู้ทดสอบเห็น" style="height:34px;filter:none"> | **3 สคริปต์ทดสอบ 3 งาน** | 3 ประโยคเป็นคำของผู้ใช้ ไม่มีคำเทคนิค |
+| <img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับคำสั่งแล้ว" style="height:34px;filter:none"> | **4 ทดสอบกับผู้ใช้ 1 คน** เพื่อนต่างสาย | ใบงาน dt-5 มีผลครบ 3 งาน และคำพูดคำต่อคำ |
+| <img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอที่แก้ปุ่มรับทราบให้อยู่ใต้กล่องเตือน" style="height:34px;filter:none"> | **งานรวม** แก้ 1 จุด แล้วทดสอบซ้ำ | งานที่เคยติด รอบ 2 สำเร็จหรือเร็วขึ้น |
+
+</div>
 
 <div class="timeline">
-<div style="flex:20;background:#8e24aa"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
-<div style="flex:30;background:#1aa39a"><b>0:20</b>โค้ชสาธิต<br>ทดสอบกับผู้ใช้สด</div>
-<div style="flex:50;background:#124e78"><b>0:50</b>กิจกรรม 1–3<br>สปรินต์ + สคริปต์</div>
+<div style="flex:10;background:#8e24aa"><b>0:00</b>คลิปเพื่อน</div>
+<div style="flex:25;background:#1aa39a"><b>0:10</b>ปูพื้น + ดู<br>ทดสอบสด</div>
+<div style="flex:65;background:#124e78"><b>0:35</b>กิจกรรม 1–3<br>สปรินต์ + สคริปต์</div>
 <div style="flex:10;background:#ff9f1c"><b>1:40</b>พัก</div>
 <div style="flex:30;background:#1e88e5"><b>1:50</b>กิจกรรม 4<br>ทดสอบจริง</div>
 <div style="flex:25;background:#c62828"><b>2:20</b>งานรวม<br>แก้ + ทดสอบซ้ำ</div>
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator, BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) และ 0.6.9 · ขั้นที่ลงบอร์ดจริง โค้ชสาธิต มีขั้นสำรองบน BENTO Emulator · ใบงาน sessions/s13-mvp-sprint/README.md</div>
+<div class="doors">
+<div><b>ชอบลงมือก่อน</b><br>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report" target="_blank"><code>aiot-s12-06-sense-decide-act-report</code></a> กด <b>Run on Emulator</b> ได้เลย</div>
+<div><b>ชอบอ่านหลักก่อน</b><br>อ่านหน้า "ทดสอบกับผู้ใช้: ลองเล่น ดูโค้ชทดสอบสด 10 นาที แล้วจดตาม"</div>
+<div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "จอแย่ vs จอดี: หาปุ่มไม่เจอ กับจอที่แก้ 1 จุดแล้วจับเวลาซ้ำ"</div>
+</div>
+
+<div class="no" style="font-size:.66em">ทางหลักทุกกิจกรรมคือ BENTO Emulator ต่อ Scene บนเครื่องเดียวกัน กล่องเส้นประ "ถ้ามีบอร์ด" ทำเมื่อมี Eva Kit หรือ reTerminal ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
 ---
 
-## เริ่มตรงไหนดี เลือกประตูที่ถนัด
+## ด่านของคาบ: โค้ชติ๊ก 3 ข้อ
 
-<div class="trio anim-in">
-<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอวัด ตัดสิน สั่ง รายงาน ครบในไฟล์เดียว"><figcaption style="font-size:.8em"><b>ลงมือก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report" target="_blank"><code>aiot-s12-06-sense-decide-act-report</code></a> แล้วกด Run on Emulator</figcaption></figure>
-<figure>
-<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="width:100%;max-height:300px;background:#fff;border-radius:8px;border:1px solid #cfd8dc" role="img" aria-label="วงทดสอบ สังเกต แก้ ทดสอบซ้ำ">
-<circle cx="200" cy="150" r="95" fill="none" stroke="#b0bec5" stroke-width="4"/>
-<g font-size="17" font-weight="700" text-anchor="middle"><text x="200" y="44" fill="#1565c0">ทดสอบ</text><text x="335" y="156" fill="#6a1b9a">สังเกต</text><text x="200" y="272" fill="#c62828">แก้ 1 จุด</text><text x="62" y="156" fill="#2e7d32">ทดสอบซ้ำ</text></g>
-<text x="200" y="146" font-size="16" fill="#37474f" text-anchor="middle">ทดสอบ MVP</text><text x="200" y="168" font-size="16" fill="#37474f" text-anchor="middle">ไม่ได้ทดสอบคน</text>
-<g><animateMotion dur="6s" repeatCount="indefinite" path="M200 55 A95 95 0 1 1 199.9 55"/><circle r="9" fill="#f9a825"/></g>
-</svg>
-<figcaption style="font-size:.8em"><b>อ่านหลักก่อน</b> อ่านหน้า "ทดสอบกับผู้ใช้" ก่อน แล้วค่อยเริ่มกิจกรรม 1</figcaption></figure>
-<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นที่อาสาสมัครจะลองวันนี้"><figcaption style="font-size:.8em"><b>ดูตัวอย่างก่อน</b> จอนี้ตอบคำถามอะไรให้คนหน้างาน ตอบให้ได้ในแวบเดียว</figcaption></figure>
-</div>
+<div class="think"><b>ด่าน 0 (ต้นคาบ)</b> บอกโค้ชได้ว่า MVP ของเราตอนนี้ขาดชิ้นไหน และจะต่อให้เสร็จอย่างไร</div>
 
-<div class="tip">ถ้ามีโค้ดส่วนที่ไม่ได้เขียนเอง: ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า 3 บรรทัดสำคัญทำอะไร (กฎยืนยัน N รอบ คือบรรทัดที่โค้ชจะถาม)</div>
-
-<div class="no">ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
-
----
-
-## ทำไมต้องให้คนอื่นลอง
-
-<div class="cols">
-<div class="c55">
-<div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็น มีป้ายสถานะ ปุ่มส่งสถานะ และตัวเลขใหญ่"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank">hmi-logistics-scene-basic</a> จอที่โค้ชใช้สาธิตวันนี้</div>
-</div>
-<div>
-<ul class="anim-in">
-<li>เราเห็นจอของเราทุกวัน จนมองไม่ออกว่าตรงไหนงง</li>
-<li>ผู้ใช้ไม่รู้ว่าเราตั้งใจอะไร เขาเห็นแค่จอ</li>
-<li>1 คน 15 นาที เจอปัญหาใหญ่ได้มากกว่าที่คิด</li>
+<ul class="gate">
+<li><span><b>ด่าน 1</b> แถว <code>…/telemetry</code> ของเราขึ้นในแผงข้อความ MQTT ช่อง <b>ที่มา</b> เป็น <b>บอร์ด</b> และการ์ดภารกิจของสายสรุปผลแล้ว (กิจกรรม 1)</span></li>
+<li><span><b>ด่าน 2</b> สาธิต 2 กรณี ค่าเกินวูบเดียวไม่เตือน ค่าเกินต่อเนื่องเตือน แล้วตอบเป็นตัวเลขว่าเตือนช้าลงกี่วินาที (กิจกรรม 2)</span></li>
+<li><span><b>ด่าน 3</b> ใบงาน <code>dt-5-test_th.md</code> มีผลครบ 3 งาน คำพูดของผู้ทดสอบอย่างน้อย 2 ประโยค และงานที่แก้แล้ว รอบ 2 สำเร็จหรือเร็วขึ้น (กิจกรรม 4 และงานรวม)</span></li>
 </ul>
-<div class="rule">ผู้ใช้กดผิด<br>ให้แก้ที่จอของเรา</div>
+
+<div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช<br><b>ผ่าน</b> ดูจากสิ่งที่โค้ชเห็นบนจอ ข้อไหนยังไม่ผ่าน โค้ชเขียน "ไปต่อ 1 ข้อ" ให้หนึ่งบรรทัด</div>
+
+<div class="tip"><b>แฟ้มหลักฐานของคาบนี้ 3 ชิ้น:</b> ภาพการ์ดภารกิจที่สรุปผล ใบงาน dt-5 ที่จดแล้ว (ใช้บทบาท ไม่ใส่ชื่อ) และภาพจอก่อนกับหลังแก้ 1 จุด ถ้ามีโค้ดส่วนที่ไม่ได้เขียนเอง ชี้ให้โค้ชดูได้ว่า 3 บรรทัดสำคัญทำอะไร (กฎยืนยัน N รอบคือบรรทัดที่โค้ชจะถาม)</div>
+
+---
+
+## คำศัพท์ 5 คำของวันนี้
+
+<div class="vocab">
+<div class="tile"><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอ Eva Kit วัด ตัดสิน สั่ง รายงาน"><b class="t">MVP ระดับ 1</b>ค่าเดียวกันผ่านครบ 4 ชิ้น และสั่งกลับได้ 1 คำสั่ง</div>
+<div class="tile"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ"><b class="t">ยืนยัน N รอบ</b>ค่าต้องเกินติดกัน N ครั้งจึงเตือน ค่าวูบครั้งเดียวไม่นับ</div>
+<div class="tile"><svg viewBox="0 0 200 110" role="img" aria-label="สามกล่องเรียงกัน สองกล่องแรกผ่าน กล่องที่สามพัง"><g fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"><rect x="10" y="30" width="50" height="40" rx="6"/><rect x="75" y="30" width="50" height="40" rx="6"/></g><rect x="140" y="30" width="50" height="40" rx="6" fill="#ffebee" stroke="#c62828" stroke-width="3"/><path d="M24 50 l7 7 l14 -15 M89 50 l7 7 l14 -15" fill="none" stroke="#2e7d32" stroke-width="4"/><path d="M156 42 l18 18 M174 42 l-18 18" stroke="#c62828" stroke-width="4"/><text x="165" y="95" font-size="14" fill="#c62828" text-anchor="middle">แก้ตรงนี้</text></svg><b class="t">จุดพังแรก</b>ชิ้นแรกนับจากต้นทางที่ค่าไม่มาถึง แก้ตรงนี้ก่อน ชิ้นหลังจากนั้นยังไม่ต้องดู</div>
+<div class="tile"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นที่ผู้ทดสอบเห็น"><b class="t">สคริปต์ทดสอบ</b>งาน 3 งานที่ยื่นให้ผู้ใช้ทีละงาน เขียนด้วยคำของผู้ใช้</div>
+<div class="tile"><img src="img/ex/aiot-s12-07-spangroup-event-log.webp" alt="แถบบันทึกเหตุการณ์บนจอ เวลาและเหตุ"><b class="t">บันทึกเหตุการณ์</b>แถบบนจอที่บอกเวลาและเหตุ ผู้ใช้ย้อนดูได้ว่าอะไรเกิดก่อนหลัง</div>
 </div>
-</div>
+
+<div class="credit">ภาพจาก BENTO Emulator</div>
 
 ---
 
 <!-- _class: sec -->
 
-<div class="when">0:00 – 0:20 · คลิปเพื่อน + สุ่มถามสด</div>
+<div class="when">0:00 – 0:10 คลิปเพื่อน + สุ่มถามสด</div>
 
-# ตอนนี้ MVP ของคุณขาดชิ้นไหน
+# ทำไมต้องให้คนอื่นลอง
 
 <div class="anim-in">
-<div class="flow"><b>MVP ขาดชิ้นไหน<br>ต่อให้เสร็จอย่างไร</b><i>·</i><b>ค่าบนมือถือ<br>มาจาก topic อะไร</b><i>·</i><b>Scene ปิดตอนนี้<br>จอขึ้นอะไร</b></div>
-<div class="lead">โค้ชสุ่มถามคนละ 1 ข้อ · คู่หูเขียนตอบ 3 บรรทัด: ชอบ · ไม่เข้าใจ · ข้อเสนอ</div>
+<div class="lead">เราเห็นจอของเราทุกวัน จนมองไม่ออกว่าตรงไหนงง ผู้ใช้ไม่รู้ว่าเราตั้งใจอะไร เขาเห็นแค่จอ ทดสอบ 1 คน 15 นาที เจอปัญหาใหญ่ได้มากกว่าที่คิด</div>
+<div class="flow"><b>MVP ขาดชิ้นไหน<br>ต่อให้เสร็จอย่างไร</b><i>/</i><b>ค่าบนมือถือ<br>มาจาก topic อะไร</b><i>/</i><b>Scene ปิดตอนนี้<br>จอขึ้นอะไร</b></div>
+<div class="lead">โค้ชสุ่มถามคนละ 1 ข้อ (ด่าน 0) คู่หูเขียนตอบ 3 บรรทัด: ชอบ ไม่เข้าใจ ข้อเสนอ</div>
 </div>
+
+<div class="chal">ผู้ใช้กดผิด <b>ให้แก้ที่จอของเรา</b></div>
 
 ---
 
 <!-- _class: sec -->
 
-<div class="when">0:20 – 0:50 · โค้ชสาธิต + ลองเล่น</div>
+<div class="when">0:10 – 0:35 ปูพื้น + ดูโค้ชทดสอบสด</div>
 
 # ปูพื้นก่อนลงมือ: สี่ภาพของวันสปรินต์
 
 <div class="anim-in">
-<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.68em;line-height:1.3;color:#fff">
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.66em;line-height:1.3;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>1 ต่อจากคาบ 12</b></td><td>ชี้ภาพสี่ชิ้น Eva Kit → Scene → reTerminal → Mobile App ที่คาบ 12 ต่อครบแล้ว กับเช็กลิสต์ 6 ข้อ ถามห้องว่า "ข้อไหนทำแล้ว"</td><td>เปิดแอปของคาบ 12 (โหมด scene หรือโหมดทดลอง) ดูป้ายหัวแอป แล้วอ่านเช็กลิสต์ 6 ข้อ ติ๊กในใจว่า MVP ของตัวเองผ่านกี่ข้อ ข้อไหนยังขาด</td><td>วันนี้ไม่ต่อชิ้นใหม่ แต่เช็กว่าสี่ชิ้นที่ต่อแล้วครบระดับ 1 แล้วให้คนอื่นลองใช้</td></tr>
-<tr><td><b>2 ไล่จากต้นทาง</b></td><td>ชี้ลำดับไล่จากต้นทาง ถามห้องว่า "ค่าไม่ขึ้นบนมือถือ เช็กชิ้นไหนก่อน"</td><td>เปิดจอพื้นฐานของสายตัวเอง (เช่น <code>hmi-security-scene-basic</code>) กด Run on Emulator อ่านป้ายมุมซ้ายล่างว่า SIM หรือ LIVE เหมือนที่เคยอ่านในคาบ 9 แล้วตอบว่าชิ้นไหนยังต่อไม่ถึง</td><td>ระบบไม่ขึ้น ก็หาจุดพังแรกได้เร็ว และจอยังเดินด้วยโหมด SIM ระหว่างรอต่อ</td></tr>
-<tr><td><b>3 ยืนยัน N รอบ</b></td><td>ชี้ภาพป้ายสองใบที่คาบ 4 เคยดู (เชื่อทันที กับยืนยัน 3 รอบ) ถามห้องว่า "ค่าวูบครั้งเดียว ควรเตือนไหม"</td><td>เปิดไฟล์ Eva ของตัวเอง (<code>s11_eva_field_node.py</code>) หาบรรทัด <code>V["level"] = judge(...)</code> ที่จะใส่ตัวนับ แล้วคิดว่าจะตั้ง N เท่าไร และเตือนช้าลงกี่วินาที</td><td>ใส่ตัวนับยืนยันในไฟล์ของตัวเองให้ไม่เตือนผิดทุกครั้งที่ค่าวูบ และตอบเป็นตัวเลขได้ว่าเตือนช้าลงเท่าไร</td></tr>
-<tr><td><b>4 ทดสอบกับผู้ใช้</b></td><td>อ่านสามข้อ ห้าม · ถามกลับ · เงียบแล้วจด แล้วให้อาสาสมัครลอง <code>hmi-logistics-scene-basic</code></td><td>ดูโค้ชทดสอบสด 10 นาที (ภาพนี้ไม่ใช่ 3 นาที) จดทุกครั้งที่อาสาสมัครลังเลหรือแตะผิด</td><td>ทดสอบ MVP กับผู้ใช้โดยไม่ชี้ ไม่ใบ้ และได้จุดที่ต้องแก้ไปทำในงานรวม</td></tr>
+<tr><td><b>1 MVP ครบทั้งสาย</b></td><td>ชี้สายโซ่ I/O → Eva Kit → Scene → reTerminal และ Mobile App ที่คาบ 12 ต่อครบแล้ว ถามห้องว่า "ข้อไหนในเช็กลิสต์ 6 ข้อทำแล้ว"</td><td>เปิดแอปของคาบ 12 (โหมด scene หรือโหมดทดลอง) ดูป้ายหัวแอป แล้วติ๊กในใจว่า MVP ของตัวเองผ่านกี่ข้อ ข้อไหนยังขาด</td><td>วันนี้ไม่ต่อชิ้นใหม่ แต่เช็กว่าสี่ชิ้นที่ต่อแล้วครบระดับ 1</td></tr>
+<tr><td><b>2 ไล่จากต้นทาง</b></td><td>ชี้ลำดับไล่จากต้นทาง ถามห้องว่า "ค่าไม่ขึ้นบนมือถือ เช็กชิ้นไหนก่อน"</td><td>เปิดจอพื้นฐานของสาย (เช่น <code>hmi-security-scene-basic</code>) กด <b>Run on Emulator</b> อ่านป้ายมุมซ้ายล่างว่า SIM หรือ LIVE แล้วตอบว่าชิ้นไหนยังต่อไม่ถึง</td><td>หาจุดพังแรกได้เร็ว และจอยังเดินด้วยโหมด SIM ระหว่างรอต่อ</td></tr>
+<tr><td><b>3 ยืนยัน N รอบ</b></td><td>ชี้ป้ายสองใบที่คาบ 4 เคยดู (เชื่อทันที กับยืนยัน 3 รอบ) ถามห้องว่า "ค่าวูบครั้งเดียว ควรเตือนไหม"</td><td>เปิดไฟล์ Eva ของตัวเอง (<code>s11_eva_field_node.py</code>) หาบรรทัด <code>V["level"] = judge(...)</code> แล้วคิดว่าจะตั้ง N เท่าไร</td><td>รู้ว่าจะใส่ตัวนับตรงไหน และตอบเป็นตัวเลขได้ว่าเตือนช้าลงเท่าไร</td></tr>
+<tr><td><b>4 ทดสอบกับผู้ใช้</b></td><td>อ่านสามข้อ ห้าม ถามกลับ เงียบแล้วจด แล้วให้อาสาสมัครลอง <code>hmi-logistics-scene-basic</code></td><td>ดูโค้ชทดสอบสด 10 นาที (ภาพนี้ไม่ใช่ 3 นาที) จดทุกครั้งที่อาสาสมัครลังเลหรือแตะผิด</td><td>เห็นการทดสอบที่ไม่ชี้ ไม่ใบ้ และได้แบบไปใช้ในกิจกรรม 4</td></tr>
 </tbody></table>
-<p style="font-size:.8em;margin-top:.5em">รวมราว 23 นาที (ภาพ 4 มีทดสอบสด 10 นาที) · วิดีโอ 3 คลิป ดูเป็นการบ้าน</p>
+<p style="font-size:.78em;margin-top:.5em">รวมราว 25 นาที (ภาพ 4 มีทดสอบสด 10 นาที) วิดีโอ 3 คลิปดูเป็นการบ้าน</p>
 </div>
 
 ---
 
-## MVP ระดับ 1: ค่าเดียวกันผ่านครบ 4 ชิ้น แล้วสั่งกลับได้ 1 คำสั่ง
+## MVP ครบทั้งสาย: ค่าเดียวกันผ่าน 4 ชิ้น แล้วสั่งกลับได้ 1 คำสั่ง
 
-<div class="trio anim-in" style="grid-template-columns:repeat(4,1fr)">
-<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="Eva Kit วัด ตัดสิน สั่ง รายงาน"><figcaption style="font-size:.72em"><b>① Eva Kit</b> วัดและตัดสิน</figcaption></figure>
-<figure><img src="img/guide/w7_35_track_shop.webp" alt="Scene ศูนย์กระจายสินค้าห้องเย็น"><figcaption style="font-size:.72em"><b>② BENTO Scene</b> หน้างานจำลอง + broker</figcaption></figure>
-<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ reTerminal ห้องเย็น"><figcaption style="font-size:.72em"><b>③ reTerminal</b> จอคนหน้างาน</figcaption></figure>
-<figure><img src="img/course/app-acked.webp" alt="Mobile App รับทราบแล้วบอร์ดตอบ"><figcaption style="font-size:.72em"><b>④ Mobile App</b> ผู้จัดการ ↺ คำสั่งกลับ</figcaption></figure>
+<div class="fig">
+<svg viewBox="0 0 1100 260" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:215px" role="img" aria-label="สายโซ่ของ MVP: ลูกบิดหรือ CAPSENSE เข้า Eva Kit ส่งผ่าน broker ของ Scene ไปจอ reTerminal และ Mobile App แล้วคำสั่งรับทราบย้อนกลับถึงบอร์ด โหมดวันนี้คือ Emulator บนเครื่องเดียวกัน">
+<g fill="none" stroke="#90a4ae" stroke-width="3"><path d="M150 85 H186"/><path d="M360 85 H396"/><path d="M600 65 H646"/><path d="M600 155 H646"/></g>
+<g fill="#90a4ae"><path d="M186 78 l12 7 l-12 7z"/><path d="M396 78 l12 7 l-12 7z"/><path d="M646 58 l12 7 l-12 7z"/><path d="M646 148 l12 7 l-12 7z"/></g>
+<g text-anchor="middle">
+<rect x="10" y="40" width="140" height="90" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="80" y="76" font-size="18" font-weight="700" fill="#e65100">I/O</text><text x="80" y="108" font-size="13" fill="#37474f">ลูกบิด CAPSENSE</text>
+<rect x="200" y="40" width="160" height="90" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><text x="280" y="70" font-size="18" font-weight="700" fill="#1565c0">① Eva Kit</text><text x="280" y="108" font-size="13" fill="#37474f">วัด ตัดสิน จอ LVGL</text>
+<rect x="410" y="30" width="190" height="160" rx="14" fill="#ede7f6" stroke="#5e35b1" stroke-width="3"/><text x="505" y="72" font-size="18" font-weight="700" fill="#4527a0">② BENTO Scene</text><text x="505" y="112" font-size="13" fill="#37474f">broker ของ Scene</text><text x="505" y="134" font-size="13" fill="#37474f">+ หน้างานจำลอง</text>
+<rect x="660" y="30" width="170" height="70" rx="14" fill="#e0f2f1" stroke="#00897b" stroke-width="3"/><text x="745" y="60" font-size="17" font-weight="700" fill="#00695c">③ reTerminal</text><text x="745" y="84" font-size="13" fill="#37474f">จอคนหน้างาน</text>
+<rect x="660" y="120" width="170" height="70" rx="14" fill="#fce4ec" stroke="#ad1457" stroke-width="3"/><text x="745" y="150" font-size="17" font-weight="700" fill="#ad1457">④ Mobile App</text><text x="745" y="174" font-size="13" fill="#37474f">ผู้จัดการ</text>
+</g>
+<path d="M745 190 V228 H280 V136" fill="none" stroke="#ef6c00" stroke-width="3" stroke-dasharray="8 6"/><path d="M273 146 l7 -12 l7 12z" fill="#ef6c00"/>
+<text x="512" y="250" font-size="14" font-weight="700" fill="#e65100" text-anchor="middle">คำสั่งกลับ 1 คำสั่ง (รับทราบ) ผ่าน broker เดิม ถึงบอร์ด</text>
+<rect x="860" y="30" width="230" height="75" rx="12" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/><text x="975" y="54" font-size="14" font-weight="700" fill="#4527a0" text-anchor="middle">โหมดวันนี้</text><text x="975" y="76" font-size="13" fill="#37474f" text-anchor="middle">Emulator บนเครื่องเดียวกัน</text><text x="975" y="96" font-size="12" fill="#546e7a" text-anchor="middle">ทุกชิ้นรันบนโน้ตบุ๊ก</text>
+<rect x="860" y="120" width="230" height="75" rx="12" fill="#fff" stroke="#00897b" stroke-width="2" stroke-dasharray="6 4"/><text x="975" y="144" font-size="14" font-weight="700" fill="#00695c" text-anchor="middle">ถ้ามีบอร์ด</text><text x="975" y="166" font-size="13" fill="#37474f" text-anchor="middle">บอร์ดจริงใน Wi-Fi เดียวกัน</text><text x="975" y="186" font-size="12" fill="#546e7a" text-anchor="middle">โค้ดเดิม เปลี่ยนแค่ 5 บรรทัดบนสุด</text>
+<g><animateMotion dur="6s" repeatCount="indefinite" path="M80 88 H505 V65 H745"/><circle r="7" fill="#f9a825" opacity=".9"/></g>
+</svg>
 </div>
 
-<div class="no">มือถือทางสะพานอ่านอย่างเดียว คำสั่ง (รับทราบ) ส่งจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจากจอ reTerminal</div>
+<div class="quad">
+<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="Eva Kit วัด ตัดสิน สั่ง รายงาน"><figcaption><b>① Eva Kit</b> วัดและตัดสิน</figcaption></figure>
+<figure><img src="img/guide/w7_35_track_shop.webp" alt="Scene ศูนย์กระจายสินค้าห้องเย็น"><figcaption><b>② BENTO Scene</b> หน้างานจำลอง + broker</figcaption></figure>
+<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ reTerminal ห้องเย็น"><figcaption><b>③ reTerminal</b> จอคนหน้างาน</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="Mobile App รับทราบแล้วบอร์ดตอบ"><figcaption><b>④ Mobile App</b> คำสั่งกลับ</figcaption></figure>
+</div>
 
-<div class="budget" style="margin-top:.4em"><span style="background:#124e78">① ครบ 4 ชิ้น 1 เส้นทาง</span><span style="background:#124e78">② คำสั่งกลับ 1 คำสั่ง</span><span style="background:#124e78">③ client id ไม่ซ้ำ</span><span style="background:#124e78">④ ไม่มี Scene จอเข้าโหมด SIM</span><span style="background:#124e78">⑤ ของที่ฉันทำเอง 3 อย่าง</span><span style="background:#124e78">⑥ หลักฐาน DT ครบ</span></div>
+<div class="budget" style="margin-top:.3em"><span style="background:#124e78">① ครบ 4 ชิ้น 1 เส้นทาง</span><span style="background:#124e78">② คำสั่งกลับ 1 คำสั่ง</span><span style="background:#124e78">③ client id ไม่ซ้ำ</span><span style="background:#124e78">④ ไม่มี Scene จอเข้าโหมด SIM</span><span style="background:#124e78">⑤ ของที่ฉันทำเอง 3 อย่าง</span><span style="background:#124e78">⑥ หลักฐาน DT ครบ</span></div>
 
-<div class="credit">ภาพจาก BENTO Emulator, BENTO Scene และแม่แบบ Mobile App · เช็กลิสต์เต็ม project/MVP_BRIEF_th.md</div>
+<div class="no" style="font-size:.64em">มือถือทางสะพานอ่านอย่างเดียว คำสั่ง (รับทราบ) ส่งจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจากจอ reTerminal ชิ้น Eva Kit จะใช้ผล Edge AI จากคาบ 4 ก็ได้ เช่น <code>hmi-ai-cough-monitor</code> อยากต่อเป็นโปรเจกต์จบหรือโปรเจกต์ที่ทำงาน ใช้ MVP นี้เป็นต้นแบบได้ (ถามผู้ดูแลโปรเจกต์ก่อน)</div>
+
+<div class="credit">ภาพจาก BENTO Emulator, BENTO Scene และแม่แบบ Mobile App เช็กลิสต์เต็ม project/MVP_BRIEF_th.md</div>
 
 ---
 
 ## ชิ้นไหนไม่ขึ้น? ไล่จากต้นทาง แก้จุดพังแรกก่อน
 
 <div class="fig">
-<svg viewBox="0 0 1100 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="ตรวจทีละชิ้นจาก Eva Kit ไป Scene ผ่านทั้งสอง แล้วเจอ topic ไม่ตรงที่ชิ้นที่สาม จึงแก้ตรงนั้นก่อน ไม่ต้องไปดูมือถือ">
+<svg viewBox="0 0 1100 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px" role="img" aria-label="ตรวจทีละชิ้นจาก Eva Kit ไป Scene ผ่านทั้งสอง แล้วเจอ topic ไม่ตรงที่ชิ้นที่สาม จึงแก้ตรงนั้นก่อน ไม่ต้องไปดูมือถือ">
 <g fill="none" stroke="#90a4ae" stroke-width="3"><path d="M202 140 H248"/><path d="M422 140 H468"/><path d="M642 140 H688"/><path d="M862 140 H908"/></g>
 <g fill="#90a4ae"><path d="M248 133 l12 7 l-12 7z"/><path d="M468 133 l12 7 l-12 7z"/><path d="M688 133 l12 7 l-12 7z"/><path d="M908 133 l12 7 l-12 7z"/></g>
 <g text-anchor="middle">
-<rect x="30" y="90" width="170" height="100" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><text x="115" y="128" font-size="19" font-weight="700" fill="#1565c0">1 · Eva Kit</text><text x="115" y="156" font-size="14" fill="#37474f">จอ Eva ส่งออกไหม</text>
-<rect x="250" y="90" width="170" height="100" rx="14" fill="#ede7f6" stroke="#5e35b1" stroke-width="3"/><text x="335" y="128" font-size="19" font-weight="700" fill="#4527a0">2 · Scene</text><text x="335" y="156" font-size="14" fill="#37474f">แผงข้อความ MQTT</text>
-<rect x="470" y="90" width="170" height="100" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="555" y="128" font-size="19" font-weight="700" fill="#e65100">3 · topic</text><text x="555" y="156" font-size="14" fill="#37474f">PREFIX + ชื่อ ตรงไหม</text>
-<rect x="690" y="90" width="170" height="100" rx="14" fill="#e0f2f1" stroke="#00897b" stroke-width="3"/><text x="775" y="128" font-size="19" font-weight="700" fill="#00695c">4 · reTerminal</text><text x="775" y="156" font-size="14" fill="#37474f">subscribe ถูกไหม</text>
-<rect x="910" y="90" width="170" height="100" rx="14" fill="#fce4ec" stroke="#ad1457" stroke-width="3"/><text x="995" y="128" font-size="19" font-weight="700" fill="#ad1457">5 · มือถือ</text><text x="995" y="156" font-size="14" fill="#37474f">ดูทีหลังสุด</text>
+<rect x="30" y="90" width="170" height="100" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><text x="115" y="128" font-size="19" font-weight="700" fill="#1565c0">1 Eva Kit</text><text x="115" y="156" font-size="14" fill="#37474f">จอ Eva ส่งออกไหม</text>
+<rect x="250" y="90" width="170" height="100" rx="14" fill="#ede7f6" stroke="#5e35b1" stroke-width="3"/><text x="335" y="128" font-size="19" font-weight="700" fill="#4527a0">2 Scene</text><text x="335" y="156" font-size="14" fill="#37474f">แผงข้อความ MQTT</text>
+<rect x="470" y="90" width="170" height="100" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/><text x="555" y="128" font-size="19" font-weight="700" fill="#e65100">3 topic</text><text x="555" y="156" font-size="14" fill="#37474f">PREFIX + ชื่อ ตรงไหม</text>
+<rect x="690" y="90" width="170" height="100" rx="14" fill="#e0f2f1" stroke="#00897b" stroke-width="3"/><text x="775" y="128" font-size="19" font-weight="700" fill="#00695c">4 reTerminal</text><text x="775" y="156" font-size="14" fill="#37474f">subscribe ถูกไหม</text>
+<rect x="910" y="90" width="170" height="100" rx="14" fill="#fce4ec" stroke="#ad1457" stroke-width="3"/><text x="995" y="128" font-size="19" font-weight="700" fill="#ad1457">5 มือถือ</text><text x="995" y="156" font-size="14" fill="#37474f">ดูทีหลังสุด</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.7;0.7" keyTimes="0;0.5;0.52;1"/><rect x="686" y="86" width="398" height="108" rx="16" fill="#eceff1"/><text x="885" y="234" font-size="18" font-weight="700" fill="#78909c" text-anchor="middle">ยังไม่ต้องดู</text></g>
 <g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.12;0.125;1"/><path d="M101 222 l10 10 l20 -22" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linecap="round"/></g>
@@ -297,34 +339,26 @@ Embedded Systems Integration · คาบ 13 / 15 · Design Thinking ขั้�
 </svg>
 </div>
 
-IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 บรรทัดในแผงต่อบอร์ดเท่านั้น · ชิ้นที่ยังต่อไม่ได้ ตั้ง `BROKER = ""` ให้รันโหมด SIM ไปก่อน
-
-<div class="credit">ลำดับจากใบงานคาบ 13 คำใบ้ทีละขั้นกิจกรรม 1</div>
-
----
-
-## ทวนจากคาบ 9–10: โหมด SIM ให้จอทำงานได้ แม้ยังไม่ต่อ Scene
-
-<div class="play">
-<div>
-<div class="shot tall"><img src="img/course/s12-sim-badge.webp" alt="BENTO Emulator จอป้อมยาม เลข 1 ที่ปุ่ม Run on Emulator และชื่อบอร์ด BENTO RPi (reTerminal) เลข 2 ที่ป้าย SIM Set SCENE_IP first มุมซ้ายล่าง และแถว OK WARN ALARM มุมขวาล่าง"></div>
-<div class="credit">ภาพจาก BENTO Emulator · ① บอร์ด <b>BENTO RPi (reTerminal)</b> ② ป้าย <b>SIM  Set SCENE_IP first</b> สีเหลืองมุมซ้ายล่าง</div>
+<div class="cols">
+<div class="c40">
+<div class="shot"><img src="img/course/s12-sim-badge.webp" alt="BENTO Emulator จอป้อมยาม เลข 1 ที่ปุ่ม Run on Emulator และชื่อบอร์ด BENTO RPi (reTerminal) เลข 2 ที่ป้าย SIM Set SCENE_IP first มุมซ้ายล่าง และแถว OK WARN ALARM มุมขวาล่าง" style="max-height:165px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ① บอร์ด <b>BENTO RPi (reTerminal)</b> ② ป้าย <b>SIM  Set SCENE_IP first</b> สีเหลืองมุมซ้ายล่าง</div>
 </div>
-<div style="font-size:.9em">
-<p><b>คาบ 9</b> อ่านป้ายมุมจอ: <b>SIM</b> ใช้ค่าจำลอง <b>LIVE</b> ค่ามาจาก Scene · <b>คาบ 10</b> วาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 แล้วป้ายเป็น LIVE</p>
-<p><b>วันนี้ใช้ต่อ</b> ชิ้นไหนต่อไม่ถึง ตั้ง <code>BROKER = ""</code> ให้จอรันโหมด SIM ไปก่อน (หน้าก่อน) ป้ายเหลืองบอกตรง ๆ ว่ายังไม่ต่อ จึงทดสอบกับผู้ใช้ด้วยจอ SIM ได้</p>
-<p><b>ต่อ Scene</b> Emulator ต่อ Scene ได้ตั้งแต่คาบ 1 ส่วนบอร์ดจริงต่อ Scene ในคาบ 9</p>
-<p><b>ลองตอบ</b> เปิดจอพื้นฐานของสายเรา กด <b>Run on Emulator</b> อ่านป้ายมุมซ้ายล่างกับแถว <b>OK WARN ALARM</b> แล้วตอบว่าค่าบนจอตอนนี้มาจากไหน</p>
-<div class="tip">ป้ายเหลืองไม่หายหลังวาง 5 บรรทัด: ยังไม่ได้เลือกบรรทัด 1–6 ก่อนวาง หรือ Wi-Fi คนละวง</div>
+<div style="font-size:.74em">
+<p><b>ทวนจากคาบ 9–10</b> ป้ายมุมจอ <b>SIM</b> ใช้ค่าจำลอง <b>LIVE</b> ค่ามาจาก Scene วาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 แล้วป้ายเป็น LIVE</p>
+<p><b>วันนี้ใช้ต่อ</b> ชิ้นไหนต่อไม่ถึง ตั้ง <code>BROKER = ""</code> ให้จอรันโหมด SIM ไปก่อน ป้ายเหลืองบอกตรง ๆ ว่ายังไม่ต่อ จึงทดสอบกับผู้ใช้ด้วยจอ SIM ได้</p>
+<p><b>ลองตอบ</b> เปิดจอพื้นฐานของสาย กด <b>Run on Emulator</b> อ่านป้ายมุมซ้ายล่างกับแถว <b>OK WARN ALARM</b> แล้วตอบว่าค่าบนจอตอนนี้มาจากไหน</p>
 </div>
 </div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายเหลืองไม่หายหลังวาง 5 บรรทัด แปลว่ายังไม่ได้เลือกบรรทัด 1–6 ก่อนวาง หรือ Wi-Fi คนละวง อย่าพิมพ์ IP เอง IP ผิดทำให้ MQTT ค้างนาน ใช้ค่าจาก 5 บรรทัดในแผงต่อบอร์ดเท่านั้น</div>
 
 ---
 
 ## ยืนยัน N รอบ: ค่าวูบเดียวไม่เตือน ค่าเกินต่อเนื่องจึงเตือน
 
 <div class="fig">
-<svg viewBox="0 0 1100 340" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:360px" role="img" aria-label="ค่ากระโดดวูบเดียวที่จุดที่ 5 ป้ายเชื่อทันทีเป็นแดง ป้ายยืนยัน 3 รอบยังเขียว เมื่อค่าเกินต่อเนื่องสามจุด ป้ายยืนยัน 3 รอบจึงเป็นแดง">
+<svg viewBox="0 0 1100 340" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:255px" role="img" aria-label="ค่ากระโดดวูบเดียวที่จุดที่ 5 ป้ายเชื่อทันทีเป็นแดง ป้ายยืนยัน 3 รอบยังเขียว เมื่อค่าเกินต่อเนื่องสามจุด ป้ายยืนยัน 3 รอบจึงเป็นแดง">
 <rect x="60" y="20" width="960" height="190" rx="10" fill="#f7f9fb" stroke="#cfd8dc"/>
 <line x1="60" y1="115" x2="1020" y2="115" stroke="#c62828" stroke-width="2.5" stroke-dasharray="8 6"/>
 <text x="1012" y="108" font-size="15" font-weight="700" fill="#c62828" text-anchor="end">เกณฑ์เตือน</text>
@@ -366,68 +400,30 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 </svg>
 </div>
 
-คาบ 4 เราดูป้ายสองใบนี้แล้ว (<code>aiot-s12-02-confirm-n</code>) วันนี้เอาไปใส่ในไฟล์ Eva ของเราเอง · ตัวนับต้อง <b>รีเซ็ตเมื่อค่ากลับมาปกติ</b> ไม่อย่างนั้นวูบสามครั้งห่าง ๆ กันก็เตือนผิดอยู่ดี
-
----
-
-## กันเตือนผิดแล้ว เตือนช้าลงเท่าไร
-
 <div class="cols">
-<div class="c55">
-<div class="anim-in" style="font-size:.82em">
-<p><b>N 3 × อ่านทุก 1 วิ</b> <span style="display:inline-block;width:75px;height:16px;background:#2e7d32;border-radius:4px;vertical-align:middle"></span> ช้า 3 วิ · ห้องเย็น ประตูเปิดค้าง</p>
-<p><b>N 5 × อ่านทุก 2 วิ</b> <span style="display:inline-block;width:250px;height:16px;background:#f9a825;border-radius:4px;vertical-align:middle"></span> ช้า 10 วิ · ตู้ยา</p>
-<p><b>N 10 × อ่านทุก 1 วิ</b> <span style="display:inline-block;width:250px;height:16px;background:#c62828;border-radius:4px;vertical-align:middle"></span> ช้า 10 วิ · <b>ไฟไหม้ ช้าเกินไป</b></p>
-</div>
-<div class="think" style="font-size:.9em"><b>เตือนช้าลง = N × รอบอ่านค่า</b> เช่นไฟล์คาบ 11 อ่านทุก 500 ms N = 3 ช้า 1.5 วิ · ตอบเป็นตัวเลขให้ได้ อย่าตั้ง N ใหญ่ไว้ก่อน</div>
+<div class="c55" style="font-size:.74em">
+<p><b>N 3 × อ่านทุก 1 วิ</b> <span style="display:inline-block;width:60px;height:14px;background:#2e7d32;border-radius:4px;vertical-align:middle"></span> ช้า 3 วิ ห้องเย็น ประตูเปิดค้าง</p>
+<p><b>N 5 × อ่านทุก 2 วิ</b> <span style="display:inline-block;width:200px;height:14px;background:#f9a825;border-radius:4px;vertical-align:middle"></span> ช้า 10 วิ ตู้ยา</p>
+<p><b>N 10 × อ่านทุก 1 วิ</b> <span style="display:inline-block;width:200px;height:14px;background:#c62828;border-radius:4px;vertical-align:middle"></span> ช้า 10 วิ <b>ไฟไหม้ ช้าเกินไป</b></p>
 </div>
 <div>
-<div class="shot"><img src="img/ex/aiot-s12-01-state-machine.webp" alt="สามสถานะ OK WARN ALERT กับเส้นแบ่งสองเส้น เปลี่ยนสถานะ 4 ครั้งจาก 15 รอบ" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank">aiot-s12-01-state-machine</a> · สามสถานะกับเส้นแบ่ง WARN 8.0 ALERT 15.0</div>
+<div class="think" style="font-size:.78em"><b>เตือนช้าลง = N × รอบอ่านค่า</b> ไฟล์คาบ 11 อ่านทุก 500 ms N = 3 ช้า 1.5 วิ ตัวนับต้อง <b>รีเซ็ตเมื่อค่ากลับมาปกติ</b> ไม่อย่างนั้นวูบสามครั้งห่าง ๆ กันก็เตือนผิดอยู่ดี</div>
 </div>
 </div>
 
 ---
 
-## ทดสอบกับผู้ใช้: เราทดสอบ MVP ไม่ได้ทดสอบคน
-
-<div class="cols">
-<div class="c45">
-<div class="fig">
-<svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:360px" role="img" aria-label="วงทดสอบ สังเกต แก้ 1 จุด ทดสอบซ้ำ">
-<circle cx="200" cy="160" r="110" fill="none" stroke="#cfd8dc" stroke-width="6"/>
-<g text-anchor="middle" font-weight="700">
-<rect x="140" y="30" width="120" height="40" rx="20" fill="#1565c0"/><text x="200" y="57" font-size="18" fill="#fff">ทดสอบ</text>
-<rect x="270" y="140" width="120" height="40" rx="20" fill="#6a1b9a"/><text x="330" y="167" font-size="18" fill="#fff">สังเกต</text>
-<rect x="140" y="250" width="120" height="40" rx="20" fill="#c62828"/><text x="200" y="277" font-size="18" fill="#fff">แก้ 1 จุด</text>
-<rect x="10" y="140" width="120" height="40" rx="20" fill="#2e7d32"/><text x="70" y="167" font-size="18" fill="#fff">ทดสอบซ้ำ</text>
-</g>
-<text x="200" y="155" font-size="15" fill="#546e7a" text-anchor="middle">นั่งเงียบ</text><text x="200" y="176" font-size="15" fill="#546e7a" text-anchor="middle">แล้วจด</text>
-<g><animateMotion dur="8s" repeatCount="indefinite" path="M200 50 A110 110 0 1 1 199.9 50"/><circle r="10" fill="#f9a825" stroke="#fff" stroke-width="3"/></g>
-</svg>
-</div>
-</div>
-<div>
-<div class="anim-in">
-<div class="warn"><b>ห้าม</b> อธิบายระหว่างทำ · แก้ตัว · ถามนำ "ปุ่มนี้ชัดใช่ไหม"</div>
-<div class="tip"><b>ถามกลับแทน</b> "คุณคิดว่ามันทำอะไร" · "คุณกำลังมองหาอะไร"</div>
-<div class="tip"><b>เงียบแล้วจด</b> ลังเล 5 วินาที จดว่าตรงไหน · เกิน 2 นาที "ไม่เป็นไร ไปงานต่อไป"</div>
-</div>
-</div>
-</div>
-
-<div class="credit">สคริปต์เต็ม project/USER_TEST_SCRIPT_th.md · Design Thinking ขั้น Test</div>
-
----
-
-## ลองเล่น: ดูโค้ชทดสอบสด 10 นาที แล้วจดตาม
+## ทดสอบกับผู้ใช้: ลองเล่น ดูโค้ชทดสอบสด 10 นาที แล้วจดตาม
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นบางนา-ตราด ที่อาสาสมัครลอง"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank">hmi-logistics-scene-basic</a> จอห้องเย็นโหมด SIM (ยังไม่ต่อ Scene)</div>
+<div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นบางนา-ตราด ที่อาสาสมัครลอง" style="max-height:250px"></div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank">hmi-logistics-scene-basic</a> จอห้องเย็นโหมด SIM (ยังไม่ต่อ Scene)</div>
+<div class="warn" style="font-size:.7em"><b>ห้าม</b> อธิบายระหว่างทำ แก้ตัว ถามนำ "ปุ่มนี้ชัดใช่ไหม"</div>
+<div class="tip" style="font-size:.7em"><b>ถามกลับแทน</b> "คุณคิดว่ามันทำอะไร" "คุณกำลังมองหาอะไร"<br><b>เงียบแล้วจด</b> ลังเล 5 วินาที จดว่าตรงไหน เกิน 2 นาที "ไม่เป็นไร ไปงานต่อไป"</div>
 </div>
 <div>
+<div class="think" style="font-size:.74em"><b>ทาย</b> อาสาสมัครจะลังเลที่ส่วนไหนของจอนี้ก่อน เขียนไว้ 1 บรรทัด</div>
 <ol class="steps">
 <li><span>เปิดใบงาน <code>design-thinking/dt-5-test_th.md</code> ไว้ข้างตัวเพื่อจด</span></li>
 <li><span>ฟังโค้ชพูดเปิด: "วันนี้เราทดสอบ<b>ระบบ</b> ไม่ได้ทดสอบคุณ ช่วยพูดออกมาดัง ๆ"</span></li>
@@ -435,15 +431,17 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 <li><span>จดทุกครั้งที่อาสาสมัครลังเล หรือแตะผิดที่</span></li>
 <li><span>ฟังคำถามหลังทดสอบ: อะไรสับสนที่สุด ถ้าแก้ได้อย่างเดียวจะแก้อะไร</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> โค้ชไม่ชี้ ไม่ใบ้ ไม่แก้ตัวเลยตลอด 10 นาที · ที่เขาลังเลคือสิ่งที่เราอยากเห็น</div>
+<div class="see"><b>ควรเห็น</b> โค้ชไม่ชี้ ไม่ใบ้ ไม่แก้ตัวเลยตลอด 10 นาที ที่เขาลังเลคือสิ่งที่เราอยากเห็น เทียบกับที่ทายไว้</div>
 </div>
 </div>
+
+<div class="credit">สคริปต์เต็ม project/USER_TEST_SCRIPT_th.md Design Thinking ขั้น Test</div>
 
 ---
 
 <!-- _class: sec -->
 
-<div class="when">0:50 – 2:20 · ลงมือ (พัก 10 นาทีตอน 1:40)</div>
+<div class="when">0:35 – 2:20 ลงมือ (พัก 10 นาทีตอน 1:40)</div>
 
 # กิจกรรมของวันนี้
 
@@ -451,139 +449,95 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 
 <div class="budget"><span>เซฟสำเนา <b>v_ok</b> ก่อนแก้</span><span>หัวไฟล์: <b>ของที่ฉันทำเอง</b></span><span>ใบงาน <b>dt-5-test_th.md</b></span></div>
 
-<div class="chal">ตัดที่ <b>1:50</b> ทุกคนเริ่มทดสอบ แม้ระดับ 1 ยังไม่ครบ · จอโหมด SIM ก็ทดสอบได้</div>
+<div class="chal">ตัดที่ <b>1:50</b> ทุกคนเริ่มทดสอบ แม้ระดับ 1 ยังไม่ครบ จอโหมด SIM ก็ทดสอบได้</div>
 
 ---
 
-## เลือกระบบของสาย แล้วหาข้อความของเรา (ก่อนเช็กลิสต์)
+## กิจกรรม 1 เช็กลิสต์ระดับ 1 (1/3) Eva Kit และ Scene: หาข้อความของเรา
 
 <div class="play">
 <div>
-<figure class="shot"><img src="img/course/s13-switch-system.webp" alt="เลข 1 ปุ่มเปลี่ยนระบบ เลข 2 รายการเลือกระบบ ช่องค้นหาระบบ กลุ่มเกษตร อุตสาหกรรมและคลังสินค้า พลังงานและเมือง" style="max-height:330px"><figcaption>① <b>เปลี่ยนระบบ</b> ② รายการระบบ</figcaption></figure>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 (แผงข้อความจากระบบถังน้ำเล็ก)</div>
+<figure class="shot" style="margin:0"><img src="img/course/s13-mqtt-split.webp" alt="แผงข้อความ MQTT สองฝั่ง เลข 1 ปุ่มบวกหัวข้อ เลข 2 ชิปตัวกรองหัวข้อ เลข 3 คอลัมน์ที่มา"><figcaption>ขั้น 3: ① <b>+ หัวข้อ</b> ② ชิปตัวกรอง ③ คอลัมน์ <b>ที่มา</b></figcaption></figure>
+<div class="duo" style="margin-top:.3em">
+<figure><img src="img/course/s13-switch-system.webp" alt="เลข 1 ปุ่มเปลี่ยนระบบ เลข 2 รายการเลือกระบบ ช่องค้นหาระบบ" style="max-height:165px"><figcaption>ขั้น 2: ① <b>เปลี่ยนระบบ</b> ② รายการระบบ</figcaption></figure>
+<figure><img src="img/course/s13-prefix-board.webp" alt="แผงต่อบอร์ด เลข 1 ช่องคำนำหน้าหัวข้อ tiny/ เลข 2 ใต้หัวข้อบอร์ด แถวบอร์ดของ Emulator" style="max-height:165px"><figcaption>ขั้น 4: ① <b>คำนำหน้าหัวข้อ</b> ② ใต้หัวข้อ <b>บอร์ด</b></figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 และ 0.7.0 (ระบบถังน้ำเล็กกับระบบฟาร์ม)</div>
 </div>
 <div>
-<ol class="steps">
-<li><span>กด <b>เปลี่ยนระบบ</b> (ภาพบน ①) เลือกระบบของสายเรา (ภาพบน ② พิมพ์ในช่อง <b>ค้นหาระบบ</b> ได้) แล้วเปิดสวิตช์ <b>แผงช่าง</b> เหมือนที่ทำในคาบ 10 และ 11</span></li>
-<li><span>ฝั่งขวา <b>ที่เน้นดู</b> กด <b>+ หัวข้อ</b> (ภาพล่าง ①)</span></li>
-<li><span>พิมพ์ PREFIX ของเรา (ค่าหลัง <code>PREFIX =</code> ในไฟล์ เช่น <code>security/</code>) แล้วกด Enter ชิปตัวกรองขึ้น (ภาพล่าง ②)</span></li>
-<li><span>ดูคอลัมน์ <b>ที่มา</b> ว่าใครส่ง แถวจากบอร์ดต้องเป็น <b>บอร์ด</b> (ภาพล่าง ③)</span></li>
+<div class="think" style="font-size:.72em"><b>ทาย</b> แถวของเราจะขึ้นต้นด้วยอะไร และช่อง <b>ที่มา</b> จะเขียนว่าอะไร</div>
+<p style="font-size:.7em;margin:.1em 0"><b>ก่อนเริ่ม</b> Scene เปิดอยู่ มีไฟล์ Eva ของเราจากคาบ 11 (<code>s11_eva_field_node.py</code> ที่วาง 5 บรรทัดแล้ว)</p>
+<ol class="steps" style="font-size:.74em">
+<li><span>ใน IDE เปิดไฟล์ Eva ของเรา เลือกบอร์ด <b>PSoC Edge Eval Kit</b> กด <b>▶ Run on Emulator</b></span></li>
+<li><span>ที่ Scene กด <b>เปลี่ยนระบบ</b> เลือกระบบของสายเรา (พิมพ์ในช่อง <b>ค้นหาระบบ</b> ได้) แล้วเปิดสวิตช์ <b>แผงช่าง</b></span></li>
+<li><span>ฝั่งขวา <b>ที่เน้นดู</b> กด <b>+ หัวข้อ</b> พิมพ์ PREFIX ของเรา (ค่าหลัง <code>PREFIX =</code> เช่น <code>security/</code>) แล้วกด Enter</span></li>
+<li><span>แผง <b>ต่อบอร์ด</b>: ช่อง <b>คำนำหน้าหัวข้อ</b> ต้องตรงกับ PREFIX และชื่อบอร์ดของเราขึ้นใต้หัวข้อ <b>บอร์ด</b> 1 แถว ไม่ซ้ำเพื่อน</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ชิปตัวกรองเป็น PREFIX ของเรา และมีแถวขึ้นต้นด้วย PREFIX · <b>ไม่มีบอร์ด</b> Run on Emulator จอพื้นฐานของสายก่อน (หน้า "ทวนจากคาบ 9–10") ไม่มีแถว: PREFIX ไม่ตรง (ลืม <code>/</code> ท้าย) หรือยังไม่ได้ Program to Device</div>
-<figure><img src="img/course/s13-mqtt-split.webp" alt="แผงข้อความ MQTT สองฝั่ง ซ้ายทั้งหมด ขวาที่เน้นดู ชิปตัวกรองหัวข้อ และคอลัมน์ที่มา" style="max-height:140px"><figcaption>แผงข้อความ MQTT สองฝั่ง: ① <b>+ หัวข้อ</b> ② ชิปตัวกรอง ③ คอลัมน์ <b>ที่มา</b></figcaption></figure>
+<div class="see"><b>ควรเห็น</b> ราว 5 วินาทีมีแถว <code>…/telemetry</code> ขึ้นฝั่งขวา (ไฟล์คาบ 11 ส่งทุก 5 วินาที) ช่อง <b>ที่มา</b> เป็น <b>บอร์ด</b> และชื่อบอร์ดของ Emulator (ลงท้าย <code>127.0.0.1</code>) อยู่ใต้หัวข้อ <b>บอร์ด</b></div>
+<div class="hasb"><b>ถ้ามีบอร์ด</b> ขั้น 1 กด <b>Program to Device</b> แทน (Eva Kit จับคู่แล้วในคาบ 11) ชื่อ Eva Kit ของเราขึ้นใต้หัวข้อ <b>บอร์ด</b></div>
 </div>
 </div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีแถว แปลว่า PREFIX ไม่ตรง (ลืม <code>/</code> ท้าย) หรือ topic ที่ส่งกับที่ subscribe สะกดไม่ตรง ไล่จาก Eva ไป Scene ก่อน อย่าเริ่มที่มือถือ ไม่เห็นช่องคำนำหน้า คลิก <b>▸ วิธีต่อบอร์ดใหม่</b> หนึ่งครั้ง</div>
 
 ---
 
-## เช็กแผงต่อบอร์ด: คำนำหน้าหัวข้อ และชื่อบอร์ดของเรา
+## กิจกรรม 1 เช็กลิสต์ระดับ 1 (2/3) reTerminal และ Mobile App
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s13-prefix-board.webp" alt="แผงต่อบอร์ด เลข 1 ช่องคำนำหน้าหัวข้อ tiny/ เลข 2 ใต้หัวข้อบอร์ด แถว bento-tiny-tank-emu 127.0.0.1 ป้ายไม่เข้ารหัส ต่อแล้ว รอค่าแรก" style="max-height:420px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ระบบถังน้ำเล็ก</div>
+<figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับคำสั่งแล้ว" style="max-height:330px;display:block;margin:0 auto"><figcaption style="text-align:center">ขั้น 8: แอปขึ้น "บอร์ดรับแล้ว คำสั่ง #n" (แม่แบบ Mobile App ของคอร์ส)</figcaption></figure>
 </div>
 <div>
-<ol class="steps">
-<li><span>ช่อง <b>คำนำหน้าหัวข้อ</b> ① ต้องตรงกับ <code>PREFIX</code> ในไฟล์ของเรา</span></li>
-<li><span>ใต้หัวข้อ <b>บอร์ด</b> ② ชื่อบอร์ดของเราต้องขึ้น และไม่ซ้ำกับเพื่อน</span></li>
+<div class="think" style="font-size:.72em"><b>ทาย</b> ค่าบนจอ reTerminal กับบนแอปจะตรงกับค่าในแผงข้อความ MQTT ไหม</div>
+<ol class="steps" style="counter-reset:st 4;font-size:.7em">
+<li><span>ใน IDE เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> เปิดไฟล์ reTerminal ของเรา (จอฐาน + <code>s11_reterminal_eva_link.py</code>) กด <b>▶ Run on Emulator</b></span></li>
+<li><span>อ่านป้ายสถานะมุมซ้ายล่าง (SIM เหลือง หรือ LIVE) และแถว <b>OK WARN ALARM</b></span></li>
+<li><span>บนโน้ตบุ๊ก Scene เปิดแอปคาบ 12 ในโหมด scene ดูว่าเป็นค่าเดียวกับจอ</span></li>
+<li><span>ขั้นรับทราบต้องมีบอร์ดตอบ ดูภาพแอปทางซ้าย แล้วจดในสรุปท้ายคาบว่าชิ้นไหนดูจากภาพ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ช่องคำนำหน้าเท่ากับค่าหลัง <code>PREFIX =</code> ในไฟล์ (ระบบถังน้ำเล็กคือ <code>tiny/</code>) และมีชื่อบอร์ดของเรา 1 แถว · <b>ไม่มีบอร์ด</b> ชื่อบอร์ดของ Emulator (ลงท้าย <code>127.0.0.1</code> ตามภาพ) ขึ้นแถวนี้แทน</div>
-<div class="tip">พอมีบอร์ดต่อ กล่อง <b>วิธีต่อบอร์ดใหม่</b> จะปิดเอง ถ้าไม่เห็นช่องคำนำหน้า คลิก <b>▸ วิธีต่อบอร์ดใหม่</b> หนึ่งครั้ง</div>
-</div>
-</div>
-
----
-
-## กิจกรรม 1 เช็กลิสต์ระดับ 1 (1/3) Eva Kit และ Scene
-
-<div class="play">
-<div>
-<div class="duo">
-<figure><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอ Eva Kit วัด ตัดสิน สั่ง รายงาน"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report" target="_blank"><code>aiot-s12-06-sense-decide-act-report</code></a> ดูโครง 4 ขั้นในไฟล์เดียว (ไม่ต่อ Scene)</figcaption></figure>
-<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอพื้นฐานสายรักษาความปลอดภัย"><figcaption>จอพื้นฐานของสายเรา เช่น <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank"><code>hmi-security-scene-basic</code></a></figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO Emulator</div>
-</div>
-<div>
-<p style="font-size:.8em;margin:.1em 0"><b>ก่อนเริ่ม</b> Scene เปิดอยู่และแชร์แล้ว, Eva Kit จับคู่แล้ว (คาบ 11), มีไฟล์ Eva ของเราจากคาบ 11 (<code>s11_eva_field_node.py</code> ที่แก้แล้ว)</p>
-<ol class="steps">
-<li><span><b>Eva Kit:</b> ใน IDE เปิดไฟล์ Eva ของเรา กด <b>Program to Device</b><br><b>ไม่มีบอร์ด:</b> กด <b>▶ Run on Emulator</b> แทน (เลือกบอร์ด <b>PSoC Edge Eval Kit</b>)</span></li>
-<li><span><b>Scene:</b> เปิดสวิตช์ <b>แผงช่าง</b> (แถบบน) แผงข้อความ MQTT จะขึ้น</span></li>
-<li><span><b>Scene:</b> กรองด้วย PREFIX ของเรา (วิธีอยู่หน้า "ก่อนเช็กลิสต์") หาแถว <code>…/telemetry</code> ที่ <b>ที่มา</b> เป็น <b>บอร์ด</b></span></li>
-<li><span><b>Scene:</b> แผง <b>ต่อบอร์ด</b> ใต้หัวข้อ <b>บอร์ด</b> ต้องมีชื่ออุปกรณ์ของเรา 1 แถว ไม่ซ้ำเพื่อน</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ราว 5 วินาทีมีแถว <code>…/telemetry</code> จากบอร์ดเข้ามา (ไฟล์คาบ 11 ส่งทุก 5 วินาที) และชื่อ Eva Kit ของเราอยู่ใต้หัวข้อ <b>บอร์ด</b> · ไม่มีบอร์ด ชื่อบอร์ดของ Emulator ขึ้นแทน</div>
-</div>
-</div>
-
-<div class="tip">ไม่เห็นแถว: ① ไล่จาก Eva ไป Scene ก่อน อย่าเริ่มที่มือถือ ② PREFIX และ topic ที่ส่งกับที่ subscribe สะกดตรงกันทุกตัวไหม ③ เทียบตาราง topic ใน dt-4 หรือให้เพื่อนสายเดียวกันดู</div>
-
----
-
-## กิจกรรม 1 เช็กลิสต์ระดับ 1 (2/3) reTerminal และ Mobile App (โค้ชสาธิต)
-
-<div class="play">
-<div>
-<p style="font-size:.8em;margin:.1em 0"><b>ถ้าบอร์ดพร้อม (โค้ชสาธิต)</b> ขั้น 5–11 ทำบน reTerminal ของโค้ช · ก่อนเริ่มต้องผ่านขั้น 1–4, reTerminal จับคู่แล้ว (คาบ 9) และมีไฟล์ของเราจากคาบ 11 (จอฐาน + <code>s11_reterminal_eva_link.py</code>)</p>
-<ol class="steps" style="counter-reset:st 4">
-<li><span><b>reTerminal:</b> ใน IDE เปิดไฟล์ reTerminal ของเรา กด <b>Program to Device</b></span></li>
-<li><span><b>โน้ตบุ๊ก Scene:</b> เปิดแอปคาบ 12 ในโหมด scene ค้างไว้ ป้ายต้องเป็น <b>ส่งต่อให้ reTerminal: เปิด</b></span></li>
-<li><span><b>reTerminal:</b> ดูป้าย Eva บนจอ ค่าต้องตรงกับที่ Eva ส่ง</span></li>
-<li><span><b>reTerminal:</b> ปิดแท็บแอปโหมด scene 10 วินาที ป้ายเปลี่ยนเป็น <b>Eva: ข้อมูลขาด</b> แล้วเปิดแท็บกลับ</span></li>
-<li><span><b>Eva Kit:</b> หมุนลูกบิดจนถึงระดับอันตราย</span></li>
-<li><span><b>Mobile App:</b> บนแอปโหมด scene ดูค่าเดียวกับจอ แล้วกด <b>รับทราบเตือน</b></span></li>
-<li><span>กด <b>ตกลง</b> (OK) ในหน้าต่างยืนยัน ใต้ปุ่มต้องขึ้น "บอร์ดรับแล้ว คำสั่ง #n" (หรือกด F1 บน reTerminal แทน)</span></li>
-</ol>
-<figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับคำสั่งแล้ว" style="max-height:130px"><figcaption style="font-size:.7em">ภาพแทนขั้น 10–11: แม่แบบ Mobile App ของคอร์ส</figcaption></figure>
-</div>
-<div>
 <div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นค่าเดียวกันบน 3 ที่ (แผง MQTT จอ reTerminal มือถือ) และคำสั่งรับทราบ 1 คำสั่งทำให้บอร์ดเปลี่ยน</div>
-<div class="tip"><b>ไม่มีบอร์ด:</b> ① ใน IDE เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> เปิดไฟล์ reTerminal ของเรา กด <b>▶ Run on Emulator</b> ② ดูป้ายสถานะมุมซ้ายล่าง (SIM เหลือง หรือ LIVE) และแถว OK WARN ALARM ③ ขั้นรับทราบต้องมีบอร์ดตอบ ให้ดูภาพแอปขึ้น "บอร์ดรับแล้ว" ทางซ้ายล่าง แล้วจดในสรุปท้ายคาบว่า ชิ้นไหนดูจากภาพ</div>
-<div class="tip">ป้าย Eva ไม่ขยับ: แท็บแอปโหมด scene ปิดอยู่ หรือ <code>ret=</code> ไม่ตรงชื่อที่จับคู่ ปิดแท็บเมื่อไร reTerminal จะไม่เห็นค่าของ Eva Kit</div>
-<div class="no">มือถือทางสะพานอ่านอย่างเดียว คำสั่ง (รับทราบ) ส่งจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจากจอ reTerminal</div>
+<div class="hasb" style="font-size:.64em"><b>ถ้ามีบอร์ด (โค้ชสาธิตบน reTerminal ของโค้ช)</b> ① เปิดไฟล์ reTerminal ของเรา กด <b>Program to Device</b> ② เปิดแอปคาบ 12 โหมด scene ค้างไว้ ป้ายต้องเป็น <b>ส่งต่อให้ reTerminal: เปิด</b> ③ ค่าบนป้าย Eva ของจอต้องตรงกับที่ Eva ส่ง ④ ปิดแท็บแอป 10 วินาที ป้ายเปลี่ยนเป็น <b>Eva: ข้อมูลขาด</b> แล้วเปิดแท็บกลับ ⑤ หมุนลูกบิดบน Eva Kit จนถึงระดับอันตราย ⑥ บนแอปกด <b>รับทราบเตือน</b> ⑦ กด <b>ตกลง</b> (OK) ใต้ปุ่มขึ้น "บอร์ดรับแล้ว คำสั่ง #n" (หรือกด F1 บน reTerminal)</div>
 </div>
 </div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้าย Eva ไม่ขยับ แปลว่าแท็บแอปโหมด scene ปิดอยู่ หรือ <code>ret=</code> ไม่ตรงชื่อที่จับคู่ กดรับทราบจากมือถือทางสะพานแล้วไม่มีอะไรเกิด ถูกแล้ว มือถือทางสะพานอ่านอย่างเดียว</div>
 
 ---
 
-## หาจอพื้นฐานของสายตัวเอง: ป้าย SIM แถว OK WARN ALARM และภารกิจของแต่ละสาย
-
-<div class="trio anim-in">
-<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="สายบรรจุขวด PET"><figcaption style="font-size:.7em">โรงงาน <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> ภารกิจ <code>air_low</code></figcaption></figure>
-<figure><img src="img/ex/hmi-farm-scene-basic.webp" alt="ฟาร์มผักสาธิต"><figcaption style="font-size:.7em">ฟาร์ม <a href="https://ide.bentoedge.com/?example=hmi-farm-scene-basic" target="_blank"><code>hmi-farm-scene-basic</code></a> โค้ชเฉลยภารกิจบนจอ</figcaption></figure>
-<figure><img src="img/ex/hmi-building-scene-basic.webp" alt="อาคารสำนักงาน"><figcaption style="font-size:.7em">อาคาร <a href="https://ide.bentoedge.com/?example=hmi-building-scene-basic" target="_blank"><code>hmi-building-scene-basic</code></a> ภารกิจ <code>server_room_hot</code></figcaption></figure>
-<figure><img src="img/ex/hmi-energy-scene-basic.webp" alt="บ้านโซลาร์"><figcaption style="font-size:.7em">พลังงาน <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a> ภารกิจ <code>overvoltage</code></figcaption></figure>
-<figure><img src="img/ex/hmi-pos-scene-basic.webp" alt="ร้านกาแฟสาขา"><figcaption style="font-size:.7em">ร้าน <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a> ภารกิจ <code>fridge_door</code></figcaption></figure>
-<figure><img src="img/ex/hmi-medical-devices-scene-basic.webp" alt="ICU 8 เตียง"><figcaption style="font-size:.7em">การแพทย์ <a href="https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic" target="_blank"><code>hmi-medical-devices-scene-basic</code></a> โค้ชเฉลยภารกิจบนจอ</figcaption></figure>
-</div>
-
-<div class="credit">ภาพจาก BENTO Emulator · ภารกิจที่ระบุ โค้ชรันกับตัวอย่างที่ไม่แก้โค้ดใน Emulator (Scene 0.7.3) ได้ผล ผ่าน · ไม่เจอสาย กด <b>Examples</b> ค้น <code>hmi-&lt;ชุด&gt;-scene-basic</code></div>
-
----
-
-## กิจกรรม 1 (3/3) ให้ Scene ตัดสินภารกิจของสายเรา
+## กิจกรรม 1 เช็กลิสต์ระดับ 1 (3/3) ให้ Scene ตัดสินภารกิจของสายเรา
 
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/course/s13-mission-man-trap-pass.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 0.1 s ภารกิจ Person trapped in a freezer"><figcaption>ห้องเย็น <code>man_trap</code> (<code>hmi-logistics-scene-basic</code>)</figcaption></figure>
-<figure><img src="img/course/s13-mission-supervisory-pass.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 1.6 s ภารกิจ Report a closed sprinkler valve"><figcaption>รักษาความปลอดภัย <code>supervisory</code> (<code>hmi-security-scene-basic</code>)</figcaption></figure>
+<figure><img src="img/course/s13-mission-man-trap-pass.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 0.1 s ภารกิจ Person trapped in a freezer"><figcaption>ห้องเย็น <code>man_trap</code></figcaption></figure>
+<figure><img src="img/course/s13-mission-supervisory-pass.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 1.6 s ภารกิจ Report a closed sprinkler valve"><figcaption>รักษาความปลอดภัย <code>supervisory</code></figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) · โค้ชรันตัวอย่างที่ไม่แก้โค้ดใน Emulator ที่ ×10 · "Pass" = ผ่าน</div>
+<table class="lines">
+<tr><td>ห้องเย็น <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a></td><td><code>man_trap</code></td></tr>
+<tr><td>รักษาความปลอดภัย <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank"><code>hmi-security-scene-basic</code></a></td><td><code>supervisory</code></td></tr>
+<tr><td>โรงงาน <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a></td><td><code>air_low</code></td></tr>
+<tr><td>อาคาร <a href="https://ide.bentoedge.com/?example=hmi-building-scene-basic" target="_blank"><code>hmi-building-scene-basic</code></a></td><td><code>server_room_hot</code></td></tr>
+<tr><td>พลังงาน <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a></td><td><code>overvoltage</code></td></tr>
+<tr><td>ร้าน <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a></td><td><code>fridge_door</code></td></tr>
+<tr><td>ฟาร์ม <code>hmi-farm-scene-basic</code> การแพทย์ <code>hmi-medical-devices-scene-basic</code></td><td>โค้ชเฉลยบนจอ</td></tr>
+</table>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) "Pass" = ผ่าน ภารกิจในตาราง โค้ชรันกับตัวอย่างที่ไม่แก้โค้ดใน Emulator แล้วผ่าน</div>
 </div>
 <div>
-<ol class="steps">
-<li><span>เปิดจอพื้นฐานของสายเรา (หน้าก่อน) กด <b>Open in Python</b> วาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 แล้วกด <b>▶ Run on Emulator</b></span></li>
+<div class="think" style="font-size:.72em"><b>ทาย</b> ตัวอย่างที่ยังไม่แก้โค้ด จะผ่านภารกิจของสายเราไหม</div>
+<ol class="steps" style="font-size:.74em">
+<li><span>เปิดจอพื้นฐานของสายเรา (ตารางซ้าย) กด <b>Open in Python</b> วาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 แล้วกด <b>▶ Run on Emulator</b></span></li>
 <li><span>บนจอตัวอย่าง แตะ <b>ส่งสถานะ</b> 1 ครั้งตอนระบบปกติ (ถ้ามีปุ่ม)</span></li>
-<li><span>ที่ Scene เปิดแผงช่าง แล้วกดแท็บ <b>ภารกิจ</b> (ภาพ: Missions) เลือกภารกิจของสายเรา กด <b>ใช้ ×N</b> ถ้าขึ้น แล้วกด <b>เริ่ม</b></span></li>
+<li><span>ที่ Scene เปิดแผงช่าง กดแท็บ <b>ภารกิจ</b> (ภาพ: Missions) เลือกภารกิจของสาย กด <b>ใช้ ×N</b> ถ้าขึ้น แล้วกด <b>เริ่ม</b></span></li>
 <li><span>ดูแต่ละข้อจนสรุปผล</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> การ์ดสรุปผลอย่างใดอย่างหนึ่ง: <b>ผ่าน</b> · <b>ไม่ผ่าน</b> · <b>ยังตัดสินไม่ได้</b> · ตัวอย่างของโค้ช: ห้องเย็นผ่านทุกข้อใน 0.1 วินาที (Scene เวลาระบบ) รักษาความปลอดภัยผ่านใน 1.6 วินาที · สายอื่น: โค้ชเฉลยบนจอ · <b>ไม่มีบอร์ด</b> ขั้นนี้ใช้ Emulator อยู่แล้ว</div>
+<div class="see"><b>ควรเห็น</b> การ์ดสรุปผลอย่างใดอย่างหนึ่ง: <b>ผ่าน</b> <b>ไม่ผ่าน</b> หรือ <b>ยังตัดสินไม่ได้</b> ตัวอย่างของโค้ช ห้องเย็นผ่านทุกข้อใน 0.1 วินาที (เวลาระบบ) รักษาความปลอดภัยผ่านใน 1.6 วินาที สายอื่นโค้ชเฉลยบนจอ</div>
+<div class="hasb"><b>ถ้ามีบอร์ด</b> ขั้นนี้ใช้ Emulator เหมือนกัน ไม่ต้องลงบอร์ด</div>
 </div>
 </div>
 
-<div class="tip">ยังตัดสินไม่ได้ แปลว่ามีการกดรีเซ็ตระบบหรือหยุดเวลาระหว่างตรวจ ไม่ใช่ไม่ผ่าน · ไม่ผ่านให้เปิดแถว <code>gateway/status</code> ในแผงข้อความ ดูชื่อคำเตือนที่บอร์ดส่ง</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> <b>ยังตัดสินไม่ได้</b> แปลว่ามีการกดรีเซ็ตระบบหรือหยุดเวลาระหว่างตรวจ ไม่ใช่ไม่ผ่าน <b>ไม่ผ่าน</b> ให้เปิดแถว <code>gateway/status</code> ในแผงข้อความ ดูชื่อคำเตือนที่บอร์ดส่ง ไม่เจอจอของสาย กด <b>Examples</b> ค้น <code>hmi-&lt;ชุด&gt;-scene-basic</code></div>
 
 ---
 
@@ -592,25 +546,27 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a></figcaption></figure>
-<figure><img src="img/ex/aiot-s12-01-state-machine.webp" alt="สามสถานะ OK WARN ALERT"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></figcaption></figure>
+<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ"><figcaption>ขั้น 1: <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a></figcaption></figure>
+<figure><img src="img/ex/aiot-s12-01-state-machine.webp" alt="สามสถานะ OK WARN ALERT กับเส้นแบ่งสองเส้น"><figcaption>ดูเพิ่ม: <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a> สามสถานะกับเส้นแบ่ง WARN 8.0 ALERT 15.0</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>
-<ol class="steps">
-<li><span>กดลิงก์ <code>aiot-s12-02-confirm-n</code> ข้างซ้าย กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> รอจนช่องสถานะมุมขวาบนของแผงขึ้น <b>done</b> ดูป้ายสองใบตอนค่ากระโดดวูบเดียว (ตัวเดียวกับที่ดูในคาบ 4)</span></li>
-<li><span>ใน IDE เปิดไฟล์ Eva ของเรา (<code>s11_eva_field_node.py</code>) หาบรรทัด <code>V["level"] = judge(...)</code> ในลูปหลัก</span></li>
-<li><span>เติมตัวนับ streak แบบ <code>aiot-s12-02-confirm-n</code>: ระดับใหม่ต้องซ้ำ N รอบติดก่อนจึงเปลี่ยน และรีเซ็ตเมื่อค่ากลับมา</span></li>
-<li><span>ตั้ง N เอง คำนวณว่าเตือนช้าลงกี่วินาที (N × รอบอ่านค่า เช่นอ่านทุก 500 ms N = 3 ช้า 1.5 วิ)</span></li>
-<li><span>เขียนเหตุผลของ N ในหัวไฟล์ แล้วกด <b>Program to Device</b><br><b>ไม่มีบอร์ด:</b> กด <b>▶ Run on Emulator</b> แทน</span></li>
-<li><span>หมุนลูกบิดข้ามเกณฑ์แล้วรีบหมุนกลับ จอต้องไม่เตือน หมุนค้างไว้ จอต้องเตือน<br><b>ไม่มีบอร์ด:</b> หมุนลูกบิดที่แผง <b>HW</b> ของ Emulator (ไฟล์คาบ 11 บอกไว้ในหัวไฟล์)</span></li>
+<div class="think" style="font-size:.72em"><b>ทาย</b> ค่ากระโดดวูบเดียว ป้ายซ้ายกับป้ายขวาจะต่างกันอย่างไร</div>
+<ol class="steps" style="font-size:.74em">
+<li><span><b>รัน</b> เปิด <code>aiot-s12-02-confirm-n</code> กด <b>Open in Python</b> แล้ว <b>▶ Run on Emulator</b> รอช่องสถานะมุมขวาบนขึ้น <b>done</b> ดูป้ายสองใบตอนค่าวูบ</span></li>
+<li><span><b>อ่าน</b> ในไฟล์ Eva ของเรา หาบรรทัด <code>V["level"] = judge(...)</code> ในลูปหลัก</span></li>
+<li><span><b>แก้</b> เติมตัวนับ streak แบบตัวอย่าง ระดับใหม่ต้องซ้ำ N รอบติดจึงเปลี่ยน</span></li>
+<li><span>ตั้ง N เอง คำนวณ N × รอบอ่านค่า</span></li>
+<li><span>เขียนเหตุผลของ N ในหัวไฟล์ แล้ว <b>▶ Run on Emulator</b></span></li>
+<li><span><b>ทำ</b> ที่แผง <b>HW</b> หมุนลูกบิดข้ามเกณฑ์แล้วรีบหมุนกลับ จอต้องไม่เตือน หมุนค้างไว้ จอต้องเตือน</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ตัวอย่าง <code>aiot-s12-02-confirm-n</code> มีป้ายสองใบ ใบซ้ายเปลี่ยนตามค่าวูบเดียว ใบขวารอครบ N รอบ · <b>ผ่านเมื่อ</b> สาธิต 2 กรณี: ค่าเกินวูบเดียวไม่เตือน ค่าเกินต่อเนื่องเตือน และตอบได้ว่า "ช้าไปกี่วินาที"</div>
+<div class="see"><b>ผ่านเมื่อ</b> สาธิต 2 กรณี ค่าเกินวูบเดียวไม่เตือน ค่าเกินต่อเนื่องเตือน และตอบได้ว่า "ช้าไปกี่วินาที"</div>
+<div class="hasb"><b>ถ้ามีบอร์ด</b> ขั้น 5 กด <b>Program to Device</b> แล้วหมุนลูกบิดบน Eva Kit</div>
 </div>
 </div>
 
-<div class="tip">① ตัวนับต้องรีเซ็ตเมื่อค่ากลับมาปกติ ② ดูตัวแปร streak ในตัวอย่าง ③ ดูเฉลยในตัวอย่าง หรือถามเพื่อน</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> วูบห่าง ๆ 3 ครั้งแล้วจอเตือน แปลว่าตัวนับไม่รีเซ็ตเมื่อค่ากลับมาปกติ ดูตัวแปร streak ในตัวอย่าง หาแผง HW ไม่เจอ ดูหัวไฟล์คาบ 11</div>
 
 ---
 
@@ -626,25 +582,26 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นที่ผู้ทดสอบเห็น"></div>
-<div class="credit">ผู้ทดสอบเห็นแค่จอนี้ ไม่เห็นโค้ด ไม่รู้ว่า topic คืออะไร · ภาพจาก BENTO Emulator</div>
+<div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นที่ผู้ทดสอบเห็น" style="max-height:250px"></div>
+<div class="credit">ผู้ทดสอบเห็นแค่จอนี้ ไม่เห็นโค้ด ไม่รู้ว่า topic คืออะไร ภาพจาก BENTO Emulator</div>
+<div class="warn" style="font-size:.7em">อย่าใช้: "ลอง subscribe topic alarm" "กดปุ่มที่ publish ack"</div>
+<div class="tip" style="font-size:.7em">ใช้: "ตอนนี้มีอะไรต้องรีบทำไหม" "บอกระบบว่าคุณเห็นแล้ว"</div>
 </div>
 <div>
-<ol class="steps">
-<li><span>เปิด <code>project/USER_TEST_SCRIPT_th.md</code> ข้อ 3 แล้วเขียนงาน 1 <b>อ่านสถานะ</b> "ตอนนี้ห้องแช่แข็งปกติไหม ดูจากจอนี้"</span></li>
-<li><span>เขียนงาน 2 <b>รับมือเหตุ</b> "ถ้าคุณเป็นหัวหน้ากะ ตอนนี้จะทำอะไร" (ก่อนให้ทำ คุณทำให้เกิดเหตุเอง เช่น หมุนลูกบิดบน Eva Kit ถึงระดับอันตราย · <b>ไม่มีบอร์ด:</b> หมุนที่แผง <b>HW</b> ของ Emulator)</span></li>
-<li><span>เขียนงาน 3 <b>สั่งจากไกล</b> "สมมติคุณอยู่ที่ออฟฟิศ ใช้แอปนี้รับทราบเหตุ" (ยื่นแอปโหมด scene บนโน้ตบุ๊ก Scene ให้ · <b>ไม่มีบอร์ด:</b> บอร์ดตอบไม่ได้ ให้เขียนงานไว้ก่อน แล้วลองจริงตอนโค้ชสาธิตบอร์ด)</span></li>
-<li><span>อ่านทั้ง 3 งานทวนหาคำเทคนิค แล้วเขียนใหม่ให้เป็นคำของผู้ใช้</span></li>
+<div class="think" style="font-size:.72em"><b>ทาย</b> คำไหนในงานของเราที่ผู้ใช้จะไม่เข้าใจ</div>
+<ol class="steps" style="font-size:.74em">
+<li><span>เปิด <code>project/USER_TEST_SCRIPT_th.md</code> ข้อ 3 เขียนงาน 1 <b>อ่านสถานะ</b> เช่น "ตอนนี้ห้องแช่แข็งปกติไหม ดูจากจอนี้"</span></li>
+<li><span>งาน 2 <b>รับมือเหตุ</b> "ถ้าคุณเป็นหัวหน้ากะ ตอนนี้จะทำอะไร" ก่อนยื่นงาน ทำให้เกิดเหตุเองที่แผง <b>HW</b></span></li>
+<li><span>งาน 3 <b>สั่งจากไกล</b> "สมมติคุณอยู่ที่ออฟฟิศ ใช้แอปนี้รับทราบเหตุ"</span></li>
+<li><span>อ่านทวนหาคำเทคนิค แล้วเขียนใหม่เป็นคำของผู้ใช้</span></li>
 <li><span>ซ้อมพูดเปิดกับเพื่อนข้าง ๆ 1 รอบ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> สคริปต์ 3 งาน งานละ 1 ประโยคเป็นคำของผู้ใช้ ผูกกับจอจริง เช่น เหตุ <code>man_trap</code> ของ <code>hmi-logistics-scene-basic</code> · <b>ผ่านเมื่อ</b> โค้ชอ่านแล้วไม่มีคำเทคนิค และทุกงานวัดผลได้ (สำเร็จ / ไม่สำเร็จ / เวลา)</div>
+<div class="see"><b>ผ่านเมื่อ</b> โค้ชอ่านแล้วไม่มีคำเทคนิค และทุกงานวัดผลได้ (สำเร็จ / ไม่สำเร็จ / เวลา) ผูกกับจอจริง เช่น เหตุ <code>man_trap</code> ของ <code>hmi-logistics-scene-basic</code></div>
+<div class="hasb"><b>ถ้ามีบอร์ด</b> งาน 2 หมุนลูกบิดบน Eva Kit ถึงระดับอันตราย งาน 3 ยื่นแอปโหมด scene บนโน้ตบุ๊ก Scene ให้ ไม่มีบอร์ดตอบ ให้เขียนงาน 3 ไว้ก่อน แล้วลองจริงตอนโค้ชสาธิตบอร์ด</div>
 </div>
 </div>
 
-<div class="cols">
-<div class="warn">อย่าใช้: "ลอง subscribe topic alarm" · "กดปุ่มที่ publish ack"</div>
-<div class="tip" style="margin:.25em 0">ใช้: "ตอนนี้มีอะไรต้องรีบทำไหม" · "บอกระบบว่าคุณเห็นแล้ว"</div>
-</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ยังมีคำอย่าง topic, MQTT หรือ payload ให้ถามตัวเองว่า "ผู้ใช้ของเราพูดคำนี้ไหม" หรือให้เพื่อนต่างสายอ่าน ถ้าเขาไม่เข้าใจ เขียนใหม่</div>
 
 ---
 
@@ -659,18 +616,20 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 <div class="credit">ภาพจาก BENTO Emulator และแม่แบบ Mobile App</div>
 </div>
 <div>
-<ol class="steps">
+<div class="think" style="font-size:.72em"><b>ทาย</b> ผู้ทดสอบจะติดที่งานไหนในสามงาน</div>
+<ol class="steps" style="font-size:.74em">
 <li><span>จับคู่<b>ต่างสาย</b> A เป็นผู้ใช้ ลองของ B แล้วสลับ คนละ 15 นาที (สามคน A→B→C→A คนละ 10 นาที)</span></li>
-<li><span>B เปิดชุดของตัวเองให้ทำงาน (Eva Kit, reTerminal, Scene, แอปโหมด scene) แล้วให้ A นั่งหน้าจอ<br><b>ไม่มีบอร์ด:</b> เปิดจอพื้นฐานของสายใน Emulator (ป้าย SIM) ให้ A ลองงาน 1 กับ 2 ส่วนงาน 3 รอโค้ชสาธิตบอร์ด<br>ลงจอเพื่อนบน reTerminal: ดู 2 หน้าถัดไป</span></li>
-<li><span>B พูดเปิดตามสคริปต์ แล้วยื่นงาน 1, 2, 3 ทีละงาน ไม่ชี้ ไม่ใบ้ ไม่แก้ตัว</span></li>
-<li><span>B จดลงใบงาน DT ขั้น 5 (<code>dt-5-test_th.md</code>): สำเร็จไหม, เวลา, ลังเลตรงไหน, <b>คำพูดคำต่อคำ</b> ของ A</span></li>
+<li><span>B เปิดจอของสายใน Emulator ให้ A นั่งหน้าจอ</span></li>
+<li><span>B พูดเปิดตามสคริปต์ ยื่นงาน 1, 2, 3 ทีละงาน ไม่ชี้ ไม่ใบ้ ไม่แก้ตัว</span></li>
+<li><span>B จดลง <code>dt-5-test_th.md</code>: สำเร็จไหม เวลา ลังเลตรงไหน <b>คำพูดคำต่อคำ</b></span></li>
 <li><span>ครบเวลาแล้วสลับบทบาท</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> A ทำงานเองโดยไม่ถูกชี้ และใบงานมีเวลา กับคำพูดคำต่อคำ · <b>ผ่านเมื่อ</b> ใบงาน DT ขั้น 5 มีผลครบ 3 งาน และคำพูดของผู้ทดสอบอย่างน้อย 2 ประโยค</div>
-<div class="tip">ติดเกิน 2 นาที: พูดว่า "ไม่เป็นไร ไปงานต่อไป" แล้วจดว่างานไหนติด</div>
-<div class="warn">ไม่จดชื่อ ใช้บทบาทแทน · ขออนุญาตก่อนอัด · มีคนหน้างานจริง ทดสอบกับเขาแทน (โทรวิดีโอได้)</div>
+<div class="see"><b>ผ่านเมื่อ</b> ใบงาน DT ขั้น 5 มีผลครบ 3 งาน และคำพูดของผู้ทดสอบอย่างน้อย 2 ประโยค</div>
+<div class="hasb"><b>ถ้ามีบอร์ด</b> B เปิดชุดจริง (Eva Kit, reTerminal, Scene, แอปโหมด scene) ลงจอเพื่อนบน reTerminal ดูหน้า "ลงจอของเพื่อนต่างสายบน reTerminal (1/2) เปิดตัวอย่างแล้ว Program to Device" ไม่มีบอร์ด งาน 3 รอโค้ชสาธิตบอร์ด</div>
 </div>
 </div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ผู้ทดสอบติดเกิน 2 นาที พูดว่า "ไม่เป็นไร ไปงานต่อไป" แล้วจดว่างานไหนติด ไม่จดชื่อ ใช้บทบาทแทน ขออนุญาตก่อนอัด มีคนหน้างานจริง ทดสอบกับเขาแทน (โทรวิดีโอได้)</div>
 
 ---
 
@@ -682,6 +641,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 <div class="credit">ภาพจาก reTerminal จริง (BENTO RPi reTerminal)</div>
 </div>
 <div>
+<div class="hasb" style="margin-top:0"><b>ถ้ามีบอร์ด</b> ทั้งหน้านี้และหน้าถัดไป ไม่มีบอร์ด เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> แล้วกด <b>▶ Run on Emulator</b> ได้เลย</div>
 <ol class="steps">
 <li><span>ใน BENTO IDE ที่หน้า Welcome กดการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
 <li><span>ในหน้าตัวอย่าง (Examples) กดการ์ด <code>hmi-elder-care-scene-basic</code> แล้วกด <b>Open in Python</b></span></li>
@@ -689,10 +649,11 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 <li><span>ถ้า IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> ทำตามหน้าถัดไป</span></li>
 <li><span>ดู TERMINAL จนขึ้น <b>Upload Successful</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้นจอบ้านพักผู้สูงอายุ ป้ายมุมซ้ายล่างเป็น <b>SIM  Set SCENE_IP first</b> (ยังไม่ได้ใส่ที่อยู่ Scene จอจึงวิ่งด้วยค่าจำลอง) · <b>ไม่มีบอร์ด:</b> เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> แล้วกด <b>▶ Run on Emulator</b></div>
-<div class="tip">ตัวอย่างลงบอร์ดจริงแล้วมี 3 ตัว: <code>hmi-elder-care-scene-basic</code> · <code>hmi-industry-scene-basic</code> · <code>hmi-pos-scene-basic</code> สายอื่น ใช้ Emulator หรือให้โค้ชสาธิต</div>
+<div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้นจอบ้านพักผู้สูงอายุ ป้ายมุมซ้ายล่างเป็น <b>SIM  Set SCENE_IP first</b> (ยังไม่ได้ใส่ที่อยู่ Scene จอจึงวิ่งด้วยค่าจำลอง)</div>
 </div>
 </div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวอย่างที่ลงบอร์ดจริงแล้วมี 3 ตัว: <code>hmi-elder-care-scene-basic</code> <code>hmi-industry-scene-basic</code> <code>hmi-pos-scene-basic</code> สายอื่นใช้ Emulator หรือให้โค้ชสาธิต</div>
 
 ---
 
@@ -701,7 +662,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/course/rt_step1_settings_bento_ide.webp" alt="จอ reTerminal หน้า Settings เลือก BENTO IDE มีกล่องว่าง 6 ช่อง" style="max-height:150px"><figcaption style="font-size:.66em">① Settings > BENTO IDE</figcaption></figure>
+<figure><img src="img/course/rt_step1_settings_bento_ide.webp" alt="จอ reTerminal หน้า Settings เลือก BENTO IDE มีกล่อง PIN ว่าง" style="max-height:150px"><figcaption style="font-size:.66em">① Settings > BENTO IDE</figcaption></figure>
 <figure><img src="img/course/rt_step2_ide_pin_card_masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE ปิดเลข PIN ไว้" style="max-height:150px"><figcaption style="font-size:.66em">② การ์ดใน IDE</figcaption></figure>
 </div>
 <div class="duo">
@@ -712,27 +673,41 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 </div>
 <div>
 <ol class="steps">
-<li><span>บน reTerminal กด <b>Settings</b> แล้วเลือก <b>BENTO IDE</b> จะเห็นกล่อง PIN 6 ช่อง</span></li>
-<li><span>ดู PIN 6 หลักในการ์ด <b>Program your BENTO RPi</b> ของ IDE แล้วพิมพ์ลงกล่องบนจอ reTerminal (PIN หมดอายุใน 2 นาที)</span></li>
+<li><span>บน reTerminal กด <b>Settings</b> แล้วเลือก <b>BENTO IDE</b> จะเห็นกล่องใส่ PIN</span></li>
+<li><span>ดู PIN ในการ์ด <b>Program your BENTO RPi</b> ของ IDE แล้วพิมพ์ลงกล่องบนจอ reTerminal (PIN หมดอายุใน 2 นาที)</span></li>
 <li><span>จอ reTerminal ขึ้น <b>Enter your BENTO PIN</b> ให้เจ้าของบอร์ดพิมพ์ BENTO PIN ของตัวเอง (โค้ชบอก ไม่จดลงใบงาน) แล้วกด <b>OK</b></span></li>
 <li><span>ใน IDE เมื่อการ์ด <b>Is this your board?</b> ขึ้น กด <b>Yes</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> การ์ด <b>Is this your board?</b> ขึ้นหลังพิมพ์ PIN ครบ · กด <b>Yes</b> แล้ว TERMINAL ขึ้น <b>Upload Successful</b> · <b>ไม่มีบอร์ด:</b> ข้ามหน้านี้ ใช้ <b>▶ Run on Emulator</b></div>
+<div class="see"><b>ควรเห็น</b> การ์ด <b>Is this your board?</b> ขึ้นหลังพิมพ์ PIN ครบ กด <b>Yes</b> แล้ว TERMINAL ขึ้น <b>Upload Successful</b></div>
 <div class="warn">ไม่ถ่ายรูปหรือจดเลข PIN ไว้ในใบงานหรือสไลด์</div>
 </div>
 </div>
 
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> PIN หมดอายุก่อนพิมพ์เสร็จ กด <b>Program to Device</b> ใหม่เพื่อขอการ์ดใบใหม่ ไม่มีบอร์ด ข้ามหน้านี้ ใช้ <b>▶ Run on Emulator</b></div>
+
 ---
 
-<!-- _class: sec -->
+## งานรวม: แก้ 1 จุด แล้วทดสอบซ้ำ
 
-<div class="when">2:20 – 2:45 · งานรวม (ระดับ 5)</div>
-
-# งานรวม · แก้ 1 จุด แล้วทดสอบซ้ำ
-
-<div class="flow"><b>เห็นอะไร<br>ข้อเท็จจริง</b><i>→</i><b>แปลว่าอะไร<br>ตีความ</b><i>→</i><b>จะแก้อะไร<br>1 จุด</b><i>→</i><b>ทดสอบซ้ำ<br>จับเวลา</b></div>
-
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s13/s13-p27-gap.webp" alt="จอที่แก้ 1 จุดจากผลทดสอบ เลขขั้นกำกับจุดที่แก้และจุดที่กดรันใหม่" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
+</div>
+<div>
+<div class="flow" style="margin-top:0"><b>เห็นอะไร<br>ข้อเท็จจริง</b><i>→</i><b>แปลว่าอะไร<br>ตีความ</b><i>→</i><b>จะแก้อะไร<br>1 จุด</b><i>→</i><b>ทดสอบซ้ำ<br>จับเวลา</b></div>
+<ol class="steps" style="font-size:.74em">
+<li><span>เติมตาราง เห็นอะไร แปลว่าอะไร จะแก้อะไร ในสคริปต์ข้อ 6</span></li>
+<li><span>แก้ข้อแรก (จอ แอป หรือกฎ)</span></li>
+<li><span>รันใหม่ แล้วดูว่าค่ายังขึ้นในแผงข้อความ MQTT</span></li>
+<li><span>ให้ผู้ทดสอบทำงานเดิมอีกรอบ จับเวลา</span></li>
+</ol>
 <div class="boss" style="color:#37474f"><b>ผ่านเมื่อ</b> งานที่เคยไม่สำเร็จหรือช้า สำเร็จหรือเร็วขึ้นในรอบที่ 2 และชี้บรรทัดที่แก้ให้โค้ชดูได้ (นับเป็นของที่ฉันทำเอง 1 อย่าง)</div>
+<div class="hasb"><b>ถ้ามีบอร์ด</b> แก้ไฟล์บนบอร์ด กด <b>Program to Device</b> อีกครั้ง</div>
+</div>
+</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> รอบ 2 ยังช้าเท่าเดิม แปลว่าแก้ผิดจุด กลับไปดูคำพูดคำต่อคำในใบงาน แก้แอปแล้วไม่เห็นผล ให้โหลดหน้าแอปใหม่</div>
 
 ---
 
@@ -750,54 +725,94 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 </div>
 <div>
 <div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอที่ปุ่มรับทราบเตือนอยู่ใต้กล่องเตือน และมีคำกำกับข้างสี" style="max-height:250px"></div>
-<div class="credit">ตัวอย่างที่ทำไว้แล้ว: ปุ่ม <b>รับทราบเตือน</b> อยู่ใต้กล่องเตือน และมีคำกำกับทุกสี · ภาพจาก BENTO Emulator</div>
+<div class="credit">ตัวอย่างที่ทำไว้แล้ว: ปุ่ม <b>รับทราบเตือน</b> อยู่ใต้กล่องเตือน และมีคำกำกับทุกสี ภาพจาก BENTO Emulator</div>
 </div>
 </div>
 
-<div class="see"><b>ควรเห็น</b> งานที่เคยติด ทำได้ในรอบที่ 2 (ดูเวลาในใบงาน) · แก้ไฟล์บนบอร์ด กด <b>Program to Device</b> อีกครั้ง · <b>ไม่มีบอร์ด:</b> กด <b>▶ Run on Emulator</b> แทน</div>
+<div class="see"><b>ควรเห็น</b> งานที่เคยติด ทำได้ในรอบที่ 2 (ดูเวลาในใบงาน)</div>
 <div class="tip">สิ่งที่แก้จากผลทดสอบ นับเป็น <b>ของที่ฉันทำเอง</b> ได้ 1 อย่าง ถ้าชี้ในโค้ดและอธิบายได้</div>
 
 ---
 
-## ความสามารถเพิ่มเติม (ไม่บังคับ)
+## จอแย่ vs จอดี: หาปุ่มไม่เจอ กับจอที่แก้ 1 จุดแล้วจับเวลาซ้ำ
 
-<div class="shot"><img src="img/ex/aiot-s12-07-spangroup-event-log.webp" alt="แถบบันทึกเหตุการณ์บนจอ เวลาและเหตุ" style="max-height:300px"></div>
+<div class="duo">
+<figure><img src="img/steps/s13/s13-pvg-poor.webp" alt="จอ hmi-logistics-scene-basic บน Emulator รอบแรก วงจุดที่ผู้ทดสอบอ่านยากหรือหาไม่เจอ" style="max-height:230px"><figcaption><b>ก่อน</b> <code>hmi-logistics-scene-basic</code> รอบแรก ผู้ทดสอบหาปุ่มไม่เจอ วงคือจุดที่เขาลังเล</figcaption></figure>
+<figure><img src="img/steps/s13/s13-pvg-good.webp" alt="จอเดียวกันหลังแก้ 1 จุดจากผลทดสอบ วงจุดที่อ่านง่ายขึ้น" style="max-height:230px"><figcaption><b>หลัง</b> จอเดียวกันหลังแก้ 1 จุดจากผลทดสอบ ให้ผู้ทดสอบทำงานเดิมแล้วจับเวลาซ้ำ</figcaption></figure>
+</div>
+
+<div style="font-size:.72em;line-height:1.35;margin:.3em 0">
+<p><b>วัดเป็นเวลา</b> จดเวลาที่ผู้ทดสอบใช้กับงานเดิมทั้งสองรอบ ตัวเลขนี้มาจากการจับเวลาของเราเอง ไม่ใช่ความรู้สึกว่า "ดูดีขึ้น"</p>
+<p><b>สีเทา = ปกติ</b> ถ้าจุดที่แก้เป็นเรื่องสี ให้ค่าปกติเป็นสีเทา ใช้สีเฉพาะตอนผิดปกติ และมีคำกำกับข้างสีเสมอ</p>
+</div>
+
+<div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b><br>ลูกค้าจ่ายเพื่อ: เวลาทำงานที่สั้นลงต่อกะ ซึ่งเป็นตัวเลขที่เอาไปเสนอขายได้</div>
+
 <div class="credit">ภาพจาก BENTO Emulator</div>
-<div class="quest"><b class="lv">เพิ่มเติม</b> บันทึกเหตุการณ์บนจอ · <a href="https://ide.bentoedge.com/?example=aiot-s12-07-spangroup-event-log" target="_blank"><code>aiot-s12-07-spangroup-event-log</code></a> แถบเวลา + เหตุ ให้ผู้ใช้ย้อนดูได้ว่าอะไรเกิดก่อนหลัง</div>
 
 ---
 
-## ส่งค่า Eva แทนเซนเซอร์ 1 ตัว (ผสมจริง + จำลอง ขั้น C)
+## LVGL ขั้น 10: บันทึกเหตุการณ์บนจอ และกันแตะพลาดตอนมือเปียก
 
-<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> ค่าจริงจาก Eva ขึ้นแทนเซนเซอร์ 1 ตัวในระบบ ตัวอื่นยังจำลอง<br><b>ทำ:</b> ทำตามขั้น C ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> (ฟาร์มผัก ความชื้นดิน) ส่ง <code>{"soil": ค่า}</code> ไปหัวข้อ <code>farm/field/soil1</code> แล้วกด <b>ใช้ค่าจากบอร์ด</b> ที่แถว <b>ความชื้นดิน</b> กับดัก: คีย์ต้องเป็น <code>soil</code> ไม่ใช่ <code>moisture</code> ถ้าผิดอุปกรณ์ค้าง <b>รอบอร์ด</b><br><b>ควรเห็น:</b> ตัวนับขึ้น <code>จำลอง 3 · รอบอร์ด 0 · รับจากบอร์ดแล้ว 1</code> และเกจขึ้น <b>จริง</b> (ภาพถ่ายส่งโค้ช) สายอื่นเลือกเซนเซอร์ที่จดไว้ในคาบ 3 และถามโค้ชหาคีย์ของระบบ<br><b>ไม่มีบอร์ด:</b> ขั้นนี้ต้องใช้ Eva Kit จริง ให้อ่านขั้น C ในหน้า HYBRID แล้วดูภาพผลของจริงด้านล่าง</div>
+<div class="cols">
+<div class="c55">
+<div class="fig">
+<svg viewBox="0 0 620 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" role="img" aria-label="ซ้าย บันทึกเหตุการณ์ 5 บรรทัดล่าสุด เวลาตัวเล็กสีจาง คำบอกระดับมีเส้นใต้ ขวา น้ำบนแผ่นสัมผัสถูกอ่านเป็นนิ้วแตะค้าง ตัวนับรอบเต็ม จอขึ้นแตะค้างผิดปกติ เช็ดแผ่นสัมผัส">
+<text x="155" y="20" font-size="15" font-weight="700" fill="#37474f" text-anchor="middle">บันทึกเหตุการณ์ 5 บรรทัดล่าสุด</text>
+<rect x="10" y="32" width="290" height="180" rx="10" fill="#171b22"/>
+<g font-size="13">
+<text x="22" y="62" fill="#9aa3af">9 s</text><text x="60" y="62" fill="#9aa3af">ปกติ</text><text x="140" y="62" fill="#e8eaed">ต่อ broker ได้</text>
+<text x="22" y="96" fill="#9aa3af">15 s</text><text x="60" y="96" fill="#f5a623">เฝ้าระวัง</text><text x="140" y="96" fill="#e8eaed">อุณหภูมิ 62 องศา</text>
+<text x="22" y="130" fill="#9aa3af">21 s</text><text x="60" y="130" fill="#e5484d">ผิดปกติ</text><text x="140" y="130" fill="#e8eaed">อุณหภูมิ 81 องศา</text>
+<text x="22" y="164" fill="#9aa3af">27 s</text><text x="60" y="164" fill="#f5a623">เฝ้าระวัง</text><text x="140" y="164" fill="#e8eaed">อุณหภูมิ 64 องศา</text>
+</g>
+<g stroke-width="2"><path d="M60 100 H118" stroke="#f5a623"/><path d="M60 134 H110" stroke="#e5484d"/><path d="M60 168 H118" stroke="#f5a623"/></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.3;0.35;1" dur="5s" repeatCount="indefinite"/><text x="22" y="198" font-size="13" fill="#9aa3af">33 s</text><text x="60" y="198" font-size="13" fill="#9aa3af">ปกติ</text><text x="140" y="198" font-size="13" fill="#e8eaed">กลับเข้าพิสัย</text></g>
+<text x="155" y="238" font-size="13" fill="#546e7a" text-anchor="middle">เวลาตัวเล็กสีจาง คำบอกระดับมีเส้นใต้</text>
+<text x="155" y="258" font-size="13" fill="#546e7a" text-anchor="middle">ผู้ทดสอบย้อนดูได้ว่าอะไรเกิดก่อนหลัง</text>
+<text x="470" y="20" font-size="15" font-weight="700" fill="#37474f" text-anchor="middle">มือเปียกบนแผ่นสัมผัส</text>
+<rect x="335" y="40" width="100" height="62" rx="10" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/><text x="385" y="95" font-size="12" fill="#37474f" text-anchor="middle">CAP1</text>
+<path d="M385 50 C375 64 372 72 385 78 C398 72 395 64 385 50 Z" fill="#4fc3f7"/>
+<path d="M440 71 H470" stroke="#90a4ae" stroke-width="3"/><path d="M468 64 l10 7 l-10 7z" fill="#90a4ae"/>
+<rect x="482" y="40" width="128" height="62" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="2"/><text x="546" y="66" font-size="13" fill="#37474f" text-anchor="middle">เครื่องอ่านว่า</text><text x="546" y="88" font-size="13" font-weight="700" fill="#37474f" text-anchor="middle">นิ้วแตะค้าง</text>
+<text x="335" y="132" font-size="13" fill="#37474f">แตะค้างมาแล้วกี่รอบ</text>
+<rect x="335" y="142" width="275" height="24" rx="6" fill="#eceff1"/><rect x="335" y="142" width="275" height="24" rx="6" fill="#90a4ae"/><text x="604" y="184" font-size="13" fill="#37474f" text-anchor="end">40 / 40</text>
+<g><animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/><rect x="335" y="196" width="275" height="56" rx="10" fill="#ffebee" stroke="#e5484d" stroke-width="3"/><text x="472" y="220" font-size="14" font-weight="700" fill="#c62828" text-anchor="middle">แตะค้างผิดปกติ</text><text x="472" y="242" font-size="14" font-weight="700" fill="#c62828" text-anchor="middle">เช็ดแผ่นสัมผัส</text></g>
+<text x="472" y="274" font-size="13" fill="#546e7a" text-anchor="middle">ไฟ LED ติดด้วย บอกด้วยคำ ไม่ใช่สีอย่างเดียว</text>
+<text x="310" y="318" font-size="12" fill="#78909c" text-anchor="middle">ภาพวาดแนวคิด ค่าจริงดูในหัวไฟล์ตัวอย่าง</text>
+</svg>
+</div>
+</div>
+<div>
+<div class="shot"><img src="img/ex/aiot-s12-07-spangroup-event-log.webp" alt="จอบันทึกเหตุการณ์บนจอ บรรทัดแรก 3 s ปกติ เริ่มทำงาน รอบส่ง 5 วินาที" style="max-height:165px"></div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s12-07-spangroup-event-log" target="_blank">aiot-s12-07-spangroup-event-log</a> ตอนบรรทัดแรกขึ้น</div>
+<ol class="steps" style="font-size:.66em;list-style:decimal;padding-left:1.3em">
+<li>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-07-spangroup-event-log" target="_blank"><code>aiot-s12-07-spangroup-event-log</code></a> กด <b>Open in Python</b> แล้ว <b>▶ Run on Emulator</b></li>
+<li><b>ทาย</b> หรี่ตามองจอ บรรทัดไหนจะยังโดดออกมา แล้วรอราว 1 นาทีให้บรรทัดเพิ่ม</li>
+<li><b>อ่าน</b> <code>log.pen(...)</code> มีผลกับท่อนที่เติมหลังจากนั้น ไม่ใช่ท่อนเดิม</li>
+<li><b>แก้ 1 จุด</b> เอา <code>decor</code> ออกจาก <code>add_span</code> ท่อนที่สอง รันใหม่ ดูว่าเหลือแค่สีบอกระดับ</li>
+</ol>
+</div>
+</div>
 
-<div class="shot"><img src="img/course/hybrid-real-value.webp" alt="เลข 1 แถวบอร์ด farm-soil1 เลข 2 ตัวนับ จำลอง 3 รอบอร์ด 0 รับจากบอร์ดแล้ว 1 เลข 3 เกจความชื้นดิน S-1 ขึ้นป้ายจริง เลข 4 แถวของบอร์ดในแผงข้อความ MQTT" style="max-height:230px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.0 ระบบฟาร์มผัก (ชื่อบอร์ดตัวอย่างในภาพ) · ① แถวบอร์ด ② ตัวนับ ③ เกจ ขึ้น <b>จริง</b> ④ แถวใน MQTT ที่มาเป็น <b>บอร์ด</b></div>
-
-<div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
+<div class="no" style="font-size:.64em">สองตัวอย่างนี้ใช้คำสั่ง <code>ui</code> ที่เรามี (SpanGroup ป้าย แถบ และเสียง) ส่วน style, flex/grid, <code>lv_timer</code> และการเลือกฟอนต์ของ LVGL ตัวเต็ม <code>ui</code> ไม่มี ดูเป็นแนวคิดจากแผนภาพ ฝั่งมือเปียกลองเองได้ในหน้า "ความสามารถเพิ่มเติม (ไม่บังคับ) และลองต่อเอง"</div>
 
 ---
 
-## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
+## ความสามารถเพิ่มเติม (ไม่บังคับ) และลองต่อเอง
 
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่า MVP ใช้ broker ของ Scene<br><b>ทำ:</b> Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน<br><b>ผ่านเมื่อ:</b> บอกได้ว่า MVP ต่อ broker ของ Scene</div>
-
-<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ใช้ได้กับ Eva Kit · reTerminal โมดูล MQTT ใช้พอร์ต <code>1884</code> (ไม่เข้ารหัส) โค้ชบอกค่าที่ใช้ · Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ใช้ได้ทั้งสองพอร์ต ส่วน MQTT Explorer ให้ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
-
----
-
-## ใส่ยืนยัน N รอบใน on_&lt;id&gt;() แล้วดูว่าภารกิจของสายเรายังทันเวลา
-
-<div class="cols"><div>
-
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ใส่การยืนยัน N รอบลงใน <code>on_&lt;id&gt;()</code> แล้วดูว่ายังทันเวลา<br><b>ทำ:</b> ① จดเวลาจากข้อ <b>ภายใน … วินาที</b> ② นับรอบที่เงื่อนไขจริงติดกัน คืน <code>True</code> เมื่อครบ N ③ รันบน Emulator ที่ต่อ Scene แล้วกด <b>เริ่ม</b> ของภารกิจ ④ เพิ่ม N หาค่ามากสุดที่ยังผ่าน<br><b>ควรเห็น:</b> การ์ดภารกิจขึ้นผลอย่างใดอย่างหนึ่ง ผ่าน / ไม่ผ่าน / ยังตัดสินไม่ได้ ผลของสายเราโค้ชเฉลยบนจอ · <b>ไม่มีบอร์ด:</b> ขั้นนี้ใช้ Emulator อยู่แล้ว<br><b>ผ่านเมื่อ:</b> บอกได้ว่า N เท่าไรเริ่มไม่ทัน เพราะอะไร</div>
-
-<div class="tip">กด <b>เริ่ม</b> แล้วภารกิจไม่นับ: สลับสวิตช์ <b>Cycle req</b> ในแผงรีจิสเตอร์ PLC ใหม่หนึ่งครั้ง<br>สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
-
-</div><div class="c40">
-<div class="shot"><img src="img/course/myscene-s13-confirm.webp" alt="เลข 1 on_curtain_stop ที่แก้ให้นับ lc_n แล้วคืน True เมื่อเห็นม่านถูกบัง 2 รอบติด เลข 2 การ์ดภารกิจม่านแสงถูกบัง light_curtain_trip ข้อ ภายใน 3 วินาที" style="max-height:380px"></div>
-<div class="credit">ภาพตัวอย่างจากสายเครื่องจักร ภาพจาก BENTO Scene 0.6.9 ① N = 2 ② การ์ดภารกิจของตัวอย่างนี้ · ผลของสายเรา โค้ชเฉลยบนจอ</div>
-</div></div>
+<div class="cols">
+<div>
+<div class="quest"><b class="lv">เพิ่มเติม 1</b> <b>ใส่ยืนยัน N รอบใน <code>on_&lt;id&gt;()</code></b> แล้วดูว่าภารกิจของสายยังทันเวลา ① จดเวลาจากข้อ <b>ภายใน … วินาที</b> ② นับรอบที่เงื่อนไขจริงติดกัน คืน <code>True</code> เมื่อครบ N ③ รันบน Emulator ที่ต่อ Scene แล้วกด <b>เริ่ม</b> ④ เพิ่ม N หาค่ามากสุดที่ยังผ่าน<br><b>ผ่านเมื่อ:</b> บอกได้ว่า N เท่าไรเริ่มไม่ทัน เพราะอะไร ผลของสายเรา โค้ชเฉลยบนจอ</div>
+<div class="shot"><img src="img/course/myscene-s13-confirm.webp" alt="เลข 1 on_curtain_stop ที่แก้ให้นับ lc_n แล้วคืน True เมื่อเห็นม่านถูกบัง 2 รอบติด เลข 2 การ์ดภารกิจม่านแสงถูกบัง light_curtain_trip ข้อ ภายใน 3 วินาที" style="max-height:175px"></div>
+<div class="credit">ภาพตัวอย่างจากสายเครื่องจักร BENTO Scene 0.6.9 ① N = 2 ② การ์ดภารกิจ กด <b>เริ่ม</b> แล้วไม่นับ: สลับสวิตช์ <b>Cycle req</b> ในแผงรีจิสเตอร์ PLC ใหม่หนึ่งครั้ง ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+</div>
+<div>
+<div class="quest"><b class="lv">เพิ่มเติม 2</b> <b>ผสมจริง + จำลอง ขั้น C</b> (ต้องมี Eva Kit) ส่ง <code>{"soil": ค่า}</code> ไปหัวข้อ <code>farm/field/soil1</code> แล้วกด <b>ใช้ค่าจากบอร์ด</b> ที่แถว <b>ความชื้นดิน</b> ควรเห็นตัวนับ <b>รับจากบอร์ดแล้ว 1</b> และเกจขึ้น <b>จริง</b> ขั้นเต็มในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> MVP ใช้ broker ของ Scene ที่จับคู่ตามเดิม ไม่ต้องพิมพ์ <code>broker.bentoedge.com</code> ถ้าจะใช้ ทางหลักคือ TLS พอร์ต <code>8886</code> reTerminal ใช้พอร์ต <code>1884</code> (ไม่เข้ารหัส) <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+<div class="quest" style="background:#f1f8e9;border-color:#7cb342"><b class="lv" style="background:#558b2f">ลองต่อเอง</b> เมนูสัมผัสสองปุ่มกับมือเปียก <a href="https://ide.bentoedge.com/?example=aiot-s05-02-capsense-menu-wet-hand" target="_blank"><code>aiot-s05-02-capsense-menu-wet-hand</code></a> แตะ CAP1 กับ CAP2 ที่แผง <b>HW</b> ของ Emulator เลื่อนเมนู แล้วอ่านหัวไฟล์ว่าทำไมน้ำบนแผ่นสัมผัสทำให้เครื่องคิดว่ามีนิ้วแตะค้าง ใช้จริง: แผงตู้กดน้ำหรือเครื่องล้างจานที่ต้องเช็ดได้ทั้งแผง</div>
+</div>
+</div>
 
 ---
 
@@ -809,7 +824,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 | อาการ | ลองทำ |
 |---|---|
 | Scene ไม่เห็นข้อความจาก Eva | เทียบ `BROKER` `BROKER_PORT` `PREFIX` กับ 5 บรรทัดในแผงต่อบอร์ด (พอร์ตดูจากแผงต่อบอร์ด) |
-| ต่อติดแล้วหลุดสลับกับเพื่อน | client id ซ้ำ · บอร์ดที่จับคู่แล้วต่อด้วย `client_id=None` ใช้ชื่อที่จับคู่ (กติกาข้อ 4 คาบ 11) |
+| ต่อติดแล้วหลุดสลับกับเพื่อน | client id ซ้ำ บอร์ดที่จับคู่แล้วต่อด้วย `client_id=None` ใช้ชื่อที่จับคู่ (กติกาข้อ 4 คาบ 11) |
 | จอขึ้น SIM เหลือง | `BROKER` ว่างหรือต่อไม่ได้ ยังทดสอบกับผู้ใช้ได้ |
 | ผู้ทดสอบทำงาน 1 ไม่ได้เลย | จดไว้ นี่คือสิ่งที่ต้องแก้ข้อแรก |
 | ไม่มีคนหน้างานจริง | วันนี้เพื่อนต่างสาย ระหว่างสัปดาห์โทรวิดีโอ |
@@ -818,33 +833,16 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="บอกลาให้ถูกวิธีแล้วกลับมาใหม่ ชื่อว่างทันทีหลังบอกลา" style="max-height:260px"></div>
-<div class="credit">client id ซ้ำ: ดู <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> · ภาพจาก BENTO Emulator</div>
+<div class="credit">client id ซ้ำ: ดู <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> ภาพจาก BENTO Emulator</div>
 </div>
 </div>
-
----
-
-## Design Thinking สัปดาห์นี้: Test
-
-<div class="dt">
-
-**ใบงาน:** `design-thinking/dt-5-test_th.md` · **สคริปต์:** `project/USER_TEST_SCRIPT_th.md`
-
-1. ผู้ทดสอบ (บทบาท ไม่ใส่ชื่อ)
-2. งาน 3 งาน: สำเร็จไหม · เวลา · เขาพูดอะไร
-3. สิ่งที่เห็น: ลังเล · ชอบ · ไม่ได้ใช้เลย
-4. สิ่งที่จะแก้ก่อน Demo Day เรียงตามความสำคัญ
-
-</div>
-
-ระหว่างสัปดาห์: ทดสอบกับ **คนหน้างานจริง** อีก 1 คน ถ้าทำได้
 
 ---
 
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 13: คลิปลงมือ
 
-<div class="clip"><b>โจทย์</b> MVP ครบ 4 ชิ้นกับผู้ใช้คนแรก: ผู้ทดสอบทำอะไรไม่ได้หรือพูดอะไร 1 อย่าง คุณแยกสิ่งที่เห็นออกจากสิ่งที่ตีความอย่างไร แก้จุดไหน และทดสอบซ้ำแล้วเป็นอย่างไร ทำคลิป ยาวไม่เกิน 2:00 นาที · แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) ส่งที่ space.bentoedge.com ส่งก่อนคาบ 14</div>
+<div class="clip"><b>โจทย์</b> MVP ครบ 4 ชิ้นกับผู้ใช้คนแรก: ผู้ทดสอบทำอะไรไม่ได้หรือพูดอะไร 1 อย่าง คุณแยกสิ่งที่เห็นออกจากสิ่งที่ตีความอย่างไร แก้จุดไหน และทดสอบซ้ำแล้วเป็นอย่างไร ทำคลิป ยาวไม่เกิน 2:00 นาที แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) ส่งที่ space.bentoedge.com ส่งก่อนคาบ 14</div>
 
 <div class="cols">
 <div>
@@ -869,67 +867,57 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 
 <!-- clip:end -->
 
-<!-- video:1hHMwLxN6EM -->
-## การบ้าน ดูวิดีโอ: Michael Seibel - How to Plan an MVP
+## การบ้าน: ดูวิดีโอ 3 เรื่อง แล้วตอบเรื่องละ 1 ข้อ
 
+<div class="hw3">
+<!-- video:1hHMwLxN6EM -->
 <div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/1hHMwLxN6EM" title="Michael Seibel - How to Plan an MVP" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<iframe width="208" height="117" src="https://www.youtube.com/embed/1hHMwLxN6EM" title="Michael Seibel - How to Plan an MVP" loading="lazy" frameborder="0" allowfullscreen></iframe>
 <div>
-<p><b>Michael Seibel - How to Plan an MVP</b><br>ช่อง Y Combinator · ราว 14 นาที<br><a href="https://www.youtube.com/watch?v=1hHMwLxN6EM" target="_blank" rel="noopener">youtube.com/watch?v=1hHMwLxN6EM</a></p>
-<p><b>ดูอะไร:</b> ฟังว่า MVP คือของเล็กที่สุดที่ปล่อยให้คนลองได้เร็ว แล้วเรียนรู้จากเขา</p>
+<p><b>Michael Seibel - How to Plan an MVP</b> ช่อง Y Combinator ราว 14 นาที <a href="https://www.youtube.com/watch?v=1hHMwLxN6EM" target="_blank" rel="noopener">youtube.com/watch?v=1hHMwLxN6EM</a></p>
 <p><b>ดูแล้วตอบ:</b> ระดับ 1 ของเราตัดอะไรออกได้อีก โดยยังพิสูจน์ได้ว่าค่าผ่านครบ 4 ชิ้น</p>
 </div>
 </div>
-
----
-
 <!-- /video:1hHMwLxN6EM -->
-
 <!-- video:LKaCtvvhbcg -->
-## การบ้าน ดูวิดีโอ: Usability Test Facilitation: 6 Mistakes to Avoid
-
 <div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/LKaCtvvhbcg" title="Usability Test Facilitation: 6 Mistakes to Avoid" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<iframe width="208" height="117" src="https://www.youtube.com/embed/LKaCtvvhbcg" title="Usability Test Facilitation: 6 Mistakes to Avoid" loading="lazy" frameborder="0" allowfullscreen></iframe>
 <div>
-<p><b>Usability Test Facilitation: 6 Mistakes to Avoid</b><br>ช่อง NNgroup · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=LKaCtvvhbcg" target="_blank" rel="noopener">youtube.com/watch?v=LKaCtvvhbcg</a></p>
-<p><b>ดูอะไร:</b> สังเกตข้อผิดพลาดของผู้ทดสอบ เช่น บอกใบ้ หรือรีบอธิบายแทนผู้ใช้</p>
+<p><b>Usability Test Facilitation: 6 Mistakes to Avoid</b> ช่อง NNgroup ราว 6 นาที <a href="https://www.youtube.com/watch?v=LKaCtvvhbcg" target="_blank" rel="noopener">youtube.com/watch?v=LKaCtvvhbcg</a></p>
 <p><b>ดูแล้วตอบ:</b> ตอนผู้ใช้ติด เราควรพูดอะไร และไม่ควรพูดอะไร</p>
 </div>
 </div>
-
----
-
 <!-- /video:LKaCtvvhbcg -->
-
 <!-- video:n8MnoJyl3W4 -->
-## การบ้าน ดูวิดีโอ: Usability Testing 101
-
 <div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/n8MnoJyl3W4" title="Usability Testing 101" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<iframe width="208" height="117" src="https://www.youtube.com/embed/n8MnoJyl3W4" title="Usability Testing 101" loading="lazy" frameborder="0" allowfullscreen></iframe>
 <div>
-<p><b>Usability Testing 101</b><br>ช่อง NNgroup · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=n8MnoJyl3W4" target="_blank" rel="noopener">youtube.com/watch?v=n8MnoJyl3W4</a></p>
-<p><b>ดูอะไร:</b> ดูว่าการทดสอบคือให้ผู้ใช้ทำงานจริง แล้วเราเฝ้าดูโดยไม่ช่วย</p>
+<p><b>Usability Testing 101</b> ช่อง NNgroup ราว 2 นาที <a href="https://www.youtube.com/watch?v=n8MnoJyl3W4" target="_blank" rel="noopener">youtube.com/watch?v=n8MnoJyl3W4</a></p>
 <p><b>ดูแล้วตอบ:</b> งานที่เราจะให้ผู้ใช้ลองทำกับ MVP ของเรา 1 งาน คืออะไร และเราจะดูอะไรระหว่างเขาทำ</p>
 </div>
 </div>
+<!-- /video:n8MnoJyl3W4 -->
+</div>
+
+<div class="dt" style="font-size:.66em"><b>Design Thinking สัปดาห์นี้: Test</b> ใบงาน <code>design-thinking/dt-5-test_th.md</code> สคริปต์ <code>project/USER_TEST_SCRIPT_th.md</code> จด ① ผู้ทดสอบ (บทบาท ไม่ใส่ชื่อ) ② งาน 3 งาน สำเร็จไหม เวลา เขาพูดอะไร ③ สิ่งที่เห็น ลังเล ชอบ ไม่ได้ใช้เลย ④ สิ่งที่จะแก้ก่อน Demo Day เรียงตามความสำคัญ ระหว่างสัปดาห์ทดสอบกับ <b>คนหน้างานจริง</b> อีก 1 คน ถ้าทำได้</div>
 
 ---
 
-<!-- /video:n8MnoJyl3W4 -->
-
 <!-- _class: sec -->
 
-<div class="when">2:45 – 3:00 · สรุปท้ายคาบ</div>
+<div class="when">2:45 – 3:00 สรุปท้ายคาบ</div>
 
 # สรุปท้ายคาบ
 
-<div class="budget"><span>กิจกรรมที่ผ่าน <b>0–5</b></span><span>ความมั่นใจ <b>1–5</b></span><span>ผู้ใช้สอนอะไรเรา <b>1 ประโยค</b></span><span>คาบหน้าจะทำให้อะไร <b>เสถียรขึ้น</b></span></div>
+<div class="budget"><span>กิจกรรมที่ผ่าน <b>0–5</b></span><span>ความมั่นใจ <b>1–5</b></span><span>ผู้ใช้สอนอะไรเรา <b>1 ประโยค</b></span></div>
+
+<div class="lead">สถานะงาน 3 บรรทัด: <b>ทำแล้ว</b> 1 บรรทัด <b>ติดอยู่</b> 1 บรรทัด <b>ต่อไป</b> 1 บรรทัด (คาบหน้าจะทำให้อะไรเสถียรขึ้น)</div>
 
 <ul class="anim-in" style="font-size:.9em">
 <li>MVP ระดับ 1 คือ <b>ค่าเดียวกันครบ 4 ชิ้น</b> และคำสั่งกลับ 1 คำสั่ง</li>
 <li>ไม่ขึ้น: <b>ไล่จากต้นทาง</b> แก้จุดพังแรก</li>
 <li>ยืนยัน N รอบ: <b>ช้าลง N × รอบอ่านค่า</b> ตอบเป็นตัวเลข</li>
-<li>ผู้ใช้กดผิด <b>แก้ที่จอของเรา</b></li>
+<li>ผู้ใช้กดผิด <b>แก้ที่จอของเรา</b> แล้วจับเวลาซ้ำ</li>
 </ul>
 
-<div class="chal">คาบหน้า: ให้ MVP กลับมาทำงานเองหลังล่ม และซ้อมสาธิต · เตรียม MVP ระดับ 1 รันได้ · Eva Kit ตั้งค่า TLS ของคาบ 5 แล้ว · ชื่ออุปกรณ์ไม่ซ้ำใคร</div>
+<div class="chal">คาบหน้า: ให้ MVP กลับมาทำงานเองหลังล่ม และซ้อมสาธิต เตรียม MVP ระดับ 1 รันได้ Eva Kit ตั้งค่า TLS ของคาบ 5 แล้ว ชื่ออุปกรณ์ไม่ซ้ำใคร</div>
