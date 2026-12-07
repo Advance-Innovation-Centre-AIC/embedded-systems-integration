@@ -1008,7 +1008,7 @@ time.sleep_ms(LOOP_MS)
 
 ## กิจกรรม 4 (ต่อ) ภารกิจ My Room: เปิดตัวอย่างที่ผูกกับภารกิจ แล้วอ่านผลที่การ์ดใน Scene
 
-<style scoped>table{font-size:.6em} .steps{font-size:.64em}</style>
+<style scoped>table{font-size:.6em}</style>
 
 <div class="play">
 <div>
@@ -1026,15 +1026,25 @@ time.sleep_ms(LOOP_MS)
 <div class="tip">ทำทีละภารกิจ ไม่ต้องแก้ข้อความในไฟล์ · ถ้าบอร์ดไม่พร้อมก็ทำได้ครบ เพราะทางนี้รันบน Emulator</div>
 </div>
 <div>
-<ol class="steps">
-<li><span>ใน Scene My Room กด <b>Pair BENTO IDE</b> (ถ้ายังไม่แชร์ในเครือข่าย ทำ <b>Let boards and the Emulator connect</b> ก่อน) กด <b>Copy</b> ที่แถว <b>the IDE on this computer</b><br>ใน IDE กดปุ่ม <b>BENTO Scene</b> บนแถบเครื่องมือ วางที่ช่อง <b>QR text</b> แล้วกด <b>Pair</b><br><b>ควรเห็น</b> IDE บอกว่าจับคู่กับ Scene แล้ว</span></li>
-<li><span>กดลิงก์ตัวอย่างจากตาราง (เปิดใน Chrome หรือ Edge) กด <b>Open in Python</b> (ถ้าถาม Replace the code? กดปุ่มที่ขึ้นต้นด้วย Open)<br><b>ควรเห็น</b> โค้ดขึ้นในแท็บ <b>Python</b></span></li>
-<li><span>กด <b>Run on Emulator</b> โดยไม่แก้ข้อความในไฟล์ (ถ้า Chrome ถามเครือข่ายภายใน กด <b>Allow</b>)<br><b>ควรเห็น</b> โปรแกรมรันอยู่ ไม่ขึ้น Traceback</span></li>
-<li><span>ใน Scene แท็บ <b>Missions</b> กด <b>Start</b> ของภารกิจนั้น<br><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>Pass</b></span></li>
-</ol>
+<div class="tip"><b>ขั้นตอนทีละข้อ</b> อยู่หน้าถัดไป ทำตามหนังสือตอน E03 (ห้องของฉัน) แล้วดูภารกิจในแท็บภารกิจ · ถ้ากดเริ่มภารกิจโดยไม่ได้รันตัวอย่าง การ์ดจะขึ้น <b>Fail</b> เพราะไม่มีบอร์ดรายงาน</div>
 <div class="see"><b>ผ่านเมื่อ</b> รันตัวอย่างที่ผูกกับภารกิจจาก Explorer แล้วการ์ดของภารกิจนั้นขึ้นผ่าน</div>
 </div>
 </div>
+
+---
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: ทำตามขั้นตอน
+
+<style scoped>.steps{font-size:.74em;columns:2;column-gap:28px}.steps li{break-inside:avoid}</style>
+
+<ol class="steps">
+<li><span>ใน BENTO Scene กด <b>เปลี่ยนระบบ</b> แล้วเลือก <b>ห้องของฉัน</b> (My Room)<br><b>ควรเห็น</b> ชื่อระบบที่แถบบนเป็น ห้องของฉัน และการ์ดห้องนอนบอกอุณหภูมิ</span></li>
+<li><span>เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน ให้แผงข้อความ MQTT และแผงเหตุขัดข้องขึ้น ปล่อยความเร็วไว้ที่ ×10<br><b>ควรเห็น</b> <code>myroom/room</code> มาในแผงข้อความ MQTT ราวทุก 1 วินาที</span></li>
+<li><span>ถ้ายังไม่ได้แชร์ Scene ในเครือข่าย ทำ <b>ให้บอร์ดและ Emulator ต่อเข้ามาได้</b> ก่อน แล้วกด <b>จับคู่ BENTO IDE</b> กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b><br>ใน BENTO IDE กดปุ่ม <b>BENTO Scene</b> บนแถบเครื่องมือ วางในช่อง <b>QR text</b> แล้วกด <b>Pair</b><br><b>ควรเห็น</b> หน้าต่าง Connect to Scene มีช่อง QR text ที่อยู่ Scene และรหัส 9 ตัว</span></li>
+<li><span>เปิด Chrome หรือ Edge ไปที่ลิงก์ตัวอย่างในตาราง (หน้าก่อน) กด <b>Open in Python</b> ถ้าขึ้นหน้าต่างเลือกบอร์ด เลือกการ์ดบอร์ดของคุณ (ไม่มีบอร์ดเลือก TESAIoT Dev Kit) ถ้า IDE ถามว่าแทนที่โค้ดในตัวแก้ไข กดปุ่มที่ขึ้นต้นด้วย <b>เปิด</b><br><b>ควรเห็น</b> โค้ดอยู่ในแท็บ <b>Python</b> บรรทัดแรกคือ <code>SCENE_IP = ""</code></span></li>
+<li><span>กด <b>▶ Run on Emulator</b> โดยไม่แก้โค้ด ถ้า Chrome ถามเรื่องอุปกรณ์ในเครือข่ายท้องถิ่น กด <b>Allow</b><br><b>ควรเห็น</b> TERMINAL ขึ้น <code>[emulator] connected to the real broker</code> และ Emulator ขึ้นในรายการบอร์ดของ Scene</span></li>
+<li><span>ใน Scene เปิดแท็บ <b>ภารกิจ</b> (Missions) ของแผงเหตุขัดข้อง กดเริ่ม (<b>Start</b>) ภารกิจที่ตรงกับตัวอย่าง<br><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>Pass</b></span></li>
+</ol>
+<div class="see"><b>ถ้าไม่ขึ้น</b> TERMINAL ขึ้น <code>refused</code> แปลว่า IDE ยังไม่ได้จับคู่กับระบบที่เปิดอยู่ ให้จับคู่ใหม่ที่ขั้น 3 · ถ้าสลับระบบใน Scene ก็ต้องจับคู่ใหม่</div>
 
 ---
 
