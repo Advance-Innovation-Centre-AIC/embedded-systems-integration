@@ -312,63 +312,13 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ---
 
-## BENTO IDE คือโต๊ะช่างสามโซน: เขียน ลอง และติดตั้ง
-
-<div class="fig">
-<svg viewBox="0 0 1100 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="โค้ดชุดเดียวไปลองใน Emulator ด้วย Ctrl+Enter และไปบอร์ดจริงด้วย Program to Device">
-<defs><g id="s01-doc"><rect x="-16" y="-20" width="32" height="40" rx="4" fill="#fff" stroke="#124e78" stroke-width="3"/><path d="M-9 -8 h18 M-9 0 h18 M-9 8 h12" stroke="#124e78" stroke-width="3"/></g></defs>
-<rect x="20" y="20" width="310" height="230" rx="16" fill="#f3f6fb" stroke="#124e78" stroke-width="3"/>
-<text x="175" y="52" font-size="22" font-weight="700" fill="#124e78" text-anchor="middle">1 เขียน</text>
-<rect x="45" y="70" width="260" height="150" rx="8" fill="#0d1117"/>
-<path d="M62 92 h90 M62 112 h150 M78 132 h120 M78 152 h80 M62 172 h130 M62 192 h60" stroke="#7ee787" stroke-width="7" stroke-linecap="round"/>
-<path d="M170 92 h60 M240 132 h40" stroke="#ff7b72" stroke-width="7" stroke-linecap="round"/>
-<rect x="420" y="20" width="290" height="230" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="3"/>
-<text x="565" y="52" font-size="22" font-weight="700" fill="#4527a0" text-anchor="middle">2 ลอง · Emulator</text>
-<rect x="445" y="70" width="240" height="150" rx="10" fill="#1b2430"/>
-<circle cx="565" cy="145" r="24" fill="#455a64"/>
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;0;1;0;1;0;0" keyTimes="0;0.27;0.30;0.33;0.36;0.39;0.42;0.45;1"/><circle cx="565" cy="145" r="24" fill="#e53935"/></g>
-<text x="565" y="240" font-size="15" fill="#37474f" text-anchor="middle">บอร์ดจำลองบนจอ</text>
-<rect x="790" y="20" width="290" height="230" rx="16" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
-<text x="935" y="52" font-size="22" font-weight="700" fill="#1b5e20" text-anchor="middle">3 ติดตั้ง · บอร์ดจริง</text>
-<rect x="815" y="72" width="240" height="146" rx="10" fill="#1e5631"/>
-<rect x="835" y="90" width="140" height="84" rx="4" fill="#0d1117"/>
-<circle cx="1020" cy="110" r="14" fill="#455a64"/>
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;0;1;0;1;0;0" keyTimes="0;0.82;0.85;0.88;0.91;0.94;0.97;0.99;1"/><circle cx="1020" cy="110" r="14" fill="#42a5f5"/></g>
-<text x="935" y="240" font-size="15" fill="#37474f" text-anchor="middle">Eva Kit ผ่านสาย USB</text>
-<g fill="none" stroke="#90a4ae" stroke-width="3" stroke-dasharray="7 6"><path d="M330 145 H420"/><path d="M175 250 V292 H935 V250"/></g>
-<text x="375" y="128" font-size="14" font-weight="700" fill="#4527a0" text-anchor="middle">Ctrl+Enter</text>
-<text x="555" y="318" font-size="17" font-weight="700" fill="#1b5e20" text-anchor="middle">Program to Device</text>
-<g opacity="0"><use href="#s01-doc"/><animateMotion dur="8s" repeatCount="indefinite" path="M300 145 H440" keyPoints="0;0;1;1" keyTimes="0;0.05;0.25;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.04;0.05;0.25;0.27;1"/></g>
-<g opacity="0"><use href="#s01-doc"/><animateMotion dur="8s" repeatCount="indefinite" path="M175 250 V292 H935 V235" keyPoints="0;0;1;1" keyTimes="0;0.52;0.80;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.51;0.52;0.80;0.82;1"/></g>
-</svg>
-</div>
+## ทวนจากคาบ 1: โต๊ะช่างสามโซน ใช้ตัวเดิมวันนี้
 
 <div class="shot"><img src="img/guide/ide_own_ed30_ide_toolbar_th.webp" alt="แถบเครื่องมือของ BENTO IDE ปุ่ม Program to Device Examples และ BENTO Emulator"></div>
 
-โค้ดชุดเดียวกันทั้งสามโซน สิ่งที่รันใน Emulator คือสิ่งที่จะลงบอร์ด แต่จะลงบอร์ดเมื่อกด Program to Device เท่านั้น
+คาบ 1 เราเขียน ลอง และติดตั้งด้วยโต๊ะช่างนี้แล้ว (เขียนโค้ด → Run on Emulator → Program to Device) วันนี้ใช้ตัวเดิม เปลี่ยนแค่การ์ดบอร์ดเป็น reTerminal ในกิจกรรม 3
 
 <div class="credit">แถบเครื่องมือจริงจาก BENTO IDE</div>
-
----
-
-## ลองเล่น: รอบเดียวครบสามโซน (ไม่ต้องมีบอร์ด)
-
-<div class="play">
-<div>
-<div class="shot tall"><img src="img/course/s01-tryit.webp" alt="BENTO IDE เปิด blink-led บน PSoC Edge Eval Kit: ปุ่ม Welcome Examples Run on Emulator ปุ่ม HW ไฟ RGB ในแผง Virtual Hardware Console และบรรทัด 12 time.sleep(0.5)"></div>
-<div class="credit">ภาพจาก BENTO IDE · blink-led บน PSoC Edge Eval Kit ใน BENTO Emulator</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>เปิด <code>https://ide.bentoedge.com/</code> ด้วย Chrome หรือ Edge<br>กด <b>Welcome</b> (แถบบนสุด)<br>คลิกการ์ด <b>PSoC Edge Eval Kit</b> (คือ Eva Kit) แล้วกด <b>×</b> ปิดหน้า Welcome</span></li>
-<li><span>กด <b>Examples</b><br>พิมพ์ <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a> ในช่อง <b>Search examples...</b><br>คลิกการ์ด <code>blink-led</code><br>กด <b>Open in Python</b></span></li>
-<li><span>กด <b>Run on Emulator</b> (เหนือตัวแก้โค้ด หรือ Ctrl+Enter)<br>ดูไฟ <b>RGB</b> ในแผง Virtual Hardware Console ใต้จอจำลอง (ไม่ขึ้นเอง กด <b>HW</b>)</span></li>
-<li><span>ในตัวแก้โค้ด บรรทัด 12 แก้ <code>0.5</code> เป็น <code>0.1</code><br>กด <b>Run on Emulator</b> อีกครั้ง</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ไฟจำลองสลับเร็วขึ้น (ไฟล์นี้สลับ 10 ครั้งแล้วจบ) และยังไม่มีอะไรลงบอร์ดจริง จนกว่าจะกด Program to Device</div>
-<div class="tip">หา Run on Emulator ไม่เจอ: ดูว่าอยู่แท็บ <b>Python</b> (แถบบนสุด) ปุ่มอยู่เหนือตัวแก้โค้ด ข้างปุ่ม Compile</div>
-</div>
-</div>
 
 ---
 
@@ -406,12 +356,32 @@ Embedded Systems Integration · คาบ 2 / 15
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.78em;line-height:1.3;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>1 สี่ชิ้นของระบบ</b></td><td>ชี้ภาพสี่บทบาท ถามห้องว่า "บอร์ดในมือเราอยู่ชิ้นไหน"</td><td>เปิด <code>hmi-farm-fish-pond</code> หมุน POTEN ดูออกซิเจนตก</td><td>ก่อนเขียนโค้ดบอกได้ว่าโปรแกรมนี้รันอยู่ที่ไหนในระบบ ไม่หลงว่าต้องแก้ที่ชิ้นไหน</td></tr>
-<tr><td><b>2 หัวใจดวงเดียว</b></td><td>เปิด <code>hmi-ambient-evening</code> ชี้ลูป วัด→ตัดสิน→ทำ→โชว์ ในโค้ด</td><td>หาสี่จังหวะในโค้ดตัวอย่างเดียวกัน</td><td>อ่านโค้ดตัวอย่างไหนก็เจอโครงเดียวกัน เริ่มแก้ได้เร็ว</td></tr>
-<tr><td><b>3 บทเรียนที่ 0</b></td><td>เปิด <code>hmi-elder-care-scene-basic</code> ชี้คำ SIM</td><td>หาคำ SIM สองจุด แล้วตอบว่า "ถ้าต่อจริง ข้อมูลไปหาใคร"</td><td>รู้ว่าทำงานได้ไม่ได้แปลว่าปลอดภัย และทำไมวันนี้ยังไม่ต่อใคร</td></tr>
+<tr><td><b>1 ต่อจากคาบ 1</b></td><td>ทวนว่าคาบ 1 Emulator ขึ้น LIVE แต่ Eva ขึ้น SIM เพราะอะไร</td><td>เปิดไฟล์ถังน้ำของคาบ 1 หาบรรทัด <code>SCENE_IP</code> แล้วตอบว่า <code>127.0.0.1</code> คือเครื่องไหน</td><td>รู้ว่าวันนี้เพิ่มชิ้นที่สองคือ reTerminal บนฐานเดิม ไม่ต้องเริ่มใหม่</td></tr>
+<tr><td><b>2 สี่ชิ้นของระบบ</b></td><td>ชี้ภาพสี่บทบาท บอกว่าคาบ 1 จับ Scene กับ Eva แล้ว วันนี้เพิ่ม reTerminal ถามห้องว่า "บอร์ดในมือเราอยู่ชิ้นไหน"</td><td>เปิด <code>hmi-farm-fish-pond</code> หมุน POTEN ดูออกซิเจนตก</td><td>ก่อนเขียนโค้ดบอกได้ว่าโปรแกรมนี้รันอยู่ที่ไหนในระบบ ไม่หลงว่าต้องแก้ที่ชิ้นไหน</td></tr>
+<tr><td><b>3 หัวใจดวงเดียว</b></td><td>เปิด <code>hmi-ambient-evening</code> ชี้ลูป วัด→ตัดสิน→ทำ→โชว์ ในโค้ด</td><td>หาสี่จังหวะในโค้ดตัวอย่างเดียวกัน</td><td>อ่านโค้ดตัวอย่างไหนก็เจอโครงเดียวกัน เริ่มแก้ได้เร็ว</td></tr>
 </tbody></table>
-<p style="font-size:.8em;margin-top:.5em">รวมราว 15 นาที · วิดีโอ IoT ดูเป็นการบ้าน</p>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 12 นาที · วิดีโอ IoT ดูเป็นการบ้าน</p>
 </div>
+
+---
+
+## ต่อจากคาบ 1: Emulator ขึ้น LIVE แต่ Eva ขึ้น SIM
+
+<div class="play">
+<div>
+<div class="shot tall"><img src="img/course/s00-auto-eva.webp" alt="จอ Eva Kit ถังน้ำ ป้าย SIM"></div>
+<div class="credit">ภาพจากคาบ 1 · โปรแกรมถังน้ำตัวเดียวกันบนจอ Eva Kit</div>
+</div>
+<div>
+<p><b>คาบ 1</b> ถังน้ำใน Scene ต่อกับโปรแกรมใน Emulator ขึ้น <b>LIVE</b> แล้วส่งโปรแกรมเดียวกันลง Eva Kit ป้ายเป็น <b>SIM</b></p>
+<p><b>เพราะอะไร</b> <code>127.0.0.1</code> คือเครื่องตัวเอง บน Emulator คือโน้ตบุ๊กที่มี Scene แต่บน Eva Kit คือตัวบอร์ด ที่นั่นไม่มี Scene</p>
+<p><b>วันนี้</b> เพิ่มชิ้นที่สองคือ reTerminal บนฐานเดิม ใช้ BENTO IDE ตัวเดิม</p>
+<p><b>บอร์ดจริงต่อ Scene</b> ทำในคาบ 9 · Emulator ต่อ Scene ได้ตั้งแต่คาบ 1</p>
+<p><b>ลองตอบ</b> เปิดไฟล์ถังน้ำของคาบ 1 หาบรรทัด <code>SCENE_IP</code> แล้วตอบว่า <code>127.0.0.1</code> คือเครื่องไหน เมื่อรันบน Emulator และเมื่อรันบน Eva Kit</p>
+</div>
+</div>
+
+<div class="tip">บทเรียนที่ 0 (ระบบที่ทำงานได้ ยังไม่ได้แปลว่าล็อกแล้ว) เรียนแล้วในคาบ 1 · คาบ 5 เราขึ้นบันไดขั้น 2 (TLS) ด้วย MQTTs บน Eva Kit · นิสัยเดิม: ไม่ใส่รหัส Wi-Fi หรือรหัสผ่านจริงในโค้ดที่จะแชร์ ในคลิป หรือในแชตกลุ่ม</div>
 
 ---
 
@@ -521,49 +491,6 @@ Embedded Systems Integration · คาบ 2 / 15
 <div class="see"><b>ควรเห็น</b> ทั้งหมดอยู่ในลูปเดียว แตะหรือหมุนเมื่อไร รอบถัดไปก็เห็นผล ไฟล์นี้ส่งลงบอร์ดจริงได้ในข้อเพิ่มเติม 6 (ไม่บังคับ)</div>
 </div>
 </div>
-
----
-
-## บทเรียนที่ 0: บอร์ดที่ทำงานได้ ยังไม่แปลว่าปลอดภัย
-
-<div class="cols">
-<div class="c55">
-<div class="fig"><img src="img/guide/fnd_ladder_th.svg" alt="บันไดการป้องกันห้าขั้น แถว 0 คือยังไม่ล็อก" style="max-height:440px"></div>
-</div>
-<div>
-
-<div class="anim-in">
-<p><b>แถว 0</b> broker ที่ไม่ถามตัวตน ใครในวง Wi-Fi ก็อ่านและสั่งได้</p>
-<p><b>วันนี้</b> จอ Smart HMI อยู่โหมด <b>SIM</b> ยังไม่ต่อใคร จึงยังไม่มีอะไรรั่ว</p>
-<p><b>นิสัยแรก</b> ไม่ใส่รหัส Wi-Fi หรือรหัสผ่านจริงในโค้ดที่จะแชร์ ในคลิป หรือในแชตกลุ่ม</p>
-<p><b>คาบ 5</b> เราขึ้นบันไดขั้น 2 (TLS) ด้วย MQTTs บน Eva Kit</p>
-</div>
-
-</div>
-</div>
-
-<div class="credit">คู่มือ BENTO Scene บทเรียนที่ 0 และหลักคิดของหนังสือ</div>
-
----
-
-## ดูโค้ชสาธิต: โหมด SIM คือจอที่ยังไม่ต่อกับใคร
-
-<div class="play">
-<div>
-<div class="shot tall"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุในโหมด SIM"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> (ตัวที่โค้ชสาธิต)</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด → <b>Open in Python</b>)<br>อ่านหกบรรทัดบนสุดของไฟล์</span></li>
-<li><span>เห็น <code>SCENE_IP = ""</code> ปล่อยว่างไว้<br>กด <b>Run on Emulator</b></span></li>
-<li><span>หาคำว่า <b>SIM</b> ในการ์ดสองใบของจอจำลอง (บรรทัดโมเดลกับบรรทัดอุปกรณ์)</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> คำว่า <b>SIM</b> เป็นตัวหนังสือธรรมดาในการ์ดสองใบ (บรรทัดโมเดลกับบรรทัดอุปกรณ์) มุมซ้ายล่างเป็นไอคอน Wi-Fi กับข้อความ "…ต่อ" ไม่มีป้ายสีเหลือง ค่าบนจอเป็นค่าจำลองที่ขยับเอง และโปรแกรมลองต่อใหม่ทุก 10 วินาที</div>
-</div>
-</div>
-
-<div class="warn">ห้ามเดา IP ใส่ <code>SCENE_IP</code> IP ที่ไม่มีอยู่จริงทำให้บอร์ดค้างนาน ค่าจริงมาจากแผง <b>ต่อบอร์ด</b> (ซ้ายบน) ของ Scene แบบที่ทำในคาบ 1 ต่อบอร์ดจริงในคาบ 9</div>
 
 ---
 
