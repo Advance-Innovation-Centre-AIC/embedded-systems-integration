@@ -37,7 +37,7 @@
 <div style="flex:30;background:#c62828"><b>2:15</b>งานรวม<br />ประตูสามทาง</div>
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุปท้ายคาบ</div>
 </div>
-<div class="credit">ภาพจาก BENTO Emulator · ตัวอย่าง hmi-ai-* ใช้ได้เฉพาะ Eva Kit · บอร์ดยังไม่พร้อม ทุกกิจกรรมเริ่มบน Emulator ได้ · ภารกิจ Scene ดูผลในคาบ 9 · <code>ai_baby_cry</code> (<code>hmi-living-scene-mid</code>) และ <code>ai_motor_advisory</code> (<code>hmi-industry-scene-mid</code>) ผ่านเมื่อรันตัวอย่างเดิมใน Emulator อ่านและรันใน Emulator เท่านั้น · <code>ai_cough_trend</code> โค้ชพาอ่านโค้ด</div>
+<div class="credit">ภาพจาก BENTO Emulator · ตัวอย่าง hmi-ai-* ใช้ได้เฉพาะ Eva Kit · บอร์ดยังไม่พร้อม ทุกกิจกรรมเริ่มบน Emulator ได้ · ภารกิจ Scene ดูผลในคาบ 9 · <code>ai_baby_cry</code> (<code>hmi-living-scene-mid</code>) และ <code>ai_motor_advisory</code> (<code>hmi-industry-scene-mid</code>) โค้ชพาอ่านโค้ด อ่านและรันใน Emulator เท่านั้น · <code>ai_cough_trend</code> โค้ชพาอ่านโค้ด</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s04)" data-theme="default" lang="C" data-marpit-pagination="3" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s04);--theme:default;" data-marpit-pagination-total="37" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s04">หน้าหลักคอร์ส</a></header>
@@ -688,7 +688,7 @@ p = <span class="hljs-built_in">int</span>(sc[e] * <span class="hljs-number">100
 <div class="see"><b>ควรเห็น</b> พฤติกรรมบนจอเปลี่ยนตามตัวเลขที่แก้ (เด็กร้อง: แถบแดงขึ้นเมื่อร้องเกิน <code>ALERT_MS</code> = 20 วินาที) · มีเหตุผล 1 ประโยคที่อ้างหน้างานจริง · ชี้ใน <code>ai_payload()</code> ได้ว่าไม่มีเสียงหรือค่าดิบในข้อความ</div>
 </div>
 </div>
-<div class="tip"><b>บอร์ดยังไม่พร้อม</b> ข้อ 2 ทำบน Emulator ได้ทั้งหมด ผลเป็นผลจำลอง · ใช้จริง: จอเฝ้าห้องเด็กเตือนพ่อแม่ (Scene <code>ai_baby_cry</code> ผ่านเมื่อรันตัวอย่างเดิมใน Emulator คือ <code>hmi-living-scene-mid</code> อ่านและรันใน Emulator เท่านั้น) · ① ถามตัวเองว่า "ถ้าเตือนบ่อยไป คนหน้างานจะทำอะไร" ② <code>5, 60000</code> แปลว่า 5 ครั้งใน 60 วินาที ③ ดูคอมเมนต์ <code># one event row [model, class, onset ms, peak %, length ms, id]</code></div>
+<div class="tip"><b>บอร์ดยังไม่พร้อม</b> ข้อ 2 ทำบน Emulator ได้ทั้งหมด ผลเป็นผลจำลอง · ใช้จริง: จอเฝ้าห้องเด็กเตือนพ่อแม่ (Scene <code>ai_baby_cry</code> ใช้ตัวอย่างชื่อ <code>hmi-living-scene-mid</code> อ่านและรันใน Emulator เท่านั้น) · ① ถามตัวเองว่า "ถ้าเตือนบ่อยไป คนหน้างานจะทำอะไร" ② <code>5, 60000</code> แปลว่า 5 ครั้งใน 60 วินาที ③ ดูคอมเมนต์ <code># one event row [model, class, onset ms, peak %, length ms, id]</code></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s04)" data-theme="default" lang="C" data-marpit-pagination="29" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s04);--theme:default;" data-marpit-pagination-total="37" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s04">หน้าหลักคอร์ส</a></header>
@@ -762,7 +762,7 @@ p = <span class="hljs-built_in">int</span>(sc[e] * <span class="hljs-number">100
 <div class="quest"><b class="lv">เพิ่มเติม B</b> เด็กร้องนานแค่ไหน · ใช้จริง: เตือนพ่อแม่เมื่อเด็กร้องนาน (Scene <code>ai_baby_cry</code>) · ส่ง <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> ลงบอร์ด (<b>ถ้าบอร์ดพร้อม</b>) เปิดคลิปเด็กร้อง 25 วินาที<br /><b>ควรเห็น:</b> แถบแดงขึ้นหลังร้องเกิน 20 วินาที แตะ "รับทราบ" แล้วปิด และเล่าได้ว่าทำไม "รับทราบ" ไม่เท่ากับ "หายแล้ว"<br /><b>บอร์ดยังไม่พร้อม:</b> Run on Emulator ดู "ร้องมา __ วินาที"</div>
 </div>
 </div>
-<div class="credit" style="padding-right:60px">ภาพจาก BENTO Emulator<br /><code>ai_motor_advisory</code> (<code>hmi-industry-scene-mid</code>) และ <code>ai_baby_cry</code> (<code>hmi-living-scene-mid</code>) ผ่านเมื่อรันตัวอย่างเดิมใน Emulator อ่านและรันใน Emulator เท่านั้น</div>
+<div class="credit" style="padding-right:60px">ภาพจาก BENTO Emulator<br /><code>ai_motor_advisory</code> (<code>hmi-industry-scene-mid</code>) และ <code>ai_baby_cry</code> (<code>hmi-living-scene-mid</code>) โค้ชพาอ่านโค้ด อ่านและรันใน Emulator เท่านั้น</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="32" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s04)" data-theme="default" lang="C" data-marpit-pagination="32" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s04);--theme:default;" data-marpit-pagination-total="37" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s04">หน้าหลักคอร์ส</a></header>
