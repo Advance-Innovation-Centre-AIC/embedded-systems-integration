@@ -77,7 +77,9 @@
 | `hmi-industry-scene-basic` | `air_low` | `air_low` ภายใน 15 วินาที | `on_air_low()` 442–444 | ผ่าน |
 | `hmi-elder-care-scene-basic` | `med_cabinet` | `med_cabinet_open` ภายใน 2 นาทีในระบบ | `on_med_cabinet()` 619–621 | ผ่าน |
 | `hmi-building-scene-basic` | `server_room_hot` | `srv_temp_high` ภายใน 2 นาทีในระบบ | 811–812 | ผ่าน |
+| `hmi-building-scene-basic` | `meter_comm` | `meter_comm` ภายใน 2 นาทีในระบบ | `on_meter_comm()` 793 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | `hmi-energy-scene-basic` | `overvoltage` | `grid_overvoltage` ภายใน 10 นาทีในระบบ | `on_overvoltage()` 623–625 | ผ่าน |
+| `hmi-energy-scene-basic` | `sec_retained` | `retained_command` ภายใน 2 นาทีในระบบ | `on_sec_retained()` 667 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | `hmi-city-ops-scene-basic` | `ambulance_route` | `tr.route == 2` ภายใน 2 นาทีในระบบ | `ROUTE_TH` 110 | ผ่าน |
 | `hmi-logistics-scene-basic` | `man_trap` | `man_trap_FZ2` ภายใน 5 วินาที | `on_man_trap()` 552–554 | ผ่าน |
 | `hmi-security-scene-basic` | `supervisory` | `sprinkler_valve_closed` ภายใน 2 นาทีในระบบ | `on_supervisory()` 519–521 | ผ่าน |
@@ -227,7 +229,7 @@
 
 ### สนามของฉัน: ภารกิจของกลุ่มบนบอร์ดจริงครั้งแรก
 - **เป้า:** ย้ายตัวอย่างของกลุ่มจาก Emulator ขึ้น reTerminal ที่จับคู่แล้ว และให้ภารกิจของกลุ่มตัดสินบนบอร์ดจริง
-- **ทำ:** ทำ 4 ขั้นในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md) กับตัวอย่างระดับกลางของกลุ่ม แต่ขั้น 2 วาง 5 บรรทัดจากแผงต่อบอร์ดของ Scene ที่แชร์แล้ว (บรรทัด `BROKER` เป็น IP ของโน้ตบุ๊ก) แล้วรันบน reTerminal กลุ่ม B ที่ใช้ `auto_fill` ทำได้ตั้งแต่คาบนี้ เพราะบอร์ดจริงคุยกับ PLC ได้
+- **ทำ:** ทำ 4 ขั้นในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md) กับตัวอย่างระดับกลางของกลุ่ม แต่ขั้น 2 วาง 5 บรรทัดจากแผงต่อบอร์ดของ Scene ที่แชร์แล้ว (บรรทัด `BROKER` เป็น IP ของโน้ตบุ๊ก) แล้วรันบน reTerminal กลุ่ม B ที่ใช้ `auto_fill` ทำได้ตั้งแต่คาบนี้ เพราะบอร์ดจริงคุยกับ PLC ได้ (ผลที่ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 เป็นของ `hmi-farm-scene-mid` อ่านและรันใน Emulator เท่านั้น ไม่ใช่ผลบน reTerminal)
 
   <img src="../../slides/img/course/myscene-s09-ret.webp" alt="เลข 1 แถวบอร์ด bento-farm-mid เลข 2 การ์ดผลภารกิจเติมน้ำอัตโนมัติ (ภาพตัวอย่างจาก Scene 0.6.9)" width="560">
 

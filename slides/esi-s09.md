@@ -742,14 +742,16 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 ## ภารกิจของสาย: Scene ตรวจอะไร และหาในโค้ดตรงไหน
 
-<div style="font-size:.78em">
+<div style="font-size:.72em">
 
 | ตัวอย่าง · ภารกิจ | Scene ตรวจว่าบอร์ดแจ้ง | บรรทัดในโค้ด | ผลจาก Emulator |
 |---|---|---|---|
 | `hmi-industry-scene-basic` · `air_low` | `air_low` ใน 15 วินาที | `on_air_low()` 442–444 | ผ่าน |
 | `hmi-elder-care-scene-basic` · `med_cabinet` | `med_cabinet_open` ใน 2 นาทีในระบบ | `on_med_cabinet()` 619–621 | ผ่าน |
 | `hmi-building-scene-basic` · `server_room_hot` | `srv_temp_high` ใน 2 นาทีในระบบ | 811–812 | ผ่าน |
+| `hmi-building-scene-basic` · `meter_comm` | `meter_comm` ใน 2 นาทีในระบบ | `on_meter_comm()` 793 | ผ่าน |
 | `hmi-energy-scene-basic` · `overvoltage` | `grid_overvoltage` ใน 10 นาทีในระบบ | `on_overvoltage()` 623–625 | ผ่าน |
+| `hmi-energy-scene-basic` · `sec_retained` | `retained_command` ใน 2 นาทีในระบบ | `on_sec_retained()` 667 | ผ่าน |
 | `hmi-city-ops-scene-basic` · `ambulance_route` | `tr.route == 2` ใน 2 นาทีในระบบ | `ROUTE_TH` 110 | ผ่าน |
 | `hmi-logistics-scene-basic` · `man_trap` | `man_trap_FZ2` ใน 5 วินาที | `on_man_trap()` 552–554 | ผ่าน |
 | `hmi-security-scene-basic` · `supervisory` | `sprinkler_valve_closed` ใน 2 นาทีในระบบ | `on_supervisory()` 519–521 | ผ่าน |
@@ -759,7 +761,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 </div>
 
 <p style="margin:.2em 0"><img src="img/course/s09-mission-air-low-pass.webp" alt="การ์ดภารกิจ Compressed air low ขึ้น Pass every check held in 2.2 s และข้อ Within 15 s the board reports the alarm air_low" style="height:70px;filter:none"> <img src="img/course/s09-mission-med-cabinet-pass.webp" alt="การ์ดภารกิจ The medication cabinet is left open ขึ้น Pass every check held in 3.6 s" style="height:70px;filter:none"></p>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (Emulator, ×10) · ผลในตาราง: ตัวอย่างไม่แก้ รอบเดียวต่อแถว · เลขบรรทัดคือบรรทัดในไฟล์ตัวอย่างนั้น · ผลบนบอร์ดจริง โค้ชเฉลยบนจอ</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (Emulator, ×10) · ผลในตาราง: ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตัวอย่างไม่แก้ รอบเดียวต่อแถว · เลขบรรทัดคือบรรทัดในไฟล์ตัวอย่างนั้น · ผลบนบอร์ดจริง โค้ชเฉลยบนจอ</div>
 
 ---
 
@@ -980,7 +982,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="cols"><div>
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ย้ายตัวอย่างของกลุ่มจาก Emulator ขึ้น reTerminal ที่จับคู่แล้ว<br><b>ทำ:</b> 4 ขั้นของสนามของฉัน แต่ใช้ 5 บรรทัดของ Scene ที่แชร์แล้ว (<code>BROKER</code> เป็น IP ของโน้ตบุ๊ก) กลุ่ม B ทำ <code>auto_fill</code> ได้ตั้งแต่คาบนี้<br><b>ผ่านเมื่อ:</b> ชื่อ reTerminal ขึ้นในแผงต่อบอร์ด และมีภาพผลภารกิจพร้อมเหตุผล</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ย้ายตัวอย่างของกลุ่มจาก Emulator ขึ้น reTerminal ที่จับคู่แล้ว<br><b>ทำ:</b> 4 ขั้นของสนามของฉัน แต่ใช้ 5 บรรทัดของ Scene ที่แชร์แล้ว (<code>BROKER</code> เป็น IP ของโน้ตบุ๊ก) กลุ่ม B ทำ <code>auto_fill</code> ได้ตั้งแต่คาบนี้ (ผลที่ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 เป็นของ <code>hmi-farm-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ไม่ใช่ผลบน reTerminal)<br><b>ผ่านเมื่อ:</b> ชื่อ reTerminal ขึ้นในแผงต่อบอร์ด และมีภาพผลภารกิจพร้อมเหตุผล</div>
 
 <div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 

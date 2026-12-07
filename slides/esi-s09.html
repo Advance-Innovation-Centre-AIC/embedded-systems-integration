@@ -612,7 +612,7 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="C" data-marpit-pagination="29" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="45" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%B2%E0%B8%A2-scene-%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%AB%E0%B8%B2%E0%B9%83%E0%B8%99%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94%E0%B8%95%E0%B8%A3%E0%B8%87%E0%B9%84%E0%B8%AB%E0%B8%99">ภารกิจของสาย: Scene ตรวจอะไร และหาในโค้ดตรงไหน</h2>
-<div style="font-size:.78em">
+<div style="font-size:.72em">
 <table>
 <thead>
 <tr>
@@ -642,9 +642,21 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 <td>ผ่าน</td>
 </tr>
 <tr>
+<td><code>hmi-building-scene-basic</code> · <code>meter_comm</code></td>
+<td><code>meter_comm</code> ใน 2 นาทีในระบบ</td>
+<td><code>on_meter_comm()</code> 793</td>
+<td>ผ่าน</td>
+</tr>
+<tr>
 <td><code>hmi-energy-scene-basic</code> · <code>overvoltage</code></td>
 <td><code>grid_overvoltage</code> ใน 10 นาทีในระบบ</td>
 <td><code>on_overvoltage()</code> 623–625</td>
+<td>ผ่าน</td>
+</tr>
+<tr>
+<td><code>hmi-energy-scene-basic</code> · <code>sec_retained</code></td>
+<td><code>retained_command</code> ใน 2 นาทีในระบบ</td>
+<td><code>on_sec_retained()</code> 667</td>
 <td>ผ่าน</td>
 </tr>
 <tr>
@@ -681,7 +693,7 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 </table>
 </div>
 <p style="margin:.2em 0"><img src="img/course/s09-mission-air-low-pass.webp" alt="การ์ดภารกิจ Compressed air low ขึ้น Pass every check held in 2.2 s และข้อ Within 15 s the board reports the alarm air_low" style="height:70px;filter:none" /> <img src="img/course/s09-mission-med-cabinet-pass.webp" alt="การ์ดภารกิจ The medication cabinet is left open ขึ้น Pass every check held in 3.6 s" style="height:70px;filter:none" /></p>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (Emulator, ×10) · ผลในตาราง: ตัวอย่างไม่แก้ รอบเดียวต่อแถว · เลขบรรทัดคือบรรทัดในไฟล์ตัวอย่างนั้น · ผลบนบอร์ดจริง โค้ชเฉลยบนจอ</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (Emulator, ×10) · ผลในตาราง: ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตัวอย่างไม่แก้ รอบเดียวต่อแถว · เลขบรรทัดคือบรรทัดในไฟล์ตัวอย่างนั้น · ผลบนบอร์ดจริง โค้ชเฉลยบนจอ</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="30" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="C" data-marpit-pagination="30" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="45" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
@@ -873,7 +885,7 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%AA%E0%B8%99%E0%B8%B2%E0%B8%A1%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B1%E0%B8%99-%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%A5%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%9A%E0%B8%99%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%81">สนามของฉัน: ภารกิจของกลุ่มบนบอร์ดจริงครั้งแรก</h2>
 <div class="cols"><div>
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ย้ายตัวอย่างของกลุ่มจาก Emulator ขึ้น reTerminal ที่จับคู่แล้ว<br /><b>ทำ:</b> 4 ขั้นของสนามของฉัน แต่ใช้ 5 บรรทัดของ Scene ที่แชร์แล้ว (<code>BROKER</code> เป็น IP ของโน้ตบุ๊ก) กลุ่ม B ทำ <code>auto_fill</code> ได้ตั้งแต่คาบนี้<br /><b>ผ่านเมื่อ:</b> ชื่อ reTerminal ขึ้นในแผงต่อบอร์ด และมีภาพผลภารกิจพร้อมเหตุผล</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ย้ายตัวอย่างของกลุ่มจาก Emulator ขึ้น reTerminal ที่จับคู่แล้ว<br /><b>ทำ:</b> 4 ขั้นของสนามของฉัน แต่ใช้ 5 บรรทัดของ Scene ที่แชร์แล้ว (<code>BROKER</code> เป็น IP ของโน้ตบุ๊ก) กลุ่ม B ทำ <code>auto_fill</code> ได้ตั้งแต่คาบนี้ (ผลที่ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 เป็นของ <code>hmi-farm-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ไม่ใช่ผลบน reTerminal)<br /><b>ผ่านเมื่อ:</b> ชื่อ reTerminal ขึ้นในแผงต่อบอร์ด และมีภาพผลภารกิจพร้อมเหตุผล</div>
 <div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 </div><div class="c40">
 <div class="shot"><img src="img/course/myscene-s09-ret.webp" alt="แถวบอร์ด bento-farm-mid และการ์ดผลภารกิจเติมน้ำอัตโนมัติ (ภาพตัวอย่างจาก Scene 0.6.9)" style="max-height:360px" /></div>
