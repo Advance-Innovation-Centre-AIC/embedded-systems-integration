@@ -2,13 +2,13 @@
 
 - **หลักสูตร:** Embedded Systems Integration
 - **คาบที่:** 6 จาก 15 ใช้เวลา 3 ชั่วโมง
-- **อุปกรณ์:** BENTO IDE กับ BENTO Emulator บนโน้ตบุ๊ก (ทุกคนทำทุกขั้นได้) · reTerminal โค้ชสาธิตหน้าห้อง มีภาพสำรองให้ดู · Eva Kit ใช้เฉพาะความสามารถเพิ่มเติม
+- **อุปกรณ์:** BENTO IDE กับ BENTO Emulator บนโน้ตบุ๊ก (ทุกคนทำทุกขั้นได้) · reTerminal ของตัวเอง (ถ้าบอร์ดไม่พร้อมใช้ Emulator แทน) · Eva Kit ใช้เฉพาะความสามารถเพิ่มเติม
 - **สไลด์:** [slides/esi-s06.html](../../slides/esi-s06.html)
 
 <!-- glance -->
 <img src="../../slides/img/ex/hmi-ambient-dune.webp" alt="ภาพหน้าจอของจริงที่เกี่ยวกับคาบนี้" width="560">
 
-**ตอนจบคาบ เราจะได้:** จอ HMI ของเราเองที่ปรับหน้าตาใน HMI Studio และรันใน BENTO Emulator พร้อมเล่าขั้นส่งลง reTerminal ที่โค้ชสาธิตได้
+**ตอนจบคาบ เราจะได้:** จอ HMI ของเราเองที่ปรับหน้าตาใน HMI Studio และรันใน BENTO Emulator พร้อมจับคู่และส่งจอลง reTerminal ของตัวเอง
 
 | ชอบลงมือก่อน | ชอบอ่านหลักก่อน | ชอบดูตัวอย่างก่อน |
 |---|---|---|
@@ -21,7 +21,7 @@
 
 ## 1. เมื่อจบคาบ ทำอะไรได้
 
-- **LO1** รันตัวอย่าง Ambient และ Smart HMI ใน BENTO Emulator ได้เอง และเล่าขั้นต่อ reTerminal ด้วย PIN 6 หลักแล้วส่งลงจอด้วย **Program to Device** ที่โค้ชสาธิตได้
+- **LO1** รันตัวอย่าง Ambient และ Smart HMI ใน BENTO Emulator ได้เอง และต่อ reTerminal ด้วย PIN 6 หลักแล้วส่งลงจอด้วย **Program to Device** ได้
 - **LO2** เปิดแถว Smart HMI ด้วย **Open in HMI Studio** แล้วเปลี่ยนตำแหน่ง ขนาด ข้อความ และสีหลักของแอป (จากชุดสีที่บอร์ดแสดงได้ตรง) ของจอขนาด 853x480 ได้
 - **LO3** เพิ่มวิดเจ็ต 1 ชิ้นพร้อมเหตุการณ์แบบไม่เขียนโค้ด (เมื่อแตะ ให้ แสดงข้อความเป็น หรือ แสดง/ซ่อน) แล้วกด **Emulator** ใน Studio ให้ Studio เขียนโค้ดลงตัวแก้ไข
 - **LO4** ชี้ใน `main.py` ได้ว่าส่วนไหน Studio เขียน (ระหว่างบรรทัดเครื่องหมาย `# >>> HMI Studio: ...` กับ `# <<< HMI Studio: ...`) และส่วนไหนเป็นของเรา
@@ -32,7 +32,7 @@
 
 | ภาพ | ทำอะไร | ตัวอย่างหรือภารกิจ | ใช้จริงที่ไหน |
 |---|---|---|---|
-| <img src="../../slides/img/course/s01-ret-pin.webp" alt="การ์ด reTerminal และ PIN 6 หลักใน BENTO IDE" width="120"> | ดูโค้ชต่อ reTerminal กับ IDE | การ์ด **BENTO RPi (reTerminal)** · PIN 6 หลัก | ช่างติดตั้งส่งโปรแกรมลงจอหน้างานทางเครือข่าย ไม่ต้องเดินสาย USB |
+| <img src="../../slides/img/course/rt_board_hmi-ambient-dune.webp" alt="จอเนินทรายบน reTerminal" width="120"> | กิจกรรม 1 ต่อ reTerminal กับ IDE แล้วส่งจอลงบอร์ด | การ์ด **BENTO RPi (reTerminal)** · PIN 6 หลัก · [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune) | ช่างติดตั้งส่งโปรแกรมลงจอหน้างานทางเครือข่าย ไม่ต้องเดินสาย USB |
 | <img src="../../slides/img/ex/hmi-ambient-dune.webp" alt="จอบรรยากาศเนินทราย" width="120"> | กิจกรรม 1 รันจอบรรยากาศ แล้วแก้ประโยคของเรา | [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune) | จอแขวนในล็อบบี้หรือร้านกาแฟ บอกเวลาและคำต้อนรับให้คนที่เดินผ่าน |
 | <img src="../../slides/img/ex/hmi-industry-scene-basic.webp" alt="จอสายบรรจุขวด ตัวเลขความเร็วสายตัวใหญ่" width="120"> | กิจกรรม 2 เลือกและรันจอหน้างานของสายงานเรา | แถว `hmi-*-scene-basic` ของสายงานเรา เช่น [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) (ภารกิจ Scene `air_low`) | ผู้คุมสายบรรจุขวดเหลือบดูจอ 3 วินาที แล้วรู้ว่าลมอัดตกก่อนเครื่องหยุด |
 | <img src="../../slides/img/course/s05-studio-overview.webp" alt="HMI Studio เปิดจอบ้านพักผู้สูงอายุ" width="120"> | กิจกรรม 3 แต่งจอใน HMI Studio | แถวเดียวกับกิจกรรม 2 | ปรับคำ ตำแหน่ง และสีของจอให้ตรงหน้างานจริง โดยไม่ต้องพิมพ์ตำแหน่งเอง |
@@ -46,8 +46,8 @@
 | เวลา | ช่วง | ใครทำอะไร |
 |---|---|---|
 | 0:00 | ดูคลิปเพื่อนและโค้ชสุ่มถามสด | เปิดคลิปความรู้ของคาบ 5 หัวข้อละ 1 คลิป ถามคนละ 1 ข้อ |
-| 0:20 | โค้ชสาธิตจากตัวอย่างจริง | ถ้าบอร์ดพร้อม โค้ชต่อ reTerminal และส่ง [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune) ลงบอร์ด (ไม่พร้อม ใช้ภาพสำรองในกิจกรรม 1) แล้วเปิด [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) ใน HMI Studio เปลี่ยนสีหนึ่งจุด กด Emulator และชี้บรรทัดเครื่องหมายใน `main.py` |
-| 0:50 | ลงมือ: กิจกรรม 1, 2 และ 3 ตามลำดับ | ทำคนเดียว ติดเกิน 5 นาที ใช้คำใบ้ทีละขั้น |
+| 0:20 | โค้ชสาธิตจากตัวอย่างจริง | โค้ชเปิดจอ [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune) ให้ดู (ต่อ reTerminal และส่งลงบอร์ดทำในกิจกรรม 1) แล้วเปิด [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) ใน HMI Studio เปลี่ยนสีหนึ่งจุด กด Emulator และชี้บรรทัดเครื่องหมายใน `main.py` |
+| 0:50 | ลงมือ: กิจกรรม 1, 2 และ 3 ตามลำดับ | ทำคนเดียว (กิจกรรม 1 โค้ชแจ้ง BENTO PIN ของเครื่องให้ทีละคน) ติดเกิน 5 นาที ใช้คำใบ้ทีละขั้น |
 | 1:50 | พัก 10 นาที | |
 | 2:00 | กิจกรรม 4 | เหตุการณ์แบบไม่เขียนโค้ด และบันทึกโปรเจกต์ .zip |
 | 2:20 | งานรวม | ตรวจจอ 13 ข้อ และทดสอบ 3 วินาทีกับเพื่อน |
@@ -62,12 +62,10 @@
 - [ ] จดชื่ออุปกรณ์ `ret-<เลขโต๊ะ>` ไว้ตั้ง `CLIENT` ใช้เลขโต๊ะ ไม่ใช้ชื่อจริงหรือรหัสประจำตัว
 - [ ] เปิดใบงาน `design-thinking/dt-2-define_th.md` ของตัวเองไว้
 
-ส่วนของโค้ช (สาธิตหน้าห้องถ้าบอร์ดพร้อม นักกีฬาดูภาพสำรองในกิจกรรม 1):
+ส่วนของ reTerminal (นักกีฬาทำกับเครื่องของตัวเอง ขั้นจับคู่ดูกิจกรรม 1):
 
 - [ ] เสียบไฟ reTerminal รอหน้า BENTO ขึ้น แล้วต่อ Wi-Fi วงเดียวกับโน้ตบุ๊ก (Settings › Wi-Fi)
-- [ ] ใน IDE กด **Connect** (ขวาบน) การ์ด **Program your BENTO RPi** ขึ้น PIN 6 หลัก ใช้ได้ 2 นาที
-- [ ] ที่ reTerminal ไปที่ **Settings › BENTO IDE** พิมพ์ PIN ในช่อง **PIN from BENTO IDE** แล้วใส่รหัส BENTO PIN 4 หลักของเครื่องที่ reTerminal ถาม (รหัสประจำเครื่อง โค้ชเป็นผู้แจ้ง)
-- [ ] กลับมาที่ IDE การ์ด **Is this your board?** ขึ้น กด **Yes**
+- [ ] ขอ BENTO PIN ของเครื่องจากโค้ช (โค้ชเป็นผู้แจ้ง ไม่จดลงใบงานหรือคลิป)
 
 ### reTerminal ต่างจาก Eva Kit ตรงไหน
 
@@ -88,7 +86,7 @@
 ### กิจกรรม 1 รันจอบรรยากาศ แล้วแก้ประโยคของเรา
 - **ตัวอย่าง:** [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune) (ไม่มีภารกิจ Scene)
 - **ใช้จริงที่ไหน:** จอแขวนในล็อบบี้หรือร้านกาแฟ บอกเวลาและคำต้อนรับให้คนที่เดินผ่าน
-- **เป้า:** รันจอบรรยากาศใน Emulator แก้ประโยคของเรา และเล่าขั้นต่อ reTerminal ที่โค้ชสาธิตได้
+- **เป้า:** รันจอบรรยากาศใน Emulator แก้ประโยคของเรา แล้วส่งลง reTerminal ของตัวเอง
 - **ทำ (นักกีฬา ทำบนโน้ตบุ๊ก):**
   1) เปิดลิงก์ [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune)
   2) ถ้า IDE ให้เลือกบอร์ด กด **›** ทางขวาของแถวการ์ด แล้วคลิกการ์ด **BENTO RPi (reTerminal)**
@@ -97,19 +95,28 @@
   5) หาทูเพิล `LINES` ใต้ `MONTHS` ตอนต้นไฟล์ แก้แถวกลาง `LINES[1]` เป็นประโยคของตัวเอง ทั้งไทยและอังกฤษ
   6) กด **Run on Emulator** อีกครั้ง
   - **ควรเห็น:** จอ Emulator เป็นภาพเต็มจอ มีนาฬิกา และประโยคที่แก้ขึ้นทั้งไทยและอังกฤษ
-- **ทำ (โค้ชสาธิตบน reTerminal ถ้าบอร์ดพร้อม นักกีฬาดู):**
-  1) โค้ชกด **Connect** มุมขวาบนของ IDE การ์ด **Program your BENTO RPi** ขึ้น PIN 6 หลัก ใช้ได้ 2 นาที (อย่าให้เห็น PIN ในคลิป)
-  2) ที่ reTerminal เปิด **Settings › BENTO IDE** กดเลข PIN ในช่อง **PIN from BENTO IDE** แล้วใส่รหัส BENTO PIN 4 หลักของเครื่อง (รหัสประจำเครื่อง โค้ชเป็นผู้แจ้ง)
-  3) กลับมาที่ IDE การ์ด **Is this your board?** ขึ้น กด **Yes**
-  4) ดูว่าแท็บ **Python** เปิดอยู่ แล้วกด **Program to Device** ถ้าบอร์ดมีโปรแกรม C ค้างอยู่ IDE ถาม `Replace <project>?` และลบไฟล์ของโปรเจกต์นั้น ตอบให้แน่ใจก่อน
-  - **ควรเห็น:** การ์ด PIN ใน IDE และหน้ากรอก PIN บน reTerminal ตรงกับภาพสำรองสองภาพนี้ ผลหลังกด **Yes** โค้ชแจ้งหน้าห้อง
-  - **ถ้าบอร์ดไม่พร้อม:** ดูภาพสำรอง แล้วดูผลของจอบน Emulator (ขั้น 4 ถึง 6 ด้านบน)
+- **ทำ (ส่งลง reTerminal ของตัวเอง ถ้าบอร์ดพร้อม):**
+  1) ต่อ reTerminal เข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก (**Settings › Wi-Fi**) ดูว่า `hmi-ambient-dune` เปิดอยู่ในแท็บ **Python**
+  2) กด **Program to Device** IDE ขึ้นการ์ด **Program your BENTO RPi** พร้อม PIN 6 หลัก ใช้ได้ 2 นาที (ภาพ A อย่าให้เห็น PIN ในคลิป)
+  3) ที่ reTerminal เปิด **Settings › BENTO IDE** พิมพ์ PIN 6 หลักจากการ์ดลงช่อง **PIN from BENTO IDE** (ภาพ B)
+  4) reTerminal ถาม **Enter your BENTO PIN** (ภาพ C) ใส่ BENTO PIN ของเจ้าของเครื่อง โค้ชเป็นผู้แจ้ง ไม่จดลงใบงานหรือคลิป
+  5) กลับมาที่ IDE การ์ด **Is this your board?** ขึ้น กด **Yes** (ภาพ D)
+  6) ดูช่อง **TERMINAL** ของ IDE ถ้าโปรแกรมยังไม่ขึ้นบอร์ด กด **Program to Device** อีกครั้ง
+  7) มองจอ reTerminal จนเห็นภาพเนินทราย ถ้าแก้ `LINES[1]` ไว้แล้ว ดูว่าประโยคกลางบนจอเป็นประโยคของเราหรือยัง
+  - **ควรเห็น:** การ์ด **Is this your board?** ขึ้นใน IDE หลังใส่ BENTO PIN ที่ reTerminal จากนั้น IDE ขึ้น **Upload Successful** บอร์ดรันโปรแกรม TERMINAL ขึ้นบรรทัด `Checking the pictures on the board...` และจอ reTerminal ขึ้นภาพเนินทราย นาฬิกา ประโยคกลาง และป้าย **SIM** ด้านบน (ภาพ E ส่งไฟล์ที่ยังไม่แก้ประโยค) reTerminal ไม่มีลูกบิด จอใช้ประโยคแถวกลาง `LINES[1]` เสมอ
+  - **ถ้าบอร์ดไม่พร้อม:** ดูผลของจอบน Emulator (ขั้น 4 ถึง 6 ด้านบน)
 
-  <img src="../../slides/img/course/s01-ret-pin.webp" alt="ซ้าย การ์ด BENTO RPi (reTerminal) ขวา ปุ่ม Connect และการ์ด Program your BENTO RPi ที่มี PIN 6 หลัก (PIN ถูกเบลอ)" width="560">
+  <img src="../../slides/img/course/rt_step2_ide_pin_card_masked.webp" alt="ภาพ A การ์ด Program your BENTO RPi ใน IDE พร้อมช่อง PIN 6 หลักที่ถูกปิดไว้" width="360">
 
-  <img src="../../slides/img/course/s02-ret-pin-entry.webp" alt="จอ reTerminal หน้าต่าง Enter your BENTO PIN ช่อง PIN 6 หลักยังว่าง และปุ่มตัวเลข" width="420">
-- **ผ่านเมื่อ:** Emulator แสดงประโยคที่แก้ทั้งไทยและอังกฤษ และเล่าลำดับต่อ reTerminal ได้ 4 ขั้น (Connect, PIN 6 หลัก, BENTO PIN 4 หลัก, Is this your board?)
-- **ติดขัด:** กด Program to Device แล้วไปหน้าขอ PIN แปลว่ายังไม่ได้ต่อ โค้ชทำขั้น Connect ก่อน
+  <img src="../../slides/img/course/rt_step1_settings_bento_ide.webp" alt="ภาพ B จอ reTerminal หน้า Settings BENTO IDE ช่อง PIN from BENTO IDE ว่าง 6 ช่อง" width="420">
+
+  <img src="../../slides/img/course/rt_step3_board_pin_pad_empty.webp" alt="ภาพ C จอ reTerminal หน้าต่าง Enter your BENTO PIN ช่องยังว่าง" width="420">
+
+  <img src="../../slides/img/course/rt_step4_is_this_your_board_masked.webp" alt="ภาพ D การ์ด Is this your board? ใน IDE ปุ่ม No และ Yes" width="360">
+
+  <img src="../../slides/img/course/rt_board_hmi-ambient-dune.webp" alt="ภาพ E จอ reTerminal เนินทราย นาฬิกา ประโยค ลมทะเลทรายพัดเงียบงัน และป้าย SIM" width="420">
+- **ผ่านเมื่อ:** Emulator แสดงประโยคที่แก้ทั้งไทยและอังกฤษ และเล่าลำดับต่อ reTerminal ได้ 4 ขั้น (Program to Device, PIN 6 หลักของ IDE, BENTO PIN ของเจ้าของเครื่อง, Is this your board?)
+- **ติดขัด:** PIN 6 หลักหมดอายุใน 2 นาที กด **Program to Device** ใหม่เพื่อขอ PIN ใหม่ · จับคู่ครั้งเดียวต่อคาบ กิจกรรมถัดไปส่งลงบอร์ดได้เลย
 
 ### กิจกรรม 2 เลือกและรันจอหน้างานของสายงานเรา
 - **เป้า:** รันจอหน้างานหนึ่งแถวใน Emulator ในโหมด SIM และอ่านว่าจอนี้ตอบคำถามอะไรของคนหน้างาน
@@ -136,7 +143,13 @@
   5) กด **Run on Emulator** ที่หัวตัวแก้ไข ดูจอ
   6) เขียนลงสมุดว่าคนที่ยืนดูจอนี้คือใคร จอตอบคำถามอะไร 3 ข้อ และวิดเจ็ตไหนตอบคำถามไหน
   - **ควรเห็น:** จอ Emulator ขึ้นป้าย **SIM สีเหลือง** (ยังไม่ต่อ Scene)
-- **ทำ (โค้ชสาธิตบน reTerminal ถ้าบอร์ดพร้อม):** โค้ชเลือกแถวของนักกีฬา 1 คน กด **Program to Device** แล้วอ่านผลที่จอบอร์ดหน้าห้อง **ถ้าบอร์ดไม่พร้อม:** ดูป้าย SIM บน Emulator แทน
+- **ทำ (ส่งลง reTerminal ของตัวเอง ถ้าบอร์ดพร้อม):** กด **Program to Device** ส่งแถวที่เลือกลง reTerminal (จับคู่ไว้แล้วในกิจกรรม 1) แล้วมองจอบอร์ด
+  - **ควรเห็น:** IDE ขึ้น **Upload Successful** จอ reTerminal ขึ้นจอของแถวนั้นพร้อมป้าย **SIM Set SCENE_IP first** (ตัวอย่างจอจริง แถวโรงงานและแถวร้านกาแฟ)
+
+  <img src="../../slides/img/course/rt_board_hmi-industry-scene-basic.webp" alt="จอ reTerminal แถวโรงงาน สายบรรจุขวด ความเร็วสาย ป้าย SIM Set SCENE_IP first" width="420">
+
+  <img src="../../slides/img/course/rt_board_hmi-pos-scene-basic.webp" alt="จอ reTerminal แถวร้านกาแฟ รอนานสุด ป้าย SIM Set SCENE_IP first" width="420">
+  - **ถ้าบอร์ดไม่พร้อม:** ดูป้าย SIM บน Emulator แทน
 - **ผ่านเมื่อ:** Emulator รันแถวที่เลือก มีป้าย **SIM สีเหลือง** และนักกีฬาชี้บนจอได้ว่าวิดเจ็ตไหนตอบคำถามไหน
 - **ติดขัด:** ขึ้น SIM ถูกแล้วสำหรับวันนี้ อย่าเดา IP ใส่เอง
 
@@ -256,10 +269,23 @@
 - **ติดขัด:** Emulator ยังขึ้น SIM แปลว่ายังไม่ได้วาง 5 บรรทัด (หรือถ้า Scene แชร์แล้ว ยังไม่ได้จับคู่ BENTO IDE ดูขั้น 2 ของ [สนามของฉัน](../../tracks/MY_SCENE_th.md)) หรือ `BROKER` ยังเป็น IP ของเครื่อง ภารกิจโรงงานขึ้นว่าเริ่มไม่ได้ ให้เปิดสวิตช์ 0 และ 1 ในแผงรีจิสเตอร์ PLC แท็บ **สวิตช์** ก่อน
 
 ### ความสามารถเพิ่มเติม (ไม่บังคับ): ทำเพิ่มถ้าเสร็จเร็ว
-- **เพิ่มเติม A: ปุ่ม F1 ของ reTerminal** เปิด [`rt-keys-was-pressed`](https://ide.bentoedge.com/?example=rt-keys-was-pressed) กด **Open in Python** แล้ว Run on Emulator ดูจอแผงไฟ จากนั้นอ่านโค้ดเรื่อง `was_pressed()` ต่างจาก `is_pressed()` อย่างไร (ปุ่ม F1 F2 F3 และไฟบนตัวเครื่องมีเฉพาะบน reTerminal จริง ถ้าบอร์ดพร้อม โค้ชกด Program to Device แล้วกดปุ่มให้ดู) **ผ่านเมื่อ:** อธิบายจากโค้ดได้ว่า `was_pressed()` เป็น True กี่ครั้งต่อการกดหนึ่งครั้ง และทำไมคนหน้างานที่ใส่ถุงมือชอบปุ่มจริงมากกว่าจอสัมผัส
+- **เพิ่มเติม A: ปุ่ม F1 ของ reTerminal** เปิด [`rt-keys-was-pressed`](https://ide.bentoedge.com/?example=rt-keys-was-pressed) กด **Open in Python** แล้ว Run on Emulator ดูจอแผงไฟ จากนั้นอ่านโค้ดเรื่อง `was_pressed()` ต่างจาก `is_pressed()` อย่างไร (ปุ่ม F1 F2 F3 และไฟบนตัวเครื่องมีเฉพาะบน reTerminal จริง ส่งลงบอร์ดดูจอได้ตามเพิ่มเติม E ขั้นกดปุ่มจริงโค้ชนำทำ: กดปุ่มแล้วอ่านว่าจอขึ้นอะไร) **ผ่านเมื่อ:** อธิบายจากโค้ดได้ว่า `was_pressed()` เป็น True กี่ครั้งต่อการกดหนึ่งครั้ง และทำไมคนหน้างานที่ใส่ถุงมือชอบปุ่มจริงมากกว่าจอสัมผัส
 - **เพิ่มเติม B: จอเดียวกันบน Eva Kit** เลือกแถวจากกิจกรรม 2 ที่ไม่ใช่ `hmi-farm-scene-basic`, `hmi-industry-scene-basic` และ `hmi-machine-control-scene-basic` (ค้นหาบน Eva Kit ไม่เจอ) เช่น [`hmi-water-supply-scene-basic`](https://ide.bentoedge.com/?example=hmi-water-supply-scene-basic) ที่หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit** (Eva Kit) แล้วเปิดลิงก์แถวเดิม กด **Open in HMI Studio** อีกครั้ง **ผ่านเมื่อ:** จอ Eva Kit รันแถวเดียวกัน และบอกได้ 2 จุดที่เลย์เอาต์ต่างกัน
-- **เพิ่มเติม C: LVGL ด้วยมือ** ที่หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit** (Eva Kit) แล้วเปิด [`aiot-s04-01-first-widgets`](https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets) กด **Open in Python** แล้ว Run on Emulator จากนั้นเติมบรรทัดสร้างวิดเจ็ตเอง 1 ชิ้น ต่อจากบรรทัดที่สร้างวิดเจ็ตชิ้นสุดท้าย **ผ่านเมื่อ:** ชี้ได้ว่าบรรทัดไหนสร้างวิดเจ็ต และบรรทัดไหนอัปเดตค่า
-- **เพิ่มเติม D: จอคุณภาพอากาศ** เปิด [`hmi-environment-air-quality`](https://ide.bentoedge.com/?example=hmi-environment-air-quality) กด **Open in Python** เว้น `SCENE_IP = ""` ไว้ แล้ว Run on Emulator (ถ้าบอร์ดพร้อม โค้ชส่งลง reTerminal ให้ดู) ดูว่าจอบอก AQI ของไทยด้วยสี คำ และคำแนะนำอย่างไร แล้วแตะปุ่มกลุ่มผู้อ่านสลับคำแนะนำของประชาชนทั่วไปกับกลุ่มเสี่ยง **ผ่านเมื่อ:** บอกได้ว่าคนเดินผ่านจออ่านอะไรก่อน และทำไมจอนี้แยกคำแนะนำตามกลุ่มผู้อ่าน
+- **เพิ่มเติม C: LVGL ด้วยมือ** ที่หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit** (Eva Kit) แล้วเปิด [`aiot-s04-01-first-widgets`](https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets) กด **Open in Python** แล้ว Run on Emulator จากนั้นเติมบรรทัดสร้างวิดเจ็ตเอง 1 ชิ้น ต่อจากบรรทัดที่สร้างวิดเจ็ตชิ้นสุดท้าย **ผ่านเมื่อ:** ชี้ได้ว่าบรรทัดไหนสร้างวิดเจ็ต และบรรทัดไหนอัปเดตค่า (ส่งลง reTerminal ได้ ดูเพิ่มเติม E)
+- **เพิ่มเติม D: จอคุณภาพอากาศ** เปิด [`hmi-environment-air-quality`](https://ide.bentoedge.com/?example=hmi-environment-air-quality) กด **Open in Python** เว้น `SCENE_IP = ""` ไว้ แล้ว Run on Emulator (ส่งลง reTerminal เองได้ ดูเพิ่มเติม E) ดูว่าจอบอก AQI ของไทยด้วยสี คำ และคำแนะนำอย่างไร แล้วแตะปุ่มกลุ่มผู้อ่านสลับคำแนะนำของประชาชนทั่วไปกับกลุ่มเสี่ยง **ผ่านเมื่อ:** บอกได้ว่าคนเดินผ่านจออ่านอะไรก่อน และทำไมจอนี้แยกคำแนะนำตามกลุ่มผู้อ่าน
+- **เพิ่มเติม E: ส่งตัวอย่างลง reTerminal แล้วดูจอจริง** ทำหลังจับคู่แล้วในกิจกรรม 1 เลือกการ์ด **BENTO RPi (reTerminal)** ที่ Welcome เปิดตัวอย่างด้วย **Open in Python** แล้วกด **Program to Device** (ถ้าบอร์ดไม่พร้อม กด Run on Emulator ดูจอเดียวกัน) ทุกตัว **ควรเห็น:** IDE ขึ้น **Upload Successful** บอร์ดรันโปรแกรม และจอที่มีป้าย **SIM** ใช้ค่าจำลอง
+  - [`aiot-s04-01-first-widgets`](https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets) **ควรเห็น:** จอ widget ตัวแรก ตัวนับ **0** ปุ่ม **ทักทาย** และ **ลาก่อน** TERMINAL ไม่พิมพ์อะไรของตัวอย่างเอง
+  - [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank) **ควรเห็น:** ถัง T-1 วงโค้งระดับน้ำ **ปั๊ม P-1: หยุด** ปุ่ม **เปิด/ปิดปั๊ม** และป้าย **SIM** TERMINAL ไม่พิมพ์อะไรของตัวอย่างเอง
+  - [`rt-keys-was-pressed`](https://ide.bentoedge.com/?example=rt-keys-was-pressed) **ควรเห็น:** ไฟกลมสามดวง **USR** **STA_RED** **STA_GREEN** ป้าย **กด F1 F2 F3** และ **กด TOP แล้ว 0 ครั้ง** ขั้นกดปุ่มจริงโค้ชนำทำ: กดปุ่มแล้วอ่านว่าจอขึ้นอะไร
+  - [`hmi-environment-air-quality`](https://ide.bentoedge.com/?example=hmi-environment-air-quality) **ควรเห็น:** AQI จาก PM2.5 พร้อมคำและคำแนะนำ ปุ่ม **ประชาชนทั่วไป** กับ **กลุ่มเสี่ยง** และป้าย **SIM** IDE ขึ้นบรรทัดขนาดภาพ
+
+  <img src="../../slides/img/course/rt_board_aiot-s04-01-first-widgets.webp" alt="จอ reTerminal widget ตัวแรก ตัวนับแตะ 0 ปุ่ม ทักทาย และ ลาก่อน" width="360">
+
+  <img src="../../slides/img/course/rt_board_tiny-tank.webp" alt="จอ reTerminal ถัง T-1 กับปั๊ม P-1 วงโค้งระดับน้ำ ปุ่มเปิดปิดปั๊ม ป้าย SIM" width="360">
+
+  <img src="../../slides/img/course/rt_board_rt-keys-was-pressed.webp" alt="จอ reTerminal กดหนึ่งครั้ง สลับไฟหนึ่งครั้ง ไฟกลมสามดวง USR STA_RED STA_GREEN และตัวนับกด TOP" width="360">
+
+  <img src="../../slides/img/course/rt_board_hmi-environment-air-quality.webp" alt="จอ reTerminal สถานีคุณภาพอากาศ AQI จาก PM2.5 ปุ่มประชาชนทั่วไปและกลุ่มเสี่ยง ป้าย SIM" width="360">
 
 ## 5. Design Thinking สัปดาห์นี้
 
@@ -306,8 +332,8 @@ s06 | กิจกรรม _ | มั่นใจ _/5 | ติด: ____________
 
 | อาการ | ลองทำ |
 |---|---|
-| reTerminal ไม่ยอมรับ PIN | ดูว่าพิมพ์ที่ Settings › BENTO IDE ช่อง PIN from BENTO IDE และ PIN ยังไม่หมดอายุ ถ้าหมดให้กด Connect ใหม่เพื่อขอ PIN ใหม่ reTerminal กับโน้ตบุ๊กต้องอยู่วง Wi-Fi เดียวกัน |
-| กด Program to Device แล้วไปหน้าขอ PIN | ยังไม่ได้ต่อ ทำข้อ Connect ในเตรียมสนามก่อน |
+| reTerminal ไม่ยอมรับ PIN | ดูว่าพิมพ์ที่ Settings › BENTO IDE ช่อง PIN from BENTO IDE และ PIN ยังไม่หมดอายุ ถ้าหมดให้กด Program to Device ใหม่เพื่อขอ PIN ใหม่ reTerminal กับโน้ตบุ๊กต้องอยู่วง Wi-Fi เดียวกัน |
+| กด Program to Device แล้วไปหน้าขอ PIN | ยังไม่ได้จับคู่ ทำกิจกรรม 1 ขั้นจับคู่ด้วย PIN ก่อน |
 | เปิดตัวอย่างแล้วจอใน Emulator เป็น 800x480 | หน้า Welcome ยังเลือก Eva Kit อยู่ กลับไปเลือก reTerminal แล้วเปิดตัวอย่างใหม่ |
 | Studio บอกว่าบอร์ดของ Studio กับ IDE ไม่ตรงกัน | เลือกบอร์ดใน IDE ให้ตรงกับ Studio ก่อนกด Emulator ใน Studio |
 | กด Emulator ใน Studio แล้วขึ้น ตัวแก้ไขมีโค้ดอยู่แล้ว | ตัวแก้ไขมีโค้ดที่แก้เอง กด แทนที่ด้วย … (โค้ดเดิมเก็บในประวัติ) แล้วแก้ `CLIENT` ใหม่ |
@@ -316,7 +342,7 @@ s06 | กิจกรรม _ | มั่นใจ _/5 | ติด: ____________
 | ข้อความภาษาไทยถูกตัด | ป้ายหนึ่งชิ้นรับได้ราว 126 ไบต์ ภาษาไทยตัวละ 3 ไบต์ (นับสระและวรรณยุกต์) ย่อหรือแบ่งเป็นสองป้าย |
 | เห็นสี่เหลี่ยมแทน ° | ป้ายที่มีภาษาไทยแสดง ° ไม่ได้ เขียน C หรือแยก °C เป็นป้ายของตัวเอง |
 | แก้ในบรรทัดระหว่างเครื่องหมายแล้วหาย | ส่วนนั้น Studio ดูแล การสร้างโค้ดครั้งต่อไปเขียนทับ ย้ายการแก้ไปทำใน Studio หรือนอกเครื่องหมาย |
-| reTerminal ถามรหัส **BENTO PIN** 4 หลักของเครื่อง (รหัสประจำเครื่อง) | โค้ชเป็นผู้แจ้ง ใส่แล้วจึงขึ้นการ์ด Is this your board? |
+| reTerminal ถามรหัส **BENTO PIN** ของเครื่อง (รหัสประจำเครื่อง) | โค้ชเป็นผู้แจ้ง ใส่แล้วจึงขึ้นการ์ด Is this your board? |
 | IDE ภาษาไทยไม่มีการ์ด Is this your board? | การ์ดเดียวกันขึ้นเป็น ใช่บอร์ดของคุณไหม ยืนยันที่การ์ดนั้น |
 | IDE ให้เลือกบอร์ดตอนเปิดตัวอย่างครั้งแรก | กดลูกศร **›** ทางขวาของแถวการ์ด แล้วคลิกการ์ด **BENTO RPi (reTerminal)** อย่าเลือก TESAIoT Dev Kit ที่ถูกเน้นไว้เป็นค่าแรก |
 | อยากเปิดตัวอย่างจากใน IDE แทนลิงก์ | กด **Examples** พิมพ์ชื่อตัวอย่าง เช่น `hmi-ambient-dune` ในช่อง Search examples... แล้วกด **Open in Python** |
