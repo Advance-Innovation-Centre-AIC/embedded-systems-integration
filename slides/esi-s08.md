@@ -296,15 +296,15 @@ Embedded Systems Integration · คาบ 8 / 15
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.78em;line-height:1.3;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>1 เครื่องสถานะ</b></td><td>ชี้ภาพป้าย SIM → LIVE → ขาด ถามห้องว่า "ป้ายบนจอเราเป็นได้กี่สถานะพร้อมกัน"</td><td>เปิด <code>aiot-s12-01-state-machine</code> รัน ดูป้าย OK → WARN → ALERT แล้วสลับลำดับตรวจใน <code>level_of()</code> รันซ้ำ</td><td>เขียนเงื่อนไขเตือนหลายระดับให้ถูกลำดับ: ตรวจระดับเข้มสุดก่อน ไม่งั้นป้ายแดงไม่มีวันขึ้น</td></tr>
-<tr><td><b>2 HUD ในเกม = HMI ของฉัน</b></td><td>ชี้จอ reTerminal ฟาร์มบ้านสวน ถามห้องว่า "ใน 3 วินาที เห็นอะไรก่อน" แล้วไล่สี่อย่างที่ต้องเห็น</td><td>เปิด <code>hmi-ai-machine-vibration</code> รัน มอง 3 วินาที หันหนี ตอบว่าปกติไหม ต้องทำอะไร แล้วชี้สี่อย่างบนจอ</td><td>วางป้ายสถานะ ตัวเลขใหญ่ คำบอก และปุ่มรับทราบบนจอของเรา ให้คนอ่านรู้เรื่องใน 3 วินาที</td></tr>
+<tr><td><b>1 ต่อจากคาบ 7</b></td><td>ชี้ป้าย SIM → LIVE → ขาด ของจอ reTerminal ที่ทำในคาบ 7 ถามห้องว่า "ป้ายบนจอเราเป็นได้กี่สถานะพร้อมกัน"</td><td>เปิด <code>reterminal_panel.py</code> ของคาบ 7 หา <code>STALE_MS</code> กับ <code>judge()</code> แล้วตอบว่าถ้าเช็กระดับก่อนเช็กว่าข้อมูลขาด ตอน Eva เงียบจอจะขึ้นอะไร</td><td>วันนี้ต่อยอดคู่ไฟล์คาบ 7 เป็น IoT App ของเรา เขียนเงื่อนไขเตือนหลายระดับให้ถูกลำดับ ตรวจระดับเข้มสุดก่อน (ลำดับนี้เรียนจากคาบ 3 แล้ว)</td></tr>
+<tr><td><b>2 ต่อจากคาบ 6: HUD ในเกม = HMI ของฉัน</b></td><td>ทวนว่าคาบ 6 ทดสอบ 3 วินาที ชี้จอ reTerminal ฟาร์มบ้านสวน ถามห้องว่า "ใน 3 วินาที เห็นอะไรก่อน" แล้วไล่สี่อย่างที่ต้องเห็น</td><td>เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> (ตัวอย่าง Eva Kit) กด Open in Python แล้ว Run on Emulator มอง 3 วินาที หันหนี ตอบว่าปกติไหม ต้องทำอะไร แล้วชี้สี่อย่างบนจอ</td><td>วางป้ายสถานะ ตัวเลขใหญ่ คำบอก และปุ่มรับทราบบนจอของเรา ให้คนอ่านรู้เรื่องใน 3 วินาที</td></tr>
 </tbody></table>
 <p style="font-size:.8em;margin-top:.5em">รวมราว 8 นาที · วิดีโอ State Machines ดูเป็นการบ้าน</p>
 </div>
 
 ---
 
-## เครื่องสถานะ: จออยู่ในสถานะเดียวเสมอ
+## ทวนจากคาบ 3 และ 7: เครื่องสถานะ จออยู่ในสถานะเดียวเสมอ
 
 <div class="fig">
 <svg viewBox="0 0 1100 380" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:380px" role="img" aria-label="ป้ายของจอหน้างานเป็นเครื่องสถานะ SIM ไป LIVE เมื่อได้ค่าแรก LIVE ไปขาดเมื่อค่าไม่มาเกิน STALE_MS ขาดกลับ LIVE เมื่อค่าใหม่มา">
@@ -332,36 +332,13 @@ Embedded Systems Integration · คาบ 8 / 15
 </svg>
 </div>
 
-ป้ายมีได้ทีละสถานะเดียว SIM เปลี่ยนเป็น LIVE เมื่อได้ค่าแรก และเปลี่ยนเป็น ขาด เมื่อไม่มีค่าใหม่นานเกิน STALE_MS
+คาบ 3 เขียน <code>level_of()</code> ไล่จากเข้มที่สุดลงมา คาบ 7 ใช้หลักเดียวกันกับป้ายของจอ · ป้ายมีได้ทีละสถานะเดียว SIM เปลี่ยนเป็น LIVE เมื่อได้ค่าแรก และเปลี่ยนเป็น ขาด เมื่อไม่มีค่าใหม่นานเกิน STALE_MS
 
 <div class="credit">ป้าย SIM / LIVE / ขาด ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a></div>
 
 ---
 
-## ลองเล่น: สามสถานะกับเส้นแบ่ง
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอสามสถานะ ค่าที่วัด สถานะ OK เปลี่ยนสถานะ 4 ครั้ง กราฟพร้อมเส้น WARN และ ALERT"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank">aiot-s12-01-state-machine</a></div>
-</div>
-<div>
-<ol class="steps">
-<li><span>คลิกลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a> ให้ BENTO IDE เปิดตัวอย่างนี้</span></li>
-<li><span>กด <b>Open in Python</b></span></li>
-<li><span>กด <b>Run on Emulator</b></span></li>
-<li><span>ดูป้ายสถานะตัวใหญ่เปลี่ยน OK → WARN → ALERT ตามเส้นส้มและเส้นแดง</span></li>
-<li><span>เปิดลิ้นชัก Console ดูว่าบันทึกเฉพาะตอนสถานะเปลี่ยน</span></li>
-<li><span>ใน <code>level_of()</code> สลับให้ตรวจ <code>WARN_LIMIT</code> ก่อน <code>ALERT_LIMIT</code></span></li>
-<li><span>กด <b>Run on Emulator</b> อีกครั้ง</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> จบชุดข้อมูลเปลี่ยนสถานะ 4 ครั้งจาก 15 รอบ · พอสลับลำดับ ป้ายไม่มีทางเป็น ALERT เลย จึงต้องไล่จากเข้มที่สุดลงมา</div>
-</div>
-</div>
-
----
-
-## จอของเราทำแบบ HUD ในเกม สี่อย่างที่ต้องเห็นใน 3 วินาที
+## ทวนจากคาบ 6: จอของเราทำแบบ HUD ในเกม สี่อย่างที่ต้องเห็นใน 3 วินาที
 
 <div class="cols">
 <div class="c55">
@@ -379,27 +356,7 @@ Embedded Systems Integration · คาบ 8 / 15
 </div>
 </div>
 
-<div class="credit">ทดสอบ 3 วินาทีจากคาบ 6</div>
-
----
-
-## ลองเล่น: หาสี่อย่างนั้นในจอจริง
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น สถานะปกติ ตัวเลข 0 เปอร์เซ็นต์ ปุ่มรับทราบ บรรทัดล่างตั้งค่า SCENE_IP ก่อน" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank">hmi-ai-machine-vibration</a> (ตัวอย่าง Eva Kit เท่านั้น)</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>กด <b>Welcome</b> เลือก <b>PSoC Edge Eval Kit</b> แล้วกด ✕ ปิดหน้าต่าง<br>คลิกลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a> ให้ IDE เปิดตัวอย่าง<br>กด <b>Open in Python</b><br>กด <b>Run on Emulator</b></span></li>
-<li><span>มองจอ 3 วินาที แล้วหันหน้าหนี ตอบ: ปกติไหม ต้องทำอะไร</span></li>
-<li><span>ชี้ 4 อย่าง: ป้ายสถานะ · ตัวเลขใหญ่ · คำบอก · ปุ่มรับทราบ</span></li>
-<li><span>จดว่าจอของเราวันนี้จะวางสี่อย่างนี้ตรงไหน</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> คำ "ปกติ" คู่กับไฟเขียว · ตัวเลข % ตัวใหญ่ขวาบน · ปุ่ม <b>รับทราบ</b> · บรรทัดล่าง <b>ตั้งค่า SCENE_IP ก่อน</b> (ยังไม่ต่อ Scene จึงเป็นป้ายเหลือง) · ลิงก์ไม่เปิด ค้นชื่อตัวอย่างใน Example Explorer ของบอร์ด Eva</div>
-</div>
-</div>
+<div class="credit">ทดสอบ 3 วินาทีจากคาบ 6 · วันนี้ใช้กับจอของเรา (ลองตามแถว 2 ของตารางหน้าก่อน)</div>
 
 ---
 
@@ -467,7 +424,7 @@ Embedded Systems Integration · คาบ 8 / 15
 
 <!-- /video:yz4g87XapQ0 -->
 
-## Eva Kit วัดอะไรได้จริง (ใช้คิดไอเดีย)
+## ทวนจากคาบ 2–4: Eva Kit วัดอะไรได้จริง (ใช้คิดไอเดีย)
 
 <div class="trio" style="grid-template-columns:repeat(3,1fr);gap:10px 14px">
 <figure><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="จอลูกบิดตั้งอุณหภูมิ" style="max-height:165px"><figcaption><b>ลูกบิด POTEN</b> <code>s["pot"]["percent"]</code> · ระดับน้ำ ความชื้น (เป็นค่า <b>แทน</b> ต้องบอกบนจอ)</figcaption></figure>
