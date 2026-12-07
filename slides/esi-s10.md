@@ -40,6 +40,7 @@ section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
 section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
 section.sec a { color:#fff; text-decoration:underline; }
 section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+section.sec table.prep th, section.sec table.prep td { background:rgba(0,0,0,.28); color:#fff; border:1px solid rgba(255,255,255,.4); padding:.3em .5em; text-align:left; vertical-align:top; } section.sec table.prep th { background:rgba(0,0,0,.5); } section.sec table.prep tr { background:none; }
 .chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
 .chal b { color:#bf360c; }
 section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
@@ -227,8 +228,16 @@ Embedded Systems Integration · คาบ 10 / 15
 # ปูพื้นก่อนลงมือ: กรรมการตรวจอะไร และจอต้องบอกสถานะอย่างไร
 
 <div class="anim-in">
-<div class="flow"><b>ภารกิจ<br>ตรวจอย่างไร</b><i>→</i><b>gateway/status<br>ชื่อคำเตือน</b><i>→</i><b>ภาษาสถานะ<br>สี จังหวะ คำ เสียง</b><i>→</i><b>รีจิสเตอร์ PLC<br>Modbus TCP</b><i>→</i><b>13 ข้อ<br>+ HMI Studio</b></div>
-<div class="lead">โค้ชรัน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> เปิดเครื่องอัดจากแท็บ สวิตช์ แล้วกด เริ่ม ภารกิจม่านแสง แล้วเปิดแผงรีจิสเตอร์ให้ดู (อ่านใน Emulator เท่านั้น: โค้ชเฉลยผลบนจอ) ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.64em;line-height:1.3;color:#fff">
+<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<tbody>
+<tr><td><b>1 ภารกิจตรวจอย่างไร</b></td><td>ชี้กราฟนับเวลา บอกว่าภารกิจดูข้อความที่บอร์ดส่ง ไม่ได้ดูว่าจอสวยไหม</td><td>เลือก <b>ถังน้ำเล็ก</b> กด ×10 กด <b>ถังน้ำเกือบหมด</b> แล้วหาแถว <code>tiny/pump/cmd</code> ในแผงข้อความ</td><td>รู้ว่าภารกิจนับจากข้อความที่บอร์ดส่งทันเวลา จึงแก้ที่การส่ง ไม่ใช่แต่งจอเพิ่ม</td></tr>
+<tr><td><b>2 ชื่อคำเตือนที่บอร์ดส่ง</b></td><td>เปิด <code>hmi-machine-control-scene-mid</code> ชี้ <code>send()</code> ที่ใส่ชื่อคำเตือนลงข้อความ</td><td>เปิดแท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> แล้วอ่านบรรทัด <b>ค่าตอนตัดสิน</b></td><td>รู้ว่าจอเตือนอย่างเดียวไม่พอ ต้องส่งชื่อคำเตือนด้วย และดูค่าตอนตัดสินเมื่อผลไม่ตรงที่คิด</td></tr>
+<tr><td><b>3 ภาษาสถานะ</b></td><td>ชี้ภาพสี จังหวะ คำ เสียง ถามห้องว่าคนตาบอดสีอ่านจอนี้ได้ไหม</td><td>เปิด <code>hmi-machine-control-scene-mid</code> ใน Emulator หาคำบอกสถานะทุกคำบนจอ จดว่าแต่ละคำใช้สีอะไร</td><td>ออกแบบจอให้บอกสถานะด้วยคำและจังหวะด้วย ไม่พึ่งสีอย่างเดียว</td></tr>
+<tr><td><b>4 รีจิสเตอร์ PLC</b></td><td>ชี้ภาพบอร์ดถาม PLC ทีละครั้ง ได้ 599 หาร 10 เป็น 59.9 % แล้วสาธิตเปิดเซิร์ฟเวอร์ Modbus</td><td>เลือก <b>ฟาร์มผัก</b> เปิดแผงรีจิสเตอร์ PLC แท็บ <b>ค่าวัด</b> อ่านแถว <b>ระดับถัง</b> หาร 10 เทียบกับการ์ด</td><td>อ่านค่าจาก PLC แล้วแปลงเป็นหน่วยจริงได้ ก่อนเชื่อตัวเลขบนจอ</td></tr>
+<tr><td><b>5 13 ข้อ + HMI Studio</b></td><td>เปิดรายงานตรวจ 13 ข้อ ชี้ข้อ 1–9 อ่านจากโค้ด ข้อ 10–13 ต้องรันจริง</td><td>เปิด <code>hmi-industry-scene-basic</code> หาบรรทัด <code>PREFIX</code> กับ <code>send()</code> ที่ตอบข้อ 2 และข้อ 6</td><td>รู้ก่อนส่งงานว่าข้อไหนตรวจจากโค้ดได้ ข้อไหนต้องรันจริง และแก้จอใน HMI Studio โดยโค้ดของเรายังอยู่</td></tr>
+</tbody></table>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 20 นาที · วิดีโอ 3 เรื่อง (ม่านแสง สีของ HMI การจัดการสัญญาณเตือน) ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -319,22 +328,6 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 ---
 
-<!-- video:KRP1hmwmsbI -->
-## ดูวิดีโอ: Machine Safety: Banner Light Curtains Principles of Operations
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/KRP1hmwmsbI" title="Machine Safety: Banner Light Curtains Principles of Operations" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Machine Safety: Banner Light Curtains Principles of Operations</b><br>ช่อง Banner Engineering · ราว 4 นาที<br><a href="https://www.youtube.com/watch?v=KRP1hmwmsbI" target="_blank" rel="noopener">youtube.com/watch?v=KRP1hmwmsbI</a></p>
-<p><b>ดูอะไร:</b> ดูว่าลำแสงที่ถูกบังทำให้เครื่องหยุดทันที ก่อนมือคนจะถึงจุดอันตราย</p>
-<p><b>ดูแล้วตอบ:</b> เมื่อม่านแสงถูกบัง จอของเราต้องบอกอะไร และใครเป็นคนสั่งให้เครื่องกลับมาทำงานได้</p>
-</div>
-</div>
-
----
-
-<!-- /video:KRP1hmwmsbI -->
-
 ## ลองเล่น: ให้ Scene ตรวจให้ แล้วอ่าน "ค่าตอนตัดสิน"
 
 <div class="play">
@@ -391,38 +384,6 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 ยิ่งรุนแรงยิ่งเร่ง ไม่พึ่งสีอย่างเดียว คนตาบอดสีอ่านจังหวะกับคำได้ · เตือนถี่เกินไป คนจะเลิกฟัง
 
 ---
-
-<!-- video:AWrz6hwF5eE -->
-## ดูวิดีโอ: High-Performance HMI Colors | Palettes and Inspiration
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/AWrz6hwF5eE" title="High-Performance HMI Colors | Palettes and Inspiration" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>High-Performance HMI Colors | Palettes and Inspiration</b><br>ช่อง RealPars · ราว 7 นาที<br><a href="https://www.youtube.com/watch?v=AWrz6hwF5eE" target="_blank" rel="noopener">youtube.com/watch?v=AWrz6hwF5eE</a></p>
-<p><b>ดูอะไร:</b> สังเกตว่าสีแต่ละสีมีความหมายเดียวทั้งจอ ไม่ใช้สีเตือนเพื่อความสวย</p>
-<p><b>ดูแล้วตอบ:</b> สถานะเตือนของเราใช้สี คำ และเสียงตรงกันทุกช่องทางแล้วหรือยัง ตรงไหนยังขัดกัน</p>
-</div>
-</div>
-
----
-
-<!-- /video:AWrz6hwF5eE -->
-
-<!-- video:1JnchSrDH1M -->
-## ดูวิดีโอ: Alarm Management Overview
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/1JnchSrDH1M" title="Alarm Management Overview" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Alarm Management Overview</b><br>ช่อง Yokogawa: Industrial Automation · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=1JnchSrDH1M" target="_blank" rel="noopener">youtube.com/watch?v=1JnchSrDH1M</a></p>
-<p><b>ดูอะไร:</b> ฟังว่าสัญญาณเตือนที่มากเกินไปทำให้คนพลาดเรื่องสำคัญ</p>
-<p><b>ดูแล้วตอบ:</b> สัญญาณเตือนแต่ละอันบนจอของเรา บอกให้คนหน้างานทำอะไรต่อ ถ้าไม่มีคำตอบ ควรเป็นสัญญาณเตือนไหม</p>
-</div>
-</div>
-
----
-
-<!-- /video:1JnchSrDH1M -->
 
 ## ลองเล่น: หาภาษาสถานะบนจอตัวอย่างระดับกลาง
 
@@ -1037,6 +998,48 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 ---
 
 <!-- clip:end -->
+
+<!-- video:KRP1hmwmsbI -->
+## การบ้าน ดูวิดีโอ: Machine Safety: Banner Light Curtains Principles of Operations
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/KRP1hmwmsbI" title="Machine Safety: Banner Light Curtains Principles of Operations" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Machine Safety: Banner Light Curtains Principles of Operations</b><br>ช่อง Banner Engineering · ราว 4 นาที<br><a href="https://www.youtube.com/watch?v=KRP1hmwmsbI" target="_blank" rel="noopener">youtube.com/watch?v=KRP1hmwmsbI</a></p>
+<p><b>ดูอะไร:</b> ดูว่าลำแสงที่ถูกบังทำให้เครื่องหยุดทันที ก่อนมือคนจะถึงจุดอันตราย</p>
+<p><b>ดูแล้วตอบ:</b> เมื่อม่านแสงถูกบัง จอของเราต้องบอกอะไร และใครเป็นคนสั่งให้เครื่องกลับมาทำงานได้</p>
+</div>
+</div>
+
+---
+
+<!-- video:AWrz6hwF5eE -->
+## การบ้าน ดูวิดีโอ: High-Performance HMI Colors | Palettes and Inspiration
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/AWrz6hwF5eE" title="High-Performance HMI Colors | Palettes and Inspiration" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>High-Performance HMI Colors | Palettes and Inspiration</b><br>ช่อง RealPars · ราว 7 นาที<br><a href="https://www.youtube.com/watch?v=AWrz6hwF5eE" target="_blank" rel="noopener">youtube.com/watch?v=AWrz6hwF5eE</a></p>
+<p><b>ดูอะไร:</b> สังเกตว่าสีแต่ละสีมีความหมายเดียวทั้งจอ ไม่ใช้สีเตือนเพื่อความสวย</p>
+<p><b>ดูแล้วตอบ:</b> สถานะเตือนของเราใช้สี คำ และเสียงตรงกันทุกช่องทางแล้วหรือยัง ตรงไหนยังขัดกัน</p>
+</div>
+</div>
+
+---
+
+<!-- video:1JnchSrDH1M -->
+## การบ้าน ดูวิดีโอ: Alarm Management Overview
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/1JnchSrDH1M" title="Alarm Management Overview" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Alarm Management Overview</b><br>ช่อง Yokogawa: Industrial Automation · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=1JnchSrDH1M" target="_blank" rel="noopener">youtube.com/watch?v=1JnchSrDH1M</a></p>
+<p><b>ดูอะไร:</b> ฟังว่าสัญญาณเตือนที่มากเกินไปทำให้คนพลาดเรื่องสำคัญ</p>
+<p><b>ดูแล้วตอบ:</b> สัญญาณเตือนแต่ละอันบนจอของเรา บอกให้คนหน้างานทำอะไรต่อ ถ้าไม่มีคำตอบ ควรเป็นสัญญาณเตือนไหม</p>
+</div>
+</div>
+
+---
 
 ## สรุปท้ายคาบ (5 นาที)
 
