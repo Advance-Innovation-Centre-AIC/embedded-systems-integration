@@ -347,22 +347,22 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <style scoped>table{font-size:.72em} td,th{padding:2px 8px} td img{height:28px !important}</style>
 
-<div class="tip" style="font-size:.7em"><b>หาแถวของสายตัวเองแถวเดียว</b> แล้วจด id ตัวอย่างกับชื่อภารกิจ <b>ผลที่โค้ชรันจริง</b> คือภารกิจของระบบเดียวกันกับตัว basic ใน Emulator (Scene 0.7.3) <b>ตัว mid แถวที่ไม่ได้เขียนผลไว้</b> โค้ชเฉลยบนจอ ส่วน <code>ai_cough_trend</code> กับ <code>stale_gauge</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (อ่านและรันใน Emulator เท่านั้น)</div>
+<div class="tip" style="font-size:.6em"><b>หาแถวของสายตัวเองแถวเดียว</b> แล้วจด id ตัวอย่างกับชื่อภารกิจ <b>ผลที่โค้ชรันจริง</b> คือภารกิจของระบบเดียวกันกับตัว basic ใน Emulator (Scene 0.7.3) <b>ตัว mid แถวที่ไม่ได้เขียนผลไว้</b> "รันเองแล้วจด" = รันแล้วจดผลที่การ์ดสรุป ให้โค้ชตรวจ ส่วน <code>ai_cough_trend</code> กับ <code>stale_gauge</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (อ่านและรันใน Emulator เท่านั้น)</div>
 
 | จอ | ตัวอย่างระดับกลาง | ภารกิจ | ผลที่โค้ชรันจริง |
 |---|---|---|---|
 | <img src="img/ex/hmi-logistics-scene-mid.webp" alt="จอห้องเย็น" style="height:34px;filter:none"> | [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid) | `man_trap` คนติดในห้องแช่แข็ง | ผ่าน แก้ชื่อแล้วไม่ผ่าน |
 |  | [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) | `fridge_door` ประตูตู้แช่เปิดค้าง | ผ่าน แก้ชื่อแล้วไม่ผ่าน |
-|  | [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid) | `supervisory` วาล์วสปริงเกอร์ปิด, `fire_sequence` | supervisory ผ่าน, fire_sequence โค้ชเฉลยบนจอ |
-|  | [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `order_fuel` | โค้ชเฉลยบนจอ |
+|  | [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid) | `supervisory` วาล์วสปริงเกอร์ปิด, `fire_sequence` | supervisory ผ่าน, fire_sequence รันเองแล้วจด |
+|  | [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `order_fuel` | รันเองแล้วจด |
 | <img src="img/ex/hmi-elder-care-scene-mid.webp" alt="จอบ้านพักผู้สูงอายุ" style="height:34px;filter:none"> | [`hmi-elder-care-scene-mid`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid) | `med_cabinet` ตู้ยาเปิดค้าง | ผ่าน |
-| <img src="img/ex/hmi-healthcare-scene-mid.webp" alt="จอหอผู้ป่วย" style="height:34px;filter:none"> | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) | `fridge_excursion`, `ai_cough_trend` | `ai_cough_trend` ผ่าน, fridge_excursion โค้ชเฉลยบนจอ |
-|  | [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) | `pressor_handover` | โค้ชเฉลยบนจอ |
-| <img src="img/ex/hmi-city-ops-scene-mid.webp" alt="จอศูนย์ปฏิบัติการเมือง" style="height:34px;filter:none"> | [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) | `ambulance_route` รถพยาบาล, `street_flood` | ambulance_route ผ่าน แก้ชื่อแล้วไม่ผ่าน, street_flood โค้ชเฉลยบนจอ |
+| <img src="img/ex/hmi-healthcare-scene-mid.webp" alt="จอหอผู้ป่วย" style="height:34px;filter:none"> | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) | `fridge_excursion`, `ai_cough_trend` | `ai_cough_trend` ผ่าน, fridge_excursion รันเองแล้วจด |
+|  | [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) | `pressor_handover` | รันเองแล้วจด |
+| <img src="img/ex/hmi-city-ops-scene-mid.webp" alt="จอศูนย์ปฏิบัติการเมือง" style="height:34px;filter:none"> | [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) | `ambulance_route` รถพยาบาล, `street_flood` | ambulance_route ผ่าน แก้ชื่อแล้วไม่ผ่าน, street_flood รันเองแล้วจด |
 |  | [`hmi-building-scene-mid`](https://ide.bentoedge.com/?example=hmi-building-scene-mid) | `server_room_hot` ห้องเซิร์ฟเวอร์ร้อน | ผ่าน แก้ชื่อแล้วไม่ผ่าน |
 |  | [`hmi-energy-scene-mid`](https://ide.bentoedge.com/?example=hmi-energy-scene-mid) | `overvoltage` แรงดันไฟสูง | ผ่าน แก้ชื่อแล้วไม่ผ่าน |
-|  | [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) | `pm_alert` ฝุ่น PM2.5, `stale_gauge` | `stale_gauge` ผ่าน, pm_alert โค้ชเฉลยบนจอ |
-| <img src="img/ex/hmi-datacenter-scene-mid.webp" alt="จอห้องเซิร์ฟเวอร์" style="height:34px;filter:none"> | [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) | `hot_spot` จุดร้อนห้องเครื่อง | โค้ชเฉลยบนจอ |
+|  | [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) | `pm_alert` ฝุ่น PM2.5, `stale_gauge` | `stale_gauge` ผ่าน, pm_alert รันเองแล้วจด |
+| <img src="img/ex/hmi-datacenter-scene-mid.webp" alt="จอห้องเซิร์ฟเวอร์" style="height:34px;filter:none"> | [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) | `hot_spot` จุดร้อนห้องเครื่อง | รันเองแล้วจด |
 
 <div class="no" style="font-size:.7em">ไม่ใช้ทำกิจกรรม: <code>desat_escalation</code>, <code>defrost_mask</code>, <code>tou_dispatch</code>, <code>hmi-cpap-scene-*</code></div>
 
@@ -376,9 +376,9 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 | จอ | ตัวอย่าง | ภารกิจ | ผลที่โค้ชรันจริง |
 |---|---|---|---|
-| <img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด" style="height:34px;filter:none"> | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) | `curtain_stop` ม่านแสงถูกบัง | โค้ชเฉลยบนจอ |
+| <img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด" style="height:34px;filter:none"> | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) | `curtain_stop` ม่านแสงถูกบัง | รันเองแล้วจด |
 | <img src="img/ex/hmi-farm-scene-mid.webp" alt="จอฟาร์มผัก" style="height:34px;filter:none"> | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) | `fail_safe_soil`, `auto_fill`, `plc_offline`, `valve_stuck` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-|  | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก, `ai_motor_advisory`, `drive_trip`, `oee_unknown` | `ai_motor_advisory`, `drive_trip`, `oee_unknown` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ส่วน `air_low` ตัว basic ผ่าน แก้ชื่อแล้วไม่ผ่าน ตัว mid โค้ชเฉลยบนจอ |
+|  | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก, `ai_motor_advisory`, `drive_trip`, `oee_unknown` | `ai_motor_advisory`, `drive_trip`, `oee_unknown` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ส่วน `air_low` ตัว basic ผ่าน แก้ชื่อแล้วไม่ผ่าน ตัว mid รันเองแล้วจด |
 | | [`hmi-living-scene-mid`](https://ide.bentoedge.com/?example=hmi-living-scene-mid) | `ai_baby_cry` AI ได้ยินเสียงลูกร้อง | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | <img src="img/ex/modbus-register-browser.webp" alt="จอตารางรีจิสเตอร์" style="height:34px;filter:none"> | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) | อ่านรีจิสเตอร์ (ไม่มีภารกิจ) | อ่านอย่างเดียว |
 | <img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ" style="height:34px;filter:none"> | [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) | เติมน้ำผ่าน PLC (เขียน coil บรรทัด 223) | เขียนได้เมื่อเปิดช่วงที่เขียนได้ |
@@ -402,7 +402,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <li><span>ใน IDE เลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code> วางทับ แล้วกด <b>Run on Emulator</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แผง <b>ต่อบอร์ด</b> ขึ้นชื่อบอร์ดของตัวอย่าง (ในภาพ <code>bento-pos-basic-…</code>) พร้อมคำว่า <b>Connected</b></div>
-<div class="hasb"><b>ถ้ามีบอร์ด</b> ลงตัวอย่างเดียวกันบน reTerminal ด้วย <b>Program to Device</b> (จับคู่ PIN ครั้งเดียวต่อคาบ ตามคาบ 6) ป้ายมุมจอเป็น <b>SIM  Set SCENE_IP first</b> จนกว่าจะต่อ Scene ส่วนต่อ Scene จริงจนป้ายเป็น <b>LIVE</b> โค้ชสาธิต</div>
+<div class="hasb"><b>ถ้ามีบอร์ด</b> ลงตัวอย่างเดียวกันบน reTerminal ด้วย <b>Program to Device</b> (จับคู่ PIN ครั้งเดียวต่อคาบ ตามคาบ 6) ป้ายมุมจอเป็น <b>SIM</b> ตามด้วยข้อความสีเหลือง จนกว่าจะต่อ Scene ส่วนต่อ Scene จริงจนป้ายเป็น <b>LIVE</b> โค้ชสาธิต</div>
 </div>
 </div>
 
@@ -424,7 +424,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <li><span>ที่ Scene เปิดแผงเหตุขัดข้อง แล้วกดแท็บ <b>ภารกิจ</b> เลือกภารกิจของสายเราตามตาราง<br>กด <b>ใช้ ×N</b> ถ้าขึ้น แล้วกด <b>เริ่ม</b></span></li>
 <li><span>ดูแต่ละข้อจนสรุปผล อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> การ์ดสรุปขึ้นผลอย่างใดอย่างหนึ่ง: <b>ผ่าน</b>, <b>ไม่ผ่าน</b> หรือ <b>ยังตัดสินไม่ได้</b> ตัวอย่างจริงของโค้ช (<code>hmi-pos-scene-basic</code> ภารกิจ <code>fridge_door</code>) ขึ้นว่าผ่านทุกข้อใน 31.7 วินาที ตัว mid ของสายเรา: โค้ชเฉลยบนจอ</div>
+<div class="see"><b>ควรเห็น</b> การ์ดสรุปขึ้นผลอย่างใดอย่างหนึ่ง: <b>ผ่าน</b>, <b>ไม่ผ่าน</b> หรือ <b>ยังตัดสินไม่ได้</b> ตัวอย่างจริงของโค้ช (<code>hmi-pos-scene-basic</code> ภารกิจ <code>fridge_door</code>) ขึ้นว่าผ่านทุกข้อใน 31.7 วินาที ตัว mid ของสายเรา: รันเองแล้วจด</div>
 <div class="boss"><b>ผ่านเมื่อ:</b> จดผลที่ขึ้นจริง และบอกชื่อคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code> ได้ (แผงข้อความ ตัวกรอง บอร์ด)</div>
 </div>
 </div>
@@ -540,16 +540,18 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s09-download-py.webp" alt="แถบเครื่องมือแถวที่สองของ BENTO IDE บอร์ด reTerminal: Program to Device, Install BENTO, ไอคอน Download .py เลข 1" style="max-height:70px"></div>
-<div style="overflow:hidden;width:560px;height:290px;border-radius:10px;border:1px solid #cfd8dc;margin-top:8px"><img src="img/guide/hmi_check_first.webp" alt="รายงานตรวจครั้งแรก ผลรวมยังไม่ผ่าน มีข้อ PASS FAIL และตรวจตอนรัน" style="display:block;max-width:none;width:600px;margin:-22px 0 0 -16px;filter:none"></div>
+<div style="overflow:hidden;width:560px;height:195px;border-radius:10px;border:1px solid #cfd8dc;margin-top:8px"><img src="img/guide/hmi_check_first.webp" alt="รายงานตรวจครั้งแรก ผลรวมยังไม่ผ่าน มีข้อ PASS FAIL และตรวจตอนรัน" style="display:block;max-width:none;width:600px;margin:-22px 0 0 -16px;filter:none"></div>
 <div class="credit">บน: BENTO IDE เลข 1 ตรงกับคำใบ้ 1 ล่าง: BENTO Scene รายงานตรวจครั้งแรกของโปรแกรมตัวอย่าง</div>
 </div>
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ตัว mid ของสายเราจะได้ผลต่างจากตัว basic ที่ตรวจในคาบ 6 ข้อไหน</div>
 <ol class="steps">
-<li><span>IDE: ตัวอย่างจากกิจกรรม 1 › ไอคอน <b>Download .py</b> ได้ <code>main.py</code></span></li>
+<li><span>IDE: ตัวอย่างจากกิจกรรม 1 › <b>Download .py</b> ได้ <code>main.py</code></span></li>
 <li><span>Scene (ระบบเดียวกัน): <b>ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…</b> › เลือก <code>main.py</code></span></li>
 <li><span>วงเฉพาะข้อที่ผลต่างจากคาบ 6 และข้อ 10–13 แล้วหาบรรทัดในโค้ด 2 ข้อ</span></li>
 </ol>
+
+<p style="font-size:.62em;margin:.1em 0">ตัวอย่างบรรทัดจาก <code>hmi-industry-scene-basic</code> ไฟล์ mid ของสายคุณมีเลขบรรทัดต่างออกไป ให้ค้นชื่อฟังก์ชันแทน</p>
 
 ```python
 PREFIX = "industry/"   # 6   ข้อ 2 ทุกหัวข้อขึ้นต้นด้วย PREFIX
@@ -558,7 +560,7 @@ def send():            # 529
     if not L["live"]:  # 530 ข้อ 6 ไม่ส่งค่าจำลองไป Scene
 ```
 
-<div class="see"><b>ผ่านเมื่อ</b> มีภาพผลตรวจ จด 2 ข้อพร้อมเลขบรรทัด และตอบได้ว่าทำไม "ตรวจตอนรัน" ไม่ใช่ "ผ่าน"</div>
+<div class="see"><b>ควรเห็น</b> ข้อ 1–13 ขึ้น PASS / FAIL ข้อ 10–13 ขึ้น "ตรวจตอนรัน" · <b>ผ่านเมื่อ</b> มีภาพผล จด 2 ข้อพร้อมเลขบรรทัด และบอกได้ว่าทำไม "ตรวจตอนรัน" ไม่ใช่ "ผ่าน"</div>
 </div>
 </div>
 
@@ -630,7 +632,7 @@ def send():            # 529
 <li><span>หาคำบอกสถานะบนจอทุกคำ (มุมบน การ์ดน้ำมัน การ์ด PLC ปุ่มแถวล่าง) จดว่าแต่ละคำใช้สีอะไร</span></li>
 <li><span>วงคำที่ใช้สีขัดกับหลัก "ปกติเป็นสีเทา" เก็บไว้เป็นตัวเลือกของกิจกรรม 4</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ทุกสถานะมีคำกำกับ เช่น <b>ปกติ</b> สีเขียว <b>SIM  Set SCENE_IP first</b> สีเหลือง <b>แผนที่ไม่ตรง (another map)</b> สีส้ม</div>
+<div class="see"><b>ควรเห็น</b> ทุกสถานะมีคำกำกับ เช่น <b>ปกติ</b> สีเขียว <b>SIM</b> ตามด้วยข้อความสีเหลือง <b>แผนที่ไม่ตรง (another map)</b> สีส้ม</div>
 </div>
 </div>
 
@@ -647,7 +649,7 @@ def send():            # 529
 
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b> คุยกับเพื่อนข้างตัว 1 นาที แล้วตอบเป็นประโยคเดียว สายอื่นเทียบตัว basic กับตัว mid ของสายตัวเอง เช่น <code>hmi-pos-scene-basic</code> กับ <code>hmi-pos-scene-mid</code></div>
 
-<div class="goal"><b>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):</b> ขายเป็นแพ็กเกจระดับได้ ลูกค้าเริ่มจากชุดพื้นฐานแล้วอัปเกรด. เห็นด้วยไหม เพราะอะไร</div>
+<div class="goal"><b>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):</b> ขายเป็นแพ็กเกจระดับได้ ลูกค้าเริ่มจากชุดพื้นฐานแล้วอัปเกรด เห็นด้วยไหม เพราะอะไร</div>
 
 <div class="credit">ภาพจาก BENTO Emulator ทั้งสองจอเป็นตัวอย่างของระบบส่วนเครื่องจักรโรงงาน ตัว mid อ่านใน Emulator เท่านั้น ตัว basic ค้นไม่เจอบน Eva Kit ให้เปิดด้วยลิงก์</div>
 
@@ -743,7 +745,7 @@ def send():            # 529
 
 ---
 
-## ด่านของคาบ: โค้ชติ๊ก 3 ข้อ
+## ด่านของคาบ: โค้ชติ๊ก ด่าน 0 ถึง 3
 
 <div class="think"><b>ด่าน 0 (ต้นงานลงมือ)</b> แผง <b>ต่อบอร์ด</b> ของ Scene ขึ้นชื่อบอร์ดของตัวอย่างสายตัวเองพร้อมคำว่า <b>Connected</b> (กิจกรรม 1 ขั้น 1)</div>
 
@@ -753,7 +755,7 @@ def send():            # 529
 <li><span><b>ด่าน 3</b> ภาพจอก่อน/หลังแก้ ผลตรวจครั้งที่สองไม่มีข้อไหนแย่ลง และภารกิจเดิมตัดสินซ้ำกับจอใหม่ (กิจกรรม 4 และงานรวม)</span></li>
 </ul>
 
-<div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช<br><b>ผ่าน</b> ดูจากสิ่งที่โค้ชเห็นบนจอ ข้อไหนยังไม่ผ่าน โค้ชเขียน "ไปต่อ 1 ข้อ" ให้หนึ่งบรรทัด<br>ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช<br><b>ผ่านหรือไม่</b> โค้ชดูจากจอของคุณ ข้อไหนยังไม่ผ่าน โค้ชเขียน "ไปต่อ 1 ข้อ" ให้หนึ่งบรรทัด<br>ไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
 <div class="tip"><b>แฟ้มหลักฐานของคาบนี้ 3 ชิ้น:</b> ภาพการ์ดภารกิจ (ผ่านและไม่ผ่าน) ตาราง 3 แถวของค่า PLC และภาพจอก่อน/หลังพร้อมผลตรวจ 13 ข้อสองครั้ง (ปิดชื่อบอร์ดและ IP ด้วยกล่องทึบ)</div>
 
@@ -767,7 +769,7 @@ def send():            # 529
 <figure><img src="img/guide/l23_lamp_alarm.webp" alt="ถังน้ำขึ้นสีที่เลือกเมื่อค่าถึงเกณฑ์" style="max-height:120px"><figcaption>กฎเปลี่ยนแค่สีในภาพ เสียงจริงมาจากหัวข้อ <b>เตือน</b> ของชิ้นกับปุ่มกระดิ่ง</figcaption></figure>
 </div>
 
-<div class="quest" style="font-size:.7em"><b class="lv">เพิ่มเติม 3</b> ภารกิจยาก (อ่านใน Emulator เท่านั้น ตัวอย่างของ Dev Kit): <code>fail_safe_soil</code> (ฟาร์ม ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-farm-scene-mid</code>) หรือม่านแสงที่ ×1 กับ ×10 (โรงงาน ผลตัดสิน: โค้ชเฉลยบนจอ) <b class="lv">เพิ่มเติม 4</b> <span class="dev eva">Eva Kit</span> จับคู่ Eva Kit (คาบ 9 เพิ่มเติม 1) แล้วรันตัวอย่าง basic ที่ขึ้นในช่องค้นหาของ Eva (ยกเว้น <code>hmi-farm-scene-basic</code> กับ <code>hmi-healthcare-scene-basic</code> ที่ซ่อนบน Eva และ <code>hmi-industry-scene-basic</code> ที่ต้องเปิดด้วยลิงก์) แล้วดูว่าภารกิจนับข้อความจากบอร์ดไหน ไม่มี Eva: ทำใน Emulator</div>
+<div class="quest" style="font-size:.7em"><b class="lv">เพิ่มเติม 3</b> ภารกิจยาก (อ่านใน Emulator เท่านั้น ตัวอย่างของ Dev Kit): <code>fail_safe_soil</code> (ฟาร์ม ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-farm-scene-mid</code>) หรือม่านแสงที่ ×1 กับ ×10 (โรงงาน ผลตัดสิน: รันเองแล้วจด) <b class="lv">เพิ่มเติม 4</b> <span class="dev eva">Eva Kit</span> จับคู่ Eva Kit (คาบ 9 เพิ่มเติม 1) แล้วรันตัวอย่าง basic ที่ขึ้นในช่องค้นหาของ Eva (ยกเว้น <code>hmi-farm-scene-basic</code> กับ <code>hmi-healthcare-scene-basic</code> ที่ซ่อนบน Eva และ <code>hmi-industry-scene-basic</code> ที่ต้องเปิดด้วยลิงก์) แล้วดูว่าภารกิจนับข้อความจากบอร์ดไหน ไม่มี Eva: ทำใน Emulator</div>
 
 <div class="quest" style="font-size:.7em"><b class="lv">ผสมจริง + จำลอง ขั้น B</b> เห็นว่าบอร์ดจริงสั่ง PLC จำลองได้ และ Scene เป็นคนตัดสิน <b>ทำ:</b> ใช้ภารกิจของกลุ่มจากสนามของฉัน (เช่น <code>auto_fill</code> ที่เติมถังผ่าน PLC จำลอง อ่านใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-farm-scene-mid</code>) เขียน 3 บรรทัด: ใครสั่ง ใครทำ ใครตัดสิน <b>ผ่านเมื่อ:</b> ตอบครบ 3 บรรทัด และแนบภาพการ์ดผลของภารกิจ (ผ่านหรือไม่ผ่านก็ได้ พร้อมค่าตอนตัดสิน) ช่อง <b>ที่มา</b> ในแผงข้อความบอกว่าค่ามาจาก <b>บอร์ด</b> หรือ <b>Scene</b> ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
 
