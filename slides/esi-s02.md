@@ -40,6 +40,7 @@ section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
 section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
 section.sec a { color:#fff; text-decoration:underline; }
 section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+section.sec table.prep th, section.sec table.prep td { background:rgba(0,0,0,.28); color:#fff; border:1px solid rgba(255,255,255,.4); padding:.3em .5em; text-align:left; vertical-align:top; } section.sec table.prep th { background:rgba(0,0,0,.5); } section.sec table.prep tr { background:none; }
 .chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
 .chal b { color:#bf360c; }
 section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
@@ -402,8 +403,14 @@ Embedded Systems Integration · คาบ 2 / 15
 # ปูพื้นก่อนลงมือ: สามภาพที่ต้องมีในหัว
 
 <div class="anim-in">
-<div class="flow"><b>สี่ชิ้น<br>ของระบบ</b><i>→</i><b>หัวใจดวงเดียว<br>วัด ตัดสิน ทำ โชว์</b><i>→</i><b>บทเรียนที่ 0<br>ทำงานได้ ≠ ปลอดภัย</b></div>
-<div class="lead">โค้ชเปิด <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> ใน BENTO Emulator แล้วชี้ป้าย SIM (ส่งลง reTerminal ทำในกิจกรรม 3) ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.78em;line-height:1.3;color:#fff">
+<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<tbody>
+<tr><td><b>1 สี่ชิ้นของระบบ</b></td><td>ชี้ภาพสี่บทบาท ถามห้องว่า "บอร์ดในมือเราอยู่ชิ้นไหน"</td><td>เปิด <code>hmi-farm-fish-pond</code> หมุน POTEN ดูออกซิเจนตก</td><td>ก่อนเขียนโค้ดบอกได้ว่าโปรแกรมนี้รันอยู่ที่ไหนในระบบ ไม่หลงว่าต้องแก้ที่ชิ้นไหน</td></tr>
+<tr><td><b>2 หัวใจดวงเดียว</b></td><td>เปิด <code>hmi-ambient-evening</code> ชี้ลูป วัด→ตัดสิน→ทำ→โชว์ ในโค้ด</td><td>หาสี่จังหวะในโค้ดตัวอย่างเดียวกัน</td><td>อ่านโค้ดตัวอย่างไหนก็เจอโครงเดียวกัน เริ่มแก้ได้เร็ว</td></tr>
+<tr><td><b>3 บทเรียนที่ 0</b></td><td>เปิด <code>hmi-elder-care-scene-basic</code> ชี้คำ SIM</td><td>หาคำ SIM สองจุด แล้วตอบว่า "ถ้าต่อจริง ข้อมูลไปหาใคร"</td><td>รู้ว่าทำงานได้ไม่ได้แปลว่าปลอดภัย และทำไมวันนี้ยังไม่ต่อใคร</td></tr>
+</tbody></table>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 15 นาที · วิดีโอ IoT ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -445,20 +452,6 @@ Embedded Systems Integration · คาบ 2 / 15
 ก่อนเขียนโค้ด ถามก่อนว่าบอร์ดของเราอยู่ชิ้นไหน · วันนี้ใช้ Eva Kit กับ reTerminal · Scene ใช้แล้วในคาบ 1 ส่วนต่อบอร์ดจริงเข้า Scene อยู่ในคาบ 9 และ Mobile App คาบ 12
 
 <div class="credit">วาดสำหรับคอร์สนี้ · เลขพอร์ตต่างกันทุกเครื่อง ดูที่แผงต่อบอร์ดของ Scene</div>
-
----
-
-<!-- video:RfhgL6lJMj0 -->
-## ดูวิดีโอ: IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/RfhgL6lJMj0" title="IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง</b><br>ช่อง กสทช. / NBTC Thailand · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=RfhgL6lJMj0" target="_blank" rel="noopener">youtube.com/watch?v=RfhgL6lJMj0</a></p>
-<p><b>ดูอะไร:</b> เก็บภาพรวมว่าอุปกรณ์ เครือข่าย และแอป ต่อกันเป็นระบบ IoT ได้อย่างไร</p>
-<p><b>ดูแล้วตอบ:</b> ในระบบของคอร์สนี้ ชิ้นไหนคืออุปกรณ์หน้างาน ชิ้นไหนคือจอ HMI และชิ้นไหนคือแอปมือถือ</p>
-</div>
-</div>
 
 ---
 
@@ -1121,6 +1114,20 @@ BROKER_PASS = ""   # ใส่เมื่อต่อ broker.bentoedge.com เ�
 ---
 
 <!-- clip:end -->
+
+<!-- video:RfhgL6lJMj0 -->
+## การบ้าน ดูวิดีโอ: IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/RfhgL6lJMj0" title="IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง</b><br>ช่อง กสทช. / NBTC Thailand · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=RfhgL6lJMj0" target="_blank" rel="noopener">youtube.com/watch?v=RfhgL6lJMj0</a></p>
+<p><b>ดูอะไร:</b> เก็บภาพรวมว่าอุปกรณ์ เครือข่าย และแอป ต่อกันเป็นระบบ IoT ได้อย่างไร</p>
+<p><b>ดูแล้วตอบ:</b> ในระบบของคอร์สนี้ ชิ้นไหนคืออุปกรณ์หน้างาน ชิ้นไหนคือจอ HMI และชิ้นไหนคือแอปมือถือ</p>
+</div>
+</div>
+
+---
 
 ## สรุปท้ายคาบ (5 นาที)
 
