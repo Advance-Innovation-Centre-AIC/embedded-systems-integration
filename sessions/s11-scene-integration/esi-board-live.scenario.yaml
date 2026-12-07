@@ -1,0 +1,101 @@
+# BENTO Scene scenario pack: Board Live (ESI course).
+# Two pieces, an Eva Kit and a reTerminal, already bound to the real boards in the learners' hands. Nothing is simulated:
+# every value on the pieces is what the board sends. Until a board sends, its piece is drawn offline.
+# CONTRACT (topics under the prefix esi/; JSON, within 255 B; 0|1 are ints, never booleans; a missing key is skipped):
+#   eva1/state  {"warning":0|1,"devices":n,"online":0|1,"pot":0-100,"touch":0|1,"tilt":-90..90 1 dec,"mic":0-100,"btn":0|1}
+#   rt1/state   {"connected_devices":n,"cpu_usage":% 1 dec (optional, not sent by the example),"plc_connections":n,"scan_cycle_time":ms 1 dec,"usr_led":0|1,
+#                "key_f1":0|1,"key_f2":0|1,"key_f3":0|1,"key_o":0|1,"online":0|1}
+#   eva1/seen, rt1/seen  the readback: what Scene took in (the board may ignore it)
+# See TESAIoT_PLAN/2026-12/ESI_ASKS_TO_SESSIONS/BOARD_LIVE_CONTRACT.md.
+# DATA ONLY. No number here is a plant model: the boards send them.
+
+pack: 1
+id: bento.esi.board_live
+version: 1.0.0
+title:   {th: บอร์ดจริงในซีน, en: Board Live}
+summary: {th: "วางบอร์ด Eva Kit กับ reTerminal ในซีน ต่อบอร์ดจริงในมือ แล้วดูค่าจริงบนชิ้นงาน ไม่มีค่าจำลอง จนกว่าบอร์ดจะส่ง ชิ้นงานจะขึ้นว่าออฟไลน์", en: "An Eva Kit and a reTerminal in the scene, bound to the real boards in your hands. Nothing is simulated: until a board sends, its piece shows offline."}
+group: farm
+engine: ">=1.7"
+kit: bento.iso@2
+boards: [eva, reterminal]
+
+clock:
+  start: "09:00"
+  date: "2026-12-08"
+  utc_offset: "+07:00"
+  speeds: [1, 10, 60]
+  default_speed: 1
+
+connection:
+  prefix: esi/
+  mqtt: {port: auto}
+
+scene:
+  style: iso-dark
+  grid: [10, 6]
+  drill: [site, zone, node]
+  ground: floor.wood
+  base: {id: base, type: platform.podium, at: [0, 0], size: [10, 6]}
+  ground_areas:
+    - {id: gnd_01, type: floor.wood, at: [0, 0], size: [10, 6]}
+  assets:
+    - {id: eva1,   type: board.evakit,     tag: EVA, at: [2, 2], name: {th: บอร์ด Eva Kit ของคุณ, en: Your Eva Kit},
+       bind: [{point: warning, from: evain.warning, device: eva1, transform: "value == 1"},
+              {point: connected_devices, from: evain.devices, device: eva1},
+              {point: online, from: evain.online, device: eva1, transform: "value == 1"}]}
+    - {id: rt1,    type: board.reterminal, tag: RT,  at: [7, 2], mount: 1.5, name: {th: reTerminal ของคุณ, en: Your reTerminal},
+       bind: [{point: connected_devices, from: rtin.connected_devices, device: rt1},
+              {point: cpu_usage, from: rtin.cpu_usage, device: rt1},
+              {point: plc_connections, from: rtin.plc_connections, device: rt1},
+              {point: scan_cycle_time, from: rtin.scan_cycle_time, device: rt1},
+              {point: usr_led, from: rtin.usr_led, device: rt1, transform: "value == 1"},
+              {point: key_f1, from: rtin.key_f1, device: rt1, transform: "value == 1"},
+              {point: key_f2, from: rtin.key_f2, device: rt1, transform: "value == 1"},
+              {point: key_f3, from: rtin.key_f3, device: rt1, transform: "value == 1"},
+              {point: key_o,  from: rtin.key_o,  device: rt1, transform: "value == 1"},
+              {point: online, from: rtin.online, device: rt1, transform: "value == 1"}]}
+
+signals:
+  evain.warning:   {type: int,   range: [0, 1],     init: 0, writable_by: board}
+  evain.devices:   {type: int,   range: [0, 99],    init: 0, writable_by: board}
+  evain.online:    {type: int,   range: [0, 1],     init: 0, writable_by: board}
+  evain.pot:       {type: int,   unit: "%", range: [0, 100], init: 0, writable_by: board}
+  evain.touch:     {type: int,   range: [0, 1],     init: 0, writable_by: board}
+  evain.tilt:      {type: float, unit: deg, range: [-90, 90], init: 0.0, decimals: 1, writable_by: board}
+  evain.mic:       {type: int,   unit: "%", range: [0, 100], init: 0, writable_by: board}
+  evain.btn:       {type: int,   range: [0, 1],     init: 0, writable_by: board}
+  rtin.connected_devices: {type: int,   range: [0, 99],  init: 0, writable_by: board}
+  rtin.cpu_usage:         {type: float, unit: "%", range: [0, 100], init: 0.0, decimals: 1, writable_by: board}
+  rtin.plc_connections:   {type: int,   range: [0, 99],  init: 0, writable_by: board}
+  rtin.scan_cycle_time:   {type: float, unit: ms, range: [0, 999], init: 0.0, decimals: 1, writable_by: board}
+  rtin.usr_led:           {type: int,   range: [0, 1],   init: 0, writable_by: board}
+  rtin.key_f1:            {type: int,   range: [0, 1],   init: 0, writable_by: board}
+  rtin.key_f2:            {type: int,   range: [0, 1],   init: 0, writable_by: board}
+  rtin.key_f3:            {type: int,   range: [0, 1],   init: 0, writable_by: board}
+  rtin.key_o:             {type: int,   range: [0, 1],   init: 0, writable_by: board}
+  rtin.online:            {type: int,   range: [0, 1],   init: 0, writable_by: board}
+
+mqtt:
+  board_payload_max: 255
+  devices: [sim, eva1, rt1]
+  publish:
+    - {topic: eva1/seen, from: eva1, heartbeat: 10 s, when: [eva.state, $connect, $reset],
+       payload: {online: evain.online, warning: evain.warning, devices: evain.devices, pot: evain.pot, touch: evain.touch, tilt: evain.tilt, mic: evain.mic, btn: evain.btn}}
+    - {topic: rt1/seen, from: rt1, heartbeat: 10 s, when: [rt.state, $connect, $reset],
+       payload: {online: rtin.online, connected_devices: rtin.connected_devices, cpu_usage: rtin.cpu_usage, plc_connections: rtin.plc_connections,
+               scan_cycle_time: rtin.scan_cycle_time, usr_led: rtin.usr_led, key_f1: rtin.key_f1, key_f2: rtin.key_f2, key_f3: rtin.key_f3, key_o: rtin.key_o}}
+  subscribe:
+    - {topic: eva1/state, as: eva.state, sets: {evain.warning: {field: warning}, evain.devices: {field: devices}, evain.online: {field: online},
+                                                evain.pot: {field: pot}, evain.touch: {field: touch}, evain.tilt: {field: tilt},
+                                                evain.mic: {field: mic}, evain.btn: {field: btn}}}
+    - {topic: rt1/state, as: rt.state, sets: {rtin.connected_devices: {field: connected_devices}, rtin.cpu_usage: {field: cpu_usage},
+                                              rtin.plc_connections: {field: plc_connections}, rtin.scan_cycle_time: {field: scan_cycle_time},
+                                              rtin.usr_led: {field: usr_led}, rtin.key_f1: {field: key_f1}, rtin.key_f2: {field: key_f2},
+                                              rtin.key_f3: {field: key_f3}, rtin.key_o: {field: key_o}, rtin.online: {field: online}}}
+  online: {topic: online/+, retain: true, will: "0"}
+
+callouts:
+  - {asset: eva1,
+     lines: ["{th:ปุ่มหมุน (%),en:Knob (%)} evain.pot", "{th:สัมผัส,en:Touch} evain.touch", "{th:เอียง (องศา),en:Tilt (deg)} evain.tilt", "{th:เสียง (%),en:Mic (%)} evain.mic", "{th:ปุ่ม,en:Button} evain.btn"]}
+  - {asset: rt1,
+     lines: ["{th:รอบสแกน (ms),en:Scan cycle (ms)} rtin.scan_cycle_time", "{th:ไฟ USR,en:USR LED} rtin.usr_led", "{th:ปุ่ม F1,en:Key F1} rtin.key_f1", "{th:ปุ่ม F2,en:Key F2} rtin.key_f2", "{th:ปุ่ม F3,en:Key F3} rtin.key_f3", "{th:ปุ่ม O,en:Key O} rtin.key_o"]}
