@@ -2,7 +2,7 @@
 
 - **หลักสูตร:** Embedded Systems Integration
 - **คาบที่:** 11 จาก 15 ใช้เวลา 3 ชั่วโมง
-- **อุปกรณ์:** Eva Kit, reTerminal และ BENTO Scene บนโน้ตบุ๊ก ทุกขั้นทำบน BENTO Emulator ได้ ขั้นที่ใช้ reTerminal จริงเป็นโค้ชสาธิต มีภาพสำรอง
+- **อุปกรณ์:** Eva Kit, reTerminal และ BENTO Scene บนโน้ตบุ๊ก ทุกขั้นทำบน BENTO Emulator ได้ ลงจอฐานบน reTerminal ได้เองถ้ามีบอร์ด ส่วนขั้นที่ต่อ Scene และรับค่า Eva Kit บน reTerminal จริงเป็นโค้ชสาธิต มีภาพสำรอง
 - **สไลด์:** [slides/esi-s11.html](../../slides/esi-s11.html)
 
 <!-- glance -->
@@ -170,6 +170,12 @@
 
      *เลข 1–2 ในภาพตรงกับขั้น*
   3) เปิด [`s11_reterminal_eva_link.py`](examples/s11_reterminal_eva_link.py) คัดลอกทั้งไฟล์ ในโค้ด reTerminal ของสายคุณ คลิกต้นบรรทัด `while True:` ของลูปหลัก (ชิดซ้าย ใกล้ท้ายไฟล์ อยู่นอกช่วงที่ HMI Studio เขียนเสมอ) กด Enter ให้มีบรรทัดว่างด้านบน แล้ววางทั้งไฟล์ลงบรรทัดว่างนั้น แก้ `ret-07` ในสามบรรทัด `T_EVA` `T_EVA_ACK` `T_EVA_CMD` (บรรทัด 14–16 ของไฟล์ link) เป็นชื่อที่จับคู่ของ reTerminal ตัวเอง ถ้าเปลี่ยน `VALUE_KEY` ในกิจกรรม 2 ให้แก้ `d.get("level")` (บรรทัด 41 ของไฟล์ link) เป็นคีย์เดียวกัน
+     - **ถ้ามี reTerminal ลงจอฐานก่อน (ทำเองได้):** ถ้ายังไม่เคยจับคู่ BENTO IDE กับบอร์ดในคาบนี้ ทำตามหัวข้อ "ถ้ามี reTerminal" ในส่วนเตรียมสนามของใบงานคาบ 10 ก่อน แล้วใน IDE เลือกการ์ด **BENTO RPi (reTerminal)** กด **Examples** ค้น `hmi-elder-care-scene-basic` กด **Open in Editor** กด **Program to Device** ดูแผง **TERMINAL** กับจอ reTerminal
+
+       <img src="../../slides/img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal ตัวอย่าง hmi-elder-care-scene-basic บ้านพักผู้สูงอายุ 20 เตียง มีปุ่มรับทราบเตือน ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" width="480">
+
+       *ภาพจากจอ reTerminal จริงหลัง Program to Device ป้ายมุมล่างซ้าย SIM = ยังไม่ได้ใส่ที่อยู่ Scene ข้อความบนชิปประตูซ้อนกับไอคอนในจอนี้*
+     - **ควรเห็น:** TERMINAL ขึ้น **Upload Successful** และไม่มี `Traceback` จอ reTerminal ขึ้นบ้านพักผู้สูงอายุ 20 เตียง ตามภาพ หน้านี้ลงจอฐานเท่านั้น ขั้นที่จอรับค่าจาก Eva Kit กับขั้น F1 บน reTerminal ยังเป็นโค้ชสาธิต (ขั้น 5)
      - ลองบน BENTO Emulator ก่อนได้ (บอร์ด **BENTO RPi (reTerminal)**) ปุ่ม **F1** อยู่ในแผง **Virtual Hardware Console** แถว USER BUTTONS ตอนยังไม่ต่อ broker กด F1 แล้วป้าย Eva ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" แปลว่า F1 ทำงานแล้ว
 
        <img src="../../slides/img/course/s10-f1-emu.webp" alt="BENTO Emulator บอร์ด BENTO RPi (reTerminal) รัน hmi-machine-control-scene-mid เลข 1 หัวไฟล์ link ที่วางไว้เหนือลูปหลัก เลข 2 ป้าย Eva ไม่ได้ส่ง ไม่มีลิงก์ เลข 3 ปุ่ม F1 ในแผง Virtual Hardware Console" width="480">

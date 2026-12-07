@@ -182,7 +182,7 @@ Embedded Systems Integration · คาบ 11 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<div class="credit">ทำบน BENTO Emulator ได้ทุกขั้น · ขั้นที่ใช้ reTerminal โค้ชสาธิต มีภาพสำรอง · Eva Kit ไม่มี Modbus (ใช้ MQTT) · ใบงาน sessions/s11-scene-integration/README.md</div>
+<div class="credit">ทำบน BENTO Emulator ได้ทุกขั้น · จอฐานบน reTerminal ลงเองได้ถ้ามีบอร์ด (ภาพจากบอร์ดจริงในกิจกรรม 3) · ขั้นที่ต่อ Scene และรับค่า Eva Kit บน reTerminal โค้ชสาธิต มีภาพสำรอง · Eva Kit ไม่มี Modbus (ใช้ MQTT) · ใบงาน sessions/s11-scene-integration/README.md</div>
 
 ---
 
@@ -806,6 +806,27 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 <div class="tip">วางผิดที่ (ในช่วงที่ HMI Studio เขียน) โค้ดหายตอนเปิดโปรเจกต์ซ้ำ ให้วางใหม่เหนือ <code>while True:</code> ของลูปหลักเท่านั้น</div>
 
 ---
+
+## กิจกรรม 3 (3/4 ต่อ) ลงจอฐานบน reTerminal ก่อนต่อ Eva
+
+<div class="play" style="grid-template-columns:1.1fr 1fr">
+<div>
+<div class="shot"><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal ตัวอย่าง hmi-elder-care-scene-basic บ้านพักผู้สูงอายุ 20 เตียง มีปุ่มรับทราบเตือน ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" style="max-height:300px"></div>
+<div class="credit">ภาพจากจอ reTerminal จริง ตัวอย่าง hmi-elder-care-scene-basic หลัง Program to Device · ป้ายมุมล่างซ้าย SIM = ยังไม่ได้ใส่ที่อยู่ Scene · ข้อความบนชิปประตูซ้อนกับไอคอนในจอนี้</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ถ้ายังไม่เคยจับคู่ BENTO IDE กับ reTerminal ในคาบนี้ ทำตามหน้า <b>ลงตัวอย่างบน reTerminal (1/2)</b> ของคาบ 10 ก่อน (PIN จากการ์ดใน IDE ใส่ที่ <b>Settings</b> › <b>BENTO IDE</b> · PIN ของเจ้าของบอร์ดโค้ชบอก · ตอบ <b>Yes</b> ที่ <b>Is this your board?</b>)</span></li>
+<li><span>ใน BENTO IDE เลือกการ์ด <b>BENTO RPi (reTerminal)</b> กด <b>Examples</b> ค้น <code>hmi-elder-care-scene-basic</code> กด <b>Open in Editor</b></span></li>
+<li><span>กด <b>Program to Device</b> แล้วดูแผง <b>TERMINAL</b> กับจอ reTerminal</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> TERMINAL ขึ้น <b>Upload Successful</b> และไม่มี <code>Traceback</code> · จอ reTerminal ขึ้นบ้านพักผู้สูงอายุ 20 เตียง มีปุ่ม <b>รับทราบเตือน</b> ป้ายมุมล่างซ้ายเป็น <b>SIM  Set SCENE_IP first</b></div>
+<div class="tip"><b>ไม่มีบอร์ด</b> กด <b>Run on Emulator</b> กับตัวอย่างเดียวกัน แล้วทำต่อหน้าถัดไปได้</div>
+<div class="coach"><b>โค้ชสาธิต</b> หน้านี้ลงจอฐานเท่านั้น ขั้นที่จอรับค่าจาก Eva Kit และกด F1 บน reTerminal อยู่ในหน้าถัดไป</div>
+</div>
+</div>
+
+---
 ## กิจกรรม 3 (4/4) ลองใน Emulator แล้วดูโค้ชสาธิตบนบอร์ดจริง
 
 <div class="play">
@@ -815,7 +836,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 3">
-<li><span>ทดลองก่อนลงบอร์ด (ทำทีละบรรทัดย่อย)<br>ก) แก้ <code>EVA_XY</code> ให้ป้าย Eva อยู่ที่ว่างของจอ (เครื่องจักร <code>(640, 130)</code>, บ้านพักผู้สูงอายุ <code>(280, 14)</code>)<br>ข) เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> แล้วกด <b>Run on Emulator</b><br>ค) กด <b>F1</b> ในแผง <b>Virtual Hardware Console</b> (แถว USER BUTTONS) ป้าย Eva ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" แปลว่า F1 ทำงานแล้ว<br>ง) (โค้ชสาธิต) กด <b>Program to Device</b> ลง reTerminal (ต่อ IDE กับ reTerminal ไว้แล้วเหมือนคาบ 10)<br>จ) (โค้ชสาธิต) หมุนลูกบิดบน Eva Kit ถึงอันตราย (85 ขึ้นไป) แล้วกด <b>F1</b> บน reTerminal</span></li>
+<li><span>ทดลองก่อนลงบอร์ด (ทำทีละบรรทัดย่อย)<br>ก) แก้ <code>EVA_XY</code> ให้ป้าย Eva อยู่ที่ว่างของจอ (เครื่องจักร <code>(640, 130)</code>, บ้านพักผู้สูงอายุ <code>(280, 14)</code>)<br>ข) เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> แล้วกด <b>Run on Emulator</b><br>ค) กด <b>F1</b> ในแผง <b>Virtual Hardware Console</b> (แถว USER BUTTONS) ป้าย Eva ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" แปลว่า F1 ทำงานแล้ว<br>ง) (โค้ชสาธิต) กด <b>Program to Device</b> ลง reTerminal (จับคู่ไว้แล้ว ครั้งนี้จอต่อ Scene และรับค่า Eva)<br>จ) (โค้ชสาธิต) หมุนลูกบิดบน Eva Kit ถึงอันตราย (85 ขึ้นไป) แล้วกด <b>F1</b> บน reTerminal</span></li>
 </ol>
 <div class="see"><b>ควรเห็น (โค้ชสาธิต)</b> ป้าย Eva เปลี่ยนตามค่าที่หมุน, หมุนถึงอันตรายแล้วกด F1 Eva ขึ้น "อันตราย (รับทราบแล้ว)", แผงข้อความ MQTT มี <code>out/cmd</code> → <code>cmd</code> → <code>ack</code> → <code>in/ack</code> ที่ <code>id</code> ตรงกัน</div>
 <div class="no"><b>ไม่มีบอร์ด:</b> ทำข้อ ก–ค บน Emulator กด F1 ป้ายขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" (ภาพซ้าย) · <b>ผ่านเมื่อ</b> ป้ายขึ้นตามภาพและไฟล์ link ไม่มีบรรทัดแดง</div>
