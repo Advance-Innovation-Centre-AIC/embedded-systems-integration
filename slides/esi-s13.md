@@ -248,9 +248,9 @@ Embedded Systems Integration · คาบ 13 / 15 · Design Thinking ขั้�
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.68em;line-height:1.3;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>1 MVP ระดับ 1</b></td><td>ชี้ภาพสี่ชิ้น Eva Kit → Scene → reTerminal → Mobile App กับเช็กลิสต์ 6 ข้อ ถามห้องว่า "ข้อไหนทำแล้ว"</td><td>อ่านเช็กลิสต์ 6 ข้อ ติ๊กในใจว่า MVP ของตัวเองผ่านกี่ข้อ ข้อไหนยังขาด</td><td>รู้ก่อนเริ่มว่าระดับ 1 ต้องมีอะไรบ้าง ไม่เสียเวลาทำของเกินจำเป็น</td></tr>
-<tr><td><b>2 ไล่จากต้นทาง</b></td><td>ชี้ลำดับไล่จากต้นทาง ถามห้องว่า "ค่าไม่ขึ้นบนมือถือ เช็กชิ้นไหนก่อน"</td><td>เปิด <code>hmi-security-scene-basic</code> (หรือจอพื้นฐานของสายตัวเอง) กด Run on Emulator ดูป้ายเหลือง SIM แล้ววาง 5 บรรทัดจากแผงต่อบอร์ด</td><td>ระบบไม่ขึ้น ก็หาจุดพังแรกได้เร็ว และจอยังเดินด้วยโหมด SIM ระหว่างรอต่อ</td></tr>
-<tr><td><b>3 ยืนยัน N รอบ</b></td><td>ชี้เปรียบสองป้าย ถามห้องว่า "ค่าวูบครั้งเดียว ควรเตือนไหม"</td><td>เปิด <code>aiot-s12-02-confirm-n</code> กด Run on Emulator ดูป้ายเชื่อทันทีกับยืนยัน 3 รอบ แล้วอ่านบรรทัดล่างว่าต่างกันกี่ครั้ง</td><td>ตั้งตัวนับยืนยันให้ไม่เตือนผิดทุกครั้งที่ค่าวูบ และตอบเป็นตัวเลขได้ว่าเตือนช้าลงเท่าไร</td></tr>
+<tr><td><b>1 ต่อจากคาบ 12</b></td><td>ชี้ภาพสี่ชิ้น Eva Kit → Scene → reTerminal → Mobile App ที่คาบ 12 ต่อครบแล้ว กับเช็กลิสต์ 6 ข้อ ถามห้องว่า "ข้อไหนทำแล้ว"</td><td>เปิดแอปของคาบ 12 (โหมด scene หรือโหมดทดลอง) ดูป้ายหัวแอป แล้วอ่านเช็กลิสต์ 6 ข้อ ติ๊กในใจว่า MVP ของตัวเองผ่านกี่ข้อ ข้อไหนยังขาด</td><td>วันนี้ไม่ต่อชิ้นใหม่ แต่เช็กว่าสี่ชิ้นที่ต่อแล้วครบระดับ 1 แล้วให้คนอื่นลองใช้</td></tr>
+<tr><td><b>2 ไล่จากต้นทาง</b></td><td>ชี้ลำดับไล่จากต้นทาง ถามห้องว่า "ค่าไม่ขึ้นบนมือถือ เช็กชิ้นไหนก่อน"</td><td>เปิดจอพื้นฐานของสายตัวเอง (เช่น <code>hmi-security-scene-basic</code>) กด Run on Emulator อ่านป้ายมุมซ้ายล่างว่า SIM หรือ LIVE เหมือนที่เคยอ่านในคาบ 9 แล้วตอบว่าชิ้นไหนยังต่อไม่ถึง</td><td>ระบบไม่ขึ้น ก็หาจุดพังแรกได้เร็ว และจอยังเดินด้วยโหมด SIM ระหว่างรอต่อ</td></tr>
+<tr><td><b>3 ยืนยัน N รอบ</b></td><td>ชี้ภาพป้ายสองใบที่คาบ 4 เคยดู (เชื่อทันที กับยืนยัน 3 รอบ) ถามห้องว่า "ค่าวูบครั้งเดียว ควรเตือนไหม"</td><td>เปิดไฟล์ Eva ของตัวเอง (<code>s11_eva_field_node.py</code>) หาบรรทัด <code>V["level"] = judge(...)</code> ที่จะใส่ตัวนับ แล้วคิดว่าจะตั้ง N เท่าไร และเตือนช้าลงกี่วินาที</td><td>ใส่ตัวนับยืนยันในไฟล์ของตัวเองให้ไม่เตือนผิดทุกครั้งที่ค่าวูบ และตอบเป็นตัวเลขได้ว่าเตือนช้าลงเท่าไร</td></tr>
 <tr><td><b>4 ทดสอบกับผู้ใช้</b></td><td>อ่านสามข้อ ห้าม · ถามกลับ · เงียบแล้วจด แล้วให้อาสาสมัครลอง <code>hmi-logistics-scene-basic</code></td><td>ดูโค้ชทดสอบสด 10 นาที (ภาพนี้ไม่ใช่ 3 นาที) จดทุกครั้งที่อาสาสมัครลังเลหรือแตะผิด</td><td>ทดสอบ MVP กับผู้ใช้โดยไม่ชี้ ไม่ใบ้ และได้จุดที่ต้องแก้ไปทำในงานรวม</td></tr>
 </tbody></table>
 <p style="font-size:.8em;margin-top:.5em">รวมราว 23 นาที (ภาพ 4 มีทดสอบสด 10 นาที) · วิดีโอ 3 คลิป ดูเป็นการบ้าน</p>
@@ -303,26 +303,19 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 
 ---
 
-## ลองเล่น โหมด SIM: จอยังทำงานได้ แม้ยังไม่ต่อ Scene
+## ทวนจากคาบ 9–10: โหมด SIM ให้จอทำงานได้ แม้ยังไม่ต่อ Scene
 
 <div class="play">
 <div>
-<div class="duo">
-<figure><img src="img/course/s12-sim-badge.webp" alt="BENTO Emulator จอป้อมยาม เลข 1 ที่ปุ่ม Run on Emulator และชื่อบอร์ด BENTO RPi (reTerminal) เลข 2 ที่ป้าย SIM Set SCENE_IP first มุมซ้ายล่าง และแถว OK WARN ALARM มุมขวาล่าง"><figcaption>① บอร์ด <b>BENTO RPi (reTerminal)</b> ② ป้าย <b>SIM  Set SCENE_IP first</b> สีเหลืองมุมซ้ายล่าง</figcaption></figure>
-<figure><img src="img/course/s12-mqtt-panel.webp" alt="Scene เลข 4 ที่สวิตช์แผงช่างและแผงข้อความ MQTT"><figcaption>④ สวิตช์ <b>แผงช่าง</b> และแผงข้อความ MQTT (ภาพจากระบบถังน้ำเล็ก)</figcaption></figure>
+<div class="shot tall"><img src="img/course/s12-sim-badge.webp" alt="BENTO Emulator จอป้อมยาม เลข 1 ที่ปุ่ม Run on Emulator และชื่อบอร์ด BENTO RPi (reTerminal) เลข 2 ที่ป้าย SIM Set SCENE_IP first มุมซ้ายล่าง และแถว OK WARN ALARM มุมขวาล่าง"></div>
+<div class="credit">ภาพจาก BENTO Emulator · ① บอร์ด <b>BENTO RPi (reTerminal)</b> ② ป้าย <b>SIM  Set SCENE_IP first</b> สีเหลืองมุมซ้ายล่าง</div>
 </div>
-<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 3 · เลขในภาพตรงกับขั้นทางขวา</div>
-</div>
-<div>
-<ol class="steps" style="font-size:.7em">
-<li><span>เปิดลิงก์จอพื้นฐานของสายเรา เช่น <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank"><code>hmi-security-scene-basic</code></a><br>กด <b>Open in Python</b><br>ถ้าขึ้นหน้าเลือกบอร์ด กดลูกศร <b>›</b> ขวาของแถวการ์ด แล้วเลือก <b>BENTO RPi (reTerminal)</b><br>กด <b>▶ Run on Emulator</b></span></li>
-<li><span>ดูมุมซ้ายล่าง ป้ายสีเหลือง <b>SIM  Set SCENE_IP first</b> กับแถว <b>OK … WARN … ALARM …</b> มุมขวาล่าง</span></li>
-<li><span>ใน Scene แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้วเลื่อนลง<br>กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง 5 บรรทัด<br>ใน IDE ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX</code>) แล้ววางทับ<br>กด <b>▶ Run on Emulator</b> อีกครั้ง (บอร์ดพร้อม โค้ชสาธิต: <b>Program to Device</b> ลง reTerminal)</span></li>
-<li><span>ใน Scene เปิดสวิตช์ <b>แผงช่าง</b> (แถบบน) แล้วหาแถวใน MQTT ที่หัวข้อขึ้นต้นด้วย PREFIX ของเรา</span></li>
-</ol>
-<p style="font-size:.8em;margin:.2em 0"><b>ก่อนเริ่ม</b> Scene เปิดอยู่ แชร์แล้ว และเปิดระบบของสายเรา</p>
-<div class="see"><b>ควรเห็น</b> ไม่มี Scene จอยังเดินด้วยค่าจำลอง ป้ายเหลืองบอกตรง ๆ · ต่อได้แล้วป้ายเป็น <b>LIVE</b> และแถวของเราโผล่ในแผงข้อความ MQTT · ไม่มีบอร์ด ใช้ Emulator ได้เลย</div>
-<div class="tip">ป้ายเหลืองไม่หาย: ยังไม่ได้เลือกบรรทัด 1–6 ก่อนวาง หรือ Wi-Fi คนละวง</div>
+<div style="font-size:.9em">
+<p><b>คาบ 9</b> อ่านป้ายมุมจอ: <b>SIM</b> ใช้ค่าจำลอง <b>LIVE</b> ค่ามาจาก Scene · <b>คาบ 10</b> วาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 แล้วป้ายเป็น LIVE</p>
+<p><b>วันนี้ใช้ต่อ</b> ชิ้นไหนต่อไม่ถึง ตั้ง <code>BROKER = ""</code> ให้จอรันโหมด SIM ไปก่อน (หน้าก่อน) ป้ายเหลืองบอกตรง ๆ ว่ายังไม่ต่อ จึงทดสอบกับผู้ใช้ด้วยจอ SIM ได้</p>
+<p><b>ต่อ Scene</b> Emulator ต่อ Scene ได้ตั้งแต่คาบ 1 ส่วนบอร์ดจริงต่อ Scene ในคาบ 9</p>
+<p><b>ลองตอบ</b> เปิดจอพื้นฐานของสายเรา กด <b>Run on Emulator</b> อ่านป้ายมุมซ้ายล่างกับแถว <b>OK WARN ALARM</b> แล้วตอบว่าค่าบนจอตอนนี้มาจากไหน</p>
+<div class="tip">ป้ายเหลืองไม่หายหลังวาง 5 บรรทัด: ยังไม่ได้เลือกบรรทัด 1–6 ก่อนวาง หรือ Wi-Fi คนละวง</div>
 </div>
 </div>
 
@@ -373,28 +366,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 </svg>
 </div>
 
-ตัวนับต้อง <b>รีเซ็ตเมื่อค่ากลับมาปกติ</b> ไม่อย่างนั้นวูบสามครั้งห่าง ๆ กันก็เตือนผิดอยู่ดี
-
----
-
-## ลองเล่น: สองป้าย ค่าชุดเดียวกัน
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s12-confirm-n.webp" alt="BENTO IDE เลข 1 ที่ปุ่ม Run on Emulator และช่องสถานะ done เลข 2 ที่ป้ายเชื่อทันที OK กับป้ายยืนยัน 3 รอบ ALERT เลข 3 ที่แถบ streak เลข 4 ที่บรรทัดล่าง ทันที 6 ครั้ง ยืนยัน 1 ครั้ง"></div>
-<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator (PSoC Edge Eval Kit) เมื่อรันจบ · <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank">aiot-s12-02-confirm-n</a> · เลขในภาพตรงกับขั้นทางขวา</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a><br>กด <b>Open in Python</b> (ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b>)<br>กด <b>▶ Run on Emulator</b> แล้วรอจนช่องสถานะมุมขวาบนของแผงขึ้น <b>done</b></span></li>
-<li><span>ดูป้ายซ้าย <b>เชื่อทันที</b> กับป้ายขวา <b>ยืนยัน 3 รอบ</b> ตอนค่ากระโดดวูบเดียว</span></li>
-<li><span>ดูแถบ <b>streak</b> เต็มขึ้นทีละรอบตอนค่าเกิน และลดลงเมื่อค่ากลับมาปกติ</span></li>
-<li><span>อ่านบรรทัดล่าง: เชื่อทันทีเปลี่ยนกี่ครั้ง ยืนยันกี่ครั้ง</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> บรรทัดล่างจบที่ "ทันที 6 ครั้ง - ยืนยัน 1 ครั้ง - ต่างกัน 5 สาย" · ต่างกัน 5 ครั้งคือเตือนผิดที่กันได้</div>
-<div class="tip">ไม่เห็นป้ายสองใบ: เลือกบอร์ดผิด ให้เลือก <b>PSoC Edge Eval Kit</b> แล้วกด <b>Run on Emulator</b> ใหม่</div>
-</div>
-</div>
+คาบ 4 เราดูป้ายสองใบนี้แล้ว (<code>aiot-s12-02-confirm-n</code>) วันนี้เอาไปใส่ในไฟล์ Eva ของเราเอง · ตัวนับต้อง <b>รีเซ็ตเมื่อค่ากลับมาปกติ</b> ไม่อย่างนั้นวูบสามครั้งห่าง ๆ กันก็เตือนผิดอยู่ดี
 
 ---
 
@@ -492,14 +464,12 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 </div>
 <div>
 <ol class="steps">
-<li><span>กดปุ่ม <b>เปลี่ยนระบบ</b> (ภาพบน ①)</span></li>
-<li><span>เลือกระบบของสายเราจากรายการ (พิมพ์ในช่อง <b>ค้นหาระบบ</b> ได้) (ภาพบน ②)</span></li>
-<li><span>เปิดสวิตช์ <b>แผงช่าง</b> (แถบบน) แผงข้อความ MQTT จะขึ้น</span></li>
+<li><span>กด <b>เปลี่ยนระบบ</b> (ภาพบน ①) เลือกระบบของสายเรา (ภาพบน ② พิมพ์ในช่อง <b>ค้นหาระบบ</b> ได้) แล้วเปิดสวิตช์ <b>แผงช่าง</b> เหมือนที่ทำในคาบ 10 และ 11</span></li>
 <li><span>ฝั่งขวา <b>ที่เน้นดู</b> กด <b>+ หัวข้อ</b> (ภาพล่าง ①)</span></li>
 <li><span>พิมพ์ PREFIX ของเรา (ค่าหลัง <code>PREFIX =</code> ในไฟล์ เช่น <code>security/</code>) แล้วกด Enter ชิปตัวกรองขึ้น (ภาพล่าง ②)</span></li>
 <li><span>ดูคอลัมน์ <b>ที่มา</b> ว่าใครส่ง แถวจากบอร์ดต้องเป็น <b>บอร์ด</b> (ภาพล่าง ③)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ชิปตัวกรองเป็น PREFIX ของเรา และมีแถวขึ้นต้นด้วย PREFIX · <b>ไม่มีบอร์ด</b> Run on Emulator จอพื้นฐานของสายก่อน (หน้า "ลองเล่น โหมด SIM") ไม่มีแถว: PREFIX ไม่ตรง (ลืม <code>/</code> ท้าย) หรือยังไม่ได้ Program to Device</div>
+<div class="see"><b>ควรเห็น</b> ชิปตัวกรองเป็น PREFIX ของเรา และมีแถวขึ้นต้นด้วย PREFIX · <b>ไม่มีบอร์ด</b> Run on Emulator จอพื้นฐานของสายก่อน (หน้า "ทวนจากคาบ 9–10") ไม่มีแถว: PREFIX ไม่ตรง (ลืม <code>/</code> ท้าย) หรือยังไม่ได้ Program to Device</div>
 <figure><img src="img/course/s13-mqtt-split.webp" alt="แผงข้อความ MQTT สองฝั่ง ซ้ายทั้งหมด ขวาที่เน้นดู ชิปตัวกรองหัวข้อ และคอลัมน์ที่มา" style="max-height:140px"><figcaption>แผงข้อความ MQTT สองฝั่ง: ① <b>+ หัวข้อ</b> ② ชิปตัวกรอง ③ คอลัมน์ <b>ที่มา</b></figcaption></figure>
 </div>
 </div>
@@ -629,7 +599,7 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 </div>
 <div>
 <ol class="steps">
-<li><span>กดลิงก์ <code>aiot-s12-02-confirm-n</code> ข้างซ้าย กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> ดูป้ายสองใบตอนค่ากระโดดวูบเดียว</span></li>
+<li><span>กดลิงก์ <code>aiot-s12-02-confirm-n</code> ข้างซ้าย กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> รอจนช่องสถานะมุมขวาบนของแผงขึ้น <b>done</b> ดูป้ายสองใบตอนค่ากระโดดวูบเดียว (ตัวเดียวกับที่ดูในคาบ 4)</span></li>
 <li><span>ใน IDE เปิดไฟล์ Eva ของเรา (<code>s11_eva_field_node.py</code>) หาบรรทัด <code>V["level"] = judge(...)</code> ในลูปหลัก</span></li>
 <li><span>เติมตัวนับ streak แบบ <code>aiot-s12-02-confirm-n</code>: ระดับใหม่ต้องซ้ำ N รอบติดก่อนจึงเปลี่ยน และรีเซ็ตเมื่อค่ากลับมา</span></li>
 <li><span>ตั้ง N เอง คำนวณว่าเตือนช้าลงกี่วินาที (N × รอบอ่านค่า เช่นอ่านทุก 500 ms N = 3 ช้า 1.5 วิ)</span></li>
