@@ -165,7 +165,7 @@ Embedded Systems Integration · คาบ 12 / 15
 |---|---|---|
 | <img src="img/course/app-template-demo.webp" alt="แม่แบบแอปขนาดมือถือในโหมดทดลอง มีป้ายบอกว่าเป็นค่าปลอม" style="height:38px;filter:none"> | **กิจกรรม 1 เปิดแอปของหน้างานตัวเองในโหมดทดลอง** (ไม่ต้องมีบอร์ด) | ผู้จัดการดูหน้างานจากมือถือโดยไม่ต้องยืนหน้าเครื่อง |
 | <img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุของตัวอย่าง hmi-elder-care-scene-basic" style="height:38px;filter:none"> | **กิจกรรม 2 อ่านค่าจริงจาก Eva Kit บนแอป** แล้วอ่านตัวอย่าง `hmi-elder-care-scene-basic` ใน Emulator (ลงบน reTerminal ได้ถ้ามีบอร์ด) | หัวหน้าเวรบ้านพักผู้สูงอายุเห็นระดับเตือนโดยไม่ต้องเดินไปที่จอ |
-| <img src="img/course/app-stale.webp" alt="การ์ดจางลง ขอบเส้นประ ขึ้นว่าขาดการติดต่อ ค่าเก่า" style="height:38px;filter:none"> | **กิจกรรม 2 ต่อ ทำให้ค่าเงียบ แล้วดูว่าแอปบอกว่าค่าเก่า** คู่กับภารกิจ `sec_takeover` ("ข้อมูลเรียกพยาบาลหายไป ต้องเตือนว่าไม่มีข้อมูล") โค้ชพาอ่านโค้ด | ข้อมูลเรียกพยาบาลหายเงียบ ต้องไม่ดูเหมือนปลอดภัย |
+| <img src="img/course/app-stale.webp" alt="การ์ดจางลง ขอบเส้นประ ขึ้นว่าขาดการติดต่อ ค่าเก่า" style="height:38px;filter:none"> | **กิจกรรม 2 ต่อ ทำให้ค่าเงียบ แล้วดูว่าแอปบอกว่าค่าเก่า** คู่กับภารกิจ `sec_takeover` ("ข้อมูลเรียกพยาบาลหายไป ต้องเตือนว่าไม่มีข้อมูล") ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 | ข้อมูลเรียกพยาบาลหายเงียบ ต้องไม่ดูเหมือนปลอดภัย |
 | <img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับแล้ว คำสั่งหมายเลข 1" style="height:38px;filter:none"> | **กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่ง แล้วรอบอร์ดตอบ** ดูแบบยืนยันก่อนสั่งใน `aiot-s04-13-confirm-before-acting` | หัวหน้าเวรกดรับทราบจากมือถือ แล้วรู้แน่ว่าบอร์ดได้รับ |
 | <img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม หัวจอเขียนว่ารีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="height:38px;filter:none"> | **กิจกรรม 3 ต่อ อ่านว่าจอห้ามสั่งอะไร** `hmi-security-scene-basic` (Emulator) | รีเซ็ตสัญญาณไฟไหม้ทำที่แผงเท่านั้น |
 | <img src="img/course/myscene-s12-app.webp" alt="ส่วนหน้างานของแอปขึ้นหัวข้อ machine_control/press/state" style="height:38px;filter:none"> | **กิจกรรม 4 และงานรวม เพิ่ม 1 อย่างที่ผู้จัดการอยากเห็น แล้วเปิดบนมือถือจริง** | หัวหน้างานเปิดแอปดูสถานะบนมือถือของตัวเอง |
@@ -705,9 +705,9 @@ const CONFIG = {
 <li><span><b>ถ้ามี reTerminal ที่จับคู่แล้ว</b> (ตามหน้าคาบ 10) เลือกการ์ด <b>BENTO RPi (reTerminal)</b> เปิดตัวอย่างเดียวกัน กด <b>Open in Python</b> แล้ว <b>Program to Device</b> ดูป้ายมุมล่างซ้ายบนจอบอร์ด</span></li>
 <li><span>อ่านโค้ด <code>draw_link()</code> บรรทัด 874–887: ป้ายมี 5 แบบ ยังไม่มีข้อมูล · SIM · LOST · STALE ค่าเก่า · LIVE<br>อ่านบรรทัด 78 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา</span></li>
 <li><span>อ่าน <code>on_sec_takeover()</code> บรรทัด 624–626: ถ้า <code>feed_lost()</code> ให้ใส่ <code>call_feed_lost</code> ในรายการเตือน</span></li>
-<li><span><b>โค้ชพาอ่านโค้ด:</b> โค้ชอ่านภารกิจ <code>sec_takeover</code> ในแท็บ <b>ภารกิจ</b> ของ Scene พร้อมกันทั้งห้อง ไม่ต้องกด <b>เริ่ม</b></span></li>
+<li><span>กด <b>เริ่ม</b> ที่ภารกิจ <code>sec_takeover</code> ในแท็บ <b>ภารกิจ</b> ของ Scene แล้วดูการ์ดผ่าน</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้ายสถานะเป็นข้อความ ไม่ใช่เลขปกติ (บอร์ดจริง: <b>SIM  Set SCENE_IP first</b>) · ตัวเลขเวลาของตัวอย่างกับของแอปต่างกัน แต่หลักเดียวกัน: เงียบเกินเวลาที่ตั้ง ต้องขึ้นป้ายค่าเก่า · <code>sec_takeover</code> โค้ชพาอ่านโค้ดบนจอ Scene ไม่มีผลตัดสิน</div>
+<div class="see"><b>ควรเห็น</b> ป้ายสถานะเป็นข้อความ ไม่ใช่เลขปกติ (บอร์ดจริง: <b>SIM  Set SCENE_IP first</b>) · ตัวเลขเวลาของตัวอย่างกับของแอปต่างกัน แต่หลักเดียวกัน: เงียบเกินเวลาที่ตั้ง ต้องขึ้นป้ายค่าเก่า · <code>sec_takeover</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10</div>
 <div class="tip"><b>ไม่มีบอร์ด</b> ข้ามข้อ 3 ขั้นอื่นอ่านใน Emulator อยู่แล้ว ป้ายจะเป็น SIM</div>
 </div>
 </div>
