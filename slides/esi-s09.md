@@ -40,6 +40,7 @@ section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
 section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
 section.sec a { color:#fff; text-decoration:underline; }
 section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+section.sec table.prep th, section.sec table.prep td { background:rgba(0,0,0,.28); color:#fff; border:1px solid rgba(255,255,255,.4); padding:.3em .5em; text-align:left; vertical-align:top; } section.sec table.prep th { background:rgba(0,0,0,.5); } section.sec table.prep tr { background:none; }
 .chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
 .chal b { color:#bf360c; }
 section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
@@ -294,8 +295,16 @@ Scene ไม่สั่งเครื่องเอง **บอร์ดข�
 # ปูพื้นก่อนลงมือ: รู้จัก Scene ทีละปุ่ม
 
 <div class="anim-in">
-<div class="flow"><b>หน้าต่าง<br>8 ส่วน</b><i>→</i><b>ใครต่อได้<br>บทเรียนที่ 0</b><i>→</i><b>การ์ดค่า<br>+ เหตุขัดข้อง</b><i>→</i><b>ข้อความ MQTT<br>+ ภารกิจ</b><i>→</i><b>5 บรรทัด<br>+ จับคู่</b></div>
-<div class="lead">ปุ่มเกือบทุกปุ่มใน Scene กดลองได้ ไม่มีอะไรเสีย ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที ยังไม่ต้องใช้บอร์ด</div>
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.64em;line-height:1.3;color:#fff">
+<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<tbody>
+<tr><td><b>1 หน้าต่าง 8 ส่วน</b></td><td>ชี้ภาพหน้าต่าง 8 ส่วน บอกว่าไม่ต้องจำ เจอปุ่มที่ไม่รู้จักค่อยกลับมาดู</td><td>เลือกระบบ <b>ถังน้ำเล็ก</b> กดแป้น L ให้การ์ดเหลือตัวเลข เปิด <b>แผงช่าง</b> แล้วคลิกแถว <code>tiny/tank</code></td><td>เจอปุ่มที่ต้องใช้ใน Scene ได้เอง ไม่ต้องไล่กดทีละปุ่ม</td></tr>
+<tr><td><b>2 ใครต่อได้ (บทเรียนที่ 0)</b></td><td>ชี้ภาพ ถามห้องว่า "Scene ที่เพิ่งติดตั้ง รับใครต่อได้บ้าง"</td><td>อ่านกรอบสีเหลืองกับช่อง IP เครื่องนี้ แล้วกดป้าย <b>เครื่องนี้เท่านั้น</b> อ่านแผ่น <b>แชร์และจับคู่</b></td><td>ก่อนเปิดให้บอร์ดต่อ รู้ว่า Scene รับใครได้อยู่ จึงไม่เปิดให้คนแปลกหน้าสั่งงานโดยไม่รู้ตัว</td></tr>
+<tr><td><b>3 การ์ดค่า + เหตุขัดข้อง</b></td><td>ชี้การ์ดถังน้ำ 3 บรรทัด ถามห้องว่าเลขนี้บอร์ดเห็นจริงหรือ Scene จำลอง</td><td>กดเหตุ <b>ปั๊มค้าง ไม่ยอมเดิน</b> ดูว่าการ์ดปั๊มกับแถว <code>tiny/tank</code> ค่าไหนเปลี่ยน แล้วกด <b>รีเซ็ตระบบ</b></td><td>รู้ว่าส่งคำสั่งแล้วยังไม่แปลว่าเครื่องทำตาม จึงเขียนโค้ดจับความไม่ตรงนี้ได้</td></tr>
+<tr><td><b>4 ข้อความ MQTT + ภารกิจ</b></td><td>ชี้ปุ่มกรอง <b>บอร์ด</b> กับ <b>Scene</b> ในแผงข้อความ แล้วอ่านเงื่อนไขภารกิจเป็นภาษาคน</td><td>กด <b>×10</b> แล้ว <b>เริ่ม</b> ภารกิจทั้งที่ยังไม่มีบอร์ด ทายก่อนว่าจะได้ผลอะไร แล้วอ่าน <b>ค่าตอนตัดสิน</b></td><td>เปิดแผงข้อความดูได้ว่าบอร์ดส่งคำสั่งออกมาแล้วหรือยัง และรู้ว่าภารกิจตัดสินจากอะไร</td></tr>
+<tr><td><b>5 ต่อบอร์ดด้วย 5 บรรทัด</b></td><td>เปิด <code>hmi-industry-scene-basic</code> ชี้กล่อง 5 บรรทัด แล้วจับคู่ reTerminal ให้ดูหนึ่งรอบ</td><td>แชร์ Scene ด้วยรหัสลับ แล้วกด <b>จับคู่บอร์ด</b> ตั้งชื่อ <code>ret-07</code> และกด <b>สร้างรหัส</b></td><td>ต่อบอร์ดเข้า Scene เองได้ และดูป้าย SIM หรือ LIVE ก็รู้ว่าค่าบนจอมาจากจริงหรือจำลอง</td></tr>
+</tbody></table>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 20 นาที · วิดีโอ Hardware in the Loop Testing ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -519,22 +528,6 @@ Scene ที่เพิ่งติดตั้งรับเฉพาะเ�
 <div class="credit">คู่มือ BENTO Scene ส่วนที่ 3 บทที่ 5 ภารกิจ (ภารกิจของถังน้ำเล็ก)</div>
 
 ---
-
-<!-- video:8vbf9MZMOCY -->
-## ดูวิดีโอ: Hardware in the Loop Testing
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/8vbf9MZMOCY" title="Hardware in the Loop Testing" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Hardware in the Loop Testing</b><br>ช่อง MATLAB · ราว 4 นาที<br><a href="https://www.youtube.com/watch?v=8vbf9MZMOCY" target="_blank" rel="noopener">youtube.com/watch?v=8vbf9MZMOCY</a></p>
-<p><b>ดูอะไร:</b> ดูว่าบอร์ดควบคุมตัวจริงคุยกับโรงงานจำลอง เหมือนต่อกับเครื่องจริง</p>
-<p><b>ดูแล้วตอบ:</b> ตอนส่งคำสั่งให้ปั๊มใน Scene เราจะเช็กอย่างไรว่าเครื่องทำตามจริง ไม่ใช่แค่ส่งออกไปแล้ว</p>
-</div>
-</div>
-
----
-
-<!-- /video:8vbf9MZMOCY -->
 
 ## ลองเล่น: กดเริ่มภารกิจ ตอนที่ยังไม่มีบอร์ด
 
@@ -1052,6 +1045,20 @@ def send():           # บรรทัด 529-532 (ย่อ)
 ---
 
 <!-- clip:end -->
+
+<!-- video:8vbf9MZMOCY -->
+## การบ้าน ดูวิดีโอ: Hardware in the Loop Testing
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/8vbf9MZMOCY" title="Hardware in the Loop Testing" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Hardware in the Loop Testing</b><br>ช่อง MATLAB · ราว 4 นาที<br><a href="https://www.youtube.com/watch?v=8vbf9MZMOCY" target="_blank" rel="noopener">youtube.com/watch?v=8vbf9MZMOCY</a></p>
+<p><b>ดูอะไร:</b> ดูว่าบอร์ดควบคุมตัวจริงคุยกับโรงงานจำลอง เหมือนต่อกับเครื่องจริง</p>
+<p><b>ดูแล้วตอบ:</b> ตอนส่งคำสั่งให้ปั๊มใน Scene เราจะเช็กอย่างไรว่าเครื่องทำตามจริง ไม่ใช่แค่ส่งออกไปแล้ว</p>
+</div>
+</div>
+
+---
 
 ## สรุปท้ายคาบ (5 นาที)
 
