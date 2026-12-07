@@ -40,6 +40,7 @@ section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
 section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
 section.sec a { color:#fff; text-decoration:underline; }
 section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+section.sec table.prep th, section.sec table.prep td { background:rgba(0,0,0,.28); color:#fff; border:1px solid rgba(255,255,255,.4); padding:.3em .5em; text-align:left; vertical-align:top; } section.sec table.prep th { background:rgba(0,0,0,.5); } section.sec table.prep tr { background:none; }
 .chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
 .chal b { color:#bf360c; }
 section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
@@ -233,8 +234,16 @@ Embedded Systems Integration · คาบ 5 / 15
 # ปูพื้นก่อนลงมือ: ห้าภาพที่ต้องมีในหัว
 
 <div class="anim-in">
-<div class="flow"><b>broker<br>กับ topic</b><i>→</i><b>publish<br>subscribe</b><i>→</i><b>JSON<br>ในข้อความ</b><i>→</i><b>ส่งเมื่อเปลี่ยน<br>+ ส่งว่ายังอยู่</b><i>→</i><b>ท่อเปิด<br>ท่อปิดผนึก</b></div>
-<div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาทีบน BENTO Scene หรือ BENTO Emulator ยังไม่ต้องใช้บอร์ด</div>
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.7em;line-height:1.3;color:#fff">
+<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<tbody>
+<tr><td><b>1 broker กับ topic</b></td><td>ชี้ภาพ broker ถามห้องว่า "สะกด topic ผิดตัวเดียว ข้อความไปไหน"</td><td>เปิด BENTO Scene เลือกถังน้ำเล็ก เปิดแผงช่าง กด ×10 แล้ววาดต้นไม้ topic ทำซ้ำกับฟาร์มผัก</td><td>อ่านชื่อ topic ของระบบจริงได้ และรู้ว่า topic ผิดตัวเดียว ข้อความหายเงียบ</td></tr>
+<tr><td><b>2 publish กับ subscribe</b></td><td>ชี้ภาพห้าขั้นที่บอร์ดสั่งเปิดปั๊ม ถามห้องว่า "retained ใช้กับคำสั่งได้ไหม"</td><td>ใน Scene กด หยุดส่งข้อมูล ที่แถว เซนเซอร์หยุดส่ง นับ 20 วินาที ดู <code>tiny/tank</code> หาย แต่ topic อื่นยังมา</td><td>รู้ว่าผู้รับไม่ถูกแจ้งตอนผู้ส่งเงียบ ต้องให้โปรแกรมจับเวลาเอง</td></tr>
+<tr><td><b>3 JSON ในข้อความ</b></td><td>ชี้ภาพข้อความ <code>tiny/tank</code> ปีกกา คีย์ ค่า</td><td>คลิกแถว <code>tiny/tank</code> ใน Scene อ่าน <code>level</code> กับ <code>pump</code> แล้วนับไบต์</td><td>อ่านข้อความ JSON ได้ และนับขนาดก่อนส่งให้อยู่ในเพดานของบอร์ด</td></tr>
+<tr><td><b>4 ส่งเมื่อเปลี่ยน + ส่งว่ายังอยู่</b></td><td>ชี้เส้นในภาพ ถามห้องว่า "ค่านิ่งมานาน ปลายทางรู้ได้อย่างไรว่าบอร์ดยังอยู่"</td><td>เปิด <code>aiot-s12-04-heartbeat-and-alert</code> บน Emulator ดู beat เดินแม้ค่าไม่เปลี่ยน และ alert ขึ้นตอนข้ามเส้นแดง</td><td>ส่งเฉพาะตอนค่าเปลี่ยนได้ โดยปลายทางยังแยก "ค่านิ่ง" ออกจาก "บอร์ดดับ"</td></tr>
+<tr><td><b>5 ท่อเปิด ท่อปิดผนึก</b></td><td>ชี้ภาพเทียบ MQTT ซองเปิดกับ MQTTS ท่อปิดผนึก ถามว่า "TLS ให้อะไรสองอย่าง"</td><td>ใน Scene ดูกรอบสีเหลืองบนแผงต่อบอร์ด กดลิงก์ตั้งค่าความปลอดภัย อ่านแถวโหมดโบรกเกอร์ กับโหมด TLS</td><td>ดูได้เองว่าตอนนี้เข้ารหัสอยู่หรือยัง ก่อนส่งข้อมูลจริงออกไป</td></tr>
+</tbody></table>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 20 นาที · วิดีโอ 3 เรื่อง ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -315,22 +324,6 @@ Embedded Systems Integration · คาบ 5 / 15
 <div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 2</div>
 
 ---
-
-<!-- video:Ct5s4gXefn4 -->
-## ดูวิดีโอ: MQTT Retained messages | MQTT Essentials Part 9
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/Ct5s4gXefn4" title="MQTT Retained messages | MQTT Essentials Part 9" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>MQTT Retained messages | MQTT Essentials Part 9</b><br>ช่อง HiveMQ · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=Ct5s4gXefn4" target="_blank" rel="noopener">youtube.com/watch?v=Ct5s4gXefn4</a></p>
-<p><b>ดูอะไร:</b> สังเกตว่าผู้รับที่เพิ่งต่อเข้ามา ได้ค่าล่าสุดทันทีโดยไม่ต้องรอรอบถัดไป</p>
-<p><b>ดูแล้วตอบ:</b> หัวข้อไหนในระบบเราควรตั้ง retain และหัวข้อไหนไม่ควร</p>
-</div>
-</div>
-
----
-
-<!-- /video:Ct5s4gXefn4 -->
 
 ## ลองเล่น: ผู้รับไม่รู้ว่าผู้ส่งเงียบไป
 
@@ -440,22 +433,6 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ---
 
-<!-- video:hvhtJORsE5Y -->
-## ดูวิดีโอ: MQTT QoS - Quality of Service | MQTT Essentials Part 7
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/hvhtJORsE5Y" title="MQTT QoS - Quality of Service | MQTT Essentials Part 7" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>MQTT QoS - Quality of Service | MQTT Essentials Part 7</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=hvhtJORsE5Y" target="_blank" rel="noopener">youtube.com/watch?v=hvhtJORsE5Y</a></p>
-<p><b>ดูอะไร:</b> ดูความต่างของ QoS 0, 1, 2 ว่าแต่ละระดับรับประกันอะไร และแลกกับอะไร</p>
-<p><b>ดูแล้วตอบ:</b> ข้อความสั่งหยุดปั๊มควรใช้ QoS ระดับไหน และข้อความค่าอุณหภูมิทุกวินาทีควรใช้ระดับไหน</p>
-</div>
-</div>
-
----
-
-<!-- /video:hvhtJORsE5Y -->
-
 ## ลองเล่น: heartbeat กับ alert เดินคนละ timer
 
 <div class="play">
@@ -526,22 +503,6 @@ Embedded Systems Integration · คาบ 5 / 15
 TLS ให้สองอย่าง: เข้ารหัสทางเดิน และตรวจว่าปลายทางเป็นตัวจริง · ค่าที่วัดผิดตั้งแต่ต้น ไปถึงก็ยังผิด · กิจกรรม 3 ของเราใช้ท่อปิดผนึกนี้แล้ว: <code>broker.bentoedge.com</code> พอร์ต 8886
 
 ---
-
-<!-- video:j9QmMEWmcfo -->
-## ดูวิดีโอ: SSL, TLS, HTTPS Explained
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/j9QmMEWmcfo" title="SSL, TLS, HTTPS Explained" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>SSL, TLS, HTTPS Explained</b><br>ช่อง ByteByteGo · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=j9QmMEWmcfo" target="_blank" rel="noopener">youtube.com/watch?v=j9QmMEWmcfo</a></p>
-<p><b>ดูอะไร:</b> ดูขั้นตอนที่ใบรับรองและ CA ช่วยยืนยันว่าเราคุยกับเซิร์ฟเวอร์ตัวจริง</p>
-<p><b>ดูแล้วตอบ:</b> ตอนบอร์ดต่อ MQTTs กับ broker บอร์ดเช็กอะไรก่อนจะเชื่อว่าเป็น broker ตัวจริง</p>
-</div>
-</div>
-
----
-
-<!-- /video:j9QmMEWmcfo -->
 
 ## ของจริง: คำสั่งเดียวกัน ดักได้จากสองพอร์ต
 
@@ -1294,6 +1255,54 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 ---
 
 <!-- clip:end -->
+
+<!-- video:Ct5s4gXefn4 -->
+## การบ้าน ดูวิดีโอ: MQTT Retained messages | MQTT Essentials Part 9
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/Ct5s4gXefn4" title="MQTT Retained messages | MQTT Essentials Part 9" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>MQTT Retained messages | MQTT Essentials Part 9</b><br>ช่อง HiveMQ · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=Ct5s4gXefn4" target="_blank" rel="noopener">youtube.com/watch?v=Ct5s4gXefn4</a></p>
+<p><b>ดูอะไร:</b> สังเกตว่าผู้รับที่เพิ่งต่อเข้ามา ได้ค่าล่าสุดทันทีโดยไม่ต้องรอรอบถัดไป</p>
+<p><b>ดูแล้วตอบ:</b> หัวข้อไหนในระบบเราควรตั้ง retain และหัวข้อไหนไม่ควร</p>
+</div>
+</div>
+
+---
+
+<!-- /video:Ct5s4gXefn4 -->
+
+<!-- video:hvhtJORsE5Y -->
+## การบ้าน ดูวิดีโอ: MQTT QoS - Quality of Service | MQTT Essentials Part 7
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/hvhtJORsE5Y" title="MQTT QoS - Quality of Service | MQTT Essentials Part 7" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>MQTT QoS - Quality of Service | MQTT Essentials Part 7</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=hvhtJORsE5Y" target="_blank" rel="noopener">youtube.com/watch?v=hvhtJORsE5Y</a></p>
+<p><b>ดูอะไร:</b> ดูความต่างของ QoS 0, 1, 2 ว่าแต่ละระดับรับประกันอะไร และแลกกับอะไร</p>
+<p><b>ดูแล้วตอบ:</b> ข้อความสั่งหยุดปั๊มควรใช้ QoS ระดับไหน และข้อความค่าอุณหภูมิทุกวินาทีควรใช้ระดับไหน</p>
+</div>
+</div>
+
+---
+
+<!-- /video:hvhtJORsE5Y -->
+
+<!-- video:j9QmMEWmcfo -->
+## การบ้าน ดูวิดีโอ: SSL, TLS, HTTPS Explained
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/j9QmMEWmcfo" title="SSL, TLS, HTTPS Explained" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>SSL, TLS, HTTPS Explained</b><br>ช่อง ByteByteGo · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=j9QmMEWmcfo" target="_blank" rel="noopener">youtube.com/watch?v=j9QmMEWmcfo</a></p>
+<p><b>ดูอะไร:</b> ดูขั้นตอนที่ใบรับรองและ CA ช่วยยืนยันว่าเราคุยกับเซิร์ฟเวอร์ตัวจริง</p>
+<p><b>ดูแล้วตอบ:</b> ตอนบอร์ดต่อ MQTTs กับ broker บอร์ดเช็กอะไรก่อนจะเชื่อว่าเป็น broker ตัวจริง</p>
+</div>
+</div>
+
+---
+
+<!-- /video:j9QmMEWmcfo -->
 
 ## สรุปท้ายคาบ (5 นาที)
 
