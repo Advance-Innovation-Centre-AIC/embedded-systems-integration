@@ -307,77 +307,31 @@ Embedded Systems Integration · คาบ 6 / 15
 
 <div class="when">0:20 – 0:50 · โค้ชสาธิต + ลองเล่น</div>
 
-# ปูพื้นก่อนลงมือ: สี่ภาพที่ต้องมีในหัว
+# ปูพื้นก่อนลงมือ: สามภาพที่ต้องมีในหัว
 
 <div class="anim-in">
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.66em;line-height:1.3;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>1 โต๊ะช่างสามโซน</b></td><td>ชี้ภาพสามโซน เขียน · ลอง · ติดตั้ง ถามห้องว่า "ที่รันบนโน้ตบุ๊กแล้ว จะเป็นโค้ดเดียวกับที่ลงบอร์ดไหม"</td><td>เปิด <code>tiny-tank</code> กด Run on Emulator อ่านข้อความใน TERMINAL แล้วกด Stop</td><td>ลองโค้ดบนโน้ตบุ๊กได้ก่อนแตะบอร์ด แล้วส่งโค้ดเดิมลง reTerminal ได้เลย</td></tr>
-<tr><td><b>2 Python สั่ง LVGL วาด</b></td><td>ชี้ภาพสองลอจิก (Python สั่ง · LVGL วาด) ถามห้องว่า "ถ้าลืมเรียก <code>ui.poll()</code> แตะจอแล้วจะเป็นอย่างไร"</td><td>แตะปุ่มเปิด/ปิดปั๊มใน <code>tiny-tank</code> แก้ <code>sleep_ms(50)</code> เป็น <code>3000</code> แล้วแตะอีกครั้ง ดูจอตอบช้า</td><td>รู้ว่าจอที่ "ค้าง" มักเกิดจากโปรแกรมหลับนานหรือลืม <code>ui.poll()</code> ก่อนไปโทษบอร์ด</td></tr>
-<tr><td><b>3 เลือกวิดเจ็ตจากคำถาม</b></td><td>ชี้คำถามของคนยืนดู 6 ข้อ แล้วถามว่า "ถ้าเขาถามว่าค่านี้ยังสดไหม จะวางอะไรบนจอ"</td><td>เปิด <code>hmi-industry-scene-basic</code> รัน มองจอ 3 วินาที หันหน้าหนี แล้วตอบว่ากี่ขวดต่อนาที ปกติไหม ค่าจริงหรือจำลอง</td><td>เลือกวิดเจ็ตตามสิ่งที่คนดูอยากรู้ และทดสอบได้ว่าจอของเราอ่านรู้เรื่องใน 3 วินาที</td></tr>
-<tr><td><b>4 HUD ในเกม = HMI หน้างาน</b></td><td>วางจอเกมคู่กับจอ reTerminal ถามห้องว่า "ตัวเลขสำคัญอยู่มุมไหนทั้งสองจอ"</td><td>เปิด <code>hmi-logistics-scene-basic</code> รัน ดู 30 วินาที จดว่าตัวเลขไหนอยู่ที่เดิมตลอด และหาแถบล่าง</td><td>วางตัวเลขสำคัญไว้ที่เดิมทุกจอ คนหน้างานเงยหน้ามาก็หาเจอ ไม่ต้องไล่อ่าน</td></tr>
+<tr><td><b>ต่อจากคาบ 2</b></td><td>ทวนว่าคาบ 2 จับคู่ reTerminal กับ BENTO IDE ตัวเดิมด้วยการ์ดบอร์ด แล้วส่งจอลงบอร์ดได้แล้ว ถามห้องว่า "ที่รันบนโน้ตบุ๊กแล้ว จะเป็นโค้ดเดียวกับที่ลงบอร์ดไหม"</td><td>เปิด <code>hmi-elder-care-scene-basic</code> (ตัวที่ส่งลง reTerminal ในคาบ 2) กด Run on Emulator แล้วหาป้าย SIM มุมล่างซ้าย</td><td>วันนี้ใช้ตัวเดิมต่อ: ดูว่าจอแบบไหนอ่านง่าย แก้จอเอง จัดจอใน HMI Studio และตรวจจอก่อนส่งมอบ</td></tr>
+<tr><td><b>1 Python สั่ง LVGL วาด</b></td><td>ชี้ภาพสองลอจิก (Python สั่ง · LVGL วาด) ถามห้องว่า "ถ้าลืมเรียก <code>ui.poll()</code> แตะจอแล้วจะเป็นอย่างไร"</td><td>แตะปุ่มเปิด/ปิดปั๊มใน <code>tiny-tank</code> แก้ <code>sleep_ms(50)</code> เป็น <code>3000</code> แล้วแตะอีกครั้ง ดูจอตอบช้า</td><td>รู้ว่าจอที่ "ค้าง" มักเกิดจากโปรแกรมหลับนานหรือลืม <code>ui.poll()</code> ก่อนไปโทษบอร์ด</td></tr>
+<tr><td><b>2 เลือกวิดเจ็ตจากคำถาม</b></td><td>ชี้คำถามของคนยืนดู 6 ข้อ แล้วถามว่า "ถ้าเขาถามว่าค่านี้ยังสดไหม จะวางอะไรบนจอ"</td><td>เปิด <code>hmi-industry-scene-basic</code> รัน มองจอ 3 วินาที หันหน้าหนี แล้วตอบว่ากี่ขวดต่อนาที ปกติไหม ค่าจริงหรือจำลอง</td><td>เลือกวิดเจ็ตตามสิ่งที่คนดูอยากรู้ และทดสอบได้ว่าจอของเราอ่านรู้เรื่องใน 3 วินาที</td></tr>
+<tr><td><b>3 HUD ในเกม = HMI หน้างาน</b></td><td>วางจอเกมคู่กับจอ reTerminal ถามห้องว่า "ตัวเลขสำคัญอยู่มุมไหนทั้งสองจอ"</td><td>เปิด <code>hmi-logistics-scene-basic</code> รัน ดู 30 วินาที จดว่าตัวเลขไหนอยู่ที่เดิมตลอด และหาแถบล่าง</td><td>วางตัวเลขสำคัญไว้ที่เดิมทุกจอ คนหน้างานเงยหน้ามาก็หาเจอ ไม่ต้องไล่อ่าน</td></tr>
 </tbody></table>
 <p style="font-size:.8em;margin-top:.5em">รวมราว 16 นาที · วิดีโอ High-Performance HMI Design Basics ดูเป็นการบ้าน</p>
 </div>
 
 ---
 
-## โต๊ะช่างสามโซน: เขียน ลอง และติดตั้ง ด้วยโค้ดชุดเดียว
+## ทวนจากคาบ 1 และ 2: โต๊ะช่างสามโซน ใช้ตัวเดิมกับ reTerminal
 
-<div class="fig">
-<svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:370px" role="img" aria-label="โค้ดชุดเดียวกันจากตัวแก้โค้ด ไปรันใน Emulator และส่งลง reTerminal ด้วย PIN">
-<defs><g id="s05-doc"><rect x="-20" y="-24" width="40" height="48" rx="4" fill="#fff" stroke="#124e78" stroke-width="3"/><path d="M-11 -10 h22 M-11 0 h22 M-11 10 h14" stroke="#124e78" stroke-width="3"/></g></defs>
-<text x="20" y="34" font-size="20" font-weight="700" fill="#124e78">① เขียน · ตัวแก้โค้ด</text>
-<rect x="20" y="50" width="320" height="250" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="3"/>
-<g font-family="monospace" font-size="16"><text x="40" y="90" fill="#8b949e">main.py</text><text x="40" y="130" fill="#79c0ff">SCENE_IP = ""</text><text x="40" y="160" fill="#79c0ff">CLIENT = "bento-care-07"</text><text x="40" y="200" fill="#ff7b72">while True:</text><text x="60" y="230" fill="#e6edf3">ui.poll()</text><text x="60" y="260" fill="#e6edf3">time.sleep_ms(50)</text></g>
-<g fill="none" stroke-width="4"><path d="M342 120 C 460 120 470 95 600 95" stroke="#1e88e5"/><path d="M342 240 C 460 240 470 270 600 270" stroke="#00897b"/></g>
-<g font-size="16" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="6"><text x="380" y="92" fill="#1565c0">Run on Emulator · Ctrl+Enter</text><text x="370" y="300" fill="#00695c">Program to Device · PIN 6 หลัก</text></g>
-<text x="600" y="34" font-size="20" font-weight="700" fill="#1565c0">② ลอง · BENTO Emulator</text>
-<rect x="600" y="48" width="260" height="140" rx="10" fill="#1b232c" stroke="#1e88e5" stroke-width="4"/>
-<text x="730" y="180" font-size="13" fill="#90a4ae" text-anchor="middle">1280x720 บนโน้ตบุ๊ก</text>
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.3;0.31;0.96;1"/>
-<path d="M650 140 a40 40 0 1 1 70 0" fill="none" stroke="#4fc3f7" stroke-width="8"/><text x="685" y="128" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">38 %</text><rect x="760" y="62" width="58" height="26" rx="5" fill="#ffb020"/><text x="789" y="81" font-size="15" font-weight="700" fill="#1b232c" text-anchor="middle">SIM</text></g>
-<text x="600" y="214" font-size="20" font-weight="700" fill="#00695c">③ ติดตั้ง · reTerminal</text>
-<rect x="600" y="228" width="260" height="124" rx="14" fill="#cfd8dc" stroke="#78909c" stroke-width="3"/>
-<g fill="#90a4ae"><rect x="625" y="222" width="22" height="8" rx="2"/><rect x="655" y="222" width="22" height="8" rx="2"/><rect x="685" y="222" width="22" height="8" rx="2"/><rect x="715" y="222" width="22" height="8" rx="2"/></g>
-<rect x="616" y="242" width="228" height="96" rx="6" fill="#1b232c"/>
-<g><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.76;0.77;0.96;1"/><text x="730" y="298" font-size="18" font-weight="700" fill="#80cbc4" text-anchor="middle">BENTO</text></g>
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.76;0.77;0.96;1"/>
-<path d="M660 326 a34 34 0 1 1 60 0" fill="none" stroke="#4fc3f7" stroke-width="7"/><text x="690" y="316" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">38 %</text><rect x="770" y="252" width="54" height="24" rx="5" fill="#ffb020"/><text x="797" y="270" font-size="14" font-weight="700" fill="#1b232c" text-anchor="middle">SIM</text></g>
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.38;0.39;0.96;1"/>
-<rect x="890" y="200" width="190" height="66" rx="10" fill="#fff" stroke="#124e78" stroke-width="3"/><text x="985" y="226" font-size="14" fill="#546e7a" text-anchor="middle">IDE ให้ PIN</text><text x="985" y="254" font-size="24" font-weight="700" font-family="monospace" fill="#124e78" text-anchor="middle">••• •••</text></g>
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.8;0.81;0.96;1"/>
-<rect x="890" y="282" width="190" height="44" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/><text x="985" y="310" font-size="17" font-weight="700" fill="#2e7d32" text-anchor="middle">ส่งสำเร็จ 100%</text></g>
-<g opacity="0"><use href="#s05-doc"/><animateMotion dur="8s" repeatCount="indefinite" path="M342 120 C 460 120 470 95 600 95" keyPoints="0;0;1;1" keyTimes="0;0.06;0.3;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.05;0.06;0.3;0.31;1"/></g>
-<g opacity="0"><use href="#s05-doc"/><animateMotion dur="8s" repeatCount="indefinite" path="M342 240 C 460 240 470 270 600 270" keyPoints="0;0;1;1" keyTimes="0;0.5;0.76;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.49;0.5;0.76;0.77;1"/></g>
-</svg>
-</div>
+<div class="shot"><img src="img/guide/ide_own_ed30_ide_toolbar_th.webp" alt="แถบเครื่องมือของ BENTO IDE ปุ่ม Program to Device Examples และ BENTO Emulator"></div>
 
-สิ่งที่รันใน Emulator คือสิ่งที่จะลงบอร์ดเมื่อกด Program to Device · reTerminal กับโน้ตบุ๊กต้องอยู่ <b>Wi-Fi วงเดียวกัน</b>
+คาบ 1 เราเขียน ลอง และติดตั้งด้วยโต๊ะช่างนี้แล้ว (เขียนโค้ด → Run on Emulator → Program to Device) คาบ 2 จับคู่ reTerminal ด้วยการ์ด BENTO RPi (reTerminal) แล้วส่งจอลงบอร์ด วันนี้ใช้ตัวเดิม reTerminal กับโน้ตบุ๊กต้องอยู่ Wi-Fi วงเดียวกัน
 
-<div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 7 ปุ่มของ BENTO IDE ที่ต้องรู้</div>
+<div class="tip">ป้าย <b>SIM</b> บนจอ reTerminal แปลว่าจอใช้ค่าจำลอง Emulator ต่อ Scene ได้ตั้งแต่คาบ 1 ส่วนบอร์ดจริงต่อ Scene ในคาบ 9</div>
 
----
-
-## ลองเล่น: รอบเดียวครบสามโซน (ยังไม่ต้องมีบอร์ด)
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/guide/ide_own_ed30_ide_toolbar_th.webp" alt="แถบเครื่องมือของ BENTO IDE: Program to Device, Save Project, Examples, BENTO Emulator, BENTO HMI Studio"></div>
-<div class="credit">ภาพจาก BENTO IDE · คู่มือ BENTO Scene พื้นฐานที่ 7</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> จากลิงก์ แล้วกด <b>Open in Python</b> (ถ้าค้นไม่เจอ ให้เปิดด้วยลิงก์)<br><small>ครั้งแรกที่เปิด IDE จะมีหน้า EULA ให้กดยอมรับก่อน รอ 2-7 วินาทีให้ตัวอย่างโหลด</small></span></li>
-<li><span>กด <b>Run on Emulator</b> ที่หัวตัวแก้ไข <b>MICROPYTHON</b></span></li>
-<li><span>อ่านข้อความใน <b>TERMINAL</b> ด้านล่าง</span></li>
-<li><span>กด <b>■ Stop</b> ในแผง <b>BENTO EMULATOR</b></span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> Emulator ขึ้นป้าย <b>SIM</b> และ Terminal ขึ้น "ตั้งค่า SCENE_IP ก่อน / Set SCENE_IP first" ถูกแล้ว เพราะวันนี้ยังไม่ต่อ Scene</div>
-<div class="tip">ตอนต่อ reTerminal จริง ให้คลิกการ์ด <b>BENTO RPi (reTerminal)</b> ที่ Welcome ก่อนเปิดตัวอย่างของเรา แล้ว IDE จะซ่อนปุ่ม Flash Firmware ให้ เพราะ reTerminal อัปเดตจาก Settings ของตัวเอง</div>
-</div>
-</div>
+<div class="credit">แถบเครื่องมือจริงจาก BENTO IDE</div>
 
 ---
 
@@ -423,7 +377,7 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 </div>
 <div>
 <ol class="steps">
-<li><span>ต่อจากหน้าที่แล้ว <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> ยังเปิดอยู่ กด <b>Run on Emulator</b></span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> (ถังน้ำของคาบ 1) ด้วย <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>แตะปุ่ม <b>เปิด/ปิดปั๊ม</b> บนจอ Emulator ดูไฟปั๊มกับคำ "ปั๊ม P-1: เดิน"</span></li>
 <li><span>บรรทัดสุดท้ายของโปรแกรม แก้ <code>time.sleep_ms(50)</code> เป็น <code>3000</code></span></li>
 <li><span>กด <b>Run on Emulator</b> อีกครั้ง แล้วแตะ <b>เปิด/ปิดปั๊ม</b> อีกครั้ง</span></li>
@@ -565,6 +519,8 @@ LVGL คือส่วนที่วาดจอในบอร์ด เร�
 <div class="credit">ภาพจาก BENTO IDE และจอ reTerminal · ซ่อน PIN และชื่ออุปกรณ์แล้ว · อย่าให้เห็น PIN ในคลิปประจำสัปดาห์</div>
 </div>
 <div>
+<div class="tip"><b>ข้ามได้</b> ถ้า reTerminal จับคู่ไว้แล้วตั้งแต่คาบ 2 และยังขึ้นในรายการอุปกรณ์ ข้ามขั้นนี้ไปกิจกรรม 1 (3/3)</div>
+
 <ol class="steps">
 <li><span>ต่อ reTerminal เข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก (<b>Settings › Wi-Fi</b>) ดูว่า <code>hmi-ambient-dune</code> เปิดอยู่ในแท็บ <b>Python</b></span></li>
 <li><span>กด <b>Program to Device</b> IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อม PIN 6 หลัก หมดอายุใน 2 นาที (ภาพ A)</span></li>
