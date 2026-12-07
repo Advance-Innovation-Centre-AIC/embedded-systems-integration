@@ -180,7 +180,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>ด่าน<br>+ สรุป</div>
 </div>
 
-<div class="think"><b>ทำไม:</b> รายงานบอกว่าส่งสำเร็จ 100% แต่กราฟห้องเย็นหายไป 3 ชั่วโมง เพราะ <code>publish()</code> คืน True แปลแค่ว่าข้อความออกจากบอร์ดแล้ว และบนพอร์ตธรรมดา ใครในวง Wi-Fi ก็อ่านได้ วันนี้เราแก้ทั้งสองเรื่อง</div>
+<div class="think"><b>ทำไม:</b> สมมติว่ารายงานบอกว่าส่งสำเร็จ แต่กราฟห้องเย็นหายไปช่วงหนึ่ง เพราะ <code>publish()</code> คืน True แปลแค่ว่าข้อความออกจากบอร์ดแล้ว และบนพอร์ตธรรมดา ใครในวง Wi-Fi ก็อ่านได้ วันนี้เราแก้ทั้งสองเรื่อง</div>
 
 <div class="tip"><b>เริ่มตรงไหนก็ได้:</b> ชอบลงมือ เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> · ชอบอ่านหลัก อ่านหน้า "broker ส่งต่อตามชื่อ topic" · ชอบดูตัวอย่าง ดูภาพขวาสุด ส่ง 10 ใบ กลับมาจริง 10 ใบ<br>ไม่มีบอร์ดหรือ Wi-Fi: กิจกรรม 2 รันบน Emulator ได้เลย กิจกรรม 3–4 และงานรวมทำหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม" · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
@@ -292,7 +292,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <div>
 <div class="shot"><img src="img/ex/aiot-s02-01-wifi-first-connect.webp" alt="จอ Eva Kit แสดงสถานะต่อสำเร็จ เวลาที่ใช้ต่อ และ IP" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect" target="_blank"><code>aiot-s02-01-wifi-first-connect</code></a></div>
-<div class="warn">รหัส Wi-Fi อยู่บนบอร์ดเท่านั้น ห้ามติดไปในไฟล์ที่ commit คลิป ภาพหน้าจอ หรือแชตกลุ่ม</div>
+<div class="warn">รหัส Wi-Fi พิมพ์ลงไฟล์เฉพาะตอนรัน แล้วแก้กลับเป็นตัวยึดก่อนเก็บไฟล์ ห้ามส่งไฟล์ที่ใส่รหัสแล้ว และห้ามติดไปใน commit คลิป ภาพหน้าจอ หรือแชตกลุ่ม</div>
 </div>
 <div>
 <p><b>ก่อนเริ่ม</b> ใน BENTO IDE กด <b>Connect</b> ต่อ Eva Kit ไว้แล้ว (คาบ 2)</p>
@@ -343,7 +343,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <div class="credit">ภาพจาก BENTO Emulator · ไฟล์นี้ไม่ต่อเน็ต รันได้ทันที</div>
 </div>
 <div>
-<p><b>ก่อนเริ่ม</b> มีชื่อผู้ใช้ของฉันจากหน้า <code>broker.bentoedge.com/me</code> (เช่น <code>user07</code>)</p>
+<p><b>ก่อนเริ่ม</b> มีชื่อผู้ใช้ของฉันจากหน้า <code>broker.bentoedge.com/me</code> (เช่น <code>&lt;ชื่อผู้ใช้&gt;</code>)</p>
 <ol class="steps">
 <li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> แล้วกด <b>Open in Python</b></span></li>
 <li><span>ที่บรรทัด 16 พิมพ์ชื่อผู้ใช้ของฉันใน <code>USERNAME</code> (<code>ROOT = "bento"</code> ตั้งให้แล้ว) แล้วกด <b>Program to Device</b></span></li>
@@ -806,7 +806,7 @@ for i in range(1, N + 1):
 <div>
 <div class="shot"><img src="img/steps/s05/s05-step2-tls.webp" alt="ตั้งเปิด TLS ฝั่งโบรกเกอร์ใน BENTO Scene 0.7.3 เลข ① ถึง ⑤ คือ ปุ่มตั้งค่า เมนูการเชื่อมต่อและความปลอดภัย ตัวเลือก TLS ฝั่งโบรกเกอร์ ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่ และตารางสถานะ TLS" style="max-height:400px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 หลังกดบันทึก · เลข ① ถึง ⑤ ตรงกับขั้น 1 ถึง 5 ทางขวา · พอร์ตในภาพเป็นของเครื่องที่ถ่าย ของคุณอาจต่างไป ใช้ตัวเลขที่ Scene ของคุณแสดง · หน้านี้ยาว ต้องเลื่อนลงจนเจอหัวข้อ <b>โหมด TLS ของโบรกเกอร์</b></div>
-<div class="tip">ต้องใช้ Eva Kit 1.13.2 ขึ้นไปเมื่อจับคู่ตอนโหมด TLS ของโบรกเกอร์เปิด (Scene 0.6.7 ไม่รับรุ่นเก่ากว่า) · บอร์ดที่เคยจับคู่ตอน Scene เปิดโหมด TLS ด้วยเฟิร์มแวร์รุ่นเก่า ถอนสิทธิ์แล้วจับคู่ใหม่ · ขั้นจับคู่เองยังไม่เข้ารหัส จับคู่บนเครือข่ายของห้องที่ไว้ใจได้</div>
+<div class="tip">ต้องใช้ Eva Kit 1.13.2 ขึ้นไปเมื่อจับคู่ตอนโหมด TLS ของโบรกเกอร์เปิด (คนละเรื่องกับ 1.13.4 ที่ใช้ต่อโบรกเกอร์ห้องเรียน) (Scene 0.6.7 ไม่รับรุ่นเก่ากว่า) · บอร์ดที่เคยจับคู่ตอน Scene เปิดโหมด TLS ด้วยเฟิร์มแวร์รุ่นเก่า ถอนสิทธิ์แล้วจับคู่ใหม่ · ขั้นจับคู่เองยังไม่เข้ารหัส จับคู่บนเครือข่ายของห้องที่ไว้ใจได้</div>
 </div>
 <div>
 <ol class="steps">

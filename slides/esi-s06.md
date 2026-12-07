@@ -185,7 +185,7 @@ Embedded Systems Integration คาบ 6 จาก 15
 
 ## วันนี้ทำอะไร
 
-<div class="think" style="margin-top:0"><b>ทำไม:</b> คนหน้างานเหลือบดูจอ 2 ถึง 3 วินาทีแล้วตัดสินใจเลย จอที่ขึ้น 0 ตอนสายข้อมูลขาด ทำให้เขาเชื่อว่าถังว่างจริง วันนี้เราทำจอที่อ่านออกใน 3 วินาที และบอกตรง ๆ ว่าค่าไหนเป็นค่าจำลอง</div>
+<div class="think" style="margin-top:0"><b>ทำไม:</b> คนหน้างานมักเหลือบดูจอแล้วตัดสินใจเลย จอที่ขึ้น 0 ตอนสายข้อมูลขาด ทำให้เขาเชื่อว่าถังว่างจริง วันนี้เราทำจอที่อ่านออกเร็ว โดยใช้ "ทดสอบ 3 วินาที" ที่คอร์สตั้งขึ้นเอง (ไม่ใช่มาตรฐาน) และบอกตรง ๆ ว่าค่าไหนเป็นค่าจำลอง</div>
 
 <div class="tiles anim-in" style="grid-template-columns:repeat(3,1fr);gap:8px">
 <div class="tile" style="display:flex;gap:8px"><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอสายบรรจุขวด PET ความเร็วสาย 131 ขวดต่อนาที" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 1 รันจอโรงงาน อ่านใน 3 วินาที</b><code>hmi-industry-scene-basic</code><br>ใช้จริง: หัวหน้าสายบรรจุขวดเห็นลมอัดตกก่อนเครื่องหยุด</div></div>
