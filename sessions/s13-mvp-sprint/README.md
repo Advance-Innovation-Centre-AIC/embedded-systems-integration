@@ -171,7 +171,7 @@
 - **เป้า:** ลงจอพื้นฐานของเพื่อนบน reTerminal ให้ผู้ใช้ลอง
 - **ทำ:**
   1) ใน BENTO IDE ที่หน้า Welcome กดการ์ด **BENTO RPi (reTerminal)**
-  2) ในหน้าตัวอย่าง (Examples) กดการ์ด `hmi-elder-care-scene-basic` แล้วกด **Open in Editor** (ตัวอย่างอื่นที่ลงบอร์ดจริงแล้ว: `hmi-industry-scene-basic` และ `hmi-pos-scene-basic`)
+  2) ในหน้าตัวอย่าง (Examples) กดการ์ด `hmi-elder-care-scene-basic` แล้วกด **Open in Python** (ตัวอย่างอื่นที่ลงบอร์ดจริงแล้ว: `hmi-industry-scene-basic` และ `hmi-pos-scene-basic`)
   3) กด **Program to Device**
   4) ถ้า IDE ขึ้นการ์ด **Program your BENTO RPi** ให้จับคู่ตามข้างล่าง แล้วกลับมาทำข้อ 5
   5) ดู TERMINAL จนขึ้น **Upload Successful**
