@@ -53,7 +53,7 @@
 </tr>
 <tr>
 <td><img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน (ตัวอย่างจากคาบ 7)" style="height:40px;filter:none" /></td>
-<td><strong>งานรวม ทำให้จอบอกว่า Eva เงียบ ไม่ใช่ปกติ</strong> · ภารกิจ <code>stale_gauge</code> (<code>hmi-environment-scene-mid</code>) และ <code>fail_safe_soil</code> (<code>hmi-farm-scene-mid</code>) ผ่านเมื่อรันตัวอย่างเดิมใน Emulator · <code>stale_not_normal</code> โค้ชพาอ่านโค้ด</td>
+<td><strong>งานรวม ทำให้จอบอกว่า Eva เงียบ ไม่ใช่ปกติ</strong> · ภารกิจ <code>stale_gauge</code> (<code>hmi-environment-scene-mid</code>) และ <code>fail_safe_soil</code> (<code>hmi-farm-scene-mid</code>) ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 · <code>stale_not_normal</code> โค้ชพาอ่านโค้ด (ตัว mid อ่านและรันใน Emulator เท่านั้น)</td>
 <td>ทุ่นวัดน้ำท่วมหรือตู้เก็บยาที่หยุดส่งค่า ต้องขึ้น &quot;ไม่มีข้อมูล&quot; ห้ามขึ้น 0 หรือปกติ ส่วนดินเงียบต้องหยุดรดน้ำ</td>
 </tr>
 </tbody>
@@ -496,21 +496,21 @@ _scene_take = take
 <td>ฟาร์ม: ลูกบิดแทนหัววัดออกซิเจน <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond"><code>hmi-farm-fish-pond</code></a></td>
 <td><code>soil_pct</code> · <code>do_pct</code></td>
 <td><a href="https://ide.bentoedge.com/?example=hmi-farm-scene-mid"><code>hmi-farm-scene-mid</code></a></td>
-<td><code>fail_safe_soil</code> ผ่านเมื่อรันตัวอย่างเดิมใน Emulator</td>
+<td><code>fail_safe_soil</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10</td>
 </tr>
 <tr>
 <td><img src="img/ex/aiot-s06-02-imu-fall-detection.webp" alt="จอตรวจการล้ม" style="height:40px;filter:none" /></td>
 <td>ดูแลคน: การล้ม <a href="https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection"><code>aiot-s06-02-imu-fall-detection</code></a> · ไอ <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor"><code>hmi-ai-cough-monitor</code></a></td>
 <td><code>fall</code> · <code>tilt_deg</code></td>
 <td><a href="https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid"><code>hmi-healthcare-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic"><code>hmi-medical-devices-scene-basic</code></a></td>
-<td><code>med_cabinet</code> ผ่านแล้ว · <code>stale_not_normal</code> โค้ชพาอ่านโค้ด</td>
+<td><code>med_cabinet</code> ผ่านแล้ว · <code>ai_cough_trend</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 · <code>stale_not_normal</code> โค้ชพาอ่านโค้ด</td>
 </tr>
 <tr>
 <td><img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอวัดระดับเสียง" style="height:40px;filter:none" /></td>
 <td>อาคาร: เสียง <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter"><code>aiot-s08-02-mic-sound-level-meter</code></a> · ลูกบิดแทน CO2</td>
 <td><code>noise_db</code> · <code>co2_ppm</code></td>
 <td><a href="https://ide.bentoedge.com/?example=hmi-environment-scene-mid"><code>hmi-environment-scene-mid</code></a> · <a href="https://ide.bentoedge.com/?example=hmi-building-scene-basic"><code>hmi-building-scene-basic</code></a></td>
-<td><code>server_room_hot</code> ผ่านแล้ว · <code>stale_gauge</code> ผ่านเมื่อรันตัวอย่างเดิมใน Emulator คือ <code>hmi-environment-scene-mid</code></td>
+<td><code>server_room_hot</code> ผ่านแล้ว · <code>stale_gauge</code> · <code>meter_comm</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10</td>
 </tr>
 <tr>
 <td><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอค่าจากลูกบิดออกจากบอร์ด" style="height:40px;filter:none" /></td>
@@ -833,7 +833,7 @@ T_EVA_CMD = PREFIX + <span class="hljs-string">&quot;dev/ret-07/out/cmd&quot;</s
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 5">
-<li><span>ปิดแท็บหน้าแอปส่งต่อ 10 วินาที ป้าย Eva บน reTerminal ขึ้น <b>Eva: ข้อมูลขาด</b> (ไม่ใช่ปกติ และไม่ใช่ 0 ตรงกับภารกิจ <code>stale_gauge</code> <code>stale_not_normal</code> <code>fail_safe_soil</code> · <code>stale_gauge</code> กับ <code>fail_safe_soil</code> ผ่านเมื่อรันตัวอย่างเดิมใน Emulator · <code>stale_not_normal</code> โค้ชพาอ่านโค้ด)</span></li>
+<li><span>ปิดแท็บหน้าแอปส่งต่อ 10 วินาที ป้าย Eva บน reTerminal ขึ้น <b>Eva: ข้อมูลขาด</b> (ไม่ใช่ปกติ และไม่ใช่ 0 ตรงกับภารกิจ <code>stale_gauge</code> <code>stale_not_normal</code> <code>fail_safe_soil</code> · <code>stale_gauge</code> กับ <code>fail_safe_soil</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 · <code>stale_not_normal</code> โค้ชพาอ่านโค้ด)</span></li>
 <li><span>เปิดแท็บกลับ (Cmd+Shift+T, Windows Ctrl+Shift+T) ป้าย Eva กลับมา</span></li>
 <li><span>กด <b>รีเซ็ตระบบ</b> ใน Scene ทุกจอกลับปกติ</span></li>
 <li><span>ชี้ในใบงาน dt-4 ว่าแต่ละขั้นวิ่งผ่านหัวข้อไหน</span></li>
@@ -848,7 +848,7 @@ T_EVA_CMD = PREFIX + <span class="hljs-string">&quot;dev/ret-07/out/cmd&quot;</s
 <h2 id="%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%B2%E0%B8%A3%E0%B8%96%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%B4%E0%B8%A1-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%9A%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%B1%E0%B8%9A-%E0%B8%97%E0%B8%B3%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%96%E0%B9%89%E0%B8%B2%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B9%87%E0%B8%88%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%A7">ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว</h2>
 <div class="trio">
 <figure><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น" /><figcaption><b>เพิ่มเติม 1</b> <span class="dev eva">Eva เท่านั้น</span> ผล AI ขึ้นป้าย: ส่งไป <code>&lt;PREFIX&gt;device/&lt;รหัส&gt;/ai/inference</code> ตาม <code>ai_payload()</code> เปิดสวิตช์ในตัวจำลองอุปกรณ์ อธิบายแท็ก <b>ลิงก์ยังไม่ยืนยัน</b></figcaption></figure>
-<figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="จอ heartbeat และ alert" /><figcaption><b>เพิ่มเติม 2</b> <span class="dev ret">reTerminal</span> รู้เมื่อ Eva เงียบ: ไม่มี telemetry เกิน 15 วินาที ขึ้น "Eva Kit ขาดการติดต่อ" (อิง <code>aiot-s12-04</code> และ <code>aiot-s12-05</code> · ไม่มีบอร์ด: กด Stop ที่แท็บ Emulator ของ Eva) ภารกิจที่ตรงเรื่องนี้: <code>stale_gauge</code> (ผ่านเมื่อรันตัวอย่างเดิมใน Emulator คือ <code>hmi-environment-scene-mid</code>) <code>stale_not_normal</code> (โค้ชพาอ่านโค้ด)</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="จอ heartbeat และ alert" /><figcaption><b>เพิ่มเติม 2</b> <span class="dev ret">reTerminal</span> รู้เมื่อ Eva เงียบ: ไม่มี telemetry เกิน 15 วินาที ขึ้น "Eva Kit ขาดการติดต่อ" (อิง <code>aiot-s12-04</code> และ <code>aiot-s12-05</code> · ไม่มีบอร์ด: กด Stop ที่แท็บ Emulator ของ Eva) ภารกิจที่ตรงเรื่องนี้: <code>stale_gauge</code> (ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-environment-scene-mid</code>) <code>stale_not_normal</code> (โค้ชพาอ่านโค้ด)</figcaption></figure>
 <figure><img src="img/ex/aiot-s04-13-confirm-before-acting.webp" alt="จอสั่งของจริงต้องยืนยันก่อน" /><figcaption><b>เพิ่มเติม 3</b> คำสั่งที่สอง <code>{"cmd":"set","warn":60,"id":n}</code> พร้อมหน้าต่างยืนยันก่อนส่ง แสดงผลจาก <code>…/ack</code></figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank">hmi-ai-machine-vibration</a> · <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank">aiot-s12-04-heartbeat-and-alert</a> · <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank">aiot-s04-13-confirm-before-acting</a></div>
