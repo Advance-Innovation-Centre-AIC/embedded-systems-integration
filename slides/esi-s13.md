@@ -40,6 +40,7 @@ section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
 section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
 section.sec a { color:#fff; text-decoration:underline; }
 section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+section.sec table.prep th, section.sec table.prep td { background:rgba(0,0,0,.28); color:#fff; border:1px solid rgba(255,255,255,.4); padding:.3em .5em; text-align:left; vertical-align:top; } section.sec table.prep th { background:rgba(0,0,0,.5); } section.sec table.prep tr { background:none; }
 .chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
 .chal b { color:#bf360c; }
 section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
@@ -244,8 +245,15 @@ Embedded Systems Integration · คาบ 13 / 15 · Design Thinking ขั้�
 # ปูพื้นก่อนลงมือ: สี่ภาพของวันสปรินต์
 
 <div class="anim-in">
-<div class="flow"><b>MVP ระดับ 1<br>ครบ 4 ชิ้น</b><i>→</i><b>ไล่จาก<br>ต้นทาง</b><i>→</i><b>ยืนยัน<br>N รอบ</b><i>→</i><b>ทดสอบ<br>กับผู้ใช้</b></div>
-<div class="lead">ภาพจริงจากจอพื้นฐานของสายต่าง ๆ ที่เราใช้มาตั้งแต่คาบ 9 · มีหน้า "ลองเล่น" ทุกภาพ</div>
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.68em;line-height:1.3;color:#fff">
+<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<tbody>
+<tr><td><b>1 MVP ระดับ 1</b></td><td>ชี้ภาพสี่ชิ้น Eva Kit → Scene → reTerminal → Mobile App กับเช็กลิสต์ 6 ข้อ ถามห้องว่า "ข้อไหนทำแล้ว"</td><td>อ่านเช็กลิสต์ 6 ข้อ ติ๊กในใจว่า MVP ของตัวเองผ่านกี่ข้อ ข้อไหนยังขาด</td><td>รู้ก่อนเริ่มว่าระดับ 1 ต้องมีอะไรบ้าง ไม่เสียเวลาทำของเกินจำเป็น</td></tr>
+<tr><td><b>2 ไล่จากต้นทาง</b></td><td>ชี้ลำดับไล่จากต้นทาง ถามห้องว่า "ค่าไม่ขึ้นบนมือถือ เช็กชิ้นไหนก่อน"</td><td>เปิด <code>hmi-security-scene-basic</code> (หรือจอพื้นฐานของสายตัวเอง) กด Run on Emulator ดูป้ายเหลือง SIM แล้ววาง 5 บรรทัดจากแผงต่อบอร์ด</td><td>ระบบไม่ขึ้น ก็หาจุดพังแรกได้เร็ว และจอยังเดินด้วยโหมด SIM ระหว่างรอต่อ</td></tr>
+<tr><td><b>3 ยืนยัน N รอบ</b></td><td>ชี้เปรียบสองป้าย ถามห้องว่า "ค่าวูบครั้งเดียว ควรเตือนไหม"</td><td>เปิด <code>aiot-s12-02-confirm-n</code> กด Run on Emulator ดูป้ายเชื่อทันทีกับยืนยัน 3 รอบ แล้วอ่านบรรทัดล่างว่าต่างกันกี่ครั้ง</td><td>ตั้งตัวนับยืนยันให้ไม่เตือนผิดทุกครั้งที่ค่าวูบ และตอบเป็นตัวเลขได้ว่าเตือนช้าลงเท่าไร</td></tr>
+<tr><td><b>4 ทดสอบกับผู้ใช้</b></td><td>อ่านสามข้อ ห้าม · ถามกลับ · เงียบแล้วจด แล้วให้อาสาสมัครลอง <code>hmi-logistics-scene-basic</code></td><td>ดูโค้ชทดสอบสด 10 นาที (ภาพนี้ไม่ใช่ 3 นาที) จดทุกครั้งที่อาสาสมัครลังเลหรือแตะผิด</td><td>ทดสอบ MVP กับผู้ใช้โดยไม่ชี้ ไม่ใบ้ และได้จุดที่ต้องแก้ไปทำในงานรวม</td></tr>
+</tbody></table>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 23 นาที (ภาพ 4 มีทดสอบสด 10 นาที) · วิดีโอ 3 คลิป ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -266,22 +274,6 @@ Embedded Systems Integration · คาบ 13 / 15 · Design Thinking ขั้�
 <div class="credit">ภาพจาก BENTO Emulator, BENTO Scene และแม่แบบ Mobile App · เช็กลิสต์เต็ม project/MVP_BRIEF_th.md</div>
 
 ---
-
-<!-- video:1hHMwLxN6EM -->
-## ดูวิดีโอ: Michael Seibel - How to Plan an MVP
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/1hHMwLxN6EM" title="Michael Seibel - How to Plan an MVP" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Michael Seibel - How to Plan an MVP</b><br>ช่อง Y Combinator · ราว 14 นาที<br><a href="https://www.youtube.com/watch?v=1hHMwLxN6EM" target="_blank" rel="noopener">youtube.com/watch?v=1hHMwLxN6EM</a></p>
-<p><b>ดูอะไร:</b> ฟังว่า MVP คือของเล็กที่สุดที่ปล่อยให้คนลองได้เร็ว แล้วเรียนรู้จากเขา</p>
-<p><b>ดูแล้วตอบ:</b> ระดับ 1 ของเราตัดอะไรออกได้อีก โดยยังพิสูจน์ได้ว่าค่าผ่านครบ 4 ชิ้น</p>
-</div>
-</div>
-
----
-
-<!-- /video:1hHMwLxN6EM -->
 
 ## ชิ้นไหนไม่ขึ้น? ไล่จากต้นทาง แก้จุดพังแรกก่อน
 
@@ -455,38 +447,6 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 <div class="credit">สคริปต์เต็ม project/USER_TEST_SCRIPT_th.md · Design Thinking ขั้น Test</div>
 
 ---
-
-<!-- video:LKaCtvvhbcg -->
-## ดูวิดีโอ: Usability Test Facilitation: 6 Mistakes to Avoid
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/LKaCtvvhbcg" title="Usability Test Facilitation: 6 Mistakes to Avoid" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Usability Test Facilitation: 6 Mistakes to Avoid</b><br>ช่อง NNgroup · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=LKaCtvvhbcg" target="_blank" rel="noopener">youtube.com/watch?v=LKaCtvvhbcg</a></p>
-<p><b>ดูอะไร:</b> สังเกตข้อผิดพลาดของผู้ทดสอบ เช่น บอกใบ้ หรือรีบอธิบายแทนผู้ใช้</p>
-<p><b>ดูแล้วตอบ:</b> ตอนผู้ใช้ติด เราควรพูดอะไร และไม่ควรพูดอะไร</p>
-</div>
-</div>
-
----
-
-<!-- /video:LKaCtvvhbcg -->
-
-<!-- video:n8MnoJyl3W4 -->
-## ดูวิดีโอ: Usability Testing 101
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/n8MnoJyl3W4" title="Usability Testing 101" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Usability Testing 101</b><br>ช่อง NNgroup · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=n8MnoJyl3W4" target="_blank" rel="noopener">youtube.com/watch?v=n8MnoJyl3W4</a></p>
-<p><b>ดูอะไร:</b> ดูว่าการทดสอบคือให้ผู้ใช้ทำงานจริง แล้วเราเฝ้าดูโดยไม่ช่วย</p>
-<p><b>ดูแล้วตอบ:</b> งานที่เราจะให้ผู้ใช้ลองทำกับ MVP ของเรา 1 งาน คืออะไร และเราจะดูอะไรระหว่างเขาทำ</p>
-</div>
-</div>
-
----
-
-<!-- /video:n8MnoJyl3W4 -->
 
 ## ลองเล่น: ดูโค้ชทดสอบสด 10 นาที แล้วจดตาม
 
@@ -938,6 +898,54 @@ IP ผิดทำให้ MQTT ค้างนาน ใช้ IP จาก 5 
 ---
 
 <!-- clip:end -->
+
+<!-- video:1hHMwLxN6EM -->
+## การบ้าน ดูวิดีโอ: Michael Seibel - How to Plan an MVP
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/1hHMwLxN6EM" title="Michael Seibel - How to Plan an MVP" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Michael Seibel - How to Plan an MVP</b><br>ช่อง Y Combinator · ราว 14 นาที<br><a href="https://www.youtube.com/watch?v=1hHMwLxN6EM" target="_blank" rel="noopener">youtube.com/watch?v=1hHMwLxN6EM</a></p>
+<p><b>ดูอะไร:</b> ฟังว่า MVP คือของเล็กที่สุดที่ปล่อยให้คนลองได้เร็ว แล้วเรียนรู้จากเขา</p>
+<p><b>ดูแล้วตอบ:</b> ระดับ 1 ของเราตัดอะไรออกได้อีก โดยยังพิสูจน์ได้ว่าค่าผ่านครบ 4 ชิ้น</p>
+</div>
+</div>
+
+---
+
+<!-- /video:1hHMwLxN6EM -->
+
+<!-- video:LKaCtvvhbcg -->
+## การบ้าน ดูวิดีโอ: Usability Test Facilitation: 6 Mistakes to Avoid
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/LKaCtvvhbcg" title="Usability Test Facilitation: 6 Mistakes to Avoid" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Usability Test Facilitation: 6 Mistakes to Avoid</b><br>ช่อง NNgroup · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=LKaCtvvhbcg" target="_blank" rel="noopener">youtube.com/watch?v=LKaCtvvhbcg</a></p>
+<p><b>ดูอะไร:</b> สังเกตข้อผิดพลาดของผู้ทดสอบ เช่น บอกใบ้ หรือรีบอธิบายแทนผู้ใช้</p>
+<p><b>ดูแล้วตอบ:</b> ตอนผู้ใช้ติด เราควรพูดอะไร และไม่ควรพูดอะไร</p>
+</div>
+</div>
+
+---
+
+<!-- /video:LKaCtvvhbcg -->
+
+<!-- video:n8MnoJyl3W4 -->
+## การบ้าน ดูวิดีโอ: Usability Testing 101
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/n8MnoJyl3W4" title="Usability Testing 101" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Usability Testing 101</b><br>ช่อง NNgroup · ราว 2 นาที<br><a href="https://www.youtube.com/watch?v=n8MnoJyl3W4" target="_blank" rel="noopener">youtube.com/watch?v=n8MnoJyl3W4</a></p>
+<p><b>ดูอะไร:</b> ดูว่าการทดสอบคือให้ผู้ใช้ทำงานจริง แล้วเราเฝ้าดูโดยไม่ช่วย</p>
+<p><b>ดูแล้วตอบ:</b> งานที่เราจะให้ผู้ใช้ลองทำกับ MVP ของเรา 1 งาน คืออะไร และเราจะดูอะไรระหว่างเขาทำ</p>
+</div>
+</div>
+
+---
+
+<!-- /video:n8MnoJyl3W4 -->
 
 <!-- _class: sec -->
 
