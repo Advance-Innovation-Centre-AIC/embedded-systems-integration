@@ -260,8 +260,8 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s01-board-pick.webp" alt="หน้า Welcome ของ BENTO IDE กรอบ 2 คือการ์ด PSoC Edge Eval Kit กรอบ 3 คือปุ่ม Flash this board"></div>
-<div class="credit">ภาพจาก BENTO IDE ใน Chrome ที่เพิ่งเปิดครั้งแรก เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/steps/s02/s02-01-welcome-eva-card.webp" alt="หน้า Welcome ของ BENTO IDE เลข ① อยู่ที่การ์ด PSoC Edge Eval Kit ซึ่งไม่ใช่การ์ด TESAIoT Dev Kit ที่ถูกเน้นไว้ซ้ายสุด" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO IDE ใน Chrome ที่เพิ่งเปิดครั้งแรก · ① การ์ด PSoC Edge Eval Kit คือขั้น 2 · ปุ่ม <b>Flash this board</b> ใต้การ์ดคือขั้น 3</div>
 </div>
 <div>
 <ol class="steps">
@@ -473,8 +473,8 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-lvgl-sec3-eva-ex02-arc-gauge.webp" alt="จอ Eva Kit เกจวงโค้งตามลูกบิด" style="max-height:250px"></div>
-<div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank">aiot-lvgl-sec3-eva-ex02-arc-gauge</a></div>
+<div class="shot"><img src="img/steps/s02/s02-04-emulator-after.webp" alt="BENTO Emulator: ① ลูกบิด POTEN ในแผง HW หมุนไปทางขวา ② เกจบนจอขึ้นเป็น 75%" style="max-height:370px"></div>
+<div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank">aiot-lvgl-sec3-eva-ex02-arc-gauge</a> · ① ลูกบิด POTEN (ขั้น 2) ② เกจ (ก่อนหมุนเกจอยู่ที่ 3% หมุนแล้วขึ้นเป็น 75%)</div>
 </div>
 <div>
 <ol class="steps">
