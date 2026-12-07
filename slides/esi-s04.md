@@ -40,6 +40,7 @@ section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
 section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
 section.sec a { color:#fff; text-decoration:underline; }
 section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+section.sec table.prep th, section.sec table.prep td { background:rgba(0,0,0,.28); color:#fff; border:1px solid rgba(255,255,255,.4); padding:.3em .5em; text-align:left; vertical-align:top; } section.sec table.prep th { background:rgba(0,0,0,.5); } section.sec table.prep tr { background:none; }
 .chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
 .chal b { color:#bf360c; }
 section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
@@ -270,8 +271,15 @@ Embedded Systems Integration · คาบ 4 / 15
 # ปูพื้นก่อนลงมือ: สี่ภาพของการตัดสิน
 
 <div class="anim-in">
-<div class="flow"><b>บันไดตัดสิน<br>6 ขั้น</b><i>→</i><b>กรอง<br>ก่อนตัดสิน</b><i>→</i><b>สามระดับ<br>+ ช่องว่าง</b><i>→</i><b>ประตู<br>ความมั่นใจ</b></div>
-<div class="lead">โค้ชเปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> บนบอร์ดจริง ชี้ส่วน SECURITY กับ <code>K, N</code> (K ใน N ผลล่าสุด ไม่ต้องติดกัน) และ <code>DEF_TH</code> (เกณฑ์สำรอง) ถ้าบอร์ดไม่พร้อม โค้ชสาธิตบน Emulator · ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที</div>
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.78em;line-height:1.3;color:#fff">
+<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<tbody>
+<tr><td><b>1 บันไดตัดสิน 6 ขั้น</b></td><td>ชี้บันได 6 ขั้น ถามห้องว่า "งานเราควรเริ่มที่ขั้นไหน"</td><td>เปิด <code>aiot-s12-02-confirm-n</code> ดูป้าย "เชื่อทันที" กับ "ยืนยัน 3 รอบ" ตอนค่ากระโดดวูบเดียว</td><td>เลือกขั้นต่ำสุดที่แก้ปัญหาได้ และรู้ว่ายืนยันซ้ำกันเตือนผิดแลกกับตอบช้าลง</td></tr>
+<tr><td><b>2 กรองก่อนตัดสิน</b></td><td>ชี้สัญญาณรบกวน 3 รูป ถามห้องว่า "ตัดสินจากค่าดิบ คือตัดสินจากอะไร"</td><td>เปิด <code>aiot-s07-01-imu-vibration-monitor</code> รอเส้นฐาน แล้วกด Shake ดูตัวเลข "กี่เท่าของเส้นฐาน"</td><td>วัดการสั่นเป็น "กี่เท่าของปกติ" เทียบข้ามเครื่องได้ ไม่ต้องจำค่าดิบ</td></tr>
+<tr><td><b>3 สามระดับ + ช่องว่าง</b></td><td>ชี้ช่องกลางในภาพ ถามห้องว่า "ถ้าไม่แน่ใจ ควรสั่งอะไร"</td><td>เปิด <code>hmi-ai-baby-cry-watch</code> หา <code>ALERT_MS</code> กับ <code>END_MS</code> ตอบว่าร้อง 10 วินาทีแล้วเงียบ จอควรทำอะไร</td><td>ออกแบบให้ยังไม่เตือนจนกว่าจะแน่ใจพอ ไม่ปลุกคนโดยไม่จำเป็น</td></tr>
+<tr><td><b>4 ประตูความมั่นใจ</b></td><td>เปิด <code>hmi-ai-cough-monitor</code> บนบอร์ดจริง (ไม่พร้อมใช้ Emulator) ชี้ <code>K, N</code> กับ <code>DEF_TH</code></td><td>เปิดตัวเดียวกันบน Emulator หาบรรทัด 69 กับ 72 แล้วจับคู่สามสถานะบนจอกับ ไม่ใช่ · ไม่แน่ใจ · ใช่</td><td>อ่านผล AI เป็น ใช่ / ไม่แน่ใจ / ไม่ใช่ และไม่เชื่อคะแนนสูงครั้งเดียว</td></tr>
+</tbody></table>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 16 นาที · วิดีโอ 2 เรื่อง ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -489,22 +497,6 @@ Embedded Systems Integration · คาบ 4 / 15
 
 ---
 
-<!-- video:u3LdI00902o -->
-## ดูวิดีโอ: Understanding Thresholds in Machine Learning
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/u3LdI00902o" title="Understanding Thresholds in Machine Learning" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Understanding Thresholds in Machine Learning</b><br>ช่อง Science Buddies · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=u3LdI00902o" target="_blank" rel="noopener">youtube.com/watch?v=u3LdI00902o</a></p>
-<p><b>ดูอะไร:</b> สังเกตว่าการขยับเกณฑ์ความมั่นใจ ทำให้จับผิดน้อยลงแต่พลาดของจริงมากขึ้น</p>
-<p><b>ดูแล้วตอบ:</b> ถ้าโมเดลตอบว่าใช่ด้วยความมั่นใจ 0.55 เราควรตอบว่าใช่ ไม่ใช่ หรือไม่แน่ใจ และเพราะอะไร</p>
-</div>
-</div>
-
----
-
-<!-- /video:u3LdI00902o -->
-
 ## ลองเล่น: หา K, N และ DEF_TH ในจอนับเสียงไอ
 
 <div class="play">
@@ -589,22 +581,6 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 <div class="credit">ภาพจาก BENTO Emulator</div>
 
 ---
-
-<!-- video:BApzsgq32mM -->
-## ดูวิดีโอ: How to Use Machine Learning for Predictive Maintenance
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/BApzsgq32mM" title="How to Use Machine Learning for Predictive Maintenance" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>How to Use Machine Learning for Predictive Maintenance</b><br>ช่อง RealPars · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=BApzsgq32mM" target="_blank" rel="noopener">youtube.com/watch?v=BApzsgq32mM</a></p>
-<p><b>ดูอะไร:</b> ดูว่าเครื่องจักรที่เริ่มเสียจะสั่นต่างจากเส้นฐานของตอนปกติ</p>
-<p><b>ดูแล้วตอบ:</b> บนบอร์ดของเรา เราจะเก็บเส้นฐานของการสั่นตอนปกติอย่างไร ก่อนตัดสินว่าผิดปกติ</p>
-</div>
-</div>
-
----
-
-<!-- /video:BApzsgq32mM -->
 
 ## แลกกัน: ยืนยันมาก ตอบช้า ทดสอบด้วยตาราง ไม่ใช่ความรู้สึก
 
@@ -993,6 +969,38 @@ def gate(history, enter_at, confirm_at):
 ---
 
 <!-- clip:end -->
+
+<!-- video:u3LdI00902o -->
+## การบ้าน ดูวิดีโอ: Understanding Thresholds in Machine Learning
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/u3LdI00902o" title="Understanding Thresholds in Machine Learning" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Understanding Thresholds in Machine Learning</b><br>ช่อง Science Buddies · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=u3LdI00902o" target="_blank" rel="noopener">youtube.com/watch?v=u3LdI00902o</a></p>
+<p><b>ดูอะไร:</b> สังเกตว่าการขยับเกณฑ์ความมั่นใจ ทำให้จับผิดน้อยลงแต่พลาดของจริงมากขึ้น</p>
+<p><b>ดูแล้วตอบ:</b> ถ้าโมเดลตอบว่าใช่ด้วยความมั่นใจ 0.55 เราควรตอบว่าใช่ ไม่ใช่ หรือไม่แน่ใจ และเพราะอะไร</p>
+</div>
+</div>
+
+---
+
+<!-- /video:u3LdI00902o -->
+
+<!-- video:BApzsgq32mM -->
+## การบ้าน ดูวิดีโอ: How to Use Machine Learning for Predictive Maintenance
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/BApzsgq32mM" title="How to Use Machine Learning for Predictive Maintenance" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>How to Use Machine Learning for Predictive Maintenance</b><br>ช่อง RealPars · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=BApzsgq32mM" target="_blank" rel="noopener">youtube.com/watch?v=BApzsgq32mM</a></p>
+<p><b>ดูอะไร:</b> ดูว่าเครื่องจักรที่เริ่มเสียจะสั่นต่างจากเส้นฐานของตอนปกติ</p>
+<p><b>ดูแล้วตอบ:</b> บนบอร์ดของเรา เราจะเก็บเส้นฐานของการสั่นตอนปกติอย่างไร ก่อนตัดสินว่าผิดปกติ</p>
+</div>
+</div>
+
+---
+
+<!-- /video:BApzsgq32mM -->
 
 ## สรุปท้ายคาบ (5 นาที)
 
