@@ -162,6 +162,8 @@ Embedded Systems Integration · คาบ 11 / 15
 
 ---
 
+<style scoped>section table{font-size:.66em} section td,section th{padding:2px 8px}</style>
+
 ## วันนี้เราจะได้อะไร
 
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
@@ -541,6 +543,8 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="budget"><span>ชื่อบอร์ด <b>eva-&lt;เลขโต๊ะ&gt;</b> · <b>ret-&lt;เลขโต๊ะ&gt;</b></span><span>ใบงาน <b>sessions/s11-scene-integration/</b></span><span>ไม่มีบอร์ด: ทำบน <b>BENTO Emulator</b></span><span>ขั้น reTerminal: <b>โค้ชสาธิต</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
 ---
+
+<style scoped>section table{font-size:.64em} section td,section th{padding:2px 8px}</style>
 
 ## สายของฉัน: Eva วัดอะไร reTerminal แสดงอะไร
 
@@ -1031,6 +1035,8 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 ---
 
+<!-- /video:juq_l70Vg1w -->
+
 <!-- video:2EsrWOFPmc4 -->
 ## การบ้าน ดูวิดีโอ: MQTT Keep Alive And Client Takeover | MQTT Essentials Part 11
 
@@ -1045,6 +1051,8 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 ---
 
+<!-- /video:2EsrWOFPmc4 -->
+
 <!-- video:mmq4zAJjO-I -->
 ## การบ้าน ดูวิดีโอ: MQTT 5: Request Response Pattern | MQTT 5 Essentials part 8
 
@@ -1058,6 +1066,8 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 </div>
 
 ---
+
+<!-- /video:mmq4zAJjO-I -->
 
 ## สรุปท้ายคาบ (5 นาที)
 
