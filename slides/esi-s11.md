@@ -246,10 +246,9 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play" style="grid-template-columns:1.35fr 1fr">
 <div>
-<!-- pending: s11-open-file (อีกทีมถ่าย) เมนู ไฟล์ › เปิด… ของ Scene และกล่องเลือกไฟล์ BENTO Scene Project บนเครื่องจริง -->
-<div class="shot"><img src="img/steps/s11/s11-open-file.webp" alt="Scene เมนู ไฟล์ › เปิด… และกล่องเลือกไฟล์ BENTO Scene Project" style="max-height:120px"></div>
+<div class="shot"><img src="img/steps/s11/s11-open-file.webp" alt="Scene เลข 1 เมนู ไฟล์ › เปิด… เลข 2 ไฟล์ esi-board-live.bentoscene ในกล่องเลือกไฟล์ เลข 3 ปุ่ม Open" style="max-height:150px"></div>
 <div class="shot"><img src="img/steps/s11/s11-place-1-palette-eva.webp" alt="Scene เลข 1 ช่องค้นพิมพ์ Evaluation เลข 2 การ์ดบอร์ด PSoC Edge Evaluation Kit เลข 3 ชิ้น Eva Kit บนพื้น เลข 4 ชนิด board.evakit" style="max-height:215px"></div>
-<div class="credit">ภาพจาก BENTO Scene บน: เปิดไฟล์ ล่าง: เลข 1–4 ตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO Scene บน: เปิดไฟล์ (ถ่ายจากเครื่อง Linux กล่องเลือกไฟล์บน Mac และ Windows หน้าตาต่างกัน) ล่าง: เลข 1–4 ตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <div class="think" style="font-size:.7em"><b>ทาย</b> ก่อนมีโปรแกรมไหนส่งข้อความมา การ์ดค่าของสองชิ้นนี้จะขึ้นเลขอะไร</div>
@@ -703,8 +702,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 <div class="play">
 <div>
-<!-- pending: s11-p25-gap (SHOT LIST) ภาพ BENTO IDE ขั้นวางไฟล์ link เหนือ while True เลขขั้นตามข้อทางขวา -->
-<div class="shot"><img src="img/steps/s11/s11-p25-gap.webp" alt="BENTO IDE ไฟล์ reTerminal หัวไฟล์ link วางเหนือ while True ของลูปหลัก เลขขั้นตามข้อทางขวา" style="max-height:220px"></div>
+<div class="shot"><img src="img/steps/s11/s11-p25-gap.webp" alt="BENTO IDE เลข 2 บรรทัดแรกของไฟล์ link ที่วางเหนือ while True เลข 3 สามบรรทัด T_EVA T_EVA_ACK T_EVA_CMD ที่ต้องแก้ ret-07" style="max-height:230px"></div>
 
 ```python
 T_EVA = PREFIX + "dev/ret-07/in/eva"
@@ -712,7 +710,7 @@ T_EVA_ACK = PREFIX + "dev/ret-07/in/ack"
 T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 ```
 
-<div class="credit">ภาพจาก BENTO IDE สามบรรทัดที่ต้องแก้ <code>ret-07</code> ในไฟล์ link</div>
+<div class="credit">ภาพจาก BENTO IDE เลข 2 และ 3 ตรงกับขั้น 2 และ 3 (ขั้น 1 และ 4 ไม่อยู่ในภาพ) สามบรรทัดที่ต้องแก้ <code>ret-07</code> ในไฟล์ link</div>
 </div>
 <div>
 <ol class="steps">
@@ -798,9 +796,8 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 <div class="play">
 <div>
-<!-- pending: s11-p29-gap (SHOT LIST) ภาพ Scene ระหว่างสาธิตต้นแบบ v0 เลขขั้นตามข้อทางขวา -->
-<div class="shot"><img src="img/steps/s11/s11-p29-gap.webp" alt="Scene แผงเหตุขัดข้องและแผงข้อความ MQTT ระหว่างสาธิตต้นแบบ v0 เลขขั้นตามข้อทางขวา" style="max-height:300px"></div>
-<div class="credit">สาธิต 2 นาที เปิดแผงข้อความ MQTT ไว้ตลอด ภาพจาก BENTO Scene เส้นทางทั้งหมดดูผังในหน้า "สัญญาหัวข้อของ v0: ทุกสายรูปเดียวกัน"</div>
+<div class="shot"><img src="img/steps/s11/s11-p29-gap.webp" alt="Scene แผงช่าง เลข 1 แผงข้อความ MQTT เลข 2 เหตุขัดข้องม่านแสงถูกบังขณะแท่นอัดลงที่กดแล้ว" style="max-height:300px"></div>
+<div class="credit">สาธิต 2 นาที เปิดแผงข้อความ MQTT ไว้ตลอด ภาพจาก BENTO Scene ฉากตัวอย่างที่ไม่มีบอร์ดต่อ เลข 1 และ 2 ตรงกับข้อ 1 และ 2 ข้อ 3–4 (ลูกบิด Eva และการรับทราบ) ไม่อยู่ในภาพ เส้นทางทั้งหมดดูผังในหน้า "สัญญาหัวข้อของ v0: ทุกสายรูปเดียวกัน"</div>
 </div>
 <div>
 <p style="font-size:.74em;margin:.1em 0"><b>เป้า</b> ให้โค้ชเห็นภายใน 2 นาทีว่าข้อมูลวิ่งครบวงของหน้างาน</p>
@@ -842,10 +839,9 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 ## จอแย่ vs จอดี: เลขค้างที่ไม่บอก กับจอที่บอกว่าค่ายังออกไม่ได้ (LVGL ขั้น 9)
 
-<!-- pending: s11-pvg-poor และ s11-pvg-good (SHOT LIST) ภาพ Emulator ฉากเดียวกับ aiot-s12-05 -->
 <div class="duo">
-<figure><img src="img/steps/s11/s11-pvg-poor.webp" alt="จอ Eva Kit กับจอ reTerminal แสดงเลขต่างกันโดยไม่บอกเหตุ วงจุดที่อ่านยาก" style="max-height:190px"><figcaption><b>ก่อน</b> จอ Eva Kit กับจอ reTerminal ขึ้นเลขไม่ตรงกัน แต่ไม่มีจอไหนบอกว่าเลขไหนเก่า</figcaption></figure>
-<figure><img src="img/steps/s11/s11-pvg-good.webp" alt="จอ aiot-s12-05-hmi-survives-offline บน Emulator ป้าย net และตัวนับส่งไม่ออก วงจุดที่อ่านง่าย" style="max-height:190px"><figcaption><b>หลัง</b> <code>aiot-s12-05-hmi-survives-offline</code> จอยังวาดค่าต่อ ป้าย <b>net</b> กับตัวนับ <b>ส่งไม่ออก</b> บอกว่าค่านี้ออกไปแล้วหรือยัง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-pvg-poor.webp" alt="จอ Emulator โปรไฟล์ Eva Kit ขึ้น 25 (เลข 1) กับโปรไฟล์ reTerminal ขึ้น 80 (เลข 2) ไม่มีป้ายบอกสถานะสาย" style="max-height:190px"><figcaption><b>ก่อน</b> จอ Eva Kit กับจอ reTerminal ขึ้นเลขไม่ตรงกัน แต่ไม่มีจอไหนบอกว่าเลขไหนเก่า (ภาพประกอบจากการรัน Emulator สองครั้ง ใช้ตัวอย่างที่ตัดป้ายบอกสายออกสี่อย่าง ไม่ใช่ตัวอย่างต้นฉบับ)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-pvg-good.webp" alt="จอ aiot-s12-05-hmi-survives-offline บน Emulator เลข 1 ป้าย net: offline และตัวนับ ส่งไม่ออก เลข 2 ป้าย MQTT: ออฟไลน์" style="max-height:190px"><figcaption><b>หลัง</b> <code>aiot-s12-05-hmi-survives-offline</code> จอยังวาดค่าต่อ ป้าย <b>net</b> กับตัวนับ <b>ส่งไม่ออก</b> บอกว่าค่านี้ออกไปแล้วหรือยัง</figcaption></figure>
 </div>
 
 <div class="cols">
