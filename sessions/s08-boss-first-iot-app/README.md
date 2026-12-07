@@ -36,7 +36,7 @@
 | <img src="../../slides/img/course/s06-ret-live.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์" width="120"> | กิจกรรม 3 ต่อจอรับค่า แล้วเปลี่ยนเป็นคำของหน้างาน | `reterminal_panel.py` (แบบจาก [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank), ภารกิจ Scene `first_fill`) | คนเฝ้าถังมองจอครั้งเดียวรู้ว่าต้องไปเปิดปั๊มไหม |
 | <img src="../../slides/img/guide/ide_first-project_shots_studio-s9.webp" alt="HMI Studio เขียนโค้ดแล้วรันจอใน Emulator" width="120"> | กิจกรรม 4 ออกแบบจอใน HMI Studio | ไฟล์ของกิจกรรม 3 | ช่างปรับคำและสีจอให้ตรงหน้างาน โดยไม่ต้องจัดตำแหน่งเอง |
 | <img src="../../slides/img/course/s06-eva-live.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม ป้าย LIVE ส่งแล้ว 16 ครั้ง" width="120"> | งานรวม สาธิตครบสาย 3 นาที | `eva_field_node.py` + `reterminal_panel.py` | รายงานก่อนส่งมอบว่าค่าถึงจอ เตือนเมื่อข้ามเกณฑ์ และคนหน้างานรับทราบกลับถึงอุปกรณ์ |
-| <img src="../../slides/img/ex/tiny-tank.webp" alt="จอถังน้ำ วงโค้งระดับน้ำ ปุ่ม และป้ายสถานะ" width="120"> | สนามของฉัน ให้ Scene ตรวจงานของเรา | ภารกิจ `first_fill` ([`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank)) และ `auto_fill` ([`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) ดูใน Emulator เท่านั้น ไม่มีขา Eva) | ทดสอบกับหน้างานจำลองก่อนไปติดตั้งจริง ผล `auto_fill` ผ่านเมื่อรันตัวอย่างเดิมใน Emulator คือ `hmi-farm-scene-mid` ไม่ใช่ `modbus-tank-pump` ผล `first_fill` โค้ชเฉลยบนจอ |
+| <img src="../../slides/img/ex/tiny-tank.webp" alt="จอถังน้ำ วงโค้งระดับน้ำ ปุ่ม และป้ายสถานะ" width="120"> | สนามของฉัน ให้ Scene ตรวจงานของเรา | ภารกิจ `first_fill` ([`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank)) และ `auto_fill` ([`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) ดูใน Emulator เท่านั้น ไม่มีขา Eva) | ทดสอบกับหน้างานจำลองก่อนไปติดตั้งจริง ผล `auto_fill` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-farm-scene-mid` ไม่ใช่ `modbus-tank-pump` ผล `first_fill` โค้ชเฉลยบนจอ |
 
 ขั้นที่ใช้ reTerminal จริง โค้ชสาธิตหน้าห้อง ทุกคนทำบน BENTO Emulator ได้ และมีภาพสำรองในกิจกรรม 3
 
@@ -236,7 +236,7 @@
 - **อ่านต่อ:** [ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้](../../tracks/CLASS_BROKER_th.md)
 
 ### สนามของฉัน: ทำให้ IoT App ผ่านภารกิจของหน้างาน
-- **เป้า:** ให้ Scene ตรวจ IoT App ตัวแรกด้วยภารกิจของหน้างานกลุ่ม 1 ข้อ เช่น `first_fill` (ตัวอย่าง [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank)) หรือ `auto_fill` (ตัวอย่าง [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) ดูใน Emulator เท่านั้น ไม่มีขา Eva)
+- **เป้า:** ให้ Scene ตรวจ IoT App ตัวแรกด้วยภารกิจของหน้างานกลุ่ม 1 ข้อ เช่น `first_fill` (ตัวอย่าง [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank)) หรือ `auto_fill` (ตัวอย่าง [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) ดูใน Emulator เท่านั้น ไม่มีขา Eva · ผล `auto_fill` ที่ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 เป็นของ [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) (อ่านและรันใน Emulator เท่านั้น))
 - **ทำ:** ทำครบ 4 ขั้นกับ IoT App ของตัวเอง บน BENTO Emulator ที่ต่อ Scene ของกลุ่ม วิธีทำทีละขั้นและตารางกลุ่มอยู่ในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md)
 
   <img src="../../slides/img/course/myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที พร้อมข้อที่ตรวจ" width="640">
