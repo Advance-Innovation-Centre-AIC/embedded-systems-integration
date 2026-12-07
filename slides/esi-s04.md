@@ -178,7 +178,7 @@ Embedded Systems Integration · คาบ 4 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุปท้ายคาบ</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator · ตัวอย่าง hmi-ai-* ใช้ได้เฉพาะ Eva Kit · บอร์ดยังไม่พร้อม ทุกกิจกรรมเริ่มบน Emulator ได้ · ภารกิจ Scene ดูผลในคาบ 9 (โค้ชเฉลยบนจอ)</div>
+<div class="credit">ภาพจาก BENTO Emulator · ตัวอย่าง hmi-ai-* ใช้ได้เฉพาะ Eva Kit · บอร์ดยังไม่พร้อม ทุกกิจกรรมเริ่มบน Emulator ได้ · ภารกิจ Scene ดูผลในคาบ 9 · <code>ai_baby_cry</code> (<code>hmi-living-scene-mid</code>) และ <code>ai_motor_advisory</code> (<code>hmi-industry-scene-mid</code>) ผ่านเมื่อรันตัวอย่างเดิมใน Emulator อ่านและรันใน Emulator เท่านั้น · <code>ai_cough_trend</code> โค้ชพาอ่านโค้ด</div>
 
 ---
 
@@ -844,7 +844,7 @@ def gate(history, enter_at, confirm_at):
 </div>
 </div>
 
-<div class="tip"><b>บอร์ดยังไม่พร้อม</b> ข้อ 2 ทำบน Emulator ได้ทั้งหมด ผลเป็นผลจำลอง · ใช้จริง: จอเฝ้าห้องเด็กเตือนพ่อแม่ (Scene <code>ai_baby_cry</code>) · ① ถามตัวเองว่า "ถ้าเตือนบ่อยไป คนหน้างานจะทำอะไร" ② <code>5, 60000</code> แปลว่า 5 ครั้งใน 60 วินาที ③ ดูคอมเมนต์ <code># one event row [model, class, onset ms, peak %, length ms, id]</code></div>
+<div class="tip"><b>บอร์ดยังไม่พร้อม</b> ข้อ 2 ทำบน Emulator ได้ทั้งหมด ผลเป็นผลจำลอง · ใช้จริง: จอเฝ้าห้องเด็กเตือนพ่อแม่ (Scene <code>ai_baby_cry</code> ผ่านเมื่อรันตัวอย่างเดิมใน Emulator คือ <code>hmi-living-scene-mid</code> อ่านและรันใน Emulator เท่านั้น) · ① ถามตัวเองว่า "ถ้าเตือนบ่อยไป คนหน้างานจะทำอะไร" ② <code>5, 60000</code> แปลว่า 5 ครั้งใน 60 วินาที ③ ดูคอมเมนต์ <code># one event row [model, class, onset ms, peak %, length ms, id]</code></div>
 
 ---
 
@@ -925,7 +925,7 @@ def gate(history, enter_at, confirm_at):
 </div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator</div>
+<div class="credit" style="padding-right:60px">ภาพจาก BENTO Emulator<br><code>ai_motor_advisory</code> (<code>hmi-industry-scene-mid</code>) และ <code>ai_baby_cry</code> (<code>hmi-living-scene-mid</code>) ผ่านเมื่อรันตัวอย่างเดิมใน Emulator อ่านและรันใน Emulator เท่านั้น</div>
 
 ---
 
