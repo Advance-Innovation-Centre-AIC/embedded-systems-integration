@@ -653,7 +653,7 @@ const CONFIG = {
 </div>
 <div>
 <div class="coach"><b>reTerminal: โค้ชสาธิต (ถ้าบอร์ดพร้อม)</b><br>① โค้ชตั้ง <code>RET</code> ใน <code>CONFIG</code> เป็นชื่อที่จับคู่ของ reTerminal<br>② ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b> ขึ้นบนแอป<br>③ เปิดจอ reTerminal ดูว่าขึ้นค่าจาก Eva Kit หรือไม่<br>ผลดูบนจอจริงกับโค้ช ผู้เรียนไม่ต้องจับคู่เอง</div>
-<div class="tip"><b>ไม่มีบอร์ด หรือ reTerminal ไม่พร้อม</b> ดูภาพจอบอร์ดจริงในหน้าถัดไป (<code>hmi-elder-care-scene-basic</code> มีภาพจากบอร์ดจริงและจาก Emulator)</div>
+<div class="tip" style="font-size:.66em"><b>ไม่มีบอร์ด: ทาง Emulator</b> ① Scene โหมด Emulator เครื่องเดียว (ไม่แชร์ ไม่จับคู่) ② เปิด <code>s11_eva_field_node.py</code> เลือก <b>PSoC Edge Eval Kit</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (<code>BROKER</code> = <code>127.0.0.1</code>) กด <b>Run on Emulator</b> ③ แอปโหมด scene ตั้ง <code>url</code> เป็น <code>ws://127.0.0.1:8083/mqtt</code> <code>prefix=elder/</code> <code>device=eva-07</code> ④ หมุน POTEN ให้ค่าขึ้นในแอป ค่าไม่ขึ้นให้ใช้ทาง B (โค้ชลองทางนี้ก่อนสอนหนึ่งรอบ) ภาพจอบอร์ดจริงดูหน้าถัดไป</div>
 </div>
 </div>
 

@@ -692,11 +692,11 @@ def send():           # บรรทัด 529-532 (ย่อ)
 <div>
 <ol class="steps" style="font-size:.7em">
 <li><span>ทางหลักใช้ Scene ที่ไม่แชร์ แบบภาพล่าง ถ้าแชร์ไว้จากกิจกรรม 4 ให้ <b>เลิกแชร์</b> ก่อน (ขั้นอยู่ในหน้ากิจกรรม 4 (2/3))</span></li>
-<li><span>เปิดตัวอย่าง <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของสาย กด <b>Open in Python</b></span></li>
+<li><span>เปิดตัวอย่างของสาย สายโรงงานเปิด <code>hmi-industry-3level-reterminal</code> (ตามภาพ เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> ถ้าถาม) สายอื่นเปิด <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของสายตัวเอง กด <b>Open in Python</b></span></li>
 <li><span>แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> คัดลอกกล่อง ลากเลือกบรรทัด 1–6 ใน IDE แล้ววางทับ บรรทัด <code>BROKER</code> ต้องเป็น <code>127.0.0.1</code></span></li>
 <li><span>กด <b>Run on Emulator</b> แล้วกด <b>เริ่ม</b> ภารกิจของสาย</span></li>
 </ol>
-<div class="boss" style="font-size:.72em"><b>ผ่านเมื่อ (โค้ชดู):</b> จอกับ Scene ใช้สายเดียวกัน (industry/) และจอต่อกับ Scene ได้<br>① ชื่อสายบนหัวจอ ② ระบบใน Scene ③ ชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจ โค้ชเฉลยบนจอ</div>
+<div class="boss" style="font-size:.72em"><b>ผ่านเมื่อ (โค้ชดู):</b> จอกับ Scene ใช้สายเดียวกัน (industry/) และจอต่อกับ Scene ได้ (ภาพ ③ ขึ้น "ต่อแล้ว รอค่าแรก")<br>① ชื่อสายบนหัวจอ ② ระบบใน Scene ③ ชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจ โค้ชเฉลยบนจอ</div>
 <div class="hasb"><b>ถ้ามีบอร์ด reTerminal</b> ข้ามข้อ 1 (บอร์ดจริงต้องใช้ Scene ที่แชร์) ทำการ์ดจับคู่ reTerminal ให้เสร็จ ที่ <b>Welcome</b> เลือก <b>BENTO RPi (reTerminal)</b> เปิด <code>hmi-industry-3level-reterminal</code> (หรือ farm, building) วาง 5 บรรทัดแบบข้อ 3 แต่ปล่อย <code>BROKER</code> เป็น IP ที่แผงแสดง แล้วกด <b>Program to Device</b> (ถาม Replace กด Replace) สายอื่นใช้ Eva Kit (เพิ่มเติม 1)</div>
 </div>
 </div>
