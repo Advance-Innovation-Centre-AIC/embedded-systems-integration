@@ -210,7 +210,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "สัญญาหัวข้อของ v0: ทุกสายรูปเดียวกัน" ก่อน</div>
 </div>
 
-<div class="no" style="font-size:.6em">ทำบน BENTO Emulator ได้ทุกขั้น ข้อที่เขียนว่า "ถ้ามีบอร์ด" ทำเมื่อมี Eva Kit หรือ reTerminal ขั้นที่รับค่า Eva Kit บน reTerminal จริงโค้ชสาธิต มีภาพสำรอง Eva Kit ไม่มี Modbus (ใช้ MQTT) ใบงาน sessions/s11-scene-integration/README.md ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย <b>การบ้าน (ไม่อยู่ในเวลาในห้อง):</b> สนามของฉัน ความสามารถเพิ่มเติม และผสมจริง + จำลอง ขั้น B</div>
+<div class="no" style="font-size:.6em">ทำบน BENTO Emulator ได้ทุกขั้น ข้อที่เขียนว่า "ถ้ามีบอร์ด" ทำเมื่อมี Eva Kit หรือ reTerminal ขั้นที่รับค่า Eva Kit บน reTerminal จริงโค้ชสาธิตเท่านั้น (ไม่มีภาพสำรอง มีภาพ Emulator ของป้าย "Eva: ข้อมูลขาด" ในกิจกรรม 3 หน้า 4/4) Eva Kit ไม่มี Modbus (ใช้ MQTT) ใบงาน sessions/s11-scene-integration/README.md ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย <b>การบ้าน (ไม่อยู่ในเวลาในห้อง):</b> สนามของฉัน ความสามารถเพิ่มเติม และผสมจริง + จำลอง ขั้น B</div>
 
 ---
 
@@ -753,7 +753,8 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s10-f1-emu.webp" alt="BENTO Emulator บอร์ด BENTO RPi (reTerminal) เลข 1 หัวไฟล์ link เลข 2 ป้าย Eva: ไม่ได้ส่ง ไม่มีลิงก์ ที่ตำแหน่ง EVA_XY เลข 3 ปุ่ม F1 ในแผง Virtual Hardware Console" style="max-height:200px"></div>
-<div class="credit">ภาพจาก BENTO IDE ไฟล์ link บน BENTO Emulator เลข 1 หัวไฟล์ link ที่วางไว้ เลข 2 ป้าย Eva "Eva: ไม่ได้ส่ง ไม่มีลิงก์" เลข 3 ปุ่ม F1 ในแผง Virtual Hardware Console</div>
+<div class="shot"><img src="img/steps/s11/s11-coach-eva-missing.webp" alt="จอ reTerminal บน Emulator ตัวอย่าง hmi-elder-care-scene-basic ที่วางไฟล์ link ป้าย Eva: ข้อมูลขาด ใต้เลข 0 ป้ายมุมล่างซ้าย SIM" style="max-height:130px"></div>
+<div class="credit">ภาพบนจาก BENTO IDE ไฟล์ link บน BENTO Emulator เลข 1 หัวไฟล์ link ที่วางไว้ เลข 2 ป้าย Eva "Eva: ไม่ได้ส่ง ไม่มีลิงก์" เลข 3 ปุ่ม F1 ในแผง Virtual Hardware Console ภาพล่างจาก BENTO Emulator ไม่มี broker: ไม่มี Eva ส่งค่า ป้ายเป็น "Eva: ข้อมูลขาด"</div>
 </div>
 <div>
 <ol class="steps">

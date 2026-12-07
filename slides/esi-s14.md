@@ -490,7 +490,7 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 ## จอแย่ vs จอดี: เน็ตหลุดแล้วจอค้างเงียบ กับจอที่บอกสถานะ
 
 <div class="duo">
-<figure><img src="img/steps/s14/s14-pvg-poor.webp" alt="จอ Emulator ฉากของ aiot-s12-05 ก่อนมีป้ายออฟไลน์ ตัวเลขค้างนิ่งเหมือนยังสด กรอบ ① ครอบทั้งจอ" style="max-height:260px"><figcaption style="font-size:.6em"><b>ก่อน</b> จอค้างเงียบ: ฉากของ <code>aiot-s12-05-hmi-survives-offline</code> ก่อนมีป้ายออฟไลน์ ตัวเลขดูเหมือนยังสด กรอบ ① คือทั้งจอ (ภาพแก้ให้เห็นความต่าง ตัดป้าย net บรรทัด 79 ออก เปิดจาก Explorer ไม่ได้)</figcaption></figure>
+<figure><img src="img/steps/s14/s14-pvg-poor.webp" alt="จอ Emulator ฉากของ aiot-s12-05 ก่อนมีป้ายออฟไลน์ ตัวเลขค้างนิ่งเหมือนยังสด กรอบ ① ครอบทั้งจอ" style="max-height:260px"><figcaption style="font-size:.6em"><b>ก่อน</b> จอค้างเงียบ: ฉากของ <code>aiot-s12-05-hmi-survives-offline</code> ก่อนมีป้ายออฟไลน์ ตัวเลขดูเหมือนยังสด กรอบ ① คือทั้งจอ (ภาพนี้เป็นสำเนาที่แก้ในตัวแก้ไขเท่านั้น ตัดป้าย net ตัวนับ "ส่งไม่ออก" และจุดกับป้าย MQTT ออก ตัวอย่างที่ส่งมอบไม่ถูกแก้)</figcaption></figure>
 <figure><img src="img/steps/s14/s14-pvg-good.webp" alt="จอ Emulator ของ aiot-s12-05 ป้าย net: offline สีแดง และตัวนับ ส่งไม่ออก กรอบ ① ครอบทั้งจอ" style="max-height:260px"><figcaption style="font-size:.6em"><b>หลัง</b> จอรอด บอกสถานะ: <code>aiot-s12-05-hmi-survives-offline</code> มีป้าย <b>net: offline</b> สีแดงและตัวนับ "ส่งไม่ออก" บอกคนหน้างานว่าตัวเลขบนจอไม่สดแล้ว (<code>aiot-s12-03-reconnect-backoff</code> สอนการรอต่อใหม่ต่อจากนี้) กรอบ ① คือทั้งจอ</figcaption></figure>
 </div>
 
