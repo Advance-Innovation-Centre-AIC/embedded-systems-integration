@@ -166,6 +166,7 @@ Embedded Systems Integration · คาบ 10 / 15
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
 |---|---|---|
 | <img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด PR-1 ของตัวอย่าง hmi-machine-control-scene-mid" style="height:40px;filter:none"> | **โค้ชสาธิต ม่านแสงทำให้เครื่องอัดหยุด** · <code>hmi-machine-control-scene-mid</code> (อ่านใน Emulator เท่านั้น) | ม่านแสงหน้าเครื่องอัดถูกบัง เครื่องต้องหยุดก่อนมือคนถึง |
+| <img src="img/course/rt_board_hmi-pos-scene-basic.webp" alt="จอ reTerminal ร้านกาแฟสาขา ตัวอย่าง hmi-pos-scene-basic ที่ลงบอร์ดจริง ป้ายมุมล่างซ้ายเป็น SIM" style="height:40px;filter:none"> | **กิจกรรม 1 ก่อนเริ่ม ลง <code>hmi-pos-scene-basic</code> บน reTerminal** (ไม่มีบอร์ดใช้ Emulator) | ร้านกาแฟดูสถานะร้านบนจอหน้าร้านได้เลย |
 | <img src="img/course/s10-pos-door-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น ผ่าน ภารกิจประตูตู้แช่เปิดค้าง" style="height:40px;filter:none"> | **กิจกรรม 1 รันตัวอย่างของสายเรา แล้วอ่านผลที่ Scene ตัดสิน** · เช่น <code>hmi-pos-scene-mid</code> (ภารกิจ <code>fridge_door</code>) | ร้านกาแฟรู้ว่าตู้แช่เปิดค้างก่อนนมเสีย |
 | <img src="img/course/s10-pos-door-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail เพราะชื่อคำเตือนสะกดผิดหนึ่งตัวอักษร" style="height:40px;filter:none"> | **กิจกรรม 1 ต่อ ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร** · <code>hmi-pos-scene-basic</code> | ชื่อเตือนผิดตัวเดียว ระบบเฝ้าระวังก็มองไม่เห็นเหตุ |
 | <img src="img/guide/bs_modbus.webp" alt="ฟาร์มผักกับแผงรีจิสเตอร์ PLC แท็บค่าวัด" style="height:40px;filter:none"> | **กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่** · <code>modbus-register-browser</code> (อ่านใน Emulator เท่านั้น) | ช่างเทียบตัวเลขบนจอกับตู้ PLC ก่อนเชื่อตัวเลข |
@@ -182,7 +183,7 @@ Embedded Systems Integration · คาบ 10 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<div class="credit">ภาพภารกิจจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) · ขั้นที่ลงบอร์ดจริงและขั้นต่อ PLC โค้ชสาธิต มีขั้นสำรองบน BENTO Emulator · ตัวอย่างที่ Eva ไม่มีอ่านใน Emulator เท่านั้น · ใบงาน sessions/s10-scene-missions/README.md</div>
+<div class="credit">ภาพภารกิจจาก BENTO Scene 0.7.3 · ลงบอร์ด reTerminal ทำเองได้ถ้ามีบอร์ด · ขั้นต่อ Scene จริงบนบอร์ดและต่อ PLC โค้ชสาธิต (สำรอง: Emulator) · ตัวอย่างที่ Eva ไม่มีอ่านใน Emulator เท่านั้น · ใบงาน sessions/s10-scene-missions/README.md</div>
 
 ---
 
@@ -664,6 +665,54 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
+## ลงตัวอย่างบน reTerminal (1/2): จับคู่ BENTO IDE กับบอร์ด
+
+<div class="play" style="grid-template-columns:1.25fr 1fr">
+<div>
+<div class="duo">
+<figure><img src="img/course/rt_step2_ide_pin_card_masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE บอกให้เปิด Settings > BENTO IDE บนบอร์ด แล้วใส่รหัส PIN 6 หลัก (ปิดไว้) หมดอายุใน 2 นาที" style="max-height:150px"><figcaption style="font-size:.7em">ขั้น 2 การ์ดใน IDE</figcaption></figure>
+<figure><img src="img/course/rt_step1_settings_bento_ide.webp" alt="จอ reTerminal หน้า Settings เมนู BENTO IDE มีช่องใส่ PIN from BENTO IDE หกช่อง และปุ่มตัวเลข" style="max-height:150px"><figcaption style="font-size:.7em">ขั้น 3 Settings › BENTO IDE</figcaption></figure>
+<figure><img src="img/course/rt_step3_board_pin_pad_empty.webp" alt="จอ reTerminal ถาม Enter your BENTO PIN พร้อมปุ่มตัวเลข ช่องว่าง" style="max-height:150px"><figcaption style="font-size:.7em">ขั้น 4 PIN ของเจ้าของบอร์ด</figcaption></figure>
+<figure><img src="img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ดใน IDE ถามว่า Is this your board? มีปุ่ม No และ Yes ชื่อบอร์ดถูกปิดไว้" style="max-height:150px"><figcaption style="font-size:.7em">ขั้น 5 Is this your board?</figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO IDE และจอ reTerminal จริง · เลขรหัสและชื่อบอร์ดในภาพถูกปิดไว้</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน BENTO IDE ที่ <b>Welcome</b> เลือกการ์ด <b>BENTO RPi (reTerminal)</b> กด <b>Examples</b> ค้น <code>hmi-pos-scene-basic</code> กด <b>Open in Editor</b> (ปุ่มเดียวกับ Open in Python)</span></li>
+<li><span>กด <b>Program to Device</b> IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อมรหัส PIN 6 หลัก หมดอายุใน 2 นาที</span></li>
+<li><span>ที่จอ reTerminal เปิด <b>Settings</b> เลือก <b>BENTO IDE</b> แตะตัวเลขใส่รหัสจากการ์ด</span></li>
+<li><span>จอ reTerminal ถาม <b>Enter your BENTO PIN</b> ใส่ PIN ของเจ้าของบอร์ดเอง (โค้ชบอก ไม่ต้องจดลงใบงานหรือถ่ายภาพ) แล้วกด <b>OK</b></span></li>
+<li><span>IDE ขึ้นการ์ด <b>Is this your board?</b> ถ้าใช่บอร์ดของเรากด <b>Yes</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> การ์ด <b>Is this your board?</b> ขึ้นใน IDE หลังใส่ PIN บนบอร์ดครบ</div>
+<div class="tip"><b>ไม่มีบอร์ด</b> ข้ามสองหน้านี้ ใช้ <b>Run on Emulator</b> กับตัวอย่างเดียวกัน กิจกรรม 1 ทำต่อได้ทุกขั้น</div>
+</div>
+</div>
+
+---
+
+## ลงตัวอย่างบน reTerminal (2/2): ดูจอบอร์ดกับ TERMINAL
+
+<div class="play" style="grid-template-columns:1.2fr 1fr">
+<div>
+<div class="shot"><img src="img/course/rt_board_hmi-pos-scene-basic.webp" alt="จอ reTerminal ตัวอย่าง hmi-pos-scene-basic ร้านกาแฟสาขา มีตัวเลขรอนานสุด นาที ปุ่มส่งสถานะและรับทราบ ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" style="max-height:300px"></div>
+<div class="credit">ภาพจากจอ reTerminal จริง ตัวอย่าง hmi-pos-scene-basic หลัง Program to Device · ป้ายมุมล่างซ้าย SIM = ยังไม่ได้ใส่ที่อยู่ Scene จอใช้ค่าจำลอง</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 5">
+<li><span>ดูแผง <b>TERMINAL</b> ใน IDE รอจนขึ้น <b>Upload Successful</b> แล้วเปิดจอ reTerminal</span></li>
+<li><span>ดูป้ายมุมล่างซ้ายของจอ reTerminal ว่าเป็น <b>SIM  Set SCENE_IP first</b></span></li>
+<li><span>อ่านบรรทัด <b>Picture memory</b> ใน TERMINAL บอกขนาดภาพที่จอนี้ใช้</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> TERMINAL ขึ้น <b>Upload Successful</b> และไม่มี <code>Traceback</code> · จอ reTerminal ขึ้นร้านกาแฟสาขาตามภาพ ป้ายมุมล่างซ้ายเป็น SIM</div>
+<div class="tip">จับคู่แล้ว ลงตัวอย่างอื่นต่อในคาบเดียวกันได้ด้วย <b>Program to Device</b> ไม่ต้องจับคู่ใหม่ · TERMINAL อาจไม่โชว์บรรทัดแรก ๆ หลัง <code>Restarted MicroPython</code> ให้ดูที่จอบอร์ด หรือกด <b>Ctrl+C</b> แล้ว Run ใหม่</div>
+<div class="coach"><b>โค้ชสาธิต</b> ขั้นที่ต่อ Scene จริงบน reTerminal (ป้ายเป็น <b>LIVE</b>) อยู่ในกิจกรรม 1 ข้อ 4</div>
+</div>
+</div>
+
+---
+
 ## กิจกรรม 1 (1/3) ต่อ Emulator เข้ากับระบบ: รันตัวอย่างของสายเรา
 
 <div class="play" style="grid-template-columns:.8fr 1.2fr">
@@ -677,7 +726,7 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 <li><span>ใน BENTO IDE กด <b>Examples</b> ค้น id ของสายเรา กด <b>Open in Python</b></span></li>
 <li><span>ที่ Scene กด <b>เปลี่ยนระบบ</b> เลือกระบบของสายเรา แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้วกดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด</span></li>
 <li><span>ใน IDE เลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code> แล้ววางทับ กด <b>Run on Emulator</b></span></li>
-<li><span><b>ถ้าบอร์ดพร้อม (โค้ชสาธิตกับ reTerminal)</b> กด <b>Program to Device</b> รอจนป้ายมุมจอเป็น <b>LIVE</b></span></li>
+<li><span><b>โค้ชสาธิต (ต่อ Scene จริงบน reTerminal ที่จับคู่แล้ว)</b> กด <b>Program to Device</b> รอจนป้ายมุมจอเป็น <b>LIVE</b> (ลงตัวอย่างเปล่าที่ยังเป็น SIM ทำเองได้ตามสองหน้าก่อน)</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แผง <b>ต่อบอร์ด</b> ของ Scene ขึ้นชื่อบอร์ดของตัวอย่าง (ในภาพ <code>bento-pos-basic-…</code>) พร้อมคำว่า <b>Connected</b> · ถ้าลงบอร์ด ป้ายมุมจอ reTerminal เป็น LIVE</div>
 <div class="tip"><b>ไม่มีบอร์ด</b> ทำขั้น 1–3 ด้วย Emulator แล้วข้ามขั้น 4 ผลของ Scene ในหน้าถัดไปได้เหมือนกัน</div>

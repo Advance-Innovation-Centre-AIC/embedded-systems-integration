@@ -21,7 +21,7 @@
 
 ## 1. เมื่อจบคาบ ทำอะไรได้
 
-- **LO1** รันตัวอย่างระดับกลาง (`-scene-mid`) ของสายตัวเองใน Emulator (ลงบอร์ด reTerminal เมื่อโค้ชสาธิต) แล้วให้ภารกิจ 1 ข้อของ Scene ตัดสิน และอ่านผลกับ **ค่าตอนตัดสิน** ได้
+- **LO1** รันตัวอย่างระดับกลาง (`-scene-mid`) ของสายตัวเองใน Emulator (ลงตัวอย่างบน reTerminal เองได้ถ้ามีบอร์ด ส่วนต่อ Scene จริงบนบอร์ดโค้ชสาธิต) แล้วให้ภารกิจ 1 ข้อของ Scene ตัดสิน และอ่านผลกับ **ค่าตอนตัดสิน** ได้
 - **LO1b** ทำให้ภารกิจ **ไม่ผ่าน** ด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร แล้วบอกได้ว่าทำไมจึงไม่ผ่าน
 - **LO2** อ่านแผงรีจิสเตอร์ PLC ของ Scene แล้วจับคู่ค่าในรีจิสเตอร์กับการ์ดค่าบนภาพได้ (หารสิบกลับได้ถูก)
 - **LO3** อ่านค่า PLC ของ Scene จาก reTerminal ผ่าน Modbus TCP ได้ (พอร์ตดูจากแผงต่อบอร์ด เช่น 5020)
@@ -44,6 +44,23 @@
 - [ ] Scene เปิดบนโน้ตบุ๊กและ BENTO IDE ต่อ Emulator ได้ (ทำกิจกรรมทุกข้อได้โดยไม่ต้องมีบอร์ด)
 - [ ] ถ้าบอร์ดพร้อม (โค้ชสาธิต): Scene แชร์แล้ว และ reTerminal จับคู่แล้วเป็น **ผู้ควบคุม** (จากคาบ 9) และขึ้นในรายการบอร์ด
 - [ ] รู้ตัวอย่างระดับกลางของสายตัวเอง (ตาราง 4.0)
+- [ ] **ถ้ามี reTerminal:** จับคู่ BENTO IDE กับบอร์ด แล้วลง `hmi-pos-scene-basic` (ทำครั้งเดียวต่อคาบ ไม่มีบอร์ดข้ามได้ ใช้ Emulator กับตัวอย่างเดียวกัน)
+  1) ใน BENTO IDE ที่ **Welcome** เลือกการ์ด **BENTO RPi (reTerminal)** กด **Examples** ค้น `hmi-pos-scene-basic` กด **Open in Editor** (ปุ่มเดียวกับ Open in Python)
+  2) กด **Program to Device** IDE ขึ้นการ์ด **Program your BENTO RPi** พร้อมรหัส PIN 6 หลัก หมดอายุใน 2 นาที
+  3) ที่จอ reTerminal เปิด **Settings** เลือก **BENTO IDE** แตะตัวเลขใส่รหัสจากการ์ด
+  4) จอ reTerminal ถาม **Enter your BENTO PIN** ใส่ PIN ของเจ้าของบอร์ดเอง (โค้ชบอก ไม่ต้องจดลงใบงานหรือถ่ายภาพ) แล้วกด **OK**
+  5) IDE ขึ้นการ์ด **Is this your board?** ถ้าใช่บอร์ดของเรากด **Yes**
+  6) ดูแผง **TERMINAL** รอจนขึ้น **Upload Successful** แล้วดูจอ reTerminal
+
+     <img src="../../slides/img/course/rt_step2_ide_pin_card_masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE บอกให้เปิด Settings > BENTO IDE บนบอร์ด แล้วใส่รหัส PIN 6 หลัก (ปิดไว้) หมดอายุใน 2 นาที" width="240"> <img src="../../slides/img/course/rt_step1_settings_bento_ide.webp" alt="จอ reTerminal หน้า Settings เมนู BENTO IDE มีช่องใส่ PIN from BENTO IDE หกช่องและปุ่มตัวเลข" width="320"> <img src="../../slides/img/course/rt_step3_board_pin_pad_empty.webp" alt="จอ reTerminal ถาม Enter your BENTO PIN พร้อมปุ่มตัวเลข" width="320"> <img src="../../slides/img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ดใน IDE ถามว่า Is this your board? มีปุ่ม No และ Yes ชื่อบอร์ดถูกปิดไว้" width="240">
+
+     *ภาพตามลำดับ: ขั้น 2 การ์ดใน IDE · ขั้น 3 Settings › BENTO IDE · ขั้น 4 PIN ของเจ้าของบอร์ด · ขั้น 5 Is this your board? เลขรหัสและชื่อบอร์ดถูกปิดไว้*
+
+     <img src="../../slides/img/course/rt_board_hmi-pos-scene-basic.webp" alt="จอ reTerminal ตัวอย่าง hmi-pos-scene-basic ร้านกาแฟสาขา ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" width="480">
+
+     *ภาพจากจอ reTerminal จริงหลัง Program to Device ป้ายมุมล่างซ้าย SIM = ยังไม่ได้ใส่ที่อยู่ Scene*
+  - **ควรเห็น:** TERMINAL ขึ้น **Upload Successful** และไม่มี `Traceback` จอ reTerminal ขึ้นร้านกาแฟสาขาตามภาพ ป้ายมุมล่างซ้ายเป็น **SIM  Set SCENE_IP first** TERMINAL มีบรรทัด **Picture memory** บอกขนาดภาพ
+  - จับคู่แล้ว ลงตัวอย่างอื่นต่อในคาบเดียวกันได้ด้วย **Program to Device** ไม่ต้องจับคู่ใหม่ TERMINAL อาจไม่โชว์บรรทัดแรก ๆ หลัง `Restarted MicroPython` ให้ดูที่จอบอร์ด หรือกด **Ctrl+C** แล้ว Run ใหม่
 - [ ] **ทุกคนก่อนกิจกรรม 2 (ทำที่ Scene อย่างเดียว ไม่ต้องมีบอร์ด):** เปิด **เซิร์ฟเวอร์ Modbus** ของระบบที่มี PLC (ส่วนเครื่องจักร ฟาร์มผัก หรือสายบรรจุขวด PET) ถ้ายังไม่เปิด กล่อง 5 บรรทัดจะให้ `PLC_PORT = 0`
   1) กด **ตั้งค่า** มุมขวาบน › **การเชื่อมต่อ** › **ความปลอดภัย** › เลื่อนลงถึง **การเข้าถึง Modbus**
   2) ช่อง **ระบบ** เลือกระบบของเราเอง ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่
@@ -117,7 +134,7 @@
   1) ใน IDE กด **Examples** พิมพ์ id จากตาราง 4.0 กด **Open in Python**
   2) ที่ Scene กด **เปลี่ยนระบบ** เลือกระบบของสายเรา แผง **ต่อบอร์ด** กด **▸ วิธีต่อบอร์ดใหม่** แล้วกดไอคอน **คัดลอก** ของกล่อง 5 บรรทัด
   3) ใน IDE ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"` แล้ววางทับ กด **Run on Emulator**
-  4) ถ้าบอร์ดพร้อม (โค้ชสาธิตกับ reTerminal) กด **Program to Device** รอจนป้ายมุมจอเป็น **LIVE**
+  4) โค้ชสาธิต (ต่อ Scene จริงบน reTerminal ที่จับคู่แล้ว) กด **Program to Device** รอจนป้ายมุมจอเป็น **LIVE** (ลงตัวอย่างเปล่าที่ยังเป็น SIM ทำเองได้ตามหัวข้อเตรียมสนาม)
 
      <img src="../../slides/img/course/s10-pos-board-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ด bento-pos-basic พร้อมคำว่า Connected" width="320">
 
