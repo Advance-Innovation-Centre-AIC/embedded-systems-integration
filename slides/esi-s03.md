@@ -383,16 +383,17 @@ Embedded Systems Integration · คาบ 3 / 15
 # ปูพื้นก่อนลงมือ: ห้าภาพของการวัด
 
 <div class="anim-in">
-<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.7em;line-height:1.3;color:#fff">
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.62em;line-height:1.25;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
+<tr><td><b>ต่อจากคาบ 2</b></td><td>ทวนว่าคาบ 2 หมุนลูกบิดให้หน้าปัดขยับและแตะแผ่นสัมผัสบน Eva Kit ได้แล้ว ถามห้องว่า "ตัวเลขบนจอมาจากเซนเซอร์ตัวไหน"</td><td>เปิดไฟล์หน้าปัดของคาบ 2 <code>aiot-lvgl-sec3-eva-ex02-arc-gauge</code> หมุนลูกบิด แล้วหา <code>read_raw()</code> ในโค้ด</td><td>วันนี้เพิ่มวิธีอ่านให้ไม่พลาดและไม่ส่งถี่เกิน: ปุ่มจับขอบ ลูกบิดใช้ deadband และลูปเดียวทำหลายงาน</td></tr>
 <tr><td><b>1 ปุ่มเดียว อ่านได้ 3 แบบ</b></td><td>ชี้กราฟระดับ ขอบ รูปแบบ ถามห้องว่า "กดค้างครั้งเดียว ควรนับกี่ครั้ง"</td><td>เปิด <code>button-press</code> กด USER BTN 1 ค้างบน Emulator แล้วหา <code>is_pressed()</code> ในลูป</td><td>แยกได้ว่า "กดอยู่" ต่างจาก "เพิ่งกด" ก่อนเขียนโค้ดนับจำนวนครั้ง</td></tr>
 <tr><td><b>2 ลูกบิด deadband + ยึดขอบ</b></td><td>ชี้เส้นค่าดิบกับเส้นขั้นบันไดในภาพ</td><td>เปิด <code>aiot-s05-03-pot-setpoint-deadband</code> หมุน POTEN ช้า ๆ อ่านบรรทัด "อ่าน __ ครั้ง / รายงาน __ ครั้ง"</td><td>ลูกบิดที่สั่นตลอดส่งข้อความน้อยลงหลายเท่า และปลายสเกลยังถึง 0 และ 100</td></tr>
 <tr><td><b>3 ลูปเดียว หลายงาน</b></td><td>เปิด <code>aiot-s01-07-ticks-and-beat</code> ชี้เลข "ช้าสะสม" ท่าที่ 1 กับท่าที่ 2</td><td>เปิด <code>aiot-s10-05-send-every-5s-still-listen</code> กด USER BTN 1 ระหว่างรอส่ง เทียบเลขรอบลูปกับเลขที่ส่ง</td><td>ลูปที่ส่งข้อมูลทุก 5 วินาทียังนับการกดทุกครั้ง ไม่ต้องหยุดรอด้วย sleep</td></tr>
 <tr><td><b>4 สอบเทียบ ก่อนเชื่อ</b></td><td>ชี้ภาพไมค์ ถามห้องว่า "ห้องเงียบของโต๊ะเรา เท่าโต๊ะข้าง ๆ ไหม"</td><td>เปิด <code>aiot-s08-02-mic-sound-level-meter</code> ส่งลง Eva ให้โต๊ะเงียบ 10 วินาที จดระดับที่เห็นบ่อยสุด</td><td>ตั้งเกณฑ์ "มีเสียง" จากค่าที่วัดเองที่โต๊ะ ไม่ใช้เลขของคนอื่น</td></tr>
 <tr><td><b>5 ลอจิกตัดสินใจ แยกจากฮาร์ดแวร์</b></td><td>ชี้ฟังก์ชัน <code>level_of</code> ใน <code>aiot-s12-01-state-machine</code> ถามว่า "สลับ if ให้เช็ก WARN ก่อน จอจะขึ้น ALERT ได้ไหม"</td><td>เดาคำตอบเดียวกัน แล้วดูภาพ hysteresis ว่าเกณฑ์เปิดกับเกณฑ์ปิดต่างกันอย่างไร</td><td>เขียนและทดสอบลอจิกตัดสินได้โดยไม่ต้องมีบอร์ด และกันรีเลย์เปิดปิดรัวที่เกณฑ์เดียว</td></tr>
 </tbody></table>
-<p style="font-size:.8em;margin-top:.5em">รวมราว 20 นาที · วิดีโอ 3 เรื่อง ดูเป็นการบ้าน</p>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 24 นาที · วิดีโอ 3 เรื่อง ดูเป็นการบ้าน</p>
 </div>
 
 ---
