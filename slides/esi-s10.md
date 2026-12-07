@@ -789,7 +789,7 @@ def send():            # 529
 
 </div><div class="c40">
 <div class="shot"><img src="img/course/myscene-2.webp" alt="แผงต่อบอร์ดขึ้นบอร์ด bento-mc-mid และแท็บภารกิจขึ้นผ่าน" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ② บอร์ดของเรา ③ ผลของภารกิจ</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 (รุ่นก่อน ภาพนี้ยังไม่ตั้งรหัสลับ ของเราต้องตั้ง) ② บอร์ดของเรา ③ ผลของภารกิจ</div>
 </div></div>
 
 ---

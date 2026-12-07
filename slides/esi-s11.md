@@ -238,7 +238,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="tile"><img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายข้อมูลขาด"><b class="t">ข้อมูลเก่า</b>ค่าที่หยุดอัปเดตแล้ว จอต้องบอกให้รู้ ห้ามแสดงเหมือนค่าปกติ</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Scene, BENTO Emulator และจอ reTerminal จริง</div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO Emulator</div>
 
 ---
 
@@ -589,7 +589,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 | 6 | ส่งได้ในพื้นที่ตัวเอง `dev/<ชื่อ>/` | `…/ret-07/out/cmd` | `…/eva-07/cmd` จาก reTerminal |
 | 7 | subscribe หัวข้อเต็ม ไม่ฟังที่ตัวเองส่ง | `…/ret-07/in/eva` | `elder/#` |
 
-<div class="warn" style="font-size:.66em"><code>tiny/Tank</code> กับ <code>tiny/tank</code> คือคนละ topic (คาบ 1) สะกดผิดในพื้นที่ตัวเอง ต่อได้ปกติแต่<b>ไม่มีใครได้ข้อความ และไม่มีใครเตือน</b> ตอน publish ใช้ wildcard ไม่ได้ (คาบ 5)</div>
+<div class="warn" style="font-size:.66em"><b>กติกา 4–7 ใช้กับบอร์ดที่จับคู่</b> (<code>&lt;PREFIX&gt;dev/&lt;ชื่อ&gt;/…</code>) ส่วนกิจกรรม 1 ที่เปิด Scene จากไฟล์ใช้ <code>esi/&lt;id&gt;/state</code> เป็นสัญญาของไฟล์นั้น<br><code>tiny/Tank</code> กับ <code>tiny/tank</code> คือคนละ topic (คาบ 1) สะกดผิดในพื้นที่ตัวเอง ต่อได้ปกติแต่<b>ไม่มีใครได้ข้อความ และไม่มีใครเตือน</b> ตอน publish ใช้ wildcard ไม่ได้ (คาบ 5)</div>
 </div>
 <div>
 <p style="font-size:.7em;margin:.1em 0"><b>ก่อนเริ่ม</b> เปิดโค้ด IoT App คาบ 8 ของตัวเองใน BENTO IDE (ฝั่ง Eva Kit และฝั่ง reTerminal) และใบงาน <code>design-thinking/dt-4-prototype_th.md</code></p>

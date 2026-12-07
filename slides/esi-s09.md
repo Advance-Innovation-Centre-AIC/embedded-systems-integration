@@ -354,7 +354,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 <li><b>เกณฑ์ สถานะ หรือที่มา</b> ส่งทุก 2 วินาทีทาง <code>tiny/tank</code></li>
 </ol>
 <p style="font-size:.85em">แป้น <b>L</b> วน แสดง / เฉพาะค่า / ซ่อน</p>
-<div class="warn">การ์ดแสดงค่าที่ <b>Scene จำลอง</b> ไม่ใช่ค่าที่บอร์ดได้รับ บอร์ดหลุดการ์ดก็ยังขยับ ค่าที่บอร์ดเห็นจริงต้องดูที่จอบอร์ด</div>
+<div class="warn">การ์ดที่ยังไม่ผูกบอร์ดแสดงค่าที่ <b>Scene จำลอง</b> ไม่ใช่ค่าที่บอร์ดได้รับ บอร์ดหลุดการ์ดก็ยังขยับ ค่าที่บอร์ดเห็นจริงต้องดูที่จอบอร์ด (คาบ 11 ผูกชิ้นให้แสดงค่าจากบอร์ด)</div>
 <div class="tip">มีบอร์ดสั่งเปิดปั๊มอยู่ตอนเหตุปั๊มค้าง การ์ดปั๊มจะเขียน "สั่งเปิดแล้ว แต่ปั๊มไม่หมุน" เล่นเหตุแล้วกด <b>รีเซ็ตระบบ</b> มุมขวาบนของแผงเหตุขัดข้อง ทุกปุ่มกลับสีปกติ</div>
 </div>
 </div>
@@ -544,7 +544,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 <div class="cols">
 <div class="c45">
-<div class="shot"><img src="img/steps/s09/s09-modes-2-wifi.webp" alt="ภาพ ก ตัวช่วยตั้งค่า เลข 1 การ์ดบอร์ดจริงใน Wi-Fi เดียวกัน เลข 2 ป้ายไม่ผ่าน เครื่องนี้เท่านั้น เลข 3 วิธีแก้" style="max-height:300px"></div>
+<div class="shot"><img src="img/steps/s09/s09-modes-2-wifi.webp" alt="ภาพ ก ตัวช่วยตั้งค่า เลข 1 การ์ดบอร์ดจริงใน Wi-Fi เดียวกัน เลข 2 ป้ายไม่ผ่าน เครื่องนี้เท่านั้น เลข 3 วิธีแก้" style="max-height:278px"></div>
 <div class="credit">ภาพ ก ตัวช่วยตั้งค่า การ์ดโหมด 2</div>
 </div>
 <div>
@@ -566,7 +566,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 <div class="warn" style="font-size:.62em;margin:.2em 0"><b>ก่อนกด แชร์ตอนนี้:</b> บอร์ดที่ต่ออยู่จะหลุดแล้วต่อใหม่ และเครื่องใน Wi-Fi/LAN เดียวกันจะเห็น Scene (เข้าได้เฉพาะที่จับคู่) Scene ไม่แสดงรหัสลับอีก เก็บไว้ในที่ปลอดภัย อย่าใช้รหัสผ่านจริงของตัวเอง</div>
 
-<div class="see" style="background:#e8f5e9;border-left:6px solid #2e7d32;border-radius:8px;padding:.2em .7em;margin-top:.2em;font-size:.62em"><b>ควรเห็น (ภาพ จ)</b> หัวหน้าต่างเขียน <b>แชร์แล้ว · เฉพาะที่จับคู่</b> มี 3 ปุ่ม <b>จับคู่บอร์ด</b> <b>เปิดห้องด้วยรหัส</b> และ <b>จับคู่ BENTO IDE</b> วันนี้ยังไม่กดปุ่มไหน กลับไปตัวช่วย กด <b>ตรวจอีกครั้ง</b> ข้อ 2 เปลี่ยนเป็น ✓<br><b>เลิกแชร์</b> (ก่อนงานรวมทาง Emulator และก่อนปิดเครื่อง): <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> › <b>ใครเชื่อมต่อได้</b> เลือก <b>เครื่องนี้เท่านั้น</b> › กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b> ป้ายกลับเป็น <b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b></div>
+<div class="see" style="background:#e8f5e9;border-left:6px solid #2e7d32;border-radius:8px;padding:.2em .7em;margin-top:.2em;font-size:.62em"><b>ควรเห็น (ภาพ จ)</b> หัวหน้าต่างเขียน <b>แชร์แล้ว · เฉพาะที่จับคู่</b> มี 3 ปุ่ม <b>จับคู่บอร์ด</b> <b>เปิดห้องด้วยรหัส</b> และ <b>จับคู่ BENTO IDE</b> วันนี้ห้ามกดปุ่มไหน (<b>จับคู่ BENTO IDE</b> ทำให้ชิ้นใน Scene 0.7.3 ค้างที่ 0) กลับไปตัวช่วย กด <b>ตรวจอีกครั้ง</b> ข้อ 2 เปลี่ยนเป็น ✓<br><b>เลิกแชร์</b> (ก่อนงานรวมทาง Emulator และก่อนปิดเครื่อง): <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> › <b>ใครเชื่อมต่อได้</b> เลือก <b>เครื่องนี้เท่านั้น</b> › กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b> ป้ายกลับเป็น <b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b></div>
 
 <div class="ifnot" style="font-size:.64em"><b>ถ้าไม่เห็นแบบนี้:</b> ปุ่ม <b>ตั้งรหัสลับและล็อกเลย</b> ไม่ทำงาน ตรวจว่าสองช่องพิมพ์ตรงกันและยาวพอ อย่าใส่รหัสลับในภาพหรือคลิป</div>
 
@@ -614,9 +614,9 @@ Embedded Systems Integration คาบ 9 จาก 15
 <p style="font-size:.6em;margin:.2em 0"><b>ก่อนข้อ 3</b> ต่อ IDE กับ reTerminal: <b>Welcome</b> › <b>BENTO RPi (reTerminal)</b> › เปิด <code>hmi-industry-3level-reterminal</code> (หรือ farm, building ของสาย) › <b>Program to Device</b> แล้วทำตามภาพ ก ถึง ง ตัว <code>-scene-basic</code> ทำไว้สำหรับ Eva Kit / Dev Kit</p>
 </div>
 <div>
-<div class="shot"><img src="img/course/s08-pair-share.webp" alt="เลข 1 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ และปุ่มแชร์ตอนนี้ เลข 2 ฟอร์มจับคู่บอร์ด บทบาทผู้ควบคุม สั่งงานได้ กล่องหัวข้อที่ไม่ติ๊กไว้ให้ และปุ่มสร้างรหัส" style="max-height:190px"></div>
+<div class="shot"><img src="img/course/s08-pair-share.webp" alt="เลข 1 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ และปุ่มแชร์ตอนนี้ เลข 2 ฟอร์มจับคู่บอร์ด ชื่อ dk-01 บทบาทเซนเซอร์ (ส่งค่าอย่างเดียว) ของ Eva Kit กล่องหัวข้อที่ไม่ติ๊กไว้ให้ และปุ่มสร้างรหัส" style="max-height:190px"></div>
 <div class="shot"><img src="img/course/s08-pair-join.webp" alt="เลข 3 แผ่นรหัสจับคู่บอร์ดและปุ่มเสร็จ เลข 4 การ์ดบอร์ดขอเข้าร่วม และปุ่มรับเข้า" style="max-height:170px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก ในภาพจับคู่ Eva Kit หน้าตาฟอร์มเหมือนกัน เลข ① ถึง ④ ตรงกับข้อทางซ้าย รหัส IP และ PIN ถูกปิดไว้</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก ในภาพจับคู่ Eva Kit จึงเลือกบทบาทเซนเซอร์ ส่วน reTerminal ต้องเลือก <b>ผู้ควบคุม</b> ตามข้อ 2 หน้าตาฟอร์มเหมือนกัน เลข ① ถึง ④ ตรงกับข้อทางซ้าย รหัส IP และ PIN ถูกปิดไว้</div>
 </div>
 </div>
 
@@ -784,9 +784,9 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="tip">ช่อง <b>ที่มา</b> บอกว่าค่ามาจากไหน: <b>บอร์ด</b> มาจากบอร์ดหรือโปรแกรมที่จับคู่ <b>Scene</b> กับป้าย <b>จำลอง</b> คือ Scene สร้างเอง ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
 
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าบอร์ดและจอใช้ broker ของ Scene ที่จับคู่<br><b>ทำ:</b> Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน โบรกเกอร์ห้องเรียนทำหน้าที่เดียวกับการ์ด <b>ห้องร่วม</b> ในกิจกรรม 4 คือเป็นจุดกลางที่ทุกเครื่องมาพบกัน<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของงานผ่าน broker ของ Scene ที่จับคู่</div>
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าบอร์ดและจอใช้ broker ของ Scene ที่จับคู่<br><b>ทำ:</b> Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียนทำหน้าที่เดียวกับการ์ด <b>ห้องร่วม</b> ในกิจกรรม 4 คือเป็นจุดกลางที่ทุกเครื่องมาพบกัน<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของงานผ่าน broker ของ Scene ที่จับคู่</div>
 
-<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไปและต่อได้เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) reTerminal ใช้ทางสำรอง <code>1884</code> <code>mosquitto</code> และ Python (paho 2) ใช้ได้ทั้งสองพอร์ต หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+<div class="tip">วันนี้และคาบ 11 ใช้ broker ของ Scene ค่าด้านล่างใช้เมื่อโค้ชบอกให้ใช้โบรกเกอร์ห้องเรียน ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไปและต่อได้เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) reTerminal ใช้ทางสำรอง <code>1884</code> <code>mosquitto</code> และ Python (paho 2) ใช้ได้ทั้งสองพอร์ต หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
 ---
 
@@ -907,7 +907,7 @@ s09 | กิจกรรม _/5 | มั่นใจ _/5 | สาย ____ ระ
 
 <div class="anim-in">
 <p>Scene เป็นหน้างานจำลองที่กดให้เสียได้</p>
-<p>การ์ดแสดงค่าที่ Scene จำลอง ค่าที่บอร์ดเห็นจริงดูจาก<b>ข้อความ MQTT</b> และช่องที่มา</p>
+<p>การ์ดที่ยังไม่ผูกบอร์ดแสดงค่าที่ Scene จำลอง ค่าที่บอร์ดเห็นจริงดูจาก<b>ข้อความ MQTT</b> และช่องที่มา</p>
 <p>ภารกิจคือเกณฑ์ผ่านที่เขียนไว้ล่วงหน้า</p>
 <p>สามโหมดต่างกันที่ค่า <code>BROKER</code>: <code>127.0.0.1</code> IP ของโน้ตบุ๊กใน Wi-Fi หรือโบรกเกอร์กลาง</p>
 <p>จอที่ลูกค้าจ่ายเงินให้: ปกติสีเทา เตือนด้วยรูปทรงคู่สี และแบ่งระดับ</p>
