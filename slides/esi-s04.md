@@ -271,15 +271,16 @@ Embedded Systems Integration · คาบ 4 / 15
 # ปูพื้นก่อนลงมือ: สี่ภาพของการตัดสิน
 
 <div class="anim-in">
-<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.78em;line-height:1.3;color:#fff">
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.66em;line-height:1.25;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
+<tr><td><b>ต่อจากคาบ 3</b></td><td>ทวนว่าคาบ 3 Eva Kit ตัดสินจากเซนเซอร์ด้วยเกณฑ์เดียวและสองเกณฑ์ (hysteresis) ถามห้องว่า "ถ้าค่าแกว่งรอบเส้น เกณฑ์เดียวพังอย่างไร"</td><td>เปิด <code>aiot-s12-01-state-machine</code> จากกิจกรรม 4 ของคาบ 3 หา <code>level_of</code> แล้วตอบว่าโค้ดเช็กสถานะไล่จากข้อไหนก่อน</td><td>วันนี้เพิ่มขั้นถัดไปของบันได: ต้องค้างหลายรอบ เทียบเส้นฐาน และให้โมเดลในบอร์ดตอบว่า "ไม่แน่ใจ" ได้</td></tr>
 <tr><td><b>1 บันไดตัดสิน 6 ขั้น</b></td><td>ชี้บันได 6 ขั้น ถามห้องว่า "งานเราควรเริ่มที่ขั้นไหน"</td><td>เปิด <code>aiot-s12-02-confirm-n</code> ดูป้าย "เชื่อทันที" กับ "ยืนยัน 3 รอบ" ตอนค่ากระโดดวูบเดียว</td><td>เลือกขั้นต่ำสุดที่แก้ปัญหาได้ และรู้ว่ายืนยันซ้ำกันเตือนผิดแลกกับตอบช้าลง</td></tr>
 <tr><td><b>2 กรองก่อนตัดสิน</b></td><td>ชี้สัญญาณรบกวน 3 รูป ถามห้องว่า "ตัดสินจากค่าดิบ คือตัดสินจากอะไร"</td><td>เปิด <code>aiot-s07-01-imu-vibration-monitor</code> รอเส้นฐาน แล้วกด Shake ดูตัวเลข "กี่เท่าของเส้นฐาน"</td><td>วัดการสั่นเป็น "กี่เท่าของปกติ" เทียบข้ามเครื่องได้ ไม่ต้องจำค่าดิบ</td></tr>
 <tr><td><b>3 สามระดับ + ช่องว่าง</b></td><td>ชี้ช่องกลางในภาพ ถามห้องว่า "ถ้าไม่แน่ใจ ควรสั่งอะไร"</td><td>เปิด <code>hmi-ai-baby-cry-watch</code> หา <code>ALERT_MS</code> กับ <code>END_MS</code> ตอบว่าร้อง 10 วินาทีแล้วเงียบ จอควรทำอะไร</td><td>ออกแบบให้ยังไม่เตือนจนกว่าจะแน่ใจพอ ไม่ปลุกคนโดยไม่จำเป็น</td></tr>
 <tr><td><b>4 ประตูความมั่นใจ</b></td><td>เปิด <code>hmi-ai-cough-monitor</code> บนบอร์ดจริง (ไม่พร้อมใช้ Emulator) ชี้ <code>K, N</code> กับ <code>DEF_TH</code></td><td>เปิดตัวเดียวกันบน Emulator หาบรรทัด 69 กับ 72 แล้วจับคู่สามสถานะบนจอกับ ไม่ใช่ · ไม่แน่ใจ · ใช่</td><td>อ่านผล AI เป็น ใช่ / ไม่แน่ใจ / ไม่ใช่ และไม่เชื่อคะแนนสูงครั้งเดียว</td></tr>
 </tbody></table>
-<p style="font-size:.8em;margin-top:.5em">รวมราว 16 นาที · วิดีโอ 2 เรื่อง ดูเป็นการบ้าน</p>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 20 นาที · วิดีโอ 2 เรื่อง ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -716,6 +717,8 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div class="credit">ภาพจาก GitHub และ BENTO IDE ใน Chrome · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
+<div class="tip"><b>ข้ามได้</b> ถ้าไฟล์ <code>s04_confidence_gate.py</code> อยู่ใน BENTO IDE แล้ว ข้ามไปขั้นถัดไป (คาบ 3 เราคัดลอกไฟล์จาก GitHub แบบนี้มาแล้ว)</div>
+
 <ol class="steps">
 <li><span>เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-eva-edge-ai/examples/s04_confidence_gate.py" target="_blank"><code>s04_confidence_gate.py</code></a> บน GitHub<br>กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b> มุมขวาบนของกรอบโค้ด</span></li>
 <li><span>ใน BENTO IDE กดแท็บ <b>Python</b> (ป้าย MICROPYTHON ขึ้น Editable)</span></li>
