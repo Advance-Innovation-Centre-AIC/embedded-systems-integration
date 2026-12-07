@@ -810,8 +810,8 @@ def level_of(value):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s02-copy-raw.webp" alt="บน หน้าไฟล์ s03_field_watch.py บน GitHub ไอคอน Copy raw file ข้างปุ่ม Raw ล่าง BENTO IDE แท็บ Python และบรรทัด 1 หลังวาง" style="max-height:420px"></div>
-<div class="credit">ภาพจาก GitHub และ BENTO IDE ใน Chrome เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/course/s02-copy-raw.webp" alt="ตัวอย่างจากคาบก่อน: บน หน้าไฟล์บน GitHub ไอคอน Copy raw file ข้างปุ่ม Raw ล่าง BENTO IDE แท็บ Python และบรรทัด 1 หลังวาง ชื่อไฟล์ในภาพต่างจากของวันนี้" style="max-height:420px"></div>
+<div class="credit">ภาพจาก GitHub และ BENTO IDE ใน Chrome ภาพนี้ถ่ายจากคาบก่อน ชื่อไฟล์ในภาพต่างจากของวันนี้ เลข 1 ถึง 3 ในภาพคือลำดับย่อยของภาพ (Copy raw, แท็บ Python, บรรทัด 1 หลังวาง)</div>
 </div>
 <div>
 <ol class="steps">

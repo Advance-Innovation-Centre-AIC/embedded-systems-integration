@@ -623,7 +623,7 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s03-copy-raw.webp" alt="บน หน้าไฟล์ s04_confidence_gate.py บน GitHub ไอคอน Copy raw file ข้างปุ่ม Raw ล่าง BENTO IDE แท็บ Python และบรรทัด 1 หลังวาง" style="max-height:190px"></div>
+<div class="shot"><img src="img/course/s03-copy-raw.webp" alt="ตัวอย่างจากคาบก่อน: บน หน้าไฟล์บน GitHub ไอคอน Copy raw file ข้างปุ่ม Raw ล่าง BENTO IDE แท็บ Python และบรรทัด 1 หลังวาง ชื่อไฟล์ในภาพต่างจากของวันนี้" style="max-height:190px"></div>
 <div class="shot"><img src="img/course/s03-gate.webp" alt="จอ s04_confidence_gate.py ใน BENTO Emulator: ชื่อโมเดล Cough Detection ช่อง AI ตอบว่า ตัวนับ ใช่ ไม่แน่ใจ ไม่ใช่ และบรรทัด K=3 N=5" style="max-height:150px"></div>
 <div class="credit">ภาพบนจาก GitHub และ BENTO IDE ใน Chrome เลข 1 2 3 ในภาพคือลำดับย่อยของขั้น 1 (ภาพถ่ายตอนไฟล์ยังชื่อ s03 เนื้อหาเดียวกัน) ภาพล่างจาก BENTO Emulator ผล AI เป็นผลจำลอง</div>
 </div>

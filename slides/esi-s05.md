@@ -408,7 +408,7 @@ Embedded Systems Integration · คาบ 5 / 15
 </div>
 <div>
 <div class="shot"><img src="img/steps/s09/s09-modes-3-room.webp" alt="หน้าต่างตัวช่วยตั้งค่าของ BENTO Scene คำถาม จะใช้แบบไหน การ์ดห้องร่วมถูกเลือก เลข 1" style="max-height:280px"></div>
-<div class="credit">ภาพจาก BENTO Scene · ตัวช่วยตั้งค่า การ์ด ③ ห้องร่วม</div>
+<div class="credit">ภาพจาก BENTO Scene · ตัวช่วยตั้งค่า การ์ด ③ ห้องร่วม (เลข 1 ในภาพคือขั้นที่ 1 ของหน้านั้น ไม่ใช่เลขการ์ด)</div>
 </div>
 </div>
 
@@ -422,7 +422,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <div class="cols">
 <div>
-<p style="font-size:.8em"><b>ก่อนเริ่ม</b> ชื่อผู้ใช้จากหน้า <code>/me</code> และรหัสผ่านบนบัตร (ลืมรหัส: กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่หน้า <code>/me</code> รหัสใหม่แสดงครั้งเดียว รหัสเก่าใช้ไม่ได้ทันที)</p>
+<p style="font-size:.74em"><b>ก่อนเริ่ม</b> ชื่อผู้ใช้จากหน้า <code>/me</code> และรหัสผ่านบนบัตร (ลืมรหัส: กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่หน้า <code>/me</code> รหัสใหม่แสดงครั้งเดียว รหัสเก่าใช้ไม่ได้ทันที)</p>
 <ol class="steps" style="font-size:.8em">
 <li>เปิด MQTT Explorer บนโน้ตบุ๊ก ตั้ง Host <code>broker.bentoedge.com</code> พอร์ต <code>8886</code> เปิด Encryption (tls) และตรวจใบรับรอง</li>
 <li>ชื่อผู้ใช้ <code>&lt;ชื่อผู้ใช้&gt;</code> รหัสผ่าน <code>&lt;รหัสผ่านของฉัน&gt;</code> แล้วกด Connect</li>
@@ -430,6 +430,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <li>ส่งข้อความไป <code>bento/&lt;ชื่อผู้ใช้&gt;/test</code> แล้วไป <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/x</code></li>
 <li>ส่งไป <code>class/&lt;รหัสรุ่น&gt;/x</code> (ไม่มีชื่อผู้ใช้ของเรา)</li>
 </ol>
+<div class="credit" style="margin:.6em 0 0;font-size:.62em;line-height:1.3;text-align:left">หน้านี้ยังไม่มีภาพ: โค้ชเปิด MQTT Explorer ให้ดูบนจอในห้อง (ไม่แสดงรหัสผ่านบนจอ) ผู้เรียนจะเห็นหน้าจอจริงของตัวเองตอนทำขั้น 1–2</div>
 </div>
 <div>
 <div class="see" style="font-size:.78em;background:#e8f5e9;border-left:6px solid #2e7d32;border-radius:8px;padding:.25em .7em"><b>ควรเห็น</b> สองข้อความแรกขึ้นในตัวรับ ข้อความที่ส่งไป <code>class/&lt;รหัสรุ่น&gt;/x</code> ไม่ขึ้นเลย และไม่มีข้อผิดพลาด เพราะ ACL ทิ้งเงียบ<br><b>ผ่านเมื่อ</b> เห็นข้อความของตัวเองใน <code>bento/&lt;ชื่อผู้ใช้&gt;/test</code> และ <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/x</code> แต่ไม่เห็น <code>class/&lt;รหัสรุ่น&gt;/x</code> และอธิบายได้ว่าเพราะอะไร</div>
@@ -805,7 +806,7 @@ for i in range(1, N + 1):
 <div class="play" style="grid-template-columns:1.4fr 1fr">
 <div>
 <div class="shot"><img src="img/steps/s05/s05-step2-tls.webp" alt="ตั้งเปิด TLS ฝั่งโบรกเกอร์ใน BENTO Scene 0.7.3 เลข ① ถึง ⑤ คือ ปุ่มตั้งค่า เมนูการเชื่อมต่อและความปลอดภัย ตัวเลือก TLS ฝั่งโบรกเกอร์ ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่ และตารางสถานะ TLS" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 หลังกดบันทึก · เลข ① ถึง ⑤ ตรงกับขั้น 1 ถึง 5 ทางขวา · พอร์ตในภาพเป็นของเครื่องที่ถ่าย ของคุณอาจต่างไป ใช้ตัวเลขที่ Scene ของคุณแสดง · หน้านี้ยาว ต้องเลื่อนลงจนเจอหัวข้อ <b>โหมด TLS ของโบรกเกอร์</b></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 หลังกดบันทึก · เลข ① ถึง ⑤ ตรงกับขั้น 1 ถึง 5 ทางขวา (เลข ⑤ ชี้ตารางสถานะ TLS ให้อ่านแถว ตอนนี้ ไม่ใช่แถวพอร์ต) · พอร์ตในภาพเป็นของเครื่องที่ถ่าย ของคุณอาจต่างไป ใช้ตัวเลขที่ Scene ของคุณแสดง · หน้านี้ยาว ต้องเลื่อนลงจนเจอหัวข้อ <b>โหมด TLS ของโบรกเกอร์</b></div>
 <div class="tip">ต้องใช้ Eva Kit 1.13.2 ขึ้นไปเมื่อจับคู่ตอนโหมด TLS ของโบรกเกอร์เปิด (คนละเรื่องกับ 1.13.4 ที่ใช้ต่อโบรกเกอร์ห้องเรียน) (Scene 0.6.7 ไม่รับรุ่นเก่ากว่า) · บอร์ดที่เคยจับคู่ตอน Scene เปิดโหมด TLS ด้วยเฟิร์มแวร์รุ่นเก่า ถอนสิทธิ์แล้วจับคู่ใหม่ · ขั้นจับคู่เองยังไม่เข้ารหัส จับคู่บนเครือข่ายของห้องที่ไว้ใจได้</div>
 </div>
 <div>
@@ -878,8 +879,8 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s04-copy-raw.webp" alt="บน หน้าไฟล์ s05_scene_tls_publish.py บน GitHub ไอคอน Copy raw file ข้างปุ่ม Raw ล่าง BENTO IDE แท็บ Python และบรรทัด 1 หลังวาง" style="max-height:420px"></div>
-<div class="credit">ภาพจาก GitHub และ BENTO IDE ใน Chrome · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/course/s04-copy-raw.webp" alt="ตัวอย่างจากคาบก่อน: บน หน้าไฟล์บน GitHub ไอคอน Copy raw file ข้างปุ่ม Raw ล่าง BENTO IDE แท็บ Python และบรรทัด 1 หลังวาง ชื่อไฟล์ในภาพต่างจากของวันนี้" style="max-height:420px"></div>
+<div class="credit">ภาพจาก GitHub และ BENTO IDE ใน Chrome · ภาพนี้ถ่ายจากคาบก่อน ชื่อไฟล์ในภาพต่างจากของวันนี้ เลข 1 ถึง 3 ในภาพคือลำดับย่อยของภาพ (Copy raw, แท็บ Python, บรรทัด 1 หลังวาง)</div>
 </div>
 <div>
 <ol class="steps">
