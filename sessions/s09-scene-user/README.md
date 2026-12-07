@@ -137,7 +137,7 @@
 - **เป้า:** ส่งตัวอย่างลง reTerminal ของเราได้ และ TERMINAL ของ IDE ต่อบอร์ดอยู่
 - **ทำ:**
   1) ที่หน้า **Welcome** ของ BENTO IDE กดการ์ด **BENTO RPi (reTerminal)**
-  2) กด **Examples** ค้น `hmi-industry-scene-basic` (หรือตัวอย่างของสายตัวเอง) กด **Open in Editor**
+  2) กด **Examples** ค้น `hmi-industry-scene-basic` (หรือตัวอย่างของสายตัวเอง) กด **Open in Python**
   3) กด **Program to Device** การ์ด **Program your BENTO RPi** ขึ้นพร้อม PIN 6 หลัก (หมดอายุใน 2 นาที)
   4) ที่ reTerminal เปิด **Settings › BENTO IDE** พิมพ์ PIN 6 หลักจาก IDE
   5) reTerminal ถาม **Enter your BENTO PIN** พิมพ์ PIN ของเจ้าของบอร์ด (โค้ชบอก ไม่จดลงไฟล์หรือใบงาน) แล้วแตะ **OK**
@@ -192,7 +192,7 @@
 ### งานรวม (ระดับ 5): รันจอหน้างานให้ขึ้น LIVE
 - **เป้า:** ตัวอย่าง `hmi-<ชุด>-scene-basic` ของสายตัวเองรันบน reTerminal ด้วยค่าจริงจาก Scene และส่งสถานะกลับให้ Scene ได้
 - **ทำ:**
-  0) ใน IDE กด **Examples** พิมพ์ id จากช่อง "บน reTerminal" ของตาราง 4.0 ในช่องค้นหา แล้วกด **Open in Editor** ถ้ายังไม่ได้ส่งตัวอย่างลงบอร์ด กด **Program to Device** ตามหัวข้อ "ต่อ reTerminal กับ BENTO IDE ด้วย PIN" จอบอร์ดจะขึ้นป้ายมุมล่างซ้าย **SIM Set SCENE_IP first** ก่อนใส่ที่อยู่ Scene (ภาพด้านล่าง)
+  0) ใน IDE กด **Examples** พิมพ์ id จากช่อง "บน reTerminal" ของตาราง 4.0 ในช่องค้นหา แล้วกด **Open in Python** ถ้ายังไม่ได้ส่งตัวอย่างลงบอร์ด กด **Program to Device** ตามหัวข้อ "ต่อ reTerminal กับ BENTO IDE ด้วย PIN" จอบอร์ดจะขึ้นป้ายมุมล่างซ้าย **SIM Set SCENE_IP first** ก่อนใส่ที่อยู่ Scene (ภาพด้านล่าง)
 
      <img src="../../slides/img/course/rt_board_hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic สายบรรจุขวด PET บน reTerminal ป้ายล่างซ้าย SIM Set SCENE_IP first" width="380"> <img src="../../slides/img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ hmi-elder-care-scene-basic บ้านพักผู้สูงอายุ บน reTerminal ป้ายล่างซ้าย SIM Set SCENE_IP first" width="380">
 
