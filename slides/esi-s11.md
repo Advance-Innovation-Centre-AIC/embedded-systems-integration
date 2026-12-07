@@ -276,7 +276,7 @@ Embedded Systems Integration · คาบ 11 / 15
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.68em;line-height:1.3;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>1 กติกาชื่อ topic</b></td><td>ชี้แผนผัง topic ของถังน้ำเล็ก ถามห้องว่า <code>tiny/Tank</code> กับ <code>tiny/tank</code> ต่างกันไหม</td><td>เปิดแผงช่าง กดปุ่มสองขีดให้รายการนิ่ง อ่านคอลัมน์หัวข้อ แล้วหาแถว <code>tiny/device/vb1/ai</code></td><td>ตั้งชื่อ topic ตรงกติกาได้ ไม่เสียเวลาหาว่าทำไมต่อได้แต่ไม่ได้ข้อความ</td></tr>
+<tr><td><b>1 ต่อจากคาบ 10 กติกาชื่อ topic</b></td><td>ทวนว่าคาบ 10 ภารกิจตรวจชื่อคำเตือนใน <code>gateway/status</code> ชี้แผนผัง topic ของถังน้ำเล็ก ถามห้องว่า <code>tiny/Tank</code> กับ <code>tiny/tank</code> ต่างกันไหม</td><td>เปิด Scene ที่ใช้ในคาบ 10 เลือก <b>ถังน้ำเล็ก</b> เปิดแผงช่าง กดปุ่มสองขีดให้รายการนิ่ง อ่านคอลัมน์หัวข้อ หาแถว <code>tiny/device/vb1/ai</code> แล้วเทียบกับ topic ใน IoT App คาบ 8</td><td>วันนี้มี Eva Kit เข้ามาในหน้างานเดียวกับ reTerminal ตั้งชื่อ topic ตรงกติกาได้ ไม่เสียเวลาหาว่าทำไมต่อได้แต่ไม่ได้ข้อความ</td></tr>
 <tr><td><b>2 client id ห้ามซ้ำ</b></td><td>ชี้บรรทัด <code>CLIENT</code> ใน <code>s11_eva_field_node.py</code> ถามห้องว่าสองบอร์ดใช้ id เดียวกันจะเกิดอะไร</td><td>เปิด <code>aiot-s10-07-disconnect-frees-id</code> รันใน Emulator อ่านห้าบรรทัดบนจอ ดูว่าชื่อว่างเมื่อไร</td><td>ตั้ง client id ไม่ให้ซ้ำ และบอกลาก่อนออก จึงต่อกลับด้วยชื่อเดิมได้ ไม่ผลัดกันหลุด</td></tr>
 <tr><td><b>3 สิทธิ์ตอนจับคู่</b></td><td>ชี้ฟอร์ม <b>จับคู่บอร์ด</b> ถามห้องว่า reTerminal กับ Eva Kit ส่งได้ที่หัวข้อไหนบ้าง</td><td>ดูภาพฟอร์ม แล้วตอบว่าผู้ควบคุมต้องติ๊กหัวข้อไหน และ Eva Kit ส่งใน <code>dev/eva-07/</code> ต้องติ๊กไหม</td><td>ตั้งสิทธิ์ตอนจับคู่ให้พอดี ไม่ถูก Scene ตัดการเชื่อมต่อทันที</td></tr>
 <tr><td><b>4 Modbus + subscribe</b></td><td>รัน <code>s11_eva_field_node.py</code> บน Eva Kit คู่ reTerminal หมุนลูกบิดให้เตือน กด F1 รับทราบ ชี้ข้อความวิ่งในแผงข้อความ</td><td>อ่านโค้ด subscribe แล้วตอบว่าทำไมใช้หัวข้อเต็ม ไม่ใช้ wildcard และทำไม Eva Kit อ่าน PLC ไม่ได้</td><td>เขียนโค้ดรับคำสั่งโดยไม่หลงฟังข้อความที่ตัวเองส่ง และรู้ว่า PLC ให้ reTerminal เป็นคนอ่าน</td></tr>
@@ -286,7 +286,7 @@ Embedded Systems Integration · คาบ 11 / 15
 
 ---
 
-## กติกาชื่อ topic (ข้อ 1–3)
+## กติกาชื่อ topic (ข้อ 1–3) ต่อจากคาบ 1 และ 5
 
 <div class="cols">
 <div class="c40">
@@ -301,34 +301,14 @@ Embedded Systems Integration · คาบ 11 / 15
 | 2 | `<PREFIX>sys/` สงวนให้ Scene | `elder/dev/eva-07/ack` | `elder/sys/eva-07/ack` |
 | 3 | พิมพ์เล็ก ตัวเลข `_` · topic ≤ 127 B · ข้อความถึงบอร์ด ≤ 255 B | `do_mgl` | `DO mg/L` |
 
-<div class="warn"><code>tiny/Tank</code> กับ <code>tiny/tank</code> คือคนละ topic ต่อได้ปกติ แต่<b>ไม่ได้ข้อความเลย</b> · ตอน publish ใช้ wildcard ไม่ได้</div>
+<div class="warn"><code>tiny/Tank</code> กับ <code>tiny/tank</code> คือคนละ topic (คาบ 1) ต่อได้ปกติ แต่<b>ไม่ได้ข้อความเลย</b> · ตอน publish ใช้ wildcard ไม่ได้ (คาบ 5)</div>
+
+<div class="tip">ผล AI อยู่ที่ <code>device/</code> ซึ่ง Scene ฟังที่นั่นที่เดียว ส่วนค่าอื่นของบอร์ดในสัญญา v0 อยู่ใน <code>dev/&lt;ชื่อบอร์ด&gt;/</code> · ลองหาแถว <code>tiny/device/vb1/ai</code> ในแผงข้อความ</div>
 
 </div>
 </div>
 
 <div class="credit">คู่มือฯ ส่วนที่ 1 กติกาของชื่อ topic · ส่วนที่ 2 "ติดตั้งและเปิดครั้งแรก"</div>
-
----
-
-## ลองเล่น: อ่านรูปชื่อ topic จากแผงข้อความจริง
-
-<div class="play">
-<div>
-<div style="overflow:hidden;width:589px;height:308px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_running.webp" alt="แผงข้อความ MQTT แถว tiny/tank tiny/pump/state และ tiny/device/vb1/ai" style="display:block;max-width:none;width:1080px;margin:-574px 0 0 -13px;filter:none"></div>
-<div class="credit">ภาพจาก BENTO Scene (ขยายจากแผงข้อความ MQTT ของถังน้ำเล็ก)</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>ใน Scene กด <b>เปลี่ยนระบบ</b> แล้วเลือก <b>ถังน้ำเล็ก</b></span></li>
-<li><span>ดูแผง <b>ต่อบอร์ด</b> ทางซ้าย อ่านบรรทัด <code>PREFIX</code> (คำนำหน้าหัวข้อ)</span></li>
-<li><span>กด <b>แผงช่าง</b> (รูปประแจ) ที่แถบบน แผงข้อความ MQTT ขึ้นล่างซ้าย (ปิดอยู่ตอนเปิดครั้งแรก)</span></li>
-<li><span>ที่หัวแผงข้อความ กด<b>ปุ่มสองขีด</b> ให้รายการหยุดนิ่ง แล้วไล่อ่านคอลัมน์หัวข้อ</span></li>
-<li><span>หาแถว <code>tiny/device/vb1/ai/…</code> (ผล AI ของบอร์ด)</span></li>
-<li><span>เทียบกับ topic ใน IoT App คาบ 8 ของเรา</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ทุกแถวขึ้นต้นด้วยคำนำหน้าเดียวกัน · ผล AI อยู่ที่ <code>device/</code> ซึ่ง Scene ฟังที่นั่นที่เดียว ส่วนค่าอื่นของบอร์ดในสัญญา v0 อยู่ในพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code></div>
-</div>
-</div>
 
 ---
 
@@ -395,6 +375,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 </div>
 <div>
 <div class="anim-in">
+<p>คาบ 9 จับคู่ reTerminal เป็นผู้ควบคุมมาแล้ว วันนี้เพิ่ม Eva Kit เป็นเซนเซอร์ในระบบเดียวกัน</p>
 <p><span class="dev ret">reTerminal</span> <b>ผู้ควบคุม</b> ติ๊ก <code>&lt;PREFIX&gt;gateway/status</code> + คำสั่งของชุด · สั่ง Eva ที่ <code>dev/ret-07/out/cmd</code></p>
 <p><span class="dev eva">Eva Kit</span> <b>เซนเซอร์</b> ไม่ต้องติ๊ก · ส่งใน <code>dev/eva-07/</code></p>
 <p>ส่งหรือฟังนอกสิทธิ์ Scene <b>ตัดการเชื่อมต่อ</b> ทันที · ฟังพื้นที่ของบอร์ดอื่นไม่ได้ จึงมี <span class="dev app">App</span> ส่งต่อ</p>
@@ -780,7 +761,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 </div>
 <div>
 <ol class="steps">
-<li><span>ถ้ายังไม่เคยจับคู่ BENTO IDE กับ reTerminal ในคาบนี้ ทำตามหน้า <b>ลงตัวอย่างบน reTerminal (1/2)</b> ของคาบ 10 ก่อน (PIN จากการ์ดใน IDE ใส่ที่ <b>Settings</b> › <b>BENTO IDE</b> · PIN ของเจ้าของบอร์ดโค้ชบอก · ตอบ <b>Yes</b> ที่ <b>Is this your board?</b>)</span></li>
+<li><span>ถ้ายังไม่เคยจับคู่ BENTO IDE กับ reTerminal ในคาบนี้ ทำตามหน้า <b>ทวนจากคาบ 6 และ 9: ลงตัวอย่างบน reTerminal</b> ของคาบ 10 ก่อน (PIN จากการ์ดใน IDE ใส่ที่ <b>Settings</b> › <b>BENTO IDE</b> · PIN ของเจ้าของบอร์ดโค้ชบอก · ตอบ <b>Yes</b> ที่ <b>Is this your board?</b>)</span></li>
 <li><span>ใน BENTO IDE เลือกการ์ด <b>BENTO RPi (reTerminal)</b> กด <b>Examples</b> ค้น <code>hmi-elder-care-scene-basic</code> กด <b>Open in Python</b></span></li>
 <li><span>กด <b>Program to Device</b> แล้วดูแผง <b>TERMINAL</b> กับจอ reTerminal</span></li>
 </ol>
