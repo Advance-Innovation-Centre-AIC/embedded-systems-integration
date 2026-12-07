@@ -373,13 +373,13 @@ p = <span class="hljs-built_in">int</span>(sc[e] * <span class="hljs-number">100
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ถ้าบอร์ดวาดกราฟรอบละ 500 ms แทน 80 ms คลื่นจะยังดูทันเสียงไหม</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex14-audio-waveform" target="_blank"><code>aiot-lvgl-sec3-ex14-audio-waveform</code></a> กด <b>Run on Emulator</b></span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex14-audio-waveform" target="_blank"><code>aiot-lvgl-sec3-ex14-audio-waveform</code></a> เลือกบอร์ด <b>Eva Kit</b> แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>ในแผง <b>HW</b> เลื่อนลูกบิดให้เกิน 50 % ดูคลื่นกับแถบ Level แล้วกด <b>Pause</b> บนจอ</span></li>
 <li><span>อ่าน บรรทัด 108 <code>ch.prop(ui.PROP_CHART_POINTS, N)</code> กับบรรทัด 86 <code>ch.set_next(0, MID + d)</code></span></li>
 <li><span>แก้ บรรทัด 52 <code>LOOP_MS = 80</code> เป็น 500 กด <b>Run on Emulator</b> ใหม่ เทียบกับเดิม</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> กราฟเก็บ 128 จุดล่าสุด จุดใหม่ดันจุดเก่าออก (ring buffer) รอบ 500 ms คลื่นกระตุกตามเสียงไม่ทัน รอบ 80 ms ลื่นกว่า</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> เส้นแบนนิ่ง แปลว่ายังไม่มีเสียงเข้า เลื่อนลูกบิดให้เกินครึ่ง ตัวอย่างหยุดเองเมื่อครบ 2 นาที (<code>RUN_MS</code>) กด Run ใหม่</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น <code>ImportError dsp</code> แปลว่าเลือกบอร์ด reTerminal ให้สลับเป็น Eva Kit เส้นแบนนิ่ง แปลว่ายังไม่มีเสียงเข้า เลื่อนลูกบิดให้เกินครึ่ง ตัวอย่างหยุดเองเมื่อครบ 2 นาที (<code>RUN_MS</code>) กด Run ใหม่</div>
 </div>
 </div>
 <div class="tip"><b>ถ้ามีบอร์ด</b> กด <b>Program to Device</b> แล้วพูดหรือตบมือใกล้บอร์ด ห้องเงียบเส้นเกือบนิ่ง เสียงพูดคลื่นเต็มกรอบ</div>
