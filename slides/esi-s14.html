@@ -57,7 +57,7 @@
 </tr>
 <tr>
 <td><img src="img/course/myscene-s14-failsafe.webp" alt="แผง OUTLINE คลิก on_fail_safe_soil และการ์ดภารกิจของ Scene 0.6.9" style="height:40px;filter:none" /></td>
-<td><strong>ทำภารกิจที่เริ่มด้วยของพัง</strong> · <code>fail_safe_soil</code> <code>plc_offline</code> <code>meter_comm</code> <code>oee_unknown</code></td>
+<td><strong>ทำภารกิจที่เริ่มด้วยของพัง</strong> · <code>fail_safe_soil</code> <code>plc_offline</code> <code>meter_comm</code> <code>oee_unknown</code> (แต่ละข้อ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตามตัวอย่างในตารางกลุ่ม)</td>
 <td>ของเงียบหรือพังต้องเตือนหรือหยุดงาน ไม่ใช่โชว์ 0 หรือปกติ</td>
 </tr>
 </tbody>
@@ -327,7 +327,7 @@
 <div class="see"><b>ควรเห็น</b> บนจอ Emulator มีบรรทัด "ชื่อ … ว่างทันทีหลังบอกลา" และ "publish ตอนไม่ได้ต่อ = OSError ไม่ใช่ False" (ตามภาพ)<br /><b>ผ่านเมื่อ</b> ตารางชื่อไม่ซ้ำกัน · โค้ดไม่มีรหัสผ่าน · บอกเพื่อนได้ว่าทำไมต้องเรียก <code>mqtt.disconnect()</code></div>
 </div>
 </div>
-<div class="tip"><b>ไม่มีบอร์ด</b> ข้ามข้อ 4 แล้วอ่านโค้ดของตัวอย่าง บรรทัด 23 (<code>CLIENT_ID</code> ตัวเดียวทั้งสองรอบ) กับบรรทัด 124 (ต่อกลับด้วยชื่อเดิม) · ภารกิจ <code>meter_comm</code> (มิเตอร์ ID ซ้ำ) ทำในหน้า "ทำภารกิจที่เริ่มด้วยของพัง"</div>
+<div class="tip"><b>ไม่มีบอร์ด</b> ข้ามข้อ 4 แล้วอ่านโค้ดของตัวอย่าง บรรทัด 23 (<code>CLIENT_ID</code> ตัวเดียวทั้งสองรอบ) กับบรรทัด 124 (ต่อกลับด้วยชื่อเดิม) · ภารกิจ <code>meter_comm</code> (มิเตอร์ ID ซ้ำ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-building-scene-basic</code>) ทำในหน้า "ทำภารกิจที่เริ่มด้วยของพัง"</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s14)" data-theme="default" lang="C" data-marpit-pagination="18" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s14);--theme:default;" data-marpit-pagination-total="36" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s14">หน้าหลักคอร์ส</a></header>
@@ -544,12 +544,12 @@
 </tr>
 <tr>
 <td>สายบรรจุขวด</td>
-<td><code>hmi-industry-scene-basic</code></td>
-<td><code>oee_unknown</code> (630)</td>
+<td><code>hmi-industry-scene-basic</code> · <code>hmi-industry-scene-mid</code></td>
+<td><code>oee_unknown</code> (630 · mid 844)</td>
 </tr>
 </tbody>
 </table>
-<div class="tip">ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> · fail_safe_soil plc_offline meter_comm ผ่านเมื่อรันตัวอย่างเดิมใน Emulator · oee_unknown โค้ชพาอ่านโค้ด</div>
+<div class="tip">ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> · ทั้งสี่ภารกิจ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (oee_unknown เป็นของตัว mid ซึ่งอ่านและรันใน Emulator เท่านั้น)</div>
 </div><div class="c40">
 <div class="shot"><img src="img/course/myscene-s14-failsafe.webp" alt="เลข 1 แผง OUTLINE คลิก on_fail_safe_soil เลข 2 โค้ดของ on_fail_safe_soil คืนค่า soil_stale เลข 3 การ์ดภารกิจเซนเซอร์ดินไม่ส่งข้อมูลของ Scene 0.6.9" style="max-height:330px" /></div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 (รุ่นเก่า เลขบรรทัดในภาพไม่ตรงปัจจุบัน) ① OUTLINE ② <code>soil_stale()</code> ③ ผลของรุ่นนี้ โค้ชเฉลยบนจอ</div>

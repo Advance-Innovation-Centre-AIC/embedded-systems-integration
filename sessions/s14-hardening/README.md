@@ -64,15 +64,15 @@
 | กิจกรรม | ตัวอย่างหรือภารกิจ | ใช้จริงที่ไหน |
 |---|---|---|
 | โค้ชสาธิต ถอดเราเตอร์แล้วดูว่าอะไรรอด | [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) · [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline) | สถานีวัดที่เน็ตหลุดกลางคืน ต้องต่อกลับเองก่อนเช้า ไม่ต้องมีคนไปกดรีเซ็ต |
-| 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร | [`aiot-s10-07-disconnect-frees-id`](https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id) · ภารกิจ `meter_comm` ใน [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | มิเตอร์ไฟสองตัวใช้เลขที่อยู่เดียวกันบนสาย RS-485 ได้ค่าที่ผิดแต่ดูเหมือนถูก |
+| 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร | [`aiot-s10-07-disconnect-frees-id`](https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id) · ภารกิจ `meter_comm` ใน [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) (ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10) | มิเตอร์ไฟสองตัวใช้เลขที่อยู่เดียวกันบนสาย RS-485 ได้ค่าที่ผิดแต่ดูเหมือนถูก |
 | 2 ทำให้ Eva Kit ต่อใหม่เองแบบถอยห่าง | [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) | อุปกรณ์ที่กลับมาหลังเน็ตหลุดต้องรอแล้วค่อยต่อ ไม่รัวใส่ broker |
 | 3 ส่ง heartbeat และทำให้จอรอดเน็ตหลุด | [`aiot-s12-04-heartbeat-and-alert`](https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert) · [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline) | หน้างานต้องรู้ว่าตัวเลขบนจอสดหรือค้าง |
 | 4 ปิดช่องทางให้ปลอดภัย 4 ชั้น | [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls) (Eva Kit เท่านั้น) | กันคนกลางอ่านค่าที่ส่ง และตรวจจอก่อนส่งมอบ |
-| ทำภารกิจที่เริ่มด้วยของพัง (สนามของฉัน) | `fail_safe_soil` · `plc_offline` · `meter_comm` · `oee_unknown` | เซนเซอร์ดินเงียบต้องหยุดรดน้ำ · PLC ไม่ตอบต้องเตือน · ข้อมูลเครื่องหายต้องขึ้น OEE ไม่ทราบ ไม่ใช่ 0 |
+| ทำภารกิจที่เริ่มด้วยของพัง (สนามของฉัน) | `fail_safe_soil` · `plc_offline` · `meter_comm` · `oee_unknown` (แต่ละข้อ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตามตัวอย่างในตารางข้อ 4) | เซนเซอร์ดินเงียบต้องหยุดรดน้ำ · PLC ไม่ตอบต้องเตือน · ข้อมูลเครื่องหายต้องขึ้น OEE ไม่ทราบ ไม่ใช่ 0 |
 
 ### กิจกรรม 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร
 - **เป้า:** ทุกชิ้นของ MVP มีชื่อที่ไม่ชนกับใคร และไม่มีความลับในโค้ด
-- **ใช้จริงที่ไหน:** อุปกรณ์สองตัวที่ใช้ชื่อหรือเลขที่อยู่เดียวกันทำให้ข้อมูลสลับกันโดยไม่มีใครรู้ตัว (ภารกิจ `meter_comm` ในกิจกรรมสนามของฉันคือกรณีมิเตอร์ ID ซ้ำ)
+- **ใช้จริงที่ไหน:** อุปกรณ์สองตัวที่ใช้ชื่อหรือเลขที่อยู่เดียวกันทำให้ข้อมูลสลับกันโดยไม่มีใครรู้ตัว (ภารกิจ `meter_comm` ในกิจกรรมสนามของฉันคือกรณีมิเตอร์ ID ซ้ำ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-building-scene-basic`)
 - **ตัวอย่าง:** [`aiot-s10-07-disconnect-frees-id`](https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id) และ [`aiot-s10-01-topic-design`](https://ide.bentoedge.com/?example=aiot-s10-01-topic-design)
 - **ทำ:**
   1. เปิด [`aiot-s10-07-disconnect-frees-id`](https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id) กด **Open in Python** แล้วกด **Run on Emulator** ดูรายการขั้นบนจอเปลี่ยนเป็นเขียวทีละข้อ
@@ -198,21 +198,21 @@
 
 | ระบบ | ตัวอย่าง | ภารกิจ | ผล |
 |---|---|---|---|
-| ฟาร์มผัก | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) (ของ Dev Kit อ่านใน Emulator เท่านั้น) | `fail_safe_soil` เซนเซอร์ดินไม่ส่งข้อมูล ต้องหยุดรดน้ำ · `plc_offline` PLC ไม่ตอบ ต้องเตือน | ผ่านเมื่อรันตัวอย่างเดิมใน Emulator |
-| อาคาร | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | `meter_comm` จับมิเตอร์ ID ซ้ำบนสาย RS-485 | ผ่านเมื่อรันตัวอย่างเดิมใน Emulator |
-| สายบรรจุขวด | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) | `oee_unknown` ข้อมูลเครื่องหาย ต้องแสดง OEE ว่าไม่ทราบ ห้ามแสดง 0 | โค้ชพาอ่านโค้ด |
+| ฟาร์มผัก | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) (ของ Dev Kit อ่านใน Emulator เท่านั้น) | `fail_safe_soil` เซนเซอร์ดินไม่ส่งข้อมูล ต้องหยุดรดน้ำ · `plc_offline` PLC ไม่ตอบ ต้องเตือน | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
+| อาคาร | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | `meter_comm` จับมิเตอร์ ID ซ้ำบนสาย RS-485 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
+| สายบรรจุขวด | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) · [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) (ของ Dev Kit อ่านใน Emulator เท่านั้น) | `oee_unknown` ข้อมูลเครื่องหาย ต้องแสดง OEE ว่าไม่ทราบ ห้ามแสดง 0 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-industry-scene-mid` ไม่ใช่ตัว basic |
 
 - **ทำ:**
   1. เปิดตัวอย่างของสายเราจากลิงก์ในตาราง กด **Open in Python**
   2. ที่ Scene กด **เปลี่ยนระบบ** เลือกระบบของตัวอย่าง คัดลอก 5 บรรทัดจากแผง **ต่อบอร์ด** วางทับบรรทัด 1–6 ใน IDE แล้วกด **Run on Emulator** (วิธีเดียวกับคาบ 10 กิจกรรม 1 ข้อ 1–3)
-  3. ในแผง **OUTLINE** คลิก `on_<id ของภารกิจ>()` อ่านว่าฟังก์ชันจับความเงียบหรือของพังด้วยอะไร: `on_fail_safe_soil()` (บรรทัด 1029) และ `on_plc_offline()` (บรรทัด 1033) ของ `hmi-farm-scene-mid` · `on_meter_comm()` (บรรทัด 793) ของ `hmi-building-scene-basic` · `on_oee_unknown()` (บรรทัด 630) ของ `hmi-industry-scene-basic` แล้วเทียบกับวิธีนับความเงียบของกิจกรรม 3
+  3. ในแผง **OUTLINE** คลิก `on_<id ของภารกิจ>()` อ่านว่าฟังก์ชันจับความเงียบหรือของพังด้วยอะไร: `on_fail_safe_soil()` (บรรทัด 1029) และ `on_plc_offline()` (บรรทัด 1033) ของ `hmi-farm-scene-mid` · `on_meter_comm()` (บรรทัด 793) ของ `hmi-building-scene-basic` · `on_oee_unknown()` (บรรทัด 630 ของ `hmi-industry-scene-basic` และบรรทัด 844 ของ `hmi-industry-scene-mid`) แล้วเทียบกับวิธีนับความเงียบของกิจกรรม 3
   4. ที่ Scene เปิดแผงเหตุขัดข้อง กดแท็บ **ภารกิจ** เลือกภารกิจของแถวเรา แล้วกด **เริ่ม**
   5. ดูจอตอนของพัง ต้องบอกว่าข้อมูลขาดหรือไม่ทราบ ไม่ใช่ค้างค่าเดิมหรือขึ้น 0
   6. กลุ่มที่ไม่มีแถวตรง เริ่มภารกิจของตัวเอง แล้วกด **เซนเซอร์หยุดส่ง** ในแผงเหตุขัดข้องระหว่างรอ (แบบกิจกรรม 2 ของคาบ 1) ดูว่าจอบอกได้ไหม
 
   <img src="../../slides/img/course/myscene-s14-failsafe.webp" alt="เลข 1 แผง OUTLINE คลิก on_fail_safe_soil เลข 2 โค้ดของ on_fail_safe_soil คืนค่า soil_stale เลข 3 การ์ดภารกิจเซนเซอร์ดินไม่ส่งข้อมูล ผ่าน ครบทุกข้อ" width="640">
 
-  *① คลิก `on_fail_safe_soil()` ในแผง OUTLINE ② ฟังก์ชันคืนค่าจาก `soil_stale()` ③ การ์ดผลภารกิจ ภาพจาก BENTO Scene 0.6.9 รุ่นเก่า เลขบรรทัดในภาพไม่ตรงกับตัวอย่างปัจจุบัน (ดูบรรทัดที่ระบุในข้อ 3) และ `fail_safe_soil` ของรุ่นปัจจุบัน ผ่านเมื่อรันตัวอย่างเดิมใน Emulator*
+  *① คลิก `on_fail_safe_soil()` ในแผง OUTLINE ② ฟังก์ชันคืนค่าจาก `soil_stale()` ③ การ์ดผลภารกิจ ภาพจาก BENTO Scene 0.6.9 รุ่นเก่า เลขบรรทัดในภาพไม่ตรงกับตัวอย่างปัจจุบัน (ดูบรรทัดที่ระบุในข้อ 3) และ `fail_safe_soil` ของรุ่นปัจจุบัน ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10*
 - **ควรเห็น:** การ์ดภารกิจสรุปผลอย่างใดอย่างหนึ่ง: **ผ่าน** · **ไม่ผ่าน** · **ยังตัดสินไม่ได้** ผลของภารกิจกลุ่มนี้ โค้ชเฉลยบนจอ
 - **ไม่มีบอร์ด:** ขั้นนี้ใช้ Emulator อยู่แล้ว ไม่ต้องใช้บอร์ด
 - **ผ่านเมื่อ:** ภาพผลภารกิจ และภาพจอตอนข้อมูลขาด พร้อมบอกว่าจอรู้ได้อย่างไรว่าเซนเซอร์เงียบ

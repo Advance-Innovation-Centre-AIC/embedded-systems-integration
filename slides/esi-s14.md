@@ -168,7 +168,7 @@ Embedded Systems Integration · คาบ 14 / 15
 | <img src="img/course/s13-backoff-emu.webp" alt="จอ Emulator ของ aiot-s12-03 ป้าย offline ครั้งถัดไปรออีก 32000 ms" style="height:40px;filter:none"> | **กิจกรรม 2 ทำให้ Eva Kit ต่อใหม่เองแบบถอยห่าง** · <code>aiot-s12-03-reconnect-backoff</code> | อุปกรณ์ที่กลับมาหลังเน็ตหลุด ต้องรอแล้วค่อยต่อ ไม่รัวใส่ broker |
 | <img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอ Emulator ของ aiot-s12-05 สไลเดอร์ ป้าย net และตัวนับส่งไม่ออก" style="height:40px;filter:none"> | **กิจกรรม 3 ส่ง heartbeat และทำให้จอรอดเน็ตหลุด** · <code>aiot-s12-04-heartbeat-and-alert</code> <code>aiot-s12-05-hmi-survives-offline</code> | คนหน้างานต้องรู้ว่าตัวเลขบนจอสดหรือค้าง |
 | <img src="img/guide/tls_boards.webp" alt="แผงต่อบอร์ดของ Scene บอร์ด tls-watch มีป้าย TLS" style="height:40px;filter:none"> | **กิจกรรม 4 ปิดช่องทางให้ปลอดภัย 4 ชั้น** · <code>aiot-s11-07-real-reading-over-tls</code> (Eva Kit เท่านั้น) | กันคนกลางอ่านค่าที่ส่ง และตรวจจอก่อนส่งมอบ |
-| <img src="img/course/myscene-s14-failsafe.webp" alt="แผง OUTLINE คลิก on_fail_safe_soil และการ์ดภารกิจของ Scene 0.6.9" style="height:40px;filter:none"> | **ทำภารกิจที่เริ่มด้วยของพัง** · <code>fail_safe_soil</code> <code>plc_offline</code> <code>meter_comm</code> <code>oee_unknown</code> | ของเงียบหรือพังต้องเตือนหรือหยุดงาน ไม่ใช่โชว์ 0 หรือปกติ |
+| <img src="img/course/myscene-s14-failsafe.webp" alt="แผง OUTLINE คลิก on_fail_safe_soil และการ์ดภารกิจของ Scene 0.6.9" style="height:40px;filter:none"> | **ทำภารกิจที่เริ่มด้วยของพัง** · <code>fail_safe_soil</code> <code>plc_offline</code> <code>meter_comm</code> <code>oee_unknown</code> (แต่ละข้อ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตามตัวอย่างในตารางกลุ่ม) | ของเงียบหรือพังต้องเตือนหรือหยุดงาน ไม่ใช่โชว์ 0 หรือปกติ |
 
 <div class="timeline">
 <div style="flex:20;background:#8e24aa"><b>0:00</b>คลิปเพื่อน<br>สุ่มถามสด</div>
@@ -471,7 +471,7 @@ Embedded Systems Integration · คาบ 14 / 15
 </div>
 </div>
 
-<div class="tip"><b>ไม่มีบอร์ด</b> ข้ามข้อ 4 แล้วอ่านโค้ดของตัวอย่าง บรรทัด 23 (<code>CLIENT_ID</code> ตัวเดียวทั้งสองรอบ) กับบรรทัด 124 (ต่อกลับด้วยชื่อเดิม) · ภารกิจ <code>meter_comm</code> (มิเตอร์ ID ซ้ำ) ทำในหน้า "ทำภารกิจที่เริ่มด้วยของพัง"</div>
+<div class="tip"><b>ไม่มีบอร์ด</b> ข้ามข้อ 4 แล้วอ่านโค้ดของตัวอย่าง บรรทัด 23 (<code>CLIENT_ID</code> ตัวเดียวทั้งสองรอบ) กับบรรทัด 124 (ต่อกลับด้วยชื่อเดิม) · ภารกิจ <code>meter_comm</code> (มิเตอร์ ID ซ้ำ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-building-scene-basic</code>) ทำในหน้า "ทำภารกิจที่เริ่มด้วยของพัง"</div>
 
 ---
 
@@ -673,9 +673,9 @@ Embedded Systems Integration · คาบ 14 / 15
 |---|---|---|
 | ฟาร์มผัก | <code>hmi-farm-scene-mid</code> (ของ Dev Kit อ่านใน Emulator เท่านั้น) | <code>fail_safe_soil</code> (บรรทัด 1029) · <code>plc_offline</code> (1033) |
 | อาคาร | <code>hmi-building-scene-basic</code> | <code>meter_comm</code> (793) |
-| สายบรรจุขวด | <code>hmi-industry-scene-basic</code> | <code>oee_unknown</code> (630) |
+| สายบรรจุขวด | <code>hmi-industry-scene-basic</code> · <code>hmi-industry-scene-mid</code> | <code>oee_unknown</code> (630 · mid 844) |
 
-<div class="tip">ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> · fail_safe_soil plc_offline meter_comm ผ่านเมื่อรันตัวอย่างเดิมใน Emulator · oee_unknown โค้ชพาอ่านโค้ด</div>
+<div class="tip">ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> · ทั้งสี่ภารกิจ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (oee_unknown เป็นของตัว mid ซึ่งอ่านและรันใน Emulator เท่านั้น)</div>
 
 </div><div class="c40">
 <div class="shot"><img src="img/course/myscene-s14-failsafe.webp" alt="เลข 1 แผง OUTLINE คลิก on_fail_safe_soil เลข 2 โค้ดของ on_fail_safe_soil คืนค่า soil_stale เลข 3 การ์ดภารกิจเซนเซอร์ดินไม่ส่งข้อมูลของ Scene 0.6.9" style="max-height:330px"></div>
