@@ -768,18 +768,18 @@ def level_of(value):
 
 <div class="cols">
 <div class="c40">
-<div class="shot"><img src="img/steps/s03/s03-p25-gap.webp" alt="BENTO Scene ระบบห้องของฉัน แผงช่าง แท็บภารกิจ และการ์ดภารกิจขึ้น Pass เลขขั้นในภาพ" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/steps/s03/s03-p25-gap.webp" alt="หกขั้น: ① Scene ระบบห้องของฉัน ② แผงช่างและข้อความ MQTT ③ Scene จับคู่ BENTO IDE และ IDE วางข้อความ QR ④ บรรทัดแรก SCENE_IP ⑤ Run on Emulator กับบรรทัด connected ⑥ แท็บภารกิจขึ้น ผ่าน" style="max-height:490px"></div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE เลขในภาพตรงกับขั้นทางขวา (ปิดข้อความ QR ไว้ ของจริงห้ามโพสต์หรือส่งต่อ)</div>
 </div>
 <div>
 
 <ol class="steps">
 <li><span>ใน BENTO Scene กด <b>เปลี่ยนระบบ</b> แล้วเลือก <b>ห้องของฉัน</b> (My Room)<br><b>ควรเห็น</b> ชื่อระบบที่แถบบนเป็น ห้องของฉัน และการ์ดห้องนอนบอกอุณหภูมิ</span></li>
 <li><span>เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน ให้แผงข้อความ MQTT และแผงเหตุขัดข้องขึ้น ปล่อยความเร็วไว้ที่ ×10<br><b>ควรเห็น</b> <code>myroom/room</code> มาในแผงข้อความ MQTT ราวทุก 1 วินาที</span></li>
-<li><span>ถ้ายังไม่ได้แชร์ Scene ในเครือข่าย ทำ <b>ให้บอร์ดและ Emulator ต่อเข้ามาได้</b> ก่อน แล้วกด <b>จับคู่ BENTO IDE</b> กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b><br>ใน BENTO IDE กดปุ่ม <b>BENTO Scene</b> บนแถบเครื่องมือ วางในช่อง <b>QR text</b> แล้วกด <b>Pair</b><br><b>ควรเห็น</b> หน้าต่าง Connect to Scene มีช่อง QR text ที่อยู่ Scene และรหัส 9 ตัว</span></li>
+<li><span>ถ้ายังไม่ได้แชร์ Scene ในเครือข่าย ทำ <b>ให้บอร์ดและ Emulator ต่อเข้ามาได้</b> ก่อน ใน Scene เปิดหน้าต่าง <b>แชร์และจับคู่</b> กด <b>จับคู่ BENTO IDE</b> แล้วคัดลอกข้อความ QR ที่ขึ้น (ข้อความนี้เหมือนกุญแจเข้าห้อง ห้ามโพสต์หรือถ่ายภาพส่งต่อ)<br>ใน BENTO IDE กดปุ่ม <b>BENTO Scene</b> บนแถบเครื่องมือ วางในช่อง <b>QR text</b> แล้วกด <b>Pair</b><br><b>ควรเห็น</b> หน้าต่าง Connect to Scene มีช่อง QR text ที่วางข้อความแล้ว</span></li>
 <li><span>เปิด Chrome หรือ Edge ไปที่ลิงก์ตัวอย่างในตาราง (หน้าก่อน) กด <b>Open in Python</b> ถ้าขึ้นหน้าต่างเลือกบอร์ด เลือกการ์ดบอร์ดของคุณ (ไม่มีบอร์ดเลือก TESAIoT Dev Kit) ถ้า IDE ถามว่าแทนที่โค้ดในตัวแก้ไข กดปุ่มที่ขึ้นต้นด้วย <b>เปิด</b><br><b>ควรเห็น</b> โค้ดอยู่ในแท็บ <b>Python</b> บรรทัดแรกคือ <code>SCENE_IP = ""</code></span></li>
-<li><span>กด <b>▶ Run on Emulator</b> โดยไม่แก้โค้ด ถ้า Chrome ถามเรื่องอุปกรณ์ในเครือข่ายท้องถิ่น กด <b>Allow</b><br><b>ควรเห็น</b> TERMINAL ขึ้น <code>[emulator] connected to the real broker</code> และ Emulator ขึ้นในรายการบอร์ดของ Scene</span></li>
-<li><span>ใน Scene เปิดแท็บ <b>ภารกิจ</b> (Missions) ของแผงเหตุขัดข้อง กดเริ่ม (<b>Start</b>) ภารกิจที่ตรงกับตัวอย่าง<br><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>Pass</b></span></li>
+<li><span>กด <b>▶ Run on Emulator</b> โดยไม่แก้โค้ด ถ้า Chrome ถามเรื่องอุปกรณ์ในเครือข่ายท้องถิ่น กด <b>Allow</b><br><b>ควรเห็น</b> TERMINAL ขึ้น <code>[emulator] connected to the real broker</code> ตามด้วยบรรทัด <code>[Scene]</code> ว่าผูกตัวอย่างนี้แล้ว</span></li>
+<li><span>ใน Scene เปิดแท็บ <b>ภารกิจ</b> (Missions) ของแผงเหตุขัดข้อง กดเริ่ม (<b>Start</b>) ภารกิจที่ตรงกับตัวอย่าง<br><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>ผ่าน</b> (<code>room_hot</code> ที่ ×10 ใช้เวลาราว 1 นาที 12 วินาที)</span></li>
 </ol>
 
 </div>
@@ -802,6 +802,7 @@ def level_of(value):
 <div class="budget"><span>ไฟล์ <b><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank">sessions/s03-eva-sense/examples/s03_field_watch.py</a></b></span><span>ระดับ <b>5</b></span></div>
 
 <div class="shot"><img src="img/steps/s03/s03-p26-gap.webp" alt="จอ s03_field_watch.py สามสถานะ ปกติ เฝ้าดู เตือน เลขขั้นในภาพ" style="max-height:230px"></div>
+<div class="credit">ภาพ ① ใช้โค้ดตามไฟล์ ภาพ ② ③ ถ่ายหลังแก้ <code>read_setpoint</code> ให้เกณฑ์ต่างจากลูกบิด POTEN (ใน Emulator ลูกบิดคุมทั้งเกณฑ์และเสียง) ตัวเลข level บนจอแกว่งเอง ±5</div>
 
 ---
 
@@ -875,7 +876,7 @@ def read_vibration():
 <li><span>(ถ้าบอร์ดพร้อม) แก้บรรทัด 142 <code>level = mic.level()</code> เป็น <code>level = read_vibration()</code><br>เติมฟังก์ชันทางซ้ายใต้บรรทัด 64 (แก้จากล่างขึ้นบน เลขบรรทัดจะไม่เลื่อน) ห้ามแตะส่วน 3)<br>กด <b>Program to Device</b> แล้วเขย่าบอร์ดแทนการทำเสียง</span></li>
 <li><span>บรรทัด 27 ตั้ง <code>DRAW_MS = 5000</code> กด <b>Program to Device</b><br>กดปุ่มรับทราบ ดูว่ารับทันทีไหม แล้วตอบว่าเพราะอะไร</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> เขย่าบอร์ดแล้วสถานะขยับจาก ปกติ ไปเฝ้าดูหรือเตือน (Shake ใน Emulator ขึ้น เตือน!)<br><b>บอร์ดยังไม่พร้อม</b> กด <b>Run on Emulator</b> แล้วขยับ <b>TILT · BMI270</b> หรือ Shake ในแผง <b>HW</b><br><b>ผ่านเมื่อ</b> โค้ชเห็นว่าเขย่าแล้วสถานะเปลี่ยน และส่วน 3) ไม่ถูกแก้ตอนเปลี่ยนเซนเซอร์</div>
+<div class="see"><b>ควรเห็น</b> เขย่าบอร์ดแล้วสถานะขยับจาก ปกติ ไปเฝ้าดูหรือเตือน ปุ่ม Shake ใน Emulator ขึ้น <b>เตือน!</b> สั้น ๆ ราว 1–2 วินาทีแล้วกลับเป็น ปกติ<br><b>บอร์ดยังไม่พร้อม</b> กด <b>Run on Emulator</b> แล้วขยับ <b>TILT · BMI270</b> หรือ Shake ในแผง <b>HW</b><br><b>ผ่านเมื่อ</b> โค้ชเห็นว่าเขย่าแล้วสถานะเปลี่ยน และส่วน 3) ไม่ถูกแก้ตอนเปลี่ยนเซนเซอร์</div>
 </div>
 </div>
 
