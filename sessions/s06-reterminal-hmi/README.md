@@ -37,7 +37,7 @@
 | <img src="../../slides/img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุ ป้าย SIM" width="120"> | กิจกรรม 2 เลือกและรันจอหน้างานของสายงานเรา | แถว `hmi-*-scene-basic` ของสายงานเรา | เจ้าหน้าที่เหลือบดูจอแล้วรู้ใน 3 วินาทีว่ามีเรียกค้างไหม |
 | <img src="../../slides/img/course/s05-studio-overview.webp" alt="HMI Studio เปิดจอบ้านพักผู้สูงอายุ" width="120"> | กิจกรรม 3 แต่งจอใน HMI Studio | แถวเดียวกับกิจกรรม 2 | ปรับคำ ตำแหน่ง และสีของจอให้ตรงหน้างานจริง โดยไม่ต้องพิมพ์ตำแหน่งเอง |
 | <img src="../../slides/img/course/s05-studio-widgets.webp" alt="HMI Studio เพิ่มปุ่มและป้ายที่ตั้งชื่อ btn_call และ lbl_call" width="120"> | กิจกรรม 4 เพิ่มปุ่มที่แตะแล้วป้ายเปลี่ยน แล้วเก็บเป็น .zip | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) (ภารกิจ Scene `med_cabinet`) | ปุ่ม "แจ้งหัวหน้ากะ" บนจอบ้านพักผู้สูงอายุ ที่เจ้าหน้าที่แตะแล้วเห็นว่าแจ้งแล้ว |
-| <img src="../../slides/img/guide/hmi_check_fixed.webp" alt="ตัวอย่างรายงานตรวจ BENTO App ระหว่างแก้ ยังเหลือข้อ 2, 6 และ 8" width="120"> | งานรวม ตรวจจอตามรายการ 13 ข้อ | จอจากกิจกรรม 4 | ตรวจจอก่อนส่งมอบให้ลูกค้า ด้วยรายการเดียวกันทุกครั้ง |
+| <img src="../../slides/img/guide/hmi_check_allpass.webp" alt="รายงานตรวจ BENTO App ข้อ 1 ถึง 9 PASS ข้อ 10 ถึง 13 ตรวจตอนรัน" width="120"> | งานรวม ตรวจจอตามรายการ 13 ข้อ | จอจากกิจกรรม 4 | ตรวจจอก่อนส่งมอบให้ลูกค้า ด้วยรายการเดียวกันทุกครั้ง |
 
 ภารกิจ Scene ของแต่ละสายงานอยู่ในตารางกิจกรรม 2 วันนี้ยังไม่ต่อ Scene (`SCENE_IP = ""`) ภารกิจใช้ต่อในคาบ 9
 

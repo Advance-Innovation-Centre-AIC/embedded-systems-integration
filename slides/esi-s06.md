@@ -192,7 +192,7 @@ Embedded Systems Integration คาบ 6 จาก 15
 <div class="tile" style="display:flex;gap:8px"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ เรียกที่ยังเปิด" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 2 รันจอของสายงานเรา</b>แถว <code>hmi-*-scene-basic</code><br>ใช้จริง: เจ้าหน้าที่เหลือบดูแล้วรู้ว่ามีเรียกค้างไหม</div></div>
 <div class="tile" style="display:flex;gap:8px"><img src="img/course/s05-studio-overview.webp" alt="HMI Studio เปิดจอบ้านพักผู้สูงอายุ" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 3 แต่งจอใน HMI Studio</b>คลิกแก้ ไม่ต้องพิมพ์ตำแหน่ง<br>ใช้จริง: ปรับคำและสีให้ตรงหน้างานจริง</div></div>
 <div class="tile" style="display:flex;gap:8px"><img src="img/course/s05-studio-widgets.webp" alt="HMI Studio เพิ่มปุ่ม btn_call และป้าย lbl_call" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 4 ปุ่มที่แตะแล้วป้ายเปลี่ยน</b>เหตุการณ์แบบไม่เขียนโค้ด<br>ใช้จริง: ปุ่ม "แจ้งหัวหน้ากะ"</div></div>
-<div class="tile" style="display:flex;gap:8px"><img src="img/guide/hmi_check_fixed.webp" alt="ตัวอย่างรายงานตรวจ BENTO App ระหว่างแก้ ยังเหลือข้อ 2, 6 และ 8" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">งานรวม ตรวจจอ 13 ข้อ</b>และทดสอบ 3 วินาทีกับเพื่อน<br>ใช้จริง: ตรวจจอก่อนส่งมอบให้ลูกค้า</div></div>
+<div class="tile" style="display:flex;gap:8px"><img src="img/guide/hmi_check_allpass.webp" alt="รายงานตรวจ BENTO App บน E17.py ข้อ 1 ถึง 9 PASS (ข้อ 3 N/A) ข้อ 10 ถึง 13 ตรวจตอนรัน" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">งานรวม ตรวจจอ 13 ข้อ</b>และทดสอบ 3 วินาทีกับเพื่อน<br>ใช้จริง: ตรวจจอก่อนส่งมอบให้ลูกค้า</div></div>
 <div class="tile" style="display:flex;gap:8px"><img src="img/guide/hmi-industry-3level-reterminal.webp" alt="จอโรงงาน 3 ระดับ ภาพรวมโรงงาน" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">ลองเล่น LVGL ขั้น 5</b>จอ 3 ระดับ กล่อง แท็บ สี ไทย เสียง<br>ใช้จริง: หาเครื่องที่หยุดได้ในไม่กี่วินาที</div></div>
 </div>
 
@@ -863,8 +863,8 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> หาหลักฐานไม่เจอ ค้นคำว่า <code>SECURITY</code> <code>PREFIX</code> <code>No data yet</code> ข้อที่มักหลุดคือของที่เราเพิ่มเอง ตรวจตารางสลับกับเพื่อน</div>
 </div>
 <div class="c40">
-<div class="shot"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ BENTO App ระหว่างแก้ ขึ้น ยังไม่ผ่าน ยังเหลือข้อ 2, 6 และ 8" style="max-height:400px"></div>
-<div class="credit">ปลายทางคือข้อ 1–9 ผ่านครบ ภาพนี้เป็นภาพระหว่างแก้: ยังเหลือข้อ 2, 6 และ 8 ภาพจากเมนูตรวจ BENTO App ของ BENTO Scene (เราใช้เมนูนี้คาบ 9)</div>
+<div class="shot"><img src="img/guide/hmi_check_allpass.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน บน E17.py หัวรายงาน ผ่านทุกข้อที่ตรวจได้ ข้อ 1 ถึง 9 PASS ข้อ 3 N/A ข้อ 10 ถึง 13 ตรวจตอนรัน" style="max-height:400px"></div>
+<div class="credit">ปลายทาง: ข้อ 1–9 ผ่านครบ (ข้อ 3 ขึ้น N/A เพราะโปรแกรมนี้ไม่ส่งข้อความไป Scene ข้อ 10–13 ตรวจตอนรัน) ภาพจากเมนูตรวจ BENTO App ของ BENTO Scene บนไฟล์ E17.py ที่แก้ให้ผ่าน (เราใช้เมนูนี้คาบ 9)</div>
 </div>
 </div>
 

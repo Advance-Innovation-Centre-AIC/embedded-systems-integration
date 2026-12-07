@@ -586,7 +586,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 
 <div class="duo">
 <figure><img src="img/steps/s05/s05-pvg-poor.webp" alt="จอ Emulator ของ aiot-s10-03 ขึ้นตัวนับ ส่งไปแล้วกี่ใบ และบรรทัดสถานะ broker ปฏิเสธ โดยไม่มีตัวเลขว่าถึงปลายทางกี่ใบ"><figcaption><b>จอแย่</b> <code>aiot-s10-03-connect-and-publish</code> มีตัวนับ "ส่งไปแล้วกี่ใบ" แต่ไม่มีเลขว่าถึงปลายทางกี่ใบ ข้อความ "ปฏิเสธ" อยู่ในบรรทัดเล็ก ๆ · ส่งแล้ว = ถึง?</figcaption></figure>
-<figure><img src="img/steps/s05/s05-pvg-good.webp" alt="จอ Emulator ของ aiot-s10-06 เทียบจำนวนที่บอกว่าส่งกับที่กลับมาจริง"><figcaption><b>จอดี</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a> นับว่าถึงจริงกี่ใบ วางสองเลขเทียบกัน</figcaption></figure>
+<figure><img src="img/steps/s05/s05-pvg-good.webp" alt="จอ Emulator ของ aiot-s10-06 MQTT: เชื่อมต่อแล้ว publish() บอกว่าสำเร็จ 9 เดินทางกลับมาถึงเรา 9 ต่างกัน 0 ใบ"><figcaption><b>จอดี</b> <a href="https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered" target="_blank"><code>aiot-s10-06-sent-is-not-delivered</code></a> นับว่าถึงจริงกี่ใบ วางสองเลขเทียบกัน (ภาพถ่ายกลางรอบจาก Emulator ที่ต่อ broker ทดสอบ ไม่ใช่ broker.bentoedge.com โดยแก้ 3 บรรทัดของตัวอย่างให้ชี้ broker ทดสอบ: BROKER กับพอร์ต, <code>mqtt.connect</code> แบบไม่ใช้ TLS และ topic หน้าจอไม่เปลี่ยน ปลายรอบจอจะกลับเป็นออฟไลน์)</figcaption></figure>
 </div>
 
 <div class="chal" style="margin-top:.4em"><b>คุยกับเพื่อนข้างโต๊ะ:</b> อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</div>
