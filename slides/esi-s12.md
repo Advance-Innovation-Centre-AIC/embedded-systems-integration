@@ -991,7 +991,7 @@ clearTimeout(S.pending.timer);
 <div class="vid">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/pabKK_ZYI40" title="MQTT vs. WebSockets for IoT" loading="lazy" frameborder="0" allowfullscreen></iframe>
 <div>
-<p><b>MQTT vs. WebSockets for IoT</b><br>ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=pabKK_ZYI40" target="_blank" rel="noopener">youtube.com/watch?v=pabKK_ZYI40</a></p>
+<p><b>MQTT vs. WebSockets for IoT</b><br>ช่อง HiveMQ · ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=pabKK_ZYI40" target="_blank" rel="noopener">youtube.com/watch?v=pabKK_ZYI40</a></p>
 <p><b>ดูอะไร:</b> แยกให้ออกว่า WebSocket คือทางเชื่อม ส่วน MQTT คือภาษาที่คุยกันบนทางนั้น</p>
 <p><b>ดูแล้วตอบ:</b> ทำไมเบราว์เซอร์ต่อ broker ด้วย MQTT ธรรมดาไม่ได้ ต้องผ่าน WebSocket</p>
 </div>
