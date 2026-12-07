@@ -276,7 +276,7 @@
 - **เพิ่มเติม E: ส่งตัวอย่างลง reTerminal แล้วดูจอจริง** ทำหลังจับคู่แล้วในกิจกรรม 1 เลือกการ์ด **BENTO RPi (reTerminal)** ที่ Welcome เปิดตัวอย่างด้วย **Open in Python** แล้วกด **Program to Device** (ถ้าบอร์ดไม่พร้อม กด Run on Emulator ดูจอเดียวกัน) ทุกตัว **ควรเห็น:** IDE ขึ้น **Upload Successful** บอร์ดรันโปรแกรม และจอที่มีป้าย **SIM** ใช้ค่าจำลอง
   - [`aiot-s04-01-first-widgets`](https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets) **ควรเห็น:** จอ widget ตัวแรก ตัวนับ **0** ปุ่ม **ทักทาย** และ **ลาก่อน** TERMINAL ไม่พิมพ์อะไรของตัวอย่างเอง
   - [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank) **ควรเห็น:** ถัง T-1 วงโค้งระดับน้ำ **ปั๊ม P-1: หยุด** ปุ่ม **เปิด/ปิดปั๊ม** และป้าย **SIM** TERMINAL ไม่พิมพ์อะไรของตัวอย่างเอง
-  - [`rt-keys-was-pressed`](https://ide.bentoedge.com/?example=rt-keys-was-pressed) **ควรเห็น:** ไฟกลมสามดวง **USR** **STA_RED** **STA_GREEN** ป้าย **กด F1 F2 F3** และ **กด TOP แล้ว 0 ครั้ง** ขั้นกดปุ่มจริงโค้ชนำทำ: กดปุ่มแล้วอ่านว่าจอขึ้นอะไร
+  - [`rt-keys-was-pressed`](https://ide.bentoedge.com/?example=rt-keys-was-pressed) **ควรเห็น:** ไฟกลมสามดวง **USR** **STA_RED** **STA_GREEN** ป้าย **กด F1 F2 F3** และ **กด TOP แล้ว 0 ครั้ง** แตะที่จอแล้วตัวนับเพิ่มขึ้น ขั้นกดปุ่ม F1 F2 F3 จริงโค้ชนำทำ: กดปุ่มแล้วอ่านว่าจอขึ้นอะไร
   - [`hmi-environment-air-quality`](https://ide.bentoedge.com/?example=hmi-environment-air-quality) **ควรเห็น:** AQI จาก PM2.5 พร้อมคำและคำแนะนำ ปุ่ม **ประชาชนทั่วไป** กับ **กลุ่มเสี่ยง** และป้าย **SIM** IDE ขึ้นบรรทัดขนาดภาพ
 
   <img src="../../slides/img/course/rt_board_aiot-s04-01-first-widgets.webp" alt="จอ reTerminal widget ตัวแรก ตัวนับแตะ 0 ปุ่ม ทักทาย และ ลาก่อน" width="360">
