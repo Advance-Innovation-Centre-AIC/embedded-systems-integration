@@ -420,7 +420,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="duo">
 <figure><img src="img/steps/s15/s15-pvg-poor.webp" alt="สไลด์บรรยายข้อความเต็มหน้า วงจุดที่อ่านยาก" style="height:230px"><figcaption><b>ก่อน</b> ภาพ "ก่อน" ของเราเอง: สไลด์บรรยายข้อความเต็มหน้า วงจุดที่อ่านยาก</figcaption></figure>
-<figure><img src="img/steps/s15/s15-pvg-good.webp" alt="จอ hmi-ev-scene-pro ใน Emulator วงจุดที่อ่านง่าย" style="height:230px"><figcaption><b>หลัง</b> จอ <code>hmi-ev-scene-pro</code> ใน Emulator วงจุดที่อ่านง่าย 1–2 จุด วางคู่ภาพก่อนพร้อมตัวเลข</figcaption></figure>
+<figure><img src="img/steps/s15/s15-pvg-good.webp" alt="จอ hmi-ev-scene-pro ใน Emulator กรอบ ① ครอบทั้งจอ ภาพรวมลานจอดรถ" style="height:230px"><figcaption><b>หลัง</b> จอ <code>hmi-ev-scene-pro</code> ใน Emulator กรอบ ① คือทั้งจอ วางคู่ภาพก่อนพร้อมตัวเลข</figcaption></figure>
 </div>
 
 <div class="tip" style="font-size:.72em"><b>ทำเอง ในช่วง ④</b> วางภาพจอก่อนแก้และหลังแก้ของ MVP ตัวเองคู่กัน พร้อมตัวเลข 1 ตัวจากการทดสอบกับผู้ใช้ในคาบ 13 เช่น เวลาที่ผู้ทดสอบใช้หาค่าบนจอ</div>

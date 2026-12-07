@@ -712,8 +712,8 @@ pending, streak = 0, 0
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s13/s13-p27-gap.webp" alt="IDE กับ Emulator ของ hmi-logistics-scene-basic เลข 2 บรรทัด 182 ที่แก้ เลข 3 ปุ่ม Run on Emulator กับป้ายเตือนเกิน -18 ที่ใหญ่ขึ้น" style="max-height:200px"></div>
-<div class="credit">ภาพขั้นของหน้านี้ เลขในภาพตรงกับเลขขั้น ภาพจาก BENTO IDE และ BENTO Emulator</div>
+<div class="shot"><img src="img/steps/s13/s13-p27-gap.webp" alt="IDE กับ Emulator ของ hmi-logistics-scene-basic เลข 2 บรรทัด 182 ที่แก้ เลข 3 ปุ่ม Run ที่กลายเป็น Stop ตอนกำลังรัน และจอที่ป้ายเตือนเกิน -18 ใหญ่ขึ้น" style="max-height:200px"></div>
+<div class="credit">ภาพขั้นของหน้านี้ เลขในภาพตรงกับเลขขั้น (① ไม่อยู่ในภาพ เลข 3 ชี้ปุ่ม Run ที่กลายเป็น Stop ตอนกำลังรัน) ภาพจาก BENTO IDE และ BENTO Emulator</div>
 <table style="font-size:.56em;width:100%;margin-top:.3em">
 <thead><tr><th>เห็นอะไร</th><th>แปลว่าอะไร</th><th>จะแก้อะไร</th></tr></thead>
 <tbody>
@@ -743,8 +743,8 @@ pending, streak = 0, 0
 ## จอแย่ vs จอดี: หาเกณฑ์เตือนไม่เจอ กับจอที่แก้ 1 จุดแล้วจับเวลาซ้ำ
 
 <div class="duo">
-<figure><img src="img/steps/s13/s13-pvg-poor.webp" alt="จอ hmi-logistics-scene-basic บน Emulator ตามตัวอย่าง วงที่ป้ายเตือนเกิน -18 ตัวเล็กสีจาง จุดที่อ่านยาก" style="max-height:210px"><figcaption><b>ก่อน</b> <code>hmi-logistics-scene-basic</code> ตามตัวอย่าง วงคือจุดที่อ่านยาก: ป้าย <b>เตือนเกิน -18</b> ตัวเล็กสีจาง สมมติว่าผู้ทดสอบหาไม่เจอ</figcaption></figure>
-<figure><img src="img/steps/s13/s13-pvg-good.webp" alt="จอเดียวกันหลังแก้บรรทัด 182 วงที่ป้ายเตือนเกิน -18 ใหญ่และสว่างขึ้น จุดที่อ่านง่าย" style="max-height:210px"><figcaption><b>หลัง</b> แก้ 1 จุด บรรทัด 182 <code>20, T3</code> เป็น <code>24, T1</code> แล้ว <b>▶ Run on Emulator</b> ทำเองได้ จากนั้นให้ผู้ทดสอบทำงานเดิมแล้วจับเวลาซ้ำ</figcaption></figure>
+<figure><img src="img/steps/s13/s13-pvg-poor.webp" alt="จอ hmi-logistics-scene-basic บน Emulator ตามตัวอย่าง กรอบ ① ครอบทั้งจอ ป้ายเตือนเกิน -18 ตัวเล็กสีจาง" style="max-height:210px"><figcaption><b>ก่อน</b> <code>hmi-logistics-scene-basic</code> ตามตัวอย่าง กรอบ ① คือทั้งจอ จุดที่อ่านยาก: ป้าย <b>เตือนเกิน -18</b> ตัวเล็กสีจาง สมมติว่าผู้ทดสอบหาไม่เจอ</figcaption></figure>
+<figure><img src="img/steps/s13/s13-pvg-good.webp" alt="จอเดียวกันหลังแก้บรรทัด 182 กรอบ ① ครอบทั้งจอ ป้ายเตือนเกิน -18 ใหญ่และสว่างขึ้น" style="max-height:210px"><figcaption><b>หลัง</b> แก้ 1 จุด บรรทัด 182 <code>20, T3</code> เป็น <code>24, T1</code> แล้ว <b>▶ Run on Emulator</b> ทำเองได้ จากนั้นให้ผู้ทดสอบทำงานเดิมแล้วจับเวลาซ้ำ</figcaption></figure>
 </div>
 
 <div style="font-size:.72em;line-height:1.35;margin:.3em 0">

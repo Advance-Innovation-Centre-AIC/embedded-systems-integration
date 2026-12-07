@@ -708,8 +708,8 @@ def send():           # บรรทัด 529-532 (ย่อ)
 ## จอแย่ vs จอดี: เตือนด้วยสีอย่างเดียว กับรูปทรงคู่สี
 
 <div class="duo">
-<figure><img src="img/steps/s09/s09-pvg-poor.webp" alt="จอ hmi-industry-scene-basic บน Emulator เตือนด้วยสีอย่างเดียว วงจุดที่อ่านยาก" style="max-height:230px"><figcaption><b>ก่อน</b> <code>hmi-industry-scene-basic</code> จอเดียวรวมทุกอย่าง เตือนด้วยสีอย่างเดียว คนตาบอดสีแยกไม่ออก</figcaption></figure>
-<figure><img src="img/steps/s09/s09-pvg-good.webp" alt="จอ hmi-industry-3level-reterminal บน Emulator เตือนด้วยรูปทรงคู่สี วงจุดที่อ่านง่าย" style="max-height:230px"><figcaption><b>หลัง</b> <code>hmi-industry-3level-reterminal</code> ภาพรวมเป็นสีเทา ตัวเตือนมีรูปทรง เลข และคำกำกับเสมอ</figcaption></figure>
+<figure><img src="img/steps/s09/s09-pvg-poor.webp" alt="จอ hmi-industry-scene-basic บน Emulator เตือนด้วยสีอย่างเดียว กรอบ ① ครอบทั้งจอ" style="max-height:230px"><figcaption><b>ก่อน</b> <code>hmi-industry-scene-basic</code> จอเดียวรวมทุกอย่าง เตือนด้วยสีอย่างเดียว คนตาบอดสีแยกไม่ออก</figcaption></figure>
+<figure><img src="img/steps/s09/s09-pvg-good.webp" alt="จอ hmi-industry-3level-reterminal บน Emulator เตือนด้วยรูปทรงคู่สี กรอบ ① ครอบทั้งจอ" style="max-height:230px"><figcaption><b>หลัง</b> <code>hmi-industry-3level-reterminal</code> ภาพรวมเป็นสีเทา ตัวเตือนมีรูปทรง เลข และคำกำกับเสมอ</figcaption></figure>
 </div>
 
 <div style="font-size:.72em;line-height:1.35;margin:.3em 0">

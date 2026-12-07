@@ -643,8 +643,8 @@ def send():            # 529
 ## จอแย่ vs จอดี: ชุดพื้นฐาน กับชุดกลางของเครื่องอัด
 
 <div class="duo">
-<figure><img src="img/steps/s10/s10-pvg-poor.webp" alt="จอ hmi-machine-control-scene-basic บน Emulator ชุดพื้นฐาน วงจุดที่อ่านยาก" style="max-height:260px"><figcaption style="font-size:.6em"><b>ก่อน</b> <code>hmi-machine-control-scene-basic</code> ชุดพื้นฐาน จอเครื่องอัดที่ต่อ Scene ได้ วงในภาพคือจุดที่คนหน้าเครื่องอ่านยาก</figcaption></figure>
-<figure><img src="img/steps/s10/s10-pvg-good.webp" alt="จอ hmi-machine-control-scene-mid บน Emulator ชุดกลาง วงจุดที่อ่านง่าย" style="max-height:260px"><figcaption style="font-size:.6em"><b>หลัง</b> <code>hmi-machine-control-scene-mid</code> ชุดกลาง ข้อมูลชุดเดียวกัน มีคำกำกับทุกสถานะ และมีภารกิจระดับกลางให้ Scene ตัดสิน</figcaption></figure>
+<figure><img src="img/steps/s10/s10-pvg-poor.webp" alt="จอ hmi-machine-control-scene-basic บน Emulator ชุดพื้นฐาน กรอบ ① ครอบทั้งจอ" style="max-height:260px"><figcaption style="font-size:.6em"><b>ก่อน</b> <code>hmi-machine-control-scene-basic</code> ชุดพื้นฐาน จอเครื่องอัดที่ต่อ Scene ได้ กรอบ ① คือทั้งจอ ให้วงจุดที่คนหน้าเครื่องอ่านยากเองบนภาพ</figcaption></figure>
+<figure><img src="img/steps/s10/s10-pvg-good.webp" alt="จอ hmi-machine-control-scene-mid บน Emulator ชุดกลาง กรอบ ① ครอบทั้งจอ" style="max-height:260px"><figcaption style="font-size:.6em"><b>หลัง</b> <code>hmi-machine-control-scene-mid</code> ชุดกลาง ข้อมูลชุดเดียวกัน มีคำกำกับทุกสถานะ และมีภารกิจระดับกลางให้ Scene ตัดสิน</figcaption></figure>
 </div>
 
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b> คุยกับเพื่อนข้างตัว 1 นาที แล้วตอบเป็นประโยคเดียว สายอื่นเทียบตัว basic กับตัว mid ของสายตัวเอง เช่น <code>hmi-pos-scene-basic</code> กับ <code>hmi-pos-scene-mid</code></div>
