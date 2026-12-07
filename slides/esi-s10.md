@@ -343,7 +343,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 ---
 
-## เลือกสายของเรา (1/2): ตัวอย่างระดับกลางที่ Eva และ reTerminal เปิดได้
+## เลือกสายของเรา (1/2): ตัวอย่างระดับกลางที่เปิดบน Emulator ได้ทุกคน
 
 <style scoped>table{font-size:.72em} td,th{padding:2px 8px} td img{height:28px !important}</style>
 
@@ -397,7 +397,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> วาง 5 บรรทัดจาก Scene แล้วกด Run แผง <b>ต่อบอร์ด</b> ของ Scene จะขึ้นอะไร</div>
 <ol class="steps">
-<li><span>ใน BENTO IDE กด <b>Examples</b> ค้น id ตัวอย่างระดับกลางของสายเรา (ตัวที่ Eva เปิดได้) กด <b>Open in Python</b></span></li>
+<li><span>ใน BENTO IDE กด <b>Examples</b> ค้น id ตัวอย่างระดับกลางของสายเรา (ตัวระดับกลางเป็นของ Dev Kit ไม่ขึ้นในช่องค้นของ Eva ใช้ลิงก์ของสาย) กด <b>Open in Python</b></span></li>
 <li><span>ที่ Scene กด <b>เปลี่ยนระบบ</b> เลือกระบบของสายเรา แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้วกดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด</span></li>
 <li><span>ใน IDE เลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code> วางทับ แล้วกด <b>Run on Emulator</b></span></li>
 </ol>

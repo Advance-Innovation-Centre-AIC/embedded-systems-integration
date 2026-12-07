@@ -649,7 +649,7 @@ const CONFIG = {
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps/s12/s12-p22-gap.webp" alt="แอปโหมด scene ป้ายส่งต่อให้ reTerminal เปิด (②) และจอ reTerminal ขึ้นค่าจาก Eva Kit (③)" style="height:300px"></div>
-<div class="credit">เลข ② ③ ในภาพตรงกับขั้นทางขวา (① ตั้งค่าในไฟล์ ไม่อยู่ในภาพ)</div>
+<div class="credit">เลข ② ③ ในภาพตรงกับขั้นทางขวา (① ตั้งค่าในไฟล์ ไม่อยู่ในภาพ) ภาพนี้เป็นภาพสองภาพวางคู่กัน</div>
 </div>
 <div>
 <div class="coach"><b>reTerminal: โค้ชสาธิต (ถ้าบอร์ดพร้อม)</b><br>① โค้ชตั้ง <code>RET</code> ใน <code>CONFIG</code> เป็นชื่อที่จับคู่ของ reTerminal<br>② ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b> ขึ้นบนแอป<br>③ เปิดจอ reTerminal ดูว่าขึ้นค่าจาก Eva Kit หรือไม่<br>ผลดูบนจอจริงกับโค้ช ผู้เรียนไม่ต้องจับคู่เอง</div>
@@ -667,7 +667,7 @@ const CONFIG = {
 <div>
 <div class="duo" style="grid-template-columns:1fr">
 <figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ 20 เตียง มีเรียกที่ยังเปิด ป้ายสถานะมุมล่างซ้ายเป็น SIM และปุ่มรับทราบเตือน" style="max-height:150px"><figcaption style="font-size:.7em">Emulator (ขั้น 1)</figcaption></figure>
-<figure><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal จริงของตัวอย่าง hmi-elder-care-scene-basic ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" style="max-height:150px"><figcaption style="font-size:.7em">บอร์ดจริง (ขั้น 3 ภาพของโค้ช)</figcaption></figure>
+<figure><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal จริงของตัวอย่าง hmi-elder-care-scene-basic ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" style="max-height:150px"><figcaption style="font-size:.7em">reTerminal จริง (ขั้น 3 ภาพของโค้ช)</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก Emulator และจอ reTerminal จริง <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> ป้ายมุมล่างซ้ายคือป้ายสถานะ (SIM ทั้งคู่)</div>
 </div>
@@ -677,7 +677,7 @@ const CONFIG = {
 <ol class="steps" style="font-size:.7em">
 <li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a> กด <b>Open in Python</b> ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b> แล้วกด <b>▶ Run on Emulator</b></span></li>
 <li><span>ดูป้ายสถานะมุมล่างซ้ายของจอ</span></li>
-<li><span><b>ถ้ามีบอร์ด (Eva Kit / Dev Kit เท่านั้น ตัวอย่างนี้ไม่มีให้ reTerminal)</b> เลือก <b>PSoC Edge Eval Kit</b> เปิดตัวอย่างเดียวกัน กด <b>Open in Python</b> แล้ว <b>Program to Device</b> ดูป้ายมุมล่างซ้ายบนจอบอร์ด</span></li>
+<li><span><b>ถ้ามีบอร์ด</b> เลือก <b>PSoC Edge Eval Kit</b> (Eva Kit / Dev Kit) หรือ <b>BENTO RPi (reTerminal)</b> เปิดตัวอย่างเดียวกัน กด <b>Open in Python</b> แล้ว <b>Program to Device</b> ดูป้ายมุมล่างซ้ายบนจอบอร์ด</span></li>
 <li><span>อ่านโค้ด <code>draw_link()</code> บรรทัด 874–887: ป้ายมี 5 แบบ ยังไม่มีข้อมูล SIM LOST STALE ค่าเก่า LIVE<br>อ่านบรรทัด 78 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา</span></li>
 <li><span>อ่าน <code>on_sec_takeover()</code> บรรทัด 624–626: ถ้า <code>feed_lost()</code> ให้ใส่ <code>call_feed_lost</code> ในรายการเตือน</span></li>
 <li><span>กด <b>เริ่ม</b> ที่ภารกิจ <code>sec_takeover</code> ในแท็บ <b>ภารกิจ</b> ของ Scene แล้วดูการ์ดผ่าน</span></li>
@@ -783,13 +783,13 @@ clearTimeout(S.pending.timer);
 <div class="play" style="grid-template-columns:.7fr 1.5fr">
 <div>
 <div class="shot"><img src="img/steps/s12/s12-p27-gap.webp" alt="แอปผู้จัดการบนหน้าจอขนาดมือถือ แถบเตือนอันตราย (②) ปุ่มรับทราบเตือน (③) และข้อความบอร์ดรับแล้ว (④)" style="height:330px"></div>
-<div class="credit">เลข ② ③ ④ ตรงกับขั้นทางขวา (① คือแถบที่อยู่ ไม่อยู่ในภาพ) ภาพนี้ถ่ายจาก Chrome ที่จำลองจอมือถือ</div>
+<div class="credit">เลข ② ③ ④ ตรงกับขั้นทางขวา (① คือแถบที่อยู่ ไม่อยู่ในภาพ) ภาพนี้ถ่ายจาก Chrome ที่จำลองจอมือถือ ค่าและคำตอบรับในภาพส่งด้วยมือแทนบอร์ด (ทาง B)</div>
 </div>
 <div>
 <div class="lead" style="background:#e3f2fd;color:#124e78;font-size:.7em">เป้า: ผู้จัดการเห็นค่าจริงบนมือถือของตัวเอง ทาง B (โบรกเกอร์ห้องเรียน) เป็นทางหลัก ทาง A ใช้เมื่อโค้ชยืนยันว่าสะพานของ Scene ใช้ได้</div>
 <ol class="steps" style="font-size:.68em">
 <li><span>ทำทาง B ขั้น 1–6 (หน้าถัดไป) บนโน้ตบุ๊กให้ป้ายเป็น <b>ต่อแล้ว</b> ก่อน</span></li>
-<li><span>หา IP โน้ตบุ๊กที่ช่อง <b>IP เครื่องนี้</b> ในแผง <b>ต่อบอร์ด</b> ของ Scene</span></li>
+<li><span>หา IP โน้ตบุ๊กที่ช่อง <b>IP เครื่องนี้</b> ในแผง <b>ต่อบอร์ด</b> ของ Scene ถ้าขึ้น 127.0.0.1 ให้ใช้ IP ของโน้ตบุ๊กในวง Wi-Fi (ดูในตั้งค่าเครือข่ายของเครื่อง) และรู้ไว้ว่าการแชร์เปิดให้เครื่องในวงเดียวกันเห็น Scene</span></li>
 <li><span>มือถือเข้า Wi-Fi วงเดียวกัน เปิด Chrome พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code> ①</span></li>
 <li><span>ส่งค่าอันตราย ดูแถบแดง ② กด <b>รับทราบเตือน</b> ③ รอ "บอร์ดรับแล้ว" ④</span></li>
 </ol>
@@ -816,7 +816,7 @@ clearTimeout(S.pending.timer);
 <li><span>เปิด <b>broker.bentoedge.com/me</b> ดูชื่อผู้ใช้ (รหัสผ่านอยู่บนบัตร ไม่เขียนลงไฟล์)</span></li>
 <li><span><code>app.js</code> ตั้ง <code>CLASS_USER</code> = <code>"&lt;ชื่อผู้ใช้&gt;"</code> (พิมพ์เล็ก) บันทึกไฟล์</span></li>
 <li><span>เปิด <code>http://localhost:8000/</code> พิมพ์รหัสผ่านในช่องของแอป Chrome ถามบันทึกรหัสผ่าน กด <b>ไม่</b></span></li>
-<li><span>MQTT Explorer: Host <code>broker.bentoedge.com</code> Port <code>8886</code> ชื่อผู้ใช้และรหัสผ่านของตัวเอง เปิด Encryption (tls) กด Connect แล้ว subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code> (เครื่องส่วนกลาง: ใช้เสร็จลบการเชื่อมต่อ)</span></li>
+<li><span>MQTT Explorer: Host <code>broker.bentoedge.com</code> Port <code>8886</code> ชื่อผู้ใช้และรหัสผ่านของตัวเอง เปิด Encryption (tls) กด Connect แล้ว subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code> (เครื่องส่วนกลาง: ใช้เสร็จลบการเชื่อมต่อ) MQTT Explorer ที่พอร์ต 8886 ใช้ได้ทั้งสองทาง แต่ยังไม่ได้ทดสอบกับ broker ห้องเรียน</span></li>
 <li><span>Publish ไปหัวข้อท้ายหน้าแอป <code>.../elder/dev/eva-07/telemetry</code> เช่น <code>{"dev":"eva-07","seq":2,"level":92,"lvl":2,"alarms":["value_high"]}</code> (ไม่ติ๊ก retain)</span></li>
 <li><span>กด <b>รับทราบเตือน</b> กด <b>OK</b> ดูแถว <code>.../cmd</code> แล้วตอบที่ <code>.../ack</code> ด้วย <code>{"id":1,"ok":1,"why":"acked"}</code> (<code>id</code> ตรงกับใน <code>cmd</code>)</span></li>
 <li><span>มือถือเข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก เปิด <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code> พิมพ์รหัสผ่านอีกครั้ง Chrome ถามบันทึก กด <b>ไม่</b></span></li>

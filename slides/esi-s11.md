@@ -210,7 +210,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "สัญญาหัวข้อของ v0: ทุกสายรูปเดียวกัน" ก่อน</div>
 </div>
 
-<div class="no" style="font-size:.6em">ทำบน BENTO Emulator ได้ทุกขั้น ข้อที่เขียนว่า "ถ้ามีบอร์ด" ทำเมื่อมี Eva Kit หรือ reTerminal ขั้นที่รับค่า Eva Kit บน reTerminal จริงโค้ชสาธิต มีภาพสำรอง Eva Kit ไม่มี Modbus (ใช้ MQTT) ใบงาน sessions/s11-scene-integration/README.md ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="no" style="font-size:.6em">ทำบน BENTO Emulator ได้ทุกขั้น ข้อที่เขียนว่า "ถ้ามีบอร์ด" ทำเมื่อมี Eva Kit หรือ reTerminal ขั้นที่รับค่า Eva Kit บน reTerminal จริงโค้ชสาธิต มีภาพสำรอง Eva Kit ไม่มี Modbus (ใช้ MQTT) ใบงาน sessions/s11-scene-integration/README.md ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย <b>การบ้าน (ไม่อยู่ในเวลาในห้อง):</b> สนามของฉัน ความสามารถเพิ่มเติม และผสมจริง + จำลอง ขั้น B</div>
 
 ---
 
@@ -286,6 +286,8 @@ Embedded Systems Integration คาบ 11 / 15
 <p style="font-size:.7em;margin:.3em 0"><b>แล้วเตรียมทาง</b> กด <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> › <b>เปิดตัวช่วยตั้งค่า</b> เลือกการ์ด <b>Emulator บนเครื่องเดียวกัน</b> (ภาพล่าง) จากนั้นที่แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> เลื่อนลงถึงกล่องโค้ด 5 บรรทัด แล้วกดไอคอน <b>คัดลอก</b></p>
 </div>
 </div>
+
+<div class="think" style="font-size:.66em;margin:.2em 0"><b>อธิบาย 2 นาที:</b> บอกเพื่อนว่าการ์ด 3 ใบของตัวช่วย (Emulator บนเครื่องเดียวกัน, บอร์ดจริงใน Wi-Fi เดียวกัน, ห้องร่วม) ต่างกันที่ใครต่อกับใคร และทำไมวันนี้ใช้ใบแรกใบเดียว</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> กิจกรรม 1 ใช้โหมด 1 อย่างเดียว อย่ากด <b>จับคู่ BENTO IDE</b> ในแผง <b>แชร์และจับคู่</b> ถ้าจับคู่ ตัวอย่างจะส่งไปใต้ <code>esi/dev/&lt;ชื่อ&gt;/</code> แต่ชิ้นในไฟล์นี้ฟัง <code>esi/eva1/state</code> กับ <code>esi/rt1/state</code> จึงค้าง 0</div>
 
