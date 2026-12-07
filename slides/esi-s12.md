@@ -160,6 +160,8 @@ Embedded Systems Integration · คาบ 12 / 15
 
 ---
 
+<style scoped>section table{font-size:.72em} section td,section th{padding:2px 8px}</style>
+
 ## วันนี้เราจะได้อะไร
 
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
@@ -537,8 +539,8 @@ Embedded Systems Integration · คาบ 12 / 15
 ## สั่งอะไรได้จากมือถือ: ระบบจริงเขาขีดเส้นไว้แล้ว
 
 <div class="duo" style="grid-template-columns:1fr">
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน"><figcaption><b>สั่งได้</b> รับทราบเตือน (มีคนไปดูแล้ว ไม่ใช่ปิดเหตุ) ปุ่มบนจอนี้คือ <code>ack()</code> บรรทัด 675</figcaption></figure>
-<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม หัวจอเขียนว่ารีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น"><figcaption><b>ห้ามสั่งจากจอนี้</b> รีเซ็ตสัญญาณไฟไหม้ (หัวจอ และคอมเมนต์บรรทัด 21) · กติกาคอร์ส: แอปสั่งได้แค่รับทราบ ไม่สั่งเดินเครื่อง หยุดฉุกเฉิน หรือปลดล็อกประตู</figcaption></figure>
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน" style="max-height:180px;object-fit:contain"><figcaption><b>สั่งได้</b> รับทราบเตือน (มีคนไปดูแล้ว ไม่ใช่ปิดเหตุ) ปุ่มบนจอนี้คือ <code>ack()</code> บรรทัด 675</figcaption></figure>
+<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม หัวจอเขียนว่ารีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="max-height:180px;object-fit:contain"><figcaption><b>ห้ามสั่งจากจอนี้</b> รีเซ็ตสัญญาณไฟไหม้ (หัวจอ และคอมเมนต์บรรทัด 21) · กติกาคอร์ส: แอปสั่งได้แค่รับทราบ ไม่สั่งเดินเครื่อง หยุดฉุกเฉิน หรือปลดล็อกประตู</figcaption></figure>
 </div>
 
 <div class="warn">หยุดฉุกเฉินและอินเตอร์ล็อกอยู่ที่ตัวเครื่องเสมอ · ดูหัวจอซ้าย: "รีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น"</div>
