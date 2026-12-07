@@ -216,6 +216,15 @@ Embedded Systems Integration คาบ 2 จาก 15
 <li><span><b>ด่าน 3</b> แผ่นสายโซ่ 4 กล่องของหน้างานฉัน ทุกกล่องเขียนของจริง ไม่ใช่ "วัดค่า" ลอย ๆ (งานรวม)</span></li>
 </ul>
 
+<div class="cols">
+<div>
+<div class="goal"><b>แฟ้มหลักฐาน 3 ชิ้น</b><br>1. ภาพจอ Emulator ที่เกจขยับตามลูกบิด<br>2. บรรทัดที่แก้ใน Hello World<br>3. แผ่นสายโซ่ 4 กล่องของหน้างานฉัน</div>
+</div>
+<div>
+<div class="coach"><b>ไปต่อ 1 ข้อ</b> โค้ชเขียน 1 บรรทัดในแฟ้มหลักฐาน ว่าคาบหน้าควรลองอะไรเพิ่ม</div>
+</div>
+</div>
+
 <div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช<br><b>ผ่าน</b> ดูจากสิ่งที่โค้ชเห็นบนจอ คำว่า "เข้าใจแล้ว" ไม่นับ ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
 ---
@@ -452,7 +461,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <li><span><b>รัน</b> กด <b>Run on Emulator</b> นับข้อความบนจอจำลอง เทียบกับที่ทาย</span></li>
 <li><span><b>แก้ 1 จุด</b> เปลี่ยน <code>"Hello BUU!"</code> เป็น <code>"Hello Table 07"</code> (ใช้เลขโต๊ะของเรา) กด <b>Run on Emulator</b> อีกครั้ง</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> พื้นสีน้ำเงิน ข้อความ 5 บรรทัด ข้อความกลางจอเปลี่ยนตามที่แก้ ช่อง TERMINAL ขึ้น <code>ex01_hello_world: done - widgets stay on screen</code></div>
+<div class="see"><b>ควรเห็น</b> พื้นสีน้ำเงิน ข้อความหลายบรรทัด (ในโค้ดมี 6 ป้าย แต่แถบส้มท้ายตัวอย่างทับบรรทัดที่ 4 จอจึงเห็น 5 ข้อความ ให้นับเฉพาะป้ายก่อนลูป <code>ui.poll</code>) ข้อความกลางจอเปลี่ยนตามที่แก้ ช่อง TERMINAL ขึ้น <code>ex01_hello_world: done - widgets stay on screen</code></div>
 </div>
 </div>
 
@@ -508,13 +517,13 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 ## จอแย่ vs จอดี: ค่าเดียวกัน คนละความหมาย
 
 <div class="duo">
-<figure><img src="img/steps/s02/s02-pvg-poor.webp" alt="จอ dash-capsense แสดงตัวเลขดิบ วงจุดที่อ่านยาก" style="max-height:230px"><figcaption><b>ก่อน</b> <code>dash-capsense</code> ตัวเลขดิบ คนต้องเดินมาอ่านแล้วคิดเองว่าปกติไหม</figcaption></figure>
-<figure><img src="img/steps/s02/s02-pvg-good.webp" alt="เกจวงโค้งและจอบ่อปลา วงจุดที่อ่านง่าย" style="max-height:230px"><figcaption><b>หลัง</b> <code>aiot-lvgl-sec3-eva-ex02-arc-gauge</code> กับ <code>hmi-farm-fish-pond</code> เกจ เลขใหญ่ และคำบอกสถานะ</figcaption></figure>
+<figure><img src="img/steps/s02/s02-pvg-poor.webp" alt="จอ dash-capsense ขึ้นข้อความสถานะ Released, 0 % และ Events 0 ในกรอบ ① โดยไม่มีคำบอกว่าปกติหรือไม่" style="max-height:230px"><figcaption><b>ก่อน</b> <code>dash-capsense</code> ① ขึ้นแค่สถานะดิบ (<code>Released</code>, <code>0 %</code>, <code>Events: 0</code>) คนมอง ต้องเดาเองว่าแบบนี้ปกติหรือไม่</figcaption></figure>
+<figure><img src="img/steps/s02/s02-05-fish-pond.webp" alt="จอ hmi-farm-fish-pond ในกรอบ ① วงแหวนสีเขียว เลข 5.0 mg/L ตัวใหญ่ และคำว่า ปลอดภัย" style="max-height:230px"><figcaption><b>หลัง</b> <code>hmi-farm-fish-pond</code> ① วงแหวนเขียว เลขใหญ่ <code>5.0 mg/L</code> และคำว่า <b>ปลอดภัย</b> อ่านจบในครั้งเดียวโดยไม่ต้องเดา</figcaption></figure>
 </div>
 
 <div style="font-size:.74em;line-height:1.35;margin:.3em 0">
-<p><b>สีเทา = ปกติ</b> สีมีไว้บอกสิ่งที่ผิดปกติเท่านั้น (เหมือนที่เราแก้เกจเป็นสีเทาในกิจกรรม 1)</p>
-<p><b>ระดับของจอ</b> Scene ทั้งหน้างาน = L1 จอหลักของ Eva = L2 หน้าค่าเซนเซอร์หนึ่งตัว = L3 ช่อง TERMINAL = L4 ตัวเลขดิบเหมาะกับ L3 และ L4 ของช่าง ไม่ใช่จอที่คนหน้างานมองทั้งวัน</p>
+<p><b>ใช้สีให้น้อยที่สุดที่ยังบอกสถานะได้</b> หลักของจอระดับ L1–L2 คือสีเด่นไว้บอกสิ่งผิดปกติ ตัวอย่างบ่อปลาข้างบนยังใช้สีเขียวตอนปกติ เทียบกับหลักนี้แล้วเห็นอะไร</p>
+<p><b>ระดับของจอ (การจัดของคอร์สนี้)</b> Scene ทั้งหน้างาน = L1 จอหลักของ Eva = L2 หน้าค่าเซนเซอร์หนึ่งตัว = L3 ช่อง TERMINAL = L4 ตัวเลขดิบเหมาะกับ L3 และ L4 ของช่าง ไม่ใช่จอที่คนหน้างานมองทั้งวัน</p>
 </div>
 
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b><br>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง): มองจากอีกฝั่งบ่อก็รู้ว่าออกซิเจนปกติไหม ไม่ต้องเดินไปอ่าน. เห็นด้วยไหม เพราะอะไร</div>
