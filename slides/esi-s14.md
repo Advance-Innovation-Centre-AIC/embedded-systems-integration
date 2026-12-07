@@ -40,6 +40,7 @@ section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
 section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
 section.sec a { color:#fff; text-decoration:underline; }
 section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+section.sec table.prep th, section.sec table.prep td { background:rgba(0,0,0,.28); color:#fff; border:1px solid rgba(255,255,255,.4); padding:.3em .5em; text-align:left; vertical-align:top; } section.sec table.prep th { background:rgba(0,0,0,.5); } section.sec table.prep tr { background:none; }
 .chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
 .chal b { color:#bf360c; }
 section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
@@ -245,8 +246,15 @@ Embedded Systems Integration · คาบ 14 / 15
 # ปูพื้นก่อนลงมือ: สี่ภาพของความเสถียร
 
 <div class="anim-in">
-<div class="flow"><b>ต่อใหม่<br>แบบถอยห่าง</b><i>→</i><b>heartbeat<br>แยกจาก alert</b><i>→</i><b>จอรอด<br>เน็ตหลุด</b><i>→</i><b>รับทราบ<br>ไม่เท่ากับแก้</b></div>
-<div class="lead">โค้ชถอดปลั๊กเราเตอร์ระหว่างรันสองตัวอย่าง ดูว่าอะไรรอด อะไรดับ แล้วเราลองเองทีละภาพ</div>
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.68em;line-height:1.3;color:#fff">
+<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<tbody>
+<tr><td><b>1 ต่อใหม่แบบถอยห่าง</b></td><td>ถอดปลั๊กเราเตอร์ระหว่างรัน ถามห้องว่า "บอร์ดควรรอกี่วินาทีก่อนลองต่อใหม่"</td><td>เปิด <code>aiot-s12-03-reconnect-backoff</code> กด Run on Emulator ดู ครั้งถัดไปรออีก (ms) ไต่ 2000 → 4000 → 8000</td><td>เขียนลูปต่อใหม่ที่ไม่รัว broker และกลับมารอสั้นเมื่อต่อได้แล้ว</td></tr>
+<tr><td><b>2 heartbeat กับ alert</b></td><td>ชี้สามการ์ด ถามห้องว่า "ค่านิ่งเพราะสบายดี หรือเพราะบอร์ดหลุด ดูจากอะไร"</td><td>เปิด <code>aiot-s12-04-heartbeat-and-alert</code> ดู beat เพิ่มสม่ำเสมอ alert ขึ้นเฉพาะตอนค่าข้ามเส้นแดง</td><td>แยกสัญญาณ "ยังอยู่" ออกจาก "เปลี่ยน" จอจึงบอกได้ว่าบอร์ดหลุด ไม่ใช่แค่ค่านิ่ง</td></tr>
+<tr><td><b>3 จอรอดเน็ตหลุด</b></td><td>ชี้เส้นฟ้ากับเส้นเขียว ถามห้องว่า "จอโชว์ -19 °C เฉย ๆ ตอนเน็ตหลุด คนหน้างานเข้าใจว่าอะไร"</td><td>เปิด <code>aiot-s12-05-hmi-survives-offline</code> ลากสไลเดอร์ ดูค่าบนจอเปลี่ยนทันที ส่วน ส่งไม่ออก ไต่ขึ้น</td><td>จอหน้างานใช้ได้ต่อตอนเน็ตหลุด และบอกคนหน้างานว่าค่านี้ค้างมานานเท่าไร</td></tr>
+<tr><td><b>4 รับทราบไม่เท่ากับแก้</b></td><td>ชี้ภาพแถบหายแต่โล่ยังแดง ถามห้องว่า "กดรับทราบแล้ว ปัญหาหายไหม"</td><td>ใน Scene เลือก ถังน้ำเล็ก เปิดแผงช่าง กด ใบรับรองของ VT-1 หมดอายุ แล้วกด รับทราบ</td><td>ทำปุ่มรับทราบที่ปิดเสียงได้ แต่สถานะเตือนอยู่จนเหตุหายจริง</td></tr>
+</tbody></table>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 16 นาที · วิดีโอ 2 คลิป ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -284,22 +292,6 @@ Embedded Systems Integration · คาบ 14 / 15
 
 ---
 
-<!-- video:VbMKRb6SmX8 -->
-## ดูวิดีโอ: Watchdog Timer - What is it, and how to use it in MicroPython
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/VbMKRb6SmX8" title="Watchdog Timer - What is it, and how to use it in MicroPython" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Watchdog Timer - What is it, and how to use it in MicroPython</b><br>ช่อง Kevin McAleer · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=VbMKRb6SmX8" target="_blank" rel="noopener">youtube.com/watch?v=VbMKRb6SmX8</a></p>
-<p><b>ดูอะไร:</b> ดูว่า watchdog รีเซ็ตบอร์ดเองเมื่อโปรแกรมค้าง ถ้าเราไม่ได้ป้อนมันตามเวลา (คลิปใช้บอร์ดอื่น Eva Kit รุ่นนี้ไม่มี watchdog ให้โปรแกรมใช้ เราจึงเฝ้าลูปเองในโปรแกรม)</p>
-<p><b>ดูแล้วตอบ:</b> ในลูปของเรา เราควรป้อน watchdog ตรงไหน จึงจะจับอาการค้างได้จริง</p>
-</div>
-</div>
-
----
-
-<!-- /video:VbMKRb6SmX8 -->
-
 ## ลองเล่น: ถอยห่างแล้วรีเซ็ต
 
 <div class="play">
@@ -336,22 +328,6 @@ Embedded Systems Integration · คาบ 14 / 15
 </div>
 
 ---
-
-<!-- video:dNy9GEXngoE -->
-## ดูวิดีโอ: MQTT Last Will and Testament | MQTT Essentials Part 10
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/dNy9GEXngoE" title="MQTT Last Will and Testament | MQTT Essentials Part 10" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>MQTT Last Will and Testament | MQTT Essentials Part 10</b><br>ช่อง HiveMQ · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=dNy9GEXngoE" target="_blank" rel="noopener">youtube.com/watch?v=dNy9GEXngoE</a></p>
-<p><b>ดูอะไร:</b> ดูว่า broker ประกาศแทนเราได้เมื่อบอร์ดหลุดไปโดยไม่ได้บอกลา</p>
-<p><b>ดูแล้วตอบ:</b> จอของเราจะรู้ได้อย่างไรว่าบอร์ดเงียบเพราะหลุด ไม่ใช่เพราะค่าไม่เปลี่ยน</p>
-</div>
-</div>
-
----
-
-<!-- /video:dNy9GEXngoE -->
 
 ## ลองเล่น: สอง timer ในบอร์ดเดียว
 
@@ -810,6 +786,38 @@ Embedded Systems Integration · คาบ 14 / 15
 ---
 
 <!-- clip:end -->
+
+<!-- video:VbMKRb6SmX8 -->
+## การบ้าน ดูวิดีโอ: Watchdog Timer - What is it, and how to use it in MicroPython
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/VbMKRb6SmX8" title="Watchdog Timer - What is it, and how to use it in MicroPython" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Watchdog Timer - What is it, and how to use it in MicroPython</b><br>ช่อง Kevin McAleer · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=VbMKRb6SmX8" target="_blank" rel="noopener">youtube.com/watch?v=VbMKRb6SmX8</a></p>
+<p><b>ดูอะไร:</b> ดูว่า watchdog รีเซ็ตบอร์ดเองเมื่อโปรแกรมค้าง ถ้าเราไม่ได้ป้อนมันตามเวลา (คลิปใช้บอร์ดอื่น Eva Kit รุ่นนี้ไม่มี watchdog ให้โปรแกรมใช้ เราจึงเฝ้าลูปเองในโปรแกรม)</p>
+<p><b>ดูแล้วตอบ:</b> ในลูปของเรา เราควรป้อน watchdog ตรงไหน จึงจะจับอาการค้างได้จริง</p>
+</div>
+</div>
+
+---
+
+<!-- /video:VbMKRb6SmX8 -->
+
+<!-- video:dNy9GEXngoE -->
+## การบ้าน ดูวิดีโอ: MQTT Last Will and Testament | MQTT Essentials Part 10
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/dNy9GEXngoE" title="MQTT Last Will and Testament | MQTT Essentials Part 10" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>MQTT Last Will and Testament | MQTT Essentials Part 10</b><br>ช่อง HiveMQ · ราว 5 นาที<br><a href="https://www.youtube.com/watch?v=dNy9GEXngoE" target="_blank" rel="noopener">youtube.com/watch?v=dNy9GEXngoE</a></p>
+<p><b>ดูอะไร:</b> ดูว่า broker ประกาศแทนเราได้เมื่อบอร์ดหลุดไปโดยไม่ได้บอกลา</p>
+<p><b>ดูแล้วตอบ:</b> จอของเราจะรู้ได้อย่างไรว่าบอร์ดเงียบเพราะหลุด ไม่ใช่เพราะค่าไม่เปลี่ยน</p>
+</div>
+</div>
+
+---
+
+<!-- /video:dNy9GEXngoE -->
 
 <!-- _class: sec -->
 
