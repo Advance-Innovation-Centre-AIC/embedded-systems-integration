@@ -532,7 +532,7 @@ level = ir[0] / 10             # 599 -> 59.9 %
 |---|---|
 | Flow, Blocks, Python และ C | เส้นทางเขียนโปรแกรม ลากต่อสาย ต่อบล็อก พิมพ์ MicroPython หรือพิมพ์ภาษา C |
 | **Welcome** | เลือกบอร์ดที่นี่ก่อนเปิดโปรเจกต์ เพราะการเปิดโปรเจกต์ไม่เปลี่ยนบอร์ดของ IDE ให้ |
-| **Connect** | ต่อบอร์ดผ่านสาย USB (WebSerial) reTerminal ต่อด้วย PIN 6 หลักแทน |
+| **Connect** | ต่อบอร์ดผ่านสาย USB (WebSerial) reTerminal ต่อด้วย PIN แทน |
 | **Compile** และ **Run on Emulator** | ตรวจว่าคอมไพล์ผ่านโดยไม่รัน และรันใน Emulator ทันที (Ctrl+Enter) ตามลำดับ |
 | **Program to Device** | ส่ง BENTO App ลงบอร์ดที่ต่ออยู่แล้วเริ่มรันใหม่ |
 | **Save Project** และ **Open Project** | เก็บโปรแกรมเป็น .zip และเปิด .zip กลับมา ตามลำดับ |
