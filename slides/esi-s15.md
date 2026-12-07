@@ -182,9 +182,9 @@ Embedded Systems Integration คาบ 15 จาก 15
 | <img src="img/course/s00-thumb.webp" alt="BENTO Scene เปิดชุดระบบ" style="filter:none"> | **กิจกรรม 1 ตั้งโต๊ะ 30 วินาที** เปิด <code>hmi-logistics-scene-basic</code> ใน Emulator กับ Scene | ช่างเปิดเครื่องที่หน้างานให้พร้อมก่อนผู้จัดการมาดู |
 | <img src="img/steps/s02/s02-06-scene-3modes.webp" alt="ตัวช่วยตั้งค่าของ Scene การ์ดสามโหมด" style="filter:none"> | **กิจกรรม 2 เล่าปัญหาและทางแก้ 1 นาที** ชี้สายโซ่ I/O → บอร์ด → จอ → Scene แล้วบอกโหมดที่ใช้ | ผู้จัดการคลังต้องรู้ว่าระบบช่วยใคร ก่อนตัดสินใจใช้ |
 | <img src="img/course/s15-man-trap-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass ภารกิจ Person trapped in a freezer" style="filter:none"> | **กิจกรรม 3 สาธิตสดครบเส้นทาง** ซ้อมกับภารกิจ <code>man_trap</code> ที่ Scene ตัดสินว่าผ่าน | คนติดในห้องแช่แข็ง ระบบต้องเตือนทุกครั้ง |
-| <img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอตัวอย่าง aiot-s12-05 ขณะเน็ตหลุด" style="filter:none"> | **กิจกรรม 4 ถอดเน็ตให้จอบอกออฟไลน์** <code>aiot-s12-05-hmi-survives-offline</code> | เน็ตโรงงานหลุดตอนดึก จอหน้างานต้องบอกว่าค่าไม่สด |
+| <img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอตัวอย่าง aiot-s12-05 ขณะเน็ตหลุด" style="filter:none"> | **กิจกรรม 4 ของพังแล้วจอบอก** บนบอร์ดจริงถอดเน็ต <code>aiot-s12-05-hmi-survives-offline</code> ใน Emulator ให้ broker ปฏิเสธ | เน็ตโรงงานหลุดตอนดึก จอหน้างานต้องบอกว่าค่าไม่สด |
 | <img src="img/course/s15-man-trap-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail เพราะชื่อคำเตือนผิด" style="filter:none"> | **งานรวม ตอบคำถามและแก้สด** ซ้อมแก้ <code>man_trap_FZ2</code> เป็น <code>man_trap_FZ3</code> (บรรทัด 554) แล้วแก้กลับ | ชื่อเตือนผิดตัวเดียว ระบบเฝ้าระวังก็มองไม่เห็นเหตุ |
-| <img src="img/ex/hmi-ev-scene-pro.webp" alt="จอ hmi-ev-scene-pro ภาพรวมลานจอดรถไฟฟ้า" style="filter:none"> | **ไม่บังคับ ดูหลายไซต์ในภาพเดียว** <code>hmi-farm-scene-pro</code> <code>hmi-logistics-scene-pro</code> <code>hmi-ev-scene-pro</code> (อ่านใน Emulator) | สำนักงานใหญ่เห็นสามไซต์ในภาพรวมเดียว |
+| <img src="img/ex/hmi-ev-scene-pro.webp" alt="จอ hmi-ev-scene-pro ภาพรวมลานจอดรถไฟฟ้า" style="filter:none"> | **ไม่บังคับ ดูหลายไซต์ในภาพเดียว** รัน <code>hmi-ev-scene-pro</code> ใน Emulator อีกสองไซต์ดูจากภาพ | สำนักงานใหญ่เห็นสามไซต์ในภาพรวมเดียว |
 
 <div class="timeline">
 <div style="flex:10;background:#37474f"><b>0:00</b>เปิดงาน</div>
@@ -203,7 +203,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "จอแย่ vs จอดี: สไลด์บรรยาย กับภาพก่อนและหลังที่มีตัวเลข"</div>
 </div>
 
-<div class="credit">ภารกิจจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) ที่โค้ชรันใน Emulator ไม่มีบอร์ดใช้ Emulator ได้ทุกขั้น reTerminal โค้ชสาธิต ใบงาน sessions/s15-demo-day/README.md</div>
+<div class="credit">ภารกิจจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) ที่โค้ชรันใน Emulator ไม่มีบอร์ดใช้ Emulator ได้ทุกกิจกรรม ยกเว้นขั้นที่เขียนว่า "บนบอร์ดจริง" reTerminal โค้ชสาธิต ใบงาน sessions/s15-demo-day/README.md</div>
 
 ---
 
@@ -213,7 +213,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <ul class="gate" style="font-size:.7em">
 <li><span><b>ด่าน 1</b> เริ่มพูดภายใน 30 วินาที และสไลด์ของเราชื่อ "ผังข้อมูล 4 ชิ้น" มีสายโซ่ครบ 4 กล่องพร้อมชื่อโหมดที่ใช้ (กิจกรรม 1–2)</span></li>
-<li><span><b>ด่าน 2</b> กรรมการเห็นครบ 5 ขั้น ถอดเน็ตแล้วจอบอกออฟไลน์ และจบภายใน 5:00 (กิจกรรม 3–4)</span></li>
+<li><span><b>ด่าน 2</b> กรรมการเห็นครบ 5 ขั้น ของพังแล้วจอบอก (บอร์ดจริงถอดเน็ต Emulator ให้ broker ปฏิเสธ) และจบภายใน 5:00 (กิจกรรม 3–4)</span></li>
 <li><span><b>ด่าน 3</b> ตอบคำถามโค้ดด้วยคำของตัวเอง แก้ 1 จุดแล้วเห็นผลบนจอภายใน 2 นาที (งานรวม)</span></li>
 </ul>
 
@@ -261,9 +261,9 @@ Embedded Systems Integration คาบ 15 จาก 15
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.6em;line-height:1.3;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ MVP ห้องเย็น" style="height:46px;filter:none;border-radius:4px"><br><b>1 ช่อง 8 นาที</b></td><td>ชี้ช่อง 8 นาทีและ 5 ขั้น แล้วกดกริ่งให้ฟัง 1 ครั้ง</td><td>จับเวลาให้เพื่อนเล่าขั้น ① กับ ② ต้องจบใน 1:00</td><td>กริ่งที่ 4:00 ดังตอนเรายังสาธิตสดอยู่ ไม่ใช่ยังเล่าสไลด์</td></tr>
+<tr><td><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ MVP ห้องเย็น" style="height:46px;filter:none;border-radius:4px"><br><b>1 ช่อง 8 นาที</b></td><td>ชี้ช่อง 8 นาทีและ 5 ขั้น แล้วกดกริ่งให้ฟัง 1 ครั้ง</td><td>จับเวลาให้เพื่อนเล่าช่วง ① กับ ② ต้องจบใน 1:00</td><td>กริ่งที่ 4:00 ดังตอนเรายังสาธิตสดอยู่ ไม่ใช่ยังเล่าสไลด์</td></tr>
 <tr><td><img src="img/steps/s02/s02-06-scene-3modes.webp" alt="การ์ดสามโหมด" style="height:46px;filter:none;border-radius:4px"><br><b>2 สายโซ่ + โหมด</b></td><td>ชี้สายโซ่ 4 กล่องในหน้ากิจกรรม 2 และการ์ดโหมดในตัวช่วยตั้งค่า</td><td>เปิดสไลด์ของเราชื่อ "ผังข้อมูล 4 ชิ้น" เขียนชื่อโหมดที่ใช้ใต้สายโซ่</td><td>กรรมการรู้ว่าค่าวิ่งจากไหนไปไหน และต่อกันแบบไหน</td></tr>
-<tr><td><img src="img/ex/hmi-ev-scene-pro.webp" alt="จอ hmi-ev-scene-pro" style="height:46px;filter:none;border-radius:4px"><br><b>3 จอแย่ vs จอดี</b></td><td>วางภาพก่อนกับหลังคู่กัน ชี้ตัวเลขที่เปลี่ยน</td><td>เลือกภาพก่อนและหลังของ MVP ตัวเอง 1 คู่ พร้อมตัวเลข 1 ตัว</td><td>เรื่องในขั้น ④ ที่มีตัวเลข ไม่ใช่แค่ความรู้สึก</td></tr>
+<tr><td><img src="img/ex/hmi-ev-scene-pro.webp" alt="จอ hmi-ev-scene-pro" style="height:46px;filter:none;border-radius:4px"><br><b>3 จอแย่ vs จอดี</b></td><td>วางภาพก่อนกับหลังคู่กัน ชี้ตัวเลขที่เปลี่ยน</td><td>เลือกภาพก่อนและหลังของ MVP ตัวเอง 1 คู่ พร้อมตัวเลข 1 ตัว</td><td>เรื่องในช่วง ④ ที่มีตัวเลข ไม่ใช่แค่ความรู้สึก</td></tr>
 <tr><td><img src="img/course/s14-sim-fallback.webp" alt="ป้าย SIM" style="height:46px;filter:none;border-radius:4px"><br><b>4 ของพัง</b></td><td>ตั้ง <code>BROKER = ""</code> กด <b>Run on Emulator</b> ให้ดูป้าย SIM</td><td>กด <b>Run on Emulator</b> ไฟล์ของตัวเอง 1 ครั้งตอนเน็ตยังดี</td><td>Emulator พร้อมใช้ แม้ Wi-Fi ห้องล่มตอนถึงคิว</td></tr>
 </tbody></table>
 </div>
@@ -301,20 +301,20 @@ Embedded Systems Integration คาบ 15 จาก 15
 </svg>
 </div>
 
-<p style="font-size:.7em;margin:.1em 0"><b>ขั้น ③ สาธิตสด</b> กรรมการต้องเห็นครบ 5 ขั้นตามภาพ (+ ระดับ 2 ถ้าทำได้)</p>
+<p style="font-size:.7em;margin:.1em 0"><b>ช่วง ③ สาธิตสด</b> กรรมการต้องเห็นครบ 5 ขั้นตามภาพ (+ ระดับ 2 ถ้าทำได้)</p>
 
 <div class="trio anim-in" style="grid-template-columns:repeat(6,1fr);gap:8px">
-<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอปกติ ทุกห้องปกติ" style="max-height:92px"><figcaption style="font-size:.66em"><b>1 ปกติ</b> ยังไม่มีเตือน</figcaption></figure>
-<figure><img src="img/course/app-danger.webp" alt="แถบแดงอันตราย" style="max-height:92px"><figcaption style="font-size:.66em"><b>2 เกิดเหตุ</b> จอเตือน</figcaption></figure>
+<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ hmi-logistics-scene-basic ขึ้น ทุกห้องปกติ" style="max-height:92px"><figcaption style="font-size:.66em"><b>1 ปกติ</b> จอขึ้น "ทุกห้องปกติ"</figcaption></figure>
+<figure><img src="img/course/s15-man-trap-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass ภารกิจ man_trap" style="max-height:92px"><figcaption style="font-size:.66em"><b>2 เกิดเหตุ</b> Scene ก่อเหตุ บอร์ดเตือนทัน</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ค่ากระโดดวูบเดียว ยืนยัน 3 รอบยังไม่เตือน" style="max-height:92px"><figcaption style="font-size:.66em"><b>3 ไม่ควรเตือน</b> ค่าวูบเดียว ไม่เตือน</figcaption></figure>
-<figure><img src="img/course/app-template-demo.webp" alt="มือถือเห็นค่าเดียวกัน" style="max-height:92px"><figcaption style="font-size:.66em"><b>4 มือถือ</b> เห็นค่าเดียวกัน</figcaption></figure>
-<figure><img src="img/course/app-acked.webp" alt="สั่งกลับแล้วบอร์ดตอบรับ" style="max-height:92px"><figcaption style="font-size:.66em"><b>5 สั่งกลับ</b> รับทราบแล้วบอร์ดตอบรับ</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอรอดเน็ตหลุด" style="max-height:92px"><figcaption style="font-size:.66em"><b>ระดับ 2</b> ถอดเน็ต จอบอกออฟไลน์ ต่อกลับเอง</figcaption></figure>
+<figure><img src="img/course/app-template-demo.webp" alt="แอปในโหมดสาธิต ป้ายข้อมูลปลอม ไม่ได้ต่อบอร์ด" style="max-height:92px"><figcaption style="font-size:.66em"><b>4 มือถือ</b> ค่าเดียวกับจอบอร์ด *</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="แอปในโหมดสาธิต ปุ่มรับทราบเตือนและข้อความบอร์ดรับแล้ว" style="max-height:92px"><figcaption style="font-size:.66em"><b>5 สั่งกลับ</b> บอร์ดตอบรับ *</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอ aiot-s12-05 ป้าย net: online" style="max-height:92px"><figcaption style="font-size:.66em"><b>ระดับ 2</b> ของพังแล้วจอบอก</figcaption></figure>
 </div>
 
-<div class="no" style="font-size:.66em">มือถือทางสะพานอ่านอย่างเดียว คำสั่ง (รับทราบ) ส่งจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจากจอ reTerminal ใช้คลิปสำรองแทนได้บางช่วง แต่ต้องบอกว่าช่วงไหน</div>
+<div class="no" style="font-size:.66em">* ภาพจากโหมดสาธิตของแอป (ข้อมูลจำลอง) — ของจริงจะขึ้นค่าเดียวกับจอบอร์ด ขั้น 4–5 ต้องให้กรรมการเห็นจอมือถือสดของเราเอง มือถือทางสะพานอ่านอย่างเดียว คำสั่งส่งจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจอ reTerminal ใช้คลิปสำรองแทนได้บางช่วง แต่ต้องบอกว่าช่วงไหน</div>
 
-<div class="credit">กรรมการ: โค้ช + แขกจากหน้างาน (ถ้ามี) คะแนนใช้ค่าเฉลี่ย ภาพจาก BENTO Emulator และแม่แบบ Mobile App</div>
+<div class="credit">กรรมการ: โค้ช + แขกจากหน้างาน (ถ้ามี) คะแนนใช้ค่าเฉลี่ย ภาพจาก BENTO Emulator, BENTO Scene 0.7.3 และแม่แบบ Mobile App</div>
 
 ---
 
@@ -323,9 +323,9 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div class="play">
 <div>
 <div class="trio">
-<figure><img src="img/course/s10-pos-board-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ดและคำว่า Connected" style="max-height:170px"><figcaption style="font-size:.7em">แผง <b>ต่อบอร์ด</b> ของ Scene (ภาพจาก <code>hmi-pos-scene-basic</code>)</figcaption></figure>
-<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ HMI ของ hmi-logistics-scene-basic" style="max-height:170px"><figcaption style="font-size:.7em">จอ HMI <code>hmi-logistics-scene-basic</code> ใน Emulator</figcaption></figure>
-<figure><img src="img/course/app-template-demo.webp" alt="มือถือ" style="max-height:170px"><figcaption style="font-size:.7em">มือถือ ใต้กล้องเอกสาร</figcaption></figure>
+<figure><img src="img/course/s10-pos-board-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ดและคำว่า Connected" style="max-height:170px"><figcaption style="font-size:.7em">แผง <b>ต่อบอร์ด</b> (ภาษาอังกฤษ: Connect a board) ของ <code>hmi-pos-scene-basic</code> ภาพนี้ไม่มีช่องคำนำหน้าหัวข้อ</figcaption></figure>
+<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ HMI ของ hmi-logistics-scene-basic ป้าย SIM NO BROKER" style="max-height:170px"><figcaption style="font-size:.7em">จอ HMI <code>hmi-logistics-scene-basic</code> ใน Emulator ภาพนี้ยังไม่ต่อ broker จึงขึ้นป้าย SIM</figcaption></figure>
+<figure><img src="img/course/app-template-demo.webp" alt="แอปในโหมดสาธิต ป้ายข้อมูลปลอม ไม่ได้ต่อบอร์ด" style="max-height:170px"><figcaption style="font-size:.7em">ภาพจากโหมดสาธิตของแอป (ข้อมูลจำลอง) — ของจริงจะขึ้นค่าเดียวกับจอบอร์ด</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3, BENTO Emulator และแม่แบบ Mobile App</div>
 </div>
@@ -334,7 +334,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <ol class="steps">
 <li><span>ต่อจอโน้ตบุ๊กเข้าโปรเจกเตอร์ แล้วเปิด Scene ที่ระบบของสายเรา (ยังไม่ใช่ กด <b>เปลี่ยนระบบ</b> แล้วเลือก)</span></li>
 <li><span>เปิดจอ HMI ของ MVP ใน BENTO Emulator (ถ้ามีบอร์ด เปิดบน Eva Kit)</span></li>
-<li><span>วางมือถือใต้กล้องเอกสารให้กรรมการเห็นจอ</span></li>
+<li><span>วางมือถือใต้กล้องเอกสารให้กรรมการเห็นจอแอปสดของเรา</span></li>
 <li><span>บอกชื่อสายและ PREFIX (อ่านจากช่อง <b>คำนำหน้าหัวข้อ</b> ในแผงต่อบอร์ดของ Scene)</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แผง <b>ต่อบอร์ด</b> ขึ้นชื่อบอร์ดของเรากับคำว่า <b>Connected</b> <b>ผ่านเมื่อ</b> เริ่มพูดประโยคแรกภายใน 30 วินาทีหลังคนก่อนหน้าจบ <b>ไม่มีบอร์ด</b> ทำได้ครบใน Emulator</div>
@@ -394,36 +394,36 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/course/s15-man-trap-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 0.1 s ภารกิจ Person trapped in a freezer" style="filter:none"><figcaption>ซ้อมกับ <code>hmi-logistics-scene-basic</code> ภารกิจ <code>man_trap</code>: Scene ตัดสิน <b>ผ่าน</b></figcaption></figure>
-<figure><img src="img/course/app-template-demo.webp" alt="มือถือเห็นค่าเดียวกัน"><figcaption>มือถือเห็นค่าเดียวกัน</figcaption></figure>
+<figure><img src="img/course/s15-man-trap-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 0.1 s ภารกิจ Person trapped in a freezer" style="filter:none"><figcaption>ข้อ 2 <code>man_trap</code> บอร์ดเตือนทัน Scene ตัดสิน <b>ผ่าน</b></figcaption></figure>
+<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ ตอนค่ากระโดดวูบเดียว"><figcaption>ข้อ 3 ค่าวูบเดียว ป้าย "ยืนยัน 3 รอบ" ไม่เปลี่ยน</figcaption></figure>
 </div>
-<div class="credit">ภาพภารกิจจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) ที่โค้ชรันใน Emulator ภาพมือถือจากแม่แบบ Mobile App</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) ที่โค้ชรันใน Emulator และ BENTO Emulator</div>
 </div>
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ค่ากระโดดขึ้นครั้งเดียว จอของเราจะเตือนไหม เพราะบรรทัดไหน</div>
-<ol class="steps">
-<li><span>ตอนปกติ: จอยังไม่มีเตือน</span></li>
-<li><span>ทำให้เกิดเหตุ: จอเตือน</span></li>
-<li><span>กรณี "ไม่ควรเตือน": จอไม่เตือน</span></li>
-<li><span>มือถือเห็นค่าเดียวกัน</span></li>
-<li><span>กดรับทราบจากแอปบนโน้ตบุ๊ก Scene หรือจอ reTerminal (โค้ชสาธิต) แล้วบอร์ดตอบรับ</span></li>
+<ol class="steps" style="font-size:.74em">
+<li><span>กด <b>Run on Emulator</b> ไฟล์ที่วางกล่อง 5 บรรทัดแล้ว จอขึ้น "ทุกห้องปกติ"</span></li>
+<li><span>ที่ Scene แท็บ <b>ภารกิจ</b> เลือก <code>man_trap</code> กด <b>เริ่ม</b> Scene ก่อเหตุให้เอง แล้วชี้คำเตือนบนจอ</span></li>
+<li><span>ตัวซ้อม: เปิด <code>aiot-s12-02-confirm-n</code> กด <b>Run on Emulator</b> รอค่าวูบเดียว ป้ายซ้าย "เชื่อทันที" เปลี่ยน ป้ายขวา "ยืนยัน 3 รอบ" ไม่เปลี่ยน (MVP ของเรา: ชี้บรรทัดที่ยืนยัน)</span></li>
+<li><span>ชี้จอแอปสดบนมือถือของเรา ว่าค่าตรงกับจอบอร์ด</span></li>
+<li><span><b>บนบอร์ดจริง</b> กด <b>รับทราบเตือน</b> ในแอปโหมด scene แล้ว Eva Kit ตอบรับ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ครบ 5 ขั้น ตัวซ้อม <code>man_trap</code> การ์ดภารกิจขึ้น <b>ผ่าน</b> ตามภาพ <b>ผ่านเมื่อ</b> กรรมการเห็นครบ 5 ขั้น <b>ไม่มีบอร์ด</b> ทำทั้ง 5 ขั้นบน Emulator กับ Scene</div>
+<div class="see"><b>ควรเห็น</b> ข้อ 2 การ์ดภารกิจขึ้น <b>ผ่าน</b> ตามภาพ <b>ผ่านเมื่อ</b> กรรมการเห็นครบ 5 ขั้น <b>ไม่มีบอร์ด</b> ข้อ 1–3 ทำบน Emulator กับ Scene ข้อ 4–5 ใช้คลิปสำรองแล้วบอกว่าช่วงไหน</div>
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> Eva Kit ไม่ส่ง ใช้ลูกบิดหรือค่าจำลองแล้วบอกกรรมการ reTerminal ไม่เห็นค่าของ Eva Kit เปิดหน้าแอปโหมด scene ของคาบ 12 ค้างไว้บนโน้ตบุ๊ก Scene ของพังกู้ไม่ได้ พูดว่าเกิดอะไร ชี้ป้ายบนจอที่บอก หรือสลับไปโหมด SIM</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ข้อ 3 พลาดจังหวะค่าวูบ กด <b>Stop</b> แล้ว <b>Run on Emulator</b> ใหม่ (คาบ 4 หน้า "ลองเล่น ขั้น 3: ต้องเห็นติดกันกี่รอบถึงจะเชื่อ") ข้อ 4–5 แอปไม่ขึ้นค่า เปิดแอปตามคาบ 12 หน้า "กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene" ส่วนการกดรับทราบอยู่ในหน้า "กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่งที่ปลอดภัย"</div>
 
 ---
 
 ## จอแย่ vs จอดี: สไลด์บรรยาย กับภาพก่อนและหลังที่มีตัวเลข
 
 <div class="duo">
-<figure><img src="img/steps/s15/s15-pvg-poor.webp" alt="สไลด์บรรยายข้อความเต็มหน้า วงจุดที่อ่านยาก" style="height:230px"><figcaption><b>ก่อน</b> สไลด์บรรยายของเราเอง ข้อความเต็มหน้า กรรมการต้องอ่านเองว่าระบบช่วยอะไร และไม่มีตัวเลขบอกว่าดีขึ้นแค่ไหน</figcaption></figure>
-<figure><img src="img/steps/s15/s15-pvg-good.webp" alt="จอ hmi-ev-scene-pro ใน Emulator วงจุดที่อ่านง่าย" style="height:230px"><figcaption><b>หลัง</b> จอจริงของ <code>hmi-ev-scene-pro</code> ใน Emulator เลขใหญ่มีหน่วย แถบปกติเป็นสีเทา สีแดงมีเฉพาะจุดที่ผิดปกติ วางคู่ภาพก่อนพร้อมตัวเลขที่เปลี่ยน</figcaption></figure>
+<figure><img src="img/steps/s15/s15-pvg-poor.webp" alt="สไลด์บรรยายข้อความเต็มหน้า วงจุดที่อ่านยาก" style="height:230px"><figcaption><b>ก่อน</b> ภาพ "ก่อน" ของเราเอง: สไลด์บรรยายข้อความเต็มหน้า วงจุดที่อ่านยาก</figcaption></figure>
+<figure><img src="img/steps/s15/s15-pvg-good.webp" alt="จอ hmi-ev-scene-pro ใน Emulator วงจุดที่อ่านง่าย" style="height:230px"><figcaption><b>หลัง</b> จอ <code>hmi-ev-scene-pro</code> ใน Emulator วงจุดที่อ่านง่าย 1–2 จุด วางคู่ภาพก่อนพร้อมตัวเลข</figcaption></figure>
 </div>
 
-<div class="tip" style="font-size:.72em"><b>ทำเอง ในขั้น ④</b> วางภาพจอก่อนแก้และหลังแก้ของ MVP ตัวเองคู่กัน พร้อมตัวเลข 1 ตัวจากการทดสอบกับผู้ใช้ในคาบ 13 เช่น เวลาที่ผู้ทดสอบใช้หาค่าบนจอ</div>
+<div class="tip" style="font-size:.72em"><b>ทำเอง ในช่วง ④</b> วางภาพจอก่อนแก้และหลังแก้ของ MVP ตัวเองคู่กัน พร้อมตัวเลข 1 ตัวจากการทดสอบกับผู้ใช้ในคาบ 13 เช่น เวลาที่ผู้ทดสอบใช้หาค่าบนจอ</div>
 
 <div class="think" style="font-size:.76em"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b><br><b>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):</b> ผลที่วัดได้บนจอจริง และเรื่องเดียวกันนี้คือสิ่งที่เล่าในการสัมภาษณ์งานได้ เห็นด้วยไหม เพราะอะไร</div>
 
@@ -435,25 +435,26 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="play">
 <div>
-<div class="duo">
-<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอตัวอย่าง aiot-s12-05 รอดเน็ตหลุด"><figcaption><code>aiot-s12-05-hmi-survives-offline</code></figcaption></figure>
-<figure><img src="img/course/app-stale.webp" alt="แอปบอกขาดการติดต่อ"><figcaption>มือถือบอก "ขาดการติดต่อ"</figcaption></figure>
+<div class="trio">
+<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอตัวอย่าง aiot-s12-05 ป้าย net: online ก่อนถอดเน็ต"><figcaption><code>aiot-s12-05</code> ก่อนถอดเน็ต ป้าย <code>net: online</code></figcaption></figure>
+<figure><img src="img/steps/s05/s05-pvg-poor.webp" alt="จอ Emulator ของ aiot-s10-03 ขั้น 2 broker ปฏิเสธ และ MQTT ออฟไลน์"><figcaption>Emulator: <code>aiot-s10-03</code> รหัสผิด ขึ้น "2) broker ปฏิเสธ"</figcaption></figure>
+<figure><img src="img/course/app-stale.webp" alt="แอปในโหมดสาธิต การ์ดขึ้นขาดการติดต่อ"><figcaption>ภาพจากโหมดสาธิตของแอป (ข้อมูลจำลอง) — ของจริงจะขึ้นค่าเดียวกับจอบอร์ด</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Emulator และแม่แบบ Mobile App</div>
 </div>
 <div>
-<div class="think" style="margin-top:0"><b>ทาย:</b> ถอดเน็ตแล้ว จอของเราจะเปลี่ยนตรงไหนก่อน</div>
-<ol class="steps">
-<li><span>ถอดเน็ตหรือปิด Scene แล้วชี้ป้ายออฟไลน์บนจอ (ตัวอย่างใช้ป้าย <code>net: offline</code> บรรทัด 155)</span></li>
-<li><span>รอให้ต่อกลับเอง บอกกรรมการว่าเห็นอะไรเปลี่ยน</span></li>
+<div class="think" style="margin-top:0"><b>ทาย:</b> เน็ตหลุดแล้ว จอของเราจะเปลี่ยนตรงไหนก่อน</div>
+<ol class="steps" style="font-size:.74em">
+<li><span><b>บนบอร์ดจริง</b> ถอดเน็ตของบอร์ด ชี้ป้ายออฟไลน์ (ตัวอย่าง <code>net: offline</code> บรรทัด 155) แล้วรอให้ต่อกลับเอง<br><b>Emulator</b> เปิด <code>aiot-s10-03-connect-and-publish</code> ปล่อยชื่อผู้ใช้และรหัสผ่านเป็นตัวยึดเดิม กด <b>Run on Emulator</b> ชี้บรรทัด "2) broker ปฏิเสธ"</span></li>
+<li><span>บอกกรรมการว่าจอบอกว่าพังตรงไหน</span></li>
 <li><span>เล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้ ด้วยภาพก่อนและหลัง</span></li>
 <li><span>บอกของที่ฉันทำเอง 3 อย่าง ชี้ในโค้ด</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอบอกออฟไลน์ ไม่ค้าง (ตัวอย่างนับ <code>ส่งไม่ออก:</code> บรรทัด 158 ถ้าต่อกลับได้ป้ายเป็น <code>net: online</code> บรรทัด 152) <b>ผ่านเมื่อ</b> ครบ 4 ข้อ และสาธิตทั้งหมดจบภายใน 5:00</div>
+<div class="see"><b>ควรเห็น</b> จอไม่ค้างและบอกว่าพังตรงไหน (บอร์ดจริง: ตัวนับ <code>ส่งไม่ออก:</code> บรรทัด 158 ต่อกลับแล้วป้ายเป็น <code>net: online</code> บรรทัด 152) <b>ผ่านเมื่อ</b> ครบ 4 ข้อ และสาธิตทั้งหมดจบภายใน 5:00</div>
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอค้างโดยไม่บอกออฟไลน์ เปิด <code>aiot-s12-05-hmi-survives-offline</code> ใน Emulator แล้วอ่านบรรทัด 111–113 และ 150–156 ว่าป้ายเปลี่ยนเมื่อไร (โค้ชเฉลยบนจอ) ของพังกู้ไม่ทัน เปิดคลิปสำรอง เวลาเหลือน้อย ข้ามไปสาธิตสด สาธิตสำคัญกว่าสไลด์</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดจริงค้างโดยไม่บอกออฟไลน์ อ่านบรรทัด 111–113 และ 150–156 ของ <code>aiot-s12-05-hmi-survives-offline</code> ว่าป้ายเปลี่ยนเมื่อไร Emulator ไม่ขึ้น "ปฏิเสธ" ดูคาบ 5 หน้า "กิจกรรม 3 ขั้น 1: ส่งขึ้น broker แก้ค่า รัน และนับ 10 ใบ" ของพังกู้ไม่ทัน เปิดคลิปสำรอง เวลาเหลือน้อย ข้ามไปสาธิตสด สาธิตสำคัญกว่าสไลด์</div>
 
 ---
 
@@ -462,7 +463,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div class="cols">
 <div class="c55">
 <div class="shot"><img src="img/guide/ide_export_ide_th_03_editor_main_py.webp" alt="BENTO IDE เปิดไฟล์ main.py พร้อม TERMINAL ด้านล่าง" style="max-height:250px"></div>
-<div class="credit">ภาพจาก BENTO IDE เปิดไฟล์ล่าสุดไว้ก่อนถึงคิว</div>
+<div class="credit">ภาพจาก BENTO IDE เป็นไฟล์ตัวอย่างอื่น วันจริงเปิดไฟล์ MVP ล่าสุดของเราไว้ก่อนถึงคิว</div>
 <div class="boss"><b>ควรเห็น</b> ผลบนจอเปลี่ยนตามที่แก้ <b>ไม่มีบอร์ด</b> รันบน Emulator <b>ผ่านเมื่อ</b> ตอบคำถามโค้ดด้วยคำของตัวเอง และแก้ตามที่กรรมการขอ รันแล้วเห็นผลภายใน 2 นาที</div>
 </div>
 <div>
@@ -512,18 +513,20 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 | สาย | ตัวอย่าง (basic) | ภารกิจ | ผลที่โค้ชรัน |
 |---|---|---|---|
-| ห้องเย็น | `hmi-logistics-scene-basic` | `man_trap` | ผ่าน และเมื่อแก้ `man_trap_FZ2`→`man_trap_FZ3` ไม่ผ่าน |
-| ร้านค้า | `hmi-pos-scene-basic` | `fridge_door` | ผ่าน และเมื่อแก้ `fridge_door_open`→`fridge_door_opn` ไม่ผ่าน |
-| โรงงาน | `hmi-industry-scene-basic` (อ่านใน Emulator: เปิดด้วยลิงก์) | `air_low` | ผ่าน และเมื่อแก้ `air_low`→`air_lo` ไม่ผ่าน |
-| อาคาร | `hmi-building-scene-basic` | `server_room_hot` | ผ่าน และเมื่อแก้ `srv_temp_high`→`srv_temp_hi` ไม่ผ่าน |
+| ห้องเย็น | `hmi-logistics-scene-basic` | `man_trap` | ผ่าน และเมื่อแก้ `man_trap_FZ2`→`man_trap_FZ3` (บรรทัด 554) ไม่ผ่าน |
+| ร้านค้า | `hmi-pos-scene-basic` | `fridge_door` | ผ่าน และเมื่อแก้ `fridge_door_open`→`fridge_door_opn` (บรรทัด 394) ไม่ผ่าน |
+| โรงงาน | `hmi-industry-scene-basic` (อ่านใน Emulator: เปิดด้วยลิงก์) | `air_low` | ผ่าน และเมื่อแก้ `air_low`→`air_lo` (บรรทัด 105) ไม่ผ่าน |
+| อาคาร | `hmi-building-scene-basic` | `server_room_hot` | ผ่าน และเมื่อแก้ `srv_temp_high`→`srv_temp_hi` (บรรทัด 812) ไม่ผ่าน |
 | อาคาร | `hmi-building-scene-basic` | `meter_comm` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| พลังงาน | `hmi-energy-scene-basic` | `overvoltage` | ผ่าน และเมื่อแก้ `grid_overvoltage`→`grid_overvolt` ไม่ผ่าน |
+| พลังงาน | `hmi-energy-scene-basic` | `overvoltage` | ผ่าน และเมื่อแก้ `grid_overvoltage`→`grid_overvolt` (บรรทัด 369) ไม่ผ่าน |
 | พลังงาน | `hmi-energy-scene-basic` | `sec_retained` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| เมือง | `hmi-city-ops-scene-basic` | `ambulance_route` | ผ่าน และเมื่อแก้ `{"route":`→`{"rte":` ไม่ผ่าน |
+| เมือง | `hmi-city-ops-scene-basic` | `ambulance_route` | ผ่าน และเมื่อแก้ `{"route":`→`{"rte":` (บรรทัด 675) ไม่ผ่าน |
 | ความปลอดภัย | `hmi-security-scene-basic` | `supervisory` | ผ่าน (ไม่มีผลแก้ชื่อ) |
 | ผู้สูงอายุ | `hmi-elder-care-scene-basic` | `med_cabinet` | ผ่าน (ไม่มีผลแก้ชื่อ) |
 
-<div class="tip">ภารกิจอื่นและตัวอย่างระดับ mid และ pro โค้ชเฉลยบนจอ ห้ามบอกว่าผ่านหรือไม่ผ่านล่วงหน้า ค้นชื่อที่จะแก้ด้วย Ctrl+F</div>
+<div class="tip">ภารกิจอื่นและตัวอย่างระดับ mid และ pro โค้ชเฉลยบนจอ ห้ามบอกว่าผ่านหรือไม่ผ่านล่วงหน้า ชื่อเดียวกันมีหลายที่ในไฟล์ แก้เฉพาะบรรทัดในตาราง</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้วยังผ่าน ตรวจว่าแก้บรรทัดที่บอกในตาราง ไม่ใช่ชื่อเดียวกันที่อื่น แล้วกด <b>Run on Emulator</b> ใหม่ก่อนกด <b>เริ่ม</b></div>
 
 ---
 
@@ -540,7 +543,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 | reTerminal ไม่ติด | รันจอเดียวกันใน BENTO Emulator |
 | Eva Kit ไม่ส่ง | ใช้ลูกบิดหรือค่าจำลอง แล้วบอกกรรมการ |
 | แก้สดแล้ว error | กลับ `v_ok` อ่าน error 1 บรรทัด บอกว่าจะแก้อย่างไร |
-| ตื่นเต้นจนลืม | ดูการ์ด 5 ขั้น |
+| ตื่นเต้นจนลืม | ดูการ์ด 5 ช่วง ①–⑤ |
 | เวลาเหลือน้อย | ข้ามไปสาธิตสด สาธิตสำคัญกว่าสไลด์ |
 
 </div>
@@ -548,7 +551,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 </div>
 <div>
 <div class="shot"><img src="img/course/s14-sim-fallback.webp" alt="BENTO IDE ไฟล์ reTerminal เลข 1 บรรทัด BROKER และ PLC_HOST เป็นค่าว่าง เลข 2 ปุ่ม Run on Emulator เลข 3 ป้าย SIM Set SCENE_IP first บนจอจำลองที่ยังวิ่ง" style="max-height:230px"></div>
-<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator บอร์ด BENTO RPi (reTerminal) เลขตรงกับแถว Wi-Fi ห้องล่ม</div>
+<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator บอร์ด BENTO RPi (reTerminal) เลขตรงกับแถว Wi-Fi ห้องล่ม ภาพเป็นไฟล์ตัวอย่างอื่น ในไฟล์ของเราบรรทัด BROKER อาจไม่ใช่บรรทัด 1</div>
 <div class="duo" style="gap:8px">
 <figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอขึ้นป้าย SIM NO BROKER" style="max-height:90px"><figcaption>ป้าย SIM สีเหลือง <code>hmi-security-scene-basic</code></figcaption></figure>
 <figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ถอยห่างแล้วรีเซ็ต" style="max-height:90px"><figcaption>broker กลับมา ต่อใหม่เอง <code>aiot-s12-03-reconnect-backoff</code></figcaption></figure>
@@ -663,7 +666,8 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div class="cols">
 <div>
 <div class="quest"><b class="lv">ผสมจริง + จำลอง</b> กรรมการเข้าใจว่าส่วนไหนของระบบเป็นบอร์ดจริง<br><b>ทำ:</b> เตรียม 1 ประโยคก่อนสาธิต: ค่า … มาจากบอร์ด ที่เหลือ Scene จำลอง แล้วชี้คอลัมน์ <b>ที่มา</b> ในแผงข้อความ MQTT: แถว <b>บอร์ด</b> มาจากบอร์ด แถว <b>Scene</b> ที่มีป้าย <b>จำลอง</b> Scene สร้างเอง<br><b>ผ่านเมื่อ:</b> กรรมการชี้ได้เองว่าค่าไหนมาจากบอร์ด</div>
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าวันสาธิตระบบต่อ broker ตัวไหน<br><b>ทำ:</b> ก่อนสาธิตเช็กว่าระบบต่อ broker ของ Scene หรือโบรกเกอร์ห้องเรียน และเก็บรหัสผ่านไว้นอกไฟล์และนอกสไลด์<br><b>ผ่านเมื่อ:</b> ไม่มีรหัสผ่านปรากฏบนจอหรือในไฟล์ที่ส่งกรรมการ</div>
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าวันสาธิตระบบต่อ broker ตัวไหน<br><b>ทำ:</b> รันไฟล์ของเรา แล้วดูว่าข้อความขึ้นที่ไหน: แผง <b>ข้อความ MQTT</b> ของ Scene (เปิด <b>แผงช่าง</b> ก่อน) คือ broker ของ Scene ตัวรับ MQTT Explorer ที่ Subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code> ตามคาบ 5 หน้า "ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com" คือโบรกเกอร์ห้องเรียน · ไฟล์ที่มีรหัสผ่าน (เช่นไฟล์ reTerminal ที่ต้องใส่ <code>CLASS_PASSWORD</code> เพราะแป้นบนจอยังพิมพ์ไม่ได้) ห้ามฉายหรือส่ง ส่งสำเนาที่แก้กลับเป็นตัวยึดเดิม<br><b>ผ่านเมื่อ:</b> ไม่มีรหัสผ่านปรากฏบนจอหรือในไฟล์ที่ส่งกรรมการ</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่ขึ้นทั้งสองที่ ไฟล์ยังไม่รัน หรือ topic อยู่นอกพื้นที่ของเรา (ดูกล่อง "ถ้าไม่เห็นแบบนี้" ของหน้าคาบ 5 เดียวกัน)</div>
 </div>
 <div class="c40">
 <div class="shot"><img src="img/steps/s02/s02-07-scene-source-column.webp" alt="แผงข้อความ MQTT ของ Scene คอลัมน์ที่มา แท็บกรองบอร์ด" style="max-height:230px"></div>
@@ -671,7 +675,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 </div>
 </div>
 
-<div class="tip" style="font-size:.66em">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ใช้ได้กับ Eva Kit ส่วน reTerminal โมดูล MQTT ใช้พอร์ต <code>1884</code> (ไม่เข้ารหัส) โค้ชบอกค่าที่ใช้ Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป และต่อได้เฉพาะ <code>broker.bentoedge.com</code> เฟิร์มแวร์เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ใช้ได้ทั้งสองพอร์ต ส่วน MQTT Explorer ให้ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a> ขั้นเต็มของการผสมอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
+<div class="tip" style="font-size:.7em">Eva Kit (เฟิร์มแวร์ 1.13.4 ขึ้นไป) ใช้ TLS พอร์ต <code>8886</code> reTerminal และเฟิร์มแวร์เก่าใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) ค่าอื่นอยู่ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a> ขั้นเต็มของการผสมอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
 
 ---
 
@@ -755,13 +759,13 @@ Embedded Systems Integration คาบ 15 จาก 15
 </div>
 <div>
 <ol class="steps" style="font-size:.66em">
-<li><span>เปิดลิงก์ <code>ide.bentoedge.com/?example=hmi-ev-scene-pro</code> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b> (ทำซ้ำกับอีกสองตัว)</span></li>
+<li><span>เปิดลิงก์ <code>ide.bentoedge.com/?example=hmi-ev-scene-pro</code> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b> อีกสองไซต์ดูจากภาพ</span></li>
 <li><span>ดูแถบปุ่มล่างของจอ แล้วบอกว่าแต่ละหน้าตอบคำถามอะไรของหัวหน้าที่ดูหลายไซต์</span></li>
 </ol>
 </div>
 </div>
 
-<div class="see" style="font-size:.62em"><b>ควรเห็น</b> จอไซต์แบบเดียวกับภาพ <b>ไม่มีบอร์ด</b> ขั้นนี้ใช้ Emulator อย่างเดียว ตัวอย่างนี้อ่านใน Emulator เท่านั้น (สองตัวแรกเป็นของ Dev Kit) ภารกิจของตอนนี้ (สามไซต์ หนึ่งภาพรวม) โค้ชเฉลยบนจอ ใช้จริง: สำนักงานใหญ่เห็นสามไซต์ในภาพเดียวและเชื่อไซต์ที่ข้อมูลยังสด</div>
+<div class="see" style="font-size:.62em"><b>ควรเห็น</b> จอไซต์แบบเดียวกับภาพ <b>ไม่มีบอร์ด</b> ขั้นนี้ใช้ Emulator อย่างเดียว สองตัวแรกยังไม่มีสำหรับ Eva Kit ภารกิจของตอนนี้ (สามไซต์ หนึ่งภาพรวม) โค้ชเฉลยบนจอ ใช้จริง: สำนักงานใหญ่เห็นสามไซต์ในภาพเดียวและเชื่อไซต์ที่ข้อมูลยังสด</div>
 
 ---
 
@@ -800,8 +804,10 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="budget"><span>กิจกรรมที่ผ่าน <b>0–5</b></span><span>ความมั่นใจ <b>1–5</b></span><span>ใบสะท้อนคิด <b>4 ข้อ</b></span><span>ใบความเห็นเพื่อน <b>ส่งโค้ช</b></span></div>
 
-<div class="flow"><b>I/O</b><i>→</i><b>Eva Kit</b><i>→</i><b>จอ HMI</b><i>→</i><b>BENTO Scene</b><i>→</i><b>Mobile App</b><i>↺</i><b>คำสั่งกลับ</b></div>
+<div class="flow"><b>I/O</b><i>→</i><b>บอร์ด</b><i>→</i><b>จอ HMI</b><i>→</i><b>BENTO Scene</b></div>
 
-<div class="lead">ขอบคุณนักกีฬาทุกคนที่อยู่ด้วยกันครบ 15 คาบ</div>
+<div class="budget"><span>สายโซ่ 4 กล่อง + มือถือรับค่าและส่งคำสั่งกลับ</span><span>โหมด: <b>Emulator บนเครื่องเดียวกัน</b> · <b>บอร์ดจริงใน Wi-Fi เดียวกัน</b> · <b>ห้องร่วม</b></span></div>
+
+<div class="lead">ขอบคุณทุกคนที่อยู่ด้วยกันครบ 15 คาบ</div>
 
 **BENTO : : Make Anything.**
