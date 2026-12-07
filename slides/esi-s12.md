@@ -343,8 +343,8 @@ const CONFIG = {
 ## จอแย่ vs จอดี: JSON ดิบ กับการ์ดที่บอกอายุของค่า
 
 <div class="duo">
-<figure><img src="img/steps/s12/s12-pvg-poor.webp" alt="แอป app-template ส่วนหน้างานขึ้น JSON ดิบ วงจุดที่อ่านยาก" style="height:230px"><figcaption><b>ก่อน</b> ส่วน <b>หน้างาน</b> ของแอปที่ใส่ <code>SCENE_TOPICS</code> ขึ้นชื่อหัวข้อตามด้วย JSON ทั้งก้อน ผู้จัดการต้องอ่านวงเล็บและชื่อคีย์เอง และไม่รู้ว่าข้อความนี้เก่าแค่ไหน</figcaption></figure>
-<figure><img src="img/steps/s12/s12-pvg-good.webp" alt="การ์ดผู้จัดการของ app-template คู่กับจอ hmi-elder-care-scene-basic วงจุดที่อ่านง่าย" style="height:230px"><figcaption><b>หลัง</b> การ์ดผู้จัดการของ <code>app-template</code> มีชื่อค่า หน่วย ระดับ และบรรทัด "อัปเดต n วินาทีที่แล้ว" วางคู่กับจอ <code>hmi-elder-care-scene-basic</code> ที่คนหน้างานใช้</figcaption></figure>
+<figure><img src="img/steps/s12/s12-pvg-poor.webp" alt="ส่วนหน้างานของแอป app-template ขึ้นชื่อหัวข้อ elder/alarms ตามด้วย JSON ดิบ" style="height:230px"><figcaption><b>ก่อน</b> ส่วน <b>หน้างาน</b> ของแอปที่ใส่ <code>SCENE_TOPICS</code> ขึ้นชื่อหัวข้อตามด้วย JSON ทั้งก้อน ผู้จัดการต้องอ่านวงเล็บและชื่อคีย์เอง และไม่รู้ว่าข้อความนี้เก่าแค่ไหน</figcaption></figure>
+<figure><img src="img/steps/s12/s12-pvg-good.webp" alt="การ์ดผู้จัดการของแอปขึ้น 2.7 kW ปกติ อัปเดต 1 วินาทีที่แล้ว คู่กับจอ hmi-energy-scene-basic ขึ้น 2.7" style="height:230px"><figcaption><b>หลัง</b> การ์ดผู้จัดการของแอปมีชื่อค่า หน่วย ระดับ และบรรทัด "อัปเดต n วินาทีที่แล้ว" วางคู่กับจอ <code>hmi-energy-scene-basic</code> ที่คนหน้างานใช้ (คนละเรื่องกับภาพก่อน ดูที่รูปแบบการแสดงผล ไม่ได้เทียบค่าเดียวกัน)</figcaption></figure>
 </div>
 
 <div style="font-size:.72em;line-height:1.35;margin:.3em 0">
@@ -648,8 +648,8 @@ const CONFIG = {
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s12/s12-p22-gap.webp" alt="แอปโหมด scene ป้ายส่งต่อให้ reTerminal เปิด และจอ reTerminal ขึ้นค่าจาก Eva Kit เลขขั้นตามหน้านี้" style="height:300px"></div>
-<div class="credit">เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/steps/s12/s12-p22-gap.webp" alt="แอปโหมด scene ป้ายส่งต่อให้ reTerminal เปิด (②) และจอ reTerminal ขึ้นค่าจาก Eva Kit (③)" style="height:300px"></div>
+<div class="credit">เลข ② ③ ในภาพตรงกับขั้นทางขวา (① ตั้งค่าในไฟล์ ไม่อยู่ในภาพ)</div>
 </div>
 <div>
 <div class="coach"><b>reTerminal: โค้ชสาธิต (ถ้าบอร์ดพร้อม)</b><br>① โค้ชตั้ง <code>RET</code> ใน <code>CONFIG</code> เป็นชื่อที่จับคู่ของ reTerminal<br>② ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b> ขึ้นบนแอป<br>③ เปิดจอ reTerminal ดูว่าขึ้นค่าจาก Eva Kit หรือไม่<br>ผลดูบนจอจริงกับโค้ช ผู้เรียนไม่ต้องจับคู่เอง</div>
@@ -780,12 +780,10 @@ clearTimeout(S.pending.timer);
 
 ## งานรวม: เปิดแอปบนมือถือจริงของผู้จัดการ
 
-<!-- pending: s12-p27-gap ต้องปิดทึบ (กล่องสีทึบ ไม่เบลอ) IP ในช่องที่อยู่ ชื่อ Wi-Fi ผู้ให้บริการ และชื่อผู้ใช้ในหัวข้อ ก่อนบันทึกลง slides/img -->
-
 <div class="play" style="grid-template-columns:.7fr 1.5fr">
 <div>
-<div class="shot"><img src="img/steps/s12/s12-p27-gap.webp" alt="มือถือจริงเปิดแอปผู้จัดการ ป้ายต่อแล้ว แถบเตือน และบอร์ดรับแล้ว เลขขั้นตามหน้านี้ IP ชื่อ Wi-Fi และชื่อผู้ใช้ปิดทึบ" style="height:260px"></div>
-<div class="credit">เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/steps/s12/s12-p27-gap.webp" alt="แอปผู้จัดการบนหน้าจอขนาดมือถือ แถบเตือนอันตราย (②) ปุ่มรับทราบเตือน (③) และข้อความบอร์ดรับแล้ว (④)" style="height:330px"></div>
+<div class="credit">เลข ② ③ ④ ตรงกับขั้นทางขวา (① คือแถบที่อยู่ ไม่อยู่ในภาพ) ภาพนี้ถ่ายจาก Chrome ที่จำลองจอมือถือ</div>
 </div>
 <div>
 <div class="lead" style="background:#e3f2fd;color:#124e78;font-size:.7em">เป้า: ผู้จัดการเห็นค่าจริงบนมือถือของตัวเอง ทาง B (โบรกเกอร์ห้องเรียน) เป็นทางหลัก ทาง A ใช้เมื่อโค้ชยืนยันว่าสะพานของ Scene ใช้ได้</div>
@@ -808,8 +806,7 @@ clearTimeout(S.pending.timer);
 <div class="play">
 <div>
 <div class="duo">
-<!-- pending: s12-p29-gap ต้องปิดทึบชื่อผู้ใช้ใน bento/<user>/ และหัวข้อท้ายแอป ก่อนบันทึกลง slides/img -->
-<figure><img src="img/steps/s12/s12-p29-gap.webp" alt="แอปตั้ง CLASS_USER แล้ว ป้ายต่อแล้ว โบรกเกอร์ห้องเรียน การ์ดยังไม่มีข้อมูล เลขขั้นตามหน้านี้" style="height:230px"><figcaption>ขั้น 1–3: ตั้งแอปให้ต่อโบรกเกอร์ห้องเรียน</figcaption></figure>
+<figure><img src="img/steps/s12/s12-p29-gap.webp" alt="แอปที่ตั้งชื่อผู้ใช้แล้ว ป้ายต่อแล้ว โบรกเกอร์ห้องเรียน ป้ายรอ eva-07 และการ์ดขึ้น ยังไม่มีข้อมูล (③)" style="height:260px"><figcaption>ผลของขั้น 3 (เลข ③ ในภาพ): ป้ายต่อแล้ว การ์ดยังไม่มีข้อมูล ขั้น 1–2 ทำในไฟล์ ไม่อยู่ในภาพ</figcaption></figure>
 <figure><img src="img/course/s11-pathb-ide.webp" alt="BENTO IDE เลข 1 ที่บรรทัดตั้งค่าหัวไฟล์ เลข 2 ที่ปุ่ม Run on Emulator ป้าย LIVE และบรรทัดใน TERMINAL" style="max-height:230px"><figcaption>ใช้บอร์ดแทน MQTT Explorer ได้: เลข 1 <code>USE_CLASS_BROKER = True</code> เลข 2 Run on Emulator</figcaption></figure>
 </div>
 <div class="credit">ชื่อผู้ใช้ในภาพเป็นบัญชีตัวอย่าง</div>

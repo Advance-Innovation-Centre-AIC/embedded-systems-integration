@@ -307,12 +307,12 @@ Embedded Systems Integration คาบ 15 จาก 15
 <figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ hmi-logistics-scene-basic ขึ้น ทุกห้องปกติ" style="max-height:92px"><figcaption style="font-size:.66em"><b>1 ปกติ</b> จอขึ้น "ทุกห้องปกติ"</figcaption></figure>
 <figure><img src="img/course/s15-man-trap-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass ภารกิจ man_trap" style="max-height:92px"><figcaption style="font-size:.66em"><b>2 เกิดเหตุ</b> Scene ก่อเหตุ บอร์ดเตือนทัน</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ค่ากระโดดวูบเดียว ยืนยัน 3 รอบยังไม่เตือน" style="max-height:92px"><figcaption style="font-size:.66em"><b>3 ไม่ควรเตือน</b> ค่าวูบเดียว ไม่เตือน</figcaption></figure>
-<figure><img src="img/course/app-template-demo.webp" alt="แอปในโหมดสาธิต ป้ายข้อมูลปลอม ไม่ได้ต่อบอร์ด" style="max-height:92px"><figcaption style="font-size:.66em"><b>4 มือถือ</b> ค่าเดียวกับจอบอร์ด *</figcaption></figure>
+<figure><img src="img/steps/s15/s15-phone-live.webp" alt="แอปมือถือกับจอ HMI วางคู่กัน ทั้งสองขึ้น −23.2 °C ตรงกัน ป้าย SIM บนจอ HMI" style="max-height:92px"><figcaption style="font-size:.66em"><b>4 มือถือ</b> ค่าเดียวกับจอบอร์ด (ตัวจำลอง SIM) *</figcaption></figure>
 <figure><img src="img/course/app-acked.webp" alt="แอปในโหมดสาธิต ปุ่มรับทราบเตือนและข้อความบอร์ดรับแล้ว" style="max-height:92px"><figcaption style="font-size:.66em"><b>5 สั่งกลับ</b> บอร์ดตอบรับ *</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอ aiot-s12-05 ป้าย net: online" style="max-height:92px"><figcaption style="font-size:.66em"><b>ระดับ 2</b> ของพังแล้วจอบอก</figcaption></figure>
 </div>
 
-<div class="no" style="font-size:.66em">* ภาพจากโหมดสาธิตของแอป (ข้อมูลจำลอง) — ของจริงจะขึ้นค่าเดียวกับจอบอร์ด ขั้น 4–5 ต้องให้กรรมการเห็นจอมือถือสดของเราเอง มือถือทางสะพานอ่านอย่างเดียว คำสั่งส่งจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจอ reTerminal ใช้คลิปสำรองแทนได้บางช่วง แต่ต้องบอกว่าช่วงไหน</div>
+<div class="no" style="font-size:.66em">* ขั้น 4 ภาพจากตัวจำลองบนเครื่องโค้ช (จอ HMI ยังมีป้าย SIM ไม่ใช่ค่าจาก Eva Kit จริง) ขั้น 5 ภาพจากโหมดสาธิตของแอป (ข้อมูลจำลอง) — ของจริงจะขึ้นค่าเดียวกับจอบอร์ด ขั้น 4–5 ต้องให้กรรมการเห็นจอมือถือสดของเราเอง มือถือทางสะพานอ่านอย่างเดียว คำสั่งส่งจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจอ reTerminal ใช้คลิปสำรองแทนได้บางช่วง แต่ต้องบอกว่าช่วงไหน</div>
 
 <div class="credit">กรรมการ: โค้ช + แขกจากหน้างาน (ถ้ามี) คะแนนใช้ค่าเฉลี่ย ภาพจาก BENTO Emulator, BENTO Scene 0.7.3 และแม่แบบ Mobile App</div>
 
