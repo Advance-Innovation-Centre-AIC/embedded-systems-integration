@@ -901,6 +901,8 @@ Embedded Systems Integration · คาบ 2 / 15
 
 ---
 
+<!-- /video:ldYzbV0NDp8 -->
+
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="cols">
@@ -1128,6 +1130,8 @@ BROKER_PASS = ""   # ใส่เมื่อต่อ broker.bentoedge.com เ�
 </div>
 
 ---
+
+<!-- /video:RfhgL6lJMj0 -->
 
 ## สรุปท้ายคาบ (5 นาที)
 
