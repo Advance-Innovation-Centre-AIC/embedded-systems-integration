@@ -667,7 +667,7 @@ Embedded Systems Integration · คาบ 14 / 15
 
 <div class="cols"><div>
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ภารกิจที่เริ่มด้วยเหตุขัดข้อง และจอบอกเองว่าข้อมูลขาด<br><b>ทำ:</b> ① เปิดตัวอย่างของแถวเรา วาง 5 บรรทัดจาก Scene รันบน Emulator ② คลิก <code>on_&lt;id&gt;()</code> ใน OUTLINE ③ แท็บ <b>ภารกิจ</b> เลือกภารกิจของแถวเรา กด <b>เริ่ม</b> ④ ดูจอตอนของพัง ต้องบอกว่าข้อมูลขาด ไม่ใช่ค้างค่าเดิมหรือขึ้น 0 ⑤ กลุ่มที่ไม่มีแถวตรง กด <b>เซนเซอร์หยุดส่ง</b> ระหว่างภารกิจของตัวเอง<br><b>ควรเห็น:</b> การ์ดภารกิจขึ้น ผ่าน · ไม่ผ่าน · ยังตัดสินไม่ได้ ผลของกลุ่มนี้โค้ชเฉลยบนจอ<br><b>ไม่มีบอร์ด:</b> ขั้นนี้ใช้ Emulator อยู่แล้ว<br><b>ผ่านเมื่อ:</b> ภาพผลภารกิจ และบอกได้ว่าจอรู้ได้อย่างไรว่าข้อมูลขาด</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ภารกิจที่เริ่มด้วยเหตุขัดข้อง และจอบอกเองว่าข้อมูลขาด<br><b>ทำ:</b> ① เปิดตัวอย่างของแถวเรา วาง 5 บรรทัดจาก Scene รันบน Emulator ② คลิก <code>on_&lt;id&gt;()</code> ใน OUTLINE ③ แท็บ <b>ภารกิจ</b> เลือกภารกิจของแถวเรา กด <b>เริ่ม</b> ④ ดูจอตอนของพัง ต้องบอกว่าข้อมูลขาด ไม่ใช่ค้างค่าเดิมหรือขึ้น 0 ⑤ กลุ่มที่ไม่มีแถวตรง กด <b>เซนเซอร์หยุดส่ง</b> ระหว่างภารกิจของตัวเอง<br><b>ควรเห็น:</b> การ์ดภารกิจขึ้น ผ่าน · ไม่ผ่าน · ยังตัดสินไม่ได้ (ผลกลุ่มเรา โค้ชเฉลยบนจอ)<br><b>ไม่มีบอร์ด:</b> ขั้นนี้ใช้ Emulator อยู่แล้ว<br><b>ผ่านเมื่อ:</b> ภาพผลภารกิจ และบอกได้ว่าจอรู้ได้อย่างไรว่าข้อมูลขาด</div>
 
 | ระบบ | ตัวอย่าง | ภารกิจ (ฟังก์ชัน) |
 |---|---|---|
@@ -675,7 +675,7 @@ Embedded Systems Integration · คาบ 14 / 15
 | อาคาร | <code>hmi-building-scene-basic</code> | <code>meter_comm</code> (793) |
 | สายบรรจุขวด | <code>hmi-industry-scene-basic</code> | <code>oee_unknown</code> (630) |
 
-<div class="tip">ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+<div class="tip">ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> · fail_safe_soil plc_offline meter_comm ผ่านเมื่อรันตัวอย่างเดิมใน Emulator · oee_unknown โค้ชพาอ่านโค้ด</div>
 
 </div><div class="c40">
 <div class="shot"><img src="img/course/myscene-s14-failsafe.webp" alt="เลข 1 แผง OUTLINE คลิก on_fail_safe_soil เลข 2 โค้ดของ on_fail_safe_soil คืนค่า soil_stale เลข 3 การ์ดภารกิจเซนเซอร์ดินไม่ส่งข้อมูลของ Scene 0.6.9" style="max-height:330px"></div>

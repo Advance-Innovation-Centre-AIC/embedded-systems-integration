@@ -198,9 +198,9 @@
 
 | ระบบ | ตัวอย่าง | ภารกิจ | ผล |
 |---|---|---|---|
-| ฟาร์มผัก | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) (ของ Dev Kit อ่านใน Emulator เท่านั้น) | `fail_safe_soil` เซนเซอร์ดินไม่ส่งข้อมูล ต้องหยุดรดน้ำ · `plc_offline` PLC ไม่ตอบ ต้องเตือน | โค้ชเฉลยบนจอ |
-| อาคาร | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | `meter_comm` จับมิเตอร์ ID ซ้ำบนสาย RS-485 | โค้ชเฉลยบนจอ |
-| สายบรรจุขวด | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) | `oee_unknown` ข้อมูลเครื่องหาย ต้องแสดง OEE ว่าไม่ทราบ ห้ามแสดง 0 | โค้ชเฉลยบนจอ |
+| ฟาร์มผัก | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) (ของ Dev Kit อ่านใน Emulator เท่านั้น) | `fail_safe_soil` เซนเซอร์ดินไม่ส่งข้อมูล ต้องหยุดรดน้ำ · `plc_offline` PLC ไม่ตอบ ต้องเตือน | ผ่านเมื่อรันตัวอย่างเดิมใน Emulator |
+| อาคาร | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | `meter_comm` จับมิเตอร์ ID ซ้ำบนสาย RS-485 | ผ่านเมื่อรันตัวอย่างเดิมใน Emulator |
+| สายบรรจุขวด | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) | `oee_unknown` ข้อมูลเครื่องหาย ต้องแสดง OEE ว่าไม่ทราบ ห้ามแสดง 0 | โค้ชพาอ่านโค้ด |
 
 - **ทำ:**
   1. เปิดตัวอย่างของสายเราจากลิงก์ในตาราง กด **Open in Python**
@@ -212,7 +212,7 @@
 
   <img src="../../slides/img/course/myscene-s14-failsafe.webp" alt="เลข 1 แผง OUTLINE คลิก on_fail_safe_soil เลข 2 โค้ดของ on_fail_safe_soil คืนค่า soil_stale เลข 3 การ์ดภารกิจเซนเซอร์ดินไม่ส่งข้อมูล ผ่าน ครบทุกข้อ" width="640">
 
-  *① คลิก `on_fail_safe_soil()` ในแผง OUTLINE ② ฟังก์ชันคืนค่าจาก `soil_stale()` ③ การ์ดผลภารกิจ ภาพจาก BENTO Scene 0.6.9 รุ่นเก่า เลขบรรทัดในภาพไม่ตรงกับตัวอย่างปัจจุบัน (ดูบรรทัดที่ระบุในข้อ 3) และผลของรุ่นปัจจุบัน โค้ชเฉลยบนจอ*
+  *① คลิก `on_fail_safe_soil()` ในแผง OUTLINE ② ฟังก์ชันคืนค่าจาก `soil_stale()` ③ การ์ดผลภารกิจ ภาพจาก BENTO Scene 0.6.9 รุ่นเก่า เลขบรรทัดในภาพไม่ตรงกับตัวอย่างปัจจุบัน (ดูบรรทัดที่ระบุในข้อ 3) และ `fail_safe_soil` ของรุ่นปัจจุบัน ผ่านเมื่อรันตัวอย่างเดิมใน Emulator*
 - **ควรเห็น:** การ์ดภารกิจสรุปผลอย่างใดอย่างหนึ่ง: **ผ่าน** · **ไม่ผ่าน** · **ยังตัดสินไม่ได้** ผลของภารกิจกลุ่มนี้ โค้ชเฉลยบนจอ
 - **ไม่มีบอร์ด:** ขั้นนี้ใช้ Emulator อยู่แล้ว ไม่ต้องใช้บอร์ด
 - **ผ่านเมื่อ:** ภาพผลภารกิจ และภาพจอตอนข้อมูลขาด พร้อมบอกว่าจอรู้ได้อย่างไรว่าเซนเซอร์เงียบ

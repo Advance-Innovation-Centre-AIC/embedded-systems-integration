@@ -522,7 +522,7 @@
 <header><a href="../index.html#s14">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%97%E0%B8%B3%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%A3%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9E%E0%B8%B1%E0%B8%87-%E0%B8%AA%E0%B8%99%E0%B8%B2%E0%B8%A1%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B1%E0%B8%99">ทำภารกิจที่เริ่มด้วยของพัง (สนามของฉัน)</h2>
 <div class="cols"><div>
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ภารกิจที่เริ่มด้วยเหตุขัดข้อง และจอบอกเองว่าข้อมูลขาด<br /><b>ทำ:</b> ① เปิดตัวอย่างของแถวเรา วาง 5 บรรทัดจาก Scene รันบน Emulator ② คลิก <code>on_&lt;id&gt;()</code> ใน OUTLINE ③ แท็บ <b>ภารกิจ</b> เลือกภารกิจของแถวเรา กด <b>เริ่ม</b> ④ ดูจอตอนของพัง ต้องบอกว่าข้อมูลขาด ไม่ใช่ค้างค่าเดิมหรือขึ้น 0 ⑤ กลุ่มที่ไม่มีแถวตรง กด <b>เซนเซอร์หยุดส่ง</b> ระหว่างภารกิจของตัวเอง<br /><b>ควรเห็น:</b> การ์ดภารกิจขึ้น ผ่าน · ไม่ผ่าน · ยังตัดสินไม่ได้ ผลของกลุ่มนี้โค้ชเฉลยบนจอ<br /><b>ไม่มีบอร์ด:</b> ขั้นนี้ใช้ Emulator อยู่แล้ว<br /><b>ผ่านเมื่อ:</b> ภาพผลภารกิจ และบอกได้ว่าจอรู้ได้อย่างไรว่าข้อมูลขาด</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ภารกิจที่เริ่มด้วยเหตุขัดข้อง และจอบอกเองว่าข้อมูลขาด<br /><b>ทำ:</b> ① เปิดตัวอย่างของแถวเรา วาง 5 บรรทัดจาก Scene รันบน Emulator ② คลิก <code>on_&lt;id&gt;()</code> ใน OUTLINE ③ แท็บ <b>ภารกิจ</b> เลือกภารกิจของแถวเรา กด <b>เริ่ม</b> ④ ดูจอตอนของพัง ต้องบอกว่าข้อมูลขาด ไม่ใช่ค้างค่าเดิมหรือขึ้น 0 ⑤ กลุ่มที่ไม่มีแถวตรง กด <b>เซนเซอร์หยุดส่ง</b> ระหว่างภารกิจของตัวเอง<br /><b>ควรเห็น:</b> การ์ดภารกิจขึ้น ผ่าน · ไม่ผ่าน · ยังตัดสินไม่ได้ (ผลกลุ่มเรา โค้ชเฉลยบนจอ)<br /><b>ไม่มีบอร์ด:</b> ขั้นนี้ใช้ Emulator อยู่แล้ว<br /><b>ผ่านเมื่อ:</b> ภาพผลภารกิจ และบอกได้ว่าจอรู้ได้อย่างไรว่าข้อมูลขาด</div>
 <table>
 <thead>
 <tr>
@@ -549,7 +549,7 @@
 </tr>
 </tbody>
 </table>
-<div class="tip">ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+<div class="tip">ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> · fail_safe_soil plc_offline meter_comm ผ่านเมื่อรันตัวอย่างเดิมใน Emulator · oee_unknown โค้ชพาอ่านโค้ด</div>
 </div><div class="c40">
 <div class="shot"><img src="img/course/myscene-s14-failsafe.webp" alt="เลข 1 แผง OUTLINE คลิก on_fail_safe_soil เลข 2 โค้ดของ on_fail_safe_soil คืนค่า soil_stale เลข 3 การ์ดภารกิจเซนเซอร์ดินไม่ส่งข้อมูลของ Scene 0.6.9" style="max-height:330px" /></div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 (รุ่นเก่า เลขบรรทัดในภาพไม่ตรงปัจจุบัน) ① OUTLINE ② <code>soil_stale()</code> ③ ผลของรุ่นนี้ โค้ชเฉลยบนจอ</div>
