@@ -206,7 +206,7 @@
   4) ปิดแท็บหน้าแอปส่งต่อ 10 วินาที ป้าย Eva บน reTerminal ต้องขึ้น **Eva: ข้อมูลขาด** แล้วกด Cmd+Shift+T (Windows: Ctrl+Shift+T) เปิดแท็บกลับ
   5) กด **รีเซ็ตระบบ** ทุกจอกลับปกติ
   6) ชี้ในใบงาน dt-4 ว่าแต่ละขั้นวิ่งผ่านหัวข้อไหน
-- **ควรเห็น:** reTerminal ขึ้นทั้งสองเหตุ และแผงข้อความ MQTT มีแถว `ack` จาก Eva Kit ตอนปิดหน้าแอปส่งต่อ ป้าย Eva ขึ้น **Eva: ข้อมูลขาด** ไม่ใช่ปกติ และไม่ใช่ 0 (ตรงกับภารกิจ `stale_gauge`, `stale_not_normal` และ `fail_safe_soil` ซึ่งโค้ชเฉลยบนจอ)
+- **ควรเห็น:** reTerminal ขึ้นทั้งสองเหตุ และแผงข้อความ MQTT มีแถว `ack` จาก Eva Kit ตอนปิดหน้าแอปส่งต่อ ป้าย Eva ขึ้น **Eva: ข้อมูลขาด** ไม่ใช่ปกติ และไม่ใช่ 0 (ตรงกับภารกิจ `stale_gauge` และ `stale_not_normal` ซึ่งโค้ชเฉลยบนจอ ส่วน `fail_safe_soil` ของฟาร์มคือดินเงียบแล้วต้องหยุดรดน้ำ)
 - **ไม่มีบอร์ด:** ทำเหตุขัดข้องในแผง **เหตุขัดข้อง** และดูผลบนจอ Scene กับ BENTO Emulator (บอร์ด PSoC Edge Eval Kit กับ BENTO RPi (reTerminal)) แล้วชี้เส้นทางข้อมูลของทั้ง 6 ขั้นบนผังในใบงาน dt-4 ว่าวิ่งผ่านหัวข้อไหน ขั้นที่ต้องใช้ reTerminal จริงดูภาพสำรองในสไลด์
 - **ผ่านเมื่อ:** โค้ชเห็นครบ 6 ขั้นภายใน 2 นาที (หรือชี้เส้นทางครบบนผังถ้าไม่มีบอร์ด) และใบงาน dt-4 ข้อ 1 ข้อ 2 และเช็กลิสต์ v0 ข้อ 1, 2, 3, 5 ติ๊กครบ ข้อ Mobile App ทำคาบ 12
 - **ติดขัด:** ขั้นไหนพัง ให้บอกโค้ชว่าพังตรงไหนและเห็นจากแถวไหนในแผงข้อความ MQTT
@@ -238,7 +238,7 @@
 
 ### ความสามารถเพิ่มเติม (ไม่บังคับ)
 - **เพิ่มเติม 1: ผล AI ขึ้นป้ายของ Scene** (Eva Kit เท่านั้น `hmi-ai-*` ซ่อนบน reTerminal) ส่งผล Edge AI ของ Eva Kit ไปที่ `<PREFIX>device/<รหัสบอร์ด>/ai/inference` ตามรูปแบบใน `ai_topic()` และ `ai_payload()` ของ [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) แล้วเปิดสวิตช์ในหน้าต่าง **ตัวจำลองอุปกรณ์** ให้การ์ด AI ขึ้น ป้ายต้องขึ้นแท็ก **ลิงก์ยังไม่ยืนยัน** อธิบายได้ว่าทำไม
-- **เพิ่มเติม 2: รู้เมื่อ Eva Kit เงียบ** ให้ reTerminal ขึ้น "Eva Kit ขาดการติดต่อ" เมื่อไม่มี telemetry เกิน 15 วินาที ลองถอดสาย Eva Kit ดู (ไม่มีบอร์ด: กด Stop ที่แท็บ Emulator ของ Eva) ภารกิจที่ตรงเรื่องนี้คือ `stale_gauge` (`hmi-environment-scene-mid`), `stale_not_normal` (`hmi-healthcare-scene-mid`) และ `fail_safe_soil` (ฟาร์ม) ผลโค้ชเฉลยบนจอ อิง [`aiot-s12-04-heartbeat-and-alert`](https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert) และ [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline)
+- **เพิ่มเติม 2: รู้เมื่อ Eva Kit เงียบ** ให้ reTerminal ขึ้น "Eva Kit ขาดการติดต่อ" เมื่อไม่มี telemetry เกิน 15 วินาที ลองถอดสาย Eva Kit ดู (ไม่มีบอร์ด: กด Stop ที่แท็บ Emulator ของ Eva) ภารกิจที่ตรงเรื่องนี้คือ `stale_gauge` (`hmi-environment-scene-mid`), `stale_not_normal` (`hmi-healthcare-scene-mid`) และ `fail_safe_soil` (ฟาร์ม ดินเงียบต้องหยุดรดน้ำ) ผลโค้ชเฉลยบนจอ อิง [`aiot-s12-04-heartbeat-and-alert`](https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert) และ [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline)
 - **เพิ่มเติม 3: คำสั่งที่สอง** เพิ่มปุ่มตั้งเกณฑ์ `{"cmd":"set","warn":60,"id":n}` พร้อมหน้าต่างยืนยันก่อนส่ง อิง [`aiot-s04-13-confirm-before-acting`](https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting) และแสดงผลจาก `.../ack` ว่า Eva Kit รับหรือปฏิเสธ
 
 ## 5. Design Thinking สัปดาห์นี้
