@@ -54,7 +54,7 @@
 
 ### จอแย่ vs จอดี และงบ widget (LVGL ขั้น 7)
 
-| ก่อน | หลัง | ลูกค้าจ่ายเพื่อ |
+| ก่อน | หลัง | ลองคิดต่อ (ข้อสันนิษฐาน) |
 |---|---|---|
 | [`dash-ctrl-full`](https://ide.bentoedge.com/?example=dash-ctrl-full) ไฟ ปุ่ม แผ่นสัมผัส และลูกบิด 28 ชิ้นบนจอเดียว | [`aiot-lvgl-sec3-eva-ex08-real-dashboard`](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard) แยกเป็นแท็บ ADC Accel Gyro แท็บละเรื่อง | จอที่ใช้ได้ภายใน 3 วินาทีโดยไม่ต้องอบรม |
 
