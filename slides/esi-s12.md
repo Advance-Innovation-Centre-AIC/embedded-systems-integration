@@ -40,6 +40,7 @@ section.sec h2, section.sec p, section.sec li { color:#e3f2fd; }
 section.sec .when { display:inline-block; background:rgba(0,0,0,.28); border-radius:999px; padding:.1em .8em; font-size:.9em; margin-bottom:.4em; }
 section.sec a { color:#fff; text-decoration:underline; }
 section.sec code { background:rgba(0,0,0,.25); color:#fff; }
+section.sec table.prep th, section.sec table.prep td { background:rgba(0,0,0,.28); color:#fff; border:1px solid rgba(255,255,255,.4); padding:.3em .5em; text-align:left; vertical-align:top; } section.sec table.prep th { background:rgba(0,0,0,.5); } section.sec table.prep tr { background:none; }
 .chal { margin-top:.7em; background:rgba(255,255,255,.95); color:#bf360c !important; border-radius:14px; padding:.45em .9em; font-size:.95em; box-shadow:0 4px 18px rgba(0,0,0,.25); }
 .chal b { color:#bf360c; }
 section.brk { background: linear-gradient(135deg,#ff9f1c 0%,#ffbf69 60%,#ffe8c2 100%); justify-content:center; }
@@ -245,8 +246,16 @@ Embedded Systems Integration · คาบ 12 / 15
 # ปูพื้นก่อนลงมือ: ห้าภาพจากฝั่งแอป
 
 <div class="anim-in">
-<div class="flow"><b>แอปคือ<br>ผู้รับอีกคน</b><i>→</i><b>4 ทางต่อ<br>ใครอ่านได้</b><i>→</i><b>JSON<br>ตรวจก่อนใช้</b><i>→</i><b>ค่าเก่า<br>ต้องดูออก</b><i>→</i><b>คำสั่งต้องมี<br>คำยืนยัน</b></div>
-<div class="lead">ทุกภาพมีหน้า "ลองเล่น" ราว 3 นาที บนแม่แบบแอป BENTO Scene หรือ BENTO Emulator</div>
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.7em;line-height:1.3;color:#fff">
+<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<tbody>
+<tr><td><b>1 แอปคือผู้รับอีกคน</b></td><td>ชี้ภาพ Eva Kit → broker → แอป ถามห้องว่า "ทำไมเบราว์เซอร์ต่อ broker ตรง ๆ ไม่ได้"</td><td>ในแผงต่อบอร์ดของ Scene อ่านพอร์ต <code>BROKER_PORT</code> กับบรรทัด WebSocket แล้วดูช่อง เว็บ ที่แถบล่าง</td><td>หาพอร์ตที่แอปต้องต่อได้เอง ไม่ต้องเดาเลขพอร์ต</td></tr>
+<tr><td><b>2 สี่ทางต่อ ใครอ่านได้</b></td><td>ชี้การ์ดสี่ทาง ถามห้องว่า "ทางไหนมีคนอ่านค่าได้มากที่สุด"</td><td>เปิดแอป <code>?mode=demo</code> แล้วปิด Scene ลอง <code>?mode=scene</code> ดูป้ายบนหัวแอป</td><td>ดูป้ายแล้วรู้ทันทีว่าเลขบนจอเป็นค่าปลอม ค่าจริง หรือยังต่อไม่ได้</td></tr>
+<tr><td><b>3 JSON ตรวจก่อนใช้</b></td><td>ชี้สี่ข้อบนจอ ถามห้องว่า "JSON พังมา แอปควรตายไหม"</td><td>อ่านบรรทัด ฟัง … สั่งที่ … ท้ายแอป แล้วเทียบกับแถว telemetry ในแผงข้อความ MQTT ของ Scene</td><td>ตรวจข้อความจากเน็ตก่อนใช้ และไล่หาเองได้ว่าทำไมค่าไม่ขึ้นจอ</td></tr>
+<tr><td><b>4 ค่าเก่าต้องดูออก</b></td><td>ชี้ภาพ ถามห้องว่า "บอร์ดเงียบไป ใครบอกแอป"</td><td>ใน Scene เลือก ถังน้ำเล็ก กด หยุดส่งข้อมูล ดูแถว <code>tiny/tank</code> เงียบเกิน 6 วินาที แล้วกด รีเซ็ตระบบ</td><td>จอไม่โชว์เลขค้างโดยไม่บอก และไม่โชว์ 0 ตอนยังไม่มีข้อมูล</td></tr>
+<tr><td><b>5 คำสั่งต้องมีคำยืนยัน</b></td><td>ชี้สามผลของคำสั่ง (รอ · ได้ ack · เงียบ) ถามห้องว่า "เงียบ 5 วินาที แปลว่าสำเร็จไหม"</td><td>เปิด <code>aiot-s04-13-confirm-before-acting</code> คลิก เปิดพัดลม กับ ปิดพัดลม ดูกล่องยืนยันก่อนกด ตกลง</td><td>ทำปุ่มสั่งงานที่ให้ยืนยันก่อน และไม่เชื่อว่าสำเร็จจนกว่าบอร์ดตอบ</td></tr>
+</tbody></table>
+<p style="font-size:.8em;margin-top:.5em">รวมราว 20 นาที · วิดีโอ 2 คลิป ดูเป็นการบ้าน</p>
 </div>
 
 ---
@@ -311,22 +320,6 @@ Embedded Systems Integration · คาบ 12 / 15
 <div class="credit">หัวข้อตามสัญญาคาบ 11</div>
 
 ---
-
-<!-- video:pabKK_ZYI40 -->
-## ดูวิดีโอ: MQTT vs. WebSockets for IoT
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/pabKK_ZYI40" title="MQTT vs. WebSockets for IoT" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>MQTT vs. WebSockets for IoT</b><br>ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=pabKK_ZYI40" target="_blank" rel="noopener">youtube.com/watch?v=pabKK_ZYI40</a></p>
-<p><b>ดูอะไร:</b> แยกให้ออกว่า WebSocket คือทางเชื่อม ส่วน MQTT คือภาษาที่คุยกันบนทางนั้น</p>
-<p><b>ดูแล้วตอบ:</b> ทำไมเบราว์เซอร์ต่อ broker ด้วย MQTT ธรรมดาไม่ได้ ต้องผ่าน WebSocket</p>
-</div>
-</div>
-
----
-
-<!-- /video:pabKK_ZYI40 -->
 
 ## ลองเล่น: อ่านพอร์ต WebSocket และช่อง "เว็บ" จาก Scene
 
@@ -465,22 +458,6 @@ Embedded Systems Integration · คาบ 12 / 15
 <div class="credit">ทำงานด้วย <code>drawAge()</code> ในแม่แบบ ทุก 1 วินาที</div>
 
 ---
-
-<!-- video:cTtc90jCULU -->
-## ดูวิดีโอ: Usability Heuristic 1: Visibility of System Status
-
-<div class="vid">
-<iframe width="400" height="225" src="https://www.youtube.com/embed/cTtc90jCULU" title="Usability Heuristic 1: Visibility of System Status" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<div>
-<p><b>Usability Heuristic 1: Visibility of System Status</b><br>ช่อง NNgroup · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=cTtc90jCULU" target="_blank" rel="noopener">youtube.com/watch?v=cTtc90jCULU</a></p>
-<p><b>ดูอะไร:</b> ดูว่าระบบที่ดีบอกผู้ใช้เสมอว่าตอนนี้เกิดอะไรขึ้น</p>
-<p><b>ดูแล้วตอบ:</b> ถ้าค่าบนแอปค้างมา 10 นาที แอปเราบอกผู้ใช้อย่างไรว่าค่านี้เก่าแล้ว</p>
-</div>
-</div>
-
----
-
-<!-- /video:cTtc90jCULU -->
 
 ## ลองเล่น: ผู้รับได้แค่ความเงียบ
 
@@ -1005,6 +982,38 @@ clearTimeout(S.pending.timer);
 ---
 
 <!-- clip:end -->
+
+<!-- video:pabKK_ZYI40 -->
+## การบ้าน ดูวิดีโอ: MQTT vs. WebSockets for IoT
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/pabKK_ZYI40" title="MQTT vs. WebSockets for IoT" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>MQTT vs. WebSockets for IoT</b><br>ราว 6 นาที<br><a href="https://www.youtube.com/watch?v=pabKK_ZYI40" target="_blank" rel="noopener">youtube.com/watch?v=pabKK_ZYI40</a></p>
+<p><b>ดูอะไร:</b> แยกให้ออกว่า WebSocket คือทางเชื่อม ส่วน MQTT คือภาษาที่คุยกันบนทางนั้น</p>
+<p><b>ดูแล้วตอบ:</b> ทำไมเบราว์เซอร์ต่อ broker ด้วย MQTT ธรรมดาไม่ได้ ต้องผ่าน WebSocket</p>
+</div>
+</div>
+
+---
+
+<!-- /video:pabKK_ZYI40 -->
+
+<!-- video:cTtc90jCULU -->
+## การบ้าน ดูวิดีโอ: Usability Heuristic 1: Visibility of System Status
+
+<div class="vid">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/cTtc90jCULU" title="Usability Heuristic 1: Visibility of System Status" loading="lazy" frameborder="0" allowfullscreen></iframe>
+<div>
+<p><b>Usability Heuristic 1: Visibility of System Status</b><br>ช่อง NNgroup · ราว 3 นาที<br><a href="https://www.youtube.com/watch?v=cTtc90jCULU" target="_blank" rel="noopener">youtube.com/watch?v=cTtc90jCULU</a></p>
+<p><b>ดูอะไร:</b> ดูว่าระบบที่ดีบอกผู้ใช้เสมอว่าตอนนี้เกิดอะไรขึ้น</p>
+<p><b>ดูแล้วตอบ:</b> ถ้าค่าบนแอปค้างมา 10 นาที แอปเราบอกผู้ใช้อย่างไรว่าค่านี้เก่าแล้ว</p>
+</div>
+</div>
+
+---
+
+<!-- /video:cTtc90jCULU -->
 
 ## สรุปท้ายคาบ (5 นาที)
 
