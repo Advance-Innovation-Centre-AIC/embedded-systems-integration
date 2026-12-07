@@ -1013,6 +1013,8 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
+<!-- /video:KRP1hmwmsbI -->
+
 <!-- video:AWrz6hwF5eE -->
 ## การบ้าน ดูวิดีโอ: High-Performance HMI Colors | Palettes and Inspiration
 
@@ -1027,6 +1029,8 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 
 ---
 
+<!-- /video:AWrz6hwF5eE -->
+
 <!-- video:1JnchSrDH1M -->
 ## การบ้าน ดูวิดีโอ: Alarm Management Overview
 
@@ -1040,6 +1044,8 @@ def tapped():   # ของเรา: MQTT Modbus กฎ อยู่นอก�
 </div>
 
 ---
+
+<!-- /video:1JnchSrDH1M -->
 
 ## สรุปท้ายคาบ (5 นาที)
 
