@@ -157,7 +157,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 
 > **ในลูปห้ามมี `sleep` ยาว** หลับ 5 วินาที ก็ไม่เห็นปุ่มเลย 5 วินาที
 
-Embedded Systems Integration · คาบ 3 / 15
+Embedded Systems Integration คาบ 3 / 15
 
 ---
 
@@ -170,9 +170,9 @@ Embedded Systems Integration · คาบ 3 / 15
 | ภาพ | ทำอะไร (ตัวอย่างที่ใช้) | ควรเห็น | ใช้จริงตรงไหน |
 |---|---|---|---|
 | <img src="img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอไฟจริงกับปุ่มจริง" style="height:40px;width:auto;max-width:none;filter:none"> | **1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด** `aiot-s01-11-lights-and-a-button` | กดค้างครั้งเดียว ตัวนับขึ้น 1 | ปุ่มเรียกลิฟต์ นับ "กี่ครั้ง" ไม่ใช่ "นานแค่ไหน" |
-| <img src="img/ex/aiot-s05-01-capsense-dimmer.webp" alt="จอแถบสัมผัสหรี่ไฟ" style="height:40px;width:auto;max-width:none;filter:none"> | **2 จอสั่งของจริง และของจริงขึ้นจอ** `aiot-lvgl-sec2-eva-ex06-hw-led-control` `aiot-lvgl-sec2-eva-ex07-hw-button-status` `aiot-lvgl-sec2-eva-ex11-capsense-hardware` | แตะ ON บนจอ ไฟจริงติด · กดปุ่มจริง ป้ายบนจอเปลี่ยน | ปุ่มบนจอสั่งไฟหน้าเครื่อง ไฟสถานะบนจอตามปุ่มจริง |
-| <img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดเสียง" style="height:40px;width:auto;max-width:none;filter:none"> | **3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า** `aiot-s08-02-mic-sound-level-meter` `aiot-s01-07-ticks-and-beat` | ป้าย ห้องเงียบ / มีเสียง · ช้าสะสมโตทุกรอบ | เครื่องวัดเสียงโรงงาน ปุ่มหยุดฉุกเฉินที่ลูปหลับจนไม่ตอบ |
-| <img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอเครื่องสถานะสามสถานะ" style="height:40px;width:auto;max-width:none;filter:none"> | **4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ** `aiot-s10-05-send-every-5s-still-listen` `aiot-s12-01-state-machine` · ต่อยอดภารกิจ Scene `room_hot` | กดทุกครั้งถูกนับ · ป้ายเปลี่ยน OK → WARN → ALERT | ป้ายเตือนเหลือง/แดงของห้องเซิร์ฟเวอร์ |
+| <img src="img/ex/aiot-s05-01-capsense-dimmer.webp" alt="จอแถบสัมผัสหรี่ไฟ" style="height:40px;width:auto;max-width:none;filter:none"> | **2 จอสั่งของจริง และของจริงขึ้นจอ** `aiot-lvgl-sec2-eva-ex06-hw-led-control` `aiot-lvgl-sec2-eva-ex07-hw-button-status` `aiot-lvgl-sec2-eva-ex11-capsense-hardware` | แตะ ON บนจอ ไฟจริงติด กดปุ่มจริง ป้ายบนจอเปลี่ยน | ปุ่มบนจอสั่งไฟหน้าเครื่อง ไฟสถานะบนจอตามปุ่มจริง |
+| <img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดเสียง" style="height:40px;width:auto;max-width:none;filter:none"> | **3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า** `aiot-s08-02-mic-sound-level-meter` `aiot-s01-07-ticks-and-beat` | ป้าย ห้องเงียบ / มีเสียง ช้าสะสมโตทุกรอบ | เครื่องวัดเสียงโรงงาน ปุ่มหยุดฉุกเฉินที่ลูปหลับจนไม่ตอบ |
+| <img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอเครื่องสถานะสามสถานะ" style="height:40px;width:auto;max-width:none;filter:none"> | **4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ** `aiot-s10-05-send-every-5s-still-listen` `aiot-s12-01-state-machine` ต่อยอดภารกิจ Scene `room_hot` | กดทุกครั้งถูกนับ ป้ายเปลี่ยน OK → WARN → ALERT | ป้ายเตือนเหลือง/แดงของห้องเซิร์ฟเวอร์ |
 | <img src="img/course/s02-field-watch-screen.webp" alt="จอเฝ้าเครื่องด้วยเสียง" style="height:40px;width:auto;max-width:none;filter:none"> | **งานรวม ประกอบอุปกรณ์ที่ฟังเสียงเครื่อง ตัดสิน เตือน และรอรับทราบ** `s03_field_watch.py` (ไฟล์ของคอร์ส) | ปกติ → เฝ้าดู → เตือน! กดรับทราบแล้วไฟนิ่ง | เฝ้าเสียงมอเตอร์หรือปั๊มตอนไม่มีคนอยู่ |
 
 <div class="timeline">
@@ -184,11 +184,11 @@ Embedded Systems Integration · คาบ 3 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>ด่านของคาบ<br>สรุป</div>
 </div>
 
-<div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> แล้วกด <b>Run on Emulator</b> · ชอบอ่านหลัก: ไปหน้า "ลองเล่น 3 ลูปเดียว หลายงาน" · ชอบดูตัวอย่าง: ดูภาพในตาราง แล้วถามว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</div>
+<div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> แล้วกด <b>Run on Emulator</b> ชอบอ่านหลัก: ไปหน้า "ลองเล่น 3 ลูปเดียว หลายงาน" ชอบดูตัวอย่าง: ดูภาพในตาราง แล้วถามว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</div>
 
-<div class="no">ทุกขั้นทำใน Emulator ได้ (กด <b>Run on Emulator</b> แล้วใช้แผง <b>HW</b>) ถ้ามีบอร์ด กด <b>Program to Device</b> · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="no">ทุกขั้นทำใน Emulator ได้ (กด <b>Run on Emulator</b> แล้วใช้แผง <b>HW</b>) ถ้ามีบอร์ด กด <b>Program to Device</b> ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
-<div class="credit">ภาพจาก BENTO Emulator · เรื่องปั๊มมาจากหัวไฟล์ <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank">aiot-s10-05-send-every-5s-still-listen</a> · ใบงาน sessions/s03-eva-sense/README.md</div>
+<div class="credit">ภาพจาก BENTO Emulator เรื่องปั๊มมาจากหัวไฟล์ <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank">aiot-s10-05-send-every-5s-still-listen</a> ใบงาน sessions/s03-eva-sense/README.md</div>
 
 ---
 
@@ -204,11 +204,15 @@ Embedded Systems Integration · คาบ 3 / 15
 
 <div class="tip">เจอคำเหล่านี้ในหน้าลองเล่นและกิจกรรม ถ้าลืมความหมาย กลับมาดูหน้านี้</div>
 
+<div class="goal"><b>ชื่อปุ่มชื่อเดียว:</b> <b>USER BTN 1</b> ในแผง <b>HW</b> ของ Emulator คือปุ่ม <code>gpio.button(0)</code> ในโค้ด บางจอเรียกปุ่มนี้ว่า <code>SW2</code> หรือ USER Button 1 ทั้งหมดคือปุ่มเดียวกัน</div>
+
+<div class="coach">โค้ช: ตรวจชื่อในแผง HW ของ Emulator จริงก่อนเริ่มคาบ (ชื่อไฟและแผ่นสัมผัส) แล้วบอกห้องตามที่เห็นบนจอวันนั้น</div>
+
 ---
 
 <!-- _class: sec -->
 
-<div class="when">0:10 – 0:45 · ลองเล่นก่อนลงมือ</div>
+<div class="when">0:10 – 0:45 ลองเล่นก่อนลงมือ</div>
 
 # ปูพื้นก่อนลงมือ: ลองเล่น 3 หน้า แล้วดูสายโซ่กับจอ
 
@@ -222,7 +226,7 @@ Embedded Systems Integration · คาบ 3 / 15
 <tr><td><b>ลองเล่น 2 ลูกบิด</b></td><td>ชี้เส้นค่าดิบกับเส้นขั้นบันได</td><td>เปิด <code>aiot-s05-03-pot-setpoint-deadband</code> หมุน POTEN อ่าน "อ่าน __ ครั้ง / รายงาน __ ครั้ง"</td><td>ลูกบิดที่สั่นตลอดส่งข้อความน้อยลงหลายเท่า</td></tr>
 <tr><td><b>ลองเล่น 3 ลูป</b></td><td>ชี้เลข "ช้าสะสม" ท่าที่ 1 กับท่าที่ 2 ใน <code>aiot-s01-07-ticks-and-beat</code></td><td>เปิด <code>aiot-s10-05-send-every-5s-still-listen</code> กด USER BTN 1 ระหว่างรอส่ง</td><td>ลูปที่ส่งทุก 5 วินาทียังนับการกดครบ</td></tr>
 <tr><td><b>สายโซ่วันนี้</b></td><td>ชี้ภาพ I/O → Eva Kit → จอ แล้วถามว่า "ใครเป็นคนวาดจอ"</td><td>ชี้ในภาพว่าโปรแกรม Python ของเราอยู่กล่องไหน</td><td>โค้ดของเราแค่ฝากคำสั่ง งาน GFX วาดจอคนเดียว</td></tr>
-<tr><td><b>จอแย่ vs จอดี</b></td><td>เปิดสองภาพ ถามว่า "หัวหน้ากะดูจอไหนแล้วรู้ทันที"</td><td>บอกจุดที่อ่านยากบนภาพซ้าย และจุดที่อ่านง่ายบนภาพขวา</td><td>จอที่ดีบอกปกติหรือผิดปกติได้ในแวบเดียว</td></tr>
+<tr><td><b>จอแย่ vs จอดี</b></td><td>เปิดสองภาพ ถามว่า "หัวหน้ากะดูจอไหนแล้วรู้ทันที"</td><td>บอกจุดที่อ่านยากบนภาพซ้าย และจุดที่อ่านง่ายบนภาพขวา</td><td>จอที่ดีบอกว่ามีเสียงหรือเงียบได้ในแวบเดียว</td></tr>
 </tbody></table>
 <p style="font-size:.8em;margin-top:.5em">วิดีโอ 3 เรื่อง อยู่ในหน้าการบ้าน</p>
 </div>
@@ -234,7 +238,7 @@ Embedded Systems Integration · คาบ 3 / 15
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s02-button-press.webp" alt="BENTO IDE รัน button-press บน Emulator กรอบ 1 ปุ่ม Run on Emulator กรอบ 2 กด USER BTN 1 ค้างไว้แล้วไฟ RGB ติด กรอบ 3 บรรทัด 10 ถึง 11 ลูป for ที่เรียก is_pressed" style="max-height:235px"></div>
-<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator (PSoC Edge Eval Kit) · <a href="https://ide.bentoedge.com/?example=button-press" target="_blank">button-press</a> ขณะกด USER BTN 1 ค้าง · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator (PSoC Edge Eval Kit) <a href="https://ide.bentoedge.com/?example=button-press" target="_blank">button-press</a> ขณะกด USER BTN 1 ค้าง เลขในภาพตรงกับขั้นทางขวา</div>
 <div class="fig"><svg viewBox="0 0 1000 315" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:150px" role="img" aria-label="ปุ่มหนึ่งปุ่มอ่านได้สามแบบ ระดับคือกดอยู่ไหม ขอบคือเพิ่งกด รูปแบบต้องดูเวลา">
 <text x="20" y="62" font-size="19" font-weight="700" fill="#37474f">ปุ่ม</text>
 <text x="20" y="132" font-size="19" font-weight="700" fill="#1565c0">ระดับ</text>
@@ -270,7 +274,7 @@ Embedded Systems Integration · คาบ 3 / 15
 <li><span>ถามตัวเอง: ถ้าจะนับว่ากดกี่ครั้ง ต้องจำค่าอะไรของรอบก่อน</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ไฟติดตลอดที่กดค้าง นี่คือ <b>ระดับ</b> ยังนับครั้งไม่ได้ กิจกรรม 1 จะนับด้วย <b>ขอบ</b></div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> แผง Virtual Hardware Console ไม่ขึ้น กด <b>HW</b> · โปรแกรมอ่านปุ่มแค่ราว 4 วินาที กดไม่ทันให้กด <b>Run on Emulator</b> ใหม่</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> แผง Virtual Hardware Console ไม่ขึ้น กด <b>HW</b> โปรแกรมอ่านปุ่มแค่ราว 4 วินาที กดไม่ทันให้กด <b>Run on Emulator</b> ใหม่</div>
 </div>
 </div>
 
@@ -281,13 +285,13 @@ Embedded Systems Integration · คาบ 3 / 15
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="จอลูกบิดตั้งอุณหภูมิ เส้นค่าดิบกับเส้นขั้นบันได และบรรทัดอ่านกี่ครั้ง รายงานกี่ครั้ง" style="max-height:220px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank">aiot-s05-03-pot-setpoint-deadband</a></div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank">aiot-s05-03-pot-setpoint-deadband</a></div>
 <div class="fig"><svg viewBox="0 0 1000 305" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:150px" role="img" aria-label="ลูกบิดหมุนจาก 20 ไป 98 เปอร์เซ็นต์ ค่าดิบสั่นตลอด ค่าที่รายงานเป็นขั้นบันไดและยึดปลายสเกลที่ 100">
 <g stroke="#b0bec5" stroke-width="2" stroke-dasharray="6 6"><path d="M390 270.0 H960"/><path d="M390 49.99999999999997 H960"/></g>
 <g font-size="14" fill="#78909c"><text x="382" y="275.0" text-anchor="end">0 %</text><text x="382" y="54.99999999999997" text-anchor="end">100 %</text></g>
 <polyline points="390.0,227.7 393.0,229.4 396.0,224.5 399.0,230.1 402.1,225.7 405.1,227.3 408.1,230.3 411.1,225.9 414.1,230.5 417.1,226.6 420.2,230.2 423.2,230.0 426.2,226.7 429.2,222.8 432.2,229.6 435.2,228.7 438.3,224.8 441.3,221.7 444.3,225.3 447.3,227.0 450.3,221.4 453.3,230.4 456.3,222.5 459.4,228.0 462.4,229.4 465.4,229.7 468.4,227.9 471.4,222.9 474.4,229.1 477.5,225.2 480.5,224.7 483.5,227.2 486.5,225.5 489.5,230.2 492.5,230.3 495.6,228.8 498.6,224.3 501.6,226.7 504.6,227.8 507.6,225.2 510.6,226.5 513.7,227.9 516.7,223.2 519.7,224.1 522.7,228.5 525.7,225.3 528.7,225.8 531.7,222.4 534.8,223.8 537.8,228.1 540.8,221.4 543.8,229.7 546.8,226.8 549.8,223.5 552.9,229.4 555.9,226.1 558.9,230.5 561.9,223.5 564.9,219.5 567.9,218.3 571.0,212.4 574.0,214.8 577.0,208.1 580.0,206.0 583.0,203.1 586.0,201.3 589.0,194.6 592.1,190.5 595.1,192.1 598.1,187.2 601.1,190.0 604.1,180.8 607.1,178.3 610.2,171.9 613.2,170.5 616.2,172.7 619.2,168.7 622.2,162.9 625.2,166.2 628.3,158.9 631.3,158.7 634.3,156.2 637.3,153.7 640.3,143.8 643.3,147.0 646.3,142.8 649.4,138.4 652.4,130.7 655.4,135.3 658.4,128.7 661.4,124.7 664.4,118.5 667.5,116.1 670.5,112.6 673.5,115.3 676.5,110.9 679.5,108.4 682.5,100.3 685.6,96.6 688.6,101.4 691.6,98.1 694.6,94.5 697.6,91.5 700.6,86.0 703.7,82.0 706.7,82.1 709.7,81.6 712.7,74.6 715.7,72.0 718.7,67.1 721.7,60.3 724.8,59.8 727.8,58.5 730.8,54.5 733.8,52.7 736.8,58.7 739.8,50.5 742.9,51.7 745.9,50.8 748.9,51.5 751.9,55.4 754.9,55.4 757.9,58.2 761.0,53.1 764.0,58.6 767.0,58.6 770.0,57.2 773.0,57.7 776.0,55.9 779.0,58.7 782.1,59.2 785.1,57.8 788.1,58.3 791.1,55.7 794.1,59.0 797.1,50.8 800.2,53.3 803.2,57.8 806.2,56.8 809.2,55.9 812.2,55.7 815.2,58.1 818.3,51.0 821.3,50.0 824.3,54.7 827.3,54.6 830.3,58.4 833.3,58.3 836.3,55.9 839.4,56.7 842.4,51.2 845.4,57.7 848.4,59.0 851.4,50.0 854.4,54.1 857.5,57.8 860.5,54.0 863.5,59.0 866.5,54.1 869.5,50.0 872.5,50.9 875.6,52.5 878.6,56.7 881.6,55.7 884.6,57.6 887.6,51.8 890.6,54.1 893.7,51.7 896.7,56.0 899.7,57.1 902.7,51.4 905.7,50.0 908.7,51.0 911.7,51.4 914.8,51.3 917.8,52.1 920.8,57.0 923.8,54.2 926.8,55.8 929.8,59.0 932.9,59.0 935.9,56.5 938.9,56.7 941.9,52.5 944.9,50.0 947.9,54.9 951.0,50.2 954.0,50.0 957.0,50.0 960.0,55.7" fill="none" stroke="#90caf9" stroke-width="2.5"/>
 <polyline points="390.0,226.0 393.0,226.0 396.0,226.0 399.0,226.0 402.1,226.0 405.1,226.0 408.1,226.0 411.1,226.0 414.1,226.0 417.1,226.0 420.2,226.0 423.2,226.0 426.2,226.0 429.2,226.0 432.2,226.0 435.2,226.0 438.3,226.0 441.3,226.0 444.3,226.0 447.3,226.0 450.3,226.0 453.3,226.0 456.3,226.0 459.4,226.0 462.4,226.0 465.4,226.0 468.4,226.0 471.4,226.0 474.4,226.0 477.5,226.0 480.5,226.0 483.5,226.0 486.5,226.0 489.5,226.0 492.5,226.0 495.6,226.0 498.6,226.0 501.6,226.0 504.6,226.0 507.6,226.0 510.6,226.0 513.7,226.0 516.7,226.0 519.7,226.0 522.7,226.0 525.7,226.0 528.7,226.0 531.7,226.0 534.8,226.0 537.8,226.0 540.8,226.0 543.8,226.0 546.8,226.0 549.8,226.0 552.9,226.0 555.9,226.0 558.9,226.0 561.9,226.0 564.9,226.0 567.9,226.0 571.0,226.0 571.0,212.8 574.0,212.8 577.0,212.8 580.0,212.8 583.0,212.8 586.0,212.8 586.0,201.8 589.0,201.8 592.1,201.8 592.1,190.8 595.1,190.8 598.1,190.8 601.1,190.8 604.1,190.8 607.1,190.8 607.1,177.6 610.2,177.6 613.2,177.6 616.2,177.6 619.2,177.6 622.2,177.6 622.2,162.2 625.2,162.2 628.3,162.2 631.3,162.2 634.3,162.2 637.3,162.2 640.3,162.2 640.3,144.6 643.3,144.6 646.3,144.6 649.4,144.6 652.4,144.6 652.4,131.4 655.4,131.4 658.4,131.4 661.4,131.4 664.4,131.4 664.4,118.2 667.5,118.2 670.5,118.2 673.5,118.2 676.5,118.2 679.5,118.2 682.5,118.2 682.5,100.6 685.6,100.6 688.6,100.6 691.6,100.6 694.6,100.6 697.6,100.6 700.6,100.6 700.6,85.2 703.7,85.2 706.7,85.2 709.7,85.2 712.7,85.2 715.7,85.2 715.7,72.0 718.7,72.0 721.7,72.0 721.7,61.0 724.8,61.0 727.8,61.0 730.8,61.0 733.8,61.0 736.8,61.0 739.8,61.0 742.9,61.0 745.9,61.0 748.9,61.0 751.9,61.0 754.9,61.0 757.9,61.0 761.0,61.0 764.0,61.0 767.0,61.0 770.0,61.0 773.0,61.0 776.0,61.0 779.0,61.0 782.1,61.0 785.1,61.0 788.1,61.0 791.1,61.0 794.1,61.0 797.1,61.0 800.2,61.0 803.2,61.0 806.2,61.0 809.2,61.0 812.2,61.0 815.2,61.0 818.3,61.0 821.3,61.0 824.3,61.0 827.3,61.0 830.3,61.0 833.3,61.0 836.3,61.0 839.4,61.0 842.4,61.0 845.4,61.0 848.4,61.0 851.4,61.0 854.4,61.0 857.5,61.0 860.5,61.0 863.5,61.0 866.5,61.0 869.5,61.0 872.5,61.0 875.6,61.0 878.6,61.0 881.6,61.0 884.6,61.0 887.6,61.0 890.6,61.0 893.7,61.0 896.7,61.0 899.7,61.0 902.7,61.0 905.7,61.0 908.7,61.0 911.7,61.0 914.8,61.0 917.8,61.0 920.8,61.0 923.8,61.0 926.8,61.0 929.8,61.0 932.9,61.0 935.9,61.0 938.9,61.0 941.9,61.0 944.9,61.0 947.9,61.0 951.0,61.0 954.0,61.0 957.0,61.0 960.0,61.0" fill="none" stroke="#1565c0" stroke-width="4"/>
-<text x="400" y="208" font-size="15" fill="#1565c0">ไม่แตะ แต่ค่าดิบยังสั่น · ค่าที่รายงานนิ่ง</text>
+<text x="400" y="208" font-size="15" fill="#1565c0">ไม่แตะ แต่ค่าดิบยังสั่น ค่าที่รายงานนิ่ง</text>
 <text x="960" y="26" font-size="15" fill="#c62828" text-anchor="end">หมุนสุดได้แค่ 98 → ยึดเป็น 100</text>
 <g font-size="15"><rect x="400" y="290" width="22" height="4" fill="#90caf9"/><text x="430" y="297" fill="#37474f">ค่าดิบ</text><rect x="520" y="289" width="22" height="6" fill="#1565c0"/><text x="550" y="297" fill="#37474f">ค่าที่รายงาน (ขั้นบันได)</text></g>
 <circle cx="170" cy="160" r="104" fill="#eceff1"/>
@@ -296,7 +300,7 @@ Embedded Systems Integration · คาบ 3 / 15
 <text x="170" y="296" font-size="18" font-weight="700" fill="#37474f" text-anchor="middle">ลูกบิด POTEN</text>
 <g><animateMotion dur="9s" repeatCount="indefinite" path="M0 0 H570" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="390" y="30" width="610" height="250" fill="#fff" opacity=".8"/><line x1="390" y1="30" x2="390" y2="280" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
 </svg></div>
-<div class="credit">ตัวเลขในภาพวาดเป็นตัวอย่าง · หมุนสุดได้แค่ 98 จึงยึดเป็น 100</div>
+<div class="credit">ตัวเลขในภาพวาดเป็นตัวอย่าง หมุนสุดได้แค่ 98 จึงยึดเป็น 100</div>
 </div>
 <div>
 <div class="think"><b>ทายก่อนรัน</b> ปล่อยลูกบิดไว้เฉย ๆ โปรแกรมจะรายงานค่าใหม่บ่อยแค่ไหน</div>
@@ -304,10 +308,10 @@ Embedded Systems Integration · คาบ 3 / 15
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a> ด้วย <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>ในแผง <b>HW</b> หมุน <b>POTEN</b> ช้า ๆ แล้วปล่อยมือ ดูเส้นต่อเนื่อง (ค่าดิบ) กับเส้นขั้นบันได (ค่าที่รายงาน)</span></li>
 <li><span>อ่านบรรทัดล่าง "อ่าน __ ครั้ง / รายงาน __ ครั้ง" แล้วจดไว้</span></li>
-<li><span>แก้ 1 จุด (ถ้ามีบอร์ด): บรรทัด 35 เป็น <code>DEAD_PCT = 0</code> กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) ดู "อ่านกี่ครั้ง รายงานจริงกี่ครั้ง" ตอนมือไม่ได้แตะ</span></li>
+<li><span>แก้ 1 จุด: บรรทัด 35 เป็น <code>DEAD_PCT = 0</code> กด <b>Run on Emulator</b> อีกครั้ง (ถ้ามีบอร์ด กด <b>Program to Device</b> ถามว่าแทนที่ กด <b>Replace</b>) ดู "อ่านกี่ครั้ง รายงานจริงกี่ครั้ง" ตอนมือไม่ได้แตะ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> อ่านเป็นร้อยครั้ง รายงานจริงไม่กี่ครั้ง · ตั้ง <code>DEAD_PCT = 0</code> จำนวนรายงานจริงพุ่งขึ้น</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> หา <code>DEAD_PCT</code> ไม่เจอ อยู่ในส่วนตั้งค่าบนหัวไฟล์ · ค่าดิบขยับเองทั้งที่ไม่มีใครแตะเป็นเรื่องปกติ ลูกบิดเป็นเลข ADC ที่สั่นนิดหน่อยตลอด</div>
+<div class="see"><b>ควรเห็น</b> อ่านเป็นร้อยครั้ง รายงานจริงไม่กี่ครั้ง ตั้ง <code>DEAD_PCT = 0</code> จำนวนรายงานจริงพุ่งขึ้น</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> หา <code>DEAD_PCT</code> ไม่เจอ อยู่ในส่วนตั้งค่าบนหัวไฟล์ ค่าดิบขยับเองทั้งที่ไม่มีใครแตะเป็นเรื่องปกติ ลูกบิดเป็นเลข ADC ที่สั่นนิดหน่อยตลอด</div>
 </div>
 </div>
 
@@ -425,10 +429,10 @@ Embedded Systems Integration · คาบ 3 / 15
 </svg></div>
 <p style="font-size:.6em;margin:.1em 0">แต่ละงานมีนัดของตัวเอง ทุกรอบถาม <code>ticks_diff(now, t_last) &gt;= ทุกกี่ ms</code> ถึงนัดค่อยทำ แล้วจดเวลาใหม่ ปุ่มถูกอ่านทุก 50 ms จึงไม่พลาด</p>
 <div class="duo">
-<figure><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูป รอบที่ 40 คาบรอบ 201 ms ช้าสะสม" style="max-height:150px"><figcaption>ขั้น 1–2 · aiot-s01-07-ticks-and-beat</figcaption></figure>
-<figure><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอรอบลูปทุก 100 ms ส่งทุก 5 วินาที และตัวนับการกด SW1" style="max-height:150px"><figcaption>ขั้น 3–4 · aiot-s10-05-send-every-5s-still-listen</figcaption></figure>
+<figure><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูป รอบที่ 40 คาบรอบ 201 ms ช้าสะสม" style="max-height:150px"><figcaption>ขั้น 1–2 aiot-s01-07-ticks-and-beat</figcaption></figure>
+<figure><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอรอบลูปทุก 100 ms ส่งทุก 5 วินาที และตัวนับการกด" style="max-height:150px"><figcaption>ขั้น 3–4 aiot-s10-05-send-every-5s-still-listen</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Emulator · จังหวะในภาพวาดจาก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank">s03_field_watch.py</a></div>
+<div class="credit">ภาพจาก BENTO Emulator จังหวะในภาพวาดจาก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank">s03_field_watch.py</a></div>
 </div>
 <div>
 <div class="think"><b>ทายก่อนรัน</b> ลูปที่หลับ 200 ms ทุกรอบ ผ่านไป 40 รอบ จะช้ากว่านาฬิกาไหม</div>
@@ -438,8 +442,8 @@ Embedded Systems Integration · คาบ 3 / 15
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> กด <b>Run on Emulator</b> แล้วกด <b>USER BTN 1</b> ในแผง HW ระหว่างรอส่ง</span></li>
 <li><span>เทียบเลขรอบลูปกับเลขที่ส่งแล้ว</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ท่าที่ 1 ช้าสะสมโตทุกรอบ ท่าที่ 2 หยุดโต · ส่งทุก 5 วินาที แต่การกดยังถูกนับทันที</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> เลขช้าสะสมใน Emulator อาจต่างจากบอร์ด จดว่าได้จากที่ไหน · ห้ามลบเวลาด้วย <code>t2 - t1</code> ตัวนับ ticks นับขึ้นแล้ววนกลับ ใช้ <code>time.ticks_diff(t2, t1)</code> เสมอ</div>
+<div class="see"><b>ควรเห็น</b> ท่าที่ 1 ช้าสะสมโตทุกรอบ ท่าที่ 2 หยุดโต ส่งทุก 5 วินาที แต่การกดยังถูกนับทันที</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> เลขช้าสะสมใน Emulator อาจต่างจากบอร์ด จดว่าได้จากที่ไหน ห้ามลบเวลาด้วย <code>t2 - t1</code> ตัวนับ ticks นับขึ้นแล้ววนกลับ ใช้ <code>time.ticks_diff(t2, t1)</code> เสมอ</div>
 </div>
 </div>
 
@@ -483,7 +487,7 @@ Embedded Systems Integration · คาบ 3 / 15
 <rect x="846" y="54" width="132" height="88" rx="6" fill="#455a64"/>
 <rect x="856" y="66" width="70" height="12" rx="3" fill="#9e9e9e"/><rect x="856" y="88" width="112" height="10" rx="3" fill="#9e9e9e"/><rect x="856" y="108" width="50" height="22" rx="4" fill="#e53935"/>
 <text x="912" y="162" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">จอ Eva</text>
-<text x="912" y="181" font-size="12" fill="#cfd8dc" text-anchor="middle">L2 หน้าหลัก · L3 หน้าเซนเซอร์</text>
+<text x="912" y="181" font-size="12" fill="#cfd8dc" text-anchor="middle">L2 หน้าหลัก L3 หน้าเซนเซอร์</text>
 <rect x="834" y="206" width="156" height="40" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 5"/>
 <text x="912" y="231" font-size="13" fill="#78909c" text-anchor="middle">Scene L1 (คาบ 5 ขึ้นไป)</text>
 <text x="912" y="270" font-size="13" fill="#546e7a" text-anchor="middle">TERMINAL = L4</text>
@@ -499,30 +503,49 @@ Embedded Systems Integration · คาบ 3 / 15
 </div>
 </div>
 
-<div class="coach">เทียบกับ FreeRTOS: ท่าที่ 1 ของ <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ใกล้กับ <code>vTaskDelay()</code> ท่าที่ 2 ใกล้กับ <code>vTaskDelayUntil()</code> · ลูปหลาย timer ของเราคือผลัดกันทำ (cooperative) ส่วน FreeRTOS สลับงานให้เอง (preemptive) · คอร์สนี้ไม่ให้เขียน C ของ FreeRTOS</div>
+<div class="coach">เทียบกับ FreeRTOS: ท่าที่ 1 ของ <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ใกล้กับ <code>vTaskDelay()</code> ท่าที่ 2 ใกล้กับ <code>vTaskDelayUntil()</code> ลูปหลาย timer ของเราคือผลัดกันทำ (cooperative) ส่วน FreeRTOS สลับงานให้เอง (preemptive) คอร์สนี้ไม่ให้เขียน C ของ FreeRTOS</div>
 
 ---
 
 ## จอแย่ vs จอดี: ระดับเสียงของเครื่องจักร
 
+<style scoped>figcaption{font-size:.6em;line-height:1.3} pre{font-size:.6em;padding:8px 12px}</style>
+
+<div class="cols">
+<div class="c60">
 <div class="duo">
-<figure><img src="img/steps/s03/s03-pvg-poor.webp" alt="TERMINAL ของ BENTO IDE พิมพ์ระดับเสียงเป็นตัวเลขเรียงลงมา วงจุดที่อ่านยาก" style="max-height:250px"><figcaption><b>จอแย่ (L4 TERMINAL)</b> <code>print()</code> ระดับเสียงจาก aiot-s08-02-mic-sound-level-meter เป็นตัวเลขล้วน เลื่อนผ่านเร็ว ต้องอ่านทีละบรรทัดเอง</figcaption></figure>
-<figure><img src="img/steps/s03/s03-pvg-good.webp" alt="จอ Emulator ของ aiot-s08-02-mic-sound-level-meter แถบระดับ ตัวเลขใหญ่ กราฟตามเวลา และป้ายสถานะ" style="max-height:250px"><figcaption><b>จอดี (L3 หน้าเซนเซอร์เดียว)</b> <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> แถบ ตัวเลขใหญ่ กราฟตามเวลา และป้ายที่เป็นสีเทาตอนห้องเงียบ</figcaption></figure>
+<figure><img src="img/steps/s03/s03-pvg-poor.webp" alt="TERMINAL ของ BENTO IDE พิมพ์ระดับเสียงเป็นตัวเลขเรียงลงมา ไม่มีหน่วย ไม่มีสี วงจุดที่อ่านยาก" style="max-height:200px"><figcaption><b>จอแย่ (L4 TERMINAL)</b> สำเนาของตัวอย่างเดียวกันที่แก้ให้ <code>print(lv)</code> ทุกรอบ เลขล้วน ไม่มีหน่วย ไม่มีสี วงในภาพคือจุดที่อ่านยาก</figcaption></figure>
+<figure><img src="img/steps/s03/s03-pvg-good.webp" alt="จอ Emulator ของ aiot-s08-02-mic-sound-level-meter แถบ ตัวเลขใหญ่ กราฟตามเวลา และป้ายมีเสียงหรือห้องเงียบ วงจุดที่อ่านง่าย" style="max-height:200px"><figcaption><b>จอดี (L3 หน้าเซนเซอร์เดียว)</b> <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> แถบ ตัวเลขใหญ่ กราฟ และป้ายสองสี วงในภาพคือจุดที่อ่านง่าย</figcaption></figure>
+</div>
+</div>
+<div>
+<p style="font-size:.66em;margin:.1em 0"><b>ทำจอแย่เอง</b> (แก้เพื่อเทียบเท่านั้น เสร็จแล้วเปิดตัวอย่างใหม่) ใต้บรรทัด 78 <code>lv = mic.level()</code> ลบบรรทัด 86–88 แล้วใส่บรรทัดเดียว:</p>
+
+```python
+# ลบ 3 บรรทัดนี้ (บรรทัด 86-88)
+#   ch.set_next(0, lv)
+#   seg.text(str(lv))
+#   bar.value(lv)
+print(lv)   # ใส่แทน
+```
+
+<p style="font-size:.66em;margin:.1em 0">กด <b>Run on Emulator</b> แล้วดู TERMINAL</p>
+</div>
 </div>
 
-<div class="tip"><b>กฎจอหน้างาน</b> ตอนปกติใช้สีเทา ใช้สีเฉพาะตอนผิดปกติ และให้กราฟอยู่คู่ตัวเลข คนดูจะเห็นสิ่งผิดปกติก่อนต้องอ่านตัวเลข</div>
+<div class="tip"><b>กฎจอหน้างาน</b> ให้กราฟอยู่คู่ตัวเลข และใช้สีบอกสถานะ ไม่ใช่ตกแต่ง ตัวอย่างนี้มีสองสี: เขียว = มีเสียง เทา = ห้องเงียบ (<code>QUIET = 35</code> บรรทัด 26) จอเฝ้าเครื่องจริงมักให้ตอนปกติเป็นสีเทา แล้วใช้สีเฉพาะตอนผิดปกติ</div>
 
 <div class="think"><b>คำถาม:</b> อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</div>
 
-<div class="goal"><b>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):</b> หัวหน้ากะรู้ทันทีว่าเครื่องเสียงผิดปกติ. เห็นด้วยไหม เพราะอะไร</div>
+<div class="goal"><b>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):</b> ลูกค้าจ่ายเพื่อรู้ทันทีว่าตอนนี้มีเสียงหรือเงียบ โดยไม่ต้องอ่านเลข เห็นด้วยไหม เพราะอะไร</div>
 
-<div class="credit">L1–L4 คือระดับของจอ: Scene ทั้งโรงงาน = L1 · หน้าหลักของ Eva = L2 · หน้าเซนเซอร์เดียว = L3 · TERMINAL = L4 · แนวคิดสีเทาตอนปกติจากเอกสาร ABB 2017 (ตัวเลขจากผู้ผลิต)</div>
+<div class="credit">L1–L4 คือระดับของจอ: Scene ทั้งโรงงาน = L1 หน้าหลักของ Eva = L2 หน้าเซนเซอร์เดียว = L3 TERMINAL = L4 แนวคิดสีเทาตอนปกติจากเอกสาร ABB 2017 (ตัวเลขจากผู้ผลิต)</div>
 
 ---
 
 <!-- _class: sec -->
 
-<div class="when">0:45 – 2:05 · ลงมือ กิจกรรม 1 → 4</div>
+<div class="when">0:45 – 2:05 ลงมือ กิจกรรม 1 → 4</div>
 
 # กิจกรรมของวันนี้
 
@@ -532,7 +555,7 @@ Embedded Systems Integration · คาบ 3 / 15
 
 <div class="budget"><span>ทางหลัก <b>Emulator</b> แผง <b>HW</b> แทนปุ่ม ลูกบิด CAPSENSE</span><span>ถ้ามีบอร์ด <b>Eva Kit</b> + การ์ด <b>Playground</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
-<div class="tip"><b>เปิดตัวอย่างทุกกิจกรรม</b> <b>Examples</b> → พิมพ์ชื่อใน <b>Search examples...</b> → คลิกการ์ด → <b>Open in Python</b> · ค้นหา 3 ตัวแรกได้แล้ว ลิงก์ไว้สำรอง; hmi-machine-control-scene-mid เป็นตัวอย่างเฉพาะ Dev Kit เปิดจากลิงก์เพื่ออ่านใน Emulator เท่านั้น ห้ามส่งลง Eva Kit: <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a>, <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a>, <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a>, <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> · ถ้ามีบอร์ด ใช้แท็บ IDE ที่ขวาบนขึ้น <b>Connected</b> แล้วกด <b>Program to Device</b> ถ้าถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b> (ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect) · รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</div>
+<div class="tip"><b>เปิดตัวอย่างทุกกิจกรรม</b> <b>Examples</b> → พิมพ์ชื่อใน <b>Search examples...</b> → คลิกการ์ด → <b>Open in Python</b> สามตัวนี้ค้นหาเจอแล้ว ลิงก์มีไว้สำรอง: <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a>, <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a>, <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a> ส่วน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> เป็นตัวอย่างเฉพาะ Dev Kit เปิดจากลิงก์เพื่ออ่านใน Emulator เท่านั้น ห้ามส่งลง Eva Kit<br>ถ้ามีบอร์ด ใช้แท็บ IDE ที่ขวาบนขึ้น <b>Connected</b> แล้วกด <b>Program to Device</b> ถ้าถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b> (ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect) รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</div>
 
 <div class="chal"><b>ท้าทาย:</b> ใครทำให้ <code>HYST = 0</code> สลับสถานะได้มากที่สุดใน 30 วินาที และใครทำให้ <code>HYST = 5</code> เหลือน้อยที่สุด?</div>
 
@@ -543,7 +566,7 @@ Embedded Systems Integration · คาบ 3 / 15
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอท่าที่ 3 รอปุ่ม ตัวนับการกด และชื่อปุ่ม SW2" style="max-height:230px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank">aiot-s01-11-lights-and-a-button</a> · ตัวอย่างนี้ไม่พิมพ์อะไรใน TERMINAL ผลอยู่ที่จอและไฟ</div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank">aiot-s01-11-lights-and-a-button</a> ตัวอย่างนี้ไม่พิมพ์อะไรใน TERMINAL ผลอยู่ที่จอและไฟ</div>
 
 ```python
 down = btn.is_pressed()
@@ -555,16 +578,16 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 
 </div>
 <div>
-<p style="font-size:.8em;margin:.2em 0"><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a> · <b>ใช้จริง:</b> ปุ่มเรียกลิฟต์ต้องนับ "กี่ครั้ง" ไม่ใช่ "กดนานแค่ไหน"</p>
+<p style="font-size:.8em;margin:.2em 0"><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a> <b>ใช้จริง:</b> ปุ่มเรียกลิฟต์ต้องนับ "กี่ครั้ง" ไม่ใช่ "กดนานแค่ไหน"</p>
 <div class="think"><b>ทายก่อนรัน</b> กดค้าง 3 วินาที 1 ครั้ง ตัวนับจะขึ้นเท่าไร</div>
 <ol class="steps" style="font-size:.74em">
-<li><span>กด <b>Run on Emulator</b> ดูสามท่าบนจอ: ไฟวิ่ง · ไล่ความสว่าง · รอปุ่ม (ถ้ามีบอร์ด กด <b>Program to Device</b> ถามว่าแทนที่ กด <b>Replace</b>)</span></li>
+<li><span>กด <b>Run on Emulator</b> ดูสามท่าบนจอ: ไฟวิ่ง ไล่ความสว่าง รอปุ่ม (ถ้ามีบอร์ด กด <b>Program to Device</b> ถามว่าแทนที่ กด <b>Replace</b>)</span></li>
 <li><span>ท่าที่ 3 กด <b>USER BTN 1</b> ในแผง <b>HW</b> ค้าง 3 วินาที 1 ครั้ง แล้วกดสั้น ๆ 5 ครั้ง ดูตัวนับการกดบนจอ</span></li>
 <li><span>อ่านโค้ด: หาบรรทัด <code>if down != was_down:</code> ① ตรงนี้คือการจับขอบ ถ้าไม่มี กดค้างครั้งเดียวจะนับเป็นร้อย</span></li>
-<li><span>แบบฝึกท้ายไฟล์ ให้ทุกการกดเลื่อนไปดวงถัดไป แก้จากล่างขึ้นบน: บรรทัด 215 <code>SHOW</code>→<code>cur</code> · ลบบรรทัด 206 · บรรทัด 201 แทนด้วย ดับ <code>leds[cur]</code> เลื่อน <code>cur</code> ติด <code>leds[cur]</code> · ใต้บรรทัด 182 เติม <code>cur = SHOW</code> แล้วรันอีกครั้ง</span></li>
+<li><span>แบบฝึกท้ายไฟล์ ให้ทุกการกดเลื่อนไปดวงถัดไป แก้จากล่างขึ้นบน: บรรทัด 215 <code>SHOW</code>→<code>cur</code> ลบบรรทัด 206 บรรทัด 201 แทนด้วย ดับ <code>leds[cur]</code> เลื่อน <code>cur</code> ติด <code>leds[cur]</code> ใต้บรรทัด 182 เติม <code>cur = SHOW</code> แล้วรันอีกครั้ง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ท่าที่ 1 ไฟวิ่งทีละดวง ท่าที่ 3 กดค้าง 1 ครั้ง ตัวนับขึ้น 1<br><b>ผ่านเมื่อ</b> ตัวนับขึ้น 1 (ไม่ใช่หลายสิบ) และหลังแก้ ทุกการกดไฟเลื่อนไปดวงถัดไป (บนบอร์ด หรือในแผง <b>HW</b> ของ Emulator)</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่รู้จะเลื่อน <code>cur</code> อย่างไร ใช้ <code>cur = (cur + 1) % n_leds</code> · ไฟชื่อ <code>RGB_RED</code> บน Eva เห็นเป็นสีน้ำเงิน ชื่อในเฟิร์มแวร์ไม่ตรงกับสีจริง ชื่อปุ่มดูจาก <code>btn.name()</code></div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่รู้จะเลื่อน <code>cur</code> อย่างไร ใช้ <code>cur = (cur + 1) % n_leds</code> ไฟชื่อ <code>RGB_RED</code> บน Eva เห็นเป็นสีน้ำเงิน ชื่อในเฟิร์มแวร์ไม่ตรงกับสีจริง ชื่อปุ่มดูจาก <code>btn.name()</code></div>
 </div>
 </div>
 
@@ -577,24 +600,24 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 <div class="play">
 <div>
 <div class="duo" style="gap:10px">
-<figure><img src="img/steps/s03/s03-ex06-led.webp" alt="จอ ex06 ปุ่ม ON OFF แถบเลื่อน และไฟในแผง HW" style="max-height:118px"><figcaption>① จอ → ของจริง · ex06</figcaption></figure>
-<figure><img src="img/steps/s03/s03-ex07-button.webp" alt="จอ ex07 ไฟสองดวงกับป้าย PRESSED Released" style="max-height:118px"><figcaption>② ของจริง → จอ · ex07</figcaption></figure>
-<figure><img src="img/steps/s03/s03-ex11-capsense.webp" alt="จอ ex11 แถบ SLIDER และปุ่ม BTN0 BTN1" style="max-height:118px"><figcaption>④ แถบสัมผัส → จอ + ไฟ · ex11</figcaption></figure>
-<figure><img src="img/ex/aiot-s05-01-capsense-dimmer.webp" alt="จอสไลเดอร์สัมผัสหรี่ไฟ กราฟตำแหน่งนิ้วกับความสว่าง" style="max-height:118px"><figcaption>④ เทียบกับ capsense-dimmer</figcaption></figure>
+<figure><img src="img/steps/s03/s03-ex06-led.webp" alt="Emulator รัน ex06 เลข 1 ตัวควบคุมบนจอ เลข 2 LED ใน Emulator" style="max-height:118px"><figcaption>ขั้น 1 ex06: ① ตัวควบคุมบนจอ ② LED ใน Emulator</figcaption></figure>
+<figure><img src="img/steps/s03/s03-ex07-button.webp" alt="Emulator รัน ex07 เลข 1 ปุ่มในแผง HW เลข 2 ป้ายสถานะบนจอ" style="max-height:118px"><figcaption>ขั้น 2 ex07: ① ปุ่ม ② ป้ายสถานะ</figcaption></figure>
+<figure><img src="img/steps/s03/s03-ex11-capsense.webp" alt="Emulator รัน ex11 เลข 1 แผ่นสัมผัส เลข 2 จอที่ตอบ" style="max-height:118px"><figcaption>ขั้น 4 ex11: ① แผ่นสัมผัส ② จอ</figcaption></figure>
+<figure><img src="img/ex/aiot-s05-01-capsense-dimmer.webp" alt="จอสไลเดอร์สัมผัสหรี่ไฟ กราฟตำแหน่งนิ้วกับความสว่าง" style="max-height:118px"><figcaption>ขั้น 4 เทียบกับ capsense-dimmer</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Emulator · จอนี้เป็น L3 หน้าอุปกรณ์เดียว · อยากเห็นสองทางบนจอเดียว ลอง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard" target="_blank"><code>aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard</code></a></div>
+<div class="credit">ภาพจาก BENTO Emulator จอนี้เป็น L3 หน้าอุปกรณ์เดียว อยากเห็นสองทางบนจอเดียว ลอง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard" target="_blank"><code>aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard</code></a></div>
 </div>
 <div>
-<p style="font-size:.7em;margin:.1em 0"><b>เปิด</b> ทีละไฟล์ด้วย <b>Examples</b> → <b>Open in Python</b> แล้วกด <b>Run on Emulator</b> (ถ้ามีบอร์ด กด <b>Program to Device</b>) · <b>ใช้จริง:</b> ปุ่มบนจอสั่งไฟหน้าเครื่อง และไฟสถานะบนจอที่ตามปุ่มจริง</p>
+<p style="font-size:.7em;margin:.1em 0"><b>เปิด</b> ทีละไฟล์ด้วย <b>Examples</b> → <b>Open in Python</b> แล้วกด <b>Run on Emulator</b> (ถ้ามีบอร์ด กด <b>Program to Device</b>) <b>ใช้จริง:</b> ปุ่มบนจอสั่งไฟหน้าเครื่อง และไฟสถานะบนจอที่ตามปุ่มจริง</p>
 <div class="think"><b>ทายก่อนรัน</b> แตะปุ่ม ON บนจอ ไฟดวงไหนติด และโปรแกรมรู้ได้อย่างไรว่ามีคนแตะ</div>
 <ol class="steps" style="font-size:.7em">
-<li><span><a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control" target="_blank"><code>aiot-lvgl-sec2-eva-ex06-hw-led-control</code></a> แตะ <b>ON</b> / <b>OFF</b> บนจอ แล้วเลื่อนแถบ ดูไฟเขียวกับไฟน้ำเงิน</span></li>
-<li><span><a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex07-hw-button-status" target="_blank"><code>aiot-lvgl-sec2-eva-ex07-hw-button-status</code></a> กด <b>USER BTN 1</b> และแตะ CAPSENSE BTN0 ในแผง <b>HW</b> ดูป้าย <b>PRESSED</b> / <b>Released</b></span></li>
+<li><span><a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control" target="_blank"><code>aiot-lvgl-sec2-eva-ex06-hw-led-control</code></a> แตะ <b>ON</b> / <b>OFF</b> บนจอ แล้วเลื่อนแถบ ดูไฟในแผง <b>HW</b> ที่ติดและหรี่ตาม</span></li>
+<li><span><a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex07-hw-button-status" target="_blank"><code>aiot-lvgl-sec2-eva-ex07-hw-button-status</code></a> กด <b>USER BTN 1</b> และแตะแผ่น <b>CAPSENSE</b> ในแผง <b>HW</b> (ในโค้ดชื่อ CapSense BTN0) ดูป้าย <b>PRESSED</b> / <b>Released</b></span></li>
 <li><span>อ่าน: ex06 รับ event <code>"clicked"</code> กับ <code>"value_changed"</code> จาก <code>ui.poll()</code> ส่วน ex07 อ่านปุ่มทุก 50 ms แล้วแก้จอเฉพาะตอนค่าเปลี่ยน</span></li>
 <li><span>ทำเอง: <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex11-capsense-hardware" target="_blank"><code>aiot-lvgl-sec2-eva-ex11-capsense-hardware</code></a> ลากแถบสัมผัส แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank"><code>aiot-s05-01-capsense-dimmer</code></a> ลากแบบเดียวกัน ปล่อยนิ้วแล้วไฟของสองไฟล์ทำเหมือนกันไหม หาบรรทัดที่ทำให้ต่าง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แตะจอแล้วไฟจริงติด กดปุ่มจริงแล้วป้ายบนจอเปลี่ยน<br><b>ผ่านเมื่อ</b> ชี้ได้ว่าบรรทัดไหนรับ event จากจอ บรรทัดไหนอ่านของจริงขึ้นจอ และอธิบายผลการปล่อยนิ้วของสองไฟล์ได้</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไฟติดผิดดวง เลือกดวงจากชื่อ ไม่ใช่จากเลข ดวงที่ชื่อ RGB_RED บน Eva เป็นสีน้ำเงิน · จอหยุดรับปุ่มเพราะตัวอย่างรันครบเวลาแล้ว กด <b>Run on Emulator</b> ใหม่</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไฟติดผิดดวง เลือกดวงจากชื่อ ไม่ใช่จากเลข ดวงที่ชื่อ RGB_RED บน Eva เป็นสีน้ำเงิน จอหยุดรับปุ่มเพราะตัวอย่างรันครบเวลาแล้ว กด <b>Run on Emulator</b> ใหม่</div>
 </div>
 </div>
 
@@ -602,23 +625,25 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 
 ## กิจกรรม 3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า
 
+<style scoped>.play .see,.warn,.think{font-size:.66em}</style>
+
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดระดับเสียง กราฟระดับ ค่าตอนนี้ และค่าสูงสุด" style="max-height:165px"></div>
-<div class="shot"><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูปกับช้าสะสม" style="max-height:165px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s08-02 และ aiot-s01-07</div>
+<div class="shot"><img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดระดับเสียง กราฟระดับ ค่าตอนนี้ และค่าสูงสุด" style="max-height:130px"></div>
+<div class="shot"><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูปกับช้าสะสม" style="max-height:130px"></div>
+<div class="credit">ภาพจาก BENTO Emulator aiot-s08-02 และ aiot-s01-07</div>
 </div>
 <div>
-<p style="font-size:.78em;margin:.2em 0"><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> · <b>ใช้จริง:</b> เครื่องวัดเสียงโรงงาน และปุ่มหยุดฉุกเฉินที่ลูปหลับจนไม่ตอบ</p>
+<p style="font-size:.7em;margin:.1em 0"><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> <b>ใช้จริง:</b> เครื่องวัดเสียงโรงงาน และปุ่มหยุดฉุกเฉินที่ลูปหลับจนไม่ตอบ</p>
 <div class="think"><b>ทายก่อนรัน</b> ห้องเงียบของโต๊ะเรากับโต๊ะข้าง ๆ ได้เลขเท่ากันไหม</div>
-<ol class="steps" style="font-size:.71em">
-<li><span>ไฟล์แรก ถ้ามีบอร์ด กด <b>Program to Device</b> ให้ทั้งโต๊ะเงียบ 10 วินาที จดระดับที่เห็นบ่อยสุด ทำ 3 ครั้งเอาค่าสูงสุด แล้วจดตอนพูดปกติและตอนตบมือ (Emulator: หมุน <b>POTEN</b> เกินครึ่งแทนเสียงดัง)</span></li>
-<li><span>บรรทัด 26 ตั้ง <code>QUIET</code> = ค่าห้องเงียบของโต๊ะ + เผื่อเล็กน้อย แล้วส่งอีกครั้ง</span></li>
+<ol class="steps" style="font-size:.66em">
+<li><span>ไฟล์แรก (วัดห้องได้บนบอร์ดเท่านั้น) กด <b>Program to Device</b> ให้ทั้งโต๊ะเงียบ 10 วินาที จดระดับที่เห็นบ่อยสุด ทำ 3 ครั้งเอาค่าสูงสุด แล้วจดตอนพูดปกติและตอนตบมือ<br>ไม่มีบอร์ด: <b>Run on Emulator</b> หมุน <b>POTEN</b> แทนเสียง (เกินครึ่ง = ดัง) ไว้ฝึกขั้นตอน เลขนี้ไม่ใช่เสียงห้อง เทียบโต๊ะไม่ได้</span></li>
+<li><span>บรรทัด 26 ตั้ง <code>QUIET</code> = ค่าห้องเงียบของโต๊ะ + เผื่อเล็กน้อย (Emulator: ดูว่าหมุน POTEN ถึงไหนป้ายจึงเปลี่ยน) แล้วรันอีกครั้ง</span></li>
 <li><span>ไฟล์ที่สอง กด <b>Run on Emulator</b> ดู "ช้าสะสม" ท่าที่ 1 กับท่าที่ 2</span></li>
-<li><span>บรรทัด 18 ตั้ง <code>SWITCH_AT = 41</code> ทำนายช้าสะสมตอนจบลงตารางก่อน แล้วรันจดค่าจริง</span></li>
+<li><span>บรรทัด 18 ตั้ง <code>SWITCH_AT = 41</code> (41 = ไม่เปลี่ยนท่า) ทำนายช้าสะสมตอนจบลงตารางก่อน แล้วรันจดค่าจริง</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> แถบและเลข 0–100 ขยับตามเสียง เงียบแล้วตกลงเอง · ช้าสะสมท่าที่ 1 โตทุกรอบ ท่าที่ 2 หยุดโต<br><b>ผ่านเมื่อ</b> ป้าย "ห้องเงียบ / มีเสียง" สลับถูกตามเสียงโต๊ะตัวเอง และตารางมีทั้งค่าทำนายกับค่าจริงจากบอร์ด</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไมค์ได้ยินโต๊ะข้าง ๆ ด้วย ห้องดังทั้งห้องให้ลด <code>SENS</code> · ช้าสะสม ≈ ส่วนเกินต่อรอบ × จำนวนรอบ ดูคำใบ้ท้ายไฟล์ · TERMINAL ไม่มีบรรทัดแรก ๆ ให้ดูที่จอ หรือกด Ctrl+C แล้ว Run ซ้ำ</div>
+<div class="see"><b>ควรเห็น</b> แถบและเลข 0–100 ขยับตามเสียง เงียบแล้วตกลงเอง ช้าสะสมท่าที่ 1 โตทุกรอบ ท่าที่ 2 หยุดโต<br><b>ผ่านเมื่อ</b> ป้าย "ห้องเงียบ / มีเสียง" สลับถูกตามเสียงโต๊ะตัวเอง (บอร์ด) หรือตามเกณฑ์ที่ตั้งเมื่อหมุน POTEN (Emulator) และตารางช้าสะสมมีทั้งค่าทำนายกับค่าจริง จดว่าได้จากบอร์ดหรือ Emulator</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไมค์ได้ยินโต๊ะข้าง ๆ ด้วย ห้องดังทั้งห้องให้ลด <code>SENS</code> ช้าสะสม ≈ ส่วนเกินต่อรอบ × จำนวนรอบ ดูคำใบ้ท้ายไฟล์ TERMINAL ไม่มีบรรทัดแรก ๆ ให้ดูที่จอ หรือกด Ctrl+C แล้ว Run ซ้ำ</div>
 </div>
 </div>
 
@@ -629,7 +654,7 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 <div class="cols">
 <div class="c45">
 <div class="shot"><img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอสามสถานะกับเส้นแบ่ง ค่าที่วัด สถานะที่ตัดสิน และจำนวนครั้งที่เปลี่ยน" style="max-height:170px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank">aiot-s12-01-state-machine</a></div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank">aiot-s12-01-state-machine</a></div>
 
 ```python
 WARN_LIMIT = 8.0
@@ -670,15 +695,15 @@ def level_of(value):
 <rect x="765.8" y="214" width="23.1" height="26" fill="#e53935"/>
 <rect x="806.0" y="214" width="3.0" height="26" fill="#e53935"/>
 <rect x="819.4" y="214" width="143.6" height="26" fill="#e53935"/>
-<text x="20" y="290" font-size="16" font-weight="700" fill="#2e7d32">เปิด &gt; 27.5 · ปิด &lt; 26.5</text>
+<text x="20" y="290" font-size="16" font-weight="700" fill="#2e7d32">เปิด &gt; 27.5 ปิด &lt; 26.5</text>
 <rect x="230" y="272" width="730" height="26" fill="#e8f5e9"/>
 <rect x="852.8" y="272" width="110.2" height="26" fill="#43a047"/>
 <g><animateMotion dur="9s" repeatCount="indefinite" path="M0 0 H740" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="230" y="20" width="780" height="285" fill="#fff" opacity=".8"/><line x1="230" y1="20" x2="230" y2="305" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
 <g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.97;0.975;1"/><text x="960" y="208" font-size="16" font-weight="700" fill="#c62828" text-anchor="end">สลับ 31 ครั้ง</text><text x="960" y="320" font-size="16" font-weight="700" fill="#2e7d32" text-anchor="end">สลับ 1 ครั้ง</text></g>
 </svg></div>
-<p style="font-size:.66em;margin:.15em 0">ฟังก์ชันรับค่าเข้า คืนสถานะออก ไม่แตะฮาร์ดแวร์ จึงทดสอบได้โดยไม่มีบอร์ด · ค่าที่แกว่งรอบเกณฑ์เดียวสั่งเปิดปิดถี่จนรีเลย์จริงพังได้ ข้ามขึ้นเกิน 27.5 จึงเปิด ต้องตกต่ำกว่า 26.5 จึงปิด</p>
+<p style="font-size:.66em;margin:.15em 0">ฟังก์ชันรับค่าเข้า คืนสถานะออก ไม่แตะฮาร์ดแวร์ จึงทดสอบได้โดยไม่มีบอร์ด ค่าที่แกว่งรอบเกณฑ์เดียวสั่งเปิดปิดถี่จนรีเลย์จริงพังได้ ข้ามขึ้นเกิน 27.5 จึงเปิด ต้องตกต่ำกว่า 26.5 จึงปิด</p>
 <div class="think"><b>เดาก่อนรัน</b> สลับ <code>if</code> ให้เช็ก WARN ก่อน ALERT จอจะขึ้น ALERT ได้ไหม (กิจกรรม 4)</div>
-<div class="credit">ค่าเกณฑ์จาก <a href="https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report" target="_blank">aiot-s12-06-sense-decide-act-report</a> (อุณหภูมิจำลอง เพราะ Eva ไม่มีเซนเซอร์อุณหภูมิ) · เส้นค่าที่วัดเป็นตัวอย่าง</div>
+<div class="credit">ค่าเกณฑ์จาก <a href="https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report" target="_blank">aiot-s12-06-sense-decide-act-report</a> (อุณหภูมิจำลอง เพราะ Eva ไม่มีเซนเซอร์อุณหภูมิ) เส้นค่าที่วัดเป็นตัวอย่าง</div>
 </div>
 </div>
 
@@ -698,14 +723,14 @@ def level_of(value):
 
 </div>
 <div>
-<p style="font-size:.78em;margin:.2em 0"><b>เป้า:</b> สองงานต่างรอบเวลาในลูปเดียวโดยไม่พลาดการกด และแยกค่าที่วัดออกจากสถานะที่ตัดสิน · <b>ใช้จริง:</b> ป้ายเตือนห้องเซิร์ฟเวอร์ · Scene <code>room_hot</code> (ทำต่อในหน้าภารกิจ My Room)</p>
+<p style="font-size:.78em;margin:.2em 0"><b>เป้า:</b> สองงานต่างรอบเวลาในลูปเดียวโดยไม่พลาดการกด และแยกค่าที่วัดออกจากสถานะที่ตัดสิน <b>ใช้จริง:</b> ป้ายเตือนห้องเซิร์ฟเวอร์ Scene <code>room_hot</code> (ทำต่อในหน้าภารกิจ My Room)</p>
 <ol class="steps" style="font-size:.76em">
 <li><span><a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a>: รัน กด <b>USER BTN 1</b> 10 ครั้งระหว่างรอ จด "รับได้: _ ครั้ง"</span></li>
 <li><span><b>ทดลองทำพัง</b> บรรทัด 38 <code>LOOP_MS = 5000</code> รันใหม่ กด 10 ครั้งเท่าเดิม (จดแล้วไปต่อ ไม่ต้องรอจบ)</span></li>
 <li><span><a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a>: ตัดบรรทัด 37–38 ไปวางเหนือบรรทัด 35 รัน ดูป้าย แล้วย้ายกลับ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> <code>100</code> รับการกดเกือบทุกครั้ง <code>5000</code> รับน้อยลงมาก · ป้ายเปลี่ยน OK → WARN → ALERT<br><b>ผ่านเมื่อ</b> ตารางมีเลขจริงสองแถว และบนจอ state machine ที่แก้ลำดับผิด ไม่เคยขึ้น ALERT (แล้วแก้กลับให้ถูก)</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ① ปุ่มถูกอ่านแค่ตอนที่ลูปตื่น ② "ทุก 5 วินาที" คือคำถาม ไม่ใช่คำสั่งให้หลับ <code>t_last</code> เก็บว่าทำครั้งล่าสุดเมื่อไร ③ <code>btn.value()</code> ได้ 0 เมื่อกด ส่วน <code>is_pressed()</code> กลับด้านให้แล้ว · กับดักอยู่บนหัวไฟล์ <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></div>
+<div class="see"><b>ควรเห็น</b> <code>100</code> รับการกดเกือบทุกครั้ง <code>5000</code> รับน้อยลงมาก ป้ายเปลี่ยน OK → WARN → ALERT<br><b>ผ่านเมื่อ</b> ตารางมีเลขจริงสองแถว และบนจอ state machine ที่แก้ลำดับผิด ไม่เคยขึ้น ALERT (แล้วแก้กลับให้ถูก)</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ① ปุ่มถูกอ่านแค่ตอนที่ลูปตื่น ② "ทุก 5 วินาที" คือคำถาม ไม่ใช่คำสั่งให้หลับ <code>t_last</code> เก็บว่าทำครั้งล่าสุดเมื่อไร ③ <code>btn.value()</code> ได้ 0 เมื่อกด ส่วน <code>is_pressed()</code> กลับด้านให้แล้ว กับดักอยู่บนหัวไฟล์ <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></div>
 </div>
 </div>
 
@@ -725,13 +750,13 @@ def level_of(value):
 | <code>stuffy_air</code> CO2 เกิน 1200 ppm ต้องบอกให้เปิดหน้าต่าง | <a href="https://ide.bentoedge.com/?example=hmi-ambient-kinder-clock" target="_blank"><code>hmi-ambient-kinder-clock</code></a> | <code>co2_high</code> | ผ่าน |
 
 <div style="display:flex;gap:6px;margin:6px 0"><img src="img/course/s03-room-hot-pass.webp" alt="การ์ดภารกิจ room_hot ใน Scene ขึ้น Pass" style="height:92px;width:auto;max-width:none;filter:none"><img src="img/course/s03-plant-water-pass.webp" alt="การ์ดภารกิจ plant_water ใน Scene ขึ้น Pass" style="height:92px;width:auto;max-width:none;filter:none"><img src="img/course/s03-stuffy-air-pass.webp" alt="การ์ดภารกิจ stuffy_air ใน Scene ขึ้น Pass" style="height:92px;width:auto;max-width:none;filter:none"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจออังกฤษ) การ์ดภารกิจขึ้น Pass</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 ที่ตั้งภาษาอังกฤษ การ์ดภารกิจขึ้น Pass (= ผ่าน) ขั้นหน้าถัดไปใช้ชื่อปุ่มภาษาไทย บางชื่อมีชื่ออังกฤษในวงเล็บ</div>
 
-<div class="use"><b>ใช้จริง:</b> <code>room_hot</code> เทอร์โมสตัทที่ต้องไม่เตือนจากค่าเดียวที่กระโดด · <code>plant_water</code> แจ้งเตือนความชื้นดินในเรือนกระจกหรือต้นไม้ในออฟฟิศ · <code>stuffy_air</code> เตือนเปิดหน้าต่างเมื่อ CO2 สูง</div>
-<div class="tip">ทำทีละภารกิจ ไม่ต้องแก้ข้อความในไฟล์ · ถ้าบอร์ดไม่พร้อมก็ทำได้ครบ เพราะทางนี้รันบน Emulator</div>
+<div class="use"><b>ใช้จริง:</b> <code>room_hot</code> เทอร์โมสตัทที่ต้องไม่เตือนจากค่าเดียวที่กระโดด <code>plant_water</code> แจ้งเตือนความชื้นดินในเรือนกระจกหรือต้นไม้ในออฟฟิศ <code>stuffy_air</code> เตือนเปิดหน้าต่างเมื่อ CO2 สูง</div>
+<div class="tip">ทำทีละภารกิจ ไม่ต้องแก้ข้อความในไฟล์ ถ้าบอร์ดไม่พร้อมก็ทำได้ครบ เพราะทางนี้รันบน Emulator</div>
 </div>
 <div>
-<div class="tip"><b>ขั้นตอนทีละข้อ</b> อยู่หน้าถัดไป ทำตามหนังสือตอน E03 (ห้องของฉัน) แล้วดูภารกิจในแท็บภารกิจ · ถ้ากดเริ่มภารกิจโดยไม่ได้รันตัวอย่าง การ์ดจะขึ้น <b>Fail</b> เพราะไม่มีบอร์ดรายงาน</div>
+<div class="tip"><b>ขั้นตอนทีละข้อ</b> อยู่หน้าถัดไป ทำตามหนังสือตอน E03 (ห้องของฉัน) แล้วดูภารกิจในแท็บภารกิจ ถ้ากดเริ่มภารกิจโดยไม่ได้รันตัวอย่าง การ์ดจะขึ้น <b>Fail</b> เพราะไม่มีบอร์ดรายงาน</div>
 <div class="see"><b>ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10</b> แล้วการ์ดของภารกิจนั้นขึ้นผ่าน</div>
 </div>
 </div>
@@ -744,7 +769,7 @@ def level_of(value):
 <div class="cols">
 <div class="c40">
 <div class="shot"><img src="img/steps/s03/s03-p25-gap.webp" alt="BENTO Scene ระบบห้องของฉัน แผงช่าง แท็บภารกิจ และการ์ดภารกิจขึ้น Pass เลขขั้นในภาพ" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 
@@ -760,15 +785,15 @@ def level_of(value):
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> TERMINAL ขึ้น <code>refused</code> แปลว่า IDE ยังไม่ได้จับคู่กับระบบที่เปิดอยู่ ให้จับคู่ใหม่ที่ขั้น 3 · ถ้าสลับระบบใน Scene ก็ต้องจับคู่ใหม่</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> TERMINAL ขึ้น <code>refused</code> แปลว่า IDE ยังไม่ได้จับคู่กับระบบที่เปิดอยู่ ให้จับคู่ใหม่ที่ขั้น 3 ถ้าสลับระบบใน Scene ก็ต้องจับคู่ใหม่</div>
 
 ---
 
 <!-- _class: sec -->
 
-<div class="when">2:15 – 2:45 · งานรวม</div>
+<div class="when">2:15 – 2:45 งานรวม</div>
 
-# งานรวม · อุปกรณ์ภาคสนามตัวแรก
+# งานรวม อุปกรณ์ภาคสนามตัวแรก
 
 <div class="lead">ฟังเสียงเครื่องจักร → ตัดสิน → เตือน → รับทราบ ทุกอย่างของวันนี้รวมในไฟล์เดียว</div>
 
@@ -785,7 +810,7 @@ def level_of(value):
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s02-copy-raw.webp" alt="บน หน้าไฟล์ s03_field_watch.py บน GitHub ไอคอน Copy raw file ข้างปุ่ม Raw ล่าง BENTO IDE แท็บ Python และบรรทัด 1 หลังวาง" style="max-height:420px"></div>
-<div class="credit">ภาพจาก GitHub และ BENTO IDE ใน Chrome · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก GitHub และ BENTO IDE ใน Chrome เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">
@@ -794,7 +819,7 @@ def level_of(value):
 <li><span>คลิกในตัวแก้โค้ด<br>กด Ctrl+A (Mac ⌘A)<br>กด Ctrl+V (Mac ⌘V) วางทับทั้งไฟล์</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้น <code># s03_field_watch.py</code> และไฟล์ยาว 189 บรรทัด</div>
-<div class="tip">ไฟล์นี้เป็นของคอร์ส ไม่มีใน Examples · วางโดยไม่กด Ctrl+A ก่อน โค้ดเก่าจะค้างปนอยู่ในไฟล์</div>
+<div class="tip">ไฟล์นี้เป็นของคอร์ส ไม่มีใน Examples วางโดยไม่กด Ctrl+A ก่อน โค้ดเก่าจะค้างปนอยู่ในไฟล์</div>
 </div>
 </div>
 
@@ -802,23 +827,25 @@ def level_of(value):
 
 ## งานรวม: ฟังเสียงเครื่องจักร ตัดสิน เตือน รับทราบ
 
+<style scoped>.play .steps{font-size:.68em} .play .see{font-size:.66em} .tip{font-size:.66em}</style>
+
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s02-field-watch.webp" alt="s03_field_watch.py ใน BENTO Emulator: หัวจอ เฝ้าเครื่องด้วยเสียง eva-00 เกณฑ์เฝ้าดู 50/70 สถานะ ปกติ บรรทัด กด USER Button 1 เพื่อรับทราบการเตือน ปุ่ม Console สีเขียว และไฟ LED2 ติดในแผง HW" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO Emulator (PSoC Edge Eval Kit) · s03_field_watch.py สถานะปกติ · บนบอร์ดจริงชื่อปุ่มในบรรทัดรับทราบอาจไม่ใช่ USER Button 1</div>
+<div class="shot"><img src="img/course/s02-field-watch.webp" alt="s03_field_watch.py ใน BENTO Emulator: หัวจอ เฝ้าเครื่องด้วยเสียง eva-00 เกณฑ์เฝ้าดู 50/70 สถานะ ปกติ บรรทัด กด USER Button 1 เพื่อรับทราบการเตือน ปุ่ม Console สีเขียว และไฟ LED2 ติดในแผง HW" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Emulator (PSoC Edge Eval Kit) s03_field_watch.py สถานะปกติ บนบอร์ดจริงชื่อปุ่มในบรรทัดรับทราบอาจไม่ใช่ USER Button 1</div>
 </div>
 <div>
-<p><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> วางลงแท็บ <b>Python</b> ตามหน้าก่อน (Copy raw file → Ctrl+A → Ctrl+V)</p>
+<p style="font-size:.7em;margin:.1em 0"><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> วางลงแท็บ <b>Python</b> ตามหน้าก่อน</p>
 <ol class="steps">
-<li><span>บรรทัด 21 แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ<br>กด <b>Run on Emulator</b> ดูว่าไม่มี error<br>ถ้าบอร์ดพร้อม กด <b>Program to Device</b></span></li>
-<li><span>(ถ้าบอร์ดพร้อม หรือดูโค้ชสาธิต) หมุนลูกบิดบนบอร์ดตั้งเกณฑ์ ทำเสียงให้ขึ้น <b>เฝ้าดู</b> แล้ว <b>เตือน!</b> ตอนเตือนไฟกะพริบ<br>กดปุ่มที่จอบอกในบรรทัด "กด …" แล้วไฟนิ่ง</span></li>
-<li><span>บรรทัด 24 ตั้ง <code>HYST = 0</code> กด <b>Program to Device</b><br>แตะปุ่ม <b>Console</b> สีเขียวมุมขวาล่างของจอบอร์ด นับการสลับใน 30 วินาที<br>ตั้ง <code>HYST = 5</code> แล้วทำซ้ำ</span></li>
+<li><span>บรรทัด 21 แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ กด <b>Run on Emulator</b> ดูว่าไม่มี error (บอร์ดพร้อม กด <b>Program to Device</b>)</span></li>
+<li><span><b>บอร์ด:</b> หมุนลูกบิดตั้งเกณฑ์ ทำเสียงให้ขึ้น <b>เฝ้าดู</b> แล้ว <b>เตือน!</b> ไฟกะพริบ กดปุ่มที่จอบอกในบรรทัด "กด …" แล้วไฟนิ่ง<br><b>Emulator:</b> POTEN คุมทั้งเกณฑ์และเสียงจำลอง ให้ใส่ <code>#</code> หน้าบรรทัด 152 <code>warn_at = read_setpoint(warn_at)</code> เกณฑ์จะค้างที่ 50 / 70 แล้วหมุน <b>POTEN</b> ขึ้นช้า ๆ จนป้ายเป็น <b>เฝ้าดู</b> และ <b>เตือน!</b> กด <b>USER BTN 1</b> ป้ายต่อท้ายว่า (รับทราบ)</span></li>
+<li><span>บรรทัด 24 ตั้ง <code>HYST = 0</code> รันใหม่ ทำให้ป้ายสลับ ปกติ กับ เฝ้าดู (Emulator: เสียงจำลองขึ้นลงช้า ๆ เอง วาง POTEN ตรงที่ป้ายเริ่มสลับแล้วปล่อยมือ) แตะปุ่ม <b>Console</b> สีเขียวบนจอ นับบรรทัด "ปกติ -> เฝ้าดู" ใน 30 วินาที ตั้ง <code>HYST = 5</code> แล้วทำซ้ำที่ตำแหน่งเดิม</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ขั้น 1 จอขึ้น "เฝ้าเครื่องด้วยเสียง" และ TERMINAL พิมพ์บรรทัด <code>{"id": ...}</code> ทุก 3 วินาที ไม่มี error<br><b>ผ่านเมื่อ</b> โค้ชเห็นบนบอร์ดจริง ① สามสถานะเปลี่ยนพร้อมไฟจริง ② กดรับทราบแล้วไฟหยุดกะพริบ ③ ตาราง HYST 0 กับ 5 มีเลขจริง (แบบฝึกการสั่นอยู่หน้าถัดไป)</div>
+<div class="see"><b>ควรเห็น</b> จอขึ้น "เฝ้าเครื่องด้วยเสียง" และ TERMINAL พิมพ์บรรทัด <code>{"id": ...}</code> ทุก 3 วินาที ไม่มี error<br><b>ผ่านเมื่อ (บอร์ด ฉบับเต็ม)</b> โค้ชเห็น ① สามสถานะเปลี่ยนพร้อมไฟจริง ② กดรับทราบแล้วไฟหยุดกะพริบ ③ ตาราง HYST 0 กับ 5 มีเลขจริง<br><b>ผ่านเมื่อ (Emulator)</b> ① ป้ายเปลี่ยนครบสามสถานะตาม POTEN ② ป้ายขึ้น (รับทราบ) ③ ตาราง HYST 0 กับ 5 นับจาก Console และเขียนว่าได้จาก Emulator</div>
 </div>
 </div>
 
-<div class="tip"><b>ใช้จริง:</b> เฝ้าเสียงมอเตอร์หรือปั๊มตอนไม่มีคนอยู่ · <b>บอร์ดยังไม่พร้อม</b> ทำขั้น 1 ใน Emulator สถานะค้างที่ ปกติ เป็นเรื่องปกติ เพราะ POTEN คุมทั้งเกณฑ์และเสียงจำลอง ขั้น 2–3 ดูโค้ชสาธิตบนบอร์ด · ถ้า TERMINAL ไม่มีบรรทัดแรก ๆ ที่โปรแกรมพิมพ์ (ช่วงหลัง Restarted MicroPython อาจหาย) ให้ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run ซ้ำ</div>
+<div class="tip"><b>ใช้จริง:</b> เฝ้าเสียงมอเตอร์หรือปั๊มตอนไม่มีคนอยู่ แบบฝึกการสั่นอยู่หน้าถัดไป TERMINAL ไม่มีบรรทัดแรก ๆ ให้ดูที่จอ หรือกด Ctrl+C แล้ว Run ซ้ำ</div>
 
 ---
 
@@ -848,7 +875,7 @@ def read_vibration():
 <li><span>(ถ้าบอร์ดพร้อม) แก้บรรทัด 142 <code>level = mic.level()</code> เป็น <code>level = read_vibration()</code><br>เติมฟังก์ชันทางซ้ายใต้บรรทัด 64 (แก้จากล่างขึ้นบน เลขบรรทัดจะไม่เลื่อน) ห้ามแตะส่วน 3)<br>กด <b>Program to Device</b> แล้วเขย่าบอร์ดแทนการทำเสียง</span></li>
 <li><span>บรรทัด 27 ตั้ง <code>DRAW_MS = 5000</code> กด <b>Program to Device</b><br>กดปุ่มรับทราบ ดูว่ารับทันทีไหม แล้วตอบว่าเพราะอะไร</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> เขย่าบอร์ดแล้วสถานะขยับจาก ปกติ ไปเฝ้าดู · <b>บอร์ดยังไม่พร้อม</b> กด <b>Run on Emulator</b> แล้วขยับ <b>TILT · BMI270</b> หรือ Shake ในแผง <b>HW</b><br><b>ผ่านเมื่อ</b> โค้ชเห็นว่าเขย่าแล้วสถานะเปลี่ยน และส่วน 3) ไม่ถูกแก้ตอนเปลี่ยนเซนเซอร์</div>
+<div class="see"><b>ควรเห็น</b> เขย่าบอร์ดแล้วสถานะขยับจาก ปกติ ไปเฝ้าดู<br><b>บอร์ดยังไม่พร้อม</b> กด <b>Run on Emulator</b> แล้วขยับ <b>TILT · BMI270</b> หรือ Shake ในแผง <b>HW</b><br><b>ผ่านเมื่อ</b> โค้ชเห็นว่าเขย่าแล้วสถานะเปลี่ยน และส่วน 3) ไม่ถูกแก้ตอนเปลี่ยนเซนเซอร์</div>
 </div>
 </div>
 
@@ -883,7 +910,7 @@ time.sleep_ms(LOOP_MS)
 <div>
 
 <div class="shot"><img src="img/ex/aiot-s07-01-imu-vibration-monitor.webp" alt="จอเฝ้าการสั่นของเครื่องจักร เส้นค่า RMS และเกณฑ์สองระดับ"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank">aiot-s07-01-imu-vibration-monitor</a> ตัวอย่างวัดการสั่นด้วย RMS</div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank">aiot-s07-01-imu-vibration-monitor</a> ตัวอย่างวัดการสั่นด้วย RMS</div>
 
 <ul class="anim-in">
 <li>ไฟล์มี 5 ส่วน: ตั้งค่า ฮาร์ดแวร์ <b>ลอจิกตัดสินใจ</b> หน้าจอ โปรแกรมหลัก</li>
@@ -901,11 +928,11 @@ time.sleep_ms(LOOP_MS)
 <div class="cols">
 <div>
 <div class="shot"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอยืนยันสามรอบก่อนเชื่อ เทียบสถานะทันทีกับสถานะที่ยืนยันแล้ว"></div>
-<div class="quest"><b class="lv">เพิ่มเติม A</b> ยืนยัน N รอบก่อนเปลี่ยนสถานะ · เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> แล้วเพิ่มการยืนยัน 3 รอบให้ <code>judge()</code> ของงานรวม · ใช้จริง: ห้องร้อนต้องไม่เตือนเพราะค่าเดียวที่กระโดด (ภารกิจ Scene <code>room_hot</code> ทำจริงในหน้าภารกิจ My Room)<br><b>ผ่านเมื่อ:</b> ตบมือครั้งเดียวไม่ทำให้ขึ้น "เตือน!" แต่เสียงดังต่อเนื่องยังเตือน</div>
+<div class="quest"><b class="lv">เพิ่มเติม A</b> ยืนยัน N รอบก่อนเปลี่ยนสถานะ เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> แล้วเพิ่มการยืนยัน 3 รอบให้ <code>judge()</code> ของงานรวม ใช้จริง: ห้องร้อนต้องไม่เตือนเพราะค่าเดียวที่กระโดด (ภารกิจ Scene <code>room_hot</code> ทำจริงในหน้าภารกิจ My Room)<br><b>ผ่านเมื่อ:</b> ตบมือครั้งเดียวไม่ทำให้ขึ้น "เตือน!" แต่เสียงดังต่อเนื่องยังเตือน</div>
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s06-02-imu-fall-detection.webp" alt="จอตรวจการล้ม ลำดับสามขั้น ตกอิสระ กระแทก นิ่ง"></div>
-<div class="quest"><b class="lv">เพิ่มเติม B</b> ตรวจการล้ม · รัน <a href="https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection" target="_blank"><code>aiot-s06-02-imu-fall-detection</code></a> ปล่อยบอร์ดลงเบาะนุ่ม (บอร์ดยังไม่พร้อม ใช้ <b>TILT</b> กับ Shake ในแผง <b>HW</b>) · ใช้จริง: นาฬิกาเตือนผู้สูงอายุล้ม<br><b>ผ่านเมื่อ:</b> อธิบายได้ว่าทำไมต้องตรวจ "ตกอิสระ → กระแทก → นิ่ง" ตามลำดับ ดูแรงกระแทกอย่างเดียวไม่พอ</div>
+<div class="quest"><b class="lv">เพิ่มเติม B</b> ตรวจการล้ม รัน <a href="https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection" target="_blank"><code>aiot-s06-02-imu-fall-detection</code></a> ปล่อยบอร์ดลงเบาะนุ่ม (บอร์ดยังไม่พร้อม ใช้ <b>TILT</b> กับ Shake ในแผง <b>HW</b>) ใช้จริง: นาฬิกาเตือนผู้สูงอายุล้ม<br><b>ผ่านเมื่อ:</b> อธิบายได้ว่าทำไมต้องตรวจ "ตกอิสระ → กระแทก → นิ่ง" ตามลำดับ ดูแรงกระแทกอย่างเดียวไม่พอ</div>
 </div>
 </div>
 
@@ -940,9 +967,9 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 </div>
 <div class="c40">
 <div class="shot"><img src="img/course/s02-pm25-alert.webp" alt="จอ Eva Kit เตือนฝุ่น AQI 200 ระดับ 4 เริ่มมีผลกระทบต่อสุขภาพ" style="max-height:210px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · ลูกบิดครึ่งทาง = 75.0 มคก./ลบ.ม.</div>
+<div class="credit">ภาพจาก BENTO Emulator ลูกบิดครึ่งทาง = 75.0 มคก./ลบ.ม.</div>
 <div class="anim-in">
-<p style="font-size:.78em"><b>ห้าระดับ:</b> ≤15 ดีมาก · ≤25 ดี · ≤37.5 ปานกลาง · ≤75 เริ่มมีผลกระทบ · เกิน 75 มีผลกระทบ</p>
+<p style="font-size:.78em"><b>ห้าระดับ:</b> ≤15 ดีมาก ≤25 ดี ≤37.5 ปานกลาง ≤75 เริ่มมีผลกระทบ เกิน 75 มีผลกระทบ</p>
 <p style="font-size:.78em">ของจริงเฉลี่ย 24 ชม. ไฟล์นี้ย่อเหลือ 30 วินาที ช่วงเดียวกับ <a href="https://ide.bentoedge.com/?example=hmi-environment-air-quality" target="_blank"><code>hmi-environment-air-quality</code></a></p>
 <p style="font-size:.78em"><b>ผ่านเมื่อ:</b> หมุนจาก 0 ขึ้นสุดเร็ว ๆ แล้วระดับค่อย ๆ ไต่ ไม่กระโดด และบอกได้ว่าเฉลี่ยยาวได้อะไร เสียอะไร</p>
 </div>
@@ -955,7 +982,7 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 
 <div class="cols">
 <div>
-<div class="quest"><b class="lv">เปิดโลก</b> <a href="https://ide.bentoedge.com/?example=aiot-s05-02-capsense-menu-wet-hand" target="_blank"><code>aiot-s05-02-capsense-menu-wet-hand</code></a> เมนูสี่รายการที่เลื่อนด้วยปุ่มสัมผัสสองปุ่ม และตอบกลับทุกครั้งด้วยจอ ไฟ และเสียง · ใช้จริง: แผงตู้กดน้ำหรือเครื่องล้างจานที่ต้องเช็ดได้ทั้งแผง<br><b>ลองตอบ:</b> น้ำบนแผ่นสัมผัสทำให้เครื่องคิดว่ามีนิ้วแตะค้าง ไฟล์นี้รู้ได้อย่างไร</div>
+<div class="quest"><b class="lv">เปิดโลก</b> <a href="https://ide.bentoedge.com/?example=aiot-s05-02-capsense-menu-wet-hand" target="_blank"><code>aiot-s05-02-capsense-menu-wet-hand</code></a> เมนูสี่รายการที่เลื่อนด้วยปุ่มสัมผัสสองปุ่ม และตอบกลับทุกครั้งด้วยจอ ไฟ และเสียง ใช้จริง: แผงตู้กดน้ำหรือเครื่องล้างจานที่ต้องเช็ดได้ทั้งแผง<br><b>ลองตอบ:</b> น้ำบนแผ่นสัมผัสทำให้เครื่องคิดว่ามีนิ้วแตะค้าง ไฟล์นี้รู้ได้อย่างไร</div>
 </div>
 <div>
 <div class="quest"><b class="lv">LVGL ขั้น 2c</b> <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard" target="_blank"><code>aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard</code></a> แผงเดียวที่มีทั้งสองทาง สวิตช์บนจอสั่ง LED ปุ่มจริงขึ้นสถานะบนจอ และลูกบิดหรี่หลอดน้ำเงิน<br><b>ลองตอบ:</b> ในลูปเดียว ไฟล์นี้ทำอะไรก่อนหลัง</div>
@@ -968,10 +995,10 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 
 ## สนามของฉัน: เลือกเซนเซอร์ของ Eva Kit ที่แทนอุปกรณ์หน้างาน
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่าภารกิจตัดสินจากค่าอะไร และเซนเซอร์ตัวไหนบน Eva Kit แทนค่านั้นได้<br><b>ทำ:</b> 1) ใน IDE เปิดตัวอย่างของกลุ่ม (กลุ่ม A ใช้ลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> เป็นตัวอย่างเฉพาะ Dev Kit ค้นจาก Eva ไม่เจอ อ่านโค้ดและลองใน Emulator เท่านั้น ห้ามส่งลงบอร์ด Eva · ตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a>) ด้วย <b>Open in Python</b> 2) ในแผง <b>OUTLINE</b> คลิก <code>on_&lt;id ของภารกิจ&gt;()</code> หาค่าที่ใช้ตัดสิน 3) เลือกเซนเซอร์บน Eva Kit ที่แทนได้ แล้วลองขยับในแผง <b>HW</b> (ลูกบิด POTEN, CAPSENSE หรือ TILT) 4) ใน Scene แท็บ <b>Missions</b> กด <b>Start</b> ของภารกิจนั้น (Emulator ต้องต่อ Scene แล้ว ถ้ายังขึ้น SIM ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ก่อน ระหว่างขึ้น SIM ค่าใน <code>on_*()</code> มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า) ผลของภารกิจ โค้ชเฉลยบนจอ<br><b>ผ่านเมื่อ:</b> ตาราง 3 ช่อง ค่าในโค้ด, อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่าภารกิจตัดสินจากค่าอะไร และเซนเซอร์ตัวไหนบน Eva Kit แทนค่านั้นได้<br><b>ทำ:</b> 1) ใน IDE เปิดตัวอย่างของกลุ่ม (กลุ่ม A ใช้ลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> เป็นตัวอย่างเฉพาะ Dev Kit ค้นจาก Eva ไม่เจอ อ่านโค้ดและลองใน Emulator เท่านั้น ห้ามส่งลงบอร์ด Eva ดูตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a>) ด้วย <b>Open in Python</b> 2) ในแผง <b>OUTLINE</b> คลิก <code>on_&lt;id ของภารกิจ&gt;()</code> หาค่าที่ใช้ตัดสิน 3) เลือกเซนเซอร์บน Eva Kit ที่แทนได้ แล้วลองขยับในแผง <b>HW</b> (ลูกบิด POTEN, CAPSENSE หรือ TILT) 4) ใน Scene แท็บ <b>Missions</b> กด <b>Start</b> ของภารกิจนั้น (Emulator ต้องต่อ Scene แล้ว ถ้ายังขึ้น SIM ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ก่อน ระหว่างขึ้น SIM ค่าใน <code>on_*()</code> มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า) ผลของภารกิจ โค้ชเฉลยบนจอ<br><b>ผ่านเมื่อ:</b> ตาราง 3 ช่อง ค่าในโค้ด, อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ</div>
 
 <div class="duo"><figure><img src="img/course/myscene-s03-code.webp" alt="แผง OUTLINE และฟังก์ชัน on_curtain_stop" style="max-height:235px"></figure><figure><img src="img/course/myscene-s03-hw.webp" alt="Virtual Hardware Console: POTEN CAPSENSE TILT" style="max-height:235px"></figure></div>
-<div class="credit">ภาพจาก BENTO IDE ตัวอย่าง hmi-machine-control-scene-mid · ซ้าย ① คลิกชื่อฟังก์ชันใน OUTLINE ② ฟังก์ชันที่ตอบภารกิจ · ขวา แผง HW ① POTEN ② CAPSENSE ③ TILT</div>
+<div class="credit">ภาพจาก BENTO IDE ตัวอย่าง hmi-machine-control-scene-mid ซ้าย ① คลิกชื่อฟังก์ชันใน OUTLINE ② ฟังก์ชันที่ตอบภารกิจ ขวา แผง HW ① POTEN ② CAPSENSE ③ TILT</div>
 
 <div class="tip" style="font-size:.66em"><b>ต่อในสนามของฉัน 3 บรรทัด</b> ① สัมภาษณ์คนหน้างาน (ใบงาน <code>design-thinking/dt-1-empathize_th.md</code>) เพิ่มคำถาม "รู้ได้อย่างไรว่าเครื่อง ห้อง หรือคนผิดปกติ ใช้ตา หู หรือมือ" จดคำพูดจริง ไม่จดชื่อ ② ผสมจริง + จำลอง: จด 1 บรรทัดว่าค่าจาก Eva แทนเซนเซอร์ตัวไหนใน Scene (หน่วย ช่วงค่า) ขั้นเต็มอยู่คาบ 5 ③ กราฟ flow rate: flow = ระดับที่เปลี่ยน ÷ เวลา ลองคิดจากระดับถังของ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> แล้ววาดด้วย <code>ui.Chart</code></div>
 
@@ -1001,17 +1028,17 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 <div class="trio">
 <!-- video:IvU8m_30iK0 -->
 <div><iframe width="300" height="169" src="https://www.youtube.com/embed/IvU8m_30iK0" title="What is Switch Bounce and How to Debounce – ATM | Digi-Key Electronics" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<p style="font-size:.6em;margin:.2em 0"><b>What is Switch Bounce and How to Debounce – ATM | Digi-Key Electronics</b><br>ช่อง DigiKey · ราว 3 นาที · <a href="https://www.youtube.com/watch?v=IvU8m_30iK0" target="_blank" rel="noopener">youtube.com/watch?v=IvU8m_30iK0</a></p>
+<p style="font-size:.6em;margin:.2em 0"><b>What is Switch Bounce and How to Debounce – ATM | Digi-Key Electronics</b><br>ช่อง DigiKey ราว 3 นาที <a href="https://www.youtube.com/watch?v=IvU8m_30iK0" target="_blank" rel="noopener">youtube.com/watch?v=IvU8m_30iK0</a></p>
 <p style="font-size:.6em;margin:.2em 0"><b>ดูแล้วตอบ:</b> ถ้าไม่ debounce ปุ่มบน Eva Kit กดครั้งเดียวอาจถูกนับเป็นกี่ครั้ง และจะกระทบงานเราอย่างไร</p></div>
 <!-- /video:IvU8m_30iK0 -->
 <!-- video:GYd6gmAnNn4 -->
 <div><iframe width="300" height="169" src="https://www.youtube.com/embed/GYd6gmAnNn4" title="Temperature hysteresis" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<p style="font-size:.6em;margin:.2em 0"><b>Temperature hysteresis</b><br>ช่อง Texas Instruments · ราว 7 นาที · <a href="https://www.youtube.com/watch?v=GYd6gmAnNn4" target="_blank" rel="noopener">youtube.com/watch?v=GYd6gmAnNn4</a></p>
+<p style="font-size:.6em;margin:.2em 0"><b>Temperature hysteresis</b><br>ช่อง Texas Instruments ราว 7 นาที <a href="https://www.youtube.com/watch?v=GYd6gmAnNn4" target="_blank" rel="noopener">youtube.com/watch?v=GYd6gmAnNn4</a></p>
 <p style="font-size:.6em;margin:.2em 0"><b>ดูแล้วตอบ:</b> ถ้าตั้งเตือนที่ค่าเดียวพอดี แล้วค่าลูกบิดสั่นอยู่แถวนั้น จะเกิดอะไรกับข้อความที่ส่งออกไป</p></div>
 <!-- /video:GYd6gmAnNn4 -->
 <!-- video:oq1fLK5vn-g -->
 <div><iframe width="300" height="169" src="https://www.youtube.com/embed/oq1fLK5vn-g" title="Why MicroPython is a Game Changer for Embedded Engineers" loading="lazy" frameborder="0" allowfullscreen></iframe>
-<p style="font-size:.6em;margin:.2em 0"><b>Why MicroPython is a Game Changer for Embedded Engineers</b><br>ช่อง SparkFun Electronics · ราว 8 นาที · <a href="https://www.youtube.com/watch?v=oq1fLK5vn-g" target="_blank" rel="noopener">youtube.com/watch?v=oq1fLK5vn-g</a></p>
+<p style="font-size:.6em;margin:.2em 0"><b>Why MicroPython is a Game Changer for Embedded Engineers</b><br>ช่อง SparkFun Electronics ราว 8 นาที <a href="https://www.youtube.com/watch?v=oq1fLK5vn-g" target="_blank" rel="noopener">youtube.com/watch?v=oq1fLK5vn-g</a></p>
 <p style="font-size:.6em;margin:.2em 0"><b>ดูแล้วตอบ:</b> งานอ่านเซนเซอร์วันนี้ ส่วนไหนที่ลองใน REPL ก่อนจะช่วยให้เราหาเกณฑ์ได้เร็วขึ้น</p></div>
 <!-- /video:oq1fLK5vn-g -->
 </div>
@@ -1022,18 +1049,20 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 
 ## ด่านของคาบ: โค้ชติ๊ก 3 ข้อ
 
-<div class="cols">
-<div>
-<div class="quest" style="font-size:.9em">
+<div class="think"><b>ด่าน 0 (ต้นคาบ)</b> เปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> แล้วโชว์เพื่อน 1 คนว่ากด <b>Run on Emulator</b> ได้ และกด <b>USER BTN 1</b> แล้วไฟติด</div>
+
+<div class="quest" style="font-size:.86em">
 <p>☐ <b>1 ขอบ</b> กดค้าง 1 ครั้ง ตัวนับขึ้น 1 และชี้บรรทัด <code>if down != was_down:</code> ได้ (กิจกรรม 1)</p>
 <p>☐ <b>2 จอกับของจริง</b> แตะจอแล้วไฟติด กดปุ่มจริงแล้วป้ายบนจอเปลี่ยน และชี้บรรทัดที่รับ event ได้ (กิจกรรม 2)</p>
 <p>☐ <b>3 ลูปไม่หลับยาว</b> ตาราง LOOP_MS 100 กับ 5000 มีเลขจริง และบอกได้ว่าทำไม 5000 พลาดการกด (กิจกรรม 4)</p>
 </div>
-<div class="tip">ผ่าน 3 ข้อ ไปงานรวมต่อ · ข้อไหนยังไม่ผ่าน กลับไปหน้ากิจกรรมนั้น แล้วดูกล่อง "ถ้าไม่เห็นแบบนี้"</div>
+
+<div class="cols">
+<div>
+<div class="goal"><b>แฟ้มหลักฐาน 3 ชิ้น</b><br>1. ภาพจองานรวม (Emulator หรือบอร์ด) ที่ป้ายขึ้น เฝ้าดู หรือ เตือน!<br>2. ตาราง LOOP_MS และตาราง HYST 0 กับ 5 พร้อมบอกว่าได้จากบอร์ดหรือ Emulator<br>3. คำอธิบาย 2 บรรทัดว่าทำไมสองเกณฑ์สลับน้อยกว่า</div>
 </div>
-<div class="c40">
-<div class="shot"><img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอเครื่องสถานะสามสถานะ" style="max-height:220px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s12-01-state-machine</div>
+<div>
+<div class="coach"><b>ไปต่อ 1 ข้อ</b> โค้ชเขียน 1 บรรทัดในแฟ้มหลักฐาน ว่าคาบหน้าควรลองอะไรเพิ่ม<br>ข้อไหนยังไม่ผ่าน กลับไปหน้ากิจกรรมนั้น แล้วดูกล่อง "ถ้าไม่เห็นแบบนี้" ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 </div>
 </div>
 
@@ -1053,9 +1082,9 @@ s03 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 <ul class="anim-in">
 <li>นับ <b>ขอบ</b> ไม่นับระดับ</li>
 <li>ลูกบิดใช้ <b>deadband</b> และยึดปลาย 0 กับ 100</li>
-<li>ถาม <b>ถึงเวลาหรือยัง</b> ไม่ใช่หลับรอ · ใช้ <code>ticks_diff</code></li>
+<li>ถาม <b>ถึงเวลาหรือยัง</b> ไม่ใช่หลับรอ ใช้ <code>ticks_diff</code></li>
 <li>เกณฑ์มาจาก <b>ห้องเงียบของโต๊ะเรา</b></li>
-<li><b>ลอจิกตัดสินใจ</b> ไม่แตะฮาร์ดแวร์ · สองเกณฑ์ (hysteresis)</li>
+<li><b>ลอจิกตัดสินใจ</b> ไม่แตะฮาร์ดแวร์ สองเกณฑ์ (hysteresis)</li>
 </ul>
 
 </div>
@@ -1071,7 +1100,7 @@ s03 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 </div>
 
 <div class="shot"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าเสียงไอ ผลของโมเดลในบอร์ด" style="max-height:190px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> (คาบ 4)</div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> (คาบ 4)</div>
 
 </div>
 </div>
