@@ -389,7 +389,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 </div>
 <div class="c40">
 <div class="shot"><img src="img/dots/s02/chain-board.webp" alt="ภาพต่อกันจาก BENTO Emulator ① ลูกบิด POTEN ที่แผง HW ② เกจบนจอ Eva" style="max-height:230px"></div>
-<div class="credit">① ลูกบิด POTEN = กล่อง 1 ② เกจบนจอ Eva = กล่อง 3 · ภาพต่อกัน 2 ภาพจาก BENTO Emulator</div>
+<div class="credit">① ลูกบิด POTEN = กล่อง 1 ② เกจบนจอ Eva = กล่อง 3 · ภาพต่อกัน 2 ภาพจาก BENTO Emulator ถ่ายตอนลูกบิดอยู่คนละตำแหน่ง (ลูกบิด 32768 = 50% เกจ 75%) ดูตำแหน่งกล่อง ไม่ใช่ค่า</div>
 </div>
 </div>
 
