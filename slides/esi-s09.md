@@ -507,7 +507,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 ## สายของฉัน: ระบบใน Scene ตัวอย่าง และภารกิจที่ Scene ตรวจ (ต่อ)
 
-<p style="margin:.2em 0"><img src="img/course/s09-mission-air-low-pass.webp" alt="การ์ดภารกิจ Compressed air low ขึ้น Pass every check held in 2.2 s และข้อ Within 15 s the board reports the alarm air_low" style="height:100px;filter:none"> <img src="img/course/s09-mission-med-cabinet-pass.webp" alt="การ์ดภารกิจ The medication cabinet is left open ขึ้น Pass every check held in 3.6 s" style="height:100px;filter:none"></p>
+<p style="margin:.2em 0"><img src="img/course/s09-mission-air-low-pass.webp" alt="การ์ดภารกิจ Compressed air low ขึ้น Pass every check held in 2.2 s และข้อ Within 15 s the board reports the alarm air_low" style="width:48.5%;filter:none"> <img src="img/course/s09-mission-med-cabinet-pass.webp" alt="การ์ดภารกิจ The medication cabinet is left open ขึ้น Pass every check held in 3.6 s" style="width:48.5%;filter:none"></p>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 (Emulator, ×10) ผลในตาราง: ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตัวอย่างไม่แก้ รอบเดียวต่อแถว เลขบรรทัดคือบรรทัดในไฟล์ตัวอย่างนั้น ผลบนบอร์ดจริง โค้ชเฉลยบนจอ<br>ไม่ใช้ทำกิจกรรม: <code>hmi-industry-scene-mid</code> (Dev Kit เท่านั้น) <code>hmi-weather-scene-basic</code> <code>hmi-pet-scene-basic</code> ตัวอย่าง Eva Kit ของแต่ละสายอยู่ในใบงานข้อ 4.0</div>
 
 <div class="tip"><b>มูลค่าของจอ</b> คนที่ดูจอและ Scene คู่กันคือหัวหน้ากะหรือวิศวกรควบคุมของโรงงานบรรจุขวด หรือเจ้าของฟาร์มและ SME จอที่ใช้สายเดียวกับ Scene ช่วยซ้อมเหตุขัดข้องก่อนหน้างานจริง ลดเวลาไล่หาจุดเสีย และลดการสั่งงานผิดเครื่อง</div>
@@ -518,7 +518,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/guide/m_tiny_02_choose_tiny_tank_th_dark.webp" alt="รายการเปลี่ยนระบบพร้อมช่องค้นหา พิมพ์ชื่อระบบแล้วคลิก"></div>
+<div class="shot"><img src="img/guide/m_tiny_02_choose_tiny_tank_th_dark.webp" alt="รายการเปลี่ยนระบบพร้อมช่องค้นหา พิมพ์ชื่อระบบแล้วคลิก" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO Scene กด เปลี่ยนระบบ แล้วพิมพ์ชื่อระบบในช่องค้นหา (ไทยหรืออังกฤษก็ได้)</div>
 </div>
 <div>
