@@ -332,9 +332,9 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 13) MQTT Explorer: กด **BACK**
 14) MQTT Explorer: กด **CONNECT** แล้วเปิดค้างไว้ (ใช้ต่อในกิจกรรม 3 และ 4)
 
-    <img src="../../slides/img/steps/s05/me-sub-9-14.webp" alt="MQTT Explorer: เลข 9 ช่อง Topic ที่ใส่ bento · เลข 10 ปุ่ม ADD · เลข 11 topic class ในรายการ · เลข 12 ปุ่ม ADD อีกครั้ง · เลข 13 ปุ่ม BACK · เลข 14 ปุ่ม CONNECT" width="760">
+    <img src="../../slides/img/steps/s05/me-sub-9-14.webp" alt="MQTT Explorer: เลข 9 ช่อง Topic ที่ใส่ bento · เลข 10 ปุ่ม ADD · เลข 11 ช่อง Topic ที่ใส่ class · เลข 12 ปุ่ม ADD อีกครั้ง · เลข 13 ปุ่ม BACK · เลข 14 ปุ่ม CONNECT" width="760">
 
-    ในภาพ: เลข 9 ช่อง Topic ที่ใส่ bento · เลข 10 ปุ่ม ADD · เลข 11 topic class ในรายการ · เลข 12 ปุ่ม ADD อีกครั้ง · เลข 13 ปุ่ม BACK · เลข 14 ปุ่ม CONNECT (ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้ · c00 คือรหัสรุ่นตัวอย่าง)
+    ในภาพ: เลข 9 ช่อง Topic ที่ใส่ bento · เลข 10 ปุ่ม ADD · เลข 11 ช่อง Topic ที่ใส่ class · เลข 12 ปุ่ม ADD อีกครั้ง · เลข 13 ปุ่ม BACK · เลข 14 ปุ่ม CONNECT (ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้ · c00 คือรหัสรุ่นตัวอย่าง)
 
 15) MQTT Explorer: ส่วน **Publish** ช่อง **Topic** พิมพ์ `bento/<ชื่อผู้ใช้>/test`
 16) MQTT Explorer: กล่องข้อความพิมพ์ `hello`
@@ -346,7 +346,7 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 
     <img src="../../slides/img/steps/s05/me-pub-15-21.webp" alt="MQTT Explorer ส่วน Publish: เลข 15 ช่อง Topic · เลข 16 กล่องข้อความ · เลข 17 ปุ่ม PUBLISH · เลข 18 ช่อง Topic · เลข 19 ปุ่ม PUBLISH · เลข 20 ช่อง Topic · เลข 21 ปุ่ม PUBLISH" width="760">
 
-    ในภาพ: เลข 15 ช่อง Topic · เลข 16 กล่องข้อความ · เลข 17 ปุ่ม PUBLISH · เลข 18 ช่อง Topic · เลข 19 ปุ่ม PUBLISH · เลข 20 ช่อง Topic · เลข 21 ปุ่ม PUBLISH (ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้)
+    ในภาพ: เลข 15 ช่อง Topic · เลข 16 กล่องข้อความ · เลข 17 ปุ่ม PUBLISH · เลข 18 ช่อง Topic · เลข 19 ปุ่ม PUBLISH · เลข 20 ช่อง Topic · เลข 21 ปุ่ม PUBLISH (ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้ · c00 คือรหัสรุ่นตัวอย่าง · ✕ สีแดงหน้า hello แค่บอกว่าไม่ใช่ JSON (ช่องตั้ง json ไว้แต่แรก) กด PUBLISH ส่งได้)
 
 22) MQTT Explorer: ดูต้นไม้ด้านซ้าย มี `test` และ `x` ของเรา แต่ไม่มี `class/<รหัสรุ่น>/x`
 
