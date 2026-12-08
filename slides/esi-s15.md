@@ -602,7 +602,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div class="play sbs">
 <ol class="steps">
 <li><span>ที่<b>มือถือ</b> ใน <b>การตั้งค่า</b> ปิดสวิตช์ฮอตสปอตที่แชร์ให้ Eva Kit</span><img src="img/steps/s15/s15-a4-1-hotspot.svg" alt="แผนภาพสวิตช์ฮอตสปอตบนมือถือ เลข 1"></li>
-<li><span>ที่จอ <b>Eva Kit</b> บอกว่าจอบอกว่าพังตรงไหน ชี้ป้าย <code>net:</code> และตัวนับ <code>ส่งไม่ออก:</code></span><img src="img/steps/s15/s15-crop-offline-dots.webp" alt="ป้าย net และตัวนับ ส่งไม่ออก เลข 2"></li>
+<li><span>ที่จอ <b>Eva Kit</b> ดูว่าจอบอกว่าพังตรงไหน: ป้าย <code>net:</code> และตัวนับ <code>ส่งไม่ออก:</code></span><img src="img/steps/s15/s15-crop-offline-dots.webp" alt="ป้าย net และตัวนับ ส่งไม่ออก เลข 2"></li>
 </ol>
 </div>
 <div class="dots">
