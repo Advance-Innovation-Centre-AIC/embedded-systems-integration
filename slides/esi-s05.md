@@ -184,6 +184,8 @@ Embedded Systems Integration · คาบ 5 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>ด่าน<br>+ สรุป</div>
 </div>
 
+<p><b>สายโซ่ของคอร์ส:</b> เซนเซอร์ / I/O → Eva Kit → HMI บนบอร์ด → reTerminal → Scene ของอุตสาหกรรม (วันนี้อยู่ช่วง Eva Kit ส่งขึ้น broker)</p>
+
 <div class="think"><b>ทำไม:</b> สมมติว่ารายงานบอกว่าส่งสำเร็จ แต่กราฟห้องเย็นหายไปช่วงหนึ่ง เพราะ <code>publish()</code> คืน True แปลแค่ว่าข้อความออกจากบอร์ดแล้ว และบนพอร์ตธรรมดา ใครในวง Wi-Fi ก็อ่านได้ วันนี้เราแก้ทั้งสองเรื่อง</div>
 
 <div class="tip"><b>เริ่มตรงไหนก็ได้:</b> ชอบลงมือ เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> · ชอบอ่านหลัก อ่านหน้า "broker ส่งต่อตามชื่อ topic" · ชอบดูตัวอย่าง ดูภาพขวาสุด ส่ง 10 ใบ กลับมาจริง 10 ใบ<br>ไม่มีบอร์ดหรือ Wi-Fi: กิจกรรม 2 รันบน Emulator ได้เลย กิจกรรม 3–4 และงานรวมทำหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม" · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
@@ -444,8 +446,6 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com (ต่อ)
 
-<div class="cols">
-<div>
 <p style="font-size:.74em"><b>ก่อนเริ่ม</b> ชื่อผู้ใช้จากหน้า <code>/me</code> และรหัสผ่านบนบัตร (ลืมรหัส: กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่หน้า <code>/me</code> รหัสใหม่แสดงครั้งเดียว รหัสเก่าใช้ไม่ได้ทันที)</p>
 <ol class="steps" style="font-size:.8em">
 <li>เปิด MQTT Explorer บนโน้ตบุ๊ก ตั้ง Host <code>broker.bentoedge.com</code> พอร์ต <code>8886</code> เปิด Encryption (tls) และตรวจใบรับรอง</li>
@@ -455,19 +455,21 @@ Embedded Systems Integration · คาบ 5 / 15
 <li>ส่งไป <code>class/&lt;รหัสรุ่น&gt;/x</code> (ไม่มีชื่อผู้ใช้ของเรา)</li>
 </ol>
 <div class="credit" style="margin:.6em 0 0;font-size:.62em;line-height:1.3;text-align:left">หน้านี้ยังไม่มีภาพ: โค้ชเปิด MQTT Explorer ให้ดูบนจอในห้อง (ไม่แสดงรหัสผ่านบนจอ) ผู้เรียนจะเห็นหน้าจอจริงของตัวเองตอนทำขั้น 1–2</div>
-</div>
-<div>
-<div class="see" style="font-size:.78em;background:#e8f5e9;border-left:6px solid #2e7d32;border-radius:8px;padding:.25em .7em"><b>ควรเห็น</b> สองข้อความแรกขึ้นในตัวรับ ข้อความที่ส่งไป <code>class/&lt;รหัสรุ่น&gt;/x</code> ไม่ขึ้นเลย และไม่มีข้อผิดพลาด เพราะ ACL ทิ้งเงียบ<br><b>ผ่านเมื่อ</b> เห็นข้อความของตัวเองใน <code>bento/&lt;ชื่อผู้ใช้&gt;/test</code> และ <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/x</code> แต่ไม่เห็น <code>class/&lt;รหัสรุ่น&gt;/x</code> และอธิบายได้ว่าเพราะอะไร</div>
-<div class="no"><b>ทำไมไม่ใช้ broker สาธารณะที่ใครก็ใช้ได้</b>: ใครก็อ่านข้อความเราได้ ไม่มีบัญชี · ห้องเราใช้ <code>broker.bentoedge.com</code> มีบัญชีและพื้นที่ของแต่ละคน แม้เป็นของห้องก็ห้ามส่งข้อมูลจริงหรือข้อมูลส่วนตัวของใคร</div>
-<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป และต่อได้เฉพาะ <code>broker.bentoedge.com</code> เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต <code>1884</code> (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) ถ้า MQTT Explorer ต่อไม่ได้ ใช้ <code>mosquitto_sub</code> กับ <code>mosquitto_pub</code> แทน หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
-</div>
-</div>
 
 ---
 
 ## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com (ต่อ 2)
 
+<div class="see"><b>ควรเห็น</b> สองข้อความแรกขึ้นในตัวรับ ข้อความที่ส่งไป <code>class/&lt;รหัสรุ่น&gt;/x</code> ไม่ขึ้นเลย และไม่มีข้อผิดพลาด เพราะ ACL ทิ้งเงียบ<br><b>ผ่านเมื่อ</b> เห็นข้อความของตัวเองใน <code>bento/&lt;ชื่อผู้ใช้&gt;/test</code> และ <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/x</code> แต่ไม่เห็น <code>class/&lt;รหัสรุ่น&gt;/x</code> และอธิบายได้ว่าเพราะอะไร</div>
+
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> Connect ไม่ติด ตรวจชื่อผู้ใช้ รหัสผ่าน และว่าเปิด Encryption (tls) แล้ว หรือ Wi-Fi ปิดพอร์ต 8886 · ไม่มีอะไรขึ้นเลย ตรวจตัวสะกด topic ทีละชั้น</div>
+
+---
+
+## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com (ต่อ 3)
+
+<div class="no"><b>ทำไมไม่ใช้ broker สาธารณะที่ใครก็ใช้ได้</b>: ใครก็อ่านข้อความเราได้ ไม่มีบัญชี · ห้องเราใช้ <code>broker.bentoedge.com</code> มีบัญชีและพื้นที่ของแต่ละคน แม้เป็นของห้องก็ห้ามส่งข้อมูลจริงหรือข้อมูลส่วนตัวของใคร</div>
+<div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป และต่อได้เฉพาะ <code>broker.bentoedge.com</code> เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต <code>1884</code> (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) ถ้า MQTT Explorer ต่อไม่ได้ ใช้ <code>mosquitto_sub</code> กับ <code>mosquitto_pub</code> แทน หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
 ---
 
@@ -592,7 +594,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 </svg>
 </div>
 
-<div class="tip">LVGL ไม่ปลอดภัยเมื่อหลายงานเรียกพร้อมกัน บอร์ดจึงให้ GFX task บน CM55 แตะคนเดียว ทีม BENTO เคยเจอบอร์ดล้ม (HardFault) เพราะเรียกวาดจากนอก GFX task · <b>ถ้ามีบอร์ด:</b> <a href="https://ide.bentoedge.com/?example=aiot-s04-17-panel-to-broker" target="_blank"><code>aiot-s04-17-panel-to-broker</code></a> แก้บรรทัด 22 23 26 27 แล้ว <b>Program to Device</b> ลากแถบบนจอระหว่างบอร์ดส่งขึ้น broker ทุก 2 วินาที ส่ง <code>{"cmd":"set","v":80}</code> ไป <code>bento/&lt;ชื่อผู้ใช้&gt;/cmd</code> แถบจะขยับเอง จบแล้วแก้บรรทัด 23 และ 27 กลับ</div>
+<div class="tip">LVGL ไม่ปลอดภัยเมื่อหลายงานเรียกพร้อมกัน บอร์ดจึงให้ GFX task บน CM55 แตะคนเดียว ทีม BENTO เคยเจอบอร์ดล้ม (HardFault) เพราะเรียกวาดจากนอก GFX task · <b>ลองบน Eva Kit:</b> <a href="https://ide.bentoedge.com/?example=aiot-s04-17-panel-to-broker" target="_blank"><code>aiot-s04-17-panel-to-broker</code></a> แก้บรรทัด 22 23 26 27 แล้ว <b>Program to Device</b> ลากแถบบนจอระหว่างบอร์ดส่งขึ้น broker ทุก 2 วินาที ส่ง <code>{"cmd":"set","v":80}</code> ไป <code>bento/&lt;ชื่อผู้ใช้&gt;/cmd</code> แถบจะขยับเอง จบแล้วแก้บรรทัด 23 และ 27 กลับ · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
 
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> กด SW1 แล้วเลขไม่ขึ้น ตรวจว่าโปรแกรมยังรันอยู่ (แถบบนของ Emulator ขึ้น running) โปรแกรมจบเองเมื่อครบ 600 รอบ กด <b>▶ Run on Emulator</b> ใหม่</div>
 
@@ -638,6 +640,12 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 </div>
 
 <div class="chal" style="margin-top:.4em"><b>คุยกับเพื่อนข้างโต๊ะ:</b> อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</div>
+
+<div class="tip"><b>มูลค่าของจอ</b> หัวหน้ากะห้องเย็นของ SME อาหารแช่แข็งดูจอนี้ตอนกราฟหายไป จอดีวางเลขส่งไปกับเลขถึงจริงไว้ข้างกัน เห็นใน 3 วินาทีว่าสายขาดที่ขั้นไหน แทนไล่เช็กทีละชั้น และไม่สั่งปั๊มซ้ำเพราะเชื่อว่าคำสั่งแรกถึงแล้ว</div>
+
+---
+
+## จอแย่ vs จอดี: "ส่งแล้ว" กับ "ถึงจริงกี่ใบ" (ต่อ)
 
 <div class="goal"><b>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):</b> ข้อมูลไม่หายเงียบ ๆ ใบเสร็จและรายงานตรงกับของจริง. เห็นด้วยไหม เพราะอะไร</div>
 
@@ -988,13 +996,22 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 <ol class="steps" style="counter-reset:st 3">
 <li><span>4.1 ที่ Scene แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> (ถ้ายังพับอยู่)<br>4.2 กดไอคอนคัดลอกข้าง <b>IP</b><br>4.3 ใน IDE (แท็บ <b>Python</b> ที่วางไฟล์ไว้แล้ว) บรรทัด 37 วาง IP ระหว่าง <code>""</code><br>4.4 บรรทัด 40 แก้ <code>DESK</code> เป็นเลขโต๊ะ<br>4.5 กด <b>Program to Device</b> (ถ้าบอร์ดมีโปรแกรม C อยู่ จะถาม Replace และไฟล์โปรเจกต์นั้นถูกลบ)</span></li>
-<li><span>ตอบสามข้อลงใบงาน (หน้าถัดไป)</span></li>
-<li><span>reTerminal ก่อน 2.3.3: จบแล้วตั้ง <b>โหมด TLS ของโบรกเกอร์</b> กลับเป็น <b>ปิด</b> แล้วกด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b> (2.3.3 ขึ้นไปเปิดค้างได้)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> (ถ้าบอร์ดพร้อม) จอ Eva Kit ขึ้น <b>LIVE</b> พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น <code>tiny/dev/eva-&lt;เลขโต๊ะ&gt;/telemetry</code> แผงต่อบอร์ดมีป้าย <b>TLS</b> ข้างชื่อ และถ้าส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที ถ้าจอยังไม่ขึ้น LIVE: รอ 5 ถึง 10 วินาทีให้ส่งรอบแรก ถ้ายังไม่ขึ้นตรวจ IP ที่บรรทัด 37 และว่าแผ่นรหัสจับคู่สำเร็จแล้ว<br><b>ไม่มีบอร์ด:</b> ขั้น 1–3 ทำที่ Scene ได้เลย ขั้น 4–6 โค้ชสาธิตบนโปรเจกเตอร์ แล้วตอบสามข้อจากหน้า "ท่อสองแบบ" กับหน้าถัดไป</div>
+<div class="see"><b>ควรเห็น</b> (ถ้าบอร์ดพร้อม) จอ Eva Kit ขึ้น <b>LIVE</b> พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น <code>tiny/dev/eva-&lt;เลขโต๊ะ&gt;/telemetry</code> แผงต่อบอร์ดมีป้าย <b>TLS</b> ข้างชื่อ และถ้าส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที ถ้าจอยังไม่ขึ้น LIVE: รอ 5 ถึง 10 วินาทีให้ส่งรอบแรก ถ้ายังไม่ขึ้นตรวจ IP ที่บรรทัด 37 และว่าแผ่นรหัสจับคู่สำเร็จแล้ว</div>
 
 </div>
 </div>
+
+---
+
+## งานรวม ขั้น 4–6: ส่งจริงผ่านพอร์ต TLS (ต่อ)
+
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ตอบสามข้อลงใบงาน (หน้าถัดไป)</span></li>
+<li><span>reTerminal ก่อน 2.3.3: จบแล้วตั้ง <b>โหมด TLS ของโบรกเกอร์</b> กลับเป็น <b>ปิด</b> แล้วกด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b> (2.3.3 ขึ้นไปเปิดค้างได้)</span></li>
+</ol>
+
+<div class="tip"><b>ไม่มีบอร์ด:</b> ขั้น 1–3 ทำที่ Scene ได้เลย ขั้น 4–6 โค้ชสาธิตบนโปรเจกเตอร์ แล้วตอบสามข้อจากหน้า "ท่อสองแบบ" กับหน้าถัดไป</div>
 
 ---
 
@@ -1071,16 +1088,15 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
-<div class="cols">
-<div>
 <div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอหลุดแล้วต่อใหม่แบบเว้นระยะ พร้อมกราฟระยะรอ" style="max-height:290px"></div>
 <div class="quest"><b class="lv">เพิ่มเติม A</b> ต่อใหม่แบบเว้นระยะเมื่อสายหลุด · <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> → <b>Open in Python</b> · บรรทัด 22–23 เป็น Hotspot มือถือ · 26 <code>USERNAME</code> · 27 <code>PASSWORD</code> → <b>Program to Device</b> · ขึ้น online แล้วปิด Hotspot ราว 30 วินาทีจึงเปิดใหม่ · แก้บรรทัด 23, 27 กลับเป็นตัวยึด<br><b>ผ่านเมื่อ:</b> จอแสดงระยะรอ 2000 → 4000 → 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้</div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
-</div>
-<div>
+
+---
+
+## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว (ต่อ)
+
 <div class="quest"><b class="lv">เพิ่มเติม B</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 3 · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> ทั้งไฟล์ (ปุ่มคัดลอกข้าง <b>Raw</b>) · บรรทัด 21 <code>DEVICE_ID = "eva-&lt;เลขโต๊ะ&gt;"</code> · เติม <code>import mqtt</code> กับบรรทัด <code>mqtt.connect(...)</code> ใต้บรรทัด 18 · บรรทัด 172 เปลี่ยน <code>print(report_line(...))</code> เป็น <code>mqtt.publish("bento/&lt;ชื่อผู้ใช้&gt;/eva-&lt;เลขโต๊ะ&gt;/telemetry", report_line(...))</code> และให้ <code>mqtt.connect(...)</code> เป็น <code>broker.bentoedge.com</code> <code>port=8886</code> <code>tls=True</code> พร้อมบัญชีจาก <code>/me</code> (ขั้นละเอียดในใบงาน)<br><b>ผ่านเมื่อ:</b> ตัวรับบนโน้ตบุ๊กเห็นข้อความทุก 3 วินาที และ <code>state</code> เปลี่ยนตามเสียง</div>
-</div>
-</div>
 
 ---
 
@@ -1151,8 +1167,17 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 <!-- /video:j9QmMEWmcfo -->
 </div>
 
-<div class="dt" style="font-size:.7em"><b>สนามของฉัน 10 นาที:</b> เปิด Scene ระบบของกลุ่ม กดหยุดแผงข้อความ MQTT จด topic วาดเป็นต้นไม้ แล้ววงจุดที่ <code>on_&lt;id ของภารกิจ&gt;()</code> ใช้ และ <code>&lt;คำนำหน้า&gt;gateway/status</code> ที่บอร์ดส่งผลไป (ขั้นทีละข้อในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a>)</div>
+---
 
+## การบ้าน (ต่อ): สนามของฉัน 10 นาที
+
+<div class="dt"><b>สนามของฉัน 10 นาที:</b> เปิด Scene ระบบของกลุ่ม กดหยุดแผงข้อความ MQTT จด topic วาดเป็นต้นไม้ แล้ววงจุดที่ <code>on_&lt;id ของภารกิจ&gt;()</code> ใช้ และ <code>&lt;คำนำหน้า&gt;gateway/status</code> ที่บอร์ดส่งผลไป (ขั้นทีละข้อในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a>)</div>
+
+---
+
+## การบ้าน (ต่อ): คลิปประจำสัปดาห์
+
+<!-- dense-ok: ชุดการ์ดคลิป 4 ใบ สร้างโดย tools/add_clips.py เป็นชุดเดียว แยกไม่ได้ -->
 <!-- clip:begin -->
 <div class="clip" style="font-size:.66em"><b>คลิปความรู้สัปดาห์ที่ 5:</b> โค้ชสุ่มให้ 1 หัวข้อจากการ์ด ยาวไม่เกิน 2:00 นาที แนะนำแนวตั้ง 9:16 ส่งที่ space.bentoedge.com ก่อนคาบ 6 ยกตัวอย่างจากหน้างานของตัวเอง ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
 
