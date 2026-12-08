@@ -459,9 +459,10 @@ Embedded Systems Integration คาบ 2 จาก 15
 </svg>
 
 ```python
-arc = ui.Arc(x=CX - 100, y=99, w=200, h=200, min=0, max=100, value=50, color=COL_ARC)
-arc.value(p)               # เกจ
-val_l.text(str(p) + "%")   # ป้ายกลางวง
+arc = ui.Arc(x=CX - 100, y=99, w=200, h=200, min=0, max=100, value=50,
+             color=COL_ARC)          # บรรทัด 61-62: สร้างเกจ
+arc.value(p)                 # บรรทัด 49: เกจ
+val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลางวง
 ```
 
 <div class="dots">
@@ -551,7 +552,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps/s02/s02-04-emulator-after.webp" alt="BENTO Emulator: ① ลูกบิด POTEN ในแผง HW หมุนไปทางขวา ② เกจบนจอขึ้นเป็น 75%" style="max-height:370px"></div>
-<div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank">aiot-lvgl-sec3-eva-ex02-arc-gauge</a> · ① ลูกบิด POTEN (ขั้น 2) ② เกจ (ก่อนหมุนเกจอยู่ที่ 3% หมุนแล้วขึ้นเป็น 75%)</div>
+<div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank">aiot-lvgl-sec3-eva-ex02-arc-gauge</a> · ① ลูกบิด POTEN (ขั้น 2) ② เกจ (ภาพนี้หลังหมุนแล้ว เกจขึ้นเป็น 75%)</div>
 </div>
 <div>
 <ol class="steps">
@@ -573,8 +574,23 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/dash-capsense.webp" alt="จอ CapSense Card ปุ่ม BTN 0 BTN 1 แถบ SLIDER POSITION และตัวนับ Touch Events" style="max-height:250px"></div>
+<div class="shot"><img src="img/dots/s02/capsense-dots.webp" alt="จอ CapSense Card ① ป้าย BTN 0 ② แถบและเลข SLIDER POSITION ③ ตัวนับ Touch Events" style="max-height:190px"></div>
 <div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง <a href="https://ide.bentoedge.com/?example=dash-capsense" target="_blank">dash-capsense</a></div>
+
+```python
+b0, b1 = sensors.capsense.buttons()   # บรรทัด 74
+btn0_label.text("  BTN 0: TOUCHED  ")  # บรรทัด 79
+slider_bar.value(slider)              # บรรทัด 102
+touch_count += 1                      # บรรทัด 94
+```
+
+<div class="dots">
+
+① `btn0_label.text(...)` → ป้าย BTN 0 เปลี่ยนเป็น TOUCHED ตอนแตะ
+② `slider_bar.value(slider)` → แถบและเลข % ตามนิ้ว
+③ `touch_count += 1` → ตัวนับ Touch Events เพิ่มหนึ่งทุกครั้งที่เริ่มแตะ
+
+</div>
 </div>
 <div>
 <ol class="steps">
@@ -682,7 +698,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <li><span>หลังกด <b>Yes</b> ดูช่อง <b>TERMINAL</b> ถ้าโปรแกรมยังไม่ขึ้น กด <b>Program to Device</b> อีกครั้ง แล้วมองจอ reTerminal</span></li>
 <li><span>หาป้าย <b>SIM</b> แล้วบอกเพื่อนข้าง ๆ ว่าแปลว่าอะไร</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอบ้านพักผู้สูงอายุ 20 เตียง บน Emulator คำว่า SIM อยู่ในการ์ดสองใบ บน reTerminal ป้าย <b>SIM Set SCENE_IP first</b> อยู่มุมล่างซ้าย IDE ขึ้น <b>Upload Successful</b> และ <code>Checking the pictures on the board...</code></div>
+<div class="see"><b>ควรเห็น</b> จอบ้านพักผู้สูงอายุ 20 เตียง บน Emulator คำว่า SIM ขึ้น 3 จุด (การ์ดโมเดล บรรทัดล่างซ้าย บรรทัดอุปกรณ์ล่างขวา) บน reTerminal ป้าย <b>SIM Set SCENE_IP first</b> อยู่มุมล่างซ้าย IDE ขึ้น <b>Upload Successful</b> และ <code>Checking the pictures on the board...</code></div>
 <div class="hasb"><b>บอร์ดมีปัญหา:</b> เปิด <code>hmi-elder-care-scene-basic</code> กด Run on Emulator</div>
 </div>
 </div>
@@ -720,7 +736,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-energy-scene-basic.webp" alt="จอบ้านโซลาร์ใน Emulator" style="max-height:270px"></div>
-<div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a></div>
+<div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a> · ภาพนี้ก่อนวางโค้ด ป้ายบนจอยังเป็น SIM</div>
 </div>
 <div>
 <p style="font-size:.82em"><b>เป้า</b> ป้ายบนจอจำลองเปลี่ยนจาก SIM เป็น LIVE ด้วยโหมด ก ที่เห็นในกิจกรรม 2</p>
@@ -813,7 +829,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 </div>
 
-<div class="shot" style="text-align:center"><img src="img/dots/s02/hw-sensors.webp" alt="แผง HW ของ Emulator ① ลูกบิด POTEN ② TILT BMI270 ③ กลุ่ม CAPSENSE (CAP1 CAP2) ④ แถบ SLIDER" style="max-height:300px"></div>
+<div class="shot" style="text-align:center"><img src="img/dots/s02/hw-sensors.webp" alt="แผง HW ① POTEN ② TILT ③ CAPSENSE ④ SLIDER" style="max-height:300px"></div>
 <div class="credit">เลขในภาพตรงกับแถวในตาราง · บนบอร์ดคือชิ้นจริงชื่อเดียวกัน · ภาพจาก BENTO Emulator ตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge</div>
 
 ---
@@ -843,11 +859,11 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุในโหมด SIM" style="max-height:250px"></div>
-<div class="credit">ภาพจาก BENTO Emulator แถวผู้สูงอายุ คำว่า SIM อยู่ในการ์ดสองใบ</div>
+<div class="credit">ภาพจาก BENTO Emulator แถวผู้สูงอายุ คำว่า SIM ขึ้น 3 จุด</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เลือก 1 แถวจากรายการข้างล่าง เปิดด้วย <b>Open in Python</b> กด <b>Program to Device</b> (ถาม กด <b>Replace</b>) ดูคำว่า <b>SIM</b> บนจอ (บอร์ดมีปัญหา: Run on Emulator ดู SIM ในการ์ดสองใบ)</span></li>
+<li><span>เลือก 1 แถวจากรายการข้างล่าง เปิดด้วย <b>Open in Python</b> กด <b>Program to Device</b> (ถาม กด <b>Replace</b>) ดูคำว่า <b>SIM</b> บนจอ (บอร์ดมีปัญหา: Run on Emulator หาคำว่า SIM 3 จุดบนจอ)</span></li>
 <li><span>หา <code>CLIENT = "..."</code> ใต้ <code># ===== ตั้งค่า =====</code> แก้ให้ลงท้ายด้วยเลขโต๊ะ เช่น <code>"bento-care-basic-07"</code></span></li>
 <li><span>กด <b>Program to Device</b> (ถาม กด <b>Replace</b>) อีกครั้ง</span></li>
 <li><span>จด 3 อย่างที่จอให้คนหน้างานเห็น และ 1 ปุ่มที่กดได้</span></li>
@@ -865,7 +881,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/blink-led.webp" alt="แผงฮาร์ดแวร์จำลอง ไฟ RGB ติด" style="max-height:260px"></div>
-<div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank">blink-led</a></div>
+<div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank">blink-led</a> · ไฟ RGB ในภาพขึ้นสีแดง บน Eva Kit จริงเป็นสีน้ำเงิน</div>
 </div>
 <div>
 <ol class="steps">
