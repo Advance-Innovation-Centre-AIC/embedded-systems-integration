@@ -640,6 +640,8 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 <text x="230" y="306" font-size="14" fill="#37474f" text-anchor="middle">ไม่สร้างภาพใหม่ทุกรอบลูป</text>
 </svg>
 <div class="credit">แผนภาพของคอร์ส ตัวเลขคำนวณจาก 2 ไบต์ต่อจุด ไอคอนในตัวมีชื่อตามหัวไฟล์ ui-image</div>
+<div class="shot"><img src="img/steps/s14/s14-crop-ui-image-menu.webp" alt="เมนูตัวอย่าง ui-image มีเลข ① ที่ปุ่ม 7.Status Icons และเลข ② ที่ปุ่ม 4.Switch Icons" style="max-height:130px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง ui-image</div>
 </div>
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ป้ายสถานะเน็ตบนจอ ควรสร้างภาพใหม่ทุกครั้งที่สถานะเปลี่ยน หรือใช้ภาพเดิม</div>
@@ -662,9 +664,6 @@ net_icon.color(0xE5484D)
 ② `img.icon(name)` → แตะ 4.Switch Icons ภาพเดียวเปลี่ยนไอคอน (ภาพ ②)
 
 </div>
-
-<div class="shot"><img src="img/steps/s14/s14-crop-ui-image-menu.webp" alt="เมนูตัวอย่าง ui-image มีเลข ① ที่ปุ่ม 7.Status Icons และเลข ② ที่ปุ่ม 4.Switch Icons" style="max-height:130px"></div>
-<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง ui-image</div>
 
 <div class="no" style="font-size:.66em">โมดูล <code>ui</code> ไม่มี style ไม่มีการเลือกฟอนต์ และไม่มี lv timer ภาพที่ใช้ได้คือไอคอนในตัวกับภาพ RGB565 ของเราเอง</div>
 </div>
