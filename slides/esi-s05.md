@@ -712,18 +712,26 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com (ต่อ 4)
 
-<div class="see"><b>ควรเห็น</b> สองข้อความแรกขึ้นในตัวรับ ข้อความที่ส่งไป <code>class/&lt;รหัสรุ่น&gt;/x</code> ไม่ขึ้นเลย และไม่มีข้อผิดพลาด เพราะ ACL ทิ้งเงียบ<br><b>ผ่านเมื่อ</b> เห็นข้อความของตัวเองใน <code>bento/&lt;ชื่อผู้ใช้&gt;/test</code> และ <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/x</code> แต่ไม่เห็น <code>class/&lt;รหัสรุ่น&gt;/x</code> และอธิบายได้ว่าเพราะอะไร</div>
+<div class="see"><b>ผ่านเมื่อ</b> ครบขั้น 27 และอธิบายได้ว่าทำไม <code>class/&lt;รหัสรุ่น&gt;/x</code> หายเงียบ (ACL ทิ้ง ไม่มีข้อผิดพลาด)</div>
 
-<div class="shot"><img src="img/steps/s05/me-tree-22.webp" alt="MQTT Explorer ต้นไม้ข้อความที่ได้รับ: เลข 22 แถว x ของ class" style="max-height:200px"></div>
-<div class="credit">ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้</div>
-
-<div class="play" style="display:block">
-<ol class="steps" style="counter-reset:st 21">
+<div class="play" style="grid-template-columns:1fr 1.1fr">
+<div>
+<div class="shot"><img src="img/steps/s05/me-tree-22.webp" alt="MQTT Explorer ต้นไม้ด้านซ้าย: เลข 22 · เลข 23 · เลข 24 · เลข 25 · เลข 26 แถวที่กด · เลข 27 แถว x" style="max-height:290px"></div>
+<div class="credit">ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้ · ภาพ 23–26 กดแล้วจึงเป็น ▼ · x ของเราคือ hello</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 21;font-size:.64em">
+<li><span>MQTT Explorer: ต้นไม้ด้านซ้าย กด ▶ หน้า <code>bento</code> (เป็น ▼ อยู่แล้ว ข้าม)</span></li>
+<li><span>MQTT Explorer: กด ▶ หน้าชื่อผู้ใช้ของเรา ใต้ <code>bento</code></span></li>
+<li><span>MQTT Explorer: กด ▶ หน้า <code>class</code></span></li>
+<li><span>MQTT Explorer: กด ▶ หน้ารหัสรุ่น</span></li>
+<li><span>MQTT Explorer: กด ▶ หน้าชื่อผู้ใช้ของเรา ใต้รหัสรุ่น</span></li>
 <li><span>MQTT Explorer: ดูต้นไม้ด้านซ้าย มี <code>test</code> และ <code>x</code> ของเรา แต่ไม่มี <code>class/&lt;รหัสรุ่น&gt;/x</code></span></li>
 </ol>
 </div>
+</div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> Connect ไม่ติด ตรวจชื่อผู้ใช้ รหัสผ่าน และว่าเปิด Encryption (tls) แล้ว หรือ Wi-Fi ปิดพอร์ต 8886 · ไม่มีอะไรขึ้นเลย ตรวจตัวสะกด topic ทีละชั้น</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ต่อไม่ติด: ตรวจชื่อผู้ใช้ รหัสผ่าน Encryption (tls) หรือ Wi-Fi ปิดพอร์ต 8886 · ไม่มีอะไรขึ้น: ตรวจตัวสะกด topic</div>
 
 ---
 
