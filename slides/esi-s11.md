@@ -414,7 +414,7 @@ Embedded Systems Integration คาบ 11 / 15
 </ol>
 </div>
 
-<div class="shot"><img src="img/steps/s11/s11-crop-rt-emulator-f1.webp" alt="Emulator reTerminal ปุ่ม F1 เลข 1 และแถว USR LED เลข 2" style="max-height:150px"></div>
+<div class="shot"><img src="img/steps/s11/s11-crop-rt-emulator-f1.webp" alt="Emulator reTerminal ปุ่ม F1 เลข 1 และแถว USR LED เลข 2" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO Emulator reTerminal ปุ่ม F1</div>
 
 
@@ -687,7 +687,7 @@ def send(now_too):   # ③ ยังไม่มีค่าแรก = ไม�
 
 </div>
 <div>
-<div class="shot"><img src="img/steps/s11/s11-crop-code-to-screen.webp" alt="Scene ระบบอากาศ เลข 1 แถวหัวข้อในแผงข้อความ MQTT เลข 2 ชื่อบอร์ดที่จับคู่ เลข 3 ค่าบนชิ้น" style="max-height:220px"></div>
+<div class="shot"><img src="img/steps/s11/s11-crop-code-to-screen.webp" alt="Scene ระบบอากาศ เลข 1 แถวหัวข้อในแผงข้อความ MQTT เลข 2 ชื่อบอร์ดที่จับคู่ เลข 3 ค่าบนชิ้น" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO Scene (ระบบอากาศ ตัวอย่างกลไกเดียวกัน)</div>
 
 <div class="dots">
