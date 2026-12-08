@@ -1215,8 +1215,31 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <li><span>ในเบราว์เซอร์ หน้าต่างเดียวกัน กด <b>Save</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แถบล่างขึ้น <b>บันทึกแล้ว</b> พร้อมชื่อไฟล์ .zip</div>
-<div class="tip"><b>บนจอจริง:</b> โค้ชส่งงานของผู้เรียน 1 คนลง reTerminal แล้วแตะปุ่มให้ดู</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ห้ามใส่รหัสผ่านลงไฟล์ · เก็บไฟล์ไว้ใช้คาบ 7 ถึง 8</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 ขั้น 4: ส่งงานของเราลง reTerminal แล้วแตะปุ่ม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-a44.webp" alt="ปุ่มกากบาทปิด Studio เลข 1 ; บรรทัดในตัวแก้ไขของ BENTO IDE ที่ต้องแก้หรือหา เลข 2 ; ปุ่ม Program to Device เลข 3 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 4 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 5 ; ปุ่มที่เพิ่ม แตะแล้วป้ายขึ้น แจ้งแล้ว รอหัวหน้ากะ เลข 6" style="max-height:560px"></div>
+<div class="credit">ภาพปุ่มถ่ายจาก BENTO Emulator · หน้าต่าง Replace และ Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ Eva Kit จริง</div>
+</div>
+<div>
+<div class="tip" style="margin-top:0">โค้ชส่งงานของผู้เรียน 1 คนให้ดูก่อน แล้วทุกคนส่งงานของตัวเองลง reTerminal ของตัวเอง</div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> แถบบนของ Studio กด <b>×</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ใต้ <code># ===== ตั้งค่า =====</code> แก้ <code>CLIENT</code> ให้ลงท้ายเลขโต๊ะ</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Replace … on the board?</b> กด <b>Replace</b> (ไม่ขึ้นก็ข้าม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> แตะปุ่มที่เพิ่ม</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ป้ายบนจอ reTerminal เปลี่ยนเป็นข้อความที่ตั้ง</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่เปลี่ยน: กด <b>Program to Device</b> ใหม่ · บอร์ดมีปัญหา: แตะปุ่มบนจอ <b>Emulator</b> ของ Studio</div>
 </div>
 </div>
 
