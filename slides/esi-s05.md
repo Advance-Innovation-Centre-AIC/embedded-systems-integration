@@ -355,12 +355,14 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <div class="play" style="grid-template-columns:1.5fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s05/eva-wifi-4-5.webp" alt="จอ Eva Kit จริง: เลข 4 แถวการ์ดบนหน้าแรก ปัดหาการ์ด Wi-Fi Setting · เลข 5 ปุ่ม Scan" style="max-height:330px"></div>
-<div class="credit">ภาพจากจอ Eva Kit จริง (เฟิร์มแวร์ 1.13.3) · การ์ด Wi-Fi Setting อยู่ถัดไปทางขวา ปัดแถวการ์ดจึงเห็น</div>
+<div class="shot"><img src="img/steps/s05/eva-wifi-4-5.webp" alt="จอ Eva Kit จริง: เลข 4 เลขเฟิร์มแวร์ข้างคำว่า Make Anything. · เลข 5 ลูกศรปัดแถวการ์ด · เลข 7 ปุ่ม Scan" style="max-height:330px"></div>
+<div class="credit">ภาพจากจอ Eva Kit จริง (หน้าแรก v1.13.4 · หน้า Wi-Fi v1.13.3) · การ์ด Wi-Fi Setting อยู่ทางขวา ปัดจึงเห็น (ยังไม่มีภาพของการ์ด)</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 3">
-<li><span>บอร์ด: ปัดแถวการ์ดบนหน้าแรก แล้วแตะการ์ด <b>Wi-Fi Setting</b></span></li>
+<li><span>บอร์ด: อ่านเลขเฟิร์มแวร์มุมซ้ายบน ต้อง <b>v1.13.4</b> ขึ้นไป (ต่ำกว่านั้นแจ้งโค้ชให้อัปเดตก่อน)</span></li>
+<li><span>บอร์ด: ปัดแถวการ์ดล่างจอ จากขวาไปซ้าย</span></li>
+<li><span>บอร์ด: แตะการ์ด <b>Wi-Fi Setting</b></span></li>
 <li><span>บอร์ด: แตะปุ่ม <b>Scan</b> ด้านล่างซ้าย</span></li>
 </ol>
 <div class="tip">วงที่ใช้: Hotspot มือถือของทีม หรือวงที่โค้ชบอก</div>
@@ -371,15 +373,15 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ## กิจกรรม 1 ขั้น 1: ต่อ Wi-Fi ครั้งแรก เปิดไฟล์และใส่ Wi-Fi (ต่อ 3)
 
-<div class="play" style="grid-template-columns:1.2fr 1fr">
+<div class="play" style="grid-template-columns:1.5fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s05/eva-wifi-6-9.webp" alt="จอ Eva Kit จริง: เลข 6 ชื่อวงในรายการ · เลข 7 หน้าต่าง Connect to ที่ขึ้นหลังแตะ Connect · เลข 8 ช่องรหัสผ่าน · เลข 9 ปุ่มเครื่องหมายถูก" style="max-height:430px"></div>
-<div class="credit">ภาพจากจอ Eva Kit จริง · ชื่อวงและ IP ถูกปิดไว้ · เลข 7 คือหน้าต่างที่ขึ้นหลังแตะ Connect</div>
+<div class="shot"><img src="img/steps/s05/eva-wifi-6-9.webp" alt="จอ Eva Kit จริง: เลข 8 ชื่อวงในรายการ · เลข 9 ปุ่ม Connect · เลข 10 ช่องรหัสผ่าน · เลข 11 ปุ่มเครื่องหมายถูก" style="max-height:430px"></div>
+<div class="credit">ภาพจากจอ Eva Kit จริง · ซ้ายก่อนแตะ Connect ขวาหลังแตะ · ชื่อวงและ IP ถูกปิดไว้</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 5">
+<ol class="steps" style="counter-reset:st 7">
 <li><span>บอร์ด: แตะชื่อวงที่จะใช้ในรายการ</span></li>
-<li><span>บอร์ด: แตะปุ่ม <b>Connect</b> ของวงนั้น</span></li>
+<li><span>บอร์ด: แตะปุ่ม <b>Connect</b> ใต้ตารางด้านขวา</span></li>
 <li><span>บอร์ด: พิมพ์รหัสของวงในช่อง <b>Enter password</b></span></li>
 <li><span>บอร์ด: แตะปุ่มเครื่องหมายถูกสีเขียว</span></li>
 </ol>
@@ -390,17 +392,17 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ## กิจกรรม 1 ขั้น 1: ต่อ Wi-Fi ครั้งแรก เปิดไฟล์และใส่ Wi-Fi (ต่อ 4)
 
-<div class="shot"><img src="img/steps/s05/w-lines.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 10 บรรทัด 17 WIFI_SSID · เลข 11 บรรทัด 18 WIFI_PASS" style="max-height:130px"></div>
+<div class="shot"><img src="img/steps/s05/w-lines.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 12 บรรทัด 17 WIFI_SSID · เลข 13 บรรทัด 18 WIFI_PASS" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO IDE · บรรทัด 17 และ 18</div>
 
 <div class="play" style="display:block">
-<ol class="steps" style="counter-reset:st 9">
+<ol class="steps" style="counter-reset:st 11">
 <li><span>IDE: บรรทัด 17 พิมพ์ชื่อวงนั้นใน <code>WIFI_SSID</code></span></li>
 <li><span>IDE: บรรทัด 18 พิมพ์รหัสของวงนั้นใน <code>WIFI_PASS</code></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> บรรทัด 17 กับ 18 เป็นของ Wi-Fi ที่บอร์ดใช้แล้ว<br><b>ไม่มีบอร์ดหรือ Wi-Fi:</b> ทำขั้น 1 ถึง 3 แล้วไปหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม"</div>
+<div class="see"><b>ผ่านเมื่อ</b> บรรทัด 17 กับ 18 เป็นของ Wi-Fi ที่บอร์ดใช้แล้ว (ตั้งบนจอบอร์ดแล้วก็ยังต้องใส่ เพราะไฟล์สั่งต่อ Wi-Fi เองด้วยค่าสองบรรทัดนี้)<br><b>ไม่มีบอร์ดหรือ Wi-Fi:</b> ทำขั้น 1 ถึง 3 แล้วไปหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม"</div>
 </div>
-<div class="warn">รหัส Wi-Fi พิมพ์ลงไฟล์เฉพาะตอนรัน แล้วแก้กลับเป็นตัวยึดก่อนเก็บไฟล์ ห้ามส่งไฟล์ที่ใส่รหัสแล้ว และห้ามติดไปใน commit คลิป ภาพหน้าจอ หรือแชตกลุ่ม</div>
+<div class="warn">รหัส Wi-Fi พิมพ์ลงไฟล์เฉพาะตอนรัน แล้วแก้กลับเป็นตัวยึดเดิมของไฟล์นั้นก่อนเก็บ ห้ามติดไปในงานที่ส่ง คลิป ภาพหน้าจอ หรือแชตกลุ่ม</div>
 
 ---
 
@@ -1831,15 +1833,11 @@ mqtt.publish(TOPIC, payload)                         # ทุก 5 วินา�
 ## งานรวม ขั้น 4–6: ส่งจริงผ่านพอร์ต TLS (ต่อ 3)
 
 <p>ตอบสามข้อลงใบงาน (หน้าถัดไป)</p>
-<div class="play" style="display:block">
-<ol class="steps" style="counter-reset:st 11">
-<li><span>Scene: (reTerminal ก่อน 2.3.3 เท่านั้น) ตั้ง <b>โหมด TLS ของโบรกเกอร์</b> เป็น <b>ปิด</b></span></li>
-<li><span>Scene: กด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b> (2.3.3 ขึ้นไปเปิด TLS ค้างได้)</span></li>
-</ol>
-</div>
 
-<div class="shot"><img src="img/steps/s05/tls-off-12-13.webp" alt="ตัวเลือกโหมด TLS: เลข 12 ตัวเลือก ปิด · เลข 13 ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่" style="max-height:230px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 · ซูมตัวเลือกโหมด</div>
+<div class="tip"><b>เฉพาะ reTerminal เฟิร์มแวร์ก่อน 2.3.3</b> (Eva Kit ข้ามกล่องนี้ และห้ามปิด TLS เพราะบอร์ดจะต่อไม่ได้): จบงานแล้ว ใน Scene ตั้ง <b>โหมด TLS ของโบรกเกอร์</b> กลับเป็น <b>ปิด</b> แล้วกด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b> · 2.3.3 ขึ้นไปเปิดค้างได้</div>
+
+<div class="shot"><img src="img/dots/s05/tls-mode-options.webp" alt="ตัวเลือกโหมด ปิด TLS ฝั่งโบรกเกอร์ mTLS และปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่" style="max-height:230px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 · สำหรับกล่อง reTerminal เท่านั้น</div>
 
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้ (หน้าก่อน):</b> จอยังไม่ขึ้น LIVE: รอ 5 ถึง 10 วินาทีให้ส่งรอบแรก ถ้ายังไม่ขึ้นตรวจ IP ที่บรรทัด 37 และว่าแผ่นรหัสจับคู่สำเร็จแล้ว</div>
 
