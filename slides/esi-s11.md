@@ -281,7 +281,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="tile"><img src="img/steps/s11/s11-r8-place-1-lettered.webp" alt="ชิ้น Eva Kit บนพื้นของ Scene"><b class="t">ชิ้น</b>ของบนพื้นของ Scene ที่แทนอุปกรณ์จริง ชนิด <code>board.evakit</code> คือ Eva Kit</div>
 <div class="tile"><img src="img/guide/fnd_topic_tree_th.svg" alt="แผนผัง topic ของถังน้ำเล็ก" style="background:#fff"><b class="t">topic</b>ชื่อที่อยู่ของข้อความ เช่น <code>esi/eva1/state</code> ตัวพิมพ์ต่างกันก็เป็นคนละ topic</div>
 <div class="tile"><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="จอ aiot-s10-07 ชื่อว่างหลังบอกลา"><b class="t">client id</b>ชื่อของบอร์ดตอนต่อ broker ห้ามซ้ำกับบอร์ดอื่น ยาวไม่เกิน 23 ไบต์</div>
-<div class="tile"><img src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT ช่องที่มา"><b class="t">ที่มา</b>ช่องในแผงข้อความ MQTT บอกว่าแถวนั้นมาจาก <b>บอร์ด</b> หรือ <b>Scene</b> สร้างเอง</div>
+<div class="tile"><img src="img/steps/s11/s11-r8-live-4-esi.webp" alt="แผงข้อความ MQTT จุด A ช่องที่มา จุด B แถวที่มาจากบอร์ด จุด C แถวที่ Scene สร้างเอง"><b class="t">ที่มา</b>ช่องในแผงข้อความ MQTT บอกว่าแถวนั้นมาจาก <b>บอร์ด</b> หรือ <b>Scene</b> สร้างเอง</div>
 <div class="tile"><img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายข้อมูลขาด"><b class="t">ข้อมูลเก่า</b>ค่าที่หยุดอัปเดตแล้ว จอต้องบอกให้รู้ ห้ามแสดงเหมือนค่าปกติ</div>
 </div>
 
@@ -632,10 +632,10 @@ Embedded Systems Integration คาบ 11 / 15
 ---
 ## กิจกรรม 1 (4/5) รันตัวอย่าง reTerminal กด F1 แล้วดูช่อง ที่มา (ต่อ 2)
 
-<img style="max-height:300px" src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT เลข 1 ช่องที่มา เลข 2 แถวบอร์ด esi/rt1/state">
-<div class="credit">ภาพจาก BENTO Scene แผงข้อความ MQTT (Scene 0.7.3 โหมด 1)</div>
+<img style="max-height:300px" src="img/steps/s11/s11-r8-live-4-esi.webp" alt="แผงข้อความ MQTT จุด A ช่องที่มา จุด B แถวบอร์ด esi/rt1/state จุด C แถว Scene esi/rt1/seen">
+<div class="credit">ภาพจาก BENTO Scene แผงข้อความ MQTT (Scene 0.7.4)</div>
 
-<div class="see"><b>ควรเห็น</b> ภาพล่าง ① ช่อง <b>ที่มา</b> ② แถว <code>esi/rt1/state</code> มาจาก <b>บอร์ด</b> ③ แถว <code>esi/rt1/seen</code> ที่มาเป็น Scene ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม (แก้ใน Scene รุ่นถัดไป) ให้ดูคอลัมน์ <b>ที่มา</b></div>
+<div class="see"><b>ควรเห็น</b> ภาพล่าง จุด A ช่อง <b>ที่มา</b> จุด B แถว <code>esi/rt1/state</code> มาจาก <b>บอร์ด</b> จุด C แถว <code>esi/rt1/seen</code> ที่มาเป็น Scene ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม (แก้ใน Scene รุ่นถัดไป) ให้ดูคอลัมน์ <b>ที่มา</b></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> มีแต่แถว <b>Scene</b> ไม่มีแถว <b>บอร์ด</b> แปลว่าตัวอย่างส่งไปหัวข้ออื่น ดูว่า <code>PREFIX</code> เป็น <code>esi/</code> และวาง 5 บรรทัดแล้ว (ถ้าใช้ทางจับคู่ Emulator ดูว่า Scene เป็นรุ่น 0.7.4 ขึ้นไป)</div>
 
@@ -1371,7 +1371,7 @@ A `E["at"] = time.ticks_ms()` → ไม่ได้ยิน Eva เกิน 6
 
 ## กิจกรรม 2 (1/4) กติกาชื่อ topic 7 ข้อ: ตรวจ IoT App ของตัวเอง (ต่อ)
 
-<div class="shot"><img src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT มีคอลัมน์ที่มาและหัวข้อ" style="max-height:300px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r8-live-4-esi.webp" alt="แผงข้อความ MQTT จุด A ช่องที่มา จุด B แถวบอร์ด จุด C แถว Scene" style="max-height:300px"></div>
 <div class="credit">ภาพจากกิจกรรม 1: แผงข้อความ MQTT คอลัมน์ <b>หัวข้อ</b> คือชื่อที่ต้องอยู่ในตาราง</div>
 
 <div class="see"><b>ควรเห็น</b> ตาราง topic ครบทุกหัวข้อที่โค้ดใช้ ทุกแถวติ๊กผ่าน 7 กติกา <b>ผ่านเมื่อ</b> โค้ชสุ่มชี้ 2 แถวแล้วบอกได้ว่าใครส่ง ใครรับ</div>
@@ -1912,7 +1912,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 ## จอแย่ vs จอดี: เลขค้างที่ไม่บอก กับจอที่บอกว่าค่ายังออกไม่ได้ (LVGL ขั้น 9)
 
 <div class="duo">
-<figure><img src="img/steps/s11/s11-pvg-poor.webp" alt="จอ Emulator โปรไฟล์ Eva Kit ขึ้น 25 (เลข 1) กับโปรไฟล์ reTerminal ขึ้น 80 (เลข 2) ไม่มีป้ายบอกสถานะสาย" style="max-height:190px"><figcaption><b>ก่อน</b> จอ Eva Kit กับจอ reTerminal ขึ้นเลขไม่ตรงกัน แต่ไม่มีจอไหนบอกว่าเลขไหนเก่า (ภาพประกอบจากการรัน Emulator สองครั้ง ใช้ตัวอย่างที่ตัดป้ายบอกสายออกสี่อย่าง ไม่ใช่ตัวอย่างต้นฉบับ)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-pvg-poor.webp" alt="จอ Emulator สองโปรไฟล์ จุด A จอ Eva Kit ขึ้น 25 จุด B จอ reTerminal ขึ้น 100 ไม่มีป้ายบอกสถานะสาย" style="max-height:190px"><figcaption><b>ก่อน</b> จุด A จอ Eva Kit กับ จุด B จอ reTerminal ขึ้นเลขไม่ตรงกัน แต่ไม่มีจอไหนบอกว่าเลขไหนเก่า (ภาพประกอบจากการรัน Emulator สองครั้ง ใช้ตัวอย่างที่ตัดป้ายบอกสายออกสี่อย่าง ไม่ใช่ตัวอย่างต้นฉบับ)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-pvg-good.webp" alt="จอ aiot-s12-05-hmi-survives-offline บน Emulator จุด A ป้าย net: offline และตัวนับ ส่งไม่ออก จุด B ป้าย MQTT: ออฟไลน์" style="max-height:190px"><figcaption><b>หลัง</b> <code>aiot-s12-05-hmi-survives-offline</code> จอยังวาดค่าต่อ ป้าย <b>net</b> กับตัวนับ <b>ส่งไม่ออก</b> บอกว่าค่านี้ออกไปแล้วหรือยัง</figcaption></figure>
 </div>
 
@@ -1940,8 +1940,8 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 </div>
 </div>
 
-<div class="shot"><img src="img/steps/s11/s11-crop-pvg-good-offline.webp" alt="จอที่บอกว่า net offline และ ส่งไม่ออก 35 เลข 1 และ 2" style="max-height:110px"></div>
-<div class="credit">ภาพจาก BENTO Emulator จอดี บอกว่าค่ายังออกไม่ได้</div>
+<div class="shot"><img src="img/steps/s11/s11-r8-crop-pvg-good-offline.webp" alt="จอดีบน Emulator จุด A ป้าย net: offline กับตัวนับ ส่งไม่ออก: 16 จุด B ป้าย MQTT: ออฟไลน์" style="max-height:110px"></div>
+<div class="credit">ภาพจาก BENTO Emulator จอดี จุด A บอกว่าค่ายังออกไม่ได้ จุด B บอกว่า MQTT ออฟไลน์</div>
 
 
 ---
@@ -1952,8 +1952,8 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <div class="credit">ภาพจาก BENTO Emulator สีเทาเป็นปกติ สีมีไว้บอกความผิดปกติ ตัวเลขจากผู้ผลิต: ABB (2017) เขียนว่าผู้ควบคุมที่ใช้จอแบบ high-performance HMI มีโอกาสเห็นความผิดปกติก่อนสัญญาณเตือนมากกว่าราว 5 เท่า โดยอ้างงานวิจัยที่ไม่ระบุชื่อ</div>
 
-<div class="shot"><img src="img/steps/s11/s11-crop-pvg-poor-left.webp" alt="จอแย่ ขึ้นเลข 25 โดยไม่บอกว่าค่าเก่า" style="max-height:110px"></div>
-<div class="credit">ภาพจาก BENTO Emulator จอแย่ เลขค้างไม่บอกอะไร</div>
+<div class="shot"><img src="img/steps/s11/s11-r8-crop-pvg-poor-left.webp" alt="จอแย่บน Emulator โปรไฟล์ Eva Kit จุด A เลข 25 ไม่มีป้ายบอกว่าค่าเก่าหรือส่งออกไม่ได้" style="max-height:110px"></div>
+<div class="credit">ภาพจาก BENTO Emulator จอแย่ จุด A เลขค้างไม่บอกอะไร</div>
 
 
 ---

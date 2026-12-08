@@ -451,9 +451,9 @@
 
 *A กด **F1** B **USR LED: on** C **Key F1 1** D **USR LED 1***
 
-<img src="../../slides/img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT ช่องที่มา" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-live-4-esi.webp" alt="แผงข้อความ MQTT จุด A ช่องที่มา จุด B แถวบอร์ด จุด C แถว Scene" width="720">
 
-*① ช่อง **ที่มา** ② แถว `esi/rt1/state` จาก **บอร์ด***
+*จุด A ช่อง **ที่มา** จุด B แถว `esi/rt1/state` จาก **บอร์ด** จุด C แถวที่ Scene สร้างเอง*
 
 #### บอร์ดจริง: Eva Kit ของฉันขยับชิ้นใน Scene
 
@@ -1100,7 +1100,7 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 
 *เลข 4: บรรทัด client_id*
 
-<img src="../../slides/img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT มีคอลัมน์ที่มาและหัวข้อ" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-live-4-esi.webp" alt="แผงข้อความ MQTT จุด A ช่องที่มา จุด B แถวบอร์ด จุด C แถว Scene" width="720">
 
 *ภาพจากกิจกรรม 1: คอลัมน์ หัวข้อ คือชื่อที่ต้องอยู่ในตาราง*
 
@@ -1827,9 +1827,9 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 ### จอแย่ vs จอดี: เลขค้างที่ไม่บอก กับจอที่บอกว่าค่ายังออกไม่ได้ (LVGL ขั้น 9)
 
-<img src="../../slides/img/steps/s11/s11-pvg-poor.webp" alt="ก่อน เลข 1 จอ Eva Kit ขึ้น 25 เลข 2 จอ reTerminal ขึ้น 80 ไม่มีป้ายสถานะ" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-pvg-poor.webp" alt="ก่อน จุด A จอ Eva Kit ขึ้น 25 จุด B จอ reTerminal ขึ้น 100 ไม่มีป้ายสถานะ" width="720">
 
-*ก่อน: ① Eva Kit ขึ้น 25 ② reTerminal ขึ้น 80 ไม่มีจอไหนบอกว่าเลขไหนเก่า (ภาพประกอบจากตัวอย่างที่ตัดป้ายบอกสายออก ไม่ใช่ตัวอย่างต้นฉบับ)*
+*ก่อน: จุด A Eva Kit ขึ้น 25 จุด B reTerminal ขึ้น 100 ไม่มีจอไหนบอกว่าเลขไหนเก่า (ภาพประกอบจากตัวอย่างที่ตัดป้ายบอกสายออก ไม่ใช่ตัวอย่างต้นฉบับ)*
 
 <img src="../../slides/img/steps/s11/s11-r5-pvg-good.webp" alt="หลัง จุด A net offline และตัวนับส่งไม่ออก จุด B MQTT ออฟไลน์" width="600">
 
