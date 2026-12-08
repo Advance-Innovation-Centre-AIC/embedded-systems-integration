@@ -447,6 +447,10 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 </div>
 
+---
+
+## สายของฉัน: ระบบใน Scene ตัวอย่าง และภารกิจที่ Scene ตรวจ (ต่อ)
+
 <p style="margin:.2em 0"><img src="img/course/s09-mission-air-low-pass.webp" alt="การ์ดภารกิจ Compressed air low ขึ้น Pass every check held in 2.2 s และข้อ Within 15 s the board reports the alarm air_low" style="height:44px;filter:none"> <img src="img/course/s09-mission-med-cabinet-pass.webp" alt="การ์ดภารกิจ The medication cabinet is left open ขึ้น Pass every check held in 3.6 s" style="height:44px;filter:none"></p>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 (Emulator, ×10) ผลในตาราง: ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตัวอย่างไม่แก้ รอบเดียวต่อแถว เลขบรรทัดคือบรรทัดในไฟล์ตัวอย่างนั้น ผลบนบอร์ดจริง โค้ชเฉลยบนจอ<br>ไม่ใช้ทำกิจกรรม: <code>hmi-industry-scene-mid</code> (Dev Kit เท่านั้น) <code>hmi-weather-scene-basic</code> <code>hmi-pet-scene-basic</code> ตัวอย่าง Eva Kit ของแต่ละสายอยู่ในใบงานข้อ 4.0</div>
 
@@ -573,6 +577,10 @@ Embedded Systems Integration คาบ 9 จาก 15
 </div>
 
 <div class="warn" style="font-size:.62em;margin:.2em 0"><b>ก่อนกด แชร์ตอนนี้:</b> บอร์ดที่ต่ออยู่จะหลุดแล้วต่อใหม่ และเครื่องใน Wi-Fi/LAN เดียวกันจะเห็น Scene (เข้าได้เฉพาะที่จับคู่) Scene ไม่แสดงรหัสลับอีก เก็บไว้ในที่ปลอดภัย อย่าใช้รหัสผ่านจริงของตัวเอง</div>
+
+---
+
+## กิจกรรม 4 (2/3) โหมด 2 บอร์ดจริงใน Wi-Fi เดียวกัน: แชร์ Scene ด้วยรหัสลับ (ต่อ) (ต่อ)
 
 <div class="see" style="background:#e8f5e9;border-left:6px solid #2e7d32;border-radius:8px;padding:.2em .7em;margin-top:.2em;font-size:.62em"><b>ควรเห็น (ภาพ จ)</b> หัวหน้าต่างเขียน <b>แชร์แล้ว · เฉพาะที่จับคู่</b> มี 3 ปุ่ม <b>จับคู่บอร์ด</b> <b>เปิดห้องด้วยรหัส</b> และ <b>จับคู่ BENTO IDE</b> วันนี้ห้ามกดปุ่มไหน (<b>จับคู่ BENTO IDE</b> ทำให้ชิ้นใน Scene 0.7.3 ค้างที่ 0) กลับไปตัวช่วย กด <b>ตรวจอีกครั้ง</b> ข้อ 2 เปลี่ยนเป็น ✓<br><b>เลิกแชร์</b> (ก่อนงานรวมทาง Emulator และก่อนปิดเครื่อง): <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> › <b>ใครเชื่อมต่อได้</b> เลือก <b>เครื่องนี้เท่านั้น</b> › กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b> ป้ายกลับเป็น <b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b></div>
 
