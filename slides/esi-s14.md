@@ -1375,8 +1375,6 @@ net_icon.color(0xE5484D)
 
 <div class="ifnot"><b>บอร์ดมีปัญหา:</b> กด Run on Emulator แทน Program to Device</div>
 
-<div class="credit">ภาพจอบอร์ดมาจาก BENTO Emulator</div>
-
 ---
 
 ## กิจกรรม 4 ปิดช่องทางให้ปลอดภัย 4 ชั้น (ต่อ ขั้น 17)
