@@ -246,13 +246,13 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 <div class="coach"><b>ติดเกิน 5 นาที</b> (1) อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า (2) ถามเพื่อนข้าง ๆ (3) ยกมือเรียกโค้ช<br><b>ผ่าน</b> ดูจากสิ่งที่โค้ชเห็นบนจอ คำว่า "เข้าใจแล้ว" ไม่นับ ท้ายคาบโค้ชเขียน "ไปต่อ 1 ข้อ" ลงแฟ้มหลักฐานของเรา ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
-<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p05b-ack-line.webp" alt="จอ reTerminal หลังแตะรับทราบ บรรทัดล่างขึ้น ส่งรับทราบ #1 ไปที่ eva-00 เลข 2" style="max-height:230px"></div><div>
+<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p05b-ack-line.webp" alt="จอ reTerminal หลังแตะรับทราบ ปุ่มรับทราบ อักษร A บรรทัดล่าง ส่งรับทราบ #1 ไปที่ eva-00 อักษร B" style="max-height:230px"></div><div>
 
 <div class="dots">
 
-① `acknowledge()` → แตะปุ่ม **รับทราบ** บนจอ reTerminal แล้วคำรับทราบวิ่งกลับไปถึง Eva (ด่าน 2 และ 3)
+**A** `acknowledge()` → แตะปุ่ม **รับทราบ** บนจอ reTerminal แล้วคำรับทราบวิ่งกลับไปถึง Eva (ด่าน 2 และ 3)
 
-② `note.text("ส่งรับทราบ #%d ...")` → บรรทัดล่างของจอเปลี่ยนเป็น ส่งรับทราบ #1 ไปที่ eva-00 หลังแตะรับทราบ (ด่าน 2)
+**B** `note.text("ส่งรับทราบ #%d ...")` → บรรทัดล่างของจอเปลี่ยนเป็น ส่งรับทราบ #1 ไปที่ eva-00 หลังแตะรับทราบ (ด่าน 2)
 
 </div>
 
@@ -347,7 +347,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 <div class="shot"><img src="img/steps/s08/s08-st7-pickrt.webp" alt="ปุ่ม Welcome เลข 1 ช่องค้นหา เลข 2 การ์ด BENTO RPi เลข 3 ปุ่มปิด เลข 4" style="max-height:500px"></div>
 </div>
 <div>
-<div class="tip" style="font-size:.66em;margin:0 0 .3em"><b>ก่อนขั้น 1</b> ใน <b>Chrome</b> กด <b>Ctrl+T</b> (Mac ⌘T) เปิดแท็บใหม่ พิมพ์ <code>ide.bentoedge.com</code> แล้วกด Enter (แท็บเดิมของ Eva เปิดทิ้งไว้)</div>
+<div class="tip" style="font-size:.66em;margin:0 0 .3em"><b>ก่อนขั้น 1</b> ใน <b>Chrome</b> กด <b>Ctrl+T</b> (Mac ⌘T) เปิดแท็บใหม่ พิมพ์ <code>ide.bentoedge.com</code> แล้วกด Enter (แท็บเดิมของ Eva เปิดทิ้งไว้)<img src="img/steps/s08/s08-tx-newtab.webp" alt="แท็บใหม่ A ช่องที่อยู่พิมพ์ ide.bentoedge.com B" style="display:block;width:100%;margin-top:.3em"></div>
 <ol class="steps" style="counter-reset:st 0;font-size:.78em">
 <li><span>ใน <b>BENTO IDE</b> (แท็บใหม่) แถบบนสุด กด <b>Welcome</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search boards...</b> พิมพ์ <code>reTerminal</code></span></li>
@@ -585,17 +585,17 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 </div>
 
-<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p10-snapshot-keys.webp" alt="ค่าจาก snapshot ขึ้นบนจอ Eva (Emulator)" style="max-height:230px"></div><div>
+<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p10-snapshot-keys.webp" alt="ค่าจาก snapshot ขึ้นบนจอ Eva (Emulator) อักษร A ถึง D" style="max-height:230px"></div><div>
 
 <div class="dots">
 
-① `sensors.snapshot()` → อ่านค่าทุกเซนเซอร์ครั้งเดียว ได้ค่าชุดเดียวกันมาแสดงทุกช่องบนจอ
+**A** `sensors.snapshot()` → อ่านค่าทุกเซนเซอร์ครั้งเดียว ได้ค่าชุดเดียวกันมาแสดงทุกช่องบนจอ
 
-② `s["pot"]["percent"]` → ลูกบิดเป็นเปอร์เซ็นต์ ขึ้นช่อง pot บนจอ (ภาพ: pot 50 %)
+**B** `s["pot"]["percent"]` → ลูกบิดเป็นเปอร์เซ็นต์ ขึ้นช่อง pot บนจอ (ภาพ: pot 50 %)
 
-③ `["capsense"]["btn0"]` `["slider"]` → ช่อง CapSense แสดงปุ่มกับแถบเลื่อน
+**C** `["capsense"]["btn0"]` `["slider"]` → ช่อง CapSense แสดงปุ่มกับแถบเลื่อน
 
-④ `["bmi270"]["ax"]` → ช่อง IMU แสดงค่า ax ay az
+**D** `["bmi270"]["ax"]` → ช่อง IMU แสดงค่า ax ay az
 
 </div>
 
@@ -1066,15 +1066,15 @@ Embedded Systems Integration คาบ 8 จาก 15
 # eva_field_node.py (คาบ 7) จุดที่แก้
 def read_field():
     try:
-        s = sensors.snapshot()   # ① ค่าทุกตัวจากเวลาเดียวกัน
+        s = sensors.snapshot()   # A ค่าทุกตัวจากเวลาเดียวกัน
     except OSError:
         return None
     if "pot" not in s:
         return None
-    level = int(s["pot"]["percent"])  # ② เปลี่ยนเป็นค่าของฉัน
+    level = int(s["pot"]["percent"])  # B เปลี่ยนเป็นค่าของฉัน
     ...
 payload = json.dumps({"dev": DEVICE, "n": L["n"] + 1,
-                      "level": level, "call": call})  # ③
+                      "level": level, "call": call})  # C
 ```
 
 </div>
@@ -1097,15 +1097,15 @@ def poll_ai(now):
 </div>
 
 
-<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p20-snapshot-level-send.webp" alt="จอ Eva ช่องระดับและบรรทัดส่งแล้ว" style="max-height:230px"></div><div>
+<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p20-snapshot-level-send.webp" alt="จอ Eva สองช่องจาก snapshot อักษร A เลขระดับ อักษร B บรรทัดส่งแล้ว อักษร C" style="max-height:230px"></div><div>
 
 <div class="dots">
 
-① `sensors.snapshot()` → อ่านเซนเซอร์ครั้งเดียวต่อรอบ ได้ค่าเวลาเดียวกัน ขึ้นสองช่องบนจอ Eva (ระดับ และ ปุ่มเรียก)
+**A** `sensors.snapshot()` → อ่านเซนเซอร์ครั้งเดียวต่อรอบ ได้ค่าเวลาเดียวกัน ขึ้นสองช่องบนจอ Eva (ระดับ และ ปุ่มเรียก)
 
-② `int(s["pot"]["percent"])` → ลูกบิด POTEN เป็นเลขเปอร์เซ็นต์ ปัดทศนิยม คือเลขใหญ่ในช่อง ระดับ
+**B** `int(s["pot"]["percent"])` → ลูกบิด POTEN เป็นเลขเปอร์เซ็นต์ ปัดทศนิยม คือเลขใหญ่ในช่อง ระดับ
 
-③ `json.dumps({... "level": level ...})` → ข้อความที่ส่งออก เพิ่มทีละค่า ไม่ลบของเดิม ทุกครั้งที่ส่ง บรรทัด ส่งแล้ว n ครั้ง เพิ่มขึ้น
+**C** `json.dumps({... "level": level ...})` → ข้อความที่ส่งออก เพิ่มทีละค่า ไม่ลบของเดิม ทุกครั้งที่ส่ง บรรทัด ส่งแล้ว n ครั้ง เพิ่มขึ้น
 
 </div>
 
@@ -1266,11 +1266,11 @@ def poll_ai(now):
 
 ```python
 # reterminal_panel.py (คาบ 7)
-LOW, HIGH = 20, 80     # ① เกณฑ์ของหน้างานฉัน
-STALE_MS = 6000        # ② เตือนคนล้มต้องสั้นกว่างานดูระดับน้ำ
+LOW, HIGH = 20, 80     # A เกณฑ์ของหน้างานฉัน
+STALE_MS = 6000        # B เตือนคนล้มต้องสั้นกว่างานดูระดับน้ำ
 
 def judge(level, fresh):
-    if not fresh:                      # ③ เข้มที่สุดก่อน
+    if not fresh:                      # C เข้มที่สุดก่อน
         return "ข้อมูลขาด ไปดูที่หน้างาน", WARN
     if level < LOW:
         ...
@@ -1294,14 +1294,14 @@ words, colour = judge(V["level"], fresh)
 </div>
 
 <div style="display:grid;grid-template-columns:60% minmax(0,1fr);gap:14px;align-items:start">
-<div class="shot fit"><img src="img/steps/s08/s08-p24-normal-and-stale.webp" alt="จอ reTerminal ขึ้นปกติ (ซ้าย) และข้อมูลขาด (ขวา)" style="max-height:200px"></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p24-normal-and-stale.webp" alt="จอ reTerminal ขึ้นปกติ อักษร A (ซ้าย) ค่าล่าสุด อักษร B และข้อมูลขาด อักษร C (ขวา)" style="max-height:200px"></div>
 <div class="dots" style="font-size:.6em;margin:0">
 
-① `LOW, HIGH = 20, 80` → ระดับอยู่ระหว่างสองค่านี้ จอขึ้น ปกติ (ภาพซ้าย)
+**A** `LOW, HIGH = 20, 80` → ระดับอยู่ระหว่างสองค่านี้ จอขึ้น ปกติ (ภาพซ้าย)
 
-② `STALE_MS = 6000` → ค่าเก่ากว่านี้ถือว่าขาด (ภาพขวา: ค่าล่าสุดเมื่อ 13 วินาทีก่อน)
+**B** `STALE_MS = 6000` → ค่าเก่ากว่านี้ถือว่าขาด (ภาพขวา: ค่าล่าสุดเมื่อ 13 วินาทีก่อน)
 
-③ `if not fresh:` → ตรวจข้อมูลขาดก่อนอย่างอื่น จอจึงขึ้น ข้อมูลขาด ไปดูที่หน้างาน
+**C** `if not fresh:` → ตรวจข้อมูลขาดก่อนอย่างอื่น จอจึงขึ้น ข้อมูลขาด ไปดูที่หน้างาน
 
 </div>
 </div>
@@ -1506,7 +1506,29 @@ words, colour = judge(V["level"], fresh)
 <li><span>ใน <b>BENTO IDE</b> คลิกบรรทัดว่างเหนือ <code># &gt;&gt;&gt; HMI Studio: screen start</code> กด <b>Ctrl+V</b> (Mac ⌘V) วาง <b>ก้อน B</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> บรรทัด 1 คือ <code>import time, json, ui</code> และบรรทัดเหนือ <code># &gt;&gt;&gt; HMI Studio: screen start</code> คือท้าย <code>draw()</code></div>
-<div class="tip" style="font-size:.62em"><b>คัดลอกก้อนจากสำเนาของขั้น 1</b> (TextEdit หรือ Notepad) คลิกหน้าบรรทัดแรก เลื่อนลงถึงบรรทัดสุดท้าย กด Shift ค้างแล้วคลิกท้ายบรรทัดนั้น กด <b>Ctrl+C</b> (Mac ⌘C)<br><b>ก้อน A</b> (ก่อนขั้น 3) ราวบรรทัด 16–138: <code>import time, json, ui</code> ถึง <code>BROKER = ""</code> (บรรทัดก่อน <code>ui.screen()</code>)<br><b>ก้อน B</b> (ก่อนขั้น 4) ราวบรรทัด 158–265: <code>V = {"level": 50</code> ถึงท้าย <code>draw()</code> คือ <code>tag.color(ALARM)</code> (บรรทัดก่อน <code>link()</code> ที่ชิดซ้าย)<br>ยึดข้อความต้น–ท้าย ไม่ยึดเลขบรรทัด เพราะไฟล์ที่แก้ในกิจกรรม 3 เลขบรรทัดเลื่อนได้</div></div>
+<div class="tip" style="font-size:.62em"><b>คัดลอกก้อนจากสำเนาของขั้น 1</b> (TextEdit หรือ Notepad) (ภาพอยู่หน้าถัดไป) คลิกหน้าบรรทัดแรก เลื่อนลงถึงบรรทัดสุดท้าย กด Shift ค้างแล้วคลิกท้ายบรรทัดนั้น กด <b>Ctrl+C</b> (Mac ⌘C)<br><b>ก้อน A</b> (ก่อนขั้น 3) ราวบรรทัด 16–138: <code>import time, json, ui</code> ถึง <code>BROKER = ""</code> (บรรทัดก่อน <code>ui.screen()</code>)<br><b>ก้อน B</b> (ก่อนขั้น 4) ราวบรรทัด 158–265: <code>V = {"level": 50</code> ถึงท้าย <code>draw()</code> คือ <code>tag.color(ALARM)</code> (บรรทัดก่อน <code>link()</code> ที่ชิดซ้าย)<br>ยึดข้อความต้น–ท้าย ไม่ยึดเลขบรรทัด เพราะไฟล์ที่แก้ในกิจกรรม 3 เลขบรรทัดเลื่อนได้</div></div>
+</div>
+
+
+---
+
+## กิจกรรม 4 ขั้น 3 (ดูประกอบ): เลือกก้อน A และก้อน B ในสำเนา
+
+<div class="play" style="grid-template-columns:1fr 1fr">
+<div>
+<div class="shot"><img src="img/steps/s08/s08-tx-blockA.webp" alt="ก้อน A บรรทัดแรก เลข 1 บรรทัดสุดท้าย เลข 2" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 0;font-size:.68em">
+<li><span>ที่โน้ตบุ๊ก <b>ก้อน A:</b> ใน <b>TextEdit</b> หรือ <b>Notepad</b> (สำเนาของขั้น 1) คลิกหน้า <code>import time, json, ui</code></span></li>
+<li><span>ที่โน้ตบุ๊ก ใน <b>TextEdit</b> หรือ <b>Notepad</b> เลื่อนลง <b>Shift</b>+คลิกท้ายบรรทัด <code>BROKER = ""</code> แล้วกด <b>Ctrl+C</b> (Mac ⌘C)</span></li>
+</ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps/s08/s08-tx-blockB.webp" alt="ก้อน B บรรทัดแรก เลข 1 บรรทัดสุดท้าย เลข 2" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 0;font-size:.68em">
+<li><span>ที่โน้ตบุ๊ก <b>ก้อน B</b> (หลังวางก้อน A แล้ว): ใน <b>TextEdit</b> หรือ <b>Notepad</b> คลิกหน้า <code>V = {"level": 50</code></span></li>
+<li><span>ที่โน้ตบุ๊ก ใน <b>TextEdit</b> หรือ <b>Notepad</b> เลื่อนลง <b>Shift</b>+คลิกท้ายบรรทัด <code>tag.color(ALARM)</code> แล้วกด <b>Ctrl+C</b> (Mac ⌘C)</span></li>
+</ol>
+</div>
 </div>
 
 ---
@@ -1704,15 +1726,15 @@ def on_tap(e):
 
 <div class="dots">
 
-① `read_field()` → ค่าที่ Eva อ่านขึ้นช่อง ระดับ บนจอ Eva และส่งออกไป (เกณฑ์ 1)
+**A** `read_field()` → ค่าที่ Eva อ่านขึ้นช่อง ระดับ บนจอ Eva และส่งออกไป (เกณฑ์ 1)
 
-② `judge()` → ตัดสินป้ายและคำเตือนบนจอ reTerminal (เกณฑ์ 1 และ 2)
+**B** `judge()` → ตัดสินป้ายและคำเตือนบนจอ reTerminal (เกณฑ์ 1 และ 2)
 
-③ `acknowledge()` → ปุ่ม รับทราบ ส่งคำตอบกลับถึง Eva (เกณฑ์ 1)
+**C** `acknowledge()` → ปุ่ม รับทราบ ส่งคำตอบกลับถึง Eva (เกณฑ์ 1)
 
 </div>
 
-<div class="shot fit"><img src="img/steps/s08/s08-p33-three-points.webp" alt="จอ Eva (ซ้าย) และจอ reTerminal (ขวา)" style="max-height:120px"></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p33-three-points.webp" alt="จอ Eva (ซ้าย) ช่องระดับ อักษร A และจอ reTerminal (ขวา) คำตัดสิน อักษร B ปุ่มรับทราบ อักษร C" style="max-height:120px"></div>
 
 ---
 
@@ -1934,13 +1956,13 @@ def on_tap(e):
 
 </div>
 
-<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p39a-stale-rule.webp" alt="จอ reTerminal ป้ายขาด ค่าล่าสุดเมื่อ 10 วินาทีก่อน" style="max-height:230px"></div><div>
+<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p39a-stale-rule.webp" alt="จอ reTerminal ป้ายขาด ค่าล่าสุดเมื่อ 13 วินาทีก่อน อักษร A ข้อมูลขาด ไปดูที่หน้างาน อักษร B" style="max-height:230px"></div><div>
 
 <div class="dots">
 
-① `STALE_MS` → เวลาที่ถือว่าค่าเก่าเกินไป เกินแล้วป้ายเป็น ขาด (ภาพ: ค่าล่าสุดเมื่อ 10 วินาทีก่อน)
+**A** `STALE_MS` → เวลาที่ถือว่าค่าเก่าเกินไป เกินแล้วป้ายเป็น ขาด (ภาพ: ค่าล่าสุดเมื่อ 13 วินาทีก่อน)
 
-② `judge()` → ตัดสินที่เดียว เช็กข้อมูลขาดก่อน จอจึงขึ้น ข้อมูลขาด ไปดูที่หน้างาน
+**B** `judge()` → ตัดสินที่เดียว เช็กข้อมูลขาดก่อน จอจึงขึ้น ข้อมูลขาด ไปดูที่หน้างาน
 
 </div>
 
