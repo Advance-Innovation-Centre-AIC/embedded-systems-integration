@@ -646,7 +646,7 @@
 
 #### สนามของฉัน (1/2): แก้คำใน HMI Studio
 
-เปิดแถว `-basic` ของกลุ่มเราใน Studio แบบ "กิจกรรม 3 ขั้น 1" ก่อน
+เปิดแถว `-basic` ของกลุ่มเราใน Studio แบบ "กิจกรรม 3 ขั้น 1" ก่อน หลังขั้น 3 กด **แทนที่ด้วย …** และ **×** ตามภาพ "กิจกรรม 3 ขั้น 3 (1/2)"
 
 <img src="../../slides/img/steps/s06/s06-st-my1.webp" alt="BENTO HMI Studio เลข 1 ป้ายหัวจอ เลข 2 ช่องข้อความ เลข 3 ปุ่ม Emulator ; แท็บ Python เลข 4 บรรทัด edits start เลข 5 _BENTO_EDITS ; เลข 6 ฟังก์ชันของภารกิจอยู่นอกช่วงของ Studio" width="640">
 
@@ -655,7 +655,7 @@
 1. ใน **BENTO IDE** บนจอกลางของ Studio คลิกป้ายหัวจอ
 2. ใน **BENTO IDE** ช่อง **ข้อความ** พิมพ์คำของหน้างานเรา
 3. ใน **BENTO IDE** แถบบนของ Studio กด **Emulator**
-4. ใน **BENTO IDE** ปิด Studio หาบรรทัด `# >>> HMI Studio: edits start`
+4. ใน **BENTO IDE** แท็บ **Python** หาบรรทัด `# >>> HMI Studio: edits start`
 5. ใน **BENTO IDE** ดู `_BENTO_EDITS` ว่ามีคำที่แก้
 6. ใน **BENTO IDE** แผง **OUTLINE** คลิก `on_<id ของภารกิจ>()`
 
