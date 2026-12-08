@@ -1145,7 +1145,7 @@ B `seg_cnt.text(str(presses))` → เลข กดไปแล้ว (ครั
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s03/act2b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+<div class="credit">ภาพจาก BENTO IDE</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
