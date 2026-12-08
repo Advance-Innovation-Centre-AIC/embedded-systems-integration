@@ -1058,7 +1058,7 @@ A `CLIENT_ID = USERNAME + "-board"` → ขั้น 4 ต่อกลับด�
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r5-st-s10-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-s10-08.webp" alt="เลข 8 เลข 9 บรรทัด USERNAME และ PASSWORD"><figcaption>เลข 8 เลข 9: บรรทัด USERNAME และ PASSWORD</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-s10-10.webp" alt="เลข 10 ปุ่ม Program to Device"><figcaption>เลข 10: ปุ่ม Program to Device</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-s10-10.webp" alt="เลข 10 ปุ่ม Program to Device"><figcaption>เลข 10: ปุ่ม Program to Device</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-p-s10-11.webp" alt="เลข 11 ปุ่ม Replace"><figcaption>เลข 11: ปุ่ม Replace</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-p-s10-12.webp" alt="เลข 12 ปุ่ม OK"><figcaption>เลข 12: ปุ่ม OK</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r7-st-s10-13.webp" alt="เลข 13 เลข 14 ห้าบรรทัดและกล่องล่าง"><figcaption>เลข 13 เลข 14: ห้าบรรทัดและกล่องล่าง</figcaption></figure>
@@ -1504,7 +1504,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r5-st-send-01.webp" alt="เลข 1 หัวข้อ วิธีต่อบอร์ดใหม่"><figcaption>เลข 1: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-send-01.webp" alt="เลข 1 หัวข้อ วิธีต่อบอร์ดใหม่"><figcaption>เลข 1: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-send-02.webp" alt="เลข 2 ไอคอนคัดลอก ระบบบ้านพักผู้สูงอายุ (elder/) IP ปิดทึบ"><figcaption>เลข 2: ไอคอนคัดลอก ระบบบ้านพักผู้สูงอายุ (elder/) IP ปิดทึบ</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-send-03.webp" alt="เลข 3 บรรทัด 1–6 ที่เลือก ไฟล์ s11_eva_field_node.py"><figcaption>เลข 3: บรรทัด 1–6 ที่เลือก ไฟล์ s11_eva_field_node.py</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-send-04.webp" alt="เลข 4 5 บรรทัดที่วางแล้ว PREFIX elder/ IP ปิดทึบ"><figcaption>เลข 4: 5 บรรทัดที่วางแล้ว PREFIX elder/ IP ปิดทึบ</figcaption></figure>
