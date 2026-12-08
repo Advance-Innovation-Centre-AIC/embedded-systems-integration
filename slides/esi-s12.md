@@ -1062,7 +1062,7 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 <ol class="steps" style="counter-reset:st 14">
 <li><span><span class="t"><b class="app">BENTO IDE</b> แถบบนตรงกลาง กด <b>Python</b></span><img src="img/steps/s12/click/a2b-15.webp" alt="เลข 15 แท็บ Python แถบบน"></span></li>
 <li><span><span class="t"><b class="app">Chrome</b> เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank"><code>s11_eva_field_node.py</code></a> กดไอคอนคัดลอกข้าง <b>Raw</b></span><img src="img/steps/s12/click/a2b-16.webp" alt="เลข 16 ไอคอนคัดลอกไฟล์บน GitHub"></span></li>
-<li><span><span class="t"><b class="app">BENTO IDE</b> คลิกในกล่องโค้ด กด <b>Ctrl+A</b></span><img src="img/steps/s12/click/a2b-17.webp" alt="เลข 17 โค้ดในกล่องถูกเลือกทั้งหมด"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> คลิกในกล่องโค้ด กด <b>Ctrl+A</b> (Mac: ⌘+A)</span><img src="img/steps/s12/click/a2b-17.webp" alt="เลข 17 โค้ดในกล่องถูกเลือกทั้งหมด"></span></li>
 </ol>
 </div>
 
@@ -1384,11 +1384,13 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 
 ## กิจกรรม 2 ต่อ โค้ชสาธิต 5 นาที: ค่าเก่าในตัวอย่างหน้างาน hmi-elder-care-scene-basic (ต่อ 7)
 
+<div class="lead2">การ์ดจะขึ้น <b>ผ่าน</b> เมื่อโปรแกรมนี้ต่อ Scene อยู่เท่านั้น (จอยังขึ้น SIM = ยังไม่ต่อ): ก่อนขั้น 14 โค้ชต่อโปรแกรมนี้เข้า Scene แบบกิจกรรม 2 ข. แล้วลงบอร์ดอีกครั้ง</div>
+
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 13">
 <li><span><span class="t"><b class="app">BENTO Scene</b> ระบบ <b>บ้านพักผู้สูงอายุ</b> แถบบนขวา กด <b>แผงช่าง</b></span><img src="img/steps/s12/click/coach-14.webp" alt="เลข 14 ปุ่ม แผงช่าง"></span></li>
 <li><span><span class="t"><b class="app">BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span><img src="img/steps/s12/click/coach-15.webp" alt="เลข 15 แท็บ ภารกิจ"></span></li>
-<li><span><span class="t"><b class="app">BENTO Scene</b> เลื่อนหา <b>ข้อมูลเรียกพยาบาลหายไป</b> กด <b>เริ่ม</b></span><img src="img/steps/s12/click/coach-16.webp" alt="เลข 16 ปุ่ม เริ่ม ของภารกิจ sec_takeover"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> เลื่อนหา <b>ข้อมูลเรียกพยาบาลหายไป</b> (เห็นปุ่ม <b>ใช้ ×10</b> กดก่อน) กด <b>เริ่ม</b></span><img src="img/steps/s12/click/coach-16.webp" alt="เลข 16 ปุ่ม เริ่ม ของภารกิจ sec_takeover"></span></li>
 </ol>
 </div>
 
@@ -1544,7 +1546,7 @@ C `id !== S.pending.id` → ack ที่ id ตรงเท่านั้น �
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 0">
 <li><span><span class="t"><b class="app">BENTO Scene</b> แผง <b>ต่อบอร์ด</b> จดช่อง <b>IP เครื่องนี้</b> (ขึ้น 127.0.0.1: ดู IP ในตั้งค่าเครือข่ายของเครื่อง)</span><img src="img/steps/s12/click/phone-01.webp" alt="เลข 1 ช่อง IP เครื่องนี้"></span></li>
-<li><span><span class="t">บน <b>มือถือ</b> (Wi-Fi วงเดียวกัน) เปิด Chrome พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code></span><img src="img/steps/s12/click/phone-02.webp" alt="เลข 2 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊กตามด้วย 8000"></span></li>
+<li><span><span class="t">บน <b>มือถือ</b> (Wi-Fi วงเดียวกัน) เปิด Chrome พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code> แล้วในกล่องของแอป พิมพ์รหัสผ่าน กด <b>ต่อ</b> (ถามบันทึกรหัส ให้ปฏิเสธ)</span><img src="img/steps/s12/click/phone-02.webp" alt="เลข 2 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊กตามด้วย 8000"></span></li>
 <li><span><span class="t">ทำค่าอันตราย (MQTT Explorer ตามทาง B ขั้น 8–22 หรือหมุนลูกบิดบอร์ดที่ต่อโบรกเกอร์แล้ว) แล้วดูแถบแดงบน <b>มือถือ</b></span><img src="img/steps/s12/click/phone-03.webp" alt="เลข 3 แถบแดงอันตรายบนจอขนาดมือถือ"></span></li>
 </ol>
 </div>

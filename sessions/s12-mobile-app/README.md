@@ -333,7 +333,7 @@
 
 <img src="../../slides/img/steps/s12/click/a2b-16.webp" alt="เลข 16 ไอคอนคัดลอกไฟล์บน GitHub" width="480">
 
-**ขั้น 17** · <b>BENTO IDE</b> · คลิกในกล่องโค้ด กด <b>Ctrl+A</b>
+**ขั้น 17** · <b>BENTO IDE</b> · คลิกในกล่องโค้ด กด <b>Ctrl+A</b> (Mac: ⌘+A)
 
 <img src="../../slides/img/steps/s12/click/a2b-17.webp" alt="เลข 17 โค้ดในกล่องถูกเลือกทั้งหมด" width="480">
 
@@ -600,6 +600,8 @@
 
 ③ <code>on_sec_takeover()</code> (บรรทัด 624–626) → ถ้า <code>feed_lost()</code> เติม call_feed_lost ลงรายการเตือน
 
+> การ์ดจะขึ้น <b>ผ่าน</b> เมื่อโปรแกรมนี้ต่อ Scene อยู่เท่านั้น (จอยังขึ้น SIM = ยังไม่ต่อ): ก่อนขั้น 14 โค้ชต่อโปรแกรมนี้เข้า Scene แบบกิจกรรม 2 ข. แล้วลงบอร์ดอีกครั้ง
+
 **ขั้น 14** · <b>BENTO Scene</b> · ระบบ <b>บ้านพักผู้สูงอายุ</b> แถบบนขวา กด <b>แผงช่าง</b>
 
 <img src="../../slides/img/steps/s12/click/coach-14.webp" alt="เลข 14 ปุ่ม แผงช่าง" width="480">
@@ -608,7 +610,7 @@
 
 <img src="../../slides/img/steps/s12/click/coach-15.webp" alt="เลข 15 แท็บ ภารกิจ" width="480">
 
-**ขั้น 16** · <b>BENTO Scene</b> · เลื่อนหา <b>ข้อมูลเรียกพยาบาลหายไป</b> กด <b>เริ่ม</b>
+**ขั้น 16** · <b>BENTO Scene</b> · เลื่อนหา <b>ข้อมูลเรียกพยาบาลหายไป</b> (เห็นปุ่ม <b>ใช้ ×10</b> กดก่อน) กด <b>เริ่ม</b>
 
 <img src="../../slides/img/steps/s12/click/coach-16.webp" alt="เลข 16 ปุ่ม เริ่ม ของภารกิจ sec_takeover" width="480">
 
@@ -751,7 +753,7 @@
 
 <img src="../../slides/img/steps/s12/click/phone-01.webp" alt="เลข 1 ช่อง IP เครื่องนี้" width="480">
 
-**ขั้น 2** · บน <b>มือถือ</b> (Wi-Fi วงเดียวกัน) เปิด Chrome พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code>
+**ขั้น 2** · บน <b>มือถือ</b> (Wi-Fi วงเดียวกัน) เปิด Chrome พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code> แล้วในกล่องของแอป พิมพ์รหัสผ่าน กด <b>ต่อ</b> (ถามบันทึกรหัส ให้ปฏิเสธ)
 
 <img src="../../slides/img/steps/s12/click/phone-02.webp" alt="เลข 2 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊กตามด้วย 8000" width="480">
 
