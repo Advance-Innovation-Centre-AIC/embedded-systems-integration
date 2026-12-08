@@ -599,7 +599,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 </div>
 
 
-<div class="shot fit"><img src="img/steps/s08/s08-p16-real-values.webp" alt="ตัวอย่าง aiot-s10-08 บนจอ Emulator ตัวเลข 30.0 มาจากลูกบิดที่เล่นบทอุณหภูมิ" style="max-height:300px"><div class="cap">ตัวอย่าง <code>aiot-s10-08</code> บน Emulator: เลข 30.0 มาจากลูกบิด POTEN ที่เล่นบทอุณหภูมิ เพราะ Eva ไม่มีเซนเซอร์อุณหภูมิที่ Python อ่านได้ ลูกบิดคือค่าแทน และบอกบนจอว่าเป็นค่าแทน</div></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p16-real-values.webp" alt="ตัวอย่าง aiot-s10-08 บนจอ Emulator ตัวเลข 30.0 มาจากลูกบิดที่เล่นบทอุณหภูมิ" style="max-height:235px"><div class="cap">เลข 30.0 มาจากลูกบิด POTEN ที่เล่นบทอุณหภูมิ (Eva ไม่มีเซนเซอร์อุณหภูมิที่ Python อ่านได้)</div></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> คิดไม่ออกเกิน 4 ช่อง เปลี่ยนคนหน้างาน (เวรกลางคืน เจ้าของ ช่างซ่อม) แล้วถามว่า "เขาอยากรู้อะไรเป็นอย่างแรก" ไอเดียต้องใช้เซนเซอร์ที่ Eva ไม่มี ใช้ลูกบิดแทน แล้วบอกบนจอว่าเป็นค่าแทน</div>
 
