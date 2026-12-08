@@ -531,6 +531,28 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 ---
 
+## ติดตั้ง BENTO Scene บน macOS (ทำครั้งเดียว)
+
+<div class="tip" style="font-size:.7em">ติดตั้งแล้ว ข้ามหน้านี้ · เปิด Terminal ที่โฟลเดอร์ที่มีไฟล์ติดตั้งและ <code>SHA256SUMS</code> · Windows: ดูใบงาน กิจกรรม 1</div>
+<div class="shot"><img src="img/steps/s09/s09-r-i1.webp" alt="หน้าต่าง Terminal บน macOS คำสั่ง shasum เลข 1 คำสั่ง grep เลข 2 ลายนิ้วมือสองบรรทัดตรงกันในกรอบ เลข 3" style="width:1040px"></div>
+<div class="play" style="grid-template-columns:1fr 1.15fr">
+<div>
+<div class="shot"><img src="img/steps/s09/s09-r-i2.webp" alt="หน้าต่าง BENTO Scene จากไฟล์ dmg บน macOS ลูกศรจาก BENTO Scene ไป Applications เลข 4" style="max-height:190px"></div>
+<div class="credit">ภาพจาก macOS (ไฟล์ติดตั้งรุ่น 0.7.4) เลขในภาพตรงกับขั้น กล่องทึบปิดชื่อเครื่อง</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 0">
+<li><span>เทอร์มินัล: พิมพ์ <code>shasum -a 256 BENTO-Scene_*_macos-aarch64.dmg</code> แล้ว Enter</span></li>
+<li><span>เทอร์มินัล: พิมพ์ <code>grep dmg SHA256SUMS</code> แล้ว Enter</span></li>
+<li><span>เทอร์มินัล: เทียบ 2 บรรทัด ต้องตรงกันทุกหลัก ไม่ตรง อย่าเปิดไฟล์</span></li>
+<li><span>Finder: ในหน้าต่างของไฟล์ <code>.dmg</code> ลาก <b>BENTO Scene</b> ไปวางบน <b>Applications</b></span></li>
+</ol>
+</div>
+</div>
+<div class="ifnot"><b>macOS ไม่ยอมเปิด:</b> System Settings › Privacy &amp; Security › Open Anyway</div>
+
+---
+
 ## กิจกรรม 1 เปิดหน้างานของสายฉัน
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
@@ -540,7 +562,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 0">
-<li><span>เปิดแอป <b>BENTO Scene</b> (ยังไม่ได้ติดตั้ง: ตรวจลายนิ้วมือไฟล์ตามใบงานข้อ 4 ก่อน)</span></li>
+<li><span>เปิดแอป <b>BENTO Scene</b> (ยังไม่ได้ติดตั้ง: ทำหน้า "ติดตั้ง BENTO Scene" ก่อน)</span></li>
 <li><span>Scene: กด <b>เปลี่ยนระบบ</b> รายการระบบขึ้น</span></li>
 <li><span>Scene: พิมพ์ชื่อระบบของสายในช่อง <b>ค้นหาระบบ</b> (ดูหน้า "สายของฉัน")</span></li>
 </ol>
