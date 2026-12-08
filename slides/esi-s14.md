@@ -712,16 +712,36 @@ net_icon.color(0xE5484D)
 
 <div class="play" style="grid-template-columns:1fr 1.15fr">
 <div class="duo" style="gap:10px">
-<figure><img src="img/course/s14-security.webp" alt="หน้าความปลอดภัยของ Scene กลุ่มโหมด TLS ของโบรกเกอร์ ปิด TLS ฝั่งโบรกเกอร์ mTLS และปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่" style="max-height:150px"><figcaption><b>ขั้น 1</b> โหมด TLS ของโบรกเกอร์ (กรอบ 2 สีน้ำเงิน)</figcaption></figure>
-<figure><img src="img/steps/s14/s14-crop-tls-board-mark.webp" alt="ป้าย TLS ข้างชื่อบอร์ดในแผงต่อบอร์ด มีเลข ① (ที่อยู่ปิดด้วยกล่องทึบ)" style="max-height:150px"><figcaption><b>ขั้น 2</b> ป้าย TLS ข้างชื่อบอร์ด ①</figcaption></figure>
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอที่สั่งได้เรื่องเดียวคือรับทราบเตือน" style="max-height:150px"><figcaption><b>ขั้น 3</b> จอที่อ่านเป็นหลัก สั่งได้เรื่องเดียว</figcaption></figure>
-<figure><img src="img/steps/s14/s14-crop-check-sec.webp" alt="รายงานตรวจ BENTO App ข้อ 7 PASS และข้อ 8 FAIL มีเลข ② ที่ข้อ 8" style="max-height:150px"><figcaption><b>ขั้น 4</b> รายงานตรวจ ②</figcaption></figure>
+<figure><img src="img/course/s14-security.webp" alt="หน้าความปลอดภัยของ Scene กลุ่มโหมด TLS ของโบรกเกอร์ ปิด TLS ฝั่งโบรกเกอร์ mTLS และปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่" style="max-height:170px"><figcaption><b>ขั้น 1</b> โหมด TLS ของโบรกเกอร์ (กรอบ 2 สีน้ำเงิน)</figcaption></figure>
+<figure><img src="img/steps/s14/s14-crop-tls-board-mark.webp" alt="ป้าย TLS ข้างชื่อบอร์ดในแผงต่อบอร์ด มีเลข ① (ที่อยู่ปิดด้วยกล่องทึบ)" style="max-height:130px"><figcaption><b>ขั้น 2</b> ป้าย TLS ข้างชื่อบอร์ด ①</figcaption></figure>
 </div>
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ถ้าเข้ารหัสช่องแล้ว คนที่ได้กุญแจของจอ reTerminal ไปจะสั่งอะไรได้บ้าง</div>
 <ol class="steps">
 <li><span>Scene: <b>ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย</b> ที่ <b>โหมด TLS ของโบรกเกอร์</b> เลือก <b>TLS ฝั่งโบรกเกอร์</b> กด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b> (ทำก่อนจับคู่)</span></li>
 <li><span>รันตัวอย่างตามหน้าถัดไปบน Eva Kit ทาง A ดูป้าย <b>TLS</b> ข้างชื่อบอร์ดใน Scene (บอร์ดมีปัญหา: <b>Run on Emulator</b> แล้วอ่าน <code>aiot-s11-07-real-reading-over-tls</code> บรรทัด 99–107)</span></li>
+</ol>
+
+<div class="dots">
+
+① `lbl_tls.text("ช่องเข้ารหัสพร้อม - " + tesaiot.device_id())` → จอ Eva ขึ้นข้อความนี้ ดูคู่ป้าย TLS ข้างชื่อบอร์ดใน Scene (ภาพ ①)
+
+</div>
+<div class="credit">ภาพจาก BENTO Scene หน้าความปลอดภัย และแผงต่อบอร์ด (บอร์ดตัวอย่าง tls-watch เป็นตัวแทน)</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 ปิดช่องทางให้ปลอดภัย 4 ชั้น (ต่อ ขั้น 3–4)
+
+<div class="play" style="grid-template-columns:1fr 1.15fr">
+<div class="duo" style="gap:10px">
+<figure><img src="img/steps/s14/s14-crop-ack-button.webp" alt="จอที่อ่านเป็นหลัก มีปุ่มเดียวที่สั่งได้คือ รับทราบเตือน" style="max-height:130px"><figcaption><b>ขั้น 3</b> จอที่อ่านเป็นหลัก สั่งได้เรื่องเดียว</figcaption></figure>
+<figure><img src="img/steps/s14/s14-crop-check-sec.webp" alt="รายงานตรวจ BENTO App ข้อ 7 PASS และข้อ 8 FAIL มีเลข ① ที่ข้อ 8" style="max-height:150px"><figcaption><b>ขั้น 4</b> รายงานตรวจ ข้อ 8 ①</figcaption></figure>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 2">
 <li><span>กรอกตาราง "ใครอ่าน ใครสั่ง" 4 แถวในหน้าที่ตามมา</span></li>
 <li><span>ตรวจ 13 ข้อในหน้า "④ ตรวจ 13 ข้อ เฉพาะข้อที่เปลี่ยน" (ชั้น ③ แผงความปลอดภัย ทำแล้วในหน้า "รับทราบ ไม่เท่ากับ แก้")</span></li>
 </ol>
@@ -729,14 +749,12 @@ net_icon.color(0xE5484D)
 
 <div class="dots">
 
-① `lbl_tls.text("ช่องเข้ารหัสพร้อม - " + tesaiot.device_id())` → จอ Eva ขึ้นข้อความนี้ ดูคู่ป้าย TLS (ภาพ ①)
-② `# SECURITY:` → ข้อ 8 หาบรรทัดนี้ (ภาพ ②)
-
+① `# SECURITY:` → ข้อ 8 ในรายงานตรวจมองหาบรรทัดนี้ ไม่มี = FAIL (ภาพ ①)
 
 </div>
+<div class="credit">ภาพจาก BENTO Emulator จอ hmi-elder-care-scene-basic (ตัวแทนจอที่อ่านเป็นหลัก) และรายงานตรวจของ BENTO Scene</div>
 </div>
 </div>
-<!-- dense-ok: หน้ากิจกรรม 4 ขั้นมีภาพ 4 ใบกับกล่อง dots เกินเพดานราว 50 ตัวอักษร ตัดเนื้อสอนไม่ได้ -->
 
 ---
 
