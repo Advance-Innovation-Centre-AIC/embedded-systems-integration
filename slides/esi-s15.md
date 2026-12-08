@@ -125,6 +125,7 @@ section .files .hw ~ .f a { color:#6d4c41; }
 .duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
 .duo figure, .trio figure { margin:0; } .duo img, .trio img { border-radius:8px; border:1px solid #cfd8dc; filter:none; width:100%; max-height:300px; object-fit:contain; background:#0d1117; }
 figcaption { font-size:.52em; color:#546e7a; line-height:1.3; margin-top:.25em; }
+section.sec figcaption, section.sec .credit { color:#e3f2fd; }
 .anim-in > * { opacity:1; }
 .bespoke-marp-active .anim-in > * { animation:esi-rise .55s cubic-bezier(.2,.7,.2,1) both; }
 .bespoke-marp-active .anim-in > *:nth-child(2) { animation-delay:.35s } .bespoke-marp-active .anim-in > *:nth-child(3) { animation-delay:.7s }
@@ -186,7 +187,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
 |---|---|---|
 | <img src="img/course/s00-thumb.webp" alt="BENTO Scene เปิดชุดระบบ" style="filter:none"> | **กิจกรรม 1 ตั้งโต๊ะ 30 วินาที** ลง <code>hmi-logistics-scene-basic</code> บน Eva Kit ด้วย <b>Program to Device</b> แล้วเปิด Scene | ช่างเปิดเครื่องที่หน้างานให้พร้อมก่อนผู้จัดการมาดู |
-| <img src="img/steps/s02/s02-06-scene-3modes.webp" alt="ตัวช่วยตั้งค่าของ Scene การ์ดสามโหมด" style="filter:none"> | **กิจกรรม 2 เล่าปัญหาและทางแก้ 1 นาที** ชี้สายโซ่ I/O → บอร์ด → จอ → Scene แล้วบอกโหมดที่ใช้ | ผู้จัดการคลังต้องรู้ว่าระบบช่วยใคร ก่อนตัดสินใจใช้ |
+| <img src="img/steps/s15/s15-crop-modes.webp" alt="ตัวช่วยตั้งค่าของ Scene การ์ดสามโหมด" style="filter:none"> | **กิจกรรม 2 เล่าปัญหาและทางแก้ 1 นาที** ชี้สายโซ่ I/O → บอร์ด → จอ → Scene แล้วบอกโหมดที่ใช้ | ผู้จัดการคลังต้องรู้ว่าระบบช่วยใคร ก่อนตัดสินใจใช้ |
 | <img src="img/steps/s15/s15-cold-pass.webp" alt="การ์ดภารกิจของ Scene ขึ้น ผ่าน ภารกิจคนติดในห้องแช่แข็ง" style="filter:none"> | **กิจกรรม 3 สาธิตสดครบเส้นทาง** ซ้อมกับภารกิจ <code>man_trap</code> ที่ Scene ตัดสินว่าผ่าน | คนติดในห้องแช่แข็ง ระบบต้องเตือนทุกครั้ง |
 
 ---
@@ -305,10 +306,10 @@ B `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ท
 
 <div class="vocab">
 <div class="tile"><img src="img/guide/fnd_bigpicture_th.svg" alt="ผังข้อมูล ใครส่งอะไรให้ใคร ระหว่าง Scene บอร์ด และแอป" style="background:#fff;object-fit:contain"><b class="t">สายโซ่</b>ทางที่ค่าเดินจาก I/O เข้าบอร์ด ขึ้นจอ HMI แล้วไปถึงหน้างานใน Scene สไลด์ของเราชื่อ "ผังข้อมูล 4 ชิ้น" วาดสายโซ่นี้</div>
-<div class="tile"><img src="img/steps/s02/s02-06-scene-3modes.webp" alt="ตัวช่วยตั้งค่า การ์ดสามโหมด" style="object-fit:contain;background:#1c232c"><b class="t">โหมดที่ใช้</b>การ์ด 1 ใน 3 ใบของตัวช่วยตั้งค่า บอกว่าบอร์ดกับ Scene พบกันทางไหน</div>
-<div class="tile"><img src="img/course/s14-sim-fallback.webp" alt="ป้าย SIM บนจอจำลองที่ยังวิ่ง" style="object-fit:contain;background:#1c232c"><b class="t">โหมด SIM</b>จอวิ่งด้วยค่าจำลองเมื่อไม่มี broker ใช้สาธิตตรรกะต่อตอน Wi-Fi ห้องล่ม</div>
+<div class="tile"><img src="img/steps/s15/s15-crop-modes.webp" alt="ตัวช่วยตั้งค่า การ์ดสามโหมด" style="object-fit:contain;background:#1c232c"><b class="t">โหมดที่ใช้</b>การ์ด 1 ใน 3 ใบของตัวช่วยตั้งค่า บอกว่าบอร์ดกับ Scene พบกันทางไหน</div>
+<div class="tile"><img src="img/steps/s15/s15-sim-fallback.webp" alt="ป้าย SIM บนจอจำลองที่ยังวิ่ง" style="object-fit:contain;background:#1c232c"><b class="t">โหมด SIM</b>จอวิ่งด้วยค่าจำลองเมื่อไม่มี broker ใช้สาธิตตรรกะต่อตอน Wi-Fi ห้องล่ม</div>
 <div class="tile"><img src="img/course/s15-man-trap-edit.webp" alt="การ์ดภารกิจขึ้นไม่ผ่านหลังแก้ชื่อคำเตือน" style="object-fit:contain;background:#1c232c"><b class="t">แก้สด</b>แก้โค้ด 1 จุดต่อหน้ากรรมการ รัน แล้วอ่านผลบนจอให้ฟัง</div>
-<div class="tile"><img src="img/course/myscene-result.webp" alt="ผลภารกิจผ่านพร้อมข้อที่ตรวจ" style="object-fit:contain;background:#1c232c"><b class="t">Portfolio</b>แฟ้มงานที่เปิดให้คนสัมภาษณ์งานดู: รีโป คลิป กรณีศึกษา และผลภารกิจ</div>
+<div class="tile"><img src="img/steps/s15/s15-myscene-result.webp" alt="ผลภารกิจผ่านพร้อมข้อที่ตรวจ" style="object-fit:contain;background:#1c232c"><b class="t">Portfolio</b>แฟ้มงานที่เปิดให้คนสัมภาษณ์งานดู: รีโป คลิป กรณีศึกษา และผลภารกิจ</div>
 </div>
 
 <div class="credit">ภาพจาก BENTO Scene, BENTO IDE, BENTO Emulator และแผนภาพของคอร์ส</div>
@@ -326,7 +327,7 @@ B `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ท
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
 <tr><td><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ MVP ห้องเย็น" style="height:46px;filter:none;border-radius:4px"><br><b>1 ช่อง 8 นาที</b></td><td>ชี้ช่อง 8 นาทีและ 5 ขั้น แล้วกดกริ่งให้ฟัง 1 ครั้ง</td><td>จับเวลาให้เพื่อนเล่าช่วง ① กับ ② ต้องจบใน 1:00</td><td>กริ่งที่ 4:00 ดังตอนเรายังสาธิตสดอยู่ ไม่ใช่ยังเล่าสไลด์</td></tr>
-<tr><td><img src="img/steps/s02/s02-06-scene-3modes.webp" alt="การ์ดสามโหมด" style="height:46px;filter:none;border-radius:4px"><br><b>2 สายโซ่ + โหมด</b></td><td>ชี้สายโซ่ 4 กล่องในหน้ากิจกรรม 2 และการ์ดโหมดในตัวช่วยตั้งค่า</td><td>เปิดสไลด์ของเราชื่อ "ผังข้อมูล 4 ชิ้น" เขียนชื่อโหมดที่ใช้ใต้สายโซ่</td><td>กรรมการรู้ว่าค่าวิ่งจากไหนไปไหน และต่อกันแบบไหน</td></tr>
+<tr><td><img src="img/steps/s15/s15-crop-modes.webp" alt="การ์ดสามโหมด" style="height:46px;filter:none;border-radius:4px"><br><b>2 สายโซ่ + โหมด</b></td><td>ชี้สายโซ่ 4 กล่องในหน้ากิจกรรม 2 และการ์ดโหมดในตัวช่วยตั้งค่า</td><td>เปิดสไลด์ของเราชื่อ "ผังข้อมูล 4 ชิ้น" เขียนชื่อโหมดที่ใช้ใต้สายโซ่</td><td>กรรมการรู้ว่าค่าวิ่งจากไหนไปไหน และต่อกันแบบไหน</td></tr>
 </tbody></table>
 </div>
 
@@ -345,13 +346,13 @@ B `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ท
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
 <tr><td><img src="img/ex/hmi-ev-scene-pro.webp" alt="จอ hmi-ev-scene-pro" style="height:46px;filter:none;border-radius:4px"><br><b>3 จอแย่ vs จอดี</b></td><td>วางภาพก่อนกับหลังคู่กัน ชี้ตัวเลขที่เปลี่ยน</td><td>เลือกภาพก่อนและหลังของ MVP ตัวเอง 1 คู่ พร้อมตัวเลข 1 ตัว</td><td>เรื่องในช่วง ④ ที่มีตัวเลข ไม่ใช่แค่ความรู้สึก</td></tr>
-<tr><td><img src="img/course/s14-sim-fallback.webp" alt="ป้าย SIM" style="height:46px;filter:none;border-radius:4px"><br><b>4 ของพัง</b></td><td>ใน <b>BENTO IDE</b> ไฟล์ reTerminal ตั้ง <code>BROKER = ""</code> กด <b>Program to Device</b> ให้ดูป้าย SIM</td><td>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ลง reTerminal ของตัวเอง 1 ครั้งตอนเน็ตยังดี</td><td>รู้ว่าป้าย SIM ขึ้นเมื่อไร แม้ Wi-Fi ห้องล่มตอนถึงคิว</td></tr>
+<tr><td><img src="img/steps/s15/s15-sim-fallback.webp" alt="ป้าย SIM" style="height:46px;filter:none;border-radius:4px"><br><b>4 ของพัง</b></td><td>ใน <b>BENTO IDE</b> ไฟล์ reTerminal ตั้ง <code>BROKER = ""</code> กด <b>Program to Device</b> ให้ดูป้าย SIM</td><td>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ลง reTerminal ของตัวเอง 1 ครั้งตอนเน็ตยังดี</td><td>รู้ว่าป้าย SIM ขึ้นเมื่อไร แม้ Wi-Fi ห้องล่มตอนถึงคิว</td></tr>
 </tbody></table>
 </div>
 
 <div class="budget"><span>สไลด์ไม่เกิน <b>3 หน้า</b></span><span>ไฟล์ล่าสุดเปิดใน <b>BENTO IDE</b> + <b>v_ok</b></span><span>คลิปสำรอง <b>ในเครื่อง</b></span><span>กรรมการติ๊กกิจกรรมที่ผ่าน <b>0–5</b></span></div>
 
-<div class="duo" style="gap:10px;margin-top:.3em"><figure><img src="img/steps/s15/s15-crop-pvg-pair.webp" alt="ภาพคู่ก่อนและหลัง สไลด์ข้อความล้วน กับจอ hmi-ev-scene-pro" style="max-height:120px"><figcaption>แถว 3 คู่ก่อนและหลัง (สไลด์ตัวอย่างที่ทีมผู้สอนทำ กับ <code>hmi-ev-scene-pro</code> ใน BENTO Emulator)</figcaption></figure><figure><img src="img/course/s14-sim-fallback.webp" alt="ไฟล์ reTerminal เลข 1 BROKER ว่าง เลข 2 ปุ่ม Run on Emulator เลข 3 ป้าย SIM" style="max-height:120px"><figcaption>แถว 4 ป้าย SIM บนจอจำลอง (ภาพจาก BENTO Emulator ไฟล์ตัวอย่างอื่น)</figcaption></figure></div>
+<div class="duo" style="gap:10px;margin-top:.3em"><figure><img src="img/steps/s15/s15-crop-pvg-pair.webp" alt="ภาพคู่ก่อนและหลัง สไลด์ข้อความล้วน กับจอ hmi-ev-scene-pro" style="max-height:120px"><figcaption>แถว 3 คู่ก่อนและหลัง (สไลด์ตัวอย่างที่ทีมผู้สอนทำ กับ <code>hmi-ev-scene-pro</code> ใน BENTO Emulator)</figcaption></figure><figure><img src="img/steps/s15/s15-sim-fallback.webp" alt="ไฟล์ reTerminal A BROKER ว่าง B ปุ่ม Run on Emulator C ป้าย SIM" style="max-height:120px"><figcaption>แถว 4 ป้าย SIM (C) ภาพจาก BENTO Emulator ไฟล์ตัวอย่างอื่น ปุ่ม B ในภาพเป็นปุ่มรันบนจอจำลอง บน reTerminal จริงกด <b>Program to Device</b></figcaption></figure></div>
 
 ---
 
@@ -440,7 +441,7 @@ B `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ท
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่ขึ้น <b>ต่ออยู่</b> ใน <b>BENTO Scene</b> คัดลอกกล่อง 5 บรรทัดใหม่ ใน <b>BENTO IDE</b> วางทับบรรทัด <code>BROKER =</code> ถึง <code>PREFIX =</code> (ไฟล์ที่ยังมี <code>SCENE_IP = ""</code> เลือกบรรทัด 1–6) ตรวจว่าบรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว กด <b>Program to Device</b> ใหม่ (ภาพ: หน้า "ซ้อมแก้สด" 2/9–3/9) reTerminal ไม่ติด ดูหน้า "ของพังตอนถึงคิว ทำอย่างไร"</div>
 
 <div class="shot"><img src="img/steps/s15/s15-cold-board.webp" alt="รายการบอร์ดของ Scene ขึ้นชื่อบอร์ดและคำว่า ต่ออยู่" style="max-height:110px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 ชื่อบอร์ดของเราจะต่างจากภาพ</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 ชื่อบอร์ดและเลข 127.0.0.1 ของคุณอาจต่างจากนี้</div>
 
 ---
 
@@ -712,8 +713,8 @@ B `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ท
 ## จอแย่ vs จอดี: สไลด์บรรยาย กับภาพก่อนและหลังที่มีตัวเลข
 
 <div class="duo">
-<figure><img src="img/steps/s15/s15-pvg-poor.webp" alt="สไลด์ตัวอย่างข้อความล้วนเต็มหน้า ไม่มีสี ตัวเลข หรือภาพ กรอบ ① คลุมทั้งข้อความ" style="height:230px"><figcaption><b>ก่อน</b> สไลด์ตัวอย่างที่ทีมผู้สอนทำขึ้นเพื่อแสดง "ก่อน" ข้อความล้วนเต็มหน้า ไม่มีสี ตัวเลข หรือภาพ (เนื้อหาในภาพสมมติ ไม่ใช่งานของผู้เรียน)</figcaption></figure>
-<figure><img src="img/steps/s15/s15-pvg-good.webp" alt="จอ hmi-ev-scene-pro ใน Emulator กรอบ ① ครอบทั้งจอ ภาพรวมลานจอดรถ" style="height:230px"><figcaption><b>หลัง</b> จอ <code>hmi-ev-scene-pro</code> ใน Emulator กรอบ ① คือทั้งจอ วางคู่ภาพก่อนพร้อมตัวเลข</figcaption></figure>
+<figure><img src="img/steps/s15/s15-pvg-poor.webp" alt="สไลด์ตัวอย่างข้อความล้วนเต็มหน้า ไม่มีสี ตัวเลข หรือภาพ กรอบ A คลุมทั้งข้อความ" style="height:230px"><figcaption><b>ก่อน</b> สไลด์ตัวอย่างที่ทีมผู้สอนทำขึ้นเพื่อแสดง "ก่อน" ข้อความล้วนเต็มหน้า ไม่มีสี ตัวเลข หรือภาพ (เนื้อหาในภาพสมมติ ไม่ใช่งานของผู้เรียน)</figcaption></figure>
+<figure><img src="img/steps/s15/s15-pvg-good.webp" alt="จอ hmi-ev-scene-pro ใน Emulator กรอบ B ครอบทั้งจอ ภาพรวมลานจอดรถ" style="height:230px"><figcaption><b>หลัง</b> จอ <code>hmi-ev-scene-pro</code> ใน Emulator กรอบ B คือทั้งจอ วางคู่ภาพก่อนพร้อมตัวเลข</figcaption></figure>
 </div>
 
 <div class="tip" style="font-size:.72em"><b>ทำเอง ในช่วง ④</b> วางภาพจอก่อนแก้และหลังแก้ของ MVP ตัวเองคู่กัน พร้อมตัวเลข 1 ตัวจากการทดสอบกับผู้ใช้ในคาบ 13 เช่น เวลาที่ผู้ทดสอบใช้หาค่าบนจอ</div>
@@ -940,7 +941,7 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 <div class="play sbs">
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span><img src="img/steps/s15/s15-lg-01-examples.webp" alt="ปุ่ม Examples บนแถบของ BENTO IDE เลข 1"></li>
-<li><span>ใน <b>BENTO IDE</b> ช่องค้นหาซ้ายบน พิมพ์ <code>hmi-logistics-scene-basic</code></span><img src="img/steps/s15/s15-lg-02-search.webp" alt="ช่องค้นหา เลข 2 และการ์ดตัวอย่างห้องเย็น เลข 3 ใน Example Explorer เลข 2"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องค้นหาซ้ายบน พิมพ์ <code>hmi-logistics-scene-basic</code></span><img src="img/steps/s15/s15-lg-02-search.webp" alt="ช่องค้นหา เลข 2 และการ์ดตัวอย่างห้องเย็น เลข 3 ใน Example Explorer"></li>
 <li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>Smart HMI: ห้องเย็น + BENTO Scene แบบพื้นฐาน</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> มุมล่างขวา กด <b>Open in Python</b></span><img src="img/steps/s15/s15-lg-04-open.webp" alt="ปุ่ม Open in Python ใต้ภาพตัวอย่าง เลข 4"></li>
 </ol>
@@ -1144,7 +1145,7 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 |---|---|---|---|
 | ห้องเย็น | `hmi-logistics-scene-basic` | `man_trap` | ผ่าน และเมื่อแก้ `man_trap_FZ2`→`man_trap_FZ3` (บรรทัด 554 ก่อนวาง หลังวาง 5 บรรทัดเป็น 553) ไม่ผ่าน |
 | ร้านค้า | `hmi-pos-scene-basic` | `fridge_door` | ผ่าน และเมื่อแก้ `fridge_door_open`→`fridge_door_opn` (บรรทัด 394) ไม่ผ่าน |
-| โรงงาน | `hmi-industry-scene-basic` (เปิดด้วยลิงก์) | `air_low` | ผ่าน และเมื่อแก้ `air_low`→`air_lo` (บรรทัด 105) ไม่ผ่าน |
+| โรงงาน | `hmi-industry-scene-basic` (<a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">เปิดด้วยลิงก์</a>) | `air_low` | ผ่าน และเมื่อแก้ `air_low`→`air_lo` (บรรทัด 105) ไม่ผ่าน |
 | อาคาร | `hmi-building-scene-basic` | `server_room_hot` | ผ่าน และเมื่อแก้ `srv_temp_high`→`srv_temp_hi` (บรรทัด 812) ไม่ผ่าน |
 | อาคาร | `hmi-building-scene-basic` | `meter_comm` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | พลังงาน | `hmi-energy-scene-basic` | `overvoltage` | ผ่าน และเมื่อแก้ `grid_overvoltage`→`grid_overvolt` (บรรทัด 369) ไม่ผ่าน |
@@ -1339,8 +1340,8 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 </div>
 </div>
 
-<div class="shot"><img src="img/steps/s15/s15-crop-ladder-examples.webp" alt="ตัวอย่างจอบางขั้นของบันได เลข 7 ถามก่อนสั่ง เลข 8 จอ 3 ระดับ เลข 11 จอรอดเน็ตหลุด" style="max-height:110px"></div>
-<div class="credit">ตัวอย่างจอจริงเฉพาะบางขั้น (ไม่ใช่ทุกขั้น): ขั้น 7 <code>aiot-s04-13</code>, ขั้น 8 logistics basic/mid/pro, ขั้น 11 <code>aiot-s12-05</code> (BENTO Emulator)</div>
+<div class="shot"><img src="img/steps/s15/s15-crop-ladder-examples.webp" alt="ตัวอย่างจอบางขั้นของบันได A ถามก่อนสั่ง B จอ 3 ระดับ C จอรอดเน็ตหลุด" style="max-height:140px"></div>
+<div class="credit">ตัวอย่างจอจริงเฉพาะบางขั้น (ไม่ใช่ทุกขั้น): A ขั้น 7 <code>aiot-s04-13</code>, B ขั้น 8 logistics basic/mid/pro, C ขั้น 11 <code>aiot-s12-05</code> (BENTO Emulator)</div>
 
 ---
 
@@ -1367,8 +1368,8 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 <div class="quest"><b class="lv">ผสมจริง + จำลอง</b> กรรมการเข้าใจว่าส่วนไหนของระบบเป็นบอร์ดจริง<br><b>ทำ:</b> เตรียม 1 ประโยคก่อนสาธิต: ค่า … มาจากบอร์ด ที่เหลือ Scene จำลอง แล้วชี้คอลัมน์ <b>ที่มา</b> ในแผงข้อความ MQTT: แถว <b>บอร์ด</b> มาจากบอร์ด แถว <b>Scene</b> ที่มีป้าย <b>จำลอง</b> Scene สร้างเอง<br><b>ผ่านเมื่อ:</b> กรรมการชี้ได้เองว่าค่าไหนมาจากบอร์ด</div>
 </div>
 <div class="c40">
-<div class="shot"><img src="img/steps/s02/s02-07-scene-source-column.webp" alt="แผงข้อความ MQTT ของ Scene คอลัมน์ที่มา แท็บกรองบอร์ด" style="max-height:230px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 แท็บกรอง ทั้งหมด / บอร์ด / Scene</div>
+<div class="shot"><img src="img/steps/s15/s15-source-column.webp" alt="แผงข้อความ MQTT ของ Scene คอลัมน์ที่มา แท็บกรองบอร์ด" style="max-height:230px"></div>
+<div class="credit">A คอลัมน์ที่มา B แถวจากบอร์ด C บอร์ดในรายการ (BENTO Scene 0.7.3)</div>
 </div>
 </div>
 
@@ -1407,7 +1408,7 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 <div class="quest"><b class="lv">สนามของฉัน</b> รวมงานสนามของฉันตลอดเทอมเป็นหลักฐานของตัวเอง<br><b>ทำ:</b> ใส่ใน Portfolio ภาพแท็บภารกิจที่ดีที่สุด 1 ภาพ โค้ด <code>on_&lt;id&gt;()</code> ที่แก้เอง และ 2–3 ประโยคว่าแก้อะไร<br><b>ผ่านเมื่อ:</b> มีภาพผลภารกิจ โค้ดที่แก้ และคำอธิบายที่เป็นของตัวเอง</div>
 </div>
 <div class="c40">
-<div class="shot"><img src="img/course/myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที พร้อมข้อที่ตรวจ" style="max-height:290px"></div>
+<div class="shot"><img src="img/steps/s15/s15-myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที พร้อมข้อที่ตรวจ" style="max-height:290px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 หน้าตาของผลภารกิจที่ใส่ใน Portfolio ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 </div>
 </div>
