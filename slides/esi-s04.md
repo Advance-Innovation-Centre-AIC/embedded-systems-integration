@@ -1673,7 +1673,7 @@ B `lbl_count.text("ใช่ %d - ไม่แน่ใจ %d - ไม่ใช�
 <div>
 <ol class="steps" style="counter-reset:st 8">
 <li><span>ใน <b>Chrome</b> การ์ด <b>Anomalous Vibration</b> กด <b>Deploy</b></span></li>
-<li><span>ใน <b>Chrome</b> หน้าต่างยืนยัน กด <b>Deploy</b> อีกครั้ง</span></li>
+<li><span>ใน <b>Chrome</b> หน้าต่าง <b>Deploy to your board?</b> ขึ้นมา กด <b>Deploy</b> (ภาพ 10 คือปุ่มชื่อเดียวกันบนการ์ด)</span></li>
 <li><span>ที่<b>บอร์ด</b> รอราว 25 วินาที บอร์ดรีสตาร์ทเอง จอขึ้น Programming Mode ไม่ต้องกด reset</span></li>
 <li><span>ใน <b>Chrome</b> เมื่อ Store ขึ้น <b>Loaded onto the board</b> ปิดแท็บ Store</span></li>
 </ol>

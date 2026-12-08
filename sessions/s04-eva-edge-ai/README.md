@@ -101,7 +101,7 @@
 *ภาพหน้าต่างเลือกพอร์ตถ่ายจากแท็บ IDE หน้าต่างของ Chrome ในหน้า Store หน้าตาเดียวกัน*
 
 9. ใน **Chrome** การ์ด **Anomalous Vibration** กด **Deploy**
-10. ใน **Chrome** หน้าต่างยืนยัน กด **Deploy** อีกครั้ง
+10. ใน **Chrome** หน้าต่าง **Deploy to your board?** ขึ้นมา กด **Deploy** (ภาพ 10 คือปุ่มชื่อเดียวกันบนการ์ด)
 11. ที่**บอร์ด** รอราว 25 วินาที บอร์ดรีสตาร์ทเอง จอขึ้น Programming Mode ไม่ต้องกด reset
 12. ใน **Chrome** เมื่อ Store ขึ้น **Loaded onto the board** ปิดแท็บ Store
 
