@@ -505,7 +505,7 @@ Embedded Systems Integration คาบ 14 / 15
 <div class="sg">
 <ol class="steps" style="counter-reset:st 10">
 <li>ใน <b>BENTO IDE</b> ไฟล์จอ reTerminal ลากเลือกบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>) ถ้าเคยวางแล้ว เลือก <code>BROKER</code> ถึง <code>PREFIX</code><img src="img/steps/s14/s14-st-prep-11.webp" alt="หกบรรทัดแรกถูกเลือกเป็นแถบสี เลข 11"><span class="ok">ช่วงที่เลือกเป็นแถบสี</span></li>
-<li>ใน <b>BENTO IDE</b> กด <b>⌘V</b> (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 10<img src="img/steps/s14/s14-st-prep-12.webp" alt="ห้าบรรทัดหลังวาง ที่อยู่ปิดด้วยกล่องทึบ เลข 12"><span class="ok">บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
+<li>ใน <b>BENTO IDE</b> กด <b>⌘V</b> (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 10<img src="img/steps/s14/s14-st-prep-12.webp" alt="ห้าบรรทัดหลังวาง ที่อยู่ปิดด้วยกล่องทึบ เลข 12"><span class="ok">บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว · ภาพคือระบบฟาร์ม ของคุณตามระบบที่เปิดอยู่</span></li>
 </ol>
 </div>
 
@@ -1690,7 +1690,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 6">
-<li>ใน <b>BENTO IDE</b> กด <b>⌘V</b> (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 5<img src="img/steps/s14/s14-st-mis-07.webp" alt="ห้าบรรทัดหลังวาง ที่อยู่ปิดด้วยกล่องทึบ เลข 7"><span class="ok">บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span></li>
+<li>ใน <b>BENTO IDE</b> กด <b>⌘V</b> (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 5<img src="img/steps/s14/s14-st-mis-07.webp" alt="ห้าบรรทัดหลังวาง ที่อยู่ปิดด้วยกล่องทึบ เลข 7"><span class="ok">บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว · ภาพคือระบบฟาร์ม ของคุณตามระบบที่เปิดอยู่</span></li>
 <li>ใน <b>BENTO IDE</b> เหนือโค้ด กด <b>Run on Emulator</b><img src="img/steps/s14/s14-st-mis-08.webp" alt="ปุ่มรันบน Emulator เหนือโค้ด เลข 8"><span class="ok">จอตัวอย่างขึ้นใน Emulator</span></li>
 </ol>
 </div>
