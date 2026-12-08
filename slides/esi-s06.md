@@ -566,7 +566,7 @@ Embedded Systems Integration คาบ 6 จาก 15
 
 ---
 
-## หัวใจของโค้ด กิจกรรม 1 และ 2: หัวโปรแกรม 5 บรรทัด และสั่งจอเฉพาะค่าที่เปลี่ยน
+## หัวใจของโค้ด กิจกรรม 1 และ 2: หัวโปรแกรม (ค่าเชื่อมต่อ 5 บรรทัด + PREFIX) และสั่งจอเฉพาะค่าที่เปลี่ยน
 
 <div class="cols">
 <div>
@@ -592,18 +592,17 @@ def show(w, key, s):  # ข้อความ
 
 </div>
 <div class="c40">
-<div class="shot"><img src="img/steps/s06/s06-p18-header-dots.webp" alt="จอสายบรรจุขวด PET จาก Emulator กรอบหมายเลข 1 ที่ป้าย SIM ล่างซ้าย 2 ที่บรรทัดโต๊ะสะสมและลม 3 กลางจอ" style="max-height:170px"></div>
-<div class="credit">ภาพจาก BENTO Emulator, hmi-industry-scene-basic (ปิดช่องที่อยู่ด้วยกล่องทึบ)</div>
+<div class="shot"><img src="img/steps/s06/s06-p18-header-dots.webp" alt="จอ reTerminal สายบรรจุขวด PET หมายเลข 1 ที่ป้าย SIM Set SCENE_IP first ล่างซ้าย หมายเลข 2 ที่บรรทัดโต๊ะสะสมและลม" style="max-height:170px"></div>
+<div class="credit">ภาพจากจอ reTerminal ที่รัน hmi-industry-scene-basic โดย SCENE_IP ว่าง</div>
 
 <div class="dots">
 
-① `SCENE_IP = ""` → ว่าง จอจึงใช้ค่าจำลอง และขึ้นป้าย SIM สีเหลืองล่างซ้าย ลองต่อใหม่ทุก 10 วินาที ค่าจริงมาคาบ 9
+① `SCENE_IP = ""` → ว่าง จอจึงใช้ค่าจำลอง และขึ้นป้าย SIM สีเหลืองล่างซ้าย ในภาพคือ "SIM Set SCENE_IP first" ค่าจริงมาคาบ 9
 ② `show(w, key, s)` → สั่งจอเฉพาะเมื่อข้อความเปลี่ยน เช่น บรรทัด "โต๊ะสะสม 24 % ลม 6.7 bar" ถ้าลบ `if` จอยังถูก แต่บอร์ดทำงานหนักเปล่า ๆ
-③ `ui.width()` → ทุกแถวเขียนบนกริด 792x398 แล้วขยายเต็มจอ ใช้ได้ทั้ง Eva Kit 800x480 และ reTerminal 853x480
 
 </div>
 
-<p style="font-size:.78em">ห้ามเดา IP เพราะ IP ที่ไม่มีเครื่องอยู่ทำบอร์ดค้างนาน และ <code>CLIENT</code> ห้ามซ้ำในห้อง ลงท้ายด้วยเลขโต๊ะ</p>
+<p style="font-size:.78em">ทุกแถวเขียนบนกริด 792x398 แล้วขยายเต็มจอ (<code>ui.width()</code> บรรทัด 157 ของตัวอย่างเต็ม) ใช้ได้ทั้ง Eva Kit 800x480 และ reTerminal 853x480 ห้ามเดา IP เพราะ IP ที่ไม่มีเครื่องอยู่ทำบอร์ดค้างนาน และ <code>CLIENT</code> ห้ามซ้ำในห้อง ลงท้ายด้วยเลขโต๊ะ</p>
 </div>
 </div>
 
@@ -718,7 +717,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="credit">ภาพจาก BENTO IDE, hmi-elder-care-scene-basic หลังกด Emulator ใน Studio แล้วปิด Studio: บรรทัด 7 คือ <code>edits start</code></div>
 <div class="dots">
 
-① `SCENE_IP = ""` → ว่าง จอจึงขึ้นป้าย SIM สีเหลืองล่างซ้าย
+① `SCENE_IP = ""` → ว่าง จอจึงขึ้นป้าย "SIM Set SCENE_IP first" สีเหลืองล่างซ้าย (ภาพ ①)
 ② `# >>> HMI Studio: edits start` → ในภาพนี้คือบรรทัด 7 เริ่มช่วงที่ Studio เขียนให้ แก้ด้วยมือในช่วงนี้จะถูกเขียนทับ
 ③ `_BENTO_EDITS = {8: ("Label", (21, 9, -1, -1), ...` → ตำแหน่ง x 21 y 9 ของป้ายหัวจอ ผลคือ "บ้านพักผู้สูงอายุ โต๊ะ 07" มุมซ้ายบน
 
@@ -851,7 +850,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s06/s06-p30-save-dots.webp" alt="HMI Studio จอตัวอย่างบ้านพักผู้สูงอายุ กรอบ 1 ที่จอตัวอย่าง และกรอบ 2 ที่ข้อความ บันทึกแล้ว พร้อมชื่อไฟล์ zip" style="max-height:200px"></div>
+<div class="shot"><img src="img/steps/s06/s06-p30-save-dots.webp" alt="HMI Studio จอตัวอย่างบ้านพักผู้สูงอายุ หมายเลข 1 ที่ชิ้นที่เลือกบนจอตัวอย่าง หมายเลข 2 ที่แถบล่าง บันทึกแล้ว พร้อมชื่อไฟล์ zip" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO IDE, HMI Studio แถว hmi-elder-care-scene-basic</div>
 </div>
 <div>
@@ -885,8 +884,15 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 <div class="flow"><b>เปิด main.py</b><i>→</i><b>ตรวจข้อ 1–9<br>ใส่เลขบรรทัด</b><i>→</i><b>แก้ 1 ข้อ</b><i>→</i><b>ทดสอบ<br>3 วินาที</b><i>→</i><b>เล่าให้โค้ช<br>60 วินาที</b></div>
 
-<div class="shot"><img src="img/steps/s06/s06-p34-gap.webp" alt="ตัวอย่างโครงหัวโปรแกรมใน BENTO IDE (ไฟล์ Smart HMI โรงงาน 3 ระดับ) ที่ใช้ดูว่าหัวไฟล์ควรหน้าตาแบบไหน เลขในภาพเป็นของภาพนี้" style="max-height:230px"></div>
-<div class="credit">ภาพจาก BENTO IDE ไฟล์ตัวอย่าง ไม่ใช่ main.py ของผู้เรียน</div>
+<div class="shot"><img src="img/steps/s06/s06-p34-gap.webp" alt="หัวโปรแกรม 9 บรรทัดแรกของไฟล์ตัวอย่างใน BENTO IDE หมายเลข 1 ที่บรรทัด 1 ถึง 5 หมายเลข 2 ที่บรรทัด PREFIX" style="max-height:230px"></div>
+<div class="credit">ภาพจาก BENTO IDE ไฟล์ตัวอย่าง hmi-elder-care-scene-basic ไม่ใช่ main.py ของผู้เรียน</div>
+
+<div class="dots">
+
+① `SCENE_IP` … `PLC_PORT` → บรรทัด 1 ถึง 5 คือค่าเชื่อมต่อ ตอนนี้ `SCENE_IP` ว่าง
+② `PREFIX = "elder/"` → บรรทัด 6 คือคำนำหน้าชื่อ topic ของตัวอย่างนี้
+
+</div>
 
 ---
 ## มาตรฐาน Smart HMI 13 ข้อ
