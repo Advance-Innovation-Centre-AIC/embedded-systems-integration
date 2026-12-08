@@ -979,6 +979,8 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ## กิจกรรม 3 (2/2) กลับมาที่บอร์ด Eva Kit ก่อนทำต่อ
 
+<!-- emu-ok: บอกล่วงหน้าว่ากิจกรรม 4 สอนโหมด 1 ต่อ Emulator เข้ากับ Scene -->
+
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s02/rt-back.webp" alt="เลข 3 ปุ่ม Welcome เลข 4 การ์ด PSoC Edge Eval Kit" style="max-height:220px"></div>
@@ -989,39 +991,21 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <li><span>ใน <b>BENTO IDE</b> กด <b>Welcome</b> ที่แถบบน</span></li>
 <li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>PSoC Edge Eval Kit</b> (ไม่เห็นการ์ด กดลูกศร ‹)</span></li>
 </ol>
-<div class="see" style="font-size:.62em"><b>ควรเห็น</b> IDE กลับเป็น PSoC Edge Eval Kit ปุ่ม <b>Program to Device</b> ของกิจกรรมต่อไปจะส่งลง Eva</div>
+<div class="see" style="font-size:.62em"><b>ควรเห็น</b> IDE กลับเป็น PSoC Edge Eval Kit กิจกรรม 4 กด <b>Run on Emulator</b> จอจำลองจะเป็นจอ Eva Kit</div>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 4 (1/3) อ่านการ์ดภารกิจของ Scene แล้วแยกผลสามแบบ
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/steps9/s02/mission.webp" alt="เลข 1 แท็บ ภารกิจ ที่แผงล่างขวา เลข 2 การ์ดภารกิจ ① ชื่อ ② เริ่มด้วย ③ ก่อนเริ่ม" style="max-height:260px"></div>
-<div class="credit">ภาพจาก BENTO Scene (รายการในภาพเป็นระบบอื่น หน้าตาการ์ดแบบเดียวกัน)</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span></li>
-<li><span>ใน <b>BENTO Scene</b> อ่านการ์ด 1 ใบ: ชื่อ บรรทัด <b>เริ่มด้วย</b> และ <b>ก่อนเริ่ม:</b></span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> บอกได้ว่า <b>ผ่าน</b> = ผ่านทุกข้อ · <b>ไม่ผ่าน</b> = บอร์ดตอบไม่ตรงบางข้อ · <b>ยังตัดสินไม่ได้</b> = ถูกขัดกลางทาง กดเริ่มใหม่</div>
-</div>
-</div>
-
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่เห็นแท็บภารกิจ ดูแผงล่างขวาของ Scene</div>
-
----
-
-## กิจกรรม 4 (2/3) ต่อ Emulator เข้ากับ Scene ด้วยบ้านโซลาร์ (ไม่ต้องเขียนโค้ด)
+## กิจกรรม 4 (1/3) ต่อ Emulator เข้ากับบ้านโซลาร์ (วางโค้ดสำเร็จรูป 5 บรรทัด ไม่ต้องเขียนเอง)
 
 <!-- emu-ok: สอนโหมด 1 ของ Scene ต่อ Emulator เข้ากับ Scene บนเครื่องเดียวกัน -->
 
+<div class="tip"><b>กิจกรรมนี้ทำอะไร:</b> Emulator = บอร์ด ส่งค่าเข้า Scene = หน้างาน แล้ว Scene ตรวจว่าบอร์ดตอบถูกไหม (กล่อง 2 → 4 ของสายโซ่)</div>
+
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/link-1.webp" alt="เลข 1 ปุ่ม เปลี่ยนระบบ เลข 2 รายการ บ้านโซลาร์และแบตเตอรี่ เลข 3 หัวข้อ วิธีต่อบอร์ดใหม่ เลข 4 ไอคอนคัดลอกของกล่อง 5 บรรทัด" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/link-1.webp" alt="เลข 1 ปุ่ม เปลี่ยนระบบ เลข 2 รายการ บ้านโซลาร์และแบตเตอรี่ เลข 3 หัวข้อ วิธีต่อบอร์ดใหม่ เลข 4 ไอคอนคัดลอกของกล่อง 5 บรรทัด" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO Scene และ BENTO IDE</div>
 </div>
 <div>
@@ -1036,7 +1020,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ---
 
-## กิจกรรม 4 (2/3) ต่อ Emulator เข้ากับ Scene ด้วยบ้านโซลาร์ (ไม่ต้องเขียนโค้ด) (ต่อ 1)
+## กิจกรรม 4 (1/3) ต่อ Emulator เข้ากับบ้านโซลาร์ (วางโค้ดสำเร็จรูป 5 บรรทัด ไม่ต้องเขียนเอง) (ต่อ 1)
 
 <!-- emu-ok: สอนโหมด 1 ของ Scene ต่อ Emulator เข้ากับ Scene บนเครื่องเดียวกัน -->
 
@@ -1057,7 +1041,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ---
 
-## กิจกรรม 4 (2/3) ต่อ Emulator เข้ากับ Scene ด้วยบ้านโซลาร์ (ไม่ต้องเขียนโค้ด) (ต่อ 2)
+## กิจกรรม 4 (1/3) ต่อ Emulator เข้ากับบ้านโซลาร์ (วางโค้ดสำเร็จรูป 5 บรรทัด ไม่ต้องเขียนเอง) (ต่อ 2)
 
 <!-- emu-ok: สอนโหมด 1 ของ Scene ต่อ Emulator เข้ากับ Scene บนเครื่องเดียวกัน -->
 
@@ -1073,7 +1057,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <li><span>ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b></span></li>
 <li><span>ใน <b>Chrome</b> หน้าต่าง <b>Access other apps and services on this device</b> กด <b>Allow</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้าย <b>LIVE</b> บนจอจำลอง และบอร์ดจาก Emulator ขึ้นในแผงต่อบอร์ดของ Scene</div>
+<div class="see"><b>ควรเห็น</b> ป้าย <b>LIVE</b> บนจอจำลอง และแผง <b>ต่อบอร์ด</b> ของ Scene ขึ้นบอร์ด <code>bento-energy-basic</code> ว่า <b>ต่ออยู่</b></div>
 </div>
 </div>
 
@@ -1081,41 +1065,62 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ---
 
-## กิจกรรม 4 (3/3) ดูว่าตัวเลขมาจากไหน แล้วเริ่มภารกิจบ้านโซลาร์
+## กิจกรรม 4 (2/3) ตัวเลขบนหน้างานมาจากไหน
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/src-1.webp" alt="เลข 1 ตัวกรอง บอร์ด แถวที่ ที่มา ขึ้น บอร์ด เลข 2 ตัวกรอง ทั้งหมด แถวที่ขึ้น Scene กับป้าย จำลอง เลข 3 แท็บ ภารกิจ ที่แผงล่างขวา" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO Scene</div>
+<div class="shot"><img src="img/steps9/s02/src-1.webp" alt="เลข 1 ปุ่ม แผงช่าง เลข 2 ตัวกรอง บอร์ด แถวมาจากบอร์ด หัวข้อ energy/gateway/status เลข 3 ตัวกรอง ทั้งหมด แถวจาก Scene มีป้าย จำลอง" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 ต่อกับ BENTO Emulator</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>ใน <b>BENTO Scene</b> แผง <b>ข้อความ MQTT</b> ด้านล่าง กดตัวกรอง <b>บอร์ด</b> ดูคอลัมน์ <b>ที่มา</b></span></li>
-<li><span>ใน <b>BENTO Scene</b> กดตัวกรอง <b>ทั้งหมด</b> หาแถวที่ขึ้น <b>Scene</b> พร้อมป้าย <b>จำลอง</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>แผงช่าง</b> (แผงล่างขึ้นอยู่แล้ว ข้ามขั้นนี้)</span></li>
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ข้อความ MQTT</b> ด้านล่าง กดตัวกรอง <b>บอร์ด</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> กดตัวกรอง <b>ทั้งหมด</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> กด <b>บอร์ด</b>: ทุกแถวมาจาก <b>บอร์ด</b> หัวข้อเดียว <code>energy/gateway/status</code> ทุก 10 วินาที คือรายการเตือนและแบต % ที่ Emulator ส่ง<br>กด <b>ทั้งหมด</b>: แถว <b>Scene</b> ป้าย <b>จำลอง</b> เช่น <code>energy/meter/smk1</code> <code>energy/ac/ac4/state</code> คือค่ามิเตอร์และแอร์ที่ Scene สร้างเอง</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวกรอง <b>บอร์ด</b> ว่าง รอ 10 วินาที ยังว่าง ดูป้าย <b>LIVE</b> บนจอจำลอง</div>
+
+---
+
+## กิจกรรม 4 (3/3) ภารกิจ: Scene ตรวจว่าบอร์ดตอบถูกไหม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s02/src-2.webp" alt="เลข 1 แท็บ ภารกิจ เลข 2 การ์ดแจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง เลข 3 ปุ่ม ▷ เริ่ม ของการ์ดเดียวกัน" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4</div>
+</div>
+<div>
+<ol class="steps">
 <li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> อ่านการ์ด <b>แจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง</b>: ชื่อ = สิ่งที่บอร์ดต้องทำ · <b>เริ่มด้วย</b> = เหตุที่ Scene จะทำให้เกิด</span></li>
+<li><span>ใน <b>BENTO Scene</b> การ์ดเดียวกัน กด <b>▷ เริ่ม</b> แล้วไม่แตะอะไร</span></li>
 </ol>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 4 (3/3) ดูว่าตัวเลขมาจากไหน แล้วเริ่มภารกิจบ้านโซลาร์ (ต่อ)
+## กิจกรรม 4 (3/3) ภารกิจ: Scene ตรวจว่าบอร์ดตอบถูกไหม (ต่อ)
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/src-2.webp" alt="เลข 4 ปุ่ม ▷ เริ่ม ของการ์ดแรงดันสูง เลข 5 แถบผลลัพธ์ ผ่าน" style="max-height:260px"></div>
-<div class="credit">ภาพจาก BENTO Scene · ภาพแถบผล (เลข 5) เป็นของภารกิจถังน้ำ ไม่ใช่ภารกิจอินเวอร์เตอร์ ดูตำแหน่งแถบผลเท่านั้น</div>
+<div class="shot"><img src="img/steps9/s02/src-3.webp" alt="อินเวอร์เตอร์ตัดขายไฟ แรงดันที่เสาไฟ 254.0 V และเลข 4 แถบผล ผ่าน" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 รันจริงกับ BENTO Emulator ไม่แก้โค้ด</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 3">
-<li><span>ใน <b>BENTO Scene</b> การ์ด <b>แจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง</b> กด <b>▷ เริ่ม</b> แล้วไม่แตะอะไรจนครบเวลา</span></li>
-<li><span>ใน <b>BENTO Scene</b> อ่านแถบผลและค่าที่ใช้ตัดสิน</span></li>
+<li><span>ใน <b>BENTO Scene</b> แผงล่างขวา อ่านแถบผล และบรรทัดใต้แถบ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ไม่แก้โค้ด ภารกิจนี้ขึ้น <b>ผ่าน</b> พร้อมค่าที่ใช้ตัดสิน</div>
+<div class="see"><b>ควรเห็น</b> แรงดันกริดสูง อินเวอร์เตอร์ตัดขายไฟ บอร์ดรายงาน <code>grid_overvoltage</code> ภารกิจขึ้น <b>ผ่าน</b> (เวลาที่ใช้อาจต่างจากภาพ)</div>
+<div class="tip"><b>ผ่าน</b> = บอร์ดทำครบทุกข้อ<br><b>ไม่ผ่าน</b> = บอร์ดทำไม่ครบหรือตอบผิด<br><b>ยังตัดสินไม่ได้</b> = ถูกขัดกลางทาง</div>
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวกรอง บอร์ด ว่าง แปลว่า Emulator ยังไม่ได้ต่อ · ขึ้น <b>ยังตัดสินไม่ได้</b> แปลว่ามีการแตะหรือรีเซ็ตระหว่างตรวจ</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น <b>ยังตัดสินไม่ได้</b> มีการแตะหรือรีเซ็ตระหว่างตรวจ กด <b>ตรวจอีกครั้ง</b></div>
 
 ---
 
