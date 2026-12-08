@@ -265,8 +265,8 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="tip"><b>แฟ้มหลักฐานของคาบนี้ 3 ชิ้น:</b> ภาพ Scene ที่ชิ้น Eva Kit ขึ้นค่าลูกบิด (ปิดชื่อเครื่องด้วยกล่องทึบ) ตาราง topic ที่ติ๊กครบ และผังเส้นทาง 6 ขั้นของต้นแบบ v0</div>
 
-<div class="shot"><img src="img/steps/s11/s11-crop-gate-scene-tile.webp" alt="ชิ้น Eva Kit ใน Scene เลข 1 ปุ่มหมุน 50 เลข 2 ตัวชิ้น" style="max-height:130px"></div>
-<div class="credit">ภาพจาก BENTO Scene ด่าน 1 ดูเลขปุ่มหมุนบนชิ้น</div>
+<div class="shot"><img src="img/steps/s11/s11-crop2-gate-tile.webp" alt="ชิ้น Eva Kit ใน Scene เลข 1 ปุ่มหมุน 50 เลข 2 ตัวชิ้น" style="max-height:140px"></div>
+<div class="credit">ภาพจาก BENTO Scene ① ปุ่มหมุน ② ชิ้น</div>
 
 
 ---
@@ -348,7 +348,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> กิจกรรม 1 ใช้โหมด 1 อย่างเดียว อย่ากด <b>จับคู่ BENTO IDE</b> ในแผง <b>แชร์และจับคู่</b> ถ้าจับคู่ ตัวอย่างจะส่งไปใต้ <code>esi/dev/&lt;ชื่อ&gt;/</code> แต่ชิ้นในไฟล์นี้ฟัง <code>esi/eva1/state</code> กับ <code>esi/rt1/state</code> จึงค้าง 0</div>
 
-<div class="shot"><img src="img/steps/s11/s11-crop-mode1-cards.webp" alt="การ์ดโหมด 1 Emulator บนเครื่องเดียวกัน เลข 1 ที่ถูกเลือก" style="max-height:150px"></div>
+<div class="shot"><img src="img/steps/s11/s11-crop2-mode1-cards.webp" alt="การ์ดโหมด 1 Emulator บนเครื่องเดียวกัน เลข 1 ที่ถูกเลือก" style="max-height:150px"></div>
 <div class="credit">ภาพจาก BENTO Scene การ์ดตัวช่วยต่อบอร์ด การ์ดแรกคือโหมด 1</div>
 
 
@@ -387,7 +387,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>หมุน POTEN ที่แผง <b>Virtual Hardware Console</b> ไป 50</span></li>
 <li><span>หมุนต่อให้เกิน 70</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ภาพบน ① <b>Pot 50 %</b> บนจอ และ <b>ปุ่มหมุน (%) 50</b> บนชิ้น ภาพล่าง ② ช่อง Scene บนจอขึ้น <b>warning: 1</b> และชิ้นมีสามเหลี่ยมเตือนสีเหลือง ไมค์ขึ้น <b>--</b> บนจอ Emulator และ <b>เสียง (%) 0</b> บนชิ้น เป็นปกติ</div>
+<div class="see"><b>ควรเห็น</b> ภาพบน ① <b>Pot 50 %</b> บนจอ และ <b>ปุ่มหมุน (%) 50</b> บนชิ้น ภาพบน ② ช่อง Scene warning: 0 กับตัวชิ้นก่อนเกิน 70 ภาพล่าง ② ช่อง Scene บนจอขึ้น <b>warning: 1</b> และชิ้นมีสามเหลี่ยมเตือนสีเหลือง ไมค์ขึ้น <b>--</b> บนจอ Emulator และ <b>เสียง (%) 0</b> บนชิ้น เป็นปกติ</div>
 <p style="font-size:.66em;margin:.2em 0"><b>อ่าน</b> หา <code>contract()</code> ในโค้ด คีย์ <code>pot</code> คือเลขบนการ์ด <b>ปุ่มหมุน</b> ส่งไปที่ <code>esi/eva1/state</code></p>
 <p style="font-size:.66em;margin:.2em 0"><b>อ่านป้ายให้ถูก</b> ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม (แก้ใน Scene รุ่นถัดไป) ให้ดูคอลัมน์ <b>ที่มา</b> ของแถว <code>esi/eva1/state</code> ในแผงข้อความ MQTT ต้องเป็น <b>บอร์ด</b> และดูค่าบนชิ้น</p>
 </div>
@@ -414,8 +414,8 @@ Embedded Systems Integration คาบ 11 / 15
 </ol>
 </div>
 
-<div class="shot"><img src="img/steps/s11/s11-crop-rt-emulator-f1.webp" alt="Emulator reTerminal ปุ่ม F1 เลข 1 และแถว USR LED เลข 2" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO Emulator reTerminal ปุ่ม F1</div>
+<div class="shot"><img src="img/steps/s11/s11-crop2-rt-emulator.webp" alt="Emulator reTerminal ปุ่ม F1 เลข 1 และแถว USR LED เลข 2" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Emulator reTerminal ① ปุ่ม F1 ที่กดค้าง ② ป้าย USR LED: on (วงกลมเลขในภาพมาจากภาพต้นฉบับ)</div>
 
 
 ---
@@ -432,7 +432,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>กด <b>F1</b> ค้างไว้ในแผง <b>Virtual Hardware Console</b> (แถว USER BUTTONS)</span></li>
 <li><span>ใน Scene กด <b>แผงช่าง</b> (รูปประแจ) แล้วดูแผงข้อความ MQTT</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ภาพบน ① <b>ปุ่ม F1 1</b> ② <b>ไฟ USR 1</b> บนชิ้น ภาพล่าง ① ช่อง <b>ที่มา</b> ② แถว <code>esi/rt1/state</code> มาจาก <b>บอร์ด</b> ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม (แก้ใน Scene รุ่นถัดไป) ให้ดูคอลัมน์ <b>ที่มา</b></div>
+<div class="see"><b>ควรเห็น</b> ภาพบน ① <b>ปุ่ม F1 1</b> ② <b>ไฟ USR 1</b> บนชิ้น ภาพล่าง ① ช่อง <b>ที่มา</b> ② แถว <code>esi/rt1/state</code> มาจาก <b>บอร์ด</b> ③ แถว <code>esi/rt1/seen</code> ที่มาเป็น Scene ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม (แก้ใน Scene รุ่นถัดไป) ให้ดูคอลัมน์ <b>ที่มา</b></div>
 <p style="font-size:.66em;margin:.2em 0"><b>แก้ 1 จุด</b> กลับไปตัวอย่าง Eva Kit แก้ <code>WARN_POT = 70</code> เป็น 50 ทายก่อนว่าเตือนจะขึ้นที่เท่าไร แล้วรันใหม่<br><b>ลองแล้วจด</b> กด <b>Stop</b> ที่ตัวอย่าง Eva Kit ชิ้น Eva ใน Scene ขึ้นอะไร ค้างเลขเดิม หรือบอกว่าออฟไลน์ (ตอนผู้สอนลองบน Emulator ชิ้นค้างเลขสุดท้าย ไม่ขึ้นออฟไลน์ ถ้าเห็นต่าง จดบอกโค้ช)</p>
 </div>
 </div>
@@ -496,12 +496,12 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div style="display:flex;gap:1em;align-items:center;font-size:inherit">
 <div>
-<div class="shot"><img src="img/steps/s11/s11-crop-client-id.webp" alt="จอ aiot-s10-07 ห้าขั้น เลข 1 ที่ขั้น 4 ต่อกลับด้วยชื่อเดิม" style="max-height:100px"></div>
-<div class="credit">ภาพจาก BENTO Emulator aiot-s10-07</div>
+<div class="shot"><img src="img/steps/s11/s11-crop2-client-id.webp" alt="จอ aiot-s10-07 ห้าขั้น เลข 1 ที่ขั้น 4 ต่อกลับด้วยชื่อเดิม" style="max-height:100px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง aiot-s10-07 (ในตัวอย่างนั้นชื่อมาจาก CLIENT_ID)</div>
 </div>
 <div class="dots">
 
-① `CLIENT` → ขั้น 4 บนจอ ต่อกลับด้วยชื่อเดิม (ภาพ ①)
+① `CLIENT_ID = USERNAME + "-board"` → ขั้น 4 ต่อกลับด้วยชื่อเดิมนี้ (ภาพ ①)
 
 </div>
 </div>
@@ -513,8 +513,8 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s11/s11-crop-disconnect-dots.webp" alt="จอ aiot-s10-07 ออกกลางคันแล้วกลับมาใหม่ ห้าขั้น เลข 1 ขั้น 4 ต่อกลับชื่อเดิม เลข 2 กล่องชื่อว่างทันทีหลังบอกลา" style="max-height:220px"></div>
-<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank">aiot-s10-07-disconnect-frees-id</a> หลังใส่บัญชีห้องเรียนที่บรรทัด 21–22 (ชื่อ user07 เป็นชื่อสมมติ) ถ้าไม่ใส่ จะหยุดที่ขั้น 1 "ต่อ broker ไม่ได้"</div>
+<div class="shot"><img src="img/steps/s11/s11-crop2-disconnect-dots.webp" alt="จอ aiot-s10-07 ออกกลางคันแล้วกลับมาใหม่ ห้าขั้น เลข 1 กล่องชื่อ user07-board ว่างทันทีหลังบอกลา เลข 2 ขั้น 3 disconnect()" style="max-height:220px"></div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank">aiot-s10-07-disconnect-frees-id</a> (บรรทัดใน dots มาจากตัวอย่างนี้ ไม่ใช่ CLIENT ของโค้ดข้างล่าง) หลังใส่บัญชีห้องเรียนที่บรรทัด 21–22 (ชื่อ user07 เป็นชื่อสมมติ) ถ้าไม่ใส่ จะหยุดที่ขั้น 1 "ต่อ broker ไม่ได้"</div>
 
 ```python
 DEVICE = "eva-07"                     # เลขโต๊ะ ไม่ใช้ชื่อจริงหรือรหัสประจำตัว
@@ -534,8 +534,8 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 
 <div class="dots">
 
-① `CLIENT = PREFIX[:-1] + "-" + DEVICE` → ขั้น 4 ต่อกลับด้วยชื่อเดิม (ภาพ ①)
-② `disconnect()` → กล่องล่าง ชื่อว่างทันทีหลังบอกลา (ภาพ ②)
+① `CLIENT_ID = USERNAME + "-board"` → กล่องล่าง ชื่อ user07-board ว่างทันทีหลังบอกลา (ภาพ ①)
+② `result = mqtt.disconnect()` → ขั้น 3 คืน True is_connected False (ภาพ ②)
 
 </div>
 
@@ -553,7 +553,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 <p style="font-size:.7em;margin:.3em 0"><b>กติกาข้อ 4</b> client id ไม่เกิน 23 ไบต์ ใช้ได้ A-Z a-z 0-9 <code>_</code> <code>-</code> จับคู่แล้ว <b>client id ต้องเท่ากับชื่อที่จับคู่</b> ไม่อย่างนั้น Scene ไม่ให้เข้า สองตัวใช้ id เดียวกัน ตัวเก่าถูกเตะออก <b>ผลัดกันหลุดทั้งคาบ</b></p>
 </div>
 
-<div class="shot"><img src="img/steps/s11/s11-crop-disconnect-lower.webp" alt="ขั้น 4 และ 5 กับกล่อง ชื่อว่างทันทีหลังบอกลา ของจอ aiot-s10-07" style="max-height:110px"></div>
+<div class="shot"><img src="img/steps/s11/s11-crop2-disconnect-lower.webp" alt="ขั้น 4 และ 5 กับกล่อง ชื่อว่างทันทีหลังบอกลา ของจอ aiot-s10-07" style="max-height:110px"></div>
 <div class="credit">ภาพจาก BENTO Emulator ขยายครึ่งล่างของจอ</div>
 
 
@@ -563,7 +563,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 
 <div class="cols">
 <div class="c55">
-<div class="shot"><img src="img/steps/s11/s11-crop-pair-roles.webp" alt="ฟอร์มจับคู่บอร์ด เลข 1 บทบาท ผู้ควบคุม เลข 2 หัวข้อ weather/gateway/status ที่ติ๊กให้สั่งงาน" style="max-height:200px"></div>
+<div class="shot"><img src="img/steps/s11/s11-crop2-pair-roles.webp" alt="ฟอร์มจับคู่บอร์ด เลข 1 บทบาท ผู้ควบคุม เลข 2 หัวข้อ weather/gateway/status ที่ติ๊กไว้" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO Scene (ขยายจากฟอร์ม จับคู่บอร์ด) หัวข้อในภาพเป็นของระบบสภาพอากาศ</div>
 <div class="think"><b>ทายก่อน:</b> reTerminal ส่ง <code>elder/dev/eva-07/cmd</code> ซึ่งเป็นพื้นที่ของ Eva Kit จะเกิดอะไร? <span style="color:#78909c">(ตอบ: ถูกตัดการเชื่อมต่อทันที)</span></div>
 </div>
@@ -575,24 +575,27 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 ```python
 # Eva Kit: ไม่มี Modbus อ่าน PLC ไม่ได้ (ไม่ใช้ PLC_PORT)
 # reTerminal (ตัวอย่างระดับกลาง)
+# hmi-machine-control-scene-mid
+T_CMD = PREFIX + "gateway/status"   # ② ติ๊กหัวข้อนี้
 PL["c"] = modbus.TCP(PLC_HOST, port=PLC_PORT,
                      unit=PLC_UNIT, timeout=1.0)
-
+# s11_reterminal_eva_link.py
 mqtt.subscribe(T_EVA)       # หัวข้อเต็ม ไม่ใช้ elder/#
 listen()                    # อ่านก่อน subscribe ถัดไป
 mqtt.subscribe(T_EVA_ACK)
+mqtt.publish(T_EVA_CMD, json.dumps(cmd))   # ① ส่งคำสั่งได้
 ```
 
 <p><b>ข้อ 5</b> พอร์ต Modbus ตาม <code>PLC_PORT</code> ในกล่อง 5 บรรทัด ชุดที่ไม่มี PLC ได้ <code>PLC_PORT = 0</code> <b>ข้อ 7</b> ใช้หัวข้อเต็ม และไม่ subscribe หัวข้อที่ตัวเองส่ง</p>
 </div>
 </div>
 
-<div class="credit"><a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> (ค้นไม่เจอบน Eva Kit เปิดบน reTerminal หรือ Emulator) หัวไฟล์ <a href="https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid" target="_blank">hmi-datacenter-scene-mid</a></div>
+<div class="credit">subscribe publish: s11_reterminal_eva_link.py <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> (ค้นไม่เจอบน Eva Kit เปิดบน reTerminal หรือ Emulator) หัวไฟล์ <a href="https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid" target="_blank">hmi-datacenter-scene-mid</a></div>
 
 <div class="dots">
 
-① `modbus.TCP(PLC_HOST, port=PLC_PORT,` → reTerminal ตั้งบทบาท ผู้ควบคุม (ภาพ ①)
-② `mqtt.subscribe(T_EVA)` → ติ๊กหัวข้อที่ให้สั่งงาน ส่วนที่ฟังใช้หัวข้อเต็ม (ภาพ ②)
+① `mqtt.publish(T_EVA_CMD, json.dumps(cmd))` → ส่งคำสั่งต้องเป็น ผู้ควบคุม (ภาพ ①)
+② `T_CMD = PREFIX + "gateway/status"` → ต้องติ๊กหัวข้อนี้ในรายการ (ภาพ ②)
 
 </div>
 
@@ -687,14 +690,14 @@ def send(now_too):   # ③ ยังไม่มีค่าแรก = ไม�
 
 </div>
 <div>
-<div class="shot"><img src="img/steps/s11/s11-crop-code-to-screen.webp" alt="Scene ระบบอากาศ เลข 1 แถวหัวข้อในแผงข้อความ MQTT เลข 2 ชื่อบอร์ดที่จับคู่ เลข 3 ค่าบนชิ้น" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO Scene (ระบบอากาศ ตัวอย่างกลไกเดียวกัน)</div>
+<div class="shot"><img src="img/steps/s11/s11-crop2-code-to-screen.webp" alt="Scene ระบบอากาศ เลข 1 แถวหัวข้อในแผงข้อความ MQTT เลข 2 ชื่อบอร์ด eva-weather เลข 3 ต่อแล้ว รอค่าแรก" style="max-height:300px"></div>
+<div class="credit">ภาพแทนจาก BENTO Scene ระบบอากาศ (หัวข้อเป็น weather/ ไม่ใช่ dev/&lt;ชื่อ&gt;/telemetry และค่าบนชิ้นมาจากระบบจำลอง ไม่ใช่ Eva Kit)</div>
 
 <div class="dots">
 
-① `def make_topics(who):` → แถวหัวข้อในแผงข้อความ MQTT (ภาพ ①)
-② `L["who"] = p["device_id"]` → ชื่อบอร์ดที่จับคู่ในรายการ บอร์ด (ภาพ ②)
-③ `def send(now_too):` → ค่าที่ส่งแล้วขึ้นบนชิ้นใน Scene (ภาพ ③)
+① `def make_topics(who):` → แต่ละแถวในแผงข้อความคือหนึ่งหัวข้อ (ภาพนี้เป็นหัวข้อ weather/) (ภาพ ①)
+② `L["who"] = p["device_id"]` → ชื่อบอร์ดที่จับคู่ eva-weather ในรายการ บอร์ด (ภาพ ②)
+③ `if not L["live"] or V["value"] is None:` → ต่อแล้ว รอค่าแรก ยังไม่ส่ง (ภาพ ③)
 
 </div>
 </div>
@@ -856,8 +859,8 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 <div class="play">
 <div>
-<div style="overflow:hidden;width:333px;height:204px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/rb_eva_local_08.webp" alt="รายการบอร์ดในแผงต่อบอร์ด bento-weather-basic ต่ออยู่ และ eva-weather ต่อแล้ว" style="display:block;max-width:none;width:2040px;margin:-348px 0 0 -24px;filter:none"></div>
-<div class="credit">ภาพจาก BENTO Scene (ขยายจากรายการ บอร์ด) ผ่านแล้วต้องเห็นชื่อ Eva Kit ของคุณตรงนี้</div>
+<div class="shot"><img src="img/steps/s11/s11-crop2-boards-list.webp" alt="รายการบอร์ดของ Scene eva-weather ต่อแล้ว รอค่าแรก เลข 1" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Scene ระบบอากาศ (ตัดจากรายการ บอร์ด ขยายจากภาพเต็ม) ของคุณต้องขึ้นชื่อ eva-&lt;เลขโต๊ะ&gt; แบบนี้</div>
 </div>
 <div>
 <ol class="steps">
@@ -888,7 +891,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จออ่านค่าจริงจากลูกบิดแล้วส่งออก" style="max-height:180px"></div>
-<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board" target="_blank">aiot-s10-08-real-sensor-leaves-the-board</a> ที่ไฟล์ของเรายืมวิธีอ่านลูกบิดมา ใช้ลูกบิดของ Eva Kit (reTerminal ไม่มีลูกบิด)</div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board" target="_blank">aiot-s10-08-real-sensor-leaves-the-board</a> ที่ไฟล์ของเรายืมวิธีอ่านลูกบิด (จอจำลอง ไม่ใช่ Eva Kit จริง)</div>
 </div>
 <div>
 <ol class="steps">
@@ -964,7 +967,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s11/s11-p25-gap.webp" alt="BENTO IDE เลข 2 บรรทัดแรกของไฟล์ link ที่วางเหนือ while True เลข 3 สามบรรทัด T_EVA T_EVA_ACK T_EVA_CMD ที่ต้องแก้ ret-07" style="max-height:230px"></div>
+<div class="shot"><img src="img/steps/s11/s11-crop2-link-lines.webp" alt="BENTO IDE บรรทัด 971 ถึง 973 ของไฟล์ link เลข 1 T_EVA เลข 2 T_EVA_ACK เลข 3 T_EVA_CMD" style="max-height:230px"></div>
 
 ```python
 T_EVA = PREFIX + "dev/ret-07/in/eva"
@@ -972,7 +975,7 @@ T_EVA_ACK = PREFIX + "dev/ret-07/in/ack"
 T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 ```
 
-<div class="credit">ภาพจาก BENTO IDE เลข 2 และ 3 ตรงกับขั้น 2 และ 3 (ขั้น 1 และ 4 ไม่อยู่ในภาพ) สามบรรทัดที่ต้องแก้ <code>ret-07</code> ในไฟล์ link</div>
+<div class="credit">ภาพจาก BENTO IDE บรรทัด 971 ถึง 973 ของไฟล์ link เลข 1 2 3 คือสามบรรทัดที่ต้องแก้ <code>ret-07</code> (ขั้น 3)</div>
 </div>
 <div>
 <ol class="steps">
@@ -989,8 +992,9 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 <div class="dots">
 
-② `# s11_reterminal_eva_link.py` → หัวไฟล์ link ที่วางเหนือ while True (ภาพ ②)
-③ `T_EVA = PREFIX + "dev/ret-07/in/eva"` → สามบรรทัดที่ต้องแก้ ret-07 (ภาพ ③)
+① `T_EVA = PREFIX + "dev/ret-07/in/eva"` → บรรทัด 971 หัวข้อที่รับค่า Eva (ภาพ ①)
+② `T_EVA_ACK = PREFIX + "dev/ret-07/in/ack"` → บรรทัด 972 หัวข้อที่รับผลตอบ (ภาพ ②)
+③ `T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"` → บรรทัด 973 หัวข้อคำสั่งถึง Eva (ภาพ ③)
 
 </div>
 
