@@ -196,6 +196,7 @@ Embedded Systems Integration คาบ 10 / 15
 ## วันนี้ทำอะไร (ต่อ 2)
 
 <div class="tip" style="font-size:.7em"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b> ได้เลย ยังไม่มี Scene ก็รันได้ (ป้าย SIM)<br>ชอบอ่านหลัก: อ่านหน้า "LVGL ขั้น 8 ต่อ: ภาษาสถานะ สี จังหวะ คำ และเสียงตรงกันทุกช่องทาง" ก่อน<br>ชอบดูตัวอย่าง: ปลายทางของวันนี้อยู่ในหน้า "งานรวม (ระดับ 5): ผ่านกรรมการทั้งสองคน"</div>
+<!-- emu-ok: a ตัวอย่าง mid เป็นของ Dev Kit ไม่มีบนบอร์ดของผู้เรียน อ่านใน Emulator เท่านั้น -->
 
 <div class="timeline">
 <div style="flex:10;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
@@ -207,7 +208,9 @@ Embedded Systems Integration คาบ 10 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<div class="credit">ภาพภารกิจจาก BENTO Scene 0.7.3 ลงบอร์ด reTerminal ทำเองได้ ทำทุกกิจกรรมบน BENTO Emulator ได้ (บอร์ดมีปัญหา: Run on Emulator) ขั้นต่อ Scene จริงบนบอร์ดและต่อ PLC โค้ชสาธิต ตัวอย่างที่ Eva ไม่มีอ่านใน Emulator เท่านั้น ใบงาน sessions/s10-scene-missions/README.md</div>
+<p style="font-size:.7em;margin:.3em 0"><b>ลงบอร์ด reTerminal</b> ทำเองได้ ขั้นต่อ Scene จริงบนบอร์ดและต่อ PLC โค้ชสาธิต บอร์ดมีปัญหา: Run on Emulator ทำได้ทุกกิจกรรม</p>
+
+<div class="credit">ภาพภารกิจจาก BENTO Scene 0.7.3 ตัวอย่างที่ Eva ไม่มีอ่านใน Emulator เท่านั้น ใบงาน sessions/s10-scene-missions/README.md</div>
 
 ---
 
@@ -451,6 +454,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <li><span>ใน IDE เลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code> วางทับ แล้วกด <b>Run on Emulator</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แผง <b>ต่อบอร์ด</b> ขึ้นชื่อบอร์ดของตัวอย่าง (ในภาพ <code>bento-pos-basic-…</code>) พร้อมคำว่า <b>Connected</b></div>
+<!-- emu-ok: c ต่อ Emulator เข้า Scene ก่อน Scene 0.7.4 บอร์ดที่จับคู่ส่งใต้ dev/ ภารกิจจึงตัดสินบน Emulator -->
 </div>
 </div>
 
@@ -505,6 +509,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <li><span>แก้บรรทัด 394 จาก <code>a.append("fridge_door_open")</code> เป็น <code>a.append("fridge_door_opn")</code> (ตัวอักษร e หายไป 1 ตัว)</span></li>
 <li><span>กด <b>Run on Emulator</b> อีกครั้ง ที่ Scene กด <b>เริ่ม</b> ภารกิจ <code>fridge_door</code> ใหม่ อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span></li>
 </ol>
+<!-- emu-ok: c ภารกิจตัดสินบน Emulator เพราะบอร์ดที่จับคู่ส่งใต้ dev/ ก่อน Scene 0.7.4 -->
 <div class="see"><b>ควรเห็น</b> การ์ดขึ้น <b>ไม่ผ่าน</b> ข้อ 1 และค่าตอนตัดสินบอกว่า <code>gateway.status.alarms</code> ไม่มี <code>fridge_door_open</code> แถบบนของ Scene ขึ้นชื่อที่สะกดผิด <code>fridge_door_opn</code></div>
 </div>
 </div>
@@ -515,6 +520,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <div class="tip" style="font-size:.7em"><b>ทำเอง:</b> โค้ชแก้ชื่อแล้วรันจริงแล้วได้ไม่ผ่านอีก 5 ตัว (ใช้ตัว basic ของระบบเดียวกัน): <code>grid_overvoltage</code>→<code>grid_overvolt</code>, <code>air_low</code>→<code>air_lo</code>, <code>srv_temp_high</code>→<code>srv_temp_hi</code>, <code>man_trap_FZ2</code>→<code>man_trap_FZ3</code> (บรรทัด 554 ของ <code>hmi-logistics-scene-basic</code>), <code>{"route":</code>→<code>{"rte":</code> (บรรทัด 675 ของ <code>hmi-city-ops-scene-basic</code>) ค้นชื่อด้วย Ctrl+F</div>
 
+<!-- emu-ok: c ภารกิจตัดสินบน Emulator เพราะบอร์ดที่จับคู่ส่งใต้ dev/ ก่อน Scene 0.7.4 -->
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ยังขึ้นผ่าน แปลว่า Emulator ยังรันโค้ดเก่า กด <b>Run on Emulator</b> ใหม่ก่อนกด <b>เริ่ม</b> ส่วน supervisory (security) กับ med_cabinet (elder care) ไม่มีผลแก้ชื่อที่ใช้ได้ อย่าใช้สองตัวนี้ทำขั้นนี้</div>
 
 ---
@@ -555,7 +561,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <li><span><b>ตั้งค่า</b> มุมขวาบน › <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> › เลื่อนถึง <b>การเข้าถึง Modbus</b></span></li>
 <li><span>ช่อง <b>ระบบ</b> เลือกระบบของเราเอง (ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่)</span></li>
 <li><span>เปิดสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b></span></li>
-<li><span>ลงบอร์ด reTerminal (โค้ชสาธิต): ช่อง <b>เพิ่มที่อยู่</b> ใส่ IP ของ reTerminal › <b>เพิ่ม</b></span></li>
+<li><span>ลงบอร์ด reTerminal: ช่อง <b>เพิ่มที่อยู่</b> ใส่ IP ของ reTerminal › <b>เพิ่ม</b></span></li>
 <li><span><b>ยืนยันว่าเป็นเจ้าของ</b>: ใส่ <b>รหัสลับของเจ้าของ</b> › <b>ยืนยัน</b> (ใช้ได้ 5 นาที)</span></li>
 <li><span>รายการ <b>เครื่องที่เชื่อมต่อได้</b> ขึ้น IP นั้น</span></li>
 <li><span>กด ✕</span></li>
@@ -582,18 +588,17 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <figure><img src="img/ex/modbus-tank-pump.webp" alt="จอ modbus-tank-pump สถานีสูบน้ำ ระดับน้ำ 51.8 เปอร์เซ็นต์" style="max-height:150px"><figcaption><a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> (ฟาร์มผัก)</figcaption></figure>
 <figure><img src="img/ex/modbus-register-browser.webp" alt="จอ modbus-register-browser ตารางรีจิสเตอร์ทุกแถว" style="max-height:150px"><figcaption><a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> (สายบรรจุขวด PET)</figcaption></figure>
 </div>
-<div class="credit">บน: BENTO Scene 0.6.9 IP ในภาพถูกปิดไว้ เลข 1 ตรงกับคำใบ้ 1 ล่าง: BENTO Emulator ตัวอย่าง Modbus ทุกตัวอ่านใน Emulator เท่านั้น เปิดด้วยลิงก์ <code>modbus-tank-pump</code> บน Eva จะขึ้น "ui: create failed" เพราะหน่วยความจำภาพไม่พอ</div>
+<div class="credit">บน: BENTO Scene 0.6.9 IP ในภาพถูกปิดไว้ เลข 1 ตรงกับคำใบ้ 1 ล่าง: BENTO Emulator ตัวอย่าง Modbus ไม่ใช้กับ Eva Kit เปิดด้วยลิงก์ <code>modbus-tank-pump</code> บน Eva จะขึ้น "ui: create failed" เพราะหน่วยความจำภาพไม่พอ</div>
 </div>
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> หลังเล่นเหตุถังน้ำต่ำ ค่าในแผงกับการ์ดจะเปลี่ยนพร้อมกันไหม</div>
 <ol class="steps">
 <li><span>Scene: ระบบที่มี PLC จุด PLC สีเขียว จด <b>Modbus TCP</b> และ <b>Unit ID</b></span></li>
 <li><span>แผงรีจิสเตอร์ › <b>ค่าวัด</b> › ช่องระดับถังหรือขวดดี ÷10 เทียบการ์ด</span></li>
-<li><span>IDE: เปิดตัวอย่าง Modbus › <b>Open in Python</b> › <b>Run on Emulator</b></span></li>
+<li><span>IDE: เปิดตัวอย่าง Modbus › <b>Open in Python</b> › วางกล่อง 5 บรรทัดทับบรรทัด 1–6 › <b>Program to Device</b> ลง reTerminal (ครั้งแรกใส่ BENTO PIN) ได้คอลัมน์ที่ 3 และการ์ด <b>บอร์ดอ่าน PLC</b> นับเพิ่ม <b>บอร์ดมีปัญหา: Run on Emulator</b></span></li>
 <li><span>เล่นเหตุ 1 อย่าง แล้วกด <b>รีเซ็ตระบบ</b> จดค่าทั้งสามช่วง</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตาราง 3 แถว (ก่อนเหตุ หลังเหตุ หลังรีเซ็ต) × 2 คอลัมน์ (การ์ด, แผง ÷10) ต่างกันไม่เกิน 0.1</div>
-<div class="hasb"><b>ลงบอร์ด reTerminal</b> (โค้ชสาธิต) วางกล่อง 5 บรรทัดทับบรรทัด 1–6 กด <b>Program to Device</b> ได้คอลัมน์ที่ 3 คือจอ reTerminal และการ์ด <b>บอร์ดอ่าน PLC</b> นับเพิ่ม</div>
 </div>
 </div>
 
@@ -706,6 +711,7 @@ def send():            # 529
 <li><span>หาคำบอกสถานะบนจอทุกคำ (มุมบน การ์ดน้ำมัน การ์ด PLC ปุ่มแถวล่าง) จดว่าแต่ละคำใช้สีอะไร</span></li>
 <li><span>วงคำที่ใช้สีขัดกับหลัก "ปกติเป็นสีเทา" เก็บไว้เป็นตัวเลือกของกิจกรรม 4</span></li>
 </ol>
+<!-- emu-ok: a ตัวอย่าง mid เป็นของ Dev Kit ไม่มีบนบอร์ดของผู้เรียน อ่านใน Emulator เท่านั้น -->
 <div class="see"><b>ควรเห็น</b> ทุกสถานะมีคำกำกับ เช่น <b>ปกติ</b> สีเขียว <b>SIM</b> ตามด้วยข้อความสีเหลือง <b>แผนที่ไม่ตรง (another map)</b> สีส้ม</div>
 </div>
 </div>
@@ -741,7 +747,7 @@ def send():            # 529
 <p style="font-size:.78em;margin:.2em 0"><b>เป้า</b> เปลี่ยนจอ 1 อย่างตามประโยคปัญหาคาบ 9 ด้วยภาษาสถานะ เช่น ค่าปกติเป็นสีเทา คำเตือนขึ้นบนสุด ตัวเลขใหญ่พอให้อ่านจากอีกฝั่งห้อง แล้วให้ Scene ตรวจซ้ำ</p>
 <p style="font-size:.7em;margin:.2em 0"><b>คำใบ้</b> ① ตัวอย่างจากกิจกรรม 1 › <b>Open in HMI Studio</b> ② คลิกชิ้นบนจอ ③ แก้ที่แผงขวา ④ <b>Emulator</b> บนแถบของ Studio ทดสอบกับเหตุเดิม ⑤ <b>Download .py</b> › ที่ Scene กด <b>ตรวจอีกไฟล์</b> แล้ว <b>Save Project</b> เก็บ <code>.zip</code> ไว้คาบ 11<br>ใช้ Studio ไม่คล่อง ดูคาบ 6 หน้า "กิจกรรม 3 ขั้น 1: เปิดแถวเดิมใน HMI Studio"</p>
 <div class="see"><b>ผ่านเมื่อ</b> มีภาพจอก่อน/หลัง ผลตรวจครั้งที่สองไม่มีข้อไหนแย่ลง และบอกได้ 1 ประโยคว่าแก้เพื่อใคร</div>
-<div class="hasb"><b>ลงบอร์ด reTerminal</b> (โค้ชสาธิต) กด <b>Program to Device</b> ลง reTerminal แล้วทดสอบกับเหตุเดิม <b>บอร์ดมีปัญหา:</b> Run on Emulator ใช้ผลบน Emulator</div>
+<div class="hasb"><b>ลงบอร์ด reTerminal</b> กด <b>Program to Device</b> ลง reTerminal (ครั้งแรกใส่ BENTO PIN) แล้วทดสอบกับเหตุเดิม <b>บอร์ดมีปัญหา:</b> Run on Emulator ใช้ผลบน Emulator</div>
 </div>
 </div>
 
@@ -791,7 +797,7 @@ def send():            # 529
 <li><span><b>ทั้งทีม</b> สร้างสำเนา 1 ไฟล์ → <b>Cmd+S</b> (Windows: Ctrl+S) → ส่ง <code>.bentoscene</code> ให้เพื่อน</span></li>
 <li><span><b>งานของฉัน</b> เปิดบนเครื่องตัวเอง → <b>B</b> → วางชิ้นของจุดที่ฉันดูแล → <b>Enter</b> ตั้งชื่อ</span></li>
 <li><span>เลือกชิ้นเดียว → <b>เพิ่มอุปกรณ์</b> ติ๊ก 1 ตัว → <b>B</b> → <b>Cmd+S</b></span></li>
-<li><span>คัดลอก 5 บรรทัดใหม่ เลือกบรรทัด 1–6 วางทับ → <b>Run on Emulator</b> ลงบอร์ด reTerminal (โค้ชสาธิต): จับคู่ reTerminal ใหม่ → <b>LIVE</b></span></li>
+<li><span>คัดลอก 5 บรรทัดใหม่ เลือกบรรทัด 1–6 วางทับ → จับคู่ reTerminal ใหม่ (ใส่ BENTO PIN) → <b>Program to Device</b> → <b>LIVE</b> <b>บอร์ดมีปัญหา: Run on Emulator</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> แถบบนเป็นชื่อหน้างานของทีม ชิ้นของฉันมีแถวใน <b>อุปกรณ์และเซนเซอร์ที่ผูก</b> บอกได้ว่าคนหน้างานต้องรู้อะไรจากจุดนั้น <b>บอร์ดมีปัญหา</b> ใช้ Emulator ได้ครบทุกขั้น</div>
 </div>
@@ -811,12 +817,12 @@ def send():            # 529
 <div>
 <div style="overflow:hidden;width:584px;height:214px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจผ่านครบทุกข้อ" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div>
 <div style="overflow:hidden;width:584px;height:126px;border-radius:10px;border:1px solid #cfd8dc;margin-top:10px"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ ข้อ 10 ถึง 13 ตรวจตอนรัน" style="display:block;max-width:none;width:612px;margin:-664px 0 0 -14px;filter:none"></div>
-<div class="credit">ภาพจาก BENTO Scene หลักฐานที่ต้องมี: ภารกิจผ่าน และข้อ 10–13 ที่ต้องพิสูจน์ตอนรัน</div>
+<div class="credit">ภาพจาก BENTO Scene หลักฐาน: ภารกิจผ่าน และข้อ 10–13 ที่ต้องพิสูจน์ตอนรัน</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>กด <b>Run on Emulator</b> กับจอที่ปรับแล้ว (ลงบอร์ด reTerminal โค้ชสาธิต: <b>Program to Device</b> รอป้าย <b>LIVE</b>)</span></li>
-<li><span>แตะ <b>ส่งสถานะ</b> 1 ครั้ง<br>กด <b>ใช้ ×N</b> ถ้าขึ้น<br>กด <b>เริ่ม</b> ภารกิจเดิมอีกครั้ง</span></li>
+<li><span>ลงบอร์ด reTerminal: กด <b>Program to Device</b> กับจอที่ปรับแล้ว รอป้าย <b>LIVE</b></span></li>
+<li><span>ภารกิจตัดสินบน Emulator (บอร์ดที่จับคู่ส่งใต้ <code>dev/</code>) กด <b>Run on Emulator</b> แล้วแตะ <b>ส่งสถานะ</b> 1 ครั้ง<br>กด <b>ใช้ ×N</b> ถ้าขึ้น<br>กด <b>เริ่ม</b> ภารกิจเดิมอีกครั้ง</span></li>
 <li><span>ถ่ายวิดีโอ 10 วินาทีตอนจอเปลี่ยนเป็นเตือน</span></li>
 <li><span>เขียนหลักฐานข้อ 10–13 ว่าแต่ละข้อพิสูจน์ด้วยอะไร</span></li>
 </ol>
@@ -825,6 +831,7 @@ def send():            # 529
 </div>
 </div>
 
+<!-- emu-ok: c ภารกิจตัดสินบน Emulator เพราะบอร์ดที่จับคู่ส่งใต้ dev/ ก่อน Scene 0.7.4 -->
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① เคยผ่านแต่ตอนนี้ไม่ผ่าน แปลว่าการแก้ไปลบส่วนที่ส่งคำเตือน ให้เทียบโค้ดนอกบรรทัดเครื่องหมาย Studio ② จอเตือนแต่ไม่ผ่าน แปลว่าจอแสดงแต่ไม่ส่ง <code>gateway/status</code></div>
 
 ---
@@ -861,7 +868,7 @@ def send():            # 529
 
 <div class="quest" style="font-size:.7em"><b class="lv">ผสมจริง + จำลอง ขั้น B</b> เห็นว่าบอร์ดจริงสั่ง PLC จำลองได้ และ Scene เป็นคนตัดสิน <b>ทำ:</b> ใช้ภารกิจของกลุ่มจากสนามของฉัน (เช่น <code>auto_fill</code> ที่เติมถังผ่าน PLC จำลอง อ่านใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-farm-scene-mid</code>) เขียน 3 บรรทัด: ใครสั่ง ใครทำ ใครตัดสิน <b>ผ่านเมื่อ:</b> ตอบครบ 3 บรรทัด และแนบภาพการ์ดผลของภารกิจ (ผ่านหรือไม่ผ่านก็ได้ พร้อมค่าตอนตัดสิน) ช่อง <b>ที่มา</b> ในแผงข้อความบอกว่าค่ามาจาก <b>บอร์ด</b> หรือ <b>Scene</b> ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
 
-<div class="quest" style="font-size:.7em;background:#f1f8e9;border-color:#7cb342"><b class="lv" style="background:#558b2f">ลองต่อเอง</b> <a href="https://ide.bentoedge.com/?example=aiot-s04-16-swipe-scroll-focus" target="_blank"><code>aiot-s04-16-swipe-scroll-focus</code></a> ปัด เลื่อน และโฟกัสบนจอสัมผัส กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b> จดว่าจอตอบการปัดกับการแตะต่างกันอย่างไร</div>
+<div class="quest" style="font-size:.7em;background:#f1f8e9;border-color:#7cb342"><b class="lv" style="background:#558b2f">ลองต่อเอง</b> <a href="https://ide.bentoedge.com/?example=aiot-s04-16-swipe-scroll-focus" target="_blank"><code>aiot-s04-16-swipe-scroll-focus</code></a> ปัด เลื่อน และโฟกัสบนจอสัมผัส กด <b>Open in Python</b> แล้ว <b>Program to Device</b> ลง Eva Kit (<b>บอร์ดมีปัญหา: Run on Emulator</b>) จดว่าจอตอบการปัดกับการแตะต่างกันอย่างไร</div>
 
 <div class="credit">ภาพจาก BENTO Scene คู่มือฯ ส่วนที่ 3 บทที่ 19 22 23 สำเนาระบบมีคำนำหน้าของตัวเอง ต้องคัดลอก 5 บรรทัดและจับคู่ใหม่</div>
 
