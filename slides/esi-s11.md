@@ -415,7 +415,7 @@ Embedded Systems Integration คาบ 11 / 15
 </div>
 
 <div class="shot"><img src="img/steps/s11/s11-crop2-rt-emulator.webp" alt="Emulator reTerminal ปุ่ม F1 เลข 1 และแถว USR LED เลข 2" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO Emulator reTerminal (ยังไม่ต่อ Scene มุมจอจึงขึ้น NO BROKER) ① ปุ่ม F1 ที่กดค้าง ② ป้าย USR LED: on</div>
+<div class="credit">ภาพจาก BENTO Emulator reTerminal ① ปุ่ม F1 ที่กดค้าง ② ป้าย USR LED: on (วงกลมเลขในภาพมาจากภาพต้นฉบับ)</div>
 
 
 ---
@@ -513,8 +513,8 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s11/s11-crop2-disconnect-dots.webp" alt="จอ aiot-s10-07 ออกกลางคันแล้วกลับมาใหม่ ห้าขั้น เลข 1 กล่องชื่อ user07-board ว่างทันทีหลังบอกลา เลข 2 ขั้น 3 disconnect()" style="max-height:220px"></div>
-<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank">aiot-s10-07-disconnect-frees-id</a> (บรรทัดใน dots มาจากตัวอย่างนี้ ไม่ใช่ CLIENT ของโค้ดข้างล่าง) หลังใส่บัญชีห้องเรียนที่บรรทัด 21–22 (ชื่อ user07 เป็นชื่อสมมติ) ถ้าไม่ใส่ จะหยุดที่ขั้น 1 "ต่อ broker ไม่ได้"</div>
+<div class="shot"><img src="img/steps/s11/s11-crop2-disconnect-dots.webp" alt="จอ aiot-s10-07 ออกกลางคันแล้วกลับมาใหม่ ห้าขั้น เลข 1 กล่องชื่อของคุณตามด้วย -board ว่างทันทีหลังบอกลา เลข 2 ขั้น 3 disconnect()" style="max-height:220px"></div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank">aiot-s10-07-disconnect-frees-id</a> (บรรทัดใน dots มาจากตัวอย่างนี้ ไม่ใช่ CLIENT ของโค้ดข้างล่าง) หลังใส่บัญชีห้องเรียนที่บรรทัด 21–22 ถ้าไม่ใส่ จะหยุดที่ขั้น 1 "ต่อ broker ไม่ได้"</div>
 
 ```python
 DEVICE = "eva-07"                     # เลขโต๊ะ ไม่ใช้ชื่อจริงหรือรหัสประจำตัว
@@ -534,7 +534,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 
 <div class="dots">
 
-① `CLIENT_ID = USERNAME + "-board"` → กล่องล่าง ชื่อ user07-board ว่างทันทีหลังบอกลา (ภาพ ①)
+① `CLIENT_ID = USERNAME + "-board"` → กล่องล่าง ชื่อของคุณ-board ว่างทันทีหลังบอกลา (ภาพ ①)
 ② `result = mqtt.disconnect()` → ขั้น 3 คืน True is_connected False (ภาพ ②)
 
 </div>
