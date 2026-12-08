@@ -212,7 +212,7 @@ Embedded Systems Integration คาบ 6 จาก 15
 <div style="flex:15;background:#37474f"><b>2:45</b>ด่าน + สรุป</div>
 </div>
 
-<div class="credit">ทุกขั้นทำบน BENTO Emulator ได้ ขั้นที่ใช้ reTerminal จริงมีป้าย "ถ้ามีบอร์ด" ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย ใบงาน sessions/s06-reterminal-hmi/README.md</div>
+<div class="credit">ทุกขั้นทำบน reTerminal ของเราได้ บอร์ดมีปัญหา: Run on Emulator ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย ใบงาน sessions/s06-reterminal-hmi/README.md</div>
 
 ---
 
@@ -266,6 +266,7 @@ Embedded Systems Integration คาบ 6 จาก 15
 ---
 
 <!-- _class: sec -->
+<!-- dense-ok: ตารางเตรียมตัว 3 ภาพ ตารางเดียวแยกไม่ได้ -->
 
 <div class="when">0:20 – 0:40 ปูพื้น + ลองเล่น</div>
 
@@ -309,16 +310,16 @@ Embedded Systems Integration คาบ 6 จาก 15
 </div>
 </div>
 <div>
-<div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> ถ้าโปรแกรมหลับ 3 วินาทีทุกรอบ แตะปุ่มบนจอแล้วจะเกิดอะไร</div>
+<div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> ถ้าโปรแกรมหลับ 3 วินาทีทุกรอบ แตะปุ่มแล้วเกิดอะไร</div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
+<li><span><b>เลือกบอร์ดใน Welcome ก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>แตะปุ่ม <b>เปิด/ปิดปั๊ม</b> บนจอ Emulator ดูคำ "ปั๊ม P-1: เดิน"</span></li>
 <li><span>แก้ 1 จุด: บรรทัดสุดท้าย <code>time.sleep_ms(50)</code> เป็น <code>3000</code> กด <b>Run on Emulator</b> แล้วแตะปุ่มอีกครั้ง</span></li>
 <li><span>แก้ <code>3000</code> กลับเป็น <code>50</code></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> รอบแรกจอตอบทันที พอหลับ 3 วินาที การแตะรอในคิวจนกว่า <code>ui.poll()</code> รอบถัดไป</div>
-<div class="tip">LVGL ไม่ปลอดภัยเมื่อหลายงานเรียกพร้อมกัน บอร์ดจึงให้ GFX task บน CM55 แตะคนเดียว Python แค่ฝากคำสั่งเข้าคิว</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แตะแล้วไม่มีอะไรเปลี่ยนเลย ดูว่าแถบบนของ Emulator ยังขึ้นว่ารันอยู่ ถ้าหยุดแล้ว กด <b>Run on Emulator</b> ใหม่</div>
+<div class="tip">LVGL ไม่ปลอดภัยเมื่อหลายงานเรียกพร้อมกัน จึงให้ GFX task บน CM55 แตะคนเดียว Python ฝากคำสั่งเข้าคิว</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แตะแล้วไม่เปลี่ยน ดูแถบบนของ Emulator ว่ายังรันอยู่ ถ้าหยุดแล้ว กด <b>Run on Emulator</b> ใหม่</div>
 </div>
 </div>
 
@@ -409,12 +410,17 @@ Embedded Systems Integration คาบ 6 จาก 15
 <tr><td><b>แท็บ หลายหน้า</b></td><td>Eva Kit: <a href="https://ide.bentoedge.com/?example=aiot-s04-10-tabview-second-screen" target="_blank"><code>aiot-s04-10-tabview-second-screen</code></a> reTerminal: จอ 3 ระดับหน้าที่แล้ว</td><td><code>ui.Tabview</code> กับ <code>add_tab()</code> หรือล้างจอแล้วสร้างหน้าใหม่</td></tr>
 <tr><td><b>จานสีสถานะ</b></td><td>กิจกรรม 1 ขั้น 1 (แก้ <code>AIR_LOW</code>)</td><td>ตั้งสีทีละชิ้นด้วย <code>.color()</code></td></tr>
 <tr><td><b>ภาษาไทย</b></td><td>ภาพจอ reTerminal จริงทางซ้าย</td><td>เลือกได้แค่ขนาดด้วย <code>value=</code> ไทยใช้ 20 ขึ้นไป</td></tr>
-<tr><td><b>เสียงตอบรับ (ลำโพง)</b></td><td>ถ้ามีบอร์ด Eva Kit: <a href="https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback" target="_blank"><code>aiot-s04-05-sound-feedback</code></a> แตะ <b>ยืนยัน</b> ได้ยินเสียง ตัวนับบนจอเดิน</td><td><code>ui.sfx()</code> และ <code>ui.tone()</code> ดังเฉพาะตอนสถานะเปลี่ยน</td></tr>
+<tr><td><b>เสียงตอบรับ (ลำโพง)</b></td><td>Eva Kit: <a href="https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback" target="_blank"><code>aiot-s04-05-sound-feedback</code></a> แตะ <b>ยืนยัน</b> ได้ยินเสียง ตัวนับบนจอเดิน</td><td><code>ui.sfx()</code> และ <code>ui.tone()</code> ดังเฉพาะตอนสถานะเปลี่ยน</td></tr>
 </tbody></table>
+</div>
+</div>
+
+---
+
+## LVGL ขั้น 5: กล่อง แท็บ สี ไทย และเสียง จาก Eva Kit ถึง reTerminal (ต่อ)
+
 <div class="tip">สีเทา = ปกติ สีเด่นเฉพาะตอนผิดปกติ เตือนใช้สีคู่กับรูปทรงและคำ คนตาบอดสีจึงอ่านได้ เสียงตอบรับช่วยคนที่มองจอไม่ถนัดรู้ว่าเครื่องรับคำสั่งแล้ว</div>
 <div class="no">โมดูล <code>ui</code> ที่เราใช้ไม่มี style, flex/grid, lv_timer และการเลือกฟอนต์ ของเหล่านี้อยู่ในหน้าจอของเฟิร์มแวร์ที่เขียนด้วย C วันนี้รู้เป็นแนวคิด มือเราใช้ <code>.color()</code> <code>parent=</code> และลูปที่มี <code>ui.poll()</code></div>
-</div>
-</div>
 
 ---
 
@@ -424,7 +430,7 @@ Embedded Systems Integration คาบ 6 จาก 15
 
 # กิจกรรมของวันนี้
 
-<div class="lead">ทำคนเดียวได้ทุกกิจกรรมบน BENTO Emulator ขั้นที่ใช้ reTerminal จริงมีป้าย "ถ้ามีบอร์ด" ติดเกิน 5 นาที ดูกล่อง "ถ้าไม่เห็นแบบนี้" ก่อน แล้วค่อยเรียกโค้ช</div>
+<div class="lead">ทำคนเดียวได้ทุกกิจกรรมบน reTerminal ของตัวเอง (บอร์ดมีปัญหา: Run on Emulator) ติดเกิน 5 นาที ดูกล่อง "ถ้าไม่เห็นแบบนี้" ก่อน แล้วค่อยเรียกโค้ช</div>
 
 <div class="flow"><b>กิจกรรม 1<br>จอโรงงาน</b><i>→</i><b>กิจกรรม 2<br>จอสายงานเรา</b><i>→</i><b>กิจกรรม 3<br>แต่งใน Studio</b><i>→</i><b>กิจกรรม 4<br>ปุ่ม + .zip</b><i>→</i><b>งานรวม<br>ตรวจ 13 ข้อ</b></div>
 
@@ -445,28 +451,24 @@ Embedded Systems Integration คาบ 6 จาก 15
 <div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> ตัวเลขไหนบนจอจะใหญ่ที่สุด และอะไรบนจอจะมีสี</div>
 <ol class="steps">
 <li><span>ที่ <b>Welcome</b> เลือกการ์ด <b>BENTO RPi (reTerminal)</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> กด <b>Open in Python</b></span></li>
-<li><span>กด <b>Run on Emulator</b> มองจอ 3 วินาที แล้วหันหน้าหนี ตอบ: กี่ขวดต่อนาที ปกติไหม ค่าจริงหรือจำลอง</span></li>
-<li><span>แก้ 1 จุด: ใต้ <code># ===== ตั้งค่า =====</code> แก้ <code>AIR_LOW = 5.5</code> เป็น <code>7.0</code> แล้วกด <b>Run on Emulator</b></span></li>
+<li><span>กด <b>Program to Device</b> (ยังไม่จับคู่: ทำขั้น 2 ก่อน) มองจอ reTerminal 3 วินาที แล้วหันหน้าหนี ตอบ: กี่ขวดต่อนาที ปกติไหม ค่าจริงหรือจำลอง</span></li>
+<li><span>แก้ 1 จุด: ใต้ <code># ===== ตั้งค่า =====</code> แก้ <code>AIR_LOW = 5.5</code> เป็น <code>7.0</code> แล้วกด <b>Program to Device</b></span></li>
 <li><span>ดูบรรทัด "โต๊ะสะสม … ลม … bar" แล้วแก้กลับเป็น <code>5.5</code></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ตัวเลขใหญ่สุดคือความเร็วสาย ป้าย SIM สีเหลืองมุมล่างซ้าย หลังแก้ บรรทัดลมเปลี่ยนเป็นสีเหลือง เพราะลมจำลองราว 6.6 bar ต่ำกว่าเกณฑ์ใหม่</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> จอเป็น 800x480 แปลว่า Welcome ยังเป็น Eva Kit กลับไปเลือกการ์ดใหม่ บรรทัดลมไม่เหลือง: ดูว่าแก้ <code>AIR_LOW</code> แล้วกด <b>Run on Emulator</b> ใหม่หรือยัง</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> จอเป็น 800x480 แปลว่า Welcome ยังเป็น Eva Kit กลับไปเลือกการ์ดใหม่ บรรทัดลมไม่เหลือง: ดูว่าแก้ <code>AIR_LOW</code> แล้วกด <b>Program to Device</b> ใหม่หรือยัง · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 1 ขั้น 2 (ถ้ามีบอร์ด): จับคู่ reTerminal กับ BENTO IDE ด้วย PIN
+## กิจกรรม 1 ขั้น 2: จับคู่ reTerminal กับ BENTO IDE ด้วย PIN
 
 <div class="play">
 <div>
 <div class="duo">
 <figure><img src="img/course/rt_step2_ide_pin_card_masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE ช่อง PIN ถูกปิดไว้" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ A ขั้น 2: IDE ขึ้น PIN</figcaption></figure>
 <figure><img src="img/course/rt_step1_settings_bento_ide.webp" alt="จอ reTerminal หน้า Settings BENTO IDE ช่อง PIN from BENTO IDE ว่าง" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ B ขั้น 3: Settings › BENTO IDE</figcaption></figure>
-</div>
-<div class="duo">
-<figure><img src="img/course/rt_step3_board_pin_pad_empty.webp" alt="จอ reTerminal หน้าต่าง Enter your BENTO PIN ช่องยังว่าง" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ C ขั้น 4: reTerminal ถาม BENTO PIN</figcaption></figure>
-<figure><img src="img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ด Is this your board? ใน IDE ปุ่ม No และ Yes" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ D ขั้น 5: Is this your board?</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO IDE และจอ reTerminal ซ่อน PIN และชื่ออุปกรณ์ด้วยกล่องทึบแล้ว</div>
 </div>
@@ -476,17 +478,35 @@ Embedded Systems Integration คาบ 6 จาก 15
 <li><span>reTerminal ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊ก (<b>Settings › Wi-Fi</b>) ไฟล์จากขั้น 1 ยังเปิดอยู่ในแท็บ <b>Python</b></span></li>
 <li><span>กด <b>Program to Device</b> IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อม PIN (ภาพ A)</span></li>
 <li><span>ที่ reTerminal เปิด <b>Settings › BENTO IDE</b> พิมพ์ PIN ลงช่อง <b>PIN from BENTO IDE</b> (ภาพ B)</span></li>
-<li><span>reTerminal ถาม <b>Enter your BENTO PIN</b> ใส่ BENTO PIN ของเครื่อง ที่โค้ชบอก (ภาพ C)</span></li>
-<li><span>กลับมาที่ IDE การ์ด <b>Is this your board?</b> กด <b>Yes</b> (ภาพ D)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> การ์ด <b>Is this your board?</b> ขึ้นใน IDE หลังใส่ BENTO PIN ที่ reTerminal</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> PIN ใช้ได้ไม่นาน ถ้าหมดอายุ กด <b>Program to Device</b> ใหม่เพื่อขอ PIN ใหม่ ไม่จด PIN ลงใบงานหรือคลิป</div>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 1 ขั้น 3 (ถ้ามีบอร์ด): ส่งจอโรงงานลง reTerminal แล้วดูจอบอร์ด
+## กิจกรรม 1 ขั้น 2: จับคู่ reTerminal กับ BENTO IDE ด้วย PIN (ต่อ)
+
+<div class="play">
+<div>
+<div class="duo">
+<figure><img src="img/course/rt_step3_board_pin_pad_empty.webp" alt="จอ reTerminal หน้าต่าง Enter your BENTO PIN ช่องยังว่าง" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ C ขั้น 4: reTerminal ถาม BENTO PIN</figcaption></figure>
+<figure><img src="img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ด Is this your board? ใน IDE ปุ่ม No และ Yes" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ D ขั้น 5: Is this your board?</figcaption></figure>
+</div>
+<div class="credit">ภาพจาก BENTO IDE และจอ reTerminal ซ่อน PIN และชื่ออุปกรณ์ด้วยกล่องทึบแล้ว</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 3">
+<li><span>reTerminal ถาม <b>Enter your BENTO PIN</b> ใส่ BENTO PIN ของเครื่อง ที่โค้ชบอก (ภาพ C)</span></li>
+<li><span>กลับมาที่ IDE การ์ด <b>Is this your board?</b> กด <b>Yes</b> (ภาพ D)</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> การ์ด <b>Is this your board?</b> ขึ้นใน IDE หลังใส่ BENTO PIN ที่ reTerminal</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 ขั้น 3: ส่งจอโรงงานลง reTerminal แล้วดูจอบอร์ด
 
 <div class="play">
 <div>
@@ -497,11 +517,11 @@ Embedded Systems Integration คาบ 6 จาก 15
 <ol class="steps">
 <li><span>หลังกด <b>Yes</b> ดูช่อง <b>TERMINAL</b> ของ IDE ถ้าโปรแกรมยังไม่ขึ้นบอร์ด กด <b>Program to Device</b> อีกครั้ง</span></li>
 <li><span>มองจอ reTerminal จนเห็นจอสายบรรจุขวด</span></li>
-<li><span>เทียบกับจอ Emulator: ตัวเลขใหญ่อยู่ที่เดิมไหม ป้ายไทยอ่านออกครบไหม</span></li>
+<li><span>เทียบกับภาพจอตัวอย่างในขั้น 1: ตัวเลขใหญ่อยู่ที่เดิมไหม ป้ายไทยอ่านออกครบไหม</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> IDE ขึ้น <b>Upload Successful</b> จอ reTerminal ขึ้นจอสายบรรจุขวด ป้ายไทย และป้าย <b>SIM Set SCENE_IP first</b> มุมล่างซ้าย (ภาพ)</div>
 <div class="tip"><b>ทำเอง:</b> ค้นคำว่า <code>สายบรรจุขวด PET</code> ในตัวแก้ไข แก้ชื่อสายเป็นชื่อสายในหน้างานของเรา แล้วรันอีกครั้ง</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> กดแล้ว IDE ไปหน้าขอ PIN แปลว่ายังไม่ได้จับคู่ ทำขั้น 2 ก่อน บอร์ดไม่พร้อม: ดูผลบน Emulator ในขั้น 1</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> กดแล้ว IDE ไปหน้าขอ PIN แปลว่ายังไม่ได้จับคู่ ทำขั้น 2 ก่อน บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
 </div>
 </div>
 
@@ -556,6 +576,8 @@ def show(w, key, s):  # ข้อความ
 
 <div class="goal"><b>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):</b> หาเครื่องที่หยุดได้ในไม่กี่วินาที เวลาสายหยุดสั้นลง. เห็นด้วยไหม เพราะอะไร</div>
 
+<div class="tip"><b>มูลค่าของจอ</b> หัวหน้าสายของโรงงานบรรจุขวด SME ยืนดูจอ reTerminal ข้างสาย จอ 3 ระดับที่อ่านออกใน 3 วินาทีพาเดินไปหาเครื่องที่หยุดได้ถูกตัว แทนไล่อ่านทีละค่าบนจอเดียว ประหยัดเวลาหาจุดเสีย และลดการสั่งผิดเครื่อง</div>
+
 <div class="tip"><b>ลองต่อเอง:</b> จอ "ก่อน" ยังใช้สีเขียวกับคำ "สายเดิน" ถ้าทำให้ตอนปกติเป็นสีเทา จอจะดีขึ้นไหม จดคำตอบไว้ใช้ตอนแต่งจอในกิจกรรม 3</div>
 
 ---
@@ -582,8 +604,8 @@ def show(w, key, s):  # ข้อความ
 <div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ 20 เตียง เรียกที่ยังเปิด 0 ป้าย SIM"></div>
 <div class="credit">ภาพจาก BENTO Emulator, <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> (ภารกิจ <code>med_cabinet</code>)</div>
 <div class="duo">
-<figure><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุ ป้าย SIM" style="max-height:105px"><figcaption style="font-size:.55em">ถ้ามีบอร์ด: จอ reTerminal แถวผู้สูงอายุ</figcaption></figure>
-<figure><img src="img/course/rt_board_hmi-pos-scene-basic.webp" alt="จอ reTerminal ร้านกาแฟ รอนานสุด ป้าย SIM" style="max-height:105px"><figcaption style="font-size:.55em">ถ้ามีบอร์ด: จอ reTerminal แถวร้านกาแฟ</figcaption></figure>
+<figure><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุ ป้าย SIM" style="max-height:105px"><figcaption style="font-size:.55em">จอ reTerminal จริง แถวผู้สูงอายุ</figcaption></figure>
+<figure><img src="img/course/rt_board_hmi-pos-scene-basic.webp" alt="จอ reTerminal ร้านกาแฟ รอนานสุด ป้าย SIM" style="max-height:105px"><figcaption style="font-size:.55em">จอ reTerminal จริง แถวร้านกาแฟ</figcaption></figure>
 </div>
 </div>
 <div>
@@ -591,10 +613,9 @@ def show(w, key, s):  # ข้อความ
 <ol class="steps">
 <li><span>เปิดลิงก์แถวที่เลือก กด <b>Open in Python</b> ปล่อย <code>SCENE_IP = ""</code> ไว้</span></li>
 <li><span>ใต้ <code># ===== ตั้งค่า =====</code> แก้ <code>CLIENT</code> ให้ลงท้ายเลขโต๊ะ เช่น <code>"bento-care-07"</code></span></li>
-<li><span>กด <b>Run on Emulator</b> จดในสมุด: ใครยืนดู จอตอบ 3 คำถามอะไร วิดเจ็ตไหนตอบข้อไหน</span></li>
-<li><span>ถ้ามีบอร์ด: กด <b>Program to Device</b> (จับคู่แล้วในกิจกรรม 1)</span></li>
+<li><span>กด <b>Program to Device</b> (จับคู่แล้วในกิจกรรม 1) จดในสมุด: ใครยืนดู จอตอบ 3 คำถามอะไร วิดเจ็ตไหนตอบข้อไหน</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอ Emulator ขึ้นป้าย <b>SIM</b> สีเหลือง ถ้ามีบอร์ด IDE ขึ้น <b>Upload Successful</b> และจอ reTerminal ขึ้นป้าย <b>SIM Set SCENE_IP first</b> <b>ผ่านเมื่อ</b> ชี้บนจอได้ว่าวิดเจ็ตไหนตอบคำถามไหน</div>
+<div class="see"><b>ควรเห็น</b> IDE ขึ้น <b>Upload Successful</b> และจอ reTerminal ขึ้นป้าย <b>SIM Set SCENE_IP first</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b> ขึ้นป้าย <b>SIM</b> สีเหลือง) <b>ผ่านเมื่อ</b> ชี้บนจอได้ว่าวิดเจ็ตไหนตอบคำถามไหน</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น SIM ถูกแล้วสำหรับวันนี้ อย่าเดา IP ใส่เอง หาวิดเจ็ตไม่เจอ ดูการ์ดคำถาม 6 ข้อในหน้า "ลองเล่น: เลือกวิดเจ็ตจากคำถามของคนที่ยืนดู แล้วหา HUD ในจอห้องเย็น"</div>
 </div>
 </div>
@@ -713,9 +734,9 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <li><span>กด <b>Emulator</b> ที่แถบบนของ Studio</span></li>
 <li><span>หน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> กด <b>แทนที่ด้วย …</b> (โค้ดเดิมเก็บในประวัติ)</span></li>
 <li><span>กด <b>✕</b> มุมขวาบนปิด Studio หา <code># &gt;&gt;&gt; HMI Studio: edits start</code></span></li>
-<li><span>แก้ <code>CLIENT</code> ให้ลงท้ายเลขโต๊ะอีกครั้ง กด <b>Run on Emulator</b> (ถ้ามีบอร์ด: <b>Program to Device</b>)</span></li>
+<li><span>แก้ <code>CLIENT</code> ให้ลงท้ายเลขโต๊ะอีกครั้ง กด <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอ Emulator แสดงสิ่งที่แก้ และมีบรรทัดเครื่องหมายทั้งสองในตัวแก้ไข <b>ผ่านเมื่อ</b> ชี้บรรทัดเครื่องหมายได้ และบอกได้ว่าส่วนไหนของใคร</div>
+<div class="see"><b>ควรเห็น</b> จอ reTerminal แสดงสิ่งที่แก้ และมีบรรทัดเครื่องหมายทั้งสองในตัวแก้ไข <b>ผ่านเมื่อ</b> ชี้บรรทัดเครื่องหมายได้ และบอกได้ว่าส่วนไหนของใคร</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> หาบรรทัดเครื่องหมายไม่เจอ ค้นคำว่า <code>HMI Studio:</code> ในตัวแก้ไข <code>CLIENT</code> กลับเป็นค่าของแม่แบบเพราะโค้ดถูกแทนทั้งไฟล์ จึงต้องแก้ใหม่</div>
 </div>
 </div>
@@ -787,7 +808,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <li><span>กลับไป Studio กด <b>บันทึก</b> ตั้งชื่อ <code>s06_ret-&lt;เลขโต๊ะ&gt;.zip</code></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> Studio ขึ้น <b>บันทึกแล้ว</b> พร้อมชื่อไฟล์ .zip <b>ผ่านเมื่อ</b> บอกได้ว่าวิดเจ็ตนี้ตอบคำถามข้อไหน</div>
-<div class="tip"><b>ถ้ามีบอร์ด:</b> โค้ชกด <b>Program to Device</b> ส่งงานของผู้เรียน 1 คนลง reTerminal แล้วแตะปุ่มบนจอจริงให้ดู</div>
+<div class="tip"><b>บนจอจริง:</b> โค้ชกด <b>Program to Device</b> ส่งงานของผู้เรียน 1 คนลง reTerminal แล้วแตะปุ่มบนจอจริงให้ดู (บอร์ดมีปัญหา: <b>Run on Emulator</b>)</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> Chrome ตั้งชื่อไฟล์เป็นชื่อแม่แบบ เปลี่ยนก่อนกดบันทึก ห้ามมีรหัสผ่านในโค้ด</div>
 </div>
 </div>
@@ -878,7 +899,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 <ul class="ticks">
 <li><span><b>ด่าน 0 (ช่วงลองเล่น)</b> แก้ <code>tiny-tank</code> ให้หลับ 3 วินาที แล้วอธิบายได้ว่าทำไมแตะแล้วจอตอบช้า (หน้า "ลองเล่น: Python สั่ง LVGL วาด ถ้ามาถามช้า จอจะตอบช้า")</span></li>
-<li><span><b>กิจกรรม 1 ถึง 3</b> จอแถวของเรารันบน Emulator หลังแก้ใน Studio และชี้บรรทัดเครื่องหมายได้ว่าส่วนไหนของใคร ถ้ามีบอร์ด: จอเดียวกันขึ้นบน reTerminal</span></li>
+<li><span><b>กิจกรรม 1 ถึง 3</b> จอแถวของเรารันบน reTerminal หลังแก้ใน Studio และชี้บรรทัดเครื่องหมายได้ว่าส่วนไหนของใคร (บอร์ดมีปัญหา: Run on Emulator)</span></li>
 <li><span><b>งานรวม</b> ตาราง 13 ข้อ ข้อ 1–9 มีเลขบรรทัดครบ และเพื่อนตอบทดสอบ 3 วินาทีถูก</span></li>
 </ul>
 
@@ -908,7 +929,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว (ต่อ)
 
-<div class="tip"><b>ถ้ามีบอร์ด:</b> ทุกตัวอย่างในหน้านี้ส่งลง reTerminal ได้ด้วย <b>Program to Device</b> หลังจับคู่ในกิจกรรม 1 (ยกเว้น B, C และ F ที่ใช้ Eva Kit) ภาพจอบอร์ดและสิ่งที่ควรเห็นอยู่ในใบงาน</div>
+<div class="tip"><b>ส่งลง reTerminal:</b> ทุกตัวอย่างในหน้านี้ส่งลงได้ด้วย <b>Program to Device</b> หลังจับคู่ในกิจกรรม 1 (ยกเว้น B, C และ F ที่ใช้ Eva Kit) ภาพจอบอร์ดและสิ่งที่ควรเห็นอยู่ในใบงาน</div>
 
 ---
 
@@ -972,6 +993,11 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 </div>
 </div>
 
+---
+
+## การบ้าน (ต่อ): คลิปประจำสัปดาห์
+
+<!-- dense-ok: ชุดการ์ดคลิป 4 ใบ สร้างโดย tools/add_clips.py เป็นชุดเดียว แยกไม่ได้ -->
 <!-- clip:begin -->
 <div class="clip" style="font-size:.66em"><b>คลิปความรู้สัปดาห์ที่ 6:</b> โค้ชสุ่มให้ 1 หัวข้อจากการ์ด ยาวไม่เกิน 2:00 นาที แนะนำแนวตั้ง 9:16 ส่งที่ space.bentoedge.com ก่อนคาบ 7 ยกตัวอย่างจากหน้างานของตัวเอง ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
 
