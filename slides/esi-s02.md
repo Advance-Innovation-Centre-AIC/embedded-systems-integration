@@ -1535,7 +1535,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
 <div class="shot"><img src="img/steps9/s02/own-a4.webp" alt="เลข 4 ชิ้นที่ยังถูกเลือกในแถบชิ้นส่วน" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO Scene</b> ใช้คีย์ <b>Esc</b> หยุดวาง</span></li></ol>
+<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO Scene</b> ใช้คีย์ <b>Esc</b> เพื่อเลิกเลือกชิ้น</span></li></ol>
 </div>
 <div>
 <div class="shot"><img src="img/steps9/s02/own-a5.webp" alt="เลข 5 ปุ่ม ไฟล์" style="max-height:250px"></div>
@@ -1665,7 +1665,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
 <div class="shot"><img src="img/steps9/s02/own-b13.webp" alt="เลข 13 ชิ้นที่ยังถูกเลือกในแถบชิ้นส่วน" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 12"><li><span>ใน <b>BENTO Scene</b> ใช้คีย์ <b>Esc</b> หยุดวาง</span></li></ol>
+<ol class="steps" style="counter-reset:st 12"><li><span>ใน <b>BENTO Scene</b> ใช้คีย์ <b>Esc</b> เพื่อเลิกเลือกชิ้น</span></li></ol>
 </div>
 <div>
 <div class="shot"><img src="img/steps9/s02/own-b14.webp" alt="เลข 14 กล่อง ระบบของคุณเอง" style="max-height:250px"></div>
