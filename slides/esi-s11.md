@@ -902,67 +902,86 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 0">
 <li><span>ใน <b>Scene</b> แถบบน กด <b>ไฟล์</b></span></li>
-<li><span>ใน <b>Scene</b> เมนูนั้น เลือก <b>เปิดล่าสุด</b> แล้วเลือกหน้างานของทีม (ยังไม่มี ใช้ <b>ถังน้ำของฉัน</b>)</span></li>
+<li><span>ใน <b>Scene</b> เมนูนั้น เลือก <b>เปิดล่าสุด</b></span></li>
+<li><span>ใน <b>Scene</b> หน้าต่าง <b>เปิดล่าสุด</b> เลือกหน้างานของทีม (ยังไม่มี ใช้ <b>ถังน้ำของฉัน</b>)</span></li>
 <li><span>ใน <b>Scene</b> แถบบน กด <b>สร้าง</b></span></li>
 <li><span>ใน <b>Scene</b> ช่องค้นด้านล่าง พิมพ์ <code>Evaluation</code></span></li>
-<li><span>ใน <b>Scene</b> ถ้าขึ้น <b>ไม่พบ</b> กด <b>ดูทุกอุตสาหกรรม</b></span></li>
-<li><span>ใน <b>Scene</b> กดการ์ด <b>บอร์ด PSoC Edge Evaluation Kit</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r5-p-team-01.webp" alt="เลข 1 ปุ่ม ไฟล์"><figcaption>เลข 1: ปุ่ม ไฟล์</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-team-02.webp" alt="เลข 2 เปิดล่าสุด"><figcaption>เลข 2: เปิดล่าสุด</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-team-03.webp" alt="เลข 3 ปุ่ม สร้าง"><figcaption>เลข 3: ปุ่ม สร้าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-team-04.webp" alt="เลข 4 ช่องค้น"><figcaption>เลข 4: ช่องค้น</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-team-05.webp" alt="เลข 5 ดูทุกอุตสาหกรรม"><figcaption>เลข 5: ดูทุกอุตสาหกรรม</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-team-06.webp" alt="เลข 6 การ์ด Eva Kit"><figcaption>เลข 6: การ์ด Eva Kit</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-01.webp" alt="เลข 1 ปุ่ม ไฟล์"><figcaption>เลข 1: ปุ่ม ไฟล์</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-02.webp" alt="เลข 2 เปิดล่าสุด"><figcaption>เลข 2: เปิดล่าสุด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-03.webp" alt="เลข 3 หน้างานของทีม"><figcaption>เลข 3: หน้างานของทีม</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-04.webp" alt="เลข 4 ปุ่ม สร้าง"><figcaption>เลข 4: ปุ่ม สร้าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-05.webp" alt="เลข 5 ช่องค้น"><figcaption>เลข 5: ช่องค้น</figcaption></figure>
 </div>
 
 ---
 
 ## กิจกรรม 1 (5/5) ทำเอง: วางชิ้น Eva Kit ในหน้างานของทีม แล้วบันทึก (ต่อ)
 
-<div class="play sgl"><ol class="steps" style="counter-reset:st 6">
+<div class="play sgl"><ol class="steps" style="counter-reset:st 5">
+<li><span>ใน <b>Scene</b> ถ้าขึ้น <b>ไม่พบ</b> กด <b>ดูทุกอุตสาหกรรม</b></span></li>
+<li><span>ใน <b>Scene</b> กดการ์ด <b>บอร์ด PSoC Edge Evaluation Kit</b></span></li>
 <li><span>ใน <b>Scene</b> เลื่อนเมาส์ไปจุดที่ Eva Kit แทน แล้วคลิกวาง</span></li>
 <li><span>ใน <b>Scene</b> แผงขวา ช่อง <b>ชื่อไทย</b> พิมพ์ <code>eva-07</code></span></li>
-<li><span>ใน <b>Scene</b> แถบบน กด <b>ออกจากโหมดสร้าง</b></span></li>
-<li><span>ใน <b>Scene</b> กดไอคอน <b>บันทึก</b> (Cmd+S, Windows: Ctrl+S)</span></li>
-<li><span>ใน <b>Scene</b> ถ้าถามโฟลเดอร์ กด <b>เลือกโฟลเดอร์</b> แล้วเลือกโฟลเดอร์ของทีม</span></li>
-<li><span>ใน <b>Scene</b> แถบบน กด <b>เปลี่ยนระบบ</b></span></li>
+<li><span>ใน <b>Scene</b> แถบบน (ยังอยู่ในโหมดสร้าง) กดไอคอน <b>บันทึก</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r5-p-team-07.webp" alt="เลข 7 จุดวางชิ้น"><figcaption>เลข 7: จุดวางชิ้น</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-team-08.webp" alt="เลข 8 ช่อง ชื่อไทย"><figcaption>เลข 8: ช่อง ชื่อไทย</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-team-09.webp" alt="เลข 9 ออกจากโหมดสร้าง"><figcaption>เลข 9: ออกจากโหมดสร้าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-team-10.webp" alt="เลข 10 ไอคอนบันทึก"><figcaption>เลข 10: ไอคอนบันทึก</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-team-11.webp" alt="เลข 11 ปุ่ม เลือกโฟลเดอร์"><figcaption>เลข 11: ปุ่ม เลือกโฟลเดอร์</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-team-12.webp" alt="เลข 12 ปุ่ม เปลี่ยนระบบ"><figcaption>เลข 12: ปุ่ม เปลี่ยนระบบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-06.webp" alt="เลข 6 ดูทุกอุตสาหกรรม"><figcaption>เลข 6: ดูทุกอุตสาหกรรม</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-07.webp" alt="เลข 7 การ์ด Eva Kit"><figcaption>เลข 7: การ์ด Eva Kit</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-08.webp" alt="เลข 8 จุดวางชิ้น"><figcaption>เลข 8: จุดวางชิ้น</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-09.webp" alt="เลข 9 ช่อง ชื่อไทย"><figcaption>เลข 9: ช่อง ชื่อไทย</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-10.webp" alt="เลข 10 ไอคอนบันทึก"><figcaption>เลข 10: ไอคอนบันทึก</figcaption></figure>
 </div>
 
 ---
 
 ## กิจกรรม 1 (5/5) ทำเอง: วางชิ้น Eva Kit ในหน้างานของทีม แล้วบันทึก (ต่อ 2)
 
-<div class="play sgl"><ol class="steps" style="counter-reset:st 12">
-<li><span>ใน <b>Scene</b> รายการ เลือกระบบอื่น เช่น <b>ฟาร์มผัก</b> (ออกจากงานของทีมก่อนลองเปิดกลับ)</span></li>
-<li><span>ใน <b>Scene</b> แถบบน กด <b>ไฟล์</b></span></li>
-<li><span>ใน <b>Scene</b> เลือก <b>เปิดล่าสุด</b> แล้วเลือกโปรเจกต์ของทีม</span></li>
+<div class="play sgl"><ol class="steps" style="counter-reset:st 10">
+<li><span>ใน <b>Scene</b> ถ้าขึ้น <b>ยังไม่ได้ตั้งโฟลเดอร์</b> กด <b>เลือกโฟลเดอร์</b> (ไม่ขึ้น ข้ามไปข้อ 15)</span></li>
+<li><span>ใน <b>Scene</b> หน้าต่างเลือกโฟลเดอร์ คลิกโฟลเดอร์ของทีม</span></li>
+<li><span>ใน <b>Scene</b> หน้าต่างเลือกโฟลเดอร์ กด <b>Open</b></span></li>
+<li><span>ใน <b>Scene</b> ช่องตั้งชื่อสำเนา กด <b>บันทึกเป็นสำเนา</b></span></li>
+<li><span>ใน <b>Scene</b> แถบบน กด <b>ออกจากโหมดสร้าง</b></span></li>
 </ol></div>
-<div class="sg">
-<figure><img src="img/steps/s11/s11-r5-p-team-13.webp" alt="เลข 13 ระบบ ฟาร์มผัก"><figcaption>เลข 13: ระบบ ฟาร์มผัก</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-team-14.webp" alt="เลข 14 ปุ่ม ไฟล์"><figcaption>เลข 14: ปุ่ม ไฟล์</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-team-15.webp" alt="เลข 15 เปิดล่าสุด"><figcaption>เลข 15: เปิดล่าสุด</figcaption></figure>
+<div class="sg c4">
+<figure><img src="img/steps/s11/s11-r8-team-11.webp" alt="เลข 11 ปุ่ม เลือกโฟลเดอร์"><figcaption>เลข 11: ปุ่ม เลือกโฟลเดอร์</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-12.webp" alt="เลข 12 โฟลเดอร์ของทีม"><figcaption>เลข 12: โฟลเดอร์ของทีม</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-13.webp" alt="เลข 13 ปุ่ม Open"><figcaption>เลข 13: ปุ่ม Open</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-14.webp" alt="เลข 14 ปุ่ม บันทึกเป็นสำเนา"><figcaption>เลข 14: ปุ่ม บันทึกเป็นสำเนา</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-15.webp" alt="เลข 15 ออกจากโหมดสร้าง"><figcaption>เลข 15: ออกจากโหมดสร้าง</figcaption></figure>
 </div>
 
 ---
 
-## กิจกรรม 1 (5/5) ทำเอง: วางชิ้น Eva Kit ในหน้างานของทีม แล้วบันทึก (ต่อ)
+## กิจกรรม 1 (5/5) ทำเอง: วางชิ้น Eva Kit ในหน้างานของทีม แล้วบันทึก (ต่อ 3)
+
+<div class="play sgl"><ol class="steps" style="counter-reset:st 15">
+<li><span>ใน <b>Scene</b> แถบบน กด <b>เปลี่ยนระบบ</b></span></li>
+<li><span>ใน <b>Scene</b> รายการ เลือกระบบอื่น เช่น <b>ฟาร์มผัก</b> (ออกจากงานของทีมก่อนลองเปิดกลับ)</span></li>
+<li><span>ใน <b>Scene</b> แถบบน กด <b>ไฟล์</b></span></li>
+<li><span>ใน <b>Scene</b> เมนูนั้น เลือก <b>เปิดล่าสุด</b></span></li>
+<li><span>ใน <b>Scene</b> หน้าต่าง <b>เปิดล่าสุด</b> เลือกโปรเจกต์ของทีม</span></li>
+</ol></div>
+<div class="sg c4">
+<figure><img src="img/steps/s11/s11-r8-team-16.webp" alt="เลข 16 ปุ่ม เปลี่ยนระบบ"><figcaption>เลข 16: ปุ่ม เปลี่ยนระบบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-17.webp" alt="เลข 17 ระบบ ฟาร์มผัก"><figcaption>เลข 17: ระบบ ฟาร์มผัก</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-18.webp" alt="เลข 18 ปุ่ม ไฟล์"><figcaption>เลข 18: ปุ่ม ไฟล์</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-19.webp" alt="เลข 19 เปิดล่าสุด"><figcaption>เลข 19: เปิดล่าสุด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-20.webp" alt="เลข 20 โปรเจกต์ของทีม"><figcaption>เลข 20: โปรเจกต์ของทีม</figcaption></figure>
+</div>
+
+---
+
+## กิจกรรม 1 (5/5) ทำเอง: วางชิ้น Eva Kit ในหน้างานของทีม แล้วบันทึก (ต่อ 4)
 
 <div class="shot"><img src="img/steps/s11/s11-r4-team-piece.webp" alt="Scene มีชิ้นบอร์ด Eva Kit ชื่อ eva-07" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO Scene: ชิ้นที่วางและตั้งชื่อ <b>eva-07</b> (ผังในภาพคือถังน้ำ)</div>
 
 <div class="see"><b>ควรเห็น</b> หลังเปิดกลับ ชิ้นยังอยู่ และคำนำหน้าหัวข้อยังเป็นค่าเดิม <b>ผ่านเมื่อ</b> ชี้ชิ้นของตัวเองแล้วบอกได้ว่าแทนอะไรในหน้างานจริง</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เปิดกลับแล้วชิ้นหาย แปลว่ายังไม่ได้บันทึก ทำข้อ 10–11 ใหม่ ไฟล์ <code>esi-board-live.bentoscene</code> ใช้ถึงกิจกรรม 1 เท่านั้น กิจกรรม 2 ถึงงานรวมทำบนโปรเจกต์ทีม ต้องจับคู่ใหม่และวาง 5 บรรทัดของโปรเจกต์นี้</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เปิดกลับแล้วชิ้นหาย แปลว่ายังไม่ได้บันทึก ทำข้อ 10–14 ใหม่ ไฟล์ <code>esi-board-live.bentoscene</code> ใช้ถึงกิจกรรม 1 เท่านั้น กิจกรรม 2 ถึงงานรวมทำบนโปรเจกต์ทีม ต้องจับคู่ใหม่และวาง 5 บรรทัดของโปรเจกต์นี้</div>
 
 ---
 
