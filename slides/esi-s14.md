@@ -494,7 +494,7 @@ Embedded Systems Integration คาบ 14 / 15
 <div class="sg">
 <ol class="steps" style="counter-reset:st 8">
 <li>ใน <b>BENTO Scene</b> มุมขวาของหน้าต่าง กด <b>✕</b><img src="img/steps/s14/s14-st-prep-09.webp" alt="ปุ่มกากบาทปิดหน้าต่างตั้งค่า เลข 9"><span class="ok">กลับมาหน้าระบบ</span></li>
-<li>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กดไอคอนคัดลอกข้างกล่อง 5 บรรทัด<img src="img/steps/s14/s14-st-prep-10.webp" alt="กล่อง 5 บรรทัดในแผง ต่อบอร์ด ปุ่มคัดลอกมุมขวา เลข 10"><span class="ok">ได้ 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code> ในคลิปบอร์ด · ภาพถ่ายจากระบบอื่น ของคุณจะเป็น PREFIX ของระบบที่เปิดอยู่ และหลังเปิด Modbus แล้ว <code>PLC_PORT</code> ต้องไม่เป็น 0</span></li>
+<li>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กดไอคอนคัดลอกข้างกล่อง 5 บรรทัด<img src="img/steps/s14/s14-st-prep-10.webp" alt="กล่อง 5 บรรทัดในแผง ต่อบอร์ด ปุ่มคัดลอกมุมขวา เลข 10"><span class="ok">ได้ 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code> ในคลิปบอร์ด · ภาพคือระบบฟาร์ม PREFIX ของคุณตามระบบที่เปิดอยู่ หลังเปิด Modbus แล้ว <code>PLC_PORT</code> ต้องไม่เป็น 0</span></li>
 </ol>
 </div>
 
@@ -907,7 +907,7 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 <div class="sg">
 <ol class="steps" style="counter-reset:st 20">
 <li>ใน <b>Finder</b> (Windows: เมนู Start) ดับเบิลคลิก <b>BENTO Scene</b> เพื่อเปิดกลับ<img src="img/steps/s14/s14-st-a2-21.webp" alt="แถว BENTO Scene ใน Finder โฟลเดอร์ Applications เลข 21"><span class="ok">ระบบเดิมของเรา</span></li>
-<li>ที่จอ <b>Eva Kit</b> รอโดยไม่แตะอะไร<img src="img/steps/s14/s14-st-a2-22.webp" alt="ป้ายมุมขวาบนของจอ Eva (ภาพจาก Emulator ตอน SIM) เลข 22"><span class="ok">ป้ายกลับเป็น <b>LIVE</b> เอง (ภาพคือตอน SIM)</span></li>
+<li>ที่จอ <b>Eva Kit</b> รอโดยไม่แตะอะไร<img src="img/steps/s14/s14-st-a2-22.webp" alt="ป้ายมุมขวาบนของจอ Eva (ภาพจาก Emulator ตอน LIVE) เลข 22"><span class="ok">ป้ายกลับเป็น <b>LIVE</b> เอง (ภาพจาก BENTO Emulator)</span></li>
 </ol>
 </div>
 
@@ -1336,7 +1336,7 @@ net_icon.color(0xE5484D)
 <div class="sg">
 <ol class="steps" style="counter-reset:st 8">
 <li>ใน <b>BENTO IDE</b> กด <b>⌘V</b> (Windows: Ctrl+V)<img src="img/steps/s14/s14-st-a4-09.webp" alt="ไฟล์ s05 หลังวาง เลข 9"><span class="ok">บรรทัด 1 ขึ้นต้น <code># s05_scene_tls_publish.py</code></span></li>
-<li>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กด <b>วิธีต่อบอร์ดใหม่</b><img src="img/steps/s14/s14-st-a4-10.webp" alt="หัวข้อ วิธีต่อบอร์ดใหม่ ในแผง ต่อบอร์ด (IP ปิดไว้) เลข 10"><span class="ok">แผงกางออก เห็น IP เครื่องนี้ · ภาพถ่ายก่อนเปิดให้บอร์ดต่อ ถ้าจอคุณยังมีป้าย <b>MQTT เปิดเฉพาะเครื่องนี้</b> บอร์ดจะต่อไม่ได้ ให้กด <b>ตั้งค่าความปลอดภัย</b> ในป้าย เปิดให้บอร์ดในเครือข่ายต่อ แล้วจับคู่ใหม่ (คาบ 11 กิจกรรม 2)</span></li>
+<li>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กด <b>วิธีต่อบอร์ดใหม่</b><img src="img/steps/s14/s14-st-a4-10.webp" alt="หัวข้อ วิธีต่อบอร์ดใหม่ ในแผง ต่อบอร์ด (IP ปิดไว้) เลข 10"><span class="ok">แผงกางออก เห็น IP เครื่องนี้ · ถ้าจอคุณมีป้าย <b>MQTT เปิดเฉพาะเครื่องนี้</b> บอร์ดจะต่อไม่ได้ ให้กด <b>ตั้งค่าความปลอดภัย</b> ในป้าย เปิดให้บอร์ดในเครือข่ายต่อ แล้วจับคู่ใหม่ (คาบ 11 กิจกรรม 2)</span></li>
 </ol>
 </div>
 
@@ -1593,7 +1593,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 0">
-<li>ใน <b>BENTO Scene</b> แผง <b>บอร์ดจริงแทนอุปกรณ์</b> กด <b>ใช้ค่าจากบอร์ด</b> ที่แถวของเรา<img src="img/steps/s14/s14-st-mix-01.webp" alt="ปุ่ม ใช้ค่าจากบอร์ด เลข 1"><span class="ok"><b>บอร์ดส่งค่าแล้ว 1 ค่า</b> ใต้ชื่อค่าที่สลับ (ภาพเป็นปุ่มที่หัวกลุ่มเกตเวย์และค่า ความชื้นดิน ของฟาร์ม)</span></li>
+<li>ใน <b>BENTO Scene</b> แผง <b>บอร์ดจริงแทนอุปกรณ์</b> กด <b>ใช้ค่าจากบอร์ด</b> ที่แถวของเรา<img src="img/steps/s14/s14-st-mix-01.webp" alt="ปุ่ม ใช้ค่าจากบอร์ด ที่แถว soil1 เลข 1"><span class="ok"><b>บอร์ดส่งค่าแล้ว 1 ค่า</b> ใต้ชื่อค่าที่สลับ (ภาพคือแถว soil1 ของฟาร์ม ก่อนกด)</span></li>
 <li>ที่บอร์ด <b>Eva Kit</b> ดึงสาย USB ออก<img src="img/steps/s14/s14-st-mix-02.webp" alt="สาย USB ที่ช่อง KITPROG3 ของบอร์ด Eva Kit เลข 2"><span class="ok">บอร์ดหยุดส่ง</span></li>
 </ol>
 </div>
@@ -1678,7 +1678,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 4">
-<li>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กดไอคอนคัดลอกข้างกล่อง 5 บรรทัด<img src="img/steps/s14/s14-st-mis-05.webp" alt="กล่อง 5 บรรทัดในแผง ต่อบอร์ด ปุ่มคัดลอกมุมขวา เลข 5"><span class="ok">ได้ 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code> ในคลิปบอร์ด · ภาพถ่ายจากระบบอื่น พอร์ต PLC และ PREFIX ของคุณจะตามระบบที่เปิดอยู่</span></li>
+<li>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กดไอคอนคัดลอกข้างกล่อง 5 บรรทัด<img src="img/steps/s14/s14-st-mis-05.webp" alt="กล่อง 5 บรรทัดในแผง ต่อบอร์ด ปุ่มคัดลอกมุมขวา เลข 5"><span class="ok">ได้ 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code> ในคลิปบอร์ด · ภาพคือระบบฟาร์ม พอร์ต PLC และ PREFIX ของคุณตามระบบที่เปิดอยู่</span></li>
 <li>ใน <b>BENTO IDE</b> ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)<img src="img/steps/s14/s14-st-mis-06.webp" alt="หกบรรทัดแรกถูกเลือกเป็นแถบสี เลข 6"><span class="ok">6 บรรทัดเป็นแถบสี</span></li>
 </ol>
 </div>

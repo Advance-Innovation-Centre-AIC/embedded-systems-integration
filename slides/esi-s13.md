@@ -737,7 +737,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="sg c3" style="--ph:260px">
 <ol class="steps" style="counter-reset:st 37">
-<li><span>ในแอป ตรวจป้าย <b>ต่อแล้ว</b> และ <b>ส่งต่อให้ reTerminal: เปิด</b> แล้วเทียบค่ากับจอ <small>(ภาพ: ตำแหน่งป้าย ขณะยังไม่ต่อ)</small></span><div class="two"><img src="img/steps/s13/s13-a1-38.webp" alt="ภาพขั้น 38: หัวแอป ป้ายการเชื่อมต่อ ในภาพยังไม่ต่อ (เลข 38)"><img src="img/steps/s13/s13-a1-38-b.webp" alt="ภาพขั้น 38: หัวแอป ป้ายส่งต่อให้ reTerminal (เลข 38)"></div></li>
+<li><span>ในแอป ตรวจป้าย <b>ต่อแล้ว</b> และ <b>ส่งต่อให้ reTerminal: เปิด</b> แล้วเทียบค่ากับจอ</span><div class="two"><img src="img/steps/s13/s13-a1-38.webp" alt="ภาพขั้น 38: หัวแอป ป้ายการเชื่อมต่อ ต่อแล้ว (เลข 38)"><img src="img/steps/s13/s13-a1-38-b.webp" alt="ภาพขั้น 38: หัวแอป ป้ายส่งต่อให้ reTerminal (เลข 38)"></div></li>
 <li><span>ใน <b>Chrome</b> กด <b>×</b> บนแท็บแอป <b>หน้างานของฉัน</b> (ไม่ใช่แท็บ BENTO IDE) ปิดเฉพาะแท็บแอป</span><div class="two"><img src="img/steps/s13/s13-a1-39.webp" alt="ภาพขั้น 39: แถบแท็บของ Chrome แท็บแอป (เลข 39)"><img src="img/steps/s13/s13-a1-39-b.webp" alt="ภาพขั้น 39: ปุ่ม × บนแท็บแอป ภาพขยาย (เลข 39)"></div></li>
 <li><span>ที่จอ <b>reTerminal</b> รอ 10 วินาที ต้องขึ้น <b>Eva: ข้อมูลขาด</b> <small>(ภาพ: จาก Emulator)</small></span><img src="img/steps/s13/s13-a1-40.webp" alt="ภาพขั้น 40: จอ reTerminal ป้าย Eva: ข้อมูลขาด (เลข 40)"></li>
 </ol>
@@ -749,7 +749,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="sg c2" style="--ph:135px">
 <ol class="steps" style="counter-reset:st 40">
-<li><span>ใน <b>Chrome</b> กด Cmd+Shift+T (Windows: Ctrl+Shift+T) แท็บแอปจะกลับมา <small>(ภาพ: ตอนยังต่อไม่ติด ของเราต้องขึ้น ต่อแล้ว)</small></span><img src="img/steps/s13/s13-a1-41.webp" alt="ภาพขั้น 41: หน้าแอปหลังเปิดแท็บกลับ (เลข 41)"></li>
+<li><span>ใน <b>Chrome</b> กด Cmd+Shift+T (Windows: Ctrl+Shift+T) แท็บแอปจะกลับมา</span><img src="img/steps/s13/s13-a1-41.webp" alt="ภาพขั้น 41: หน้าแอปหลังเปิดแท็บกลับ (เลข 41)"></li>
 <li><span>ที่ <b>Eva Kit</b> หมุนลูกบิดถึงระดับอันตราย <small>(ภาพ: ลูกบิดบน Emulator)</small></span><img src="img/steps/s13/s13-a1-42.webp" alt="ภาพขั้น 42: ลูกบิดบนแผง HW ของ Emulator ใช้แทนภาพบอร์ด (เลข 42)"></li>
 <li><span>ในแอป กด <b>รับทราบเตือน</b> (หรือกด F1 บน reTerminal)</span><img src="img/steps/s13/s13-a1-43.webp" alt="ภาพขั้น 43: แอป ปุ่มรับทราบเตือน (เลข 43)"></li>
 <li><span>ในแอป กล่องยืนยัน กด <b>ตกลง</b> ใต้ปุ่มขึ้น "บอร์ดรับแล้ว คำสั่ง #n" <small>(ภาพ: โหมดทดลอง)</small></span><img src="img/steps/s13/s13-a1-44.webp" alt="ภาพขั้น 44: กล่องยืนยันของแอป ปุ่มตกลง (เลข 44)"></li>
@@ -1221,7 +1221,7 @@ while True:
 
 <div class="sg c3" style="--ph:250px">
 <ol class="steps" style="counter-reset:st 4">
-<li><span>ในแอป (โหมด scene) B ดูว่าหน้าแอปค้างอยู่ แล้วให้ A นั่งหน้าจอ <small>(ภาพ: ตอนยังต่อไม่ติด ของเราต้องขึ้น ต่อแล้ว)</small></span><img src="img/steps/s13/s13-a4-05.webp" alt="ภาพขั้น 5: หน้าแอปโหมด scene (เลข 5)"></li>
+<li><span>ในแอป (โหมด scene) B ดูว่าหน้าแอปค้างอยู่ แล้วให้ A นั่งหน้าจอ</span><img src="img/steps/s13/s13-a4-05.webp" alt="ภาพขั้น 5: หน้าแอปโหมด scene (เลข 5)"></li>
 <li><span>บนโน้ตบุ๊ก B พูดเปิดตามสคริปต์ ยื่นงาน 1, 2, 3 ทีละงาน ไม่ชี้ ไม่ใบ้ ไม่แก้ตัว</span><img src="img/steps/s13/s13-a4-06.webp" alt="ภาพขั้น 6: สคริปต์ทดสอบ ตารางงาน 3 งาน (เลข 6)"></li>
 <li><span>บนโน้ตบุ๊ก B จดลง <code>dt-5-test_th.md</code>: สำเร็จไหม เวลา ลังเลตรงไหน <b>คำพูดคำต่อคำ</b> ครบเวลาแล้วสลับบทบาท</span><img src="img/steps/s13/s13-a4-07.webp" alt="ภาพขั้น 7: ใบงาน dt-5 ตารางจดผล (เลข 7)"></li>
 </ol>
