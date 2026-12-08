@@ -1510,8 +1510,8 @@ C `id !== S.pending.id` → ack ที่ id ตรงเท่านั้น �
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 3">
 <li><span><span class="t"><b class="app">Chrome</b> กดปุ่มโหลดใหม่ ทดสอบก่อนเพิ่มอย่างถัดไป</span><img src="img/steps/s12/click/a4-04.webp" alt="เลข 4 ปุ่มโหลดใหม่"></span></li>
-<li><span><span class="t"><b class="app">Chrome</b> กด <b>F12</b> แล้วกดแท็บ <b>Console</b></span><img src="img/steps/s12/click/a4-05.webp" alt="เลข 5 แท็บ Console ของ DevTools"></span></li>
-<li><span><span class="t"><b class="app">Chrome</b> ลองทั้ง <code>?mode=demo</code> และ <code>?mode=scene</code> ใน Console ต้องไม่มีสีแดง</span><img src="img/steps/s12/click/a4-06.webp" alt="เลข 6 Console ว่าง ไม่มีข้อความสีแดง"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> กด <b>F12</b> (Mac: ⌘+⌥+I)</span><img src="img/steps/s12/click/a4-05.webp" alt="เลข 5 แผง DevTools ที่เปิดอยู่ทางขวาของหน้าแอป"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> ใน DevTools กดแท็บ <b>Console</b></span><img src="img/steps/s12/click/a4-06.webp" alt="เลข 6 แท็บ Console ของ DevTools"></span></li>
 </ol>
 </div>
 
@@ -1523,10 +1523,11 @@ C `id !== S.pending.id` → ack ที่ id ตรงเท่านั้น �
 
 ## กิจกรรม 4 เพิ่ม 1 อย่างที่ผู้จัดการอยากเห็น (ต่อ 2)
 
-<div class="play sg two">
+<div class="play sg ">
 <ol class="steps" style="counter-reset:st 6">
-<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> จดสิ่งที่ต่อยอดทับบรรทัด 21 แล้ว <b>Ctrl+S</b></span><img src="img/steps/s12/click/a4-07.webp" alt="เลข 7 บรรทัด 21 บันทึกการต่อยอด"></span></li>
-<li><span><span class="t"><b class="app">Chrome</b> ขวาแถบที่อยู่ กดไอคอน <b>ติดตั้ง</b> (Install)</span><img src="img/steps/s12/click/a4-08.webp" alt="เลข 8 ไอคอนติดตั้งเป็นแอปบนแถบที่อยู่"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> ลองทั้ง <code>?mode=demo</code> และ <code>?mode=scene</code> ใน Console ต้องไม่มีสีแดง</span><img src="img/steps/s12/click/a4-07.webp" alt="เลข 7 Console ว่าง ไม่มีข้อความสีแดง"></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> จดสิ่งที่ต่อยอดทับบรรทัด 21 แล้ว <b>Ctrl+S</b></span><img src="img/steps/s12/click/a4-08.webp" alt="เลข 8 บรรทัด 21 บันทึกการต่อยอด"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> ขวาแถบที่อยู่ กดไอคอน <b>ติดตั้ง</b> (Install)</span><img src="img/steps/s12/click/a4-09.webp" alt="เลข 9 ไอคอนติดตั้งเป็นแอปบนแถบที่อยู่"></span></li>
 </ol>
 </div>
 

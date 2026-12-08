@@ -709,25 +709,29 @@
 
 <img src="../../slides/img/steps/s12/click/a4-04.webp" alt="เลข 4 ปุ่มโหลดใหม่" width="480">
 
-**ขั้น 5** · <b>Chrome</b> · กด <b>F12</b> แล้วกดแท็บ <b>Console</b>
+**ขั้น 5** · <b>Chrome</b> · กด <b>F12</b> (Mac: ⌘+⌥+I)
 
-<img src="../../slides/img/steps/s12/click/a4-05.webp" alt="เลข 5 แท็บ Console ของ DevTools" width="480">
+<img src="../../slides/img/steps/s12/click/a4-05.webp" alt="เลข 5 แผง DevTools ที่เปิดอยู่ทางขวาของหน้าแอป" width="480">
 
-**ขั้น 6** · <b>Chrome</b> · ลองทั้ง <code>?mode=demo</code> และ <code>?mode=scene</code> ใน Console ต้องไม่มีสีแดง
+**ขั้น 6** · <b>Chrome</b> · ใน DevTools กดแท็บ <b>Console</b>
 
-<img src="../../slides/img/steps/s12/click/a4-06.webp" alt="เลข 6 Console ว่าง ไม่มีข้อความสีแดง" width="480">
+<img src="../../slides/img/steps/s12/click/a4-06.webp" alt="เลข 6 แท็บ Console ของ DevTools" width="480">
+
+**ขั้น 7** · <b>Chrome</b> · ลองทั้ง <code>?mode=demo</code> และ <code>?mode=scene</code> ใน Console ต้องไม่มีสีแดง
+
+<img src="../../slides/img/steps/s12/click/a4-07.webp" alt="เลข 7 Console ว่าง ไม่มีข้อความสีแดง" width="480">
 
 > <b>ถ้าไม่เห็นแบบนี้:</b> ① เครื่องหมายแปลก ๆ ขึ้นบนการ์ด: ใส่ข้อความจาก MQTT ด้วย <code>textContent</code> ② เพิ่มแล้วแอปค้างหรือ Console ขึ้นสีแดง: ลบสิ่งที่เพิ่มล่าสุดออก ③ ไม่เห็นไอคอนติดตั้ง: เปิดจาก <code>http://localhost</code> บนโน้ตบุ๊ก (มือถือที่เปิดผ่าน IP ติดตั้งไม่ได้)
 
 <sub>ภาพจาก BENTO Scene และ Chrome บน Linux</sub>
 
-**ขั้น 7** · <b>โน้ตบุ๊ก · แก้ไฟล์</b> · จดสิ่งที่ต่อยอดทับบรรทัด 21 แล้ว <b>Ctrl+S</b>
+**ขั้น 8** · <b>โน้ตบุ๊ก · แก้ไฟล์</b> · จดสิ่งที่ต่อยอดทับบรรทัด 21 แล้ว <b>Ctrl+S</b>
 
-<img src="../../slides/img/steps/s12/click/a4-07.webp" alt="เลข 7 บรรทัด 21 บันทึกการต่อยอด" width="480">
+<img src="../../slides/img/steps/s12/click/a4-08.webp" alt="เลข 8 บรรทัด 21 บันทึกการต่อยอด" width="480">
 
-**ขั้น 8** · <b>Chrome</b> · ขวาแถบที่อยู่ กดไอคอน <b>ติดตั้ง</b> (Install)
+**ขั้น 9** · <b>Chrome</b> · ขวาแถบที่อยู่ กดไอคอน <b>ติดตั้ง</b> (Install)
 
-<img src="../../slides/img/steps/s12/click/a4-08.webp" alt="เลข 8 ไอคอนติดตั้งเป็นแอปบนแถบที่อยู่" width="480">
+<img src="../../slides/img/steps/s12/click/a4-09.webp" alt="เลข 9 ไอคอนติดตั้งเป็นแอปบนแถบที่อยู่" width="480">
 
 <b>ผ่านเมื่อ</b> สิ่งที่เพิ่มทำงานในโหมด demo (มีบอร์ด: กับค่าจริงด้วย) เปิดจากไอคอนที่ติดตั้งได้ อธิบายบรรทัดที่เพิ่มได้
 
