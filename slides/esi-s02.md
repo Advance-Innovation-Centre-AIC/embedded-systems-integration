@@ -180,7 +180,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 ![bg right:24% contain](img/course/rt_board_hmi-elder-care-scene-basic.webp)
 
-## วันนี้ทำอะไร: เซนเซอร์ของ Eva ขึ้นจอ แล้วดูว่าสายโซ่ไปถึง Scene อย่างไร
+## วันนี้ทำอะไร: เซนเซอร์ของ Eva ขึ้นจอ แล้วต่อเป็นสายโซ่ถึง Scene
 
 <p><b>สายโซ่ของคอร์ส:</b> เซนเซอร์ / I/O → Eva Kit → HMI บนบอร์ด → reTerminal → Scene ของอุตสาหกรรม</p>
 
@@ -195,7 +195,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 ---
 
-## วันนี้ทำอะไร: เซนเซอร์ของ Eva ขึ้นจอ แล้วดูว่าสายโซ่ไปถึง Scene อย่างไร (ต่อ)
+## วันนี้ทำอะไร: เซนเซอร์ของ Eva ขึ้นจอ แล้วต่อเป็นสายโซ่ถึง Scene (ต่อ)
 
 <div class="timeline">
 <div style="flex:10;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
@@ -213,9 +213,9 @@ Embedded Systems Integration คาบ 2 จาก 15
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "จอแย่ vs จอดี" ก่อน</div>
 </div>
 
-<div class="shot" style="text-align:center"><img src="img/dots/s02/hw-console.webp" alt="แผง HW ของ BENTO Emulator ① ลูกบิด POTEN ② CAPSENSE และแถบ SLIDER ③ TILT" style="max-height:150px"></div>
+<div class="shot" style="text-align:center"><img src="img/dots/s02/chain-in-scene.webp" alt="Emulator Eva Kit ① Pot 50 % และ BENTO Scene ② Knob (%) 50 ของชิ้น Your Eva Kit" style="max-height:190px"></div>
 
-<div class="credit">แผง HW ของ Emulator ① POTEN ② CAPSENSE ③ TILT · ภาพจาก BENTO Emulator, BENTO Scene และจอ reTerminal จริง ใบงาน sessions/s02-kickoff/README.md</div>
+<div class="credit">Emulator + BENTO Scene 0.7.3 บนเครื่องเดียวกัน (โหมด ก) ภาพเดียวกัน ① Pot 50 % ② Knob (%) 50 ค่าเดียวกันไปถึง Scene · ใบงาน sessions/s02-kickoff/README.md</div>
 
 ---
 
