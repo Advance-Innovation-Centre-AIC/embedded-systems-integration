@@ -9,6 +9,22 @@ title: "คาบที่ 12 Mobile App ฝั่งผู้จัดการ
 
 <!-- fit-css -->
 <style>
+/* step cards: one picture per click */
+.play.sg { display:block; }
+.sg ol.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:6px 14px; align-items:start; font-size:.64em; }
+.sg.two ol.steps { grid-template-columns:repeat(2,1fr); }
+.sg.one ol.steps { grid-template-columns:minmax(0,640px); justify-content:center; }
+.sg ol.steps li { margin:0; min-width:0; }
+.sg ol.steps li > span { min-width:0; flex:1; display:flex; flex-direction:column; height:100%; overflow-wrap:anywhere; }
+.sg ol.steps .t { display:block; }
+.sg .app { display:inline-block; background:#e3ebff; color:#16337f; border-radius:5px; padding:0 .35em; font-size:.9em; line-height:1.3; }
+.sg ol.steps li img { display:block; width:100%; height:auto; margin-top:4px; border-radius:6px; }
+.sg.big { display:grid; grid-template-columns:1.55fr 1fr; gap:14px; }
+.sg.big ol.steps { display:block; font-size:.68em; }
+.sg.big img { width:100%; max-height:430px; object-fit:contain; border-radius:6px; }
+.lead2 { font-size:.62em; line-height:1.35; margin:.1em 0 .3em; background:#fff8e1; border-left:5px solid #f5a623; border-radius:6px; padding:.15em .6em; }
+.sg ~ .see, .sg ~ .ifnot, .sg ~ .tip { font-size:.62em; margin:.25em 0 0; }
+.sg.big .see { font-size:.62em !important; line-height:1.35; margin:.4em 0 0; }
 section { font-size: 24px; padding: 40px 52px; justify-content: flex-start; }
 section h1 { font-size: 1.45em; line-height: 1.12; margin: 0 0 .22em; }
 section h2 { font-size: 1.12em; margin: .15em 0; }
@@ -294,50 +310,111 @@ Embedded Systems Integration คาบ 12 จาก 15
 
 ## กิจกรรม 1 เปิดแอปของฉันในโหมดทดลอง
 
-<div class="cols">
-<div class="c55">
+<div class="lead2">ยังมี <code>my-app</code> และ <code>http.server</code> ค้างจากคาบ 11: ข้ามไปขั้น 7</div>
 
-<p style="font-size:.74em"><b>เปิด</b> ถ้ายังมี <code>my-app</code> กับ <code>http.server</code> จากคาบ 11 ใช้ต่อได้ ไม่งั้น ก. คัดลอก <code>app-template</code> เปลี่ยนชื่อสำเนาเป็น <code>my-app</code> ข. เปิด Terminal (Windows: Command Prompt) ในโฟลเดอร์นั้น ค. รัน <code>python3 -m http.server 8000</code> ค้างไว้</p>
-
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t"><b class="app">Finder / File Explorer</b> คลิกขวาโฟลเดอร์ <code>app-template</code> กด <b>Copy</b></span><img src="img/steps/s12/click/a1-01.webp" alt="เลข 1 เมนูคลิกขวาของโฟลเดอร์ app-template ที่คำสั่ง Copy"></span></li>
+<li><span><span class="t"><b class="app">Finder / File Explorer</b> คลิกขวาที่ว่าง กด <b>Paste</b></span><img src="img/steps/s12/click/a1-02.webp" alt="เลข 2 เมนูคลิกขวาที่ว่าง คำสั่ง Paste"></span></li>
+<li><span><span class="t"><b class="app">Finder / File Explorer</b> คลิกขวาสำเนา กด <b>Rename</b></span><img src="img/steps/s12/click/a1-03.webp" alt="เลข 3 เมนูคลิกขวาของโฟลเดอร์สำเนา คำสั่ง Rename"></span></li>
+</ol>
 </div>
-<div>
 
-<div class="shot"><img src="img/steps/s12/s12-p06-open-demo.webp" alt="หัวแอปในโหมดทดลอง ชื่อหน้างาน ป้ายทดลอง และป้ายบอร์ดจำลอง" style="max-height:340px"><div class="cap">สิ่งที่ควรเห็นหลังรันขั้น ค. แล้วเปิดแอปในโหมดทดลอง</div></div>
-
-</div>
-</div>
+<div class="credit">ภาพจากตัวจัดการไฟล์และ Terminal บน Linux เมนูบน Mac/Windows ชื่อใกล้เคียงกัน</div>
 
 ---
 
 ## กิจกรรม 1 เปิดแอปของฉันในโหมดทดลอง (ต่อ)
 
-<div class="play">
-<div>
-<div class="duo">
-<figure><img src="img/course/s11-act1-demo.webp" alt="เลข 1 ที่ป้ายทดลองและแถบโหมดทดลอง เลข 4 ที่ชื่อแอปและชื่อค่าพร้อมหน่วย"><figcaption>หัวแอป: ① ป้ายโหมดทดลอง ④ ชื่อ หน่วย</figcaption></figure>
-<figure><img src="img/course/s11-act1-footer.webp" alt="เลข 4 ที่บรรทัดหัวข้อท้ายแอป"><figcaption>④ ท้ายแอป: หัวข้อของตัวเอง</figcaption></figure>
-</div>
-<div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส ขนาดมือถือ เลขในภาพตรงกับขั้นทางขวา (ขั้น 2–3 ไม่มีในภาพ)</div>
-</div>
-<div>
-<div class="think" style="margin-top:0"><b>ทาย</b> ก่อนเปิด แอปที่ยังไม่ต่อบอร์ดเลยจะโชว์ตัวเลขไหม ถ้าโชว์ จะบอกเราอย่างไรว่าเป็นเลขปลอม</div>
-<ol class="steps" style="font-size:.74em">
-<li><span><b>รัน</b> เปิด Chrome พิมพ์ <code>http://localhost:8000/?mode=demo</code> ในช่องที่อยู่</span></li>
-<li><span><b>อ่าน</b> กด F12 (Mac: ⌘+⌥+I)<br>กดปุ่มรูปมือถือ (<b>Toggle device toolbar</b>) แล้วเลือกขนาดมือถือ</span></li>
-<li><span><b>แก้</b> เปิดไฟล์ <code>app.js</code> ใน <code>my-app</code> ด้วยโปรแกรมแก้ไขข้อความ<br>แก้ <code>CONFIG</code> ให้ตรงไฟล์ Eva Kit ของคาบ 11: <code>TITLE</code> <code>PREFIX</code> <code>DEVICE</code> <code>VALUE_KEY</code> <code>VALUE_TH</code> <code>UNIT</code><br>เลือก <code>THEME</code> <code>VISUAL</code> แล้วบันทึกไฟล์</span></li>
-<li><span><b>ดูผล</b> กดโหลดหน้าใหม่ ดูชื่อ หน่วย และบรรทัดท้ายหน้า</span></li>
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t"><b class="app">Finder / File Explorer</b> พิมพ์ <code>my-app</code> แล้วกด <b>Rename</b></span><img src="img/steps/s12/click/a1-04.webp" alt="เลข 4 กล่องเปลี่ยนชื่อ พิมพ์ my-app"></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · Terminal</b> ในโฟลเดอร์ <code>my-app</code> พิมพ์ <code>python3 -m http.server 8000</code> (Windows: <code>py</code> แทน <code>python3</code>)</span><img src="img/steps/s12/click/a1-05.webp" alt="เลข 5 Terminal พิมพ์คำสั่ง python3 -m http.server 8000"></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · Terminal</b> กด <b>Enter</b> แล้วปล่อยหน้าต่างค้างไว้</span><img src="img/steps/s12/click/a1-06.webp" alt="เลข 6 Terminal ขึ้น Serving HTTP on port 8000"></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ชื่อและหน่วยของหน้างานตัวเอง ป้าย "โหมดทดลอง" และบรรทัดท้ายหน้าตรงกับตารางใน dt-4 <b>ไม่มีบอร์ด</b> ทำได้เลย กิจกรรมนี้ไม่ใช้บอร์ด</div>
 </div>
-</div>
+
+<div class="see"><b>ควรเห็น</b> บรรทัด <code>Serving HTTP on … port 8000</code></div>
+
+<div class="credit">ภาพจาก Linux</div>
 
 ---
 
 ## กิจกรรม 1 เปิดแอปของฉันในโหมดทดลอง (ต่อ 2)
 
+<div class="lead2"><b>ทาย</b> แอปที่ยังไม่ต่อบอร์ดจะโชว์ตัวเลขไหม ถ้าโชว์ จะบอกเราอย่างไรว่าเป็นเลขปลอม</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 6">
+<li><span><span class="t"><b class="app">Chrome</b> แถบที่อยู่ พิมพ์ <code>localhost:8000/?mode=demo</code> กด <b>Enter</b></span><img src="img/steps/s12/click/a1-07.webp" alt="เลข 7 แถบที่อยู่ของ Chrome พิมพ์ localhost:8000/?mode=demo"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> กด <b>F12</b> (Mac: ⌘+⌥+I)</span><img src="img/steps/s12/click/a1-08.webp" alt="เลข 8 แผง DevTools เปิดทางขวาของหน้าแอป"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> แถบบนของ DevTools กดรูปมือถือ <b>Toggle device toolbar</b></span><img src="img/steps/s12/click/a1-09.webp" alt="เลข 9 ไอคอน Toggle device toolbar บนแถบ DevTools"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
+
+---
+
+## กิจกรรม 1 เปิดแอปของฉันในโหมดทดลอง (ต่อ 3)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 9">
+<li><span><span class="t"><b class="app">Chrome</b> แถบบนซ้าย กด <b>Dimensions: Responsive</b></span><img src="img/steps/s12/click/a1-10.webp" alt="เลข 10 ช่อง Dimensions Responsive ของโหมดมือถือ"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> ในรายการ กด <b>iPhone 16</b></span><img src="img/steps/s12/click/a1-11.webp" alt="เลข 11 รายการรุ่นมือถือ เลือก iPhone 16"></span></li>
+<li><span><span class="t"><b class="app">Finder / File Explorer</b> ดับเบิลคลิกเปิด <code>app.js</code> ใน <code>my-app</code> ด้วยโปรแกรมแก้ข้อความ</span><img src="img/steps/s12/click/a1-12.webp" alt="เลข 12 หน้าต่างโปรแกรมแก้ข้อความที่เปิด app.js"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> หน้าแอปเป็นขนาดมือถือ ป้าย <b>ทดลอง</b></div>
+
+<div class="credit">ภาพจาก BENTO Scene, Chrome และโปรแกรมแก้ข้อความบน Linux (โปรแกรมของเราหน้าตาอาจต่าง)</div>
+
+---
+
+## กิจกรรม 1 เปิดแอปของฉันในโหมดทดลอง (ต่อ 4)
+
+<div class="play sg big">
+<div>
+<img src="img/steps/s12/click/a1-13b.webp" alt="เลข 13 เลข 14 เลข 15 เลข 16 เลข 17 เลข 18 บรรทัด 27 ถึง 33 ของ CONFIG ใน app.js">
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 12">
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> แก้ค่าใน <code>TITLE</code></span></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> แก้ <code>PREFIX</code></span></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> แก้ <code>DEVICE</code></span></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> แก้ <code>VALUE_KEY</code></span></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> แก้ <code>VALUE_TH</code></span></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> แก้ <code>UNIT</code></span></span></li>
+</ol>
+<div class="see"><b>แก้เฉพาะคำในเครื่องหมายคำพูด</b> ให้ตรงไฟล์ Eva Kit ของคาบ 11 (<code>THEME</code> <code>VISUAL</code> บรรทัด 37–38 เลือกตามใจ)</div>
+</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene, Chrome และโปรแกรมแก้ข้อความบน Linux (โปรแกรมของเราหน้าตาอาจต่าง)</div>
+
+---
+
+## กิจกรรม 1 เปิดแอปของฉันในโหมดทดลอง (ต่อ 5)
+
+<div class="play sg two">
+<ol class="steps" style="counter-reset:st 18">
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> กด <b>Ctrl+S</b> (Mac: ⌘+S) หรือเมนู <b>File › Save</b></span><img src="img/steps/s12/click/a1-19.webp" alt="เลข 19 เมนู File คำสั่ง Save"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> กดปุ่มโหลดใหม่ ซ้ายแถบที่อยู่</span><img src="img/steps/s12/click/a1-20.webp" alt="เลข 20 ปุ่มโหลดใหม่ของ Chrome"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> ชื่อและหน่วยของหน้างานเรา และบรรทัดท้ายหน้าตรงกับตารางใน dt-4 กิจกรรมนี้ไม่ใช้บอร์ด</div>
+
+<div class="credit">ภาพจาก BENTO Scene, Chrome และโปรแกรมแก้ข้อความบน Linux (โปรแกรมของเราหน้าตาอาจต่าง)</div>
+
+---
+
+## กิจกรรม 1 เปิดแอปของฉันในโหมดทดลอง (ต่อ 6)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① หน้าว่าง แปลว่าเปิดด้วย <code>file://</code> ② แก้แล้วไม่เปลี่ยน กด Shift+โหลดใหม่ (เบราว์เซอร์เก็บไฟล์เก่า) ③ ดู F12 › Console ④ Windows ใช้ <code>py -m http.server 8000</code></div>
 
-<div class="shot"><img src="img/steps/s12/s12-p08-footer-zoom.webp" alt="ท้ายแอปที่บันทึกคำสั่งและกรอบหัวข้อ elder/dev/eva-07 ที่ควรเห็นเมื่อแอปเปิดได้ถูกต้อง" style="max-height:300px"><div class="cap">ท้ายแอปที่ควรเห็นเมื่อแอปเปิดได้ถูกต้อง (ใช้เทียบกับข้อ ① ถึง ④)</div></div>
+<div class="shot"><img src="img/steps/s12/click/a1-foot.webp" alt="ท้ายแอปที่บอกหัวข้อที่ฟังและสั่ง" style="max-height:300px"><div class="cap">ท้ายแอปที่ควรเห็นเมื่อแอปเปิดได้ถูกต้อง (ใช้เทียบกับข้อ ① ถึง ④)</div></div>
 
 ---
 
@@ -507,58 +584,71 @@ const CONFIG = {
 
 ---
 
-## ลองเล่น: อ่านพอร์ต WebSocket แล้วดูป้ายบนหัวแอป (1/2)
+## ลองเล่น: อ่านพอร์ต WebSocket แล้วดูป้ายบนหัวแอป
 
-<div class="play" style="grid-template-columns:1.1fr 1fr">
-<div>
-<div class="trio" style="gap:8px">
-<figure><img src="img/course/s12-ws-line.webp" alt="แผงต่อบอร์ด เลข 1 กล่อง 5 บรรทัด เลข 2 ไอคอนคัดลอก เลข 3 ข้อความแนะนำ เลข 4 บรรทัด WebSocket เลข 5 หน้าเว็บที่ใช้ WebSocket ได้" style="max-height:340px"><figcaption>ภาพซ้าย: ① กล่อง 5 บรรทัด ④ บรรทัด WebSocket</figcaption></figure>
-<figure><img src="img/course/s11-badge-demo.webp" alt="เลข 1 ที่ป้ายใต้ชื่อแอป ทดลอง ข้อมูลปลอม ไม่ได้ต่อบอร์ด" style="max-height:340px"><figcaption>ภาพกลาง: ① <code>?mode=demo</code></figcaption></figure>
-<figure><img src="img/course/s11-badge-scene.webp" alt="เลข 3 ที่ป้าย หลุด กำลังต่อใหม่ และการ์ดค่าที่วัดซึ่งขึ้นว่ายังไม่มีข้อมูล" style="max-height:340px"><figcaption>ภาพขวา: ③ <code>?mode=scene</code> ตอนปิด Scene</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO Scene และแม่แบบ Mobile App ของคอร์ส พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
-</div>
-<div>
-<div class="think" style="margin-top:0"><b>ทาย</b> ถ้าปิด Scene แล้วเปิดแอปโหมด scene การ์ดจะขึ้น 0 หรือขึ้นอะไร</div>
-<ol class="steps" style="font-size:.72em">
-<li><span>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กดแถว <b>▸ วิธีต่อบอร์ดใหม่</b> (เปิดอยู่แล้ว ไม่ต้องกด)</span></li>
-<li><span>ใน <b>BENTO Scene</b> แผงซ้าย จด <code>BROKER_PORT</code> ในกล่อง 5 บรรทัด (ภาพซ้าย ①) และบรรทัด <b>WebSocket:</b> ใต้กล่อง (ภาพซ้าย ④)</span></li>
-<li><span>ใน <b>BENTO Scene</b> แถบล่างสุดซ้าย อ่านเลขช่อง <b>อุปกรณ์</b> กับ <b>เว็บ</b></span></li>
-<li><span>สลับไปที่ <b>Chrome</b></span></li>
-<li><span>ใน <b>Chrome</b> แถบที่อยู่ พิมพ์ <code>http://localhost:8000/?mode=demo</code> แล้วกด Enter</span></li>
+<div class="lead2"><b>ทาย</b> ถ้าปิด Scene แล้วเปิดแอปโหมด scene การ์ดจะขึ้น 0 หรือขึ้นอะไร</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t"><b class="app">BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> (เปิดอยู่แล้ว ไม่ต้องกด)</span><img src="img/steps/s12/click/try-01.webp" alt="เลข 1 แถว วิธีต่อบอร์ดใหม่ ในแผง ต่อบอร์ด"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> อ่านเลข <code>BROKER_PORT</code> ในกล่อง 5 บรรทัด</span><img src="img/steps/s12/click/try-02.webp" alt="เลข 2 บรรทัด BROKER_PORT ในกล่อง 5 บรรทัด"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> อ่านเลขพอร์ตในบรรทัด <b>WebSocket:</b> ใต้กล่อง แล้วจด</span><img src="img/steps/s12/click/try-03.webp" alt="เลข 3 บรรทัด WebSocket ใต้กล่อง 5 บรรทัด"></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ในหน้าแอป ป้ายใต้ชื่อแอปขึ้น <b>ทดลอง</b> (ภาพกลาง ①)</div>
-</div>
 </div>
 
----
+<div class="see"><b>ควรเห็น</b> พอร์ต WebSocket ลบพอร์ต MQTT ได้ 6200 (ในภาพ 1883 → 8083)</div>
 
-## ลองเล่น: อ่านพอร์ต WebSocket แล้วดูป้ายบนหัวแอป (2/2)
-
-<div class="play" style="grid-template-columns:1.1fr 1fr">
-<div>
-<div class="trio" style="gap:8px">
-<figure><img src="img/course/s12-ws-line.webp" alt="แผงต่อบอร์ด เลข 1 กล่อง 5 บรรทัด เลข 2 ไอคอนคัดลอก เลข 3 ข้อความแนะนำ เลข 4 บรรทัด WebSocket เลข 5 หน้าเว็บที่ใช้ WebSocket ได้" style="max-height:340px"><figcaption>ภาพซ้าย: ① กล่อง 5 บรรทัด ④ บรรทัด WebSocket</figcaption></figure>
-<figure><img src="img/course/s11-badge-demo.webp" alt="เลข 1 ที่ป้ายใต้ชื่อแอป ทดลอง ข้อมูลปลอม ไม่ได้ต่อบอร์ด" style="max-height:340px"><figcaption>ภาพกลาง: ① <code>?mode=demo</code></figcaption></figure>
-<figure><img src="img/course/s11-badge-scene.webp" alt="เลข 3 ที่ป้าย หลุด กำลังต่อใหม่ และการ์ดค่าที่วัดซึ่งขึ้นว่ายังไม่มีข้อมูล" style="max-height:340px"><figcaption>ภาพขวา: ③ <code>?mode=scene</code> ตอนปิด Scene</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO Scene และแม่แบบ Mobile App ของคอร์ส พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
-</div>
-<div>
-<ol class="steps" style="font-size:.72em;counter-reset:st 5">
-<li><span>สลับไปที่ <b>BENTO Scene</b></span></li>
-<li><span>ปิดโปรแกรม <b>BENTO Scene</b></span></li>
-<li><span>ใน <b>Chrome</b> แถบที่อยู่ เปลี่ยน <code>mode=demo</code> เป็น <code>mode=scene</code> แล้วกด Enter ดูป้ายและการ์ด (ภาพขวา ③)</span></li>
-<li><span>เปิดโปรแกรม <b>BENTO Scene</b> กลับมา</span></li>
-<li><span>ใน <b>Chrome</b> กดโหลดหน้าใหม่</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> พอร์ต WebSocket ลบพอร์ต MQTT ได้ 6200 เสมอ (ในภาพ 6383 → 12583) ตอนปิด Scene ในหน้าแอปป้ายส้ม "หลุด กำลังต่อใหม่..." และการ์ดขึ้น "ยังไม่มีข้อมูล" <b>ไม่ใช่ 0</b></div>
-</div>
-</div>
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
 
 ---
 
 ## ลองเล่น: อ่านพอร์ต WebSocket แล้วดูป้ายบนหัวแอป (ต่อ)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t"><b class="app">BENTO Scene</b> แถบล่างสุดซ้าย อ่านช่อง <b>อุปกรณ์</b> กับ <b>เว็บ</b></span><img src="img/steps/s12/click/try-04.webp" alt="เลข 4 ช่อง อุปกรณ์ และ เว็บ แถบล่างของ Scene"></span></li>
+<li><span><span class="t">สลับไปที่ <b>Chrome</b></span><img src="img/steps/s12/click/try-05.webp" alt="เลข 5 หน้าต่าง Chrome ของแอป"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> แถบที่อยู่ พิมพ์ <code>localhost:8000/?mode=demo</code> กด <b>Enter</b></span><img src="img/steps/s12/click/try-06.webp" alt="เลข 6 แถบที่อยู่พิมพ์ mode=demo"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> ในหน้าแอป ป้ายใต้ชื่อแอปขึ้น <b>ทดลอง</b></div>
+
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
+
+---
+
+## ลองเล่น: อ่านพอร์ต WebSocket แล้วดูป้ายบนหัวแอป (ต่อ 2)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 6">
+<li><span><span class="t">สลับไปที่ <b>BENTO Scene</b></span><img src="img/steps/s12/click/try-07.webp" alt="เลข 7 หน้าต่าง BENTO Scene"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> กดปุ่มปิดหน้าต่าง <b>✕</b> (Mac: ปุ่มแดงมุมซ้ายบน)</span><img src="img/steps/s12/click/try-08.webp" alt="เลข 8 ปุ่มปิดหน้าต่างมุมขวาบน"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> ถ้าขึ้นกล่องว่ามีบอร์ดต่ออยู่ กด <b>ปิดแท็บและหยุดระบบ</b></span><img src="img/steps/s12/click/try-09.webp" alt="เลข 9 กล่องถามก่อนปิด ปุ่ม ปิดแท็บและหยุดระบบ"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
+
+---
+
+## ลองเล่น: อ่านพอร์ต WebSocket แล้วดูป้ายบนหัวแอป (ต่อ 3)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 9">
+<li><span><span class="t"><b class="app">Chrome</b> เปลี่ยน <code>demo</code> เป็น <code>scene</code> ในแถบที่อยู่ กด <b>Enter</b></span><img src="img/steps/s12/click/try-10.webp" alt="เลข 10 แถบที่อยู่พิมพ์ mode=scene"></span></li>
+<li><span><span class="t">เปิดโปรแกรม <b>BENTO Scene</b> กลับมา</span><img src="img/steps/s12/click/try-11.webp" alt="เลข 11 หน้าต่าง BENTO Scene ที่เปิดใหม่"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> กดปุ่มโหลดใหม่</span><img src="img/steps/s12/click/try-12.webp" alt="เลข 12 ปุ่มโหลดใหม่ และป้าย หลุด กำลังต่อใหม่"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> ตอนปิด Scene ป้ายส้ม <b>หลุด กำลังต่อใหม่...</b> การ์ด "ยังไม่มีข้อมูล" <b>ไม่ใช่ 0</b> พอร์ตในแอปยังไม่ตรง ป้ายจึงยังหลุดได้ แก้ในกิจกรรม 2</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
+
+---
+
+## ลองเล่น: อ่านพอร์ต WebSocket แล้วดูป้ายบนหัวแอป (ต่อ 4)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เปิด Scene แล้วป้ายยังเป็น "หลุด กำลังต่อใหม่..." แปลว่าพอร์ตใน <code>url</code> ยังเป็นค่าเดิมของแม่แบบ (<code>app.js</code> บรรทัด 54) แก้ในกิจกรรม 2 ขั้น 1–3 เลขพอร์ตของเครื่องเราไม่ตรงกับในภาพเป็นเรื่องปกติ</div>
 
@@ -578,25 +668,44 @@ const CONFIG = {
 <li>ขึ้นจอด้วย <code>textContent</code> เสมอ ห้าม <code>innerHTML</code></li>
 </ul>
 <div class="think">ข้อความจากเครือข่ายผิดได้เสมอ: โค้ดของเราเอง หรือสะพานที่ใครรู้รหัสกลุ่มก็ส่งเข้ามาได้</div>
-<div class="tip"><b>จอบอร์ดก็ทำแบบเดียวกัน</b> <code>s11_eva_field_node.py</code> แกะคำสั่งด้วย <code>json.loads</code> ใน <code>try</code> ข้อความที่ไม่ใช่ JSON ไม่ทำอะไร และ <code>handle()</code> รับเกณฑ์ใหม่เฉพาะ 10–90 ก่อนแตะจอ</div>
 </div>
 <div>
-<div class="duo">
-<figure><img src="img/course/s11-topics-footer.webp" alt="เลข 1 ที่บรรทัดท้ายแอป ฟัง elder/dev/eva-07/telemetry และ elder/dev/eva-07/ack สั่งที่ elder/dev/eva-07/cmd" style="max-height:170px"><figcaption>① ท้ายแอป: ฟังอะไร สั่งที่ไหน</figcaption></figure>
-<figure><img src="img/guide/bs_log_row.webp" alt="BENTO Scene เปิดกล่องข้อความหนึ่งแถว เห็นหัวข้อและ JSON" style="max-height:170px"><figcaption>Scene: คลิกแถว เห็นหัวข้อ + JSON</figcaption></figure>
-</div>
-<ol class="steps" style="font-size:.72em">
-<li><span>เลื่อนลงท้ายแอป อ่านบรรทัด <b>ฟัง … สั่งที่ …</b> ①</span></li>
-<li><span>ใน Scene เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน ในแผง <b>ข้อความ MQTT</b> คลิกแถวหนึ่ง</span></li>
-<li><span>เทียบโครงหัวข้อ: คำนำหน้า <code>dev/</code> ชื่อบอร์ด แล้วหาคีย์ที่ตรงกับ <code>VALUE_KEY</code></span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ในกิจกรรม 2 หัวข้อของ Eva Kit ตรงกับท้ายแอปทุกตัวอักษร ค่าจึงขึ้นจอ ต่างแม้ตัวเดียว แอปเงียบ ไม่มีใครเตือน</div>
+<div class="shot"><img src="img/guide/bs_log_row.webp" alt="BENTO Scene เปิดกล่องข้อความหนึ่งแถว เห็นหัวข้อและ JSON" style="max-height:260px"><div class="cap">Scene: คลิกแถว เห็นหัวข้อ + JSON</div></div>
+<div class="tip"><b>จอบอร์ดก็ทำแบบเดียวกัน</b> <code>s11_eva_field_node.py</code> แกะคำสั่งด้วย <code>json.loads</code> ใน <code>try</code> ข้อความที่ไม่ใช่ JSON ไม่ทำอะไร และ <code>handle()</code> รับเกณฑ์ใหม่เฉพาะ 10–90 ก่อนแตะจอ</div>
 </div>
 </div>
 
 ---
 
 ## JSON จากเน็ต ตรวจก่อนใช้ทุกครั้ง (ต่อ)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t"><b class="app">Chrome</b> เลื่อนลงท้ายแอป อ่านบรรทัด <b>ฟัง … สั่งที่ …</b></span><img src="img/steps/s12/click/json-01.webp" alt="เลข 1 ท้ายแอป บรรทัดหัวข้อที่ฟังและสั่ง"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> แถบบนขวา กด <b>แผงช่าง</b></span><img src="img/steps/s12/click/json-02.webp" alt="เลข 2 ปุ่ม แผงช่าง"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> แผง <b>ข้อความ MQTT</b> กดหัวข้อหนึ่งแถว</span><img src="img/steps/s12/click/json-03.webp" alt="เลข 3 แถวหัวข้อในแผง ข้อความ MQTT"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
+
+---
+
+## JSON จากเน็ต ตรวจก่อนใช้ทุกครั้ง (ต่อ 2)
+
+<div class="play sg one">
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t"><b class="app">BENTO Scene</b> ฝั่ง <b>ที่เน้นดู</b> เทียบหัวข้อ: คำนำหน้า <code>dev/</code> ชื่อบอร์ด แล้วหาคีย์ที่ตรงกับ <code>VALUE_KEY</code></span><img src="img/steps/s12/click/json-04.webp" alt="เลข 4 ฝั่งที่เน้นดู แสดงหัวข้อและค่าล่าสุด"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> ในกิจกรรม 2 หัวข้อของ Eva Kit ตรงกับท้ายแอปทุกตัวอักษร ต่างแม้ตัวเดียว แอปเงียบ ไม่มีใครเตือน</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
+
+---
+
+## JSON จากเน็ต ตรวจก่อนใช้ทุกครั้ง (ต่อ 3)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่เห็นแผง <b>ข้อความ MQTT</b> แปลว่ายังไม่ได้เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน</div>
 
@@ -635,7 +744,7 @@ const CONFIG = {
 
 ไม่มีใครแจ้งว่าบอร์ดเงียบ แอปต้องจับเวลาเอง ยังไม่มีค่าแรก ให้ขึ้น "ยังไม่มีข้อมูล" ห้ามขึ้น 0
 
-<div class="tip">ทวนคาบ 5: ถังน้ำเล็ก เปิดสวิตช์ <b>แผงช่าง</b> กด ×10 แล้วกด <b>หยุดส่งข้อมูล</b> ที่แถว <b>เซนเซอร์หยุดส่ง</b> (เลือก <b>tank</b>) แถว <code>tiny/tank</code> เงียบเกิน 3 รอบ (6 วินาที) คือเงียบจริง ไม่มีป้ายไหนบอก กด <b>รีเซ็ตระบบ</b> เมื่อเสร็จ คาบ 7 จอ reTerminal ขึ้น "ข้อมูลขาด" เมื่ออายุของค่าเกิน <code>STALE_MS</code> วันนี้แอปทำแบบเดียวกัน</div>
+<div class="tip">ทวนคาบ 5: ลองทำให้เซนเซอร์เงียบใน Scene หน้าถัดไป · คาบ 7 จอ reTerminal ขึ้น "ข้อมูลขาด" เมื่อค่าเก่าเกิน <code>STALE_MS</code> วันนี้แอปทำแบบเดียวกัน</div>
 
 <div class="credit">ทำงานด้วย <code>drawAge()</code> ในแม่แบบ ทุก 1 วินาที</div>
 
@@ -649,62 +758,51 @@ const CONFIG = {
 
 ---
 
+## ค่าเก่าต้องดูออกว่าเก่า: แอปนับความเงียบเอง (ต่อ)
+
+<div class="lead2">เปิดระบบ <b>ถังน้ำเล็ก</b> ใน Scene (คาบ 5)</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t"><b class="app">BENTO Scene</b> แถบบนขวา กด <b>แผงช่าง</b></span><img src="img/steps/s12/click/stale-01.webp" alt="เลข 1 ปุ่ม แผงช่าง"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> ช่อง <b>ความเร็ว</b> กด <b>×10</b></span><img src="img/steps/s12/click/stale-02.webp" alt="เลข 2 ปุ่มความเร็ว x10"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> แถว <b>เซนเซอร์หยุดส่ง</b> ในช่องเลือก เลือก <b>tank</b></span><img src="img/steps/s12/click/stale-03.webp" alt="เลข 3 ช่องเลือกเซนเซอร์ที่จะหยุดส่ง"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจากระบบบ้านพักผู้สูงอายุบน Linux ปุ่มชุดเดียวกับถังน้ำเล็ก (ช่องเลือกในภาพขึ้น sim)</div>
+
+---
+
+## ค่าเก่าต้องดูออกว่าเก่า: แอปนับความเงียบเอง (ต่อ 2)
+
+<div class="play sg two">
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t"><b class="app">BENTO Scene</b> กด <b>หยุดส่งข้อมูล</b></span><img src="img/steps/s12/click/stale-04.webp" alt="เลข 4 ปุ่ม หยุดส่งข้อมูล"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> ดูจบแล้ว กด <b>รีเซ็ตระบบ</b></span><img src="img/steps/s12/click/stale-05.webp" alt="เลข 5 ปุ่ม รีเซ็ตระบบ"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> ในแผง <b>ข้อความ MQTT</b> แถว <code>tiny/tank</code> เงียบเกิน 3 รอบ (6 วินาที) และไม่มีป้ายไหนบอกเลย</div>
+
+<div class="credit">ภาพจากระบบบ้านพักผู้สูงอายุบน Linux ปุ่มชุดเดียวกับถังน้ำเล็ก</div>
+
+---
+
 ## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s11-confirm-ide.webp" alt="BENTO IDE เลข 1 ที่ปุ่ม Run on Emulator เลข 2 ที่ปุ่มเปิดพัดลมและกล่องยืนยัน เปิด พัดลมจะเริ่มหมุนทันที เลข 3 ที่ปุ่มปิดพัดลมและบรรทัด ตอนนี้ พัดลมปิดอยู่ เลข 4 ที่ปุ่มตกลง" style="max-height:230px"></div>
-<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator (PSoC Edge Eval Kit) หลังคลิกเปิดพัดลม <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank">aiot-s04-13-confirm-before-acting</a> เลขในภาพ: ① Run on Emulator ② เปิดพัดลม ③ ปิดพัดลม ④ ตกลง (ไม่ใช่เลขขั้น)</div>
-<div class="anim-in" style="font-size:.72em">
+<div class="shot"><img src="img/course/s11-confirm-ide.webp" alt="BENTO IDE และ Emulator: ปุ่มเปิดพัดลม ปิดพัดลม กล่องยืนยัน และปุ่มตกลง" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator (PSoC Edge Eval Kit) หลังคลิกเปิดพัดลม เลขในภาพไม่ใช่เลขขั้น</div>
+</div>
+<div>
+<div class="anim-in" style="font-size:.78em">
 <p><b>ก. ยืนยันก่อนส่ง</b> คนต้องรู้ว่าสั่งอะไร ไปที่ไหน</p>
 <p><b>ข. ส่งพร้อม id</b> แล้วรอ <code>ack</code> ที่ id ตรงกัน</p>
 <p><b>ค. หมดเวลาแปลว่า "ไม่รู้"</b> ไม่ใช่ "สำเร็จ"</p>
 <p><b>ง. ด่านสุดท้ายอยู่ที่ตัวเครื่อง</b> บอร์ดตรวจคำสั่งเองอีกชั้น</p>
 </div>
-</div>
-<div>
-<div class="think" style="margin-top:0"><b>ทาย</b> คลิกปุ่มเปิดพัดลมบนจอ แล้วพัดลมจะหมุนทันทีไหม</div>
-<ol class="steps" style="font-size:.66em">
-<li><span>ใน <b>เบราว์เซอร์</b> เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a></span></li>
-<li><span>ใน <b>BENTO IDE</b> กล่องตัวอย่างที่เด้งขึ้น กด <b>Open in Python</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> ถ้าขึ้นหน้าเลือกบอร์ด กด <b>PSoC Edge Eval Kit</b></span></li>
-<li><span>เสียบสาย USB ของ Eva Kit แล้วใน <b>BENTO IDE</b> มุมขวาบน กด <b>Connect</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> กล่องที่เด้งขึ้น เลือก <b>KitProg3</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> แถบบนซ้าย กด <b>Program to Device</b></span></li>
-<li><span>ที่จอ <b>Eva Kit</b> แตะ <b>เปิดพัดลม</b> อ่านกล่องยืนยันทางขวา: <b>ยืนยัน เปิด</b> และ <b>พัดลมจะเริ่มหมุนทันที</b></span></li>
-</ol>
-<div class="tip" style="font-size:.64em"><b>บอร์ดมีปัญหา</b> แทนขั้น 4–6: ใน <b>BENTO IDE</b> เหนือกล่องโค้ด กด <b>▶ Run on Emulator</b> (ภาพซ้าย ①) แล้วขั้น 7 คลิกบนจอ <b>BENTO Emulator</b> ทางขวา เดโมรัน 30 วินาที</div>
-</div>
-</div>
-
----
-
-## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ)
-
-<div class="cols">
-<div class="c55">
-
-<div class="play" style="display:block">
-<ol class="steps" style="font-size:.72em;counter-reset:st 7">
-<li><span>ที่จอ <b>Eva Kit</b> (หรือจอ Emulator) แตะ <b>ปิดพัดลม</b> กล่องเปลี่ยนเป็น <b>ยืนยัน ปิด</b> แต่บรรทัด <b>ตอนนี้: พัดลมปิดอยู่</b> ยังไม่เปลี่ยน</span></li>
-<li><span>ที่จอเดียวกัน ดูปุ่ม <b>ตกลง</b> ในกล่อง คือจุดเดียวที่สั่งจริง (บน BENTO Emulator ตอนนี้ปุ่มนี้ยังไม่ส่งเหตุการณ์ให้โค้ด บรรทัด ตอนนี้ จึงไม่เปลี่ยน)<br>อ่านในโค้ดบรรทัด 79–86 ว่ากิ่ง <code>mb.id()</code> เปลี่ยนบรรทัดนี้อย่างไร (ตาราง <code>ACTION</code> อยู่บรรทัด 61–62)</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> คลิกปุ่มซ้ายกี่ครั้งก็แค่เปลี่ยนข้อความในกล่อง ยังไม่สั่งอะไร แม่แบบแอปของเราใช้หน้าต่างยืนยันแบบเดียวกันก่อนส่งรับทราบ</div>
-</div>
-
-<div class="dots">
-
-① `ACTION` (บรรทัด 61–62) → ตารางว่าปุ่มซ้ายแต่ละปุ่มคือคำสั่งอะไร ในภาพคือปุ่ม เปิดพัดลม และ ปิดพัดลม
-② `mb.text(...)` (บรรทัด 75) → เขียนข้อความในกล่องยืนยันฝั่งขวา ยังไม่สั่งอะไร
-③ `state.text(...)` (บรรทัด 81–82) → เปลี่ยนบรรทัด ตอนนี้: พัดลม... จะเปลี่ยนก็ต่อเมื่อกด ตกลง
-
-</div>
-
-</div>
-<div>
-
-<div class="shot"><img src="img/steps/s12/s12-p20-confirm-marks.webp" alt="จอตัวอย่างสั่งของจริง ต้องยืนยันก่อน ปุ่มเปิดพัดลมและปิดพัดลมทางซ้าย กล่องยืนยันทางขวา และบรรทัดตอนนี้พัดลมปิดอยู่" style="max-height:300px"><div class="cap">ภาพจาก BENTO Emulator ตัวอย่าง aiot-s04-13-confirm-before-acting เลขแดงตรงกับกล่องเหลืองด้านล่าง</div></div>
-
 </div>
 </div>
 
@@ -712,9 +810,108 @@ const CONFIG = {
 
 ## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 2)
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอนิ่งแล้วปุ่มไม่ตอบ ใน <b>BENTO IDE</b> แถบบนซ้าย กด <b>Program to Device</b> ใหม่ บอร์ดมีปัญหา: เดโมบน Emulator หยุดเองหลัง 30 วินาที ใน <b>BENTO IDE</b> เหนือกล่องโค้ด กด <b>▶ Run on Emulator</b> ใหม่</div>
+<div class="lead2"><b>ทาย</b> กดปุ่มเปิดพัดลมบนจอ พัดลมจะหมุนทันทีไหม · เสียบสาย USB ของ Eva Kit ไว้ก่อน</div>
 
-<div class="shot"><img src="img/steps/s12/s12-p20b-run-bar.webp" alt="แถบบนของ BENTO Emulator มีปุ่ม Run และ Stop และคำว่า running" style="max-height:290px"><div class="cap">ปุ่ม ▶ Run และ ■ Stop บนแถบของ Emulator ถ้าจอนิ่ง ให้กด Run ใหม่ (ภาพนี้ขึ้นว่า running)</div></div>
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t"><b class="app">Chrome</b> เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a></span><img src="img/steps/s12/click/confirm-01.webp" alt="เลข 1 กล่องตัวอย่าง ยืนยันก่อนสั่ง"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ในกล่องตัวอย่าง กด <b>Open in Python</b></span><img src="img/steps/s12/click/confirm-02.webp" alt="เลข 2 ปุ่ม Open in Python"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ถ้าขึ้นหน้าเลือกบอร์ด กด <b>PSoC Edge Eval Kit</b></span><img src="img/steps/s12/click/confirm-03.webp" alt="เลข 3 หน้าเลือกบอร์ด การ์ด PSoC Edge Eval Kit"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE (ภาพขั้นลงบอร์ดมาจากรอบที่รันโปรแกรมอื่น ปุ่มชุดเดียวกัน)</div>
+
+---
+
+## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 3)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t"><b class="app">BENTO IDE</b> มุมขวาบน กด <b>Connect</b></span><img src="img/steps/s12/click/confirm-04.webp" alt="เลข 4 ปุ่ม Connect มุมขวาบนของ BENTO IDE"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> กล่องที่เด้ง กดแถว <b>KitProg3 CMSIS-DAP</b></span><img src="img/steps/s12/click/confirm-05.webp" alt="เลข 5 แถว KitProg3 CMSIS-DAP ในกล่องเลือกพอร์ตของ Chrome"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> ในกล่องเดิม กด <b>Connect</b></span><img src="img/steps/s12/click/confirm-06.webp" alt="เลข 6 ปุ่ม Connect ในกล่องเลือกพอร์ต"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE (ภาพขั้นลงบอร์ดมาจากรอบที่รันโปรแกรมอื่น ปุ่มชุดเดียวกัน)</div>
+
+---
+
+## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 4)
+
+<div class="lead2">บอร์ดมีปัญหา: แทนขั้น 4–9 กด <b>▶ Run on Emulator</b> เหนือกล่องโค้ด แล้วคลิกบนจอ Emulator ทางขวา (เดโมรัน 30 วินาที)</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 6">
+<li><span><span class="t"><b class="app">BENTO IDE</b> แถบบนซ้าย กด <b>Program to Device</b></span><img src="img/steps/s12/click/confirm-07.webp" alt="เลข 7 ปุ่ม Program to Device แถบบนซ้าย"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span><img src="img/steps/s12/click/confirm-08.webp" alt="เลข 8 ปุ่ม Replace ในกล่องถามแทนโปรแกรมบนบอร์ด"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> รอ <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s12/click/confirm-09.webp" alt="เลข 9 กล่อง Upload Successful และปุ่ม OK"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE (ภาพขั้นลงบอร์ดมาจากรอบที่รันโปรแกรมอื่น ปุ่มชุดเดียวกัน)</div>
+
+---
+
+## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 5)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 9">
+<li><span><span class="t">ที่จอ <b>Eva Kit</b> แตะ <b>เปิดพัดลม</b></span><img src="img/steps/s12/click/confirm-10.webp" alt="เลข 10 ปุ่ม เปิดพัดลม บนจอ"></span></li>
+<li><span><span class="t">ที่จอ <b>Eva Kit</b> แตะ <b>ปิดพัดลม</b></span><img src="img/steps/s12/click/confirm-11.webp" alt="เลข 11 ปุ่ม ปิดพัดลม บนจอ"></span></li>
+<li><span><span class="t">ที่จอ <b>Eva Kit</b> ดูปุ่ม <b>ตกลง</b> ในกล่องยืนยัน คือจุดเดียวที่สั่งจริง</span><img src="img/steps/s12/click/confirm-12.webp" alt="เลข 12 ปุ่ม ตกลง ในกล่องยืนยัน"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> ปุ่มซ้ายแค่เปลี่ยนข้อความในกล่อง บรรทัด <b>ตอนนี้: พัดลมปิดอยู่</b> ยังไม่เปลี่ยน (บน Emulator ปุ่ม ตกลง ยังไม่ส่งเหตุการณ์ให้โค้ด)</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอนิ่ง ปุ่มไม่ตอบ กด <b>Program to Device</b> ใหม่ บอร์ดมีปัญหา: เดโมบน Emulator หยุดเองหลัง 30 วินาที กด <b>▶ Run on Emulator</b> ใหม่</div>
+
+<div class="credit">ภาพจาก BENTO Emulator จอเดียวกับบอร์ด</div>
+
+---
+
+## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 6)
+
+<div class="play sg big">
+<div>
+<img src="img/steps/s12/click/confirm-13b.webp" alt="เลข 13 โค้ดตาราง ACTION บรรทัด 61 ถึง 62">
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 12">
+<li><span><span class="t"><b class="app">BENTO IDE</b> ในกล่องโค้ด อ่านบรรทัด 61–62 ตาราง <code>ACTION</code></span></span></li>
+</ol>
+</div>
+</div>
+
+<div class="dots">
+
+① <code>ACTION</code> (บรรทัด 61–62) → ปุ่มซ้ายแต่ละปุ่มคือคำสั่งอะไร
+② <code>mb.text</code> (บรรทัด 75) → เขียนข้อความในกล่องยืนยัน ยังไม่สั่งอะไร
+
+</div>
+
+---
+
+## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 7)
+
+<div class="play sg big">
+<div>
+<img src="img/steps/s12/click/confirm-14b.webp" alt="เลข 14 โค้ดบรรทัด 79 ถึง 86 เมื่อกดตกลง">
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 13">
+<li><span><span class="t"><b class="app">BENTO IDE</b> อ่านบรรทัด 79–86 กิ่งที่ทำงานเมื่อกด <b>ตกลง</b></span></span></li>
+</ol>
+</div>
+</div>
+
+<div class="dots">
+
+③ <code>state.text</code> (บรรทัด 81–82) → เปลี่ยนบรรทัด ตอนนี้: พัดลม... ต่อเมื่อกด ตกลง
+
+</div>
 
 ---
 
@@ -773,259 +970,472 @@ const CONFIG = {
 
 ## กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene
 
-<div class="play">
-<div>
-<div class="duo" style="grid-template-columns:1fr">
-<figure><img src="img/course/s12-web-count.webp" alt="แถบล่างของ Scene อุปกรณ์ 0 เว็บ 0 ก่อนเปิดแอป อุปกรณ์ 1 เว็บ 1 หลังเปิด ป้ายแอป ต่อแล้ว Scene บนเครื่องนี้" style="max-height:330px;width:auto;max-width:100%"><figcaption>① ก่อนเปิดแอป ② หลังเปิด ③ ป้าย ต่อแล้ว</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO Scene และแม่แบบ Mobile App</div>
-</div>
-<div>
-<div class="think" style="margin-top:0"><b>ทาย</b> เปิดแอปโหมด scene แล้ว ช่อง <b>เว็บ</b> ของ Scene จะเพิ่มเท่าไร และช่อง <b>อุปกรณ์</b> เปลี่ยนไหม</div>
-<ol class="steps" style="font-size:.74em">
-<li><span>ใน <b>โปรแกรมแก้ข้อความ</b> เปิด <code>app.js</code> ไปบรรทัด 54 (<code>scene: { … url: … }</code>)</span></li>
-<li><span>แก้เฉพาะเลขพอร์ตใน <code>url</code> ให้ตรงกับบรรทัด <b>WebSocket:</b> ที่จดไว้ ที่อยู่คง <code>127.0.0.1</code> เช่น <code>ws://127.0.0.1:38801/mqtt</code></span></li>
-<li><span>บันทึกไฟล์</span></li>
-<li><span>ใน <b>BENTO Scene</b> แถบล่างสุด จดเลขช่อง <b>เว็บ</b> ①</span></li>
-<li><span>ใน <b>Chrome</b> บนโน้ตบุ๊กที่รัน Scene พิมพ์ <code>http://localhost:8000/?mode=scene</code> แล้วกด Enter</span></li>
+<div class="lead2"><b>ทาย</b> เปิดแอปแล้วช่อง <b>เว็บ</b> ของ Scene จะเพิ่มเท่าไร · ที่อยู่คง <code>127.0.0.1</code> แม้ Scene ที่แชร์แล้วจะแสดงเลข IP</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> เปิด <code>app.js</code> ไปบรรทัด 54</span><img src="img/steps/s12/click/a2a-01.webp" alt="เลข 1 บรรทัด 54 scene url ใน app.js"></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> ลากเลือกเฉพาะเลขพอร์ต <code>8084</code></span><img src="img/steps/s12/click/a2a-02.webp" alt="เลข 2 เลขพอร์ต 8084 ถูกเลือก"></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> พิมพ์พอร์ตที่จดจากบรรทัด <b>WebSocket:</b></span><img src="img/steps/s12/click/a2a-03.webp" alt="เลข 3 เลขพอร์ตเปลี่ยนเป็น 8083"></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ในหน้าแอป ป้ายหัวแอปเป็น <b>ต่อแล้ว</b> ③ การ์ด "ยังไม่มีข้อมูล" ใน <b>BENTO Scene</b> แถบล่าง ช่อง เว็บ และ อุปกรณ์ เพิ่มขึ้น 1 ②</div>
-</div>
 </div>
 
----
-
-## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (1/4): ต่อบอร์ดกับ IDE
-
-<p style="font-size:.68em;margin:.1em 0"><b>ก่อนเริ่ม</b> บอร์ดจริงต้องใช้ Scene ที่แชร์แล้วและจับคู่บอร์ด ที่จอ <b>Eva Kit</b> ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊กจากการ์ด <b>Wi-Fi Setting</b> แล้ว</p>
-
-<div class="play" style="display:block">
-<ol class="steps" style="font-size:.72em;counter-reset:st 5">
-<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> หน้าต่างที่เด้งขึ้น กด <b>PSoC Edge Eval Kit</b> (คือ Eva Kit)</span></li>
-<li><span>กด ✕ มุมขวาบนของหน้าต่างนั้น</span></li>
-<li><span>เสียบสาย USB ของ Eva Kit เข้าโน้ตบุ๊ก</span></li>
-<li><span>ใน <b>BENTO IDE</b> มุมขวาบน กด <b>Connect</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> กล่องที่เด้งขึ้น เลือก <b>KitProg3</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> แถบบนตรงกลาง กด <b>Python</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> กล่องโค้ด วางไฟล์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank"><code>s11_eva_field_node.py</code></a> ของเราจากคาบ 11 แทนโค้ดทั้งหมด</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ใน BENTO IDE มุมขวาบนไม่ขึ้น <b>Disconnected</b> และบรรทัด 1 ของกล่องโค้ดคือ <code>SCENE_IP = ""</code></div>
-</div>
-
-<!-- nopic-ok: รอภาพ BENTO IDE ที่มีเลขกำกับ -->
-
----
-
-## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (2/4): สร้างรหัสจับคู่
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/steps/s11/s11-crop-share-now.webp" alt="กล่อง แชร์ในเครือข่ายนี้เลยไหม เลข 1 ปุ่ม แชร์ตอนนี้" style="max-height:200px"><div class="cap">① ปุ่ม แชร์ตอนนี้ ในกล่องของ BENTO Scene (ขั้น 17)</div></div>
-<div class="tip">จับคู่บอร์ดนี้กับระบบเดียวกันไว้แล้วในคาบ 11: ข้ามขั้น 14–25</div>
-</div>
-<div>
-<ol class="steps" style="font-size:.72em;counter-reset:st 13">
-<li><span>สลับไปที่ <b>BENTO Scene</b></span></li>
-<li><span>ใน <b>BENTO Scene</b> กดป้ายใต้แถบบน (<b>แชร์แล้ว · เฉพาะที่จับคู่</b> หรือ <b>เครื่องนี้เท่านั้น</b>)</span></li>
-<li><span>ในกล่อง <b>แชร์และจับคู่</b> กด <b>จับคู่บอร์ด</b></span></li>
-<li><span>ถ้าเด้งกล่อง <b>แชร์ในเครือข่ายนี้เลยไหม</b> กด <b>แชร์ตอนนี้</b></span></li>
-<li><span>ในกล่อง <b>จับคู่บอร์ด</b> ช่อง <b>ชื่อบอร์ด</b> พิมพ์ <code>eva-&lt;เลขโต๊ะ&gt;</code></span></li>
-<li><span>ช่อง <b>บทบาท</b> เลือก <b>เซนเซอร์ (ส่งค่าอย่างเดียว)</b></span></li>
-<li><span>กด <b>สร้างรหัส</b></span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ใน BENTO Scene แผ่นจับคู่แสดงรหัสและพอร์ต (ห้ามถ่ายส่งต่อ) ยังไม่มีป้ายให้จับคู่เลย: ตั้งรหัสลับก่อนด้วยปุ่ม <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b> (คาบ 9)</div>
-</div>
-</div>
-
----
-
-## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (3/4): ให้บอร์ดใส่รหัส
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/steps/s11/s11-crop2-boards-list.webp" alt="รายการบอร์ดของ Scene เลข 1 ที่แถว eva-weather" style="max-height:200px"><div class="cap">① แถวบอร์ดที่จับคู่แล้วในรายการบอร์ดของ BENTO Scene (ภาพจากระบบอากาศ ของเราต้องขึ้น eva-&lt;เลขโต๊ะ&gt;)</div></div>
-</div>
-<div>
-<ol class="steps" style="font-size:.72em;counter-reset:st 20">
-<li><span>สลับไปที่ <b>BENTO IDE</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> แถบล่าง <b>TERMINAL</b> พิมพ์ <code>import mqtt</code> แล้วกด Enter (ไม่เห็น <code>&gt;&gt;&gt;</code> กด <b>Stop</b> ก่อน)</span></li>
-<li><span>ที่ช่องเดิม พิมพ์ <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP ของ Scene&gt;", &lt;พอร์ตบนแผ่น&gt;, timeout_ms=120000)</code> แล้วกด Enter</span></li>
-<li><span>สลับไปที่ <b>BENTO Scene</b></span></li>
-<li><span>ใน <b>BENTO Scene</b> กล่องที่เด้งขึ้น กด <b>รับเข้า</b></span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> TERMINAL ขึ้น <code>[PAIR] paired as</code> ตามด้วยชื่อบอร์ด และชื่อขึ้นในรายการบอร์ดของ Scene</div>
-</div>
-</div>
-
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> <code>pair: wrong or expired code</code> กด <b>สร้างรหัสใหม่</b> ใน Scene · <code>pair: cannot reach the Scene</code> ตรวจ IP และ Wi-Fi วงเดียวกัน (รหัสอายุ 10 นาที)</div>
-
----
-
-## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (4/4): วาง 5 บรรทัดแล้วลงบอร์ด
-
-<div class="play" style="grid-template-columns:.55fr 1.5fr">
-<div>
-<div class="shot"><img src="img/course/s12-ws-line.webp" alt="แผงต่อบอร์ด เลข 1 กล่อง 5 บรรทัด เลข 2 ไอคอนคัดลอก" style="max-height:400px"><div class="cap">① กล่อง 5 บรรทัด ② ไอคอนคัดลอก (ภาพตอนยังไม่แชร์ ของบอร์ดจริง BROKER ต้องไม่ใช่ 127.0.0.1)</div></div>
-</div>
-<div>
-<ol class="steps" style="font-size:.68em;counter-reset:st 25">
-<li><span>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กดแถว <b>▸ วิธีต่อบอร์ดใหม่</b> (เปิดอยู่แล้ว ไม่ต้องกด)</span></li>
-<li><span>ในกล่อง 5 บรรทัด กดไอคอนคัดลอกมุมขวาบน (ภาพ ②)</span></li>
-<li><span>สลับไปที่ <b>BENTO IDE</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> กล่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span></li>
-<li><span>กด Ctrl+V (Mac: ⌘+V) วางทับบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX</code>) ด้วย 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ที่คัดลอกในขั้น 27 เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
-<li><span>ใน <b>BENTO IDE</b> แถบบนซ้าย กด <b>Program to Device</b></span></li>
-<li><span>ที่จอ <b>Eva Kit</b> มุมขวาบน รอป้าย <b>SIM</b> เปลี่ยนเป็น <b>LIVE</b></span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> จอ Eva Kit ขึ้น <b>LIVE</b> และ <code>PREFIX</code> กับชื่อบอร์ดตรงกับ <code>PREFIX</code> <code>DEVICE</code> ใน <code>app.js</code></div>
-</div>
-</div>
+<div class="credit">ภาพจาก BENTO Scene, Chrome และโปรแกรมแก้ข้อความบน Linux (โปรแกรมของเราหน้าตาอาจต่าง)</div>
 
 ---
 
 ## กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene (ต่อ)
 
-<div class="play" style="display:block">
-<ol class="steps" style="font-size:.9em;counter-reset:st 32">
-<li><span>ที่บอร์ด <b>Eva Kit</b> หมุนลูกบิด แล้วดูตัวเลขบนหน้าแอปเปลี่ยนตาม</span></li>
-<li><span>ถอดสายของ <b>Eva Kit</b> แล้วดูหน้าแอป</span></li>
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> กด <b>Ctrl+S</b> (Mac: ⌘+S)</span><img src="img/steps/s12/click/a2a-04.webp" alt="เลข 4 เมนู File คำสั่ง Save"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> แถบล่างสุด จดเลขช่อง <b>เว็บ</b></span><img src="img/steps/s12/click/a2a-05.webp" alt="เลข 5 ช่อง เว็บ 0 ก่อนเปิดแอป"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> บนเครื่องที่รัน Scene พิมพ์ <code>localhost:8000/?mode=scene</code> กด <b>Enter</b></span><img src="img/steps/s12/click/a2a-06.webp" alt="เลข 6 แถบที่อยู่พิมพ์ mode=scene"></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ตัวเลขตรงกับจอ Eva Kit หลังบอร์ดส่งรอบถัดไป และถอดสายแล้วการ์ดจางลง ขึ้น "ขาดการติดต่อ" เมื่อเงียบเกิน <code>STALE_S</code></div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายค้างที่ "หลุด กำลังต่อใหม่..." พอร์ตต้องเป็นพอร์ต MQTT บวก 6200 และมี <code>/mqtt</code> <b>บอร์ดมีปัญหา</b> ส่ง telemetry แทนบอร์ดด้วย MQTT Explorer ใน <b>งานรวม ทาง B</b> หยุดส่งแล้วรอ <code>STALE_S</code> ก็เห็นค่าเก่าแบบเดียวกัน reTerminal: หน้าถัดไป</div>
+<div class="credit">ภาพจาก BENTO Scene, Chrome และโปรแกรมแก้ข้อความบน Linux (โปรแกรมของเราหน้าตาอาจต่าง)</div>
 
-<div class="shot"><img src="img/steps/s12/s12-p25-stale-zoom.webp" alt="ข้อความขาดการติดต่อ 18 วินาที ค่าเก่า ใต้ป้ายปกติ ในการ์ดที่จางลง" style="max-height:200px"><div class="cap">① การ์ดจางลงและขึ้นขาดการติดต่อ เมื่อเงียบเกิน STALE_S (ภาพจากโหมดทดลอง ข้อมูลจำลอง ใช้แทนภาพการถอดสายจริง)</div></div>
+---
+
+## กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene (ต่อ 2)
+
+<div class="play sg two">
+<ol class="steps" style="counter-reset:st 6">
+<li><span><span class="t"><b class="app">Chrome</b> ดูป้ายใต้ชื่อแอป</span><img src="img/steps/s12/click/a2a-07.webp" alt="เลข 7 ป้าย ต่อแล้ว Scene บนเครื่องนี้ การ์ดยังไม่มีข้อมูล"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> แถบล่าง ดูช่อง <b>เว็บ</b> อีกครั้ง</span><img src="img/steps/s12/click/a2a-08.webp" alt="เลข 8 ช่อง อุปกรณ์ 1 เว็บ 1 หลังเปิดแอป"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> ป้าย <b>ต่อแล้ว</b> การ์ด "ยังไม่มีข้อมูล" และช่อง เว็บ กับ อุปกรณ์ เพิ่มขึ้น 1</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
+
+---
+
+## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (1/4): ต่อบอร์ดกับ IDE
+
+<div class="lead2"><b>ก่อนเริ่ม</b> Eva Kit ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊กแล้ว (การ์ด <b>Wi-Fi Setting</b> บนจอ) และเสียบสาย USB</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 8">
+<li><span><span class="t"><b class="app">BENTO IDE</b> แถบบน กด <b>Welcome</b></span><img src="img/steps/s12/click/a2b-09.webp" alt="เลข 9 ปุ่ม Welcome แถบบน"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ในหน้าต่างที่เด้ง กด <b>PSoC Edge Eval Kit</b> (คือ Eva Kit)</span><img src="img/steps/s12/click/a2b-10.webp" alt="เลข 10 หน้าเลือกบอร์ด การ์ด PSoC Edge Eval Kit"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> กด <b>✕</b> มุมขวาบนของหน้าต่างนั้น</span><img src="img/steps/s12/click/a2b-11.webp" alt="เลข 11 ปุ่มกากบาทปิดหน้าต่างเลือกบอร์ด"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE (ภาพขั้นลงบอร์ดมาจากรอบที่รันโปรแกรมอื่น ปุ่มชุดเดียวกัน)</div>
+
+---
+
+## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (1/4): ต่อบอร์ดกับ IDE (ต่อ)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 11">
+<li><span><span class="t"><b class="app">BENTO IDE</b> มุมขวาบน กด <b>Connect</b></span><img src="img/steps/s12/click/a2b-12.webp" alt="เลข 12 ปุ่ม Connect มุมขวาบนของ BENTO IDE"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> กล่องที่เด้ง กดแถว <b>KitProg3 CMSIS-DAP</b></span><img src="img/steps/s12/click/a2b-13.webp" alt="เลข 13 แถว KitProg3 CMSIS-DAP ในกล่องเลือกพอร์ตของ Chrome"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> ในกล่องเดิม กด <b>Connect</b></span><img src="img/steps/s12/click/a2b-14.webp" alt="เลข 14 ปุ่ม Connect ในกล่องเลือกพอร์ต"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> มุมขวาบนขึ้น <b>Connected</b></div>
+
+<div class="credit">ภาพจาก BENTO IDE (ภาพขั้นลงบอร์ดมาจากรอบที่รันโปรแกรมอื่น ปุ่มชุดเดียวกัน)</div>
+
+---
+
+## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (1/4): ต่อบอร์ดกับ IDE (ต่อ 2)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 14">
+<li><span><span class="t"><b class="app">BENTO IDE</b> แถบบนตรงกลาง กด <b>Python</b></span><img src="img/steps/s12/click/a2b-15.webp" alt="เลข 15 แท็บ Python แถบบน"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank"><code>s11_eva_field_node.py</code></a> กดไอคอนคัดลอกข้าง <b>Raw</b></span><img src="img/steps/s12/click/a2b-16.webp" alt="เลข 16 ไอคอนคัดลอกไฟล์บน GitHub"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> คลิกในกล่องโค้ด กด <b>Ctrl+A</b></span><img src="img/steps/s12/click/a2b-17.webp" alt="เลข 17 โค้ดในกล่องถูกเลือกทั้งหมด"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE (ภาพขั้นลงบอร์ดมาจากรอบที่รันโปรแกรมอื่น ปุ่มชุดเดียวกัน)</div>
+
+---
+
+## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (1/4): ต่อบอร์ดกับ IDE (ต่อ 3)
+
+<div class="play sg one">
+<ol class="steps" style="counter-reset:st 17">
+<li><span><span class="t"><b class="app">BENTO IDE</b> กด <b>Ctrl+V</b> (Mac: ⌘+V)</span><img src="img/steps/s12/click/a2b-18.webp" alt="เลข 18 ไฟล์ s11_eva_field_node.py ในกล่องโค้ด บรรทัด 1 คือ SCENE_IP"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> บรรทัด 1 ของกล่องโค้ดคือ <code>SCENE_IP = ""</code></div>
+
+<div class="credit">ภาพจาก BENTO IDE (ภาพขั้นลงบอร์ดมาจากรอบที่รันโปรแกรมอื่น ปุ่มชุดเดียวกัน)</div>
+
+---
+
+## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (2/4): สร้างรหัสจับคู่
+
+<div class="lead2">จับคู่บอร์ดนี้กับระบบเดียวกันไว้แล้วในคาบ 11: ข้ามไปขั้น 32 · ยังไม่เคยแชร์: กด <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b> ก่อน (คาบ 9)</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 18">
+<li><span><span class="t">สลับไปที่ <b>BENTO Scene</b></span><img src="img/steps/s12/click/a2c-19.webp" alt="เลข 19 หน้าต่าง BENTO Scene"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> กดป้ายใต้แถบบน <b>แชร์แล้ว · เฉพาะที่จับคู่</b> หรือ <b>เครื่องนี้เท่านั้น</b></span><img src="img/steps/s12/click/a2c-20.webp" alt="เลข 20 ป้ายแชร์ใต้แถบบน"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> ในกล่อง <b>แชร์และจับคู่</b> กด <b>จับคู่บอร์ด</b></span><img src="img/steps/s12/click/a2c-21.webp" alt="เลข 21 ปุ่ม จับคู่บอร์ด"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene บน Linux ที่แชร์แล้ว (ระบบและชื่อบอร์ดในภาพเป็นของเครื่องทดสอบ) IP และรหัสปิดทึบ</div>
+
+---
+
+## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (2/4): สร้างรหัสจับคู่ (ต่อ)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 21">
+<li><span><span class="t"><b class="app">BENTO Scene</b> ถ้าเด้ง <b>แชร์ในเครือข่ายนี้เลยไหม</b> กด <b>แชร์ตอนนี้</b></span><img src="img/steps/s12/click/a2c-22.webp" alt="เลข 22 ปุ่ม แชร์ตอนนี้"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> ช่อง <b>ชื่อบอร์ด</b> พิมพ์ <code>eva-&lt;เลขโต๊ะ&gt;</code></span><img src="img/steps/s12/click/a2c-23.webp" alt="เลข 23 ช่อง ชื่อบอร์ด"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> ช่อง <b>บทบาท</b> เลือก <b>เซนเซอร์ (ส่งค่าอย่างเดียว)</b></span><img src="img/steps/s12/click/a2c-24.webp" alt="เลข 24 ช่อง บทบาท เซนเซอร์"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene บน Linux ที่แชร์แล้ว (ระบบและชื่อบอร์ดในภาพเป็นของเครื่องทดสอบ) IP และรหัสปิดทึบ</div>
+
+---
+
+## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (2/4): สร้างรหัสจับคู่ (ต่อ 2)
+
+<div class="play sg one">
+<ol class="steps" style="counter-reset:st 24">
+<li><span><span class="t"><b class="app">BENTO Scene</b> กด <b>สร้างรหัส</b></span><img src="img/steps/s12/click/a2c-25.webp" alt="เลข 25 ปุ่ม สร้างรหัส"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> แผ่นจับคู่แสดงรหัส ที่อยู่ และพอร์ต <b>ห้ามถ่ายส่งต่อ</b></div>
+
+<div class="credit">ภาพจาก BENTO Scene บน Linux ที่แชร์แล้ว (ระบบและชื่อบอร์ดในภาพเป็นของเครื่องทดสอบ) IP และรหัสปิดทึบ</div>
+
+---
+
+## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (3/4): ให้บอร์ดใส่รหัส
+
+<div class="lead2">ไม่เห็น <code>&gt;&gt;&gt;</code> ในช่องล่าง: กด <b>Stop</b> ก่อน · แผ่นจับคู่บอกพอร์ตอื่น: ใส่เป็นค่าตัวที่สาม</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 25">
+<li><span><span class="t">สลับไปที่ <b>BENTO IDE</b></span><img src="img/steps/s12/click/a2d-26.webp" alt="เลข 26 หน้าต่าง BENTO IDE"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ช่องล่างสุดของ <b>TERMINAL</b> พิมพ์ <code>import mqtt</code> กด <b>Enter</b></span><img src="img/steps/s12/click/a2d-27.webp" alt="เลข 27 ช่องพิมพ์ของ TERMINAL พิมพ์ import mqtt"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ช่องเดิม พิมพ์ <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP ของ Scene&gt;")</code> กด <b>Enter</b></span><img src="img/steps/s12/click/a2d-28.webp" alt="เลข 28 คำสั่ง mqtt.pair ในช่อง TERMINAL รหัสและ IP ปิดทึบ"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE (ภาพขั้นลงบอร์ดมาจากรอบที่รันโปรแกรมอื่น ปุ่มชุดเดียวกัน)</div>
+
+---
+
+## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (3/4): ให้บอร์ดใส่รหัส (ต่อ)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 28">
+<li><span><span class="t">สลับไปที่ <b>BENTO Scene</b></span><img src="img/steps/s12/click/a2d-29.webp" alt="เลข 29 หน้าต่าง BENTO Scene มีกล่องบอร์ดขอเข้าร่วม"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> กด <b>รับเข้า</b></span><img src="img/steps/s12/click/a2d-30.webp" alt="เลข 30 ปุ่ม รับเข้า"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> กด <b>เสร็จ</b></span><img src="img/steps/s12/click/a2d-31.webp" alt="เลข 31 ปุ่ม เสร็จ"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> TERMINAL ใน IDE ขึ้น <code>[PAIR] paired as</code> และชื่อบอร์ดขึ้นในรายการบอร์ดของ Scene</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> <code>pair: wrong or expired code</code> กด <b>สร้างรหัสใหม่</b> ใน Scene · <code>pair: cannot reach the Scene</code> ตรวจ IP และ Wi-Fi วงเดียวกัน (รหัสอายุ 10 นาที)</div>
+
+<div class="credit">ภาพจาก BENTO Scene บน Linux ที่แชร์แล้ว (ระบบและชื่อบอร์ดในภาพเป็นของเครื่องทดสอบ) IP และรหัสปิดทึบ · ภาพกล่องรับเข้าถ่ายจากรอบที่จับคู่เป็น ผู้ควบคุม ของเราจะขึ้น เซนเซอร์</div>
+
+---
+
+## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (4/4): วาง 5 บรรทัดแล้วลงบอร์ด
+
+<div class="lead2">บอร์ดจริง: บรรทัด <code>BROKER</code> ในกล่องของ Scene ต้องไม่ใช่ <code>127.0.0.1</code> (Scene ต้องแชร์แล้ว)</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 31">
+<li><span><span class="t"><b class="app">BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> (เปิดอยู่แล้ว ไม่ต้องกด)</span><img src="img/steps/s12/click/a2e-32.webp" alt="เลข 32 แถว วิธีต่อบอร์ดใหม่"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> ในกล่อง 5 บรรทัด กดไอคอนคัดลอกมุมขวาบน</span><img src="img/steps/s12/click/a2e-33.webp" alt="เลข 33 ไอคอนคัดลอกของกล่อง 5 บรรทัด"></span></li>
+<li><span><span class="t">สลับไปที่ <b>BENTO IDE</b></span><img src="img/steps/s12/click/a2e-34.webp" alt="เลข 34 หน้าต่าง BENTO IDE"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE</div>
+
+---
+
+## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (4/4): วาง 5 บรรทัดแล้วลงบอร์ด (ต่อ)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 34">
+<li><span><span class="t"><b class="app">BENTO IDE</b> ลากเลือกบรรทัด <b>1–6</b> จาก <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s12/click/a2e-35.webp" alt="เลข 35 บรรทัด 1 ถึง 6 ถูกเลือก"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> กด <b>Ctrl+V</b> วางกล่อง 5 บรรทัดจากขั้น 33 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s12/click/a2e-36.webp" alt="เลข 36 หลังวาง บรรทัด 1 ขึ้นต้น BROKER และ PREFIX บรรทัดเดียว"></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> เทียบ <code>PREFIX</code> ใน <code>app.js</code> บรรทัด 28 กับบรรทัดที่เพิ่งวาง ไม่ตรง: แก้ <code>app.js</code> ให้เหมือน แล้ว <b>Ctrl+S</b></span><img src="img/steps/s12/click/a2e-37.webp" alt="เลข 37 บรรทัด PREFIX ใน app.js"></span></li>
+</ol>
+</div>
+
+<div class="see"><code>PREFIX</code> ที่วางมาจากระบบที่ Scene เปิดอยู่ อาจไม่ใช่ <code>elder/</code> ของแม่แบบ</div>
+
+<div class="credit">ภาพจาก BENTO Scene, Chrome และโปรแกรมแก้ข้อความบน Linux (โปรแกรมของเราหน้าตาอาจต่าง)</div>
+
+---
+
+## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (4/4): วาง 5 บรรทัดแล้วลงบอร์ด (ต่อ 2)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 37">
+<li><span><span class="t"><b class="app">BENTO IDE</b> แถบบนซ้าย กด <b>Program to Device</b></span><img src="img/steps/s12/click/a2e-38.webp" alt="เลข 38 ปุ่ม Program to Device แถบบนซ้าย"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span><img src="img/steps/s12/click/a2e-39.webp" alt="เลข 39 ปุ่ม Replace ในกล่องถามแทนโปรแกรมบนบอร์ด"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> รอ <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s12/click/a2e-40.webp" alt="เลข 40 กล่อง Upload Successful และปุ่ม OK"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE (ภาพขั้นลงบอร์ดมาจากรอบที่รันโปรแกรมอื่น ปุ่มชุดเดียวกัน)</div>
+
+---
+
+## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (4/4): วาง 5 บรรทัดแล้วลงบอร์ด (ต่อ 3)
+
+<div class="play sg one">
+<ol class="steps" style="counter-reset:st 40">
+<li><span><span class="t">ที่จอ <b>Eva Kit</b> มุมขวาบน รอป้าย <b>SIM</b> เปลี่ยนเป็น <b>LIVE</b></span><img src="img/steps/s12/click/a2e-41.webp" alt="เลข 41 ป้ายสถานะ SIM มุมขวาบนของจอ (ต้องเปลี่ยนเป็น LIVE)"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> จอ Eva Kit ขึ้น <b>LIVE</b> และ <code>PREFIX</code> กับชื่อบอร์ดตรงกับ <code>PREFIX</code> <code>DEVICE</code> ใน <code>app.js</code></div>
+
+<div class="credit">ภาพจาก BENTO Emulator จอเดียวกับบอร์ด ภาพนี้ยังไม่ต่อ Scene จึงเป็น SIM</div>
+
+---
+
+## กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene (ต่อ 3)
+
+<div class="play sg two">
+<ol class="steps" style="counter-reset:st 41">
+<li><span><span class="t">ที่บอร์ด <b>Eva Kit</b> หมุนลูกบิด แล้วดูตัวเลขบนหน้าแอปเปลี่ยนตาม</span><img src="img/steps/s12/click/a2f-42.webp" alt="เลข 42 การ์ดค่าบนแอปแสดง 62"></span></li>
+<li><span><span class="t">ถอดสาย <b>Eva Kit</b> แล้วดูหน้าแอป</span><img src="img/steps/s12/click/a2f-43.webp" alt="เลข 43 การ์ดจางลง ขึ้น ขาดการติดต่อ"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> ตัวเลขตรงกับจอ Eva Kit และถอดสายแล้วการ์ดจางลง ขึ้น "ขาดการติดต่อ" เมื่อเงียบเกิน <code>STALE_S</code></div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายค้าง "หลุด กำลังต่อใหม่..." พอร์ตต้องเป็นพอร์ต MQTT บวก 6200 และมี <code>/mqtt</code> <b>บอร์ดมีปัญหา</b> ส่ง telemetry แทนบอร์ดด้วย MQTT Explorer ใน <b>งานรวม ทาง B</b> หยุดส่งแล้วรอ <code>STALE_S</code> ก็เห็นค่าเก่าแบบเดียวกัน · reTerminal: หน้าถัดไป</div>
+
+<div class="credit">ภาพจากแม่แบบแอปกับ Scene จริง ค่า 62 ส่งจากโปรแกรมทดสอบแทนบอร์ด</div>
 
 ---
 
 ## กิจกรรม 2 ต่อ ขั้นของ reTerminal และเมื่อต่อไม่ได้
 
-<div class="play">
-<div>
-<div class="shot"><img src="img/steps/s12/s12-p22-gap.webp" alt="แอปโหมด scene ป้ายส่งต่อให้ reTerminal เปิด (②) และจอ reTerminal ขึ้นค่าจาก Eva Kit (③)" style="height:300px"></div>
-<div class="credit">เลข ② ③ ในภาพตรงกับขั้นทางขวา (① ตั้งค่าในไฟล์ ไม่อยู่ในภาพ) ภาพนี้เป็นภาพสองภาพวางคู่กัน</div>
-</div>
-<div>
-<div class="coach"><b>reTerminal: โค้ชสาธิต (ถ้าบอร์ดพร้อม)</b><br>① ใน <b>app.js</b> โค้ชตั้ง <code>RET</code> ใน <code>CONFIG</code> เป็นชื่อที่จับคู่ของ reTerminal<br>② ใน <b>หน้าแอป</b> ด้านบน ป้าย <b>ส่งต่อให้ reTerminal: เปิด</b> ขึ้น<br>③ ที่จอ <b>reTerminal</b> ดูว่าขึ้นค่าจาก Eva Kit หรือไม่<br>ผลดูบนจอจริงกับโค้ช ผู้เรียนไม่ต้องจับคู่เอง</div>
-<div class="tip"><b>บอร์ดมีปัญหา:</b> ใช้ทาง B (ส่งค่าด้วยมือ) ในหน้าถัดไป</div>
-</div>
+<div class="lead2"><b>โค้ชสาธิต</b> (ถ้าบอร์ดพร้อม) ผู้เรียนไม่ต้องจับคู่เอง · บอร์ดมีปัญหา: ใช้ทาง B (ส่งค่าด้วยมือ)</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> บรรทัด 30 ตั้ง <code>RET</code> เป็นชื่อที่จับคู่ของ reTerminal แล้วบันทึก</span><img src="img/steps/s12/click/ret-01.webp" alt="เลข 1 บรรทัด RET ใน app.js"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> หัวแอป ดูป้าย <b>ส่งต่อให้ reTerminal: เปิด</b></span><img src="img/steps/s12/click/ret-02.webp" alt="เลข 2 ป้าย ส่งต่อให้ reTerminal เปิด"></span></li>
+<li><span><span class="t">ที่จอ <b>reTerminal</b> ดูว่าขึ้นค่าจาก Eva Kit</span><img src="img/steps/s12/click/ret-03.webp" alt="เลข 3 จอ reTerminal ขึ้นค่าจาก Eva Kit"></span></li>
+</ol>
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ต่อไม่ได้: ลืม +6200 หรือ <code>/mqtt</code> ② เปิดหน้าแอปจาก <code>http://localhost:8000</code> บนเครื่องที่รัน Scene เท่านั้น (Scene รับหน้าเว็บจากเครื่องนี้ทุกพอร์ต) ③ ต่อได้แต่ไม่มีค่า: เทียบบรรทัดท้ายแอปกับแผงข้อความ MQTT ④ ชื่อ reTerminal ไม่ใช่ <code>ret-07</code>: เติม <code>&amp;ret=&lt;ชื่อที่จับคู่&gt;</code> ท้ายที่อยู่หน้าแอป</div>
 
+<div class="credit">ภาพจากแม่แบบแอปและ BENTO Emulator จอ reTerminal</div>
+
 ---
+
 ## กิจกรรม 2 ต่อ โค้ชสาธิต 5 นาที: ค่าเก่าในตัวอย่างหน้างาน hmi-elder-care-scene-basic
 
-<div class="play" style="grid-template-columns:.8fr 1.5fr">
-<div>
-<div class="duo" style="grid-template-columns:1fr">
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ 20 เตียง มีเรียกที่ยังเปิด ป้ายสถานะมุมล่างซ้ายเป็น SIM และปุ่มรับทราบเตือน" style="max-height:150px"><figcaption style="font-size:.7em">Emulator (ขั้น 8–9)</figcaption></figure>
-<figure><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal จริงของตัวอย่าง hmi-elder-care-scene-basic ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" style="max-height:150px"><figcaption style="font-size:.7em">reTerminal จริง (ขั้น 6–7 ภาพของโค้ช)</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก Emulator และจอ reTerminal จริง <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> ป้ายมุมล่างซ้ายคือป้ายสถานะ (SIM ทั้งคู่)</div>
-</div>
-<div>
-<div class="think" style="margin-top:0"><b>ทาย</b> ถ้าข้อมูลเรียกพยาบาลหายไป จอนี้จะโชว์ตัวเลขปกติ หรือขึ้นป้ายอะไร</div>
-<p style="font-size:.72em;margin:.1em 0">โค้ชทำบนจอหน้าห้อง ผู้เรียนทำตามบนบอร์ดของตัวเอง</p>
-<ol class="steps" style="font-size:.62em">
-<li><span>ใน <b>เบราว์เซอร์</b> เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a></span></li>
-<li><span>ใน <b>BENTO IDE</b> กล่องตัวอย่าง กด <b>Open in Python</b></span></li>
-<li><span>ถ้าขึ้นหน้าเลือกบอร์ด กด <b>PSoC Edge Eval Kit</b> (Eva Kit / Dev Kit) หรือ <b>BENTO RPi (reTerminal)</b></span></li>
-<li><span>Eva Kit: เสียบสาย USB แล้วใน <b>BENTO IDE</b> มุมขวาบน กด <b>Connect</b></span></li>
-<li><span>ในกล่องที่เด้งขึ้น เลือก <b>KitProg3</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> แถบบนซ้าย กด <b>Program to Device</b> (reTerminal ครั้งแรกพิมพ์ BENTO PIN)</span></li>
-<li><span>ที่จอ <b>บอร์ด</b> ดูป้ายมุมล่างซ้าย</span></li>
-<li><span><b>บอร์ดมีปัญหา</b> (แทนขั้น 4–7): ใน <b>BENTO IDE</b> เหนือกล่องโค้ด กด <b>▶ Run on Emulator</b></span></li>
-<li><span>ในแผง <b>BENTO Emulator</b> ทางขวา ดูป้ายมุมล่างซ้ายของจอ</span></li>
+<div class="lead2"><b>ทาย</b> ถ้าข้อมูลเรียกพยาบาลหายไป จอนี้โชว์เลขปกติหรือขึ้นป้ายอะไร · โค้ชทำบนจอหน้าห้อง ผู้เรียนทำตาม</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t"><b class="app">Chrome</b> เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a></span><img src="img/steps/s12/click/coach-01.webp" alt="เลข 1 กล่องตัวอย่างบ้านพักผู้สูงอายุ"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ในกล่องตัวอย่าง กด <b>Open in Python</b></span><img src="img/steps/s12/click/coach-02.webp" alt="เลข 2 ปุ่ม Open in Python"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ถ้าขึ้นหน้าเลือกบอร์ด กด <b>PSoC Edge Eval Kit</b> หรือ <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s12/click/coach-03.webp" alt="เลข 3 หน้าเลือกบอร์ด"></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้ายสถานะเป็นข้อความ ไม่ใช่เลขปกติ (บอร์ดจริง: <b>SIM  Set SCENE_IP first</b>)</div>
 </div>
-</div>
+
+<div class="credit">ภาพจาก BENTO IDE (ภาพขั้นลงบอร์ดมาจากรอบที่รันโปรแกรมอื่น ปุ่มชุดเดียวกัน)</div>
 
 ---
+
 ## กิจกรรม 2 ต่อ โค้ชสาธิต 5 นาที: ค่าเก่าในตัวอย่างหน้างาน hmi-elder-care-scene-basic (ต่อ)
 
-<div class="cols">
-<div class="c55">
+<div class="lead2">Eva Kit: เสียบสาย USB ก่อน · reTerminal ไม่ต้องกด Connect</div>
 
-<div class="play" style="display:block">
-<ol class="steps" style="font-size:.9em;counter-reset:st 9">
-<li><span>อ่านโค้ด <code>draw_link()</code> บรรทัด 874–887: ป้ายมี 5 แบบ ยังไม่มีข้อมูล SIM LOST STALE ค่าเก่า LIVE<br>อ่านบรรทัด 78 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา</span></li>
-<li><span>อ่าน <code>on_sec_takeover()</code> บรรทัด 624–626: ถ้า <code>feed_lost()</code> ให้ใส่ <code>call_feed_lost</code> ในรายการเตือน</span></li>
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t"><b class="app">BENTO IDE</b> มุมขวาบน กด <b>Connect</b></span><img src="img/steps/s12/click/coach-04.webp" alt="เลข 4 ปุ่ม Connect มุมขวาบนของ BENTO IDE"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> กล่องที่เด้ง กดแถว <b>KitProg3 CMSIS-DAP</b></span><img src="img/steps/s12/click/coach-05.webp" alt="เลข 5 แถว KitProg3 CMSIS-DAP ในกล่องเลือกพอร์ตของ Chrome"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> ในกล่องเดิม กด <b>Connect</b></span><img src="img/steps/s12/click/coach-06.webp" alt="เลข 6 ปุ่ม Connect ในกล่องเลือกพอร์ต"></span></li>
 </ol>
 </div>
 
-<div class="dots">
-
-① `draw_link()` (บรรทัด 874–887) → เลือกป้ายสถานะมุมล่างซ้าย ในภาพขึ้น SIM เพราะยังไม่ต่อ Scene
-② `STALE_MS = 300000` (บรรทัด 78) → เกินเวลานี้ป้ายที่ ① เปลี่ยนเป็น STALE ค่าเก่า (ภาพนี้ยังไม่ถึงเวลา ป้ายจึงยังขึ้น SIM)
-③ `on_sec_takeover()` (บรรทัด 624–626) → เติม call_feed_lost ลงรายการเตือนฝั่งขวา ในภาพยังขึ้น ไม่มีเตือน
-
-</div>
-
-</div>
-<div>
-
-<div class="shot"><img src="img/steps/s12/s12-p28-elder-marks.webp" alt="ส่วนล่างของจอบ้านพักผู้สูงอายุ ป้ายสถานะ SIM มุมล่างซ้าย และกล่องไม่มีเตือน เรียก 0 เชือกดึง 0 ลุกเตียง 0 ทางขวา" style="max-height:240px"><div class="cap">ภาพจาก BENTO Emulator ตัวอย่าง hmi-elder-care-scene-basic เลขแดงตรงกับกล่องเหลืองด้านล่าง</div></div>
-
-</div>
-</div>
+<div class="credit">ภาพจาก BENTO IDE (ภาพขั้นลงบอร์ดมาจากรอบที่รันโปรแกรมอื่น ปุ่มชุดเดียวกัน)</div>
 
 ---
 
 ## กิจกรรม 2 ต่อ โค้ชสาธิต 5 นาที: ค่าเก่าในตัวอย่างหน้างาน hmi-elder-care-scene-basic (ต่อ 2)
 
-<div class="play" style="display:block">
-<ol class="steps" style="font-size:.9em;counter-reset:st 11">
-<li><span>กด <b>เริ่ม</b> ที่ภารกิจ <code>sec_takeover</code> ในแท็บ <b>ภารกิจ</b> ของ Scene แล้วดูการ์ดผ่าน</span></li>
+<div class="lead2">reTerminal ครั้งแรกให้พิมพ์ BENTO PIN · บอร์ดมีปัญหา: แทนขั้น 4–9 กด <b>▶ Run on Emulator</b> เหนือกล่องโค้ด</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 6">
+<li><span><span class="t"><b class="app">BENTO IDE</b> แถบบนซ้าย กด <b>Program to Device</b></span><img src="img/steps/s12/click/coach-07.webp" alt="เลข 7 ปุ่ม Program to Device แถบบนซ้าย"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span><img src="img/steps/s12/click/coach-08.webp" alt="เลข 8 ปุ่ม Replace ในกล่องถามแทนโปรแกรมบนบอร์ด"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> รอ <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s12/click/coach-09.webp" alt="เลข 9 กล่อง Upload Successful และปุ่ม OK"></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ตัวเลขเวลาของตัวอย่างกับของแอปต่างกัน แต่หลักเดียวกัน: เงียบเกินเวลาที่ตั้ง ต้องขึ้นป้ายค่าเก่า <code>sec_takeover</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10</div>
 </div>
 
-<div class="shot"><img src="img/steps/s12/s12-p28b-mission-pass.webp" alt="แท็บภารกิจของ Scene การ์ดภารกิจขึ้นคำว่าผ่าน พร้อมรายการเงื่อนไขที่ผ่านแล้ว" style="max-height:280px"><div class="cap">แท็บ ภารกิจ ของ Scene เมื่อภารกิจผ่าน (ภาพนี้เป็นภารกิจตัวอย่างของถังน้ำ ไม่ใช่ sec_takeover ใช้ดูว่าการ์ดผ่านหน้าตาอย่างไร)</div></div>
+<div class="credit">ภาพจาก BENTO IDE (ภาพขั้นลงบอร์ดมาจากรอบที่รันโปรแกรมอื่น ปุ่มชุดเดียวกัน)</div>
 
 ---
+
+## กิจกรรม 2 ต่อ โค้ชสาธิต 5 นาที: ค่าเก่าในตัวอย่างหน้างาน hmi-elder-care-scene-basic (ต่อ 3)
+
+<div class="play sg one">
+<ol class="steps" style="counter-reset:st 9">
+<li><span><span class="t">ที่จอ <b>บอร์ด</b> ดูป้ายมุมล่างซ้าย</span><img src="img/steps/s12/click/coach-10.webp" alt="เลข 10 ป้ายสถานะ SIM มุมล่างซ้ายของจอ"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> ป้ายสถานะเป็นข้อความ ไม่ใช่เลขปกติ (ยังไม่ใส่ IP: <b>SIM  Set SCENE_IP first</b>)</div>
+
+<div class="credit">ภาพจาก BENTO Emulator จอเดียวกับบอร์ด</div>
+
+---
+
+## กิจกรรม 2 ต่อ โค้ชสาธิต 5 นาที: ค่าเก่าในตัวอย่างหน้างาน hmi-elder-care-scene-basic (ต่อ 4)
+
+<div class="play sg big">
+<div>
+<img src="img/steps/s12/click/coach-11b.webp" alt="เลข 11 โค้ด draw_link บรรทัด 872 ถึง 889">
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 10">
+<li><span><span class="t"><b class="app">BENTO IDE</b> อ่าน <code>draw_link</code> บรรทัด 872–889: ป้ายมี 5 แบบ ยังไม่มีข้อมูล SIM LOST STALE LIVE</span></span></li>
+</ol>
+</div>
+</div>
+
+<div class="dots">
+
+① <code>draw_link()</code> (บรรทัด 872–889) → เลือกป้ายสถานะมุมล่างซ้าย
+
+</div>
+
+---
+
+## กิจกรรม 2 ต่อ โค้ชสาธิต 5 นาที: ค่าเก่าในตัวอย่างหน้างาน hmi-elder-care-scene-basic (ต่อ 5)
+
+<div class="play sg big">
+<div>
+<img src="img/steps/s12/click/coach-12b.webp" alt="เลข 12 บรรทัด 78 STALE_MS เท่ากับ 300000">
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 11">
+<li><span><span class="t"><b class="app">BENTO IDE</b> อ่านบรรทัด 78 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา</span></span></li>
+</ol>
+</div>
+</div>
+
+<div class="dots">
+
+② <code>STALE_MS</code> (บรรทัด 78) → เกินเวลานี้ป้ายเปลี่ยนเป็น STALE ค่าเก่า
+
+</div>
+
+---
+
+## กิจกรรม 2 ต่อ โค้ชสาธิต 5 นาที: ค่าเก่าในตัวอย่างหน้างาน hmi-elder-care-scene-basic (ต่อ 6)
+
+<div class="play sg big">
+<div>
+<img src="img/steps/s12/click/coach-13b.webp" alt="เลข 13 on_sec_takeover บรรทัด 624 ถึง 626">
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 12">
+<li><span><span class="t"><b class="app">BENTO IDE</b> อ่าน <code>on_sec_takeover</code> บรรทัด 624–626</span></span></li>
+</ol>
+</div>
+</div>
+
+<div class="dots">
+
+③ <code>on_sec_takeover()</code> (บรรทัด 624–626) → ถ้า <code>feed_lost()</code> เติม call_feed_lost ลงรายการเตือน
+
+</div>
+
+---
+
+## กิจกรรม 2 ต่อ โค้ชสาธิต 5 นาที: ค่าเก่าในตัวอย่างหน้างาน hmi-elder-care-scene-basic (ต่อ 7)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 13">
+<li><span><span class="t"><b class="app">BENTO Scene</b> ระบบ <b>บ้านพักผู้สูงอายุ</b> แถบบนขวา กด <b>แผงช่าง</b></span><img src="img/steps/s12/click/coach-14.webp" alt="เลข 14 ปุ่ม แผงช่าง"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span><img src="img/steps/s12/click/coach-15.webp" alt="เลข 15 แท็บ ภารกิจ"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> เลื่อนหา <b>ข้อมูลเรียกพยาบาลหายไป</b> กด <b>เริ่ม</b></span><img src="img/steps/s12/click/coach-16.webp" alt="เลข 16 ปุ่ม เริ่ม ของภารกิจ sec_takeover"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>ผ่าน</b> เมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10: เงียบเกินเวลาที่ตั้ง ต้องขึ้นป้ายค่าเก่า</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
+
+---
+
 ## กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่งที่ปลอดภัย
 
-<div class="play">
-<div>
-<div class="duo" style="grid-template-columns:1fr">
-<figure><img src="img/course/s11-act3-acked.webp" alt="เลข 1 ที่การ์ดค่าที่ขึ้นอันตรายสีแดง เลข 2 ที่ปุ่มรับทราบเตือนและข้อความบอร์ดรับแล้ว คำสั่ง 1"><figcaption>ตอนบอร์ดตอบ: ① การ์ดค่าเป็นสีแดง อันตราย ② กดแล้วได้ ack</figcaption></figure>
-</div>
-<div class="credit">ภาพจากแม่แบบ Mobile App ในโหมดทดลอง ขนาดมือถือ เลขในภาพตรงกับขั้นทางขวา</div>
-</div>
-<div>
-<div class="think" style="margin-top:0"><b>ทาย</b> ถอดสาย Eva Kit แล้วกดรับทราบ แอปจะขึ้นอะไรหลัง 5 วินาที</div>
-<ol class="steps" style="font-size:.74em">
-<li><span><b>Eva Kit:</b> หมุนลูกบิดจนอันตราย (85 ขึ้นไป) แถบแดงบนแอปขึ้น</span></li>
-<li><span>กด <b>รับทราบเตือน</b> อ่านหน้าต่างยืนยัน <code>ส่ง "รับทราบเตือน" ไปที่ eva-07?</code> แล้วกด <b>OK</b><br>ใต้ปุ่มขึ้น "บอร์ดรับแล้ว คำสั่ง #n" จอ Eva Kit ขึ้น "รับทราบแล้ว"</span></li>
-<li><span>Scene แผง <b>ข้อความ MQTT</b> (เปิด <b>แผงช่าง</b> ก่อน) ดูแถว <code>…/cmd</code> แล้ว <code>…/ack</code> ที่ <code>id</code> ตรงกัน</span></li>
+<div class="lead2"><b>ทาย</b> ถอดสาย Eva Kit แล้วกดรับทราบ แอปจะขึ้นอะไรหลัง 5 วินาที</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t">ที่บอร์ด <b>Eva Kit</b> หมุนลูกบิดจนอันตราย (85 ขึ้นไป)</span><img src="img/steps/s12/click/a3-01.webp" alt="เลข 1 แถบแดง อันตราย บนแอป"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> หน้าแอป กด <b>รับทราบเตือน</b></span><img src="img/steps/s12/click/a3-02.webp" alt="เลข 2 ปุ่ม รับทราบเตือน"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> อ่านกล่องยืนยัน แล้วกด <b>OK</b></span><img src="img/steps/s12/click/a3-03.webp" alt="เลข 3 กล่องยืนยัน ปุ่ม OK"></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ยืนยัน → ส่ง → <code>ack</code> ครบหนึ่งรอบ</div>
 </div>
-</div>
+
+<div class="see"><b>ควรเห็น</b> ใต้ปุ่มขึ้น <b>บอร์ดรับแล้ว คำสั่ง #1</b> จอ Eva Kit ขึ้น "รับทราบแล้ว"</div>
+
+<div class="credit">ภาพจากแม่แบบแอปโหมดทดลอง หน้าจอเหมือนตอนต่อบอร์ด</div>
 
 ---
+
 ## กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่งที่ปลอดภัย (ต่อ)
 
-<div class="play">
-<div>
-<div class="duo" style="grid-template-columns:1fr">
-<figure><img src="img/course/s11-act3-noack.webp" alt="เลข 4 ที่ข้อความไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ"><figcaption>④ ตอนไม่มีคำตอบ: ต้องไม่บอกว่าสำเร็จ</figcaption></figure>
-</div>
-<div class="tip"><b>บอร์ดมีปัญหา</b> เปิด <code>?mode=demo</code> รอแถบแดง กดรับทราบเตือน ได้ครบยืนยัน ส่ง "บอร์ดรับแล้ว" (บอร์ดทดลองตอบให้) ขั้นเงียบทำใน <b>งานรวม ทาง B</b> โดยไม่ Publish <code>ack</code> ตัวอย่าง <code>aiot-s04-13-confirm-before-acting</code> อยู่ในหน้า "คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ"</div>
-</div>
-<div>
-<ol class="steps" style="font-size:.74em;counter-reset:st 3">
-<li><span><b>Eva Kit:</b> ถอดสายแล้วกด <b>รับทราบเตือน</b> อีกครั้ง กด <b>OK</b><br>ใน <code>app.js</code> คลิกท้ายบรรทัด 21 (<code>//   - ...</code>) กด Enter เติมตาราง <b>ทุก topic ทุกคำสั่ง</b> ทีละบรรทัด ขึ้นต้นด้วย <code>//</code></span></li>
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t"><b class="app">BENTO Scene</b> แผง <b>ข้อความ MQTT</b> (กด <b>แผงช่าง</b> ก่อน) หาแถว <code>…/cmd</code> และ <code>…/ack</code> ที่ <code>id</code> ตรงกัน</span><img src="img/steps/s12/click/a3-04.webp" alt="เลข 4 แผง ข้อความ MQTT ของ Scene"></span></li>
+<li><span><span class="t">ถอดสาย Eva Kit แล้วใน <b>Chrome</b> กด <b>รับทราบเตือน</b></span><img src="img/steps/s12/click/a3-05.webp" alt="เลข 5 ปุ่ม รับทราบเตือน"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> ในกล่อง กด <b>OK</b> แล้วรอ 5 วินาที</span><img src="img/steps/s12/click/a3-06.webp" alt="เลข 6 ปุ่ม OK"></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> บอร์ดปิดแล้วใต้ปุ่มขึ้น "ไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ" อธิบายตารางให้โค้ชฟังได้โดยไม่ต้องอ่าน</div>
-</div>
 </div>
 
+<div class="see"><b>ควรเห็น</b> ใต้ปุ่มขึ้น <b>ไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ</b> · บอร์ดมีปัญหา: โหมด demo ตอบให้เสมอ ทำขั้นเงียบใน งานรวม ทาง B โดยไม่ Publish <code>ack</code></div>
+
+<div class="credit">แผงในภาพยังไม่มีแถว cmd เพราะถ่ายก่อนส่ง ภาพจากแม่แบบแอปโหมดทดลอง หน้าจอเหมือนตอนต่อบอร์ด</div>
+
+---
+
+## กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่งที่ปลอดภัย (ต่อ 2)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 6">
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> คลิกท้ายบรรทัด 21 (<code>//   - ...</code>) ของ <code>app.js</code></span><img src="img/steps/s12/click/a3-07.webp" alt="เลข 7 บรรทัด 21 บันทึกการใช้ AI"></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> กด <b>Enter</b> แล้วพิมพ์ตาราง ทุก topic ทุกคำสั่ง บรรทัดละหนึ่งอย่าง ขึ้นต้น <code>//</code></span><img src="img/steps/s12/click/a3-08.webp" alt="เลข 8 ที่ว่างใต้บรรทัด 21 สำหรับพิมพ์ตาราง"></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> กด <b>Ctrl+S</b> (Mac: ⌘+S)</span><img src="img/steps/s12/click/a3-09.webp" alt="เลข 9 เมนู File คำสั่ง Save"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> อธิบายตารางให้โค้ชฟังได้โดยไม่ต้องอ่าน</div>
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ขึ้น "ยังไม่ได้ต่อ broker" แปลว่าป้ายยังไม่เป็น ต่อแล้ว ② มี <code>cmd</code> แต่ไม่มี <code>ack</code> แปลว่าหัวข้อ cmd ของแอปกับบอร์ดไม่ตรงกัน</div>
+
+<div class="credit">ภาพจาก BENTO Scene, Chrome และโปรแกรมแก้ข้อความบน Linux (โปรแกรมของเราหน้าตาอาจต่าง)</div>
 
 ---
 
@@ -1066,166 +1476,311 @@ clearTimeout(S.pending.timer);
 </div>
 
 ---
+
 ## กิจกรรม 4 เพิ่ม 1 อย่างที่ผู้จัดการอยากเห็น
 
-<div class="play">
-<div>
-<div class="duo">
-<figure><img src="img/course/myscene-s12-app.webp" alt="ส่วนหน้างานของแอปขึ้นหัวข้อ machine_control/press/state เทียบกับแถวในแผงข้อความ MQTT" style="background:#0d1117"><figcaption>การ์ด <b>หน้างาน</b> ที่ใส่ <code>SCENE_TOPICS</code> แล้ว</figcaption></figure>
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ นับเรียกที่ยังเปิด และค้างกี่วินาที"><figcaption>ไอเดียจากจอตัวอย่าง <code>hmi-elder-care-scene-basic</code>: เรียกที่ยังเปิด ค้างนานเท่าไร</figcaption></figure>
-</div>
-<div class="credit">ภาพจากแม่แบบ Mobile App และ BENTO Emulator</div>
-</div>
-<div>
-<div class="think" style="margin-top:0"><b>ทำเอง</b> เป้า: ผู้จัดการเห็นสิ่งที่เขาอยากรู้เพิ่ม 1 อย่าง โดยไม่ต้องเลื่อนจอ</div>
-<ol class="steps" style="font-size:.76em">
-<li><span>เลือก 1 อย่างจากการบ้าน "ผู้จัดการอยากรู้ 3 อย่าง" เช่น <code>SCENE_TOPICS</code> (หัวข้อ <code>"elder/alarms"</code> ที่ <code>hmi-elder-care-scene-basic</code> ใช้ ตามบรรทัด 98) นับครั้งที่อันตราย เวลารอรับทราบนานสุด CSV</span></li>
-<li><span>เขียนเองทีละอย่าง เพิ่มเสร็จหนึ่งอย่างแล้วโหลดหน้าใหม่ทดสอบก่อนเพิ่มอย่างถัดไป อธิบายทุก topic ที่ใช้ได้</span></li>
+<div class="lead2"><b>ทำเอง</b> เลือก 1 อย่างจากการบ้าน "ผู้จัดการอยากรู้ 3 อย่าง": หัวข้อของหน้างาน นับครั้งที่อันตราย เวลารอรับทราบ หรือ CSV</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> เปิด <code>app.js</code> บรรทัด 47 <code>SCENE_TOPICS</code> (หรือจุดที่เราจะเพิ่ม)</span><img src="img/steps/s12/click/a4-01.webp" alt="เลข 1 บรรทัด SCENE_TOPICS ใน app.js"></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> พิมพ์สิ่งที่เลือก <b>ทีละอย่าง</b> เช่น <code>["elder/alarms"]</code></span><img src="img/steps/s12/click/a4-02.webp" alt="เลข 2 ช่องวงเล็บของ SCENE_TOPICS"></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> กด <b>Ctrl+S</b> (Mac: ⌘+S)</span><img src="img/steps/s12/click/a4-03.webp" alt="เลข 3 เมนู File คำสั่ง Save"></span></li>
 </ol>
 </div>
-</div>
+
+<div class="credit">ภาพจาก BENTO Scene, Chrome และโปรแกรมแก้ข้อความบน Linux (โปรแกรมของเราหน้าตาอาจต่าง)</div>
 
 ---
+
 ## กิจกรรม 4 เพิ่ม 1 อย่างที่ผู้จัดการอยากเห็น (ต่อ)
 
-<div class="cols">
-<div class="c60">
-
-<div class="play" style="display:block">
-<ol class="steps" style="font-size:.9em;counter-reset:st 2">
-<li><span>F12 › Console ไม่มีสีแดง ทดสอบโหมด demo แล้วโหมด scene</span></li>
-<li><span>บันทึกการต่อยอดทับบรรทัด 21 (<code>//   - ...</code>) ของ <code>app.js</code> แล้วใน Chrome เลือก <b>ติดตั้ง</b> เป็นแอป</span></li>
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t"><b class="app">Chrome</b> กดปุ่มโหลดใหม่ ทดสอบก่อนเพิ่มอย่างถัดไป</span><img src="img/steps/s12/click/a4-04.webp" alt="เลข 4 ปุ่มโหลดใหม่"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> กด <b>F12</b> แล้วกดแท็บ <b>Console</b></span><img src="img/steps/s12/click/a4-05.webp" alt="เลข 5 แท็บ Console ของ DevTools"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> ลองทั้ง <code>?mode=demo</code> และ <code>?mode=scene</code> ใน Console ต้องไม่มีสีแดง</span><img src="img/steps/s12/click/a4-06.webp" alt="เลข 6 Console ว่าง ไม่มีข้อความสีแดง"></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> สิ่งที่เพิ่มทำงานในโหมด demo (มีบอร์ด: กับค่าจริงด้วย) เปิดจากไอคอนที่ติดตั้งได้ โค้ชชี้บรรทัดที่เพิ่ม 1 บรรทัด แล้วอธิบายได้</div>
+</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① เครื่องหมายแปลก ๆ ขึ้นบนการ์ด: ใส่ข้อความจาก MQTT ด้วย <code>textContent</code> ② เพิ่มแล้วแอปค้างหรือ Console ขึ้นสีแดง: ลบสิ่งที่เพิ่มล่าสุดออก ③ ไม่เห็นไอคอนติดตั้ง: เปิดจาก <code>http://localhost</code> บนโน้ตบุ๊ก (มือถือที่เปิดผ่าน IP ติดตั้งไม่ได้)</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
+
+---
+
+## กิจกรรม 4 เพิ่ม 1 อย่างที่ผู้จัดการอยากเห็น (ต่อ 2)
+
+<div class="play sg two">
+<ol class="steps" style="counter-reset:st 6">
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> จดสิ่งที่ต่อยอดทับบรรทัด 21 แล้ว <b>Ctrl+S</b></span><img src="img/steps/s12/click/a4-07.webp" alt="เลข 7 บรรทัด 21 บันทึกการต่อยอด"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> ขวาแถบที่อยู่ กดไอคอน <b>ติดตั้ง</b> (Install)</span><img src="img/steps/s12/click/a4-08.webp" alt="เลข 8 ไอคอนติดตั้งเป็นแอปบนแถบที่อยู่"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ผ่านเมื่อ</b> สิ่งที่เพิ่มทำงานในโหมด demo (มีบอร์ด: กับค่าจริงด้วย) เปิดจากไอคอนที่ติดตั้งได้ อธิบายบรรทัดที่เพิ่มได้</div>
+
 <div class="tip"><b>บอร์ดมีปัญหา</b> ทำให้ครบในโหมด demo กับโหมด class (ส่ง JSON ด้วย MQTT Explorer แทนบอร์ด)</div>
-</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① แท็กหรือเครื่องหมายแปลก ๆ ขึ้นบนการ์ด: ใส่ข้อความจาก MQTT ด้วย <code>textContent</code> ไม่ใช้ <code>innerHTML</code> ② ไม่เห็นเมนูติดตั้ง: เปิดจาก <code>http://localhost</code> บนโน้ตบุ๊ก (มือถือที่เปิดผ่าน <code>http://&lt;IP&gt;</code> ติดตั้งไม่ได้) ③ เพิ่มแล้วแอปค้างหรือ Console ขึ้นสีแดง: ลบสิ่งที่เพิ่มล่าสุดออก ให้แอปกลับมาทำงานก่อน แล้วเพิ่มกลับทีละอย่าง ทดสอบโหมด demo ทุกครั้ง</div>
-
-</div>
-<div>
-
-<div class="shot"><img src="img/steps/s12/s12-p33-chart-zoom.webp" alt="ส่วนกราฟค่าล่าสุดและส่วนหน้างานของแม่แบบแอปก่อนเพิ่มอะไร" style="max-height:300px"><div class="cap">ภาพใกล้เคียงที่สุดที่มี: ส่วนล่างของแม่แบบก่อนเพิ่มสิ่งใหม่ ใช้เทียบ (ยังไม่มีภาพของที่เพิ่มแล้วหรือหน้าต่างติดตั้ง)</div></div>
-
-</div>
-</div>
+<div class="credit">ภาพจาก BENTO Scene, Chrome และโปรแกรมแก้ข้อความบน Linux (โปรแกรมของเราหน้าตาอาจต่าง)</div>
 
 ---
 
 ## งานรวม: เปิดแอปบนมือถือจริงของผู้จัดการ
 
-<div class="play" style="grid-template-columns:.7fr 1.5fr">
-<div>
-<div class="shot"><img src="img/steps/s12/s12-p27-gap.webp" alt="แอปผู้จัดการบนหน้าจอขนาดมือถือ แถบเตือนอันตราย (②) ปุ่มรับทราบเตือน (③) และข้อความบอร์ดรับแล้ว (④)" style="height:330px"></div>
-<div class="credit">เลข ② ③ ④ ตรงกับขั้นทางขวา (① คือแถบที่อยู่ ไม่อยู่ในภาพ) ภาพนี้ถ่ายจาก Chrome ที่จำลองจอมือถือ ค่าและคำตอบรับในภาพส่งด้วยมือแทนบอร์ด (ทาง B)</div>
-</div>
-<div>
-<div class="lead" style="background:#e3f2fd;color:#124e78;font-size:.7em">เป้า: ผู้จัดการเห็นค่าจริงบนมือถือของตัวเอง ทาง B (โบรกเกอร์ห้องเรียน) เป็นทางหลัก ทาง A ใช้เมื่อโค้ชยืนยันว่าสะพานของ Scene ใช้ได้</div>
-<ol class="steps" style="font-size:.68em">
-<li><span>ทำทาง B ขั้น 1–6 (หน้าถัดไป) บนโน้ตบุ๊กให้ป้ายเป็น <b>ต่อแล้ว</b> ก่อน</span></li>
-<li><span>หา IP โน้ตบุ๊กที่ช่อง <b>IP เครื่องนี้</b> ในแผง <b>ต่อบอร์ด</b> ของ Scene ถ้าขึ้น 127.0.0.1 ให้ใช้ IP ของโน้ตบุ๊กในวง Wi-Fi (ดูในตั้งค่าเครือข่ายของเครื่อง) และรู้ไว้ว่าการแชร์เปิดให้เครื่องในวงเดียวกันเห็น Scene</span></li>
-<li><span>มือถือเข้า Wi-Fi วงเดียวกัน เปิด Chrome พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code> ①</span></li>
-<li><span>ส่งค่าอันตราย ดูแถบแดง ② กด <b>รับทราบเตือน</b> ③ รอ "บอร์ดรับแล้ว" ④</span></li>
+<div class="lead2"><b>เป้า</b> ค่าจริงบนมือถือ ทาง B (โบรกเกอร์ห้องเรียน) เป็นทางหลัก: ทำทาง B ขั้น 1–6 บนโน้ตบุ๊กให้ป้ายเป็น <b>ต่อแล้ว</b> ก่อน</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t"><b class="app">BENTO Scene</b> แผง <b>ต่อบอร์ด</b> จดช่อง <b>IP เครื่องนี้</b> (ขึ้น 127.0.0.1: ดู IP ในตั้งค่าเครือข่ายของเครื่อง)</span><img src="img/steps/s12/click/phone-01.webp" alt="เลข 1 ช่อง IP เครื่องนี้"></span></li>
+<li><span><span class="t">บน <b>มือถือ</b> (Wi-Fi วงเดียวกัน) เปิด Chrome พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code></span><img src="img/steps/s12/click/phone-02.webp" alt="เลข 2 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊กตามด้วย 8000"></span></li>
+<li><span><span class="t"><b class="app">มือถือ</b> ส่งค่าอันตราย แล้วดูแถบแดงบน <b>มือถือ</b></span><img src="img/steps/s12/click/phone-03.webp" alt="เลข 3 แถบแดงอันตรายบนจอขนาดมือถือ"></span></li>
 </ol>
-<div class="boss" style="color:#37474f;font-size:.66em"><b>ผ่านเมื่อ</b> มือถือจริงแสดงค่าจริง (ไม่ใช่ demo) แถบเตือน และรับทราบได้ <code>ack</code> บอกได้ว่าทางที่เลือกใครอ่านข้อมูลนี้ได้บ้าง ทาง A มือถืออ่านอย่างเดียว กดรับทราบจากโน้ตบุ๊ก</div>
 </div>
-</div>
+
+<div class="credit">ภาพจาก Chrome บนโน้ตบุ๊ก (โหมดจำลองมือถือ) ไม่ใช่ภาพจากมือถือจริง</div>
 
 ---
 
 ## งานรวม: เปิดแอปบนมือถือจริงของผู้จัดการ (ต่อ)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t">บน <b>มือถือ</b> กด <b>รับทราบเตือน</b></span><img src="img/steps/s12/click/phone-04.webp" alt="เลข 4 ปุ่ม รับทราบเตือน"></span></li>
+<li><span><span class="t"><b class="app">มือถือ</b> กด <b>OK</b></span><img src="img/steps/s12/click/phone-05.webp" alt="เลข 5 ปุ่ม OK ในกล่องยืนยัน"></span></li>
+<li><span><span class="t">ที่จอ <b>มือถือ</b> รอข้อความ <b>บอร์ดรับแล้ว</b></span><img src="img/steps/s12/click/phone-06.webp" alt="เลข 6 ข้อความ บอร์ดรับแล้ว"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ผ่านเมื่อ</b> มือถือจริงแสดงค่าจริง (ไม่ใช่ demo) แถบเตือน และได้ <code>ack</code> · บอกได้ว่าทางที่เลือกใครอ่านข้อมูลนี้ได้บ้าง</div>
+
+<div class="credit">ภาพจากแม่แบบแอปโหมดทดลอง หน้าจอเหมือนตอนต่อบอร์ด</div>
+
+---
+
+## งานรวม: เปิดแอปบนมือถือจริงของผู้จัดการ (ต่อ 2)
 
 <div class="ifnot" style="font-size:.62em"><b>ถ้าไม่เห็นแบบนี้:</b> ① มือถือเปิดหน้าไม่ขึ้น: อยู่คนละ Wi-Fi หรือ firewall ของโน้ตบุ๊กกันพอร์ต 8000 ② หน้าขึ้นแต่ป้ายไม่เป็น ต่อแล้ว: พิมพ์รหัสผ่านในแอปบนมือถืออีกครั้ง ③ มือถือติดตั้งเป็นแอปไม่ได้ เป็นเรื่องปกติของ <code>http://&lt;IP&gt;</code> ติดตั้งบนโน้ตบุ๊กที่ localhost ④ เสร็จแล้วกด Ctrl+C ในหน้าต่างที่รัน <code>http.server</code> ระหว่างที่รันอยู่ คนใน Wi-Fi เดียวกันเปิดโฟลเดอร์ <code>my-app</code> ได้ ส่งภาพจอมือถือ: ปิดทึบ IP ชื่อ Wi-Fi และชื่อผู้ใช้ก่อน</div>
 
 <div class="shot"><img src="img/steps/s12/s12-p35-badge-noconn.webp" alt="หัวแอปที่ป้ายขึ้นหลุด กำลังต่อใหม่ แทนที่จะเป็นต่อแล้ว" style="max-height:200px"><div class="cap">① ป้ายที่ไม่ใช่ ต่อแล้ว (ภาพจากหน้าจอแอปโหมด scene ที่ต่อไม่ได้ ใช้แทนภาพมือถือจริง เพราะภาพมือถือมี IP ต้องปิดทึบ)</div></div>
 
 ---
+
 ## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ
 
-<div class="play">
-<div>
-<div class="duo" style="grid-template-columns:1fr">
-<figure><img src="img/steps/s12/s12-p29-gap.webp" alt="แอปที่ตั้งชื่อผู้ใช้แล้ว ป้ายต่อแล้ว โบรกเกอร์ห้องเรียน ป้ายรอ eva-07 และการ์ดขึ้น ยังไม่มีข้อมูล (③)" style="height:260px"><figcaption>ผลของขั้น 3 (เลข ③ ในภาพ): ป้ายต่อแล้ว การ์ดยังไม่มีข้อมูล ขั้น 1–2 ทำในไฟล์ ไม่อยู่ในภาพ</figcaption></figure>
-</div>
-<div class="credit">ชื่อผู้ใช้ในหัวข้อบนจอถูกปิดด้วยกล่องทึบ ชื่อจริงของคุณมาจากหน้า /me (ใช้ได้เฉพาะ a-z 0-9 และ _ ไม่มีขีดกลาง)</div>
-</div>
-<div>
-<ol class="steps" style="font-size:.74em">
-<li><span>เปิด <b>broker.bentoedge.com/me</b> ดูชื่อผู้ใช้ (รหัสผ่านอยู่บนบัตร ไม่เขียนลงไฟล์)</span></li>
-<li><span><code>app.js</code> ตั้ง <code>CLASS_USER</code> = <code>"&lt;ชื่อผู้ใช้&gt;"</code> (พิมพ์เล็ก) บันทึกไฟล์</span></li>
-<li><span>เปิด <code>http://localhost:8000/</code> พิมพ์รหัสผ่านในช่องของแอป Chrome ถามบันทึกรหัสผ่าน กด <b>ไม่</b></span></li>
+<div class="lead2">รหัสผ่านอยู่บนบัตร <b>ไม่เขียนลงไฟล์</b></div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t"><b class="app">Chrome</b> เปิด <b>broker.bentoedge.com/me</b> กด <b>เข้าสู่ระบบด้วย Google</b> แล้วจดชื่อผู้ใช้</span><img src="img/steps/s12/click/routeb-01.webp" alt="เลข 1 ปุ่ม เข้าสู่ระบบด้วย Google ของหน้า me"></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> <code>app.js</code> บรรทัด 65 พิมพ์ชื่อผู้ใช้ (พิมพ์เล็ก) ใน <code>CLASS_USER</code></span><img src="img/steps/s12/click/routeb-02.webp" alt="เลข 2 บรรทัด CLASS_USER ใน app.js"></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> กด <b>Ctrl+S</b></span><img src="img/steps/s12/click/routeb-03.webp" alt="เลข 3 เมนู File คำสั่ง Save"></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ขั้น 3 ป้ายหัวแอปเป็น <b>ต่อแล้ว</b> โบรกเกอร์ห้องเรียน การ์ด "ยังไม่มีข้อมูล" (ไม่ใช่ 0)</div>
-</div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายขึ้น "ตั้ง CLASS_USER ใน app.js ให้ครบ" แก้ตัวยึดเป็นชื่อผู้ใช้พิมพ์เล็ก ขึ้น auth หรือ password ผิด: หยุด อย่าลองวน ตรวจบัตร บัตรหาย กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่ /me</div>
+<div class="credit">ภาพจาก BENTO Scene, Chrome และโปรแกรมแก้ข้อความบน Linux (โปรแกรมของเราหน้าตาอาจต่าง)</div>
 
 ---
+
 ## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ)
 
-<div class="play">
-<div>
-<div class="duo" style="grid-template-columns:1fr">
-<figure><img src="img/course/s11-pathb-ide.webp" alt="BENTO IDE เลข 1 ที่บรรทัดตั้งค่าหัวไฟล์ เลข 2 ที่ปุ่ม Run on Emulator ป้าย LIVE และบรรทัดใน TERMINAL" style="max-height:230px"><figcaption>ใช้บอร์ดแทน MQTT Explorer ได้: เลข 1 <code>USE_CLASS_BROKER = True</code> เลข 2 กด Program to Device (ในภาพคือปุ่ม Run on Emulator บอร์ดมีปัญหา: กดปุ่มนี้แทน)</figcaption></figure>
-</div>
-</div>
-<div>
-<ol class="steps" style="font-size:.74em;counter-reset:st 3">
-<li><span>MQTT Explorer: Host <code>broker.bentoedge.com</code> Port <code>8886</code> ชื่อผู้ใช้และรหัสผ่านของตัวเอง เปิด Encryption (tls) กด Connect แล้ว subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code> (เครื่องส่วนกลาง: ใช้เสร็จลบการเชื่อมต่อ) MQTT Explorer ที่พอร์ต 8886 ใช้ได้ทั้งสองทาง แต่ยังไม่ได้ทดสอบกับ broker ห้องเรียน</span></li>
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t"><b class="app">Chrome</b> พิมพ์ <code>localhost:8000/?mode=class</code> กด <b>Enter</b></span><img src="img/steps/s12/click/routeb-04.webp" alt="เลข 4 แถบที่อยู่ mode=class และกล่องถามรหัสผ่าน"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> ในกล่องของแอป พิมพ์รหัสผ่าน</span><img src="img/steps/s12/click/routeb-05.webp" alt="เลข 5 ช่องใส่รหัสผ่าน"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> กด <b>ต่อ</b> (Chrome ถามบันทึกรหัส ให้ปฏิเสธ)</span><img src="img/steps/s12/click/routeb-06.webp" alt="เลข 6 ปุ่ม ต่อ"></span></li>
 </ol>
 </div>
-</div>
 
-<div class="tip" style="font-size:.66em">หน้าเว็บต้องใช้ <code>wss</code> ใช้พอร์ต <code>1884</code> ไม่ได้ TLS พอร์ต <code>8886</code> ใช้ได้กับ Eva Kit เฟิร์มแวร์ 1.13.4 ขึ้นไป reTerminal โมดูล MQTT ใช้พอร์ต <code>1884</code> (ไม่เข้ารหัส) โค้ชบอกค่าที่ใช้ <b>ห้าม commit รหัสผ่านลง repo หรือหน้าที่แชร์</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
+<div class="see"><b>ควรเห็น</b> ป้าย <b>ต่อแล้ว</b> โบรกเกอร์ห้องเรียน การ์ด "ยังไม่มีข้อมูล" (ไม่ใช่ 0)</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น "ตั้ง CLASS_USER ใน app.js ให้ครบ" แก้เป็นชื่อผู้ใช้พิมพ์เล็ก · ขึ้น auth หรือ password ผิด: หยุด อย่าลองวน ตรวจรหัสบนบัตร บัตรหาย กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่หน้า /me</div>
+
+<div class="credit">ภาพจาก BENTO Scene, Chrome และโปรแกรมแก้ข้อความบน Linux (โปรแกรมของเราหน้าตาอาจต่าง)</div>
 
 ---
+
 ## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 2)
 
-<div class="play" style="display:block">
-<ol class="steps" style="font-size:.9em;counter-reset:st 4">
-<li><span>Publish ไปหัวข้อท้ายหน้าแอป <code>.../elder/dev/eva-07/telemetry</code> เช่น <code>{"dev":"eva-07","seq":2,"level":92,"lvl":2,"alarms":["value_high"]}</code> (ไม่ติ๊ก retain)</span></li>
-<li><span>กด <b>รับทราบเตือน</b> กด <b>OK</b> ดูแถว <code>.../cmd</code> แล้วตอบที่ <code>.../ack</code> ด้วย <code>{"id":1,"ok":1,"why":"acked"}</code> (<code>id</code> ตรงกับใน <code>cmd</code>)</span></li>
-<li><span>มือถือเข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก เปิด <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code> พิมพ์รหัสผ่านอีกครั้ง Chrome ถามบันทึก กด <b>ไม่</b></span></li>
+<div class="lead2">ใช้ใบรับรองแบบเข้ารหัสที่พอร์ต <code>8886</code> หน้าเว็บใช้ <code>wss</code> · MQTT Explorer ที่ 8886 ยังไม่ได้ทดสอบกับโบรกเกอร์ห้องเรียน · <b>ห้าม commit รหัสผ่านลง repo</b> · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้และเมื่อต่อไม่ได้</a></div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 6">
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>+</b> สร้างการเชื่อมต่อใหม่</span><img src="img/steps/s12/click/routeb-07.webp" alt="เลข 7 ปุ่มบวก Connections"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Host</b> พิมพ์ <code>broker.bentoedge.com</code></span><img src="img/steps/s12/click/routeb-08.webp" alt="เลข 8 ช่อง Host"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Port</b> พิมพ์ <code>8886</code></span><img src="img/steps/s12/click/routeb-09.webp" alt="เลข 9 ช่อง Port 8886"></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ขั้น 5 แถบแดงขึ้น ขั้น 6 "บอร์ดรับแล้ว"</div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ส่งแล้วแอปเงียบ: หัวข้อต้องตรงกับท้ายหน้าแอปทุกตัวอักษร "ไม่มีคำตอบ": ตอบ ack ภายใน 5 วินาที</div>
+<div class="credit">ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</div>
 
-<div class="shot"><img src="img/steps/s12/s12-p38-red-then-acked.webp" alt="ซ้าย แถบแดงอันตราย value_high ขวา ข้อความบอร์ดรับแล้ว คำสั่ง 1" style="max-height:170px"><div class="cap">① แถบแดงของขั้น 5 ② บอร์ดรับแล้ว ของขั้น 6 (ภาพจากแม่แบบแอปที่ถ่ายตอนใช้บอร์ดทดลอง หน้าจอเหมือนกับทาง B)</div></div>
+---
+
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 3)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 9">
+<li><span><span class="t"><b class="app">MQTT Explorer</b> เปิดสวิตช์ <b>Encryption (tls)</b></span><img src="img/steps/s12/click/routeb-10.webp" alt="เลข 10 สวิตช์ Encryption tls"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Username</b> พิมพ์ชื่อผู้ใช้</span><img src="img/steps/s12/click/routeb-11.webp" alt="เลข 11 ช่อง Username"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Password</b> พิมพ์รหัสผ่าน</span><img src="img/steps/s12/click/routeb-12.webp" alt="เลข 12 ช่อง Password"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</div>
+
+---
+
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 4)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 12">
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>ADVANCED</b></span><img src="img/steps/s12/click/routeb-13.webp" alt="เลข 13 ปุ่ม ADVANCED"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กดรูปถังขยะหน้า <code>#</code> และ <code>$SYS/#</code> ให้รายการว่าง</span><img src="img/steps/s12/click/routeb-14.webp" alt="เลข 14 ปุ่มถังขยะหน้าหัวข้อในรายการ"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Topic</b> พิมพ์ <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code></span><img src="img/steps/s12/click/routeb-15.webp" alt="เลข 15 ช่อง Topic ในหน้า ADVANCED"></span></li>
+</ol>
+</div>
+
+<div class="see">ในภาพคือรายการหลังเพิ่มแล้ว (มีหัวข้ออื่นของคนถ่ายอยู่ด้วย)</div>
+
+<div class="credit">ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</div>
+
+---
+
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 5)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 15">
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>ADD</b></span><img src="img/steps/s12/click/routeb-16.webp" alt="เลข 16 ปุ่ม ADD"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>BACK</b></span><img src="img/steps/s12/click/routeb-17.webp" alt="เลข 17 ปุ่ม BACK"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>CONNECT</b></span><img src="img/steps/s12/click/routeb-18.webp" alt="เลข 18 ปุ่ม CONNECT"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> หน้าหลักของ MQTT Explorer มุมขวาบนมีปุ่ม <b>DISCONNECT</b> (เครื่องส่วนกลาง: ใช้เสร็จลบการเชื่อมต่อ)</div>
+
+<div class="credit">ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</div>
+
+---
+
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 6)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 18">
+<li><span><span class="t"><b class="app">MQTT Explorer</b> แผง <b>Publish</b> ช่อง <b>Topic</b> พิมพ์ <code>bento/&lt;ชื่อผู้ใช้&gt;/elder/dev/eva-07/telemetry</code></span><img src="img/steps/s12/click/routeb-19.webp" alt="เลข 19 ช่อง Topic ของ Publish หัวข้อ telemetry"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>json</b> แล้วพิมพ์ในกล่อง <code>{"dev":"eva-07","seq":2,"level":92,"lvl":2,"alarms":["value_high"]}</code></span><img src="img/steps/s12/click/routeb-20.webp" alt="เลข 20 กล่องข้อความ JSON ของ telemetry"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>PUBLISH</b> (ไม่ติ๊ก retain)</span><img src="img/steps/s12/click/routeb-21.webp" alt="เลข 21 ปุ่ม PUBLISH"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> ในหน้าแอปบนโน้ตบุ๊ก ค่า 92 และแถบแดง</div>
+
+<div class="credit">ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</div>
+
+---
+
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 7)
+
+<div class="lead2">แอปรอคำตอบ 5 วินาที จึงเตรียมคำตอบไว้ก่อนกด</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 21">
+<li><span><span class="t"><b class="app">MQTT Explorer</b> เตรียมคำตอบก่อน: <b>Topic</b> เปลี่ยนท้ายเป็น <code>…/ack</code> กล่องข้อความ <code>{"id":1,"ok":1,"why":"acked"}</code></span><img src="img/steps/s12/click/routeb-22.webp" alt="เลข 22 ช่อง Topic ลงท้าย ack และ JSON คำตอบ"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> หน้าแอป กด <b>รับทราบเตือน</b></span><img src="img/steps/s12/click/routeb-23.webp" alt="เลข 23 ปุ่ม รับทราบเตือน"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> กด <b>OK</b></span><img src="img/steps/s12/click/routeb-24.webp" alt="เลข 24 ปุ่ม OK"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ · ภาพแอปจากโหมดทดลอง</div>
+
+---
+
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 8)
+
+<div class="play sg two">
+<ol class="steps" style="counter-reset:st 24">
+<li><span><span class="t"><b class="app">MQTT Explorer</b> ทันที กด <b>PUBLISH</b> ภายใน 5 วินาที</span><img src="img/steps/s12/click/routeb-25.webp" alt="เลข 25 ปุ่ม PUBLISH คำตอบ ack"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> ฝั่งซ้าย กดแถว <code>cmd</code> อ่าน <code>id</code> ต้องตรงกับที่ตอบ (กดครั้งถัดไป id เพิ่มขึ้น)</span><img src="img/steps/s12/click/routeb-26.webp" alt="เลข 26 แถว cmd ในต้นไม้หัวข้อ"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> ในแอป <b>บอร์ดรับแล้ว</b></div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ส่งแล้วแอปเงียบ: หัวข้อต้องตรงกับท้ายหน้าแอปทุกตัวอักษร · "ไม่มีคำตอบ": ตอบ ack ช้าเกิน 5 วินาที หรือ id ไม่ตรง</div>
+
+<div class="credit">ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</div>
+
+---
+
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 9)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 26">
+<li><span><span class="t">บน <b>มือถือ</b> (Wi-Fi วงเดียวกัน) พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=class</code></span><img src="img/steps/s12/click/routeb-27.webp" alt="เลข 27 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊ก mode=class"></span></li>
+<li><span><span class="t">บน <b>มือถือ</b> พิมพ์รหัสผ่าน</span><img src="img/steps/s12/click/routeb-28.webp" alt="เลข 28 ช่องใส่รหัสผ่าน"></span></li>
+<li><span><span class="t"><b class="app">มือถือ</b> กด <b>ต่อ</b> (ถามบันทึกรหัส ให้ปฏิเสธ)</span><img src="img/steps/s12/click/routeb-29.webp" alt="เลข 29 ปุ่ม ต่อ"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> มือถือขึ้น <b>ต่อแล้ว</b> โบรกเกอร์ห้องเรียน</div>
+
+<div class="tip">ใช้บอร์ดแทน MQTT Explorer ได้: ในไฟล์บอร์ดตั้ง <code>USE_CLASS_BROKER = True</code> แล้ว Program to Device (ขั้นเดียวกับกิจกรรม 2) · TLS พอร์ต 8886 ใช้ได้กับ Eva Kit เฟิร์มแวร์ 1.13.4 ขึ้นไป · reTerminal โมดูล MQTT ใช้พอร์ต <code>1884</code> (ไม่เข้ารหัส) หน้าเว็บใช้ 1884 ไม่ได้</div>
+
+<div class="credit">ภาพจาก Chrome บนโน้ตบุ๊ก ไม่ใช่ภาพจากมือถือจริง</div>
 
 ---
 
 ## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก
 
-<div class="play">
-<div>
-<div class="duo">
-<figure><img src="img/course/s12-bridge.webp" alt="เลข 1 สวิตช์ส่งต่อไปยังโบรกเกอร์ภายนอก เลข 2 broker.emqx.io TLS 8883 wss 8084 เลข 3 รหัสกลุ่มที่ปิดไว้ ปุ่มรหัสใหม่"><figcaption>① สวิตช์ ② โบรกเกอร์สาธารณะ ③ รหัสกลุ่ม</figcaption></figure>
-<figure><img src="img/guide/bridge_filter_th.svg" alt="สะพานไม่ส่ง security sys online sim และหัวข้อที่มีคำว่า trust ใครรู้รหัสกลุ่มอ่านได้" style="background:#fff"><figcaption>สะพานกรองอะไร ใครรู้รหัสกลุ่มอ่านได้</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 (สวิตช์ยังปิด รหัสกลุ่มปิดไว้) ภาพขวาจากคู่มือ BENTO Scene ภาคผนวก สะพานไปยังโบรกเกอร์ภายนอก</div>
-</div>
-<div>
-<ol class="steps" style="font-size:.74em">
-<li><span>Scene <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>โบรกเกอร์ภายนอก</b> เปิดสวิตช์ <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b> ① จด <b>รหัสกลุ่ม</b> ③</span></li>
-<li><span>ใน <code>app.js</code> บรรทัด <code>bridge: {</code> (บรรทัด 57) ตั้ง <code>url</code> = <code>"wss://broker.emqx.io:8084/mqtt"</code> ตามช่อง <b>โบรกเกอร์สาธารณะ</b> ② และ <code>root</code> = <code>"bento/&lt;รหัสกลุ่ม&gt;/"</code></span></li>
-<li><span>มือถือเข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก เปิด <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=bridge</code> (IP คือช่อง <b>IP เครื่องนี้</b> ในแผง <b>ต่อบอร์ด</b>)</span></li>
-<li><span>มือถือ<b>อ่านอย่างเดียว</b> กดรับทราบและดูคำตอบที่แอปบนโน้ตบุ๊ก</span></li>
+<div class="lead2">ใช้เมื่อโค้ชยืนยันว่าสะพานใช้ได้ · <b>รหัสกลุ่มไม่ใช่รหัสผ่าน</b> ใครรู้ก็อ่านได้ TLS กันแค่ทาง Scene ถึงโบรกเกอร์ ใช้กับข้อมูลฝึกเท่านั้น</div>
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t"><b class="app">BENTO Scene</b> แถบบน กด <b>ตั้งค่า</b></span><img src="img/steps/s12/click/routea-01.webp" alt="เลข 1 ปุ่ม ตั้งค่า"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> เมนูซ้าย (การเชื่อมต่อ) กด <b>โบรกเกอร์ภายนอก</b></span><img src="img/steps/s12/click/routea-02.webp" alt="เลข 2 รายการ โบรกเกอร์ภายนอก"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> เปิดสวิตช์ <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b></span><img src="img/steps/s12/click/routea-03.webp" alt="เลข 3 สวิตช์ ส่งต่อไปยังโบรกเกอร์ภายนอก"></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้ายหัวแอปบนมือถือขึ้น "ต่อแล้ว" พร้อมชื่อทาง สะพาน Scene → broker สาธารณะ และค่าจาก Eva Kit ขึ้นตามจอ</div>
-<div class="warn"><b>รหัสกลุ่มไม่ใช่รหัสผ่าน</b> TLS กันแค่ทางระหว่าง Scene กับ broker ใช้กับข้อมูลฝึกเท่านั้น</div>
 </div>
-</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
 
 ---
 
 ## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก (ต่อ)
 
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t"><b class="app">BENTO Scene</b> เลื่อนลงถึง <b>หัวข้อ</b> จด <b>รหัสกลุ่ม</b></span><img src="img/steps/s12/click/routea-04.webp" alt="เลข 4 ช่อง รหัสกลุ่ม ปิดทึบ"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> กด <b>บันทึกและเชื่อมต่อใหม่</b></span><img src="img/steps/s12/click/routea-05.webp" alt="เลข 5 ปุ่ม บันทึกและเชื่อมต่อใหม่"></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> บรรทัด 57 <code>bridge</code>: <code>url</code> = <code>"wss://broker.emqx.io:8084/mqtt"</code></span><img src="img/steps/s12/click/routea-06.webp" alt="เลข 6 บรรทัด bridge ใน app.js"></span></li>
+</ol>
+</div>
+
+<div class="see">ไม่กด <b>บันทึกและเชื่อมต่อใหม่</b> สะพานยังปิดอยู่</div>
+
+<div class="credit">ภาพจาก BENTO Scene และโปรแกรมแก้ข้อความ บน Linux รหัสกลุ่มปิดทึบ</div>
+
+---
+
+## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก (ต่อ 2)
+
+<div class="play sg two">
+<ol class="steps" style="counter-reset:st 6">
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> บรรทัดเดิม <code>root</code> = <code>"bento/&lt;รหัสกลุ่ม&gt;/"</code> แล้ว <b>Ctrl+S</b></span><img src="img/steps/s12/click/routea-07.webp" alt="เลข 7 ส่วน root ของบรรทัด bridge"></span></li>
+<li><span><span class="t">บน <b>มือถือ</b> พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=bridge</code></span><img src="img/steps/s12/click/routea-08.webp" alt="เลข 8 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊ก mode=bridge"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> บนมือถือ "ต่อแล้ว" สะพาน Scene → broker สาธารณะ และค่าจาก Eva Kit · มือถือ<b>อ่านอย่างเดียว</b> กดรับทราบที่แอปบนโน้ตบุ๊ก</div>
+
+<div class="credit">ภาพจาก Chrome บนโน้ตบุ๊ก</div>
+
+---
+
+## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก (ต่อ 3)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีค่า หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code> มือถือเปิดหน้าแอปได้แต่ต่อ broker ไม่ได้ ดูว่า <code>url</code> ขึ้นต้นด้วย <code>wss://</code></div>
 
-<div class="shot"><img src="img/steps/s12/s12-p40-bridge-group.webp" alt="ช่องตั้งค่าสะพานของ Scene โบรกเกอร์สาธารณะ และช่องรหัสกลุ่มที่ปิดทึบไว้" style="max-height:250px"><div class="cap">① ช่อง รหัสกลุ่ม ในตั้งค่าสะพานของ Scene (ช่องรหัสถูกปิดทึบในภาพ) หัวข้อจะขึ้นต้นด้วย bento/&lt;รหัสกลุ่ม&gt;/</div></div>
+<div class="shot"><img src="img/guide/bridge_filter_th.svg" alt="สะพานไม่ส่ง security sys online sim และหัวข้อที่มีคำว่า trust ใครรู้รหัสกลุ่มอ่านได้" style="max-height:250px;background:#fff"><div class="cap">สะพานกรองอะไร ใครรู้รหัสกลุ่มอ่านได้</div></div>
 
 ---
 
@@ -1248,54 +1803,138 @@ clearTimeout(S.pending.timer);
 
 ## สนามของฉัน: ต่อตัวอย่างของกลุ่มเข้า Scene (1/2): Emulator จับคู่กับ Scene
 
-<p style="font-size:.66em;margin:.1em 0">ใช้ทางนี้บน <b>BENTO Emulator</b> เมื่อ Scene แชร์แล้ว ทำครั้งเดียวต่อเบราว์เซอร์ บอร์ดจริงใช้ทางนี้ไม่ได้: ทำตามหน้า "ต่อ Eva Kit เข้า Scene" บทบาทและหัวข้อที่ต้องติ๊กดูหัวไฟล์ตัวอย่าง</p>
+<div class="lead2">ใช้บน <b>BENTO Emulator</b> เมื่อ Scene แชร์แล้ว ทำครั้งเดียวต่อเบราว์เซอร์ · บอร์ดจริงใช้หน้า "ต่อ Eva Kit เข้า Scene"</div>
 
-<div class="play">
-<div>
-<ol class="steps" style="font-size:.7em;counter-reset:st 0">
-<li><span>ใน <b>BENTO Scene</b> กดป้าย <b>แชร์แล้ว · เฉพาะที่จับคู่</b> ใต้แถบบน</span></li>
-<li><span>ในกล่อง <b>แชร์และจับคู่</b> กด <b>จับคู่ BENTO IDE</b> (ได้รหัส 9 ตัว)</span></li>
-<li><span>สลับไปที่ <b>BENTO IDE</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือด้านบน กด <b>BENTO Scene</b></span></li>
-<li><span>ในการ์ด <b>เชื่อมต่อ BENTO Scene</b> กด <b>ใช้ 127.0.0.1</b></span></li>
-<li><span>พิมพ์รหัส 9 ตัว</span></li>
-<li><span>กด <b>จับคู่</b></span></li>
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t"><b class="app">BENTO Scene</b> กดป้าย <b>แชร์แล้ว · เฉพาะที่จับคู่</b> ใต้แถบบน</span><img src="img/steps/s12/click/mine-01.webp" alt="เลข 1 ป้ายแชร์"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> ในกล่อง <b>แชร์และจับคู่</b> กด <b>จับคู่ BENTO IDE</b></span><img src="img/steps/s12/click/mine-02.webp" alt="เลข 2 ปุ่ม จับคู่ BENTO IDE"></span></li>
+<li><span><span class="t">สลับไปที่ <b>BENTO IDE</b></span><img src="img/steps/s12/click/mine-03.webp" alt="เลข 3 หน้าต่าง BENTO IDE"></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> การ์ดขึ้น <b>จับคู่กับ … แล้ว</b></div>
 </div>
-<div>
-<div class="shot"><img src="img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 1 ปุ่มตรวจการเชื่อมต่อ เลข 2 ชื่อ Scene ที่จับคู่และ PREFIX เลข 3 ปุ่มเปิดใน Scene" style="max-height:420px"><div class="cap">การ์ดหลังจับคู่แล้ว ① ตรวจการเชื่อมต่อ ② Scene ที่จับคู่และ PREFIX ③ เปิดใน Scene (ภาพจากระบบฟาร์ม)</div></div>
+
+<div class="credit">ภาพจาก BENTO Scene บน Linux ที่แชร์แล้ว (ระบบและชื่อบอร์ดในภาพเป็นของเครื่องทดสอบ) IP และรหัสปิดทึบ</div>
+
+---
+
+## สนามของฉัน: ต่อตัวอย่างของกลุ่มเข้า Scene (1/2): Emulator จับคู่กับ Scene (ต่อ)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t"><b class="app">BENTO IDE</b> แถบเครื่องมือบน กด <b>BENTO Scene</b></span><img src="img/steps/s12/click/mine-04.webp" alt="เลข 4 ปุ่ม BENTO Scene"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ในการ์ด <b>เชื่อมต่อ BENTO Scene</b> กด <b>ใช้ 127.0.0.1</b></span><img src="img/steps/s12/click/mine-05.webp" alt="เลข 5 ปุ่ม ใช้ 127.0.0.1"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ช่อง <b>รหัส 9 ตัว</b> พิมพ์รหัสจาก Scene</span><img src="img/steps/s12/click/mine-06.webp" alt="เลข 6 ช่องรหัส 9 ตัว"></span></li>
+</ol>
 </div>
+
+<div class="credit">ภาพจาก BENTO IDE</div>
+
+---
+
+## สนามของฉัน: ต่อตัวอย่างของกลุ่มเข้า Scene (1/2): Emulator จับคู่กับ Scene (ต่อ 2)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 6">
+<li><span><span class="t"><b class="app">BENTO IDE</b> กด <b>จับคู่ · Pair</b></span><img src="img/steps/s12/click/mine-07.webp" alt="เลข 7 ปุ่ม จับคู่ Pair"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> ถ้า <b>Chrome</b> ถาม <b>Access other apps and services on this device</b> กด <b>Allow</b></span><img src="img/steps/s12/click/mine-08.webp" alt="เลข 8 กล่องขออนุญาตของ Chrome ปุ่ม Allow"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ในการ์ดเดิม กด <b>ปิด · Close</b></span><img src="img/steps/s12/click/mine-09.webp" alt="เลข 9 ปุ่ม ปิด Close หลังจับคู่แล้ว"></span></li>
+</ol>
 </div>
+
+<div class="see"><b>ควรเห็น</b> การ์ดบอกว่าจับคู่แล้ว พร้อมชื่อ Scene และ PREFIX</div>
+
+<div class="credit">ภาพการ์ดหลังจับคู่มาจากระบบฟาร์ม</div>
 
 ---
 
 ## สนามของฉัน: ต่อตัวอย่างของกลุ่มเข้า Scene (2/2): รันตัวอย่าง
 
-<div class="play" style="display:block">
-<ol class="steps" style="font-size:.8em;counter-reset:st 7">
-<li><span>ในการ์ดเดิม กด <b>ปิด</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span></li>
-<li><span>ค้นตัวอย่างของกลุ่ม แล้วกด <b>Open in Python</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> เหนือกล่องโค้ด กด <b>▶ Run on Emulator</b> (ไม่ต้องวาง 5 บรรทัด)</span></li>
-<li><span>สลับไปที่ <b>BENTO Scene</b> ดูแผงซ้าย <b>ต่อบอร์ด</b></span></li>
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 9">
+<li><span><span class="t"><b class="app">BENTO IDE</b> แถบบน กด <b>Examples</b></span><img src="img/steps/s12/click/mine-10.webp" alt="เลข 10 ปุ่ม Examples"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ช่อง <b>Search examples</b> พิมพ์ชื่อตัวอย่างของกลุ่ม</span><img src="img/steps/s12/click/mine-11.webp" alt="เลข 11 ช่องค้นตัวอย่าง"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> กดการ์ดตัวอย่าง</span><img src="img/steps/s12/click/mine-12.webp" alt="เลข 12 การ์ดตัวอย่างที่ค้นพบ"></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> TERMINAL ขึ้น <code>[Scene] เติมค่าของ … ให้รอบนี้ โค้ดใน editor ไม่เปลี่ยน</code> และแผง <b>ต่อบอร์ด</b> ขึ้นชื่อบอร์ด หัวข้อของบอร์ดที่จับคู่มี <code>dev/&lt;ชื่อ&gt;/</code> ให้คัดลอกหัวข้อตามแผงข้อความ MQTT ทุกตัว</div>
 </div>
 
-<!-- nopic-ok: รอภาพที่มีเลขกำกับ -->
+<div class="credit">ภาพจาก BENTO IDE (ตัวอย่างในภาพคือของบอร์ด Eva Kit)</div>
+
+<!-- emu-ok: หน้านี้สอนจับคู่ BENTO Emulator กับ Scene ที่แชร์แล้ว บอร์ดจริงใช้หน้า ต่อ Eva Kit เข้า Scene -->
+
+---
+
+## สนามของฉัน: ต่อตัวอย่างของกลุ่มเข้า Scene (2/2): รันตัวอย่าง (ต่อ)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 12">
+<li><span><span class="t"><b class="app">BENTO IDE</b> กด <b>Open in Python</b></span><img src="img/steps/s12/click/mine-13.webp" alt="เลข 13 ปุ่ม Open in Python"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> เหนือกล่องโค้ด กด <b>▶ Run on Emulator</b> (ไม่ต้องวาง 5 บรรทัด)</span><img src="img/steps/s12/click/mine-14.webp" alt="เลข 14 ปุ่ม Run on Emulator"></span></li>
+<li><span><span class="t">สลับไปที่ <b>BENTO Scene</b> ดูแผงซ้าย <b>ต่อบอร์ด</b></span><img src="img/steps/s12/click/mine-15.webp" alt="เลข 15 รายการบอร์ดในแผง ต่อบอร์ด"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> TERMINAL ขึ้น <code>[Scene] เติมค่าของ … ให้รอบนี้ โค้ดใน editor ไม่เปลี่ยน</code> และแผง <b>ต่อบอร์ด</b> ขึ้นชื่อบอร์ด หัวข้อมี <code>dev/&lt;ชื่อ&gt;/</code></div>
+
+<div class="credit">รายการในแผงเป็นตัวอย่างจากแม่แบบแอป</div>
+
+<!-- emu-ok: หน้านี้สอนจับคู่ BENTO Emulator กับ Scene ที่แชร์แล้ว บอร์ดจริงใช้หน้า ต่อ Eva Kit เข้า Scene -->
 
 ---
 
 ## สนามของฉัน: ให้แอปแสดงค่าที่ภารกิจใช้ตัดสิน และผสมจริง + จำลอง ขั้น A
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> แอปแสดงหัวข้อที่ภารกิจของกลุ่มใช้ตัดสิน<br><b>ทำ:</b> ① อ่าน <code>on_&lt;id&gt;()</code> ว่าใช้หัวข้อไหน แล้วหาแถวนั้นในแผง <b>ข้อความ MQTT</b> (เปิดสวิตช์ <b>แผงช่าง</b> ก่อน) ② ใน <code>app.js</code> บรรทัด 47 ใส่ <code>SCENE_TOPICS: ["machine_control/press/state"],</code> (ใส่คำนำหน้าด้วย) แล้วบันทึกไฟล์ ③ โหลดแอป <code>?mode=scene</code> ใหม่ ดูส่วน <b>หน้างาน (ไม่บังคับ)</b> ④ ใน Scene แผง <b>เหตุขัดข้อง</b> แท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> ดูว่าค่าเปลี่ยนตอนไหน<br><b>ผ่านเมื่อ:</b> ภาพแอปที่ขึ้นหัวข้อของภารกิจ และบอกได้ว่าค่าไหนที่ภารกิจใช้ตัดสิน</div>
+<div class="lead2"><b>หน้างานของกลุ่ม</b> ให้แอปแสดงหัวข้อที่ภารกิจของกลุ่มใช้ตัดสิน</div>
 
-<div class="shot"><img src="img/steps/s12/s12-p42-topics-line.webp" alt="ส่วนหน้างานของแอปขึ้นข้อความ machine_control/press/state พร้อม JSON ของค่า" style="max-height:150px"><div class="cap">① แถวหัวข้อ machine_control/press/state ที่ใส่ใน SCENE_TOPICS แล้วแอปแสดงในส่วนหน้างาน</div></div>
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 0">
+<li><span><span class="t"><b class="app">BENTO IDE</b> ในโค้ดตัวอย่างของกลุ่ม อ่าน <code>on_&lt;id&gt;()</code> ว่าใช้หัวข้อไหน</span><img src="img/steps/s12/click/quest-01.webp" alt="เลข 1 ฟังก์ชันตัดสินภารกิจในโค้ดตัวอย่าง"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> แถบบนขวา กด <b>แผงช่าง</b></span><img src="img/steps/s12/click/quest-02.webp" alt="เลข 2 ปุ่ม แผงช่าง"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> แผง <b>ข้อความ MQTT</b> หาแถวหัวข้อนั้น</span><img src="img/steps/s12/click/quest-03.webp" alt="เลข 3 แถวหัวข้อในแผง ข้อความ MQTT"></span></li>
+</ol>
+</div>
+
+<div class="dots">
+
+① <code>on_&lt;id&gt;()</code> → ฟังก์ชันตัดสินของภารกิจ หัวข้อที่มันอ่านคือสิ่งที่แอปต้องแสดง
+
+</div>
+
+<div class="credit">ภาพตัวอย่างจากระบบบ้านพักผู้สูงอายุ</div>
 
 ---
 
 ## สนามของฉัน: ให้แอปแสดงค่าที่ภารกิจใช้ตัดสิน และผสมจริง + จำลอง ขั้น A (ต่อ)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> บรรทัด 47 พิมพ์ <code>SCENE_TOPICS: ["machine_control/press/state"],</code> (ใส่คำนำหน้าด้วย)</span><img src="img/steps/s12/click/quest-04.webp" alt="เลข 4 บรรทัด SCENE_TOPICS"></span></li>
+<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> กด <b>Ctrl+S</b> (Mac: ⌘+S)</span><img src="img/steps/s12/click/quest-05.webp" alt="เลข 5 เมนู File คำสั่ง Save"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> พิมพ์ <code>localhost:8000/?mode=scene</code> กด <b>Enter</b></span><img src="img/steps/s12/click/quest-06.webp" alt="เลข 6 แถบที่อยู่พิมพ์ mode=scene"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> ส่วน <b>หน้างาน (ไม่บังคับ)</b> ของแอปขึ้นหัวข้อนั้นพร้อม JSON</div>
+
+<div class="credit">ภาพจาก BENTO Scene, Chrome และโปรแกรมแก้ข้อความบน Linux (โปรแกรมของเราหน้าตาอาจต่าง)</div>
+
+---
+
+## สนามของฉัน: ให้แอปแสดงค่าที่ภารกิจใช้ตัดสิน และผสมจริง + จำลอง ขั้น A (ต่อ 2)
+
+<div class="play sg two">
+<ol class="steps" style="counter-reset:st 6">
+<li><span><span class="t"><b class="app">BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span><img src="img/steps/s12/click/quest-07.webp" alt="เลข 7 แท็บ ภารกิจ"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> ภารกิจของกลุ่ม กด <b>เริ่ม</b> แล้วดูว่าค่าเปลี่ยนตอนไหน</span><img src="img/steps/s12/click/quest-08.webp" alt="เลข 8 ปุ่ม เริ่ม ของภารกิจ"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ผ่านเมื่อ</b> มีภาพแอปที่ขึ้นหัวข้อของภารกิจ และบอกได้ว่าค่าไหนที่ภารกิจใช้ตัดสิน</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
+
+---
+
+## สนามของฉัน: ให้แอปแสดงค่าที่ภารกิจใช้ตัดสิน และผสมจริง + จำลอง ขั้น A (ต่อ 3)
 
 <div class="shot"><img src="img/course/myscene-s12-app.webp" alt="เลข 1 แอปคาบ 12 ส่วนหน้างาน บรรทัด machine_control/press/state พร้อมข้อมูล เลข 2 แถวเดียวกันในแผงข้อความ MQTT ของ Scene" style="max-height:150px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 ① ส่วนหน้างานของแอป ② แถวเดียวกันในแผงข้อความ MQTT</div>
