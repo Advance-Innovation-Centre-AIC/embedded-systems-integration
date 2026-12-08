@@ -181,6 +181,8 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 <p style="font-size:.8em;margin:.1em 0"><b>ทำไม</b> งานรวมใหญ่ปิดช่วงที่ 1 ดูว่าเราต่อของจริงได้ครบสาย และอธิบายทุกบรรทัดที่ส่งได้ ทำให้เล็กพอเสร็จวันนี้: Eva ส่ง <b>ค่าเดียว</b> ขึ้นจอหน้างานจอเดียว แล้วแตะรับทราบกลับได้</p>
 
+<div class="shot fit"><img src="img/steps/s08/s08-p02-eva-field.webp" alt="จอ Eva ค่า 50 ป้าย LIVE ส่งแล้ว 16 ครั้ง" style="max-height:300px"></div>
+
 ---
 
 ## วันนี้ทำอะไร: Eva ส่งค่าถึงจอหน้างาน แล้วสาธิตทั้งห้อง (ต่อ)
@@ -197,6 +199,8 @@ Embedded Systems Integration คาบ 8 จาก 15
 | <img src="img/ex/tiny-tank.webp" alt="จอถังน้ำ วงโค้งระดับน้ำ ปุ่ม และป้ายสถานะ" style="height:36px;filter:none"> | **สนามของฉัน ให้ Scene ตรวจงานของเรา** `first_fill` (`tiny-tank`) และ `auto_fill` (`modbus-tank-pump` ดูใน Emulator เท่านั้น ไม่มีขา Eva) | ผล `auto_fill` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-farm-scene-mid` ไม่ใช่ `modbus-tank-pump` ผล `first_fill` โค้ชเฉลยบนจอ |
 
 </div>
+
+<div class="shot fit"><img src="img/steps/s08/s08-p03-four-jobs.webp" alt="ภาพจอทั้งสี่กิจกรรม" style="max-height:300px"></div>
 
 ---
 
@@ -217,6 +221,9 @@ Embedded Systems Integration คาบ 8 จาก 15
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "จอแย่ vs จอดี: 28 ชิ้นบนจอเดียว กับแท็บละเรื่อง"</div>
 </div>
 
+
+<div class="shot fit"><img src="img/steps/s08/s08-p04-tiny-tank.webp" alt="ตัวอย่างจอหน้างาน tiny-tank จาก Emulator (ภาพแทน)" style="max-height:300px"></div>
+
 <div class="credit">ภาพจาก BENTO Emulator ขั้นที่ใช้ reTerminal ทำบนบอร์ดของเรา ใบงาน sessions/s08-boss-first-iot-app/README.md</div>
 
 ---
@@ -225,13 +232,31 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 <div class="think"><b>ด่าน 0 (ต้นคาบ)</b> เปิด <code>eva_field_node.py</code> ของคาบ 7 กด <b>Program to Device</b> ลง Eva Kit และ <code>reterminal_panel.py</code> ลง reTerminal (ครั้งแรกใส่ BENTO PIN) แล้วโชว์เพื่อน 1 คนว่าทั้งสองจอขึ้นป้าย SIM หรือ LIVE <b>บอร์ดมีปัญหา: Run on Emulator</b> ทีละไฟล์ ป้ายเป็น SIM</div>
 
+<div class="shot fit"><img src="img/steps/s08/s08-p05a-two-screens.webp" alt="จอ Eva (ซ้าย) และจอ reTerminal (ขวา)" style="max-height:300px"></div>
+
+---
+
+## ด่านของคาบ: โค้ชติ๊ก 3 ข้อ (ต่อ)
+
 <ul class="gate">
 <li><span><b>ด่าน 1</b> กระดาษ 8 ช่อง ตารางคะแนน 3 ไอเดีย และประโยคเดียวที่ใช้ของที่ Eva วัดได้จริง (กิจกรรม 1)</span></li>
 <li><span><b>ด่าน 2</b> จอจาก HMI Studio รับค่าได้ (SIM หรือ LIVE) แตะ <b>รับทราบ</b> แล้วบรรทัดล่างเปลี่ยน (กิจกรรม 3 และ 4)</span></li>
 <li><span><b>ด่าน 3</b> สาธิต 3 นาทีต่อหน้าทั้งห้อง ชี้ 3 จุดในโค้ดที่แก้เอง และแก้สด 1 จุดภายใน 2 นาที (งานรวม)</span></li>
 </ul>
 
-<div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช<br><b>ผ่าน</b> ดูจากสิ่งที่โค้ชเห็นบนจอ คำว่า "เข้าใจแล้ว" ไม่นับ ท้ายคาบโค้ชเขียน "ไปต่อ 1 ข้อ" ลงแฟ้มหลักฐานของเรา ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="coach"><b>ติดเกิน 5 นาที</b> (1) อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า (2) ถามเพื่อนข้าง ๆ (3) ยกมือเรียกโค้ช<br><b>ผ่าน</b> ดูจากสิ่งที่โค้ชเห็นบนจอ คำว่า "เข้าใจแล้ว" ไม่นับ ท้ายคาบโค้ชเขียน "ไปต่อ 1 ข้อ" ลงแฟ้มหลักฐานของเรา ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+
+<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p05b-ack-line.webp" alt="ปุ่มรับทราบและบรรทัดล่างของจอ reTerminal" style="max-height:230px"></div><div>
+
+<div class="dots">
+
+① `acknowledge()` → แตะปุ่ม **รับทราบ** บนจอ reTerminal แล้วคำรับทราบวิ่งกลับไปถึง Eva (ด่าน 2 และ 3)
+
+② `draw()` → วาดบรรทัดล่างของจอใหม่หลังแตะรับทราบ (ด่าน 2)
+
+</div>
+
+</div></div>
 
 ---
 
@@ -254,7 +279,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 <div class="think" style="margin:0 0 .2em"><b>สายโซ่ของวันนี้</b> ลูกบิดหรือแผ่นสัมผัส → Eva Kit → broker → จอ reTerminal แล้วคำรับทราบกลับมาที่ Eva (คาบ 9 ต่อเข้า BENTO Scene)</div>
 
 <div class="fig">
-<svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="สาธิตสี่ขั้น ค่าขยับตาม Eva ข้ามเกณฑ์แล้วเตือน ถอด Eva แล้วขึ้นข้อมูลขาด แตะรับทราบแล้ว Eva ได้รับ">
+<svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:190px" role="img" aria-label="สาธิตสี่ขั้น ค่าขยับตาม Eva ข้ามเกณฑ์แล้วเตือน ถอด Eva แล้วขึ้นข้อมูลขาด แตะรับทราบแล้ว Eva ได้รับ">
 <g fill="none" stroke-width="4"><path d="M222 110 H448" stroke="#ffb74d" stroke-dasharray="9 7"/><path d="M652 110 H858" stroke="#ffb74d" stroke-dasharray="9 7"/><path d="M858 160 C 700 230 400 230 222 160" stroke="#ef6c00" stroke-width="2.5" stroke-dasharray="4 5"/></g>
 <rect x="20" y="50" width="200" height="130" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
 <text x="120" y="92" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle">Eva Kit</text>
@@ -289,6 +314,9 @@ Embedded Systems Integration คาบ 8 จาก 15
 </svg>
 </div>
 
+
+<div class="shot fit"><img src="img/steps/s08/s08-p07-field-and-panel.webp" alt="จอ Eva และจอ reTerminal จริง" style="max-height:110px"></div>
+
 <p style="font-size:.84em">โค้ชดูสี่ขั้นตามลำดับ หมุนลูกบิดแล้วค่าขยับ ข้ามเกณฑ์แล้วเตือน ถอด Eva แล้วขึ้นข้อมูลขาด และแตะรับทราบแล้ว Eva ได้รับ</p>
 
 <div class="hasb"><b>ถ้า reTerminal ไม่พร้อม</b> โค้ชสาธิตสี่ขั้นนี้ให้ดู ภาพสำรองอยู่หน้ากิจกรรม 3 และเราดูจอเดียวกันบน Emulator (ป้าย SIM ค่าจำลองเดินเอง)</div>
@@ -313,6 +341,8 @@ Embedded Systems Integration คาบ 8 จาก 15
 </tbody></table>
 <p style="font-size:.8em;margin-top:.5em">รวมราว 12 นาที วิดีโอ Crazy 8s และ State Machines ดูเป็นการบ้าน</p>
 </div>
+
+<!-- nopic-ok: หน้าเปิดส่วน -->
 
 ---
 
@@ -349,6 +379,9 @@ Embedded Systems Integration คาบ 8 จาก 15
 </div>
 </div>
 
+
+<div class="shot fit"><img src="img/steps/s08/s08-p09-live-and-stale.webp" alt="ป้าย LIVE ของ Eva และป้ายขาดของ reTerminal" style="max-height:300px"></div>
+
 <div class="no" style="font-size:.74em">Eva Kit <b>ไม่มีเซนเซอร์อุณหภูมิที่ Python อ่านได้</b> ไอเดียที่ต้องใช้อุณหภูมิ ก๊าซ หรือน้ำ ใช้ลูกบิดแทน แล้วจดเซนเซอร์จริงไว้ใน "ไว้ทีหลัง"</div>
 
 <div class="credit">ป้าย SIM / LIVE / ขาด ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a></div>
@@ -370,6 +403,21 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 </div>
 
+<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p10-snapshot-keys.webp" alt="ค่าจาก snapshot ขึ้นบนจอ Eva (Emulator)" style="max-height:230px"></div><div>
+
+<div class="dots">
+
+① `sensors.snapshot()` → อ่านค่าทุกเซนเซอร์ครั้งเดียว ได้ค่าชุดเดียวกันมาแสดงทุกช่องบนจอ
+
+② `s["pot"]["percent"]` → ลูกบิดเป็นเปอร์เซ็นต์ ขึ้นช่อง pot บนจอ (ภาพ: pot 50 %)
+
+③ `["capsense"]["btn0"]` `["slider"]` → ช่อง CapSense แสดงปุ่มกับแถบเลื่อน
+
+④ `["bmi270"]["ax"]` → ช่อง IMU แสดงค่า ax ay az
+
+</div>
+
+</div></div>
 
 ---
 
@@ -434,13 +482,35 @@ Embedded Systems Integration คาบ 8 จาก 15
 <li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard" target="_blank"><code>aiot-lvgl-sec3-eva-ex08-real-dashboard</code></a> กด <b>Open in Python</b></span></li>
 <li><span>ต่อ Eva Kit ทาง USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator)</span></li>
 <li><span>เปิดแท็บ <b>ADC</b> หมุนลูกบิด ดูแถบกับตัวเลขโวลต์</span></li>
-<li><span>อ่านโค้ดท้ายไฟล์ ในลูปเดียวมีการอ่านลูกบิดและ <code>sensors.bmi270</code> ทุกรอบ นับว่ามี widget กี่ชิ้นที่ถูกอัปเดตต่อรอบ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ในแท็บ ADC แถบและตัวเลขโวลต์ขยับตามลูกบิดโดยไม่กระตุก</div>
-<div class="think"><b>เทคนิค LVGL</b> <code>ui.Tabview</code> แบ่งจอเป็นแท็บ ทุกรอบลูปอ่านเซนเซอร์แล้วอัปเดตค่า ก่อน <code>time.sleep_ms(LOOP_MS)</code> จังหวะลูปคือเพดานการรีเฟรช ยิ่งอัปเดตชิ้นเยอะต่อรอบ จอยิ่งต้องมีงบ</div>
 </div>
 
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> จอไม่ขยับตามบอร์ด กด <b>Program to Device</b> ใหม่ ตัวอย่างรันครบเวลาแล้วจะหยุด</div>
+
+<div class="shot fit"><img src="img/steps/s08/s08-p13a-adc-bar.webp" alt="แถบ ADC และตัวเลขโวลต์หลังหมุนลูกบิด" style="max-height:300px"></div>
+
+---
+
+## LVGL ต่อจอ: งบการรีเฟรชของแดชบอร์ดจริง (ต่อ)
+
+<ol class="steps" start="4" style="font-size:.74em">
+<li><span>อ่านโค้ดท้ายไฟล์ ในลูปเดียวมีการอ่านลูกบิดและ <code>sensors.bmi270</code> ทุกรอบ นับว่ามี widget กี่ชิ้นที่ถูกอัปเดตต่อรอบ</span></li>
+</ol>
+
+<div class="think"><b>เทคนิค LVGL</b> <code>ui.Tabview</code> แบ่งจอเป็นแท็บ ทุกรอบลูปอ่านเซนเซอร์แล้วอัปเดตค่า ก่อน <code>time.sleep_ms(LOOP_MS)</code> จังหวะลูปคือเพดานการรีเฟรช ยิ่งอัปเดตชิ้นเยอะต่อรอบ จอยิ่งต้องมีงบ</div>
+
+<div class="dots">
+
+① `ui.Tabview` → แบ่งจอเป็นแท็บ ADC Accel Gyro (แถบแท็บบนสุดของภาพ)
+
+② อ่านลูกบิดทุกรอบลูป → แถบ ADC และตัวเลขโวลต์เปลี่ยน (ซ้ายก่อนหมุน ขวาหลังหมุน)
+
+③ `time.sleep_ms(LOOP_MS)` → จังหวะลูป ตัวเลขบนจอเขียนใหม่ได้ไม่ถี่กว่าจังหวะนี้
+
+</div>
+
+<div class="shot fit"><img src="img/steps/s08/s08-p13b-tabs-bar-before-after.webp" alt="แท็บ แถบ ADC ก่อนและหลังหมุนลูกบิด" style="max-height:170px"></div>
 
 ---
 
@@ -478,6 +548,9 @@ Embedded Systems Integration คาบ 8 จาก 15
 </ul>
 </div>
 </div>
+
+
+<div class="shot fit"><img src="img/steps/s08/s08-p14-what-eva-measures.webp" alt="ค่าที่ Eva วัดได้จริง IMU CapSense ลูกบิด" style="max-height:300px"></div>
 
 <div class="credit">ใบงาน design-thinking/dt-3-ideate_th.md ขั้น Ideate</div>
 
@@ -525,6 +598,9 @@ Embedded Systems Integration คาบ 8 จาก 15
 </div>
 </div>
 
+
+<div class="shot fit"><img src="img/steps/s08/s08-p16-real-values.webp" alt="ค่าจริงของ Eva บนจอ Emulator" style="max-height:300px"></div>
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> คิดไม่ออกเกิน 4 ช่อง เปลี่ยนคนหน้างาน (เวรกลางคืน เจ้าของ ช่างซ่อม) แล้วถามว่า "เขาอยากรู้อะไรเป็นอย่างแรก" ไอเดียต้องใช้เซนเซอร์ที่ Eva ไม่มี ใช้ลูกบิดแทน แล้วบอกบนจอว่าเป็นค่าแทน</div>
 
 ---
@@ -542,6 +618,8 @@ Embedded Systems Integration คาบ 8 จาก 15
 <div class="budget"><span>broker <b>broker.bentoedge.com</b> : <b>8886</b> TLS (Eva)</span><span>reTerminal พอร์ต <b>1884</b> ไม่เข้ารหัส</span><span>topic <b>bento/&lt;ชื่อผู้ใช้&gt;/…</b></span><span>Eva <b>bento-esi-eva-&lt;โต๊ะ&gt;</b></span><span>reTerminal <b>bento-esi-ret-&lt;โต๊ะ&gt;</b></span><span>ข้อความ <b>&lt; 255 ไบต์</b></span></div>
 
 <div class="tip">บัญชีและรหัสผ่านใช้ตามหน้า "ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com" ของคาบ 5 พิมพ์บนจอ ไม่พิมพ์ลงไฟล์ ทั้ง Eva และ reTerminal ใช้บัญชีเดียวกัน (reTerminal จริงพิมพ์ตัวเลขบนจอไม่ได้ โค้ชใส่ <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ในไฟล์ตามคาบ 7)</div>
+
+<!-- nopic-ok: หน้าเปิดส่วน -->
 
 ---
 
@@ -570,6 +648,9 @@ Embedded Systems Integration คาบ 8 จาก 15
 <li><span>หมุนลูกบิด POTEN บนบอร์ด Eva ดูตัวเลขบนจอ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ป้ายมุมจอ Eva เป็น <b>LIVE</b> ค่าขยับตามลูกบิด และ "ส่งแล้ว n ครั้ง" เดินขึ้นทุก 2 วินาที (ภาพในหน้าก่อนมาจาก Emulator จึงเป็นป้าย SIM)<br><b>ผ่านเมื่อ</b> อธิบายได้ว่า <code>read_field()</code> อ่านอะไร จากเซนเซอร์ไหน</div>
+
+<div class="shot fit"><img src="img/steps/s08/s08-p19-sent-counter.webp" alt="ตัวนับส่งแล้ว n ครั้ง บนจอ Eva (Emulator)" style="max-height:300px"></div>
+
 <div class="hasb" style="font-size:.7em"><b>บอร์ดมีปัญหา:</b> ตั้ง <code>USE_CLASS_BROKER = False</code> เลือก <b>PSoC Edge Eval Kit</b> แล้วกด <b>Run on Emulator</b> หมุนลูกบิด POTEN ที่แผง HW ของ Emulator ป้ายเป็น <b>SIM</b></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้วพัง กลับไปไฟล์คาบ 7 ที่รันได้ แล้วแก้ทีละบรรทัด ถ้าค่าที่คืนเปลี่ยนจำนวน แก้ <code>level, call = v</code> ในลูปหลัก (บรรทัด 276) ให้ตรงด้วย ส่งไม่ออก ดูว่าข้อความเกิน 255 ไบต์ไหม</div>
@@ -611,14 +692,24 @@ def poll_ai(now):
 # {"dev": "eva-07", "n": 5, "label": "cough", "pct": 87}
 ```
 
-<div class="anim-in">
-<p>① <code>snapshot()</code> ครั้งเดียวต่อรอบ</p>
-<p>② ปัดทศนิยม ชื่อคีย์สั้น</p>
-<p>③ ไม่ลบของเดิม เพิ่มทีละค่า แล้วดูว่ายังขึ้นป้ายเดิม</p>
-</div>
 
 </div>
 </div>
+
+
+<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p20-snapshot-level-send.webp" alt="จอ Eva ช่องระดับและบรรทัดส่งแล้ว" style="max-height:230px"></div><div>
+
+<div class="dots">
+
+① `sensors.snapshot()` → อ่านเซนเซอร์ครั้งเดียวต่อรอบ ได้ค่าเวลาเดียวกัน ขึ้นสองช่องบนจอ Eva (ระดับ และ ปุ่มเรียก)
+
+② `int(s["pot"]["percent"])` → ลูกบิด POTEN เป็นเลขเปอร์เซ็นต์ ปัดทศนิยม คือเลขใหญ่ในช่อง ระดับ
+
+③ `json.dumps({... "level": level ...})` → ข้อความที่ส่งออก เพิ่มทีละค่า ไม่ลบของเดิม ทุกครั้งที่ส่ง บรรทัด ส่งแล้ว n ครั้ง เพิ่มขึ้น
+
+</div>
+
+</div></div>
 
 <div class="credit">ตัวอย่าง Edge AI บน Eva โมเดลที่ไม่มากับเฟิร์มแวร์ติดตั้งจาก Local Edge AI Store ความมั่นใจต่ำ จอบอก "ไม่แน่ใจ" (ทบทวนคาบ 4)</div>
 
@@ -648,6 +739,9 @@ def poll_ai(now):
 ## กิจกรรม 3 ต่อจอรับค่า แล้วเปลี่ยนเป็นคำของหน้างาน (ต่อ)
 
 <div class="hasb"><b>ลงบอร์ด reTerminal</b> กด <b>Program to Device</b> ส่งงานของเรา ลง reTerminal จอ LIVE แล้วถอด Eva ป้ายเปลี่ยนเป็น "ขาด" (ห้ามแชร์ไฟล์ที่ใส่บัญชี ลบเมื่อเลิกคลาส) <b>บอร์ดมีปัญหา:</b> <b>Run on Emulator</b> ดูภาพสำรองและจอ Emulator</div>
+
+
+<div class="shot fit"><img src="img/steps/s08/s08-p22-stale-panel.webp" alt="จอ reTerminal ป้ายขาด หลังถอด Eva" style="max-height:300px"></div>
 
 <div class="tip"><b>มูลค่าของจอ</b> คนที่มองจอ reTerminal นี้คือเวรกลางคืนหรือช่างซ่อมในโรงงานและร้าน SME ที่มีคนน้อย ป้าย LIVE / ขาด ทำให้รู้ใน 3 วินาทีว่าค่าบนจอยังเชื่อได้ไหม ลดเวลาไล่หาจุดเสีย และลดการสั่งงานจากตัวเลขที่ค้าง</div>
 
@@ -705,12 +799,24 @@ words, colour = judge(V["level"], fresh)
 </div>
 <div class="c40">
 <div class="anim-in">
-<div class="quest"><b>①</b> เปลี่ยนคำเป็นภาษาของคนหน้างาน เช่น "น้ำบ่อ 2 ต่ำ ไปเปิดปั๊ม"</div>
-<div class="quest"><b>②</b> เขียนเหตุผลของตัวเลขไว้ในคอมเมนต์ โค้ชจะถาม</div>
-<div class="quest"><b>③</b> <code>judge()</code> คือเครื่องสถานะของจอเรา ลำดับ <code>if</code> สำคัญ</div>
+<div class="quest"><b>ก.</b> เปลี่ยนคำเป็นภาษาของคนหน้างาน เช่น "น้ำบ่อ 2 ต่ำ ไปเปิดปั๊ม"</div>
+<div class="quest"><b>ข.</b> เขียนเหตุผลของตัวเลขไว้ในคอมเมนต์ โค้ชจะถาม</div>
+<div class="quest"><b>ค.</b> <code>judge()</code> คือเครื่องสถานะของจอเรา ลำดับ <code>if</code> สำคัญ</div>
 </div>
 </div>
 </div>
+
+<div class="dots">
+
+① `LOW, HIGH = 20, 80` → ระดับอยู่ระหว่างสองค่านี้ จอขึ้น ปกติ (ภาพซ้าย)
+
+② `STALE_MS = 6000` → ค่าเก่ากว่านี้ถือว่าขาด (ภาพขวา: ค่าล่าสุดเมื่อ 10 วินาทีก่อน)
+
+③ `if not fresh:` → ตรวจข้อมูลขาดก่อนอย่างอื่น จอจึงขึ้น ข้อมูลขาด ไปดูที่หน้างาน
+
+</div>
+
+<div class="shot fit"><img src="img/steps/s08/s08-p24-normal-and-stale.webp" alt="จอ reTerminal ขึ้นปกติ (ซ้าย) และข้อมูลขาด (ขวา)" style="max-height:120px"></div>
 
 ---
 
@@ -719,6 +825,8 @@ words, colour = judge(V["level"], fresh)
 # ยืดเส้น 5 นาที
 
 ลุกเดิน ดื่มน้ำ แล้วกลับมาต่อกิจกรรม 4: จอจาก HMI Studio
+
+<!-- nopic-ok: ยืดเส้น -->
 
 ---
 
@@ -748,6 +856,9 @@ words, colour = judge(V["level"], fresh)
 ---
 
 ## กิจกรรม 4 ขั้น 1: เก็บสำเนา เปิด Studio จอว่าง แล้ววางวิดเจ็ต 9 ชื่อ (ต่อ)
+
+
+<div class="shot fit"><img src="img/steps/s08/s08-p27-studio-board-bar.webp" alt="แถบของ Studio แสดงชื่อบอร์ด BENTO RPi (reTerminal)" style="max-height:300px"></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ชื่อบอร์ดที่แถบของ Studio ไม่ใช่ BENTO RPi (reTerminal) กลับไปเลือกบอร์ดที่ <b>Welcome</b> ก่อน ลืมเก็บสำเนา เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> จากลิงก์ แล้ววางเก็บใหม่</div>
 
@@ -797,6 +908,14 @@ words, colour = judge(V["level"], fresh)
 </ol>
 <div class="tip" style="font-size:.66em;margin:.2em 0"><b>ก้อน A</b> สำเนาบรรทัด 16–138: ตั้งแต่ <code>import time, json, ui</code> ถึง <code>BROKER = ""</code><br><b>ก้อน B</b> สำเนาบรรทัด 158–265: ตั้งแต่ <code>V = {"level": 50</code> ถึงจบ <code>draw()</code></div>
 
+<div class="see"><b>ผ่านเมื่อ</b> โค้ดมี <code># &gt;&gt;&gt; HMI Studio: screen start</code> จอรับค่า (SIM หรือ LIVE) แตะ <b>รับทราบ</b> แล้วบรรทัดล่างเปลี่ยน และมีไฟล์ .zip</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 ขั้น 3: วางส่วนของเรา แล้วรันจอจาก Studio (ตารางฟังก์ชัน)
+
 <div style="font-size:.86em">
 
 | ฟังก์ชันว่าง | แทน `pass` ด้วย |
@@ -808,13 +927,25 @@ words, colour = judge(V["level"], fresh)
 
 </div>
 
-<div class="see"><b>ผ่านเมื่อ</b> โค้ดมี <code># &gt;&gt;&gt; HMI Studio: screen start</code> จอรับค่า (SIM หรือ LIVE) แตะ <b>รับทราบ</b> แล้วบรรทัดล่างเปลี่ยน และมีไฟล์ .zip</div>
+
+<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p29b-screen-start-and-run.webp" alt="ตัวแก้ไขโค้ดและจอ Studio ใน Emulator (ตัวอย่างจอถังน้ำ)" style="max-height:230px"></div><div>
+
+<div class="dots">
+
+① `# >>> HMI Studio: screen start` → เส้นแบ่งของ Studio ส่วนของเราวางไว้เหนือบรรทัดนี้ (ภาพ: บรรทัดในตัวแก้ไข)
+
+② `draw()` → วาดป้ายและค่าลงวิดเจ็ตของจอ Studio ที่รันใน Emulator (ภาพเป็นจอถังน้ำตัวอย่าง ไม่ใช่จอของเรา)
+
 </div>
-</div>
+
+</div></div>
 
 ---
 
 ## กิจกรรม 4 ขั้น 3: วางส่วนของเรา แล้วรันจอจาก Studio (ต่อ)
+
+
+<div class="shot fit"><img src="img/steps/s08/s08-p30-code-above-marker.webp" alt="ตัวแก้ไขโค้ดเหนือเครื่องหมาย screen start (ตัวอย่างจอถังน้ำ)" style="max-height:300px"></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอไม่ขยับ ชื่อวิดเจ็ตไม่ตรงกับที่ฟังก์ชันใช้ ส่วนตั้งค่าหายหลังส่งโค้ดจาก Studio อีกครั้ง แปลว่าวางไว้ <b>ใน</b> เครื่องหมาย ให้ย้ายขึ้นไปเหนือ <code>screen start</code> เวลาไม่พอ ใช้ <code>reterminal_panel.py</code> จากกิจกรรม 3 สาธิตได้ แต่เกณฑ์ "จอ" ไม่เต็ม</div>
 
@@ -841,6 +972,8 @@ words, colour = judge(V["level"], fresh)
 </svg>
 </div>
 
+<div class="shot fit"><img src="img/steps/s08/s08-p31-demo-panels.webp" alt="จอ Eva และจอ reTerminal ตอนสาธิต" style="max-height:300px"></div>
+
 ---
 
 ## งานรวม: สาธิต IoT App ตัวแรกของฉัน (ต่อ)
@@ -857,6 +990,8 @@ words, colour = judge(V["level"], fresh)
 </div>
 </div>
 
+<div class="shot fit"><img src="img/steps/s08/s08-p32-field-screen.webp" alt="จอสนามตัวอย่างถังน้ำจาก Emulator (ภาพแทน ไม่ใช่งานของผู้เรียน)" style="max-height:300px"></div>
+
 ---
 
 ## เกณฑ์งานรวมใหญ่ (20 คะแนน)
@@ -869,6 +1004,22 @@ words, colour = judge(V["level"], fresh)
 | **4. อธิบายโค้ดได้** | อธิบายบรรทัดที่ส่งไม่ได้ | ชี้จุดที่แก้ได้ ตอบคำถามสุ่มไม่ได้ | ชี้ 3 จุดพร้อมเหตุผล ตอบคำถามสุ่ม 1 ข้อ |
 | **5. แก้สดได้** | แก้ไม่ได้ | เกิน 2 นาที หรือต้องมีคนช่วย | แก้เองใน 2 นาที บอกผลก่อนส่ง |
 
+<div class="dots">
+
+① `read_field()` → ค่าที่ Eva อ่านขึ้นช่อง ระดับ บนจอ Eva และส่งออกไป (เกณฑ์ 1)
+
+② `judge()` → ตัดสินป้ายและคำเตือนบนจอ reTerminal (เกณฑ์ 1 และ 2)
+
+③ `acknowledge()` → ปุ่ม รับทราบ ส่งคำตอบกลับถึง Eva (เกณฑ์ 1)
+
+</div>
+
+<div class="shot fit"><img src="img/steps/s08/s08-p33-three-points.webp" alt="จอ Eva (ซ้าย) และจอ reTerminal (ขวา)" style="max-height:170px"></div>
+
+---
+
+## เกณฑ์งานรวมใหญ่ (20 คะแนน) (ต่อ)
+
 <div class="cols" style="margin-top:.3em">
 <div>
 <div class="warn">ข้อ 4 กับข้อ 5 รวมกัน 8 คะแนน มากกว่าข้อ 1 ที่ดูแค่ว่าระบบทำงาน ทุกบรรทัดที่ส่งต้องอธิบายได้ ถ้าอธิบายบรรทัดที่ส่งไม่ได้ เกณฑ์ข้อ 4 ได้ 0</div>
@@ -876,8 +1027,8 @@ words, colour = judge(V["level"], fresh)
 </div>
 <div class="c40">
 <div class="duo">
-<figure><img src="img/course/s06-eva-live.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม ป้าย LIVE ส่งแล้ว 16 ครั้ง" style="max-height:110px"><figcaption>Eva Kit ของฉัน</figcaption></figure>
-<figure><img src="img/course/s06-ret-live.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE" style="max-height:110px"><figcaption>จอหน้างานของฉัน</figcaption></figure>
+<figure><img src="img/course/s06-eva-live.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม ป้าย LIVE ส่งแล้ว 16 ครั้ง" style="max-height:260px"><figcaption>Eva Kit ของฉัน</figcaption></figure>
+<figure><img src="img/course/s06-ret-live.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE" style="max-height:260px"><figcaption>จอหน้างานของฉัน</figcaption></figure>
 </div>
 </div>
 </div>
@@ -898,7 +1049,27 @@ words, colour = judge(V["level"], fresh)
 
 ## สนามของฉัน: ทำให้ IoT App ผ่านภารกิจของหน้างาน
 
-<div class="quest" style="font-size:.74em"><b class="lv">หน้างานของกลุ่ม</b> ให้ Scene ตรวจ IoT App ตัวแรกด้วยภารกิจ 1 ข้อ เช่น <code>first_fill</code> (ตัวอย่าง <code>tiny-tank</code>) หรือ <code>auto_fill</code> (ตัวอย่าง <code>modbus-tank-pump</code> ดูใน Emulator เท่านั้น ผล <code>auto_fill</code> ที่ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 เป็นของ <code>hmi-farm-scene-mid</code> (อ่านและรันใน Emulator เท่านั้น))<br><b>ทำ:</b> ทำครบ 4 ขั้นกับ IoT App ของตัวเอง บน BENTO Emulator ที่ต่อ Scene ของกลุ่ม<br><b>ควรเห็น:</b> แท็บภารกิจของ Scene ขึ้นผลตัดสิน (ผ่าน ไม่ผ่าน ยังตัดสินไม่ได้) พร้อมข้อที่ตรวจ ผลของภารกิจที่ยังไม่เคยเห็นในห้อง โค้ชเฉลยบนจอ<br><b>ผ่านเมื่อ:</b> เก็บภาพแท็บภารกิจ อ่านผลตัดสินแล้วบอกเหตุผลได้ 1 บรรทัด และมีโค้ดฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่เป็นของฉัน</div>
+<div class="quest" style="font-size:.74em"><b class="lv">หน้างานของกลุ่ม</b> ให้ Scene ตรวจ IoT App ตัวแรกด้วยภารกิจ 1 ข้อ เช่น <code>first_fill</code> (ตัวอย่าง <code>tiny-tank</code>) หรือ <code>auto_fill</code> (ตัวอย่าง <code>modbus-tank-pump</code> ดูใน Emulator เท่านั้น ผล <code>auto_fill</code> ที่ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 เป็นของ <code>hmi-farm-scene-mid</code> (อ่านและรันใน Emulator เท่านั้น))<br><b>ทำ:</b> ทำครบ 4 ขั้นกับ IoT App ของตัวเอง บน BENTO Emulator ที่ต่อ Scene ของกลุ่ม</div>
+
+<div class="shot fit"><img src="img/steps/s08/s08-p35a-mission-header.webp" alt="แท็บภารกิจของ Scene (ภาพจากภารกิจของ tiny-tank)" style="max-height:300px"></div>
+
+---
+
+## สนามของฉัน: ทำให้ IoT App ผ่านภารกิจของหน้างาน (ผลตัดสิน)
+
+<div class="quest" style="font-size:.74em"><b>ควรเห็น:</b> แท็บภารกิจของ Scene ขึ้นผลตัดสิน (ผ่าน ไม่ผ่าน ยังตัดสินไม่ได้) พร้อมข้อที่ตรวจ ผลของภารกิจที่ยังไม่เคยเห็นในห้อง โค้ชเฉลยบนจอ<br><b>ผ่านเมื่อ:</b> เก็บภาพแท็บภารกิจ อ่านผลตัดสินแล้วบอกเหตุผลได้ 1 บรรทัด และมีโค้ดฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่เป็นของฉัน</div>
+
+<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p35b-mission-verdict.webp" alt="การ์ดภารกิจและแถวผลตัดสินใน Scene (ตัวอย่าง tiny-tank)" style="max-height:230px"></div><div>
+
+<div class="dots">
+
+① `first_fill` → ภารกิจที่ Scene ตรวจ แสดงเป็นการ์ดในแท็บ ภารกิจ (ภาพจากตัวอย่าง tiny-tank)
+
+② `on_<id>()` → ฟังก์ชันของเรา ที่ Scene ตัดสินผล ขึ้นเป็นแถวผล เช่น ไม่ผ่าน พร้อมข้อที่ตรวจ
+
+</div>
+
+</div></div>
 
 ---
 
@@ -976,16 +1147,14 @@ words, colour = judge(V["level"], fresh)
 
 <div class="tip" style="font-size:.7em"><b>คลิปสัปดาห์ที่ 8</b> ดูโจทย์ในหน้าก่อน ส่งก่อนคาบ 9 <b>ทบทวน 7 คาบ</b> ตอบคำถามข้อละหนึ่งประโยคท้ายใบงาน</div>
 
+<!-- nopic-ok: การบ้าน -->
+
 ---
 
 ## สรุปท้ายคาบ (5 นาที)
 
-<div class="cols">
-<div>
 
-```
-s08 | กิจกรรม _ | มั่นใจ _/5 | งานรวม __/20 | ติด: ___ | ต่อไป: ___
-```
+**เขียนท้ายคาบ** s08 | กิจกรรม _ | มั่นใจ _/5 | งานรวม __/20 | ติด: ___ | ต่อไป: ___
 
 **กฎหนึ่งบรรทัดของวันนี้**
 
@@ -999,12 +1168,26 @@ s08 | กิจกรรม _ | มั่นใจ _/5 | งานรวม __/2
 
 <div class="coach" style="font-size:.74em">
 
-**โค้ชสุ่มถาม 1 ข้อ** ① `STALE_MS` ของเราเท่าไร ทำไม ② ถ้าสลับลำดับ `if` ใน `judge()` อะไรพัง ③ คำรับทราบเดินทางผ่าน topic ไหน
+**โค้ชสุ่มถาม 1 ข้อ** (1) `STALE_MS` ของเราเท่าไร ทำไม (2) ถ้าสลับลำดับ `if` ใน `judge()` อะไรพัง (3) คำรับทราบเดินทางผ่าน topic ไหน
 
 </div>
 
+<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p39a-stale-rule.webp" alt="จอ reTerminal ป้ายขาด ค่าล่าสุดเมื่อ 10 วินาทีก่อน" style="max-height:230px"></div><div>
+
+<div class="dots">
+
+① `STALE_MS` → เวลาที่ถือว่าค่าเก่าเกินไป เกินแล้วป้ายเป็น ขาด (ภาพ: ค่าล่าสุดเมื่อ 10 วินาทีก่อน)
+
+② `judge()` → ตัดสินที่เดียว เช็กข้อมูลขาดก่อน จอจึงขึ้น ข้อมูลขาด ไปดูที่หน้างาน
+
 </div>
-<div class="c45">
+
+</div></div>
+
+---
+
+## สรุปท้ายคาบ (5 นาที) (ต่อ)
+
 
 <div class="goal" style="font-size:.76em">
 
@@ -1017,8 +1200,7 @@ s08 | กิจกรรม _ | มั่นใจ _/5 | งานรวม __/2
 
 </div>
 
-</div>
-</div>
+<div class="shot fit"><img src="img/steps/s08/s08-p39b-save-project.webp" alt="ปุ่ม Save Project ในแถบของ Studio" style="max-height:300px"></div>
 
 ---
 
@@ -1027,3 +1209,5 @@ s08 | กิจกรรม _ | มั่นใจ _/5 | งานรวม __/2
 # เจอกันในช่วงที่ 2
 
 <div class="lead">คาบ 9: เปิด BENTO Scene เป็นหน้างานจำลอง แล้วจับคู่ reTerminal กับ Scene จนจอของสายขึ้น LIVE</div>
+
+<!-- nopic-ok: หน้าปิด -->
