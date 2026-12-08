@@ -556,7 +556,7 @@
   4. วาดแผนที่การเดินทางของข้อมูล 1 หน้า: Eva (client id) → topic → broker (ชื่อ:พอร์ต) → topic → reTerminal (client id) และทางกลับของคำรับทราบ
   5. สาธิตให้โค้ชดู 2 นาที (ไม่มี Eva: ใช้แผงฮาร์ดแวร์จำลองของแท็บ Eva)
 
-  <img src="../../slides/img/steps/s07/s07-p32-gap.webp" alt="จอ reTerminal ป้าย LIVE ค่า 72 เปอร์เซ็นต์ รับค่าจาก eva-07 อยู่" width="480">
+  <img src="../../slides/img/steps/s07/s07-p32-gap.webp" alt="จอ reTerminal ป้าย LIVE ค่า 72 เปอร์เซ็นต์ รับค่าจาก eva-00 อยู่" width="480">
 
   *ตัวอย่างจอที่ขึ้น LIVE (กรอบแดง) ค่ามาจาก Scene ทดสอบ ไม่ใช่บอร์ด Eva จริง และยังไม่มีค่าใหม่ของเรา*
 
@@ -655,7 +655,7 @@
 
     **ฝั่ง reTerminal**
 
-    <img src="../../slides/img/steps/s07/s07-st-mb3.webp" alt="เลข 1 ลิงก์ในขั้นบนหน้าสไลด์ เลข 2 ปุ่ม Open in Python เลข 3 IP เครื่องนี้ในแผงต่อบอร์ด เลข 4 บรรทัด 1 SCENE_IP เลข 5 ช่อง Modbus TCP เลข 6 บรรทัด 5 PLC_PORT" width="560">
+    <img src="../../slides/img/steps/s07/s07-st-mb3.webp" alt="เลข 1 ลิงก์ในขั้นบนหน้าสไลด์ เลข 2 ปุ่ม Open in Python เลข 3 IP เครื่องนี้ในแผงต่อบอร์ด (ภาพปิดเลขไว้: ใช้ IP ของ Scene ที่โค้ชแชร์) เลข 4 บรรทัด 1 SCENE_IP เลข 5 ช่อง Modbus TCP เลข 6 บรรทัด 5 PLC_PORT" width="560">
 
     *ภาพจาก BENTO IDE และ BENTO Scene เลข IP และพอร์ตของคุณจะต่างไป ภาพลิงก์ถ่ายจากหน้าสไลด์ ในใบงานกดลิงก์ในขั้นได้เลย*
 

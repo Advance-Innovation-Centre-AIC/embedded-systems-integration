@@ -264,8 +264,8 @@ Embedded Systems Integration คาบ 7 / 15
 <text x="965" y="354" font-size="14" fill="#37474f" text-anchor="middle">ในไฟล์ (SIM) หรือใน Scene</text>
 <text x="985" y="262" font-size="15" font-weight="700" fill="#455a64">Modbus TCP</text>
 <g font-size="14" font-family="monospace" paint-order="stroke" stroke="#fff" stroke-width="5">
-<text x="240" y="92" fill="#e65100">…/eva-07/field</text><text x="690" y="92" fill="#e65100">…/eva-07/field</text>
-<text x="680" y="200" fill="#bf360c">…/eva-07/ack</text><text x="250" y="214" fill="#bf360c">…/eva-07/ack</text>
+<text x="240" y="92" fill="#e65100">…/eva-00/field</text><text x="690" y="92" fill="#e65100">…/eva-00/field</text>
+<text x="680" y="200" fill="#bf360c">…/eva-00/ack</text><text x="250" y="214" fill="#bf360c">…/eva-00/ack</text>
 </g>
 <g><animateMotion dur="4s" repeatCount="indefinite" path="M220 150 C 330 150 360 70 450 70 L650 70 C 740 70 770 150 860 150"/><rect x="-34" y="-13" width="68" height="26" rx="5" fill="#fff" stroke="#ef6c00" stroke-width="2.5"/><text y="5" font-size="12" font-family="monospace" fill="#e65100" text-anchor="middle">level 62</text></g>
 <g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.55;0.56;0.95;0.96;1"/><animateMotion dur="8s" repeatCount="indefinite" path="M860 180 C 760 180 740 110 650 110 L450 110 C 360 110 330 180 220 180" keyPoints="0;0;1;1" keyTimes="0;0.56;0.95;1" calcMode="linear"/><rect x="-28" y="-12" width="56" height="24" rx="5" fill="#ef6c00"/><text y="5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">ack 3</text></g>
@@ -914,7 +914,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-mb3.webp" alt="เลข 1 ลิงก์ในขั้นบนหน้าสไลด์ เลข 2 ปุ่ม Open in Python เลข 3 IP เครื่องนี้ในแผงต่อบอร์ด เลข 4 บรรทัด 1 SCENE_IP เลข 5 ช่อง Modbus TCP เลข 6 บรรทัด 5 PLC_PORT" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-mb3.webp" alt="เลข 1 ลิงก์ในขั้นบนหน้าสไลด์ เลข 2 ปุ่ม Open in Python เลข 3 IP เครื่องนี้ในแผงต่อบอร์ด (ภาพปิดเลขไว้: ใช้ IP ของ Scene ที่โค้ชแชร์) เลข 4 บรรทัด 1 SCENE_IP เลข 5 ช่อง Modbus TCP เลข 6 บรรทัด 5 PLC_PORT" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Scene เลข IP และพอร์ตของคุณจะต่างไป</div>
 </div>
 <div>
@@ -1346,7 +1346,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 <g><animateMotion dur="4s" repeatCount="indefinite" path="M105 74 V100 H315 V74 M315 74 L260 130 L260 194 L315 250 L220 282 L105 282"/><circle r="8" fill="#ef6c00"/></g>
 </svg>
 </div>
-<div class="shot"><img src="img/steps/s07/s07-p32-gap.webp" alt="ค่าจำลองจาก Scene ทดสอบ ไม่ใช่ค่าใหม่จากผู้เรียน: จอ reTerminal บน Emulator ป้าย LIVE ค่า 72 % และบรรทัด รับค่าจาก eva-07 อยู่" style="max-height:210px"></div>
+<div class="shot"><img src="img/steps/s07/s07-p32-gap.webp" alt="ค่าจำลองจาก Scene ทดสอบ ไม่ใช่ค่าใหม่จากผู้เรียน: จอ reTerminal บน Emulator ป้าย LIVE ค่า 72 % และบรรทัด รับค่าจาก eva-00 อยู่" style="max-height:210px"></div>
 <div class="credit">ตัวอย่างจอ reTerminal ที่ขึ้น LIVE ค่ามาจาก Scene ทดสอบ ไม่ใช่บอร์ด Eva จริง และไม่ใช่ค่าใหม่จากผู้เรียน</div>
 <div class="tip">ฝั่ง Eva แก้ให้ครบ 4 จุด: <code>return</code> บรรทัด 76, บรรทัด 276 <code>level, call = v</code>, บรรทัด 281 <code>send(level, call)</code> และ <code>send()</code> บรรทัด 247–249</div>
 </div>
