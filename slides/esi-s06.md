@@ -1204,8 +1204,8 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s06/s06-st-a43b.webp" alt="ปุ่ม HMI บนแถบเครื่องมือของ IDE เลข 1 ; ปุ่ม บันทึก บนแถบของ Studio เลข 2 ; แถบแจ้ง บันทึกแล้ว พร้อมชื่อไฟล์ zip" style="max-height:420px"></div>
-<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
+<div class="shot"><img src="img/steps/s06/s06-st-a43b.webp" alt="ปุ่ม HMI บนแถบเครื่องมือของ IDE เลข 1 ; ปุ่ม บันทึก บนแถบของ Studio เลข 2 ; หน้าต่างบันทึกของ macOS ช่อง Save As เลข 3 ปุ่ม Save เลข 4" style="max-height:500px"></div>
+<div class="credit">หน้าต่างบันทึกในภาพเป็นของ macOS บน Windows หน้าตาต่างกัน</div>
 </div>
 <div>
 <ol class="steps">
