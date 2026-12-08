@@ -326,6 +326,24 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> กิจกรรม 1 ใช้โหมด 1 อย่างเดียว ไม่ต้องกด <b>จับคู่ BENTO IDE</b> ในแผง <b>แชร์และจับคู่</b> ขั้นจับคู่อยู่ในกิจกรรม 2 (3/4)</div>
 
 ---
+
+## กิจกรรม 1 ทางจับคู่ (Scene 0.7.4): จับคู่ Emulator แล้วดูชิ้น Eva Kit ขยับ
+
+<!-- pair-path: ใช้แทนกิจกรรม 1 (3/5) เมื่อ Scene 0.7.4 LIVE และ bento-scene ยืนยันแล้ว; needs-proof: ต้องวาง 5 บรรทัดหรือไม่ หลังจับคู่ -->
+
+<div class="play" style="display:block">
+<ol class="steps" style="font-size:.82em">
+<li><span>ใน <b>Scene</b> เปิดหน้าต่าง <b>แชร์และจับคู่</b> กด <b>จับคู่ BENTO IDE</b> แล้วคัดลอกข้อความ QR ที่ขึ้น (เหมือนกุญแจเข้าห้อง ห้ามโพสต์หรือถ่ายภาพส่งต่อ)</span></li>
+<li><span>ใน <b>BENTO IDE</b> กดปุ่ม <b>BENTO Scene</b> บนแถบเครื่องมือ วางในช่อง <b>QR text</b> แล้วกด <b>Pair</b></span></li>
+<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=esi-eva-board-to-scene" target="_blank"><code>esi-eva-board-to-scene</code></a> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>)</span></li>
+<li><span>หมุนลูกบิดบน Eva Kit ดูชิ้น <b>Eva Kit</b> ใน Scene ขยับตาม แล้วเปิดแผง <b>ข้อความ MQTT</b> หาแถว <code>esi/dev/&lt;ชื่อที่จับคู่&gt;/…</code></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ชิ้นขยับตามลูกบิด และแถว <code>esi/dev/&lt;ชื่อ&gt;/…</code> ขึ้น Source <b>บอร์ด</b> ป้ายข้างชิ้นยังเขียนว่าจำลอง ให้ดูค่าบนชิ้นกับแถว <code>esi/dev/…</code> ไม่ใช่ป้ายข้างชิ้น</div>
+</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> TERMINAL ขึ้น <code>refused</code> แปลว่า IDE ยังไม่ได้จับคู่ ให้จับคู่ใหม่ที่ขั้น 1–2 ถ้าสลับระบบใน Scene ก็ต้องจับคู่ใหม่</div>
+
+---
 <!-- emu-ok: b โหมด 1 ของ Scene สอนบน Emulator ที่อยู่เครื่องเดียวกับ Scene -->
 <!-- coach: เส้นทางบอร์ดจริงเข้า Scene มากับ Scene 0.7.4 -->
 
