@@ -2552,7 +2552,7 @@ B `band_of(pm)` → ป้าย ระดับ 4 (ภาพ B)
 ## สนามของฉัน: เลือกเซนเซอร์ของ Eva Kit ที่แทนอุปกรณ์หน้างาน (ต่อ)
 
 <div class="duo"><figure><img src="img/dots/s03/p45-outline-dots.webp" alt="แผง OUTLINE และฟังก์ชัน on_curtain_stop" style="max-height:235px"></figure><figure><img src="img/dots/s03/hw-mine.webp" alt="Virtual Hardware Console: A POTEN B CAPSENSE C TILT" style="max-height:235px"></figure></div>
-<div class="credit">ภาพจาก BENTO IDE และ Emulator ตัวอย่าง hmi-machine-control-scene-mid ซ้าย A คลิกชื่อฟังก์ชันใน OUTLINE B ฟังก์ชันที่ตอบภารกิจ ขวา แผง HW ของ Emulator (ไม่ใช่ Scene) A POTEN B CAPSENSE C TILT</div>
+<div class="credit">ภาพจาก BENTO IDE และ Emulator ตัวอย่าง hmi-machine-control-scene-mid ซ้าย A ชื่อฟังก์ชันที่ถูกเลือกใน OUTLINE B ฟังก์ชันที่ตอบภารกิจ ขวา แผง HW ของ Emulator (ไม่ใช่ Scene) A POTEN B CAPSENSE C TILT</div>
 
 <div class="tip" style="font-size:.66em"><b>ต่อในสนามของฉัน 3 บรรทัด</b> ① สัมภาษณ์คนหน้างาน (ใบงาน <code>design-thinking/dt-1-empathize_th.md</code>) เพิ่มคำถาม "รู้ได้อย่างไรว่าเครื่อง ห้อง หรือคนผิดปกติ ใช้ตา หู หรือมือ" จดคำพูดจริง ไม่จดชื่อ ② ผสมจริง + จำลอง: จด 1 บรรทัดว่าค่าจาก Eva แทนเซนเซอร์ตัวไหนใน Scene (หน่วย ช่วงค่า) ขั้นเต็มอยู่คาบ 5 ③ กราฟ flow rate: flow = ระดับที่เปลี่ยน ÷ เวลา ลองคิดจากระดับถังของ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> แล้ววาดด้วย <code>ui.Chart</code></div>
 

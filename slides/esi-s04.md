@@ -1094,7 +1094,7 @@ C `show(score_lbl, "sc", "คะแนนไอ %d%%" % p)` (บรรทัด 
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s04/act2-3.webp" alt="เลข 9 คลื่นตอนเงียบและตอนดัง เลข 10 ปุ่ม Pause บนจอ เลข 11 บรรทัดจำนวนจุดกราฟ เลข 12 บรรทัดใส่จุดใหม่" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s04/act2-3.webp" alt="เลข 9 คลื่นและแถบ Level บนจอ (BENTO Emulator) เลข 10 ปุ่ม Pause บนจอ เลข 11 บรรทัดจำนวนจุดกราฟ เลข 12 บรรทัดใส่จุดใหม่" style="max-height:360px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 8">
@@ -1129,7 +1129,7 @@ C `show(score_lbl, "sc", "คะแนนไอ %d%%" % p)` (บรรทัด 
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s04/act2-5.webp" alt="เลข 16 ปุ่ม OK ใต้ Upload Successful เลข 17 คลื่นหลังแก้รอบวาด" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s04/act2-5.webp" alt="เลข 16 ปุ่ม OK ใต้ Upload Successful เลข 17 กราฟคลื่นบนจอ ใช้เป็นจุดดูเทียบความลื่น (BENTO Emulator)" style="max-height:260px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 15">
@@ -1588,7 +1588,7 @@ B `lbl_count.text("ใช่ %d - ไม่แน่ใจ %d - ไม่ใช�
 </g>
 </svg>
 </div>
-<div class="shot"><img src="img/dots/s04/gate-out.webp" alt="จอ s04_confidence_gate.py A ที่แถว ออกจากบอร์ด B ที่ตัวนับ กรอบที่ไม่มีตัวอักษรคือบรรทัด K และ N" style="max-height:100px"></div>
+<div class="shot"><img src="img/dots/s04/gate-out.webp" alt="จอ s04_confidence_gate.py A ที่แถว ออกจากบอร์ด B ที่ตัวนับ C บรรทัด K และ N" style="max-height:100px"></div>
 <div class="credit">ภาพจาก BENTO Emulator ก่อนเติมงานรวม</div>
 </div>
 </div>
