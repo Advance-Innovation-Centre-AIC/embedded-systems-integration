@@ -1366,12 +1366,13 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-26.webp" alt="เลข 26 ปุ่ม Connect ในหน้าต่าง" style="max-height:330px"></div>
+<div class="shot"><img src="img/steps/s10/rb-26.webp" alt="เลข 26 ปุ่ม Connect ในหน้าต่าง" style="max-height:260px"></div>
 <ol class="steps" style="counter-reset:st 25"><li><span>ใน <b>BENTO IDE</b> หน้าต่างเดียวกัน กด <b>Connect</b></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-27.webp" alt="เลข 27 ช่องพิมพ์คำสั่ง import mqtt" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 26"><li><span>ใน <b>BENTO IDE</b> ช่องใต้ TERMINAL พิมพ์ <code>import mqtt</code> แล้ว Enter</span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-27.webp" alt="เลข 27 ช่องพิมพ์คำสั่ง import mqtt" style="max-height:260px"></div>
+<ol class="steps" style="counter-reset:st 26"><li><span>ใน <b>BENTO IDE</b> ช่องใต้ TERMINAL พิมพ์บรรทัดในกล่องโค้ด แล้ว Enter</span></li></ol>
+<pre style="font-size:1.05em;line-height:1.45;margin:.25em 0;padding:.45em .9em"><code>import mqtt</code></pre>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> TERMINAL ขึ้น <code>Connected to PSoC Edge E84</code> (ยังไม่ขึ้น อย่าเพิ่งทำข้อ 28)</div></div>
@@ -1381,20 +1382,19 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ง: บอร์ดใส่รหัส (ต่อ 2)
 
+<pre style="font-size:1.05em;line-height:1.45;margin:.25em 0;padding:.45em .9em"><code>mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")</code></pre>
+<div class="tip" style="font-size:.66em"><b>รหัสจากข้อ 17</b> = ตัวอักษรใหญ่ในกล่อง จับคู่บอร์ด ของ Scene (ไม่มีปุ่มคัดลอก พิมพ์เอง ไม่ต้องสแกน QR) · <b>IP เครื่อง Scene</b> = แผง <b>ต่อบอร์ด</b> ช่อง <b>IP เครื่องนี้</b></div>
+
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-28.webp" alt="เลข 28 ช่องพิมพ์คำสั่ง mqtt.pair ปิดรหัสและ IP" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 27"><li><span>ใน <b>BENTO IDE</b> ช่องเดิม พิมพ์ <code>mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")</code> กด Enter</span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-28.webp" alt="เลข 28 ช่องพิมพ์คำสั่ง mqtt.pair ปิดรหัสและ IP" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 27"><li><span>ใน <b>BENTO IDE</b> ช่องเดิม พิมพ์บรรทัดในกล่องโค้ด แล้ว Enter</span></li></ol>
 </div>
 <div>
-<div class="tip">Scene ไม่มีปุ่มคัดลอกรหัส อ่านรหัสจากหน้าต่างของ Scene แล้วพิมพ์เอง ไม่ต้องสแกน QR<br>รหัสดูจากกล่องรหัสของข้อ 17 ส่วน IP ดูที่แผง <b>ต่อบอร์ด</b> ช่อง <b>IP เครื่องนี้</b></div>
-
 <div class="shot"><img src="img/steps/s10/rb-pair-result.webp" alt="TERMINAL ขึ้น PAIR paired as bento-eva-board ปิด IP และรหัส" style="max-height:150px"></div>
-
-<div class="see">หลังข้อ 29 TERMINAL ขึ้น <code>[PAIR] paired as 'bento-eva-board'</code></div>
+<div class="see" style="font-size:.66em"><b>ควรเห็น</b> Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม ภายใน 2 นาที หลังข้อ 29 TERMINAL ขึ้น <code>[PAIR] paired as 'bento-eva-board'</code></div>
 </div>
 </div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม</div></div>
 <div class="ifnot" style="font-size:.64em"><b>ถ้าเห็นแบบนี้:</b> ถ้า TERMINAL ขึ้น <code>[REPL→Emulator] ไม่ได้เชื่อมต่อบอร์ด</code> หรือ <code>no attribute 'pair'</code> = ยังไม่ได้ต่อบอร์ด ทำข้อ 24–26 (Connect → KitProg3) จนเห็น <code>Connected to PSoC Edge E84</code> แล้วทำข้อ 27–28 ใหม่ เกิน 10 นาทีแล้ว ให้สร้างรหัสใหม่ใน Scene ก่อน</div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
@@ -1722,7 +1722,8 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO Scene</b> กดที่ชิ้นบอร์ด (ทำข้อ 17–36 ของบล็อกต่อบอร์ดจริงให้เสร็จก่อน)</span></li></ol>
 </div>
 </div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> การ์ดแสดง <b>Connected devices</b> = ค่าลูกบิด หมุนลูกบิดแล้วเลขเปลี่ยน<br><img src="img/steps9/s02/own-card.webp" alt="การ์ดของชิ้นแสดง Connected devices 73" style="max-height:80px"></div></div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> การ์ดแสดง <b>Connected devices</b> = ค่าลูกบิด หมุนลูกบิดแล้วเลขเปลี่ยน</div></div>
+<div style="text-align:center;margin-top:16px"><img src="img/steps9/s02/own-card.webp" alt="การ์ดของชิ้นแสดง Connected devices 73" style="height:96px;width:auto"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
 
 ---
