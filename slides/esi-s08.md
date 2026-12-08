@@ -647,13 +647,14 @@ Embedded Systems Integration คาบ 8 จาก 15
 <li><span><b>ลงบอร์ด Eva</b> (เฟิร์มแวร์ 1.13.4 ขึ้นไป จึงต่อ TLS พอร์ต 8886 ได้) ต่อ BENTO IDE (<b>Connect</b> เลือก <b>KitProg3</b> ตามคาบ 7) ตั้ง <code>USE_CLASS_BROKER = True</code> กด <b>Program to Device</b> จอ Eva ขึ้นฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> พิมพ์ชื่อผู้ใช้จาก /me กับรหัสผ่านบนบัตร แล้วแตะ <b>เชื่อมต่อ</b></span></li>
 <li><span>หมุนลูกบิด POTEN บนบอร์ด Eva ดูตัวเลขบนจอ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้ายมุมจอ Eva เป็น <b>LIVE</b> ค่าขยับตามลูกบิด และ "ส่งแล้ว n ครั้ง" เดินขึ้นทุก 2 วินาที (ภาพในหน้าก่อนมาจาก Emulator จึงเป็นป้าย SIM)<br><b>ผ่านเมื่อ</b> อธิบายได้ว่า <code>read_field()</code> อ่านอะไร จากเซนเซอร์ไหน</div>
+<div class="see"><b>ควรเห็น</b> ป้ายมุมจอ Eva เป็น <b>LIVE</b> ค่าขยับตามลูกบิด และ "ส่งแล้ว n ครั้ง" เดินขึ้นทุก 2 วินาที<br><b>ผ่านเมื่อ</b> อธิบายได้ว่า <code>read_field()</code> อ่านอะไร จากเซนเซอร์ไหน</div>
 
-<div class="shot fit"><img src="img/steps/s08/s08-p19-sent-counter.webp" alt="ตัวนับส่งแล้ว n ครั้ง บนจอ Eva (Emulator)" style="max-height:300px"></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p21-pot-to-scene.webp" alt="ซ้าย จอ Eva ใน Emulator เลข 1 ข้างค่า Pot 50 เปอร์เซ็นต์ ขวา BENTO Scene เลข 2 ข้างป้าย Knob 50 ของชิ้น Eva ค่าเดียวกันในขณะเดียวกัน" style="max-height:230px"></div>
+<div class="credit">① Pot 50 % ② Knob 50 ค่าเดียวกัน Emulator + Scene 0.7.3 โหมด 1</div>
 
 <div class="hasb" style="font-size:.7em"><b>บอร์ดมีปัญหา:</b> ตั้ง <code>USE_CLASS_BROKER = False</code> เลือก <b>PSoC Edge Eval Kit</b> แล้วกด <b>Run on Emulator</b> หมุนลูกบิด POTEN ที่แผง HW ของ Emulator ป้ายเป็น <b>SIM</b></div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้วพัง กลับไปไฟล์คาบ 7 ที่รันได้ แล้วแก้ทีละบรรทัด ถ้าค่าที่คืนเปลี่ยนจำนวน แก้ <code>level, call = v</code> ในลูปหลัก (บรรทัด 276) ให้ตรงด้วย ส่งไม่ออก ดูว่าข้อความเกิน 255 ไบต์ไหม</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> กลับไปไฟล์คาบ 7 ที่รันได้ แก้ทีละบรรทัด ถ้าค่าที่คืนเปลี่ยนจำนวน แก้ <code>level, call = v</code> ในลูปหลัก (บรรทัด 276) ให้ตรงด้วย ส่งไม่ออก ดูว่าข้อความเกิน 255 ไบต์ไหม</div>
 
 ---
 
