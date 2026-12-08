@@ -396,13 +396,13 @@ B `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ท
 <div class="trio anim-in" style="grid-template-columns:repeat(6,1fr);gap:8px">
 <figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ hmi-logistics-scene-basic ขึ้น ทุกห้องปกติ" style="max-height:100px"><figcaption style="font-size:.66em"><b>1 ปกติ</b> จอขึ้น "ทุกห้องปกติ"</figcaption></figure>
 <figure><img src="img/steps/s15/s15-cold-pass.webp" alt="การ์ดภารกิจของ Scene ขึ้น ผ่าน ภารกิจ man_trap" style="max-height:100px"><figcaption style="font-size:.66em"><b>2 เกิดเหตุ</b> Scene ก่อเหตุ บอร์ดเตือนทัน</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอ aiot-s12-02-confirm-n ท้ายรอบ ป้ายเชื่อทันทีเตือน 6 ครั้ง ป้ายยืนยัน 3 รอบเตือน 1 ครั้ง" style="max-height:100px"><figcaption style="font-size:.66em"><b>3 ยืนยันกันเตือนผิด</b> ท้ายรอบ: เชื่อทันทีเตือน 6 ยืนยัน 3 รอบเตือน 1</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอ aiot-s12-02-confirm-n ท้ายรอบ ป้ายเชื่อทันทีเตือน 6 ครั้ง ป้ายยืนยัน 3 รอบเตือน 1 ครั้ง" style="max-height:100px"><figcaption style="font-size:.66em"><b>3 ยืนยันกันเตือนผิด</b> (เล่าจากภาพ) ท้ายรอบ: เชื่อทันทีเตือน 6 ยืนยัน 3 รอบเตือน 1</figcaption></figure>
 <figure><img src="img/steps/s15/s15-phone-live.webp" alt="แอปมือถือกับจอ HMI วางคู่กัน ทั้งสองขึ้น −23.2 °C ตรงกัน ป้าย SIM บนจอ HMI" style="max-height:100px"><figcaption style="font-size:.66em"><b>4 มือถือ</b> ค่าเดียวกับจอบอร์ด (ตัวจำลอง SIM) *</figcaption></figure>
 <figure><img src="img/course/app-acked.webp" alt="แอปในโหมดสาธิต ปุ่มรับทราบเตือนและข้อความบอร์ดรับแล้ว" style="max-height:100px"><figcaption style="font-size:.66em"><b>5 สั่งกลับ</b> บอร์ดตอบรับ *</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอ aiot-s12-05 ป้าย net: online" style="max-height:100px"><figcaption style="font-size:.66em"><b>ระดับ 2</b> ของพังแล้วจอบอก</figcaption></figure>
 </div>
 
-<div class="no" style="font-size:.66em">* ขั้น 4 ภาพจากตัวจำลองบนเครื่องโค้ช (จอ HMI ยังมีป้าย SIM ไม่ใช่ค่าจาก Eva Kit จริง) ขั้น 5 ภาพจากโหมดสาธิตของแอป (ข้อมูลจำลอง) — ของจริงจะขึ้นค่าเดียวกับจอบอร์ด ขั้น 4–5 ต้องให้กรรมการเห็นจอมือถือสดของเราเอง มือถือทางสะพานอ่านอย่างเดียว คำสั่งส่งจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจอ reTerminal ใช้คลิปสำรองแทนได้บางช่วง แต่ต้องบอกว่าช่วงไหน</div>
+<div class="no" style="font-size:.66em">* ขั้น 4 ภาพจากตัวจำลองบนเครื่องโค้ช (จอ HMI ยังมีป้าย SIM ไม่ใช่ค่าจาก Eva Kit จริง) ขั้น 5 ภาพจากโหมดสาธิตของแอป (ข้อมูลจำลอง) — ของจริงจะขึ้นค่าเดียวกับจอบอร์ด ขั้น 4–5 ต้องให้กรรมการเห็นจอมือถือสดของเราเอง ใช้แอปโหมด class กับ <code>s11_eva_field_node.py</code> ตามกิจกรรม 3 (มือถือทางสะพานอ่านอย่างเดียว) ใช้คลิปสำรองแทนได้บางช่วง แต่ต้องบอกว่าช่วงไหน</div>
 
 <div class="credit">กรรมการ: โค้ช + แขกจากหน้างาน (ถ้ามี) คะแนนใช้ค่าเฉลี่ย ภาพจาก BENTO Emulator, BENTO Scene 0.7.4 และแม่แบบ Mobile App</div>
 
@@ -516,64 +516,196 @@ B `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ท
 
 ---
 
+## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ ทำไมไม่เตือนมั่ว)
+
+<p style="font-size:.8em;margin:.2em 0">เล่าจากภาพ ไม่ต้องรันสด</p>
+
+<div class="shot"><img src="img/steps/s15/s15-story-confirm.webp" alt="จอ aiot-s12-02-confirm-n จุด A ค่ากระโดด จุด B เชื่อทันทีเปลี่ยน 6 ครั้ง จุด C ยืนยัน 3 รอบเปลี่ยน 1 ครั้ง" style="max-height:330px"></div>
+
+<p style="font-size:.76em;margin:.3em 0"><b>A</b> ค่ากระโดดแวบเดียว <b>B</b> เชื่อทันที เปลี่ยน 6 ครั้ง <b>C</b> ยืนยัน 3 รอบ เปลี่ยน 1 ครั้ง</p>
+
+<div class="dots">
+
+`if streak >= CONFIRM_N and pending != state:` → นับให้ครบก่อนจึงเปลี่ยนสถานะ (ฝั่ง C)
+
+</div>
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง <code>aiot-s12-02-confirm-n</code> (ไม่มี MQTT ใช้เล่าเรื่องเท่านั้น)</div>
+
+---
+
 <style scoped>
-.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
-.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:170px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
 </style>
 
-## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ กันเตือนผิด)
+## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ โหลดโค้ดภาคสนาม)
 
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 4">
-<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span><img src="img/steps/s15/s15-a3-5-examples.webp" alt="ปุ่ม Examples เลข 5"></li>
-<li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ <code>aiot-s12-02-confirm-n</code></span><img src="img/steps/s15/s15-a3-6-search.webp" alt="ช่องค้นหา เลข 6 และการ์ดตัวอย่าง เลข 7"></li>
-<li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>Capstone · คาบ 12 · 02. ยืนยัน N รอบก่อนเปลี่ยนสถานะ</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span><img src="img/steps/s15/s15-a3-8-open.webp" alt="ปุ่ม Open in Python เลข 8"></li>
+<li><span>ใน <b>Chrome</b> หน้าไฟล์ <code>s11_eva_field_node.py</code> กดไอคอนคัดลอกข้าง <b>Raw</b></span><img src="img/steps/s15/s15-a3-05-copy.webp" alt="เลข 5 ไอคอนคัดลอกข้างปุ่ม Raw"></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกในกล่องโค้ด</span><img src="img/steps/s15/s15-a3-06-click.webp" alt="เลข 6 กล่องโค้ดที่ยังเป็นไฟล์ MVP"></li>
 </ol>
 </div>
 
-<div class="play"><div class="see"><b>ควรเห็น</b> โค้ดของตัวอย่างขึ้นในตัวแก้โค้ด</div>
+<div class="hasb"><b>ก่อนจับเวลา:</b> แอปมือถือโหมด <b>class</b> ขึ้น <b>ต่อแล้ว</b> (คาบ 12 หน้า "งานรวม" ทาง B ขั้น 1–6 และ 28–30) · เซฟ MVP ด้วย <b>Save Project</b> · เปิดหน้าไฟล์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py"><code>s11_eva_field_node.py</code></a> ค้างใน Chrome · Eva Kit เฟิร์มแวร์ 1.13.4 ขึ้นไป มี Wi-Fi ออกเน็ตได้</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:190px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ วางโค้ด)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 6">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Ctrl+A</b> (Mac <b>⌘A</b>)</span><img src="img/steps/s15/s15-a3-07-selectall.webp" alt="เลข 7 โค้ดถูกเลือกทั้งไฟล์"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Ctrl+V</b> (Mac <b>⌘V</b>) วางโค้ดจากขั้น 5 ทับทั้งไฟล์</span><img src="img/steps/s15/s15-a3-08-paste.webp" alt="เลข 8 บรรทัด 9 ขึ้นชื่อ s11_eva_field_node.py"></li>
+</ol>
+</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> บรรทัด 9 มีชื่อ <code>s11_eva_field_node.py</code> (โค้ดนี้ส่งค่า เตือน และรับ ack)</div>
 <div class="credit">ภาพจาก BENTO IDE</div></div>
 
 ---
 
 <style scoped>
-.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
-.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:140px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
 </style>
 
-## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ กันเตือนผิด ผล)
+## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ ใช้โบรกเกอร์ห้องเรียน)
 
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 8">
-<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b></span><img src="img/steps/s15/s15-a3-9-program.webp" alt="ปุ่ม Program to Device เลข 9"></li>
-<li><span>ที่จอ <b>Eva Kit</b> รอจนจบรอบ แล้วอ่านตัวเลข <b>เปลี่ยนแล้ว</b> สองช่อง</span><img src="img/steps/s15/s15-a3-10-count.webp" alt="ตัวเลขเปลี่ยนแล้ว เชื่อทันที 6 ยืนยัน 3 รอบ 1 เลข 10"></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 54 ดับเบิลคลิกคำ <code>False</code></span><img src="img/steps/s15/s15-a3-09-false.webp" alt="เลข 9 คำ False ท้ายบรรทัด USE_CLASS_BROKER"></li>
+<li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>True</code></span><img src="img/steps/s15/s15-a3-10-true.webp" alt="เลข 10 บรรทัด 54 เป็น USE_CLASS_BROKER = True"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b></span><img src="img/steps/s15/s15-a3-11-program.webp" alt="เลข 11 ปุ่ม Program to Device"></li>
 </ol>
 </div>
 
-<div class="dots">
+<div class="tip" style="font-size:.72em">บอร์ดมีปัญหา: ขั้น 11 กด <b>Run on Emulator</b> แทน แล้วข้ามขั้น 12–13</div>
 
-① `if streak >= CONFIRM_N and pending != state:` → เลข **เปลี่ยนแล้ว** ฝั่ง "ยืนยัน 3 รอบ" ขยับเมื่อผ่านบรรทัดนี้เท่านั้น
-
-</div>
-<div class="play"><div class="see"><b>ควรเห็น</b> "เชื่อทันที" เปลี่ยนบ่อยกว่า "ยืนยัน 3 รอบ" (ในภาพ 6 ต่อ 1) แล้วชี้บรรทัดที่ยืนยันในโค้ด</div>
-<div class="credit">ภาพจาก BENTO Emulator</div></div>
+<div class="credit">ภาพจาก BENTO IDE</div>
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:210px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ ลงบอร์ด)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 11">
+<li><span>ใน <b>BENTO IDE</b> กล่องถามแทนโปรแกรมบนบอร์ด กด <b>Replace</b></span><img src="img/steps/s15/s15-a3-12-replace.webp" alt="เลข 12 ปุ่ม Replace"></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s15/s15-a3-13-ok.webp" alt="เลข 13 ปุ่ม OK"></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE ชื่อโปรแกรมในภาพมาจากรอบอื่น</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:210px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ บัญชีบนจอบอร์ด)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 13">
+<li><span>ที่จอ <b>Eva Kit</b> แตะช่อง <b>ชื่อผู้ใช้</b></span><img src="img/steps/s15/s15-a3-14-user.webp" alt="เลข 14 ช่องชื่อผู้ใช้"></li>
+<li><span>ที่จอ <b>Eva Kit</b> พิมพ์ชื่อผู้ใช้ของเรา (<code>-</code> อยู่หลังปุ่ม <b>?123</b>)</span><img src="img/steps/s15/s15-a3-15-typeuser.webp" alt="เลข 15 แป้นพิมพ์บนจอ ชื่อผู้ใช้ปิดทึบ"></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO Emulator ชื่อผู้ใช้และรหัสผ่านปิดทึบ</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:210px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ บัญชีบนจอบอร์ด 2)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 15">
+<li><span>ที่จอ <b>Eva Kit</b> แตะช่อง <b>รหัสผ่าน</b></span><img src="img/steps/s15/s15-a3-16-pwbox.webp" alt="เลข 16 ช่องรหัสผ่าน"></li>
+<li><span>ที่จอ <b>Eva Kit</b> พิมพ์รหัสผ่านจากบัตร</span><img src="img/steps/s15/s15-a3-17-typepw.webp" alt="เลข 17 แป้นพิมพ์บนจอ รหัสผ่านปิดทึบ"></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO Emulator ชื่อผู้ใช้และรหัสผ่านปิดทึบ Emulator โชว์รหัสเป็นตัวอักษร พักภาพโปรเจกเตอร์ก่อนพิมพ์</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:210px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ ต่อและทำให้เตือน)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 17">
+<li><span>ที่จอ <b>Eva Kit</b> กด <b>เชื่อมต่อ</b></span><img src="img/steps/s15/s15-a3-18-connect.webp" alt="เลข 18 ปุ่ม เชื่อมต่อ"></li>
+<li><span>ที่บอร์ด <b>Eva Kit</b> หมุนลูกบิด <b>POTEN</b> จนจอขึ้น <b>อันตราย</b></span><img src="img/steps/s15/s15-a3-19-poten.webp" alt="เลข 19 ลูกบิด POTEN บนแผง Virtual Hardware Console ของ Emulator"></li>
+</ol>
+</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> หลังขั้น 18 มุมขวาบนขึ้น <b>LIVE</b> บอร์ดมีปัญหา: ขั้น 19 กด <b>HW</b> แล้วลากลูกบิดในภาพ</div>
+<div class="credit">ภาพจาก BENTO Emulator ชื่อผู้ใช้และรหัสผ่านปิดทึบ</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:300px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
 
 ## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ มือถือ)
 
 <div class="play sbs">
-<ol class="steps" style="counter-reset:st 10">
-<li><span>ใน <b>Chrome</b> บนมือถือ (แอปของเรา) ชี้ค่าบนการ์ด ว่าตรงกับจอบอร์ด</span><img src="img/steps/s15/s15-a3-11-phone.webp" alt="แอปมือถือกับจอ HMI ขึ้นค่าเดียวกัน เลข 11"></li>
-<li><span>ใน <b>Chrome</b> บนมือถือ (แอปของเรา โหมด scene) กด <b>รับทราบเตือน</b></span><img src="img/steps/s15/s15-a3-12-ack.webp" alt="ปุ่ม รับทราบเตือน ในแอป เลข 12"></li>
+<ol class="steps" style="counter-reset:st 19">
+<li><span>ใน <b>Chrome</b> บนมือถือ ชี้ค่าบนการ์ด ว่าตรงกับจอบอร์ด</span><img src="img/steps/s15/s15-a3-20-value.webp" alt="เลข 20 มือถือกับจอบอร์ดขึ้น 94 เท่ากัน"></li>
 </ol>
 </div>
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ขั้น 10 พลาดจังหวะค่าวูบ ใน <b>BENTO IDE</b> กด <b>Stop</b> แล้ว <b>Program to Device</b> ใหม่ (คาบ 4 หน้า "ลองเล่น ขั้น 3: ต้องเห็นติดกันกี่รอบถึงจะเชื่อ") ขั้น 11–12 แอปไม่ขึ้นค่า เปิดแอปตามคาบ 12 หน้า "กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene" ส่วนการกดรับทราบอยู่ในหน้า "กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่งที่ปลอดภัย"</div>
 
-<div class="play"><div class="see"><b>ควรเห็น</b> แอปบอกว่าบอร์ดรับคำสั่งแล้ว <b>ผ่านเมื่อ</b> กรรมการเห็นครบขั้น 1–12 บอร์ดมีปัญหา: ใช้คลิปสำรองแล้วบอกว่าช่วงไหน</div>
-<div class="credit">ภาพจากตัวจำลอง (ป้าย SIM) และโหมดสาธิตของแอป (ข้อมูลจำลอง)</div></div>
+<div class="credit">ภาพจาก BENTO Emulator และแม่แบบ Mobile App โหมด class (โบรกเกอร์ในภาพเป็นตัวแทนสำหรับถ่ายภาพ)</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:200px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ รับทราบ)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 20">
+<li><span>ใน <b>Chrome</b> บนมือถือ กด <b>รับทราบเตือน</b></span><img src="img/steps/s15/s15-a3-21-ack.webp" alt="เลข 21 ปุ่ม รับทราบเตือน"></li>
+<li><span>ใน <b>Chrome</b> บนมือถือ กล่องยืนยัน กด <b>OK</b> (บางเครื่องขึ้น <b>ตกลง</b>)</span><img src="img/steps/s15/s15-a3-22-ok.webp" alt="เลข 22 ปุ่ม OK ในกล่องยืนยัน"></li>
+</ol>
+</div>
+
+<div class="credit">ภาพกล่องยืนยันมาจากโหมดสาธิต ของเราหัวข้อจะขึ้นต้น <code>bento/</code></div>
+
+---
+
+## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ ผล)
+
+<div class="shot"><img src="img/steps/s15/s15-a3-result.webp" alt="จุด A แอปขึ้น บอร์ดรับแล้ว คำสั่ง 1 จุด B จอบอร์ดขึ้น คำสั่ง 1 acked" style="max-height:300px"></div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> <b>A</b> แอปขึ้น <b>บอร์ดรับแล้ว</b> <b>B</b> จอบอร์ดขึ้น <b>acked</b> <b>ผ่านเมื่อ</b> กรรมการเห็นครบขั้น 1–22 ใช้คลิปสำรองได้บางช่วง แต่ต้องบอกว่าช่วงไหน</div></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่ขึ้น <b>LIVE</b>: ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ใหม่แล้วพิมพ์บัญชีอีกครั้ง (โปรแกรมลองครั้งเดียว อย่าลองวน) แอปไม่ขึ้นค่า: <code>CLASS_USER</code> ใน <code>app.js</code> ต้องตรงกับชื่อที่พิมพ์บนบอร์ด และ <code>DEVICE</code> กับ <code>PREFIX</code> ต้องตรงกันสองฝั่ง</div>
+<div class="credit">ภาพจาก BENTO Emulator และแม่แบบ Mobile App</div>
 
 ---
 
@@ -593,51 +725,161 @@ B `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ท
 ---
 
 <style scoped>
-.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
-.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:150px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
 </style>
 
 ## กิจกรรม 4 ถอดเน็ตให้เห็นว่าระบบรอด และเล่าสิ่งที่ผู้ใช้สอน
 
 <div class="play sbs">
-<ol class="steps">
-<li><span>ที่<b>มือถือ</b> ใน <b>การตั้งค่า</b> ปิดสวิตช์ฮอตสปอตที่แชร์ให้ Eva Kit</span><img src="img/steps/s15/s15-a4-1-hotspot.svg" alt="แผนภาพสวิตช์ฮอตสปอตบนมือถือ เลข 1"></li>
-<li><span>ที่จอ <b>Eva Kit</b> ดูว่าจอบอกว่าพังตรงไหน: ป้าย <code>net:</code> และตัวนับ <code>ส่งไม่ออก:</code></span><img src="img/steps/s15/s15-crop-offline-dots.webp" alt="ป้าย net และตัวนับ ส่งไม่ออก เลข 2"></li>
+<ol class="steps" style="counter-reset:st 0">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span><img src="img/steps/s15/s15-a4-01-examples.webp" alt="เลข 1 ปุ่ม Examples"></li>
 </ol>
 </div>
-<div class="dots">
 
-① `l_net.text("net: offline")` → ป้าย net เปลี่ยนจาก online (ภาพ ①)
-② `l_miss.text("ส่งไม่ออก: " + str(missed))` → ตัวนับเพิ่ม (ภาพ ②)
-
-</div>
-<div class="hasb"><b>บอร์ดต่อ Wi-Fi ของห้อง (ห้ามปิดเราเตอร์) หรือบอร์ดมีปัญหา:</b> ใน <b>BENTO IDE</b> เปิด <code>aiot-s10-03-connect-and-publish</code> ปล่อยชื่อผู้ใช้และรหัสผ่านเป็นตัวยึดเดิม กด <b>Run on Emulator</b> ชี้บรรทัด "2) broker ปฏิเสธ"</div>
-
-<div class="play"><div class="see"><b>ควรเห็น</b> ป้ายเปลี่ยนเป็น <code>net: offline</code> และตัวนับเพิ่ม ตัวอย่างนี้ไม่ต่อกลับเอง (ดู <code>aiot-s12-03-reconnect-backoff</code>)</div>
-<div class="credit">ภาพจาก BENTO Emulator (ก่อนถอดเน็ต)</div></div>
+<div class="credit">ภาพจาก BENTO IDE</div>
 
 ---
 
 <style scoped>
-.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
-.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:330px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
 </style>
 
-## กิจกรรม 4 (ต่อ เล่าสิ่งที่ผู้ใช้สอน)
+## กิจกรรม 4 ถอดเน็ตให้เห็นว่าระบบรอด และเล่าสิ่งที่ผู้ใช้สอน (ต่อ ค้นหา)
 
 <div class="play sbs">
-<ol class="steps" style="counter-reset:st 2">
-<li><span>ที่โน้ตบุ๊ก ใน<b>โปรแกรมสไลด์</b> กดสไลด์ภาพก่อนและหลังของเรา แล้วเล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้</span><img src="img/steps/s15/s15-a4-3-before-after.webp" alt="ตัวอย่างจอหลังแก้ เลข 3"></li>
-<li><span>ใน <b>BENTO IDE</b> กด <b>Open Project</b> เปิดไฟล์ <code>.zip</code> ของ MVP เรากลับมา แล้วชี้ของที่ฉันทำเอง 3 อย่างในโค้ด</span><img src="img/steps/s15/s15-a4-4-code.webp" alt="ปุ่ม Open Project เลข 4 และบรรทัดโค้ดในตัวแก้โค้ด"></li>
+<ol class="steps" style="counter-reset:st 1">
+<li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ <code>aiot-s12-05-hmi-survives-offline</code></span><img src="img/steps/s15/s15-a4-02-search.webp" alt="เลข 2 ช่องค้นหา และเลข 3 การ์ดตัวอย่าง"></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>เน็ตหลุดแล้วจอยังทำงาน</b></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:220px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 4 ถอดเน็ตให้เห็นว่าระบบรอด และเล่าสิ่งที่ผู้ใช้สอน (ต่อ เปิดตัวอย่าง)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 3">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span><img src="img/steps/s15/s15-a4-04-openpy.webp" alt="เลข 4 ปุ่ม Open in Python"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่องถามแทนโค้ด กดปุ่มสีม่วง <b>เปิด …</b></span><img src="img/steps/s15/s15-a4-05-replace.webp" alt="เลข 5 ปุ่มเปิดตัวอย่างแทนโค้ดเดิม"></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:210px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 4 ถอดเน็ตให้เห็นว่าระบบรอด และเล่าสิ่งที่ผู้ใช้สอน (ต่อ ใส่ค่าของเรา)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 5">
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 31 พิมพ์ชื่อผู้ใช้ในเครื่องหมายคำพูดของ <code>USERNAME</code></span><img src="img/steps/s15/s15-a4-06-values.webp" alt="เลข 6 USERNAME เลข 7 PASSWORD เลข 8 WIFI_SSID เลข 9 WIFI_PASS"></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 32 พิมพ์รหัสผ่านจากบัตรใน <code>PASSWORD</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 34 พิมพ์ชื่อฮอตสปอตใน <code>WIFI_SSID</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 35 พิมพ์รหัสฮอตสปอตใน <code>WIFI_PASS</code></span></li>
+</ol>
+</div>
+
+<div class="hasb">พักภาพโปรเจกเตอร์ก่อนพิมพ์รหัส และห้ามส่งไฟล์ที่มีรหัสให้ใคร</div>
+<div class="credit">ภาพจาก BENTO IDE ก่อนพิมพ์</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:150px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 4 ถอดเน็ตให้เห็นว่าระบบรอด และเล่าสิ่งที่ผู้ใช้สอน (ต่อ ลงบอร์ด)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 9">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b></span><img src="img/steps/s15/s15-a4-10-program.webp" alt="เลข 10 ปุ่ม Program to Device"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่องถามแทนโปรแกรมบนบอร์ด กด <b>Replace</b></span><img src="img/steps/s15/s15-a4-11-replace.webp" alt="เลข 11 ปุ่ม Replace"></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s15/s15-a4-12-ok.webp" alt="เลข 12 ปุ่ม OK"></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE ชื่อโปรแกรมในภาพมาจากรอบอื่น</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:200px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 4 ถอดเน็ตให้เห็นว่าระบบรอด และเล่าสิ่งที่ผู้ใช้สอน (ต่อ ถอดเน็ต)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 12">
+<li><span>ที่จอ <b>Eva Kit</b> รอป้าย <code>net: online</code></span><img src="img/steps/s15/s15-a4-13-online.webp" alt="เลข 13 ป้าย net online และตัวนับ ส่งไม่ออก 0"></li>
+<li><span>ที่<b>มือถือ</b> ใน <b>การตั้งค่า</b> ปิดสวิตช์ฮอตสปอต</span><img src="img/steps/s15/s15-a4-14-hotspot.svg" alt="แผนภาพสวิตช์ฮอตสปอตบนมือถือ เลข 14"></li>
+</ol>
+</div>
+
+<div class="hasb"><b>บอร์ดต่อ Wi-Fi ของห้อง (ห้ามปิดเราเตอร์) หรือบอร์ดมีปัญหา:</b> ใน <b>BENTO IDE</b> เปิด <code>aiot-s10-03-connect-and-publish</code> ปล่อยชื่อผู้ใช้และรหัสผ่านเป็นตัวยึดเดิม กด <b>Run on Emulator</b> ชี้บรรทัด "2) broker ปฏิเสธ"</div>
+<div class="credit">ภาพจาก BENTO Emulator และแผนภาพของคอร์ส</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:280px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 4 ถอดเน็ตให้เห็นว่าระบบรอด และเล่าสิ่งที่ผู้ใช้สอน (ต่อ จอบอกว่าพัง)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 14">
+<li><span>ที่จอ <b>Eva Kit</b> ชี้ป้าย <code>net:</code> และตัวนับ <code>ส่งไม่ออก:</code></span><img src="img/steps/s15/s15-a4-15-offline.webp" alt="เลข 15 ป้าย net offline และตัวนับ ส่งไม่ออก เพิ่ม"></li>
 </ol>
 </div>
 
 <div class="dots">
 
-① `a.append("man_trap_FZ2")` → Scene เห็นคำเตือนชื่อนี้ แล้วภารกิจจึง **ผ่าน**
+`l_net.text("net: offline")` → ป้าย net · `l_miss.text("ส่งไม่ออก: " + str(missed))` → ตัวนับ
 
 </div>
-<div class="play"><div class="see"><b>ควรเห็น</b> ครบ 4 ข้อ และสาธิตทั้งหมดจบภายใน 5:00</div>
+<div class="play"><div class="see"><b>ควรเห็น</b> ป้าย <code>net: offline</code> และตัวนับเพิ่ม ตัวอย่างนี้ไม่ต่อกลับเอง (ดู <code>aiot-s12-03-reconnect-backoff</code>)</div>
+<div class="credit">ภาพจาก BENTO Emulator ตอนโบรกเกอร์หลุด (โบรกเกอร์ในภาพเป็นตัวแทนสำหรับถ่ายภาพ)</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.76em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:150px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 4 ถอดเน็ตให้เห็นว่าระบบรอด และเล่าสิ่งที่ผู้ใช้สอน (ต่อ เล่าสิ่งที่ผู้ใช้สอน)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 15">
+<li><span>ที่โน้ตบุ๊ก ใน<b>โปรแกรมสไลด์</b> ชี้สไลด์ก่อนและหลังของเรา เล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้</span><img src="img/steps/s15/s15-a4-16-after.webp" alt="เลข 16 ตัวอย่างจอหลังแก้"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open Project</b> เปิด <code>.zip</code> ของ MVP แล้วชี้ของที่ฉันทำเอง 3 อย่าง</span><img src="img/steps/s15/s15-a4-17-open.webp" alt="เลข 17 ปุ่ม Open Project"></li>
+</ol>
+</div>
+
+<div class="shot"><img src="img/steps/s15/s15-a4-code.webp" alt="จุด A บรรทัด a.append man_trap_FZ2" style="max-height:80px"></div>
+<div class="dots">
+
+A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scene อ่าน
+
+</div>
+<div class="play"><div class="see"><b>ควรเห็น</b> ครบ 17 ขั้น และสาธิตทั้งหมดจบภายใน 5:00</div>
 <div class="credit">ภาพจาก BENTO Emulator และ BENTO IDE เป็นตัวอย่าง ของเราใช้ภาพและโค้ดของเราเอง</div></div>
 
 ---

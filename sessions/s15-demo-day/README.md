@@ -133,7 +133,7 @@
 - **ตัวอย่าง:** `hmi-logistics-scene-basic` (หรือ MVP ของสายเรา)
 - **ทาย:** จากเปิดฝาโน้ตบุ๊กจนพูดประโยคแรก ขั้นไหนกินเวลามากที่สุด
 
-**ทำ:** (ก่อนจับเวลา: ต่อโปรเจกเตอร์ เปิดแอปของเราใน **Chrome** บนมือถือ (สไลด์คาบ 12 หน้า "กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene") แล้ววางใต้กล้องเอกสาร และวาง 5 บรรทัดจากแผง **ต่อบอร์ด** ในไฟล์ MVP ตามหัวข้อ "ซ้อมแก้สด" ข้อ 5–11)
+**ทำ:** (ก่อนจับเวลา: ต่อโปรเจกเตอร์ เปิดแอปของเราใน **Chrome** บนมือถือ โหมด class (สไลด์คาบ 12 หน้า "งานรวม" ทาง B) แล้ววางใต้กล้องเอกสาร และวาง 5 บรรทัดจากแผง **ต่อบอร์ด** ในไฟล์ MVP ตามหัวข้อ "ซ้อมแก้สด" ข้อ 5–11)
 
 1) ใน **BENTO Scene** แถบบน กด **เปลี่ยนระบบ**
 
@@ -220,49 +220,114 @@
    **→ ควรเห็น:** การ์ดภารกิจขึ้น **ผ่าน** **บอร์ดมีปัญหา:** ใน **BENTO IDE** กด **Run on Emulator** แทนขั้น 1  
    *ภาพจาก BENTO IDE, BENTO Scene 0.7.4 และ BENTO Emulator ภาพข้อ 4 คือการ์ดตอนปกติ ก่อนเกิดเหตุ*  
 
-5) ใน **BENTO IDE** แถบบน กด **Examples**
+**ทำไมไม่เตือนมั่ว (เล่าจากภาพ ไม่ต้องรันสด):**
 
-   <img src="../../slides/img/steps/s15/s15-a3-5-examples.webp" alt="ปุ่ม Examples เลข 5" width="640">
+<img src="../../slides/img/steps/s15/s15-story-confirm.webp" alt="จอ aiot-s12-02-confirm-n จุด A ค่ากระโดด จุด B เชื่อทันทีเปลี่ยน 6 ครั้ง จุด C ยืนยัน 3 รอบเปลี่ยน 1 ครั้ง" width="640">
 
-6) ใน **BENTO IDE** ช่องค้นหา พิมพ์ `aiot-s12-02-confirm-n`
+**A** ค่ากระโดดแวบเดียว **B** เชื่อทันที เปลี่ยน 6 ครั้ง **C** ยืนยัน 3 รอบ เปลี่ยน 1 ครั้ง เพราะบรรทัด `if streak >= CONFIRM_N and pending != state:`  
+*ภาพจาก BENTO Emulator ตัวอย่าง `aiot-s12-02-confirm-n` ไม่มี MQTT*
 
-   <img src="../../slides/img/steps/s15/s15-a3-6-search.webp" alt="ช่องค้นหา เลข 6 และการ์ดตัวอย่าง เลข 7" width="640">
+**ก่อนจับเวลา:**
 
-7) ใน **BENTO IDE** กดการ์ด **Capstone · คาบ 12 · 02. ยืนยัน N รอบก่อนเปลี่ยนสถานะ**
-8) ใน **BENTO IDE** กด **Open in Python**
+- แอปมือถือโหมด **class** ขึ้น **ต่อแล้ว** (คาบ 12 หัวข้อ "งานรวม" ทาง B ขั้น 1–6 และ 28–30)
+- เซฟ MVP ด้วย **Save Project** (เปิดกลับในกิจกรรม 4)
+- เปิดหน้าไฟล์ [s11_eva_field_node.py](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py) ค้างใน **Chrome** (โค้ดนี้ส่งค่า เตือน และรับ ack)
+- Eva Kit เฟิร์มแวร์ 1.13.4 ขึ้นไป มี Wi-Fi ที่ออกเน็ตได้
 
-   <img src="../../slides/img/steps/s15/s15-a3-8-open.webp" alt="ปุ่ม Open in Python เลข 8" width="640">
+5) ใน **Chrome** หน้าไฟล์ `s11_eva_field_node.py` กดไอคอนคัดลอกข้าง **Raw**
 
-   **→ ควรเห็น:** โค้ดของตัวอย่างขึ้นในตัวแก้โค้ด  
-   *ภาพจาก BENTO IDE*  
+   <img src="../../slides/img/steps/s15/s15-a3-05-copy.webp" alt="เลข 5 ไอคอนคัดลอกข้างปุ่ม Raw" width="420">
 
-9) ใน **BENTO IDE** กด **Program to Device**
+6) ใน **BENTO IDE** คลิกในกล่องโค้ด
 
-   <img src="../../slides/img/steps/s15/s15-a3-9-program.webp" alt="ปุ่ม Program to Device เลข 9" width="640">
+   <img src="../../slides/img/steps/s15/s15-a3-06-click.webp" alt="เลข 6 กล่องโค้ดที่ยังเป็นไฟล์ MVP" width="640">
 
-10) ที่จอ **Eva Kit** รอจนจบรอบ แล้วอ่านตัวเลข **เปลี่ยนแล้ว** สองช่อง
+7) ใน **BENTO IDE** กด **Ctrl+A** (Mac **⌘A**)
 
-    <img src="../../slides/img/steps/s15/s15-a3-10-count.webp" alt="ตัวเลขเปลี่ยนแล้ว เชื่อทันที 6 ยืนยัน 3 รอบ 1 เลข 10" width="640">
+   <img src="../../slides/img/steps/s15/s15-a3-07-selectall.webp" alt="เลข 7 โค้ดถูกเลือกทั้งไฟล์" width="640">
 
-   ① `if streak >= CONFIRM_N and pending != state:` → เลข **เปลี่ยนแล้ว** ฝั่ง "ยืนยัน 3 รอบ" ขยับเมื่อผ่านบรรทัดนี้เท่านั้น  
+8) ใน **BENTO IDE** กด **Ctrl+V** (Mac **⌘V**) วางโค้ดจากขั้น 5 ทับทั้งไฟล์
 
-   **→ ควรเห็น:** "เชื่อทันที" เปลี่ยนบ่อยกว่า "ยืนยัน 3 รอบ" (ในภาพ 6 ต่อ 1) แล้วชี้บรรทัดที่ยืนยันในโค้ด  
-   *ภาพจาก BENTO Emulator*  
+   <img src="../../slides/img/steps/s15/s15-a3-08-paste.webp" alt="เลข 8 บรรทัด 9 ขึ้นชื่อ s11_eva_field_node.py" width="640">
 
-11) ใน **Chrome** บนมือถือ (แอปของเรา) ชี้ค่าบนการ์ด ว่าตรงกับจอบอร์ด
+   **→ ควรเห็น:** บรรทัด 9 มีชื่อ `s11_eva_field_node.py`  
 
-    <img src="../../slides/img/steps/s15/s15-a3-11-phone.webp" alt="แอปมือถือกับจอ HMI ขึ้นค่าเดียวกัน เลข 11" width="485">
+9) ใน **BENTO IDE** บรรทัด 54 ดับเบิลคลิกคำ `False`
 
-12) ใน **Chrome** บนมือถือ (แอปของเรา โหมด scene) กด **รับทราบเตือน**
+   <img src="../../slides/img/steps/s15/s15-a3-09-false.webp" alt="เลข 9 คำ False ท้ายบรรทัด USE_CLASS_BROKER" width="640">
 
-    <img src="../../slides/img/steps/s15/s15-a3-12-ack.webp" alt="ปุ่ม รับทราบเตือน ในแอป เลข 12" width="475">
+10) ใน **BENTO IDE** พิมพ์ `True`
 
-   *ภาพจากตัวจำลอง (ป้าย SIM) และโหมดสาธิตของแอป (ข้อมูลจำลอง)*
+    <img src="../../slides/img/steps/s15/s15-a3-10-true.webp" alt="เลข 10 บรรทัด 54 เป็น USE_CLASS_BROKER = True" width="640">
 
-- **ควรเห็น:** ข้อ 3 การ์ดภารกิจขึ้น **ผ่าน** และข้อ 12 แอปบอกว่าบอร์ดรับคำสั่งแล้ว
-- **บอร์ดมีปัญหา:** ข้อ 1–10 ทำบน BENTO Emulator กับ Scene (กด **Run on Emulator** แทน **Program to Device**) ข้อ 11–12 ใช้คลิปสำรองแล้วบอกว่าช่วงไหน
-- **ผ่านเมื่อ:** กรรมการเห็นครบข้อ 1–12 ใช้คลิปสำรองแทนได้บางช่วง แต่ต้องบอกว่าช่วงไหน
-- **ถ้าไม่เห็นแบบนี้:** ข้อ 10 พลาดจังหวะค่าวูบ ใน **BENTO IDE** กด **Stop** แล้ว **Program to Device** ใหม่ แอปไม่ขึ้นค่า เปิดแอปตามสไลด์คาบ 12 หน้า "กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene" reTerminal ไม่เห็นค่าของ Eva Kit เปิดหน้าแอปโหมด scene ค้างไว้บนโน้ตบุ๊ก Scene ของพัง พูดว่าเกิดอะไรแล้วชี้ป้ายบนจอที่บอก หรือสลับไปโหมด SIM
+11) ใน **BENTO IDE** กด **Program to Device**
+
+    <img src="../../slides/img/steps/s15/s15-a3-11-program.webp" alt="เลข 11 ปุ่ม Program to Device" width="640">
+
+    **บอร์ดมีปัญหา:** กด **Run on Emulator** แทน แล้วข้ามขั้น 12–13  
+
+12) ใน **BENTO IDE** กล่องถามแทนโปรแกรมบนบอร์ด กด **Replace**
+
+    <img src="../../slides/img/steps/s15/s15-a3-12-replace.webp" alt="เลข 12 ปุ่ม Replace" width="520">
+
+13) ใน **BENTO IDE** รอ **Upload Successful** กด **OK**
+
+    <img src="../../slides/img/steps/s15/s15-a3-13-ok.webp" alt="เลข 13 ปุ่ม OK" width="520">
+
+    *ภาพจาก BENTO IDE ชื่อโปรแกรมในภาพมาจากรอบอื่น*  
+
+14) ที่จอ **Eva Kit** แตะช่อง **ชื่อผู้ใช้**
+
+    <img src="../../slides/img/steps/s15/s15-a3-14-user.webp" alt="เลข 14 ช่องชื่อผู้ใช้" width="640">
+
+15) ที่จอ **Eva Kit** พิมพ์ชื่อผู้ใช้ของเรา (`-` อยู่หลังปุ่ม **?123**)
+
+    <img src="../../slides/img/steps/s15/s15-a3-15-typeuser.webp" alt="เลข 15 แป้นพิมพ์บนจอ ชื่อผู้ใช้ปิดทึบ" width="640">
+
+16) ที่จอ **Eva Kit** แตะช่อง **รหัสผ่าน**
+
+    <img src="../../slides/img/steps/s15/s15-a3-16-pwbox.webp" alt="เลข 16 ช่องรหัสผ่าน" width="640">
+
+17) ที่จอ **Eva Kit** พิมพ์รหัสผ่านจากบัตร
+
+    <img src="../../slides/img/steps/s15/s15-a3-17-typepw.webp" alt="เลข 17 แป้นพิมพ์บนจอ รหัสผ่านปิดทึบ" width="640">
+
+    *ภาพจาก BENTO Emulator ชื่อผู้ใช้และรหัสผ่านปิดทึบ* Emulator โชว์รหัสเป็นตัวอักษร พักภาพโปรเจกเตอร์ก่อนพิมพ์  
+
+18) ที่จอ **Eva Kit** กด **เชื่อมต่อ**
+
+    <img src="../../slides/img/steps/s15/s15-a3-18-connect.webp" alt="เลข 18 ปุ่ม เชื่อมต่อ" width="640">
+
+    **→ ควรเห็น:** มุมขวาบนของจอขึ้น **LIVE**  
+
+19) ที่บอร์ด **Eva Kit** หมุนลูกบิด **POTEN** จนจอขึ้น **อันตราย**
+
+    <img src="../../slides/img/steps/s15/s15-a3-19-poten.webp" alt="เลข 19 ลูกบิด POTEN บนแผง Virtual Hardware Console ของ Emulator" width="640">
+
+    **บอร์ดมีปัญหา:** ใน **Emulator** กด **HW** แล้วลากลูกบิดในภาพ  
+
+20) ใน **Chrome** บนมือถือ ชี้ค่าบนการ์ด ว่าตรงกับจอบอร์ด
+
+    <img src="../../slides/img/steps/s15/s15-a3-20-value.webp" alt="เลข 20 มือถือกับจอบอร์ดขึ้น 94 เท่ากัน" width="640">
+
+21) ใน **Chrome** บนมือถือ กด **รับทราบเตือน**
+
+    <img src="../../slides/img/steps/s15/s15-a3-21-ack.webp" alt="เลข 21 ปุ่ม รับทราบเตือน" width="420">
+
+22) ใน **Chrome** บนมือถือ กล่องยืนยัน กด **OK** (บางเครื่องขึ้น **ตกลง**)
+
+    <img src="../../slides/img/steps/s15/s15-a3-22-ok.webp" alt="เลข 22 ปุ่ม OK ในกล่องยืนยัน" width="420">
+
+    *กล่องยืนยันในภาพมาจากโหมดสาธิต ของเราหัวข้อจะขึ้นต้น `bento/`*
+
+<img src="../../slides/img/steps/s15/s15-a3-result.webp" alt="จุด A แอปขึ้น บอร์ดรับแล้ว คำสั่ง 1 จุด B จอบอร์ดขึ้น คำสั่ง 1 acked" width="640">
+
+*ภาพจาก BENTO Emulator และแม่แบบ Mobile App โหมด class (โบรกเกอร์ในภาพเป็นตัวแทนสำหรับถ่ายภาพ)*
+
+- **ควรเห็น:** ข้อ 3 การ์ดภารกิจขึ้น **ผ่าน** หลังข้อ 22 **A** แอปขึ้น **บอร์ดรับแล้ว** และ **B** จอบอร์ดขึ้น **acked**
+- **บอร์ดมีปัญหา:** ข้อ 1 และ 11 กด **Run on Emulator** แทน **Program to Device** แล้วทำข้อ 14–19 บนจอ Emulator
+- **ผ่านเมื่อ:** กรรมการเห็นครบข้อ 1–22 ใช้คลิปสำรองแทนได้บางช่วง แต่ต้องบอกว่าช่วงไหน
+- **ถ้าไม่เห็นแบบนี้:** ไม่ขึ้น **LIVE**: ใน **BENTO IDE** กด **Program to Device** ใหม่แล้วพิมพ์บัญชีอีกครั้ง (โปรแกรมลองครั้งเดียว อย่าลองวน) แอปไม่ขึ้นค่า: `CLASS_USER` ใน `app.js` ต้องตรงกับชื่อที่พิมพ์บนบอร์ด และ `DEVICE` กับ `PREFIX` ต้องตรงกันสองฝั่ง reTerminal ไม่เห็นค่าของ Eva Kit เปิดหน้าแอปโหมด scene ค้างไว้บนโน้ตบุ๊ก Scene ของพัง พูดว่าเกิดอะไรแล้วชี้ป้ายบนจอที่บอก หรือสลับไปโหมด SIM
 
 ### กิจกรรม 4 ถอดเน็ตให้เห็นว่าระบบรอด และเล่าสิ่งที่ผู้ใช้สอน
 - **เป้า:** พิสูจน์ว่า MVP รอดเมื่อเน็ตหลุด และเราฟังผู้ใช้จริง
@@ -272,39 +337,84 @@
 
 **ทำ:**
 
-1) ที่**มือถือ** ใน **การตั้งค่า** ปิดสวิตช์ฮอตสปอตที่แชร์ให้ Eva Kit
+1) ใน **BENTO IDE** แถบบน กด **Examples**
 
-   <img src="../../slides/img/steps/s15/s15-a4-1-hotspot.svg" alt="แผนภาพสวิตช์ฮอตสปอตบนมือถือ เลข 1" width="520">
+   <img src="../../slides/img/steps/s15/s15-a4-01-examples.webp" alt="เลข 1 ปุ่ม Examples" width="640">
 
-2) ที่จอ **Eva Kit** ดูว่าจอบอกว่าพังตรงไหน: ป้าย `net:` และตัวนับ `ส่งไม่ออก:`
+2) ใน **BENTO IDE** ช่องค้นหา พิมพ์ `aiot-s12-05-hmi-survives-offline`
 
-   <img src="../../slides/img/steps/s15/s15-crop-offline-dots.webp" alt="ป้าย net และตัวนับ ส่งไม่ออก เลข 2" width="640">
+   <img src="../../slides/img/steps/s15/s15-a4-02-search.webp" alt="เลข 2 ช่องค้นหา และเลข 3 การ์ดตัวอย่าง" width="520">
 
-   ① `l_net.text("net: offline")` → ป้าย net เปลี่ยนจาก online (ภาพ ①)  
-   ② `l_miss.text("ส่งไม่ออก: " + str(missed))` → ตัวนับเพิ่ม (ภาพ ②)  
+3) ใน **BENTO IDE** กดการ์ด **เน็ตหลุดแล้วจอยังทำงาน**
+4) ใน **BENTO IDE** กด **Open in Python**
 
-   **→ ควรเห็น:** ป้ายเปลี่ยนเป็น `net: offline` และตัวนับเพิ่ม ตัวอย่างนี้ไม่ต่อกลับเอง (ดู `aiot-s12-03-reconnect-backoff`)  
-   *ภาพจาก BENTO Emulator (ก่อนถอดเน็ต)*  
+   <img src="../../slides/img/steps/s15/s15-a4-04-openpy.webp" alt="เลข 4 ปุ่ม Open in Python" width="640">
 
-3) ที่โน้ตบุ๊ก ใน**โปรแกรมสไลด์** กดสไลด์ภาพก่อนและหลังของเรา แล้วเล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้
+5) ใน **BENTO IDE** กล่องถามแทนโค้ด กดปุ่มสีม่วง **เปิด …**
 
-   <img src="../../slides/img/steps/s15/s15-a4-3-before-after.webp" alt="ตัวอย่างจอหลังแก้ เลข 3" width="360">
+   <img src="../../slides/img/steps/s15/s15-a4-05-replace.webp" alt="เลข 5 ปุ่มเปิดตัวอย่างแทนโค้ดเดิม" width="420">
 
-4) ใน **BENTO IDE** กด **Open Project** เปิดไฟล์ `.zip` ของ MVP เรากลับมา แล้วชี้ของที่ฉันทำเอง 3 อย่างในโค้ด
+6) ใน **BENTO IDE** บรรทัด 31 พิมพ์ชื่อผู้ใช้ในเครื่องหมายคำพูดของ `USERNAME`
 
-   <img src="../../slides/img/steps/s15/s15-a4-4-code.webp" alt="ปุ่ม Open Project เลข 4 และบรรทัดโค้ดในตัวแก้โค้ด" width="640">
+   <img src="../../slides/img/steps/s15/s15-a4-06-values.webp" alt="เลข 6 USERNAME เลข 7 PASSWORD เลข 8 WIFI_SSID เลข 9 WIFI_PASS" width="640">
 
-   ① `a.append("man_trap_FZ2")` → Scene เห็นคำเตือนชื่อนี้ แล้วภารกิจจึง **ผ่าน**  
+7) ใน **BENTO IDE** บรรทัด 32 พิมพ์รหัสผ่านจากบัตรใน `PASSWORD`
+8) ใน **BENTO IDE** บรรทัด 34 พิมพ์ชื่อฮอตสปอตใน `WIFI_SSID`
+9) ใน **BENTO IDE** บรรทัด 35 พิมพ์รหัสฮอตสปอตใน `WIFI_PASS`
 
-   *ภาพจาก BENTO Emulator และ BENTO IDE เป็นตัวอย่าง ของเราใช้ภาพและโค้ดของเราเอง*
+   พักภาพโปรเจกเตอร์ก่อนพิมพ์รหัส และห้ามส่งไฟล์ที่มีรหัสให้ใคร  
 
-**บอร์ดต่อ Wi-Fi ของห้อง (ห้ามปิดเราเตอร์) หรือบอร์ดมีปัญหา (ทำแทนข้อ 1):** ใน **BENTO IDE** เปิด `aiot-s10-03-connect-and-publish` ปล่อยชื่อผู้ใช้และรหัสผ่านเป็นตัวยึดเดิม กด **Run on Emulator** ชี้บรรทัด "2) broker ปฏิเสธ"
+10) ใน **BENTO IDE** กด **Program to Device**
+
+    <img src="../../slides/img/steps/s15/s15-a4-10-program.webp" alt="เลข 10 ปุ่ม Program to Device" width="640">
+
+11) ใน **BENTO IDE** กล่องถามแทนโปรแกรมบนบอร์ด กด **Replace**
+
+    <img src="../../slides/img/steps/s15/s15-a4-11-replace.webp" alt="เลข 11 ปุ่ม Replace" width="520">
+
+12) ใน **BENTO IDE** รอ **Upload Successful** กด **OK**
+
+    <img src="../../slides/img/steps/s15/s15-a4-12-ok.webp" alt="เลข 12 ปุ่ม OK" width="520">
+
+    *ภาพจาก BENTO IDE ชื่อโปรแกรมในภาพมาจากรอบอื่น*  
+
+13) ที่จอ **Eva Kit** รอป้าย `net: online`
+
+    <img src="../../slides/img/steps/s15/s15-a4-13-online.webp" alt="เลข 13 ป้าย net online และตัวนับ ส่งไม่ออก 0" width="640">
+
+14) ที่**มือถือ** ใน **การตั้งค่า** ปิดสวิตช์ฮอตสปอต
+
+    <img src="../../slides/img/steps/s15/s15-a4-14-hotspot.svg" alt="แผนภาพสวิตช์ฮอตสปอตบนมือถือ เลข 14" width="520">
+
+15) ที่จอ **Eva Kit** ชี้ป้าย `net:` และตัวนับ `ส่งไม่ออก:`
+
+    <img src="../../slides/img/steps/s15/s15-a4-15-offline.webp" alt="เลข 15 ป้าย net offline และตัวนับ ส่งไม่ออก เพิ่ม" width="640">
+
+    `l_net.text("net: offline")` → ป้าย net · `l_miss.text("ส่งไม่ออก: " + str(missed))` → ตัวนับ  
+
+    **→ ควรเห็น:** ป้าย `net: offline` และตัวนับเพิ่ม ตัวอย่างนี้ไม่ต่อกลับเอง (ดู `aiot-s12-03-reconnect-backoff`)  
+    *ภาพจาก BENTO Emulator (โบรกเกอร์ในภาพเป็นตัวแทนสำหรับถ่ายภาพ)*  
+
+16) ที่โน้ตบุ๊ก ใน**โปรแกรมสไลด์** ชี้สไลด์ก่อนและหลังของเรา เล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้
+
+    <img src="../../slides/img/steps/s15/s15-a4-16-after.webp" alt="เลข 16 ตัวอย่างจอหลังแก้" width="360">
+
+17) ใน **BENTO IDE** กด **Open Project** เปิด `.zip` ของ MVP แล้วชี้ของที่ฉันทำเอง 3 อย่าง
+
+    <img src="../../slides/img/steps/s15/s15-a4-17-open.webp" alt="เลข 17 ปุ่ม Open Project" width="640">
+
+<img src="../../slides/img/steps/s15/s15-a4-code.webp" alt="จุด A บรรทัด a.append man_trap_FZ2" width="640">
+
+A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scene อ่าน  
+*ภาพจาก BENTO IDE เป็นตัวอย่าง ของเราใช้ภาพและโค้ดของเราเอง*
+
+**บอร์ดต่อ Wi-Fi ของห้อง (ห้ามปิดเราเตอร์) หรือบอร์ดมีปัญหา (ทำแทนข้อ 14):** ใน **BENTO IDE** เปิด `aiot-s10-03-connect-and-publish` ปล่อยชื่อผู้ใช้และรหัสผ่านเป็นตัวยึดเดิม กด **Run on Emulator** ชี้บรรทัด "2) broker ปฏิเสธ"
 
 <img src="../../slides/img/steps/s15/s15-crop-broker-refused.webp" alt="จอ Emulator ของ aiot-s10-03 ขั้น 2 broker ปฏิเสธ" width="600">
 
 - **ควรเห็น:** จอไม่ค้างและบอกว่าพังตรงไหน บนบอร์ดจริงตัวนับบรรทัด 158 `ส่งไม่ออก:` เพิ่มขึ้นตอนเน็ตหลุด ใน Emulator จอขึ้น "2) broker ปฏิเสธ"
-- **บอร์ดมีปัญหา:** ใช้ทาง Emulator ในข้อ 1 การถอดเน็ตทำได้บนบอร์ดจริงเท่านั้น ใน **BENTO IDE** อ่านบรรทัด 111–113 และ 150–156 ของ `aiot-s12-05-hmi-survives-offline` ว่าป้ายเปลี่ยนเมื่อไร
-- **ผ่านเมื่อ:** ทำครบ 4 ข้อ และสาธิตทั้งหมดจบภายใน 5:00
+- **บอร์ดมีปัญหา:** ใช้ทาง Emulator แทนข้อ 14 การถอดเน็ตทำได้บนบอร์ดจริงเท่านั้น ใน **BENTO IDE** อ่านบรรทัด 111–113 และ 150–156 ของ `aiot-s12-05-hmi-survives-offline` ว่าป้ายเปลี่ยนเมื่อไร
+- **ผ่านเมื่อ:** ทำครบ 17 ข้อ และสาธิตทั้งหมดจบภายใน 5:00
 - **ถ้าไม่เห็นแบบนี้:** บอร์ดจริงค้างโดยไม่บอกออฟไลน์ อ่านบรรทัด 111–113 และ 150–156 Emulator ไม่ขึ้น "ปฏิเสธ" ดูสไลด์คาบ 5 หน้า "กิจกรรม 3 ขั้น 1: ส่งขึ้น broker แก้ค่า รัน และนับ 10 ใบ" ของพังกู้ไม่ทัน เปิดคลิปสำรองหรือสลับไปโหมด SIM เวลาเหลือน้อย ข้ามไปสาธิตสดเลย
 
 ### งานรวม (ระดับ 5): ตอบคำถามและแก้สด
