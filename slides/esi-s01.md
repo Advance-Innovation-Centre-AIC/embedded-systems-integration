@@ -311,7 +311,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s00-ide-live.webp" alt="BENTO IDE: บรรทัด 1 ถึง 5 ที่วางจาก Scene ปุ่ม Run on Emulator ป้าย LIVE บนจอจำลอง และข้อความ connected to the real broker" style="max-height:390px"></div>
-<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator · เลขในภาพตรงกับขั้นทางขวา · ภาพนี้ยังมี PREFIX ซ้ำที่บรรทัด 6 ของคุณต้องเหลือบรรทัดเดียว</div>
+<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator · เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps">

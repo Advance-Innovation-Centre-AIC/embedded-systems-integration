@@ -1258,7 +1258,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s02/x3-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
-<div class="credit">ภาพ 6 จาก BENTO Emulator ไฟขึ้นสีแดง บน Eva Kit จริงเป็นสีน้ำเงิน</div>
+<div class="credit">ภาพสุดท้ายจาก BENTO Emulator ไฟขึ้นสีแดง บน Eva Kit จริงเป็นสีน้ำเงิน</div>
 </div>
 <div>
 <ol class="steps">
@@ -1277,7 +1277,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s02/x3-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ไฟ RGB" style="max-height:360px"></div>
-<div class="credit">ภาพ 6 จาก BENTO Emulator ไฟขึ้นสีแดง บน Eva Kit จริงเป็นสีน้ำเงิน</div>
+<div class="credit">ภาพสุดท้ายจาก BENTO Emulator ไฟขึ้นสีแดง บน Eva Kit จริงเป็นสีน้ำเงิน</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
