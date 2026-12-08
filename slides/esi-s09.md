@@ -293,7 +293,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.66em;line-height:1.3;color:#fff">
 <thead><tr><th style="width:30%">ภาพ</th><th style="width:22%">โค้ชทำ (1 นาที)</th><th style="width:26%">ผู้เรียนลอง (3 นาที)</th><th style="width:22%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><img src="img/steps/s09/s09-crop-mqtt-filter.webp" alt="แผงข้อความ MQTT ปุ่มกรอง ทั้งหมด บอร์ด ระบบงาน" style="width:100%;filter:none;display:block;margin:0 0 4px;border-radius:4px"><b>4 แผงข้อความ MQTT</b></td><td>ชี้ปุ่มกรอง <b>ทั้งหมด</b> <b>บอร์ด</b> <b>Scene</b> และช่อง <b>ที่มา</b></td><td>คลิกแถว <code>tiny/tank</code> อ่านข้อความเต็ม ดูป้าย <b>จำลอง</b></td><td>แยกได้ว่าแถวไหนบอร์ดส่ง แถวไหน Scene สร้าง</td></tr>
+<tr><td><img src="img/steps/s09/s09-crop-mqtt-filter.webp" alt="แผงข้อความ MQTT ปุ่มกรอง ทั้งหมด บอร์ด ระบบงาน" style="width:100%;filter:none;display:block;margin:0 0 4px;border-radius:4px"><b>4 แผงข้อความ MQTT</b></td><td>ชี้ปุ่มกรอง <b>ทั้งหมด</b> <b>บอร์ด</b> <b>ระบบงาน</b> (บางรุ่นเขียน <b>Scene</b>) และช่อง <b>ที่มา</b></td><td>คลิกแถว <code>tiny/tank</code> อ่านข้อความเต็ม ดูป้าย <b>จำลอง</b></td><td>แยกได้ว่าแถวไหนบอร์ดส่ง แถวไหน Scene สร้าง</td></tr>
 <tr><td><img src="img/steps/s09/s09-crop-mission-rows.webp" alt="แท็บภารกิจ ข้อที่กำลังนับและข้อที่ไม่ผ่านพร้อมค่าตอนตัดสิน" style="width:100%;filter:none;display:block;margin:0 0 4px;border-radius:4px"><b>5 ภารกิจ</b></td><td>อ่านเงื่อนไขภารกิจเป็นภาษาคน</td><td>กด <b>×10</b> แล้ว <b>เริ่ม</b> ทั้งที่ยังไม่มีบอร์ด ทายก่อนว่าจะได้ผลอะไร</td><td>รู้ว่าภารกิจตัดสินจากอะไร</td></tr>
 </tbody></table>
 <p style="font-size:.78em;margin-top:.5em">5 ภาพรวมราว 20 นาที อีก 5 นาทีเผื่อเปิด Scene และถามตอบ วิดีโอเรื่อง digital twin และ Hardware in the Loop ดูเป็นการบ้าน</p>
@@ -441,12 +441,12 @@ Embedded Systems Integration คาบ 9 จาก 15
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
 <div class="shot"><img src="img/course/s08-mission-tiny.webp" alt="ถังน้ำเล็ก เลข 1 แท็บภารกิจ เลข 2 ปุ่ม x10 และปุ่มเริ่ม เลข 3 ข้อกำลังนับ รอเงื่อนไข เฝ้าดู เลข 4 ไม่ผ่านข้อ 1 ค่าตอนตัดสิน pump.on เท่ากับ 0 เลข 5 ปุ่มเล่น และผลยังตัดสินไม่ได้" style="max-height:440px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.7 ถังน้ำเล็ก ×10 ยังไม่มีบอร์ด เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO Scene รุ่นก่อน ถังน้ำเล็ก ×10 ยังไม่มีบอร์ด เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <p style="font-size:.78em"><b>ภาษาคน</b> น้ำลงถึง 20 % บอร์ดต้องเปิดปั๊มภายใน 30 วินาที ถึง 80 % ต้องปิดภายใน 10 วินาที และห้ามน้ำล้น เวลาเป็นวินาทีจริง</p>
 <ol class="steps">
-<li><span>เปิดแผงเหตุขัดข้อง กดแท็บ <b>ภารกิจ (1)</b> อ่าน <b>เริ่มด้วย … · N ข้อ</b></span></li>
+<li><span>เปิดแผงเหตุขัดข้อง กดแท็บ <b>ภารกิจ (1)</b> แล้วอ่านแถวภารกิจ: ชื่อ และ <b>เริ่มด้วย … · N ข้อ</b></span></li>
 <li><span>กด <b>×10</b> แล้ว <b>เริ่ม</b> <b>ทาย</b>ก่อนว่าไม่มีบอร์ดจะได้ผลอะไร</span></li>
 <li><span>ระหว่างตรวจ: <b>กำลังนับ</b> <b>รอเงื่อนไข</b> <b>เฝ้าดู</b></span></li>
 <li><span>ขึ้น <b>ไม่ผ่าน</b> ข้อ 1 อ่าน <b>ค่าตอนตัดสิน:</b> <code>pump.on = 0</code></span></li>
@@ -547,7 +547,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 <div>
 <div class="think" style="font-size:.74em"><b>ทาย</b> เหตุที่เลือกจะทำให้คีย์ไหนเปลี่ยน ขึ้นหรือลง</div>
 <ol class="steps">
-<li><span>เปิด <b>แผงช่าง</b> กดตัวกรอง <b>Scene</b> คลิกแถวหนึ่ง จด topic 1 ตัว คีย์ 2 คีย์</span></li>
+<li><span>เปิด <b>แผงช่าง</b> กดตัวกรองปุ่มที่สาม (<b>Scene</b> หรือ <b>ระบบงาน</b> ตามรุ่น) คลิกแถวหนึ่ง จด topic 1 ตัว คีย์ 2 คีย์</span></li>
 <li><span>กดเหตุ 1 ปุ่มที่ใกล้ภารกิจของสายที่สุด (โรงงาน: ลมอัดตก คู่กับ <code>air_low</code>)</span></li>
 <li><span>ดูการ์ดแดงและแถว topic เดิม แล้วกด <b>รีเซ็ตระบบ</b></span></li>
 <li><span><b>แก้ 1 จุด</b> เลือกเหตุอีกปุ่ม ทำซ้ำ</span></li>
@@ -564,14 +564,14 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s08-mission-farm.webp" alt="ฟาร์มผัก เลข 1 แท็บภารกิจ 10 และภารกิจเติมน้ำอัตโนมัติ เริ่มด้วยถังน้ำต่ำ 3 ข้อ เลข 2 ปุ่ม x10 และปุ่มเริ่ม เลข 3 ข้อกำลังนับและรอเงื่อนไข เลข 4 ไม่ผ่านข้อ 1 และทุกข้อหลังเลื่อนแผงลง" style="max-height:430px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก ×10 ยังไม่มีบอร์ด (ของคุณคือระบบของสายตัวเอง) เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/steps/s09/s09-mission-header.webp" alt="เลข 1 แท็บภารกิจ (1) และแถวภารกิจ เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น เริ่มด้วย ถังน้ำเกือบหมด 3 ข้อ เลข 2 ปุ่มความเร็ว x10 และปุ่มเริ่ม" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Scene ระบบถังน้ำ ภารกิจ (1) ยังไม่มีบอร์ด (ของคุณคือระบบของสายตัวเอง) ① ตรงกับขั้น 1 ② ตรงกับขั้น 2 ข้อย่อยของขั้น 3 ขึ้นหลังกด <b>เริ่ม</b> จึงไม่อยู่ในภาพนี้</div>
 </div>
 <div>
 <div class="think" style="font-size:.74em"><b>ทาย</b> ภารกิจของสายเราจะผ่านไหม ถ้ายังไม่มีบอร์ดหรือ Emulator ต่อ</div>
 <ol class="steps">
 <li><span>แท็บ <b>ภารกิจ (N)</b> เลือกภารกิจของสาย อ่าน <b>เริ่มด้วย … · N ข้อ</b></span></li>
-<li><span>ขึ้นปุ่ม <b>ใช้ ×N</b> ให้กดก่อน แล้วกด <b>เริ่ม</b></span></li>
+<li><span>กดความเร็ว <b>×10</b> ก่อน แล้วกด <b>เริ่ม</b> ท้ายแถวภารกิจ</span></li>
 <li><span>อ่านทุกข้อ (<b>ภายใน … หลัง …</b> และ <b>ต้องไม่เกิด:</b>) เขียนเป็นภาษาคน 3 บรรทัด</span></li>
 <li><span><b>รัน</b> เปิดตัวอย่างของสาย กด <b>Run on Emulator</b> แล้ว <b>เริ่ม</b> อีกรอบ</span></li>
 </ol>
@@ -679,12 +679,12 @@ Embedded Systems Integration คาบ 9 จาก 15
 <div class="c55">
 <ol class="steps" style="font-size:.7em;list-style:decimal;padding-left:1.3em">
 <li><b>แชร์ Scene</b> ทำแล้วในกิจกรรม 4 (2/3) (reTerminal ก่อน 2.3.3: ตั้ง <b>โหมด TLS ของโบรกเกอร์</b> เป็น <b>ปิด</b> ก่อน)</li>
-<li>กดป้าย <b>แชร์แล้ว · เฉพาะที่จับคู่</b> กด <b>จับคู่บอร์ด</b> ช่อง <b>ชื่อบอร์ด</b> <code>ret-&lt;เลขโต๊ะ&gt;</code> ชนิดอุปกรณ์ <b>บอร์ด BENTO</b> บทบาท <b>ผู้ควบคุม (สั่งงานได้)</b> ติ๊ก <code>&lt;คำนำหน้า&gt;gateway/status</code> เอง แล้วกด <b>สร้างรหัส</b></li>
+<li>กดป้าย <b>แชร์แล้ว · เฉพาะที่จับคู่</b> กด <b>จับคู่บอร์ด</b> ช่อง <b>ชื่อบอร์ด</b> <code>ret-&lt;เลขโต๊ะ&gt;</code> ชนิดอุปกรณ์ <b>บอร์ด BENTO</b> บทบาท <b>ผู้ควบคุม (สั่งงานได้)</b> ปล่อยติ๊ก <b>ให้บอร์ดอ่านค่าของระบบนี้ได้</b> ไว้ แล้วกด <b>สร้างรหัส</b> ใต้ฟอร์ม</li>
 </ol>
 </div>
 <div>
-<div class="shot"><img src="img/course/s08-pair-share.webp" alt="เลข 1 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ และปุ่มแชร์ตอนนี้ เลข 2 ฟอร์มจับคู่บอร์ด ชื่อ dk-01 บทบาทเซนเซอร์ (ส่งค่าอย่างเดียว) ของ Eva Kit กล่องหัวข้อที่ไม่ติ๊กไว้ให้ และปุ่มสร้างรหัส" style="max-height:190px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก ในภาพจับคู่ Eva Kit จึงเลือกบทบาทเซนเซอร์ ส่วน reTerminal ต้องเลือก <b>ผู้ควบคุม</b> ตามข้อ 2 หน้าตาฟอร์มเหมือนกัน เลข ① ② ตรงกับข้อทางซ้าย รหัส IP และ PIN ถูกปิดไว้</div>
+<div class="shot"><img src="img/steps/s09/s09-pair-share-form.webp" alt="เลข 1 ปุ่มแชร์ตอนนี้ เลข 2 ฟอร์มจับคู่บอร์ด ชื่อบอร์ด dk-01 ชนิดอุปกรณ์บอร์ด BENTO บทบาทเซนเซอร์ (ส่งค่าอย่างเดียว) ติ๊กให้บอร์ดอ่านค่าของระบบนี้ได้ ไม่ติ๊กเครือข่ายนี้เป็นของฉัน" style="max-height:190px"></div>
+<div class="credit">ภาพจาก BENTO Scene ฟาร์มผัก ในภาพตั้งบทบาท <b>เซนเซอร์</b> ส่วน reTerminal ต้องเลือก <b>ผู้ควบคุม</b> ตามข้อ 2 ① ตรงกับข้อ 1 ② ตรงกับข้อ 2 ปุ่มสร้างรหัสอยู่ใต้ฟอร์ม พ้นขอบภาพ</div>
 </div>
 </div>
 
@@ -733,11 +733,11 @@ Embedded Systems Integration คาบ 9 จาก 15
 </div>
 
 <div class="duo">
-<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอตัวอย่างป้าย SIM NO BROKER"><figcaption>ยังไม่วาง 5 บรรทัด: ป้าย <b>SIM</b> ใช้ค่าจำลอง ลองต่อใหม่ทุก 10 วินาที</figcaption></figure>
+<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอตัวอย่างป้าย SIM NO BROKER"><figcaption>ตั้ง <code>BROKER</code> แล้วแต่ต่อไม่ถึง: ป้าย <b>SIM NO BROKER</b> (บรรทัด 63) ใช้ค่าจำลอง ลองต่อใหม่ทุก 10 วินาที</figcaption></figure>
 <figure><img src="img/guide/rb_reterminal_local_09.webp" alt="จอ reTerminal ขึ้น LIVE BENTO Scene และส่งคำเตือนแล้ว"><figcaption>ต่อ Scene ได้: ป้าย <b>LIVE</b> ค่ามาจาก Scene และส่งสถานะกลับได้</figcaption></figure>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator และจอ reTerminal จริง (ระบบสภาพอากาศ) draw_link() บรรทัด 714 และ send() บรรทัด 529 ใน <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a></div>
+<div class="credit">ภาพซ้ายจาก BENTO Emulator ตัวอย่าง hmi-industry-scene-basic ภาพขวาเป็นจอ reTerminal ของระบบสภาพอากาศ ไม่ใช่ตัวอย่างสายโรงงาน (ป้าย LIVE แบบเดียวกัน) draw_link() บรรทัด 714 และ send() บรรทัด 529 ใน <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a></div>
 
 ---
 
@@ -747,9 +747,12 @@ Embedded Systems Integration คาบ 9 จาก 15
 <div>
 
 ```python
-# hmi-industry-scene-basic บรรทัด 288-294 (ย่อ)
-paired = hasattr(mqtt, "paired") and mqtt.paired()   # ①
-link_id = None if paired else CLIENT
+# hmi-industry-scene-basic (ย่อ)
+NB = "NO BROKER" if BROKER else "Set SCENE_IP first"  # 63 ③
+CLIENT = "bento-industry-basic"                       # 66
+# บรรทัด 288-294
+paired = hasattr(mqtt, "paired") and mqtt.paired()
+link_id = None if paired else CLIENT                  # ①
 L["on"] = bool(BROKER) and (mqtt.connect(tls=True) if type(paired) is dict
     and paired.get("tls_port") else broker_connect(link_id))
 if L["on"]:
@@ -763,16 +766,16 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 </div>
 <div class="c40">
-<div class="shot"><img src="img/steps/s09/s09-crop-paired-live-sim.webp" alt="ภาพ ① แถวบอร์ดในแผงต่อบอร์ดของ Scene ภาพ ② ป้าย LIVE บนจอ reTerminal ภาพ ③ ป้าย SIM NO BROKER บนจอตัวอย่าง" style="max-height:290px"></div>
-<div class="credit">ภาพจาก BENTO Scene และ Emulator เลขตรงกับกล่องด้านล่าง ภาพ ② เป็นจอ reTerminal ระบบสภาพอากาศ (ป้าย LIVE แบบเดียวกัน)</div>
+<div class="shot"><img src="img/steps/s09/s09-crop-paired-live-sim.webp" alt="ภาพ 1 แผงต่อบอร์ดของ Scene แถว bento-industry-3level-emu ไม่เข้ารหัส ต่อแล้ว รอค่าแรก ภาพ 2 ป้าย LIVE BENTO Scene weather บนจอ reTerminal ภาพ 3 ป้าย SIM NO BROKER บนจอตัวอย่าง" style="max-height:290px"></div>
+<div class="credit">ภาพ ① จาก Scene: ตัวอย่างพี่น้อง <code>hmi-industry-3level-reterminal</code> (บรรทัดเดียวกันที่ 385-386 <code>CLIENT = "bento-industry-3level"</code> บรรทัด 114) รันบน Emulator ยังไม่จับคู่ ภาพ ② จอ reTerminal ระบบสภาพอากาศ (ป้าย LIVE แบบเดียวกัน) ภาพ ③ จาก Emulator ตัวอย่างนี้</div>
 </div>
 </div>
 
 <div class="dots">
 
-① `paired = hasattr(mqtt, "paired") and mqtt.paired()` → จับคู่แล้ว บอร์ดเข้าระบบด้วยชื่อที่จับคู่ไว้ ขึ้นในแผงต่อบอร์ด ไม่ต้องแก้บรรทัด `mqtt.connect` (ภาพ ①)
+① `link_id = None if paired else CLIENT` → ยังไม่จับคู่: บอร์ดเข้า broker ด้วยชื่อที่ขึ้นต้นด้วย `CLIENT` แบบไม่เข้ารหัส แผงต่อบอร์ดขึ้นชื่อนั้นพร้อม <b>ไม่เข้ารหัส</b> และ <b>ต่อแล้ว รอค่าแรก</b> (ภาพ ①) จับคู่แล้ว `link_id` เป็น `None` บอร์ดใช้ชื่อที่จับคู่ไว้ (หน้านี้ไม่มีภาพของกรณีนั้น)
 ② `listen()` → ช่องรับข้อความมีช่องเดียว อ่านให้ทันก่อน subscribe หัวข้อถัดไป ค่าจาก Scene ทำให้ป้ายเป็น LIVE (ภาพ ②)
-③ `if not L["live"]:` → ยังเป็น SIM อยู่ ไม่ส่งค่าปลอมไปหลอก Scene (ภาพ ③)
+③ `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BROKER แล้วแต่ต่อไม่ถึง ป้ายขึ้น <b>SIM NO BROKER</b> และไม่ส่งค่าจำลองไปหลอก Scene (ภาพ ③)
 
 </div>
 
@@ -784,8 +787,8 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="play" style="grid-template-columns:1fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s09/s09-pair-1-hmi-emulator.webp" alt="จอสายบรรจุขวด PET ภาพรวมโรงงานบน Emulator เลข 1 ชื่อสายบนหัวจอ" style="max-height:180px"></div>
-<div class="credit">ภาพจาก BENTO Emulator สายโรงงาน ตัวอย่าง <code>hmi-industry-3level-reterminal</code> ① ตรงกับ "ควรเห็น" จอของสายอื่นหน้าตาต่างไป</div>
+<div class="shot"><img src="img/steps/s09/s09-pair-1-hmi-emulator.webp" alt="จอ สายบรรจุขวด PET ภาพรวมโรงงาน บน Emulator เลข 1 ชื่อสายบนหัวจอ มุมขวาบนป้าย SIM PLC NOT THIS LINE การ์ด T-201 CNC PRESS M-101 WELD PACK OUT และ OEE 79.7" style="max-height:180px"></div>
+<div class="credit">ภาพจาก BENTO Emulator <code>hmi-industry-3level-reterminal</code> ① ชื่อสาย ขวาบน <b>SIM PLC NOT THIS LINE</b> (บรรทัด 317) ค่ายังจำลอง</div>
 </div>
 <div>
 <ol class="steps" style="font-size:.7em">
@@ -802,15 +805,15 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="play" style="grid-template-columns:1fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s09/s09-pair-2-scene-same-line.webp" alt="BENTO Scene เลข 2 ระบบสายการผลิตบรรจุขวด PET เลข 3 บอร์ด bento-industry-3level-emu ต่อแล้ว รอค่าแรก ในแผงต่อบอร์ด" style="max-height:200px"></div>
-<div class="credit">ภาพจาก BENTO Scene สายโรงงาน Scene ยังไม่แชร์ ② ③ ตรงกับ "ควรเห็น"</div>
+<div class="shot"><img src="img/steps/s09/s09-pair-2-scene-same-line.webp" alt="BENTO Scene เลข 2 ระบบสายการผลิตบรรจุขวด PET เลข 3 บอร์ด bento-industry-3level-emu ไม่เข้ารหัส ต่อแล้ว รอค่าแรก ในแผงต่อบอร์ด" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Scene สายโรงงาน Scene ยังไม่แชร์ ② ระบบที่เปิด ③ ชื่อบอร์ด ต่อแล้วแต่ยัง <b>รอค่าแรก</b> ภาพนี้ยังไม่ใช่ค่าวิ่งครบสาย</div>
 </div>
 <div>
 <ol class="steps" start="3" style="font-size:.7em;counter-reset:st 2">
 <li><span>แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> คัดลอกกล่อง ลากเลือกบรรทัด 1–6 ใน IDE แล้ววางทับ บรรทัด <code>BROKER</code> ต้องเป็น <code>127.0.0.1</code></span></li>
 <li><span>กด <b>Run on Emulator</b> แล้วกด <b>เริ่ม</b> ภารกิจของสาย</span></li>
 </ol>
-<div class="boss" style="font-size:.72em"><b>ผ่านเมื่อ (โค้ชดู):</b> จอกับ Scene ใช้สายเดียวกัน (industry/) และจอต่อกับ Scene ได้ (ภาพ ③ ขึ้น "ต่อแล้ว รอค่าแรก")<br>① ชื่อสายบนหัวจอ ② ระบบใน Scene ③ ชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจ โค้ชเฉลยบนจอ</div>
+<div class="boss" style="font-size:.72em"><b>ผ่านเมื่อ (โค้ชดู):</b> ชื่อสายบนหัวจอ (①) ตรงกับระบบที่เปิดใน Scene (②) และชื่อบอร์ดขึ้นใต้หัวข้อ <b>บอร์ด</b> ว่า <b>ต่อแล้ว</b> (③) แบบในภาพ<br>ภาพทั้งสองหยุดที่ขั้นนี้: จอยังเป็น SIM และ Scene ยังรอค่าแรก ขั้นถัดไปที่โค้ชดูบนจอ คือป้ายมุมจอเปลี่ยนจาก SIM เป็น LIVE สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจ โค้ชเฉลยบนจอ</div>
 </div>
 </div>
 
@@ -819,11 +822,11 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 ---
 
-## จอแย่ vs จอดี: เตือนด้วยสีอย่างเดียว กับรูปทรงคู่สี
+## จอแย่ vs จอดี: ตัวนับเตือนเป็นตัวหนังสือสีเดียว กับรูปทรงคู่เลข
 
 <div class="duo">
-<figure><img src="img/steps/s09/s09-pvg-poor.webp" alt="จอ hmi-industry-scene-basic บน Emulator เตือนด้วยสีอย่างเดียว กรอบ ① ครอบทั้งจอ" style="max-height:230px"><figcaption><b>ก่อน</b> <code>hmi-industry-scene-basic</code> จอเดียวรวมทุกอย่าง เตือนด้วยสีอย่างเดียว คนตาบอดสีแยกไม่ออก</figcaption></figure>
-<figure><img src="img/steps/s09/s09-pvg-good.webp" alt="จอ hmi-industry-3level-reterminal บน Emulator เตือนด้วยรูปทรงคู่สี กรอบ ① ครอบทั้งจอ" style="max-height:230px"><figcaption><b>หลัง</b> <code>hmi-industry-3level-reterminal</code> ภาพรวมเป็นสีเทา ตัวเตือนมีรูปทรง เลข และคำกำกับเสมอ</figcaption></figure>
+<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic บน Emulator จอเดียวรวมทุกอย่าง มุมขวาล่างตัวนับเตือน OK 12 WARN 7 ALARM 1 เป็นตัวหนังสือสีแดงแถวเดียว" style="max-height:230px"><figcaption><b>ก่อน</b> <code>hmi-industry-scene-basic</code> จอเดียวรวมทุกอย่าง ตัวนับเตือน OK WARN ALARM เป็นตัวหนังสือสีแดงสีเดียวแถวล่างสุด ไม่มีรูปทรง ต้องอ่านทีละคำ</figcaption></figure>
+<figure><img src="img/steps/s09/s09-pair-1-hmi-emulator.webp" alt="จอ hmi-industry-3level-reterminal บน Emulator ภาพรวมโรงงาน มุมซ้ายล่างตัวนับเตือนเป็นวงกลม 0 วงกลม 0 และเพชรเลข 3 คู่เลข 1" style="max-height:230px"><figcaption><b>หลัง</b> <code>hmi-industry-3level-reterminal</code> ภาพรวมเป็นสีเทา ตัวนับเตือนมุมซ้ายล่างมีรูปทรง (วงกลม วงกลม เพชรสีม่วงเลข 3) คู่กับเลข (① คือชื่อสาย ใช้ในหน้างานรวม)</figcaption></figure>
 </div>
 
 <div style="font-size:.72em;line-height:1.35;margin:.3em 0">
@@ -833,13 +836,13 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 ---
 
-## จอแย่ vs จอดี: เตือนด้วยสีอย่างเดียว กับรูปทรงคู่สี (ต่อ)
+## จอแย่ vs จอดี: ตัวนับเตือนเป็นตัวหนังสือสีเดียว กับรูปทรงคู่เลข (ต่อ)
 
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b><br>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง): คนตาบอดสีอ่านจอได้ ลดความเสี่ยงด้านความปลอดภัย. เห็นด้วยไหม เพราะอะไร</div>
 
-<div class="shot"><img src="img/steps/s09/s09-crop-alarm-corners.webp" alt="มุมจอจากภาพก่อนและหลัง เลข 1 ข้อความสถานะจอเดียวรวมทุกอย่าง เลข 2 ตัวนับเตือนที่มีรูปทรง เลข และคำ" style="max-height:200px"></div>
+<div class="shot"><img src="img/steps/s09/s09-crop-alarm-corners.webp" alt="มุมจอจากภาพก่อนและหลัง เลข 1 อุปกรณ์ยืนยันแล้ว 4 SIM และ OK 12 WARN 7 ALARM 1 เป็นตัวหนังสือสีแดง เลข 2 วงกลม 0 วงกลม 0 เพชรสีม่วงเลข 3 คู่เลข 1 และคำ ช้ากว่าป้ายเครื่อง" style="max-height:120px"></div>
 
-<div class="credit">ภาพ ① มุมจอ <b>ก่อน</b> ② ตัวนับเตือนของจอ <b>หลัง</b> ภาพจาก BENTO Emulator สีเทาเป็นปกติเป็นปกติ: ABB (2017) และ ASM Consortium ห้ามใช้สีอย่างเดียว: WCAG 1.4.1<br>ตัวเลขจากผู้ผลิต (ABB 2017): ผู้ควบคุมที่ใช้จอแบบ high-performance HMI มีโอกาสเห็นความผิดปกติก่อนสัญญาณเตือนมากกว่าราว 5 เท่า ABB อ้างงานวิจัยที่ไม่ระบุชื่อ <a href="https://library.e.abb.com/public/586c4f81ad7c481399ca9ff22a38d966/2VAA008549_Four%20pillars%20of%20operator%20effectiveness_082017.pdf" target="_blank">ABB, Four pillars of operator effectiveness (2017)</a></div>
+<div class="credit">ภาพ ① มุมขวาล่างของจอ <b>ก่อน</b>: สามระดับเป็นคำสีแดงสีเดียว ② มุมซ้ายล่างของจอ <b>หลัง</b>: แต่ละระดับมีรูปทรงของตัวเองคู่เลข ภาพจาก BENTO Emulator สีเทาเป็นปกติ: ABB (2017) และ ASM Consortium ห้ามใช้สีอย่างเดียว: WCAG 1.4.1<br>ตัวเลขจากผู้ผลิต (ABB 2017): ผู้ควบคุมที่ใช้จอแบบ high-performance HMI มีโอกาสเห็นความผิดปกติก่อนสัญญาณเตือนมากกว่าราว 5 เท่า ABB อ้างงานวิจัยที่ไม่ระบุชื่อ <a href="https://library.e.abb.com/public/586c4f81ad7c481399ca9ff22a38d966/2VAA008549_Four%20pillars%20of%20operator%20effectiveness_082017.pdf" target="_blank">ABB, Four pillars of operator effectiveness (2017)</a></div>
 
 ---
 
@@ -866,7 +869,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 </div>
 <div>
 <div class="shot"><img src="img/guide/hmi-industry-3level-reterminal.webp" alt="จอ reTerminal ภาพรวมโรงงาน ระดับ 1 ค่าปกติเป็นสีเทา ตัวนับเตือน 3 ช่องเป็น 0 และคำว่าไม่มีเตือน" style="max-height:170px"></div>
-<div class="credit">ภาพจากการจำลอง จอ reTerminal ระดับ 1 ภาพรวมโรงงาน มุมล่างซ้าย: ตัวนับเตือน 3 ช่องเป็น 0 และคำว่า ไม่มีเตือน</div>
+<div class="credit">ภาพจากการจำลอง ตัวอย่างรุ่นก่อน (หัวจอเขียน <b>สายการผลิต 3</b> วันนี้เขียน <b>สายบรรจุขวด PET</b>) มุมล่างซ้าย: ตัวนับเตือน 3 ช่องเป็น 0 และ ไม่มีเตือน</div>
 <ol class="steps" style="font-size:.66em;list-style:decimal;padding-left:1.3em">
 <li>ที่ <b>Welcome</b> เลือก <b>BENTO RPi (reTerminal)</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal" target="_blank"><code>hmi-industry-3level-reterminal</code></a> (หรือ farm, building ของสาย) กด <b>Open in Python</b> แล้ว <b>Program to Device</b> (ครั้งแรกใส่ BENTO PIN) <b>บอร์ดมีปัญหา: Run on Emulator</b></li>
 <li><b>ทาย</b> แตะหมุดใต้ป้ายเครื่องหนึ่งตัวแล้วจะไปหน้าไหน แล้วแตะจริง ลงถึงระดับ 3 กด <b>&lt; กลับ</b></li>
@@ -880,7 +883,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 ## LVGL ขั้น 8: ลำดับจอ 3 ระดับ และเตือนด้วยรูปทรงคู่สี (ต่อ)
 
 <div class="cols" style="align-items:center"><div><div class="no" style="font-size:.66em">ตัวอย่างนี้เขียนด้วยคำสั่ง <code>ui</code> ที่เรามี (ภาพพื้นหลัง ป้าย ปุ่ม) หัวไฟล์บอกว่าทำตามแนว ISA-101 (ลำดับจอ) และ ISA-18.2 (เตือน) ส่วน style, flex/grid, <code>lv_timer</code> และการเลือกฟอนต์ของ LVGL ตัวเต็ม <code>ui</code> ไม่มี ดูเป็นแนวคิดจากแผนภาพ ส่วน PLC จาก Scene เปิดในคาบ 10 วันนี้ส่วนนั้นขึ้น SIM</div>
-</div><div class="c40"><div class="shot"><img src="img/steps/s09/s09-crop-ui-parts.webp" alt="จอ hmi-industry-3level-reterminal ที่ใช้ภาพพื้นหลัง ป้าย และปุ่มจากคำสั่ง ui" style="max-height:260px"></div><div class="credit">ภาพจาก BENTO Emulator จอ hmi-industry-3level-reterminal</div></div></div>
+</div><div class="c40"><div class="shot"><img src="img/steps/s09/s09-crop-ui-parts.webp" alt="จอ hmi-industry-3level-reterminal ภาพพื้นหลังโรงงาน ป้ายเครื่อง T-201 CNC PRESS M-101 WELD PACK OUT การ์ด OEE ขวดดี กำลังไฟ และตัวนับเตือนมุมซ้ายล่าง" style="max-height:260px"></div><div class="credit">ภาพจาก BENTO Emulator จอ hmi-industry-3level-reterminal (ใต้หัวจอ)</div></div></div>
 
 
 
@@ -921,12 +924,12 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 ## ผสมจริง + จำลอง ขั้น A และโบรกเกอร์ห้องเรียน broker.bentoedge.com
 
-<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> บอร์ดหรือ Emulator อ่านค่าจากอุปกรณ์จำลองของ Scene<br><b>ทำ:</b> ฟาร์มผัก: ตัวอย่าง <code>hmi-farm-scene-basic</code> ฟังหัวข้อ <code>farm/field/soil1</code> ค่าอยู่ใต้คีย์ <code>soil</code> สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์<br><b>ควรเห็น:</b> แถว <code>farm/field/soil1</code> ในแผงข้อความ MQTT ช่อง <b>ที่มา</b> เป็น <b>Scene</b> พร้อมป้าย <b>จำลอง</b> (<code>T_SOIL</code> บรรทัด 80 ของ <code>hmi-farm-scene-basic</code>)<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าค่าดิน (หรือค่าของสายตัวเอง) บนจอมาจากหัวข้อไหน และเป็นของจำลอง</div>
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> บอร์ดหรือ Emulator อ่านค่าจากอุปกรณ์จำลองของ Scene<br><b>ทำ:</b> ฟาร์มผัก: ตัวอย่าง <code>hmi-farm-scene-basic</code> ฟังหัวข้อ <code>farm/field/soil1</code> ค่าอยู่ใต้คีย์ <code>soil</code> สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์<br><b>ควรเห็น:</b> แถว <code>farm/field/soil1</code> ในแผงข้อความ MQTT ช่อง <b>ที่มา</b> เป็น <b>Scene</b> แบบแถวในภาพ (<code>T_SOIL</code> บรรทัด 80 ของ <code>hmi-farm-scene-basic</code>)<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าค่าดิน (หรือค่าของสายตัวเอง) บนจอมาจากหัวข้อไหน และช่อง ที่มา เป็น Scene คือ Scene สร้างเอง ไม่ใช่บอร์ด</div>
 
-<div class="shot"><img src="img/steps/s09/s09-crop-mqtt-source-farm.webp" alt="แผงข้อความ MQTT เลข 1 ช่องที่มา เลข 2 แถวที่ที่มาเป็น Scene หัวข้อ farm" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO Scene ระบบฟาร์มผัก ① ช่อง ที่มา ② แถวที่ Scene ส่ง (ภาพตัวอย่างหัวข้อ <code>farm/gh/…</code> ไม่ใช่ <code>farm/field/soil1</code>)</div>
+<div class="shot"><img src="img/steps/s09/s09-crop-mqtt-source-farm.webp" alt="แผงข้อความ MQTT ปุ่มกรอง ทั้งหมด บอร์ด Scene เลข 1 หัวคอลัมน์ที่มา ทุกแถวที่มาเป็น Scene หัวข้อ farm/gh" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Scene ระบบฟาร์มผัก ① คอลัมน์ ที่มา ทุกแถวเป็น Scene (ภาพตัวอย่างหัวข้อ <code>farm/gh/…</code> ไม่ใช่ <code>farm/field/soil1</code>)</div>
 
-<div class="tip">ช่อง <b>ที่มา</b> บอกว่าค่ามาจากไหน: <b>บอร์ด</b> มาจากบอร์ดหรือโปรแกรมที่จับคู่ <b>Scene</b> กับป้าย <b>จำลอง</b> คือ Scene สร้างเอง ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
+<div class="tip">ช่อง <b>ที่มา</b> บอกว่าค่ามาจากไหน: <b>บอร์ด</b> มาจากบอร์ดหรือโปรแกรมที่จับคู่ <b>Scene</b> คือ Scene สร้างเอง ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
 
 ---
 
@@ -941,20 +944,20 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 ---
 
-## สนามของฉัน: ภารกิจของกลุ่มบนบอร์ดจริงครั้งแรก
+## สนามของฉัน: จับคู่บอร์ดของกลุ่ม ภารกิจยังตัดสินบน Emulator
 
 <div class="cols"><div>
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> ย้ายตัวอย่างของกลุ่มจาก Emulator ขึ้นบอร์ดที่จับคู่แล้ว ตัวอย่างในตารางทำไว้สำหรับ Eva Kit / Dev Kit (reTerminal ใช้ <code>hmi-&lt;ชุด&gt;-3level-reterminal</code>)<br><b>ทำ:</b> แชร์ Scene อีกครั้ง (<b>ใครเชื่อมต่อได้</b> เลือก <b>ทุกเครื่องในเครือข่าย</b> แล้วกด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b>) ทำ 4 ขั้นของสนามของฉัน แต่ใช้ 5 บรรทัดของ Scene ที่แชร์แล้ว (<code>BROKER</code> เป็น IP ของโน้ตบุ๊ก) กลุ่ม B ทำ <code>auto_fill</code> ได้ตั้งแต่คาบนี้ (ผลที่ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 เป็นของ <code>hmi-farm-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ไม่ใช่ผลบน reTerminal)<br><b>ผ่านเมื่อ:</b> ชื่อบอร์ดของเราขึ้นในแผงต่อบอร์ด และมีภาพผลภารกิจพร้อมเหตุผล</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> จับคู่บอร์ดของกลุ่มกับ Scene ภารกิจยังตัดสินจากตัวอย่างบน Emulator ตัวอย่างในตารางทำไว้สำหรับ Eva Kit / Dev Kit (reTerminal ใช้ <code>hmi-&lt;ชุด&gt;-3level-reterminal</code>)<br><b>ทำ:</b> แชร์ Scene อีกครั้ง (<b>ใครเชื่อมต่อได้</b> เลือก <b>ทุกเครื่องในเครือข่าย</b> แล้วกด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b>) จับคู่บอร์ดของกลุ่มตามการ์ดจับคู่ แล้วรันตัวอย่างของกลุ่มบน Emulator ให้ภารกิจตัดสิน<br><b>ทำไมยังไม่ใช่บอร์ด:</b> ใน Scene 0.7.3 บอร์ดที่จับคู่ส่งค่าใต้ <code>&lt;คำนำหน้า&gt;dev/&lt;ชื่อ&gt;/</code> ชิ้นในระบบจึงค้างที่ 0 Scene 0.7.4 แก้แล้ว แต่ยังไม่ออก<br><b>ผ่านเมื่อ:</b> ชื่อบอร์ดของกลุ่มขึ้นในแผงต่อบอร์ด และมีภาพผลภารกิจจาก Emulator พร้อมเหตุผล</div>
 
 </div><div class="c40">
-<div class="shot"><img src="img/course/myscene-s09-ret.webp" alt="แถวบอร์ด bento-farm-mid และการ์ดผลภารกิจเติมน้ำอัตโนมัติ (ภาพตัวอย่างจาก Scene 0.6.9)" style="max-height:300px"></div>
-<div class="credit">ภาพตัวอย่างหน้าตาการ์ดจาก BENTO Scene 0.6.9 ① แถวบอร์ดในแผงต่อบอร์ด ② การ์ดผลภารกิจ auto_fill ผลของกลุ่มเรา โค้ชเฉลยบนจอ</div>
+<div class="shot"><img src="img/course/myscene-s09-ret.webp" alt="เลข 1 แถวบอร์ด bento-farm-mid ในแผงต่อบอร์ด บรรทัดสถานะถูกปิด เลข 2 ภารกิจเติมน้ำอัตโนมัติ ผ่าน ครบทุกข้อใน 3 นาที 0 วินาที ที่ x10" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Scene รุ่นก่อน (หน้าตาแผงและการ์ดแบบเดียวกัน) ใช้ดูหน้าตาเท่านั้น ไม่ใช่ผลจากบอร์ดจริง ① แถวบอร์ดในแผงต่อบอร์ด (บรรทัดสถานะถูกปิด) ② การ์ดผลภารกิจเติมน้ำอัตโนมัติ ผ่าน ผลของกลุ่มเรา โค้ชเฉลยบนจอ</div>
 </div></div>
 
 ---
 
-## สนามของฉัน: ภารกิจของกลุ่มบนบอร์ดจริงครั้งแรก (ต่อ)
+## สนามของฉัน: จับคู่บอร์ดของกลุ่ม ภารกิจยังตัดสินบน Emulator (ต่อ)
 
 <div class="cols"><div>
 
@@ -971,7 +974,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 </div><div class="c40">
 <div class="shot"><img src="img/steps/s09/s09-crop-verdict.webp" alt="การ์ดผลภารกิจขึ้นผ่านพร้อมข้อและเวลา" style="max-height:130px"></div>
-<div class="credit">ภาพจาก BENTO Scene การ์ดผลภารกิจ (ระบบอื่น ใช้เป็นตัวอย่างหน้าตา)</div>
+<div class="credit">ภาพจาก BENTO Scene การ์ดผลภารกิจ ม่านแสงถูกบัง ผ่าน (ระบบอื่น ใช้เป็นตัวอย่างหน้าตา)</div>
 
 <div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 <div class="coach"><b>ไปต่อ 1 ข้อ</b> โค้ชเขียนให้หนึ่งบรรทัดใต้ภาพผลภารกิจ</div>
