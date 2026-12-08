@@ -197,6 +197,10 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 </div>
 
+---
+
+## วันนี้ทำอะไร: เล่นหน้างานใน Scene อธิบาย 3 โหมด แล้วต่อจอเข้า Scene (ต่อ)
+
 <div class="timeline">
 <div style="flex:10;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
 <div style="flex:25;background:#5e35b1"><b>0:10</b>ปูพื้น</div>
@@ -557,6 +561,10 @@ Embedded Systems Integration คาบ 9 จาก 15
 </div>
 </div>
 
+---
+
+## กิจกรรม 4 (2/3) โหมด 2 บอร์ดจริงใน Wi-Fi เดียวกัน: แชร์ Scene ด้วยรหัสลับ (ต่อ)
+
 <div class="quad">
 <figure><img style="max-height:100px" src="img/steps/s09/s09-mode2-1-share-sheet.webp" alt="ภาพ ข หน้าต่างแชร์และจับคู่ เลข 1 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้"><figcaption>ภาพ ข แชร์และจับคู่</figcaption></figure>
 <figure><img style="max-height:100px" src="img/steps/s09/s09-mode2-2-owner-secret.webp" alt="ภาพ ค ตั้งรหัสลับของเจ้าของ เลข 1 ช่องรหัสลับ เลข 2 ช่องพิมพ์ซ้ำ เลข 3 ปุ่มตั้งรหัสลับและล็อกเลย"><figcaption>ภาพ ค ตั้งรหัสลับของเจ้าของ</figcaption></figure>
@@ -717,6 +725,10 @@ def send():           # บรรทัด 529-532 (ย่อ)
 <p><b>ระดับของจอทั้งระบบ</b> Scene ทั้งหน้างาน = L1 จอหลักของ Eva = L2 หน้าค่าเซนเซอร์หนึ่งตัว = L3 ช่อง TERMINAL = L4 สายฟาร์มเทียบ <code>hmi-farm-scene-basic</code> กับ <code>hmi-farm-3level-reterminal</code> สายอาคารเทียบ <code>hmi-building-scene-basic</code> กับ <code>hmi-building-3level-reterminal</code></p>
 </div>
 
+---
+
+## จอแย่ vs จอดี: เตือนด้วยสีอย่างเดียว กับรูปทรงคู่สี (ต่อ)
+
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b><br>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง): คนตาบอดสีอ่านจอได้ ลดความเสี่ยงด้านความปลอดภัย. เห็นด้วยไหม เพราะอะไร</div>
 
 <div class="credit">ภาพจาก BENTO Emulator สีเทาเป็นปกติ: ABB (2017) และ ASM Consortium ห้ามใช้สีอย่างเดียว: WCAG 1.4.1<br>ตัวเลขจากผู้ผลิต (ABB 2017): ผู้ควบคุมที่ใช้จอแบบ high-performance HMI มีโอกาสเห็นความผิดปกติก่อนสัญญาณเตือนมากกว่าราว 5 เท่า ABB อ้างงานวิจัยที่ไม่ระบุชื่อ <a href="https://library.e.abb.com/public/586c4f81ad7c481399ca9ff22a38d966/2VAA008549_Four%20pillars%20of%20operator%20effectiveness_082017.pdf" target="_blank">ABB, Four pillars of operator effectiveness (2017)</a></div>
@@ -755,6 +767,10 @@ def send():           # บรรทัด 529-532 (ย่อ)
 </div>
 </div>
 
+---
+
+## LVGL ขั้น 8: ลำดับจอ 3 ระดับ และเตือนด้วยรูปทรงคู่สี (ต่อ)
+
 <div class="no" style="font-size:.66em">ตัวอย่างนี้เขียนด้วยคำสั่ง <code>ui</code> ที่เรามี (ภาพพื้นหลัง ป้าย ปุ่ม) หัวไฟล์บอกว่าทำตามแนว ISA-101 (ลำดับจอ) และ ISA-18.2 (เตือน) ส่วน style, flex/grid, <code>lv_timer</code> และการเลือกฟอนต์ของ LVGL ตัวเต็ม <code>ui</code> ไม่มี ดูเป็นแนวคิดจากแผนภาพ ส่วน PLC จาก Scene เปิดในคาบ 10 วันนี้ส่วนนั้นขึ้น SIM</div>
 
 ---
@@ -783,6 +799,10 @@ def send():           # บรรทัด 529-532 (ย่อ)
 <div class="quest"><b class="lv">ผสมจริง + จำลอง</b> บอร์ดหรือ Emulator อ่านค่าจากอุปกรณ์จำลองของ Scene<br><b>ทำ:</b> ฟาร์มผัก: ตัวอย่าง <code>hmi-farm-scene-basic</code> ฟังหัวข้อ <code>farm/field/soil1</code> ค่าอยู่ใต้คีย์ <code>soil</code> สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์<br><b>ควรเห็น:</b> แถว <code>farm/field/soil1</code> ในแผงข้อความ MQTT ช่อง <b>ที่มา</b> เป็น <b>Scene</b> พร้อมป้าย <b>จำลอง</b> (<code>T_SOIL</code> บรรทัด 80 ของ <code>hmi-farm-scene-basic</code>)<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าค่าดิน (หรือค่าของสายตัวเอง) บนจอมาจากหัวข้อไหน และเป็นของจำลอง</div>
 
 <div class="tip">ช่อง <b>ที่มา</b> บอกว่าค่ามาจากไหน: <b>บอร์ด</b> มาจากบอร์ดหรือโปรแกรมที่จับคู่ <b>Scene</b> กับป้าย <b>จำลอง</b> คือ Scene สร้างเอง ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
+
+---
+
+## ผสมจริง + จำลอง ขั้น A และโบรกเกอร์ห้องเรียน broker.bentoedge.com (ต่อ)
 
 <div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าบอร์ดและจอใช้ broker ของ Scene ที่จับคู่<br><b>ทำ:</b> Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียนทำหน้าที่เดียวกับการ์ด <b>ห้องร่วม</b> ในกิจกรรม 4 คือเป็นจุดกลางที่ทุกเครื่องมาพบกัน<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของงานผ่าน broker ของ Scene ที่จับคู่</div>
 
