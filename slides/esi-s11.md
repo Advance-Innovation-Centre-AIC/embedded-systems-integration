@@ -769,6 +769,9 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ถูกปฏิเสธ: จับคู่ใหม่ บทบาท <b>ผู้ควบคุม</b> และชื่อต้องเป็น <code>bento-eva-board</code> <code>cannot reach</code>: Wi-Fi คนละวง หรือใส่พอร์ตบนแผ่นรหัสเป็นค่าที่สาม <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP&gt;", &lt;พอร์ต&gt;)</code></div>
 
+<div class="play" style="display:block"><div class="tip" style="font-size:.62em">ไฟ LED2 / LED3 เป็น 0 เพราะตัวอย่างนี้สั่งเฉพาะ LED1 ลองเพิ่มบรรทัดในกล่องใต้ <code>led_red = gpio.led(0)</code> ในโปรแกรม รันใหม่ แล้วดูการ์ดเปลี่ยน</div></div>
+<pre style="font-size:.78em;margin:.2em 0;padding:.35em .9em"><code>gpio.led(1).on()</code></pre>
+
 ---
 
 
