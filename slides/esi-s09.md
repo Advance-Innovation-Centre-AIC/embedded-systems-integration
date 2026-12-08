@@ -626,20 +626,25 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 ---
 
-## กิจกรรม 4 (2/3) โหมด 2 บอร์ดจริงใน Wi-Fi เดียวกัน: แชร์ Scene ด้วยรหัสลับ (ต่อ)
+## กิจกรรม 4 (2/3) โหมด 2 บอร์ดจริงใน Wi-Fi เดียวกัน: แชร์ Scene ด้วยรหัสลับ (ต่อ 1)
 
-<div class="quad">
-<figure><img style="max-height:100px" src="img/steps/s09/s09-p21b-set-secret-0073.webp" alt="ภาพ ข หน้าต่าง Sharing and pairing เลข 1 ปุ่ม Set a secret then share on this network"><figcaption>ภาพ ข แชร์และจับคู่ (Scene 0.7.3 ภาษาอังกฤษ)</figcaption></figure>
-<figure><img style="max-height:100px" src="img/steps/s09/s09-mode2-2-owner-secret.webp" alt="ภาพ ค ตั้งรหัสลับของเจ้าของ เลข 1 ช่องรหัสลับ เลข 2 ช่องพิมพ์ซ้ำ เลข 3 ปุ่มตั้งรหัสลับและล็อกเลย"><figcaption>ภาพ ค ตั้งรหัสลับของเจ้าของ</figcaption></figure>
-<figure><img style="max-height:100px" src="img/steps/s09/s09-mode2-3-share-now.webp" alt="ภาพ ง แชร์ในเครือข่ายนี้เลยไหม เลข 1 ปุ่มแชร์ตอนนี้"><figcaption>ภาพ ง แชร์ตอนนี้</figcaption></figure>
-<figure><img style="max-height:100px" src="img/steps/s09/s09-mode2-4-pair-hub.webp" alt="ภาพ จ แชร์และจับคู่หลังแชร์แล้ว ปุ่มจับคู่บอร์ด เปิดห้องด้วยรหัส และเลข 1 จับคู่ BENTO IDE"><figcaption>ภาพ จ ควรเห็นหลังแชร์</figcaption></figure>
+<div style="display:flex;gap:14px;align-items:flex-start;justify-content:center;margin-top:.4em">
+<figure><img style="height:210px;width:auto;max-height:none;object-fit:contain" src="img/steps/s09/s09-p21b-set-secret-0073.webp" alt="ภาพ ข หน้าต่าง Sharing and pairing เลข 1 ปุ่ม Set a secret then share on this network"><figcaption>ภาพ ข แชร์และจับคู่ (Scene 0.7.3 ภาษาอังกฤษ)</figcaption></figure>
+<figure><img style="height:210px;width:auto;max-height:none;object-fit:contain" src="img/steps/s09/s09-mode2-2-owner-secret.webp" alt="ภาพ ค ตั้งรหัสลับของเจ้าของ เลข 1 ช่องรหัสลับ เลข 2 ช่องพิมพ์ซ้ำ เลข 3 ปุ่มตั้งรหัสลับและล็อกเลย"><figcaption>ภาพ ค ตั้งรหัสลับของเจ้าของ</figcaption></figure>
 </div>
-
-<div class="warn" style="font-size:.62em;margin:.2em 0"><b>ก่อนกด แชร์ตอนนี้:</b> บอร์ดที่ต่ออยู่จะหลุดแล้วต่อใหม่ และเครื่องใน Wi-Fi/LAN เดียวกันจะเห็น Scene (เข้าได้เฉพาะที่จับคู่) Scene ไม่แสดงรหัสลับอีก เก็บไว้ในที่ปลอดภัย อย่าใช้รหัสผ่านจริงของตัวเอง</div>
 
 ---
 
-## กิจกรรม 4 (2/3) โหมด 2 บอร์ดจริงใน Wi-Fi เดียวกัน: แชร์ Scene ด้วยรหัสลับ (ต่อ) (ต่อ)
+## กิจกรรม 4 (2/3) โหมด 2 บอร์ดจริงใน Wi-Fi เดียวกัน: แชร์ Scene ด้วยรหัสลับ (ต่อ 2)
+
+<div style="display:flex;gap:18px;align-items:flex-start;justify-content:center;margin-top:.4em">
+<figure><img style="height:210px;width:auto;max-height:none;object-fit:contain" src="img/steps/s09/s09-mode2-3-share-now.webp" alt="ภาพ ง แชร์ในเครือข่ายนี้เลยไหม เลข 1 ปุ่มแชร์ตอนนี้"><figcaption>ภาพ ง แชร์ตอนนี้</figcaption></figure>
+<div style="flex:1;align-self:center"><div class="warn" style="font-size:.8em;margin:0"><b>ก่อนกด แชร์ตอนนี้:</b> บอร์ดที่ต่ออยู่จะหลุดแล้วต่อใหม่ และเครื่องใน Wi-Fi/LAN เดียวกันจะเห็น Scene (เข้าได้เฉพาะที่จับคู่) Scene ไม่แสดงรหัสลับอีก เก็บไว้ในที่ปลอดภัย อย่าใช้รหัสผ่านจริงของตัวเอง</div></div>
+</div>
+
+---
+
+## กิจกรรม 4 (2/3) โหมด 2 บอร์ดจริงใน Wi-Fi เดียวกัน: แชร์ Scene ด้วยรหัสลับ (ต่อ 3)
 
 <div class="shot"><img src="img/steps/s09/s09-crop-share-done.webp" alt="หน้าต่างแชร์และจับคู่หลังแชร์แล้ว หัวเขียนแชร์แล้ว เฉพาะที่จับคู่ มีปุ่มจับคู่บอร์ด เปิดห้องด้วยรหัส และจับคู่ BENTO IDE" style="max-height:130px"></div>
 <div class="credit">ภาพ จ จาก BENTO Scene (ขยายจากหน้าต่างจริง) กรอบแดง ① คือปุ่มที่วันนี้ห้ามกด</div>
