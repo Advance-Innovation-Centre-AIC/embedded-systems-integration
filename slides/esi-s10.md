@@ -1524,9 +1524,9 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 7">
-<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> จด <b>คำนำหน้าหัวข้อ</b></span><img src="img/steps/s10/st-sc_prefix-8.webp" alt="ช่อง คำนำหน้าหัวข้อ ในแผงต่อบอร์ด เลข 8"></li>
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> จด <b>คำนำหน้าหัวข้อ</b> (ภาพเป็นของระบบอื่นจึงเห็น <code>tiny/</code> ของเราขึ้นต้น <code>myta</code>)</span><img src="img/steps/s10/st-sc_prefix-8.webp" alt="ช่อง คำนำหน้าหัวข้อ ในแผงต่อบอร์ด เลข 8"></li>
 <li><span>ใน <b>BENTO Scene</b> กด <b>ไฟล์</b> อีกครั้ง แล้วทำข้อ 2–7 ซ้ำด้วยค่าเดิม</span><img src="img/steps/s10/st-file_btn-9.webp" alt="ปุ่ม ไฟล์ บนแถบบน เลข 9"></li>
-<li><span>ใน <b>BENTO Scene</b> จดคำนำหน้าของสำเนาที่สอง</span><img src="img/steps/s10/st-sc_prefix-10.webp" alt="ช่อง คำนำหน้าหัวข้อ ในแผงต่อบอร์ด เลข 10"></li>
+<li><span>ใน <b>BENTO Scene</b> จดคำนำหน้าของสำเนาที่สอง (ภาพช่องเดียวกัน 4 ตัวท้ายของเราต่างจากข้อ 8)</span><img src="img/steps/s10/st-sc_prefix-10.webp" alt="ช่อง คำนำหน้าหัวข้อ ในแผงต่อบอร์ด เลข 10"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> คำนำหน้าขึ้นต้น <code>myta</code> ทั้งคู่ แต่ 4 ตัวท้ายไม่เหมือนกัน และมีไฟล์ <code>my-tank.bentoscene</code> กับ <code>my-tank-2.bentoscene</code> โปรเจกต์ใหม่จึงต้องได้ 5 บรรทัดใหม่ทุกครั้ง</div>
 </div>
