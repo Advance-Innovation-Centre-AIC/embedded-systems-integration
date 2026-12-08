@@ -1174,7 +1174,7 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 </ol>
 </div>
 
-<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE</div>
+<div class="credit">ภาพจาก BENTO Scene ที่แชร์แล้ว (IP ปิดทึบ) และ BENTO IDE</div>
 
 ---
 
@@ -1545,11 +1545,11 @@ C `id !== S.pending.id` → ack ที่ id ตรงเท่านั้น �
 <ol class="steps" style="counter-reset:st 0">
 <li><span><span class="t"><b class="app">BENTO Scene</b> แผง <b>ต่อบอร์ด</b> จดช่อง <b>IP เครื่องนี้</b> (ขึ้น 127.0.0.1: ดู IP ในตั้งค่าเครือข่ายของเครื่อง)</span><img src="img/steps/s12/click/phone-01.webp" alt="เลข 1 ช่อง IP เครื่องนี้"></span></li>
 <li><span><span class="t">บน <b>มือถือ</b> (Wi-Fi วงเดียวกัน) เปิด Chrome พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code></span><img src="img/steps/s12/click/phone-02.webp" alt="เลข 2 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊กตามด้วย 8000"></span></li>
-<li><span><span class="t"><b class="app">มือถือ</b> ส่งค่าอันตราย แล้วดูแถบแดงบน <b>มือถือ</b></span><img src="img/steps/s12/click/phone-03.webp" alt="เลข 3 แถบแดงอันตรายบนจอขนาดมือถือ"></span></li>
+<li><span><span class="t">ทำค่าอันตราย (MQTT Explorer ตามทาง B ขั้น 8–22 หรือหมุนลูกบิดบอร์ดที่ต่อโบรกเกอร์แล้ว) แล้วดูแถบแดงบน <b>มือถือ</b></span><img src="img/steps/s12/click/phone-03.webp" alt="เลข 3 แถบแดงอันตรายบนจอขนาดมือถือ"></span></li>
 </ol>
 </div>
 
-<div class="credit">ภาพจาก Chrome บนโน้ตบุ๊ก (โหมดจำลองมือถือ) ไม่ใช่ภาพจากมือถือจริง</div>
+<div class="credit">ภาพจาก Chrome บนโน้ตบุ๊ก (โหมดจำลองมือถือ) ภาพขั้น 3 ต่อโบรกเกอร์ทดสอบ ไม่ใช่ภาพจากมือถือจริง</div>
 
 ---
 
@@ -1565,7 +1565,7 @@ C `id !== S.pending.id` → ack ที่ id ตรงเท่านั้น �
 
 <div class="see"><b>ผ่านเมื่อ</b> มือถือจริงแสดงค่าจริง (ไม่ใช่ demo) แถบเตือน และได้ <code>ack</code> · บอกได้ว่าทางที่เลือกใครอ่านข้อมูลนี้ได้บ้าง</div>
 
-<div class="credit">ภาพจากแม่แบบแอปโหมดทดลอง หน้าจอเหมือนตอนต่อบอร์ด</div>
+<div class="credit">ภาพจากแม่แบบแอปในโหมด class ต่อโบรกเกอร์ทดสอบ (ภาพกล่องยืนยันขั้น 5 จากโหมดทดลอง ของจริงหัวข้อมี bento/&lt;ชื่อผู้ใช้&gt;/ นำหน้า)</div>
 
 ---
 
@@ -1663,7 +1663,7 @@ C `id !== S.pending.id` → ack ที่ id ตรงเท่านั้น �
 </ol>
 </div>
 
-<div class="see">ในภาพคือรายการหลังเพิ่มแล้ว (มีหัวข้ออื่นของคนถ่ายอยู่ด้วย)</div>
+<div class="see">ภาพขั้น 16 ถ่ายหลังเพิ่มแล้ว (มีหัวข้ออื่นของคนถ่ายอยู่ด้วย)</div>
 
 <div class="credit">ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</div>
 
