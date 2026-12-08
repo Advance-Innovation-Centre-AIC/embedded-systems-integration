@@ -647,9 +647,9 @@ Embedded Systems Integration คาบ 9 จาก 15
 ## กิจกรรม 4 (2/3) โหมด 2 บอร์ดจริงใน Wi-Fi เดียวกัน: แชร์ Scene ด้วยรหัสลับ (ต่อ 3)
 
 <div class="shot"><img src="img/steps/s09/s09-p24e-shared-on-0073.webp" alt="หน้าต่าง Sharing and pairing หลังแชร์แล้ว หัว Shared · paired only มีปุ่ม Pair a board, Open a room with a code และ Pair BENTO IDE เลข 1 ข้างปุ่ม Pair BENTO IDE" style="max-height:200px"></div>
-<div class="credit">ภาพ จ จาก BENTO Scene 0.7.3 ป้ายเป็นภาษาอังกฤษ ① คือปุ่ม Pair BENTO IDE ที่วันนี้ห้ามกด</div>
+<div class="credit">ภาพ จ จาก BENTO Scene 0.7.3 ป้ายเป็นภาษาอังกฤษ ① คือปุ่ม Pair BENTO IDE (คาบนี้ยังไม่ใช้)</div>
 
-<div class="see" style="background:#e8f5e9;border-left:6px solid #2e7d32;border-radius:8px;padding:.2em .7em;margin-top:.2em;font-size:.62em"><b>ควรเห็น (ภาพ จ)</b> หัวหน้าต่างขึ้น <b>แชร์แล้ว · เฉพาะที่จับคู่</b> (ในภาพคือ Shared · paired only ตัวหนังสือสีขาว) มี 3 ปุ่ม <b>จับคู่บอร์ด</b> <b>เปิดห้องด้วยรหัส</b> และ <b>จับคู่ BENTO IDE</b> วันนี้ห้ามกดปุ่มไหน (<b>จับคู่ BENTO IDE</b> ทำให้ชิ้นใน Scene 0.7.3 ค้างที่ 0) กลับไปตัวช่วย กด <b>ตรวจอีกครั้ง</b> ข้อ 2 เปลี่ยนเป็น ✓<br><b>เลิกแชร์</b> (ก่อนงานรวมทาง Emulator และก่อนปิดเครื่อง): <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> › <b>ใครเชื่อมต่อได้</b> เลือก <b>เครื่องนี้เท่านั้น</b> › กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b> ป้ายกลับเป็น <b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b></div>
+<div class="see" style="background:#e8f5e9;border-left:6px solid #2e7d32;border-radius:8px;padding:.2em .7em;margin-top:.2em;font-size:.62em"><b>ควรเห็น (ภาพ จ)</b> หัวหน้าต่างขึ้น <b>แชร์แล้ว · เฉพาะที่จับคู่</b> (ในภาพคือ Shared · paired only ตัวหนังสือสีขาว) มี 3 ปุ่ม <b>จับคู่บอร์ด</b> <b>เปิดห้องด้วยรหัส</b> และ <b>จับคู่ BENTO IDE</b> ปุ่ม <b>จับคู่บอร์ด</b> ใช้ในการ์ดจับคู่ ส่วน <b>จับคู่ BENTO IDE</b> คาบนี้ยังไม่ใช้ กลับไปตัวช่วย กด <b>ตรวจอีกครั้ง</b> ข้อ 2 เปลี่ยนเป็น ✓<br><b>เลิกแชร์</b> (ก่อนงานรวมทาง Emulator และก่อนปิดเครื่อง): <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> › <b>ใครเชื่อมต่อได้</b> เลือก <b>เครื่องนี้เท่านั้น</b> › กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b> ป้ายกลับเป็น <b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b></div>
 
 <div class="ifnot" style="font-size:.64em"><b>ถ้าไม่เห็นแบบนี้:</b> ปุ่ม <b>ตั้งรหัสลับและล็อกเลย</b> ไม่ทำงาน ตรวจว่าสองช่องพิมพ์ตรงกันและยาวพอ อย่าใส่รหัสลับในภาพหรือคลิป</div>
 
@@ -816,7 +816,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 </div>
 <div>
 <ol class="steps" start="3" style="font-size:.7em;counter-reset:st 2">
-<li><span>แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> คัดลอกกล่อง ลากเลือกบรรทัด 1–6 ใน IDE แล้ววางทับ บรรทัด <code>BROKER</code> ต้องเป็น <code>127.0.0.1</code></span></li>
+<li><span>แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> คัดลอกกล่อง ลากเลือกบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>) ใน IDE วางทับ เช็ก: บรรทัด 1 คือ <code>BROKER = "127.0.0.1"</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
 <li><span>กด <b>Run on Emulator</b> แล้วกด <b>เริ่ม</b> ภารกิจของสาย</span></li>
 </ol>
 <div class="boss" style="font-size:.72em"><b>ผ่านเมื่อ (โค้ชดู):</b> สายบนหัวจอ (① สายบรรจุขวด PET) ตรงกับระบบใน Scene (② PET Bottling Line) และชื่อบอร์ดขึ้นใต้ <b>บอร์ด</b> (Boards) ว่า <b>ต่อแล้ว</b> (Connected ③)<br>ภาพหยุดที่ขั้นนี้: จอยังเป็น SIM และ Scene ยังรอค่าแรก สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจ โค้ชเฉลยบนจอ</div>

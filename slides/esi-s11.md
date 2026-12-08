@@ -346,11 +346,29 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="think" style="font-size:.66em;margin:.2em 0"><b>อธิบาย 2 นาที:</b> บอกเพื่อนว่าการ์ด 3 ใบของตัวช่วย (Emulator บนเครื่องเดียวกัน, บอร์ดจริงใน Wi-Fi เดียวกัน, ห้องร่วม) ต่างกันที่ใครต่อกับใคร และทำไมวันนี้ใช้ใบแรกใบเดียว</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> กิจกรรม 1 ใช้โหมด 1 อย่างเดียว อย่ากด <b>จับคู่ BENTO IDE</b> ในแผง <b>แชร์และจับคู่</b> ถ้าจับคู่ ตัวอย่างจะส่งไปใต้ <code>esi/dev/&lt;ชื่อ&gt;/</code> แต่ชิ้นในไฟล์นี้ฟัง <code>esi/eva1/state</code> กับ <code>esi/rt1/state</code> จึงค้าง 0</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> กิจกรรม 1 ใช้โหมด 1 อย่างเดียว ไม่ต้องกด <b>จับคู่ BENTO IDE</b> ในแผง <b>แชร์และจับคู่</b> (ทางจับคู่เป็นทางเลือก ใช้กับ Emulator อยู่หน้าถัดไป)</div>
 
 <div class="shot"><img src="img/steps/s11/s11-crop2-mode1-cards.webp" alt="การ์ดโหมด 1 Emulator บนเครื่องเดียวกัน เลข 1 ที่ถูกเลือก" style="max-height:150px"></div>
 <div class="credit">ภาพจาก BENTO Scene การ์ดตัวช่วยต่อบอร์ด การ์ดแรกคือโหมด 1</div>
 
+
+---
+
+## กิจกรรม 1 ทางเลือก (Scene 0.7.4): จับคู่ Emulator แทนการวาง 5 บรรทัด
+
+<!-- emu-ok: การจับคู่ BENTO IDE ให้ที่อยู่ Scene แก่ Emulator เท่านั้น บอร์ดจริงไม่ได้รับ -->
+
+<ol class="steps" style="font-size:.8em">
+<li><span>ใน <b>Scene</b> ที่ตั้งรหัสลับแล้ว (คาบ 9) เปิด <b>แชร์และจับคู่</b> กด <b>จับคู่ BENTO IDE</b> คัดลอกข้อความ QR (ห้ามโพสต์หรือส่งภาพต่อ)</span></li>
+<li><span>ใน <b>BENTO IDE</b> กดปุ่ม <b>BENTO Scene</b> วางในช่อง <b>QR text</b> กด <b>Pair</b></span></li>
+<li><span>เลือกบอร์ด PSoC Edge Eval Kit เปิด <a href="https://ide.bentoedge.com/?example=esi-eva-board-to-scene" target="_blank"><code>esi-eva-board-to-scene</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b> ไม่ต้องวางบรรทัดใด</span></li>
+<li><span>ลากลูกบิดใน Emulator ดูชิ้น <b>Eva Kit</b> ใน Scene ขยับตาม</span></li>
+</ol>
+
+<div class="shot"><img src="img/steps/s09/s09-p24e-shared-on-0073.webp" alt="หน้าต่าง Sharing and pairing เลข 1 ข้างปุ่ม Pair BENTO IDE" style="max-height:130px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 ① ปุ่มของข้อ 1</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ชิ้นค้าง 0 ดูว่า Scene เป็นรุ่น 0.7.4 ขึ้นไป หรือจับคู่ใหม่ที่ข้อ 1–2 บอร์ดจริงใช้ทางนี้ไม่ได้ ให้ทำตามการ์ดจับคู่ของคาบ 9</div>
 
 ---
 <!-- emu-ok: b โหมด 1 ของ Scene สอนบน Emulator ที่อยู่เครื่องเดียวกับ Scene -->
@@ -361,7 +379,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="play" style="display:block">
 <ol class="steps" style="font-size:.9em">
 <li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> (ถ้ายังไม่เลือก ลิงก์จะขึ้น "Pick your board first") แล้วกด <b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=esi-eva-board-to-scene" target="_blank"><code>esi-eva-board-to-scene</code></a> กด <b>Open in Python</b> หาไม่เจอ: เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>sessions/s11-scene-integration/eva-board-to-scene.py</code></a> ในรีโปคอร์ส คัดลอกทั้งไฟล์วางแทนโค้ดในแท็บ <b>Python</b></span></li>
-<li><span>ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code>) แล้ววาง 5 บรรทัดที่คัดลอกมาทับ</span></li>
+<li><span>ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code>) แล้ววาง 5 บรรทัดที่คัดลอกในกิจกรรม 1 (2/5) ทับ (บรรทัด 1 ขึ้นต้น <code>BROKER =</code>)</span></li>
 <li><span>เลือกบอร์ด <b>PSoC Edge Eval Kit</b> แล้วกด <b>Run on Emulator</b></span></li>
 </ol>
 </div>
@@ -409,7 +427,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play" style="display:block">
 <ol class="steps" style="font-size:.9em">
-<li><span><b>เลือกบอร์ด BENTO RPi (reTerminal) ในหน้า Welcome ก่อน</b> (ถ้ายังไม่เลือก ลิงก์จะขึ้น "Pick your board first") แล้วกด <b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=esi-reterminal-board-to-scene" target="_blank"><code>esi-reterminal-board-to-scene</code></a> กด <b>Open in Python</b> หาไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/reterminal-board-to-scene.py" target="_blank"><code>sessions/s11-scene-integration/reterminal-board-to-scene.py</code></a> จากรีโปคอร์สมาวางแทน แล้ววาง 5 บรรทัดเดิมทับบรรทัด 1–6</span></li>
+<li><span><b>เลือกบอร์ด BENTO RPi (reTerminal) ในหน้า Welcome ก่อน</b> (ถ้ายังไม่เลือก ลิงก์จะขึ้น "Pick your board first") แล้วกด <b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=esi-reterminal-board-to-scene" target="_blank"><code>esi-reterminal-board-to-scene</code></a> กด <b>Open in Python</b> หาไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/reterminal-board-to-scene.py" target="_blank"><code>sessions/s11-scene-integration/reterminal-board-to-scene.py</code></a> จากรีโปคอร์สมาวางแทน แล้ววาง 5 บรรทัดที่คัดลอกในกิจกรรม 1 (2/5) ทับบรรทัด 1–6</span></li>
 <li><span>เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> แล้วกด <b>Run on Emulator</b></span></li>
 </ol>
 </div>

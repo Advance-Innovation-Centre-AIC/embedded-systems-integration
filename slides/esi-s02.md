@@ -729,28 +729,28 @@ touch_count += 1                      # บรรทัด 94
 
 ---
 
-## กิจกรรม 4 (2/3) ต่อ Emulator เข้ากับ Scene ด้วยบ้านโซลาร์ (ไม่แก้โค้ด)
+## กิจกรรม 4 (2/3) ต่อ Emulator เข้ากับ Scene ด้วยบ้านโซลาร์ (ไม่ต้องเขียนโค้ด)
 
 <!-- emu-ok: สอนโหมด 1 ของ Scene ต่อ Emulator เข้ากับ Scene บนเครื่องเดียวกัน -->
 
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-energy-scene-basic.webp" alt="จอบ้านโซลาร์ใน Emulator" style="max-height:270px"></div>
-<div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a> · ภาพนี้ก่อนวางโค้ด ป้ายบนจอยังเป็น SIM</div>
+<div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a> · ภาพก่อนวาง 5 บรรทัด ป้ายบนจอยังเป็น SIM</div>
 </div>
 <div>
 <p style="font-size:.82em"><b>เป้า</b> ป้ายบนจอจำลองเปลี่ยนจาก SIM เป็น LIVE ด้วยโหมด 1 ที่เห็นในกิจกรรม 2</p>
 <ol class="steps">
-<li><span>Scene เปิดระบบพลังงาน (บ้านโซลาร์) แผง <b>ต่อบอร์ด</b> กด <b>วิธีต่อบอร์ดใหม่</b> กดไอคอน <b>คัดลอก</b> ที่กล่องโค้ด 5 บรรทัด</span></li>
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วIDE เปิด <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a> ด้วย <b>Open in Python</b></span></li>
-<li><span>วางทับบรรทัด 1–5 (<code>SCENE_IP</code> ถึง <code>PLC_PORT</code>)</span></li>
+<li><span>ใน <b>Scene</b> เปิดระบบพลังงาน (บ้านโซลาร์) แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> กดไอคอน <b>คัดลอก</b> ที่กล่อง 5 บรรทัด</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a> ด้วย <b>Open in Python</b></span></li>
+<li><span>ใน IDE ลากเลือก <b>บรรทัด 1–6</b> (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>) แล้ววาง 5 บรรทัด<b>ที่คัดลอกในข้อ 1</b> ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
 <li><span>กด <b>Run on Emulator</b> Chrome ถาม กด <b>Allow</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ป้าย <b>LIVE</b> และบอร์ดจาก Emulator ขึ้นในแผงต่อบอร์ดของ Scene</div>
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น SIM แปลว่ายังไม่ได้กด Allow หรือวาง 5 บรรทัดไม่ครบ ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น SIM แปลว่ายังไม่ได้กด Allow หรือเลือกไม่ครบบรรทัด 1–6 ก่อนวาง ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
 
 ---
 

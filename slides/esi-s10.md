@@ -531,7 +531,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <ol class="steps">
 <li><span>ใน BENTO IDE กด <b>Examples</b> ค้น id ตัวอย่างระดับกลางของสายเรา (ตัวระดับกลางเป็นของ Dev Kit ไม่ขึ้นในช่องค้นของ Eva ใช้ลิงก์ของสาย) กด <b>Open in Python</b></span></li>
 <li><span>ที่ Scene กด <b>เปลี่ยนระบบ</b> เลือกระบบของสายเรา แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้วกดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด</span></li>
-<li><span>ใน IDE เลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code> วางทับ แล้วกด <b>Run on Emulator</b></span></li>
+<li><span>ใน IDE เลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code> วางกล่องที่คัดลอกในข้อ 2 ทับ (บรรทัด 1 ขึ้นต้น <code>BROKER =</code>) แล้วกด <b>Run on Emulator</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แผง <b>ต่อบอร์ด</b> ขึ้นชื่อบอร์ดของตัวอย่าง (ในภาพ <code>bento-pos-basic-…</code>) พร้อมคำว่า <b>Connected</b></div>
 <!-- emu-ok: c ต่อ Emulator เข้า Scene ก่อน Scene 0.7.4 บอร์ดที่จับคู่ส่งใต้ dev/ ภารกิจจึงตัดสินบน Emulator -->
@@ -591,7 +591,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ชื่อคำเตือนหายไป 1 ตัวอักษร จอยังเตือนอยู่ไหม แล้วภารกิจจะตัดสินว่าอะไร</div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a> กด <b>Open in Python</b> วาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 กด <b>Run on Emulator</b> แล้วให้ภารกิจ <code>fridge_door</code> ตัดสินก่อน 1 ครั้งโดยยังไม่แก้</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a> กด <b>Open in Python</b> วาง 5 บรรทัดที่คัดลอกจาก Scene (ขั้น 1 ข้อ 2) ทับบรรทัด 1–6 กด <b>Run on Emulator</b> แล้วให้ภารกิจ <code>fridge_door</code> ตัดสินก่อน 1 ครั้งโดยยังไม่แก้</span></li>
 <li><span>แก้บรรทัด 394 จาก <code>a.append("fridge_door_open")</code> เป็น <code>a.append("fridge_door_opn")</code> (ตัวอักษร e หายไป 1 ตัว)</span></li>
 <li><span>กด <b>Run on Emulator</b> อีกครั้ง ที่ Scene กด <b>เริ่ม</b> ภารกิจ <code>fridge_door</code> ใหม่ อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span></li>
 </ol>
@@ -687,7 +687,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <ol class="steps">
 <li><span>Scene: ระบบที่มี PLC จุด PLC สีเขียว จด <b>Modbus TCP</b> และ <b>Unit ID</b></span></li>
 <li><span>แผงรีจิสเตอร์ › <b>ค่าวัด</b> › ช่องระดับถังหรือขวดดี ÷10 เทียบการ์ด</span></li>
-<li><span>IDE: เปิดตัวอย่าง Modbus › <b>Open in Python</b> › วางกล่อง 5 บรรทัดทับบรรทัด 1–6 › <b>Program to Device</b> ลง reTerminal (ครั้งแรกใส่ BENTO PIN) ได้คอลัมน์ที่ 3 และการ์ด <b>บอร์ดอ่าน PLC</b> นับเพิ่ม <b>บอร์ดมีปัญหา: Run on Emulator</b></span></li>
+<li><span>IDE: เปิดตัวอย่าง Modbus › <b>Open in Python</b> › วาง 5 บรรทัดที่คัดลอกจากแผง <b>ต่อบอร์ด</b> ทับบรรทัด 1–6 › <b>Program to Device</b> ลง reTerminal (ครั้งแรกใส่ BENTO PIN) ได้คอลัมน์ที่ 3 และการ์ด <b>บอร์ดอ่าน PLC</b> นับเพิ่ม <b>บอร์ดมีปัญหา: Run on Emulator</b></span></li>
 <li><span>เล่นเหตุ 1 อย่าง แล้วกด <b>รีเซ็ตระบบ</b> จดค่าทั้งสามช่วง</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตาราง 3 แถว (ก่อนเหตุ หลังเหตุ หลังรีเซ็ต) × 2 คอลัมน์ (การ์ด, แผง ÷10) ต่างกันไม่เกิน 0.1</div>
@@ -919,7 +919,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <div class="play">
 <div>
 <div class="shot"><img src="img/guide/p7_farm_s7.webp" alt="โหมดสร้าง เลือกบ่อน้ำ PD-1 แผงเพิ่มอุปกรณ์ขึ้นที่มุมขวาล่าง" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO Scene โหมดสร้าง เลือกบ่อน้ำ PD-1 แล้วแผง <b>เพิ่มอุปกรณ์</b> ขึ้นที่มุมขวาล่าง คู่มือฯ บทที่ 12–13</div>
+<div class="credit">ภาพจาก BENTO Scene โหมดสร้าง เลือกบ่อน้ำ PD-1 แผง <b>เพิ่มอุปกรณ์</b> อยู่มุมขวาล่าง คู่มือฯ บท 12–13</div>
 </div>
 <div>
 <p style="font-size:.72em;margin:0 0 .2em"><b>เริ่มจากสำเนาที่ใกล้ที่สุด</b> บ่อเลี้ยงปลา ← ฟาร์มผัก, ร้านแพ็กของขาย ← ศูนย์กระจายสินค้าห้องเย็น, ติดตามแม่พิมพ์ข้ามสถานี ← ส่วนเครื่องจักรโรงงาน สำเนาพาภารกิจและเหตุขัดข้องของต้นแบบมาด้วย ฉากเปล่าต้องเริ่มเองทุกอย่าง</p>
@@ -927,7 +927,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <li><span><b>ทั้งทีม</b> สร้างสำเนา 1 ไฟล์ → <b>Cmd+S</b> (Windows: Ctrl+S) → ส่ง <code>.bentoscene</code> ให้เพื่อน</span></li>
 <li><span><b>งานของฉัน</b> เปิดบนเครื่องตัวเอง → <b>B</b> → วางชิ้นของจุดที่ฉันดูแล → <b>Enter</b> ตั้งชื่อ</span></li>
 <li><span>เลือกชิ้นเดียว → <b>เพิ่มอุปกรณ์</b> ติ๊ก 1 ตัว → <b>B</b> → <b>Cmd+S</b></span></li>
-<li><span>คัดลอก 5 บรรทัดใหม่ เลือกบรรทัด 1–6 วางทับ → จับคู่ reTerminal ใหม่ (ใส่ BENTO PIN) → <b>Program to Device</b> → <b>LIVE</b> <b>บอร์ดมีปัญหา: Run on Emulator</b></span></li>
+<li><span>คัดลอก 5 บรรทัดใหม่จากแผง <b>ต่อบอร์ด</b> เลือกบรรทัด 1–6 วางทับ → จับคู่ reTerminal ใหม่ (ใส่ BENTO PIN) → <b>Program to Device</b> → <b>LIVE</b> <b>บอร์ดมีปัญหา: Run on Emulator</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> แถบบนเป็นชื่อหน้างานของทีม ชิ้นของฉันมีแถวใน <b>อุปกรณ์และเซนเซอร์ที่ผูก</b> บอกได้ว่าคนหน้างานต้องรู้อะไรจากจุดนั้น <b>บอร์ดมีปัญหา</b> ใช้ Emulator ได้ครบทุกขั้น</div>
 </div>
