@@ -587,7 +587,7 @@ B `a.append("med_cabinet_open")` → บรรทัด 621 แจ้ง `med_ca
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 0">
-<li><span>เปิดแอป <b>BENTO Scene</b> จาก Applications (ยังไม่ติดตั้ง: ทำหน้า "ติดตั้ง BENTO Scene" ก่อน)</span></li>
+<li><span>เปิดแอป <b>BENTO Scene</b> จาก Applications (Windows: เมนู Start) (ยังไม่ติดตั้ง: ทำหน้า "ติดตั้ง BENTO Scene" ก่อน)</span></li>
 <li><span>Scene: กด <b>เปลี่ยนระบบ</b> รายการระบบขึ้น</span></li>
 <li><span>Scene: พิมพ์ชื่อระบบของสายในช่อง <b>ค้นหาระบบ</b> (ชื่ออยู่ในหน้า "สายของฉัน: ชื่อบนจอ")</span></li>
 </ol>
@@ -1212,7 +1212,7 @@ C `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BR
 <li><span>IDE: คลิกการ์ดตัวอย่าง</span></li>
 <li><span>IDE: กด <b>Open in Python</b></span></li>
 </ol>
-<div class="hasb" style="margin-top:0">บอร์ดจริงต้องใช้ Scene ที่แชร์ และทำการ์ดจับคู่ reTerminal ก่อน ตัวอย่าง <code>-scene-basic</code> ของ Dev Kit ห้ามส่งลง reTerminal</div>
+<div class="hasb" style="margin-top:0">บอร์ดจริงต้องใช้ Scene ที่แชร์ และทำการ์ดจับคู่ reTerminal ก่อน ตัวอย่าง <code>-scene-basic</code> ของ Dev Kit ห้ามส่งลง reTerminal<br>เลิกแชร์ไว้ในทางหลัก? แชร์อีกครั้งก่อน: ตั้งค่า › การเชื่อมต่อ › เครือข่าย › <b>ทุกเครื่องในเครือข่าย</b> › <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b></div>
 </div>
 </div>
 
