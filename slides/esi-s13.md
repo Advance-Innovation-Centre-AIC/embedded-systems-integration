@@ -848,8 +848,8 @@ pending, streak = 0, 0
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s13/s13-p27-gap-clean.webp" alt="IDE กับ Emulator ของ hmi-logistics-scene-basic เลข 2 ข้างกรอบบรรทัด 182 ที่แก้ เลขบรรทัด 181 และ 182 อ่านได้ เลข 3 ปุ่ม Run ที่กลายเป็น Stop ตอนกำลังรัน และจอที่ป้ายเตือนเกิน -18 ใหญ่ขึ้น" style="max-height:200px"></div>
-<div class="credit">ภาพขั้นของหน้านี้ เลขในภาพตรงกับเลขขั้น (① ไม่อยู่ในภาพ เลข 3 ชี้ปุ่ม Run ที่กลายเป็น Stop ตอนกำลังรัน) ภาพจาก BENTO IDE และ BENTO Emulator</div>
+<div class="shot"><img src="img/steps/s13/s13-p27-gap-capture-marked.webp" alt="IDE กับ Emulator โปรไฟล์บอร์ด Eval Kit ของ hmi-logistics-scene-basic เลข 2 ข้างบรรทัด 182 ที่แก้เป็น 24, T1 เลขบรรทัด 181 และ 182 อ่านได้ เลข 3 ข้างปุ่ม Stop ที่ขึ้นแทน Run ตอนกำลังรัน และข้างป้ายเตือนเกิน -18 บนจอที่ใหญ่ขึ้น" style="max-height:200px"></div>
+<div class="credit">ภาพขั้นของหน้านี้ เลขในภาพตรงกับเลขขั้น (① ไม่อยู่ในภาพ) ② ข้างบรรทัด 182 ③ ข้างปุ่ม Stop และข้างป้ายเตือนเกิน -18 ภาพจาก BENTO IDE และ BENTO Emulator โปรไฟล์บอร์ด Eval Kit</div>
 <table style="font-size:.56em;width:100%;margin-top:.3em">
 <thead><tr><th>เห็นอะไร</th><th>แปลว่าอะไร</th><th>จะแก้อะไร</th></tr></thead>
 <tbody>
