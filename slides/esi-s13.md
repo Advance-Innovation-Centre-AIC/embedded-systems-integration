@@ -543,8 +543,8 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="play">
 <div>
-<figure class="shot" style="margin:0"><img src="img/course/s13-mqtt-split.webp" alt="แผงข้อความ MQTT สองฝั่ง เลข 1 ปุ่มบวกหัวข้อ เลข 2 ชิปตัวกรองหัวข้อ เลข 3 คอลัมน์ที่มา" style="max-height:180px"><figcaption>ขั้น 3: ① <b>+ หัวข้อ</b> ② ชิปตัวกรอง ③ คอลัมน์ <b>ที่มา</b></figcaption></figure>
-<figure class="shot" style="margin:.3em 0 0"><img src="img/course/s13-prefix-board.webp" alt="แผงต่อบอร์ด เลข 1 ช่องคำนำหน้าหัวข้อ tiny/ เลข 2 ใต้หัวข้อบอร์ด แถวบอร์ดของ Emulator" style="max-height:140px"><figcaption>ขั้น 4: ① <b>คำนำหน้าหัวข้อ</b> ② ใต้หัวข้อ <b>บอร์ด</b></figcaption></figure>
+<figure class="shot" style="margin:0"><img src="img/course/s13-mqtt-source-left.webp" alt="แผงข้อความ MQTT ฝั่งทั้งหมด ระบบฟาร์ม เลข 1 ข้างหัวคอลัมน์ที่มา ทุกแถวขึ้น Scene กับป้าย จำลอง" style="max-height:180px"><figcaption>ขั้น 3: ① คอลัมน์ <b>ที่มา</b> (ภาพนี้เป็นฝั่งทั้งหมด ปุ่ม <b>+ หัวข้อ</b> อยู่ฝั่งขวา ที่เน้นดู)</figcaption></figure>
+<figure class="shot" style="margin:.3em 0 0"><img src="img/course/s13-prefix-board-clean.webp" alt="แผงต่อบอร์ด เลข 1 ช่องคำนำหน้าหัวข้อ tiny/ เลข 2 ข้างแถวบอร์ดของ Emulator ใต้หัวข้อบอร์ด" style="max-height:140px"><figcaption>ขั้น 4: ① <b>คำนำหน้าหัวข้อ</b> ② ใต้หัวข้อ <b>บอร์ด</b></figcaption></figure>
 <div class="credit">ภาพจาก BENTO Scene 0.7.0 ระบบฟาร์ม ภาพนี้เป็นระบบอื่น ในภาพแถวขึ้น Scene กับป้าย จำลอง แถวของเราต้องขึ้น บอร์ด</div>
 </div>
 <div>
@@ -688,13 +688,13 @@ pending, streak = 0, 0
 </div>
 
 <div class="shot"><img src="img/steps/s13/s13-crop-confirm-markers.webp" alt="ตัวอย่าง aiot-s12-02-confirm-n เลข 1 ป้ายยืนยัน 3 รอบ เลข 2 แถบ streak เลข 3 จำนวนครั้งที่เปลี่ยนแล้วของป้ายยืนยัน" style="max-height:120px"></div>
-<div class="credit">ภาพจาก BENTO Emulator aiot-s12-02-confirm-n ขยาย เลขในภาพตรงกับเลขในกล่องข้างล่าง</div>
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง aiot-s12-02-confirm-n กติกาเดียวกับกรอบซ้าย ไฟล์ s11_eva_field_node.py ไม่มีป้ายเหล่านี้</div>
 
 <div class="dots">
 
-① `CONFIRM_N = 3` → ป้าย "ยืนยัน 3 รอบ" (ภาพ ①)
-② `streak += 1` → แถบ streak ยาวขึ้นทีละรอบที่ค่ายังเกิน (ภาพ ②)
-③ `V["level"] = new` → ระดับเปลี่ยนจริง ตัวเลข "เปลี่ยนแล้ว" ของป้ายนี้เพิ่ม 1 (ภาพ ③)
+① `CONFIRM_N = 3` บรรทัด 16 ของตัวอย่าง → ป้าย "ยืนยัน 3 รอบ" (ภาพ ①)
+② `streak += 1` บรรทัด 104 → แถบ streak ยาวขึ้น (ภาพ ②)
+③ `changes += 1` บรรทัด 112 → "เปลี่ยนแล้ว" เพิ่ม 1 ในไฟล์เราคือ `V["level"] = new` (ภาพ ③)
 
 </div>
 
@@ -848,7 +848,7 @@ pending, streak = 0, 0
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s13/s13-p27-gap.webp" alt="IDE กับ Emulator ของ hmi-logistics-scene-basic เลข 2 บรรทัด 182 ที่แก้ เลข 3 ปุ่ม Run ที่กลายเป็น Stop ตอนกำลังรัน และจอที่ป้ายเตือนเกิน -18 ใหญ่ขึ้น" style="max-height:200px"></div>
+<div class="shot"><img src="img/steps/s13/s13-p27-gap-clean.webp" alt="IDE กับ Emulator ของ hmi-logistics-scene-basic เลข 2 ข้างกรอบบรรทัด 182 ที่แก้ เลขบรรทัด 181 และ 182 อ่านได้ เลข 3 ปุ่ม Run ที่กลายเป็น Stop ตอนกำลังรัน และจอที่ป้ายเตือนเกิน -18 ใหญ่ขึ้น" style="max-height:200px"></div>
 <div class="credit">ภาพขั้นของหน้านี้ เลขในภาพตรงกับเลขขั้น (① ไม่อยู่ในภาพ เลข 3 ชี้ปุ่ม Run ที่กลายเป็น Stop ตอนกำลังรัน) ภาพจาก BENTO IDE และ BENTO Emulator</div>
 <table style="font-size:.56em;width:100%;margin-top:.3em">
 <thead><tr><th>เห็นอะไร</th><th>แปลว่าอะไร</th><th>จะแก้อะไร</th></tr></thead>
@@ -991,7 +991,7 @@ pending, streak = 0, 0
 <div class="cols">
 <div>
 <div class="quest"><b class="lv">เพิ่มเติม 1</b> <b>ใส่ยืนยัน N รอบใน <code>on_&lt;id&gt;()</code></b> แล้วดูว่าภารกิจของสายยังทันเวลา ① จดเวลาจากข้อ <b>ภายใน … วินาที</b> ② นับรอบที่เงื่อนไขจริงติดกัน คืน <code>True</code> เมื่อครบ N ③ รันบน Emulator ที่ต่อ Scene แล้วกด <b>เริ่ม</b> ④ เพิ่ม N หาค่ามากสุดที่ยังผ่าน<br><b>ผ่านเมื่อ:</b> บอกได้ว่า N เท่าไรเริ่มไม่ทัน เพราะอะไร ผลของสายเรา โค้ชเฉลยบนจอ</div>
-<div class="credit">ภาพตัวอย่างจากสายเครื่องจักร BENTO Scene 0.6.9 ① N = 2 ② การ์ดภารกิจ กด <b>เริ่ม</b> แล้วไม่นับ: สลับสวิตช์ <b>Cycle req</b> ในแผงรีจิสเตอร์ PLC ใหม่หนึ่งครั้ง ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+<div class="credit">ภาพตัวอย่างจากสายเครื่องจักร ถ่ายบน BENTO Scene รุ่นก่อน 0.7.3 ① N = 2 ② การ์ดภารกิจ กด <b>เริ่ม</b> แล้วไม่นับ: สลับสวิตช์ <b>Cycle req</b> ในแผงรีจิสเตอร์ PLC ใหม่หนึ่งครั้ง ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 </div>
 <div class="c55">
 <div class="shot"><img src="img/steps/s13/s13-crop-confirm-code.webp" alt="เลข 1 on_curtain_stop ที่แก้ให้นับ lc_n แล้วคืน True เมื่อเห็นม่านถูกบัง 2 รอบติด เลข 2 การ์ดภารกิจม่านแสงถูกบัง light_curtain_trip ข้อ ภายใน 3 วินาที" style="max-height:430px"></div>
