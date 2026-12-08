@@ -178,6 +178,8 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 ---
 
+![bg right:24% contain](img/course/rt_board_hmi-elder-care-scene-basic.webp)
+
 ## วันนี้ทำอะไร: เซนเซอร์ของ Eva ขึ้นจอ แล้วต่อเป็นสายโซ่ถึง Scene
 
 <p><b>สายโซ่ของคอร์ส:</b> เซนเซอร์ / I/O → Eva Kit → HMI บนบอร์ด → reTerminal → Scene ของอุตสาหกรรม</p>
@@ -211,13 +213,15 @@ Embedded Systems Integration คาบ 2 จาก 15
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "จอแย่ vs จอดี" ก่อน</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator, BENTO Scene และจอ reTerminal จริง ใบงาน sessions/s02-kickoff/README.md</div>
+<div class="shot" style="text-align:center"><img src="img/dots/s02/hw-console.webp" alt="แผง HW ของ BENTO Emulator มีลูกบิด POTEN แผ่นสัมผัส CAPSENSE และแถบ SLIDER" style="max-height:150px"></div>
+
+<div class="credit">แผง HW ของ Emulator (ภาพจากตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge) · ภาพจาก BENTO Emulator, BENTO Scene และจอ reTerminal จริง ใบงาน sessions/s02-kickoff/README.md</div>
 
 ---
 
 ## ด่านของคาบ: โค้ชติ๊ก 3 ข้อ
 
-<div class="think"><b>ด่าน 0 (ต้นคาบ)</b> โชว์เพื่อน 1 คนว่า BENTO IDE ของเราเปิดตัวอย่างแล้วกด Program to Device ส่งลง Eva Kit ได้ (บอร์ดมีปัญหา: Run on Emulator)</div>
+<div class="think"><b>ด่าน 0 (ต้นคาบ)</b> โชว์เพื่อน 1 คนว่าเปิดตัวอย่างแล้วกด Program to Device ส่งลง Eva Kit ได้ (บอร์ดมีปัญหา: Run on Emulator)</div>
 
 <ul class="gate">
 <li><span><b>ด่าน 1</b> หมุนลูกบิดแล้วเกจบนจอขยับตาม และชี้บรรทัด <code>arc.value(p)</code> ในโค้ดได้ (กิจกรรม 1)</span></li>
@@ -230,11 +234,21 @@ Embedded Systems Integration คาบ 2 จาก 15
 <div class="goal"><b>แฟ้มหลักฐาน 3 ชิ้น</b><br>1. ภาพจอที่เกจขยับตามลูกบิด<br>2. บรรทัดที่แก้ใน Hello World<br>3. แผ่นสายโซ่ 4 กล่องของหน้างานฉัน</div>
 </div>
 <div>
-<div class="coach"><b>ไปต่อ 1 ข้อ</b> โค้ชเขียน 1 บรรทัดในแฟ้มหลักฐาน ว่าคาบหน้าควรลองอะไรเพิ่ม</div>
+<div class="shot"><img src="img/dots/s02/gauge-dots.webp" alt="เกจวงโค้ง ① วงโค้งสีฟ้า ② เลขเปอร์เซ็นต์กลางวง" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge</div>
+
+<div class="dots">
+
+① `arc.value(p)` → วงโค้งสีฟ้ายาวตามค่า p จากลูกบิด (ภาพ ①)
+② `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์กลางวง (ภาพ ②)
+
+</div>
+
+<div class="coach"><b>ไปต่อ 1 ข้อ</b> โค้ชเขียน 1 บรรทัดในแฟ้มหลักฐาน</div>
 </div>
 </div>
 
-<div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช<br><b>ผ่าน</b> ดูจากสิ่งที่โค้ชเห็นบนจอ คำว่า "เข้าใจแล้ว" ไม่นับ ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช<br><b>ผ่าน</b> ดูจากสิ่งที่โค้ชเห็นบนจอ คำว่า "เข้าใจแล้ว" ไม่นับ</div>
 
 ---
 
@@ -288,11 +302,15 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 ## เตรียมสนาม: ทำให้ครบก่อนเริ่มกิจกรรม (ต่อ)
 
+<div class="shot" style="text-align:center"><img src="img/dots/s02/eva-card.webp" alt="การ์ด PSoC Edge Eval Kit ในหน้า Welcome คือ Eva Kit บอร์ดที่เราเสียบสาย USB-C" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO IDE ขยายการ์ด PSoC Edge Eval Kit (Eva Kit) จากหน้าก่อน</div>
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> Chrome ไม่เห็นพอร์ต ให้เปลี่ยนเป็นสาย USB-C ที่ส่งข้อมูลได้ (สายชาร์จอย่างเดียวใช้ไม่ได้) จดชื่อบอร์ด <code>eva-&lt;เลขโต๊ะ&gt;</code> และ <code>ret-&lt;เลขโต๊ะ&gt;</code> ใช้เลขโต๊ะ ไม่ใช้ชื่อจริง</div>
 
 ---
 
 <!-- _class: sec -->
+<!-- nopic-ok: หน้าคั่นตอน ปูพื้นก่อนลงมือ -->
 
 <div class="when">0:25 – 0:45 ปูพื้นก่อนลงมือ</div>
 
@@ -330,14 +348,14 @@ Embedded Systems Integration คาบ 2 จาก 15
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีไฟล์ถังน้ำของคาบ 1 ขอไฟล์เฉลยจากโค้ช นิสัยเดิม: ไม่ใส่รหัส Wi-Fi หรือรหัสผ่านจริงในโค้ดที่จะแชร์ ในคลิป หรือในแชตกลุ่ม</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีไฟล์ถังน้ำของคาบ 1 ขอไฟล์เฉลยจากโค้ช นิสัยเดิม: ไม่ใส่รหัส Wi-Fi หรือรหัสผ่านจริงในไฟล์ที่จะแชร์ ในคลิป หรือในแชตกลุ่ม</div>
 
 ---
 
 ## สี่ชิ้นของระบบ และสายโซ่ 4 ขั้น
 
 <div class="fig">
-<svg viewBox="0 0 1000 270" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:290px" role="img" aria-label="สายโซ่ เซนเซอร์ ไป Eva Kit ไป จอ ไป BENTO Scene และ Mobile App ของผู้จัดการ">
+<svg viewBox="0 0 1000 270" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px" role="img" aria-label="สายโซ่ เซนเซอร์ ไป Eva Kit ไป จอ ไป BENTO Scene และ Mobile App ของผู้จัดการ">
 <defs><g id="s02-env"><rect x="-18" y="-12" width="36" height="24" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-18 -12 L0 2 L18 -12" fill="none" stroke="#ef6c00" stroke-width="3"/></g></defs>
 <g font-size="20" font-weight="700" text-anchor="middle">
 <rect x="20" y="50" width="200" height="120" rx="16" fill="#fff8e1" stroke="#f9a825" stroke-width="4"/><text x="120" y="96" fill="#8d6e00">1 เซนเซอร์</text>
@@ -360,11 +378,19 @@ Embedded Systems Integration คาบ 2 จาก 15
 </svg>
 </div>
 
+<div class="cols">
+<div>
 <div style="font-size:.78em;line-height:1.35">
 <p><b>หน้างาน</b> คือ BENTO Scene บนโน้ตบุ๊ก มีเครื่อง ถัง ห้อง ให้บอร์ดตอบ</p>
 <p><b>จอหน้างาน</b> คือ reTerminal ที่ติดผนังให้คนดูและกด</p>
 <p><b>อุปกรณ์ภาคสนาม</b> คือ Eva Kit ติดใกล้เครื่อง วัดแล้วตัดสินเอง</p>
 <p><b>ผู้จัดการ</b> คือ Mobile App ดูและสั่งจากที่ไกล</p>
+</div>
+</div>
+<div class="c40">
+<div class="shot"><img src="img/dots/s02/chain-board.webp" alt="BENTO Emulator ① ลูกบิด POTEN คือกล่อง 1 ③ จอ Eva คือกล่อง 3" style="max-height:190px"></div>
+<div class="credit">① ลูกบิด = กล่อง 1 ③ จอ Eva = กล่อง 3 · ภาพจาก BENTO Emulator ตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge</div>
+</div>
 </div>
 
 ---
@@ -407,7 +433,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 <div class="cols">
 <div class="c45">
-<div class="shot"><img src="img/ex/aiot-lvgl-sec3-eva-ex02-arc-gauge.webp" alt="จอ Eva Kit เกจวงโค้งและเลขเปอร์เซ็นต์กลางวง" style="max-height:210px"></div>
+<div class="shot"><img src="img/dots/s02/gauge-dots.webp" alt="จอ Eva Kit ① เกจวงโค้ง ② เลขเปอร์เซ็นต์กลางวง" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge</div>
 <svg viewBox="0 0 460 120" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:120px" role="img" aria-label="โค้ด Python บนแกน CM33 ฝากคำสั่งให้งานวาดจอบนแกน CM55 ซึ่งแตะ LVGL งานเดียว">
 <rect x="4" y="8" width="140" height="62" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><text x="74" y="34" font-size="14" font-weight="700" fill="#1565c0" text-anchor="middle">โค้ด Python</text><text x="74" y="56" font-size="13" fill="#37474f" text-anchor="middle">แกน CM33</text>
@@ -438,6 +464,13 @@ arc.value(p)               # เกจ
 val_l.text(str(p) + "%")   # ป้ายกลางวง
 ```
 
+<div class="dots">
+
+① `arc.value(p)` → วงโค้งสีฟ้ายาวตามค่า p จากลูกบิด (ภาพ ①)
+② `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์กลางวง (ภาพ ②)
+
+</div>
+
 </div>
 </div>
 
@@ -449,11 +482,13 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 <style scoped>.think,.see,.warn{font-size:.68em}</style>
 
+![bg right:34% contain](img/dots/s02/hello-dots.webp)
+
 <div class="play" style="display:block">
 <ol class="steps" style="font-size:.74em">
 <li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-ex01-hello-world" target="_blank"><code>aiot-lvgl-sec2-ex01-hello-world</code></a> กด <b>Open in Python</b></span></li>
 <li><span>ต่อ Eva Kit ทาง USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator)</span></li>
-<li><span>มองจอ Eva Kit แล้วนับว่ามีกี่ชิ้นซ้อนกัน: พื้นหลังเต็มจอ ป้ายหัวเรื่อง ป้ายใหญ่กลางจอ ป้ายคำอธิบาย และป้ายท้ายจอ</span></li>
+<li><span>มองจอ Eva Kit แล้วนับว่ามีกี่ชิ้นซ้อนกัน: พื้นหลังเต็มจอ ป้ายหัวเรื่อง ป้ายใหญ่กลางจอ ป้ายคำอธิบาย และป้ายท้ายจอ (ภาพ ① ป้ายใหญ่ ② หัวเรื่อง ③ พื้นหลัง)</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ป้ายแต่ละชิ้นวางทับพื้นหลังที่ตำแหน่งของตัวเอง ตัวอย่างรันครบเวลาแล้วขึ้นข้อความว่ากดปุ่มไม่ได้</div>
 <div class="think"><b>เทคนิค LVGL</b> <code>ui.screen()</code> เป็นราก พื้นหลัง <code>ui.Panel</code> เต็มจอเป็นชิ้นแรก แล้ว <code>ui.Label</code> ซ้อนทีละชิ้น ตำแหน่ง <code>x y</code> สี <code>color=</code> และขนาด <code>value=</code> คือ style ของแต่ละชิ้น</div>
@@ -464,6 +499,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 ---
 
 <!-- _class: sec -->
+<!-- nopic-ok: หน้าคั่นตอน กิจกรรมของวันนี้ -->
 
 <div class="when">0:45 – 2:45 ลงมือ</div>
 
@@ -483,22 +519,30 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s02/s02-lvgl-hello.webp" alt="จอ Emulator ตัวอย่าง Hello World พื้นน้ำเงิน ข้อความกลางจอ" style="max-height:280px"></div>
+<div class="shot"><img src="img/dots/s02/hello-dots.webp" alt="จอ Hello World ① ข้อความกลางจอ ② หัวเรื่อง ③ พื้นน้ำเงิน" style="max-height:220px"></div>
 <div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-ex01-hello-world" target="_blank">aiot-lvgl-sec2-ex01-hello-world</a></div>
+
+<div class="dots">
+
+① `t = "Hello BUU!"` → ข้อความกลางจอ แก้ในขั้น 4 (ภาพ ①)
+② `ui.Label(t, x=cx(t, 14), y=17, ...)` → หัวเรื่องบนสุด (ภาพ ②)
+③ `ui.Panel(x=0, y=0, w=W, h=H, color=0x003A57, ...)` → พื้นน้ำเงินเต็มจอ (ภาพ ③)
+
+</div>
 </div>
 <div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-ex01-hello-world" target="_blank"><code>aiot-lvgl-sec2-ex01-hello-world</code></a> กด <b>Open in Python</b></span></li>
-<li><span><b>ทาย</b> นับ <code>ui.Label(</code> ในโค้ด แล้วจดว่าบนจอจะมีข้อความกี่บรรทัด และบรรทัดไหนอยู่กลางจอ</span></li>
-<li><span><b>รัน</b> กด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>) นับบนจอบอร์ด เทียบกับที่ทาย</span></li>
-<li><span><b>แก้ 1 จุด</b> เปลี่ยน <code>"Hello BUU!"</code> เป็น <code>"Hello Table 07"</code> (ใช้เลขโต๊ะของเรา) กด <b>Program to Device</b> อีกครั้ง</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-ex01-hello-world" target="_blank"><code>aiot-lvgl-sec2-ex01-hello-world</code></a> กด <b>Open in Python</b></span></li>
+<li><span><b>ทาย</b> นับ <code>ui.Label(</code> ในโค้ด จดว่าจอจะมีข้อความกี่บรรทัด</span></li>
+<li><span><b>รัน</b> กด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>) นับบนจอ เทียบกับที่ทาย</span></li>
+<li><span><b>แก้ 1 จุด</b> เปลี่ยน <code>"Hello BUU!"</code> เป็น <code>"Hello Table 07"</code> (เลขโต๊ะเรา) กด <b>Program to Device</b> อีกครั้ง</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> พื้นสีน้ำเงิน ข้อความหลายบรรทัด (ในโค้ดมี 6 ป้าย แต่แถบส้มท้ายตัวอย่างทับบรรทัดที่ 4 จอจึงเห็น 5 ข้อความ ให้นับเฉพาะป้ายก่อนลูป <code>ui.poll</code>) ข้อความกลางจอเปลี่ยนตามที่แก้ ช่อง TERMINAL ขึ้น <code>ex01_hello_world: done - widgets stay on screen</code></div>
+<div class="see"><b>ควรเห็น</b> พื้นสีน้ำเงิน ข้อความหลายบรรทัด (ในโค้ดมี 6 ป้าย แต่แถบส้มท้ายตัวอย่างทับบรรทัดที่ 4 จอจึงเห็น 5 ข้อความ ให้นับเฉพาะป้ายก่อนลูป <code>ui.poll</code>) ข้อความกลางจอเปลี่ยนตามที่แก้ TERMINAL ขึ้น <code>ex01_hello_world: done - widgets stay on screen</code></div>
 <div class="hasb"><b>บอร์ดมีปัญหา:</b> Run on Emulator นับบนจอจำลอง</div>
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวอย่างจบใน 2 วินาทีแต่ภาพยังค้างบนจอ นั่นคือปกติ ถ้าขึ้น <code>SyntaxError</code> หลังแก้ ดูว่าเครื่องหมายคำพูดครบสองข้าง</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวอย่างจบใน 2 วินาทีแต่ภาพยังค้างบนจอ คือปกติ ถ้าขึ้น <code>SyntaxError</code> ดูว่าเครื่องหมายคำพูดครบสองข้าง</div>
 
 ---
 
@@ -560,8 +604,10 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 ## จอแย่ vs จอดี: ค่าเดียวกัน คนละความหมาย (ต่อ)
 
+![bg right:30% contain](img/dots/s02/pond-color.webp)
+
 <div style="font-size:.74em;line-height:1.35;margin:.3em 0">
-<p><b>ใช้สีให้น้อยที่สุดที่ยังบอกสถานะได้</b> หลักของจอระดับ L1–L2 คือสีเด่นไว้บอกสิ่งผิดปกติ ตัวอย่างบ่อปลาข้างบนยังใช้สีเขียวตอนปกติ เทียบกับหลักนี้แล้วเห็นอะไร</p>
+<p><b>ใช้สีให้น้อยที่สุดที่ยังบอกสถานะได้</b> หลักของจอระดับ L1–L2 คือสีเด่นไว้บอกสิ่งผิดปกติ ตัวอย่างบ่อปลาข้างบนยังใช้วงสีเขียวตอนปกติ (ภาพ ①) เทียบกับหลักนี้แล้วเห็นอะไร</p>
 <p><b>ระดับของจอ (การจัดของคอร์สนี้)</b> Scene ทั้งหน้างาน = L1 จอหลักของ Eva = L2 หน้าค่าเซนเซอร์หนึ่งตัว = L3 ช่อง TERMINAL = L4 ตัวเลขดิบเหมาะกับ L3 และ L4 ของช่าง ไม่ใช่จอที่คนหน้างานมองทั้งวัน</p>
 </div>
 
@@ -738,7 +784,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 </div>
 <div>
 <div class="fig">
-<svg viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="แบบร่างสายโซ่ 4 กล่องบนกระดาษ">
+<svg viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:215px" role="img" aria-label="แบบร่างสายโซ่ 4 กล่องบนกระดาษ">
 <rect x="6" y="6" width="448" height="388" rx="10" fill="#fffdf5" stroke="#bcaaa4" stroke-width="2"/>
 <g fill="none" stroke-width="3" stroke-dasharray="8 6"><rect x="40" y="22" width="380" height="66" rx="12" stroke="#f9a825"/><rect x="40" y="114" width="380" height="66" rx="12" stroke="#1e88e5"/><rect x="40" y="206" width="380" height="66" rx="12" stroke="#00897b"/><rect x="40" y="298" width="380" height="66" rx="12" stroke="#5e35b1"/></g>
 <g stroke="#90a4ae" stroke-width="3"><path d="M230 90 V112"/><path d="M230 182 V204"/><path d="M230 274 V296"/></g>
@@ -747,6 +793,8 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <text x="450" y="390" font-size="13" fill="#c62828" text-anchor="end">โหมด ก</text>
 </svg>
 </div>
+<div class="shot"><img src="img/dots/s02/pond-chain.webp" alt="จอบ่อปลาบน BENTO Emulator ค่าออกซิเจน เครื่องตีน้ำ และการให้อาหาร" style="max-height:150px"></div>
+<div class="credit">กล่อง 3 ของบ่อปลาเป็นจอแบบนี้ · ภาพจาก BENTO Emulator</div>
 </div>
 </div>
 
@@ -758,12 +806,15 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 | เซนเซอร์บน Eva Kit | แทนอะไรในหน้างานของฉัน (ตัวอย่าง) |
 |---|---|
-| ลูกบิด POTEN (0–100) | ค่าจากหัววัด เช่น ออกซิเจนในบ่อปลา |
-| เอียงและสั่น (IMU BMI270) | เครื่องจักรสั่นผิดปกติ |
-| ปุ่มสัมผัส CAPSENSE ซ้าย / ขวา | สวิตช์ ประตูเปิดปิด ปุ่มเรียก |
-| แถบสัมผัส (slider) | ตัวปรับค่า เช่น ความเร็ว |
+| ① ลูกบิด POTEN (0–100) | ค่าจากหัววัด เช่น ออกซิเจนในบ่อปลา |
+| ② เอียงและสั่น (IMU BMI270) | เครื่องจักรสั่นผิดปกติ |
+| ③ ปุ่มสัมผัส CAPSENSE ซ้าย / ขวา | สวิตช์ ประตูเปิดปิด ปุ่มเรียก |
+| ④ แถบสัมผัส (slider) | ตัวปรับค่า เช่น ความเร็ว |
 
 </div>
+
+<div class="shot" style="text-align:center"><img src="img/dots/s02/hw-sensors.webp" alt="แผง HW ของ Emulator ① POTEN ② TILT BMI270 ③ CAP1 ④ SLIDER" style="max-height:230px"></div>
+<div class="credit">เลขในภาพตรงกับแถวในตาราง · บนบอร์ดคือชิ้นจริงชื่อเดียวกัน · ภาพจาก BENTO Emulator ตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge</div>
 
 ---
 
@@ -856,6 +907,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 ---
 
 <!-- dense-ok: หน้าคลิปสร้างจาก tools/add_clips.py การ์ดหัวข้อ 4 ใบชุดเดียว -->
+<!-- nopic-ok: หน้ารายการหัวข้อคลิป -->
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 2: คลิปความรู้
 
@@ -873,6 +925,8 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 ---
 
 <!-- clip:end -->
+
+<!-- nopic-ok: หน้าการบ้าน วิดีโอ -->
 
 ## การบ้าน: ดูวิดีโอ 3 เรื่อง แล้วตอบเรื่องละ 1 ข้อ
 
@@ -940,6 +994,16 @@ s02 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 
 </div>
 
+<div class="shot"><img src="img/dots/s02/gauge-dots.webp" alt="เกจวงโค้ง ① วงโค้งสีฟ้า ② เลขเปอร์เซ็นต์กลางวง" style="max-height:120px"></div>
+<div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge</div>
+
+<div class="dots">
+
+① `arc.value(p)` → วงโค้งสีฟ้ายาวตามค่า p จากลูกบิด (ภาพ ①)
+② `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์กลางวง (ภาพ ②)
+
+</div>
+
 <div class="coach"><b>เรื่องจากหน้างาน</b> โค้ชเล่า 1 เรื่องจริงที่รู้ช้าแล้วเสียหาย</div>
 
 </div>
@@ -948,9 +1012,10 @@ s02 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 ---
 
 <!-- _class: sec -->
+<!-- nopic-ok: หน้าปิดคาบ -->
 
 # เจอกันคาบ 3
 
 <div class="lead">คาบหน้า: อ่านปุ่ม สัมผัส ลูกบิด IMU ไมค์ บน Eva Kit และเขียนลูปเดียวที่ทำหลายงานต่างรอบเวลา</div>
 
-<div class="chal"><b>การบ้านท้าทาย:</b> หาให้เจอว่าไฟดวงไหนบน Eva Kit ชื่อในโค้ดไม่ตรงกับสีจริง</div>
+<div class="chal"><b>การบ้านท้าทาย:</b> หาให้เจอว่าไฟดวงไหนบน Eva Kit ชื่อที่โปรแกรมเรียกไม่ตรงกับสีจริง</div>
