@@ -614,15 +614,15 @@ s02 | กิจกรรม _ | มั่นใจ _/5 | ติด: ____________
 7. ที่**บอร์ด** เสียบสาย USB เข้าช่อง KitProg3
 8. ใน **TESAIoT Programmer** สลับเป็นโหมด **Remote** แล้วเปิดโปรแกรมทิ้งไว้
 
-<img src="../../slides/img/steps9/s02/fw-2.webp" width="720" alt="ขั้น 5 ถึง 8: คำแนะนำติดตั้งในหน้าต่าง Remote Flash และช่อง USB ของบอร์ด">
+<img src="../../slides/img/steps9/s02/fw-2.webp" width="720" alt="ขั้น 5 ถึง 8: คำแนะนำติดตั้ง หน้าต่าง TESAIoT Programmer ปุ่ม Remote และช่อง USB ของบอร์ด">
 
 9. ใน **BENTO IDE** กด **I’m ready**
-10. ใน **TESAIoT Programmer** ใส่รหัสจากช่อง **SESSION** ที่หน้า IDE แสดง (ในภาพปิดรหัสไว้)
+10. ใน **TESAIoT Programmer** ใส่รหัสจากช่อง **SESSION** ที่หน้า IDE แสดง ลงในช่อง **XXXX-XXXX** แล้วกด **Connect**
 11. ใน **BENTO IDE** เมื่อปุ่มล่างเปลี่ยนจาก **Waiting for Programmer to pair…** เป็น **Flash this board** กดปุ่มนั้น แล้วรอ **Flash complete**
 12. ที่**บอร์ด** ถอดสายทุกเส้น รอราว 10 วินาที
 13. ที่**บอร์ด** เสียบสายกลับ
 
-<img src="../../slides/img/steps9/s02/fw-3.webp" width="720" alt="ขั้น 9 ถึง 13: ปุ่ม I’m ready ช่อง SESSION ปุ่มล่างของหน้าต่าง และสาย USB">
+<img src="../../slides/img/steps9/s02/fw-3.webp" width="720" alt="ขั้น 9 ถึง 13: ปุ่ม I’m ready ช่องใส่รหัสใน TESAIoT Programmer ปุ่มล่างของหน้าต่าง และสาย USB">
 
 ผลที่ควรเห็น: ในหน้าต่าง Remote Flash ขึ้น **Flash complete** หลังเสียบสายกลับ จอบอร์ดติดอีกครั้ง
 
