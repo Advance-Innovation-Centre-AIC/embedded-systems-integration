@@ -1846,7 +1846,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 ## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า
 
-<div class="warn" style="font-size:.72em">รุ่น 0.7.5 ขึ้นไป ชิ้นเดียวแสดงได้ <b>หลายค่า</b> จากหัวข้อเดียวกัน ถ้าใช้ 0.7.4 อัปเดตเป็น 0.7.5 ก่อน · ชิ้น reTerminal ในฉากเปล่ายังไม่ได้ลอง</div>
+<div class="warn" style="font-size:.72em">รุ่น 0.7.5 ขึ้นไป ชิ้นเดียวแสดงได้ <b>หลายค่า</b> จากหัวข้อเดียวกัน (ผูก ลูกบิด และ เอียง) ถ้าใช้ 0.7.4 อัปเดตเป็น 0.7.5 ก่อน · ชิ้น reTerminal ในฉากเปล่ายังไม่ได้ลอง</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
@@ -1942,12 +1942,12 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 <ol class="steps" style="counter-reset:st 13"><li><span>ใน <b>BENTO Scene</b> แผงขวา เลื่อนลงล่างสุด ถึงกล่อง <b>ระบบของคุณเอง</b></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps9/s02/own-b15.webp" alt="เลข 15 ช่องหัวข้อ" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 14"><li><span>ใน <b>BENTO Scene</b> จุดของชิ้นนี้เป็น <code>connected_devices</code> ช่องหัวข้อ พิมพ์ <code>eva1/state</code></span></li></ol>
+<div class="shot"><img src="img/steps9/s02/own-b15.webp" alt="เลข 15 ตัวเลือก ปุ่มหมุน" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 14"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>จุดของชิ้นนี้</b> เลือก <b>ปุ่มหมุน (%)</b></span></li></ol>
 </div>
 </div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ชิ้นบอร์ดวางบนพื้น และแผงขวามีกล่อง ระบบของคุณเอง</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
+<div class="play" style="display:block"><div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ช่อง จุดของชิ้นนี้ ไม่มี ปุ่มหมุน = Scene เก่ากว่า 0.7.5 ให้อัปเดตก่อน</div></div>
+<div class="credit">ภาพข้อ 13 จาก Scene 0.7.4 ข้อ 14–15 จาก 0.7.5</div>
 
 ---
 
@@ -1955,46 +1955,84 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s02/own-b16.webp" alt="เลข 16 ช่องชื่อคีย์" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 15"><li><span>ใน <b>BENTO Scene</b> ช่องชื่อคีย์ พิมพ์ <code>pot</code></span></li></ol>
+<div class="shot"><img src="img/steps9/s02/own-b16.webp" alt="เลข 16 ช่องหัวข้อ" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 15"><li><span>ใน <b>BENTO Scene</b> ช่องหัวข้อ พิมพ์ <code>eva1/state</code></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps9/s02/own-b17.webp" alt="เลข 17 ปุ่ม เชื่อมต่อ" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 16"><li><span>ใน <b>BENTO Scene</b> กล่องเดียวกัน กด <b>เชื่อมต่อ</b></span></li></ol>
+<div class="shot"><img src="img/steps9/s02/own-b17.webp" alt="เลข 17 ช่องชื่อคีย์" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 16"><li><span>ใน <b>BENTO Scene</b> ช่องชื่อคีย์ พิมพ์ <code>pot</code></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps9/s02/own-b18.webp" alt="เลข 18 ปุ่มบันทึกรูปแผ่นดิสก์" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 17"><li><span>ใน <b>BENTO Scene</b> แถบบน กดรูป<b>แผ่นดิสก์</b> (บันทึก)</span></li></ol>
+<div class="shot"><img src="img/steps9/s02/own-b18.webp" alt="เลข 18 ปุ่ม เชื่อมต่อ" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 17"><li><span>ใน <b>BENTO Scene</b> กล่องเดียวกัน กด <b>เชื่อมต่อ</b></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ข้อความ เชื่อมแล้ว: mine/eva1/state</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.5</div>
 
 ---
 
 ## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 6)
 
-<div class="tip" style="font-size:.7em">ข้อ 33 ต้องได้ <code>PREFIX = "mine/"</code> · บรรทัด "ต่อแล้ว รอค่าแรก" อาจค้างอยู่ ไม่ต้องรอ</div>
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b19.webp" alt="เลข 19 กล่อง ระบบของคุณเอง อีกครั้ง" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 18"><li><span>ใน <b>BENTO Scene</b> แผงขวา เลื่อนลงล่างสุดอีกครั้ง ถึงกล่องเดิม (ช่องว่างใหม่)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b20.webp" alt="เลข 20 ตัวเลือก เอียง" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 19"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>จุดของชิ้นนี้</b> เลือก <b>เอียง (องศา)</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b21.webp" alt="เลข 21 ช่องหัวข้อ" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO Scene</b> ช่องหัวข้อ พิมพ์ <code>eva1/state</code> เหมือนเดิม</span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ช่อง จุดของชิ้นนี้ เป็น เอียง (องศา) และหัวข้อเป็น eva1/state</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.5</div>
 
-<div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> บอร์ดที่จับคู่เป็น <b>เซนเซอร์</b> หรือใช้ชื่ออื่น จะไม่มีค่าขึ้นบนการ์ด และ Scene ไม่ฟ้อง ให้กด <b>แชร์แล้ว · เฉพาะที่จับคู่</b> › <b>ถอนสิทธิ์</b> (กดสองครั้ง) แล้วจับคู่ใหม่</div>
+---
+
+## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 7)
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s02/own-b19.webp" alt="เลข 19 ปุ่ม ออกจากโหมดสร้าง" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 18"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>ออกจากโหมดสร้าง</b></span></li></ol>
+<div class="shot"><img src="img/steps9/s02/own-b22.webp" alt="เลข 22 ช่องชื่อคีย์" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 21"><li><span>ใน <b>BENTO Scene</b> ช่องชื่อคีย์ พิมพ์ <code>tilt</code></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps9/s02/own-b20.webp" alt="เลข 20 ช่องติ๊กหัวข้อ mine/eva1/state" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 19"><li><span>ใน <b>BENTO Scene</b> ทำข้อ 3–15 ของบล็อกต่อบอร์ดจริงก่อน แล้วติ๊ก <code>mine/eva1/state</code> อย่างเดียว</span></li></ol>
+<div class="shot"><img src="img/steps9/s02/own-b23.webp" alt="เลข 23 ปุ่ม เชื่อมต่อ" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 22"><li><span>ใน <b>BENTO Scene</b> กล่องเดียวกัน กด <b>เชื่อมต่อ</b></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps9/s02/own-b21.webp" alt="เลข 21 ชิ้นบอร์ดบนพื้นฉาก" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO Scene</b> กดที่ชิ้นบอร์ด (ทำข้อ 17–36 ของบล็อกต่อบอร์ดจริงให้เสร็จก่อน)</span></li></ol>
+<div class="shot"><img src="img/steps9/s02/own-b24.webp" alt="เลข 24 ปุ่มบันทึกรูปแผ่นดิสก์" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 23"><li><span>ใน <b>BENTO Scene</b> แถบบน กดรูป<b>แผ่นดิสก์</b> (บันทึก)</span></li></ol>
 </div>
 </div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> การ์ดแสดง <b>Connected devices</b> = ค่าลูกบิด หมุนลูกบิดแล้วเลขเปลี่ยน</div></div>
-<div style="text-align:center;margin-top:16px"><img src="img/steps9/s02/own-card.webp" alt="การ์ดของชิ้นแสดง Connected devices 73" style="height:96px;width:auto"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> แผงขวามีอุปกรณ์ที่ผูก 2 แถว คือ ปุ่มหมุน และ เอียง</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.5</div>
+
+---
+
+## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 8)
+
+<div class="tip" style="font-size:.7em">หลังข้อ 26 ทำข้อ 17–36 ให้เสร็จ · ข้อ 33 ต้องได้ <code>PREFIX = "mine/"</code> · บรรทัด "ต่อแล้ว รอค่าแรก" อาจค้างอยู่ ไม่ต้องรอ</div>
+
+<div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> บอร์ดที่จับคู่เป็น <b>เซนเซอร์</b> หรือใช้ชื่ออื่น จะไม่มีค่าขึ้นบนการ์ด และ Scene ไม่ฟ้อง ให้กด <b>แชร์แล้ว · เฉพาะที่จับคู่</b> › <b>ถอนสิทธิ์</b> (กดสองครั้ง) แล้วจับคู่ใหม่</div>
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b25.webp" alt="เลข 25 ปุ่ม ออกจากโหมดสร้าง" style="max-height:180px"></div>
+<ol class="steps" style="counter-reset:st 24"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>ออกจากโหมดสร้าง</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b26.webp" alt="เลข 26 ช่องติ๊กหัวข้อ mine/eva1/state" style="max-height:180px"></div>
+<ol class="steps" style="counter-reset:st 25"><li><span>ใน <b>BENTO Scene</b> ทำข้อ 3–15 ของบล็อกต่อบอร์ดจริงก่อน แล้วติ๊ก <code>mine/eva1/state</code> อย่างเดียว</span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> การ์ดเหนือชิ้นแสดง <b>ปุ่มหมุน (%)</b> และ <b>เอียง (องศา)</b> หมุนลูกบิดหรือเอียงบอร์ดแล้วเลขเปลี่ยน</div></div>
+<div style="text-align:center;margin-top:6px"><img src="img/steps9/s02/own-card.webp" alt="การ์ดของชิ้นแสดงปุ่มหมุน 73 และเอียง 12.5" style="height:100px;width:auto"></div>
+<div class="credit">ภาพข้อ 25 และการ์ดจาก Scene 0.7.5 (ค่าจากโปรแกรมจำลองบอร์ด) ข้อ 26 จาก 0.7.4</div>
 
 ---
 
