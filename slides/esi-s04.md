@@ -460,7 +460,7 @@ Embedded Systems Integration คาบ 4 / 15
 
 <div class="duo">
 <figure><img src="img/steps/s04/s04-pvg-poor.webp" alt="TERMINAL ของ BENTO IDE พิมพ์ชื่อคลาสอย่างเดียวทีละบรรทัด ไม่มีคะแนน" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอแย่</b> สำเนาของ <code>hmi-ai-cough-monitor</code> ที่ทำขึ้นเพื่อเทียบเท่านั้น (ใน <code>while True</code> เหลือบรรทัดเดียว <code>print(label)</code>) ผลใน TERMINAL (ระดับ 4) ขึ้นแค่ <code>cough</code> / <code>unlabelled</code> ไม่มีคะแนน ไม่มีเกณฑ์ ไม่เคยบอกว่าไม่แน่ใจ</figcaption></figure>
-<figure><img src="img/steps/s04/s04-pvg-good.webp" alt="จอ hmi-ai-cough-monitor บน Emulator มีคะแนน เกณฑ์ยืนยัน และสถานะ เงียบ / เหมือนเสียงไอ / ไอ !" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอดี</b> <code>hmi-ai-cough-monitor</code> บนจอ Eva (ระดับ 2) มีคะแนน มีเกณฑ์ยืนยัน มีช่องกลางที่บอกว่ายังไม่แน่ใจ ตอนปกติจุดเป็นสีเทา สีเหลืองเมื่อ "เหมือนเสียงไอ" สีแดงเมื่อไอถี่ครบ 5 ครั้งใน 1 นาที</figcaption></figure>
+<figure><img src="img/steps/s04/s04-pvg-good.webp" alt="จอ hmi-ai-cough-monitor บน Emulator มีคะแนน เกณฑ์ยืนยัน และสถานะ เงียบ / เหมือนเสียงไอ / ไอ !" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอดี</b> <code>hmi-ai-cough-monitor</code> บน BENTO Emulator (จอแบบเดียวกับที่จะขึ้นบนจอ Eva ระดับ 2) มีคะแนน มีเกณฑ์ยืนยัน มีช่องกลางที่บอกว่ายังไม่แน่ใจ ตอนปกติจุดเป็นสีเทา สีเหลืองเมื่อ "เหมือนเสียงไอ" สีแดงเมื่อไอถี่ครบ 5 ครั้งใน 1 นาที</figcaption></figure>
 </div>
 
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b> คุยกับเพื่อนข้างตัว 1 นาที แล้วตอบเป็นประโยคเดียว</div>
@@ -1094,7 +1094,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div>
 <div class="shot"><img src="img/course/myscene-s04-code.webp" alt="on_ai_pump_advisory ใน OUTLINE และเงื่อนไขผล AI" style="max-height:175px"></div>
 <div class="shot"><img src="img/course/myscene-s04-mission.webp" alt="ภารกิจ AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง" style="max-height:175px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ BENTO Scene 0.6.9 ฟาร์มผัก บน ① ฟังก์ชันใน OUTLINE ② ผล AI ที่ทำให้เตือน ล่าง ① ภารกิจที่ฟังก์ชันนี้ตอบ ตัวอย่าง <code>hmi-farm-scene-mid</code> เป็นของ Dev Kit เปิดอ่านด้วยลิงก์ใน Emulator ได้</div>
+<div class="credit">ภาพบน: BENTO IDE เปิดโค้ด <code>hmi-farm-scene-mid</code> (ตัวอย่างของ Dev Kit เปิดอ่านด้วยลิงก์ใน Emulator ได้) ① ฟังก์ชันใน OUTLINE ② ผล AI ที่ทำให้เตือน · ภาพล่าง: รายการภารกิจในหน้าต่าง BENTO Scene 0.6.9 ฟาร์มผัก ① ภารกิจที่ฟังก์ชันนี้ตอบ ยังไม่ได้กดเริ่ม · ทั้งสองภาพไม่มีบอร์ดต่ออยู่ ค่าจากบอร์ดยังไม่ขึ้นใน Scene ต่อบอร์ดเข้า Scene ทำในคาบ 9</div>
 </div>
 </div>
 
@@ -1104,11 +1104,11 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 | อีก 1 บรรทัด | ทำอะไร |
 |---|---|
 | ทางแยก AI หรือ IoT | ภารกิจของฉันใช้ AI ในบอร์ด หรือส่งค่าออกเน็ต (คาบ 5 <code>aiot-s10-03-connect-and-publish</code>) |
-| ผสมจริง + จำลอง | เลือก 1 อุปกรณ์ใน Scene ที่ผล AI แทนได้ และถ้า "ไม่แน่ใจ" อุปกรณ์นั้นทำอะไร ([ผสมจริง + จำลอง](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md)) |
+| ผสมจริง + จำลอง | เขียนแผน: เลือก 1 อุปกรณ์ใน Scene ที่ผล AI ของบอร์ดจะแทนได้ และถ้า "ไม่แน่ใจ" อุปกรณ์นั้นทำอะไร ต่อบอร์ดจริงเข้า Scene ในคาบ 9 ([ผสมจริง + จำลอง](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md)) |
 | Design Thinking | ถอดบทสัมภาษณ์ลง empathy map (`design-thinking/dt-1-empathize_th.md`) วงกลม 1 ช่วงที่คนหน้างานรู้ช้า ไม่จดชื่อคน |
 
 <div class="shot"><img src="img/dots/s04/myscene-mission.webp" alt="ภารกิจ AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง" style="max-height:100px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก (ซูมจากภาพหน้าก่อน) ภารกิจที่ AI เตือน แต่ไม่หยุดปั๊มเอง ใช้เทียบตอนเขียนแถว "ผสมจริง + จำลอง"</div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก (ซูมจากภาพหน้าก่อน) แถวภารกิจ "AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง" ในรายการ ยังไม่ได้กดเริ่ม ไม่มีบอร์ดต่ออยู่ ใช้เป็นตัวอย่างภารกิจตอนเขียนแถว "ผสมจริง + จำลอง"</div>
 
 ---
 
