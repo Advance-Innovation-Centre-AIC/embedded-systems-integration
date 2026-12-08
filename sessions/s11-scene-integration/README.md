@@ -157,9 +157,9 @@
 
 **12.** ใน <b>Scene</b> เลื่อนถึงกล่องโค้ด 5 บรรทัด กดไอคอน <b>คัดลอก</b>
 
-<img src="../../slides/img/steps/s11/s11-r5-st-m1-12.webp" alt="เลข 12 ไอคอนคัดลอกของกล่อง 5 บรรทัด (ในภาพ PREFIX เป็น tiny/ ของฉากอื่น ของเราขึ้น esi/)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-st-m1-12.webp" alt="เลข 12 ไอคอนคัดลอกของกล่อง 5 บรรทัด" width="720">
 
-*เลข 12: ไอคอนคัดลอกของกล่อง 5 บรรทัด (ในภาพ PREFIX เป็น tiny/ ของฉากอื่น ของเราขึ้น esi/)*
+*เลข 12: ไอคอนคัดลอกของกล่อง 5 บรรทัด*
 
 > <b>ควรเห็น</b> ในคลิปบอร์ดมี 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code>
 
@@ -533,9 +533,9 @@
 
 **23.** ใน <b>Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด
 
-<img src="../../slides/img/steps/s11/s11-r5-st-rb-23.webp" alt="เลข 23 ไอคอนคัดลอกกล่อง 5 บรรทัด (ในภาพ PREFIX เป็น tiny/ ของฉากอื่น ของเราขึ้น esi/)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-st-rb-23.webp" alt="เลข 23 ไอคอนคัดลอกกล่อง 5 บรรทัด" width="720">
 
-*เลข 23: ไอคอนคัดลอกกล่อง 5 บรรทัด (ในภาพ PREFIX เป็น tiny/ ของฉากอื่น ของเราขึ้น esi/)*
+*เลข 23: ไอคอนคัดลอกกล่อง 5 บรรทัด*
 
 **24.** ใน <b>BENTO IDE</b> เปิด <code>esi-eva-board-to-scene</code> ใหม่ (กิจกรรม 1 (3/5) ขั้น 4–7) จบที่ <b>Open in Python</b>
 
@@ -787,9 +787,9 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 
 **34.** ใน <b>Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด
 
-<img src="../../slides/img/steps/s11/s11-r7-rtr-34.webp" alt="เลข 34 ไอคอนคัดลอก (ในภาพ PREFIX เป็น tiny/ ของฉากอื่น ของเราขึ้น esi/)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-rtr-34.webp" alt="เลข 34 ไอคอนคัดลอก" width="720">
 
-*เลข 34: ไอคอนคัดลอก (ในภาพ PREFIX เป็น tiny/ ของฉากอื่น ของเราขึ้น esi/)*
+*เลข 34: ไอคอนคัดลอก*
 
 **35.** ใน <b>BENTO IDE</b> ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code>)
 
@@ -1561,19 +1561,19 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 **5.** ใน <b>BENTO IDE</b> ช่องค้น พิมพ์ <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a> (หรือตัวอย่างภารกิจของสายเรา)
 
-<img src="../../slides/img/steps/s11/s11-r5-st-rt-05.webp" alt="เลข 5 ช่องค้นตัวอย่าง (ในภาพเป็นคำค้นของกิจกรรม 1)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-05.webp" alt="เลข 5 ช่องค้นตัวอย่าง" width="720">
 
-*เลข 5: ช่องค้นตัวอย่าง (ในภาพเป็นคำค้นของกิจกรรม 1)*
+*เลข 5: ช่องค้นตัวอย่าง*
 
-**6.** ใน <b>BENTO IDE</b> กดการ์ดตัวอย่าง <code>hmi-pos-scene-basic</code>
+**6.** ใน <b>BENTO IDE</b> กดการ์ดตัวอย่าง <code>hmi-pos-scene-basic</code> (หัวการ์ด <b>Smart HMI: ร้านกาแฟสาขา…</b>)
 
-<img src="../../slides/img/steps/s11/s11-r5-st-rt-06.webp" alt="เลข 6 การ์ดตัวอย่าง (ในภาพเป็นการ์ดของกิจกรรม 1)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-06.webp" alt="เลข 6 การ์ดตัวอย่าง ร้านกาแฟสาขา" width="720">
 
-*เลข 6: การ์ดตัวอย่าง (ในภาพเป็นการ์ดของกิจกรรม 1)*
+*เลข 6: การ์ดตัวอย่าง ร้านกาแฟสาขา*
 
 **7.** ใน <b>BENTO IDE</b> กด <b>Open in Python</b>
 
-<img src="../../slides/img/steps/s11/s11-r5-st-rt-07.webp" alt="เลข 7 ปุ่ม Open in Python" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-07.webp" alt="เลข 7 ปุ่ม Open in Python" width="720">
 
 *เลข 7: ปุ่ม Open in Python*
 
@@ -1585,27 +1585,27 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 **9.** ใน <b>Scene</b> เลื่อนถึงกล่องโค้ด 5 บรรทัด กดไอคอน <b>คัดลอก</b> (คลิปบอร์ดได้ 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code>)
 
-<img src="../../slides/img/steps/s11/s11-r7-mis-09.webp" alt="เลข 9 ไอคอนคัดลอกของกล่อง 5 บรรทัด" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-09.webp" alt="เลข 9 ไอคอนคัดลอกของกล่อง 5 บรรทัด" width="720">
 
 *เลข 9: ไอคอนคัดลอกของกล่อง 5 บรรทัด*
 
 **10.** ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)
 
-<img src="../../slides/img/steps/s11/s11-r7-mis-10.webp" alt="เลข 10 บรรทัด 1–6 ที่เลือก (ภาพจากตัวอย่าง reTerminal ของกิจกรรม 1)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-10.webp" alt="เลข 10 บรรทัด 1–6 ที่เลือก" width="720">
 
-*เลข 10: บรรทัด 1–6 ที่เลือก (ภาพจากตัวอย่าง reTerminal ของกิจกรรม 1)*
+*เลข 10: บรรทัด 1–6 ที่เลือก*
 
 **11.** ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดที่คัดลอกในขั้น 9 ทับบรรทัดที่เลือก เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
 
-<img src="../../slides/img/steps/s11/s11-r7-mis-11.webp" alt="เลข 11 5 บรรทัดที่วางแล้ว IP ปิดทึบ (ภาพจากตัวอย่าง reTerminal ของกิจกรรม 1)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-11.webp" alt="เลข 11 5 บรรทัดที่วางแล้ว" width="720">
 
-*เลข 11: 5 บรรทัดที่วางแล้ว IP ปิดทึบ (ภาพจากตัวอย่าง reTerminal ของกิจกรรม 1)*
+*เลข 11: 5 บรรทัดที่วางแล้ว*
 
 **12.** ใน <b>BENTO IDE</b> เหนือช่องโค้ด กด <b>Run on Emulator</b> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
-<img src="../../slides/img/steps/s11/s11-r7-mis-12.webp" alt="เลข 12 ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)" width="720"> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
+<img src="../../slides/img/steps/s11/s11-r8-mis-12.webp" alt="เลข 12 ปุ่ม Run on Emulator ไฟล์ร้านกาแฟสาขาเปิดอยู่" width="720"> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
-*เลข 12: ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)* <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
+*เลข 12: ปุ่ม Run on Emulator ไฟล์ร้านกาแฟสาขาเปิดอยู่* <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
 **13.** ใน <b>Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b>
 
@@ -1637,23 +1637,23 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 *เลข 17: ตรวจ BENTO App*
 
-**18.** ใน <b>Scene</b> หน้าต่างเลือกไฟล์ ที่โฟลเดอร์ <b>Downloads</b> คลิกไฟล์ <code>.py</code> ของ reTerminal ที่ดาวน์โหลดในขั้น 15
+**18.** ใน <b>Scene</b> หน้าต่างเลือกไฟล์ ที่โฟลเดอร์ <b>Downloads</b> คลิกไฟล์ <code>main.py</code> (ไฟล์ reTerminal ที่ดาวน์โหลดก่อนในขั้น 15)
 
-<img src="../../slides/img/steps/s11/s11-r7-mis-18.webp" alt="เลข 18 แถวไฟล์ (ภาพจากตอนเปิดไฟล์ฉากบน Linux ของเราเป็นไฟล์ .py)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-18.webp" alt="เลข 18 แถวไฟล์ main.py ในโฟลเดอร์ Downloads" width="720">
 
-*เลข 18: แถวไฟล์ (ภาพจากตอนเปิดไฟล์ฉากบน Linux ของเราเป็นไฟล์ .py)*
+*เลข 18: แถวไฟล์ main.py ในโฟลเดอร์ Downloads*
 
 **19.** ใน <b>Scene</b> หน้าต่างเลือกไฟล์ มุมขวาล่าง กด <b>Open</b>
 
-<img src="../../slides/img/steps/s11/s11-r7-mis-19.webp" alt="เลข 19 ปุ่ม Open (ภาพเดียวกับขั้น 18)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-19.webp" alt="เลข 19 ปุ่ม Open" width="720">
 
-*เลข 19: ปุ่ม Open (ภาพเดียวกับขั้น 18)*
+*เลข 19: ปุ่ม Open*
 
-**20.** ใน <b>Scene</b> ดูชื่อไฟล์บนหัวรายงาน ต้องเป็นไฟล์จากขั้น 18 (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ)
+**20.** ใน <b>Scene</b> ดูหัวรายงาน ต้องขึ้น <code>main.py</code> ไฟล์จากขั้น 18 (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ)
 
-<img src="../../slides/img/steps/s11/s11-r7-mis-20.webp" alt="เลข 20 หัวรายงานบอกชื่อไฟล์ที่เลือก (รายงานในภาพเป็นของ E17.py)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-20.webp" alt="เลข 20 หัวรายงานขึ้น main.py" width="720">
 
-*เลข 20: หัวรายงานบอกชื่อไฟล์ที่เลือก (รายงานในภาพเป็นของ E17.py)*
+*เลข 20: หัวรายงานขึ้น main.py*
 
 <img src="../../slides/img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน 13 ข้อ มีแถว PASS และ FAIL" width="720">
 

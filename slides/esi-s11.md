@@ -377,7 +377,7 @@ Embedded Systems Integration คาบ 11 / 15
 </ol></div>
 <div class="sg">
 <figure><img src="img/steps/s11/s11-r5-st-m1-11.webp" alt="เลข 11 หัวข้อ วิธีต่อบอร์ดใหม่"><figcaption>เลข 11: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-m1-12.webp" alt="เลข 12 ไอคอนคัดลอกของกล่อง 5 บรรทัด (ในภาพ PREFIX เป็น tiny/ ของฉากอื่น ของเราขึ้น esi/)"><figcaption>เลข 12: ไอคอนคัดลอกของกล่อง 5 บรรทัด (ในภาพ PREFIX เป็น tiny/ ของฉากอื่น ของเราขึ้น esi/)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-st-m1-12.webp" alt="เลข 12 ไอคอนคัดลอกของกล่อง 5 บรรทัด"><figcaption>เลข 12: ไอคอนคัดลอกของกล่อง 5 บรรทัด</figcaption></figure>
 </div>
 
 <div class="see"><b>ควรเห็น</b> ในคลิปบอร์ดมี 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code></div>
@@ -698,7 +698,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r5-st-rb-23.webp" alt="เลข 23 ไอคอนคัดลอกกล่อง 5 บรรทัด (ในภาพ PREFIX เป็น tiny/ ของฉากอื่น ของเราขึ้น esi/)"><figcaption>เลข 23: ไอคอนคัดลอกกล่อง 5 บรรทัด (ในภาพ PREFIX เป็น tiny/ ของฉากอื่น ของเราขึ้น esi/)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-st-rb-23.webp" alt="เลข 23 ไอคอนคัดลอกกล่อง 5 บรรทัด"><figcaption>เลข 23: ไอคอนคัดลอกกล่อง 5 บรรทัด</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-p-rb-24.webp" alt="เลข 24 ปุ่ม Open in Python"><figcaption>เลข 24: ปุ่ม Open in Python</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-p-rb-25.webp" alt="เลข 25 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 25: บรรทัด 1–6 ที่เลือก</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-p-rb-26s.webp" alt="เลข 26 5 บรรทัดที่วางแล้ว"><figcaption>เลข 26: 5 บรรทัดที่วางแล้ว</figcaption></figure>
@@ -853,7 +853,7 @@ Embedded Systems Integration คาบ 11 / 15
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r7-rtr-33.webp" alt="เลข 33 กล่องแทนที่โค้ด ปุ่มม่วง"><figcaption>เลข 33: กล่องแทนที่โค้ด ปุ่มม่วง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r7-rtr-34.webp" alt="เลข 34 ไอคอนคัดลอก (ในภาพ PREFIX เป็น tiny/ ของฉากอื่น ของเราขึ้น esi/)"><figcaption>เลข 34: ไอคอนคัดลอก (ในภาพ PREFIX เป็น tiny/ ของฉากอื่น ของเราขึ้น esi/)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-rtr-34.webp" alt="เลข 34 ไอคอนคัดลอก"><figcaption>เลข 34: ไอคอนคัดลอก</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r7-rtr-35.webp" alt="เลข 35 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 35: บรรทัด 1–6 ที่เลือก</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r7-rtr-36.webp" alt="เลข 36 5 บรรทัดที่วางแล้ว"><figcaption>เลข 36: 5 บรรทัดที่วางแล้ว</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r7-rtr-37.webp" alt="เลข 37 ปุ่ม Program to Device"><figcaption>เลข 37: ปุ่ม Program to Device</figcaption></figure>
@@ -1699,15 +1699,15 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <li><span>ใน <b>BENTO IDE</b> กด <b>✕</b> ปิดหน้าต่าง</span></li>
 <li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือบน กด <b>Examples</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> ช่องค้น พิมพ์ <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a> (หรือตัวอย่างภารกิจของสายเรา)</span></li>
-<li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่าง <code>hmi-pos-scene-basic</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่าง <code>hmi-pos-scene-basic</code> (หัวการ์ด <b>Smart HMI: ร้านกาแฟสาขา…</b>)</span></li>
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r5-st-eva-01.webp" alt="เลข 1 ปุ่ม Welcome"><figcaption>เลข 1: ปุ่ม Welcome</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-rt-02.webp" alt="เลข 2 การ์ด BENTO RPi (reTerminal)"><figcaption>เลข 2: การ์ด BENTO RPi (reTerminal)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-rt-03.webp" alt="เลข 3 ปุ่มปิดหน้าต่าง"><figcaption>เลข 3: ปุ่มปิดหน้าต่าง</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-eva-04.webp" alt="เลข 4 ปุ่ม Examples"><figcaption>เลข 4: ปุ่ม Examples</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-rt-05.webp" alt="เลข 5 ช่องค้นตัวอย่าง (ในภาพเป็นคำค้นของกิจกรรม 1)"><figcaption>เลข 5: ช่องค้นตัวอย่าง (ในภาพเป็นคำค้นของกิจกรรม 1)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-rt-06.webp" alt="เลข 6 การ์ดตัวอย่าง (ในภาพเป็นการ์ดของกิจกรรม 1)"><figcaption>เลข 6: การ์ดตัวอย่าง (ในภาพเป็นการ์ดของกิจกรรม 1)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-05.webp" alt="เลข 5 ช่องค้นตัวอย่าง"><figcaption>เลข 5: ช่องค้นตัวอย่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-06.webp" alt="เลข 6 การ์ดตัวอย่าง ร้านกาแฟสาขา"><figcaption>เลข 6: การ์ดตัวอย่าง ร้านกาแฟสาขา</figcaption></figure>
 </div>
 
 ---
@@ -1724,12 +1724,12 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <li><span>ใน <b>BENTO IDE</b> เหนือช่องโค้ด กด <b>Run on Emulator</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r5-st-rt-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r7-mis-08.webp" alt="เลข 8 หัวข้อ วิธีต่อบอร์ดใหม่"><figcaption>เลข 8: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r7-mis-09.webp" alt="เลข 9 ไอคอนคัดลอกของกล่อง 5 บรรทัด"><figcaption>เลข 9: ไอคอนคัดลอกของกล่อง 5 บรรทัด</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r7-mis-10.webp" alt="เลข 10 บรรทัด 1–6 ที่เลือก (ภาพจากตัวอย่าง reTerminal ของกิจกรรม 1)"><figcaption>เลข 10: บรรทัด 1–6 ที่เลือก (ภาพจากตัวอย่าง reTerminal ของกิจกรรม 1)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r7-mis-11.webp" alt="เลข 11 5 บรรทัดที่วางแล้ว IP ปิดทึบ (ภาพจากตัวอย่าง reTerminal ของกิจกรรม 1)"><figcaption>เลข 11: 5 บรรทัดที่วางแล้ว IP ปิดทึบ (ภาพจากตัวอย่าง reTerminal ของกิจกรรม 1)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r7-mis-12.webp" alt="เลข 12 ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)"><figcaption>เลข 12: ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-09.webp" alt="เลข 9 ไอคอนคัดลอกของกล่อง 5 บรรทัด"><figcaption>เลข 9: ไอคอนคัดลอกของกล่อง 5 บรรทัด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-10.webp" alt="เลข 10 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 10: บรรทัด 1–6 ที่เลือก</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-11.webp" alt="เลข 11 5 บรรทัดที่วางแล้ว"><figcaption>เลข 11: 5 บรรทัดที่วางแล้ว</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-12.webp" alt="เลข 12 ปุ่ม Run on Emulator ไฟล์ร้านกาแฟสาขาเปิดอยู่"><figcaption>เลข 12: ปุ่ม Run on Emulator ไฟล์ร้านกาแฟสาขาเปิดอยู่</figcaption></figure>
 </div>
 
 ---
@@ -1742,7 +1742,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <li><span>ใน <b>BENTO IDE</b> กด <b>Download .py</b> (ไอคอนไฟล์ลูกศรลง) ทีละโปรแกรม (reTerminal และ Eva Kit)</span></li>
 <li><span>ใน <b>Scene</b> แถบบน กด <b>ไฟล์</b></span></li>
 <li><span>ใน <b>Scene</b> เมนู เลือก <b>ตรวจ BENTO App ตามมาตรฐาน…</b></span></li>
-<li><span>ใน <b>Scene</b> หน้าต่างเลือกไฟล์ ที่โฟลเดอร์ <b>Downloads</b> คลิกไฟล์ <code>.py</code> ของ reTerminal ที่ดาวน์โหลดในขั้น 15</span></li>
+<li><span>ใน <b>Scene</b> หน้าต่างเลือกไฟล์ ที่โฟลเดอร์ <b>Downloads</b> คลิกไฟล์ <code>main.py</code> (ไฟล์ reTerminal ที่ดาวน์โหลดก่อนในขั้น 15)</span></li>
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r7-mis-13.webp" alt="เลข 13 แท็บ ภารกิจ"><figcaption>เลข 13: แท็บ ภารกิจ</figcaption></figure>
@@ -1750,7 +1750,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <figure><img src="img/steps/s11/s11-r7-mis-15.webp" alt="เลข 15 ปุ่ม Download .py"><figcaption>เลข 15: ปุ่ม Download .py</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r7-mis-16.webp" alt="เลข 16 ปุ่ม ไฟล์"><figcaption>เลข 16: ปุ่ม ไฟล์</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r7-mis-17.webp" alt="เลข 17 ตรวจ BENTO App"><figcaption>เลข 17: ตรวจ BENTO App</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r7-mis-18.webp" alt="เลข 18 แถวไฟล์ (ภาพจากตอนเปิดไฟล์ฉากบน Linux ของเราเป็นไฟล์ .py)"><figcaption>เลข 18: แถวไฟล์ (ภาพจากตอนเปิดไฟล์ฉากบน Linux ของเราเป็นไฟล์ .py)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-18.webp" alt="เลข 18 แถวไฟล์ main.py ในโฟลเดอร์ Downloads"><figcaption>เลข 18: แถวไฟล์ main.py ในโฟลเดอร์ Downloads</figcaption></figure>
 </div>
 
 ---
@@ -1759,11 +1759,11 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 18">
 <li><span>ใน <b>Scene</b> หน้าต่างเลือกไฟล์ มุมขวาล่าง กด <b>Open</b></span></li>
-<li><span>ใน <b>Scene</b> ดูชื่อไฟล์บนหัวรายงาน ต้องเป็นไฟล์จากขั้น 18 (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ)</span></li>
+<li><span>ใน <b>Scene</b> ดูหัวรายงาน ต้องขึ้น <code>main.py</code> ไฟล์จากขั้น 18 (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ)</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r7-mis-19.webp" alt="เลข 19 ปุ่ม Open (ภาพเดียวกับขั้น 18)"><figcaption>เลข 19: ปุ่ม Open (ภาพเดียวกับขั้น 18)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r7-mis-20.webp" alt="เลข 20 หัวรายงานบอกชื่อไฟล์ที่เลือก (รายงานในภาพเป็นของ E17.py)"><figcaption>เลข 20: หัวรายงานบอกชื่อไฟล์ที่เลือก (รายงานในภาพเป็นของ E17.py)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-19.webp" alt="เลข 19 ปุ่ม Open"><figcaption>เลข 19: ปุ่ม Open</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-20.webp" alt="เลข 20 หัวรายงานขึ้น main.py"><figcaption>เลข 20: หัวรายงานขึ้น main.py</figcaption></figure>
 </div>
 
 ---
