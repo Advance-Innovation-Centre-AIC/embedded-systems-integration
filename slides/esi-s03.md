@@ -316,8 +316,8 @@ A `gpio.button(0)` → ปุ่ม <b>USER BTN 1</b> ในแผง HW บา�
 <div>
 <div class="dots">
 
-A `gpio.button(0).is_pressed()` → ปุ่ม USER BTN 1 ที่กดค้าง (ภาพ A ใต้ปุ่ม)
-B `gpio.led(2).on()` → ไฟ RGB ในแผง HW ติดตลอดที่กดค้าง (ภาพ B ใต้ไฟ)
+A `gpio.button(0).is_pressed()` → ปุ่ม USER BTN 1 ที่กดค้าง (ภาพ A)
+B `gpio.led(2).on()` → ไฟ RGB ในแผง HW ติดตลอดที่กดค้าง (ภาพ B)
 
 </div>
 </div>
