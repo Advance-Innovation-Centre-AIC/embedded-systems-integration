@@ -282,7 +282,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 </div>
 
-<div class="shot"><img src="img/steps/s15/s15-crop-stable-net.webp" alt="จอตัวอย่างขึ้น MQTT เชื่อมต่อแล้ว และ net: online" style="max-height:110px"></div>
+<div class="shot"><img src="img/steps/s15/s15-crop-stable-net.webp" alt="จอตัวอย่างขึ้น MQTT เชื่อมต่อแล้ว และ net: online" style="max-height:280px"></div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 
 ---
@@ -688,7 +688,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้วยังผ่าน ตรวจว่าแก้บรรทัดที่บอกในตาราง ไม่ใช่ชื่อเดียวกันที่อื่น แล้วกด <b>Program to Device</b> ใหม่ก่อนกด <b>เริ่ม</b></div>
 
-<div class="shot"><img src="img/steps/s15/s15-crop-pass-rows.webp" alt="ผลภารกิจของ Scene ขึ้นผ่าน พร้อมข้อที่ตรวจ" style="max-height:100px"></div>
+<div class="shot"><img src="img/steps/s15/s15-crop-pass-rows.webp" alt="ผลภารกิจของ Scene ขึ้นผ่าน พร้อมข้อที่ตรวจ" style="max-height:230px"></div>
 <div class="credit">ภาพจาก BENTO Scene</div>
 
 ---
