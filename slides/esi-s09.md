@@ -186,9 +186,13 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 ## วันนี้ทำอะไร: เล่นหน้างานใน Scene อธิบาย 3 โหมด แล้วต่อจอเข้า Scene
 
+<div class="cols" style="align-items:center"><div>
+
 <p style="font-size:.8em;margin:.15em 0"><b>ทำไม</b> หน้างานจริงมีเครื่องจักร PLC และคน และเสียได้ทุกเมื่อ Scene จำลองหน้างานไว้บนโน้ตบุ๊ก เรากดให้เสียได้ทุกสัปดาห์ โดยบอร์ดได้ข้อความแบบเดียวกับตอนเครื่องเสียจริง</p>
 
 <p style="font-size:.8em;margin:.15em 0"><b>สายโซ่ของคอร์ส:</b> เซนเซอร์ / I/O → Eva Kit → HMI บนบอร์ด → reTerminal → Scene ของอุตสาหกรรม (วันนี้เราอยู่ที่ Scene)</p>
+
+</div><div class="c40"><div class="shot"><img src="img/guide/m_tiny_05_watch_the_mqtt_log_th_dark.webp" alt="หน้าต่าง BENTO Scene ระบบถังน้ำเล็กที่เล่นวันนี้" style="max-height:150px"></div><div class="credit">ภาพจาก BENTO Scene ระบบถังน้ำเล็ก</div></div></div>
 
 <div style="font-size:.86em">
 
@@ -227,6 +231,8 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 <div class="no" style="font-size:.66em">ทุกค่าใน Scene เป็นค่าจำลอง ตัวอย่างทุกตัวเป็นงานสาธิตการสอน ไม่ใช่ระบบควบคุมหรืออุปกรณ์การแพทย์จริง ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
+<!-- nopic-ok: หน้านี้เป็นตารางเวลาของคาบและทางเข้า 3 ทาง ไม่มีหน้าจอของ Scene หรือบอร์ดที่ตรงกับข้อความ -->
+
 ---
 
 ## ด่านของคาบ: โค้ชติ๊ก 3 ข้อ
@@ -242,6 +248,8 @@ Embedded Systems Integration คาบ 9 จาก 15
 <div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช<br><b>ผ่าน</b> ดูจากสิ่งที่โค้ชเห็นบนจอ ข้อไหนยังไม่ผ่าน โค้ชเขียน "ไปต่อ 1 ข้อ" ให้หนึ่งบรรทัด</div>
 
 <div class="tip"><b>แฟ้มหลักฐานของคาบนี้ 3 ชิ้น:</b> ภาพจอคู่กับ Scene แบบหน้างานรวม (ปิดชื่อบอร์ดและ IP ด้วยกล่องทึบ) ภาพวาด 3 โหมด และคำอธิบาย 2 บรรทัดว่าห้องเราใช้โหมดไหนเพราะอะไร</div>
+
+<!-- nopic-ok: หน้านี้เป็นรายการด่านให้โค้ชติ๊ก หลักฐานของแต่ละด่านเป็นภาพที่ผู้เรียนถ่ายเองตามหน้ากิจกรรม -->
 
 ---
 
@@ -267,11 +275,11 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 <div class="anim-in">
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.66em;line-height:1.3;color:#fff">
-<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<thead><tr><th style="width:22%">ภาพ</th><th style="width:24%">โค้ชทำ (1 นาที)</th><th style="width:27%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>1 ทวนจากคาบก่อน</b></td><td>ชี้ตาราง 6 เรื่องที่วันนี้ใช้ต่อ</td><td>เปิด Scene ระบบ <b>ถังน้ำเล็ก</b> ที่ใช้ในคาบ 1 กดแป้น L แล้วเปิดสวิตช์ <b>แผงช่าง</b></td><td>ฐานเดิมพร้อม ไม่ต้องจำใหม่</td></tr>
-<tr><td><b>2 ปุ่มและแผง</b></td><td>ชี้ภาพหน้าต่าง 8 ส่วน</td><td>หาส่วนที่ 3 6 และ 7 บนหน้าต่างของตัวเอง</td><td>รู้ว่าแต่ละปุ่มอยู่ส่วนไหน</td></tr>
-<tr><td><b>3 การ์ดค่า</b></td><td>ชี้การ์ดถังน้ำ 3 บรรทัด ถามห้องว่าเลขนี้บอร์ดเห็นจริงหรือ Scene จำลอง</td><td>กดเหตุ <b>ปั๊มค้าง ไม่ยอมเดิน</b> ดูการ์ดปั๊ม แล้วกด <b>รีเซ็ตระบบ</b></td><td>ส่งคำสั่งแล้วยังไม่แปลว่าเครื่องทำตาม</td></tr>
+<tr><td><img src="img/guide/m_tiny_05_watch_the_mqtt_log_th_dark.webp" alt="หน้าต่าง BENTO Scene ระบบถังน้ำเล็ก" style="height:100px;filter:none;display:block;margin:0 0 4px;border-radius:4px"><b>1 ทวนจากคาบก่อน</b></td><td>ชี้ตาราง 6 เรื่องที่วันนี้ใช้ต่อ</td><td>เปิด Scene ระบบ <b>ถังน้ำเล็ก</b> ที่ใช้ในคาบ 1 กดแป้น L แล้วเปิดสวิตช์ <b>แผงช่าง</b></td><td>ฐานเดิมพร้อม ไม่ต้องจำใหม่</td></tr>
+<tr><td><img src="img/steps/s09/s09-crop-window-8parts.webp" alt="หน้าต่าง Scene ติดเลข 1 ถึง 8 ตามส่วนต่าง ๆ" style="height:100px;filter:none;display:block;margin:0 0 4px;border-radius:4px"><b>2 ปุ่มและแผง</b></td><td>ชี้ภาพหน้าต่าง 8 ส่วน</td><td>หาส่วนที่ 3 6 และ 7 บนหน้าต่างของตัวเอง</td><td>รู้ว่าแต่ละปุ่มอยู่ส่วนไหน</td></tr>
+<tr><td><img src="img/steps/s09/s09-crop-tank-card.webp" alt="การ์ดถังน้ำ T-1 บน Scene" style="height:100px;filter:none;display:block;margin:0 0 4px;border-radius:4px"><b>3 การ์ดค่า</b></td><td>ชี้การ์ดถังน้ำ 3 บรรทัด ถามห้องว่าเลขนี้บอร์ดเห็นจริงหรือ Scene จำลอง</td><td>กดเหตุ <b>ปั๊มค้าง ไม่ยอมเดิน</b> ดูการ์ดปั๊ม แล้วกด <b>รีเซ็ตระบบ</b></td><td>ส่งคำสั่งแล้วยังไม่แปลว่าเครื่องทำตาม</td></tr>
 </tbody></table>
 </div>
 
@@ -283,10 +291,10 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 <div class="anim-in">
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.66em;line-height:1.3;color:#fff">
-<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<thead><tr><th style="width:30%">ภาพ</th><th style="width:22%">โค้ชทำ (1 นาที)</th><th style="width:26%">ผู้เรียนลอง (3 นาที)</th><th style="width:22%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>4 แผงข้อความ MQTT</b></td><td>ชี้ปุ่มกรอง <b>ทั้งหมด</b> <b>บอร์ด</b> <b>Scene</b> และช่อง <b>ที่มา</b></td><td>คลิกแถว <code>tiny/tank</code> อ่านข้อความเต็ม ดูป้าย <b>จำลอง</b></td><td>แยกได้ว่าแถวไหนบอร์ดส่ง แถวไหน Scene สร้าง</td></tr>
-<tr><td><b>5 ภารกิจ</b></td><td>อ่านเงื่อนไขภารกิจเป็นภาษาคน</td><td>กด <b>×10</b> แล้ว <b>เริ่ม</b> ทั้งที่ยังไม่มีบอร์ด ทายก่อนว่าจะได้ผลอะไร</td><td>รู้ว่าภารกิจตัดสินจากอะไร</td></tr>
+<tr><td><img src="img/steps/s09/s09-crop-mqtt-filter.webp" alt="แผงข้อความ MQTT ปุ่มกรอง ทั้งหมด บอร์ด ระบบงาน" style="width:100%;filter:none;display:block;margin:0 0 4px;border-radius:4px"><b>4 แผงข้อความ MQTT</b></td><td>ชี้ปุ่มกรอง <b>ทั้งหมด</b> <b>บอร์ด</b> <b>Scene</b> และช่อง <b>ที่มา</b></td><td>คลิกแถว <code>tiny/tank</code> อ่านข้อความเต็ม ดูป้าย <b>จำลอง</b></td><td>แยกได้ว่าแถวไหนบอร์ดส่ง แถวไหน Scene สร้าง</td></tr>
+<tr><td><img src="img/steps/s09/s09-crop-mission-rows.webp" alt="แท็บภารกิจ ข้อที่กำลังนับและข้อที่ไม่ผ่านพร้อมค่าตอนตัดสิน" style="width:100%;filter:none;display:block;margin:0 0 4px;border-radius:4px"><b>5 ภารกิจ</b></td><td>อ่านเงื่อนไขภารกิจเป็นภาษาคน</td><td>กด <b>×10</b> แล้ว <b>เริ่ม</b> ทั้งที่ยังไม่มีบอร์ด ทายก่อนว่าจะได้ผลอะไร</td><td>รู้ว่าภารกิจตัดสินจากอะไร</td></tr>
 </tbody></table>
 <p style="font-size:.78em;margin-top:.5em">5 ภาพรวมราว 20 นาที อีก 5 นาทีเผื่อเปิด Scene และถามตอบ วิดีโอเรื่อง digital twin และ Hardware in the Loop ดูเป็นการบ้าน</p>
 </div>
@@ -299,9 +307,9 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 | | เรื่อง | จำไว้ 1 บรรทัด | วันนี้ใช้ที่ |
 |---|---|---|---|
-| <img src="img/guide/farm_main_tech.webp" alt="หน้าต่าง BENTO Scene ฟาร์มผัก" style="height:44px;filter:none"> | **4 ชิ้นของเรา** (คาบ 2) | Scene คือหน้างานจำลองที่มี broker กับ PLC จำลองในตัว reTerminal คือจอหน้างาน Eva Kit คืออุปกรณ์หน้างาน Mobile App มาคาบ 12 Scene ไม่สั่งเครื่องเอง บอร์ดเป็นคนสั่ง | ทุกกิจกรรม |
-| <img src="img/guide/w6_locked.webp" alt="Scene ที่แชร์แบบเฉพาะที่จับคู่" style="height:44px;filter:none"> | **ใครต่อ Scene ได้บ้าง** (คาบ 1) | ที่เพิ่งติดตั้งคือ <b>เครื่องนี้เท่านั้น</b> (<code>127.0.0.1</code>) แชร์แล้วเป็น <b>แชร์แล้ว · เฉพาะที่จับคู่</b> บทเรียนที่ 0 คือระบบที่เปิดให้ทุกคนในวงสั่งงานได้โดยไม่ถามตัวตน ใช้ Scene บนเครือข่ายห้องแล็บเท่านั้น | กิจกรรม 4 |
-| <img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้" style="height:44px;filter:none;background:#fff"> | **ส่งคำสั่งแล้ว ยังไม่แปลว่าเครื่องทำตาม** (คาบ 1) | เหตุ <b>ปั๊มค้าง ไม่ยอมเดิน</b>: บอร์ดสั่ง <code>{"on":1}</code> แต่ <code>tiny/tank</code> ยังส่ง <code>"pump":0</code> | กิจกรรม 2 |
+| <img src="img/guide/farm_main_tech.webp" alt="หน้าต่าง BENTO Scene ฟาร์มผัก" style="height:100px;filter:none"> | **4 ชิ้นของเรา** (คาบ 2) | Scene คือหน้างานจำลองที่มี broker กับ PLC จำลองในตัว reTerminal คือจอหน้างาน Eva Kit คืออุปกรณ์หน้างาน Mobile App มาคาบ 12 Scene ไม่สั่งเครื่องเอง บอร์ดเป็นคนสั่ง | ทุกกิจกรรม |
+| <img src="img/guide/w6_locked.webp" alt="Scene ที่แชร์แบบเฉพาะที่จับคู่" style="height:100px;filter:none"> | **ใครต่อ Scene ได้บ้าง** (คาบ 1) | ที่เพิ่งติดตั้งคือ <b>เครื่องนี้เท่านั้น</b> (<code>127.0.0.1</code>) แชร์แล้วเป็น <b>แชร์แล้ว · เฉพาะที่จับคู่</b> บทเรียนที่ 0 คือระบบที่เปิดให้ทุกคนในวงสั่งงานได้โดยไม่ถามตัวตน ใช้ Scene บนเครือข่ายห้องแล็บเท่านั้น | กิจกรรม 4 |
+| <img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้" style="height:100px;filter:none;background:#fff"> | **ส่งคำสั่งแล้ว ยังไม่แปลว่าเครื่องทำตาม** (คาบ 1) | เหตุ <b>ปั๊มค้าง ไม่ยอมเดิน</b>: บอร์ดสั่ง <code>{"on":1}</code> แต่ <code>tiny/tank</code> ยังส่ง <code>"pump":0</code> | กิจกรรม 2 |
 
 </div>
 
@@ -315,9 +323,9 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 | | เรื่อง | จำไว้ 1 บรรทัด | วันนี้ใช้ที่ |
 |---|---|---|---|
-| <img src="img/course/s08-connect.webp" alt="แผงต่อบอร์ดและกล่อง 5 บรรทัด" style="height:44px;filter:none"> | **5 บรรทัด** (คาบ 1 และ 2) | แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง ใน IDE ลากเลือกบรรทัด 1–6 แล้ววางทับ บอร์ดจริงใช้ <code>127.0.0.1</code> ไม่ได้ ระบบที่ยังปิด Modbus ได้ <code>PLC_PORT = 0</code> | งานรวม |
-| <img src="img/course/s08-pair-share.webp" alt="ฟอร์มจับคู่บอร์ด" style="height:44px;filter:none"> | **จับคู่บอร์ด** (คาบ 5 และ 6) | รหัสใช้ครั้งเดียว บทบาท <b>ผู้ควบคุม (สั่งงานได้)</b> ส่งได้ ผู้อ่านอย่างเดียวส่งแล้วถูกตัด reTerminal ใช้ <code>timeout=</code> Eva Kit ใช้ <code>timeout_ms=</code> | การ์ดจับคู่ |
-| <img src="img/guide/fnd_ports_th.svg" alt="พอร์ตของ Scene" style="height:44px;filter:none;background:#fff"> | **พอร์ต** | บอร์ดต่อ MQTT ส่วน Emulator ต่อ WebSocket Modbus ของ Scene คือ 5020–5029 <b>ไม่ใช้ 502</b> จับคู่ใช้พอร์ตในช่วง <b>8090–8099</b> ใช้เลขที่แผงต่อบอร์ดแสดงเสมอ | กิจกรรม 4 |
+| <img src="img/course/s08-connect.webp" alt="แผงต่อบอร์ดและกล่อง 5 บรรทัด" style="height:100px;filter:none"> | **5 บรรทัด** (คาบ 1 และ 2) | แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง ใน IDE ลากเลือกบรรทัด 1–6 แล้ววางทับ บอร์ดจริงใช้ <code>127.0.0.1</code> ไม่ได้ ระบบที่ยังปิด Modbus ได้ <code>PLC_PORT = 0</code> | งานรวม |
+| <img src="img/course/s08-pair-share.webp" alt="ฟอร์มจับคู่บอร์ด" style="height:100px;filter:none"> | **จับคู่บอร์ด** (คาบ 5 และ 6) | รหัสใช้ครั้งเดียว บทบาท <b>ผู้ควบคุม (สั่งงานได้)</b> ส่งได้ ผู้อ่านอย่างเดียวส่งแล้วถูกตัด reTerminal ใช้ <code>timeout=</code> Eva Kit ใช้ <code>timeout_ms=</code> | การ์ดจับคู่ |
+| <img src="img/guide/fnd_ports_th.svg" alt="พอร์ตของ Scene" style="height:100px;filter:none;background:#fff"> | **พอร์ต** | บอร์ดต่อ MQTT ส่วน Emulator ต่อ WebSocket Modbus ของ Scene คือ 5020–5029 <b>ไม่ใช้ 502</b> จับคู่ใช้พอร์ตในช่วง <b>8090–8099</b> ใช้เลขที่แผงต่อบอร์ดแสดงเสมอ | กิจกรรม 4 |
 
 </div>
 
@@ -369,7 +377,13 @@ Embedded Systems Integration คาบ 9 จาก 15
 </svg>
 </div>
 
+<div class="cols" style="align-items:center"><div class="c40"><div class="shot"><img src="img/steps/s09/s09-crop-window-8parts.webp" alt="หน้าต่าง Scene ระบบถังน้ำเล็ก ติดเลข 1 ถึง 8 ตรงกับแผนภาพด้านบน" style="max-height:190px"></div></div><div>
+
 ไม่ต้องจำทั้งหมด เจอปุ่มที่ไม่รู้จักค่อยกลับมาดู ส่วน 5–7 ซ่อนอยู่หลังสวิตช์ **แผงช่าง** กดครั้งเดียวเห็นครบ
+
+<div class="credit">ภาพจาก BENTO Scene ระบบถังน้ำเล็ก เลข 1–8 ตรงกับแผนภาพ (ส่วน 5 ว่างเพราะระบบนี้ไม่มี PLC)</div>
+
+</div></div>
 
 ---
 
@@ -457,33 +471,43 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 <div class="budget"><span>ชื่อบอร์ด <b>ret-&lt;เลขโต๊ะ&gt;</b> และ <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>ใบงาน <b>sessions/s09-scene-user/</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
+<!-- nopic-ok: หน้าคั่นช่วงลงมือ มีแค่ลำดับกิจกรรม ไม่มีหน้าจอ -->
+
 ---
 
 ## สายของฉัน: ระบบใน Scene ตัวอย่าง และภารกิจที่ Scene ตรวจ
 
 <div style="font-size:.57em;line-height:1.2">
 
-| สาย (คำนำหน้า) | ตัวอย่าง | ภารกิจ: Scene ตรวจว่าบอร์ดแจ้ง | บรรทัดในโค้ด | ผลจาก Emulator |
-|---|---|---|---|---|
-| โรงงาน `industry/` | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) | `air_low`: `air_low` ใน 15 วินาที | `on_air_low()` 442–444 | ผ่าน |
-| ดูแลคน `elder/` | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) | `med_cabinet`: `med_cabinet_open` ใน 2 นาทีในระบบ | `on_med_cabinet()` 619–621 | ผ่าน |
-| อาคาร `building/` | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | `server_room_hot`: `srv_temp_high` ใน 2 นาทีในระบบ | 811–812 | ผ่าน |
-| อาคาร `building/` | `hmi-building-scene-basic` | `meter_comm`: `meter_comm` ใน 2 นาทีในระบบ | `on_meter_comm()` 793 | ผ่าน |
-| พลังงาน `energy/` | [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) | `overvoltage`: `grid_overvoltage` ใน 10 นาทีในระบบ | `on_overvoltage()` 623–625 | ผ่าน |
-| พลังงาน `energy/` | `hmi-energy-scene-basic` | `sec_retained`: `retained_command` ใน 2 นาทีในระบบ | `on_sec_retained()` 667 | ผ่าน |
-| เมือง `city/` | [`hmi-city-ops-scene-basic`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic) | `ambulance_route`: `tr.route == 2` ใน 2 นาทีในระบบ | `ROUTE_TH` 110 | ผ่าน |
-| คลัง `logistics/` | [`hmi-logistics-scene-basic`](https://ide.bentoedge.com/?example=hmi-logistics-scene-basic) | `man_trap`: `man_trap_FZ2` ใน 5 วินาที | `on_man_trap()` 552–554 | ผ่าน |
-| ความปลอดภัย `security/` | [`hmi-security-scene-basic`](https://ide.bentoedge.com/?example=hmi-security-scene-basic) | `supervisory`: `sprinkler_valve_closed` ใน 2 นาทีในระบบ | `on_supervisory()` 519–521 | ผ่าน |
-| ร้านค้า `pos/` | [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) | `fridge_door`: `fridge_door_open` ใน 4 นาทีในระบบ | `alarms()` 393–394 | ผ่าน |
-| สายอื่น (farm, healthcare, medical-devices, machine-control, environment, datacenter, fuel-station) | `hmi-<ชุด>-scene-basic` ของระบบนั้น | ดูในแท็บภารกิจของ Scene | ค้นชื่อ alarm ในโค้ด | โค้ชเฉลยบนจอ |
+| สาย (คำนำหน้า) | ตัวอย่าง | ภารกิจ: Scene ตรวจว่าบอร์ดแจ้ง (นาที = นาทีในระบบ) | บรรทัดในโค้ด |
+| --- | --- | --- | --- |
+| โรงงาน `industry/` | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) | `air_low`: `air_low` ใน 15 วินาที | `on_air_low()` 442–444 |
+| ดูแลคน `elder/` | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) | `med_cabinet`: `med_cabinet_open` ใน 2 นาที | `on_med_cabinet()` 619–621 |
+| อาคาร `building/` | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | `server_room_hot`: `srv_temp_high` ใน 2 นาที | 811–812 |
+| อาคาร `building/` | `hmi-building-scene-basic` | `meter_comm`: `meter_comm` ใน 2 นาที | `on_meter_comm()` 793 |
+| พลังงาน `energy/` | [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) | `overvoltage`: `grid_overvoltage` ใน 10 นาที | `on_overvoltage()` 623–625 |
+| พลังงาน `energy/` | `hmi-energy-scene-basic` | `sec_retained`: `retained_command` ใน 2 นาที | `on_sec_retained()` 667 |
+| เมือง `city/` | [`hmi-city-ops-scene-basic`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic) | `ambulance_route`: `tr.route == 2` ใน 2 นาที | `ROUTE_TH` 110 |
+| คลัง `logistics/` | [`hmi-logistics-scene-basic`](https://ide.bentoedge.com/?example=hmi-logistics-scene-basic) | `man_trap`: `man_trap_FZ2` ใน 5 วินาที | `on_man_trap()` 552–554 |
+| ความปลอดภัย `security/` | [`hmi-security-scene-basic`](https://ide.bentoedge.com/?example=hmi-security-scene-basic) | `supervisory`: `sprinkler_valve_closed` ใน 2 นาที | `on_supervisory()` 519–521 |
+| ร้านค้า `pos/` | [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) | `fridge_door`: `fridge_door_open` ใน 4 นาที | `alarms()` 393–394 |
+| สายอื่น (farm, healthcare, medical-devices, machine-control, environment, datacenter, fuel-station) | `hmi-<ชุด>-scene-basic` ของระบบนั้น | ดูในแท็บภารกิจของ Scene | ค้นชื่อ alarm ในโค้ด โค้ชเฉลยผลบนจอ |
 
 </div>
+
+<div class="cols" style="align-items:center"><div class="c40"><div class="shot"><img src="img/steps/s09/s09-crop-air-med-marks.webp" alt="การ์ดภารกิจ air_low ที่เลข 1 และ med_cabinet_open ที่เลข 2 ขึ้นผ่านทั้งคู่" style="max-height:170px"></div></div>
+<div class="dots">
+
+① `on_air_low()` → บรรทัด 442–444 ลมอัดต่ำ แจ้ง `air_low` ใน 15 วินาที ขึ้นผ่าน (ภาพ ①)
+② `a.append("med_cabinet_open")` → บรรทัด 621 แจ้ง `med_cabinet_open` ขึ้นผ่าน (ภาพ ②)
+
+</div></div>
 
 ---
 
 ## สายของฉัน: ระบบใน Scene ตัวอย่าง และภารกิจที่ Scene ตรวจ (ต่อ)
 
-<p style="margin:.2em 0"><img src="img/course/s09-mission-air-low-pass.webp" alt="การ์ดภารกิจ Compressed air low ขึ้น Pass every check held in 2.2 s และข้อ Within 15 s the board reports the alarm air_low" style="height:44px;filter:none"> <img src="img/course/s09-mission-med-cabinet-pass.webp" alt="การ์ดภารกิจ The medication cabinet is left open ขึ้น Pass every check held in 3.6 s" style="height:44px;filter:none"></p>
+<p style="margin:.2em 0"><img src="img/course/s09-mission-air-low-pass.webp" alt="การ์ดภารกิจ Compressed air low ขึ้น Pass every check held in 2.2 s และข้อ Within 15 s the board reports the alarm air_low" style="height:100px;filter:none"> <img src="img/course/s09-mission-med-cabinet-pass.webp" alt="การ์ดภารกิจ The medication cabinet is left open ขึ้น Pass every check held in 3.6 s" style="height:100px;filter:none"></p>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 (Emulator, ×10) ผลในตาราง: ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตัวอย่างไม่แก้ รอบเดียวต่อแถว เลขบรรทัดคือบรรทัดในไฟล์ตัวอย่างนั้น ผลบนบอร์ดจริง โค้ชเฉลยบนจอ<br>ไม่ใช้ทำกิจกรรม: <code>hmi-industry-scene-mid</code> (Dev Kit เท่านั้น) <code>hmi-weather-scene-basic</code> <code>hmi-pet-scene-basic</code> ตัวอย่าง Eva Kit ของแต่ละสายอยู่ในใบงานข้อ 4.0</div>
 
 <div class="tip"><b>มูลค่าของจอ</b> คนที่ดูจอและ Scene คู่กันคือหัวหน้ากะหรือวิศวกรควบคุมของโรงงานบรรจุขวด หรือเจ้าของฟาร์มและ SME จอที่ใช้สายเดียวกับ Scene ช่วยซ้อมเหตุขัดข้องก่อนหน้างานจริง ลดเวลาไล่หาจุดเสีย และลดการสั่งงานผิดเครื่อง</div>
@@ -617,6 +641,9 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 ## กิจกรรม 4 (2/3) โหมด 2 บอร์ดจริงใน Wi-Fi เดียวกัน: แชร์ Scene ด้วยรหัสลับ (ต่อ) (ต่อ)
 
+<div class="shot"><img src="img/steps/s09/s09-crop-share-done.webp" alt="หน้าต่างแชร์และจับคู่หลังแชร์แล้ว หัวเขียนแชร์แล้ว เฉพาะที่จับคู่ มีปุ่มจับคู่บอร์ด เปิดห้องด้วยรหัส และจับคู่ BENTO IDE" style="max-height:130px"></div>
+<div class="credit">ภาพ จ จาก BENTO Scene (ขยายจากหน้าต่างจริง) กรอบแดง ① คือปุ่มที่วันนี้ห้ามกด</div>
+
 <div class="see" style="background:#e8f5e9;border-left:6px solid #2e7d32;border-radius:8px;padding:.2em .7em;margin-top:.2em;font-size:.62em"><b>ควรเห็น (ภาพ จ)</b> หัวหน้าต่างเขียน <b>แชร์แล้ว · เฉพาะที่จับคู่</b> มี 3 ปุ่ม <b>จับคู่บอร์ด</b> <b>เปิดห้องด้วยรหัส</b> และ <b>จับคู่ BENTO IDE</b> วันนี้ห้ามกดปุ่มไหน (<b>จับคู่ BENTO IDE</b> ทำให้ชิ้นใน Scene 0.7.3 ค้างที่ 0) กลับไปตัวช่วย กด <b>ตรวจอีกครั้ง</b> ข้อ 2 เปลี่ยนเป็น ✓<br><b>เลิกแชร์</b> (ก่อนงานรวมทาง Emulator และก่อนปิดเครื่อง): <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> › <b>ใครเชื่อมต่อได้</b> เลือก <b>เครื่องนี้เท่านั้น</b> › กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b> ป้ายกลับเป็น <b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b></div>
 
 <div class="ifnot" style="font-size:.64em"><b>ถ้าไม่เห็นแบบนี้:</b> ปุ่ม <b>ตั้งรหัสลับและล็อกเลย</b> ไม่ทำงาน ตรวจว่าสองช่องพิมพ์ตรงกันและยาวพอ อย่าใส่รหัสลับในภาพหรือคลิป</div>
@@ -736,14 +763,20 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 </div>
 <div class="c40">
-<div class="anim-in">
-<p>① จับคู่แล้ว บอร์ดเข้าระบบด้วยชื่อที่จับคู่ไว้ <b>ไม่ต้องแก้บรรทัด <code>mqtt.connect</code></b></p>
-<p>② ช่องรับข้อความมีช่องเดียว อ่านให้ทันก่อน subscribe หัวข้อถัดไป</p>
-<p>③ ยังเป็น SIM อยู่ จะไม่ส่งค่าปลอมไปหลอก Scene</p>
+<div class="shot"><img src="img/steps/s09/s09-crop-paired-live-sim.webp" alt="ภาพ ① แถวบอร์ดในแผงต่อบอร์ดของ Scene ภาพ ② ป้าย LIVE บนจอ reTerminal ภาพ ③ ป้าย SIM NO BROKER บนจอตัวอย่าง" style="max-height:290px"></div>
+<div class="credit">ภาพจาก BENTO Scene และ Emulator เลขตรงกับกล่องด้านล่าง ภาพ ② เป็นจอ reTerminal ระบบสภาพอากาศ (ป้าย LIVE แบบเดียวกัน)</div>
 </div>
+</div>
+
+<div class="dots">
+
+① `paired = hasattr(mqtt, "paired") and mqtt.paired()` → จับคู่แล้ว บอร์ดเข้าระบบด้วยชื่อที่จับคู่ไว้ ขึ้นในแผงต่อบอร์ด ไม่ต้องแก้บรรทัด `mqtt.connect` (ภาพ ①)
+② `listen()` → ช่องรับข้อความมีช่องเดียว อ่านให้ทันก่อน subscribe หัวข้อถัดไป ค่าจาก Scene ทำให้ป้ายเป็น LIVE (ภาพ ②)
+③ `if not L["live"]:` → ยังเป็น SIM อยู่ ไม่ส่งค่าปลอมไปหลอก Scene (ภาพ ③)
+
+</div>
+
 <div class="warn">จับคู่เป็น <b>ผู้อ่านอย่างเดียว</b> จะถูกตัดเมื่อส่งครั้งแรก การส่งไป <code>gateway/status</code> นับเป็นคำสั่งด้วย</div>
-</div>
-</div>
 
 ---
 
@@ -804,7 +837,9 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b><br>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง): คนตาบอดสีอ่านจอได้ ลดความเสี่ยงด้านความปลอดภัย. เห็นด้วยไหม เพราะอะไร</div>
 
-<div class="credit">ภาพจาก BENTO Emulator สีเทาเป็นปกติ: ABB (2017) และ ASM Consortium ห้ามใช้สีอย่างเดียว: WCAG 1.4.1<br>ตัวเลขจากผู้ผลิต (ABB 2017): ผู้ควบคุมที่ใช้จอแบบ high-performance HMI มีโอกาสเห็นความผิดปกติก่อนสัญญาณเตือนมากกว่าราว 5 เท่า ABB อ้างงานวิจัยที่ไม่ระบุชื่อ <a href="https://library.e.abb.com/public/586c4f81ad7c481399ca9ff22a38d966/2VAA008549_Four%20pillars%20of%20operator%20effectiveness_082017.pdf" target="_blank">ABB, Four pillars of operator effectiveness (2017)</a></div>
+<div class="shot"><img src="img/steps/s09/s09-crop-alarm-corners.webp" alt="มุมจอจากภาพก่อนและหลัง เลข 1 ข้อความสถานะจอเดียวรวมทุกอย่าง เลข 2 ตัวนับเตือนที่มีรูปทรง เลข และคำ" style="max-height:200px"></div>
+
+<div class="credit">ภาพ ① มุมจอ <b>ก่อน</b> ② ตัวนับเตือนของจอ <b>หลัง</b> ภาพจาก BENTO Emulator สีเทาเป็นปกติเป็นปกติ: ABB (2017) และ ASM Consortium ห้ามใช้สีอย่างเดียว: WCAG 1.4.1<br>ตัวเลขจากผู้ผลิต (ABB 2017): ผู้ควบคุมที่ใช้จอแบบ high-performance HMI มีโอกาสเห็นความผิดปกติก่อนสัญญาณเตือนมากกว่าราว 5 เท่า ABB อ้างงานวิจัยที่ไม่ระบุชื่อ <a href="https://library.e.abb.com/public/586c4f81ad7c481399ca9ff22a38d966/2VAA008549_Four%20pillars%20of%20operator%20effectiveness_082017.pdf" target="_blank">ABB, Four pillars of operator effectiveness (2017)</a></div>
 
 ---
 
@@ -844,7 +879,10 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 ## LVGL ขั้น 8: ลำดับจอ 3 ระดับ และเตือนด้วยรูปทรงคู่สี (ต่อ)
 
-<div class="no" style="font-size:.66em">ตัวอย่างนี้เขียนด้วยคำสั่ง <code>ui</code> ที่เรามี (ภาพพื้นหลัง ป้าย ปุ่ม) หัวไฟล์บอกว่าทำตามแนว ISA-101 (ลำดับจอ) และ ISA-18.2 (เตือน) ส่วน style, flex/grid, <code>lv_timer</code> และการเลือกฟอนต์ของ LVGL ตัวเต็ม <code>ui</code> ไม่มี ดูเป็นแนวคิดจากแผนภาพ ส่วน PLC จาก Scene เปิดในคาบ 10 วันนี้ส่วนนั้นขึ้น SIM</div>
+<div class="cols" style="align-items:center"><div><div class="no" style="font-size:.66em">ตัวอย่างนี้เขียนด้วยคำสั่ง <code>ui</code> ที่เรามี (ภาพพื้นหลัง ป้าย ปุ่ม) หัวไฟล์บอกว่าทำตามแนว ISA-101 (ลำดับจอ) และ ISA-18.2 (เตือน) ส่วน style, flex/grid, <code>lv_timer</code> และการเลือกฟอนต์ของ LVGL ตัวเต็ม <code>ui</code> ไม่มี ดูเป็นแนวคิดจากแผนภาพ ส่วน PLC จาก Scene เปิดในคาบ 10 วันนี้ส่วนนั้นขึ้น SIM</div>
+</div><div class="c40"><div class="shot"><img src="img/steps/s09/s09-crop-ui-parts.webp" alt="จอ hmi-industry-3level-reterminal ที่ใช้ภาพพื้นหลัง ป้าย และปุ่มจากคำสั่ง ui" style="max-height:260px"></div><div class="credit">ภาพจาก BENTO Emulator จอ hmi-industry-3level-reterminal</div></div></div>
+
+
 
 ---
 
@@ -869,6 +907,9 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="cols">
 <div>
+<div class="shot"><img src="img/steps/s09/s09-crop-fish-upload.webp" alt="BENTO IDE เปิดโค้ดบ่อปลาอัจฉริยะ ขึ้น Upload Successful แล้วกำลังรันบน Eva Kit" style="max-height:170px"></div>
+<div class="credit">ภาพจาก BENTO IDE ตัวอย่างบ่อปลาอัจฉริยะ (Fish Pond) หลัง Program to Device ลง Eva Kit</div>
+
 <div class="quest"><b class="lv">เพิ่มเติม 4</b> <span class="dev eva">Eva Kit</span> เปิดจอบ่อปลา <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> ไม่ต่อ Scene กด <b>Program to Device</b> ลง Eva Kit หมุนลูกบิด POTEN แทนหัววัดออกซิเจน แล้วแตะ <b>ให้อาหารตอนนี้</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b> แล้วหมุนลูกบิดในแผง HW)</div>
 </div>
 <div>
@@ -882,6 +923,9 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="quest"><b class="lv">ผสมจริง + จำลอง</b> บอร์ดหรือ Emulator อ่านค่าจากอุปกรณ์จำลองของ Scene<br><b>ทำ:</b> ฟาร์มผัก: ตัวอย่าง <code>hmi-farm-scene-basic</code> ฟังหัวข้อ <code>farm/field/soil1</code> ค่าอยู่ใต้คีย์ <code>soil</code> สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์<br><b>ควรเห็น:</b> แถว <code>farm/field/soil1</code> ในแผงข้อความ MQTT ช่อง <b>ที่มา</b> เป็น <b>Scene</b> พร้อมป้าย <b>จำลอง</b> (<code>T_SOIL</code> บรรทัด 80 ของ <code>hmi-farm-scene-basic</code>)<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าค่าดิน (หรือค่าของสายตัวเอง) บนจอมาจากหัวข้อไหน และเป็นของจำลอง</div>
 
+<div class="shot"><img src="img/steps/s09/s09-crop-mqtt-source-farm.webp" alt="แผงข้อความ MQTT เลข 1 ช่องที่มา เลข 2 แถวที่ที่มาเป็น Scene หัวข้อ farm" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Scene ระบบฟาร์มผัก ① ช่อง ที่มา ② แถวที่ Scene ส่ง (ภาพตัวอย่างหัวข้อ <code>farm/gh/…</code> ไม่ใช่ <code>farm/field/soil1</code>)</div>
+
 <div class="tip">ช่อง <b>ที่มา</b> บอกว่าค่ามาจากไหน: <b>บอร์ด</b> มาจากบอร์ดหรือโปรแกรมที่จับคู่ <b>Scene</b> กับป้าย <b>จำลอง</b> คือ Scene สร้างเอง ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
 
 ---
@@ -889,6 +933,9 @@ def send():           # บรรทัด 529-532 (ย่อ)
 ## ผสมจริง + จำลอง ขั้น A และโบรกเกอร์ห้องเรียน broker.bentoedge.com (ต่อ)
 
 <div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าบอร์ดและจอใช้ broker ของ Scene ที่จับคู่<br><b>ทำ:</b> Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียนทำหน้าที่เดียวกับการ์ด <b>ห้องร่วม</b> ในกิจกรรม 4 คือเป็นจุดกลางที่ทุกเครื่องมาพบกัน<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของงานผ่าน broker ของ Scene ที่จับคู่</div>
+
+<div class="shot"><img src="img/steps/s09/s09-crop-room-card.webp" alt="ตัวช่วยตั้งค่า การ์ดห้องร่วมเลือกอยู่ มีโบรกเกอร์กลางต่อกับ Scene บอร์ด และ Emulator" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Scene ตัวช่วยตั้งค่า การ์ดห้องร่วม</div>
 
 <div class="tip">วันนี้และคาบ 11 ใช้ broker ของ Scene ค่าด้านล่างใช้เมื่อโค้ชบอกให้ใช้โบรกเกอร์ห้องเรียน ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไปและต่อได้เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) reTerminal ใช้ทางสำรอง <code>1884</code> <code>mosquitto</code> และ Python (paho 2) ใช้ได้ทั้งสองพอร์ต หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
@@ -923,6 +970,9 @@ def send():           # บรรทัด 529-532 (ย่อ)
 </div>
 
 </div><div class="c40">
+<div class="shot"><img src="img/steps/s09/s09-crop-verdict.webp" alt="การ์ดผลภารกิจขึ้นผ่านพร้อมข้อและเวลา" style="max-height:130px"></div>
+<div class="credit">ภาพจาก BENTO Scene การ์ดผลภารกิจ (ระบบอื่น ใช้เป็นตัวอย่างหน้าตา)</div>
+
 <div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบนบอร์ดหรือ Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 <div class="coach"><b>ไปต่อ 1 ข้อ</b> โค้ชเขียนให้หนึ่งบรรทัดใต้ภาพผลภารกิจ</div>
 </div></div>
@@ -955,6 +1005,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <!-- dense-ok: หน้าคลิปสร้างจาก tools/add_clips.py การ์ดหัวข้อ 4 ใบชุดเดียว -->
 <!-- clip:begin -->
+<!-- nopic-ok: หน้าคลิปประจำสัปดาห์สร้างจากเครื่องมือเป็นการ์ดหัวข้อ ไม่มีหน้าจอของบอร์ดหรือ Scene -->
 ## คลิปประจำสัปดาห์ที่ 9: คลิปความรู้
 
 <div class="clip"><b>โค้ชสุ่มให้คุณ 1 หัวข้อจากการ์ดข้างล่าง</b> ทำคลิป ยาวไม่เกิน 2:00 นาที แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) อธิบายให้เพื่อนเข้าใจ แล้วส่งที่ space.bentoedge.com ส่งก่อนคาบ 10 หัวข้อหนึ่งมีคนได้ 3–4 คนรวมคุณ จึงต้องยกตัวอย่างจากหน้างานของตัวเอง คลิปจะได้ไม่ซ้ำกัน</div>
@@ -1006,13 +1057,13 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="dt" style="font-size:.66em"><b>Design Thinking: Empathize อีกรอบ จากมุมของหน้างาน</b> ใบงาน <code>design-thinking/dt-1-empathize_th.md</code> เลือกคนหน้างาน 1 บทบาท ตอนเล่นเหตุขัดข้องถามแทนเขาว่ารู้ตัวจากอะไร ต้องเดินไปไหน ต้องบอกใครต่อ เติม Empathy Map อีกชุด แล้วเขียนปัญหา MVP ใหม่ 1 ประโยค (ใบงานข้อ 5)</div>
 
+<!-- nopic-ok: การบ้านเป็นวิดีโอ YouTube ที่ฝังไว้ ไม่ใช่ภาพจากบอร์ดหรือ Scene -->
+
 ---
 
 ## สรุปท้ายคาบ (5 นาที)
 
-```
-s09 | กิจกรรม _/5 | มั่นใจ _/5 | สาย ____ ระบบ ____ | ติด: ________ | คาบหน้าจะลอง: ________
-```
+<div class="tip" style="font-family:monospace;font-size:.62em">s09 | กิจกรรม _/5 | มั่นใจ _/5 | สาย ____ ระบบ ____ | ติด: ________ | คาบหน้าจะลอง: ________</div>
 
 <div class="cols">
 <div>
@@ -1040,3 +1091,5 @@ s09 | กิจกรรม _/5 | มั่นใจ _/5 | สาย ____ ระ
 
 </div>
 </div>
+
+<!-- nopic-ok: สรุปท้ายคาบเป็นแบบฟอร์มที่ผู้เรียนเขียนเอง ไม่มีหน้าจอ -->
