@@ -839,7 +839,7 @@ words, colour = judge(V["level"], fresh)
 <div class="credit">ภาพจาก BENTO IDE + HMI Studio บนบอร์ด BENTO RPi (reTerminal) เลขในภาพตรงกับขั้นทางขวา หน้านี้คือเลข ① และ ②</div>
 </div>
 <div>
-<p style="font-size:.78em"><b>ก่อนเริ่ม</b> ตัวแก้ไขมี <code>reterminal_panel.py</code> ที่รันบน Emulator ได้แล้ว (กิจกรรม 3) กด <b>Save Project</b> แล้วคัดลอกโค้ดทั้งไฟล์ (Cmd+A, Cmd+C หรือ Ctrl+A, Ctrl+C) วางเก็บใน TextEdit หรือ Notepad</p>
+<p style="font-size:.78em"><b>ก่อนเริ่ม</b> ตัวแก้ไขมี <code>reterminal_panel.py</code> ที่รันบน Emulator ได้แล้ว (กิจกรรม 3) กด <b>Save Project</b> แล้วคัดลอกโค้ดทั้งไฟล์ (Cmd+A, Cmd+C หรือ Ctrl+A, Ctrl+C) วางเก็บใน TextEdit หรือ Notepad (ตรวจ: สำเนาจบที่ <code>time.sleep_ms(50)</code>)</p>
 <ol class="steps" style="font-size:.78em">
 <li><span>เปิด <b>BENTO HMI Studio</b> บนบอร์ด <b>BENTO RPi (reTerminal)</b> แบบหน้า "กิจกรรม 3 ขั้น 1: เปิดแถวเดิมใน HMI Studio" ของคาบ 6 แต่ในกล่อง <b>เริ่มจากแม่แบบ</b> กดการ์ด <b>เริ่มจากจอว่าง</b></span></li>
 <li><span>จาก <b>วิดเจ็ต</b> วางชิ้นตามตาราง แล้วพิมพ์ <b>ชื่อตัวแปร</b> ที่แท็บ <b>ออกแบบ</b> ให้ครบ 9 ชื่อ</span></li>
@@ -903,11 +903,11 @@ words, colour = judge(V["level"], fresh)
 <div style="min-width:0">
 <div class="think" style="margin-top:0"><b>เป้า</b> จอจาก Studio ยังรับค่าและรับทราบได้เหมือนไฟล์คาบ 7</div>
 <ol class="steps" style="counter-reset:st 4;font-size:.74em">
-<li><span>คลิกต้นบรรทัด 1 กด Enter 3 ครั้ง วาง <b>ก้อน A</b> ที่บรรทัด 1 แล้ววาง <b>ก้อน B</b> ที่บรรทัดว่างติดเหนือ <code>screen start</code></span></li>
+<li><span>คลิกต้นบรรทัด 1 กด Enter 3 ครั้ง จากสำเนาของ <b>กิจกรรม 4 ขั้น 1</b> วาง <b>ก้อน A</b> ที่บรรทัด 1 และ <b>ก้อน B</b> ที่บรรทัดว่างติดเหนือ <code>screen start</code> ตรวจ: บรรทัด 1 คือ <code>import time, json, ui</code></span></li>
 <li><span>ใต้ <code>screen end</code> แทน <code>pass</code> ของแต่ละฟังก์ชันตามตาราง</span></li>
 <li><span>กด <b>Program to Device</b> ลง reTerminal (<b>บอร์ดมีปัญหา: Run on Emulator</b>) แล้วกด <b>Save Project</b></span></li>
 </ol>
-<div class="tip" style="font-size:.66em;margin:.2em 0"><b>ก้อน A</b> สำเนาบรรทัด 16–138: ตั้งแต่ <code>import time, json, ui</code> ถึง <code>BROKER = ""</code><br><b>ก้อน B</b> สำเนาบรรทัด 158–265: ตั้งแต่ <code>V = {"level": 50</code> ถึงจบ <code>draw()</code></div>
+<div class="tip" style="font-size:.66em;margin:.2em 0"><b>ก้อน A</b> สำเนาบรรทัด 16–138: ตั้งแต่ <code>import time, json, ui</code> ถึง <code>BROKER = ""</code><br><b>ก้อน B</b> สำเนาบรรทัด 158–265: ตั้งแต่ <code>V = {"level": 50</code> ถึงจบ <code>draw()</code> (เลขของไฟล์คาบ 7 ที่ยังไม่แก้ ยึดข้อความต้น–ท้าย)</div>
 
 <div class="see"><b>ผ่านเมื่อ</b> โค้ดมี <code># &gt;&gt;&gt; HMI Studio: screen start</code> จอรับค่า (SIM หรือ LIVE) แตะ <b>รับทราบ</b> แล้วบรรทัดล่างเปลี่ยน และมีไฟล์ .zip</div>
 </div>
@@ -925,6 +925,8 @@ words, colour = judge(V["level"], fresh)
 | `on_listen(e)` | `listen()` และ `if f1_tapped(): acknowledge()` |
 | `on_tick(e)` | `check_link()` หลุดแล้ว `link()` ใหม่ทุก 10 วินาที `simulate()` เมื่อยังไม่ LIVE แล้ว `draw()` |
 | `on_tap(e)` | `acknowledge()` |
+
+**ตรวจ:** ใต้ `screen end` มีฟังก์ชันละชุดเดียวครบ 4 และไม่เหลือ `pass`
 
 </div>
 
