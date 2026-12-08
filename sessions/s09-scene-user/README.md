@@ -538,7 +538,7 @@ A ชื่อสายบนหัวจอ B **SIM PLC NOT THIS LINE** คื�
 - **ก่อน:** `hmi-industry-scene-basic` จอเดียวรวมทุกอย่าง ตัวนับเตือน OK WARN ALARM เป็นตัวหนังสือสีแดงสีเดียว ไม่มีรูปทรง คนตาบอดสีแยกไม่ออก
 - **หลัง:** `hmi-industry-3level-reterminal` ภาพรวมเป็นสีเทา ตัวนับเตือนมุมซ้ายล่างมีรูปทรงคู่เลข
 - **หลัก:** สีเทา = ปกติ สีมีไว้บอกสิ่งที่ผิดปกติเท่านั้น และห้ามใช้สีเป็นทางเดียวที่บอกความหมาย ต้องมีรูปทรงหรือคำด้วย ระดับของจอทั้งระบบ: Scene ทั้งหน้างาน = L1 จอหลักของ Eva = L2 หน้าค่าเซนเซอร์หนึ่งตัว = L3 ช่อง TERMINAL = L4
-- **สายอื่น:** ฟาร์มเทียบ `hmi-farm-scene-basic` กับ `hmi-farm-3level-reterminal` อาคารเทียบ `hmi-building-scene-basic` กับ `hmi-building-3level-reterminal`
+- **สายอื่น:** ฟาร์มเทียบ `hmi-farm-scene-basic` (Eva Kit: ดูใน Emulator) กับ `hmi-farm-3level-reterminal` อาคารเทียบ `hmi-building-scene-basic` กับ `hmi-building-3level-reterminal`
 - **คำถาม:** อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร
 - **ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):** คนตาบอดสีอ่านจอได้ ลดความเสี่ยงด้านความปลอดภัย. เห็นด้วยไหม เพราะอะไร
 <img src="../../slides/img/ex/hmi-industry-scene-basic.webp" alt="ก่อน จอ hmi-industry-scene-basic ตัวนับเตือนเป็นตัวหนังสือสีแดง" width="480"> <img src="../../slides/img/steps/s09/s09-pair-1-hmi-emulator.webp" alt="หลัง จอ hmi-industry-3level-reterminal ตัวนับเตือนมีรูปทรงคู่เลข A ชื่อสาย" width="480">
@@ -636,7 +636,7 @@ A จอ **ก่อน**: สามระดับเป็นคำสีแ�
   | ภารกิจกลุ่มที่เลือกได้ | ตัวอย่างเริ่มต้น |
   |---|---|
   | บอร์ดตัดสินเองก่อนส่ง: อ่าน ตัดสิน ลงมือ รายงาน | `aiot-s12-06-sense-decide-act-report` (Eva Kit) |
-  | ฟาร์มอัตโนมัติ `auto_fill` `fail_safe_soil`: ลูกบิดแทนความชื้นดิน | `aiot-s05-03-pot-setpoint-deadband` กับ `hmi-farm-scene-basic` |
+  | ฟาร์มอัตโนมัติ `auto_fill` `fail_safe_soil`: ลูกบิดแทนความชื้นดิน | `aiot-s05-03-pot-setpoint-deadband` กับ `hmi-farm-scene-basic` (Eva Kit: รันบน Emulator) |
   | ติดตามแม่พิมพ์: พิมพ์รหัสบนจอ Eva Kit แล้วส่งไป Scene | `aiot-s09-11-two-fields-one-keyboard` (Eva Kit) |
   | ระบบที่เชื่อมกัน `order_fuel` `fridge_door` | `hmi-fuel-station-scene-basic` `hmi-appliances-scene-basic` |
 

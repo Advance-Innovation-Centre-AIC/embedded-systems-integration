@@ -32,7 +32,7 @@
 
 | ทำอะไร | ตัวอย่างหรือภารกิจ | ใช้จริงที่ไหน |
 |---|---|---|
-| ลองเล่น LVGL ขั้น 5 จอ 3 ระดับ กล่อง แท็บ สี ไทย และเสียง | [`hmi-industry-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal) และตัวอย่าง Eva Kit `aiot-s04-14` `aiot-s04-10` `aiot-s04-05` | หัวหน้ากะหาเครื่องที่หยุดได้ในไม่กี่วินาที โดยไม่ต้องไล่อ่านทั้งจอ |
+| ลองเล่น LVGL ขั้น 5 จอ 3 ระดับ กล่อง แท็บ สี ไทย และเสียง | [`hmi-industry-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal) และตัวอย่าง Eva Kit `aiot-s04-14-container-coordinates` `aiot-s04-10-tabview-second-screen` `aiot-s04-05-sound-feedback` | หัวหน้ากะหาเครื่องที่หยุดได้ในไม่กี่วินาที โดยไม่ต้องไล่อ่านทั้งจอ |
 | กิจกรรม 1 รันจอโรงงาน อ่านใน 3 วินาที แก้ 1 จุด และส่งลง reTerminal (บอร์ดมีปัญหา: Run on Emulator) | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) (ภารกิจ Scene `air_low`) การ์ด **BENTO RPi (reTerminal)** | ผู้คุมสายบรรจุขวดเหลือบดูจอ แล้วรู้ว่าลมอัดตกก่อนเครื่องหยุด (ทดสอบ 3 วินาทีเป็นเกณฑ์ของคอร์ส) |
 | กิจกรรม 2 เลือกและรันจอหน้างานของสายงานเรา | แถว `hmi-*-scene-basic` ของสายงานเรา | เจ้าหน้าที่เหลือบดูจอแล้วรู้ใน 3 วินาทีว่ามีเรียกค้างไหม |
 | กิจกรรม 3 แต่งจอใน HMI Studio | แถวเดียวกับกิจกรรม 2 | ปรับคำ ตำแหน่ง และสีของจอให้ตรงหน้างานจริง โดยไม่ต้องพิมพ์ตำแหน่งเอง |

@@ -1249,7 +1249,7 @@ C `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BR
 
 <div style="font-size:.72em;line-height:1.35;margin:.3em 0">
 <p><b>สีเทา = ปกติ</b> สีมีไว้บอกสิ่งที่ผิดปกติเท่านั้น และห้ามใช้สีเป็นทางเดียวที่บอกความหมาย ต้องมีรูปทรงหรือคำด้วย</p>
-<p><b>ระดับของจอทั้งระบบ</b> Scene ทั้งหน้างาน = L1 จอหลักของ Eva = L2 หน้าค่าเซนเซอร์หนึ่งตัว = L3 ช่อง TERMINAL = L4 สายฟาร์มเทียบ <code>hmi-farm-scene-basic</code> กับ <code>hmi-farm-3level-reterminal</code> สายอาคารเทียบ <code>hmi-building-scene-basic</code> กับ <code>hmi-building-3level-reterminal</code></p>
+<p><b>ระดับของจอทั้งระบบ</b> Scene ทั้งหน้างาน = L1 จอหลักของ Eva = L2 หน้าค่าเซนเซอร์หนึ่งตัว = L3 ช่อง TERMINAL = L4 สายฟาร์มเทียบ <code>hmi-farm-scene-basic</code> (Eva Kit: ดูใน Emulator) กับ <code>hmi-farm-3level-reterminal</code> สายอาคารเทียบ <code>hmi-building-scene-basic</code> กับ <code>hmi-building-3level-reterminal</code></p>
 </div>
 
 ---
@@ -1441,7 +1441,7 @@ C `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BR
 | ภารกิจกลุ่มที่เลือกได้ | ตัวอย่างเริ่มต้น |
 |---|---|
 | บอร์ดตัดสินเองก่อนส่ง: อ่าน ตัดสิน ลงมือ รายงาน | `aiot-s12-06-sense-decide-act-report` (Eva Kit) |
-| ฟาร์มอัตโนมัติ `auto_fill` `fail_safe_soil`: ลูกบิดแทนความชื้นดิน | `aiot-s05-03-pot-setpoint-deadband` กับ `hmi-farm-scene-basic` |
+| ฟาร์มอัตโนมัติ `auto_fill` `fail_safe_soil`: ลูกบิดแทนความชื้นดิน | `aiot-s05-03-pot-setpoint-deadband` กับ `hmi-farm-scene-basic` (Eva Kit: รันบน Emulator) |
 | ติดตามแม่พิมพ์: พิมพ์รหัสบนจอ Eva Kit แล้วส่งไป Scene | `aiot-s09-11-two-fields-one-keyboard` (Eva Kit) |
 | ระบบที่เชื่อมกัน `order_fuel` `fridge_door` | `hmi-fuel-station-scene-basic` `hmi-appliances-scene-basic` |
 

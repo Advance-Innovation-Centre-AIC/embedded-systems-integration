@@ -626,7 +626,7 @@ MVP นี้ต่อยอดเป็นโปรเจกต์จบหร�
   | `hmi-building-scene-basic` | `server_room_hot` | เฝ้าห้องเซิร์ฟเวอร์ | ผ่าน |
   | `hmi-energy-scene-basic` | `overvoltage` | แจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง | ผ่าน |
   | `hmi-pos-scene-basic` | `fridge_door` | ประตูตู้แช่เปิดค้าง | ผ่าน |
-  | `hmi-farm-scene-basic`, `hmi-medical-devices-scene-basic`, สายอื่น | ภารกิจของสาย |  | โค้ชเฉลยบนจอ |
+  | `hmi-farm-scene-basic` (Eva Kit: รันบน Emulator), `hmi-medical-devices-scene-basic`, สายอื่น | ภารกิจของสาย |  | โค้ชเฉลยบนจอ |
 
   <img src="../../slides/img/course/s13-mission-man-trap-pass.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 0.1 s ภารกิจ Person trapped in a freezer" width="720">
 

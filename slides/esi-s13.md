@@ -778,7 +778,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <tr><td>อาคาร <a href="https://ide.bentoedge.com/?example=hmi-building-scene-basic" target="_blank"><code>hmi-building-scene-basic</code></a></td><td><code>server_room_hot</code></td><td>เฝ้าห้องเซิร์ฟเวอร์</td></tr>
 <tr><td>พลังงาน <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a></td><td><code>overvoltage</code></td><td>แจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง</td></tr>
 <tr><td>ร้าน <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a></td><td><code>fridge_door</code></td><td>ประตูตู้แช่เปิดค้าง</td></tr>
-<tr><td>ฟาร์ม <code>hmi-farm-scene-basic</code> การแพทย์ <code>hmi-medical-devices-scene-basic</code></td><td>โค้ชเฉลยบนจอ</td><td></td></tr>
+<tr><td>ฟาร์ม <code>hmi-farm-scene-basic</code> (Eva Kit: รันบน Emulator) การแพทย์ <code>hmi-medical-devices-scene-basic</code></td><td>โค้ชเฉลยบนจอ</td><td></td></tr>
 </table>
 <div class="no" style="font-size:.7em">ภารกิจของสายตัดสินจาก Emulator ที่ต่อ Scene (บอร์ดที่จับคู่ส่งหัวข้อคนละที่) ขั้นนี้จึงไม่ลงบอร์ด</div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) "Pass" = ผ่าน ภารกิจในตาราง โค้ชรันกับตัวอย่างที่ไม่แก้โค้ดใน Emulator แล้วผ่าน</div>

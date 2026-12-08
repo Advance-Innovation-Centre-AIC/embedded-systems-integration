@@ -541,7 +541,7 @@ L[<span class="hljs-string">&quot;wait&quot;</span>] = <span class="hljs-built_i
 L[<span class="hljs-string">&quot;wait&quot;</span>] = <span class="hljs-number">2000</span>   <span class="hljs-comment"># ใต้บรรทัด 287 ต่อได้แล้วรีเซ็ต</span>
 </code></pre>
 <div class="dots">
-<p>ตัวอย่าง aiot-s12-03 (ไม่ใช่โค้ดในกรอบซ้าย) ที่ป้ายในภาพ:<br />
+<p>ตัวอย่าง aiot-s12-03-reconnect-backoff (ไม่ใช่โค้ดในกรอบซ้าย) ที่ป้ายในภาพ:<br />
 ②  <code>backoff = min(backoff * 2, BACKOFF_MAX_MS)</code> → ป้าย ครั้งถัดไปรออีก (ms) คูณสองทุกครั้งที่ต่อไม่ติด จนชนเพดาน (ภาพ ②)<br />
 ③ <code>backoff = BACKOFF_START_MS</code> → ต่อได้แล้วระยะรอเริ่มนับ 2000 ใหม่ กราฟขั้นบันได (ภาพ ③) จึงเริ่มต้นใหม่</p>
 </div>

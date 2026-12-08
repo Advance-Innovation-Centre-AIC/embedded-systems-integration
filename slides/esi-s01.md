@@ -395,7 +395,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <div>
 <ol class="steps">
 <li><span>กด <b>Stop</b> ในแผง Emulator</span></li>
-<li><span>วาง <b>ที่ 1</b> บนบรรทัดว่าง 154</span></li>
+<li><span>วาง <b>ที่ 1</b> บนบรรทัดว่าง 168</span></li>
 <li><span>วาง <b>ที่ 2</b> หน้า <code>draw()</code> ใต้ <code>simulate()</code> แล้วกด Enter</span></li>
 <li><span>กด <b>Run on Emulator</b> อีกครั้ง ไม่ต้องแตะปุ่มบนจอจำลอง</span></li>
 </ol>
