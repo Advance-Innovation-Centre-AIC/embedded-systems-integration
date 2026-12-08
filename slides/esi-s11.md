@@ -194,8 +194,8 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="tip" style="font-size:.7em"><b>มูลค่าของจอ</b> คนที่ดูผังหน้างานใน Scene วันนี้คือหัวหน้ากะและช่างซ่อมบำรุงของโรงงานหรือ SME เมื่อเครื่องเตือน จอที่บอกที่มาของเลข (ช่อง ที่มา ในแผงข้อความ MQTT) และขึ้น "ข้อมูลขาด" แทนเลข 0 ช่วยให้หาจุดเสียได้เร็วขึ้นและสั่งผิดเครื่องน้อยลง</div>
 
-<div class="shot"><img src="img/steps/s11/s11-real-eva-pot50.webp" alt="ซ้าย Emulator Eva Kit Pot 50 เปอร์เซ็นต์ เลข 1 ขวา Scene ชิ้น Eva Kit Knob 50 เลข 2" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ BENTO Scene (ขวา) ①Pot 50 % ②Knob 50</div>
+<div class="shot"><img src="img/steps/s11/s11-r5-real-eva-pot50.webp" alt="ซ้าย Emulator Eva Kit Pot 50 เปอร์เซ็นต์ จุด A ขวา Scene ชิ้น Eva Kit Knob 50 จุด B" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ BENTO Scene (ขวา) A Pot 50 % · B Knob 50</div>
 
 
 ---
@@ -208,13 +208,13 @@ Embedded Systems Integration คาบ 11 / 15
 
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
 |---|---|---|
-| <img src="img/steps/s11/s11-place-1-palette-eva.webp" alt="ชิ้น Eva Kit และ reTerminal บนพื้นของ Scene" style="height:36px;filter:none"> | **กิจกรรม 1 วางบอร์ดใน Scene แล้วดูค่าสด** ไฟล์ <code>esi-board-live.bentoscene</code> กับตัวอย่าง Eva Kit และ reTerminal บน Emulator | เจ้าของโรงงานเห็นค่าจากเครื่องบนผังหน้างาน ไม่ต้องเดินไปดูที่เครื่อง |
+| <img src="img/steps/s11/s11-r6-place-1-lettered.webp" alt="ชิ้น Eva Kit และ reTerminal บนพื้นของ Scene" style="height:36px;filter:none"> | **กิจกรรม 1 วางบอร์ดใน Scene แล้วดูค่าสด** ไฟล์ <code>esi-board-live.bentoscene</code> กับตัวอย่าง Eva Kit และ reTerminal บน Emulator | เจ้าของโรงงานเห็นค่าจากเครื่องบนผังหน้างาน ไม่ต้องเดินไปดูที่เครื่อง |
 | <img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ aiot-s10-08 อ่านอุณหภูมิจากเซนเซอร์แล้วส่งออก" style="height:36px;filter:none"> | **กิจกรรม 2 ตรวจ topic แล้วส่งค่าลูกบิดของ Eva Kit** <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank"><code>s11_eva_field_node.py</code></a> (ลูกบิดมีบน Eva Kit เท่านั้น) | อุปกรณ์หน้างานส่งค่าไปจอห้องควบคุม เช่น ระดับน้ำในบ่อ |
 | <img src="img/course/s10-f1-emu.webp" alt="BENTO Emulator บอร์ด reTerminal ป้าย Eva และปุ่ม F1" style="height:36px;filter:none"> | **กิจกรรม 3 ดูค่าของ Eva Kit บนจอ reTerminal แล้วกด F1 รับทราบ** <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_reterminal_eva_link.py" target="_blank"><code>s11_reterminal_eva_link.py</code></a> บน <code>hmi-machine-control-scene-mid</code> หรือ <code>hmi-elder-care-scene-basic</code> | คนคุมเครื่องเห็นเตือนจากอุปกรณ์หน้างานบนจอเดียว แล้วกดรับทราบ |
 | <img src="img/course/s10-pos-door-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass ภารกิจประตูตู้แช่เปิดค้าง" style="height:36px;filter:none"> | **กิจกรรม 4 ตรวจซ้ำด้วยภารกิจของ Scene หลังรวมระบบ** ภารกิจ <code>fridge_door</code> ของ <code>hmi-pos-scene-basic</code> (รันเดี่ยวใน Emulator ผ่าน) | เพิ่มโค้ดใหม่แล้วของเดิมต้องไม่พัง |
 | <img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน (ตัวอย่างจากคาบ 7)" style="height:36px;filter:none"> | **งานรวม ทำให้จอบอกว่า Eva เงียบ ไม่ใช่ปกติ** ภารกิจ <code>stale_gauge</code> (<code>hmi-environment-scene-mid</code>) และ <code>fail_safe_soil</code> (<code>hmi-farm-scene-mid</code>) ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, <code>stale_not_normal</code> (<code>hmi-healthcare-scene-mid</code>) ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (ตัว mid อ่านและรันใน Emulator เท่านั้น) | ทุ่นวัดน้ำท่วมหรือตู้เก็บยาที่หยุดส่งค่า ต้องขึ้น "ไม่มีข้อมูล" ห้ามขึ้น 0 หรือปกติ ส่วนดินเงียบต้องหยุดรดน้ำ |
 
-<div class="shot"><img src="img/steps/s11/s11-real-eva-pot50.webp" alt="ซ้าย Emulator Eva Kit Pot 50 เปอร์เซ็นต์ เลข 1 ขวา Scene ชิ้น Eva Kit Knob 50 เลข 2" style="max-height:100px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r5-real-eva-pot50.webp" alt="ซ้าย Emulator Eva Kit Pot 50 เปอร์เซ็นต์ จุด A ขวา Scene ชิ้น Eva Kit Knob 50 จุด B" style="max-height:100px"></div>
 <div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ BENTO Scene (ขวา) ผลของกิจกรรม 1</div>
 
 
@@ -268,8 +268,8 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="tip"><b>แฟ้มหลักฐานของคาบนี้ 3 ชิ้น:</b> ภาพ Scene ที่ชิ้น Eva Kit ขึ้นค่าลูกบิด (ปิดชื่อเครื่องด้วยกล่องทึบ) ตาราง topic ที่ติ๊กครบ และผังเส้นทาง 6 ขั้นของต้นแบบ v0</div>
 
-<div class="shot"><img src="img/steps/s11/s11-real-eva-scene-knob50.webp" alt="ชิ้น Eva Kit ใน Scene Knob 50 เลข 1" style="max-height:132px"></div>
-<div class="credit">ภาพจาก BENTO Scene ① Knob 50 บนชิ้น Eva Kit</div>
+<div class="shot"><img src="img/steps/s11/s11-r5-real-eva-scene-knob50.webp" alt="ชิ้น Eva Kit ใน Scene Knob 50 จุด A" style="max-height:132px"></div>
+<div class="credit">ภาพจาก BENTO Scene A Knob 50 บนชิ้น Eva Kit</div>
 
 
 ---
@@ -277,7 +277,7 @@ Embedded Systems Integration คาบ 11 / 15
 ## คำศัพท์ 5 คำของวันนี้
 
 <div class="vocab">
-<div class="tile"><img src="img/steps/s11/s11-place-1-palette-eva.webp" alt="ชิ้น Eva Kit บนพื้นของ Scene"><b class="t">ชิ้น</b>ของบนพื้นของ Scene ที่แทนอุปกรณ์จริง ชนิด <code>board.evakit</code> คือ Eva Kit</div>
+<div class="tile"><img src="img/steps/s11/s11-r6-place-1-lettered.webp" alt="ชิ้น Eva Kit บนพื้นของ Scene"><b class="t">ชิ้น</b>ของบนพื้นของ Scene ที่แทนอุปกรณ์จริง ชนิด <code>board.evakit</code> คือ Eva Kit</div>
 <div class="tile"><img src="img/guide/fnd_topic_tree_th.svg" alt="แผนผัง topic ของถังน้ำเล็ก" style="background:#fff"><b class="t">topic</b>ชื่อที่อยู่ของข้อความ เช่น <code>esi/eva1/state</code> ตัวพิมพ์ต่างกันก็เป็นคนละ topic</div>
 <div class="tile"><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="จอ aiot-s10-07 ชื่อว่างหลังบอกลา"><b class="t">client id</b>ชื่อของบอร์ดตอนต่อ broker ห้ามซ้ำกับบอร์ดอื่น ยาวไม่เกิน 23 ไบต์</div>
 <div class="tile"><img src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT ช่องที่มา"><b class="t">ที่มา</b>ช่องในแผงข้อความ MQTT บอกว่าแถวนั้นมาจาก <b>บอร์ด</b> หรือ <b>Scene</b> สร้างเอง</div>
@@ -294,8 +294,8 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play" style="grid-template-columns:1.35fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s11/s11-r3-open-file.webp" alt="Scene เลข 1 เมนู ไฟล์ › เปิด… เลข 2 ไฟล์ esi-board-live.bentoscene ในกล่องเลือกไฟล์ เลข 3 ปุ่ม Open" style="max-height:150px"></div>
-<div class="shot"><img src="img/steps/s11/s11-place-1-palette-eva.webp" alt="Scene เลข 1 ช่องค้นพิมพ์ Evaluation เลข 2 การ์ดบอร์ด PSoC Edge Evaluation Kit เลข 3 ชิ้น Eva Kit บนพื้น เลข 4 ชนิด board.evakit" style="max-height:215px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r5-open-file.webp" alt="Scene เลข 1 เมนู ไฟล์ › เปิด… เลข 2 ไฟล์ esi-board-live.bentoscene ในกล่องเลือกไฟล์ เลข 3 ปุ่ม Open" style="max-height:150px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r5-place-1-palette-eva.webp" alt="Scene เลข 1 ช่องค้นพิมพ์ Evaluation เลข 2 การ์ดบอร์ด PSoC Edge Evaluation Kit เลข 3 ชิ้น Eva Kit บนพื้น เลข 4 ชนิด board.evakit" style="max-height:215px"></div>
 <div class="credit">ภาพจาก BENTO Scene บน: เปิดไฟล์ (ถ่ายจากเครื่อง Linux กล่องเลือกไฟล์บน Mac และ Windows หน้าตาต่างกัน) ล่าง: เลข 1–4 ตรงกับขั้นทางขวา</div>
 </div>
 <div>
@@ -317,7 +317,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่เจอการ์ด ลบคำในช่องค้นแล้วพิมพ์ใหม่ และดูว่าตัวเลือกข้างช่องค้นเป็น <b>ทุกอุตสาหกรรม</b> อย่าแก้ <b>รหัสในไฟล์</b> เพราะหัวข้อ MQTT จะเปลี่ยนตาม แล้วตัวอย่างจะส่งไม่ตรงชิ้น</div>
 
-<div class="shot"><img src="img/steps/s11/s11-crop-search-eva-card.webp" alt="ช่องค้น Evaluation เลข 1 และการ์ด Eva Kit เลข 2 ในแถบอุปกรณ์" style="max-height:120px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r5-crop-search-eva-card.webp" alt="ช่องค้น Evaluation จุด A และการ์ด Eva Kit จุด B ในแถบอุปกรณ์" style="max-height:120px"></div>
 <div class="credit">ภาพจาก BENTO Scene ช่องค้นและการ์ด Eva Kit</div>
 
 
@@ -327,7 +327,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play" style="grid-template-columns:1.35fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s11/s11-place-2-palette-reterminal.webp" alt="Scene เลข 1 ช่องค้นพิมพ์ reTerminal เลข 2 การ์ดเกตเวย์ BENTO IIoT (reTerminal) เลข 3 ชิ้น reTerminal ป้ายไม่ส่งข้อมูล เลข 4 ชนิด board.reterminal" style="max-height:215px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r5-place-2-palette-reterminal.webp" alt="Scene เลข 1 ช่องค้นพิมพ์ reTerminal เลข 2 การ์ดเกตเวย์ BENTO IIoT (reTerminal) เลข 3 ชิ้น reTerminal ป้ายไม่ส่งข้อมูล เลข 4 ชนิด board.reterminal" style="max-height:215px"></div>
 <div class="shot"><img src="img/steps/s09/s09-modes-1-emulator.webp" alt="ตัวช่วยตั้งค่า คำถาม จะใช้แบบไหน เลข 1 การ์ด Emulator บนเครื่องเดียวกัน เลือกอยู่ เลข 2 ป้ายผ่าน 127.0.0.1:1883 เลข 3 ข้อ ในโปรแกรม Emulator ใช้ BROKER = 127.0.0.1" style="max-height:150px"></div>
 <div class="credit">ภาพจาก BENTO Scene บน: เลข 1–4 ตรงกับขั้นทางขวา ล่าง: ตัวช่วยตั้งค่า ภาพเดียวกับคาบ 9 (ขั้น 5–12 อยู่หน้าถัดไป)</div>
 </div>
@@ -358,12 +358,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Scene</b> กด <b>✕</b> ปิดกล่องตัวช่วย แล้วปิดหน้าตั้งค่า</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r3-st-m1-05.webp" alt="เลข 5 ปุ่ม ตั้งค่า"><figcaption>เลข 5: ปุ่ม ตั้งค่า</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-m1-06.webp" alt="เลข 6 เมนู การเชื่อมต่อ"><figcaption>เลข 6: เมนู การเชื่อมต่อ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-m1-07.webp" alt="เลข 7 เมนู เครือข่าย"><figcaption>เลข 7: เมนู เครือข่าย</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-m1-08.webp" alt="เลข 8 ปุ่ม ตัวช่วยตั้งค่า"><figcaption>เลข 8: ปุ่ม ตัวช่วยตั้งค่า</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-m1-09.webp" alt="เลข 9 การ์ด Emulator บนเครื่องเดียวกัน"><figcaption>เลข 9: การ์ด Emulator บนเครื่องเดียวกัน</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-m1-10.webp" alt="เลข 10 ปุ่มกากบาทของตัวช่วย"><figcaption>เลข 10: ปุ่มกากบาทของตัวช่วย</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-m1-05.webp" alt="เลข 5 ปุ่ม ตั้งค่า"><figcaption>เลข 5: ปุ่ม ตั้งค่า</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-m1-06.webp" alt="เลข 6 เมนู การเชื่อมต่อ"><figcaption>เลข 6: เมนู การเชื่อมต่อ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-m1-07.webp" alt="เลข 7 เมนู เครือข่าย"><figcaption>เลข 7: เมนู เครือข่าย</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-m1-08.webp" alt="เลข 8 ปุ่ม ตัวช่วยตั้งค่า"><figcaption>เลข 8: ปุ่ม ตัวช่วยตั้งค่า</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-m1-09.webp" alt="เลข 9 การ์ด Emulator บนเครื่องเดียวกัน"><figcaption>เลข 9: การ์ด Emulator บนเครื่องเดียวกัน</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-m1-10.webp" alt="เลข 10 ปุ่มกากบาทของตัวช่วย"><figcaption>เลข 10: ปุ่มกากบาทของตัวช่วย</figcaption></figure>
 </div>
 
 ---
@@ -375,8 +375,8 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Scene</b> เลื่อนถึงกล่องโค้ด 5 บรรทัด กดไอคอน <b>คัดลอก</b></span></li>
 </ol></div>
 <div class="sg">
-<figure><img src="img/steps/s11/s11-st-m1-11.webp" alt="เลข 11 หัวข้อ วิธีต่อบอร์ดใหม่"><figcaption>เลข 11: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-m1-12.webp" alt="เลข 12 ไอคอนคัดลอกของกล่อง 5 บรรทัด"><figcaption>เลข 12: ไอคอนคัดลอกของกล่อง 5 บรรทัด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-m1-11.webp" alt="เลข 11 หัวข้อ วิธีต่อบอร์ดใหม่"><figcaption>เลข 11: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-m1-12.webp" alt="เลข 12 ไอคอนคัดลอกของกล่อง 5 บรรทัด"><figcaption>เลข 12: ไอคอนคัดลอกของกล่อง 5 บรรทัด</figcaption></figure>
 </div>
 
 <div class="see"><b>ควรเห็น</b> ในคลิปบอร์ดมี 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code></div>
@@ -410,12 +410,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>BENTO IDE</b> กด <b>จับคู่ · Pair</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r3-st-emp-01.webp" alt="เลข 1 ป้าย แชร์แล้ว"><figcaption>เลข 1: ป้าย แชร์แล้ว</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-emp-02.webp" alt="เลข 2 ปุ่ม จับคู่ BENTO IDE"><figcaption>เลข 2: ปุ่ม จับคู่ BENTO IDE</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-emp-03.webp" alt="เลข 3 ปุ่มคัดลอกข้อความจับคู่ รหัสถูกปิดทึบ"><figcaption>เลข 3: ปุ่มคัดลอกข้อความจับคู่ รหัสถูกปิดทึบ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-emp-04.webp" alt="เลข 4 ปุ่ม BENTO Scene ใน IDE"><figcaption>เลข 4: ปุ่ม BENTO Scene ใน IDE</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-emp-05.webp" alt="เลข 5 ช่อง ข้อความ QR"><figcaption>เลข 5: ช่อง ข้อความ QR</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-emp-06.webp" alt="เลข 6 ปุ่ม จับคู่ Pair"><figcaption>เลข 6: ปุ่ม จับคู่ Pair</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-emp-01.webp" alt="เลข 1 ป้าย แชร์แล้ว"><figcaption>เลข 1: ป้าย แชร์แล้ว</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-emp-02.webp" alt="เลข 2 ปุ่ม จับคู่ BENTO IDE"><figcaption>เลข 2: ปุ่ม จับคู่ BENTO IDE</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-emp-03.webp" alt="เลข 3 ปุ่มคัดลอกข้อความจับคู่ รหัสถูกปิดทึบ"><figcaption>เลข 3: ปุ่มคัดลอกข้อความจับคู่ รหัสถูกปิดทึบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-emp-04.webp" alt="เลข 4 ปุ่ม BENTO Scene ใน IDE"><figcaption>เลข 4: ปุ่ม BENTO Scene ใน IDE</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-emp-05.webp" alt="เลข 5 ช่อง ข้อความ QR"><figcaption>เลข 5: ช่อง ข้อความ QR</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-emp-06.webp" alt="เลข 6 ปุ่ม จับคู่ Pair"><figcaption>เลข 6: ปุ่ม จับคู่ Pair</figcaption></figure>
 </div>
 
 ---
@@ -430,17 +430,17 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Emulator</b> แผง <b>Virtual Hardware Console</b> ลากลูกบิด <b>POTEN</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r4-st-emp-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-emp-08.webp" alt="เลข 8 ปุ่ม Run on Emulator"><figcaption>เลข 8: ปุ่ม Run on Emulator</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-emp-09.webp" alt="เลข 9 ปุ่ม Allow ในกล่องของ Chrome"><figcaption>เลข 9: ปุ่ม Allow ในกล่องของ Chrome</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-emp-10.webp" alt="เลข 10 ลูกบิด POTEN"><figcaption>เลข 10: ลูกบิด POTEN</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-emp-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-emp-08.webp" alt="เลข 8 ปุ่ม Run on Emulator"><figcaption>เลข 8: ปุ่ม Run on Emulator</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-emp-09.webp" alt="เลข 9 ปุ่ม Allow ในกล่องของ Chrome"><figcaption>เลข 9: ปุ่ม Allow ในกล่องของ Chrome</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-emp-10.webp" alt="เลข 10 ลูกบิด POTEN"><figcaption>เลข 10: ลูกบิด POTEN</figcaption></figure>
 </div>
 
 ---
 
 ## กิจกรรม 1 ทางเลือก (Scene 0.7.4): จับคู่ Emulator แทนการวาง 5 บรรทัด (ต่อ)
 
-<div class="shot"><img src="img/steps/s11/s11-real-eva-pot50.webp" alt="จอ Emulator ลูกบิด 50 และชิ้น Eva Kit ใน Scene ขึ้น Knob 50" style="max-height:290px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r5-real-eva-pot50.webp" alt="จอ Emulator ลูกบิด 50 และชิ้น Eva Kit ใน Scene ขึ้น Knob 50" style="max-height:290px"></div>
 <div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ Scene (ขวา) ลูกบิด 50</div>
 
 <div class="see"><b>ควรเห็น</b> ชิ้น <b>Eva Kit</b> ใน Scene ขยับตามลูกบิด</div>
@@ -462,12 +462,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่าง</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-eva-01.webp" alt="เลข 1 ปุ่ม Welcome"><figcaption>เลข 1: ปุ่ม Welcome</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-eva-02.webp" alt="เลข 2 การ์ด PSoC Edge Eval Kit"><figcaption>เลข 2: การ์ด PSoC Edge Eval Kit</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-eva-03.webp" alt="เลข 3 ปุ่มปิดหน้าต่าง"><figcaption>เลข 3: ปุ่มปิดหน้าต่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-eva-04.webp" alt="เลข 4 ปุ่ม Examples"><figcaption>เลข 4: ปุ่ม Examples</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-eva-05.webp" alt="เลข 5 ช่องค้นตัวอย่าง"><figcaption>เลข 5: ช่องค้นตัวอย่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-eva-06.webp" alt="เลข 6 การ์ดตัวอย่าง"><figcaption>เลข 6: การ์ดตัวอย่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-01.webp" alt="เลข 1 ปุ่ม Welcome"><figcaption>เลข 1: ปุ่ม Welcome</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-02.webp" alt="เลข 2 การ์ด PSoC Edge Eval Kit"><figcaption>เลข 2: การ์ด PSoC Edge Eval Kit</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-03.webp" alt="เลข 3 ปุ่มปิดหน้าต่าง"><figcaption>เลข 3: ปุ่มปิดหน้าต่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-04.webp" alt="เลข 4 ปุ่ม Examples"><figcaption>เลข 4: ปุ่ม Examples</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-05.webp" alt="เลข 5 ช่องค้นตัวอย่าง"><figcaption>เลข 5: ช่องค้นตัวอย่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-06.webp" alt="เลข 6 การ์ดตัวอย่าง"><figcaption>เลข 6: การ์ดตัวอย่าง</figcaption></figure>
 </div>
 
 ---
@@ -484,12 +484,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Emulator</b> แผง <b>Virtual Hardware Console</b> หมุน <b>POTEN</b> ไป 50</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r4-st-eva-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-eva-08.webp" alt="เลข 8 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 8: บรรทัด 1–6 ที่เลือก</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-eva-09.webp" alt="เลข 9 5 บรรทัดที่วางแล้ว IP ปิดทึบ"><figcaption>เลข 9: 5 บรรทัดที่วางแล้ว IP ปิดทึบ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator"><figcaption>เลข 10: ปุ่ม Run on Emulator</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-eva-11.webp" alt="เลข 11 ปุ่ม Allow"><figcaption>เลข 11: ปุ่ม Allow</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-eva-12.webp" alt="เลข 12 ลูกบิด POTEN ที่ 50"><figcaption>เลข 12: ลูกบิด POTEN ที่ 50</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-08.webp" alt="เลข 8 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 8: บรรทัด 1–6 ที่เลือก</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-09.webp" alt="เลข 9 5 บรรทัดที่วางแล้ว IP ปิดทึบ"><figcaption>เลข 9: 5 บรรทัดที่วางแล้ว IP ปิดทึบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator"><figcaption>เลข 10: ปุ่ม Run on Emulator</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-eva-11.webp" alt="เลข 11 ปุ่ม Allow"><figcaption>เลข 11: ปุ่ม Allow</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-eva-12.webp" alt="เลข 12 ลูกบิด POTEN ที่ 50"><figcaption>เลข 12: ลูกบิด POTEN ที่ 50</figcaption></figure>
 </div>
 
 ---
@@ -500,7 +500,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Emulator</b> หมุนลูกบิดต่อให้เกิน 70</span></li>
 </ol></div>
 <div class="sg">
-<figure><img src="img/steps/s11/s11-r3-p-eva-13.webp" alt="เลข 13 ลูกบิด POTEN เกิน 70"><figcaption>เลข 13: ลูกบิด POTEN เกิน 70</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-eva-13.webp" alt="เลข 13 ลูกบิด POTEN เกิน 70"><figcaption>เลข 13: ลูกบิด POTEN เกิน 70</figcaption></figure>
 </div>
 
 ---
@@ -517,13 +517,13 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
 <div class="stack">
-<img src="img/steps/s11/s11-real-eva-pot50.webp" alt="ซ้าย Emulator Eva Kit Pot 50 เปอร์เซ็นต์ เลข 1 ขวา Scene ชิ้น Eva Kit Knob 50 เลข 2">
-<img src="img/steps/s11/s11-real-eva-pot91-warning.webp" alt="ซ้าย Emulator Pot 91 เลข 1 และ warning: 1 เลข 2 ขวา Scene Knob 91 กับสามเหลี่ยมเตือน เลข 3">
+<img src="img/steps/s11/s11-r5-real-eva-pot50.webp" alt="ซ้าย Emulator Eva Kit Pot 50 เปอร์เซ็นต์ จุด A ขวา Scene ชิ้น Eva Kit Knob 50 จุด B">
+<img src="img/steps/s11/s11-r5-real-eva-pot91-warning.webp" alt="ซ้าย Emulator Pot 91 จุด A และ warning: 1 จุด B ขวา Scene Knob 91 กับสามเหลี่ยมเตือน จุด C">
 <div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ Scene (ขวา) บน: 50 ล่าง: 91 Scene 0.7.3 โหมด 1 Emulator แทนบอร์ด</div>
 </div>
 <div>
 <div class="think" style="font-size:.7em"><b>ทาย</b> หมุนลูกบิดเกิน 70 ชิ้น Eva Kit ใน Scene จะเปลี่ยนอย่างไร</div>
-<div class="see"><b>ควรเห็น</b> ภาพบน ① <b>Pot 50 %</b> บนจอ ② <b>Knob (%) 50</b> บนชิ้น ภาพล่าง ① <b>Pot 91 %</b> ② <b>warning: 1</b> บนจอ ③ <b>Knob 91</b> กับสามเหลี่ยมเตือนสีเหลืองบนชิ้น <b>B0:---</b> คือยังไม่แตะ CapSense (แตะแล้วขึ้น ON) ไมค์บน Emulator ขึ้น <b>--</b> (ไม่มีไมค์) ชิ้นจึงขึ้น <b>Mic (%) 0</b></div>
+<div class="see"><b>ควรเห็น</b> ภาพบน A <b>Pot 50 %</b> บนจอ B <b>Knob (%) 50</b> บนชิ้น ภาพล่าง A <b>Pot 91 %</b> B <b>warning: 1</b> บนจอ C <b>Knob 91</b> กับสามเหลี่ยมเตือนสีเหลืองบนชิ้น <b>B0:---</b> คือยังไม่แตะ CapSense (แตะแล้วขึ้น ON) ไมค์บน Emulator ขึ้น <b>--</b> (ไม่มีไมค์) ชิ้นจึงขึ้น <b>Mic (%) 0</b></div>
 <p style="font-size:.66em;margin:.2em 0"><b>อ่าน</b> หา <code>contract()</code> ในโค้ด คีย์ <code>pot</code> คือเลขบนการ์ด <b>ปุ่มหมุน</b> ส่งไปที่ <code>esi/eva1/state</code></p>
 <p style="font-size:.66em;margin:.2em 0"><b>อ่านป้ายให้ถูก</b> ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม ให้ดูคอลัมน์ <b>ที่มา</b> ของแถว <code>esi/eva1/state</code> ในแผงข้อความ MQTT ต้องเป็น <b>บอร์ด</b> และดูค่าบนชิ้น</p>
 </div>
@@ -531,8 +531,8 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="dots">
 
-① `"pot": v["pot"]` → Pot บนจอ (ภาพบน ①) และ Knob บนชิ้น (ภาพบน ②)
-② `v["warning"] = 1 if v["pot"] >= WARN_POT else 0` → warning: 1 (ภาพล่าง ②) และสามเหลี่ยมเตือนบนชิ้น (ภาพล่าง ③)
+① `"pot": v["pot"]` → Pot บนจอ (ภาพบน A) และ Knob บนชิ้น (ภาพบน B)
+② `v["warning"] = 1 if v["pot"] >= WARN_POT else 0` → warning: 1 (ภาพล่าง B) และสามเหลี่ยมเตือนบนชิ้น (ภาพล่าง C)
 
 </div>
 
@@ -552,12 +552,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่าง</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-eva-01.webp" alt="เลข 1 ปุ่ม Welcome"><figcaption>เลข 1: ปุ่ม Welcome</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rt-02.webp" alt="เลข 2 การ์ด BENTO RPi (reTerminal)"><figcaption>เลข 2: การ์ด BENTO RPi (reTerminal)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rt-03.webp" alt="เลข 3 ปุ่มปิดหน้าต่าง"><figcaption>เลข 3: ปุ่มปิดหน้าต่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-eva-04.webp" alt="เลข 4 ปุ่ม Examples"><figcaption>เลข 4: ปุ่ม Examples</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rt-05.webp" alt="เลข 5 ช่องค้นตัวอย่าง"><figcaption>เลข 5: ช่องค้นตัวอย่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rt-06.webp" alt="เลข 6 การ์ดตัวอย่าง reTerminal"><figcaption>เลข 6: การ์ดตัวอย่าง reTerminal</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-01.webp" alt="เลข 1 ปุ่ม Welcome"><figcaption>เลข 1: ปุ่ม Welcome</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rt-02.webp" alt="เลข 2 การ์ด BENTO RPi (reTerminal)"><figcaption>เลข 2: การ์ด BENTO RPi (reTerminal)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rt-03.webp" alt="เลข 3 ปุ่มปิดหน้าต่าง"><figcaption>เลข 3: ปุ่มปิดหน้าต่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-04.webp" alt="เลข 4 ปุ่ม Examples"><figcaption>เลข 4: ปุ่ม Examples</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rt-05.webp" alt="เลข 5 ช่องค้นตัวอย่าง"><figcaption>เลข 5: ช่องค้นตัวอย่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rt-06.webp" alt="เลข 6 การ์ดตัวอย่าง reTerminal"><figcaption>เลข 6: การ์ดตัวอย่าง reTerminal</figcaption></figure>
 </div>
 
 ---
@@ -574,19 +574,19 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Scene</b> แถบบน กด <b>แผงช่าง</b> แล้วดูแผงข้อความ MQTT</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r4-st-rt-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rt-08.webp" alt="เลข 8 บรรทัด 1–6 ของตัวอย่าง"><figcaption>เลข 8: บรรทัด 1–6 ของตัวอย่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-eva-09.webp" alt="เลข 9 หน้าตาหลังวาง 5 บรรทัด (ภาพจากไฟล์ Eva Kit) IP ปิดทึบ"><figcaption>เลข 9: หน้าตาหลังวาง 5 บรรทัด (ภาพจากไฟล์ Eva Kit) IP ปิดทึบ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)"><figcaption>เลข 10: ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rt-11.webp" alt="เลข 11 ปุ่ม F1 ในแผง Virtual Hardware Console"><figcaption>เลข 11: ปุ่ม F1 ในแผง Virtual Hardware Console</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-rt-12.webp" alt="เลข 12 ปุ่ม แผงช่าง"><figcaption>เลข 12: ปุ่ม แผงช่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rt-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rt-08.webp" alt="เลข 8 บรรทัด 1–6 ของตัวอย่าง"><figcaption>เลข 8: บรรทัด 1–6 ของตัวอย่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-09.webp" alt="เลข 9 หน้าตาหลังวาง 5 บรรทัด (ภาพจากไฟล์ Eva Kit) IP ปิดทึบ"><figcaption>เลข 9: หน้าตาหลังวาง 5 บรรทัด (ภาพจากไฟล์ Eva Kit) IP ปิดทึบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)"><figcaption>เลข 10: ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rt-11.webp" alt="เลข 11 ปุ่ม F1 ในแผง Virtual Hardware Console"><figcaption>เลข 11: ปุ่ม F1 ในแผง Virtual Hardware Console</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rt-12.webp" alt="เลข 12 ปุ่ม แผงช่าง"><figcaption>เลข 12: ปุ่ม แผงช่าง</figcaption></figure>
 </div>
 
 ---
 
 ## กิจกรรม 1 (4/5) รันตัวอย่าง reTerminal กด F1 แล้วดูช่อง ที่มา (ต่อ)
 
-<div class="shot"><img src="img/steps/s11/s11-real-rt-idle.webp" alt="ซ้าย Emulator reTerminal linked USR LED off ขวา Scene ชิ้น reTerminal USR LED 0 ก่อนกด F1" style="max-height:330px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r5-real-rt-idle.webp" alt="ซ้าย Emulator reTerminal linked USR LED off ขวา Scene ชิ้น reTerminal USR LED 0 ก่อนกด F1" style="max-height:330px"></div>
 <div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ BENTO Scene (ขวา) ยังไม่กด F1: USR LED off และ USR LED 0 Scene 0.7.3 โหมด 1</div>
 
 <div class="see"><b>ควรเห็น</b> ก่อนกด F1 จอขึ้น <b>USR LED: off</b> ชิ้นใน Scene ขึ้น <b>USR LED 0</b></div>
@@ -596,11 +596,11 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
 <div class="stack">
-<img src="img/steps/s11/s11-real-rt-f1-usrled.webp" alt="ซ้าย Emulator reTerminal กด F1 เลข 1 USR LED: on เลข 2 ขวา Scene ชิ้น reTerminal Key F1 1 เลข 3 USR LED 1 เลข 4">
+<img src="img/steps/s11/s11-r5-real-rt-f1-usrled.webp" alt="ซ้าย Emulator reTerminal กด F1 จุด A USR LED: on จุด B ขวา Scene ชิ้น reTerminal Key F1 1 จุด C USR LED 1 จุด D">
 <div class="credit">ภาพจาก BENTO Emulator และ Scene กด F1 ค้าง Scene 0.7.3 โหมด 1 Emulator แทนบอร์ด ภาพ Scene ถ่ายหลังภาพ Emulator ครู่เดียว</div>
 </div>
 <div>
-<div class="see"><b>ควรเห็น</b> ภาพบน ① ปุ่ม <b>F1</b> ที่กด ② <b>USR LED: on</b> บนจอ ③ <b>Key F1 1</b> ④ <b>USR LED 1</b> บนชิ้น</div>
+<div class="see"><b>ควรเห็น</b> ภาพบน A ปุ่ม <b>F1</b> ที่กด B <b>USR LED: on</b> บนจอ C <b>Key F1 1</b> D <b>USR LED 1</b> บนชิ้น</div>
 <p style="font-size:.66em;margin:.2em 0"><b>แก้ 1 จุด</b> กลับไปตัวอย่าง Eva Kit แก้ <code>WARN_POT = 70</code> เป็น 50 ทายก่อนว่าเตือนจะขึ้นที่เท่าไร แล้วรันใหม่<br><b>ลองแล้วจด</b> กด <b>Stop</b> ที่ตัวอย่าง Eva Kit ชิ้น Eva ใน Scene ขึ้นอะไร ค้างเลขเดิม หรือบอกว่าออฟไลน์ (ตอนผู้สอนลองบน Emulator ชิ้นค้างเลขสุดท้าย ไม่ขึ้นออฟไลน์ ถ้าเห็นต่าง จดบอกโค้ช)</p>
 </div>
 </div>
@@ -633,12 +633,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Scene</b> กด <b>แชร์ตอนนี้</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-rb-01.webp" alt="เลข 1 ลิงก์ ตั้งค่าความปลอดภัย"><figcaption>เลข 1: ลิงก์ ตั้งค่าความปลอดภัย</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rb-02.webp" alt="เลข 2 เมนู เครือข่าย"><figcaption>เลข 2: เมนู เครือข่าย</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rb-03.webp" alt="เลข 3 ตัวเลือก ทุกเครื่องในเครือข่าย"><figcaption>เลข 3: ตัวเลือก ทุกเครื่องในเครือข่าย</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rb-04.webp" alt="เลข 4 ปุ่มบันทึกและเริ่มใหม่"><figcaption>เลข 4: ปุ่มบันทึกและเริ่มใหม่</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-rb-05.webp" alt="เลข 5 เลข 6 เลข 7 ช่องรหัสลับ ช่องพิมพ์ซ้ำ ปุ่มตั้งรหัสลับ"><figcaption>เลข 5 เลข 6 เลข 7: ช่องรหัสลับ ช่องพิมพ์ซ้ำ ปุ่มตั้งรหัสลับ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rb-08.webp" alt="เลข 8 ปุ่ม แชร์ตอนนี้"><figcaption>เลข 8: ปุ่ม แชร์ตอนนี้</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-01.webp" alt="เลข 1 ลิงก์ ตั้งค่าความปลอดภัย"><figcaption>เลข 1: ลิงก์ ตั้งค่าความปลอดภัย</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-02.webp" alt="เลข 2 เมนู เครือข่าย"><figcaption>เลข 2: เมนู เครือข่าย</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-03.webp" alt="เลข 3 ตัวเลือก ทุกเครื่องในเครือข่าย"><figcaption>เลข 3: ตัวเลือก ทุกเครื่องในเครือข่าย</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-04.webp" alt="เลข 4 ปุ่มบันทึกและเริ่มใหม่"><figcaption>เลข 4: ปุ่มบันทึกและเริ่มใหม่</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-05.webp" alt="เลข 5 เลข 6 เลข 7 ช่องรหัสลับ ช่องพิมพ์ซ้ำ ปุ่มตั้งรหัสลับ"><figcaption>เลข 5 เลข 6 เลข 7: ช่องรหัสลับ ช่องพิมพ์ซ้ำ ปุ่มตั้งรหัสลับ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-08.webp" alt="เลข 8 ปุ่ม แชร์ตอนนี้"><figcaption>เลข 8: ปุ่ม แชร์ตอนนี้</figcaption></figure>
 </div>
 
 ---
@@ -656,11 +656,11 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>BENTO IDE</b> (เสียบสาย USB แล้ว เลือกบอร์ด Eval Kit) กด <b>Connect</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-rb-09.webp" alt="เลข 9 ปุ่มกากบาทของหน้าตั้งค่า"><figcaption>เลข 9: ปุ่มกากบาทของหน้าตั้งค่า</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-rb-10.webp" alt="เลข 10 ป้าย แชร์แล้ว"><figcaption>เลข 10: ป้าย แชร์แล้ว</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rb-11.webp" alt="เลข 11 ปุ่ม จับคู่บอร์ด"><figcaption>เลข 11: ปุ่ม จับคู่บอร์ด</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-rb-12.webp" alt="เลข 12 เลข 13 เลข 14 เลข 15 ชื่อบอร์ด บทบาทผู้ควบคุม หัวข้อ esi/eva1/state และปุ่มสร้างรหัส"><figcaption>เลข 12 เลข 13 เลข 14 เลข 15: ชื่อบอร์ด บทบาทผู้ควบคุม หัวข้อ esi/eva1/state และปุ่มสร้างรหัส</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-rb-16.webp" alt="เลข 16 ปุ่ม Connect"><figcaption>เลข 16: ปุ่ม Connect</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-09.webp" alt="เลข 9 ปุ่มกากบาทของหน้าตั้งค่า"><figcaption>เลข 9: ปุ่มกากบาทของหน้าตั้งค่า</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-10.webp" alt="เลข 10 ป้าย แชร์แล้ว"><figcaption>เลข 10: ป้าย แชร์แล้ว</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-11.webp" alt="เลข 11 ปุ่ม จับคู่บอร์ด"><figcaption>เลข 11: ปุ่ม จับคู่บอร์ด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-12.webp" alt="เลข 12 เลข 13 เลข 14 เลข 15 ชื่อบอร์ด บทบาทผู้ควบคุม หัวข้อ esi/eva1/state และปุ่มสร้างรหัส"><figcaption>เลข 12 เลข 13 เลข 14 เลข 15: ชื่อบอร์ด บทบาทผู้ควบคุม หัวข้อ esi/eva1/state และปุ่มสร้างรหัส</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-16.webp" alt="เลข 16 ปุ่ม Connect"><figcaption>เลข 16: ปุ่ม Connect</figcaption></figure>
 </div>
 
 ---
@@ -676,12 +676,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Scene</b> แผ่นรหัส กด <b>เสร็จ</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-rb-17.webp" alt="เลข 17 พอร์ต KitProg3"><figcaption>เลข 17: พอร์ต KitProg3</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r4-st-rb-18.webp" alt="เลข 18 ปุ่ม Connect ในกล่องพอร์ต"><figcaption>เลข 18: ปุ่ม Connect ในกล่องพอร์ต</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rb-19.webp" alt="เลข 19 พิมพ์ import mqtt ใน TERMINAL"><figcaption>เลข 19: พิมพ์ import mqtt ใน TERMINAL</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rb-20.webp" alt="เลข 20 บรรทัด mqtt.pair รหัสและ IP ปิดทึบ"><figcaption>เลข 20: บรรทัด mqtt.pair รหัสและ IP ปิดทึบ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rb-21.webp" alt="เลข 21 ปุ่ม รับเข้า"><figcaption>เลข 21: ปุ่ม รับเข้า</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rb-22.webp" alt="เลข 22 ปุ่ม เสร็จ"><figcaption>เลข 22: ปุ่ม เสร็จ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-17.webp" alt="เลข 17 พอร์ต KitProg3"><figcaption>เลข 17: พอร์ต KitProg3</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-18.webp" alt="เลข 18 ปุ่ม Connect ในกล่องพอร์ต"><figcaption>เลข 18: ปุ่ม Connect ในกล่องพอร์ต</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-19.webp" alt="เลข 19 พิมพ์ import mqtt ใน TERMINAL"><figcaption>เลข 19: พิมพ์ import mqtt ใน TERMINAL</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-20.webp" alt="เลข 20 บรรทัด mqtt.pair รหัสและ IP ปิดทึบ"><figcaption>เลข 20: บรรทัด mqtt.pair รหัสและ IP ปิดทึบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-21.webp" alt="เลข 21 ปุ่ม รับเข้า"><figcaption>เลข 21: ปุ่ม รับเข้า</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-22.webp" alt="เลข 22 ปุ่ม เสร็จ"><figcaption>เลข 22: ปุ่ม เสร็จ</figcaption></figure>
 </div>
 
 ---
@@ -697,12 +697,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-rb-23.webp" alt="เลข 23 ไอคอนคัดลอกกล่อง 5 บรรทัด"><figcaption>เลข 23: ไอคอนคัดลอกกล่อง 5 บรรทัด</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r4-p-rb-24.webp" alt="เลข 24 ปุ่ม Open in Python"><figcaption>เลข 24: ปุ่ม Open in Python</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-rb-25.webp" alt="เลข 25 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 25: บรรทัด 1–6 ที่เลือก</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-rb-26s.webp" alt="เลข 26 5 บรรทัดที่วางแล้ว"><figcaption>เลข 26: 5 บรรทัดที่วางแล้ว</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-rb-27.webp" alt="เลข 27 ปุ่ม Program to Device"><figcaption>เลข 27: ปุ่ม Program to Device</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-rb-28.webp" alt="เลข 28 ปุ่ม Replace"><figcaption>เลข 28: ปุ่ม Replace</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-23.webp" alt="เลข 23 ไอคอนคัดลอกกล่อง 5 บรรทัด"><figcaption>เลข 23: ไอคอนคัดลอกกล่อง 5 บรรทัด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-rb-24.webp" alt="เลข 24 ปุ่ม Open in Python"><figcaption>เลข 24: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-rb-25.webp" alt="เลข 25 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 25: บรรทัด 1–6 ที่เลือก</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-rb-26s.webp" alt="เลข 26 5 บรรทัดที่วางแล้ว"><figcaption>เลข 26: 5 บรรทัดที่วางแล้ว</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-rb-27.webp" alt="เลข 27 ปุ่ม Program to Device"><figcaption>เลข 27: ปุ่ม Program to Device</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-rb-28.webp" alt="เลข 28 ปุ่ม Replace"><figcaption>เลข 28: ปุ่ม Replace</figcaption></figure>
 </div>
 
 ---
@@ -713,7 +713,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span></li>
 </ol></div>
 <div class="sg">
-<figure><img src="img/steps/s11/s11-p-rb-29.webp" alt="เลข 29 ปุ่ม OK"><figcaption>เลข 29: ปุ่ม OK</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-rb-29.webp" alt="เลข 29 ปุ่ม OK"><figcaption>เลข 29: ปุ่ม OK</figcaption></figure>
 </div>
 
 ---
@@ -742,12 +742,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r2-rtr-01.webp" alt="เลข 1 การ์ด BENTO RPi"><figcaption>เลข 1: การ์ด BENTO RPi</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-02.webp" alt="เลข 2 ปุ่มปิดหน้าต่าง"><figcaption>เลข 2: ปุ่มปิดหน้าต่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-03.webp" alt="เลข 3 ปุ่ม Examples"><figcaption>เลข 3: ปุ่ม Examples</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-04.webp" alt="เลข 4 ช่องค้นตัวอย่าง"><figcaption>เลข 4: ช่องค้นตัวอย่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-05.webp" alt="เลข 5 การ์ดตัวอย่าง"><figcaption>เลข 5: การ์ดตัวอย่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-06.webp" alt="เลข 6 ปุ่ม Open in Python"><figcaption>เลข 6: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-01.webp" alt="เลข 1 การ์ด BENTO RPi"><figcaption>เลข 1: การ์ด BENTO RPi</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-02.webp" alt="เลข 2 ปุ่มปิดหน้าต่าง"><figcaption>เลข 2: ปุ่มปิดหน้าต่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-03.webp" alt="เลข 3 ปุ่ม Examples"><figcaption>เลข 3: ปุ่ม Examples</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-04.webp" alt="เลข 4 ช่องค้นตัวอย่าง"><figcaption>เลข 4: ช่องค้นตัวอย่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-05.webp" alt="เลข 5 การ์ดตัวอย่าง"><figcaption>เลข 5: การ์ดตัวอย่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-06.webp" alt="เลข 6 ปุ่ม Open in Python"><figcaption>เลข 6: ปุ่ม Open in Python</figcaption></figure>
 </div>
 
 ---
@@ -762,12 +762,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ที่จอ <b>reTerminal</b> แตะ <b>OK</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r2-rtr-07.webp" alt="เลข 7 ปุ่ม Program to Device"><figcaption>เลข 7: ปุ่ม Program to Device</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-08.webp" alt="เลข 8 เมนู BENTO IDE บน reTerminal"><figcaption>เลข 8: เมนู BENTO IDE บน reTerminal</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-09a.webp" alt="เลข 9 การ์ด PIN ใน IDE (ปิดทึบ)"><figcaption>เลข 9: การ์ด PIN ใน IDE (ปิดทึบ)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-09b.webp" alt="เลข 9 ช่อง PIN บน reTerminal"><figcaption>เลข 9: ช่อง PIN บน reTerminal</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-10.webp" alt="เลข 10 ช่อง BENTO PIN"><figcaption>เลข 10: ช่อง BENTO PIN</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-11.webp" alt="เลข 11 ปุ่ม OK"><figcaption>เลข 11: ปุ่ม OK</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-07.webp" alt="เลข 7 ปุ่ม Program to Device"><figcaption>เลข 7: ปุ่ม Program to Device</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-08.webp" alt="เลข 8 เมนู BENTO IDE บน reTerminal"><figcaption>เลข 8: เมนู BENTO IDE บน reTerminal</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r6-rtr-pin-card.webp" alt="จุด A การ์ด PIN ใน IDE (ปิดทึบ)"><figcaption>A: การ์ด PIN ใน IDE (ปิดทึบ)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-09b.webp" alt="เลข 9 ช่อง PIN บน reTerminal"><figcaption>เลข 9: ช่อง PIN บน reTerminal</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-10.webp" alt="เลข 10 ช่อง BENTO PIN"><figcaption>เลข 10: ช่อง BENTO PIN</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-11.webp" alt="เลข 11 ปุ่ม OK"><figcaption>เลข 11: ปุ่ม OK</figcaption></figure>
 </div>
 
 ---
@@ -785,12 +785,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Scene</b> กด <b>สร้างรหัส</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r2-rtr-12.webp" alt="เลข 12 ปุ่ม Yes"><figcaption>เลข 12: ปุ่ม Yes</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-13.webp" alt="เลข 13 ปุ่ม OK"><figcaption>เลข 13: ปุ่ม OK</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-14.webp" alt="เลข 14 ป้าย แชร์แล้ว"><figcaption>เลข 14: ป้าย แชร์แล้ว</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-15.webp" alt="เลข 15 ปุ่ม จับคู่บอร์ด"><figcaption>เลข 15: ปุ่ม จับคู่บอร์ด</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-16a.webp" alt="เลข 16 เลข 17 ชื่อกับบทบาท (ภาพของ Eva Kit)"><figcaption>เลข 16 เลข 17: ชื่อกับบทบาท (ภาพของ Eva Kit)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-18a.webp" alt="เลข 18 เลข 19 ติ๊ก esi/rt1/state แล้วกดสร้างรหัส"><figcaption>เลข 18 เลข 19: ติ๊ก esi/rt1/state แล้วกดสร้างรหัส</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-12.webp" alt="เลข 12 ปุ่ม Yes"><figcaption>เลข 12: ปุ่ม Yes</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-13.webp" alt="เลข 13 ปุ่ม OK"><figcaption>เลข 13: ปุ่ม OK</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-14.webp" alt="เลข 14 ป้าย แชร์แล้ว"><figcaption>เลข 14: ป้าย แชร์แล้ว</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-15.webp" alt="เลข 15 ปุ่ม จับคู่บอร์ด"><figcaption>เลข 15: ปุ่ม จับคู่บอร์ด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-16a.webp" alt="เลข 16 เลข 17 ชื่อกับบทบาท (ภาพของ Eva Kit)"><figcaption>เลข 16 เลข 17: ชื่อกับบทบาท (ภาพของ Eva Kit)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-18a.webp" alt="เลข 18 เลข 19 ติ๊ก esi/rt1/state แล้วกดสร้างรหัส"><figcaption>เลข 18 เลข 19: ติ๊ก esi/rt1/state แล้วกดสร้างรหัส</figcaption></figure>
 </div>
 
 ---
@@ -808,12 +808,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r2-rtr-20.webp" alt="เลข 20 ช่องโค้ด"><figcaption>เลข 20: ช่องโค้ด</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-21.webp" alt="เลข 21 โค้ดถูกเลือกทั้งหมด"><figcaption>เลข 21: โค้ดถูกเลือกทั้งหมด</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-22.webp" alt="เลข 22 บรรทัด 1"><figcaption>เลข 22: บรรทัด 1</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-23.webp" alt="เลข 23 2 บรรทัด ก่อนเติมรหัสกับ IP"><figcaption>เลข 23: 2 บรรทัด ก่อนเติมรหัสกับ IP</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-24.webp" alt="เลข 24 ปุ่ม Program to Device"><figcaption>เลข 24: ปุ่ม Program to Device</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-25.webp" alt="เลข 25 ปุ่ม OK"><figcaption>เลข 25: ปุ่ม OK</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-20.webp" alt="เลข 20 ช่องโค้ด"><figcaption>เลข 20: ช่องโค้ด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-21.webp" alt="เลข 21 โค้ดถูกเลือกทั้งหมด"><figcaption>เลข 21: โค้ดถูกเลือกทั้งหมด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-22.webp" alt="เลข 22 บรรทัด 1"><figcaption>เลข 22: บรรทัด 1</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-23.webp" alt="เลข 23 2 บรรทัด ก่อนเติมรหัสกับ IP"><figcaption>เลข 23: 2 บรรทัด ก่อนเติมรหัสกับ IP</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-24.webp" alt="เลข 24 ปุ่ม Program to Device"><figcaption>เลข 24: ปุ่ม Program to Device</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-25.webp" alt="เลข 25 ปุ่ม OK"><figcaption>เลข 25: ปุ่ม OK</figcaption></figure>
 </div>
 
 ---
@@ -829,12 +829,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r2-rtr-26.webp" alt="เลข 26 ปุ่ม รับเข้า (ภาพของ Eva Kit)"><figcaption>เลข 26: ปุ่ม รับเข้า (ภาพของ Eva Kit)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-27.webp" alt="เลข 27 ปุ่ม เสร็จ (ภาพของ Eva Kit)"><figcaption>เลข 27: ปุ่ม เสร็จ (ภาพของ Eva Kit)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-28.webp" alt="เลข 28 ปุ่ม Examples"><figcaption>เลข 28: ปุ่ม Examples</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-29.webp" alt="เลข 29 ช่องค้นตัวอย่าง"><figcaption>เลข 29: ช่องค้นตัวอย่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-30.webp" alt="เลข 30 การ์ดตัวอย่าง"><figcaption>เลข 30: การ์ดตัวอย่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-31.webp" alt="เลข 31 ปุ่ม Open in Python"><figcaption>เลข 31: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-26.webp" alt="เลข 26 ปุ่ม รับเข้า (ภาพของ Eva Kit)"><figcaption>เลข 26: ปุ่ม รับเข้า (ภาพของ Eva Kit)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-27.webp" alt="เลข 27 ปุ่ม เสร็จ (ภาพของ Eva Kit)"><figcaption>เลข 27: ปุ่ม เสร็จ (ภาพของ Eva Kit)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-28.webp" alt="เลข 28 ปุ่ม Examples"><figcaption>เลข 28: ปุ่ม Examples</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-29.webp" alt="เลข 29 ช่องค้นตัวอย่าง"><figcaption>เลข 29: ช่องค้นตัวอย่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-30.webp" alt="เลข 30 การ์ดตัวอย่าง"><figcaption>เลข 30: การ์ดตัวอย่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-31.webp" alt="เลข 31 ปุ่ม Open in Python"><figcaption>เลข 31: ปุ่ม Open in Python</figcaption></figure>
 </div>
 
 ---
@@ -850,12 +850,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r2-rtr-32.webp" alt="เลข 32 กล่องแทนที่โค้ด ปุ่มม่วง"><figcaption>เลข 32: กล่องแทนที่โค้ด ปุ่มม่วง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-33.webp" alt="เลข 33 ไอคอนคัดลอก"><figcaption>เลข 33: ไอคอนคัดลอก</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-34.webp" alt="เลข 34 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 34: บรรทัด 1–6 ที่เลือก</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-35.webp" alt="เลข 35 5 บรรทัดที่วางแล้ว"><figcaption>เลข 35: 5 บรรทัดที่วางแล้ว</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-36.webp" alt="เลข 36 ปุ่ม Program to Device"><figcaption>เลข 36: ปุ่ม Program to Device</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-rtr-37.webp" alt="เลข 37 ปุ่ม OK"><figcaption>เลข 37: ปุ่ม OK</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-32.webp" alt="เลข 32 กล่องแทนที่โค้ด ปุ่มม่วง"><figcaption>เลข 32: กล่องแทนที่โค้ด ปุ่มม่วง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-33.webp" alt="เลข 33 ไอคอนคัดลอก"><figcaption>เลข 33: ไอคอนคัดลอก</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-34.webp" alt="เลข 34 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 34: บรรทัด 1–6 ที่เลือก</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-35.webp" alt="เลข 35 5 บรรทัดที่วางแล้ว"><figcaption>เลข 35: 5 บรรทัดที่วางแล้ว</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-36.webp" alt="เลข 36 ปุ่ม Program to Device"><figcaption>เลข 36: ปุ่ม Program to Device</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-rtr-37.webp" alt="เลข 37 ปุ่ม OK"><figcaption>เลข 37: ปุ่ม OK</figcaption></figure>
 </div>
 
 ---
@@ -884,12 +884,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Scene</b> กดการ์ด <b>บอร์ด PSoC Edge Evaluation Kit</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r3-p-team-01.webp" alt="เลข 1 ปุ่ม ไฟล์"><figcaption>เลข 1: ปุ่ม ไฟล์</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-team-02.webp" alt="เลข 2 เปิดล่าสุด"><figcaption>เลข 2: เปิดล่าสุด</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-team-03.webp" alt="เลข 3 ปุ่ม สร้าง"><figcaption>เลข 3: ปุ่ม สร้าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-team-04.webp" alt="เลข 4 ช่องค้น"><figcaption>เลข 4: ช่องค้น</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-team-05.webp" alt="เลข 5 ดูทุกอุตสาหกรรม"><figcaption>เลข 5: ดูทุกอุตสาหกรรม</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-team-06.webp" alt="เลข 6 การ์ด Eva Kit"><figcaption>เลข 6: การ์ด Eva Kit</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-01.webp" alt="เลข 1 ปุ่ม ไฟล์"><figcaption>เลข 1: ปุ่ม ไฟล์</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-02.webp" alt="เลข 2 เปิดล่าสุด"><figcaption>เลข 2: เปิดล่าสุด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-03.webp" alt="เลข 3 ปุ่ม สร้าง"><figcaption>เลข 3: ปุ่ม สร้าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-04.webp" alt="เลข 4 ช่องค้น"><figcaption>เลข 4: ช่องค้น</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-05.webp" alt="เลข 5 ดูทุกอุตสาหกรรม"><figcaption>เลข 5: ดูทุกอุตสาหกรรม</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-06.webp" alt="เลข 6 การ์ด Eva Kit"><figcaption>เลข 6: การ์ด Eva Kit</figcaption></figure>
 </div>
 
 ---
@@ -905,12 +905,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Scene</b> แถบบน กด <b>เปลี่ยนระบบ</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-p-team-07.webp" alt="เลข 7 จุดวางชิ้น"><figcaption>เลข 7: จุดวางชิ้น</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-team-08.webp" alt="เลข 8 ช่อง ชื่อไทย"><figcaption>เลข 8: ช่อง ชื่อไทย</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-team-09.webp" alt="เลข 9 ออกจากโหมดสร้าง"><figcaption>เลข 9: ออกจากโหมดสร้าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-team-10.webp" alt="เลข 10 ไอคอนบันทึก"><figcaption>เลข 10: ไอคอนบันทึก</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-team-11.webp" alt="เลข 11 ปุ่ม เลือกโฟลเดอร์"><figcaption>เลข 11: ปุ่ม เลือกโฟลเดอร์</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-team-12.webp" alt="เลข 12 ปุ่ม เปลี่ยนระบบ"><figcaption>เลข 12: ปุ่ม เปลี่ยนระบบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-07.webp" alt="เลข 7 จุดวางชิ้น"><figcaption>เลข 7: จุดวางชิ้น</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-08.webp" alt="เลข 8 ช่อง ชื่อไทย"><figcaption>เลข 8: ช่อง ชื่อไทย</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-09.webp" alt="เลข 9 ออกจากโหมดสร้าง"><figcaption>เลข 9: ออกจากโหมดสร้าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-10.webp" alt="เลข 10 ไอคอนบันทึก"><figcaption>เลข 10: ไอคอนบันทึก</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-11.webp" alt="เลข 11 ปุ่ม เลือกโฟลเดอร์"><figcaption>เลข 11: ปุ่ม เลือกโฟลเดอร์</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-12.webp" alt="เลข 12 ปุ่ม เปลี่ยนระบบ"><figcaption>เลข 12: ปุ่ม เปลี่ยนระบบ</figcaption></figure>
 </div>
 
 ---
@@ -923,9 +923,9 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Scene</b> เลือก <b>เปิดล่าสุด</b> แล้วเลือกโปรเจกต์ของทีม</span></li>
 </ol></div>
 <div class="sg">
-<figure><img src="img/steps/s11/s11-p-team-13.webp" alt="เลข 13 ระบบ ฟาร์มผัก"><figcaption>เลข 13: ระบบ ฟาร์มผัก</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-team-14.webp" alt="เลข 14 ปุ่ม ไฟล์"><figcaption>เลข 14: ปุ่ม ไฟล์</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-team-15.webp" alt="เลข 15 เปิดล่าสุด"><figcaption>เลข 15: เปิดล่าสุด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-13.webp" alt="เลข 13 ระบบ ฟาร์มผัก"><figcaption>เลข 13: ระบบ ฟาร์มผัก</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-14.webp" alt="เลข 14 ปุ่ม ไฟล์"><figcaption>เลข 14: ปุ่ม ไฟล์</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-team-15.webp" alt="เลข 15 เปิดล่าสุด"><figcaption>เลข 15: เปิดล่าสุด</figcaption></figure>
 </div>
 
 ---
@@ -964,12 +964,12 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div style="display:flex;gap:1em;align-items:center;font-size:inherit">
 <div>
-<div class="shot"><img src="img/steps/s11/s11-crop2-client-id.webp" alt="จอ aiot-s10-07 ห้าขั้น เลข 1 ที่ขั้น 4 ต่อกลับด้วยชื่อเดิม" style="max-height:100px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r5-crop2-client-id.webp" alt="จอ aiot-s10-07 ห้าขั้น จุด A ที่ขั้น 4 ต่อกลับด้วยชื่อเดิม" style="max-height:100px"></div>
 <div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง aiot-s10-07 (ในตัวอย่างนั้นชื่อมาจาก CLIENT_ID)</div>
 </div>
 <div class="dots">
 
-① `CLIENT_ID = USERNAME + "-board"` → ขั้น 4 ต่อกลับด้วยชื่อเดิมนี้ (ภาพ ①)
+A `CLIENT_ID = USERNAME + "-board"` → ขั้น 4 ต่อกลับด้วยชื่อเดิมนี้ (ภาพ A)
 
 </div>
 </div>
@@ -989,12 +989,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่าง</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-eva-01.webp" alt="เลข 1 ปุ่ม Welcome"><figcaption>เลข 1: ปุ่ม Welcome</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-eva-02.webp" alt="เลข 2 การ์ด PSoC Edge Eval Kit"><figcaption>เลข 2: การ์ด PSoC Edge Eval Kit</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-eva-03.webp" alt="เลข 3 ปุ่มปิดหน้าต่าง"><figcaption>เลข 3: ปุ่มปิดหน้าต่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-eva-04.webp" alt="เลข 4 ปุ่ม Examples"><figcaption>เลข 4: ปุ่ม Examples</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-s10-05.webp" alt="เลข 5 ช่องค้น"><figcaption>เลข 5: ช่องค้น</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-s10-06.webp" alt="เลข 6 การ์ดตัวอย่าง"><figcaption>เลข 6: การ์ดตัวอย่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-01.webp" alt="เลข 1 ปุ่ม Welcome"><figcaption>เลข 1: ปุ่ม Welcome</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-02.webp" alt="เลข 2 การ์ด PSoC Edge Eval Kit"><figcaption>เลข 2: การ์ด PSoC Edge Eval Kit</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-03.webp" alt="เลข 3 ปุ่มปิดหน้าต่าง"><figcaption>เลข 3: ปุ่มปิดหน้าต่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-04.webp" alt="เลข 4 ปุ่ม Examples"><figcaption>เลข 4: ปุ่ม Examples</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-s10-05.webp" alt="เลข 5 ช่องค้น"><figcaption>เลข 5: ช่องค้น</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-s10-06.webp" alt="เลข 6 การ์ดตัวอย่าง"><figcaption>เลข 6: การ์ดตัวอย่าง</figcaption></figure>
 </div>
 
 ---
@@ -1012,12 +1012,12 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ที่จอ <b>Eva Kit</b> อ่านกล่องล่าง ชื่อว่างเมื่อไร</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r4-st-s10-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-s10-08.webp" alt="เลข 8 เลข 9 บรรทัด USERNAME และ PASSWORD"><figcaption>เลข 8 เลข 9: บรรทัด USERNAME และ PASSWORD</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-s10-10.webp" alt="เลข 10 ปุ่ม Program to Device"><figcaption>เลข 10: ปุ่ม Program to Device</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-s10-11.webp" alt="เลข 11 ปุ่ม Replace"><figcaption>เลข 11: ปุ่ม Replace</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-s10-12.webp" alt="เลข 12 ปุ่ม OK"><figcaption>เลข 12: ปุ่ม OK</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-s10-11.webp" alt="เลข 13 เลข 14 ห้าบรรทัดและกล่องล่าง"><figcaption>เลข 13 เลข 14: ห้าบรรทัดและกล่องล่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-s10-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-s10-08.webp" alt="เลข 8 เลข 9 บรรทัด USERNAME และ PASSWORD"><figcaption>เลข 8 เลข 9: บรรทัด USERNAME และ PASSWORD</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-s10-10.webp" alt="เลข 10 ปุ่ม Program to Device"><figcaption>เลข 10: ปุ่ม Program to Device</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-s10-11.webp" alt="เลข 11 ปุ่ม Replace"><figcaption>เลข 11: ปุ่ม Replace</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-s10-12.webp" alt="เลข 12 ปุ่ม OK"><figcaption>เลข 12: ปุ่ม OK</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-s10-11.webp" alt="เลข 13 เลข 14 ห้าบรรทัดและกล่องล่าง"><figcaption>เลข 13 เลข 14: ห้าบรรทัดและกล่องล่าง</figcaption></figure>
 </div>
 
 ---
@@ -1026,7 +1026,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s11/s11-crop2-disconnect-dots.webp" alt="จอ aiot-s10-07 ออกกลางคันแล้วกลับมาใหม่ ห้าขั้น เลข 1 กล่องชื่อของคุณตามด้วย -board ว่างทันทีหลังบอกลา เลข 2 ขั้น 3 disconnect()" style="max-height:220px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r5-crop2-disconnect-dots.webp" alt="จอ aiot-s10-07 ออกกลางคันแล้วกลับมาใหม่ ห้าขั้น จุด A กล่องชื่อของคุณตามด้วย -board ว่างทันทีหลังบอกลา จุด B ขั้น 3 disconnect()" style="max-height:220px"></div>
 <div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank">aiot-s10-07-disconnect-frees-id</a> (บรรทัดใน dots มาจากตัวอย่างนี้ ไม่ใช่ CLIENT ของโค้ดข้างล่าง) หลังใส่บัญชีห้องเรียนที่บรรทัด 21–22 ถ้าไม่ใส่ จะหยุดที่ขั้น 1 "ต่อ broker ไม่ได้" ภาพนี้ถ่ายกับ broker แทน ใช้ชื่อ &lt;คุณ&gt;</div>
 
 ```python
@@ -1042,8 +1042,8 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 
 <div class="dots">
 
-① `CLIENT_ID = USERNAME + "-board"` → กล่องล่าง ชื่อของคุณ-board ว่างทันทีหลังบอกลา (ภาพ ①)
-② `result = mqtt.disconnect()` → ขั้น 3 คืน None is_connected False (ภาพ ②) ค่าที่คืนห้ามใช้ใน if
+A `CLIENT_ID = USERNAME + "-board"` → กล่องล่าง ชื่อของคุณ-board ว่างทันทีหลังบอกลา (ภาพ A)
+B `result = mqtt.disconnect()` → ขั้น 3 คืน None is_connected False (ภาพ B) ค่าที่คืนห้ามใช้ใน if
 
 </div>
 
@@ -1067,7 +1067,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 
 <div class="cols">
 <div class="c55">
-<div class="shot"><img src="img/steps/s11/s11-crop2-pair-roles.webp" alt="ฟอร์มจับคู่บอร์ด เลข 1 บทบาท ผู้ควบคุม เลข 2 หัวข้อ weather/gateway/status ที่ติ๊กไว้" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r5-crop2-pair-roles.webp" alt="ฟอร์มจับคู่บอร์ด จุด A บทบาท ผู้ควบคุม จุด B หัวข้อ weather/gateway/status ที่ติ๊กไว้" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO Scene (ขยายจากฟอร์ม จับคู่บอร์ด) หัวข้อในภาพเป็นของระบบสภาพอากาศ</div>
 <div class="think"><b>ทายก่อน:</b> reTerminal ส่ง <code>elder/dev/eva-07/cmd</code> ซึ่งเป็นพื้นที่ของ Eva Kit จะเกิดอะไร? <span style="color:#78909c">(ตอบ: ถูกตัดการเชื่อมต่อทันที)</span></div>
 </div>
@@ -1080,14 +1080,14 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 # Eva Kit: ไม่มี Modbus อ่าน PLC ไม่ได้ (ไม่ใช้ PLC_PORT)
 # reTerminal (ตัวอย่างระดับกลาง)
 # hmi-machine-control-scene-mid
-T_CMD = PREFIX + "gateway/status"   # ② ติ๊กหัวข้อนี้
+T_CMD = PREFIX + "gateway/status"   # B ติ๊กหัวข้อนี้
 PL["c"] = modbus.TCP(PLC_HOST, port=PLC_PORT,
                      unit=PLC_UNIT, timeout=1.0)
 # s11_reterminal_eva_link.py
 mqtt.subscribe(T_EVA)       # หัวข้อเต็ม ไม่ใช้ elder/#
 listen()                    # อ่านก่อน subscribe ถัดไป
 mqtt.subscribe(T_EVA_ACK)
-mqtt.publish(T_EVA_CMD, json.dumps(cmd))   # ① ส่งคำสั่งได้
+mqtt.publish(T_EVA_CMD, json.dumps(cmd))   # A ส่งคำสั่งได้
 ```
 
 <p><b>ข้อ 5</b> พอร์ต Modbus ตาม <code>PLC_PORT</code> ในกล่อง 5 บรรทัด ชุดที่ไม่มี PLC ได้ <code>PLC_PORT = 0</code> <b>ข้อ 7</b> ใช้หัวข้อเต็ม และไม่ subscribe หัวข้อที่ตัวเองส่ง</p>
@@ -1098,8 +1098,8 @@ mqtt.publish(T_EVA_CMD, json.dumps(cmd))   # ① ส่งคำสั่งไ�
 
 <div class="dots">
 
-① `mqtt.publish(T_EVA_CMD, json.dumps(cmd))` → ส่งคำสั่งต้องเป็น ผู้ควบคุม (ภาพ ①)
-② `T_CMD = PREFIX + "gateway/status"` → ต้องติ๊กหัวข้อนี้ในรายการ (ภาพ ②)
+A `mqtt.publish(T_EVA_CMD, json.dumps(cmd))` → ส่งคำสั่งต้องเป็น ผู้ควบคุม (ภาพ A)
+B `T_CMD = PREFIX + "gateway/status"` → ต้องติ๊กหัวข้อนี้ในรายการ (ภาพ B)
 
 </div>
 
@@ -1167,7 +1167,7 @@ mqtt.publish(T_EVA_CMD, json.dumps(cmd))   # ① ส่งคำสั่งไ�
 <div>
 
 ```python
-def make_topics(who):        # ① สร้างครั้งเดียว พื้นที่ของบอร์ดเอง
+def make_topics(who):        # A สร้างครั้งเดียว พื้นที่ของบอร์ดเอง
     base = PREFIX + "dev/" + who + "/"
     T["tele"] = base + "telemetry"
     T["cmd"] = base + "cmd"
@@ -1177,7 +1177,7 @@ def make_topics(who):        # ① สร้างครั้งเดียว
 p = hasattr(mqtt, "paired") and mqtt.paired()
 link_id = None if p else CLIENT
 if p and type(p) is dict and p.get("device_id"):
-    L["who"] = p["device_id"]     # ② หัวข้อใช้ชื่อที่จับคู่
+    L["who"] = p["device_id"]     # B หัวข้อใช้ชื่อที่จับคู่
     make_topics(L["who"])
 if type(p) is dict and p.get("tls_port"):   # จับคู่ตอน Scene เปิด TLS
     L["on"] = mqtt.connect(tls=True)       # ห้ามส่งรหัสทางพอร์ตธรรมดา
@@ -1187,21 +1187,21 @@ if L["on"]:
     mqtt.subscribe(T["cmd"])      # หัวข้อเดียว ไม่ใช้ wildcard
     listen()
 
-def send(now_too):   # ③ ยังไม่มีค่าแรก = ไม่ส่ง
+def send(now_too):   # C ยังไม่มีค่าแรก = ไม่ส่ง
     if not L["live"] or V["value"] is None:
         return
 ```
 
 </div>
 <div>
-<div class="shot"><img src="img/steps/s11/s11-crop2-code-to-screen.webp" alt="Scene ระบบอากาศ เลข 1 แถวหัวข้อในแผงข้อความ MQTT เลข 2 ชื่อบอร์ด eva-weather เลข 3 ต่อแล้ว รอค่าแรก" style="max-height:300px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r5-crop2-code-to-screen.webp" alt="Scene ระบบอากาศ จุด A แถวหัวข้อในแผงข้อความ MQTT จุด B ชื่อบอร์ด eva-weather จุด C ต่อแล้ว รอค่าแรก" style="max-height:300px"></div>
 <div class="credit">ภาพแทนจาก BENTO Scene ระบบอากาศ (หัวข้อเป็น weather/ ไม่ใช่ dev/&lt;ชื่อ&gt;/telemetry และค่าบนชิ้นมาจากระบบจำลอง ไม่ใช่ Eva Kit)</div>
 
 <div class="dots">
 
-① `def make_topics(who):` → แต่ละแถวในแผงข้อความคือหนึ่งหัวข้อ (ภาพนี้เป็นหัวข้อ weather/) (ภาพ ①)
-② `L["who"] = p["device_id"]` → ชื่อบอร์ดที่จับคู่ eva-weather ในรายการ บอร์ด (ภาพ ②)
-③ `if not L["live"] or V["value"] is None:` → ต่อแล้ว รอค่าแรก ยังไม่ส่ง (ภาพ ③)
+A `def make_topics(who):` → แต่ละแถวในแผงข้อความคือหนึ่งหัวข้อ (ภาพนี้เป็นหัวข้อ weather/) (ภาพ A)
+B `L["who"] = p["device_id"]` → ชื่อบอร์ดที่จับคู่ eva-weather ในรายการ บอร์ด (ภาพ B)
+C `if not L["live"] or V["value"] is None:` → ต่อแล้ว รอค่าแรก ยังไม่ส่ง (ภาพ C)
 
 </div>
 </div>
@@ -1231,12 +1231,12 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 ```
 
 
-<div class="shot"><img src="img/steps/s11/s11-crop-eva-label.webp" alt="จอ reTerminal ป้าย Eva: ข้อมูลขาด เลข 1" style="max-height:150px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r5-crop-eva-label.webp" alt="จอ reTerminal ป้าย Eva: ข้อมูลขาด จุด A" style="max-height:150px"></div>
 <div class="credit">ภาพจาก BENTO Emulator จอ reTerminal ป้าย Eva ตอนไม่ได้ยิน Eva</div>
 
 <div class="dots">
 
-① `E["at"] = time.ticks_ms()` → ไม่ได้ยิน Eva เกิน 6 วินาที ป้ายขึ้น "Eva: ข้อมูลขาด" (ภาพ ①)
+A `E["at"] = time.ticks_ms()` → ไม่ได้ยิน Eva เกิน 6 วินาที ป้ายขึ้น "Eva: ข้อมูลขาด" (ภาพ A)
 
 </div>
 </div>
@@ -1245,7 +1245,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <p>Eva ส่งทุก 5 วินาที <b>และทันทีเมื่อระดับเปลี่ยน</b> ข้อความยาวเกิน 255 B ไม่ส่ง ทุกคำสั่งตอบที่ <code>.../ack</code> พร้อม <code>id</code> เดิม</p>
 </div>
 <div class="warn">เขียนโค้ด reTerminal <b>นอก</b>บรรทัดเครื่องหมายของ HMI Studio ไม่มี <code>ack</code> ใน 5 วินาที อย่าเชื่อว่าสำเร็จ <code>ok: 0</code> แปลว่า Eva ปฏิเสธ</div>
-<div class="tip">ถ้ามีคนหรือเครื่องมือช่วยเขียนโค้ดให้ ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า ① สร้าง topic ② ใช้ชื่อที่จับคู่ ③ ส่ง อยู่ตรงไหน</div>
+<div class="tip">ถ้ามีคนหรือเครื่องมือช่วยเขียนโค้ดให้ ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า A สร้าง topic B ใช้ชื่อที่จับคู่ C ส่ง อยู่ตรงไหน</div>
 </div>
 </div>
 
@@ -1317,10 +1317,10 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ใน <b>BENTO IDE</b> หา <code>client_id=</code> กับ <code>PLC_PORT</code> จดค่า และนับตัวอักษรของ client id</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-top-01.webp" alt="เลข 1 บรรทัด publish"><figcaption>เลข 1: บรรทัด publish</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-top-02.webp" alt="เลข 2 บรรทัด subscribe"><figcaption>เลข 2: บรรทัด subscribe</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-top-03.webp" alt="เลข 3 บรรทัดที่สร้างชื่อหัวข้อ"><figcaption>เลข 3: บรรทัดที่สร้างชื่อหัวข้อ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-top-04.webp" alt="เลข 4 บรรทัด client_id"><figcaption>เลข 4: บรรทัด client_id</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-top-01.webp" alt="เลข 1 บรรทัด publish"><figcaption>เลข 1: บรรทัด publish</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-top-02.webp" alt="เลข 2 บรรทัด subscribe"><figcaption>เลข 2: บรรทัด subscribe</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-top-03.webp" alt="เลข 3 บรรทัดที่สร้างชื่อหัวข้อ"><figcaption>เลข 3: บรรทัดที่สร้างชื่อหัวข้อ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-top-04.webp" alt="เลข 4 บรรทัด client_id"><figcaption>เลข 4: บรรทัด client_id</figcaption></figure>
 </div>
 
 ---
@@ -1350,12 +1350,12 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ใน <b>BENTO IDE</b> (เสียบ USB บอร์ด Eva Kit แล้ว) กด <b>Connect</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r3-st-fld-01.webp" alt="เลข 1 ปุ่มคัดลอกไฟล์"><figcaption>เลข 1: ปุ่มคัดลอกไฟล์</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-fld-02.webp" alt="เลข 2 แท็บ Python"><figcaption>เลข 2: แท็บ Python</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-fld-03.webp" alt="เลข 3 คลิกในช่องโค้ด"><figcaption>เลข 3: คลิกในช่องโค้ด</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-fld-04.webp" alt="เลข 4 หัวไฟล์หลังวาง"><figcaption>เลข 4: หัวไฟล์หลังวาง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-fld-05.webp" alt="เลข 5 บรรทัด DEVICE"><figcaption>เลข 5: บรรทัด DEVICE</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-fld-06.webp" alt="เลข 6 ปุ่ม Connect"><figcaption>เลข 6: ปุ่ม Connect</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-fld-01.webp" alt="เลข 1 ปุ่มคัดลอกไฟล์"><figcaption>เลข 1: ปุ่มคัดลอกไฟล์</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-fld-02.webp" alt="เลข 2 แท็บ Python"><figcaption>เลข 2: แท็บ Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-fld-03.webp" alt="เลข 3 คลิกในช่องโค้ด"><figcaption>เลข 3: คลิกในช่องโค้ด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-fld-04.webp" alt="เลข 4 หัวไฟล์หลังวาง"><figcaption>เลข 4: หัวไฟล์หลังวาง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-fld-05.webp" alt="เลข 5 บรรทัด DEVICE"><figcaption>เลข 5: บรรทัด DEVICE</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-fld-06.webp" alt="เลข 6 ปุ่ม Connect"><figcaption>เลข 6: ปุ่ม Connect</figcaption></figure>
 </div>
 
 ---
@@ -1371,12 +1371,12 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ที่บอร์ด <b>Eva Kit</b> หมุนลูกบิด POTEN ให้เกิน 70</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-fld-07.webp" alt="เลข 7 พอร์ต KitProg3"><figcaption>เลข 7: พอร์ต KitProg3</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r4-st-fld-08.webp" alt="เลข 8 ปุ่ม Connect ในกล่อง"><figcaption>เลข 8: ปุ่ม Connect ในกล่อง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-fld-09.webp" alt="เลข 9 ปุ่ม Program to Device"><figcaption>เลข 9: ปุ่ม Program to Device</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-fld-10.webp" alt="เลข 10 ปุ่ม Replace"><figcaption>เลข 10: ปุ่ม Replace</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-fld-11.webp" alt="เลข 11 ปุ่ม OK"><figcaption>เลข 11: ปุ่ม OK</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-fld-12.webp" alt="เลข 12 ลูกบิดเกิน 70 (ภาพจาก Emulator)"><figcaption>เลข 12: ลูกบิดเกิน 70 (ภาพจาก Emulator)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-fld-07.webp" alt="เลข 7 พอร์ต KitProg3"><figcaption>เลข 7: พอร์ต KitProg3</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-fld-08.webp" alt="เลข 8 ปุ่ม Connect ในกล่อง"><figcaption>เลข 8: ปุ่ม Connect ในกล่อง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-fld-09.webp" alt="เลข 9 ปุ่ม Program to Device"><figcaption>เลข 9: ปุ่ม Program to Device</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-fld-10.webp" alt="เลข 10 ปุ่ม Replace"><figcaption>เลข 10: ปุ่ม Replace</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-fld-11.webp" alt="เลข 11 ปุ่ม OK"><figcaption>เลข 11: ปุ่ม OK</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-fld-12.webp" alt="เลข 12 ลูกบิดเกิน 70 (ภาพจาก Emulator)"><figcaption>เลข 12: ลูกบิดเกิน 70 (ภาพจาก Emulator)</figcaption></figure>
 </div>
 
 ---
@@ -1388,19 +1388,19 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ที่จอ <b>Eva Kit</b> แตะ <b>รับทราบเตือน</b></span></li>
 </ol></div>
 <div class="sg">
-<figure><img src="img/steps/s11/s11-r3-p-fld-13.webp" alt="เลข 13 เลข 14 ลูกบิดเกิน 85 และปุ่มรับทราบเตือน (ภาพจาก Emulator)"><figcaption>เลข 13 เลข 14: ลูกบิดเกิน 85 และปุ่มรับทราบเตือน (ภาพจาก Emulator)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-fld-13.webp" alt="เลข 13 เลข 14 ลูกบิดเกิน 85 และปุ่มรับทราบเตือน (ภาพจาก Emulator)"><figcaption>เลข 13 เลข 14: ลูกบิดเกิน 85 และปุ่มรับทราบเตือน (ภาพจาก Emulator)</figcaption></figure>
 </div>
 
 ---
 
 ## กิจกรรม 2 (2/4) ส่งค่าลูกบิดจาก Eva Kit (ยังไม่ต่อ Scene) (ต่อ)
 
-<div class="shot" style="display:flex;gap:14px;justify-content:center;align-items:center"><img src="img/steps/s11/s11-r4-field-sim75.webp" alt="จออุปกรณ์หน้างาน eva-07 ค่า 75 เฝ้าระวัง ป้าย SIM มีเลข 1 2 3" style="max-height:230px;max-width:49%"><img src="img/steps/s11/s11-r4-field-sim93.webp" alt="จอเดียวกันค่า 93 อันตราย" style="max-height:230px;max-width:49%"></div>
+<div class="shot" style="display:flex;gap:14px;justify-content:center;align-items:center"><img src="img/steps/s11/s11-r5-field-sim75.webp" alt="จออุปกรณ์หน้างาน eva-07 ค่า 75 เฝ้าระวัง ป้าย SIM มีจุด A B C" style="max-height:230px;max-width:49%"><img src="img/steps/s11/s11-r4-field-sim93.webp" alt="จอเดียวกันค่า 93 อันตราย" style="max-height:230px;max-width:49%"></div>
 <div class="dots">
 
-① `DEVICE = "eva-07"` → หัวจอ "อุปกรณ์หน้างาน eva-07" และชื่อในหัวข้อ
-② `VALUE_TH` `UNIT` → ชื่อการ์ด "ค่าที่วัด (%)"
-③ `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และสถานะ เฝ้าระวัง / อันตราย
+A `DEVICE = "eva-07"` → หัวจอ "อุปกรณ์หน้างาน eva-07" และชื่อในหัวข้อ
+B `VALUE_TH` `UNIT` → ชื่อการ์ด "ค่าที่วัด (%)"
+C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และสถานะ เฝ้าระวัง / อันตราย
 
 </div>
 
@@ -1427,12 +1427,12 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ใน <b>Scene</b> เมื่อ Scene ถาม กด <b>รับเข้า</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r3-st-pair-01.webp" alt="เลข 1 ป้าย แชร์แล้ว"><figcaption>เลข 1: ป้าย แชร์แล้ว</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-pair-02.webp" alt="เลข 2 ปุ่ม จับคู่บอร์ด"><figcaption>เลข 2: ปุ่ม จับคู่บอร์ด</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-pair-03.webp" alt="เลข 3 เลข 4 เลข 5 ชื่อบอร์ด บทบาทเซนเซอร์ ปุ่มสร้างรหัส"><figcaption>เลข 3 เลข 4 เลข 5: ชื่อ บทบาท สร้างรหัส</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-pair-06.webp" alt="เลข 6 พิมพ์ import mqtt"><figcaption>เลข 6: พิมพ์ import mqtt</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-pair-07.webp" alt="เลข 7 บรรทัด mqtt.pair ปิดทึบ (ในภาพพิมพ์สองค่า)"><figcaption>เลข 7: บรรทัด mqtt.pair</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-pair-08.webp" alt="เลข 8 ปุ่ม รับเข้า (ภาพจากรอบผู้ควบคุม การ์ดของคุณขึ้นเซนเซอร์)"><figcaption>เลข 8: ปุ่ม รับเข้า</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-pair-01.webp" alt="เลข 1 ป้าย แชร์แล้ว"><figcaption>เลข 1: ป้าย แชร์แล้ว</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-pair-02.webp" alt="เลข 2 ปุ่ม จับคู่บอร์ด"><figcaption>เลข 2: ปุ่ม จับคู่บอร์ด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-pair-03.webp" alt="เลข 3 เลข 4 เลข 5 ชื่อบอร์ด บทบาทเซนเซอร์ ปุ่มสร้างรหัส"><figcaption>เลข 3 เลข 4 เลข 5: ชื่อ บทบาท สร้างรหัส</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-pair-06.webp" alt="เลข 6 พิมพ์ import mqtt"><figcaption>เลข 6: พิมพ์ import mqtt</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-pair-07.webp" alt="เลข 7 บรรทัด mqtt.pair ปิดทึบ (ในภาพพิมพ์สองค่า)"><figcaption>เลข 7: บรรทัด mqtt.pair</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-pair-08.webp" alt="เลข 8 ปุ่ม รับเข้า (ภาพจากรอบผู้ควบคุม การ์ดของคุณขึ้นเซนเซอร์)"><figcaption>เลข 8: ปุ่ม รับเข้า</figcaption></figure>
 </div>
 
 ---
@@ -1460,12 +1460,12 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-send-01.webp" alt="เลข 1 หัวข้อ วิธีต่อบอร์ดใหม่"><figcaption>เลข 1: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-send-02.webp" alt="เลข 2 ไอคอนคัดลอก IP ปิดทึบ"><figcaption>เลข 2: ไอคอนคัดลอก IP ปิดทึบ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-send-03.webp" alt="เลข 3 บรรทัด 1–6 ที่เลือก (ภาพจากตัวอย่าง Eva Kit)"><figcaption>เลข 3: บรรทัด 1–6 ที่เลือก (ภาพจากตัวอย่าง Eva Kit)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-send-04.webp" alt="เลข 4 5 บรรทัดที่วางแล้ว IP ปิดทึบ"><figcaption>เลข 4: 5 บรรทัดที่วางแล้ว IP ปิดทึบ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-send-05.webp" alt="เลข 5 ปุ่ม Program to Device"><figcaption>เลข 5: ปุ่ม Program to Device</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-send-06.webp" alt="เลข 6 ปุ่ม Replace"><figcaption>เลข 6: ปุ่ม Replace</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-send-01.webp" alt="เลข 1 หัวข้อ วิธีต่อบอร์ดใหม่"><figcaption>เลข 1: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-send-02.webp" alt="เลข 2 ไอคอนคัดลอก IP ปิดทึบ"><figcaption>เลข 2: ไอคอนคัดลอก IP ปิดทึบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-send-03.webp" alt="เลข 3 บรรทัด 1–6 ที่เลือก (ภาพจากตัวอย่าง Eva Kit)"><figcaption>เลข 3: บรรทัด 1–6 ที่เลือก (ภาพจากตัวอย่าง Eva Kit)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-send-04.webp" alt="เลข 4 5 บรรทัดที่วางแล้ว IP ปิดทึบ"><figcaption>เลข 4: 5 บรรทัดที่วางแล้ว IP ปิดทึบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-send-05.webp" alt="เลข 5 ปุ่ม Program to Device"><figcaption>เลข 5: ปุ่ม Program to Device</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-send-06.webp" alt="เลข 6 ปุ่ม Replace"><figcaption>เลข 6: ปุ่ม Replace</figcaption></figure>
 </div>
 
 ---
@@ -1479,17 +1479,17 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ใน <b>Scene</b> หาแถว <code>…/telemetry</code> แล้วหมุนลูกบิดบน Eva Kit ดู <code>lvl</code> เปลี่ยน</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-p-send-07.webp" alt="เลข 7 ปุ่ม OK"><figcaption>เลข 7: ปุ่ม OK</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-send-08.webp" alt="เลข 8 ปุ่ม แผงช่าง"><figcaption>เลข 8: ปุ่ม แผงช่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-send-09.webp" alt="เลข 9 ตัวกรอง บอร์ด"><figcaption>เลข 9: ตัวกรอง บอร์ด</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-send-10.webp" alt="เลข 10 แถวข้อความ (ภาพจากระบบถังน้ำ หัวข้อของคุณต่างกัน)"><figcaption>เลข 10: แถวข้อความ (ภาพจากระบบถังน้ำ หัวข้อของคุณต่างกัน)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-send-07.webp" alt="เลข 7 ปุ่ม OK"><figcaption>เลข 7: ปุ่ม OK</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-send-08.webp" alt="เลข 8 ปุ่ม แผงช่าง"><figcaption>เลข 8: ปุ่ม แผงช่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-send-09.webp" alt="เลข 9 ตัวกรอง บอร์ด"><figcaption>เลข 9: ตัวกรอง บอร์ด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-send-10.webp" alt="เลข 10 แถวข้อความ (ภาพจากระบบถังน้ำ หัวข้อของคุณต่างกัน)"><figcaption>เลข 10: แถวข้อความ (ภาพจากระบบถังน้ำ หัวข้อของคุณต่างกัน)</figcaption></figure>
 </div>
 
 ---
 
 ## กิจกรรม 2 (4/4) ส่งค่าของ Eva Kit เข้า Scene (ต่อ)
 
-<div class="shot" style="display:flex;gap:14px;justify-content:center;align-items:center"><img src="img/steps/s11/s11-r4-field-live.webp" alt="จออุปกรณ์หน้างาน eva-07 ป้าย LIVE" style="max-height:230px;max-width:49%"><img src="img/steps/s11/s11-p-send-10.webp" alt="แผงข้อความมีแถวจากบอร์ด" style="max-height:230px;max-width:49%"></div>
+<div class="shot" style="display:flex;gap:14px;justify-content:center;align-items:center"><img src="img/steps/s11/s11-r4-field-live.webp" alt="จออุปกรณ์หน้างาน eva-07 ป้าย LIVE" style="max-height:230px;max-width:49%"><img src="img/steps/s11/s11-r5-p-send-10.webp" alt="แผงข้อความมีแถวจากบอร์ด" style="max-height:230px;max-width:49%"></div>
 <div class="credit">ซ้าย: จอบอร์ดเมื่อต่อแล้ว (ภาพรอบโบรกเกอร์ห้องเรียน) ขวา: แถวจาก <b>บอร์ด</b> (ภาพจากระบบถังน้ำ) หัวข้อของคุณต่างกัน</div>
 
 <div class="see"><b>ควรเห็น</b> telemetry มาจาก<b>บอร์ด</b>ทุกราว 5 วินาที และทันทีเมื่อระดับเปลี่ยน ป้ายบนจอบอร์ดเป็น <b>LIVE</b> ชิ้นในผังไม่ขยับ (บทบาทเซนเซอร์)</div>
@@ -1512,19 +1512,20 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ใน <b>Scene</b> (โค้ชสาธิต) จับคู่ reTerminal ด้วยโปรแกรม 2 บรรทัด บทบาท <b>ผู้ควบคุม</b> ติ๊ก <code>&lt;PREFIX&gt;gateway/status</code> และหัวข้อคำสั่ง</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-relay-01.webp" alt="เลข 1 โฟลเดอร์ app-template"><figcaption>เลข 1: โฟลเดอร์ app-template</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-relay-02.webp" alt="เลข 2 บรรทัด WebSocket"><figcaption>เลข 2: บรรทัด WebSocket</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-relay-03.webp" alt="เลข 3 ไฟล์ app.js"><figcaption>เลข 3: ไฟล์ app.js</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-relay-05.webp" alt="เลข 5 ป้าย ส่งต่อให้ reTerminal"><figcaption>เลข 5: ป้ายส่งต่อ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-relay-06.webp" alt="เลข 6 บทบาท ผู้ควบคุม (ในภาพติ๊กหัวข้ออื่น ให้ติ๊กตามขั้น 6)"><figcaption>เลข 6: บทบาท ผู้ควบคุม</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-relay-01.webp" alt="เลข 1 โฟลเดอร์ app-template"><figcaption>เลข 1: โฟลเดอร์ app-template</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-relay-02.webp" alt="เลข 2 บรรทัด WebSocket"><figcaption>เลข 2: บรรทัด WebSocket</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-relay-03.webp" alt="เลข 3 ไฟล์ app.js"><figcaption>เลข 3: ไฟล์ app.js</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r6-term-04.webp" alt="เลข 4 คำสั่ง python3 -m http.server 8000 ในเทอร์มินัล"><figcaption>เลข 4: คำสั่ง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r6-chrome-addr-05.webp" alt="เลข 5 ช่องที่อยู่ของ Chrome"><figcaption>เลข 5: ตัวอย่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-relay-06.webp" alt="เลข 6 บทบาท ผู้ควบคุม (ในภาพติ๊กหัวข้ออื่น ให้ติ๊กตามขั้น 6)"><figcaption>เลข 6: บทบาท ผู้ควบคุม</figcaption></figure>
 </div>
 
 ---
 
 ## กิจกรรม 3 (1/4) เปิดหน้าแอปส่งต่อ แล้วตรวจการจับคู่ reTerminal (ต่อ)
 
-<div class="shot"><img src="img/steps/s11/s11-st-relay-05.webp" alt="ป้ายหัวแอป ส่งต่อให้ reTerminal เปิด" style="max-height:230px"></div>
-<div class="credit">ภาพหัวแอปบนโน้ตบุ๊ก ดูป้าย <b>ส่งต่อให้ reTerminal</b> (ภาพจับคู่ขั้น 6 ติ๊กหัวข้ออื่น ให้ติ๊กตามข้อความ)</div>
+<div class="shot"><img src="img/steps/s11/s11-r6-app-header.webp" alt="ป้ายหัวแอป จุด A ส่งต่อให้ reTerminal เปิด" style="max-height:230px"></div>
+<div class="credit">ภาพหัวแอปบนโน้ตบุ๊ก A คือป้าย <b>ส่งต่อให้ reTerminal</b> (ภาพจับคู่ขั้น 6 ติ๊กหัวข้ออื่น ให้ติ๊กตามข้อความ)</div>
 
 <div class="see"><b>ควรเห็น</b> ป้ายบนหัวแอปเขียน <b>ส่งต่อให้ reTerminal: เปิด</b> (โค้ชสาธิต) ชื่อ reTerminal และ Eva Kit อยู่ในรายการบอร์ดพร้อมกัน</div>
 
@@ -1546,12 +1547,12 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r2-base-01.webp" alt="เลข 1 การ์ด BENTO RPi"><figcaption>เลข 1: การ์ด BENTO RPi</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-base-02.webp" alt="เลข 2 ปุ่มปิดหน้าต่าง"><figcaption>เลข 2: ปุ่มปิดหน้าต่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-base-03.webp" alt="เลข 3 ปุ่ม Examples"><figcaption>เลข 3: ปุ่ม Examples</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-base-04.webp" alt="เลข 4 ช่องค้นตัวอย่าง"><figcaption>เลข 4: ช่องค้นตัวอย่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-base-05.webp" alt="เลข 5 การ์ดตัวอย่าง"><figcaption>เลข 5: การ์ดตัวอย่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r4-base-06.webp" alt="เลข 6 ปุ่ม Open in Python"><figcaption>เลข 6: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-base-01.webp" alt="เลข 1 การ์ด BENTO RPi"><figcaption>เลข 1: การ์ด BENTO RPi</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-base-02.webp" alt="เลข 2 ปุ่มปิดหน้าต่าง"><figcaption>เลข 2: ปุ่มปิดหน้าต่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-base-03.webp" alt="เลข 3 ปุ่ม Examples"><figcaption>เลข 3: ปุ่ม Examples</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-base-04.webp" alt="เลข 4 ช่องค้นตัวอย่าง"><figcaption>เลข 4: ช่องค้นตัวอย่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-base-05.webp" alt="เลข 5 การ์ดตัวอย่าง"><figcaption>เลข 5: การ์ดตัวอย่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-base-06.webp" alt="เลข 6 ปุ่ม Open in Python"><figcaption>เลข 6: ปุ่ม Open in Python</figcaption></figure>
 </div>
 
 ---
@@ -1566,12 +1567,12 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ที่จอ <b>reTerminal</b> แตะ <b>OK</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r2-base-07.webp" alt="เลข 7 ปุ่ม Program to Device"><figcaption>เลข 7: ปุ่ม Program to Device</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-base-08.webp" alt="เลข 8 เมนู BENTO IDE บน reTerminal"><figcaption>เลข 8: เมนู BENTO IDE บน reTerminal</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-base-09a.webp" alt="เลข 9 การ์ด PIN ใน IDE (ปิดทึบ)"><figcaption>เลข 9: การ์ด PIN ใน IDE (ปิดทึบ)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-base-09b.webp" alt="เลข 9 ช่อง PIN บน reTerminal"><figcaption>เลข 9: ช่อง PIN บน reTerminal</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-base-10.webp" alt="เลข 10 ช่อง BENTO PIN"><figcaption>เลข 10: ช่อง BENTO PIN</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-base-11.webp" alt="เลข 11 ปุ่ม OK"><figcaption>เลข 11: ปุ่ม OK</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-base-07.webp" alt="เลข 7 ปุ่ม Program to Device"><figcaption>เลข 7: ปุ่ม Program to Device</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-base-08.webp" alt="เลข 8 เมนู BENTO IDE บน reTerminal"><figcaption>เลข 8: เมนู BENTO IDE บน reTerminal</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r6-base-pin-card.webp" alt="จุด A การ์ด PIN ใน IDE (ปิดทึบ)"><figcaption>A: การ์ด PIN ใน IDE (ปิดทึบ)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-base-09b.webp" alt="เลข 9 ช่อง PIN บน reTerminal"><figcaption>เลข 9: ช่อง PIN บน reTerminal</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-base-10.webp" alt="เลข 10 ช่อง BENTO PIN"><figcaption>เลข 10: ช่อง BENTO PIN</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-base-11.webp" alt="เลข 11 ปุ่ม OK"><figcaption>เลข 11: ปุ่ม OK</figcaption></figure>
 </div>
 
 ---
@@ -1583,8 +1584,8 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span></li>
 </ol></div>
 <div class="sg">
-<figure><img src="img/steps/s11/s11-r2-base-12.webp" alt="เลข 12 ปุ่ม Yes"><figcaption>เลข 12: ปุ่ม Yes</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-base-13.webp" alt="เลข 13 ปุ่ม OK"><figcaption>เลข 13: ปุ่ม OK</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-base-12.webp" alt="เลข 12 ปุ่ม Yes"><figcaption>เลข 12: ปุ่ม Yes</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-base-13.webp" alt="เลข 13 ปุ่ม OK"><figcaption>เลข 13: ปุ่ม OK</figcaption></figure>
 </div>
 
 ---
@@ -1611,11 +1612,11 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ใน <b>BENTO IDE</b> ถ้าเปลี่ยน <code>VALUE_KEY</code> แก้ <code>d.get("level")</code> (บรรทัด 41 ของไฟล์ link) ให้ตรง</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r3-st-link-01.webp" alt="เลข 1 ปุ่มคัดลอกไฟล์บน GitHub"><figcaption>เลข 1: ปุ่มคัดลอกไฟล์บน GitHub</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-link-02.webp" alt="เลข 2 เลข 3 บรรทัด while True"><figcaption>เลข 2 เลข 3: บรรทัด while True</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-link-04.webp" alt="เลข 4 หัวไฟล์ link ที่วางแล้ว"><figcaption>เลข 4: หัวไฟล์ link ที่วางแล้ว</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-link-05.webp" alt="เลข 5 สามบรรทัด T_EVA (หลังวางในตัวอย่างนี้เป็นบรรทัด 971–973)"><figcaption>เลข 5: สามบรรทัด T_EVA (หลังวางในตัวอย่างนี้เป็นบรรทัด 971–973)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-link-06.webp" alt="เลข 6 บรรทัด d.get level"><figcaption>เลข 6: บรรทัด d.get level</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-link-01.webp" alt="เลข 1 ปุ่มคัดลอกไฟล์บน GitHub"><figcaption>เลข 1: ปุ่มคัดลอกไฟล์บน GitHub</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-link-02.webp" alt="เลข 2 เลข 3 บรรทัด while True"><figcaption>เลข 2 เลข 3: บรรทัด while True</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-link-04.webp" alt="เลข 4 หัวไฟล์ link ที่วางแล้ว"><figcaption>เลข 4: หัวไฟล์ link ที่วางแล้ว</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-link-05.webp" alt="เลข 5 สามบรรทัด T_EVA (หลังวางในตัวอย่างนี้เป็นบรรทัด 971–973)"><figcaption>เลข 5: สามบรรทัด T_EVA (หลังวางในตัวอย่างนี้เป็นบรรทัด 971–973)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-link-06.webp" alt="เลข 6 บรรทัด d.get level"><figcaption>เลข 6: บรรทัด d.get level</figcaption></figure>
 </div>
 
 ---
@@ -1649,12 +1650,12 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r3-xy-01.webp" alt="เลข 1 ไอคอนคัดลอก (คำนำหน้าของคุณตามโปรเจกต์ทีม)"><figcaption>เลข 1: ไอคอนคัดลอก (คำนำหน้าของคุณตามโปรเจกต์ทีม)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-xy-02.webp" alt="เลข 2 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 2: บรรทัด 1–6 ที่เลือก</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-xy-03.webp" alt="เลข 3 5 บรรทัดที่วางแล้ว (&lt;IP ของ Scene&gt; คือเลขของคุณ)"><figcaption>เลข 3: 5 บรรทัดที่วางแล้ว (&lt;IP ของ Scene&gt; คือเลขของคุณ)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-xy-04.webp" alt="เลข 4 บรรทัด EVA_XY"><figcaption>เลข 4: บรรทัด EVA_XY</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-xy-05.webp" alt="เลข 5 ปุ่ม Program to Device"><figcaption>เลข 5: ปุ่ม Program to Device</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-xy-06.webp" alt="เลข 6 ปุ่ม OK"><figcaption>เลข 6: ปุ่ม OK</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-xy-01.webp" alt="เลข 1 ไอคอนคัดลอก (คำนำหน้าของคุณตามโปรเจกต์ทีม)"><figcaption>เลข 1: ไอคอนคัดลอก (คำนำหน้าของคุณตามโปรเจกต์ทีม)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-xy-02.webp" alt="เลข 2 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 2: บรรทัด 1–6 ที่เลือก</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-xy-03.webp" alt="เลข 3 5 บรรทัดที่วางแล้ว (&lt;IP ของ Scene&gt; คือเลขของคุณ)"><figcaption>เลข 3: 5 บรรทัดที่วางแล้ว (&lt;IP ของ Scene&gt; คือเลขของคุณ)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-xy-04.webp" alt="เลข 4 บรรทัด EVA_XY"><figcaption>เลข 4: บรรทัด EVA_XY</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-xy-05.webp" alt="เลข 5 ปุ่ม Program to Device"><figcaption>เลข 5: ปุ่ม Program to Device</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-xy-06.webp" alt="เลข 6 ปุ่ม OK"><figcaption>เลข 6: ปุ่ม OK</figcaption></figure>
 </div>
 
 ---
@@ -1667,9 +1668,9 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>(โค้ชสาธิต) ที่บอร์ด <b>reTerminal</b> กดปุ่ม <b>F1</b></span></li>
 </ol></div>
 <div class="sg">
-<figure><img src="img/steps/s11/s11-r3-xy-07.webp" alt="เลข 7 ปุ่ม F1 (ภาพจาก Emulator)"><figcaption>เลข 7: ปุ่ม F1 (ภาพจาก Emulator)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-xy-08.webp" alt="เลข 8 ลูกบิดเกิน 85 (ภาพจาก Emulator)"><figcaption>เลข 8: ลูกบิดเกิน 85 (ภาพจาก Emulator)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-xy-09.webp" alt="เลข 9 ปุ่ม F1 (ภาพจาก Emulator)"><figcaption>เลข 9: ปุ่ม F1 (ภาพจาก Emulator)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-xy-07.webp" alt="เลข 7 ปุ่ม F1 (ภาพจาก Emulator)"><figcaption>เลข 7: ปุ่ม F1 (ภาพจาก Emulator)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-xy-08.webp" alt="เลข 8 ลูกบิดเกิน 85 (ภาพจาก Emulator)"><figcaption>เลข 8: ลูกบิดเกิน 85 (ภาพจาก Emulator)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-xy-09.webp" alt="เลข 9 ปุ่ม F1 (ภาพจาก Emulator)"><figcaption>เลข 9: ปุ่ม F1 (ภาพจาก Emulator)</figcaption></figure>
 </div>
 
 ---
@@ -1699,12 +1700,12 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ใน <b>BENTO IDE</b> กด <b>Download .py</b> (ไอคอนไฟล์ลูกศรลง) ทีละโปรแกรม (reTerminal และ Eva Kit)</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r3-st-mis-01.webp" alt="เลข 1 ปุ่ม Examples"><figcaption>เลข 1: ปุ่ม Examples</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-mis-02.webp" alt="เลข 2 5 บรรทัดที่วางแล้ว"><figcaption>เลข 2: 5 บรรทัดที่วางแล้ว</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-mis-03.webp" alt="เลข 3 ปุ่ม Run on Emulator"><figcaption>เลข 3: ปุ่ม Run on Emulator</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-mis-04.webp" alt="เลข 4 แท็บ ภารกิจ"><figcaption>เลข 4: แท็บ ภารกิจ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-mis-05.webp" alt="เลข 5 ปุ่ม เริ่ม"><figcaption>เลข 5: ปุ่ม เริ่ม</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-mis-06.webp" alt="เลข 6 ปุ่ม Download .py"><figcaption>เลข 6: ปุ่ม Download .py</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-mis-01.webp" alt="เลข 1 ปุ่ม Examples"><figcaption>เลข 1: ปุ่ม Examples</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-mis-02.webp" alt="เลข 2 5 บรรทัดที่วางแล้ว"><figcaption>เลข 2: 5 บรรทัดที่วางแล้ว</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-mis-03.webp" alt="เลข 3 ปุ่ม Run on Emulator"><figcaption>เลข 3: ปุ่ม Run on Emulator</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-mis-04.webp" alt="เลข 4 แท็บ ภารกิจ"><figcaption>เลข 4: แท็บ ภารกิจ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-mis-05.webp" alt="เลข 5 ปุ่ม เริ่ม"><figcaption>เลข 5: ปุ่ม เริ่ม</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-mis-06.webp" alt="เลข 6 ปุ่ม Download .py"><figcaption>เลข 6: ปุ่ม Download .py</figcaption></figure>
 </div>
 
 ---
@@ -1716,8 +1717,8 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <li><span>ใน <b>Scene</b> เมนู เลือก <b>ตรวจ BENTO App ตามมาตรฐาน…</b></span></li>
 </ol></div>
 <div class="sg">
-<figure><img src="img/steps/s11/s11-r3-p-mis-07.webp" alt="เลข 7 ปุ่ม ไฟล์"><figcaption>เลข 7: ปุ่ม ไฟล์</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-mis-08.webp" alt="เลข 8 ตรวจ BENTO App"><figcaption>เลข 8: ตรวจ BENTO App</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-mis-07.webp" alt="เลข 7 ปุ่ม ไฟล์"><figcaption>เลข 7: ปุ่ม ไฟล์</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-mis-08.webp" alt="เลข 8 ตรวจ BENTO App"><figcaption>เลข 8: ตรวจ BENTO App</figcaption></figure>
 </div>
 
 ---
@@ -1736,7 +1737,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s11/s11-p29-gap.webp" alt="Scene แผงช่าง เลข 1 แผงข้อความ MQTT เลข 2 เหตุขัดข้องม่านแสงถูกบังขณะแท่นอัดลงที่กดแล้ว" style="max-height:300px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r5-p29-gap.webp" alt="Scene แผงช่าง เลข 1 แผงข้อความ MQTT เลข 2 เหตุขัดข้องม่านแสงถูกบังขณะแท่นอัดลงที่กดแล้ว" style="max-height:300px"></div>
 <div class="credit">สาธิต 2 นาที เปิดแผงข้อความ MQTT ไว้ตลอด ภาพจาก BENTO Scene ฉากตัวอย่างที่ไม่มีบอร์ดต่อ เลข 1 และ 2 ตรงกับข้อ 1 และ 2 ข้อ 3–4 อยู่หน้าถัดไป เส้นทางทั้งหมดดูผังในหน้า "สัญญาหัวข้อของ v0: ทุกสายรูปเดียวกัน"</div>
 </div>
 <div>
@@ -1759,8 +1760,8 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ใช้เวลาเกิน 2 นาที ให้ซ้อมคนเดียวอีกรอบแล้วดูว่าขั้นไหนช้า เหตุที่ค่อย ๆ ไต่ขึ้นช้าเกินไป เลือกเหตุที่เห็นผลเร็ว</div>
 
 <div class="sg">
-<figure><img src="img/steps/s11/s11-r3-st-demo-03.webp" alt="เลข 3 ลูกบิด Eva (ภาพจาก Emulator)"><figcaption>เลข 3: ลูกบิด Eva (ภาพจาก Emulator)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-demo-04.webp" alt="เลข 4 ปุ่มรับทราบบนจอ reTerminal"><figcaption>เลข 4: ปุ่มรับทราบบนจอ reTerminal</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-demo-03.webp" alt="เลข 3 ลูกบิด Eva (ภาพจาก Emulator)"><figcaption>เลข 3: ลูกบิด Eva (ภาพจาก Emulator)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-demo-04.webp" alt="เลข 4 ปุ่มรับทราบบนจอ reTerminal"><figcaption>เลข 4: ปุ่มรับทราบบนจอ reTerminal</figcaption></figure>
 </div>
 
 
@@ -1791,9 +1792,9 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="tip">① ซ้อมคนเดียว 1 รอบพร้อมจับเวลา ② ขั้นไหนพัง บอกได้ว่าพังตรงไหนและเห็นจากแถวไหน ยังนับว่าเข้าใจระบบ ③ ให้เพื่อนสายเดียวกันช่วยดูแผงข้อความระหว่างซ้อม</div>
 
 <div class="sg">
-<figure><img src="img/steps/s11/s11-p-demo-05.webp" alt="เลข 5 เลข 6 ป้ายส่งต่อบนหัวแอป"><figcaption>เลข 5 เลข 6: ป้ายส่งต่อบนหัวแอป</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-p-demo-07.webp" alt="เลข 7 ปุ่ม รีเซ็ตระบบ"><figcaption>เลข 7: ปุ่ม รีเซ็ตระบบ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-demo-08m.webp" alt="เลข 8 แถวข้อความ (ภาพจากระบบถังน้ำ)"><figcaption>เลข 8: แถวข้อความ (ภาพจากระบบถังน้ำ)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r6-chrome-tabs-56.webp" alt="เลข 5 ปุ่มปิดแท็บหน้าแอปส่งต่อ เลข 6 แท็บเดิมที่เปิดกลับมา"><figcaption>เลข 5: ปิดแท็บ เลข 6: แท็บกลับมา</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-demo-07.webp" alt="เลข 7 ปุ่ม รีเซ็ตระบบ"><figcaption>เลข 7: ปุ่ม รีเซ็ตระบบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-demo-08m.webp" alt="เลข 8 แถวข้อความ (ภาพจากระบบถังน้ำ)"><figcaption>เลข 8: แถวข้อความ (ภาพจากระบบถังน้ำ)</figcaption></figure>
 </div>
 
 <p style="font-size:.6em;margin:.2em 0">ขั้น 5 ตรงกับภารกิจ <code>stale_gauge</code> <code>stale_not_normal</code> <code>fail_safe_soil</code>, <code>stale_gauge</code> กับ <code>fail_safe_soil</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, <code>stale_not_normal</code> ของ <code>hmi-healthcare-scene-mid</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10</p>
@@ -1804,7 +1805,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 <div class="duo">
 <figure><img src="img/steps/s11/s11-pvg-poor.webp" alt="จอ Emulator โปรไฟล์ Eva Kit ขึ้น 25 (เลข 1) กับโปรไฟล์ reTerminal ขึ้น 80 (เลข 2) ไม่มีป้ายบอกสถานะสาย" style="max-height:190px"><figcaption><b>ก่อน</b> จอ Eva Kit กับจอ reTerminal ขึ้นเลขไม่ตรงกัน แต่ไม่มีจอไหนบอกว่าเลขไหนเก่า (ภาพประกอบจากการรัน Emulator สองครั้ง ใช้ตัวอย่างที่ตัดป้ายบอกสายออกสี่อย่าง ไม่ใช่ตัวอย่างต้นฉบับ)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-pvg-good.webp" alt="จอ aiot-s12-05-hmi-survives-offline บน Emulator เลข 1 ป้าย net: offline และตัวนับ ส่งไม่ออก เลข 2 ป้าย MQTT: ออฟไลน์" style="max-height:190px"><figcaption><b>หลัง</b> <code>aiot-s12-05-hmi-survives-offline</code> จอยังวาดค่าต่อ ป้าย <b>net</b> กับตัวนับ <b>ส่งไม่ออก</b> บอกว่าค่านี้ออกไปแล้วหรือยัง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-pvg-good.webp" alt="จอ aiot-s12-05-hmi-survives-offline บน Emulator จุด A ป้าย net: offline และตัวนับ ส่งไม่ออก จุด B ป้าย MQTT: ออฟไลน์" style="max-height:190px"><figcaption><b>หลัง</b> <code>aiot-s12-05-hmi-survives-offline</code> จอยังวาดค่าต่อ ป้าย <b>net</b> กับตัวนับ <b>ส่งไม่ออก</b> บอกว่าค่านี้ออกไปแล้วหรือยัง</figcaption></figure>
 </div>
 
 ---
@@ -2023,6 +2024,6 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 </div>
 </div>
 
-<div class="shot"><img src="img/steps/s11/s11-real-eva-scene-knob91-warning.webp" alt="ชิ้น Eva Kit ใน Scene Knob 91 เลข 1 และสามเหลี่ยมเตือนเลข 2" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 ① Knob 91 ② สามเหลี่ยมเตือน</div>
+<div class="shot"><img src="img/steps/s11/s11-r5-real-eva-scene-knob91-warning.webp" alt="ชิ้น Eva Kit ใน Scene Knob 91 จุด A และสามเหลี่ยมเตือนจุด B" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 A Knob 91 · B สามเหลี่ยมเตือน</div>
 
