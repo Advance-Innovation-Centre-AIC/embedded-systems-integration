@@ -1910,18 +1910,22 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 ## ต่อบอร์ดจริงเข้า Scene ก: เปิดระบบ แล้วแชร์ในเครือข่าย (ต่อ 3)
 
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
 <div class="shot"><img src="img/steps/s10/rb-07.webp" alt="เลข 7 ช่องรหัสลับ" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 6"><li><span>ใน <b>BENTO Scene</b> กล่องกลางจอ พิมพ์รหัสลับของเรา (12 ตัวขึ้นไป) ทั้งช่อง <b>รหัสลับ</b> และ <b>พิมพ์ซ้ำ</b></span></li></ol>
+<ol class="steps" style="counter-reset:st 6"><li><span>ใน <b>BENTO Scene</b> กล่องกลางจอ ช่อง <b>รหัสลับ</b> พิมพ์รหัสลับของเรา (12 ตัวขึ้นไป)</span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-08.webp" alt="เลข 8 ปุ่ม ตั้งรหัสลับและล็อกเลย" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 7"><li><span>ใน <b>BENTO Scene</b> กล่องเดียวกัน กด <b>ตั้งรหัสลับและล็อกเลย</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-08.webp" alt="เลข 8 ช่องพิมพ์ซ้ำ" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 7"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>พิมพ์ซ้ำ</b> พิมพ์รหัสเดิมอีกครั้ง</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps/s10/rb-09.webp" alt="เลข 9 ปุ่ม ตั้งรหัสลับและล็อกเลย" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 8"><li><span>ใน <b>BENTO Scene</b> กล่องเดียวกัน กด <b>ตั้งรหัสลับและล็อกเลย</b></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่อง แชร์ในเครือข่ายนี้เลยไหม</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 (ภาพ 9 จากการลองจริงบน Eva Kit) กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
@@ -1929,12 +1933,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-09.webp" alt="เลข 9 ปุ่ม แชร์ตอนนี้" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 8"><li><span>ใน <b>BENTO Scene</b> กล่องกลางจอ กด <b>แชร์ตอนนี้</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-10.webp" alt="เลข 10 ปุ่ม แชร์ตอนนี้" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 9"><li><span>ใน <b>BENTO Scene</b> กล่องกลางจอ กด <b>แชร์ตอนนี้</b></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-10.webp" alt="เลข 10 ปุ่มปิดหน้าตั้งค่า" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 9"><li><span>ใน <b>BENTO Scene</b> หน้าตั้งค่า มุมขวาบน กด <b>×</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-11.webp" alt="เลข 11 ปุ่มปิดหน้าตั้งค่า" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 10"><li><span>ใน <b>BENTO Scene</b> หน้าตั้งค่า มุมขวาบน กด <b>×</b></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> แถบบนขึ้น แชร์แล้ว · เฉพาะที่จับคู่</div></div>
@@ -1946,12 +1950,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-11.webp" alt="เลข 11 ป้าย แชร์แล้ว" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 10"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>แชร์แล้ว · เฉพาะที่จับคู่</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-12.webp" alt="เลข 12 ป้าย แชร์แล้ว" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 11"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>แชร์แล้ว · เฉพาะที่จับคู่</b></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-12.webp" alt="เลข 12 ปุ่ม จับคู่บอร์ด" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 11"><li><span>ใน <b>BENTO Scene</b> กล่อง แชร์และจับคู่ กด <b>จับคู่บอร์ด</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-13.webp" alt="เลข 13 ปุ่ม จับคู่บอร์ด" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 12"><li><span>ใน <b>BENTO Scene</b> กล่อง แชร์และจับคู่ กด <b>จับคู่บอร์ด</b></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่อง จับคู่บอร์ด</div></div>
@@ -1965,12 +1969,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-13.webp" alt="เลข 13 ช่องชื่อบอร์ด" style="max-height:220px"></div>
-<ol class="steps" style="counter-reset:st 12"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>ชื่อบอร์ด</b> พิมพ์ <code>bento-eva-board</code> (ต้องตรงกับ <code>CLIENT</code> ในโปรแกรม)</span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-14.webp" alt="เลข 14 ช่องชื่อบอร์ด" style="max-height:220px"></div>
+<ol class="steps" style="counter-reset:st 13"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>ชื่อบอร์ด</b> พิมพ์ <code>bento-eva-board</code> (ต้องตรงกับ <code>CLIENT</code> ในโปรแกรม)</span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-14.webp" alt="เลข 14 ช่องบทบาทเลือกผู้ควบคุม" style="max-height:220px"></div>
-<ol class="steps" style="counter-reset:st 13"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>บทบาท</b> เลือก <b>ผู้ควบคุม (สั่งงานได้)</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-15.webp" alt="เลข 15 ช่องบทบาทเลือกผู้ควบคุม" style="max-height:220px"></div>
+<ol class="steps" style="counter-reset:st 14"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>บทบาท</b> เลือก <b>ผู้ควบคุม (สั่งงานได้)</b></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ชื่อ bento-eva-board บทบาท ผู้ควบคุม</div></div>
@@ -1982,12 +1986,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-15.webp" alt="เลข 15 ช่องติ๊กหัวข้อของบอร์ด" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 14"><li><span>ใน <b>BENTO Scene</b> กรอบหัวข้อ ติ๊ก <code>esi/eva1/state</code></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-16.webp" alt="เลข 16 ช่องติ๊กหัวข้อของบอร์ด" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 15"><li><span>ใน <b>BENTO Scene</b> กรอบหัวข้อ ติ๊ก <code>esi/eva1/state</code></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-16.webp" alt="เลข 16 ปุ่ม สร้างรหัส" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 15"><li><span>ใน <b>BENTO Scene</b> มุมล่างของกล่อง กด <b>สร้างรหัส</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-17.webp" alt="เลข 17 ปุ่ม สร้างรหัส" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 16"><li><span>ใน <b>BENTO Scene</b> มุมล่างของกล่อง กด <b>สร้างรหัส</b></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> รหัสใช้ครั้งเดียว กับเวลานับถอยหลัง 10 นาที ห้ามถ่ายหรือส่งต่อรหัส</div></div>
@@ -1999,12 +2003,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-17.webp" alt="เลข 17 การ์ด PSoC Edge Eval Kit" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 16"><li><span>ใน <b>BENTO IDE</b> หน้า Welcome กดการ์ด <b>PSoC Edge Eval Kit</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-18.webp" alt="เลข 18 การ์ด PSoC Edge Eval Kit" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 17"><li><span>ใน <b>BENTO IDE</b> หน้า Welcome กดการ์ด <b>PSoC Edge Eval Kit</b></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-18.webp" alt="เลข 18 ปุ่มปิด Welcome" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 17"><li><span>ใน <b>BENTO IDE</b> หน้า Welcome มุมขวาบน กด <b>×</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-19.webp" alt="เลข 19 ปุ่มปิด Welcome" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 18"><li><span>ใน <b>BENTO IDE</b> หน้า Welcome มุมขวาบน กด <b>×</b></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> หน้าทำงานของ Eva Kit</div></div>
@@ -2016,12 +2020,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-19.webp" alt="เลข 19 ปุ่ม Examples" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 18"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Examples</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-20.webp" alt="เลข 20 ปุ่ม Examples" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 19"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Examples</b></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-20.webp" alt="เลข 20 ช่องค้นตัวอย่าง" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 19"><li><span>ใน <b>BENTO IDE</b> ช่องค้นซ้ายบน พิมพ์ <code>esi-eva-board-to-scene</code></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-21.webp" alt="เลข 21 ช่องค้นตัวอย่าง" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO IDE</b> ช่องค้นซ้ายบน พิมพ์ <code>esi-eva-board-to-scene</code></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> การ์ดตัวอย่างเหลือใบเดียว</div></div>
@@ -2033,12 +2037,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-21.webp" alt="เลข 21 การ์ดตัวอย่าง" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>Eva Kit ส่งค่าจริงขึ้น BENTO Scene</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-22.webp" alt="เลข 22 การ์ดตัวอย่าง" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 21"><li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>Eva Kit ส่งค่าจริงขึ้น BENTO Scene</b></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-22.webp" alt="เลข 22 ปุ่ม Open in Python" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 21"><li><span>ใน <b>BENTO IDE</b> มุมล่างของกล่องตัวอย่าง กด <b>Open in Python</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-23.webp" alt="เลข 23 ปุ่ม Open in Python" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 22"><li><span>ใน <b>BENTO IDE</b> มุมล่างของกล่องตัวอย่าง กด <b>Open in Python</b></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> โค้ดเปิดในแท็บ Python บรรทัดแรกเป็น SCENE_IP</div></div>
@@ -2050,12 +2054,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-23.webp" alt="เลข 23 ปุ่ม Connect" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 22"><li><span>ใน <b>BENTO IDE</b> เสียบสาย USB แล้วกด <b>Connect</b> มุมขวาบน</span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-24.webp" alt="เลข 24 ปุ่ม Connect" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 23"><li><span>ใน <b>BENTO IDE</b> เสียบสาย USB แล้วกด <b>Connect</b> มุมขวาบน</span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-24.webp" alt="เลข 24 รายการ KitProg3" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 23"><li><span>ใน <b>BENTO IDE</b> หน้าต่างของเบราว์เซอร์ เลือก <b>KitProg3 CMSIS-DAP</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-25.webp" alt="เลข 25 รายการ KitProg3" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 24"><li><span>ใน <b>BENTO IDE</b> หน้าต่างของเบราว์เซอร์ เลือก <b>KitProg3 CMSIS-DAP</b></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> รายการพอร์ตมี KitProg3 ถูกเลือก</div></div>
@@ -2067,12 +2071,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-25.webp" alt="เลข 25 ปุ่ม Connect ในหน้าต่าง" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 24"><li><span>ใน <b>BENTO IDE</b> หน้าต่างเดียวกัน กด <b>Connect</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-26.webp" alt="เลข 26 ปุ่ม Connect ในหน้าต่าง" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 25"><li><span>ใน <b>BENTO IDE</b> หน้าต่างเดียวกัน กด <b>Connect</b></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-26.webp" alt="เลข 26 ช่องพิมพ์คำสั่ง import mqtt" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 25"><li><span>ใน <b>BENTO IDE</b> ช่องใต้ TERMINAL พิมพ์ <code>import mqtt</code> แล้ว Enter</span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-27.webp" alt="เลข 27 ช่องพิมพ์คำสั่ง import mqtt" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 26"><li><span>ใน <b>BENTO IDE</b> ช่องใต้ TERMINAL พิมพ์ <code>import mqtt</code> แล้ว Enter</span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> แถบบนขึ้น Connected และ TERMINAL รับคำสั่ง</div></div>
@@ -2084,15 +2088,15 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-27.webp" alt="เลข 27 ช่องพิมพ์คำสั่ง mqtt.pair ปิดรหัสและ IP" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 26"><li><span>ใน <b>BENTO IDE</b> ช่องเดิม พิมพ์ <code>mqtt.pair("รหัสจากข้อ 16", "IP เครื่อง Scene")</code> กด Enter</span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-28.webp" alt="เลข 28 ช่องพิมพ์คำสั่ง mqtt.pair ปิดรหัสและ IP" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 27"><li><span>ใน <b>BENTO IDE</b> ช่องเดิม พิมพ์ <code>mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")</code> กด Enter</span></li></ol>
 </div>
 <div>
-<div class="tip">รหัสดูจากกล่องรหัสของข้อ 16 ส่วน IP ดูที่แผง <b>ต่อบอร์ด</b> ช่อง <b>IP เครื่องนี้</b></div>
+<div class="tip">รหัสดูจากกล่องรหัสของข้อ 17 ส่วน IP ดูที่แผง <b>ต่อบอร์ด</b> ช่อง <b>IP เครื่องนี้</b></div>
 
 <div class="shot"><img src="img/steps/s10/rb-pair-result.webp" alt="TERMINAL ขึ้น PAIR paired as bento-eva-board ปิด IP และรหัส" style="max-height:150px"></div>
 
-<div class="see">หลังข้อ 28 TERMINAL ขึ้น <code>[PAIR] paired as 'bento-eva-board'</code></div>
+<div class="see">หลังข้อ 29 TERMINAL ขึ้น <code>[PAIR] paired as 'bento-eva-board'</code></div>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม</div></div>
@@ -2104,12 +2108,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-28.webp" alt="เลข 28 ปุ่ม รับเข้า" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 27"><li><span>ใน <b>BENTO Scene</b> กล่อง บอร์ดขอเข้าร่วม ตรวจชื่อ แล้วกด <b>รับเข้า</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-29.webp" alt="เลข 29 ปุ่ม รับเข้า" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 28"><li><span>ใน <b>BENTO Scene</b> กล่อง บอร์ดขอเข้าร่วม ตรวจชื่อ แล้วกด <b>รับเข้า</b></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-29.webp" alt="เลข 29 ปุ่ม เสร็จ" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 28"><li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-30.webp" alt="เลข 30 ปุ่ม เสร็จ" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 29"><li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่องปิด บอร์ดอยู่ในรายการบอร์ดของแผง ต่อบอร์ด</div></div>
@@ -2121,16 +2125,16 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-30.webp" alt="เลข 30 ไอคอนคัดลอก 5 บรรทัด" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 29"><li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด (ไม่เห็นกล่อง ให้กาง <b>▸ วิธีต่อบอร์ดใหม่</b>)</span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-31.webp" alt="เลข 31 ไอคอนคัดลอก 5 บรรทัด" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 30"><li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด (ไม่เห็นกล่อง ให้กาง <b>▸ วิธีต่อบอร์ดใหม่</b>)</span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-31.webp" alt="เลข 31 บรรทัด 1 ถึง 6 ที่เลือก" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 30"><li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-32.webp" alt="เลข 32 บรรทัด 1 ถึง 6 ที่เลือก" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 31"><li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> บรรทัด 1–6 ถูกเลือกครบ</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้ ภาพข้อ 30 ใช้พอร์ต 18830 ของเครื่องทดลอง ของคุณมักเป็น 1883 ใช้ค่าจากเครื่องตัวเอง</div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้ ภาพข้อ 31 ใช้พอร์ต 18830 ของเครื่องทดลอง ของคุณมักเป็น 1883 ใช้ค่าจากเครื่องตัวเอง</div>
 
 ---
 
@@ -2138,12 +2142,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-32.webp" alt="เลข 32 5 บรรทัดที่วางแล้ว" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 31"><li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดที่คัดลอกในข้อ 30 ทับ ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-33.webp" alt="เลข 33 5 บรรทัดที่วางแล้ว" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 32"><li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดที่คัดลอกในข้อ 31 ทับ ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-33.webp" alt="เลข 33 ปุ่ม Program to Device" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 32"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-34.webp" alt="เลข 34 ปุ่ม Program to Device" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 33"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> IDE ถามเรื่อง Replace หรือเริ่มส่งทันที</div></div>
@@ -2155,12 +2159,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-34.webp" alt="เลข 34 ปุ่ม Replace" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 33"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Replace … on the board?</b> กด <b>Replace</b> (ขึ้นเมื่อบอร์ดมีโปรแกรมอยู่แล้ว ไม่ขึ้นก็ข้ามไปข้อ 35)</span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-35.webp" alt="เลข 35 ปุ่ม Replace" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 34"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Replace … on the board?</b> กด <b>Replace</b> (ขึ้นเมื่อบอร์ดมีโปรแกรมอยู่แล้ว ไม่ขึ้นก็ข้ามไปข้อ 36)</span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-35.webp" alt="เลข 35 ปุ่ม OK ของ Upload Successful" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 34"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-36.webp" alt="เลข 36 ปุ่ม OK ของ Upload Successful" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 35"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่องปิด โปรแกรมรันบนบอร์ดแล้ว</div></div>
@@ -2172,11 +2176,11 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-36.webp" alt="เลข 36 ชิ้นบอร์ด Eva Kit ที่ค่าตามบอร์ด" style="max-height:220px"></div>
-<ol class="steps" style="counter-reset:st 35"><li><span>ใน <b>BENTO Scene</b> ดูชิ้น <b>บอร์ด Eva Kit ของคุณ</b> แล้วเอียงบอร์ดจริง</span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-37.webp" alt="เลข 37 ชิ้นบอร์ด Eva Kit ที่ค่าตามบอร์ด" style="max-height:220px"></div>
+<ol class="steps" style="counter-reset:st 36"><li><span>ใน <b>BENTO Scene</b> ดูชิ้น <b>บอร์ด Eva Kit ของคุณ</b> แล้วเอียงบอร์ดจริง</span></li></ol>
 </div>
 <div>
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> Scene ตัดการเชื่อมต่อ (ภาพล่าง) แปลว่าบทบาทหรือหัวข้อผิด จับคู่ใหม่ตั้งแต่ข้อ 12 โปรแกรมอื่น: ชื่อ = <code>CLIENT</code> และติ๊กหัวข้อที่โปรแกรมนั้นส่ง</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> Scene ตัดการเชื่อมต่อ (ภาพล่าง) แปลว่าบทบาทหรือหัวข้อผิด จับคู่ใหม่ตั้งแต่ข้อ 13 โปรแกรมอื่น: ชื่อ = <code>CLIENT</code> และติ๊กหัวข้อที่โปรแกรมนั้นส่ง</div>
 
 <div class="shot"><img src="img/steps/s10/rb-90.webp" alt="ข้อความของ Scene ว่าตัดการเชื่อมต่อบอร์ดเพราะส่งนอกสิทธิ์" style="max-height:90px"></div>
 </div>
@@ -2193,14 +2197,14 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 ## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด
 
-<div class="tip" style="font-size:.62em">ก่อนเริ่ม: ทำข้อ 1–16 ใน Scene เหมือน Eva Kit เปลี่ยน: ชื่อบอร์ด <code>bento-rt-board</code> ติ๊ก <code>esi/rt1/state</code> · reTerminal: พิมพ์ <code>mqtt.pair</code> ใน TERMINAL ตอนโปรแกรมรันอยู่ <b>ไม่เกิดอะไรขึ้น</b> จึงส่งเป็นโปรแกรม</div>
+<div class="tip" style="font-size:.62em">ก่อนเริ่ม: ทำข้อ 1–17 ใน Scene เหมือน Eva Kit เปลี่ยน: ชื่อบอร์ด <code>bento-rt-board</code> ติ๊ก <code>esi/rt1/state</code> · reTerminal: พิมพ์ <code>mqtt.pair</code> ใน TERMINAL ตอนโปรแกรมรันอยู่ <b>ไม่เกิดอะไรขึ้น</b> จึงส่งเป็นโปรแกรม</div>
 
 <div class="play sbs">
-<ol class="steps" style="counter-reset:st 36">
-<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> กดการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s10/st-rt_card-37.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 37"></li>
-<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> มุมขวาบน กด <b>×</b></span><img src="img/steps/s10/st-rt_close-38.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 38"></li>
-<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด เลือกทั้งหมดด้วย Ctrl+A (Mac: Cmd+A)</span><img src="img/steps/s10/st-rt_all-39.webp" alt="ช่องโค้ดของ BENTO IDE เลข 39"></li>
-<li><span>ใน <b>BENTO IDE</b> พิมพ์ 2 บรรทัดทับ: <code>import mqtt</code> และ <code>print(mqtt.pair("รหัสจากข้อ 16", "IP เครื่อง Scene"))</code></span><img src="img/steps/s10/st-rt_two-40.webp" alt="ช่องโค้ดที่จะพิมพ์ 2 บรรทัด เลข 40"></li>
+<ol class="steps" style="counter-reset:st 37">
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> กดการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s10/st-rt_card-38.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 38"></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> มุมขวาบน กด <b>×</b></span><img src="img/steps/s10/st-rt_close-39.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 39"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด เลือกทั้งหมดด้วย Ctrl+A (Mac: Cmd+A)</span><img src="img/steps/s10/st-rt_all-40.webp" alt="ช่องโค้ดของ BENTO IDE เลข 40"></li>
+<li><span>ใน <b>BENTO IDE</b> พิมพ์ 2 บรรทัดทับ: <code>import mqtt</code> และ <code>print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))</code></span><img src="img/steps/s10/st-rt_two-41.webp" alt="ช่องโค้ดที่จะพิมพ์ 2 บรรทัด เลข 41"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ช่องโค้ดเหลือ 2 บรรทัด</div>
 </div>
@@ -2217,11 +2221,11 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 ## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ)
 
 <div class="play sbs">
-<ol class="steps" style="counter-reset:st 40">
-<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span><img src="img/steps/s10/st-rt_ptd-41.webp" alt="ปุ่ม Program to Device เลข 41"></li>
-<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> (ครั้งแรก IDE ถาม PIN ก่อน: หน้า "กิจกรรม 1 ขั้น 1 บนเครื่องจริง" ข้อ 11–16)</span><img src="img/steps/s10/st-upok-42.webp" alt="ปุ่ม OK ของ Upload Successful เลข 42" style="max-height:140px"></li>
-<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับเข้า</b></span><img src="img/steps/s10/st-sc_accept-43.webp" alt="ปุ่ม รับเข้า เลข 43"></li>
-<li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span><img src="img/steps/s10/st-sc_done-44.webp" alt="ปุ่ม เสร็จ เลข 44"></li>
+<ol class="steps" style="counter-reset:st 41">
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span><img src="img/steps/s10/st-rt_ptd-42.webp" alt="ปุ่ม Program to Device เลข 42"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> (ครั้งแรก IDE ถาม PIN ก่อน: หน้า "กิจกรรม 1 ขั้น 1 บนเครื่องจริง" ข้อ 11–16)</span><img src="img/steps/s10/st-upok-43.webp" alt="ปุ่ม OK ของ Upload Successful เลข 43" style="max-height:140px"></li>
+<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับเข้า</b></span><img src="img/steps/s10/st-sc_accept-44.webp" alt="ปุ่ม รับเข้า เลข 44"></li>
+<li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span><img src="img/steps/s10/st-sc_done-45.webp" alt="ปุ่ม เสร็จ เลข 45"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> Scene รับบอร์ด <code>bento-rt-board</code> เข้าแล้ว กล่องปิด</div>
 </div>
@@ -2238,11 +2242,11 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 ## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 2)
 
 <div class="play sbs">
-<ol class="steps" style="counter-reset:st 44">
-<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Examples</b></span><img src="img/steps/s10/st-rt_examples-45.webp" alt="ปุ่ม Examples บนแถบเครื่องมือ เลข 45"></li>
-<li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ <code>esi-reterminal-board-to-scene</code></span><img src="img/steps/s10/st-rt_search-46.webp" alt="ช่องค้นหาตัวอย่าง เลข 46"></li>
-<li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่างนั้น</span><img src="img/steps/s10/st-rt_excard-47.webp" alt="การ์ดตัวอย่าง เลข 47"></li>
-<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span><img src="img/steps/s10/st-rt_open-48.webp" alt="ปุ่ม Open in Python เลข 48"></li>
+<ol class="steps" style="counter-reset:st 45">
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Examples</b></span><img src="img/steps/s10/st-rt_examples-46.webp" alt="ปุ่ม Examples บนแถบเครื่องมือ เลข 46"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ <code>esi-reterminal-board-to-scene</code></span><img src="img/steps/s10/st-rt_search-47.webp" alt="ช่องค้นหาตัวอย่าง เลข 47"></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่างนั้น</span><img src="img/steps/s10/st-rt_excard-48.webp" alt="การ์ดตัวอย่าง เลข 48"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span><img src="img/steps/s10/st-rt_open-49.webp" alt="ปุ่ม Open in Python เลข 49"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> โค้ดตัวอย่างกลับมาในช่อง Python</div>
 </div>
@@ -2259,10 +2263,10 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 ## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 3)
 
 <div class="play sbs">
-<ol class="steps" style="counter-reset:st 48">
-<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span><img src="img/steps/s10/st-sc_copy-49.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 49"></li>
-<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s10/st-rt_sel-50.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 50"></li>
-<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (คัดลอกในข้อ 49) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s10/st-rt_pasted-51.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 51"></li>
+<ol class="steps" style="counter-reset:st 49">
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span><img src="img/steps/s10/st-sc_copy-50.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 50"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s10/st-rt_sel-51.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 51"></li>
+<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (คัดลอกในข้อ 50) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s10/st-rt_pasted-52.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 52"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</div>
 </div>
@@ -2279,10 +2283,10 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 ## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 4)
 
 <div class="play sbs">
-<ol class="steps" style="counter-reset:st 51">
-<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b> อีกครั้ง</span><img src="img/steps/s10/st-rt_ptd-52.webp" alt="ปุ่ม Program to Device เลข 52"></li>
-<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s10/st-upok-53.webp" alt="ปุ่ม OK ของ Upload Successful เลข 53" style="max-height:140px"></li>
-<li><span>ที่เครื่อง <b>reTerminal</b> กดปุ่ม <b>F1</b> ค้างไว้ ดูจอและชิ้นใน Scene</span><img src="img/steps/s10/st-rt_f1-54.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 54" style="max-height:130px"></li>
+<ol class="steps" style="counter-reset:st 52">
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b> อีกครั้ง</span><img src="img/steps/s10/st-rt_ptd-53.webp" alt="ปุ่ม Program to Device เลข 53"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s10/st-upok-54.webp" alt="ปุ่ม OK ของ Upload Successful เลข 54" style="max-height:140px"></li>
+<li><span>ที่เครื่อง <b>reTerminal</b> กดปุ่ม <b>F1</b> ค้างไว้ ดูจอและชิ้นใน Scene</span><img src="img/steps/s10/st-rt_f1-55.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 55" style="max-height:130px"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้น <b>linked</b> ปุ่ม F1 ติด</div>
 </div>
@@ -2297,7 +2301,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div style="display:flex;gap:12px;justify-content:center;align-items:flex-start"><img src="img/steps/s10/s10-rt-f1-scene.webp" alt="BENTO Scene ชิ้น reTerminal ของคุณ ปุ่ม F1 เป็น 1 ไฟ USR เป็น 1" style="max-height:300px;max-width:44%"><img src="img/steps/s10/s10-rt-f1-unit.webp" alt="จอ reTerminal ขึ้น linked ปุ่ม F1 สีเขียว หัวข้อ esi/rt1/state" style="max-height:240px;max-width:52%"></div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอไม่ขึ้น linked แปลว่าจับคู่ไม่ผ่านหรือหัวข้อผิด จับคู่ใหม่ตั้งแต่ข้อ 12</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอไม่ขึ้น linked แปลว่าจับคู่ไม่ผ่านหรือหัวข้อผิด จับคู่ใหม่ตั้งแต่ข้อ 13</div>
 
 <div class="credit">ภาพจากการลองจริง 1 รอบ: BENTO IDE ส่งลง reTerminal แล้วต่อ BENTO Scene</div>
 
