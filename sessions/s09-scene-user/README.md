@@ -509,25 +509,26 @@ A ชื่อสายบนหัวจอ B **SIM PLC NOT THIS LINE** คื�
 **ลงบอร์ด (reTerminal):** บอร์ดจริงต้องใช้ Scene ที่แชร์ และทำการ์ดจับคู่ reTerminal ก่อน ภารกิจยังตัดสินบน Emulator · เลิกแชร์ไว้ในทางหลัก? แชร์อีกครั้งก่อน: ตั้งค่า › การเชื่อมต่อ › เครือข่าย › **ทุกเครื่องในเครือข่าย** › **บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่**
 
 13) IDE: แถบบนสุด กด **Welcome**
-14) IDE: กด **›** เลื่อนการ์ด แล้วคลิก **BENTO RPi (reTerminal)**
-15) IDE: กด **X** ปิดหน้าต่าง Welcome
-16) IDE: กด **Examples**
-17) IDE: พิมพ์ `hmi-industry-3level-reterminal` (หรือ farm, building)
-18) IDE: คลิกการ์ดตัวอย่าง
-19) IDE: กด **Open in Python**
+14) IDE: กด **›** จนเห็นการ์ด **BENTO RPi (reTerminal)**
+15) IDE: คลิกการ์ด **BENTO RPi (reTerminal)**
+16) IDE: กด **X** ปิดหน้าต่าง Welcome
+17) IDE: กด **Examples**
+18) IDE: พิมพ์ `hmi-industry-3level-reterminal` (หรือ farm, building)
+19) IDE: คลิกการ์ดตัวอย่าง
+20) IDE: กด **Open in Python**
 
-<img src="../../slides/img/steps/s09/s09-r-j5.webp" alt="สลับบอร์ดเป็น reTerminal และเปิดตัวอย่าง 3level-reterminal เลข 13 เลข 14 เลข 15 เลข 16 เลข 17 เลข 18 เลข 19" width="720">
+<img src="../../slides/img/steps/s09/s09-r-j5.webp" alt="สลับบอร์ดเป็น reTerminal และเปิดตัวอย่าง 3level-reterminal เลข 13 เลข 14 เลข 15 เลข 16 เลข 17 เลข 18 เลข 19 เลข 20" width="720">
 
-20) Scene (แชร์อยู่): กด **▸ วิธีต่อบอร์ดใหม่**
-21) Scene: กดไอคอนคัดลอกมุมขวาบนของกล่อง 5 บรรทัด
-22) IDE: ลากเลือกบรรทัด 1–6
-23) IDE: กด Cmd+V หรือ Ctrl+V บรรทัด 1 ขึ้น `BROKER =` เป็น IP ที่แผงแสดง
-24) IDE: กด **Program to Device**
-25) IDE: ขึ้น **Upload Successful** กด **OK**
+21) Scene (แชร์อยู่): กด **▸ วิธีต่อบอร์ดใหม่**
+22) Scene: กดไอคอนคัดลอกมุมขวาบนของกล่อง 5 บรรทัด
+23) IDE: ลากเลือกบรรทัด 1–6
+24) IDE: กด Cmd+V หรือ Ctrl+V บรรทัด 1 ขึ้น `BROKER =` เป็น IP ที่แผงแสดง
+25) IDE: กด **Program to Device**
+26) IDE: ขึ้น **Upload Successful** กด **OK**
 
-<img src="../../slides/img/steps/s09/s09-r-j4.webp" alt="คัดลอก 5 บรรทัดจาก Scene ที่แชร์ วางใน IDE แล้ว Program to Device เลข 20 เลข 21 เลข 22 เลข 23 เลข 24 เลข 25" width="720">
+<img src="../../slides/img/steps/s09/s09-r-j4.webp" alt="คัดลอก 5 บรรทัดจาก Scene ที่แชร์ วางใน IDE แล้ว Program to Device เลข 21 เลข 22 เลข 23 เลข 24 เลข 25 เลข 26" width="720">
 
-ภาพจาก BENTO Scene และ BENTO IDE ค่าในภาพข้อ 23 เป็นของเครื่องเดียวกัน ของคุณเป็น IP ที่แผงแสดง
+ภาพจาก BENTO Scene และ BENTO IDE ค่าในภาพข้อ 24 เป็นของเครื่องเดียวกัน ของคุณเป็น IP ที่แผงแสดง
 
 **ไม่ต้องแก้บรรทัด `mqtt.connect(...)`** สายอื่นยังไม่มีตัวอย่างสำหรับ reTerminal ใช้ Eva Kit ตามเพิ่มเติม 1 TERMINAL อาจไม่ขึ้นบรรทัดแรก ๆ ให้ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run อีกครั้ง
 

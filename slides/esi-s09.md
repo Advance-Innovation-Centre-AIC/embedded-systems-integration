@@ -1199,13 +1199,14 @@ C `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BR
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s09/s09-r-j5.webp" alt="สลับบอร์ดเป็น reTerminal และเปิดตัวอย่าง 3level-reterminal เลข 13 เลข 14 เลข 15 เลข 16 เลข 17 เลข 18 เลข 19" style="max-height:455px"></div>
+<div class="shot"><img src="img/steps/s09/s09-r-j5.webp" alt="สลับบอร์ดเป็น reTerminal และเปิดตัวอย่าง 3level-reterminal เลข 13 เลข 14 เลข 15 เลข 16 เลข 17 เลข 18 เลข 19 เลข 20" style="max-height:455px"></div>
 <div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 12;font-size:.68em">
 <li><span>IDE: แถบบนสุด กด <b>Welcome</b></span></li>
-<li><span>IDE: กด <b>›</b> เลื่อนการ์ด แล้วคลิก <b>BENTO RPi (reTerminal)</b></span></li>
+<li><span>IDE: กด <b>›</b> จนเห็นการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
+<li><span>IDE: คลิกการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
 <li><span>IDE: กด <b>X</b> ปิดหน้าต่าง Welcome</span></li>
 <li><span>IDE: กด <b>Examples</b></span></li>
 <li><span>IDE: พิมพ์ <code>hmi-industry-3level-reterminal</code> (หรือ farm, building)</span></li>
@@ -1222,11 +1223,11 @@ C `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BR
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s09/s09-r-j4.webp" alt="คัดลอก 5 บรรทัดจาก Scene ที่แชร์ วางใน IDE แล้ว Program to Device เลข 20 เลข 21 เลข 22 เลข 23 เลข 24 เลข 25" style="max-height:480px"></div>
-<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE ค่าในภาพข้อ 23 เป็นของเครื่องเดียวกัน ของคุณเป็น IP ที่แผงแสดง</div>
+<div class="shot"><img src="img/steps/s09/s09-r-j4.webp" alt="คัดลอก 5 บรรทัดจาก Scene ที่แชร์ วางใน IDE แล้ว Program to Device เลข 21 เลข 22 เลข 23 เลข 24 เลข 25 เลข 26" style="max-height:480px"></div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE ค่าในภาพข้อ 24 เป็นของเครื่องเดียวกัน ของคุณเป็น IP ที่แผงแสดง</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 19;font-size:.68em">
+<ol class="steps" style="counter-reset:st 20;font-size:.68em">
 <li><span>Scene (แชร์อยู่): กด <b>▸ วิธีต่อบอร์ดใหม่</b></span></li>
 <li><span>Scene: กดไอคอนคัดลอกมุมขวาบนของกล่อง 5 บรรทัด</span></li>
 <li><span>IDE: ลากเลือกบรรทัด 1–6</span></li>
