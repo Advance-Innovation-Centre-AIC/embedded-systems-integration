@@ -5,6 +5,7 @@ paginate: true
 transition: fade
 header: "[หน้าหลักคอร์ส](../index.html#s10)"
 title: "คาบที่ 10 ภารกิจ Scene และ Smart HMI: Embedded Systems Integration"
+
 ---
 
 <!-- fit-css -->
@@ -1855,18 +1856,40 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 ---
 
+## ต่อบอร์ดจริงเข้า Scene ก่อนเริ่ม: โหลด 2 อย่าง
+
+<div class="tip" style="font-size:.7em"><b>ลองแล้วจริงบน Eva Kit และ reTerminal</b> (ขั้นภาพเป็นของ Eva Kit) ภารกิจยังตัดสินบน Emulator ปุ่ม <b>จับคู่ BENTO IDE</b> ช่วยเฉพาะ Emulator ไม่ใช่บอร์ดจริง โน้ตบุ๊กกับบอร์ดอยู่ Wi-Fi เดียวกัน</div>
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rbp-1.webp" alt="เลข 1 ชื่อไฟล์ esi-board-live.bentoscene บนหน้า GitHub" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><b>ไฟล์ Scene</b></a></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rbp-2.webp" alt="เลข 2 ใต้ปุ่ม Download raw file" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>Chrome</b> หน้า GitHub กดปุ่ม <b>Download raw file</b> (ลูกศรลง ขวาสุด)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rbp-3.webp" alt="เลข 3 หน้าต่างตัวอย่าง Eva Kit ส่งค่าจริงขึ้น BENTO Scene" style="max-height:230px"></div>
+<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=esi-eva-board-to-scene" target="_blank"><b>โปรแกรม Eva</b></a> (รอโหลดราว 15 วินาที)</span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ไฟล์ <code>esi-board-live.bentoscene</code> อยู่ใน Downloads และแท็บ BENTO IDE เปิดหน้าต่างตัวอย่างค้างไว้ (ถ้ามีหน้าข้อตกลง กดยอมรับก่อน)</div></div>
+<div class="credit">ภาพจาก BENTO IDE และ GitHub ถ่ายจริง กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
 ## ต่อบอร์ดจริงเข้า Scene ก: เปิดระบบ แล้วแชร์ในเครือข่าย
 
-<div class="tip"><b>ลองแล้วจริงบน Eva Kit และ reTerminal</b> (ขั้นภาพเป็นของ Eva Kit) ภารกิจยังตัดสินบน Emulator ปุ่ม <b>จับคู่ BENTO IDE</b> ช่วยเฉพาะ Emulator ไม่ใช่บอร์ดจริง โน้ตบุ๊กกับบอร์ดอยู่ Wi-Fi เดียวกัน โหลดไฟล์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><code>esi-board-live.bentoscene</code></a> ก่อน</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-01.webp" alt="เลข 1 ปุ่ม ไฟล์ บนแถบบน" style="max-height:220px"></div>
-<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>ไฟล์</b></span></li></ol>
+<div class="shot"><img src="img/steps9/s02/rb-open.webp" alt="เลข 1 เมนู เปิด… ใต้ปุ่ม ไฟล์" style="max-height:220px"></div>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO Scene</b> กด <b>⌘O</b> (Windows: <b>Ctrl+O</b>) หรือเมนู <b>ไฟล์</b> › <b>เปิด…</b></span></li></ol>
 </div>
 <div>
 <div class="shot"><img src="img/steps/s10/rb-02.webp" alt="เลข 2 ปุ่ม Open" style="max-height:220px"></div>
-<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO Scene</b> หน้าต่างเลือกไฟล์ เลือก <code>esi-board-live.bentoscene</code> กด <b>Open</b></span></li></ol>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO Scene</b> หน้าต่างเลือกไฟล์ โฟลเดอร์ <b>Downloads</b> เลือก <code>esi-board-live.bentoscene</code> กด <b>Open</b></span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ระบบชื่อ บอร์ดจริงในซีน มีชิ้น Eva Kit และ reTerminal</div></div>
@@ -1995,24 +2018,27 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> รหัสใช้ครั้งเดียว กับเวลานับถอยหลัง 10 นาที ห้ามถ่ายหรือส่งต่อรหัส</div></div>
+<div class="ifnot" style="font-size:.72em"><b>ถ้าไม่เห็นแบบนี้:</b> หน้าต่างรหัสปิดเมื่อคลิกนอกหน้าต่าง ห้ามคลิกนอกหน้าต่างจนพิมพ์รหัสในข้อ 28 เสร็จ ถ้าปิดไปแล้ว ทำข้อ 12–17 ใหม่ (กด จับคู่บอร์ด › สร้างรหัส)</div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
 ## ต่อบอร์ดจริงเข้า Scene ค: เปิดโปรแกรมใน BENTO IDE
 
+<div class="tip" style="font-size:.72em">ค้นใน <b>Examples</b> แล้วขึ้น 0 examples แปลว่าเลือกบอร์ดอื่นอยู่ ใช้ลิงก์ในก่อนเริ่มจะเปิดได้เลย</div>
+
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-18.webp" alt="เลข 18 การ์ด PSoC Edge Eval Kit" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 17"><li><span>ใน <b>BENTO IDE</b> หน้า Welcome กดการ์ด <b>PSoC Edge Eval Kit</b></span></li></ol>
+<div class="shot"><img src="img/steps9/s02/rbi-18.webp" alt="เลข 18 ปุ่ม Open in Python" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 17"><li><span>ใน <b>BENTO IDE</b> แท็บจากก่อนเริ่ม ข้อ 3 มุมล่างของกล่องตัวอย่าง กด <b>Open in Python</b></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-19.webp" alt="เลข 19 ปุ่มปิด Welcome" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 18"><li><span>ใน <b>BENTO IDE</b> หน้า Welcome มุมขวาบน กด <b>×</b></span></li></ol>
+<div class="shot"><img src="img/steps9/s02/rbi-19.webp" alt="เลข 19 ปุ่ม Welcome บนแถบบน" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 18"><li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span></li></ol>
 </div>
 </div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> หน้าทำงานของ Eva Kit</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> โค้ดเปิดแล้ว แล้วหน้าเลือกบอร์ดขึ้นมา</div></div>
+<div class="credit">ภาพจาก BENTO IDE และ GitHub ถ่ายจริง กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
@@ -2020,16 +2046,16 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-20.webp" alt="เลข 20 ปุ่ม Examples" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 19"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Examples</b></span></li></ol>
+<div class="shot"><img src="img/steps9/s02/rbi-20.webp" alt="เลข 20 การ์ด PSoC Edge Eval Kit" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 19"><li><span>ใน <b>BENTO IDE</b> หน้าเลือกบอร์ด กดการ์ด <b>PSoC Edge Eval Kit</b></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-21.webp" alt="เลข 21 ช่องค้นตัวอย่าง" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO IDE</b> ช่องค้นซ้ายบน พิมพ์ <code>esi-eva-board-to-scene</code></span></li></ol>
+<div class="shot"><img src="img/steps9/s02/rbi-21.webp" alt="เลข 21 ปุ่มปิดหน้าเลือกบอร์ด" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO IDE</b> หน้าเดียวกัน มุมขวาบน กด <b>×</b></span></li></ol>
 </div>
 </div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> การ์ดตัวอย่างเหลือใบเดียว</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> การ์ด Eval Kit มีกรอบม่วง แล้วหน้าเลือกบอร์ดปิด</div></div>
+<div class="credit">ภาพจาก BENTO IDE และ GitHub ถ่ายจริง กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
@@ -2037,16 +2063,16 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-22.webp" alt="เลข 22 การ์ดตัวอย่าง" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 21"><li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>Eva Kit ส่งค่าจริงขึ้น BENTO Scene</b></span></li></ol>
+<div class="shot"><img src="img/steps9/s02/rbi-22.webp" alt="เลข 22 ชื่อบอร์ดมุมล่างซ้าย PSoC Edge Eval Kit" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 21"><li><span>ใน <b>BENTO IDE</b> ดูมุมล่างซ้าย ต้องเป็น <b>PSoC Edge Eval Kit</b></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-23.webp" alt="เลข 23 ปุ่ม Open in Python" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 22"><li><span>ใน <b>BENTO IDE</b> มุมล่างของกล่องตัวอย่าง กด <b>Open in Python</b></span></li></ol>
+<div class="shot"><img src="img/steps9/s02/rbi-23.webp" alt="เลข 23 บรรทัดแรกของโค้ด SCENE_IP" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 22"><li><span>ใน <b>BENTO IDE</b> ดูช่องโค้ด บรรทัด 1 ต้องเป็น <code>SCENE_IP = ""</code></span></li></ol>
 </div>
 </div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> โค้ดเปิดในแท็บ Python บรรทัดแรกเป็น SCENE_IP</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> บอร์ดเป็น Eva Kit และโค้ดตัวอย่างยังอยู่ครบ</div></div>
+<div class="credit">ภาพจาก BENTO IDE และ GitHub ถ่ายจริง กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
@@ -2079,7 +2105,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 26"><li><span>ใน <b>BENTO IDE</b> ช่องใต้ TERMINAL พิมพ์ <code>import mqtt</code> แล้ว Enter</span></li></ol>
 </div>
 </div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> แถบบนขึ้น Connected และ TERMINAL รับคำสั่ง</div></div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> TERMINAL ขึ้น <code>Connected to PSoC Edge E84</code> (ยังไม่ขึ้น อย่าเพิ่งทำข้อ 28)</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -2092,7 +2118,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 27"><li><span>ใน <b>BENTO IDE</b> ช่องเดิม พิมพ์ <code>mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")</code> กด Enter</span></li></ol>
 </div>
 <div>
-<div class="tip">รหัสดูจากกล่องรหัสของข้อ 17 ส่วน IP ดูที่แผง <b>ต่อบอร์ด</b> ช่อง <b>IP เครื่องนี้</b></div>
+<div class="tip">Scene ไม่มีปุ่มคัดลอกรหัส อ่านรหัสจากหน้าต่างของ Scene แล้วพิมพ์เอง ไม่ต้องสแกน QR<br>รหัสดูจากกล่องรหัสของข้อ 17 ส่วน IP ดูที่แผง <b>ต่อบอร์ด</b> ช่อง <b>IP เครื่องนี้</b></div>
 
 <div class="shot"><img src="img/steps/s10/rb-pair-result.webp" alt="TERMINAL ขึ้น PAIR paired as bento-eva-board ปิด IP และรหัส" style="max-height:150px"></div>
 
@@ -2100,6 +2126,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม</div></div>
+<div class="ifnot" style="font-size:.64em"><b>ถ้าเห็นแบบนี้:</b> ถ้า TERMINAL ขึ้น <code>[REPL→Emulator] ไม่ได้เชื่อมต่อบอร์ด</code> หรือ <code>no attribute 'pair'</code> = ยังไม่ได้ต่อบอร์ด ทำข้อ 24–26 (Connect → KitProg3) จนเห็น <code>Connected to PSoC Edge E84</code> แล้วทำข้อ 27–28 ใหม่ เกิน 10 นาทีแล้ว ให้สร้างรหัสใหม่ใน Scene ก่อน</div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---

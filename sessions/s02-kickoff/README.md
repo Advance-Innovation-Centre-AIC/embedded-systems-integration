@@ -422,9 +422,9 @@
 
 #### ก: เปิดระบบ แล้วแชร์ในเครือข่าย
 
-**1.** ใน **BENTO Scene** แถบบน กด **ไฟล์**
+**1.** ใน **BENTO Scene** กด **⌘O** (Windows: **Ctrl+O**) หรือเมนู **ไฟล์** › **เปิด…**
 
-<img src="../../slides/img/steps/s10/rb-01.webp" alt="เลข 1 ปุ่ม ไฟล์ บนแถบบน" width="560">
+<img src="../../slides/img/steps9/s02/rb-open.webp" alt="เลข 1 เมนู เปิด… ใต้ปุ่ม ไฟล์" width="560">
 
 **2.** ใน **BENTO Scene** หน้าต่างเลือกไฟล์ โฟลเดอร์ **Downloads** เลือก `esi-board-live.bentoscene` กด **Open**
 
@@ -554,6 +554,8 @@
 
 <img src="../../slides/img/steps/s10/rb-26.webp" alt="เลข 26 ปุ่ม Connect ในหน้าต่าง" width="560">
 
+**ควรเห็น:** TERMINAL ขึ้น `Connected to PSoC Edge E84` (ยังไม่ขึ้น อย่าเพิ่งทำข้อ 28)
+
 **27.** ใน **BENTO IDE** ช่องใต้ TERMINAL พิมพ์ `import mqtt` แล้ว Enter
 
 <img src="../../slides/img/steps/s10/rb-27.webp" alt="เลข 27 ช่องพิมพ์คำสั่ง import mqtt" width="560">
@@ -569,6 +571,8 @@ Scene ไม่มีปุ่มคัดลอกรหัส อ่านร�
 รหัสดูจากกล่องรหัสของข้อ 17 ส่วน IP ดูที่แผง **ต่อบอร์ด** ช่อง **IP เครื่องนี้**
 
 - **ควรเห็น:** Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม
+
+**ถ้าเห็นแบบนี้:** ถ้า TERMINAL ขึ้น `[REPL→Emulator] ไม่ได้เชื่อมต่อบอร์ด` หรือ `no attribute 'pair'` = ยังไม่ได้ต่อบอร์ด ทำข้อ 24–26 (Connect → KitProg3) จนเห็น `Connected to PSoC Edge E84` แล้วทำข้อ 27–28 ใหม่ เกิน 10 นาทีแล้ว ให้สร้างรหัสใหม่ใน Scene ก่อน
 
 **29.** ใน **BENTO Scene** กล่อง บอร์ดขอเข้าร่วม ตรวจชื่อ แล้วกด **รับเข้า**
 
