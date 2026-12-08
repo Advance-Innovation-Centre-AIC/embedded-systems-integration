@@ -494,7 +494,7 @@ Embedded Systems Integration คาบ 14 / 15
 <div class="sg">
 <ol class="steps" style="counter-reset:st 8">
 <li>ใน <b>BENTO Scene</b> มุมขวาของหน้าต่าง กด <b>✕</b><img src="img/steps/s14/s14-st-prep-09.webp" alt="ปุ่มกากบาทปิดหน้าต่างตั้งค่า เลข 9"><span class="ok">กลับมาหน้าระบบ</span></li>
-<li>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กดไอคอนคัดลอกข้างกล่อง 5 บรรทัด<img src="img/steps/s14/s14-st-prep-10.webp" alt="กล่อง 5 บรรทัดในแผง ต่อบอร์ด ปุ่มคัดลอกมุมขวา เลข 10"><span class="ok">ได้ 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code> ในคลิปบอร์ด</span></li>
+<li>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กดไอคอนคัดลอกข้างกล่อง 5 บรรทัด<img src="img/steps/s14/s14-st-prep-10.webp" alt="กล่อง 5 บรรทัดในแผง ต่อบอร์ด ปุ่มคัดลอกมุมขวา เลข 10"><span class="ok">ได้ 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code> ในคลิปบอร์ด · ภาพถ่ายจากระบบอื่น ของคุณจะเป็น PREFIX ของระบบที่เปิดอยู่ และหลังเปิด Modbus แล้ว <code>PLC_PORT</code> ต้องไม่เป็น 0</span></li>
 </ol>
 </div>
 
@@ -826,7 +826,7 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 <div class="sg">
 <ol class="steps" style="counter-reset:st 10">
 <li>ที่จอ <b>Eva Kit</b> ดู <b>ครั้งถัดไปรออีก (ms)</b> อีกรอบ<img src="img/steps/s14/s14-st-a2-11.webp" alt="ช่อง ครั้งถัดไปรออีก ก่อนแก้ (ภาพจาก Emulator) เลข 11"><span class="ok">หยุดที่ 8000 (ภาพคือก่อนแก้)</span></li>
-<li>ใน <b>BENTO IDE</b> แท็บ <b>Python</b> วางโค้ดไฟล์ Eva ของ MVP เรา<img src="img/steps/s14/s14-st-a2-12.webp" alt="ไฟล์ Eva ของ MVP ในแท็บ Python เลข 12"><span class="ok">เห็นโค้ดของ <code>s11_eva_field_node.py</code></span></li>
+<li>ใน <b>BENTO IDE</b> แท็บ <b>Python</b> คลิกในตัวแก้ เลือกทั้งหมดด้วย ⌘A (Windows: Ctrl+A) แล้ววางโค้ดไฟล์ Eva ของ MVP เราทับ<img src="img/steps/s14/s14-st-a2-12.webp" alt="ไฟล์ Eva ของ MVP ในแท็บ Python เลข 12"><span class="ok">เห็นโค้ดของ <code>s11_eva_field_node.py</code></span></li>
 </ol>
 </div>
 
@@ -1314,6 +1314,8 @@ net_icon.color(0xE5484D)
 </ol>
 </div>
 
+<div class="warn" style="font-size:.62em"><b>ทาง B</b> ใช้ CE ตั้งค่าคาบ 5 แล้ว: ทำขั้น 18–21 แทนขั้น 6–17</div>
+
 ---
 
 ## กิจกรรม 4 ปิดช่องทางให้ปลอดภัย 4 ชั้น (ต่อ ขั้น 7–8)
@@ -1334,7 +1336,7 @@ net_icon.color(0xE5484D)
 <div class="sg">
 <ol class="steps" style="counter-reset:st 8">
 <li>ใน <b>BENTO IDE</b> กด <b>⌘V</b> (Windows: Ctrl+V)<img src="img/steps/s14/s14-st-a4-09.webp" alt="ไฟล์ s05 หลังวาง เลข 9"><span class="ok">บรรทัด 1 ขึ้นต้น <code># s05_scene_tls_publish.py</code></span></li>
-<li>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กด <b>วิธีต่อบอร์ดใหม่</b><img src="img/steps/s14/s14-st-a4-10.webp" alt="หัวข้อ วิธีต่อบอร์ดใหม่ ในแผง ต่อบอร์ด (IP ปิดไว้) เลข 10"><span class="ok">แผงกางออก เห็น <b>IP เครื่องนี้</b></span></li>
+<li>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กด <b>วิธีต่อบอร์ดใหม่</b><img src="img/steps/s14/s14-st-a4-10.webp" alt="หัวข้อ วิธีต่อบอร์ดใหม่ ในแผง ต่อบอร์ด (IP ปิดไว้) เลข 10"><span class="ok">แผงกางออก เห็น IP เครื่องนี้ · ภาพถ่ายก่อนเปิดให้บอร์ดต่อ ถ้าจอคุณยังมีป้าย <b>MQTT เปิดเฉพาะเครื่องนี้</b> บอร์ดจะต่อไม่ได้ ให้กด <b>ตั้งค่าความปลอดภัย</b> ในป้าย เปิดให้บอร์ดในเครือข่ายต่อ แล้วจับคู่ใหม่ (คาบ 11 กิจกรรม 2)</span></li>
 </ol>
 </div>
 
@@ -1548,7 +1550,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 6">
-<li>ใน <b>BENTO IDE</b> แก้ 1 ข้อตามที่รายงานบอก<img src="img/steps/s14/s14-st-c13-07.webp" alt="ช่องโค้ดที่จะแก้ เลข 7"><span class="ok">ข้อ 8 ต้องมีบรรทัด <code># SECURITY:</code></span></li>
+<li>ใน <b>BENTO IDE</b> แก้ 1 ข้อตามที่รายงานบอก<img src="img/steps/s14/s14-st-c13-07.webp" alt="ช่องโค้ดที่จะแก้ เลข 7"><span class="ok">ข้อ 8 ต้องมีบล็อก <code># SECURITY:</code> ถ้ารายงานยังบอกว่าขาดหัวข้อ ใส่ให้ครบตามบรรทัดใต้ข้อ 8</span></li>
 <li>ใน <b>BENTO IDE</b> กด <b>Download .py</b> อีกครั้ง<img src="img/steps/s14/s14-st-c13-08.webp" alt="ปุ่ม Download .py อีกครั้ง เลข 8"><span class="ok">ได้ไฟล์ใหม่</span></li>
 </ol>
 </div>
@@ -1591,7 +1593,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 0">
-<li>ใน <b>BENTO Scene</b> แผง <b>บอร์ดจริงแทนอุปกรณ์</b> กด <b>ใช้ค่าจากบอร์ด</b> ที่แถวของเรา<img src="img/steps/s14/s14-st-mix-01.webp" alt="ปุ่ม ใช้ค่าจากบอร์ด เลข 1"><span class="ok">ตัวนับ <b>รับจากบอร์ดแล้ว 1</b></span></li>
+<li>ใน <b>BENTO Scene</b> แผง <b>บอร์ดจริงแทนอุปกรณ์</b> กด <b>ใช้ค่าจากบอร์ด</b> ที่แถวของเรา<img src="img/steps/s14/s14-st-mix-01.webp" alt="ปุ่ม ใช้ค่าจากบอร์ด เลข 1"><span class="ok"><b>บอร์ดส่งค่าแล้ว 1 ค่า</b> ใต้ชื่อค่าที่สลับ (ภาพเป็นปุ่มที่หัวกลุ่มเกตเวย์และค่า ความชื้นดิน ของฟาร์ม)</span></li>
 <li>ที่บอร์ด <b>Eva Kit</b> ดึงสาย USB ออก<img src="img/steps/s14/s14-st-mix-02.webp" alt="สาย USB ที่ช่อง KITPROG3 ของบอร์ด Eva Kit เลข 2"><span class="ok">บอร์ดหยุดส่ง</span></li>
 </ol>
 </div>
@@ -1666,7 +1668,7 @@ net_icon.color(0xE5484D)
 <div class="sg">
 <ol class="steps" style="counter-reset:st 2">
 <li>ใน <b>BENTO Scene</b> แถบบน กด <b>เปลี่ยนระบบ</b><img src="img/steps/s14/s14-st-mis-03.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 3"><span class="ok">รายการระบบ</span></li>
-<li>ใน <b>BENTO Scene</b> รายการระบบ คลิกระบบของตัวอย่าง<img src="img/steps/s14/s14-st-mis-04.webp" alt="รายการระบบ (ในภาพเลือกถังน้ำเล็ก) เลข 4"><span class="ok">ฉากของระบบนั้น</span></li>
+<li>ใน <b>BENTO Scene</b> รายการระบบ คลิกระบบของสายเรา (ฟาร์มผัก อาคาร หรือสายบรรจุขวด ตามตัวอย่างในขั้น 1)<img src="img/steps/s14/s14-st-mis-04.webp" alt="รายการระบบ (ในภาพเลือกถังน้ำเล็ก) เลข 4"><span class="ok">ฉากของระบบนั้น</span></li>
 </ol>
 </div>
 
@@ -1676,7 +1678,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 4">
-<li>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กดไอคอนคัดลอกข้างกล่อง 5 บรรทัด<img src="img/steps/s14/s14-st-mis-05.webp" alt="กล่อง 5 บรรทัดในแผง ต่อบอร์ด ปุ่มคัดลอกมุมขวา เลข 5"><span class="ok">ได้ 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code> ในคลิปบอร์ด</span></li>
+<li>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กดไอคอนคัดลอกข้างกล่อง 5 บรรทัด<img src="img/steps/s14/s14-st-mis-05.webp" alt="กล่อง 5 บรรทัดในแผง ต่อบอร์ด ปุ่มคัดลอกมุมขวา เลข 5"><span class="ok">ได้ 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code> ในคลิปบอร์ด · ภาพถ่ายจากระบบอื่น พอร์ต PLC และ PREFIX ของคุณจะตามระบบที่เปิดอยู่</span></li>
 <li>ใน <b>BENTO IDE</b> ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)<img src="img/steps/s14/s14-st-mis-06.webp" alt="หกบรรทัดแรกถูกเลือกเป็นแถบสี เลข 6"><span class="ok">6 บรรทัดเป็นแถบสี</span></li>
 </ol>
 </div>
@@ -1729,7 +1731,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 12">
-<li>ในจอ <b>Emulator</b> ดูตอนของพัง<img src="img/steps/s14/s14-st-mis-13.webp" alt="ตัวอย่างจอที่บอกว่าข้อมูลขาด (ภาพจาก Emulator) เลข 13"><span class="ok">บอกว่าข้อมูลขาดหรือไม่ทราบ ไม่ใช่ 0</span></li>
+<li>ในจอ <b>Emulator</b> ดูตอนของพัง<img src="img/steps/s14/s14-st-mis-13.webp" alt="ตัวอย่างจอที่บอกว่าข้อมูลขาด (ภาพจาก Emulator) เลข 13"><span class="ok">เห็นข้อความ ข้อมูลขาด หรือ ไม่ทราบ ค่าของอุปกรณ์ที่พังต้องไม่กลายเป็น 0 (เลข 0 ใหญ่ในภาพคือจำนวนเรียกที่ยังเปิด ไม่ใช่ค่าของอุปกรณ์)</span></li>
 <li>ใน <b>BENTO Scene</b> การ์ดภารกิจ อ่านผล<img src="img/steps/s14/s14-st-mis-14.webp" alt="การ์ดผลภารกิจ เลข 14"><span class="ok"><b>ผ่าน</b> <b>ไม่ผ่าน</b> หรือ <b>ยังตัดสินไม่ได้</b></span></li>
 </ol>
 </div>
@@ -1827,7 +1829,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 6">
-<li>ที่จอ <b>Eva Kit</b> เมนูของบอร์ด เปิดหน้า <b>Secure Core Security</b><img src="img/steps/s14/s14-st-sec-07.webp" alt="ลายนิ้วมือ CA ที่ต้องตรงกับจอบอร์ด (จอบอร์ดไม่อยู่ในภาพ) เลข 7"><span class="ok">ลายนิ้วมือ CA และกุญแจของบอร์ด</span></li>
+<li>ที่จอ <b>Eva Kit</b> เมนูของบอร์ด เปิดหน้า <b>Secure Core Security</b><img src="img/steps/s14/s14-st-sec-07.webp" alt="เลข 7 จอของบอร์ด Eva Kit"><span class="ok">ลายนิ้วมือ CA และกุญแจของบอร์ด</span></li>
 <li>ใน <b>BENTO Scene</b> การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม<img src="img/steps/s14/s14-st-sec-08.webp" alt="ปุ่ม ไม่รับ ใต้ลายนิ้วมือกุญแจในการ์ดคำขอ เลข 8"><span class="ok">ต่างกลุ่มไหน กด <b>ไม่รับ</b></span></li>
 </ol>
 </div>
