@@ -431,9 +431,9 @@ Embedded Systems Integration คาบ 8 จาก 15
 <li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard" target="_blank"><code>aiot-lvgl-sec3-eva-ex08-real-dashboard</code></a> กด <b>Open in Python</b></span></li>
 <li><span>ต่อ Eva Kit ทาง USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator)</span></li>
 <li><span>เปิดแท็บ <b>ADC</b> หมุนลูกบิด ดูแถบกับตัวเลขโวลต์</span></li>
-<li><span>เปิดแท็บ <b>Accel</b> เอียงบอร์ด ดูกราฟสามเส้นขยับ แล้วเปิดแท็บ <b>Gyro</b> ดูวงโค้งสามแกน</span></li>
+<li><span>อ่านโค้ดท้ายไฟล์ ในลูปเดียวมีการอ่านลูกบิดและ <code>sensors.bmi270</code> ทุกรอบ นับว่ามี widget กี่ชิ้นที่ถูกอัปเดตต่อรอบ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ทั้งสามแท็บเปลี่ยนตามบอร์ดจริงโดยไม่กระตุก</div>
+<div class="see"><b>ควรเห็น</b> ในแท็บ ADC แถบและตัวเลขโวลต์ขยับตามลูกบิดโดยไม่กระตุก</div>
 <div class="think"><b>เทคนิค LVGL</b> <code>ui.Tabview</code> แบ่งจอเป็นแท็บ ทุกรอบลูปอ่านเซนเซอร์แล้วอัปเดตค่า ก่อน <code>time.sleep_ms(LOOP_MS)</code> จังหวะลูปคือเพดานการรีเฟรช ยิ่งอัปเดตชิ้นเยอะต่อรอบ จอยิ่งต้องมีงบ</div>
 </div>
 
