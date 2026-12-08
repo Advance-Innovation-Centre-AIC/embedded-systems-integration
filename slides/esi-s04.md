@@ -1780,7 +1780,7 @@ B `lbl_count.text("ใช่ %d - ไม่แน่ใจ %d - ไม่ใช�
 <div>
 <div class="shot"><img src="img/course/myscene-s04-code.webp" alt="on_ai_pump_advisory ใน OUTLINE และเงื่อนไขผล AI" style="max-height:175px"></div>
 <div class="shot"><img src="img/course/myscene-s04-mission.webp" alt="ภารกิจ AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง" style="max-height:175px"></div>
-<div class="credit">ภาพบน: BENTO IDE เปิดโค้ด <code>hmi-farm-scene-mid</code> (ตัวอย่างของ Dev Kit เปิดอ่านด้วยลิงก์ใน Emulator ได้) A ฟังก์ชันใน OUTLINE B ผล AI ที่ทำให้เตือน · ภาพล่าง: รายการภารกิจในหน้าต่าง BENTO Scene 0.6.9 ฟาร์มผัก A ภารกิจที่ฟังก์ชันนี้ตอบ ยังไม่ได้กดเริ่ม · ทั้งสองภาพไม่มีบอร์ดต่ออยู่ ค่าจากบอร์ดยังไม่ขึ้นใน Scene ต่อบอร์ดเข้า Scene ทำในคาบ 9</div>
+<div class="credit">ภาพบน: BENTO IDE เปิดโค้ด <code>hmi-farm-scene-mid</code> (ตัวอย่างของ Dev Kit เปิดอ่านด้วยลิงก์ใน Emulator ได้) A ฟังก์ชันใน OUTLINE B ผล AI ที่ทำให้เตือน · ภาพล่าง: รายการภารกิจในหน้าต่าง BENTO Scene 0.7.4 ฟาร์มผัก A ภารกิจที่ฟังก์ชันนี้ตอบ ยังไม่ได้กดเริ่ม · ทั้งสองภาพไม่มีบอร์ดต่ออยู่ ค่าจากบอร์ดยังไม่ขึ้นใน Scene ต่อบอร์ดเข้า Scene ทำในคาบ 9</div>
 </div>
 </div>
 
@@ -1794,7 +1794,7 @@ B `lbl_count.text("ใช่ %d - ไม่แน่ใจ %d - ไม่ใช�
 | Design Thinking | ถอดบทสัมภาษณ์ลง empathy map (`design-thinking/dt-1-empathize_th.md`) วงกลม 1 ช่วงที่คนหน้างานรู้ช้า ไม่จดชื่อคน |
 
 <div class="shot"><img src="img/dots/s04/myscene-mission.webp" alt="ภารกิจ AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง" style="max-height:100px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก (ซูมจากภาพหน้าก่อน) แถวภารกิจ "AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง" ในรายการ ยังไม่ได้กดเริ่ม ไม่มีบอร์ดต่ออยู่ ใช้เป็นตัวอย่างภารกิจตอนเขียนแถว "ผสมจริง + จำลอง"</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 ฟาร์มผัก (ซูมจากภาพหน้าก่อน) แถวภารกิจ "AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง" ในรายการ ยังไม่ได้กดเริ่ม ไม่มีบอร์ดต่ออยู่ ใช้เป็นตัวอย่างภารกิจตอนเขียนแถว "ผสมจริง + จำลอง"</div>
 
 ---
 

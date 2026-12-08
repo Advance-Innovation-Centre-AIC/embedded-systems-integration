@@ -639,7 +639,7 @@ A `K, N = 3, 5` ท้ายบรรทัดบนจอ B `lbl_word.text(WORD
 
   <img src="../../slides/img/dots/s04/myscene-mission.webp" alt="แถวภารกิจ AI เตือนปั๊มผิดปกติ" width="640">
 
-  *ภาพจาก BENTO IDE และ BENTO Scene 0.6.9 ฟาร์มผัก A ฟังก์ชันใน OUTLINE B เงื่อนไขของผล AI และในแท็บภารกิจ A ภารกิจที่ฟังก์ชันนี้ตอบ*
+  *ภาพจาก BENTO IDE และ BENTO Scene 0.7.4 ฟาร์มผัก A ฟังก์ชันใน OUTLINE B เงื่อนไขของผล AI และในแท็บภารกิจ A ภารกิจที่ฟังก์ชันนี้ตอบ*
 
 - **ผ่านเมื่อ:** คำอธิบาย 3 ประโยค เชื่อมผล AI กับภารกิจ และค่าความมั่นใจที่เลือก
 - **ทางแยก AI หรือ IoT:** เขียน 1 บรรทัดว่าภารกิจของฉันใช้ AI ในบอร์ด หรือส่งค่าออกเน็ต (คาบ 5 [`aiot-s10-03-connect-and-publish`](https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish)) คาบ 13 ผล AI ของวันนี้จะเป็น 1 ใน 4 ชิ้นของ MVP
