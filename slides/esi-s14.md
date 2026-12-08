@@ -474,13 +474,22 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 <ol class="steps">
 <li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline" target="_blank"><code>aiot-s12-05-hmi-survives-offline</code></a> กด <b>Open in Python</b> แล้ว ① <b>Run on Emulator</b></span></li>
 <li><span>② ลากสไลเดอร์ ดู <b>ค่าที่กำลังเฝ้าดู</b> ③ อ่าน <b>net: offline</b> กับ <b>ส่งไม่ออก</b> คาบส่งอยู่ที่บรรทัด 47 <code>SEND_EVERY_MS</code></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 ส่ง heartbeat และทำให้จอรอดเน็ตหลุด (ต่อ)
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 2">
 <li><span>ทำเอง: ในไฟล์ Eva ของ MVP ให้ heartbeat กับ alert ใช้ timer คนละตัว (แบบ <code>aiot-s12-04-heartbeat-and-alert</code> บรรทัด 22 <code>HEARTBEAT_MS</code>)</span></li>
 <li><span>ในแอปคาบ 12 ดู <code>STALE_S</code> ใน <code>CONFIG</code> ของ <code>app.js</code> (บรรทัด 42 ค่าเดิม 15) ต้องมากกว่าคาบส่งของ Eva ถ้าเปลี่ยนคาบส่ง แก้ค่านี้ตาม</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอไม่ค้าง ตัวนับไต่ขึ้นทุก 3 วินาที เส้นเขียวอยู่ที่พื้น</div>
 <div class="hasb"><b>ถ้ามีบอร์ด (โค้ชสาธิต)</b> ถอดไฟ Eva Kit แล้วปิดเราเตอร์ จอ reTerminal ยังแตะได้ ขึ้น "Eva: ข้อมูลขาด" แอปขึ้น "ขาดการติดต่อ" ผลบนจอโค้ชเฉลย</div>
 <div class="boss"><b>ผ่านเมื่อ</b> ชี้ได้ว่า heartbeat กับ alert ใช้ timer คนละตัว และบอกได้ว่าค่าที่ค้างขึ้นข้อความอะไร</div>
-</div>
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้าย net ขึ้น online แปลว่าใส่บัญชีจริงไว้ ให้กลับเป็นตัวยึดบรรทัด 31–32 หา <code>machine.WDT</code> บน Eva Kit ไม่เจอ: เฟิร์มแวร์ไม่มี watchdog ให้โปรแกรมใช้ ให้เก็บเวลารอบล่าสุดของลูปหลักเอง</div>
@@ -541,6 +550,10 @@ net_icon.color(0xE5484D)
 </div>
 </div>
 
+---
+
+## LVGL ขั้น 11 ต่อ: ภาพกับหน่วยความจำ (ต่อ)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีภาพเลย แปลว่าชื่อไอคอนสะกดผิด ชื่อที่มีจริงอยู่ที่หัวไฟล์ <code>ui-image</code> บรรทัด 11–13</div>
 
 ---
@@ -590,6 +603,10 @@ net_icon.color(0xE5484D)
 <div class="boss"><b>ผ่านเมื่อ</b> ตารางครบ 4 แถว ผลตรวจข้อ 7 (ไม่มีรหัสผ่านในโค้ด) และข้อ 8 (มีบรรทัด <code># SECURITY:</code>) ไม่ FAIL และบอกได้ว่าป้ายเข้ารหัสสองแบบมาจากไหน</div>
 </div>
 </div>
+
+---
+
+## กิจกรรม 4 ปิดช่องทางให้ปลอดภัย 4 ชั้น (ต่อ)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ขั้น 1 ไม่มีกลุ่มโหมด TLS ให้เลื่อนลงใต้กลุ่ม การเชื่อมต่อ ขั้น 2 ไม่มีป้าย TLS แปลว่าจับคู่ก่อนเปิดโหมด TLS ให้ถอนสิทธิ์แล้วจับคู่ใหม่ (คาบ 11 กิจกรรม 2) ขั้น 4 ข้อ 2 FAIL ดูกล่องท้ายหน้า ④</div>
 
