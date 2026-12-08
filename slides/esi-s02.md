@@ -213,9 +213,9 @@ Embedded Systems Integration คาบ 2 จาก 15
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "จอแย่ vs จอดี" ก่อน</div>
 </div>
 
-<div class="shot" style="text-align:center"><img src="img/dots/s02/hw-console.webp" alt="แผง HW ของ BENTO Emulator มีลูกบิด POTEN แผ่นสัมผัส CAPSENSE และแถบ SLIDER" style="max-height:150px"></div>
+<div class="shot" style="text-align:center"><img src="img/dots/s02/hw-console.webp" alt="แผง HW ของ BENTO Emulator ① ลูกบิด POTEN ② CAPSENSE และแถบ SLIDER ③ TILT" style="max-height:150px"></div>
 
-<div class="credit">แผง HW ของ Emulator (ภาพจากตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge) · ภาพจาก BENTO Emulator, BENTO Scene และจอ reTerminal จริง ใบงาน sessions/s02-kickoff/README.md</div>
+<div class="credit">แผง HW ของ Emulator ① POTEN ② CAPSENSE ③ TILT · ภาพจาก BENTO Emulator, BENTO Scene และจอ reTerminal จริง ใบงาน sessions/s02-kickoff/README.md</div>
 
 ---
 
@@ -388,8 +388,8 @@ Embedded Systems Integration คาบ 2 จาก 15
 </div>
 </div>
 <div class="c40">
-<div class="shot"><img src="img/dots/s02/chain-board.webp" alt="BENTO Emulator ① ลูกบิด POTEN ที่แผง HW ② เกจบนจอ Eva" style="max-height:230px"></div>
-<div class="credit">① ลูกบิด POTEN = กล่อง 1 ② เกจบนจอ Eva = กล่อง 3 · ภาพจาก BENTO Emulator ตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge</div>
+<div class="shot"><img src="img/dots/s02/chain-board.webp" alt="ภาพต่อกันจาก BENTO Emulator ① ลูกบิด POTEN ที่แผง HW ② เกจบนจอ Eva" style="max-height:230px"></div>
+<div class="credit">① ลูกบิด POTEN = กล่อง 1 ② เกจบนจอ Eva = กล่อง 3 · ภาพต่อกัน 2 ภาพจาก BENTO Emulator</div>
 </div>
 </div>
 
@@ -823,14 +823,14 @@ touch_count += 1                      # บรรทัด 94
 | เซนเซอร์บน Eva Kit | แทนอะไรในหน้างานของฉัน (ตัวอย่าง) |
 |---|---|
 | ① ลูกบิด POTEN (0–100) | ค่าจากหัววัด เช่น ออกซิเจนในบ่อปลา |
-| ② เอียงและสั่น (IMU BMI270) | เครื่องจักรสั่นผิดปกติ |
-| ③ ปุ่มสัมผัส CAPSENSE ซ้าย / ขวา | สวิตช์ ประตูเปิดปิด ปุ่มเรียก |
+| ② ปุ่มสัมผัส CAPSENSE ซ้าย / ขวา | สวิตช์ ประตูเปิดปิด ปุ่มเรียก |
+| ③ เอียงและสั่น (IMU BMI270) | เครื่องจักรสั่นผิดปกติ |
 | ④ แถบสัมผัส (slider) | ตัวปรับค่า เช่น ความเร็ว |
 
 </div>
 
-<div class="shot" style="text-align:center"><img src="img/dots/s02/hw-sensors.webp" alt="แผง HW ① POTEN ② TILT ③ CAPSENSE ④ SLIDER" style="max-height:300px"></div>
-<div class="credit">เลขในภาพตรงกับแถวในตาราง · บนบอร์ดคือชิ้นจริงชื่อเดียวกัน · ภาพจาก BENTO Emulator ตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge</div>
+<div class="shot" style="text-align:center"><img src="img/dots/s02/hw-sensors.webp" alt="แผง HW ① POTEN ② CAPSENSE ③ TILT ④ SLIDER" style="max-height:300px"></div>
+<div class="credit">เลขในภาพตรงกับแถวในตาราง · บนบอร์ดคือชิ้นจริงชื่อเดียวกัน · ภาพจาก BENTO Emulator (แผง HW)</div>
 
 ---
 
