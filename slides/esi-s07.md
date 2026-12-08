@@ -177,7 +177,9 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="think" style="margin-top:0"><b>ทำไม:</b> คนหน้างานกดเปิดปั๊มบนจอ ปั๊มเดินครู่หนึ่งแล้วหยุดเอง ทั้งที่จอยังบอกว่า "เปิด" จอไม่ได้พัง PLC ในตู้ควบคุมเป็นคนตัดสินใจ วันนี้เราทำจอที่อ่าน PLC ให้ถูก และบอกตรง ๆ เมื่อข้อมูลไม่สด</div>
 
-<div class="credit">ทำบน Eva Kit และ reTerminal ของเรา บอร์ดมีปัญหา: Run on Emulator Eva Kit ไม่มี Modbus จึงส่งค่าทาง MQTT ตัวอย่าง modbus-* เปิดอ่านและรันใน Emulator ได้ ไม่มีบน Eva Kit ภารกิจ Scene ที่เกี่ยวข้องกับกิจกรรม 4 คือ <code>plc_offline</code> (ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-farm-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ไม่ใช่ไฟล์ reterminal_panel.py) ใบงาน sessions/s07-modbus-link/README.md</div>
+<p>ทุกกิจกรรมลงบอร์ดด้วย <b>Program to Device</b> · บอร์ดมีปัญหา: <b>Run on Emulator</b></p>
+
+<div class="credit">ทำบน Eva Kit และ reTerminal ของเรา Eva Kit ไม่มี Modbus จึงส่งค่าทาง MQTT ตัวอย่าง modbus-* เปิดอ่านและรันใน Emulator ได้ ไม่มีบน Eva Kit ภารกิจ Scene ที่เกี่ยวข้องกับกิจกรรม 4 คือ <code>plc_offline</code> (ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-farm-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ไม่ใช่ไฟล์ reterminal_panel.py) ใบงาน sessions/s07-modbus-link/README.md</div>
 
 ---
 
@@ -313,6 +315,8 @@ Embedded Systems Integration คาบ 7 / 15
 
 ## ลองเล่น: ดูค่าดิบเทียบค่าที่แปลงแล้ว (1/2) เปิดและรัน
 
+<!-- emu-ok: a ตัวอย่างนี้อ่าน PLC จำลองของ Emulator (SCENE_IP 127.0.0.1) ไม่มีบนบอร์ด -->
+
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps/s07/s07-p9-gap.webp" alt="BENTO IDE เปิด modbus-register-browser บอร์ด BENTO RPi reTerminal บรรทัด 1 SCENE_IP 127.0.0.1 ปุ่ม Run on Emulator และหัวจอ PLC 127.0.0.1 ตอบ" style="max-height:330px"></div>
@@ -335,6 +339,8 @@ Embedded Systems Integration คาบ 7 / 15
 ---
 
 ## ลองเล่น: ดูค่าดิบเทียบค่าที่แปลงแล้ว (2/2) ค่าดิบกับหน่วย และที่อยู่เริ่มจาก 0
+
+<!-- emu-ok: a ภาพนี้มาจาก PLC จำลองของ Emulator เท่านั้น -->
 
 <div class="play">
 <div>
@@ -374,13 +380,13 @@ Embedded Systems Integration คาบ 7 / 15
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> แตะ + แล้วเลข "ระดับที่ตั้ง" เปลี่ยน เพราะปุ่ม หรือเพราะ PLC</div>
 <ol class="steps">
-<li><span>1.1 เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> กด <b>Open in Python</b><br>1.2 ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง <b>Search boards...</b> แล้วคลิก <b>BENTO RPi (reTerminal)</b><br>1.3 กด <b>▶ Run on Emulator</b></span></li>
+<li><span>1.1 เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> กด <b>Open in Python</b><br>1.2 ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง <b>Search boards...</b> แล้วคลิก <b>BENTO RPi (reTerminal)</b><br>1.3 กด <b>Program to Device</b> ลง reTerminal (ต่อ IDE ด้วย PIN แล้วเหมือนคาบ 6) · บอร์ดมีปัญหา: <b>▶ Run on Emulator</b></span></li>
 <li><span>แตะ <b>+</b> สองครั้ง ดู "ระดับที่ตั้ง" ขยับทีละ 5 %</span></li>
 <li><span>ในตัวแก้โค้ด กด Ctrl+F (Mac: ⌘F) หาบรรทัด <code>sp = min(100, max(0, read("level_sp") + step))</code></span></li>
 <li><span>ใน <code>refresh()</code> หาบรรทัดที่อ่าน <code>level_sp</code> กลับมาทุกรอบ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ปุ่มแค่ขอเขียน ตัวเลขบนจอมาจากการ <b>อ่านกลับ</b> จาก PLC ทุกรอบ ถ้า PLC ไม่รับ จอก็ไม่เปลี่ยน เงียบจึงไม่ใช่สำเร็จ</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แตะ + แล้วเลขไม่ขยับ โปรแกรมอาจหยุดไปแล้ว กด <b>▶ Run on Emulator</b> อีกครั้ง หาบรรทัดไม่เจอ กด Ctrl+F (Mac: ⌘F) พิมพ์ <code>level_sp</code></div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แตะ + แล้วเลขไม่ขยับ โปรแกรมอาจหยุดไปแล้ว กด <b>Program to Device</b> อีกครั้ง (บอร์ดมีปัญหา: <b>▶ Run on Emulator</b>) หาบรรทัดไม่เจอ กด Ctrl+F (Mac: ⌘F) พิมพ์ <code>level_sp</code></div>
 </div>
 </div>
 
@@ -556,7 +562,7 @@ Embedded Systems Integration คาบ 7 / 15
 <div>
 <div class="think" style="margin:0"><b>ทาย:</b> ถ้ากล่องเขียนแค่ "ยืนยันไหม" คนหน้าเครื่องจะหยุดคิดก่อนกดไหม</div>
 <ol class="steps" style="font-size:.74em;margin:.2em 0">
-<li>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a> (บอร์ด PSoC Edge Eval Kit) กด <b>▶ Run on Emulator</b> คลิก <b>เปิดพัดลม</b> อ่านกล่องขวา แล้วคลิก <b>ตกลง</b></li>
+<li>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a> (บอร์ด PSoC Edge Eval Kit) กด <b>Program to Device</b> แตะ <b>เปิดพัดลม</b> อ่านกล่อง แล้วแตะ <b>ตกลง</b> · บอร์ดมีปัญหา: <b>▶ Run on Emulator</b> แล้วคลิกแทนแตะ</li>
 <li>แก้ 1 จุด: บรรทัด 75 เปลี่ยนเป็น <code>mb.text("ยืนยันไหม")</code> รันใหม่ แล้วเทียบกับของเดิม</li>
 </ol>
 <div class="no" style="margin:.2em 0">กล่องยืนยันใช้ <code>ui.ButtonMatrix</code> กับ <code>ui.MsgBox</code> ซึ่งมีในโมดูล <code>ui</code> บน Eva Kit โมดูล <code>ui</code> แค่ฝากคำสั่งเข้าคิว งานวาดจอเป็นงานเดียวที่แตะ LVGL (คาบ 4) แผงมอเตอร์ <code>modbus-motor-faceplate</code> อ่านกลับจาก PLC ทุก 0.5 วินาทีแล้ว (ขั้น 2) แต่แตะ เดิน แล้วเขียนทันที ยังไม่มีขั้น 1</div>
@@ -625,7 +631,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="lead">ตั้ง DESK เลขเดียวกันทั้งสองไฟล์ แล้วค่าจากโต๊ะเราจะขึ้นจอหน้างานของเรา Eva และ reTerminal ลงบอร์ดจริงของเรา บอร์ดมีปัญหา: ทั้งสองฝั่งรันใน Emulator ได้</div>
 
-<div class="flow"><b>แท็บ 1<br>Eva ตั้ง DESK</b><i>→</i><b>Run on Emulator<br>ใส่บัญชี</b><i>→</i><b>แท็บ 2<br>reTerminal DESK เดียวกัน</b><i>→</i><b>Run on Emulator<br>ใส่บัญชี</b><i>→</i><b>หมุนลูกบิด<br>ดู LIVE</b></div>
+<div class="flow"><b>แท็บ 1<br>Eva ตั้ง DESK</b><i>→</i><b>Program to Device<br>ใส่บัญชีบนจอ Eva</b><i>→</i><b>แท็บ 2<br>reTerminal DESK เดียวกัน</b><i>→</i><b>Program to Device<br>ใส่บัญชีในไฟล์</b><i>→</i><b>หมุนลูกบิด<br>ดู LIVE</b></div>
 
 <div class="budget"><span>Eva <b>TLS 8886</b></span><span>reTerminal <b>bento-esi-ret-07</b> พอร์ต <b>1884</b></span><span>topic <b>bento/&lt;ชื่อผู้ใช้&gt;/eva-07/field</b> และ <b>/ack</b></span></div>
 
@@ -673,11 +679,11 @@ Embedded Systems Integration คาบ 7 / 15
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps/s07/s07-p26-gap.webp" alt="BENTO Emulator แท็บ reTerminal เลข 2.4 ปุ่ม Run on Emulator เลข 2.5 ฟอร์มบัญชีโบรกเกอร์ห้องเรียน ช่องชื่อผู้ใช้และรหัสผ่านว่าง กับปุ่มเชื่อมต่อ" style="max-height:340px"></div>
-<div class="credit">ภาพจาก BENTO Emulator ช่องชื่อผู้ใช้และรหัสผ่านในภาพว่างเปล่า ไม่มีข้อมูลจริง เลข 2.4 และ 2.5 ตรงกับขั้นทางขวา ส่วน 2.6 ภาพหลังต่อติดจะเห็นในห้องเรียนเมื่อใช้บัญชีของตัวเอง (ตัวอย่างจอที่ขึ้น LIVE ดูหน้าถัดไป)</div>
+<div class="credit">ภาพจาก BENTO Emulator ช่องชื่อผู้ใช้และรหัสผ่านในภาพว่าง ไม่มีข้อมูลจริง เลข 2.4 และ 2.5 ตรงกับขั้นทางขวา ภาพที่ขึ้น LIVE ดูหน้าถัดไป</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 1">
-<li><span>2.4 แป้นพิมพ์บนจอ reTerminal จริงพิมพ์ตัวเลขและแถว q-p, a-l ไม่ได้ จึงใส่บรรทัด 40 <code>CLASS_USER</code> กับบรรทัด 41 <code>CLASS_PASSWORD</code> ในไฟล์ แล้วกด <b>Program to Device</b> (ภาพ: ปุ่ม Run on Emulator)<br>2.5 ฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> ใช้ชื่อผู้ใช้กับรหัสชุดเดียวกับ Eva แล้วแตะ <b>เชื่อมต่อ</b><br>2.6 ดูป้าย <b>LIVE</b> บนจอ reTerminal</span></li>
+<li><span>2.4 ไม่พิมพ์บัญชีบนจอ reTerminal (แป้นพิมพ์พิมพ์ตัวเลขและแถว q-p, a-l ไม่ได้) ใส่บรรทัด 40 <code>CLASS_USER</code> กับบรรทัด 41 <code>CLASS_PASSWORD</code> ในไฟล์ (พิมพ์บนโน้ตบุ๊ก) แล้วกด <b>Program to Device</b> (ภาพเป็นของทางสำรอง: ปุ่ม <b>Run on Emulator</b>)<br>2.5 บอร์ดมีปัญหา (Emulator): ฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> ใช้ชื่อผู้ใช้กับรหัสชุดเดียวกับ Eva แล้วแตะ <b>เชื่อมต่อ</b><br>2.6 ดูป้าย <b>LIVE</b> บนจอ reTerminal (แค่ดูว่าต่อติด)</span></li>
 </ol>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ค้างที่ SIM แปลว่ายังต่อ broker ไม่ได้ (ลองใหม่เองทุก 10 วินาที) ขึ้น "รหัสผิด รันใหม่" ตรวจชื่อผู้ใช้กับรหัสที่ /me แล้วรันใหม่ · บอร์ดมีปัญหา: <b>▶ Run on Emulator</b></div>
 <div class="warn">ฟอร์มบนจอไม่เก็บรหัสลงไฟล์ ใน Emulator ปล่อย <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ว่างไว้ ไฟล์ที่ใส่รหัสแล้วห้าม commit ห้ามแชร์ และลบรหัสออกเมื่อเลิกคลาส</div>
@@ -877,7 +883,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว (ต่อ)
 
 <div class="duo">
-<figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ"><figcaption><b>เพิ่มเติม C ตัวอย่างเปิดโลก: ภาพรวมสายการผลิต</b> <a href="https://ide.bentoedge.com/?example=modbus-line-overview" target="_blank">ลองต่อเอง</a> เปิด <code>modbus-line-overview</code> กด <b>Run on Emulator</b> (ไม่มีบน Eva Kit อ่านใน Emulator เท่านั้น) จอเดียวเห็นทั้งสาย ไม่ใช่แค่เครื่องเดียว ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
+<figure><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ"><figcaption><b>เพิ่มเติม C ตัวอย่างเปิดโลก: ภาพรวมสายการผลิต</b> <a href="https://ide.bentoedge.com/?example=modbus-line-overview" target="_blank">ลองต่อเอง</a> เปิด <code>modbus-line-overview</code> กด <b>Program to Device</b> ลง reTerminal (ไม่มีบน Eva Kit) บอร์ดมีปัญหา: <b>Run on Emulator</b> จอเดียวเห็นทั้งสาย ไม่ใช่แค่เครื่องเดียว ผ่านเมื่อบอกได้ว่าจอนี้อ่านรีจิสเตอร์ชนิดไหนบ้าง และเขียนอะไรกลับไปที่ PLC</figcaption></figure>
 </div>
 
 ---
