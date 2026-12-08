@@ -352,7 +352,7 @@ B `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ท
 
 <div class="budget"><span>สไลด์ไม่เกิน <b>3 หน้า</b></span><span>ไฟล์ล่าสุดเปิดใน <b>BENTO IDE</b> + <b>v_ok</b></span><span>คลิปสำรอง <b>ในเครื่อง</b></span><span>กรรมการติ๊กกิจกรรมที่ผ่าน <b>0–5</b></span></div>
 
-<div class="duo" style="gap:10px;margin-top:.3em"><figure><img src="img/steps/s15/s15-crop-pvg-pair.webp" alt="ภาพคู่ก่อนและหลัง สไลด์ข้อความล้วน กับจอ hmi-ev-scene-pro" style="max-height:120px"><figcaption>แถว 3 คู่ก่อนและหลัง (สไลด์ตัวอย่างที่ทีมผู้สอนทำ กับ <code>hmi-ev-scene-pro</code> ใน BENTO Emulator)</figcaption></figure><figure><img src="img/steps/s15/s15-sim-fallback.webp" alt="ไฟล์ reTerminal A BROKER ว่าง B ปุ่ม Run on Emulator C ป้าย SIM" style="max-height:120px"><figcaption>แถว 4 ป้าย SIM (C) ภาพจาก BENTO Emulator ไฟล์ตัวอย่างอื่น ปุ่ม B ในภาพเป็นปุ่มรันบนจอจำลอง บน reTerminal จริงกด <b>Program to Device</b></figcaption></figure></div>
+<div class="duo" style="gap:10px;margin-top:.3em"><figure><img src="img/steps/s15/s15-crop-pvg-pair.webp" alt="ภาพคู่ก่อนและหลัง สไลด์ข้อความล้วน กับจอ hmi-ev-scene-pro" style="max-height:120px"><figcaption>แถว 3 คู่ก่อนและหลัง (สไลด์ตัวอย่างที่ทีมผู้สอนทำ กับ <code>hmi-ev-scene-pro</code> ใน BENTO Emulator)</figcaption></figure><figure><img src="img/steps/s15/s15-sim-fallback.webp" alt="ไฟล์ reTerminal A BROKER ว่าง B ปุ่ม Program to Device C ป้าย SIM" style="max-height:120px"><figcaption>แถว 4 <code>hmi-logistics-scene-basic</code>: A <code>BROKER</code> ว่าง B <b>Program to Device</b> C ป้าย SIM (จอ C คือ BENTO Emulator)</figcaption></figure></div>
 
 ---
 

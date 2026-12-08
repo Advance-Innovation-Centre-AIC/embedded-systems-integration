@@ -505,7 +505,7 @@ Embedded Systems Integration คาบ 14 / 15
 <div class="sg">
 <ol class="steps" style="counter-reset:st 10">
 <li>ใน <b>BENTO IDE</b> ไฟล์จอ reTerminal ลากเลือกบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>) ถ้าเคยวางแล้ว เลือก <code>BROKER</code> ถึง <code>PREFIX</code><img src="img/steps/s14/s14-st-prep-11.webp" alt="หกบรรทัดแรกถูกเลือกเป็นแถบสี เลข 11"><span class="ok">ช่วงที่เลือกเป็นแถบสี</span></li>
-<li>ใน <b>BENTO IDE</b> กด <b>⌘V</b> (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 10<img src="img/steps/s14/s14-st-prep-12.webp" alt="ห้าบรรทัดหลังวาง ที่อยู่ปิดด้วยกล่องทึบ เลข 12"><span class="ok">บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว · ภาพคือระบบฟาร์ม ของคุณตามระบบที่เปิดอยู่</span></li>
+<li>ใน <b>BENTO IDE</b> กด <b>⌘V</b> (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 10<img src="img/steps/s14/s14-st-prep-12.webp" alt="ห้าบรรทัดที่วางทับแล้วในตัวแก้โค้ด เลข 12"><span class="ok">บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว · ภาพคือระบบฟาร์ม ของคุณตามระบบที่เปิดอยู่</span></li>
 </ol>
 </div>
 
@@ -1688,7 +1688,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 6">
-<li>ใน <b>BENTO IDE</b> กด <b>⌘V</b> (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 5<img src="img/steps/s14/s14-st-mis-07.webp" alt="ห้าบรรทัดหลังวาง ที่อยู่ปิดด้วยกล่องทึบ เลข 7"><span class="ok">บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว · ภาพคือระบบฟาร์ม ของคุณตามระบบที่เปิดอยู่</span></li>
+<li>ใน <b>BENTO IDE</b> กด <b>⌘V</b> (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 5<img src="img/steps/s14/s14-st-mis-07.webp" alt="ห้าบรรทัดที่วางทับแล้วในตัวแก้โค้ด เลข 7"><span class="ok">บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว · ภาพคือระบบฟาร์ม ของคุณตามระบบที่เปิดอยู่</span></li>
 <li>ใน <b>BENTO IDE</b> เหนือโค้ด กด <b>Run on Emulator</b><img src="img/steps/s14/s14-st-mis-08.webp" alt="ปุ่มรันบน Emulator เหนือโค้ด เลข 8"><span class="ok">จอตัวอย่างขึ้นใน Emulator</span></li>
 </ol>
 </div>
@@ -1840,7 +1840,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 8">
-<li>ใน <b>BENTO Scene</b> การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม<img src="img/steps/s14/s14-st-sec-09.webp" alt="ปุ่ม ไม่รับ ใต้ลายนิ้วมือกุญแจในการ์ดคำขอ เลข 9"><span class="ok">ต่างกลุ่มไหน กด <b>ไม่รับ</b></span></li>
+<li>ใน <b>BENTO Scene</b> การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม<img src="img/steps/s14/s14-st-sec-09.webp" alt="ลายนิ้วมือกุญแจของบอร์ดในการ์ดคำขอ เลข 9"><span class="ok">ต่างกลุ่มไหน กด <b>ไม่รับ</b> · ภาพใช้คำขอจากบอร์ดจำลอง</span></li>
 <li>ใน <b>BENTO Scene</b> การ์ดเดิม ที่ <b>ระดับกุญแจ</b> เลือกพร้อมผู้สอน<img src="img/steps/s14/s14-st-sec-10.webp" alt="ช่อง ระดับกุญแจ เลข 10"><span class="ok">วงกลมหน้าระดับถูกเลือก</span></li>
 </ol>
 </div>
@@ -1852,7 +1852,7 @@ net_icon.color(0xE5484D)
 <div class="sg">
 <ol class="steps" style="counter-reset:st 10">
 <li>ใน <b>BENTO Scene</b> ตรงทุกกลุ่มแล้ว กด <b>รับเข้า</b><img src="img/steps/s14/s14-st-sec-11.webp" alt="ปุ่ม รับเข้า เลข 11"><span class="ok">Scene ถามรหัสลับ</span></li>
-<li>ใน <b>BENTO Scene</b> หน้าต่างยืนยัน พิมพ์รหัสลับของเจ้าของ<img src="img/steps/s14/s14-st-sec-12.webp" alt="ช่องรหัสลับ (ภาพจากเรื่อง Modbus) เลข 12"><span class="ok">รหัสขึ้นเป็นจุด</span></li>
+<li>ใน <b>BENTO Scene</b> หน้าต่างยืนยัน พิมพ์รหัสลับของเจ้าของ<img src="img/steps/s14/s14-st-sec-12.webp" alt="ช่อง รหัสลับของเจ้าของ ในหน้าต่าง ยืนยันว่าเป็นเจ้าของ เลข 12"><span class="ok">รหัสขึ้นเป็นจุด</span></li>
 </ol>
 </div>
 
@@ -1862,7 +1862,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 12">
-<li>ใน <b>BENTO Scene</b> หน้าต่างเดียวกัน กด <b>ยืนยัน</b><img src="img/steps/s14/s14-st-sec-13.webp" alt="ปุ่ม ยืนยัน (ภาพจากเรื่อง Modbus) เลข 13"><span class="ok">แถว Eva Kit ขึ้นว่ายืนยันแล้ว</span></li>
+<li>ใน <b>BENTO Scene</b> หน้าต่างเดียวกัน กด <b>ยืนยัน</b><img src="img/steps/s14/s14-st-sec-13.webp" alt="ปุ่ม ยืนยัน ในหน้าต่าง ยืนยันว่าเป็นเจ้าของ เลข 13"><span class="ok">แถว Eva Kit ขึ้นว่ายืนยันแล้ว</span></li>
 <li>ใน <b>BENTO IDE</b> แถบซ้ายบน กด <b>Program to Device</b><img src="img/steps/s14/s14-st-sec-14.webp" alt="ปุ่ม Program to Device เลข 14"><span class="ok">ไฟล์ทาง A ของคาบ 5 ต่อกลับได้</span></li>
 </ol>
 </div>
