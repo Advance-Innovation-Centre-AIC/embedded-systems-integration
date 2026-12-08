@@ -211,9 +211,14 @@ Embedded Systems Integration คาบ 12 จาก 15
 
 <div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส (ขนาดมือถือ โหมดทดลอง) และ BENTO Emulator ใบงาน sessions/s12-mobile-app/README.md</div>
 
+<!-- nopic-ok: หน้าภาพรวมของคาบ แต่ละแถวมีภาพของตัวเองในหน้าต่อ ๆ ไป -->
+
 ---
 
 ## ด่านของคาบ: โค้ชติ๊ก 3 ข้อ
+
+<div class="cols">
+<div class="c60">
 
 <div class="think"><b>ด่าน 0 (ต้นคาบ)</b> เปิดโปรแกรม BENTO Scene ค้างไว้ แล้วหาโฟลเดอร์ <code>my-app</code> จากคาบ 11 (ไม่มี คัดลอก <code>app-template</code> ใหม่) โชว์เพื่อน 1 คน</div>
 
@@ -224,6 +229,14 @@ Embedded Systems Integration คาบ 12 จาก 15
 </ul>
 
 <div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช<br><b>ผ่าน</b> ดูจากสิ่งที่โค้ชเห็นบนจอ คำว่า "เข้าใจแล้ว" ไม่นับ ท้ายคาบโค้ชเขียน "ไปต่อ 1 ข้อ" ลงแฟ้มหลักฐานของเรา ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+
+</div>
+<div>
+
+<div class="shot"><img src="img/course/app-trio.webp" alt="แอปผู้จัดการสามหน้าจอ ค่าปกติ ค่าอันตราย และคำสั่งที่บอร์ดรับแล้ว จากแม่แบบแอปของคอร์ส" style="max-height:300px"><div class="cap">สามหน้าจอของแอป ด่าน 1 คือแอปเปิดได้ ด่าน 2 คือป้ายต่อแล้ว ด่าน 3 คือบอร์ดรับแล้ว</div></div>
+
+</div>
+</div>
 
 ---
 
@@ -281,7 +294,18 @@ Embedded Systems Integration คาบ 12 จาก 15
 
 ## กิจกรรม 1 เปิดแอปของฉันในโหมดทดลอง
 
+<div class="cols">
+<div class="c55">
+
 <p style="font-size:.74em"><b>เปิด</b> ถ้ายังมี <code>my-app</code> กับ <code>http.server</code> จากคาบ 11 ใช้ต่อได้ ไม่งั้น ก. คัดลอก <code>app-template</code> เปลี่ยนชื่อสำเนาเป็น <code>my-app</code> ข. เปิด Terminal (Windows: Command Prompt) ในโฟลเดอร์นั้น ค. รัน <code>python3 -m http.server 8000</code> ค้างไว้</p>
+
+</div>
+<div>
+
+<div class="shot"><img src="img/steps/s12/s12-p06-open-demo.webp" alt="หัวแอปในโหมดทดลอง ชื่อหน้างาน ป้ายทดลอง และป้ายบอร์ดจำลอง" style="max-height:340px"><div class="cap">สิ่งที่ควรเห็นหลังรันขั้น ค. แล้วเปิดแอปในโหมดทดลอง</div></div>
+
+</div>
+</div>
 
 ---
 
@@ -313,6 +337,8 @@ Embedded Systems Integration คาบ 12 จาก 15
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① หน้าว่าง แปลว่าเปิดด้วย <code>file://</code> ② แก้แล้วไม่เปลี่ยน กด Shift+โหลดใหม่ (เบราว์เซอร์เก็บไฟล์เก่า) ③ ดู F12 › Console ④ Windows ใช้ <code>py -m http.server 8000</code></div>
 
+<div class="shot"><img src="img/steps/s12/s12-p08-footer-zoom.webp" alt="ท้ายแอปที่บันทึกคำสั่งและกรอบหัวข้อ elder/dev/eva-07 ที่ควรเห็นเมื่อแอปเปิดได้ถูกต้อง" style="max-height:300px"><div class="cap">ท้ายแอปที่ควรเห็นเมื่อแอปเปิดได้ถูกต้อง (ใช้เทียบกับข้อ ① ถึง ④)</div></div>
+
 ---
 
 ## หัวใจของโค้ด กิจกรรม 1: CONFIG ส่วนเดียวที่ต้องแก้ก่อน
@@ -340,17 +366,20 @@ const CONFIG = {
 
 </div>
 <div>
-<div class="shot"><img src="img/course/app-template-demo.webp" alt="หัวแอปและการ์ดค่าที่วัด" style="max-height:240px"></div>
-<div class="anim-in" style="font-size:.74em">
-<p>① <code>TITLE</code> → หัวแอป</p>
-<p>② <code>DEVICE</code> และ <code>PREFIX</code> → บรรทัดใต้หัว และหัวข้อท้ายหน้า</p>
-<p>③ ถ้า <code>VALUE_KEY</code> สะกดต่างจากฝั่ง Eva Kit การ์ดจะว่างตลอด</p>
-<p>④ <code>CLASS_USER</code> → ชื่อผู้ใช้โบรกเกอร์ห้องเรียน</p>
-</div>
+<div class="shot"><img src="img/steps/s12/s12-p09-config-marks.webp" alt="หัวแอปของแม่แบบ มีเลข 1 ที่ชื่อหน้างาน เลข 2 ที่บรรทัดชื่อบอร์ด เลข 3 ที่ตัวเลขของการ์ดค่าที่วัด" style="max-height:300px"><div class="cap">ภาพจากโหมดทดลอง เลขแดงตรงกับกล่องเหลืองด้านล่าง</div></div>
 </div>
 </div>
 
 <div class="tip">ทับค่าทางที่อยู่ได้ <code>?mode=scene&amp;device=eva-07&amp;prefix=elder/</code> แอปตรวจรูปแบบก่อนใช้เสมอ (ชื่อบอร์ดไม่เกิน 23 ตัว คำนำหน้าพิมพ์เล็กมี <code>/</code>)</div>
+
+<div class="dots">
+
+① `TITLE: "หน้างานของฉัน"` → เปลี่ยนชื่อใหญ่บนหัวแอป
+② `DEVICE` กับ `PREFIX` → เปลี่ยนบรรทัดเล็กใต้ชื่อ (และหัวข้อท้ายหน้า)
+③ `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่ง Eva Kit ตัวเลขในการ์ดนี้จะว่างตลอด
+④ `CLASS_USER` → ไม่ปรากฏในภาพนี้ เป็นชื่อผู้ใช้โบรกเกอร์ห้องเรียน
+
+</div>
 
 ---
 
@@ -392,6 +421,8 @@ const CONFIG = {
 </tbody></table>
 <p style="font-size:.8em;margin-top:.4em">รวมราว 25 นาที วิดีโอ 3 คลิปอยู่ในหน้าการบ้าน</p>
 </div>
+
+<!-- nopic-ok: หน้าเปิดส่วน ตารางสรุปกิจกรรม ภาพอยู่ในหน้าถัดไป -->
 
 ---
 
@@ -452,6 +483,8 @@ const CONFIG = {
 
 <p style="font-size:.7em;margin:.1em 0">บอร์ดคุยกับ broker ทาง TCP แต่เบราว์เซอร์คุยได้แค่ WebSocket จึงต่อที่พอร์ต MQTT บวก 6200 ทาง <code>/mqtt</code> reTerminal ฟังหัวข้อของ Eva Kit ตรง ๆ ไม่ได้ แอปบนโน้ตบุ๊ก Scene จึงส่งสำเนาให้ที่ <code>dev/ret-07/in/eva</code></p>
 
+<div class="shot"><img src="img/steps/s12/s12-p12b-scene-count.webp" alt="แถบล่างของ Scene ช่องเว็บ 0 ก่อนเปิดแอป และช่องเว็บ 1 หลังเปิดแอป" style="max-height:130px"><div class="cap">ภาพจริงจาก BENTO Scene: ① ช่อง เว็บ ก่อนเปิดแอป ② ช่อง เว็บ หลังเปิดแอปโหมด scene แอปที่ต่อเข้ามาถูกนับเป็นเว็บ 1 เครื่อง</div></div>
+
 ---
 
 ## แอปก็เป็นแค่ผู้รับอีกคนของ broker เดียวกัน (ต่อ)
@@ -468,6 +501,8 @@ const CONFIG = {
 <div class="warn">มือถือต่อ broker ของ Scene ตรง ๆ ไม่ได้ (รับเฉพาะเครื่องนี้และบอร์ดที่จับคู่แล้ว) และหน้า https ต่อ <code>ws://</code> ไม่ได้ ต้อง <code>wss://</code></div>
 
 <div class="credit">แถบขาวใต้การ์ดเป็นภาพประกอบเทียบกัน ไม่ใช่ตัวเลขที่วัดได้ หัวข้อตามสัญญาคาบ 11 ทางต่อตามคู่มือ BENTO Scene บทที่ 7 ต่อบอร์ด และภาคผนวก สะพานไปยังโบรกเกอร์ภายนอก</div>
+
+<div class="shot"><img src="img/steps/s12/s12-p13-app-route.webp" alt="หัวแอปบอกเส้นทางที่ต่ออยู่ Scene บนเครื่องนี้ และป้ายต่อแล้ว" style="max-height:150px"><div class="cap">① ชื่อทางที่แอปต่ออยู่ ② ป้ายสถานะการต่อ ในภาพคือทาง scene</div></div>
 
 ---
 
@@ -499,6 +534,8 @@ const CONFIG = {
 ## ลองเล่น: อ่านพอร์ต WebSocket แล้วดูป้ายบนหัวแอป (ต่อ)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เปิด Scene แล้วป้ายยังเป็น "หลุด กำลังต่อใหม่..." แปลว่าพอร์ตใน <code>url</code> ยังเป็นค่าเดิมของแม่แบบ (<code>app.js</code> บรรทัด 54) แก้ในกิจกรรม 2 ขั้น 1 เลขพอร์ตของเครื่องเราไม่ตรงกับในภาพเป็นเรื่องปกติ</div>
+
+<div class="shot"><img src="img/steps/s12/s12-p15-wsline-zoom.webp" alt="ช่องต่อบอร์ดของ Scene ซูมที่บรรทัด WebSocket ws://127.0.0.1 ตามด้วยพอร์ตและ /mqtt" style="max-height:230px"><div class="cap">① บรรทัด WebSocket ในแผง ต่อบอร์ด ของ Scene พอร์ตของเครื่องเราไม่ตรงกับภาพเป็นเรื่องปกติ</div></div>
 
 ---
 
@@ -538,9 +575,14 @@ const CONFIG = {
 
 <div class="credit">ภาพจากแม่แบบ Mobile App และ BENTO Scene คู่มือ BENTO Scene พื้นฐานที่ 3</div>
 
+<div class="shot"><img src="img/steps/s12/s12-p17-mqtt-panel.webp" alt="แผงข้อความ MQTT ของ Scene ที่ด้านล่างจอ มีแถวหัวข้อ tiny และข้อมูล level" style="max-height:230px"><div class="cap">① แผง ข้อความ MQTT ด้านล่างของ Scene (ต้องเปิดแผงช่างก่อน)</div></div>
+
 ---
 
 ## ค่าเก่าต้องดูออกว่าเก่า: แอปนับความเงียบเอง
+
+<div class="cols">
+<div class="c60">
 
 <div class="fig">
 <svg viewBox="0 0 1100 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="ข้อความมาทุก 5 วินาที บอร์ดดับที่วินาทีที่ 22 แอปนับต่อ เมื่อเงียบเกิน 15 วินาที การ์ดเปลี่ยนเป็นค่าเก่า">
@@ -570,6 +612,14 @@ const CONFIG = {
 
 <div class="credit">ทำงานด้วย <code>drawAge()</code> ในแม่แบบ ทุก 1 วินาที</div>
 
+</div>
+<div>
+
+<div class="shot"><img src="img/steps/s12/s12-p18-stale-card.webp" alt="การ์ดค่าที่วัดจางลง ขอบเส้นประ ตัวเลข 68 และข้อความขาดการติดต่อ 18 วินาที ค่าเก่า" style="max-height:330px"><div class="cap">① ตัวเลขที่ค้างอยู่ ② ข้อความบอกว่าเงียบมากี่วินาที (ภาพจากโหมดทดลอง ข้อมูลจำลอง)</div></div>
+
+</div>
+</div>
+
 ---
 
 ## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ
@@ -598,6 +648,9 @@ const CONFIG = {
 
 ## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ)
 
+<div class="cols">
+<div class="c55">
+
 <div class="play" style="display:block">
 <ol class="steps" style="font-size:.72em;counter-reset:st 2">
 <li><span>แตะ <b>ปิดพัดลม</b> กล่องเปลี่ยนเป็น <b>ยืนยัน ปิด</b> แต่บรรทัด <b>ตอนนี้: พัดลมปิดอยู่</b> ยังไม่เปลี่ยน</span></li>
@@ -606,7 +659,29 @@ const CONFIG = {
 <div class="see"><b>ควรเห็น</b> คลิกปุ่มซ้ายกี่ครั้งก็แค่เปลี่ยนข้อความในกล่อง ยังไม่สั่งอะไร แม่แบบแอปของเราใช้หน้าต่างยืนยันแบบเดียวกันก่อนส่งรับทราบ</div>
 </div>
 
+<div class="dots">
+
+① `ACTION` (บรรทัด 61–62) → ตารางว่าปุ่มซ้ายแต่ละปุ่มคือคำสั่งอะไร ในภาพคือปุ่ม เปิดพัดลม และ ปิดพัดลม
+② `mb.text(...)` (บรรทัด 75) → เขียนข้อความในกล่องยืนยันฝั่งขวา ยังไม่สั่งอะไร
+③ `state.text(...)` (บรรทัด 81–82) → เปลี่ยนบรรทัด ตอนนี้: พัดลม... จะเปลี่ยนก็ต่อเมื่อกด ตกลง
+
+</div>
+
+</div>
+<div>
+
+<div class="shot"><img src="img/steps/s12/s12-p20-confirm-marks.webp" alt="จอตัวอย่างสั่งของจริง ต้องยืนยันก่อน ปุ่มเปิดพัดลมและปิดพัดลมทางซ้าย กล่องยืนยันทางขวา และบรรทัดตอนนี้พัดลมปิดอยู่" style="max-height:300px"><div class="cap">ภาพจาก BENTO Emulator ตัวอย่าง aiot-s04-13-confirm-before-acting เลขแดงตรงกับกล่องเหลืองด้านล่าง</div></div>
+
+</div>
+</div>
+
+---
+
+## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 2)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอนิ่งแล้วปุ่มไม่ตอบ ให้กด <b>Program to Device</b> ใหม่ บอร์ดมีปัญหา: เดโมบน Emulator หยุดเองหลัง 30 วินาที ให้กด <b>▶ Run on Emulator</b> ใหม่</div>
+
+<div class="shot"><img src="img/steps/s12/s12-p20b-run-bar.webp" alt="แถบบนของ BENTO Emulator มีปุ่ม Run และ Stop และคำว่า running" style="max-height:200px"><div class="cap">ปุ่ม ▶ Run และ ■ Stop บนแถบของ Emulator ถ้าจอนิ่ง ให้กด Run ใหม่ (ภาพนี้ขึ้นว่า running)</div></div>
 
 ---
 
@@ -641,6 +716,8 @@ const CONFIG = {
 
 <div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส (โหมดทดลอง ภาพขวาปิดคำตอบของบอร์ดทดลองไว้) และ BENTO Emulator <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank">hmi-security-scene-basic</a></div>
 
+<div class="shot"><img src="img/steps/s12/s12-p22-security-head.webp" alt="หัวจอป้อมยาม โรงงาน EEC ชลบุรี และบรรทัดรีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="max-height:220px"><div class="cap">① ป้ายหัวจอของ hmi-security-scene-basic (บรรทัด 162 ของตัวอย่าง) บอกว่ารีเซ็ตไฟไหม้ทำที่แผงเท่านั้น ไม่มีปุ่มรีเซ็ตบนจอ</div></div>
+
 ---
 
 <!-- _class: sec -->
@@ -656,6 +733,8 @@ const CONFIG = {
 <div class="budget"><span>แม่แบบ <b>sessions/s12-mobile-app/app-template/</b></span><span>เปิดผ่าน <b>http://localhost:8000</b></span><span>Scene: พอร์ต MQTT <b>+ 6200</b> ที่ <b>/mqtt</b></span></div>
 
 <div class="chal"><b>ท้าทาย:</b> แอปของใครตอบคำถามของผู้จัดการได้ในแวบเดียว โดยไม่ต้องเลื่อนจอ?</div>
+
+<!-- nopic-ok: หน้าเปิดส่วนกิจกรรม -->
 
 ---
 
@@ -693,6 +772,8 @@ const CONFIG = {
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายค้างที่ "หลุด กำลังต่อใหม่..." พอร์ตต้องเป็นพอร์ต MQTT บวก 6200 และมี <code>/mqtt</code> <b>บอร์ดมีปัญหา</b> ส่ง telemetry แทนบอร์ดด้วย MQTT Explorer ใน <b>งานรวม ทาง B</b> หยุดส่งแล้วรอ <code>STALE_S</code> ก็เห็นค่าเก่าแบบเดียวกัน reTerminal: หน้าถัดไป</div>
+
+<div class="shot"><img src="img/steps/s12/s12-p25-stale-zoom.webp" alt="ข้อความขาดการติดต่อ 18 วินาที ค่าเก่า ใต้ป้ายปกติ ในการ์ดที่จางลง" style="max-height:200px"><div class="cap">① การ์ดจางลงและขึ้นขาดการติดต่อ เมื่อเงียบเกิน STALE_S (ภาพจากโหมดทดลอง ข้อมูลจำลอง ใช้แทนภาพการถอดสายจริง)</div></div>
 
 ---
 
@@ -737,14 +818,44 @@ const CONFIG = {
 ---
 ## กิจกรรม 2 ต่อ โค้ชสาธิต 5 นาที: ค่าเก่าในตัวอย่างหน้างาน hmi-elder-care-scene-basic (ต่อ)
 
+<div class="cols">
+<div class="c55">
+
 <div class="play" style="display:block">
 <ol class="steps" style="font-size:.9em;counter-reset:st 3">
 <li><span>อ่านโค้ด <code>draw_link()</code> บรรทัด 874–887: ป้ายมี 5 แบบ ยังไม่มีข้อมูล SIM LOST STALE ค่าเก่า LIVE<br>อ่านบรรทัด 78 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา</span></li>
 <li><span>อ่าน <code>on_sec_takeover()</code> บรรทัด 624–626: ถ้า <code>feed_lost()</code> ให้ใส่ <code>call_feed_lost</code> ในรายการเตือน</span></li>
+</ol>
+</div>
+
+<div class="dots">
+
+① `draw_link()` (บรรทัด 874–887) → เลือกป้ายสถานะมุมล่างซ้าย ในภาพขึ้น SIM เพราะยังไม่ต่อ Scene
+② `STALE_MS = 300000` (บรรทัด 78) → เกินเวลานี้ป้ายที่ ① เปลี่ยนเป็น STALE ค่าเก่า
+③ `on_sec_takeover()` (บรรทัด 624–626) → เติม call_feed_lost ลงรายการเตือนฝั่งขวา ในภาพยังขึ้น ไม่มีเตือน
+
+</div>
+
+</div>
+<div>
+
+<div class="shot"><img src="img/steps/s12/s12-p28-elder-marks.webp" alt="ส่วนล่างของจอบ้านพักผู้สูงอายุ ป้ายสถานะ SIM มุมล่างซ้าย และกล่องไม่มีเตือน เรียก 0 เชือกดึง 0 ลุกเตียง 0 ทางขวา" style="max-height:240px"><div class="cap">ภาพจาก BENTO Emulator ตัวอย่าง hmi-elder-care-scene-basic เลขแดงตรงกับกล่องเหลืองด้านล่าง</div></div>
+
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 ต่อ โค้ชสาธิต 5 นาที: ค่าเก่าในตัวอย่างหน้างาน hmi-elder-care-scene-basic (ต่อ 2)
+
+<div class="play" style="display:block">
+<ol class="steps" style="font-size:.9em;counter-reset:st 5">
 <li><span>กด <b>เริ่ม</b> ที่ภารกิจ <code>sec_takeover</code> ในแท็บ <b>ภารกิจ</b> ของ Scene แล้วดูการ์ดผ่าน</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ตัวเลขเวลาของตัวอย่างกับของแอปต่างกัน แต่หลักเดียวกัน: เงียบเกินเวลาที่ตั้ง ต้องขึ้นป้ายค่าเก่า <code>sec_takeover</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10</div>
 </div>
+
+<div class="shot"><img src="img/steps/s12/s12-p28b-mission-pass.webp" alt="แท็บภารกิจของ Scene การ์ดภารกิจขึ้นคำว่าผ่าน พร้อมรายการเงื่อนไขที่ผ่านแล้ว" style="max-height:280px"><div class="cap">แท็บ ภารกิจ ของ Scene เมื่อภารกิจผ่าน (ภาพนี้เป็นภารกิจตัวอย่างของถังน้ำ ไม่ใช่ sec_takeover ใช้ดูว่าการ์ดผ่านหน้าตาอย่างไร)</div></div>
 
 ---
 ## กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่งที่ปลอดภัย
@@ -814,11 +925,13 @@ clearTimeout(S.pending.timer);
 
 </div>
 <div>
-<div class="shot"><img src="img/course/app-noack.webp" alt="ข้อความไม่มีคำตอบใน 5 วินาที" style="max-height:260px"></div>
-<div class="anim-in" style="font-size:.74em">
-<p>① คนต้องเห็นหัวข้อและข้อมูลก่อนกดตกลง</p>
-<p>② นาฬิกาเริ่มเดิน <b>ก่อน</b> publish ถ้าหมดเวลาแปลว่า "ไม่รู้"</p>
-<p>③ <code>ack</code> ที่ id ไม่ตรง ไม่นับ</p>
+<div class="shot"><img src="img/steps/s12/s12-p31-ack-flow.webp" alt="ซ้าย ปุ่มรับทราบเตือนสีแดงกับข้อความไม่มีคำตอบใน 5 วินาที ขวา ปุ่มรับทราบเตือนกับข้อความบอร์ดรับแล้ว คำสั่ง 1" style="max-height:240px"><div class="cap">ภาพจากแม่แบบแอป เลขแดงตรงกับกล่องเหลือง ① ปุ่ม ② ข้อความเมื่อไม่มีคำตอบ ③ บอร์ดรับแล้ว</div></div>
+<div class="dots">
+
+① `window.confirm(...)` → กล่องถามก่อนส่ง (เกิดตอนกดปุ่มรับทราบเตือน ในภาพคือปุ่มแดง)
+② `setTimeout(..., CONFIG.ACK_WAIT_MS)` → นับ 5 วินาที หมดเวลาแล้วขึ้นข้อความแดง ไม่ใช่ขึ้นว่าสำเร็จ
+③ `id !== S.pending.id` → ack ที่ id ตรงเท่านั้น จึงขึ้น บอร์ดรับแล้ว สีเขียว
+
 </div>
 </div>
 </div>
@@ -846,6 +959,9 @@ clearTimeout(S.pending.timer);
 ---
 ## กิจกรรม 4 เพิ่ม 1 อย่างที่ผู้จัดการอยากเห็น (ต่อ)
 
+<div class="cols">
+<div class="c60">
+
 <div class="play" style="display:block">
 <ol class="steps" style="font-size:.9em;counter-reset:st 2">
 <li><span>F12 › Console ไม่มีสีแดง ทดสอบโหมด demo แล้วโหมด scene</span></li>
@@ -856,6 +972,14 @@ clearTimeout(S.pending.timer);
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① แท็กหรือเครื่องหมายแปลก ๆ ขึ้นบนการ์ด: ใส่ข้อความจาก MQTT ด้วย <code>textContent</code> ไม่ใช้ <code>innerHTML</code> ② ไม่เห็นเมนูติดตั้ง: เปิดจาก <code>http://localhost</code> บนโน้ตบุ๊ก (มือถือที่เปิดผ่าน <code>http://&lt;IP&gt;</code> ติดตั้งไม่ได้) ③ เพิ่มแล้วแอปค้างหรือ Console ขึ้นสีแดง: ลบสิ่งที่เพิ่มล่าสุดออก ให้แอปกลับมาทำงานก่อน แล้วเพิ่มกลับทีละอย่าง ทดสอบโหมด demo ทุกครั้ง</div>
+
+</div>
+<div>
+
+<div class="shot"><img src="img/steps/s12/s12-p33-chart-zoom.webp" alt="ส่วนกราฟค่าล่าสุดและส่วนหน้างานของแม่แบบแอปก่อนเพิ่มอะไร" style="max-height:300px"><div class="cap">ภาพใกล้เคียงที่สุดที่มี: ส่วนล่างของแม่แบบก่อนเพิ่มสิ่งใหม่ ใช้เทียบ (ยังไม่มีภาพของที่เพิ่มแล้วหรือหน้าต่างติดตั้ง)</div></div>
+
+</div>
+</div>
 
 ---
 
@@ -883,6 +1007,8 @@ clearTimeout(S.pending.timer);
 ## งานรวม: เปิดแอปบนมือถือจริงของผู้จัดการ (ต่อ)
 
 <div class="ifnot" style="font-size:.62em"><b>ถ้าไม่เห็นแบบนี้:</b> ① มือถือเปิดหน้าไม่ขึ้น: อยู่คนละ Wi-Fi หรือ firewall ของโน้ตบุ๊กกันพอร์ต 8000 ② หน้าขึ้นแต่ป้ายไม่เป็น ต่อแล้ว: พิมพ์รหัสผ่านในแอปบนมือถืออีกครั้ง ③ มือถือติดตั้งเป็นแอปไม่ได้ เป็นเรื่องปกติของ <code>http://&lt;IP&gt;</code> ติดตั้งบนโน้ตบุ๊กที่ localhost ④ เสร็จแล้วกด Ctrl+C ในหน้าต่างที่รัน <code>http.server</code> ระหว่างที่รันอยู่ คนใน Wi-Fi เดียวกันเปิดโฟลเดอร์ <code>my-app</code> ได้ ส่งภาพจอมือถือ: ปิดทึบ IP ชื่อ Wi-Fi และชื่อผู้ใช้ก่อน</div>
+
+<div class="shot"><img src="img/steps/s12/s12-p35-badge-noconn.webp" alt="หัวแอปที่ป้ายขึ้นหลุด กำลังต่อใหม่ แทนที่จะเป็นต่อแล้ว" style="max-height:200px"><div class="cap">① ป้ายที่ไม่ใช่ ต่อแล้ว (ภาพจากหน้าจอแอปโหมด scene ที่ต่อไม่ได้ ใช้แทนภาพมือถือจริง เพราะภาพมือถือมี IP ต้องปิดทึบ)</div></div>
 
 ---
 ## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ
@@ -938,6 +1064,8 @@ clearTimeout(S.pending.timer);
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ส่งแล้วแอปเงียบ: หัวข้อต้องตรงกับท้ายหน้าแอปทุกตัวอักษร "ไม่มีคำตอบ": ตอบ ack ภายใน 5 วินาที</div>
 
+<div class="shot"><img src="img/steps/s12/s12-p38-red-then-acked.webp" alt="ซ้าย แถบแดงอันตราย value_high ขวา ข้อความบอร์ดรับแล้ว คำสั่ง 1" style="max-height:170px"><div class="cap">① แถบแดงของขั้น 5 ② บอร์ดรับแล้ว ของขั้น 6 (ภาพจากแม่แบบแอป)</div></div>
+
 ---
 
 ## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก
@@ -968,6 +1096,8 @@ clearTimeout(S.pending.timer);
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีค่า หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code> มือถือเปิดหน้าแอปได้แต่ต่อ broker ไม่ได้ ดูว่า <code>url</code> ขึ้นต้นด้วย <code>wss://</code></div>
 
+<div class="shot"><img src="img/steps/s12/s12-p40-bridge-group.webp" alt="ช่องตั้งค่าสะพานของ Scene โบรกเกอร์สาธารณะ และช่องรหัสกลุ่มที่ปิดทึบไว้" style="max-height:250px"><div class="cap">① ช่อง รหัสกลุ่ม ในตั้งค่าสะพานของ Scene (ช่องรหัสถูกปิดทึบในภาพ) หัวข้อจะขึ้นต้นด้วย bento/&lt;รหัสกลุ่ม&gt;/</div></div>
+
 ---
 
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) และลองต่อเอง
@@ -990,6 +1120,8 @@ clearTimeout(S.pending.timer);
 ## สนามของฉัน: ให้แอปแสดงค่าที่ภารกิจใช้ตัดสิน และผสมจริง + จำลอง ขั้น A
 
 <div class="quest"><b class="lv">หน้างานของกลุ่ม</b> แอปแสดงหัวข้อที่ภารกิจของกลุ่มใช้ตัดสิน<br><b>ทำ:</b> ① อ่าน <code>on_&lt;id&gt;()</code> ว่าใช้หัวข้อไหน แล้วหาแถวนั้นในแผง <b>ข้อความ MQTT</b> (เปิดสวิตช์ <b>แผงช่าง</b> ก่อน) ② ใน <code>app.js</code> บรรทัด 47 ใส่ <code>SCENE_TOPICS: ["machine_control/press/state"],</code> (ใส่คำนำหน้าด้วย) แล้วบันทึกไฟล์ ③ โหลดแอป <code>?mode=scene</code> ใหม่ ดูส่วน <b>หน้างาน (ไม่บังคับ)</b> ④ ใน Scene แผง <b>เหตุขัดข้อง</b> แท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> ดูว่าค่าเปลี่ยนตอนไหน<br><b>ผ่านเมื่อ:</b> ภาพแอปที่ขึ้นหัวข้อของภารกิจ และบอกได้ว่าค่าไหนที่ภารกิจใช้ตัดสิน</div>
+
+<div class="shot"><img src="img/steps/s12/s12-p42-topics-line.webp" alt="ส่วนหน้างานของแอปขึ้นข้อความ machine_control/press/state พร้อม JSON ของค่า" style="max-height:150px"><div class="cap">① แถวหัวข้อ machine_control/press/state ที่ใส่ใน SCENE_TOPICS แล้วแอปแสดงในส่วนหน้างาน</div></div>
 
 ---
 
@@ -1042,6 +1174,8 @@ clearTimeout(S.pending.timer);
 
 <div class="tip"><b>เล่า 3 เรื่อง</b> ① มันคืออะไร ② มีประโยชน์อย่างไร ③ เทคนิคง่าย ๆ ที่ช่วยให้เข้าใจ เช่น เปรียบเทียบกับของใกล้ตัว<br>ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
 
+<!-- nopic-ok: หน้าการ์ดหัวข้อคลิป -->
+
 ---
 
 <!-- clip:end -->
@@ -1080,12 +1214,11 @@ clearTimeout(S.pending.timer);
 
 <div class="tip" style="font-size:.7em"><b>คลิปสัปดาห์ที่ 12</b> ดูโจทย์ในหน้าก่อน ส่งก่อนคาบ 13</div>
 
+<!-- nopic-ok: หน้าการบ้าน มีวิดีโอฝังอยู่แล้ว -->
+
 ---
 
 ## สรุปท้ายคาบ (5 นาที)
-
-<div class="cols">
-<div>
 
 ```
 s12 | กิจกรรม _/5 | มั่นใจ _/5 | โหมดที่ใช้ได้: class ☐ demo ☐ scene ☐ bridge ☐ | ติด: ___ | คาบหน้าจะลอง: ___
@@ -1099,6 +1232,23 @@ s12 | กิจกรรม _/5 | มั่นใจ _/5 | โหมดที่
 <li>คำสั่ง: <b>ยืนยัน → id → รอ ack</b> เงียบไม่ใช่สำเร็จ</li>
 <li>ใช้สะพานหรือโบรกเกอร์ ต้องรู้ <b>ใครอ่านได้บ้าง</b></li>
 </ul>
+
+<div class="shot"><img src="img/steps/s12/s12-p47-three-rules.webp" alt="สามภาพจากแอป ซ้าย หัวแอปที่มีป้ายทดลอง กลาง การ์ดจางลงขึ้นขาดการติดต่อ ขวา ปุ่มรับทราบและบอร์ดรับแล้ว" style="max-height:130px"><div class="cap">ภาพจากแม่แบบแอป เลขแดงตรงกับกล่องเหลืองด้านล่าง</div></div>
+
+<div class="dots">
+
+① `?mode=scene` → ป้ายหัวแอปบอกว่าเลขบนจอเป็นค่าปลอม ค่าจริง หรือยังต่อไม่ได้
+② `STALE_S` → เงียบเกินเวลานี้ การ์ดจางและขึ้นขาดการติดต่อ ไม่ค้างเลขเก่าเฉย ๆ
+③ `sendAck()` → ยืนยัน แล้วรอ ack ที่ id ตรง จึงขึ้น บอร์ดรับแล้ว
+
+</div>
+
+---
+
+## สรุปท้ายคาบ: การบ้าน Design Thinking และคาบหน้า
+
+<div class="cols">
+<div>
 
 <div class="dt" style="font-size:.7em"><b>Design Thinking</b> ใบงาน <code>design-thinking/dt-4-prototype_th.md</code> และเตรียม <code>dt-5-test_th.md</code>: ① เติมช่อง Mobile App ในผังข้อมูล dt-4 ด้วยหัวข้อจริงของโหมดที่ใช้ ② ติ๊ก "Mobile App เห็นค่าเดียวกัน" ③ ผู้จัดการอยากรู้ 3 อย่าง แอปตอบได้กี่อย่าง ที่เหลือเป็นงานสปรินต์คาบ 13 ④ เลือกคน 1 คน (บอกแค่บทบาท) ที่จะให้ลองแอปคาบ 13 และงาน 1 อย่างที่จะให้เขาทำ</div>
 
