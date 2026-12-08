@@ -1000,5 +1000,112 @@ CLIENT = <span class="hljs-string">&quot;bento-care-07&quot;</span>      <span c
   }
 })();
 </script>
+<style>
+.esi-zoomable{cursor:zoom-in}
+.esi-zoomable:focus-visible{outline:3px solid #58a6ff;outline-offset:2px}
+.esi-zoom{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;padding:56px 24px 20px;overflow:auto;background:rgba(8,12,18,.94);cursor:zoom-out}
+.esi-zoom img{flex:none;background:#fff;border-radius:6px;box-shadow:0 6px 28px rgba(0,0,0,.5)}
+.esi-zoom p{margin:0;max-width:90vw;color:#e6edf3;font:15px/1.5 sans-serif;text-align:center}
+.esi-zoom button{position:fixed;top:12px;right:16px;padding:4px 12px;border:1px solid #6e7681;border-radius:8px;background:#161b22;color:#fff;font:700 18px sans-serif;cursor:pointer}
+.esi-zoom-hint{position:fixed;right:16px;bottom:16px;z-index:50;padding:8px 14px;border-radius:8px;background:#124e78;color:#fff;font:600 15px sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
+@media print{.esi-zoom,.esi-zoom-hint{display:none}.esi-zoomable{cursor:auto}}
+</style>
+<script>
+/* esi-zoom: click (or Enter on) a slide picture to see it large, fitted to the window; any key, a click,
+   the close button, Back or a slide change closes it. Pictures cropped on the slide open whole, so masks
+   must live in the picture file. Not in the Esc overview or the next-slide preview; in presenter view
+   the audience window does not mirror the popup. */
+(function () {
+  var view = new URLSearchParams(location.search).get('view');
+  if (view === 'overview' || view === 'next' || view === 'presenter') return;
+  var box = null, back = null;
+  function close() {
+    if (!box) return;
+    box.remove(); box = null;
+    if (back && back.focus) back.focus({preventScroll: true});
+    back = null;
+  }
+  function open(src, alt, from, bg) {
+    close();
+    back = from;
+    box = document.createElement('div');
+    box.className = 'esi-zoom';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'ภาพขยาย');
+    var big = document.createElement('img');
+    big.alt = alt || '';
+    if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') big.style.background = bg;
+    box.appendChild(big);
+    var cap = null;
+    if (alt) { cap = document.createElement('p'); cap.textContent = alt; box.appendChild(cap); }
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.textContent = '✕';
+    x.setAttribute('aria-label', 'ปิดภาพขยาย');
+    box.appendChild(x);
+    box.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); close(); });
+    function fit() {
+      if (!box || !big.naturalWidth) return;
+      var capH = cap ? cap.getBoundingClientRect().height + 10 : 0;
+      var k = Math.min(0.96 * innerWidth / big.naturalWidth, (innerHeight - 76 - capH) / big.naturalHeight, 3);
+      big.style.width = Math.round(big.naturalWidth * k) + 'px';
+      big.style.height = Math.round(big.naturalHeight * k) + 'px';
+    }
+    big.addEventListener('load', fit);
+    big.src = src;
+    document.body.appendChild(box);
+    if (big.complete) fit();
+    x.focus({preventScroll: true});
+  }
+  window.addEventListener('resize', function () { if (box) { var b = box.querySelector('img'); if (b) b.dispatchEvent(new Event('load')); } });
+  window.addEventListener('hashchange', close);
+  window.addEventListener('popstate', close);
+  window.addEventListener('keydown', function (e) {
+    if (!box || e.metaKey || e.ctrlKey || e.altKey) return;
+    e.stopPropagation();
+    e.preventDefault();
+    if (e.key !== 'Shift') close();
+  }, true);
+  function arm(el, getSrc, getAlt) {
+    el.classList.add('esi-zoomable');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.addEventListener('click', function (e) {
+      e.stopPropagation(); e.preventDefault();
+      open(getSrc(), getAlt(), el, getComputedStyle(el).backgroundColor);
+    });
+    el.addEventListener('keydown', function (e) {
+      if (box || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.stopPropagation(); e.preventDefault();
+      open(getSrc(), getAlt(), el, getComputedStyle(el).backgroundColor);
+    });
+  }
+  var n = 0;
+  document.querySelectorAll('section img').forEach(function (img) {
+    if (img.closest('a')) return;
+    arm(img, function () { return img.currentSrc || img.src; }, function () { return img.alt; });
+    n++;
+  });
+  document.querySelectorAll('section figure').forEach(function (fig) {
+    var m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(fig).backgroundImage || '');
+    if (!m || fig.closest('a')) return;
+    var fc = fig.querySelector('figcaption');
+    arm(fig, function () { return new URL(m[1], location.href).href; }, function () { return fc ? fc.textContent.trim() : ''; });
+    n++;
+  });
+  var KEY = 'esi-zoom-hint:' + location.pathname, seen = null;
+  try { seen = localStorage.getItem(KEY); } catch (e) {}
+  if (n && !seen) {
+    window.addEventListener('load', function () {
+      var h = document.createElement('div');
+      h.className = 'esi-zoom-hint';
+      h.textContent = 'คลิกภาพเพื่อดูภาพใหญ่';
+      document.body.appendChild(h);
+      setTimeout(function () { h.remove(); }, 5000);
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    });
+  }
+})();
+</script>
 <!-- /esi-copy -->
 </body></html>
