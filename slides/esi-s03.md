@@ -689,6 +689,50 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 
 ---
 
+## LVGL ต่อ GPIO: ไฟและปุ่มจริงขับ widget บนจอ
+
+<style scoped>.think,.see,.warn{font-size:.68em}</style>
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอไฟจริงกับปุ่มจริง ตัวนับการกดและชื่อปุ่ม SW2" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง <code>aiot-s01-11-lights-and-a-button</code></div>
+</div>
+<div>
+<ol class="steps" style="font-size:.74em">
+<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a> กด <b>Open in Python</b></span></li>
+<li><span>ต่อ Eva Kit ทาง USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator)</span></li>
+<li><span>มองไฟบนบอร์ดวิ่งทีละดวง พร้อมเลขดวงและชื่อไฟบนจอ แล้วดูแถบความสว่างขึ้นลง</span></li>
+<li><span>เมื่อจอรอปุ่ม กดปุ่ม <b>SW2</b> บนบอร์ด ดูตัวนับ กดไปแล้ว (ครั้ง) เพิ่มทุกครั้งที่กด</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ไฟบนบอร์ดกับ widget บนจอเปลี่ยนพร้อมกัน</div>
+<div class="think"><b>เทคนิค LVGL</b> สร้าง <code>ui.Bar</code> กับ <code>ui.Seg7</code> ครั้งเดียว แล้วลูปแก้เฉพาะค่า (<code>bar.value(pct)</code> <code>seg_led.text(...)</code>) และเรียก <code>ui.poll()</code> ทุกก้าวให้จอไม่ค้างระหว่างไฟวิ่ง</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> จอนิ่ง ตัวนับไม่ขยับ กด <b>Program to Device</b> ใหม่ แล้วกดปุ่มตามที่จอบอกชื่อ</div>
+
+---
+
+## LVGL ต่อไมค์: เสียงขับกราฟบนจอ
+
+<style scoped>.think,.see,.warn{font-size:.68em}</style>
+
+<div class="play" style="display:block">
+<ol class="steps" style="font-size:.74em">
+<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s08-03-mic-clap-trigger" target="_blank"><code>aiot-s08-03-mic-clap-trigger</code></a> กด <b>Open in Python</b></span></li>
+<li><span>ต่อ Eva Kit ทาง USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator)</span></li>
+<li><span>อยู่เงียบ ๆ ตอนจอขึ้นข้อความวัดพื้นเสียง รอให้จอวาดกราฟ</span></li>
+<li><span>ตบมือหนึ่งครั้งใกล้บอร์ด ดูเส้นฟ้ากระโดดข้ามเส้นแดง ตัวนับ ตบไปแล้ว (ครั้ง) เพิ่ม และไฟสลับ</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> เส้นฟ้าพุ่งข้ามเส้นแดงเป็นแท่งเดียวต่อการตบหนึ่งครั้ง</div>
+<div class="think"><b>เทคนิค LVGL</b> <code>ui.Chart</code> มีสองเส้น (<code>add_series</code>) ป้อนจุดใหม่ทีละหน้าต่างด้วย <code>set_next</code> ไม่สร้างกราฟใหม่ ตัวนับ <code>seg.text(...)</code> เปลี่ยนเฉพาะตอนตบ</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ตบแล้วตัวนับไม่ขึ้น ตบให้ดังกว่าเดิมหรือเข้าใกล้บอร์ด เกณฑ์วัดจากความเงียบของห้องนี้ ถ้าห้องเสียงดังตอนวัด กด <b>Program to Device</b> ใหม่แล้วอยู่เงียบ ๆ</div>
+
+---
+
 ## กิจกรรม 2 จอสั่งของจริง และของจริงขึ้นจอ (ต่อ)
 
 <style scoped>.see{font-size:.68em}</style>
