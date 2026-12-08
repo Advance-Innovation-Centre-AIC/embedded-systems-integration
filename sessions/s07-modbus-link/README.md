@@ -36,7 +36,7 @@
 | กิจกรรม 2 อ่านตารางรีจิสเตอร์สี่ชนิด | `modbus-tank-pump` และ [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) (อ่านใน Emulator เท่านั้น ไม่มีบน Eva Kit) | ช่างอ่านค่าดิบ 74 ของมอเตอร์ว่าคือ 7.4 A |
 | ยืนยันก่อนสั่งเครื่อง (LVGL ขั้น 6) และจอแย่ vs จอดี | [`aiot-s04-13-confirm-before-acting`](https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting) (Eva Kit) เทียบ `modbus-register-browser` กับ `modbus-motor-faceplate` | ช่างหน้างานสั่งได้โดยไม่ต้องรู้เลขรีจิสเตอร์ และปุ่มแยกกันทำให้กดผิดน้อยลง |
 | กิจกรรม 3 ส่งค่าจาก Eva Kit ไปจอ reTerminal | [`eva_field_node.py`](examples/eva_field_node.py) (ต้นแบบ `aiot-s10-08-real-sensor-leaves-the-board`) | ตัวส่งหน้างานส่งระดับน้ำไปจอห้องควบคุม |
-| กิจกรรม 4 ทำให้จอบอกว่าข้อมูลขาด | [`reterminal_panel.py`](examples/reterminal_panel.py) และภารกิจ Scene ที่เกี่ยวข้อง `plc_offline` (ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-farm-scene-mid` อ่านและรันใน Emulator เท่านั้น ไม่ใช่ไฟล์นี้) | จอห้องควบคุมไม่โชว์ค่าเก่าเหมือนเป็นค่าปกติ |
+| กิจกรรม 4 ทำให้จอบอกว่าข้อมูลขาด | [`reterminal_panel.py`](examples/reterminal_panel.py) | จอห้องควบคุมไม่โชว์ค่าเก่าเหมือนเป็นค่าปกติ |
 | งานรวม เพิ่มค่าใหม่ 1 ค่าแล้ววาดแผนที่ข้อมูล และเพิ่มเติม C (ตัวอย่างเปิดโลก) | [`modbus-line-overview`](https://ide.bentoedge.com/?example=modbus-line-overview) (ไม่มีบน Eva Kit) | ทำจอสายงานของเราให้บอกที่มาของทุกตัวเลข |
 
 ### คำศัพท์ 5 คำ
@@ -56,7 +56,7 @@
 | เวลา | ช่วง | ใครทำอะไร |
 |---|---|---|
 | 0:00 | ดูคลิปเพื่อนและโค้ชสุ่มถามสด | เปิดคลิปความรู้ของคาบ 6 หัวข้อละ 1 คลิป ถามคนละ 1 ข้อ |
-| 0:10 | ปูพื้นก่อนลงมือ 3 ภาพ ภาพละราว 4 นาที (โค้ชทำ 1 นาที ผู้เรียนลอง 3 นาที) | ① รีจิสเตอร์สี่ชนิด (ต่อจากคาบ 1): โค้ชทวนว่าปั๊ม P-2 หยุดเองเพราะ PLC ตัดสินเอง ผู้เรียนเปิดฟาร์มผักใน BENTO Scene ยกค่าตั้ง Level sp เป็น 950 แล้วลองแก้แถวถังสูง ② ค่าดิบกับหน่วย: ผู้เรียนเปิด `modbus-register-browser` เทียบ raw กับ value ③ อ่านกลับยืนยัน: ผู้เรียนเปิด `modbus-tank-pump` แตะ + สองครั้งแล้วหาบรรทัดอ่าน `level_sp` กลับ วิดีโอ Modbus 3 คลิปดูเป็นการบ้าน |
+| 0:10 | ปูพื้นก่อนลงมือ 3 ภาพ ภาพละราว 4 นาที (โค้ชทำ 1 นาที ผู้เรียนลอง 3 นาที) | ① รีจิสเตอร์สี่ชนิด (ต่อจากคาบ 1): โค้ชทวนว่าปั๊ม P-2 หยุดเองเพราะ PLC ตัดสินเอง โค้ชสาธิตในฟาร์มผักของ BENTO Scene ว่าตั้ง Level sp เป็น 950 แล้วไฟ ถังสูง เปลี่ยนอย่างไร ② ค่าดิบกับหน่วย: ผู้เรียนเปิด `modbus-register-browser` เทียบ raw กับ value ③ อ่านกลับยืนยัน: ผู้เรียนเปิด `modbus-tank-pump` แตะ + สองครั้งแล้วหาบรรทัดอ่าน `level_sp` กลับ วิดีโอ Modbus 3 คลิปดูเป็นการบ้าน |
 | 0:30 | ลงมือ: กิจกรรม 1 และ 2 ตามลำดับ (Modbus) แล้วอ่านกรอบ 12 ไบต์ ยืนยันก่อนสั่งเครื่อง และจอแย่ vs จอดี | ทำคนเดียวบน reTerminal ของตัวเอง บอร์ดมีปัญหา: Run on Emulator |
 | 1:20 | พัก 10 นาที | |
 | 1:30 | ลงมือ: กิจกรรม 3 และ 4 ตามลำดับ (จาก Eva ถึง reTerminal) | ตั้ง `DESK` แล้ว Eva กับ reTerminal ลงบอร์ดจริงของตัวเอง บอร์ดมีปัญหา: รันคู่ไฟล์เริ่มต้นใน Emulator สองแท็บ |
@@ -66,11 +66,11 @@
 ## 3. เตรียมสนาม (ทำก่อนเริ่มกิจกรรม)
 
 - [ ] เปิด <https://ide.bentoedge.com> ในโน้ตบุ๊ก (ครั้งแรกมีหน้า EULA ให้กดยอมรับ) ทุกกิจกรรมเริ่มใน BENTO Emulator ได้
-- [ ] (โค้ช) reTerminal ต่อ IDE ด้วย PIN แล้ว (เหมือนคาบ 6) เพื่อสาธิต ถ้าไม่พร้อมใช้ภาพจาก Emulator
+- [ ] reTerminal ของเราเปิดอยู่และมี BENTO PIN แล้ว (คาบ 6) เราจับคู่กับ IDE เองครั้งแรกตามขั้นในข้อ ③ (หน้า (2/4)) บอร์ดมีปัญหา: ใช้ Run on Emulator
 - [ ] ถ้ามี Eva Kit: เสียบสาย USB กด **Connect** แล้วแตะการ์ด **Wi-Fi Setting** บนจอ Eva ต่อ Wi-Fi ของห้อง ถ้าไม่มี ทำกิจกรรม 3 และ 4 ใน Emulator
 - [ ] **ชื่อผู้ใช้จาก /me รหัสผ่านจากบัตร:** เปิดหน้า /me ของโบรกเกอร์ห้องเรียน (ลิงก์อยู่ใน [ค่าที่ต้องใช้](../../tracks/CLASS_BROKER_th.md) ข้อ 0) เข้าด้วยบัญชี Google แล้วจดชื่อผู้ใช้ `<ชื่อผู้ใช้>` (พิมพ์เล็ก) และรหัสผ่านของเรา (ใช้รหัสบนบัตรที่ผู้สอนแจก ถ้าไม่ได้รับบัตร บัตรหาย หรือลืม กด **ขอรหัสผ่าน MQTT ใหม่** ที่หน้านั้น รหัสเดิมจะใช้ไม่ได้ทันที และอุปกรณ์ที่ต่ออยู่จะหลุด รหัสใหม่แสดงครั้งเดียว เก็บในโปรแกรมจัดการรหัสผ่านของเรา) ถ้าไม่เห็นบัญชีของตัวเอง แจ้งผู้สอน ดู [ค่าที่ต้องใช้](../../tracks/CLASS_BROKER_th.md) ข้อ 0 **ห้ามเขียนรหัสผ่านลงไฟล์ที่จะ commit หรือแชร์**
-- [ ] จดเลขโต๊ะ 2 หลัก ใช้ตั้ง `DESK` ทั้งสองไฟล์ topic ของเราจะเป็น `bento/<ชื่อผู้ใช้>/eva-07/field` และ client id ของ reTerminal จะเป็น `bento-esi-ret-07`
-- [ ] เปิดไฟล์เริ่มต้นค้างไว้: [`examples/eva_field_node.py`](examples/eva_field_node.py) (ลง Eva Kit หรือรันใน Emulator) และ [`examples/reterminal_panel.py`](examples/reterminal_panel.py) (รันในแท็บ Emulator แบบ reTerminal โค้ชลงบอร์ดจริงให้ดู)
+- [ ] จดเลขโต๊ะ 2 หลัก ใช้ตั้ง `DESK` ทั้งสองไฟล์ topic ของเราจะเป็น `bento/<ชื่อผู้ใช้>/eva-<DESK>/field` และ client id ของ reTerminal จะเป็น `bento-esi-ret-<DESK>` ตัวอย่างโต๊ะ 12: `eva-12` และ `bento-esi-ret-12`
+- [ ] เปิดไฟล์เริ่มต้นค้างไว้: [`examples/eva_field_node.py`](examples/eva_field_node.py) (ลง Eva Kit หรือรันใน Emulator) และ [`examples/reterminal_panel.py`](examples/reterminal_panel.py) (ลง reTerminal ของเรา บอร์ดมีปัญหา: รันในแท็บ Emulator แบบ reTerminal)
 - [ ] เก็บไฟล์ .zip ของจอจากคาบ 6 ไว้ใกล้มือ (ใช้ในคาบ 8)
 
 ### ได้ PLC และ broker จากไหน (ก่อนเรียน BENTO Scene ในคาบ 9)
@@ -92,7 +92,7 @@
 ทุกกิจกรรมเริ่มที่บอร์ดจริงด้วย **Program to Device** ส่วน **Run on Emulator** เป็นทางสำรองเมื่อบอร์ดมีปัญหา แต่ละกิจกรรมเริ่มด้วย **ทาย** 1 ประโยคก่อนรัน แล้วรัน อ่าน แก้ 1 จุด และทำเอง ทุกขั้นมีภาพของตัวเอง เลขในภาพตรงกับเลขขั้น
 
 ### ปูพื้นและลองเล่น (0:10 ถึง 0:30)
-- [ ] **① รีจิสเตอร์สี่ชนิด:** ใน BENTO Scene ฟาร์มผัก แท็บ **ค่าตั้ง** ดับเบิลคลิก Level sp พิมพ์ 950 กด Enter แล้วลองคลิกแก้แถว ถังสูง จบแล้วคืน Level sp เป็น 600 และสวิตช์ ทำงานปั๊ม เป็น 0 แถวถังสูงแก้ได้ไหม: ______
+- [ ] **① รีจิสเตอร์สี่ชนิด (โค้ชสาธิตใน BENTO Scene ฟาร์มผัก):** โค้ชตั้ง Level sp เป็น 950 ให้ดูไฟ ถังสูง แล้วคืน Level sp เป็น 600 และสวิตช์ ทำงานปั๊ม เป็น 0 เราดูและตอบ: แถว ถังสูง (Discrete input) คนเขียนแก้ได้ไหม: ______
 
   <img src="../../slides/img/steps/s07/s07-p08-regnames.webp" alt="ตาราง name, table address, raw, value ของ modbus-register-browser เช่น coil 0 disc 1 hold 0 in 0" width="480">
 
@@ -111,16 +111,16 @@
 
   **ควรเห็น** แถบล่างสุดของ BENTO IDE ขึ้น **BENTO RPi (reTerminal)**
 
-  <img src="../../slides/img/steps/s07/s07-st-reg.webp" alt="เลข 5 การ์ดตัวอย่างที่เปิดจากลิงก์ เลข 6 ปุ่ม Open in Python เลข 7 บรรทัด 1 SCENE_IP เลข 8 ปุ่ม Run on Emulator" width="560"> <!-- emu-ok: Emulator-only try-it (simulated PLC of the Emulator) -->
+  <img src="../../slides/img/steps/s07/s07-st-reg.webp" alt="เลข 5 การ์ดตัวอย่างที่เปิดจากลิงก์ เลข 6 ปุ่ม Open in Python เลข 7 บรรทัด 1 SCENE_IP เลข 8 ปุ่ม Run on Emulator" width="560">
 
   *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น*
 
-  - **ขั้น 5** ใน **Chrome** กดลิงก์ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser)
+  - **ขั้น 5** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (การ์ดตัวอย่างเปิดในแท็บใหม่)
   - **ขั้น 6** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
   - **ขั้น 7** ใน **BENTO IDE** บรรทัด 1 พิมพ์ `127.0.0.1` ในเครื่องหมายคำพูดของ `SCENE_IP`
-  - **ขั้น 8** ใน **BENTO IDE** เหนือช่องโค้ด กด **▶ Run on Emulator** <!-- emu-ok: Emulator-only try-it (simulated PLC of the Emulator) -->
+  - **ขั้น 8** ใน **BENTO IDE** เหนือช่องโค้ด กด **▶ Run on Emulator**
 
-  **ควรเห็น** หัวจอ Emulator ขึ้น "PLC 127.0.0.1 ตอบ แต่ค่าไม่ตรงชุด industry" ตาราง 8 แถว
+  **ควรเห็น** ตาราง 8 แถว หัวจอขึ้นป้ายเหลือง "PLC 127.0.0.1 ตอบ แต่ค่าไม่ตรงชุด industry" (ป้ายนี้ปกติใน Emulator ไม่ใช่ข้อผิดพลาด)
 
   **ถ้าไม่เห็นแบบนี้:** จอขึ้น "ต่อ PLC ไม่ได้" แปลว่า `SCENE_IP` ยังว่าง ใส่แล้วรันใหม่
 
@@ -128,60 +128,91 @@
 
   *ภาพจาก BENTO Emulator [modbus-register-browser](https://ide.bentoedge.com/?example=modbus-register-browser) คุยกับ PLC จำลองของ Emulator เลขในภาพตรงกับขั้น*
 
+  - **ขั้น 1** ที่จอ **Emulator** อ่านป้ายเหลืองใต้หัวจอ: PLC ตอบแล้ว
   - **ขั้น 2** ที่จอ **Emulator** อ่านคอลัมน์ **raw** กับ **value** ทีละแถว หาแถวที่ค่าดิบถูกคูณก่อนแสดง
   - **ขั้น 3** ที่จอ **Emulator** ดูแถว `power_kw` ใช้สองช่องติดกัน: `in 8` กับ `in 9`
   - **ขั้น 4** ที่จอ **Emulator** ดูบรรทัดล่าง: อ่านสำเร็จ ผิดพลาด และรอบละกี่ ms
 
   **ควรเห็น** `batch_target` ค่าดิบ 500 × 100 = 50000 btl ส่วน `power_kw` สองช่อง 16461 37224 รวมเป็น 3.212 kW ป้ายเหลืองเพราะ PLC จำลองของ Emulator คนละโรงงานกับ Scene
 
-  **ถ้าไม่เห็นแบบนี้:** ป้ายเหลืองไม่ใช่ข้อผิดพลาด ถ้าบรรทัดล่าง "ผิดพลาด" เดินขึ้น กด **Stop** แล้ว **▶ Run on Emulator** ใหม่ reTerminal จริงต้องต่อ Scene ตามหัวข้อ "เพิ่มเติม A" ด้านล่าง <!-- emu-ok: Emulator-only try-it (simulated PLC of the Emulator) -->
+  **ถ้าไม่เห็นแบบนี้:** ป้ายเหลืองไม่ใช่ข้อผิดพลาด ถ้าบรรทัดล่าง "ผิดพลาด" เดินขึ้น กด **Stop** แล้ว **▶ Run on Emulator** ใหม่ reTerminal จริงต้องต่อ Scene ตามหน้า "เพิ่มเติม A: ต่อ Scene เปิด Modbus ให้ reTerminal"
 
 - [ ] **③ อ่านกลับยืนยัน:** ปุ่มแค่ขอเขียน ตัวเลขบนจอมาจากการอ่านกลับจาก PLC
 
-  <img src="../../slides/img/steps/s07/s07-st-tankopen.webp" alt="เลข 1 การ์ดตัวอย่างสถานีสูบน้ำ เลข 2 ปุ่ม Open in Python เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม Replace เลข 5 ปุ่ม OK ของกล่อง Upload Successful" width="560">
+  **(1/4) เปิดและส่ง**
 
-  *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น กล่อง Replace/Upload ถ่ายจาก Eva Kit จริง ชื่อโปรแกรมของคุณจะต่างไป*
+  <img src="../../slides/img/steps/s07/s07-st-tankopen.webp" alt="เลข 1 การ์ดตัวอย่างสถานีสูบน้ำ เลข 2 ปุ่ม Open in Python เลข 3 ปุ่ม Program to Device เลข 4 การ์ด Program your BENTO RPi ช่องเลข PIN ถูกปิด" width="560">
 
-  - **ขั้น 1** ใน **Chrome** กดลิงก์ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump)
+  *ภาพจาก BENTO IDE เลข PIN ถูกปิดไว้*
+
+  - **ขั้น 1** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (การ์ดตัวอย่างเปิดในแท็บใหม่)
   - **ขั้น 2** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
-  - **ขั้น 3** ใน **BENTO IDE** บนซ้าย กด **Program to Device** (ต่อ reTerminal ด้วย PIN เหมือนคาบ 6)
-  - **ขั้น 4** ใน **BENTO IDE** ถ้าขึ้นกล่อง **Replace … on the board?** กด **Replace**
-  - **ขั้น 5** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
+  - **ขั้น 3** ใน **BENTO IDE** บนซ้าย กด **Program to Device**
+  - **ขั้น 4** ใน **BENTO IDE** อ่านเลข PIN 6 หลักบนการ์ด **Program your BENTO RPi** (ครั้งแรกครั้งเดียว)
 
-  **ควรเห็น** จอ reTerminal ขึ้น "สถานีสูบน้ำ T-201"
+  **ควรเห็น** การ์ด PIN นับเวลา 2 นาที ผู้เรียนจับคู่เองในหน้าถัดไป
 
-  **ถ้าไม่เห็นแบบนี้:** บอร์ดมีปัญหา: **▶ Run on Emulator**
+  **ถ้าไม่เห็นแบบนี้:** ไม่ขึ้นการ์ด PIN (จับคู่ไว้แล้ว): ข้ามไปขั้น 11 · บอร์ดมีปัญหา: **▶ Run on Emulator**
 
-  <img src="../../slides/img/steps/s07/s07-st-tankread.webp" alt="เลข 6 ปุ่มบวกของระดับที่ตั้ง เลข 7 บรรทัด 546 เขียน level_sp เลข 8 บรรทัด 551 อ่านกลับ level_sp" width="560">
+  **(2/4) จับคู่ครั้งแรกที่จอ reTerminal**
+
+  <img src="../../slides/img/steps/s07/s07-st-pair.webp" alt="เลข 5 ปุ่ม Settings บนหน้า Home เลข 6 รายการ BENTO IDE เลข 7 ช่อง PIN from BENTO IDE เลข 8 ช่อง Enter your BENTO PIN เลข 9 ปุ่ม OK" width="560">
+
+  *ภาพจากจอ reTerminal จริง เลข IP และชื่อสถานที่ถูกปิดไว้*
+
+  - **ขั้น 5** ที่จอ **reTerminal** หน้า Home แตะ **Settings** (ล่างขวา)
+  - **ขั้น 6** ที่จอ **reTerminal** รายการซ้าย แตะ **BENTO IDE**
+  - **ขั้น 7** ที่จอ **reTerminal** พิมพ์ PIN 6 หลักจาก IDE ในช่อง **PIN from BENTO IDE**
+  - **ขั้น 8** ที่จอ **reTerminal** กล่อง **Enter your BENTO PIN** พิมพ์ PIN ของเครื่อง (ถามโค้ช)
+  - **ขั้น 9** ที่จอ **reTerminal** แตะ **OK**
+
+  **ควรเห็น** จอ reTerminal บอกให้กลับไปยืนยันใน BENTO IDE
+
+  **ถ้าไม่เห็นแบบนี้:** เครื่องยังไม่มี BENTO PIN หรือ PIN หมดเวลา: เรียกโค้ช แล้วกด Program to Device ใหม่
+
+  **(3/4) ยืนยันบอร์ด**
+
+  <img src="../../slides/img/steps/s07/s07-st-confirmrt.webp" alt="เลข 10 ปุ่ม Yes ของกล่อง Is this your board เลข 11 ปุ่ม OK ของกล่อง Upload Successful" width="560">
 
   *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น*
 
-  - **ขั้น 6** ที่จอ **reTerminal** แตะ **+** สองครั้ง
-  - **ขั้น 7** ใน **BENTO IDE** เลื่อนหาบรรทัด 546 `sp = min(100, ...)`
-  - **ขั้น 8** ใน **BENTO IDE** เลื่อนต่อถึงบรรทัด 551 ใน `refresh()`
+  - **ขั้น 10** ใน **BENTO IDE** กล่อง **Is this your board?** เทียบชื่อกับจอ reTerminal แล้วกด **Yes**
+  - **ขั้น 11** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
 
-  **ควรเห็น** ปุ่มแค่ขอเขียน ตัวเลขบนจอมาจากการ **อ่านกลับ** จาก PLC ทุกรอบ
+  **ควรเห็น** จอ reTerminal ขึ้น "สถานีสูบน้ำ T-201" ครั้งต่อไป Program to Device ขึ้นแค่ **Upload Successful**
+
+  **ถ้าไม่เห็นแบบนี้:** บอร์ดมีปัญหา: **▶ Run on Emulator**
+
+  **(4/4) กด + แล้วหาบรรทัด**
+
+  <img src="../../slides/img/steps/s07/s07-st-tankread.webp" alt="เลข 12 ปุ่มบวกของระดับที่ตั้ง เลข 13 บรรทัด 547 write level_sp เลข 14 บรรทัด 551 อ่านกลับ level_sp" width="560">
+
+  *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น*
+
+  - **ขั้น 12** ที่จอ **reTerminal** แตะ **+** สองครั้ง
+  - **ขั้น 13** ใน **BENTO IDE** เลื่อนหาบรรทัด 547 `write("level_sp", sp)`
+  - **ขั้น 14** ใน **BENTO IDE** เลื่อนต่อถึงบรรทัด 551 ใน `refresh()`
+
+  **ควรเห็น** "ระดับที่ตั้ง" 60% → 70% ตัวเลขนี้มาจากการ **อ่านกลับ** จาก PLC
 
 ### กิจกรรม 1 ดูปั๊มตัดสินใจเอง (`modbus-tank-pump`)
 - **เป้า:** เห็นว่าบอร์ดแค่ตั้งค่าและเฝ้าดู ส่วน PLC เป็นคนตัดสินใจ
 - **ทาย:** ถ้าปล่อยคำสั่งปั๊ม "เปิด" ไว้ ปั๊มจะเดินตลอดไหม
 - **ทำ:**
 
-  <img src="../../slides/img/steps/s07/s07-st-act1.webp" alt="เลข 1 การ์ดตัวอย่าง เลข 2 ปุ่ม Open in Python เลข 3 แท็บ Python เลข 4 ปุ่ม Program to Device เลข 5 ปุ่ม Replace เลข 6 ปุ่ม OK ของกล่อง Upload Successful เลข 7 ป้าย SIM PLC จำลองในไฟล์" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-act1.webp" alt="เลข 1 การ์ดตัวอย่าง เลข 2 ปุ่ม Open in Python เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม OK ของกล่อง Upload Successful เลข 5 ป้าย SIM PLC จำลองในไฟล์" width="560">
 
-  *ภาพจาก BENTO IDE และ BENTO Emulator (จอเดียวกับบนบอร์ด) เลขในภาพตรงกับขั้น กล่อง Replace/Upload ถ่ายจาก Eva Kit จริง ชื่อโปรแกรมของคุณจะต่างไป*
+  *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น*
 
-  - **ขั้น 1** ใน **Chrome** กดลิงก์ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump)
+  - **ขั้น 1** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (การ์ดตัวอย่างเปิดในแท็บใหม่)
   - **ขั้น 2** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
-  - **ขั้น 3** ใน **BENTO IDE** บนกลาง กดแท็บ **Python**
-  - **ขั้น 4** ใน **BENTO IDE** บนซ้าย กด **Program to Device**
-  - **ขั้น 5** ใน **BENTO IDE** ถ้าขึ้นกล่อง **Replace … on the board?** กด **Replace**
-  - **ขั้น 6** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
-  - **ขั้น 7** ที่จอ **reTerminal** ดูป้ายขวาบน
+  - **ขั้น 3** ใน **BENTO IDE** บนซ้าย กด **Program to Device**
+  - **ขั้น 4** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
+  - **ขั้น 5** ที่จอ **reTerminal** ดูป้ายขวาบน
 
   **ควรเห็น** ป้าย "SIM PLC จำลองในไฟล์" (บรรทัด 1 `SCENE_IP = ""` ปล่อยว่าง)
 
-  **ถ้าไม่เห็นแบบนี้:** ไม่ขึ้นกล่อง Replace ให้ข้ามขั้น 5 · บอร์ดมีปัญหา: **▶ Run on Emulator**
+  **ถ้าไม่เห็นแบบนี้:** ขึ้นการ์ด PIN: จับคู่ตามหน้า "ลองเล่น: ตัวเลขบนจอมาจาก PLC ไม่ใช่จากปุ่ม (2/4)" · บอร์ดมีปัญหา: **▶ Run on Emulator**
 
   <img src="../../slides/img/steps/s07/s07-st-act1b.webp" alt="เลข 1 แถวคำสั่งปั๊ม เลข 2 ปุ่มลบ เลข 3 ปุ่มบวก เลข 4 แถวอัตราไหล" width="560">
 
@@ -197,8 +228,6 @@
   **ถ้าไม่เห็นแบบนี้:** คำสั่งปั๊มขึ้น ปิด แตะปุ่ม **ปั๊ม เปิด / ปิด** หนึ่งครั้ง
 
 - **ควรเห็น:** แถวอัตราไหลเปลี่ยนจาก 40.0 L/min เป็น 0.0 ขณะแถวคำสั่งปั๊มยังขึ้น เปิด
-- **ผ่านเมื่อ:** นักกีฬาเห็นบน Emulator ว่าปั๊มหยุดเองเมื่อน้ำถึงระดับตั้ง ขณะที่แถวคำสั่งปั๊มยังขึ้น เปิด และอธิบายได้ว่า Coil 1 ทำหน้าที่อะไร
-- **แก้ 1 จุด:** ปั๊มเดินใหม่เมื่อน้ำต่ำกว่า `sp - 2` ใน `sim_step()` เดาก่อนว่าถ้าเปลี่ยนเป็น `sp - 10` ปั๊มจะเดินถี่ขึ้นหรือห่างขึ้น แล้วลองดู
 - **ติดขัด:** แตะ + แล้วปั๊มยังไม่เดินใหม่ ให้แตะต่อจนระดับที่ตั้งสูงกว่าระดับน้ำ 5 % ขึ้นไป ปั๊มเดินใหม่เมื่อน้ำต่ำกว่า `sp - 2`
 
 ### กิจกรรม 2 อ่านตารางรีจิสเตอร์สี่ชนิดให้ออก (`modbus-tank-pump` และ `modbus-motor-faceplate`)
@@ -226,30 +255,29 @@
   | `level` | | | | | | 599 คือ ___ % |
   | `flow` | | | | | | 400 คือ ___ L/min |
 
-  <img src="../../slides/img/steps/s07/s07-st-act2b.webp" alt="เลข 3 บรรทัด 69 LEVEL_STEP เลข 4 ปุ่ม Program to Device เลข 5 ปุ่ม Replace เลข 6 ปุ่ม OK ของกล่อง Upload Successful เลข 7 ปุ่มบวกบนจอ" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-act2b.webp" alt="เลข 3 บรรทัด 69 LEVEL_STEP เลข 4 ปุ่ม Program to Device เลข 5 ปุ่ม OK ของกล่อง Upload Successful เลข 6 ปุ่มบวกบนจอ" width="560">
 
-  *ภาพจาก BENTO IDE และ BENTO Emulator (จอเดียวกับบนบอร์ด) เลขในภาพตรงกับขั้น กล่อง Replace/Upload ถ่ายจาก Eva Kit จริง ชื่อโปรแกรมของคุณจะต่างไป*
+  *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น*
 
   - **ขั้น 3** ใน **BENTO IDE** บรรทัด 69 `LEVEL_STEP = 5` แก้เป็น `10`
-  - **ขั้น 4** ใน **BENTO IDE** กด **Program to Device**
-  - **ขั้น 5** ใน **BENTO IDE** ถ้าขึ้นกล่อง **Replace … on the board?** กด **Replace**
-  - **ขั้น 6** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
-  - **ขั้น 7** ที่จอ **reTerminal** แตะ **+** ดูว่าขยับทีละเท่าไร
+  - **ขั้น 4** ใน **BENTO IDE** บนซ้าย กด **Program to Device**
+  - **ขั้น 5** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
+  - **ขั้น 6** ที่จอ **reTerminal** แตะ **+** ดูว่าขยับทีละเท่าไร
 
   **ควรเห็น** ระดับที่ตั้งขยับทีละ 10
 
   **ถ้าไม่เห็นแบบนี้:** ยังไม่ได้กด Program to Device หลังแก้บรรทัด 69 · บอร์ดมีปัญหา: **▶ Run on Emulator**
 
-  <img src="../../slides/img/steps/s07/s07-st-act2c.webp" alt="เลข 8 การ์ดตัวอย่างมอเตอร์ เลข 9 ปุ่ม Open in Python เลข 10 ปุ่ม Program to Device เลข 11 ปุ่ม Replace เลข 12 ปุ่ม OK ของกล่อง Upload Successful เลข 13 บรรทัด 79 current" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-act2c.webp" alt="เลข 7 การ์ดตัวอย่างมอเตอร์ เลข 8 ปุ่ม Open in Python เลข 9 ปุ่ม Program to Device เลข 10 ปุ่ม OK ของกล่อง Upload Successful เลข 11 บรรทัด 79 current เลข 12 ช่องกระแส A บนจอ" width="560">
 
-  *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น กล่อง Replace/Upload ถ่ายจาก Eva Kit จริง ชื่อโปรแกรมของคุณจะต่างไป*
+  *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น*
 
-  - **ขั้น 8** ใน **Chrome** กดลิงก์ [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate)
-  - **ขั้น 9** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
-  - **ขั้น 10** ใน **BENTO IDE** กด **Program to Device**
-  - **ขั้น 11** ใน **BENTO IDE** ถ้าขึ้นกล่อง **Replace … on the board?** กด **Replace**
-  - **ขั้น 12** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
-  - **ขั้น 13** ใน **BENTO IDE** บรรทัด 79 ดูว่า `current` อยู่ตารางไหน
+  - **ขั้น 7** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) (การ์ดตัวอย่างเปิดในแท็บใหม่)
+  - **ขั้น 8** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
+  - **ขั้น 9** ใน **BENTO IDE** บนซ้าย กด **Program to Device**
+  - **ขั้น 10** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
+  - **ขั้น 11** ใน **BENTO IDE** บรรทัด 79 ดูว่า `current` อยู่ตารางไหน
+  - **ขั้น 12** ที่จอ **reTerminal** ดูช่อง **กระแส (A)**
 
   **ผ่านเมื่อ** ตารางถูก (โค้ชสุ่ม 3 แถว) และตอบได้ว่าค่าดิบ 74 คือ 7.4 A เพราะเก็บเป็นสิบเท่า
 
@@ -262,49 +290,58 @@
 - **ทาย:** ถ้ากล่องเขียนแค่ "ยืนยันไหม" คนหน้าเครื่องจะหยุดคิดก่อนกดไหม
 - **ทำ:**
 
-  **ก่อนเริ่ม** เสียบ USB และเลือกบอร์ด PSoC Edge Eval Kit (กิจกรรม 3 ขั้น 1–3)
+  <img src="../../slides/img/steps/s07/s07-st-board.webp" alt="เลข 1 สาย USB ที่ช่อง KITPROG3 เลข 2 ปุ่ม Welcome เลข 3 การ์ด PSoC Edge Eval Kit เลข 4 ปุ่มกากบาท" width="560">
 
-  <img src="../../slides/img/steps/s07/s07-st-confirm.webp" alt="เลข 1 การ์ดตัวอย่าง เลข 2 ปุ่ม Open in Python เลข 3 ปุ่ม Connect เลข 4 แถว KitProg3 เลข 5 ปุ่ม Connect ในกล่อง" width="420">
+  *ภาพบอร์ดจาก KIT_PSE84_EVAL user guide (Infineon) และภาพจาก BENTO IDE*
+
+  - **ขั้น 1** ที่บอร์ด **Eva Kit** เสียบ USB ช่อง **KITPROG3 USB** (บนซ้าย)
+  - **ขั้น 2** ใน **BENTO IDE** แถบบนสุด กด **Welcome**
+  - **ขั้น 3** ใน **BENTO IDE** กดการ์ด **PSoC Edge Eval Kit**
+  - **ขั้น 4** ใน **BENTO IDE** มุมขวาบนของหน้าต่าง กด ✕
+
+  **ควรเห็น** แถบล่างของ IDE ขึ้น **PSoC Edge Eval Kit**
+
+  <img src="../../slides/img/steps/s07/s07-st-confirm.webp" alt="เลข 5 การ์ดตัวอย่าง เลข 6 ปุ่ม Open in Python เลข 7 ปุ่ม Connect เลข 8 แถว KitProg3 เลข 9 ปุ่ม Connect ในกล่อง" width="480">
 
   *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น*
 
-  - **ขั้น 1** ใน **Chrome** กดลิงก์ [`aiot-s04-13-confirm-before-acting`](https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting)
-  - **ขั้น 2** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
-  - **ขั้น 3** ใน **BENTO IDE** มุมขวาบน กด **Connect**
-  - **ขั้น 4** ใน **Chrome** กล่องเลือกพอร์ต คลิกแถว **KitProg3**
-  - **ขั้น 5** ใน **Chrome** กล่องเดียวกัน กด **Connect**
+  - **ขั้น 5** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`aiot-s04-13-confirm-before-acting`](https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting) (การ์ดตัวอย่างเปิดในแท็บใหม่)
+  - **ขั้น 6** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
+  - **ขั้น 7** ใน **BENTO IDE** มุมขวาบน กด **Connect**
+  - **ขั้น 8** ใน **Chrome** กล่องเลือกพอร์ต คลิกแถว **KitProg3**
+  - **ขั้น 9** ใน **Chrome** กล่องเดียวกัน กด **Connect**
 
   **ควรเห็น** มุมขวาบนของ IDE ขึ้น **Connected**
 
-  <img src="../../slides/img/steps/s07/s07-st-confirm2.webp" alt="เลข 6 ปุ่ม Program to Device เลข 7 ปุ่ม Replace เลข 8 ปุ่ม OK ของกล่อง Upload Successful เลข 9 ปุ่มเปิดพัดลม เลข 10 ปุ่มตกลง" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-confirm2.webp" alt="เลข 10 ปุ่ม Program to Device เลข 11 ปุ่ม Replace เลข 12 ปุ่ม OK ของกล่อง Upload Successful เลข 13 ปุ่มเปิดพัดลม เลข 14 ปุ่มตกลง" width="560">
 
-  *ภาพจาก BENTO IDE และ BENTO Emulator (จอเดียวกับบนบอร์ด) เลขในภาพตรงกับขั้น กล่อง Replace/Upload ถ่ายจาก Eva Kit จริง ชื่อโปรแกรมของคุณจะต่างไป*
+  *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น กล่อง Replace ถ่ายจาก Eva Kit จริง ชื่อโปรแกรมของคุณจะต่างไป*
 
-  - **ขั้น 6** ใน **BENTO IDE** บนซ้าย กด **Program to Device**
-  - **ขั้น 7** ใน **BENTO IDE** ถ้าขึ้นกล่อง **Replace … on the board?** กด **Replace**
-  - **ขั้น 8** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
-  - **ขั้น 9** ที่จอ **Eva Kit** แตะ **เปิดพัดลม**
-  - **ขั้น 10** ที่จอ **Eva Kit** อ่านกล่อง แล้วแตะ **ตกลง**
+  - **ขั้น 10** ใน **BENTO IDE** บนซ้าย กด **Program to Device**
+  - **ขั้น 11** ใน **BENTO IDE** ถ้าขึ้นกล่อง **Replace … on the board?** กด **Replace**
+  - **ขั้น 12** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
+  - **ขั้น 13** ที่จอ **Eva Kit** แตะ **เปิดพัดลม**
+  - **ขั้น 14** ที่จอ **Eva Kit** อ่านกล่อง แล้วแตะ **ตกลง**
 
-  **ควรเห็น** กล่องยืนยันบอกว่า "พัดลมจะเริ่มหมุนทันที" ก่อนสั่งจริง
+  **ควรเห็น** ก่อนสั่ง กล่องบอก "พัดลมจะเริ่มหมุนทันที" หลังแตะตกลง จอขึ้น **ตอนนี้: พัดลมหมุนอยู่**
 
   **ถ้าไม่เห็นแบบนี้:** บอร์ดมีปัญหา: **▶ Run on Emulator** แล้วคลิกแทนแตะ
 
   **แก้ 1 จุด**
 
-  <img src="../../slides/img/steps/s07/s07-st-confirm3.webp" alt="เลข 11 บรรทัด 75 mb.text เลข 12 ปุ่ม Program to Device เลข 13 ปุ่ม Replace เลข 14 ปุ่ม OK ของกล่อง Upload Successful เลข 15 ปุ่มเปิดพัดลม" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-confirm3.webp" alt="เลข 15 บรรทัด 75 mb.text เลข 16 ปุ่ม Program to Device เลข 17 ปุ่ม Replace เลข 18 ปุ่ม OK ของกล่อง Upload Successful เลข 19 ปุ่มเปิดพัดลม" width="560">
 
-  *ภาพจาก BENTO IDE และ BENTO Emulator (จอเดียวกับบนบอร์ด) เลขในภาพตรงกับขั้น กล่อง Replace/Upload ถ่ายจาก Eva Kit จริง ชื่อโปรแกรมของคุณจะต่างไป*
+  *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น กล่อง Replace ถ่ายจาก Eva Kit จริง ชื่อโปรแกรมของคุณจะต่างไป*
 
-  - **ขั้น 11** ใน **BENTO IDE** บรรทัด 75 เปลี่ยนเป็น `mb.text("ยืนยันไหม")`
-  - **ขั้น 12** ใน **BENTO IDE** กด **Program to Device**
-  - **ขั้น 13** ใน **BENTO IDE** ถ้าขึ้นกล่อง **Replace … on the board?** กด **Replace**
-  - **ขั้น 14** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
-  - **ขั้น 15** ที่จอ **Eva Kit** แตะ **เปิดพัดลม** แล้วเทียบกล่อง
+  - **ขั้น 15** ใน **BENTO IDE** บรรทัด 75 เลือกทุกอย่างในวงเล็บของ `mb.text( )` พิมพ์ `"ยืนยันไหม"`
+  - **ขั้น 16** ใน **BENTO IDE** บนซ้าย กด **Program to Device**
+  - **ขั้น 17** ใน **BENTO IDE** ถ้าขึ้นกล่อง **Replace … on the board?** กด **Replace**
+  - **ขั้น 18** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
+  - **ขั้น 19** ที่จอ **Eva Kit** แตะ **เปิดพัดลม** แล้วเทียบกล่อง
 
-  **ผ่านเมื่อ** บอกได้ว่ากล่องแบบไหนทำให้คนหยุดคิด
+  **ผ่านเมื่อ** กล่องขึ้นแค่ **ยืนยันไหม** และบอกได้ว่ากล่องแบบไหนทำให้คนหยุดคิด
 
-  **ถ้าไม่เห็นแบบนี้:** บอร์ดมีปัญหา: **▶ Run on Emulator**
+  **ถ้าไม่เห็นแบบนี้:** ตรวจว่าบรรทัด 75 อ่านว่า `mb.text("ยืนยันไหม")` · บอร์ดมีปัญหา: **▶ Run on Emulator**
 
 - **อ่าน:** กล่องยืนยันใช้ `ui.ButtonMatrix` กับ `ui.MsgBox` ซึ่งมีในโมดูล `ui` บน Eva Kit ส่วนแผงมอเตอร์ `modbus-motor-faceplate` อ่านกลับจาก PLC ทุก 0.5 วินาทีแล้ว (ขั้น 2) แต่แตะ **เดิน** แล้วเขียนทันที ยังไม่มีขั้น 1
 
@@ -326,36 +363,37 @@
 
   **(1/8) เลือก Eva Kit แล้วคัดลอกไฟล์**
 
-  <img src="../../slides/img/steps/s07/s07-st-eva1.webp" alt="เลข 1 ปุ่ม Welcome เลข 2 การ์ด PSoC Edge Eval Kit เลข 3 ปุ่มกากบาท เลข 4 ไอคอน Copy raw file" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-eva1.webp" alt="เลข 1 ปุ่ม Welcome เลข 2 การ์ด PSoC Edge Eval Kit เลข 3 ปุ่มกากบาท เลข 4 ชื่อไฟล์บนหน้าที่เปิดจากลิงก์ เลข 5 ไอคอน Copy raw file" width="560">
 
   *ภาพจาก BENTO IDE และหน้าไฟล์บน GitHub เลขในภาพตรงกับขั้น*
 
   - **ขั้น 1** ใน **BENTO IDE** แถบบนสุด กด **Welcome**
   - **ขั้น 2** ใน **BENTO IDE** กดการ์ด **PSoC Edge Eval Kit**
   - **ขั้น 3** ใน **BENTO IDE** มุมขวาบนของหน้าต่าง กด ✕
-  - **ขั้น 4** ใน **Chrome** หน้าไฟล์ [`eva_field_node.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py) กดไอคอน **Copy raw file**
+  - **ขั้น 4** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`eva_field_node.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py) (หน้าไฟล์เปิดในแท็บใหม่)
+  - **ขั้น 5** ใน **Chrome** หน้าไฟล์ แถบเหนือโค้ดด้านขวา กดไอคอน **Copy raw file**
 
   **ควรเห็น** แถบล่างของ IDE ขึ้น PSoC Edge Eval Kit
 
   **(2/8) วางไฟล์ Eva แล้วตั้งเลขโต๊ะ**
 
-  <img src="../../slides/img/steps/s07/s07-st-eva2.webp" alt="เลข 5 เลือกโค้ดทั้งหมด เลข 6 บรรทัด 1 เป็นชื่อไฟล์ เลข 7 บรรทัด 37 DESK" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-eva2.webp" alt="เลข 6 เลือกโค้ดทั้งหมด เลข 7 บรรทัด 1 เป็นชื่อไฟล์ เลข 8 บรรทัด 37 DESK" width="560">
 
   *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น*
 
-  - **ขั้น 5** ใน **BENTO IDE** คลิกในช่องโค้ด กด Ctrl+A (Mac ⌘A)
-  - **ขั้น 6** ใน **BENTO IDE** กด Ctrl+V (Mac ⌘V)
-  - **ขั้น 7** ใน **BENTO IDE** บรรทัด 37 `DESK = "00"` แก้เป็นเลขโต๊ะ
+  - **ขั้น 6** กลับไปแท็บ **BENTO IDE** คลิกในช่องโค้ด กด Ctrl+A (Mac ⌘A)
+  - **ขั้น 7** ใน **BENTO IDE** กด Ctrl+V (Mac ⌘V)
+  - **ขั้น 8** ใน **BENTO IDE** บรรทัด 37 `DESK = "00"` แก้เป็นเลขโต๊ะ
 
   **ควรเห็น** บรรทัด 1 ขึ้นต้น `# eva_field_node.py` โค้ดจบบรรทัด 288
 
-  **ถ้าไม่เห็นแบบนี้:** มีโค้ดเก่าปน ทำขั้น 5–6 ใหม่
+  **ถ้าไม่เห็นแบบนี้:** มีโค้ดเก่าปน ทำขั้น 6–7 ใหม่
 
   **(3/8) ต่อบอร์ด Eva แล้วส่งโปรแกรม**
 
-  **ก่อนเริ่ม** เสียบ USB และ Eva ต่อ Wi-Fi ที่ออกอินเทอร์เน็ตได้แล้ว (การ์ด **Wi-Fi Setting** บนจอ Eva)
+  **ก่อนเริ่ม** เสียบ USB และ Eva ต่อ Wi-Fi ที่ออกอินเทอร์เน็ตได้แล้ว ยังไม่ต่อ: ทำคาบ 5 หน้า "กิจกรรม 1 ขั้น 1: ต่อ Wi-Fi ครั้งแรก"
 
-  <img src="../../slides/img/steps/s07/s07-st-eva3.webp" alt="เลข 1 ปุ่ม Connect เลข 2 แถว KitProg3 เลข 3 ปุ่ม Connect ในกล่อง เลข 4 ปุ่ม Program to Device เลข 5 ปุ่ม Replace เลข 6 ปุ่ม OK ของกล่อง Upload Successful" width="420">
+  <img src="../../slides/img/steps/s07/s07-st-eva3.webp" alt="เลข 1 ปุ่ม Connect เลข 2 แถว KitProg3 เลข 3 ปุ่ม Connect ในกล่อง เลข 4 ปุ่ม Program to Device เลข 5 ปุ่ม Replace เลข 6 ปุ่ม OK ของกล่อง Upload Successful" width="480">
 
   *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น กล่อง Replace/Upload ถ่ายจาก Eva Kit จริง ชื่อโปรแกรมของคุณจะต่างไป*
 
@@ -372,14 +410,16 @@
 
   **(4/8) ใส่บัญชีบนจอ Eva**
 
-  <img src="../../slides/img/steps/s07/s07-st-eva4.webp" alt="เลข 1 ช่องชื่อผู้ใช้ เลข 2 ช่องรหัสผ่าน เลข 3 ปุ่มเชื่อมต่อ เลข 4 ป้าย LIVE" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-eva4.webp" alt="เลข 1 ช่องชื่อผู้ใช้ เลข 2 แป้นพิมพ์ เลข 3 ช่องรหัสผ่าน เลข 4 แป้นพิมพ์ เลข 5 ปุ่มเชื่อมต่อ เลข 6 ป้าย LIVE" width="560">
 
-  *ภาพจาก BENTO IDE และ BENTO Emulator (จอเดียวกับบนบอร์ด) เลขในภาพตรงกับขั้น*
+  *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น*
 
-  - **ขั้น 1** ที่จอ **Eva Kit** พิมพ์ชื่อผู้ใช้บนบัตร
-  - **ขั้น 2** ที่จอ **Eva Kit** พิมพ์รหัสผ่านบนบัตร
-  - **ขั้น 3** ที่จอ **Eva Kit** แตะ **เชื่อมต่อ**
-  - **ขั้น 4** ที่จอ **Eva Kit** ดูป้ายขวาบน
+  - **ขั้น 1** ที่จอ **Eva Kit** แตะช่อง **ชื่อผู้ใช้**
+  - **ขั้น 2** ที่จอ **Eva Kit** พิมพ์ชื่อผู้ใช้บนบัตร
+  - **ขั้น 3** ที่จอ **Eva Kit** แตะช่อง **รหัสผ่าน**
+  - **ขั้น 4** ที่จอ **Eva Kit** พิมพ์รหัสผ่านบนบัตร
+  - **ขั้น 5** ที่จอ **Eva Kit** แตะ **เชื่อมต่อ**
+  - **ขั้น 6** ที่จอ **Eva Kit** ดูป้ายขวาบน
 
   **ควรเห็น** ป้าย **LIVE** และ "ส่งแล้ว n ครั้ง" เดินขึ้น
 
@@ -387,65 +427,53 @@
 
   **(5/8) เปิด IDE อีกแท็บ เลือก reTerminal**
 
-  **ก่อนเริ่ม** Eva ขึ้น **LIVE** แล้ว เปิด BENTO IDE อีกแท็บ
+  **ก่อนเริ่ม** Eva ขึ้น **LIVE** แล้ว อย่าปิดแท็บ Eva
 
-  <img src="../../slides/img/steps/s07/s07-st-pickrt.webp" alt="เลข 1 ปุ่ม Welcome เลข 2 ช่อง Search boards พิมพ์ reTerminal เลข 3 การ์ด BENTO RPi reTerminal เลข 4 ปุ่มกากบาท" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-ret1.webp" alt="เลข 1 หน้า BENTO IDE ในแท็บใหม่ เลข 2 ปุ่ม Welcome เลข 3 ช่อง Search boards เลข 4 การ์ด BENTO RPi reTerminal เลข 5 ปุ่มกากบาท ล่างสุดคือแถบล่างของแท็บ Eva และแท็บ reTerminal" width="560">
 
   *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น*
 
-  - **ขั้น 1** ใน **BENTO IDE** แถบบนสุด กด **Welcome**
-  - **ขั้น 2** ใน **BENTO IDE** ช่อง **Search boards...** พิมพ์ reTerminal
-  - **ขั้น 3** ใน **BENTO IDE** กดการ์ด **BENTO RPi (reTerminal)**
-  - **ขั้น 4** ใน **BENTO IDE** มุมขวาบนของหน้าต่าง กด ✕
+  - **ขั้น 1** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [BENTO IDE](https://ide.bentoedge.com/) (เปิดแท็บใหม่ คือแท็บ reTerminal)
+  - **ขั้น 2** ใน **BENTO IDE** แท็บ **reTerminal** แถบบนสุด กด **Welcome**
+  - **ขั้น 3** ใน **BENTO IDE** แท็บ **reTerminal** ช่อง **Search boards...** พิมพ์ reTerminal
+  - **ขั้น 4** ใน **BENTO IDE** แท็บ **reTerminal** กดการ์ด **BENTO RPi (reTerminal)**
+  - **ขั้น 5** ใน **BENTO IDE** แท็บ **reTerminal** มุมขวาบนของหน้าต่าง กด ✕
 
-  **ควรเห็น** แถบล่างของ IDE ขึ้น **BENTO RPi (reTerminal)**
+  **ควรเห็น** แท็บ Eva = แถบล่างขึ้น **PSoC Edge Eval Kit** · แท็บ reTerminal = แถบล่างขึ้น **BENTO RPi (reTerminal)** (สองแถบล่างสุดของภาพ)
 
   **(6/8) วางไฟล์ reTerminal แล้วตั้งเลขโต๊ะ**
 
-  <img src="../../slides/img/steps/s07/s07-st-ret2.webp" alt="เลข 1 ไอคอน Copy raw file เลข 2 เลือกโค้ดทั้งหมด เลข 3 บรรทัด 1 เป็นชื่อไฟล์ เลข 4 บรรทัด 30 DESK" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-ret2.webp" alt="เลข 1 ชื่อไฟล์บนหน้าที่เปิดจากลิงก์ เลข 2 ไอคอน Copy raw file เลข 3 แถบล่างของแท็บ reTerminal เลข 4 เลือกโค้ดทั้งหมด เลข 5 บรรทัด 1 เป็นชื่อไฟล์ เลข 6 บรรทัด 30 DESK" width="560">
 
   *ภาพจาก BENTO IDE และหน้าไฟล์บน GitHub เลขในภาพตรงกับขั้น*
 
-  - **ขั้น 1** ใน **Chrome** หน้าไฟล์ [`reterminal_panel.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py) กดไอคอน **Copy raw file**
-  - **ขั้น 2** ใน **BENTO IDE** คลิกในช่องโค้ด กด Ctrl+A (Mac ⌘A)
-  - **ขั้น 3** ใน **BENTO IDE** กด Ctrl+V (Mac ⌘V)
-  - **ขั้น 4** ใน **BENTO IDE** บรรทัด 30 `DESK` แก้เป็น**เลขเดียวกับ Eva**
+  - **ขั้น 1** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`reterminal_panel.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py)
+  - **ขั้น 2** ใน **Chrome** หน้าไฟล์ แถบเหนือโค้ดด้านขวา กดไอคอน **Copy raw file**
+  - **ขั้น 3** ใน **Chrome** คลิกแท็บ reTerminal (แถบล่างขึ้น BENTO RPi (reTerminal))
+  - **ขั้น 4** ใน **BENTO IDE** แท็บ **reTerminal** คลิกในช่องโค้ด กด Ctrl+A (Mac ⌘A)
+  - **ขั้น 5** ใน **BENTO IDE** แท็บ **reTerminal** กด Ctrl+V (Mac ⌘V)
+  - **ขั้น 6** ใน **BENTO IDE** แท็บ **reTerminal** บรรทัด 30 `DESK` แก้เป็น**เลขเดียวกับ Eva**
 
   **ควรเห็น** บรรทัด 1 ขึ้นต้น `# reterminal_panel.py` โค้ดจบบรรทัด 289
 
-  **ถ้าไม่เห็นแบบนี้:** มีโค้ดเก่าปน ทำขั้น 2–3 ใหม่
+  **ถ้าไม่เห็นแบบนี้:** มีโค้ดเก่าปน ทำขั้น 4–5 ใหม่
 
   **(7/8) ใส่บัญชีในไฟล์ แล้วส่งลง reTerminal**
 
-  <img src="../../slides/img/steps/s07/s07-st-ret3.webp" alt="เลข 1 บรรทัด 40 CLASS_USER เลข 2 บรรทัด 41 CLASS_PASSWORD เลข 3 ปุ่ม Program to Device เลข 4 การ์ด PIN ใน IDE เลข 5 แป้นตัวเลขบน reTerminal เลข 6 ปุ่ม OK" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-ret3.webp" alt="เลข 1 บรรทัด 40 CLASS_USER เลข 2 บรรทัด 41 CLASS_PASSWORD เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม OK ของกล่อง Upload Successful" width="560">
 
-  *ภาพจาก BENTO IDE และจอ reTerminal เลข PIN ถูกปิดไว้*
+  *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น*
 
-  - **ขั้น 1** ใน **BENTO IDE** บรรทัด 40 `CLASS_USER` พิมพ์ชื่อผู้ใช้บนบัตร
-  - **ขั้น 2** ใน **BENTO IDE** บรรทัด 41 `CLASS_PASSWORD` พิมพ์รหัสบนบัตร
-  - **ขั้น 3** ใน **BENTO IDE** กด **Program to Device**
-  - **ขั้น 4** ใน **BENTO IDE** อ่านเลข PIN บนการ์ดที่ขึ้น (ครั้งแรก)
-  - **ขั้น 5** ที่จอ **reTerminal** หน้า Settings > BENTO IDE พิมพ์ PIN
-  - **ขั้น 6** ที่จอ **reTerminal** แตะ **OK**
-
-  **ควรเห็น** จอ reTerminal รับ PIN แล้ว IDE ส่งโปรแกรมต่อ (ขั้นต่อไป)
-
-  **ถ้าไม่เห็นแบบนี้:** แป้นพิมพ์บนจอ reTerminal พิมพ์บัญชีไม่ได้ จึงใส่ในไฟล์ บอร์ดมีปัญหา: **▶ Run on Emulator** ปล่อยสองบรรทัดว่าง แล้วพิมพ์ในฟอร์มบนจอ
-
-  ไฟล์ที่ใส่รหัสแล้วห้าม commit ห้ามแชร์ ลบรหัสเมื่อเลิกคลาส
-
-  **(7/8) ใส่บัญชีในไฟล์ แล้วส่งลง reTerminal (ต่อ)**
-
-  <img src="../../slides/img/steps/s07/s07-st-ret4.webp" alt="เลข 7 ปุ่ม Replace เลข 8 ปุ่ม OK ของกล่อง Upload Successful" width="560">
-
-  *กล่อง Replace/Upload ถ่ายจาก Eva Kit จริง ชื่อโปรแกรมของคุณจะต่างไป*
-
-  - **ขั้น 7** ใน **BENTO IDE** ถ้าขึ้นกล่อง **Replace … on the board?** กด **Replace**
-  - **ขั้น 8** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
+  - **ขั้น 1** ใน **BENTO IDE** แท็บ **reTerminal** บรรทัด 40 `CLASS_USER` พิมพ์ชื่อผู้ใช้บนบัตร
+  - **ขั้น 2** ใน **BENTO IDE** แท็บ **reTerminal** บรรทัด 41 `CLASS_PASSWORD` พิมพ์รหัสบนบัตร
+  - **ขั้น 3** ใน **BENTO IDE** แท็บ **reTerminal** บนซ้าย กด **Program to Device**
+  - **ขั้น 4** ใน **BENTO IDE** แท็บ **reTerminal** รอกล่อง **Upload Successful** แล้วกด **OK**
 
   **ควรเห็น** จอ reTerminal ขึ้นป้าย **LIVE**
 
-  **ถ้าไม่เห็นแบบนี้:** ไม่ขึ้นกล่อง Replace ให้ข้ามขั้น 7
+  **ถ้าไม่เห็นแบบนี้:** ขึ้นการ์ด PIN: จับคู่ตามหน้า "ลองเล่น: ตัวเลขบนจอมาจาก PLC ไม่ใช่จากปุ่ม (2/4)" · บอร์ดมีปัญหา: **▶ Run on Emulator** ปล่อยสองบรรทัดว่าง แล้วพิมพ์ในฟอร์มบนจอ
+
+  แป้นบนจอ reTerminal พิมพ์บัญชีได้ไม่ครบ จึงใส่ในไฟล์ ไฟล์ที่ใส่รหัสแล้วห้าม commit ห้ามแชร์ ลบรหัสเมื่อเลิกคลาส
 
   **(8/8) ดูค่าวิ่งจาก Eva ไปถึง reTerminal**
 
@@ -460,7 +488,7 @@
 
   **ผ่านเมื่อ** วงโค้งตามลูกบิดใน 2 วินาที และบอกได้ว่าทำไม client id สองบอร์ดต้องไม่ซ้ำ
 
-  **ถ้าไม่เห็นแบบนี้:** LIVE แต่ค่าไม่ขยับ `DESK` หรือบัญชีสองไฟล์ไม่ตรงกัน · Eva ขึ้น LOST กลับไปชุด (4/8)
+  **ถ้าไม่เห็นแบบนี้:** LIVE แต่ค่าไม่ขยับ `DESK` หรือบัญชีสองไฟล์ไม่ตรงกัน · Eva ขึ้น LOST กลับไปหน้า (4/8)
 
   reTerminal ใช้พอร์ต `1884` ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน
 
@@ -477,36 +505,41 @@
 - **ผ่านเมื่อ:** เห็นครบตามนี้ และบอกโค้ชได้ว่า topic ของเราขึ้นต้นด้วยอะไร และทำไมสองโปรแกรมของบัญชีเดียวกันต้องใช้ client id ไม่ซ้ำกัน
 - **ติดขัด:** Eva ขึ้น LOST หรือ reTerminal ค้าง SIM แปลว่ายังต่อ broker ไม่ได้ อ่านข้อความบรรทัดล่างของจอ Eva ถ้าเป็น "ต่อไม่ได้ รหัสผิดหรือไม่มีสิทธิ์ รันใหม่" โปรแกรมลองแค่ครั้งเดียวต่อหนึ่งรหัสที่พิมพ์ ให้ตรวจชื่อผู้ใช้ (พิมพ์เล็ก) กับรหัสผ่านบนบัตร แล้วกด Program to Device ใหม่ ถ้าเป็นข้อความอื่นไฟล์ลองใหม่เองทุก 10 วินาที
 
-### กิจกรรม 4 ทำให้จอบอกเมื่อข้อมูลขาด และส่งคำรับทราบ (`reterminal_panel.py` และภารกิจ Scene ที่เกี่ยวข้อง `plc_offline` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-farm-scene-mid` อ่านและรันใน Emulator เท่านั้น ไม่ใช่ไฟล์นี้)
+### กิจกรรม 4 ทำให้จอบอกเมื่อข้อมูลขาด และส่งคำรับทราบ (`reterminal_panel.py`)
+
+ภารกิจ Scene `plc_offline` ที่เกี่ยวข้อง ผ่านด้วยตัวอย่าง `hmi-farm-scene-mid` จาก Explorer ที่ความเร็ว x10 ใน Emulator (คนละไฟล์กับกิจกรรมนี้)
+
 - **เป้า:** จอบอกตรง ๆ เมื่อข้อมูลขาด และคนหน้างานตอบกลับไปที่ภาคสนามได้ ใช้คู่ไฟล์จากกิจกรรม 3 ที่ขึ้น **LIVE** อยู่ทั้งสองแท็บ
 - **ทาย:** Eva เงียบไปกี่วินาที จอถึงจะขึ้น "ขาด"
 - **ทำ:**
 
-  <img src="../../slides/img/steps/s07/s07-st-act4.webp" alt="เลข 1 บอร์ด Eva Kit เลข 2 ป้ายขาด เลข 3 ป้าย LIVE เลข 4 ปุ่มรับทราบ" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-act4.webp" alt="เลข 1 บอร์ด Eva Kit เลข 2 ป้ายขาด เลข 3 สาย USB ช่อง KITPROG3 เลข 4 ช่องชื่อผู้ใช้บนจอ Eva เลข 5 ป้าย LIVE เลข 6 ปุ่มรับทราบ" width="560">
 
-  *ภาพจาก BENTO Emulator และรูปบอร์ด Eva Kit เลขในภาพตรงกับขั้น*
+  *ภาพจาก BENTO Emulator และภาพบอร์ดจาก KIT_PSE84_EVAL user guide (Infineon)*
 
   - **ขั้น 1** ที่บอร์ด **Eva Kit** ถอดสาย USB ให้ Eva เงียบ
   - **ขั้น 2** ที่จอ **reTerminal** จับเวลาจนป้ายขึ้น **ขาด**
-  - **ขั้น 3** ที่บอร์ด **Eva Kit** เสียบกลับ รอป้าย **LIVE** (ใส่บัญชีใหม่บนจอ Eva)
-  - **ขั้น 4** ที่จอ **reTerminal** แตะ **รับทราบ**
+  - **ขั้น 3** ที่บอร์ด **Eva Kit** เสียบสาย USB กลับ
+  - **ขั้น 4** ที่จอ **Eva Kit** ใส่บัญชีใหม่ (ทำขั้น 1–5 หน้า กิจกรรม 3 (4/8))
+  - **ขั้น 5** ที่จอ **reTerminal** รอป้าย **LIVE**
+  - **ขั้น 6** ที่จอ **reTerminal** แตะ **รับทราบ** (ตอนจอขึ้นขาด หรือค่าถึงเกณฑ์)
 
   **ควรเห็น** `-- %` "ข้อมูลขาด ไปดูที่หน้างาน" และหลังแตะรับทราบ จอ Eva ขึ้น "จอหน้างานรับทราบแล้ว #n"
 
   **ถ้าไม่เห็นแบบนี้:** บอร์ดมีปัญหา: ใน Emulator กด **Stop** ที่แท็บ Eva แทนการถอดสาย
 
-  <img src="../../slides/img/steps/s07/s07-st-act4b.webp" alt="เลข 5 บรรทัด 32 STALE_MS เลข 6 บรรทัด 31 LOW HIGH เลข 7 ปุ่ม Program to Device เลข 8 ปุ่ม Replace เลข 9 ปุ่ม OK ของกล่อง Upload Successful เลข 10 ป้ายขาด" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-act4b.webp" alt="เลข 7 บรรทัด 32 STALE_MS เลข 8 บรรทัด 31 LOW HIGH เลข 9 ปุ่ม Program to Device เลข 10 ปุ่ม OK ของกล่อง Upload Successful เลข 11 สาย USB ของ Eva Kit เลข 12 ป้ายขาด" width="560">
 
-  *ภาพจาก BENTO IDE และ BENTO Emulator (จอเดียวกับบนบอร์ด) เลขในภาพตรงกับขั้น กล่อง Replace/Upload ถ่ายจาก Eva Kit จริง ชื่อโปรแกรมของคุณจะต่างไป*
+  *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น*
 
-  - **ขั้น 5** ใน **BENTO IDE** แท็บ reTerminal บรรทัด 32 แก้ `STALE_MS`
-  - **ขั้น 6** ใน **BENTO IDE** บรรทัด 31 แก้ `LOW, HIGH` ตามหน้างาน
-  - **ขั้น 7** ใน **BENTO IDE** กด **Program to Device**
-  - **ขั้น 8** ใน **BENTO IDE** ถ้าขึ้นกล่อง **Replace … on the board?** กด **Replace**
-  - **ขั้น 9** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
-  - **ขั้น 10** ที่จอ **reTerminal** ทำให้ Eva เงียบอีกครั้ง ดูป้าย
+  - **ขั้น 7** ใน **BENTO IDE** แท็บ **reTerminal** บรรทัด 32 `STALE_MS = 6000` แก้เป็น `10000`
+  - **ขั้น 8** ใน **BENTO IDE** แท็บ **reTerminal** บรรทัด 31 `LOW, HIGH = 20, 80` แก้เป็น `30, 70`
+  - **ขั้น 9** ใน **BENTO IDE** แท็บ **reTerminal** กด **Program to Device**
+  - **ขั้น 10** ใน **BENTO IDE** แท็บ **reTerminal** รอกล่อง **Upload Successful** แล้วกด **OK**
+  - **ขั้น 11** ที่บอร์ด **Eva Kit** ถอดสาย USB
+  - **ขั้น 12** ที่จอ **reTerminal** ดูป้ายขวาบน
 
-  **ผ่านเมื่อ** ป้าย **ขาด** ขึ้นตามเวลาที่ตั้ง และหมุนข้ามเกณฑ์ใหม่แล้วคำบนจอเปลี่ยน
+  **ผ่านเมื่อ** ป้าย **ขาด** ขึ้นหลังราว 10 วินาที (เสียบกลับแล้วหมุนข้าม 30 หรือ 70 คำบนจอเปลี่ยน)
 
   **ถ้าไม่เห็นแบบนี้:** ดู `draw()` บรรทัด `fresh = age < STALE_MS` · บอร์ดมีปัญหา: **▶ Run on Emulator**
 
@@ -563,20 +596,20 @@
 
 <img src="../../slides/img/steps/s07/s07-st-conn1.webp" alt="เลข 1 ไอคอนคัดลอก 5 บรรทัดในแผงต่อบอร์ดของ Scene เลข 2 หน้าต่าง BENTO IDE เลข 3 บรรทัด 1 ถึง 6 ที่เลือก เลข 4 บรรทัดหลังวาง" width="560">
 
-*ภาพจาก BENTO Scene และ BENTO IDE ของตัวอย่างอื่น (PREFIX ของกลุ่มต่างกันได้) IP ถูกปิดไว้*
+*ภาพจาก BENTO Scene และ BENTO IDE ของระบบถังน้ำเล็ก PREFIX ของกลุ่มคุณจะต่างไป*
 
 - **ขั้น 1** ใน **BENTO Scene** แผงซ้าย **ต่อบอร์ด** กดไอคอนคัดลอกของกล่อง 5 บรรทัด
-- **ขั้น 2** สลับไปหน้าต่าง **BENTO IDE** ที่เปิดตัวอย่างของกลุ่ม
+- **ขั้น 2** สลับไปหน้าต่าง **BENTO IDE** ที่เปิดตัวอย่างของกลุ่มจากหน้า สนามของฉัน (ในภาพคือ `tiny-tank`)
 - **ขั้น 3** ใน **BENTO IDE** ลากเลือกบรรทัด **1–6** (`SCENE_IP` ถึง `PREFIX`)
 - **ขั้น 4** ใน **BENTO IDE** กด Ctrl+V (Mac ⌘V) วาง 5 บรรทัดจากขั้น 1
 
 **ควรเห็น** บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว `BROKER` กับ `PLC_HOST` เป็น `"127.0.0.1"`
 
-<img src="../../slides/img/steps/s07/s07-st-conn2.webp" alt="เลข 5 ปุ่ม Run on Emulator เลข 6 ปุ่ม Allow ของ Chrome เลข 7 ชื่อบอร์ดจาก Emulator ในแผงต่อบอร์ดของ Scene" width="480"> <!-- emu-ok: my-scene mission runs on the Emulator (mode 1) -->
+<img src="../../slides/img/steps/s07/s07-st-conn2.webp" alt="เลข 5 ปุ่ม Run on Emulator เลข 6 ปุ่ม Allow ของ Chrome เลข 7 ชื่อบอร์ดจาก Emulator ในแผงต่อบอร์ดของ Scene" width="560">
 
 *ภาพจาก BENTO IDE และ BENTO Scene (ระบบถังน้ำเล็ก)*
 
-- **ขั้น 5** ใน **BENTO IDE** เหนือช่องโค้ด กด **▶ Run on Emulator** <!-- emu-ok: my-scene mission runs on the Emulator (mode 1) -->
+- **ขั้น 5** ใน **BENTO IDE** เหนือช่องโค้ด กด **▶ Run on Emulator**
 - **ขั้น 6** ใน **Chrome** ถ้าถาม "Access other apps and services on this device" กด **Allow**
 - **ขั้น 7** สลับไป **BENTO Scene** แผง **ต่อบอร์ด** ดูหัวข้อ **บอร์ด**
 
@@ -592,47 +625,60 @@
   - **เป้า:** reTerminal อ่านรีจิสเตอร์ของ PLC ตัวจริงใน Scene ของโค้ช (ใน Emulator ใส่ `SCENE_IP = "127.0.0.1"` จะอ่าน PLC จำลองของ Emulator แทน ตามหน้า "ลองเล่น" ในสไลด์)
   - **ทำ:** ทำตามขั้นทีละคลิกด้านล่าง **ก่อนเริ่ม (โค้ช):** Scene แชร์แล้ว (คาบ 5) และเปิดระบบ **สายการผลิตบรรจุขวด PET** ในขั้น 3 เลือกระบบนี้
 
-    <img src="../../slides/img/steps/s07/s07-st-mb1.webp" alt="เลข 1 ปุ่มตั้งค่า เลข 2 หัวข้อความปลอดภัย เลข 3 ช่องระบบ เลข 4 สวิตช์เปิดเซิร์ฟเวอร์ Modbus" width="640">
+    **ก่อนเริ่ม** โค้ชแชร์ Scene ในเครือข่ายแล้ว (คาบ 5)
 
-    *ภาพจาก BENTO Scene IP ในภาพถูกปิดไว้ เลขในภาพตรงกับขั้น ระบบในภาพคือฟาร์มผัก ให้เลือกระบบที่จะให้อ่าน*
+    <img src="../../slides/img/steps/s07/s07-st-mb1.webp" alt="เลข 1 ปุ่มตั้งค่า เลข 2 หัวข้อความปลอดภัย เลข 3 ช่องระบบ เลือกสายการผลิตบรรจุขวด PET เลข 4 สวิตช์เปิดเซิร์ฟเวอร์ Modbus" width="560">
 
-    - **ขั้น 1** ใน **BENTO Scene** แถบบนขวา กด **ตั้งค่า**
-    - **ขั้น 2** ใน **BENTO Scene** หน้าต่างตั้งค่า รายการซ้าย กด **ความปลอดภัย**
-    - **ขั้น 3** ใน **BENTO Scene** เลื่อนถึง **การเข้าถึง Modbus** ช่อง **ระบบ** เลือกระบบที่จะให้อ่าน
-    - **ขั้น 4** ใน **BENTO Scene** เปิดสวิตช์ **เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้**
+    *ภาพจาก BENTO Scene IP ในภาพถูกปิดไว้ เลขในภาพตรงกับขั้น*
+
+    - **ขั้น 1** (โค้ช) ใน **BENTO Scene** แถบบนขวา กด **ตั้งค่า**
+    - **ขั้น 2** (โค้ช) ใน **BENTO Scene** หน้าต่างตั้งค่า รายการซ้าย กด **ความปลอดภัย**
+    - **ขั้น 3** (โค้ช) ใน **BENTO Scene** เลื่อนถึง **การเข้าถึง Modbus** ช่อง **ระบบ** เลือก **สายการผลิตบรรจุขวด PET**
+    - **ขั้น 4** (โค้ช) ใน **BENTO Scene** เปิดสวิตช์ **เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้**
 
     **ควรเห็น** สวิตช์เป็นสีเปิด
 
-    <img src="../../slides/img/steps/s07/s07-st-mb2.webp" alt="เลข 5 ช่องเพิ่มที่อยู่ เลข 6 ปุ่มเพิ่ม เลข 7 ช่องรหัสลับของเจ้าของ เลข 8 ปุ่มยืนยัน เลข 9 ปุ่มกากบาท" width="640">
+    <img src="../../slides/img/steps/s07/s07-st-mb2.webp" alt="เลข 5 แถว Wi-Fi บนจอ reTerminal เลข IP ถูกปิด เลข 6 ช่องเพิ่มที่อยู่ เลข 7 ปุ่มเพิ่ม เลข 8 ช่องรหัสลับของเจ้าของ เลข 9 ปุ่มยืนยัน เลข 10 ปุ่มกากบาท" width="560">
 
-    *ภาพจาก BENTO Scene IP ในภาพถูกปิดไว้ เลขในภาพตรงกับขั้น ระบบในภาพคือฟาร์มผัก ให้เลือกระบบที่จะให้อ่าน*
+    *ภาพจากจอ reTerminal และ BENTO Scene เลข IP และชื่อสถานที่ถูกปิดไว้*
 
-    - **ขั้น 5** ใน **BENTO Scene** ช่อง **เพิ่มที่อยู่** พิมพ์ IP ของ reTerminal
-    - **ขั้น 6** ใน **BENTO Scene** กด **เพิ่ม**
-    - **ขั้น 7** ใน **BENTO Scene** หน้าต่าง **ยืนยันว่าเป็นเจ้าของ** พิมพ์รหัสลับของเจ้าของ
-    - **ขั้น 8** ใน **BENTO Scene** กด **ยืนยัน**
-    - **ขั้น 9** ใน **BENTO Scene** มุมขวาของหน้าต่างตั้งค่า กด ✕
+    - **ขั้น 5** (โค้ช) ที่จอ **reTerminal** หน้า Home กรอบ **Sensor Live** แถว **Wi-Fi** อ่านเลข IP
+    - **ขั้น 6** (โค้ช) ใน **BENTO Scene** ช่อง **เพิ่มที่อยู่** พิมพ์เลข IP จากขั้น 5
+    - **ขั้น 7** (โค้ช) ใน **BENTO Scene** กด **เพิ่ม**
+    - **ขั้น 8** (โค้ช) ใน **BENTO Scene** หน้าต่าง **ยืนยันว่าเป็นเจ้าของ** พิมพ์รหัสลับของเจ้าของ Scene
+    - **ขั้น 9** (โค้ช) ใน **BENTO Scene** กด **ยืนยัน**
+    - **ขั้น 10** (โค้ช) ใน **BENTO Scene** มุมขวาของหน้าต่างตั้งค่า กด ✕
 
     **ควรเห็น** (ก่อนปิด) IP นั้นอยู่ใน **เครื่องที่เชื่อมต่อได้** พร้อมปุ่ม **ลบ**
 
-    **ถ้าไม่เห็นแบบนี้:** งานนี้อ่านอย่างเดียว ไม่ต้องตั้ง **ช่วงรีจิสเตอร์ที่เขียนได้**
+    **ถ้าไม่เห็นแบบนี้:** IP ไม่เข้ารายการ: ตรวจเลขกับจอ reTerminal แล้วทำขั้น 6–9 ใหม่
 
     **ฝั่ง reTerminal**
 
-    <img src="../../slides/img/steps/s07/s07-st-mb3.webp" alt="เลข 1 บรรทัด 1 SCENE_IP เลข 2 บรรทัด 5 PLC_PORT เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม Replace เลข 5 ปุ่ม OK ของกล่อง Upload Successful เลข 6 ปุ่มอนุญาตที่อยู่นี้" width="560">
+    <img src="../../slides/img/steps/s07/s07-st-mb3.webp" alt="เลข 1 การ์ดตัวอย่าง เลข 2 ปุ่ม Open in Python เลข 3 IP เครื่องนี้ในแผงต่อบอร์ด เลข 4 บรรทัด 1 SCENE_IP เลข 5 ช่อง Modbus TCP เลข 6 บรรทัด 5 PLC_PORT" width="560">
 
-    *ภาพจาก BENTO IDE และ BENTO Scene เลขในภาพตรงกับขั้น กล่อง Replace/Upload ถ่ายจาก Eva Kit จริง ชื่อโปรแกรมของคุณจะต่างไป*
+    *ภาพจาก BENTO IDE และ BENTO Scene เลข IP และพอร์ตของคุณจะต่างไป*
 
-    - **ขั้น 1** ใน **BENTO IDE** เปิด [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) บรรทัด 1 ใส่ IP ของ Scene
-    - **ขั้น 2** ใน **BENTO IDE** บรรทัด 5 `PLC_PORT` ใส่เลข **Modbus TCP** จากแผงต่อบอร์ด
-    - **ขั้น 3** ใน **BENTO IDE** กด **Program to Device**
-    - **ขั้น 4** ใน **BENTO IDE** ถ้าขึ้นกล่อง **Replace … on the board?** กด **Replace**
-    - **ขั้น 5** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
-    - **ขั้น 6** ใน **BENTO Scene** แผง **ต่อบอร์ด** ถ้ามีกล่อง "Scene ปิดการเชื่อมต่อ Modbus จาก" กด **อนุญาตที่อยู่นี้**
+    - **ขั้น 1** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (การ์ดตัวอย่างเปิดในแท็บใหม่)
+    - **ขั้น 2** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
+    - **ขั้น 3** ใน **BENTO Scene** แผง **ต่อบอร์ด** อ่านเลขใต้ **IP เครื่องนี้**
+    - **ขั้น 4** ใน **BENTO IDE** บรรทัด 1 `SCENE_IP` พิมพ์เลข IP จากขั้น 3
+    - **ขั้น 5** ใน **BENTO Scene** แผง **ต่อบอร์ด** อ่านเลขช่อง **Modbus TCP**
+    - **ขั้น 6** ใน **BENTO IDE** บรรทัด 5 `PLC_PORT` พิมพ์เลขจากขั้น 5
+
+    **ควรเห็น** บรรทัด 1 และ 5 เป็นเลขของ Scene เครื่องที่โค้ชแชร์
+
+    <img src="../../slides/img/steps/s07/s07-st-mb3b.webp" alt="เลข 7 ปุ่ม Program to Device เลข 8 ปุ่ม OK ของกล่อง Upload Successful เลข 9 ปุ่มอนุญาตที่อยู่นี้" width="560">
+
+    *ภาพจาก BENTO IDE และ BENTO Scene เลข IP ถูกปิดไว้*
+
+    - **ขั้น 7** ใน **BENTO IDE** บนซ้าย กด **Program to Device**
+    - **ขั้น 8** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
+    - **ขั้น 9** (โค้ช) ใน **BENTO Scene** แผง **ต่อบอร์ด** ถ้ามีกล่อง "Scene ปิดการเชื่อมต่อ Modbus จาก" กด **อนุญาตที่อยู่นี้**
 
     **ควรเห็น** หัวจอ `PLC ... อ่านอย่างเดียว` ตารางครบ 8 แถว
 
-    **ถ้าไม่เห็นแบบนี้:** กด อนุญาตที่อยู่นี้ แล้ว ให้กด **เพิ่ม** และยืนยันเจ้าของแบบขั้น 6–8 ด้านบน
+    **ถ้าไม่เห็นแบบนี้:** กด อนุญาตที่อยู่นี้ แล้ว ให้กด **เพิ่ม** และยืนยันเจ้าของแบบขั้น 7–9 ของหน้า (ต่อ 2) · ขึ้นการ์ด PIN: จับคู่ตามหน้า "ลองเล่น: ตัวเลขบนจอมาจาก PLC ไม่ใช่จากปุ่ม (2/4)"
 
   - **ควรเห็น/ผ่านเมื่อ:** หัวจอขึ้น `PLC <IP>:<พอร์ต> unit 1 อ่านอย่างเดียว` ตารางขึ้นค่าดิบและค่าที่แปลงแล้วครบ 8 แถว สถิติ "อ่านสำเร็จ" เดินขึ้น และอธิบายได้ว่าทำไมจอนี้ "อ่านอย่างเดียว"
   - **ติดขัด:** จอขึ้น "PLC ไม่ตอบ" ดูว่าช่อง **ระบบ** เป็นสายการผลิตบรรจุขวด PET ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่ ต้องเลือกเอง และดูว่าเลข `PLC_PORT` ตรงกับช่อง **Modbus TCP** บนแผงต่อบอร์ด
