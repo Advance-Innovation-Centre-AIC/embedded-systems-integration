@@ -405,28 +405,26 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## กิจกรรม 1 ตั้งโต๊ะใน 30 วินาที
 
-<div class="play">
-<div>
-<div class="trio">
-<figure><img src="img/course/s10-pos-board-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ดและคำว่า Connected" style="max-height:170px"><figcaption style="font-size:.7em">แผง <b>ต่อบอร์ด</b> (ภาษาอังกฤษ: Connect a board) ของ <code>hmi-pos-scene-basic</code> ภาพนี้ไม่มีช่องคำนำหน้าหัวข้อ</figcaption></figure>
-<figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ HMI ของ hmi-logistics-scene-basic ป้าย SIM NO BROKER" style="max-height:170px"><figcaption style="font-size:.7em">จอ HMI <code>hmi-logistics-scene-basic</code> ใน Emulator ภาพนี้ยังไม่ต่อ broker จึงขึ้นป้าย SIM</figcaption></figure>
-<figure><img src="img/course/app-template-demo.webp" alt="แอปในโหมดสาธิต ป้ายข้อมูลปลอม ไม่ได้ต่อบอร์ด" style="max-height:170px"><figcaption style="font-size:.7em">ภาพจากโหมดสาธิตของแอป (ข้อมูลจำลอง) — ของจริงจะขึ้นค่าเดียวกับจอบอร์ด</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3, BENTO Emulator และแม่แบบ Mobile App</div>
-</div>
-<div>
-<div class="think" style="margin-top:0"><b>ทาย:</b> จากเปิดฝาโน้ตบุ๊กจนพูดประโยคแรก ขั้นไหนกินเวลามากที่สุด</div>
-<ol class="steps">
-<li><span>ต่อจอโน้ตบุ๊กเข้าโปรเจกเตอร์ แล้วเปิด Scene ที่ระบบของสายเรา (ยังไม่ใช่ กด <b>เปลี่ยนระบบ</b> แล้วเลือก)</span></li>
-<li><span>กด <b>Program to Device</b> ลงจอ HMI ของ MVP บน Eva Kit ของเรา (จับคู่ตามคาบ 11 หน้า "กิจกรรม 2 (3/4) จับคู่ Eva Kit กับ Scene")</span></li>
-<li><span>วางมือถือใต้กล้องเอกสารให้กรรมการเห็นจอแอปสดของเรา</span></li>
-<li><span>บอกชื่อสายและ PREFIX (อ่านจากช่อง <b>คำนำหน้าหัวข้อ</b> ในแผงต่อบอร์ดของ Scene)</span></li>
-</ol>
+<p style="font-size:.7em">ก่อนจับเวลา: ต่อจอโน้ตบุ๊กเข้าโปรเจกเตอร์ วางมือถือที่เปิดแอปไว้ใต้กล้องเอกสาร และจับคู่บอร์ดตามคาบ 11</p>
 
+<div class="play sbs">
+<ol class="steps">
+<li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>เปลี่ยนระบบ</b></span><img src="img/steps/s15/s15-a1-1-change.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 1"></li>
+<li><span>ใน <b>BENTO Scene</b> กดระบบของสายเรา (เป็นระบบนั้นอยู่แล้ว กดซ้ำได้)</span><img src="img/steps/s15/s15-a1-2-pick.webp" alt="รายการระบบของ Scene เลข 2"></li>
+<li><span>ใน <b>BENTO IDE</b> (ไฟล์ MVP เปิดและต่อบอร์ดไว้แล้ว) กด <b>Program to Device</b></span><img src="img/steps/s15/s15-a1-3-program.webp" alt="ปุ่ม Program to Device เลข 3"></li>
+<li><span>ใน <b>BENTO Scene</b> อ่านช่อง <b>คำนำหน้าหัวข้อ</b> แล้วพูดชื่อสายและ PREFIX</span><img src="img/steps/s15/s15-a1-4-prefix.webp" alt="ช่องคำนำหน้าหัวข้อในแผงต่อบอร์ด เลข 4"></li>
+</ol>
 </div>
-</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> จอ Eva Kit ขึ้นหน้าจอ MVP ของเรา</div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE ชื่อระบบและ PREFIX ของเราจะต่างจากภาพ</div></div>
 
 ---
 
@@ -447,43 +445,19 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="play">
 <div>
-<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="width:100%;max-height:270px;background:#fff;border-radius:8px;border:1px solid #cfd8dc" role="img" aria-label="หน้าผังข้อมูล 4 ชิ้น เป็นสายโซ่ I/O ไปบอร์ด ไปจอ HMI ไป BENTO Scene ใต้สายโซ่บอกโหมดที่ใช้ 1 ใน 3 และที่มาของค่าว่ามาจากบอร์ดหรือ Scene จำลอง">
-<text x="300" y="26" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">สไลด์ของเราชื่อ "ผังข้อมูล 4 ชิ้น" คือสายโซ่ของ MVP</text>
-<g font-weight="700" text-anchor="middle">
-<rect x="2" y="48" width="130" height="92" rx="10" fill="#f5f5f5" stroke="#78909c" stroke-width="2.5"/><text x="67" y="80" font-size="17" fill="#37474f">I/O</text><text x="67" y="106" font-size="13" font-weight="400" fill="#37474f">ลูกบิด ปุ่ม</text><text x="67" y="124" font-size="13" font-weight="400" fill="#37474f">เซนเซอร์</text>
-<rect x="157" y="48" width="130" height="92" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2.5"/><text x="222" y="80" font-size="17" fill="#1565c0">บอร์ด</text><text x="222" y="106" font-size="13" font-weight="400" fill="#37474f">Eva Kit</text><text x="222" y="124" font-size="13" font-weight="400" fill="#37474f">หรือ Emulator</text>
-<rect x="313" y="48" width="130" height="92" rx="10" fill="#e0f2f1" stroke="#00897b" stroke-width="2.5"/><text x="378" y="80" font-size="17" fill="#00695c">จอ HMI</text><text x="378" y="106" font-size="13" font-weight="400" fill="#37474f">จอ Eva Kit</text><text x="378" y="124" font-size="13" font-weight="400" fill="#37474f">หรือ reTerminal</text>
-<rect x="468" y="48" width="130" height="92" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2.5"/><text x="533" y="80" font-size="17" fill="#4527a0">BENTO Scene</text><text x="533" y="106" font-size="13" font-weight="400" fill="#37474f">หน้างาน</text><text x="533" y="124" font-size="13" font-weight="400" fill="#37474f">และ broker</text>
-</g>
-<g stroke="#455a64" stroke-width="3" fill="none"><path d="M134 94 H153"/><path d="M289 94 H309"/><path d="M445 94 H464"/></g>
-<g fill="#455a64"><path d="M147 88 L155 94 L147 100z"/><path d="M303 88 L311 94 L303 100z"/><path d="M458 88 L466 94 L458 100z"/></g>
-<g><animateMotion dur="4s" repeatCount="indefinite" path="M67 152 H533"/><circle r="7" fill="#f9a825"/></g>
-<text x="2" y="186" font-size="14" font-weight="700" fill="#124e78">โหมดที่ใช้ (เขียน 1 ชื่อ ตามการ์ดในตัวช่วยตั้งค่า)</text>
-<g font-size="13" text-anchor="middle">
-<rect x="2" y="196" width="200" height="30" rx="15" fill="#fff" stroke="#124e78" stroke-width="2"/><text x="102" y="216" fill="#124e78">Emulator บนเครื่องเดียวกัน</text>
-<rect x="212" y="196" width="200" height="30" rx="15" fill="#fff" stroke="#124e78" stroke-width="2"/><text x="312" y="216" fill="#124e78">บอร์ดจริงใน Wi-Fi เดียวกัน</text>
-<rect x="422" y="196" width="110" height="30" rx="15" fill="#fff" stroke="#124e78" stroke-width="2"/><text x="477" y="216" fill="#124e78">ห้องร่วม</text>
-</g>
-<text x="2" y="258" font-size="14" font-weight="700" fill="#124e78">ค่าไหนมาจากไหน (คอลัมน์ ที่มา ในแผงข้อความ MQTT)</text>
-<g font-size="13" text-anchor="middle">
-<rect x="2" y="268" width="90" height="28" rx="6" fill="#eceff1" stroke="#78909c"/><text x="47" y="287" fill="#37474f">บอร์ด</text>
-<rect x="102" y="268" width="150" height="28" rx="6" fill="#eceff1" stroke="#78909c"/><text x="150" y="287" fill="#37474f">Scene</text><rect x="178" y="273" width="66" height="18" rx="9" fill="#5e35b1"/><text x="211" y="287" font-size="12" fill="#fff">จำลอง</text>
-</g>
-</svg>
-<div class="credit">แผนภาพของคอร์ส ชื่อโหมดตามการ์ดในตัวช่วยตั้งค่าของ Scene (คาบ 9) ชื่อคอลัมน์ตาม Scene 0.7.3</div>
+<img src="img/steps/s15/s15-a2-slides.svg" alt="สไลด์ปัญหาและผู้ใช้ เลข 1 สไลด์ผังข้อมูล 4 ชิ้น เลข 2 และแถบโหมดกับที่มาของค่า เลข 3" style="max-height:340px;filter:none;border:1px solid #cfd8dc;border-radius:8px">
+<div class="credit">แผนภาพของคอร์ส ตัวอย่างหน้าสไลด์ของทีม ไม่ใช่หน้าจอแอป</div>
 </div>
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ถ้ากรรมการเห็นแค่หน้าสายโซ่ เขาจะบอกได้ไหมว่าเราใช้บอร์ดจริงหรือ Emulator</div>
 <ol class="steps">
-<li><span>เปิดสไลด์ของเราชื่อ "ปัญหาและผู้ใช้" พูด 1 ประโยคจากบันทึก Empathize: "<b>บทบาทผู้ใช้</b> เสีย <b>อะไร</b> เพราะ <b>อะไร</b>"</span></li>
-<li><span>เปิดสไลด์ของเราชื่อ "ผังข้อมูล 4 ชิ้น" ชี้สายโซ่ทีละกล่อง I/O → บอร์ด → จอ HMI → Scene โดยชี้ Eva Kit กับ reTerminal ที่วางตรงหน้าประกอบ</span></li>
-<li><span>บอกชื่อโหมดที่ใช้ และค่าไหนมาจากบอร์ด ค่าไหน Scene จำลอง</span></li>
+<li><span>ที่โน้ตบุ๊ก เปิดสไลด์ "ปัญหาและผู้ใช้" แล้วพูด 1 ประโยคจากบันทึก Empathize</span></li>
+<li><span>ที่โน้ตบุ๊ก เปิดสไลด์ "ผังข้อมูล 4 ชิ้น" แล้วชี้ทีละกล่อง จาก I/O ถึง Scene</span></li>
+<li><span>ที่จอเดิม บอกโหมดที่ใช้ และค่าไหนมาจากบอร์ด ค่าไหน Scene จำลอง</span></li>
 </ol>
+<div class="see"><b>ควรเห็น</b> กรรมการบอกได้ว่าใครเดือดร้อน และข้อมูลมาจากไหน</div>
 </div>
 </div>
-
-<div class="shot"><img src="img/steps/s15/s15-crop-modes.webp" alt="ตัวช่วยตั้งค่าของ Scene การ์ดสามโหมดให้เลือกหนึ่งใบ" style="max-height:100px"></div>
-<div class="credit">ภาพจาก BENTO Scene</div>
 
 ---
 
@@ -500,49 +474,89 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## กิจกรรม 3 สาธิตสดครบเส้นทาง
 
-<div class="play">
-<div>
-<div class="duo">
-<figure><img src="img/course/s15-man-trap-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 0.1 s ภารกิจ Person trapped in a freezer" style="filter:none"><figcaption>ข้อ 2 <code>man_trap</code> บอร์ดเตือนทัน Scene ตัดสิน <b>ผ่าน</b></figcaption></figure>
-<figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอ aiot-s12-02-confirm-n ท้ายรอบ ป้ายซ้ายเชื่อทันที ป้ายขวายืนยัน 3 รอบ และตัวเลข เปลี่ยนแล้ว ใต้ป้าย"><figcaption>ข้อ 3 ภาพท้ายรอบ: เชื่อทันทีเตือน 6 ครั้ง ยืนยัน 3 รอบเตือน 1 ครั้ง ตัวเลข "เปลี่ยนแล้ว" ใต้ป้ายต่างกันเพราะค่าวูบเดียวไม่นับ</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) ที่โค้ชรันใน Emulator และ BENTO Emulator</div>
-</div>
-<div>
-<div class="think" style="margin-top:0"><b>ทาย:</b> ค่ากระโดดขึ้นครั้งเดียว จอของเราจะเตือนไหม เพราะบรรทัดไหน</div>
-<ol class="steps" style="font-size:.74em">
-<li><span>กด <b>Program to Device</b> ลง Eva Kit ไฟล์ที่วางกล่อง 5 บรรทัดแล้ว จอ Eva Kit ขึ้น "ทุกห้องปกติ"</span></li>
-<li><span>ที่ Scene แท็บ <b>ภารกิจ</b> เลือก <code>man_trap</code> กด <b>เริ่ม</b> Scene ก่อเหตุให้เอง แล้วชี้คำเตือนบนจอ</span></li>
-<li><span>ตัวซ้อม: เปิด <code>aiot-s12-02-confirm-n</code> กด <b>Program to Device</b> รอช่องสถานะขึ้น <b>finished</b> แล้วดูตัวเลข <b>เปลี่ยนแล้ว</b> ใต้ป้าย: "เชื่อทันที" เปลี่ยนบ่อยกว่า "ยืนยัน 3 รอบ" มาก (ท้ายรอบในภาพ 6 ต่อ 1) แล้วชี้บรรทัดที่ยืนยัน</span></li>
+<div class="play sbs">
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> (ไฟล์ที่วาง 5 บรรทัดแล้ว)</span><img src="img/steps/s15/s15-a3-1-program.webp" alt="ปุ่ม Program to Device เลข 1"></li>
+<li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span><img src="img/steps/s15/s15-a3-2-mission.webp" alt="แท็บภารกิจ เลข 2 และปุ่มเริ่ม เลข 3"></li>
+<li><span>ใน <b>BENTO Scene</b> แถว <b>คนติดในห้องแช่แข็ง</b> กด <b>เริ่ม</b></span></li>
+<li><span>ที่จอ <b>Eva Kit</b> ชี้การ์ดสถานะที่เปลี่ยนเป็นคำเตือน</span><img src="img/steps/s15/s15-a3-4-alarm.webp" alt="การ์ดสถานะบนจอ HMI ห้องเย็น ภาพก่อนเกิดเหตุ เลข 4"></li>
 </ol>
-<div class="hasb"><b>บอร์ดมีปัญหา:</b> ข้อ 1–3 กด <b>Run on Emulator</b> แทน</div>
 </div>
-</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>ผ่าน</b> <b>บอร์ดมีปัญหา:</b> กด <b>Run on Emulator</b> แทนขั้น 1</div>
+<div class="credit">ภาพจาก BENTO IDE, BENTO Scene (ระบบศูนย์ข้อมูล ปุ่มอยู่ที่เดียวกัน) และ BENTO Emulator</div></div>
 
 ---
 
-## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ ขั้น 4–5)
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
 
-<div class="play">
-<div>
-<div class="duo">
-<figure><img src="img/steps/s15/s15-phone-live.webp" alt="แอปมือถือกับจอ HMI วางคู่กัน ทั้งสองขึ้น −23.2 °C ตรงกัน ป้าย SIM บนจอ HMI"><figcaption>ข้อ 4 มือถือขึ้นค่าเดียวกับจอบอร์ด (ภาพจากตัวจำลอง ป้าย SIM)</figcaption></figure>
-<figure><img src="img/course/app-acked.webp" alt="แอปในโหมดสาธิต ปุ่มรับทราบเตือนและข้อความบอร์ดรับแล้ว"><figcaption>ข้อ 5 บอร์ดตอบรับ (ข้อมูลจำลองจากโหมดสาธิตของแอป)</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO Emulator และแม่แบบ Mobile App</div>
-</div>
-<div>
-<ol class="steps" style="font-size:.74em;counter-reset:st 3">
-<li><span>ชี้จอแอปสดบนมือถือของเรา ว่าค่าตรงกับจอบอร์ด</span></li>
-<li><span>กด <b>รับทราบเตือน</b> ในแอปโหมด scene แล้ว Eva Kit ตอบรับ</span></li>
+## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ กันเตือนผิด)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span><img src="img/steps/s15/s15-a3-5-examples.webp" alt="ปุ่ม Examples เลข 5"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ <code>aiot-s12-02-confirm-n</code></span><img src="img/steps/s15/s15-a3-6-search.webp" alt="ช่องค้นหา เลข 6 และการ์ดตัวอย่าง เลข 7"></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่าง</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span><img src="img/steps/s15/s15-a3-8-open.webp" alt="ปุ่ม Open in Python เลข 8"></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ข้อ 2 การ์ดภารกิจขึ้น <b>ผ่าน</b> ตามภาพหน้าที่แล้ว <b>ผ่านเมื่อ</b> กรรมการเห็นครบ 5 ขั้น ข้อ 4–5 บอร์ดมีปัญหา: ใช้คลิปสำรองแล้วบอกว่าช่วงไหน</div>
-</div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ข้อ 3 พลาดจังหวะค่าวูบ กด <b>Stop</b> แล้ว <b>Program to Device</b> ใหม่ (คาบ 4 หน้า "ลองเล่น ขั้น 3: ต้องเห็นติดกันกี่รอบถึงจะเชื่อ") ข้อ 4–5 แอปไม่ขึ้นค่า เปิดแอปตามคาบ 12 หน้า "กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene" ส่วนการกดรับทราบอยู่ในหน้า "กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่งที่ปลอดภัย"</div>
+<div class="play"><div class="see"><b>ควรเห็น</b> โค้ดของตัวอย่างขึ้นในตัวแก้โค้ด</div>
+<div class="credit">ภาพจาก BENTO IDE</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ กันเตือนผิด ผล)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b></span><img src="img/steps/s15/s15-a3-9-program.webp" alt="ปุ่ม Program to Device เลข 9"></li>
+<li><span>ที่จอ <b>Eva Kit</b> รอจนจบรอบ แล้วอ่านตัวเลข <b>เปลี่ยนแล้ว</b> สองช่อง</span><img src="img/steps/s15/s15-a3-10-count.webp" alt="ตัวเลขเปลี่ยนแล้ว เชื่อทันที 6 ยืนยัน 3 รอบ 1 เลข 10"></li>
+</ol>
+</div>
+
+<div class="dots">
+
+① `if streak >= CONFIRM_N and pending != state:` → เลข **เปลี่ยนแล้ว** ฝั่ง "ยืนยัน 3 รอบ" ขยับเมื่อผ่านบรรทัดนี้เท่านั้น
+
+</div>
+<div class="play"><div class="see"><b>ควรเห็น</b> "เชื่อทันที" เปลี่ยนบ่อยกว่า "ยืนยัน 3 รอบ" (ในภาพ 6 ต่อ 1) แล้วชี้บรรทัดที่ยืนยันในโค้ด</div>
+<div class="credit">ภาพจาก BENTO Emulator</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ มือถือ)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 10">
+<li><span>ที่<b>มือถือ</b> ชี้ค่าในแอป ว่าตรงกับจอบอร์ด</span><img src="img/steps/s15/s15-a3-11-phone.webp" alt="แอปมือถือกับจอ HMI ขึ้นค่าเดียวกัน เลข 11"></li>
+<li><span>ในแอปบน<b>มือถือ</b> (โหมด scene) กด <b>รับทราบเตือน</b></span><img src="img/steps/s15/s15-a3-12-ack.webp" alt="ปุ่ม รับทราบเตือน ในแอป เลข 12"></li>
+</ol>
+</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ขั้น 10 พลาดจังหวะค่าวูบ กด <b>Stop</b> แล้ว <b>Program to Device</b> ใหม่ (คาบ 4 หน้า "ลองเล่น ขั้น 3: ต้องเห็นติดกันกี่รอบถึงจะเชื่อ") ขั้น 11–12 แอปไม่ขึ้นค่า เปิดแอปตามคาบ 12 หน้า "กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene" ส่วนการกดรับทราบอยู่ในหน้า "กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่งที่ปลอดภัย"</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> แอปบอกว่าบอร์ดรับคำสั่งแล้ว <b>ผ่านเมื่อ</b> กรรมการเห็นครบขั้น 1–12 บอร์ดมีปัญหา: ใช้คลิปสำรองแล้วบอกว่าช่วงไหน</div>
+<div class="credit">ภาพจากตัวจำลอง (ป้าย SIM) และโหมดสาธิตของแอป (ข้อมูลจำลอง)</div></div>
 
 ---
 
@@ -561,26 +575,19 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## กิจกรรม 4 ถอดเน็ตให้เห็นว่าระบบรอด และเล่าสิ่งที่ผู้ใช้สอน
 
-<div class="play">
-<div>
-<div class="trio">
-<figure><img src="img/steps/s15/s15-crop-offline-dots.webp" alt="จอ aiot-s12-05 หัวเรื่องจอต้องอยู่ได้เมื่อเน็ตหลุด MQTT เชื่อมต่อแล้ว เลข 1 ข้างป้าย net: online เลข 2 ข้างตัวนับ ส่งไม่ออก: 0"><figcaption>ก่อนถอดเน็ต ป้าย <code>net: online</code></figcaption></figure>
-<figure><img src="img/steps/s05/s05-pvg-poor.webp" alt="จอ Emulator ของ aiot-s10-03 ขั้น 2 broker ปฏิเสธ และ MQTT ออฟไลน์"><figcaption>Emulator: <code>aiot-s10-03</code> รหัสผิด ขึ้น "2) broker ปฏิเสธ"</figcaption></figure>
-<figure><img src="img/course/app-stale.webp" alt="แอปในโหมดสาธิต การ์ดขึ้นขาดการติดต่อ"><figcaption>ภาพโหมดสาธิตของแอป (ข้อมูลจำลอง)</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO Emulator และแม่แบบ Mobile App</div>
-</div>
-<div>
-<div class="think" style="margin-top:0"><b>ทาย:</b> เน็ตหลุดแล้ว จอของเราจะเปลี่ยนตรงไหนก่อน</div>
-<ol class="steps" style="font-size:.74em">
-<li><span>ถอดเน็ตของ Eva Kit ชี้ป้ายออฟไลน์ (ตัวอย่าง <code>net: offline</code> บรรทัด 155) ตัวอย่างนี้ไม่ต่อกลับเอง ถ้าอยากเห็นต่อกลับเองให้ดู <code>aiot-s12-03-reconnect-backoff</code></span></li>
-<li><span>บอกกรรมการว่าจอบอกว่าพังตรงไหน</span></li>
-<li><span>เล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้ ด้วยภาพก่อนและหลัง</span></li>
-<li><span>บอกของที่ฉันทำเอง 3 อย่าง ชี้ในโค้ด</span></li>
+<div class="play sbs">
+<ol class="steps">
+<li><span>ที่<b>มือถือ</b>ที่แชร์เน็ตให้ Eva Kit ปิดการแชร์ แล้วชี้ป้าย <code>net:</code></span><img src="img/steps/s15/s15-crop-offline-dots.webp" alt="ป้าย net online เลข 1 และตัวนับ ส่งไม่ออก เลข 2"></li>
+<li><span>ที่จอ <b>Eva Kit</b> บอกกรรมการว่าจอบอกว่าพังตรงไหน ชี้ตัวนับ <code>ส่งไม่ออก:</code></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอไม่ค้างและบอกว่าพังตรงไหน (ตัวนับ <code>ส่งไม่ออก:</code> บรรทัด 158 เพิ่มขึ้นตอนเน็ตหลุด) <b>ผ่านเมื่อ</b> ครบ 4 ข้อ และสาธิตทั้งหมดจบภายใน 5:00</div>
+</div>
 <div class="dots">
 
 ① `l_net.text("net: offline")` → ป้าย net เปลี่ยนจาก online (ภาพ ①)
@@ -588,8 +595,33 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 </div>
 <div class="hasb"><b>บอร์ดมีปัญหา:</b> เปิด <code>aiot-s10-03-connect-and-publish</code> ปล่อยชื่อผู้ใช้และรหัสผ่านเป็นตัวยึดเดิม กด <b>Run on Emulator</b> ชี้บรรทัด "2) broker ปฏิเสธ"</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> ป้ายเปลี่ยนเป็น <code>net: offline</code> และตัวนับเพิ่ม ตัวอย่างนี้ไม่ต่อกลับเอง (ดู <code>aiot-s12-03-reconnect-backoff</code>)</div>
+<div class="credit">ภาพจาก BENTO Emulator (ก่อนถอดเน็ต)</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 4 (ต่อ เล่าสิ่งที่ผู้ใช้สอน)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 2">
+<li><span>ที่<b>โน้ตบุ๊ก</b> เปิดภาพก่อนและหลังของเรา เล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้</span><img src="img/steps/s15/s15-a4-3-before-after.webp" alt="ตัวอย่างจอหลังแก้ เลข 3"></li>
+<li><span>ใน <b>BENTO IDE</b> ชี้ของที่ฉันทำเอง 3 อย่างในโค้ด</span><img src="img/steps/s15/s15-a4-4-code.webp" alt="บรรทัดโค้ดในตัวแก้โค้ด เลข 4"></li>
+</ol>
 </div>
+
+<div class="dots">
+
+① `a.append("man_trap_FZ2")` → Scene เห็นคำเตือนชื่อนี้ แล้วภารกิจจึง **ผ่าน**
+
 </div>
+<div class="play"><div class="see"><b>ควรเห็น</b> ครบ 4 ข้อ และสาธิตทั้งหมดจบภายใน 5:00</div>
+<div class="credit">ภาพจาก BENTO Emulator และ BENTO IDE เป็นตัวอย่าง ของเราใช้ภาพและโค้ดของเราเอง</div></div>
 
 ---
 
@@ -606,52 +638,227 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="cols">
 <div class="c55">
-<div class="shot"><img src="img/guide/ide_export_ide_th_03_editor_main_py.webp" alt="BENTO IDE เปิดไฟล์ main.py พร้อม TERMINAL ด้านล่าง" style="max-height:250px"></div>
+<div class="shot"><img src="img/guide/ide_export_ide_th_03_editor_main_py.webp" alt="BENTO IDE เปิดไฟล์ main.py พร้อม TERMINAL ด้านล่าง" style="max-height:290px"></div>
 <div class="credit">ภาพจาก BENTO IDE เป็นไฟล์ตัวอย่างอื่น วันจริงเปิดไฟล์ MVP ล่าสุดของเราไว้ก่อนถึงคิว</div>
-<div class="boss"><b>ควรเห็น</b> ผลบนจอเปลี่ยนตามที่แก้ <b>บอร์ดมีปัญหา:</b> Run on Emulator <b>ผ่านเมื่อ</b> ตอบคำถามโค้ดด้วยคำของตัวเอง และแก้ตามที่กรรมการขอ รันแล้วเห็นผลภายใน 2 นาที</div>
 </div>
-<div>
-<div class="anim-in" style="font-size:.74em">
+<div style="font-size:.78em">
 <p><b>แก้สดที่อาจได้</b> เปลี่ยนเกณฑ์เตือน ข้อความเตือนบนจอ เพิ่ม field ใน payload ให้มือถือแสดง จำนวนรอบยืนยัน</p>
 <p><b>คำถามที่อาจได้</b> ข้อความนี้วิ่งผ่าน topic อะไร เน็ตหลุดตรงนี้จะเกิดอะไร client id คืออะไร ทำไมต้องไม่ซ้ำ บรรทัดไหนกันเตือนผิด ผู้ใช้บอกอะไรที่ทำให้แก้</p>
-</div>
-<ol class="steps" style="font-size:.74em"><li><span>ฟังคำถามให้จบ แล้วตอบด้วยคำของตัวเอง</span></li><li><span>แก้ 1 จุดตามที่กรรมการขอ แล้วกด <b>Program to Device</b> ลง Eva Kit</span></li><li><span>อ่านผลบนจอ บอกว่าตรงกับที่แก้อย่างไร</span></li></ol>
+<div class="boss">ฟังคำถามให้จบ แล้วตอบด้วยคำของตัวเอง ถ้าถูกขอให้แก้ ทำตามหน้าถัดไป</div>
 </div>
 </div>
 
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## งานรวม (ต่อ แก้สด 1 จุด)
+
+<div class="play sbs">
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> แก้ 1 จุดตามที่กรรมการขอ</span><img src="img/steps/s15/s15-q-1-edit.webp" alt="ตัวอย่างบรรทัดที่แก้ในตัวแก้โค้ด เลข 1"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b></span><img src="img/steps/s15/s15-q-2-program.webp" alt="ปุ่ม Program to Device เลข 2"></li>
+<li><span>ที่จอ <b>Eva Kit</b> อ่านผล แล้วบอกว่าตรงกับที่แก้อย่างไร</span><img src="img/steps/s15/s15-q-3-result.webp" alt="จอ HMI ที่อ่านผล เลข 3"></li>
+</ol>
+</div>
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้ว error กลับไปไฟล์ <code>v_ok</code> อ่าน error 1 บรรทัดให้กรรมการฟัง แล้วบอกว่าจะแก้อย่างไร ยังได้คะแนน "อธิบายได้"</div>
 
+<div class="play"><div class="see"><b>ควรเห็น</b> ผลบนจอเปลี่ยนตามที่แก้ <b>บอร์ดมีปัญหา:</b> Run on Emulator <b>ผ่านเมื่อ</b> แก้ รัน และเห็นผลภายใน 2 นาที</div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div></div>
+
 ---
 
-## ซ้อมแก้สด 2 นาที: ทำให้ภารกิจไม่ผ่าน แล้วแก้กลับ
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.22em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:54%;max-height:112px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
 
-<div class="play">
-<div>
-<div class="duo">
-<figure><img src="img/course/s15-man-trap-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 0.1 s ภารกิจ Person trapped in a freezer" style="filter:none"><figcaption>ข้อ 3 ยังไม่แก้ → <b>ผ่าน</b></figcaption></figure>
-<figure><img src="img/course/s15-man-trap-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail step 1 board reports the alarm man_trap_FZ2 did not happen within 5 s และ Values then gateway.status.alarms has man_trap_FZ2 เป็น false" style="filter:none"><figcaption>ข้อ 4 แก้ชื่อ 1 ตัว → <b>ไม่ผ่าน</b></figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) โค้ชรัน <code>hmi-logistics-scene-basic</code> ใน Emulator Fail = ไม่ผ่าน Values then = ค่าตอนตัดสิน</div>
-</div>
-<div>
-<ol class="steps" style="font-size:.8em">
-<li><span>ใน IDE เปิด <code>hmi-logistics-scene-basic</code> กด <b>Open in Python</b></span></li>
-<li><span>ที่ Scene เลือกระบบห้องเย็น คัดลอกกล่อง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> วางทับบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>) ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว กด <b>Program to Device</b> ลง Eva Kit</span></li>
-<li><span>ที่ Scene แท็บ <b>ภารกิจ</b> เลือก <code>man_trap</code> กด <b>เริ่ม</b></span></li>
-<li><span>แก้บรรทัด 554 <code>a.append("man_trap_FZ2")</code> เป็น <code>man_trap_FZ3</code> กด <b>Program to Device</b> แล้ว <b>เริ่ม</b> ภารกิจใหม่</span></li>
-<li><span>แก้กลับเป็น <code>man_trap_FZ2</code> รันและเริ่มอีกรอบ</span></li>
+## ซ้อมแก้สด: ทำให้ภารกิจไม่ผ่าน แล้วแก้กลับ (1/9) เปิดตัวอย่าง
+
+<div class="play sbs">
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span><img src="img/steps/s15/s15-lg-01-examples.webp" alt="ปุ่ม Examples บนแถบของ BENTO IDE เลข 1"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องค้นหาซ้ายบน พิมพ์ <code>hmi-logistics-scene-basic</code></span><img src="img/steps/s15/s15-lg-02-search.webp" alt="ช่องค้นหา เลข 2 และการ์ดตัวอย่างห้องเย็น เลข 3 ใน Example Explorer เลข 2"></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>Smart HMI: ห้องเย็น</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> มุมล่างขวา กด <b>Open in Python</b></span><img src="img/steps/s15/s15-lg-04-open.webp" alt="ปุ่ม Open in Python ใต้ภาพตัวอย่าง เลข 4"></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ข้อ 3 การ์ดขึ้น <b>ผ่าน</b> ข้อ 4 ขึ้น <b>ไม่ผ่าน</b> ข้อ 1 และค่าตอนตัดสินบอกว่าไม่มี <code>man_trap_FZ2</code> ข้อ 5 เป็นโค้ดเดิม ควรได้ผลเหมือนข้อ 3 <b>บอร์ดมีปัญหา:</b> Run on Emulator ได้ครบ</div>
 </div>
-</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> โค้ดของตัวอย่างขึ้นในตัวแก้โค้ด</div>
+<div class="credit">ภาพจาก BENTO IDE</div></div>
 
 ---
 
-## ซ้อมแก้สด 2 นาที: ทำให้ภารกิจไม่ผ่าน แล้วแก้กลับ (ต่อ)
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.22em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:54%;max-height:112px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ซ้อมแก้สด: ทำให้ภารกิจไม่ผ่าน แล้วแก้กลับ (2/9) คัดลอก 5 บรรทัด
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 4">
+<li><span>สลับไปหน้าต่าง <b>BENTO Scene</b></span><img src="img/steps/s15/s15-lg-05-to-scene.webp" alt="หัวหน้าต่าง BENTO Scene เลข 5"></li>
+<li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>เปลี่ยนระบบ</b></span><img src="img/steps/s15/s15-lg-06-change.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 6"></li>
+<li><span>ใน <b>BENTO Scene</b> รายการระบบ กด <b>ศูนย์กระจายสินค้าห้องเย็น</b></span><img src="img/steps/s15/s15-lg-07-pick.webp" alt="การ์ดศูนย์กระจายสินค้าห้องเย็นในรายการระบบ เลข 7"></li>
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> ซ้ายมือ กดปุ่มคัดลอกข้างกล่อง 5 บรรทัด</span><img src="img/steps/s15/s15-lg-08-copy.webp" alt="ปุ่มคัดลอกข้างกล่อง 5 บรรทัดในแผงต่อบอร์ด เลข 8"></li>
+</ol>
+</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> ระบบเป็นห้องเย็น และ 5 บรรทัดอยู่ในคลิปบอร์ด</div>
+<div class="credit">ภาพจาก BENTO Scene ภาพขั้น 6 และ 8 ถ่ายที่ระบบถังน้ำ ปุ่มอยู่ที่เดียวกัน เลข IP และ tiny/ ของเราจะต่างจากภาพ</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.22em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:54%;max-height:112px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ซ้อมแก้สด: ทำให้ภารกิจไม่ผ่าน แล้วแก้กลับ (3/9) วางทับ
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 8">
+<li><span>สลับกลับไปหน้าต่าง <b>BENTO IDE</b></span><img src="img/steps/s15/s15-lg-09-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 9"></li>
+<li><span>ใน <b>BENTO IDE</b> ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s15/s15-lg-10-select.webp" alt="บรรทัด 1 ถึง 6 ถูกเลือกในตัวแก้โค้ด เลข 10"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Ctrl+V</b> (Mac <b>⌘V</b>) วาง 5 บรรทัดจากขั้น 8 ทับ</span><img src="img/steps/s15/s15-lg-11-pasted.webp" alt="หลังวาง บรรทัด 1 ขึ้นต้น BROKER และมี PREFIX บรรทัดเดียว เลขที่อยู่ปิดด้วยกล่องทึบ เลข 11"></li>
+</ol>
+</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</div>
+<div class="credit">ภาพจาก BENTO IDE ช่องทึบคือเลขที่อยู่</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.22em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:54%;max-height:112px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ซ้อมแก้สด: ทำให้ภารกิจไม่ผ่าน แล้วแก้กลับ (4/9) ต่อบอร์ดแล้วลงโปรแกรม
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 11">
+<li><span>ใน <b>BENTO IDE</b> มุมบนขวา กด <b>Connect</b></span><img src="img/steps/s15/s15-lg-12-connect.webp" alt="ปุ่ม Connect มุมบนขวา เลข 12"></li>
+<li><span>ใน <b>Chrome</b> หน้าต่างเลือกพอร์ต กดแถว <b>KitProg3 CMSIS-DAP</b></span><img src="img/steps/s15/s15-lg-13-port.webp" alt="หน้าต่างเลือกพอร์ตของ Chrome แถว KitProg3 CMSIS-DAP เลข 13"></li>
+<li><span>ใน <b>Chrome</b> กดปุ่ม <b>Connect</b></span><img src="img/steps/s15/s15-lg-14-connect.webp" alt="ปุ่ม Connect ในหน้าต่างเลือกพอร์ต เลข 14"></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบนซ้าย กด <b>Program to Device</b></span><img src="img/steps/s15/s15-lg-15-program.webp" alt="ปุ่ม Program to Device เลข 15"></li>
+</ol>
+</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> ถ้าขึ้นกล่อง <b>Replace … on the board?</b> กด <b>Replace</b> แล้วรอ <b>Upload Successful</b> กด <b>OK</b> จากนั้นจอ Eva Kit ขึ้น "ทุกห้องปกติ" <b>บอร์ดมีปัญหา:</b> ข้ามขั้น 12–14 แล้วกด <b>Run on Emulator</b> แทน <b>Program to Device</b> ทุกครั้ง</div>
+<div class="credit">ภาพจาก BENTO IDE และ Chrome บน macOS ชื่อพอร์ตบน Windows ยังไม่ได้ตรวจ</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.22em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:54%;max-height:112px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ซ้อมแก้สด: ทำให้ภารกิจไม่ผ่าน แล้วแก้กลับ (5/9) รันภารกิจรอบแรก
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 15">
+<li><span>สลับไปหน้าต่าง <b>BENTO Scene</b></span><img src="img/steps/s15/s15-lg-16-to-scene.webp" alt="หัวหน้าต่าง BENTO Scene เลข 16"></li>
+<li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span><img src="img/steps/s15/s15-lg-17-mission.webp" alt="แท็บภารกิจ เลข 17 และปุ่มเริ่มของแถวภารกิจ เลข 18"></li>
+<li><span>ใน <b>BENTO Scene</b> แถว <b>คนติดในห้องแช่แข็ง</b> กด <b>เริ่ม</b></span></li>
+</ol>
+</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>ผ่าน</b> (Scene ก่อเหตุให้เอง)</div>
+<div class="credit">ภาพจาก BENTO Scene ภาพขั้น 17–18 ถ่ายที่ระบบศูนย์ข้อมูล ปุ่มอยู่ที่เดียวกัน</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.22em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:54%;max-height:112px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ซ้อมแก้สด: ทำให้ภารกิจไม่ผ่าน แล้วแก้กลับ (6/9) แก้ 1 ตัวอักษร
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 18">
+<li><span>สลับไปหน้าต่าง <b>BENTO IDE</b></span><img src="img/steps/s15/s15-lg-19-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 19"></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 553 แก้ <code>man_trap_FZ2</code> เป็น <code>man_trap_FZ3</code></span><img src="img/steps/s15/s15-lg-20-line.webp" alt="บรรทัด 553 a.append man_trap_FZ2 เลข 20"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b></span><img src="img/steps/s15/s15-lg-21-program.webp" alt="ปุ่ม Program to Device เลข 21"></li>
+</ol>
+</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> จอ Eva Kit เริ่มโปรแกรมใหม่</div>
+<div class="credit">ภาพจาก BENTO IDE เลขบรรทัดนับหลังวาง 5 บรรทัดแล้ว</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.22em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:54%;max-height:112px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ซ้อมแก้สด: ทำให้ภารกิจไม่ผ่าน แล้วแก้กลับ (7/9) ภารกิจต้องไม่ผ่าน
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 21">
+<li><span>สลับไปหน้าต่าง <b>BENTO Scene</b></span><img src="img/steps/s15/s15-lg-22-to-scene.webp" alt="หัวหน้าต่าง BENTO Scene เลข 22"></li>
+<li><span>ใน <b>BENTO Scene</b> การ์ดภารกิจ กด <b>ตรวจอีกครั้ง</b></span><img src="img/steps/s15/s15-lg-23-again.webp" alt="ปุ่ม ตรวจอีกครั้ง บนการ์ดภารกิจ เลข 23"></li>
+</ol>
+</div>
+<div class="shot"><img src="img/course/s15-man-trap-edit.webp" alt="การ์ดภารกิจขึ้น Fail เพราะไม่มี man_trap_FZ2" style="max-height:150px;filter:none"></div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> การ์ดขึ้น <b>ไม่ผ่าน</b> และบอกว่าไม่มี <code>man_trap_FZ2</code> แบบภาพล่าง</div>
+<div class="credit">ภาพปุ่มจากระบบถังน้ำ ภาพผล Fail จาก Scene ภาษาอังกฤษใน Emulator</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.22em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:54%;max-height:112px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ซ้อมแก้สด: ทำให้ภารกิจไม่ผ่าน แล้วแก้กลับ (8/9) แก้กลับ
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 23">
+<li><span>สลับไปหน้าต่าง <b>BENTO IDE</b></span><img src="img/steps/s15/s15-lg-24-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 24"></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 553 แก้กลับเป็น <code>man_trap_FZ2</code></span><img src="img/steps/s15/s15-lg-25-back.webp" alt="บรรทัด 553 ที่ยังเป็น FZ3 เลข 25"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b></span><img src="img/steps/s15/s15-lg-26-program.webp" alt="ปุ่ม Program to Device เลข 26"></li>
+</ol>
+</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> จอ Eva Kit เริ่มโปรแกรมใหม่</div>
+<div class="credit">ภาพจาก BENTO IDE</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.22em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:54%;max-height:112px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ซ้อมแก้สด: ทำให้ภารกิจไม่ผ่าน แล้วแก้กลับ (9/9) ยืนยันว่าผ่าน
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 26">
+<li><span>สลับไปหน้าต่าง <b>BENTO Scene</b></span><img src="img/steps/s15/s15-lg-27-to-scene.webp" alt="หัวหน้าต่าง BENTO Scene เลข 27"></li>
+<li><span>ใน <b>BENTO Scene</b> การ์ดภารกิจ กด <b>ตรวจอีกครั้ง</b></span><img src="img/steps/s15/s15-lg-28-again.webp" alt="ปุ่ม ตรวจอีกครั้ง บนการ์ดภารกิจ เลข 28"></li>
+</ol>
+</div>
+<div class="shot"><img src="img/course/s15-man-trap-unchanged.webp" alt="การ์ดภารกิจขึ้น Pass" style="max-height:150px;filter:none"></div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> การ์ดขึ้น <b>ผ่าน</b> เหมือนรอบแรก แบบภาพล่าง</div>
+<div class="credit">ภาพปุ่มจากระบบถังน้ำ ภาพผล Pass จาก Scene ภาษาอังกฤษใน Emulator</div></div>
+
+---
+
+## ซ้อมแก้สด: ถ้าไม่เห็นแบบนี้
 
 <div class="tip" style="font-size:.72em">ต่อจากคาบ 10 หน้า "กิจกรรม 1 ขั้น 3: ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร" ที่เราแก้กับ <code>hmi-pos-scene-basic</code> วันนี้ซ้อมวิธีเดียวกันเป็นแก้สดจับเวลา 2 นาที บนจอของสายเรา</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้วยังขึ้น <b>ผ่าน</b> แปลว่าบอร์ดยังรันโค้ดเก่า กด <b>Program to Device</b> ใหม่ก่อนกด <b>เริ่ม</b></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้วยังขึ้น <b>ผ่าน</b> แปลว่าบอร์ดยังรันโค้ดเก่า กด <b>Program to Device</b> ใหม่ก่อนกด <b>ตรวจอีกครั้ง</b></div>
 
 <div class="shot"><img src="img/steps/s15/s15-crop-pass-zoom.webp" alt="การ์ดภารกิจของ Scene ขึ้น Pass every check held in 0.1 s" style="max-height:100px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ)</div>
@@ -942,27 +1149,44 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## ขยาย MVP ต่อ: อยากทำเรื่องไหน (ต่อ ไม่บังคับ ดูหลายไซต์ในภาพเดียว)
 
-<p style="font-size:.72em;margin:.3em 0 .1em"><b>ไม่บังคับ ดูหลายไซต์ในภาพเดียว: อ่านตัวอย่าง pro บน Eva Kit</b></p>
-
-<div class="cols">
-<div class="c55">
-<div class="trio">
-<figure><img src="img/ex/hmi-farm-scene-pro.webp" alt="จอ hmi-farm-scene-pro ฟาร์มผัก" style="max-height:100px"><figcaption><code>hmi-farm-scene-pro</code></figcaption></figure>
-<figure><img src="img/ex/hmi-logistics-scene-pro.webp" alt="จอ hmi-logistics-scene-pro ห้องเย็น" style="max-height:100px"><figcaption><code>hmi-logistics-scene-pro</code></figcaption></figure>
-<figure><img src="img/ex/hmi-ev-scene-pro.webp" alt="จอ hmi-ev-scene-pro ลานจอดรถไฟฟ้า" style="max-height:100px"><figcaption><code>hmi-ev-scene-pro</code></figcaption></figure>
-</div>
-</div>
-<div>
-<ol class="steps" style="font-size:.66em">
-<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิดลิงก์ <code>ide.bentoedge.com/?example=hmi-ev-scene-pro</code> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> อีกสองไซต์ดูจากภาพ <b>บอร์ดมีปัญหา:</b> Run on Emulator</span></li>
-<li><span>ดูแถบปุ่มล่างของจอ แล้วบอกว่าแต่ละหน้าตอบคำถามอะไรของหัวหน้าที่ดูหลายไซต์</span></li>
+<div class="play sbs">
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> หน้า Welcome กดการ์ด <b>PSoC Edge Eval Kit</b></span><img src="img/steps/s15/s15-x-1-board.webp" alt="การ์ด PSoC Edge Eval Kit เลข 1"></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span><img src="img/steps/s15/s15-x-2-examples.webp" alt="ปุ่ม Examples เลข 2"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ <code>hmi-ev-scene-pro</code></span><img src="img/steps/s15/s15-x-3-search.webp" alt="ช่องค้นหา เลข 3 และการ์ดตัวอย่าง เลข 4"></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่าง</span></li>
 </ol>
 </div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> หน้าต่างตัวอย่างเปิดขึ้น ตอนนี้ไม่บังคับ</div>
+<div class="credit">ภาพจาก BENTO IDE</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ขยาย MVP ต่อ: ดูหลายไซต์ในภาพเดียว (ต่อ)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span><img src="img/steps/s15/s15-x-5-open.webp" alt="ปุ่ม Open in Python เลข 5"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b></span><img src="img/steps/s15/s15-x-6-program.webp" alt="ปุ่ม Program to Device เลข 6"></li>
+<li><span>ที่จอ <b>Eva Kit</b> ดูแถบปุ่มล่าง บอกว่าแต่ละหน้าตอบคำถามอะไรของหัวหน้า</span><img src="img/steps/s15/s15-x-7-tabs.webp" alt="แถบปุ่มล่างของจอ เลข 7"></li>
+</ol>
 </div>
 
-<div class="see" style="font-size:.62em"><b>ควรเห็น</b> จอไซต์แบบเดียวกับภาพ ขั้นนี้ไม่บังคับ ตัวอย่างนี้ลง Eva Kit ได้ สองตัวแรกยังไม่มีสำหรับ Eva Kit ภารกิจของตอนนี้ (สามไซต์ หนึ่งภาพรวม) โค้ชเฉลยบนจอ ใช้จริง: สำนักงานใหญ่เห็นสามไซต์ในภาพเดียวและเชื่อไซต์ที่ข้อมูลยังสด</div>
+<div class="play"><div class="see"><b>ควรเห็น</b> จอไซต์มีแถบปุ่มล่างแบบภาพขั้น 7 (<code>hmi-farm-scene-pro</code> และ <code>hmi-logistics-scene-pro</code> ยังไม่มีสำหรับ Eva Kit ดูภาพในใบงาน) <b>บอร์ดมีปัญหา:</b> Run on Emulator</div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div></div>
 
 ---
 
