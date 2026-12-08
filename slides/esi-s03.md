@@ -1346,7 +1346,7 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 ## สนามของฉัน: เลือกเซนเซอร์ของ Eva Kit ที่แทนอุปกรณ์หน้างาน (ต่อ)
 
 <div class="duo"><figure><img src="img/course/myscene-s03-code.webp" alt="แผง OUTLINE และฟังก์ชัน on_curtain_stop" style="max-height:235px"></figure><figure><img src="img/course/myscene-s03-hw.webp" alt="Virtual Hardware Console: POTEN CAPSENSE TILT" style="max-height:235px"></figure></div>
-<div class="credit">ภาพจาก BENTO IDE ตัวอย่าง hmi-machine-control-scene-mid ซ้าย ① คลิกชื่อฟังก์ชันใน OUTLINE ② ฟังก์ชันที่ตอบภารกิจ ขวา แผง HW ① POTEN ② CAPSENSE ③ TILT</div>
+<div class="credit">ภาพจาก BENTO IDE และ Emulator ตัวอย่าง hmi-machine-control-scene-mid ซ้าย ① คลิกชื่อฟังก์ชันใน OUTLINE ② ฟังก์ชันที่ตอบภารกิจ ขวา แผง HW ของ Emulator (ไม่ใช่ Scene) ① POTEN ② CAPSENSE ③ TILT</div>
 
 <div class="tip" style="font-size:.66em"><b>ต่อในสนามของฉัน 3 บรรทัด</b> ① สัมภาษณ์คนหน้างาน (ใบงาน <code>design-thinking/dt-1-empathize_th.md</code>) เพิ่มคำถาม "รู้ได้อย่างไรว่าเครื่อง ห้อง หรือคนผิดปกติ ใช้ตา หู หรือมือ" จดคำพูดจริง ไม่จดชื่อ ② ผสมจริง + จำลอง: จด 1 บรรทัดว่าค่าจาก Eva แทนเซนเซอร์ตัวไหนใน Scene (หน่วย ช่วงค่า) ขั้นเต็มอยู่คาบ 5 ③ กราฟ flow rate: flow = ระดับที่เปลี่ยน ÷ เวลา ลองคิดจากระดับถังของ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> แล้ววาดด้วย <code>ui.Chart</code></div>
 
