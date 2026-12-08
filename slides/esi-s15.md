@@ -198,7 +198,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
 |---|---|---|
-| <img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอตัวอย่าง aiot-s12-05 ขณะเน็ตหลุด" style="filter:none"> | **กิจกรรม 4 ของพังแล้วจอบอก** ถอดเน็ตบนบอร์ดจริง <code>aiot-s12-05-hmi-survives-offline</code> | เน็ตโรงงานหลุดตอนดึก จอหน้างานต้องบอกว่าค่าไม่สด |
+| <img src="img/steps/s15/s15-tile-offline.webp" alt="จอตัวอย่าง aiot-s12-05 ขณะเน็ตหลุด ขึ้น net offline" style="filter:none"> | **กิจกรรม 4 ของพังแล้วจอบอก** ถอดเน็ตบนบอร์ดจริง <code>aiot-s12-05-hmi-survives-offline</code> | เน็ตโรงงานหลุดตอนดึก จอหน้างานต้องบอกว่าค่าไม่สด |
 | <img src="img/course/s15-man-trap-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail เพราะชื่อคำเตือนผิด" style="filter:none"> | **งานรวม ตอบคำถามและแก้สด** ซ้อมแก้ <code>man_trap_FZ2</code> เป็น <code>man_trap_FZ3</code> (หลังวาง 5 บรรทัดคือบรรทัด 553) แล้วแก้กลับ | ชื่อเตือนผิดตัวเดียว ระบบเฝ้าระวังก็มองไม่เห็นเหตุ |
 | <img src="img/ex/hmi-ev-scene-pro.webp" alt="จอ hmi-ev-scene-pro ภาพรวมลานจอดรถไฟฟ้า" style="filter:none"> | **ไม่บังคับ ดูหลายไซต์ในภาพเดียว** ลง <code>hmi-ev-scene-pro</code> บน Eva Kit ด้วย Program to Device อีกสองไซต์ดูจากภาพ | สำนักงานใหญ่เห็นสามไซต์ในภาพรวมเดียว |
 
@@ -400,10 +400,10 @@ B `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ท
 <figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอ aiot-s12-02-confirm-n ท้ายรอบ ป้ายเชื่อทันทีเตือน 6 ครั้ง ป้ายยืนยัน 3 รอบเตือน 1 ครั้ง" style="max-height:100px"><figcaption style="font-size:.66em"><b>3 ยืนยันกันเตือนผิด</b> (เล่าจากภาพ) ท้ายรอบ: เชื่อทันทีเตือน 6 ยืนยัน 3 รอบเตือน 1</figcaption></figure>
 <figure><img src="img/steps/s15/s15-phone-live.webp" alt="แอปมือถือกับจอ HMI วางคู่กัน ทั้งสองขึ้น −23.2 °C ตรงกัน ป้าย SIM บนจอ HMI" style="max-height:100px"><figcaption style="font-size:.66em"><b>4 มือถือ</b> ค่าเดียวกับจอบอร์ด (ตัวจำลอง SIM) *</figcaption></figure>
 <figure><img src="img/course/app-acked.webp" alt="แอปในโหมดสาธิต ปุ่มรับทราบเตือนและข้อความบอร์ดรับแล้ว" style="max-height:100px"><figcaption style="font-size:.66em"><b>5 สั่งกลับ</b> บอร์ดตอบรับ *</figcaption></figure>
-<figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอ aiot-s12-05 ป้าย net: online" style="max-height:100px"><figcaption style="font-size:.66em"><b>ระดับ 2</b> ของพังแล้วจอบอก</figcaption></figure>
+<figure><img src="img/steps/s15/s15-tile-offline.webp" alt="จอ aiot-s12-05 ตอนเน็ตหลุด ป้าย net: offline และ ส่งไม่ออก: 3" style="max-height:100px"><figcaption style="font-size:.66em"><b>ระดับ 2</b> ของพังแล้วจอบอก: <code>net: offline</code></figcaption></figure>
 </div>
 
-<div class="no" style="font-size:.66em">* ขั้น 4 ภาพจากตัวจำลองบนเครื่องโค้ช (จอ HMI ยังมีป้าย SIM ไม่ใช่ค่าจาก Eva Kit จริง) ขั้น 5 ภาพจากโหมดสาธิตของแอป (ข้อมูลจำลอง) — ของจริงจะขึ้นค่าเดียวกับจอบอร์ด ขั้น 4–5 ต้องให้กรรมการเห็นจอมือถือสดของเราเอง ใช้แอปโหมด class กับ <code>s11_eva_field_node.py</code> ตามกิจกรรม 3 (มือถือทางสะพานอ่านอย่างเดียว) ใช้คลิปสำรองแทนได้บางช่วง แต่ต้องบอกว่าช่วงไหน</div>
+<div class="no" style="font-size:.66em">* ขั้น 4 ภาพจากตัวจำลองบนเครื่องโค้ช (จอ HMI ยังมีป้าย SIM ไม่ใช่ค่าจาก Eva Kit จริง) ขั้น 5 ภาพจากโหมดสาธิตของแอป (ข้อมูลจำลอง) ภาพระดับ 2 จาก Emulator ที่ตัดการเชื่อมต่อกับโบรกเกอร์ตัวแทน — ของจริงจะขึ้นค่าเดียวกับจอบอร์ด ขั้น 4–5 ต้องให้กรรมการเห็นจอมือถือสดของเราเอง ใช้แอปโหมด class กับ <code>s11_eva_field_node.py</code> ตามกิจกรรม 3 (มือถือทางสะพานอ่านอย่างเดียว) ใช้คลิปสำรองแทนได้บางช่วง แต่ต้องบอกว่าช่วงไหน</div>
 
 <div class="credit">กรรมการ: โค้ช + แขกจากหน้างาน (ถ้ามี) คะแนนใช้ค่าเฉลี่ย ภาพจาก BENTO Emulator, BENTO Scene 0.7.4 และแม่แบบ Mobile App</div>
 
@@ -492,7 +492,9 @@ B `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ท
 </ol>
 </div>
 
-<div class="play"><div class="see"><b>ควรเห็น</b> การ์ดที่เลือกอยู่คือชื่อโหมดของเรา บอกกรรมการด้วยชื่อนั้น</div><div class="credit">ภาพจาก BENTO Scene 0.7.4</div></div>
+<div class="shot"><img src="img/steps/s15/s15-crop-modes.webp" alt="การ์ด 3 ใบในตัวช่วยตั้งค่า จุด A Emulator บนเครื่องเดียวกัน จุด B บอร์ดจริงใน Wi-Fi เดียวกัน จุด C ห้องร่วม" style="max-height:210px"></div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> การ์ด 3 ใบ <b>A B C</b> อ่านชื่อใบที่ตรงกับวิธีที่เราต่อจริง แล้วบอกกรรมการด้วยชื่อนั้น (ยังไม่เคยกดเลือก จะไม่มีใบไหนขึ้น <b>เลือกอยู่</b>)</div><div class="credit">ภาพจาก BENTO Scene 0.7.4</div></div>
 
 ---
 
@@ -507,7 +509,7 @@ B `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ท
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> (ไฟล์ที่วาง 5 บรรทัดแล้ว)</span><img src="img/steps/s15/s15-a3-1-program.webp" alt="ปุ่ม Program to Device เลข 1"></li>
 <li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span><img src="img/steps/s15/s15-a3-2-mission.webp" alt="แท็บภารกิจ เลข 2"></li>
-<li><span>ใน <b>BENTO Scene</b> แถว <b>คนติดในห้องแช่แข็ง</b> กด <b>เริ่ม</b></span><img src="img/steps/s15/s15-a3-3-start.webp" alt="ปุ่ม เริ่ม ของแถวคนติดในห้องแช่แข็ง เลข 3"></li>
+<li><span>ใน <b>BENTO Scene</b> เลื่อนรายการภารกิจลงจนเจอแถว <b>คนติดในห้องแช่แข็ง</b> กด <b>เริ่ม</b></span><img src="img/steps/s15/s15-a3-3-start.webp" alt="ปุ่ม เริ่ม ของแถวคนติดในห้องแช่แข็ง เลข 3"></li>
 <li><span>ที่จอ <b>Eva Kit</b> ชี้การ์ดสถานะ ตอนเกิดเหตุจะเปลี่ยนจาก "ทุกห้องปกติ" เป็นคำเตือน</span><img src="img/steps/s15/s15-a3-4-alarm.webp" alt="การ์ดสถานะบนจอ HMI ห้องเย็น ภาพก่อนเกิดเหตุ เลข 4"></li>
 </ol>
 </div>
@@ -941,8 +943,8 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 <div class="play sbs">
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span><img src="img/steps/s15/s15-lg-01-examples.webp" alt="ปุ่ม Examples บนแถบของ BENTO IDE เลข 1"></li>
-<li><span>ใน <b>BENTO IDE</b> ช่องค้นหาซ้ายบน พิมพ์ <code>hmi-logistics-scene-basic</code></span><img src="img/steps/s15/s15-lg-02-search.webp" alt="ช่องค้นหา เลข 2 และการ์ดตัวอย่างห้องเย็น เลข 3 ใน Example Explorer"></li>
-<li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>Smart HMI: ห้องเย็น + BENTO Scene แบบพื้นฐาน</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องค้นหาซ้ายบน พิมพ์ <code>hmi-logistics-scene-basic</code></span><img src="img/steps/s15/s15-lg-02-search.webp" alt="ช่องค้นหาใน Example Explorer เลข 2"></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>Smart HMI: ห้องเย็น + BENTO Scene แบบพื้นฐาน</b></span><img src="img/steps/s15/s15-lg-03-card.webp" alt="ชื่อการ์ดตัวอย่างห้องเย็นแบบพื้นฐาน เลข 3"></li>
 <li><span>ใน <b>BENTO IDE</b> มุมล่างขวา กด <b>Open in Python</b></span><img src="img/steps/s15/s15-lg-04-open.webp" alt="ปุ่ม Open in Python ใต้ภาพตัวอย่าง เลข 4"></li>
 </ol>
 </div>
@@ -1476,8 +1478,8 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> หน้า Welcome กดการ์ด <b>PSoC Edge Eval Kit</b></span><img src="img/steps/s15/s15-x-1-board.webp" alt="การ์ด PSoC Edge Eval Kit เลข 1"></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span><img src="img/steps/s15/s15-x-2-examples.webp" alt="ปุ่ม Examples เลข 2"></li>
-<li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ <code>hmi-ev-scene-pro</code></span><img src="img/steps/s15/s15-x-3-search.webp" alt="ช่องค้นหา เลข 3 และการ์ดตัวอย่าง เลข 4"></li>
-<li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่าง</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ <code>hmi-ev-scene-pro</code></span><img src="img/steps/s15/s15-x-3-search.webp" alt="ช่องค้นหา เลข 3"></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>Smart HMI: EV สถานีชาร์จ + BENTO Scene ขั้นสูง</b></span><img src="img/steps/s15/s15-x-4-card.webp" alt="ชื่อการ์ดตัวอย่าง EV ขั้นสูง เลข 4"></li>
 </ol>
 </div>
 
