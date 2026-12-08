@@ -186,7 +186,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <p style="font-size:.72em;margin:.1em 0"><b>สายโซ่ของคอร์ส:</b> เซนเซอร์ / I/O → Eva Kit → HMI บนบอร์ด → reTerminal → Scene ของอุตสาหกรรม</p>
 
-<div class="tip" style="font-size:.7em"><b>มูลค่าของจอ</b> คนที่ดูผังหน้างานใน Scene วันนี้คือหัวหน้ากะและช่างซ่อมบำรุงของโรงงานหรือ SME เมื่อเครื่องเตือน จอที่บอกว่าเลขมาจากบอร์ดจริงหรือจำลอง และขึ้น "ข้อมูลขาด" แทนเลข 0 ช่วยให้หาจุดเสียได้เร็วขึ้นและสั่งผิดเครื่องน้อยลง</div>
+<div class="tip" style="font-size:.7em"><b>มูลค่าของจอ</b> คนที่ดูผังหน้างานใน Scene วันนี้คือหัวหน้ากะและช่างซ่อมบำรุงของโรงงานหรือ SME เมื่อเครื่องเตือน จอที่บอกที่มาของเลข (ช่อง ที่มา ในแผงข้อความ MQTT) และขึ้น "ข้อมูลขาด" แทนเลข 0 ช่วยให้หาจุดเสียได้เร็วขึ้นและสั่งผิดเครื่องน้อยลง</div>
 
 ---
 
@@ -358,7 +358,7 @@ Embedded Systems Integration คาบ 11 / 15
 </ol>
 <div class="see"><b>ควรเห็น</b> ภาพบน ① <b>Pot 50 %</b> บนจอ และ <b>ปุ่มหมุน (%) 50</b> บนชิ้น ภาพล่าง ② ช่อง Scene บนจอขึ้น <b>warning: 1</b> และชิ้นมีสามเหลี่ยมเตือนสีเหลือง ไมค์ขึ้น <b>--</b> บนจอ Emulator และ <b>เสียง (%) 0</b> บนชิ้น เป็นปกติ</div>
 <p style="font-size:.66em;margin:.2em 0"><b>อ่าน</b> หา <code>contract()</code> ในโค้ด คีย์ <code>pot</code> คือเลขบนการ์ด <b>ปุ่มหมุน</b> ส่งไปที่ <code>esi/eva1/state</code></p>
-<p style="font-size:.66em;margin:.2em 0"><b>อ่านป้ายให้ถูก</b> ในโหมด 1 ป้ายข้างชิ้นยังเขียนว่า จำลอง ไม่ต้องสนใจ ให้ดูช่อง <b>ที่มา</b> ของแถว <code>esi/eva1/state</code> ในแผงข้อความ MQTT ต้องเป็น <b>บอร์ด</b></p>
+<p style="font-size:.66em;margin:.2em 0"><b>อ่านป้ายให้ถูก</b> ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม (แก้ใน Scene รุ่นถัดไป) ให้ดูคอลัมน์ <b>ที่มา</b> ของแถว <code>esi/eva1/state</code> ในแผงข้อความ MQTT ต้องเป็น <b>บอร์ด</b> และดูค่าบนชิ้น</p>
 </div>
 </div>
 
@@ -381,7 +381,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="play" style="grid-template-columns:1.25fr 1fr">
 <div class="stack">
 <img src="img/steps/s11/s11-live-3-reterminal-f1.webp" alt="ซ้าย Emulator reTerminal กด F1 ค้าง ไฟ USR ติด ขวา Scene ชิ้น reTerminal ปุ่ม F1 1 และไฟ USR 1">
-<img src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT เลข 1 ช่องที่มา เลข 2 แถวบอร์ด esi/rt1/state เลข 3 แถว Scene ป้ายจำลอง esi/rt1/seen">
+<img src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT เลข 1 ช่องที่มา เลข 2 แถวบอร์ด esi/rt1/state">
 <div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene บน: กด F1 ค้าง ล่าง: แผงข้อความ MQTT</div>
 </div>
 <div>
@@ -389,7 +389,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>กด <b>F1</b> ค้างไว้ในแผง <b>Virtual Hardware Console</b> (แถว USER BUTTONS)</span></li>
 <li><span>ใน Scene กด <b>แผงช่าง</b> (รูปประแจ) แล้วดูแผงข้อความ MQTT</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ภาพบน ① <b>ปุ่ม F1 1</b> ② <b>ไฟ USR 1</b> บนชิ้น ภาพล่าง ① ช่อง <b>ที่มา</b> ② แถว <code>esi/rt1/state</code> มาจาก <b>บอร์ด</b> ③ แถว <code>esi/rt1/seen</code> เป็น <b>Scene</b> ป้าย <b>จำลอง</b></div>
+<div class="see"><b>ควรเห็น</b> ภาพบน ① <b>ปุ่ม F1 1</b> ② <b>ไฟ USR 1</b> บนชิ้น ภาพล่าง ① ช่อง <b>ที่มา</b> ② แถว <code>esi/rt1/state</code> มาจาก <b>บอร์ด</b> ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม (แก้ใน Scene รุ่นถัดไป) ให้ดูคอลัมน์ <b>ที่มา</b></div>
 <p style="font-size:.66em;margin:.2em 0"><b>แก้ 1 จุด</b> กลับไปตัวอย่าง Eva Kit แก้ <code>WARN_POT = 70</code> เป็น 50 ทายก่อนว่าเตือนจะขึ้นที่เท่าไร แล้วรันใหม่<br><b>ลองแล้วจด</b> กด <b>Stop</b> ที่ตัวอย่าง Eva Kit ชิ้น Eva ใน Scene ขึ้นอะไร ค้างเลขเดิม หรือบอกว่าออฟไลน์ (ตอนผู้สอนลองบน Emulator ชิ้นค้างเลขสุดท้าย ไม่ขึ้นออฟไลน์ ถ้าเห็นต่าง จดบอกโค้ช)</p>
 </div>
 </div>
