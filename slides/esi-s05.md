@@ -189,13 +189,20 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <p><b>สายโซ่ของคอร์ส:</b> เซนเซอร์ / I/O → Eva Kit → HMI บนบอร์ด → reTerminal → Scene ของอุตสาหกรรม (วันนี้อยู่ช่วง Eva Kit ส่งขึ้น broker)</p>
 
+<div class="cols"><div class="c40">
+<div class="shot"><img src="img/dots/s05/sent-vs-back.webp" alt="จอเทียบเลข publish บอกว่าสำเร็จ 10 กับเลขที่เดินทางกลับมาถึงจริง 10" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
+</div><div>
 <div class="think"><b>ทำไม:</b> สมมติว่ารายงานบอกว่าส่งสำเร็จ แต่กราฟห้องเย็นหายไปช่วงหนึ่ง เพราะ <code>publish()</code> คืน True แปลแค่ว่าข้อความออกจากบอร์ดแล้ว และบนพอร์ตธรรมดา ใครในวง Wi-Fi ก็อ่านได้ วันนี้เราแก้ทั้งสองเรื่อง</div>
+</div></div>
 
-<div class="tip"><b>เริ่มตรงไหนก็ได้:</b> ชอบลงมือ เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>) · ชอบอ่านหลัก อ่านหน้า "broker ส่งต่อตามชื่อ topic" · ชอบดูตัวอย่าง ดูภาพขวาสุด ส่ง 10 ใบ กลับมาจริง 10 ใบ<br>ไม่มีบอร์ดหรือ Wi-Fi: กิจกรรม 2 รันบน Emulator ได้เลย กิจกรรม 3–4 และงานรวมทำหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม" · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="tip"><b>เริ่มตรงไหนก็ได้:</b> ชอบลงมือ เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>) · ชอบอ่านหลัก อ่านหน้า "broker ส่งต่อตามชื่อ topic" · ชอบดูตัวอย่าง ดูภาพซ้าย ส่ง 10 กลับมาจริง 10<br>ไม่มีบอร์ดหรือ Wi-Fi: กิจกรรม 2 รันบน Emulator ได้เลย กิจกรรม 3–4 และงานรวมทำหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม" · ติดแล้วส่งข้อความหาโค้ชได้เลย</div>
 
 ---
 
 <!-- _class: sec -->
+
+<!-- nopic-ok: หน้าเปิดส่วน ปูพื้น (divider) -->
 
 <div class="when">0:20 – 0:40 · ปูพื้น + ลองเล่น</div>
 
@@ -216,7 +223,7 @@ Embedded Systems Integration · คาบ 5 / 15
 ## broker ส่งต่อตามชื่อ topic ให้ทุกเครื่องที่แจ้งรับไว้
 
 <div class="fig">
-<svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:330px" role="img" aria-label="Eva Kit publish ไป broker.bentoedge.com แล้ว broker ถ่ายสำเนาให้ผู้ที่ subscribe ตรง topic ในพื้นที่ที่มีสิทธิ์เท่านั้น">
+<svg viewBox="0 0 1100 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:250px" role="img" aria-label="Eva Kit publish ไป broker.bentoedge.com แล้ว broker ถ่ายสำเนาให้ผู้ที่ subscribe ตรง topic ในพื้นที่ที่มีสิทธิ์เท่านั้น">
 <defs><g id="s04-env"><rect x="-24" y="-16" width="48" height="32" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-24 -16 L0 3 L24 -16" fill="none" stroke="#ef6c00" stroke-width="3"/></g></defs>
 <g fill="none" stroke-width="3" stroke-dasharray="7 6"><path d="M222 200 H448" stroke="#90a4ae"/><path d="M692 180 L828 72" stroke="#90a4ae"/><path d="M692 200 H828" stroke="#90a4ae"/><path d="M692 220 L828 328" stroke="#cfd8dc"/></g>
 <rect x="20" y="140" width="200" height="120" rx="16" fill="#e3f2fd" stroke="#1e88e5" stroke-width="4"/>
@@ -247,9 +254,16 @@ Embedded Systems Integration · คาบ 5 / 15
 </svg>
 </div>
 
-คาบ 1 เราดู broker ที่อยู่ในเครื่องเรา วันนี้บอร์ดส่งไปที่ broker ของห้อง ที่ทุกคนมีบัญชีและพื้นที่ topic ของตัวเอง · ส่งนอกพื้นที่ของเรา ข้อความถูกทิ้งแบบเงียบ ๆ
+<div class="cols"><div class="c40">
+<div class="shot"><img src="img/dots/s05/topic-publish-own.webp" alt="จอต้นไม้ของ topic แถว publish ได้ทั้งสี่ขึ้นต้นด้วย bento ตามด้วยชื่อผู้ใช้" style="max-height:120px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s10-01-topic-design</div>
+</div><div>
 
-<div class="tip"><b>ทวนคาบ 1:</b> สะกด topic ผิดตัวเดียว ข้อความไปที่อื่นโดยไม่มีอะไรเตือน · retained ใช้กับสถานะเท่านั้น ห้ามใช้กับคำสั่ง · JSON ถึง Scene ไม่เกิน 255 ไบต์ (อักษรไทยตัวละ 3 ไบต์)<br><b>กฎของวันนี้:</b> ส่งเมื่อค่าเปลี่ยน และส่ง heartbeat ตามรอบเวลาด้วย ปลายทางจึงแยก "ค่านิ่ง" ออกจาก "บอร์ดดับ" ได้ ลองในหน้าถัดไป</div>
+วันนี้บอร์ดส่งไปที่ broker ของห้อง ที่ทุกคนมีบัญชีและพื้นที่ topic ของตัวเอง · ส่งนอกพื้นที่ของเรา ข้อความถูกทิ้งเงียบ ๆ
+
+</div></div>
+
+<div class="tip"><b>ทวนคาบ 1:</b> สะกด topic ผิดตัวเดียว ข้อความไปที่อื่นโดยไม่มีอะไรเตือน · retained ใช้กับสถานะเท่านั้น ห้ามใช้กับคำสั่ง · JSON ถึง Scene ไม่เกิน 255 ไบต์ (อักษรไทยตัวละ 3 ไบต์)<br><b>กฎของวันนี้:</b> ส่งเมื่อค่าเปลี่ยน และส่ง heartbeat ตามรอบเวลาด้วย ปลายทางจึงแยก "ค่านิ่ง" ออกจาก "บอร์ดดับ" ได้</div>
 
 ---
 
@@ -279,6 +293,8 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <!-- _class: sec -->
 
+<!-- nopic-ok: หน้าเปิดส่วน กิจกรรม (divider) -->
+
 <div class="when">0:40 – 2:05 · ลงมือ กิจกรรม 1 → 4</div>
 
 # กิจกรรมของวันนี้
@@ -296,6 +312,9 @@ Embedded Systems Integration · คาบ 5 / 15
 ## กิจกรรม 1 ขั้น 1: ต่อ Wi-Fi ครั้งแรก เปิดไฟล์และใส่ Wi-Fi
 
 <div class="think"><b>ทายก่อนรัน:</b> ระหว่างบอร์ดกำลังต่อ Wi-Fi จอจะขยับหรือนิ่ง</div>
+
+<div class="shot"><img src="img/dots/s05/wifi-status.webp" alt="จอสถานะต่อสำเร็จ เวลาที่ใช้ต่อ 2204 ms ช่อง IP ถูกปิดไว้" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s02-01-wifi-first-connect หลังต่อสำเร็จ (IP ถูกปิดไว้) · แถวสถานะกับเวลา (ms) ขึ้นเมื่อการต่อจบแล้ว</div>
 
 ---
 
@@ -322,6 +341,9 @@ Embedded Systems Integration · คาบ 5 / 15
 ---
 
 ## กิจกรรม 1 ขั้น 1: ต่อ Wi-Fi ครั้งแรก เปิดไฟล์และใส่ Wi-Fi (ต่อ) (ต่อ)
+
+<div class="shot"><img src="img/dots/s05/wifi-title.webp" alt="หัวจอของตัวอย่าง ต่อ WiFi ครั้งแรกของคาบนี้ และแถบปุ่ม Run Stop Design" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · โหลดตัวอย่างถูกไฟล์แล้ว หัวจอขึ้น "ต่อ WiFi ครั้งแรกของคาบนี้"</div>
 
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น "No examples match" รอ 2-7 วินาทีให้ตัวอย่างโหลดแล้วดูอีกครั้ง</div>
 
@@ -350,6 +372,10 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ## กิจกรรม 1 ขั้น 2: รัน อ่านผล และเก็บกวาด (ต่อ)
 
+<div class="shot"><img src="img/dots/s05/wifi-returned.webp" alt="บรรทัด กลับมาแล้ว connect() คืนค่า True และ is_connected() ตอบว่า True" style="max-height:160px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s02-01-wifi-first-connect</div>
+<p style="font-size:.78em"><b>ทำไมถึงเห็นแบบนี้:</b> บรรทัด "กลับมาแล้ว - connect() คืนค่า True" ขึ้นหลังการต่อจบเท่านั้น ระหว่างรอจอจึงนิ่ง</p>
+
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> จอนิ่งได้ถึงราว 85 วินาที ยังไม่ได้ค้าง รอก่อน · การ์ด Wi-Fi ขึ้น Authentication Failed คือรหัสผิด Network Not Found คืออยู่นอกระยะ · ตอนยังไม่ต่อ <code>wifi.ip()</code> คืน <code>"0.0.0.0"</code> ซึ่ง <code>if</code> ถือว่าจริง</div>
 
 ---
@@ -357,6 +383,9 @@ Embedded Systems Integration · คาบ 5 / 15
 ## กิจกรรม 2 ขั้น 1: ตั้งชื่อ topic ก่อนส่ง
 
 <div class="think"><b>ทายก่อนรัน:</b> ถ้าใส่ <code>#</code> ตอน publish ใครจะได้รับข้อความนั้น</div>
+
+<div class="shot"><img src="img/dots/s05/topic-subscribe-only.webp" alt="การ์ดส้ม SUBSCRIBE เท่านั้น ห้ามใส่ใน publish พร้อม wildcard สองแถว" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s10-01-topic-design: จอเขียนไว้เองว่า wildcard ใช้ตอน subscribe เท่านั้น</div>
 
 ---
 
@@ -445,6 +474,9 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <div class="lead" style="background:#eef7f6;color:#124e78;border-left-color:#1aa39a;font-size:.84em">ส่งและรับข้อความบน broker ที่มีรหัสผ่านและพื้นที่ของตัวเอง ทำหน้านี้ก่อนกิจกรรม 3 เพื่อรู้ว่าบัญชีใช้ได้ กิจกรรม 3 และ 4 ใช้ broker และบัญชีเดียวกันนี้ คาบอื่นชี้กลับมาที่หน้านี้</div>
 
+<div class="shot"><img src="img/dots/s05/ladder-mqtt.webp" alt="จอบันไดสามขั้น แถว broker ต่อแล้ว broker.bentoedge.com และ MQTT เชื่อมต่อแล้ว" style="max-height:260px"></div>
+<div class="credit">ภาพจากตัวอย่าง aiot-s10-03-connect-and-publish (กิจกรรม 3) บน BENTO Emulator: บัญชีใช้ได้ บอร์ดจะขึ้น "ต่อแล้ว broker.bentoedge.com"</div>
+
 ---
 
 ## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com (ต่อ)
@@ -457,7 +489,8 @@ Embedded Systems Integration · คาบ 5 / 15
 <li>ส่งข้อความไป <code>bento/&lt;ชื่อผู้ใช้&gt;/test</code> แล้วไป <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/x</code></li>
 <li>ส่งไป <code>class/&lt;รหัสรุ่น&gt;/x</code> (ไม่มีชื่อผู้ใช้ของเรา)</li>
 </ol>
-<div class="credit" style="margin:.6em 0 0;font-size:.62em;line-height:1.3;text-align:left">หน้านี้ยังไม่มีภาพ: โค้ชเปิด MQTT Explorer ให้ดูบนจอในห้อง (ไม่แสดงรหัสผ่านบนจอ) ผู้เรียนจะเห็นหน้าจอจริงของตัวเองตอนทำขั้น 1–2</div>
+<div class="shot"><img src="img/dots/s05/topic-own-hash.webp" alt="แถว bento/user07/# เท่ากับทุกข้อความของตัวเราเอง" style="max-height:110px"></div>
+<div class="credit">ภาพจากตัวอย่าง aiot-s10-01-topic-design (กิจกรรม 2) ไม่ใช่ MQTT Explorer: ความหมายของ topic ที่ subscribe ในขั้น 3 · หน้าจอ MQTT Explorer โค้ชเปิดให้ดูบนจอในห้อง (ไม่แสดงรหัสผ่าน)</div>
 
 ---
 
@@ -465,11 +498,17 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <div class="see"><b>ควรเห็น</b> สองข้อความแรกขึ้นในตัวรับ ข้อความที่ส่งไป <code>class/&lt;รหัสรุ่น&gt;/x</code> ไม่ขึ้นเลย และไม่มีข้อผิดพลาด เพราะ ACL ทิ้งเงียบ<br><b>ผ่านเมื่อ</b> เห็นข้อความของตัวเองใน <code>bento/&lt;ชื่อผู้ใช้&gt;/test</code> และ <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/x</code> แต่ไม่เห็น <code>class/&lt;รหัสรุ่น&gt;/x</code> และอธิบายได้ว่าเพราะอะไร</div>
 
+<div class="shot"><img src="img/dots/s05/ladder-broker-row.webp" alt="แถว 2) broker ต่อแล้ว broker.bentoedge.com" style="max-height:110px"></div>
+<div class="credit">ภาพจากตัวอย่าง aiot-s10-03-connect-and-publish (กิจกรรม 3): บัญชีเดียวกันนี้บนบอร์ด ต่อติดแล้วขึ้นแบบนี้</div>
+
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> Connect ไม่ติด ตรวจชื่อผู้ใช้ รหัสผ่าน และว่าเปิด Encryption (tls) แล้ว หรือ Wi-Fi ปิดพอร์ต 8886 · ไม่มีอะไรขึ้นเลย ตรวจตัวสะกด topic ทีละชั้น</div>
 
 ---
 
 ## ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com (ต่อ 3)
+
+<div class="shot"><img src="img/dots/s05/ladder-rows.webp" alt="สามแถว WiFi broker ต่อแล้ว broker.bentoedge.com และ publish กำลังส่ง" style="max-height:150px"></div>
+<div class="credit">ภาพจากตัวอย่าง aiot-s10-03-connect-and-publish (กิจกรรม 3) ที่ต่อ broker ห้องทาง TLS พอร์ต 8886</div>
 
 <div class="no"><b>ทำไมไม่ใช้ broker สาธารณะที่ใครก็ใช้ได้</b>: ใครก็อ่านข้อความเราได้ ไม่มีบัญชี · ห้องเราใช้ <code>broker.bentoedge.com</code> มีบัญชีและพื้นที่ของแต่ละคน แม้เป็นของห้องก็ห้ามส่งข้อมูลจริงหรือข้อมูลส่วนตัวของใคร</div>
 <div class="tip">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป และต่อได้เฉพาะ <code>broker.bentoedge.com</code> เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต <code>1884</code> (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) ถ้า MQTT Explorer ต่อไม่ได้ ใช้ <code>mosquitto_sub</code> กับ <code>mosquitto_pub</code> แทน หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
@@ -479,6 +518,9 @@ Embedded Systems Integration · คาบ 5 / 15
 ## กิจกรรม 3 ขั้น 1: ส่งขึ้น broker แก้ค่า รัน และนับ 10 ใบ
 
 <div class="think"><b>ทายก่อนรัน:</b> ป้ายสามขั้นบนจอจะเขียวพร้อมกัน หรือทีละขั้น และขั้นไหนรอนานที่สุด</div>
+
+<div class="shot"><img src="img/dots/s05/ladder-title.webp" alt="หัวจอ บันไดสามขั้นก่อนส่งได้ กับป้าย WiFi broker publish" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s10-03-connect-and-publish</div>
 
 ---
 
@@ -505,6 +547,9 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ## กิจกรรม 3 ขั้น 1: ส่งขึ้น broker แก้ค่า รัน และนับ 10 ใบ (ต่อ 2)
 
+<div class="shot"><img src="img/dots/s05/sent-counter.webp" alt="ตัวนับ ส่งไปแล้วกี่ใบ 5 และแถบความคืบหน้าของ 10 ใบ" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · เลขนี้นับฝั่งบอร์ด ถ้าเลขเดินแต่ตัวรับเงียบ ให้ดู topic</div>
+
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายขั้น 2 แดง ชื่อผู้ใช้ รหัสผ่าน หรือ broker สะกดผิด หรือ Wi-Fi ปิดพอร์ต 8886 · ต่อได้แต่ตัวรับเงียบ topic อยู่นอกพื้นที่ · สองบอร์ดเตะกันหลุด <code>client_id</code> ซ้ำเพื่อน · เฟิร์มแวร์ต่ำกว่า 1.13.4 ใช้ทางสำรอง <code>port=1884</code> (ใบงาน)</div>
 
 ---
@@ -524,8 +569,8 @@ if not wifi.connect(WIFI_SSID, WIFI_PASS):  # บล็อกได้ ~85 ว�
 st_wifi.text("1) WiFi        IP " + wifi.ip())
 ```
 
-<div class="shot"><img src="img/ex/aiot-s10-03-connect-and-publish.webp" alt="ป้ายสามขั้นขึ้นจอก่อนบรรทัดที่บล็อก" style="max-height:230px"></div>
-<div class="credit">① บนจอจริง: ป้ายแต่ละขั้นขึ้นก่อนบรรทัดที่บล็อก · ภาพจาก BENTO Emulator</div>
+<div class="shot"><img src="img/dots/s05/ladder-code-marks.webp" alt="จอบันไดสามขั้น เลข 1 ที่แถว WiFi เลข 2 ที่แถว broker ต่อแล้ว เลข 3 ที่ตัวนับส่งไปแล้วกี่ใบ" style="max-height:230px"></div>
+<div class="credit">เลข ① ② ③ ตรงกับกล่องเหลืองด้านขวา · ภาพจาก BENTO Emulator</div>
 
 </div>
 <div>
@@ -544,10 +589,14 @@ except OSError:      # ③ ยังไม่ต่อ = โยน OSError ไ�
 mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกหยุดกลางทาง
 ```
 
-<div class="anim-in">
-<p>① ระหว่าง <code>connect()</code> จอไม่ขยับเลย ป้ายบอกคนดูว่าบอร์ดยังทำงานอยู่</p>
-<p>② <code>client_id</code> ซ้ำ broker จะเตะตัวเก่าออก สองบอร์ดผลัดกันหลุด</p>
-<p>③ <code>True</code> แปลว่าส่งออกจากบอร์ดแล้ว ยังไม่แปลว่าถึง</p>
+<div class="dots">
+
+① `st_wifi.text("1) WiFi        IP " + wifi.ip())` (บรรทัด 83) → แถว 1) WiFi ขึ้นเมื่อต่อ Wi-Fi จบ ระหว่างรอจอนิ่ง (ภาพ ①)
+
+② `st_broker.text("2) broker      ต่อแล้ว " + BROKER)` (บรรทัด 111) → ขึ้นหลัง connect สำเร็จ · client_id ซ้ำ สองบอร์ดผลัดกันหลุด (ภาพ ②)
+
+③ `seg.text(str(done))` (บรรทัด 148) → เลข "ส่งไปแล้วกี่ใบ" นับ True ของ publish ยังไม่ใช่ใบที่ถึง (ภาพ ③)
+
 </div>
 
 </div>
@@ -597,6 +646,9 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 </svg>
 </div>
 
+<div class="shot"><img src="img/dots/s05/listen-sw1.webp" alt="แถบเวลาตั้งแต่ใบล่าสุด และบรรทัด กด SW1 ระหว่างรอ รับได้ 0 ครั้ง" style="max-height:120px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s10-05</div>
+
 <div class="tip">LVGL ไม่ปลอดภัยเมื่อหลายงานเรียกพร้อมกัน บอร์ดจึงให้ GFX task บน CM55 แตะคนเดียว ทีม BENTO เคยเจอบอร์ดล้ม (HardFault) เพราะเรียกวาดจากนอก GFX task · <b>ลองบน Eva Kit:</b> <a href="https://ide.bentoedge.com/?example=aiot-s04-17-panel-to-broker" target="_blank"><code>aiot-s04-17-panel-to-broker</code></a> แก้บรรทัด 22 23 26 27 แล้ว <b>Program to Device</b> ลากแถบบนจอระหว่างบอร์ดส่งขึ้น broker ทุก 2 วินาที ส่ง <code>{"cmd":"set","v":80}</code> ไป <code>bento/&lt;ชื่อผู้ใช้&gt;/cmd</code> แถบจะขยับเอง จบแล้วแก้บรรทัด 23 และ 27 กลับ · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
 
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> กด SW1 แล้วเลขไม่ขึ้น ตรวจว่าโปรแกรมยังรันอยู่ โปรแกรมจบเองเมื่อครบ 600 รอบ กด <b>Program to Device</b> ใหม่ · บอร์ดมีปัญหา: <b>Run on Emulator</b> แล้วดูแถบบนขึ้น running</div>
@@ -606,6 +658,9 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 ## กิจกรรม 4 ขั้น 1: รับคำสั่งกลับจากโน้ตบุ๊ก
 
 <div class="think"><b>ทายก่อนส่ง:</b> ส่งข้อความที่ไม่ใช่ JSON ไปที่บอร์ด โปรแกรมจะตายไหม</div>
+
+<div class="shot"><img src="img/dots/s05/cmd-last.webp" alt="จอรอคำสั่ง topic ที่เฝ้าอยู่ และคำสั่งล่าสุดที่ได้รับ count" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s10-04-subscribe-command</div>
 
 ---
 
@@ -631,6 +686,9 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 
 ## กิจกรรม 4 ขั้น 1: รับคำสั่งกลับจากโน้ตบุ๊ก (ต่อ 2)
 
+<div class="shot"><img src="img/dots/s05/cmd-topic.webp" alt="ช่อง topic ที่เฝ้าอยู่ bento/user07/command" style="max-height:160px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · topic ที่ส่งจาก MQTT Explorer ต้องตรงกับบรรทัดเขียวนี้ทุกชั้น</div>
+
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไฟ MQTT ไม่เขียว ตรวจบรรทัด 21 และ 22 หรือ Wi-Fi ปิดพอร์ต 8886 · บอร์ดเงียบ topic ที่ส่งต้องตรงกับ <code>TOPIC_CMD</code> ทุกชั้น และเป็นบัญชีเดียวกัน</div>
 
 ---
@@ -649,6 +707,9 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 ---
 
 ## จอแย่ vs จอดี: "ส่งแล้ว" กับ "ถึงจริงกี่ใบ" (ต่อ)
+
+<div class="shot"><img src="img/dots/s05/pvg-good-numbers.webp" alt="สองช่อง publish บอกว่าสำเร็จ 9 กับ เดินทางกลับมาถึงเรา 9 และ ต่างกัน 0 ใบ" style="max-height:230px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · จอดี ซูมที่สองเลขวางเทียบกัน</div>
 
 <div class="goal"><b>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):</b> ข้อมูลไม่หายเงียบ ๆ ใบเสร็จและรายงานตรงกับของจริง. เห็นด้วยไหม เพราะอะไร</div>
 
@@ -716,11 +777,13 @@ while True:
         topic, raw = msg       # raw เป็น bytes
         try:
             cmd = json.loads(raw.decode())
-        except ValueError:     # ② คนส่งมั่วได้เสมอ
+        except ValueError:     # คนส่งมั่วได้เสมอ
             cmd = {}
     ui.poll()
     time.sleep_ms(LOOP_MS)
 ```
+
+<div class="shot"><img src="img/dots/s05/cmd-get-message.webp" alt="จอรอคำสั่ง เลข 1 ที่คำสั่งล่าสุด count" style="max-height:130px"></div>
 
 </div>
 <div>
@@ -730,7 +793,7 @@ while True:
 mqtt.subscribe(TOPIC_ECHO)     # ฟัง topic ของตัวเอง
 for i in range(1, N + 1):
     if mqtt.publish(TOPIC_ECHO, json.dumps({"seq": i})):
-        claimed += 1           # "เราบอกว่าส่งแล้ว"
+        claimed += 1           # ② "เราบอกว่าส่งแล้ว"
     t0 = time.ticks_ms()
     while time.ticks_diff(time.ticks_ms(), t0) < 400:
         if mqtt.get_message() is not None:
@@ -738,10 +801,20 @@ for i in range(1, N + 1):
         time.sleep_ms(20)
 ```
 
+<div class="shot"><img src="img/dots/s05/claimed-seen.webp" alt="เลข 2 ที่ publish บอกว่าสำเร็จ 10 เลข 3 ที่เดินทางกลับมาถึงเรา 10" style="max-height:130px"></div>
+
 </div>
 </div>
 
-<div class="tip">① ข้อความใหม่ทับของเก่าเงียบ ๆ ถ้าถามไม่ทัน ② ข้อความที่ไม่ใช่ JSON ต้องไม่ทำให้โปรแกรมตาย ③ <code>claimed ≠ seen</code> เมื่อไร ป้ายผลต่างจะเป็นสีแดง</div>
+<div class="dots">
+
+① `l_last.text("count")` (s10-04 บรรทัด 163) → ช่องคำสั่งล่าสุดขึ้น count เมื่อ get_message ได้ข้อความ ถามไม่ทัน ใบใหม่ทับใบเก่า (ภาพ ①)
+
+② `seg_claim.text(str(claimed))` (s10-06 บรรทัด 126) → เลขซ้าย "publish() บอกว่าสำเร็จ" (ภาพ ②)
+
+③ `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "เดินทางกลับมาถึงเรา" ไม่เท่าเลขซ้ายเมื่อไร ผลต่างเป็นสีแดง (ภาพ ③)
+
+</div>
 
 ---
 
@@ -768,6 +841,9 @@ for i in range(1, N + 1):
 ---
 
 ## ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม: ทำแทนบน Emulator กับ Scene (ต่อ)
+
+<div class="shot"><img src="img/dots/s05/mission-first-fill.webp" alt="แท็บภารกิจของถังน้ำเล็ก กติกาภายใน 30 วินาทีหลัง tank.level_pct ไม่เกิน 20 ปั๊มต้องเปิด" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Scene ถังน้ำเล็ก แท็บภารกิจ: Scene ตรวจตามกติกาในแถวเหล่านี้</div>
 
 <div class="tip">ภารกิจ <b>เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น</b> (<code>first_fill</code>) ของถังน้ำเล็ก: ตัวอย่างที่ยังไม่แก้ และไม่มีใครแตะปุ่มปั๊ม Scene ตัดสิน <b>ไม่ผ่าน</b> (ปั๊มไม่เปิดภายใน 30 วินาทีหลังระดับ ≤ 20) วิธีทำให้ผ่านอยู่ในคาบ 1</div>
 
@@ -861,7 +937,12 @@ for i in range(1, N + 1):
 
 ## งานรวม ขั้น 1: แชร์ Scene ในเครือข่ายของห้อง (ต่อ)
 
-<div class="play" style="display:block">
+<div class="play" style="grid-template-columns:1fr 1.15fr">
+<div>
+<div class="shot"><img src="img/dots/s05/share-steps-3-6.webp" alt="ซูมขั้น 3 ถึง 6 ช่องรหัสลับเป็นจุด ปุ่มตั้งรหัสลับและล็อกเลย ปุ่มแชร์ตอนนี้ และชิปแชร์แล้ว" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 · ซูมเลข ③ ถึง ⑥ ของหน้าก่อน</div>
+</div>
+<div>
 <ol class="steps" style="counter-reset:st 2">
 <li><span>3.1 พิมพ์รหัสลับเอง 12 ตัวอักษรขึ้นไป ในช่อง <b>รหัสลับ</b><br>3.2 พิมพ์รหัสเดิมซ้ำในช่อง <b>พิมพ์ซ้ำ</b> (จำไว้เอง ห้ามจดลงไฟล์ที่ส่งงาน)</span></li>
 <li><span>กด <b>ตั้งรหัสลับและล็อกเลย</b> ป้ายเปลี่ยนเป็น <b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b></span></li>
@@ -869,6 +950,7 @@ for i in range(1, N + 1):
 <li><span>ดูป้ายต้องเป็น <b>แชร์แล้ว · เฉพาะที่จับคู่</b> และ <b>IP เครื่องนี้</b> บนแผงต่อบอร์ดต้องไม่ใช่ 127.0.0.1</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> กรอบบนแผงต่อบอร์ดไม่เป็นสีเหลืองแล้ว และขึ้น "แชร์แล้ว · เฉพาะที่จับคู่: เฉพาะอุปกรณ์ที่จับคู่แล้วต่อได้"</div>
+</div>
 </div>
 
 ---
@@ -893,7 +975,12 @@ for i in range(1, N + 1):
 
 ## งานรวม ขั้น 2: เปิด TLS ก่อนจับคู่ (ต่อ)
 
-<div class="play" style="display:block">
+<div class="play" style="grid-template-columns:1fr 1.15fr">
+<div>
+<div class="shot"><img src="img/dots/s05/tls-now-row.webp" alt="ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่ และตารางสถานะ TLS แถวตอนนี้ เปิด TLS ฝั่งโบรกเกอร์" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Scene · ซูมตารางสถานะ TLS หลังกดบันทึก</div>
+</div>
+<div>
 <ol class="steps" style="counter-reset:st 2">
 <li><span>เลือก <b>TLS ฝั่งโบรกเกอร์</b></span></li>
 <li><span>กด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b></span></li>
@@ -901,6 +988,7 @@ for i in range(1, N + 1):
 <li><span>กด ✕</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แถว <b>ตอนนี้</b> ในหัวข้อ <b>สถานะ TLS</b> ขึ้น <b>เปิด TLS ฝั่งโบรกเกอร์</b> · ยังไม่ขึ้น: ยังไม่ได้กด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b> กดอีกครั้งแล้วดูแถวนี้อีกที</div>
+</div>
 </div>
 
 ---
@@ -930,13 +1018,21 @@ for i in range(1, N + 1):
 
 <div class="play" style="grid-template-columns:1.3fr 1fr">
 <div>
-<div class="shot"><img src="img/course/s04-pair-join.webp" alt="ซ้าย แผ่นรหัสจับคู่บอร์ด กรอบเตือนเฟิร์มแวร์ รหัส ที่อยู่สำหรับบอร์ดบน Wi-Fi และปุ่มเสร็จ ขวา การ์ดบอร์ดขอเข้าร่วม ชื่ออุปกรณ์ eva-07 และปุ่มรับเข้า"></div>
-<div class="credit">ภาพจาก BENTO Scene รุ่นก่อน 0.7.3 · ซ้าย: แผ่นรหัส (รหัส คิวอาร์ IP และลายนิ้วมือ CA ถูกปิดไว้) · ขวา: การ์ดจากบอร์ดทดสอบ (mock) ที่ส่งคำขอแทน Eva Kit จริง · ขั้น ② ทำที่ TERMINAL จึงไม่มีในภาพ · ภาพจาก Scene รุ่นเก่า ชื่อปุ่มอาจต่างเล็กน้อย</div>
+<div class="shot"><img src="img/course/s04-pair-join.webp" alt="ซ้าย แผ่นรหัสจับคู่บอร์ด กรอบเตือนเฟิร์มแวร์ รหัส ที่อยู่สำหรับบอร์ดบน Wi-Fi และปุ่มเสร็จ ขวา การ์ดบอร์ดขอเข้าร่วม ชื่ออุปกรณ์ eva-07 และปุ่มรับเข้า" style="max-height:170px"></div>
+<div class="credit">ภาพจาก BENTO Scene รุ่นก่อน 0.7.3 ชื่อปุ่มอาจต่างเล็กน้อย · ซ้าย: แผ่นรหัส (รหัส คิวอาร์ IP และลายนิ้วมือ CA ถูกปิดไว้) · ขวา: การ์ดจากบอร์ดทดสอบ (mock) แทน Eva Kit จริง</div>
+<div class="shot"><img src="img/dots/s05/pair-request-card.webp" alt="ซูมการ์ดบอร์ดขอเข้าร่วม เลข 1 ที่ชื่ออุปกรณ์ eva-07 เลข 2 ที่ปุ่มรับเข้า" style="max-height:120px"></div>
+<div class="dots">
+
+① `mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหัส>", 8090, timeout_ms=120000)` → Scene ขึ้นการ์ด "บอร์ดขอเข้าร่วม" ชื่อ eva-07 (ภาพ ①)
+
+② `timeout_ms=120000` → รอ 2 นาที ต้องกด "รับเข้า" ภายในนั้น (ภาพ ②)
+
+</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>แผ่นรหัสขึ้นรหัส และที่อยู่ <code>IP:พอร์ต</code> บนบรรทัด <b>… สำหรับบอร์ดบน Wi-Fi นี้</b></span></li>
-<li><span>ใน BENTO IDE (ต่อ Eva Kit อยู่) กดปุ่ม <b>Terminal</b> พิมพ์สองบรรทัดนี้ทีละบรรทัด ใส่รหัส IP และพอร์ตจากแผ่นรหัส กด Enter ทุกบรรทัด</span></li>
+<li><span>ใน BENTO IDE (ต่อ Eva Kit อยู่) กดปุ่ม <b>Terminal</b> พิมพ์สองบรรทัดนี้ ใส่รหัส IP และพอร์ตจากแผ่นรหัส กด Enter ทุกบรรทัด</span></li>
 </ol>
 
 ```python
@@ -948,11 +1044,11 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 <li><span>การ์ด <b>บอร์ดขอเข้าร่วม</b> ขึ้น ตรวจ <b>ชื่ออุปกรณ์</b> และ <b>ที่อยู่ IP</b> ว่าเป็นบอร์ดของเรา แล้วกด <b>รับเข้า</b></span></li>
 <li><span>เมื่อการ์ดปิด (แผ่นรหัสยังเปิดอยู่) กด <b>เสร็จ</b></span></li>
 </ol>
-<div class="tip">8090 เป็นตัวอย่าง ใช้พอร์ตบนแผ่นรหัส · เปิด TLS อยู่ แผ่นรหัสเตือนว่าเฟิร์มแวร์ก่อน Eva 1.13.2 ต้องอัปเดตก่อนจับคู่</div>
+<div class="tip">8090 เป็นตัวอย่าง ใช้พอร์ตบนแผ่นรหัส · แผ่นรหัสเตือน: เฟิร์มแวร์ก่อน Eva 1.13.2 ต้องอัปเดตก่อนจับคู่</div>
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ไม่ขึ้นหลังพิมพ์สองบรรทัด รหัสหมดอายุ (10 นาที) หรือเกินเวลารอ กด <b>สร้างรหัสใหม่</b> แล้วพิมพ์ใหม่</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ไม่ขึ้น: รหัสหมดอายุ (10 นาที) หรือเกินเวลารอ กด <b>สร้างรหัสใหม่</b> แล้วพิมพ์ใหม่</div>
 
 ---
 
@@ -980,27 +1076,34 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 
 <div class="play" style="grid-template-columns:.62fr 1.38fr">
 <div>
-<div class="shot"><img src="img/guide/tls_boards.webp" alt="แผงต่อบอร์ดของ Scene มีป้าย TLS ข้างชื่อการเชื่อมต่อ" style="max-height:430px"></div>
-<div class="credit">ภาพจาก BENTO Scene · ป้าย TLS ข้างชื่อแปลว่าเข้ารหัสแล้ว · ในภาพคือบอร์ดทดสอบ tls-watch บน Scene ที่ยังไม่แชร์ ของคุณจะเป็น eva-&lt;เลขโต๊ะ&gt;</div>
+<div class="shot"><img src="img/dots/s05/tls-badge-prefix.webp" alt="แผงต่อบอร์ดของ Scene เลข 1 ที่ป้าย TLS ข้างชื่อ เลข 2 ที่บรรทัด PREFIX tiny ในกล่องคัดลอก" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO Scene · บอร์ดทดสอบ tls-watch บน Scene ที่ยังไม่แชร์ ของคุณจะเป็น eva-&lt;เลขโต๊ะ&gt;</div>
+<div class="dots">
+
+① `ok = mqtt.connect(tls=True)` (บรรทัด 122) → ป้าย TLS ข้างชื่อบอร์ดในแผงต่อบอร์ด (ภาพ ①)
+
+② `PREFIX = "tiny/"` (บรรทัด 39) → ค่าเดียวกับบรรทัด PREFIX ในกล่องคัดลอกของ Scene (ภาพ ②)
+
+</div>
 </div>
 <div>
 
 ```python
 # sessions/s05-mqtt-mqtts/examples/s05_scene_tls_publish.py
 SCENE_IP = ""          # บรรทัด 37: IP โน้ตบุ๊กที่เปิด Scene (ว่าง = SIM)
-PREFIX = "tiny/"       # บรรทัด 39: ถังน้ำเล็ก ไม่ต้องแก้
+PREFIX = "tiny/"       # ② บรรทัด 39: ถังน้ำเล็ก ไม่ต้องแก้
 DESK = "00"            # บรรทัด 40: เลขโต๊ะ 2 หลัก
 TOPIC = PREFIX + "dev/" + DEVICE + "/telemetry"  # พื้นที่ของบอร์ดเอง
-if not (hasattr(mqtt, "paired") and mqtt.paired()):  # ①
+if not (hasattr(mqtt, "paired") and mqtt.paired()):
     show_link("LOST")
-ok = mqtt.connect(tls=True)   # ② ที่อยู่ พอร์ต CA จากที่จับคู่ · อยู่ใน try
-mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วินาที
+ok = mqtt.connect(tls=True)   # ① ที่อยู่ พอร์ต CA จากที่จับคู่ · อยู่ใน try
+mqtt.publish(TOPIC, payload)                         # ทุก 5 วินาที
 ```
 
 <ol class="steps" style="counter-reset:st 3">
 <li><span>4.1 ที่ Scene แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> (ถ้ายังพับอยู่)<br>4.2 กดไอคอนคัดลอกข้าง <b>IP</b><br>4.3 ใน IDE (แท็บ <b>Python</b> ที่วางไฟล์ไว้แล้ว) บรรทัด 37 วาง IP ระหว่าง <code>""</code><br>4.4 บรรทัด 40 แก้ <code>DESK</code> เป็นเลขโต๊ะ<br>4.5 กด <b>Program to Device</b> (ถ้าบอร์ดมีโปรแกรม C อยู่ จะถาม Replace และไฟล์โปรเจกต์นั้นถูกลบ)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> (ถ้าบอร์ดพร้อม) จอ Eva Kit ขึ้น <b>LIVE</b> พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น <code>tiny/dev/eva-&lt;เลขโต๊ะ&gt;/telemetry</code> แผงต่อบอร์ดมีป้าย <b>TLS</b> ข้างชื่อ และถ้าส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที ถ้าจอยังไม่ขึ้น LIVE: รอ 5 ถึง 10 วินาทีให้ส่งรอบแรก ถ้ายังไม่ขึ้นตรวจ IP ที่บรรทัด 37 และว่าแผ่นรหัสจับคู่สำเร็จแล้ว</div>
+<div class="see"><b>ควรเห็น</b> (ถ้าบอร์ดพร้อม) จอ Eva Kit ขึ้น <b>LIVE</b> พอร์ต TLS และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น <code>tiny/dev/eva-&lt;เลขโต๊ะ&gt;/telemetry</code> แผงต่อบอร์ดมีป้าย <b>TLS</b> ข้างชื่อ และถ้าส่งนอกพื้นที่ <code>dev/&lt;ชื่อบอร์ด&gt;/</code> Scene ตัดทันที</div>
 
 </div>
 </div>
@@ -1014,6 +1117,11 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 <li><span>reTerminal ก่อน 2.3.3: จบแล้วตั้ง <b>โหมด TLS ของโบรกเกอร์</b> กลับเป็น <b>ปิด</b> แล้วกด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b> (2.3.3 ขึ้นไปเปิดค้างได้)</span></li>
 </ol>
 
+<div class="shot"><img src="img/dots/s05/tls-mode-options.webp" alt="ตัวเลือกโหมด ปิด TLS ฝั่งโบรกเกอร์ mTLS และปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่" style="max-height:230px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 · ซูมตัวเลือกโหมด: ขั้น 6 เลือก ปิด แล้วกดปุ่มบันทึกด้านล่าง</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้ (หน้าก่อน):</b> จอยังไม่ขึ้น LIVE: รอ 5 ถึง 10 วินาทีให้ส่งรอบแรก ถ้ายังไม่ขึ้นตรวจ IP ที่บรรทัด 37 และว่าแผ่นรหัสจับคู่สำเร็จแล้ว</div>
+
 <div class="tip"><b>ไม่มีบอร์ด:</b> ขั้น 1–3 ทำที่ Scene ได้เลย ขั้น 4–6 โค้ชสาธิตบนโปรเจกเตอร์ แล้วตอบสามข้อจากหน้า "ท่อสองแบบ" กับหน้าถัดไป</div>
 
 ---
@@ -1021,7 +1129,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 ## งานรวม ขั้น 5: ตอบสามข้อจากแผนที่พอร์ตของวันนี้
 
 <div class="fig">
-<svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:290px" role="img" aria-label="Eva Kit ต่อ broker.bentoedge.com ทาง TLS พอร์ต 8886 (กิจกรรม 3 และ 4) และต่อ Scene ทางพอร์ต TLS ซึ่งเท่ากับพอร์ต MQTT บวก 7000 ส่วน reTerminal ก่อนรุ่น 2.3.3 ต่อ Scene ทางพอร์ต MQTT ธรรมดาในวง LAN ปิด">
+<svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px" role="img" aria-label="Eva Kit ต่อ broker.bentoedge.com ทาง TLS พอร์ต 8886 (กิจกรรม 3 และ 4) และต่อ Scene ทางพอร์ต TLS ซึ่งเท่ากับพอร์ต MQTT บวก 7000 ส่วน reTerminal ก่อนรุ่น 2.3.3 ต่อ Scene ทางพอร์ต MQTT ธรรมดาในวง LAN ปิด">
 <defs>
 <path id="s04-p1" d="M222 125 C 480 125 600 60 838 60"/>
 <path id="s04-p3" d="M222 195 C 480 195 600 330 838 330"/>
@@ -1058,6 +1166,9 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 </svg>
 </div>
 
+<div class="shot"><img src="img/dots/s05/tls-port-rows.webp" alt="ตารางสถานะ TLS แถวตอนนี้ เปิด TLS ฝั่งโบรกเกอร์ พอร์ต MQTT ผ่าน TLS 36501" style="max-height:110px"></div>
+<div class="credit">ภาพจาก BENTO Scene · เครื่องนี้พอร์ต MQTT 29501 จึงได้พอร์ต TLS 36501 (บวก 7000) ของคุณดูที่ Scene ของคุณ</div>
+
 ---
 
 ## งานรวม ขั้น 5: ตอบสามข้อจากแผนที่พอร์ตของวันนี้ (ต่อ)
@@ -1084,6 +1195,9 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 <p style="font-size:.74em">reTerminal ก่อน 2.3.3 ไม่มี TLS ใช้ MQTT ธรรมดาในวง LAN ปิดของ Scene · 2.3.3 ขึ้นไปต่อ TLS ได้หลังจับคู่ · เลขพอร์ตจริงดูที่ Scene แสดง</p>
 
+<div class="shot"><img src="img/dots/s05/tls-on-status.webp" alt="ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่ ตารางสถานะ TLS ตอนนี้ เปิด TLS ฝั่งโบรกเกอร์ พอร์ต 8883" style="max-height:170px"></div>
+<div class="credit">ภาพจาก BENTO Scene · ข้อ (ก): พอร์ตและสถานะ TLS อ่านจากตารางนี้</div>
+
 </div>
 </div>
 
@@ -1099,6 +1213,9 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว (ต่อ)
 
+<div class="shot"><img src="img/dots/s05/field-watch-state.webp" alt="จอเฝ้าเครื่องด้วยเสียง eva-00 ความดังตอนนี้ 3 เกณฑ์เฝ้าดู 50/70 สถานะ ปกติ" style="max-height:170px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · s03_field_watch.py (คาบ 3): ช่อง สถานะ คือค่า state ที่จะส่งขึ้น broker</div>
+
 <div class="quest"><b class="lv">เพิ่มเติม B</b> ส่งค่าจากอุปกรณ์ภาคสนามคาบ 3 · วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> ทั้งไฟล์ (ปุ่มคัดลอกข้าง <b>Raw</b>) · บรรทัด 21 <code>DEVICE_ID = "eva-&lt;เลขโต๊ะ&gt;"</code> · เติม <code>import mqtt</code> กับบรรทัด <code>mqtt.connect(...)</code> ใต้บรรทัด 18 · บรรทัด 172 เปลี่ยน <code>print(report_line(...))</code> เป็น <code>mqtt.publish("bento/&lt;ชื่อผู้ใช้&gt;/eva-&lt;เลขโต๊ะ&gt;/telemetry", report_line(...))</code> และให้ <code>mqtt.connect(...)</code> เป็น <code>broker.bentoedge.com</code> <code>port=8886</code> <code>tls=True</code> พร้อมบัญชีจาก <code>/me</code> (ขั้นละเอียดในใบงาน)<br><b>ผ่านเมื่อ:</b> ตัวรับบนโน้ตบุ๊กเห็นข้อความทุก 3 วินาที และ <code>state</code> เปลี่ยนตามเสียง</div>
 
 ---
@@ -1106,6 +1223,9 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 ## แยกค่าจริงจาก Eva ออกจากค่าจำลองของ Scene (ผสมจริง + จำลอง ขั้น A)
 
 <div class="quest"><b class="lv">ผสมจริง + จำลอง</b> แยกแถวที่ Eva ส่งจริงออกจากแถวที่ Scene จำลอง<br><b>ทำ:</b> ตอนงานรวมส่งค่าเข้า Scene แล้ว เปิดแผงข้อความ MQTT ฝั่งขวา <b>ที่เน้นดู</b> กด <b>+ ที่มา</b> พิมพ์ <code>บอร์ด</code> กด Enter แล้วลบชิปนั้น ทำซ้ำด้วย <code>scene</code><br><b>ผ่านเมื่อ:</b> บอกได้ว่าแถวไหนค่าจริงจาก Eva และแถวไหน Scene จำลอง</div>
+
+<div class="shot"><img src="img/course/s13-mqtt-source.webp" alt="แผงข้อความ MQTT ของ Scene สองชุด คอลัมน์ที่มา Scene และ บอร์ด" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Scene แผงข้อความ MQTT · ① แถวที่ Scene จำลอง ② แถวที่บอร์ดส่ง ดูคอลัมน์ที่มา</div>
 
 <div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
 
@@ -1120,6 +1240,9 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 ☐ <b>ด่าน 1</b> ตัวรับเห็น 10 ข้อความ <code>count</code> 1 ถึง 10 จากบอร์ดของตัวเอง และโค้ชเห็นสำเนาบนจอรวม (กิจกรรม 3) · ไม่มีบอร์ด: ชี้คู่คำสั่งกับคำตอบในแผง <b>ข้อความ MQTT</b> ของ Scene ได้<br>
 ☐ <b>ด่าน 2</b> ตารางนับมีเลขสองรอบ และพูดได้ใน 1 ประโยคว่าทำไม <code>publish()</code> คืน True แต่ข้อความไม่ถึง (กิจกรรม 4)
 </div>
+
+<div class="shot"><img src="img/dots/s05/gate-beat.webp" alt="จอ heartbeat กับ alert สถานะ OK ค่าตอนนี้ 1.0 beat 2 alert 1 กลั้นไว้ 1" style="max-height:120px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · ด่าน 0: ชี้ว่า beat กับ alert นับแยกกัน</div>
 
 <div class="coach">โค้ชเดินดูจอจริงของแต่ละโต๊ะ ติ๊กในใบงาน ข้อไหนยังไม่ผ่าน เขียน "ไปต่อ 1 ข้อ" ให้หนึ่งบรรทัด</div>
 
@@ -1146,6 +1269,8 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 .hwv iframe { width:100%; height:165px; border-radius:6px; }
 .hwv p { font-size:.56em; line-height:1.35; margin:.2em 0; }
 </style>
+
+<!-- nopic-ok: การบ้าน วิดีโอ 3 เรื่อง -->
 
 ## การบ้าน: ดูวิดีโอ 3 เรื่อง วาดต้นไม้ topic และทำคลิป 1 เรื่อง
 
@@ -1174,11 +1299,15 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 
 ## การบ้าน (ต่อ): สนามของฉัน 10 นาที
 
+<!-- nopic-ok: การบ้าน สนามของฉัน -->
+
 <div class="dt"><b>สนามของฉัน 10 นาที:</b> เปิด Scene ระบบของกลุ่ม กดหยุดแผงข้อความ MQTT จด topic วาดเป็นต้นไม้ แล้ววงจุดที่ <code>on_&lt;id ของภารกิจ&gt;()</code> ใช้ และ <code>&lt;คำนำหน้า&gt;gateway/status</code> ที่บอร์ดส่งผลไป (ขั้นทีละข้อในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a>)</div>
 
 ---
 
 ## การบ้าน (ต่อ): คลิปประจำสัปดาห์
+
+<!-- nopic-ok: รายการการ์ดคลิป (clip list) -->
 
 <!-- dense-ok: ชุดการ์ดคลิป 4 ใบ สร้างโดย tools/add_clips.py เป็นชุดเดียว แยกไม่ได้ -->
 <!-- clip:begin -->
@@ -1187,7 +1316,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 <div class="cards clipcards anim-in" style="font-size:.78em">
 <div class="card" style="background:#124e78"><b>a1 ตั้งชื่อ topic และ payload JSON</b>broker ส่งต่อตามชื่อ topic อย่างไร ชื่อแบบ ราก/อุปกรณ์/ชนิด ช่วยอะไร และทำไม payload ควรเล็ก คงที่ มีหน่วย และมีชื่ออุปกรณ์<span class="where">อ่านที่ สไลด์ "broker ส่งต่อตามชื่อ topic", <code>aiot-s10-01-topic-design</code> และ <code>aiot-s10-02-payload-shape</code></span></div>
 <div class="card" style="background:#6a1b9a"><b>a2 publish, subscribe และ retained</b>ผู้รับได้ข้อความเมื่อไร ทำไมคนที่ subscribe ทีหลังไม่เห็นข้อความเก่า และทำไม retained ใช้กับสถานะได้ แต่ห้ามใช้กับคำสั่ง<span class="where">อ่านที่ พื้นฐานที่ 2 ในใบงานคาบ 1 และแถบทวนคาบ 1 ในสไลด์ "broker ส่งต่อตามชื่อ topic"</span></div>
-<div class="card" style="background:#00695c"><b>a3 ส่งแล้วไม่ได้แปลว่าถึง</b>ทำไม publish() คืน True แต่ข้อความอาจไม่ถึง QoS 0 สัญญาอะไรกับเรา และทำไมคำสั่งต้องรอคำตอบกลับก่อนเชื่อว่าสำเร็จ<span class="where">อ่านที่ สไลด์ "หัวใจของโค้ด กิจกรรม 4: คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ" และ <code>aiot-s10-06-sent-is-not-delivered</code></span></div>
+<div class="card" style="background:#00695c"><b>a3 ส่งแล้วไม่ได้แปลว่าถึง</b>ทำไม publish() คืน True แต่ข้อความอาจไม่ถึง QoS 0 สัญญาอะไรกับเรา และทำไมคำสั่งต้องรอคำตอบกลับก่อนเชื่อว่าสำเร็จ<span class="where">อ่านที่ สไลด์กิจกรรม 4 "คำสั่งที่ไม่มีคำตอบ คือคำสั่งที่ยังไม่สำเร็จ" และ <code>aiot-s10-06-sent-is-not-delivered</code></span></div>
 <div class="card" style="background:#bf360c"><b>a4 MQTT ซองเปิด กับ MQTTs ท่อปิดผนึก</b>TLS กันอะไรได้และกันอะไรไม่ได้ และ reTerminal ก่อนกับหลังรุ่น 2.3.3 ต่างกันอย่างไรเรื่อง TLS<span class="where">อ่านที่ สไลด์ "ท่อสองแบบ" กับ "งานรวม ขั้น 5: ตอบสามข้อจากแผนที่พอร์ตของวันนี้" และงานรวมในใบงาน</span></div>
 </div>
 
@@ -1200,9 +1329,7 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 <div class="cols">
 <div>
 
-```
-s05 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
-```
+<p><code>s05 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___</code></p>
 
 **กฎหนึ่งบรรทัดของวันนี้**
 
@@ -1229,12 +1356,17 @@ s05 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 
 </div>
 
+<div class="shot"><img src="img/dots/s05/sent-vs-back.webp" alt="สองเลขส่ง 10 กลับมา 10 ต่างกัน 0 ใบ" style="max-height:150px"></div>
+<div class="credit">กฎ "นับของที่กลับมา" บนจอ · ภาพจาก BENTO Emulator</div>
+
 </div>
 </div>
 
 ---
 
 <!-- _class: sec -->
+
+<!-- nopic-ok: หน้าปิดคาบ (divider) -->
 
 # เจอกันคาบ 6
 
