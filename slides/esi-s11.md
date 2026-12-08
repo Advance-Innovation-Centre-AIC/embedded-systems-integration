@@ -893,6 +893,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="shot"><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จออ่านค่าจริงจากลูกบิดแล้วส่งออก" style="max-height:180px"></div>
 <div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board" target="_blank">aiot-s10-08-real-sensor-leaves-the-board</a> ที่ไฟล์ของเรายืมวิธีอ่านลูกบิด (จอจำลอง ไม่ใช่ Eva Kit จริง)</div>
 </div>
+</div>
 <div>
 <ol class="steps">
 <li><span>ใช้ไฟล์ <code>s11_eva_field_node.py</code> ที่แก้ส่วน 1 แล้ว ใน Scene แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> (ถ้าพับอยู่) แล้วคัดลอกกล่อง 5 บรรทัด</span></li>
@@ -906,6 +907,17 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ค้าง SIM แปลว่ายังไม่ได้วาง 5 บรรทัด (หรือไม่ได้เลือกบรรทัด 1–6) หรือ Wi-Fi คนละวง ② หลุดตอนส่งแถวแรก แปลว่าหัวข้ออยู่นอก <code>dev/&lt;ชื่อที่จับคู่&gt;/</code></div>
+
+---
+
+## กิจกรรม 2 (4/4) ส่งค่าของ Eva Kit เข้า Scene (ต่อ)
+
+<div class="shot"><img src="img/steps/s11/s11-eva-emulator-scene-pot50.webp" alt="ซ้าย Emulator จอ Eva Kit to BENTO Scene สถานะ linked ลูกบิด Pot 50 เปอร์เซ็นต์ เลข 1 ขวา Scene ชิ้น Your Eva Kit ป้าย Knob 50 เลข 2 ถ่ายพร้อมกัน" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Emulator (ซ้าย) กับ BENTO Scene 0.7.3 โหมด 1 (ขวา) ถ่ายพร้อมกัน ① Pot 50 % ② Knob (%) 50 ที่ Emulator ส่งแทนบอร์ด ไม่ใช่ Eva Kit จริง</div>
+
+<div class="see"><b>ควรเห็น</b> เลข Pot บนจอ Eva Kit ① กับเลข <b>Knob (%)</b> ในกล่องของชิ้น Eva Kit ใน Scene ② เท่ากัน (ในภาพคือ 50 กับ 50)</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> Knob ค้างที่ 0 แปลว่ายังไม่ได้วาง 5 บรรทัด หรือจอบอร์ดยังเป็น <b>SIM</b> กลับไปทำข้อ 1–3 ของหน้าก่อน</div>
 
 ---
 
