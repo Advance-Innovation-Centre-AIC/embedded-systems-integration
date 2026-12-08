@@ -981,7 +981,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="see"><b>ควรเห็น</b> หลังเปิดกลับ ชิ้นยังอยู่ และคำนำหน้าหัวข้อยังเป็นค่าเดิม <b>ผ่านเมื่อ</b> ชี้ชิ้นของตัวเองแล้วบอกได้ว่าแทนอะไรในหน้างานจริง</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เปิดกลับแล้วชิ้นหาย แปลว่ายังไม่ได้บันทึก ทำข้อ 10–14 ใหม่ ถ้าทำข้อ 11–14 สำเนาจะไม่อยู่ใน <b>เปิดล่าสุด</b> เปิดกลับจาก <b>เปลี่ยนระบบ</b> ที่ชื่อลงท้าย (สำเนา) ไฟล์ <code>esi-board-live.bentoscene</code> ใช้ถึงกิจกรรม 1 เท่านั้น กิจกรรม 2 ถึงงานรวมทำบนโปรเจกต์ทีม ต้องจับคู่ใหม่และวาง 5 บรรทัดของโปรเจกต์นี้</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เปิดกลับแล้วชิ้นหาย แปลว่ายังไม่ได้บันทึก ทำข้อ 10–14 ใหม่ ถ้าทำข้อ 11–14 สำเนาจะไม่อยู่ใน <b>เปิดล่าสุด</b> เปิดกลับจาก <b>เปลี่ยนระบบ</b> ที่ชื่อลงท้าย (สำเนา) ถ้ารายการมีระบบเดียว (ของเราเอง) ข้ามข้อ 16–20 ไฟล์ <code>esi-board-live.bentoscene</code> ใช้ถึงกิจกรรม 1 เท่านั้น กิจกรรม 2 ถึงงานรวมทำบนโปรเจกต์ทีม ต้องจับคู่ใหม่และวาง 5 บรรทัดของโปรเจกต์นี้</div>
 
 ---
 
@@ -1851,7 +1851,8 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <li><span>ก่อนจับเวลา: Scene เดิน, reTerminal LIVE, Eva LIVE (สองชื่อในรายการบอร์ด), หน้าแอปส่งต่อ <b>เปิด</b>, แผงข้อความ MQTT เปิดไว้</span></li>
 <li><span>ใน <b>Scene</b> แผง <b>เหตุขัดข้อง</b> กดเหตุที่เห็นผลเร็ว (เช่น ม่านแสง)</span></li>
 <li><span>ที่บอร์ด <b>Eva Kit</b> หมุนลูกบิดจนอันตราย</span></li>
-<li><span>บนจอ reTerminal แตะรับทราบของ Scene แล้วกด <b>F1</b> รับทราบของ Eva</span></li>
+<li><span>บนจอ reTerminal แตะรับทราบของ Scene</span></li>
+<li><span>ที่ <b>reTerminal</b> กดปุ่ม <b>F1</b> รับทราบเหตุของ Eva</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> reTerminal แสดงทั้งสองเหตุ แผงข้อความมีแถว <code>ack</code> จาก Eva</div>
 <div class="hasb"><b>ไม่มีบอร์ด:</b> ทำเหตุในแผง <b>เหตุขัดข้อง</b> แล้วดูผลบน Scene กับ Emulator (PSoC Edge Eval Kit และ BENTO RPi (reTerminal)) แล้วชี้ 6 ขั้นบนผังว่าวิ่งผ่านหัวข้อไหน</div>
@@ -1867,6 +1868,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <div class="sg">
 <figure><img src="img/steps/s11/s11-r5-st-demo-03.webp" alt="เลข 3 ลูกบิด Eva (ภาพจาก Emulator)"><figcaption>เลข 3: ลูกบิด Eva (ภาพจาก Emulator)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-demo-04.webp" alt="เลข 4 ปุ่มรับทราบบนจอ reTerminal"><figcaption>เลข 4: ปุ่มรับทราบบนจอ reTerminal</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-st-demo-05.webp" alt="เลข 5 ปุ่ม F1 ของ reTerminal (ภาพจาก Emulator)"><figcaption>เลข 5: ปุ่ม F1 ของ reTerminal (ภาพจาก Emulator)</figcaption></figure>
 </div>
 
 
@@ -1880,7 +1882,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <div class="credit">สาธิต 2 นาที เปิดแผงข้อความ MQTT ไว้ตลอด ภาพจาก BENTO Scene</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 4">
+<ol class="steps" style="counter-reset:st 5">
 <li><span>ใน <b>Chrome</b> ปิดแท็บหน้าแอปส่งต่อ 10 วินาที ป้าย Eva บน reTerminal ขึ้น <b>Eva: ข้อมูลขาด</b> (ไม่ใช่ปกติ และไม่ใช่ 0)</span></li>
 <li><span>ใน <b>Chrome</b> เปิดแท็บกลับ (Cmd+Shift+T, Windows Ctrl+Shift+T) ป้าย Eva กลับมา</span></li>
 <li><span>ใน <b>Scene</b> กด <b>รีเซ็ตระบบ</b> ทุกจอกลับปกติ</span></li>
@@ -1897,12 +1899,13 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <div class="tip">① ซ้อมคนเดียว 1 รอบพร้อมจับเวลา ② ขั้นไหนพัง บอกได้ว่าพังตรงไหนและเห็นจากแถวไหน ยังนับว่าเข้าใจระบบ ③ ให้เพื่อนสายเดียวกันช่วยดูแผงข้อความระหว่างซ้อม</div>
 
 <div class="sg">
-<figure><img src="img/steps/s11/s11-r6-chrome-tabs-56.webp" alt="เลข 5 ปุ่มปิดแท็บหน้าแอปส่งต่อ เลข 6 แท็บเดิมที่เปิดกลับมา"><figcaption>เลข 5: ปิดแท็บ เลข 6: แท็บกลับมา</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-demo-07.webp" alt="เลข 7 ปุ่ม รีเซ็ตระบบ"><figcaption>เลข 7: ปุ่ม รีเซ็ตระบบ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-demo-08m.webp" alt="เลข 8 แถวข้อความ (ภาพจากระบบถังน้ำ)"><figcaption>เลข 8: แถวข้อความ (ภาพจากระบบถังน้ำ)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-demo-06.webp" alt="เลข 6 ปุ่ม ✕ ท้ายแท็บหน้าแอปส่งต่อ"><figcaption>เลข 6: ปุ่ม ✕ ท้ายแท็บหน้าแอปส่งต่อ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-demo-07.webp" alt="เลข 7 แท็บหน้าแอปส่งต่อที่เปิดกลับมา"><figcaption>เลข 7: แท็บหน้าแอปส่งต่อที่เปิดกลับมา</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-demo-08.webp" alt="เลข 8 ปุ่ม รีเซ็ตระบบ"><figcaption>เลข 8: ปุ่ม รีเซ็ตระบบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-demo-09.webp" alt="เลข 9 แถวข้อความ (ภาพจากระบบบ้านพักผู้สูงอายุ หัวข้อของคุณต่างกัน)"><figcaption>เลข 9: แถวข้อความ (ภาพจากระบบบ้านพักผู้สูงอายุ หัวข้อของคุณต่างกัน)</figcaption></figure>
 </div>
 
-<p style="font-size:.6em;margin:.2em 0">ขั้น 5 ตรงกับภารกิจ <code>stale_gauge</code> <code>stale_not_normal</code> <code>fail_safe_soil</code>, <code>stale_gauge</code> กับ <code>fail_safe_soil</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, <code>stale_not_normal</code> ของ <code>hmi-healthcare-scene-mid</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10</p>
+<p style="font-size:.6em;margin:.2em 0">ขั้น 6 ตรงกับภารกิจ <code>stale_gauge</code> <code>stale_not_normal</code> <code>fail_safe_soil</code>, <code>stale_gauge</code> กับ <code>fail_safe_soil</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, <code>stale_not_normal</code> ของ <code>hmi-healthcare-scene-mid</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10</p>
 
 ---
 
