@@ -356,7 +356,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <div class="play" style="grid-template-columns:1.5fr 1fr">
 <div>
 <div class="shot"><img src="img/steps/s05/eva-wifi-4-5.webp" alt="จอ Eva Kit จริง: เลข 4 เลขเฟิร์มแวร์ข้างคำว่า Make Anything. · เลข 5 ลูกศรปัดแถวการ์ด · เลข 7 ปุ่ม Scan" style="max-height:330px"></div>
-<div class="credit">ภาพจากจอ Eva Kit จริง (หน้าแรก v1.13.4 · หน้า Wi-Fi v1.13.3) · การ์ด Wi-Fi Setting อยู่ทางขวา ปัดจึงเห็น (ยังไม่มีภาพของการ์ด)</div>
+<div class="credit">ภาพจากจอ Eva Kit จริง (หน้าแรก v1.13.4 · หน้า Wi-Fi v1.13.3) · การ์ด Wi-Fi Setting อยู่ทางขวา ปัดจึงเห็น</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 3">
@@ -366,6 +366,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <li><span>บอร์ด: แตะปุ่ม <b>Scan</b> ด้านล่างซ้าย</span></li>
 </ol>
 <div class="tip">วงที่ใช้: Hotspot มือถือของทีม หรือวงที่โค้ชบอก</div>
+<div class="shot"><img src="img/steps/s05/eva-wifi-6.webp" alt="จอ Eva Kit จริง: เลข 6 การ์ด Wi-Fi Setting ในแถวการ์ด" style="max-height:170px"></div>
 </div>
 </div>
 
