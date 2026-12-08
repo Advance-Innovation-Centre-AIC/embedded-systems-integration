@@ -1032,9 +1032,9 @@
 
   <img src="../../slides/img/steps/s08/s08-p35a-mission-header.webp" alt="แท็บภารกิจของ Scene ภารกิจของ tiny-tank และปุ่มเริ่ม" width="700">
 
-  <img src="../../slides/img/steps/s08/s08-p35b-mission-verdict.webp" alt="การ์ดภารกิจและแถวผลตัดสินใน Scene มีเลข 1 และ 2" width="700">
+  <img src="../../slides/img/steps/s08/s08-p35b-mission-verdict.webp" alt="การ์ดภารกิจใน Scene อักษร A แถวผลตัดสิน อักษร B (ตัวอย่าง tiny-tank)" width="700">
 
-  ① การ์ดภารกิจ `first_fill` คือสิ่งที่ Scene จะตรวจ ② แถวผลบอกว่าโค้ด `on_<id>()` ของเราทำได้ไหม เช่น ไม่ผ่าน พร้อมข้อที่ไม่เกิด
+  **A** การ์ดภารกิจ `first_fill` คือสิ่งที่ Scene จะตรวจ **B** แถวผลบอกว่าโค้ด `on_<id>()` ของเราทำได้ไหม เช่น ไม่ผ่าน พร้อมข้อที่ไม่เกิด
 
   <img src="../../slides/img/steps/s08/s08-p41-myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อ พร้อมข้อที่ตรวจ" width="700">
 
@@ -1044,9 +1044,9 @@
 - **ผ่านเมื่อ:** เก็บภาพแท็บภารกิจ อ่านผลตัดสินแล้วบอกเหตุผลได้ 1 บรรทัด และมีโค้ดฟังก์ชัน `on_<id ของภารกิจ>()` ที่เป็นของฉัน
 - **ติดขัด:** Emulator ยังขึ้น SIM แปลว่ายังไม่ได้ต่อ Scene ของกลุ่ม (ทำ 3 ขั้นด้านบนใหม่) หรือยังไม่ได้กด Allow ใน Chrome
 
-<img src="../../slides/img/steps/s08/s08-p35b-mission-verdict.webp" alt="การ์ดภารกิจและแถวผลตัดสินใน Scene" width="760">
+<img src="../../slides/img/steps/s08/s08-p35b-mission-verdict.webp" alt="การ์ดภารกิจใน Scene อักษร A แถวผลตัดสิน อักษร B" width="760">
 
-*การ์ดภารกิจและแถวผลตัดสินใน Scene*
+*A การ์ดภารกิจ B แถวผลตัดสินใน Scene*
 
 ### ความสามารถเพิ่มเติม (ไม่บังคับ)
 - **เพิ่มเติม A ผล Edge AI ขึ้นจอหน้างาน:** Eva ส่งชื่อคลาสและ % จากโมเดลของคาบ 4 (แบบ `poll_ai()` ใน [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) หรือ [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) สองตัวอย่างนี้ใช้ได้เฉพาะ Eva Kit) จอหน้างานแสดงคลาสและเตือนเมื่อความมั่นใจต่ำว่า "ไม่แน่ใจ"

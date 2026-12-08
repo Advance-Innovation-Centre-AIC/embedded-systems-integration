@@ -1829,9 +1829,9 @@ def on_tap(e):
 
 ## สนามของฉัน: หน้าตาการ์ดภารกิจและแถวผล
 
-<div class="shot fit"><img src="img/steps/s08/s08-p35b-mission-verdict.webp" alt="การ์ดภารกิจและแถวผลตัดสินใน Scene (ตัวอย่าง tiny-tank)" style="max-height:400px"></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p35b-mission-verdict.webp" alt="การ์ดภารกิจใน Scene อักษร A แถวผลตัดสิน อักษร B (ตัวอย่าง tiny-tank)" style="max-height:400px"></div>
 
-<p style="font-size:.7em">① การ์ดภารกิจ <code>first_fill</code> คือสิ่งที่ Scene จะตรวจ ② แถวผลบอกว่าโค้ด <code>on_&lt;id&gt;()</code> ของเราทำได้ไหม เช่น ไม่ผ่าน พร้อมข้อที่ไม่เกิด</p>
+<p style="font-size:.7em"><b>A</b> การ์ดภารกิจ <code>first_fill</code> คือสิ่งที่ Scene จะตรวจ <b>B</b> แถวผลบอกว่าโค้ด <code>on_&lt;id&gt;()</code> ของเราทำได้ไหม เช่น ไม่ผ่าน พร้อมข้อที่ไม่เกิด</p>
 
 ---
 
