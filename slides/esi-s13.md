@@ -195,6 +195,10 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 </div>
 
+---
+
+## วันนี้ทำอะไร: ทำ MVP ให้ครบระดับ 1 แล้วให้คนต่างสายลองใช้ (ต่อ)
+
 <div class="timeline">
 <div style="flex:10;background:#8e24aa"><b>0:00</b>คลิปเพื่อน</div>
 <div style="flex:25;background:#1aa39a"><b>0:10</b>ปูพื้น + ดู<br>ทดสอบสด</div>
@@ -224,6 +228,10 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <li><span><b>ด่าน 2</b> สาธิต 2 กรณี ค่าเกินวูบเดียวไม่เตือน ค่าเกินต่อเนื่องเตือน แล้วตอบเป็นตัวเลขว่าเตือนช้าลงกี่วินาที (กิจกรรม 2)</span></li>
 <li><span><b>ด่าน 3</b> ใบงาน <code>dt-5-test_th.md</code> มีผลครบ 3 งาน คำพูดของผู้ทดสอบอย่างน้อย 2 ประโยค และงานที่แก้แล้ว รอบ 2 สำเร็จหรือเร็วขึ้น (กิจกรรม 4 และงานรวม)</span></li>
 </ul>
+
+---
+
+## ด่านของคาบ: โค้ชติ๊ก 3 ข้อ (ต่อ)
 
 <div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช<br><b>ผ่าน</b> ดูจากสิ่งที่โค้ชเห็นบนจอ ข้อไหนยังไม่ผ่าน โค้ชเขียน "ไปต่อ 1 ข้อ" ให้หนึ่งบรรทัด</div>
 
@@ -317,6 +325,10 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ reTerminal ห้องเย็น"><figcaption><b>③ reTerminal</b> จอคนหน้างาน</figcaption></figure>
 <figure><img src="img/course/app-acked.webp" alt="Mobile App รับทราบแล้วบอร์ดตอบ"><figcaption><b>④ Mobile App</b> คำสั่งกลับ</figcaption></figure>
 </div>
+
+---
+
+## MVP ครบทั้งสาย: ค่าเดียวกันผ่าน 4 ชิ้น แล้วสั่งกลับได้ 1 คำสั่ง (ต่อ)
 
 <div class="budget" style="margin-top:.3em"><span style="background:#124e78">① ครบ 4 ชิ้น 1 เส้นทาง</span><span style="background:#124e78">② คำสั่งกลับ 1 คำสั่ง</span><span style="background:#124e78">③ client id ไม่ซ้ำ</span><span style="background:#124e78">④ ไม่มี Scene จอเข้าโหมด SIM</span><span style="background:#124e78">⑤ ของที่ฉันทำเอง 3 อย่าง</span><span style="background:#124e78">⑥ หลักฐาน DT ครบ</span></div>
 
@@ -507,11 +519,20 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <ol class="steps" style="counter-reset:st 4;font-size:.7em">
 <li><span>ใน IDE เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> เปิดไฟล์ reTerminal ของเรา (จอฐาน + <code>s11_reterminal_eva_link.py</code>) กด <b>▶ Run on Emulator</b></span></li>
 <li><span>อ่านป้ายสถานะมุมซ้ายล่าง (SIM เหลือง หรือ LIVE) และแถว <b>OK WARN ALARM</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 เช็กลิสต์ระดับ 1 (2/3) reTerminal และ Mobile App (ต่อ)
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 4;font-size:.7em;counter-reset:st 2">
 <li><span>บนโน้ตบุ๊ก Scene เปิด Chrome พิมพ์ <code>http://localhost:8000/?mode=scene</code> (แอปคาบ 12 ต้องรันอยู่) ป้ายหัวแอปต้องเป็น <b>ต่อแล้ว</b> แล้วเทียบค่ากับจอ</span></li>
 <li><span>คำสั่งกลับแบบไม่มีบอร์ด: เปิด <code>?mode=demo</code> รอแถบแดง กด <b>รับทราบเตือน</b> แล้ว <b>ตกลง</b> ควรขึ้น "บอร์ดรับแล้ว" (บอร์ดทดลองในแอปตอบ ไม่ใช่บอร์ดจริง)</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ (Emulator)</b> ค่าเดียวกันบน 3 ที่ คือแผง MQTT จอ reTerminal ใน Emulator และแอปโหมด scene และขั้น 8 ขึ้น "บอร์ดรับแล้ว"<br><b>ผ่านเมื่อ (ถ้ามีบอร์ด)</b> กดรับทราบจากแอปโหมด scene แล้วบอร์ดจริงเปลี่ยน</div>
-</div>
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้าย Eva ไม่ขยับ แปลว่าแท็บแอปโหมด scene ปิดอยู่ หรือ <code>ret=</code> ไม่ตรงชื่อที่จับคู่ กดรับทราบจากมือถือทางสะพานแล้วไม่มีอะไรเกิด ถูกแล้ว มือถือทางสะพานอ่านอย่างเดียว</div>
@@ -588,6 +609,10 @@ pending, streak = 0, 0
 </div>
 </div>
 
+---
+
+## กิจกรรม 2 กันเตือนผิด: ยืนยัน N รอบ (ต่อ)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> วูบห่าง ๆ 3 ครั้งแล้วจอเตือน แปลว่าตัวนับไม่รีเซ็ตเมื่อค่ากลับมาปกติ ดูตัวแปร streak ในตัวอย่าง หาแผง HW ไม่เจอ ดูหัวไฟล์คาบ 11</div>
 
 ---
@@ -649,6 +674,10 @@ pending, streak = 0, 0
 </div>
 </div>
 
+---
+
+## กิจกรรม 4 ทดสอบจริงกับผู้ใช้ 1 คน (ต่อ)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ผู้ทดสอบติดเกิน 2 นาที พูดว่า "ไม่เป็นไร ไปงานต่อไป" แล้วจดว่างานไหนติด ไม่จดชื่อ ใช้บทบาทแทน ขออนุญาตก่อนอัด มีคนหน้างานจริง ทดสอบกับเขาแทน (โทรวิดีโอได้)</div>
 
 ---
@@ -703,6 +732,10 @@ pending, streak = 0, 0
 </div>
 </div>
 
+---
+
+## ลงจอของเพื่อนต่างสายบน reTerminal (2/2) จับคู่บอร์ดกับ IDE (ต่อ)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> PIN หมดอายุก่อนพิมพ์เสร็จ กด <b>Program to Device</b> ใหม่เพื่อขอการ์ดใบใหม่ ไม่มีบอร์ด ข้ามหน้านี้ ใช้ <b>▶ Run on Emulator</b></div>
 
 ---
@@ -727,12 +760,21 @@ pending, streak = 0, 0
 <ol class="steps" style="font-size:.7em">
 <li><span>เขียนตาราง เห็นอะไร แปลว่าอะไร จะแก้อะไร ลง <code>project/USER_TEST_SCRIPT_th.md</code> ข้อ 6 เลือกแถวที่ทำให้งานติดนานที่สุด 1 แถว</span></li>
 <li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วแก้ 1 บรรทัดในไฟล์จอของเรา ตัวอย่าง: เปิด <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a> กด <b>Open in Python</b> บรรทัด 182 <code>label("เตือนเกิน -18", ...)</code> เปลี่ยน <code>20, T3</code> เป็น <code>24, T1</code></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## งานรวม: แก้ 1 จุด แล้วทดสอบซ้ำ (ต่อ)
+
+<div class="play" style="display:block">
+<ol class="steps" style="font-size:.7em;counter-reset:st 2">
 <li><span>กด <b>▶ Run on Emulator</b> ควรเห็นจุดที่แก้เปลี่ยนบนจอ (ตัวอย่าง: ป้ายเตือนเกิน -18 ใหญ่และสว่างเท่าป้ายสูงสุด) และค่าของเรายังขึ้นในแผงข้อความ MQTT</span></li>
 <li><span>ให้ผู้ทดสอบทำงานเดิมอีกรอบ จับเวลา จดในใบงาน dt-5 ข้อ 2 แถวของงานนั้น ช่อง <b>ใช้เวลา</b> เป็น "รอบ 1 / รอบ 2"</span></li>
 </ol>
 <div class="boss" style="color:#37474f"><b>ผ่านเมื่อ</b> งานที่เคยไม่สำเร็จหรือช้า สำเร็จหรือเร็วขึ้นในรอบที่ 2 และชี้บรรทัดที่แก้ให้โค้ชดูได้ (นับเป็นของที่ฉันทำเอง 1 อย่าง)</div>
 <div class="hasb"><b>ถ้ามีบอร์ด</b> ขั้น 3 กด <b>Program to Device</b> แทน</div>
-</div>
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่รู้จะแก้อะไร เลือกจุดที่ผู้ทดสอบลังเลนานที่สุด แล้วแก้ขนาด สี หรือคำของป้ายตรงนั้น 1 บรรทัดแบบแถวแรกของตาราง รอบ 2 ยังช้าเท่าเดิม แปลว่าแก้ผิดจุด กลับไปดูคำพูดคำต่อคำในใบงาน แก้แอปแล้วไม่เห็นผล ให้โหลดหน้าแอปใหม่</div>
@@ -799,6 +841,10 @@ pending, streak = 0, 0
 </ol>
 </div>
 </div>
+
+---
+
+## LVGL ขั้น 10: บันทึกเหตุการณ์บนจอ และกันแตะพลาดตอนมือเปียก (ต่อ)
 
 <div class="no" style="font-size:.64em">สองตัวอย่างนี้ใช้คำสั่ง <code>ui</code> ที่เรามี (SpanGroup ป้าย แถบ และเสียง) ส่วน style, flex/grid, <code>lv_timer</code> และการเลือกฟอนต์ของ LVGL ตัวเต็ม <code>ui</code> ไม่มี ดูเป็นแนวคิดจากแผนภาพ ฝั่งมือเปียกลองเองได้ในหน้า "ความสามารถเพิ่มเติม (ไม่บังคับ) และลองต่อเอง"</div>
 
