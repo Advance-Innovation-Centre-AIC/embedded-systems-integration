@@ -39,26 +39,26 @@
 
 | คาบ | หัวข้อ | งานรวม | Design Thinking |
 |---|---|---|---|
-| [0](sessions/s01-foundation/) | ปูพื้นก่อนลงมือ: วงจรแรกด้วย BENTO Scene + BENTO Emulator บนโน้ตบุ๊ก เติมโค้ดให้บอร์ดสั่งปั๊มเอง แล้วส่งลง Eva Kit (สัปดาห์แรก 3 ชั่วโมง) | โปรแกรมเดียวกันบน Eva Kit | |
-| [1](sessions/s02-kickoff/) | เปิดสนาม: แกะกล่อง Eva Kit + reTerminal และภาพใหญ่ 4 ชิ้น | จอแรกบนบอร์ดของตัวเอง | Empathize |
-| [2](sessions/s03-eva-sense/) | Eva Kit 1: MicroPython, เซนเซอร์, จังหวะเวลา | อ่าน → ตัดสิน → ลงมือ บนบอร์ด | |
-| [3](sessions/s04-eva-edge-ai/) | Eva Kit 2: Edge AI บนบอร์ด | AI ที่ตอบว่า "ไม่แน่ใจ" ได้ | |
-| [4](sessions/s05-mqtt-mqtts/) | ส่งข้อมูล: MQTT → MQTTs | Eva Kit ส่งค่าจริงแบบเข้ารหัส | Define |
-| [5](sessions/s06-reterminal-hmi/) | reTerminal + Smart HMI + Ambient + HMI Studio | จอ HMI ของตัวเอง | |
-| [6](sessions/s07-modbus-link/) | Modbus TCP บน reTerminal + เชื่อม Eva Kit → reTerminal | reTerminal แสดงค่าจาก Eva Kit และ PLC | |
-| [7](sessions/s08-boss-first-iot-app/) | งานรวมใหญ่: IoT App ตัวแรกของฉัน | สาธิตปิดช่วงที่ 1 | Ideate |
+| [1](sessions/s01-foundation/) | ปูพื้นก่อนลงมือ: วงจรแรกด้วย BENTO Scene + BENTO Emulator บนโน้ตบุ๊ก เติมโค้ดให้บอร์ดสั่งปั๊มเอง แล้วส่งลง Eva Kit (สัปดาห์แรก 3 ชั่วโมง) | โปรแกรมเดียวกันบน Eva Kit | |
+| [2](sessions/s02-kickoff/) | เปิดสนาม: แกะกล่อง Eva Kit + reTerminal และภาพใหญ่ 4 ชิ้น | จอแรกบนบอร์ดของตัวเอง | Empathize |
+| [3](sessions/s03-eva-sense/) | Eva Kit 1: MicroPython, เซนเซอร์, จังหวะเวลา | อ่าน → ตัดสิน → ลงมือ บนบอร์ด | |
+| [4](sessions/s04-eva-edge-ai/) | Eva Kit 2: Edge AI บนบอร์ด | AI ที่ตอบว่า "ไม่แน่ใจ" ได้ | |
+| [5](sessions/s05-mqtt-mqtts/) | ส่งข้อมูล: MQTT → MQTTs | Eva Kit ส่งค่าจริงแบบเข้ารหัส | Define |
+| [6](sessions/s06-reterminal-hmi/) | reTerminal + Smart HMI + Ambient + HMI Studio | จอ HMI ของตัวเอง | |
+| [7](sessions/s07-modbus-link/) | Modbus TCP บน reTerminal + เชื่อม Eva Kit → reTerminal | reTerminal แสดงค่าจาก Eva Kit และ PLC | |
+| [8](sessions/s08-boss-first-iot-app/) | งานรวมใหญ่: IoT App ตัวแรกของฉัน | สาธิตปิดช่วงที่ 1 | Ideate |
 
 ### ช่วงที่ 2 · ลงมือจริง (คาบ 9–15)
 
 | คาบ | หัวข้อ | Design Thinking |
 |---|---|---|
-| [8](sessions/s09-scene-user/) | เป็นผู้ใช้ BENTO Scene: จับคู่บอร์ด เล่นสายอุตสาหกรรมของตัวเอง | Empathize อีกรอบจากหน้างาน |
-| [9](sessions/s10-scene-missions/) | ภารกิจ Scene และปรับ Smart HMI ของหน้างาน | |
-| [10](sessions/s11-scene-integration/) | เอา IoT App ของตัวเองเข้า Scene → ต้นแบบ v0 | Prototype |
-| [11](sessions/s12-mobile-app/) | Mobile App ฝั่งผู้จัดการ | |
-| [12](sessions/s13-mvp-sprint/) | สปรินต์ MVP + ให้ผู้ใช้ลอง | Test |
-| [13](sessions/s14-hardening/) | ทำให้เสถียรและปลอดภัย + ซ้อมสาธิต | |
-| [14](sessions/s15-demo-day/) | Demo Day | |
+| [9](sessions/s09-scene-user/) | เป็นผู้ใช้ BENTO Scene: จับคู่บอร์ด เล่นสายอุตสาหกรรมของตัวเอง | Empathize อีกรอบจากหน้างาน |
+| [10](sessions/s10-scene-missions/) | ภารกิจ Scene และปรับ Smart HMI ของหน้างาน | |
+| [11](sessions/s11-scene-integration/) | เอา IoT App ของตัวเองเข้า Scene → ต้นแบบ v0 | Prototype |
+| [12](sessions/s12-mobile-app/) | Mobile App ฝั่งผู้จัดการ | |
+| [13](sessions/s13-mvp-sprint/) | สปรินต์ MVP + ให้ผู้ใช้ลอง | Test |
+| [14](sessions/s14-hardening/) | ทำให้เสถียรและปลอดภัย + ซ้อมสาธิต | |
+| [15](sessions/s15-demo-day/) | Demo Day | |
 
 สายอุตสาหกรรมให้เลือกอยู่ใน [tracks/](tracks/README_th.md) · โจทย์ MVP อยู่ใน [project/](project/MVP_BRIEF_th.md)
 
