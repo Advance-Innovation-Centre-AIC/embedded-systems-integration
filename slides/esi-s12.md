@@ -679,9 +679,20 @@ const CONFIG = {
 
 ## JSON จากเน็ต ตรวจก่อนใช้ทุกครั้ง (ต่อ)
 
-<div class="play sg ">
+<div class="play sg one">
 <ol class="steps" style="counter-reset:st 0">
 <li><span><span class="t"><b class="app">Chrome</b> เลื่อนลงท้ายแอป อ่านบรรทัด <b>ฟัง … สั่งที่ …</b></span><img src="img/steps/s12/click/json-01.webp" alt="เลข 1 ท้ายแอป บรรทัดหัวข้อที่ฟังและสั่ง"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
+
+---
+
+## JSON จากเน็ต ตรวจก่อนใช้ทุกครั้ง (ต่อ 2)
+
+<div class="play sg two">
+<ol class="steps" style="counter-reset:st 1">
 <li><span><span class="t"><b class="app">BENTO Scene</b> แถบบนขวา กด <b>แผงช่าง</b></span><img src="img/steps/s12/click/json-02.webp" alt="เลข 2 ปุ่ม แผงช่าง"></span></li>
 <li><span><span class="t"><b class="app">BENTO Scene</b> แผง <b>ข้อความ MQTT</b> กดหัวข้อหนึ่งแถว</span><img src="img/steps/s12/click/json-03.webp" alt="เลข 3 แถวหัวข้อในแผง ข้อความ MQTT"></span></li>
 </ol>
@@ -691,7 +702,7 @@ const CONFIG = {
 
 ---
 
-## JSON จากเน็ต ตรวจก่อนใช้ทุกครั้ง (ต่อ 2)
+## JSON จากเน็ต ตรวจก่อนใช้ทุกครั้ง (ต่อ 3)
 
 <div class="play sg one">
 <ol class="steps" style="counter-reset:st 3">
@@ -705,7 +716,7 @@ const CONFIG = {
 
 ---
 
-## JSON จากเน็ต ตรวจก่อนใช้ทุกครั้ง (ต่อ 3)
+## JSON จากเน็ต ตรวจก่อนใช้ทุกครั้ง (ต่อ 4)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่เห็นแผง <b>ข้อความ MQTT</b> แปลว่ายังไม่ได้เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน</div>
 
@@ -808,7 +819,7 @@ const CONFIG = {
 
 ---
 
-## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 2)
+## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ)
 
 <div class="lead2"><b>ทาย</b> กดปุ่มเปิดพัดลมบนจอ พัดลมจะหมุนทันทีไหม · เสียบสาย USB ของ Eva Kit ไว้ก่อน</div>
 
@@ -824,7 +835,7 @@ const CONFIG = {
 
 ---
 
-## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 3)
+## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 2)
 
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 3">
@@ -838,7 +849,7 @@ const CONFIG = {
 
 ---
 
-## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 4)
+## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 3)
 
 <div class="lead2">บอร์ดมีปัญหา: แทนขั้น 4–9 กด <b>▶ Run on Emulator</b> เหนือกล่องโค้ด แล้วคลิกบนจอ Emulator ทางขวา (เดโมรัน 30 วินาที)</div>
 
@@ -854,7 +865,7 @@ const CONFIG = {
 
 ---
 
-## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 5)
+## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 4)
 
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 9">
@@ -872,7 +883,7 @@ const CONFIG = {
 
 ---
 
-## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 6)
+## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 5)
 
 <div class="play sg big">
 <div>
@@ -894,7 +905,7 @@ const CONFIG = {
 
 ---
 
-## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 7)
+## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 6)
 
 <div class="play sg big">
 <div>
@@ -1731,13 +1742,12 @@ clearTimeout(S.pending.timer);
 
 ## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก
 
-<div class="lead2">ใช้เมื่อโค้ชยืนยันว่าสะพานใช้ได้ · <b>รหัสกลุ่มไม่ใช่รหัสผ่าน</b> ใครรู้ก็อ่านได้ TLS กันแค่ทาง Scene ถึงโบรกเกอร์ ใช้กับข้อมูลฝึกเท่านั้น · เลขบรรทัดเป็นของแม่แบบเดิม เติมตารางแล้วจะเลื่อนลง ให้หาจากชื่อ</div>
+<div class="lead2">ใช้เมื่อโค้ชยืนยันว่าสะพานใช้ได้ · <b>รหัสกลุ่มไม่ใช่รหัสผ่าน</b> ใครรู้ก็อ่านได้ TLS กันแค่ทาง Scene ถึงโบรกเกอร์ ใช้กับข้อมูลฝึกเท่านั้น</div>
 
-<div class="play sg ">
+<div class="play sg two">
 <ol class="steps" style="counter-reset:st 0">
 <li><span><span class="t"><b class="app">BENTO Scene</b> แถบบน กด <b>ตั้งค่า</b></span><img src="img/steps/s12/click/routea-01.webp" alt="เลข 1 ปุ่ม ตั้งค่า"></span></li>
 <li><span><span class="t"><b class="app">BENTO Scene</b> เมนูซ้าย (การเชื่อมต่อ) กด <b>โบรกเกอร์ภายนอก</b></span><img src="img/steps/s12/click/routea-02.webp" alt="เลข 2 รายการ โบรกเกอร์ภายนอก"></span></li>
-<li><span><span class="t"><b class="app">BENTO Scene</b> เปิดสวิตช์ <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b></span><img src="img/steps/s12/click/routea-03.webp" alt="เลข 3 สวิตช์ ส่งต่อไปยังโบรกเกอร์ภายนอก"></span></li>
 </ol>
 </div>
 
@@ -1746,6 +1756,20 @@ clearTimeout(S.pending.timer);
 ---
 
 ## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก (ต่อ)
+
+<div class="play sg one">
+<ol class="steps" style="counter-reset:st 2">
+<li><span><span class="t"><b class="app">BENTO Scene</b> เปิดสวิตช์ <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b></span><img src="img/steps/s12/click/routea-03.webp" alt="เลข 3 สวิตช์ ส่งต่อไปยังโบรกเกอร์ภายนอก"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
+
+---
+
+## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก (ต่อ 2)
+
+<div class="lead2">เลขบรรทัดเป็นของแม่แบบเดิม เติมตารางแล้วจะเลื่อนลง ให้หาจากชื่อ</div>
 
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 3">
@@ -1761,7 +1785,7 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก (ต่อ 2)
+## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก (ต่อ 3)
 
 <div class="play sg two">
 <ol class="steps" style="counter-reset:st 6">
@@ -1776,7 +1800,7 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก (ต่อ 3)
+## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก (ต่อ 4)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีค่า หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code> มือถือเปิดหน้าแอปได้แต่ต่อ broker ไม่ได้ ดูว่า <code>url</code> ขึ้นต้นด้วย <code>wss://</code></div>
 
