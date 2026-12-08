@@ -1517,6 +1517,10 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ## เพิ่มเติม (ไม่บังคับ) บ่อปลาของตัวเอง: ลูกบิดแทนหัววัดออกซิเจน กฎสูง-ต่ำเดียวกับถังน้ำคาบ 1
 
+<!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
+
+<div class="tip" style="font-size:.62em"><b>ไม่มีบอร์ด (ทำที่บ้าน):</b> กด <b>Run on Emulator</b> แล้วหมุนลูกบิด <b>POTEN</b> ในแผง <b>HW</b> ลงจนออกซิเจนต่ำกว่า 4 เครื่องตีน้ำเปิดและไฟ <b>RGB</b> ในแผงติด หมุนขึ้นเกิน 6 เครื่องตีน้ำปิด</div>
+
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s02/fish-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
@@ -1565,7 +1569,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <li><span>ที่<b>บอร์ด</b> หมุนให้ออกซิเจนต่ำกว่า <b>4</b> ดูเครื่องตีน้ำเปิดเอง</span></li>
 <li><span>ที่<b>บอร์ด</b> หมุนให้สูงเกิน <b>6</b> ดูเครื่องตีน้ำปิด</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> เครื่องตีน้ำเปิดตอนออกซิเจนต่ำ ปิดตอนสูง (บอร์ดมีปัญหา: Run on Emulator แล้วกด <b>HW</b>) · เทียบ <code>LO = 4</code> <code>HI = 6</code> (บรรทัด 28–29) กับถังน้ำคาบ 1</div>
+<div class="see"><b>ควรเห็น</b> เครื่องตีน้ำเปิดตอนออกซิเจนต่ำ ปิดตอนสูง · เทียบ <code>LO = 4</code> <code>HI = 6</code> (บรรทัด 28–29) กับถังน้ำคาบ 1</div>
 </div>
 </div>
 
@@ -1574,6 +1578,10 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 ---
 
 ## เพิ่มเติม 7 (ไม่บังคับ) Smart HMI ตัวแรกของแถวที่ฉันสนใจ: โหมด SIM
+
+<!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
+
+<div class="tip" style="font-size:.62em"><b>ไม่มีบอร์ด (ทำที่บ้าน):</b> กด <b>Run on Emulator</b> แล้วหาคำว่า <b>SIM</b> 3 จุดบนจอ Emulator ไม่ต้องใช้แผง <b>HW</b> ทั้ง 8 แถวขึ้น SIM เหมือนกัน</div>
 
 <div class="tip" style="font-size:.66em"><b>8 แถวของคอร์ส</b> <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a> (Modbus สำหรับ reTerminal ค้นจาก Eva ไม่เจอ ให้เปิดด้วยลิงก์) <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank">hmi-farm-fish-pond</a> (ไม่มี <code>CLIENT</code>) <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-building-scene-basic" target="_blank">hmi-building-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank">hmi-energy-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic" target="_blank">hmi-city-ops-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank">hmi-pos-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank">hmi-logistics-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank">hmi-security-scene-basic</a></div>
 
@@ -1654,11 +1662,13 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
-
 ---
 
 ## เพิ่มเติม 3 (ไม่บังคับ) ส่งไฟกะพริบลงบอร์ด
+
+<!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
+
+<div class="tip" style="font-size:.62em"><b>ไม่มีบอร์ด (ทำที่บ้าน):</b> กด <b>Run on Emulator</b> แล้วดูไฟ <b>RGB</b> ในแผง <b>HW</b> แถว STATUS LEDS ติดดับสลับแล้วจบ (ในแผงเป็นสีแดง บนบอร์ด Eva จริงเป็นสีน้ำเงิน)</div>
 
 <div class="play">
 <div>
@@ -1695,7 +1705,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ปุ่มสีจาง แปลว่ายังไม่ <b>Connect</b> · บอร์ดมีปัญหา: <b>Run on Emulator</b> แล้วกด <b>HW</b> ดูไฟ RGB</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ปุ่มสีจาง แปลว่ายังไม่ <b>Connect</b></div>
 
 ---
 
@@ -1705,7 +1715,9 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="c40">
 <div class="shot"><img src="img/ex/hmi-ambient-dune.webp" alt="จอ Smart HMI นาฬิกาเนินทราย" style="max-height:220px"></div>
 <div class="credit">ภาพจาก BENTO Emulator, ตัวอย่างเปิดโลก <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank">hmi-ambient-dune</a></div>
-<div class="quest"><b class="lv">ลองต่อเอง</b> ใน BENTO IDE กด Examples พิมพ์ <code>hmi-ambient-dune</code> กด Open in Python กด Program to Device กด Replace แล้ว OK (บอร์ดมีปัญหา: Run on Emulator) หา <code>while True:</code> แล้วชี้ วัด ตัดสิน ทำ โชว์ ของจอนี้</div>
+<div class="quest"><b class="lv">ลองต่อเอง</b> ใน BENTO IDE กด Examples พิมพ์ <code>hmi-ambient-dune</code> กด Open in Python กด Program to Device กด Replace แล้ว OK หา <code>while True:</code> แล้วชี้ วัด ตัดสิน ทำ โชว์ ของจอนี้</div>
+<!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
+<div class="tip" style="font-size:.6em"><b>ไม่มีบอร์ด (ทำที่บ้าน):</b> กด <b>Run on Emulator</b> จอเนินทรายขึ้นพร้อมป้าย SIM แล้วชี้ วัด ตัดสิน ทำ โชว์ จาก <code>while True:</code> เหมือนเดิม</div>
 </div>
 <div>
 
@@ -1716,9 +1728,55 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 | 4 | `aiot-s01-01-first-line` | ข้อความขึ้นสามที่ ป้ายบนจอ ลิ้นชัก Console และ TERMINAL |
 | 6 | `hmi-ambient-evening` แก้ประโยคใน `LINES` | ประโยคของเราขึ้นจอเมื่อหมุนลูกบิด |
 | 8 | ตัวอย่างของกลุ่มจาก [สนามของฉัน](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md) | ชื่อ `on_<id ของภารกิจ>()` ที่ตอบภารกิจ |
-| 9 | `ui-potentiometer-rgb` | สีหมุนตามลูกบิด และ `Hue=… RGB(…)` ใน TERMINAL |
+| 9 | `ui-potentiometer-rgb` | ข้ามข้อนี้ไปก่อน (กำลังแก้ตัวอย่าง) |
 
 <div class="credit">ขั้นเต็มของทุกข้ออยู่ในใบงาน หัวข้อความสามารถเพิ่มเติม</div>
+
+</div>
+</div>
+
+---
+
+## ไม่มีบอร์ด ทำที่บ้านได้: เพิ่มเติม 1, 2, 4
+
+<!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
+
+<div class="cols">
+<div class="c40">
+<div class="shot"><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอของตัวอย่างเพิ่มเติม 1" style="max-height:130px"></div>
+<div class="shot"><img src="img/ex/aiot-s01-10-board-knows-itself.webp" alt="จอของตัวอย่างเพิ่มเติม 2" style="max-height:130px"></div>
+<div class="shot"><img src="img/ex/aiot-s01-01-first-line.webp" alt="จอของตัวอย่างเพิ่มเติม 4" style="max-height:130px"></div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
+</div>
+<div style="font-size:.7em">
+
+**เพิ่มเติม 1**<br>**ไม่มีบอร์ด (ทำที่บ้าน):** กด **Run on Emulator** แล้วในแผง **HW** ลากลูกบอล **TILT · BMI270** ไปด้านข้าง กดค้าง **CAP1** แล้ว **CAP2** เลื่อน **SLIDER** และหมุน **POTEN** สุดซ้ายไปสุดขวา ทีละอย่าง จดเลขบนจอ Emulator ลงตารางได้ครบ 4 แถว
+
+**เพิ่มเติม 2**<br>**ไม่มีบอร์ด (ทำที่บ้าน):** กด **Run on Emulator** ไม่ต้องใช้แผง **HW** จอ Emulator บอกจำนวน LED ปุ่ม และสิ่งที่ `machine` มี ช่อง **TERMINAL** พิมพ์ชุดเดียวกัน (Emulator ตอบตามบอร์ดจำลอง เทียบกับบอร์ดจริงในคาบ)
+
+**เพิ่มเติม 4**<br>**ไม่มีบอร์ด (ทำที่บ้าน):** กด **Run on Emulator** (Emulator เปิดหน้า Playground ให้เอง ไม่ต้องแตะการ์ด) อ่านป้ายบนจอ Emulator แตะปุ่ม **☰** สีเขียวมุมขวาล่างของจอเพื่อเปิดลิ้นชัก Console แล้วดูช่อง **TERMINAL** ครบสามที่
+
+</div>
+</div>
+
+---
+
+## ไม่มีบอร์ด ทำที่บ้านได้: เพิ่มเติม 6, 8, 9
+
+<!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
+
+<div class="cols">
+<div class="c40">
+<div class="shot"><img src="img/ex/hmi-ambient-evening.webp" alt="จอของตัวอย่างเพิ่มเติม 6" style="max-height:230px"></div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
+</div>
+<div style="font-size:.7em">
+
+**เพิ่มเติม 6**<br>**ไม่มีบอร์ด (ทำที่บ้าน):** กด **Run on Emulator** แล้วคลิกป้าย **ไฟ ปิด** บนจอ Emulator ไฟ **RGB** ในแผง **HW** ติด คลิกอีกครั้งดับ
+
+**เพิ่มเติม 8**<br>**ไม่มีบอร์ด (ทำที่บ้าน):** ขั้นนี้ใช้ Emulator อยู่แล้ว ถ้ายังไม่วาง 5 บรรทัดจาก Scene จอขึ้น SIM ได้เลย
+
+**เพิ่มเติม 9**<br>**ข้ามข้อนี้ไปก่อน:** ตอนนี้ตัวอย่างนี้ลูกบิดยังไม่คุมสี (จอขึ้น `Source: Simulated` สีเปลี่ยนเอง) กำลังแก้ตัวอย่าง ฝึกลูกบิดกับบ่อปลาแทน
 
 </div>
 </div>
