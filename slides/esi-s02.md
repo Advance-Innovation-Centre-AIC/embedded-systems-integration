@@ -442,6 +442,24 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 ---
 
+## LVGL ต่อจอ: จอคือต้นไม้ของ object ที่เห็นบนบอร์ดจริง
+
+<style scoped>.think,.see,.warn{font-size:.68em}</style>
+
+<div class="play" style="display:block">
+<ol class="steps" style="font-size:.74em">
+<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-ex01-hello-world" target="_blank"><code>aiot-lvgl-sec2-ex01-hello-world</code></a> กด <b>Open in Python</b></span></li>
+<li><span>ต่อ Eva Kit ทาง USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator)</span></li>
+<li><span>มองจอ Eva Kit แล้วนับว่ามีกี่ชิ้นซ้อนกัน: พื้นหลังเต็มจอ ป้ายหัวเรื่อง ป้ายใหญ่กลางจอ ป้ายคำอธิบาย และป้ายท้ายจอ</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ป้ายแต่ละชิ้นวางทับพื้นหลังที่ตำแหน่งของตัวเอง ตัวอย่างรันครบเวลาแล้วขึ้นข้อความว่ากดปุ่มไม่ได้</div>
+<div class="think"><b>เทคนิค LVGL</b> <code>ui.screen()</code> เป็นราก พื้นหลัง <code>ui.Panel</code> เต็มจอเป็นชิ้นแรก แล้ว <code>ui.Label</code> ซ้อนทีละชิ้น ตำแหน่ง <code>x y</code> สี <code>color=</code> และขนาด <code>value=</code> คือ style ของแต่ละชิ้น</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> จอว่างหรือค้างตั้งแต่ต้น กด <b>Program to Device</b> ใหม่ จอรันครบเวลาแล้วจะกดไม่ได้ ให้กดใหม่เพื่อดูซ้ำ</div>
+
+---
+
 <!-- _class: sec -->
 
 <div class="when">0:45 – 2:45 ลงมือ</div>
