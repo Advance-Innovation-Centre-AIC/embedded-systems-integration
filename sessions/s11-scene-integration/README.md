@@ -1270,6 +1270,8 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <b>ก่อนเริ่ม</b> ทำบนโน้ตบุ๊กเครื่องที่รัน Scene มี Python 3 Scene ขึ้น <b>แชร์แล้ว</b> เปิดเทอร์มินัลที่โฟลเดอร์: Mac คลิกขวาโฟลเดอร์ › <b>New Terminal at Folder</b>, Windows พิมพ์ <code>cmd</code> ในช่องที่อยู่ของโฟลเดอร์ ไฟล์ของคอร์สยังไม่อยู่ในเครื่อง: เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration" target="_blank">GitHub ของคอร์ส</a> กด <b>Code</b> › <b>Download ZIP</b> แล้วแตกไฟล์ (ภาพขั้น 1 คือโฟลเดอร์เดียวกันบน GitHub)
 
+<img src="../../slides/img/steps/s11/s11-r6-zip.webp" alt="A ปุ่ม Code B เมนู Download ZIP" width="404">
+
 **1.** ใน <b>Finder</b> หรือ <b>File Explorer</b> คัดลอก <code>sessions/s12-mobile-app/app-template/</code> เป็น <code>my-app</code>
 
 <img src="../../slides/img/steps/s11/s11-r5-st-relay-01.webp" alt="เลข 1 โฟลเดอร์ app-template" width="720">
@@ -1308,7 +1310,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <img src="../../slides/img/steps/s11/s11-r6-app-header.webp" alt="ป้ายหัวแอป จุด A ส่งต่อให้ reTerminal เปิด" width="720">
 
-*ภาพหัวแอปบนโน้ตบุ๊ก A คือป้าย ส่งต่อให้ reTerminal (ภาพจับคู่ขั้น 6 ติ๊กหัวข้ออื่น ให้ติ๊กตามข้อความ) ในภาพแอปยังต่อ Scene ไม่ได้ ป้ายซ้ายขึ้น หลุด กำลังต่อใหม่… และป้ายกลางขึ้น รอ eva-07 ของเราเมื่อต่อได้ ป้ายซ้ายต้องไม่ขึ้น หลุด*
+*ภาพหัวแอปบนโน้ตบุ๊ก A คือป้าย ส่งต่อให้ reTerminal (ภาพจับคู่ขั้น 6 ติ๊กหัวข้ออื่น ให้ติ๊กตามข้อความ)*
 
 > <b>ควรเห็น</b> ป้ายบนหัวแอปเขียน <b>ส่งต่อให้ reTerminal: เปิด</b> (โค้ชสาธิต) ชื่อ reTerminal และ Eva Kit อยู่ในรายการบอร์ดพร้อมกัน
 

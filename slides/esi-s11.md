@@ -1527,7 +1527,10 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 ## กิจกรรม 3 (1/4) เปิดหน้าแอปส่งต่อ แล้วตรวจการจับคู่ reTerminal (ต่อ)
 
 <div class="shot"><img src="img/steps/s11/s11-r6-app-header.webp" alt="ป้ายหัวแอป จุด A ส่งต่อให้ reTerminal เปิด" style="max-height:230px"></div>
-<div class="credit">ภาพหัวแอปบนโน้ตบุ๊ก A คือป้าย <b>ส่งต่อให้ reTerminal</b> (ภาพจับคู่ขั้น 6 ติ๊กหัวข้ออื่น ให้ติ๊กตามข้อความ) ในภาพแอปยังต่อ Scene ไม่ได้ ป้ายซ้ายขึ้น หลุด กำลังต่อใหม่… และป้ายกลางขึ้น รอ eva-07 ของเราเมื่อต่อได้ ป้ายซ้ายต้องไม่ขึ้น หลุด</div>
+<div class="credit">ภาพหัวแอปบนโน้ตบุ๊ก A คือป้าย <b>ส่งต่อให้ reTerminal</b> (ภาพจับคู่ขั้น 6 ติ๊กหัวข้ออื่น ให้ติ๊กตามข้อความ)</div>
+
+<div class="shot"><img src="img/steps/s11/s11-r6-zip.webp" alt="A ปุ่ม Code B เมนู Download ZIP" style="max-height:150px"></div>
+<div class="credit">ก่อนเริ่ม (หน้าก่อน): A ปุ่ม <b>Code</b> · B <b>Download ZIP</b></div>
 
 <div class="see"><b>ควรเห็น</b> ป้ายบนหัวแอปเขียน <b>ส่งต่อให้ reTerminal: เปิด</b> (โค้ชสาธิต) ชื่อ reTerminal และ Eva Kit อยู่ในรายการบอร์ดพร้อมกัน</div>
 
