@@ -324,7 +324,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 | | เรื่อง | จำไว้ 1 บรรทัด | วันนี้ใช้ที่ |
 |---|---|---|---|
 | <img src="img/course/s08-connect.webp" alt="แผงต่อบอร์ดและกล่อง 5 บรรทัด" style="height:100px;filter:none"> | **5 บรรทัด** (คาบ 1 และ 2) | แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง ใน IDE ลากเลือกบรรทัด 1–6 แล้ววางทับ บอร์ดจริงใช้ <code>127.0.0.1</code> ไม่ได้ ระบบที่ยังปิด Modbus ได้ <code>PLC_PORT = 0</code> | งานรวม |
-| <img src="img/course/s08-pair-share.webp" alt="ฟอร์มจับคู่บอร์ด" style="height:100px;filter:none"> | **จับคู่บอร์ด** (คาบ 5 และ 6) | รหัสใช้ครั้งเดียว บทบาท <b>ผู้ควบคุม (สั่งงานได้)</b> ส่งได้ ผู้อ่านอย่างเดียวส่งแล้วถูกตัด reTerminal ใช้ <code>timeout=</code> Eva Kit ใช้ <code>timeout_ms=</code> | การ์ดจับคู่ |
+| <img src="img/course/s08-pair-share.webp" alt="ฟอร์มจับคู่บอร์ด" style="height:100px;filter:none"> | **จับคู่บอร์ด** (คาบ 5 และ 6) | รหัสใช้ครั้งเดียว บทบาท <b>ผู้ควบคุม (สั่งงานได้)</b> ส่งได้ ผู้อ่านอย่างเดียวส่งแล้วถูกตัด โปรแกรมจับคู่มี 2 บรรทัด <code>import mqtt</code> กับ <code>mqtt.pair</code> | การ์ดจับคู่ |
 | <img src="img/guide/fnd_ports_th.svg" alt="พอร์ตของ Scene" style="height:100px;filter:none;background:#fff"> | **พอร์ต** | บอร์ดต่อ MQTT ส่วน Emulator ต่อ WebSocket Modbus ของ Scene คือ 5020–5029 <b>ไม่ใช้ 502</b> จับคู่ใช้พอร์ตในช่วง <b>8090–8099</b> ใช้เลขที่แผงต่อบอร์ดแสดงเสมอ | กิจกรรม 4 |
 
 </div>
@@ -1195,15 +1195,38 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 ---
 
-## งานรวม (ระดับ 5): ต่อจอของสายเข้า Scene แล้วให้ภารกิจตัดสิน (ต่อ 4: ลงบอร์ด reTerminal)
+## งานรวม (ระดับ 5): ต่อจอของสายเข้า Scene แล้วให้ภารกิจตัดสิน (ต่อ 4: สลับเป็น reTerminal)
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s09/s09-r-j4.webp" alt="คัดลอก 5 บรรทัดจาก Scene ที่แชร์ วางใน IDE แล้ว Program to Device เลข 13 เลข 14 เลข 15 เลข 16 เลข 17 เลข 18" style="max-height:480px"></div>
-<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE ค่าในภาพข้อ 16 เป็นของเครื่องเดียวกัน ของคุณเป็น IP ที่แผงแสดง</div>
+<div class="shot"><img src="img/steps/s09/s09-r-j5.webp" alt="สลับบอร์ดเป็น reTerminal และเปิดตัวอย่าง 3level-reterminal เลข 13 เลข 14 เลข 15 เลข 16 เลข 17 เลข 18 เลข 19" style="max-height:455px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 12;font-size:.68em">
+<li><span>IDE: แถบบนสุด กด <b>Welcome</b></span></li>
+<li><span>IDE: กด <b>›</b> เลื่อนการ์ด แล้วคลิก <b>BENTO RPi (reTerminal)</b></span></li>
+<li><span>IDE: กด <b>X</b> ปิดหน้าต่าง Welcome</span></li>
+<li><span>IDE: กด <b>Examples</b></span></li>
+<li><span>IDE: พิมพ์ <code>hmi-industry-3level-reterminal</code> (หรือ farm, building)</span></li>
+<li><span>IDE: คลิกการ์ดตัวอย่าง</span></li>
+<li><span>IDE: กด <b>Open in Python</b></span></li>
+</ol>
+<div class="hasb" style="margin-top:0">บอร์ดจริงต้องใช้ Scene ที่แชร์ และทำการ์ดจับคู่ reTerminal ก่อน ตัวอย่าง <code>-scene-basic</code> ของ Dev Kit ห้ามส่งลง reTerminal</div>
+</div>
+</div>
+
+---
+
+## งานรวม (ระดับ 5): ต่อจอของสายเข้า Scene แล้วให้ภารกิจตัดสิน (ต่อ 5: ลงบอร์ด reTerminal)
+
+<div class="play" style="grid-template-columns:1.25fr 1fr">
+<div>
+<div class="shot"><img src="img/steps/s09/s09-r-j4.webp" alt="คัดลอก 5 บรรทัดจาก Scene ที่แชร์ วางใน IDE แล้ว Program to Device เลข 20 เลข 21 เลข 22 เลข 23 เลข 24 เลข 25" style="max-height:480px"></div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE ค่าในภาพข้อ 23 เป็นของเครื่องเดียวกัน ของคุณเป็น IP ที่แผงแสดง</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 19;font-size:.68em">
 <li><span>Scene (แชร์อยู่): กด <b>▸ วิธีต่อบอร์ดใหม่</b></span></li>
 <li><span>Scene: กดไอคอนคัดลอกมุมขวาบนของกล่อง 5 บรรทัด</span></li>
 <li><span>IDE: ลากเลือกบรรทัด 1–6</span></li>

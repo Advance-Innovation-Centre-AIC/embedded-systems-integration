@@ -494,16 +494,26 @@
   ③ `if not L["live"]:` ยังจำลองอยู่จะไม่ส่งค่าไปหลอก Scene ป้ายขึ้น **SIM NO BROKER** เมื่อตั้ง `BROKER` แล้วแต่ต่อไม่ถึง (ภาพ ③)
 - **ลงบอร์ด (reTerminal):** บอร์ดจริงต้องใช้ Scene ที่แชร์ และทำการ์ดจับคู่ reTerminal ก่อน ภารกิจยังตัดสินบน Emulator
 
-  13) Scene (แชร์อยู่): กด **▸ วิธีต่อบอร์ดใหม่**
-  14) Scene: กดไอคอนคัดลอกมุมขวาบนของกล่อง 5 บรรทัด
-  15) IDE: เปิด `hmi-industry-3level-reterminal` (ข้อ 1–6 ของการ์ดจับคู่) ลากเลือกบรรทัด 1–6
-  16) IDE: กด Cmd+V หรือ Ctrl+V บรรทัด 1 ขึ้น `BROKER =` เป็น IP ที่แผงแสดง
-  17) IDE: กด **Program to Device**
-  18) IDE: ขึ้น **Upload Successful** กด **OK**
+  13) IDE: แถบบนสุด กด **Welcome**
+  14) IDE: กด **›** เลื่อนการ์ด แล้วคลิก **BENTO RPi (reTerminal)**
+  15) IDE: กด **X** ปิดหน้าต่าง Welcome
+  16) IDE: กด **Examples**
+  17) IDE: พิมพ์ `hmi-industry-3level-reterminal` (หรือ farm, building)
+  18) IDE: คลิกการ์ดตัวอย่าง
+  19) IDE: กด **Open in Python**
 
-  <img src="../../slides/img/steps/s09/s09-r-j4.webp" alt="คัดลอก 5 บรรทัดจาก Scene ที่แชร์ วางใน IDE แล้ว Program to Device เลข 13 เลข 14 เลข 15 เลข 16 เลข 17 เลข 18" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-j5.webp" alt="สลับบอร์ดเป็น reTerminal และเปิดตัวอย่าง 3level-reterminal เลข 13 เลข 14 เลข 15 เลข 16 เลข 17 เลข 18 เลข 19" width="720">
 
-  ภาพจาก BENTO Scene และ BENTO IDE ค่าในภาพข้อ 16 เป็นของเครื่องเดียวกัน ของคุณเป็น IP ที่แผงแสดง
+  20) Scene (แชร์อยู่): กด **▸ วิธีต่อบอร์ดใหม่**
+  21) Scene: กดไอคอนคัดลอกมุมขวาบนของกล่อง 5 บรรทัด
+  22) IDE: ลากเลือกบรรทัด 1–6
+  23) IDE: กด Cmd+V หรือ Ctrl+V บรรทัด 1 ขึ้น `BROKER =` เป็น IP ที่แผงแสดง
+  24) IDE: กด **Program to Device**
+  25) IDE: ขึ้น **Upload Successful** กด **OK**
+
+  <img src="../../slides/img/steps/s09/s09-r-j4.webp" alt="คัดลอก 5 บรรทัดจาก Scene ที่แชร์ วางใน IDE แล้ว Program to Device เลข 20 เลข 21 เลข 22 เลข 23 เลข 24 เลข 25" width="720">
+
+  ภาพจาก BENTO Scene และ BENTO IDE ค่าในภาพข้อ 23 เป็นของเครื่องเดียวกัน ของคุณเป็น IP ที่แผงแสดง
 
   **ไม่ต้องแก้บรรทัด `mqtt.connect(...)`** สายอื่นยังไม่มีตัวอย่างสำหรับ reTerminal ใช้ Eva Kit ตามเพิ่มเติม 1 TERMINAL อาจไม่ขึ้นบรรทัดแรก ๆ ให้ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run อีกครั้ง
 - **หมายเหตุ:** สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจของสายในตาราง 4.1 อยู่ในตารางนั้น สายนอกตาราง โค้ชเฉลยบนจอ
