@@ -97,118 +97,120 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 ทุกกิจกรรมมีบรรทัด **ควรเห็น** (สิ่งที่ปรากฏบนจอ) และ **ถ้าไม่มีบอร์ดหรือ Wi-Fi** (ทางที่ทำต่อได้) กิจกรรมที่ใช้บอร์ดทำเมื่อบอร์ดกับ Wi-Fi พร้อมเท่านั้น
 
 ### ลองเล่น: heartbeat กับ alert เดินคนละ timer (ใช้กับด่าน 0)
-- **ทำ:** (เปิด IDE ครั้งแรกมีหน้า EULA ให้กดยอมรับก่อน)
 
-  1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
-  2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s12-04-heartbeat-and-alert`](https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert)
-  3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
+**ทำ:** (เปิด IDE ครั้งแรกมีหน้า EULA ให้กดยอมรับก่อน)
 
-     <img src="../../slides/img/steps/s05/open-heart.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
+1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
+2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s12-04-heartbeat-and-alert`](https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert)
+3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
 
-     ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
+   <img src="../../slides/img/steps/s05/open-heart.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
 
-  4) IDE: กด **Program to Device** แถบบนซ้าย (ไฟล์นี้ไม่ต่อเน็ต) · บอร์ดมีปัญหา: **▶ Run on Emulator**
-  5) จอ Eva Kit (ภาพ: Emulator): ดูเลข **beat** เดินตามรอบเวลา แม้ค่าไม่เปลี่ยน
-  6) จอ Eva Kit (ภาพ: Emulator): ดูเลข **alert** ขึ้นเฉพาะตอนค่าข้ามเส้นแดง ข้ามซ้ำเร็วเกินไปจะถูก **กลั้นไว้**
-  7) จอ Eva Kit (ภาพ: Emulator): แตะปุ่มเขียวมุมขวาล่าง เปิดลิ้นชัก Console ดูทุกใบที่ส่งออกจริง
+   ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
 
-     <img src="../../slides/img/steps/s05/h-run.webp" alt="BENTO IDE และจอจำลอง: เลข 4 ปุ่ม Program to Device · เลข 5 ช่อง beat · เลข 6 ช่อง alert · เลข 7 ปุ่มเปิด Console" width="760">
+4) IDE: กด **Program to Device** แถบบนซ้าย (ไฟล์นี้ไม่ต่อเน็ต) · บอร์ดมีปัญหา: **▶ Run on Emulator**
+5) จอ Eva Kit (ภาพ: Emulator): ดูเลข **beat** เดินตามรอบเวลา แม้ค่าไม่เปลี่ยน
+6) จอ Eva Kit (ภาพ: Emulator): ดูเลข **alert** ขึ้นเฉพาะตอนค่าข้ามเส้นแดง ข้ามซ้ำเร็วเกินไปจะถูก **กลั้นไว้**
+7) จอ Eva Kit (ภาพ: Emulator): แตะปุ่มเขียวมุมขวาล่าง เปิดลิ้นชัก Console ดูทุกใบที่ส่งออกจริง
 
-     ในภาพ: เลข 4 ปุ่ม Program to Device · เลข 5 ช่อง beat · เลข 6 ช่อง alert · เลข 7 ปุ่มเปิด Console (ภาพจาก BENTO IDE และ BENTO Emulator)
+   <img src="../../slides/img/steps/s05/h-run.webp" alt="BENTO IDE และจอจำลอง: เลข 4 ปุ่ม Program to Device · เลข 5 ช่อง beat · เลข 6 ช่อง alert · เลข 7 ปุ่มเปิด Console" width="760">
+
+   ในภาพ: เลข 4 ปุ่ม Program to Device · เลข 5 ช่อง beat · เลข 6 ช่อง alert · เลข 7 ปุ่มเปิด Console (ภาพจาก BENTO IDE และ BENTO Emulator)
 
 - **ควรเห็น:** beat มาเรื่อย ๆ ส่วน alert มาเป็นครั้งคราว ข้ามเส้นซ้ำเร็วเกินไปจะถูกกลั้นไว้
 
 ### กิจกรรม 1 ต่อ Wi-Fi ครั้งแรก (อุ่นเครื่อง)
 - **เป้า:** บอร์ดได้ IP จาก Wi-Fi ของห้อง และรู้ว่า `wifi.connect()` บล็อกจอได้นาน
-- **ทำ:**
 
-  **ขั้น 1: เปิดไฟล์และใส่ Wi-Fi** (เปิด IDE ครั้งแรกมีหน้า EULA ให้กดยอมรับก่อน)
+**ทำ:**
 
-  1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
-  2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s02-01-wifi-first-connect`](https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect)
-  3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
+**ขั้น 1: เปิดไฟล์และใส่ Wi-Fi** (เปิด IDE ครั้งแรกมีหน้า EULA ให้กดยอมรับก่อน)
 
-     <img src="../../slides/img/steps/s05/open-wifi.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
+1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
+2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s02-01-wifi-first-connect`](https://ide.bentoedge.com/?example=aiot-s02-01-wifi-first-connect)
+3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
 
-     ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
+   <img src="../../slides/img/steps/s05/open-wifi.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
 
-  4) บอร์ด: อ่านเลขเฟิร์มแวร์มุมซ้ายบน ต้อง **v1.13.4** ขึ้นไป (ต่ำกว่านั้นแจ้งโค้ชให้อัปเดตก่อน)
-  5) บอร์ด: ปัดแถวการ์ดล่างจอ จากขวาไปซ้าย
-  6) บอร์ด: แตะการ์ด **Wi-Fi Setting**
-  7) บอร์ด: แตะปุ่ม **Scan** ด้านล่างซ้าย
+   ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
 
-     <img src="../../slides/img/steps/s05/eva-wifi-4-5.webp" alt="จอ Eva Kit จริง: เลข 4 เลขเฟิร์มแวร์ข้างคำว่า Make Anything. · เลข 5 ลูกศรปัดแถวการ์ด · เลข 7 ปุ่ม Scan" width="760">
+4) บอร์ด: อ่านเลขเฟิร์มแวร์มุมซ้ายบน ต้อง **v1.13.4** ขึ้นไป (ต่ำกว่านั้นแจ้งโค้ชให้อัปเดตก่อน)
+5) บอร์ด: ปัดแถวการ์ดล่างจอ จากขวาไปซ้าย
+6) บอร์ด: แตะการ์ด **Wi-Fi Setting**
+7) บอร์ด: แตะปุ่ม **Scan** ด้านล่างซ้าย
 
-     ในภาพ: เลข 4 เลขเฟิร์มแวร์ข้างคำว่า Make Anything. · เลข 5 ลูกศรปัดแถวการ์ด · เลข 7 ปุ่ม Scan (ภาพจากจอ Eva Kit จริง (หน้าแรก v1.13.4 · หน้า Wi-Fi v1.13.3) · การ์ด Wi-Fi Setting อยู่ทางขวา ปัดจึงเห็น (ยังไม่มีภาพของการ์ด))
+   <img src="../../slides/img/steps/s05/eva-wifi-4-5.webp" alt="จอ Eva Kit จริง: เลข 4 เลขเฟิร์มแวร์ข้างคำว่า Make Anything. · เลข 5 ลูกศรปัดแถวการ์ด · เลข 7 ปุ่ม Scan" width="760">
 
-  8) บอร์ด: แตะชื่อวงที่จะใช้ในรายการ
-  9) บอร์ด: แตะปุ่ม **Connect** ใต้ตารางด้านขวา
-  10) บอร์ด: พิมพ์รหัสของวงในช่อง **Enter password**
-  11) บอร์ด: แตะปุ่มเครื่องหมายถูกสีเขียว
+   ในภาพ: เลข 4 เลขเฟิร์มแวร์ข้างคำว่า Make Anything. · เลข 5 ลูกศรปัดแถวการ์ด · เลข 7 ปุ่ม Scan (ภาพจากจอ Eva Kit จริง (หน้าแรก v1.13.4 · หน้า Wi-Fi v1.13.3) · การ์ด Wi-Fi Setting อยู่ทางขวา ปัดจึงเห็น (ยังไม่มีภาพของการ์ด))
 
-      <img src="../../slides/img/steps/s05/eva-wifi-6-9.webp" alt="จอ Eva Kit จริง: เลข 8 ชื่อวงในรายการ · เลข 9 ปุ่ม Connect · เลข 10 ช่องรหัสผ่าน · เลข 11 ปุ่มเครื่องหมายถูก" width="760">
+8) บอร์ด: แตะชื่อวงที่จะใช้ในรายการ
+9) บอร์ด: แตะปุ่ม **Connect** ใต้ตารางด้านขวา
+10) บอร์ด: พิมพ์รหัสของวงในช่อง **Enter password**
+11) บอร์ด: แตะปุ่มเครื่องหมายถูกสีเขียว
 
-      ในภาพ: เลข 8 ชื่อวงในรายการ · เลข 9 ปุ่ม Connect · เลข 10 ช่องรหัสผ่าน · เลข 11 ปุ่มเครื่องหมายถูก (ภาพจากจอ Eva Kit จริง · ซ้ายก่อนแตะ Connect ขวาหลังแตะ · ชื่อวงและ IP ถูกปิดไว้)
+    <img src="../../slides/img/steps/s05/eva-wifi-6-9.webp" alt="จอ Eva Kit จริง: เลข 8 ชื่อวงในรายการ · เลข 9 ปุ่ม Connect · เลข 10 ช่องรหัสผ่าน · เลข 11 ปุ่มเครื่องหมายถูก" width="760">
 
-  12) IDE: บรรทัด 17 พิมพ์ชื่อวงนั้นใน `WIFI_SSID`
-  13) IDE: บรรทัด 18 พิมพ์รหัสของวงนั้นใน `WIFI_PASS`
+    ในภาพ: เลข 8 ชื่อวงในรายการ · เลข 9 ปุ่ม Connect · เลข 10 ช่องรหัสผ่าน · เลข 11 ปุ่มเครื่องหมายถูก (ภาพจากจอ Eva Kit จริง · ซ้ายก่อนแตะ Connect ขวาหลังแตะ · ชื่อวงและ IP ถูกปิดไว้)
 
-      <img src="../../slides/img/steps/s05/w-lines.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 12 บรรทัด 17 WIFI_SSID · เลข 13 บรรทัด 18 WIFI_PASS" width="760">
+12) IDE: บรรทัด 17 พิมพ์ชื่อวงนั้นใน `WIFI_SSID`
+13) IDE: บรรทัด 18 พิมพ์รหัสของวงนั้นใน `WIFI_PASS`
 
-      ในภาพ: เลข 12 บรรทัด 17 WIFI_SSID · เลข 13 บรรทัด 18 WIFI_PASS (ภาพจาก BENTO IDE · บรรทัด 17 และ 18)
+    <img src="../../slides/img/steps/s05/w-lines.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 12 บรรทัด 17 WIFI_SSID · เลข 13 บรรทัด 18 WIFI_PASS" width="760">
 
-  **ขั้น 2: รัน อ่านผล และเก็บกวาด** (เลขขั้นเริ่ม 1 ใหม่ · ต่อบอร์ดอยู่แล้วข้ามขั้น 2 ถึง 4 · อยู่แท็บ Blocks ปุ่ม **Program to Device** จะขึ้น "No code to program")
+    ในภาพ: เลข 12 บรรทัด 17 WIFI_SSID · เลข 13 บรรทัด 18 WIFI_PASS (ภาพจาก BENTO IDE · บรรทัด 17 และ 18)
 
-  1) IDE: กดแท็บ **Python** แถบบน
-  2) IDE: กดปุ่ม **Connect** มุมขวาบน
+**ขั้น 2: รัน อ่านผล และเก็บกวาด** (เลขขั้นเริ่ม 1 ใหม่ · ต่อบอร์ดอยู่แล้วข้ามขั้น 2 ถึง 4 · อยู่แท็บ Blocks ปุ่ม **Program to Device** จะขึ้น "No code to program")
 
-     <img src="../../slides/img/steps/s05/w-conn-1.webp" alt="BENTO IDE: เลข 1 แท็บ Python" width="700">
+1) IDE: กดแท็บ **Python** แถบบน
+2) IDE: กดปุ่ม **Connect** มุมขวาบน
 
-     ในภาพ: เลข 1 แท็บ Python (ภาพจาก BENTO IDE · มุมบนของหน้า)
+   <img src="../../slides/img/steps/s05/w-conn-1.webp" alt="BENTO IDE: เลข 1 แท็บ Python" width="700">
 
-     <img src="../../slides/img/steps/s05/w-conn-2.webp" alt="BENTO IDE: เลข 2 ปุ่ม Connect" width="700">
+   ในภาพ: เลข 1 แท็บ Python (ภาพจาก BENTO IDE · มุมบนของหน้า)
 
-     ในภาพ: เลข 2 ปุ่ม Connect
+   <img src="../../slides/img/steps/s05/w-conn-2.webp" alt="BENTO IDE: เลข 2 ปุ่ม Connect" width="700">
 
-  3) Chrome: คลิกแถว **KitProg3** ในหน้าต่างเลือกพอร์ต
-  4) Chrome: กดปุ่ม **Connect** ของหน้าต่างนั้น
+   ในภาพ: เลข 2 ปุ่ม Connect
 
-     <img src="../../slides/img/steps/s05/w-conn-34.webp" alt="หน้าต่างเลือกพอร์ตของ Chrome: เลข 3 แถว KitProg3 · เลข 4 ปุ่ม Connect" width="760">
+3) Chrome: คลิกแถว **KitProg3** ในหน้าต่างเลือกพอร์ต
+4) Chrome: กดปุ่ม **Connect** ของหน้าต่างนั้น
 
-     ในภาพ: เลข 3 แถว KitProg3 · เลข 4 ปุ่ม Connect (ภาพจาก Chrome · ชื่อเว็บถูกปิดไว้)
+   <img src="../../slides/img/steps/s05/w-conn-34.webp" alt="หน้าต่างเลือกพอร์ตของ Chrome: เลข 3 แถว KitProg3 · เลข 4 ปุ่ม Connect" width="760">
 
-  5) IDE: กด **Program to Device**
-  6) IDE: ถ้าขึ้นหน้าต่าง **Replace … on the board?** กด **Replace** (ไม่ขึ้นก็ข้าม · โปรแกรม C บนบอร์ด: ไฟล์โปรเจกต์นั้นถูกลบ)
-  7) Eva Kit: รอป้าย "กำลังต่อ" สีส้ม แล้วจอนิ่ง (บูตแรกราว 40 วินาที · OPTIGA TIMEOUT ไม่ใช่ error ของคุณ)
-  8) จอ Eva Kit: จดเวลาที่ใช้ต่อ (ms) และ IP (ต่ออยู่แล้วได้ 0 ms ปกติ)
+   ในภาพ: เลข 3 แถว KitProg3 · เลข 4 ปุ่ม Connect (ภาพจาก Chrome · ชื่อเว็บถูกปิดไว้)
 
-     <img src="../../slides/img/steps/s05/w-replace.webp" alt="หน้าต่าง Replace ของ BENTO IDE: เลข 6 ปุ่ม Replace" width="760">
+5) IDE: กด **Program to Device**
+6) IDE: ถ้าขึ้นหน้าต่าง **Replace … on the board?** กด **Replace** (ไม่ขึ้นก็ข้าม · โปรแกรม C บนบอร์ด: ไฟล์โปรเจกต์นั้นถูกลบ)
+7) Eva Kit: รอป้าย "กำลังต่อ" สีส้ม แล้วจอนิ่ง (บูตแรกราว 40 วินาที · OPTIGA TIMEOUT ไม่ใช่ error ของคุณ)
+8) จอ Eva Kit: จดเวลาที่ใช้ต่อ (ms) และ IP (ต่ออยู่แล้วได้ 0 ms ปกติ)
 
-     ในภาพ: เลข 6 ปุ่ม Replace (ภาพจาก BENTO IDE และ BENTO Emulator · ชื่อโปรแกรมในหน้าต่าง Replace ของคุณจะต่างกัน)
+   <img src="../../slides/img/steps/s05/w-replace.webp" alt="หน้าต่าง Replace ของ BENTO IDE: เลข 6 ปุ่ม Replace" width="760">
 
-     <img src="../../slides/img/steps/s05/w-run.webp" alt="BENTO IDE และจอตัวอย่าง: เลข 5 ปุ่ม Program to Device · เลข 7 แถวสถานะ · เลข 8 เวลาที่ใช้ต่อ ms และ IP" width="760">
+   ในภาพ: เลข 6 ปุ่ม Replace (ภาพจาก BENTO IDE และ BENTO Emulator · ชื่อโปรแกรมในหน้าต่าง Replace ของคุณจะต่างกัน)
 
-     ในภาพ: เลข 5 ปุ่ม Program to Device · เลข 7 แถวสถานะ · เลข 8 เวลาที่ใช้ต่อ ms และ IP
+   <img src="../../slides/img/steps/s05/w-run.webp" alt="BENTO IDE และจอตัวอย่าง: เลข 5 ปุ่ม Program to Device · เลข 7 แถวสถานะ · เลข 8 เวลาที่ใช้ต่อ ms และ IP" width="760">
 
-  9) IDE: บรรทัด 18 แก้รหัสกลับเป็นตัวยึดเดิมของไฟล์ทันที
+   ในภาพ: เลข 5 ปุ่ม Program to Device · เลข 7 แถวสถานะ · เลข 8 เวลาที่ใช้ต่อ ms และ IP
 
-     <img src="../../slides/img/steps/s05/w-revert.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 9 บรรทัด 18 WIFI_PASS" width="760">
+9) IDE: บรรทัด 18 แก้รหัสกลับเป็นตัวยึดเดิมของไฟล์ทันที
 
-     ในภาพ: เลข 9 บรรทัด 18 WIFI_PASS (ภาพจาก BENTO IDE)
+   <img src="../../slides/img/steps/s05/w-revert.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 9 บรรทัด 18 WIFI_PASS" width="760">
 
-  **ดูจอให้ละเอียด** (ภาพชุดนี้ไม่มีเลขขั้น)
+   ในภาพ: เลข 9 บรรทัด 18 WIFI_PASS (ภาพจาก BENTO IDE)
 
-  <img src="../../slides/img/dots/s05/wifi-title.webp" alt="หัวจอ ต่อ WiFi ครั้งแรกของคาบนี้" width="460">
+**ดูจอให้ละเอียด** (ภาพชุดนี้ไม่มีเลขขั้น)
 
-  โหลดถูกไฟล์แล้ว หัวจอขึ้น "ต่อ WiFi ครั้งแรกของคาบนี้"
+<img src="../../slides/img/dots/s05/wifi-title.webp" alt="หัวจอ ต่อ WiFi ครั้งแรกของคาบนี้" width="460">
 
-  <img src="../../slides/img/ex/aiot-s02-01-wifi-first-connect.webp" alt="จอตัวอย่างต่อ Wi-Fi" width="640">
+โหลดถูกไฟล์แล้ว หัวจอขึ้น "ต่อ WiFi ครั้งแรกของคาบนี้"
 
-  <img src="../../slides/img/dots/s05/wifi-status.webp" alt="สถานะต่อสำเร็จ เวลาที่ใช้ และ IP ที่ถูกปิดไว้" width="460">
+<img src="../../slides/img/ex/aiot-s02-01-wifi-first-connect.webp" alt="จอตัวอย่างต่อ Wi-Fi" width="640">
 
-  <img src="../../slides/img/dots/s05/wifi-returned.webp" alt="บรรทัด connect คืนค่า True" width="460">
+<img src="../../slides/img/dots/s05/wifi-status.webp" alt="สถานะต่อสำเร็จ เวลาที่ใช้ และ IP ที่ถูกปิดไว้" width="460">
 
-  ภาพบน: เวลาที่ใช้ต่อ (ms) และ IP (ปิดไว้) ภาพล่าง: `connect()` คืน True และ `is_connected()` ตอบ True
+<img src="../../slides/img/dots/s05/wifi-returned.webp" alt="บรรทัด connect คืนค่า True" width="460">
+
+ภาพบน: เวลาที่ใช้ต่อ (ms) และ IP (ปิดไว้) ภาพล่าง: `connect()` คืน True และ `is_connected()` ตอบ True
 
 - **ควรเห็น:** ป้าย "กำลังต่อ" สีส้มก่อน แล้วจอนิ่ง จากนั้นเวลาที่ใช้ต่อ (ms) กับ IP ขึ้นตัวใหญ่ (หัวไฟล์เขียนไว้เช่นนี้)
 - **ผ่านเมื่อ:** จอบอร์ดแสดง IP ของวงห้องที่ไม่ใช่ `0.0.0.0` และเวลาที่ใช้ต่อ และโค้ดบน IDE ไม่มีรหัสจริงค้าง
@@ -217,77 +219,78 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 
 ### กิจกรรม 2 ตั้งชื่อ topic และรูปข้อความ (payload) ก่อนส่ง
 - **เป้า:** ออกแบบที่อยู่และรูปแบบของข้อความก่อนเขียนโค้ดส่ง
-- **ทำ:**
 
-  **ขั้น 1: ตั้งชื่อ topic ก่อนส่ง**
+**ทำ:**
 
-  1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
-  2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s10-01-topic-design`](https://ide.bentoedge.com/?example=aiot-s10-01-topic-design)
-  3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
+**ขั้น 1: ตั้งชื่อ topic ก่อนส่ง**
 
-     <img src="../../slides/img/steps/s05/open-topic.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
+1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
+2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s10-01-topic-design`](https://ide.bentoedge.com/?example=aiot-s10-01-topic-design)
+3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
 
-     ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
+   <img src="../../slides/img/steps/s05/open-topic.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
 
-  4) IDE: บรรทัด 16 พิมพ์ชื่อผู้ใช้ของฉันใน `USERNAME` (`ROOT = "bento"` ตั้งให้แล้ว)
-  5) IDE: กด **Program to Device** · บอร์ดมีปัญหา: **▶ Run on Emulator**
+   ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
 
-     <img src="../../slides/img/steps/s05/t-edit.webp" alt="BENTO IDE: เลข 4 บรรทัด 16 USERNAME · เลข 5 ปุ่ม Program to Device" width="760">
+4) IDE: บรรทัด 16 พิมพ์ชื่อผู้ใช้ของฉันใน `USERNAME` (`ROOT = "bento"` ตั้งให้แล้ว)
+5) IDE: กด **Program to Device** · บอร์ดมีปัญหา: **▶ Run on Emulator**
 
-     ในภาพ: เลข 4 บรรทัด 16 USERNAME · เลข 5 ปุ่ม Program to Device (ภาพจาก BENTO IDE)
+   <img src="../../slides/img/steps/s05/t-edit.webp" alt="BENTO IDE: เลข 4 บรรทัด 16 USERNAME · เลข 5 ปุ่ม Program to Device" width="760">
 
-  6) จอ Eva Kit (ภาพ: Emulator): ดูการ์ดเขียว topic ที่ publish ได้
-  7) จอ Eva Kit (ภาพ: Emulator): ดูการ์ดส้ม แล้วเขียน topic 4 ตัวของหน้างาน และ wildcard 2 ตัวลงใบงาน
+   ในภาพ: เลข 4 บรรทัด 16 USERNAME · เลข 5 ปุ่ม Program to Device (ภาพจาก BENTO IDE)
 
-     <img src="../../slides/img/steps/s05/t-screen.webp" alt="จอต้นไม้ของ topic: เลข 6 การ์ดเขียว publish ได้ · เลข 7 การ์ดส้ม wildcard" width="760">
+6) จอ Eva Kit (ภาพ: Emulator): ดูการ์ดเขียว topic ที่ publish ได้
+7) จอ Eva Kit (ภาพ: Emulator): ดูการ์ดส้ม แล้วเขียน topic 4 ตัวของหน้างาน และ wildcard 2 ตัวลงใบงาน
 
-     ในภาพ: เลข 6 การ์ดเขียว publish ได้ · เลข 7 การ์ดส้ม wildcard (ภาพจาก BENTO Emulator)
+   <img src="../../slides/img/steps/s05/t-screen.webp" alt="จอต้นไม้ของ topic: เลข 6 การ์ดเขียว publish ได้ · เลข 7 การ์ดส้ม wildcard" width="760">
 
-  ถ้ามีหลายบอร์ด ต่อชื่ออุปกรณ์ `eva-<เลขโต๊ะ>` ท้ายชื่อผู้ใช้ได้ wildcard สองแบบ: `+` หนึ่งชั้น, `#` ทุกชั้นที่เหลือ
+   ในภาพ: เลข 6 การ์ดเขียว publish ได้ · เลข 7 การ์ดส้ม wildcard (ภาพจาก BENTO Emulator)
 
-  <img src="../../slides/img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic" width="640">
+ถ้ามีหลายบอร์ด ต่อชื่ออุปกรณ์ `eva-<เลขโต๊ะ>` ท้ายชื่อผู้ใช้ได้ wildcard สองแบบ: `+` หนึ่งชั้น, `#` ทุกชั้นที่เหลือ
 
-  <img src="../../slides/img/dots/s05/topic-publish-own.webp" alt="topic ที่ publish ได้ สีเขียว" width="420">
+<img src="../../slides/img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic" width="640">
 
-  <img src="../../slides/img/dots/s05/topic-subscribe-only.webp" alt="wildcard สีส้ม ใช้ตอน subscribe" width="420">
+<img src="../../slides/img/dots/s05/topic-publish-own.webp" alt="topic ที่ publish ได้ สีเขียว" width="420">
 
-  เขียว: publish ได้จริง ส้ม: wildcard ใช้ตอน subscribe เท่านั้น (แถบดำคือชื่อผู้ใช้)
+<img src="../../slides/img/dots/s05/topic-subscribe-only.webp" alt="wildcard สีส้ม ใช้ตอน subscribe" width="420">
 
-  **ขั้น 2: ตั้งรูปข้อความ (payload)** (เลขขั้นเริ่ม 1 ใหม่)
+เขียว: publish ได้จริง ส้ม: wildcard ใช้ตอน subscribe เท่านั้น (แถบดำคือชื่อผู้ใช้)
 
-  1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
-  2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s10-02-payload-shape`](https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape)
-  3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
+**ขั้น 2: ตั้งรูปข้อความ (payload)** (เลขขั้นเริ่ม 1 ใหม่)
 
-     <img src="../../slides/img/steps/s05/open-payload.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
+1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
+2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s10-02-payload-shape`](https://ide.bentoedge.com/?example=aiot-s10-02-payload-shape)
+3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
 
-     ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
+   <img src="../../slides/img/steps/s05/open-payload.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
 
-  4) IDE: บรรทัด 22 พิมพ์ชื่อผู้ใช้ใน `USERNAME` (อังกฤษสั้น ๆ)
-  5) IDE: กด **Program to Device** · บอร์ดมีปัญหา: **▶ Run on Emulator**
-  6) จอ Eva Kit (ภาพ: Emulator): จดขนาดไบต์ของแท่งทั้งสาม
+   ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
 
-     <img src="../../slides/img/steps/s05/p-edit.webp" alt="BENTO IDE และจอ payload: เลข 4 บรรทัด 22 USERNAME · เลข 5 ปุ่ม Program to Device · เลข 6 แท่งขนาดไบต์สามแบบ" width="760">
+4) IDE: บรรทัด 22 พิมพ์ชื่อผู้ใช้ใน `USERNAME` (อังกฤษสั้น ๆ)
+5) IDE: กด **Program to Device** · บอร์ดมีปัญหา: **▶ Run on Emulator**
+6) จอ Eva Kit (ภาพ: Emulator): จดขนาดไบต์ของแท่งทั้งสาม
 
-     ในภาพ: เลข 4 บรรทัด 22 USERNAME · เลข 5 ปุ่ม Program to Device · เลข 6 แท่งขนาดไบต์สามแบบ (ภาพจาก BENTO IDE และ BENTO Emulator)
+   <img src="../../slides/img/steps/s05/p-edit.webp" alt="BENTO IDE และจอ payload: เลข 4 บรรทัด 22 USERNAME · เลข 5 ปุ่ม Program to Device · เลข 6 แท่งขนาดไบต์สามแบบ" width="760">
 
-  7) IDE: บรรทัด 49 พิมพ์ต่อท้าย `"temp_c": 25.5,` (ห้ามลบ `count` บรรทัดล่าง ๆ ยังอ่าน)
-  8) IDE: บรรทัด 51 แก้ `"s"` เป็น `"C"`
-  9) IDE: กด **Program to Device** อีกครั้ง
-  10) จอ Eva Kit (ภาพ: Emulator): จดขนาดใหม่ลงตาราง 4 แถวของใบงาน
+   ในภาพ: เลข 4 บรรทัด 22 USERNAME · เลข 5 ปุ่ม Program to Device · เลข 6 แท่งขนาดไบต์สามแบบ (ภาพจาก BENTO IDE และ BENTO Emulator)
 
-      <img src="../../slides/img/steps/s05/p-edit2.webp" alt="BENTO IDE และจอ payload: เลข 7 บรรทัด 49 · เลข 8 บรรทัด 51 · เลข 9 ปุ่ม Program to Device · เลข 10 ขนาดใบพอดี" width="760">
+7) IDE: บรรทัด 49 พิมพ์ต่อท้าย `"temp_c": 25.5,` (ห้ามลบ `count` บรรทัดล่าง ๆ ยังอ่าน)
+8) IDE: บรรทัด 51 แก้ `"s"` เป็น `"C"`
+9) IDE: กด **Program to Device** อีกครั้ง
+10) จอ Eva Kit (ภาพ: Emulator): จดขนาดใหม่ลงตาราง 4 แถวของใบงาน
 
-      ในภาพ: เลข 7 บรรทัด 49 · เลข 8 บรรทัด 51 · เลข 9 ปุ่ม Program to Device · เลข 10 ขนาดใบพอดี (ภาพจาก BENTO IDE และ BENTO Emulator · โค้ดหลังแก้แล้ว)
+    <img src="../../slides/img/steps/s05/p-edit2.webp" alt="BENTO IDE และจอ payload: เลข 7 บรรทัด 49 · เลข 8 บรรทัด 51 · เลข 9 ปุ่ม Program to Device · เลข 10 ขนาดใบพอดี" width="760">
 
-  <img src="../../slides/img/ex/aiot-s10-02-payload-shape.webp" alt="จอเทียบขนาดไบต์ของ payload สามแบบ" width="640">
+    ในภาพ: เลข 7 บรรทัด 49 · เลข 8 บรรทัด 51 · เลข 9 ปุ่ม Program to Device · เลข 10 ขนาดใบพอดี (ภาพจาก BENTO IDE และ BENTO Emulator · โค้ดหลังแก้แล้ว)
 
-  | topic ของฉัน | ชนิด | payload ตัวอย่าง | ขนาด (ไบต์ จากจอบอร์ด) |
-  |---|---|---|---|
-  | `bento/<ชื่อผู้ใช้>/eva-__/telemetry` | ค่าที่วัด | | |
-  | `bento/<ชื่อผู้ใช้>/eva-__/event` | เหตุการณ์ | | |
-  | `bento/<ชื่อผู้ใช้>/eva-__/status` | ยังอยู่ไหม | | |
-  | `bento/<ชื่อผู้ใช้>/eva-__/command` | คำสั่งขาลง | | |
+<img src="../../slides/img/ex/aiot-s10-02-payload-shape.webp" alt="จอเทียบขนาดไบต์ของ payload สามแบบ" width="640">
+
+| topic ของฉัน | ชนิด | payload ตัวอย่าง | ขนาด (ไบต์ จากจอบอร์ด) |
+|---|---|---|---|
+| `bento/<ชื่อผู้ใช้>/eva-__/telemetry` | ค่าที่วัด | | |
+| `bento/<ชื่อผู้ใช้>/eva-__/event` | เหตุการณ์ | | |
+| `bento/<ชื่อผู้ใช้>/eva-__/status` | ยังอยู่ไหม | | |
+| `bento/<ชื่อผู้ใช้>/eva-__/command` | คำสั่งขาลง | | |
 
 - **ควรเห็น:** การ์ดเขียว 4 แถว `bento / ชื่อผู้ใช้ / telemetry · event · status · command` และการ์ดส้ม 2 แถว wildcard (`bento/+/telemetry` กับ `bento/<ชื่อผู้ใช้>/#`) จาก `aiot-s10-01` และแท่งสามแท่ง หลวมเกินไป แน่นเกินไป และพอดี พร้อมขนาดไบต์ จาก `aiot-s10-02`
 - **ผ่านเมื่อ:** ตารางครบ 4 แถว พร้อมขนาดไบต์ที่อ่านจากจอ
@@ -304,120 +307,122 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 
 ### ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 - **เป้า:** ส่งและรับข้อความบน broker ที่มีรหัสผ่านและพื้นที่ของตัวเอง (ต่างจาก broker สาธารณะที่ใครก็อ่านได้) ทำหัวข้อนี้ก่อนกิจกรรม 3 เพื่อรู้ว่าบัญชีของเราใช้ได้ คาบอื่นชี้กลับมาที่หัวข้อนี้
-- **ทำ:** เตรียมชื่อผู้ใช้ (จาก `/me`) กับรหัสผ่านบนบัตรก่อน (ดูหมวด "เตรียมสนาม") ต้องเพิ่ม topic ใน **ADVANCED** ก่อนกด **CONNECT** เพราะหน้าหลักของ MQTT Explorer ไม่มีช่อง subscribe
 
-  1) MQTT Explorer: กด **+** ข้าง **Connections**
-  2) MQTT Explorer: ช่อง **Host** พิมพ์ `broker.bentoedge.com`
-  3) MQTT Explorer: เปิดสวิตช์ **Encryption (tls)**
-  4) MQTT Explorer: ดู **Validate certificate** ว่าเปิดอยู่
-  5) MQTT Explorer: ช่อง **Port** พิมพ์ `8886`
-  6) MQTT Explorer: ช่อง **Username** พิมพ์ชื่อผู้ใช้ของฉัน
-  7) MQTT Explorer: ช่อง **Password** พิมพ์รหัสผ่านของฉัน
-  8) MQTT Explorer: กด **ADVANCED**
+**ทำ:** เตรียมชื่อผู้ใช้ (จาก `/me`) กับรหัสผ่านบนบัตรก่อน (ดูหมวด "เตรียมสนาม") ต้องเพิ่ม topic ใน **ADVANCED** ก่อนกด **CONNECT** เพราะหน้าหลักของ MQTT Explorer ไม่มีช่อง subscribe
 
-     <img src="../../slides/img/steps/s05/me-conn-1-8.webp" alt="MQTT Explorer หน้าต่าง MQTT Connection: เลข 1 ปุ่ม + · เลข 2 ช่อง Host · เลข 3 สวิตช์ Encryption (tls) · เลข 4 สวิตช์ Validate certificate · เลข 5 ช่อง Port · เลข 6 ช่อง Username · เลข 7 ช่อง Password · เลข 8 ปุ่ม ADVANCED" width="760">
+1) MQTT Explorer: กด **+** ข้าง **Connections**
+2) MQTT Explorer: ช่อง **Host** พิมพ์ `broker.bentoedge.com`
+3) MQTT Explorer: เปิดสวิตช์ **Encryption (tls)**
+4) MQTT Explorer: ดู **Validate certificate** ว่าเปิดอยู่
+5) MQTT Explorer: ช่อง **Port** พิมพ์ `8886`
+6) MQTT Explorer: ช่อง **Username** พิมพ์ชื่อผู้ใช้ของฉัน
+7) MQTT Explorer: ช่อง **Password** พิมพ์รหัสผ่านของฉัน
+8) MQTT Explorer: กด **ADVANCED**
 
-     ในภาพ: เลข 1 ปุ่ม + · เลข 2 ช่อง Host · เลข 3 สวิตช์ Encryption (tls) · เลข 4 สวิตช์ Validate certificate · เลข 5 ช่อง Port · เลข 6 ช่อง Username · เลข 7 ช่อง Password · เลข 8 ปุ่ม ADVANCED (ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้)
+   <img src="../../slides/img/steps/s05/me-conn-1-8.webp" alt="MQTT Explorer หน้าต่าง MQTT Connection: เลข 1 ปุ่ม + · เลข 2 ช่อง Host · เลข 3 สวิตช์ Encryption (tls) · เลข 4 สวิตช์ Validate certificate · เลข 5 ช่อง Port · เลข 6 ช่อง Username · เลข 7 ช่อง Password · เลข 8 ปุ่ม ADVANCED" width="760">
 
-  9) MQTT Explorer: ช่อง **Topic** พิมพ์ `bento/<ชื่อผู้ใช้>/#`
-  10) MQTT Explorer: กด **ADD**
-  11) MQTT Explorer: ช่อง **Topic** พิมพ์ `class/<รหัสรุ่น>/#`
-  12) MQTT Explorer: กด **ADD**
-  13) MQTT Explorer: กด **BACK**
-  14) MQTT Explorer: กด **CONNECT** แล้วเปิดค้างไว้ (ใช้ต่อในกิจกรรม 3 และ 4)
+   ในภาพ: เลข 1 ปุ่ม + · เลข 2 ช่อง Host · เลข 3 สวิตช์ Encryption (tls) · เลข 4 สวิตช์ Validate certificate · เลข 5 ช่อง Port · เลข 6 ช่อง Username · เลข 7 ช่อง Password · เลข 8 ปุ่ม ADVANCED (ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้)
 
-      <img src="../../slides/img/steps/s05/me-sub-9-14.webp" alt="MQTT Explorer: เลข 9 ช่อง Topic ที่ใส่ bento · เลข 10 ปุ่ม ADD · เลข 11 topic class ในรายการ · เลข 12 ปุ่ม ADD อีกครั้ง · เลข 13 ปุ่ม BACK · เลข 14 ปุ่ม CONNECT" width="760">
+9) MQTT Explorer: ช่อง **Topic** พิมพ์ `bento/<ชื่อผู้ใช้>/#`
+10) MQTT Explorer: กด **ADD**
+11) MQTT Explorer: ช่อง **Topic** พิมพ์ `class/<รหัสรุ่น>/#`
+12) MQTT Explorer: กด **ADD**
+13) MQTT Explorer: กด **BACK**
+14) MQTT Explorer: กด **CONNECT** แล้วเปิดค้างไว้ (ใช้ต่อในกิจกรรม 3 และ 4)
 
-      ในภาพ: เลข 9 ช่อง Topic ที่ใส่ bento · เลข 10 ปุ่ม ADD · เลข 11 topic class ในรายการ · เลข 12 ปุ่ม ADD อีกครั้ง · เลข 13 ปุ่ม BACK · เลข 14 ปุ่ม CONNECT (ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้ · c00 คือรหัสรุ่นตัวอย่าง)
+    <img src="../../slides/img/steps/s05/me-sub-9-14.webp" alt="MQTT Explorer: เลข 9 ช่อง Topic ที่ใส่ bento · เลข 10 ปุ่ม ADD · เลข 11 topic class ในรายการ · เลข 12 ปุ่ม ADD อีกครั้ง · เลข 13 ปุ่ม BACK · เลข 14 ปุ่ม CONNECT" width="760">
 
-  15) MQTT Explorer: ส่วน **Publish** ช่อง **Topic** พิมพ์ `bento/<ชื่อผู้ใช้>/test`
-  16) MQTT Explorer: กล่องข้อความพิมพ์ `hello`
-  17) MQTT Explorer: กด **PUBLISH**
-  18) MQTT Explorer: **Topic** แก้เป็น `class/<รหัสรุ่น>/<ชื่อผู้ใช้>/x`
-  19) MQTT Explorer: กด **PUBLISH**
-  20) MQTT Explorer: **Topic** แก้เป็น `class/<รหัสรุ่น>/x` (ไม่มีชื่อผู้ใช้ของเรา)
-  21) MQTT Explorer: กด **PUBLISH**
+    ในภาพ: เลข 9 ช่อง Topic ที่ใส่ bento · เลข 10 ปุ่ม ADD · เลข 11 topic class ในรายการ · เลข 12 ปุ่ม ADD อีกครั้ง · เลข 13 ปุ่ม BACK · เลข 14 ปุ่ม CONNECT (ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้ · c00 คือรหัสรุ่นตัวอย่าง)
 
-      <img src="../../slides/img/steps/s05/me-pub-15-21.webp" alt="MQTT Explorer ส่วน Publish: เลข 15 ช่อง Topic · เลข 16 กล่องข้อความ · เลข 17 ปุ่ม PUBLISH · เลข 18 ช่อง Topic · เลข 19 ปุ่ม PUBLISH · เลข 20 ช่อง Topic · เลข 21 ปุ่ม PUBLISH" width="760">
+15) MQTT Explorer: ส่วน **Publish** ช่อง **Topic** พิมพ์ `bento/<ชื่อผู้ใช้>/test`
+16) MQTT Explorer: กล่องข้อความพิมพ์ `hello`
+17) MQTT Explorer: กด **PUBLISH**
+18) MQTT Explorer: **Topic** แก้เป็น `class/<รหัสรุ่น>/<ชื่อผู้ใช้>/x`
+19) MQTT Explorer: กด **PUBLISH**
+20) MQTT Explorer: **Topic** แก้เป็น `class/<รหัสรุ่น>/x` (ไม่มีชื่อผู้ใช้ของเรา)
+21) MQTT Explorer: กด **PUBLISH**
 
-      ในภาพ: เลข 15 ช่อง Topic · เลข 16 กล่องข้อความ · เลข 17 ปุ่ม PUBLISH · เลข 18 ช่อง Topic · เลข 19 ปุ่ม PUBLISH · เลข 20 ช่อง Topic · เลข 21 ปุ่ม PUBLISH (ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้)
+    <img src="../../slides/img/steps/s05/me-pub-15-21.webp" alt="MQTT Explorer ส่วน Publish: เลข 15 ช่อง Topic · เลข 16 กล่องข้อความ · เลข 17 ปุ่ม PUBLISH · เลข 18 ช่อง Topic · เลข 19 ปุ่ม PUBLISH · เลข 20 ช่อง Topic · เลข 21 ปุ่ม PUBLISH" width="760">
 
-  22) MQTT Explorer: ดูต้นไม้ด้านซ้าย มี `test` และ `x` ของเรา แต่ไม่มี `class/<รหัสรุ่น>/x`
+    ในภาพ: เลข 15 ช่อง Topic · เลข 16 กล่องข้อความ · เลข 17 ปุ่ม PUBLISH · เลข 18 ช่อง Topic · เลข 19 ปุ่ม PUBLISH · เลข 20 ช่อง Topic · เลข 21 ปุ่ม PUBLISH (ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้)
 
-      <img src="../../slides/img/steps/s05/me-tree-22.webp" alt="MQTT Explorer ต้นไม้ข้อความที่ได้รับ: เลข 22 แถว x ของ class" width="760">
+22) MQTT Explorer: ดูต้นไม้ด้านซ้าย มี `test` และ `x` ของเรา แต่ไม่มี `class/<รหัสรุ่น>/x`
 
-      ในภาพ: เลข 22 แถว x ของ class (ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้)
+    <img src="../../slides/img/steps/s05/me-tree-22.webp" alt="MQTT Explorer ต้นไม้ข้อความที่ได้รับ: เลข 22 แถว x ของ class" width="760">
 
-  กิจกรรม 3 และ 4 ใช้ broker และบัญชีเดียวกันนี้ ทางหลักบนโบรกเกอร์ห้องเรียนคือ TLS พอร์ต `8886` (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป และต่อได้เฉพาะ `broker.bentoedge.com` โฮสต์อื่นยังขึ้น `no CA from pairing` เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต `1884` (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) รูปแบบเต็มอยู่ในลิงก์ "ค่าที่ต้องใช้" ด้านล่าง
+    ในภาพ: เลข 22 แถว x ของ class (ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้)
 
-  <img src="../../slides/img/dots/s05/ladder-mqtt.webp" alt="บันไดสามขั้น ต่อ broker ห้องแล้ว" width="480">
+กิจกรรม 3 และ 4 ใช้ broker และบัญชีเดียวกันนี้ ทางหลักบนโบรกเกอร์ห้องเรียนคือ TLS พอร์ต `8886` (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป และต่อได้เฉพาะ `broker.bentoedge.com` โฮสต์อื่นยังขึ้น `no CA from pairing` เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต `1884` (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) รูปแบบเต็มอยู่ในลิงก์ "ค่าที่ต้องใช้" ด้านล่าง
 
-  เมื่อบอร์ดต่อสำเร็จ (กิจกรรม 3) จอบอร์ดจะขึ้น "ต่อแล้ว broker.bentoedge.com"
+<img src="../../slides/img/dots/s05/ladder-mqtt.webp" alt="บันไดสามขั้น ต่อ broker ห้องแล้ว" width="480">
+
+เมื่อบอร์ดต่อสำเร็จ (กิจกรรม 3) จอบอร์ดจะขึ้น "ต่อแล้ว broker.bentoedge.com"
 
 - **ผ่านเมื่อ:** เห็นข้อความของตัวเองใน `bento/<ชื่อผู้ใช้>/test` และ `class/<รหัสรุ่น>/<ชื่อผู้ใช้>/x` แต่ไม่เห็น `class/<รหัสรุ่น>/x` และอธิบายได้ว่าเพราะอะไร
 - **อ่านต่อ:** [ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้](../../tracks/CLASS_BROKER_th.md)
 
 ### กิจกรรม 3 ส่งค่าขึ้น broker.bentoedge.com (publish)
 - **เป้า:** ค่าจากบอร์ดตัวเองไปขึ้นที่ตัวรับของเรา ผ่านพอร์ตเข้ารหัส ด้วย topic ที่ออกแบบไว้ แล้วส่งสำเนาให้โค้ชเห็นบนจอรวม
-- **ทำ:** ใช้ MQTT Explorer จากหัวข้อ "ใช้โบรกเกอร์ห้องเรียน" ที่ต่อค้างไว้ (ยังไม่ต่อ: ทำขั้น 1 ถึง 14 ของหัวข้อนั้น) **ก่อน** ส่งลงบอร์ด ใช้ Terminal แทนได้ ตั้งไฟล์ค่าต่อตาม [ค่าที่ต้องใช้](../../tracks/CLASS_BROKER_th.md) ข้อ 5 ก่อน (รหัสผ่านอยู่ในไฟล์นั้น ไม่อยู่ในบรรทัดคำสั่ง)
 
-  ```
-  XDG_CONFIG_HOME=~/.config/bento-class mosquitto_sub -t "bento/<ชื่อผู้ใช้>/#" -v
-  ```
+**ทำ:** ใช้ MQTT Explorer จากหัวข้อ "ใช้โบรกเกอร์ห้องเรียน" ที่ต่อค้างไว้ (ยังไม่ต่อ: ทำขั้น 1 ถึง 14 ของหัวข้อนั้น) **ก่อน** ส่งลงบอร์ด ใช้ Terminal แทนได้ ตั้งไฟล์ค่าต่อตาม [ค่าที่ต้องใช้](../../tracks/CLASS_BROKER_th.md) ข้อ 5 ก่อน (รหัสผ่านอยู่ในไฟล์นั้น ไม่อยู่ในบรรทัดคำสั่ง)
 
-  1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
-  2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s10-03-connect-and-publish`](https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish)
-  3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
+```
+XDG_CONFIG_HOME=~/.config/bento-class mosquitto_sub -t "bento/<ชื่อผู้ใช้>/#" -v
+```
 
-     <img src="../../slides/img/steps/s05/open-pub.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
+1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
+2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s10-03-connect-and-publish`](https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish)
+3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
 
-     ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
+   <img src="../../slides/img/steps/s05/open-pub.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
 
-  4) IDE: บรรทัด 18 ใส่ชื่อผู้ใช้ใน `USERNAME`
-  5) IDE: บรรทัด 19 ใส่รหัสผ่านใน `PASSWORD`
-  6) IDE: บรรทัด 22 ใส่ชื่อ Wi-Fi ใน `WIFI_SSID`
-  7) IDE: บรรทัด 23 ใส่รหัส Wi-Fi ใน `WIFI_PASS`
+   ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
 
-     <img src="../../slides/img/steps/s05/pub-lines.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 4 บรรทัด 18 USERNAME · เลข 5 บรรทัด 19 PASSWORD · เลข 6 บรรทัด 22 WIFI_SSID · เลข 7 บรรทัด 23 WIFI_PASS" width="760">
+4) IDE: บรรทัด 18 ใส่ชื่อผู้ใช้ใน `USERNAME`
+5) IDE: บรรทัด 19 ใส่รหัสผ่านใน `PASSWORD`
+6) IDE: บรรทัด 22 ใส่ชื่อ Wi-Fi ใน `WIFI_SSID`
+7) IDE: บรรทัด 23 ใส่รหัส Wi-Fi ใน `WIFI_PASS`
 
-     ในภาพ: เลข 4 บรรทัด 18 USERNAME · เลข 5 บรรทัด 19 PASSWORD · เลข 6 บรรทัด 22 WIFI_SSID · เลข 7 บรรทัด 23 WIFI_PASS (ภาพจาก BENTO IDE · กรอบส้มคือค่าที่ต้องแก้)
+   <img src="../../slides/img/steps/s05/pub-lines.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 4 บรรทัด 18 USERNAME · เลข 5 บรรทัด 19 PASSWORD · เลข 6 บรรทัด 22 WIFI_SSID · เลข 7 บรรทัด 23 WIFI_PASS" width="760">
 
-  8) IDE: กด **Program to Device**
-  9) จอ Eva Kit (ภาพ: Emulator): ดูตัวนับ **ส่งไปแล้วกี่ใบ** เดินถึง 10
+   ในภาพ: เลข 4 บรรทัด 18 USERNAME · เลข 5 บรรทัด 19 PASSWORD · เลข 6 บรรทัด 22 WIFI_SSID · เลข 7 บรรทัด 23 WIFI_PASS (ภาพจาก BENTO IDE · กรอบส้มคือค่าที่ต้องแก้)
 
-     <img src="../../slides/img/steps/s05/pub-run.webp" alt="BENTO IDE และจอบันไดสามขั้น: เลข 8 ปุ่ม Program to Device · เลข 9 ตัวนับ ส่งไปแล้วกี่ใบ" width="760">
+8) IDE: กด **Program to Device**
+9) จอ Eva Kit (ภาพ: Emulator): ดูตัวนับ **ส่งไปแล้วกี่ใบ** เดินถึง 10
 
-     ในภาพ: เลข 8 ปุ่ม Program to Device · เลข 9 ตัวนับ ส่งไปแล้วกี่ใบ (ภาพจาก BENTO IDE และ BENTO Emulator)
+   <img src="../../slides/img/steps/s05/pub-run.webp" alt="BENTO IDE และจอบันไดสามขั้น: เลข 8 ปุ่ม Program to Device · เลข 9 ตัวนับ ส่งไปแล้วกี่ใบ" width="760">
 
-  10) MQTT Explorer: ต้นไม้ซ้าย คลิกแถว `telemetry`
-  11) MQTT Explorer: ใต้ **Value** ดูแถบ **History** นับให้ครบ 10 ใบ
+   ในภาพ: เลข 8 ปุ่ม Program to Device · เลข 9 ตัวนับ ส่งไปแล้วกี่ใบ (ภาพจาก BENTO IDE และ BENTO Emulator)
 
-      <img src="../../slides/img/steps/s05/me-count-10.webp" alt="MQTT Explorer: เลข 10 แถว telemetry ในต้นไม้ · เลข 11 แถบ History ใต้ Value" width="760">
+10) MQTT Explorer: ต้นไม้ซ้าย คลิกแถว `telemetry`
+11) MQTT Explorer: ใต้ **Value** ดูแถบ **History** นับให้ครบ 10 ใบ
 
-      ในภาพ: เลข 10 แถว telemetry ในต้นไม้ · เลข 11 แถบ History ใต้ Value (ภาพจาก MQTT Explorer ของอีกการทดลอง: ต้นไม้ของคุณคือ bento › ชื่อผู้ใช้ › telemetry และแถวที่เลือกคือแถวของคุณ)
+    <img src="../../slides/img/steps/s05/me-count-10.webp" alt="MQTT Explorer: เลข 10 แถว telemetry ในต้นไม้ · เลข 11 แถบ History ใต้ Value" width="760">
 
-  12) IDE: บรรทัด 26 แก้เป็น `TOPIC = "class/<รหัสรุ่น>/" + USERNAME + "/telemetry"` เพื่อส่งสำเนาให้โค้ช (`<รหัสรุ่น>` ดูที่ /me)
-  13) IDE: กด **Program to Device** อีกรอบเมื่อโค้ชบอก
-  14) IDE: บรรทัด 19 แก้รหัสผ่านกลับเป็นตัวยึดเดิมของไฟล์ทันที
-  15) IDE: บรรทัด 23 แก้รหัส Wi-Fi กลับเป็นตัวยึดเดิมของไฟล์
+    ในภาพ: เลข 10 แถว telemetry ในต้นไม้ · เลข 11 แถบ History ใต้ Value (ภาพจาก MQTT Explorer ของอีกการทดลอง: ต้นไม้ของคุณคือ bento › ชื่อผู้ใช้ › telemetry และแถวที่เลือกคือแถวของคุณ)
 
-      <img src="../../slides/img/steps/s05/pub-copy.webp" alt="BENTO IDE: เลข 12 บรรทัด 26 TOPIC · เลข 13 ปุ่ม Program to Device · เลข 14 บรรทัด 19 PASSWORD · เลข 15 บรรทัด 23 WIFI_PASS" width="760">
+12) IDE: บรรทัด 26 แก้เป็น `TOPIC = "class/<รหัสรุ่น>/" + USERNAME + "/telemetry"` เพื่อส่งสำเนาให้โค้ช (`<รหัสรุ่น>` ดูที่ /me)
+13) IDE: กด **Program to Device** อีกรอบเมื่อโค้ชบอก
+14) IDE: บรรทัด 19 แก้รหัสผ่านกลับเป็นตัวยึดเดิมของไฟล์ทันที
+15) IDE: บรรทัด 23 แก้รหัส Wi-Fi กลับเป็นตัวยึดเดิมของไฟล์
 
-      ในภาพ: เลข 12 บรรทัด 26 TOPIC · เลข 13 ปุ่ม Program to Device · เลข 14 บรรทัด 19 PASSWORD · เลข 15 บรรทัด 23 WIFI_PASS (ภาพจาก BENTO IDE · กรอบส้มคือค่าที่ต้องแก้)
+    <img src="../../slides/img/steps/s05/pub-copy.webp" alt="BENTO IDE: เลข 12 บรรทัด 26 TOPIC · เลข 13 ปุ่ม Program to Device · เลข 14 บรรทัด 19 PASSWORD · เลข 15 บรรทัด 23 WIFI_PASS" width="760">
 
-  ลืมรหัสผ่าน: กด **ขอรหัสผ่าน MQTT ใหม่** ที่หน้า `/me` รหัสเดิมใช้ไม่ได้ทันที ส่วน broker บรรทัด 24 พอร์ต 8886 บรรทัด 25 และ client id ตั้งให้แล้ว `<รหัสรุ่น>` ผิดหรือไม่ใส่ ข้อความจะถูกทิ้งเงียบ ๆ ไม่มีข้อความผิดพลาด
+    ในภาพ: เลข 12 บรรทัด 26 TOPIC · เลข 13 ปุ่ม Program to Device · เลข 14 บรรทัด 19 PASSWORD · เลข 15 บรรทัด 23 WIFI_PASS (ภาพจาก BENTO IDE · กรอบส้มคือค่าที่ต้องแก้)
 
-  ไฟล์ต่อด้วยพอร์ต `8886` และ `tls=True` (บรรทัด 96) อยู่แล้ว **TLS** คือการใส่กุญแจให้ข้อมูลระหว่างบอร์ดกับ broker ใครดักสายก็อ่านไม่ออก ไม่ต้องแก้อะไรเพิ่ม
+ลืมรหัสผ่าน: กด **ขอรหัสผ่าน MQTT ใหม่** ที่หน้า `/me` รหัสเดิมใช้ไม่ได้ทันที ส่วน broker บรรทัด 24 พอร์ต 8886 บรรทัด 25 และ client id ตั้งให้แล้ว `<รหัสรุ่น>` ผิดหรือไม่ใส่ ข้อความจะถูกทิ้งเงียบ ๆ ไม่มีข้อความผิดพลาด
 
-  <img src="../../slides/img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอ connect and publish" width="640">
+ไฟล์ต่อด้วยพอร์ต `8886` และ `tls=True` (บรรทัด 96) อยู่แล้ว **TLS** คือการใส่กุญแจให้ข้อมูลระหว่างบอร์ดกับ broker ใครดักสายก็อ่านไม่ออก ไม่ต้องแก้อะไรเพิ่ม
 
-  <img src="../../slides/img/steps/s05/code-ladder.webp" alt="จอบันไดสามขั้น มีตัวอักษร A B C" width="640">
+<img src="../../slides/img/ex/aiot-s10-03-connect-and-publish.webp" alt="จอ connect and publish" width="640">
 
-  ตัวอักษรในภาพนี้อธิบายโค้ด: A `st_wifi.text(...)` แถว WiFi ขึ้นเมื่อต่อ Wi-Fi จบ B `st_broker.text(...)` ขึ้นหลัง connect สำเร็จ C `seg.text(str(done))` เลขส่งไปแล้ว นับ True ของ publish ยังไม่ใช่ใบที่ถึง
+<img src="../../slides/img/steps/s05/code-ladder.webp" alt="จอบันไดสามขั้น มีตัวอักษร A B C" width="640">
 
-  <img src="../../slides/img/dots/s05/sent-counter.webp" alt="ตัวนับส่งไปแล้วกี่ใบ" width="460">
+ตัวอักษรในภาพนี้อธิบายโค้ด: A `st_wifi.text(...)` แถว WiFi ขึ้นเมื่อต่อ Wi-Fi จบ B `st_broker.text(...)` ขึ้นหลัง connect สำเร็จ C `seg.text(str(done))` เลขส่งไปแล้ว นับ True ของ publish ยังไม่ใช่ใบที่ถึง
 
-  เลขนี้นับฝั่งบอร์ด ถ้าเลขเดินแต่ตัวรับเงียบ ให้ดู topic
+<img src="../../slides/img/dots/s05/sent-counter.webp" alt="ตัวนับส่งไปแล้วกี่ใบ" width="460">
+
+เลขนี้นับฝั่งบอร์ด ถ้าเลขเดินแต่ตัวรับเงียบ ให้ดู topic
 
 - **ควรเห็น:** ป้าย `1) WiFi` `2) broker` `3) publish` เขียวตามลำดับ และตัวรับขึ้น JSON ที่มี `id` `count` `uptime_s` ใบละ 2 วินาที (ตามโค้ดบรรทัด 123–152)
 - **ผ่านเมื่อ:** ตัวรับของเราเห็นครบ 10 ข้อความใน topic ของตัวเอง ค่า `count` เรียง 1 ถึง 10 ไม่ข้าม และ `id` ตรงกับชื่อผู้ใช้ของเรา จากนั้นโค้ชเห็นข้อความของเราบนจอรวมใต้ `class/<รหัสรุ่น>/<ชื่อผู้ใช้>/`
@@ -427,230 +432,233 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 ### ลองเล่น LVGL ขั้น 4: จอไม่ค้างระหว่างส่งเน็ต
 - **เป้า:** เห็นกับตาว่าลูปที่หลับยาวทำให้บอร์ดไม่รู้ว่ามีคนกดปุ่มหรือมีข้อความเข้า และรู้ว่าใครเป็นคนวาดจอ
 - **ทายก่อนรัน:** ถ้าโปรแกรมหลับรอ 5 วินาทีระหว่างส่งแต่ละใบ กดปุ่มระหว่างนั้น บอร์ดจะรู้ไหม
-- **ทำ:**
 
-  1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
-  2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s10-05-send-every-5s-still-listen`](https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen)
-  3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
+**ทำ:**
 
-     <img src="../../slides/img/steps/s05/open-listen.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
+1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
+2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s10-05-send-every-5s-still-listen`](https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen)
+3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
 
-     ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
+   <img src="../../slides/img/steps/s05/open-listen.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
 
-  4) IDE: กด **Program to Device** (ไม่ต่อเน็ต) · บอร์ดมีปัญหา: **▶ Run on Emulator**
-  5) จอ Eva Kit (ภาพ: Emulator): ดูเลข **รอบลูป** วิ่งทุก 100 ms
-  6) จอ Eva Kit (ภาพ: Emulator): ดูเลข **ส่งแล้ว** ขยับทุก 5 วินาที
+   ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
 
-     <img src="../../slides/img/steps/s05/l-run.webp" alt="BENTO IDE และจอจำลอง: เลข 4 ปุ่ม Program to Device · เลข 5 เลขรอบลูป · เลข 6 เลขส่งแล้ว" width="760">
+4) IDE: กด **Program to Device** (ไม่ต่อเน็ต) · บอร์ดมีปัญหา: **▶ Run on Emulator**
+5) จอ Eva Kit (ภาพ: Emulator): ดูเลข **รอบลูป** วิ่งทุก 100 ms
+6) จอ Eva Kit (ภาพ: Emulator): ดูเลข **ส่งแล้ว** ขยับทุก 5 วินาที
 
-     ในภาพ: เลข 4 ปุ่ม Program to Device · เลข 5 เลขรอบลูป · เลข 6 เลขส่งแล้ว (ภาพจาก BENTO IDE และ BENTO Emulator)
+   <img src="../../slides/img/steps/s05/l-run.webp" alt="BENTO IDE และจอจำลอง: เลข 4 ปุ่ม Program to Device · เลข 5 เลขรอบลูป · เลข 6 เลขส่งแล้ว" width="760">
 
-  7) Emulator: กด **HW** แถบบน (ใช้บอร์ดจริงข้ามขั้นนี้)
-  8) บอร์ด: กดปุ่ม **SW2** ระหว่างแท่งยังไม่เต็ม (Emulator: **USER BTN 1**)
-  9) จอ Eva Kit (ภาพ: Emulator): ดูบรรทัด **รับได้** ขึ้นทันที
+   ในภาพ: เลข 4 ปุ่ม Program to Device · เลข 5 เลขรอบลูป · เลข 6 เลขส่งแล้ว (ภาพจาก BENTO IDE และ BENTO Emulator)
 
-     <img src="../../slides/img/steps/s05/l-hw.webp" alt="BENTO Emulator ที่เปิดแผง HW: เลข 7 ปุ่ม HW · เลข 8 ปุ่ม USER BTN 1 · เลข 9 บรรทัด รับได้" width="760">
+7) Emulator: กด **HW** แถบบน (ใช้บอร์ดจริงข้ามขั้นนี้)
+8) บอร์ด: กดปุ่ม **SW2** ระหว่างแท่งยังไม่เต็ม (Emulator: **USER BTN 1**)
+9) จอ Eva Kit (ภาพ: Emulator): ดูบรรทัด **รับได้** ขึ้นทันที
 
-     ในภาพ: เลข 7 ปุ่ม HW · เลข 8 ปุ่ม USER BTN 1 · เลข 9 บรรทัด รับได้ (ภาพจาก BENTO Emulator · บน Eva Kit จริง ปุ่มนี้พิมพ์ว่า SW2)
+   <img src="../../slides/img/steps/s05/l-hw.webp" alt="BENTO Emulator ที่เปิดแผง HW: เลข 7 ปุ่ม HW · เลข 8 ปุ่ม USER BTN 1 · เลข 9 บรรทัด รับได้" width="760">
 
-  10) IDE: บรรทัด 38 แก้ `LOOP_MS = 100` เป็น `2000`
-  11) IDE: กด **Program to Device** ใหม่
-  12) Eva Kit: กดปุ่ม **SW2** สั้น ๆ หลายครั้ง แล้วอ่านบรรทัด **รับได้**
+   ในภาพ: เลข 7 ปุ่ม HW · เลข 8 ปุ่ม USER BTN 1 · เลข 9 บรรทัด รับได้ (ภาพจาก BENTO Emulator · บน Eva Kit จริง ปุ่มนี้พิมพ์ว่า SW2)
 
-      <img src="../../slides/img/steps/s05/l-edit.webp" alt="BENTO IDE และจอจำลอง: เลข 10 บรรทัด 38 LOOP_MS · เลข 11 ปุ่ม Program to Device · เลข 12 บรรทัด รับได้" width="760">
+10) IDE: บรรทัด 38 แก้ `LOOP_MS = 100` เป็น `2000`
+11) IDE: กด **Program to Device** ใหม่
+12) Eva Kit: กดปุ่ม **SW2** สั้น ๆ หลายครั้ง แล้วอ่านบรรทัด **รับได้**
 
-      ในภาพ: เลข 10 บรรทัด 38 LOOP_MS · เลข 11 ปุ่ม Program to Device · เลข 12 บรรทัด รับได้ (ภาพจาก BENTO IDE และ BENTO Emulator · กรอบส้มคือเลขที่ต้องแก้)
+    <img src="../../slides/img/steps/s05/l-edit.webp" alt="BENTO IDE และจอจำลอง: เลข 10 บรรทัด 38 LOOP_MS · เลข 11 ปุ่ม Program to Device · เลข 12 บรรทัด รับได้" width="760">
 
-  <img src="../../slides/img/steps/s05/listen-now.webp" alt="แถบเวลาตั้งแต่ใบล่าสุด และบรรทัดกดปุ่มระหว่างรอ รับได้ 0 ครั้ง" width="640">
+    ในภาพ: เลข 10 บรรทัด 38 LOOP_MS · เลข 11 ปุ่ม Program to Device · เลข 12 บรรทัด รับได้ (ภาพจาก BENTO IDE และ BENTO Emulator · กรอบส้มคือเลขที่ต้องแก้)
 
-  ดูบรรทัด รับได้: _ ครั้ง
+<img src="../../slides/img/steps/s05/listen-now.webp" alt="แถบเวลาตั้งแต่ใบล่าสุด และบรรทัดกดปุ่มระหว่างรอ รับได้ 0 ครั้ง" width="640">
+
+ดูบรรทัด รับได้: _ ครั้ง
 
 - **ควรเห็น:** กด SW2 แล้วเลขรับได้ขึ้นทันที หลังแก้เป็น 2000 กดสั้น ๆ หลายครั้งไม่ติด เพราะลูปหลับอยู่
 - **ทำไม:** LVGL ไม่ปลอดภัยเมื่อหลายงานเรียกพร้อมกัน บอร์ดจึงให้ GFX task บน CM55 แตะ LVGL คนเดียว Python บน CM33 แค่ฝากคำสั่งวาดผ่านคิว (IPC) ทีม BENTO เคยเจอบอร์ดล้ม (HardFault) เพราะเรียกวาดจากนอก GFX task ลูปของเราจึงต้องสั้น เรียก `ui.poll()` ทุกรอบ และถามว่าถึงเวลาส่งหรือยังด้วย `ticks_diff` แทนการหลับยาว
-- **ลองบน Eva Kit (ทำเพิ่ม):** แผงบนจอคุยกับ broker บอร์ดมีปัญหา: **Run on Emulator**
 
-  1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
-  2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s04-17-panel-to-broker`](https://ide.bentoedge.com/?example=aiot-s04-17-panel-to-broker)
-  3) IDE: กด **Open in Python**
+**ลองบน Eva Kit (ทำเพิ่ม):** แผงบนจอคุยกับ broker บอร์ดมีปัญหา: **Run on Emulator**
 
-     <img src="../../slides/img/steps/s05/open-panel.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
+1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
+2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s04-17-panel-to-broker`](https://ide.bentoedge.com/?example=aiot-s04-17-panel-to-broker)
+3) IDE: กด **Open in Python**
 
-     ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
+   <img src="../../slides/img/steps/s05/open-panel.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
 
-  4) IDE: บรรทัด 22 ใส่ชื่อผู้ใช้ใน `USERNAME`
-  5) IDE: บรรทัด 23 ใส่รหัสผ่านใน `PASSWORD`
-  6) IDE: บรรทัด 26 ใส่ชื่อ Wi-Fi ใน `WIFI_SSID`
-  7) IDE: บรรทัด 27 ใส่รหัส Wi-Fi ใน `WIFI_PASS`
-  8) IDE: กด **Program to Device** · บอร์ดมีปัญหา: **Run on Emulator**
+   ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
 
-     <img src="../../slides/img/steps/s05/panel-lines.webp" alt="BENTO IDE: เลข 4 บรรทัด 22 USERNAME · เลข 5 บรรทัด 23 PASSWORD · เลข 6 บรรทัด 26 WIFI_SSID · เลข 7 บรรทัด 27 WIFI_PASS · เลข 8 ปุ่ม Program to Device" width="760">
+4) IDE: บรรทัด 22 ใส่ชื่อผู้ใช้ใน `USERNAME`
+5) IDE: บรรทัด 23 ใส่รหัสผ่านใน `PASSWORD`
+6) IDE: บรรทัด 26 ใส่ชื่อ Wi-Fi ใน `WIFI_SSID`
+7) IDE: บรรทัด 27 ใส่รหัส Wi-Fi ใน `WIFI_PASS`
+8) IDE: กด **Program to Device** · บอร์ดมีปัญหา: **Run on Emulator**
 
-     ในภาพ: เลข 4 บรรทัด 22 USERNAME · เลข 5 บรรทัด 23 PASSWORD · เลข 6 บรรทัด 26 WIFI_SSID · เลข 7 บรรทัด 27 WIFI_PASS · เลข 8 ปุ่ม Program to Device (ภาพจาก BENTO IDE · กรอบส้มคือค่าที่ต้องแก้)
+   <img src="../../slides/img/steps/s05/panel-lines.webp" alt="BENTO IDE: เลข 4 บรรทัด 22 USERNAME · เลข 5 บรรทัด 23 PASSWORD · เลข 6 บรรทัด 26 WIFI_SSID · เลข 7 บรรทัด 27 WIFI_PASS · เลข 8 ปุ่ม Program to Device" width="760">
 
-  9) บอร์ด: ลากแถบ **ค่าที่ตั้ง** บนจอ ระหว่างบอร์ดส่งขึ้น broker ทุก 2 วินาที
-  10) MQTT Explorer: ช่อง **Topic** พิมพ์ `bento/<ชื่อผู้ใช้>/cmd`
-  11) MQTT Explorer: กล่องข้อความพิมพ์ `{"cmd":"set","v":80}`
-  12) MQTT Explorer: กด **PUBLISH**
+   ในภาพ: เลข 4 บรรทัด 22 USERNAME · เลข 5 บรรทัด 23 PASSWORD · เลข 6 บรรทัด 26 WIFI_SSID · เลข 7 บรรทัด 27 WIFI_PASS · เลข 8 ปุ่ม Program to Device (ภาพจาก BENTO IDE · กรอบส้มคือค่าที่ต้องแก้)
 
-     <img src="../../slides/img/steps/s05/panel-cmd.webp" alt="จอจำลองและ MQTT Explorer: เลข 9 แถบค่าที่ตั้ง · เลข 10 ช่อง Topic · เลข 11 กล่องข้อความ · เลข 12 ปุ่ม PUBLISH" width="760">
+9) บอร์ด: ลากแถบ **ค่าที่ตั้ง** บนจอ ระหว่างบอร์ดส่งขึ้น broker ทุก 2 วินาที
+10) MQTT Explorer: ช่อง **Topic** พิมพ์ `bento/<ชื่อผู้ใช้>/cmd`
+11) MQTT Explorer: กล่องข้อความพิมพ์ `{"cmd":"set","v":80}`
+12) MQTT Explorer: กด **PUBLISH**
 
-     ในภาพ: เลข 9 แถบค่าที่ตั้ง · เลข 10 ช่อง Topic · เลข 11 กล่องข้อความ · เลข 12 ปุ่ม PUBLISH (ภาพจาก BENTO Emulator และ MQTT Explorer (ข้อความในช่องของภาพมาจากกิจกรรมอื่น พิมพ์ตามขั้น))
+   <img src="../../slides/img/steps/s05/panel-cmd.webp" alt="จอจำลองและ MQTT Explorer: เลข 9 แถบค่าที่ตั้ง · เลข 10 ช่อง Topic · เลข 11 กล่องข้อความ · เลข 12 ปุ่ม PUBLISH" width="760">
 
-  13) จอ Eva Kit (ภาพ: Emulator): ดูแถบขยับเองไปที่ **80**
-  14) IDE: บรรทัด 23 แก้รหัสผ่านกลับเป็นตัวยึดเดิมของไฟล์ทันที
-  15) IDE: บรรทัด 27 แก้รหัส Wi-Fi กลับเป็นตัวยึดเดิมของไฟล์
+   ในภาพ: เลข 9 แถบค่าที่ตั้ง · เลข 10 ช่อง Topic · เลข 11 กล่องข้อความ · เลข 12 ปุ่ม PUBLISH (ภาพจาก BENTO Emulator และ MQTT Explorer (ข้อความในช่องของภาพมาจากกิจกรรมอื่น พิมพ์ตามขั้น))
 
-     <img src="../../slides/img/steps/s05/panel-result.webp" alt="จอจำลองและ BENTO IDE: เลข 13 เลข 80 บนจอ · เลข 14 บรรทัด 23 PASSWORD · เลข 15 บรรทัด 27 WIFI_PASS" width="760">
+13) จอ Eva Kit (ภาพ: Emulator): ดูแถบขยับเองไปที่ **80**
+14) IDE: บรรทัด 23 แก้รหัสผ่านกลับเป็นตัวยึดเดิมของไฟล์ทันที
+15) IDE: บรรทัด 27 แก้รหัส Wi-Fi กลับเป็นตัวยึดเดิมของไฟล์
 
-     ในภาพ: เลข 13 เลข 80 บนจอ · เลข 14 บรรทัด 23 PASSWORD · เลข 15 บรรทัด 27 WIFI_PASS (ภาพจาก BENTO Emulator และ BENTO IDE)
+   <img src="../../slides/img/steps/s05/panel-result.webp" alt="จอจำลองและ BENTO IDE: เลข 13 เลข 80 บนจอ · เลข 14 บรรทัด 23 PASSWORD · เลข 15 บรรทัด 27 WIFI_PASS" width="760">
+
+   ในภาพ: เลข 13 เลข 80 บนจอ · เลข 14 บรรทัด 23 PASSWORD · เลข 15 บรรทัด 27 WIFI_PASS (ภาพจาก BENTO Emulator และ BENTO IDE)
 
 - **ติดขัด:** กด SW2 แล้วเลขไม่ขึ้น ตรวจว่าโปรแกรมยังรันอยู่ โปรแกรมจบเองเมื่อครบ 600 รอบ กด **Program to Device** ใหม่ บอร์ดมีปัญหา: **Run on Emulator**
 
 ### กิจกรรม 4 รับคำสั่งกลับ และนับว่าส่งแล้วถึงจริงกี่ใบ
 - **เป้า:** subscribe รับคำสั่งจากข้างนอกมาทำตาม และนับให้เห็นว่า `publish()` คืน True แต่ข้อความอาจไม่ถึง
-- **ทำ:**
 
-  **ขั้น 1: รับคำสั่งกลับจากโน้ตบุ๊ก**
+**ทำ:**
 
-  1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
-  2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s10-04-subscribe-command`](https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command)
-  3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
+**ขั้น 1: รับคำสั่งกลับจากโน้ตบุ๊ก**
 
-     <img src="../../slides/img/steps/s05/open-sub.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
+1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
+2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s10-04-subscribe-command`](https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command)
+3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
 
-     ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
+   <img src="../../slides/img/steps/s05/open-sub.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
 
-  4) IDE: บรรทัด 21 ใส่ชื่อผู้ใช้ใน `USERNAME`
-  5) IDE: บรรทัด 22 ใส่รหัสผ่านใน `PASSWORD`
-  6) IDE: บรรทัด 24 ใส่ชื่อ Wi-Fi ใน `WIFI_SSID`
-  7) IDE: บรรทัด 25 ใส่รหัส Wi-Fi ใน `WIFI_PASS`
+   ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
 
-     <img src="../../slides/img/steps/s05/sub-lines.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 4 บรรทัด 21 USERNAME · เลข 5 บรรทัด 22 PASSWORD · เลข 6 บรรทัด 24 WIFI_SSID · เลข 7 บรรทัด 25 WIFI_PASS" width="760">
+4) IDE: บรรทัด 21 ใส่ชื่อผู้ใช้ใน `USERNAME`
+5) IDE: บรรทัด 22 ใส่รหัสผ่านใน `PASSWORD`
+6) IDE: บรรทัด 24 ใส่ชื่อ Wi-Fi ใน `WIFI_SSID`
+7) IDE: บรรทัด 25 ใส่รหัส Wi-Fi ใน `WIFI_PASS`
 
-     ในภาพ: เลข 4 บรรทัด 21 USERNAME · เลข 5 บรรทัด 22 PASSWORD · เลข 6 บรรทัด 24 WIFI_SSID · เลข 7 บรรทัด 25 WIFI_PASS (ภาพจาก BENTO IDE)
+   <img src="../../slides/img/steps/s05/sub-lines.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 4 บรรทัด 21 USERNAME · เลข 5 บรรทัด 22 PASSWORD · เลข 6 บรรทัด 24 WIFI_SSID · เลข 7 บรรทัด 25 WIFI_PASS" width="760">
 
-  8) IDE: กด **Program to Device**
-  9) จอ Eva Kit (ภาพ: Emulator): รอไฟ MQTT มุมขวาบนเขียว และ "กำลังรอคำสั่ง" (ส่งก่อนนี้บอร์ดไม่ได้รับ)
-  10) จอ Eva Kit (ภาพ: Emulator): อ่าน topic บรรทัดเขียว `bento/<ชื่อผู้ใช้>/command`
+   ในภาพ: เลข 4 บรรทัด 21 USERNAME · เลข 5 บรรทัด 22 PASSWORD · เลข 6 บรรทัด 24 WIFI_SSID · เลข 7 บรรทัด 25 WIFI_PASS (ภาพจาก BENTO IDE)
 
-      <img src="../../slides/img/steps/s05/sub-run.webp" alt="BENTO IDE และจอรอคำสั่ง: เลข 8 ปุ่ม Program to Device · เลข 9 ไฟ MQTT · เลข 10 topic ที่เฝ้าอยู่" width="760">
+8) IDE: กด **Program to Device**
+9) จอ Eva Kit (ภาพ: Emulator): รอไฟ MQTT มุมขวาบนเขียว และ "กำลังรอคำสั่ง" (ส่งก่อนนี้บอร์ดไม่ได้รับ)
+10) จอ Eva Kit (ภาพ: Emulator): อ่าน topic บรรทัดเขียว `bento/<ชื่อผู้ใช้>/command`
 
-      ในภาพ: เลข 8 ปุ่ม Program to Device · เลข 9 ไฟ MQTT · เลข 10 topic ที่เฝ้าอยู่ (ภาพจาก BENTO IDE และ BENTO Emulator · แถบดำคือชื่อผู้ใช้)
+    <img src="../../slides/img/steps/s05/sub-run.webp" alt="BENTO IDE และจอรอคำสั่ง: เลข 8 ปุ่ม Program to Device · เลข 9 ไฟ MQTT · เลข 10 topic ที่เฝ้าอยู่" width="760">
 
-  11) MQTT Explorer: ส่วน **Publish** ช่อง **Topic** พิมพ์ topic จากขั้น 10
-  12) MQTT Explorer: เลือก **json**
-  13) MQTT Explorer: กล่องข้อความพิมพ์ `{"cmd":"count"}`
-  14) MQTT Explorer: กด **PUBLISH** ทีละครั้งรวม 3 ครั้ง ทุกครั้งเลขใหญ่บนจอบอร์ด +1
-  15) MQTT Explorer: กล่องข้อความแก้เป็น `{"cmd":"beep"}`
-  16) MQTT Explorer: กด **PUBLISH** 1 ครั้ง
+    ในภาพ: เลข 8 ปุ่ม Program to Device · เลข 9 ไฟ MQTT · เลข 10 topic ที่เฝ้าอยู่ (ภาพจาก BENTO IDE และ BENTO Emulator · แถบดำคือชื่อผู้ใช้)
 
-      <img src="../../slides/img/steps/s05/me-cmd.webp" alt="MQTT Explorer ส่วน Publish: เลข 11 ช่อง Topic · เลข 12 ตัวเลือก json · เลข 13 กล่องข้อความ · เลข 14 ปุ่ม PUBLISH · เลข 15 กล่องข้อความ · เลข 16 ปุ่ม PUBLISH · เลข 18 กล่องข้อความ · เลข 19 ปุ่ม PUBLISH" width="760">
+11) MQTT Explorer: ส่วน **Publish** ช่อง **Topic** พิมพ์ topic จากขั้น 10
+12) MQTT Explorer: เลือก **json**
+13) MQTT Explorer: กล่องข้อความพิมพ์ `{"cmd":"count"}`
+14) MQTT Explorer: กด **PUBLISH** ทีละครั้งรวม 3 ครั้ง ทุกครั้งเลขใหญ่บนจอบอร์ด +1
+15) MQTT Explorer: กล่องข้อความแก้เป็น `{"cmd":"beep"}`
+16) MQTT Explorer: กด **PUBLISH** 1 ครั้ง
 
-      ในภาพ: เลข 11 ช่อง Topic · เลข 12 ตัวเลือก json · เลข 13 กล่องข้อความ · เลข 14 ปุ่ม PUBLISH · เลข 15 กล่องข้อความ · เลข 16 ปุ่ม PUBLISH · เลข 18 กล่องข้อความ · เลข 19 ปุ่ม PUBLISH (ภาพจาก MQTT Explorer บน Linux · ชื่อผู้ใช้ถูกปิดไว้)
+    <img src="../../slides/img/steps/s05/me-cmd.webp" alt="MQTT Explorer ส่วน Publish: เลข 11 ช่อง Topic · เลข 12 ตัวเลือก json · เลข 13 กล่องข้อความ · เลข 14 ปุ่ม PUBLISH · เลข 15 กล่องข้อความ · เลข 16 ปุ่ม PUBLISH · เลข 18 กล่องข้อความ · เลข 19 ปุ่ม PUBLISH" width="760">
 
-  17) จอ Eva Kit (ภาพ: Emulator): ดูเลขใหญ่เป็น 4 และป้ายเป็น beep
-  18) MQTT Explorer: กล่องข้อความแก้เป็น `hello`
-  19) MQTT Explorer: กด **PUBLISH** 1 ครั้ง
+    ในภาพ: เลข 11 ช่อง Topic · เลข 12 ตัวเลือก json · เลข 13 กล่องข้อความ · เลข 14 ปุ่ม PUBLISH · เลข 15 กล่องข้อความ · เลข 16 ปุ่ม PUBLISH · เลข 18 กล่องข้อความ · เลข 19 ปุ่ม PUBLISH (ภาพจาก MQTT Explorer บน Linux · ชื่อผู้ใช้ถูกปิดไว้)
 
-      <img src="../../slides/img/steps/s05/sub-result.webp" alt="จอรอคำสั่ง: เลข 17 เลขใหญ่ 4 และป้าย beep" width="760">
+17) จอ Eva Kit (ภาพ: Emulator): ดูเลขใหญ่เป็น 4 และป้ายเป็น beep
+18) MQTT Explorer: กล่องข้อความแก้เป็น `hello`
+19) MQTT Explorer: กด **PUBLISH** 1 ครั้ง
 
-      ในภาพ: เลข 17 เลขใหญ่ 4 และป้าย beep (ภาพจาก BENTO Emulator (โบรกเกอร์จำลองในเครื่องทดสอบ))
+    <img src="../../slides/img/steps/s05/sub-result.webp" alt="จอรอคำสั่ง: เลข 17 เลขใหญ่ 4 และป้าย beep" width="760">
 
-  20) IDE: บรรทัด 22 แก้รหัสผ่านกลับเป็นตัวยึดเดิมของไฟล์ทันที
-  21) IDE: บรรทัด 25 แก้รหัส Wi-Fi กลับเป็นตัวยึดเดิมของไฟล์
+    ในภาพ: เลข 17 เลขใหญ่ 4 และป้าย beep (ภาพจาก BENTO Emulator (โบรกเกอร์จำลองในเครื่องทดสอบ))
 
-      <img src="../../slides/img/steps/s05/sub-revert.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 20 บรรทัด 22 PASSWORD · เลข 21 บรรทัด 25 WIFI_PASS" width="760">
+20) IDE: บรรทัด 22 แก้รหัสผ่านกลับเป็นตัวยึดเดิมของไฟล์ทันที
+21) IDE: บรรทัด 25 แก้รหัส Wi-Fi กลับเป็นตัวยึดเดิมของไฟล์
 
-      ในภาพ: เลข 20 บรรทัด 22 PASSWORD · เลข 21 บรรทัด 25 WIFI_PASS (ภาพจาก BENTO IDE)
+    <img src="../../slides/img/steps/s05/sub-revert.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 20 บรรทัด 22 PASSWORD · เลข 21 บรรทัด 25 WIFI_PASS" width="760">
 
-  broker พอร์ต 8886 (TLS) และ client id ตั้งให้แล้ว (client id มีตัวท้ายสุ่มทุกรอบที่รัน ที่ `SESSION_ID` บรรทัด 30) topic รับคำสั่งคือ `TOPIC_CMD` บรรทัด 31 ส่งจาก Terminal ของ Mac หรือ Linux แทน MQTT Explorer ได้:
+    ในภาพ: เลข 20 บรรทัด 22 PASSWORD · เลข 21 บรรทัด 25 WIFI_PASS (ภาพจาก BENTO IDE)
 
-  ```
-  XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub \
-    -t "bento/<ชื่อผู้ใช้>/command" -m '{"cmd":"count"}'
-  XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub \
-    -t "bento/<ชื่อผู้ใช้>/command" -m '{"cmd":"beep"}'
-  XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub \
-    -t "bento/<ชื่อผู้ใช้>/command" -m 'hello'
-  ```
+broker พอร์ต 8886 (TLS) และ client id ตั้งให้แล้ว (client id มีตัวท้ายสุ่มทุกรอบที่รัน ที่ `SESSION_ID` บรรทัด 30) topic รับคำสั่งคือ `TOPIC_CMD` บรรทัด 31 ส่งจาก Terminal ของ Mac หรือ Linux แทน MQTT Explorer ได้:
 
-  <img src="../../slides/img/dots/s05/cmd-topic.webp" alt="topic ที่เฝ้าอยู่" width="464">
+```
+XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub \
+  -t "bento/<ชื่อผู้ใช้>/command" -m '{"cmd":"count"}'
+XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub \
+  -t "bento/<ชื่อผู้ใช้>/command" -m '{"cmd":"beep"}'
+XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub \
+  -t "bento/<ชื่อผู้ใช้>/command" -m 'hello'
+```
 
-  <img src="../../slides/img/steps/s05/code-cmd.webp" alt="ช่องคำสั่งล่าสุดขึ้น count" width="480">
+<img src="../../slides/img/dots/s05/cmd-topic.webp" alt="topic ที่เฝ้าอยู่" width="464">
 
-  topic ที่ส่งต้องตรงบรรทัดเขียวทุกชั้น A `l_last.text("count")` ช่องคำสั่งล่าสุดขึ้นเมื่อ `get_message` ได้ข้อความ ถามไม่ทัน ใบใหม่ทับใบเก่า (ตัวอักษร A ในภาพอธิบายโค้ด)
+<img src="../../slides/img/steps/s05/code-cmd.webp" alt="ช่องคำสั่งล่าสุดขึ้น count" width="480">
 
-  **ขั้น 2: นับว่าถึงจริงกี่ใบ รอบปกติ** (เลขขั้นเริ่ม 1 ใหม่)
+topic ที่ส่งต้องตรงบรรทัดเขียวทุกชั้น A `l_last.text("count")` ช่องคำสั่งล่าสุดขึ้นเมื่อ `get_message` ได้ข้อความ ถามไม่ทัน ใบใหม่ทับใบเก่า (ตัวอักษร A ในภาพอธิบายโค้ด)
 
-  1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
-  2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s10-06-sent-is-not-delivered`](https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered)
-  3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
+**ขั้น 2: นับว่าถึงจริงกี่ใบ รอบปกติ** (เลขขั้นเริ่ม 1 ใหม่)
 
-     <img src="../../slides/img/steps/s05/open-sent.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
+1) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
+2) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`aiot-s10-06-sent-is-not-delivered`](https://ide.bentoedge.com/?example=aiot-s10-06-sent-is-not-delivered)
+3) IDE: กด **Open in Python** มุมขวาล่างของหน้าต่างตัวอย่าง
 
-     ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
+   <img src="../../slides/img/steps/s05/open-sent.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" width="760">
 
-  4) IDE: บรรทัด 21 ใส่ชื่อ Wi-Fi ใน `WIFI_SSID`
-  5) IDE: บรรทัด 22 ใส่รหัส Wi-Fi ใน `WIFI_PASS`
-  6) IDE: บรรทัด 25 ใส่ชื่อผู้ใช้ใน `USERNAME`
-  7) IDE: บรรทัด 26 ใส่รหัสผ่านใน `PASSWORD`
+   ในภาพ: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python (ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น)
 
-     <img src="../../slides/img/steps/s05/s-lines.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 4 บรรทัด 21 WIFI_SSID · เลข 5 บรรทัด 22 WIFI_PASS · เลข 6 บรรทัด 25 USERNAME · เลข 7 บรรทัด 26 PASSWORD" width="760">
+4) IDE: บรรทัด 21 ใส่ชื่อ Wi-Fi ใน `WIFI_SSID`
+5) IDE: บรรทัด 22 ใส่รหัส Wi-Fi ใน `WIFI_PASS`
+6) IDE: บรรทัด 25 ใส่ชื่อผู้ใช้ใน `USERNAME`
+7) IDE: บรรทัด 26 ใส่รหัสผ่านใน `PASSWORD`
 
-     ในภาพ: เลข 4 บรรทัด 21 WIFI_SSID · เลข 5 บรรทัด 22 WIFI_PASS · เลข 6 บรรทัด 25 USERNAME · เลข 7 บรรทัด 26 PASSWORD (ภาพจาก BENTO IDE)
+   <img src="../../slides/img/steps/s05/s-lines.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 4 บรรทัด 21 WIFI_SSID · เลข 5 บรรทัด 22 WIFI_PASS · เลข 6 บรรทัด 25 USERNAME · เลข 7 บรรทัด 26 PASSWORD" width="760">
 
-  8) IDE: กด **Program to Device**
-  9) จอ Eva Kit (ภาพ: Emulator): รอจนขึ้น "ต่างกัน … ใบ"
-  10) จอ Eva Kit (ภาพ: Emulator): จดเลขซ้าย (บอกว่าส่งแล้ว) ลงตาราง
-  11) จอ Eva Kit (ภาพ: Emulator): จดเลขขวา (กลับมาจริง) ลงตาราง
+   ในภาพ: เลข 4 บรรทัด 21 WIFI_SSID · เลข 5 บรรทัด 22 WIFI_PASS · เลข 6 บรรทัด 25 USERNAME · เลข 7 บรรทัด 26 PASSWORD (ภาพจาก BENTO IDE)
 
-      <img src="../../slides/img/steps/s05/s-run.webp" alt="BENTO IDE และจอเทียบสองเลข: เลข 8 ปุ่ม Program to Device · เลข 9 บรรทัด ต่างกัน · เลข 10 เลขซ้าย · เลข 11 เลขขวา" width="760">
+8) IDE: กด **Program to Device**
+9) จอ Eva Kit (ภาพ: Emulator): รอจนขึ้น "ต่างกัน … ใบ"
+10) จอ Eva Kit (ภาพ: Emulator): จดเลขซ้าย (บอกว่าส่งแล้ว) ลงตาราง
+11) จอ Eva Kit (ภาพ: Emulator): จดเลขขวา (กลับมาจริง) ลงตาราง
 
-      ในภาพ: เลข 8 ปุ่ม Program to Device · เลข 9 บรรทัด ต่างกัน · เลข 10 เลขซ้าย · เลข 11 เลขขวา (ภาพจาก BENTO IDE และ BENTO Emulator)
+    <img src="../../slides/img/steps/s05/s-run.webp" alt="BENTO IDE และจอเทียบสองเลข: เลข 8 ปุ่ม Program to Device · เลข 9 บรรทัด ต่างกัน · เลข 10 เลขซ้าย · เลข 11 เลขขวา" width="760">
 
-  topic คือ `TOPIC_ECHO` บรรทัด 33 เป็น `bento/<ชื่อผู้ใช้>/echo` ตั้งให้แล้ว ไฟล์รอ 1 วินาทีหลัง subscribe ก่อนส่งใบแรก
+    ในภาพ: เลข 8 ปุ่ม Program to Device · เลข 9 บรรทัด ต่างกัน · เลข 10 เลขซ้าย · เลข 11 เลขขวา (ภาพจาก BENTO IDE และ BENTO Emulator)
 
-  <img src="../../slides/img/steps/s05/code-claimed.webp" alt="เลขส่งสำเร็จเทียบเลขที่กลับมา" width="480">
+topic คือ `TOPIC_ECHO` บรรทัด 33 เป็น `bento/<ชื่อผู้ใช้>/echo` ตั้งให้แล้ว ไฟล์รอ 1 วินาทีหลัง subscribe ก่อนส่งใบแรก
 
-  ตัวอักษรในภาพอธิบายโค้ด: B `seg_claim.text(str(claimed))` เลขซ้าย `publish()` บอกว่าสำเร็จ C `seg_seen.text(str(seen))` เลขขวา กลับมาถึงจริง ไม่เท่ากันเมื่อไร ผลต่างเป็นสีแดง
+<img src="../../slides/img/steps/s05/code-claimed.webp" alt="เลขส่งสำเร็จเทียบเลขที่กลับมา" width="480">
 
-  **ขั้น 3: รอบถูกรบกวน** (เลขขั้นเริ่ม 1 ใหม่)
+ตัวอักษรในภาพอธิบายโค้ด: B `seg_claim.text(str(claimed))` เลขซ้าย `publish()` บอกว่าสำเร็จ C `seg_seen.text(str(seen))` เลขขวา กลับมาถึงจริง ไม่เท่ากันเมื่อไร ผลต่างเป็นสีแดง
 
-  1) IDE: บรรทัด 34 แก้เป็น `N = 60`
-  2) IDE: บรรทัด 21 ใส่ชื่อ Hotspot มือถือตัวเอง
-  3) IDE: บรรทัด 22 ใส่รหัส Hotspot
-  4) IDE: กด **Program to Device**
+**ขั้น 3: รอบถูกรบกวน** (เลขขั้นเริ่ม 1 ใหม่)
 
-     <img src="../../slides/img/steps/s05/s3-edit.webp" alt="BENTO IDE: เลข 1 บรรทัด 34 N · เลข 2 บรรทัด 21 WIFI_SSID · เลข 3 บรรทัด 22 WIFI_PASS · เลข 4 ปุ่ม Program to Device" width="760">
+1) IDE: บรรทัด 34 แก้เป็น `N = 60`
+2) IDE: บรรทัด 21 ใส่ชื่อ Hotspot มือถือตัวเอง
+3) IDE: บรรทัด 22 ใส่รหัส Hotspot
+4) IDE: กด **Program to Device**
 
-     ในภาพ: เลข 1 บรรทัด 34 N · เลข 2 บรรทัด 21 WIFI_SSID · เลข 3 บรรทัด 22 WIFI_PASS · เลข 4 ปุ่ม Program to Device (ภาพจาก BENTO IDE)
+   <img src="../../slides/img/steps/s05/s3-edit.webp" alt="BENTO IDE: เลข 1 บรรทัด 34 N · เลข 2 บรรทัด 21 WIFI_SSID · เลข 3 บรรทัด 22 WIFI_PASS · เลข 4 ปุ่ม Program to Device" width="760">
 
-  5) มือถือ: พอเลขซ้ายบนจอบอร์ดถึงราว 10 ให้ปิด Hotspot
-  6) จอ Eva Kit (ภาพ: Emulator): รอบรรทัดสรุป "ต่างกัน … ใบ" แล้วจดลงตาราง
+   ในภาพ: เลข 1 บรรทัด 34 N · เลข 2 บรรทัด 21 WIFI_SSID · เลข 3 บรรทัด 22 WIFI_PASS · เลข 4 ปุ่ม Program to Device (ภาพจาก BENTO IDE)
 
-     <img src="../../slides/img/steps/s05/s3-run.webp" alt="จอเทียบสองเลข: เลข 5 เลขซ้ายที่ใช้เป็นจังหวะปิด Hotspot · เลข 6 บรรทัดสรุป ต่างกัน" width="760">
+5) มือถือ: พอเลขซ้ายบนจอบอร์ดถึงราว 10 ให้ปิด Hotspot
+6) จอ Eva Kit (ภาพ: Emulator): รอบรรทัดสรุป "ต่างกัน … ใบ" แล้วจดลงตาราง
 
-     ในภาพ: เลข 5 เลขซ้ายที่ใช้เป็นจังหวะปิด Hotspot · เลข 6 บรรทัดสรุป ต่างกัน (ภาพจาก BENTO Emulator กับโบรกเกอร์จำลองที่หยุดตอบกลางรอบ (N = 30) เลขของคุณจะต่างออกไป)
+   <img src="../../slides/img/steps/s05/s3-run.webp" alt="จอเทียบสองเลข: เลข 5 เลขซ้ายที่ใช้เป็นจังหวะปิด Hotspot · เลข 6 บรรทัดสรุป ต่างกัน" width="760">
 
-  7) IDE: บรรทัด 21 และ 22 ใส่ Wi-Fi เดิมกลับ
-  8) IDE: กด **Program to Device**
-  9) IDE: บรรทัด 22 แก้รหัส Wi-Fi กลับเป็นตัวยึดเดิมทันที
-  10) IDE: บรรทัด 26 แก้รหัสผ่านกลับเป็นตัวยึดเดิม
+   ในภาพ: เลข 5 เลขซ้ายที่ใช้เป็นจังหวะปิด Hotspot · เลข 6 บรรทัดสรุป ต่างกัน (ภาพจาก BENTO Emulator กับโบรกเกอร์จำลองที่หยุดตอบกลางรอบ (N = 30) เลขของคุณจะต่างออกไป)
 
-      <img src="../../slides/img/steps/s05/s3-clean.webp" alt="BENTO IDE: เลข 7 บรรทัด 21 WIFI_SSID · เลข 8 ปุ่ม Program to Device · เลข 9 บรรทัด 22 WIFI_PASS · เลข 10 บรรทัด 26 PASSWORD" width="760">
+7) IDE: บรรทัด 21 และ 22 ใส่ Wi-Fi เดิมกลับ
+8) IDE: กด **Program to Device**
+9) IDE: บรรทัด 22 แก้รหัส Wi-Fi กลับเป็นตัวยึดเดิมทันที
+10) IDE: บรรทัด 26 แก้รหัสผ่านกลับเป็นตัวยึดเดิม
 
-      ในภาพ: เลข 7 บรรทัด 21 WIFI_SSID · เลข 8 ปุ่ม Program to Device · เลข 9 บรรทัด 22 WIFI_PASS · เลข 10 บรรทัด 26 PASSWORD (ภาพจาก BENTO IDE)
+    <img src="../../slides/img/steps/s05/s3-clean.webp" alt="BENTO IDE: เลข 7 บรรทัด 21 WIFI_SSID · เลข 8 ปุ่ม Program to Device · เลข 9 บรรทัด 22 WIFI_PASS · เลข 10 บรรทัด 26 PASSWORD" width="760">
 
-  ปุ่มเปิดปิด Hotspot ของมือถือแต่ละรุ่นอยู่ต่างกัน จึงไม่มีภาพ
+    ในภาพ: เลข 7 บรรทัด 21 WIFI_SSID · เลข 8 ปุ่ม Program to Device · เลข 9 บรรทัด 22 WIFI_PASS · เลข 10 บรรทัด 26 PASSWORD (ภาพจาก BENTO IDE)
 
-  <img src="../../slides/img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอรอบถูกรบกวน" width="640">
+ปุ่มเปิดปิด Hotspot ของมือถือแต่ละรุ่นอยู่ต่างกัน จึงไม่มีภาพ
 
-  จบขั้น 3 แล้ว ตรวจว่าไฟล์ `aiot-s10-04` ไม่มีรหัสจริงค้าง (ขั้น 20 และ 21 ของขั้น 1)
+<img src="../../slides/img/ex/aiot-s10-06-sent-is-not-delivered.webp" alt="จอรอบถูกรบกวน" width="640">
 
-  | รอบ | บอกว่าส่งแล้ว | กลับมาจริง | ผลต่าง |
-  |---|---|---|---|
-  | ปกติ | | | |
-  | ถูกรบกวน | | | |
+จบขั้น 3 แล้ว ตรวจว่าไฟล์ `aiot-s10-04` ไม่มีรหัสจริงค้าง (ขั้น 20 และ 21 ของขั้น 1)
+
+| รอบ | บอกว่าส่งแล้ว | กลับมาจริง | ผลต่าง |
+|---|---|---|---|
+| ปกติ | | | |
+| ถูกรบกวน | | | |
 
 - **ควรเห็น:** `{"cmd":"count"}` ป้ายเป็น count เลขใหญ่ +1 ทุกครั้ง, `{"cmd":"beep"}` ป้ายเป็น beep, `hello` ป้ายแดง "ไม่รู้จัก:" และ Console ขึ้น "ได้ข้อความที่ไม่ใช่ JSON" โปรแกรมไม่ตาย ส่วน `aiot-s10-06` ขึ้นเลขซ้าย (บอกว่าส่งแล้ว) เลขขวา (กลับมาจริง) และ "ต่างกัน … ใบ" (เขียวถ้าครบ แดงถ้าไม่ครบ)
 - **ผ่านเมื่อ:** โค้ชเห็นบอร์ดเปลี่ยน "คำสั่งล่าสุด" ตามข้อความที่ส่งจากโน้ตบุ๊ก ข้อความที่ไม่ใช่ JSON ไม่ทำให้โปรแกรมตาย และตารางมีเลขจริงสองรอบ (ถ้ารอบถูกรบกวนได้ผลต่าง 0 ปิด Hotspot ช้าไป ทำรอบนั้นใหม่)
@@ -671,67 +679,68 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 
 ### ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม: ทำแทนบน Emulator กับ Scene ถังน้ำเล็ก
 - **เป้า:** เห็น topic, publish, subscribe และคู่คำสั่งกับคำตอบของจริง โดยไม่ใช้ Wi-Fi ห้องและบัญชี broker (ใช้แทนกิจกรรม 3–4 และงานรวมเมื่อบอร์ดไม่พร้อม)
-- **ทำ:** ตัวอย่าง [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank) กับ Scene บนเครื่องเดียวกัน (ขั้นละเอียดพร้อมภาพอยู่ใน[คาบ 1](../s01-foundation/README.md) กิจกรรม 1)
 
-  1) Scene: กด **เปลี่ยนระบบ** มุมบน
-  2) Scene: เลือก **ถังน้ำเล็ก**
-  3) Scene: กด **×10**
-  4) Scene: เปิดสวิตช์ **แผงช่าง**
+**ทำ:** ตัวอย่าง [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank) กับ Scene บนเครื่องเดียวกัน (ขั้นละเอียดพร้อมภาพอยู่ใน[คาบ 1](../s01-foundation/README.md) กิจกรรม 1)
 
-     <img src="../../slides/img/steps/s05/sc-fb-1-4.webp" alt="BENTO Scene: เลข 1 ปุ่มเปลี่ยนระบบ · เลข 2 ถังน้ำเล็ก · เลข 3 ความเร็ว x10 · เลข 4 สวิตช์แผงช่าง" width="760">
+1) Scene: กด **เปลี่ยนระบบ** มุมบน
+2) Scene: เลือก **ถังน้ำเล็ก**
+3) Scene: กด **×10**
+4) Scene: เปิดสวิตช์ **แผงช่าง**
 
-     ในภาพ: เลข 1 ปุ่มเปลี่ยนระบบ · เลข 2 ถังน้ำเล็ก · เลข 3 ความเร็ว x10 · เลข 4 สวิตช์แผงช่าง (ภาพจาก BENTO Scene 0.7.4)
+   <img src="../../slides/img/steps/s05/sc-fb-1-4.webp" alt="BENTO Scene: เลข 1 ปุ่มเปลี่ยนระบบ · เลข 2 ถังน้ำเล็ก · เลข 3 ความเร็ว x10 · เลข 4 สวิตช์แผงช่าง" width="760">
 
-  5) Scene: ที่แผง **ต่อบอร์ด** กด **▸ วิธีต่อบอร์ดใหม่**
-  6) Scene: กดไอคอนคัดลอกของกล่อง 5 บรรทัด
+   ในภาพ: เลข 1 ปุ่มเปลี่ยนระบบ · เลข 2 ถังน้ำเล็ก · เลข 3 ความเร็ว x10 · เลข 4 สวิตช์แผงช่าง (ภาพจาก BENTO Scene 0.7.4)
 
-     <img src="../../slides/img/steps/s05/sc-fb-5-6.webp" alt="BENTO Scene แผงต่อบอร์ด: เลข 5 บรรทัด วิธีต่อบอร์ดใหม่ · เลข 6 ไอคอนคัดลอกของกล่อง 5 บรรทัด" width="760">
+5) Scene: ที่แผง **ต่อบอร์ด** กด **▸ วิธีต่อบอร์ดใหม่**
+6) Scene: กดไอคอนคัดลอกของกล่อง 5 บรรทัด
 
-     ในภาพ: เลข 5 บรรทัด วิธีต่อบอร์ดใหม่ · เลข 6 ไอคอนคัดลอกของกล่อง 5 บรรทัด (ภาพจาก BENTO Scene 0.7.4 · IP ถูกปิดไว้)
+   <img src="../../slides/img/steps/s05/sc-fb-5-6.webp" alt="BENTO Scene แผงต่อบอร์ด: เลข 5 บรรทัด วิธีต่อบอร์ดใหม่ · เลข 6 ไอคอนคัดลอกของกล่อง 5 บรรทัด" width="760">
 
-  7) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
-  8) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank)
-  9) IDE: กด **Open in Python**
+   ในภาพ: เลข 5 บรรทัด วิธีต่อบอร์ดใหม่ · เลข 6 ไอคอนคัดลอกของกล่อง 5 บรรทัด (ภาพจาก BENTO Scene 0.7.4 · IP ถูกปิดไว้)
 
-     <img src="../../slides/img/steps/s05/open-tiny.webp" alt="BENTO IDE: เลข 7 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 8 ลิงก์ tiny-tank บนหน้านี้ · เลข 9 ปุ่ม Open in Python" width="760">
+7) IDE: หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
+8) Chrome: คลิกลิงก์สีน้ำเงินนี้ [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank)
+9) IDE: กด **Open in Python**
 
-     ในภาพ: เลข 7 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 8 ลิงก์ tiny-tank บนหน้านี้ · เลข 9 ปุ่ม Open in Python (ภาพจาก BENTO IDE)
+   <img src="../../slides/img/steps/s05/open-tiny.webp" alt="BENTO IDE: เลข 7 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 8 ลิงก์ tiny-tank บนหน้านี้ · เลข 9 ปุ่ม Open in Python" width="760">
 
-  10) IDE: ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
-  11) IDE: วาง (Ctrl+V · Mac ⌘V) 5 บรรทัดที่คัดลอกจากแผง **ต่อบอร์ด** ของ Scene ในขั้น 6 ทับบรรทัด 1–6
-      **ตรวจ:** บรรทัด 1 ขึ้นต้น `BROKER =` และมี `PREFIX` บรรทัดเดียว
+   ในภาพ: เลข 7 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 8 ลิงก์ tiny-tank บนหน้านี้ · เลข 9 ปุ่ม Open in Python (ภาพจาก BENTO IDE)
 
-      <img src="../../slides/img/steps/s05/fb-ide-9-10.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 10 บรรทัด 1 ถึง 6 ที่เลือกไว้ · เลข 11 5 บรรทัดหลังวาง" width="760">
+10) IDE: ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
+11) IDE: วาง (Ctrl+V · Mac ⌘V) 5 บรรทัดที่คัดลอกจากแผง **ต่อบอร์ด** ของ Scene ในขั้น 6 ทับบรรทัด 1–6
+    **ตรวจ:** บรรทัด 1 ขึ้นต้น `BROKER =` และมี `PREFIX` บรรทัดเดียว
 
-      ในภาพ: เลข 10 บรรทัด 1 ถึง 6 ที่เลือกไว้ · เลข 11 5 บรรทัดหลังวาง (ภาพจาก BENTO IDE · IP ถูกปิดไว้)
+    <img src="../../slides/img/steps/s05/fb-ide-9-10.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 10 บรรทัด 1 ถึง 6 ที่เลือกไว้ · เลข 11 5 บรรทัดหลังวาง" width="760">
 
-  12) IDE: บอร์ดมีปัญหา: กด **▶ Run on Emulator**
-  13) Chrome: ถาม **Access other apps and services on this device** ให้กด **Allow**
+    ในภาพ: เลข 10 บรรทัด 1 ถึง 6 ที่เลือกไว้ · เลข 11 5 บรรทัดหลังวาง (ภาพจาก BENTO IDE · IP ถูกปิดไว้)
 
-      <img src="../../slides/img/steps/s05/fb-run-11.webp" alt="BENTO IDE: เลข 12 ปุ่มรันบน Emulator" width="760">
+12) IDE: บอร์ดมีปัญหา: กด **▶ Run on Emulator**
+13) Chrome: ถาม **Access other apps and services on this device** ให้กด **Allow**
 
-      ในภาพ: เลข 12 ปุ่มรันบน Emulator (ภาพจาก BENTO IDE ใน Chrome · ชื่อเว็บถูกปิดไว้)
+    <img src="../../slides/img/steps/s05/fb-run-11.webp" alt="BENTO IDE: เลข 12 ปุ่มรันบน Emulator" width="760">
 
-      <img src="../../slides/img/steps/s05/allow-12.webp" alt="กล่องขออนุญาตของ Chrome: เลข 13 ปุ่ม Allow" width="700">
+    ในภาพ: เลข 12 ปุ่มรันบน Emulator (ภาพจาก BENTO IDE ใน Chrome · ชื่อเว็บถูกปิดไว้)
 
-      ในภาพ: เลข 13 ปุ่ม Allow
+    <img src="../../slides/img/steps/s05/allow-12.webp" alt="กล่องขออนุญาตของ Chrome: เลข 13 ปุ่ม Allow" width="700">
 
-  14) Emulator: รอป้ายมุมขวาบนของจอจำลองเป็น **LIVE**
-  15) Emulator: แตะ **เปิด/ปิดปั๊ม** (ก่อน Stop แตะปิดปั๊มก่อน)
+    ในภาพ: เลข 13 ปุ่ม Allow
 
-      <img src="../../slides/img/steps/s05/fb-emu-13-14.webp" alt="จอจำลอง: เลข 14 ป้าย LIVE · เลข 15 ปุ่มเปิด/ปิดปั๊ม" width="760">
+14) Emulator: รอป้ายมุมขวาบนของจอจำลองเป็น **LIVE**
+15) Emulator: แตะ **เปิด/ปิดปั๊ม** (ก่อน Stop แตะปิดปั๊มก่อน)
 
-      ในภาพ: เลข 14 ป้าย LIVE · เลข 15 ปุ่มเปิด/ปิดปั๊ม (ภาพจาก BENTO Emulator)
+    <img src="../../slides/img/steps/s05/fb-emu-13-14.webp" alt="จอจำลอง: เลข 14 ป้าย LIVE · เลข 15 ปุ่มเปิด/ปิดปั๊ม" width="760">
 
-  16) Scene: ดูแผง **ข้อความ MQTT**
+    ในภาพ: เลข 14 ป้าย LIVE · เลข 15 ปุ่มเปิด/ปิดปั๊ม (ภาพจาก BENTO Emulator)
 
-      <img src="../../slides/img/steps/s05/fb-scene-log-15.webp" alt="BENTO Scene: เลข 16 แผงข้อความ MQTT" width="760">
+16) Scene: ดูแผง **ข้อความ MQTT**
 
-      ในภาพ: เลข 16 แผงข้อความ MQTT (ภาพจาก BENTO Scene · แถวในภาพมีของระบบอื่นปนอยู่ ดูแถว tiny/)
+    <img src="../../slides/img/steps/s05/fb-scene-log-15.webp" alt="BENTO Scene: เลข 16 แผงข้อความ MQTT" width="760">
 
-  <img src="../../slides/img/dots/s05/mission-first-fill.webp" alt="แท็บภารกิจของ Scene ถังน้ำเล็ก" width="480">
+    ในภาพ: เลข 16 แผงข้อความ MQTT (ภาพจาก BENTO Scene · แถวในภาพมีของระบบอื่นปนอยู่ ดูแถว tiny/)
 
-  แท็บภารกิจ: Scene ตรวจตามกติกาในแถวเหล่านี้
+<img src="../../slides/img/dots/s05/mission-first-fill.webp" alt="แท็บภารกิจของ Scene ถังน้ำเล็ก" width="480">
+
+แท็บภารกิจ: Scene ตรวจตามกติกาในแถวเหล่านี้
 
 - **ควรเห็น:** `tiny/tank` Scene ส่ง `{"level":…,"pump":…}`, `tiny/pump/cmd` บอร์ดส่ง `{"on":…}` และ `tiny/pump/state` Scene ตอบกลับ คำสั่งกับคำตอบมาเป็นคู่
 - **ผ่านเมื่อ:** ชี้ได้ว่าแถวไหนใครส่ง และบอกได้ว่าทำไมคำสั่งที่ไม่มีคำตอบกลับ คือคำสั่งที่ยังไม่สำเร็จ
@@ -744,173 +753,173 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 
   พอร์ตธรรมดาอ่านออกทุกตัว พอร์ต TLS อ่านไม่ออกเลย
 
-- **ทำ:** ใช้ Eva Kit 1.13.2 กับ Scene 0.6.7 ขึ้นไป และจับคู่บนเครือข่ายของห้องเท่านั้น (ขั้นจับคู่เองยังไม่เข้ารหัส)
+**ทำ:** ใช้ Eva Kit 1.13.2 กับ Scene 0.6.7 ขึ้นไป และจับคู่บนเครือข่ายของห้องเท่านั้น (ขั้นจับคู่เองยังไม่เข้ารหัส)
 
-  **ขั้น 1: แชร์ Scene ในเครือข่ายของห้อง**
+**ขั้น 1: แชร์ Scene ในเครือข่ายของห้อง**
 
-  1) Scene: เปิดโปรแกรมบนโน้ตบุ๊ก แล้วกด **เปลี่ยนระบบ**
-  2) Scene: เลือก **ถังน้ำเล็ก**
-  3) Scene: เปิดสวิตช์ **แผงช่าง**
-  4) Scene: กดป้าย **เครื่องนี้เท่านั้น**
+1) Scene: เปิดโปรแกรมบนโน้ตบุ๊ก แล้วกด **เปลี่ยนระบบ**
+2) Scene: เลือก **ถังน้ำเล็ก**
+3) Scene: เปิดสวิตช์ **แผงช่าง**
+4) Scene: กดป้าย **เครื่องนี้เท่านั้น**
 
-     <img src="../../slides/img/steps/s05/sc-share-1-4.webp" alt="BENTO Scene: เลข 1 ปุ่มเปลี่ยนระบบ · เลข 2 ถังน้ำเล็ก · เลข 3 สวิตช์แผงช่าง · เลข 4 ป้าย เครื่องนี้เท่านั้น" width="760">
+   <img src="../../slides/img/steps/s05/sc-share-1-4.webp" alt="BENTO Scene: เลข 1 ปุ่มเปลี่ยนระบบ · เลข 2 ถังน้ำเล็ก · เลข 3 สวิตช์แผงช่าง · เลข 4 ป้าย เครื่องนี้เท่านั้น" width="760">
 
-     ในภาพ: เลข 1 ปุ่มเปลี่ยนระบบ · เลข 2 ถังน้ำเล็ก · เลข 3 สวิตช์แผงช่าง · เลข 4 ป้าย เครื่องนี้เท่านั้น (ภาพจาก BENTO Scene 0.7.4)
+   ในภาพ: เลข 1 ปุ่มเปลี่ยนระบบ · เลข 2 ถังน้ำเล็ก · เลข 3 สวิตช์แผงช่าง · เลข 4 ป้าย เครื่องนี้เท่านั้น (ภาพจาก BENTO Scene 0.7.4)
 
-  5) Scene: หน้าต่าง **แชร์และจับคู่** กด **ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้**
-  6) Scene: ช่อง **รหัสลับ** พิมพ์รหัสเอง 12 ตัวอักษรขึ้นไป
-  7) Scene: ช่อง **พิมพ์ซ้ำ** ใส่รหัสเดิม (จำไว้เอง ห้ามจดลงไฟล์ที่ส่งงาน)
-  8) Scene: กด **ตั้งรหัสลับและล็อกเลย**
+5) Scene: หน้าต่าง **แชร์และจับคู่** กด **ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้**
+6) Scene: ช่อง **รหัสลับ** พิมพ์รหัสเอง 12 ตัวอักษรขึ้นไป
+7) Scene: ช่อง **พิมพ์ซ้ำ** ใส่รหัสเดิม (จำไว้เอง ห้ามจดลงไฟล์ที่ส่งงาน)
+8) Scene: กด **ตั้งรหัสลับและล็อกเลย**
 
-     <img src="../../slides/img/steps/s05/sc-share-5-8.webp" alt="หน้าต่างแชร์และจับคู่ของ BENTO Scene: เลข 5 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ · เลข 6 ช่องรหัสลับ · เลข 7 ช่องพิมพ์ซ้ำ · เลข 8 ปุ่มตั้งรหัสลับและล็อกเลย" width="760">
+   <img src="../../slides/img/steps/s05/sc-share-5-8.webp" alt="หน้าต่างแชร์และจับคู่ของ BENTO Scene: เลข 5 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ · เลข 6 ช่องรหัสลับ · เลข 7 ช่องพิมพ์ซ้ำ · เลข 8 ปุ่มตั้งรหัสลับและล็อกเลย" width="760">
 
-     ในภาพ: เลข 5 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ · เลข 6 ช่องรหัสลับ · เลข 7 ช่องพิมพ์ซ้ำ · เลข 8 ปุ่มตั้งรหัสลับและล็อกเลย (ภาพจาก BENTO Scene 0.7.4 · รหัสลับเห็นเป็นจุด)
+   ในภาพ: เลข 5 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ · เลข 6 ช่องรหัสลับ · เลข 7 ช่องพิมพ์ซ้ำ · เลข 8 ปุ่มตั้งรหัสลับและล็อกเลย (ภาพจาก BENTO Scene 0.7.4 · รหัสลับเห็นเป็นจุด)
 
-  9) Scene: หน้าต่าง **แชร์ในเครือข่ายนี้เลยไหม** กด **แชร์ตอนนี้** (ไม่ใช่ **ไว้ทีหลัง**)
-  10) Scene: รอโบรกเกอร์เริ่มใหม่ จนป้ายเป็น **แชร์แล้ว · เฉพาะที่จับคู่**
+9) Scene: หน้าต่าง **แชร์ในเครือข่ายนี้เลยไหม** กด **แชร์ตอนนี้** (ไม่ใช่ **ไว้ทีหลัง**)
+10) Scene: รอโบรกเกอร์เริ่มใหม่ จนป้ายเป็น **แชร์แล้ว · เฉพาะที่จับคู่**
 
-      <img src="../../slides/img/steps/s05/sc-share-9-10.webp" alt="BENTO Scene: เลข 9 ปุ่มแชร์ตอนนี้ · เลข 10 ป้าย แชร์แล้ว เฉพาะที่จับคู่" width="760">
+    <img src="../../slides/img/steps/s05/sc-share-9-10.webp" alt="BENTO Scene: เลข 9 ปุ่มแชร์ตอนนี้ · เลข 10 ป้าย แชร์แล้ว เฉพาะที่จับคู่" width="760">
 
-      ในภาพ: เลข 9 ปุ่มแชร์ตอนนี้ · เลข 10 ป้าย แชร์แล้ว เฉพาะที่จับคู่ (ภาพจาก BENTO Scene 0.7.4 · ที่อยู่เครื่องถูกปิดไว้)
+    ในภาพ: เลข 9 ปุ่มแชร์ตอนนี้ · เลข 10 ป้าย แชร์แล้ว เฉพาะที่จับคู่ (ภาพจาก BENTO Scene 0.7.4 · ที่อยู่เครื่องถูกปิดไว้)
 
-  **ขั้น 2: เปิด TLS ก่อนจับคู่** (เลขขั้นเริ่ม 1 ใหม่)
+**ขั้น 2: เปิด TLS ก่อนจับคู่** (เลขขั้นเริ่ม 1 ใหม่)
 
-  1) Scene: กด **ตั้งค่า** มุมขวาบน
+1) Scene: กด **ตั้งค่า** มุมขวาบน
 
-     <img src="../../slides/img/steps/s05/tls-click-1.webp" alt="BENTO Scene: เลข 1 ปุ่มตั้งค่า" width="760">
+   <img src="../../slides/img/steps/s05/tls-click-1.webp" alt="BENTO Scene: เลข 1 ปุ่มตั้งค่า" width="760">
 
-     ในภาพ: เลข 1 ปุ่มตั้งค่า (ภาพจาก BENTO Scene 0.7.4)
+   ในภาพ: เลข 1 ปุ่มตั้งค่า (ภาพจาก BENTO Scene 0.7.4)
 
-  2) Scene: เมนูซ้ายใต้ **การเชื่อมต่อ** กด **ความปลอดภัย**
+2) Scene: เมนูซ้ายใต้ **การเชื่อมต่อ** กด **ความปลอดภัย**
 
-     <img src="../../slides/img/steps/s05/tls-click-2.webp" alt="BENTO Scene: เลข 2 เมนูความปลอดภัย ใต้การเชื่อมต่อ" width="760">
+   <img src="../../slides/img/steps/s05/tls-click-2.webp" alt="BENTO Scene: เลข 2 เมนูความปลอดภัย ใต้การเชื่อมต่อ" width="760">
 
-     ในภาพ: เลข 2 เมนูความปลอดภัย ใต้การเชื่อมต่อ (ภาพจาก BENTO Scene 0.7.4)
+   ในภาพ: เลข 2 เมนูความปลอดภัย ใต้การเชื่อมต่อ (ภาพจาก BENTO Scene 0.7.4)
 
-  3) Scene: ที่หัวข้อ **โหมด TLS ของโบรกเกอร์** (ยังไม่เห็นให้เลื่อนลง) เลือก **TLS ฝั่งโบรกเกอร์**
+3) Scene: ที่หัวข้อ **โหมด TLS ของโบรกเกอร์** (ยังไม่เห็นให้เลื่อนลง) เลือก **TLS ฝั่งโบรกเกอร์**
 
-     <img src="../../slides/img/steps/s05/tls-click-3.webp" alt="BENTO Scene: เลข 3 ตัวเลือก TLS ฝั่งโบรกเกอร์" width="760">
+   <img src="../../slides/img/steps/s05/tls-click-3.webp" alt="BENTO Scene: เลข 3 ตัวเลือก TLS ฝั่งโบรกเกอร์" width="760">
 
-     ในภาพ: เลข 3 ตัวเลือก TLS ฝั่งโบรกเกอร์ (ภาพจาก BENTO Scene 0.7.3 · เลือกแล้วจุดเป็นสีส้ม)
+   ในภาพ: เลข 3 ตัวเลือก TLS ฝั่งโบรกเกอร์ (ภาพจาก BENTO Scene 0.7.3 · เลือกแล้วจุดเป็นสีส้ม)
 
-  4) Scene: กด **บันทึกและเริ่มโบรกเกอร์ใหม่**
+4) Scene: กด **บันทึกและเริ่มโบรกเกอร์ใหม่**
 
-     <img src="../../slides/img/steps/s05/tls-click-4.webp" alt="BENTO Scene: เลข 4 ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่" width="760">
+   <img src="../../slides/img/steps/s05/tls-click-4.webp" alt="BENTO Scene: เลข 4 ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่" width="760">
 
-     ในภาพ: เลข 4 ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่ (ภาพจาก BENTO Scene 0.7.3)
+   ในภาพ: เลข 4 ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่ (ภาพจาก BENTO Scene 0.7.3)
 
-  5) Scene: ดูหัวข้อ **สถานะ TLS** แถว **ตอนนี้** ต้องขึ้น **เปิด TLS ฝั่งโบรกเกอร์** (พอร์ตต่างกันทุกเครื่อง ในไฟล์ไม่ต้องใส่เลขพอร์ต)
+5) Scene: ดูหัวข้อ **สถานะ TLS** แถว **ตอนนี้** ต้องขึ้น **เปิด TLS ฝั่งโบรกเกอร์** (พอร์ตต่างกันทุกเครื่อง ในไฟล์ไม่ต้องใส่เลขพอร์ต)
 
-     <img src="../../slides/img/steps/s05/tls-now-5.webp" alt="BENTO Scene: เลข 5 แถวตอนนี้ เปิด TLS ฝั่งโบรกเกอร์" width="760">
+   <img src="../../slides/img/steps/s05/tls-now-5.webp" alt="BENTO Scene: เลข 5 แถวตอนนี้ เปิด TLS ฝั่งโบรกเกอร์" width="760">
 
-     ในภาพ: เลข 5 แถวตอนนี้ เปิด TLS ฝั่งโบรกเกอร์ (ภาพจาก BENTO Scene)
+   ในภาพ: เลข 5 แถวตอนนี้ เปิด TLS ฝั่งโบรกเกอร์ (ภาพจาก BENTO Scene)
 
-  6) Scene: กด **✕** ปิดหน้าตั้งค่า
+6) Scene: กด **✕** ปิดหน้าตั้งค่า
 
-     <img src="../../slides/img/steps/s05/tls-close-6.webp" alt="BENTO Scene: เลข 6 ปุ่ม ✕" width="760">
+   <img src="../../slides/img/steps/s05/tls-close-6.webp" alt="BENTO Scene: เลข 6 ปุ่ม ✕" width="760">
 
-     ในภาพ: เลข 6 ปุ่ม ✕ (ภาพจาก BENTO Scene)
+   ในภาพ: เลข 6 ปุ่ม ✕ (ภาพจาก BENTO Scene)
 
-  **ขั้น 3: จับคู่ Eva Kit** (เลขขั้นเริ่ม 1 ใหม่ · รหัสใช้ได้ครั้งเดียว ภายใน 10 นาที · ช่อง **เครือข่ายนี้เป็นของฉัน** ไม่ต้องติ๊ก)
+**ขั้น 3: จับคู่ Eva Kit** (เลขขั้นเริ่ม 1 ใหม่ · รหัสใช้ได้ครั้งเดียว ภายใน 10 นาที · ช่อง **เครือข่ายนี้เป็นของฉัน** ไม่ต้องติ๊ก)
 
-  1) Scene: กดป้าย **แชร์แล้ว · เฉพาะที่จับคู่**
-  2) Scene: หน้าต่าง **แชร์และจับคู่** กด **จับคู่บอร์ด**
+1) Scene: กดป้าย **แชร์แล้ว · เฉพาะที่จับคู่**
+2) Scene: หน้าต่าง **แชร์และจับคู่** กด **จับคู่บอร์ด**
 
-     <img src="../../slides/img/steps/s05/sc-pair-1-2.webp" alt="BENTO Scene: เลข 1 ป้าย แชร์แล้ว เฉพาะที่จับคู่ · เลข 2 ปุ่มจับคู่บอร์ด" width="760">
+   <img src="../../slides/img/steps/s05/sc-pair-1-2.webp" alt="BENTO Scene: เลข 1 ป้าย แชร์แล้ว เฉพาะที่จับคู่ · เลข 2 ปุ่มจับคู่บอร์ด" width="760">
 
-     ในภาพ: เลข 1 ป้าย แชร์แล้ว เฉพาะที่จับคู่ · เลข 2 ปุ่มจับคู่บอร์ด (ภาพจาก BENTO Scene 0.7.4)
+   ในภาพ: เลข 1 ป้าย แชร์แล้ว เฉพาะที่จับคู่ · เลข 2 ปุ่มจับคู่บอร์ด (ภาพจาก BENTO Scene 0.7.4)
 
-  3) Scene: ช่อง **ชื่อบอร์ด** แก้ `dk-01` เป็น `eva-<เลขโต๊ะ>` (เช่น `eva-07`)
-  4) Scene: ดู **ชนิดอุปกรณ์** เป็น **บอร์ด BENTO** และ **บทบาท** เป็น **เซนเซอร์ (ส่งค่าอย่างเดียว)**
-  5) Scene: กด **สร้างรหัส**
+3) Scene: ช่อง **ชื่อบอร์ด** แก้ `dk-01` เป็น `eva-<เลขโต๊ะ>` (เช่น `eva-07`)
+4) Scene: ดู **ชนิดอุปกรณ์** เป็น **บอร์ด BENTO** และ **บทบาท** เป็น **เซนเซอร์ (ส่งค่าอย่างเดียว)**
+5) Scene: กด **สร้างรหัส**
 
-     <img src="../../slides/img/steps/s05/sc-pair-3-5.webp" alt="ฟอร์มจับคู่บอร์ดของ BENTO Scene: เลข 3 ช่องชื่อบอร์ด · เลข 4 ชนิดอุปกรณ์และบทบาท · เลข 5 ปุ่มสร้างรหัส" width="760">
+   <img src="../../slides/img/steps/s05/sc-pair-3-5.webp" alt="ฟอร์มจับคู่บอร์ดของ BENTO Scene: เลข 3 ช่องชื่อบอร์ด · เลข 4 ชนิดอุปกรณ์และบทบาท · เลข 5 ปุ่มสร้างรหัส" width="760">
 
-     ในภาพ: เลข 3 ช่องชื่อบอร์ด · เลข 4 ชนิดอุปกรณ์และบทบาท · เลข 5 ปุ่มสร้างรหัส (ภาพจาก BENTO Scene 0.7.4)
+   ในภาพ: เลข 3 ช่องชื่อบอร์ด · เลข 4 ชนิดอุปกรณ์และบทบาท · เลข 5 ปุ่มสร้างรหัส (ภาพจาก BENTO Scene 0.7.4)
 
-  6) Scene: อ่านรหัสบนแผ่นรหัส
-  7) Scene: อ่านที่อยู่ `IP:พอร์ต` บรรทัด **… สำหรับบอร์ดบน Wi-Fi นี้**
+6) Scene: อ่านรหัสบนแผ่นรหัส
+7) Scene: อ่านที่อยู่ `IP:พอร์ต` บรรทัด **… สำหรับบอร์ดบน Wi-Fi นี้**
 
-     <img src="../../slides/img/steps/s05/sc-pair-sheet-6-7.webp" alt="แผ่นรหัสจับคู่ของ BENTO Scene: เลข 6 รหัสจับคู่ · เลข 7 ที่อยู่สำหรับบอร์ดบน Wi-Fi นี้" width="760">
+   <img src="../../slides/img/steps/s05/sc-pair-sheet-6-7.webp" alt="แผ่นรหัสจับคู่ของ BENTO Scene: เลข 6 รหัสจับคู่ · เลข 7 ที่อยู่สำหรับบอร์ดบน Wi-Fi นี้" width="760">
 
-     ในภาพ: เลข 6 รหัสจับคู่ · เลข 7 ที่อยู่สำหรับบอร์ดบน Wi-Fi นี้ (ภาพจาก BENTO Scene 0.7.4 · รหัส คิวอาร์ และที่อยู่ถูกปิดไว้)
+   ในภาพ: เลข 6 รหัสจับคู่ · เลข 7 ที่อยู่สำหรับบอร์ดบน Wi-Fi นี้ (ภาพจาก BENTO Scene 0.7.4 · รหัส คิวอาร์ และที่อยู่ถูกปิดไว้)
 
-  8) IDE: (ต่อ Eva Kit อยู่) ถ้ายังไม่เห็นแถบ TERMINAL ด้านล่าง กดปุ่ม **Terminal**
-  9) TERMINAL: พิมพ์ `import mqtt` แล้วกด Enter
-  10) TERMINAL: พิมพ์บรรทัดล่างนี้ ใส่รหัสและ IP จากแผ่นรหัส แล้วกด Enter
-      ```python
-      import mqtt
-      mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหัส>")
-      ```
-      ต้องกด "รับเข้า" ภายใน 2 นาที · พอร์ตบนแผ่นรหัสไม่ใช่ 8090: พิมพ์ต่อเป็นค่าที่สาม
+8) IDE: (ต่อ Eva Kit อยู่) ถ้ายังไม่เห็นแถบ TERMINAL ด้านล่าง กดปุ่ม **Terminal**
+9) TERMINAL: พิมพ์ `import mqtt` แล้วกด Enter
+10) TERMINAL: พิมพ์บรรทัดล่างนี้ ใส่รหัสและ IP จากแผ่นรหัส แล้วกด Enter
+    ```python
+    import mqtt
+    mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหัส>")
+    ```
+    ต้องกด "รับเข้า" ภายใน 2 นาที · พอร์ตบนแผ่นรหัสไม่ใช่ 8090: พิมพ์ต่อเป็นค่าที่สาม
 
-      <img src="../../slides/img/steps/s05/term-8-10.webp" alt="BENTO IDE: เลข 8 ปุ่ม Terminal · เลข 9 บรรทัด import mqtt · เลข 10 บรรทัด mqtt.pair" width="760">
+    <img src="../../slides/img/steps/s05/term-8-10.webp" alt="BENTO IDE: เลข 8 ปุ่ม Terminal · เลข 9 บรรทัด import mqtt · เลข 10 บรรทัด mqtt.pair" width="760">
 
-      ในภาพ: เลข 8 ปุ่ม Terminal · เลข 9 บรรทัด import mqtt · เลข 10 บรรทัด mqtt.pair (ภาพจาก BENTO IDE (ต่อบอร์ดอยู่))
+    ในภาพ: เลข 8 ปุ่ม Terminal · เลข 9 บรรทัด import mqtt · เลข 10 บรรทัด mqtt.pair (ภาพจาก BENTO IDE (ต่อบอร์ดอยู่))
 
-  11) Scene: ตรวจ **ชื่ออุปกรณ์** และ **ที่อยู่ IP** บนการ์ด **บอร์ดขอเข้าร่วม** ว่าเป็นบอร์ดของเรา
-  12) Scene: กด **รับเข้า**
+11) Scene: ตรวจ **ชื่ออุปกรณ์** และ **ที่อยู่ IP** บนการ์ด **บอร์ดขอเข้าร่วม** ว่าเป็นบอร์ดของเรา
+12) Scene: กด **รับเข้า**
 
-      <img src="../../slides/img/steps/s05/sc-pair-card-11-12.webp" alt="การ์ดบอร์ดขอเข้าร่วม: เลข 11 ชื่ออุปกรณ์ · เลข 12 ปุ่มรับเข้า" width="760">
+    <img src="../../slides/img/steps/s05/sc-pair-card-11-12.webp" alt="การ์ดบอร์ดขอเข้าร่วม: เลข 11 ชื่ออุปกรณ์ · เลข 12 ปุ่มรับเข้า" width="760">
 
-      ในภาพ: เลข 11 ชื่ออุปกรณ์ · เลข 12 ปุ่มรับเข้า (ภาพจากบอร์ดจริงกับ BENTO Scene 0.7.4 · รหัสชิปและที่อยู่ถูกปิดไว้)
+    ในภาพ: เลข 11 ชื่ออุปกรณ์ · เลข 12 ปุ่มรับเข้า (ภาพจากบอร์ดจริงกับ BENTO Scene 0.7.4 · รหัสชิปและที่อยู่ถูกปิดไว้)
 
-  13) Scene: เมื่อการ์ดปิด กด **เสร็จ** บนแผ่นรหัส
+13) Scene: เมื่อการ์ดปิด กด **เสร็จ** บนแผ่นรหัส
 
-      <img src="../../slides/img/steps/s05/sc-pair-done-13.webp" alt="แผ่นรหัส: เลข 13 ปุ่มเสร็จ" width="700">
+    <img src="../../slides/img/steps/s05/sc-pair-done-13.webp" alt="แผ่นรหัส: เลข 13 ปุ่มเสร็จ" width="700">
 
-      ในภาพ: เลข 13 ปุ่มเสร็จ (ภาพจากบอร์ดจริงกับ BENTO Scene 0.7.4 · ที่อยู่ถูกปิดไว้)
+    ในภาพ: เลข 13 ปุ่มเสร็จ (ภาพจากบอร์ดจริงกับ BENTO Scene 0.7.4 · ที่อยู่ถูกปิดไว้)
 
-  ภาพการ์ดมาจากการทดลองอีกชุด การ์ดของเราต้องขึ้นชื่อ `eva-<เลขโต๊ะ>` และบทบาท **เซนเซอร์**
+ภาพการ์ดมาจากการทดลองอีกชุด การ์ดของเราต้องขึ้นชื่อ `eva-<เลขโต๊ะ>` และบทบาท **เซนเซอร์**
 
-  **ขั้น 4: คัดลอกไฟล์ของคอร์สไปวางใน IDE** (เลขขั้นเริ่ม 1 ใหม่)
+**ขั้น 4: คัดลอกไฟล์ของคอร์สไปวางใน IDE** (เลขขั้นเริ่ม 1 ใหม่)
 
-  1) Chrome: เปิดลิงก์ [`s05_scene_tls_publish.py`](examples/s05_scene_tls_publish.py)
-  2) Chrome: กดไอคอน **Copy raw file** ข้างปุ่ม **Raw** มุมขวาบนของกรอบโค้ด
+1) Chrome: เปิดลิงก์ [`s05_scene_tls_publish.py`](examples/s05_scene_tls_publish.py)
+2) Chrome: กดไอคอน **Copy raw file** ข้างปุ่ม **Raw** มุมขวาบนของกรอบโค้ด
 
-     <img src="../../slides/img/steps/s05/gh-1-2.webp" alt="หน้าไฟล์บน GitHub: เลข 1 ลิงก์ s05_scene_tls_publish.py บนหน้านี้ · เลข 2 ไอคอน Copy raw file" width="760">
+   <img src="../../slides/img/steps/s05/gh-1-2.webp" alt="หน้าไฟล์บน GitHub: เลข 1 ลิงก์ s05_scene_tls_publish.py บนหน้านี้ · เลข 2 ไอคอน Copy raw file" width="760">
 
-     ในภาพ: เลข 1 ลิงก์ s05_scene_tls_publish.py บนหน้านี้ · เลข 2 ไอคอน Copy raw file (ภาพจาก GitHub)
+   ในภาพ: เลข 1 ลิงก์ s05_scene_tls_publish.py บนหน้านี้ · เลข 2 ไอคอน Copy raw file (ภาพจาก GitHub)
 
-  3) IDE: กดแท็บ **Python** (ป้าย MICROPYTHON ขึ้น Editable)
-  4) IDE: คลิกในตัวแก้โค้ด
-  5) IDE: กด Ctrl+A (Mac ⌘A) เลือกทั้งไฟล์
-  6) IDE: กด Ctrl+V (Mac ⌘V) วางทับ
+3) IDE: กดแท็บ **Python** (ป้าย MICROPYTHON ขึ้น Editable)
+4) IDE: คลิกในตัวแก้โค้ด
+5) IDE: กด Ctrl+A (Mac ⌘A) เลือกทั้งไฟล์
+6) IDE: กด Ctrl+V (Mac ⌘V) วางทับ
 
-     <img src="../../slides/img/steps/s05/gh-paste-3-6.webp" alt="BENTO IDE: เลข 3 แท็บ Python · เลข 4 ตัวแก้โค้ด · เลข 5 โค้ดที่เลือกทั้งไฟล์ · เลข 6 ไฟล์หลังวาง" width="760">
+   <img src="../../slides/img/steps/s05/gh-paste-3-6.webp" alt="BENTO IDE: เลข 3 แท็บ Python · เลข 4 ตัวแก้โค้ด · เลข 5 โค้ดที่เลือกทั้งไฟล์ · เลข 6 ไฟล์หลังวาง" width="760">
 
-     ในภาพ: เลข 3 แท็บ Python · เลข 4 ตัวแก้โค้ด · เลข 5 โค้ดที่เลือกทั้งไฟล์ · เลข 6 ไฟล์หลังวาง (ภาพจาก BENTO IDE)
+   ในภาพ: เลข 3 แท็บ Python · เลข 4 ตัวแก้โค้ด · เลข 5 โค้ดที่เลือกทั้งไฟล์ · เลข 6 ไฟล์หลังวาง (ภาพจาก BENTO IDE)
 
-  **ขั้น 4–6: ส่งจริงผ่านพอร์ต TLS** (เลขขั้นนับต่อจาก 6)
+**ขั้น 4–6: ส่งจริงผ่านพอร์ต TLS** (เลขขั้นนับต่อจาก 6)
 
-  7) Scene: แผง **ต่อบอร์ด** กด **▸ วิธีต่อบอร์ดใหม่** (ถ้ายังพับอยู่)
-  8) Scene: กดไอคอนคัดลอกข้าง **IP**
+7) Scene: แผง **ต่อบอร์ด** กด **▸ วิธีต่อบอร์ดใหม่** (ถ้ายังพับอยู่)
+8) Scene: กดไอคอนคัดลอกข้าง **IP**
 
-     <img src="../../slides/img/steps/s05/sc-tls-ip-7-8.webp" alt="BENTO Scene แผงต่อบอร์ด: เลข 7 บรรทัด วิธีต่อบอร์ดใหม่ · เลข 8 ไอคอนคัดลอก IP" width="760">
+   <img src="../../slides/img/steps/s05/sc-tls-ip-7-8.webp" alt="BENTO Scene แผงต่อบอร์ด: เลข 7 บรรทัด วิธีต่อบอร์ดใหม่ · เลข 8 ไอคอนคัดลอก IP" width="760">
 
-     ในภาพ: เลข 7 บรรทัด วิธีต่อบอร์ดใหม่ · เลข 8 ไอคอนคัดลอก IP (ภาพจาก BENTO Scene 0.7.4 · IP ถูกปิดไว้)
+   ในภาพ: เลข 7 บรรทัด วิธีต่อบอร์ดใหม่ · เลข 8 ไอคอนคัดลอก IP (ภาพจาก BENTO Scene 0.7.4 · IP ถูกปิดไว้)
 
-  9) IDE: บรรทัด 37 วาง IP จากขั้น 8 ระหว่าง `""` (ตรวจ: เป็น `SCENE_IP = "<ตัวเลข>"` ไม่มีช่องว่าง)
-  10) IDE: บรรทัด 40 แก้ `DESK` เป็นเลขโต๊ะ
-  11) IDE: กด **Program to Device** (ถ้าบอร์ดมีโปรแกรม C อยู่ จะถาม Replace และไฟล์โปรเจกต์นั้นถูกลบ)
+9) IDE: บรรทัด 37 วาง IP จากขั้น 8 ระหว่าง `""` (ตรวจ: เป็น `SCENE_IP = "<ตัวเลข>"` ไม่มีช่องว่าง)
+10) IDE: บรรทัด 40 แก้ `DESK` เป็นเลขโต๊ะ
+11) IDE: กด **Program to Device** (ถ้าบอร์ดมีโปรแกรม C อยู่ จะถาม Replace และไฟล์โปรเจกต์นั้นถูกลบ)
 
-      <img src="../../slides/img/steps/s05/t-ip.webp" alt="BENTO IDE: เลข 9 บรรทัด 37 SCENE_IP · เลข 10 บรรทัด 40 DESK · เลข 11 ปุ่ม Program to Device" width="760">
+    <img src="../../slides/img/steps/s05/t-ip.webp" alt="BENTO IDE: เลข 9 บรรทัด 37 SCENE_IP · เลข 10 บรรทัด 40 DESK · เลข 11 ปุ่ม Program to Device" width="760">
 
-      ในภาพ: เลข 9 บรรทัด 37 SCENE_IP · เลข 10 บรรทัด 40 DESK · เลข 11 ปุ่ม Program to Device (ภาพจาก BENTO IDE)
+    ในภาพ: เลข 9 บรรทัด 37 SCENE_IP · เลข 10 บรรทัด 40 DESK · เลข 11 ปุ่ม Program to Device (ภาพจาก BENTO IDE)
 
-  บรรทัด 39 `PREFIX = "tiny/"` ไม่ต้องแก้ หลังขั้น 11 จอขึ้นพอร์ต TLS ที่ได้จากการจับคู่
+บรรทัด 39 `PREFIX = "tiny/"` ไม่ต้องแก้ หลังขั้น 11 จอขึ้นพอร์ต TLS ที่ได้จากการจับคู่
 
-  <img src="../../slides/img/steps/s05/code-tls.webp" alt="ป้าย TLS ข้างชื่อบอร์ดและค่า PREFIX" width="300">
+<img src="../../slides/img/steps/s05/code-tls.webp" alt="ป้าย TLS ข้างชื่อบอร์ดและค่า PREFIX" width="300">
 
-  ตัวอักษรในภาพอธิบายโค้ด: A `ok = mqtt.connect(tls=True)` ป้าย TLS ข้างชื่อบอร์ด B `PREFIX = "tiny/"` ตรงกับบรรทัด PREFIX ในกล่องคัดลอกของ Scene
+ตัวอักษรในภาพอธิบายโค้ด: A `ok = mqtt.connect(tls=True)` ป้าย TLS ข้างชื่อบอร์ด B `PREFIX = "tiny/"` ตรงกับบรรทัด PREFIX ในกล่องคัดลอกของ Scene
 
-  <img src="../../slides/img/dots/s05/tls-port-rows.webp" alt="ตารางพอร์ต TLS" width="520">
+<img src="../../slides/img/dots/s05/tls-port-rows.webp" alt="ตารางพอร์ต TLS" width="520">
 
-  <img src="../../slides/img/dots/s05/tls-on-status.webp" alt="สถานะ TLS เปิดอยู่ พอร์ต 8883" width="520">
+<img src="../../slides/img/dots/s05/tls-on-status.webp" alt="สถานะ TLS เปิดอยู่ พอร์ต 8883" width="520">
 
-  พอร์ต TLS = พอร์ต MQTT + 7000 (สองเครื่องได้เลขต่างกัน ดูที่ Scene ของคุณ)
+พอร์ต TLS = พอร์ต MQTT + 7000 (สองเครื่องได้เลขต่างกัน ดูที่ Scene ของคุณ)
 
-  > **เฉพาะ reTerminal เฟิร์มแวร์ก่อน 2.3.3** (Eva Kit ข้ามกล่องนี้ และห้ามปิด TLS เพราะบอร์ดจะต่อไม่ได้): จบงานแล้ว ใน Scene ตั้ง **โหมด TLS ของโบรกเกอร์** กลับเป็น **ปิด** แล้วกด **บันทึกและเริ่มโบรกเกอร์ใหม่** · 2.3.3 ขึ้นไปเปิดค้างได้
+> **เฉพาะ reTerminal เฟิร์มแวร์ก่อน 2.3.3** (Eva Kit ข้ามกล่องนี้ และห้ามปิด TLS เพราะบอร์ดจะต่อไม่ได้): จบงานแล้ว ใน Scene ตั้ง **โหมด TLS ของโบรกเกอร์** กลับเป็น **ปิด** แล้วกด **บันทึกและเริ่มโบรกเกอร์ใหม่** · 2.3.3 ขึ้นไปเปิดค้างได้
 
 - **ควรเห็น:** จบขั้น 2 ที่ Scene แถว **ตอนนี้** ขึ้น **เปิด TLS ฝั่งโบรกเกอร์** และมีแถว **พอร์ต MQTT ผ่าน TLS**
 - **ผ่านเมื่อ (ถ้าบอร์ดพร้อม):** จอ Eva Kit ขึ้น **LIVE** แถว "พอร์ต … - TLS" และเลขส่งสำเร็จเดินขึ้นอย่างน้อย 5 ครั้ง แผงข้อความ MQTT ของ Scene เห็น `tiny/dev/eva-<เลขโต๊ะ>/telemetry` แผงต่อบอร์ดมีป้าย **TLS** ข้างชื่อ `eva-<เลขโต๊ะ>` และตอบครบสามข้อ
@@ -925,16 +934,17 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 
 ### แยกค่าจริงจาก Eva ออกจากค่าจำลองของ Scene (ผสมจริง + จำลอง ขั้น A)
 - **เป้า:** แยกแถวที่ Eva ส่งจริงออกจากแถวที่ Scene จำลอง
-- **ทำ:** ตอนงานรวมส่งค่าเข้า Scene อยู่
 
-  1) Scene: แผง **ข้อความ MQTT** กดปุ่ม **บอร์ด**
-  2) Scene: ดูคอลัมน์ **ที่มา** แถวที่เหลือคือค่าที่ Eva ส่งจริง
-  3) Scene: กดปุ่ม **Scene** แถวที่เหลือคือค่าที่ Scene จำลอง
-  4) Scene: กดปุ่ม **ทั้งหมด** ให้กลับมาเห็นครบ
+**ทำ:** ตอนงานรวมส่งค่าเข้า Scene อยู่
 
-  <img src="../../slides/img/steps/s05/src-filter.webp" alt="BENTO Scene แผงข้อความ MQTT: เลข 1 ปุ่มบอร์ด · เลข 2 คอลัมน์ที่มา · เลข 3 ปุ่ม Scene · เลข 4 ปุ่มทั้งหมด" width="760">
+1) Scene: แผง **ข้อความ MQTT** กดปุ่ม **บอร์ด**
+2) Scene: ดูคอลัมน์ **ที่มา** แถวที่เหลือคือค่าที่ Eva ส่งจริง
+3) Scene: กดปุ่ม **Scene** แถวที่เหลือคือค่าที่ Scene จำลอง
+4) Scene: กดปุ่ม **ทั้งหมด** ให้กลับมาเห็นครบ
 
-  ในภาพ: เลข 1 ปุ่มบอร์ด · เลข 2 คอลัมน์ที่มา · เลข 3 ปุ่ม Scene · เลข 4 ปุ่มทั้งหมด (ภาพจาก BENTO Scene ของระบบอื่น ปุ่มอยู่ที่เดียวกันทุกระบบ)
+<img src="../../slides/img/steps/s05/src-filter.webp" alt="BENTO Scene แผงข้อความ MQTT: เลข 1 ปุ่มบอร์ด · เลข 2 คอลัมน์ที่มา · เลข 3 ปุ่ม Scene · เลข 4 ปุ่มทั้งหมด" width="760">
+
+ในภาพ: เลข 1 ปุ่มบอร์ด · เลข 2 คอลัมน์ที่มา · เลข 3 ปุ่ม Scene · เลข 4 ปุ่มทั้งหมด (ภาพจาก BENTO Scene ของระบบอื่น ปุ่มอยู่ที่เดียวกันทุกระบบ)
 
 - **ผ่านเมื่อ:** บอกได้ว่าแถวไหนค่าจริงจาก Eva และแถวไหน Scene จำลอง
 - **อ่านต่อ:** [ผสมจริง + จำลอง](../../tracks/HYBRID_th.md)
@@ -945,28 +955,32 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 <img src="../../slides/img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอต่อใหม่แบบเว้นช่วง" width="640">
 
 - **เพิ่มเติม A: ต่อใหม่แบบเว้นระยะเมื่อสายหลุด** เปิด [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) แก้บรรทัด 22–23 `WIFI_SSID` `WIFI_PASS` เป็น Hotspot มือถือของตัวเอง, บรรทัด 26 `USERNAME` เป็น `<ชื่อผู้ใช้>` และบรรทัด 27 `PASSWORD` เป็นรหัสผ่านบนบัตร (ส่วน broker พอร์ต `8886` TLS และ client id ตั้งให้แล้ว) กด **Program to Device** รอป้ายบนซ้ายขึ้น online ปิด Hotspot ราว 30 วินาทีแล้วเปิดใหม่ จบแล้วแก้บรรทัด 23 และบรรทัด 27 กลับเป็นตัวยึดเดิม **ผ่านเมื่อ:** จอแสดงระยะรอ 2000, 4000 แล้ว 8000 ms และกลับเป็นค่าเริ่มต้นทันทีที่ต่อได้
-- **เพิ่มเติม B: ส่งค่าจากอุปกรณ์ภาคสนามคาบ 3** เปิดลิงก์ [`s03_field_watch.py`](../s03-eva-sense/examples/s03_field_watch.py) กด **Copy raw file** ข้างปุ่ม **Raw** แล้ววางทับทั้งไฟล์ในแท็บ **Python** (Ctrl+A แล้ว Ctrl+V)
-  1) แก้บรรทัด 21 เป็น `DEVICE_ID = "eva-<เลขโต๊ะ>"`
-  2) เติมโค้ดนี้ (5 บรรทัด) ใต้บรรทัด 18 `import time, json, ui, lcd, gpio, sensors, mic` (เปลี่ยน `<เลขโต๊ะ>` เป็นของตัวเอง ห้ามซ้ำโต๊ะอื่น):
-     ```python
-     import mqtt
-     mqtt.connect("broker.bentoedge.com", port=8886,
-                  client_id="bento-esi-eva-<เลขโต๊ะ>",
-                  username="<ชื่อผู้ใช้>", password="<รหัสผ่านของฉัน>",
-                  tls=True, keepalive=60)
-     ```
-  3) บรรทัด 175 (ใต้ `# timer 4` หลังเติมโค้ดแล้ว) ลากเลือกเฉพาะข้อความ `print(report_line(level, warn_at, state, acked))` ไม่รวมช่องว่างหน้าบรรทัด แล้ววางทับด้วย:
-     ```python
-     mqtt.publish("bento/<ชื่อผู้ใช้>/eva-<เลขโต๊ะ>/telemetry",
-                  report_line(level, warn_at, state, acked))
-     ```
-  4) กด **Program to Device** แล้วดูตัวรับที่ subscribe `bento/<ชื่อผู้ใช้>/#` ไว้ (กิจกรรม 3) จบแล้วแก้รหัสผ่านในบรรทัด `mqtt.connect` กลับเป็น `"<รหัสผ่านของฉัน>"` ทันที
 
-     <img src="../../slides/img/dots/s05/field-watch-state.webp" alt="จอเฝ้าเสียง ช่องสถานะ" width="460">
+**เพิ่มเติม B: ส่งค่าจากอุปกรณ์ภาคสนามคาบ 3** เปิดลิงก์ [`s03_field_watch.py`](../s03-eva-sense/examples/s03_field_watch.py) กด **Copy raw file** ข้างปุ่ม **Raw** แล้ววางทับทั้งไฟล์ในแท็บ **Python** (Ctrl+A แล้ว Ctrl+V)
 
-     ช่อง สถานะ คือค่า state ที่จะส่งขึ้น broker
+1) แก้บรรทัด 21 เป็น `DEVICE_ID = "eva-<เลขโต๊ะ>"`
+2) เติมโค้ดนี้ (5 บรรทัด) ใต้บรรทัด 18 `import time, json, ui, lcd, gpio, sensors, mic` (เปลี่ยน `<เลขโต๊ะ>` เป็นของตัวเอง ห้ามซ้ำโต๊ะอื่น):
+   ```python
+   import mqtt
+   mqtt.connect("broker.bentoedge.com", port=8886,
+                client_id="bento-esi-eva-<เลขโต๊ะ>",
+                username="<ชื่อผู้ใช้>", password="<รหัสผ่านของฉัน>",
+                tls=True, keepalive=60)
+   ```
 
-  **ผ่านเมื่อ:** ตัวรับเห็นข้อความทุก 3 วินาที และค่า `state` เปลี่ยนตามเสียง
+3) บรรทัด 175 (ใต้ `# timer 4` หลังเติมโค้ดแล้ว) ลากเลือกเฉพาะข้อความ `print(report_line(level, warn_at, state, acked))` ไม่รวมช่องว่างหน้าบรรทัด แล้ววางทับด้วย:
+   ```python
+   mqtt.publish("bento/<ชื่อผู้ใช้>/eva-<เลขโต๊ะ>/telemetry",
+                report_line(level, warn_at, state, acked))
+   ```
+
+4) กด **Program to Device** แล้วดูตัวรับที่ subscribe `bento/<ชื่อผู้ใช้>/#` ไว้ (กิจกรรม 3) จบแล้วแก้รหัสผ่านในบรรทัด `mqtt.connect` กลับเป็น `"<รหัสผ่านของฉัน>"` ทันที
+
+   <img src="../../slides/img/dots/s05/field-watch-state.webp" alt="จอเฝ้าเสียง ช่องสถานะ" width="460">
+
+   ช่อง สถานะ คือค่า state ที่จะส่งขึ้น broker
+
+**ผ่านเมื่อ:** ตัวรับเห็นข้อความทุก 3 วินาที และค่า `state` เปลี่ยนตามเสียง
 
 ### ด่านของคาบ (โค้ชติ๊ก)
 - [ ] **ด่าน 0** รัน `aiot-s12-04-heartbeat-and-alert` บน Emulator แล้วชี้ได้ว่า beat กับ alert ต่างกันอย่างไร

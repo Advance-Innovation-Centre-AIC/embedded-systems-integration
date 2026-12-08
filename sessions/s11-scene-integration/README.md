@@ -88,24 +88,26 @@
 - **เป้า:** ค่าลูกบิดของ Eva Kit และปุ่ม F1 ของ reTerminal จากตัวอย่างบน BENTO Emulator ไปขึ้นบนชิ้นบอร์ดใน Scene ให้เห็นกับตา กิจกรรมนี้ยังไม่ต้องใช้กติกาในตาราง 4.0
 - **ทาง:** โหมด 1 ของคาบ 9 (Emulator บนเครื่องเดียวกัน) ทางหลัก**ไม่จับคู่ BENTO IDE** (มีทางเลือกจับคู่หลังขั้น 12 ใช้กับ Emulator เท่านั้น โหมด 1 ใช้กับบอร์ดจริงไม่ได้) ใช้ไฟล์ [esi-board-live.bentoscene](esi-board-live.bentoscene) ซึ่งผูกชิ้น Eva Kit ไว้กับหัวข้อ `esi/eva1/state` และชิ้น reTerminal ไว้กับ `esi/rt1/state`
 - **ทาย:** ก่อนมีโปรแกรมไหนส่งข้อความมา การ์ดค่าของสองชิ้นจะขึ้นเลขอะไร หมุนลูกบิดเกิน 70 แล้วชิ้น Eva Kit จะเปลี่ยนอย่างไร
-- **ทำ:**
-  1) บันทึกงานที่เปิดอยู่ใน Scene ก่อน แล้วกด **ไฟล์** › **เปิด…** เลือก `esi-board-live.bentoscene` กด **เปิด** (อย่าดับเบิลคลิกไฟล์จาก Finder หรือ File Explorer)
 
-     <img src="../../slides/img/steps/s11/s11-r5-open-file.webp" alt="เลข 1 เมนู ไฟล์ เปิด เลข 2 ไฟล์ esi-board-live.bentoscene เลข 3 ปุ่ม Open" width="720">
+**ทำ:**
 
-     *① กด **ไฟล์ › เปิด…** ② เลือก `esi-board-live.bentoscene` ③ กด **Open** (ภาพจาก Linux กล่องเลือกไฟล์บน Mac และ Windows หน้าตาต่างกัน)*
+1) บันทึกงานที่เปิดอยู่ใน Scene ก่อน แล้วกด **ไฟล์** › **เปิด…** เลือก `esi-board-live.bentoscene` กด **เปิด** (อย่าดับเบิลคลิกไฟล์จาก Finder หรือ File Explorer)
 
-  2) หาชิ้น Eva Kit: ที่แท็บ **อุปกรณ์** ด้านล่าง A พิมพ์ `Evaluation` ในช่องค้น (ไม่เห็นแถบนี้ กด **B**) B การ์ด **บอร์ด PSoC Edge Evaluation Kit** คือชิ้นนี้ C คลิกชิ้น Eva Kit บนพื้น D แผงขวาบรรทัด **ชนิด** เป็น `board.evakit` และ **รหัสในไฟล์** เป็น `eva1`
+   <img src="../../slides/img/steps/s11/s11-r5-open-file.webp" alt="เลข 1 เมนู ไฟล์ เปิด เลข 2 ไฟล์ esi-board-live.bentoscene เลข 3 ปุ่ม Open" width="720">
 
-     <img src="../../slides/img/steps/s11/s11-r6-place-1-lettered.webp" alt="จุด A ช่องค้น Evaluation จุด B การ์ดบอร์ด จุด C ชิ้น Eva Kit บนพื้น จุด D ชนิด board.evakit" width="720">
+   *① กด **ไฟล์ › เปิด…** ② เลือก `esi-board-live.bentoscene` ③ กด **Open** (ภาพจาก Linux กล่องเลือกไฟล์บน Mac และ Windows หน้าตาต่างกัน)*
 
-     *A พิมพ์ในช่องค้น B การ์ดที่เจอ C คลิกชิ้นบนพื้น D แผงขวาบอกชนิด `board.evakit`*
+2) หาชิ้น Eva Kit: ที่แท็บ **อุปกรณ์** ด้านล่าง A พิมพ์ `Evaluation` ในช่องค้น (ไม่เห็นแถบนี้ กด **B**) B การ์ด **บอร์ด PSoC Edge Evaluation Kit** คือชิ้นนี้ C คลิกชิ้น Eva Kit บนพื้น D แผงขวาบรรทัด **ชนิด** เป็น `board.evakit` และ **รหัสในไฟล์** เป็น `eva1`
 
-  3) หาชิ้น reTerminal: A พิมพ์ `reTerminal` B การ์ด **เกตเวย์ BENTO IIoT (reTerminal)** ที่มีป้าย TESAIoT (ไม่ใช่ **จอ reTerminal (เกตเวย์ HMI)**) C คลิกชิ้น reTerminal D **ชนิด** เป็น `board.reterminal` และ **รหัสในไฟล์** เป็น `rt1`
+   <img src="../../slides/img/steps/s11/s11-r6-place-1-lettered.webp" alt="จุด A ช่องค้น Evaluation จุด B การ์ดบอร์ด จุด C ชิ้น Eva Kit บนพื้น จุด D ชนิด board.evakit" width="720">
 
-     <img src="../../slides/img/steps/s11/s11-r6-place-2-lettered.webp" alt="จุด A ช่องค้น reTerminal จุด B การ์ดเกตเวย์ จุด C ชิ้น reTerminal ป้ายไม่ส่งข้อมูล จุด D ชนิด board.reterminal" width="720">
+   *A พิมพ์ในช่องค้น B การ์ดที่เจอ C คลิกชิ้นบนพื้น D แผงขวาบอกชนิด `board.evakit`*
 
-     *A พิมพ์ในช่องค้น B การ์ดที่มีป้าย TESAIoT C คลิกชิ้นบนพื้น D แผงขวาบอกชนิด `board.reterminal`*
+3) หาชิ้น reTerminal: A พิมพ์ `reTerminal` B การ์ด **เกตเวย์ BENTO IIoT (reTerminal)** ที่มีป้าย TESAIoT (ไม่ใช่ **จอ reTerminal (เกตเวย์ HMI)**) C คลิกชิ้น reTerminal D **ชนิด** เป็น `board.reterminal` และ **รหัสในไฟล์** เป็น `rt1`
+
+   <img src="../../slides/img/steps/s11/s11-r6-place-2-lettered.webp" alt="จุด A ช่องค้น reTerminal จุด B การ์ดเกตเวย์ จุด C ชิ้น reTerminal ป้ายไม่ส่งข้อมูล จุด D ชนิด board.reterminal" width="720">
+
+   *A พิมพ์ในช่องค้น B การ์ดที่มีป้าย TESAIoT C คลิกชิ้นบนพื้น D แผงขวาบอกชนิด `board.reterminal`*
 
 #### 4) เลือกโหมด 1 แล้วคัดลอก 5 บรรทัด (ขั้น 5–12)
 

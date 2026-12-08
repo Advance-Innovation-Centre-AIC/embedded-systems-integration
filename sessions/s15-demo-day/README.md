@@ -132,25 +132,26 @@
 - **ใช้จริงที่ไหน:** ช่างเปิดเครื่องที่หน้างานให้พร้อมก่อนผู้จัดการมาดู
 - **ตัวอย่าง:** `hmi-logistics-scene-basic` (หรือ MVP ของสายเรา)
 - **ทาย:** จากเปิดฝาโน้ตบุ๊กจนพูดประโยคแรก ขั้นไหนกินเวลามากที่สุด
-- **ทำ:** (ก่อนจับเวลา: ต่อโปรเจกเตอร์ เปิดแอปของเราใน **Chrome** บนมือถือ (สไลด์คาบ 12 หน้า "กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene") แล้ววางใต้กล้องเอกสาร และวาง 5 บรรทัดจากแผง **ต่อบอร์ด** ในไฟล์ MVP ตามหัวข้อ "ซ้อมแก้สด" ข้อ 5–11)
 
-  1) ใน **BENTO Scene** แถบบน กด **เปลี่ยนระบบ**
+**ทำ:** (ก่อนจับเวลา: ต่อโปรเจกเตอร์ เปิดแอปของเราใน **Chrome** บนมือถือ (สไลด์คาบ 12 หน้า "กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene") แล้ววางใต้กล้องเอกสาร และวาง 5 บรรทัดจากแผง **ต่อบอร์ด** ในไฟล์ MVP ตามหัวข้อ "ซ้อมแก้สด" ข้อ 5–11)
 
-     <img src="../../slides/img/steps/s15/s15-a1-1-change.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 1" width="640">
+1) ใน **BENTO Scene** แถบบน กด **เปลี่ยนระบบ**
 
-  2) ใน **BENTO Scene** กด **ศูนย์กระจายสินค้าห้องเย็น** (สายอื่นกดระบบของสายตัวเอง)
+   <img src="../../slides/img/steps/s15/s15-a1-1-change.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 1" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-a1-2-pick.webp" alt="รายการระบบของ Scene เลข 2" width="640">
+2) ใน **BENTO Scene** กด **ศูนย์กระจายสินค้าห้องเย็น** (สายอื่นกดระบบของสายตัวเอง)
 
-  3) ใน **BENTO IDE** (ไฟล์ MVP เปิดและต่อบอร์ดไว้แล้ว) กด **Program to Device**
+   <img src="../../slides/img/steps/s15/s15-a1-2-pick.webp" alt="รายการระบบของ Scene เลข 2" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-a1-3-program.webp" alt="ปุ่ม Program to Device เลข 3" width="640">
+3) ใน **BENTO IDE** (ไฟล์ MVP เปิดและต่อบอร์ดไว้แล้ว) กด **Program to Device**
 
-  4) ใน **BENTO Scene** อ่านช่อง **คำนำหน้าหัวข้อ** แล้วพูดชื่อสายและ PREFIX
+   <img src="../../slides/img/steps/s15/s15-a1-3-program.webp" alt="ปุ่ม Program to Device เลข 3" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-a1-4-prefix.webp" alt="ช่องคำนำหน้าหัวข้อในแผงต่อบอร์ด เลข 4" width="570">
+4) ใน **BENTO Scene** อ่านช่อง **คำนำหน้าหัวข้อ** แล้วพูดชื่อสายและ PREFIX
 
-     *ภาพจาก BENTO Scene และ BENTO IDE BENTO Scene 0.7.4 ระบบห้องเย็น สายอื่นชื่อระบบและ PREFIX จะต่างจากภาพ*
+   <img src="../../slides/img/steps/s15/s15-a1-4-prefix.webp" alt="ช่องคำนำหน้าหัวข้อในแผงต่อบอร์ด เลข 4" width="570">
+
+   *ภาพจาก BENTO Scene และ BENTO IDE BENTO Scene 0.7.4 ระบบห้องเย็น สายอื่นชื่อระบบและ PREFIX จะต่างจากภาพ*
 
 - **ควรเห็น:** จอ Eva Kit ขึ้นหน้าจอ MVP ของเรา และรายการ **บอร์ด** ขึ้นชื่อบอร์ดกับคำว่า **ต่ออยู่**
 - **บอร์ดมีปัญหา:** ทำข้อ 1–4 ด้วย BENTO Emulator ได้ครบ จอ reTerminal เปิดจอเดียวกันใน Emulator แทน
@@ -162,98 +163,101 @@
 - **ใช้จริงที่ไหน:** ผู้จัดการคลังต้องรู้ว่าระบบช่วยใคร ก่อนตัดสินใจใช้
 - **ตัวอย่าง:** เล่าจากห้องแช่แข็งของ `hmi-logistics-scene-basic` (หรือหน้างานของ MVP เรา)
 - **ทาย:** ถ้ากรรมการเห็นแค่สไลด์สายโซ่ เขาจะบอกได้ไหมว่าเราใช้บอร์ดจริงหรือ Emulator
-- **ทำ:**
 
-  <img src="../../slides/img/steps/s15/s15-a2-slides.svg" alt="สไลด์ปัญหาและผู้ใช้ เลข 1 สไลด์ผังข้อมูล 4 ชิ้น เลข 2 และแถบโหมดกับที่มาของค่า เลข 3" width="560">
+**ทำ:**
 
-  *แผนภาพของคอร์ส ตัวอย่างหน้าสไลด์ของทีม ไม่ใช่หน้าจอแอป เลขในภาพคือขั้นข้างล่าง*
+<img src="../../slides/img/steps/s15/s15-a2-slides.svg" alt="สไลด์ปัญหาและผู้ใช้ เลข 1 สไลด์ผังข้อมูล 4 ชิ้น เลข 2 และแถบโหมดกับที่มาของค่า เลข 3" width="560">
 
-  1) ที่โน้ตบุ๊ก ใน**โปรแกรมสไลด์** กดสไลด์ "ปัญหาและผู้ใช้" แล้วพูด 1 ประโยคจากบันทึก Empathize
-  2) ที่โน้ตบุ๊ก ใน**โปรแกรมสไลด์** กดสไลด์ "ผังข้อมูล 4 ชิ้น" แล้วชี้ทีละกล่อง จาก I/O ถึง Scene
-  3) ที่จอเดิม บอกโหมดที่ใช้ และค่าไหนมาจากบอร์ด ค่าไหน Scene จำลอง
+*แผนภาพของคอร์ส ตัวอย่างหน้าสไลด์ของทีม ไม่ใช่หน้าจอแอป เลขในภาพคือขั้นข้างล่าง*
+
+1) ที่โน้ตบุ๊ก ใน**โปรแกรมสไลด์** กดสไลด์ "ปัญหาและผู้ใช้" แล้วพูด 1 ประโยคจากบันทึก Empathize
+2) ที่โน้ตบุ๊ก ใน**โปรแกรมสไลด์** กดสไลด์ "ผังข้อมูล 4 ชิ้น" แล้วชี้ทีละกล่อง จาก I/O ถึง Scene
+3) ที่จอเดิม บอกโหมดที่ใช้ และค่าไหนมาจากบอร์ด ค่าไหน Scene จำลอง
 
 - **ควรเห็น:** กรรมการตามสายโซ่ได้: ผู้ใช้ → ค่าวิ่งทางไหน → ใครเตือน
 - **บอร์ดมีปัญหา:** ถ้าใช้ Emulator ให้บอกว่าโหมดคือ "Emulator บนเครื่องเดียวกัน"
 - **ผ่านเมื่อ:** จบภายใน 1:00 พูดถึงผู้ใช้ก่อนพูดถึงบอร์ด และบอกชื่อโหมด
-- **ถ้าไม่เห็นแบบนี้:** ไม่รู้จะเปิดอย่างไร ให้เริ่มด้วย "<บทบาทผู้ใช้> เสีย <อะไร> เพราะ <อะไร>" ถ้าเล่าไม่จบใน 1 นาที ใช้ POV จากใบงาน DT ขั้น 2 และอ่านจากการ์ดได้ ไม่แน่ใจว่าใช้โหมดไหน ทำ 2 ขั้นนี้ แล้วอ่านชื่อการ์ดที่เลือกอยู่
 
-  1) ใน **BENTO Scene** แถบบนขวาสุด กด **ตั้งค่า**
+**ถ้าไม่เห็นแบบนี้:** ไม่รู้จะเปิดอย่างไร ให้เริ่มด้วย "<บทบาทผู้ใช้> เสีย <อะไร> เพราะ <อะไร>" ถ้าเล่าไม่จบใน 1 นาที ใช้ POV จากใบงาน DT ขั้น 2 และอ่านจากการ์ดได้ ไม่แน่ใจว่าใช้โหมดไหน ทำ 2 ขั้นนี้ แล้วอ่านชื่อการ์ดที่เลือกอยู่
 
-     <img src="../../slides/img/steps/s15/s15-m-1-settings.webp" alt="ปุ่ม ตั้งค่า เลข 1" width="420">
+1) ใน **BENTO Scene** แถบบนขวาสุด กด **ตั้งค่า**
 
-  2) ใน **BENTO Scene** หน้าต่างตั้งค่า กด **ตัวช่วยตั้งค่า**
+   <img src="../../slides/img/steps/s15/s15-m-1-settings.webp" alt="ปุ่ม ตั้งค่า เลข 1" width="420">
 
-     <img src="../../slides/img/steps/s15/s15-m-2-helper.webp" alt="ปุ่ม ตัวช่วยตั้งค่า เลข 2" width="420">
+2) ใน **BENTO Scene** หน้าต่างตั้งค่า กด **ตัวช่วยตั้งค่า**
+
+   <img src="../../slides/img/steps/s15/s15-m-2-helper.webp" alt="ปุ่ม ตัวช่วยตั้งค่า เลข 2" width="420">
 
 
-  <img src="../../slides/img/steps/s15/s15-crop-mode-card.webp" alt="การ์ดโหมดบอร์ดจริงใน Wi-Fi เดียวกัน ในตัวช่วยตั้งค่าของ Scene" width="420">
+<img src="../../slides/img/steps/s15/s15-crop-mode-card.webp" alt="การ์ดโหมดบอร์ดจริงใน Wi-Fi เดียวกัน ในตัวช่วยตั้งค่าของ Scene" width="420">
 
-  *② การ์ด "บอร์ดจริงใน Wi-Fi เดียวกัน" อ่านชื่อการ์ดแบบนี้แล้วบอกกรรมการ*
+*② การ์ด "บอร์ดจริงใน Wi-Fi เดียวกัน" อ่านชื่อการ์ดแบบนี้แล้วบอกกรรมการ*
 
 ### กิจกรรม 3 สาธิตสดครบเส้นทาง
 - **เป้า:** กรรมการเห็นระบบทำงานตรงหน้า
 - **ใช้จริงที่ไหน:** คนติดในห้องแช่แข็ง ระบบต้องเตือนทุกครั้ง และต้องไม่เตือนมั่ว
 - **ตัวอย่าง:** `hmi-logistics-scene-basic` ภารกิจ `man_trap` (ตัวซ้อม) หรือ MVP ของสายเรา
 - **ทาย:** ค่ากระโดดขึ้นครั้งเดียว จอของเราจะเตือนไหม เพราะบรรทัดไหน
-- **ทำ:**
 
-  1) ใน **BENTO IDE** กด **Program to Device** (ไฟล์ที่วาง 5 บรรทัดแล้ว)
+**ทำ:**
 
-     <img src="../../slides/img/steps/s15/s15-a3-1-program.webp" alt="ปุ่ม Program to Device เลข 1" width="640">
+1) ใน **BENTO IDE** กด **Program to Device** (ไฟล์ที่วาง 5 บรรทัดแล้ว)
 
-  2) ใน **BENTO Scene** แผงล่างขวา กดแท็บ **ภารกิจ**
+   <img src="../../slides/img/steps/s15/s15-a3-1-program.webp" alt="ปุ่ม Program to Device เลข 1" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-a3-2-mission.webp" alt="แท็บภารกิจ เลข 2 และปุ่มเริ่ม เลข 3" width="504">
+2) ใน **BENTO Scene** แผงล่างขวา กดแท็บ **ภารกิจ**
 
-  3) ใน **BENTO Scene** แถว **คนติดในห้องแช่แข็ง** กด **เริ่ม**
+   <img src="../../slides/img/steps/s15/s15-a3-2-mission.webp" alt="แท็บภารกิจ เลข 2 และปุ่มเริ่ม เลข 3" width="504">
 
-     <img src="../../slides/img/steps/s15/s15-a3-3-start.webp" alt="ปุ่ม เริ่ม ของแถวคนติดในห้องแช่แข็ง เลข 3" width="640">
+3) ใน **BENTO Scene** แถว **คนติดในห้องแช่แข็ง** กด **เริ่ม**
 
-  4) ที่จอ **Eva Kit** ชี้การ์ดสถานะ ตอนเกิดเหตุจะเปลี่ยนจาก "ทุกห้องปกติ" เป็นคำเตือน
+   <img src="../../slides/img/steps/s15/s15-a3-3-start.webp" alt="ปุ่ม เริ่ม ของแถวคนติดในห้องแช่แข็ง เลข 3" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-a3-4-alarm.webp" alt="การ์ดสถานะบนจอ HMI ห้องเย็น ภาพก่อนเกิดเหตุ เลข 4" width="565">
+4) ที่จอ **Eva Kit** ชี้การ์ดสถานะ ตอนเกิดเหตุจะเปลี่ยนจาก "ทุกห้องปกติ" เป็นคำเตือน
 
-     **→ ควรเห็น:** การ์ดภารกิจขึ้น **ผ่าน** **บอร์ดมีปัญหา:** ใน **BENTO IDE** กด **Run on Emulator** แทนขั้น 1  
-     *ภาพจาก BENTO IDE, BENTO Scene 0.7.4 และ BENTO Emulator ภาพข้อ 4 คือการ์ดตอนปกติ ก่อนเกิดเหตุ*  
+   <img src="../../slides/img/steps/s15/s15-a3-4-alarm.webp" alt="การ์ดสถานะบนจอ HMI ห้องเย็น ภาพก่อนเกิดเหตุ เลข 4" width="565">
 
-  5) ใน **BENTO IDE** แถบบน กด **Examples**
+   **→ ควรเห็น:** การ์ดภารกิจขึ้น **ผ่าน** **บอร์ดมีปัญหา:** ใน **BENTO IDE** กด **Run on Emulator** แทนขั้น 1  
+   *ภาพจาก BENTO IDE, BENTO Scene 0.7.4 และ BENTO Emulator ภาพข้อ 4 คือการ์ดตอนปกติ ก่อนเกิดเหตุ*  
 
-     <img src="../../slides/img/steps/s15/s15-a3-5-examples.webp" alt="ปุ่ม Examples เลข 5" width="640">
+5) ใน **BENTO IDE** แถบบน กด **Examples**
 
-  6) ใน **BENTO IDE** ช่องค้นหา พิมพ์ `aiot-s12-02-confirm-n`
+   <img src="../../slides/img/steps/s15/s15-a3-5-examples.webp" alt="ปุ่ม Examples เลข 5" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-a3-6-search.webp" alt="ช่องค้นหา เลข 6 และการ์ดตัวอย่าง เลข 7" width="640">
+6) ใน **BENTO IDE** ช่องค้นหา พิมพ์ `aiot-s12-02-confirm-n`
 
-  7) ใน **BENTO IDE** กดการ์ด **Capstone · คาบ 12 · 02. ยืนยัน N รอบก่อนเปลี่ยนสถานะ**
-  8) ใน **BENTO IDE** กด **Open in Python**
+   <img src="../../slides/img/steps/s15/s15-a3-6-search.webp" alt="ช่องค้นหา เลข 6 และการ์ดตัวอย่าง เลข 7" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-a3-8-open.webp" alt="ปุ่ม Open in Python เลข 8" width="640">
+7) ใน **BENTO IDE** กดการ์ด **Capstone · คาบ 12 · 02. ยืนยัน N รอบก่อนเปลี่ยนสถานะ**
+8) ใน **BENTO IDE** กด **Open in Python**
 
-     **→ ควรเห็น:** โค้ดของตัวอย่างขึ้นในตัวแก้โค้ด  
-     *ภาพจาก BENTO IDE*  
+   <img src="../../slides/img/steps/s15/s15-a3-8-open.webp" alt="ปุ่ม Open in Python เลข 8" width="640">
 
-  9) ใน **BENTO IDE** กด **Program to Device**
+   **→ ควรเห็น:** โค้ดของตัวอย่างขึ้นในตัวแก้โค้ด  
+   *ภาพจาก BENTO IDE*  
 
-     <img src="../../slides/img/steps/s15/s15-a3-9-program.webp" alt="ปุ่ม Program to Device เลข 9" width="640">
+9) ใน **BENTO IDE** กด **Program to Device**
 
-  10) ที่จอ **Eva Kit** รอจนจบรอบ แล้วอ่านตัวเลข **เปลี่ยนแล้ว** สองช่อง
+   <img src="../../slides/img/steps/s15/s15-a3-9-program.webp" alt="ปุ่ม Program to Device เลข 9" width="640">
 
-      <img src="../../slides/img/steps/s15/s15-a3-10-count.webp" alt="ตัวเลขเปลี่ยนแล้ว เชื่อทันที 6 ยืนยัน 3 รอบ 1 เลข 10" width="640">
+10) ที่จอ **Eva Kit** รอจนจบรอบ แล้วอ่านตัวเลข **เปลี่ยนแล้ว** สองช่อง
 
-     ① `if streak >= CONFIRM_N and pending != state:` → เลข **เปลี่ยนแล้ว** ฝั่ง "ยืนยัน 3 รอบ" ขยับเมื่อผ่านบรรทัดนี้เท่านั้น  
+    <img src="../../slides/img/steps/s15/s15-a3-10-count.webp" alt="ตัวเลขเปลี่ยนแล้ว เชื่อทันที 6 ยืนยัน 3 รอบ 1 เลข 10" width="640">
 
-     **→ ควรเห็น:** "เชื่อทันที" เปลี่ยนบ่อยกว่า "ยืนยัน 3 รอบ" (ในภาพ 6 ต่อ 1) แล้วชี้บรรทัดที่ยืนยันในโค้ด  
-     *ภาพจาก BENTO Emulator*  
+   ① `if streak >= CONFIRM_N and pending != state:` → เลข **เปลี่ยนแล้ว** ฝั่ง "ยืนยัน 3 รอบ" ขยับเมื่อผ่านบรรทัดนี้เท่านั้น  
 
-  11) ใน **Chrome** บนมือถือ (แอปของเรา) ชี้ค่าบนการ์ด ว่าตรงกับจอบอร์ด
+   **→ ควรเห็น:** "เชื่อทันที" เปลี่ยนบ่อยกว่า "ยืนยัน 3 รอบ" (ในภาพ 6 ต่อ 1) แล้วชี้บรรทัดที่ยืนยันในโค้ด  
+   *ภาพจาก BENTO Emulator*  
 
-      <img src="../../slides/img/steps/s15/s15-a3-11-phone.webp" alt="แอปมือถือกับจอ HMI ขึ้นค่าเดียวกัน เลข 11" width="485">
+11) ใน **Chrome** บนมือถือ (แอปของเรา) ชี้ค่าบนการ์ด ว่าตรงกับจอบอร์ด
 
-  12) ใน **Chrome** บนมือถือ (แอปของเรา โหมด scene) กด **รับทราบเตือน**
+    <img src="../../slides/img/steps/s15/s15-a3-11-phone.webp" alt="แอปมือถือกับจอ HMI ขึ้นค่าเดียวกัน เลข 11" width="485">
 
-      <img src="../../slides/img/steps/s15/s15-a3-12-ack.webp" alt="ปุ่ม รับทราบเตือน ในแอป เลข 12" width="475">
+12) ใน **Chrome** บนมือถือ (แอปของเรา โหมด scene) กด **รับทราบเตือน**
 
-     *ภาพจากตัวจำลอง (ป้าย SIM) และโหมดสาธิตของแอป (ข้อมูลจำลอง)*
+    <img src="../../slides/img/steps/s15/s15-a3-12-ack.webp" alt="ปุ่ม รับทราบเตือน ในแอป เลข 12" width="475">
+
+   *ภาพจากตัวจำลอง (ป้าย SIM) และโหมดสาธิตของแอป (ข้อมูลจำลอง)*
 
 - **ควรเห็น:** ข้อ 3 การ์ดภารกิจขึ้น **ผ่าน** และข้อ 12 แอปบอกว่าบอร์ดรับคำสั่งแล้ว
 - **บอร์ดมีปัญหา:** ข้อ 1–10 ทำบน BENTO Emulator กับ Scene (กด **Run on Emulator** แทน **Program to Device**) ข้อ 11–12 ใช้คลิปสำรองแล้วบอกว่าช่วงไหน
@@ -265,37 +269,38 @@
 - **ใช้จริงที่ไหน:** เน็ตโรงงานหลุดตอนดึก จอหน้างานต้องบอกว่าค่าไม่สด ไม่ใช่โชว์ค่าเก่าเหมือนปกติ
 - **ตัวอย่าง:** `aiot-s12-05-hmi-survives-offline` (ใช้ได้กับ Eva Kit) หรือจอ MVP ของเรา
 - **ทาย:** ถอดเน็ตแล้ว จอของเราจะเปลี่ยนตรงไหนก่อน
-- **ทำ:**
 
-  1) ที่**มือถือ** ใน **การตั้งค่า** ปิดสวิตช์ฮอตสปอตที่แชร์ให้ Eva Kit
+**ทำ:**
 
-     <img src="../../slides/img/steps/s15/s15-a4-1-hotspot.svg" alt="แผนภาพสวิตช์ฮอตสปอตบนมือถือ เลข 1" width="520">
+1) ที่**มือถือ** ใน **การตั้งค่า** ปิดสวิตช์ฮอตสปอตที่แชร์ให้ Eva Kit
 
-  2) ที่จอ **Eva Kit** ดูว่าจอบอกว่าพังตรงไหน: ป้าย `net:` และตัวนับ `ส่งไม่ออก:`
+   <img src="../../slides/img/steps/s15/s15-a4-1-hotspot.svg" alt="แผนภาพสวิตช์ฮอตสปอตบนมือถือ เลข 1" width="520">
 
-     <img src="../../slides/img/steps/s15/s15-crop-offline-dots.webp" alt="ป้าย net และตัวนับ ส่งไม่ออก เลข 2" width="640">
+2) ที่จอ **Eva Kit** ดูว่าจอบอกว่าพังตรงไหน: ป้าย `net:` และตัวนับ `ส่งไม่ออก:`
 
-     ① `l_net.text("net: offline")` → ป้าย net เปลี่ยนจาก online (ภาพ ①)  
-     ② `l_miss.text("ส่งไม่ออก: " + str(missed))` → ตัวนับเพิ่ม (ภาพ ②)  
+   <img src="../../slides/img/steps/s15/s15-crop-offline-dots.webp" alt="ป้าย net และตัวนับ ส่งไม่ออก เลข 2" width="640">
 
-     **→ ควรเห็น:** ป้ายเปลี่ยนเป็น `net: offline` และตัวนับเพิ่ม ตัวอย่างนี้ไม่ต่อกลับเอง (ดู `aiot-s12-03-reconnect-backoff`)  
-     *ภาพจาก BENTO Emulator (ก่อนถอดเน็ต)*  
+   ① `l_net.text("net: offline")` → ป้าย net เปลี่ยนจาก online (ภาพ ①)  
+   ② `l_miss.text("ส่งไม่ออก: " + str(missed))` → ตัวนับเพิ่ม (ภาพ ②)  
 
-  3) ที่โน้ตบุ๊ก ใน**โปรแกรมสไลด์** กดสไลด์ภาพก่อนและหลังของเรา แล้วเล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้
+   **→ ควรเห็น:** ป้ายเปลี่ยนเป็น `net: offline` และตัวนับเพิ่ม ตัวอย่างนี้ไม่ต่อกลับเอง (ดู `aiot-s12-03-reconnect-backoff`)  
+   *ภาพจาก BENTO Emulator (ก่อนถอดเน็ต)*  
 
-     <img src="../../slides/img/steps/s15/s15-a4-3-before-after.webp" alt="ตัวอย่างจอหลังแก้ เลข 3" width="360">
+3) ที่โน้ตบุ๊ก ใน**โปรแกรมสไลด์** กดสไลด์ภาพก่อนและหลังของเรา แล้วเล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้
 
-  4) ใน **BENTO IDE** กด **Open Project** เปิดไฟล์ `.zip` ของ MVP เรากลับมา แล้วชี้ของที่ฉันทำเอง 3 อย่างในโค้ด
+   <img src="../../slides/img/steps/s15/s15-a4-3-before-after.webp" alt="ตัวอย่างจอหลังแก้ เลข 3" width="360">
 
-     <img src="../../slides/img/steps/s15/s15-a4-4-code.webp" alt="ปุ่ม Open Project เลข 4 และบรรทัดโค้ดในตัวแก้โค้ด" width="640">
+4) ใน **BENTO IDE** กด **Open Project** เปิดไฟล์ `.zip` ของ MVP เรากลับมา แล้วชี้ของที่ฉันทำเอง 3 อย่างในโค้ด
 
-     ① `a.append("man_trap_FZ2")` → Scene เห็นคำเตือนชื่อนี้ แล้วภารกิจจึง **ผ่าน**  
+   <img src="../../slides/img/steps/s15/s15-a4-4-code.webp" alt="ปุ่ม Open Project เลข 4 และบรรทัดโค้ดในตัวแก้โค้ด" width="640">
 
-     *ภาพจาก BENTO Emulator และ BENTO IDE เป็นตัวอย่าง ของเราใช้ภาพและโค้ดของเราเอง*
+   ① `a.append("man_trap_FZ2")` → Scene เห็นคำเตือนชื่อนี้ แล้วภารกิจจึง **ผ่าน**  
 
-  **บอร์ดต่อ Wi-Fi ของห้อง (ห้ามปิดเราเตอร์) หรือบอร์ดมีปัญหา (ทำแทนข้อ 1):** ใน **BENTO IDE** เปิด `aiot-s10-03-connect-and-publish` ปล่อยชื่อผู้ใช้และรหัสผ่านเป็นตัวยึดเดิม กด **Run on Emulator** ชี้บรรทัด "2) broker ปฏิเสธ"
+   *ภาพจาก BENTO Emulator และ BENTO IDE เป็นตัวอย่าง ของเราใช้ภาพและโค้ดของเราเอง*
 
-  <img src="../../slides/img/steps/s15/s15-crop-broker-refused.webp" alt="จอ Emulator ของ aiot-s10-03 ขั้น 2 broker ปฏิเสธ" width="600">
+**บอร์ดต่อ Wi-Fi ของห้อง (ห้ามปิดเราเตอร์) หรือบอร์ดมีปัญหา (ทำแทนข้อ 1):** ใน **BENTO IDE** เปิด `aiot-s10-03-connect-and-publish` ปล่อยชื่อผู้ใช้และรหัสผ่านเป็นตัวยึดเดิม กด **Run on Emulator** ชี้บรรทัด "2) broker ปฏิเสธ"
+
+<img src="../../slides/img/steps/s15/s15-crop-broker-refused.webp" alt="จอ Emulator ของ aiot-s10-03 ขั้น 2 broker ปฏิเสธ" width="600">
 
 - **ควรเห็น:** จอไม่ค้างและบอกว่าพังตรงไหน บนบอร์ดจริงตัวนับบรรทัด 158 `ส่งไม่ออก:` เพิ่มขึ้นตอนเน็ตหลุด ใน Emulator จอขึ้น "2) broker ปฏิเสธ"
 - **บอร์ดมีปัญหา:** ใช้ทาง Emulator ในข้อ 1 การถอดเน็ตทำได้บนบอร์ดจริงเท่านั้น ใน **BENTO IDE** อ่านบรรทัด 111–113 และ 150–156 ของ `aiot-s12-05-hmi-survives-offline` ว่าป้ายเปลี่ยนเมื่อไร
@@ -308,21 +313,22 @@
 - **เป้า:** ให้กรรมการเห็นว่าเราอธิบายโค้ดเองได้และแก้เองได้
 - **ใช้จริงที่ไหน:** ชื่อเตือนผิดตัวเดียว ระบบเฝ้าระวังก็มองไม่เห็นเหตุ คนซ่อมต้องหาและแก้ได้เร็ว
 - **ตัวอย่าง:** ตัวซ้อมด้านล่าง ( `man_trap` ) หรือโค้ดของ MVP เรา
-- **ทำ:** ฟังคำถามให้จบ ตอบด้วยคำของตัวเองอย่างน้อย 1 ข้อเรื่องโค้ด ถ้ากรรมการขอให้แก้ ทำตามนี้
 
-  1) ใน **BENTO IDE** แก้ 1 จุดตามที่กรรมการขอ
+**ทำ:** ฟังคำถามให้จบ ตอบด้วยคำของตัวเองอย่างน้อย 1 ข้อเรื่องโค้ด ถ้ากรรมการขอให้แก้ ทำตามนี้
 
-     <img src="../../slides/img/steps/s15/s15-q-1-edit.webp" alt="ตัวอย่างบรรทัดที่แก้ในตัวแก้โค้ด เลข 1" width="640">
+1) ใน **BENTO IDE** แก้ 1 จุดตามที่กรรมการขอ
 
-  2) ใน **BENTO IDE** กด **Program to Device**
+   <img src="../../slides/img/steps/s15/s15-q-1-edit.webp" alt="ตัวอย่างบรรทัดที่แก้ในตัวแก้โค้ด เลข 1" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-q-2-program.webp" alt="ปุ่ม Program to Device เลข 2" width="640">
+2) ใน **BENTO IDE** กด **Program to Device**
 
-  3) ที่จอ **Eva Kit** อ่านผล แล้วบอกว่าตรงกับที่แก้อย่างไร
+   <img src="../../slides/img/steps/s15/s15-q-2-program.webp" alt="ปุ่ม Program to Device เลข 2" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-q-3-result.webp" alt="จอ HMI ที่อ่านผล เลข 3" width="565">
+3) ที่จอ **Eva Kit** อ่านผล แล้วบอกว่าตรงกับที่แก้อย่างไร
 
-     *ภาพจาก BENTO IDE และ BENTO Emulator*
+   <img src="../../slides/img/steps/s15/s15-q-3-result.webp" alt="จอ HMI ที่อ่านผล เลข 3" width="565">
+
+   *ภาพจาก BENTO IDE และ BENTO Emulator*
 
 - **ควรเห็น:** ผลบนจอเปลี่ยนตามที่แก้
 - **บอร์ดมีปัญหา:** รันบน BENTO Emulator (กด **Run on Emulator** กับไฟล์เดียวกัน)
@@ -332,157 +338,158 @@
 #### ซ้อมแก้สด 2 นาที: ทำให้ภารกิจ `man_trap` ไม่ผ่าน แล้วแก้กลับ
 - **ต่อจากคาบ 10:** คาบ 10 เราแก้ชื่อคำเตือน 1 ตัวอักษรให้ภารกิจไม่ผ่านมาแล้ว (กับ `hmi-pos-scene-basic`) วันนี้ซ้อมวิธีเดียวกันเป็นแก้สดจับเวลา 2 นาที บนจอของสายเรา
 - **ตัวอย่าง:** `hmi-logistics-scene-basic`
-- **ทำ:** ขั้น 1–18 เตรียมก่อนจับเวลา จับเวลาตั้งแต่ขั้น 19 ถึง 28
 
-  1) ใน **BENTO IDE** แถบบน กด **Examples**
+**ทำ:** ขั้น 1–18 เตรียมก่อนจับเวลา จับเวลาตั้งแต่ขั้น 19 ถึง 28
 
-     <img src="../../slides/img/steps/s15/s15-lg-01-examples.webp" alt="ปุ่ม Examples บนแถบของ BENTO IDE เลข 1" width="640">
+1) ใน **BENTO IDE** แถบบน กด **Examples**
 
-  2) ใน **BENTO IDE** ช่องค้นหาซ้ายบน พิมพ์ `hmi-logistics-scene-basic`
+   <img src="../../slides/img/steps/s15/s15-lg-01-examples.webp" alt="ปุ่ม Examples บนแถบของ BENTO IDE เลข 1" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-lg-02-search.webp" alt="ช่องค้นหา เลข 2 และการ์ดตัวอย่างห้องเย็น เลข 3 ใน Example Explorer เลข 2" width="640">
+2) ใน **BENTO IDE** ช่องค้นหาซ้ายบน พิมพ์ `hmi-logistics-scene-basic`
 
-  3) ใน **BENTO IDE** กดการ์ด **Smart HMI: ห้องเย็น + BENTO Scene แบบพื้นฐาน**
-  4) ใน **BENTO IDE** มุมล่างขวา กด **Open in Python**
+   <img src="../../slides/img/steps/s15/s15-lg-02-search.webp" alt="ช่องค้นหา เลข 2 และการ์ดตัวอย่างห้องเย็น เลข 3 ใน Example Explorer เลข 2" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-lg-04-open.webp" alt="ปุ่ม Open in Python ใต้ภาพตัวอย่าง เลข 4" width="640">
+3) ใน **BENTO IDE** กดการ์ด **Smart HMI: ห้องเย็น + BENTO Scene แบบพื้นฐาน**
+4) ใน **BENTO IDE** มุมล่างขวา กด **Open in Python**
 
-     **→ ควรเห็น:** โค้ดของตัวอย่างขึ้นในตัวแก้โค้ด  
-     *ภาพจาก BENTO IDE*  
+   <img src="../../slides/img/steps/s15/s15-lg-04-open.webp" alt="ปุ่ม Open in Python ใต้ภาพตัวอย่าง เลข 4" width="640">
 
-  5) สลับไปหน้าต่าง **BENTO Scene**
+   **→ ควรเห็น:** โค้ดของตัวอย่างขึ้นในตัวแก้โค้ด  
+   *ภาพจาก BENTO IDE*  
 
-     <img src="../../slides/img/steps/s15/s15-lg-05-to-scene.webp" alt="หัวหน้าต่าง BENTO Scene เลข 5" width="576">
+5) สลับไปหน้าต่าง **BENTO Scene**
 
-  6) ใน **BENTO Scene** แถบบน กด **เปลี่ยนระบบ**
+   <img src="../../slides/img/steps/s15/s15-lg-05-to-scene.webp" alt="หัวหน้าต่าง BENTO Scene เลข 5" width="576">
 
-     <img src="../../slides/img/steps/s15/s15-lg-06-change.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 6" width="640">
+6) ใน **BENTO Scene** แถบบน กด **เปลี่ยนระบบ**
 
-  7) ใน **BENTO Scene** รายการระบบ กด **ศูนย์กระจายสินค้าห้องเย็น**
+   <img src="../../slides/img/steps/s15/s15-lg-06-change.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 6" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-lg-07-pick.webp" alt="การ์ดศูนย์กระจายสินค้าห้องเย็นในรายการระบบ เลข 7" width="640">
+7) ใน **BENTO Scene** รายการระบบ กด **ศูนย์กระจายสินค้าห้องเย็น**
 
-  8) ใน **BENTO Scene** แผง **ต่อบอร์ด** ซ้ายมือ กดปุ่มคัดลอกข้างกล่อง 5 บรรทัด
+   <img src="../../slides/img/steps/s15/s15-lg-07-pick.webp" alt="การ์ดศูนย์กระจายสินค้าห้องเย็นในรายการระบบ เลข 7" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-lg-08-copy.webp" alt="ปุ่มคัดลอกข้างกล่อง 5 บรรทัดในแผงต่อบอร์ด เลข 8" width="527">
+8) ใน **BENTO Scene** แผง **ต่อบอร์ด** ซ้ายมือ กดปุ่มคัดลอกข้างกล่อง 5 บรรทัด
 
-     **→ ควรเห็น:** ระบบเป็นห้องเย็น และ 5 บรรทัดอยู่ในคลิปบอร์ด  
-     *ภาพจาก BENTO Scene 0.7.4 เลขที่อยู่ของเราจะต่างจาก 127.0.0.1*  
+   <img src="../../slides/img/steps/s15/s15-lg-08-copy.webp" alt="ปุ่มคัดลอกข้างกล่อง 5 บรรทัดในแผงต่อบอร์ด เลข 8" width="527">
 
-  9) สลับกลับไปหน้าต่าง **BENTO IDE**
+   **→ ควรเห็น:** ระบบเป็นห้องเย็น และ 5 บรรทัดอยู่ในคลิปบอร์ด  
+   *ภาพจาก BENTO Scene 0.7.4 เลขที่อยู่ของเราจะต่างจาก 127.0.0.1*  
 
-     <img src="../../slides/img/steps/s15/s15-lg-09-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 9" width="576">
+9) สลับกลับไปหน้าต่าง **BENTO IDE**
 
-  10) ใน **BENTO IDE** ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
+   <img src="../../slides/img/steps/s15/s15-lg-09-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 9" width="576">
 
-      <img src="../../slides/img/steps/s15/s15-lg-10-select.webp" alt="บรรทัด 1 ถึง 6 ถูกเลือกในตัวแก้โค้ด เลข 10" width="640">
+10) ใน **BENTO IDE** ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
 
-  11) ใน **BENTO IDE** กด **Ctrl+V** (Mac **⌘V**) วาง 5 บรรทัดจากขั้น 8 ทับ
+    <img src="../../slides/img/steps/s15/s15-lg-10-select.webp" alt="บรรทัด 1 ถึง 6 ถูกเลือกในตัวแก้โค้ด เลข 10" width="640">
 
-      <img src="../../slides/img/steps/s15/s15-lg-11-pasted.webp" alt="หลังวาง บรรทัด 1 ขึ้นต้น BROKER และมี PREFIX บรรทัดเดียว เลขที่อยู่ปิดด้วยกล่องทึบ เลข 11" width="640">
+11) ใน **BENTO IDE** กด **Ctrl+V** (Mac **⌘V**) วาง 5 บรรทัดจากขั้น 8 ทับ
 
-     **→ ควรเห็น:** บรรทัด 1 ขึ้นต้น `BROKER =` และมี `PREFIX` บรรทัดเดียว  
-     *ภาพจาก BENTO IDE ช่องทึบคือเลขที่อยู่*  
+    <img src="../../slides/img/steps/s15/s15-lg-11-pasted.webp" alt="หลังวาง บรรทัด 1 ขึ้นต้น BROKER และมี PREFIX บรรทัดเดียว เลขที่อยู่ปิดด้วยกล่องทึบ เลข 11" width="640">
 
-  12) ใน **BENTO IDE** มุมบนขวา กด **Connect**
+   **→ ควรเห็น:** บรรทัด 1 ขึ้นต้น `BROKER =` และมี `PREFIX` บรรทัดเดียว  
+   *ภาพจาก BENTO IDE ช่องทึบคือเลขที่อยู่*  
 
-      <img src="../../slides/img/steps/s15/s15-lg-12-connect.webp" alt="ปุ่ม Connect มุมบนขวา เลข 12" width="640">
+12) ใน **BENTO IDE** มุมบนขวา กด **Connect**
 
-  13) ใน **Chrome** หน้าต่างเลือกพอร์ต กดแถว **KitProg3 CMSIS-DAP**
+    <img src="../../slides/img/steps/s15/s15-lg-12-connect.webp" alt="ปุ่ม Connect มุมบนขวา เลข 12" width="640">
 
-      <img src="../../slides/img/steps/s15/s15-lg-13-port.webp" alt="หน้าต่างเลือกพอร์ตของ Chrome แถว KitProg3 CMSIS-DAP เลข 13" width="640">
+13) ใน **Chrome** หน้าต่างเลือกพอร์ต กดแถว **KitProg3 CMSIS-DAP**
 
-  14) ใน **Chrome** กดปุ่ม **Connect**
+    <img src="../../slides/img/steps/s15/s15-lg-13-port.webp" alt="หน้าต่างเลือกพอร์ตของ Chrome แถว KitProg3 CMSIS-DAP เลข 13" width="640">
 
-      <img src="../../slides/img/steps/s15/s15-lg-14-connect.webp" alt="ปุ่ม Connect ในหน้าต่างเลือกพอร์ต เลข 14" width="640">
+14) ใน **Chrome** กดปุ่ม **Connect**
 
-  15) ใน **BENTO IDE** แถบบนซ้าย กด **Program to Device**
+    <img src="../../slides/img/steps/s15/s15-lg-14-connect.webp" alt="ปุ่ม Connect ในหน้าต่างเลือกพอร์ต เลข 14" width="640">
 
-      <img src="../../slides/img/steps/s15/s15-lg-15-program.webp" alt="ปุ่ม Program to Device เลข 15" width="640">
+15) ใน **BENTO IDE** แถบบนซ้าย กด **Program to Device**
 
-     **ทุกครั้งหลังกด Program to Device ทำ A แล้ว B:**  
+    <img src="../../slides/img/steps/s15/s15-lg-15-program.webp" alt="ปุ่ม Program to Device เลข 15" width="640">
 
-     **A** ใน **BENTO IDE** ถ้าขึ้นกล่อง **Replace … on the board?** กด **Replace**
+   **ทุกครั้งหลังกด Program to Device ทำ A แล้ว B:**  
 
-     <img src="../../slides/img/steps/s15/s15-rep-a.webp" alt="กล่อง Replace ปุ่ม Replace ตัว A" width="480">
+   **A** ใน **BENTO IDE** ถ้าขึ้นกล่อง **Replace … on the board?** กด **Replace**
 
-     **B** ใน **BENTO IDE** รอจนขึ้น **Upload Successful** แล้วกด **OK**
+   <img src="../../slides/img/steps/s15/s15-rep-a.webp" alt="กล่อง Replace ปุ่ม Replace ตัว A" width="480">
 
-     <img src="../../slides/img/steps/s15/s15-rep-b.webp" alt="กล่อง Upload Successful ปุ่ม OK ตัว B" width="480">
+   **B** ใน **BENTO IDE** รอจนขึ้น **Upload Successful** แล้วกด **OK**
 
-     **→ ควรเห็น:** จอ Eva Kit ขึ้น "ทุกห้องปกติ" **บอร์ดมีปัญหา:** ข้ามขั้น 12–14 แล้วกด **Run on Emulator** แทน **Program to Device** ทุกครั้ง  
-     *ภาพจาก BENTO IDE และ Chrome บน macOS ชื่อพอร์ตบน Windows ยังไม่ได้ตรวจ*  
+   <img src="../../slides/img/steps/s15/s15-rep-b.webp" alt="กล่อง Upload Successful ปุ่ม OK ตัว B" width="480">
 
-  16) สลับไปหน้าต่าง **BENTO Scene**
+   **→ ควรเห็น:** จอ Eva Kit ขึ้น "ทุกห้องปกติ" **บอร์ดมีปัญหา:** ข้ามขั้น 12–14 แล้วกด **Run on Emulator** แทน **Program to Device** ทุกครั้ง  
+   *ภาพจาก BENTO IDE และ Chrome บน macOS ชื่อพอร์ตบน Windows ยังไม่ได้ตรวจ*  
 
-      <img src="../../slides/img/steps/s15/s15-lg-16-to-scene.webp" alt="หัวหน้าต่าง BENTO Scene เลข 16" width="576">
+16) สลับไปหน้าต่าง **BENTO Scene**
 
-  17) ใน **BENTO Scene** แผงล่างขวา กดแท็บ **ภารกิจ**
+    <img src="../../slides/img/steps/s15/s15-lg-16-to-scene.webp" alt="หัวหน้าต่าง BENTO Scene เลข 16" width="576">
 
-      <img src="../../slides/img/steps/s15/s15-lg-17-mission.webp" alt="แท็บภารกิจ เลข 17 และปุ่มเริ่มของแถวภารกิจ เลข 18" width="504">
+17) ใน **BENTO Scene** แผงล่างขวา กดแท็บ **ภารกิจ**
 
-  18) ใน **BENTO Scene** แถว **คนติดในห้องแช่แข็ง** กด **เริ่ม**
+    <img src="../../slides/img/steps/s15/s15-lg-17-mission.webp" alt="แท็บภารกิจ เลข 17 และปุ่มเริ่มของแถวภารกิจ เลข 18" width="504">
 
-      <img src="../../slides/img/steps/s15/s15-lg-18-start.webp" alt="ปุ่ม เริ่ม ของแถวคนติดในห้องแช่แข็ง เลข 18" width="640">
+18) ใน **BENTO Scene** แถว **คนติดในห้องแช่แข็ง** กด **เริ่ม**
 
-     **→ ควรเห็น:** การ์ดภารกิจขึ้น **ผ่าน** (Scene ก่อเหตุให้เอง)  
-     *ภาพจาก BENTO Scene 0.7.4 เลื่อนรายการภารกิจลงจนเจอแถวนี้*  
+    <img src="../../slides/img/steps/s15/s15-lg-18-start.webp" alt="ปุ่ม เริ่ม ของแถวคนติดในห้องแช่แข็ง เลข 18" width="640">
 
-  19) สลับไปหน้าต่าง **BENTO IDE**
+   **→ ควรเห็น:** การ์ดภารกิจขึ้น **ผ่าน** (Scene ก่อเหตุให้เอง)  
+   *ภาพจาก BENTO Scene 0.7.4 เลื่อนรายการภารกิจลงจนเจอแถวนี้*  
 
-      <img src="../../slides/img/steps/s15/s15-lg-19-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 19" width="576">
+19) สลับไปหน้าต่าง **BENTO IDE**
 
-  20) ใน **BENTO IDE** บรรทัด 553 แก้ `man_trap_FZ2` เป็น `man_trap_FZ3`
+    <img src="../../slides/img/steps/s15/s15-lg-19-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 19" width="576">
 
-      <img src="../../slides/img/steps/s15/s15-lg-20-line.webp" alt="บรรทัด 553 a.append man_trap_FZ2 เลข 20" width="640">
+20) ใน **BENTO IDE** บรรทัด 553 แก้ `man_trap_FZ2` เป็น `man_trap_FZ3`
 
-  21) ใน **BENTO IDE** กด **Program to Device**
+    <img src="../../slides/img/steps/s15/s15-lg-20-line.webp" alt="บรรทัด 553 a.append man_trap_FZ2 เลข 20" width="640">
 
-      <img src="../../slides/img/steps/s15/s15-lg-21-program.webp" alt="ปุ่ม Program to Device เลข 21" width="640">
+21) ใน **BENTO IDE** กด **Program to Device**
 
-     **→ ควรเห็น:** จอ Eva Kit เริ่มโปรแกรมใหม่  
-     *ภาพจาก BENTO IDE เลขบรรทัดนับหลังวาง 5 บรรทัดแล้ว*  
+    <img src="../../slides/img/steps/s15/s15-lg-21-program.webp" alt="ปุ่ม Program to Device เลข 21" width="640">
 
-  22) สลับไปหน้าต่าง **BENTO Scene**
+   **→ ควรเห็น:** จอ Eva Kit เริ่มโปรแกรมใหม่  
+   *ภาพจาก BENTO IDE เลขบรรทัดนับหลังวาง 5 บรรทัดแล้ว*  
 
-      <img src="../../slides/img/steps/s15/s15-lg-22-to-scene.webp" alt="หัวหน้าต่าง BENTO Scene เลข 22" width="576">
+22) สลับไปหน้าต่าง **BENTO Scene**
 
-  23) ใน **BENTO Scene** การ์ดภารกิจ กด **ตรวจอีกครั้ง**
+    <img src="../../slides/img/steps/s15/s15-lg-22-to-scene.webp" alt="หัวหน้าต่าง BENTO Scene เลข 22" width="576">
 
-      <img src="../../slides/img/steps/s15/s15-lg-23-again.webp" alt="ปุ่ม ตรวจอีกครั้ง บนการ์ดภารกิจ เลข 23" width="600">
+23) ใน **BENTO Scene** การ์ดภารกิจ กด **ตรวจอีกครั้ง**
 
-     <img src="../../slides/img/steps/s15/s15-cold-fail.webp" alt="การ์ดภารกิจขึ้น Fail เพราะไม่มี man_trap_FZ2" width="633">
+    <img src="../../slides/img/steps/s15/s15-lg-23-again.webp" alt="ปุ่ม ตรวจอีกครั้ง บนการ์ดภารกิจ เลข 23" width="600">
 
-     **→ ควรเห็น:** การ์ดขึ้น **ไม่ผ่าน** และบอกว่าไม่มี `man_trap_FZ2` แบบภาพล่าง  
-     *ภาพจาก BENTO Scene 0.7.4 ก่อนกด การ์ดยังเป็นผลรอบก่อน*  
+   <img src="../../slides/img/steps/s15/s15-cold-fail.webp" alt="การ์ดภารกิจขึ้น Fail เพราะไม่มี man_trap_FZ2" width="633">
 
-  24) สลับไปหน้าต่าง **BENTO IDE**
+   **→ ควรเห็น:** การ์ดขึ้น **ไม่ผ่าน** และบอกว่าไม่มี `man_trap_FZ2` แบบภาพล่าง  
+   *ภาพจาก BENTO Scene 0.7.4 ก่อนกด การ์ดยังเป็นผลรอบก่อน*  
 
-      <img src="../../slides/img/steps/s15/s15-lg-24-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 24" width="576">
+24) สลับไปหน้าต่าง **BENTO IDE**
 
-  25) ใน **BENTO IDE** บรรทัด 553 แก้กลับเป็น `man_trap_FZ2`
+    <img src="../../slides/img/steps/s15/s15-lg-24-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 24" width="576">
 
-      <img src="../../slides/img/steps/s15/s15-lg-25-back.webp" alt="บรรทัด 553 ที่ยังเป็น FZ3 เลข 25" width="640">
+25) ใน **BENTO IDE** บรรทัด 553 แก้กลับเป็น `man_trap_FZ2`
 
-  26) ใน **BENTO IDE** กด **Program to Device**
+    <img src="../../slides/img/steps/s15/s15-lg-25-back.webp" alt="บรรทัด 553 ที่ยังเป็น FZ3 เลข 25" width="640">
 
-      <img src="../../slides/img/steps/s15/s15-lg-26-program.webp" alt="ปุ่ม Program to Device เลข 26" width="640">
+26) ใน **BENTO IDE** กด **Program to Device**
 
-     **→ ควรเห็น:** จอ Eva Kit เริ่มโปรแกรมใหม่  
-     *ภาพจาก BENTO IDE*  
+    <img src="../../slides/img/steps/s15/s15-lg-26-program.webp" alt="ปุ่ม Program to Device เลข 26" width="640">
 
-  27) สลับไปหน้าต่าง **BENTO Scene**
+   **→ ควรเห็น:** จอ Eva Kit เริ่มโปรแกรมใหม่  
+   *ภาพจาก BENTO IDE*  
 
-      <img src="../../slides/img/steps/s15/s15-lg-27-to-scene.webp" alt="หัวหน้าต่าง BENTO Scene เลข 27" width="576">
+27) สลับไปหน้าต่าง **BENTO Scene**
 
-  28) ใน **BENTO Scene** การ์ดภารกิจ กด **ตรวจอีกครั้ง**
+    <img src="../../slides/img/steps/s15/s15-lg-27-to-scene.webp" alt="หัวหน้าต่าง BENTO Scene เลข 27" width="576">
 
-      <img src="../../slides/img/steps/s15/s15-lg-28-again.webp" alt="ปุ่ม ตรวจอีกครั้ง บนการ์ดภารกิจ เลข 28" width="600">
+28) ใน **BENTO Scene** การ์ดภารกิจ กด **ตรวจอีกครั้ง**
 
-     <img src="../../slides/img/steps/s15/s15-cold-pass.webp" alt="การ์ดภารกิจขึ้น ผ่าน" width="633">
+    <img src="../../slides/img/steps/s15/s15-lg-28-again.webp" alt="ปุ่ม ตรวจอีกครั้ง บนการ์ดภารกิจ เลข 28" width="600">
 
-     **→ ควรเห็น:** การ์ดขึ้น **ผ่าน** เหมือนรอบแรก แบบภาพล่าง  
-     *ภาพจาก BENTO Scene 0.7.4 ก่อนกด การ์ดยังเป็นผลรอบก่อน*
+   <img src="../../slides/img/steps/s15/s15-cold-pass.webp" alt="การ์ดภารกิจขึ้น ผ่าน" width="633">
+
+   **→ ควรเห็น:** การ์ดขึ้น **ผ่าน** เหมือนรอบแรก แบบภาพล่าง  
+   *ภาพจาก BENTO Scene 0.7.4 ก่อนกด การ์ดยังเป็นผลรอบก่อน*
 
 - **ผ่านเมื่อ:** ทำขั้น 19–28 จบได้ภายใน 2 นาที และบอก 1 ประโยคว่าทำไมจอที่ยังเตือนอยู่ถึงไม่ผ่านภารกิจ
 - **ถ้าไม่เห็นแบบนี้:** แก้แล้วยังขึ้น **ผ่าน** แปลว่าบอร์ดยังรันโค้ดเก่า กด **Program to Device** ใหม่ก่อนกด **ตรวจอีกครั้ง**
@@ -548,17 +555,18 @@
 
 ### ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 - **เป้า:** รู้ว่าวันสาธิตระบบต่อ broker ตัวไหน
-- **ทำ:**
 
-  1) รันไฟล์ของเรา แล้วใน **BENTO Scene** กด **แผงช่าง** ดูแผง **ข้อความ MQTT** ขึ้นที่นี่ = broker ของ Scene
+**ทำ:**
 
-     <img src="../../slides/img/steps/s15/s15-br-1-tech.webp" alt="ปุ่ม แผงช่าง บนแถบบนของ Scene เลข 1" width="640">
+1) รันไฟล์ของเรา แล้วใน **BENTO Scene** กด **แผงช่าง** ดูแผง **ข้อความ MQTT** ขึ้นที่นี่ = broker ของ Scene
 
-  2) ใน **MQTT Explorer** ดูใต้ `bento/<ชื่อผู้ใช้>/` ที่ Subscribe ไว้ตามสไลด์คาบ 5 หน้า "ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com" ขึ้นที่นี่ = โบรกเกอร์ห้องเรียน
+   <img src="../../slides/img/steps/s15/s15-br-1-tech.webp" alt="ปุ่ม แผงช่าง บนแถบบนของ Scene เลข 1" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-br-2-explorer.webp" alt="ต้นไม้หัวข้อใน MQTT Explorer ใต้ bento เลข 2" width="640">
+2) ใน **MQTT Explorer** ดูใต้ `bento/<ชื่อผู้ใช้>/` ที่ Subscribe ไว้ตามสไลด์คาบ 5 หน้า "ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com" ขึ้นที่นี่ = โบรกเกอร์ห้องเรียน
 
-  *ภาพจาก BENTO Scene 0.7.4 และ MQTT Explorer (ปิดชื่อด้วยกล่องทึบ) ข้อความในภาพเป็นตัวอย่างทดสอบ*
+   <img src="../../slides/img/steps/s15/s15-br-2-explorer.webp" alt="ต้นไม้หัวข้อใน MQTT Explorer ใต้ bento เลข 2" width="640">
+
+*ภาพจาก BENTO Scene 0.7.4 และ MQTT Explorer (ปิดชื่อด้วยกล่องทึบ) ข้อความในภาพเป็นตัวอย่างทดสอบ*
 
 - **ระวัง:** ไฟล์ที่มีรหัสผ่าน (เช่นไฟล์ reTerminal ที่ต้องใส่ `CLASS_USER` กับ `CLASS_PASSWORD` เพราะแป้นบนจอยังพิมพ์ไม่ได้) ห้ามฉายหรือส่ง ส่งสำเนาที่แก้กลับเป็นตัวยึดเดิม Eva Kit (เฟิร์มแวร์ 1.13.4 ขึ้นไป) ใช้ TLS พอร์ต `8886` reTerminal และเฟิร์มแวร์เก่าใช้ทางสำรอง `1884` (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน)
 - **ควรเห็น:** ข้อความขึ้นที่ใดที่หนึ่งในสองที่ และในไฟล์หรือบนจอที่จะฉาย ไม่มีบรรทัดรหัสผ่าน
@@ -590,46 +598,47 @@
 #### ดูหลายไซต์ในภาพเดียว: อ่านตัวอย่าง pro บน Eva Kit
 - **ใช้จริงที่ไหน:** สำนักงานใหญ่เห็นสามไซต์ในภาพรวมเดียว และเชื่อไซต์ที่ข้อมูลยังสด
 - **ตัวอย่าง:** `hmi-ev-scene-pro` ลง Eva Kit ได้ ส่วน `hmi-farm-scene-pro` `hmi-logistics-scene-pro` ยังไม่มีสำหรับ Eva Kit ดูจากภาพในสไลด์
-- **ทำ:**
 
-  1) ใน **BENTO IDE** หน้า Welcome กดการ์ด **PSoC Edge Eval Kit**
+**ทำ:**
 
-     <img src="../../slides/img/steps/s15/s15-x-1-board.webp" alt="การ์ด PSoC Edge Eval Kit เลข 1" width="360">
+1) ใน **BENTO IDE** หน้า Welcome กดการ์ด **PSoC Edge Eval Kit**
 
-  2) ใน **BENTO IDE** แถบบน กด **Examples**
+   <img src="../../slides/img/steps/s15/s15-x-1-board.webp" alt="การ์ด PSoC Edge Eval Kit เลข 1" width="360">
 
-     <img src="../../slides/img/steps/s15/s15-x-2-examples.webp" alt="ปุ่ม Examples เลข 2" width="640">
+2) ใน **BENTO IDE** แถบบน กด **Examples**
 
-  3) ใน **BENTO IDE** ช่องค้นหา พิมพ์ `hmi-ev-scene-pro`
+   <img src="../../slides/img/steps/s15/s15-x-2-examples.webp" alt="ปุ่ม Examples เลข 2" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-x-3-search.webp" alt="ช่องค้นหา เลข 3 และการ์ดตัวอย่าง เลข 4" width="640">
+3) ใน **BENTO IDE** ช่องค้นหา พิมพ์ `hmi-ev-scene-pro`
 
-  4) ใน **BENTO IDE** กดการ์ดตัวอย่าง
+   <img src="../../slides/img/steps/s15/s15-x-3-search.webp" alt="ช่องค้นหา เลข 3 และการ์ดตัวอย่าง เลข 4" width="640">
 
-     **→ ควรเห็น:** หน้าต่างตัวอย่างเปิดขึ้น ตอนนี้ไม่บังคับ  
-     *ภาพจาก BENTO IDE*  
+4) ใน **BENTO IDE** กดการ์ดตัวอย่าง
 
-  5) ใน **BENTO IDE** กด **Open in Python**
+   **→ ควรเห็น:** หน้าต่างตัวอย่างเปิดขึ้น ตอนนี้ไม่บังคับ  
+   *ภาพจาก BENTO IDE*  
 
-     <img src="../../slides/img/steps/s15/s15-x-5-open.webp" alt="ปุ่ม Open in Python เลข 5" width="640">
+5) ใน **BENTO IDE** กด **Open in Python**
 
-  6) ใน **BENTO IDE** กด **Program to Device**
+   <img src="../../slides/img/steps/s15/s15-x-5-open.webp" alt="ปุ่ม Open in Python เลข 5" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-x-6-program.webp" alt="ปุ่ม Program to Device เลข 6" width="640">
+6) ใน **BENTO IDE** กด **Program to Device**
 
-  7) ที่จอ **Eva Kit** ดูแถบปุ่มล่าง บอกว่าแต่ละหน้าตอบคำถามอะไรของหัวหน้า
+   <img src="../../slides/img/steps/s15/s15-x-6-program.webp" alt="ปุ่ม Program to Device เลข 6" width="640">
 
-     <img src="../../slides/img/steps/s15/s15-x-7-tabs.webp" alt="แถบปุ่มล่างของจอ เลข 7" width="640">
+7) ที่จอ **Eva Kit** ดูแถบปุ่มล่าง บอกว่าแต่ละหน้าตอบคำถามอะไรของหัวหน้า
 
-     *ภาพจาก BENTO IDE และ BENTO Emulator*
+   <img src="../../slides/img/steps/s15/s15-x-7-tabs.webp" alt="แถบปุ่มล่างของจอ เลข 7" width="640">
 
-  <img src="../../slides/img/ex/hmi-farm-scene-pro.webp" alt="จอ hmi-farm-scene-pro ฟาร์มผัก" width="480">
+   *ภาพจาก BENTO IDE และ BENTO Emulator*
 
-  *`hmi-farm-scene-pro` ฟาร์มผัก (ดูจากภาพ)*
+<img src="../../slides/img/ex/hmi-farm-scene-pro.webp" alt="จอ hmi-farm-scene-pro ฟาร์มผัก" width="480">
 
-  <img src="../../slides/img/ex/hmi-logistics-scene-pro.webp" alt="จอ hmi-logistics-scene-pro ห้องเย็น" width="480">
+*`hmi-farm-scene-pro` ฟาร์มผัก (ดูจากภาพ)*
 
-  *`hmi-logistics-scene-pro` ห้องเย็น (ดูจากภาพ)*
+<img src="../../slides/img/ex/hmi-logistics-scene-pro.webp" alt="จอ hmi-logistics-scene-pro ห้องเย็น" width="480">
+
+*`hmi-logistics-scene-pro` ห้องเย็น (ดูจากภาพ)*
 
 - **ขั้นนี้ไม่บังคับ:** ภารกิจของตอนนี้ (สามไซต์ หนึ่งภาพรวม) โค้ชเฉลยบนจอ
 
