@@ -2217,24 +2217,28 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 ---
 
-<style scoped>
-.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
-.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:96px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
-</style>
+
 
 ## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด
 
 <div class="ifnot" style="font-size:.66em"><b>ห้ามพิมพ์ใน TERMINAL — reTerminal ไม่รันบรรทัดที่พิมพ์ขณะโปรแกรมทำงาน และไม่ขึ้นข้อความเตือน</b></div>
 <div class="tip" style="font-size:.6em"><b>ถ้าเห็นแบบนี้:</b> <code>Restarted MicroPython to run main.py</code> แล้วพิมพ์หลัง <code>&gt;&gt;&gt;</code> ได้แต่เงียบ = โปรแกรมกำลังรัน · ก่อนเริ่ม: ทำข้อ 1–17 ใน Scene เปลี่ยนชื่อบอร์ดเป็น <code>bento-rt-board</code> ติ๊ก <code>esi/rt1/state</code></div>
 
-<div class="play sbs">
-<ol class="steps" style="counter-reset:st 37">
-<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span><img src="img/steps/s10/st-welcome-38.webp" alt="ปุ่ม Welcome บนแถบบน เลข 38"></li>
-<li><span>ใน <b>BENTO IDE</b> หน้าเลือกบอร์ด กดการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s10/st-rt_card-39.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 39"></li>
-<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> มุมขวาบน กด <b>×</b></span><img src="img/steps/s10/st-rt_close-40.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 40"></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> หน้าเลือกบอร์ดปิดแล้ว IDE ขึ้นหน้า <b>Blocks</b> (ช่องโค้ดตอนนี้ยังพิมพ์ไม่ได้)</div>
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps/s10/st-welcome-38.webp" alt="ปุ่ม Welcome บนแถบบน เลข 38" style="max-height:230px"></div>
+<ol class="steps" style="counter-reset:st 37"><li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span></li></ol>
 </div>
+<div>
+<div class="shot"><img src="img/steps/s10/st-rt_card-39.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 39" style="max-height:230px"></div>
+<ol class="steps" style="counter-reset:st 38"><li><span>ใน <b>BENTO IDE</b> หน้าเลือกบอร์ด กดการ์ด <b>BENTO RPi (reTerminal)</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps/s10/st-rt_close-40.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 40" style="max-height:230px"></div>
+<ol class="steps" style="counter-reset:st 39"><li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> มุมขวาบน กด <b>×</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> หน้าเลือกบอร์ดปิดแล้ว IDE ขึ้นหน้า <b>Blocks</b> (ช่องโค้ดตอนนี้ยังพิมพ์ไม่ได้)</div></div>
 
 <div class="credit">ภาพจาก BENTO IDE</div>
 
@@ -2283,7 +2287,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 <ol class="steps" style="counter-reset:st 43">
 <li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span><img src="img/steps/s10/st-rt_ptd-44.webp" alt="ปุ่ม Program to Device เลข 44"></li>
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> (ครั้งแรก IDE ถาม PIN ก่อน: หน้า "กิจกรรม 1 ขั้น 1 บนเครื่องจริง" ข้อ 11–16)</span><img src="img/steps/s10/st-upok-45.webp" alt="ปุ่ม OK ของ Upload Successful เลข 45" style="max-height:140px"></li>
-<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับเข้า</b></span><img src="img/steps/s10/st-sc_accept-46.webp" alt="ปุ่ม รับเข้า เลข 46"></li>
+<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับเข้า</b> ภายใน 2 นาทีหลังข้อ 44</span><img src="img/steps/s10/st-sc_accept-46.webp" alt="ปุ่ม รับเข้า เลข 46"></li>
 <li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span><img src="img/steps/s10/st-sc_done-47.webp" alt="ปุ่ม เสร็จ เลข 47"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> TERMINAL ขึ้นบรรทัดที่มี <code>device_id</code> และ Scene ขึ้น <b>บอร์ดขอเข้าร่วม</b> → กด <b>รับเข้า</b> ภายใน 2 นาที</div>

@@ -1421,7 +1421,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 <img src="../../slides/img/steps/s10/st-upok-45.webp" alt="ปุ่ม OK ของ Upload Successful เลข 45" width="560">
 
-**46.** ใน **BENTO Scene** กล่อง **บอร์ดขอเข้าร่วม** ตรวจชื่อ `bento-rt-board` กด **รับเข้า**
+**46.** ใน **BENTO Scene** กล่อง **บอร์ดขอเข้าร่วม** ตรวจชื่อ `bento-rt-board` กด **รับเข้า** ภายใน 2 นาทีหลังข้อ 44
 
 <img src="../../slides/img/steps/s10/st-sc_accept-46.webp" alt="ปุ่ม รับเข้า เลข 46" width="560">
 
