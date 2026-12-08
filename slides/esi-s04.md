@@ -597,6 +597,55 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 
 ---
 
+## LVGL ต่อเซนเซอร์: ลูกบิดขับหน้าปัดวงแหวน
+
+<style scoped>.think,.see,.warn{font-size:.68em}</style>
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-lvgl-sec3-eva-ex02-arc-gauge.webp" alt="จอ Eva Kit หน้าปัดวงแหวนและเลขเปอร์เซ็นต์กลางวง" style="max-height:190px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง <code>aiot-lvgl-sec3-eva-ex02-arc-gauge</code></div>
+</div>
+<div>
+<ol class="steps" style="font-size:.74em">
+<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank"><code>aiot-lvgl-sec3-eva-ex02-arc-gauge</code></a> กด <b>Open in Python</b></span></li>
+<li><span>ต่อ Eva Kit ทาง USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator)</span></li>
+<li><span>หมุนลูกบิดบนบอร์ด ดูส่วนโค้งกับเลขเปอร์เซ็นต์กลางวงขยับตาม</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> เลข 0 ถึง 100 เปอร์เซ็นต์ตามตำแหน่งลูกบิด</div>
+<div class="think"><b>เทคนิค LVGL</b> แปลงค่า ADC เป็น 0 ถึง 100 แล้วส่งให้ <code>ui.Arc</code> เฉพาะเมื่อค่าเปลี่ยน (<code>if p != prev</code>) ไม่วาดซ้ำโดยไม่จำเป็น</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> จอไม่ตามลูกบิด กด <b>Program to Device</b> ใหม่ ตัวอย่างรันครบเวลาแล้วจะหยุดรับค่า</div>
+
+---
+
+## LVGL ต่อ CAPSENSE: การแตะขับป้ายและแถบ
+
+<style scoped>.think,.see,.warn{font-size:.68em}</style>
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/dash-capsense.webp" alt="จอ CapSense การ์ดปุ่มสัมผัสและแถบสไลเดอร์" style="max-height:190px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง <code>dash-capsense</code></div>
+</div>
+<div>
+<ol class="steps" style="font-size:.74em">
+<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=dash-capsense" target="_blank"><code>dash-capsense</code></a> กด <b>Open in Python</b></span></li>
+<li><span>ต่อ Eva Kit ทาง USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator)</span></li>
+<li><span>แตะแผ่นสัมผัส BTN 0 และ BTN 1 บนบอร์ด ดูป้ายเปลี่ยนจาก Released เป็น TOUCHED พร้อมสี</span></li>
+<li><span>เลื่อนนิ้วบนแถบสไลเดอร์ ดูแถบกับเลข % ขยับ และตัวนับ Touch Events เพิ่ม</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ป้ายปุ่มสองป้าย แถบตำแหน่งสไลเดอร์ และตัวนับการแตะเปลี่ยนตามนิ้ว</div>
+<div class="think"><b>เทคนิค LVGL</b> <code>ui.Panel</code> หนึ่งแผงต่อกลุ่มค่า (layout) ป้ายเปลี่ยนข้อความและสีตามสถานะด้วย <code>.text(...)</code> กับ <code>.color(...)</code> และ <code>ui.Bar</code> ตามตำแหน่งสไลเดอร์</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายไม่เปลี่ยนเมื่อแตะ กด <b>Program to Device</b> ใหม่ แล้วแตะตรงแผ่นสัมผัสบนบอร์ด</div>
+
+---
+
 ## กิจกรรม 2 ดูคลื่นเสียงบนจอ: รอบวาดและ ring buffer
 
 <div class="play">
