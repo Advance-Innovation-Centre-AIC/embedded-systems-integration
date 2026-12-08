@@ -652,7 +652,7 @@ Embedded Systems Integration คาบ 3 / 15
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
 <li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>ticks_ms</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>ตอนที่ 1 · คาบ 01 · 07. ticks_ms กับคาบจริงของลูป</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>คาบ 01 · 07. ticks_ms กับคาบจริงของลูป</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
 </ol>
 </div>
@@ -693,7 +693,7 @@ Embedded Systems Integration คาบ 3 / 15
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
 <li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>ส่งทุก 5 วิ</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>ตอนที่ 4 · คาบ 10 · 05. ส่งทุก 5 วิ โดยไม่หยุดฟังคำสั่ง</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>คาบ 10 · 05. ส่งทุก 5 วิ โดยไม่หยุดฟังคำสั่ง</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
 </ol>
 </div>
@@ -1505,7 +1505,7 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
 <li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>ticks_ms</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>ตอนที่ 1 · คาบ 01 · 07. ticks_ms กับคาบจริงของลูป</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>คาบ 01 · 07. ticks_ms กับคาบจริงของลูป</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
 </ol>
 </div>
@@ -1663,7 +1663,7 @@ def level_of(value):
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
 <li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>ส่งทุก 5 วิ</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>ตอนที่ 4 · คาบ 10 · 05. ส่งทุก 5 วิ โดยไม่หยุดฟังคำสั่ง</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>คาบ 10 · 05. ส่งทุก 5 วิ โดยไม่หยุดฟังคำสั่ง</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
 </ol>
 </div>
