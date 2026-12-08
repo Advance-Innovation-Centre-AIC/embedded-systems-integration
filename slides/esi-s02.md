@@ -215,7 +215,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 <div class="shot" style="text-align:center"><img src="img/dots/s02/chain-in-scene.webp" alt="Emulator Eva Kit ① Pot 50 % และ BENTO Scene ② Knob (%) 50 ของชิ้น Your Eva Kit" style="max-height:190px"></div>
 
-<div class="credit">Emulator + BENTO Scene 0.7.3 บนเครื่องเดียวกัน (โหมด ก) ภาพเดียวกัน ① Pot 50 % ② Knob (%) 50 ค่าเดียวกันไปถึง Scene · ใบงาน sessions/s02-kickoff/README.md</div>
+<div class="credit">Emulator + BENTO Scene 0.7.3 บนเครื่องเดียวกัน (โหมด 1) ภาพเดียวกัน ① Pot 50 % ② Knob (%) 50 ค่าเดียวกันไปถึง Scene · ใบงาน sessions/s02-kickoff/README.md</div>
 
 ---
 
@@ -643,8 +643,8 @@ touch_count += 1                      # บรรทัด 94
 <ol class="steps" style="font-size:.78em">
 <li><span>ใน BENTO Scene กด <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> แล้วกดปุ่ม <b>เปิดตัวช่วยตั้งค่า</b></span></li>
 <li><span>หน้าต่าง <b>ตัวช่วยตั้งค่า</b> ถาม <b>จะใช้แบบไหน?</b> อ่านการ์ด ① <b>Emulator บนเครื่องเดียวกัน</b></span></li>
-<li><span>ดูเส้นในการ์ด ① Scene กับ Emulator คุยกันผ่าน <code>127.0.0.1</code> บนเครื่องเดียวกัน นี่คือ <b>โหมด ก</b> ที่คาบ 1 ใช้</span></li>
-<li><span>วาดเส้นทางโหมด ก ลงกระดาษ แล้วตอบคำทายจากหน้า "ต่อจากคาบ 1" ปิดหน้าต่างโดยยังไม่กด <b>เลือก</b></span></li>
+<li><span>ดูเส้นในการ์ด ① Scene กับ Emulator คุยกันผ่าน <code>127.0.0.1</code> บนเครื่องเดียวกัน นี่คือ <b>โหมด 1</b> ที่คาบ 1 ใช้</span></li>
+<li><span>วาดเส้นทางโหมด 1 ลงกระดาษ แล้วตอบคำทายจากหน้า "ต่อจากคาบ 1" ปิดหน้าต่างโดยยังไม่กด <b>เลือก</b></span></li>
 </ol>
 </div>
 <div class="c40">
@@ -731,7 +731,7 @@ touch_count += 1                      # บรรทัด 94
 
 ## กิจกรรม 4 (2/3) ต่อ Emulator เข้ากับ Scene ด้วยบ้านโซลาร์ (ไม่แก้โค้ด)
 
-<!-- emu-ok: สอนโหมด ก ของ Scene ต่อ Emulator เข้ากับ Scene บนเครื่องเดียวกัน -->
+<!-- emu-ok: สอนโหมด 1 ของ Scene ต่อ Emulator เข้ากับ Scene บนเครื่องเดียวกัน -->
 
 <div class="play">
 <div>
@@ -739,7 +739,7 @@ touch_count += 1                      # บรรทัด 94
 <div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a> · ภาพนี้ก่อนวางโค้ด ป้ายบนจอยังเป็น SIM</div>
 </div>
 <div>
-<p style="font-size:.82em"><b>เป้า</b> ป้ายบนจอจำลองเปลี่ยนจาก SIM เป็น LIVE ด้วยโหมด ก ที่เห็นในกิจกรรม 2</p>
+<p style="font-size:.82em"><b>เป้า</b> ป้ายบนจอจำลองเปลี่ยนจาก SIM เป็น LIVE ด้วยโหมด 1 ที่เห็นในกิจกรรม 2</p>
 <ol class="steps">
 <li><span>Scene เปิดระบบพลังงาน (บ้านโซลาร์) แผง <b>ต่อบอร์ด</b> กด <b>วิธีต่อบอร์ดใหม่</b> กดไอคอน <b>คัดลอก</b> ที่กล่องโค้ด 5 บรรทัด</span></li>
 <li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วIDE เปิด <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a> ด้วย <b>Open in Python</b></span></li>
@@ -790,7 +790,7 @@ touch_count += 1                      # บรรทัด 94
 
 1. เลือกหน้างานจริง 1 ที่
 2. วาด 4 กล่องเรียงกัน เซนเซอร์ → Eva Kit → จอ → Scene ใต้กล่องเขียนของจริงของหน้างานนี้
-3. เขียนใต้เส้นว่าคาบ 1 ใช้โหมดไหน (โหมด ก การ์ด Emulator บนเครื่องเดียวกัน)
+3. เขียนใต้เส้นว่าคาบ 1 ใช้โหมดไหน (โหมด 1 การ์ด Emulator บนเครื่องเดียวกัน)
 4. เลือกแถวที่ใกล้หน้างานนี้ที่สุดจากรายการในหน้า "เพิ่มเติม 7" (รันจริงคาบ 9 และ 10)
 5. เลือกเซนเซอร์ Eva 1 ตัวที่แทนค่าหลักของหน้างาน
 
@@ -806,7 +806,7 @@ touch_count += 1                      # บรรทัด 94
 <g stroke="#90a4ae" stroke-width="3"><path d="M230 90 V112"/><path d="M230 182 V204"/><path d="M230 274 V296"/></g>
 <g font-size="18" font-weight="700" text-anchor="middle"><text x="230" y="50" fill="#8d6e00">1 เซนเซอร์: วัดอะไร</text><text x="230" y="142" fill="#1565c0">2 Eva Kit: ติดตรงไหน ตัดสินอะไร</text><text x="230" y="234" fill="#00695c">3 จอ: ใครดู กดอะไร</text><text x="230" y="326" fill="#4527a0">4 Scene: หน้างานมีอะไร</text></g>
 <g font-size="14" fill="#546e7a" text-anchor="middle"><text x="230" y="74">ลูกบิดแทนหัววัด ...</text><text x="230" y="166">ข้างบ่อ ตัดสินว่าต่ำไหม</text><text x="230" y="258">คนเลี้ยงปลามองจากไกล</text><text x="230" y="350">บ่อ เครื่องตีน้ำ</text></g>
-<text x="450" y="390" font-size="13" fill="#c62828" text-anchor="end">โหมด ก</text>
+<text x="450" y="390" font-size="13" fill="#c62828" text-anchor="end">โหมด 1</text>
 </svg>
 </div>
 <div class="shot"><img src="img/dots/s02/pond-chain.webp" alt="จอบ่อปลาบน BENTO Emulator ค่าออกซิเจน เครื่องตีน้ำ และการให้อาหาร" style="max-height:150px"></div>
