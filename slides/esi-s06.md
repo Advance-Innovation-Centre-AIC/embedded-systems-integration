@@ -196,6 +196,10 @@ Embedded Systems Integration คาบ 6 จาก 15
 <div class="tile" style="display:flex;gap:8px"><img src="img/guide/hmi-industry-3level-reterminal.webp" alt="จอโรงงาน 3 ระดับ ภาพรวมโรงงาน" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">ลองเล่น LVGL ขั้น 5</b>จอ 3 ระดับ กล่อง แท็บ สี ไทย เสียง<br>ใช้จริง: หาเครื่องที่หยุดได้ในไม่กี่วินาที</div></div>
 </div>
 
+---
+
+## วันนี้ทำอะไร (ต่อ)
+
 <div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b><br>ชอบอ่านหลัก: อ่านหน้า "ลองเล่น: Python สั่ง LVGL วาด ถ้ามาถามช้า จอจะตอบช้า" ก่อน<br>ชอบดูตัวอย่าง: ดูภาพกิจกรรม 1 แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</div>
 
 <div class="timeline">
@@ -899,6 +903,10 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="tile"><img src="img/ex/hmi-ambient-dune.webp" alt="จอเนินทรายเต็มจอ นาฬิกา ประโยคไทยและอังกฤษ" style="height:96px"><b class="t">E จอบรรยากาศ แก้ประโยคของเรา</b><a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank"><code>hmi-ambient-dune</code></a> แก้แถวกลาง <code>LINES[1]</code> เป็นประโยคของตัวเอง reTerminal ไม่มีลูกบิด จึงใช้แถวกลางเสมอ</div>
 <div class="tile" style="background:#fff8e1;border-color:#ffe082"><b class="t">F ลองต่อเอง: เมนูภาษาไทย (Eva Kit)</b><a href="https://ide.bentoedge.com/?example=devii-s02-thai-menu" target="_blank"><code>devii-s02-thai-menu</code></a> หน้าตั้งค่าเกมที่มีปุ่ม dropdown และ checkbox ในไฟล์มีช่อง "เติม:" 2 จุด ลองเติมให้ครบ แล้วดูว่าป้ายไทยบนจอขึ้นครบทุกชิ้นไหม</div>
 </div>
+
+---
+
+## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว (ต่อ)
 
 <div class="tip"><b>ถ้ามีบอร์ด:</b> ทุกตัวอย่างในหน้านี้ส่งลง reTerminal ได้ด้วย <b>Program to Device</b> หลังจับคู่ในกิจกรรม 1 (ยกเว้น B, C และ F ที่ใช้ Eva Kit) ภาพจอบอร์ดและสิ่งที่ควรเห็นอยู่ในใบงาน</div>
 
