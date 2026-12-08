@@ -384,7 +384,7 @@ Embedded Systems Integration คาบ 6 จาก 15
 
 ---
 
-## LVGL ขั้น 5: กล่อง แท็บ สี ไทย และเสียง จาก Eva Kit ถึง reTerminal
+## LVGL ขั้น 5: กล่อง แท็บ สี ไทย และเสียง (Eva Kit)
 
 <div class="cols">
 <div class="c40">
@@ -410,14 +410,14 @@ Embedded Systems Integration คาบ 6 จาก 15
 <tr><td><b>แท็บ หลายหน้า</b></td><td>Eva Kit: <a href="https://ide.bentoedge.com/?example=aiot-s04-10-tabview-second-screen" target="_blank"><code>aiot-s04-10-tabview-second-screen</code></a> reTerminal: จอ 3 ระดับหน้าที่แล้ว</td><td><code>ui.Tabview</code> กับ <code>add_tab()</code> หรือล้างจอแล้วสร้างหน้าใหม่</td></tr>
 <tr><td><b>จานสีสถานะ</b></td><td>กิจกรรม 1 ขั้น 1 (แก้ <code>AIR_LOW</code>)</td><td>ตั้งสีทีละชิ้นด้วย <code>.color()</code></td></tr>
 <tr><td><b>ภาษาไทย</b></td><td>ภาพจอ reTerminal จริงทางซ้าย</td><td>เลือกได้แค่ขนาดด้วย <code>value=</code> ไทยใช้ 20 ขึ้นไป</td></tr>
-<tr><td><b>เสียงตอบรับ (ลำโพง)</b></td><td>Eva Kit: <a href="https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback" target="_blank"><code>aiot-s04-05-sound-feedback</code></a> แตะ <b>ยืนยัน</b> ได้ยินเสียง ตัวนับบนจอเดิน</td><td><code>ui.sfx()</code> และ <code>ui.tone()</code> ดังเฉพาะตอนสถานะเปลี่ยน</td></tr>
+<tr><td><b>เสียงตอบรับ (ลำโพง)</b></td><td>Eva Kit: <a href="https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback" target="_blank"><code>aiot-s04-05-sound-feedback</code></a> แตะ <b>ยืนยัน</b> ได้ยินเสียง ตัวนับบนจอเดิน</td><td><code>ui.sfx()</code> และ <code>ui.tone()</code> ดังเฉพาะตอนสถานะเปลี่ยน reTerminal ไม่มีลำโพงในตัว (USB ยังไม่ทดสอบ)</td></tr>
 </tbody></table>
 </div>
 </div>
 
 ---
 
-## LVGL ขั้น 5: กล่อง แท็บ สี ไทย และเสียง จาก Eva Kit ถึง reTerminal (ต่อ)
+## LVGL ขั้น 5: กล่อง แท็บ สี ไทย และเสียง (Eva Kit) (ต่อ)
 
 <div class="tip">สีเทา = ปกติ สีเด่นเฉพาะตอนผิดปกติ เตือนใช้สีคู่กับรูปทรงและคำ คนตาบอดสีจึงอ่านได้ เสียงตอบรับช่วยคนที่มองจอไม่ถนัดรู้ว่าเครื่องรับคำสั่งแล้ว</div>
 <div class="no">โมดูล <code>ui</code> ที่เราใช้ไม่มี style, flex/grid, lv_timer และการเลือกฟอนต์ ของเหล่านี้อยู่ในหน้าจอของเฟิร์มแวร์ที่เขียนด้วย C วันนี้รู้เป็นแนวคิด มือเราใช้ <code>.color()</code> <code>parent=</code> และลูปที่มี <code>ui.poll()</code></div>
