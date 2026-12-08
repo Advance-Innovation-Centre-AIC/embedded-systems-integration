@@ -1187,6 +1187,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 <li><span>มือถือ: พอเลขซ้ายบนจอบอร์ดถึงราว 10 ให้ปิด Hotspot</span></li>
 <li><span>จอ: รอบรรทัดสรุป "ต่างกัน … ใบ" แล้วจดลงตาราง</span></li>
 </ol>
+<div class="tip">ปุ่มเปิดปิด Hotspot ของมือถือแต่ละรุ่นอยู่ต่างกัน จึงไม่มีภาพ</div>
 <div class="see"><b>ผ่านเมื่อ</b> ตารางมีเลขสองรอบ<br><b>ไม่มี Hotspot หรือบอร์ด:</b> โค้ชสาธิตรอบนี้บนโปรเจกเตอร์ ผู้เรียนจดเลขจากจอโค้ช</div>
 </div>
 </div>
@@ -1526,39 +1527,81 @@ for i in range(1, N + 1):
 
 ## งานรวม ขั้น 2: เปิด TLS ก่อนจับคู่
 
-<div class="play" style="grid-template-columns:1.4fr 1fr">
-<div>
-<div class="shot"><img src="img/steps/s05/s05-step2-tls.webp" alt="ตั้ง TLS ใน BENTO Scene 0.7.3: เลข 1 ปุ่มตั้งค่า · เลข 2 เมนูการเชื่อมต่อและความปลอดภัย · เลข 3 ตัวเลือก TLS ฝั่งโบรกเกอร์ · เลข 4 ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่ · เลข 5 ตารางสถานะ TLS" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 หลังกดบันทึก · เลข ① ถึง ⑤ ตรงกับขั้น 1 ถึง 5 ทางขวา (เลข ⑤ ชี้ตารางสถานะ TLS ให้อ่านแถว ตอนนี้ ไม่ใช่แถวพอร์ต) · พอร์ตในภาพเป็นของเครื่องที่ถ่าย ของคุณอาจต่างไป ใช้ตัวเลขที่ Scene ของคุณแสดง · หน้านี้ยาว ต้องเลื่อนลงจนเจอหัวข้อ <b>โหมด TLS ของโบรกเกอร์</b></div>
-<div class="tip">ต้องใช้ Eva Kit 1.13.2 ขึ้นไปเมื่อจับคู่ตอนโหมด TLS ของโบรกเกอร์เปิด (คนละเรื่องกับ 1.13.4 ที่ใช้ต่อโบรกเกอร์ห้องเรียน) (Scene 0.6.7 ไม่รับรุ่นเก่ากว่า) · บอร์ดที่เคยจับคู่ตอน Scene เปิดโหมด TLS ด้วยเฟิร์มแวร์รุ่นเก่า ถอนสิทธิ์แล้วจับคู่ใหม่ · ขั้นจับคู่เองยังไม่เข้ารหัส จับคู่บนเครือข่ายของห้องที่ไว้ใจได้</div>
-</div>
-<div>
+<div class="shot"><img src="img/steps/s05/tls-click-1.webp" alt="BENTO Scene: เลข 1 ปุ่มตั้งค่า" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4</div>
+
+<div class="play" style="display:block">
 <ol class="steps">
 <li><span>Scene: กด <b>ตั้งค่า</b> มุมขวาบน</span></li>
-<li><span>Scene: กดเมนู <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> แล้วเลื่อนถึง <b>โหมด TLS ของโบรกเกอร์</b></span></li>
-<li><span>Scene: เลือก <b>TLS ฝั่งโบรกเกอร์</b></span></li>
-<li><span>Scene: กด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b></span></li>
 </ol>
-</div>
 </div>
 
 ---
 
 ## งานรวม ขั้น 2: เปิด TLS ก่อนจับคู่ (ต่อ)
 
-<div class="play" style="grid-template-columns:1fr 1.15fr">
-<div>
-<div class="shot"><img src="img/steps/s05/tls-now-5.webp" alt="ตารางสถานะ TLS ของ BENTO Scene: เลข 5 แถวตอนนี้ เปิด TLS ฝั่งโบรกเกอร์" style="max-height:170px"></div>
-<div class="shot"><img src="img/steps/s05/tls-close-6.webp" alt="หัวหน้าต่างตั้งค่า: เลข 6 ปุ่ม ✕" style="max-height:170px"></div>
-<div class="credit">ภาพจาก BENTO Scene</div>
+<div class="shot"><img src="img/steps/s05/tls-click-2.webp" alt="BENTO Scene: เลข 2 เมนูความปลอดภัย ใต้การเชื่อมต่อ" style="max-height:370px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4</div>
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 1">
+<li><span>Scene: เมนูซ้ายใต้ <b>การเชื่อมต่อ</b> กด <b>ความปลอดภัย</b> แล้วเลื่อนถึง <b>โหมด TLS ของโบรกเกอร์</b></span></li>
+</ol>
 </div>
-<div>
+
+---
+
+## งานรวม ขั้น 2: เปิด TLS ก่อนจับคู่ (ต่อ 2)
+
+<div class="shot"><img src="img/steps/s05/tls-click-3.webp" alt="BENTO Scene: เลข 3 ตัวเลือก TLS ฝั่งโบรกเกอร์" style="max-height:370px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 · เลือกแล้วจุดเป็นสีส้ม</div>
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 2">
+<li><span>Scene: เลือก <b>TLS ฝั่งโบรกเกอร์</b></span></li>
+</ol>
+</div>
+
+---
+
+## งานรวม ขั้น 2: เปิด TLS ก่อนจับคู่ (ต่อ 3)
+
+<div class="shot"><img src="img/steps/s05/tls-click-4.webp" alt="BENTO Scene: เลข 4 ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3</div>
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 3">
+<li><span>Scene: กด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b></span></li>
+</ol>
+</div>
+
+<div class="tip">ต้องใช้ Eva Kit 1.13.2 ขึ้นไปเมื่อจับคู่ตอนโหมด TLS ของโบรกเกอร์เปิด (คนละเรื่องกับ 1.13.4 ที่ใช้ต่อโบรกเกอร์ห้องเรียน) (Scene 0.6.7 ไม่รับรุ่นเก่ากว่า) · บอร์ดที่เคยจับคู่ตอน Scene เปิดโหมด TLS ด้วยเฟิร์มแวร์รุ่นเก่า ถอนสิทธิ์แล้วจับคู่ใหม่ · ขั้นจับคู่เองยังไม่เข้ารหัส จับคู่บนเครือข่ายของห้องที่ไว้ใจได้</div>
+
+---
+
+## งานรวม ขั้น 2: เปิด TLS ก่อนจับคู่ (ต่อ 4)
+
+<div class="shot"><img src="img/steps/s05/tls-now-5.webp" alt="BENTO Scene: เลข 5 แถวตอนนี้ เปิด TLS ฝั่งโบรกเกอร์" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO Scene</div>
+
+<div class="play" style="display:block">
 <ol class="steps" style="counter-reset:st 4">
 <li><span>Scene: ดูหัวข้อ <b>สถานะ TLS</b> แถว <b>ตอนนี้</b> ต้องขึ้น <b>เปิด TLS ฝั่งโบรกเกอร์</b> (พอร์ตต่างกันทุกเครื่อง ไม่ต้องพิมพ์ลงไฟล์)</span></li>
-<li><span>Scene: กด <b>✕</b> ปิดหน้าตั้งค่า</span></li>
 </ol>
 <div class="see"><b>ยังไม่ขึ้น:</b> ยังไม่ได้กด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b> กดอีกครั้งแล้วดูแถวนี้อีกที</div>
 </div>
+
+---
+
+## งานรวม ขั้น 2: เปิด TLS ก่อนจับคู่ (ต่อ 5)
+
+<div class="shot"><img src="img/steps/s05/tls-close-6.webp" alt="BENTO Scene: เลข 6 ปุ่ม ✕" style="max-height:280px"></div>
+<div class="credit">ภาพจาก BENTO Scene</div>
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 5">
+<li><span>Scene: กด <b>✕</b> ปิดหน้าตั้งค่า</span></li>
+</ol>
 </div>
 
 ---
@@ -1648,21 +1691,33 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 
 ## งานรวม ขั้น 3 (ต่อ): ใส่รหัสที่ TERMINAL ของ IDE แล้วกดรับเข้า (ต่อ)
 
-<div class="play" style="grid-template-columns:1.2fr 1fr">
+<div class="play" style="grid-template-columns:1.4fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s05/sc-pair-card-11-12.webp" alt="การ์ดบอร์ดขอเข้าร่วม: เลข 11 ชื่ออุปกรณ์ · เลข 12 ปุ่มรับเข้า" style="max-height:230px"></div>
-<div class="shot"><img src="img/steps/s05/sc-pair-done-13.webp" alt="แผ่นรหัส: เลข 13 ปุ่มเสร็จ" style="max-height:190px"></div>
-<div class="credit">ภาพจาก BENTO Scene · การ์ดมาจากบอร์ดทดสอบ (mock) บน Scene รุ่นก่อน 0.7.4 ชื่อปุ่มอาจต่างเล็กน้อย</div>
+<div class="shot"><img src="img/steps/s05/sc-pair-card-11-12.webp" alt="การ์ดบอร์ดขอเข้าร่วม: เลข 11 ชื่ออุปกรณ์ · เลข 12 ปุ่มรับเข้า" style="max-height:430px"></div>
+<div class="credit">ภาพจากบอร์ดจริงกับ BENTO Scene 0.7.4 · รหัสชิปและที่อยู่ถูกปิดไว้</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 10">
 <li><span>Scene: ตรวจ <b>ชื่ออุปกรณ์</b> และ <b>ที่อยู่ IP</b> บนการ์ด <b>บอร์ดขอเข้าร่วม</b> ว่าเป็นบอร์ดของเรา</span></li>
 <li><span>Scene: กด <b>รับเข้า</b></span></li>
+</ol>
+<div class="tip">ภาพมาจากการทดลองอีกชุด การ์ดของเราต้องขึ้นชื่อ <code>eva-&lt;เลขโต๊ะ&gt;</code> และบทบาท <b>เซนเซอร์</b></div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ไม่ขึ้น: รหัสหมดอายุ (10 นาที) หรือเกินเวลารอ กด <b>สร้างรหัสใหม่</b> แล้วพิมพ์ใหม่</div>
+</div>
+</div>
+
+---
+
+## งานรวม ขั้น 3 (ต่อ): ใส่รหัสที่ TERMINAL ของ IDE แล้วกดรับเข้า (ต่อ 2)
+
+<div class="shot"><img src="img/steps/s05/sc-pair-done-13.webp" alt="แผ่นรหัส: เลข 13 ปุ่มเสร็จ" style="max-height:300px"></div>
+<div class="credit">ภาพจากบอร์ดจริงกับ BENTO Scene 0.7.4 · ที่อยู่ถูกปิดไว้</div>
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 12">
 <li><span>Scene: เมื่อการ์ดปิด กด <b>เสร็จ</b> บนแผ่นรหัส</span></li>
 </ol>
 </div>
-</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ไม่ขึ้น: รหัสหมดอายุ (10 นาที) หรือเกินเวลารอ กด <b>สร้างรหัสใหม่</b> แล้วพิมพ์ใหม่</div>
 
 ---
 
