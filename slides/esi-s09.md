@@ -1412,7 +1412,7 @@ C `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BR
 
 <div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าบอร์ดและจอใช้ broker ของ Scene ที่จับคู่<br><b>ทำ:</b> Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียนทำหน้าที่เดียวกับการ์ด <b>ห้องร่วม</b> ในกิจกรรม 4 คือเป็นจุดกลางที่ทุกเครื่องมาพบกัน<br><b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของงานผ่าน broker ของ Scene ที่จับคู่</div>
 
-<div class="shot"><img src="img/steps/s09/s09-crop-room-card.webp" alt="ตัวช่วยตั้งค่า การ์ดห้องร่วมเลือกอยู่ มีโบรกเกอร์กลางต่อกับ Scene บอร์ด และ Emulator" style="max-height:150px"></div>
+<div class="shot"><img src="img/steps/s09/s09-crop-room-card.webp" alt="ตัวช่วยตั้งค่า กรอบ A คือการ์ดห้องร่วม มีโบรกเกอร์กลางต่อกับ Scene บอร์ด และ Emulator" style="max-height:150px"></div>
 <div class="credit">ภาพจาก BENTO Scene ตัวช่วยตั้งค่า การ์ดห้องร่วม</div>
 
 <div class="tip">วันนี้และคาบ 11 ใช้ broker ของ Scene ค่าด้านล่างใช้เมื่อโค้ชบอกให้ใช้โบรกเกอร์ห้องเรียน ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไปและต่อได้เฉพาะ <code>broker.bentoedge.com</code> เก่ากว่านั้นใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) reTerminal ใช้ทางสำรอง <code>1884</code> <code>mosquitto</code> และ Python (paho 2) ใช้ได้ทั้งสองพอร์ต หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
