@@ -24,7 +24,7 @@
 <div class="think" style="margin-top:0"><b>ทำไม:</b> คนหน้างานกดเปิดปั๊มบนจอ ปั๊มเดินครู่หนึ่งแล้วหยุดเอง ทั้งที่จอยังบอกว่า "เปิด" จอไม่ได้พัง PLC ในตู้ควบคุมเป็นคนตัดสินใจ วันนี้เราทำจอที่อ่าน PLC ให้ถูก และบอกตรง ๆ เมื่อข้อมูลไม่สด</div>
 <p>ทุกกิจกรรมลงบอร์ดด้วย <b>Program to Device</b> · บอร์ดมีปัญหา: <b>Run on Emulator</b></p>
 <p style="font-size:.75em">ทำบน Eva Kit และ reTerminal ของเรา Eva Kit ไม่มี Modbus จึงส่งค่าทาง MQTT ตัวอย่าง modbus-* ไม่มีบน Eva Kit (เปิดอ่านและรันใน Emulator ได้) ใบงานอยู่ใน sessions/s07-modbus-link</p>
-<img src="img/steps/s07/s07-p02-pump.webp" alt="ถังน้ำ ท่อ และปั๊ม P-201 บนจอสถานีสูบน้ำ (modbus-tank-pump) ที่รันใน Emulator" style="height:260px;width:auto;border-radius:6px" />
+<img src="img/course/s06-tank-plain.webp" alt="ถังน้ำ ท่อ และปั๊ม P-201 บนจอสถานีสูบน้ำ (modbus-tank-pump) ที่รันใน Emulator" style="height:260px;width:auto;border-radius:6px" />
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s07)" data-theme="default" lang="C" data-marpit-pagination="3" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s07);--theme:default;" data-marpit-pagination-total="67" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s07">หน้าหลักคอร์ส</a></header>
@@ -51,7 +51,7 @@
 <div style="flex:30;background:#c62828"><b>2:15</b>งานรวม + ด่าน</div>
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
-<img src="img/steps/s07/s07-p04-motor.webp" alt="จอมอเตอร์สายพาน แสดงความเร็วรอบ กระแส และอุณหภูมิ พร้อมปุ่มลดเพิ่มค่าตั้ง" style="height:250px;width:auto;border-radius:6px" />
+<img src="img/course/s06-face-plain.webp" alt="จอมอเตอร์สายพาน M-101 แสดงตัวมอเตอร์ สถานะเดิน ความเร็ว กระแส และอุณหภูมิ พร้อมปุ่มลดเพิ่มค่าตั้ง" style="height:250px;width:auto;border-radius:6px" />
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s07)" data-theme="default" lang="C" data-marpit-pagination="5" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s07);--theme:default;" data-marpit-pagination-total="67" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s07">หน้าหลักคอร์ส</a></header>
@@ -980,7 +980,7 @@ D <code>json.loads(m[1])</code> → แปลงข้อความจาก E
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-4-%E0%B8%97%E0%B8%B3%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%88%E0%B8%AD%E0%B8%9A%E0%B8%AD%E0%B8%81%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%82%E0%B8%B2%E0%B8%94--%E0%B8%84%E0%B8%B3%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%97%E0%B8%A3%E0%B8%B2%E0%B8%9A">กิจกรรม 4 ทำให้จอบอกเมื่อข้อมูลขาด + คำรับทราบ</h2>
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-act4.webp" alt="เลข 1 บอร์ด Eva Kit เลข 2 ป้ายขาด เลข 3 สาย USB ช่อง KITPROG3 เลข 4 ช่องชื่อผู้ใช้บนจอ Eva เลข 5 ป้าย LIVE เลข 6 ปุ่มรับทราบ" style="max-height:470px" /></div>
+<div class="shot"><img src="img/steps/s07/s07-st-act4.webp" alt="เลข 1 สาย USB ช่อง KITPROG3 ของ Eva Kit เลข 2 ป้ายขาด เลข 3 สาย USB ช่อง KITPROG3 เลข 4 ช่องชื่อผู้ใช้บนจอ Eva เลข 5 ป้าย LIVE เลข 6 ปุ่มรับทราบ" style="max-height:470px" /></div>
 <div class="credit">ภาพจาก BENTO Emulator และภาพบอร์ดจาก KIT_PSE84_EVAL user guide (Infineon)</div>
 </div>
 <div>

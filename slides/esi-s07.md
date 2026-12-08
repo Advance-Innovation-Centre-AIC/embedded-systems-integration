@@ -184,7 +184,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <p style="font-size:.75em">ทำบน Eva Kit และ reTerminal ของเรา Eva Kit ไม่มี Modbus จึงส่งค่าทาง MQTT ตัวอย่าง modbus-* ไม่มีบน Eva Kit (เปิดอ่านและรันใน Emulator ได้) ใบงานอยู่ใน sessions/s07-modbus-link</p>
 
-<img src="img/steps/s07/s07-p02-pump.webp" alt="ถังน้ำ ท่อ และปั๊ม P-201 บนจอสถานีสูบน้ำ (modbus-tank-pump) ที่รันใน Emulator" style="height:260px;width:auto;border-radius:6px">
+<img src="img/course/s06-tank-plain.webp" alt="ถังน้ำ ท่อ และปั๊ม P-201 บนจอสถานีสูบน้ำ (modbus-tank-pump) ที่รันใน Emulator" style="height:260px;width:auto;border-radius:6px">
 
 ---
 
@@ -215,7 +215,7 @@ Embedded Systems Integration คาบ 7 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<img src="img/steps/s07/s07-p04-motor.webp" alt="จอมอเตอร์สายพาน แสดงความเร็วรอบ กระแส และอุณหภูมิ พร้อมปุ่มลดเพิ่มค่าตั้ง" style="height:250px;width:auto;border-radius:6px">
+<img src="img/course/s06-face-plain.webp" alt="จอมอเตอร์สายพาน M-101 แสดงตัวมอเตอร์ สถานะเดิน ความเร็ว กระแส และอุณหภูมิ พร้อมปุ่มลดเพิ่มค่าตั้ง" style="height:250px;width:auto;border-radius:6px">
 
 ---
 
@@ -1267,7 +1267,7 @@ D `json.loads(m[1])` → แปลงข้อความจาก Eva เป�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-act4.webp" alt="เลข 1 บอร์ด Eva Kit เลข 2 ป้ายขาด เลข 3 สาย USB ช่อง KITPROG3 เลข 4 ช่องชื่อผู้ใช้บนจอ Eva เลข 5 ป้าย LIVE เลข 6 ปุ่มรับทราบ" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-act4.webp" alt="เลข 1 สาย USB ช่อง KITPROG3 ของ Eva Kit เลข 2 ป้ายขาด เลข 3 สาย USB ช่อง KITPROG3 เลข 4 ช่องชื่อผู้ใช้บนจอ Eva เลข 5 ป้าย LIVE เลข 6 ปุ่มรับทราบ" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO Emulator และภาพบอร์ดจาก KIT_PSE84_EVAL user guide (Infineon)</div>
 </div>
 <div>
