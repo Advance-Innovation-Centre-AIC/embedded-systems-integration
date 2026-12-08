@@ -453,6 +453,8 @@ Embedded Systems Integration · คาบ 5 / 15
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> จอบอร์ดจริงแสดง IP ของวงห้อง (ไม่ใช่ <code>0.0.0.0</code>) และเวลาที่ใช้ต่อ และสำเนาบน IDE ไม่มีรหัสจริงค้าง<br><b>ไม่มีบอร์ดหรือ Wi-Fi:</b> ดูภาพจอของขั้น 7 แล้วไปหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม"</div>
 </div>
+<div class="shot"><img src="img/dots/s05/wifi-title.webp" alt="หัวจอ ต่อ WiFi ครั้งแรกของคาบนี้" style="max-height:110px"></div>
+<div class="credit">เช็กว่ารันถูกไฟล์: หัวจอขึ้น "ต่อ WiFi ครั้งแรกของคาบนี้"</div>
 
 ---
 
