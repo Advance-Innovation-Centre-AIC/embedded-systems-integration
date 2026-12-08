@@ -467,7 +467,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 <div class="flow"><b>กิจกรรม 1<br>เปิดหน้างาน</b><i>→</i><b>กิจกรรม 2<br>ทำให้เสีย</b><i>→</i><b>กิจกรรม 3<br>อ่านภารกิจ</b><i>→</i><b>กิจกรรม 4<br>สามโหมดของ Scene</b><i>→</i><b>งานรวม<br>ต่อจอเข้า Scene</b></div>
 
-<div class="lead">กิจกรรมตัดสินด้วย BENTO Emulator ต่อ Scene บนเครื่องเดียวกัน บอร์ดที่จับคู่ส่งใต้ <code>&lt;คำนำหน้า&gt;dev/&lt;ชื่อ&gt;/</code> ชิ้นใน Scene 0.7.3 จึงค้างที่ 0 ทำกล่อง "ลงบอร์ด reTerminal" ต่อจากนั้น ทำคนเดียวได้ทุกกิจกรรม</div>
+<div class="lead">กิจกรรมตัดสินด้วย BENTO Emulator ต่อ Scene บนเครื่องเดียวกัน ทำกล่อง "ลงบอร์ด reTerminal" ต่อจากนั้น ทำคนเดียวได้ทุกกิจกรรม</div>
 
 <div class="budget"><span>ชื่อบอร์ด <b>ret-&lt;เลขโต๊ะ&gt;</b> และ <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>ใบงาน <b>sessions/s09-scene-user/</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
@@ -579,7 +579,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 </div>
 </div>
 
-<!-- emu-ok: c ภารกิจตัดสินจากชิ้นใน Scene 0.7.3 บอร์ดที่จับคู่ส่งใต้ dev/ ชิ้นค้างที่ 0 จึงรันบน Emulator ก่อน Scene 0.7.4 -->
+<!-- emu-ok: c ภารกิจของคาบนี้ตัดสินบน Emulator -->
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> คลิกแถวแล้วไม่ขยาย ถูกแล้ว ข้อย่อยขึ้นหลังกด <b>เริ่ม</b> <b>ภายใน … วินาที</b> นับวินาทีจริง <b>ภายใน … นาทีในระบบ</b> นับเวลาของระบบ ภารกิจส่วนใหญ่ตรวจคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code></div>
 
 ---
@@ -800,7 +800,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 <li><span>ทางหลักใช้ Scene ที่ไม่แชร์ ถ้าแชร์ไว้จากกิจกรรม 4 ให้ <b>เลิกแชร์</b> ก่อน (ดูกิจกรรม 4 (2/3))</span></li>
 <li><span>เปิดตัวอย่างของสาย สายโรงงานเปิด <code>hmi-industry-3level-reterminal</code> (เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> ถ้าถาม) สายอื่นเปิด <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของสายตัวเอง กด <b>Open in Python</b></span></li>
 </ol>
-<div class="hasb" style="margin-top:0"><b>ลงบอร์ด reTerminal:</b> ข้ามข้อ 1 (บอร์ดจริงต้องใช้ Scene ที่แชร์ และบอร์ดที่จับคู่ส่งใต้ <code>&lt;คำนำหน้า&gt;dev/&lt;ชื่อ&gt;/</code> ภารกิจจึงตัดสินบน Emulator) ทำการ์ดจับคู่ reTerminal ให้เสร็จ ที่ <b>Welcome</b> เลือก <b>BENTO RPi (reTerminal)</b> เปิด <code>hmi-industry-3level-reterminal</code> (หรือ farm, building) วาง 5 บรรทัดแบบข้อ 3 แต่ปล่อย <code>BROKER</code> เป็น IP ที่แผงแสดง แล้วกด <b>Program to Device</b> (ถาม Replace กด Replace) สายอื่นใช้ Eva Kit (เพิ่มเติม 1)</div>
+<div class="hasb" style="margin-top:0"><b>ลงบอร์ด reTerminal:</b> ข้ามข้อ 1 (บอร์ดจริงต้องใช้ Scene ที่แชร์ ภารกิจยังตัดสินบน Emulator) ทำการ์ดจับคู่ reTerminal ให้เสร็จ ที่ <b>Welcome</b> เลือก <b>BENTO RPi (reTerminal)</b> เปิด <code>hmi-industry-3level-reterminal</code> (หรือ farm, building) คัดลอก 5 บรรทัดแบบข้อ 3 วางทับบรรทัด 1–6 (เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> เป็น IP ที่แผงแสดง มี <code>PREFIX</code> บรรทัดเดียว) แล้วกด <b>Program to Device</b> (ถาม Replace กด Replace) สายอื่นใช้ Eva Kit (เพิ่มเติม 1)</div>
 </div>
 </div>
 
@@ -823,7 +823,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 </div>
 </div>
 
-<!-- emu-ok: c ต่อจอเข้า Scene ผ่านการจับคู่ ก่อน Scene 0.7.4 ภารกิจตัดสินบน Emulator -->
+<!-- emu-ok: c ต่อจอเข้า Scene ผ่านการจับคู่ ภารกิจของคาบนี้ตัดสินบน Emulator -->
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> แปลว่า 5 บรรทัดยังเก่า (ยังไม่ได้เลือกบรรทัด 1–6 ก่อนวาง) หรือเปิด Scene คนละระบบ TERMINAL ไม่ขึ้นบรรทัดแรก ๆ ดูที่จอ หรือกด Ctrl+C แล้ว Run อีกครั้ง</div>
 
 ---
@@ -900,7 +900,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 <div class="cols">
 <div>
 <div class="shot"><img src="img/guide/rb_eva_local_03.webp" alt="แผงต่อบอร์ดของ Scene มีบอร์ดสองตัวขึ้นพร้อมกัน" style="max-height:190px"></div>
-<div class="quest"><b class="lv">เพิ่มเติม 1</b> <span class="dev eva">Eva Kit</span> เข้าหน้างานด้วย ทำการ์ดจับคู่ชื่อ <code>eva-&lt;โต๊ะ&gt;</code> (รหัสใหม่ เพราะรหัสใช้ครั้งเดียว) Eva Kit ใช้ <code>mqtt.pair(..., timeout_ms=120000)</code> แล้ววาง 5 บรรทัดแบบงานรวม ไม่ต้องแก้ <code>CLIENT</code><br><b>ควรเห็น:</b> บอร์ดสองตัวขึ้นในรายการพร้อมกัน</div>
+<div class="quest"><b class="lv">เพิ่มเติม 1</b> <span class="dev eva">Eva Kit</span> เข้าหน้างานด้วย ทำการ์ดจับคู่ชื่อ <code>eva-&lt;โต๊ะ&gt;</code> (รหัสใหม่ เพราะรหัสใช้ครั้งเดียว) Eva Kit ใช้ <code>mqtt.pair(..., timeout_ms=120000)</code> แล้วคัดลอก 5 บรรทัดแบบงานรวมข้อ 3 วางทับบรรทัด 1–6 (เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว) ไม่ต้องแก้ <code>CLIENT</code><br><b>ควรเห็น:</b> บอร์ดสองตัวขึ้นในรายการพร้อมกัน</div>
 </div>
 <div>
 <div class="quest"><b class="lv">เพิ่มเติม 2</b> <span class="dev scene">Scene</span> ตอนจอต่อ Scene แล้ว กด <b>ใช้ ×N</b> ถ้าขึ้น แล้ว <b>เริ่ม</b> ภารกิจจากกิจกรรม 3 บอกได้ว่าตัวอย่าง basic ขาดคำเตือนอะไร</div>
@@ -954,7 +954,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="cols"><div>
 
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> จับคู่บอร์ดของกลุ่มกับ Scene ภารกิจยังตัดสินจากตัวอย่างบน Emulator ตัวอย่างในตารางทำไว้สำหรับ Eva Kit / Dev Kit (reTerminal ใช้ <code>hmi-&lt;ชุด&gt;-3level-reterminal</code>)<br><b>ทำ:</b> แชร์ Scene อีกครั้ง (<b>ใครเชื่อมต่อได้</b> เลือก <b>ทุกเครื่องในเครือข่าย</b> แล้วกด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b>) จับคู่บอร์ดของกลุ่มตามการ์ดจับคู่ แล้วรันตัวอย่างของกลุ่มบน Emulator ให้ภารกิจตัดสิน<br><b>ทำไมยังไม่ใช่บอร์ด:</b> ใน Scene 0.7.3 บอร์ดที่จับคู่ส่งค่าใต้ <code>&lt;คำนำหน้า&gt;dev/&lt;ชื่อ&gt;/</code> ชิ้นในระบบจึงค้างที่ 0 Scene 0.7.4 แก้แล้ว แต่ยังไม่ออก<br><b>ผ่านเมื่อ:</b> ชื่อบอร์ดของกลุ่มขึ้นในแผงต่อบอร์ด และมีภาพผลภารกิจจาก Emulator พร้อมเหตุผล</div>
+<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> จับคู่บอร์ดของกลุ่มกับ Scene ภารกิจยังตัดสินจากตัวอย่างบน Emulator ตัวอย่างในตารางทำไว้สำหรับ Eva Kit / Dev Kit (reTerminal ใช้ <code>hmi-&lt;ชุด&gt;-3level-reterminal</code>)<br><b>ทำ:</b> แชร์ Scene อีกครั้ง (<b>ใครเชื่อมต่อได้</b> เลือก <b>ทุกเครื่องในเครือข่าย</b> แล้วกด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b>) จับคู่บอร์ดของกลุ่มตามการ์ดจับคู่ แล้วรันตัวอย่างของกลุ่มบน Emulator ให้ภารกิจตัดสิน<br><br><b>ผ่านเมื่อ:</b> ชื่อบอร์ดของกลุ่มขึ้นในแผงต่อบอร์ด และมีภาพผลภารกิจจาก Emulator พร้อมเหตุผล</div>
 
 </div><div class="c40">
 <div class="shot"><img src="img/course/myscene-s09-ret.webp" alt="เลข 1 แถวบอร์ด bento-farm-mid ในแผงต่อบอร์ด บรรทัดสถานะถูกปิด เลข 2 ภารกิจเติมน้ำอัตโนมัติ ผ่าน ครบทุกข้อใน 3 นาที 0 วินาที ที่ x10" style="max-height:300px"></div>
@@ -998,7 +998,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 | IP เครื่องนี้ = `127.0.0.1` | ยังไม่แชร์ ทำกิจกรรม 4 (2/3) |
 | ค้าง SIM | 5 บรรทัดยังเก่า, Scene ไม่แชร์ หรือ Wi-Fi คนละวง |
 | แตะส่งสถานะแล้วหลุด | จับคู่เป็นผู้อ่านอย่างเดียว หรือไม่ติ๊กหัวข้อ ให้จับคู่ใหม่ |
-| เปลี่ยนระบบแล้วบอร์ดเงียบ | คำนำหน้าหัวข้อเปลี่ยน คัดลอก 5 บรรทัดใหม่ |
+| เปลี่ยนระบบแล้วบอร์ดเงียบ | คำนำหน้าหัวข้อเปลี่ยน เปิดตัวอย่างของระบบใหม่ แล้วทำงานรวมข้อ 3 |
 | สองบอร์ดผลัดกันหลุด | ชื่อซ้ำ จับคู่คนละชื่อ บอร์ดไม่จับคู่: แก้ `CLIENT` |
 | `AttributeError` คำว่า pair | อัปเดตแพ็กเกจ BENTO หรือเฟิร์มแวร์ |
 
