@@ -565,7 +565,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
 <div class="shot"><img src="img/steps/s05/p-edit.webp" alt="BENTO IDE และจอ payload: เลข 4 บรรทัด 22 USERNAME · เลข 5 ปุ่ม Program to Device · เลข 6 แท่งขนาดไบต์สามแบบ" style="max-height:430px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator · จอในภาพถ่ายตอน <code>USERNAME</code> = <code>myta</code>: ใบพอดี 54 ไบต์ ใบหลวม 70 ไบต์ ของเราต่างได้ตามความยาวชื่อ</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 3">
@@ -592,7 +592,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <li><span>IDE: กด <b>Program to Device</b> อีกครั้ง</span></li>
 <li><span>จอ Eva Kit (ภาพ: Emulator): จดขนาดใหม่ลงตาราง 4 แถวของใบงาน</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ตารางครบ 4 แถว พร้อมขนาดไบต์ที่อ่านจากจอ</div>
+<div class="see"><b>ควรเห็น</b> หลังเติมอุณหภูมิ ใบพอดีหนัก 70 ไบต์ เท่าใบหลวม แต่บอกได้ 5 อย่าง ใบหลวมบอกแค่ 2 อย่าง<br><b>ผ่านเมื่อ</b> ตารางครบ 4 แถว พร้อมขนาดไบต์ที่อ่านจากจอ</div>
 </div>
 </div>
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> <code>"25.5"</code> ที่มีเครื่องหมายคำพูดเป็นสตริง dashboard วาดกราฟไม่ได้ · Terminal ขึ้น <code>KeyError: count</code> แปลว่าลบ <code>count</code> ไป</div>

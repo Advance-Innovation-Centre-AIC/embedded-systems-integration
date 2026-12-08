@@ -272,7 +272,7 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
 
    <img src="../../slides/img/steps/s05/p-edit.webp" alt="BENTO IDE และจอ payload: เลข 4 บรรทัด 22 USERNAME · เลข 5 ปุ่ม Program to Device · เลข 6 แท่งขนาดไบต์สามแบบ" width="760">
 
-   ในภาพ: เลข 4 บรรทัด 22 USERNAME · เลข 5 ปุ่ม Program to Device · เลข 6 แท่งขนาดไบต์สามแบบ (ภาพจาก BENTO IDE และ BENTO Emulator)
+   ในภาพ: เลข 4 บรรทัด 22 USERNAME · เลข 5 ปุ่ม Program to Device · เลข 6 แท่งขนาดไบต์สามแบบ (ภาพจาก BENTO IDE และ BENTO Emulator · จอในภาพถ่ายตอน `USERNAME` = `myta`: ใบพอดี 54 ไบต์ ใบหลวม 70 ไบต์ ของเราต่างได้ตามความยาวชื่อ)
 
 7) IDE: บรรทัด 49 พิมพ์ต่อท้าย `"temp_c": 25.5,` (ห้ามลบ `count` บรรทัดล่าง ๆ ยังอ่าน)
 8) IDE: บรรทัด 51 แก้ `"s"` เป็น `"C"`
@@ -282,6 +282,8 @@ bento/<ชื่อผู้ใช้>/<device>/command     ขาลง: คน
     <img src="../../slides/img/steps/s05/p-edit2.webp" alt="BENTO IDE และจอ payload: เลข 7 บรรทัด 49 · เลข 8 บรรทัด 51 · เลข 9 ปุ่ม Program to Device · เลข 10 ขนาดใบพอดี" width="760">
 
     ในภาพ: เลข 7 บรรทัด 49 · เลข 8 บรรทัด 51 · เลข 9 ปุ่ม Program to Device · เลข 10 ขนาดใบพอดี (ภาพจาก BENTO IDE และ BENTO Emulator · โค้ดหลังแก้แล้ว)
+
+    หลังเติมอุณหภูมิ ใบพอดีหนัก 70 ไบต์ เท่าใบหลวม แต่บอกได้ 5 อย่าง (ชื่อ ตัวนับ อุณหภูมิ เวลา หน่วย) ใบหลวมบอกแค่ 2 อย่าง
 
 <img src="../../slides/img/ex/aiot-s10-02-payload-shape.webp" alt="จอเทียบขนาดไบต์ของ payload สามแบบ" width="640">
 
