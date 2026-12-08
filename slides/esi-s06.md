@@ -1307,26 +1307,32 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ## งานรวม: ตรวจจอของฉันตามมาตรฐาน Smart HMI 13 ข้อ
 
-<div class="cols">
+<div class="play">
 <div>
-<div class="boss">
-
-1. ใน BENTO IDE กดแท็บ **Python** เปิด `main.py` ของงานกิจกรรม 4
-2. กรอกตารางข้อ 1–9: ผ่าน/ไม่ผ่าน + **เลขบรรทัด** ที่เป็นหลักฐาน
-3. ข้อ 10–13 เขียนว่า "จะพิสูจน์ด้วยอะไร" ตอนต่อ Scene
-4. แก้ 1 ข้อที่ไม่ผ่าน หรือถ้าผ่านหมด ทำ **ทดสอบ 3 วินาที** แล้วแก้จอ 1 จุด
-5. กด **Program to Device** ดูจอหลังแก้ (บอร์ดมีปัญหา: **Run on Emulator**) แล้วเล่าให้โค้ชฟัง 60 วินาที
-
-**ผ่านเมื่อ:** ตาราง 9 ข้อครบพร้อมเลขบรรทัด การแก้ 1 จุดเห็นผลบนจอ และเพื่อนตอบคำถาม 3 วินาทีถูก
-
+<div class="shot"><img src="img/steps/s06/s06-st-sum1.webp" alt="แท็บ Python บนแถบบน เลข 1 ; เลขบรรทัดในตัวแก้ไข เลข 2 บรรทัดที่จะแก้ เลข 3 ; ปุ่ม Program to Device เลข 4 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 5 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 6 ; จอ reTerminal หลังแก้ เลข 7" style="max-height:540px"></div>
+<div class="credit">ภาพโค้ดและจอเป็นแถวตัวอย่าง hmi-elder-care-scene-basic</div>
 </div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> หาหลักฐานไม่เจอ ค้นคำว่า <code>SECURITY</code> <code>PREFIX</code> <code>No data yet</code> ข้อที่มักหลุดคือของที่เราเพิ่มเอง ตรวจตารางสลับกับเพื่อน</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กดแท็บ <b>Python</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ตรวจข้อ 1–9 จากโค้ด จด<b>เลขบรรทัด</b>ลงตาราง</span></li>
+<li><span>ใน <b>BENTO IDE</b> แก้ข้อที่ไม่ผ่าน 1 จุด (ผ่านหมด: ทดสอบ 3 วินาทีกับเพื่อน แล้วแก้จอ 1 จุด)</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Replace … on the board?</b> กด <b>Replace</b> (ไม่ขึ้นก็ข้าม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> ดูจุดที่แก้ แล้วเล่าให้โค้ช 60 วินาที</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอเห็นจุดที่แก้ <b>ผ่านเมื่อ</b> ตาราง 9 ข้อมีเลขบรรทัด เพื่อนตอบ 3 วินาทีถูก (ข้อ 10–13 เขียนว่าจะพิสูจน์ด้วยอะไร)</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> หาหลักฐานไม่เจอ ค้น <code>SECURITY</code> <code>PREFIX</code> <code>No data yet</code> · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
 </div>
-<div class="c40">
-<div class="shot"><img src="img/guide/hmi_check_allpass.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน บน E17.py หัวรายงาน ผ่านทุกข้อที่ตรวจได้ ข้อ 1 ถึง 9 PASS ข้อ 3 N/A ข้อ 10 ถึง 13 ตรวจตอนรัน" style="max-height:400px"></div>
+</div>
+
+---
+
+## งานรวม: ปลายทางของการตรวจ
+
+<div class="shot"><img src="img/guide/hmi_check_allpass.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน บน E17.py หัวรายงาน ผ่านทุกข้อที่ตรวจได้ ข้อ 1 ถึง 9 PASS ข้อ 3 N/A ข้อ 10 ถึง 13 ตรวจตอนรัน" style="max-height:440px"></div>
 <div class="credit">ปลายทาง: ข้อ 1–9 ผ่านครบ (ข้อ 3 ขึ้น N/A เพราะโปรแกรมนี้ไม่ส่งข้อความไป Scene ข้อ 10–13 ตรวจตอนรัน) ภาพจากเมนูตรวจ BENTO App ของ BENTO Scene บนไฟล์ E17.py ที่แก้ให้ผ่าน (เราใช้เมนูนี้คาบ 9)</div>
-</div>
-</div>
 
 ---
 
@@ -1373,23 +1379,66 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
-## สนามของฉัน: แต่งจอของหน้างานฉันใน HMI Studio
+## สนามของฉัน (1/2): แก้คำใน HMI Studio
 
-<div class="cols">
-<div class="c55">
-<div class="duo"><figure><img src="img/course/myscene-s06-studio.webp" alt="HMI Studio ป้ายหัวจอ ช่องข้อความ ปุ่ม Emulator" style="max-height:150px"></figure><figure><img src="img/course/myscene-s06-marks.webp" alt="ช่วงที่ HMI Studio เขียนเองใน Python" style="max-height:150px"></figure><figure><img src="img/course/myscene-s06-handler.webp" alt="on_curtain_stop อยู่นอกช่วงของ Studio" style="max-height:100px"></figure><figure><img src="img/course/myscene-s06-result.webp" alt="หน้าผลภารกิจหลังแก้จอ (ภาพจาก Scene 0.6.9)" style="max-height:100px"></figure></div>
-<div class="credit">ภาพจาก BENTO HMI Studio, BENTO IDE และ BENTO Scene 0.6.9 ภาพนี้ใช้ <code>hmi-machine-control-scene-mid</code> ซึ่งดูได้ใน Emulator เท่านั้น ให้ใช้แถว <code>-basic</code> ของกลุ่มเรา</div>
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-my1.webp" alt="BENTO HMI Studio เลข 1 ป้ายหัวจอ เลข 2 ช่องข้อความ เลข 3 ปุ่ม Emulator ; แท็บ Python เลข 4 บรรทัด edits start เลข 5 _BENTO_EDITS ; เลข 6 ฟังก์ชันของภารกิจอยู่นอกช่วงของ Studio" style="max-height:540px"></div>
+<div class="credit">ภาพใช้ hmi-machine-control-scene-mid ให้ใช้แถว -basic ของกลุ่มเรา</div>
 </div>
 <div>
-<div class="tip" style="margin-top:0">① คลิกป้ายหัวจอ ② แก้ช่องข้อความเป็นคำของหน้างาน ③ กด Emulator ④ ⑤ ช่องที่ Studio เขียนเองใน Python ⑥ <code>on_&lt;id&gt;()</code> อยู่นอกช่วงนั้น ⑦ ดูผลภารกิจ (โค้ชเฉลยบนจอ) ขั้นเต็มในใบงานคาบ 6</div>
-<table style="font-size:.58em;width:100%">
+<div class="tip" style="margin-top:0">เปิดแถว <code>-basic</code> ของกลุ่มเราใน Studio แบบ "กิจกรรม 3 ขั้น 1" ก่อน</div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> บนจอกลางของ Studio คลิกป้ายหัวจอ</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>ข้อความ</b> พิมพ์คำของหน้างานเรา</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบนของ Studio กด <b>Emulator</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ปิด Studio หาบรรทัด <code># &gt;&gt;&gt; HMI Studio: edits start</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> ดู <code>_BENTO_EDITS</code> ว่ามีคำที่แก้</span></li>
+<li><span>ใน <b>BENTO IDE</b> แผง <b>OUTLINE</b> คลิก <code>on_&lt;id ของภารกิจ&gt;()</code></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ฟังก์ชันของภารกิจอยู่นอกช่วงที่ Studio เขียน จึงไม่ถูกทับ</div>
+<!-- emu-ok: แก้จอใน Studio แล้วลองบน Emulator -->
+</div>
+</div>
+
+---
+
+## สนามของฉัน (2/2): วาง 5 บรรทัดจาก Scene แล้วเริ่มภารกิจ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-my2.webp" alt="แผง ต่อบอร์ด ของ BENTO Scene ปุ่มคัดลอก 5 บรรทัด เลข 1 ; บรรทัด 1 ถึง 6 ถูกเลือกใน BENTO IDE เลข 2 ; หลังวาง บรรทัด 1 ถึง 5 เลข 3 ; ปุ่ม Run on Emulator เลข 4 ; แท็บ ภารกิจ เลข 5 ปุ่ม เริ่ม เลข 6" style="max-height:540px"></div>
+<div class="credit">ภาพ Scene และโค้ดเป็นระบบตัวอย่าง ของกลุ่มเราค่าต่างกันได้</div>
+</div>
+<div>
+<div class="tip" style="margin-top:0">Scene กับ IDE อยู่เครื่องเดียวกัน (ใช้ Emulator) <code>BROKER</code> จึงเป็น <code>127.0.0.1</code></div>
+<ol class="steps">
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดปุ่มคัดลอกที่กล่อง 5 บรรทัด</span></li>
+<li><span>ใน <b>BENTO IDE</b> ลากเลือกบรรทัด <b>1–6</b> (<code>SCENE_IP</code> ถึง <code>PREFIX</code>)</span></li>
+<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดที่คัดลอกจาก Scene ในขั้น 1 ทับ ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> กดแท็บ <b>ภารกิจ</b> อ่าน <b>ก่อนเริ่ม:</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> ที่ภารกิจของเรา กด <b>เริ่ม</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอ Emulator ขึ้น <b>LIVE</b> แล้ว Scene ตัดสินภารกิจ</div>
+<!-- emu-ok: Scene mode-1 teaching -->
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ยังขึ้น SIM: ยังไม่ได้วาง 5 บรรทัด · ภารกิจโรงงานเริ่มไม่ได้: เปิดสวิตช์ 0 และ 1 ในแผงรีจิสเตอร์ PLC แท็บ <b>สวิตช์</b></div>
+</div>
+</div>
+
+---
+
+## สนามของฉัน: ผลภารกิจ และงานต่อยอด
+
+<div class="shot"><img src="img/course/myscene-s06-result.webp" alt="หน้าผลภารกิจหลังแก้จอ (ภาพจาก Scene 0.6.9) เลข 7" style="max-height:200px"></div>
+<div class="credit">⑦ ผลภารกิจ โค้ชเฉลยบนจอ</div>
+
+<table style="font-size:.68em;width:100%">
 <tbody>
 <tr><td><b>ผสมจริง + จำลอง ขั้น A</b></td><td>หลังจอขึ้น <b>LIVE</b> เลือก 2 ค่าบนจอ ดูคอลัมน์ <b>ที่มา</b> ในแผงข้อความ MQTT แล้วเขียนว่าในงานจริงควรมาจากบอร์ดตัวไหน</td></tr>
 <tr><td><b>โบรกเกอร์ห้องเรียน</b></td><td>ใช้ตามคาบ 5 (TLS พอร์ต <code>8886</code>) วันนี้จอ reTerminal ยังต่อผ่าน Scene ที่จับคู่ ไม่ต้องพิมพ์ broker</td></tr>
 <tr><td><b>Design Thinking</b></td><td>ขั้น Define (ต่อ) ใน <code>dt-2-define_th.md</code>: เขียน 3 คำถามที่คนหน้างานอยากรู้จากจอภายใน 3 วินาที ข้างแต่ละข้อใส่วิดเจ็ตและค่าที่ต้องมาจาก Eva Kit (คาบ 7 ใช้ต่อ)</td></tr>
 </tbody></table>
-</div>
-</div>
 
 ---
 
