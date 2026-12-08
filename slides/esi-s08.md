@@ -1040,13 +1040,13 @@ Embedded Systems Integration คาบ 8 จาก 15
 <div class="play" style="grid-template-columns:56% minmax(0,1fr)">
 <div>
 <div class="shot"><img src="img/steps/s08/s08-st-eva-l47-1.webp" alt="บรรทัด USE_CLASS_BROKER เลข 1" style="max-height:166px"></div>
-<div class="shot"><img src="img/steps/s08/s08-st-run-2.webp" alt="ปุ่ม Run on Emulator เลข 2" style="max-height:166px"></div>
+<div class="shot"><img src="img/steps/s08/s08-st-run-2.webp" alt="ปุ่ม ▶ รันบน Emulator เลข 2" style="max-height:166px"></div>
 <div class="shot"><img src="img/steps/s08/s08-st-knob-3.webp" alt="ลูกบิด POTEN ในแผง HW เลข 3" style="max-height:166px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 0;font-size:.78em">
 <li><span>ใน <b>BENTO IDE</b> บรรทัด 47 แก้เป็น <code>USE_CLASS_BROKER = False</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> เหนือช่องโค้ด กด <b>▶ Run on Emulator</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> บอร์ดมีปัญหา: เหนือช่องโค้ด กด <b>▶ Run on Emulator</b></span></li>
 <li><span>ใน <b>Emulator</b> แผง <b>HW</b> หมุนลูกบิด <b>POTEN</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ป้าย <b>SIM</b> เลขขยับตามลูกบิด (เลือก <b>PSoC Edge Eval Kit</b> ไว้แล้วจากด่าน 0)</div>
@@ -1202,12 +1202,12 @@ def poll_ai(now):
 <div class="play" style="grid-template-columns:56% minmax(0,1fr)">
 <div>
 <div class="shot"><img src="img/steps/s08/s08-st-ret-l37.webp" alt="บรรทัด USE_CLASS_BROKER เลข 1" style="max-height:250px"></div>
-<div class="shot"><img src="img/steps/s08/s08-st-run-2.webp" alt="ปุ่ม Run on Emulator เลข 2" style="max-height:250px"></div>
+<div class="shot"><img src="img/steps/s08/s08-st-run-2.webp" alt="ปุ่ม ▶ รันบน Emulator เลข 2" style="max-height:250px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 0;font-size:.78em">
 <li><span>ใน <b>BENTO IDE</b> บรรทัด 37 แก้เป็น <code>USE_CLASS_BROKER = False</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> เหนือช่องโค้ด กด <b>▶ Run on Emulator</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> บอร์ดมีปัญหา: เหนือช่องโค้ด กด <b>▶ Run on Emulator</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ป้าย <b>SIM</b> ระดับขยับเอง แตะ <b>รับทราบ</b> ขึ้น "จำลองอยู่ ไม่ได้ส่งจริง"</div>
 </div>
@@ -1290,7 +1290,9 @@ words, colour = judge(V["level"], fresh)
 </div>
 </div>
 
-<div class="dots">
+<div style="display:grid;grid-template-columns:60% minmax(0,1fr);gap:14px;align-items:start">
+<div class="shot fit"><img src="img/steps/s08/s08-p24-normal-and-stale.webp" alt="จอ reTerminal ขึ้นปกติ (ซ้าย) และข้อมูลขาด (ขวา)" style="max-height:200px"></div>
+<div class="dots" style="font-size:.6em;margin:0">
 
 ① `LOW, HIGH = 20, 80` → ระดับอยู่ระหว่างสองค่านี้ จอขึ้น ปกติ (ภาพซ้าย)
 
@@ -1299,8 +1301,7 @@ words, colour = judge(V["level"], fresh)
 ③ `if not fresh:` → ตรวจข้อมูลขาดก่อนอย่างอื่น จอจึงขึ้น ข้อมูลขาด ไปดูที่หน้างาน
 
 </div>
-
-<div class="shot fit"><img src="img/steps/s08/s08-p24-normal-and-stale.webp" alt="จอ reTerminal ขึ้นปกติ (ซ้าย) และข้อมูลขาด (ขวา)" style="max-height:85px"></div>
+</div>
 
 ---
 
@@ -1704,9 +1705,10 @@ words, colour = judge(V["level"], fresh)
 
 ## สนามของฉัน: ต่อ Emulator เข้ากับ Scene ของกลุ่ม (ต่อ 2)
 
+<!-- emu-ok: ภารกิจสนามของฉันรันบน Emulator ที่ต่อ Scene บนเครื่องเดียวกัน (โหมด 1) -->
 <div class="play" style="grid-template-columns:40% minmax(0,1fr)">
 <div>
-<div class="shot"><img src="img/steps/s08/s08-st7-conn2.webp" alt="ปุ่ม Run on Emulator เลข 5 ปุ่ม Allow เลข 6 รายชื่อบอร์ดใน Scene เลข 7" style="max-height:520px"></div>
+<div class="shot"><img src="img/steps/s08/s08-st7-conn2.webp" alt="ปุ่ม ▶ รันบน Emulator เลข 5 ปุ่ม Allow เลข 6 รายชื่อบอร์ดใน Scene เลข 7" style="max-height:520px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4;font-size:.78em">

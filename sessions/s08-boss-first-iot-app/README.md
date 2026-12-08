@@ -488,16 +488,16 @@
 #### กิจกรรม 2 ส่งค่าจริงของ Eva ขึ้น broker (ต่อ 4 บอร์ดมีปัญหา: ใช้ Emulator)
 
 1. ใน **BENTO IDE** บรรทัด 47 แก้เป็น `USE_CLASS_BROKER = False`
-2. ใน **BENTO IDE** เหนือช่องโค้ด กด **▶ Run on Emulator**
+2. ใน **BENTO IDE** บอร์ดมีปัญหา: เหนือช่องโค้ด กด **▶ Run on Emulator**
 3. ใน **Emulator** แผง **HW** หมุนลูกบิด **POTEN**
 
 <img src="../../slides/img/steps/s08/s08-st-eva-l47-1.webp" alt="บรรทัด USE_CLASS_BROKER เลข 1" width="760">
 
 *ในภาพ: บรรทัด USE_CLASS_BROKER เลข 1*
 
-<img src="../../slides/img/steps/s08/s08-st-run-2.webp" alt="ปุ่ม Run on Emulator เลข 2" width="760">
+<img src="../../slides/img/steps/s08/s08-st-run-2.webp" alt="ปุ่ม ▶ รันบน Emulator เลข 2" width="760">
 
-*ในภาพ: ปุ่ม Run on Emulator เลข 2*
+*ในภาพ: ปุ่ม ▶ รันบน Emulator เลข 2*
 
 <img src="../../slides/img/steps/s08/s08-st-knob-3.webp" alt="ลูกบิด POTEN ในแผง HW เลข 3" width="760">
 
@@ -506,6 +506,10 @@
 **ควรเห็น** ป้าย **SIM** เลขขยับตามลูกบิด (เลือก **PSoC Edge Eval Kit** ไว้แล้วจากด่าน 0)
 
 ถ้าค่าที่ `read_field()` คืนเปลี่ยนจำนวนหรือชนิด แก้บรรทัด 275–279 ในลูปหลักด้วย (`level, call = v` และป้ายที่แสดงค่า)
+
+<img src="../../slides/img/steps/s08/s08-p20-snapshot-level-send.webp" alt="จอ Eva มีเลข 1 2 3 ที่ช่องค่าและบรรทัดส่งแล้ว" width="600">
+
+① `sensors.snapshot()` เติมทั้งสองช่องจากเวลาเดียวกัน ② `int(s["pot"]["percent"])` คือเลขใหญ่ช่องระดับ ③ `json.dumps(...)` ส่งแต่ละครั้ง บรรทัด ส่งแล้ว n ครั้ง เพิ่มขึ้น
 
 - **ควรเห็น:** บนบอร์ดป้ายมุมจอ Eva เป็น **LIVE** ค่าขยับตามลูกบิด และตัวนับ "ส่งแล้ว n ครั้ง" เดินขึ้นทุก 2 วินาที (ถ้าใช้ Emulator แทน ป้าย **SIM** ค่าขยับตามลูกบิด)
 - **ผ่านเมื่อ:** ข้อ "ควรเห็น" ครบ (บนบอร์ดหรือ Emulator) และอธิบายได้ว่า `read_field()` อ่านอะไร มาจากเซนเซอร์ไหน
@@ -583,19 +587,23 @@
 #### กิจกรรม 3 ต่อจอรับค่า แล้วเปลี่ยนเป็นคำของหน้างาน (ต่อ 4 บอร์ดมีปัญหา: ใช้ Emulator)
 
 1. ใน **BENTO IDE** บรรทัด 37 แก้เป็น `USE_CLASS_BROKER = False`
-2. ใน **BENTO IDE** เหนือช่องโค้ด กด **▶ Run on Emulator**
+2. ใน **BENTO IDE** บอร์ดมีปัญหา: เหนือช่องโค้ด กด **▶ Run on Emulator**
 
 <img src="../../slides/img/steps/s08/s08-st-ret-l37.webp" alt="บรรทัด USE_CLASS_BROKER เลข 1" width="760">
 
 *ในภาพ: บรรทัด USE_CLASS_BROKER เลข 1*
 
-<img src="../../slides/img/steps/s08/s08-st-run-2.webp" alt="ปุ่ม Run on Emulator เลข 2" width="760">
+<img src="../../slides/img/steps/s08/s08-st-run-2.webp" alt="ปุ่ม ▶ รันบน Emulator เลข 2" width="760">
 
-*ในภาพ: ปุ่ม Run on Emulator เลข 2*
+*ในภาพ: ปุ่ม ▶ รันบน Emulator เลข 2*
 
 **ควรเห็น** ป้าย **SIM** ระดับขยับเอง แตะ **รับทราบ** ขึ้น "จำลองอยู่ ไม่ได้ส่งจริง"
 
 ทดสอบ 3 วินาทีกับเพื่อน 1 คน
+
+<img src="../../slides/img/steps/s08/s08-p24-normal-and-stale.webp" alt="จอ reTerminal ขึ้นปกติ (ซ้าย) และข้อมูลขาด (ขวา) มีเลข 1 2 3" width="760">
+
+① `LOW, HIGH` ระดับอยู่ในช่วงนี้ จอซ้ายขึ้น ปกติ ② `STALE_MS` ค่าเก่ากว่านี้ถือว่าขาด ③ `judge()` เช็กข้อมูลขาดก่อนอย่างอื่น จอขวาจึงขึ้น ข้อมูลขาด
 
 - **ควรเห็น:** บน Emulator ป้ายเป็น **SIM** และระดับขยับเอง หรือเป็น **LIVE** เมื่อต่อ broker ติดและ Eva กำลังส่ง ค่าเกินเกณฑ์แล้วคำเตือนของเราขึ้น แตะ **รับทราบ** แล้วบรรทัดล่างขึ้น "จำลองอยู่ ไม่ได้ส่งจริง" (SIM) หรือ "ส่งรับทราบ #n" (LIVE) ถ้า LIVE แล้วถอด Eva ป้ายเปลี่ยนเป็น "ขาด"
 
@@ -960,13 +968,13 @@
 
 #### สนามของฉัน: ต่อ Emulator เข้ากับ Scene ของกลุ่ม (ต่อ 2)
 
-5. ใน **BENTO IDE** เหนือช่องโค้ด กด **▶ Run on Emulator**
+5. ใน **BENTO IDE** เหนือช่องโค้ด กด **▶ Run on Emulator** <!-- emu-ok: ภารกิจสนามของฉันรันบน Emulator ที่ต่อ Scene บนเครื่องเดียวกัน (โหมด 1) -->
 6. ใน **Chrome** ถ้าถาม "Access other apps and services on this device" กด **Allow**
 7. สลับไป **BENTO Scene** แผง **ต่อบอร์ด** ดูหัวข้อ **บอร์ด**
 
-<img src="../../slides/img/steps/s08/s08-st7-conn2.webp" alt="ปุ่ม Run on Emulator เลข 5 ปุ่ม Allow เลข 6 รายชื่อบอร์ดใน Scene เลข 7" width="760">
+<img src="../../slides/img/steps/s08/s08-st7-conn2.webp" alt="ปุ่ม ▶ รันบน Emulator เลข 5 ปุ่ม Allow เลข 6 รายชื่อบอร์ดใน Scene เลข 7" width="760">
 
-*ในภาพ: ปุ่ม Run on Emulator เลข 5 ปุ่ม Allow เลข 6 รายชื่อบอร์ดใน Scene เลข 7*
+*ในภาพ: ปุ่ม ▶ รันบน Emulator เลข 5 ปุ่ม Allow เลข 6 รายชื่อบอร์ดใน Scene เลข 7*
 
 **ควรเห็น** ชื่อบอร์ดจาก Emulator ขึ้นใน Scene
 
