@@ -5,6 +5,7 @@ paginate: true
 transition: fade
 header: "[หน้าหลักคอร์ส](../index.html#s11)"
 title: "คาบที่ 11 เอา IoT App เข้า Scene: Embedded Systems Integration"
+
 ---
 
 <!-- fit-css -->
@@ -289,6 +290,24 @@ Embedded Systems Integration คาบ 11 / 15
 
 ---
 
+## กิจกรรม 1 ก่อนเริ่ม: โหลดไฟล์ Scene
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rbp-1.webp" alt="เลข 1 ชื่อไฟล์ esi-board-live.bentoscene บนหน้า GitHub" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><b>ไฟล์ Scene</b></a></span></li></ol>
+<div style="font-size:.4em;line-height:1.3;word-break:break-all;color:#555;margin:.1em 0">https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene</div>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rbp-2.webp" alt="เลข 2 ใต้ปุ่ม Download raw file" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>Chrome</b> หน้า GitHub กดปุ่ม <b>Download raw file</b> (ลูกศรลง ขวาสุด)</span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ไฟล์ <code>esi-board-live.bentoscene</code> (ราว 17 KB) อยู่ใน Downloads</div></div>
+<div class="credit">ภาพจาก GitHub</div>
+
+---
+
 <!-- coach: เส้นทางบอร์ดจริงเข้า Scene มากับ Scene 0.7.4 -->
 
 ## กิจกรรม 1 (1/5) เปิดไฟล์ esi-board-live แล้วหาชิ้น Eva Kit
@@ -301,7 +320,7 @@ Embedded Systems Integration คาบ 11 / 15
 </div>
 <div>
 <div class="think" style="font-size:.7em"><b>ทาย</b> ก่อนมีโปรแกรมไหนส่งข้อความมา การ์ดค่าของสองชิ้นนี้จะขึ้นเลขอะไร</div>
-<p style="font-size:.66em;margin:.2em 0"><b>ก่อนเริ่ม</b> บันทึกงานที่เปิดอยู่ใน Scene ก่อน ดาวน์โหลด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/raw/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><code>esi-board-live.bentoscene</code></a> แล้วใน Scene กด <b>ไฟล์</b> › <b>เปิด…</b> เลือกไฟล์นี้ กด <b>เปิด</b> (ภาพบน) อย่าดับเบิลคลิกไฟล์จาก Finder หรือ File Explorer</p>
+<p style="font-size:.66em;margin:.2em 0"><b>ก่อนเริ่ม</b> บันทึกงานที่เปิดอยู่ใน Scene ก่อน โหลดไฟล์ <code>esi-board-live.bentoscene</code> ตามหน้าก่อนนี้ แล้วใน Scene กด <b>ไฟล์</b> › <b>เปิด…</b> เลือกไฟล์นี้ กด <b>เปิด</b> (ภาพบน) อย่าดับเบิลคลิกไฟล์จาก Finder หรือ File Explorer</p>
 <ol class="steps">
 <li><span>ใน <b>Scene</b> ที่แท็บ <b>อุปกรณ์</b> ด้านล่าง พิมพ์ <code>Evaluation</code> ในช่องค้น (ไม่เห็นแถบนี้ กดแป้น <kbd>B</kbd> บนคีย์บอร์ด)</span></li>
 <li><span>ใน <b>Scene</b> การ์ด <b>บอร์ด PSoC Edge Evaluation Kit</b> คือชิ้น Eva Kit</span></li>

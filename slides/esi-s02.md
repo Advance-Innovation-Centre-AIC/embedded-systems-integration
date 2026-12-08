@@ -1139,6 +1139,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div>
 <div class="shot"><img src="img/steps9/s02/rbp-1.webp" alt="เลข 1 ชื่อไฟล์ esi-board-live.bentoscene บนหน้า GitHub" style="max-height:170px"></div>
 <ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><b>ไฟล์ Scene</b></a></span></li></ol>
+<div style="font-size:.4em;line-height:1.3;word-break:break-all;color:#555;margin:.1em 0">https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene</div>
 </div>
 <div>
 <div class="shot"><img src="img/steps9/s02/rbp-2.webp" alt="เลข 2 ใต้ปุ่ม Download raw file" style="max-height:170px"></div>
@@ -1149,7 +1150,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=esi-eva-board-to-scene" target="_blank"><b>โปรแกรม Eva</b></a> (รอโหลดราว 15 วินาที)</span></li></ol>
 </div>
 </div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ไฟล์ <code>esi-board-live.bentoscene</code> อยู่ใน Downloads และแท็บ BENTO IDE เปิดหน้าต่างตัวอย่างค้างไว้ (ถ้ามีหน้าข้อตกลง กดยอมรับก่อน)</div></div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ไฟล์ <code>esi-board-live.bentoscene</code> (ราว 17 KB) อยู่ใน Downloads และแท็บ BENTO IDE เปิดหน้าต่างตัวอย่างค้างไว้ (ถ้ามีหน้าข้อตกลง กดยอมรับก่อน)</div></div>
 <div class="credit">ภาพจาก BENTO IDE และ GitHub ถ่ายจริง กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1515,6 +1516,26 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ---
 
+## ต่อบอร์ดจริงเข้า Scene: reTerminal ก่อนเริ่ม: โหลดไฟล์ Scene
+
+<div class="tip" style="font-size:.7em">โหลดไฟล์นี้แล้ว (บล็อก Eva Kit) ข้ามหน้านี้ได้</div>
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rbp-1.webp" alt="เลข 1 ชื่อไฟล์ esi-board-live.bentoscene บนหน้า GitHub" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><b>ไฟล์ Scene</b></a></span></li></ol>
+<div style="font-size:.4em;line-height:1.3;word-break:break-all;color:#555;margin:.1em 0">https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene</div>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rbp-2.webp" alt="เลข 2 ใต้ปุ่ม Download raw file" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>Chrome</b> หน้า GitHub กดปุ่ม <b>Download raw file</b> (ลูกศรลง ขวาสุด)</span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ไฟล์ <code>esi-board-live.bentoscene</code> (ราว 17 KB) อยู่ใน Downloads</div></div>
+<div class="credit">ภาพจาก GitHub</div>
+
+---
+
 ## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 1)
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
@@ -1758,7 +1779,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 ## สร้างฉากของตัวเอง ทาง A (แนะนำ): เริ่มจากไฟล์วิชา
 
-<div class="tip" style="font-size:.72em">เริ่ม: ทำข้อ 1–2 ของบล็อกต่อบอร์ดจริง (เปิด <code>esi-board-live.bentoscene</code>) ก่อน</div>
+<div class="tip" style="font-size:.72em">เริ่ม: ทำข้อ 1–2 ของบล็อกต่อบอร์ดจริง (เปิด <code>esi-board-live.bentoscene</code>) ก่อน ยังไม่มีไฟล์: กดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><b>ไฟล์ Scene</b></a> แล้วกดปุ่ม <b>Download raw file</b><div style="font-size:.6em;line-height:1.3;word-break:break-all;color:#555;margin:.1em 0">https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene</div></div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>

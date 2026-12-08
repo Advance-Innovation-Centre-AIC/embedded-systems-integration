@@ -91,6 +91,20 @@
 
 **ทำ:**
 
+**ก่อนเริ่ม: โหลดไฟล์ Scene** (บน GitHub หรือจากสไลด์)
+
+**1.** ใน **Chrome** กดลิงก์ [**ไฟล์ Scene**](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene)
+
+<sub>https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene</sub>
+
+<img src="../../slides/img/steps9/s02/rbp-1.webp" alt="เลข 1 ชื่อไฟล์ esi-board-live.bentoscene บนหน้า GitHub" width="560">
+
+**2.** ใน **Chrome** หน้า GitHub กดปุ่ม **Download raw file** (ลูกศรลง ขวาสุด)
+
+<img src="../../slides/img/steps9/s02/rbp-2.webp" alt="เลข 2 ใต้ปุ่ม Download raw file" width="560">
+
+**ควรเห็น** ไฟล์ `esi-board-live.bentoscene` (ราว 17 KB) อยู่ใน Downloads
+
 1) บันทึกงานที่เปิดอยู่ใน Scene ก่อน แล้วกด **ไฟล์** › **เปิด…** เลือก `esi-board-live.bentoscene` กด **เปิด** (อย่าดับเบิลคลิกไฟล์จาก Finder หรือ File Explorer)
 
    <img src="../../slides/img/steps/s11/s11-r5-open-file.webp" alt="เลข 1 เมนู ไฟล์ เปิด เลข 2 ไฟล์ esi-board-live.bentoscene เลข 3 ปุ่ม Open" width="720">
