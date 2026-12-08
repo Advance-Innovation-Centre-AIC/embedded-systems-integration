@@ -693,7 +693,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <div class="play" style="grid-template-columns:1fr 1.15fr">
 <div>
 <div class="shot"><img src="img/steps/s05/me-pub-15-21.webp" alt="MQTT Explorer ส่วน Publish: เลข 15 ช่อง Topic · เลข 16 กล่องข้อความ · เลข 17 ปุ่ม PUBLISH · เลข 18 ช่อง Topic · เลข 19 ปุ่ม PUBLISH · เลข 20 ช่อง Topic · เลข 21 ปุ่ม PUBLISH" style="max-height:330px"></div>
-<div class="credit">ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้</div>
+<div class="credit">ภาพจาก MQTT Explorer บน Linux · ที่อยู่ ชื่อผู้ใช้ และรหัสผ่านถูกปิดไว้ · ข้อความในช่องของภาพคือของขั้น 18 ขั้น 15–16 พิมพ์ตามขั้น</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 14">
