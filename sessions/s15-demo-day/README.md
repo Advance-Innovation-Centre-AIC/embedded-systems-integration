@@ -273,7 +273,7 @@
 
   2) ที่จอ **Eva Kit** บอกว่าจอบอกว่าพังตรงไหน ชี้ป้าย `net:` และตัวนับ `ส่งไม่ออก:`
 
-     <img src="../../slides/img/steps/s15/s15-crop-offline-dots.webp" alt="ป้าย net online และตัวนับ ส่งไม่ออก เลข 2" width="640">
+     <img src="../../slides/img/steps/s15/s15-crop-offline-dots.webp" alt="ป้าย net และตัวนับ ส่งไม่ออก เลข 2" width="640">
 
      ① `l_net.text("net: offline")` → ป้าย net เปลี่ยนจาก online (ภาพ ①)  
      ② `l_miss.text("ส่งไม่ออก: " + str(missed))` → ตัวนับเพิ่ม (ภาพ ②)  
