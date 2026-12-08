@@ -287,7 +287,7 @@
 
   4) ใน **BENTO IDE** กด **Open Project** เปิดไฟล์ `.zip` ของ MVP เรากลับมา แล้วชี้ของที่ฉันทำเอง 3 อย่างในโค้ด
 
-     <img src="../../slides/img/steps/s15/s15-a4-4-code.webp" alt="บรรทัดโค้ดในตัวแก้โค้ด เลข 4" width="640">
+     <img src="../../slides/img/steps/s15/s15-a4-4-code.webp" alt="ปุ่ม Open Project เลข 4 และบรรทัดโค้ดในตัวแก้โค้ด" width="640">
 
      ① `a.append("man_trap_FZ2")` → Scene เห็นคำเตือนชื่อนี้ แล้วภารกิจจึง **ผ่าน**  
 

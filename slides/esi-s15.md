@@ -628,7 +628,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 2">
 <li><span>ที่โน้ตบุ๊ก ใน<b>โปรแกรมสไลด์</b> กดสไลด์ภาพก่อนและหลังของเรา แล้วเล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้</span><img src="img/steps/s15/s15-a4-3-before-after.webp" alt="ตัวอย่างจอหลังแก้ เลข 3"></li>
-<li><span>ใน <b>BENTO IDE</b> กด <b>Open Project</b> เปิดไฟล์ <code>.zip</code> ของ MVP เรากลับมา แล้วชี้ของที่ฉันทำเอง 3 อย่างในโค้ด</span><img src="img/steps/s15/s15-a4-4-code.webp" alt="บรรทัดโค้ดในตัวแก้โค้ด เลข 4"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open Project</b> เปิดไฟล์ <code>.zip</code> ของ MVP เรากลับมา แล้วชี้ของที่ฉันทำเอง 3 อย่างในโค้ด</span><img src="img/steps/s15/s15-a4-4-code.webp" alt="ปุ่ม Open Project เลข 4 และบรรทัดโค้ดในตัวแก้โค้ด"></li>
 </ol>
 </div>
 
