@@ -907,7 +907,7 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 <div class="sg">
 <ol class="steps" style="counter-reset:st 20">
 <li>ใน <b>Finder</b> (Windows: เมนู Start) เปิด <b>BENTO Scene</b> กลับ<img src="img/steps/s14/s14-st-a2-21.webp" alt="แถบบนของ BENTO Scene ที่เปิดกลับ เลข 21"><span class="ok">ระบบเดิมของเรา</span></li>
-<li>ที่จอ <b>Eva Kit</b> รอโดยไม่แตะอะไร<img src="img/steps/s14/s14-st-a2-22.webp" alt="ป้ายมุมขวาบนของจอ Eva (ภาพจาก Emulator ตอน SIM) เลข 22"><span class="ok">ป้ายกลับเป็น <b>LIVE</b> เอง</span></li>
+<li>ที่จอ <b>Eva Kit</b> รอโดยไม่แตะอะไร<img src="img/steps/s14/s14-st-a2-22.webp" alt="ป้ายมุมขวาบนของจอ Eva (ภาพจาก Emulator ตอน SIM) เลข 22"><span class="ok">ป้ายกลับเป็น <b>LIVE</b> เอง (ภาพคือตอน SIM)</span></li>
 </ol>
 </div>
 
