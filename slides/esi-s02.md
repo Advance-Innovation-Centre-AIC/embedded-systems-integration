@@ -1535,7 +1535,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
 <div class="shot"><img src="img/steps9/s02/own-a4.webp" alt="เลข 4 ชิ้นที่ยังถูกเลือกในแถบชิ้นส่วน" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO Scene</b> กดคีย์ <b>Esc</b> เพื่อหยุดวาง</span></li></ol>
+<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO Scene</b> ใช้คีย์ <b>Esc</b> หยุดวาง</span></li></ol>
 </div>
 <div>
 <div class="shot"><img src="img/steps9/s02/own-a5.webp" alt="เลข 5 ปุ่ม ไฟล์" style="max-height:250px"></div>
@@ -1665,7 +1665,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
 <div class="shot"><img src="img/steps9/s02/own-b13.webp" alt="เลข 13 ชิ้นที่ยังถูกเลือกในแถบชิ้นส่วน" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 12"><li><span>ใน <b>BENTO Scene</b> กดคีย์ <b>Esc</b> เพื่อหยุดวาง</span></li></ol>
+<ol class="steps" style="counter-reset:st 12"><li><span>ใน <b>BENTO Scene</b> ใช้คีย์ <b>Esc</b> หยุดวาง</span></li></ol>
 </div>
 <div>
 <div class="shot"><img src="img/steps9/s02/own-b14.webp" alt="เลข 14 กล่อง ระบบของคุณเอง" style="max-height:250px"></div>
@@ -1718,11 +1718,11 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps" style="counter-reset:st 19"><li><span>ใน <b>BENTO Scene</b> ทำข้อ 3–15 ของบล็อกต่อบอร์ดจริงก่อน แล้วติ๊ก <code>mine/eva1/state</code> อย่างเดียว</span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps9/s02/own-b21.webp" alt="เลข 21 การ์ดของชิ้นแสดง Connected devices" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO Scene</b> ทำข้อ 17–36 ต่อ แล้วกดที่ชิ้นบอร์ด ดูการ์ด <b>Connected devices</b></span></li></ol>
+<div class="shot"><img src="img/steps9/s02/own-b21.webp" alt="เลข 21 ชิ้นบอร์ดบนพื้นฉาก" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO Scene</b> กดที่ชิ้นบอร์ด (ทำข้อ 17–36 ของบล็อกต่อบอร์ดจริงให้เสร็จก่อน)</span></li></ol>
 </div>
 </div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> การ์ดแสดงค่าลูกบิด หมุนลูกบิดแล้วเลขเปลี่ยน</div></div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> การ์ดแสดง <b>Connected devices</b> = ค่าลูกบิด หมุนลูกบิดแล้วเลขเปลี่ยน<br><img src="img/steps9/s02/own-card.webp" alt="การ์ดของชิ้นแสดง Connected devices 73" style="max-height:80px"></div></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
 
 ---

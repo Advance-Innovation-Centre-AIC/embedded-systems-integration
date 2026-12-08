@@ -665,7 +665,7 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
 <img src="../../slides/img/steps9/s02/own-a3.webp" alt="เลข 3 ชิ้นที่วางบนพื้น" width="560">
 
-**4.** ใน **BENTO Scene** กดคีย์ **Esc** เพื่อหยุดวาง
+**4.** ใน **BENTO Scene** ใช้คีย์ **Esc** หยุดวาง
 
 <img src="../../slides/img/steps9/s02/own-a4.webp" alt="เลข 4 ชิ้นที่ยังถูกเลือกในแถบชิ้นส่วน" width="560">
 
@@ -743,7 +743,7 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
 <img src="../../slides/img/steps9/s02/own-b12.webp" alt="เลข 12 ชิ้นบอร์ดบนพื้น" width="560">
 
-**13.** ใน **BENTO Scene** กดคีย์ **Esc** เพื่อหยุดวาง
+**13.** ใน **BENTO Scene** ใช้คีย์ **Esc** หยุดวาง
 
 <img src="../../slides/img/steps9/s02/own-b13.webp" alt="เลข 13 ชิ้นที่ยังถูกเลือกในแถบชิ้นส่วน" width="560">
 
@@ -775,9 +775,13 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
 <img src="../../slides/img/steps9/s02/own-b20.webp" alt="เลข 20 ช่องติ๊กหัวข้อ mine/eva1/state" width="560">
 
-**21.** ใน **BENTO Scene** ทำข้อ 17–36 ต่อ แล้วกดที่ชิ้นบอร์ด ดูการ์ด **Connected devices**
+**21.** ใน **BENTO Scene** กดที่ชิ้นบอร์ด (ทำข้อ 17–36 ของบล็อกต่อบอร์ดจริงให้เสร็จก่อน)
 
-<img src="../../slides/img/steps9/s02/own-b21.webp" alt="เลข 21 การ์ดของชิ้นแสดง Connected devices" width="560">
+<img src="../../slides/img/steps9/s02/own-b21.webp" alt="เลข 21 ชิ้นบอร์ดบนพื้นฉาก" width="560">
+
+**ควรเห็น:** การ์ดแสดง **Connected devices** = ค่าลูกบิด
+
+<img src="../../slides/img/steps9/s02/own-card.webp" alt="การ์ดของชิ้นแสดง Connected devices 73" width="460">
 
 ข้อ 33 ของบล็อกต่อบอร์ดจริงต้องได้ `PREFIX = "mine/"` · บรรทัด "ต่อแล้ว รอค่าแรก" อาจค้างอยู่ ไม่ต้องรอ
 
