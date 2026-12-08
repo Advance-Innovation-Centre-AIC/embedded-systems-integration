@@ -1224,7 +1224,7 @@
 
 7. ที่จอ **Eva Kit** หน้าแรก แตะการ์ด **Secure Core Security** (อยู่ในแถวการ์ด ปัดจึงเห็น)
 
-   <img src="../../slides/img/steps/s14/s14-st-sec-07.webp" alt="รูปบอร์ด Eva Kit (ไม่ใช่ภาพหน้าแรก): เลข 7 จอสัมผัสของบอร์ด" width="500">
+   <img src="../../slides/img/steps/s14/s14-st-sec-07.webp" alt="จอ Eva Kit จริง หน้าแรก: เลข 7 การ์ด Secure Core Security" width="500">
 
    เห็น: หน้า **Secure Core Security**
 

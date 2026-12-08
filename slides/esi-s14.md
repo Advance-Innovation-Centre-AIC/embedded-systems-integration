@@ -1827,7 +1827,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 6">
-<li>ที่จอ <b>Eva Kit</b> หน้าแรก แตะการ์ด <b>Secure Core Security</b> (อยู่ในแถวการ์ด ปัดจึงเห็น)<img src="img/steps/s14/s14-st-sec-07.webp" alt="รูปบอร์ด Eva Kit (ไม่ใช่ภาพหน้าแรก): เลข 7 จอสัมผัสของบอร์ด"><span class="ok">หน้า <b>Secure Core Security</b></span></li>
+<li>ที่จอ <b>Eva Kit</b> หน้าแรก แตะการ์ด <b>Secure Core Security</b> (อยู่ในแถวการ์ด ปัดจึงเห็น)<img src="img/steps/s14/s14-st-sec-07.webp" alt="จอ Eva Kit จริง หน้าแรก: เลข 7 การ์ด Secure Core Security"><span class="ok">หน้า <b>Secure Core Security</b></span></li>
 <li>ที่จอ <b>Eva Kit</b> แตะแท็บ <b>Key</b><img src="img/steps/s14/s14-st-sec-08.webp" alt="จอ Eva Kit จริง หน้า Secure Core Security: เลข 8 แท็บ Key (เลขประจำเครื่องปิดทับไว้)"><span class="ok">ลายนิ้วมือกุญแจของบอร์ด (แท็บ <b>Cloud</b> มีลายนิ้วมือ CA)</span></li>
 </ol>
 </div>
