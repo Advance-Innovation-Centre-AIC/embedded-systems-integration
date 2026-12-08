@@ -1420,12 +1420,12 @@ words, colour = judge(V["level"], fresh)
 
 <div class="play" style="grid-template-columns:58% minmax(0,1fr)">
 <div>
-<div class="shot"><img src="img/steps/s08/s08-st-ev-2.webp" alt="ช่อง my_func เลข 5 ที่ว่างบนจอดำ ใกล้ขอบซ้าย เลข 6 จอที่ถูกเลือกแล้ว เลข 7 ปุ่ม + เมื่อ เริ่ม เลข 8" style="max-height:500px"></div>
+<div class="shot"><img src="img/steps/s08/s08-st-ev-2.webp" alt="ช่อง my_func เลข 5 ที่ว่างบนจอดำ ทางซ้ายของปุ่ม เลข 6 จอที่ถูกเลือกแล้ว เลข 7 ปุ่ม + เมื่อ เริ่ม เลข 8" style="max-height:500px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4;font-size:.78em">
 <li><span>ใน <b>HMI Studio</b> ช่อง <code>my_func</code> พิมพ์ <code>on_tap</code></span></li>
-<li><span>ใน <b>HMI Studio</b> คลิกที่ว่างบนจอดำ ใกล้ขอบซ้าย (ไม่โดนปุ่ม <code>btn</code>)</span></li>
+<li><span>ใน <b>HMI Studio</b> คลิกที่ว่างบนจอดำ ทางซ้ายของปุ่ม (ไม่โดนปุ่ม <code>btn</code>)</span></li>
 <li><span>ใน <b>HMI Studio</b> กดปุ่ม <b>Esc</b> (แผงขวาเป็นของหน้าจอ)</span></li>
 <li><span>ใน <b>HMI Studio</b> กด <b>+ เมื่อ เริ่ม</b></span></li>
 </ol>
