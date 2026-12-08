@@ -646,9 +646,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 ---
 
-## กิจกรรม 4 (2/3) ต่อ Emulator เข้ากับ Scene ด้วยบ้านโซลาร์ (ไม่แก้โค้ด)
-
-<!-- emu-ok: สอนโหมด ก ของ Scene ต่อ Emulator เข้ากับ Scene บนเครื่องเดียวกัน -->
+## กิจกรรม 4 (2/3) ต่อบอร์ดเข้ากับ Scene ด้วยบ้านโซลาร์ (ไม่แก้โค้ด)
 
 <div class="play">
 <div>
@@ -656,18 +654,18 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a></div>
 </div>
 <div>
-<p style="font-size:.82em"><b>เป้า</b> ป้ายบนจอจำลองเปลี่ยนจาก SIM เป็น LIVE ด้วยโหมด ก ที่เห็นในกิจกรรม 2</p>
+<p style="font-size:.82em"><b>เป้า</b> ป้ายบนจอเปลี่ยนจาก SIM เป็น LIVE</p>
 <ol class="steps">
-<li><span>Scene เปิดระบบพลังงาน (บ้านโซลาร์) แผง <b>ต่อบอร์ด</b> กด <b>วิธีต่อบอร์ดใหม่</b> กดไอคอน <b>คัดลอก</b> ที่กล่องโค้ด 5 บรรทัด</span></li>
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วIDE เปิด <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a> ด้วย <b>Open in Python</b></span></li>
-<li><span>วางทับบรรทัด 1–5 (<code>SCENE_IP</code> ถึง <code>PLC_PORT</code>)</span></li>
-<li><span>กด <b>Run on Emulator</b> Chrome ถาม กด <b>Allow</b></span></li>
+<li><span>Scene เปิดระบบพลังงาน (บ้านโซลาร์) เปิดหน้าต่าง <b>แชร์และจับคู่</b> กด <b>จับคู่ BENTO IDE</b> แล้วคัดลอกข้อความ QR (เหมือนกุญแจเข้าห้อง ห้ามโพสต์หรือถ่ายภาพส่งต่อ)</span></li>
+<li><span>ใน BENTO IDE กดปุ่ม <b>BENTO Scene</b> บนแถบเครื่องมือ วางในช่อง <b>QR text</b> แล้วกด <b>Pair</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a> ด้วย <b>Open in Python</b></span></li>
+<li><span>กด <b>Program to Device</b> (บอร์ดมีปัญหา: กด <b>Run on Emulator</b> Chrome ถาม กด <b>Allow</b>)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้าย <b>LIVE</b> และบอร์ดจาก Emulator ขึ้นในแผงต่อบอร์ดของ Scene</div>
+<div class="see"><b>ควรเห็น</b> ป้าย <b>LIVE</b> และชื่อบอร์ดขึ้นในแผงต่อบอร์ดของ Scene</div>
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น SIM แปลว่ายังไม่ได้กด Allow หรือวาง 5 บรรทัดไม่ครบ ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น SIM แปลว่ายังไม่ได้กด Pair (Emulator: ยังไม่ได้กด Allow) ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
 
 ---
 
@@ -684,7 +682,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <div>
 <p style="font-size:.82em"><b>เป้า</b> ชี้ได้ 1 แถวว่ามาจากบอร์ดหรือ Scene จำลอง แล้วอ่านผลภารกิจเอง</p>
 <ol class="steps">
-<li><span>เปิดแผง <b>ข้อความ MQTT</b> กดตัวกรอง <b>บอร์ด</b> ดูคอลัมน์ <b>ที่มา</b> ① ขึ้น <b>บอร์ด</b> ② คือข้อความจาก Emulator ที่ต่ออยู่ ③</span></li>
+<li><span>เปิดแผง <b>ข้อความ MQTT</b> กดตัวกรอง <b>บอร์ด</b> ดูคอลัมน์ <b>ที่มา</b> ① ขึ้น <b>บอร์ด</b> ② คือข้อความจากบอร์ดที่ต่ออยู่ ③</span></li>
 <li><span>กดตัวกรอง <b>ทั้งหมด</b> แถวที่ <b>ที่มา</b> ขึ้น <b>Scene</b> พร้อมป้าย <b>จำลอง</b> คือค่าที่ Scene สร้างเอง</span></li>
 <li><span>แท็บ <b>ภารกิจ</b> เลือก <b>แจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง</b> กด <b>เริ่ม</b> ไม่แก้โค้ด ไม่แตะอะไรจนครบเวลา</span></li>
 <li><span>อ่านผลและค่าที่ใช้ตัดสิน</span></li>
@@ -693,7 +691,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวกรอง บอร์ด ว่าง แปลว่า Emulator ยังไม่ได้ต่อ กลับไปหน้า (2/3) ขึ้น ยังตัดสินไม่ได้ แปลว่ามีการแตะหรือรีเซ็ตระหว่างตรวจ กดเริ่มใหม่แล้วปล่อยมือ</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวกรอง บอร์ด ว่าง แปลว่าบอร์ดยังไม่ได้ต่อ กลับไปหน้า (2/3) ขึ้น ยังตัดสินไม่ได้ แปลว่ามีการแตะหรือรีเซ็ตระหว่างตรวจ กดเริ่มใหม่แล้วปล่อยมือ</div>
 
 ---
 

@@ -450,7 +450,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 <div class="flow"><b>กิจกรรม 1<br>เปิดหน้างาน</b><i>→</i><b>กิจกรรม 2<br>ทำให้เสีย</b><i>→</i><b>กิจกรรม 3<br>อ่านภารกิจ</b><i>→</i><b>กิจกรรม 4<br>สามโหมดของ Scene</b><i>→</i><b>งานรวม<br>ต่อจอเข้า Scene</b></div>
 
-<div class="lead">กิจกรรมตัดสินด้วย BENTO Emulator ต่อ Scene บนเครื่องเดียวกัน บอร์ดที่จับคู่ส่งใต้ <code>&lt;คำนำหน้า&gt;dev/&lt;ชื่อ&gt;/</code> ชิ้นใน Scene 0.7.3 จึงค้างที่ 0 ทำกล่อง "ลงบอร์ด reTerminal" ต่อจากนั้น ทำคนเดียวได้ทุกกิจกรรม</div>
+<div class="lead">กิจกรรม 4 และงานรวมต่อบอร์ดของเราเข้า Scene แชร์ Scene จับคู่ Eva Kit หรือ reTerminal แล้วรันตัวอย่างบนบอร์ด บอร์ดมีปัญหา: Run on Emulator ต่อ Scene บนเครื่องเดียวกัน ทำคนเดียวได้ทุกกิจกรรม</div>
 
 <div class="budget"><span>ชื่อบอร์ด <b>ret-&lt;เลขโต๊ะ&gt;</b> และ <b>eva-&lt;เลขโต๊ะ&gt;</b></span><span>ใบงาน <b>sessions/s09-scene-user/</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
@@ -546,13 +546,12 @@ Embedded Systems Integration คาบ 9 จาก 15
 <li><span>แท็บ <b>ภารกิจ (N)</b> เลือกภารกิจของสาย อ่าน <b>เริ่มด้วย … · N ข้อ</b></span></li>
 <li><span>ขึ้นปุ่ม <b>ใช้ ×N</b> ให้กดก่อน แล้วกด <b>เริ่ม</b></span></li>
 <li><span>อ่านทุกข้อ (<b>ภายใน … หลัง …</b> และ <b>ต้องไม่เกิด:</b>) เขียนเป็นภาษาคน 3 บรรทัด</span></li>
-<li><span><b>รัน</b> เปิดตัวอย่างของสาย กด <b>Run on Emulator</b> แล้ว <b>เริ่ม</b> อีกรอบ</span></li>
+<li><span><b>รัน</b> หลังจับคู่บอร์ดในกิจกรรม 4 เปิดตัวอย่างของสาย ลงบอร์ดที่จับคู่แล้ว แล้วกด <b>เริ่ม</b> อีกรอบ (บอร์ดมีปัญหา: กด <b>Run on Emulator</b> แล้ว <b>เริ่ม</b>)</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> มีภาษาคน 3 บรรทัด และอธิบายได้ว่า <b>ไม่ผ่าน</b> กับ <b>ยังตัดสินไม่ได้</b> ต่างกันอย่างไร สายในตารางขึ้น <b>ผ่าน</b> ตอน Emulator ต่ออยู่ สายอื่นโค้ชเฉลยบนจอ</div>
 </div>
 </div>
 
-<!-- emu-ok: c ภารกิจตัดสินจากชิ้นใน Scene 0.7.3 บอร์ดที่จับคู่ส่งใต้ dev/ ชิ้นค้างที่ 0 จึงรันบน Emulator ก่อน Scene 0.7.4 -->
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> คลิกแถวแล้วไม่ขยาย ถูกแล้ว ข้อย่อยขึ้นหลังกด <b>เริ่ม</b> <b>ภายใน … วินาที</b> นับวินาทีจริง <b>ภายใน … นาทีในระบบ</b> นับเวลาของระบบ ภารกิจส่วนใหญ่ตรวจคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code></div>
 
 ---
@@ -614,7 +613,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 ## กิจกรรม 4 (2/3) โหมด 2 บอร์ดจริงใน Wi-Fi เดียวกัน: แชร์ Scene ด้วยรหัสลับ (ต่อ) (ต่อ)
 
-<div class="see" style="background:#e8f5e9;border-left:6px solid #2e7d32;border-radius:8px;padding:.2em .7em;margin-top:.2em;font-size:.62em"><b>ควรเห็น (ภาพ จ)</b> หัวหน้าต่างเขียน <b>แชร์แล้ว · เฉพาะที่จับคู่</b> มี 3 ปุ่ม <b>จับคู่บอร์ด</b> <b>เปิดห้องด้วยรหัส</b> และ <b>จับคู่ BENTO IDE</b> วันนี้ห้ามกดปุ่มไหน (<b>จับคู่ BENTO IDE</b> ทำให้ชิ้นใน Scene 0.7.3 ค้างที่ 0) กลับไปตัวช่วย กด <b>ตรวจอีกครั้ง</b> ข้อ 2 เปลี่ยนเป็น ✓<br><b>เลิกแชร์</b> (ก่อนงานรวมทาง Emulator และก่อนปิดเครื่อง): <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> › <b>ใครเชื่อมต่อได้</b> เลือก <b>เครื่องนี้เท่านั้น</b> › กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b> ป้ายกลับเป็น <b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b></div>
+<div class="see" style="background:#e8f5e9;border-left:6px solid #2e7d32;border-radius:8px;padding:.2em .7em;margin-top:.2em;font-size:.62em"><b>ควรเห็น (ภาพ จ)</b> หัวหน้าต่างเขียน <b>แชร์แล้ว · เฉพาะที่จับคู่</b> มี 3 ปุ่ม <b>จับคู่บอร์ด</b> <b>เปิดห้องด้วยรหัส</b> และ <b>จับคู่ BENTO IDE</b> ขั้นจับคู่บอร์ดอยู่ในการ์ดจับคู่ (2 หน้าถัดไป) กลับไปตัวช่วย กด <b>ตรวจอีกครั้ง</b> ข้อ 2 เปลี่ยนเป็น ✓<br><b>เลิกแชร์</b> (ก่อนปิดเครื่อง และก่อนรัน Emulator ต่อ Scene บนเครื่องเดียวกัน): <b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>เครือข่าย</b> › <b>ใครเชื่อมต่อได้</b> เลือก <b>เครื่องนี้เท่านั้น</b> › กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b> ป้ายกลับเป็น <b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b></div>
 
 <div class="ifnot" style="font-size:.64em"><b>ถ้าไม่เห็นแบบนี้:</b> ปุ่ม <b>ตั้งรหัสลับและล็อกเลย</b> ไม่ทำงาน ตรวจว่าสองช่องพิมพ์ตรงกันและยาวพอ อย่าใส่รหัสลับในภาพหรือคลิป</div>
 
@@ -753,10 +752,9 @@ def send():           # บรรทัด 529-532 (ย่อ)
 </div>
 <div>
 <ol class="steps" style="font-size:.7em">
-<li><span>ทางหลักใช้ Scene ที่ไม่แชร์ แบบภาพล่าง ถ้าแชร์ไว้จากกิจกรรม 4 ให้ <b>เลิกแชร์</b> ก่อน (ขั้นอยู่ในหน้ากิจกรรม 4 (2/3))</span></li>
-<li><span>เปิดตัวอย่างของสาย สายโรงงานเปิด <code>hmi-industry-3level-reterminal</code> (ตามภาพ เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> ถ้าถาม) สายอื่นเปิด <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของสายตัวเอง กด <b>Open in Python</b></span></li>
+<li><span>ใช้ Scene ที่แชร์แล้วจากกิจกรรม 4 (2/3) ทำการ์ดจับคู่ให้เสร็จ: reTerminal ชื่อ <code>ret-&lt;เลขโต๊ะ&gt;</code> สายอื่นใช้ Eva Kit ชื่อ <code>eva-&lt;เลขโต๊ะ&gt;</code> (เพิ่มเติม 1)</span></li>
+<li><span>เปิดตัวอย่างของสาย สายโรงงานเปิด <code>hmi-industry-3level-reterminal</code> (ที่ <b>Welcome</b> เลือก <b>BENTO RPi (reTerminal)</b> หรือ farm, building ของสาย) สายอื่นเปิด <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของสายตัวเอง กด <b>Open in Python</b></span></li>
 </ol>
-<div class="hasb" style="margin-top:0"><b>ลงบอร์ด reTerminal:</b> ข้ามข้อ 1 (บอร์ดจริงต้องใช้ Scene ที่แชร์ และบอร์ดที่จับคู่ส่งใต้ <code>&lt;คำนำหน้า&gt;dev/&lt;ชื่อ&gt;/</code> ภารกิจจึงตัดสินบน Emulator) ทำการ์ดจับคู่ reTerminal ให้เสร็จ ที่ <b>Welcome</b> เลือก <b>BENTO RPi (reTerminal)</b> เปิด <code>hmi-industry-3level-reterminal</code> (หรือ farm, building) วาง 5 บรรทัดแบบข้อ 3 แต่ปล่อย <code>BROKER</code> เป็น IP ที่แผงแสดง แล้วกด <b>Program to Device</b> (ถาม Replace กด Replace) สายอื่นใช้ Eva Kit (เพิ่มเติม 1)</div>
 </div>
 </div>
 
@@ -767,18 +765,18 @@ def send():           # บรรทัด 529-532 (ย่อ)
 <div class="play" style="grid-template-columns:1fr 1fr">
 <div>
 <div class="shot"><img src="img/steps/s09/s09-pair-2-scene-same-line.webp" alt="BENTO Scene เลข 2 ระบบสายการผลิตบรรจุขวด PET เลข 3 บอร์ด bento-industry-3level-emu ต่อแล้ว รอค่าแรก ในแผงต่อบอร์ด" style="max-height:200px"></div>
-<div class="credit">ภาพจาก BENTO Scene สายโรงงาน Scene ยังไม่แชร์ ② ③ ตรงกับ "ควรเห็น"</div>
+<div class="credit">ภาพจาก BENTO Scene สายโรงงาน (ในภาพ Scene ยังไม่แชร์) ② ③ ตรงกับ "ควรเห็น"</div>
 </div>
 <div>
 <ol class="steps" start="3" style="font-size:.7em;counter-reset:st 2">
-<li><span>แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> คัดลอกกล่อง ลากเลือกบรรทัด 1–6 ใน IDE แล้ววางทับ บรรทัด <code>BROKER</code> ต้องเป็น <code>127.0.0.1</code></span></li>
-<li><span>กด <b>Run on Emulator</b> แล้วกด <b>เริ่ม</b> ภารกิจของสาย</span></li>
+<li><span>แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> คัดลอกกล่อง ลากเลือกบรรทัด 1–6 ใน IDE แล้ววางทับ ปล่อย <code>BROKER</code> เป็น IP ที่แผงแสดง</span></li>
+<li><span>กด <b>Program to Device</b> (ถาม Replace กด Replace) แล้วกด <b>เริ่ม</b> ภารกิจของสาย</span></li>
 </ol>
+<p style="font-size:.62em;margin:.2em 0"><b>บอร์ดมีปัญหา:</b> เลิกแชร์ก่อน (ขั้นอยู่ในกิจกรรม 4 (2/3)) ตั้ง <code>BROKER</code> เป็น <code>127.0.0.1</code> แล้วกด <b>Run on Emulator</b> และ <b>เริ่ม</b></p>
 <div class="boss" style="font-size:.72em"><b>ผ่านเมื่อ (โค้ชดู):</b> จอกับ Scene ใช้สายเดียวกัน (industry/) และจอต่อกับ Scene ได้ (ภาพ ③ ขึ้น "ต่อแล้ว รอค่าแรก")<br>① ชื่อสายบนหัวจอ ② ระบบใน Scene ③ ชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจ โค้ชเฉลยบนจอ</div>
 </div>
 </div>
 
-<!-- emu-ok: c ต่อจอเข้า Scene ผ่านการจับคู่ ก่อน Scene 0.7.4 ภารกิจตัดสินบน Emulator -->
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> แปลว่า 5 บรรทัดยังเก่า (ยังไม่ได้เลือกบรรทัด 1–6 ก่อนวาง) หรือเปิด Scene คนละระบบ TERMINAL ไม่ขึ้นบรรทัดแรก ๆ ดูที่จอ หรือกด Ctrl+C แล้ว Run อีกครั้ง</div>
 
 ---

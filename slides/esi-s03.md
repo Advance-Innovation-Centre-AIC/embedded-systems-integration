@@ -878,7 +878,7 @@ def level_of(value):
 
 <div class="use"><b>ใช้จริง:</b> <code>room_hot</code> เทอร์โมสตัทที่ต้องไม่เตือนจากค่าเดียวที่กระโดด <code>plant_water</code> แจ้งเตือนความชื้นดินในเรือนกระจกหรือต้นไม้ในออฟฟิศ <code>stuffy_air</code> เตือนเปิดหน้าต่างเมื่อ CO2 สูง</div>
 
-<div class="tip">ทำทีละภารกิจ ไม่ต้องแก้ข้อความในไฟล์ ถ้าบอร์ดไม่พร้อมก็ทำได้ครบ เพราะทางนี้รันบน Emulator</div>
+<div class="tip">ทำทีละภารกิจ ไม่ต้องแก้ข้อความในไฟล์ ลงบอร์ดด้วย <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator ก็ทำได้ครบ)</div>
 
 <div class="tip"><b>ขั้นตอนทีละข้อ</b> อยู่หน้าถัดไป ทำตามหนังสือตอน E03 (ห้องของฉัน) แล้วดูภารกิจในแท็บภารกิจ ถ้ากดเริ่มภารกิจโดยไม่ได้รันตัวอย่าง การ์ดจะขึ้น <b>Fail</b> เพราะไม่มีบอร์ดรายงาน</div>
 
@@ -927,8 +927,6 @@ def level_of(value):
 ---
 ## กิจกรรม 4 (ต่อ) ภารกิจ My Room: ทำตามขั้นตอน (ขั้น 5–6)
 
-<!-- emu-ok: ต่อ Emulator เข้า Scene ผ่านการจับคู่ ก่อน Scene 0.7.4 -->
-
 <style scoped>.steps{font-size:.6em}</style>
 
 <div class="cols">
@@ -939,7 +937,7 @@ def level_of(value):
 <div>
 
 <ol class="steps" start="5">
-<li><span>กด <b>▶ Run on Emulator</b> โดยไม่แก้โค้ด ถ้า Chrome ถามเรื่องอุปกรณ์ในเครือข่ายท้องถิ่น กด <b>Allow</b><br><b>ควรเห็น</b> TERMINAL ขึ้น <code>[emulator] connected to the real broker</code> ตามด้วยบรรทัด <code>[Scene]</code> ว่าผูกตัวอย่างนี้แล้ว</span></li>
+<li><span>กด <b>Program to Device</b> โดยไม่แก้โค้ด<br>บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> ถ้า Chrome ถามเรื่องอุปกรณ์ในเครือข่ายท้องถิ่น กด <b>Allow</b> <b>ควรเห็น</b> TERMINAL ขึ้น <code>[emulator] connected to the real broker</code> ตามด้วยบรรทัด <code>[Scene]</code> ว่าผูกตัวอย่างนี้แล้ว</span></li>
 <li><span>ใน Scene เปิดแท็บ <b>ภารกิจ</b> (Missions) ของแผงเหตุขัดข้อง กดเริ่ม (<b>Start</b>) ภารกิจที่ตรงกับตัวอย่าง<br><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>ผ่าน</b> (<code>room_hot</code> ที่ ×10 ใช้เวลาราว 1 นาที 12 วินาที)</span></li>
 </ol>
 

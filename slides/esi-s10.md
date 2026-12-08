@@ -208,7 +208,7 @@ Embedded Systems Integration คาบ 10 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<p style="font-size:.7em;margin:.3em 0"><b>ลงบอร์ด reTerminal</b> ทำเองได้ ขั้นต่อ Scene จริงบนบอร์ดและต่อ PLC โค้ชสาธิต บอร์ดมีปัญหา: Run on Emulator ทำได้ทุกกิจกรรม</p>
+<p style="font-size:.7em;margin:.3em 0"><b>ลงบอร์ด reTerminal</b> ทำเองได้ ขั้นต่อ PLC โค้ชสาธิต บอร์ดมีปัญหา: Run on Emulator ทำได้ทุกกิจกรรม</p>
 
 <div class="credit">ภาพภารกิจจาก BENTO Scene 0.7.3 ตัวอย่างที่ Eva ไม่มีอ่านใน Emulator เท่านั้น ใบงาน sessions/s10-scene-missions/README.md</div>
 
@@ -265,8 +265,8 @@ Embedded Systems Integration คาบ 10 / 15
 <rect x="20" y="350" width="520" height="70" rx="12" fill="#fff8e1" stroke="#f9a825" stroke-width="3"/>
 <text x="280" y="378" font-size="17" font-weight="700" fill="#e65100" text-anchor="middle">กรรมการ 2 มาตรฐาน Smart HMI 13 ข้อ</text>
 <text x="280" y="404" font-size="14" fill="#37474f" text-anchor="middle">Scene อ่านไฟล์ main.py ของเรา ข้อ 10–13 ต้องรันจริง</text>
-<text x="570" y="378" font-size="15" fill="#124e78">โหมดของวันนี้: <tspan font-weight="700">Emulator บนเครื่องเดียวกัน</tspan></text>
-<text x="570" y="404" font-size="15" fill="#124e78">ทางบอร์ด: <tspan font-weight="700">บอร์ดจริงใน Wi-Fi เดียวกัน</tspan> (โค้ชสาธิต)</text>
+<text x="570" y="378" font-size="15" fill="#124e78">โหมดของวันนี้: <tspan font-weight="700">บอร์ดจริงใน Wi-Fi เดียวกัน</tspan></text>
+<text x="570" y="404" font-size="15" fill="#124e78">บอร์ดมีปัญหา: <tspan font-weight="700">Emulator บนเครื่องเดียวกัน</tspan></text>
 </svg>
 </div>
 
@@ -367,7 +367,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <div class="flow"><b>กิจกรรม 1<br>รันภารกิจแรก<br>+ ลองพัง</b><i>→</i><b>กิจกรรม 2<br>อ่านค่า PLC</b><i>→</i><b>กิจกรรม 3<br>ตรวจข้อที่เปลี่ยน</b><i>→</i><b>กิจกรรม 4<br>ปรับจอใน Studio</b><i>→</i><b>งานรวม<br>ผ่านทั้งคู่</b></div>
 
-<div class="budget"><span>ทำคนเดียว <b>ทุกกิจกรรม</b> บน Emulator</span><span>ใบงาน <b>sessions/s10-scene-missions/</b></span><span>ติดขัด: กล่อง <b>ถ้าไม่เห็นแบบนี้</b> ท้ายหน้า</span></div>
+<div class="budget"><span>ทำคนเดียว <b>ทุกกิจกรรม</b> (บอร์ดมีปัญหา: Emulator)</span><span>ใบงาน <b>sessions/s10-scene-missions/</b></span><span>ติดขัด: กล่อง <b>ถ้าไม่เห็นแบบนี้</b> ท้ายหน้า</span></div>
 
 ---
 
@@ -439,7 +439,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 ---
 
-## กิจกรรม 1 ขั้น 1: ต่อ Emulator เข้ากับระบบ แล้วรันตัวอย่างของสายเรา
+## กิจกรรม 1 ขั้น 1: ต่อบอร์ดเข้ากับระบบ แล้วรันตัวอย่างของสายเรา
 
 <div class="play" style="grid-template-columns:.75fr 1.25fr">
 <div>
@@ -447,22 +447,21 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) ตัวอย่าง hmi-pos-scene-basic รันใน Emulator ท้ายชื่อบอร์ดเป็นรหัสสุ่ม ของคุณจะต่างไป</div>
 </div>
 <div>
-<div class="think" style="margin-top:0"><b>ทาย:</b> วาง 5 บรรทัดจาก Scene แล้วกด Run แผง <b>ต่อบอร์ด</b> ของ Scene จะขึ้นอะไร</div>
+<div class="think" style="margin-top:0"><b>ทาย:</b> วาง 5 บรรทัดจาก Scene แล้วลงบอร์ด แผง <b>ต่อบอร์ด</b> ของ Scene จะขึ้นอะไร</div>
 <ol class="steps">
 <li><span>ใน BENTO IDE กด <b>Examples</b> ค้น id ตัวอย่างระดับกลางของสายเรา (ตัวระดับกลางเป็นของ Dev Kit ไม่ขึ้นในช่องค้นของ Eva ใช้ลิงก์ของสาย) กด <b>Open in Python</b></span></li>
 <li><span>ที่ Scene กด <b>เปลี่ยนระบบ</b> เลือกระบบของสายเรา แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้วกดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด</span></li>
-<li><span>ใน IDE เลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code> วางทับ แล้วกด <b>Run on Emulator</b></span></li>
+<li><span>ใน IDE เลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code> วางทับ ปล่อย <code>BROKER</code> เป็น IP ที่แผงแสดง (ใช้ Scene ที่แชร์และจับคู่ reTerminal แล้วตามการ์ดจับคู่ในคาบ 9) แล้วกด <b>Program to Device</b> (ใส่ BENTO PIN ตามคาบ 6)</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แผง <b>ต่อบอร์ด</b> ขึ้นชื่อบอร์ดของตัวอย่าง (ในภาพ <code>bento-pos-basic-…</code>) พร้อมคำว่า <b>Connected</b></div>
-<!-- emu-ok: c ต่อ Emulator เข้า Scene ก่อน Scene 0.7.4 บอร์ดที่จับคู่ส่งใต้ dev/ ภารกิจจึงตัดสินบน Emulator -->
 </div>
 </div>
 
 ---
 
-## กิจกรรม 1 ขั้น 1: ต่อ Emulator เข้ากับระบบ แล้วรันตัวอย่างของสายเรา (ต่อ)
+## กิจกรรม 1 ขั้น 1: ต่อบอร์ดเข้ากับระบบ แล้วรันตัวอย่างของสายเรา (ต่อ)
 
-<div class="hasb"><b>ลงบอร์ด reTerminal</b> ลงตัวอย่างเดียวกันด้วย <b>Program to Device</b> (จับคู่ PIN ครั้งเดียวต่อคาบ ตามคาบ 6) ป้ายมุมจอเป็น <b>SIM</b> ตามด้วยข้อความสีเหลือง จนกว่าจะต่อ Scene ส่วนต่อ Scene จริงจนป้ายเป็น <b>LIVE</b> โค้ชสาธิต</div>
+<div class="hasb"><b>ป้ายมุมจอบอร์ด</b> เป็น <b>SIM</b> ตามด้วยข้อความสีเหลือง จนกว่าจะต่อ Scene ได้ แล้วเป็น <b>LIVE</b> จับคู่ PIN ครั้งเดียวต่อคาบ บอร์ดมีปัญหา: ตั้ง <code>BROKER</code> เป็น <code>127.0.0.1</code> แล้วกด <b>Run on Emulator</b></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① แผงไม่ขึ้นชื่อบอร์ด แปลว่าวางทับไม่ครบบรรทัด 1–6 หรือเปลี่ยนระบบหลังคัดลอก ให้คัดลอก 5 บรรทัดใหม่ ② IDE ขึ้น <code>KeyError: picture</code> เช่น <code>'mci_d0'</code> แปลว่าวางโค้ดลงช่องแก้โค้ดตรง ๆ ให้เปิดตัวอย่างใหม่จากลิงก์หรือกด <b>Open in Python</b></div>
 
@@ -505,11 +504,11 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ชื่อคำเตือนหายไป 1 ตัวอักษร จอยังเตือนอยู่ไหม แล้วภารกิจจะตัดสินว่าอะไร</div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a> กด <b>Open in Python</b> วาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 กด <b>Run on Emulator</b> แล้วให้ภารกิจ <code>fridge_door</code> ตัดสินก่อน 1 ครั้งโดยยังไม่แก้</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a> กด <b>Open in Python</b> วาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 กด <b>Program to Device</b> (reTerminal ใส่ BENTO PIN) แล้วให้ภารกิจ <code>fridge_door</code> ตัดสินก่อน 1 ครั้งโดยยังไม่แก้</span></li>
 <li><span>แก้บรรทัด 394 จาก <code>a.append("fridge_door_open")</code> เป็น <code>a.append("fridge_door_opn")</code> (ตัวอักษร e หายไป 1 ตัว)</span></li>
-<li><span>กด <b>Run on Emulator</b> อีกครั้ง ที่ Scene กด <b>เริ่ม</b> ภารกิจ <code>fridge_door</code> ใหม่ อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span></li>
+<li><span>กด <b>Program to Device</b> อีกครั้ง ที่ Scene กด <b>เริ่ม</b> ภารกิจ <code>fridge_door</code> ใหม่ อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span></li>
 </ol>
-<!-- emu-ok: c ภารกิจตัดสินบน Emulator เพราะบอร์ดที่จับคู่ส่งใต้ dev/ ก่อน Scene 0.7.4 -->
+<p style="font-size:.62em;margin:.2em 0"><b>บอร์ดมีปัญหา:</b> <code>BROKER</code> เป็น <code>127.0.0.1</code> แล้วกด <b>Run on Emulator</b></p>
 <div class="see"><b>ควรเห็น</b> การ์ดขึ้น <b>ไม่ผ่าน</b> ข้อ 1 และค่าตอนตัดสินบอกว่า <code>gateway.status.alarms</code> ไม่มี <code>fridge_door_open</code> แถบบนของ Scene ขึ้นชื่อที่สะกดผิด <code>fridge_door_opn</code></div>
 </div>
 </div>
@@ -520,8 +519,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <div class="tip" style="font-size:.7em"><b>ทำเอง:</b> โค้ชแก้ชื่อแล้วรันจริงแล้วได้ไม่ผ่านอีก 5 ตัว (ใช้ตัว basic ของระบบเดียวกัน): <code>grid_overvoltage</code>→<code>grid_overvolt</code>, <code>air_low</code>→<code>air_lo</code>, <code>srv_temp_high</code>→<code>srv_temp_hi</code>, <code>man_trap_FZ2</code>→<code>man_trap_FZ3</code> (บรรทัด 554 ของ <code>hmi-logistics-scene-basic</code>), <code>{"route":</code>→<code>{"rte":</code> (บรรทัด 675 ของ <code>hmi-city-ops-scene-basic</code>) ค้นชื่อด้วย Ctrl+F</div>
 
-<!-- emu-ok: c ภารกิจตัดสินบน Emulator เพราะบอร์ดที่จับคู่ส่งใต้ dev/ ก่อน Scene 0.7.4 -->
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ยังขึ้นผ่าน แปลว่า Emulator ยังรันโค้ดเก่า กด <b>Run on Emulator</b> ใหม่ก่อนกด <b>เริ่ม</b> ส่วน supervisory (security) กับ med_cabinet (elder care) ไม่มีผลแก้ชื่อที่ใช้ได้ อย่าใช้สองตัวนี้ทำขั้นนี้</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ยังขึ้นผ่าน แปลว่าบอร์ดยังรันโค้ดเก่า กด <b>Program to Device</b> ใหม่ก่อนกด <b>เริ่ม</b> (บอร์ดมีปัญหา: กด <b>Run on Emulator</b> ใหม่) ส่วน supervisory (security) กับ med_cabinet (elder care) ไม่มีผลแก้ชื่อที่ใช้ได้ อย่าใช้สองตัวนี้ทำขั้นนี้</div>
 
 ---
 
@@ -822,7 +820,7 @@ def send():            # 529
 <div>
 <ol class="steps">
 <li><span>ลงบอร์ด reTerminal: กด <b>Program to Device</b> กับจอที่ปรับแล้ว รอป้าย <b>LIVE</b></span></li>
-<li><span>ภารกิจตัดสินบน Emulator (บอร์ดที่จับคู่ส่งใต้ <code>dev/</code>) กด <b>Run on Emulator</b> แล้วแตะ <b>ส่งสถานะ</b> 1 ครั้ง<br>กด <b>ใช้ ×N</b> ถ้าขึ้น<br>กด <b>เริ่ม</b> ภารกิจเดิมอีกครั้ง</span></li>
+<li><span>ที่จอบอร์ดแตะ <b>ส่งสถานะ</b> 1 ครั้ง (บอร์ดมีปัญหา: กด <b>Run on Emulator</b> ก่อน)<br>ใน Scene กด <b>ใช้ ×N</b> ถ้าขึ้น<br>กด <b>เริ่ม</b> ภารกิจเดิมอีกครั้ง</span></li>
 <li><span>ถ่ายวิดีโอ 10 วินาทีตอนจอเปลี่ยนเป็นเตือน</span></li>
 <li><span>เขียนหลักฐานข้อ 10–13 ว่าแต่ละข้อพิสูจน์ด้วยอะไร</span></li>
 </ol>
@@ -831,7 +829,6 @@ def send():            # 529
 </div>
 </div>
 
-<!-- emu-ok: c ภารกิจตัดสินบน Emulator เพราะบอร์ดที่จับคู่ส่งใต้ dev/ ก่อน Scene 0.7.4 -->
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① เคยผ่านแต่ตอนนี้ไม่ผ่าน แปลว่าการแก้ไปลบส่วนที่ส่งคำเตือน ให้เทียบโค้ดนอกบรรทัดเครื่องหมาย Studio ② จอเตือนแต่ไม่ผ่าน แปลว่าจอแสดงแต่ไม่ส่ง <code>gateway/status</code></div>
 
 ---
