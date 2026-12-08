@@ -424,6 +424,24 @@ Embedded Systems Integration คาบ 6 จาก 15
 
 ---
 
+## LVGL ต่อลำโพง: การแตะปุ่มบนจอสั่งเสียง
+
+<style scoped>.think,.see,.warn{font-size:.68em}</style>
+
+<div class="play" style="display:block">
+<ol class="steps" style="font-size:.74em">
+<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback" target="_blank"><code>aiot-s04-05-sound-feedback</code></a> กด <b>Open in Python</b></span></li>
+<li><span>ต่อ Eva Kit ทาง USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator)</span></li>
+<li><span>แตะปุ่ม <b>ยืนยัน</b> <b>ปฏิเสธ</b> และ <b>ไล่โน้ต</b> บนจอ ฟังเสียงจากบอร์ด แล้วดูตัวนับ เล่นเสียงไปแล้ว (ครั้ง) กับ เสียงล่าสุดที่สั่งไป</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ทุกครั้งที่แตะ มีเสียงออกจากบอร์ดและตัวนับบนจอเพิ่ม</div>
+<div class="think"><b>เทคนิค LVGL</b> <code>ui.Button</code> ส่ง event เข้า <code>ui.poll()</code> แล้วโค้ดเรียก <code>ui.sfx</code> หรือ <code>ui.tone</code> ตัวนับบนจอเป็นพยาน ตัวนับเดินแต่เงียบแปลว่าปัญหาอยู่ที่ลำโพง</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวนับเดินแต่ไม่มีเสียง ตรวจลำโพงและระดับเสียงของบอร์ด ตัวนับไม่เดิน กด <b>Program to Device</b> ใหม่</div>
+
+---
+
 <!-- _class: sec -->
 
 <div class="when">0:40 – 1:50 ลงมือ กิจกรรม 1 → 3</div>
