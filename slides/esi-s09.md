@@ -303,13 +303,13 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 ## ทวนจากคาบก่อน: 6 เรื่องที่วันนี้ใช้ต่อ
 
-<div style="font-size:.7em">
+<div style="font-size:.66em">
 
 | | เรื่อง | จำไว้ 1 บรรทัด | วันนี้ใช้ที่ |
 |---|---|---|---|
-| <img src="img/guide/farm_main_tech.webp" alt="หน้าต่าง BENTO Scene ฟาร์มผัก" style="height:72px;filter:none"> | **4 ชิ้นของเรา** (คาบ 2) | Scene คือหน้างานจำลองที่มี broker กับ PLC จำลองในตัว reTerminal คือจอหน้างาน Eva Kit คืออุปกรณ์หน้างาน Mobile App มาคาบ 12 Scene ไม่สั่งเครื่องเอง บอร์ดเป็นคนสั่ง | ทุกกิจกรรม |
-| <img src="img/guide/w6_locked.webp" alt="Scene ที่แชร์แบบเฉพาะที่จับคู่" style="height:72px;filter:none"> | **ใครต่อ Scene ได้บ้าง** (คาบ 1) | ที่เพิ่งติดตั้งคือ <b>เครื่องนี้เท่านั้น</b> (<code>127.0.0.1</code>) แชร์แล้วเป็น <b>แชร์แล้ว · เฉพาะที่จับคู่</b> บทเรียนที่ 0 คือระบบที่เปิดให้ทุกคนในวงสั่งงานได้โดยไม่ถามตัวตน ใช้ Scene บนเครือข่ายห้องแล็บเท่านั้น | กิจกรรม 4 |
-| <img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้" style="height:72px;filter:none;background:#fff"> | **ส่งคำสั่งแล้ว ยังไม่แปลว่าเครื่องทำตาม** (คาบ 1) | เหตุ <b>ปั๊มค้าง ไม่ยอมเดิน</b>: บอร์ดสั่ง <code>{"on":1}</code> แต่ <code>tiny/tank</code> ยังส่ง <code>"pump":0</code> | กิจกรรม 2 |
+| <img src="img/guide/farm_main_tech.webp" alt="หน้าต่าง BENTO Scene ฟาร์มผัก" style="height:100px;filter:none"> | **4 ชิ้นของเรา** (คาบ 2) | Scene คือหน้างานจำลองที่มี broker กับ PLC จำลองในตัว reTerminal คือจอหน้างาน Eva Kit คืออุปกรณ์หน้างาน Mobile App มาคาบ 12 Scene ไม่สั่งเครื่องเอง บอร์ดเป็นคนสั่ง | ทุกกิจกรรม |
+| <img src="img/guide/w6_locked.webp" alt="Scene ที่แชร์แบบเฉพาะที่จับคู่" style="height:100px;filter:none"> | **ใครต่อ Scene ได้บ้าง** (คาบ 1) | ที่เพิ่งติดตั้งคือ <b>เครื่องนี้เท่านั้น</b> (<code>127.0.0.1</code>) แชร์แล้วเป็น <b>แชร์แล้ว · เฉพาะที่จับคู่</b> บทเรียนที่ 0 คือระบบที่เปิดให้ทุกคนในวงสั่งงานได้โดยไม่ถามตัวตน ใช้ Scene บนเครือข่ายห้องแล็บเท่านั้น | กิจกรรม 4 |
+| <img src="img/guide/fnd_cmd_ack_tank_th.svg" alt="สามขั้นของคำสั่งที่ตรวจผลได้" style="height:100px;filter:none;background:#fff"> | **ส่งคำสั่งแล้ว ยังไม่แปลว่าเครื่องทำตาม** (คาบ 1) | เหตุ <b>ปั๊มค้าง ไม่ยอมเดิน</b>: บอร์ดสั่ง <code>{"on":1}</code> แต่ <code>tiny/tank</code> ยังส่ง <code>"pump":0</code> | กิจกรรม 2 |
 
 </div>
 
@@ -494,7 +494,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 ## สายของฉัน: ชื่อบนจอ
 
-<div style="font-size:.8em;line-height:1.3">
+<div style="font-size:.7em;line-height:1.25">
 
 | สาย | ระบบใน Scene (พิมพ์ในช่อง ค้นหาระบบ) | ภารกิจ (แท็บ ภารกิจ) | ปุ่มเหตุ (แท็บ เหตุขัดข้อง) |
 | --- | --- | --- | --- |
@@ -511,7 +511,8 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 </div>
 
-<!-- nopic-ok: ตารางชื่อระบบ ภารกิจ และปุ่มเหตุตามที่ Scene แสดง ภาพหน้าจออยู่ในกิจกรรม 1-3 -->
+<div class="shot"><img src="img/steps/s09/s09-crop-mission-rows.webp" alt="แถวภารกิจในแท็บภารกิจของ BENTO Scene" style="height:100px"></div>
+<!-- dense-ok: ตารางค้นชื่อ ผู้เรียนอ่านแถวของสายตัวเองแถวเดียว -->
 
 ---
 
@@ -887,7 +888,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 <div class="see"><b>ผ่านเมื่อ</b> อธิบายให้เพื่อน 1 คนฟังได้ครบ 3 โหมดใน 2 นาที และเพื่อนเล่ากลับได้</div>
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> วันนี้ไม่ต้องกรอกช่องใดในการ์ดห้องร่วม ค่าของโบรกเกอร์ห้องเรียนอยู่ในหน้า "ผสมจริง + จำลอง ขั้น A และโบรกเกอร์ห้องเรียน broker.bentoedge.com" ตอบข้อ ค ไม่ได้ อ่านข้อควรรู้ของโหมด 2 ข้อ 1 เรื่อง Wi-Fi ที่กันไม่ให้เครื่องเห็นกัน</div>
 
-<!-- nopic-ok: หน้าสรุปให้ผู้เรียนวาดเส้นทางข้อมูลเอง ภาพการ์ดอยู่สองหน้าก่อน -->
+<div class="shot"><img src="img/steps/s09/s09-modes-2-wifi.webp" alt="การ์ดโหมดบอร์ดจริงใน Wi-Fi เดียวกันในตัวช่วยตั้งค่า" style="height:120px"></div>
 
 ---
 
