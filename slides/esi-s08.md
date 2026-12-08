@@ -195,7 +195,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 | <img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น" style="height:36px;filter:none"> | **2 ส่งค่าจริงของ Eva ขึ้น broker** แก้ `eva_field_node.py` ของคาบ 7 | ค่าบนจอ Eva ขยับตามลูกบิด ป้าย SIM บน Emulator หรือ LIVE บนบอร์ด |
 | <img src="img/steps/s07/s07-p30-ret-plain.webp" alt="จอ reTerminal ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์" style="height:36px;filter:none"> | **3 ต่อจอรับค่า แล้วเปลี่ยนเป็นคำของหน้างาน** แก้ `reterminal_panel.py` (แบบจาก `tiny-tank`) | เพื่อนมองจอ 3 วินาทีแล้วตอบถูกว่าปกติไหม |
 | <img src="img/guide/ide_first-project_shots_studio-s9.webp" alt="HMI Studio เขียนโค้ดแล้วรันจอใน Emulator" style="height:36px;filter:none"> | **4 ออกแบบจอใน HMI Studio** ใช้ไฟล์ของกิจกรรม 3 | จอจาก Studio รับค่า และแตะรับทราบได้ |
-| <img src="img/course/s06-eva-live.webp" alt="จอ Eva Kit ป้าย LIVE ส่งแล้ว 16 ครั้ง" style="height:36px;filter:none"> | **งานรวม สาธิตครบสาย 3 นาที ต่อหน้าทั้งห้อง** | ค่าขยับ ข้ามเกณฑ์แล้วเตือน ถอด Eva แล้วขึ้นขาด แตะรับทราบแล้ว Eva ได้รับ |
+| <img src="img/steps/s08/s08-p02-eva-field.webp" alt="จอ Eva Kit ป้าย LIVE ส่งแล้ว 18 ครั้ง" style="height:36px;filter:none"> | **งานรวม สาธิตครบสาย 3 นาที ต่อหน้าทั้งห้อง** | ค่าขยับ ข้ามเกณฑ์แล้วเตือน ถอด Eva แล้วขึ้นขาด แตะรับทราบแล้ว Eva ได้รับ |
 | <img src="img/ex/tiny-tank.webp" alt="จอถังน้ำ วงโค้งระดับน้ำ ปุ่ม และป้ายสถานะ" style="height:36px;filter:none"> | **สนามของฉัน ให้ Scene ตรวจงานของเรา** `first_fill` (`tiny-tank`) และ `auto_fill` (`hmi-farm-scene-mid` ดูใน Emulator เท่านั้น ไม่มีขา Eva) | ผล `auto_fill` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ผล `first_fill` โค้ชเฉลยบนจอ |
 
 </div>
@@ -347,6 +347,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 <div class="shot"><img src="img/steps/s08/s08-st7-pickrt.webp" alt="ปุ่ม Welcome เลข 1 ช่องค้นหา เลข 2 การ์ด BENTO RPi เลข 3 ปุ่มปิด เลข 4" style="max-height:500px"></div>
 </div>
 <div>
+<div class="tip" style="font-size:.66em;margin:0 0 .3em"><b>ก่อนขั้น 1</b> ใน <b>Chrome</b> กด <b>Ctrl+T</b> (Mac ⌘T) เปิดแท็บใหม่ พิมพ์ <code>ide.bentoedge.com</code> แล้วกด Enter (แท็บเดิมของ Eva เปิดทิ้งไว้)</div>
 <ol class="steps" style="counter-reset:st 0;font-size:.78em">
 <li><span>ใน <b>BENTO IDE</b> (แท็บใหม่) แถบบนสุด กด <b>Welcome</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search boards...</b> พิมพ์ <code>reTerminal</code></span></li>
@@ -444,7 +445,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 ## คำศัพท์ 5 คำของวันนี้
 
 <div class="vocab">
-<div class="tile"><img src="img/course/s06-eva-live.webp" alt="จอ Eva Kit ป้าย LIVE ส่งแล้ว 16 ครั้ง"><b class="t">ครบสาย</b>ค่าเดินจากเซนเซอร์ ผ่าน Eva และ broker ไปถึงจอหน้างาน แล้วคำรับทราบเดินกลับมาถึง Eva</div>
+<div class="tile"><img src="img/steps/s08/s08-p02-eva-field.webp" alt="จอ Eva Kit ป้าย LIVE ส่งแล้ว 18 ครั้ง"><b class="t">ครบสาย</b>ค่าเดินจากเซนเซอร์ ผ่าน Eva และ broker ไปถึงจอหน้างาน แล้วคำรับทราบเดินกลับมาถึง Eva</div>
 <div class="tile"><img src="img/steps/s08/s08-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน"><b class="t">ข้อมูลขาด (STALE_MS)</b>ไม่มีค่าใหม่นานเกิน <code>STALE_MS</code> จอต้องบอกว่าขาด ไม่ค้างค่าเก่าไว้</div>
 <div class="tile"><img src="img/steps/s07/s07-p30-ret-plain.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE มีปุ่มรับทราบ"><b class="t">รับทราบ (ack)</b>คนหน้างานแตะปุ่ม แล้วข้อความวิ่งกลับไปบอกอุปกรณ์ว่ามีคนเห็นแล้ว</div>
 <div class="tile"><svg viewBox="0 0 200 110" role="img" aria-label="แถบนับ widget ใช้ไป 9 จากงบของฉัน 12 งบของคอร์ส 32"><rect x="10" y="44" width="180" height="22" rx="6" fill="#eceff1" stroke="#90a4ae" stroke-width="2"/><rect x="10" y="44" width="135" height="22" rx="6" fill="#90a4ae"/><text x="100" y="30" font-size="15" text-anchor="middle" fill="#37474f">ใช้ไป 9 จากงบของฉัน 12</text><text x="100" y="92" font-size="13" text-anchor="middle" fill="#546e7a">งบของคอร์ส 32</text></svg><b class="t">งบ widget</b>จำนวนชิ้นบนจอเดียวที่เราตั้งเองก่อนวาด ต้องไม่เกินงบของคอร์ส 32 เกินงบให้แยกเป็นแท็บหรือหน้าใหม่</div>
@@ -783,7 +784,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 <div>
 <ol class="steps" style="counter-reset:st 0;font-size:.78em">
 <li><span>ที่จอ <b>Eva Kit</b> แถบบนของจอ แตะแท็บ <b>ADC</b></span></li>
-<li><span>ที่บอร์ด <b>Eva Kit</b> หมุนลูกบิด <b>POTEN</b></span></li>
+<li><span>ที่บอร์ด <b>Eva Kit</b> หมุนลูกบิด <b>POTEN</b> แล้วดูแถบ ADC บนจอ (เลข 2) ขยับตาม ไม่ต้องลากแถบบนจอ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แถบและตัวเลขโวลต์ขยับตามลูกบิดโดยไม่กระตุก</div>
 <div class="warn" style="font-size:.68em"><b>จอไม่ขยับ:</b> ตัวอย่างรันครบเวลาแล้วหยุด ทำหน้า (ต่อ 2) ขั้น 4–6 ใหม่</div></div>
@@ -799,15 +800,15 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 <div class="dots">
 
-① `ui.Tabview` → แบ่งจอเป็นแท็บ ADC Accel Gyro (แถบแท็บบนสุดของภาพ)
+① `ui.Tabview` → แบ่งจอเป็นแท็บ ADC Accel Gyro (เลข 1 ในภาพล่าง)
 
-② อ่านลูกบิดทุกรอบลูป → แถบ ADC และตัวเลขโวลต์เปลี่ยน (ซ้ายก่อนหมุน ขวาหลังหมุน)
+② อ่านลูกบิดทุกรอบลูป → แถบ ADC และตัวเลขโวลต์เปลี่ยน (เลข 2 ในภาพล่าง ซ้ายก่อนหมุน ขวาหลังหมุน)
 
-③ `time.sleep_ms(LOOP_MS)` → จังหวะลูป ตัวเลขบนจอเขียนใหม่ได้ไม่ถี่กว่าจังหวะนี้
+③ `time.sleep_ms(LOOP_MS)` → จังหวะลูป ตัวเลขบนจอเขียนใหม่ได้ไม่ถี่กว่าจังหวะนี้ (อยู่ในโค้ดเท่านั้น ไม่มีในภาพ)
 
 </div>
 
-<div class="shot fit"><img src="img/steps/s08/s08-p13b-tabs-bar-before-after.webp" alt="แท็บ แถบ ADC ก่อนและหลังหมุนลูกบิด" style="max-height:170px"></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p13b-tabs-bar-before-after.webp" alt="แท็บ ADC เลข 1 แถบ ADC ก่อนและหลังหมุนลูกบิด เลข 2" style="max-height:170px"></div>
 
 ---
 
@@ -911,9 +912,9 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 ## กิจกรรม 1 คิดไอเดีย 8 แบบ แล้วเลือกหนึ่ง (ต่อ)
 
-<div class="play">
+<div class="play" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)">
 <div>
-<div style="font-size:.8em">
+<div style="font-size:.7em">
 
 | ไอเดีย | ช่วยผู้ใช้ (1–5) | ทันใน 7 คาบ (1–5) | ใช้ 4 ชิ้นครบ (1–5) | **ทันใน 75 นาทีวันนี้ (1–5)** | รวม |
 |---|---|---|---|---|---|
@@ -934,7 +935,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 </div>
 
 
-<div class="shot fit"><img src="img/steps/s08/s08-p16-real-values.webp" alt="ตัวอย่าง aiot-s10-08 บนจอ Emulator ตัวเลข 30.0 มาจากลูกบิดที่เล่นบทอุณหภูมิ" style="max-height:235px"><div class="cap">เลข 30.0 มาจากลูกบิด POTEN ที่เล่นบทอุณหภูมิ (Eva ไม่มีเซนเซอร์อุณหภูมิที่ Python อ่านได้)</div></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p16-real-values.webp" alt="ตัวอย่าง aiot-s10-08 บนจอ Emulator ตัวเลข 30.0 มาจากลูกบิดที่เล่นบทอุณหภูมิ" style="max-height:205px"><div class="cap">เลข 30.0 มาจากลูกบิด POTEN ที่เล่นบทอุณหภูมิ (Eva ไม่มีเซนเซอร์อุณหภูมิที่ Python อ่านได้)</div></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> คิดไม่ออกเกิน 4 ช่อง เปลี่ยนคนหน้างาน (เวรกลางคืน เจ้าของ ช่างซ่อม) แล้วถามว่า "เขาอยากรู้อะไรเป็นอย่างแรก" ไอเดียต้องใช้เซนเซอร์ที่ Eva ไม่มี ใช้ลูกบิดแทน แล้วบอกบนจอว่าเป็นค่าแทน</div>
 
@@ -952,7 +953,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 <div class="budget"><span>broker <b>broker.bentoedge.com</b> : <b>8886</b> TLS (Eva)</span><span>reTerminal พอร์ต <b>1884</b> ไม่เข้ารหัส</span><span>topic <b>bento/&lt;ชื่อผู้ใช้&gt;/…</b></span><span>Eva <b>bento-esi-eva-&lt;โต๊ะ&gt;</b></span><span>reTerminal <b>bento-esi-ret-&lt;โต๊ะ&gt;</b></span><span>ข้อความ <b>&lt; 255 ไบต์</b></span></div>
 
-<div class="tip">บัญชีและรหัสผ่านใช้ตามหน้า "ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com" ของคาบ 5 พิมพ์บนจอ ไม่พิมพ์ลงไฟล์ ทั้ง Eva และ reTerminal ใช้บัญชีเดียวกัน (reTerminal จริงพิมพ์ตัวเลขบนจอไม่ได้ โค้ชใส่ <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ในไฟล์ตามคาบ 7)</div>
+<div class="tip">บัญชีและรหัสผ่านใช้ตามหน้า "ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com" ของคาบ 5 บน Eva พิมพ์บนจอ ไม่พิมพ์ลงไฟล์ ทั้ง Eva และ reTerminal ใช้บัญชีเดียวกัน (reTerminal จริงพิมพ์ตัวเลขบนจอไม่ได้ ผู้เรียนใส่ <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ในไฟล์เองตามหน้า "ด่าน 0" 7/9)</div>
 
 <!-- nopic-ok: หน้าเปิดส่วน -->
 
@@ -1019,7 +1020,8 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 <div class="play" style="grid-template-columns:54% minmax(0,1fr)">
 <div>
-<div class="shot"><img src="img/steps/s08/s08-st7-flow.webp" alt="ลูกบิด POTEN (ภาพจากแผงจำลอง) เลข 1 วงโค้งบนจอ reTerminal เลข 2 แผ่นสัมผัส เลข 3 ไฟปุ่มเรียก เลข 4" style="max-height:250px"></div>
+<div class="shot"><img src="img/steps/s08/s08-st7-flow.webp" alt="ลูกบิด POTEN (ภาพจากแผงจำลอง) เลข 1 วงโค้งบนจอ reTerminal เลข 2 แผ่นสัมผัส เลข 3 ไฟปุ่มเรียก เลข 4" style="max-height:225px"></div>
+<div class="cap" style="font-size:.6em">ในภาพเป็นแผงจำลองบอร์ดใน Emulator บนบอร์ด Eva Kit จริง หมุนลูกบิด POTEN และแตะแผ่นสัมผัสบนบอร์ด</div>
 <div class="shot"><img src="img/steps/s08/s08-p02-eva-field.webp" alt="จอ Eva ป้าย LIVE ค่า 50 ส่งแล้ว 18 ครั้ง" style="max-height:250px"></div>
 </div>
 <div>
@@ -1174,7 +1176,8 @@ def poll_ai(now):
 
 <div class="play" style="grid-template-columns:54% minmax(0,1fr)">
 <div>
-<div class="shot"><img src="img/steps/s08/s08-st7-act4.webp" alt="บอร์ด Eva Kit เลข 1 ป้ายขาด เลข 2 สาย USB เลข 3 ช่องชื่อผู้ใช้ เลข 4 ป้าย LIVE เลข 5 ปุ่มรับทราบ เลข 6" style="max-height:500px"></div>
+<div class="shot"><img src="img/steps/s08/s08-st7-act4.webp" alt="สาย USB ช่อง KITPROG3 ของ Eva Kit (ถอด) เลข 1 ป้ายขาด เลข 2 สาย USB ช่อง KITPROG3 (เสียบกลับ) เลข 3 ช่องชื่อผู้ใช้บนจอ Eva เลข 4 ป้าย LIVE เลข 5 ปุ่มรับทราบ เลข 6" style="max-height:470px"></div>
+<div class="credit">ภาพจาก BENTO Emulator และภาพบอร์ดจาก KIT_PSE84_EVAL user guide (Infineon)</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 0;font-size:.78em">
@@ -1381,6 +1384,7 @@ words, colour = judge(V["level"], fresh)
 <div class="play" style="grid-template-columns:56% minmax(0,1fr)">
 <div>
 <div class="shot"><img src="img/steps/s08/s08-st-wh-45.webp" alt="ช่องกว้าง เลข 4 ช่องสูง เลข 5 (ภาพเลือกปุ่มอยู่ ช่องอยู่ตำแหน่งเดียวกัน)" style="max-height:500px"></div>
+<div class="cap" style="font-size:.6em">ในภาพเป็นปุ่ม <code>btn</code> ที่เลือกอยู่ (160×56) เมื่อเลือก <code>lamp</code> ช่องกว้างและสูงอยู่ตำแหน่งเดียวกัน</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 3;font-size:.78em">
@@ -1416,12 +1420,12 @@ words, colour = judge(V["level"], fresh)
 
 <div class="play" style="grid-template-columns:58% minmax(0,1fr)">
 <div>
-<div class="shot"><img src="img/steps/s08/s08-st-ev-2.webp" alt="ตำแหน่งที่กดหรือพิมพ์ เลข 5 เลข 6 เลข 7 เลข 8" style="max-height:500px"></div>
+<div class="shot"><img src="img/steps/s08/s08-st-ev-2.webp" alt="ช่อง my_func เลข 5 ที่ว่างบนจอดำ ใกล้ขอบซ้าย เลข 6 จอที่ถูกเลือกแล้ว เลข 7 ปุ่ม + เมื่อ เริ่ม เลข 8" style="max-height:500px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4;font-size:.78em">
 <li><span>ใน <b>HMI Studio</b> ช่อง <code>my_func</code> พิมพ์ <code>on_tap</code></span></li>
-<li><span>ใน <b>HMI Studio</b> คลิกพื้นสีเทานอกจอ</span></li>
+<li><span>ใน <b>HMI Studio</b> คลิกที่ว่างบนจอดำ ใกล้ขอบซ้าย (ไม่โดนปุ่ม <code>btn</code>)</span></li>
 <li><span>ใน <b>HMI Studio</b> กดปุ่ม <b>Esc</b> (แผงขวาเป็นของหน้าจอ)</span></li>
 <li><span>ใน <b>HMI Studio</b> กด <b>+ เมื่อ เริ่ม</b></span></li>
 </ol>
@@ -1498,35 +1502,116 @@ words, colour = judge(V["level"], fresh)
 <ol class="steps" style="counter-reset:st 0;font-size:.78em">
 <li><span>ใน <b>BENTO IDE</b> คลิกต้นบรรทัด 1</span></li>
 <li><span>ใน <b>BENTO IDE</b> กดปุ่ม <b>Enter</b> 3 ครั้ง</span></li>
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 1 วาง <b>ก้อน A</b> จากสำเนาของขั้น 1</span></li>
-<li><span>ใน <b>BENTO IDE</b> บรรทัดว่างเหนือ <code>screen start</code> วาง <b>ก้อน B</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกต้นบรรทัด 1 กด <b>Ctrl+V</b> (Mac ⌘V) วาง <b>ก้อน A</b> ที่คัดลอกตามกล่องล่าง</span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกบรรทัดว่างเหนือ <code># &gt;&gt;&gt; HMI Studio: screen start</code> กด <b>Ctrl+V</b> (Mac ⌘V) วาง <b>ก้อน B</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> บรรทัด 1 คือ <code>import time, json, ui</code></div>
-<div class="tip" style="font-size:.66em"><b>ก้อน A</b> สำเนาบรรทัด 16–138: <code>import time, json, ui</code> ถึง <code>BROKER = ""</code><br><b>ก้อน B</b> สำเนาบรรทัด 158–265: <code>V = {"level": 50</code> ถึงจบ <code>draw()</code> (ยึดข้อความต้น–ท้าย)</div></div>
+<div class="see"><b>ควรเห็น</b> บรรทัด 1 คือ <code>import time, json, ui</code> และบรรทัดเหนือ <code># &gt;&gt;&gt; HMI Studio: screen start</code> คือท้าย <code>draw()</code></div>
+<div class="tip" style="font-size:.62em"><b>คัดลอกก้อนจากสำเนาของขั้น 1</b> (TextEdit หรือ Notepad) คลิกหน้าบรรทัดแรก เลื่อนลงถึงบรรทัดสุดท้าย กด Shift ค้างแล้วคลิกท้ายบรรทัดนั้น กด <b>Ctrl+C</b> (Mac ⌘C)<br><b>ก้อน A</b> (ก่อนขั้น 3) ราวบรรทัด 16–138: <code>import time, json, ui</code> ถึง <code>BROKER = ""</code> (บรรทัดก่อน <code>ui.screen()</code>)<br><b>ก้อน B</b> (ก่อนขั้น 4) ราวบรรทัด 158–265: <code>V = {"level": 50</code> ถึงท้าย <code>draw()</code> คือ <code>tag.color(ALARM)</code> (บรรทัดก่อน <code>link()</code> ที่ชิดซ้าย)<br>ยึดข้อความต้น–ท้าย ไม่ยึดเลขบรรทัด เพราะไฟล์ที่แก้ในกิจกรรม 3 เลขบรรทัดเลื่อนได้</div></div>
 </div>
 
 ---
 
-## กิจกรรม 4 ขั้น 3: วางส่วนของเรา แล้วรันจอจาก Studio (ต่อ 1 เติมฟังก์ชัน)
+## กิจกรรม 4 ขั้น 3: วางส่วนของเรา แล้วรันจอจาก Studio (ต่อ 1 เติม on_start on_listen)
 
 <div class="play" style="grid-template-columns:56% minmax(0,1fr)">
 <div>
-<div class="shot"><img src="img/steps/s08/s08-st-stubs.webp" alt="ฟังก์ชัน on_start เลข 5 on_listen เลข 6 on_tick เลข 7 on_tap เลข 8 ใต้ screen end" style="max-height:500px"></div>
+<div class="shot"><img src="img/steps/s08/s08-st-stubs.webp" alt="ฟังก์ชัน on_start เลข 5 on_listen เลข 6 on_tick เลข 7 on_tap เลข 8 ใต้ screen end" style="max-height:250px"></div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 4;font-size:.78em">
-<li><span>ใน <b>BENTO IDE</b> ใต้ <code>screen end</code> ใน <code>on_start</code> แทน <code>pass</code> ด้วย <code>link()</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> ใน <code>on_listen</code> พิมพ์ <code>listen()</code> และ <code>if f1_tapped(): acknowledge()</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> ใน <code>on_tick</code> พิมพ์ <code>check_link()</code> ต่อใหม่ทุก 10 วินาที <code>simulate()</code> เมื่อไม่ LIVE แล้ว <code>draw()</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> ใน <code>on_tap</code> พิมพ์ <code>acknowledge()</code></span></li>
+<ol class="steps" style="counter-reset:st 4;font-size:.74em">
+<li><span>ใน <b>BENTO IDE</b> ใต้ <code>def on_start(e):</code> ลากเลือกบรรทัด <code>pass  # เขียนโค้ดของคุณในฟังก์ชันนี้</code> แล้วพิมพ์ทับด้วยบรรทัดใต้ <code>def</code> ในกล่อง <b>ขั้น 5</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ใต้ <code>def on_listen(e):</code> ลากเลือกบรรทัด <code>pass  # เขียนโค้ดของคุณในฟังก์ชันนี้</code> แล้วพิมพ์ทับด้วยบรรทัดใต้ <code>def</code> ในกล่อง <b>ขั้น 6</b></span></li>
 </ol>
+<div class="see"><b>ควรเห็น</b> <code>on_start</code> และ <code>on_listen</code> ไม่เหลือ <code>pass</code> บรรทัดใต้ <code>def</code> ย่อหน้าเข้า 4 ช่อง</div>
+</div>
+</div>
+
+<div class="cols">
+<div>
+
+<p style="font-size:.6em;margin:6px 0 0"><b>ขั้น 5</b> ฟังก์ชันหลังพิมพ์ (บรรทัด <code>def</code> มีอยู่แล้ว)</p>
+
+```python
+def on_start(e):
+    link()
+```
+
+</div>
+<div>
+
+<p style="font-size:.6em;margin:6px 0 0"><b>ขั้น 6</b> ฟังก์ชันหลังพิมพ์</p>
+
+```python
+def on_listen(e):
+    listen()
+    if f1_tapped():
+        acknowledge()
+```
+
+</div>
+</div>
+
+<div class="dots">
+
+⑤ `link()` → ต่อ broker ครั้งแรกเมื่อจอเปิด (จอ reTerminal บรรทัดล่างบอกผล)
+
+⑥ `listen()` → ค่าจาก Eva เข้ามา ป้ายมุมจอจึงเป็น **LIVE** ส่วน `f1_tapped()` → กดปุ่ม F1 ที่ reTerminal แทนการแตะ **รับทราบ**
+
+</div>
+
+---
+
+## กิจกรรม 4 ขั้น 3: วางส่วนของเรา แล้วรันจอจาก Studio (ต่อ 2 เติม on_tick on_tap)
+
+<div class="play" style="grid-template-columns:56% minmax(0,1fr)">
+<div>
+<div class="shot"><img src="img/steps/s08/s08-st-stubs.webp" alt="ฟังก์ชัน on_start เลข 5 on_listen เลข 6 on_tick เลข 7 on_tap เลข 8 ใต้ screen end" style="max-height:200px"></div>
+
+<p style="font-size:.6em;margin:6px 0 0"><b>ขั้น 7</b> ฟังก์ชันหลังพิมพ์</p>
+
+```python
+def on_tick(e):          # ทุก 1 วินาที
+    check_link()
+    if mqtt and BROKER and not L["link"]:
+        L["retry"] = L.get("retry", 0) + 1
+        # ต่อใหม่ทุก 10 วินาที แทนบรรทัด 273–276 ของไฟล์คาบ 7
+        if L["retry"] >= RETRY_MS // 1000:
+            L["retry"] = 0
+            link()
+    if not L["live"]:
+        simulate()
+    draw()
+```
+
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 6;font-size:.74em">
+<li><span>ใน <b>BENTO IDE</b> ใต้ <code>def on_tick(e):</code> ลากเลือกบรรทัด <code>pass  # เขียนโค้ดของคุณในฟังก์ชันนี้</code> แล้วพิมพ์ทับด้วยบรรทัดใต้ <code>def</code> ในกล่อง <b>ขั้น 7</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ใต้ <code>def on_tap(e):</code> ลากเลือกบรรทัด <code>pass  # เขียนโค้ดของคุณในฟังก์ชันนี้</code> แล้วพิมพ์ทับด้วยบรรทัดใต้ <code>def</code> ในกล่อง <b>ขั้น 8</b></span></li>
+</ol>
+
+<p style="font-size:.6em;margin:6px 0 0"><b>ขั้น 8</b> ฟังก์ชันหลังพิมพ์</p>
+
+```python
+def on_tap(e):
+    acknowledge()
+```
+
 <div class="see"><b>ควรเห็น</b> ฟังก์ชันละชุดเดียวครบ 4 ไม่เหลือ <code>pass</code></div>
+
+<div class="dots">
+
+⑦ `draw()` → เกจ ตัวเลข % และคำบนจอเขียนใหม่ทุก 1 วินาที ส่วน `simulate()` → ยังไม่มีค่าจริง ตัวเลขวิ่งเอง ป้าย **SIM**
+
+⑧ `acknowledge()` → แตะ **รับทราบ** แล้วบรรทัดล่างจอเปลี่ยน
+
+</div>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 4 ขั้น 3: วางส่วนของเรา แล้วรันจอจาก Studio (ต่อ 2 ส่ง และเก็บงาน)
+## กิจกรรม 4 ขั้น 3: วางส่วนของเรา แล้วรันจอจาก Studio (ต่อ 3 ส่ง และเก็บงาน)
 
 <div class="play" style="grid-template-columns:54% minmax(0,1fr)">
 <div>
@@ -1544,11 +1629,12 @@ words, colour = judge(V["level"], fresh)
 
 ---
 
-## กิจกรรม 4 ขั้น 3: วางส่วนของเรา แล้วรันจอจาก Studio (ต่อ 3 เก็บ .zip)
+## กิจกรรม 4 ขั้น 3: วางส่วนของเรา แล้วรันจอจาก Studio (ต่อ 4 เก็บ .zip)
 
 <div class="play" style="grid-template-columns:54% minmax(0,1fr)">
 <div>
-<div class="shot"><img src="img/steps/s08/s08-st6-a43b.webp" alt="ปุ่ม HMI เลข 1 ปุ่มบันทึก เลข 2 ช่องชื่อไฟล์ (ภาพใช้ชื่อของคาบ 6) เลข 3 ปุ่ม Save เลข 4" style="max-height:500px"></div>
+<div class="shot"><img src="img/steps/s08/s08-st6-a43b.webp" alt="ปุ่ม HMI เลข 1 ปุ่มบันทึก เลข 2 ช่องชื่อไฟล์ (ภาพใช้ชื่อของคาบ 6) เลข 3 ปุ่ม Save เลข 4" style="max-height:470px"></div>
+<div class="cap" style="font-size:.6em">ในภาพเป็นชื่อไฟล์ของคาบ 6 คาบนี้พิมพ์ <code>s08_ret-&lt;โต๊ะ&gt;.zip</code></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 0;font-size:.78em">
@@ -1639,7 +1725,7 @@ words, colour = judge(V["level"], fresh)
 </div>
 <div class="c40">
 <div class="duo">
-<figure><img src="img/course/s06-eva-live.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม ป้าย LIVE ส่งแล้ว 16 ครั้ง" style="max-height:260px"><figcaption>Eva Kit ของฉัน</figcaption></figure>
+<figure><img src="img/steps/s08/s08-p02-eva-field.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม ป้าย LIVE ส่งแล้ว 18 ครั้ง" style="max-height:260px"><figcaption>Eva Kit ของฉัน</figcaption></figure>
 <figure><img src="img/steps/s07/s07-p30-ret-plain.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE" style="max-height:260px"><figcaption>จอหน้างานของฉัน</figcaption></figure>
 </div>
 </div>
@@ -1743,7 +1829,9 @@ words, colour = judge(V["level"], fresh)
 
 ## สนามของฉัน: หน้าตาการ์ดภารกิจและแถวผล
 
-<div class="shot fit"><img src="img/steps/s08/s08-p35b-mission-verdict.webp" alt="การ์ดภารกิจและแถวผลตัดสินใน Scene (ตัวอย่าง tiny-tank)" style="max-height:440px"></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p35b-mission-verdict.webp" alt="การ์ดภารกิจและแถวผลตัดสินใน Scene (ตัวอย่าง tiny-tank)" style="max-height:400px"></div>
+
+<p style="font-size:.7em">① การ์ดภารกิจ <code>first_fill</code> คือสิ่งที่ Scene จะตรวจ ② แถวผลบอกว่าโค้ด <code>on_&lt;id&gt;()</code> ของเราทำได้ไหม เช่น ไม่ผ่าน พร้อมข้อที่ไม่เกิด</p>
 
 ---
 
