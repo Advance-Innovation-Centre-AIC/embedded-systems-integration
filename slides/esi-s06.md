@@ -200,7 +200,7 @@ Embedded Systems Integration คาบ 6 จาก 15
 
 ## วันนี้ทำอะไร (ต่อ)
 
-<div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b><br>ชอบอ่านหลัก: อ่านหน้า "ลองเล่น: Python สั่ง LVGL วาด ถ้ามาถามช้า จอจะตอบช้า" ก่อน<br>ชอบดูตัวอย่าง: ดูภาพกิจกรรม 1 แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</div>
+<div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>)<br>ชอบอ่านหลัก: อ่านหน้า "ลองเล่น: Python สั่ง LVGL วาด ถ้ามาถามช้า จอจะตอบช้า" ก่อน<br>ชอบดูตัวอย่าง: ดูภาพกิจกรรม 1 แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</div>
 
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
@@ -212,7 +212,7 @@ Embedded Systems Integration คาบ 6 จาก 15
 <div style="flex:15;background:#37474f"><b>2:45</b>ด่าน + สรุป</div>
 </div>
 
-<div class="credit">ทุกขั้นทำบน reTerminal ของเราได้ บอร์ดมีปัญหา: Run on Emulator ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย ใบงาน sessions/s06-reterminal-hmi/README.md</div>
+<div class="credit">ทุกขั้นทำบน reTerminal ของเราได้ ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย ใบงาน sessions/s06-reterminal-hmi/README.md</div>
 
 ---
 
@@ -312,14 +312,14 @@ Embedded Systems Integration คาบ 6 จาก 15
 <div>
 <div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> ถ้าโปรแกรมหลับ 3 วินาทีทุกรอบ แตะปุ่มแล้วเกิดอะไร</div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดใน Welcome ก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
-<li><span>แตะปุ่ม <b>เปิด/ปิดปั๊ม</b> บนจอ Emulator ดูคำ "ปั๊ม P-1: เดิน"</span></li>
-<li><span>แก้ 1 จุด: บรรทัดสุดท้าย <code>time.sleep_ms(50)</code> เป็น <code>3000</code> กด <b>Run on Emulator</b> แล้วแตะปุ่มอีกครั้ง</span></li>
+<li><span><b>เลือกบอร์ดใน Welcome ก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>)</span></li>
+<li><span>แตะปุ่ม <b>เปิด/ปิดปั๊ม</b> บนจอ ดูคำ "ปั๊ม P-1: เดิน"</span></li>
+<li><span>แก้ 1 จุด: บรรทัดสุดท้าย <code>time.sleep_ms(50)</code> เป็น <code>3000</code> กด <b>Program to Device</b> แล้วแตะปุ่มอีกครั้ง</span></li>
 <li><span>แก้ <code>3000</code> กลับเป็น <code>50</code></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> รอบแรกจอตอบทันที พอหลับ 3 วินาที การแตะรอในคิวจนกว่า <code>ui.poll()</code> รอบถัดไป</div>
 <div class="tip">LVGL ไม่ปลอดภัยเมื่อหลายงานเรียกพร้อมกัน จึงให้ GFX task บน CM55 แตะคนเดียว Python ฝากคำสั่งเข้าคิว</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แตะแล้วไม่เปลี่ยน ดูแถบบนของ Emulator ว่ายังรันอยู่ ถ้าหยุดแล้ว กด <b>Run on Emulator</b> ใหม่</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แตะแล้วไม่เปลี่ยน กด <b>Program to Device</b> ใหม่</div>
 </div>
 </div>
 
@@ -345,7 +345,7 @@ Embedded Systems Integration คาบ 6 จาก 15
 <div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> ในเกม คะแนนกับชีวิตอยู่มุมเดิมเสมอ (HUD) ในจอห้องเย็น อะไรจะเป็น "คะแนน"</div>
 <ol class="steps">
 <li><span>ที่ <b>Welcome</b> เลือกการ์ด <b>BENTO RPi (reTerminal)</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a> กด <b>Open in Python</b></span></li>
-<li><span>กด <b>Run on Emulator</b> ดู 30 วินาที จดตัวเลขที่อยู่ที่เดิมตลอด</span></li>
+<li><span>กด <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>) ดู 30 วินาที จดตัวเลขที่อยู่ที่เดิมตลอด</span></li>
 <li><span>หาแถบล่าง: ป้าย SIM และตัวนับ OK WARN ALARM</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> อุณหภูมิห้องเย็นตัวใหญ่มุมขวาบนไม่ย้ายที่ ค่าปกติใช้สีหม่น ป้ายสถานะอยู่แถบล่าง</div>
@@ -371,13 +371,13 @@ Embedded Systems Integration คาบ 6 จาก 15
 <div>
 <div class="think" style="margin:.2em 0"><b>ทายก่อนรัน:</b> จอ 853x480 จอเดียว จะให้ดูทั้งโรงงานและรายละเอียด 6 เครื่องได้อย่างไร</div>
 <ol class="steps" style="font-size:.72em">
-<li><span>Welcome เป็น <b>BENTO RPi (reTerminal)</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal" target="_blank"><code>hmi-industry-3level-reterminal</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b> ได้ ①</span></li>
+<li><span>Welcome เป็น <b>BENTO RPi (reTerminal)</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal" target="_blank"><code>hmi-industry-3level-reterminal</code></a> กด <b>Open in Python</b> แล้ว <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>) ได้ ①</span></li>
 <li><span>แตะหมุด <b>PRESS 01</b> บนภาพ ได้ ② หัวจอเป็น "ภาพรวม &gt; สายพาน L-3"</span></li>
 <li><span>แตะหมุดเครื่องบนสาย ได้ ③ แล้วแตะ <b>&lt; กลับ</b> มุมขวาบน</span></li>
 </ol>
 </div>
 <div>
-<div class="see" style="font-size:.7em"><b>ควรเห็น</b> ทุกระดับมีหน้าของตัวเอง โปรแกรมล้างจอแล้วสร้างวิดเจ็ตของหน้านั้นใหม่ ค่าปกติเป็นสีเทาฟ้า สีฟ้าสดคือของที่แตะได้ เตือนมีทั้งสีและรูปทรง</div>
+<div class="see" style="font-size:.7em"><b>ควรเห็น</b> ทุกระดับมีหน้าของตัวเอง ค่าปกติเป็นสีเทาฟ้า สีฟ้าสดคือของที่แตะได้ เตือนมีทั้งสีและรูปทรง</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่เจอหมุดหรือภาพโรงงาน ตัวอย่างนี้ทำไว้สำหรับ reTerminal ตรวจการ์ดที่ <b>Welcome</b> แล้วเปิดลิงก์ใหม่</div>
 </div>
 </div>
@@ -880,9 +880,9 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 2. กรอกตารางข้อ 1–9: ผ่าน/ไม่ผ่าน + **เลขบรรทัด** ที่เป็นหลักฐาน
 3. ข้อ 10–13 เขียนว่า "จะพิสูจน์ด้วยอะไร" ตอนต่อ Scene
 4. แก้ 1 ข้อที่ไม่ผ่าน หรือถ้าผ่านหมด ทำ **ทดสอบ 3 วินาที** แล้วแก้จอ 1 จุด
-5. กด **Run on Emulator** ดูจอหลังแก้ แล้วเล่าให้โค้ชฟัง 60 วินาที
+5. กด **Program to Device** ดูจอหลังแก้ (บอร์ดมีปัญหา: **Run on Emulator**) แล้วเล่าให้โค้ชฟัง 60 วินาที
 
-**ผ่านเมื่อ:** ตาราง 9 ข้อครบพร้อมเลขบรรทัด การแก้ 1 จุดเห็นผลบนจอ Emulator และเพื่อนตอบคำถาม 3 วินาทีถูก
+**ผ่านเมื่อ:** ตาราง 9 ข้อครบพร้อมเลขบรรทัด การแก้ 1 จุดเห็นผลบนจอ และเพื่อนตอบคำถาม 3 วินาทีถูก
 
 </div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> หาหลักฐานไม่เจอ ค้นคำว่า <code>SECURITY</code> <code>PREFIX</code> <code>No data yet</code> ข้อที่มักหลุดคือของที่เราเพิ่มเอง ตรวจตารางสลับกับเพื่อน</div>

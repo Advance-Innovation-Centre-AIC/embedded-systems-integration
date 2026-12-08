@@ -34,7 +34,7 @@
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s06)" data-theme="default" lang="C" data-marpit-pagination="3" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s06);--theme:default;" data-marpit-pagination-total="41" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s06">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%97%E0%B8%B3%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3-%E0%B8%95%E0%B9%88%E0%B8%AD">วันนี้ทำอะไร (ต่อ)</h2>
-<div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b><br />ชอบอ่านหลัก: อ่านหน้า "ลองเล่น: Python สั่ง LVGL วาด ถ้ามาถามช้า จอจะตอบช้า" ก่อน<br />ชอบดูตัวอย่าง: ดูภาพกิจกรรม 1 แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</div>
+<div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>)<br />ชอบอ่านหลัก: อ่านหน้า "ลองเล่น: Python สั่ง LVGL วาด ถ้ามาถามช้า จอจะตอบช้า" ก่อน<br />ชอบดูตัวอย่าง: ดูภาพกิจกรรม 1 แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</div>
 <div class="timeline">
 <div style="flex:20;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
 <div style="flex:20;background:#8e24aa"><b>0:20</b>ปูพื้น + ลองเล่น</div>
@@ -44,7 +44,7 @@
 <div style="flex:25;background:#c62828"><b>2:20</b>งานรวม</div>
 <div style="flex:15;background:#37474f"><b>2:45</b>ด่าน + สรุป</div>
 </div>
-<div class="credit">ทุกขั้นทำบน reTerminal ของเราได้ บอร์ดมีปัญหา: Run on Emulator ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย ใบงาน sessions/s06-reterminal-hmi/README.md</div>
+<div class="credit">ทุกขั้นทำบน reTerminal ของเราได้ ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย ใบงาน sessions/s06-reterminal-hmi/README.md</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s06)" data-theme="default" lang="C" data-marpit-pagination="4" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s06);--theme:default;" data-marpit-pagination-total="41" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s06">หน้าหลักคอร์ส</a></header>
@@ -135,14 +135,14 @@
 <div>
 <div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> ถ้าโปรแกรมหลับ 3 วินาทีทุกรอบ แตะปุ่มแล้วเกิดอะไร</div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดใน Welcome ก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
-<li><span>แตะปุ่ม <b>เปิด/ปิดปั๊ม</b> บนจอ Emulator ดูคำ "ปั๊ม P-1: เดิน"</span></li>
-<li><span>แก้ 1 จุด: บรรทัดสุดท้าย <code>time.sleep_ms(50)</code> เป็น <code>3000</code> กด <b>Run on Emulator</b> แล้วแตะปุ่มอีกครั้ง</span></li>
+<li><span><b>เลือกบอร์ดใน Welcome ก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>)</span></li>
+<li><span>แตะปุ่ม <b>เปิด/ปิดปั๊ม</b> บนจอ ดูคำ "ปั๊ม P-1: เดิน"</span></li>
+<li><span>แก้ 1 จุด: บรรทัดสุดท้าย <code>time.sleep_ms(50)</code> เป็น <code>3000</code> กด <b>Program to Device</b> แล้วแตะปุ่มอีกครั้ง</span></li>
 <li><span>แก้ <code>3000</code> กลับเป็น <code>50</code></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> รอบแรกจอตอบทันที พอหลับ 3 วินาที การแตะรอในคิวจนกว่า <code>ui.poll()</code> รอบถัดไป</div>
 <div class="tip">LVGL ไม่ปลอดภัยเมื่อหลายงานเรียกพร้อมกัน จึงให้ GFX task บน CM55 แตะคนเดียว Python ฝากคำสั่งเข้าคิว</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แตะแล้วไม่เปลี่ยน ดูแถบบนของ Emulator ว่ายังรันอยู่ ถ้าหยุดแล้ว กด <b>Run on Emulator</b> ใหม่</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แตะแล้วไม่เปลี่ยน กด <b>Program to Device</b> ใหม่</div>
 </div>
 </div>
 </section>
@@ -166,7 +166,7 @@
 <div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> ในเกม คะแนนกับชีวิตอยู่มุมเดิมเสมอ (HUD) ในจอห้องเย็น อะไรจะเป็น "คะแนน"</div>
 <ol class="steps">
 <li><span>ที่ <b>Welcome</b> เลือกการ์ด <b>BENTO RPi (reTerminal)</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a> กด <b>Open in Python</b></span></li>
-<li><span>กด <b>Run on Emulator</b> ดู 30 วินาที จดตัวเลขที่อยู่ที่เดิมตลอด</span></li>
+<li><span>กด <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>) ดู 30 วินาที จดตัวเลขที่อยู่ที่เดิมตลอด</span></li>
 <li><span>หาแถบล่าง: ป้าย SIM และตัวนับ OK WARN ALARM</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> อุณหภูมิห้องเย็นตัวใหญ่มุมขวาบนไม่ย้ายที่ ค่าปกติใช้สีหม่น ป้ายสถานะอยู่แถบล่าง</div>
@@ -189,13 +189,13 @@
 <div>
 <div class="think" style="margin:.2em 0"><b>ทายก่อนรัน:</b> จอ 853x480 จอเดียว จะให้ดูทั้งโรงงานและรายละเอียด 6 เครื่องได้อย่างไร</div>
 <ol class="steps" style="font-size:.72em">
-<li><span>Welcome เป็น <b>BENTO RPi (reTerminal)</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal" target="_blank"><code>hmi-industry-3level-reterminal</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b> ได้ ①</span></li>
+<li><span>Welcome เป็น <b>BENTO RPi (reTerminal)</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal" target="_blank"><code>hmi-industry-3level-reterminal</code></a> กด <b>Open in Python</b> แล้ว <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>) ได้ ①</span></li>
 <li><span>แตะหมุด <b>PRESS 01</b> บนภาพ ได้ ② หัวจอเป็น "ภาพรวม &gt; สายพาน L-3"</span></li>
 <li><span>แตะหมุดเครื่องบนสาย ได้ ③ แล้วแตะ <b>&lt; กลับ</b> มุมขวาบน</span></li>
 </ol>
 </div>
 <div>
-<div class="see" style="font-size:.7em"><b>ควรเห็น</b> ทุกระดับมีหน้าของตัวเอง โปรแกรมล้างจอแล้วสร้างวิดเจ็ตของหน้านั้นใหม่ ค่าปกติเป็นสีเทาฟ้า สีฟ้าสดคือของที่แตะได้ เตือนมีทั้งสีและรูปทรง</div>
+<div class="see" style="font-size:.7em"><b>ควรเห็น</b> ทุกระดับมีหน้าของตัวเอง ค่าปกติเป็นสีเทาฟ้า สีฟ้าสดคือของที่แตะได้ เตือนมีทั้งสีและรูปทรง</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่เจอหมุดหรือภาพโรงงาน ตัวอย่างนี้ทำไว้สำหรับ reTerminal ตรวจการ์ดที่ <b>Welcome</b> แล้วเปิดลิงก์ใหม่</div>
 </div>
 </div>
@@ -647,9 +647,9 @@ CLIENT = <span class="hljs-string">&quot;bento-care-07&quot;</span>      <span c
 <li>กรอกตารางข้อ 1–9: ผ่าน/ไม่ผ่าน + <strong>เลขบรรทัด</strong> ที่เป็นหลักฐาน</li>
 <li>ข้อ 10–13 เขียนว่า &quot;จะพิสูจน์ด้วยอะไร&quot; ตอนต่อ Scene</li>
 <li>แก้ 1 ข้อที่ไม่ผ่าน หรือถ้าผ่านหมด ทำ <strong>ทดสอบ 3 วินาที</strong> แล้วแก้จอ 1 จุด</li>
-<li>กด <strong>Run on Emulator</strong> ดูจอหลังแก้ แล้วเล่าให้โค้ชฟัง 60 วินาที</li>
+<li>กด <strong>Program to Device</strong> ดูจอหลังแก้ (บอร์ดมีปัญหา: <strong>Run on Emulator</strong>) แล้วเล่าให้โค้ชฟัง 60 วินาที</li>
 </ol>
-<p><strong>ผ่านเมื่อ:</strong> ตาราง 9 ข้อครบพร้อมเลขบรรทัด การแก้ 1 จุดเห็นผลบนจอ Emulator และเพื่อนตอบคำถาม 3 วินาทีถูก</p>
+<p><strong>ผ่านเมื่อ:</strong> ตาราง 9 ข้อครบพร้อมเลขบรรทัด การแก้ 1 จุดเห็นผลบนจอ และเพื่อนตอบคำถาม 3 วินาทีถูก</p>
 </div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> หาหลักฐานไม่เจอ ค้นคำว่า <code>SECURITY</code> <code>PREFIX</code> <code>No data yet</code> ข้อที่มักหลุดคือของที่เราเพิ่มเอง ตรวจตารางสลับกับเพื่อน</div>
 </div>
