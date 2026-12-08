@@ -585,8 +585,8 @@ const CONFIG = {
 <div>
 <div class="think" style="margin-top:0"><b>ทาย</b> คลิกปุ่มเปิดพัดลมบนจอ แล้วพัดลมจะหมุนทันทีไหม</div>
 <ol class="steps" style="font-size:.72em">
-<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a> แล้วกด <b>Open in Python</b> ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b><br>กด <b>▶ Run on Emulator</b> (เดโมรัน 30 วินาที)</span></li>
-<li><span>คลิก <b>เปิดพัดลม</b> บนจอจำลอง อ่านกล่องยืนยันทางขวา: <b>ยืนยัน เปิด</b> และ <b>พัดลมจะเริ่มหมุนทันที</b></span></li>
+<li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a> แล้วกด <b>Open in Python</b> ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b><br>กด <b>Program to Device</b> ลง Eva Kit (บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> เดโมรัน 30 วินาที)</span></li>
+<li><span>แตะ <b>เปิดพัดลม</b> บนจอ (บอร์ดมีปัญหา: คลิกบนจอจำลอง) อ่านกล่องยืนยันทางขวา: <b>ยืนยัน เปิด</b> และ <b>พัดลมจะเริ่มหมุนทันที</b></span></li>
 </ol>
 </div>
 </div>
@@ -597,13 +597,13 @@ const CONFIG = {
 
 <div class="play" style="display:block">
 <ol class="steps" style="font-size:.72em;counter-reset:st 2">
-<li><span>คลิก <b>ปิดพัดลม</b> กล่องเปลี่ยนเป็น <b>ยืนยัน ปิด</b> แต่บรรทัด <b>ตอนนี้: พัดลมปิดอยู่</b> ยังไม่เปลี่ยน</span></li>
+<li><span>แตะ <b>ปิดพัดลม</b> กล่องเปลี่ยนเป็น <b>ยืนยัน ปิด</b> แต่บรรทัด <b>ตอนนี้: พัดลมปิดอยู่</b> ยังไม่เปลี่ยน</span></li>
 <li><span>ปุ่ม <b>ตกลง</b> ในกล่องคือจุดเดียวที่สั่งจริง (บน BENTO Emulator ตอนนี้ปุ่มนี้ยังไม่ส่งเหตุการณ์ให้โค้ด บรรทัด ตอนนี้ จึงไม่เปลี่ยน)<br>อ่านในโค้ดบรรทัด 79–86 ว่ากิ่ง <code>mb.id()</code> เปลี่ยนบรรทัดนี้อย่างไร (ตาราง <code>ACTION</code> อยู่บรรทัด 61–62)</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> คลิกปุ่มซ้ายกี่ครั้งก็แค่เปลี่ยนข้อความในกล่อง ยังไม่สั่งอะไร แม่แบบแอปของเราใช้หน้าต่างยืนยันแบบเดียวกันก่อนส่งรับทราบ</div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เดโมหยุดเองหลัง 30 วินาที ถ้าจอนิ่งแล้วปุ่มไม่ตอบ ให้กด <b>▶ Run on Emulator</b> ใหม่</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอนิ่งแล้วปุ่มไม่ตอบ ให้กด <b>Program to Device</b> ใหม่ บอร์ดมีปัญหา: เดโมบน Emulator หยุดเองหลัง 30 วินาที ให้กด <b>▶ Run on Emulator</b> ใหม่</div>
 
 ---
 
@@ -909,7 +909,7 @@ clearTimeout(S.pending.timer);
 <div class="play">
 <div>
 <div class="duo" style="grid-template-columns:1fr">
-<figure><img src="img/course/s11-pathb-ide.webp" alt="BENTO IDE เลข 1 ที่บรรทัดตั้งค่าหัวไฟล์ เลข 2 ที่ปุ่ม Run on Emulator ป้าย LIVE และบรรทัดใน TERMINAL" style="max-height:230px"><figcaption>ใช้บอร์ดแทน MQTT Explorer ได้: เลข 1 <code>USE_CLASS_BROKER = True</code> เลข 2 Run on Emulator</figcaption></figure>
+<figure><img src="img/course/s11-pathb-ide.webp" alt="BENTO IDE เลข 1 ที่บรรทัดตั้งค่าหัวไฟล์ เลข 2 ที่ปุ่ม Run on Emulator ป้าย LIVE และบรรทัดใน TERMINAL" style="max-height:230px"><figcaption>ใช้บอร์ดแทน MQTT Explorer ได้: เลข 1 <code>USE_CLASS_BROKER = True</code> เลข 2 กด Program to Device (ในภาพคือปุ่ม Run on Emulator บอร์ดมีปัญหา: กดปุ่มนี้แทน)</figcaption></figure>
 </div>
 </div>
 <div>
