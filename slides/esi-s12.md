@@ -1546,12 +1546,12 @@ C `id !== S.pending.id` → ack ที่ id ตรงเท่านั้น �
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 0">
 <li><span><span class="t"><b class="app">BENTO Scene</b> แผง <b>ต่อบอร์ด</b> จดช่อง <b>IP เครื่องนี้</b> (ขึ้น 127.0.0.1: ดู IP ในตั้งค่าเครือข่ายของเครื่อง)</span><img src="img/steps/s12/click/phone-01.webp" alt="เลข 1 ช่อง IP เครื่องนี้"></span></li>
-<li><span><span class="t">บน <b>มือถือ</b> (Wi-Fi วงเดียวกัน) เปิด Chrome พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code> แล้วในกล่องของแอป พิมพ์รหัสผ่าน กด <b>ต่อ</b> (ถามบันทึกรหัส ให้ปฏิเสธ)</span><img src="img/steps/s12/click/phone-02.webp" alt="เลข 2 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊กตามด้วย 8000"></span></li>
-<li><span><span class="t">ทำค่าอันตราย (MQTT Explorer ตามทาง B ขั้น 8–22 หรือหมุนลูกบิดบอร์ดที่ต่อโบรกเกอร์แล้ว) แล้วดูแถบแดงบน <b>มือถือ</b></span><img src="img/steps/s12/click/phone-03.webp" alt="เลข 3 แถบแดงอันตรายบนจอขนาดมือถือ"></span></li>
+<li><span><span class="t">บน <b>มือถือ</b> (Wi-Fi วงเดียวกัน) เปิด Chrome พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/</code></span><img src="img/steps/s12/click/phone-02.webp" alt="เลข 2 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊กตามด้วย 8000"></span></li>
+<li><span><span class="t">บน <b>มือถือ</b> ในกล่องของแอป พิมพ์รหัสผ่าน</span><img src="img/steps/s12/click/phone-03.webp" alt="เลข 3 ช่องรหัสผ่านในกล่องของแอป"></span></li>
 </ol>
 </div>
 
-<div class="credit">ภาพจาก Chrome บนโน้ตบุ๊ก (โหมดจำลองมือถือ) ภาพขั้น 3 ต่อโบรกเกอร์ทดสอบ ไม่ใช่ภาพจากมือถือจริง</div>
+<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux หน้าต่างแคบแทนจอมือถือ ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่มือถือจริง ชื่อผู้ใช้ปิดทึบ</div>
 
 ---
 
@@ -1559,19 +1559,34 @@ C `id !== S.pending.id` → ack ที่ id ตรงเท่านั้น �
 
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 3">
-<li><span><span class="t">บน <b>มือถือ</b> กด <b>รับทราบเตือน</b></span><img src="img/steps/s12/click/phone-04.webp" alt="เลข 4 ปุ่ม รับทราบเตือน"></span></li>
-<li><span><span class="t"><b class="app">มือถือ</b> กด <b>OK</b></span><img src="img/steps/s12/click/phone-05.webp" alt="เลข 5 ปุ่ม OK ในกล่องยืนยัน"></span></li>
-<li><span><span class="t">ที่จอ <b>มือถือ</b> รอข้อความ <b>บอร์ดรับแล้ว</b></span><img src="img/steps/s12/click/phone-06.webp" alt="เลข 6 ข้อความ บอร์ดรับแล้ว"></span></li>
+<li><span><span class="t">บน <b>มือถือ</b> กด <b>ต่อ</b> (ถามบันทึกรหัส ให้ปฏิเสธ)</span><img src="img/steps/s12/click/phone-04.webp" alt="เลข 4 ปุ่ม ต่อ"></span></li>
+<li><span><span class="t">ทำค่าอันตราย (MQTT Explorer ตามทาง B ขั้น 8–22 หรือหมุนลูกบิดบอร์ดที่ต่อโบรกเกอร์แล้ว) แล้วดูแถบแดงบน <b>มือถือ</b></span><img src="img/steps/s12/click/phone-05.webp" alt="เลข 5 แถบแดงอันตรายบนจอขนาดมือถือ"></span></li>
+<li><span><span class="t">บน <b>มือถือ</b> กด <b>รับทราบเตือน</b></span><img src="img/steps/s12/click/phone-06.webp" alt="เลข 6 ปุ่ม รับทราบเตือน"></span></li>
 </ol>
 </div>
 
-<div class="see"><b>ผ่านเมื่อ</b> มือถือจริงแสดงค่าจริง (ไม่ใช่ demo) แถบเตือน และได้ <code>ack</code> · บอกได้ว่าทางที่เลือกใครอ่านข้อมูลนี้ได้บ้าง</div>
-
-<div class="credit">ภาพจากแม่แบบแอปในโหมด class ต่อโบรกเกอร์ทดสอบ (ภาพกล่องยืนยันขั้น 5 จากโหมดทดลอง ของจริงหัวข้อมี bento/&lt;ชื่อผู้ใช้&gt;/ นำหน้า)</div>
+<div class="credit">ภาพจาก Chrome บน Linux หน้าต่างแคบแทนจอมือถือ ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่มือถือจริง ชื่อผู้ใช้ปิดทึบ</div>
 
 ---
 
 ## งานรวม: เปิดแอปบนมือถือจริงของผู้จัดการ (ต่อ 2)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 6">
+<li><span><span class="t">บน <b>มือถือ</b> ในกล่องยืนยัน กด <b>OK</b></span><img src="img/steps/s12/click/phone-07.webp" alt="เลข 7 ปุ่ม OK ในกล่องยืนยัน"></span></li>
+<li><span><span class="t">ที่จอ <b>มือถือ</b> รอข้อความ <b>บอร์ดรับแล้ว</b></span><img src="img/steps/s12/click/phone-08.webp" alt="เลข 8 ข้อความ บอร์ดรับแล้ว"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> <b>บอร์ดรับแล้ว คำสั่ง #1</b> · คำตอบมาเฉพาะเมื่อมีบอร์ด (หรือ Emulator) ต่ออยู่ ไม่มี: ครบ 5 วินาทีแอปขึ้น <b>ไม่มีคำตอบ</b> (ใช้ MQTT Explorer แทนบอร์ด ต้องส่ง <code>ack</code> เองตามทาง B ขั้น 23 และ 26)</div>
+
+<div class="see"><b>ผ่านเมื่อ</b> มือถือจริงแสดงค่าจริง (ไม่ใช่ demo) แถบเตือน และได้ <code>ack</code> · บอกได้ว่าทางที่เลือกใครอ่านข้อมูลนี้ได้บ้าง</div>
+
+<div class="credit">ภาพจาก Chrome บน Linux หน้าต่างแคบแทนจอมือถือ ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่มือถือจริง ชื่อผู้ใช้ปิดทึบ</div>
+
+---
+
+## งานรวม: เปิดแอปบนมือถือจริงของผู้จัดการ (ต่อ 3)
 
 <div class="ifnot" style="font-size:.62em"><b>ถ้าไม่เห็นแบบนี้:</b> ① มือถือเปิดหน้าไม่ขึ้น: อยู่คนละ Wi-Fi หรือ firewall ของโน้ตบุ๊กกันพอร์ต 8000 ② หน้าขึ้นแต่ป้ายไม่เป็น ต่อแล้ว: พิมพ์รหัสผ่านในแอปบนมือถืออีกครั้ง ③ มือถือติดตั้งเป็นแอปไม่ได้ เป็นเรื่องปกติของ <code>http://&lt;IP&gt;</code> ติดตั้งบนโน้ตบุ๊กที่ localhost ④ เสร็จแล้วกด Ctrl+C ในหน้าต่างที่รัน <code>http.server</code> ระหว่างที่รันอยู่ คนใน Wi-Fi เดียวกันเปิดโฟลเดอร์ <code>my-app</code> ได้ ส่งภาพจอมือถือ: ปิดทึบ IP ชื่อ Wi-Fi และชื่อผู้ใช้ก่อน</div>
 
@@ -1715,7 +1730,7 @@ C `id !== S.pending.id` → ack ที่ id ตรงเท่านั้น �
 </ol>
 </div>
 
-<div class="credit">ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ · ภาพแอปจากโหมดทดลอง</div>
+<div class="credit">ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ · ภาพแอปจาก Chrome บน Linux ต่อกับโบรกเกอร์ทดสอบ</div>
 
 ---
 
