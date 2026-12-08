@@ -391,8 +391,8 @@ B `gpio.led(2).on()` → ไฟ RGB ในแผง HW ติดตลอดท�
 
 <div class="dots" style="font-size:.6em">
 
-① `gpio.button(0).is_pressed()` → ปุ่ม USER BTN 1 ที่กดค้าง (ภาพ ① ใต้ปุ่ม)
-② `gpio.led(2).on()` → ไฟ RGB ในแผง HW ติดตลอดที่กดค้าง (ภาพ ② ใต้ไฟ)
+`gpio.button(0).is_pressed()` → ปุ่ม USER BTN 1 ที่กดค้าง (ในภาพ เลข 13)
+`gpio.led(2).on()` → ไฟ RGB บนบอร์ดติดตลอดที่กดค้าง (บรรทัด 12 ในภาพ)
 
 </div>
 </div>
@@ -1102,7 +1102,7 @@ B `seg_cnt.text(str(presses))` → เลข กดไปแล้ว (ครั
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/act2a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ตัวควบคุมบนจอกับ LED" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s03/act2a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม ON เลข 9 ปุ่ม OFF เลข 10 แถบเลื่อน" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -1110,7 +1110,9 @@ B `seg_cnt.text(str(presses))` → เลข กดไปแล้ว (ครั
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
-<li><span>ที่<b>จอ</b> แตะ <b>ON</b> แล้ว <b>OFF</b> แล้วเลื่อนแถบ ดูไฟจริงติดและหรี่ตาม</span></li>
+<li><span>ที่<b>จอ</b> แตะ <b>ON</b> ดูไฟจริงติด</span></li>
+<li><span>ที่<b>จอ</b> แตะ <b>OFF</b> ดูไฟจริงดับ</span></li>
+<li><span>ที่<b>จอ</b> เลื่อนแถบ ดูไฟจริงหรี่ตาม</span></li>
 </ol>
 </div>
 </div>
@@ -1142,7 +1144,7 @@ B `seg_cnt.text(str(presses))` → เลข กดไปแล้ว (ครั
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/act2b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม USER BTN1 (SW2) บน Eva Kit" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s03/act2b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม USER BTN1 (SW2) เลข 9 แผ่น CAPSENSE BTN0 บน Eva Kit" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -1150,7 +1152,8 @@ B `seg_cnt.text(str(presses))` → เลข กดไปแล้ว (ครั
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
-<li><span>ที่<b>บอร์ด</b> กด <b>USER BTN 1</b> และแตะแผ่น CAPSENSE (บนจอชื่อ CapSense BTN0) ดูป้าย <b>PRESSED / Released</b></span></li>
+<li><span>ที่<b>บอร์ด</b> กด <b>USER BTN 1</b> ดูป้าย <b>PRESSED / Released</b></span></li>
+<li><span>ที่<b>บอร์ด</b> แตะแผ่น CAPSENSE (บนจอชื่อ CapSense BTN0) ดูป้าย <b>PRESSED / Released</b></span></li>
 </ol>
 </div>
 </div>

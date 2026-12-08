@@ -364,9 +364,11 @@
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
-8. ที่**จอ** แตะ **ON** แล้ว **OFF** แล้วเลื่อนแถบ ดูไฟจริงติดและหรี่ตาม
+8. ที่**จอ** แตะ **ON** ดูไฟจริงติด
+9. ที่**จอ** แตะ **OFF** ดูไฟจริงดับ
+10. ที่**จอ** เลื่อนแถบ ดูไฟจริงหรี่ตาม
 
-<img src="../../slides/img/steps9/s03/act2a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ตัวควบคุมบนจอกับ LED" width="720">
+<img src="../../slides/img/steps9/s03/act2a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม ON เลข 9 ปุ่ม OFF เลข 10 แถบเลื่อน" width="720">
 
 **ปุ่มจริงขึ้นจอ**
 
@@ -380,9 +382,10 @@
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
-8. ที่**บอร์ด** กด **USER BTN 1** และแตะแผ่น CAPSENSE (บนจอชื่อ CapSense BTN0) ดูป้าย **PRESSED / Released**
+8. ที่**บอร์ด** กด **USER BTN 1** ดูป้าย **PRESSED / Released**
+9. ที่**บอร์ด** แตะแผ่น CAPSENSE (บนจอชื่อ CapSense BTN0) ดูป้าย **PRESSED / Released**
 
-<img src="../../slides/img/steps9/s03/act2b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม USER BTN1 (SW2) บน Eva Kit" width="720">
+<img src="../../slides/img/steps9/s03/act2b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม USER BTN1 (SW2) เลข 9 แผ่น CAPSENSE BTN0 บน Eva Kit" width="720">
 
 **อ่านโค้ด**
 
