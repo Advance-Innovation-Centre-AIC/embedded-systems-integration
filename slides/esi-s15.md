@@ -531,9 +531,9 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 ---
 
-## เลือกตัวซ้อมของสายเรา (ผลที่โค้ชรันจริงใน Emulator)
-
 <style scoped>table{font-size:.72em} td,th{padding:2px 8px}</style>
+
+## เลือกตัวซ้อมของสายเรา (ผลที่โค้ชรันจริงใน Emulator)
 
 | สาย | ตัวอย่าง (basic) | ภารกิจ | ผลที่โค้ชรัน |
 |---|---|---|---|
@@ -547,6 +547,12 @@ Embedded Systems Integration คาบ 15 จาก 15
 | เมือง | `hmi-city-ops-scene-basic` | `ambulance_route` | ผ่าน และเมื่อแก้ `{"route":`→`{"rte":` (บรรทัด 675) ไม่ผ่าน |
 | ความปลอดภัย | `hmi-security-scene-basic` | `supervisory` | ผ่าน (ไม่มีผลแก้ชื่อ) |
 | ผู้สูงอายุ | `hmi-elder-care-scene-basic` | `med_cabinet` | ผ่าน (ไม่มีผลแก้ชื่อ) |
+
+---
+
+<style scoped>table{font-size:.72em} td,th{padding:2px 8px}</style>
+
+## เลือกตัวซ้อมของสายเรา (ผลที่โค้ชรันจริงใน Emulator) (ต่อ)
 
 <div class="tip">ภารกิจอื่นและตัวอย่างระดับ mid และ pro โค้ชเฉลยบนจอ ห้ามบอกว่าผ่านหรือไม่ผ่านล่วงหน้า ชื่อเดียวกันมีหลายที่ในไฟล์ แก้เฉพาะบรรทัดในตาราง</div>
 
