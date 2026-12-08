@@ -180,7 +180,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 ![bg right:24% contain](img/course/rt_board_hmi-elder-care-scene-basic.webp)
 
-## วันนี้ทำอะไร: เซนเซอร์ของ Eva ขึ้นจอ แล้วต่อเป็นสายโซ่ถึง Scene
+## วันนี้ทำอะไร: เซนเซอร์ของ Eva ขึ้นจอ แล้วดูว่าสายโซ่ไปถึง Scene อย่างไร
 
 <p><b>สายโซ่ของคอร์ส:</b> เซนเซอร์ / I/O → Eva Kit → HMI บนบอร์ด → reTerminal → Scene ของอุตสาหกรรม</p>
 
@@ -195,7 +195,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 ---
 
-## วันนี้ทำอะไร: เซนเซอร์ของ Eva ขึ้นจอ แล้วต่อเป็นสายโซ่ถึง Scene (ต่อ)
+## วันนี้ทำอะไร: เซนเซอร์ของ Eva ขึ้นจอ แล้วดูว่าสายโซ่ไปถึง Scene อย่างไร (ต่อ)
 
 <div class="timeline">
 <div style="flex:10;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
@@ -283,13 +283,13 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s02/s02-01-welcome-eva-card.webp" alt="หน้า Welcome ของ BENTO IDE เลข ① อยู่ที่การ์ด PSoC Edge Eval Kit ซึ่งไม่ใช่การ์ด TESAIoT Dev Kit ที่ถูกเน้นไว้ซ้ายสุด" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO IDE ใน Chrome ที่เพิ่งเปิดครั้งแรก · ① การ์ด PSoC Edge Eval Kit คือขั้น 2 · ปุ่ม <b>Flash this board</b> ใต้การ์ดคือขั้น 3</div>
+<div class="shot"><img src="img/dots/s02/welcome-eva-pick.webp" alt="การ์ดเลือกบอร์ดของ BENTO IDE เลข ① อยู่ที่การ์ด PSoC Edge Eval Kit ถัดจากการ์ด TESAIoT Dev Kit ซ้ายสุด" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO IDE ใน Chrome ที่เพิ่งเปิดครั้งแรก ตัดเหลือแถวการ์ดบอร์ด · ① การ์ด PSoC Edge Eval Kit คือขั้น 2</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>เปิด <code>https://ide.bentoedge.com/</code> ด้วย <b>Chrome หรือ Edge</b></span></li>
-<li><span>กด <b>Welcome</b> (แถบบนสุด) คลิกการ์ด <b>PSoC Edge Eval Kit</b> (คือ Eva Kit) ไม่ใช่การ์ด Dev Kit ที่ถูกเน้นไว้ แล้วกด <b>×</b> ปิดหน้า Welcome</span></li>
+<li><span>กด <b>Welcome</b> (แถบบนสุด) คลิกการ์ด <b>PSoC Edge Eval Kit</b> (คือ Eva Kit) ไม่ใช่การ์ด TESAIoT Dev Kit ซ้ายสุด แล้วกด <b>×</b> ปิดหน้า Welcome</span></li>
 <li><span>ถ้าโค้ชบอก: กด <b>Flash this board →</b> ทำตามหน้าต่าง Remote Flash (ขั้นละเอียดในใบงาน) รอ <b>Flash complete</b> แล้วถอดสายทุกเส้น 10 วินาที</span></li>
 <li><span>Eva Kit: เสียบสาย USB-C เข้าช่อง KitProg3 กด <b>Connect</b> (ขวาบน) เลือก <b>KitProg3 CMSIS-DAP</b></span></li>
 <li><span>reTerminal: เสียบไฟ รอหน้า BENTO ขึ้น เปิดครั้งแรกให้ทำตามหน้าตั้งค่า (Wi-Fi วันเวลา)</span></li>
@@ -388,8 +388,8 @@ Embedded Systems Integration คาบ 2 จาก 15
 </div>
 </div>
 <div class="c40">
-<div class="shot"><img src="img/dots/s02/chain-board.webp" alt="BENTO Emulator ① ลูกบิด POTEN คือกล่อง 1 ③ จอ Eva คือกล่อง 3" style="max-height:190px"></div>
-<div class="credit">① ลูกบิด = กล่อง 1 ③ จอ Eva = กล่อง 3 · ภาพจาก BENTO Emulator ตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge</div>
+<div class="shot"><img src="img/dots/s02/chain-board.webp" alt="BENTO Emulator ① ลูกบิด POTEN ที่แผง HW ② เกจบนจอ Eva" style="max-height:230px"></div>
+<div class="credit">① ลูกบิด POTEN = กล่อง 1 ② เกจบนจอ Eva = กล่อง 3 · ภาพจาก BENTO Emulator ตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge</div>
 </div>
 </div>
 
@@ -591,18 +591,18 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 ---
 
-## จอแย่ vs จอดี: ค่าเดียวกัน คนละความหมาย
+## จอแย่ vs จอดี: ออกแบบจอต่างกัน อ่านต่างกัน
 
 <div class="duo">
 <figure><img src="img/steps/s02/s02-pvg-poor.webp" alt="จอ dash-capsense ขึ้นข้อความสถานะ Released, 0 % และ Events 0 ในกรอบ ① โดยไม่มีคำบอกว่าปกติหรือไม่" style="max-height:230px"><figcaption><b>ก่อน</b> <code>dash-capsense</code> ① ขึ้นแค่สถานะดิบ (<code>Released</code>, <code>0 %</code>, <code>Events: 0</code>) คนมอง ต้องเดาเองว่าแบบนี้ปกติหรือไม่</figcaption></figure>
 <figure><img src="img/steps/s02/s02-05-fish-pond.webp" alt="จอ hmi-farm-fish-pond ในกรอบ ① วงแหวนสีเขียว เลข 5.0 mg/L ตัวใหญ่ และคำว่า ปลอดภัย" style="max-height:230px"><figcaption><b>หลัง</b> <code>hmi-farm-fish-pond</code> ① วงแหวนเขียว เลขใหญ่ <code>5.0 mg/L</code> และคำว่า <b>ปลอดภัย</b> อ่านจบในครั้งเดียวโดยไม่ต้องเดา</figcaption></figure>
 </div>
 
-<div class="tip"><b>มูลค่าของจอ</b> คนเลี้ยงปลาในฟาร์ม SME มองจอบ่อปลาจากริมบ่อ จอที่อ่านออกซิเจนจบในครั้งเดียวทำให้รู้ทันทีว่าต้องเปิดเครื่องตีน้ำไหม ลดเวลาเดินไปอ่านและลดการสั่งผิดตอนตีสาม</div>
+<div class="tip"><b>อ่านยังไง</b> สองจอนี้โชว์ค่าคนละชนิด (แผ่นสัมผัส กับออกซิเจน) เทียบกันที่วิธีออกแบบจอ ไม่ใช่ที่ตัวเลข<br><b>มูลค่าของจอ</b> คนเลี้ยงปลาในฟาร์ม SME มองจอบ่อปลาจากริมบ่อ จอที่อ่านออกซิเจนจบในครั้งเดียวทำให้รู้ทันทีว่าต้องเปิดเครื่องตีน้ำไหม ลดเวลาเดินไปอ่านและลดการสั่งผิดตอนตีสาม</div>
 
 ---
 
-## จอแย่ vs จอดี: ค่าเดียวกัน คนละความหมาย (ต่อ)
+## จอแย่ vs จอดี: ออกแบบจอต่างกัน อ่านต่างกัน (ต่อ)
 
 ![bg right:30% contain](img/dots/s02/pond-color.webp)
 
@@ -695,14 +695,14 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/myscene-card.webp" alt="แท็บภารกิจ การ์ดภารกิจ ชื่อ บรรทัดเริ่มด้วย หมายเหตุก่อนเริ่ม และปุ่มเริ่ม" style="max-height:290px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ส่วนเครื่องจักรโรงงาน ใช้ดูหน้าตาการ์ด ชื่อปุ่มของรุ่นใหม่อาจต่างเล็กน้อย</div>
+<div class="shot"><img src="img/dots/s02/mission-card.webp" alt="การ์ดภารกิจของ Scene ① ชื่อภารกิจ ② บรรทัดเริ่มด้วย ③ หมายเหตุก่อนเริ่ม และปุ่มเริ่มทางขวา" style="max-height:290px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 รายการภารกิจของโรงงาน (กิจกรรมนี้ใช้บ้านโซลาร์ รายการต่างกันแต่หน้าตาการ์ดแบบเดียวกัน) · ① ชื่อ ② เริ่มด้วย ③ ก่อนเริ่ม:</div>
 </div>
 <div>
 <p style="font-size:.82em"><b>เป้า</b> อ่านการ์ดภารกิจแล้วบอกได้ว่าผลสามแบบต่างกันอย่างไร</p>
 <ol class="steps">
-<li><span>แผงล่างขวากดแท็บ <b>ภารกิจ</b> เลือก 1 ข้อ</span></li>
-<li><span>อ่าน ชื่อ บรรทัด <b>เริ่มด้วย …</b> และ <b>ก่อนเริ่ม:</b></span></li>
+<li><span>แผงล่างขวากดแท็บ <b>ภารกิจ</b> เลือก 1 ข้อ (ภาพข้างๆ ตัดเหลือการ์ด ไม่เห็นแท็บ)</span></li>
+<li><span>อ่าน ชื่อ ① บรรทัด <b>เริ่มด้วย …</b> ② และ <b>ก่อนเริ่ม:</b> ③</span></li>
 <li><span><b>ผ่าน</b> ทุกข้อที่ตรวจผ่าน <b>ไม่ผ่าน</b> บอร์ดตอบไม่ตรงเกณฑ์บางข้อ</span></li>
 <li><span><b>ยังตัดสินไม่ได้</b> การตรวจถูกขัดกลางทาง (รีเซ็ต หยุดเวลา เปลี่ยนความเร็ว) กดเริ่มใหม่</span></li>
 </ol>
@@ -743,15 +743,15 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/steps/s02/s02-07-scene-source-column.webp" alt="แผงข้อความ MQTT ตัวกรอง บอร์ด คอลัมน์ ที่มา ขึ้น บอร์ด และการ์ดบอร์ดที่ต่ออยู่" style="max-height:250px"><figcaption>ตัวกรอง <b>บอร์ด</b> ① คอลัมน์ ที่มา ② บอร์ด ③ บอร์ดที่ต่ออยู่</figcaption></figure>
-<figure><img src="img/steps/s02/s02-07b-scene-source-simulated.webp" alt="แผงข้อความ MQTT ตัวกรอง ทั้งหมด คอลัมน์ ที่มา ขึ้น Scene กับป้าย จำลอง" style="max-height:250px"><figcaption>ตัวกรอง <b>ทั้งหมด</b> ② Scene กับป้าย จำลอง</figcaption></figure>
+<figure><img src="img/dots/s02/src-board.webp" alt="แผงข้อความ MQTT ตัวกรอง บอร์ด ① หัวคอลัมน์ ที่มา ② ค่าในคอลัมน์ขึ้น บอร์ด" style="max-height:170px"><figcaption>ตัวกรอง <b>บอร์ด</b> ① หัวคอลัมน์ ที่มา ② ค่าขึ้น บอร์ด</figcaption></figure>
+<figure><img src="img/dots/s02/src-scene.webp" alt="แผงข้อความ MQTT ตัวกรอง ทั้งหมด ① หัวคอลัมน์ ที่มา ② ค่าขึ้น Scene กับป้าย จำลอง" style="max-height:170px"><figcaption>ตัวกรอง <b>ทั้งหมด</b> ① หัวคอลัมน์ ที่มา ② Scene กับป้าย จำลอง</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Scene ระบบพลังงาน ต่อกับ Emulator แล้ว</div>
+<div class="credit">ภาพจาก BENTO Scene ระบบพลังงาน ต่อกับ Emulator แล้ว ตัดเหลือตารางข้อความ</div>
 </div>
 <div>
 <p style="font-size:.82em"><b>เป้า</b> ชี้ได้ 1 แถวว่ามาจากบอร์ดหรือ Scene จำลอง แล้วอ่านผลภารกิจเอง</p>
 <ol class="steps">
-<li><span>เปิดแผง <b>ข้อความ MQTT</b> กดตัวกรอง <b>บอร์ด</b> ดูคอลัมน์ <b>ที่มา</b> ① ขึ้น <b>บอร์ด</b> ② คือข้อความจาก Emulator ที่ต่ออยู่ ③</span></li>
+<li><span>เปิดแผง <b>ข้อความ MQTT</b> กดตัวกรอง <b>บอร์ด</b> ดูคอลัมน์ <b>ที่มา</b> ① ขึ้น <b>บอร์ด</b> ② คือข้อความจาก Emulator ที่ต่ออยู่</span></li>
 <li><span>กดตัวกรอง <b>ทั้งหมด</b> แถวที่ <b>ที่มา</b> ขึ้น <b>Scene</b> พร้อมป้าย <b>จำลอง</b> คือค่าที่ Scene สร้างเอง</span></li>
 <li><span>แท็บ <b>ภารกิจ</b> เลือก <b>แจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง</b> กด <b>เริ่ม</b> ไม่แก้โค้ด ไม่แตะอะไรจนครบเวลา</span></li>
 <li><span>อ่านผลและค่าที่ใช้ตัดสิน</span></li>
@@ -813,7 +813,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 </div>
 
-<div class="shot" style="text-align:center"><img src="img/dots/s02/hw-sensors.webp" alt="แผง HW ของ Emulator ① POTEN ② TILT BMI270 ③ CAP1 ④ SLIDER" style="max-height:230px"></div>
+<div class="shot" style="text-align:center"><img src="img/dots/s02/hw-sensors.webp" alt="แผง HW ของ Emulator ① ลูกบิด POTEN ② TILT BMI270 ③ กลุ่ม CAPSENSE (CAP1 CAP2) ④ แถบ SLIDER" style="max-height:300px"></div>
 <div class="credit">เลขในภาพตรงกับแถวในตาราง · บนบอร์ดคือชิ้นจริงชื่อเดียวกัน · ภาพจาก BENTO Emulator ตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge</div>
 
 ---
