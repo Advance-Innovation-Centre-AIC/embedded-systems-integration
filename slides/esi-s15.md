@@ -658,7 +658,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 ---
 
-<style scoped>table{font-size:.72em} td,th{padding:2px 8px}</style>
+<style scoped>table{font-size:.68em} td,th{padding:1px 8px}</style>
 
 ## เลือกตัวซ้อมของสายเรา (ผลที่โค้ชรันจริงใน Emulator)
 
@@ -675,7 +675,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 | ความปลอดภัย | `hmi-security-scene-basic` | `supervisory` | ผ่าน (ไม่มีผลแก้ชื่อ) |
 | ผู้สูงอายุ | `hmi-elder-care-scene-basic` | `med_cabinet` | ผ่าน (ไม่มีผลแก้ชื่อ) |
 
-<div class="shot"><img src="img/steps/s15/s15-crop-basic-eight.webp" alt="จอจริงของตัวอย่าง basic ทั้ง 8 ตามลำดับแถวในตาราง แต่ละภาพมีชื่อตัวอย่างใต้ภาพ" style="max-height:140px"></div>
+<div class="shot"><img src="img/steps/s15/s15-crop-basic-eight.webp" alt="จอจริงของตัวอย่าง basic ทั้ง 8 ตามลำดับแถวในตาราง แต่ละภาพมีชื่อตัวอย่างใต้ภาพ" style="max-height:104px"></div>
 <div class="credit">จอของตัวอย่าง 8 ตัวในตาราง ตามลำดับแถว (ภาพจาก BENTO Emulator) ไม่ใช่ผลภารกิจ ผลดูในคอลัมน์ขวา</div>
 
 ---
