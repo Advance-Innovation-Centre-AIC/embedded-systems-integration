@@ -323,8 +323,8 @@ Embedded Systems Integration คาบ 3 / 15
 <div class="see"><b>ควรเห็น</b> ไฟติดตลอดที่กดค้าง นี่คือ <b>ระดับ</b> ยังนับครั้งไม่ได้ กิจกรรม 1 จะนับด้วย <b>ขอบ</b></div>
 <div class="dots">
 
-① `gpio.button(0).is_pressed()` → ปุ่ม USER BTN 1 ที่กดค้าง (ภาพ ①)
-② `gpio.led(2).on()` → ไฟ RGB ในแผง HW ติดตลอดที่กดค้าง (ภาพ ②)
+① `gpio.button(0).is_pressed()` → ปุ่ม USER BTN 1 ที่กดค้าง (ภาพ ① ใต้ปุ่ม)
+② `gpio.led(2).on()` → ไฟ RGB ในแผง HW ติดตลอดที่กดค้าง (ภาพ ② ใต้ไฟ)
 
 </div>
 </div>
@@ -1323,11 +1323,11 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 
 <div class="dots">
 
-① `on_oil_hot()` ในแผง OUTLINE → คลิกแล้วไปที่ฟังก์ชันของภารกิจ (ภาพ ①)
-② `V["oil"] > OIL_WARN` → ค่าที่ใช้ตัดสิน ภารกิจขึ้นเมื่อค่าเกินเกณฑ์ (ภาพ ②)
+① `on_curtain_stop()` ในแผง OUTLINE → คลิกแล้วไปที่ฟังก์ชันของภารกิจ กรอบน้ำเงินในโค้ด (ภาพ ①)
+② `return L["lc"]` → ค่าที่ใช้ตัดสิน ภารกิจขึ้นเมื่อม่านแสงถูกตัด (ภาพ ②)
 
 </div>
-<div class="credit">ภาพจาก IDE ตัวอย่าง hmi-machine-control-scene-mid</div>
+<div class="credit">ภาพจาก IDE ตัวอย่าง hmi-machine-control-scene-mid · เลขบรรทัดในภาพมาจากรุ่นก่อน ในโค้ดปัจจุบัน <code>on_curtain_stop()</code> อยู่บรรทัด 659</div>
 
 ---
 
