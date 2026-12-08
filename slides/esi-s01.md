@@ -373,7 +373,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <div class="play">
 <div>
 
-<p style="font-size:.72em;margin:0 0 .2em"><b>ที่ 1</b> คลิกบรรทัดว่าง 154 (เหนือ <code>def draw():</code> บรรทัด 155) แล้ววาง</p>
+<p style="font-size:.72em;margin:0 0 .2em"><b>ที่ 1</b> คลิกบรรทัดว่าง 168 (เหนือ <code>def draw():</code> บรรทัด 169) แล้ววาง</p>
 
 ```python
 LOW, HIGH = 20, 80
