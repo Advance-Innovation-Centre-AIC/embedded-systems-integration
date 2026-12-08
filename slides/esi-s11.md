@@ -1019,7 +1019,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) และลองต่อเอง (ต่อ)
 
-<div class="tip"><b>ลองต่อเอง</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-appliances-scene-basic" target="_blank"><code>hmi-appliances-scene-basic</code></a> กด <b>Program to Device</b> ลง Eva Kit (บอร์ดมีปัญหา: <b>Run on Emulator</b>) แล้วดูว่าหน้างานเครื่องใช้ไฟฟ้าส่งค่าอะไรเข้า Scene และวางชิ้นของ Eva Kit ไว้ตรงไหนได้บ้าง</div>
+<div class="tip"><b>ลองต่อเอง</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-appliances-scene-basic" target="_blank"><code>hmi-appliances-scene-basic</code></a> กด <b>Program to Device</b> ลง Eva Kit หรือ reTerminal (บอร์ดมีปัญหา: <b>Run on Emulator</b>) แล้วดูว่าหน้างานเครื่องใช้ไฟฟ้าส่งค่าอะไรเข้า Scene และวางชิ้นของ Eva Kit ไว้ตรงไหนได้บ้าง</div>
 
 ---
 
