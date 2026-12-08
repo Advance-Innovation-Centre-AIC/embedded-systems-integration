@@ -189,6 +189,10 @@ Embedded Systems Integration คาบ 4 / 15
 <div class="tile" style="display:flex;gap:8px"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น คะแนนผิดปกติ" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">เพิ่มเติม A, B, C</b>เครื่องจักรสั่น, เด็กร้อง, วาดวงเปิดไฟ<br>ทำถ้าเสร็จเร็ว</div></div>
 </div>
 
+---
+
+## วันนี้ทำอะไร (ต่อ)
+
 <div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> กด <b>Run on Emulator</b> ได้เลย<br>ชอบอ่านหลัก: อ่านหน้า "ประตูความมั่นใจ" ก่อน<br>ชอบดูตัวอย่าง: ดูภาพกิจกรรม 1 แล้วถามว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</div>
 
 <div class="timeline">
@@ -243,6 +247,10 @@ Embedded Systems Integration คาบ 4 / 15
 <div class="lad">
 <div>1 เกณฑ์เดียว<br>คาบ 3</div><div>2 hysteresis<br>คาบ 3</div><div class="on">3 ต้องค้าง N รอบ<br>หน้านี้</div><div>4 เครื่องสถานะ<br>คาบ 3</div><div>5 เทียบเส้นฐาน<br>หน้าถัดไป</div><div class="ai">6 AI + ประตู<br>วันนี้</div>
 </div>
+
+---
+
+## ลองเล่น ขั้น 3: ต้องเห็นติดกันกี่รอบถึงจะเชื่อ (ต่อ)
 
 <div class="play">
 <div>
@@ -395,6 +403,10 @@ Embedded Systems Integration คาบ 4 / 15
 </svg>
 </div>
 
+---
+
+## ประตูความมั่นใจ: ใช่ ไม่แน่ใจ หรือไม่ใช่ (ต่อ)
+
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ สถานะไอ ยืนยันที่ 65% คะแนน 97%" style="max-height:230px"></div>
@@ -460,12 +472,21 @@ Embedded Systems Integration คาบ 4 / 15
 <li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> ปล่อยบรรทัด 1 <code>SCENE_IP = ""</code> ว่างไว้</span></li>
 <li><span>บรรทัด 66 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>เปิดแผง <b>EDGE AI</b> ใต้จอจำลอง กด <b>Start</b> ที่ <b>Audio in</b> เลือก <b>Test siren</b> หรือ <b>Audio file</b> ที่โค้ชแจก</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 นับเสียงไอด้วยโมเดลในบอร์ด (ต่อ)
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 3">
 <li><span>ควรเห็นจอขึ้น "โมเดลบนบอร์ด: Cough Detection" ดูสถานะซ้ายกับตัวเลข "ครั้ง" ขวา</span></li>
 <li><span>อ่านส่วน <code># SECURITY</code> บนหัวไฟล์ จดว่าอะไรส่ง อะไรไม่ออกจากบอร์ด</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ชื่อโมเดลบนจอ ตัวเลข "ครั้ง" เดิน (บน Emulator เดินตามความดังของเสียง ไม่ได้แยกไอกับพูด การแยกจริงทำบนบอร์ด) ตอบได้ว่าเสียงจากไมค์ออกจากบอร์ดไหม</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> "ไม่พบโมเดล" แปลว่าบอร์ดไม่มีโมเดลชื่อนี้ แจ้งโค้ช "คะแนนไอ %" คือคะแนนของคลาสไอ ไม่ใช่ความดัง ตัวเลขที่จดบน Emulator ให้เขียนกำกับว่าเป็นผลจำลอง</div>
-</div>
 </div>
 
 <div class="tip"><b>ถ้ามีบอร์ด</b> กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) รอจอบอร์ดขึ้นชื่อโมเดล (ถึงราว 15 วินาที) ไอ (หรือเปิดคลิปเสียงไอ) 5 ครั้ง แล้วพูดปกติ 5 ครั้ง ไอครบ 5 ครั้งใน 1 นาที แถบแดง "ไอถี่" จะขึ้น ปุ่ม "รับทราบ" ปิดได้ บน Emulator ผลมาจากแผง <b>EDGE AI</b> (ป้าย จำลอง / SIM)</div>
@@ -582,6 +603,10 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น <code>ImportError dsp</code> แปลว่าเลือกบอร์ด reTerminal ให้สลับเป็น Eva Kit เส้นแบนนิ่ง แปลว่ายังไม่มีเสียงเข้า เลื่อนลูกบิดให้เกินครึ่ง ตัวอย่างหยุดเองเมื่อครบ 2 นาที (<code>RUN_MS</code>) กด Run ใหม่</div>
 </div>
 </div>
+
+---
+
+## กิจกรรม 2 ดูคลื่นเสียงบนจอ: รอบวาดและ ring buffer (ต่อ)
 
 <div class="tip"><b>ถ้ามีบอร์ด</b> กด <b>Program to Device</b> แล้วพูดหรือตบมือใกล้บอร์ด ห้องเงียบเส้นเกือบนิ่ง เสียงพูดคลื่นเต็มกรอบ</div>
 
@@ -761,6 +786,10 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 </div>
 </div>
 
+---
+
+## กิจกรรม 4 ปรับ AI ให้เข้ากับหน้างานของฉัน (ต่อ)
+
 <div class="tip"><b>ถ้ามีบอร์ด</b> กด <b>Program to Device</b> แล้วทดสอบบนบอร์ดจริง ใช้จริง: จอเฝ้าห้องเด็กเตือนพ่อแม่ (Scene <code>ai_baby_cry</code> ใช้ตัวอย่างชื่อ <code>hmi-living-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10) แถวใน <code>e</code> ดูคอมเมนต์ <code># one event row [model, class, onset ms, peak %, length ms, id]</code></div>
 
 ---
@@ -825,13 +854,18 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 ## ติดตั้งโมเดลจาก Local Edge AI Store
 
+<p style="font-size:.74em;margin:0">ใช้กับเพิ่มเติม A เท่านั้น <b>บนบอร์ดจริง:</b> ต้องล็อกอิน GitHub และต่อบอร์ดผ่าน USB (WebSerial) ไม่มีบอร์ดใช้ทาง Emulator ด้านล่าง</p>
+
+---
+
+## ติดตั้งโมเดลจาก Local Edge AI Store (ต่อ)
+
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s03-store.webp" alt="หน้า Local Edge AI Store กรอบ 2 Sign in with GitHub กรอบ 3 Connect a board กรอบ 4 ตัวกรอง IMU / motion กรอบ 5 ปุ่ม Deploy ของการ์ด Anomalous Vibration" style="max-height:420px"></div>
 <div class="credit">ภาพจาก Local Edge AI Store ใน Chrome ตอนยังไม่ต่อบอร์ด เลขในภาพตรงกับขั้นทางขวา การ์ดในภาพเป็นแค่ตัวอย่างตำแหน่งปุ่ม Deploy ป้าย "For Research Only" = ใช้สอนและวิจัยได้ ห้ามขายหรือใส่ในสินค้า (ทุกการ์ดใน Store ตอนที่ตรวจมีป้ายนี้) ติดตั้งลงบอร์ดในห้องเรียนได้</div>
 </div>
 <div>
-<p style="font-size:.74em;margin:0">ใช้กับเพิ่มเติม A เท่านั้น <b>บนบอร์ดจริง:</b> ต้องล็อกอิน GitHub และต่อบอร์ดผ่าน USB (WebSerial) ไม่มีบอร์ดใช้ทาง Emulator ด้านล่าง</p>
 <ol class="steps">
 <li><span>BENTO IDE กด <b>Disconnect</b> (พอร์ตหนึ่งใช้ได้ทีละหน้าเว็บ)</span></li>
 <li><span>เปิด <b>edgeai-store.tesaiot.dev</b> ใน Chrome กด <b>Sign in with GitHub</b> มุมขวาบน (ต้องมีบัญชี)</span></li>
