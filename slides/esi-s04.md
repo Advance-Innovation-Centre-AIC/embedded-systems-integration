@@ -250,7 +250,7 @@ Embedded Systems Integration คาบ 4 / 15
 
 ---
 
-## ลองเล่น ขั้น 3: ต้องเห็นติดกันกี่รอบถึงจะเชื่อ
+## ลองเล่น ขั้น 3: ต้องเห็นซ้ำกี่รอบถึงจะเชื่อ
 
 <div class="lad">
 <div>1 เกณฑ์เดียว<br>คาบ 3</div><div>2 hysteresis<br>คาบ 3</div><div class="on">3 ต้องค้าง N รอบ<br>หน้านี้</div><div>4 เครื่องสถานะ<br>คาบ 3</div><div>5 เทียบเส้นฐาน<br>หน้าถัดไป</div><div class="ai">6 AI + ประตู<br>วันนี้</div>
@@ -263,7 +263,7 @@ Embedded Systems Integration คาบ 4 / 15
 
 ---
 
-## ลองเล่น ขั้น 3: ต้องเห็นติดกันกี่รอบถึงจะเชื่อ (ต่อ)
+## ลองเล่น ขั้น 3: ต้องเห็นซ้ำกี่รอบถึงจะเชื่อ (ต่อ)
 
 <div class="play">
 <div>
@@ -572,7 +572,7 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 <div class="cols"><div class="c40"><div class="shot"><img src="img/dots/s04/cough-dots.webp" alt="จอนับเสียงไอ เลข 1 ที่ชื่อโมเดล เลข 2 ที่ตัวเลขครั้ง เลข 3 ที่คะแนนไอ 97%" style="max-height:150px"></div></div><div>
 <div class="dots">
 
-① `m["name"] == MODEL` (บรรทัด 250) → หาโมเดลจากชื่อ เพราะเลขลำดับเปลี่ยนได้เมื่อติดตั้งตัวใหม่ เจอแล้วจอขึ้น "โมเดลบนบอร์ด: Cough Detection" (ภาพ ①)
+① `m["name"] == MODEL and (b is not False if BUILTIN` (บรรทัด 250 ใน `for m in ms:`) → หาโมเดลจากชื่อ และเลือกตัวในบอร์ดหรือตัวที่ติดตั้งเองตาม `BUILTIN` เพราะเลขลำดับเปลี่ยนได้เมื่อติดตั้งตัวใหม่ เจอแล้วจอขึ้น "โมเดลบนบอร์ด: Cough Detection" (ภาพ ①)
 ② `r["seq"] == S["rseq"]` (บรรทัด 431) → ผลเก่าไม่ถูกนับซ้ำ ตัวเลข "ครั้ง" จึงไม่กระโดดจากไอครั้งเดียว (ภาพ ②)
 ③ `show(score_lbl, "sc", "คะแนนไอ %d%%" % p)` (บรรทัด 477) → คะแนนของคลาสไอเป็น % ไม่ใช่ความดัง (ภาพ ③)
 
@@ -716,7 +716,7 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 | **เหตุการณ์จริง** (ไอ 10 ครั้ง) | <span style="color:#2e7d32;font-weight:700">จับได้</span> | ให้คนไปดู | <span style="color:#c62828;font-weight:700">พลาด</span> |
 | **ไม่ใช่เหตุการณ์** (พูด ตบมือ 10 ครั้ง) | <span style="color:#c62828;font-weight:700">เตือนผิด</span> | ให้คนไปดู | <span style="color:#2e7d32;font-weight:700">ถูก</span> |
 
-<div class="shot"><img src="img/dots/s04/gate-count.webp" alt="บรรทัดตัวนับ ใช่ 0 ไม่แน่ใจ 0 ไม่ใช่ 0 และบรรทัด K=3 N=5" style="max-height:100px"></div>
+<div class="shot"><img src="img/dots/s04/gate-count.webp" alt="บรรทัดตัวนับ ใช่ 0 ไม่แน่ใจ 0 ไม่ใช่ 0 ในกรอบบน และบรรทัด K=3 N=5 ในกรอบล่าง" style="max-height:100px"></div>
 <div class="credit">ตัวนับกิจกรรม 3 (Emulator) ใช้กรอกตารางนี้</div>
 
 <div class="tip">ทดสอบห่างกันครั้งละ 3 วินาที ให้กลับเป็น "ไม่ใช่" ก่อน<br>เปลี่ยนทีละอย่าง (K, N <b>หรือ</b> เกณฑ์) แล้ววัดใหม่</div>
@@ -763,7 +763,7 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s03-gate.webp" alt="จอ s04_confidence_gate.py ใน BENTO Emulator: ชื่อโมเดล Cough Detection ช่อง AI ตอบว่า ตัวนับ ใช่ ไม่แน่ใจ ไม่ใช่ และบรรทัด K=3 N=5" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO Emulator ผล AI เป็นผลจำลอง</div>
+<div class="credit">ภาพจาก BENTO Emulator ผล AI เป็นผลจำลอง ① ชื่อจอและโมเดล ② คำตอบของ AI ③ บรรทัด K และ N · ภาพนี้คือตอนตอบ "ไม่ใช่" ตัวนับยังเป็น 0</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 1">
@@ -976,7 +976,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 </g>
 </svg>
 </div>
-<div class="shot"><img src="img/dots/s04/gate-out.webp" alt="จอ s04_confidence_gate.py เลข 1 ที่แถว ออกจากบอร์ด เลข 2 ที่ตัวนับ" style="max-height:100px"></div>
+<div class="shot"><img src="img/dots/s04/gate-out.webp" alt="จอ s04_confidence_gate.py เลข 1 ที่แถว ออกจากบอร์ด เลข 2 ที่ตัวนับ กรอบที่ไม่มีเลขคือบรรทัด K และ N" style="max-height:100px"></div>
 <div class="credit">ภาพจาก BENTO Emulator ก่อนเติมงานรวม</div>
 </div>
 </div>
