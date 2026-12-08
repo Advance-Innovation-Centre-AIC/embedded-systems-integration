@@ -379,7 +379,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="stack">
 <img src="img/steps/s11/s11-real-eva-pot50.webp" alt="ซ้าย Emulator Eva Kit Pot 50 เปอร์เซ็นต์ เลข 1 ขวา Scene ชิ้น Eva Kit Knob 50 เลข 2">
 <img src="img/steps/s11/s11-real-eva-pot91-warning.webp" alt="ซ้าย Emulator Pot 91 เลข 1 และ warning: 1 เลข 2 ขวา Scene Knob 91 กับสามเหลี่ยมเตือน เลข 3">
-<div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ Scene (ขวา) บน: 50 ล่าง: 91 Scene 0.7.3 โหมด 1 Emulator แทนบอร์ด ภาพ Scene ถ่ายหลังภาพ Emulator ครู่เดียว</div>
+<div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ Scene (ขวา) บน: 50 ล่าง: 91 Scene 0.7.3 โหมด 1 Emulator แทนบอร์ด</div>
 </div>
 <div>
 <div class="think" style="font-size:.7em"><b>ทาย</b> หมุนลูกบิดเกิน 70 ชิ้น Eva Kit ใน Scene จะเปลี่ยนอย่างไร</div>
@@ -387,9 +387,9 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>หมุน POTEN ที่แผง <b>Virtual Hardware Console</b> ไป 50</span></li>
 <li><span>หมุนต่อให้เกิน 70</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ภาพบน ① <b>Pot 50 %</b> บนจอ ② <b>Knob (%) 50</b> บนชิ้น ภาพล่าง ① <b>Pot 91 %</b> ② <b>warning: 1</b> บนจอ ③ <b>Knob 91</b> กับสามเหลี่ยมเตือนสีเหลืองบนชิ้น ไมค์ขึ้น <b>--</b> บนจอ และ <b>Mic (%) 0</b> บนชิ้น เป็นปกติ</div>
+<div class="see"><b>ควรเห็น</b> ภาพบน ① <b>Pot 50 %</b> บนจอ ② <b>Knob (%) 50</b> บนชิ้น ภาพล่าง ① <b>Pot 91 %</b> ② <b>warning: 1</b> บนจอ ③ <b>Knob 91</b> กับสามเหลี่ยมเตือนสีเหลืองบนชิ้น <b>B0:---</b> คือยังไม่แตะ CapSense (แตะแล้วขึ้น ON) ไมค์บน Emulator ขึ้น <b>--</b> (ไม่มีไมค์) ชิ้นจึงขึ้น <b>Mic (%) 0</b></div>
 <p style="font-size:.66em;margin:.2em 0"><b>อ่าน</b> หา <code>contract()</code> ในโค้ด คีย์ <code>pot</code> คือเลขบนการ์ด <b>ปุ่มหมุน</b> ส่งไปที่ <code>esi/eva1/state</code></p>
-<p style="font-size:.66em;margin:.2em 0"><b>อ่านป้ายให้ถูก</b> ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม (แก้ใน Scene รุ่นถัดไป) ให้ดูคอลัมน์ <b>ที่มา</b> ของแถว <code>esi/eva1/state</code> ในแผงข้อความ MQTT ต้องเป็น <b>บอร์ด</b> และดูค่าบนชิ้น</p>
+<p style="font-size:.66em;margin:.2em 0"><b>อ่านป้ายให้ถูก</b> ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม ให้ดูคอลัมน์ <b>ที่มา</b> ของแถว <code>esi/eva1/state</code> ในแผงข้อความ MQTT ต้องเป็น <b>บอร์ด</b> และดูค่าบนชิ้น</p>
 </div>
 </div>
 
@@ -542,7 +542,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 <div class="dots">
 
 ① `CLIENT_ID = USERNAME + "-board"` → กล่องล่าง ชื่อของคุณ-board ว่างทันทีหลังบอกลา (ภาพ ①)
-② `result = mqtt.disconnect()` → ขั้น 3 คืน True is_connected False (ภาพ ②)
+② `result = mqtt.disconnect()` → บอร์ดจริงคืน None ห้ามใช้ใน if (ภาพจาก Emulator ขึ้น True ไม่ตรงกับบอร์ด) ดู is_connected False (ภาพ ②)
 
 </div>
 

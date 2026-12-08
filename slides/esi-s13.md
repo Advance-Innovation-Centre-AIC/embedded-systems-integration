@@ -544,8 +544,8 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <div class="play">
 <div>
 <figure class="shot" style="margin:0"><img src="img/course/s13-mqtt-source-left.webp" alt="แผงข้อความ MQTT ฝั่งทั้งหมด ระบบฟาร์ม เลข 1 ข้างหัวคอลัมน์ที่มา ทุกแถวขึ้น Scene กับป้าย จำลอง" style="max-height:180px"><figcaption>ขั้น 3: ① คอลัมน์ <b>ที่มา</b> (ภาพนี้เป็นฝั่งทั้งหมด ปุ่ม <b>+ หัวข้อ</b> อยู่ฝั่งขวา ที่เน้นดู)</figcaption></figure>
-<figure class="shot" style="margin:.3em 0 0"><img src="img/course/s13-prefix-board-clean.webp" alt="แผงต่อบอร์ด เลข 1 ช่องคำนำหน้าหัวข้อ tiny/ เลข 2 ข้างแถวบอร์ดของ Emulator ใต้หัวข้อบอร์ด" style="max-height:140px"><figcaption>ขั้น 4: ① <b>คำนำหน้าหัวข้อ</b> ② ใต้หัวข้อ <b>บอร์ด</b></figcaption></figure>
-<div class="credit">ภาพจาก BENTO Scene 0.7.0 ระบบฟาร์ม ภาพนี้เป็นระบบอื่น ในภาพแถวขึ้น Scene กับป้าย จำลอง แถวของเราต้องขึ้น บอร์ด</div>
+<figure class="shot" style="margin:.3em 0 0"><img src="img/course/s13-p17-prefix-0073.webp" alt="แผงต่อบอร์ดของ Scene IP 127.0.0.1 MQTT 1883 เลข 1 ช่องคำนำหน้าหัวข้อ tiny/" style="height:100px;width:auto;display:inline-block"> <img src="img/course/s13-p17-board-0073.webp" alt="หัวข้อบอร์ด เลข 2 แถว bento-tiny-tank-emu ต่อแล้ว รอค่าแรก" style="height:100px;width:auto;display:inline-block"><figcaption>ขั้น 4: ① <b>คำนำหน้าหัวข้อ</b> ② ใต้หัวข้อ <b>บอร์ด</b> (พอร์ต MQTT 1883)</figcaption></figure>
+<div class="credit">ภาพจาก BENTO Scene เป็นระบบอื่น (ฟาร์ม และถังน้ำเล็ก) ขั้น 3 แถวขึ้น Scene กับป้าย จำลอง แถวของเราต้องขึ้น บอร์ด</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 2;font-size:.74em">
@@ -556,7 +556,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีแถว แปลว่า PREFIX ไม่ตรง (ลืม <code>/</code> ท้าย) หรือ topic ที่ส่งกับที่ subscribe สะกดไม่ตรง ไล่จาก Eva ไป Scene ก่อน อย่าเริ่มที่มือถือ ไม่เห็นช่องคำนำหน้า คลิก <b>▸ วิธีต่อบอร์ดใหม่</b> หนึ่งครั้ง</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีแถว แปลว่า PREFIX ไม่ตรง (ลืม <code>/</code> ท้าย) หรือ topic ที่ส่งกับที่ subscribe สะกดไม่ตรง ไล่จาก Eva ไป Scene ก่อน ไม่เห็นช่องคำนำหน้า คลิก <b>▸ วิธีต่อบอร์ดใหม่</b> หนึ่งครั้ง</div>
 
 ---
 

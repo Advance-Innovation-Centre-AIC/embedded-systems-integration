@@ -793,11 +793,11 @@ def send():           # บรรทัด 529-532 (ย่อ)
 <div class="play" style="grid-template-columns:1fr 1fr">
 <div>
 <div class="shot"><img src="img/steps/s09/s09-p28-industry-line-sim-0073.webp" alt="จอ สายบรรจุขวด PET ภาพรวมโรงงาน บน Emulator เลข 1 ชื่อสายบนหัวจอ เลข 2 ป้าย SIM PLC NOT THIS LINE การ์ด T-201 CNC PRESS M-101 WELD PACK OUT และ OEE 78.6" style="max-height:180px"></div>
-<div class="credit">ภาพจาก BENTO Emulator <code>hmi-industry-3level-reterminal</code> วาง 5 บรรทัดแล้ว ① ชื่อสาย ② ป้าย <b>SIM PLC NOT THIS LINE</b> ค่ายังจำลอง</div>
+<div class="credit">ภาพจาก BENTO Emulator ① ชื่อสาย ② <b>SIM PLC NOT THIS LINE</b> คือ Emulator ที่ไม่จับคู่อ่าน PLC จำลองของตัวเอง ไม่ใช่ของสายนี้ จอจึงเป็น SIM ปกติในขั้นนี้</div>
 </div>
 <div>
 <ol class="steps" style="font-size:.7em">
-<li><span>ทางหลักใช้ Scene ที่ไม่แชร์ แบบภาพล่าง ถ้าแชร์ไว้จากกิจกรรม 4 ให้ <b>เลิกแชร์</b> ก่อน (ขั้นอยู่ในหน้ากิจกรรม 4 (2/3))</span></li>
+<li><span>ทางหลักใช้ Scene ที่ไม่แชร์ ถ้าแชร์ไว้จากกิจกรรม 4 ให้ <b>เลิกแชร์</b> ก่อน (ดูกิจกรรม 4 (2/3))</span></li>
 <li><span>เปิดตัวอย่างของสาย สายโรงงานเปิด <code>hmi-industry-3level-reterminal</code> (เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> ถ้าถาม) สายอื่นเปิด <code>hmi-&lt;ชุด&gt;-scene-basic</code> ของสายตัวเอง กด <b>Open in Python</b></span></li>
 </ol>
 <div class="hasb" style="margin-top:0"><b>ลงบอร์ด reTerminal:</b> ข้ามข้อ 1 (บอร์ดจริงต้องใช้ Scene ที่แชร์ และบอร์ดที่จับคู่ส่งใต้ <code>&lt;คำนำหน้า&gt;dev/&lt;ชื่อ&gt;/</code> ภารกิจจึงตัดสินบน Emulator) ทำการ์ดจับคู่ reTerminal ให้เสร็จ ที่ <b>Welcome</b> เลือก <b>BENTO RPi (reTerminal)</b> เปิด <code>hmi-industry-3level-reterminal</code> (หรือ farm, building) วาง 5 บรรทัดแบบข้อ 3 แต่ปล่อย <code>BROKER</code> เป็น IP ที่แผงแสดง แล้วกด <b>Program to Device</b> (ถาม Replace กด Replace) สายอื่นใช้ Eva Kit (เพิ่มเติม 1)</div>
@@ -810,15 +810,16 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="play" style="grid-template-columns:1fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s09/s09-p30-boards-waiting-0073.webp" alt="BENTO Scene เลข 2 ภาพโรงงานของระบบที่เปิด เลข 3 บอร์ด bento-industry-3level-emu แบบ plain ข้อความ Connected waiting for the first value ในแผง Boards" style="max-height:200px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (ป้ายอังกฤษ) ยังไม่แชร์ ② ภาพโรงงานของระบบที่เปิด (ชื่อระบบอยู่ที่ปุ่ม <b>System</b> นอกภาพ) ③ ชื่อบอร์ด ต่อแล้วแต่ยัง <b>รอค่าแรก</b></div>
+<div class="shot"><img src="img/steps/s09/s09-p30-system-name-0073.webp" alt="เลข 2 ปุ่ม System ของ BENTO Scene ขึ้น PET Bottling Line" style="height:100px;width:auto"></div>
+<div class="shot"><img src="img/steps/s09/s09-p30-boards-waiting-0073.webp" alt="แผง Boards ของ BENTO Scene เลข 3 บอร์ด bento-industry-3level-emu แบบ plain ข้อความ Connected waiting for the first value" style="max-height:170px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (ป้ายอังกฤษ) ยังไม่แชร์ สองส่วนจากหน้าต่างเดียวกัน ② ชื่อระบบที่ปุ่ม <b>System</b> ③ ชื่อบอร์ด ต่อแล้วแต่ยัง <b>รอค่าแรก</b></div>
 </div>
 <div>
 <ol class="steps" start="3" style="font-size:.7em;counter-reset:st 2">
 <li><span>แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> คัดลอกกล่อง ลากเลือกบรรทัด 1–6 ใน IDE แล้ววางทับ บรรทัด <code>BROKER</code> ต้องเป็น <code>127.0.0.1</code></span></li>
 <li><span>กด <b>Run on Emulator</b> แล้วกด <b>เริ่ม</b> ภารกิจของสาย</span></li>
 </ol>
-<div class="boss" style="font-size:.72em"><b>ผ่านเมื่อ (โค้ชดู):</b> ชื่อสายบนหัวจอ (①) ตรงกับระบบที่เปิดใน Scene (② ดูชื่อที่ปุ่ม <b>System</b>) และชื่อบอร์ดขึ้นใต้หัวข้อ <b>บอร์ด</b> ว่า <b>ต่อแล้ว</b> (③) แบบในภาพ<br>ภาพหยุดที่ขั้นนี้ จอยังเป็น SIM และ Scene ยังรอค่าแรก ขั้นถัดไปที่โค้ชดูบนจอ คือป้ายมุมจอเปลี่ยนจาก SIM เป็น LIVE สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจ โค้ชเฉลยบนจอ</div>
+<div class="boss" style="font-size:.72em"><b>ผ่านเมื่อ (โค้ชดู):</b> สายบนหัวจอ (① สายบรรจุขวด PET) ตรงกับระบบใน Scene (② PET Bottling Line) และชื่อบอร์ดขึ้นใต้ <b>บอร์ด</b> (Boards) ว่า <b>ต่อแล้ว</b> (Connected ③)<br>ภาพหยุดที่ขั้นนี้: จอยังเป็น SIM และ Scene ยังรอค่าแรก สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจ โค้ชเฉลยบนจอ</div>
 </div>
 </div>
 

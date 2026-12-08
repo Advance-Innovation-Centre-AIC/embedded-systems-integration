@@ -355,8 +355,8 @@
 <div class="play">
 <div>
 <figure class="shot" style="margin:0"><img src="img/course/s13-mqtt-source-left.webp" alt="แผงข้อความ MQTT ฝั่งทั้งหมด ระบบฟาร์ม เลข 1 ข้างหัวคอลัมน์ที่มา ทุกแถวขึ้น Scene กับป้าย จำลอง" style="max-height:180px" /><figcaption>ขั้น 3: ① คอลัมน์ <b>ที่มา</b> (ภาพนี้เป็นฝั่งทั้งหมด ปุ่ม <b>+ หัวข้อ</b> อยู่ฝั่งขวา ที่เน้นดู)</figcaption></figure>
-<figure class="shot" style="margin:.3em 0 0"><img src="img/course/s13-prefix-board-clean.webp" alt="แผงต่อบอร์ด เลข 1 ช่องคำนำหน้าหัวข้อ tiny/ เลข 2 ข้างแถวบอร์ดของ Emulator ใต้หัวข้อบอร์ด" style="max-height:140px" /><figcaption>ขั้น 4: ① <b>คำนำหน้าหัวข้อ</b> ② ใต้หัวข้อ <b>บอร์ด</b></figcaption></figure>
-<div class="credit">ภาพจาก BENTO Scene 0.7.0 ระบบฟาร์ม ภาพนี้เป็นระบบอื่น ในภาพแถวขึ้น Scene กับป้าย จำลอง แถวของเราต้องขึ้น บอร์ด</div>
+<figure class="shot" style="margin:.3em 0 0"><img src="img/course/s13-p17-prefix-0073.webp" alt="แผงต่อบอร์ดของ Scene IP 127.0.0.1 MQTT 1883 เลข 1 ช่องคำนำหน้าหัวข้อ tiny/" style="height:100px;width:auto;display:inline-block" /> <img src="img/course/s13-p17-board-0073.webp" alt="หัวข้อบอร์ด เลข 2 แถว bento-tiny-tank-emu ต่อแล้ว รอค่าแรก" style="height:100px;width:auto;display:inline-block" /><figcaption>ขั้น 4: ① <b>คำนำหน้าหัวข้อ</b> ② ใต้หัวข้อ <b>บอร์ด</b> (พอร์ต MQTT 1883)</figcaption></figure>
+<div class="credit">ภาพจาก BENTO Scene เป็นระบบอื่น (ฟาร์ม และถังน้ำเล็ก) ขั้น 3 แถวขึ้น Scene กับป้าย จำลอง แถวของเราต้องขึ้น บอร์ด</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 2;font-size:.74em">
@@ -366,7 +366,7 @@
 <div class="see"><b>ควรเห็น</b> ราว 5 วินาทีมีแถว <code>…/telemetry</code> ขึ้นฝั่งขวา (ไฟล์คาบ 11 ส่งทุก 5 วินาที) ช่อง <b>ที่มา</b> เป็น <b>บอร์ด</b> และชื่อ Eva Kit ที่จับคู่ไว้อยู่ใต้หัวข้อ <b>บอร์ด</b></div>
 </div>
 </div>
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีแถว แปลว่า PREFIX ไม่ตรง (ลืม <code>/</code> ท้าย) หรือ topic ที่ส่งกับที่ subscribe สะกดไม่ตรง ไล่จาก Eva ไป Scene ก่อน อย่าเริ่มที่มือถือ ไม่เห็นช่องคำนำหน้า คลิก <b>▸ วิธีต่อบอร์ดใหม่</b> หนึ่งครั้ง</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีแถว แปลว่า PREFIX ไม่ตรง (ลืม <code>/</code> ท้าย) หรือ topic ที่ส่งกับที่ subscribe สะกดไม่ตรง ไล่จาก Eva ไป Scene ก่อน ไม่เห็นช่องคำนำหน้า คลิก <b>▸ วิธีต่อบอร์ดใหม่</b> หนึ่งครั้ง</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s13)" data-theme="default" lang="C" data-marpit-pagination="18" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s13);--theme:default;" data-marpit-pagination-total="43" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s13">หน้าหลักคอร์ส</a></header>
@@ -1000,6 +1000,56 @@ pending, streak = <span class="hljs-number">0</span>, <span class="hljs-number">
       setTimeout(function () { b.remove(); }, 10000);
     });
   }
+})();
+</script>
+<style>
+.esi-zoomable{cursor:zoom-in}
+.esi-zoom{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:rgba(8,12,18,.92);cursor:zoom-out}
+.esi-zoom img{max-width:96vw;max-height:84vh;object-fit:contain;background:#fff;border-radius:6px;box-shadow:0 6px 28px rgba(0,0,0,.5)}
+.esi-zoom p{margin:0;max-width:90vw;color:#e6edf3;font:15px/1.5 sans-serif;text-align:center}
+.esi-zoom button{position:absolute;top:14px;right:18px;padding:4px 12px;border:1px solid #6e7681;border-radius:8px;background:#161b22;color:#fff;font:700 18px sans-serif;cursor:pointer}
+@media print{.esi-zoom{display:none}.esi-zoomable{cursor:auto}}
+</style>
+<script>
+/* esi-zoom: click a picture on a slide to see it large; click, Esc or the button closes it */
+(function () {
+  var view = new URLSearchParams(location.search).get('view');
+  if (view === 'overview' || view === 'next') return;
+  var box = null;
+  function close() { if (box) { box.remove(); box = null; } }
+  function open(img) {
+    close();
+    box = document.createElement('div');
+    box.className = 'esi-zoom';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'ภาพขยาย');
+    var big = document.createElement('img');
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt || '';
+    var bg = getComputedStyle(img).backgroundColor;
+    if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') big.style.background = bg;
+    box.appendChild(big);
+    if (img.alt) { var cap = document.createElement('p'); cap.textContent = img.alt; box.appendChild(cap); }
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.textContent = '✕';
+    x.setAttribute('aria-label', 'ปิดภาพขยาย');
+    box.appendChild(x);
+    box.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); close(); });
+    document.body.appendChild(box);
+    x.focus();
+  }
+  window.addEventListener('keydown', function (e) {
+    if (!box) return;
+    e.stopPropagation();
+    e.preventDefault();
+    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') close();
+  }, true);
+  document.querySelectorAll('section img').forEach(function (img) {
+    if (img.closest('a')) return;
+    img.classList.add('esi-zoomable');
+    img.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); open(img); });
+  });
 })();
 </script>
 <!-- /esi-copy -->
