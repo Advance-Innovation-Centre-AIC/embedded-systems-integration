@@ -402,11 +402,11 @@ gpio.led(1).on()
 
 <img src="../../slides/img/steps/s11/s11-r5-real-eva-pot50.webp" alt="ซ้าย Emulator Eva Kit Pot 50 เปอร์เซ็นต์ จุด A ขวา Scene ชิ้น Eva Kit Knob 50 จุด B" width="720">
 
-*A **Pot 50 %** บนจอ B **Knob (%) 50** บนชิ้น (Scene รุ่น 0.7.3)*
+*ภาพจาก BENTO Emulator (ซ้าย) และ Scene (ขวา): A **Pot 50 %** บนจอ B **Knob (%) 50** บนชิ้น*
 
 <img src="../../slides/img/steps/s11/s11-r5-real-eva-pot91-warning.webp" alt="ซ้าย Emulator Pot 91 จุด A และ warning: 1 จุด B ขวา Scene Knob 91 กับสามเหลี่ยมเตือน จุด C" width="720">
 
-*A Pot 91 B **warning: 1** C สามเหลี่ยมเตือนบนชิ้น*
+*ภาพจาก BENTO Emulator (ซ้าย) และ Scene (ขวา): A Pot 91 B **warning: 1** C สามเหลี่ยมเตือนบนชิ้น*
 
 #### 6) รันตัวอย่าง reTerminal บน Emulator แล้วกด F1 <!-- emu-ok: Scene mode-1 teaching -->
 

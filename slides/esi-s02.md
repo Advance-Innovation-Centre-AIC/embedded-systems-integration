@@ -214,9 +214,9 @@ Embedded Systems Integration คาบ 2 จาก 15
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "จอแย่ vs จอดี" ก่อน</div>
 </div>
 
-<div class="shot" style="text-align:center"><img src="img/dots/s02/chain-in-scene.webp" alt="Emulator Eva Kit A Pot 50 % และ BENTO Scene B Knob (%) 50 ของชิ้น Your Eva Kit" style="max-height:190px"></div>
+<div class="shot" style="text-align:center"><img src="img/dots/s02/chain-in-scene.webp" alt="จอ Eva Kit จริง A Pot 0 % และ BENTO Scene B Knob (%) 0 ของชิ้น Your Eva Kit" style="max-height:190px"></div>
 
-<div class="credit">Emulator + BENTO Scene 0.7.3 บนเครื่องเดียวกัน (โหมด 1) ภาพเดียวกัน A Pot 50 % B Knob (%) 50 ค่าเดียวกันไปถึง Scene · ใบงาน sessions/s02-kickoff/README.md</div>
+<div class="credit">ภาพจาก Eva Kit จริง (ซ้าย) และ BENTO Scene (ขวา) A Pot 0 % B Knob (%) 0 ค่าเดียวกันไปถึง Scene · ใบงาน sessions/s02-kickoff/README.md</div>
 
 ---
 

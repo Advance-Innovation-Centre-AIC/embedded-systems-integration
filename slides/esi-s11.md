@@ -271,7 +271,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="tip"><b>แฟ้มหลักฐานของคาบนี้ 3 ชิ้น:</b> ภาพ Scene ที่ชิ้น Eva Kit ขึ้นค่าลูกบิด (ปิดชื่อเครื่องด้วยกล่องทึบ) ตาราง topic ที่ติ๊กครบ และผังเส้นทาง 6 ขั้นของต้นแบบ v0</div>
 
 <div class="shot"><img src="img/steps/s11/s11-r5-real-eva-scene-knob50.webp" alt="ชิ้น Eva Kit ใน Scene Knob 50 จุด A" style="max-height:132px"></div>
-<div class="credit">ภาพจาก BENTO Scene A Knob 50 บนชิ้น Eva Kit</div>
+<div class="credit">ภาพจาก BENTO Emulator A Knob 50 บนชิ้น Eva</div>
 
 
 ---
@@ -562,11 +562,11 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="stack">
 <img src="img/steps/s11/s11-r5-real-eva-pot50.webp" alt="ซ้าย Emulator Eva Kit Pot 50 เปอร์เซ็นต์ จุด A ขวา Scene ชิ้น Eva Kit Knob 50 จุด B">
 <img src="img/steps/s11/s11-r5-real-eva-pot91-warning.webp" alt="ซ้าย Emulator Pot 91 จุด A และ warning: 1 จุด B ขวา Scene Knob 91 กับสามเหลี่ยมเตือน จุด C">
-<div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ Scene (ขวา) บน: 50 ล่าง: 91 Scene 0.7.3 โหมด 1 Emulator แทนบอร์ด</div>
+<div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ Scene (ขวา) บน: 50 ล่าง: 91 โหมด 1 Emulator แทนบอร์ด</div>
 </div>
 <div>
 <div class="think" style="font-size:.7em"><b>ทาย</b> หมุนลูกบิดเกิน 70 ชิ้น Eva Kit ใน Scene จะเปลี่ยนอย่างไร</div>
-<div class="see"><b>ควรเห็น</b> ภาพบน A <b>Pot 50 %</b> บนจอ B <b>Knob (%) 50</b> บนชิ้น ภาพล่าง A <b>Pot 91 %</b> B <b>warning: 1</b> บนจอ C <b>Knob 91</b> กับสามเหลี่ยมเตือนสีเหลืองบนชิ้น <b>B0:---</b> คือยังไม่แตะ CapSense (แตะแล้วขึ้น ON) ไมค์บน Emulator ขึ้น <b>--</b> (ไม่มีไมค์) ชิ้นจึงขึ้น <b>Mic (%) 0</b></div>
+<div class="see"><b>ควรเห็น</b> ภาพบน A <b>Pot 50 %</b> บนจอ B <b>Knob (%) 50</b> บนชิ้น ภาพล่าง A <b>Pot 91 %</b> B <b>warning: 1</b> บนจอ C <b>Knob 91</b> กับสามเหลี่ยมเตือนสีเหลืองบนชิ้น <b>B0:---</b> คือยังไม่แตะ CapSense (แตะแล้วขึ้น ON) ไมค์บน Emulator เป็นค่าจำลอง <b>Mic (%)</b> บนชิ้นจึงขยับเอง</div>
 <p style="font-size:.66em;margin:.2em 0"><b>อ่าน</b> หา <code>contract()</code> ในโค้ด คีย์ <code>pot</code> คือเลขบนการ์ด <b>ปุ่มหมุน</b> ส่งไปที่ <code>esi/eva1/state</code></p>
 <p style="font-size:.66em;margin:.2em 0"><b>อ่านป้ายให้ถูก</b> ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม ให้ดูคอลัมน์ <b>ที่มา</b> ของแถว <code>esi/eva1/state</code> ในแผงข้อความ MQTT ต้องเป็น <b>บอร์ด</b> และดูค่าบนชิ้น</p>
 </div>
@@ -2155,5 +2155,5 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 </div>
 
 <div class="shot"><img src="img/steps/s11/s11-r5-real-eva-scene-knob91-warning.webp" alt="ชิ้น Eva Kit ใน Scene Knob 91 จุด A และสามเหลี่ยมเตือนจุด B" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 A Knob 91 · B สามเหลี่ยมเตือน</div>
+<div class="credit">ภาพจาก BENTO Emulator กับ BENTO Scene: A Knob 91 · B สามเหลี่ยมเตือน</div>
 
