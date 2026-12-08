@@ -739,24 +739,24 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s10/s10-crop-dots-check246.webp" alt="รายงานตรวจครั้งแรก เลข 1 ที่ข้อ 2 เลข 2 ที่ข้อ 4 เลข 3 ที่ข้อ 6" style="max-height:260px"></div>
-<div class="credit">ภาพ: รายงานตรวจของ E17.py (ระบบ industry) เลข 1–3 = บรรทัดโค้ด</div>
+<div class="shot"><img src="img/steps/s10/s10-crop-dots-check246.webp" alt="รายงานตรวจครั้งแรกของ E17.py ข้อ 2 ถึง 6 เลข 1 ข้างข้อ 2 FAIL ชี้บรรทัด 54 และ 46 หัวข้ออ่านจากโค้ดไม่ได้ เลข 2 ข้างข้อ 4 PASS เลข 3 ข้างข้อ 6 FAIL บรรทัด 46 ส่งโดยไม่มีตัวบอกว่าต่ออยู่" style="max-height:260px"></div>
+<div class="credit">ภาพ: รายงานตรวจของ E17.py (ระบบ industry) เลขบรรทัดในรายงานเป็นของ E17.py ไม่ใช่ของตัวอย่าง</div>
 </div>
 <div>
 <p style="font-size:.62em;margin:.1em 0">บรรทัดจาก <code>hmi-industry-scene-basic</code> ไฟล์ mid ของสายคุณมีเลขบรรทัดต่างออกไป ให้ค้นชื่อฟังก์ชันแทน</p>
 
 ```python
-PREFIX = "industry/"   # 6   ข้อ 2 ทุกหัวข้อขึ้นต้นด้วย PREFIX
-listen()               # 294 ข้อ 4 อ่านก่อน subscribe ถัดไป
-def send():            # 529
-    if not L["live"]:  # 530 ข้อ 6 ไม่ส่งค่าจำลองไป Scene
+T_LINE = PREFIX + "line/status"  # 89  ข้อ 2 แบบที่อ่านจากโค้ดได้
+mqtt.subscribe(PREFIX + t)       # 308 ข้อ 2 แบบเดียวกับ "PREFIX + t" ในรายงาน
+listen()                         # 294 ข้อ 4 อ่านก่อน subscribe ถัดไป
+    if not L["live"]:            # 530 ข้อ 6 ไม่ส่งค่าจำลองไป Scene
 ```
 
 <div class="dots">
 
-① `PREFIX = "industry/"` → ข้อ 2 (ภาพ ①)
-② `listen()` → ข้อ 4 (ภาพ ②)
-③ `if not L["live"]:` → ข้อ 6 (ภาพ ③)
+① ข้อ 2 FAIL เพราะบรรทัด 54 และ 46 ของ E17.py ต่อหัวข้อแบบ `PREFIX + t` และ `*args` ตัวตรวจอ่านไม่ได้ ในตัวอย่างค้น `PREFIX + t` (ภาพ ①)
+② `listen()` → ข้อ 4 PASS (ภาพ ②)
+③ ข้อ 6 FAIL เพราะบรรทัด 46 ของ E17.py ส่งโดยไม่มีตัวบอกว่าต่ออยู่ ในตัวอย่างคือ `if not L["live"]:` (ภาพ ③)
 
 </div>
 </div>
@@ -973,7 +973,7 @@ def send():            # 529
 
 <div class="think" style="font-size:.7em"><b>ทายก่อน</b> ตัวอย่างดิบไม่ผ่านข้อ 1 จนกว่าจะวาง 5 บรรทัด ส่วนข้อ 2 และ 7 ไม่ผ่านทั้งก่อนและหลังวาง (ข้อ 2: topic ต่อสตริง อ่านจากโค้ดไม่ได้ ข้อ 7: <code>mqtt.connect</code> ส่ง <code>username=</code> กับ <code>password=</code> แบบระบุชื่อ) เป็นของเดิมในตัวอย่าง ไม่ใช่เราทำพัง</div>
 
-<div class="shot"><img src="img/steps/s10/s10-crop-dots-check12.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน วงเลข 1 ที่ข้อ 1 และเลข 2 ที่ข้อ 2 " style="max-height:150px"></div>
+<div class="shot"><img src="img/steps/s10/s10-crop-dots-check12.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐานของ E17.py เลข 1 ข้างข้อ 1 FAIL ไม่มีบรรทัด PLC_HOST และ PLC_PORT เลข 2 ข้างข้อ 2 FAIL" style="max-height:150px"></div>
 <div class="credit">ภาพ: รายงานตรวจของ E17.py (ระบบ industry) เป็นตัวแทน</div>
 <div class="dots">
 
@@ -1178,7 +1178,7 @@ s10 | กิจกรรม _/5 | มั่นใจ _/5 | ภารกิจ __
 </div>
 </div>
 
-<div class="shot"><img src="img/steps/s10/s10-crop-dots-summary.webp" alt="เลข 1 ที่การ์ดภารกิจผ่าน เลข 2 ที่รายงานตรวจ 13 ข้อ" style="max-height:110px"></div>
+<div class="shot"><img src="img/steps/s10/s10-crop-dots-summary.webp" alt="เลข 1 ข้างกล่อง Pass ของการ์ดภารกิจ Chiller door left open เลข 2 ข้างหัวรายงานตรวจ BENTO App ของ E17.py" style="max-height:110px"></div>
 <div class="credit">ภาพ: การ์ดภารกิจ fridge_door ของ hmi-pos-scene-basic (ร้านกาแฟ) · รายงานตรวจของ E17.py</div>
 <div class="dots">
 
