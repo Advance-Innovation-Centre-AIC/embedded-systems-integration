@@ -301,10 +301,13 @@ Embedded Systems Integration คาบ 6 จาก 15
 
 ## ลองเล่น: Python สั่ง LVGL วาด ถ้ามาถามช้า จอจะตอบช้า
 
-<div class="play">
+<div class="cols">
 <div>
-<div class="shot"><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 กับปั๊ม P-1 วงโค้งระดับน้ำ ปุ่มเปิดปิดปั๊ม ป้าย SIM" style="max-height:230px"></div>
-<div class="credit">ภาพจาก BENTO Emulator, <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a></div>
+<div class="shot"><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 กับปั๊ม P-1 วงโค้งระดับน้ำ ปุ่มเปิดปิดปั๊ม ป้าย SIM" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Emulator, <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a></div>
+</div>
+<div>
+<div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> ถ้าโปรแกรมหลับ 3 วินาทีทุกรอบ แตะปุ่มแล้วเกิดอะไร</div>
 <div class="fig">
 <svg viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:160px" role="img" aria-label="Python บน CM33 ฝากคำสั่งผ่านคิวให้ GFX task บน CM55 ซึ่งแตะ LVGL คนเดียว การแตะจอเข้าคิวรอ ui.poll">
 <rect x="6" y="10" width="220" height="150" rx="12" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/>
@@ -322,18 +325,77 @@ Embedded Systems Integration คาบ 6 จาก 15
 <g><animateMotion dur="2.4s" repeatCount="indefinite" path="M236 70 H324"/><rect x="-9" y="-6" width="18" height="12" rx="2" fill="#1e88e5"/></g>
 </svg>
 </div>
+<div class="tip">LVGL ไม่ปลอดภัยเมื่อหลายงานเรียกพร้อมกัน จึงให้ GFX task บน CM55 แตะคนเดียว Python ฝากคำสั่งเข้าคิว</div>
+</div>
+</div>
+
+---
+
+## ลองเล่น (1/3): เลือกบอร์ด แล้วเปิด tiny-tank
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-tank1.webp" alt="ปุ่ม Welcome บนแถบบน เลข 1 ; ปุ่มกากบาทปิดหน้าต่าง Welcome เลข 4 ; ลูกศรขวาของแถวการ์ดบอร์ด เลข 2 ; การ์ด BENTO RPi (reTerminal) เลข 3 ; หน้าต่างตัวอย่าง tiny-tank เลข 5 ที่ชื่อ เลข 6 ที่ปุ่ม Open in Python" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
 </div>
 <div>
-<div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> ถ้าโปรแกรมหลับ 3 วินาทีทุกรอบ แตะปุ่มแล้วเกิดอะไร</div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดใน Welcome ก่อน</b> เปิด <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>)</span></li>
-<li><span>แตะปุ่ม <b>เปิด/ปิดปั๊ม</b> บนจอ ดูคำ "ปั๊ม P-1: เดิน"</span></li>
-<li><span>แก้ 1 จุด: บรรทัดสุดท้าย <code>time.sleep_ms(50)</code> เป็น <code>3000</code> กด <b>Program to Device</b> แล้วแตะปุ่มอีกครั้ง</span></li>
-<li><span>แก้ <code>3000</code> กลับเป็น <code>50</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง Welcome กดลูกศร <b>›</b> จนเห็นการ์ด reTerminal</span></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> มุมขวาบนของหน้าต่าง กด <b>×</b></span></li>
+<li><span>ในเบราว์เซอร์ กดลิงก์ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> รอบแรกจอตอบทันที พอหลับ 3 วินาที การแตะรอในคิวจนกว่า <code>ui.poll()</code> รอบถัดไป</div>
-<div class="tip">LVGL ไม่ปลอดภัยเมื่อหลายงานเรียกพร้อมกัน จึงให้ GFX task บน CM55 แตะคนเดียว Python ฝากคำสั่งเข้าคิว</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แตะแล้วไม่เปลี่ยน กด <b>Program to Device</b> ใหม่</div>
+<div class="see"><b>ควรเห็น</b> โค้ดขึ้นในแท็บ <b>Python</b> บรรทัดแรกคือ <code>SCENE_IP = ""</code></div>
+</div>
+</div>
+
+---
+
+## ลองเล่น (2/3): ส่งลงบอร์ด แล้วแตะปุ่ม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-tank2.webp" alt="ปุ่ม Program to Device เลข 1 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 2 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 3 ; จอ reTerminal จริง ปุ่ม เปิด/ปิดปั๊ม เลข 4" style="max-height:560px"></div>
+<div class="credit">หน้าต่าง Replace และ Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ Eva Kit จริง จอล่างคือ reTerminal จริง</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Replace … on the board?</b> กด <b>Replace</b> (ไม่ขึ้นก็ข้าม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> แตะปุ่ม <b>เปิด/ปิดปั๊ม</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ข้อความข้างไฟเปลี่ยนเป็น "ปั๊ม P-1: เดิน" ทันที</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> IDE ขึ้นการ์ดขอ PIN: ยังไม่จับคู่ ทำ "กิจกรรม 1 ขั้น 2" ก่อน · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
+</div>
+</div>
+
+---
+
+## ลองเล่น (3/3): ให้โปรแกรมหลับ 3 วินาที
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-tank3.webp" alt="บรรทัดในตัวแก้ไขของ BENTO IDE ที่ต้องแก้หรือหา เลข 1 ; บรรทัดในตัวแก้ไขของ BENTO IDE ที่ต้องแก้หรือหา เลข 6 ; ปุ่ม Program to Device เลข 2 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 3 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 4 ; จอ tiny-tank ใน Emulator ปุ่ม เปิด/ปิดปั๊ม เลข 5" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator · หน้าต่าง Replace และ Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ Eva Kit จริง</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> บรรทัดสุดท้าย แก้ <code>50</code> เป็น <code>3000</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Replace … on the board?</b> กด <b>Replace</b> (ไม่ขึ้นก็ข้าม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> แตะปุ่มอีกครั้ง แล้วนับในใจ</span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัดสุดท้าย แก้ <code>3000</code> กลับเป็น <code>50</code></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอตอบช้า การแตะรอในคิวจนกว่า <code>ui.poll()</code> รอบถัดไป</div>
+<div class="dots">
+
+① `time.sleep_ms(3000)` → ⑤ แตะแล้วคำข้างปุ่มเปลี่ยนช้าได้ถึง 3 วินาที
+
+</div>
 </div>
 </div>
 
@@ -350,20 +412,54 @@ Embedded Systems Integration คาบ 6 จาก 15
 <div><b>ยังสดไหม?</b><svg viewBox="0 0 120 34"><rect x="2" y="6" width="34" height="22" rx="4" fill="#ffb020"/><text x="19" y="22" font-size="11" font-weight="700" fill="#1b232c" text-anchor="middle">SIM</text><rect x="42" y="6" width="36" height="22" rx="4" fill="#90a4ae"/><text x="60" y="22" font-size="11" font-weight="700" fill="#1b232c" text-anchor="middle">LIVE</text><rect x="84" y="6" width="34" height="22" rx="4" fill="#ef6c00"/><text x="101" y="22" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">LOST</text></svg>ข้อมูลขาด จอบอกว่าไม่รู้</div>
 </div>
 
-<div class="play">
-<div>
-<div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นบางนา-ตราด อุณหภูมิ -23.0 ตัวใหญ่ขวาบน" style="max-height:250px"></div>
-<div class="credit">ภาพจาก BENTO Emulator, <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank">hmi-logistics-scene-basic</a></div>
+<div class="cols">
+<div class="c40">
+<div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นบางนา-ตราด อุณหภูมิ -23.0 ตัวใหญ่ขวาบน" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Emulator, <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a></div>
 </div>
 <div>
 <div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> ในเกม คะแนนกับชีวิตอยู่มุมเดิมเสมอ (HUD) ในจอห้องเย็น อะไรจะเป็น "คะแนน"</div>
+</div>
+</div>
+
+---
+
+## ลองเล่น หา HUD (1/2): ส่งจอห้องเย็นลง reTerminal
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-logi1.webp" alt="หน้าต่างตัวอย่าง hmi-logistics-scene-basic เลข 1 ที่ชื่อ เลข 2 ที่ปุ่ม Open in Python ; ปุ่ม Program to Device เลข 3 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 4 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 5" style="max-height:560px"></div>
+<div class="credit">หน้าต่าง Replace และ Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ Eva Kit จริง</div>
+</div>
+<div>
 <ol class="steps">
-<li><span>ที่ <b>Welcome</b> เลือกการ์ด <b>BENTO RPi (reTerminal)</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a> กด <b>Open in Python</b></span></li>
-<li><span>กด <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>) ดู 30 วินาที จดตัวเลขที่อยู่ที่เดิมตลอด</span></li>
-<li><span>หาแถบล่าง: ป้าย SIM และตัวนับ OK WARN ALARM</span></li>
+<li><span>ในเบราว์เซอร์ กดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Replace … on the board?</b> กด <b>Replace</b> (ไม่ขึ้นก็ข้าม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> อุณหภูมิห้องเย็นตัวใหญ่มุมขวาบนไม่ย้ายที่ ค่าปกติใช้สีหม่น ป้ายสถานะอยู่แถบล่าง</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> จอเป็น 800x480 แปลว่า Welcome ยังเป็น Eva Kit กลับไปเลือก <b>BENTO RPi (reTerminal)</b> แล้วเปิดลิงก์ใหม่</div>
+<div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้นจอห้องเย็น</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้นหน้าต่าง <b>Replace the code in the editor?</b> กดปุ่มม่วง (โค้ดเดิมเก็บในประวัติ) · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
+</div>
+</div>
+
+---
+
+## ลองเล่น หา HUD (2/2): อ่านจอ 30 วินาที
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-logi2.webp" alt="จอห้องเย็น เลข 1 ที่ตัวเลขอุณหภูมิใหญ่ เลข 2 ที่แถบล่าง" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Emulator โปรแกรมเดียวกับที่รันบน reTerminal</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ที่จอ <b>reTerminal</b> ดู 30 วินาที จดตัวเลขใหญ่ที่อยู่ที่เดิมตลอด</span></li>
+<li><span>ที่จอ <b>reTerminal</b> หาแถบล่าง: ป้าย SIM และตัวนับ OK WARN ALARM</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> อุณหภูมิห้องเย็นตัวใหญ่ไม่ย้ายที่ ค่าปกติสีหม่น ป้ายสถานะอยู่แถบล่าง</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> จอเป็น 800x480: Welcome ยังเป็น Eva Kit กลับไปเลือก <b>BENTO RPi (reTerminal)</b></div>
 </div>
 </div>
 
@@ -381,18 +477,46 @@ Embedded Systems Integration คาบ 6 จาก 15
 <figure><img src="img/steps/s06/s06-isa101-l3.webp" alt="ระดับ 3 หน้าเครื่อง เกจ กราฟ และเตือน"><figcaption>③ หน้าเครื่อง: เครื่องนี้เป็นอะไร ต้องทำอะไร</figcaption></figure>
 </div>
 
-<div class="cols">
-<div>
 <div class="think" style="margin:.2em 0"><b>ทายก่อนรัน:</b> จอ 853x480 จอเดียว จะให้ดูทั้งโรงงานและรายละเอียด 6 เครื่องได้อย่างไร</div>
-<ol class="steps" style="font-size:.72em">
-<li><span>Welcome เป็น <b>BENTO RPi (reTerminal)</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal" target="_blank"><code>hmi-industry-3level-reterminal</code></a> กด <b>Open in Python</b> แล้ว <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>) ได้ ①</span></li>
-<li><span>แตะหมุด <b>PRESS 01</b> บนภาพ ได้ ② หัวจอเป็น "ภาพรวม &gt; สายพาน L-3"</span></li>
-<li><span>แตะหมุดเครื่องบนสาย ได้ ③ แล้วแตะ <b>&lt; กลับ</b> มุมขวาบน</span></li>
-</ol>
+
+---
+
+## จอ 3 ระดับ (1/2): ส่งลง reTerminal
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-lv1.webp" alt="หน้าต่างตัวอย่าง hmi-industry-3level-reterminal เลข 1 ที่ชื่อ เลข 2 ที่ปุ่ม Open in Python ; ปุ่ม Program to Device เลข 3 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 4 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 5" style="max-height:560px"></div>
+<div class="credit">หน้าต่าง Replace และ Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ Eva Kit จริง</div>
 </div>
 <div>
-<div class="see" style="font-size:.7em"><b>ควรเห็น</b> ทุกระดับมีหน้าของตัวเอง ค่าปกติเป็นสีเทาฟ้า สีฟ้าสดคือของที่แตะได้ เตือนมีทั้งสีและรูปทรง</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่เจอหมุดหรือภาพโรงงาน ตัวอย่างนี้ทำไว้สำหรับ reTerminal ตรวจการ์ดที่ <b>Welcome</b> แล้วเปิดลิงก์ใหม่</div>
+<ol class="steps">
+<li><span>ในเบราว์เซอร์ กดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal" target="_blank"><code>hmi-industry-3level-reterminal</code></a></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Replace … on the board?</b> กด <b>Replace</b> (ไม่ขึ้นก็ข้าม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้น "สายบรรจุขวด PET ภาพรวมโรงงาน"</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีภาพโรงงาน: การ์ดใน <b>Welcome</b> ไม่ใช่ reTerminal · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
+</div>
+</div>
+
+---
+
+## จอ 3 ระดับ (2/2): แตะหมุดแล้วลงลึก
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-lv2.webp" alt="ระดับ 1 ภาพรวมโรงงาน หมุด PRESS 01 เลข 1 ; ระดับ 2 สายพาน L-3 หมุด CNC 1-2 เลข 2 ; ระดับ 3 หน้าเครื่อง CNC 1-2 ปุ่ม กลับ เลข 3" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO Emulator โปรแกรมเดียวกับที่รันบน reTerminal</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ที่จอ <b>reTerminal</b> แตะหมุด <b>PRESS 01</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> แตะหมุด <b>CNC 1-2</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> มุมขวาบน แตะ <b>&lt; กลับ</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ทุกระดับมีหน้าของตัวเอง สีฟ้าสดคือของที่แตะได้ เตือนมีทั้งสีและรูปทรง</div>
 </div>
 </div>
 
@@ -441,24 +565,70 @@ Embedded Systems Integration คาบ 6 จาก 15
 
 ---
 
-## LVGL ต่อลำโพง: การแตะปุ่มบนจอสั่งเสียง
+## LVGL ต่อลำโพง (1/3): เลือก Eva Kit แล้วเปิดตัวอย่าง
 
-<style scoped>.think,.see,.warn{font-size:.68em}</style>
-
-<div class="play" style="display:block">
-<ol class="steps" style="font-size:.74em">
-<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback" target="_blank"><code>aiot-s04-05-sound-feedback</code></a> กด <b>Open in Python</b></span></li>
-<li><span>ต่อ Eva Kit ทาง USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator)</span></li>
-<li><span>แตะปุ่ม <b>ยืนยัน</b> <b>ปฏิเสธ</b> และ <b>ไล่โน้ต</b> บนจอ ฟังเสียงจากบอร์ด แล้วดูตัวนับ เล่นเสียงไปแล้ว (ครั้ง) กับ เสียงล่าสุดที่สั่งไป</span></li>
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-snd1.webp" alt="ปุ่ม Welcome บนแถบบน เลข 1 ; ปุ่มกากบาทปิดหน้าต่าง Welcome เลข 3 ; การ์ด PSoC Edge Eval Kit เลข 2 ; หน้าต่างตัวอย่าง aiot-s04-05-sound-feedback เลข 4 ที่ชื่อ เลข 5 ที่ปุ่ม Open in Python" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>PSoC Edge Eval Kit</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> มุมขวาบนของหน้าต่าง กด <b>×</b></span></li>
+<li><span>ในเบราว์เซอร์ กดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback" target="_blank"><code>aiot-s04-05-sound-feedback</code></a></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ทุกครั้งที่แตะ มีเสียงออกจากบอร์ดและตัวนับบนจอเพิ่ม</div>
-<div class="think"><b>เทคนิค LVGL</b> <code>ui.Button</code> ส่ง event เข้า <code>ui.poll()</code> แล้วโค้ดเรียก <code>ui.sfx</code> หรือ <code>ui.tone</code> ตัวนับบนจอเป็นพยาน ตัวนับเดินแต่เงียบแปลว่าปัญหาอยู่ที่ลำโพง</div>
+<div class="see"><b>ควรเห็น</b> โค้ด "เสียงตอบรับตอนแตะปุ่ม" ขึ้นในแท็บ <b>Python</b></div>
+</div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวนับเดินแต่ไม่มีเสียง ตรวจลำโพงและระดับเสียงของบอร์ด ตัวนับไม่เดิน กด <b>Program to Device</b> ใหม่</div>
+---
 
-<div class="shot"><img src="img/steps/s06/s06-sound-feedback.webp" alt="จอ aiot-s04-05-sound-feedback ใน BENTO Emulator ตัวนับเล่นเสียงไปแล้ว 0 ครั้ง เสียงล่าสุดยังไม่มี และปุ่ม ยืนยัน ปฏิเสธ ไล่โน้ต ในกรอบ 1" style="max-height:170px"></div>
-<div class="credit">ภาพจาก BENTO Emulator ก่อนแตะ: ตัวนับเป็น 0 เสียงล่าสุดยังไม่มี กรอบ ① คือปุ่ม ยืนยัน ปฏิเสธ ไล่โน้ต ที่ต้องแตะ</div>
+## LVGL ต่อลำโพง (2/3): ต่อ Eva Kit แล้วส่งโปรแกรม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-snd2.webp" alt="ปุ่ม Connect มุมขวาบน เลข 1 ; หน้าต่างเลือกพอร์ตของ Chrome แถว KitProg3 เลข 2 ; หน้าต่างเลือกพอร์ต ปุ่ม Connect เลข 3 ; ปุ่ม Program to Device เลข 4 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 5 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 6" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE ใน Chrome ตอนต่อ Eva Kit จริง</div>
+</div>
+<div>
+<p style="font-size:.74em">ก่อนเริ่ม เสียบ Eva Kit เข้าโน้ตบุ๊กด้วยสาย USB</p>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> มุมขวาบน กด <b>Connect</b></span></li>
+<li><span>ในเบราว์เซอร์ หน้าต่างพอร์ตของ Chrome กดแถว <b>KitProg3</b></span></li>
+<li><span>ในเบราว์เซอร์ หน้าต่างเดียวกัน กด <b>Connect</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Replace … on the board?</b> กด <b>Replace</b> (ไม่ขึ้นก็ข้าม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> มุมบนของ IDE ขึ้น <b>Connected</b> แล้วจอ Eva Kit ขึ้นปุ่ม 3 ปุ่ม</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีแถว KitProg3: ตรวจสาย USB · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
+</div>
+</div>
+
+---
+
+## LVGL ต่อลำโพง (3/3): แตะปุ่มบนจอ ฟังเสียง
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-snd3.webp" alt="จอเสียงตอบรับ เลข 1 ปุ่ม ยืนยัน เลข 2 ปุ่ม ปฏิเสธ เลข 3 ปุ่ม ไล่โน้ต เลข 4 ตัวนับ" style="max-height:430px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ก่อนแตะ จอเดียวกับบน Eva Kit</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ที่จอ <b>Eva Kit</b> แตะ <b>ยืนยัน</b></span></li>
+<li><span>ที่จอ <b>Eva Kit</b> แตะ <b>ปฏิเสธ</b></span></li>
+<li><span>ที่จอ <b>Eva Kit</b> แตะ <b>ไล่โน้ต</b></span></li>
+<li><span>ที่จอ <b>Eva Kit</b> ดูกรอบตัวนับกับเสียงล่าสุด</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ทุกครั้งที่แตะ มีเสียงจากบอร์ด และตัวนับเพิ่ม</div>
+<div class="think"><b>เทคนิค LVGL</b> <code>ui.Button</code> ส่ง event เข้า <code>ui.poll()</code> แล้วโค้ดเรียก <code>ui.sfx</code> หรือ <code>ui.tone</code> ตัวนับบนจอเป็นพยาน ตัวนับเดินแต่เงียบแปลว่าปัญหาอยู่ที่ลำโพง</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวนับเดินแต่เงียบ: ตรวจลำโพงและระดับเสียง ตัวนับไม่เดิน: กด <b>Program to Device</b> ใหม่</div>
+</div>
+</div>
 
 ---
 
@@ -479,23 +649,73 @@ Embedded Systems Integration คาบ 6 จาก 15
 
 ---
 
-## กิจกรรม 1 ขั้น 1: รันจอโรงงาน อ่านใน 3 วินาที แล้วแก้ 1 จุด
+## กิจกรรม 1 ขั้น 1 (1/3): กลับมาที่ reTerminal แล้วเปิดจอโรงงาน
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอสายบรรจุขวด PET L-1 ความเร็วสาย 131 ขวดต่อนาที บรรทัดโต๊ะสะสมและลม ป้าย SIM"></div>
-<div class="credit">ภาพจาก BENTO Emulator, <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a> ภารกิจ Scene <code>air_low</code> (คาบ 9)</div>
+<div class="shot"><img src="img/steps/s06/s06-st-a1a.webp" alt="ปุ่ม Welcome บนแถบบน เลข 1 ; ปุ่มกากบาทปิดหน้าต่าง Welcome เลข 4 ; ลูกศรขวาของแถวการ์ดบอร์ด เลข 2 ; การ์ด BENTO RPi (reTerminal) เลข 3 ; หน้าต่างตัวอย่าง hmi-industry-scene-basic เลข 5 ที่ชื่อ เลข 6 ที่ปุ่ม Open in Python" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
 </div>
 <div>
-<div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> ตัวเลขไหนบนจอจะใหญ่ที่สุด และอะไรบนจอจะมีสี</div>
+<div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> ตัวเลขไหนใหญ่ที่สุด และอะไรจะมีสี</div>
 <ol class="steps">
-<li><span>ที่ <b>Welcome</b> เลือกการ์ด <b>BENTO RPi (reTerminal)</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a> กด <b>Open in Python</b></span></li>
-<li><span>กด <b>Program to Device</b> (ยังไม่จับคู่: ทำขั้น 2 ก่อน) มองจอ reTerminal 3 วินาที แล้วหันหน้าหนี ตอบ: กี่ขวดต่อนาที ปกติไหม ค่าจริงหรือจำลอง</span></li>
-<li><span>แก้ 1 จุด: ใต้ <code># ===== ตั้งค่า =====</code> แก้ <code>AIR_LOW = 5.5</code> เป็น <code>7.0</code> แล้วกด <b>Program to Device</b></span></li>
-<li><span>ดูบรรทัด "โต๊ะสะสม … ลม … bar" แล้วแก้กลับเป็น <code>5.5</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> กดลูกศร <b>›</b> จนเห็นการ์ด reTerminal</span></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> มุมขวาบนของหน้าต่าง กด <b>×</b></span></li>
+<li><span>ในเบราว์เซอร์ กดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank"><code>hmi-industry-scene-basic</code></a></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ตัวเลขใหญ่สุดคือความเร็วสาย ป้าย SIM สีเหลืองมุมล่างซ้าย หลังแก้ บรรทัดลมเปลี่ยนเป็นสีเหลือง เพราะลมจำลองราว 6.6 bar ต่ำกว่าเกณฑ์ใหม่</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> จอเป็น 800x480 แปลว่า Welcome ยังเป็น Eva Kit กลับไปเลือกการ์ดใหม่ บรรทัดลมไม่เหลือง: ดูว่าแก้ <code>AIR_LOW</code> แล้วกด <b>Program to Device</b> ใหม่หรือยัง · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> หน้าต่างตัวอย่างยังโหลดอยู่ รอจนปุ่ม Open in Python ขึ้น</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 ขั้น 1 (2/3): ส่งลงบอร์ด แล้วอ่านใน 3 วินาที
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-a1b.webp" alt="ปุ่ม Program to Device เลข 1 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 2 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 3 ; จอ reTerminal จริง สายบรรจุขวด เลข 4 ที่ความเร็วสาย" style="max-height:560px"></div>
+<div class="credit">หน้าต่าง Replace และ Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ Eva Kit จริง จอล่างคือ reTerminal จริง</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Replace … on the board?</b> กด <b>Replace</b> (ไม่ขึ้นก็ข้าม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> มอง 3 วินาที แล้วหันหน้าหนี ตอบ: กี่ขวดต่อนาที ปกติไหม จริงหรือจำลอง</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ตัวเลขใหญ่สุดคือความเร็วสาย ป้าย SIM สีเหลืองมุมล่างซ้าย</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> IDE ขึ้นการ์ดขอ PIN: ยังไม่จับคู่ ทำขั้น 2 ก่อน · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 ขั้น 1 (3/3): แก้เกณฑ์ลม 1 จุด
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-a1c.webp" alt="บรรทัดในตัวแก้ไขของ BENTO IDE ที่ต้องแก้หรือหา เลข 1 ; ปุ่ม Program to Device เลข 2 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 3 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 4 ; จอโรงงานใน Emulator หลังแก้ เลข 5 ที่บรรทัดโต๊ะสะสมและลมสีเหลือง ; บรรทัดในตัวแก้ไขของ BENTO IDE ที่ต้องแก้หรือหา เลข 6" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator · หน้าต่าง Replace และ Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ Eva Kit จริง</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> ใต้ <code># ===== ตั้งค่า =====</code> แก้ <code>AIR_LOW = 5.5</code> เป็น <code>7.0</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Replace … on the board?</b> กด <b>Replace</b> (ไม่ขึ้นก็ข้าม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> ดูบรรทัด "โต๊ะสะสม … ลม … bar"</span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัดเดิม แก้ <code>7.0</code> กลับเป็น <code>5.5</code></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> บรรทัดลมเป็นสีเหลือง เพราะลมจำลองราว 6.6 bar ต่ำกว่าเกณฑ์ใหม่</div>
+<div class="dots">
+
+① `AIR_LOW = 7.0` → ⑤ บรรทัดลมเปลี่ยนเป็นสีเหลือง
+
+</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่เหลือง: แก้แล้วกด <b>Program to Device</b> ใหม่หรือยัง</div>
 </div>
 </div>
 
@@ -505,20 +725,19 @@ Embedded Systems Integration คาบ 6 จาก 15
 
 <div class="play">
 <div>
-<div class="duo">
-<figure><img src="img/steps/s06/s06-p15-pin-card-masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE ช่อง PIN ถูกปิดไว้" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ A ขั้น 2: IDE ขึ้น PIN</figcaption></figure>
-<figure><img src="img/course/rt_step1_settings_bento_ide.webp" alt="จอ reTerminal หน้า Settings BENTO IDE ช่อง PIN from BENTO IDE ว่าง" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ B ขั้น 3: Settings › BENTO IDE</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO IDE และจอ reTerminal ซ่อน PIN และชื่ออุปกรณ์ด้วยกล่องทึบแล้ว</div>
+<div class="shot"><img src="img/steps/s06/s06-st-pair1.webp" alt="หน้าแรกของ reTerminal เลข 1 ที่แถว Wi-Fi เลข 2 ที่ไอคอน Settings ปิดเลขที่อยู่เครือข่ายด้วยกล่องดำ ; หน้า Settings ของ reTerminal แถบซ้าย BENTO IDE เลข 3 ; การ์ด Program your BENTO RPi ใน IDE เลข 4 ช่อง PIN ปิดด้วยกล่องดำ" style="max-height:560px"></div>
+<div class="credit">ภาพจากจอ reTerminal จริงและ BENTO IDE ปิดข้อมูลส่วนตัวด้วยกล่องดำ</div>
 </div>
 <div>
-<div class="tip" style="margin-top:0"><b>ข้ามได้</b> ถ้า reTerminal จับคู่ไว้แล้วตั้งแต่คาบ 2 ไปขั้น 3 เลย</div>
+<div class="tip" style="margin-top:0"><b>ข้ามได้</b> ถ้าจับคู่ไว้แล้วตั้งแต่คาบ 2 ไปขั้น 3 เลย</div>
 <ol class="steps">
-<li><span>reTerminal ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊ก (<b>Settings › Wi-Fi</b>) ไฟล์จากขั้น 1 ยังเปิดอยู่ในแท็บ <b>Python</b></span></li>
-<li><span>กด <b>Program to Device</b> IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อม PIN (ภาพ A)</span></li>
-<li><span>ที่ reTerminal เปิด <b>Settings › BENTO IDE</b> พิมพ์ PIN ลงช่อง <b>PIN from BENTO IDE</b> (ภาพ B)</span></li>
+<li><span>ที่จอ <b>reTerminal</b> หน้าแรก ดูแถว <b>Wi-Fi</b> ต้องต่อวงเดียวกับโน้ตบุ๊ก</span></li>
+<li><span>ที่จอ <b>reTerminal</b> หน้าแรก แตะ <b>Settings</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> แถบซ้าย แตะ <b>BENTO IDE</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> การ์ดขอ PIN จะขึ้น</span></li>
 </ol>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> PIN ใช้ได้ไม่นาน ถ้าหมดอายุ กด <b>Program to Device</b> ใหม่เพื่อขอ PIN ใหม่ ไม่จด PIN ลงใบงานหรือคลิป</div>
+<div class="see"><b>ควรเห็น</b> IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> พร้อม PIN</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ยังไม่ต่อ Wi-Fi: แตะปุ่ม <b>Wi-Fi</b> มุมขวาบนของ reTerminal ให้โค้ชช่วย</div>
 </div>
 </div>
 
@@ -528,18 +747,18 @@ Embedded Systems Integration คาบ 6 จาก 15
 
 <div class="play">
 <div>
-<div class="duo">
-<figure><img src="img/course/rt_step3_board_pin_pad_empty.webp" alt="จอ reTerminal หน้าต่าง Enter your BENTO PIN ช่องยังว่าง" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ C ขั้น 4: reTerminal ถาม BENTO PIN</figcaption></figure>
-<figure><img src="img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ด Is this your board? ใน IDE ปุ่ม No และ Yes" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ D ขั้น 5: Is this your board?</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO IDE และจอ reTerminal ซ่อน PIN และชื่ออุปกรณ์ด้วยกล่องทึบแล้ว</div>
+<div class="shot"><img src="img/steps/s06/s06-st-pair2.webp" alt="ช่อง PIN from BENTO IDE และแป้นตัวเลขบน reTerminal เลข 1 ; หน้าต่าง Enter your BENTO PIN เลข 2 ที่แป้นตัวเลข เลข 3 ที่ปุ่ม OK ; การ์ด Is this your board? ใน IDE ปุ่ม Yes เลข 4 ชื่อบอร์ดปิดด้วยกล่องดำ" style="max-height:560px"></div>
+<div class="credit">ภาพจากจอ reTerminal จริงและ BENTO IDE ปิดข้อมูลส่วนตัวด้วยกล่องดำ</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 3">
-<li><span>reTerminal ถาม <b>Enter your BENTO PIN</b> ใส่ BENTO PIN ของเครื่อง ที่โค้ชบอก (ภาพ C)</span></li>
-<li><span>กลับมาที่ IDE การ์ด <b>Is this your board?</b> กด <b>Yes</b> (ภาพ D)</span></li>
+<ol class="steps">
+<li><span>ที่จอ <b>reTerminal</b> พิมพ์ PIN ที่ IDE โชว์ ลงช่อง <b>PIN from BENTO IDE</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> หน้าต่าง <b>Enter your BENTO PIN</b> ใส่ BENTO PIN ที่โค้ชบอก</span></li>
+<li><span>ที่จอ <b>reTerminal</b> แตะ <b>OK</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> การ์ด <b>Is this your board?</b> กด <b>Yes</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> การ์ด <b>Is this your board?</b> ขึ้นใน IDE หลังใส่ BENTO PIN ที่ reTerminal</div>
+<div class="see"><b>ควรเห็น</b> การ์ดปิดไป reTerminal จับคู่กับเบราว์เซอร์นี้แล้ว</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> PIN หมดอายุ: กด <b>Program to Device</b> ใหม่ ไม่จด PIN ลงใบงานหรือคลิป</div>
 </div>
 </div>
 
@@ -549,18 +768,23 @@ Embedded Systems Integration คาบ 6 จาก 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/rt_board_hmi-industry-scene-basic.webp" alt="จอ reTerminal สายบรรจุขวด PET ความเร็วสาย 132 ป้าย SIM Set SCENE_IP first" style="max-height:330px"></div>
-<div class="credit">ภาพจากจอ reTerminal จริง, <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a></div>
+<div class="shot"><img src="img/steps/s06/s06-st-a13.webp" alt="ปุ่ม Program to Device เลข 1 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 2 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 3 ; จอ reTerminal จริง เลข 4 ที่ป้าย SIM Set SCENE_IP first" style="max-height:560px"></div>
+<div class="credit">หน้าต่าง Replace และ Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ Eva Kit จริง จอล่างคือ reTerminal จริง</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>หลังกด <b>Yes</b> ดูช่อง <b>TERMINAL</b> ของ IDE ถ้าโปรแกรมยังไม่ขึ้นบอร์ด กด <b>Program to Device</b> อีกครั้ง</span></li>
-<li><span>มองจอ reTerminal จนเห็นจอสายบรรจุขวด</span></li>
-<li><span>เทียบกับภาพจอตัวอย่างในขั้น 1: ตัวเลขใหญ่อยู่ที่เดิมไหม ป้ายไทยอ่านออกครบไหม</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Replace … on the board?</b> กด <b>Replace</b> (ไม่ขึ้นก็ข้าม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> หาป้าย <b>SIM Set SCENE_IP first</b> มุมล่างซ้าย แล้วอ่านป้ายไทยให้ครบ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> IDE ขึ้น <b>Upload Successful</b> จอ reTerminal ขึ้นจอสายบรรจุขวด ป้ายไทย และป้าย <b>SIM Set SCENE_IP first</b> มุมล่างซ้าย (ภาพ)</div>
-<div class="tip"><b>ทำเอง:</b> ค้นคำว่า <code>สายบรรจุขวด PET</code> ในตัวแก้ไข แก้ชื่อสายเป็นชื่อสายในหน้างานของเรา แล้วรันอีกครั้ง</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> กดแล้ว IDE ไปหน้าขอ PIN แปลว่ายังไม่ได้จับคู่ ทำขั้น 2 ก่อน บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
+<div class="see"><b>ควรเห็น</b> จอสายบรรจุขวดบน reTerminal ตัวเลขใหญ่อยู่ที่เดิม ป้ายไทยอ่านออก</div>
+<div class="dots">
+
+<b>ทำเอง:</b> หาคำ <code>สายบรรจุขวด PET</code> แก้เป็นชื่อสายของเรา แล้วส่งอีกรอบ หัวจอมุมซ้ายบนจะเปลี่ยนตาม
+
+</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> IDE ไปหน้าขอ PIN: ยังไม่จับคู่ ทำขั้น 2 ก่อน · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
 </div>
 </div>
 
@@ -640,26 +864,44 @@ def show(w, key, s):  # ข้อความ
 
 ---
 
-## กิจกรรม 2 ขั้น 2: รันแถวของเรา แล้วจดว่าวิดเจ็ตไหนตอบคำถามไหน
+## กิจกรรม 2 ขั้น 2 (1/2): เปิดแถวของเรา แล้วตั้ง CLIENT
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ 20 เตียง เรียกที่ยังเปิด 0 ป้าย SIM"></div>
-<div class="credit">ภาพจาก BENTO Emulator, <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> (ภารกิจ <code>med_cabinet</code>)</div>
-<div class="duo">
-<figure><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal บ้านพักผู้สูงอายุ ป้าย SIM" style="max-height:105px"><figcaption style="font-size:.55em">จอ reTerminal จริง แถวผู้สูงอายุ</figcaption></figure>
-<figure><img src="img/course/rt_board_hmi-pos-scene-basic.webp" alt="จอ reTerminal ร้านกาแฟ รอนานสุด ป้าย SIM" style="max-height:105px"><figcaption style="font-size:.55em">จอ reTerminal จริง แถวร้านกาแฟ</figcaption></figure>
-</div>
+<div class="shot"><img src="img/steps/s06/s06-st-a22a.webp" alt="หน้าต่างตัวอย่าง hmi-elder-care-scene-basic เลข 1 ที่ชื่อ เลข 2 ที่ปุ่ม Open in Python ; หน้าต่าง Replace the code in the editor ปุ่มม่วง เลข 3 ; บรรทัดในตัวแก้ไขของ BENTO IDE ที่ต้องแก้หรือหา เลข 4" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
 </div>
 <div>
 <div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> คนที่ยืนดูจอแถวนี้คือใคร เขาอยากรู้อะไร 3 ข้อ</div>
 <ol class="steps">
-<li><span>เปิดลิงก์แถวที่เลือก กด <b>Open in Python</b> ปล่อย <code>SCENE_IP = ""</code> ไว้</span></li>
-<li><span>ใต้ <code># ===== ตั้งค่า =====</code> แก้ <code>CLIENT</code> ให้ลงท้ายเลขโต๊ะ เช่น <code>"bento-care-07"</code></span></li>
-<li><span>กด <b>Program to Device</b> (จับคู่แล้วในกิจกรรม 1) จดในสมุด: ใครยืนดู จอตอบ 3 คำถามอะไร วิดเจ็ตไหนตอบข้อไหน</span></li>
+<li><span>ในเบราว์เซอร์ กดลิงก์แถวที่เลือก (ในภาพคือ <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a>)</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ขึ้นหน้าต่าง <b>Replace the code in the editor?</b> กดปุ่มม่วง (ไม่ขึ้นก็ข้าม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ใต้ <code># ===== ตั้งค่า =====</code> แก้ <code>CLIENT</code> ให้ลงท้ายเลขโต๊ะ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> IDE ขึ้น <b>Upload Successful</b> และจอ reTerminal ขึ้นป้าย <b>SIM Set SCENE_IP first</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b> ขึ้นป้าย <b>SIM</b> สีเหลือง) <b>ผ่านเมื่อ</b> ชี้บนจอได้ว่าวิดเจ็ตไหนตอบคำถามไหน</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น SIM ถูกแล้วสำหรับวันนี้ อย่าเดา IP ใส่เอง หาวิดเจ็ตไม่เจอ ดูการ์ดคำถาม 6 ข้อในหน้า "ลองเล่น: เลือกวิดเจ็ตจากคำถามของคนที่ยืนดู แล้วหา HUD ในจอห้องเย็น"</div>
+<div class="see"><b>ควรเห็น</b> <code>SCENE_IP = ""</code> ยังว่าง และ <code>CLIENT</code> มีเลขโต๊ะ เช่น <code>"bento-care-07"</code></div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 ขั้น 2 (2/2): ส่งลงบอร์ด แล้วจดว่าวิดเจ็ตไหนตอบอะไร
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-a22b.webp" alt="ปุ่ม Program to Device เลข 1 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 2 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 3" style="max-height:330px"></div>
+<div class="shot"><img src="img/steps/s06/s06-st-a22c.webp" alt="จอ reTerminal จริง แถวบ้านพักผู้สูงอายุ เลข 4 ที่ตัวเลขเรียกที่ยังเปิด" style="max-height:220px"></div>
+<div class="credit">หน้าต่าง Replace และ Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ Eva Kit จริง ภาพล่างคือจอ reTerminal จริง</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Replace … on the board?</b> กด <b>Replace</b> (ไม่ขึ้นก็ข้าม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> ดูจอ แล้วจดในสมุด: ใครยืนดู จอตอบ 3 คำถามอะไร วิดเจ็ตไหนตอบข้อไหน</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอขึ้นป้าย <b>SIM Set SCENE_IP first</b> <b>ผ่านเมื่อ</b> ชี้บนจอได้ว่าวิดเจ็ตไหนตอบคำถามไหน</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น SIM ถูกแล้วสำหรับวันนี้ อย่าเดา IP ใส่เอง · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
 </div>
 </div>
 
@@ -733,62 +975,108 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s05-studio-open.webp" alt="หน้าต่างตัวอย่าง hmi-elder-care-scene-basic กรอบ 1 ปุ่ม Open in HMI Studio กรอบ 2 ปุ่มปิดของกล่อง ยินดีต้อนรับกลับ กรอบ 3 ชื่อบอร์ด BENTO RPi (reTerminal) บนแถบบนของ Studio" style="max-height:420px"></div>
-<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/steps/s06/s06-st-a31.webp" alt="หน้าต่างตัวอย่าง hmi-elder-care-scene-basic เลข 1 ที่ชื่อ เลข 2 ที่ปุ่ม Open in HMI Studio ; กล่อง ยินดีต้อนรับกลับ มุมขวาบน ปุ่มกากบาท เลข 3 ; แถบบนของ Studio ชื่อบอร์ด BENTO RPi (reTerminal) เลข 4" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
 </div>
 <div>
-<div class="think" style="margin-top:0"><b>ทายก่อนเปิด:</b> ภาพจอใน Studio จะเหมือนจอ Emulator ที่เพิ่งรันไหม</div>
+<div class="think" style="margin-top:0"><b>ทายก่อนเปิด:</b> จอใน Studio จะเหมือนจอที่เพิ่งรันไหม</div>
 <ol class="steps">
-<li><span>เปิดลิงก์แถวเดียวกับกิจกรรม 2 หน้าต่างตัวอย่างขึ้น กด <b>Open in HMI Studio</b></span></li>
-<li><span>กล่อง <b>ยินดีต้อนรับกลับ</b> ขึ้นมุมขวาบน (บังปุ่มบนแถบของ Studio) กด <b>×</b> ปิด อย่ากด เริ่มใหม่</span></li>
-<li><span>ชื่อบอร์ดบนแถบบนของ Studio ต้องเป็น <b>BENTO RPi (reTerminal)</b></span></li>
+<li><span>ในเบราว์เซอร์ กดลิงก์แถวเดียวกับกิจกรรม 2</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in HMI Studio</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>ยินดีต้อนรับกลับ</b> กด <b>×</b> (อย่ากด เริ่มใหม่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบนของ Studio ดูชื่อบอร์ด ต้องเป็น <b>BENTO RPi (reTerminal)</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ด้านล่างขึ้น "เปิด … แล้ว" และภาพจอทางซ้ายเป็นแถวที่เลือก</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีปุ่ม Open in HMI Studio แปลว่าตัวอย่างนี้ไม่มีแม่แบบใน Studio ใช้แถว Smart HMI Studio บอกว่าบอร์ดไม่ตรง: เลือกบอร์ดใน IDE ให้ตรงก่อน</div>
+<div class="see"><b>ควรเห็น</b> ภาพจอกลาง Studio เป็นแถวที่เลือก</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีปุ่ม Open in HMI Studio: แถวนั้นไม่มีแม่แบบ ใช้แถว Smart HMI · บอร์ดไม่ตรง: เลือกใน <b>Welcome</b> ก่อน</div>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 3 ขั้น 2: แต่งจอในแท็บ ออกแบบ
+## กิจกรรม 3 ขั้น 2 (1/2): แก้คำและตำแหน่ง
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s05-studio-design.webp" alt="HMI Studio คลิกป้ายหัวจอแล้ว กรอบ 1 ป้ายบนภาพจอและแท็บ ออกแบบ กรอบ 2 ช่อง ข้อความ กรอบ 3 ช่อง x y ในหัวข้อ ตำแหน่งและขนาด" style="max-height:300px"></div>
-<div class="shot"><img src="img/course/s05-studio-accent.webp" alt="กด Esc แล้วแผงขวาขึ้น หน้าจอ กรอบ 4 ช่อง สีหลักของแอป และชุดสี สีหลัก" style="max-height:170px"></div>
-<div class="credit">ภาพจาก BENTO IDE, HMI Studio แถว hmi-elder-care-scene-basic เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/steps/s06/s06-st-a32a.webp" alt="ภาพจอใน Studio ป้ายหัวจอ เลข 1 ; แผงขวา หัวข้อ เนื้อหา ช่อง ข้อความ เลข 2 ; แผงขวา หัวข้อ ตำแหน่งและขนาด ช่อง x เลข 3" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>คลิกป้ายหัวจอบนภาพจอ แผงขวาเปิดแท็บ <b>ออกแบบ</b></span></li>
-<li><span>หัวข้อ <b>เนื้อหา</b> แก้ช่อง <b>ข้อความ</b> เป็นคำของหน้างานเรา</span></li>
-<li><span>หัวข้อ <b>ตำแหน่งและขนาด</b> แก้ <b>x</b> หรือ <b>y</b> (ชิ้นของแม่แบบมีแค่สองช่องนี้)</span></li>
-<li><span>กด <b>Esc</b> แผงขวาขึ้นหัวข้อ <b>หน้าจอ</b> กดช่อง <b>สีหลักของแอป</b> เลือก 1 สีจากชุด <b>สีหลัก</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> บนภาพจอของ Studio คลิกป้ายหัวจอ</span></li>
+<li><span>ใน <b>BENTO IDE</b> แผงขวา ช่อง <b>ข้อความ</b> พิมพ์คำของหน้างานเรา</span></li>
+<li><span>ใน <b>BENTO IDE</b> แผงขวา ช่อง <b>x</b> พิมพ์เลขใหม่ เช่น <code>32</code></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ภาพจอเปลี่ยนตามทันที</div>
-<div class="tip">เลือกสีหลักให้สงบ สีเด่นเก็บไว้ให้ของผิดปกติ (หน้า "จอแย่ vs จอดี: จอเดียวรวมทุกอย่าง กับจอ 3 ระดับ")</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ช่องที่ขึ้น <b>โปรแกรมกำหนด</b> คือค่าที่โปรแกรมเปลี่ยนเองตอนรัน แก้ใน Studio ไม่ได้ เลือกชิ้นอื่นแทน</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ช่องที่ขึ้น <b>โปรแกรมกำหนด</b> แก้ใน Studio ไม่ได้ เลือกชิ้นอื่น</div>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 3 ขั้น 3: ให้ Studio เขียนโค้ดลงตัวแก้ไข
+## กิจกรรม 3 ขั้น 2 (2/2): เปลี่ยนสีหลักของแอป
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s05-studio-code.webp" alt="กรอบ 1 ปุ่ม Emulator ของ Studio กรอบ 2 ปุ่ม แทนที่ด้วย ในหน้าต่าง ตัวแก้ไขมีโค้ดอยู่แล้ว กรอบ 3 ปุ่มปิด Studio และบรรทัด 7 # >>> HMI Studio: edits start กรอบ 4 ปุ่ม Program to Device" style="max-height:440px"></div>
-<div class="credit">ภาพจาก BENTO IDE สามภาพเรียงตามลำดับที่เห็น เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/steps/s06/s06-st-a32b.webp" alt="ภาพจอใน Studio พื้นว่างแถวล่าง เลข 1 ; แผงขวา หัวข้อ หน้าจอ ช่อง สีหลักของแอป เลข 2 ; ชุดสีหลัก สีฟ้าเหล็ก เลข 3" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>กด <b>Emulator</b> ที่แถบบนของ Studio</span></li>
-<li><span>หน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> กด <b>แทนที่ด้วย …</b> (โค้ดเดิมเก็บในประวัติ)</span></li>
-<li><span>กด <b>✕</b> มุมขวาบนปิด Studio หา <code># &gt;&gt;&gt; HMI Studio: edits start</code></span></li>
-<li><span>แก้ <code>CLIENT</code> ให้ลงท้ายเลขโต๊ะอีกครั้ง กด <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>)</span></li>
+<li><span>ใน <b>BENTO IDE</b> บนภาพจอ คลิกที่ว่างแถวล่าง (เลิกเลือกชิ้น)</span></li>
+<li><span>ใน <b>BENTO IDE</b> แผงขวา กดช่อง <b>สีหลักของแอป</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ในชุด <b>สีหลัก</b> กดสีที่ชอบ 1 สี</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอ reTerminal แสดงสิ่งที่แก้ และมีบรรทัดเครื่องหมายทั้งสองในตัวแก้ไข <b>ผ่านเมื่อ</b> ชี้บรรทัดเครื่องหมายได้ และบอกได้ว่าส่วนไหนของใคร</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> หาบรรทัดเครื่องหมายไม่เจอ ค้นคำว่า <code>HMI Studio:</code> ในตัวแก้ไข <code>CLIENT</code> กลับเป็นค่าของแม่แบบเพราะโค้ดถูกแทนทั้งไฟล์ จึงต้องแก้ใหม่</div>
+<div class="see"><b>ควรเห็น</b> สีเน้นบนภาพจอเปลี่ยน</div>
+<div class="tip">เลือกสีให้สงบ สีเด่นเก็บไว้ให้ของผิดปกติ</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> แผงขวาไม่ขึ้นหัวข้อ <b>หน้าจอ</b>: คลิกที่ว่างบนภาพจออีกครั้ง</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 ขั้น 3 (1/2): ให้ Studio เขียนโค้ดลงตัวแก้ไข
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-a33a.webp" alt="ปุ่ม Emulator บนแถบของ Studio เลข 1 ; หน้าต่าง ตัวแก้ไขมีโค้ดอยู่แล้ว ปุ่ม แทนที่ด้วย เลข 2 ; ปุ่มกากบาทปิด Studio ข้างแผง Emulator เลข 3 ; บรรทัด HMI Studio edits start ในตัวแก้ไข เลข 4" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> แถบบนของ Studio กด <b>Emulator</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> กด <b>แทนที่ด้วย …</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบนของ Studio กด <b>×</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ในโค้ด หาบรรทัด <code># &gt;&gt;&gt; HMI Studio: edits start</code></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> มีบรรทัดเครื่องหมายคู่ start กับ end</div>
+<div class="dots">
+
+① คำ สี และ x ที่แก้ → ④ Studio เขียนไว้ระหว่างบรรทัดเครื่องหมาย
+
+</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> หาไม่เจอ: ค้นคำว่า <code>HMI Studio:</code></div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 ขั้น 3 (2/2): ตั้ง CLIENT อีกครั้ง แล้วส่งลงบอร์ด
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-a33b.webp" alt="บรรทัดในตัวแก้ไขของ BENTO IDE ที่ต้องแก้หรือหา เลข 1 ; ปุ่ม Program to Device เลข 2 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 3 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 4" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE · หน้าต่าง Replace และ Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ Eva Kit จริง</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> ใต้ <code># ===== ตั้งค่า =====</code> แก้ <code>CLIENT</code> ให้ลงท้ายเลขโต๊ะ</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Replace … on the board?</b> กด <b>Replace</b> (ไม่ขึ้นก็ข้าม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอ reTerminal แสดงสิ่งที่แก้ <b>ผ่านเมื่อ</b> บอกได้ว่าบรรทัดไหน Studio เขียน บรรทัดไหนของเรา</div>
+<div class="tip"><code>CLIENT</code> กลับเป็นค่าแม่แบบ เพราะ Studio แทนโค้ดทั้งไฟล์</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
 </div>
 </div>
 
@@ -803,72 +1091,132 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 ---
 
-## กิจกรรม 4 ขั้น 1: เพิ่มปุ่มกับป้าย แล้วตั้งชื่อ
+## กิจกรรม 4 ขั้น 1 (1/2): เพิ่มปุ่ม แล้วตั้งชื่อ
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s05-studio-widgets.webp" alt="HMI Studio กรอบ 2 ปุ่ม วิดเจ็ต ที่แถบซ้าย และรายการ ปุ่ม กับ ข้อความ กรอบ 3 ช่อง ชื่อตัวแปร lbl_call" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO IDE, HMI Studio แถว hmi-elder-care-scene-basic เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/steps/s06/s06-st-a41a.webp" alt="ปุ่ม HMI บนแถบเครื่องมือของ IDE เลข 1 ; กล่อง ยินดีต้อนรับกลับ ปุ่มกากบาท เลข 2 ; แถบซ้าย ปุ่ม วิดเจ็ต เลข 3 รายการ ปุ่ม เลข 4 ; แผงขวา ช่อง ชื่อตัวแปร เป็น btn_call เลข 5" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
 </div>
 <div>
-<p style="font-size:.8em"><b>ก่อนเริ่ม</b> Studio ปิดไปแล้ว กด <b>BENTO HMI Studio</b> บนแถบเครื่องมือของ IDE</p>
+<p style="font-size:.74em">เลือก 1 คำถามจากสมุดกิจกรรม 2 ที่จอยังไม่ตอบ</p>
 <ol class="steps">
-<li><span>เลือก 1 คำถามจากสมุดกิจกรรม 2 ที่จอยังไม่ตอบ</span></li>
-<li><span>แถบซ้ายกด <b>วิดเจ็ต</b> แล้วเพิ่ม <b>ปุ่ม</b> 1 ชิ้น กับ <b>ข้อความ</b> 1 ชิ้น</span></li>
-<li><span>ตั้ง <b>ชื่อตัวแปร</b> ของแต่ละชิ้น เช่น <code>btn_call</code> และ <code>lbl_call</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>HMI</b> (BENTO HMI Studio)</span></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>ยินดีต้อนรับกลับ</b> กด <b>×</b> (ไม่ขึ้นก็ข้าม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบซ้ายของ Studio กด <b>วิดเจ็ต</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ในรายการ กด <b>ปุ่ม</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> แผงขวา ช่อง <b>ชื่อตัวแปร</b> พิมพ์ <code>btn_call</code></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ปุ่มใหม่ขึ้นบนภาพจอ</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 ขั้น 1 (2/2): เพิ่มป้าย แล้วตั้งชื่อ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-a41b.webp" alt="รายการวิดเจ็ต ข้อความ เลข 1 ; แผงขวา ช่อง ชื่อตัวแปร เป็น lbl_call เลข 2 ; แถบซ้าย ปุ่ม ชั้น และรายชื่อ lbl_call btn_call เลข 3" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> ในรายการวิดเจ็ต กด <b>ข้อความ</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> แผงขวา ช่อง <b>ชื่อตัวแปร</b> พิมพ์ <code>lbl_call</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบซ้าย กด <b>ชั้น</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แผง <b>ชั้น</b> มีชื่อ <code>btn_call</code> กับ <code>lbl_call</code></div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ชิ้นใหม่ซ้อนกันกลางจอ ย้ายด้วย x y อย่าวางทับป้ายสถานะหรือมุมซ้ายบน</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ชิ้นใหม่ซ้อนกัน: แก้ x y อย่าวางทับป้ายสถานะ</div>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 4 ขั้น 2: ตั้งเหตุการณ์ แตะปุ่มแล้วป้ายเปลี่ยนข้อความ
-
-<div class="cols">
-<div class="c55">
-<div class="shot"><img src="img/steps/s06/s06-p29-event-crop.webp" alt="แผงขวาของ HMI Studio สามขั้น กรอบ 1 แท็บ เหตุการณ์ และ + เมื่อแตะ กรอบ 2 ปุ่ม หรือตั้งเอง กรอบ 3 ช่องเลือกชิ้น lbl_call กรอบ 4 แสดงข้อความเป็น และช่องพิมพ์ข้อความ" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO IDE, แผงขวาของ btn_call เรียงซ้ายไปขวา เลขในภาพตรงกับขั้นทางขวา</div>
-</div>
-<div>
-<div class="think" style="margin-top:0"><b>ทายก่อนตั้ง:</b> ถ้าป้ายยังไม่มีชื่อ เหตุการณ์จะเลือกมันได้ไหม</div>
-<ol class="steps" style="font-size:.74em">
-<li><span>เลือก <code>btn_call</code> ในแผง <b>ชั้น</b> แท็บ <b>เหตุการณ์</b> กด <b>+ เมื่อแตะ</b></span></li>
-<li><span>กด <b>หรือตั้งเอง</b> (ไม่มีปุ่มนี้ กด <b>+ เพิ่มสิ่งที่ทำ</b>)</span></li>
-<li><span>ช่อง <b>เลือกชิ้น…</b> เลือก <code>lbl_call</code></span></li>
-<li><span>เลือก <b>แสดงข้อความเป็น</b> พิมพ์ข้อความใหม่ กด <b>Emulator</b> แล้วแตะปุ่มบนจอ</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> แตะปุ่มบนจอ Emulator แล้วป้ายเปลี่ยนเป็นข้อความที่ตั้ง</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ชิ้นยังไม่มีชื่อ หรือยังไม่ได้กด <b>Emulator</b> ใน Studio ใหม่ หน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> ขึ้น กด <b>แทนที่ด้วย …</b></div>
-</div>
-</div>
-
----
-
-## กิจกรรม 4 ขั้น 3: ทดสอบการแตะ และเก็บงานเป็น .zip
+## กิจกรรม 4 ขั้น 2 (1/2): สั่งว่าแตะปุ่มแล้วป้ายไหนเปลี่ยน
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s06/s06-p30-save-dots.webp" alt="HMI Studio จอตัวอย่างบ้านพักผู้สูงอายุ หมายเลข 1 ที่ชิ้นที่เลือกบนจอตัวอย่าง หมายเลข 2 ที่แถบล่าง บันทึกแล้ว พร้อมชื่อไฟล์ zip" style="max-height:200px"></div>
-<div class="credit">ภาพจาก BENTO IDE, HMI Studio แถว hmi-elder-care-scene-basic</div>
+<div class="shot"><img src="img/steps/s06/s06-st-a42a.webp" alt="แผง ชั้น แถว btn_call เลข 1 ; แผงขวา แท็บ เหตุการณ์ เลข 2 ปุ่ม เมื่อแตะ เลข 3 ; การ์ดเหตุการณ์ ปุ่ม หรือตั้งเอง เลข 4 ; ช่อง เลือกชิ้น เลข 5" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
 </div>
 <div>
-<p style="font-size:.8em"><b>เป้า:</b> ปุ่มที่ตอบคำถามของคนหน้างาน ทำงานบน Emulator และเก็บงานไว้ใช้คาบ 7 ถึง 8</p>
+<div class="think" style="margin-top:0"><b>ทายก่อนตั้ง:</b> ถ้าป้ายไม่มีชื่อ เหตุการณ์จะเลือกมันได้ไหม</div>
 <ol class="steps">
-<li><span>ปิด Studio แก้ <code>CLIENT</code> ใหม่ ค้น <code>added widgets start</code> ดูว่าชิ้นที่เพิ่มอยู่ในช่วงนี้</span></li>
-<li><span>กลับไป Studio กด <b>บันทึก</b> ตั้งชื่อ <code>s06_ret-&lt;เลขโต๊ะ&gt;.zip</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> แผง <b>ชั้น</b> กด <code>btn_call</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> แผงขวา กดแท็บ <b>เหตุการณ์</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>+ เมื่อแตะ</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>หรือตั้งเอง</b> (ไม่มี: กด <b>+ เพิ่มสิ่งที่ทำ</b>)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>เลือกชิ้น…</b> เลือก <code>lbl_call</code></span></li>
 </ol>
-<div class="dots">
-
-① `added widgets start` → ค้นคำนี้ใน main.py เพื่อหาชิ้นที่เพิ่ม ส่วนในภาพ ① คือจอตัวอย่างของ Studio ที่ชิ้นที่เลือกมีกรอบ
-② `s06_ret-<เลขโต๊ะ>.zip` → กด <b>บันทึก</b> แล้วแถบล่างขึ้น "บันทึกแล้ว … .zip" (ภาพ ②)
-
+<div class="see"><b>ควรเห็น</b> การ์ดขึ้นช่อง <b>แสดงข้อความเป็น</b> ให้อัตโนมัติ</div>
+</div>
 </div>
 
-<div class="see"><b>ควรเห็น</b> Studio ขึ้น <b>บันทึกแล้ว</b> พร้อมชื่อไฟล์ .zip <b>ผ่านเมื่อ</b> บอกได้ว่าวิดเจ็ตนี้ตอบคำถามข้อไหน</div>
-<div class="tip"><b>บนจอจริง:</b> โค้ชกด <b>Program to Device</b> ส่งงานของผู้เรียน 1 คนลง reTerminal แล้วแตะปุ่มบนจอจริงให้ดู (บอร์ดมีปัญหา: <b>Run on Emulator</b>)</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> Chrome ตั้งชื่อไฟล์เป็นชื่อแม่แบบ เปลี่ยนก่อนกดบันทึก ห้ามมีรหัสผ่านในโค้ด</div>
+---
+
+## กิจกรรม 4 ขั้น 2 (2/2): พิมพ์ข้อความ แล้วลองแตะ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-a42b.webp" alt="ช่องพิมพ์ข้อความใต้ แสดงข้อความเป็น เลข 1 ; ปุ่ม Emulator ของ Studio เลข 2 ; หน้าต่าง ตัวแก้ไขมีโค้ดอยู่แล้ว ปุ่ม แทนที่ด้วย เลข 3 ; จอ Emulator แตะปุ่มแล้วป้ายขึ้น แจ้งแล้ว รอหัวหน้ากะ เลข 4 ที่ปุ่ม" style="max-height:560px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> ช่องใต้ <b>แสดงข้อความเป็น</b> พิมพ์ข้อความใหม่</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบนของ Studio กด <b>Emulator</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> กด <b>แทนที่ด้วย …</b></span></li>
+<li><span>บนจอ <b>Emulator</b> แตะปุ่มที่เพิ่ม</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ป้ายเปลี่ยนเป็นข้อความที่ตั้ง</div>
+<!-- emu-ok: Studio ทดสอบเหตุการณ์บน Emulator -->
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่เปลี่ยน: ป้ายยังไม่มีชื่อ หรือยังไม่ได้กด <b>Emulator</b> ใหม่</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 ขั้น 3 (1/2): ดูโค้ดของชิ้นที่เพิ่ม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-a43a.webp" alt="ปุ่มกากบาทปิด Studio เลข 1 ; บรรทัด HMI Studio added widgets start เลข 2" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> แถบบนของ Studio กด <b>×</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> เลื่อนโค้ดลงล่างสุด หา <code># &gt;&gt;&gt; HMI Studio: added widgets start</code></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ชิ้นที่เพิ่มอยู่ใต้บรรทัดนี้ <b>ผ่านเมื่อ</b> บอกได้ว่าวิดเจ็ตนี้ตอบคำถามข้อไหน</div>
+<div class="dots">
+
+① `added widgets start` → ② ปุ่มกับป้ายใหม่บนจอมาจากโค้ดช่วงนี้
+
+</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 ขั้น 3 (2/2): เก็บงานเป็น .zip
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s06/s06-st-a43b.webp" alt="ปุ่ม HMI บนแถบเครื่องมือของ IDE เลข 1 ; ปุ่ม บันทึก บนแถบของ Studio เลข 2 ; แถบแจ้ง บันทึกแล้ว พร้อมชื่อไฟล์ zip" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>HMI</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบนของ Studio กด <b>บันทึก</b></span></li>
+<li><span>ในเบราว์เซอร์ หน้าต่างบันทึกของ Chrome พิมพ์ชื่อ <code>s06_ret-&lt;เลขโต๊ะ&gt;.zip</code></span></li>
+<li><span>ในเบราว์เซอร์ หน้าต่างเดียวกัน กด <b>Save</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> แถบล่างขึ้น <b>บันทึกแล้ว</b> พร้อมชื่อไฟล์ .zip</div>
+<div class="tip"><b>บนจอจริง:</b> โค้ชส่งงานของผู้เรียน 1 คนลง reTerminal แล้วแตะปุ่มให้ดู</div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ห้ามใส่รหัสผ่านลงไฟล์ · เก็บไฟล์ไว้ใช้คาบ 7 ถึง 8</div>
 </div>
 </div>
 
