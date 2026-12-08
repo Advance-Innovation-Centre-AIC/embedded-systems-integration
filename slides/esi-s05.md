@@ -255,7 +255,7 @@ Embedded Systems Integration · คาบ 5 / 15
 </div>
 
 <div class="cols"><div class="c40">
-<div class="shot"><img src="img/dots/s05/topic-publish-own.webp" alt="จอต้นไม้ของ topic แถว publish ได้ทั้งสี่ขึ้นต้นด้วย bento ตามด้วยชื่อผู้ใช้" style="max-height:120px"></div>
+<div class="shot"><img src="img/dots/s05/topic-publish-own.webp" alt="จอต้นไม้ของ topic แถว publish ได้ทั้งสี่ขึ้นต้นด้วย bento ตามด้วยชื่อผู้ใช้ (ปิดด้วยแถบดำ)" style="max-height:120px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · aiot-s10-01-topic-design</div>
 </div><div>
 
@@ -384,7 +384,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <div class="think"><b>ทายก่อนรัน:</b> ถ้าใส่ <code>#</code> ตอน publish ใครจะได้รับข้อความนั้น</div>
 
-<div class="shot"><img src="img/dots/s05/topic-subscribe-only.webp" alt="การ์ดส้ม SUBSCRIBE เท่านั้น ห้ามใส่ใน publish พร้อม wildcard สองแถว" style="max-height:200px"></div>
+<div class="shot"><img src="img/dots/s05/topic-subscribe-only.webp" alt="การ์ดส้ม SUBSCRIBE เท่านั้น ห้ามใส่ใน publish พร้อม wildcard สองแถว (ชื่อผู้ใช้ปิดด้วยแถบดำ)" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · aiot-s10-01-topic-design: จอเขียนไว้เองว่า wildcard ใช้ตอน subscribe เท่านั้น</div>
 
 ---
@@ -393,7 +393,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic สีเขียว publish ได้ สีส้ม wildcard" style="max-height:250px"></div>
+<div class="shot"><img src="img/ex/aiot-s10-01-topic-design.webp" alt="จอต้นไม้ของ topic สีเขียว publish ได้ สีส้ม wildcard (ชื่อผู้ใช้ปิดด้วยแถบดำ)" style="max-height:250px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · ไฟล์นี้ไม่ต่อเน็ต รันได้ทันที</div>
 </div>
 <div>
@@ -668,7 +668,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s10-04-subscribe-command.webp" alt="จอรอคำสั่งจากข้างนอก แสดง topic ที่เฝ้าอยู่และคำสั่งล่าสุด" style="max-height:260px"></div>
+<div class="shot"><img src="img/ex/aiot-s10-04-subscribe-command.webp" alt="จอรอคำสั่งจากข้างนอก แสดง topic ที่เฝ้าอยู่ (ชื่อผู้ใช้ปิดด้วยแถบดำ) และคำสั่งล่าสุด" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · <a href="https://ide.bentoedge.com/?example=aiot-s10-04-subscribe-command" target="_blank"><code>aiot-s10-04-subscribe-command</code></a></div>
 </div>
 <div>
