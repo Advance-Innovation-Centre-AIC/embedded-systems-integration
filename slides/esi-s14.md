@@ -283,9 +283,9 @@ Embedded Systems Integration คาบ 14 / 15
 </svg>
 </div>
 
-<div class="credit">แผนภาพของคอร์ส ตัวอย่างคาบ 12 ชุดนี้ต่อโบรกเกอร์ห้องเรียน ไม่ใช่ Scene ถ้ายังไม่ใส่บัญชีจะต่อไม่ได้ จึงเห็นอาการเน็ตหลุดโดยไม่ต้องถอดอะไร ส่วน Eva Kit ของเราเองใน Wi-Fi เดียวกัน ให้ถอดปลั๊กเราเตอร์ดูเอง</div>
+<div class="shot"><img src="img/steps/s14/s14-crop-eva-missing.webp" alt="จอ reTerminal ใน Emulator ขึ้น Eva: ข้อมูลขาด ข้างเลข 0" style="max-height:100px"></div>
+<div class="credit">ภาพเล็ก: จอ reTerminal ใน BENTO Emulator ตอน Eva เงียบ ขึ้น "Eva: ข้อมูลขาด" แผนภาพของคอร์ส ตัวอย่างคาบ 12 ชุดนี้ต่อโบรกเกอร์ห้องเรียน ไม่ใช่ Scene ถ้ายังไม่ใส่บัญชีจะต่อไม่ได้ จึงเห็นอาการเน็ตหลุดโดยไม่ต้องถอดอะไร ส่วน Eva Kit ของเราเองใน Wi-Fi เดียวกัน ให้ถอดปลั๊กเราเตอร์ดูเอง</div>
 
-<!-- nopic-ok: แผนภาพสายโซ่ของวันนี้เป็นภาพวาดของคอร์ส ไม่มีภาพจับจากจอที่ตรงกับทั้งสาย -->
 
 ---
 
@@ -493,14 +493,13 @@ Embedded Systems Integration คาบ 14 / 15
 
 <div class="dots">
 
-① `result = mqtt.disconnect()` → แถว 3 บนจอขึ้นผลของการบอกลา และ is_connected เป็น False (ภาพ ①)
-② `mqtt.publish(TOPIC, json.dumps({"round": 3}))` → ส่งหลังตัด แถว 5 ขึ้น OSError ตามคาด (ภาพ ②)
-③ `CLIENT_ID = USERNAME + "-board"` → ต่อกลับด้วยชื่อเดิม ข้อความล่างบอกว่าใช้ client_id เดิมซ้ำสองรอบ (ภาพ ③)
+① `mqtt.publish(TOPIC, json.dumps({"round": 3}))` → ส่งหลังบอกลา (บรรทัด 137) แถว 5 ขึ้น OSError ตามคาด (ภาพ ①)
+② `CLIENT_ID = USERNAME + "-board"` → ข้อความล่างบอกว่าใช้ client_id เดิมซ้ำสองรอบ (ภาพ ②)
 
 </div>
 
-<div class="shot"><img src="img/steps/s14/s14-crop-disconnect-steps.webp" alt="จอ Emulator ของ aiot-s10-07 มีเลข ① ที่แถว 3 disconnect เลข ② ที่แถว 5 OSError และเลข ③ ที่ข้อความ client_id เดิม" style="max-height:140px"></div>
-<div class="credit">ภาพจาก BENTO Emulator (ตัดมาจากภาพกิจกรรม 1) เลข ①–③ ตรงกับบรรทัดโค้ดด้านบน</div>
+<div class="shot"><img src="img/steps/s14/s14-crop-disconnect-lower.webp" alt="จอ Emulator ของ aiot-s10-07 แถว 4 ต่อกลับชื่อเดิม แถว 5 OSError ตามคาด เลข ① ที่แถว 5 และเลข ② ที่ข้อความ client_id เดิม" style="max-height:140px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง aiot-s10-07 ตัดแถว 4–5 ชื่อ user07-board เป็นบัญชีสมมติ เลข ①② ตรงกับโค้ดด้านบน</div>
 
 ---
 
@@ -521,7 +520,8 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 
 <div class="dots">
 
-② `backoff = min(backoff * 2, BACKOFF_MAX_MS)` → ป้าย ครั้งถัดไปรออีก (ms) คูณสองทุกครั้งที่ต่อไม่ติด จนชนเพดาน (ภาพ ②)
+ตัวอย่าง aiot-s12-03 (ไม่ใช่โค้ดในกรอบซ้าย) ที่ป้ายในภาพ:
+②  `backoff = min(backoff * 2, BACKOFF_MAX_MS)` → ป้าย ครั้งถัดไปรออีก (ms) คูณสองทุกครั้งที่ต่อไม่ติด จนชนเพดาน (ภาพ ②)
 ③ `backoff = BACKOFF_START_MS` → ต่อได้แล้วระยะรอเริ่มนับ 2000 ใหม่ กราฟขั้นบันได (ภาพ ③) จึงเริ่มต้นใหม่
 
 </div>
@@ -589,7 +589,7 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้าย net ขึ้น online แปลว่าใส่บัญชีจริงไว้ ให้กลับเป็นตัวยึดบรรทัด 31–32 หา <code>machine.WDT</code> บน Eva Kit ไม่เจอ: เฟิร์มแวร์ไม่มี watchdog ให้โปรแกรมใช้ ให้เก็บเวลารอบล่าสุดของลูปหลักเอง</div>
 
-<div class="shot"><img src="img/steps/s14/s14-crop-offline-counter.webp" alt="จอ Emulator ของ aiot-s12-05 สไลเดอร์ยังลากได้ ป้าย net: offline ตัวนับส่งไม่ออก และเส้นกราฟสองเส้น" style="max-height:130px"></div>
+<div class="shot" style="display:flex;gap:14px;justify-content:center;align-items:center"><img src="img/steps/s14/s14-crop-eva-missing.webp" alt="จอ reTerminal ใน BENTO Emulator ขึ้น Eva: ข้อมูลขาด ตอน Eva เงียบ" style="max-height:110px"><img src="img/steps/s14/s14-crop-offline-counter.webp" alt="จอ Emulator ของ aiot-s12-05 สไลเดอร์ยังลากได้ ป้าย net: offline ตัวนับส่งไม่ออก และเส้นกราฟสองเส้น" style="max-height:110px"></div>
 
 ---
 
@@ -640,7 +640,7 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 <text x="230" y="306" font-size="14" fill="#37474f" text-anchor="middle">ไม่สร้างภาพใหม่ทุกรอบลูป</text>
 </svg>
 <div class="credit">แผนภาพของคอร์ส ตัวเลขคำนวณจาก 2 ไบต์ต่อจุด ไอคอนในตัวมีชื่อตามหัวไฟล์ ui-image</div>
-<div class="shot"><img src="img/steps/s14/s14-crop-ui-image-menu.webp" alt="เมนูตัวอย่าง ui-image มีเลข ① ที่ปุ่ม 7.Status Icons และเลข ② ที่ปุ่ม 4.Switch Icons" style="max-height:130px"></div>
+<div class="shot"><img src="img/steps/s14/s14-crop-ui-image-menu2.webp" alt="เมนูตัวอย่าง ui-image มีเลข ① ที่ปุ่ม 7.Status Icons และเลข ② ที่ปุ่ม 4.Switch Icons" style="max-height:130px"></div>
 <div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง ui-image</div>
 </div>
 <div>
@@ -711,7 +711,7 @@ net_icon.color(0xE5484D)
 
 <div class="play" style="grid-template-columns:1fr 1.15fr">
 <div class="duo" style="gap:10px">
-<figure><img src="img/course/s14-security.webp" alt="หน้าความปลอดภัยของ Scene กลุ่มโหมด TLS ของโบรกเกอร์ ปิด TLS ฝั่งโบรกเกอร์ mTLS และปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่" style="max-height:170px"><figcaption><b>ขั้น 1</b> โหมด TLS ของโบรกเกอร์ (กรอบ 2 สีน้ำเงิน)</figcaption></figure>
+<figure><img src="img/steps/s14/s14-crop-tls-mode.webp" alt="หน้าความปลอดภัยของ Scene 0.6.9 ตัดเฉพาะกลุ่ม โหมด TLS ของโบรกเกอร์ มีตัวเลือก ปิด TLS ฝั่งโบรกเกอร์ mTLS" style="max-height:170px"><figcaption><b>ขั้น 1</b> โหมด TLS ของโบรกเกอร์ (กรอบ 2 สีน้ำเงิน)</figcaption></figure>
 <figure><img src="img/steps/s14/s14-crop-tls-board-mark.webp" alt="ป้าย TLS ข้างชื่อบอร์ดในแผงต่อบอร์ด มีเลข ① (ที่อยู่ปิดด้วยกล่องทึบ)" style="max-height:130px"><figcaption><b>ขั้น 2</b> ป้าย TLS ข้างชื่อบอร์ด ①</figcaption></figure>
 </div>
 <div>
@@ -763,8 +763,8 @@ net_icon.color(0xE5484D)
 
 <div class="credit">ภาพจาก BENTO Scene และ BENTO Emulator คู่มือ BENTO Scene บทที่ 9 ตอนที่ 21 และ 44</div>
 
-<div class="shot"><img src="img/steps/s14/s14-crop-tls-mode.webp" alt="กลุ่ม โหมด TLS ของโบรกเกอร์ ในหน้าความปลอดภัยของ Scene มีตัวเลือก ปิด TLS ฝั่งโบรกเกอร์ และ mTLS" style="max-height:340px"></div>
-<div class="credit">ภาพจาก BENTO Scene หน้าความปลอดภัย ตัดเฉพาะกลุ่มโหมด TLS</div>
+<div class="shot"><img src="img/steps/s14/s14-crop-broker-mode.webp" alt="กลุ่ม การเชื่อมต่อ ที่อยู่เหนือกลุ่ม โหมด TLS ของโบรกเกอร์ ในหน้าความปลอดภัยของ Scene 0.6.9" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 หน้าความปลอดภัย กลุ่ม การเชื่อมต่อ ให้เลื่อนลงใต้กลุ่มนี้เพื่อหา โหมด TLS</div>
 
 ---
 
@@ -848,8 +848,8 @@ net_icon.color(0xE5484D)
 <div class="quest" style="font-size:.7em"><b class="lv">ผสมจริง + จำลอง</b> บอร์ดจริงที่เงียบไป ไม่ทำให้ Scene กลับไปใช้ค่าจำลองเอง<br><b>ทำ:</b> ① ทำขั้น C ของหน้า ผสมจริง + จำลอง ให้ Eva Kit ของเราส่งค่าแทนอุปกรณ์ ② หยุดโปรแกรมบน Eva Kit ③ รอ 1 นาที ④ ดูอุปกรณ์ที่แทนไว้: ป้ายยังขึ้น <b>รับจากบอร์ดแล้ว</b> และเกจค้างที่ค่าจริงค่าสุดท้าย ⑤ ในแผง <b>บอร์ดจริงแทนอุปกรณ์</b> กด <b>กลับไปให้ Scene จำลอง</b> ⑥ ดูป้ายกลับเป็น <b>จำลอง</b> ⑦ ตอบ: จอยังดูเหมือนสด จะรู้ได้อย่างไรว่าบอร์ดหายไปแล้ว<br><b>บอร์ดมีปัญหา:</b> ทำ ⑦ เทียบกับตัวนับ <b>ส่งไม่ออก</b> ของ <code>aiot-s12-05-hmi-survives-offline</code> ด้วย <b>Run on Emulator</b><br><b>ผ่านเมื่อ:</b> บันทึก 1 บรรทัด: เวลาที่หยุด ป้ายที่เห็น และวิธีที่จะรู้ว่าบอร์ดหาย (เช่น ดูเวลาของข้อความล่าสุดในแผงข้อความ MQTT หรือให้บอร์ดส่ง heartbeat)</div>
 </div>
 <div class="c40">
-<div class="shot"><img src="img/steps/s02/s02-07-scene-source-column.webp" alt="แผงข้อความ MQTT ของ Scene ตัวกรอง บอร์ด คอลัมน์ที่มาขึ้น บอร์ด" style="max-height:200px"></div>
-<div class="credit">ภาพจาก BENTO Scene คอลัมน์ ที่มา ขึ้น บอร์ด เมื่อค่ามาจากบอร์ดหรือโปรแกรมที่จับคู่ ขึ้น Scene พร้อมป้าย จำลอง เมื่อ Scene สร้างเอง แท็บกรอง ทั้งหมด / บอร์ด / Scene</div>
+<div class="shot"><img src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT ใน Scene คอลัมน์ ที่มา แยกแถว บอร์ด กับ Scene (จำลอง) เลข ① ถึง ③" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Scene ที่ใช้ Emulator แทนบอร์ด (ไม่ใช่ค่าจาก Eva Kit จริง) แสดงเฉพาะคอลัมน์ ที่มา ที่แยกแถวจากบอร์ดกับแถวที่ Scene สร้างเอง ป้าย รับจากบอร์ดแล้ว ไม่อยู่ในภาพนี้</div>
 </div>
 </div>
 
@@ -866,8 +866,8 @@ net_icon.color(0xE5484D)
 </div>
 </div>
 
-<div class="shot"><img src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT ใน Scene คอลัมน์ ที่มา แยก บอร์ด กับ Scene (จำลอง) พร้อมเลข ① ถึง ③" style="max-height:100px"></div>
-<div class="credit">ภาพจาก BENTO Scene แผงข้อความ MQTT คอลัมน์ที่มาบอกว่าค่ามาจากบอร์ดหรือจำลอง</div>
+<div class="shot"><img src="img/steps/s14/s14-crop-broker-mode.webp" alt="กลุ่ม การเชื่อมต่อ ในหน้าความปลอดภัยของ Scene 0.6.9 โหมดโบรกเกอร์ ไม่รับผู้เชื่อมต่อที่ไม่มีรหัสจากเครือข่าย" style="max-height:130px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 หน้าความปลอดภัย โหมดโบรกเกอร์ของ Scene เครื่องที่ถ่ายภาพ เป็นตัวแทนให้ดูว่าโบรกเกอร์เลือกรับใคร ไม่ใช่โบรกเกอร์ห้องเรียน</div>
 
 ---
 
@@ -878,8 +878,8 @@ net_icon.color(0xE5484D)
 <div class="quest" style="font-size:.74em"><b class="lv">หน้างานของกลุ่ม</b> ภารกิจที่เริ่มด้วยเหตุขัดข้อง และจอบอกเองว่าข้อมูลขาด<br><b>ทำ:</b> ① เปิดตัวอย่างของแถวเรา วาง 5 บรรทัดจาก Scene รันบน Emulator ② คลิก <code>on_&lt;id&gt;()</code> ใน OUTLINE ③ แท็บ <b>ภารกิจ</b> เลือกภารกิจของแถวเรา กด <b>เริ่ม</b> ④ ดูจอตอนของพัง ต้องบอกว่าข้อมูลขาด ไม่ใช่ค้างค่าเดิมหรือขึ้น 0 ⑤ กลุ่มที่ไม่มีแถวตรง กด <b>เซนเซอร์หยุดส่ง</b> ระหว่างภารกิจของตัวเอง<br><b>ควรเห็น:</b> การ์ดภารกิจขึ้น ผ่าน ไม่ผ่าน หรือ ยังตัดสินไม่ได้ (ผลกลุ่มเรา โค้ชเฉลยบนจอ)<br><b>บอร์ดมีปัญหา:</b> ไม่กระทบขั้นนี้ ภารกิจตัดสินบน Emulator อยู่แล้ว<br><b>ผ่านเมื่อ:</b> ภาพผลภารกิจ และบอกได้ว่าจอรู้ได้อย่างไรว่าข้อมูลขาด</div>
 
 </div><div class="c40">
-<div class="shot"><img src="img/course/myscene-s14-failsafe.webp" alt="เลข 1 แผง OUTLINE คลิก on_fail_safe_soil เลข 2 โค้ดของ on_fail_safe_soil คืนค่า soil_stale เลข 3 การ์ดภารกิจเซนเซอร์ดินไม่ส่งข้อมูลของ Scene 0.6.9" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 (รุ่นเก่า เลขบรรทัดในภาพไม่ตรงปัจจุบัน) ① OUTLINE ② <code>soil_stale()</code> ③ ผลของรุ่นนี้ โค้ชเฉลยบนจอ</div>
+<div class="shot"><img src="img/steps/s14/s14-crop-failsafe-code.webp" alt="โค้ดของ on_fail_safe_soil คืนค่า soil_stale ในกรอบเลข 2 ใน Scene 0.6.9" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 (รุ่นเก่า เลขบรรทัด 1014 ในภาพไม่ตรงกับตารางหน้าถัดไป) กรอบ ② คือ <code>on_fail_safe_soil()</code> ที่คืน <code>soil_stale()</code></div>
 </div></div>
 
 ---
@@ -904,7 +904,7 @@ net_icon.color(0xE5484D)
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/course/s14-security.webp" alt="หน้าความปลอดภัยของ BENTO Scene 0.6.9 สามจุด โหมดโบรกเกอร์ โหมด TLS และการเข้าถึง Modbus" style="max-height:300px"><figcaption style="font-size:.7em">หน้า <b>ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย</b> เลขในภาพเป็นของหน้านี้: ① ใครเชื่อมต่อได้ ② โหมด TLS ของโบรกเกอร์ (ขั้น 1 เลือกตรงนี้) ③ การเข้าถึง Modbus (ใช้ตอนเตรียมสนาม) IP ถูกปิดไว้</figcaption></figure>
+<figure><img src="img/steps/s14/s14-crop-tls-mode.webp" alt="หน้าความปลอดภัยของ BENTO Scene 0.6.9 ตัดเฉพาะกลุ่ม โหมด TLS ของโบรกเกอร์" style="max-height:300px"><figcaption style="font-size:.7em">หน้า <b>ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย</b> ของ Scene 0.6.9 ตัดเฉพาะกลุ่ม โหมด TLS ของโบรกเกอร์ (ขั้น 1 เลือกตรงนี้ กรอบเลข 2 ในภาพ)</figcaption></figure>
 <figure><img src="img/guide/w50_enrol_card_073_th.webp" alt="หน้า การรับบอร์ดเข้าระบบ ของ Scene 0.7.3 ลายนิ้วมือ CA คำขอที่รออยู่ ช่องระดับกุญแจ ปุ่มรับเข้า ไม่รับ และใบรับรองที่ออกแล้วพร้อมปุ่มถอนสิทธิ์" style="max-height:300px"><figcaption style="font-size:.7em">หน้า <b>การรับบอร์ดเข้าระบบ</b> (ภาพจำลองจากโค้ดหน้าจอของ Scene 0.7.3 บอร์ดในภาพเป็นบอร์ดสมมติ)</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Scene คู่มือ BENTO Scene ตอนที่ 48 และหัวข้อตัวตนของอุปกรณ์</div>
@@ -967,8 +967,8 @@ net_icon.color(0xE5484D)
 <div class="boss" style="color:#37474f;font-size:.66em"><b>ผ่านเมื่อ</b> สาธิตจบภายใน 5:00 ตอนของพัง จอบอกได้เองว่าพังตรงไหน กู้หรือข้ามได้ภายใน 30 วินาที และเปิดคลิปสำรองได้โดยไม่ใช้เน็ต</div>
 <div class="ifnot" style="font-size:.62em"><b>ถ้าไม่เห็นแบบนี้:</b> ของพังแล้วจอไม่บอกอะไร กลับไปกิจกรรม 3 ให้จอขึ้นว่าค่าค้าง <b>บอร์ดมีปัญหา:</b> Run on Emulator ใช้การ์ดปิด Scene <b>ซ้อมคนเดียว</b> ตั้งเวลาปลุกในมือถือไว้กลางการสาธิต เสียงดังเมื่อไรให้ปิด Scene เอง</div>
 
-<div class="shot"><img src="img/steps/s14/s14-crop-poor-screen.webp" alt="จอ Emulator ตอนเน็ตหลุดที่ไม่บอกอะไร ไม่มีป้ายสถานะเน็ตและไม่มีตัวนับ" style="max-height:110px"></div>
-<div class="credit">ภาพจาก BENTO Emulator จอแบบที่ไม่บอกว่าเน็ตหลุด เทียบกับจอที่บอกในหน้า จอแย่ vs จอดี</div>
+<div class="shot"><img src="img/steps/s14/s14-crop-poor-body.webp" alt="จอ Emulator ตอนเน็ตหลุดที่ไม่บอกอะไร ไม่มีป้ายสถานะเน็ตและไม่มีตัวนับ" style="max-height:110px"></div>
+<div class="credit">ภาพจาก BENTO Emulator จอแบบที่ไม่บอกว่าเน็ตหลุด (สำเนาที่แก้ในตัวแก้ไข ตัดป้าย net ออก) เทียบกับจอที่บอกในหน้า จอแย่ vs จอดี</div>
 
 ---
 
@@ -983,7 +983,7 @@ net_icon.color(0xE5484D)
 
 <div class="trio" style="margin-top:.5em">
 <figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอขึ้น SIM NO BROKER"><figcaption style="font-size:.7em">ปิด Scene: ป้าย SIM สีเหลือง</figcaption></figure>
-<figure><img src="img/course/app-stale.webp" alt="แอปขึ้นขาดการติดต่อ ค่าเก่า"><figcaption style="font-size:.7em">ถอดไฟ Eva: "ขาดการติดต่อ" (ภาพโหมดทดลอง ข้อมูลจำลอง)</figcaption></figure>
+<figure><img src="img/steps/s14/s14-crop-eva-missing.webp" alt="จอ reTerminal ใน Emulator ขึ้น Eva: ข้อมูลขาด"><figcaption style="font-size:.7em">ถอดไฟ Eva: จอ reTerminal (BENTO Emulator) ขึ้น "Eva: ข้อมูลขาด"</figcaption></figure>
 <figure><img src="img/course/app-scene-noconn.webp" alt="แอปป้ายหลุด กำลังต่อใหม่"><figcaption style="font-size:.7em">หลุดจาก broker: ป้าย "หลุด กำลังต่อใหม่..." (มือถือไม่มีเน็ตเลย ป้ายขึ้น "ไม่มีเน็ต")</figcaption></figure>
 </div>
 
@@ -1087,4 +1087,5 @@ net_icon.color(0xE5484D)
 
 <div class="chal">DT Test รอบ 2: ตอนเน็ตหลุด ผู้ใช้ของเรารู้ไหมว่าค่าบนจอยังเชื่อได้ ถ้ายังไม่รู้ แก้ข้อนี้ก่อน Demo Day เขียนตามที่เกิดขึ้นจริง ยังไม่รอดก็เขียนว่ายังไม่รอด</div>
 
-<!-- nopic-ok: หน้าสรุปท้ายคาบ เป็นรายการทบทวนและงานส่ง ไม่มีภาพจับจากจอ -->
+<div class="shot"><img src="img/steps/s14/s14-crop-eva-missing.webp" alt="จอ reTerminal ใน Emulator ขึ้น Eva: ข้อมูลขาด" style="max-height:100px"></div>
+<div class="credit">ภาพจาก BENTO Emulator จอ reTerminal ตอน Eva เงียบ ขึ้น "Eva: ข้อมูลขาด"</div>
