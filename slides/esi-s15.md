@@ -1370,8 +1370,8 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 <div class="quest"><b class="lv">ผสมจริง + จำลอง</b> กรรมการเข้าใจว่าส่วนไหนของระบบเป็นบอร์ดจริง<br><b>ทำ:</b> เตรียม 1 ประโยคก่อนสาธิต: ค่า … มาจากบอร์ด ที่เหลือ Scene จำลอง แล้วชี้คอลัมน์ <b>ที่มา</b> ในแผงข้อความ MQTT: แถว <b>บอร์ด</b> มาจากบอร์ด แถว <b>Scene</b> ที่มีป้าย <b>จำลอง</b> Scene สร้างเอง<br><b>ผ่านเมื่อ:</b> กรรมการชี้ได้เองว่าค่าไหนมาจากบอร์ด</div>
 </div>
 <div class="c40">
-<div class="shot"><img src="img/steps/s15/s15-source-column.webp" alt="แผงข้อความ MQTT ของ Scene คอลัมน์ที่มา แท็บกรองบอร์ด" style="max-height:230px"></div>
-<div class="credit">A คอลัมน์ที่มา B แถวจากบอร์ด C บอร์ดในรายการ (BENTO Scene 0.7.3)</div>
+<div class="shot"><img src="img/steps/s15/s15-source-column.webp" alt="Scene กรอบ A คอลัมน์ที่มาในแผงข้อความ MQTT กรอบ B แถวจากบอร์ด กรอบ C บอร์ดในรายการ" style="max-height:230px"></div>
+<div class="credit">A คอลัมน์ที่มา B แถวจากบอร์ด C บอร์ดในรายการ (BENTO Scene 0.7.4)</div>
 </div>
 </div>
 
