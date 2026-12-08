@@ -272,7 +272,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <div class="think"><b>ทายก่อนรัน:</b> ถ้าค่าไม่ขยับเลยสิบวินาที บอร์ดจะส่งอะไรออกไปบ้างไหม</div>
 
-<div class="shot"><img src="img/steps/s05/open-heart.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ชื่อตัวอย่างบนหัวหน้าต่างที่ลิงก์เปิด · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
+<div class="shot"><img src="img/steps/s05/open-heart.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
 <div class="credit">ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น</div>
 
 <div class="play" style="display:block">
@@ -336,7 +336,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ## กิจกรรม 1 ขั้น 1: ต่อ Wi-Fi ครั้งแรก เปิดไฟล์และใส่ Wi-Fi (ต่อ)
 
-<div class="shot"><img src="img/steps/s05/open-wifi.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ชื่อตัวอย่างบนหัวหน้าต่างที่ลิงก์เปิด · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
+<div class="shot"><img src="img/steps/s05/open-wifi.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
 <div class="credit">ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น</div>
 
 <div class="play" style="display:block">
@@ -498,7 +498,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <p><b>ก่อนเริ่ม</b> เตรียมชื่อผู้ใช้ของฉันจากหน้า <code>broker.bentoedge.com/me</code> · ไฟล์นี้ไม่ต่อเน็ต</p>
 
-<div class="shot"><img src="img/steps/s05/open-topic.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ชื่อตัวอย่างบนหัวหน้าต่างที่ลิงก์เปิด · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
+<div class="shot"><img src="img/steps/s05/open-topic.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
 <div class="credit">ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น</div>
 
 <div class="play" style="display:block">
@@ -546,7 +546,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ## กิจกรรม 2 ขั้น 2: ตั้งรูปข้อความ (payload) แล้วแก้ให้เป็นของหน้างาน
 
-<div class="shot"><img src="img/steps/s05/open-payload.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ชื่อตัวอย่างบนหัวหน้าต่างที่ลิงก์เปิด · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
+<div class="shot"><img src="img/steps/s05/open-payload.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
 <div class="credit">ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น</div>
 
 <div class="play" style="display:block">
@@ -750,7 +750,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <p><b>ก่อนเริ่ม</b> ตัวรับจากหน้า "ใช้โบรกเกอร์ห้องเรียน" ยังเปิดค้าง และ IDE ต่อ Eva Kit ไว้ (กิจกรรม 1 ขั้น 2)</p>
 
-<div class="shot"><img src="img/steps/s05/open-pub.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ชื่อตัวอย่างบนหัวหน้าต่างที่ลิงก์เปิด · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
+<div class="shot"><img src="img/steps/s05/open-pub.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
 <div class="credit">ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น</div>
 
 <div class="play" style="display:block">
@@ -845,15 +845,15 @@ Embedded Systems Integration · คาบ 5 / 15
 ```python
 # aiot-s02-01 / aiot-s10-03
 st_wifi.text("1) WiFi        กำลังต่อ " + WIFI_SSID)
-ui.poll()                    # ① ป้ายขึ้นจอก่อน
+ui.poll()                    # A ป้ายขึ้นจอก่อน
 if not wifi.connect(WIFI_SSID, WIFI_PASS):  # บล็อกได้ ~85 วิ
     st_wifi.text("1) WiFi        ต่อไม่ได้")
     raise Stop
 st_wifi.text("1) WiFi        IP " + wifi.ip())
 ```
 
-<div class="shot"><img src="img/dots/s05/ladder-code-marks.webp" alt="จอบันไดสามขั้น เลข 1 ที่แถว WiFi เลข 2 ที่แถว broker ต่อแล้ว เลข 3 ที่ตัวนับส่งไปแล้วกี่ใบ" style="max-height:230px"></div>
-<div class="credit">เลข ① ② ③ ตรงกับกล่องเหลืองด้านขวา · ภาพจาก BENTO Emulator</div>
+<div class="shot"><img src="img/steps/s05/code-ladder.webp" alt="จอบันไดสามขั้น A ที่แถว WiFi B ที่แถว broker ต่อแล้ว C ที่ตัวนับส่งไปแล้วกี่ใบ" style="max-height:230px"></div>
+<div class="credit">ตัวอักษร A B C ตรงกับกล่องเหลืองด้านขวา · ภาพจาก BENTO Emulator</div>
 
 </div>
 <div>
@@ -861,12 +861,12 @@ st_wifi.text("1) WiFi        IP " + wifi.ip())
 ```python
 # aiot-s10-03 (broker.bentoedge.com: TLS พอร์ต 8886)
 ok = mqtt.connect(BROKER, PORT, tls=True,   # PORT = 8886
-                  client_id=CLIENT_ID,   # ② ห้ามซ้ำเพื่อน
+                  client_id=CLIENT_ID,   # B ห้ามซ้ำเพื่อน
                   username=USERNAME, password=PASSWORD,
                   keepalive=60)
 try:
     sent = mqtt.publish(TOPIC, json.dumps(payload))
-except OSError:      # ③ ยังไม่ต่อ = โยน OSError ไม่ใช่คืน False
+except OSError:      # C ยังไม่ต่อ = โยน OSError ไม่ใช่คืน False
     break
 # finally:
 mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกหยุดกลางทาง
@@ -874,11 +874,11 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 
 <div class="dots">
 
-① `st_wifi.text("1) WiFi        IP " + wifi.ip())` (บรรทัด 83) → แถว 1) WiFi ขึ้นเมื่อต่อ Wi-Fi จบ ระหว่างรอจอนิ่ง (ภาพ ①)
+A `st_wifi.text("1) WiFi        IP " + wifi.ip())` (บรรทัด 83) → แถว 1) WiFi ขึ้นเมื่อต่อ Wi-Fi จบ ระหว่างรอจอนิ่ง (ภาพ A)
 
-② `st_broker.text("2) broker      ต่อแล้ว " + BROKER)` (บรรทัด 111) → ขึ้นหลัง connect สำเร็จ · client_id ซ้ำ สองบอร์ดผลัดกันหลุด (ภาพ ②)
+B `st_broker.text("2) broker      ต่อแล้ว " + BROKER)` (บรรทัด 111) → ขึ้นหลัง connect สำเร็จ · client_id ซ้ำ สองบอร์ดผลัดกันหลุด (ภาพ B)
 
-③ `seg.text(str(done))` (บรรทัด 148) → เลข "ส่งไปแล้วกี่ใบ" นับ True ของ publish ยังไม่ใช่ใบที่ถึง (ภาพ ③)
+C `seg.text(str(done))` (บรรทัด 148) → เลข "ส่งไปแล้วกี่ใบ" นับ True ของ publish ยังไม่ใช่ใบที่ถึง (ภาพ C)
 
 </div>
 
@@ -889,7 +889,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 
 ## ลองเล่น LVGL ขั้น 4: จอไม่ค้างระหว่างส่งเน็ต
 
-<div class="shot"><img src="img/steps/s05/open-listen.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ชื่อตัวอย่างบนหัวหน้าต่างที่ลิงก์เปิด · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
+<div class="shot"><img src="img/steps/s05/open-listen.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
 <div class="credit">ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น</div>
 
 <div class="play" style="display:block">
@@ -981,9 +981,72 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 <div class="shot"><img src="img/steps/s05/listen-now.webp" alt="แถบเวลาตั้งแต่ใบล่าสุด และบรรทัดกดปุ่มระหว่างรอ รับได้ 0 ครั้ง" style="max-height:120px"></div>
 <div class="credit">ภาพจาก BENTO Emulator · aiot-s10-05</div>
 
-<div class="tip">LVGL ไม่ปลอดภัยเมื่อหลายงานเรียกพร้อมกัน บอร์ดจึงให้ GFX task บน CM55 แตะคนเดียว ทีม BENTO เคยเจอบอร์ดล้ม (HardFault) เพราะเรียกวาดจากนอก GFX task · <b>ลองบน Eva Kit:</b> <a href="https://ide.bentoedge.com/?example=aiot-s04-17-panel-to-broker" target="_blank"><code>aiot-s04-17-panel-to-broker</code></a> แก้บรรทัด 22 23 26 27 แล้ว <b>Program to Device</b> ลากแถบบนจอระหว่างบอร์ดส่งขึ้น broker ทุก 2 วินาที ส่ง <code>{"cmd":"set","v":80}</code> ไป <code>bento/&lt;ชื่อผู้ใช้&gt;/cmd</code> แถบจะขยับเอง จบแล้วแก้บรรทัด 23 และ 27 กลับ · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
+<div class="tip">LVGL ไม่ปลอดภัยเมื่อหลายงานเรียกพร้อมกัน บอร์ดจึงให้ GFX task บน CM55 แตะคนเดียว ทีม BENTO เคยเจอบอร์ดล้ม (HardFault) เพราะเรียกวาดจากนอก GFX task · ลองบน Eva Kit ต่อในหน้าถัดไป (ทำเพิ่ม)</div>
 
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> กด SW2 แล้วเลขไม่ขึ้น ตรวจว่าโปรแกรมยังรันอยู่ โปรแกรมจบเองเมื่อครบ 600 รอบ กด <b>Program to Device</b> ใหม่ · บอร์ดมีปัญหา: <b>Run on Emulator</b> แล้วดูแถบบนขึ้น running</div>
+
+---
+
+## ลองเล่น (ทำเพิ่ม): แผงบนจอคุยกับ broker
+
+<div class="shot"><img src="img/steps/s05/open-panel.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น</div>
+
+<div class="play" style="display:block">
+<ol class="steps">
+<li><span>IDE: หน้า <b>Welcome</b> คลิกการ์ด <b>PSoC Edge Eval Kit</b></span></li>
+<li><span>Chrome: คลิกลิงก์สีน้ำเงินนี้ <a href="https://ide.bentoedge.com/?example=aiot-s04-17-panel-to-broker" target="_blank" style="color:#0b57d0;text-decoration:underline"><code>aiot-s04-17-panel-to-broker</code></a></span></li>
+<li><span>IDE: กด <b>Open in Python</b></span></li>
+</ol>
+</div>
+
+---
+
+## ลองเล่น (ทำเพิ่ม): แผงบนจอคุยกับ broker (ต่อ 1)
+
+<div class="shot"><img src="img/steps/s05/panel-lines.webp" alt="BENTO IDE: เลข 4 บรรทัด 22 USERNAME · เลข 5 บรรทัด 23 PASSWORD · เลข 6 บรรทัด 26 WIFI_SSID · เลข 7 บรรทัด 27 WIFI_PASS · เลข 8 ปุ่ม Program to Device" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO IDE · กรอบส้มคือค่าที่ต้องแก้</div>
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 3">
+<li><span>IDE: บรรทัด 22 ใส่ชื่อผู้ใช้ใน <code>USERNAME</code></span></li>
+<li><span>IDE: บรรทัด 23 ใส่รหัสผ่านใน <code>PASSWORD</code></span></li>
+<li><span>IDE: บรรทัด 26 ใส่ชื่อ Wi-Fi ใน <code>WIFI_SSID</code></span></li>
+<li><span>IDE: บรรทัด 27 ใส่รหัส Wi-Fi ใน <code>WIFI_PASS</code></span></li>
+<li><span>IDE: กด <b>Program to Device</b> · บอร์ดมีปัญหา: <b>Run on Emulator</b></span></li>
+</ol>
+</div>
+
+---
+
+## ลองเล่น (ทำเพิ่ม): แผงบนจอคุยกับ broker (ต่อ 2)
+
+<div class="shot"><img src="img/steps/s05/panel-cmd.webp" alt="จอจำลองและ MQTT Explorer: เลข 9 แถบค่าที่ตั้ง · เลข 10 ช่อง Topic · เลข 11 กล่องข้อความ · เลข 12 ปุ่ม PUBLISH" style="max-height:430px"></div>
+<div class="credit">ภาพจาก BENTO Emulator และ MQTT Explorer (ข้อความในช่องของภาพมาจากกิจกรรมอื่น พิมพ์ตามขั้น)</div>
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 8">
+<li><span>บอร์ด: ลากแถบ <b>ค่าที่ตั้ง</b> บนจอ ระหว่างบอร์ดส่งขึ้น broker ทุก 2 วินาที</span></li>
+<li><span>MQTT Explorer: ช่อง <b>Topic</b> พิมพ์ <code>bento/&lt;ชื่อผู้ใช้&gt;/cmd</code></span></li>
+<li><span>MQTT Explorer: กล่องข้อความพิมพ์ <code>{"cmd":"set","v":80}</code></span></li>
+<li><span>MQTT Explorer: กด <b>PUBLISH</b></span></li>
+</ol>
+</div>
+
+---
+
+## ลองเล่น (ทำเพิ่ม): แผงบนจอคุยกับ broker (ต่อ 3)
+
+<div class="shot"><img src="img/steps/s05/panel-result.webp" alt="จอจำลองและ BENTO IDE: เลข 13 เลข 80 บนจอ · เลข 14 บรรทัด 23 PASSWORD · เลข 15 บรรทัด 27 WIFI_PASS" style="max-height:430px"></div>
+<div class="credit">ภาพจาก BENTO Emulator และ BENTO IDE</div>
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 12">
+<li><span>จอ Eva Kit (ภาพ: Emulator): ดูแถบขยับเองไปที่ <b>80</b></span></li>
+<li><span>IDE: บรรทัด 23 แก้รหัสผ่านกลับเป็นตัวยึดเดิมของไฟล์ทันที</span></li>
+<li><span>IDE: บรรทัด 27 แก้รหัส Wi-Fi กลับเป็นตัวยึดเดิมของไฟล์</span></li>
+</ol>
+</div>
 
 ---
 
@@ -998,7 +1061,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 
 ## กิจกรรม 4 ขั้น 1: รับคำสั่งกลับจากโน้ตบุ๊ก (ต่อ)
 
-<div class="shot"><img src="img/steps/s05/open-sub.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ชื่อตัวอย่างบนหัวหน้าต่างที่ลิงก์เปิด · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
+<div class="shot"><img src="img/steps/s05/open-sub.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
 <div class="credit">ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น</div>
 
 <div class="play" style="display:block">
@@ -1135,7 +1198,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 
 ## กิจกรรม 4 ขั้น 2: นับว่าถึงจริงกี่ใบ รอบปกติ
 
-<div class="shot"><img src="img/steps/s05/open-sent.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ชื่อตัวอย่างบนหัวหน้าต่างที่ลิงก์เปิด · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
+<div class="shot"><img src="img/steps/s05/open-sent.webp" alt="BENTO IDE: เลข 1 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 2 ลิงก์ตัวอย่างบนหน้านี้ · เลข 3 ปุ่ม Open in Python" style="max-height:340px"></div>
 <div class="credit">ภาพจาก BENTO IDE · เลขในภาพ = เลขขั้น</div>
 
 <div class="play" style="display:block">
@@ -1254,7 +1317,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 # aiot-s10-04-subscribe-command
 mqtt.subscribe(TOPIC_CMD)
 while True:
-    msg = mqtt.get_message()   # ① ถามทุกรอบ ห้ามหลับยาว
+    msg = mqtt.get_message()   # A ถามทุกรอบ ห้ามหลับยาว
     if msg is not None:
         topic, raw = msg       # raw เป็น bytes
         try:
@@ -1265,7 +1328,7 @@ while True:
     time.sleep_ms(LOOP_MS)
 ```
 
-<div class="shot"><img src="img/dots/s05/cmd-get-message.webp" alt="จอรอคำสั่ง topic bento/&lt;ชื่อผู้ใช้&gt;/command (ชื่อผู้ใช้ปิดด้วยแถบดำ) เลข 1 ที่คำสั่งล่าสุด count" style="max-height:100px"></div>
+<div class="shot"><img src="img/steps/s05/code-cmd.webp" alt="จอรอคำสั่ง topic bento/&lt;ชื่อผู้ใช้&gt;/command (ชื่อผู้ใช้ปิดด้วยแถบดำ) A ที่คำสั่งล่าสุด count" style="max-height:100px"></div>
 
 </div>
 <div>
@@ -1275,26 +1338,26 @@ while True:
 mqtt.subscribe(TOPIC_ECHO)     # ฟัง topic ของตัวเอง
 for i in range(1, N + 1):
     if mqtt.publish(TOPIC_ECHO, json.dumps({"seq": i})):
-        claimed += 1           # ② "เราบอกว่าส่งแล้ว"
+        claimed += 1           # B "เราบอกว่าส่งแล้ว"
     t0 = time.ticks_ms()
     while time.ticks_diff(time.ticks_ms(), t0) < 400:
         if mqtt.get_message() is not None:
-            seen += 1          # ③ "กลับมาจริง"
+            seen += 1          # C "กลับมาจริง"
         time.sleep_ms(20)
 ```
 
-<div class="shot"><img src="img/dots/s05/claimed-seen.webp" alt="เลข 2 ที่ publish บอกว่าสำเร็จ 10 เลข 3 ที่เดินทางกลับมาถึงเรา 10" style="max-height:100px"></div>
+<div class="shot"><img src="img/steps/s05/code-claimed.webp" alt="B ที่ publish บอกว่าสำเร็จ 10 C ที่เดินทางกลับมาถึงเรา 10" style="max-height:100px"></div>
 
 </div>
 </div>
 
 <div class="dots">
 
-① `l_last.text("count")` (s10-04 บรรทัด 163) → ช่องคำสั่งล่าสุดขึ้น count เมื่อ get_message ได้ข้อความ ถามไม่ทัน ใบใหม่ทับใบเก่า (ภาพ ①)
+A `l_last.text("count")` (s10-04 บรรทัด 163) → ช่องคำสั่งล่าสุดขึ้น count เมื่อ get_message ได้ข้อความ ถามไม่ทัน ใบใหม่ทับใบเก่า (ภาพ A)
 
-② `seg_claim.text(str(claimed))` (s10-06 บรรทัด 126) → เลขซ้าย "publish() บอกว่าสำเร็จ" (ภาพ ②)
+B `seg_claim.text(str(claimed))` (s10-06 บรรทัด 126) → เลขซ้าย "publish() บอกว่าสำเร็จ" (ภาพ B)
 
-③ `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "เดินทางกลับมาถึงเรา" ไม่เท่าเลขซ้ายเมื่อไร ผลต่างเป็นสีแดง (ภาพ ③)
+C `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "เดินทางกลับมาถึงเรา" ไม่เท่าเลขซ้ายเมื่อไร ผลต่างเป็นสีแดง (ภาพ C)
 
 </div>
 
@@ -1339,11 +1402,12 @@ for i in range(1, N + 1):
 
 ## ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม: ทำแทนบน Emulator กับ Scene (ต่อ 2)
 
-<div class="shot"><img src="img/steps/s05/open-tiny.webp" alt="BENTO IDE: เลข 7 ชื่อตัวอย่าง tiny-tank · เลข 8 ปุ่ม Open in Python" style="max-height:300px"></div>
+<div class="shot"><img src="img/steps/s05/open-tiny.webp" alt="BENTO IDE: เลข 7 การ์ด PSoC Edge Eval Kit ในหน้า Welcome · เลข 8 ลิงก์ tiny-tank บนหน้านี้ · เลข 9 ปุ่ม Open in Python" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO IDE</div>
 
 <div class="play" style="display:block">
 <ol class="steps" style="counter-reset:st 6">
+<li><span>IDE: หน้า <b>Welcome</b> คลิกการ์ด <b>PSoC Edge Eval Kit</b></span></li>
 <li><span>Chrome: คลิกลิงก์สีน้ำเงินนี้ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank" style="color:#0b57d0;text-decoration:underline"><code>tiny-tank</code></a></span></li>
 <li><span>IDE: กด <b>Open in Python</b></span></li>
 </ol>
@@ -1355,11 +1419,11 @@ for i in range(1, N + 1):
 
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s05/fb-ide-9-10.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 9 บรรทัด 1 ถึง 6 ที่เลือกไว้ · เลข 10 5 บรรทัดหลังวาง" style="max-height:380px"></div>
+<div class="shot"><img src="img/steps/s05/fb-ide-9-10.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 10 บรรทัด 1 ถึง 6 ที่เลือกไว้ · เลข 11 5 บรรทัดหลังวาง" style="max-height:380px"></div>
 <div class="credit">ภาพจาก BENTO IDE · IP ถูกปิดไว้</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 8">
+<ol class="steps" style="counter-reset:st 9">
 <li><span>IDE: ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span></li>
 <li><span>IDE: วาง (Ctrl+V · Mac ⌘V) 5 บรรทัดที่คัดลอกจากแผง <b>ต่อบอร์ด</b> ของ Scene ในขั้น 6 ทับบรรทัด 1–6</span></li>
 </ol>
@@ -1373,12 +1437,12 @@ for i in range(1, N + 1):
 
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s05/fb-run-11.webp" alt="BENTO IDE: เลข 11 ปุ่ม Run on Emulator" style="max-height:70px"></div>
-<div class="shot"><img src="img/steps/s05/allow-12.webp" alt="กล่องขออนุญาตของ Chrome: เลข 12 ปุ่ม Allow" style="max-height:300px"></div>
+<div class="shot"><img src="img/steps/s05/fb-run-11.webp" alt="BENTO IDE: เลข 12 ปุ่ม Run on Emulator" style="max-height:70px"></div>
+<div class="shot"><img src="img/steps/s05/allow-12.webp" alt="กล่องขออนุญาตของ Chrome: เลข 13 ปุ่ม Allow" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO IDE ใน Chrome · ชื่อเว็บถูกปิดไว้</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 10">
+<ol class="steps" style="counter-reset:st 11">
 <li><span>IDE: บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b></span></li>
 <li><span>Chrome: ถาม <b>Access other apps and services on this device</b> ให้กด <b>Allow</b></span></li>
 </ol>
@@ -1392,12 +1456,11 @@ for i in range(1, N + 1):
 
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s05/fb-emu-13-14.webp" alt="จอจำลอง: เลข 13 ป้าย LIVE · เลข 14 ปุ่มเปิด/ปิดปั๊ม" style="max-height:210px"></div>
+<div class="shot"><img src="img/steps/s05/fb-emu-13-14.webp" alt="จอจำลอง: เลข 14 ป้าย LIVE · เลข 15 ปุ่มเปิด/ปิดปั๊ม" style="max-height:210px"></div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
-<div class="shot"><img src="img/course/s00-ide-live.webp" alt="BENTO IDE ภาพรวม: บรรทัดที่วางจาก Scene ปุ่ม Run on Emulator ป้าย LIVE และข้อความ connected" style="max-height:270px"></div>
-<div class="credit">ภาพคาบ 1 · ภาพรวมเมื่อต่อสำเร็จ (เลขในภาพนี้เป็นของคาบ 1 ไม่ใช่เลขขั้นของหน้านี้)</div></div>
+</div>
 <div>
-<ol class="steps" style="counter-reset:st 12">
+<ol class="steps" style="counter-reset:st 13">
 <li><span>Emulator: รอป้ายมุมขวาบนของจอจำลองเป็น <b>LIVE</b></span></li>
 <li><span>Emulator: แตะ <b>เปิด/ปิดปั๊ม</b> (ก่อน Stop แตะปิดปั๊มก่อน)</span></li>
 </ol>
@@ -1410,11 +1473,11 @@ for i in range(1, N + 1):
 
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s05/fb-scene-log-15.webp" alt="BENTO Scene: เลข 15 แผงข้อความ MQTT" style="max-height:300px"></div>
+<div class="shot"><img src="img/steps/s05/fb-scene-log-15.webp" alt="BENTO Scene: เลข 16 แผงข้อความ MQTT" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO Scene · แถวในภาพมีของระบบอื่นปนอยู่ ดูแถว tiny/</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 14">
+<ol class="steps" style="counter-reset:st 15">
 <li><span>Scene: ดูแผง <b>ข้อความ MQTT</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> <code>tiny/tank</code> Scene ส่ง <code>{"level":…,"pump":…}</code> · <code>tiny/pump/cmd</code> บอร์ดส่ง <code>{"on":…}</code> · <code>tiny/pump/state</code> Scene ตอบกลับ คำสั่งกับคำตอบมาเป็นคู่</div>
@@ -1577,7 +1640,7 @@ for i in range(1, N + 1):
 
 <div class="play" style="display:block">
 <ol class="steps" style="counter-reset:st 1">
-<li><span>Scene: เมนูซ้ายใต้ <b>การเชื่อมต่อ</b> กด <b>ความปลอดภัย</b> แล้วเลื่อนถึง <b>โหมด TLS ของโบรกเกอร์</b></span></li>
+<li><span>Scene: เมนูซ้ายใต้ <b>การเชื่อมต่อ</b> กด <b>ความปลอดภัย</b></span></li>
 </ol>
 </div>
 
@@ -1590,7 +1653,7 @@ for i in range(1, N + 1):
 
 <div class="play" style="display:block">
 <ol class="steps" style="counter-reset:st 2">
-<li><span>Scene: เลือก <b>TLS ฝั่งโบรกเกอร์</b></span></li>
+<li><span>Scene: ที่หัวข้อ <b>โหมด TLS ของโบรกเกอร์</b> (ยังไม่เห็นให้เลื่อนลง) เลือก <b>TLS ฝั่งโบรกเกอร์</b></span></li>
 </ol>
 </div>
 
@@ -1618,7 +1681,7 @@ for i in range(1, N + 1):
 
 <div class="play" style="display:block">
 <ol class="steps" style="counter-reset:st 4">
-<li><span>Scene: ดูหัวข้อ <b>สถานะ TLS</b> แถว <b>ตอนนี้</b> ต้องขึ้น <b>เปิด TLS ฝั่งโบรกเกอร์</b> (พอร์ตต่างกันทุกเครื่อง ไม่ต้องพิมพ์ลงไฟล์)</span></li>
+<li><span>Scene: ดูหัวข้อ <b>สถานะ TLS</b> แถว <b>ตอนนี้</b> ต้องขึ้น <b>เปิด TLS ฝั่งโบรกเกอร์</b> (พอร์ตต่างกันทุกเครื่อง ในไฟล์ไม่ต้องใส่เลขพอร์ต)</span></li>
 </ol>
 <div class="see"><b>ยังไม่ขึ้น:</b> ยังไม่ได้กด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b> กดอีกครั้งแล้วดูแถวนี้อีกที</div>
 </div>
@@ -1715,7 +1778,7 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 
 <div class="dots">
 
-① <code>mqtt.pair(...)</code> → Scene ขึ้นการ์ด "บอร์ดขอเข้าร่วม" ② ต้องกด "รับเข้า" ภายใน 2 นาที · พอร์ตบนแผ่นรหัสไม่ใช่ 8090: พิมพ์ต่อเป็นค่าที่สาม
+<code>mqtt.pair(...)</code> → Scene ขึ้นการ์ด "บอร์ดขอเข้าร่วม" · ต้องกด "รับเข้า" ภายใน 2 นาที · พอร์ตบนแผ่นรหัสไม่ใช่ 8090: พิมพ์ต่อเป็นค่าที่สาม
 
 </div>
 
@@ -1757,7 +1820,7 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 
 <div class="play" style="grid-template-columns:1.4fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s05/gh-1-2.webp" alt="หน้าไฟล์บน GitHub: เลข 1 ชื่อไฟล์ · เลข 2 ไอคอน Copy raw file" style="max-height:380px"></div>
+<div class="shot"><img src="img/steps/s05/gh-1-2.webp" alt="หน้าไฟล์บน GitHub: เลข 1 ลิงก์ s05_scene_tls_publish.py บนหน้านี้ · เลข 2 ไอคอน Copy raw file" style="max-height:380px"></div>
 <div class="credit">ภาพจาก GitHub</div>
 </div>
 <div>
@@ -1795,13 +1858,13 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 
 <div class="play" style="grid-template-columns:.62fr 1.38fr">
 <div>
-<div class="shot"><img src="img/dots/s05/tls-badge-prefix.webp" alt="แผงต่อบอร์ดของ Scene เลข 1 ที่ป้าย TLS ข้างชื่อ เลข 2 ที่บรรทัด PREFIX tiny ในกล่องคัดลอก" style="max-height:330px"></div>
+<div class="shot"><img src="img/steps/s05/code-tls.webp" alt="แผงต่อบอร์ดของ Scene A ที่ป้าย TLS ข้างชื่อ B ที่บรรทัด PREFIX tiny ในกล่องคัดลอก" style="max-height:330px"></div>
 <div class="credit">ภาพจาก BENTO Scene · บอร์ดทดสอบ tls-watch บน Scene ที่ยังไม่แชร์ ของคุณจะเป็น eva-&lt;เลขโต๊ะ&gt;</div>
 <div class="dots">
 
-① `ok = mqtt.connect(tls=True)` (บรรทัด 122) → ป้าย TLS ข้างชื่อบอร์ดในแผงต่อบอร์ด (ภาพ ①)
+A `ok = mqtt.connect(tls=True)` (บรรทัด 122) → ป้าย TLS ข้างชื่อบอร์ดในแผงต่อบอร์ด (ภาพ A)
 
-② `PREFIX = "tiny/"` (บรรทัด 39) → ค่าเดียวกับบรรทัด PREFIX ในกล่องคัดลอกของ Scene (ภาพ ②)
+B `PREFIX = "tiny/"` (บรรทัด 39) → ค่าเดียวกับบรรทัด PREFIX ในกล่องคัดลอกของ Scene (ภาพ B)
 
 </div>
 </div>
@@ -1810,12 +1873,12 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 ```python
 # sessions/s05-mqtt-mqtts/examples/s05_scene_tls_publish.py
 SCENE_IP = ""          # บรรทัด 37: IP โน้ตบุ๊กที่เปิด Scene (ว่าง = SIM)
-PREFIX = "tiny/"       # ② บรรทัด 39: ถังน้ำเล็ก ไม่ต้องแก้
+PREFIX = "tiny/"       # B บรรทัด 39: ถังน้ำเล็ก ไม่ต้องแก้
 DESK = "00"            # บรรทัด 40: เลขโต๊ะ 2 หลัก
 TOPIC = PREFIX + "dev/" + DEVICE + "/telemetry"  # พื้นที่ของบอร์ดเอง
 if not (hasattr(mqtt, "paired") and mqtt.paired()):
     show_link("LOST")
-ok = mqtt.connect(tls=True)   # ① ที่อยู่ พอร์ต CA จากที่จับคู่ · อยู่ใน try
+ok = mqtt.connect(tls=True)   # A ที่อยู่ พอร์ต CA จากที่จับคู่ · อยู่ใน try
 mqtt.publish(TOPIC, payload)                         # ทุก 5 วินาที
 ```
 
@@ -1971,10 +2034,22 @@ mqtt.publish(TOPIC, payload)                         # ทุก 5 วินา�
 
 ## แยกค่าจริงจาก Eva ออกจากค่าจำลองของ Scene (ผสมจริง + จำลอง ขั้น A)
 
-<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> แยกแถวที่ Eva ส่งจริงออกจากแถวที่ Scene จำลอง<br><b>ทำ:</b> ตอนงานรวมส่งค่าเข้า Scene แล้ว เปิดแผงข้อความ MQTT ฝั่งขวา <b>ที่เน้นดู</b> กด <b>+ ที่มา</b> พิมพ์ <code>บอร์ด</code> กด Enter แล้วลบชิปนั้น ทำซ้ำด้วย <code>scene</code><br><b>ผ่านเมื่อ:</b> บอกได้ว่าแถวไหนค่าจริงจาก Eva และแถวไหน Scene จำลอง</div>
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> แยกแถวที่ Eva ส่งจริงออกจากแถวที่ Scene จำลอง (ทำตอนงานรวมส่งค่าเข้า Scene อยู่)<br><b>ผ่านเมื่อ:</b> บอกได้ว่าแถวไหนค่าจริงจาก Eva และแถวไหน Scene จำลอง</div>
 
-<div class="shot"><img src="img/course/s13-mqtt-source.webp" alt="แผงข้อความ MQTT ของ Scene สองชุด คอลัมน์ที่มา Scene และ บอร์ด" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO Scene แผงข้อความ MQTT · ① แถวที่ Scene จำลอง ② แถวที่บอร์ดส่ง ดูคอลัมน์ที่มา</div>
+<div class="play" style="grid-template-columns:1.2fr 1fr">
+<div>
+<div class="shot"><img src="img/steps/s05/src-filter.webp" alt="BENTO Scene แผงข้อความ MQTT: เลข 1 ปุ่มบอร์ด · เลข 2 คอลัมน์ที่มา · เลข 3 ปุ่ม Scene · เลข 4 ปุ่มทั้งหมด" style="max-height:230px"></div>
+<div class="credit">ภาพจาก BENTO Scene ของระบบอื่น ปุ่มอยู่ที่เดียวกันทุกระบบ</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>Scene: แผง <b>ข้อความ MQTT</b> กดปุ่ม <b>บอร์ด</b></span></li>
+<li><span>Scene: ดูคอลัมน์ <b>ที่มา</b> แถวที่เหลือคือค่าที่ Eva ส่งจริง</span></li>
+<li><span>Scene: กดปุ่ม <b>Scene</b> แถวที่เหลือคือค่าที่ Scene จำลอง</span></li>
+<li><span>Scene: กดปุ่ม <b>ทั้งหมด</b> ให้กลับมาเห็นครบ</span></li>
+</ol>
+</div>
+</div>
 
 <div class="tip">ป้าย <b>จริง</b> / <b>จำลอง</b> และคอลัมน์ <b>ที่มา</b> บอกว่าค่ามาจากไหน ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
 
