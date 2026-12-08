@@ -75,7 +75,7 @@
 
 ### ได้ PLC และ broker จากไหน (ก่อนเรียน BENTO Scene ในคาบ 9)
 
-- PLC วันนี้: **PLC จำลองในไฟล์** (`SCENE_IP` ว่าง) ของ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) และ [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) จอขึ้นป้าย SIM ตารางรีจิสเตอร์เหมือน PLC จริงของ Scene ตัวอย่าง Modbus ทุกตัวไม่มีบน Eva Kit (ค้นไม่เจอบน Eva) เปิดอ่านและรันใน Emulator ได้ โค้ชสาธิตบน reTerminal
+- PLC วันนี้: **PLC จำลองในไฟล์** (`SCENE_IP` ว่าง) ของ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) และ [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) จอขึ้นป้าย SIM ตารางรีจิสเตอร์เหมือน PLC จริงของ Scene ตัวอย่าง Modbus ทุกตัวไม่มีบน Eva Kit (ค้นไม่เจอบน Eva) ลง reTerminal ของเราด้วย Program to Device (บอร์ดมีปัญหา: รันใน Emulator)
 - **PLC จำลองของ Emulator** (ใส่ `SCENE_IP` แล้วกด Run on Emulator) ใช้ใน BENTO Emulator เท่านั้น คนละโรงงานกับ Scene จอบอกว่า "ค่าไม่ตรงชุด" <!-- emu-ok: Emulator-only example -->
 - **PLC ใน BENTO Scene** (พอร์ต Modbus TCP ดูจากแผงต่อบอร์ด) ใช้ในเพิ่มเติม A (โค้ชสาธิตกับ reTerminal) หรือคาบ 9 เป็นต้นไป ต้องเปิดเซิร์ฟเวอร์ Modbus ก่อน เครื่องอื่นอ่านได้อย่างเดียว
 - broker วันนี้: **โบรกเกอร์ห้องเรียน** `broker.bentoedge.com` ตั้งไว้ในไฟล์แล้ว (`USE_CLASS_BROKER = True`) ใช้กับ Eva Kit, reTerminal และ BENTO Emulator (Emulator ต่อผ่าน secure WebSocket ให้เอง) ต้องมีบัญชีของตัวเอง และมีพื้นที่ topic ของตัวเอง `bento/<ชื่อผู้ใช้>/#` ที่คนอื่นอ่านไม่ได้ ห้ามส่งข้อมูลจริงหรือข้อมูลส่วนตัว
@@ -111,14 +111,14 @@
 
   **ควรเห็น** แถบล่างสุดของ BENTO IDE ขึ้น **BENTO RPi (reTerminal)**
 
-  <img src="../../slides/img/steps/s07/s07-st-reg.webp" alt="เลข 5 การ์ดตัวอย่างที่เปิดจากลิงก์ เลข 6 ปุ่ม Open in Python เลข 7 บรรทัด 1 SCENE_IP เลข 8 ปุ่ม Run on Emulator" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-reg.webp" alt="เลข 5 การ์ดตัวอย่างที่เปิดจากลิงก์ เลข 6 ปุ่ม Open in Python เลข 7 บรรทัด 1 SCENE_IP เลข 8 ปุ่ม Run on Emulator" width="560"> <!-- emu-ok: Emulator-only try-it (simulated PLC of the Emulator) -->
 
   *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น*
 
   - **ขั้น 5** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (การ์ดตัวอย่างเปิดในแท็บใหม่)
   - **ขั้น 6** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
   - **ขั้น 7** ใน **BENTO IDE** บรรทัด 1 พิมพ์ `127.0.0.1` ในเครื่องหมายคำพูดของ `SCENE_IP`
-  - **ขั้น 8** ใน **BENTO IDE** เหนือช่องโค้ด กด **▶ Run on Emulator**
+  - **ขั้น 8** ใน **BENTO IDE** เหนือช่องโค้ด กด **▶ Run on Emulator** <!-- emu-ok: Emulator-only try-it (simulated PLC of the Emulator) -->
 
   **ควรเห็น** ตาราง 8 แถว หัวจอขึ้นป้ายเหลือง "PLC 127.0.0.1 ตอบ แต่ค่าไม่ตรงชุด industry" (ป้ายนี้ปกติใน Emulator ไม่ใช่ข้อผิดพลาด)
 
@@ -135,7 +135,7 @@
 
   **ควรเห็น** `batch_target` ค่าดิบ 500 × 100 = 50000 btl ส่วน `power_kw` สองช่อง 16461 37224 รวมเป็น 3.212 kW ป้ายเหลืองเพราะ PLC จำลองของ Emulator คนละโรงงานกับ Scene
 
-  **ถ้าไม่เห็นแบบนี้:** ป้ายเหลืองไม่ใช่ข้อผิดพลาด ถ้าบรรทัดล่าง "ผิดพลาด" เดินขึ้น กด **Stop** แล้ว **▶ Run on Emulator** ใหม่ reTerminal จริงต้องต่อ Scene ตามหน้า "เพิ่มเติม A: ต่อ Scene เปิด Modbus ให้ reTerminal"
+  **ถ้าไม่เห็นแบบนี้:** ป้ายเหลืองไม่ใช่ข้อผิดพลาด ถ้าบรรทัดล่าง "ผิดพลาด" เดินขึ้น กด **Stop** แล้ว **▶ Run on Emulator** ใหม่ reTerminal จริงต้องต่อ Scene ตามหน้า "เพิ่มเติม A: ต่อ Scene เปิด Modbus ให้ reTerminal" <!-- emu-ok: Emulator-only try-it (simulated PLC of the Emulator) -->
 
 - [ ] **③ อ่านกลับยืนยัน:** ปุ่มแค่ขอเขียน ตัวเลขบนจอมาจากการอ่านกลับจาก PLC
 
@@ -605,11 +605,11 @@
 
 **ควรเห็น** บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว `BROKER` กับ `PLC_HOST` เป็น `"127.0.0.1"`
 
-<img src="../../slides/img/steps/s07/s07-st-conn2.webp" alt="เลข 5 ปุ่ม Run on Emulator เลข 6 ปุ่ม Allow ของ Chrome เลข 7 ชื่อบอร์ดจาก Emulator ในแผงต่อบอร์ดของ Scene" width="560">
+<img src="../../slides/img/steps/s07/s07-st-conn2.webp" alt="เลข 5 ปุ่ม Run on Emulator เลข 6 ปุ่ม Allow ของ Chrome เลข 7 ชื่อบอร์ดจาก Emulator ในแผงต่อบอร์ดของ Scene" width="560"> <!-- emu-ok: my-scene mission runs on the Emulator (mode 1) -->
 
 *ภาพจาก BENTO IDE และ BENTO Scene (ระบบถังน้ำเล็ก)*
 
-- **ขั้น 5** ใน **BENTO IDE** เหนือช่องโค้ด กด **▶ Run on Emulator**
+- **ขั้น 5** ใน **BENTO IDE** เหนือช่องโค้ด กด **▶ Run on Emulator** <!-- emu-ok: my-scene mission runs on the Emulator (mode 1) -->
 - **ขั้น 6** ใน **Chrome** ถ้าถาม "Access other apps and services on this device" กด **Allow**
 - **ขั้น 7** สลับไป **BENTO Scene** แผง **ต่อบอร์ด** ดูหัวข้อ **บอร์ด**
 

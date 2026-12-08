@@ -324,6 +324,8 @@ Embedded Systems Integration คาบ 7 / 15
 
 </div>
 
+<!-- nopic-ok: four drawn register-type cards (inline SVG) are the picture of this page -->
+
 ---
 
 ## ทวนจากคาบ 1: รีจิสเตอร์สี่ชนิดของ Modbus นึกถึงแผงหน้าตู้ควบคุม (ต่อ)
@@ -509,7 +511,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="flow"><b>กิจกรรม 1<br>PLC ตัดสินใจเอง</b><i>→</i><b>กิจกรรม 2<br>อ่านตาราง REGISTERS</b><i>→</i><b>กิจกรรม 3<br>Eva → reTerminal</b><i>→</i><b>กิจกรรม 4<br>ข้อมูลขาด + รับทราบ</b><i>→</i><b>งานรวม<br>สายสนามของฉัน</b></div>
 
-<div class="budget"><span>PLC <b>จำลองในไฟล์</b> (<code>SCENE_IP = ""</code>)</span><span>broker <b>broker.bentoedge.com</b> : <b>8886</b> (Eva) และ <b>1884</b> (reTerminal)</span><span><b>DESK</b> = เลขโต๊ะ 2 หลัก</span><span>ผู้อ่าน PLC คือ <b>reTerminal</b> (โค้ชสาธิต เราลองใน Emulator)</span></div>
+<div class="budget"><span>PLC <b>จำลองในไฟล์</b> (<code>SCENE_IP = ""</code>)</span><span>broker <b>broker.bentoedge.com</b> : <b>8886</b> (Eva) และ <b>1884</b> (reTerminal)</span><span><b>DESK</b> = เลขโต๊ะ 2 หลัก</span><span>ผู้อ่าน PLC คือ <b>reTerminal</b> ของเรา (บอร์ดมีปัญหา: Emulator)</span></div>
 
 <div class="chal"><b>ท้าทาย:</b> ใครอธิบายได้ในประโยคเดียวว่าทำไมปั๊มหยุด ทั้งที่แถวคำสั่งปั๊มยังขึ้น "เปิด"? ติดเกิน 5 นาที ใช้คำใบ้ทีละขั้นก่อน แล้วค่อยเรียกโค้ช</div>
 
@@ -681,6 +683,8 @@ Embedded Systems Integration คาบ 7 / 15
 </div>
 
 คำตอบของคำทายในกิจกรรม 2 อยู่ในกรอบนี้: 75 % ส่งเป็น 750 (0x02EE) ช่อง 2 ไบต์เรียงไบต์สูงก่อน (big-endian)
+
+<img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำของตัวอย่าง modbus-tank-pump ที่มีช่องระดับที่ตั้ง" style="height:170px;width:auto;display:block;margin:0 auto;border-radius:6px">
 
 ---
 
