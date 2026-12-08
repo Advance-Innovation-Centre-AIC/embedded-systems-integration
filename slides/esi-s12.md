@@ -682,7 +682,7 @@ const CONFIG = {
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอนิ่งแล้วปุ่มไม่ตอบ ให้กด <b>Program to Device</b> ใหม่ บอร์ดมีปัญหา: เดโมบน Emulator หยุดเองหลัง 30 วินาที ให้กด <b>▶ Run on Emulator</b> ใหม่</div>
 
-<div class="shot"><img src="img/steps/s12/s12-p20b-run-bar.webp" alt="แถบบนของ BENTO Emulator มีปุ่ม Run และ Stop และคำว่า running" style="max-height:200px"><div class="cap">ปุ่ม ▶ Run และ ■ Stop บนแถบของ Emulator ถ้าจอนิ่ง ให้กด Run ใหม่ (ภาพนี้ขึ้นว่า running)</div></div>
+<div class="shot"><img src="img/steps/s12/s12-p20b-run-bar.webp" alt="แถบบนของ BENTO Emulator มีปุ่ม Run และ Stop และคำว่า running" style="max-height:290px"><div class="cap">ปุ่ม ▶ Run และ ■ Stop บนแถบของ Emulator ถ้าจอนิ่ง ให้กด Run ใหม่ (ภาพนี้ขึ้นว่า running)</div></div>
 
 ---
 
@@ -743,9 +743,8 @@ const CONFIG = {
 
 <div class="play">
 <div>
-<div class="duo">
-<figure><img src="img/course/s12-web-count.webp" alt="แถบล่างของ Scene อุปกรณ์ 0 เว็บ 0 ก่อนเปิดแอป อุปกรณ์ 1 เว็บ 1 หลังเปิด ป้ายแอป ต่อแล้ว Scene บนเครื่องนี้"><figcaption>① ก่อนเปิดแอป ② หลังเปิด ③ ป้าย ต่อแล้ว</figcaption></figure>
-<figure><img src="img/course/app-stale.webp" alt="การ์ดค่าจางลง ขอบเส้นประ ขึ้นว่าขาดการติดต่อ 18 วินาที ค่าเก่า"><figcaption>ค่าเงียบ ต้องเห็นแบบนี้ (ภาพจากโหมดทดลองที่ปิดบอร์ดทดลอง ข้อมูลจำลอง)</figcaption></figure>
+<div class="duo" style="grid-template-columns:1fr">
+<figure><img src="img/course/s12-web-count.webp" alt="แถบล่างของ Scene อุปกรณ์ 0 เว็บ 0 ก่อนเปิดแอป อุปกรณ์ 1 เว็บ 1 หลังเปิด ป้ายแอป ต่อแล้ว Scene บนเครื่องนี้" style="max-height:330px;width:auto;max-width:100%"><figcaption>① ก่อนเปิดแอป ② หลังเปิด ③ ป้าย ต่อแล้ว</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO Scene และแม่แบบ Mobile App</div>
 </div>
