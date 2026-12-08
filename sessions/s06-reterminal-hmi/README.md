@@ -484,7 +484,7 @@
 - **ควรเห็น:** มีบรรทัดเครื่องหมายคู่ start กับ end
 - **ถ้าไม่เห็นแบบนี้:** หาไม่เจอ: ค้นคำว่า `HMI Studio:`
 
-<img src="../../slides/img/steps/s06/s06-p23-markers-dots.webp" alt="ตัวแก้ไขกับจอ Emulator มีเลข 1 2 3" width="640">
+<img src="../../slides/img/steps/s06/s06-p35-zoom.webp" alt="บน: ตัวแก้ไขบรรทัด 1 ถึง 7 กรอบ 2 คือบรรทัด 7 edits start ล่างซ้าย: หัวจอใน Emulator เลข 3 ล่างขวา: ป้าย SIM เลข 1" width="640">
 
 ① `SCENE_IP = ""` ป้าย SIM ② `# >>> HMI Studio: edits start` เริ่มช่วงที่ Studio เขียน แก้มือในช่วงนี้จะถูกทับ ③ `_BENTO_EDITS` ตำแหน่งป้ายหัวจอ
 
