@@ -368,7 +368,7 @@ Embedded Systems Integration คาบ 10 / 15
 
 ## ภารกิจระดับกลางตรวจ "ชื่อคำเตือน" ที่บอร์ดส่ง
 
-<div class="fig"><img src="img/guide/gateway_status_th.svg" alt="บอร์ดตัดสินเอง แล้วรายงานทาง gateway/status Scene รับรายงาน ภารกิจอ่านชื่อคำเตือน" style="max-height:200px;background:#fff;width:100%;object-fit:contain"></div>
+<div class="fig"><img src="img/guide/gateway_status_th.svg" alt="บอร์ดตัดสินเอง แล้วรายงานทาง gateway/status Scene รับรายงาน ภารกิจอ่านชื่อคำเตือน" style="max-height:110px;background:#fff;width:100%;object-fit:contain"></div>
 
 <div class="cols">
 <div>
@@ -429,7 +429,6 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="credit">ภาพจอ: pos (basic) logistics elder-care healthcare city-ops (mid) จาก Emulator</div>
 
 ---
-
 <style scoped>table{font-size:.72em} td,th{padding:2px 8px} td img{height:28px !important}</style>
 
 ## เลือกสายของเรา (1/2): ตัวอย่างระดับกลางที่เปิดบน Emulator ได้ทุกคน (ต่อ)
@@ -442,6 +441,17 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 |  | [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `order_fuel` | รันเองแล้วจด |
 | <img src="img/ex/hmi-elder-care-scene-mid.webp" alt="จอบ้านพักผู้สูงอายุ" style="height:34px;filter:none"> | [`hmi-elder-care-scene-mid`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid) | `med_cabinet` ตู้ยาเปิดค้าง | ผ่าน |
 | <img src="img/ex/hmi-healthcare-scene-mid.webp" alt="จอหอผู้ป่วย" style="height:34px;filter:none"> | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) | `fridge_excursion`, `ai_cough_trend` | `ai_cough_trend` ผ่าน, fridge_excursion รันเองแล้วจด |
+
+<div class="shot"><img src="img/steps/s10/s10-crop-half-a.webp" alt="จอ mid ของห้องเย็น บ้านพักผู้สูงอายุ และหอผู้ป่วย" style="max-height:130px"></div>
+<div class="credit">ภาพจอ mid จาก Emulator: logistics, elder-care, healthcare (แถว pos, security, fuel ไม่มีภาพจอในคลัง)</div>
+
+---
+<style scoped>table{font-size:.72em} td,th{padding:2px 8px} td img{height:28px !important}</style>
+
+## เลือกสายของเรา (1/2): ตัวอย่างระดับกลางที่เปิดบน Emulator ได้ทุกคน (ต่อ 2)
+
+| จอ | ตัวอย่างระดับกลาง | ภารกิจ | ผลที่โค้ชรันจริง |
+|---|---|---|---|
 |  | [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) | `pressor_handover` | รันเองแล้วจด |
 | <img src="img/ex/hmi-city-ops-scene-mid.webp" alt="จอศูนย์ปฏิบัติการเมือง" style="height:34px;filter:none"> | [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) | `ambulance_route` รถพยาบาล, `street_flood` | ambulance_route ผ่าน แก้ชื่อแล้วไม่ผ่าน, street_flood รันเองแล้วจด |
 |  | [`hmi-building-scene-mid`](https://ide.bentoedge.com/?example=hmi-building-scene-mid) | `server_room_hot` ห้องเซิร์ฟเวอร์ร้อน | ผ่าน แก้ชื่อแล้วไม่ผ่าน |
@@ -449,16 +459,14 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 |  | [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) | `pm_alert` ฝุ่น PM2.5, `stale_gauge` | `stale_gauge` ผ่าน, pm_alert รันเองแล้วจด |
 | <img src="img/ex/hmi-datacenter-scene-mid.webp" alt="จอห้องเซิร์ฟเวอร์" style="height:34px;filter:none"> | [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) | `hot_spot` จุดร้อนห้องเครื่อง | รันเองแล้วจด |
 
-<div class="shot"><img src="img/steps/s10/s10-crop-lines-b.webp" alt="จอตัวอย่างห้องเซิร์ฟเวอร์ อาคาร พลังงาน ความปลอดภัย และอุปกรณ์การแพทย์" style="max-height:100px"></div>
-<div class="credit">ภาพจอ: datacenter (mid) building energy security medical-devices (basic) จาก Emulator</div>
-
-<!-- dense-ok: ตารางรายการตัวอย่าง 12 แถวที่ผู้เรียนต้องหาแถวของสายตัวเองให้ครบ -->
+<div class="shot"><img src="img/steps/s10/s10-crop-half-b.webp" alt="จอ mid ของศูนย์ปฏิบัติการเมือง และห้องเซิร์ฟเวอร์" style="max-height:130px"></div>
+<div class="credit">ภาพจอ mid จาก Emulator: city-ops, datacenter (แถว medical-devices, building, energy, environment ไม่มีภาพจอในคลัง)</div>
 
 ---
 
 <style scoped>table{font-size:.72em} td,th{padding:2px 8px} td img{height:28px !important}</style>
 
-## เลือกสายของเรา (1/2): ตัวอย่างระดับกลางที่เปิดบน Emulator ได้ทุกคน (ต่อ 2)
+## เลือกสายของเรา (1/2): ตัวอย่างระดับกลางที่เปิดบน Emulator ได้ทุกคน (ต่อ 3)
 
 <div class="no" style="font-size:.7em">ไม่ใช้ทำกิจกรรม: <code>desat_escalation</code>, <code>defrost_mask</code>, <code>tou_dispatch</code>, <code>hmi-cpap-scene-*</code></div>
 
@@ -691,23 +699,36 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="credit">ภาพจาก BENTO Scene ระบบฟาร์มผัก แผงรีจิสเตอร์ PLC</div>
 
 ---
-
 ## กิจกรรม 3 ตรวจจอตามมาตรฐาน 13 ข้อ ดูเฉพาะข้อที่เปลี่ยน
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s09-download-py.webp" alt="แถบเครื่องมือแถวที่สองของ BENTO IDE บอร์ด reTerminal: Program to Device, Install BENTO, ไอคอน Download .py เลข 1" style="max-height:70px"></div>
-<div class="shot"><img src="img/steps/s10/s10-crop-dots-check246.webp" alt="รายงานตรวจครั้งแรก เลข 1 ที่ข้อ 2 เลข 2 ที่ข้อ 4 เลข 3 ที่ข้อ 6" style="max-height:195px"></div>
-<div class="credit">บน: BENTO IDE เลข 1 ตรงกับคำใบ้ 1 ล่าง: รายงานตรวจ เลข 1–3 = บรรทัดโค้ด</div>
+<div class="shot"><img src="img/course/s09-download-py.webp" alt="แถบเครื่องมือแถวที่สองของ BENTO IDE บอร์ด reTerminal: Program to Device, Install BENTO, ไอคอน Download .py เลข 1" style="max-height:100px"></div>
+<div class="credit">BENTO IDE เลข 1 ตรงกับคำใบ้ 1 โค้ดและรายงานอยู่หน้าถัดไป</div>
 </div>
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ตัว mid ของสายเราจะได้ผลต่างจากตัว basic ที่ตรวจในคาบ 6 ข้อไหน</div>
 <ol class="steps">
 <li><span>IDE: ตัวอย่างจากกิจกรรม 1 › <b>Download .py</b> ได้ <code>main.py</code></span></li>
 <li><span>Scene (ระบบเดียวกัน): <b>ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…</b> › เลือก <code>main.py</code></span></li>
-<li><span>วงเฉพาะข้อที่ผลต่างจากคาบ 6 และข้อ 10–13 แล้วหาบรรทัดในโค้ด 2 ข้อ</span></li>
+<li><span>วงเฉพาะข้อที่ผลต่างจากคาบ 6 และข้อ 10–13 แล้วหาบรรทัดของ 2 ข้อนั้นในไฟล์</span></li>
 </ol>
 
+<div class="see"><b>ควรเห็น</b> ข้อ 1–13 ขึ้น PASS / FAIL ข้อ 10–13 ขึ้น "ตรวจตอนรัน" · <b>ผ่านเมื่อ</b> มีภาพผล จด 2 ข้อพร้อมเลขบรรทัด และบอกได้ว่าทำไม "ตรวจตอนรัน" ไม่ใช่ "ผ่าน"</div>
+</div>
+</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ข้อ 2 ขึ้นผลแปลก แปลว่าเปิดระบบผิดก่อนกดตรวจ ② ผลไม่เปลี่ยนหลังแก้ แปลว่าเลือกไฟล์เก่า ดูชื่อไฟล์บรรทัดบนสุด ความหมายทั้ง 13 ข้ออยู่ที่คาบ 6 หน้า "มาตรฐาน Smart HMI 13 ข้อ" </div>
+
+---
+## กิจกรรม 3 ตรวจจอตามมาตรฐาน 13 ข้อ ดูเฉพาะข้อที่เปลี่ยน (ต่อ)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s10/s10-crop-dots-check246.webp" alt="รายงานตรวจครั้งแรก เลข 1 ที่ข้อ 2 เลข 2 ที่ข้อ 4 เลข 3 ที่ข้อ 6" style="max-height:260px"></div>
+<div class="credit">ภาพ: รายงานตรวจของ E17.py (ระบบ industry) เลข 1–3 = บรรทัดโค้ด</div>
+</div>
+<div>
 <p style="font-size:.62em;margin:.1em 0">บรรทัดจาก <code>hmi-industry-scene-basic</code> ไฟล์ mid ของสายคุณมีเลขบรรทัดต่างออกไป ให้ค้นชื่อฟังก์ชันแทน</p>
 
 ```python
@@ -717,18 +738,14 @@ def send():            # 529
     if not L["live"]:  # 530 ข้อ 6 ไม่ส่งค่าจำลองไป Scene
 ```
 
-<div class="see"><b>ควรเห็น</b> ข้อ 1–13 ขึ้น PASS / FAIL ข้อ 10–13 ขึ้น "ตรวจตอนรัน" · <b>ผ่านเมื่อ</b> มีภาพผล จด 2 ข้อพร้อมเลขบรรทัด และบอกได้ว่าทำไม "ตรวจตอนรัน" ไม่ใช่ "ผ่าน"</div>
-</div>
-</div>
-
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ข้อ 2 ขึ้นผลแปลก แปลว่าเปิดระบบผิดก่อนกดตรวจ ② ผลไม่เปลี่ยนหลังแก้ แปลว่าเลือกไฟล์เก่า ดูชื่อไฟล์บรรทัดบนสุด ความหมายทั้ง 13 ข้ออยู่ที่คาบ 6 หน้า "มาตรฐาน Smart HMI 13 ข้อ" </div>
-
 <div class="dots">
 
 ① `PREFIX = "industry/"` → ข้อ 2 (ภาพ ①)
 ② `listen()` → ข้อ 4 (ภาพ ②)
 ③ `if not L["live"]:` → ข้อ 6 (ภาพ ③)
 
+</div>
+</div>
 </div>
 
 ---
