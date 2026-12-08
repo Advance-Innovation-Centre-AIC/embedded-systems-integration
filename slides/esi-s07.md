@@ -1153,11 +1153,11 @@ Embedded Systems Integration คาบ 7 / 15
 
 ```python
 # eva_field_node.py
-ok = mqtt.connect(broker=BROKER, port=BROKER_PORT,  # ① TLS 8886
+ok = mqtt.connect(broker=BROKER, port=BROKER_PORT,  # A TLS 8886
                   username=CRED["user"], password=CRED["pw"], tls=True)
 T_FIELD = PREFIX + DEVICE + "/field"
 def need_send(now, last_at, call, last_call):
-    if call != last_call:           # ② ปุ่มเรียกเปลี่ยน: ส่งทันที
+    if call != last_call:           # B ปุ่มเรียกเปลี่ยน: ส่งทันที
         return True
     return time.ticks_diff(now, last_at) >= SEND_MS
 payload = json.dumps({"dev": DEVICE, "n": L["n"] + 1,
@@ -1168,19 +1168,19 @@ mqtt.publish(T_FIELD, payload)      # สั้นกว่า 255 ไบต์
 </div>
 <div>
 
-<img src="img/steps/s07/s07-p30a-eva.webp" alt="จอ Eva Kit มีจุดเขียว LIVE เลข 1 และบรรทัด ส่งแล้ว 18 ครั้ง ต่อแล้ว ส่งทุก 2 วินาที เลข 2" style="height:250px;width:auto;border-radius:6px">
+<img src="img/steps/s07/s07-p30a-eva.webp" alt="จอ Eva Kit มีจุดเขียว LIVE ตัวอักษร A และบรรทัด ส่งแล้ว 18 ครั้ง ต่อแล้ว ส่งทุก 2 วินาที ตัวอักษร B" style="height:250px;width:auto;border-radius:6px">
 
 </div>
 </div>
 
 <div class="dots">
 
-① `mqtt.connect(... tls=True)` → ต่อ broker แบบเข้ารหัสสำเร็จ จอ Eva ขึ้นจุดเขียว LIVE (ภาพ ①)
-② `mqtt.publish(T_FIELD, payload)` → ส่งขึ้นหัวข้อ …/field จอ Eva แสดงชื่อหัวข้อนั้นและนับ "ส่งแล้ว ... ครั้ง" (ภาพ ②)
+A `mqtt.connect(... tls=True)` → ต่อ broker แบบเข้ารหัสสำเร็จ จอ Eva ขึ้นจุดเขียว LIVE (ภาพ A)
+B `mqtt.publish(T_FIELD, payload)` → ส่งขึ้นหัวข้อ …/field จอ Eva แสดงชื่อหัวข้อนั้นและนับ "ส่งแล้ว ... ครั้ง" (ภาพ B)
 
 </div>
 
-<p>① Eva ต่อแบบเข้ารหัส (<code>tls</code> เป็นคีย์เวิร์ด) ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป รหัสผ่านใช้รหัสบนบัตร (ไม่มีบัตร ขอใหม่ที่ /me) ไม่เขียนลงไฟล์ client id ซ้ำ broker เตะตัวเก่าออก ② ส่งทุก 2 วินาทีแม้ค่านิ่ง ปลายทางจึงรู้ว่ายังอยู่</p>
+<p>A Eva ต่อแบบเข้ารหัส (<code>tls</code> เป็นคีย์เวิร์ด) ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป รหัสผ่านใช้รหัสบนบัตร (ไม่มีบัตร ขอใหม่ที่ /me) ไม่เขียนลงไฟล์ client id ซ้ำ broker เตะตัวเก่าออก B ส่งทุก 2 วินาทีแม้ค่านิ่ง ปลายทางจึงรู้ว่ายังอยู่</p>
 
 ---
 
@@ -1196,29 +1196,29 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
     if not m:
         break
     try:
-        d = json.loads(m[1])          # ④ แปลงข้อความเป็นค่า
+        d = json.loads(m[1])          # D แปลงข้อความเป็นค่า
     except ValueError:   # ข้อความเสีย: ข้ามไป
         continue
     ...
-    V["at"] = time.ticks_ms()     # ③ จดว่าค่ามาเมื่อไร
+    V["at"] = time.ticks_ms()     # C จดว่าค่ามาเมื่อไร
 ```
 
 </div>
 <div>
 
-<img src="img/steps/s07/s07-p30b-ret.webp" alt="จอ reTerminal แสดงวงแหวน 50 เปอร์เซ็นต์ เลข 4 และบรรทัด ค่าล่าสุดเมื่อ 1 วินาทีก่อน เลข 3" style="height:250px;width:auto;border-radius:6px">
+<img src="img/steps/s07/s07-p30b-ret.webp" alt="จอ reTerminal แสดงวงแหวน 50 เปอร์เซ็นต์ ตัวอักษร D และบรรทัด ค่าล่าสุดเมื่อ 1 วินาทีก่อน ตัวอักษร C" style="height:250px;width:auto;border-radius:6px">
 
 </div>
 </div>
 
 <div class="dots">
 
-③ `V["at"] = time.ticks_ms()` → จดเวลาที่ค่ามาถึง จอแสดงเป็น "ค่าล่าสุดเมื่อ 1 วินาทีก่อน" (ภาพ ③)
-④ `json.loads(m[1])` → แปลงข้อความจาก Eva เป็นตัวเลข วงแหวนบนจอจึงขึ้น 50 % ตรงกับที่ Eva วัด (ภาพ ④)
+C `V["at"] = time.ticks_ms()` → จดเวลาที่ค่ามาถึง จอแสดงเป็น "ค่าล่าสุดเมื่อ 1 วินาทีก่อน" (ภาพ C)
+D `json.loads(m[1])` → แปลงข้อความจาก Eva เป็นตัวเลข วงแหวนบนจอจึงขึ้น 50 % ตรงกับที่ Eva วัด (ภาพ D)
 
 </div>
 
-<p>③ เวลาที่จดไว้ใช้ต่อในกิจกรรม 4 เพื่อบอกว่าค่ายังสดไหม</p>
+<p>C เวลาที่จดไว้ใช้ต่อในกิจกรรม 4 เพื่อบอกว่าค่ายังสดไหม</p>
 
 ---
 
@@ -1510,12 +1510,12 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 
 <div class="dots">
 
-① `DESK` ในไฟล์ Eva → เลขโต๊ะต่อท้ายชื่ออุปกรณ์ที่จอ Eva ขึ้น (eva-00) (ภาพ ①)
-② `DESK` ในไฟล์ reTerminal → ต้องเลขเดียวกัน จอจึงขึ้น "รับค่าจาก eva-00 อยู่" (ภาพ ②)
+A `DESK` ในไฟล์ Eva → เลขโต๊ะต่อท้ายชื่ออุปกรณ์ที่จอ Eva ขึ้น (eva-00) (ภาพ A)
+B `DESK` ในไฟล์ reTerminal → ต้องเลขเดียวกัน จอจึงขึ้น "รับค่าจาก eva-00 อยู่" (ภาพ B)
 
 </div>
 
-<img src="img/steps/s07/s07-p40b-desk.webp" alt="ซ้าย: จอ Eva ชื่ออุปกรณ์ eva-00 เลข 1 ขวา: จอ reTerminal บรรทัด รับค่าจาก eva-00 อยู่ เลข 2" style="height:200px;width:auto;border-radius:6px">
+<img src="img/steps/s07/s07-p40b-desk.webp" alt="ซ้าย: จอ Eva ชื่ออุปกรณ์ eva-00 ตัวอักษร A ขวา: จอ reTerminal บรรทัด รับค่าจาก eva-00 อยู่ ตัวอักษร B" style="height:200px;width:auto;border-radius:6px">
 
 ---
 

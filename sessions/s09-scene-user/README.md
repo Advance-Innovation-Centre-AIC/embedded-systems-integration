@@ -127,11 +127,11 @@
 | `hmi-pos-scene-basic` | `fridge_door` | `fridge_door_open` ภายใน 4 นาทีในระบบ | `alarms()` 393–394 | ผ่าน |
 | ตัวอย่างอื่น (farm, healthcare, medical-devices, machine-control, environment, datacenter, fuel-station) | ดูแท็บภารกิจ | ดูในแท็บภารกิจของ Scene | ค้นชื่อ alarm ในโค้ด | โค้ชเฉลยบนจอ |
 
-<img src="../../slides/img/steps/s09/s09-crop-air-med-marks.webp" alt="เลข 1 ข้อตรวจ air_low ภายใน 15 วินาที ผ่าน เลข 2 ข้อตรวจ med_cabinet_open ผ่าน" width="720">
+<img src="../../slides/img/steps/s09/s09-crop-air-med-marks.webp" alt="A ข้อตรวจ air_low ภายใน 15 วินาที ผ่าน B ข้อตรวจ med_cabinet_open ผ่าน" width="720">
 
-① `on_air_low()` บรรทัด 442–444 แจ้ง `air_low` แล้วข้อตรวจในภาพ ① ขึ้นผ่านภายใน 15 วินาที
+A `on_air_low()` บรรทัด 442–444 แจ้ง `air_low` แล้วข้อตรวจในภาพ A ขึ้นผ่านภายใน 15 วินาที
 
-② `a.append("med_cabinet_open")` บรรทัด 621 แจ้ง `med_cabinet_open` แล้วข้อตรวจในภาพ ② ขึ้นผ่าน
+B `a.append("med_cabinet_open")` บรรทัด 621 แจ้ง `med_cabinet_open` แล้วข้อตรวจในภาพ B ขึ้นผ่าน
 
 <img src="../../slides/img/course/s09-mission-air-low-pass.webp" alt="การ์ดภารกิจ Compressed air low ขึ้น Pass every check held in 2.2 s" width="520"> <img src="../../slides/img/course/s09-mission-med-cabinet-pass.webp" alt="การ์ดภารกิจ The medication cabinet is left open ขึ้น Pass every check held in 3.6 s" width="520">
 
@@ -475,23 +475,23 @@
 
   **เช็กหลังวาง:** บรรทัด 1 คือ `BROKER = "127.0.0.1"` และมี `PREFIX` บรรทัดเดียว
 
-  <img src="../../slides/img/steps/s09/s09-p28-industry-line-sim-0073.webp" alt="จอสายบรรจุขวด PET บน Emulator เลข 1 ชื่อสาย เลข 2 ป้าย SIM PLC NOT THIS LINE" width="720">
+  <img src="../../slides/img/steps/s09/s09-p28-industry-line-sim-0073.webp" alt="จอสายบรรจุขวด PET บน Emulator A ชื่อสาย B ป้าย SIM PLC NOT THIS LINE" width="720">
 
-  ① ชื่อสายบนหัวจอ ② **SIM PLC NOT THIS LINE** คือ Emulator ที่ไม่จับคู่อ่าน PLC จำลองของตัวเอง ไม่ใช่ของสายนี้ จอเป็น SIM ปกติในขั้นนี้
+  A ชื่อสายบนหัวจอ B **SIM PLC NOT THIS LINE** คือ Emulator ที่ไม่จับคู่อ่าน PLC จำลองของตัวเอง ไม่ใช่ของสายนี้ จอเป็น SIM ปกติในขั้นนี้
 
-  <img src="../../slides/img/steps/s09/s09-p30-system-name-0073.webp" alt="เลข 2 ปุ่ม System เขียน PET Bottling Line" width="300"> <img src="../../slides/img/steps/s09/s09-p30-boards-waiting-0073.webp" alt="เลข 3 บอร์ด bento-industry-3level-emu ใต้หัวข้อ Boards ต่อแล้ว รอค่าแรก" width="640">
+  <img src="../../slides/img/steps/s09/s09-p30-system-name-0073.webp" alt="C ปุ่ม System เขียน PET Bottling Line" width="300"> <img src="../../slides/img/steps/s09/s09-p30-boards-waiting-0073.webp" alt="D บอร์ด bento-industry-3level-emu ใต้หัวข้อ Boards ต่อแล้ว รอค่าแรก" width="640">
 
-  ภาพจาก BENTO Scene 0.7.3 (ป้ายอังกฤษ) ยังไม่แชร์ ② ชื่อระบบต้องตรงกับสาย ① บนจอ ③ ชื่อบอร์ดขึ้นใต้ **บอร์ด** ต่อแล้วแต่ยังรอค่าแรก
+  ภาพจาก BENTO Scene 0.7.3 (ป้ายอังกฤษ) ยังไม่แชร์ C ชื่อระบบต้องตรงกับสาย ① บนจอ D ชื่อบอร์ดขึ้นใต้ **บอร์ด** ต่อแล้วแต่ยังรอค่าแรก
 - **ผ่านเมื่อ (โค้ชดู):** สายบนหัวจอตรงกับระบบใน Scene และชื่อบอร์ดขึ้นใต้ **บอร์ด** ว่าต่อแล้ว
 - **อ่านโค้ด (`hmi-industry-scene-basic`):** ตัวอย่างรู้เองว่าจับคู่แล้วหรือยัง
 
-  <img src="../../slides/img/steps/s09/s09-crop-paired-live-sim.webp" alt="เลข 1 ชื่อบอร์ดในแผงต่อบอร์ด เลข 2 ป้าย LIVE เลข 3 ป้าย SIM NO BROKER" width="720">
+  <img src="../../slides/img/steps/s09/s09-crop-paired-live-sim.webp" alt="A ชื่อบอร์ดในแผงต่อบอร์ด B ป้าย LIVE C ป้าย SIM NO BROKER" width="720">
 
-  ① `link_id = None if paired else CLIENT` ยังไม่จับคู่ บอร์ดเข้า broker ด้วยชื่อจาก `CLIENT` แผงต่อบอร์ดขึ้นชื่อนั้น (ภาพ ① จากตัวอย่างพี่น้อง `hmi-industry-3level-reterminal`)
+  A `link_id = None if paired else CLIENT` ยังไม่จับคู่ บอร์ดเข้า broker ด้วยชื่อจาก `CLIENT` แผงต่อบอร์ดขึ้นชื่อนั้น (ภาพ A จากตัวอย่างพี่น้อง `hmi-industry-3level-reterminal`)
 
-  ② `listen()` รับค่าจาก Scene แล้วป้ายเป็น **LIVE** (ภาพ ② จอ reTerminal ระบบสภาพอากาศ ป้ายแบบเดียวกัน)
+  B `listen()` รับค่าจาก Scene แล้วป้ายเป็น **LIVE** (ภาพ B จอ reTerminal ระบบสภาพอากาศ ป้ายแบบเดียวกัน)
 
-  ③ `if not L["live"]:` ยังจำลองอยู่จะไม่ส่งค่าไปหลอก Scene ป้ายขึ้น **SIM NO BROKER** เมื่อตั้ง `BROKER` แล้วแต่ต่อไม่ถึง (ภาพ ③)
+  C `if not L["live"]:` ยังจำลองอยู่จะไม่ส่งค่าไปหลอก Scene ป้ายขึ้น **SIM NO BROKER** เมื่อตั้ง `BROKER` แล้วแต่ต่อไม่ถึง (ภาพ C)
 - **ลงบอร์ด (reTerminal):** บอร์ดจริงต้องใช้ Scene ที่แชร์ และทำการ์ดจับคู่ reTerminal ก่อน ภารกิจยังตัดสินบน Emulator
 
   13) IDE: แถบบนสุด กด **Welcome**
@@ -526,13 +526,13 @@
 - **สายอื่น:** ฟาร์มเทียบ `hmi-farm-scene-basic` กับ `hmi-farm-3level-reterminal` อาคารเทียบ `hmi-building-scene-basic` กับ `hmi-building-3level-reterminal`
 - **คำถาม:** อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร
 - **ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):** คนตาบอดสีอ่านจอได้ ลดความเสี่ยงด้านความปลอดภัย. เห็นด้วยไหม เพราะอะไร
-<img src="../../slides/img/ex/hmi-industry-scene-basic.webp" alt="ก่อน จอ hmi-industry-scene-basic ตัวนับเตือนเป็นตัวหนังสือสีแดง" width="480"> <img src="../../slides/img/steps/s09/s09-pair-1-hmi-emulator.webp" alt="หลัง จอ hmi-industry-3level-reterminal ตัวนับเตือนมีรูปทรงคู่เลข เลข 1 ชื่อสาย" width="480">
+<img src="../../slides/img/ex/hmi-industry-scene-basic.webp" alt="ก่อน จอ hmi-industry-scene-basic ตัวนับเตือนเป็นตัวหนังสือสีแดง" width="480"> <img src="../../slides/img/steps/s09/s09-pair-1-hmi-emulator.webp" alt="หลัง จอ hmi-industry-3level-reterminal ตัวนับเตือนมีรูปทรงคู่เลข A ชื่อสาย" width="480">
 
-ซ้ายคือก่อน ขวาคือหลัง (① คือชื่อสาย ใช้ในงานรวม)
+ซ้ายคือก่อน ขวาคือหลัง (A คือชื่อสาย ใช้ในงานรวม)
 
-<img src="../../slides/img/steps/s09/s09-crop-alarm-corners.webp" alt="เลข 1 ตัวนับเตือนของจอก่อน เลข 2 ตัวนับเตือนของจอหลัง" width="720">
+<img src="../../slides/img/steps/s09/s09-crop-alarm-corners.webp" alt="A ตัวนับเตือนของจอก่อน B ตัวนับเตือนของจอหลัง" width="720">
 
-① จอ **ก่อน**: สามระดับเป็นคำสีแดงสีเดียว ② จอ **หลัง**: แต่ละระดับมีรูปทรงของตัวเองคู่เลข
+A จอ **ก่อน**: สามระดับเป็นคำสีแดงสีเดียว B จอ **หลัง**: แต่ละระดับมีรูปทรงของตัวเองคู่เลข
 
 ที่มา: สีเทาเป็นปกติ ABB (2017) และ ASM Consortium ห้ามใช้สีอย่างเดียว WCAG 1.4.1 ตัวเลขจากผู้ผลิต (ABB 2017): ผู้ควบคุมที่ใช้จอแบบ high-performance HMI มีโอกาสเห็นความผิดปกติก่อนสัญญาณเตือนมากกว่าราว 5 เท่า ABB อ้างงานวิจัยที่ไม่ระบุชื่อ [ABB, Four pillars of operator effectiveness (2017)](https://library.e.abb.com/public/586c4f81ad7c481399ca9ff22a38d966/2VAA008549_Four%20pillars%20of%20operator%20effectiveness_082017.pdf)
 
@@ -584,9 +584,9 @@
 - **ทำ:** ฟาร์มผัก: ตัวอย่าง `hmi-farm-scene-basic` ฟังหัวข้อ `farm/field/soil1` ค่าอยู่ใต้คีย์ `soil` สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์
 - **ควรเห็น:** แถว `farm/field/soil1` ในแผงข้อความ MQTT ช่อง **ที่มา** เป็น **Scene** แบบแถวในภาพ (`T_SOIL` บรรทัด 80 ของ `hmi-farm-scene-basic`) ส่วนแถวที่บอร์ดส่ง ช่อง **ที่มา** เป็น **บอร์ด**
 
-  <img src="../../slides/img/steps/s09/s09-crop-mqtt-source-farm.webp" alt="แผงข้อความ MQTT เลข 1 คอลัมน์ที่มา ทุกแถวเป็น Scene" width="720">
+  <img src="../../slides/img/steps/s09/s09-crop-mqtt-source-farm.webp" alt="แผงข้อความ MQTT A คอลัมน์ที่มา ทุกแถวเป็น Scene" width="720">
 
-  ① คอลัมน์ **ที่มา** ทุกแถวเป็น Scene (ภาพเป็นหัวข้อ `farm/gh/…` ไม่ใช่ `farm/field/soil1`)
+  A คอลัมน์ **ที่มา** ทุกแถวเป็น Scene (ภาพเป็นหัวข้อ `farm/gh/…` ไม่ใช่ `farm/field/soil1`)
 
 - **ผ่านเมื่อ:** ชี้ได้ว่าค่าดิน (หรือค่าของสายตัวเอง) บนจอมาจากหัวข้อไหน และช่อง ที่มา เป็น Scene คือ Scene สร้างเอง ไม่ใช่บอร์ด
 - **บอร์ดมีปัญหา: Run on Emulator** ตัวอย่างเดียวกัน แล้วดูแถวเดียวกันในแผงข้อความ
@@ -597,9 +597,9 @@
 - **ทำ:** Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียนทำหน้าที่เดียวกับการ์ด **ห้องร่วม** ในกิจกรรม 4 คือเป็นจุดกลางที่ทุกเครื่องมาพบกัน วันนี้ใช้ broker ของ Scene ค่าต่อไปนี้ใช้เมื่อโค้ชบอกให้ใช้โบรกเกอร์ห้องเรียน ทางหลักคือ TLS พอร์ต `8886` (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป และต่อได้เฉพาะ `broker.bentoedge.com` โฮสต์อื่นยังขึ้น `no CA from pairing` เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต `1884` (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) รูปแบบเต็มอยู่ในลิงก์ "ค่าที่ต้องใช้" ด้านล่าง
 - **ผ่านเมื่อ:** บอกได้ว่าข้อมูลของงานผ่าน broker ของ Scene ที่จับคู่
 
-  <img src="../../slides/img/steps/s09/s09-crop-room-card.webp" alt="ตัวช่วยตั้งค่า เลข 1 การ์ดห้องร่วม" width="720">
+  <img src="../../slides/img/steps/s09/s09-crop-room-card.webp" alt="ตัวช่วยตั้งค่า A การ์ดห้องร่วม" width="720">
 
-  ① การ์ด **ห้องร่วม** ในตัวช่วยตั้งค่า
+  A การ์ด **ห้องร่วม** ในตัวช่วยตั้งค่า
 
 - **อ่านต่อ:** [ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้](../../tracks/CLASS_BROKER_th.md)
 
@@ -612,9 +612,9 @@
   - จับคู่บอร์ดของกลุ่มตามการ์ดจับคู่
   - ให้ชื่อบอร์ดขึ้นในแผงต่อบอร์ด แล้วทำ 4 ขั้นในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md) กับตัวอย่างของกลุ่มบน Emulator ให้ภารกิจตัดสิน
 
-  <img src="../../slides/img/course/myscene-s09-ret.webp" alt="เลข 1 แถวบอร์ด bento-farm-mid บรรทัดสถานะถูกปิด เลข 2 ภารกิจเติมน้ำอัตโนมัติ ผ่าน ครบทุกข้อใน 3 นาที 0 วินาที" width="560">
+  <img src="../../slides/img/course/myscene-s09-ret.webp" alt="A แถวบอร์ด bento-farm-mid บรรทัดสถานะถูกปิด B ภารกิจเติมน้ำอัตโนมัติ ผ่าน ครบทุกข้อใน 3 นาที 0 วินาที" width="560">
 
-  *ภาพจาก BENTO Scene รุ่นก่อน ฟาร์มผัก ใช้ดูหน้าตาเท่านั้น ไม่ใช่ผลจากบอร์ดจริง ① แถวบอร์ดในแผงต่อบอร์ด (บรรทัดสถานะถูกปิด) ② การ์ดผลภารกิจเติมน้ำอัตโนมัติ ผ่าน ผลของกลุ่มเรา โค้ชเฉลยบนจอ*
+  *ภาพจาก BENTO Scene รุ่นก่อน ฟาร์มผัก ใช้ดูหน้าตาเท่านั้น ไม่ใช่ผลจากบอร์ดจริง A แถวบอร์ดในแผงต่อบอร์ด (บรรทัดสถานะถูกปิด) B การ์ดผลภารกิจเติมน้ำอัตโนมัติ ผ่าน ผลของกลุ่มเรา โค้ชเฉลยบนจอ*
 
   | ภารกิจกลุ่มที่เลือกได้ | ตัวอย่างเริ่มต้น |
   |---|---|

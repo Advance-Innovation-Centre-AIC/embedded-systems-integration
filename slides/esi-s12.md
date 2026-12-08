@@ -426,24 +426,24 @@ Embedded Systems Integration คาบ 12 จาก 15
 ```javascript
 // app.js ส่วนที่ 1 (ย่อ)
 const CONFIG = {
-  TITLE: "หน้างานของฉัน",   // ① ชื่อบนหัวแอป
-  PREFIX: "elder/",         // ② คำนำหน้าของระบบใน Scene มี / ปิดท้าย
-  DEVICE: "eva-07",         // ② ชื่อบอร์ด (เลขโต๊ะ)
+  TITLE: "หน้างานของฉัน",   // A ชื่อบนหัวแอป
+  PREFIX: "elder/",         // B คำนำหน้าของระบบใน Scene มี / ปิดท้าย
+  DEVICE: "eva-07",         // B ชื่อบอร์ด (เลขโต๊ะ)
   RET: "ret-07", RELAY: true, // โหมด scene: ส่งต่อให้ reTerminal
-  VALUE_KEY: "level",       // ③ คีย์ใน telemetry ต้องตรงกับ Eva Kit
+  VALUE_KEY: "level",       // C คีย์ใน telemetry ต้องตรงกับ Eva Kit
   VALUE_TH: "ค่าที่วัด", UNIT: "%",
   THEME: "care", VISUAL: "gauge", // สีของหน้างาน · หน้าปัดหรือถัง
   STALE_S: 15,              // เงียบเกินนี้ = ขาดการติดต่อ
   ACK_WAIT_MS: 5000,        // รอคำตอบของคำสั่งนานสุด
   SCENE_TOPICS: [],         // ไม่บังคับ เช่น ["elder/alarms"]
-  CLASS_USER: "<ชื่อผู้ใช้>", // ④ ชื่อผู้ใช้ (รหัสผ่านพิมพ์ในแอป)
+  CLASS_USER: "<ชื่อผู้ใช้>", // D ชื่อผู้ใช้ (รหัสผ่านพิมพ์ในแอป)
   BROKERS: { demo, scene, bridge, class },   // เริ่มที่ class
 };
 ```
 
 </div>
 <div>
-<div class="shot"><img src="img/steps/s12/s12-p09-config-marks.webp" alt="หัวแอปของแม่แบบ มีเลข 1 ที่ชื่อหน้างาน เลข 2 ที่บรรทัดชื่อบอร์ด เลข 3 ที่ตัวเลขของการ์ดค่าที่วัด" style="max-height:300px"><div class="cap">ภาพจากโหมดทดลอง เลขแดงตรงกับกล่องเหลืองด้านล่าง</div></div>
+<div class="shot"><img src="img/steps/s12/s12-p09-config-marks.webp" alt="หัวแอปของแม่แบบ มีตัวอักษร A ที่ชื่อหน้างาน B ที่บรรทัดชื่อบอร์ด C ที่ตัวเลขของการ์ดค่าที่วัด" style="max-height:300px"><div class="cap">ภาพจากโหมดทดลอง ตัวอักษรในภาพตรงกับกล่องเหลืองด้านล่าง</div></div>
 </div>
 </div>
 
@@ -451,13 +451,13 @@ const CONFIG = {
 
 <div class="dots">
 
-① `TITLE: "หน้างานของฉัน"` → เปลี่ยนชื่อใหญ่บนหัวแอป
-② `DEVICE` กับ `PREFIX` → เปลี่ยนบรรทัดเล็กใต้ชื่อ (และหัวข้อท้ายหน้า)
-③ `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่ง Eva Kit ตัวเลขในการ์ดนี้จะว่างตลอด
+A `TITLE: "หน้างานของฉัน"` → เปลี่ยนชื่อใหญ่บนหัวแอป
+B `DEVICE` กับ `PREFIX` → เปลี่ยนบรรทัดเล็กใต้ชื่อ (และหัวข้อท้ายหน้า)
+C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่ง Eva Kit ตัวเลขในการ์ดนี้จะว่างตลอด
 
 </div>
 
-<p>④ <code>CLASS_USER</code> ไม่อยู่ในภาพนี้ เป็นชื่อผู้ใช้โบรกเกอร์ห้องเรียน กรอกเองในไฟล์ (กิจกรรมทางเลือก)</p>
+<p>D <code>CLASS_USER</code> ไม่อยู่ในภาพนี้ เป็นชื่อผู้ใช้โบรกเกอร์ห้องเรียน กรอกเองในไฟล์ (กิจกรรมทางเลือก)</p>
 
 ---
 
@@ -561,7 +561,7 @@ const CONFIG = {
 
 <p style="font-size:.7em;margin:.1em 0">บอร์ดคุยกับ broker ทาง TCP แต่เบราว์เซอร์คุยได้แค่ WebSocket จึงต่อที่พอร์ต MQTT บวก 6200 ทาง <code>/mqtt</code> reTerminal ฟังหัวข้อของ Eva Kit ตรง ๆ ไม่ได้ แอปบนโน้ตบุ๊ก Scene จึงส่งสำเนาให้ที่ <code>dev/ret-07/in/eva</code></p>
 
-<div class="shot"><img src="img/steps/s12/s12-p12b-scene-count.webp" alt="แถบล่างของ Scene ช่องเว็บ 0 ก่อนเปิดแอป และช่องเว็บ 1 หลังเปิดแอป" style="max-height:130px"><div class="cap">ภาพจริงจาก BENTO Scene: ① ช่อง เว็บ ก่อนเปิดแอป ② ช่อง เว็บ หลังเปิดแอปโหมด scene แอปที่ต่อเข้ามาถูกนับเป็นเว็บ 1 เครื่อง</div></div>
+<div class="shot"><img src="img/steps/s12/s12-p12b-scene-count.webp" alt="แถบล่างของ Scene ช่องเว็บ 0 ก่อนเปิดแอป และช่องเว็บ 1 หลังเปิดแอป" style="max-height:130px"><div class="cap">ภาพจริงจาก BENTO Scene: A ช่อง เว็บ ก่อนเปิดแอป B ช่อง เว็บ หลังเปิดแอปโหมด scene แอปที่ต่อเข้ามาถูกนับเป็นเว็บ 1 เครื่อง</div></div>
 
 ---
 
@@ -580,7 +580,7 @@ const CONFIG = {
 
 <div class="credit">แถบขาวใต้การ์ดเป็นภาพประกอบเทียบกัน ไม่ใช่ตัวเลขที่วัดได้ หัวข้อตามสัญญาคาบ 11 ทางต่อตามคู่มือ BENTO Scene บทที่ 7 ต่อบอร์ด และภาคผนวก สะพานไปยังโบรกเกอร์ภายนอก</div>
 
-<div class="shot"><img src="img/steps/s12/s12-p13-app-route.webp" alt="หัวแอปบอกเส้นทางที่ต่ออยู่ Scene บนเครื่องนี้ และป้ายต่อแล้ว" style="max-height:150px"><div class="cap">① ชื่อทางที่แอปต่ออยู่ ② ป้ายสถานะการต่อ ในภาพคือทาง scene</div></div>
+<div class="shot"><img src="img/steps/s12/s12-p13-app-route.webp" alt="หัวแอปบอกเส้นทางที่ต่ออยู่ Scene บนเครื่องนี้ และป้ายต่อแล้ว" style="max-height:150px"><div class="cap">A ชื่อทางที่แอปต่ออยู่ B ป้ายสถานะการต่อ ในภาพคือทาง scene</div></div>
 
 ---
 
@@ -652,7 +652,7 @@ const CONFIG = {
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เปิด Scene แล้วป้ายยังเป็น "หลุด กำลังต่อใหม่..." แปลว่าพอร์ตใน <code>url</code> ยังเป็นค่าเดิมของแม่แบบ (<code>app.js</code> บรรทัด 54) แก้ในกิจกรรม 2 ขั้น 1–3 เลขพอร์ตของเครื่องเราไม่ตรงกับในภาพเป็นเรื่องปกติ</div>
 
-<div class="shot"><img src="img/steps/s12/s12-p15-wsline-zoom.webp" alt="ช่องต่อบอร์ดของ Scene ซูมที่บรรทัด WebSocket ws://127.0.0.1 ตามด้วยพอร์ตและ /mqtt" style="max-height:230px"><div class="cap">① บรรทัด WebSocket ในแผง ต่อบอร์ด ของ Scene พอร์ตของเครื่องเราไม่ตรงกับภาพเป็นเรื่องปกติ</div></div>
+<div class="shot"><img src="img/steps/s12/s12-p15-wsline-zoom.webp" alt="ช่องต่อบอร์ดของ Scene ซูมที่บรรทัด WebSocket ws://127.0.0.1 ตามด้วยพอร์ตและ /mqtt" style="max-height:230px"><div class="cap">A บรรทัด WebSocket ในแผง ต่อบอร์ด ของ Scene พอร์ตของเครื่องเราไม่ตรงกับภาพเป็นเรื่องปกติ</div></div>
 
 ---
 
@@ -722,7 +722,7 @@ const CONFIG = {
 
 <div class="credit">ภาพจากแม่แบบ Mobile App และ BENTO Scene คู่มือ BENTO Scene พื้นฐานที่ 3</div>
 
-<div class="shot"><img src="img/steps/s12/s12-p17-mqtt-panel.webp" alt="แผงข้อความ MQTT ของ Scene ที่ด้านล่างจอ มีแถวหัวข้อ tiny และข้อมูล level" style="max-height:230px"><div class="cap">① แผง ข้อความ MQTT ด้านล่างของ Scene (ต้องเปิดแผงช่างก่อน)</div></div>
+<div class="shot"><img src="img/steps/s12/s12-p17-mqtt-panel.webp" alt="แผงข้อความ MQTT ของ Scene ที่ด้านล่างจอ มีแถวหัวข้อ tiny และข้อมูล level" style="max-height:230px"><div class="cap">A แผง ข้อความ MQTT ด้านล่างของ Scene (ต้องเปิดแผงช่างก่อน)</div></div>
 
 ---
 
@@ -762,7 +762,7 @@ const CONFIG = {
 </div>
 <div>
 
-<div class="shot"><img src="img/steps/s12/s12-p18-stale-card.webp" alt="การ์ดค่าที่วัดจางลง ขอบเส้นประ ตัวเลข 68 และข้อความขาดการติดต่อ 18 วินาที ค่าเก่า" style="max-height:330px"><div class="cap">① ตัวเลขที่ค้างอยู่ ② ข้อความบอกว่าเงียบมากี่วินาที (ภาพจากโหมดทดลอง ข้อมูลจำลอง)</div></div>
+<div class="shot"><img src="img/steps/s12/s12-p18-stale-card.webp" alt="การ์ดค่าที่วัดจางลง ขอบเส้นประ ตัวเลข 68 และข้อความขาดการติดต่อ 18 วินาที ค่าเก่า" style="max-height:330px"><div class="cap">A ตัวเลขที่ค้างอยู่ B ข้อความบอกว่าเงียบมากี่วินาที (ภาพจากโหมดทดลอง ข้อมูลจำลอง)</div></div>
 
 </div>
 </div>
@@ -957,7 +957,7 @@ const CONFIG = {
 
 <div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส (โหมดทดลอง ภาพขวาปิดคำตอบของบอร์ดทดลองไว้) และ BENTO Emulator <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank">hmi-security-scene-basic</a></div>
 
-<div class="shot"><img src="img/steps/s12/s12-p22-security-head.webp" alt="หัวจอป้อมยาม โรงงาน EEC ชลบุรี และบรรทัดรีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="max-height:220px"><div class="cap">① ป้ายหัวจอของ hmi-security-scene-basic (บรรทัด 162 ของตัวอย่าง) บอกว่ารีเซ็ตไฟไหม้ทำที่แผงเท่านั้น ไม่มีปุ่มรีเซ็ตบนจอ</div></div>
+<div class="shot"><img src="img/steps/s12/s12-p22-security-head.webp" alt="หัวจอป้อมยาม โรงงาน EEC ชลบุรี และบรรทัดรีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="max-height:220px"><div class="cap">A ป้ายหัวจอของ hmi-security-scene-basic (บรรทัด 162 ของตัวอย่าง) บอกว่ารีเซ็ตไฟไหม้ทำที่แผงเท่านั้น ไม่มีปุ่มรีเซ็ตบนจอ</div></div>
 
 ---
 
@@ -1457,10 +1457,10 @@ const CONFIG = {
 
 ```javascript
 // app.js sendAck() (ย่อ)
-const ok = window.confirm("ส่ง \"รับทราบเตือน\" ไปที่ " + DEVICE + "?"); // ①
+const ok = window.confirm("ส่ง \"รับทราบเตือน\" ไปที่ " + DEVICE + "?"); // A
 if (!ok) { setMsg("ยกเลิก ไม่ได้ส่ง", ""); return; }
 S.pending = { id, at: Date.now(), timer: setTimeout(() => {
-  setMsg("ไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ ...", "bad"); // ②
+  setMsg("ไม่มีคำตอบใน 5 วินาที อย่าเชื่อว่าสำเร็จ ...", "bad"); // B
   S.pending = null;
 }, CONFIG.ACK_WAIT_MS) };
 S.client.publish(T.cmd, text, { qos: 0, retain: false });
@@ -1469,18 +1469,18 @@ S.client.publish(T.cmd, text, { qos: 0, retain: false });
 ```javascript
 // app.js onAck() (ย่อ)
 const id = num(d.id);
-if (!S.pending || id !== S.pending.id) return;   // ③ ต้องเป็นคำตอบของคำสั่งนี้
+if (!S.pending || id !== S.pending.id) return;   // C ต้องเป็นคำตอบของคำสั่งนี้
 clearTimeout(S.pending.timer);
 ```
 
 </div>
 <div>
-<div class="shot"><img src="img/steps/s12/s12-p31-ack-flow.webp" alt="ซ้าย ปุ่มรับทราบเตือนสีแดงกับข้อความไม่มีคำตอบใน 5 วินาที ขวา ปุ่มรับทราบเตือนกับข้อความบอร์ดรับแล้ว คำสั่ง 1" style="max-height:240px"><div class="cap">ภาพจากแม่แบบแอป เลขแดงตรงกับกล่องเหลือง ① ปุ่ม ② ข้อความเมื่อไม่มีคำตอบ ③ บอร์ดรับแล้ว</div></div>
+<div class="shot"><img src="img/steps/s12/s12-p31-ack-flow.webp" alt="ซ้าย ปุ่มรับทราบเตือนสีแดงกับข้อความไม่มีคำตอบใน 5 วินาที ขวา ปุ่มรับทราบเตือนกับข้อความบอร์ดรับแล้ว คำสั่ง 1" style="max-height:240px"><div class="cap">ภาพจากแม่แบบแอป ตัวอักษรในภาพตรงกับกล่องเหลือง A ปุ่ม B ข้อความเมื่อไม่มีคำตอบ C บอร์ดรับแล้ว</div></div>
 <div class="dots">
 
-① `window.confirm(...)` → กล่องถามก่อนส่ง (เกิดตอนกดปุ่มรับทราบเตือน ในภาพคือปุ่มแดง)
-② `setTimeout(..., CONFIG.ACK_WAIT_MS)` → นับ 5 วินาที หมดเวลาแล้วขึ้นข้อความแดง ไม่ใช่ขึ้นว่าสำเร็จ
-③ `id !== S.pending.id` → ack ที่ id ตรงเท่านั้น จึงขึ้น บอร์ดรับแล้ว สีเขียว
+A `window.confirm(...)` → กล่องถามก่อนส่ง (เกิดตอนกดปุ่มรับทราบเตือน ในภาพคือปุ่มแดง)
+B `setTimeout(..., CONFIG.ACK_WAIT_MS)` → นับ 5 วินาที หมดเวลาแล้วขึ้นข้อความแดง ไม่ใช่ขึ้นว่าสำเร็จ
+C `id !== S.pending.id` → ack ที่ id ตรงเท่านั้น จึงขึ้น บอร์ดรับแล้ว สีเขียว
 
 </div>
 </div>
@@ -1573,7 +1573,7 @@ clearTimeout(S.pending.timer);
 
 <div class="ifnot" style="font-size:.62em"><b>ถ้าไม่เห็นแบบนี้:</b> ① มือถือเปิดหน้าไม่ขึ้น: อยู่คนละ Wi-Fi หรือ firewall ของโน้ตบุ๊กกันพอร์ต 8000 ② หน้าขึ้นแต่ป้ายไม่เป็น ต่อแล้ว: พิมพ์รหัสผ่านในแอปบนมือถืออีกครั้ง ③ มือถือติดตั้งเป็นแอปไม่ได้ เป็นเรื่องปกติของ <code>http://&lt;IP&gt;</code> ติดตั้งบนโน้ตบุ๊กที่ localhost ④ เสร็จแล้วกด Ctrl+C ในหน้าต่างที่รัน <code>http.server</code> ระหว่างที่รันอยู่ คนใน Wi-Fi เดียวกันเปิดโฟลเดอร์ <code>my-app</code> ได้ ส่งภาพจอมือถือ: ปิดทึบ IP ชื่อ Wi-Fi และชื่อผู้ใช้ก่อน</div>
 
-<div class="shot"><img src="img/steps/s12/s12-p35-badge-noconn.webp" alt="หัวแอปที่ป้ายขึ้นหลุด กำลังต่อใหม่ แทนที่จะเป็นต่อแล้ว" style="max-height:200px"><div class="cap">① ป้ายที่ไม่ใช่ ต่อแล้ว (ภาพจากหน้าจอแอปโหมด scene ที่ต่อไม่ได้ ใช้แทนภาพมือถือจริง เพราะภาพมือถือมี IP ต้องปิดทึบ)</div></div>
+<div class="shot"><img src="img/steps/s12/s12-p35-badge-noconn.webp" alt="หัวแอปที่ป้ายขึ้นหลุด กำลังต่อใหม่ แทนที่จะเป็นต่อแล้ว" style="max-height:200px"><div class="cap">A ป้ายที่ไม่ใช่ ต่อแล้ว (ภาพจากหน้าจอแอปโหมด scene ที่ต่อไม่ได้ ใช้แทนภาพมือถือจริง เพราะภาพมือถือมี IP ต้องปิดทึบ)</div></div>
 
 ---
 
@@ -2103,13 +2103,13 @@ s12 | กิจกรรม _/5 | มั่นใจ _/5 | โหมดที่
 <li>ใช้สะพานหรือโบรกเกอร์ ต้องรู้ <b>ใครอ่านได้บ้าง</b></li>
 </ul>
 
-<div class="shot"><img src="img/steps/s12/s12-p47-three-rules.webp" alt="สามภาพจากแอป ซ้าย หัวแอปที่มีป้ายทดลอง กลาง การ์ดจางลงขึ้นขาดการติดต่อ ขวา ปุ่มรับทราบและบอร์ดรับแล้ว" style="max-height:130px"><div class="cap">ภาพจากแม่แบบแอป เลขแดงตรงกับกล่องเหลืองด้านล่าง</div></div>
+<div class="shot"><img src="img/steps/s12/s12-p47-three-rules.webp" alt="สามภาพจากแอป ซ้าย หัวแอปที่มีป้ายทดลอง กลาง การ์ดจางลงขึ้นขาดการติดต่อ ขวา ปุ่มรับทราบและบอร์ดรับแล้ว" style="max-height:130px"><div class="cap">ภาพจากแม่แบบแอป ตัวอักษรในภาพตรงกับกล่องเหลืองด้านล่าง</div></div>
 
 <div class="dots">
 
-① `?mode=scene` → ป้ายหัวแอปบอกว่าเลขบนจอเป็นค่าปลอม ค่าจริง หรือยังต่อไม่ได้
-② `STALE_S` → เงียบเกินเวลานี้ การ์ดจางและขึ้นขาดการติดต่อ ไม่ค้างเลขเก่าเฉย ๆ
-③ `sendAck()` → ยืนยัน แล้วรอ ack ที่ id ตรง จึงขึ้น บอร์ดรับแล้ว
+A `?mode=scene` → ป้ายหัวแอปบอกว่าเลขบนจอเป็นค่าปลอม ค่าจริง หรือยังต่อไม่ได้
+B `STALE_S` → เงียบเกินเวลานี้ การ์ดจางและขึ้นขาดการติดต่อ ไม่ค้างเลขเก่าเฉย ๆ
+C `sendAck()` → ยืนยัน แล้วรอ ack ที่ id ตรง จึงขึ้น บอร์ดรับแล้ว
 
 </div>
 

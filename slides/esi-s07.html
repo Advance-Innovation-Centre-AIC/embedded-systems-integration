@@ -890,11 +890,11 @@
 <div class="cols">
 <div>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># eva_field_node.py</span>
-ok = mqtt.connect(broker=BROKER, port=BROKER_PORT,  <span class="hljs-comment"># ① TLS 8886</span>
+ok = mqtt.connect(broker=BROKER, port=BROKER_PORT,  <span class="hljs-comment"># A TLS 8886</span>
                   username=CRED[<span class="hljs-string">&quot;user&quot;</span>], password=CRED[<span class="hljs-string">&quot;pw&quot;</span>], tls=<span class="hljs-literal">True</span>)
 T_FIELD = PREFIX + DEVICE + <span class="hljs-string">&quot;/field&quot;</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">need_send</span>(<span class="hljs-params">now, last_at, call, last_call</span>):
-    <span class="hljs-keyword">if</span> call != last_call:           <span class="hljs-comment"># ② ปุ่มเรียกเปลี่ยน: ส่งทันที</span>
+    <span class="hljs-keyword">if</span> call != last_call:           <span class="hljs-comment"># B ปุ่มเรียกเปลี่ยน: ส่งทันที</span>
         <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
     <span class="hljs-keyword">return</span> time.ticks_diff(now, last_at) &gt;= SEND_MS
 payload = json.dumps({<span class="hljs-string">&quot;dev&quot;</span>: DEVICE, <span class="hljs-string">&quot;n&quot;</span>: L[<span class="hljs-string">&quot;n&quot;</span>] + <span class="hljs-number">1</span>,
@@ -903,14 +903,14 @@ mqtt.publish(T_FIELD, payload)      <span class="hljs-comment"># สั้นก
 </code></pre>
 </div>
 <div>
-<img src="img/steps/s07/s07-p30a-eva.webp" alt="จอ Eva Kit มีจุดเขียว LIVE เลข 1 และบรรทัด ส่งแล้ว 18 ครั้ง ต่อแล้ว ส่งทุก 2 วินาที เลข 2" style="height:250px;width:auto;border-radius:6px" />
+<img src="img/steps/s07/s07-p30a-eva.webp" alt="จอ Eva Kit มีจุดเขียว LIVE ตัวอักษร A และบรรทัด ส่งแล้ว 18 ครั้ง ต่อแล้ว ส่งทุก 2 วินาที ตัวอักษร B" style="height:250px;width:auto;border-radius:6px" />
 </div>
 </div>
 <div class="dots">
-<p>① <code>mqtt.connect(... tls=True)</code> → ต่อ broker แบบเข้ารหัสสำเร็จ จอ Eva ขึ้นจุดเขียว LIVE (ภาพ ①)<br />
-② <code>mqtt.publish(T_FIELD, payload)</code> → ส่งขึ้นหัวข้อ …/field จอ Eva แสดงชื่อหัวข้อนั้นและนับ &quot;ส่งแล้ว ... ครั้ง&quot; (ภาพ ②)</p>
+<p>A <code>mqtt.connect(... tls=True)</code> → ต่อ broker แบบเข้ารหัสสำเร็จ จอ Eva ขึ้นจุดเขียว LIVE (ภาพ A)<br />
+B <code>mqtt.publish(T_FIELD, payload)</code> → ส่งขึ้นหัวข้อ …/field จอ Eva แสดงชื่อหัวข้อนั้นและนับ &quot;ส่งแล้ว ... ครั้ง&quot; (ภาพ B)</p>
 </div>
-<p>① Eva ต่อแบบเข้ารหัส (<code>tls</code> เป็นคีย์เวิร์ด) ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป รหัสผ่านใช้รหัสบนบัตร (ไม่มีบัตร ขอใหม่ที่ /me) ไม่เขียนลงไฟล์ client id ซ้ำ broker เตะตัวเก่าออก ② ส่งทุก 2 วินาทีแม้ค่านิ่ง ปลายทางจึงรู้ว่ายังอยู่</p>
+<p>A Eva ต่อแบบเข้ารหัส (<code>tls</code> เป็นคีย์เวิร์ด) ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป รหัสผ่านใช้รหัสบนบัตร (ไม่มีบัตร ขอใหม่ที่ /me) ไม่เขียนลงไฟล์ client id ซ้ำ broker เตะตัวเก่าออก B ส่งทุก 2 วินาทีแม้ค่านิ่ง ปลายทางจึงรู้ว่ายังอยู่</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="49" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s07)" data-theme="default" lang="C" data-marpit-pagination="49" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s07);--theme:default;" data-marpit-pagination-total="67" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s07">หน้าหลักคอร์ส</a></header>
@@ -923,22 +923,22 @@ mqtt.publish(T_FIELD, payload)      <span class="hljs-comment"># สั้นก
     <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> m:
         <span class="hljs-keyword">break</span>
     <span class="hljs-keyword">try</span>:
-        d = json.loads(m[<span class="hljs-number">1</span>])          <span class="hljs-comment"># ④ แปลงข้อความเป็นค่า</span>
+        d = json.loads(m[<span class="hljs-number">1</span>])          <span class="hljs-comment"># D แปลงข้อความเป็นค่า</span>
     <span class="hljs-keyword">except</span> ValueError:   <span class="hljs-comment"># ข้อความเสีย: ข้ามไป</span>
         <span class="hljs-keyword">continue</span>
     ...
-    V[<span class="hljs-string">&quot;at&quot;</span>] = time.ticks_ms()     <span class="hljs-comment"># ③ จดว่าค่ามาเมื่อไร</span>
+    V[<span class="hljs-string">&quot;at&quot;</span>] = time.ticks_ms()     <span class="hljs-comment"># C จดว่าค่ามาเมื่อไร</span>
 </code></pre>
 </div>
 <div>
-<img src="img/steps/s07/s07-p30b-ret.webp" alt="จอ reTerminal แสดงวงแหวน 50 เปอร์เซ็นต์ เลข 4 และบรรทัด ค่าล่าสุดเมื่อ 1 วินาทีก่อน เลข 3" style="height:250px;width:auto;border-radius:6px" />
+<img src="img/steps/s07/s07-p30b-ret.webp" alt="จอ reTerminal แสดงวงแหวน 50 เปอร์เซ็นต์ ตัวอักษร D และบรรทัด ค่าล่าสุดเมื่อ 1 วินาทีก่อน ตัวอักษร C" style="height:250px;width:auto;border-radius:6px" />
 </div>
 </div>
 <div class="dots">
-<p>③ <code>V[&quot;at&quot;] = time.ticks_ms()</code> → จดเวลาที่ค่ามาถึง จอแสดงเป็น &quot;ค่าล่าสุดเมื่อ 1 วินาทีก่อน&quot; (ภาพ ③)<br />
-④ <code>json.loads(m[1])</code> → แปลงข้อความจาก Eva เป็นตัวเลข วงแหวนบนจอจึงขึ้น 50 % ตรงกับที่ Eva วัด (ภาพ ④)</p>
+<p>C <code>V[&quot;at&quot;] = time.ticks_ms()</code> → จดเวลาที่ค่ามาถึง จอแสดงเป็น &quot;ค่าล่าสุดเมื่อ 1 วินาทีก่อน&quot; (ภาพ C)<br />
+D <code>json.loads(m[1])</code> → แปลงข้อความจาก Eva เป็นตัวเลข วงแหวนบนจอจึงขึ้น 50 % ตรงกับที่ Eva วัด (ภาพ D)</p>
 </div>
-<p>③ เวลาที่จดไว้ใช้ต่อในกิจกรรม 4 เพื่อบอกว่าค่ายังสดไหม</p>
+<p>C เวลาที่จดไว้ใช้ต่อในกิจกรรม 4 เพื่อบอกว่าค่ายังสดไหม</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="50" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s07)" data-theme="default" lang="C" data-marpit-pagination="50" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s07);--theme:default;" data-marpit-pagination-total="67" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s07">หน้าหลักคอร์ส</a></header>
@@ -1220,10 +1220,10 @@ mqtt.publish(T_FIELD, payload)      <span class="hljs-comment"># สั้นก
 </tbody>
 </table>
 <div class="dots">
-<p>① <code>DESK</code> ในไฟล์ Eva → เลขโต๊ะต่อท้ายชื่ออุปกรณ์ที่จอ Eva ขึ้น (eva-00) (ภาพ ①)<br />
-② <code>DESK</code> ในไฟล์ reTerminal → ต้องเลขเดียวกัน จอจึงขึ้น &quot;รับค่าจาก eva-00 อยู่&quot; (ภาพ ②)</p>
+<p>A <code>DESK</code> ในไฟล์ Eva → เลขโต๊ะต่อท้ายชื่ออุปกรณ์ที่จอ Eva ขึ้น (eva-00) (ภาพ A)<br />
+B <code>DESK</code> ในไฟล์ reTerminal → ต้องเลขเดียวกัน จอจึงขึ้น &quot;รับค่าจาก eva-00 อยู่&quot; (ภาพ B)</p>
 </div>
-<img src="img/steps/s07/s07-p40b-desk.webp" alt="ซ้าย: จอ Eva ชื่ออุปกรณ์ eva-00 เลข 1 ขวา: จอ reTerminal บรรทัด รับค่าจาก eva-00 อยู่ เลข 2" style="height:200px;width:auto;border-radius:6px" />
+<img src="img/steps/s07/s07-p40b-desk.webp" alt="ซ้าย: จอ Eva ชื่ออุปกรณ์ eva-00 ตัวอักษร A ขวา: จอ reTerminal บรรทัด รับค่าจาก eva-00 อยู่ ตัวอักษร B" style="height:200px;width:auto;border-radius:6px" />
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="64" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s07)" data-theme="default" lang="C" data-marpit-pagination="64" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s07);--theme:default;" data-marpit-pagination-total="67" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s07">หน้าหลักคอร์ส</a></header>

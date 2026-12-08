@@ -278,7 +278,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 <thead><tr><th style="width:22%">ภาพ</th><th style="width:24%">โค้ชทำ (1 นาที)</th><th style="width:27%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
 <tr><td><img src="img/guide/m_tiny_05_watch_the_mqtt_log_th_dark.webp" alt="หน้าต่าง BENTO Scene ระบบถังน้ำเล็ก" style="height:100px;filter:none;display:block;margin:0 0 4px;border-radius:4px"><b>1 ทวนจากคาบก่อน</b></td><td>ชี้ตาราง 6 เรื่องที่วันนี้ใช้ต่อ</td><td>เปิด Scene ระบบ <b>ถังน้ำเล็ก</b> ที่ใช้ในคาบ 1 กดแป้น L แล้วเปิดสวิตช์ <b>แผงช่าง</b></td><td>ฐานเดิมพร้อม ไม่ต้องจำใหม่</td></tr>
-<tr><td><img src="img/steps/s09/s09-crop-window-8parts.webp" alt="หน้าต่าง Scene ติดเลข 1 ถึง 8 ตามส่วนต่าง ๆ" style="height:100px;filter:none;display:block;margin:0 0 4px;border-radius:4px"><b>2 ปุ่มและแผง</b></td><td>ชี้ภาพหน้าต่าง 8 ส่วน</td><td>หาส่วนที่ 3 6 และ 7 บนหน้าต่างของตัวเอง</td><td>รู้ว่าแต่ละปุ่มอยู่ส่วนไหน</td></tr>
+<tr><td><img src="img/steps/s09/s09-crop-window-8parts.webp" alt="หน้าต่าง Scene ติดตัวอักษร A ถึง H ตามส่วนต่าง ๆ" style="height:100px;filter:none;display:block;margin:0 0 4px;border-radius:4px"><b>2 ปุ่มและแผง</b></td><td>ชี้ภาพหน้าต่าง 8 ส่วน</td><td>หาส่วน C F และ G บนหน้าต่างของตัวเอง</td><td>รู้ว่าแต่ละปุ่มอยู่ส่วนไหน</td></tr>
 <tr><td><img src="img/steps/s09/s09-crop-tank-card.webp" alt="การ์ดถังน้ำ T-1 บน Scene" style="height:100px;filter:none;display:block;margin:0 0 4px;border-radius:4px"><b>3 การ์ดค่า</b></td><td>ชี้การ์ดถังน้ำ 3 บรรทัด ถามห้องว่าเลขนี้บอร์ดเห็นจริงหรือ Scene จำลอง</td><td>กดเหตุ <b>ปั๊มค้าง ไม่ยอมเดิน</b> ดูการ์ดปั๊ม แล้วกด <b>รีเซ็ตระบบ</b></td><td>ส่งคำสั่งแล้วยังไม่แปลว่าเครื่องทำตาม</td></tr>
 </tbody></table>
 </div>
@@ -366,22 +366,22 @@ Embedded Systems Integration คาบ 9 จาก 15
 <g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.625;0.629;0.746;0.750;1"/><rect x="17" y="281" width="530" height="104" rx="10" fill="#ffd54f" fill-opacity=".16" stroke="#ffd54f" stroke-width="4"/></g>
 <g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.750;0.754;0.871;0.875;1"/><rect x="549" y="281" width="534" height="104" rx="10" fill="#ffd54f" fill-opacity=".16" stroke="#ffd54f" stroke-width="4"/></g>
 <g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.875;0.879;0.996;1"/><rect x="17" y="385" width="1066" height="28" rx="10" fill="#ffd54f" fill-opacity=".16" stroke="#ffd54f" stroke-width="4"/></g>
-<g><circle cx="1056" cy="26.0" r="12" fill="#ffd54f"/><text x="1056" y="31.0" font-size="15" font-weight="700" fill="#0b1426" text-anchor="middle">1</text><text x="1036" y="32.0" font-size="16" fill="#e6edf3" text-anchor="end">แถบบน: เปลี่ยนระบบ เวลา ความเร็ว แผงช่าง</text></g>
-<g><circle cx="1056" cy="62.0" r="12" fill="#ffd54f"/><text x="1056" y="67.0" font-size="15" font-weight="700" fill="#0b1426" text-anchor="middle">2</text><text x="1036" y="68.0" font-size="16" fill="#e6edf3" text-anchor="end">แถบปุ่มดูภาพ: ซูม หมุน มุมเริ่มต้น ป้าย</text></g>
-<g><circle cx="42" cy="254" r="14" fill="#ffd54f"/><text x="42" y="260" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">3</text><text x="64" y="261" font-size="18" font-weight="700" fill="#e6edf3">แผงต่อบอร์ด</text></g>
-<g><circle cx="250" cy="254" r="14" fill="#ffd54f"/><text x="250" y="260" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">4</text><text x="272" y="261" font-size="18" font-weight="700" fill="#e6edf3">การ์ดค่า</text></g>
-<g><circle cx="902" cy="154" r="14" fill="#ffd54f"/><text x="902" y="160" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">5</text><text x="924" y="161" font-size="18" font-weight="700" fill="#e6edf3">รีจิสเตอร์ PLC</text></g>
-<g><circle cx="42" cy="360" r="14" fill="#ffd54f"/><text x="42" y="366" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">6</text><text x="64" y="367" font-size="18" font-weight="700" fill="#e6edf3">ข้อความ MQTT</text></g>
-<g><circle cx="574" cy="360" r="14" fill="#ffd54f"/><text x="574" y="366" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">7</text><text x="596" y="367" font-size="18" font-weight="700" fill="#e6edf3">เหตุขัดข้อง และภารกิจ</text></g>
-<g><circle cx="1056" cy="399.0" r="12" fill="#ffd54f"/><text x="1056" y="404.0" font-size="15" font-weight="700" fill="#0b1426" text-anchor="middle">8</text><text x="1036" y="405.0" font-size="16" fill="#e6edf3" text-anchor="end">แถบล่างสุด: อุปกรณ์ เว็บ PLC</text></g>
+<g><circle cx="1056" cy="26.0" r="12" fill="#ffd54f"/><text x="1056" y="31.0" font-size="15" font-weight="700" fill="#0b1426" text-anchor="middle">A</text><text x="1036" y="32.0" font-size="16" fill="#e6edf3" text-anchor="end">แถบบน: เปลี่ยนระบบ เวลา ความเร็ว แผงช่าง</text></g>
+<g><circle cx="1056" cy="62.0" r="12" fill="#ffd54f"/><text x="1056" y="67.0" font-size="15" font-weight="700" fill="#0b1426" text-anchor="middle">B</text><text x="1036" y="68.0" font-size="16" fill="#e6edf3" text-anchor="end">แถบปุ่มดูภาพ: ซูม หมุน มุมเริ่มต้น ป้าย</text></g>
+<g><circle cx="42" cy="254" r="14" fill="#ffd54f"/><text x="42" y="260" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">C</text><text x="64" y="261" font-size="18" font-weight="700" fill="#e6edf3">แผงต่อบอร์ด</text></g>
+<g><circle cx="250" cy="254" r="14" fill="#ffd54f"/><text x="250" y="260" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">D</text><text x="272" y="261" font-size="18" font-weight="700" fill="#e6edf3">การ์ดค่า</text></g>
+<g><circle cx="902" cy="154" r="14" fill="#ffd54f"/><text x="902" y="160" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">E</text><text x="924" y="161" font-size="18" font-weight="700" fill="#e6edf3">รีจิสเตอร์ PLC</text></g>
+<g><circle cx="42" cy="360" r="14" fill="#ffd54f"/><text x="42" y="366" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">F</text><text x="64" y="367" font-size="18" font-weight="700" fill="#e6edf3">ข้อความ MQTT</text></g>
+<g><circle cx="574" cy="360" r="14" fill="#ffd54f"/><text x="574" y="366" font-size="17" font-weight="700" fill="#0b1426" text-anchor="middle">G</text><text x="596" y="367" font-size="18" font-weight="700" fill="#e6edf3">เหตุขัดข้อง และภารกิจ</text></g>
+<g><circle cx="1056" cy="399.0" r="12" fill="#ffd54f"/><text x="1056" y="404.0" font-size="15" font-weight="700" fill="#0b1426" text-anchor="middle">H</text><text x="1036" y="405.0" font-size="16" fill="#e6edf3" text-anchor="end">แถบล่างสุด: อุปกรณ์ เว็บ PLC</text></g>
 </svg>
 </div>
 
-<div class="cols" style="align-items:center"><div class="c40"><div class="shot"><img src="img/steps/s09/s09-crop-window-8parts.webp" alt="หน้าต่าง Scene ระบบถังน้ำเล็ก ติดเลข 1 ถึง 8 ตรงกับแผนภาพด้านบน" style="max-height:150px"></div></div><div>
+<div class="cols" style="align-items:center"><div class="c40"><div class="shot"><img src="img/steps/s09/s09-crop-window-8parts.webp" alt="หน้าต่าง Scene ระบบถังน้ำเล็ก ติดตัวอักษร A ถึง H ตรงกับแผนภาพด้านบน" style="max-height:150px"></div></div><div>
 
-ไม่ต้องจำทั้งหมด เจอปุ่มที่ไม่รู้จักค่อยกลับมาดู ส่วน 5–7 ซ่อนอยู่หลังสวิตช์ **แผงช่าง** กดครั้งเดียวเห็นครบ
+ไม่ต้องจำทั้งหมด เจอปุ่มที่ไม่รู้จักค่อยกลับมาดู ส่วน E–G ซ่อนอยู่หลังสวิตช์ **แผงช่าง** กดครั้งเดียวเห็นครบ
 
-<div class="credit">ภาพจาก BENTO Scene ระบบถังน้ำเล็ก เลข 1–8 ตรงกับแผนภาพ (ส่วน 5 ว่างเพราะระบบนี้ไม่มี PLC)</div>
+<div class="credit">ภาพจาก BENTO Scene ระบบถังน้ำเล็ก ตัวอักษร A–H ตรงกับแผนภาพ (ส่วน E ว่างเพราะระบบนี้ไม่มี PLC)</div>
 
 </div></div>
 
@@ -536,11 +536,11 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 </div>
 
-<div class="cols" style="align-items:center"><div class="c40"><div class="shot"><img src="img/steps/s09/s09-crop-air-med-marks.webp" alt="การ์ดภารกิจ air_low ที่เลข 1 และ med_cabinet_open ที่เลข 2 ขึ้นผ่านทั้งคู่" style="max-height:170px"></div></div>
+<div class="cols" style="align-items:center"><div class="c40"><div class="shot"><img src="img/steps/s09/s09-crop-air-med-marks.webp" alt="การ์ดภารกิจ air_low ที่ A และ med_cabinet_open ที่ B ขึ้นผ่านทั้งคู่" style="max-height:170px"></div></div>
 <div class="dots">
 
-① `on_air_low()` → บรรทัด 442–444 ลมอัดต่ำ แจ้ง `air_low` ใน 15 วินาที ขึ้นผ่าน (ภาพ ①)
-② `a.append("med_cabinet_open")` → บรรทัด 621 แจ้ง `med_cabinet_open` ขึ้นผ่าน (ภาพ ②)
+A `on_air_low()` → บรรทัด 442–444 ลมอัดต่ำ แจ้ง `air_low` ใน 15 วินาที ขึ้นผ่าน (ภาพ A)
+B `a.append("med_cabinet_open")` → บรรทัด 621 แจ้ง `med_cabinet_open` ขึ้นผ่าน (ภาพ B)
 
 </div></div>
 
@@ -1080,34 +1080,34 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 ```python
 # hmi-industry-scene-basic (ย่อ)
-NB = "NO BROKER" if BROKER else "Set SCENE_IP first"  # 63 ③
+NB = "NO BROKER" if BROKER else "Set SCENE_IP first"  # 63 C
 CLIENT = "bento-industry-basic"                       # 66
 # บรรทัด 288-294
 paired = hasattr(mqtt, "paired") and mqtt.paired()
-link_id = None if paired else CLIENT                  # ①
+link_id = None if paired else CLIENT                  # A
 L["on"] = bool(BROKER) and (mqtt.connect(tls=True) if type(paired) is dict
     and paired.get("tls_port") else broker_connect(link_id))
 if L["on"]:
     mqtt.subscribe(T_LINE)
-    listen()          # ② อ่านก่อน subscribe ถัดไป
+    listen()          # B อ่านก่อน subscribe ถัดไป
 
 def send():           # บรรทัด 529-532 (ย่อ)
-    if not L["live"]: # ③ จำลองอยู่ ไม่ส่งค่าจำลอง
+    if not L["live"]: # C จำลองอยู่ ไม่ส่งค่าจำลอง
         return
 ```
 
 </div>
 <div class="c40">
-<div class="shot"><img src="img/steps/s09/s09-crop-paired-live-sim.webp" alt="ภาพ 1 แผงต่อบอร์ดของ Scene แถว bento-industry-3level-emu ไม่เข้ารหัส ต่อแล้ว รอค่าแรก ภาพ 2 ป้าย LIVE BENTO Scene weather บนจอ reTerminal ภาพ 3 ป้าย SIM NO BROKER บนจอตัวอย่าง" style="max-height:290px"></div>
-<div class="credit">ภาพ ① จาก Scene: ตัวอย่างพี่น้อง <code>hmi-industry-3level-reterminal</code> (บรรทัดเดียวกันที่ 385-386 <code>CLIENT = "bento-industry-3level"</code> บรรทัด 114) รันบน Emulator ยังไม่จับคู่ ภาพ ② จอ reTerminal ระบบสภาพอากาศ (ป้าย LIVE แบบเดียวกัน) ภาพ ③ จาก Emulator ตัวอย่างนี้</div>
+<div class="shot"><img src="img/steps/s09/s09-crop-paired-live-sim.webp" alt="ภาพ A แผงต่อบอร์ดของ Scene แถว bento-industry-3level-emu ไม่เข้ารหัส ต่อแล้ว รอค่าแรก ภาพ B ป้าย LIVE BENTO Scene weather บนจอ reTerminal ภาพ C ป้าย SIM NO BROKER บนจอตัวอย่าง" style="max-height:290px"></div>
+<div class="credit">ภาพ A จาก Scene: ตัวอย่างพี่น้อง <code>hmi-industry-3level-reterminal</code> (บรรทัดเดียวกันที่ 385-386 <code>CLIENT = "bento-industry-3level"</code> บรรทัด 114) รันบน Emulator ยังไม่จับคู่ ภาพ B จอ reTerminal ระบบสภาพอากาศ (ป้าย LIVE แบบเดียวกัน) ภาพ C จาก Emulator ตัวอย่างนี้</div>
 </div>
 </div>
 
 <div class="dots">
 
-① `link_id = None if paired else CLIENT` → ยังไม่จับคู่: บอร์ดเข้า broker ด้วยชื่อที่ขึ้นต้นด้วย `CLIENT` แบบไม่เข้ารหัส แผงต่อบอร์ดขึ้นชื่อนั้นพร้อม <b>ไม่เข้ารหัส</b> และ <b>ต่อแล้ว รอค่าแรก</b> (ภาพ ①) จับคู่แล้ว `link_id` เป็น `None` บอร์ดใช้ชื่อที่จับคู่ไว้ (หน้านี้ไม่มีภาพของกรณีนั้น)
-② `listen()` → ช่องรับข้อความมีช่องเดียว อ่านให้ทันก่อน subscribe หัวข้อถัดไป ค่าจาก Scene ทำให้ป้ายเป็น LIVE (ภาพ ②)
-③ `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BROKER แล้วแต่ต่อไม่ถึง ป้ายขึ้น <b>SIM NO BROKER</b> และไม่ส่งค่าจำลองไปหลอก Scene (ภาพ ③)
+A `link_id = None if paired else CLIENT` → ยังไม่จับคู่: บอร์ดเข้า broker ด้วยชื่อที่ขึ้นต้นด้วย `CLIENT` แบบไม่เข้ารหัส แผงต่อบอร์ดขึ้นชื่อนั้นพร้อม <b>ไม่เข้ารหัส</b> และ <b>ต่อแล้ว รอค่าแรก</b> (ภาพ A) จับคู่แล้ว `link_id` เป็น `None` บอร์ดใช้ชื่อที่จับคู่ไว้ (หน้านี้ไม่มีภาพของกรณีนั้น)
+B `listen()` → ช่องรับข้อความมีช่องเดียว อ่านให้ทันก่อน subscribe หัวข้อถัดไป ค่าจาก Scene ทำให้ป้ายเป็น LIVE (ภาพ B)
+C `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BROKER แล้วแต่ต่อไม่ถึง ป้ายขึ้น <b>SIM NO BROKER</b> และไม่ส่งค่าจำลองไปหลอก Scene (ภาพ C)
 
 </div>
 
@@ -1180,14 +1180,14 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="play" style="grid-template-columns:1fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s09/s09-p28-industry-line-sim-0073.webp" alt="จอ สายบรรจุขวด PET ภาพรวมโรงงาน บน Emulator เลข 1 ชื่อสายบนหัวจอ เลข 2 ป้าย SIM PLC NOT THIS LINE การ์ด T-201 CNC PRESS M-101 WELD PACK OUT และ OEE 78.6" style="max-height:180px"></div>
-<div class="credit">ภาพจาก BENTO Emulator ① ชื่อสาย ② <b>SIM PLC NOT THIS LINE</b> คือ Emulator ที่ไม่จับคู่อ่าน PLC จำลองของตัวเอง จอจึงเป็น SIM ปกติในขั้นนี้</div>
-<div class="shot"><img src="img/steps/s09/s09-p30-system-name-0073.webp" alt="เลข 2 ปุ่ม System ของ BENTO Scene ขึ้น PET Bottling Line" style="height:100px;width:auto"></div>
-<div class="shot"><img src="img/steps/s09/s09-p30-boards-waiting-0073.webp" alt="แผง Boards ของ BENTO Scene เลข 3 บอร์ด bento-industry-3level-emu แบบ plain ข้อความ Connected waiting for the first value" style="max-height:170px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (ป้ายอังกฤษ) ยังไม่แชร์ สองส่วนจากหน้าต่างเดียวกัน ② ชื่อระบบที่ปุ่ม <b>System</b> ③ ชื่อบอร์ด ต่อแล้วแต่ยัง <b>รอค่าแรก</b></div>
+<div class="shot"><img src="img/steps/s09/s09-p28-industry-line-sim-0073.webp" alt="จอ สายบรรจุขวด PET ภาพรวมโรงงาน บน Emulator A ชื่อสายบนหัวจอ B ป้าย SIM PLC NOT THIS LINE การ์ด T-201 CNC PRESS M-101 WELD PACK OUT และ OEE 78.6" style="max-height:180px"></div>
+<div class="credit">ภาพจาก BENTO Emulator A ชื่อสาย B <b>SIM PLC NOT THIS LINE</b> คือ Emulator ที่ไม่จับคู่อ่าน PLC จำลองของตัวเอง จอจึงเป็น SIM ปกติในขั้นนี้</div>
+<div class="shot"><img src="img/steps/s09/s09-p30-system-name-0073.webp" alt="C ปุ่ม System ของ BENTO Scene ขึ้น PET Bottling Line" style="height:100px;width:auto"></div>
+<div class="shot"><img src="img/steps/s09/s09-p30-boards-waiting-0073.webp" alt="แผง Boards ของ BENTO Scene D บอร์ด bento-industry-3level-emu แบบ plain ข้อความ Connected waiting for the first value" style="max-height:170px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (ป้ายอังกฤษ) ยังไม่แชร์ สองส่วนจากหน้าต่างเดียวกัน C ชื่อระบบที่ปุ่ม <b>System</b> D ชื่อบอร์ด ต่อแล้วแต่ยัง <b>รอค่าแรก</b></div>
 </div>
 <div>
-<div class="boss" style="font-size:.72em"><b>ผ่านเมื่อ (โค้ชดู):</b> สายบนหัวจอ (① สายบรรจุขวด PET) ตรงกับระบบใน Scene (② PET Bottling Line = สายการผลิตบรรจุขวด PET) และชื่อบอร์ดขึ้นใต้ <b>บอร์ด</b> (Boards) ว่า <b>ต่อแล้ว</b> (Connected ③)<br>ภาพหยุดที่ขั้นนี้: จอยังเป็น SIM และ Scene ยังรอค่าแรก สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจ โค้ชเฉลยบนจอ</div>
+<div class="boss" style="font-size:.72em"><b>ผ่านเมื่อ (โค้ชดู):</b> สายบนหัวจอ (A สายบรรจุขวด PET) ตรงกับระบบใน Scene (C PET Bottling Line = สายการผลิตบรรจุขวด PET) และชื่อบอร์ดขึ้นใต้ <b>บอร์ด</b> (Boards) ว่า <b>ต่อแล้ว</b> (Connected D)<br>ภาพหยุดที่ขั้นนี้: จอยังเป็น SIM และ Scene ยังรอค่าแรก สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจ โค้ชเฉลยบนจอ</div>
 <!-- emu-ok: c ต่อจอเข้า Scene ผ่านการจับคู่ ภารกิจของคาบนี้ตัดสินบน Emulator -->
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> แปลว่า 5 บรรทัดยังเก่า (ยังไม่ได้เลือกบรรทัด 1–6 ก่อนวาง) หรือเปิด Scene คนละระบบ TERMINAL ไม่ขึ้นบรรทัดแรก ๆ ดูที่จอ หรือกด Ctrl+C แล้ว Run อีกครั้ง</div>
 </div>
@@ -1244,7 +1244,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="duo">
 <figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอ hmi-industry-scene-basic บน Emulator จอเดียวรวมทุกอย่าง มุมขวาล่างตัวนับเตือน OK 12 WARN 7 ALARM 1 เป็นตัวหนังสือสีแดงแถวเดียว" style="max-height:230px"><figcaption><b>ก่อน</b> <code>hmi-industry-scene-basic</code> จอเดียวรวมทุกอย่าง ตัวนับเตือน OK WARN ALARM เป็นตัวหนังสือสีแดงสีเดียวแถวล่างสุด ไม่มีรูปทรง ต้องอ่านทีละคำ</figcaption></figure>
-<figure><img src="img/steps/s09/s09-pair-1-hmi-emulator.webp" alt="จอ hmi-industry-3level-reterminal บน Emulator ภาพรวมโรงงาน มุมซ้ายล่างตัวนับเตือนเป็นวงกลม 0 วงกลม 0 และเพชรเลข 3 คู่เลข 1" style="max-height:230px"><figcaption><b>หลัง</b> <code>hmi-industry-3level-reterminal</code> ภาพรวมเป็นสีเทา ตัวนับเตือนมุมซ้ายล่างมีรูปทรง (วงกลม วงกลม เพชรสีม่วงเลข 3) คู่กับเลข (① คือชื่อสาย ใช้ในหน้างานรวม)</figcaption></figure>
+<figure><img src="img/steps/s09/s09-pair-1-hmi-emulator.webp" alt="จอ hmi-industry-3level-reterminal บน Emulator ภาพรวมโรงงาน มุมซ้ายล่างตัวนับเตือนเป็นวงกลม 0 วงกลม 0 และเพชรเลข 3 คู่เลข 1" style="max-height:230px"><figcaption><b>หลัง</b> <code>hmi-industry-3level-reterminal</code> ภาพรวมเป็นสีเทา ตัวนับเตือนมุมซ้ายล่างมีรูปทรง (วงกลม วงกลม เพชรสีม่วงเลข 3) คู่กับเลข (A คือชื่อสาย ใช้ในหน้างานรวม)</figcaption></figure>
 </div>
 
 <div style="font-size:.72em;line-height:1.35;margin:.3em 0">
@@ -1258,9 +1258,9 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b><br>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง): คนตาบอดสีอ่านจอได้ ลดความเสี่ยงด้านความปลอดภัย. เห็นด้วยไหม เพราะอะไร</div>
 
-<div class="shot"><img src="img/steps/s09/s09-crop-alarm-corners.webp" alt="มุมจอจากภาพก่อนและหลัง เลข 1 อุปกรณ์ยืนยันแล้ว 4 SIM และ OK 12 WARN 7 ALARM 1 เป็นตัวหนังสือสีแดง เลข 2 วงกลม 0 วงกลม 0 เพชรสีม่วงเลข 3 คู่เลข 1 และคำ ช้ากว่าป้ายเครื่อง" style="max-height:120px"></div>
+<div class="shot"><img src="img/steps/s09/s09-crop-alarm-corners.webp" alt="มุมจอจากภาพก่อนและหลัง A อุปกรณ์ยืนยันแล้ว 4 SIM และ OK 12 WARN 7 ALARM 1 เป็นตัวหนังสือสีแดง B วงกลม 0 วงกลม 0 เพชรสีม่วงเลข 3 คู่เลข 1 และคำ ช้ากว่าป้ายเครื่อง" style="max-height:120px"></div>
 
-<div class="credit">ภาพ ① มุมขวาล่างของจอ <b>ก่อน</b>: สามระดับเป็นคำสีแดงสีเดียว ② มุมซ้ายล่างของจอ <b>หลัง</b>: แต่ละระดับมีรูปทรงของตัวเองคู่เลข ภาพจาก BENTO Emulator สีเทาเป็นปกติ: ABB (2017) และ ASM Consortium ห้ามใช้สีอย่างเดียว: WCAG 1.4.1<br>ตัวเลขจากผู้ผลิต (ABB 2017): ผู้ควบคุมที่ใช้จอแบบ high-performance HMI มีโอกาสเห็นความผิดปกติก่อนสัญญาณเตือนมากกว่าราว 5 เท่า ABB อ้างงานวิจัยที่ไม่ระบุชื่อ <a href="https://library.e.abb.com/public/586c4f81ad7c481399ca9ff22a38d966/2VAA008549_Four%20pillars%20of%20operator%20effectiveness_082017.pdf" target="_blank">ABB, Four pillars of operator effectiveness (2017)</a></div>
+<div class="credit">ภาพ A มุมขวาล่างของจอ <b>ก่อน</b>: สามระดับเป็นคำสีแดงสีเดียว B มุมซ้ายล่างของจอ <b>หลัง</b>: แต่ละระดับมีรูปทรงของตัวเองคู่เลข ภาพจาก BENTO Emulator สีเทาเป็นปกติ: ABB (2017) และ ASM Consortium ห้ามใช้สีอย่างเดียว: WCAG 1.4.1<br>ตัวเลขจากผู้ผลิต (ABB 2017): ผู้ควบคุมที่ใช้จอแบบ high-performance HMI มีโอกาสเห็นความผิดปกติก่อนสัญญาณเตือนมากกว่าราว 5 เท่า ABB อ้างงานวิจัยที่ไม่ระบุชื่อ <a href="https://library.e.abb.com/public/586c4f81ad7c481399ca9ff22a38d966/2VAA008549_Four%20pillars%20of%20operator%20effectiveness_082017.pdf" target="_blank">ABB, Four pillars of operator effectiveness (2017)</a></div>
 
 ---
 
@@ -1401,8 +1401,8 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 <div class="quest"><b class="lv">ผสมจริง + จำลอง</b> บอร์ดหรือ Emulator อ่านค่าจากอุปกรณ์จำลองของ Scene<br><b>ทำ:</b> ฟาร์มผัก: ตัวอย่าง <code>hmi-farm-scene-basic</code> ฟังหัวข้อ <code>farm/field/soil1</code> ค่าอยู่ใต้คีย์ <code>soil</code> สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์<br><b>ควรเห็น:</b> แถว <code>farm/field/soil1</code> ในแผงข้อความ MQTT ช่อง <b>ที่มา</b> เป็น <b>Scene</b> แบบแถวในภาพ (<code>T_SOIL</code> บรรทัด 80 ของ <code>hmi-farm-scene-basic</code>)<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าค่าดิน (หรือค่าของสายตัวเอง) บนจอมาจากหัวข้อไหน และช่อง ที่มา เป็น Scene คือ Scene สร้างเอง ไม่ใช่บอร์ด</div>
 
-<div class="shot"><img src="img/steps/s09/s09-crop-mqtt-source-farm.webp" alt="แผงข้อความ MQTT ปุ่มกรอง ทั้งหมด บอร์ด Scene เลข 1 หัวคอลัมน์ที่มา ทุกแถวที่มาเป็น Scene หัวข้อ farm/gh" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO Scene ระบบฟาร์มผัก ① คอลัมน์ ที่มา ทุกแถวเป็น Scene (ภาพตัวอย่างหัวข้อ <code>farm/gh/…</code> ไม่ใช่ <code>farm/field/soil1</code>)</div>
+<div class="shot"><img src="img/steps/s09/s09-crop-mqtt-source-farm.webp" alt="แผงข้อความ MQTT ปุ่มกรอง ทั้งหมด บอร์ด Scene A หัวคอลัมน์ที่มา ทุกแถวที่มาเป็น Scene หัวข้อ farm/gh" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Scene ระบบฟาร์มผัก A คอลัมน์ ที่มา ทุกแถวเป็น Scene (ภาพตัวอย่างหัวข้อ <code>farm/gh/…</code> ไม่ใช่ <code>farm/field/soil1</code>)</div>
 
 <div class="tip">ช่อง <b>ที่มา</b> บอกว่าค่ามาจากไหน: <b>บอร์ด</b> มาจากบอร์ดหรือโปรแกรมที่จับคู่ <b>Scene</b> คือ Scene สร้างเอง ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>
 
@@ -1426,8 +1426,8 @@ def send():           # บรรทัด 529-532 (ย่อ)
 <div class="quest"><b class="lv">หน้างานของกลุ่ม</b> จับคู่บอร์ดของกลุ่มกับ Scene ภารกิจยังตัดสินจากตัวอย่างบน Emulator ตัวอย่างในตารางทำไว้สำหรับ Eva Kit / Dev Kit (reTerminal ใช้ <code>hmi-&lt;ชุด&gt;-3level-reterminal</code>)<br><b>ทำ:</b><br>① แชร์ Scene อีกครั้ง: <b>ใครเชื่อมต่อได้</b> เลือก <b>ทุกเครื่องในเครือข่าย</b><br>② กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b><br>③ จับคู่บอร์ดของกลุ่มตามการ์ดจับคู่<br>④ รันตัวอย่างของกลุ่มบน Emulator ให้ภารกิจตัดสิน<br><b>ผ่านเมื่อ:</b> ชื่อบอร์ดของกลุ่มขึ้นในแผงต่อบอร์ด และมีภาพผลภารกิจจาก Emulator พร้อมเหตุผล</div>
 
 </div><div class="c40">
-<div class="shot"><img src="img/course/myscene-s09-ret.webp" alt="เลข 1 แถวบอร์ด bento-farm-mid ในแผงต่อบอร์ด บรรทัดสถานะถูกปิด เลข 2 ภารกิจเติมน้ำอัตโนมัติ ผ่าน ครบทุกข้อใน 3 นาที 0 วินาที ที่ x10" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO Scene รุ่นก่อน (หน้าตาแผงและการ์ดแบบเดียวกัน) ใช้ดูหน้าตาเท่านั้น ไม่ใช่ผลจากบอร์ดจริง ① แถวบอร์ดในแผงต่อบอร์ด (บรรทัดสถานะถูกปิด) ② การ์ดผลภารกิจเติมน้ำอัตโนมัติ ผ่าน ผลของกลุ่มเรา โค้ชเฉลยบนจอ</div>
+<div class="shot"><img src="img/course/myscene-s09-ret.webp" alt="A แถวบอร์ด bento-farm-mid ในแผงต่อบอร์ด บรรทัดสถานะถูกปิด B ภารกิจเติมน้ำอัตโนมัติ ผ่าน ครบทุกข้อใน 3 นาที 0 วินาที ที่ x10" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Scene รุ่นก่อน (หน้าตาแผงและการ์ดแบบเดียวกัน) ใช้ดูหน้าตาเท่านั้น ไม่ใช่ผลจากบอร์ดจริง A แถวบอร์ดในแผงต่อบอร์ด (บรรทัดสถานะถูกปิด) B การ์ดผลภารกิจเติมน้ำอัตโนมัติ ผ่าน ผลของกลุ่มเรา โค้ชเฉลยบนจอ</div>
 </div></div>
 
 ---

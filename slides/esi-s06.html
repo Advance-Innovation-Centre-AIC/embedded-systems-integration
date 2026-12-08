@@ -53,14 +53,14 @@
 <h2 id="%E0%B8%84%E0%B8%B3%E0%B8%A8%E0%B8%B1%E0%B8%9E%E0%B8%97%E0%B9%8C-5-%E0%B8%84%E0%B8%B3">คำศัพท์ 5 คำ</h2>
 <div class="vocab anim-in">
 <div><img src="img/ex/aiot-s04-01-first-widgets.webp" alt="จอ widget ตัวแรก ปุ่มทักทายและลาก่อน" /><b>วิดเจ็ต</b>ชิ้นบนจอ เช่น ป้าย ปุ่ม แถบ สร้างครั้งเดียวตอนเริ่ม แล้วส่งไปเฉพาะค่าที่เปลี่ยน</div>
-<div><img src="img/steps/s06/s06-p4-vocab-dots.webp" alt="จอถัง T-1 กับปุ่มเปิดปิดปั๊ม จาก Emulator กรอบ 1 ที่ปุ่ม กรอบ 2 ที่ตัวเลข 38 %" /><b>ui.poll()</b>ถามคิวการแตะทุกรอบลูป ถ้าไม่ถาม แตะจอแล้วเงียบ จอดูเหมือนค้าง</div>
+<div><img src="img/steps/s06/s06-p4-vocab-dots.webp" alt="จอถัง T-1 กับปุ่มเปิดปิดปั๊ม จาก Emulator A ที่ปุ่ม B ที่ตัวเลข 38 %" /><b>ui.poll()</b>ถามคิวการแตะทุกรอบลูป ถ้าไม่ถาม แตะจอแล้วเงียบ จอดูเหมือนค้าง</div>
 <div><svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" role="img" aria-label="ป้ายอยู่ในการ์ด พิกัดของป้ายนับจากมุมการ์ด"><rect x="8" y="8" width="184" height="94" rx="6" fill="#1b232c" stroke="#455a64" /><rect x="40" y="30" width="140" height="64" rx="8" fill="#263241" stroke="#4a9eff" stroke-width="2" /><text x="14" y="24" font-size="11" fill="#90a4ae">จอ</text><text x="46" y="46" font-size="11" fill="#4a9eff">การ์ด (พ่อ)</text><rect x="58" y="56" width="90" height="24" rx="4" fill="#e8eaed" /><text x="103" y="72" font-size="11" fill="#1b232c" text-anchor="middle">ป้าย (ลูก)</text><path d="M40 30 L58 56" stroke="#ffd54f" stroke-width="2" stroke-dasharray="3 2" /></svg><b>กล่อง (parent=)</b>วิดเจ็ตที่เป็นพ่อ ลูกนับพิกัดจากมุมของพ่อ ไม่ใช่มุมจอ</div>
 <div><img src="img/guide/hmi-industry-3level-reterminal.webp" alt="จอภาพรวมโรงงาน มีหมุดบนเครื่อง" /><b>ลำดับชั้นของจอ</b>ภาพรวม → สาย → หน้าเครื่อง แตะหมุดเพื่อลงลึก แต่ละชั้นตอบคำถามคนละระดับ</div>
 <div><img src="img/course/s05-studio-markers.webp" alt="ตัวแก้ไข บรรทัด HMI Studio edits start" /><b>บรรทัดเครื่องหมาย</b>ช่วงในโค้ดที่ HMI Studio เขียนเองทุกครั้ง แก้ด้วยมือในช่วงนี้แล้วจะถูกเขียนทับ</div>
 </div>
 <div class="dots">
-<p>① <code>ui.poll()</code> → ถามคิวการแตะทุกรอบลูป ปุ่ม &quot;เปิด/ปิดปั๊ม&quot; (ภาพ ①) จึงตอบเมื่อแตะ ถ้าไม่ถาม แตะแล้วเงียบ<br />
-② <code>pct.text(&quot;%d %%&quot; % V[&quot;level&quot;])</code> → สั่งป้ายเฉพาะค่าที่เปลี่ยน ตัวเลข &quot;38 %&quot; กลางวงแหวน (ภาพ ②) จึงเปลี่ยนตามระดับน้ำ</p>
+<p>A <code>ui.poll()</code> → ถามคิวการแตะทุกรอบลูป ปุ่ม &quot;เปิด/ปิดปั๊ม&quot; (ภาพ A) จึงตอบเมื่อแตะ ถ้าไม่ถาม แตะแล้วเงียบ<br />
+B <code>pct.text(&quot;%d %%&quot; % V[&quot;level&quot;])</code> → สั่งป้ายเฉพาะค่าที่เปลี่ยน ตัวเลข &quot;38 %&quot; กลางวงแหวน (ภาพ B) จึงเปลี่ยนตามระดับน้ำ</p>
 </div>
 <div class="tip">อย่าสับสนกับระดับจอของทั้งคอร์ส: Scene ภาพรวมหน้างาน (L1) จอของ Eva Kit (L2) หน้าเซนเซอร์ตัวเดียว (L3) และ serial (L4) เป็นจอคนละเครื่อง ส่วน 3 ระดับวันนี้คือหน้าที่ซ้อนกันในจอ reTerminal จอเดียว</div>
 </section>
@@ -583,11 +583,11 @@ CLIENT = <span class="hljs-string">&quot;bento-industry-basic&quot;</span>  <spa
 </code></pre>
 </div>
 <div class="c40">
-<div class="shot"><img src="img/steps/s06/s06-p18-header-dots.webp" alt="จอ reTerminal สายบรรจุขวด PET หมายเลข 1 ที่ป้าย SIM Set SCENE_IP first ล่างซ้าย หมายเลข 2 ที่บรรทัดโต๊ะสะสมและลม" style="max-height:170px" /></div>
+<div class="shot"><img src="img/steps/s06/s06-p18-header-dots.webp" alt="จอ reTerminal สายบรรจุขวด PET ตัวอักษร A ที่ป้าย SIM Set SCENE_IP first ล่างซ้าย ตัวอักษร B ที่บรรทัดโต๊ะสะสมและลม" style="max-height:170px" /></div>
 <div class="credit">ภาพจากจอ reTerminal ที่รัน hmi-industry-scene-basic โดย SCENE_IP ว่าง</div>
 <div class="dots">
-<p>① <code>SCENE_IP = &quot;&quot;</code> → ว่าง จอจึงใช้ค่าจำลอง และขึ้นป้าย SIM สีเหลืองล่างซ้าย ในภาพคือ &quot;SIM Set SCENE_IP first&quot; ค่าจริงมาคาบ 9<br />
-② <code>show(w, key, s)</code> → สั่งจอเฉพาะเมื่อข้อความเปลี่ยน เช่น บรรทัด &quot;โต๊ะสะสม 24 % ลม 6.7 bar&quot; ถ้าลบ <code>if</code> จอยังถูก แต่บอร์ดทำงานหนักเปล่า ๆ</p>
+<p>A <code>SCENE_IP = &quot;&quot;</code> → ว่าง จอจึงใช้ค่าจำลอง และขึ้นป้าย SIM สีเหลืองล่างซ้าย ในภาพคือ &quot;SIM Set SCENE_IP first&quot; ค่าจริงมาคาบ 9<br />
+B <code>show(w, key, s)</code> → สั่งจอเฉพาะเมื่อข้อความเปลี่ยน เช่น บรรทัด &quot;โต๊ะสะสม 24 % ลม 6.7 bar&quot; ถ้าลบ <code>if</code> จอยังถูก แต่บอร์ดทำงานหนักเปล่า ๆ</p>
 </div>
 <p style="font-size:.78em">ทุกแถวเขียนบนกริด 792x398 แล้วขยายเต็มจอ (<code>ui.width()</code> บรรทัด 157 ของตัวอย่างเต็ม) ใช้ได้ทั้ง Eva Kit 800x480 และ reTerminal 853x480 ห้ามเดา IP เพราะ IP ที่ไม่มีเครื่องอยู่ทำบอร์ดค้างนาน และ <code>CLIENT</code> ห้ามซ้ำในห้อง ตั้งเป็น <code>ret-&lt;เลขโต๊ะ&gt;</code></p>
 </div>
@@ -701,12 +701,12 @@ CLIENT = <span class="hljs-string">&quot;ret-07&quot;</span>             <span c
 <div class="warn">แก้ด้วยมือระหว่างเครื่องหมาย การสร้างโค้ดครั้งต่อไปจะเขียนทับ</div>
 </div>
 <div class="c45">
-<div class="shot"><img src="img/steps/s06/s06-p35-zoom.webp" alt="บน: ตัวแก้ไขบรรทัด 1 ถึง 7 กรอบ 2 คือบรรทัด 7 edits start ล่างซ้าย: หัวจอใน Emulator เลข 3 ล่างขวา: ป้าย SIM เลข 1" style="max-height:240px" /></div>
+<div class="shot"><img src="img/steps/s06/s06-p35-zoom.webp" alt="บน: ตัวแก้ไขบรรทัด 1 ถึง 7 B คือบรรทัด 7 edits start ล่างซ้าย: หัวจอใน Emulator มี C ล่างขวา: ป้าย SIM มี A" style="max-height:240px" /></div>
 <div class="credit">ภาพจาก BENTO IDE, hmi-elder-care-scene-basic หลังกด Emulator ใน Studio แล้วปิด Studio: บรรทัด 7 คือ <code>edits start</code></div>
 <div class="dots">
-<p>① <code>SCENE_IP = &quot;&quot;</code> → ว่าง จอจึงขึ้นป้าย &quot;SIM Set SCENE_IP first&quot; สีเหลืองล่างซ้าย (ภาพ ①)<br />
-② <code># &gt;&gt;&gt; HMI Studio: edits start</code> → ในภาพนี้คือบรรทัด 7 เริ่มช่วงที่ Studio เขียนให้ แก้ด้วยมือในช่วงนี้จะถูกเขียนทับ<br />
-③ <code>_BENTO_EDITS = {8: (&quot;Label&quot;, (21, 9, -1, -1), ...</code> → ตำแหน่ง x 21 y 9 ของป้ายหัวจอ ผลคือ &quot;บ้านพักผู้สูงอายุ โต๊ะ 07&quot; มุมซ้ายบน</p>
+<p>A <code>SCENE_IP = &quot;&quot;</code> → ว่าง จอจึงขึ้นป้าย &quot;SIM Set SCENE_IP first&quot; สีเหลืองล่างซ้าย (ภาพ A)<br />
+B <code># &gt;&gt;&gt; HMI Studio: edits start</code> → ในภาพนี้คือบรรทัด 7 เริ่มช่วงที่ Studio เขียนให้ แก้ด้วยมือในช่วงนี้จะถูกเขียนทับ<br />
+C <code>_BENTO_EDITS = {8: (&quot;Label&quot;, (21, 9, -1, -1), ...</code> → ตำแหน่ง x 21 y 9 ของป้ายหัวจอ ผลคือ &quot;บ้านพักผู้สูงอายุ โต๊ะ 07&quot; มุมซ้ายบน</p>
 </div>
 <div class="think">ค่าที่โปรแกรมเปลี่ยนเองตอนรัน (เวลา ค่าเซนเซอร์ สถานะ) แก้ใน Studio ไม่ได้ ต้องแก้ในโค้ดนอกเครื่องหมาย</div>
 </div>
@@ -972,11 +972,11 @@ CLIENT = <span class="hljs-string">&quot;ret-07&quot;</span>             <span c
 <h1 id="%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%A7%E0%B8%A1-%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%88%E0%B8%AD%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%A1%E0%B8%AD%E0%B8%9A">งานรวม: ตรวจจอก่อนส่งมอบ</h1>
 <div class="lead">ตรวจตามรายการเดียวกันทุกครั้ง เพราะความจำของเราพลาดได้</div>
 <div class="flow"><b>เปิด main.py</b><i>→</i><b>ตรวจข้อ 1–9<br />ใส่เลขบรรทัด</b><i>→</i><b>แก้ 1 ข้อ</b><i>→</i><b>ทดสอบ<br />3 วินาที</b><i>→</i><b>เล่าให้โค้ช<br />60 วินาที</b></div>
-<div class="shot"><img src="img/steps/s06/s06-p34-gap-v2.webp" alt="หัวโปรแกรมในตัวแก้ไข เลข 1 ครอบบรรทัด 2 ถึง 6 เลข 2 ที่บรรทัด 1 SCENE_IP" style="max-height:230px" /></div>
+<div class="shot"><img src="img/steps/s06/s06-p34-gap-v2.webp" alt="หัวโปรแกรมในตัวแก้ไข A ครอบบรรทัด 2 ถึง 6 B ที่บรรทัด 1 SCENE_IP" style="max-height:230px" /></div>
 <div class="credit">ภาพจาก BENTO IDE ไฟล์ตัวอย่าง hmi-elder-care-scene-basic ไม่ใช่ main.py ของผู้เรียน</div>
 <div class="dots">
-<p>① <code>BROKER</code> … <code>PREFIX</code> → บรรทัด 2 ถึง 6 คือ 5 บรรทัดของข้อ 1<br />
-② <code>SCENE_IP = &quot;&quot;</code> → บรรทัด 1 ที่อยู่เครื่อง Scene ตอนนี้ว่าง</p>
+<p>A <code>BROKER</code> … <code>PREFIX</code> → บรรทัด 2 ถึง 6 คือ 5 บรรทัดของข้อ 1<br />
+B <code>SCENE_IP = &quot;&quot;</code> → บรรทัด 1 ที่อยู่เครื่อง Scene ตอนนี้ว่าง</p>
 </div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="50" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s06)" data-theme="default" lang="C" data-marpit-pagination="50" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s06);--theme:default;" data-marpit-pagination-total="64" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -999,12 +999,12 @@ CLIENT = <span class="hljs-string">&quot;ret-07&quot;</span>             <span c
 <p><strong>ข้อ 10–13 ตอนรันกับ Scene (คาบ 9 ถึง 11)</strong> ต่อได้ ค่าเปลี่ยนตาม Scene คำสั่งได้คำตอบรับ เหตุขัดข้องทำให้เตือน</p>
 </div>
 <div class="c45">
-<div class="shot"><img src="img/steps/s06/s06-p32-check-dots.webp" alt="รายงานตรวจ BENTO App ข้อ 1 ถึง 9 PASS ข้อ 3 N/A กรอบ 1 ที่ข้อ 2 กรอบ 2 ที่ข้อ 4 กรอบ 3 ที่ข้อ 8" style="max-height:230px" /></div>
+<div class="shot"><img src="img/steps/s06/s06-p32-check-dots.webp" alt="รายงานตรวจ BENTO App ข้อ 1 ถึง 9 PASS ข้อ 3 N/A A ที่ข้อ 2 B ที่ข้อ 4 C ที่ข้อ 8" style="max-height:230px" /></div>
 <div class="credit">ภาพจากเมนูตรวจ BENTO App ของ BENTO Scene (ไฟล์ E17.py ที่แก้ให้ผ่าน)</div>
 <div class="dots">
-<p>① <code>PREFIX</code> → ข้อ 2 ทุกหัวข้อที่รับหรือส่งเป็น PREFIX + หัวข้อที่ระบบมี รายงานขึ้น PASS<br />
-② <code>subscribe</code> → ข้อ 4 อ่านข้อความหลัง subscribe ทุกครั้ง รายงานขึ้น PASS<br />
-③ <code># SECURITY:</code> → ข้อ 8 มีบรรทัดแนวทางความปลอดภัย รายงานขึ้น PASS</p>
+<p>A <code>PREFIX</code> → ข้อ 2 ทุกหัวข้อที่รับหรือส่งเป็น PREFIX + หัวข้อที่ระบบมี รายงานขึ้น PASS<br />
+B <code>subscribe</code> → ข้อ 4 อ่านข้อความหลัง subscribe ทุกครั้ง รายงานขึ้น PASS<br />
+C <code># SECURITY:</code> → ข้อ 8 มีบรรทัดแนวทางความปลอดภัย รายงานขึ้น PASS</p>
 </div>
 </div>
 </div>
@@ -1048,7 +1048,7 @@ CLIENT = <span class="hljs-string">&quot;ret-07&quot;</span>             <span c
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> แถบบน กดแท็บ <b>Python</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> ตรวจข้อ 1–9 จด<b>เลขบรรทัด</b>ลงตารางในใบงาน หัวข้อ <b>งานรวม</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> แก้ข้อที่ไม่ผ่าน 1 จุด เช่น ③ ข้อ 8 <code># SECURITY:</code> (ผ่านหมด: ทดสอบ 3 วินาทีกับเพื่อน แล้วแก้จอ 1 จุด)</span></li>
+<li><span>ใน <b>BENTO IDE</b> แก้ข้อที่ไม่ผ่าน 1 จุด เช่น C ข้อ 8 <code># SECURITY:</code> (ผ่านหมด: ทดสอบ 3 วินาทีกับเพื่อน แล้วแก้จอ 1 จุด)</span></li>
 <li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
 <li><span>ที่จอ <b>reTerminal</b> ดูจุดที่แก้ แล้วเล่าให้โค้ช 60 วินาที</span></li>
@@ -1195,10 +1195,10 @@ CLIENT = <span class="hljs-string">&quot;ret-07&quot;</span>             <span c
 </tbody>
 </table>
 <div class="cols">
-<div class="c40"><div class="shot"><img src="img/steps/s06/s06-p38-poll-dots.webp" alt="จอ tiny-tank จาก Emulator กรอบ 1 ที่ปุ่ม เปิด/ปิดปั๊ม" style="max-height:150px" /></div></div>
+<div class="c40"><div class="shot"><img src="img/steps/s06/s06-p38-poll-dots.webp" alt="จอ tiny-tank จาก Emulator A ที่ปุ่ม เปิด/ปิดปั๊ม" style="max-height:150px" /></div></div>
 <div>
 <div class="dots">
-<p>① <code>ui.poll()</code> → ถ้าลูปไม่เรียก แตะปุ่ม &quot;เปิด/ปิดปั๊ม&quot; แล้วเงียบ จอดูเหมือนค้าง</p>
+<p>A <code>ui.poll()</code> → ถ้าลูปไม่เรียก แตะปุ่ม &quot;เปิด/ปิดปั๊ม&quot; แล้วเงียบ จอดูเหมือนค้าง</p>
 </div>
 </div>
 </div>
@@ -1268,11 +1268,11 @@ CLIENT = <span class="hljs-string">&quot;ret-07&quot;</span>             <span c
 <li>ป้าย SIM บอกอะไรกับคนหน้างาน</li>
 </ol>
 </div>
-<div class="shot"><img src="img/steps/s06/s06-p41-sum-dots.webp" alt="จอบ้านพักผู้สูงอายุจาก Emulator กรอบ 1 ที่ตัวเลขเรียกที่ยังเปิด 2 ที่ปุ่มรับทราบเตือน 3 ที่ป้าย SIM" style="max-height:150px" /></div>
+<div class="shot"><img src="img/steps/s06/s06-p41-sum-dots.webp" alt="จอบ้านพักผู้สูงอายุจาก Emulator A ที่ตัวเลขเรียกที่ยังเปิด B ที่ปุ่มรับทราบเตือน C ที่ป้าย SIM" style="max-height:150px" /></div>
 <div class="dots">
-<p>① <code>.text(s)</code> เฉพาะตอนค่าเปลี่ยน → เลขใหญ่ &quot;เรียกที่ยังเปิด&quot; ถูกสั่งใหม่เมื่อค่าเปลี่ยนเท่านั้น<br />
-② <code>ui.poll()</code> → ปุ่ม &quot;รับทราบเตือน&quot; ตอบการแตะ เพราะลูปถามทุกรอบ<br />
-③ <code>SCENE_IP = &quot;&quot;</code> → ป้าย SIM ล่างซ้ายบอกว่ายังเป็นค่าจำลอง</p>
+<p>A <code>.text(s)</code> เฉพาะตอนค่าเปลี่ยน → เลขใหญ่ &quot;เรียกที่ยังเปิด&quot; ถูกสั่งใหม่เมื่อค่าเปลี่ยนเท่านั้น<br />
+B <code>ui.poll()</code> → ปุ่ม &quot;รับทราบเตือน&quot; ตอบการแตะ เพราะลูปถามทุกรอบ<br />
+C <code>SCENE_IP = &quot;&quot;</code> → ป้าย SIM ล่างซ้ายบอกว่ายังเป็นค่าจำลอง</p>
 </div>
 </div>
 </div>
