@@ -2309,12 +2309,37 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 | 4 | `aiot-s01-01-first-line` | ข้อความขึ้นสามที่ ป้ายบนจอ ลิ้นชัก Console และ TERMINAL |
 | 6 | `hmi-ambient-evening` แก้ประโยคใน `LINES` | ประโยคของเราขึ้นจอเมื่อหมุนลูกบิด |
 | 8 | ตัวอย่างของกลุ่มจาก [สนามของฉัน](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md) | ชื่อ `on_<id ของภารกิจ>()` ที่ตอบภารกิจ |
-| 9 | `ui-potentiometer-rgb` | ข้ามข้อนี้ไปก่อน (กำลังแก้ตัวอย่าง) |
+| 9 | `ui-potentiometer-rgb` | หมุนลูกบิด สีบนจอเปลี่ยนตาม (หน้าถัดไป) |
 
 </div>
 </div>
 
 <div class="credit">ขั้นเต็มของทุกข้ออยู่ในใบงาน หัวข้อความสามารถเพิ่มเติม</div>
+
+---
+
+## เพิ่มเติม 9: ลูกบิดเลือกสี (ทำที่บ้านได้)
+
+<!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
+
+<div class="cols">
+<div class="c40">
+<div class="shot"><img src="img/steps9/s02/x9-emu.webp" alt="ภาพ A ลูกบิด POTEN ในแผง HW ของ BENTO Emulator" style="max-height:420px"></div>
+</div>
+<div style="font-size:.74em">
+
+เปิด `ui-potentiometer-rgb` ใน Examples
+
+- **มีบอร์ด:** กด **Program to Device** แล้วหมุนลูกบิดบน Eva Kit
+- **ที่บ้าน:** กด **Run on Emulator** แล้วหมุน **POTEN** ในแผง **HW** (ภาพ A)
+
+**ควรเห็น:** `Source: Potentiometer` เลข POT และสีเปลี่ยนตามลูกบิด
+
+<div class="shot"><img src="img/steps9/s02/x9-eva.webp" alt="ภาพ B จอ Eva Kit จริง ลูกบิด 0 เปอร์เซ็นต์ เป็นสีแดง" style="max-height:230px"></div>
+<div class="credit">A จาก BENTO Emulator (50 %) · B จาก Eva Kit จริง (0 %)</div>
+
+</div>
+</div>
 
 ---
 
@@ -2357,7 +2382,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 **เพิ่มเติม 8**<br>**ไม่มีบอร์ด (ทำที่บ้าน):** ขั้นนี้ใช้ Emulator อยู่แล้ว ถ้ายังไม่วาง 5 บรรทัดจาก Scene จอขึ้น SIM ได้เลย
 
-**เพิ่มเติม 9**<br>**ข้ามข้อนี้ไปก่อน:** ตอนนี้ตัวอย่างนี้ลูกบิดยังไม่คุมสี (จอขึ้น `Source: Simulated` สีเปลี่ยนเอง) กำลังแก้ตัวอย่าง ฝึกลูกบิดกับบ่อปลาแทน
+**เพิ่มเติม 9**<br>**ไม่มีบอร์ด (ทำที่บ้าน):** กด **Run on Emulator** แล้วหมุน **POTEN** ในแผง **HW** สีบนจอเปลี่ยนตาม
 
 </div>
 </div>
