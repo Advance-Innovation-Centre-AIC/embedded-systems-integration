@@ -1326,7 +1326,7 @@ net_icon.color(<span class="hljs-number">0xE5484D</span>)
 <h2 id="%E0%B8%97%E0%B8%B3%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%A3%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9E%E0%B8%B1%E0%B8%87-%E0%B8%AA%E0%B8%99%E0%B8%B2%E0%B8%A1%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B1%E0%B8%99-%E0%B8%95%E0%B9%88%E0%B8%AD-%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99-1%E2%80%932">ทำภารกิจที่เริ่มด้วยของพัง (สนามของฉัน) (ต่อ ขั้น 1–2)</h2>
 <div class="sg">
 <ol class="steps" style="counter-reset:st 0">
-<li>ใน <b>BENTO IDE</b> เปิดลิงก์ตัวอย่างของสายเรา เช่น <a href="https://ide.bentoedge.com/?example=hmi-building-scene-basic" target="_blank"><code>hmi-building-scene-basic</code></a><img src="img/steps/s14/s14-st-mis-01.webp" alt="การ์ดตัวอย่างอาคาร เลข 1" /><span class="ok">การ์ดตัวอย่าง</span></li>
+<li>ใน <b>BENTO IDE</b> เปิดลิงก์ตัวอย่างของสายเรา เช่น <a href="https://ide.bentoedge.com/?example=hmi-farm-scene-basic" target="_blank"><code>hmi-farm-scene-basic</code></a><img src="img/steps/s14/s14-st-mis-01.webp" alt="การ์ดตัวอย่างฟาร์ม เลข 1" /><span class="ok">การ์ดตัวอย่าง</span></li>
 <li>ใน <b>BENTO IDE</b> ท้ายการ์ด กด <b>Open in Python</b><img src="img/steps/s14/s14-st-mis-02.webp" alt="ปุ่ม Open in Python ท้ายการ์ด เลข 2" /><span class="ok">โค้ดอยู่ในแท็บ <b>Python</b></span></li>
 </ol>
 </div>
@@ -1368,12 +1368,12 @@ net_icon.color(<span class="hljs-number">0xE5484D</span>)
 <h2 id="%E0%B8%97%E0%B8%B3%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%A3%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9E%E0%B8%B1%E0%B8%87-%E0%B8%AA%E0%B8%99%E0%B8%B2%E0%B8%A1%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B1%E0%B8%99-%E0%B8%95%E0%B9%88%E0%B8%AD-%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99-9%E2%80%9310">ทำภารกิจที่เริ่มด้วยของพัง (สนามของฉัน) (ต่อ ขั้น 9–10)</h2>
 <div class="sg">
 <ol class="steps" style="counter-reset:st 8">
-<li>ใน <b>BENTO IDE</b> แผง <b>OUTLINE</b> ขวา คลิก <code>on_meter_comm()</code> (ภารกิจของแถวเรา)<img src="img/steps/s14/s14-st-mis-09.webp" alt="on_meter_comm ในแผง OUTLINE เลข 9" /><span class="ok">โค้ดกระโดดไปฟังก์ชันนั้น</span></li>
+<li>ใน <b>BENTO IDE</b> แผง <b>OUTLINE</b> ขวา คลิก <code>on_fail_safe_soil()</code> (ภารกิจของแถวเรา)<img src="img/steps/s14/s14-st-mis-09.webp" alt="on_fail_safe_soil ในแผง OUTLINE เลข 9" /><span class="ok">โค้ดกระโดดไปฟังก์ชันนั้น</span></li>
 <li>ใน <b>BENTO Scene</b> แถบบน กด <b>แผงช่าง</b><img src="img/steps/s14/s14-st-mis-10.webp" alt="ปุ่ม แผงช่าง เลข 10" /><span class="ok">แผงขวาล่างเปิด</span></li>
 </ol>
 </div>
 <div class="dots">
-<p>⑨ <code>on_meter_comm()</code> → เป็นจริงเมื่อมิเตอร์ตอบผิด (CRC) หรือเงียบ</p>
+<p>⑨ <code>on_fail_safe_soil()</code> → คืน <code>soil_stale()</code> คือคำตอบว่าเซนเซอร์ดินเงียบหรือยัง</p>
 </div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="101" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s14)" data-theme="default" lang="C" data-marpit-pagination="101" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s14);--theme:default;" data-marpit-pagination-total="123" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">

@@ -1656,7 +1656,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 0">
-<li>ใน <b>BENTO IDE</b> เปิดลิงก์ตัวอย่างของสายเรา เช่น <a href="https://ide.bentoedge.com/?example=hmi-building-scene-basic" target="_blank"><code>hmi-building-scene-basic</code></a><img src="img/steps/s14/s14-st-mis-01.webp" alt="การ์ดตัวอย่างอาคาร เลข 1"><span class="ok">การ์ดตัวอย่าง</span></li>
+<li>ใน <b>BENTO IDE</b> เปิดลิงก์ตัวอย่างของสายเรา เช่น <a href="https://ide.bentoedge.com/?example=hmi-farm-scene-basic" target="_blank"><code>hmi-farm-scene-basic</code></a><img src="img/steps/s14/s14-st-mis-01.webp" alt="การ์ดตัวอย่างฟาร์ม เลข 1"><span class="ok">การ์ดตัวอย่าง</span></li>
 <li>ใน <b>BENTO IDE</b> ท้ายการ์ด กด <b>Open in Python</b><img src="img/steps/s14/s14-st-mis-02.webp" alt="ปุ่ม Open in Python ท้ายการ์ด เลข 2"><span class="ok">โค้ดอยู่ในแท็บ <b>Python</b></span></li>
 </ol>
 </div>
@@ -1703,14 +1703,14 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 8">
-<li>ใน <b>BENTO IDE</b> แผง <b>OUTLINE</b> ขวา คลิก <code>on_meter_comm()</code> (ภารกิจของแถวเรา)<img src="img/steps/s14/s14-st-mis-09.webp" alt="on_meter_comm ในแผง OUTLINE เลข 9"><span class="ok">โค้ดกระโดดไปฟังก์ชันนั้น</span></li>
+<li>ใน <b>BENTO IDE</b> แผง <b>OUTLINE</b> ขวา คลิก <code>on_fail_safe_soil()</code> (ภารกิจของแถวเรา)<img src="img/steps/s14/s14-st-mis-09.webp" alt="on_fail_safe_soil ในแผง OUTLINE เลข 9"><span class="ok">โค้ดกระโดดไปฟังก์ชันนั้น</span></li>
 <li>ใน <b>BENTO Scene</b> แถบบน กด <b>แผงช่าง</b><img src="img/steps/s14/s14-st-mis-10.webp" alt="ปุ่ม แผงช่าง เลข 10"><span class="ok">แผงขวาล่างเปิด</span></li>
 </ol>
 </div>
 
 <div class="dots">
 
-⑨ `on_meter_comm()` → เป็นจริงเมื่อมิเตอร์ตอบผิด (CRC) หรือเงียบ
+⑨ `on_fail_safe_soil()` → คืน `soil_stale()` คือคำตอบว่าเซนเซอร์ดินเงียบหรือยัง
 
 </div>
 

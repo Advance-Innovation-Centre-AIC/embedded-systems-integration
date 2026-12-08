@@ -1071,11 +1071,11 @@
 | อาคาร | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | `meter_comm` จับมิเตอร์ ID ซ้ำบนสาย RS-485 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | สายบรรจุขวด | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) และ [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) (ของ Dev Kit อ่านใน Emulator เท่านั้น) | `oee_unknown` ข้อมูลเครื่องหาย ต้องแสดง OEE ว่าไม่ทราบ ห้ามแสดง 0 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-industry-scene-mid` ไม่ใช่ตัว basic |
 
-**ทำ:** บรรทัดของฟังก์ชันในตัวอย่าง (ก่อนวาง 5 บรรทัด): ฟาร์ม `on_fail_safe_soil()` 1029 และ `on_plc_offline()` 1033, อาคาร `on_meter_comm()` 793, สายบรรจุขวด `on_oee_unknown()` 630 (basic) และ 844 (mid) ไม่มีแถวตรง: ใช้ภารกิจของตัวเองแล้วทำขั้น 15
+**ทำ:** บรรทัดของฟังก์ชันในตัวอย่าง (ก่อนวาง 5 บรรทัด): ฟาร์ม `on_fail_safe_soil()` 1029 (ตัว basic 924) และ `on_plc_offline()` 1033 (ตัว basic 928), อาคาร `on_meter_comm()` 793, สายบรรจุขวด `on_oee_unknown()` 630 (basic) และ 844 (mid) ไม่มีแถวตรง: ใช้ภารกิจของตัวเองแล้วทำขั้น 15
 
-1. ใน **BENTO IDE** เปิดลิงก์ตัวอย่างของสายเรา เช่น [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic)
+1. ใน **BENTO IDE** เปิดลิงก์ตัวอย่างของสายเรา เช่น [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic)
 
-   <img src="../../slides/img/steps/s14/s14-st-mis-01.webp" alt="การ์ดตัวอย่างอาคาร เลข 1" width="640">
+   <img src="../../slides/img/steps/s14/s14-st-mis-01.webp" alt="การ์ดตัวอย่างฟาร์ม เลข 1" width="640">
 
    เห็น: การ์ดตัวอย่าง
 
@@ -1121,9 +1121,9 @@
 
    เห็น: จอตัวอย่างขึ้นใน Emulator
 
-9. ใน **BENTO IDE** แผง **OUTLINE** ขวา คลิก `on_meter_comm()` (ภารกิจของแถวเรา)
+9. ใน **BENTO IDE** แผง **OUTLINE** ขวา คลิก `on_fail_safe_soil()` (ภารกิจของแถวเรา)
 
-   <img src="../../slides/img/steps/s14/s14-st-mis-09.webp" alt="on_meter_comm ในแผง OUTLINE เลข 9" width="418">
+   <img src="../../slides/img/steps/s14/s14-st-mis-09.webp" alt="on_fail_safe_soil ในแผง OUTLINE เลข 9" width="418">
 
    เห็น: โค้ดกระโดดไปฟังก์ชันนั้น
 
