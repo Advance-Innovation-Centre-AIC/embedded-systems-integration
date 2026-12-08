@@ -704,14 +704,16 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s09-download-py.webp" alt="แถบเครื่องมือแถวที่สองของ BENTO IDE บอร์ด reTerminal: Program to Device, Install BENTO, ไอคอน Download .py เลข 1" style="max-height:100px"></div>
-<div class="credit">BENTO IDE เลข 1 ตรงกับคำใบ้ 1 โค้ดและรายงานอยู่หน้าถัดไป</div>
+<div class="credit">BENTO IDE เลข 1 ตรงกับคำใบ้ 1 </div>
+<div class="shot"><img src="img/steps/s10/s10-crop-dots-check26.webp" alt="รายงานตรวจครั้งแรก เลข 1 ที่ข้อ 2 เลข 2 ที่ข้อ 6" style="max-height:130px"></div>
+<div class="credit">ภาพ: รายงานตรวจของ E17.py (ระบบ industry) เป็นตัวแทน</div>
 </div>
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ตัว mid ของสายเราจะได้ผลต่างจากตัว basic ที่ตรวจในคาบ 6 ข้อไหน</div>
 <ol class="steps">
 <li><span>IDE: ตัวอย่างจากกิจกรรม 1 › <b>Download .py</b> ได้ <code>main.py</code></span></li>
 <li><span>Scene (ระบบเดียวกัน): <b>ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…</b> › เลือก <code>main.py</code></span></li>
-<li><span>วงเฉพาะข้อที่ผลต่างจากคาบ 6 และข้อ 10–13 แล้วหาบรรทัดของ 2 ข้อนั้นในไฟล์</span></li>
+<li><span>วงเฉพาะข้อที่ผลต่างจากคาบ 6 และข้อ 10–13 แล้วหาบรรทัดในโค้ด 2 ข้อ</span></li>
 </ol>
 
 <div class="see"><b>ควรเห็น</b> ข้อ 1–13 ขึ้น PASS / FAIL ข้อ 10–13 ขึ้น "ตรวจตอนรัน" · <b>ผ่านเมื่อ</b> มีภาพผล จด 2 ข้อพร้อมเลขบรรทัด และบอกได้ว่าทำไม "ตรวจตอนรัน" ไม่ใช่ "ผ่าน"</div>
@@ -719,6 +721,13 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ข้อ 2 ขึ้นผลแปลก แปลว่าเปิดระบบผิดก่อนกดตรวจ ② ผลไม่เปลี่ยนหลังแก้ แปลว่าเลือกไฟล์เก่า ดูชื่อไฟล์บรรทัดบนสุด ความหมายทั้ง 13 ข้ออยู่ที่คาบ 6 หน้า "มาตรฐาน Smart HMI 13 ข้อ" </div>
+
+<div class="dots">
+
+① `PREFIX = "industry/"` → ข้อ 2 ในรายงาน: ทุกหัวข้อต้องขึ้นต้นด้วยค่านี้ (ภาพ ①)
+② `if not L["live"]:` → ข้อ 6 ในรายงาน: ไม่ส่งค่าจำลองไป Scene (ภาพ ②)
+
+</div>
 
 ---
 ## กิจกรรม 3 ตรวจจอตามมาตรฐาน 13 ข้อ ดูเฉพาะข้อที่เปลี่ยน (ต่อ)
