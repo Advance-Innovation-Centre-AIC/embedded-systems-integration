@@ -238,8 +238,8 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <li><span><b>ด่าน 3</b> ใบงาน <code>dt-5-test_th.md</code> มีผลครบ 3 งาน คำพูดของผู้ทดสอบอย่างน้อย 2 ประโยค และงานที่แก้แล้ว รอบ 2 สำเร็จหรือเร็วขึ้น (กิจกรรม 4 และงานรวม)</span></li>
 </ul>
 
-<div class="shot"><img src="img/course/s13-mqtt-split.webp" alt="แผงข้อความ MQTT สองฝั่ง ช่องที่มาเป็นบอร์ดคือสิ่งที่ด่าน 1 ต้องเห็น" style="max-height:120px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.0 ระบบฟาร์ม ภาพนี้เป็นระบบอื่น แถวของเราต้องขึ้น <b>บอร์ด</b></div>
+<div class="shot"><img src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT เลข 1 ช่องที่มา เลข 2 แถวที่ที่มาเป็นบอร์ด เลข 3 แถวที่ Scene สร้างเอง" style="max-height:125px"></div>
+<div class="credit">ภาพจาก BENTO Scene คาบ 11 ใช้แทน แถวของเราเป็นหัวข้ออื่น ① ช่องที่มา ② แถวที่ที่มาเป็น <b>บอร์ด</b></div>
 
 ---
 
@@ -332,7 +332,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <p style="font-size:.78em;margin-top:.5em">รวมราว 25 นาที (ภาพ 4 มีทดสอบสด 10 นาที) วิดีโอ 3 คลิปดูเป็นการบ้าน</p>
 </div>
 
-<div class="shot"><img src="img/steps/s13/s13-crop-confirm-badges.webp" alt="ป้ายเชื่อทันทีกับป้ายยืนยัน 3 รอบ ตัวอย่างของภาพ 3" style="max-height:90px"></div>
+<div class="shot"><img src="img/steps/s13/s13-crop-confirm-badges.webp" alt="ป้ายเชื่อทันทีกับป้ายยืนยัน 3 รอบ ตัวอย่างของภาพ 3" style="max-height:110px"></div>
 <div class="credit">ภาพจาก BENTO Emulator aiot-s12-02-confirm-n</div>
 
 ---
@@ -375,7 +375,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="credit">ภาพจาก BENTO Emulator, BENTO Scene และแม่แบบ Mobile App ติ๊ก 6 ข้อนี้ในหน้า "ด่านของคาบ: โค้ชติ๊ก 3 ข้อ"</div>
 
-<div class="shot"><img src="img/steps/s13/s13-crop-mission-verdict.webp" alt="การ์ดภารกิจของ Scene ขึ้น Pass every check held แปลว่าเช็กลิสต์ข้อ 1 ผ่าน" style="max-height:95px"></div>
+<div class="shot"><img src="img/steps/s13/s13-crop-mission-verdict.webp" alt="การ์ดภารกิจของ Scene ขึ้น Pass every check held แปลว่าเช็กลิสต์ข้อ 1 ผ่าน" style="max-height:110px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) Pass = ผ่าน</div>
 
 ---
@@ -913,11 +913,11 @@ pending, streak = 0, 0
 | จอตัวอย่าง | คนที่มอง | จอที่ดีช่วยประหยัดอะไร |
 |---|---|---|
 | ห้องเย็น | หัวหน้ากะคลังสินค้าห้องเย็น | เวลาหาเกณฑ์เตือน และการรับมือที่ช้าเมื่อมีคนติดในห้อง |
-| ร้านค้า | พนักงานร้านสะดวกซื้อ | เห็นประตูตู้แช่เปิดค้างเร็วขึ้น ของไม่เสีย |
+| ร้านกาแฟ | ผู้จัดการร้านกาแฟ | เห็นประตูตู้แช่นมเปิดค้างเร็วขึ้น นมไม่เสีย |
 | โรงงาน | ช่างซ่อมบำรุงโรงงานชิ้นส่วน | ไม่ตีความแรงดันลมต่ำผิดจนหยุดสายผลิตโดยไม่จำเป็น |
 
-<div class="shot"><img src="img/steps/s13/s13-crop-value-three-screens.webp" alt="จอตัวอย่างสามจอ ห้องเย็น ร้านค้า โรงงาน ตามแถวของตาราง" style="max-height:105px"></div>
-<div class="credit">ภาพจาก BENTO Emulator hmi-logistics-scene-basic, hmi-pos-scene-basic และ hmi-industry-scene-basic</div>
+<div class="shot"><img src="img/steps/s13/s13-crop-value-three-screens.webp" alt="จอตัวอย่างสามจอ ห้องเย็น ร้านกาแฟ โรงงาน ตามแถวของตาราง" style="max-height:110px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ซ้ายไปขวา hmi-logistics-scene-basic, hmi-pos-scene-basic (ร้านกาแฟ มีตู้แช่นม) และ hmi-industry-scene-basic</div>
 
 <div class="tip" style="font-size:.7em">ตัวเลขเงินหรือนาทีที่ประหยัดได้ ถ้าจะเขียนในรายงาน ให้ระบุว่า "สมมติ" และใช้เวลารอบ 1 กับรอบ 2 ที่จับเองในงานรวมเป็นฐาน ไม่ยืมตัวเลขของคนอื่น</div>
 
@@ -971,8 +971,16 @@ pending, streak = 0, 0
 <li><b>แก้ 1 จุด</b> เอา <code>decor</code> ออกจาก <code>add_span</code> ท่อนที่สอง ลงบอร์ดใหม่ ดูว่าเหลือแค่สีบอกระดับ</li>
 </ol>
 
-<div class="shot"><img src="img/steps/s13/s13-crop-event-log-row.webp" alt="แถวบันทึกเหตุการณ์ 3 s ปกติ เริ่มทำงาน ซูมจากจอตัวอย่าง" style="max-height:72px"></div>
+<div class="shot"><img src="img/steps/s13/s13-crop-eventlog-markers.webp" alt="แถวบันทึกเหตุการณ์ 3 s ปกติ เริ่มทำงาน เลข 1 เวลาสีจาง เลข 2 คำระดับสีเขียว เลข 3 เนื้อความสีปกติ" style="max-height:115px"></div>
 <div class="credit">ภาพจาก BENTO Emulator aiot-s12-07-spangroup-event-log ซูมแถวแรก</div>
+
+<div class="dots">
+
+① `log.pen(COL_DIM)` → เวลา "3 s" ตัวเล็กสีจาง (ภาพ ①)
+② `log.pen(color)` → คำระดับ "ปกติ" สีเขียว ส่วน `decor` ใน `log.add_span(level, 24, decor)` ทำเส้นใต้ ขึ้นเฉพาะแถวเฝ้าระวังกับผิดปกติ (ภาพ ②)
+③ `log.pen(COL_TEXT)` → เนื้อความกลับเป็นสีปกติ (ภาพ ③)
+
+</div>
 
 <div class="no" style="font-size:.64em">สองตัวอย่างนี้ใช้คำสั่ง <code>ui</code> ที่เรามี (SpanGroup ป้าย แถบ และเสียง) ส่วน style, flex/grid, <code>lv_timer</code> และการเลือกฟอนต์ของ LVGL ตัวเต็ม <code>ui</code> ไม่มี ดูเป็นแนวคิดจากแผนภาพ ฝั่งมือเปียกลองเองได้ในหน้า "ความสามารถเพิ่มเติม (ไม่บังคับ) และลองต่อเอง"</div>
 
@@ -1000,8 +1008,8 @@ pending, streak = 0, 0
 </div>
 </div>
 
-<div class="shot"><img src="img/course/hybrid-real-value.webp" alt="BENTO Scene ผสมจริง จำลอง เลข 1 บอร์ด farm-soil1 เลข 2 รับจากบอร์ดแล้ว 1 เลข 3 เกจความชื้นดินขึ้น จริง เลข 4 แถว บอร์ด ใน MQTT" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO Scene ระบบฟาร์ม ① บอร์ดที่จับคู่ ② ตัวนับรับจากบอร์ด ③ เกจขึ้น <b>จริง</b> ④ แถวที่มา <b>บอร์ด</b></div>
+<div class="shot"><img src="img/ex/aiot-s05-02-capsense-menu-wet-hand.webp" alt="จอเมนูสัมผัสสองปุ่ม เมนูสี่รายการ CAP1 เลื่อนขึ้น CAP2 เลื่อนลง ตัวนับแตะค้าง 0 / 40" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Emulator aiot-s05-02-capsense-menu-wet-hand</div>
 
 ---
 
