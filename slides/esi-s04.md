@@ -337,6 +337,7 @@ Embedded Systems Integration คาบ 4 / 15
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s04/play1-4.webp" alt="เลข 13 ป้ายเชื่อทันทีกับยืนยัน 3 รอบ เลข 14 บรรทัด CONFIRM_N เลข 15 บรรทัดที่แก้ เลข 16 ปุ่ม Program to Device" style="max-height:360px"></div>
+<div class="credit">(ภาพ: Emulator)</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 12">
@@ -355,6 +356,7 @@ Embedded Systems Integration คาบ 4 / 15
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s04/play1-5.webp" alt="เลข 17 ปุ่ม Replace เลข 18 ปุ่ม OK ใต้ Upload Successful เลข 19 ป้ายขวาหลังแก้" style="max-height:360px"></div>
+<div class="credit">(ภาพ: Emulator)</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 16">
@@ -427,6 +429,7 @@ Embedded Systems Integration คาบ 4 / 15
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s04/play2-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 จอเก็บเส้นฐาน" style="max-height:360px"></div>
+<div class="credit">(ภาพ: Emulator)</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
@@ -445,6 +448,7 @@ Embedded Systems Integration คาบ 4 / 15
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s04/play2-3.webp" alt="เลข 9 บอร์ด Eva Kit เลข 10 เส้น RMS และตัวเลขเท่าของเส้นฐาน เลข 11 บรรทัดกับดัก" style="max-height:360px"></div>
+<div class="credit">(ภาพ: Emulator)</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 8">
@@ -510,7 +514,7 @@ Embedded Systems Integration คาบ 4 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s04/play3-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 บอร์ดฟังเสียง" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s04/play3-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ไมค์บนบอร์ด" style="max-height:360px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
@@ -677,7 +681,7 @@ Embedded Systems Integration คาบ 4 / 15
 
 <div class="duo">
 <figure><img src="img/steps/s04/s04-pvg-poor.webp" alt="TERMINAL ของ BENTO IDE พิมพ์ชื่อคลาสอย่างเดียวทีละบรรทัด ไม่มีคะแนน" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอแย่</b> สำเนาของ <code>hmi-ai-cough-monitor</code> ที่ทำขึ้นเพื่อเทียบเท่านั้น (ใน <code>while True</code> เหลือบรรทัดเดียว <code>print(label)</code>) ผลใน TERMINAL (ระดับ 4) ขึ้นแค่ <code>cough</code> / <code>unlabelled</code> ไม่มีคะแนน ไม่มีเกณฑ์ ไม่เคยบอกว่าไม่แน่ใจ</figcaption></figure>
-<figure><img src="img/steps/s04/s04-pvg-good.webp" alt="จอ hmi-ai-cough-monitor บน Emulator มีคะแนน เกณฑ์ยืนยัน และสถานะ เงียบ / เหมือนเสียงไอ / ไอ !" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอดี</b> <code>hmi-ai-cough-monitor</code> บน BENTO Emulator (จอแบบเดียวกับที่จะขึ้นบนจอ Eva ระดับ 2) มีคะแนน มีเกณฑ์ยืนยัน มีช่องกลางที่บอกว่ายังไม่แน่ใจ ตอนปกติจุดเป็นสีเทา สีเหลืองเมื่อ "เหมือนเสียงไอ" สีแดงเมื่อไอถี่ครบ 5 ครั้งใน 1 นาที</figcaption></figure>
+<figure><img src="img/steps/s04/s04-pvg-good.webp" alt="จอ hmi-ai-cough-monitor บน Emulator มีคะแนน เกณฑ์ยืนยัน และสถานะ เงียบ / เหมือนเสียงไอ / ไอ !" style="max-height:270px"><figcaption style="font-size:.6em"><b>จอดี (กรอบ A)</b> <code>hmi-ai-cough-monitor</code> บน BENTO Emulator (จอแบบเดียวกับที่จะขึ้นบนจอ Eva ระดับ 2) มีคะแนน มีเกณฑ์ยืนยัน มีช่องกลางที่บอกว่ายังไม่แน่ใจ ตอนปกติจุดเป็นสีเทา สีเหลืองเมื่อ "เหมือนเสียงไอ" สีแดงเมื่อไอถี่ครบ 5 ครั้งใน 1 นาที</figcaption></figure>
 </div>
 
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b> คุยกับเพื่อนข้างตัว 1 นาที แล้วตอบเป็นประโยคเดียว</div>
@@ -761,7 +765,7 @@ Embedded Systems Integration คาบ 4 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s04/act1-3.webp" alt="เลข 9 ปุ่ม OK ใต้ Upload Successful เลข 10 ชื่อโมเดลบนบอร์ด เลข 11 บอร์ด Eva Kit เลข 12 บอร์ด Eva Kit ตอนพูด" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s04/act1-3.webp" alt="เลข 9 ปุ่ม OK ใต้ Upload Successful เลข 10 ชื่อโมเดลบนบอร์ด เลข 11 ไมค์บนบอร์ด เลข 12 ไมค์บนบอร์ดตอนพูด" style="max-height:360px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 8">
@@ -947,6 +951,7 @@ C `show(score_lbl, "sc", "คะแนนไอ %d%%" % p)` (บรรทัด 
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s04/lvgl-pot-3.webp" alt="เลข 8 ลูกบิด POTEN บนบอร์ด เลข 9 วงโค้งและเลขเปอร์เซ็นต์" style="max-height:260px"></div>
+<div class="credit">(ภาพ: Emulator)</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 7">
@@ -1071,7 +1076,7 @@ C `show(score_lbl, "sc", "คะแนนไอ %d%%" % p)` (บรรทัด 
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s04/act2-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 บอร์ด Eva Kit" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s04/act2-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ไมค์บนบอร์ด" style="max-height:360px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
@@ -1242,7 +1247,7 @@ C `show(score_lbl, "sc", "คะแนนไอ %d%%" % p)` (บรรทัด 
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s04/act3-2.webp" alt="เลข 5 หัวจอและช่องคำตอบ เลข 6 ปุ่ม Console สีเขียว (หน้าตาเดียวกันทุกจอ) เลข 7 บรรทัด WANT เลข 8 ช่อง AI ตอบว่า" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s04/act3-2.webp" alt="เลข 5 หัวจอและช่องคำตอบ เลข 6 ปุ่ม Console สีเขียวบนจอประตูความมั่นใจ (ภาพจาก Emulator) เลข 7 บรรทัด WANT เลข 8 ไมค์บนบอร์ด" style="max-height:360px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
@@ -1278,7 +1283,7 @@ C `show(score_lbl, "sc", "คะแนนไอ %d%%" % p)` (บรรทัด 
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s04/act3-4.webp" alt="เลข 13 ปุ่ม OK ใต้ Upload Successful เลข 14 บรรทัด K และ N เลข 15 แถวออกจากบอร์ด" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s04/act3-4.webp" alt="เลข 13 ปุ่ม OK ใต้ Upload Successful เลข 14 ไมค์บนบอร์ด และบรรทัด K และ N เลข 15 แถวออกจากบอร์ด" style="max-height:360px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 12">
@@ -1535,7 +1540,7 @@ B `"e": [[0, ci, t_ms, pct, dur, eid]],` (บรรทัด 122) → ช่อ�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s04/total-4.webp" alt="เลข 13 ช่องคำตอบของ AI เลข 14 บรรทัด K และ N เลข 15 แถวออกจากบอร์ด" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s04/total-4.webp" alt="เลข 13 ไมค์บนบอร์ด เลข 14 บรรทัด K และ N เลข 15 แถวออกจากบอร์ด" style="max-height:360px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 12">
@@ -1645,6 +1650,7 @@ B `lbl_count.text("ใช่ %d - ไม่แน่ใจ %d - ไม่ใช�
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s04/store-2.webp" alt="เลข 5 ปุ่ม Connect a board เลข 6 แถว KitProg3 CMSIS-DAP เลข 7 ปุ่ม Connect ในหน้าต่างเลือกพอร์ต เลข 8 ตัวกรอง IMU / motion" style="max-height:360px"></div>
+<div class="credit">ภาพหน้าต่างเลือกพอร์ตถ่ายจากแท็บ IDE หน้าต่างของ Chrome ในหน้า Store หน้าตาเดียวกัน</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
@@ -1662,7 +1668,7 @@ B `lbl_count.text("ใช่ %d - ไม่แน่ใจ %d - ไม่ใช�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s04/store-3.webp" alt="เลข 9 ปุ่ม Deploy บนการ์ด เลข 10 ปุ่มชื่อ Deploy เลข 11 บอร์ดรีสตาร์ท เลข 12 ปุ่มปิดแท็บของ Chrome" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s04/store-3.webp" alt="เลข 9 ปุ่ม Deploy บนการ์ด เลข 10 ปุ่มชื่อ Deploy เลข 11 บอร์ดรีสตาร์ท เลข 12 ปุ่มปิดแท็บ Edge AI Store" style="max-height:360px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 8">
