@@ -893,7 +893,7 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 18">
-<li>ใน <b>BENTO Scene</b> ปิดแอป (<b>⌘Q</b> หรือปุ่มปิดหน้าต่าง)<img src="img/steps/s14/s14-st-a2-19.webp" alt="หน้าต่าง BENTO Scene ที่จะปิด เลข 19"><span class="ok">หน้าต่าง Scene หายไป</span></li>
+<li>ใน <b>BENTO Scene</b> ปิดแอป (<b>⌘Q</b> หรือปุ่มปิดหน้าต่าง)<img src="img/steps/s14/s14-st-a2-19.webp" alt="ปุ่มปิดหน้าต่าง BENTO Scene มุมขวาบน เลข 19"><span class="ok">หน้าต่าง Scene หายไป</span></li>
 <li>ที่จอ <b>Eva Kit</b> รอ 30 วินาที ดูป้ายมุมขวาบน<img src="img/steps/s14/s14-st-a2-20.webp" alt="ป้าย SIM บนจอ Eva (ภาพจาก Emulator) เลข 20"><span class="ok"><b>SIM</b> สีเหลือง บอกว่าไม่ได้ต่อ</span></li>
 </ol>
 </div>
@@ -906,7 +906,7 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 20">
-<li>ใน <b>Finder</b> (Windows: เมนู Start) เปิด <b>BENTO Scene</b> กลับ<img src="img/steps/s14/s14-st-a2-21.webp" alt="แถบบนของ BENTO Scene ที่เปิดกลับ เลข 21"><span class="ok">ระบบเดิมของเรา</span></li>
+<li>ใน <b>Finder</b> (Windows: เมนู Start) ดับเบิลคลิก <b>BENTO Scene</b> เพื่อเปิดกลับ<img src="img/steps/s14/s14-st-a2-21.webp" alt="แถว BENTO Scene ใน Finder โฟลเดอร์ Applications เลข 21"><span class="ok">ระบบเดิมของเรา</span></li>
 <li>ที่จอ <b>Eva Kit</b> รอโดยไม่แตะอะไร<img src="img/steps/s14/s14-st-a2-22.webp" alt="ป้ายมุมขวาบนของจอ Eva (ภาพจาก Emulator ตอน SIM) เลข 22"><span class="ok">ป้ายกลับเป็น <b>LIVE</b> เอง (ภาพคือตอน SIM)</span></li>
 </ol>
 </div>
@@ -1535,7 +1535,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 4">
-<li>ใน <b>BENTO Scene</b> หน้าต่างเลือกไฟล์ เลือก <code>main.py</code><img src="img/steps/s14/s14-st-c13-05.webp" alt="หัวรายงานบอกชื่อไฟล์ที่เลือก เลข 5"><span class="ok">รายงานขึ้น ชื่อไฟล์อยู่หัวรายงาน</span></li>
+<li>ใน <b>BENTO Scene</b> หน้าต่างเลือกไฟล์ ดับเบิลคลิก <code>main.py</code><img src="img/steps/s14/s14-st-c13-05.webp" alt="เลือก main.py ในหน้าต่างเลือกไฟล์ หัวรายงานขึ้นชื่อ main.py เลข 5"><span class="ok">รายงานขึ้น ชื่อไฟล์อยู่หัวรายงาน</span></li>
 <li>ใน <b>BENTO Scene</b> รายงาน อ่านแถว <b>FAIL</b> ทีละข้อ<img src="img/steps/s14/s14-st-c13-06.webp" alt="แถว FAIL ในรายงาน เลข 6"><span class="ok">ใต้ข้อที่ FAIL บอกบรรทัดที่พบ</span></li>
 </ol>
 </div>
@@ -1567,7 +1567,7 @@ net_icon.color(0xE5484D)
 <div class="sg">
 <ol class="steps" style="counter-reset:st 8">
 <li>ใน <b>BENTO Scene</b> หน้ารายงาน กด <b>ตรวจอีกไฟล์</b><img src="img/steps/s14/s14-st-c13-09.webp" alt="ปุ่ม ตรวจอีกไฟล์ ท้ายรายงาน เลข 9"><span class="ok">หน้าต่างเลือกไฟล์</span></li>
-<li>ใน <b>BENTO Scene</b> หน้าต่างเลือกไฟล์ เลือกไฟล์ใหม่<img src="img/steps/s14/s14-st-c13-10.webp" alt="รายงานรอบใหม่หลังเลือกไฟล์ เลข 10"><span class="ok">ข้อที่แก้เป็น <b>PASS</b></span></li>
+<li>ใน <b>BENTO Scene</b> หน้าต่างเลือกไฟล์ ดับเบิลคลิกไฟล์ใหม่<img src="img/steps/s14/s14-st-c13-10.webp" alt="เลือกไฟล์ใหม่ รายงานรอบใหม่ข้อ 8 เป็น PASS เลข 10"><span class="ok">ข้อที่แก้เป็น <b>PASS</b></span></li>
 </ol>
 </div>
 
@@ -1828,7 +1828,7 @@ net_icon.color(0xE5484D)
 <div class="sg">
 <ol class="steps" style="counter-reset:st 6">
 <li>ที่จอ <b>Eva Kit</b> เมนูของบอร์ด เปิดหน้า <b>Secure Core Security</b><img src="img/steps/s14/s14-st-sec-07.webp" alt="ลายนิ้วมือ CA ที่ต้องตรงกับจอบอร์ด (จอบอร์ดไม่อยู่ในภาพ) เลข 7"><span class="ok">ลายนิ้วมือ CA และกุญแจของบอร์ด</span></li>
-<li>ใน <b>BENTO Scene</b> การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม<img src="img/steps/s14/s14-st-sec-08.webp" alt="ลายนิ้วมือกุญแจในการ์ดคำขอ เลข 8"><span class="ok">ต่างกลุ่มไหน กด <b>ไม่รับ</b></span></li>
+<li>ใน <b>BENTO Scene</b> การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม<img src="img/steps/s14/s14-st-sec-08.webp" alt="ปุ่ม ไม่รับ ใต้ลายนิ้วมือกุญแจในการ์ดคำขอ เลข 8"><span class="ok">ต่างกลุ่มไหน กด <b>ไม่รับ</b></span></li>
 </ol>
 </div>
 

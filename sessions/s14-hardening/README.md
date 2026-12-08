@@ -436,7 +436,7 @@
 
   19. ใน **BENTO Scene** ปิดแอป (**⌘Q** หรือปุ่มปิดหน้าต่าง)
 
-      <img src="../../slides/img/steps/s14/s14-st-a2-19.webp" alt="หน้าต่าง BENTO Scene ที่จะปิด เลข 19" width="600">
+      <img src="../../slides/img/steps/s14/s14-st-a2-19.webp" alt="ปุ่มปิดหน้าต่าง BENTO Scene มุมขวาบน เลข 19" width="600">
 
       เห็น: หน้าต่าง Scene หายไป
 
@@ -446,9 +446,9 @@
 
       เห็น: **SIM** สีเหลือง บอกว่าไม่ได้ต่อ
 
-  21. ใน **Finder** (Windows: เมนู Start) เปิด **BENTO Scene** กลับ
+  21. ใน **Finder** (Windows: เมนู Start) ดับเบิลคลิก **BENTO Scene** เพื่อเปิดกลับ
 
-      <img src="../../slides/img/steps/s14/s14-st-a2-21.webp" alt="แถบบนของ BENTO Scene ที่เปิดกลับ เลข 21" width="600">
+      <img src="../../slides/img/steps/s14/s14-st-a2-21.webp" alt="แถว BENTO Scene ใน Finder โฟลเดอร์ Applications เลข 21" width="600">
 
       เห็น: ระบบเดิมของเรา
 
@@ -882,9 +882,9 @@
 
      เห็น: หน้าต่างเลือกไฟล์
 
-  5. ใน **BENTO Scene** หน้าต่างเลือกไฟล์ เลือก `main.py`
+  5. ใน **BENTO Scene** หน้าต่างเลือกไฟล์ ดับเบิลคลิก `main.py`
 
-     <img src="../../slides/img/steps/s14/s14-st-c13-05.webp" alt="หัวรายงานบอกชื่อไฟล์ที่เลือก เลข 5" width="640">
+     <img src="../../slides/img/steps/s14/s14-st-c13-05.webp" alt="เลือก main.py ในหน้าต่างเลือกไฟล์ หัวรายงานขึ้นชื่อ main.py เลข 5" width="640">
 
      เห็น: รายงานขึ้น ชื่อไฟล์อยู่หัวรายงาน
 
@@ -912,9 +912,9 @@
 
      เห็น: หน้าต่างเลือกไฟล์
 
-  10. ใน **BENTO Scene** หน้าต่างเลือกไฟล์ เลือกไฟล์ใหม่
+  10. ใน **BENTO Scene** หน้าต่างเลือกไฟล์ ดับเบิลคลิกไฟล์ใหม่
 
-      <img src="../../slides/img/steps/s14/s14-st-c13-10.webp" alt="รายงานรอบใหม่หลังเลือกไฟล์ เลข 10" width="640">
+      <img src="../../slides/img/steps/s14/s14-st-c13-10.webp" alt="เลือกไฟล์ใหม่ รายงานรอบใหม่ข้อ 8 เป็น PASS เลข 10" width="640">
 
       เห็น: ข้อที่แก้เป็น **PASS**
 
@@ -1215,7 +1215,7 @@
 
   8. ใน **BENTO Scene** การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม
 
-     <img src="../../slides/img/steps/s14/s14-st-sec-08.webp" alt="ลายนิ้วมือกุญแจในการ์ดคำขอ เลข 8" width="500">
+     <img src="../../slides/img/steps/s14/s14-st-sec-08.webp" alt="ปุ่ม ไม่รับ ใต้ลายนิ้วมือกุญแจในการ์ดคำขอ เลข 8" width="500">
 
      เห็น: ต่างกลุ่มไหน กด **ไม่รับ**
 
