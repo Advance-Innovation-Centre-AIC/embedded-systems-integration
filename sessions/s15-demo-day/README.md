@@ -859,29 +859,53 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 | ไม่แน่ใจว่าใช้โหมดไหน | ใน **BENTO Scene** กด **ตั้งค่า** แล้วกด **ตัวช่วยตั้งค่า** อ่านชื่อการ์ดที่ตรงกับวิธีที่ต่อจริง (ภาพอยู่ในกิจกรรม 2) ถ้าบอร์ดมีปัญหาแล้วใช้ Emulator คือ "Emulator บนเครื่องเดียวกัน" |
 | ของพังกลางการสาธิตแล้วกู้ไม่ทัน | สลับไปโหมด SIM หรือเปิดคลิปสำรอง |
 | กรรมการขอให้กดรับทราบจากมือถือทางสะพาน | มือถือทางสะพานอ่านอย่างเดียว กดจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจากจอ reTerminal แทน |
-| reTerminal ยังไม่เคยจับคู่ | ทำ 5 ขั้น "จับคู่ reTerminal ด้วย PIN" ใต้ตารางนี้ |
+| reTerminal ยังไม่เคยจับคู่ | ทำ 11 ขั้น "จับคู่ reTerminal ด้วย PIN" ใต้ตารางนี้ |
 
 **จับคู่ reTerminal ด้วย PIN**
 
-  1) ใน **BENTO IDE** หน้า **Welcome** คลิกการ์ด **BENTO RPi (reTerminal)**
+  1) IDE: แถบบนสุด กด **Welcome**
 
-     <img src="../../slides/img/steps/s15/s15-rt-board.webp" alt="การ์ด BENTO RPi (reTerminal) เลข 1" width="300">
+     <img src="../../slides/img/steps/s15/s15-rt-welcome.webp" alt="ปุ่ม Welcome เลข 1" width="300">
 
-  2) ใน **BENTO IDE** กด **Program to Device** (หน้าต่าง PIN ขึ้น)
+  2) IDE: กด **›** จนเห็นการ์ด **BENTO RPi (reTerminal)**
 
-     <img src="../../slides/img/steps/s15/s15-rt-1-program.webp" alt="ปุ่ม Program to Device เลข 2" width="560">
+     <img src="../../slides/img/steps/s15/s15-rt-arrow.webp" alt="ปุ่ม › เลข 2" width="180">
 
-  3) ที่จอ **reTerminal** หน้า **Settings** › **BENTO IDE** พิมพ์ PIN 6 หลักที่ IDE แสดง
+  3) IDE: คลิกการ์ด **BENTO RPi (reTerminal)**
 
-     <img src="../../slides/img/steps/s15/s15-rt-2-pin.webp" alt="ช่องใส่ PIN บนจอ reTerminal เลข 3" width="560">
+     <img src="../../slides/img/steps/s15/s15-rt-board.webp" alt="การ์ด BENTO RPi (reTerminal) เลข 3" width="300">
 
-  4) ใน **BENTO IDE** กล่อง **Is this your board?** กด **Yes**
+  4) IDE: กด **X** ปิดหน้าต่าง Welcome
 
-     <img src="../../slides/img/steps/s15/s15-rt-3-yes.webp" alt="ปุ่ม Yes เลข 4" width="420">
+     <img src="../../slides/img/steps/s15/s15-rt-close.webp" alt="ปุ่ม X เลข 4" width="260">
 
-  5) ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK**
+  5) IDE: กด **Program to Device**
 
-     <img src="../../slides/img/steps/s15/s15-rt-4-ok.webp" alt="ปุ่ม OK เลข 5" width="420">
+     <img src="../../slides/img/steps/s15/s15-rt-1-program.webp" alt="ปุ่ม Program to Device เลข 5" width="560">
+
+  6) IDE: ครั้งแรกขึ้น **Program your BENTO RPi** อ่าน PIN
+
+     <img src="../../slides/img/steps/s15/s15-rt-pin-dialog.webp" alt="กล่อง Program your BENTO RPi PIN ปิดด้วยกล่องทึบ เลข 6" width="380">
+
+  7) reTerminal: ที่ **Settings** แตะ **BENTO IDE**
+
+     <img src="../../slides/img/steps/s15/s15-rt-bento-ide.webp" alt="หัวข้อ BENTO IDE ในหน้า Settings เลข 7" width="340">
+
+  8) reTerminal: พิมพ์ PIN ที่ IDE แสดง
+
+     <img src="../../slides/img/steps/s15/s15-rt-2-pin.webp" alt="ช่องใส่ PIN บนจอ reTerminal เลข 8" width="560">
+
+  9) reTerminal: พิมพ์ **BENTO PIN** ที่โค้ชบอก (ไม่ใช่ PIN จาก IDE ข้อ 6)
+
+     <img src="../../slides/img/steps/s15/s15-rt-bento-pin.webp" alt="หน้าต่าง Enter your BENTO PIN เลข 9" width="360">
+
+  10) IDE: การ์ด **Is this your board?** กด **Yes**
+
+     <img src="../../slides/img/steps/s15/s15-rt-3-yes.webp" alt="ปุ่ม Yes เลข 10" width="420">
+
+  11) IDE: ขึ้น **Upload Successful** กด **OK**
+
+     <img src="../../slides/img/steps/s15/s15-rt-4-ok.webp" alt="ปุ่ม OK เลข 11" width="420">
 
 <img src="../../slides/img/steps/s15/s15-sim-fallback.webp" alt="Wi-Fi ล่มหรือบอร์ดมีปัญหา: BENTO IDE ไฟล์ reTerminal A บรรทัด BROKER ว่าง B ปุ่ม Run on Emulator C ป้าย SIM" width="720">
 

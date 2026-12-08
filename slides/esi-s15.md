@@ -1224,7 +1224,7 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 
 ## ของพังตอนถึงคิว ทำอย่างไร (ต่อ)
 
-<div class="tip" style="font-size:.72em"><b>reTerminal ที่ยังไม่เคยจับคู่กับ BENTO IDE</b> ทำ 5 ขั้นในหน้าถัดไป</div>
+<div class="tip" style="font-size:.72em"><b>reTerminal ที่ยังไม่เคยจับคู่กับ BENTO IDE</b> ทำ 11 ขั้นใน 3 หน้าถัดไป</div>
 
 <div class="rule" style="font-size:.86em">ของพังกลางทางได้ ขอให้จอบอกได้ว่าพังตรงไหน แล้วสาธิตต่อ ทำตามลำดับที่ซ้อมในคาบ 14</div>
 
@@ -1234,19 +1234,57 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 ---
 
 <style scoped>
-.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.12em 0}
-.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:84px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
 </style>
 
-## ของพังตอนถึงคิว: จับคู่ reTerminal ด้วย PIN
+## ของพังตอนถึงคิว: จับคู่ reTerminal ด้วย PIN (1/3: เลือกบอร์ดใน IDE)
 
 <div class="play sbs">
 <ol class="steps">
-<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> คลิกการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s15/s15-rt-board.webp" alt="การ์ด BENTO RPi (reTerminal) เลข 1"></li>
-<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> (หน้าต่าง PIN ขึ้น)</span><img src="img/steps/s15/s15-rt-1-program.webp" alt="ปุ่ม Program to Device เลข 2"></li>
-<li><span>ที่จอ <b>reTerminal</b> หน้า <b>Settings</b> › <b>BENTO IDE</b> พิมพ์ PIN 6 หลักที่ IDE แสดง</span><img src="img/steps/s15/s15-rt-2-pin.webp" alt="ช่องใส่ PIN บนจอ reTerminal เลข 3"></li>
-<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Is this your board?</b> กด <b>Yes</b></span><img src="img/steps/s15/s15-rt-3-yes.webp" alt="ปุ่ม Yes เลข 4"></li>
-<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s15/s15-rt-4-ok.webp" alt="ปุ่ม OK เลข 5"></li>
+<li><span>IDE: แถบบนสุด กด <b>Welcome</b></span><img src="img/steps/s15/s15-rt-welcome.webp" alt="ปุ่ม Welcome เลข 1"></li>
+<li><span>IDE: กด <b>›</b> จนเห็นการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s15/s15-rt-arrow.webp" alt="ปุ่ม › เลข 2"></li>
+<li><span>IDE: คลิกการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s15/s15-rt-board.webp" alt="การ์ด BENTO RPi (reTerminal) เลข 3"></li>
+<li><span>IDE: กด <b>X</b> ปิดหน้าต่าง Welcome</span><img src="img/steps/s15/s15-rt-close.webp" alt="ปุ่ม X เลข 4"></li>
+</ol>
+</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> หน้าต่าง Welcome ปิด เห็นปุ่ม <b>Program to Device</b></div><div class="credit">ภาพจาก BENTO IDE</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:116px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ของพังตอนถึงคิว: จับคู่ reTerminal ด้วย PIN (2/3: ส่งโปรแกรมและใส่ PIN)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 4">
+<li><span>IDE: กด <b>Program to Device</b></span><img src="img/steps/s15/s15-rt-1-program.webp" alt="ปุ่ม Program to Device เลข 5"></li>
+<li><span>IDE: ครั้งแรกขึ้น <b>Program your BENTO RPi</b> อ่าน PIN</span><img src="img/steps/s15/s15-rt-pin-dialog.webp" alt="กล่อง Program your BENTO RPi PIN ปิดด้วยกล่องทึบ เลข 6"></li>
+<li><span>reTerminal: ที่ <b>Settings</b> แตะ <b>BENTO IDE</b></span><img src="img/steps/s15/s15-rt-bento-ide.webp" alt="หัวข้อ BENTO IDE ในหน้า Settings เลข 7"></li>
+<li><span>reTerminal: พิมพ์ PIN ที่ IDE แสดง</span><img src="img/steps/s15/s15-rt-2-pin.webp" alt="ช่องใส่ PIN บนจอ reTerminal เลข 8"></li>
+</ol>
+</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> reTerminal ขึ้น <b>Enter your BENTO PIN</b></div><div class="credit">ภาพจาก BENTO IDE และจอ reTerminal (ปิดเลข PIN ด้วยกล่องทึบ)</div></div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:140px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ของพังตอนถึงคิว: จับคู่ reTerminal ด้วย PIN (3/3: ยืนยันบอร์ด)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 8">
+<li><span>reTerminal: พิมพ์ <b>BENTO PIN</b> ที่โค้ชบอก (ไม่ใช่ PIN จาก IDE ข้อ 6)</span><img src="img/steps/s15/s15-rt-bento-pin.webp" alt="หน้าต่าง Enter your BENTO PIN เลข 9"></li>
+<li><span>IDE: การ์ด <b>Is this your board?</b> กด <b>Yes</b></span><img src="img/steps/s15/s15-rt-3-yes.webp" alt="ปุ่ม Yes เลข 10"></li>
+<li><span>IDE: ขึ้น <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s15/s15-rt-4-ok.webp" alt="ปุ่ม OK เลข 11"></li>
 </ol>
 </div>
 
