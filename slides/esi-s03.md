@@ -1830,7 +1830,7 @@ def level_of(value):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/room1.webp" alt="เลข 1 ปุ่ม เปลี่ยนระบบ เลข 2 ระบบห้องของฉันหลังเลือก เลข 3 ปุ่ม แผงช่าง" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s03/room1.webp" alt="เลข 1 ปุ่ม เปลี่ยนระบบ เลข 2 แถว ห้องของฉัน ในรายการเลือกระบบ เลข 3 ปุ่ม แผงช่าง" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO Scene</div>
 </div>
 <div>
@@ -1908,7 +1908,7 @@ def level_of(value):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/room3-2.webp" alt="เลข 5 ปุ่ม Run on Emulator เลข 6 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome เลข 7 แท็บ ภารกิจ" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s03/room3-2.webp" alt="เลข 5 ปุ่ม รันบน Emulator เลข 6 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome เลข 7 แท็บ ภารกิจ" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Scene</div>
 </div>
 <div>
@@ -1928,7 +1928,7 @@ def level_of(value):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/room3-3.webp" alt="เลข 9 แถบผล ผ่าน" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s03/room3-3.webp" alt="เลข 8 ปุ่ม เริ่ม ของการ์ด ห้องร้อนเกิน 30 °C เลข 9 แถบผล ผ่าน" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Scene</div>
 </div>
 <div>

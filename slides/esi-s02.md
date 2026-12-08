@@ -283,7 +283,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/prep.webp" alt="เลข 1 หน้า BENTO IDE ที่เปิดครั้งแรก เลข 2 ปุ่ม ยอมรับ ในข้อตกลง เลข 3 การ์ด PSoC Edge Eval Kit เลข 4 ปุ่มกากบาทปิดหน้า Welcome" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/prep.webp" alt="เลข 1 ช่องที่อยู่ของ Chrome เลข 2 ปุ่ม ยอมรับ ในข้อตกลง เลข 3 การ์ด PSoC Edge Eval Kit เลข 4 ปุ่มกากบาทปิดหน้า Welcome" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE</div>
 </div>
 <div>
@@ -305,12 +305,12 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/connect.webp" alt="เลข 2 ปุ่ม Connect มุมขวาบน เลข 3 แถว KitProg3 CMSIS-DAP ในหน้าต่างเลือกพอร์ต เลข 4 ปุ่ม Connect ในหน้าต่างเลือกพอร์ต" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/connect.webp" alt="เลข 1 ช่อง KitProg3 USB บน Eva Kit (ภาพจากคู่มือ Infineon KIT_PSE84_EVAL) เลข 2 ปุ่ม Connect มุมขวาบน เลข 3 แถว KitProg3 CMSIS-DAP ในหน้าต่างเลือกพอร์ต เลข 4 ปุ่ม Connect ในหน้าต่างเลือกพอร์ต" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ Chrome บน Mac (ชื่อพอร์ตบน Windows อาจต่างกัน)</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>ที่บอร์ด <b>Eva Kit</b> เสียบสาย USB-C เข้าช่อง <b>KitProg3</b> อีกด้านเสียบโน้ตบุ๊ก</span></li>
+<li><span>ที่บอร์ด <b>Eva Kit</b> เสียบสาย USB-C เข้าช่อง <b>KitProg3 USB</b> (มุมซ้ายบน) อีกด้านเสียบโน้ตบุ๊ก</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Connect</b> มุมขวาบน</span></li>
 <li><span>ใน <b>Chrome</b> หน้าต่างเลือกพอร์ต คลิกแถว <b>KitProg3 CMSIS-DAP</b></span></li>
 <li><span>ใน <b>Chrome</b> กดปุ่ม <b>Connect</b> ของหน้าต่างนั้น</span></li>
@@ -544,44 +544,14 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 ## LVGL ต่อจอ: จอคือต้นไม้ของ object ที่เห็นบนบอร์ดจริง
 
-<div class="think" style="font-size:.66em"><b>เทคนิค LVGL</b> <code>ui.screen()</code> เป็นราก พื้นหลัง <code>ui.Panel</code> เต็มจอเป็นชิ้นแรก แล้ว <code>ui.Label</code> ซ้อนทีละชิ้น ตำแหน่ง <code>x y</code> สี <code>color=</code> และขนาด <code>value=</code> คือ style ของแต่ละชิ้น</div>
+<style scoped>.think,.see,.warn{font-size:.68em}</style>
 
-<div class="play">
-<div>
-<div class="shot"><img src="img/steps9/s02/lvgl-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ Chrome</div>
-</div>
-<div>
-<ol class="steps">
-<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
-<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>Hello World</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>01. Hello World</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
-</ol>
-</div>
+![bg right:34% contain](img/dots/s02/hello-dots.webp)
+
+<div class="play" style="display:block">
+<div class="think"><b>เทคนิค LVGL</b> <code>ui.screen()</code> เป็นราก พื้นหลัง <code>ui.Panel</code> เต็มจอเป็นชิ้นแรก แล้ว <code>ui.Label</code> ซ้อนทีละชิ้น ตำแหน่ง <code>x y</code> สี <code>color=</code> และขนาด <code>value=</code> คือ style ของแต่ละชิ้น</div>
 </div>
 
----
-
-## LVGL ต่อจอ: จอคือต้นไม้ของ object ที่เห็นบนบอร์ดจริง (ต่อ)
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/steps9/s02/lvgl-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 จอ Hello World" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ Chrome</div>
-</div>
-<div>
-<ol class="steps" style="counter-reset:st 4">
-<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
-<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
-<li><span>ที่<b>จอ</b> Eva Kit นับชิ้นที่ซ้อนกัน: พื้นหลัง หัวเรื่อง ข้อความใหญ่ คำอธิบาย ท้ายจอ</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ป้ายแต่ละชิ้นวางทับพื้นหลังที่ตำแหน่งของตัวเอง</div>
-</div>
-</div>
-
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
 
 ---
 
@@ -596,7 +566,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="lead">ทางหลักคือบอร์ดของเรา Eva Kit กด Program to Device และ reTerminal ใส่ BENTO PIN บอร์ดมีปัญหา: Run on Emulator ทำคนเดียวได้ทุกข้อ</div>
 
-<div class="tip"><b>เปิดตัวอย่างทุกครั้ง</b> กด <b>Examples</b> พิมพ์ชื่อใน <b>Search examples...</b> คลิกการ์ด แล้วกด <b>Open in Python</b> หรือเปิดจากลิงก์ในสไลด์ ห้ามวางโค้ดลงช่องแก้โค้ดตรง ๆ (จะขึ้น <code>KeyError: picture 'mci_d0'</code>)<br>หน้าต่าง "รูปยังไม่ได้เก็บ" ที่ให้เลือก Continue แปลว่าเปิดผิดทาง กด Cancel แล้วเปิดใหม่ ถ้าขึ้น "No examples match" รอ 2 ถึง 7 วินาทีแล้วดูอีกครั้ง<br>ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect งานบนบอร์ดทำในแท็บที่ขึ้น Connected สาย USB ใช้ได้ทีละแท็บ <b>Program to Device</b> ถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b></div>
+<div class="tip"><b>เปิดตัวอย่างทุกครั้ง</b> กด <b>Examples</b> พิมพ์ชื่อใน <b>Search examples...</b> คลิกการ์ด แล้วกด <b>Open in Python</b> ห้ามวางโค้ดลงช่องแก้โค้ดตรง ๆ (จะขึ้น <code>KeyError: picture 'mci_d0'</code>)<br>หน้าต่าง "รูปยังไม่ได้เก็บ" ที่ให้เลือก Continue แปลว่าเปิดผิดทาง กด Cancel แล้วเปิดใหม่ ถ้าขึ้น "No examples match" รอ 2 ถึง 7 วินาทีแล้วดูอีกครั้ง<br>ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect งานบนบอร์ดทำในแท็บที่ขึ้น Connected สาย USB ใช้ได้ทีละแท็บ <b>Program to Device</b> ถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b></div>
 
 <div class="chal"><b>ชื่อบอร์ด</b> eva-&lt;เลขโต๊ะ&gt; <b>พัก</b> 2:00 <b>ติดขัด</b> ใบงานข้อ 8</div>
 
@@ -650,7 +620,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/hello-3.webp" alt="เลข 9 จอ Hello World เลข 10 บรรทัด Hello BUU ในโค้ด เลข 11 ปุ่ม Program to Device" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/hello-3.webp" alt="เลข 9 จอ Hello World เลข 10 บรรทัด Hello BUU ในโค้ด เลข 11 พิมพ์ทับคำที่เลือก เลข 12 ปุ่ม Program to Device" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE</div>
 
 <div class="dots" style="font-size:.6em">
@@ -662,7 +632,8 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 <div>
 <ol class="steps" style="counter-reset:st 8">
 <li><span>ที่<b>จอ</b> Eva Kit นับข้อความ เทียบกับที่ทาย</span></li>
-<li><span>ใน <b>BENTO IDE</b> แก้ <code>"Hello BUU!"</code> เป็น <code>"Hello Table 07"</code> (เลขโต๊ะเรา)</span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 28 <code>t = "Hello BUU!"</code> ดับเบิลคลิกคำ <b>BUU</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>Table 07</code> (เลขโต๊ะเรา) บรรทัดต้องเป็น <code>t = "Hello Table 07!"</code></span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
 </ol>
 </div>
@@ -674,7 +645,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/hello-4.webp" alt="เลข 12 ปุ่ม Replace เลข 13 ปุ่ม OK ใต้ Upload Successful" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s02/hello-4.webp" alt="เลข 13 ปุ่ม Replace เลข 14 ปุ่ม OK ใต้ Upload Successful" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO IDE</div>
 
 <div class="dots" style="font-size:.6em">
@@ -684,7 +655,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 </div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 11">
+<ol class="steps" style="counter-reset:st 12">
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
 </ol>
@@ -736,13 +707,14 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/arc-3.webp" alt="เลข 9 รายชื่อฟังก์ชันในแผง OUTLINE เลข 10 บรรทัด COL_ARC เลข 11 ปุ่ม Program to Device" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/arc-3.webp" alt="เลข 9 read_raw() ในแผง OUTLINE เลข 10 บรรทัด COL_ARC เลข 11 พิมพ์ค่าใหม่ เลข 12 ปุ่ม Program to Device" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator (บนบอร์ดคือลูกบิด POTEN)</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 8">
 <li><span>ใน <b>BENTO IDE</b> แผง <b>OUTLINE</b> คลิก <code>read_raw()</code> อ่านว่าค่าดิบ 0–4095 ถูกแปลงเป็น 0–100 อย่างไร</span></li>
-<li><span>ใน <b>BENTO IDE</b> แก้ <code>COL_ARC = 0x00BCD4</code> เป็น <code>0x9E9E9E</code> (สีเทา)</span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 19 <code>COL_ARC</code> ดับเบิลคลิกค่า <code>0x00BCD4</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>0x9E9E9E</code> (สีเทา)</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
 </ol>
 </div>
@@ -754,11 +726,11 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/arc-4.webp" alt="เลข 12 ปุ่ม Replace เลข 13 ปุ่ม OK ใต้ Upload Successful" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s02/arc-4.webp" alt="เลข 13 ปุ่ม Replace เลข 14 ปุ่ม OK ใต้ Upload Successful" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator (บนบอร์ดคือลูกบิด POTEN)</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 11">
+<ol class="steps" style="counter-reset:st 12">
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
 </ol>
@@ -793,7 +765,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/cap-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/cap-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม BTN 0 และ BTN 1" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE</div>
 </div>
 <div>
@@ -801,6 +773,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>บอร์ด</b> แตะแผ่น CAPSENSE ทีละปุ่ม</span></li>
 </ol>
 </div>
 </div>
@@ -811,12 +784,12 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/cap-3.webp" alt="เลข 8 ปุ่ม BTN 0 BTN 1 และแถบ SLIDER POSITION เลข 9 ตัวนับ Touch Events" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s02/cap-3.webp" alt="เลข 9 แถบ SLIDER POSITION เลข 10 ตัวนับ Touch Events" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO IDE</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 7">
-<li><span>ที่<b>บอร์ด</b> แตะแผ่นสัมผัสทีละปุ่ม แล้วเลื่อนนิ้วบนแถบจากซ้ายไปขวา</span></li>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ที่<b>บอร์ด</b> เลื่อนนิ้วบนแถบสัมผัสจากซ้ายไปขวา</span></li>
 <li><span>ที่<b>จอ</b>บอร์ด <b>ทำเอง</b>: จดว่าแตะอะไรแล้วตัวเลขไหนเปลี่ยน</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> CapSense Card มีป้าย BTN 0 BTN 1 แถบ SLIDER POSITION และตัวนับ Touch Events ที่ตอบเมื่อแตะ</div>
@@ -912,32 +885,49 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/rt-1.webp" alt="เลข 1 ปุ่มลูกศรเลื่อนการ์ดบอร์ด เลข 2 การ์ด BENTO RPi (reTerminal) เลข 3 หน้าตัวอย่างที่เปิดจากลิงก์ เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/rt-1.webp" alt="เลข 1 ปุ่ม Welcome เลข 2 ปุ่มลูกศรเลื่อนการ์ดบอร์ด เลข 3 การ์ด BENTO RPi (reTerminal) เลข 4 หน้าตัวอย่างที่เปิดจากลิงก์" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และจอ reTerminal ปิด PIN และชื่ออุปกรณ์ด้วยกล่องทึบ</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> กดลูกศร <b>›</b> ด้านขวาของการ์ดบอร์ด</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Welcome</b> ที่แถบบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า Welcome กดลูกศร <b>›</b> ด้านขวาของการ์ดบอร์ด</span></li>
 <li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
 <li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a></span></li>
-<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
 </ol>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 3 (1/2) จับคู่ reTerminal กับ BENTO IDE (ต่อ)
+## กิจกรรม 3 (1/2) จับคู่ reTerminal กับ BENTO IDE (ต่อ 1)
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/rt-2.webp" alt="เลข 5 การ์ด PIN ใน IDE เลข 6 ช่อง PIN from BENTO IDE บน reTerminal เลข 7 ช่อง BENTO PIN บน reTerminal เลข 8 ปุ่ม Yes ใน IDE" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/rt-2.webp" alt="เลข 5 ปุ่ม Open in Python เลข 6 ปุ่ม Program to Device เลข 7 การ์ด PIN ใน IDE เลข 8 ช่อง PIN from BENTO IDE บน reTerminal" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และจอ reTerminal ปิด PIN และชื่ออุปกรณ์ด้วยกล่องทึบ</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
-<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> การ์ด PIN จะขึ้น (หมดอายุใน 2 นาที)</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ดูการ์ด PIN ที่ขึ้น (หมดอายุใน 2 นาที)</span></li>
 <li><span>ที่ <b>reTerminal</b> เปิด <b>Settings › BENTO IDE</b> พิมพ์ PIN จากขั้นก่อน</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 (1/2) จับคู่ reTerminal กับ BENTO IDE (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s02/rt-3.webp" alt="เลข 9 ช่อง BENTO PIN บน reTerminal เลข 10 ปุ่ม Yes ใน IDE" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และจอ reTerminal ปิด PIN และชื่ออุปกรณ์ด้วยกล่องทึบ</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
 <li><span>ที่ <b>reTerminal</b> หน้าต่าง <b>Enter your BENTO PIN</b> ใส่ BENTO PIN ที่โค้ชแจ้ง</span></li>
 <li><span>ใน <b>BENTO IDE</b> การ์ด <b>Is this your board?</b> กด <b>Yes</b></span></li>
 </ol>
@@ -957,7 +947,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 </div>
 <div>
 <ol class="steps">
-<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> ถ้าโปรแกรมยังไม่ขึ้น กด <b>Program to Device</b> อีกครั้ง</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
 <li><span>ที่<b>จอ</b> reTerminal หาป้าย <b>SIM</b> แล้วบอกเพื่อนข้าง ๆ ว่าแปลว่าอะไร</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอบ้านพักผู้สูงอายุ 20 เตียง บน Emulator คำว่า SIM ขึ้น 3 จุด (การ์ดโมเดล บรรทัดล่างซ้าย บรรทัดอุปกรณ์ล่างขวา) บน reTerminal ป้าย <b>SIM Set SCENE_IP first</b> อยู่มุมล่างซ้าย IDE ขึ้น <b>Upload Successful</b> และ <code>Checking the pictures on the board...</code></div>
@@ -1015,15 +1005,15 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/link-2.webp" alt="เลข 5 หน้าตัวอย่างที่เปิดจากลิงก์ เลข 6 ปุ่ม Open in Python เลข 7 บรรทัด 1 ถึง 6 ที่ต้องเลือก เลข 8 ตำแหน่งที่วาง" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/link-2.webp" alt="เลข 5 ปุ่ม Examples เลข 6 ช่อง Search examples เลข 7 การ์ดของตัวอย่าง เลข 8 ปุ่ม Open in Python" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO Scene และ BENTO IDE (กล่อง 5 บรรทัดถ่ายจากถังน้ำ อยู่ที่เดียวกันทุกระบบ)</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
-<li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank"><code>hmi-energy-scene-basic</code></a></span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>บ้านโซลาร์</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>Smart HMI: บ้านโซลาร์ + BENTO Scene แบบพื้นฐาน (Solar home + BENTO Scene, Basic)</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
-<li><span>ใน <b>BENTO IDE</b> ลากเลือก <b>บรรทัด 1–6</b> (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)</span></li>
-<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดที่คัดลอกจาก Scene (ขั้น 4) ทับ ด้วย Ctrl+V หรือ ⌘V แล้วเช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
 </ol>
 </div>
 </div>
@@ -1036,11 +1026,13 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/link-3.webp" alt="เลข 9 ปุ่ม Run on Emulator เลข 10 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s02/link-3.webp" alt="เลข 9 บรรทัด 1 ถึง 6 ที่ต้องเลือก เลข 10 หลังวาง บรรทัด 1 ถึง 5 ในตัวแก้โค้ด เลข 11 ปุ่ม รันบน Emulator เลข 12 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO Scene และ BENTO IDE (กล่อง 5 บรรทัดถ่ายจากถังน้ำ อยู่ที่เดียวกันทุกระบบ)</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> ลากเลือก <b>บรรทัด 1–6</b> (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)</span></li>
+<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดที่คัดลอกจาก Scene (ขั้น 4) ทับ ด้วย Ctrl+V หรือ ⌘V แล้วเช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b></span></li>
 <li><span>ใน <b>Chrome</b> หน้าต่าง <b>Access other apps and services on this device</b> กด <b>Allow</b></span></li>
 </ol>
@@ -1197,7 +1189,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
-<li><span>ที่<b>จอ</b> หาคำว่า <b>SIM</b></span></li>
+<li><span>ที่<b>จอ</b> Eva Kit หาคำว่า <b>SIM</b></span></li>
 </ol>
 </div>
 </div>
@@ -1208,7 +1200,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/x7-3.webp" alt="เลข 9 บรรทัด CLIENT ในโค้ด เลข 10 ปุ่ม Program to Device เลข 11 ปุ่ม Replace" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/x7-3.webp" alt="เลข 9 บรรทัด CLIENT ในโค้ด เลข 10 พิมพ์เลขโต๊ะต่อท้าย เลข 11 ปุ่ม Program to Device เลข 12 ปุ่ม Replace" style="max-height:360px"></div>
 <div class="credit">ตัวอย่างในภาพคือแถวผู้สูงอายุ</div>
 
 <div class="dots" style="font-size:.6em">
@@ -1219,7 +1211,8 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 8">
-<li><span>ใน <b>BENTO IDE</b> หา <code>CLIENT = "..."</code> แก้ให้ลงท้ายด้วยเลขโต๊ะ เช่น <code>"bento-care-basic-07"</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 72 <code>CLIENT</code> คลิกหน้าเครื่องหมายคำพูดปิดของ <code>bento-care-basic</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>-07</code> (เลขโต๊ะเรา)</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 </ol>
@@ -1232,11 +1225,11 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/x7-4.webp" alt="เลข 12 ปุ่ม OK ใต้ Upload Successful เลข 13 จอของแถวที่เลือก" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s02/x7-4.webp" alt="เลข 13 ปุ่ม OK ใต้ Upload Successful เลข 14 จอของแถวที่เลือก" style="max-height:260px"></div>
 <div class="credit">ตัวอย่างในภาพคือแถวผู้สูงอายุ</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 11">
+<ol class="steps" style="counter-reset:st 12">
 <li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
 <li><span>ที่<b>จอ</b> จด 3 อย่างที่คนหน้างานเห็น และ 1 ปุ่มที่กดได้</span></li>
 </ol>
@@ -1406,6 +1399,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 ---
 
+<!-- dense-ok: สรุปท้ายคาบ -->
 ## สรุปท้ายคาบ (5 นาที)
 
 <style scoped>.c40{font-size:.82em} .c40 img{max-height:84px!important}</style>

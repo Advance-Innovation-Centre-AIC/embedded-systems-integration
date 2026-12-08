@@ -512,7 +512,7 @@
 
 **เตรียมห้องใน Scene**
 
-<img src="../../slides/img/steps9/s03/room1.webp" alt="เลข 1 ปุ่ม เปลี่ยนระบบ เลข 2 ระบบห้องของฉันหลังเลือก เลข 3 ปุ่ม แผงช่าง" width="720">
+<img src="../../slides/img/steps9/s03/room1.webp" alt="เลข 1 ปุ่ม เปลี่ยนระบบ เลข 2 แถว ห้องของฉัน ในรายการเลือกระบบ เลข 3 ปุ่ม แผงช่าง" width="720">
 
 1. ใน **BENTO Scene** กด **เปลี่ยนระบบ**
 2. ใน **BENTO Scene** เลื่อนรายการ แล้วคลิก **ห้องของฉัน**
@@ -541,13 +541,13 @@
 3. ใน **BENTO IDE** คลิกการ์ด **Smart HMI: หน้าต่างยามเย็น**
 4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
-<img src="../../slides/img/steps9/s03/room3-2.webp" alt="เลข 5 ปุ่ม Run on Emulator เลข 6 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome เลข 7 แท็บ ภารกิจ" width="720">
+<img src="../../slides/img/steps9/s03/room3-2.webp" alt="เลข 5 ปุ่ม รันบน Emulator เลข 6 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome เลข 7 แท็บ ภารกิจ" width="720">
 
 5. ใน **BENTO IDE** กด **▶ Run on Emulator** <!-- emu-ok: ภารกิจตัดสินบน Emulator -->
 6. ใน **Chrome** หน้าต่าง **Access other apps and services on this device** กด **Allow**
 7. ใน **BENTO Scene** แผงล่างขวา กดแท็บ **ภารกิจ**
 
-<img src="../../slides/img/steps9/s03/room3-3.webp" alt="เลข 9 แถบผล ผ่าน" width="720">
+<img src="../../slides/img/steps9/s03/room3-3.webp" alt="เลข 8 ปุ่ม เริ่ม ของการ์ด ห้องร้อนเกิน 30 °C เลข 9 แถบผล ผ่าน" width="720">
 
 8. ใน **BENTO Scene** การ์ด **ห้องร้อนเกิน 30 °C ต้องเตือน** กด **▷ เริ่ม** แล้วรอ
 9. ใน **BENTO Scene** อ่านแถบผล (ที่ ×10 ใช้เวลาราว 1 นาที 12 วินาที)
