@@ -676,7 +676,7 @@ print(lv)   # ใส่แทน
 <div class="play">
 <div>
 <div class="shot"><img src="img/dots/s03/p19-button-dots.webp" alt="จอท่าที่ 3 ป้ายปุ่มบนบอร์ด และตัวนับการกด" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank">aiot-s01-11-lights-and-a-button</a> ตัวอย่างนี้ไม่พิมพ์อะไรใน TERMINAL ผลอยู่ที่จอและไฟ</div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank">aiot-s01-11-lights-and-a-button</a></div>
 
 ```python
 down = btn.is_pressed()
