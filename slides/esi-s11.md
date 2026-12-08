@@ -191,8 +191,8 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="tip" style="font-size:.7em"><b>มูลค่าของจอ</b> คนที่ดูผังหน้างานใน Scene วันนี้คือหัวหน้ากะและช่างซ่อมบำรุงของโรงงานหรือ SME เมื่อเครื่องเตือน จอที่บอกที่มาของเลข (ช่อง ที่มา ในแผงข้อความ MQTT) และขึ้น "ข้อมูลขาด" แทนเลข 0 ช่วยให้หาจุดเสียได้เร็วขึ้นและสั่งผิดเครื่องน้อยลง</div>
 
-<div class="shot"><img src="img/steps/s11/s11-live-1-pot-50.webp" alt="ซ้าย Emulator Eva Kit ลูกบิด 50 เปอร์เซ็นต์ ขวา Scene ชิ้น Eva Kit ปุ่มหมุน 50" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ BENTO Scene (ขวา)</div>
+<div class="shot"><img src="img/steps/s11/s11-real-eva-pot50.webp" alt="ซ้าย Emulator Eva Kit Pot 50 เปอร์เซ็นต์ เลข 1 ขวา Scene ชิ้น Eva Kit Knob 50 เลข 2" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ BENTO Scene (ขวา) ①Pot 50 % ②Knob 50</div>
 
 
 ---
@@ -211,7 +211,7 @@ Embedded Systems Integration คาบ 11 / 15
 | <img src="img/course/s10-pos-door-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass ภารกิจประตูตู้แช่เปิดค้าง" style="height:36px;filter:none"> | **กิจกรรม 4 ตรวจซ้ำด้วยภารกิจของ Scene หลังรวมระบบ** ภารกิจ <code>fridge_door</code> ของ <code>hmi-pos-scene-basic</code> (รันเดี่ยวใน Emulator ผ่าน) | เพิ่มโค้ดใหม่แล้วของเดิมต้องไม่พัง |
 | <img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน (ตัวอย่างจากคาบ 7)" style="height:36px;filter:none"> | **งานรวม ทำให้จอบอกว่า Eva เงียบ ไม่ใช่ปกติ** ภารกิจ <code>stale_gauge</code> (<code>hmi-environment-scene-mid</code>) และ <code>fail_safe_soil</code> (<code>hmi-farm-scene-mid</code>) ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, <code>stale_not_normal</code> (<code>hmi-healthcare-scene-mid</code>) ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (ตัว mid อ่านและรันใน Emulator เท่านั้น) | ทุ่นวัดน้ำท่วมหรือตู้เก็บยาที่หยุดส่งค่า ต้องขึ้น "ไม่มีข้อมูล" ห้ามขึ้น 0 หรือปกติ ส่วนดินเงียบต้องหยุดรดน้ำ |
 
-<div class="shot"><img src="img/steps/s11/s11-live-1-pot-50.webp" alt="ซ้าย Emulator Eva Kit ลูกบิด 50 เปอร์เซ็นต์ ขวา Scene ชิ้น Eva Kit ปุ่มหมุน 50" style="max-height:100px"></div>
+<div class="shot"><img src="img/steps/s11/s11-real-eva-pot50.webp" alt="ซ้าย Emulator Eva Kit Pot 50 เปอร์เซ็นต์ เลข 1 ขวา Scene ชิ้น Eva Kit Knob 50 เลข 2" style="max-height:100px"></div>
 <div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ BENTO Scene (ขวา) ผลของกิจกรรม 1</div>
 
 
@@ -265,8 +265,8 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="tip"><b>แฟ้มหลักฐานของคาบนี้ 3 ชิ้น:</b> ภาพ Scene ที่ชิ้น Eva Kit ขึ้นค่าลูกบิด (ปิดชื่อเครื่องด้วยกล่องทึบ) ตาราง topic ที่ติ๊กครบ และผังเส้นทาง 6 ขั้นของต้นแบบ v0</div>
 
-<div class="shot"><img src="img/steps/s11/s11-crop2-gate-tile.webp" alt="ชิ้น Eva Kit ใน Scene เลข 1 ปุ่มหมุน 50 เลข 2 ตัวชิ้น" style="max-height:140px"></div>
-<div class="credit">ภาพจาก BENTO Scene ① ปุ่มหมุน ② ชิ้น</div>
+<div class="shot"><img src="img/steps/s11/s11-real-eva-scene-knob50.webp" alt="ชิ้น Eva Kit ใน Scene Knob 50 เลข 1" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Scene ① Knob 50 บนชิ้น Eva Kit</div>
 
 
 ---
@@ -368,8 +368,8 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>NO BROKER</b> แปลว่ายังไม่ได้วาง 5 บรรทัด ชิ้นยังค้าง 0 ดูว่าไม่ได้กด <b>จับคู่ BENTO IDE</b> (จับคู่แล้วค่าไปหัวข้ออื่น) ให้ใช้โหมด 1 แล้ววาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ทับบรรทัดบนของตัวอย่างใหม่</div>
 
-<div class="shot"><img src="img/steps/s11/s11-crop-eva-emulator-pot.webp" alt="Emulator Eva Kit ลูกบิด 50 เปอร์เซ็นต์ เลข 1 และช่อง Scene เลข 2" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO Emulator Eva Kit หลังกด Run</div>
+<div class="shot"><img src="img/steps/s11/s11-real-eva-emulator-pot50.webp" alt="Emulator Eva Kit linked Pot 50 เปอร์เซ็นต์ เลข 1" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO Emulator Eva Kit หลังกด Run ① Pot 50 %</div>
 
 
 ---
@@ -377,9 +377,9 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
 <div class="stack">
-<img src="img/steps/s11/s11-live-1-pot-50.webp" alt="ซ้าย Emulator Eva Kit ลูกบิด 50 เปอร์เซ็นต์ ขวา Scene ชิ้น Eva Kit ปุ่มหมุน 50 เลข 1 และ 2">
-<img src="img/steps/s11/s11-live-2-pot-high-warning.webp" alt="ซ้าย Emulator ลูกบิด 91 warning 1 ขวา Scene ปุ่มหมุน 91 และสามเหลี่ยมเตือนสีเหลืองบนชิ้น">
-<div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ BENTO Scene (ขวา) บน: ลูกบิด 50 ล่าง: ลูกบิด 91</div>
+<img src="img/steps/s11/s11-real-eva-pot50.webp" alt="ซ้าย Emulator Eva Kit Pot 50 เปอร์เซ็นต์ เลข 1 ขวา Scene ชิ้น Eva Kit Knob 50 เลข 2">
+<img src="img/steps/s11/s11-real-eva-pot91-warning.webp" alt="ซ้าย Emulator Pot 91 เลข 1 และ warning: 1 เลข 2 ขวา Scene Knob 91 กับสามเหลี่ยมเตือน เลข 3">
+<div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ Scene (ขวา) บน: 50 ล่าง: 91 Scene 0.7.3 โหมด 1 Emulator แทนบอร์ด ภาพ Scene ถ่ายหลังภาพ Emulator ครู่เดียว</div>
 </div>
 <div>
 <div class="think" style="font-size:.7em"><b>ทาย</b> หมุนลูกบิดเกิน 70 ชิ้น Eva Kit ใน Scene จะเปลี่ยนอย่างไร</div>
@@ -387,7 +387,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>หมุน POTEN ที่แผง <b>Virtual Hardware Console</b> ไป 50</span></li>
 <li><span>หมุนต่อให้เกิน 70</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ภาพบน ① <b>Pot 50 %</b> บนจอ และ <b>ปุ่มหมุน (%) 50</b> บนชิ้น ภาพบน ② ช่อง Scene warning: 0 กับตัวชิ้นก่อนเกิน 70 ภาพล่าง ② ช่อง Scene บนจอขึ้น <b>warning: 1</b> และชิ้นมีสามเหลี่ยมเตือนสีเหลือง ไมค์ขึ้น <b>--</b> บนจอ Emulator และ <b>เสียง (%) 0</b> บนชิ้น เป็นปกติ</div>
+<div class="see"><b>ควรเห็น</b> ภาพบน ① <b>Pot 50 %</b> บนจอ ② <b>Knob (%) 50</b> บนชิ้น ภาพล่าง ① <b>Pot 91 %</b> ② <b>warning: 1</b> บนจอ ③ <b>Knob 91</b> กับสามเหลี่ยมเตือนสีเหลืองบนชิ้น ไมค์ขึ้น <b>--</b> บนจอ และ <b>Mic (%) 0</b> บนชิ้น เป็นปกติ</div>
 <p style="font-size:.66em;margin:.2em 0"><b>อ่าน</b> หา <code>contract()</code> ในโค้ด คีย์ <code>pot</code> คือเลขบนการ์ด <b>ปุ่มหมุน</b> ส่งไปที่ <code>esi/eva1/state</code></p>
 <p style="font-size:.66em;margin:.2em 0"><b>อ่านป้ายให้ถูก</b> ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม (แก้ใน Scene รุ่นถัดไป) ให้ดูคอลัมน์ <b>ที่มา</b> ของแถว <code>esi/eva1/state</code> ในแผงข้อความ MQTT ต้องเป็น <b>บอร์ด</b> และดูค่าบนชิ้น</p>
 </div>
@@ -395,8 +395,8 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="dots">
 
-① `"pot": v["pot"]` → ปุ่มหมุน (%) บนชิ้นตามลูกบิด (ภาพบน ①)
-② `v["warning"] = 1 if v["pot"] >= WARN_POT else 0` → warning: 1 กับสามเหลี่ยมเตือน (ภาพล่าง ②)
+① `"pot": v["pot"]` → Pot บนจอ (ภาพบน ①) และ Knob บนชิ้น (ภาพบน ②)
+② `v["warning"] = 1 if v["pot"] >= WARN_POT else 0` → warning: 1 (ภาพล่าง ②) และสามเหลี่ยมเตือนบนชิ้น (ภาพล่าง ③)
 
 </div>
 
@@ -414,8 +414,8 @@ Embedded Systems Integration คาบ 11 / 15
 </ol>
 </div>
 
-<div class="shot"><img src="img/steps/s11/s11-crop2-rt-emulator.webp" alt="Emulator reTerminal ปุ่ม F1 เลข 1 และแถว USR LED เลข 2" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO Emulator reTerminal ① ปุ่ม F1 ที่กดค้าง ② ป้าย USR LED: on (วงกลมเลขในภาพมาจากภาพต้นฉบับ)</div>
+<div class="shot"><img src="img/steps/s11/s11-real-rt-idle.webp" alt="ซ้าย Emulator reTerminal linked USR LED off เลข 1 ขวา Scene ชิ้น reTerminal USR LED 0 เลข 2" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ BENTO Scene (ขวา) ยังไม่กด F1 ①USR LED: off ②USR LED 0 Scene 0.7.3 โหมด 1 Emulator แทนบอร์ด ภาพ Scene ถ่ายหลังภาพ Emulator ครู่เดียว</div>
 
 
 ---
@@ -423,19 +423,26 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
 <div class="stack">
-<img src="img/steps/s11/s11-live-3-reterminal-f1.webp" alt="ซ้าย Emulator reTerminal กด F1 ค้าง ไฟ USR ติด ขวา Scene ชิ้น reTerminal ปุ่ม F1 1 และไฟ USR 1">
-<img src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT เลข 1 ช่องที่มา เลข 2 แถวบอร์ด esi/rt1/state">
-<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene บน: กด F1 ค้าง ล่าง: แผงข้อความ MQTT</div>
+<img src="img/steps/s11/s11-real-rt-f1-usrled.webp" alt="ซ้าย Emulator reTerminal กด F1 เลข 1 USR LED: on เลข 2 ขวา Scene ชิ้น reTerminal Key F1 1 เลข 3 USR LED 1 เลข 4">
+<div class="credit">ภาพจาก BENTO Emulator และ Scene กด F1 ค้าง Scene 0.7.3 โหมด 1 Emulator แทนบอร์ด ภาพ Scene ถ่ายหลังภาพ Emulator ครู่เดียว</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 2">
 <li><span>กด <b>F1</b> ค้างไว้ในแผง <b>Virtual Hardware Console</b> (แถว USER BUTTONS)</span></li>
 <li><span>ใน Scene กด <b>แผงช่าง</b> (รูปประแจ) แล้วดูแผงข้อความ MQTT</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ภาพบน ① <b>ปุ่ม F1 1</b> ② <b>ไฟ USR 1</b> บนชิ้น ภาพล่าง ① ช่อง <b>ที่มา</b> ② แถว <code>esi/rt1/state</code> มาจาก <b>บอร์ด</b> ③ แถว <code>esi/rt1/seen</code> ที่มาเป็น Scene ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม (แก้ใน Scene รุ่นถัดไป) ให้ดูคอลัมน์ <b>ที่มา</b></div>
+<div class="see"><b>ควรเห็น</b> ภาพบน ① ปุ่ม <b>F1</b> ที่กด ② <b>USR LED: on</b> บนจอ ③ <b>Key F1 1</b> ④ <b>USR LED 1</b> บนชิ้น</div>
 <p style="font-size:.66em;margin:.2em 0"><b>แก้ 1 จุด</b> กลับไปตัวอย่าง Eva Kit แก้ <code>WARN_POT = 70</code> เป็น 50 ทายก่อนว่าเตือนจะขึ้นที่เท่าไร แล้วรันใหม่<br><b>ลองแล้วจด</b> กด <b>Stop</b> ที่ตัวอย่าง Eva Kit ชิ้น Eva ใน Scene ขึ้นอะไร ค้างเลขเดิม หรือบอกว่าออฟไลน์ (ตอนผู้สอนลองบน Emulator ชิ้นค้างเลขสุดท้าย ไม่ขึ้นออฟไลน์ ถ้าเห็นต่าง จดบอกโค้ช)</p>
 </div>
 </div>
+
+---
+## กิจกรรม 1 (4/5) รันตัวอย่าง reTerminal กด F1 แล้วดูช่อง ที่มา (ต่อ 2)
+
+<img style="max-height:300px" src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT เลข 1 ช่องที่มา เลข 2 แถวบอร์ด esi/rt1/state">
+<div class="credit">ภาพจาก BENTO Scene แผงข้อความ MQTT (Scene 0.7.3 โหมด 1)</div>
+
+<div class="see"><b>ควรเห็น</b> ภาพล่าง ① ช่อง <b>ที่มา</b> ② แถว <code>esi/rt1/state</code> มาจาก <b>บอร์ด</b> ③ แถว <code>esi/rt1/seen</code> ที่มาเป็น Scene ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม (แก้ใน Scene รุ่นถัดไป) ให้ดูคอลัมน์ <b>ที่มา</b></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> มีแต่แถว <b>Scene</b> ไม่มีแถว <b>บอร์ด</b> แปลว่าตัวอย่างส่งไปหัวข้ออื่น ดูว่า <code>PREFIX</code> เป็น <code>esi/</code> และไม่ได้จับคู่ BENTO IDE ไว้</div>
 
@@ -1364,6 +1371,6 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 </div>
 </div>
 
-<div class="shot"><img src="img/steps/s11/s11-crop-warning-tile.webp" alt="ชิ้น Eva Kit ใน Scene ขึ้นค่าลูกบิด 91 และสามเหลี่ยมเตือน" style="max-height:110px"></div>
-<div class="credit">ภาพจาก BENTO Scene ชิ้น Eva Kit ขึ้นค่าสด</div>
+<div class="shot"><img src="img/steps/s11/s11-real-eva-scene-knob91-warning.webp" alt="ชิ้น Eva Kit ใน Scene Knob 91 เลข 1 และสามเหลี่ยมเตือนเลข 2" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 ① Knob 91 ② สามเหลี่ยมเตือน</div>
 
