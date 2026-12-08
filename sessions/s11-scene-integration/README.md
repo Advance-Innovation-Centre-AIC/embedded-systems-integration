@@ -1796,7 +1796,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 **6.** ใน <b>Chrome</b> ปิดแท็บหน้าแอปส่งต่อ 10 วินาที ป้าย Eva บน reTerminal ขึ้น <b>Eva: ข้อมูลขาด</b> (ไม่ใช่ปกติ และไม่ใช่ 0)
 
-<img src="../../slides/img/steps/s11/s11-r8-demo-06.webp" alt="เลข 6 ปุ่ม ✕ ท้ายแท็บหน้าแอปส่งต่อ" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-demo-06b.webp" alt="เลข 6 ปุ่ม ✕ ท้ายแท็บหน้าแอปส่งต่อ" width="720">
 
 *เลข 6: ปุ่ม ✕ ท้ายแท็บหน้าแอปส่งต่อ*
 

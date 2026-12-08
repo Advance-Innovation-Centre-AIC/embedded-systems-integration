@@ -329,8 +329,8 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="play" style="grid-template-columns:1.35fr 1fr">
 <div>
 <div class="shot"><img src="img/steps/s11/s11-r5-place-2-palette-reterminal.webp" alt="Scene เลข 1 ช่องค้นพิมพ์ reTerminal เลข 2 การ์ดเกตเวย์ BENTO IIoT (reTerminal) เลข 3 ชิ้น reTerminal ป้ายไม่ส่งข้อมูล เลข 4 ชนิด board.reterminal" style="max-height:215px"></div>
-<div class="shot"><img src="img/steps/s09/s09-modes-1-emulator.webp" alt="ตัวช่วยตั้งค่า คำถาม จะใช้แบบไหน เลข 1 การ์ด Emulator บนเครื่องเดียวกัน เลือกอยู่ เลข 2 ป้ายผ่าน 127.0.0.1:1883 เลข 3 ข้อ ในโปรแกรม Emulator ใช้ BROKER = 127.0.0.1" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO Scene บน: เลข 1–4 ตรงกับขั้นทางขวา ล่าง: ตัวช่วยตั้งค่า ภาพเดียวกับคาบ 9 (ขั้น 5–12 อยู่หน้าถัดไป)</div>
+<div class="shot"><img src="img/steps/s11/s11-r8-modes-1-emulator.webp" alt="ตัวช่วยตั้งค่า คำถาม จะใช้แบบไหน จุด A การ์ด Emulator บนเครื่องเดียวกัน เลือกอยู่ จุด B ป้ายผ่าน 127.0.0.1:1883 จุด C ข้อ ในโปรแกรม Emulator ใช้ BROKER = 127.0.0.1" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Scene บน: เลข 1–4 ตรงกับขั้นทางขวา ล่าง: ตัวช่วยตั้งค่า จุด A การ์ดที่เลือกอยู่ B ป้ายผ่าน C ข้อ BROKER = 127.0.0.1 (ขั้น 5–12 อยู่หน้าถัดไป)</div>
 </div>
 <div>
 <ol class="steps">
@@ -1898,8 +1898,8 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <div class="tip">① ซ้อมคนเดียว 1 รอบพร้อมจับเวลา ② ขั้นไหนพัง บอกได้ว่าพังตรงไหนและเห็นจากแถวไหน ยังนับว่าเข้าใจระบบ ③ ให้เพื่อนสายเดียวกันช่วยดูแผงข้อความระหว่างซ้อม</div>
 
-<div class="sg">
-<figure><img src="img/steps/s11/s11-r8-demo-06.webp" alt="เลข 6 ปุ่ม ✕ ท้ายแท็บหน้าแอปส่งต่อ"><figcaption>เลข 6: ปุ่ม ✕ ท้ายแท็บหน้าแอปส่งต่อ</figcaption></figure>
+<div class="sg c4">
+<figure><img src="img/steps/s11/s11-r8-demo-06b.webp" alt="เลข 6 ปุ่ม ✕ ท้ายแท็บหน้าแอปส่งต่อ"><figcaption>เลข 6: ปุ่ม ✕ ท้ายแท็บหน้าแอปส่งต่อ</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-demo-07.webp" alt="เลข 7 แท็บหน้าแอปส่งต่อที่เปิดกลับมา"><figcaption>เลข 7: แท็บหน้าแอปส่งต่อที่เปิดกลับมา</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-demo-08.webp" alt="เลข 8 ปุ่ม รีเซ็ตระบบ"><figcaption>เลข 8: ปุ่ม รีเซ็ตระบบ</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-demo-09.webp" alt="เลข 9 แถวข้อความ (ภาพจากระบบบ้านพักผู้สูงอายุ หัวข้อของคุณต่างกัน)"><figcaption>เลข 9: แถวข้อความ (ภาพจากระบบบ้านพักผู้สูงอายุ หัวข้อของคุณต่างกัน)</figcaption></figure>
