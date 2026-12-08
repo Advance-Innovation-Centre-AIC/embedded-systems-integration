@@ -199,6 +199,8 @@ Embedded Systems Integration คาบ 4 / 15
 
 <div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank"><code>hmi-ai-cough-monitor</code></a> กด <b>Program to Device</b> ได้เลย<br>ชอบอ่านหลัก: อ่านหน้า "ประตูความมั่นใจ" ก่อน<br>ชอบดูตัวอย่าง: ดูภาพกิจกรรม 1 แล้วถามว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</div>
 
+<div class="cols"><div class="c45"><div class="shot"><img src="img/dots/s04/ide-program.webp" alt="BENTO IDE เปิด hmi-ai-cough-monitor เลข 1 ที่ปุ่ม Program to Device" style="max-height:170px"></div></div><div><p style="font-size:.74em">ภาพจาก BENTO IDE ตอนเปิด <code>hmi-ai-cough-monitor</code> ① ปุ่ม <b>Program to Device</b> ซ้ายบน ปุ่มยังจางเพราะภาพนี้ยังไม่ได้ต่อบอร์ด ต่อบอร์ดแล้วปุ่มจึงกดได้</p></div></div>
+
 <div class="timeline">
 <div style="flex:10;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
 <div style="flex:20;background:#8e24aa"><b>0:10</b>ปูพื้น + ลองเล่น</div>
@@ -231,6 +233,7 @@ Embedded Systems Integration คาบ 4 / 15
 <div class="when">0:10 – 0:30 ปูพื้น + ลองเล่น</div>
 
 <!-- dense-ok: ตารางเดียว 4 แถวของหน้าปูพื้น -->
+<!-- nopic-ok: หน้าเปิดส่วนปูพื้น (divider) ภาพของแต่ละแถวอยู่หน้าลองเล่นถัดไป -->
 # ปูพื้นก่อนลงมือ: สี่ภาพของการตัดสิน
 
 <div class="anim-in">
@@ -252,6 +255,11 @@ Embedded Systems Integration คาบ 4 / 15
 <div class="lad">
 <div>1 เกณฑ์เดียว<br>คาบ 3</div><div>2 hysteresis<br>คาบ 3</div><div class="on">3 ต้องค้าง N รอบ<br>หน้านี้</div><div>4 เครื่องสถานะ<br>คาบ 3</div><div>5 เทียบเส้นฐาน<br>หน้าถัดไป</div><div class="ai">6 AI + ประตู<br>วันนี้</div>
 </div>
+
+<div class="shot"><img src="img/dots/s04/confirm-n-labels.webp" alt="ป้ายเชื่อทันที OK เปลี่ยนแล้ว 6 ป้ายยืนยัน 3 รอบ ALERT เปลี่ยนแล้ว 1 และกราฟค่าที่วัดได้" style="max-height:240px"></div>
+<div class="credit">ภาพจาก BENTO Emulator, aiot-s12-02-confirm-n (ซูมจากภาพหน้าถัดไป)</div>
+
+<p style="font-size:.8em"><b>ทำไมถึงเห็นแบบนี้:</b> ป้ายซ้ายเชื่อค่าทุกรอบ จึงเปลี่ยนแล้ว 6 ครั้ง ป้ายขวารอให้เกินเกณฑ์ 3 รอบก่อนจึงเปลี่ยน จึงเปลี่ยนแค่ 1 ครั้ง ค่ากระโดดวูบเดียวในกราฟไม่ทำให้ป้ายขวาเปลี่ยน</p>
 
 ---
 
@@ -352,7 +360,10 @@ Embedded Systems Integration คาบ 4 / 15
 
 ## ลองเล่น: ช่องกลางของเสียงเด็กร้อง (ต่อ)
 
-<div class="play" style="display:block">
+<div class="play">
+<div><div class="shot"><img src="img/dots/s04/baby-cry-lines.webp" alt="ร้องไห้ ! ร้องมา 5 วินาที คะแนนร้องไห้ 97% และยังไม่ถึง 20 วินาที" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Emulator, hmi-ai-baby-cry-watch (ซูมจากภาพหน้าก่อน)</div></div>
+<div>
 <ol class="steps" style="counter-reset:st 2">
 <li><span>ดูบรรทัด "ร้องมา __ วินาที" กับ "ยังไม่ถึง 20 วินาที"</span></li>
 <li><span>หา <code>ALERT_MS</code> กับ <code>END_MS</code> ใต้ <code># ===== ตั้งค่า</code></span></li>
@@ -360,6 +371,7 @@ Embedded Systems Integration คาบ 4 / 15
 </ol>
 <div class="see"><b>ควรเห็น</b> ร้องแล้วแต่ยังไม่นานพอ คือช่องกลาง ยังไม่เตือน เงียบนานพอจึงนับว่าจบรอบร้อง AI ก็มีช่องกลางแบบนี้ คือ "ไม่แน่ใจ"</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวเลขไม่เดิน กลับไปดูว่าแผง <b>EDGE AI</b> กด <b>Start</b> แล้ว และ <b>Audio in</b> ไม่ได้เป็น Off ผลบน Emulator มีป้าย จำลอง / SIM เป็นผลจำลอง ตัวเลขเดินตามความดังของเสียง แยกชนิดเสียงจริงทำบนบอร์ด</div>
+</div>
 </div>
 
 ---
@@ -417,7 +429,9 @@ Embedded Systems Integration คาบ 4 / 15
 </svg>
 </div>
 
+<div class="cols"><div class="c40"><div class="shot"><img src="img/dots/s04/cough-gate-card.webp" alt="การ์ดสถานะ ไอ ! ยืนยันที่ 65% คะแนนไอ 97%" style="max-height:150px"></div><div class="credit">ภาพจาก BENTO Emulator, hmi-ai-cough-monitor: สถานะ "ไอ !" คือคำตอบ ใช่ ของประตู</div></div><div>
 <div class="tip"><b>มูลค่าของจอ</b> พยาบาลหรือผู้ดูแลในตึกผู้ป่วยมองจอนับเสียงไอ จอที่ตอบ ใช่ ไม่แน่ใจ หรือไม่ใช่ แทนการเตือนจากเสียงเดียว ช่วยลดการวิ่งไปดูผิดห้องและลดสัญญาณเตือนเกินจริงจนคนเลิกเชื่อ</div>
+</div></div>
 
 ---
 
@@ -461,6 +475,7 @@ Embedded Systems Integration คาบ 4 / 15
 
 <div class="when">0:30 – 2:00 ลงมือ กิจกรรม 1 → 4</div>
 
+<!-- nopic-ok: หน้าเปิดส่วนลงมือ (divider) ภาพอยู่ในหน้ากิจกรรมแต่ละหน้า -->
 # กิจกรรมของวันนี้
 
 <div class="lead">ทำคนเดียวได้ทุกกิจกรรม AI จะตอบผิดบ้างเป็นเรื่องปกติ จดตามที่เห็นจริง ตารางที่มีเลขจริงบอกได้มากกว่าคำว่า "ใช้ได้"</div>
@@ -496,13 +511,17 @@ Embedded Systems Integration คาบ 4 / 15
 
 ## กิจกรรม 1 นับเสียงไอด้วยโมเดลในบอร์ด (ต่อ)
 
-<div class="play" style="display:block">
+<div class="play">
+<div><div class="shot"><img src="img/dots/s04/cough-model-count.webp" alt="เลข 1 ที่ โมเดลบนบอร์ด: Cough Detection เลข 2 ที่ตัวเลข 6 ครั้ง" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Emulator, hmi-ai-cough-monitor ① ชื่อโมเดล ② ตัวเลข "ครั้ง"</div></div>
+<div>
 <ol class="steps" style="counter-reset:st 3">
 <li><span>ควรเห็นจอขึ้น "โมเดลบนบอร์ด: Cough Detection" ดูสถานะซ้ายกับตัวเลข "ครั้ง" ขวา</span></li>
 <li><span>อ่านส่วน <code># SECURITY</code> บนหัวไฟล์ จดว่าอะไรส่ง อะไรไม่ออกจากบอร์ด</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ชื่อโมเดลบนจอ ตัวเลข "ครั้ง" เดิน (บน Emulator เดินตามความดังของเสียง ไม่ได้แยกไอกับพูด การแยกจริงทำบนบอร์ด) ตอบได้ว่าเสียงจากไมค์ออกจากบอร์ดไหม</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> "ไม่พบโมเดล" แปลว่าบอร์ดไม่มีโมเดลชื่อนี้ แจ้งโค้ช "คะแนนไอ %" คือคะแนนของคลาสไอ ไม่ใช่ความดัง ตัวเลขที่จดบน Emulator ให้เขียนกำกับว่าเป็นผลจำลอง</div>
+</div>
 </div>
 
 <div class="tip">ไอครบ 5 ครั้งใน 1 นาที แถบแดง "ไอถี่" จะขึ้น ปุ่ม "รับทราบ" ปิดได้<br><b>บอร์ดมีปัญหา:</b> กด <b>Run on Emulator</b> เปิดแผง <b>EDGE AI</b> ใต้จอจำลอง กด <b>Start</b> ที่ <b>Audio in</b> เลือก <b>Test siren</b> หรือ <b>Audio file</b> ที่โค้ชแจก ผลมาจากแผง <b>EDGE AI</b> (ป้าย จำลอง / SIM)</div>
@@ -545,23 +564,27 @@ for c in range(1, len(sc)):
 p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 ```
 
-<div class="anim-in">
-<p>① เลขลำดับของโมเดลเปลี่ยนได้เมื่อติดตั้งตัวใหม่ ชื่อไม่เปลี่ยน</p>
-<p>② ถ้า <code>seq</code> เท่าเดิมแปลว่าเป็นผลเก่า ถ้านับซ้ำ ไอครั้งเดียวจะกลายเป็นหลายครั้ง</p>
-<p>③ บอร์ดรันโมเดลได้ทีละตัว ถ้าไม่ <code>stop()</code> ตัวเดิม ตัวถัดไปจะไม่ทำงาน</p>
-</div>
+<p style="font-size:.7em">③ ในโค้ด: บอร์ดรันโมเดลได้ทีละตัว ถ้าไม่ <code>stop()</code> ตัวเดิม ตัวถัดไปจะไม่ทำงาน</p>
 
 </div>
 </div>
 
-<div class="think"><b>อ่านหลังกิจกรรม 1:</b> ในไฟล์ที่เพิ่งรัน หาคำสั่ง ① ② ③ ให้เจอ แล้วชี้ให้เพื่อนดูว่าแต่ละบรรทัดกันปัญหาอะไร</div>
+<div class="cols"><div class="c40"><div class="shot"><img src="img/dots/s04/cough-dots.webp" alt="จอนับเสียงไอ เลข 1 ที่ชื่อโมเดล เลข 2 ที่ตัวเลขครั้ง เลข 3 ที่คะแนนไอ 97%" style="max-height:150px"></div></div><div>
+<div class="dots">
+
+① `m["name"] == MODEL` (บรรทัด 250) → หาโมเดลจากชื่อ เพราะเลขลำดับเปลี่ยนได้เมื่อติดตั้งตัวใหม่ เจอแล้วจอขึ้น "โมเดลบนบอร์ด: Cough Detection" (ภาพ ①)
+② `r["seq"] == S["rseq"]` (บรรทัด 431) → ผลเก่าไม่ถูกนับซ้ำ ตัวเลข "ครั้ง" จึงไม่กระโดดจากไอครั้งเดียว (ภาพ ②)
+③ `show(score_lbl, "sc", "คะแนนไอ %d%%" % p)` (บรรทัด 477) → คะแนนของคลาสไอเป็น % ไม่ใช่ความดัง (ภาพ ③)
+
+</div>
+</div></div>
 
 ---
 
 ## LVGL ขั้น 3: อ่านเร็ว วาดเป็นรอบ และมีงานเดียวที่แตะจอ
 
 <div class="fig">
-<svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:300px" role="img" aria-label="สายโซ่ ไมค์ เข้า Eva Kit ลูป Python บน CM33 ฝากคำสั่งผ่านคิว IPC ให้งานวาดจอบน CM55 ซึ่งเป็นงานเดียวที่เรียก LVGL แล้วจอแสดงคลื่นเสียงและผล AI">
+<svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:250px" role="img" aria-label="สายโซ่ ไมค์ เข้า Eva Kit ลูป Python บน CM33 ฝากคำสั่งผ่านคิว IPC ให้งานวาดจอบน CM55 ซึ่งเป็นงานเดียวที่เรียก LVGL แล้วจอแสดงคลื่นเสียงและผล AI">
 <g transform="translate(60 120)"><rect x="-16" y="-40" width="32" height="56" rx="16" fill="#546e7a"/><path d="M-26 0 a26 26 0 0 0 52 0 M0 26 V44 M-16 44 H16" fill="none" stroke="#546e7a" stroke-width="5"/></g>
 <text x="60" y="196" font-size="16" fill="#37474f" text-anchor="middle">ไมค์ (I/O)</text>
 <rect x="130" y="20" width="600" height="230" rx="18" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/>
@@ -596,6 +619,7 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 <div>
 <div class="no" style="margin:0">โมดูล <code>ui</code> ที่เราใช้ไม่มี style, flex/grid, lv_timer และการเลือกฟอนต์ สิ่งเหล่านี้อยู่ในหน้าจอของเฟิร์มแวร์ซึ่งเขียนด้วย C วันนี้รู้เป็นแนวคิด มือเราใช้ลูป + <code>sleep_ms()</code> แทนตัวจับเวลา</div>
 </div>
+<div style="flex:0 0 26%"><div class="shot"><img src="img/steps/s04/s04-lvgl-wave.webp" alt="จอคลื่นเสียงจากไมค์ ตอนเงียบกับตอนมีเสียง" style="max-height:120px"></div><div class="credit">ภาพจาก BENTO Emulator, aiot-lvgl-sec3-ex14-audio-waveform ผลของงานวาดจอ (กิจกรรม 2)</div></div>
 </div>
 
 ---
@@ -673,7 +697,10 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 
 ## กิจกรรม 2 ดูคลื่นเสียงบนจอ: รอบวาดและ ring buffer (ต่อ)
 
-<div class="tip">ห้องเงียบเส้นเกือบนิ่ง เสียงพูดคลื่นเต็มกรอบ</div>
+<div class="shot"><img src="img/dots/s04/wave-quiet-loud.webp" alt="ซ้ายห้องเงียบ เส้นเกือบนิ่ง Level 1% ขวามีเสียง คลื่นเต็มกรอบ Level 59%" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO Emulator, aiot-lvgl-sec3-ex14-audio-waveform (ซูมจากภาพหน้าก่อน)</div>
+
+<div class="tip">ห้องเงียบเส้นเกือบนิ่ง เสียงพูดคลื่นเต็มกรอบ<br><b>ทำไมถึงเห็นแบบนี้:</b> กรอบ 1 วาดจุดล่าสุดของเสียงจากไมค์ เสียงดังขึ้นคลื่นจึงสูงขึ้น แถบ 2 Level ขึ้นตาม (ซ้าย 1% ขวา 59%)</div>
 
 <div class="hasb"><b>บอร์ดมีปัญหา:</b> กด <b>Run on Emulator</b> แล้วในแผง <b>HW</b> เลื่อนลูกบิดให้เกินครึ่ง ดูคลื่นกับแถบ Level</div>
 
@@ -688,6 +715,9 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 |---|---|---|---|
 | **เหตุการณ์จริง** (ไอ 10 ครั้ง) | <span style="color:#2e7d32;font-weight:700">จับได้</span> | ให้คนไปดู | <span style="color:#c62828;font-weight:700">พลาด</span> |
 | **ไม่ใช่เหตุการณ์** (พูด ตบมือ 10 ครั้ง) | <span style="color:#c62828;font-weight:700">เตือนผิด</span> | ให้คนไปดู | <span style="color:#2e7d32;font-weight:700">ถูก</span> |
+
+<div class="shot"><img src="img/dots/s04/gate-count.webp" alt="บรรทัดตัวนับ ใช่ 0 ไม่แน่ใจ 0 ไม่ใช่ 0 และบรรทัด K=3 N=5" style="max-height:100px"></div>
+<div class="credit">ตัวนับกิจกรรม 3 (Emulator) ใช้กรอกตารางนี้</div>
 
 <div class="tip">ทดสอบห่างกันครั้งละ 3 วินาที ให้กลับเป็น "ไม่ใช่" ก่อน<br>เปลี่ยนทีละอย่าง (K, N <b>หรือ</b> เกณฑ์) แล้ววัดใหม่</div>
 
@@ -707,7 +737,7 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 
 <div class="warn">ระบบหยุดฉุกเฉินของเครื่องจักร <b>อยู่ที่เครื่องเสมอ</b> ไม่อยู่ที่จอหรือ AI (หัวไฟล์ <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank"><code>hmi-ai-machine-vibration</code></a>)</div>
 
-<div class="think"><b>ทายก่อนกิจกรรม 3:</b> เปลี่ยนจาก K, N = 3, 5 เป็น 1, 1 แล้วเตือนผิดใน 10 ครั้งจะเพิ่มกี่ครั้ง เขียนตัวเลขไว้ก่อนวัด</div>
+<div class="think"><b>ทายก่อนกิจกรรม 3:</b> เปลี่ยนจาก K, N = 3, 5 เป็น 1, 1 แล้วเตือนผิดใน 10 ครั้งจะเพิ่มกี่ครั้ง จดเลขไว้ก่อนวัด</div>
 
 ---
 ## กิจกรรม 3 วัดประตูความมั่นใจด้วยตัวเลข
@@ -780,10 +810,14 @@ def gate(history, enter_at, confirm_at):
 </div>
 <div>
 
-<div class="anim-in">
-<p>① <code>history</code> เก็บคะแนน N ผลล่าสุด ผลเก่าหลุดออกเอง</p>
-<p>② ครบ K ครั้งที่ถึง confirm จึงเชื่อ เวลาที่ช้าลง ≈ K × <code>POLL_MS</code> ขึ้นไป</p>
-<p>③ ช่องกลางนี้แหละที่งานรวมต้องตัดสินว่าหน้างานจะทำอะไร</p>
+<div class="shot"><img src="img/dots/s04/gate-verdict.webp" alt="จอ s04_confidence_gate.py เลข 1 ที่ K=3 N=5 เลข 2 ที่ช่อง AI ตอบว่า ไม่ใช่ เลข 3 ที่ตัวนับ" style="max-height:170px"></div>
+
+<div class="dots">
+
+① `for p in history:` (บรรทัด 102) → นับคะแนนใน N ผลล่าสุด ค่ามาจาก `K, N = 3, 5` (บรรทัด 31) จอบอก "K=3 N=5" (ภาพ ①)
+② `if hits >= K:` → `return YES` → ช่อง "AI ตอบว่า" เป็น ใช่ ช้าลง ≈ K × `POLL_MS` ขึ้นไป ภาพนี้ยังเป็น ไม่ใช่ (ภาพ ②)
+③ `return UNSURE` → นับแยกในบรรทัด "ใช่ 0 - ไม่แน่ใจ 0 - ไม่ใช่ 0" ช่องกลางนี้งานรวมต้องตัดสินว่าทำอะไร (ภาพ ③)
+
 </div>
 
 <div class="cap">ไฟล์ของคอร์ส ลอกแบบ edge_ai ทั้งชุดจาก <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> แต่ตัดเหลือเรื่องเดียว: คำตอบสามทาง</div>
@@ -830,12 +864,15 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 </div>
 <div>
-<div class="shot"><img src="img/guide/farm_ai.webp" alt="BENTO Scene เปิดข้อความผล AI หนึ่งแถว ช่อง v boot seq t0 age sid m e drop และ src ของข้อมูลจำลอง" style="max-height:250px"></div>
-<div class="credit">ภาพจาก BENTO Scene แถวนี้เป็นข้อมูลจำลองของ Scene (มีช่อง src เป็น test ซึ่งบอร์ดจริงไม่ส่ง) รูปแบบเดียวกับ ai_payload()</div>
-<div class="anim-in" style="font-size:.8em">
-<p>ในข้อความมีแค่รหัสโมเดล คลาส เวลา คะแนน ความยาว และเลขเหตุการณ์ ไม่มีเสียง ไม่มีชื่อคน (PDPA)</p>
-<p>broker เป็น MQTT ธรรมดาในเครือข่ายปิดของ Scene จึงห้ามชี้ไป broker สาธารณะ</p>
+<div class="shot"><img src="img/dots/s04/farm-ai-mark.webp" alt="BENTO Scene ข้อความผล AI หนึ่งแถว เลข 1 ที่ช่อง m เลข 2 ที่ช่อง e" style="max-height:230px"></div>
+<div class="credit">ภาพจาก BENTO Scene ข้อมูลจำลองของ Scene ฟาร์ม (ไม่ใช่จาก hmi-ai-cough-monitor) รูปแบบเดียวกับ ai_payload()</div>
+<div class="dots">
+
+① `"m": [mid],` (บรรทัด 121) → ช่อง m มีแค่รหัสโมเดล (ภาพ ①)
+② `"e": [[0, ci, t_ms, pct, dur, eid]],` (บรรทัด 122) → ช่อง e มีแค่ตัวเลข คลาส เวลา คะแนน ความยาว เลขเหตุการณ์ ไม่มีเสียง ไม่มีชื่อคน (ภาพ ②)
+
 </div>
+<p style="font-size:.66em">broker เป็น MQTT ธรรมดาในเครือข่ายปิดของ Scene จึงห้ามชี้ไป broker สาธารณะ</p>
 </div>
 </div>
 
@@ -871,7 +908,10 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 ## กิจกรรม 4 ปรับ AI ให้เข้ากับหน้างานของฉัน (ต่อ)
 
+<div class="cols"><div class="c40"><div class="shot"><img src="img/dots/s04/farm-ai-row.webp" alt="BENTO Scene ข้อความผล AI หนึ่งแถว ช่อง m และ e" style="max-height:300px"></div><div class="credit">ภาพจาก BENTO Scene ข้อมูลจำลองของ Scene ฟาร์ม รูปแบบแถวเดียวกับที่ hmi-ai-* ส่ง</div></div><div>
 <div class="tip">ทดสอบบนบอร์ดจริงหลังกด <b>Program to Device</b> ใช้จริง: จอเฝ้าห้องเด็กเตือนพ่อแม่ (Scene <code>ai_baby_cry</code> ใช้ตัวอย่างชื่อ <code>hmi-living-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10) แถวใน <code>e</code> ดูคอมเมนต์ <code># one event row [model, class, onset ms, peak %, length ms, id]</code></div>
+<p style="font-size:.74em"><b>ทำไมถึงเห็นแบบนี้:</b> ในภาพ แถวใน <code>e</code> เป็นตัวเลขหกตัวเรียงตามคอมเมนต์นี้ ไม่มีเสียงหรือค่าดิบปน</p>
+</div></div>
 
 ---
 ## งานรวม: สร้าง AI ที่ตอบว่าไม่แน่ใจได้ ให้หน้างานฉัน
@@ -889,7 +929,14 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 </div>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s04/s04-p27-gap.webp" alt="BENTO IDE ไฟล์ s04_confidence_gate.py ตำแหน่งที่เติม action และ show_leds ติดเลขขั้น" style="max-height:220px"></div>
+<div class="shot"><img src="img/steps/s04/s04-p27-gap.webp" alt="BENTO IDE ไฟล์ s04_confidence_gate.py ตำแหน่งที่เติม action และ show_leds ติดเลขขั้น" style="max-height:160px"></div>
+<div class="shot"><img src="img/dots/s04/gate-k.webp" alt="จอ s04_confidence_gate.py เลข 1 ที่ K=3 N=5 เลข 2 ที่ช่อง AI ตอบว่า" style="max-height:130px"></div>
+<div class="dots">
+
+① `K, N = 3, 5` (บรรทัด 31) → ท้ายบรรทัดบนจอ "K=3 N=5" (ภาพ ①)
+② `lbl_word.text(WORD[verdict])` (บรรทัด 143) → ช่อง "AI ตอบว่า" คือคำเดียวกับที่ `action(verdict)` ของเราจะรับไป (ภาพ ②)
+
+</div>
 </div>
 </div>
 
@@ -908,6 +955,12 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 </div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น error หลังเติมโค้ด ดูว่าเติมจากล่างขึ้นบนหรือยัง เลขบรรทัดจะไม่เลื่อน บอร์ดมีปัญหา: ทำข้อ 1 ถึง 5 บน Emulator ผลจำลองเขียนกำกับ "จำลอง"</div>
+<div class="dots">
+
+① `lbl_out.text("ออกจากบอร์ด: " + last_line[:60])` (บรรทัด 149) → แถวนี้คือผลของ `summary()` มีแค่ id, verdict, pct, model (ภาพ ①)
+② `lbl_count.text("ใช่ %d - ไม่แน่ใจ %d - ไม่ใช่ %d" % tuple(counts))` (บรรทัด 147) → ตัวนับที่ใช้กรอกตาราง 20 ครั้ง (ภาพ ②)
+
+</div>
 </div>
 <div>
 <div class="fig">
@@ -923,6 +976,8 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 </g>
 </svg>
 </div>
+<div class="shot"><img src="img/dots/s04/gate-out.webp" alt="จอ s04_confidence_gate.py เลข 1 ที่แถว ออกจากบอร์ด เลข 2 ที่ตัวนับ" style="max-height:100px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ก่อนเติมงานรวม</div>
 </div>
 </div>
 
@@ -939,6 +994,8 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div class="cols">
 <div>
 <div class="goal"><b>แฟ้มหลักฐาน 3 ชิ้น</b><br>1. ภาพจอ (Emulator หรือบอร์ด) ที่ขึ้นคำตอบสามทาง<br>2. บรรทัดที่แก้ เช่น <code>K, N</code> หรือ <code>action()</code><br>3. คำอธิบาย 2 บรรทัดว่าแก้ทำไม</div>
+<div class="shot"><img src="img/dots/s04/gate-screen.webp" alt="ตัวอย่างภาพหลักฐานชิ้นที่ 1 จอ s04_confidence_gate.py ช่อง AI ตอบว่า และตัวนับสามทาง" style="max-height:170px"></div>
+<div class="credit">ตัวอย่างภาพหลักฐานชิ้นที่ 1: BENTO Emulator, s04_confidence_gate.py</div>
 </div>
 <div>
 <div class="coach"><b>ไปต่อ 1 ข้อ</b> โค้ชเขียน 1 บรรทัดในแฟ้มหลักฐาน ว่าคาบหน้าควรลองอะไรเพิ่ม<br><br>ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
@@ -950,6 +1007,11 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 ## ติดตั้งโมเดลจาก Local Edge AI Store
 
 <p style="font-size:.74em;margin:0">ใช้กับเพิ่มเติม A เท่านั้น <b>บนบอร์ดจริง:</b> ต้องล็อกอิน GitHub และต่อบอร์ดผ่าน USB (WebSerial) ไม่มีบอร์ดใช้ทาง Emulator ด้านล่าง</p>
+
+<div class="shot"><img src="img/course/edgeai-store-top.webp" alt="หน้า Edge AI model catalog แถบ No board connected ปุ่ม Re-check และ Connect a board" style="max-height:300px"></div>
+<div class="credit">ภาพจาก Local Edge AI Store ใน Chrome ตอนยังไม่ต่อบอร์ด</div>
+
+<p style="font-size:.74em"><b>ทำไมถึงเห็นแบบนี้:</b> แถบในภาพขึ้น "No board connected" เพราะยังไม่ได้กด <b>Connect a board</b> หน้าถัดไปจึงเริ่มจาก Disconnect ใน IDE แล้วต่อบอร์ดกับหน้านี้</p>
 
 ---
 ## ติดตั้งโมเดลจาก Local Edge AI Store (ต่อ)
@@ -975,8 +1037,8 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s03-store.webp" alt="หน้า Local Edge AI Store กรอบ 2 Sign in with GitHub กรอบ 3 Connect a board กรอบ 4 ตัวกรอง IMU / motion กรอบ 5 ปุ่ม Deploy ของการ์ด Anomalous Vibration" style="max-height:420px"></div>
-<div class="credit">ภาพจาก Local Edge AI Store ใน Chrome เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/dots/s04/store-filter-deploy.webp" alt="ซูมหน้า Local Edge AI Store กรอบ 4 ตัวกรอง IMU / motion กรอบ 5 ปุ่ม Deploy ของการ์ด Anomalous Vibration" style="max-height:420px"></div>
+<div class="credit">ภาพจาก Local Edge AI Store ใน Chrome (ซูมจากภาพหน้าก่อน) เลข 4 และ 5 ตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 3">
@@ -1045,19 +1107,23 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 | ผสมจริง + จำลอง | เลือก 1 อุปกรณ์ใน Scene ที่ผล AI แทนได้ และถ้า "ไม่แน่ใจ" อุปกรณ์นั้นทำอะไร ([ผสมจริง + จำลอง](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md)) |
 | Design Thinking | ถอดบทสัมภาษณ์ลง empathy map (`design-thinking/dt-1-empathize_th.md`) วงกลม 1 ช่วงที่คนหน้างานรู้ช้า ไม่จดชื่อคน |
 
+<div class="shot"><img src="img/dots/s04/myscene-mission.webp" alt="ภารกิจ AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง" style="max-height:100px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ฟาร์มผัก (ซูมจากภาพหน้าก่อน) ภารกิจที่ AI เตือน แต่ไม่หยุดปั๊มเอง ใช้เทียบตอนเขียนแถว "ผสมจริง + จำลอง"</div>
+
 ---
 
 <!-- dense-ok: หน้าคลิปสร้างจาก tools/add_clips.py การ์ดหัวข้อชุดเดียว -->
+<!-- nopic-ok: หน้ารายการหัวข้อคลิป (clip list) -->
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 4: คลิปความรู้
 
 <div class="clip"><b>โค้ชสุ่มให้คุณ 1 หัวข้อจากการ์ดข้างล่าง</b> ทำคลิป ยาวไม่เกิน 2:00 นาที · แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) อธิบายให้เพื่อนเข้าใจ แล้วส่งที่ space.bentoedge.com ส่งก่อนคาบ 5 หัวข้อหนึ่งมีคนได้ 3–4 คนรวมคุณ จึงต้องยกตัวอย่างจากหน้างานของตัวเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
 <div class="cards clipcards anim-in">
-<div class="card" style="background:#124e78"><b>a1 AI ในบอร์ดตอบเป็นคลาสกับคะแนน</b>โมเดลในบอร์ดส่งอะไรออกมาทุกรอบ คะแนนต่างจากความดังอย่างไร และทำไมคะแนนสูงครั้งเดียวยังไม่ใช่เหตุการณ์<span class="where">อ่านที่ สไลด์ "หัวใจของโค้ด: เรียกโมเดลในบอร์ด สี่คำสั่ง" และ <code>hmi-ai-cough-monitor</code></span></div>
+<div class="card" style="background:#124e78"><b>a1 AI ในบอร์ดตอบเป็นคลาสกับคะแนน</b>โมเดลในบอร์ดส่งอะไรออกมาทุกรอบ คะแนนต่างจากความดังอย่างไร และทำไมคะแนนสูงครั้งเดียวยังไม่ใช่เหตุการณ์<span class="where">ดูที่ สไลด์ "หัวใจของโค้ด: เรียกโมเดลในบอร์ด สี่คำสั่ง" และ <code>hmi-ai-cough-monitor</code></span></div>
 <div class="card" style="background:#6a1b9a"><b>a2 ประตูความมั่นใจ: ใช่ ไม่แน่ใจ ไม่ใช่</b>คะแนนต้องถึง confirm กี่ครั้งใน N ผลล่าสุดถึงตอบว่าใช่ ช่วงไหนตอบไม่แน่ใจ และหน้างานของคุณควรทำอะไรตอนที่ AI ไม่แน่ใจ<span class="where">อ่านที่ สไลด์ "ประตูความมั่นใจ", <code>s04_confidence_gate.py</code> และ <code>hmi-ai-gesture-lamp</code></span></div>
 <div class="card" style="background:#00695c"><b>a3 ยืนยันมาก ตอบช้า: ทดสอบด้วยตาราง</b>ตาราง 20 ครั้งแยกจับได้ พลาด และเตือนผิดอย่างไร หน้างานของคุณพลาดกับเตือนผิดอันไหนแพงกว่า และเลือก K, N จากตัวเลขอย่างไร<span class="where">อ่านที่ สไลด์ "แลกกัน: ยืนยันมาก ตอบช้า" กับกิจกรรม 3 และงานรวมในใบงาน</span></div>
-<div class="card" style="background:#bf360c"><b>a4 อะไรออกจากบอร์ด: Edge AI กับความเป็นส่วนตัว</b>ทำไมเสียงดิบกับค่า IMU ดิบอยู่ในบอร์ด ส่งออกแค่ชื่อคลาสกับคะแนน และชี้ในโค้ดได้อย่างไรว่าอะไรออกไปบ้าง<span class="where">อ่านที่ สไลด์ "อะไรออกจากบอร์ด" และฟังก์ชัน ai_payload() ใน <code>hmi-ai-cough-monitor</code></span></div>
+<div class="card" style="background:#bf360c"><b>a4 อะไรออกจากบอร์ด: Edge AI กับความเป็นส่วนตัว</b>ทำไมเสียงดิบกับค่า IMU ดิบอยู่ในบอร์ด ส่งออกแค่ชื่อคลาสกับคะแนน และชี้ในไฟล์ตัวอย่างได้อย่างไรว่าอะไรออกไปบ้าง<span class="where">อ่านที่ สไลด์ "อะไรออกจากบอร์ด" และฟังก์ชัน ai_payload() ใน <code>hmi-ai-cough-monitor</code></span></div>
 </div>
 
 <div class="tip"><b>เล่า 3 เรื่อง</b> ① มันคืออะไร ② มีประโยชน์อย่างไร ③ เทคนิคง่าย ๆ ที่ช่วยให้เข้าใจ เช่น เปรียบเทียบกับของใกล้ตัว<br>ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
@@ -1065,6 +1131,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 ---
 
 <!-- clip:end -->
+<!-- nopic-ok: หน้าการบ้าน (homework) วิดีโอสามคลิป -->
 
 ## การบ้าน
 
@@ -1101,9 +1168,7 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div class="cols">
 <div>
 
-```
-s04 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___
-```
+<p><code>s04 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่อไป: ___</code></p>
 
 **กฎหนึ่งบรรทัดของวันนี้**
 
@@ -1139,6 +1204,7 @@ s04 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 
 <!-- _class: sec -->
 
+<!-- nopic-ok: หน้าปิดคาบ (divider) -->
 # เจอกันคาบ 5
 
 <div class="lead">คาบหน้า: ส่งข้อมูลผ่าน Wi-Fi → MQTT → MQTTs และเช็กว่าข้อความถึงจริง เพราะส่งแล้วยังไม่ได้แปลว่าถึง</div>
