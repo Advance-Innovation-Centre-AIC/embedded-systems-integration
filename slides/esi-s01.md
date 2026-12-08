@@ -311,11 +311,11 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s00-ide-live.webp" alt="BENTO IDE: บรรทัด 1 ถึง 5 ที่วางจาก Scene ปุ่ม Run on Emulator ป้าย LIVE บนจอจำลอง และข้อความ connected to the real broker" style="max-height:390px"></div>
-<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator · เลขในภาพตรงกับขั้นทางขวา · ภาพนี้ยังมี PREFIX ซ้ำที่บรรทัด 6 ของคุณต้องเหลือบรรทัดเดียว</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>ในตัวแก้ไข <b>ลากเลือกบรรทัด 1–5</b> (<code>SCENE_IP</code> ถึง <code>PLC_PORT</code>) แล้ววางทับ</span></li>
+<li><span>ในตัวแก้ไข <b>ลากเลือกบรรทัด 1–6</b> (<code>SCENE_IP</code> ถึง <code>PREFIX</code>) แล้ววาง <b>5 บรรทัดที่คัดลอกจากแผง ต่อบอร์ด ของ Scene</b> (หน้า 1/3 ขั้น 3) ทับ · ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
 <li><span>กด <b>Run on Emulator</b> · Chrome ถาม "Access other apps and services on this device" กด <b>Allow</b></span></li>
 <li><span>ป้ายมุมขวาบนของจอจำลองเปลี่ยนจาก SIM เป็น <b>LIVE</b></span></li>
 <li><span>TERMINAL ขึ้น <code>connected to the real broker 127.0.0.1</code> แล้วแตะ <b>เปิด/ปิดปั๊ม</b></span></li>
@@ -400,7 +400,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <li><span>กด <b>Run on Emulator</b> อีกครั้ง ไม่ต้องแตะปุ่มบนจอจำลอง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ในแผงข้อความ MQTT แถว <code>tiny/pump/cmd</code> จาก<b>บอร์ด</b>ขึ้นเองเมื่อน้ำถึง 20 % และ 80 %</div>
-<div class="credit">เฉลย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s01-foundation/examples/s01_tiny_tank_auto.py" target="_blank">examples/s01_tiny_tank_auto.py</a> · คัดลอกทั้งไฟล์ต้องเลือกบรรทัด 1–5 แล้ววาง 5 บรรทัดของ Scene ทับอีกครั้ง</div>
+<div class="credit">เฉลย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s01-foundation/examples/s01_tiny_tank_auto.py" target="_blank">examples/s01_tiny_tank_auto.py</a> · คัดลอกทั้งไฟล์ ต้องเลือกบรรทัด 1–6 แล้ววาง 5 บรรทัดจากแผง ต่อบอร์ด (กิจกรรม 1) ทับอีกครั้ง</div>
 </div>
 </div>
 

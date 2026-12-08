@@ -823,13 +823,13 @@ for i in range(1, N + 1):
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s00-ide-live.webp" alt="BENTO IDE: บรรทัด 1 ถึง 5 ที่วางจาก Scene ปุ่ม Run on Emulator ป้าย LIVE บนจอจำลอง และข้อความ connected to the real broker" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator (คาบ 1) · เลขในภาพ ① บรรทัดที่วางทับ ② ปุ่มรันบน Emulator ③ ป้าย LIVE ④ ข้อความ connected · ใช้แทนกิจกรรม 3–4 และงานรวมเมื่อบอร์ดไม่พร้อม</div>
+<div class="credit">ภาพคาบ 1 · ① บรรทัดที่วางทับ ② รันบน Emulator ③ LIVE ④ connected · ในภาพ PREFIX ซ้ำ ของคุณต้องมีบรรทัดเดียว</div>
 </div>
 <div>
-<p><b>ก่อนเริ่ม</b> ตัวอย่าง <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> ส่งและรับ topic จริงกับ Scene บนโน้ตบุ๊กเครื่องเดียวกัน ไม่ใช้ Wi-Fi ห้อง ไม่ใช้บัญชี broker</p>
+<p><b>ก่อนเริ่ม</b> ตัวอย่าง <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> คุย topic จริงกับ Scene เครื่องเดียวกัน ไม่ใช้ Wi-Fi ห้องหรือบัญชี broker</p>
 <ol class="steps">
-<li><span>Scene: <b>ถังน้ำเล็ก</b> · <b>×10</b> · เปิด <b>แผงช่าง</b> · แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> · คัดลอก 5 บรรทัด (ขั้นละเอียดอยู่ในคาบ 1 กิจกรรม 1)</span></li>
-<li><span>IDE: เปิด <code>tiny-tank</code> › <b>Open in Python</b> · ลากเลือกบรรทัด 1–5 แล้ววางทับ</span></li>
+<li><span>Scene: <b>ถังน้ำเล็ก</b> · <b>×10</b> · เปิด <b>แผงช่าง</b> · แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> · คัดลอก 5 บรรทัด (ละเอียดในคาบ 1)</span></li>
+<li><span>IDE: <code>tiny-tank</code> › <b>Open in Python</b> · วาง 5 บรรทัดจากขั้น 1 ทับบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>) · ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
 <li><span>บอร์ดมีปัญหา: กด <b>Run on Emulator</b> · Chrome ถาม Access other apps and services กด <b>Allow</b></span></li>
 <li><span>รอป้ายมุมขวาบนของจอจำลองเป็น <b>LIVE</b> แล้วแตะ <b>เปิด/ปิดปั๊ม</b> (ก่อน Stop แตะปิดปั๊มก่อน)</span></li>
 <li><span>ที่ Scene ดูแผง <b>ข้อความ MQTT</b></span></li>
