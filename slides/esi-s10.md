@@ -208,7 +208,7 @@ Embedded Systems Integration คาบ 10 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<p style="font-size:.7em;margin:.3em 0"><b>ลงบอร์ด reTerminal</b> ทำเองได้ ขั้นต่อ Scene จริงบนบอร์ดและต่อ PLC โค้ชสาธิต บอร์ดมีปัญหา: Run on Emulator ทำได้ทุกกิจกรรม</p>
+<p style="font-size:.7em;margin:.3em 0"><b>ลงบอร์ด reTerminal</b> ทำเองทุกกิจกรรม รวมขั้นต่อ Scene จนป้ายเป็น <b>LIVE</b> และต่อ PLC บอร์ดมีปัญหา: Run on Emulator (โค้ชสาธิตเฉพาะตอนบอร์ดของคุณใช้ไม่ได้)</p>
 
 <div class="credit">ภาพภารกิจจาก BENTO Scene 0.7.3 ตัวอย่างที่ Eva ไม่มีอ่านใน Emulator เท่านั้น ใบงาน sessions/s10-scene-missions/README.md</div>
 
@@ -266,7 +266,7 @@ Embedded Systems Integration คาบ 10 / 15
 <text x="280" y="378" font-size="17" font-weight="700" fill="#e65100" text-anchor="middle">กรรมการ 2 มาตรฐาน Smart HMI 13 ข้อ</text>
 <text x="280" y="404" font-size="14" fill="#37474f" text-anchor="middle">Scene อ่านไฟล์ main.py ของเรา ข้อ 10–13 ต้องรันจริง</text>
 <text x="570" y="378" font-size="15" fill="#124e78">โหมดของวันนี้: <tspan font-weight="700">Emulator บนเครื่องเดียวกัน</tspan></text>
-<text x="570" y="404" font-size="15" fill="#124e78">ทางบอร์ด: <tspan font-weight="700">บอร์ดจริงใน Wi-Fi เดียวกัน</tspan> (โค้ชสาธิต)</text>
+<text x="570" y="404" font-size="15" fill="#124e78">ทางบอร์ด: <tspan font-weight="700">บอร์ดจริงใน Wi-Fi เดียวกัน</tspan> (ทำเอง)</text>
 </svg>
 </div>
 
@@ -462,7 +462,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 ## กิจกรรม 1 ขั้น 1: ต่อ Emulator เข้ากับระบบ แล้วรันตัวอย่างของสายเรา (ต่อ)
 
-<div class="hasb"><b>ลงบอร์ด reTerminal</b> ลงตัวอย่างเดียวกันด้วย <b>Program to Device</b> (จับคู่ PIN ครั้งเดียวต่อคาบ ตามคาบ 6) ป้ายมุมจอเป็น <b>SIM</b> ตามด้วยข้อความสีเหลือง จนกว่าจะต่อ Scene ส่วนต่อ Scene จริงจนป้ายเป็น <b>LIVE</b> โค้ชสาธิต</div>
+<div class="hasb"><b>ลงบอร์ด reTerminal</b> ลงตัวอย่างเดียวกันด้วย <b>Program to Device</b> (จับคู่ PIN ครั้งเดียวต่อคาบ ตามคาบ 6) ป้ายมุมจอเป็น <b>SIM</b> ตามด้วยข้อความสีเหลือง จนกว่าจะต่อ Scene ส่วนต่อ Scene ทำเองต่อ: วาง 5 บรรทัดใหม่จาก Scene จับคู่ reTerminal ใหม่ แล้ว <b>Program to Device</b> จนป้ายเป็น <b>LIVE</b> (โค้ชสาธิตเฉพาะตอนบอร์ดของคุณใช้ไม่ได้)</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① แผงไม่ขึ้นชื่อบอร์ด แปลว่าวางทับไม่ครบบรรทัด 1–6 หรือเปลี่ยนระบบหลังคัดลอก ให้คัดลอก 5 บรรทัดใหม่ ② IDE ขึ้น <code>KeyError: picture</code> เช่น <code>'mci_d0'</code> แปลว่าวางโค้ดลงช่องแก้โค้ดตรง ๆ ให้เปิดตัวอย่างใหม่จากลิงก์หรือกด <b>Open in Python</b></div>
 
