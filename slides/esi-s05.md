@@ -1577,12 +1577,13 @@ C `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "�
 
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s05/sc-share-1-4.webp" alt="BENTO Scene: เลข 1 ปุ่มเปลี่ยนระบบ · เลข 2 ถังน้ำเล็ก · เลข 3 สวิตช์แผงช่าง · เลข 4 ป้าย เครื่องนี้เท่านั้น" style="max-height:430px"></div>
+<div class="shot"><img src="img/steps/s05/sc-share-1-4.webp" alt="BENTO Scene: เลข 1 ชื่อโปรแกรม BENTO Scene · เลข 2 ปุ่มเปลี่ยนระบบ · เลข 3 ถังน้ำเล็ก · เลข 4 สวิตช์แผงช่าง · เลข 5 ป้าย เครื่องนี้เท่านั้น" style="max-height:430px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.4</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Scene: เปิดโปรแกรมบนโน้ตบุ๊ก แล้วกด <b>เปลี่ยนระบบ</b></span></li>
+<li><span>Scene: เปิดโปรแกรม <b>BENTO Scene</b> บนโน้ตบุ๊ก</span></li>
+<li><span>Scene: กด <b>เปลี่ยนระบบ</b></span></li>
 <li><span>Scene: เลือก <b>ถังน้ำเล็ก</b></span></li>
 <li><span>Scene: เปิดสวิตช์ <b>แผงช่าง</b></span></li>
 <li><span>Scene: กดป้าย <b>เครื่องนี้เท่านั้น</b></span></li>
@@ -1596,11 +1597,11 @@ C `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "�
 
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s05/sc-share-5-8.webp" alt="หน้าต่างแชร์และจับคู่ของ BENTO Scene: เลข 5 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ · เลข 6 ช่องรหัสลับ · เลข 7 ช่องพิมพ์ซ้ำ · เลข 8 ปุ่มตั้งรหัสลับและล็อกเลย" style="max-height:430px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 · รหัสลับเห็นเป็นจุด</div>
+<div class="shot"><img src="img/steps/s05/sc-share-5-8.webp" alt="หน้าต่างแชร์และจับคู่ของ BENTO Scene: เลข 6 ปุ่มตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้ · เลข 7 ช่องรหัสลับ · เลข 8 ช่องพิมพ์ซ้ำ · เลข 9 ปุ่มตั้งรหัสลับและล็อกเลย" style="max-height:430px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 4">
+<ol class="steps" style="counter-reset:st 5">
 <li><span>Scene: หน้าต่าง <b>แชร์และจับคู่</b> กด <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b></span></li>
 <li><span>Scene: ช่อง <b>รหัสลับ</b> พิมพ์รหัสเอง 12 ตัวอักษรขึ้นไป</span></li>
 <li><span>Scene: ช่อง <b>พิมพ์ซ้ำ</b> ใส่รหัสเดิม (จำไว้เอง ห้ามจดลงไฟล์ที่ส่งงาน)</span></li>
@@ -1615,11 +1616,11 @@ C `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "�
 
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s05/sc-share-9-10.webp" alt="BENTO Scene: เลข 9 ปุ่มแชร์ตอนนี้ · เลข 10 ป้าย แชร์แล้ว เฉพาะที่จับคู่" style="max-height:400px"></div>
+<div class="shot"><img src="img/steps/s05/sc-share-9-10.webp" alt="BENTO Scene: เลข 10 ปุ่มแชร์ตอนนี้ · เลข 11 ป้าย แชร์แล้ว เฉพาะที่จับคู่" style="max-height:400px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.4 · ที่อยู่เครื่องถูกปิดไว้</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 8">
+<ol class="steps" style="counter-reset:st 9">
 <li><span>Scene: หน้าต่าง <b>แชร์ในเครือข่ายนี้เลยไหม</b> กด <b>แชร์ตอนนี้</b> (ไม่ใช่ <b>ไว้ทีหลัง</b>)</span></li>
 <li><span>Scene: รอโบรกเกอร์เริ่มใหม่ จนป้ายเป็น <b>แชร์แล้ว · เฉพาะที่จับคู่</b></span></li>
 </ol>
