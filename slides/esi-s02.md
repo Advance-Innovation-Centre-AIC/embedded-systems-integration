@@ -325,7 +325,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 ## เตรียมสนาม: ทำให้ครบก่อนเริ่มกิจกรรม (ต่อ)
 
-<div class="shot" style="text-align:center"><img src="img/dots/s02/eva-card.webp" alt="การ์ด PSoC Edge Eval Kit ในหน้า Welcome คือ Eva Kit บอร์ดที่เราเสียบสาย USB-C" style="max-height:300px"></div>
+<div class="shot" style="text-align:center"><img src="img/steps9/s02/eva-card-clean.webp" alt="การ์ด PSoC Edge Eval Kit ในหน้า Welcome คือ Eva Kit บอร์ดที่เราเสียบสาย USB-C" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO IDE ขยายการ์ด PSoC Edge Eval Kit (Eva Kit) จากหน้าก่อน</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> Chrome ไม่เห็นพอร์ต ให้เปลี่ยนเป็นสาย USB-C ที่ส่งข้อมูลได้ (สายชาร์จอย่างเดียวใช้ไม่ได้) จดชื่อบอร์ด <code>eva-&lt;เลขโต๊ะ&gt;</code> และ <code>ret-&lt;เลขโต๊ะ&gt;</code> ใช้เลขโต๊ะ ไม่ใช้ชื่อจริง</div>
@@ -362,7 +362,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 </div>
 <div>
 <ol class="steps">
-<li><span>ใน <b>BENTO IDE</b> เปิดโปรแกรมถังน้ำของคาบ 1 แล้วหาบรรทัด <code>SCENE_IP</code> บนสุด</span></li>
+<li><span>ใน <b>BENTO IDE</b> ดูภาพนี้: บรรทัด <code>SCENE_IP</code> ของโปรแกรมถังน้ำคาบ 1 (ไม่ต้องเปิดไฟล์)</span></li>
 <li><span><b>จอ</b> Eva Kit ขึ้น <b>SIM</b> แต่ Emulator ขึ้น <b>LIVE</b> ทายว่า <code>127.0.0.1</code> บนบอร์ดคือเครื่องไหน จดไว้</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> บรรทัด <code>SCENE_IP</code> และคำทายที่จดไว้ (เฉลยในกิจกรรม 2)</div>
@@ -688,7 +688,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/arc-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ลูกบิด POTEN ใน Emulator" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/arc-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ลูกบิด POTEN บน Eva Kit" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator (บนบอร์ดคือลูกบิด POTEN)</div>
 </div>
 <div>
@@ -765,7 +765,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/cap-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม BTN 0 และ BTN 1" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/cap-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 แผ่นสัมผัส CAPSENSE บน Eva Kit" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE</div>
 </div>
 <div>
@@ -784,7 +784,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/cap-3.webp" alt="เลข 9 แถบ SLIDER POSITION เลข 10 ตัวนับ Touch Events" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s02/cap-3.webp" alt="เลข 9 โซนสัมผัส CAPSENSE บน Eva Kit เลข 10 ตัวนับ Touch Events" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO IDE</div>
 </div>
 <div>
@@ -885,7 +885,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/rt-1.webp" alt="เลข 1 ปุ่ม Welcome เลข 2 ปุ่มลูกศรเลื่อนการ์ดบอร์ด เลข 3 การ์ด BENTO RPi (reTerminal) เลข 4 หน้าตัวอย่างที่เปิดจากลิงก์" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/rt-1.webp" alt="เลข 1 ปุ่ม Welcome เลข 2 ปุ่มลูกศรเลื่อนการ์ดบอร์ด เลข 3 การ์ด BENTO RPi (reTerminal) เลข 4 ปุ่ม Examples" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และจอ reTerminal ปิด PIN และชื่ออุปกรณ์ด้วยกล่องทึบ</div>
 </div>
 <div>
@@ -893,7 +893,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 <li><span>ใน <b>BENTO IDE</b> กด <b>Welcome</b> ที่แถบบน</span></li>
 <li><span>ใน <b>BENTO IDE</b> หน้า Welcome กดลูกศร <b>›</b> ด้านขวาของการ์ดบอร์ด</span></li>
 <li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
-<li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a></span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b></span></li>
 </ol>
 </div>
 </div>
@@ -904,15 +904,15 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/rt-2.webp" alt="เลข 5 ปุ่ม Open in Python เลข 6 ปุ่ม Program to Device เลข 7 การ์ด PIN ใน IDE เลข 8 ช่อง PIN from BENTO IDE บน reTerminal" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/rt-2.webp" alt="เลข 5 ช่อง Search examples เลข 6 การ์ดของตัวอย่าง เลข 7 ปุ่ม Open in Python เลข 8 ปุ่ม Program to Device" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และจอ reTerminal ปิด PIN และชื่ออุปกรณ์ด้วยกล่องทึบ</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>บ้านพักผู้สูงอายุ</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>Smart HMI: บ้านพักผู้สูงอายุ + BENTO Scene แบบพื้นฐาน</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> ดูการ์ด PIN ที่ขึ้น (หมดอายุใน 2 นาที)</span></li>
-<li><span>ที่ <b>reTerminal</b> เปิด <b>Settings › BENTO IDE</b> พิมพ์ PIN จากขั้นก่อน</span></li>
 </ol>
 </div>
 </div>
@@ -923,12 +923,31 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/rt-3.webp" alt="เลข 9 ช่อง BENTO PIN บน reTerminal เลข 10 ปุ่ม Yes ใน IDE" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s02/rt-3.webp" alt="เลข 9 การ์ด PIN ใน IDE เลข 10 เมนู BENTO IDE ในหน้า Settings เลข 11 ช่อง PIN from BENTO IDE บน reTerminal เลข 12 ช่อง BENTO PIN บน reTerminal" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และจอ reTerminal ปิด PIN และชื่ออุปกรณ์ด้วยกล่องทึบ</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> ดูการ์ด PIN ที่ขึ้น (หมดอายุใน 2 นาที)</span></li>
+<li><span>ที่ <b>reTerminal</b> หน้า <b>Settings</b> แตะเมนู <b>BENTO IDE</b></span></li>
+<li><span>ที่ <b>reTerminal</b> ใช้แป้นตัวเลขพิมพ์ PIN จากการ์ดในขั้นก่อน</span></li>
 <li><span>ที่ <b>reTerminal</b> หน้าต่าง <b>Enter your BENTO PIN</b> ใส่ BENTO PIN ที่โค้ชแจ้ง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 (1/2) จับคู่ reTerminal กับ BENTO IDE (ต่อ 3)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s02/rt-4.webp" alt="เลข 13 ปุ่ม OK บน reTerminal เลข 14 ปุ่ม Yes ใน IDE" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และจอ reTerminal ปิด PIN และชื่ออุปกรณ์ด้วยกล่องทึบ</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 12">
+<li><span>ที่ <b>reTerminal</b> หน้าต่างเดิม แตะ <b>OK</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> การ์ด <b>Is this your board?</b> กด <b>Yes</b></span></li>
 </ol>
 </div>
@@ -968,7 +987,7 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 <div>
 <ol class="steps">
 <li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span></li>
-<li><span>ใน <b>BENTO Scene</b> อ่านการ์ด 1 ใบ: ชื่อ ① บรรทัด <b>เริ่มด้วย</b> ② และ <b>ก่อนเริ่ม:</b> ③</span></li>
+<li><span>ใน <b>BENTO Scene</b> อ่านการ์ด 1 ใบ: ชื่อ บรรทัด <b>เริ่มด้วย</b> และ <b>ก่อนเริ่ม:</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> บอกได้ว่า <b>ผ่าน</b> = ผ่านทุกข้อ · <b>ไม่ผ่าน</b> = บอร์ดตอบไม่ตรงบางข้อ · <b>ยังตัดสินไม่ได้</b> = ถูกขัดกลางทาง กดเริ่มใหม่</div>
 </div>
@@ -1138,21 +1157,59 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 ## เพิ่มเติม (ไม่บังคับ) บ่อปลาของตัวเอง: ลูกบิดแทนหัววัดออกซิเจน กฎสูง-ต่ำเดียวกับถังน้ำคาบ 1
 
-<div class="fish4">
-<figure><img src="img/course/eva-fish-1-card.webp" alt="① กด Examples พิมพ์ Fish Pond คลิกการ์ด Smart HMI บ่อปลาอัจฉริยะ"><figcaption>① Examples พิมพ์ Fish Pond คลิกการ์ด</figcaption></figure>
-<figure><img src="img/course/eva-fish-2-open.webp" alt="② แท็บ Screen คือภาพออกแบบของจอ กด Open in Python"><figcaption>② แท็บ Screen คือภาพออกแบบ กด Open in Python</figcaption></figure>
-<figure><img src="img/course/eva-fish-3-code.webp" alt="③ โค้ดขึ้นในตัวแก้โค้ด ป้ายขวาบนเป็น Connected กด Program to Device"><figcaption>③ กด Program to Device</figcaption></figure>
-<figure><img src="img/course/eva-fish-4-running.webp" alt="④ ขึ้น Upload Successful และ Your program is running on the board กด OK"><figcaption>④ Upload Successful กด OK</figcaption></figure>
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s02/fish-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ Infineon (Eva Kit)</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>Fish Pond</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>Smart HMI: บ่อปลาอัจฉริยะ (Fish Pond)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
 </div>
 
-<ol style="font-size:.74em;margin:.3em 0 .3em 1.3em">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> (ภาพ ① ②) กด <b>Program to Device</b> (ภาพ ③ ④) รอราว 35 วินาที แล้วหมุน <b>POTEN</b> บนบอร์ด ดูเลขออกซิเจน (บอร์ดมีปัญหา: Run on Emulator แล้วกด <b>HW</b>)</span></li>
-<li><span>ทำให้ออกซิเจนต่ำกว่า 4 ดูเครื่องตีน้ำเปิดเอง แล้วหมุนให้สูงเกิน 6 ดูเครื่องตีน้ำปิด</span></li>
-<li><span>เทียบไฟล์ถังน้ำคาบ 1 <code>LOW, HIGH = 20, 80</code> กับ <code>LO = 4</code> <code>HI = 6</code> (ไฟล์บ่อปลา บรรทัด 28–29) เปิดตอนต่ำ ปิดตอนสูง</span></li>
-<li><span><b>ทาย</b> ถ้าแก้ <code>HI</code> เป็น 8 เครื่องตีน้ำจะปิดที่เท่าไร แล้วแก้ แล้วส่งใหม่ ดูว่าตรงไหม</span></li>
-</ol>
+---
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> กดปุ่มเครื่องตีน้ำเองแล้วลูกบิดไม่คุมอีก ให้ติ๊ก อัตโนมัติ ใหม่ คำสถานะ ปลอดภัย/ต่ำ ใช้เกณฑ์ตายตัว ไม่ตาม <code>LO</code> ให้ดูที่เครื่องตีน้ำ แถวบ่อปลาไม่มีหัว Scene</div>
+## เพิ่มเติม (ไม่บังคับ) บ่อปลาของตัวเอง: ลูกบิดแทนหัววัดออกซิเจน กฎสูง-ต่ำเดียวกับถังน้ำคาบ 1 (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s02/fish-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ลูกบิด POTEN บน Eva Kit" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ Infineon (Eva Kit)</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>บอร์ด</b> หมุน <b>POTEN</b> ช้า ๆ ดูเลขออกซิเจนบนจอ</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## เพิ่มเติม (ไม่บังคับ) บ่อปลาของตัวเอง: ลูกบิดแทนหัววัดออกซิเจน กฎสูง-ต่ำเดียวกับถังน้ำคาบ 1 (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s02/fish-3.webp" alt="เลข 9 หมุนลูกบิดลง เลข 10 หมุนลูกบิดขึ้น" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ Infineon (Eva Kit)</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ที่<b>บอร์ด</b> หมุนให้ออกซิเจนต่ำกว่า <b>4</b> ดูเครื่องตีน้ำเปิดเอง</span></li>
+<li><span>ที่<b>บอร์ด</b> หมุนให้สูงเกิน <b>6</b> ดูเครื่องตีน้ำปิด</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> เครื่องตีน้ำเปิดตอนออกซิเจนต่ำ ปิดตอนสูง (บอร์ดมีปัญหา: Run on Emulator แล้วกด <b>HW</b>) · เทียบ <code>LO = 4</code> <code>HI = 6</code> (บรรทัด 28–29) กับถังน้ำคาบ 1</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> กดปุ่มเครื่องตีน้ำเองแล้วลูกบิดไม่คุมอีก ให้ติ๊ก อัตโนมัติ ใหม่ · คำสถานะ ปลอดภัย/ต่ำ ใช้เกณฑ์ตายตัว ไม่ตาม <code>LO</code></div>
 
 ---
 
@@ -1288,18 +1345,18 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 <div class="c40">
 <div class="shot"><img src="img/ex/hmi-ambient-dune.webp" alt="จอ Smart HMI นาฬิกาเนินทราย" style="max-height:220px"></div>
 <div class="credit">ภาพจาก BENTO Emulator, ตัวอย่างเปิดโลก <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank">hmi-ambient-dune</a></div>
-<div class="quest"><b class="lv">ลองต่อเอง</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank"><code>hmi-ambient-dune</code></a> กด Program to Device (บอร์ดมีปัญหา: Run on Emulator) หา <code>while True:</code> แล้วชี้ วัด ตัดสิน ทำ โชว์ ของจอนี้</div>
+<div class="quest"><b class="lv">ลองต่อเอง</b> ใน BENTO IDE กด Examples พิมพ์ <code>hmi-ambient-dune</code> กด Open in Python กด Program to Device กด Replace แล้ว OK (บอร์ดมีปัญหา: Run on Emulator) หา <code>while True:</code> แล้วชี้ วัด ตัดสิน ทำ โชว์ ของจอนี้</div>
 </div>
 <div>
 
-| เพิ่มเติม | เปิด | ควรเห็น |
+| เพิ่มเติม | เปิด (พิมพ์ id ใน Examples) | ควรเห็น |
 |---|---|---|
-| 1 | [`aiot-s01-12-every-sense-at-once`](https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once) แก้บรรทัด 24 เป็น `RUN_MS = 120000` | จดตาราง ทำอะไรกับบอร์ด ค่าไหนขยับ ก่อนและหลัง |
-| 2 | [`aiot-s01-10-board-knows-itself`](https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself) | LED กี่ดวง ปุ่มกี่ปุ่ม |
-| 4 | [`aiot-s01-01-first-line`](https://ide.bentoedge.com/?example=aiot-s01-01-first-line) | ข้อความขึ้นสามที่ ป้ายบนจอ ลิ้นชัก Console และ TERMINAL |
-| 6 | [`hmi-ambient-evening`](https://ide.bentoedge.com/?example=hmi-ambient-evening) แก้ประโยคใน `LINES` | ประโยคของเราขึ้นจอเมื่อหมุนลูกบิด |
+| 1 | `aiot-s01-12-every-sense-at-once` แก้บรรทัด 24 เป็น `RUN_MS = 120000` | จดตาราง ทำอะไรกับบอร์ด ค่าไหนขยับ ก่อนและหลัง |
+| 2 | `aiot-s01-10-board-knows-itself` | LED กี่ดวง ปุ่มกี่ปุ่ม |
+| 4 | `aiot-s01-01-first-line` | ข้อความขึ้นสามที่ ป้ายบนจอ ลิ้นชัก Console และ TERMINAL |
+| 6 | `hmi-ambient-evening` แก้ประโยคใน `LINES` | ประโยคของเราขึ้นจอเมื่อหมุนลูกบิด |
 | 8 | ตัวอย่างของกลุ่มจาก [สนามของฉัน](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md) | ชื่อ `on_<id ของภารกิจ>()` ที่ตอบภารกิจ |
-| 9 | [`ui-potentiometer-rgb`](https://ide.bentoedge.com/?example=ui-potentiometer-rgb) | สีหมุนตามลูกบิด และ `Hue=… RGB(…)` ใน TERMINAL |
+| 9 | `ui-potentiometer-rgb` | สีหมุนตามลูกบิด และ `Hue=… RGB(…)` ใน TERMINAL |
 
 <div class="credit">ขั้นเต็มของทุกข้ออยู่ในใบงาน หัวข้อความสามารถเพิ่มเติม</div>
 

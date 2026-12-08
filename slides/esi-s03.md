@@ -175,6 +175,9 @@ Embedded Systems Integration คาบ 3 / 15
 
 <div class="credit">ภาพจาก BENTO Emulator aiot-s10-05-send-every-5s-still-listen ลูปที่ส่งทุก 5 วินาทีแต่ยังรับการกด</div>
 
+<div class="warn" style="font-size:.7em"><b>บน Eva ปุ่มนี้คือ USER BTN 1 (SW2)</b> อย่ากด SW1 = RESET</div>
+<!-- dense-ok: board safety note -->
+
 ---
 
 <style scoped>table{font-size:.58em} .tip,.no{font-size:.72em}</style>
@@ -210,7 +213,7 @@ Embedded Systems Integration คาบ 3 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>ด่านของคาบ<br>สรุป</div>
 </div>
 
-<div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> แล้วกด <b>Program to Device</b> ชอบอ่านหลัก: ไปหน้า "ลองเล่น 3 ลูปเดียว หลายงาน" ชอบดูตัวอย่าง: ดูภาพในตาราง แล้วถามว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</div>
+<div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: ไปขั้นของ <b>ลองเล่น 3</b> (ค้น <code>ticks_ms</code> ใน Examples) ชอบอ่านหลัก: ไปหน้า "ลองเล่น 3 ลูปเดียว หลายงาน" ชอบดูตัวอย่าง: ดูภาพในตาราง แล้วถามว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</div>
 
 <div class="no">ทุกขั้นทำบนบอร์ดได้ กด <b>Program to Device</b> บอร์ดมีปัญหา: <b>Run on Emulator</b> แล้วใช้แผง <b>HW</b> ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
@@ -383,7 +386,7 @@ Embedded Systems Integration คาบ 3 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/play1-4.webp" alt="เลข 13 ปุ่ม USER BTN 1 กับไฟ RGB เลข 14 บรรทัด 10 ถึง 11" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s03/play1-4.webp" alt="เลข 13 ปุ่ม USER BTN1 (SW2) บน Eva Kit เลข 14 บรรทัด 10 ถึง 11" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO IDE, Chrome และ BENTO Emulator</div>
 
 <div class="dots" style="font-size:.6em">
@@ -467,7 +470,7 @@ Embedded Systems Integration คาบ 3 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/play2-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 จอลูกบิดตั้งค่า" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s03/play2-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ลูกบิด POTEN บน Eva Kit" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -723,7 +726,7 @@ Embedded Systems Integration คาบ 3 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/play3b-3.webp" alt="เลข 8 ตัวนับการกด เลข 9 เลขรอบลูปและเลขที่ส่ง" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s03/play3b-3.webp" alt="เลข 8 ปุ่ม USER BTN1 (SW2) บน Eva Kit เลข 9 เลขรอบลูปและเลขที่ส่ง" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -954,13 +957,16 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 </div>
 </div>
 
+<div class="warn" style="font-size:.7em"><b>บน Eva ปุ่มนี้คือ USER BTN 1 (SW2)</b> อย่ากด SW1 = RESET</div>
+<!-- dense-ok: board safety note -->
+
 ---
 
 ## กิจกรรม 1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด · ทำตาม (ต่อ 2)
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/act1a-3.webp" alt="เลข 9 ป้ายปุ่มและตัวนับการกด เลข 10 บรรทัดจับขอบ" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s03/act1a-3.webp" alt="เลข 9 ปุ่ม USER BTN1 (SW2) บน Eva Kit เลข 10 บรรทัดจับขอบ" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -998,7 +1004,7 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/act1b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ไฟที่เลื่อนตามการกด" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s03/act1b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม USER BTN1 (SW2) บน Eva Kit" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 
 <div class="dots" style="font-size:.6em">
@@ -1087,7 +1093,7 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/act2b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่มกับป้ายสถานะ" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s03/act2b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม USER BTN1 (SW2) บน Eva Kit" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -1153,7 +1159,7 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/lvgl-gpio-3.webp" alt="เลข 8 จอไฟจริง เลข 9 ตัวนับการกด" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s03/lvgl-gpio-3.webp" alt="เลข 8 จอไฟจริง เลข 9 ปุ่ม USER BTN1 (SW2) บน Eva Kit" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -1166,6 +1172,9 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 </div>
 
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> จอนิ่ง ตัวนับไม่ขยับ กด <b>Program to Device</b> ใหม่ แล้วกดปุ่มตามที่จอบอกชื่อ</div>
+
+<div class="warn" style="font-size:.7em"><b>บน Eva ปุ่มนี้คือ USER BTN 1 (SW2)</b> อย่ากด SW1 = RESET</div>
+<!-- dense-ok: board safety note -->
 
 ---
 
@@ -1330,7 +1339,7 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/act2d-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 แผ่นสัมผัสกับจอ" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s03/act2d-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 โซนสัมผัส CAPSENSE บน Eva Kit" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -1386,13 +1395,13 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/act2d-5.webp" alt="เลข 16 สไลเดอร์สัมผัสหรี่ไฟ เลข 17 โค้ดของ capsense dimmer" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s03/act2d-5.webp" alt="เลข 16 โซนสัมผัส CAPSENSE บน Eva Kit เลข 17 โค้ดของ capsense dimmer" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 15">
 <li><span>ที่<b>บอร์ด</b> ลากแบบเดียวกัน แล้วปล่อยนิ้ว</span></li>
-<li><span>ใน <b>BENTO IDE</b> หาบรรทัดที่ทำให้สองไฟล์ต่างกัน</span></li>
+<li><span>ใน <b>BENTO IDE</b> เลื่อนไปบรรทัด 166 <code>led.hold(…)</code> บรรทัดนี้ทำให้ไฟค้างตามค่า</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ชี้ได้ว่าบรรทัดไหนรับ event จากจอ บรรทัดไหนอ่านของจริงขึ้นจอ และอธิบายผลการปล่อยนิ้วของสองไฟล์ได้</div>
 </div>
@@ -1645,6 +1654,9 @@ def level_of(value):
 
 <div class="credit">ภาพจาก BENTO Emulator aiot-s10-05-send-every-5s-still-listen</div>
 
+<div class="warn" style="font-size:.7em"><b>บน Eva ปุ่มนี้คือ USER BTN 1 (SW2)</b> อย่ากด SW1 = RESET</div>
+<!-- dense-ok: board safety note -->
+
 ---
 
 ## กิจกรรม 4 ลูปหลับนาน ปุ่มหายไหม
@@ -1675,7 +1687,7 @@ def level_of(value):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/act4a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 จำนวนที่รับได้" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s03/act4a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม USER BTN1 (SW2) บน Eva Kit" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -1712,7 +1724,7 @@ def level_of(value):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/act4a-4.webp" alt="เลข 12 ปุ่ม OK ใต้ Upload Successful เลข 13 จำนวนที่รับได้ตอนลูปหลับนาน" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s03/act4a-4.webp" alt="เลข 12 ปุ่ม OK ใต้ Upload Successful เลข 13 ปุ่ม USER BTN1 (SW2) บน Eva Kit" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -1783,14 +1795,14 @@ def level_of(value):
 <ol class="steps" style="counter-reset:st 8">
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
-<li><span>ที่<b>จอ</b> ทำให้ค่าสูงสุด ดูว่าป้ายขึ้น <b>ALERT</b> ไหม</span></li>
+<li><span>ที่<b>จอ</b> รอจนกราฟถึงจุดสูงสุด ดูว่าป้ายขึ้น <b>ALERT</b> ไหม</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Ctrl+Z</b> (Mac <b>⌘Z</b>) จนบรรทัดกลับที่เดิม</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้ายเปลี่ยน OK → WARN → ALERT<br><b>ผ่านเมื่อ</b> บนจอ state machine ที่แก้ลำดับผิด ไม่เคยขึ้น ALERT (แล้วแก้กลับให้ถูก)</div>
+<div class="see"><b>ควรเห็น</b> ตอนสลับลำดับ ป้ายขึ้นแค่ OK กับ WARN<br><b>ผ่านเมื่อ</b> บนจอ state machine ที่แก้ลำดับผิด ไม่เคยขึ้น ALERT (แล้วแก้กลับให้ถูก)</div>
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ③ <code>btn.value()</code> ได้ 0 เมื่อกด ส่วน <code>is_pressed()</code> กลับด้านให้แล้ว กับดักอยู่บนหัวไฟล์ <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายยังขึ้น ALERT แปลว่ายังไม่ได้สลับ ให้ถามค่าที่หลวมกว่า (<code>WARN_LIMIT</code>) เป็นข้อแรก</div>
 
 ---
 
@@ -1798,11 +1810,11 @@ def level_of(value):
 
 <style scoped>table{font-size:.6em}</style>
 
-| ภารกิจใน Scene | เปิดตัวอย่างนี้ | บอร์ดต้องรายงาน | ผลที่ Scene ตัดสิน |
+| ภารกิจใน Scene | ตัวอย่างของภารกิจ (พิมพ์ id ใน Examples) | บอร์ดต้องรายงาน | ผลที่ Scene ตัดสิน |
 |---|---|---|---|
-| <code>room_hot</code> ห้องร้อนเกิน 30 °C ต้องเตือน | <a href="https://ide.bentoedge.com/?example=hmi-ambient-evening" target="_blank"><code>hmi-ambient-evening</code></a> | <code>room_too_hot</code> | ผ่าน |
-| <code>plant_water</code> ต้นไม้ขาดน้ำ ต้องบอกให้รดน้ำ | <a href="https://ide.bentoedge.com/?example=hmi-ambient-nature-lake" target="_blank"><code>hmi-ambient-nature-lake</code></a> | <code>plant_dry</code> | ผ่าน |
-| <code>stuffy_air</code> CO2 เกิน 1200 ppm ต้องบอกให้เปิดหน้าต่าง | <a href="https://ide.bentoedge.com/?example=hmi-ambient-kinder-clock" target="_blank"><code>hmi-ambient-kinder-clock</code></a> | <code>co2_high</code> | ผ่าน |
+| <code>room_hot</code> ห้องร้อนเกิน 30 °C ต้องเตือน | <code>hmi-ambient-evening</code> | <code>room_too_hot</code> | ผ่าน |
+| <code>plant_water</code> ต้นไม้ขาดน้ำ ต้องบอกให้รดน้ำ | <code>hmi-ambient-nature-lake</code> | <code>plant_dry</code> | ผ่าน |
+| <code>stuffy_air</code> CO2 เกิน 1200 ppm ต้องบอกให้เปิดหน้าต่าง | <code>hmi-ambient-kinder-clock</code> | <code>co2_high</code> | ผ่าน |
 
 <div style="display:flex;gap:6px;margin:6px 0"><img src="img/course/s03-room-hot-pass.webp" alt="การ์ดภารกิจ room_hot ใน Scene ขึ้น Pass" style="height:100px;width:auto;max-width:none;filter:none"><img src="img/course/s03-plant-water-pass.webp" alt="การ์ดภารกิจ plant_water ใน Scene ขึ้น Pass" style="height:100px;width:auto;max-width:none;filter:none"><img src="img/course/s03-stuffy-air-pass.webp" alt="การ์ดภารกิจ stuffy_air ใน Scene ขึ้น Pass" style="height:100px;width:auto;max-width:none;filter:none"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 ที่ตั้งภาษาอังกฤษ การ์ดภารกิจขึ้น Pass (= ผ่าน) ขั้นหน้าถัดไปใช้ชื่อปุ่มภาษาไทย บางชื่อมีชื่ออังกฤษในวงเล็บ</div>
@@ -1830,12 +1842,30 @@ def level_of(value):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/room1.webp" alt="เลข 1 ปุ่ม เปลี่ยนระบบ เลข 2 แถว ห้องของฉัน ในรายการเลือกระบบ เลข 3 ปุ่ม แผงช่าง" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s03/room1-1.webp" alt="เลข 1 หน้าต่างแอป BENTO Scene เลข 2 ปุ่ม เปลี่ยนระบบ" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO Scene</div>
 </div>
 <div>
 <ol class="steps">
+<li><span>บน <b>คอมพิวเตอร์</b> เปิดแอป <b>BENTO Scene</b> รอจนเห็นแถบบน</span></li>
 <li><span>ใน <b>BENTO Scene</b> กด <b>เปลี่ยนระบบ</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: เตรียมห้องใน Scene (ต่อ)
+
+<!-- emu-ok: ภารกิจตัดสินบน Emulator -->
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/room1-2.webp" alt="เลข 3 แถว ห้องของฉัน ในรายการเลือกระบบ เลข 4 ปุ่ม แผงช่าง" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO Scene</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 2">
 <li><span>ใน <b>BENTO Scene</b> เลื่อนรายการ แล้วคลิก <b>ห้องของฉัน</b></span></li>
 <li><span>ใน <b>BENTO Scene</b> กดสวิตช์ <b>แผงช่าง</b> ที่แถบบน ปล่อยความเร็วไว้ที่ <b>×10</b></span></li>
 </ol>
@@ -1908,7 +1938,7 @@ def level_of(value):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/room3-2.webp" alt="เลข 5 ปุ่ม รันบน Emulator เลข 6 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome เลข 7 แท็บ ภารกิจ" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s03/room3-2.webp" alt="เลข 5 ปุ่ม รันบน Emulator เลข 6 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome เลข 7 แท็บ ภารกิจ ของ ห้องของฉัน" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Scene</div>
 </div>
 <div>
@@ -2038,7 +2068,7 @@ def level_of(value):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/fw1-2.webp" alt="เลข 5 จอ s03_field_watch.py เลข 6 จอ s03_field_watch.py" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s03/fw1-2.webp" alt="เลข 5 ลูกบิด POTEN บน Eva Kit เลข 6 ปุ่ม USER BTN1 (SW2) บน Eva Kit" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -2170,7 +2200,7 @@ def read_vibration():
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/fw3-2.webp" alt="เลข 5 ปุ่ม OK ใต้ Upload Successful เลข 6 สถานะเปลี่ยนเมื่อเขย่า เลข 7 บรรทัด DRAW_MS เลข 8 ปุ่ม Program to Device" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s03/fw3-2.webp" alt="เลข 5 ปุ่ม OK ใต้ Upload Successful เลข 6 บอร์ด Eva Kit เลข 7 บรรทัด DRAW_MS เลข 8 ปุ่ม Program to Device" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -2189,7 +2219,7 @@ def read_vibration():
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/fw3-3.webp" alt="เลข 9 ปุ่ม Replace เลข 10 ปุ่ม OK ใต้ Upload Successful เลข 11 จอหลังหน่วงการวาด" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s03/fw3-3.webp" alt="เลข 9 ปุ่ม Replace เลข 10 ปุ่ม OK ใต้ Upload Successful เลข 11 ปุ่ม USER BTN1 (SW2) บน Eva Kit" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -2349,7 +2379,7 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 
 ![bg right:40% contain](img/dots/s03/p45b-missions.webp)
 
-<div class="quest">4) ใน Scene แท็บ <b>Missions</b> กด <b>Start</b> ของภารกิจนั้น (Emulator ต้องต่อ Scene แล้ว ถ้ายังขึ้น SIM ให้คัดลอก 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> วางทับบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>) ก่อน ระหว่างขึ้น SIM ค่าใน <code>on_*()</code> มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า) ผลของภารกิจ โค้ชเฉลยบนจอ<br><b>ผ่านเมื่อ:</b> ตาราง 3 ช่อง ค่าที่ใช้ตัดสิน (ข้อ 2), อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ</div>
+<div class="quest">4) ใน Scene แท็บ <b>ภารกิจ</b> กด <b>▷ เริ่ม</b> ของภารกิจนั้น (Emulator ต้องต่อ Scene แล้ว ถ้ายังขึ้น SIM ให้คัดลอก 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> วางทับบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>) ก่อน ระหว่างขึ้น SIM ค่าใน <code>on_*()</code> มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า) ผลของภารกิจ โค้ชเฉลยบนจอ<br><b>ผ่านเมื่อ:</b> ตาราง 3 ช่อง ค่าที่ใช้ตัดสิน (ข้อ 2), อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ</div>
 
 <p style="font-size:.7em">ทำไมถึงเห็นแบบนี้: การ์ดภารกิจขึ้น Pass เมื่อค่าที่บอร์ดรายงานผ่านทุกจุดตรวจตามเวลาที่ภารกิจกำหนด</p>
 
@@ -2416,7 +2446,7 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 
 ![bg right:28% contain](img/dots/s03/p49-ex07.webp)
 
-<div class="think"><b>ด่าน 0 (ต้นคาบ)</b> เปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> แล้วโชว์เพื่อน 1 คนว่ากด <b>Program to Device</b> ได้ และกด <b>USER BTN 1</b> (SW2) บนบอร์ดแล้วไฟติด (บอร์ดมีปัญหา: Run on Emulator)</div>
+<div class="think"><b>ด่าน 0 (ต้นคาบ)</b> ค้น <code>button-press</code> ใน Examples แล้วโชว์เพื่อน 1 คนว่ากด <b>Program to Device</b> ได้ และกด <b>USER BTN 1</b> (SW2) บนบอร์ดแล้วไฟติด (บอร์ดมีปัญหา: Run on Emulator)</div>
 
 <div class="quest" style="font-size:.86em">
 <p>☐ <b>1 ขอบ</b> กดค้าง 1 ครั้ง ตัวนับขึ้น 1 และชี้บรรทัด <code>if down != was_down:</code> ได้ (กิจกรรม 1)</p>
@@ -2460,7 +2490,7 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 **ก่อนคาบ 4**
 - ส่งคลิปสัปดาห์ที่ 3 ที่ space.bentoedge.com
 - สัมภาษณ์คนหน้างาน
-- ลองเปิด [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) ส่งลง Eva Kit ด้วย Program to Device (บอร์ดมีปัญหา: ใน BENTO Emulator)
+- ใน BENTO IDE กด Examples พิมพ์ `hmi-ai-cough-monitor` กด Open in Python ส่งลง Eva Kit ด้วย Program to Device (บอร์ดมีปัญหา: ใน BENTO Emulator)
 
 </div>
 

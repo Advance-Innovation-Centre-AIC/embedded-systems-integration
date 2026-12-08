@@ -120,6 +120,30 @@
 
 **เปิดตัวอย่างอย่างไร:** แต่ละกิจกรรมมีขั้นพร้อมภาพอยู่แล้ว ทำตามลำดับ ตัวอย่างที่ค้นใน **Examples** ได้ ให้เปิดในแท็บเดิมที่ต่อบอร์ดอยู่ ตัวอย่างที่ต้องเปิดจากลิงก์จะได้แท็บใหม่ที่ยังไม่ได้ Connect ถ้าวางโค้ดลงช่องแก้โค้ดตรง ๆ จะขึ้น `KeyError: picture 'mci_d0'` ให้เปิดใหม่ด้วย **Open in Python**
 
+### หัวใจดวงเดียว: วัด → ตัดสิน → ทำ → โชว์ (จอหน้าต่างยามเย็น)
+
+<img src="../../slides/img/steps9/s02/heart-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง" width="720">
+
+1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `หน้าต่างยามเย็น`
+3. ใน **BENTO IDE** คลิกการ์ด **Smart HMI: หน้าต่างยามเย็น**
+
+<img src="../../slides/img/steps9/s02/heart-2.webp" alt="เลข 4 ปุ่ม Open in Python เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace" width="720">
+
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+
+<img src="../../slides/img/steps9/s02/heart-3.webp" alt="เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่มโคมไฟบนจอ เลข 9 ลูป while True ในโค้ด" width="720">
+
+7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+8. ที่**จอ** Eva Kit แตะไอคอนโคมไฟ ดูคำว่า **ไฟ ปิด** เปลี่ยน
+9. ใน **BENTO IDE** หา `while True:` ใกล้ท้ายไฟล์ จับคู่ `ui.poll()` `knob()` `set_lamp()` `put()` กับ วัด ตัดสิน ทำ โชว์
+
+**ควรเห็น** ทั้งสี่อย่างอยู่ในลูปเดียว แตะหรือหมุนเมื่อไร รอบถัดไปก็เห็นผล
+
+**ถ้าไม่เห็นแบบนี้:** บอร์ดมีปัญหา: **Run on Emulator** แล้วแตะโคมไฟบนจอจำลอง
+
 ### กิจกรรม 1 จอคือต้นไม้ของ object: Hello World แล้วให้ลูกบิดขับเกจ (LVGL ขั้น 1)
 - **เป้า:** เห็นว่าจอคือต้นไม้ของ widget ที่มีหน้าจอเป็นราก และเซนเซอร์ของ Eva เปลี่ยนค่าของ widget เดิมตามมือเรา
 - **แนวคิด:** โค้ด Python ของเราบนแกน CM33 ฝากคำสั่งให้งานวาดจอ (GFX) บนแกน CM55 ซึ่งเป็นงานเดียวที่แตะ LVGL เพราะ LVGL ให้หลายงานแตะพร้อมกันไม่ได้ โมดูล `ui` ที่เราใช้สร้าง widget และเปลี่ยนค่าได้ ส่วน style, flex/grid, timer และการเลือกฟอนต์ของ LVGL ตัวเต็มไม่มีใน `ui` เราเรียนเป็นแนวคิดในคาบหลัง
@@ -160,7 +184,7 @@
 3. ใน **BENTO IDE** คลิกการ์ด **หน้าปัดวงแหวนตามลูกบิด (Arc Gauge, Eva Kit)**
 4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
-<img src="../../slides/img/steps9/s02/arc-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ลูกบิด POTEN ใน Emulator" width="720">
+<img src="../../slides/img/steps9/s02/arc-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ลูกบิด POTEN บน Eva Kit" width="720">
 
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
@@ -191,14 +215,14 @@
 3. ใน **BENTO IDE** คลิกการ์ด **CapSense Card Dashboard**
 4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
-<img src="../../slides/img/steps9/s02/cap-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม BTN 0 และ BTN 1" width="720">
+<img src="../../slides/img/steps9/s02/cap-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 แผ่นสัมผัส CAPSENSE บน Eva Kit" width="720">
 
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
 8. ที่**บอร์ด** แตะแผ่น CAPSENSE ทีละปุ่ม
 
-<img src="../../slides/img/steps9/s02/cap-3.webp" alt="เลข 9 แถบ SLIDER POSITION เลข 10 ตัวนับ Touch Events" width="720">
+<img src="../../slides/img/steps9/s02/cap-3.webp" alt="เลข 9 โซนสัมผัส CAPSENSE บน Eva Kit เลข 10 ตัวนับ Touch Events" width="720">
 
 9. ที่**บอร์ด** เลื่อนนิ้วบนแถบสัมผัสจากซ้ายไปขวา
 10. ที่**จอ**บอร์ด **ทำเอง**: จดว่าแตะอะไรแล้วตัวเลขไหนเปลี่ยน
@@ -253,24 +277,31 @@
 - **บอร์ดมีปัญหา:** เปิดตัวอย่างด้วย **Open in Python** กด **Run on Emulator** หาคำว่า **SIM** 3 จุดบนจอ (การ์ดโมเดล บรรทัดล่างซ้าย บรรทัดอุปกรณ์ล่างขวา)
 - **ทางหลัก reTerminal:**
 
-<img src="../../slides/img/steps9/s02/rt-1.webp" alt="เลข 1 ปุ่ม Welcome เลข 2 ปุ่มลูกศรเลื่อนการ์ดบอร์ด เลข 3 การ์ด BENTO RPi (reTerminal) เลข 4 หน้าตัวอย่างที่เปิดจากลิงก์" width="720">
+<img src="../../slides/img/steps9/s02/rt-1.webp" alt="เลข 1 ปุ่ม Welcome เลข 2 ปุ่มลูกศรเลื่อนการ์ดบอร์ด เลข 3 การ์ด BENTO RPi (reTerminal) เลข 4 ปุ่ม Examples" width="720">
 
 1. ใน **BENTO IDE** กด **Welcome** ที่แถบบน
 2. ใน **BENTO IDE** หน้า Welcome กดลูกศร **›** ด้านขวาของการ์ดบอร์ด
 3. ใน **BENTO IDE** คลิกการ์ด **BENTO RPi (reTerminal)**
-4. ใน **Chrome** กดลิงก์ [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic)
+4. ใน **BENTO IDE** กด **Examples**
 
-<img src="../../slides/img/steps9/s02/rt-2.webp" alt="เลข 5 ปุ่ม Open in Python เลข 6 ปุ่ม Program to Device เลข 7 การ์ด PIN ใน IDE เลข 8 ช่อง PIN from BENTO IDE บน reTerminal" width="720">
+<img src="../../slides/img/steps9/s02/rt-2.webp" alt="เลข 5 ช่อง Search examples เลข 6 การ์ดของตัวอย่าง เลข 7 ปุ่ม Open in Python เลข 8 ปุ่ม Program to Device" width="720">
 
-5. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
-6. ใน **BENTO IDE** กด **Program to Device**
-7. ใน **BENTO IDE** ดูการ์ด PIN ที่ขึ้น (หมดอายุใน 2 นาที)
-8. ที่ **reTerminal** เปิด **Settings › BENTO IDE** พิมพ์ PIN จากขั้นก่อน
+5. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `บ้านพักผู้สูงอายุ`
+6. ใน **BENTO IDE** คลิกการ์ด **Smart HMI: บ้านพักผู้สูงอายุ + BENTO Scene แบบพื้นฐาน**
+7. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+8. ใน **BENTO IDE** กด **Program to Device**
 
-<img src="../../slides/img/steps9/s02/rt-3.webp" alt="เลข 9 ช่อง BENTO PIN บน reTerminal เลข 10 ปุ่ม Yes ใน IDE" width="720">
+<img src="../../slides/img/steps9/s02/rt-3.webp" alt="เลข 9 การ์ด PIN ใน IDE เลข 10 เมนู BENTO IDE ในหน้า Settings เลข 11 ช่อง PIN from BENTO IDE บน reTerminal เลข 12 ช่อง BENTO PIN บน reTerminal" width="720">
 
-9. ที่ **reTerminal** หน้าต่าง **Enter your BENTO PIN** ใส่ BENTO PIN ที่โค้ชแจ้ง
-10. ใน **BENTO IDE** การ์ด **Is this your board?** กด **Yes**
+9. ใน **BENTO IDE** ดูการ์ด PIN ที่ขึ้น (หมดอายุใน 2 นาที)
+10. ที่ **reTerminal** หน้า **Settings** แตะเมนู **BENTO IDE**
+11. ที่ **reTerminal** ใช้แป้นตัวเลขพิมพ์ PIN จากการ์ดในขั้นก่อน
+12. ที่ **reTerminal** หน้าต่าง **Enter your BENTO PIN** ใส่ BENTO PIN ที่โค้ชแจ้ง
+
+<img src="../../slides/img/steps9/s02/rt-4.webp" alt="เลข 13 ปุ่ม OK บน reTerminal เลข 14 ปุ่ม Yes ใน IDE" width="720">
+
+13. ที่ **reTerminal** หน้าต่างเดิม แตะ **OK**
+14. ใน **BENTO IDE** การ์ด **Is this your board?** กด **Yes**
 
 **ถ้าไม่เห็นแบบนี้:** ก่อนเริ่ม reTerminal ต้องอยู่ Wi-Fi วงเดียวกับโน้ตบุ๊ก · PIN หมดอายุ กด **Program to Device** ใหม่ · ไม่จด BENTO PIN ลงใบงานหรือคลิป
 
@@ -293,7 +324,7 @@
 <img src="../../slides/img/steps9/s02/mission.webp" alt="เลข 1 แท็บ ภารกิจ ที่แผงล่างขวา เลข 2 การ์ดภารกิจ ① ชื่อ ② เริ่มด้วย ③ ก่อนเริ่ม" width="720">
 
 1. ใน **BENTO Scene** แผงล่างขวา กดแท็บ **ภารกิจ**
-2. ใน **BENTO Scene** อ่านการ์ด 1 ใบ: ชื่อ ① บรรทัด **เริ่มด้วย** ② และ **ก่อนเริ่ม:** ③
+2. ใน **BENTO Scene** อ่านการ์ด 1 ใบ: ชื่อ บรรทัด **เริ่มด้วย** และ **ก่อนเริ่ม:**
 
 **ควรเห็น** บอกได้ว่า **ผ่าน** = ผ่านทุกข้อ · **ไม่ผ่าน** = บอร์ดตอบไม่ตรงบางข้อ · **ยังตัดสินไม่ได้** = ถูกขัดกลางทาง กดเริ่มใหม่
 
@@ -375,10 +406,34 @@
 ### ความสามารถเพิ่มเติม (ไม่บังคับ) สำหรับคนที่ทำเสร็จก่อน
 - **เพิ่มเติม บ่อปลาของตัวเอง: ลูกบิดแทนหัววัดออกซิเจน และกฎสูง-ต่ำเดียวกับถังน้ำคาบ 1** (ย้ายมาจากกิจกรรมหลักเดิม เพราะกฎสูง-ต่ำซ้ำกับถังน้ำคาบ 1)
   - **ทำ:**
-    1. เปิด [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) (**Examples** พิมพ์ Fish Pond คลิกการ์ด **Smart HMI: บ่อปลาอัจฉริยะ** แท็บ Screen คือภาพออกแบบของจอ กด **Open in Python**) กด **Program to Device** (ถามว่าแทนที่ กด **Replace**) รอราว 35 วินาที เพราะอัปโหลดรูปและไฟล์ `bento_assets` จอบอร์ดว่างระหว่างโหลด แล้วหมุนลูกบิด **POTEN** บนบอร์ดดูเลขออกซิเจนเปลี่ยน (บอร์ดมีปัญหา: Run on Emulator กด **HW**)
-    2. ทำให้ออกซิเจนต่ำกว่า 4 ดูเครื่องตีน้ำเปิดเอง แล้วหมุนให้สูงเกิน 6 ดูเครื่องตีน้ำปิด แตะปุ่มเครื่องตีน้ำ 1 ครั้ง แล้วแตะ **ให้อาหารตอนนี้**
-    3. เทียบกับไฟล์ถังน้ำของคาบ 1: `LOW, HIGH = 20, 80` กับ `LO = 4` `HI = 6` (ไฟล์บ่อปลา บรรทัด 28–29) เปิดตอนต่ำ ปิดตอนสูง
-    4. เขียนทำนาย: ถ้าแก้ `HI` เป็น 8 เครื่องตีน้ำจะปิดตอนออกซิเจนเท่าไร แล้วแก้ ส่งใหม่ ดูว่าตรงไหม (คำสถานะ ปลอดภัย/ต่ำ ใช้เกณฑ์ตายตัว ไม่ตาม `LO` ดูที่เครื่องตีน้ำ ถ้ากดปุ่มเครื่องตีน้ำเอง ลูกบิดจะไม่คุมอีก ติ๊ก อัตโนมัติ ใหม่)
+
+<img src="../../slides/img/steps9/s02/fish-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `Fish Pond`
+3. ใน **BENTO IDE** คลิกการ์ด **Smart HMI: บ่อปลาอัจฉริยะ (Fish Pond)**
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+
+<img src="../../slides/img/steps9/s02/fish-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ลูกบิด POTEN บน Eva Kit" width="720">
+
+5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+8. ที่**บอร์ด** หมุน **POTEN** ช้า ๆ ดูเลขออกซิเจนบนจอ
+
+<img src="../../slides/img/steps9/s02/fish-3.webp" alt="เลข 9 หมุนลูกบิดลง เลข 10 หมุนลูกบิดขึ้น" width="720">
+
+9. ที่**บอร์ด** หมุนให้ออกซิเจนต่ำกว่า **4** ดูเครื่องตีน้ำเปิดเอง
+10. ที่**บอร์ด** หมุนให้สูงเกิน **6** ดูเครื่องตีน้ำปิด
+
+**ควรเห็น** เครื่องตีน้ำเปิดตอนออกซิเจนต่ำ ปิดตอนสูง (บอร์ดมีปัญหา: Run on Emulator แล้วกด **HW**) · เทียบ `LO = 4` `HI = 6` (บรรทัด 28–29) กับถังน้ำคาบ 1
+
+**ถ้าไม่เห็นแบบนี้:** กดปุ่มเครื่องตีน้ำเองแล้วลูกบิดไม่คุมอีก ให้ติ๊ก อัตโนมัติ ใหม่ · คำสถานะ ปลอดภัย/ต่ำ ใช้เกณฑ์ตายตัว ไม่ตาม `LO`
+
+
+- ทำให้ออกซิเจนต่ำกว่า 4 ดูเครื่องตีน้ำเปิดเอง แล้วหมุนให้สูงเกิน 6 ดูเครื่องตีน้ำปิด แตะปุ่มเครื่องตีน้ำ 1 ครั้ง แล้วแตะ **ให้อาหารตอนนี้**
+- เทียบกับไฟล์ถังน้ำของคาบ 1: `LOW, HIGH = 20, 80` กับ `LO = 4` `HI = 6` (ไฟล์บ่อปลา บรรทัด 28–29) เปิดตอนต่ำ ปิดตอนสูง
+- เขียนทำนาย: ถ้าแก้ `HI` เป็น 8 เครื่องตีน้ำจะปิดตอนออกซิเจนเท่าไร แล้วแก้ ส่งใหม่ ดูว่าตรงไหม (คำสถานะ ปลอดภัย/ต่ำ ใช้เกณฑ์ตายตัว ไม่ตาม `LO` ดูที่เครื่องตีน้ำ ถ้ากดปุ่มเครื่องตีน้ำเอง ลูกบิดจะไม่คุมอีก ติ๊ก อัตโนมัติ ใหม่)
   - **ควรเห็น:** เลขต่ำกว่า 5.0 คำเปลี่ยนเป็น "เริ่มต่ำ ปลาเครียด" ต่ำกว่า 3.0 เป็น "ต่ำมาก ปลาลอยหัว" เครื่องตีน้ำเปิดเมื่อต่ำกว่า `LO` ปิดเมื่อเกิน `HI` ระหว่างสองเส้นไม่สั่งอะไร เหมือนปั๊มถังน้ำของคาบ 1 แตะให้อาหารแล้วการ์ดขึ้น "กำลังให้อาหาร" ราว 5 วินาที (แถวบ่อปลาไม่มีหัว Scene)
   - **ผ่านเมื่อ:** ทำนายค่าปิดหลังแก้ `HI` แล้วผลตรงกับที่ทำนาย
 - **เพิ่มเติม 7 Smart HMI ตัวแรกของแถวที่ฉันสนใจ (โหมด SIM):** เลือก 1 แถวจากตารางข้างล่าง เปิดด้วย **Open in Python** กด **Program to Device** (ถามว่าแทนที่ กด **Replace**) ดูคำว่า **SIM** บนจอ (บอร์ดมีปัญหา: Run on Emulator หาคำว่า SIM 3 จุดบนจอ) หาบรรทัด `CLIENT = "..."` ใต้ `# ===== ตั้งค่า =====` แก้ให้ลงท้ายด้วยเลขโต๊ะ เช่น `"bento-care-basic-07"` กด **Program to Device** อีกครั้ง แล้วจด 3 อย่างที่จอให้คนหน้างานเห็นกับ 1 ปุ่มที่กดได้

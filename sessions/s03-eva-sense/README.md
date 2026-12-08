@@ -12,7 +12,7 @@
 
 | ชอบลงมือก่อน | ชอบอ่านหลักก่อน | ชอบดูตัวอย่างก่อน |
 |---|---|---|
-| เปิด [`aiot-s01-07-ticks-and-beat`](https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat) กด Open in Python แล้วกด **Program to Device** (บอร์ดมีปัญหา: กด **Run on Emulator**) | อ่านหน้า "ลูปเดียว หลายงาน" ในสไลด์ก่อน แล้วค่อยเริ่มกิจกรรม 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
+| ไปขั้นของ ลองเล่น 3 (ค้น `ticks_ms` ใน Examples) แล้วกด **Program to Device** (บอร์ดมีปัญหา: กด **Run on Emulator**) | อ่านหน้า "ลูปเดียว หลายงาน" ในสไลด์ก่อน แล้วค่อยเริ่มกิจกรรม 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
 
 ติดตรงไหนแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย
 <!-- /glance -->
@@ -97,7 +97,7 @@
 11. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 12. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
 
-<img src="../../slides/img/steps9/s03/play1-4.webp" alt="เลข 13 ปุ่ม USER BTN 1 กับไฟ RGB เลข 14 บรรทัด 10 ถึง 11" width="720">
+<img src="../../slides/img/steps9/s03/play1-4.webp" alt="เลข 13 ปุ่ม USER BTN1 (SW2) บน Eva Kit เลข 14 บรรทัด 10 ถึง 11" width="720">
 
 13. ที่**บอร์ด** กด **USER BTN 1** (SW2) ค้างไว้ ดูไฟ RGB แล้วปล่อย
 14. ใน **BENTO IDE** หาบรรทัด 10–11 ที่เรียก `is_pressed()` แล้วคิดต่อ: ถ้าจะนับครั้ง ต้องจำค่าอะไรของรอบก่อน
@@ -111,7 +111,7 @@
 3. ใน **BENTO IDE** คลิกการ์ด **ลูกบิดตั้งค่าพร้อมแถบตาย (Pot setpoint with dead-band)**
 4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
-<img src="../../slides/img/steps9/s03/play2-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 จอลูกบิดตั้งค่า" width="720">
+<img src="../../slides/img/steps9/s03/play2-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ลูกบิด POTEN บน Eva Kit" width="720">
 
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
@@ -161,7 +161,7 @@
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
 
-<img src="../../slides/img/steps9/s03/play3b-3.webp" alt="เลข 8 ตัวนับการกด เลข 9 เลขรอบลูปและเลขที่ส่ง" width="720">
+<img src="../../slides/img/steps9/s03/play3b-3.webp" alt="เลข 8 ปุ่ม USER BTN1 (SW2) บน Eva Kit เลข 9 เลขรอบลูปและเลขที่ส่ง" width="720">
 
 8. ที่**บอร์ด** กด **USER BTN 1** (SW2) ระหว่างรอส่ง
 9. ที่**จอ** เทียบเลขรอบลูปกับเลขที่ส่งแล้ว
@@ -226,6 +226,54 @@
 
 **เปิดตัวอย่างอย่างไร:** ทุกกิจกรรมมีขั้นพร้อมภาพ เปิดตัวอย่างด้วย **Examples** ในแท็บที่ต่อบอร์ดอยู่ คำว่า "ส่งลงบอร์ด" คือกด **Program to Device** [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) เป็นตัวอย่างเฉพาะ Dev Kit เปิดจากลิงก์เพื่ออ่านใน Emulator เท่านั้น ห้ามส่งลง Eva Kit
 
+### LVGL ต่อ GPIO: จอกับไฟจริง
+
+<img src="../../slides/img/steps9/s03/lvgl-gpio-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `Lights and a button`
+3. ใน **BENTO IDE** คลิกการ์ด **หลอดไฟกับปุ่มจริงตัวแรก (Lights and a button)**
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+
+<img src="../../slides/img/steps9/s03/lvgl-gpio-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" width="720">
+
+5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+
+<img src="../../slides/img/steps9/s03/lvgl-gpio-3.webp" alt="เลข 8 จอไฟจริง เลข 9 ปุ่ม USER BTN1 (SW2) บน Eva Kit" width="720">
+
+8. ที่**บอร์ด** ดูไฟวิ่งทีละดวง พร้อมเลขดวงและชื่อไฟบนจอ แล้วดูแถบความสว่าง
+9. ที่**บอร์ด** เมื่อจอรอปุ่ม กดปุ่มตามชื่อที่จอบอก ดูตัวนับ **กดไปแล้ว (ครั้ง)**
+
+**ควรเห็น** ไฟบนบอร์ดกับ widget บนจอเปลี่ยนพร้อมกัน
+
+**ถ้าไม่เห็นแบบนี้:** จอนิ่ง ตัวนับไม่ขยับ กด **Program to Device** ใหม่ แล้วกดปุ่มตามที่จอบอกชื่อ
+
+### LVGL ต่อไมค์: เสียงขึ้นกราฟ
+
+<img src="../../slides/img/steps9/s03/lvgl-mic-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `Sound level meter`
+3. ใน **BENTO IDE** คลิกการ์ด **เครื่องวัดระดับเสียงในห้อง (Sound level meter)**
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+
+<img src="../../slides/img/steps9/s03/lvgl-mic-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" width="720">
+
+5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+
+<img src="../../slides/img/steps9/s03/lvgl-mic-3.webp" alt="เลข 8 เครื่องวัดระดับเสียง เลข 9 ค่าสูงสุดบนจอ" width="720">
+
+8. ที่**บอร์ด** พูดใส่บอร์ด ดูกราฟ แถบ และตัวเลขความดังขยับพร้อมกัน
+9. ที่**จอ** หยุดพูด ดูค่าตกลงเอง ส่วน **ดังที่สุดที่เจอ** ค้างค่าสูงสุด
+
+**ควรเห็น** กราฟ แถบ และตัวเลข 0 ถึง 100 ขยับพร้อมกัน ห้องเงียบแล้วตกลงมาเอง
+
+**ถ้าไม่เห็นแบบนี้:** ตัวเลขไม่ขยับเมื่อพูด พูดให้ใกล้บอร์ดและดังขึ้น หรือกด **Program to Device** ใหม่
+
 ### กิจกรรม 1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด
 - **เป้า:** สั่ง LED และอ่านปุ่มจริงจาก Python และนับการกดด้วยขอบขาลง
 - **ใช้จริง:** ปุ่มเรียกลิฟต์ต้องนับ "กี่ครั้ง" ไม่ใช่ "กดนานแค่ไหน"
@@ -241,12 +289,14 @@
 
 <img src="../../slides/img/steps9/s03/act1a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 จอไฟจริงกับปุ่มจริง" width="720">
 
+> **บน Eva ปุ่มนี้คือ USER BTN 1 (SW2)** อย่ากด SW1 = RESET
+
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
 8. ที่**จอ** ดูท่าที่ 1 ไฟวิ่ง และท่าที่ 2 ไล่ความสว่าง
 
-<img src="../../slides/img/steps9/s03/act1a-3.webp" alt="เลข 9 ป้ายปุ่มและตัวนับการกด เลข 10 บรรทัดจับขอบ" width="720">
+<img src="../../slides/img/steps9/s03/act1a-3.webp" alt="เลข 9 ปุ่ม USER BTN1 (SW2) บน Eva Kit เลข 10 บรรทัดจับขอบ" width="720">
 
 9. ที่**บอร์ด** ท่าที่ 3 กด **USER BTN 1** ค้าง 3 วินาที 1 ครั้ง แล้วกดสั้น ๆ 5 ครั้ง
 10. ใน **BENTO IDE** หาบรรทัด `if down != was_down:` นี่คือการจับขอบ
@@ -260,7 +310,7 @@
 3. ใน **BENTO IDE** แทนบรรทัด 201 ด้วยสามบรรทัด `leds[cur].off()` · `cur = (cur + 1) % n_leds` · `leds[cur].on()` (เยื้องเท่าบรรทัดเดิม)
 4. ใน **BENTO IDE** ใต้บรรทัด 182 เติม `cur = SHOW` (เยื้องเท่าบรรทัดบน)
 
-<img src="../../slides/img/steps9/s03/act1b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ไฟที่เลื่อนตามการกด" width="720">
+<img src="../../slides/img/steps9/s03/act1b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม USER BTN1 (SW2) บน Eva Kit" width="720">
 
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
@@ -303,7 +353,7 @@
 3. ใน **BENTO IDE** คลิกการ์ด **สถานะปุ่มจริงบนจอ (HW Button Status, Eva Kit)**
 4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
-<img src="../../slides/img/steps9/s03/act2b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่มกับป้ายสถานะ" width="720">
+<img src="../../slides/img/steps9/s03/act2b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม USER BTN1 (SW2) บน Eva Kit" width="720">
 
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
@@ -340,7 +390,7 @@
 3. ใน **BENTO IDE** คลิกการ์ด **ปุ่มสัมผัสจริงคุมไฟ (CapSense Hardware, Eva Kit)**
 4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
-<img src="../../slides/img/steps9/s03/act2d-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 แผ่นสัมผัสกับจอ" width="720">
+<img src="../../slides/img/steps9/s03/act2d-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 โซนสัมผัส CAPSENSE บน Eva Kit" width="720">
 
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
@@ -360,10 +410,10 @@
 14. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 15. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
 
-<img src="../../slides/img/steps9/s03/act2d-5.webp" alt="เลข 16 สไลเดอร์สัมผัสหรี่ไฟ เลข 17 โค้ดของ capsense dimmer" width="720">
+<img src="../../slides/img/steps9/s03/act2d-5.webp" alt="เลข 16 โซนสัมผัส CAPSENSE บน Eva Kit เลข 17 โค้ดของ capsense dimmer" width="720">
 
 16. ที่**บอร์ด** ลากแบบเดียวกัน แล้วปล่อยนิ้ว
-17. ใน **BENTO IDE** หาบรรทัดที่ทำให้สองไฟล์ต่างกัน
+17. ใน **BENTO IDE** เลื่อนไปบรรทัด 166 `led.hold(…)` บรรทัดนี้ทำให้ไฟค้างตามค่า
 
 - **ควรเห็น:** แตะจอแล้วไฟจริงติด กดปุ่มจริงแล้วป้ายบนจอเปลี่ยน
 - **ผ่านเมื่อ:** ชี้ได้ว่าบรรทัดไหนรับ event จากจอ บรรทัดไหนอ่านของจริงขึ้นจอ และอธิบายผลการปล่อยนิ้วของสองไฟล์ได้
@@ -454,7 +504,7 @@
 3. ใน **BENTO IDE** คลิกการ์ด **คาบ 10 · 05. ส่งทุก 5 วิ โดยไม่หยุดฟังคำสั่ง**
 4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
-<img src="../../slides/img/steps9/s03/act4a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 จำนวนที่รับได้" width="720">
+<img src="../../slides/img/steps9/s03/act4a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม USER BTN1 (SW2) บน Eva Kit" width="720">
 
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
@@ -467,7 +517,7 @@
 10. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 11. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 
-<img src="../../slides/img/steps9/s03/act4a-4.webp" alt="เลข 12 ปุ่ม OK ใต้ Upload Successful เลข 13 จำนวนที่รับได้ตอนลูปหลับนาน" width="720">
+<img src="../../slides/img/steps9/s03/act4a-4.webp" alt="เลข 12 ปุ่ม OK ใต้ Upload Successful เลข 13 ปุ่ม USER BTN1 (SW2) บน Eva Kit" width="720">
 
 12. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
 13. ที่**บอร์ด** กด 10 ครั้งเท่าเดิม จดแล้วไปต่อ ไม่ต้องรอจบ
@@ -483,7 +533,7 @@
 
 <img src="../../slides/img/steps9/s03/act4b-2.webp" alt="เลข 5 บรรทัด 37 ถึง 38 เลข 6 ตัดสองบรรทัด เลข 7 บรรทัด 35 เลข 8 ปุ่ม Program to Device" width="720">
 
-5. ใน **BENTO IDE** ลากเลือกบรรทัด 37–38 (`if value &gt; WARN_LIMIT:` กับ `return "WARN"`)
+5. ใน **BENTO IDE** ลากเลือกบรรทัด 37–38 (`if value > WARN_LIMIT:` กับ `return "WARN"`)
 6. ใน **BENTO IDE** กด **Ctrl+X** (Mac **⌘X**) ตัดสองบรรทัดนั้น
 7. ใน **BENTO IDE** คลิกหน้าคำว่า `if` ของบรรทัด 35 กด **Ctrl+V** (Mac **⌘V**) แล้วจัดเยื้องให้ตรงบรรทัดอื่น
 8. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
@@ -492,7 +542,7 @@
 
 9. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 10. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
-11. ที่**จอ** ทำให้ค่าสูงสุด ดูว่าป้ายขึ้น **ALERT** ไหม
+11. ที่**จอ** รอจนกราฟถึงจุดสูงสุด ดูว่าป้ายขึ้น **ALERT** ไหม
 12. ใน **BENTO IDE** กด **Ctrl+Z** (Mac **⌘Z**) จนบรรทัดกลับที่เดิม
 
   | LOOP_MS | กดไป | บอร์ดรับได้ |
@@ -500,7 +550,7 @@
   | 100 | 10 | |
   | 5000 | 10 | |
 
-- **ควรเห็น:** `LOOP_MS = 100` รับการกดเกือบทุกครั้ง `5000` รับน้อยลงมาก ป้ายสถานะเปลี่ยน OK → WARN → ALERT ตามกราฟ
+- **ควรเห็น:** `LOOP_MS = 100` รับการกดเกือบทุกครั้ง `5000` รับน้อยลงมาก ป้ายสถานะเปลี่ยน OK → WARN → ALERT ตามกราฟ (ตอนสลับลำดับเงื่อนไข จะไม่ขึ้น ALERT)
 - **บอร์ดมีปัญหา:** กด **Run on Emulator** แล้วกด **USER BTN 1** ในแผง **HW** 10 ครั้ง (ไฟล์สองใช้ค่าจำลองในโค้ดอยู่แล้ว) ถ้า TERMINAL ไม่มีบรรทัดแรก ๆ ที่โปรแกรมพิมพ์ (ช่วงหลัง Restarted MicroPython อาจหาย) ให้ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run ซ้ำ
 - **ผ่านเมื่อ:** ตารางมีเลขจริงสองแถว และบนจอ state machine ที่แก้ลำดับผิด ไม่เคยขึ้น ALERT แล้วแก้กลับให้ถูก
 - **ติดขัด:** อ่านโค้ด timer ไม่ออก `t_last` เก็บว่าทำครั้งล่าสุดเมื่อไร ไม่ได้สั่งให้หลับ
@@ -512,11 +562,15 @@
 
 **เตรียมห้องใน Scene**
 
-<img src="../../slides/img/steps9/s03/room1.webp" alt="เลข 1 ปุ่ม เปลี่ยนระบบ เลข 2 แถว ห้องของฉัน ในรายการเลือกระบบ เลข 3 ปุ่ม แผงช่าง" width="720">
+<img src="../../slides/img/steps9/s03/room1-1.webp" alt="เลข 1 หน้าต่างแอป BENTO Scene เลข 2 ปุ่ม เปลี่ยนระบบ" width="720">
 
-1. ใน **BENTO Scene** กด **เปลี่ยนระบบ**
-2. ใน **BENTO Scene** เลื่อนรายการ แล้วคลิก **ห้องของฉัน**
-3. ใน **BENTO Scene** กดสวิตช์ **แผงช่าง** ที่แถบบน ปล่อยความเร็วไว้ที่ **×10**
+1. บน **คอมพิวเตอร์** เปิดแอป **BENTO Scene** รอจนเห็นแถบบน
+2. ใน **BENTO Scene** กด **เปลี่ยนระบบ**
+
+<img src="../../slides/img/steps9/s03/room1-2.webp" alt="เลข 3 แถว ห้องของฉัน ในรายการเลือกระบบ เลข 4 ปุ่ม แผงช่าง" width="720">
+
+3. ใน **BENTO Scene** เลื่อนรายการ แล้วคลิก **ห้องของฉัน**
+4. ใน **BENTO Scene** กดสวิตช์ **แผงช่าง** ที่แถบบน ปล่อยความเร็วไว้ที่ **×10**
 
 **จับคู่ IDE กับ Scene**
 
@@ -541,7 +595,7 @@
 3. ใน **BENTO IDE** คลิกการ์ด **Smart HMI: หน้าต่างยามเย็น**
 4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
-<img src="../../slides/img/steps9/s03/room3-2.webp" alt="เลข 5 ปุ่ม รันบน Emulator เลข 6 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome เลข 7 แท็บ ภารกิจ" width="720">
+<img src="../../slides/img/steps9/s03/room3-2.webp" alt="เลข 5 ปุ่ม รันบน Emulator เลข 6 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome เลข 7 แท็บ ภารกิจ ของ ห้องของฉัน" width="720">
 
 5. ใน **BENTO IDE** กด **▶ Run on Emulator** <!-- emu-ok: ภารกิจตัดสินบน Emulator -->
 6. ใน **Chrome** หน้าต่าง **Access other apps and services on this device** กด **Allow**
@@ -598,7 +652,7 @@
 3. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 4. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
 
-<img src="../../slides/img/steps9/s03/fw1-2.webp" alt="เลข 5 จอ s03_field_watch.py เลข 6 จอ s03_field_watch.py" width="720">
+<img src="../../slides/img/steps9/s03/fw1-2.webp" alt="เลข 5 ลูกบิด POTEN บน Eva Kit เลข 6 ปุ่ม USER BTN1 (SW2) บน Eva Kit" width="720">
 
 5. ที่**บอร์ด** หมุนลูกบิดตั้งเกณฑ์ ทำเสียงให้ขึ้น **เฝ้าดู** แล้ว **เตือน!**
 6. ที่**บอร์ด** กดปุ่มที่จอบอกในบรรทัด **กด …** ไฟหยุดกะพริบ
@@ -645,14 +699,14 @@ def read_vibration():
 3. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 4. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 
-<img src="../../slides/img/steps9/s03/fw3-2.webp" alt="เลข 5 ปุ่ม OK ใต้ Upload Successful เลข 6 สถานะเปลี่ยนเมื่อเขย่า เลข 7 บรรทัด DRAW_MS เลข 8 ปุ่ม Program to Device" width="720">
+<img src="../../slides/img/steps9/s03/fw3-2.webp" alt="เลข 5 ปุ่ม OK ใต้ Upload Successful เลข 6 บอร์ด Eva Kit เลข 7 บรรทัด DRAW_MS เลข 8 ปุ่ม Program to Device" width="720">
 
 5. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
 6. ที่**บอร์ด** เขย่าบอร์ดแทนการทำเสียง
 7. ใน **BENTO IDE** บรรทัด 27 แก้ `DRAW_MS = 500` เป็น `DRAW_MS = 5000`
 8. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 
-<img src="../../slides/img/steps9/s03/fw3-3.webp" alt="เลข 9 ปุ่ม Replace เลข 10 ปุ่ม OK ใต้ Upload Successful เลข 11 จอหลังหน่วงการวาด" width="720">
+<img src="../../slides/img/steps9/s03/fw3-3.webp" alt="เลข 9 ปุ่ม Replace เลข 10 ปุ่ม OK ใต้ Upload Successful เลข 11 ปุ่ม USER BTN1 (SW2) บน Eva Kit" width="720">
 
 9. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 10. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
@@ -739,7 +793,7 @@ def read_vibration():
 
 ## 7. ด่านของคาบ และสรุปท้ายคาบ (5 นาที)
 
-**ด่าน 0 (ต้นคาบ):** เปิด [`button-press`](https://ide.bentoedge.com/?example=button-press) แล้วโชว์เพื่อน 1 คนว่ากด **Program to Device** ได้ และกด **USER BTN 1** บนบอร์ดแล้วไฟติด (บอร์ดมีปัญหา: กด **Run on Emulator**)
+**ด่าน 0 (ต้นคาบ):** ค้น `button-press` ใน Examples แล้วโชว์เพื่อน 1 คนว่ากด **Program to Device** ได้ และกด **USER BTN 1** บนบอร์ดแล้วไฟติด (บอร์ดมีปัญหา: กด **Run on Emulator**)
 
 **ด่านของคาบ (โค้ชติ๊ก 3 ข้อ)**
 
