@@ -231,10 +231,10 @@
 <div class="cols">
 <div class="c40">
 <div class="shot"><img src="img/course/s12-sim-badge.webp" alt="BENTO Emulator จอป้อมยาม เลข 1 ที่ปุ่ม Run on Emulator และชื่อบอร์ด BENTO RPi (reTerminal) เลข 2 ที่ป้าย SIM Set SCENE_IP first มุมซ้ายล่าง และแถว OK WARN ALARM มุมขวาล่าง" style="max-height:165px" /></div>
-<div class="credit">ภาพจาก BENTO Emulator ① บอร์ด <b>BENTO RPi (reTerminal)</b> ② ป้าย <b>SIM  Set SCENE_IP first</b> สีเหลืองมุมซ้ายล่าง</div>
+<div class="credit">ภาพจาก BENTO Emulator ① ปุ่ม <b>▶ Run on Emulator</b> ② ป้าย <b>SIM  Set SCENE_IP first</b> สีเหลืองมุมซ้ายล่าง</div>
 </div>
 <div style="font-size:.74em">
-<p><b>ทวนจากคาบ 9–10</b> ป้ายมุมจอ <b>SIM</b> ใช้ค่าจำลอง <b>LIVE</b> ค่ามาจาก Scene วาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 แล้วป้ายเป็น LIVE</p>
+<p><b>ทวนจากคาบ 9–10</b> ป้ายมุมจอ <b>SIM</b> ใช้ค่าจำลอง <b>LIVE</b> ค่ามาจาก Scene คัดลอกกล่อง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> วางทับบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>) บรรทัด 1 ต้องเป็น <code>BROKER =</code> มี <code>PREFIX</code> เดียว ป้ายจึงเป็น LIVE</p>
 <p><b>วันนี้ใช้ต่อ</b> ชิ้นไหนต่อไม่ถึง ตั้ง <code>BROKER = ""</code> ให้จอรันโหมด SIM ไปก่อน ป้ายเหลืองบอกตรง ๆ ว่ายังไม่ต่อ จึงทดสอบกับผู้ใช้ด้วยจอ SIM ได้</p>
 <p><b>ลองตอบ</b> ลงจอพื้นฐานของสายบน Eva Kit ด้วย <b>Program to Device</b> อ่านป้ายมุมซ้ายล่างกับแถว <b>OK WARN ALARM</b> แล้วตอบว่าค่าบนจอตอนนี้มาจากไหน</p>
 </div>
@@ -424,7 +424,7 @@
 <div class="play" style="display:block">
 <div class="think" style="font-size:.72em"><b>ทาย</b> ตัวอย่างที่ยังไม่แก้โค้ด จะผ่านภารกิจของสายเราไหม</div>
 <ol class="steps" style="font-size:.74em">
-<li><span>เปิดจอพื้นฐานของสายเรา (ตารางหน้าก่อน) กด <b>Open in Python</b> วาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 แล้วกด <b>▶ Run on Emulator</b></span></li>
+<li><span>เปิดจอพื้นฐานของสายเรา (ตารางหน้าก่อน) กด <b>Open in Python</b> คัดลอกกล่อง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> วางทับบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>) ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว แล้วกด <b>▶ Run on Emulator</b></span></li>
 <li><span>บนจอตัวอย่าง แตะ <b>ส่งสถานะ</b> 1 ครั้งตอนระบบปกติ (ถ้ามีปุ่ม)</span></li>
 <li><span>ที่ Scene เปิดแผงช่าง กดแท็บ <b>ภารกิจ</b> (ภาพ: Missions) เลือกภารกิจของสาย กด <b>ใช้ ×N</b> ถ้าขึ้น แล้วกด <b>เริ่ม</b></span></li>
 <li><span>ดูแต่ละข้อจนสรุปผล</span></li>

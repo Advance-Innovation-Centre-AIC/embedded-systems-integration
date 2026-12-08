@@ -436,7 +436,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="hasb"><b>บอร์ดมีปัญหา:</b> กด <b>Run on Emulator</b> กับไฟล์เดียวกัน แล้วทำต่อหน้าถัดไปได้</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่ขึ้น <b>Connected</b> แปลว่า Eva Kit ยังไม่ได้ลงไฟล์ หรือบรรทัดบนสุดของไฟล์ไม่ตรงกับกล่อง 5 บรรทัดในแผงต่อบอร์ด วางกล่องใหม่แล้วกด <b>Program to Device</b> ใหม่ โปรเจกเตอร์ไม่ติด สาธิตที่โต๊ะกรรมการ reTerminal ไม่ติด ดูหน้า "ของพังตอนถึงคิว ทำอย่างไร"</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่ขึ้น <b>Connected</b> แปลว่า Eva Kit ยังไม่ได้ลงไฟล์ หรือบรรทัดบนสุดของไฟล์ไม่ตรงกับกล่อง 5 บรรทัดในแผงต่อบอร์ด คัดลอกกล่องนั้นใหม่ วางทับตั้งแต่ <code>BROKER =</code> ถึง <code>PREFIX =</code> (มี <code>PREFIX</code> บรรทัดเดียว) แล้วกด <b>Program to Device</b> ใหม่ โปรเจกเตอร์ไม่ติด สาธิตที่โต๊ะกรรมการ reTerminal ไม่ติด ดูหน้า "ของพังตอนถึงคิว ทำอย่างไร"</div>
 
 <div class="shot"><img src="img/steps/s15/s15-crop-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ดและคำว่า Connected" style="max-height:110px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ)</div>
@@ -636,7 +636,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div>
 <ol class="steps" style="font-size:.8em">
 <li><span>ใน IDE เปิด <code>hmi-logistics-scene-basic</code> กด <b>Open in Python</b></span></li>
-<li><span>ที่ Scene เลือกระบบห้องเย็น คัดลอกกล่อง 5 บรรทัด วางทับบรรทัด 1–6 กด <b>Program to Device</b> ลง Eva Kit</span></li>
+<li><span>ที่ Scene เลือกระบบห้องเย็น คัดลอกกล่อง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> วางทับบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>) ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว กด <b>Program to Device</b> ลง Eva Kit</span></li>
 <li><span>ที่ Scene แท็บ <b>ภารกิจ</b> เลือก <code>man_trap</code> กด <b>เริ่ม</b></span></li>
 <li><span>แก้บรรทัด 554 <code>a.append("man_trap_FZ2")</code> เป็น <code>man_trap_FZ3</code> กด <b>Program to Device</b> แล้ว <b>เริ่ม</b> ภารกิจใหม่</span></li>
 <li><span>แก้กลับเป็น <code>man_trap_FZ2</code> รันและเริ่มอีกรอบ</span></li>
