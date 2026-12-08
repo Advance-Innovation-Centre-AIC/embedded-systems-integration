@@ -827,7 +827,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="sg c3">
 <ol class="steps" style="counter-reset:st 12">
-<li><span>ที่จอ <b>Emulator</b> ตอนระบบปกติ แตะ <b>ส่งสถานะ</b> 1 ครั้ง (ถ้ามีปุ่ม) <small>(ภาพ: ตำแหน่งปุ่ม ถ่ายตอนยังเป็น SIM)</small></span><img src="img/steps/s13/s13-mi-13.webp" alt="ภาพขั้น 13: จอ Emulator ปุ่มส่งสถานะ (เลข 13)"></li>
+<li><span>ที่จอ <b>Emulator</b> ตอนระบบปกติ แตะ <b>ส่งสถานะ</b> 1 ครั้ง (ถ้ามีปุ่ม) <small>(ภาพ: BENTO Emulator ต่อตัวจำลอง Scene ป้ายขึ้น LIVE)</small></span><img src="img/steps/s13/s13-mi-13.webp" alt="ภาพขั้น 13: จอ Emulator ป้าย LIVE ต่อ Scene แล้ว ปุ่มส่งสถานะ (เลข 13)"></li>
 <li><span>สลับไปหน้าต่าง <b>BENTO Scene</b> (แผงล่างยังไม่ขึ้น กด <b>แผงช่าง</b>)</span><img src="img/steps/s13/s13-mi-14.webp" alt="ภาพขั้น 14: Scene ปุ่มแผงช่าง (เลข 14)"></li>
 <li><span>ใน <b>BENTO Scene</b> แผงล่าง กดแท็บ <b>ภารกิจ</b></span><img src="img/steps/s13/s13-mi-15.webp" alt="ภาพขั้น 15: Scene แท็บภารกิจ (เลข 15)"></li>
 <li><span>ใน <b>BENTO Scene</b> กดชื่อภารกิจของสาย (คอลัมน์ <b>ชื่อภารกิจบนจอ</b> ในตารางหน้าแรกของ 3/3)</span><img src="img/steps/s13/s13-mi-16.webp" alt="ภาพขั้น 16: Scene รายการภารกิจ ในภาพชี้ภารกิจแรกของห้องเย็น (เลข 16)"></li>
