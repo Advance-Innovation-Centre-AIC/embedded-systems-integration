@@ -142,7 +142,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 .vid div{font-size:.6em;line-height:1.35;min-width:0}
 .vid p{margin:.15em 0}
 .vid b{font-size:1.05em}
-/* ---- รอบเขียนใหม่ 12-07: ด่าน ศัพท์ ถ้าไม่เห็นแบบนี้ ถ้ามีบอร์ด ---- */
+/* ---- รอบเขียนใหม่ 12-07: ด่าน ศัพท์ ถ้าไม่เห็นแบบนี้ กล่องบอร์ด ---- */
 .ifnot { background:#fff3e0; border-left:6px solid #ef6c00; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#5d4037; }
 .hasb { background:#f0faf8; border:2px dashed #00897b; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#004d40; }
 .gate { list-style:none; padding:0; margin:.3em 0; font-size:.9em; }
@@ -184,9 +184,15 @@ Embedded Systems Integration คาบ 11 / 15
 
 <p style="font-size:.72em;margin:.1em 0"><b>ทำไม</b> ลูกค้าไม่ได้อ่านโค้ด เขาดูหน้างาน วันนี้ค่าลูกบิดของ Eva Kit ต้องไปขึ้นบนชิ้นบอร์ดใน Scene ให้เห็นกับตาก่อน แล้วค่อยรวมสามชิ้นเป็นต้นแบบ v0 ที่ตั้งชื่อ topic ตามกติกาเดียวกัน</p>
 
+<p style="font-size:.72em;margin:.1em 0"><b>สายโซ่ของคอร์ส:</b> เซนเซอร์ / I/O → Eva Kit → HMI บนบอร์ด → reTerminal → Scene ของอุตสาหกรรม</p>
+
+<div class="tip" style="font-size:.7em"><b>มูลค่าของจอ</b> คนที่ดูผังหน้างานใน Scene วันนี้คือหัวหน้ากะและช่างซ่อมบำรุงของโรงงานหรือ SME เมื่อเครื่องเตือน จอที่บอกว่าเลขมาจากบอร์ดจริงหรือจำลอง และขึ้น "ข้อมูลขาด" แทนเลข 0 ช่วยให้หาจุดเสียได้เร็วขึ้นและสั่งผิดเครื่องน้อยลง</div>
+
 ---
 
 <style scoped>section table{font-size:.58em} section td,section th{padding:2px 8px}</style>
+
+<!-- dense-ok: ตารางเดียว 5 แถว แต่ละแถวมีภาพของตัวเอง -->
 
 ## วันนี้ทำอะไร: วางบอร์ดใน Scene ดูค่าสด แล้วรวมเป็นต้นแบบ v0 (ต่อ)
 
@@ -228,7 +234,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 ## วันนี้ทำอะไร: วางบอร์ดใน Scene ดูค่าสด แล้วรวมเป็นต้นแบบ v0 (ต่อ 2) (ต่อ)
 
-<div class="no" style="font-size:.6em">ทำบน BENTO Emulator ได้ทุกขั้น ข้อที่เขียนว่า "ถ้ามีบอร์ด" ทำเมื่อมี Eva Kit หรือ reTerminal ขั้นที่รับค่า Eva Kit บน reTerminal จริงโค้ชสาธิตเท่านั้น (ไม่มีภาพสำรอง มีภาพ Emulator ของป้าย "Eva: ข้อมูลขาด" ในกิจกรรม 3 หน้า 4/4) Eva Kit ไม่มี Modbus (ใช้ MQTT) ใบงาน sessions/s11-scene-integration/README.md ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย <b>การบ้าน (ไม่อยู่ในเวลาในห้อง):</b> สนามของฉัน ความสามารถเพิ่มเติม และผสมจริง + จำลอง ขั้น B</div>
+<div class="no" style="font-size:.6em">ทุกคนมี Eva Kit และ reTerminal: กิจกรรม 2 (3/4) และ (4/4) ทำบน Eva Kit ด้วย Program to Device กิจกรรม 1 และ 2 (2/4) ทำบน BENTO Emulator บอร์ดมีปัญหา: Run on Emulator ได้ทุกขั้น ขั้นที่รับค่า Eva Kit บน reTerminal จริงโค้ชสาธิตเท่านั้น (ไม่มีภาพสำรอง มีภาพ Emulator ของป้าย "Eva: ข้อมูลขาด" ในกิจกรรม 3 หน้า 4/4) Eva Kit ไม่มี Modbus (ใช้ MQTT) ใบงาน sessions/s11-scene-integration/README.md ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย <b>การบ้าน (ไม่อยู่ในเวลาในห้อง):</b> สนามของฉัน ความสามารถเพิ่มเติม และผสมจริง + จำลอง ขั้น B</div>
 
 ---
 
@@ -237,7 +243,7 @@ Embedded Systems Integration คาบ 11 / 15
 <ul class="gate">
 <li><span><b>ด่าน 1</b> เปิดไฟล์ <code>esi-board-live.bentoscene</code> ใน Scene แล้วโค้ชเห็นเลข <b>ปุ่มหมุน (%)</b> บนชิ้น Eva Kit เปลี่ยนตามลูกบิดของ Emulator และแถว <code>esi/rt1/state</code> ที่ช่อง <b>ที่มา</b> เป็น <b>บอร์ด</b> (กิจกรรม 1)</span></li>
 <li><span><b>ด่าน 2</b> ตาราง topic ในใบงาน dt-4 ข้อ 2 ติ๊กผ่านครบ 7 กติกา และบอกได้ว่า telemetry ของเราคือ <code>&lt;PREFIX&gt;dev/&lt;ชื่อ&gt;/telemetry</code> (กิจกรรม 2)</span></li>
-<li><span><b>ด่าน 3</b> ชี้เส้นทาง 6 ขั้นของต้นแบบ v0 บนผังได้ครบ และป้าย Eva ขึ้น <b>Eva: ข้อมูลขาด</b> ตอนปิดหน้าแอปส่งต่อ (งานรวม ไม่มีบอร์ด: ชี้บนผังพอ)</span></li>
+<li><span><b>ด่าน 3</b> ชี้เส้นทาง 6 ขั้นของต้นแบบ v0 บนผังได้ครบ และป้าย Eva ขึ้น <b>Eva: ข้อมูลขาด</b> ตอนปิดหน้าแอปส่งต่อ (งานรวม บอร์ดมีปัญหา: ชี้บนผังพอ)</span></li>
 </ul>
 
 <div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช ตารางอาการเต็มอยู่ในใบงานข้อ 8 "ติดขัด?"<br>โค้ชติ๊กจากสิ่งที่เห็นบนจอ ข้อไหนยังไม่ได้ โค้ชเขียน "ไปต่อ 1 ข้อ" ให้หนึ่งบรรทัด</div>
@@ -259,6 +265,8 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="credit">ภาพจาก BENTO Scene และ BENTO Emulator</div>
 
 ---
+
+<!-- coach: เส้นทางบอร์ดจริงเข้า Scene มากับ Scene 0.7.4 -->
 
 ## กิจกรรม 1 (1/5) เปิดไฟล์ esi-board-live แล้วหาชิ้น Eva Kit
 
@@ -318,8 +326,20 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> กิจกรรม 1 ใช้โหมด 1 อย่างเดียว อย่ากด <b>จับคู่ BENTO IDE</b> ในแผง <b>แชร์และจับคู่</b> ถ้าจับคู่ ตัวอย่างจะส่งไปใต้ <code>esi/dev/&lt;ชื่อ&gt;/</code> แต่ชิ้นในไฟล์นี้ฟัง <code>esi/eva1/state</code> กับ <code>esi/rt1/state</code> จึงค้าง 0</div>
 
 ---
-
 ## กิจกรรม 1 (3/5) รันตัวอย่าง Eva Kit บน Emulator แล้วหมุนลูกบิด
+
+<div class="play" style="display:block">
+<ol class="steps" style="font-size:.9em">
+<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> (ถ้ายังไม่เลือก ลิงก์จะขึ้น "Pick your board first") แล้วกด <b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=esi-eva-board-to-scene" target="_blank"><code>esi-eva-board-to-scene</code></a> กด <b>Open in Python</b> หาไม่เจอ: เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>sessions/s11-scene-integration/eva-board-to-scene.py</code></a> ในรีโปคอร์ส คัดลอกทั้งไฟล์วางแทนโค้ดในแท็บ <b>Python</b></span></li>
+<li><span>ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code>) แล้ววาง 5 บรรทัดที่คัดลอกมาทับ</span></li>
+<li><span>เลือกบอร์ด <b>PSoC Edge Eval Kit</b> แล้วกด <b>Run on Emulator</b></span></li>
+</ol>
+</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>NO BROKER</b> แปลว่ายังไม่ได้วาง 5 บรรทัด ชิ้นยังค้าง 0 ดูว่าไม่ได้กด <b>จับคู่ BENTO IDE</b> (จับคู่แล้วค่าไปหัวข้ออื่น) ให้ใช้โหมด 1 แล้ววาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ทับบรรทัดบนของตัวอย่างใหม่</div>
+
+---
+## กิจกรรม 1 (3/5) รันตัวอย่าง Eva Kit บน Emulator แล้วหมุนลูกบิด (ต่อ)
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
 <div class="stack">
@@ -329,22 +349,27 @@ Embedded Systems Integration คาบ 11 / 15
 </div>
 <div>
 <div class="think" style="font-size:.7em"><b>ทาย</b> หมุนลูกบิดเกิน 70 ชิ้น Eva Kit ใน Scene จะเปลี่ยนอย่างไร</div>
-<ol class="steps">
-<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> (ถ้ายังไม่เลือก ลิงก์จะขึ้น "Pick your board first") แล้วกด <b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=esi-eva-board-to-scene" target="_blank"><code>esi-eva-board-to-scene</code></a> กด <b>Open in Python</b> หาไม่เจอ: เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>sessions/s11-scene-integration/eva-board-to-scene.py</code></a> ในรีโปคอร์ส คัดลอกทั้งไฟล์วางแทนโค้ดในแท็บ <b>Python</b></span></li>
-<li><span>ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code>) แล้ววาง 5 บรรทัดที่คัดลอกมาทับ</span></li>
-<li><span>เลือกบอร์ด <b>PSoC Edge Eval Kit</b> แล้วกด <b>Run on Emulator</b></span></li>
-<li><span>หมุน POTEN ที่แผง <b>Virtual Hardware Console</b> ไป 50 แล้วหมุนต่อเกิน 70</span></li>
+<ol class="steps" style="counter-reset:st 3">
+<li><span>หมุน POTEN ที่แผง <b>Virtual Hardware Console</b> ไป 50</span></li>
+<li><span>หมุนต่อให้เกิน 70</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ภาพบน ① <b>Pot 50 %</b> บนจอ และ <b>ปุ่มหมุน (%) 50</b> บนชิ้น ภาพล่าง ② ช่อง Scene บนจอขึ้น <b>warning: 1</b> และชิ้นมีสามเหลี่ยมเตือนสีเหลือง ไมค์ขึ้น <b>--</b> บนจอ Emulator และ <b>เสียง (%) 0</b> บนชิ้น เป็นปกติ</div>
 <p style="font-size:.66em;margin:.2em 0"><b>อ่าน</b> หา <code>contract()</code> ในโค้ด คีย์ <code>pot</code> คือเลขบนการ์ด <b>ปุ่มหมุน</b> ส่งไปที่ <code>esi/eva1/state</code></p>
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>NO BROKER</b> แปลว่ายังไม่ได้วาง 5 บรรทัด ชิ้นยังค้าง 0 ดูว่าไม่ได้กด <b>จับคู่ BENTO IDE</b> (จับคู่แล้วค่าไปหัวข้ออื่น) ให้ใช้โหมด 1 แล้ววาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ทับบรรทัดบนของตัวอย่างใหม่</div>
+---
+## กิจกรรม 1 (4/5) รันตัวอย่าง reTerminal กด F1 แล้วดูช่อง ที่มา
+
+<div class="play" style="display:block">
+<ol class="steps" style="font-size:.9em">
+<li><span><b>เลือกบอร์ด BENTO RPi (reTerminal) ในหน้า Welcome ก่อน</b> (ถ้ายังไม่เลือก ลิงก์จะขึ้น "Pick your board first") แล้วกด <b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=esi-reterminal-board-to-scene" target="_blank"><code>esi-reterminal-board-to-scene</code></a> กด <b>Open in Python</b> หาไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/reterminal-board-to-scene.py" target="_blank"><code>sessions/s11-scene-integration/reterminal-board-to-scene.py</code></a> จากรีโปคอร์สมาวางแทน แล้ววาง 5 บรรทัดเดิมทับบรรทัด 1–6</span></li>
+<li><span>เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> แล้วกด <b>Run on Emulator</b></span></li>
+</ol>
+</div>
 
 ---
-
-## กิจกรรม 1 (4/5) รันตัวอย่าง reTerminal กด F1 แล้วดูช่อง ที่มา
+## กิจกรรม 1 (4/5) รันตัวอย่าง reTerminal กด F1 แล้วดูช่อง ที่มา (ต่อ)
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
 <div class="stack">
@@ -353,9 +378,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene บน: กด F1 ค้าง ล่าง: แผงข้อความ MQTT</div>
 </div>
 <div>
-<ol class="steps">
-<li><span><b>เลือกบอร์ด BENTO RPi (reTerminal) ในหน้า Welcome ก่อน</b> (ถ้ายังไม่เลือก ลิงก์จะขึ้น "Pick your board first") แล้วกด <b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=esi-reterminal-board-to-scene" target="_blank"><code>esi-reterminal-board-to-scene</code></a> กด <b>Open in Python</b> หาไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/reterminal-board-to-scene.py" target="_blank"><code>sessions/s11-scene-integration/reterminal-board-to-scene.py</code></a> จากรีโปคอร์สมาวางแทน แล้ววาง 5 บรรทัดเดิมทับบรรทัด 1–6</span></li>
-<li><span>เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> แล้วกด <b>Run on Emulator</b></span></li>
+<ol class="steps" style="counter-reset:st 2">
 <li><span>กด <b>F1</b> ค้างไว้ในแผง <b>Virtual Hardware Console</b> (แถว USER BUTTONS)</span></li>
 <li><span>ใน Scene กด <b>แผงช่าง</b> (รูปประแจ) แล้วดูแผงข้อความ MQTT</span></li>
 </ol>
@@ -397,6 +420,7 @@ Embedded Systems Integration คาบ 11 / 15
 ---
 
 <!-- _class: sec -->
+<!-- dense-ok: ตารางเดียว 4 แถว ปูพื้นก่อนกิจกรรม -->
 
 <div class="when">0:45 – 1:05 ปูพื้นก่อนกิจกรรม 2–4</div>
 
@@ -414,7 +438,7 @@ Embedded Systems Integration คาบ 11 / 15
 <p style="font-size:.74em;margin-top:.4em">รวมราว 16 นาที วิดีโอ MQTT 3 เรื่อง ดูเป็นการบ้าน</p>
 </div>
 
-<div class="budget"><span>ชื่อบอร์ด <b>eva-&lt;เลขโต๊ะ&gt;</b> และ <b>ret-&lt;เลขโต๊ะ&gt;</b></span><span>ใบงาน <b>sessions/s11-scene-integration/</b></span><span>ไม่มีบอร์ด: ทำบน <b>BENTO Emulator</b></span><span>ขั้น reTerminal: <b>โค้ชสาธิต</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
+<div class="budget"><span>ชื่อบอร์ด <b>eva-&lt;เลขโต๊ะ&gt;</b> และ <b>ret-&lt;เลขโต๊ะ&gt;</b></span><span>ใบงาน <b>sessions/s11-scene-integration/</b></span><span>บอร์ดมีปัญหา: <b>Run on Emulator</b></span><span>ขั้น reTerminal: <b>โค้ชสาธิต</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
 ---
 
@@ -489,6 +513,8 @@ mqtt.subscribe(T_EVA_ACK)
 ---
 
 ## สัญญาหัวข้อของ v0: ทุกสายรูปเดียวกัน
+
+<!-- dense-ok: แผนภาพเดียวกับตารางหัวข้อของมัน -->
 
 <div class="cols">
 <div class="c55">
@@ -620,10 +646,8 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="tip">สร้างหน้างานของทีมไว้แล้วในคาบ 10: ทำทุกกิจกรรมวันนี้บนหน้างานของทีมได้ ดูหน้า "กิจกรรม 1 (5/5) ทำเอง: วางชิ้น Eva Kit ในหน้างานของทีม แล้วบันทึก"</div>
 
 ---
-
 ## กิจกรรม 2 (1/4) กติกาชื่อ topic 7 ข้อ: ตรวจ IoT App ของตัวเอง
 
-<div class="play" style="grid-template-columns:1.15fr 1fr">
 <div class="rules7">
 
 | # | กติกา | ถูก | ผิด |
@@ -638,16 +662,19 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 <div class="warn" style="font-size:.66em"><b>กติกา 4–7 ใช้กับบอร์ดที่จับคู่</b> (<code>&lt;PREFIX&gt;dev/&lt;ชื่อ&gt;/…</code>) ส่วนกิจกรรม 1 ที่เปิด Scene จากไฟล์ใช้ <code>esi/&lt;id&gt;/state</code> เป็นสัญญาของไฟล์นั้น<br><code>tiny/Tank</code> กับ <code>tiny/tank</code> คือคนละ topic (คาบ 1) สะกดผิดในพื้นที่ตัวเอง ต่อได้ปกติแต่<b>ไม่มีใครได้ข้อความ และไม่มีใครเตือน</b> ตอน publish ใช้ wildcard ไม่ได้ (คาบ 5)</div>
 </div>
-<div>
+
+---
+## กิจกรรม 2 (1/4) กติกาชื่อ topic 7 ข้อ: ตรวจ IoT App ของตัวเอง (ต่อ)
+
+<div class="play" style="display:block">
 <p style="font-size:.7em;margin:.1em 0"><b>ก่อนเริ่ม</b> เปิดโค้ด IoT App คาบ 8 ของตัวเองใน BENTO IDE (ฝั่ง Eva Kit และฝั่ง reTerminal) และใบงาน <code>design-thinking/dt-4-prototype_th.md</code></p>
-<ol class="steps">
+<ol class="steps" style="font-size:.9em">
 <li><span>จดทุกบรรทัดที่มี <code>publish(</code> <code>subscribe(</code> <code>client_id=</code> <code>PLC_PORT</code> ลงตารางข้อ 2 ของใบงาน dt-4</span></li>
 <li><span>เทียบกติกา 7 ข้อทีละแถว ติ๊กผ่านหรือไม่ผ่าน</span></li>
 <li><span>เขียนชื่อใหม่ทุกตัวที่ไม่ผ่าน ตามหน้า "สัญญาหัวข้อของ v0: ทุกสายรูปเดียวกัน" (ทวนวิธีจาก <code>aiot-s10-01-topic-design</code> และ <code>aiot-s10-02-payload-shape</code> กด <b>Run on Emulator</b>)</span></li>
 <li><span>นับความยาว client id ทีละตัวอักษร</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ตาราง topic ครบทุกหัวข้อที่โค้ดใช้ ทุกแถวติ๊กผ่าน 7 กติกา <b>ผ่านเมื่อ</b> โค้ชสุ่มชี้ 2 แถวแล้วบอกได้ว่าใครส่ง ใครรับ</div>
-</div>
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> topic ที่ต่อสตริงหลายชั้น ให้ <code>print()</code> ออกมาดู <code>PREFIX[:-1]</code> คือคำนำหน้าที่ตัด <code>/</code> ท้ายออก ผล AI อยู่ที่ <code>device/</code> ซึ่ง Scene ฟังที่นั่นที่เดียว</div>
@@ -677,14 +704,14 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ---
 
-## กิจกรรม 2 (3/4) ถ้ามีบอร์ด: จับคู่ Eva Kit กับ Scene
+## กิจกรรม 2 (3/4) จับคู่ Eva Kit กับ Scene
 
 <p style="font-size:.64em;margin:.1em 0"><b>เปลี่ยนทาง</b> กิจกรรม 1 ใช้โหมด 1 ไม่จับคู่ ตั้งแต่หน้านี้ใช้ <b>แชร์และจับคู่</b> บอร์ดหรือ Emulator ที่จับคู่แล้วส่งใต้ <code>&lt;PREFIX&gt;dev/&lt;ชื่อที่จับคู่&gt;/</code> (ไฟล์กิจกรรม 1 คือ <code>esi/dev/&lt;ชื่อ&gt;/</code>) ชิ้นที่วางใน Scene 0.7.3 จึงค้าง 0 ค่าของหน้านี้ดูที่แผงข้อความ MQTT</p>
-<p style="font-size:.66em;margin:.1em 0"><b>ก่อนเริ่ม</b> Eva Kit ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊กแล้ว (การ์ด <b>Wi-Fi Setting</b> บนจอบอร์ด) ป้ายใต้แถบบนของ Scene เขียน <b>แชร์แล้ว</b> ไม่มี Eva Kit: ใช้ผลจากหน้า "กิจกรรม 2 (2/4) ส่งค่าลูกบิดบน Emulator"</p>
+<p style="font-size:.66em;margin:.1em 0"><b>ก่อนเริ่ม</b> Eva Kit ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊กแล้ว (การ์ด <b>Wi-Fi Setting</b> บนจอบอร์ด) ป้ายใต้แถบบนของ Scene เขียน <b>แชร์แล้ว</b> บอร์ดมีปัญหา: Run on Emulator ตามหน้า "กิจกรรม 2 (2/4) ส่งค่าลูกบิดบน Emulator" แล้วใช้ผลจากหน้านั้น"</p>
 
 ---
 
-## กิจกรรม 2 (3/4) ถ้ามีบอร์ด: จับคู่ Eva Kit กับ Scene (ต่อ)
+## กิจกรรม 2 (3/4) จับคู่ Eva Kit กับ Scene (ต่อ)
 
 <div class="play">
 <div>
@@ -706,12 +733,12 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ---
 
-## กิจกรรม 2 (3/4) ถ้ามีบอร์ด: จับคู่ Eva Kit กับ Scene (ต่อ) (ต่อ)
+## กิจกรรม 2 (3/4) จับคู่ Eva Kit กับ Scene (ต่อ) (ต่อ)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① <code>pair: wrong or expired code</code> กด <b>สร้างรหัสใหม่</b> ใน Scene แล้วพิมพ์ใหม่ ② <code>pair: cannot reach the Scene</code> ตรวจว่า IP ถูก Wi-Fi วงเดียวกัน และรหัสยังไม่หมดอายุ (10 นาที) ③ <code>AttributeError</code> คำว่า pair แปลว่าเฟิร์มแวร์ยังเก่า</div>
 
 ---
-## กิจกรรม 2 (4/4) ถ้ามีบอร์ด: ส่งค่าของ Eva Kit เข้า Scene
+## กิจกรรม 2 (4/4) ส่งค่าของ Eva Kit เข้า Scene
 
 <div class="play">
 <div>
@@ -762,7 +789,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="see"><b>ควรเห็น</b> ป้ายบนหัวแอปเขียน <b>ส่งต่อให้ reTerminal: เปิด</b> (โค้ชสาธิต) ชื่อ reTerminal และ Eva Kit อยู่ในรายการบอร์ดพร้อมกัน</div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายเขียน <b>ปิด</b> ตรวจว่า <code>http.server</code> ยังรันอยู่ และ <code>url</code> ตรงกับบรรทัด <b>WebSocket:</b> ติ๊กหัวข้อไม่ครบ reTerminal จะถูกตัดตอนกดสั่ง ให้จับคู่ใหม่ (ไม่มีบอร์ด: ดูภาพซ้ายแล้วชี้ว่าต้องติ๊กหัวข้อไหน)</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายเขียน <b>ปิด</b> ตรวจว่า <code>http.server</code> ยังรันอยู่ และ <code>url</code> ตรงกับบรรทัด <b>WebSocket:</b> ติ๊กหัวข้อไม่ครบ reTerminal จะถูกตัดตอนกดสั่ง ให้จับคู่ใหม่ (บอร์ดมีปัญหา: ดูภาพซ้ายแล้วชี้ว่าต้องติ๊กหัวข้อไหน)</div>
 
 ---
 ## กิจกรรม 3 (2/4) ลงจอฐานบน reTerminal ก่อนต่อ Eva
@@ -774,12 +801,12 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 </div>
 <div>
 <ol class="steps">
-<li><span>ถ้ายังไม่เคยจับคู่ BENTO IDE กับ reTerminal ในคาบนี้ ทำตามหน้า "กิจกรรม 1 ขั้น 2 (ถ้ามีบอร์ด): จับคู่ reTerminal กับ BENTO IDE ด้วย PIN" ของคาบ 6 ก่อน (PIN จากการ์ดใน IDE ใส่ที่ <b>Settings</b> › <b>BENTO IDE</b> PIN ของเจ้าของบอร์ดโค้ชบอก ตอบ <b>Yes</b> ที่ <b>Is this your board?</b>)</span></li>
+<li><span>ถ้ายังไม่เคยจับคู่ BENTO IDE กับ reTerminal ในคาบนี้ ทำตามหน้า "จับคู่ reTerminal กับ BENTO IDE ด้วย PIN" (กิจกรรม 1 ขั้น 2) ของคาบ 6 ก่อน (PIN จากการ์ดใน IDE ใส่ที่ <b>Settings</b> › <b>BENTO IDE</b> PIN ของเจ้าของบอร์ดโค้ชบอก ตอบ <b>Yes</b> ที่ <b>Is this your board?</b>)</span></li>
 <li><span>ใน BENTO IDE เลือกการ์ด <b>BENTO RPi (reTerminal)</b> กด <b>Examples</b> ค้น <code>hmi-elder-care-scene-basic</code> กด <b>Open in Python</b></span></li>
 <li><span>กด <b>Program to Device</b> แล้วดูแผง <b>TERMINAL</b> กับจอ reTerminal</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> TERMINAL ขึ้น <b>Upload Successful</b> และไม่มี <code>Traceback</code> จอ reTerminal ขึ้นบ้านพักผู้สูงอายุ 20 เตียง มีปุ่ม <b>รับทราบเตือน</b> ป้ายมุมล่างซ้ายเป็น <b>SIM  Set SCENE_IP first</b></div>
-<div class="hasb"><b>ไม่มีบอร์ด</b> กด <b>Run on Emulator</b> กับตัวอย่างเดียวกัน แล้วทำต่อหน้าถัดไปได้ หน้านี้ลงจอฐานเท่านั้น ขั้นวางโค้ดรับค่าจาก Eva Kit อยู่หน้าถัดไป</div>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> กด <b>Run on Emulator</b> กับตัวอย่างเดียวกัน แล้วทำต่อหน้าถัดไปได้</div>
 </div>
 </div>
 
@@ -817,18 +844,31 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s10-f1-emu.webp" alt="BENTO Emulator บอร์ด BENTO RPi (reTerminal) เลข 1 หัวไฟล์ link เลข 2 ป้าย Eva: ไม่ได้ส่ง ไม่มีลิงก์ ที่ตำแหน่ง EVA_XY เลข 3 ปุ่ม F1 ในแผง Virtual Hardware Console" style="max-height:200px"></div>
-<div class="shot"><img src="img/steps/s11/s11-coach-eva-missing.webp" alt="จอ reTerminal บน Emulator ตัวอย่าง hmi-elder-care-scene-basic ที่วางไฟล์ link ป้าย Eva: ข้อมูลขาด ใต้เลข 0 ป้ายมุมล่างซ้าย SIM" style="max-height:130px"></div>
-<div class="credit">ภาพบนจาก BENTO IDE ไฟล์ link บน BENTO Emulator เลข 1 หัวไฟล์ link ที่วางไว้ เลข 2 ป้าย Eva "Eva: ไม่ได้ส่ง ไม่มีลิงก์" เลข 3 ปุ่ม F1 ในแผง Virtual Hardware Console ภาพล่างจาก BENTO Emulator ไม่มี broker: ไม่มี Eva ส่งค่า ป้ายเป็น "Eva: ข้อมูลขาด"</div>
+<div class="credit">ภาพจาก BENTO IDE ไฟล์ link บน BENTO Emulator เลข 1 หัวไฟล์ link ที่วางไว้ เลข 2 ป้าย Eva "Eva: ไม่ได้ส่ง ไม่มีลิงก์" เลข 3 ปุ่ม F1 ในแผง Virtual Hardware Console</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>แก้ <code>EVA_XY</code> ให้ป้าย Eva อยู่ที่ว่างของจอ (เครื่องจักร <code>(640, 130)</code>, บ้านพักผู้สูงอายุ <code>(280, 14)</code>)</span></li>
 <li><span>เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>กด <b>F1</b> ในแผง <b>Virtual Hardware Console</b> (แถว USER BUTTONS) ป้าย Eva ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" แปลว่า F1 ทำงานแล้ว</span></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ป้ายขึ้นตามภาพและไฟล์ link ไม่มีบรรทัดแดง</div>
+</div>
+</div>
+
+---
+## กิจกรรม 3 (4/4) ลองใน Emulator แล้วดูโค้ชสาธิตบนบอร์ดจริง (ต่อ)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s11/s11-coach-eva-missing.webp" alt="จอ reTerminal บน Emulator ตัวอย่าง hmi-elder-care-scene-basic ที่วางไฟล์ link ป้าย Eva: ข้อมูลขาด ใต้เลข 0 ป้ายมุมล่างซ้าย SIM" style="max-height:130px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ไม่มี broker: ไม่มี Eva ส่งค่า ป้ายเป็น "Eva: ข้อมูลขาด"</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 3">
 <li><span>(โค้ชสาธิต) กด <b>Program to Device</b> ลง reTerminal หมุนลูกบิดบน Eva Kit ถึงอันตราย (85 ขึ้นไป) แล้วกด <b>F1</b> บน reTerminal</span></li>
 </ol>
 <div class="see"><b>ควรเห็น (โค้ชสาธิต)</b> ป้าย Eva เปลี่ยนตามค่าที่หมุน กด F1 แล้ว Eva ขึ้น "อันตราย (รับทราบแล้ว)" แผงข้อความ MQTT มี <code>out/cmd</code> → <code>cmd</code> → <code>ack</code> → <code>in/ack</code> ที่ <code>id</code> ตรงกัน</div>
-<div class="hasb"><b>ไม่มีบอร์ด:</b> ทำข้อ 1–3 บน Emulator <b>ผ่านเมื่อ</b> ป้ายขึ้นตามภาพและไฟล์ link ไม่มีบรรทัดแดง</div>
 </div>
 </div>
 
@@ -906,7 +946,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 <li><span>กด <b>รีเซ็ตระบบ</b> ใน Scene ทุกจอกลับปกติ</span></li>
 <li><span>ชี้ในใบงาน dt-4 ว่าแต่ละขั้นวิ่งผ่านหัวข้อไหน</span></li>
 </ol>
-<div class="boss"><b>ควรเห็น:</b> ป้าย Eva ขึ้น <b>Eva: ข้อมูลขาด</b> แล้วกลับมาเมื่อเปิดแท็บ, <b>ผ่านเมื่อ:</b> ครบทุกขั้นใน 2 นาที (ไม่มีบอร์ด: ชี้เส้นทางครบบนผัง) และ dt-4 ข้อ 1, 2 และเช็กลิสต์ v0 ข้อ 1, 2, 3, 5</div>
+<div class="boss"><b>ควรเห็น:</b> ป้าย Eva ขึ้น <b>Eva: ข้อมูลขาด</b> แล้วกลับมาเมื่อเปิดแท็บ, <b>ผ่านเมื่อ:</b> ครบทุกขั้นใน 2 นาที (บอร์ดมีปัญหา: ชี้เส้นทางครบบนผัง) และ dt-4 ข้อ 1, 2 และเช็กลิสต์ v0 ข้อ 1, 2, 3, 5</div>
 </div>
 </div>
 
@@ -963,7 +1003,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 <div class="trio">
 <figure><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น"><figcaption><b>เพิ่มเติม 1</b> <span class="dev eva">Eva เท่านั้น</span> ผล AI ขึ้นป้าย: ส่งไป <code>&lt;PREFIX&gt;device/&lt;รหัส&gt;/ai/inference</code> ตาม <code>ai_payload()</code> เปิดสวิตช์ในตัวจำลองอุปกรณ์ อธิบายแท็ก <b>ลิงก์ยังไม่ยืนยัน</b></figcaption></figure>
-<figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="จอ heartbeat และ alert"><figcaption><b>เพิ่มเติม 2</b> <span class="dev ret">reTerminal</span> รู้เมื่อ Eva เงียบ: ไม่มี telemetry เกิน 15 วินาที ขึ้น "Eva Kit ขาดการติดต่อ" (อิง <code>aiot-s12-04</code> และ <code>aiot-s12-05</code>, ไม่มีบอร์ด: กด Stop ที่แท็บ Emulator ของ Eva) ภารกิจที่ตรงเรื่องนี้: <code>stale_gauge</code> (ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-environment-scene-mid</code>) <code>stale_not_normal</code> (ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-healthcare-scene-mid</code>)</figcaption></figure>
+<figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="จอ heartbeat และ alert"><figcaption><b>เพิ่มเติม 2</b> <span class="dev ret">reTerminal</span> รู้เมื่อ Eva เงียบ: ไม่มี telemetry เกิน 15 วินาที ขึ้น "Eva Kit ขาดการติดต่อ" (อิง <code>aiot-s12-04</code> และ <code>aiot-s12-05</code>, บอร์ดมีปัญหา: กด Stop ที่แท็บ Emulator ของ Eva) ภารกิจที่ตรงเรื่องนี้: <code>stale_gauge</code> (ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-environment-scene-mid</code>) <code>stale_not_normal</code> (ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-healthcare-scene-mid</code>)</figcaption></figure>
 <figure><img src="img/ex/aiot-s04-13-confirm-before-acting.webp" alt="จอสั่งของจริงต้องยืนยันก่อน"><figcaption><b>เพิ่มเติม 3</b> คำสั่งที่สอง <code>{"cmd":"set","warn":60,"id":n}</code> พร้อมหน้าต่างยืนยันก่อนส่ง แสดงผลจาก <code>…/ack</code></figcaption></figure>
 </div>
 
@@ -979,13 +1019,15 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 ## ผสมจริง + จำลอง ขั้น B และโบรกเกอร์ห้องเรียน broker.bentoedge.com
 
-<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> บอร์ด Eva สั่งอุปกรณ์จำลองของระบบ<br><b>ทำ:</b> ภารกิจกลุ่มเครื่องจักร <code>curtain_stop</code> (ดูผลกับโค้ช) ใช้ Eva Kit สั่งเครื่องจำลองหยุด สายอื่นหาภารกิจที่ Eva สั่งได้ในตารางสนามของฉัน แล้วชี้ว่าอุปกรณ์ไหนในระบบเป็นของจำลอง ไม่มีบอร์ด: ใช้ Eva Kit ใน Emulator แทน<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าอุปกรณ์ไหนถูกสั่ง และป้ายอุปกรณ์นั้นยังเป็น <b>จำลอง</b> ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> บอร์ด Eva สั่งอุปกรณ์จำลองของระบบ<br><b>ทำ:</b> ภารกิจกลุ่มเครื่องจักร <code>curtain_stop</code> (ดูผลกับโค้ช) ใช้ Eva Kit สั่งเครื่องจำลองหยุด สายอื่นหาภารกิจที่ Eva สั่งได้ในตารางสนามของฉัน แล้วชี้ว่าอุปกรณ์ไหนในระบบเป็นของจำลอง บอร์ดมีปัญหา: ใช้ Eva Kit ใน Emulator แทน<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าอุปกรณ์ไหนถูกสั่ง และป้ายอุปกรณ์นั้นยังเป็น <b>จำลอง</b> ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
+
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> ค่าเริ่มต้นของคาบนี้: Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ไม่ต้องพิมพ์ broker (หน้าแอปคาบ 12 ใช้โหมด <code>class</code> ได้)</div>
 
 ---
 
 ## ผสมจริง + จำลอง ขั้น B และโบรกเกอร์ห้องเรียน broker.bentoedge.com (ต่อ)
 
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> ค่าเริ่มต้นของคาบนี้: Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ไม่ต้องพิมพ์ broker (หน้าแอปคาบ 12 ใช้โหมด <code>class</code> ได้)<br><b>ทางเลือก ส่ง Eva Kit เข้า <code>broker.bentoedge.com</code> ด้วย TLS พอร์ต <code>8886</code>:</b> เตรียมชื่อผู้ใช้จากหน้า <code>/me</code> กับรหัสผ่านบนบัตร (รหัสหาย กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่ <code>/me</code> รหัสใหม่แสดงครั้งเดียว รหัสเก่าใช้ไม่ได้) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป ไม่มีบอร์ด: ข้ามส่วนนี้ได้
+<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> <b>ทางเลือก ส่ง Eva Kit เข้า <code>broker.bentoedge.com</code> ด้วย TLS พอร์ต <code>8886</code>:</b> เตรียมชื่อผู้ใช้จากหน้า <code>/me</code> กับรหัสผ่านบนบัตร (รหัสหาย กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่ <code>/me</code> รหัสใหม่แสดงครั้งเดียว รหัสเก่าใช้ไม่ได้) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป บอร์ดมีปัญหา: ข้ามส่วนนี้ได้
 <ol style="margin:.2em 0 .2em 1.2em">
 <li>ใน <code>s11_eva_field_node.py</code> เปลี่ยน <code>USE_CLASS_BROKER = False</code> เป็น <code>True</code> แล้วกด <b>Program to Device</b></li>
 <li>จอ Eva Kit ขึ้นฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> แตะช่อง <b>ชื่อผู้ใช้</b> พิมพ์ชื่อผู้ใช้ แตะช่อง <b>รหัสผ่าน</b> พิมพ์รหัสผ่าน แล้วแตะ <b>เชื่อมต่อ</b></li>
@@ -1075,6 +1117,9 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 </div>
 <!-- /video:mmq4zAJjO-I -->
 </div>
+
+---
+## การบ้าน: ดูวิดีโอ 3 เรื่อง แล้วตอบเรื่องละ 1 ข้อ (ต่อ)
 
 <div class="dt" style="font-size:.64em"><b>Design Thinking: Prototype</b> ใบงาน <code>design-thinking/dt-4-prototype_th.md</code> ① ผังข้อมูล: เติมชื่อ topic จริง (วันนี้ Mobile App ทำหน้าที่ส่งต่อ จอผู้จัดการไว้คาบ 12) ② ตาราง topic: ใช้ตารางจากกิจกรรม 2 ③ เช็กลิสต์ v0: ติ๊กตามที่สาธิตในงานรวม ④ สิ่งที่ยังปลอมอยู่: ลูกบิดแทนเซนเซอร์ ภารกิจแทนเหตุจริง ผล Edge AI ที่ยืมจากตัวอย่าง (ถ้าใช้) ⑤ 1 ประโยค: "ต้นแบบ v0 ช่วย __(คน)__ ให้รู้ __(อะไร)__ เร็วขึ้นจาก __ เป็น __" ต้นแบบ v0 หยาบได้ ขอให้ข้อมูลผ่านครบ 1 เส้นทาง และรู้ว่าส่วนไหนยังปลอม</div>
 
