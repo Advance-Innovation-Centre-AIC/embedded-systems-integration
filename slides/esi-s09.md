@@ -377,7 +377,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 </svg>
 </div>
 
-<div class="cols" style="align-items:center"><div class="c40"><div class="shot"><img src="img/steps/s09/s09-crop-window-8parts.webp" alt="หน้าต่าง Scene ระบบถังน้ำเล็ก ติดเลข 1 ถึง 8 ตรงกับแผนภาพด้านบน" style="max-height:190px"></div></div><div>
+<div class="cols" style="align-items:center"><div class="c40"><div class="shot"><img src="img/steps/s09/s09-crop-window-8parts.webp" alt="หน้าต่าง Scene ระบบถังน้ำเล็ก ติดเลข 1 ถึง 8 ตรงกับแผนภาพด้านบน" style="max-height:150px"></div></div><div>
 
 ไม่ต้องจำทั้งหมด เจอปุ่มที่ไม่รู้จักค่อยกลับมาดู ส่วน 5–7 ซ่อนอยู่หลังสวิตช์ **แผงช่าง** กดครั้งเดียวเห็นครบ
 
@@ -1063,7 +1063,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 
 ## สรุปท้ายคาบ (5 นาที)
 
-<div class="tip" style="font-family:monospace;font-size:.62em">s09 | กิจกรรม _/5 | มั่นใจ _/5 | สาย ____ ระบบ ____ | ติด: ________ | คาบหน้าจะลอง: ________</div>
+<div class="tip" style="font-family:monospace">s09 | กิจกรรม _/5 | มั่นใจ _/5 | สาย ____ ระบบ ____ | ติด: ________ | คาบหน้าจะลอง: ________</div>
 
 <div class="cols">
 <div>
