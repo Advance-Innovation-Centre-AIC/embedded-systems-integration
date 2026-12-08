@@ -184,6 +184,12 @@ Embedded Systems Integration คาบ 11 / 15
 
 <p style="font-size:.72em;margin:.1em 0"><b>ทำไม</b> ลูกค้าไม่ได้อ่านโค้ด เขาดูหน้างาน วันนี้ค่าลูกบิดของ Eva Kit ต้องไปขึ้นบนชิ้นบอร์ดใน Scene ให้เห็นกับตาก่อน แล้วค่อยรวมสามชิ้นเป็นต้นแบบ v0 ที่ตั้งชื่อ topic ตามกติกาเดียวกัน</p>
 
+---
+
+<style scoped>section table{font-size:.58em} section td,section th{padding:2px 8px}</style>
+
+## วันนี้ทำอะไร: วางบอร์ดใน Scene ดูค่าสด แล้วรวมเป็นต้นแบบ v0 (ต่อ)
+
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
 |---|---|---|
 | <img src="img/steps/s11/s11-place-1-palette-eva.webp" alt="ชิ้น Eva Kit และ reTerminal บนพื้นของ Scene" style="height:36px;filter:none"> | **กิจกรรม 1 วางบอร์ดใน Scene แล้วดูค่าสด** ไฟล์ <code>esi-board-live.bentoscene</code> กับตัวอย่าง Eva Kit และ reTerminal บน Emulator | เจ้าของโรงงานเห็นค่าจากเครื่องบนผังหน้างาน ไม่ต้องเดินไปดูที่เครื่อง |
@@ -191,6 +197,12 @@ Embedded Systems Integration คาบ 11 / 15
 | <img src="img/course/s10-f1-emu.webp" alt="BENTO Emulator บอร์ด reTerminal ป้าย Eva และปุ่ม F1" style="height:36px;filter:none"> | **กิจกรรม 3 ดูค่าของ Eva Kit บนจอ reTerminal แล้วกด F1 รับทราบ** <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_reterminal_eva_link.py" target="_blank"><code>s11_reterminal_eva_link.py</code></a> บน <code>hmi-machine-control-scene-mid</code> หรือ <code>hmi-elder-care-scene-basic</code> | คนคุมเครื่องเห็นเตือนจากอุปกรณ์หน้างานบนจอเดียว แล้วกดรับทราบ |
 | <img src="img/course/s10-pos-door-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass ภารกิจประตูตู้แช่เปิดค้าง" style="height:36px;filter:none"> | **กิจกรรม 4 ตรวจซ้ำด้วยภารกิจของ Scene หลังรวมระบบ** ภารกิจ <code>fridge_door</code> ของ <code>hmi-pos-scene-basic</code> (รันเดี่ยวใน Emulator ผ่าน) | เพิ่มโค้ดใหม่แล้วของเดิมต้องไม่พัง |
 | <img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน (ตัวอย่างจากคาบ 7)" style="height:36px;filter:none"> | **งานรวม ทำให้จอบอกว่า Eva เงียบ ไม่ใช่ปกติ** ภารกิจ <code>stale_gauge</code> (<code>hmi-environment-scene-mid</code>) และ <code>fail_safe_soil</code> (<code>hmi-farm-scene-mid</code>) ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, <code>stale_not_normal</code> (<code>hmi-healthcare-scene-mid</code>) ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (ตัว mid อ่านและรันใน Emulator เท่านั้น) | ทุ่นวัดน้ำท่วมหรือตู้เก็บยาที่หยุดส่งค่า ต้องขึ้น "ไม่มีข้อมูล" ห้ามขึ้น 0 หรือปกติ ส่วนดินเงียบต้องหยุดรดน้ำ |
+
+---
+
+<style scoped>section table{font-size:.58em} section td,section th{padding:2px 8px}</style>
+
+## วันนี้ทำอะไร: วางบอร์ดใน Scene ดูค่าสด แล้วรวมเป็นต้นแบบ v0 (ต่อ 2)
 
 <div class="timeline">
 <div style="flex:10;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
@@ -287,6 +299,10 @@ Embedded Systems Integration คาบ 11 / 15
 </div>
 </div>
 
+---
+
+## กิจกรรม 1 (2/5) หาชิ้น reTerminal แล้วเลือกโหมด Emulator บนเครื่องเดียวกัน (ต่อ)
+
 <div class="think" style="font-size:.66em;margin:.2em 0"><b>อธิบาย 2 นาที:</b> บอกเพื่อนว่าการ์ด 3 ใบของตัวช่วย (Emulator บนเครื่องเดียวกัน, บอร์ดจริงใน Wi-Fi เดียวกัน, ห้องร่วม) ต่างกันที่ใครต่อกับใคร และทำไมวันนี้ใช้ใบแรกใบเดียว</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> กิจกรรม 1 ใช้โหมด 1 อย่างเดียว อย่ากด <b>จับคู่ BENTO IDE</b> ในแผง <b>แชร์และจับคู่</b> ถ้าจับคู่ ตัวอย่างจะส่งไปใต้ <code>esi/dev/&lt;ชื่อ&gt;/</code> แต่ชิ้นในไฟล์นี้ฟัง <code>esi/eva1/state</code> กับ <code>esi/rt1/state</code> จึงค้าง 0</div>
@@ -362,6 +378,10 @@ Embedded Systems Integration คาบ 11 / 15
 </div>
 </div>
 
+---
+
+## กิจกรรม 1 (5/5) ทำเอง: วางชิ้น Eva Kit ในหน้างานของทีม แล้วบันทึก (ต่อ)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เปิดกลับแล้วชิ้นหาย แปลว่ายังไม่ได้บันทึก ทำข้อ 3 ใหม่ ไฟล์ <code>esi-board-live.bentoscene</code> ใช้ถึงกิจกรรม 1 เท่านั้น กิจกรรม 2 ถึงงานรวมทำบนโปรเจกต์ทีม ต้องจับคู่ใหม่และวาง 5 บรรทัดของโปรเจกต์นี้</div>
 
 ---
@@ -407,12 +427,21 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 <li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วใน BENTO IDE กด <b>Examples</b> แล้วค้น <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> (หรือกดลิงก์นี้) แล้วกด <b>Open in Python</b></span></li>
 <li><span>พิมพ์ <code>USERNAME</code> กับ <code>PASSWORD</code> ของบัญชีห้องเรียนที่บรรทัด 21–22 (ชื่อจากหน้า /me รหัสจากบัตร) หลังรันให้คืนเป็นข้อความเดิมก่อนบันทึกหรือส่งงาน</span></li>
 <li><span>กด <b>Run on Emulator</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น: ชื่อเดิมกลับมาใช้ได้เมื่อบอกลาก่อนออก (ต่อ)
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 3">
 <li><span>อ่านห้าบรรทัดบนจอ: ต่อ ส่ง ตัด ต่อกลับชื่อเดิม ส่งหลังตัด</span></li>
 <li><span>อ่านบรรทัดล่าง ชื่อว่างเมื่อไร</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ใส่บัญชีแล้ว: ห้าขั้นเป็นสีเขียว และ "ชื่อ … ว่างทันทีหลังบอกลา" (<code>disconnect()</code>) แล้วต่อกลับด้วยชื่อเดิมได้ ยังไม่ใส่บัญชี: ขั้น 1 ขึ้น "ต่อ broker ไม่ได้" แล้วหยุด (ปกติ ยังไม่ใช่โค้ดพัง)</div>
 <p style="font-size:.7em;margin:.3em 0"><b>กติกาข้อ 4</b> client id ไม่เกิน 23 ไบต์ ใช้ได้ A-Z a-z 0-9 <code>_</code> <code>-</code> จับคู่แล้ว <b>client id ต้องเท่ากับชื่อที่จับคู่</b> ไม่อย่างนั้น Scene ไม่ให้เข้า สองตัวใช้ id เดียวกัน ตัวเก่าถูกเตะออก <b>ผลัดกันหลุดทั้งคาบ</b></p>
-</div>
 </div>
 
 ---
@@ -631,7 +660,15 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีลูกบิดในแผง แปลว่าเลือกบอร์ดผิด ต้องเป็น <b>PSoC Edge Eval Kit</b> (reTerminal ไม่มีลูกบิด)</div>
 
 ---
+
 ## กิจกรรม 2 (3/4) ถ้ามีบอร์ด: จับคู่ Eva Kit กับ Scene
+
+<p style="font-size:.64em;margin:.1em 0"><b>เปลี่ยนทาง</b> กิจกรรม 1 ใช้โหมด 1 ไม่จับคู่ ตั้งแต่หน้านี้ใช้ <b>แชร์และจับคู่</b> บอร์ดหรือ Emulator ที่จับคู่แล้วส่งใต้ <code>&lt;PREFIX&gt;dev/&lt;ชื่อที่จับคู่&gt;/</code> (ไฟล์กิจกรรม 1 คือ <code>esi/dev/&lt;ชื่อ&gt;/</code>) ชิ้นที่วางใน Scene 0.7.3 จึงค้าง 0 ค่าของหน้านี้ดูที่แผงข้อความ MQTT</p>
+<p style="font-size:.66em;margin:.1em 0"><b>ก่อนเริ่ม</b> Eva Kit ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊กแล้ว (การ์ด <b>Wi-Fi Setting</b> บนจอบอร์ด) ป้ายใต้แถบบนของ Scene เขียน <b>แชร์แล้ว</b> ไม่มี Eva Kit: ใช้ผลจากหน้า "กิจกรรม 2 (2/4) ส่งค่าลูกบิดบน Emulator"</p>
+
+---
+
+## กิจกรรม 2 (3/4) ถ้ามีบอร์ด: จับคู่ Eva Kit กับ Scene (ต่อ)
 
 <div class="play">
 <div>
@@ -639,8 +676,6 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="credit">ภาพจาก BENTO Scene (ขยายจากรายการ บอร์ด) ผ่านแล้วต้องเห็นชื่อ Eva Kit ของคุณตรงนี้</div>
 </div>
 <div>
-<p style="font-size:.64em;margin:.1em 0"><b>เปลี่ยนทาง</b> กิจกรรม 1 ใช้โหมด 1 ไม่จับคู่ ตั้งแต่หน้านี้ใช้ <b>แชร์และจับคู่</b> บอร์ดหรือ Emulator ที่จับคู่แล้วส่งใต้ <code>&lt;PREFIX&gt;dev/&lt;ชื่อที่จับคู่&gt;/</code> (ไฟล์กิจกรรม 1 คือ <code>esi/dev/&lt;ชื่อ&gt;/</code>) ชิ้นที่วางใน Scene 0.7.3 จึงค้าง 0 ค่าของหน้านี้ดูที่แผงข้อความ MQTT</p>
-<p style="font-size:.66em;margin:.1em 0"><b>ก่อนเริ่ม</b> Eva Kit ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊กแล้ว (การ์ด <b>Wi-Fi Setting</b> บนจอบอร์ด) ป้ายใต้แถบบนของ Scene เขียน <b>แชร์แล้ว</b> ไม่มี Eva Kit: ใช้ผลจากหน้า "กิจกรรม 2 (2/4) ส่งค่าลูกบิดบน Emulator"</p>
 <ol class="steps">
 <li><span>ใน BENTO IDE กด <b>Connect</b> แล้วเลือกพอร์ต <b>KitProg3</b> (ต่อสาย USB ไว้แล้ว)</span></li>
 <li><span>ใน Scene กดป้าย <b>แชร์แล้ว</b> แล้วกด <b>จับคู่บอร์ด</b></span></li>
@@ -691,11 +726,20 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <ol class="steps" style="font-size:.74em">
 <li><span>คัดลอก <code>sessions/s12-mobile-app/app-template/</code> เป็น <code>my-app</code> (macOS: <code>rsync -a sessions/s12-mobile-app/app-template/ my-app/</code> Windows: คัดลอกใน File Explorer แล้วเปลี่ยนชื่อ)</span></li>
 <li><span>ใน <code>my-app/app.js</code> แก้ <code>url</code> ของบรรทัด <code>scene:</code> ให้ตรงกับบรรทัด <b>WebSocket:</b> ในแผง <b>ต่อบอร์ด</b> (①) แล้วบันทึก</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 (1/4) เปิดหน้าแอปส่งต่อ แล้วตรวจการจับคู่ reTerminal (ต่อ)
+
+<div class="play" style="display:block">
+<ol class="steps" style="font-size:.74em;counter-reset:st 2">
 <li><span>ใน <code>my-app</code> พิมพ์ <code>python3 -m http.server 8000</code> (Windows PowerShell: <code>py -m http.server 8000</code>) แล้วเปิด Chrome ที่ <code>http://localhost:8000/?mode=scene&amp;prefix=&lt;คำนำหน้า&gt;&amp;device=eva-07&amp;ret=ret-07</code> เปิดค้างไว้จนจบงานรวม</span></li>
 <li><span>(โค้ชสาธิต) ② reTerminal ต้องจับคู่เป็น <b>ผู้ควบคุม (สั่งงานได้)</b> ติ๊ก <code>&lt;PREFIX&gt;gateway/status</code> และหัวข้อคำสั่งของตัวอย่างสาย (เช่น <code>elder/alarm/ack</code>) ในกล่อง <b>ให้บอร์ดสั่งงานที่หัวข้อเหล่านี้ได้</b> หัวข้อของ Eva ไม่ต้องติ๊ก</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ป้ายบนหัวแอปเขียน <b>ส่งต่อให้ reTerminal: เปิด</b> (โค้ชสาธิต) ชื่อ reTerminal และ Eva Kit อยู่ในรายการบอร์ดพร้อมกัน</div>
-</div>
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายเขียน <b>ปิด</b> ตรวจว่า <code>http.server</code> ยังรันอยู่ และ <code>url</code> ตรงกับบรรทัด <b>WebSocket:</b> ติ๊กหัวข้อไม่ครบ reTerminal จะถูกตัดตอนกดสั่ง ให้จับคู่ใหม่ (ไม่มีบอร์ด: ดูภาพซ้ายแล้วชี้ว่าต้องติ๊กหัวข้อไหน)</div>
@@ -792,9 +836,14 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 </div>
 </div>
 
+---
+
+## กิจกรรม 4 ตรวจซ้ำด้วยภารกิจของ Scene หลังรวมระบบ (ต่อ)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① เคยผ่านแต่ตอนนี้ไม่ผ่าน มักเพราะลูปช้าจนอ่าน MQTT ไม่ทัน เรียก <code>listen()</code> หลัง subscribe ทุกครั้ง ② ข้อ 2 FAIL แปลว่า topic ไม่ได้ขึ้นต้นด้วย <code>PREFIX +</code> ③ ข้อ 5 FAIL แปลว่าป้ายเริ่มต้นไม่มี "ยังไม่มีข้อมูล / No data yet"</div>
 
 ---
+
 ## งานรวม (1/2) สาธิตต้นแบบ v0: เตรียมแล้วทำให้เกิดเหตุ 2 ทาง
 
 <div class="play">
@@ -815,9 +864,14 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 </div>
 </div>
 
+---
+
+## งานรวม (1/2) สาธิตต้นแบบ v0: เตรียมแล้วทำให้เกิดเหตุ 2 ทาง (ต่อ)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ใช้เวลาเกิน 2 นาที ให้ซ้อมคนเดียวอีกรอบแล้วดูว่าขั้นไหนช้า เหตุที่ค่อย ๆ ไต่ขึ้นช้าเกินไป เลือกเหตุที่เห็นผลเร็ว</div>
 
 ---
+
 ## งานรวม (2/2) ต้นแบบ v0: ตัดสาย รีเซ็ต แล้วชี้เส้นทาง
 
 <div class="play">
@@ -836,6 +890,10 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 </div>
 </div>
 
+---
+
+## งานรวม (2/2) ต้นแบบ v0: ตัดสาย รีเซ็ต แล้วชี้เส้นทาง (ต่อ)
+
 <div class="tip">① ซ้อมคนเดียว 1 รอบพร้อมจับเวลา ② ขั้นไหนพัง บอกได้ว่าพังตรงไหนและเห็นจากแถวไหน ยังนับว่าเข้าใจระบบ ③ ให้เพื่อนสายเดียวกันช่วยดูแผงข้อความระหว่างซ้อม</div>
 
 ---
@@ -846,6 +904,10 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 <figure><img src="img/steps/s11/s11-pvg-poor.webp" alt="จอ Emulator โปรไฟล์ Eva Kit ขึ้น 25 (เลข 1) กับโปรไฟล์ reTerminal ขึ้น 80 (เลข 2) ไม่มีป้ายบอกสถานะสาย" style="max-height:190px"><figcaption><b>ก่อน</b> จอ Eva Kit กับจอ reTerminal ขึ้นเลขไม่ตรงกัน แต่ไม่มีจอไหนบอกว่าเลขไหนเก่า (ภาพประกอบจากการรัน Emulator สองครั้ง ใช้ตัวอย่างที่ตัดป้ายบอกสายออกสี่อย่าง ไม่ใช่ตัวอย่างต้นฉบับ)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-pvg-good.webp" alt="จอ aiot-s12-05-hmi-survives-offline บน Emulator เลข 1 ป้าย net: offline และตัวนับ ส่งไม่ออก เลข 2 ป้าย MQTT: ออฟไลน์" style="max-height:190px"><figcaption><b>หลัง</b> <code>aiot-s12-05-hmi-survives-offline</code> จอยังวาดค่าต่อ ป้าย <b>net</b> กับตัวนับ <b>ส่งไม่ออก</b> บอกว่าค่านี้ออกไปแล้วหรือยัง</figcaption></figure>
 </div>
+
+---
+
+## จอแย่ vs จอดี: เลขค้างที่ไม่บอก กับจอที่บอกว่าค่ายังออกไม่ได้ (LVGL ขั้น 9) (ต่อ)
 
 <div class="cols">
 <div class="c45">
@@ -883,6 +945,10 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 <div class="credit">ภาพจาก BENTO Emulator, <a href="https://ide.bentoedge.com/?example=hmi-ai-machine-vibration" target="_blank">hmi-ai-machine-vibration</a>, <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank">aiot-s12-04-heartbeat-and-alert</a>, <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank">aiot-s04-13-confirm-before-acting</a></div>
 
+---
+
+## ความสามารถเพิ่มเติม (ไม่บังคับ) และลองต่อเอง (ต่อ)
+
 <div class="tip"><b>ลองต่อเอง</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-appliances-scene-basic" target="_blank"><code>hmi-appliances-scene-basic</code></a> กด <b>Run on Emulator</b> แล้วดูว่าหน้างานเครื่องใช้ไฟฟ้าส่งค่าอะไรเข้า Scene และวางชิ้นของ Eva Kit ไว้ตรงไหนได้บ้าง</div>
 
 ---
@@ -891,12 +957,20 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 <div class="quest"><b class="lv">ผสมจริง + จำลอง</b> บอร์ด Eva สั่งอุปกรณ์จำลองของระบบ<br><b>ทำ:</b> ภารกิจกลุ่มเครื่องจักร <code>curtain_stop</code> (ดูผลกับโค้ช) ใช้ Eva Kit สั่งเครื่องจำลองหยุด สายอื่นหาภารกิจที่ Eva สั่งได้ในตารางสนามของฉัน แล้วชี้ว่าอุปกรณ์ไหนในระบบเป็นของจำลอง ไม่มีบอร์ด: ใช้ Eva Kit ใน Emulator แทน<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าอุปกรณ์ไหนถูกสั่ง และป้ายอุปกรณ์นั้นยังเป็น <b>จำลอง</b> ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
 
+---
+
+## ผสมจริง + จำลอง ขั้น B และโบรกเกอร์ห้องเรียน broker.bentoedge.com (ต่อ)
+
 <div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> ค่าเริ่มต้นของคาบนี้: Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ไม่ต้องพิมพ์ broker (หน้าแอปคาบ 12 ใช้โหมด <code>class</code> ได้)<br><b>ทางเลือก ส่ง Eva Kit เข้า <code>broker.bentoedge.com</code> ด้วย TLS พอร์ต <code>8886</code>:</b> เตรียมชื่อผู้ใช้จากหน้า <code>/me</code> กับรหัสผ่านบนบัตร (รหัสหาย กด <b>ขอรหัสผ่าน MQTT ใหม่</b> ที่ <code>/me</code> รหัสใหม่แสดงครั้งเดียว รหัสเก่าใช้ไม่ได้) Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป ไม่มีบอร์ด: ข้ามส่วนนี้ได้
 <ol style="margin:.2em 0 .2em 1.2em">
 <li>ใน <code>s11_eva_field_node.py</code> เปลี่ยน <code>USE_CLASS_BROKER = False</code> เป็น <code>True</code> แล้วกด <b>Program to Device</b></li>
 <li>จอ Eva Kit ขึ้นฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> แตะช่อง <b>ชื่อผู้ใช้</b> พิมพ์ชื่อผู้ใช้ แตะช่อง <b>รหัสผ่าน</b> พิมพ์รหัสผ่าน แล้วแตะ <b>เชื่อมต่อ</b></li>
 </ol>
 <b>ผ่านเมื่อ:</b> บอกได้ว่าข้อมูลของทีมวิ่งผ่าน broker ไหน (ส่งเข้า <code>bento/&lt;ชื่อผู้ใช้&gt;/elder/dev/&lt;ชื่อบอร์ด&gt;/...</code>) รหัสผิด จอขึ้น "ต่อไม่ได้ รหัสผิดหรือไม่มีสิทธิ์ รันใหม่" ลองได้ครั้งเดียวต่อรหัสที่พิมพ์ ให้กด <b>Program to Device</b> ใหม่</div>
+
+---
+
+## ผสมจริง + จำลอง ขั้น B และโบรกเกอร์ห้องเรียน broker.bentoedge.com (ต่อ 2)
 
 <div class="tip" style="font-size:.66em">ทางหลักคือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ใช้ได้กับ Eva Kit reTerminal โมดูล MQTT ใช้พอร์ต <code>1884</code> (ไม่เข้ารหัส) โค้ชบอกค่าที่ใช้ Eva Kit เฟิร์มแวร์เก่ากว่า 1.13.4 ใช้ทางสำรอง <code>1884</code> (ไม่เข้ารหัส) <code>mosquitto</code> และ Python (paho 2) ใช้ได้ทั้งสองพอร์ต MQTT Explorer ให้ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
