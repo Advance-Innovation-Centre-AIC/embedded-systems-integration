@@ -62,36 +62,81 @@
 - [ ] จะต่อบอร์ดจริงเข้า Scene (ไม่บังคับ ภารกิจตัดสินบน Emulator): ทำตามหัวข้อ [ต่อบอร์ดจริงเข้า Scene](#real-board) (ลองแล้วจริงบน Eva Kit และ reTerminal)
 - [ ] รู้ตัวอย่างระดับกลางของสายตัวเอง (ตาราง 4.0)
 - [ ] **reTerminal:** จับคู่ BENTO IDE กับบอร์ดด้วย BENTO PIN แล้วลง `hmi-pos-scene-basic` (ทำครั้งเดียวต่อคาบ บอร์ดมีปัญหา: ข้ามได้ ใช้ Emulator กับตัวอย่างเดียวกัน ขั้นนี้สอนเต็มในคาบ 6 สไลด์ "กิจกรรม 1 ขั้น 2: จับคู่ reTerminal กับ BENTO IDE ด้วย PIN")
-  1) ใน BENTO IDE ที่ **Welcome** เลือกการ์ด **BENTO RPi (reTerminal)** กด **Examples** ค้น `hmi-pos-scene-basic` กด **Open in Python**
-  2) กด **Program to Device** IDE ขึ้นการ์ด **Program your BENTO RPi** พร้อมรหัส PIN หมดอายุใน 2 นาที
-  3) ที่จอ reTerminal เปิด **Settings** เลือก **BENTO IDE** แตะตัวเลขใส่รหัสจากการ์ด
-  4) จอ reTerminal ถาม **Enter your BENTO PIN** ใส่ PIN ของเจ้าของบอร์ดเอง (โค้ชบอก ไม่ต้องจดลงใบงานหรือถ่ายภาพ) แล้วกด **OK**
-  5) IDE ขึ้นการ์ด **Is this your board?** ถ้าใช่บอร์ดของเรากด **Yes**
-  6) ดูแผง **TERMINAL** รอจนขึ้น **Upload Successful** แล้วดูจอ reTerminal
+  - ทำตามหัวข้อ [1ข ลง reTerminal ทีละคลิก](#rt-steps) โดยค้น `hmi-pos-scene-basic`
 
      <img src="../../slides/img/course/rt_board_hmi-pos-scene-basic.webp" alt="จอ reTerminal ตัวอย่าง hmi-pos-scene-basic ร้านกาแฟสาขา ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" width="480">
-
+     
      *ภาพจากจอ reTerminal จริงหลัง Program to Device ป้ายมุมล่างซ้าย SIM = ยังไม่ได้ใส่ที่อยู่ Scene*
   - **ควรเห็น:** TERMINAL ขึ้น **Upload Successful** และไม่มี `Traceback` จอ reTerminal ขึ้นร้านกาแฟสาขาตามภาพ ป้ายมุมล่างซ้ายเป็น **SIM  Set SCENE_IP first** TERMINAL มีบรรทัด **Picture memory** บอกขนาดภาพ
   - จับคู่แล้ว ลงตัวอย่างอื่นต่อในคาบเดียวกันได้ด้วย **Program to Device** ไม่ต้องจับคู่ใหม่ TERMINAL อาจไม่โชว์บรรทัดแรก ๆ หลัง `Restarted MicroPython` ให้ดูที่จอบอร์ด หรือกด **Ctrl+C** แล้ว Run ใหม่
 - [ ] **ทุกคนก่อนกิจกรรม 2 (ทำที่ Scene อย่างเดียว ไม่ต้องมีบอร์ด):** เปิด **เซิร์ฟเวอร์ Modbus** ของระบบที่มี PLC (ส่วนเครื่องจักร ฟาร์มผัก หรือสายบรรจุขวด PET) ถ้ายังไม่เปิด กล่อง 5 บรรทัดจะให้ `PLC_PORT = 0` (ขั้นเดิมจากคาบ 7 สไลด์ "เพิ่มเติม A: ต่อ Scene เปิด Modbus ให้ reTerminal")
-  1) กด **ตั้งค่า** มุมขวาบน › **การเชื่อมต่อ** › **ความปลอดภัย** › เลื่อนลงถึง **การเข้าถึง Modbus**
-  2) ช่อง **ระบบ** เลือกระบบของเราเอง ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่
-  3) เปิดสวิตช์ **เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้**
-
-     <img src="../../slides/img/course/s09-modbus-on.webp" alt="บน ปุ่มตั้งค่ามุมขวาบน ล่าง หน้าตั้งค่า การเชื่อมต่อ ความปลอดภัย ช่องระบบเปิดรายการอยู่ ช่องยังขึ้นสายการผลิตบรรจุขวด PET ทั้งที่เปิดส่วนเครื่องจักรโรงงานอยู่ และแถวสวิตช์เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ที่ยังปิด เลข 1 ถึง 3" width="640">
-
-     *เลข 1–3 ในภาพตรงกับขั้น ภาพจาก BENTO Scene 0.6.9 ระบบส่วนเครื่องจักรโรงงาน รายการในช่องระบบเรียงระบบที่มี PLC*
-  4) ช่อง **เพิ่มที่อยู่** ใส่ IP ของ reTerminal แล้วกด **เพิ่ม** (บอร์ดมีปัญหา: ข้ามข้อ 4–7 แล้วอ่านใน Emulator เท่านั้น ตัวอย่างขึ้นป้าย SIM (ค่าจำลอง))
-  5) หน้าต่าง **ยืนยันว่าเป็นเจ้าของ** ใส่ **รหัสลับของเจ้าของ** แล้วกด **ยืนยัน**
-  6) รายการ **เครื่องที่เชื่อมต่อได้** ขึ้น IP นั้นพร้อมปุ่ม **ลบ**
-  7) กด ✕ ปิดหน้าตั้งค่า
-  8) แผง **ต่อบอร์ด** มีช่อง **Modbus TCP** และ **Unit ID** แล้ว คัดลอก 5 บรรทัดใหม่ `PLC_PORT` ในกล่องต้องเท่ากับช่อง Modbus TCP
-
-     <img src="../../slides/img/course/s09-modbus-ip.webp" alt="บนซ้าย รายการเครื่องที่เชื่อมต่อได้มี IP ที่ถูกปิดไว้กับปุ่มลบ และช่องเพิ่มที่อยู่กับปุ่มเพิ่ม บนขวา ปุ่มปิดหน้าตั้งค่า ล่างซ้าย หน้าต่างยืนยันว่าเป็นเจ้าของ ช่องรหัสลับของเจ้าของ ปุ่มยืนยันและยกเลิก ล่างขวา แผงต่อบอร์ดมีช่อง Modbus TCP และ Unit ID และไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 4 ถึง 8" width="640">
-
-     *เลข 4, 6, 7 และ 8 ในภาพตรงกับขั้น (หน้าต่างยืนยันเจ้าของของขั้น 5 ขึ้นหลังกดเพิ่ม) ภาพจาก BENTO Scene 0.6.9 IP ถูกปิดไว้ พอร์ตในภาพ (5020) เป็นของเครื่องที่ถ่าย ของคุณอาจต่างไป*
+  - ทำตามหัวข้อ [เปิดเซิร์ฟเวอร์ Modbus ทีละคลิก](#modbus-on) ใต้รายการนี้
 - [ ] บอร์ดจริง: จับคู่บอร์ดใหม่ถ้าตัวอย่างระดับกลางส่งคำสั่งที่ยังไม่ได้ติ๊ก (ดูหัวไฟล์ของตัวอย่าง เช่น `machine_control/press/order`, `elder/alarm/ack`, `logistics/haccp/ack`)
+
+<a id="modbus-on"></a>
+
+### เปิดเซิร์ฟเวอร์ Modbus ทีละคลิก (ทำก่อนกิจกรรม 2)
+
+**1.** ใน **BENTO Scene** มุมขวาบน กด **ตั้งค่า**
+
+<img src="../../slides/img/steps/s10/st-set_btn-1.webp" alt="ปุ่ม ตั้งค่า มุมขวาบน เลข 1" width="560">
+
+**2.** ใน **BENTO Scene** หน้าตั้งค่า เมนูซ้าย กด **การเชื่อมต่อ**
+
+<img src="../../slides/img/steps/s10/st-set_conn-2.webp" alt="เมนู การเชื่อมต่อ เลข 2" width="560">
+
+**3.** ใน **BENTO Scene** เมนูย่อย กด **ความปลอดภัย**
+
+<img src="../../slides/img/steps/s10/st-set_sec-3.webp" alt="เมนูย่อย ความปลอดภัย เลข 3" width="560">
+
+**4.** ใน **BENTO Scene** เลื่อนลงถึง **การเข้าถึง Modbus**
+
+<img src="../../slides/img/steps/s10/st-mb_head-4.webp" alt="หัวข้อ การเข้าถึง Modbus เลข 4" width="560">
+
+**5.** ใน **BENTO Scene** ช่อง **ระบบ** เลือกระบบของเรา (ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่)
+
+<img src="../../slides/img/steps/s10/st-mb_system-5.webp" alt="ช่อง ระบบ เลข 5" width="560">
+
+**6.** ใน **BENTO Scene** เปิดสวิตช์ **เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้**
+
+<img src="../../slides/img/steps/s10/st-mb_switch-6.webp" alt="สวิตช์ เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ เลข 6" width="560">
+
+**7.** ใน **BENTO Scene** ช่อง **เพิ่มที่อยู่** พิมพ์ IP ของ reTerminal
+
+<img src="../../slides/img/steps/s10/st-mb_ip-7.webp" alt="ช่อง เพิ่มที่อยู่ เลข 7" width="560">
+
+**8.** ใน **BENTO Scene** ข้างช่อง กด **เพิ่ม**
+
+<img src="../../slides/img/steps/s10/st-mb_add-8.webp" alt="ปุ่ม เพิ่ม เลข 8" width="560">
+
+**9.** ใน **BENTO Scene** กล่อง **ยืนยันว่าเป็นเจ้าของ** ใส่ **รหัสลับของเจ้าของ**
+
+<img src="../../slides/img/steps/s10/st-mb_secret-9.webp" alt="ช่อง รหัสลับของเจ้าของ เลข 9" width="560">
+
+**10.** ใน **BENTO Scene** กด **ยืนยัน** (ใช้ได้ 5 นาที)
+
+<img src="../../slides/img/steps/s10/st-mb_confirm-10.webp" alt="ปุ่ม ยืนยัน เลข 10" width="560">
+
+**11.** ใน **BENTO Scene** ดูรายการ **เครื่องที่เชื่อมต่อได้** ต้องมี IP นั้น
+
+<img src="../../slides/img/steps/s10/st-mb_list-11.webp" alt="รายการ เครื่องที่เชื่อมต่อได้ พร้อมปุ่มลบ เลข 11" width="560">
+
+**12.** ใน **BENTO Scene** มุมขวาบนของหน้าตั้งค่า กด ✕
+
+<img src="../../slides/img/steps/s10/st-mb_close-12.webp" alt="ปุ่มปิดหน้าตั้งค่า เลข 12" width="560">
+
+**13.** ใน **BENTO Scene** แผง **ต่อบอร์ด** ดูช่อง **Modbus TCP** และ **Unit ID**
+
+<img src="../../slides/img/steps/s10/st-plc_port-13.webp" alt="ช่อง Modbus TCP และ Unit ID เลข 13" width="560">
+
+**14.** ใน **BENTO Scene** กดไอคอนคัดลอกของกล่อง 5 บรรทัดใหม่
+
+<img src="../../slides/img/steps/s10/st-plc_copy-14.webp" alt="ไอคอนคัดลอกกล่อง 5 บรรทัดที่มี PLC_PORT เลข 14" width="560">
+
+*ภาพจาก BENTO Scene · IP ถูกปิดไว้ · พอร์ตในภาพเป็นของเครื่องที่ถ่าย*
+
+- **ควรเห็น:** หลังข้อ 6 **เวลาในระบบ** กลับไปที่ 08:00 และ `PLC_PORT` ในกล่องเท่ากับช่อง Modbus TCP ไม่ใช่ 0
+- **บอร์ดมีปัญหา:** ทำแค่ข้อ 1–6 แล้วอ่านตัวอย่างใน Emulator ซึ่งขึ้นป้าย SIM (ค่าจำลอง)
 
 > **ระวังเรื่อง Modbus:** Modbus TCP ไม่มีการล็อกอินในตัว ใครเข้าถึงพอร์ตได้ก็สั่งได้ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) และ `modbus-line-overview` **อ่านอย่างเดียว** ส่วน [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) สั่ง coil 0 (ปั๊ม HPU) ที่บรรทัด 762 (หยุดปั๊มเองเมื่อน้ำมันเกิน 69 C) และ 784 (ผู้ควบคุมแตะ) [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) เขียน coil 1 (ปั๊มเติม) ที่บรรทัด 542 เมื่อถังถึง 20 % เปิดและ 57 % ปิด และ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) เขียนเมื่อแตะปุ่มปั๊มหรือ − + (บรรทัด 223 และ 225) การเขียนจากบอร์ดต้องเปิด **ช่วงรีจิสเตอร์ที่เขียนได้** ก่อน ระบบหยุดฉุกเฉินอยู่ที่ตัวเครื่องเสมอ ไม่ย้ายมาเป็นปุ่มบนจอ
 
@@ -101,7 +146,7 @@
 
 ภารกิจไม่ผ่านในรอบแรกเป็นเรื่องปกติ ให้อ่านบรรทัด **ค่าตอนตัดสิน** ในแท็บภารกิจก่อน แล้วแก้ทีละจุด
 
-ทุกกิจกรรมเริ่มด้วย **ทาย** 1 ประโยคก่อนรัน แล้วรัน อ่าน แก้ 1 จุด และทำเอง กิจกรรม 1 บอกทุกขั้น กิจกรรม 2 และ 3 เหลือคำใบ้ กิจกรรม 4 บอกแค่เป้ากับสิ่งที่ต้องได้ ทุกขั้นในสไลด์มีกล่อง **ถ้าไม่เห็นแบบนี้** บอกสาเหตุที่พบบ่อยและวิธีแก้
+ทุกกิจกรรมเริ่มด้วย **ทาย** 1 ประโยคก่อนรัน แล้วรัน อ่าน แก้ 1 จุด และทำเอง ทุกกิจกรรมมีขั้นทีละคลิกพร้อมภาพ ส่วนจะแก้อะไรบนจอ เราเลือกเอง ทุกขั้นในสไลด์มีกล่อง **ถ้าไม่เห็นแบบนี้** บอกสาเหตุที่พบบ่อยและวิธีแก้
 
 ### 4.0 ตารางสายอุตสาหกรรม: ภารกิจ Modbus และตัวอย่างระดับกลาง
 
@@ -129,7 +174,7 @@
 
 *จอ mid บน Emulator: city-ops และ datacenter*
 
-**อ่านใน Emulator เท่านั้น** (เป็นตัวอย่างของ Dev Kit หรือต้องใช้ Modbus ซึ่งไม่มีบน Eva ห้ามลงบน Eva Kit ตัวอย่าง Modbus ลง reTerminal ได้ตามกิจกรรม 2 ข้อ 5 ส่วนตัวอย่างของ Dev Kit อ่านใน Emulator เท่านั้น):
+**อ่านใน Emulator เท่านั้น** (เป็นตัวอย่างของ Dev Kit หรือต้องใช้ Modbus ซึ่งไม่มีบน Eva ห้ามลงบน Eva Kit ตัวอย่าง Modbus ลง reTerminal ได้ตามกิจกรรม 2 ส่วนตัวอย่างของ Dev Kit อ่านใน Emulator เท่านั้น):
 
 | สาย | ตัวอย่าง | ภารกิจ | ผลที่โค้ชรันจริง |
 |---|---|---|---|
@@ -158,39 +203,194 @@
 - **ใช้จริงที่ไหน:** ร้านกาแฟต้องรู้ว่าตู้แช่เปิดค้างก่อนนมเสีย คนเฝ้าระบบเห็นผลจากการ์ดภารกิจแทนการเดา
 - **ตัวอย่าง:** id จากตารางส่วนที่ Eva เปิดได้ (ตัวอย่างจริงที่โค้ชรัน: `hmi-pos-scene-basic` ภารกิจ `fridge_door`)
 - **ทำ:**
-  1) ใน IDE กด **Examples** พิมพ์ id จากตาราง 4.0 กด **Open in Python**
-  2) ที่ Scene กด **เปลี่ยนระบบ** เลือกระบบของสายเรา แผง **ต่อบอร์ด** กด **▸ วิธีต่อบอร์ดใหม่** แล้วกดไอคอน **คัดลอก** ของกล่อง 5 บรรทัด
-  3) วางทับด้วย 5 บรรทัดที่คัดลอกจากแผง **ต่อบอร์ด** ในข้อ 2: ใน IDE ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"` แล้วกดวาง **ตรวจ:** บรรทัดแรกขึ้นต้นด้วย `BROKER =` และมีบรรทัด `PREFIX =` บรรทัดเดียว จากนั้นกด **Run on Emulator** (ภารกิจตัดสินบน Emulator) <!-- emu-ok: c ภารกิจของคาบตัดสินบน Emulator -->
 
-     <img src="../../slides/img/course/s10-pos-board-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ด bento-pos-basic พร้อมคำว่า Connected" width="300">
+#### 1ก ต่อ Emulator เข้ากับระบบ แล้วรันตัวอย่างของสายเรา
 
-     *ต่อได้แล้วจะขึ้นชื่อบอร์ดกับ Connected ภาพจาก BENTO Scene 0.7.3 ตัวอย่างรันใน Emulator ท้ายชื่อบอร์ดเป็นรหัสสุ่ม*
-  4) ลงบอร์ด reTerminal: กด **Program to Device** แล้ว **Replace** (ถ้า IDE ถาม) และ **OK** ที่ **Upload Successful** ([ภาพ 3 ขั้นจาก Eva Kit](#ptd)) ป้ายมุมจอเป็น **SIM** จนกว่าจะต่อ Scene ต่อบอร์ดจริงเข้า Scene ทำตามหัวข้อ [ต่อบอร์ดจริงเข้า Scene](#real-board) (ลองแล้วจริงบน Eva Kit และ reTerminal)
+**1.** ใน **BENTO IDE** หน้า **Welcome** กดการ์ด **BENTO RPi (reTerminal)**
 
-     <img src="../../slides/img/steps/s10/s10-crop-rt-sim-label.webp" alt="มุมล่างของจอ reTerminal ขึ้นป้าย SIM Set SCENE_IP first" width="480">
+<img src="../../slides/img/steps/s10/st-rt_card-1.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 1" width="560">
 
-     *ป้าย SIM = ยังไม่ได้ต่อ Scene (จอ hmi-pos-scene-basic เป็นตัวแทนของทุกสาย)*
-  5) ถ้าจอมีปุ่ม **ส่งสถานะ** ให้แตะ 1 ครั้งตอนระบบยังปกติ
-  6) ที่ Scene เปิดแผงเหตุขัดข้อง กดแท็บ **ภารกิจ** เลือกภารกิจของสายเราตามตาราง ถ้าขึ้น "ภารกิจของระบบนี้เขียนสำหรับ ×N …" กด **ใช้ ×N** แล้วกด **เริ่ม**
-  7) ดูแต่ละข้อเปลี่ยนจาก รอเงื่อนไข เป็น กำลังนับ แล้วเป็น ผ่าน หรือ ไม่ผ่าน และอ่านบรรทัด **ค่าตอนตัดสิน**
+**2.** ใน **BENTO IDE** หน้า **Welcome** มุมขวาบน กด **×**
 
-     <img src="../../slides/img/course/s10-pos-door-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 31.7 s ภารกิจ Chiller door left open" width="640">
+<img src="../../slides/img/steps/s10/st-rt_close-2.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 2" width="560">
 
-     *ภาพจาก BENTO Scene 0.7.3 โค้ชรัน `hmi-pos-scene-basic` ใน Emulator ที่ ×10 Pass = ผ่าน*
+**3.** ใน **BENTO IDE** เปิดลิงก์ตัวอย่างระดับกลางของสายเรา (หน้า "เลือกสายของเรา") ตรวจชื่อสาย
 
-     บอร์ดส่งชื่อคำเตือนอย่างไร (`send()` ของ `hmi-machine-control-scene-mid` บรรทัด 847–848):
+<img src="../../slides/img/steps/s10/st-ide_title-3.webp" alt="หัวหน้าต่างตัวอย่างที่เปิดจากลิงก์ เลข 3" width="560">
 
-     ```python
-     # ① "alarms": a = ชื่อคำเตือน   ② msg = ข้อความที่ส่ง
-     msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),
-            "bar": int(V["bar"]), "oil": _rnd(V["oil"], 1)}
-     ```
+**4.** ใน **BENTO IDE** หน้าต่างตัวอย่าง กด **Open in Python**
 
-     <img src="../../slides/img/steps/s10/s10-crop-dots-send.webp" alt="การ์ดภารกิจไม่ผ่าน เลข 1 ที่ชื่อคำเตือนที่รอ เลข 2 ที่ค่าตอนตัดสิน" width="640">
+<img src="../../slides/img/steps/s10/st-ide_open-4.webp" alt="ปุ่ม Open in Python ของหน้าต่างตัวอย่าง เลข 4" width="560">
 
-     *① ชื่อใน `"alarms": a` คือชื่อที่การ์ดภารกิจรอ ② `msg` ไป `gateway/status` แล้ว Scene อ่านเป็นค่าตอนตัดสิน (ภาพการ์ด fridge_door เป็นตัวแทน)*
+**5.** ใน **BENTO Scene** แถบบนซ้าย กด **เปลี่ยนระบบ**
+
+<img src="../../slides/img/steps/s10/st-sc_change-5.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 5" width="560">
+
+**6.** ใน **BENTO Scene** รายการระบบ กดระบบของสายเรา
+
+<img src="../../slides/img/steps/s10/st-sc_syslist-6.webp" alt="รายการระบบของ Scene เลข 6" width="560">
+
+**7.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กด **▸ วิธีต่อบอร์ดใหม่**
+
+<img src="../../slides/img/steps/s10/st-sc_howto-7.webp" alt="หัวข้อ วิธีต่อบอร์ดใหม่ ในแผงต่อบอร์ด เลข 7" width="560">
+
+**8.** ใน **BENTO Scene** กล่อง 5 บรรทัด กดไอคอนคัดลอก
+
+<img src="../../slides/img/steps/s10/st-sc_copy-8.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 8" width="560">
+
+**9.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
+
+<img src="../../slides/img/steps/s10/st-ide_sel-9.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 9" width="560">
+
+**10.** ใน **BENTO IDE** วาง 5 บรรทัดจากแผง **ต่อบอร์ด** (คัดลอกในข้อ 8) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว
+
+<img src="../../slides/img/steps/s10/st-ide_paste-10.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 10" width="560">
+
+**11.** ใน **BENTO IDE** แถบบน กด **Run on Emulator** <!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
+
+<img src="../../slides/img/steps/s10/st-ide_run-11.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 11" width="560">
+
+**12.** ใน **Chrome** ถ้ามีกล่องขอต่ออุปกรณ์ในเครือข่าย กด **Allow**
+
+<img src="../../slides/img/steps/s10/st-chrome_allow-12.webp" alt="กล่องของ Chrome ขอเข้าถึงอุปกรณ์ในเครือข่าย ปุ่ม Allow เลข 12" width="560">
+
+*ภาพจาก BENTO IDE, BENTO Scene, Chrome · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา*
+
+<img src="../../slides/img/course/s10-pos-board-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ด bento-pos-basic พร้อมคำว่า Connected" width="300">
+
+*ต่อได้แล้วจะขึ้นชื่อบอร์ดกับ Connected ภาพจาก BENTO Scene 0.7.3 ตัวอย่างรันใน Emulator ท้ายชื่อบอร์ดเป็นรหัสสุ่ม*
+
+<a id="rt-steps"></a>
+
+#### 1ข ลง reTerminal ทีละคลิก
+
+**1.** ใน **BENTO IDE** หน้า **Welcome** กดการ์ด **BENTO RPi (reTerminal)**
+
+<img src="../../slides/img/steps/s10/st-rt_card-1.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 1" width="560">
+
+**2.** ใน **BENTO IDE** หน้า **Welcome** มุมขวาบน กด **×**
+
+<img src="../../slides/img/steps/s10/st-rt_close-2.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 2" width="560">
+
+**3.** ใน **BENTO IDE** แถบเครื่องมือ กด **Examples**
+
+<img src="../../slides/img/steps/s10/st-rt_examples-3.webp" alt="ปุ่ม Examples บนแถบเครื่องมือ เลข 3" width="560">
+
+**4.** ใน **BENTO IDE** ช่องค้นหา พิมพ์ id ตัวอย่างที่ลง reTerminal ได้
+
+<img src="../../slides/img/steps/s10/st-rt_search-4.webp" alt="ช่องค้นหาตัวอย่าง เลข 4" width="560">
+
+**5.** ใน **BENTO IDE** กดการ์ดตัวอย่างนั้น
+
+<img src="../../slides/img/steps/s10/st-rt_excard-5.webp" alt="การ์ดตัวอย่าง เลข 5" width="560">
+
+**6.** ใน **BENTO IDE** กด **Open in Python**
+
+<img src="../../slides/img/steps/s10/st-rt_open-6.webp" alt="ปุ่ม Open in Python เลข 6" width="560">
+
+**7.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กดไอคอนคัดลอกของกล่อง 5 บรรทัด
+
+<img src="../../slides/img/steps/s10/st-sc_copy-7.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 7" width="560">
+
+**8.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
+
+<img src="../../slides/img/steps/s10/st-rt_sel-8.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 8" width="560">
+
+**9.** ใน **BENTO IDE** วาง 5 บรรทัดจากแผง **ต่อบอร์ด** (คัดลอกในข้อ 7) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว
+
+<img src="../../slides/img/steps/s10/st-rt_pasted-9.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 9" width="560">
+
+**10.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device**
+
+<img src="../../slides/img/steps/s10/st-rt_ptd-10.webp" alt="ปุ่ม Program to Device เลข 10" width="560">
+
+**11.** ใน **BENTO IDE** อ่าน PIN ใช้ครั้งเดียวบนการ์ด ไปพิมพ์บน reTerminal (**Settings** › **BENTO IDE**)
+
+<img src="../../slides/img/steps/s10/st-rt_pin-11.webp" alt="การ์ด Program your BENTO RPi ที่มี PIN ถูกปิดไว้ เลข 11" width="560">
+
+**12.** ที่จอ **reTerminal** หน้า **Settings** แตะ **BENTO IDE**
+
+<img src="../../slides/img/steps/s10/st-rt_tab-12.webp" alt="แท็บ BENTO IDE ในหน้า Settings ของ reTerminal เลข 12" width="560">
+
+**13.** ที่จอ **reTerminal** แตะตัวเลข ใส่ PIN จากการ์ดในช่อง **PIN from BENTO IDE**
+
+<img src="../../slides/img/steps/s10/st-rt_type-13.webp" alt="ช่อง PIN from BENTO IDE และแป้นตัวเลข เลข 13" width="560">
+
+**14.** ที่จอ **reTerminal** กล่อง **Enter your BENTO PIN** ใส่ PIN เจ้าของบอร์ด (โค้ชบอก ห้ามจดหรือถ่าย)
+
+<img src="../../slides/img/steps/s10/st-rt_bpin-14.webp" alt="กล่อง Enter your BENTO PIN เลข 14" width="560">
+
+**15.** ที่จอ **reTerminal** แตะ **OK**
+
+<img src="../../slides/img/steps/s10/st-rt_ok-15.webp" alt="ปุ่ม OK ของกล่อง PIN เลข 15" width="560">
+
+**16.** ใน **BENTO IDE** การ์ด **Is this your board?** เป็นเครื่องเรา กด **Yes**
+
+<img src="../../slides/img/steps/s10/st-rt_yes-16.webp" alt="การ์ด Is this your board ปุ่ม Yes เลข 16" width="560">
+
+**17.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK**
+
+<img src="../../slides/img/steps/s10/st-upok-17.webp" alt="ปุ่ม OK ของ Upload Successful เลข 17" width="560">
+
+*ภาพจาก BENTO IDE, BENTO Scene, จอ reTerminal · id ในช่องค้นหาของภาพเป็นตัวอย่างหนึ่ง ใช้ id ของเรา · PIN ถูกปิดไว้ · ชื่อเครื่องถูกปิดไว้*
+
+จับคู่ครั้งเดียวต่อคาบ จับคู่แล้วข้ามข้อ 11–16 ป้ายมุมจอเป็น **SIM** จนกว่าจะต่อ Scene: หัวข้อ [ต่อบอร์ดจริงเข้า Scene](#real-board) (ลองแล้วจริงบน Eva Kit และ reTerminal)
+
+<img src="../../slides/img/steps/s10/s10-crop-rt-sim-label.webp" alt="มุมล่างของจอ reTerminal ขึ้นป้าย SIM Set SCENE_IP first" width="480">
+
+*ป้าย SIM = ยังไม่ได้ต่อ Scene (จอ hmi-pos-scene-basic เป็นตัวแทนของทุกสาย)*
+
+<img src="../../slides/img/steps/s10/s10-rt-f1-scene.webp" alt="BENTO Scene ชิ้น reTerminal ของคุณ ปุ่ม F1 เป็น 1 ไฟ USR เป็น 1" width="360">
+
+<img src="../../slides/img/steps/s10/s10-rt-f1-unit.webp" alt="จอ reTerminal ขึ้น linked ปุ่ม F1 สีเขียว หัวข้อ esi/rt1/state" width="480">
+
+*สองภาพนี้เมื่อต่อ Scene แล้ว: ผลของ esi-reterminal-board-to-scene ตัวอย่างอื่นหน้าตาต่างกัน*
+
+#### 1ค ให้ Scene ตัดสินภารกิจแรก
+
+**1.** ใน **Emulator** บนจอตัวอย่าง แตะ **ส่งสถานะ** 1 ครั้งตอนระบบปกติ (ถ้ามีปุ่ม)
+
+<img src="../../slides/img/steps/s10/st-emu_send-1.webp" alt="ปุ่ม ส่งสถานะ บนจอตัวอย่าง เลข 1" width="560">
+
+**2.** ใน **BENTO Scene** แผงล่างขวา กดแท็บ **ภารกิจ**
+
+<img src="../../slides/img/steps/s10/st-ms_tab-2.webp" alt="แท็บ ภารกิจ เลข 2" width="560">
+
+**3.** ใน **BENTO Scene** ถ้าขึ้นปุ่ม **ใช้ ×N** กดปุ่มนั้น
+
+<img src="../../slides/img/steps/s10/st-ms_speed-3.webp" alt="ปุ่ม ใช้ ×N เลข 3" width="560">
+
+**4.** ใน **BENTO Scene** ภารกิจของสายเรา กด **เริ่ม**
+
+<img src="../../slides/img/steps/s10/st-ms_start-4.webp" alt="ปุ่ม เริ่ม ของภารกิจ เลข 4" width="560">
+
+**5.** ใน **BENTO Scene** รอดูแต่ละข้อจนการ์ดสรุปผล
+
+<img src="../../slides/img/steps/s10/st-card_pass-5.webp" alt="การ์ดสรุปผลภารกิจ Pass เลข 5" width="560">
+
+**6.** ใน **BENTO Scene** อ่านบรรทัด **ค่าตอนตัดสิน**
+
+<img src="../../slides/img/steps/s10/st-card_values-6.webp" alt="บรรทัดค่าตอนตัดสิน Values then เลข 6" width="560">
+
+*ภาพจาก BENTO Emulator, BENTO Scene · จอในภาพเป็นของ hmi-pos-scene-basic · ภารกิจในภาพเป็นของระบบอื่น ปุ่มอยู่ที่เดียวกัน · การ์ดในภาพเป็นหน้าจอภาษาอังกฤษของ fridge_door · การ์ดในภาพเป็นหน้าจอภาษาอังกฤษ*
+
+<img src="../../slides/img/course/s10-pos-door-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 31.7 s ภารกิจ Chiller door left open" width="640">
+
+*ภาพจาก BENTO Scene 0.7.3 โค้ชรัน `hmi-pos-scene-basic` ใน Emulator ที่ ×10 Pass = ผ่าน*
+
+บอร์ดส่งชื่อคำเตือนอย่างไร (`send()` ของ `hmi-machine-control-scene-mid` บรรทัด 847–848):
+
+```python
+# ① "alarms": a = ชื่อคำเตือน   ② msg = ข้อความที่ส่ง
+msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),
+       "bar": int(V["bar"]), "oil": _rnd(V["oil"], 1)}
+```
+
+<img src="../../slides/img/steps/s10/s10-crop-dots-send.webp" alt="การ์ดภารกิจไม่ผ่าน เลข 1 ที่ชื่อคำเตือนที่รอ เลข 2 ที่ค่าตอนตัดสิน" width="640">
+
+*① ชื่อใน `"alarms": a` คือชื่อที่การ์ดภารกิจรอ ② `msg` ไป `gateway/status` แล้ว Scene อ่านเป็นค่าตอนตัดสิน (ภาพการ์ด fridge_door เป็นตัวแทน)*
 - **ควรเห็น:** แผง **ต่อบอร์ด** ขึ้นชื่อบอร์ดของตัวอย่างพร้อมคำว่า **Connected** และการ์ดภารกิจสรุปผลอย่างใดอย่างหนึ่ง: **ผ่าน**, **ไม่ผ่าน**, **ยังตัดสินไม่ได้** ตัวอย่างจริงของโค้ช (`hmi-pos-scene-basic` ภารกิจ `fridge_door`) ผ่านทุกข้อใน 31.7 วินาที ส่วนตัว mid ของสายเรา: รันเองแล้วจด
-- **บอร์ดมีปัญหา:** ทำข้อ 1–3 และ 5–7 ด้วย Emulator ได้ครบ ข้ามข้อ 4
+- **บอร์ดมีปัญหา:** ทำ 1ก และ 1ค ด้วย Emulator ได้ครบ ข้าม 1ข
 - **ผ่านเมื่อ:** จดผลที่ขึ้นจริง และอธิบายได้ว่าบอร์ดส่งคำเตือนชื่ออะไรไปที่ `<คำนำหน้า>gateway/status` (ดูได้ในแผงข้อความ MQTT ตัวกรอง บอร์ด) และชี้ฟังก์ชัน `on_<id ของภารกิจ>()` ที่ตัดสินเรื่องนี้ในโค้ดได้
 - **ติดขัด:** ไม่ผ่าน ให้เปิดแถว `gateway/status` ดูว่าชื่อคำเตือนตรงกับที่ภารกิจตรวจไหม หัวไฟล์ของตัวอย่างทุกตัวเขียนชื่อคำเตือนที่ส่งไว้ (เช่น บรรทัด 16 ของ `hmi-pos-scene-mid`)
 
@@ -200,13 +400,75 @@
 - **ใช้จริงที่ไหน:** ระบบเฝ้าระวังที่ชื่อเหตุไม่ตรงกัน จะมองไม่เห็นเหตุจริง ทั้งที่จอยังขึ้นเตือนอยู่
 - **ตัวอย่าง:** [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) ภารกิจ `fridge_door` (โค้ชแก้แล้วรันจริงใน Emulator)
 - **ทำ:**
-  1) เปิดตัวอย่างและทำกิจกรรม 1 ข้อ 1–3 (คัดลอก 5 บรรทัดในข้อ 2 วางทับบรรทัด 1–6 และตรวจในข้อ 3) กด **Run on Emulator** แล้วให้ภารกิจ `fridge_door` ตัดสิน 1 ครั้งโดยยังไม่แก้ <!-- emu-ok: c ภารกิจของคาบตัดสินบน Emulator -->
-  2) กด Ctrl+F ค้น `a.append("fridge_door_open")` แล้วแก้เป็น `a.append("fridge_door_opn")` (ตัวอักษร e หายไป 1 ตัว) (เลขบรรทัด: ก่อนวาง 394 หลังวาง 393)
-  3) กด **Run on Emulator** อีกครั้ง ที่ Scene กด **เริ่ม** ภารกิจ `fridge_door` ใหม่ อ่านบรรทัด **ค่าตอนตัดสิน** <!-- emu-ok: c ภารกิจของคาบตัดสินบน Emulator -->
 
-     <img src="../../slides/img/course/s10-pos-door-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail step 1 the board reports the alarm fridge_door_open did not happen within 4 system min และ Values then gateway.status.alarms has fridge_door_open เป็น false" width="560">
+**1.** ใน **BENTO IDE** หน้า **Welcome** กดการ์ด **BENTO RPi (reTerminal)**
 
-     *ภาพจาก BENTO Scene 0.7.3 โค้ชรันใน Emulator Fail = ไม่ผ่าน Values then = ค่าตอนตัดสิน*
+<img src="../../slides/img/steps/s10/st-rt_card-1.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 1" width="560">
+
+**2.** ใน **BENTO IDE** หน้า **Welcome** มุมขวาบน กด **×**
+
+<img src="../../slides/img/steps/s10/st-rt_close-2.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 2" width="560">
+
+**3.** ใน **BENTO IDE** เปิดลิงก์ [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic)
+
+<img src="../../slides/img/steps/s10/st-ide_title-3.webp" alt="หัวหน้าต่างตัวอย่างที่เปิดจากลิงก์ เลข 3" width="560">
+
+**4.** ใน **BENTO IDE** หน้าต่างตัวอย่าง กด **Open in Python**
+
+<img src="../../slides/img/steps/s10/st-ide_open-4.webp" alt="ปุ่ม Open in Python ของหน้าต่างตัวอย่าง เลข 4" width="560">
+
+**5.** ใน **BENTO Scene** แถบบนซ้าย กด **เปลี่ยนระบบ**
+
+<img src="../../slides/img/steps/s10/st-sc_change-5.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 5" width="560">
+
+**6.** ใน **BENTO Scene** รายการระบบ เลื่อนหาแล้วกด **ร้านกาแฟสาขา**
+
+<img src="../../slides/img/steps/s10/st-sc_sysfind-6.webp" alt="หัวรายการระบบของ Scene เลข 6" width="560">
+
+**7.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กดไอคอนคัดลอกของกล่อง 5 บรรทัด
+
+<img src="../../slides/img/steps/s10/st-sc_copy-7.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 7" width="560">
+
+**8.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
+
+<img src="../../slides/img/steps/s10/st-ide_sel-8.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 8" width="560">
+
+**9.** ใน **BENTO IDE** วาง 5 บรรทัดจากแผง **ต่อบอร์ด** (คัดลอกในข้อ 7) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว
+
+<img src="../../slides/img/steps/s10/st-ide_paste-9.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 9" width="560">
+
+**10.** ใน **BENTO IDE** แถบบน กด **Run on Emulator** <!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
+
+<img src="../../slides/img/steps/s10/st-ide_run-10.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 10" width="560">
+
+**11.** ใน **BENTO Scene** ภารกิจ `fridge_door` กด **เริ่ม** ตัดสิน 1 รอบก่อนแก้
+
+<img src="../../slides/img/steps/s10/st-ms_start-11.webp" alt="ปุ่ม เริ่ม ของภารกิจ เลข 11" width="560">
+
+**12.** ใน **BENTO IDE** บรรทัด 393 (หาด้วย Ctrl+F) แก้ `"fridge_door_open"` เป็น `"fridge_door_opn"`
+
+<img src="../../slides/img/steps/s10/st-alarm_line-12.webp" alt="บรรทัดโค้ดที่ใส่ชื่อคำเตือน เลข 12" width="560">
+
+**13.** ใน **BENTO IDE** แถบบน กด **Run on Emulator** <!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
+
+<img src="../../slides/img/steps/s10/st-ide_run-13.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 13" width="560">
+
+**14.** ใน **BENTO Scene** การ์ดภารกิจ กดเริ่มภารกิจ `fridge_door` อีกครั้ง
+
+<img src="../../slides/img/steps/s10/st-card_again-14.webp" alt="ปุ่มเริ่มภารกิจอีกครั้งบนการ์ด เลข 14" width="560">
+
+**15.** ใน **BENTO Scene** อ่านบรรทัด **ค่าตอนตัดสิน**
+
+<img src="../../slides/img/steps/s10/st-card_values-15.webp" alt="บรรทัดค่าตอนตัดสิน Values then เลข 15" width="560">
+
+*ภาพจาก BENTO IDE, BENTO Scene · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา · แถวร้านกาแฟสาขาอยู่ถัดลงไป ไม่อยู่ในภาพ · ภารกิจในภาพเป็นของระบบอื่น ปุ่มอยู่ที่เดียวกัน · บรรทัดในภาพเป็นของตัวอย่างอื่น (man_trap_FZ2) แสดงรูปแบบเดียวกัน · การ์ดในภาพเป็นหน้าจอภาษาอังกฤษ*
+
+เลขบรรทัดของ `a.append("fridge_door_open")`: ก่อนวาง 394 หลังวาง 393
+
+<img src="../../slides/img/course/s10-pos-door-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail step 1 the board reports the alarm fridge_door_open did not happen within 4 system min และ Values then gateway.status.alarms has fridge_door_open เป็น false" width="560">
+
+*ภาพจาก BENTO Scene 0.7.3 โค้ชรันใน Emulator Fail = ไม่ผ่าน Values then = ค่าตอนตัดสิน*
+
 - **ควรเห็น:** การ์ดขึ้น **ไม่ผ่าน** ข้อ 1 ค่าตอนตัดสินบอกว่า `gateway.status.alarms` ไม่มี `fridge_door_open` และแถบบนของ Scene ขึ้นชื่อที่สะกดผิด `fridge_door_opn`
 - **บอร์ดมีปัญหา:** ไม่กระทบขั้นนี้ ภารกิจตัดสินบน Emulator อยู่แล้ว
 - **ผ่านเมื่อ:** ได้ภาพการ์ดไม่ผ่านของตัวเอง และบอก 1 ประโยคว่าทำไมจอที่ยังเตือนอยู่ถึงไม่ผ่านภารกิจ
@@ -217,43 +479,144 @@
 - **เป้า:** อ่านค่าเดียวกันได้สามที่ คือการ์ดบนภาพ แผงรีจิสเตอร์ PLC และจอ reTerminal ที่อ่านผ่าน Modbus (บอร์ดมีปัญหา: สองที่แรก)
 - **ใช้จริงที่ไหน:** ช่างเทียบตัวเลขบนจอกับตู้ PLC ก่อนเชื่อตัวเลข รู้ว่าช่องไหนเก็บเป็นสิบเท่า
 - **ทาย:** หลังเล่นเหตุถังน้ำต่ำ ค่าในแผงรีจิสเตอร์กับการ์ดบนภาพจะเปลี่ยนพร้อมกันไหม
-- **ก่อนเริ่ม:** สไลด์ "ลองเล่น: เปิดแผงรีจิสเตอร์ PLC ของฟาร์มผัก" และ "เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal: ขั้นเดิมจากคาบ 7"
-- **ลองเล่นก่อน:** ระบบ **ฟาร์มผัก** › แผงรีจิสเตอร์ PLC › แท็บ **ค่าวัด** ทายว่าระดับถัง 599 การ์ดถังจะเขียนเท่าไร
+- **ก่อนเริ่ม:** [เปิดเซิร์ฟเวอร์ Modbus ทีละคลิก](#modbus-on)
+- **ลองเล่นก่อน:** เปิดแผงรีจิสเตอร์ PLC ของฟาร์มผัก ทายว่าระดับถัง 599 การ์ดถังจะเขียนเท่าไร
 
-  <img src="../../slides/img/guide/bs_modbus.webp" alt="หน้าต่าง Scene ระบบฟาร์มผัก แผงรีจิสเตอร์ PLC ด้านขวา และการ์ดถังน้ำ T-101" width="720">
+**1.** ใน **BENTO Scene** แถบบนซ้าย กด **เปลี่ยนระบบ**
 
-  *ช่องระดับถัง 599 ในแผงรีจิสเตอร์ = 59.9 % บนการ์ดถัง T-101 พอร์ตในภาพเป็นของเครื่องที่ถ่าย*
+<img src="../../slides/img/steps/s10/st-sc_change-1.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 1" width="560">
 
-- **ตัวอย่าง:** [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) กับระบบสายบรรจุขวด PET หรือ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) กับระบบฟาร์มผัก (ไม่ขึ้นในช่องค้นหาของ Eva ห้ามลง Eva Kit ลง reTerminal ได้ตามข้อ 5) เปิดเซิร์ฟเวอร์ Modbus ของระบบนั้นตามเตรียมสนามข้อ 3 ก่อน
+**2.** ใน **BENTO Scene** รายการระบบ กด **ฟาร์มผัก**
+
+<img src="../../slides/img/steps/s10/st-sc_syslist-2.webp" alt="รายการระบบของ Scene เลข 2" width="560">
+
+**3.** ใน **BENTO Scene** แถบสถานะ ดูจุดหน้าคำว่า **PLC** ต้องเขียว
+
+<img src="../../slides/img/steps/s10/st-plc_dot-3.webp" alt="จุด PLC บนแถบสถานะ เลข 3" width="560">
+
+**4.** ใน **BENTO Scene** แถบบน เปิดสวิตช์ **แผงช่าง**
+
+<img src="../../slides/img/steps/s10/st-plc_tech-4.webp" alt="สวิตช์ แผงช่าง เลข 4" width="560">
+
+**5.** ใน **BENTO Scene** แผงรีจิสเตอร์ PLC กดแท็บ **ค่าวัด**
+
+<img src="../../slides/img/steps/s10/st-plc_tab-5.webp" alt="แท็บ ค่าวัด ของแผงรีจิสเตอร์ เลข 5" width="560">
+
+**6.** ใน **BENTO Scene** อ่านแถว **ระดับถัง**
+
+<img src="../../slides/img/steps/s10/st-plc_row-6.webp" alt="แถว ระดับถัง ในแผงรีจิสเตอร์ เลข 6" width="560">
+
+**7.** ใน **BENTO Scene** ชี้เมาส์ที่ชื่อแถว ดูชื่อเดิม
+
+<img src="../../slides/img/steps/s10/st-plc_name-7.webp" alt="ชื่อรีจิสเตอร์ที่ให้ชี้เมาส์ เลข 7" width="560">
+
+**8.** ใน **BENTO Scene** หารค่าด้วย 10 เทียบการ์ด **ถังน้ำ T-101** บนภาพ
+
+<img src="../../slides/img/steps/s10/st-plc_card-8.webp" alt="การ์ดถังน้ำ T-101 เลข 8" width="560">
+
+*ภาพจาก BENTO Scene · ภาพบอกจุดที่ชี้ ไม่มีกล่องชื่อเดิม*
+
+<img src="../../slides/img/guide/bs_modbus.webp" alt="หน้าต่าง Scene ระบบฟาร์มผัก แผงรีจิสเตอร์ PLC ด้านขวา และการ์ดถังน้ำ T-101" width="720">
+
+*ช่องระดับถัง 599 ในแผงรีจิสเตอร์ = 59.9 % บนการ์ดถัง T-101 พอร์ตในภาพเป็นของเครื่องที่ถ่าย*
+
+- **ตัวอย่าง:** [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) กับระบบสายบรรจุขวด PET หรือ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) กับระบบฟาร์มผัก (ไม่ขึ้นในช่องค้นหาของ Eva ห้ามลง Eva Kit ลง reTerminal ได้ตามขั้นด้านล่าง) เปิดเซิร์ฟเวอร์ Modbus ของระบบนั้นก่อน
 - **ทำ:**
-  1) เปิดระบบที่มี PLC จุดข้างคำว่า PLC ต้องเป็นสีเขียว ดูช่อง **Modbus TCP** และ **Unit ID** ในแผงต่อบอร์ด
 
-     <img src="../../slides/img/course/s09-plc-connect.webp" alt="แผงต่อบอร์ดของ Scene หลังเปิดเซิร์ฟเวอร์ Modbus จุด PLC สีเขียว ช่อง Modbus TCP 5020 ช่อง Unit ID 1 และกล่อง 5 บรรทัดที่มี PLC_PORT = 5020 เลข 1" width="560">
+**1.** ใน **BENTO Scene** เปิดระบบที่มี PLC จุดหน้าคำว่า **PLC** ต้องเขียว
 
-     *เลข 1 ในภาพตรงกับขั้น พอร์ตในภาพเป็นของเครื่องที่ถ่าย ของคุณอาจต่างไป ภาพจาก BENTO Scene 0.6.9*
-  2) เปิดแผงรีจิสเตอร์ PLC แล้วกดแท็บ **ค่าวัด** (Input, FC4)
-     - อ่านช่องระดับถังหรือขวดดี
-     - ชี้เมาส์ที่ชื่อเพื่อดูชื่อเดิม
+<img src="../../slides/img/steps/s10/st-plc_dot-1.webp" alt="จุด PLC บนแถบสถานะ เลข 1" width="560">
 
-     <img src="../../slides/img/steps/s10/s10-crop-plc-panel.webp" alt="แผงรีจิสเตอร์ PLC แท็บค่าวัด มีคอลัมน์ ที่อยู่ ชื่อ ค่า ความหมาย" width="320">
+**2.** ใน **BENTO Scene** แผง **ต่อบอร์ด** จดช่อง **Modbus TCP** และ **Unit ID**
 
-     *คอลัมน์ **ค่า** คือเลขดิบ คอลัมน์ **ความหมาย** หาร 10 ให้แล้ว (ฟาร์มผัก)*
+<img src="../../slides/img/steps/s10/st-plc_port-2.webp" alt="ช่อง Modbus TCP และ Unit ID เลข 2" width="560">
 
-  3) หาร 10 ถ้าช่องนั้นเก็บเป็นสิบเท่า แล้วเทียบกับการ์ดบนภาพ
-  4) ใน IDE กด **Examples** เปิดตัวอย่าง Modbus (หรือเปิดด้วยลิงก์) กด **Open in Python** แล้วอ่านโค้ด
-  5) ที่ Scene กดไอคอน **คัดลอก** ของกล่อง 5 บรรทัดในแผง **ต่อบอร์ด** ใน IDE ลากเลือกบรรทัด 1–6 ของตัวอย่างจากข้อ 4 (`SCENE_IP = ""` ถึง `PREFIX = "…"`) แล้ววางทับ **ตรวจ:** บรรทัดแรกขึ้นต้นด้วย `BROKER =` และมีบรรทัด `PREFIX =` บรรทัดเดียว กด **Program to Device** ลง reTerminal (ครั้งแรกใส่ BENTO PIN) แล้ว **Replace** (ถ้า IDE ถาม) และ **OK** ที่ **Upload Successful** ([ภาพ 3 ขั้นจาก Eva Kit](#ptd)) แล้วอ่านค่าเดียวกันบนจอ
+**3.** ใน **BENTO Scene** แผงรีจิสเตอร์ PLC กดแท็บ **ค่าวัด**
 
-     <img src="../../slides/img/ex/modbus-register-browser.webp" alt="จอตัวอย่าง modbus-register-browser ตารางรีจิสเตอร์ของ PLC" width="420">
+<img src="../../slides/img/steps/s10/st-plc_tab-3.webp" alt="แท็บ ค่าวัด ของแผงรีจิสเตอร์ เลข 3" width="560">
 
-     *`modbus-register-browser` (สายบรรจุขวด PET) บน Emulator*
+**4.** ใน **BENTO Scene** อ่านช่องระดับถังหรือขวดดี หาร 10 เทียบการ์ดบนภาพ
 
-     <img src="../../slides/img/ex/modbus-tank-pump.webp" alt="จอตัวอย่าง modbus-tank-pump สถานีสูบน้ำ T-201" width="420">
+<img src="../../slides/img/steps/s10/st-plc_row-4.webp" alt="แถว ระดับถัง ในแผงรีจิสเตอร์ เลข 4" width="560">
 
-     *`modbus-tank-pump` (ฟาร์มผัก) บน Emulator*
+**5.** ใน **BENTO IDE** เปิดลิงก์ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (ฟาร์มผักใช้ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump))
 
-  6) เล่นเหตุ 1 อย่าง (เช่น ถังน้ำต่ำ) ดูค่าเปลี่ยนพร้อมกัน แล้วกด **รีเซ็ตระบบ**
+<img src="../../slides/img/steps/s10/st-mod_title-5.webp" alt="หัวหน้าต่างตัวอย่าง modbus-register-browser เลข 5" width="560">
+
+**6.** ใน **BENTO IDE** หน้าต่างตัวอย่าง กด **Open in Python**
+
+<img src="../../slides/img/steps/s10/st-mod_open-6.webp" alt="ปุ่ม Open in Python ของตัวอย่าง Modbus เลข 6" width="560">
+
+**7.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กดไอคอนคัดลอกของกล่อง 5 บรรทัด
+
+<img src="../../slides/img/steps/s10/st-plc_copy-7.webp" alt="ไอคอนคัดลอกกล่อง 5 บรรทัดที่มี PLC_PORT เลข 7" width="560">
+
+**8.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
+
+<img src="../../slides/img/steps/s10/st-rt_sel-8.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 8" width="560">
+
+**9.** ใน **BENTO IDE** วาง 5 บรรทัดจากแผง **ต่อบอร์ด** (คัดลอกในข้อ 7) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว
+
+<img src="../../slides/img/steps/s10/st-rt_pasted-9.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 9" width="560">
+
+**10.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device**
+
+<img src="../../slides/img/steps/s10/st-rt_ptd-10.webp" alt="ปุ่ม Program to Device เลข 10" width="560">
+
+**11.** ใน **BENTO IDE** อ่าน PIN ใช้ครั้งเดียวบนการ์ด ไปพิมพ์บน reTerminal (**Settings** › **BENTO IDE**)
+
+<img src="../../slides/img/steps/s10/st-rt_pin-11.webp" alt="การ์ด Program your BENTO RPi ที่มี PIN ถูกปิดไว้ เลข 11" width="560">
+
+**12.** ที่จอ **reTerminal** หน้า **Settings** แตะ **BENTO IDE**
+
+<img src="../../slides/img/steps/s10/st-rt_tab-12.webp" alt="แท็บ BENTO IDE ในหน้า Settings ของ reTerminal เลข 12" width="560">
+
+**13.** ที่จอ **reTerminal** แตะตัวเลข ใส่ PIN จากการ์ดในช่อง **PIN from BENTO IDE**
+
+<img src="../../slides/img/steps/s10/st-rt_type-13.webp" alt="ช่อง PIN from BENTO IDE และแป้นตัวเลข เลข 13" width="560">
+
+**14.** ที่จอ **reTerminal** กล่อง **Enter your BENTO PIN** ใส่ PIN เจ้าของบอร์ด (โค้ชบอก ห้ามจดหรือถ่าย)
+
+<img src="../../slides/img/steps/s10/st-rt_bpin-14.webp" alt="กล่อง Enter your BENTO PIN เลข 14" width="560">
+
+**15.** ที่จอ **reTerminal** แตะ **OK**
+
+<img src="../../slides/img/steps/s10/st-rt_ok-15.webp" alt="ปุ่ม OK ของกล่อง PIN เลข 15" width="560">
+
+**16.** ใน **BENTO IDE** การ์ด **Is this your board?** เป็นเครื่องเรา กด **Yes**
+
+<img src="../../slides/img/steps/s10/st-rt_yes-16.webp" alt="การ์ด Is this your board ปุ่ม Yes เลข 16" width="560">
+
+**17.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK**
+
+<img src="../../slides/img/steps/s10/st-upok-17.webp" alt="ปุ่ม OK ของ Upload Successful เลข 17" width="560">
+
+**18.** ที่จอ **reTerminal** อ่านค่าเดียวกัน การ์ด **บอร์ดอ่าน PLC** ใน Scene นับเพิ่ม
+
+<img src="../../slides/img/steps/s10/st-mod_screen-18.webp" alt="จอ modbus-register-browser ตารางรีจิสเตอร์ เลข 18" width="560">
+
+**19.** ใน **BENTO Scene** แผงช่าง กดเหตุขัดข้อง 1 อย่าง จดค่าอีกรอบ
+
+<img src="../../slides/img/steps/s10/st-faults-19.webp" alt="ปุ่มเหตุขัดข้องในแผงช่าง เลข 19" width="560">
+
+**20.** ใน **BENTO Scene** กด **รีเซ็ตระบบ** จดค่าอีกรอบ
+
+<img src="../../slides/img/steps/s10/st-reset-20.webp" alt="ปุ่ม รีเซ็ตระบบ เลข 20" width="560">
+
+*ภาพจาก BENTO Scene, BENTO IDE, จอ reTerminal, BENTO Emulator · พอร์ตในภาพเป็นของเครื่องที่ถ่าย · PIN ถูกปิดไว้ · ชื่อเครื่องถูกปิดไว้ · จอตัวอย่าง Modbus ถ่ายจาก Emulator ที่อยู่ถูกปิดไว้ · เหตุในภาพเป็นของระบบที่ถ่าย*
+
+จับคู่แล้วในคาบนี้ ข้ามข้อ 11–16
+
+<img src="../../slides/img/ex/modbus-register-browser.webp" alt="จอตัวอย่าง modbus-register-browser ตารางรีจิสเตอร์ของ PLC" width="420">
+
+*`modbus-register-browser` (สายบรรจุขวด PET) บน Emulator*
+
+<img src="../../slides/img/ex/modbus-tank-pump.webp" alt="จอตัวอย่าง modbus-tank-pump สถานีสูบน้ำ T-201" width="420">
+
+*`modbus-tank-pump` (ฟาร์มผัก) บน Emulator*
+
 - **ควรเห็น:** ในภาพลองเล่น (ฟาร์มผัก) ระดับถัง = 599 และคอลัมน์ความหมายเขียน 59.9 % ตรงกับการ์ดถัง, หลังเล่นเหตุและรีเซ็ต ทั้งสองที่เปลี่ยนไปด้วยกัน, จอ reTerminal ตรงกับสองที่แรก และการ์ด **บอร์ดอ่าน PLC** นับเพิ่ม
-- **บอร์ดมีปัญหา:** กด **Run on Emulator** กับตัวอย่าง Modbus อ่านโค้ดและหน้าจอ (ป้าย SIM = ค่าจำลอง) ข้ามข้อ 5 ทำตารางสองคอลัมน์ (การ์ด, แผง ÷10) แทน
+- **บอร์ดมีปัญหา:** กด **Run on Emulator** กับตัวอย่าง Modbus อ่านโค้ดและหน้าจอ (ป้าย SIM = ค่าจำลอง) แทนข้อ 10–17 ทำตารางสองคอลัมน์ (การ์ด, แผง ÷10) แทน
 - **ผ่านเมื่อ:** ตารางในสมุด 3 แถว คือก่อนเหตุ หลังเหตุ และหลังรีเซ็ต แต่ละแถวมีค่าจากการ์ดกับแผงรีจิสเตอร์ ÷10 ต่างกันไม่เกิน 0.1 (และค่าจากจอ reTerminal)
 - **ติดขัด:** จอขึ้น SIM หรือ "PLC ไม่ตอบ: เปิด Modbus ใน Scene แล้วหรือยัง" แปลว่าเซิร์ฟเวอร์ Modbus ยังปิด ยังไม่ได้เพิ่ม IP ของ reTerminal หรือยังใช้ 5 บรรทัดเก่าที่ `PLC_PORT = 0`
 
@@ -264,32 +627,52 @@
 ### กิจกรรม 3 ตรวจจอตามมาตรฐาน 13 ข้อ ดูเฉพาะข้อที่เปลี่ยน
 - **เป้า:** รู้ว่าตัวอย่างระดับกลางของสายเราได้ผลต่างจากที่ตรวจเองในคาบ 6 ข้อไหน และชี้บรรทัดได้ ความหมายของทั้ง 13 ข้อเรียนเต็มแล้วในคาบ 6 (สไลด์ "มาตรฐาน Smart HMI 13 ข้อ" และ "งานรวม: ตรวจจอของฉันตามมาตรฐาน Smart HMI 13 ข้อ") วันนี้ไม่ทวนทีละข้อ
 - **ทาย:** ตัว mid ของสายเราจะได้ผลต่างจากตัว basic ที่ตรวจในคาบ 6 ข้อไหน
-- **คำใบ้:**
-  1) IDE: ตัวอย่างจากกิจกรรม 1 › ไอคอน **Download .py** (แถวที่สอง ไอคอนแรกทางขวาของปุ่ม Install BENTO) ได้ `main.py`
+- **ทำ:**
 
-     <img src="../../slides/img/course/s09-download-py.webp" alt="แถบเครื่องมือแถวที่สองของ BENTO IDE บอร์ด reTerminal: Program to Device, Install BENTO, ไอคอน Download .py ที่มีเลข 1" width="560">
+**1.** ใน **BENTO IDE** (ตัวอย่างจากกิจกรรม 1) แถบเครื่องมือ กดไอคอน **Download .py** ได้ `main.py`
 
-     *เลข 1 ตรงกับคำใบ้ 1*
+<img src="../../slides/img/steps/s10/st-dl_py-1.webp" alt="ไอคอน Download .py บนแถบเครื่องมือ เลข 1" width="560">
 
-  2) Scene ที่เปิดระบบเดียวกันอยู่: **ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…** › เลือก `main.py`
-  3) วงเฉพาะข้อที่ผลต่างจากคาบ 6 และข้อ 10–13 (ตารางด้านล่าง) แล้วหาบรรทัดในโค้ด 2 ข้อ เช่น ข้อ 2 คือบรรทัด `PREFIX = ...`
+**2.** ใน **BENTO Scene** (ระบบเดียวกัน) แถบบน กด **ไฟล์**
 
-     <img src="../../slides/img/steps/s10/s10-crop-dots-check26.webp" alt="รายงานตรวจ เลข 1 ที่ข้อ 2 เลข 2 ที่ข้อ 6" width="480">
+<img src="../../slides/img/steps/s10/st-file_btn-2.webp" alt="ปุ่ม ไฟล์ บนแถบบน เลข 2" width="560">
 
-     *① บรรทัด `PREFIX = "industry/"` เกี่ยวกับข้อ 2: ทุกหัวข้อต้องขึ้นต้นด้วยค่านี้ ② `if not L["live"]:` เกี่ยวกับข้อ 6: ไม่ส่งค่าจำลองไป Scene (รายงานของ E17.py ระบบ industry เป็นตัวแทน)*
+**3.** ใน **BENTO Scene** เมนู กด **ตรวจ BENTO App ตามมาตรฐาน…**
 
-     บรรทัดจาก `hmi-industry-scene-basic` (ตัว mid เลขบรรทัดต่างไป ให้ค้นชื่อแทน):
+<img src="../../slides/img/steps/s10/st-file_check-3.webp" alt="เมนู ตรวจ BENTO App ตามมาตรฐาน เลข 3" width="560">
 
-     ```python
-     T_LINE = PREFIX + "line/status"  # 89  ข้อ 2 แบบที่อ่านจากโค้ดได้
-     mqtt.subscribe(PREFIX + t)       # 308 ① ข้อ 2 แบบเดียวกับที่รายงานอ่านไม่ได้
-     listen()                         # 294 ② ข้อ 4 อ่านก่อน subscribe ถัดไป
-         if not L["live"]:            # 530 ③ ข้อ 6 ไม่ส่งค่าจำลองไป Scene
-     ```
+**4.** ใน **BENTO Scene** หน้าต่างเลือกไฟล์ เลือก `main.py` ตรวจชื่อไฟล์บนรายงาน
 
-     <img src="../../slides/img/steps/s10/s10-crop-dots-check246.webp" alt="รายงานตรวจ ข้อ 2 FAIL ข้อ 4 PASS ข้อ 6 FAIL เลข 1 ถึง 3" width="640">
+<img src="../../slides/img/steps/s10/st-rep_head-4.webp" alt="หัวรายงานตรวจ บอกชื่อไฟล์ที่เลือก เลข 4" width="560">
 
-     *① `PREFIX + t` และ `*args` ตัวตรวจอ่านไม่ได้ ข้อ 2 จึง FAIL ② `listen()` ทำให้ข้อ 4 PASS ③ ส่งโดยไม่มีตัวบอกว่าต่ออยู่ ข้อ 6 จึง FAIL (เลขบรรทัดในภาพเป็นของ E17.py)*
+**5.** ใน **BENTO Scene** รายงาน วงข้อที่ผลต่างจากคาบ 6 และข้อ 10–13
+
+<img src="../../slides/img/steps/s10/st-rep_rows-5.webp" alt="แถวผล PASS FAIL ของรายงาน เลข 5" width="560">
+
+**6.** ใน **BENTO IDE** ช่องโค้ด หาบรรทัดของ 2 ข้อนั้น จดเลขบรรทัด
+
+<img src="../../slides/img/steps/s10/st-mc_code-6.webp" alt="ช่องโค้ดของ BENTO IDE พร้อมเลขบรรทัด เลข 6" width="560">
+
+*ภาพจาก BENTO IDE, BENTO Scene · ไม่มีภาพหน้าต่างเลือกไฟล์ ภาพแสดงหัวรายงานที่ได้ (ของ E17.py) · รายงานในภาพเป็นของ E17.py · โค้ดในภาพเป็นตัวแทน*
+
+ตัวอย่าง: ข้อ 2 คือบรรทัด `PREFIX = ...`
+
+<img src="../../slides/img/steps/s10/s10-crop-dots-check26.webp" alt="รายงานตรวจ เลข 1 ที่ข้อ 2 เลข 2 ที่ข้อ 6" width="480">
+
+*① บรรทัด `PREFIX = "industry/"` เกี่ยวกับข้อ 2: ทุกหัวข้อต้องขึ้นต้นด้วยค่านี้ ② `if not L["live"]:` เกี่ยวกับข้อ 6: ไม่ส่งค่าจำลองไป Scene (รายงานของ E17.py ระบบ industry เป็นตัวแทน)*
+
+บรรทัดจาก `hmi-industry-scene-basic` (ตัว mid เลขบรรทัดต่างไป ให้ค้นชื่อแทน):
+
+```python
+T_LINE = PREFIX + "line/status"  # 89  ข้อ 2 แบบที่อ่านจากโค้ดได้
+mqtt.subscribe(PREFIX + t)       # 308 ① ข้อ 2 แบบเดียวกับที่รายงานอ่านไม่ได้
+listen()                         # 294 ② ข้อ 4 อ่านก่อน subscribe ถัดไป
+    if not L["live"]:            # 530 ③ ข้อ 6 ไม่ส่งค่าจำลองไป Scene
+```
+
+<img src="../../slides/img/steps/s10/s10-crop-dots-check246.webp" alt="รายงานตรวจ ข้อ 2 FAIL ข้อ 4 PASS ข้อ 6 FAIL เลข 1 ถึง 3" width="640">
+
+*① `PREFIX + t` และ `*args` ตัวตรวจอ่านไม่ได้ ข้อ 2 จึง FAIL ② `listen()` ทำให้ข้อ 4 PASS ③ ส่งโดยไม่มีตัวบอกว่าต่ออยู่ ข้อ 6 จึง FAIL (เลขบรรทัดในภาพเป็นของ E17.py)*
 
 - **ใช้จริงที่ไหน:** ตรวจจอตามรายการก่อนส่งมอบให้ลูกค้า
 - **ควรเห็น:** รายงาน 13 แถว แต่ละแถวขึ้น PASS, FAIL, N/A หรือ ตรวจตอนรัน
@@ -321,13 +704,48 @@
 
 - **ทำได้ด้วย `ui` ที่เรามี:** `.color()` ข้อความของป้าย และเสียง ส่วน style, flex/grid, `lv_timer` และการเลือกฟอนต์ของ LVGL ตัวเต็ม `ui` ไม่มี ให้ดูเป็นแนวคิดจากแผนภาพในสไลด์
 - **ใครวาดจอ:** ลูป Python บนแกน CM33 แค่ฝากคำสั่งลงคิว งานวาดจอบนแกน CM55 แตะ LVGL คนเดียว ส่ง `gateway/status` เสร็จแล้วกลับมา `ui.poll()` ทันที ลูปที่รอเน็ตนานทำให้จอไม่ตอบแตะ
-- **ลองเล่น:** เปิด [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) กด **Open in Python** แล้ว **Run on Emulator** (อ่านใน Emulator เท่านั้น ตัว mid บน reTerminal ยังไม่ได้ลอง) <!-- emu-ok: Emulator-only example --> หาคำบอกสถานะทุกคำบนจอ จดสี แล้ววงคำที่ใช้สีขัดกับหลัก "ปกติเป็นสีเทา" เก็บไว้เป็นตัวเลือกของกิจกรรม 4
+- **ลองเล่น:** หาคำบอกสถานะบนจอตัวอย่างระดับกลาง (อ่านใน Emulator เท่านั้น ตัว mid บน reTerminal ยังไม่ได้ลอง)
   - **ทาย:** คนตาบอดสีดูจอนี้แล้ว จะยังอ่านสถานะออกไหม
-  - **ควรเห็น:** ทุกสถานะมีคำกำกับ เช่น **ปกติ** สีเขียว **SIM** ตามด้วยข้อความสีเหลือง **แผนที่ไม่ตรง (another map)** สีส้ม
 
-  <img src="../../slides/img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด PR-1 มีคำบอกสถานะ ปกติ กำลังอัด แผนที่ไม่ตรง และปุ่มเตือน" width="640">
+**1.** ใน **BENTO IDE** หน้า **Welcome** กดการ์ด **BENTO RPi (reTerminal)**
 
-  *จอที่ใช้หาคำบอกสถานะ ยังไม่ต่อ Scene*
+<img src="../../slides/img/steps/s10/st-rt_card-1.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 1" width="560">
+
+**2.** ใน **BENTO IDE** หน้า **Welcome** มุมขวาบน กด **×**
+
+<img src="../../slides/img/steps/s10/st-rt_close-2.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 2" width="560">
+
+**3.** ใน **BENTO IDE** เปิดลิงก์ [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid)
+
+<img src="../../slides/img/steps/s10/st-ide_title-3.webp" alt="หัวหน้าต่างตัวอย่างที่เปิดจากลิงก์ เลข 3" width="560">
+
+**4.** ใน **BENTO IDE** หน้าต่างตัวอย่าง กด **Open in Python**
+
+<img src="../../slides/img/steps/s10/st-ide_open-4.webp" alt="ปุ่ม Open in Python ของหน้าต่างตัวอย่าง เลข 4" width="560">
+
+**5.** ใน **BENTO IDE** แถบบน กด **Run on Emulator** <!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
+
+<img src="../../slides/img/steps/s10/st-ide_run-5.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 5" width="560">
+
+**6.** ใน **Emulator** มุมบนของจอ จดคำบอกสถานะกับสี
+
+<img src="../../slides/img/steps/s10/st-mc_words-6.webp" alt="คำบอกสถานะมุมบนของจอเครื่องอัด เลข 6" width="560">
+
+**7.** ใน **Emulator** การ์ดน้ำมันและการ์ด PLC จดคำกับสี
+
+<img src="../../slides/img/steps/s10/st-mc_colors-7.webp" alt="การ์ดค่ากับคำสถานะและสี เลข 7" width="560">
+
+**8.** ใน **Emulator** ปุ่มแถวล่าง วงคำที่สีขัดกับหลัก "ปกติเป็นสีเทา"
+
+<img src="../../slides/img/steps/s10/st-mc_buttons-8.webp" alt="ปุ่มแถวล่างของจอเครื่องอัด เลข 8" width="560">
+
+*ภาพจาก BENTO IDE, BENTO Emulator · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา · จอในภาพเป็นสถานะปกติ*
+
+- **ควรเห็น:** ทุกสถานะมีคำกำกับ เช่น **ปกติ** สีเขียว **SIM** ตามด้วยข้อความสีเหลือง **แผนที่ไม่ตรง (another map)** สีส้ม เก็บคำที่สีขัดหลักไว้ใช้ในกิจกรรม 4
+
+<img src="../../slides/img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด PR-1 มีคำบอกสถานะ ปกติ กำลังอัด แผนที่ไม่ตรง และปุ่มเตือน" width="640">
+
+*จอที่ใช้หาคำบอกสถานะ ยังไม่ต่อ Scene*
 
 ### จอแย่ vs จอดี
 - **ก่อน:** [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) ชุดพื้นฐาน จอเครื่องอัดที่ต่อ Scene ได้
@@ -346,23 +764,90 @@
 ### กิจกรรม 4 ปรับจอให้คนหน้างาน: HMI Studio
 - **เป้า:** เปลี่ยนจอ 1 อย่างจากประโยคปัญหาใน Design Thinking คาบ 9 (คนหน้างานต้องรู้อะไร ภายในเวลาเท่าไร) ด้วยภาษาสถานะ เช่น ค่าปกติเป็นสีเทา คำเตือนขึ้นบนสุด ตัวเลขใหญ่พอให้อ่านจากอีกฝั่งห้อง ใช้คำของหน้างาน หรือใส่ป้าย "ยังไม่มีข้อมูล / No data yet" ตอนเริ่ม แล้วให้ Scene ตรวจซ้ำ
 - **ทาย:** แก้จอใน Studio แล้ว 5 บรรทัดที่วางจาก Scene จะยังอยู่ไหม
-- **คำใบ้:** ① ตัวอย่างจากกิจกรรม 1 (หรือตัว basic ของสายตัวเอง) › **Open in HMI Studio** ② คลิกชิ้นบนจอ ③ แก้ที่แผงขวา ④ **Emulator** บนแถบของ Studio ทดสอบกับเหตุเดิม ⑤ **Download .py** › ที่ Scene กด **ตรวจอีกไฟล์** แล้ว **Save Project** เก็บ `.zip` ไว้คาบ 11 ใช้ Studio ไม่คล่อง ทวนที่คาบ 6 สไลด์ "กิจกรรม 3 ขั้น 1: เปิดแถวเดิมใน HMI Studio" และ "บรรทัดเครื่องหมาย: Studio ดูแลตรงไหน ของเราตรงไหน"
+- **ทำ:** (ใช้ตัวอย่างจากกิจกรรม 1 หรือตัว basic ของสายตัวเอง ใช้ Studio ไม่คล่อง ทวนที่คาบ 6 สไลด์ "กิจกรรม 3 ขั้น 1: เปิดแถวเดิมใน HMI Studio" และ "บรรทัดเครื่องหมาย: Studio ดูแลตรงไหน ของเราตรงไหน")
 
-     <img src="../../slides/img/course/s09-studio-edit.webp" alt="HMI Studio บอร์ด BENTO RPi (reTerminal) จอเครื่องอัด PR-1 เลือกป้ายหัวจอ แผงขวาช่องข้อความ และปุ่ม Emulator บนแถบของ Studio เลข 2 ถึง 4" width="640">
+**1.** ใน **BENTO IDE** หน้าต่างตัวอย่างของกิจกรรม 1 (เปิดจากลิงก์เดิม) กด **Open in HMI Studio**
 
-     *เลข 2–4 ในภาพตรงกับคำใบ้ (HMI Studio เปิด hmi-machine-control-scene-mid อ่านใน Emulator เท่านั้น)*
+<img src="../../slides/img/steps/s10/st-ide_studio-1.webp" alt="ปุ่ม Open in HMI Studio ของหน้าต่างตัวอย่าง เลข 1" width="560">
 
-     <img src="../../slides/img/steps/s10/s10-crop-mc-bignum.webp" alt="ส่วนบนของจอเครื่องอัด ตัวเลขแรงดันขนาดใหญ่" width="720">
+**2.** ใน **HMI Studio** บนจอ คลิกชิ้นที่จะแก้
 
-     *ตัวอย่างตัวเลขใหญ่ที่อ่านจากไกลได้ (Emulator)*
+<img src="../../slides/img/steps/s10/st-studio2-2.webp" alt="ชิ้นบนจอที่เลือกใน HMI Studio เลข 2" width="560">
+
+**3.** ใน **HMI Studio** แผงขวา แก้ 1 อย่าง
+
+<img src="../../slides/img/steps/s10/st-studio3-3.webp" alt="แผงแก้ค่าด้านขวา เลข 3" width="560">
+
+**4.** ใน **HMI Studio** แถบบน กด **Emulator** ทดสอบกับเหตุเดิม
+
+<img src="../../slides/img/steps/s10/st-studio4-4.webp" alt="ปุ่ม Emulator บนแถบของ Studio เลข 4" width="560">
+
+**5.** ใน **HMI Studio** กดปิด กลับมาที่ช่องโค้ด
+
+<img src="../../slides/img/steps/s10/st-studio_close-5.webp" alt="ปุ่มปิด HMI Studio เลข 5" width="560">
+
+**6.** ใน **BENTO IDE** แถบเครื่องมือ กดไอคอน **Download .py**
+
+<img src="../../slides/img/steps/s10/st-dl_py-6.webp" alt="ไอคอน Download .py บนแถบเครื่องมือ เลข 6" width="560">
+
+**7.** ใน **BENTO Scene** ท้ายรายงาน กด **ตรวจอีกไฟล์**
+
+<img src="../../slides/img/steps/s10/st-rep_again-7.webp" alt="ปุ่ม ตรวจอีกไฟล์ เลข 7" width="560">
+
+**8.** ใน **BENTO Scene** เลือกไฟล์ใหม่ เทียบผลกับครั้งแรก
+
+<img src="../../slides/img/steps/s10/st-rep_head-8.webp" alt="หัวรายงานตรวจ บอกชื่อไฟล์ที่เลือก เลข 8" width="560">
+
+**9.** ใน **BENTO IDE** แถบเครื่องมือ กด **Save Project** เก็บ `.zip` ไว้คาบ 11
+
+<img src="../../slides/img/steps/s10/st-rt_zip-9.webp" alt="ไอคอน Save Project บนแถบเครื่องมือ เลข 9" width="560">
+
+**10.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device**
+
+<img src="../../slides/img/steps/s10/st-rt_ptd-10.webp" alt="ปุ่ม Program to Device เลข 10" width="560">
+
+**11.** ใน **BENTO IDE** อ่าน PIN ใช้ครั้งเดียวบนการ์ด ไปพิมพ์บน reTerminal (**Settings** › **BENTO IDE**)
+
+<img src="../../slides/img/steps/s10/st-rt_pin-11.webp" alt="การ์ด Program your BENTO RPi ที่มี PIN ถูกปิดไว้ เลข 11" width="560">
+
+**12.** ที่จอ **reTerminal** หน้า **Settings** แตะ **BENTO IDE**
+
+<img src="../../slides/img/steps/s10/st-rt_tab-12.webp" alt="แท็บ BENTO IDE ในหน้า Settings ของ reTerminal เลข 12" width="560">
+
+**13.** ที่จอ **reTerminal** แตะตัวเลข ใส่ PIN จากการ์ดในช่อง **PIN from BENTO IDE**
+
+<img src="../../slides/img/steps/s10/st-rt_type-13.webp" alt="ช่อง PIN from BENTO IDE และแป้นตัวเลข เลข 13" width="560">
+
+**14.** ที่จอ **reTerminal** กล่อง **Enter your BENTO PIN** ใส่ PIN เจ้าของบอร์ด (โค้ชบอก ห้ามจดหรือถ่าย)
+
+<img src="../../slides/img/steps/s10/st-rt_bpin-14.webp" alt="กล่อง Enter your BENTO PIN เลข 14" width="560">
+
+**15.** ที่จอ **reTerminal** แตะ **OK**
+
+<img src="../../slides/img/steps/s10/st-rt_ok-15.webp" alt="ปุ่ม OK ของกล่อง PIN เลข 15" width="560">
+
+**16.** ใน **BENTO IDE** การ์ด **Is this your board?** เป็นเครื่องเรา กด **Yes**
+
+<img src="../../slides/img/steps/s10/st-rt_yes-16.webp" alt="การ์ด Is this your board ปุ่ม Yes เลข 16" width="560">
+
+**17.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK**
+
+<img src="../../slides/img/steps/s10/st-upok-17.webp" alt="ปุ่ม OK ของ Upload Successful เลข 17" width="560">
+
+*ภาพจาก BENTO IDE, HMI Studio, BENTO Scene, จอ reTerminal · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา · จอในภาพเป็นของตัวอย่างอื่น · ไม่มีภาพหน้าต่างเลือกไฟล์ ภาพแสดงหัวรายงานที่ได้ (ของ E17.py) · PIN ถูกปิดไว้ · ชื่อเครื่องถูกปิดไว้*
+
+<img src="../../slides/img/steps/s10/s10-crop-mc-bignum.webp" alt="ส่วนบนของจอเครื่องอัด ตัวเลขแรงดันขนาดใหญ่" width="720">
+
+*ตัวอย่างตัวเลขใหญ่ที่อ่านจากไกลได้ (Emulator)*
+
 - **ใช้จริงที่ไหน:** ขยายตัวเลขสำคัญให้คนหน้างานอ่านได้จากอีกฝั่งห้อง
-- **ลงบอร์ด reTerminal:** กด **Program to Device** ลง reTerminal (ครั้งแรกใส่ BENTO PIN) แล้ว **Replace** (ถ้า IDE ถาม) และ **OK** ที่ **Upload Successful** ([ภาพ 3 ขั้นจาก Eva Kit](#ptd)) แล้วทดสอบกับเหตุขัดข้องเดิม บอร์ดมีปัญหา: กด **Run on Emulator** ใช้ผลบน Emulator
+- **ลงบอร์ด reTerminal:** ข้อ 10–17 (จับคู่แล้วข้ามข้อ 11–16) แล้วทดสอบกับเหตุขัดข้องเดิม บอร์ดมีปัญหา: กด **Run on Emulator** ใช้ผลบน Emulator
 - **ผ่านเมื่อ:** มีภาพจอก่อนและหลังแก้ ผลตรวจครั้งที่สองไม่มีข้อไหนแย่ลง และบอกได้ 1 ประโยคว่าแก้เพื่อใคร
 - **ติดขัด:** 5 บรรทัดหาย แปลว่าเลือก "แทนที่ด้วย … (เก็บโค้ดเดิมไว้ในประวัติ)" ไป ให้วาง 5 บรรทัดจาก Scene ใหม่ ตัวอย่างไม่มีปุ่ม Open in HMI Studio ให้ใช้ตัว basic ของสายตัวเอง หรือแก้ข้อความในโค้ดตรง ๆ
 
 ### กิจกรรมทางเลือก (แทนกิจกรรม 4): สร้างหน้างานของทีมเอง
 - **เป้า:** ทีมมีโปรเจกต์ Scene ที่ใกล้หน้างานจริง และในนั้นมีชิ้นของฉัน 1 ชิ้นที่มีอุปกรณ์ผูกอยู่
-- **ทำ:** เรียนด้วยกันทั้งทีมได้ แต่ชิ้นที่วางและบอร์ดที่ต่อต้องเป็นงานของแต่ละคน เริ่มจากสำเนาของระบบตามตารางนี้ (ดูหน้า "ลองเล่น: สองสำเนาจากต้นแบบเดียว" ในสไลด์)
+- **ทำ:** เรียนด้วยกันทั้งทีมได้ แต่ชิ้นที่วางและบอร์ดที่ต่อต้องเป็นงานของแต่ละคน เริ่มจากสำเนาของระบบตามตารางนี้ (ลองเล่น [สองสำเนาจากต้นแบบเดียว](#two-copies) ก่อนได้)
 
 | หน้างานจริงแบบนี้ | เริ่มจากสำเนาของ | ชิ้นที่ค้นเจอในโหมดสร้าง | ตัวอย่างที่ใช้ |
 |---|---|---|---|
@@ -370,16 +855,162 @@
 | ร้านแพ็กของขาย มีออเดอร์และการส่งต่อกะ | ศูนย์กระจายสินค้าห้องเย็น | โรงคัดบรรจุ, สายพานลำเลียง และเครื่องอ่านบาร์โค้ด | [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid) |
 | ติดตามแม่พิมพ์ข้ามสถานีในโรงงาน | ส่วนเครื่องจักรโรงงาน | เครื่องฉีดพลาสติก และเครื่องอ่าน RFID (สถานีละ 1 ตัว) | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) (อ่านใน Emulator เท่านั้น) |
 
-  1) ทั้งทีมทำ 1 ไฟล์: **ไฟล์ › โปรเจกต์ Scene ใหม่…** (Shift+Cmd+N หรือบน Windows ใช้ Shift+Ctrl+N) ที่ข้อ 1 เลือก **เริ่มจากระบบที่มีอยู่ (ได้สำเนาใหม่)** ไม่ใช่ฉากเปล่า เพราะสำเนาพาภารกิจและเหตุขัดข้องมาด้วย แล้วเลือกระบบตามตาราง ที่ข้อ 4 ใส่ชื่อไทยและชื่ออังกฤษของหน้างาน แล้วกด **สร้าง**
-  2) กด **B** เข้าโหมดสร้าง วางชิ้นที่ทั้งทีมเห็นตรงกันว่าหน้างานต้องมี กด **B** ออก แล้ว **Cmd+S** (Windows: Ctrl+S) ส่งไฟล์ `.bentoscene` จากโฟลเดอร์ BENTO Scene ใน Documents ให้เพื่อนในทีม
-  3) **งานของฉัน:** เปิดไฟล์บนเครื่องตัวเองด้วย **ไฟล์ › เปิด…** กด **B** วางชิ้นที่ตรงกับจุดที่ฉันดูแลในหน้างานจริง 1 ชิ้น กด **Enter** ตั้งชื่อเป็นคำของหน้างาน
-  4) คลิกชิ้นนั้นให้เลือกไว้ชิ้นเดียว แผง **เพิ่มอุปกรณ์** ขึ้นที่มุมขวาล่าง ติ๊กอุปกรณ์ 1 ตัว แล้วกด **เพิ่มที่เลือก** กด **B** ออก แล้วกด **Cmd+S** (Windows: Ctrl+S)
+**1.** ใน **BENTO Scene** (ทั้งทีมทำ 1 ไฟล์) แถบบน กด **ไฟล์**
 
-     <img src="../../slides/img/guide/p7_farm_s7.webp" alt="โหมดสร้างของฟาร์มผัก เลือกบ่อน้ำ PD-1 แผงเพิ่มอุปกรณ์อยู่มุมขวาล่าง" width="640">
+<img src="../../slides/img/steps/s10/st-file_btn-1.webp" alt="ปุ่ม ไฟล์ บนแถบบน เลข 1" width="560">
 
-     *เลือกชิ้นเดียว (ในภาพ บ่อน้ำ PD-1) แล้วแผง **เพิ่มอุปกรณ์** ขึ้นมุมขวาล่าง*
+**2.** ใน **BENTO Scene** เมนู กด **โปรเจกต์ Scene ใหม่…**
 
-  5) คำนำหน้าหัวข้อเปลี่ยนแล้ว คัดลอก 5 บรรทัดใหม่จากแผง **ต่อบอร์ด** เปิดตัวอย่างในตาราง แล้ววางทับบรรทัด 1–6 (`SCENE_IP = ""` ถึง `PREFIX = "…"`) **ตรวจ:** บรรทัดแรกขึ้นต้นด้วย `BROKER =` และมีบรรทัด `PREFIX =` บรรทัดเดียว บอร์ดจริง: ทำตามหัวข้อ [ต่อบอร์ดจริงเข้า Scene](#real-board) (เส้นทางนี้ยังไม่ได้ลองกับสำเนา) ขณะเปิดโปรเจกต์นี้ ติ๊กหัวข้อของสำเนา (บอร์ดมีปัญหา: กด **Run on Emulator**)
+<img src="../../slides/img/steps/s10/st-file_new-2.webp" alt="เมนู โปรเจกต์ Scene ใหม่ เลข 2" width="560">
+
+**3.** ใน **BENTO Scene** ข้อ 1 เลือก **เริ่มจากระบบที่มีอยู่** ไม่ใช่ฉากเปล่า
+
+<img src="../../slides/img/steps/s10/st-np_copy-3.webp" alt="ตัวเลือก เริ่มจากระบบที่มีอยู่ เลข 3" width="560">
+
+**4.** ใน **BENTO Scene** เลือกระบบต้นแบบตามตาราง
+
+<img src="../../slides/img/steps/s10/st-np_pick-4.webp" alt="ช่องเลือกระบบต้นแบบ เลข 4" width="560">
+
+**5.** ใน **BENTO Scene** ช่องชื่อไทย พิมพ์ชื่อหน้างานของทีม
+
+<img src="../../slides/img/steps/s10/st-np_th-5.webp" alt="ช่องชื่อภาษาไทย เลข 5" width="560">
+
+**6.** ใน **BENTO Scene** ช่องชื่ออังกฤษ พิมพ์ชื่อเดียวกันเป็นอังกฤษ
+
+<img src="../../slides/img/steps/s10/st-np_en-6.webp" alt="ช่องชื่อภาษาอังกฤษ เลข 6" width="560">
+
+**7.** ใน **BENTO Scene** กด **สร้าง**
+
+<img src="../../slides/img/steps/s10/st-np_create-7.webp" alt="ปุ่ม สร้าง เลข 7" width="560">
+
+**8.** ใน **BENTO Scene** แถบบน กด **สร้าง** (หรือปุ่ม B)
+
+<img src="../../slides/img/steps/s10/st-bm_enter-8.webp" alt="ปุ่ม สร้าง บนแถบบน เลข 8" width="560">
+
+**9.** ใน **BENTO Scene** วางชิ้นที่ทั้งทีมเห็นว่าต้องมี
+
+<img src="../../slides/img/steps/s10/st-bm_place-9.webp" alt="ชิ้นที่กำลังวางในโหมดสร้าง เลข 9" width="560">
+
+**10.** ใน **BENTO Scene** กด B ออกจากโหมดสร้าง
+
+<img src="../../slides/img/steps/s10/st-bm_exit-10.webp" alt="แถบโหมดสร้าง ปุ่มออก เลข 10" width="560">
+
+**11.** ใน **BENTO Scene** เมนู **ไฟล์** บันทึก (Cmd+S หรือ Ctrl+S)
+
+<img src="../../slides/img/steps/s10/st-file_save-11.webp" alt="เมนู บันทึก เลข 11" width="560">
+
+**12.** ใน **BENTO Scene** (เครื่องของฉัน) เมนู **ไฟล์** เลือก **เปิด…** ไฟล์ของทีม
+
+<img src="../../slides/img/steps/s10/st-file_open-12.webp" alt="เมนู เปิด เลข 12" width="560">
+
+**13.** ใน **BENTO Scene** แถบบน กด **สร้าง** (หรือปุ่ม B)
+
+<img src="../../slides/img/steps/s10/st-bm_enter-13.webp" alt="ปุ่ม สร้าง บนแถบบน เลข 13" width="560">
+
+**14.** ใน **BENTO Scene** วาง 1 ชิ้นของจุดที่ฉันดูแล
+
+<img src="../../slides/img/steps/s10/st-bm_place-14.webp" alt="ชิ้นที่กำลังวางในโหมดสร้าง เลข 14" width="560">
+
+**15.** ใน **BENTO Scene** กด Enter ตั้งชื่อชิ้นเป็นคำของหน้างาน
+
+<img src="../../slides/img/steps/s10/st-bm_name-15.webp" alt="ช่องชื่อชิ้นที่ตั้งแล้ว เลข 15" width="560">
+
+**16.** ใน **BENTO Scene** คลิกชิ้นนั้นให้เลือกไว้ชิ้นเดียว
+
+<img src="../../slides/img/steps/s10/st-bm_select-16.webp" alt="ชิ้นที่เลือกไว้ชิ้นเดียว เลข 16" width="560">
+
+**17.** ใน **BENTO Scene** แผง **เพิ่มอุปกรณ์** มุมขวาล่าง ติ๊ก 1 ตัว
+
+<img src="../../slides/img/steps/s10/st-bm_tick-17.webp" alt="ช่องติ๊กอุปกรณ์ เลข 17" width="560">
+
+**18.** ใน **BENTO Scene** กด **เพิ่มที่เลือก**
+
+<img src="../../slides/img/steps/s10/st-bm_add-18.webp" alt="ปุ่ม เพิ่มที่เลือก เลข 18" width="560">
+
+**19.** ใน **BENTO Scene** กด B ออกจากโหมดสร้าง
+
+<img src="../../slides/img/steps/s10/st-bm_exit-19.webp" alt="แถบโหมดสร้าง ปุ่มออก เลข 19" width="560">
+
+**20.** ใน **BENTO Scene** กด Cmd+S (Windows: Ctrl+S)
+
+<img src="../../slides/img/steps/s10/st-bm_save-20.webp" alt="ปุ่มบันทึกในโหมดสร้าง เลข 20" width="560">
+
+**21.** ใน **BENTO Scene** แผง **ต่อบอร์ด** คัดลอก 5 บรรทัดของสำเนา (คำนำหน้าเปลี่ยนแล้ว)
+
+<img src="../../slides/img/steps/s10/st-sc_copy-21.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 21" width="560">
+
+**22.** ใน **BENTO IDE** เปิดลิงก์ตัวอย่างในตาราง
+
+<img src="../../slides/img/steps/s10/st-ide_title-22.webp" alt="หัวหน้าต่างตัวอย่างที่เปิดจากลิงก์ เลข 22" width="560">
+
+**23.** ใน **BENTO IDE** หน้าต่างตัวอย่าง กด **Open in Python**
+
+<img src="../../slides/img/steps/s10/st-ide_open-23.webp" alt="ปุ่ม Open in Python ของหน้าต่างตัวอย่าง เลข 23" width="560">
+
+**24.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
+
+<img src="../../slides/img/steps/s10/st-ide_sel-24.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 24" width="560">
+
+**25.** ใน **BENTO IDE** วาง 5 บรรทัดจากแผง **ต่อบอร์ด** (คัดลอกในข้อ 21) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว
+
+<img src="../../slides/img/steps/s10/st-ide_paste-25.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 25" width="560">
+
+**26.** ใน **BENTO Scene** บอร์ดจริง: จับคู่ตามหน้า **ต่อบอร์ดจริงเข้า Scene** ติ๊กหัวข้อของสำเนา (เส้นทางนี้ยังไม่ได้ลองกับสำเนา)
+
+<img src="../../slides/img/steps/s10/st-pair_topic-26.webp" alt="กรอบติ๊กหัวข้อในหน้าต่างจับคู่บอร์ด เลข 26" width="560">
+
+*ภาพจาก BENTO Scene, BENTO IDE · ภาพจากหน้าต่างสร้างโปรเจกต์ ตัวเลือกที่ติ๊กในภาพอาจต่างจากของเรา · ระบบที่เลือกในภาพเป็นตัวอย่าง · ชื่อในภาพเป็นตัวอย่าง · ชิ้นในภาพเป็นตัวอย่าง · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา · หัวข้อในภาพเป็นของระบบ บอร์ดจริงในซีน*
+
+<a id="two-copies"></a>
+
+#### ลองเล่น: สองสำเนาจากต้นแบบเดียว
+
+- **ทาย:** สร้างสำเนาจากต้นแบบเดียวกันสองครั้ง คำนำหน้าหัวข้อจะเหมือนกันไหม
+
+**1.** ใน **BENTO Scene** แถบบน กด **ไฟล์**
+
+<img src="../../slides/img/steps/s10/st-file_btn-1.webp" alt="ปุ่ม ไฟล์ บนแถบบน เลข 1" width="560">
+
+**2.** ใน **BENTO Scene** เมนู กด **โปรเจกต์ Scene ใหม่…**
+
+<img src="../../slides/img/steps/s10/st-file_new-2.webp" alt="เมนู โปรเจกต์ Scene ใหม่ เลข 2" width="560">
+
+**3.** ใน **BENTO Scene** ข้อ 1 เลือก **เริ่มจากระบบที่มีอยู่**
+
+<img src="../../slides/img/steps/s10/st-np_copy-3.webp" alt="ตัวเลือก เริ่มจากระบบที่มีอยู่ เลข 3" width="560">
+
+**4.** ใน **BENTO Scene** เลือกระบบ **ถังน้ำเล็ก**
+
+<img src="../../slides/img/steps/s10/st-np_pick-4.webp" alt="ช่องเลือกระบบต้นแบบ เลข 4" width="560">
+
+**5.** ใน **BENTO Scene** ช่องชื่อไทย พิมพ์ `ถังน้ำของฉัน`
+
+<img src="../../slides/img/steps/s10/st-np_th-5.webp" alt="ช่องชื่อภาษาไทย เลข 5" width="560">
+
+**6.** ใน **BENTO Scene** ช่องชื่ออังกฤษ พิมพ์ `My Tank`
+
+<img src="../../slides/img/steps/s10/st-np_en-6.webp" alt="ช่องชื่อภาษาอังกฤษ เลข 6" width="560">
+
+**7.** ใน **BENTO Scene** กด **สร้าง**
+
+<img src="../../slides/img/steps/s10/st-np_create-7.webp" alt="ปุ่ม สร้าง เลข 7" width="560">
+
+**8.** ใน **BENTO Scene** แผง **ต่อบอร์ด** จด **คำนำหน้าหัวข้อ**
+
+<img src="../../slides/img/steps/s10/st-sc_prefix-8.webp" alt="ช่อง คำนำหน้าหัวข้อ ในแผงต่อบอร์ด เลข 8" width="560">
+
+**9.** ใน **BENTO Scene** กด **ไฟล์** อีกครั้ง แล้วทำข้อ 2–7 ซ้ำด้วยค่าเดิม
+
+<img src="../../slides/img/steps/s10/st-file_btn-9.webp" alt="ปุ่ม ไฟล์ บนแถบบน เลข 9" width="560">
+
+**10.** ใน **BENTO Scene** จดคำนำหน้าของสำเนาที่สอง
+
+<img src="../../slides/img/steps/s10/st-sc_prefix-10.webp" alt="ช่อง คำนำหน้าหัวข้อ ในแผงต่อบอร์ด เลข 10" width="560">
+
+*ภาพจาก BENTO Scene · ภาพจากหน้าต่างสร้างโปรเจกต์ ตัวเลือกที่ติ๊กในภาพอาจต่างจากของเรา · ระบบที่เลือกในภาพเป็นตัวอย่าง · ชื่อในภาพเป็นตัวอย่าง*
+
+- **ควรเห็น:** คำนำหน้าขึ้นต้น `myta` ทั้งคู่ แต่ 4 ตัวท้ายไม่เหมือนกัน และมีไฟล์ `my-tank.bentoscene` กับ `my-tank-2.bentoscene`
+
 - **ควรเห็น:** แถบบนของ Scene เป็นชื่อหน้างานของทีม ชิ้นของฉันอยู่ในภาพ
 - **บอร์ดมีปัญหา:** ใช้ Emulator ได้ครบทุกขั้น
 - **ผ่านเมื่อ:** กล่องระบบที่แถบบนเป็นชื่อหน้างานของทีม ชิ้นของฉันอยู่ในภาพ และหัวข้อ **อุปกรณ์และเซนเซอร์ที่ผูก** ของชิ้นนั้นมีแถวใหม่ reTerminal ขึ้นในรายการบอร์ดของโปรเจกต์นี้ และบอกได้ 1 ประโยคว่าคนหน้างานต้องรู้อะไรจากจุดนั้น
@@ -388,10 +1019,66 @@
 ### งานรวม (ระดับ 5): จอของฉันผ่านกรรมการทั้งสองคน
 - **เป้า:** จอที่ปรับในกิจกรรม 4 ยังผ่านภารกิจจากกิจกรรม 1 และผลตรวจ 13 ข้อไม่แย่ลง
 - **ทำ:** ทำกิจกรรมทางเลือกมา ให้ทำบนหน้างานของทีม ใช้จอจากกิจกรรม 1 แทนจอจากกิจกรรม 4 ภารกิจเดิมติดมากับสำเนาแล้ว ผลตรวจ 13 ข้อครั้งแรกคือของกิจกรรม 3 ครั้งที่สองตรวจบนหน้างานของทีม
-  1) ลงบอร์ด reTerminal: กด **Program to Device** กับจอที่ปรับแล้ว แล้ว **Replace** (ถ้า IDE ถาม) และ **OK** ที่ **Upload Successful** ([ภาพ 3 ขั้นจาก Eva Kit](#ptd)) (ป้าย **LIVE** ขึ้นเมื่อบอร์ดต่อ Scene แล้ว) แล้วกด **Run on Emulator** กับจอเดียวกันให้ภารกิจตัดสิน (ภารกิจตัดสินบน Emulator) <!-- emu-ok: c ภารกิจของคาบตัดสินบน Emulator -->
-  2) ทำข้อ 5–7 ของกิจกรรม 1 ซ้ำ (**ส่งสถานะ** และ **ใช้ ×N**) แล้วกด **เริ่ม** ภารกิจเดิมอีกครั้ง
-  3) ระหว่างภารกิจ ถ่ายวิดีโอ 10 วินาทีตอนจอเปลี่ยนเป็นเตือน (ใช้ในคลิป)
-  4) เขียนหลักฐานข้อ 10–13 ว่าแต่ละข้อพิสูจน์ด้วยอะไรตอนรัน และตรวจ 13 ข้อทั้งสองครั้งบน Scene รุ่นเดียวกัน
+
+**1.** ใน **BENTO IDE** (จอที่ปรับแล้ว) กด **Program to Device** ลง reTerminal
+
+<img src="../../slides/img/steps/s10/st-rt_ptd-1.webp" alt="ปุ่ม Program to Device เลข 1" width="560">
+
+**2.** ใน **BENTO IDE** อ่าน PIN ใช้ครั้งเดียวบนการ์ด ไปพิมพ์บน reTerminal (**Settings** › **BENTO IDE**)
+
+<img src="../../slides/img/steps/s10/st-rt_pin-2.webp" alt="การ์ด Program your BENTO RPi ที่มี PIN ถูกปิดไว้ เลข 2" width="560">
+
+**3.** ที่จอ **reTerminal** หน้า **Settings** แตะ **BENTO IDE**
+
+<img src="../../slides/img/steps/s10/st-rt_tab-3.webp" alt="แท็บ BENTO IDE ในหน้า Settings ของ reTerminal เลข 3" width="560">
+
+**4.** ที่จอ **reTerminal** แตะตัวเลข ใส่ PIN จากการ์ดในช่อง **PIN from BENTO IDE**
+
+<img src="../../slides/img/steps/s10/st-rt_type-4.webp" alt="ช่อง PIN from BENTO IDE และแป้นตัวเลข เลข 4" width="560">
+
+**5.** ที่จอ **reTerminal** กล่อง **Enter your BENTO PIN** ใส่ PIN เจ้าของบอร์ด (โค้ชบอก ห้ามจดหรือถ่าย)
+
+<img src="../../slides/img/steps/s10/st-rt_bpin-5.webp" alt="กล่อง Enter your BENTO PIN เลข 5" width="560">
+
+**6.** ที่จอ **reTerminal** แตะ **OK**
+
+<img src="../../slides/img/steps/s10/st-rt_ok-6.webp" alt="ปุ่ม OK ของกล่อง PIN เลข 6" width="560">
+
+**7.** ใน **BENTO IDE** การ์ด **Is this your board?** เป็นเครื่องเรา กด **Yes**
+
+<img src="../../slides/img/steps/s10/st-rt_yes-7.webp" alt="การ์ด Is this your board ปุ่ม Yes เลข 7" width="560">
+
+**8.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK**
+
+<img src="../../slides/img/steps/s10/st-upok-8.webp" alt="ปุ่ม OK ของ Upload Successful เลข 8" width="560">
+
+**9.** ใน **BENTO IDE** แถบบน กด **Run on Emulator** <!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
+
+<img src="../../slides/img/steps/s10/st-ide_run-9.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 9" width="560">
+
+**10.** ใน **Emulator** แตะ **ส่งสถานะ** 1 ครั้ง (ถ้ามีปุ่ม)
+
+<img src="../../slides/img/steps/s10/st-emu_send-10.webp" alt="ปุ่ม ส่งสถานะ บนจอตัวอย่าง เลข 10" width="560">
+
+**11.** ใน **BENTO Scene** แท็บภารกิจ ถ้าขึ้น **ใช้ ×N** กดปุ่มนั้น
+
+<img src="../../slides/img/steps/s10/st-ms_speed-11.webp" alt="ปุ่ม ใช้ ×N เลข 11" width="560">
+
+**12.** ใน **BENTO Scene** ภารกิจเดิม กด **เริ่ม**
+
+<img src="../../slides/img/steps/s10/st-ms_start-12.webp" alt="ปุ่ม เริ่ม ของภารกิจ เลข 12" width="560">
+
+**13.** ที่จอตัวอย่าง ถ่ายวิดีโอ 10 วินาทีตอนคำสถานะเปลี่ยนเป็นเตือน
+
+<img src="../../slides/img/steps/s10/st-mc_words-13.webp" alt="คำบอกสถานะมุมบนของจอเครื่องอัด เลข 13" width="560">
+
+**14.** ใน **BENTO Scene** รายงานข้อ 10–13 เขียนว่าแต่ละข้อพิสูจน์ด้วยอะไร
+
+<img src="../../slides/img/steps/s10/st-rep_runtime-14.webp" alt="แถวข้อ 10 ถึง 13 ตรวจตอนรัน เลข 14" width="560">
+
+*ภาพจาก BENTO IDE, จอ reTerminal, BENTO Emulator, BENTO Scene · PIN ถูกปิดไว้ · ชื่อเครื่องถูกปิดไว้ · จอในภาพเป็นของ hmi-pos-scene-basic · ภารกิจในภาพเป็นของระบบอื่น ปุ่มอยู่ที่เดียวกัน · จอในภาพเป็นสถานะปกติ · รายงานในภาพเป็นของ E17.py*
+
+จับคู่แล้วในคาบนี้ ข้ามข้อ 2–7 ป้าย **LIVE** ขึ้นเมื่อบอร์ดต่อ Scene แล้ว บอร์ดมีปัญหา: ข้ามข้อ 1–8 ตรวจ 13 ข้อทั้งสองครั้งบน Scene รุ่นเดียวกัน
 
      <img src="../../slides/img/guide/mission_tab_pass.webp" alt="หน้าต่าง Scene แท็บภารกิจขึ้นผ่านครบทุกข้อ" width="720">
 
@@ -572,7 +1259,7 @@
 
 <img src="../../slides/img/steps/s10/rb-25.webp" alt="เลข 25 ปุ่ม Connect ในหน้าต่าง" width="560">
 
-**26.** ใน **BENTO IDE** ช่องพิมพ์ใต้ TERMINAL พิมพ์ `import mqtt` กด Enter
+**26.** ใน **BENTO IDE** ช่องใต้ TERMINAL พิมพ์ `import mqtt` แล้ว Enter
 
 <img src="../../slides/img/steps/s10/rb-26.webp" alt="เลข 26 ช่องพิมพ์คำสั่ง import mqtt" width="560">
 
@@ -642,22 +1329,97 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
 - **ควรเห็น:** บอร์ดในรายการมีจุดเขียว ค่าบนชิ้นเปลี่ยนตามบอร์ด (แผงซ้ายอาจยังขึ้น ต่อแล้ว รอค่าแรก ไม่ต้องรอ)
 
-#### ฉ: reTerminal (ลองแล้วจริง)
-
-ใช้ข้อ 11–16 และ 28–29 เหมือนกัน เปลี่ยน 2 อย่าง: ชื่อบอร์ด `bento-rt-board` ติ๊ก `esi/rt1/state` โปรแกรมคือ `esi-reterminal-board-to-scene` บนเครื่องสั่ง `mqtt.pair` แบบเดียวกับข้อ 27
-
-<img src="../../slides/img/steps/s10/rb-rt-scene.webp" alt="BENTO Scene ชิ้น reTerminal แสดงรอบสแกนจากเครื่องจริง บอร์ด bento-rt-board อยู่ในรายการ ปิด IP" width="560">
-
-<img src="../../slides/img/steps/s10/rb-rt-screen.webp" alt="จอ reTerminal ขึ้น linked และหัวข้อ esi/rt1/state" width="560">
-
-- **ควรเห็น:** จอ reTerminal ขึ้น **linked** ชิ้น reTerminal ใน Scene มีรอบสแกนจากเครื่องจริง
-
-**ยังไม่มีภาพ (ยังไม่ได้ลอง):** ขั้นใน BENTO IDE ของ reTerminal ได้แก่ จับคู่ IDE ด้วย PIN, สั่ง `mqtt.pair`, วาง 5 บรรทัด และ **Program to Device** ตอนลองส่งโปรแกรมลงเครื่องทาง SSH
-
 **ถ้าไม่เห็นแบบนี้:** Scene ตัดการเชื่อมต่อ (ภาพล่าง) แปลว่าบทบาทหรือหัวข้อผิด จับคู่ใหม่ตั้งแต่ข้อ 12 โปรแกรมอื่น: ชื่อ = `CLIENT` และติ๊กหัวข้อที่โปรแกรมนั้นส่ง
 
 <img src="../../slides/img/steps/s10/rb-90.webp" alt="ข้อความของ Scene ว่าตัดการเชื่อมต่อบอร์ดเพราะส่งนอกสิทธิ์" width="560">
 
+#### ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ลองแล้วจริง)
+
+ก่อนเริ่ม: ทำข้อ 1–16 ใน Scene เหมือน Eva Kit เปลี่ยน 2 อย่าง: ชื่อบอร์ด `bento-rt-board` ติ๊ก `esi/rt1/state` บน reTerminal การพิมพ์ `mqtt.pair` ในช่อง TERMINAL ตอนมีโปรแกรมรันอยู่ **ไม่เกิดอะไรขึ้น** จึงส่งเป็นโปรแกรมแทน
+
+**37.** ใน **BENTO IDE** หน้า **Welcome** กดการ์ด **BENTO RPi (reTerminal)**
+
+<img src="../../slides/img/steps/s10/st-rt_card-37.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 37" width="560">
+
+**38.** ใน **BENTO IDE** หน้า **Welcome** มุมขวาบน กด **×**
+
+<img src="../../slides/img/steps/s10/st-rt_close-38.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 38" width="560">
+
+**39.** ใน **BENTO IDE** ช่องโค้ด เลือกทั้งหมดด้วย Ctrl+A (Mac: Cmd+A)
+
+<img src="../../slides/img/steps/s10/st-rt_all-39.webp" alt="ช่องโค้ดของ BENTO IDE เลข 39" width="560">
+
+**40.** ใน **BENTO IDE** พิมพ์ 2 บรรทัดทับ: `import mqtt` และ `print(mqtt.pair("รหัสจากข้อ 16", "IP เครื่อง Scene"))`
+
+<img src="../../slides/img/steps/s10/st-rt_two-40.webp" alt="ช่องโค้ดที่จะพิมพ์ 2 บรรทัด เลข 40" width="560">
+
+**41.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device**
+
+<img src="../../slides/img/steps/s10/st-rt_ptd-41.webp" alt="ปุ่ม Program to Device เลข 41" width="560">
+
+**42.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK** (ครั้งแรก IDE ถาม PIN ก่อน: หน้า "กิจกรรม 1 ขั้น 1 บนเครื่องจริง" ข้อ 11–16)
+
+<img src="../../slides/img/steps/s10/st-upok-42.webp" alt="ปุ่ม OK ของ Upload Successful เลข 42" width="560">
+
+**43.** ใน **BENTO Scene** กล่อง **บอร์ดขอเข้าร่วม** ตรวจชื่อ `bento-rt-board` กด **รับเข้า**
+
+<img src="../../slides/img/steps/s10/st-sc_accept-43.webp" alt="ปุ่ม รับเข้า เลข 43" width="560">
+
+**44.** ใน **BENTO Scene** กล่องรหัส กด **เสร็จ**
+
+<img src="../../slides/img/steps/s10/st-sc_done-44.webp" alt="ปุ่ม เสร็จ เลข 44" width="560">
+
+**45.** ใน **BENTO IDE** แถบเครื่องมือ กด **Examples**
+
+<img src="../../slides/img/steps/s10/st-rt_examples-45.webp" alt="ปุ่ม Examples บนแถบเครื่องมือ เลข 45" width="560">
+
+**46.** ใน **BENTO IDE** ช่องค้นหา พิมพ์ `esi-reterminal-board-to-scene`
+
+<img src="../../slides/img/steps/s10/st-rt_search-46.webp" alt="ช่องค้นหาตัวอย่าง เลข 46" width="560">
+
+**47.** ใน **BENTO IDE** กดการ์ดตัวอย่างนั้น
+
+<img src="../../slides/img/steps/s10/st-rt_excard-47.webp" alt="การ์ดตัวอย่าง เลข 47" width="560">
+
+**48.** ใน **BENTO IDE** กด **Open in Python**
+
+<img src="../../slides/img/steps/s10/st-rt_open-48.webp" alt="ปุ่ม Open in Python เลข 48" width="560">
+
+**49.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กดไอคอนคัดลอกของกล่อง 5 บรรทัด
+
+<img src="../../slides/img/steps/s10/st-sc_copy-49.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 49" width="560">
+
+**50.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
+
+<img src="../../slides/img/steps/s10/st-rt_sel-50.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 50" width="560">
+
+**51.** ใน **BENTO IDE** วาง 5 บรรทัดจากแผง **ต่อบอร์ด** (คัดลอกในข้อ 49) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว
+
+<img src="../../slides/img/steps/s10/st-rt_pasted-51.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 51" width="560">
+
+**52.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device** อีกครั้ง
+
+<img src="../../slides/img/steps/s10/st-rt_ptd-52.webp" alt="ปุ่ม Program to Device เลข 52" width="560">
+
+**53.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK**
+
+<img src="../../slides/img/steps/s10/st-upok-53.webp" alt="ปุ่ม OK ของ Upload Successful เลข 53" width="560">
+
+**54.** ที่เครื่อง **reTerminal** กดปุ่ม **F1** ค้างไว้ ดูจอและชิ้นใน Scene
+
+<img src="../../slides/img/steps/s10/st-rt_f1-54.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 54" width="560">
+
+*ภาพจาก BENTO IDE, BENTO Scene, จอ reTerminal · ภาพช่องโค้ดตอนมีโค้ดตัวอย่างอยู่ · ยังไม่มีภาพตอนพิมพ์ 2 บรรทัดแล้ว · ภาพจากการลองบน Eva Kit ของเราขึ้นชื่อ bento-rt-board · ภาพจากการลองบน Eva Kit · id ในช่องค้นหาของภาพเป็นตัวอย่างหนึ่ง ใช้ id ของเรา · จอตอนกดปุ่มจริงที่ตัวเครื่อง*
+
+- **ควรเห็น:** หลังข้อ 54 จอ reTerminal ขึ้น **linked** ชิ้น **reTerminal ของคุณ** ใน Scene ขึ้น ปุ่ม F1 **1** และ ไฟ USR **1**
+
+<img src="../../slides/img/steps/s10/s10-rt-f1-scene.webp" alt="BENTO Scene ชิ้น reTerminal ของคุณ ปุ่ม F1 เป็น 1 ไฟ USR เป็น 1" width="360">
+
+<img src="../../slides/img/steps/s10/s10-rt-f1-unit.webp" alt="จอ reTerminal ขึ้น linked ปุ่ม F1 สีเขียว หัวข้อ esi/rt1/state" width="480">
+
+*ภาพจากการลองจริง 1 รอบ: BENTO IDE ส่งลง reTerminal แล้วต่อ BENTO Scene*
+
+**ถ้าไม่เห็นแบบนี้ (reTerminal):** จอไม่ขึ้น linked แปลว่าจับคู่ไม่ผ่านหรือหัวข้อผิด จับคู่ใหม่ตั้งแต่ข้อ 12
 
 ### สนามของฉัน: ภารกิจของกลุ่ม
 - **เป้า:** ภารกิจของกลุ่มตัวเอง (ไม่ใช่ภารกิจตัวอย่างของโค้ช) ผ่าน (ตัดสินบน Emulator)
@@ -745,7 +1507,7 @@ s10 | กิจกรรม _/5 | มั่นใจ _/5 | ภารกิจ __
 | ตรวจ 13 ข้อแล้วข้อ 2 แปลก | เปิดระบบให้ตรงกับโปรแกรมก่อนกดตรวจ |
 | กด Emulator ใน Studio แล้วโค้ดที่แก้เองหาย | ถ้าเลือก "แทนที่ด้วย …" โค้ดเดิมอยู่ใน **ประวัติ / History** มุมขวาบนของตัวแก้ไข และอย่าแก้บรรทัดระหว่าง `# >>> HMI Studio` กับ `# <<< HMI Studio` ด้วยมือ เพราะ Studio เขียนช่วงนี้ใหม่ทุกครั้ง ให้เขียนโค้ดของเราไว้นอกช่วงนั้น |
 | บอร์ดหลุดตอนส่งคำสั่งใหม่ | หัวข้อคำสั่งของตัวอย่างระดับกลางยังไม่ได้ติ๊กตอนจับคู่ จับคู่ใหม่ |
-| แผงรีจิสเตอร์ PLC ขึ้น "ระบบนี้ไม่มี PLC หรือยังไม่ได้เปิดเซิร์ฟเวอร์ Modbus" | เปิดเซิร์ฟเวอร์ Modbus ตามเตรียมสนามข้อ 3 ก่อน 5 บรรทัดที่คัดลอกในคาบ 9 ยังเป็น `PLC_PORT = 0` ต้องคัดลอกใหม่หลังเปิด |
+| แผงรีจิสเตอร์ PLC ขึ้น "ระบบนี้ไม่มี PLC หรือยังไม่ได้เปิดเซิร์ฟเวอร์ Modbus" | เปิดเซิร์ฟเวอร์ Modbus ตามหัวข้อ [เปิดเซิร์ฟเวอร์ Modbus ทีละคลิก](#modbus-on) ก่อน 5 บรรทัดที่คัดลอกในคาบ 9 ยังเป็น `PLC_PORT = 0` ต้องคัดลอกใหม่หลังเปิด |
 | เปิดเซิร์ฟเวอร์ Modbus แล้ว **เวลาในระบบ** กลับไปที่ 08:00 | เป็นเรื่องปกติ ระบบเริ่มใหม่เมื่อเปิดสวิตช์นี้ |
 | ไม่รู้ว่า **รหัสลับของเจ้าของ** คืออะไร | คือรหัสที่ตั้งตอนแชร์ Scene ยืนยันแล้วใช้ได้ 5 นาที |
 | Scene ขึ้นการ์ดพร้อมปุ่ม **อนุญาตที่อยู่นี้** | ลืมเพิ่ม IP ของ reTerminal Scene จึงปฏิเสธ เพิ่ม IP ตามเตรียมสนามข้อ 4 |

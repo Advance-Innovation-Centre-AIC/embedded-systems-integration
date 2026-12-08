@@ -414,7 +414,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 # กิจกรรมของวันนี้
 
-<div class="lead">ทุกกิจกรรมเริ่มด้วย ทาย 1 ประโยค แล้วรัน อ่าน แก้ 1 จุด และทำเอง กิจกรรม 1 บอกทุกขั้น แล้วค่อย ๆ เหลือแค่คำใบ้ จนกิจกรรม 4 บอกแค่เป้า ภารกิจไม่ผ่านรอบแรกเป็นเรื่องปกติ อ่าน "ค่าตอนตัดสิน" ก่อน แล้วแก้ทีละจุด</div>
+<div class="lead">ทุกกิจกรรมเริ่มด้วย ทาย 1 ประโยค แล้วรัน อ่าน แก้ 1 จุด และทำเอง ทุกกิจกรรมมีขั้นทีละคลิกพร้อมภาพ ส่วนจะแก้อะไรบนจอ เราเลือกเอง ภารกิจไม่ผ่านรอบแรกเป็นเรื่องปกติ อ่าน "ค่าตอนตัดสิน" ก่อน แล้วแก้ทีละจุด</div>
 
 <div class="flow"><b>กิจกรรม 1<br>รันภารกิจแรก<br>+ ลองพัง</b><i>→</i><b>กิจกรรม 2<br>อ่านค่า PLC</b><i>→</i><b>กิจกรรม 3<br>ตรวจข้อที่เปลี่ยน</b><i>→</i><b>กิจกรรม 4<br>ปรับจอใน Studio</b><i>→</i><b>งานรวม<br>ผ่านทั้งคู่</b></div>
 
@@ -519,60 +519,244 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## กิจกรรม 1 ขั้น 1: ต่อ Emulator เข้ากับระบบ แล้วรันตัวอย่างของสายเรา
 
-<div class="play" style="grid-template-columns:.75fr 1.25fr">
-<div>
-<div class="shot"><img src="img/course/s10-pos-board-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ด bento-pos-basic พร้อมคำว่า Connected" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) ตัวอย่าง hmi-pos-scene-basic รันใน Emulator ท้ายชื่อบอร์ดเป็นรหัสสุ่ม ของคุณจะต่างไป</div>
-</div>
-<div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> วาง 5 บรรทัดจาก Scene แล้วกด Run แผง <b>ต่อบอร์ด</b> ของ Scene จะขึ้นอะไร</div>
+
+<div class="play sbs">
 <ol class="steps">
-<li><span>ใน BENTO IDE กด <b>Examples</b> ค้น id ตัวอย่างระดับกลางของสายเรา (ตัวระดับกลางเป็นของ Dev Kit ไม่ขึ้นในช่องค้นของ Eva ใช้ลิงก์ของสาย) กด <b>Open in Python</b></span></li>
-<li><span>ที่ Scene กด <b>เปลี่ยนระบบ</b> เลือกระบบของสายเรา แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้วกดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด</span></li>
-<li><span>ใน IDE เลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code> วางกล่องที่คัดลอกในข้อ 2 ทับ (ตรวจ: บรรทัดแรกขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว) แล้วกด <b>Run on Emulator</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> กดการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s10/st-rt_card-1.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 1"></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> มุมขวาบน กด <b>×</b></span><img src="img/steps/s10/st-rt_close-2.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 2"></li>
+<li><span>ใน <b>BENTO IDE</b> เปิดลิงก์ตัวอย่างระดับกลางของสายเรา (หน้า "เลือกสายของเรา") ตรวจชื่อสาย</span><img src="img/steps/s10/st-ide_title-3.webp" alt="หัวหน้าต่างตัวอย่างที่เปิดจากลิงก์ เลข 3"></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span><img src="img/steps/s10/st-ide_open-4.webp" alt="ปุ่ม Open in Python ของหน้าต่างตัวอย่าง เลข 4"></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> แผง <b>ต่อบอร์ด</b> ขึ้นชื่อบอร์ดของตัวอย่าง (ในภาพ <code>bento-pos-basic-…</code>) พร้อมคำว่า <b>Connected</b></div>
-<!-- emu-ok: c ต่อ Emulator เข้า Scene ภารกิจของคาบตัดสินบน Emulator -->
-</div>
+<div class="see"><b>ควรเห็น</b> หน้าต่างตัวอย่างของสายเรา แล้วโค้ดเปิดในช่อง Python</div>
 </div>
 
+<div class="credit">ภาพจาก BENTO IDE · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา</div>
+
 ---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
 
 ## กิจกรรม 1 ขั้น 1: ต่อ Emulator เข้ากับระบบ แล้วรันตัวอย่างของสายเรา (ต่อ)
 
-<div class="hasb"><b>ลงบอร์ด reTerminal:</b> <b>Program to Device</b> › <b>Replace</b> (ถ้าถาม) › <b>OK</b> ที่ <b>Upload Successful</b> (สองคลิกท้ายเห็นบน Eva Kit) จับคู่ PIN ครั้งเดียวต่อคาบ ป้าย <b>SIM</b> จนกว่าจะต่อ Scene: หน้า <b>ต่อบอร์ดจริงเข้า Scene</b></div>
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO Scene</b> แถบบนซ้าย กด <b>เปลี่ยนระบบ</b></span><img src="img/steps/s10/st-sc_change-5.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 5"></li>
+<li><span>ใน <b>BENTO Scene</b> รายการระบบ กดระบบของสายเรา</span><img src="img/steps/s10/st-sc_syslist-6.webp" alt="รายการระบบของ Scene เลข 6"></li>
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b></span><img src="img/steps/s10/st-sc_howto-7.webp" alt="หัวข้อ วิธีต่อบอร์ดใหม่ ในแผงต่อบอร์ด เลข 7"></li>
+<li><span>ใน <b>BENTO Scene</b> กล่อง 5 บรรทัด กดไอคอนคัดลอก</span><img src="img/steps/s10/st-sc_copy-8.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 8"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> 5 บรรทัดของระบบเราถูกคัดลอกแล้ว</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 1 ขั้น 1: ต่อ Emulator เข้ากับระบบ แล้วรันตัวอย่างของสายเรา (ต่อ 2)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s10/st-ide_sel-9.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 9"></li>
+<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (คัดลอกในข้อ 8) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s10/st-ide_paste-10.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 10"></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_run-11.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 11"></li>
+<li><span>ใน <b>Chrome</b> ถ้ามีกล่องขอต่ออุปกรณ์ในเครือข่าย กด <b>Allow</b></span><img src="img/steps/s10/st-chrome_allow-12.webp" alt="กล่องของ Chrome ขอเข้าถึงอุปกรณ์ในเครือข่าย ปุ่ม Allow เลข 12"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ตัวอย่างรันบน Emulator</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE, Chrome</div>
+<!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
+
+---
+
+## กิจกรรม 1 ขั้น 1: ต่อ Emulator เข้ากับระบบ แล้วรันตัวอย่างของสายเรา (ต่อ 3)
+
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> แผง <b>ต่อบอร์ด</b> ขึ้นชื่อบอร์ดของตัวอย่าง (ในภาพ <code>bento-pos-basic-…</code>) พร้อมคำว่า <b>Connected</b></div></div>
+
+<div class="shot"><img src="img/course/s10-pos-board-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ด bento-pos-basic พร้อมคำว่า Connected" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) ตัวอย่าง hmi-pos-scene-basic รันใน Emulator ท้ายชื่อบอร์ดเป็นรหัสสุ่ม ของคุณจะต่างไป</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① แผงไม่ขึ้นชื่อบอร์ด แปลว่าวางทับไม่ครบบรรทัด 1–6 หรือเปลี่ยนระบบหลังคัดลอก ให้คัดลอก 5 บรรทัดใหม่ ② IDE ขึ้น <code>KeyError: picture</code> เช่น <code>'mci_d0'</code> แปลว่าวางโค้ดลงช่องแก้โค้ดตรง ๆ ให้เปิดตัวอย่างใหม่จากลิงก์หรือกด <b>Open in Python</b></div>
 
-<div class="shot"><img src="img/steps/s10/s10-crop-rt-sim-label.webp" alt="มุมล่างของจอ reTerminal ขึ้นป้าย SIM Set SCENE_IP first จนกว่าจะต่อ Scene" style="max-height:100px"></div>
-<div class="credit">ภาพจอ reTerminal ตัวอย่าง hmi-pos-scene-basic ขึ้นป้าย SIM เป็นตัวแทนของทุกสาย</div>
+<!-- emu-ok: c ต่อ Emulator เข้า Scene ภารกิจของคาบตัดสินบน Emulator -->
 
 ---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 1 ขั้น 1 บนเครื่องจริง: ลง reTerminal ทีละคลิก
+
+<div class="play sbs">
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> กดการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s10/st-rt_card-1.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 1"></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> มุมขวาบน กด <b>×</b></span><img src="img/steps/s10/st-rt_close-2.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 2"></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Examples</b></span><img src="img/steps/s10/st-rt_examples-3.webp" alt="ปุ่ม Examples บนแถบเครื่องมือ เลข 3"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ id ตัวอย่างที่ลง reTerminal ได้</span><img src="img/steps/s10/st-rt_search-4.webp" alt="ช่องค้นหาตัวอย่าง เลข 4"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> รายการตัวอย่างเหลือใบที่ค้น</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE · id ในช่องค้นหาของภาพเป็นตัวอย่างหนึ่ง ใช้ id ของเรา</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 1 ขั้น 1 บนเครื่องจริง: ลง reTerminal ทีละคลิก (ต่อ)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่างนั้น</span><img src="img/steps/s10/st-rt_excard-5.webp" alt="การ์ดตัวอย่าง เลข 5"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span><img src="img/steps/s10/st-rt_open-6.webp" alt="ปุ่ม Open in Python เลข 6"></li>
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span><img src="img/steps/s10/st-sc_copy-7.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 7"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s10/st-rt_sel-8.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 8"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> โค้ดเปิดในช่อง Python และ 5 บรรทัดจาก Scene อยู่ในคลิปบอร์ด</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE, BENTO Scene</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 1 ขั้น 1 บนเครื่องจริง: ลง reTerminal ทีละคลิก (ต่อ 2)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (คัดลอกในข้อ 7) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s10/st-rt_pasted-9.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 9"></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span><img src="img/steps/s10/st-rt_ptd-10.webp" alt="ปุ่ม Program to Device เลข 10"></li>
+<li><span>ใน <b>BENTO IDE</b> อ่าน PIN ใช้ครั้งเดียวบนการ์ด ไปพิมพ์บน reTerminal (<b>Settings</b> › <b>BENTO IDE</b>)</span><img src="img/steps/s10/st-rt_pin-11.webp" alt="การ์ด Program your BENTO RPi ที่มี PIN ถูกปิดไว้ เลข 11" style="max-height:125px"></li>
+<li><span>ที่จอ <b>reTerminal</b> หน้า <b>Settings</b> แตะ <b>BENTO IDE</b></span><img src="img/steps/s10/st-rt_tab-12.webp" alt="แท็บ BENTO IDE ในหน้า Settings ของ reTerminal เลข 12"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> การ์ด PIN ขึ้นใน IDE จับคู่ครั้งเดียวต่อคาบ จับคู่แล้วข้ามข้อ 11–16</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE, จอ reTerminal · PIN ถูกปิดไว้ · ชื่อเครื่องถูกปิดไว้</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 1 ขั้น 1 บนเครื่องจริง: ลง reTerminal ทีละคลิก (ต่อ 3)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 12">
+<li><span>ที่จอ <b>reTerminal</b> แตะตัวเลข ใส่ PIN จากการ์ดในช่อง <b>PIN from BENTO IDE</b></span><img src="img/steps/s10/st-rt_type-13.webp" alt="ช่อง PIN from BENTO IDE และแป้นตัวเลข เลข 13" style="max-height:140px"></li>
+<li><span>ที่จอ <b>reTerminal</b> กล่อง <b>Enter your BENTO PIN</b> ใส่ PIN เจ้าของบอร์ด (โค้ชบอก ห้ามจดหรือถ่าย)</span><img src="img/steps/s10/st-rt_bpin-14.webp" alt="กล่อง Enter your BENTO PIN เลข 14"></li>
+<li><span>ที่จอ <b>reTerminal</b> แตะ <b>OK</b></span><img src="img/steps/s10/st-rt_ok-15.webp" alt="ปุ่ม OK ของกล่อง PIN เลข 15"></li>
+<li><span>ใน <b>BENTO IDE</b> การ์ด <b>Is this your board?</b> เป็นเครื่องเรา กด <b>Yes</b></span><img src="img/steps/s10/st-rt_yes-16.webp" alt="การ์ด Is this your board ปุ่ม Yes เลข 16" style="max-height:125px"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> IDE ถามว่าใช่บอร์ดของเราไหม</div>
+</div>
+
+<div class="credit">ภาพจาก จอ reTerminal, BENTO IDE · ชื่อเครื่องถูกปิดไว้</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 1 ขั้น 1 บนเครื่องจริง: ลง reTerminal ทีละคลิก (ต่อ 4)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 16">
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s10/st-upok-17.webp" alt="ปุ่ม OK ของ Upload Successful เลข 17" style="max-height:140px"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> กล่อง <b>Upload Successful</b> และใน TERMINAL ไม่มี <code>Traceback</code> ครั้งต่อไปไม่ถาม PIN</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE</div>
+
+---
+
+## กิจกรรม 1 ขั้น 1 บนเครื่องจริง: ลง reTerminal ทีละคลิก (ต่อ 5)
+
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้นจอของตัวอย่าง ป้าย <b>SIM</b> จนกว่าจะต่อ Scene: หน้า <b>ต่อบอร์ดจริงเข้า Scene</b> <b>บอร์ดมีปัญหา:</b> ข้ามหน้านี้ ใช้ Emulator</div></div>
+
+<div class="shot"><img src="img/steps/s10/s10-crop-rt-sim-label.webp" alt="มุมล่างของจอ reTerminal ขึ้นป้าย SIM Set SCENE_IP first จนกว่าจะต่อ Scene" style="max-height:80px"></div>
+<div class="credit">ภาพจอ reTerminal ตัวอย่าง hmi-pos-scene-basic ขึ้นป้าย SIM เป็นตัวแทนของทุกสาย</div>
+
+<div style="display:flex;gap:12px;justify-content:center;align-items:flex-start"><img src="img/steps/s10/s10-rt-f1-scene.webp" alt="BENTO Scene ชิ้น reTerminal ของคุณ ปุ่ม F1 เป็น 1 ไฟ USR เป็น 1" style="max-height:240px;max-width:44%"><img src="img/steps/s10/s10-rt-f1-unit.webp" alt="จอ reTerminal ขึ้น linked ปุ่ม F1 สีเขียว หัวข้อ esi/rt1/state" style="max-height:240px;max-width:52%"></div>
+<div class="credit">สองภาพนี้เมื่อต่อ Scene แล้ว: ผลของ esi-reterminal-board-to-scene ตัวอย่างอื่นหน้าตาต่างกัน</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
 
 ## กิจกรรม 1 ขั้น 2: ให้ Scene ตัดสินภารกิจแรก
 
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s10-pos-door-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 31.7 s ภารกิจ Chiller door left open" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) โค้ชรัน <code>hmi-pos-scene-basic</code> ใน Emulator ที่ ×10 "Pass" = ผ่าน</div>
-</div>
-<div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ถ้าไม่แตะ <b>ส่งสถานะ</b> ก่อนกดเริ่ม ภารกิจจะตัดสินว่าอะไร</div>
-<ol class="steps" style="counter-reset:st 3">
-<li><span>บนจอตัวอย่าง แตะ <b>ส่งสถานะ</b> 1 ครั้งตอนระบบปกติ (ถ้ามีปุ่ม)</span></li>
-<li><span>ที่ Scene เปิดแผงเหตุขัดข้อง แล้วกดแท็บ <b>ภารกิจ</b> เลือกภารกิจของสายเราตามตาราง<br>กด <b>ใช้ ×N</b> ถ้าขึ้น แล้วกด <b>เริ่ม</b></span></li>
-<li><span>ดูแต่ละข้อจนสรุปผล อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span></li>
+
+<div class="play sbs">
+<ol class="steps">
+<li><span>ใน <b>Emulator</b> บนจอตัวอย่าง แตะ <b>ส่งสถานะ</b> 1 ครั้งตอนระบบปกติ (ถ้ามีปุ่ม)</span><img src="img/steps/s10/st-emu_send-1.webp" alt="ปุ่ม ส่งสถานะ บนจอตัวอย่าง เลข 1"></li>
+<li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span><img src="img/steps/s10/st-ms_tab-2.webp" alt="แท็บ ภารกิจ เลข 2"></li>
+<li><span>ใน <b>BENTO Scene</b> ถ้าขึ้นปุ่ม <b>ใช้ ×N</b> กดปุ่มนั้น</span><img src="img/steps/s10/st-ms_speed-3.webp" alt="ปุ่ม ใช้ ×N เลข 3"></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> การ์ดสรุปขึ้นผลอย่างใดอย่างหนึ่ง: <b>ผ่าน</b>, <b>ไม่ผ่าน</b> หรือ <b>ยังตัดสินไม่ได้</b> ตัวอย่างจริงของโค้ช (<code>hmi-pos-scene-basic</code> ภารกิจ <code>fridge_door</code>) ขึ้นว่าผ่านทุกข้อใน 31.7 วินาที ตัว mid ของสายเรา: รันเองแล้วจด</div>
-<div class="boss"><b>ผ่านเมื่อ:</b> จดผลที่ขึ้นจริง และบอกชื่อคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code> ได้ (แผงข้อความ ตัวกรอง บอร์ด)</div>
+<div class="see"><b>ควรเห็น</b> ภารกิจของสายเราเปิดอยู่ในแท็บ <b>ภารกิจ</b></div>
 </div>
-</div>
+
+<div class="credit">ภาพจาก BENTO Emulator, BENTO Scene · จอในภาพเป็นของ hmi-pos-scene-basic</div>
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## กิจกรรม 1 ขั้น 2: ให้ Scene ตัดสินภารกิจแรก (ต่อ)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 3">
+<li><span>ใน <b>BENTO Scene</b> ภารกิจของสายเรา กด <b>เริ่ม</b></span><img src="img/steps/s10/st-ms_start-4.webp" alt="ปุ่ม เริ่ม ของภารกิจ เลข 4"></li>
+<li><span>ใน <b>BENTO Scene</b> รอดูแต่ละข้อจนการ์ดสรุปผล</span><img src="img/steps/s10/st-card_pass-5.webp" alt="การ์ดสรุปผลภารกิจ Pass เลข 5"></li>
+<li><span>ใน <b>BENTO Scene</b> อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span><img src="img/steps/s10/st-card_values-6.webp" alt="บรรทัดค่าตอนตัดสิน Values then เลข 6"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> การ์ดสรุปขึ้นผลอย่างใดอย่างหนึ่ง: <b>ผ่าน</b>, <b>ไม่ผ่าน</b> หรือ <b>ยังตัดสินไม่ได้</b> ตัวอย่างจริงของโค้ช (<code>hmi-pos-scene-basic</code> ภารกิจ <code>fridge_door</code>) ขึ้นว่าผ่านทุกข้อใน 31.7 วินาที ตัว mid ของสายเรา: รันเองแล้วจด</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene · ภารกิจในภาพเป็นของระบบอื่น ปุ่มอยู่ที่เดียวกัน · การ์ดในภาพเป็นหน้าจอภาษาอังกฤษของ fridge_door · การ์ดในภาพเป็นหน้าจอภาษาอังกฤษ</div>
+
+---
+
+## กิจกรรม 1 ขั้น 2: ให้ Scene ตัดสินภารกิจแรก (ต่อ 2)
+
+<div class="boss"><b>ผ่านเมื่อ:</b> จดผลที่ขึ้นจริง และบอกชื่อคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code> ได้ (แผงข้อความ ตัวกรอง บอร์ด)</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ยังตัดสินไม่ได้ แปลว่ามีการกดรีเซ็ตระบบหรือหยุดเวลาระหว่างตรวจ ② ไม่ผ่าน ให้เปิดแถว <code>gateway/status</code> ดูชื่อคำเตือน ③ หัวไฟล์ตัวอย่างเขียนชื่อคำเตือนที่ส่งไว้</div>
 
@@ -581,28 +765,94 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## กิจกรรม 1 ขั้น 3: ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร
 
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s10-pos-door-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail step 1 the board reports the alarm fridge_door_open did not happen within 4 system min และ Values then gateway.status.alarms has fridge_door_open เป็น false" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) โค้ชแก้แล้วรันจริงใน Emulator "Fail" = ไม่ผ่าน "Values then" = ค่าตอนตัดสิน</div>
-</div>
-<div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ชื่อคำเตือนหายไป 1 ตัวอักษร จอยังเตือนอยู่ไหม แล้วภารกิจจะตัดสินว่าอะไร</div>
+
+<div class="play sbs">
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a> กด <b>Open in Python</b> วาง 5 บรรทัดที่คัดลอกจาก Scene (ขั้น 1 ข้อ 2) ทับบรรทัด 1–6 (บรรทัดแรกเป็น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว) กด <b>Run on Emulator</b> แล้วให้ภารกิจ <code>fridge_door</code> ตัดสินก่อน 1 ครั้งโดยยังไม่แก้</span></li>
-<li><span>บรรทัด 393 หลังวาง (ค้นด้วย Ctrl+F) แก้ <code>a.append("fridge_door_open")</code> เป็น <code>a.append("fridge_door_opn")</code> (ตัวอักษร e หายไป 1 ตัว)</span></li>
-<li><span>กด <b>Run on Emulator</b> อีกครั้ง ที่ Scene กด <b>เริ่ม</b> ภารกิจ <code>fridge_door</code> ใหม่ อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> กดการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s10/st-rt_card-1.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 1"></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> มุมขวาบน กด <b>×</b></span><img src="img/steps/s10/st-rt_close-2.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 2"></li>
+<li><span>ใน <b>BENTO IDE</b> เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a></span><img src="img/steps/s10/st-ide_title-3.webp" alt="หัวหน้าต่างตัวอย่างที่เปิดจากลิงก์ เลข 3"></li>
 </ol>
-<!-- emu-ok: c ภารกิจตัดสินบน Emulator (ภารกิจของคาบตัดสินบน Emulator) -->
-<div class="see"><b>ควรเห็น</b> การ์ดขึ้น <b>ไม่ผ่าน</b> ข้อ 1 และค่าตอนตัดสินบอกว่า <code>gateway.status.alarms</code> ไม่มี <code>fridge_door_open</code> แถบบนของ Scene ขึ้นชื่อที่สะกดผิด <code>fridge_door_opn</code></div>
+<div class="see"><b>ควรเห็น</b> หน้าต่างตัวอย่าง <code>hmi-pos-scene-basic</code> เปิด</div>
 </div>
-</div>
+
+<div class="credit">ภาพจาก BENTO IDE · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา</div>
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## กิจกรรม 1 ขั้น 3: ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร (ต่อ)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 3">
+<li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span><img src="img/steps/s10/st-ide_open-4.webp" alt="ปุ่ม Open in Python ของหน้าต่างตัวอย่าง เลข 4"></li>
+<li><span>ใน <b>BENTO Scene</b> แถบบนซ้าย กด <b>เปลี่ยนระบบ</b></span><img src="img/steps/s10/st-sc_change-5.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 5"></li>
+<li><span>ใน <b>BENTO Scene</b> รายการระบบ เลื่อนหาแล้วกด <b>ร้านกาแฟสาขา</b></span><img src="img/steps/s10/st-sc_sysfind-6.webp" alt="หัวรายการระบบของ Scene เลข 6"></li>
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span><img src="img/steps/s10/st-sc_copy-7.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 7"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> 5 บรรทัดของร้านกาแฟสาขาถูกคัดลอก</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE, BENTO Scene · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา · แถวร้านกาแฟสาขาอยู่ถัดลงไป ไม่อยู่ในภาพ</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 1 ขั้น 3: ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร (ต่อ 2)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 7">
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s10/st-ide_sel-8.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 8"></li>
+<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (คัดลอกในข้อ 7) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s10/st-ide_paste-9.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 9"></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_run-10.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 10"></li>
+<li><span>ใน <b>BENTO Scene</b> ภารกิจ <code>fridge_door</code> กด <b>เริ่ม</b> ตัดสิน 1 รอบก่อนแก้</span><img src="img/steps/s10/st-ms_start-11.webp" alt="ปุ่ม เริ่ม ของภารกิจ เลข 11"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ภารกิจรอบแรกสรุปผลโดยยังไม่แก้</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE, BENTO Scene · ภารกิจในภาพเป็นของระบบอื่น ปุ่มอยู่ที่เดียวกัน</div>
+<!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 1 ขั้น 3: ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร (ต่อ 3)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 11">
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 393 (หาด้วย Ctrl+F) แก้ <code>"fridge_door_open"</code> เป็น <code>"fridge_door_opn"</code></span><img src="img/steps/s10/st-alarm_line-12.webp" alt="บรรทัดโค้ดที่ใส่ชื่อคำเตือน เลข 12"></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_run-13.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 13"></li>
+<li><span>ใน <b>BENTO Scene</b> การ์ดภารกิจ กดเริ่มภารกิจ <code>fridge_door</code> อีกครั้ง</span><img src="img/steps/s10/st-card_again-14.webp" alt="ปุ่มเริ่มภารกิจอีกครั้งบนการ์ด เลข 14"></li>
+<li><span>ใน <b>BENTO Scene</b> อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span><img src="img/steps/s10/st-card_values-15.webp" alt="บรรทัดค่าตอนตัดสิน Values then เลข 15"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> การ์ดขึ้น <b>ไม่ผ่าน</b> ข้อ 1 และค่าตอนตัดสินบอกว่า <code>gateway.status.alarms</code> ไม่มี <code>fridge_door_open</code> แถบบนของ Scene ขึ้นชื่อที่สะกดผิด <code>fridge_door_opn</code></div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE, BENTO Scene · บรรทัดในภาพเป็นของตัวอย่างอื่น (man_trap_FZ2) แสดงรูปแบบเดียวกัน · การ์ดในภาพเป็นหน้าจอภาษาอังกฤษ</div>
+<!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
+
+---
+
+## กิจกรรม 1 ขั้น 3: ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร (ต่อ 4)
 
 <div class="tip" style="font-size:.7em"><b>ทำเอง:</b> โค้ชแก้ชื่อแล้วรันจริงแล้วได้ไม่ผ่านอีก 5 ตัว (ใช้ตัว basic ของระบบเดียวกัน): <code>grid_overvoltage</code>→<code>grid_overvolt</code>, <code>air_low</code>→<code>air_lo</code>, <code>srv_temp_high</code>→<code>srv_temp_hi</code>, <code>man_trap_FZ2</code>→<code>man_trap_FZ3</code> (บรรทัด 554 ของ <code>hmi-logistics-scene-basic</code>), <code>{"route":</code>→<code>{"rte":</code> (บรรทัด 675 ของ <code>hmi-city-ops-scene-basic</code>) ค้นชื่อด้วย Ctrl+F (เลขบรรทัดเป็นของก่อนวาง)</div>
 
@@ -614,121 +864,326 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## ลองเล่น: เปิดแผงรีจิสเตอร์ PLC ของฟาร์มผัก
 
-<div class="play" style="grid-template-columns:.8fr 1.2fr">
-<div>
-<div style="overflow:hidden;width:338px;height:440px;border-radius:10px;border:1px solid #cfd8dc;margin:0 auto"><img src="img/guide/bs_modbus.webp" alt="แผงรีจิสเตอร์ PLC แท็บค่าวัด ระดับถัง 599 ความหมาย 59.9 เปอร์เซ็นต์" style="display:block;max-width:none;width:1440px;margin:-154px 0 0 -1087px;filter:none"></div>
-<div class="credit">ภาพจาก BENTO Scene (ขยายจากแผงรีจิสเตอร์) เลขพอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
-</div>
-<div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ช่องระดับถังเขียน 599 การ์ดถังบนภาพจะเขียนว่าเท่าไร</div>
+
+<div class="play sbs">
 <ol class="steps">
-<li><span>กด <b>เปลี่ยนระบบ</b> แล้วเลือก <b>ฟาร์มผัก</b><br>ดูจุดข้างคำว่า PLC ต้องเป็นสีเขียว</span></li>
-<li><span>เปิดสวิตช์ <b>แผงช่าง</b> แล้วหาแผงรีจิสเตอร์ PLC<br>กดแท็บ <b>ค่าวัด</b> (Input, FC4)</span></li>
-<li><span>อ่านแถว <b>ระดับถัง</b> ชี้เมาส์ที่ชื่อเพื่อดูชื่อเดิม</span></li>
-<li><span>หาร 10 แล้วเทียบกับการ์ด <b>ถังน้ำ T-101</b> บนภาพ</span></li>
+<li><span>ใน <b>BENTO Scene</b> แถบบนซ้าย กด <b>เปลี่ยนระบบ</b></span><img src="img/steps/s10/st-sc_change-1.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 1"></li>
+<li><span>ใน <b>BENTO Scene</b> รายการระบบ กด <b>ฟาร์มผัก</b></span><img src="img/steps/s10/st-sc_syslist-2.webp" alt="รายการระบบของ Scene เลข 2"></li>
+<li><span>ใน <b>BENTO Scene</b> แถบสถานะ ดูจุดหน้าคำว่า <b>PLC</b> ต้องเขียว</span><img src="img/steps/s10/st-plc_dot-3.webp" alt="จุด PLC บนแถบสถานะ เลข 3"></li>
+<li><span>ใน <b>BENTO Scene</b> แถบบน เปิดสวิตช์ <b>แผงช่าง</b></span><img src="img/steps/s10/st-plc_tech-4.webp" alt="สวิตช์ แผงช่าง เลข 4"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ฟาร์มผัก จุด PLC เขียว แผงช่างเปิด</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ลองเล่น: เปิดแผงรีจิสเตอร์ PLC ของฟาร์มผัก (ต่อ)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO Scene</b> แผงรีจิสเตอร์ PLC กดแท็บ <b>ค่าวัด</b></span><img src="img/steps/s10/st-plc_tab-5.webp" alt="แท็บ ค่าวัด ของแผงรีจิสเตอร์ เลข 5"></li>
+<li><span>ใน <b>BENTO Scene</b> อ่านแถว <b>ระดับถัง</b></span><img src="img/steps/s10/st-plc_row-6.webp" alt="แถว ระดับถัง ในแผงรีจิสเตอร์ เลข 6"></li>
+<li><span>ใน <b>BENTO Scene</b> ชี้เมาส์ที่ชื่อแถว ดูชื่อเดิม</span><img src="img/steps/s10/st-plc_name-7.webp" alt="ชื่อรีจิสเตอร์ที่ให้ชี้เมาส์ เลข 7"></li>
+<li><span>ใน <b>BENTO Scene</b> หารค่าด้วย 10 เทียบการ์ด <b>ถังน้ำ T-101</b> บนภาพ</span><img src="img/steps/s10/st-plc_card-8.webp" alt="การ์ดถังน้ำ T-101 เลข 8"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ในภาพ ระดับถัง = <b>599</b> คอลัมน์ความหมายเขียน 59.9 % ตรงกับการ์ดถัง การ์ด <b>บอร์ดอ่าน PLC</b> ยังเป็น 0 ครั้ง เพราะยังไม่มีบอร์ดถาม</div>
 </div>
-</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แผงรีจิสเตอร์ขึ้น "ระบบนี้ไม่มี PLC หรือยังไม่ได้เปิดเซิร์ฟเวอร์ Modbus" ให้ทำข้อ 1–3 ของหน้าถัดไปก่อน</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แผงรีจิสเตอร์ขึ้น "ระบบนี้ไม่มี PLC หรือยังไม่ได้เปิดเซิร์ฟเวอร์ Modbus" ให้ทำข้อ 1–6 ของ "เปิดเซิร์ฟเวอร์ Modbus" ก่อน</div>
+<div class="credit">ภาพจาก BENTO Scene · ภาพบอกจุดที่ชี้ ไม่มีกล่องชื่อเดิม</div>
 
 ---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
 
 ## เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal: ขั้นเดิมจากคาบ 7
 
-<div class="play" style="grid-template-columns:1.3fr 1fr">
-<div>
-<div class="shot"><img src="img/course/s09-modbus-on.webp" alt="บน ปุ่มตั้งค่ามุมขวาบน ล่าง หน้าตั้งค่า การเชื่อมต่อ ความปลอดภัย ช่องระบบเปิดรายการอยู่ และแถวสวิตช์เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ที่ยังปิด เลข 1 ถึง 3" style="max-height:195px"></div>
-<div class="shot"><img src="img/course/s09-modbus-ip.webp" alt="รายการเครื่องที่เชื่อมต่อได้ ช่องเพิ่มที่อยู่ ปุ่มปิดหน้าตั้งค่า หน้าต่างยืนยันว่าเป็นเจ้าของ และแผงต่อบอร์ดที่มีช่อง Modbus TCP และ Unit ID เลข 4 ถึง 8" style="max-height:225px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 IP ในภาพถูกปิดไว้ พอร์ตในภาพ (5020) เป็นของเครื่องที่ถ่าย เลขในภาพตรงกับขั้นทางขวา ทำครั้งแรกในคาบ 7 หน้า "เพิ่มเติม A: ต่อ Scene เปิด Modbus ให้ reTerminal"</div>
-</div>
-<div>
-<ol class="steps" style="font-size:.72em">
-<li><span><b>ตั้งค่า</b> มุมขวาบน › <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> › เลื่อนถึง <b>การเข้าถึง Modbus</b></span></li>
-<li><span>ช่อง <b>ระบบ</b> เลือกระบบของเราเอง (ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่)</span></li>
-<li><span>เปิดสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b></span></li>
-<li><span>ลงบอร์ด reTerminal: ช่อง <b>เพิ่มที่อยู่</b> ใส่ IP ของ reTerminal › <b>เพิ่ม</b></span></li>
-<li><span><b>ยืนยันว่าเป็นเจ้าของ</b>: ใส่ <b>รหัสลับของเจ้าของ</b> › <b>ยืนยัน</b> (ใช้ได้ 5 นาที)</span></li>
-<li><span>รายการ <b>เครื่องที่เชื่อมต่อได้</b> ขึ้น IP นั้น</span></li>
-<li><span>กด ✕</span></li>
-<li><span>แผง <b>ต่อบอร์ด</b> มีช่อง <b>Modbus TCP</b> และ <b>Unit ID</b> กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัดใหม่</span></li>
+<div class="play sbs">
+<ol class="steps">
+<li><span>ใน <b>BENTO Scene</b> มุมขวาบน กด <b>ตั้งค่า</b></span><img src="img/steps/s10/st-set_btn-1.webp" alt="ปุ่ม ตั้งค่า มุมขวาบน เลข 1"></li>
+<li><span>ใน <b>BENTO Scene</b> หน้าตั้งค่า เมนูซ้าย กด <b>การเชื่อมต่อ</b></span><img src="img/steps/s10/st-set_conn-2.webp" alt="เมนู การเชื่อมต่อ เลข 2"></li>
+<li><span>ใน <b>BENTO Scene</b> เมนูย่อย กด <b>ความปลอดภัย</b></span><img src="img/steps/s10/st-set_sec-3.webp" alt="เมนูย่อย ความปลอดภัย เลข 3"></li>
+<li><span>ใน <b>BENTO Scene</b> เลื่อนลงถึง <b>การเข้าถึง Modbus</b></span><img src="img/steps/s10/st-mb_head-4.webp" alt="หัวข้อ การเข้าถึง Modbus เลข 4"></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> หลังข้อ 3 <b>เวลาในระบบ</b> กลับไปที่ 08:00 และ <code>PLC_PORT</code> ในกล่องเท่ากับช่อง Modbus TCP ไม่ใช่ 0</div>
+<div class="see"><b>ควรเห็น</b> หัวข้อ <b>การเข้าถึง Modbus</b> (ครั้งแรกทำในคาบ 7 หน้า "เพิ่มเติม A: ต่อ Scene เปิด Modbus ให้ reTerminal")</div>
 </div>
-</div>
+
+<div class="credit">ภาพจาก BENTO Scene</div>
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal: ขั้นเดิมจากคาบ 7 (ต่อ)
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① Scene ขึ้นการ์ดพร้อมปุ่ม <b>อนุญาตที่อยู่นี้</b> แปลว่าลืมข้อ 4 ② ใช้พอร์ตเลขในช่อง Modbus TCP ไม่ใช่ 502 ③ <b>บอร์ดมีปัญหา: Run on Emulator</b> ทำแค่ข้อ 1–3 แล้วอ่านตัวอย่างใน Emulator ซึ่งขึ้นป้าย SIM (ค่าจำลอง)</div>
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO Scene</b> ช่อง <b>ระบบ</b> เลือกระบบของเรา (ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่)</span><img src="img/steps/s10/st-mb_system-5.webp" alt="ช่อง ระบบ เลข 5"></li>
+<li><span>ใน <b>BENTO Scene</b> เปิดสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b></span><img src="img/steps/s10/st-mb_switch-6.webp" alt="สวิตช์ เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ เลข 6"></li>
+<li><span>ใน <b>BENTO Scene</b> ช่อง <b>เพิ่มที่อยู่</b> พิมพ์ IP ของ reTerminal</span><img src="img/steps/s10/st-mb_ip-7.webp" alt="ช่อง เพิ่มที่อยู่ เลข 7"></li>
+<li><span>ใน <b>BENTO Scene</b> ข้างช่อง กด <b>เพิ่ม</b></span><img src="img/steps/s10/st-mb_add-8.webp" alt="ปุ่ม เพิ่ม เลข 8"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> หลังข้อ 6 <b>เวลาในระบบ</b> กลับไปที่ 08:00 ข้อ 7–11 ทำเมื่อลงบอร์ดจริง</div>
+</div>
 
-<div class="shot"><img src="img/steps/s10/s10-crop-modbus-allow.webp" alt="การ์ดของ Scene ที่ขึ้นปุ่ม อนุญาตที่อยู่นี้ เมื่อมีเครื่องใหม่ต่อเข้า Modbus" style="max-height:140px"></div>
+<div class="credit">ภาพจาก BENTO Scene · IP ถูกปิดไว้</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal: ขั้นเดิมจากคาบ 7 (ต่อ 2)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO Scene</b> กล่อง <b>ยืนยันว่าเป็นเจ้าของ</b> ใส่ <b>รหัสลับของเจ้าของ</b></span><img src="img/steps/s10/st-mb_secret-9.webp" alt="ช่อง รหัสลับของเจ้าของ เลข 9"></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>ยืนยัน</b> (ใช้ได้ 5 นาที)</span><img src="img/steps/s10/st-mb_confirm-10.webp" alt="ปุ่ม ยืนยัน เลข 10"></li>
+<li><span>ใน <b>BENTO Scene</b> ดูรายการ <b>เครื่องที่เชื่อมต่อได้</b> ต้องมี IP นั้น</span><img src="img/steps/s10/st-mb_list-11.webp" alt="รายการ เครื่องที่เชื่อมต่อได้ พร้อมปุ่มลบ เลข 11"></li>
+<li><span>ใน <b>BENTO Scene</b> มุมขวาบนของหน้าตั้งค่า กด ✕</span><img src="img/steps/s10/st-mb_close-12.webp" alt="ปุ่มปิดหน้าตั้งค่า เลข 12"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> รายการมี IP ของ reTerminal และหน้าตั้งค่าปิดแล้ว</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene · IP ถูกปิดไว้</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal: ขั้นเดิมจากคาบ 7 (ต่อ 3)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 12">
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> ดูช่อง <b>Modbus TCP</b> และ <b>Unit ID</b></span><img src="img/steps/s10/st-plc_port-13.webp" alt="ช่อง Modbus TCP และ Unit ID เลข 13"></li>
+<li><span>ใน <b>BENTO Scene</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัดใหม่</span><img src="img/steps/s10/st-plc_copy-14.webp" alt="ไอคอนคัดลอกกล่อง 5 บรรทัดที่มี PLC_PORT เลข 14"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> <code>PLC_PORT</code> ในกล่องเท่ากับช่อง Modbus TCP ไม่ใช่ 0</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
+
+---
+
+## เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal: ขั้นเดิมจากคาบ 7 (ต่อ 4)
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① Scene ขึ้นการ์ดพร้อมปุ่ม <b>อนุญาตที่อยู่นี้</b> แปลว่าลืมข้อ 7–10 ② ใช้พอร์ตเลขในช่อง Modbus TCP ไม่ใช่ 502 ③ <b>บอร์ดมีปัญหา: Run on Emulator</b> ทำแค่ข้อ 1–6 แล้วอ่านตัวอย่างใน Emulator ซึ่งขึ้นป้าย SIM (ค่าจำลอง)</div>
+
+<div class="shot"><img src="img/steps/s10/s10-crop-modbus-allow.webp" alt="การ์ดของ Scene ที่ขึ้นปุ่ม อนุญาตที่อยู่นี้ เมื่อมีเครื่องใหม่ต่อเข้า Modbus" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO Scene ระบบฟาร์มผัก การ์ดไม่ให้เครื่องใหม่ต่อ Modbus</div>
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่
 
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s09-plc-connect.webp" alt="แผงต่อบอร์ดของ Scene หลังเปิดเซิร์ฟเวอร์ Modbus จุด PLC สีเขียว ช่อง Modbus TCP 5020 ช่อง Unit ID 1 และกล่อง 5 บรรทัดที่มี PLC_PORT = 5020" style="max-height:190px"></div>
-<div class="duo">
-<figure><img src="img/ex/modbus-tank-pump.webp" alt="จอ modbus-tank-pump สถานีสูบน้ำ ระดับน้ำ 51.8 เปอร์เซ็นต์" style="max-height:150px"><figcaption><a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> (ฟาร์มผัก)</figcaption></figure>
-<figure><img src="img/ex/modbus-register-browser.webp" alt="จอ modbus-register-browser ตารางรีจิสเตอร์ทุกแถว" style="max-height:150px"><figcaption><a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> (สายบรรจุขวด PET)</figcaption></figure>
-</div>
-<div class="credit">บน: BENTO Scene 0.6.9 IP ในภาพถูกปิดไว้ เลข 1 ตรงกับคำใบ้ 1 ล่าง: BENTO Emulator ตัวอย่าง Modbus ไม่ใช้กับ Eva Kit (<code>modbus-tank-pump</code> ขึ้น "ui: create failed" หน่วยความจำภาพไม่พอ)</div>
-</div>
-<div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> หลังเล่นเหตุถังน้ำต่ำ ค่าในแผงกับการ์ดจะเปลี่ยนพร้อมกันไหม</div>
+
+<div class="play sbs">
 <ol class="steps">
-<li><span>Scene: ระบบที่มี PLC จุด PLC สีเขียว จด <b>Modbus TCP</b> และ <b>Unit ID</b></span></li>
-<li><span>แผงรีจิสเตอร์ › <b>ค่าวัด</b> › ช่องระดับถังหรือขวดดี ÷10 เทียบการ์ด</span></li>
-<li><span>IDE: เปิดตัวอย่าง Modbus › <b>Open in Python</b> › วาง 5 บรรทัดที่คัดลอกจากแผง <b>ต่อบอร์ด</b> ทับบรรทัด 1–6 (เหลือ <code>PREFIX</code> บรรทัดเดียว) › <b>Program to Device</b> ลง reTerminal (ครั้งแรกใส่ BENTO PIN) การ์ด <b>บอร์ดอ่าน PLC</b> นับเพิ่ม <b>บอร์ดมีปัญหา: Run on Emulator</b></span></li>
-<li><span>เล่นเหตุ 1 อย่าง แล้วกด <b>รีเซ็ตระบบ</b> จดค่าทั้งสามช่วง</span></li>
+<li><span>ใน <b>BENTO Scene</b> เปิดระบบที่มี PLC จุดหน้าคำว่า <b>PLC</b> ต้องเขียว</span><img src="img/steps/s10/st-plc_dot-1.webp" alt="จุด PLC บนแถบสถานะ เลข 1"></li>
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> จดช่อง <b>Modbus TCP</b> และ <b>Unit ID</b></span><img src="img/steps/s10/st-plc_port-2.webp" alt="ช่อง Modbus TCP และ Unit ID เลข 2"></li>
+<li><span>ใน <b>BENTO Scene</b> แผงรีจิสเตอร์ PLC กดแท็บ <b>ค่าวัด</b></span><img src="img/steps/s10/st-plc_tab-3.webp" alt="แท็บ ค่าวัด ของแผงรีจิสเตอร์ เลข 3"></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ตาราง 3 แถว (ก่อนเหตุ หลังเหตุ หลังรีเซ็ต) × 2 คอลัมน์ (การ์ด, แผง ÷10) ต่างกันไม่เกิน 0.1</div>
-</div>
+<div class="see"><b>ควรเห็น</b> จุด PLC เขียว มีเลขพอร์ตและ Unit ID</div>
 </div>
 
+<div class="credit">ภาพจาก BENTO Scene · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
+
 ---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
 
 ## กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่ (ต่อ)
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ขึ้น SIM หรือ "PLC ไม่ตอบ" แปลว่ายังไม่เปิดเซิร์ฟเวอร์ Modbus หรือใช้ 5 บรรทัดเก่า (<code>PLC_PORT = 0</code>) "another map" แปลว่าต่อถึง PLC ของระบบอื่น ② จุด PLC สีเทา แปลว่าไม่มี PLC หรือ PLC ถูกตั้งเงียบ ③ สายที่ไม่มี PLC ฝึกกับฟาร์มผักแล้วกลับมาระบบตัวเอง</div>
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 3">
+<li><span>ใน <b>BENTO Scene</b> อ่านช่องระดับถังหรือขวดดี หาร 10 เทียบการ์ดบนภาพ</span><img src="img/steps/s10/st-plc_row-4.webp" alt="แถว ระดับถัง ในแผงรีจิสเตอร์ เลข 4"></li>
+<li><span>ใน <b>BENTO IDE</b> เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=modbus-register-browser" target="_blank"><code>modbus-register-browser</code></a> (ฟาร์มผักใช้ <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a>)</span><img src="img/steps/s10/st-mod_title-5.webp" alt="หัวหน้าต่างตัวอย่าง modbus-register-browser เลข 5"></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span><img src="img/steps/s10/st-mod_open-6.webp" alt="ปุ่ม Open in Python ของตัวอย่าง Modbus เลข 6"></li>
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span><img src="img/steps/s10/st-plc_copy-7.webp" alt="ไอคอนคัดลอกกล่อง 5 บรรทัดที่มี PLC_PORT เลข 7"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> โค้ดตัวอย่าง Modbus เปิดในช่อง Python</div>
+</div>
 
-<div class="shot"><img src="img/steps/s10/s10-crop-plc-panel.webp" alt="แผงรีจิสเตอร์ PLC ของ Scene เมื่อต่อ PLC ได้ ไม่ขึ้น SIM" style="max-height:170px"></div>
-<div class="credit">ภาพจาก BENTO Scene ระบบฟาร์มผัก แผงรีจิสเตอร์ PLC</div>
-
-<div class="tip" style="font-size:.66em"><b>Program to Device มี 3 ขั้น</b> กดปุ่ม › <b>Replace</b> ถ้า IDE ถาม › <b>OK</b> ที่ <b>Upload Successful</b> (ภาพจาก Eva Kit ข้อ 33–35 ของ reTerminal ยังไม่มีภาพ)</div>
-<div style="display:flex;gap:8px;justify-content:center;align-items:center"><img src="img/steps/s10/rb-33.webp" alt="ปุ่ม Program to Device" style="max-height:105px;max-width:32%"><img src="img/steps/s10/rb-34.webp" alt="ปุ่ม Replace" style="max-height:105px;max-width:32%"><img src="img/steps/s10/rb-35.webp" alt="ปุ่ม OK ของ Upload Successful" style="max-height:105px;max-width:32%"></div>
+<div class="credit">ภาพจาก BENTO Scene, BENTO IDE · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
 
 ---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่ (ต่อ 2)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 7">
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s10/st-rt_sel-8.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 8"></li>
+<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (คัดลอกในข้อ 7) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s10/st-rt_pasted-9.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 9"></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span><img src="img/steps/s10/st-rt_ptd-10.webp" alt="ปุ่ม Program to Device เลข 10"></li>
+<li><span>ใน <b>BENTO IDE</b> อ่าน PIN ใช้ครั้งเดียวบนการ์ด ไปพิมพ์บน reTerminal (<b>Settings</b> › <b>BENTO IDE</b>)</span><img src="img/steps/s10/st-rt_pin-11.webp" alt="การ์ด Program your BENTO RPi ที่มี PIN ถูกปิดไว้ เลข 11" style="max-height:125px"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> การ์ด PIN ขึ้นใน IDE (จับคู่แล้วในคาบนี้ ข้ามข้อ 11–16) <b>บอร์ดมีปัญหา: Run on Emulator</b> แทนข้อ 10–17</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE · PIN ถูกปิดไว้</div>
+<!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่ (ต่อ 3)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 11">
+<li><span>ที่จอ <b>reTerminal</b> หน้า <b>Settings</b> แตะ <b>BENTO IDE</b></span><img src="img/steps/s10/st-rt_tab-12.webp" alt="แท็บ BENTO IDE ในหน้า Settings ของ reTerminal เลข 12"></li>
+<li><span>ที่จอ <b>reTerminal</b> แตะตัวเลข ใส่ PIN จากการ์ดในช่อง <b>PIN from BENTO IDE</b></span><img src="img/steps/s10/st-rt_type-13.webp" alt="ช่อง PIN from BENTO IDE และแป้นตัวเลข เลข 13" style="max-height:140px"></li>
+<li><span>ที่จอ <b>reTerminal</b> กล่อง <b>Enter your BENTO PIN</b> ใส่ PIN เจ้าของบอร์ด (โค้ชบอก ห้ามจดหรือถ่าย)</span><img src="img/steps/s10/st-rt_bpin-14.webp" alt="กล่อง Enter your BENTO PIN เลข 14"></li>
+<li><span>ที่จอ <b>reTerminal</b> แตะ <b>OK</b></span><img src="img/steps/s10/st-rt_ok-15.webp" alt="ปุ่ม OK ของกล่อง PIN เลข 15"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> IDE ถามว่าใช่บอร์ดของเราไหม</div>
+</div>
+
+<div class="credit">ภาพจาก จอ reTerminal · ชื่อเครื่องถูกปิดไว้</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่ (ต่อ 4)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 15">
+<li><span>ใน <b>BENTO IDE</b> การ์ด <b>Is this your board?</b> เป็นเครื่องเรา กด <b>Yes</b></span><img src="img/steps/s10/st-rt_yes-16.webp" alt="การ์ด Is this your board ปุ่ม Yes เลข 16" style="max-height:125px"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s10/st-upok-17.webp" alt="ปุ่ม OK ของ Upload Successful เลข 17" style="max-height:140px"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> กล่อง <b>Upload Successful</b> โปรแกรม Modbus รันบน reTerminal</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE · ชื่อเครื่องถูกปิดไว้</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่ (ต่อ 5)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 17">
+<li><span>ที่จอ <b>reTerminal</b> อ่านค่าเดียวกัน การ์ด <b>บอร์ดอ่าน PLC</b> ใน Scene นับเพิ่ม</span><img src="img/steps/s10/st-mod_screen-18.webp" alt="จอ modbus-register-browser ตารางรีจิสเตอร์ เลข 18" style="max-height:140px"></li>
+<li><span>ใน <b>BENTO Scene</b> แผงช่าง กดเหตุขัดข้อง 1 อย่าง จดค่าอีกรอบ</span><img src="img/steps/s10/st-faults-19.webp" alt="ปุ่มเหตุขัดข้องในแผงช่าง เลข 19"></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>รีเซ็ตระบบ</b> จดค่าอีกรอบ</span><img src="img/steps/s10/st-reset-20.webp" alt="ปุ่ม รีเซ็ตระบบ เลข 20"></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> ตาราง 3 แถว (ก่อนเหตุ หลังเหตุ หลังรีเซ็ต) × 2 คอลัมน์ (การ์ด, แผง ÷10) ต่างกันไม่เกิน 0.1</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Emulator, BENTO Scene · จอตัวอย่าง Modbus ถ่ายจาก Emulator ที่อยู่ถูกปิดไว้ · เหตุในภาพเป็นของระบบที่ถ่าย</div>
+
+---
+
+## กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่ (ต่อ 6)
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ขึ้น SIM หรือ "PLC ไม่ตอบ" แปลว่ายังไม่เปิดเซิร์ฟเวอร์ Modbus หรือใช้ 5 บรรทัดเก่า (<code>PLC_PORT = 0</code>) "another map" แปลว่าต่อถึง PLC ของระบบอื่น ② จุด PLC สีเทา แปลว่าไม่มี PLC หรือ PLC ถูกตั้งเงียบ ③ สายที่ไม่มี PLC ฝึกกับฟาร์มผักแล้วกลับมาระบบตัวเอง</div>
+
+<div class="shot"><img src="img/steps/s10/s10-crop-plc-panel.webp" alt="แผงรีจิสเตอร์ PLC ของ Scene เมื่อต่อ PLC ได้ ไม่ขึ้น SIM" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Scene ระบบฟาร์มผัก แผงรีจิสเตอร์ PLC</div>
+
+<div class="tip">ตัวอย่าง Modbus ไม่ใช้กับ Eva Kit (<code>modbus-tank-pump</code> ขึ้น "ui: create failed" หน่วยความจำภาพไม่พอ)</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## กิจกรรม 3 ตรวจจอตามมาตรฐาน 13 ข้อ ดูเฉพาะข้อที่เปลี่ยน
 
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s09-download-py.webp" alt="แถบเครื่องมือแถวที่สองของ BENTO IDE บอร์ด reTerminal: Program to Device, Install BENTO, ไอคอน Download .py เลข 1" style="max-height:100px"></div>
-<div class="credit">BENTO IDE เลข 1 ตรงกับคำใบ้ 1 </div>
-<div class="shot"><img src="img/steps/s10/s10-crop-dots-check26.webp" alt="รายงานตรวจครั้งแรก เลข 1 ที่ข้อ 2 เลข 2 ที่ข้อ 6" style="max-height:130px"></div>
-<div class="credit">ภาพ: รายงานตรวจของ E17.py (ระบบ industry) เป็นตัวแทน</div>
-</div>
-<div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ตัว mid ของสายเราจะได้ผลต่างจากตัว basic ที่ตรวจในคาบ 6 ข้อไหน</div>
-<ol class="steps">
-<li><span>IDE: ตัวอย่างจากกิจกรรม 1 › <b>Download .py</b> ได้ <code>main.py</code></span></li>
-<li><span>Scene (ระบบเดียวกัน): <b>ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…</b> › เลือก <code>main.py</code></span></li>
-<li><span>วงเฉพาะข้อที่ผลต่างจากคาบ 6 และข้อ 10–13 แล้วหาบรรทัดในโค้ด 2 ข้อ</span></li>
-</ol>
 
+<div class="play sbs">
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> (ตัวอย่างจากกิจกรรม 1) แถบเครื่องมือ กดไอคอน <b>Download .py</b> ได้ <code>main.py</code></span><img src="img/steps/s10/st-dl_py-1.webp" alt="ไอคอน Download .py บนแถบเครื่องมือ เลข 1"></li>
+<li><span>ใน <b>BENTO Scene</b> (ระบบเดียวกัน) แถบบน กด <b>ไฟล์</b></span><img src="img/steps/s10/st-file_btn-2.webp" alt="ปุ่ม ไฟล์ บนแถบบน เลข 2"></li>
+<li><span>ใน <b>BENTO Scene</b> เมนู กด <b>ตรวจ BENTO App ตามมาตรฐาน…</b></span><img src="img/steps/s10/st-file_check-3.webp" alt="เมนู ตรวจ BENTO App ตามมาตรฐาน เลข 3"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> เมนูตรวจ BENTO App ของ Scene</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE, BENTO Scene</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 3 ตรวจจอตามมาตรฐาน 13 ข้อ ดูเฉพาะข้อที่เปลี่ยน (ต่อ)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 3">
+<li><span>ใน <b>BENTO Scene</b> หน้าต่างเลือกไฟล์ เลือก <code>main.py</code> ตรวจชื่อไฟล์บนรายงาน</span><img src="img/steps/s10/st-rep_head-4.webp" alt="หัวรายงานตรวจ บอกชื่อไฟล์ที่เลือก เลข 4"></li>
+<li><span>ใน <b>BENTO Scene</b> รายงาน วงข้อที่ผลต่างจากคาบ 6 และข้อ 10–13</span><img src="img/steps/s10/st-rep_rows-5.webp" alt="แถวผล PASS FAIL ของรายงาน เลข 5"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด หาบรรทัดของ 2 ข้อนั้น จดเลขบรรทัด</span><img src="img/steps/s10/st-mc_code-6.webp" alt="ช่องโค้ดของ BENTO IDE พร้อมเลขบรรทัด เลข 6"></li>
+</ol>
 <div class="see"><b>ควรเห็น</b> ข้อ 1–13 ขึ้น PASS / FAIL ข้อ 10–13 ขึ้น "ตรวจตอนรัน" · <b>ผ่านเมื่อ</b> มีภาพผล จด 2 ข้อพร้อมเลขบรรทัด และบอกได้ว่าทำไม "ตรวจตอนรัน" ไม่ใช่ "ผ่าน"</div>
 </div>
-</div>
+
+<div class="credit">ภาพจาก BENTO Scene, BENTO IDE · ไม่มีภาพหน้าต่างเลือกไฟล์ ภาพแสดงหัวรายงานที่ได้ (ของ E17.py) · รายงานในภาพเป็นของ E17.py · โค้ดในภาพเป็นตัวแทน</div>
+
+---
+
+## กิจกรรม 3 ตรวจจอตามมาตรฐาน 13 ข้อ ดูเฉพาะข้อที่เปลี่ยน (ต่อ 2)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ข้อ 2 ขึ้นผลแปลก แปลว่าเปิดระบบผิดก่อนกดตรวจ ② ผลไม่เปลี่ยนหลังแก้ แปลว่าเลือกไฟล์เก่า ดูชื่อไฟล์บรรทัดบนสุด ความหมายทั้ง 13 ข้ออยู่ที่คาบ 6 หน้า "มาตรฐาน Smart HMI 13 ข้อ" </div>
+
+<div class="shot"><img src="img/steps/s10/s10-crop-dots-check26.webp" alt="รายงานตรวจครั้งแรก เลข 1 ที่ข้อ 2 เลข 2 ที่ข้อ 6" style="max-height:300px"></div>
+<div class="credit">ภาพ: รายงานตรวจของ E17.py (ระบบ industry) เป็นตัวแทน</div>
 
 <div class="dots">
 
@@ -738,7 +1193,8 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 </div>
 
 ---
-## กิจกรรม 3 ตรวจจอตามมาตรฐาน 13 ข้อ ดูเฉพาะข้อที่เปลี่ยน (ต่อ)
+
+## กิจกรรม 3 ตรวจจอตามมาตรฐาน 13 ข้อ ดูเฉพาะข้อที่เปลี่ยน (ต่อ 3)
 
 <div class="play">
 <div>
@@ -827,24 +1283,57 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## ลองเล่น: หาภาษาสถานะบนจอตัวอย่างระดับกลาง
 
-<div class="play">
-<div>
-<div class="shot"><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด PR-1 มีคำบอกสถานะ ปกติ กำลังอัด แผนที่ไม่ตรง และปุ่มเตือน"></div>
-<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> ยังไม่ต่อ Scene</div>
-</div>
-<div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> คนตาบอดสีดูจอนี้แล้ว จะยังอ่านสถานะออกไหม</div>
+
+<div class="play sbs">
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> (ตัวนี้เป็นของ Dev Kit ไม่ขึ้นในช่องค้นหาของ Eva) กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b></span></li>
-<li><span>หาคำบอกสถานะบนจอทุกคำ (มุมบน การ์ดน้ำมัน การ์ด PLC ปุ่มแถวล่าง) จดว่าแต่ละคำใช้สีอะไร</span></li>
-<li><span>วงคำที่ใช้สีขัดกับหลัก "ปกติเป็นสีเทา" เก็บไว้เป็นตัวเลือกของกิจกรรม 4</span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> กดการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s10/st-rt_card-1.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 1"></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> มุมขวาบน กด <b>×</b></span><img src="img/steps/s10/st-rt_close-2.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 2"></li>
+<li><span>ใน <b>BENTO IDE</b> เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a></span><img src="img/steps/s10/st-ide_title-3.webp" alt="หัวหน้าต่างตัวอย่างที่เปิดจากลิงก์ เลข 3"></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span><img src="img/steps/s10/st-ide_open-4.webp" alt="ปุ่ม Open in Python ของหน้าต่างตัวอย่าง เลข 4"></li>
 </ol>
+<div class="see"><b>ควรเห็น</b> โค้ดตัวอย่างเปิดในช่อง Python</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ลองเล่น: หาภาษาสถานะบนจอตัวอย่างระดับกลาง (ต่อ)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_run-5.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 5"></li>
+<li><span>ใน <b>Emulator</b> มุมบนของจอ จดคำบอกสถานะกับสี</span><img src="img/steps/s10/st-mc_words-6.webp" alt="คำบอกสถานะมุมบนของจอเครื่องอัด เลข 6"></li>
+<li><span>ใน <b>Emulator</b> การ์ดน้ำมันและการ์ด PLC จดคำกับสี</span><img src="img/steps/s10/st-mc_colors-7.webp" alt="การ์ดค่ากับคำสถานะและสี เลข 7"></li>
+<li><span>ใน <b>Emulator</b> ปุ่มแถวล่าง วงคำที่สีขัดกับหลัก "ปกติเป็นสีเทา"</span><img src="img/steps/s10/st-mc_buttons-8.webp" alt="ปุ่มแถวล่างของจอเครื่องอัด เลข 8"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จดคำบอกสถานะกับสีครบ เก็บคำที่ขัดหลักไว้ใช้ในกิจกรรม 4</div>
+</div>
+
 <!-- emu-ok: a ตัวอย่าง mid เป็นของ Dev Kit ไม่มีบนบอร์ดของผู้เรียน อ่านใน Emulator เท่านั้น -->
-<div class="see"><b>ควรเห็น</b> ทุกสถานะมีคำกำกับ เช่น <b>ปกติ</b> สีเขียว <b>SIM</b> ตามด้วยข้อความสีเหลือง <b>แผนที่ไม่ตรง (another map)</b> สีส้ม</div>
-</div>
-</div>
+<div class="credit">ภาพจาก BENTO IDE, BENTO Emulator · จอในภาพเป็นสถานะปกติ</div>
+
+---
+
+## ลองเล่น: หาภาษาสถานะบนจอตัวอย่างระดับกลาง (ต่อ 2)
+
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ทุกสถานะมีคำกำกับ เช่น <b>ปกติ</b> สีเขียว <b>SIM</b> ตามด้วยข้อความสีเหลือง <b>แผนที่ไม่ตรง (another map)</b> สีส้ม</div></div>
+
+<div class="shot"><img src="img/ex/hmi-machine-control-scene-mid.webp" style="max-height:330px" alt="จอเครื่องอัด PR-1 มีคำบอกสถานะ ปกติ กำลังอัด แผนที่ไม่ตรง และปุ่มเตือน"></div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> ยังไม่ต่อ Scene</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> IDE ต้องเลือกบอร์ด <b>BENTO RPi (reTerminal)</b> อยู่ (ที่ <b>Welcome</b> ตามคาบ 8) และต้องเปิดตัวอย่างจากลิงก์หรือกด <b>Open in Python</b> เสมอ วางโค้ดลงช่องแก้โค้ดตรง ๆ จะขึ้น <code>KeyError: picture 'mci_d0'</code></div>
 
@@ -865,25 +1354,114 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## กิจกรรม 4 ปรับจอให้คนหน้างานใน HMI Studio
 
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s09-studio-edit.webp" alt="HMI Studio บอร์ด BENTO RPi (reTerminal) จอเครื่องอัด PR-1 เลข 2 ป้ายหัวจอที่เลือก เลข 3 ช่องข้อความในแผงขวา เลข 4 ปุ่ม Emulator บนแถบของ Studio" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO IDE (HMI Studio) เปิด hmi-machine-control-scene-mid (อ่านใน Emulator เท่านั้น) เลขในภาพตรงกับคำใบ้ทางขวา</div>
-</div>
-<div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> แก้จอใน Studio แล้ว 5 บรรทัดที่วางจาก Scene จะยังอยู่ไหม</div>
-<p style="font-size:.78em;margin:.2em 0"><b>เป้า</b> เปลี่ยนจอ 1 อย่างตามประโยคปัญหาคาบ 9 ด้วยภาษาสถานะ เช่น ค่าปกติเป็นสีเทา คำเตือนขึ้นบนสุด ตัวเลขใหญ่พอให้อ่านจากอีกฝั่งห้อง แล้วให้ Scene ตรวจซ้ำ</p>
-<p style="font-size:.7em;margin:.2em 0"><b>คำใบ้</b> ① ตัวอย่างจากกิจกรรม 1 › <b>Open in HMI Studio</b> ② คลิกชิ้นบนจอ ③ แก้ที่แผงขวา ④ <b>Emulator</b> บนแถบของ Studio ทดสอบกับเหตุเดิม ⑤ <b>Download .py</b> › ที่ Scene กด <b>ตรวจอีกไฟล์</b> แล้ว <b>Save Project</b> เก็บ <code>.zip</code> ไว้คาบ 11<br>ใช้ Studio ไม่คล่อง ดูคาบ 6 หน้า "กิจกรรม 3 ขั้น 1: เปิดแถวเดิมใน HMI Studio"</p>
-<div class="see"><b>ผ่านเมื่อ</b> มีภาพจอก่อน/หลัง ผลตรวจครั้งที่สองไม่มีข้อไหนแย่ลง และบอกได้ 1 ประโยคว่าแก้เพื่อใคร</div>
-<div class="hasb"><b>ลงบอร์ด reTerminal</b> กด <b>Program to Device</b> ลง reTerminal (ครั้งแรกใส่ BENTO PIN) แล้วทดสอบกับเหตุเดิม <b>บอร์ดมีปัญหา:</b> Run on Emulator ใช้ผลบน Emulator</div>
+
+<p style="font-size:.66em;margin:.2em 0"><b>เป้า</b> เปลี่ยนจอ 1 อย่างตามประโยคปัญหาคาบ 9 ด้วยภาษาสถานะ เช่น ค่าปกติเป็นสีเทา คำเตือนขึ้นบนสุด ตัวเลขใหญ่พอให้อ่านจากอีกฝั่งห้อง แล้วให้ Scene ตรวจซ้ำ</p>
+
+<div class="play sbs">
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่างของกิจกรรม 1 (เปิดจากลิงก์เดิม) กด <b>Open in HMI Studio</b></span><img src="img/steps/s10/st-ide_studio-1.webp" alt="ปุ่ม Open in HMI Studio ของหน้าต่างตัวอย่าง เลข 1"></li>
+<li><span>ใน <b>HMI Studio</b> บนจอ คลิกชิ้นที่จะแก้</span><img src="img/steps/s10/st-studio2-2.webp" alt="ชิ้นบนจอที่เลือกใน HMI Studio เลข 2"></li>
+<li><span>ใน <b>HMI Studio</b> แผงขวา แก้ 1 อย่าง</span><img src="img/steps/s10/st-studio3-3.webp" alt="แผงแก้ค่าด้านขวา เลข 3"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> แก้จอได้ 1 อย่าง ใช้ Studio ไม่คล่อง ดูคาบ 6 หน้า "กิจกรรม 3 ขั้น 1: เปิดแถวเดิมใน HMI Studio"</div>
 </div>
-</div>
+
+<div class="credit">ภาพจาก BENTO IDE, HMI Studio · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา</div>
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## กิจกรรม 4 ปรับจอให้คนหน้างานใน HMI Studio (ต่อ)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 3">
+<li><span>ใน <b>HMI Studio</b> แถบบน กด <b>Emulator</b> ทดสอบกับเหตุเดิม</span><img src="img/steps/s10/st-studio4-4.webp" alt="ปุ่ม Emulator บนแถบของ Studio เลข 4"></li>
+<li><span>ใน <b>HMI Studio</b> กดปิด กลับมาที่ช่องโค้ด</span><img src="img/steps/s10/st-studio_close-5.webp" alt="ปุ่มปิด HMI Studio เลข 5"></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กดไอคอน <b>Download .py</b></span><img src="img/steps/s10/st-dl_py-6.webp" alt="ไอคอน Download .py บนแถบเครื่องมือ เลข 6"></li>
+<li><span>ใน <b>BENTO Scene</b> ท้ายรายงาน กด <b>ตรวจอีกไฟล์</b></span><img src="img/steps/s10/st-rep_again-7.webp" alt="ปุ่ม ตรวจอีกไฟล์ เลข 7"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอใหม่ผ่านการลองบน Emulator และได้ไฟล์ <code>main.py</code> ใหม่</div>
+</div>
+
+<div class="credit">ภาพจาก HMI Studio, BENTO IDE, BENTO Scene · จอในภาพเป็นของตัวอย่างอื่น</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 4 ปรับจอให้คนหน้างานใน HMI Studio (ต่อ 2)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 7">
+<li><span>ใน <b>BENTO Scene</b> เลือกไฟล์ใหม่ เทียบผลกับครั้งแรก</span><img src="img/steps/s10/st-rep_head-8.webp" alt="หัวรายงานตรวจ บอกชื่อไฟล์ที่เลือก เลข 8"></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Save Project</b> เก็บ <code>.zip</code> ไว้คาบ 11</span><img src="img/steps/s10/st-rt_zip-9.webp" alt="ไอคอน Save Project บนแถบเครื่องมือ เลข 9"></li>
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span><img src="img/steps/s10/st-rt_ptd-10.webp" alt="ปุ่ม Program to Device เลข 10"></li>
+<li><span>ใน <b>BENTO IDE</b> อ่าน PIN ใช้ครั้งเดียวบนการ์ด ไปพิมพ์บน reTerminal (<b>Settings</b> › <b>BENTO IDE</b>)</span><img src="img/steps/s10/st-rt_pin-11.webp" alt="การ์ด Program your BENTO RPi ที่มี PIN ถูกปิดไว้ เลข 11" style="max-height:125px"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ลง reTerminal: จับคู่แล้วในคาบนี้ ข้ามข้อ 11–16 <b>บอร์ดมีปัญหา:</b> Run on Emulator ใช้ผลบน Emulator</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene, BENTO IDE · ไม่มีภาพหน้าต่างเลือกไฟล์ ภาพแสดงหัวรายงานที่ได้ (ของ E17.py) · PIN ถูกปิดไว้</div>
+<!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 4 ปรับจอให้คนหน้างานใน HMI Studio (ต่อ 3)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 11">
+<li><span>ที่จอ <b>reTerminal</b> หน้า <b>Settings</b> แตะ <b>BENTO IDE</b></span><img src="img/steps/s10/st-rt_tab-12.webp" alt="แท็บ BENTO IDE ในหน้า Settings ของ reTerminal เลข 12"></li>
+<li><span>ที่จอ <b>reTerminal</b> แตะตัวเลข ใส่ PIN จากการ์ดในช่อง <b>PIN from BENTO IDE</b></span><img src="img/steps/s10/st-rt_type-13.webp" alt="ช่อง PIN from BENTO IDE และแป้นตัวเลข เลข 13" style="max-height:140px"></li>
+<li><span>ที่จอ <b>reTerminal</b> กล่อง <b>Enter your BENTO PIN</b> ใส่ PIN เจ้าของบอร์ด (โค้ชบอก ห้ามจดหรือถ่าย)</span><img src="img/steps/s10/st-rt_bpin-14.webp" alt="กล่อง Enter your BENTO PIN เลข 14"></li>
+<li><span>ที่จอ <b>reTerminal</b> แตะ <b>OK</b></span><img src="img/steps/s10/st-rt_ok-15.webp" alt="ปุ่ม OK ของกล่อง PIN เลข 15"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> IDE ถามว่าใช่บอร์ดของเราไหม แล้วทดสอบกับเหตุเดิมหลังข้อ 17</div>
+</div>
+
+<div class="credit">ภาพจาก จอ reTerminal · ชื่อเครื่องถูกปิดไว้</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 4 ปรับจอให้คนหน้างานใน HMI Studio (ต่อ 4)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 15">
+<li><span>ใน <b>BENTO IDE</b> การ์ด <b>Is this your board?</b> เป็นเครื่องเรา กด <b>Yes</b></span><img src="img/steps/s10/st-rt_yes-16.webp" alt="การ์ด Is this your board ปุ่ม Yes เลข 16" style="max-height:125px"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s10/st-upok-17.webp" alt="ปุ่ม OK ของ Upload Successful เลข 17" style="max-height:140px"></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> มีภาพจอก่อน/หลัง ผลตรวจครั้งที่สองไม่มีข้อไหนแย่ลง และบอกได้ 1 ประโยคว่าแก้เพื่อใคร</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE · ชื่อเครื่องถูกปิดไว้</div>
+
+---
+
+## กิจกรรม 4 ปรับจอให้คนหน้างานใน HMI Studio (ต่อ 5)
 
 <div class="tip"><b>มูลค่าของจอ</b> คนที่มองจอเครื่องอัดนี้คือช่างคุมเครื่องและหัวหน้ากะในโรงงานชิ้นส่วนหรือ SME เมื่อเครื่องหยุดกะทันหัน จอที่เตือนบนสุดด้วยคำสั้นและตัวเลขใหญ่ ช่วยให้รู้ว่าต้องทำอะไรก่อน ลดเวลาไล่หาจุดเสีย และลดการกดผิดปุ่ม</div>
 
@@ -892,56 +1470,220 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <div class="shot"><img src="img/steps/s10/s10-crop-mc-bignum.webp" alt="ส่วนบนของจอเครื่องอัด คำเตือนสั้นกับตัวเลขแรงดันตัวใหญ่" style="max-height:110px"></div>
 <div class="credit">ภาพจาก Emulator ตัวอย่าง hmi-machine-control-scene-mid</div>
 
-<div class="tip" style="font-size:.66em"><b>Program to Device มี 3 ขั้น</b> กดปุ่ม › <b>Replace</b> ถ้า IDE ถาม › <b>OK</b> ที่ <b>Upload Successful</b> (ภาพจาก Eva Kit ข้อ 33–35 ของ reTerminal ยังไม่มีภาพ)</div>
-<div style="display:flex;gap:8px;justify-content:center;align-items:center"><img src="img/steps/s10/rb-33.webp" alt="ปุ่ม Program to Device" style="max-height:105px;max-width:32%"><img src="img/steps/s10/rb-34.webp" alt="ปุ่ม Replace" style="max-height:105px;max-width:32%"><img src="img/steps/s10/rb-35.webp" alt="ปุ่ม OK ของ Upload Successful" style="max-height:105px;max-width:32%"></div>
-
 ---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
 
 ## ลองเล่น: สองสำเนาจากต้นแบบเดียว
 
-<div class="play">
-<div>
-<div class="shot tall"><img src="img/guide/p7_farm_s1.webp" alt="หน้าต่างสร้างโปรเจกต์ Scene ใหม่ ข้อ 1 เริ่มจาก ข้อ 2 อุตสาหกรรม ข้อ 3 ขนาด ข้อ 4 ชื่อ" style="max-height:370px"></div>
-<div class="credit">ภาพจาก BENTO Scene หน้าต่างสร้างโปรเจกต์ Scene ใหม่ (ในภาพเลือกฉากเปล่า วันนี้เลือกข้อถัดลงมา) คู่มือฯ บทที่ 11 "ลองทำ 3 นาที"</div>
-</div>
-<div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> สร้างสำเนาจากต้นแบบเดียวกันสองครั้ง คำนำหน้าหัวข้อจะเหมือนกันไหม</div>
+
+<div class="play sbs">
 <ol class="steps">
-<li><span><b>ไฟล์ › โปรเจกต์ Scene ใหม่…</b> (Shift+Cmd+N หรือบน Windows ใช้ Shift+Ctrl+N)</span></li>
-<li><span>เลือก <b>เริ่มจากระบบที่มีอยู่</b> แล้วเลือกถังน้ำเล็ก<br>ตั้งชื่อ ถังน้ำของฉัน / My Tank<br>กด <b>สร้าง</b></span></li>
-<li><span>จด<b>คำนำหน้าหัวข้อ</b>ในแผงต่อบอร์ด</span></li>
-<li><span>สร้างซ้ำด้วยค่าเดิม แล้วจดอีกครั้ง</span></li>
+<li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>ไฟล์</b></span><img src="img/steps/s10/st-file_btn-1.webp" alt="ปุ่ม ไฟล์ บนแถบบน เลข 1"></li>
+<li><span>ใน <b>BENTO Scene</b> เมนู กด <b>โปรเจกต์ Scene ใหม่…</b></span><img src="img/steps/s10/st-file_new-2.webp" alt="เมนู โปรเจกต์ Scene ใหม่ เลข 2"></li>
+<li><span>ใน <b>BENTO Scene</b> ข้อ 1 เลือก <b>เริ่มจากระบบที่มีอยู่</b></span><img src="img/steps/s10/st-np_copy-3.webp" alt="ตัวเลือก เริ่มจากระบบที่มีอยู่ เลข 3"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> หน้าต่างสร้างโปรเจกต์ Scene ใหม่ (คู่มือฯ บทที่ 11 "ลองทำ 3 นาที")</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene · ภาพจากหน้าต่างสร้างโปรเจกต์ ตัวเลือกที่ติ๊กในภาพอาจต่างจากของเรา</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ลองเล่น: สองสำเนาจากต้นแบบเดียว (ต่อ)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 3">
+<li><span>ใน <b>BENTO Scene</b> เลือกระบบ <b>ถังน้ำเล็ก</b></span><img src="img/steps/s10/st-np_pick-4.webp" alt="ช่องเลือกระบบต้นแบบ เลข 4"></li>
+<li><span>ใน <b>BENTO Scene</b> ช่องชื่อไทย พิมพ์ <code>ถังน้ำของฉัน</code></span><img src="img/steps/s10/st-np_th-5.webp" alt="ช่องชื่อภาษาไทย เลข 5"></li>
+<li><span>ใน <b>BENTO Scene</b> ช่องชื่ออังกฤษ พิมพ์ <code>My Tank</code></span><img src="img/steps/s10/st-np_en-6.webp" alt="ช่องชื่อภาษาอังกฤษ เลข 6"></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>สร้าง</b></span><img src="img/steps/s10/st-np_create-7.webp" alt="ปุ่ม สร้าง เลข 7"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> สำเนาแรกเปิดแล้ว</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene · ระบบที่เลือกในภาพเป็นตัวอย่าง · ชื่อในภาพเป็นตัวอย่าง</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ลองเล่น: สองสำเนาจากต้นแบบเดียว (ต่อ 2)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 7">
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> จด <b>คำนำหน้าหัวข้อ</b></span><img src="img/steps/s10/st-sc_prefix-8.webp" alt="ช่อง คำนำหน้าหัวข้อ ในแผงต่อบอร์ด เลข 8"></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>ไฟล์</b> อีกครั้ง แล้วทำข้อ 2–7 ซ้ำด้วยค่าเดิม</span><img src="img/steps/s10/st-file_btn-9.webp" alt="ปุ่ม ไฟล์ บนแถบบน เลข 9"></li>
+<li><span>ใน <b>BENTO Scene</b> จดคำนำหน้าของสำเนาที่สอง</span><img src="img/steps/s10/st-sc_prefix-10.webp" alt="ช่อง คำนำหน้าหัวข้อ ในแผงต่อบอร์ด เลข 10"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> คำนำหน้าขึ้นต้น <code>myta</code> ทั้งคู่ แต่ 4 ตัวท้ายไม่เหมือนกัน และมีไฟล์ <code>my-tank.bentoscene</code> กับ <code>my-tank-2.bentoscene</code> โปรเจกต์ใหม่จึงต้องได้ 5 บรรทัดใหม่ทุกครั้ง</div>
 </div>
-</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> หน้าต่างไม่มีตัวเลือก <b>เริ่มจากระบบที่มีอยู่</b> ให้ดูข้อ 1 ของหน้าต่าง (ในภาพเลือกฉากเปล่าไว้) แล้วเลือกข้อถัดลงมา</div>
+<div class="credit">ภาพจาก BENTO Scene</div>
 
 ---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
 
 ## กิจกรรมทางเลือก (แทนกิจกรรม 4): สร้างหน้างานของทีมเอง
 
-<div class="play">
-<div>
-<div class="shot"><img src="img/guide/p7_farm_s7.webp" alt="โหมดสร้าง เลือกบ่อน้ำ PD-1 แผงเพิ่มอุปกรณ์ขึ้นที่มุมขวาล่าง" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO Scene โหมดสร้าง เลือกบ่อน้ำ PD-1 แผง <b>เพิ่มอุปกรณ์</b> อยู่มุมขวาล่าง คู่มือฯ บท 12–13</div>
-</div>
-<div>
 <p style="font-size:.72em;margin:0 0 .2em"><b>เริ่มจากสำเนาที่ใกล้ที่สุด</b> บ่อเลี้ยงปลา ← ฟาร์มผัก, ร้านแพ็กของขาย ← ศูนย์กระจายสินค้าห้องเย็น, ติดตามแม่พิมพ์ข้ามสถานี ← ส่วนเครื่องจักรโรงงาน สำเนาพาภารกิจและเหตุขัดข้องมาด้วย</p>
+
+<div class="play sbs">
 <ol class="steps">
-<li><span><b>ทั้งทีม</b> สร้างสำเนา 1 ไฟล์ → <b>Cmd+S</b> (Windows: Ctrl+S) → ส่ง <code>.bentoscene</code> ให้เพื่อน</span></li>
-<li><span><b>งานของฉัน</b> เปิดบนเครื่องตัวเอง → <b>B</b> → วางชิ้นของจุดที่ฉันดูแล → <b>Enter</b> ตั้งชื่อ</span></li>
-<li><span>เลือกชิ้นเดียว → <b>เพิ่มอุปกรณ์</b> ติ๊ก 1 ตัว → <b>B</b> → <b>Cmd+S</b></span></li>
-<li><span>บอร์ดจริง: ทำตามหน้า <b>ต่อบอร์ดจริงเข้า Scene</b> กับสำเนานี้ (เส้นทางนี้ยังไม่ได้ลองกับสำเนา) ติ๊กหัวข้อและคัดลอก 5 บรรทัดของสำเนา <b>บอร์ดมีปัญหา: Run on Emulator</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> (ทั้งทีมทำ 1 ไฟล์) แถบบน กด <b>ไฟล์</b></span><img src="img/steps/s10/st-file_btn-1.webp" alt="ปุ่ม ไฟล์ บนแถบบน เลข 1"></li>
+<li><span>ใน <b>BENTO Scene</b> เมนู กด <b>โปรเจกต์ Scene ใหม่…</b></span><img src="img/steps/s10/st-file_new-2.webp" alt="เมนู โปรเจกต์ Scene ใหม่ เลข 2"></li>
+<li><span>ใน <b>BENTO Scene</b> ข้อ 1 เลือก <b>เริ่มจากระบบที่มีอยู่</b> ไม่ใช่ฉากเปล่า</span><img src="img/steps/s10/st-np_copy-3.webp" alt="ตัวเลือก เริ่มจากระบบที่มีอยู่ เลข 3"></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> แถบบนเป็นชื่อหน้างานของทีม ชิ้นของฉันมีแถวใน <b>อุปกรณ์และเซนเซอร์ที่ผูก</b> บอกได้ว่าคนหน้างานต้องรู้อะไรจากจุดนั้น <b>บอร์ดมีปัญหา</b> ใช้ Emulator ได้ครบทุกขั้น</div>
+<div class="see"><b>ควรเห็น</b> หน้าต่างสร้างโปรเจกต์ใหม่</div>
 </div>
-</div>
+
+<div class="credit">ภาพจาก BENTO Scene · ภาพจากหน้าต่างสร้างโปรเจกต์ ตัวเลือกที่ติ๊กในภาพอาจต่างจากของเรา</div>
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## กิจกรรมทางเลือก (แทนกิจกรรม 4): สร้างหน้างานของทีมเอง (ต่อ)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 3">
+<li><span>ใน <b>BENTO Scene</b> เลือกระบบต้นแบบตามตาราง</span><img src="img/steps/s10/st-np_pick-4.webp" alt="ช่องเลือกระบบต้นแบบ เลข 4"></li>
+<li><span>ใน <b>BENTO Scene</b> ช่องชื่อไทย พิมพ์ชื่อหน้างานของทีม</span><img src="img/steps/s10/st-np_th-5.webp" alt="ช่องชื่อภาษาไทย เลข 5"></li>
+<li><span>ใน <b>BENTO Scene</b> ช่องชื่ออังกฤษ พิมพ์ชื่อเดียวกันเป็นอังกฤษ</span><img src="img/steps/s10/st-np_en-6.webp" alt="ช่องชื่อภาษาอังกฤษ เลข 6"></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>สร้าง</b></span><img src="img/steps/s10/st-np_create-7.webp" alt="ปุ่ม สร้าง เลข 7"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> แถบบนเป็นชื่อหน้างานของทีม</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene · ระบบที่เลือกในภาพเป็นตัวอย่าง · ชื่อในภาพเป็นตัวอย่าง</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรมทางเลือก (แทนกิจกรรม 4): สร้างหน้างานของทีมเอง (ต่อ 2)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 7">
+<li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>สร้าง</b> (หรือปุ่ม B)</span><img src="img/steps/s10/st-bm_enter-8.webp" alt="ปุ่ม สร้าง บนแถบบน เลข 8"></li>
+<li><span>ใน <b>BENTO Scene</b> วางชิ้นที่ทั้งทีมเห็นว่าต้องมี</span><img src="img/steps/s10/st-bm_place-9.webp" alt="ชิ้นที่กำลังวางในโหมดสร้าง เลข 9"></li>
+<li><span>ใน <b>BENTO Scene</b> กด B ออกจากโหมดสร้าง</span><img src="img/steps/s10/st-bm_exit-10.webp" alt="แถบโหมดสร้าง ปุ่มออก เลข 10"></li>
+<li><span>ใน <b>BENTO Scene</b> เมนู <b>ไฟล์</b> บันทึก (Cmd+S หรือ Ctrl+S)</span><img src="img/steps/s10/st-file_save-11.webp" alt="เมนู บันทึก เลข 11"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ได้ไฟล์ <code>.bentoscene</code> ในโฟลเดอร์ BENTO Scene ใน Documents ส่งให้เพื่อนในทีม</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene · ชิ้นในภาพเป็นตัวอย่าง</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรมทางเลือก (แทนกิจกรรม 4): สร้างหน้างานของทีมเอง (ต่อ 3)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 11">
+<li><span>ใน <b>BENTO Scene</b> (เครื่องของฉัน) เมนู <b>ไฟล์</b> เลือก <b>เปิด…</b> ไฟล์ของทีม</span><img src="img/steps/s10/st-file_open-12.webp" alt="เมนู เปิด เลข 12"></li>
+<li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>สร้าง</b> (หรือปุ่ม B)</span><img src="img/steps/s10/st-bm_enter-13.webp" alt="ปุ่ม สร้าง บนแถบบน เลข 13"></li>
+<li><span>ใน <b>BENTO Scene</b> วาง 1 ชิ้นของจุดที่ฉันดูแล</span><img src="img/steps/s10/st-bm_place-14.webp" alt="ชิ้นที่กำลังวางในโหมดสร้าง เลข 14"></li>
+<li><span>ใน <b>BENTO Scene</b> กด Enter ตั้งชื่อชิ้นเป็นคำของหน้างาน</span><img src="img/steps/s10/st-bm_name-15.webp" alt="ช่องชื่อชิ้นที่ตั้งแล้ว เลข 15"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ชิ้นของฉันอยู่ในภาพ</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene · ชิ้นในภาพเป็นตัวอย่าง</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรมทางเลือก (แทนกิจกรรม 4): สร้างหน้างานของทีมเอง (ต่อ 4)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 15">
+<li><span>ใน <b>BENTO Scene</b> คลิกชิ้นนั้นให้เลือกไว้ชิ้นเดียว</span><img src="img/steps/s10/st-bm_select-16.webp" alt="ชิ้นที่เลือกไว้ชิ้นเดียว เลข 16" style="max-height:125px"></li>
+<li><span>ใน <b>BENTO Scene</b> แผง <b>เพิ่มอุปกรณ์</b> มุมขวาล่าง ติ๊ก 1 ตัว</span><img src="img/steps/s10/st-bm_tick-17.webp" alt="ช่องติ๊กอุปกรณ์ เลข 17"></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>เพิ่มที่เลือก</b></span><img src="img/steps/s10/st-bm_add-18.webp" alt="ปุ่ม เพิ่มที่เลือก เลข 18"></li>
+<li><span>ใน <b>BENTO Scene</b> กด B ออกจากโหมดสร้าง</span><img src="img/steps/s10/st-bm_exit-19.webp" alt="แถบโหมดสร้าง ปุ่มออก เลข 19"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ชิ้นมีอุปกรณ์ผูกอยู่ และออกจากโหมดสร้างแล้ว</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรมทางเลือก (แทนกิจกรรม 4): สร้างหน้างานของทีมเอง (ต่อ 5)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 19">
+<li><span>ใน <b>BENTO Scene</b> กด Cmd+S (Windows: Ctrl+S)</span><img src="img/steps/s10/st-bm_save-20.webp" alt="ปุ่มบันทึกในโหมดสร้าง เลข 20"></li>
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> คัดลอก 5 บรรทัดของสำเนา (คำนำหน้าเปลี่ยนแล้ว)</span><img src="img/steps/s10/st-sc_copy-21.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 21"></li>
+<li><span>ใน <b>BENTO IDE</b> เปิดลิงก์ตัวอย่างในตาราง</span><img src="img/steps/s10/st-ide_title-22.webp" alt="หัวหน้าต่างตัวอย่างที่เปิดจากลิงก์ เลข 22"></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span><img src="img/steps/s10/st-ide_open-23.webp" alt="ปุ่ม Open in Python ของหน้าต่างตัวอย่าง เลข 23"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> โค้ดตัวอย่างเปิดในช่อง Python</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene, BENTO IDE · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรมทางเลือก (แทนกิจกรรม 4): สร้างหน้างานของทีมเอง (ต่อ 6)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 23">
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s10/st-ide_sel-24.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 24"></li>
+<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (คัดลอกในข้อ 21) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s10/st-ide_paste-25.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 25"></li>
+<li><span>ใน <b>BENTO Scene</b> บอร์ดจริง: จับคู่ตามหน้า <b>ต่อบอร์ดจริงเข้า Scene</b> ติ๊กหัวข้อของสำเนา (เส้นทางนี้ยังไม่ได้ลองกับสำเนา)</span><img src="img/steps/s10/st-pair_topic-26.webp" alt="กรอบติ๊กหัวข้อในหน้าต่างจับคู่บอร์ด เลข 26"></li>
+</ol>
+<div class="see"><b>ผ่านเมื่อ</b> แถบบนเป็นชื่อหน้างานของทีม ชิ้นของฉันมีแถวใน <b>อุปกรณ์และเซนเซอร์ที่ผูก</b> บอกได้ว่าคนหน้างานต้องรู้อะไรจากจุดนั้น <b>บอร์ดมีปัญหา</b> ใช้ Emulator ได้ครบทุกขั้น</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE, BENTO Scene · หัวข้อในภาพเป็นของระบบ บอร์ดจริงในซีน</div>
+
+---
+
+## กิจกรรมทางเลือก (แทนกิจกรรม 4): สร้างหน้างานของทีมเอง (ต่อ 7)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① หาชิ้นไม่เจอ ให้เลือก <b>ทุกอุตสาหกรรม</b> หรือพิมพ์ aerator, barcode, rfid ② ต่อไม่ได้ เพราะคำนำหน้าเปลี่ยน ต้องจับคู่ใหม่ ③ PLC ขึ้น SIM ให้เปิดเซิร์ฟเวอร์ Modbus ของสำเนา งานรวมทำบนหน้างานของทีมด้วยจอจากกิจกรรม 1</div>
 
@@ -950,32 +1692,104 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## งานรวม (ระดับ 5): ผ่านกรรมการทั้งสองคน
 
-<div class="play">
-<div>
-<div style="overflow:hidden;width:584px;height:214px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจผ่านครบทุกข้อ" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div>
-<div style="overflow:hidden;width:584px;height:126px;border-radius:10px;border:1px solid #cfd8dc;margin-top:10px"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ ข้อ 10 ถึง 13 ตรวจตอนรัน" style="display:block;max-width:none;width:612px;margin:-664px 0 0 -14px;filter:none"></div>
-<div class="credit">ภาพจาก BENTO Scene หลักฐาน: ภารกิจผ่าน และข้อ 10–13 ที่ต้องพิสูจน์ตอนรัน</div>
-</div>
-<div>
+<div class="play sbs">
 <ol class="steps">
-<li><span>ลงบอร์ด reTerminal: กด <b>Program to Device</b> กับจอที่ปรับแล้ว (ป้าย <b>LIVE</b> ขึ้นเมื่อบอร์ดต่อ Scene แล้ว)</span></li>
-<li><span>ภารกิจตัดสินบน Emulator กด <b>Run on Emulator</b> แล้วแตะ <b>ส่งสถานะ</b> 1 ครั้ง<br>กด <b>ใช้ ×N</b> ถ้าขึ้น<br>กด <b>เริ่ม</b> ภารกิจเดิมอีกครั้ง</span></li>
-<li><span>ถ่ายวิดีโอ 10 วินาทีตอนจอเปลี่ยนเป็นเตือน</span></li>
-<li><span>เขียนหลักฐานข้อ 10–13 ว่าแต่ละข้อพิสูจน์ด้วยอะไร</span></li>
+<li><span>ใน <b>BENTO IDE</b> (จอที่ปรับแล้ว) กด <b>Program to Device</b> ลง reTerminal</span><img src="img/steps/s10/st-rt_ptd-1.webp" alt="ปุ่ม Program to Device เลข 1"></li>
+<li><span>ใน <b>BENTO IDE</b> อ่าน PIN ใช้ครั้งเดียวบนการ์ด ไปพิมพ์บน reTerminal (<b>Settings</b> › <b>BENTO IDE</b>)</span><img src="img/steps/s10/st-rt_pin-2.webp" alt="การ์ด Program your BENTO RPi ที่มี PIN ถูกปิดไว้ เลข 2" style="max-height:125px"></li>
+<li><span>ที่จอ <b>reTerminal</b> หน้า <b>Settings</b> แตะ <b>BENTO IDE</b></span><img src="img/steps/s10/st-rt_tab-3.webp" alt="แท็บ BENTO IDE ในหน้า Settings ของ reTerminal เลข 3"></li>
+<li><span>ที่จอ <b>reTerminal</b> แตะตัวเลข ใส่ PIN จากการ์ดในช่อง <b>PIN from BENTO IDE</b></span><img src="img/steps/s10/st-rt_type-4.webp" alt="ช่อง PIN from BENTO IDE และแป้นตัวเลข เลข 4" style="max-height:140px"></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ภารกิจตัดสินซ้ำกับจอที่ปรับแล้ว ผลของตัวเราเทียบกับก่อนแก้ได้ <b>บอร์ดมีปัญหา</b> ใช้ Emulator ได้ครบ</div>
-<div class="boss"><b>ผ่านเมื่อ:</b> ผลภารกิจหลังแก้ไม่แย่ลงกว่าก่อนแก้ (ผ่านเหมือนเดิม หรืออธิบายจากค่าตอนตัดสินว่าไม่ผ่านเพราะอะไร) ผลตรวจ 13 ข้อสองครั้ง (ก่อน/หลังแก้) และหลักฐานข้อ 10–13 อย่างน้อย 3 ข้อ</div>
-</div>
+<div class="see"><b>ควรเห็น</b> การ์ด PIN ขึ้นใน IDE จับคู่แล้วในคาบนี้ ข้ามข้อ 2–7</div>
 </div>
 
-<!-- emu-ok: c ภารกิจตัดสินบน Emulator (ภารกิจของคาบตัดสินบน Emulator) -->
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① เคยผ่านแต่ตอนนี้ไม่ผ่าน แปลว่าการแก้ไปลบส่วนที่ส่งคำเตือน ให้เทียบโค้ดนอกบรรทัดเครื่องหมาย Studio ② จอเตือนแต่ไม่ผ่าน แปลว่าจอแสดงแต่ไม่ส่ง <code>gateway/status</code></div>
+<div class="credit">ภาพจาก BENTO IDE, จอ reTerminal · PIN ถูกปิดไว้ · ชื่อเครื่องถูกปิดไว้</div>
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
 ## งานรวม (ระดับ 5): ผ่านกรรมการทั้งสองคน (ต่อ)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ที่จอ <b>reTerminal</b> กล่อง <b>Enter your BENTO PIN</b> ใส่ PIN เจ้าของบอร์ด (โค้ชบอก ห้ามจดหรือถ่าย)</span><img src="img/steps/s10/st-rt_bpin-5.webp" alt="กล่อง Enter your BENTO PIN เลข 5"></li>
+<li><span>ที่จอ <b>reTerminal</b> แตะ <b>OK</b></span><img src="img/steps/s10/st-rt_ok-6.webp" alt="ปุ่ม OK ของกล่อง PIN เลข 6"></li>
+<li><span>ใน <b>BENTO IDE</b> การ์ด <b>Is this your board?</b> เป็นเครื่องเรา กด <b>Yes</b></span><img src="img/steps/s10/st-rt_yes-7.webp" alt="การ์ด Is this your board ปุ่ม Yes เลข 7" style="max-height:125px"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s10/st-upok-8.webp" alt="ปุ่ม OK ของ Upload Successful เลข 8" style="max-height:140px"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> กล่อง <b>Upload Successful</b>: โปรแกรมรันบน reTerminal แล้ว</div>
+</div>
+
+<div class="credit">ภาพจาก จอ reTerminal, BENTO IDE · ชื่อเครื่องถูกปิดไว้</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## งานรวม (ระดับ 5): ผ่านกรรมการทั้งสองคน (ต่อ 2)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_run-9.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 9"></li>
+<li><span>ใน <b>Emulator</b> แตะ <b>ส่งสถานะ</b> 1 ครั้ง (ถ้ามีปุ่ม)</span><img src="img/steps/s10/st-emu_send-10.webp" alt="ปุ่ม ส่งสถานะ บนจอตัวอย่าง เลข 10"></li>
+<li><span>ใน <b>BENTO Scene</b> แท็บภารกิจ ถ้าขึ้น <b>ใช้ ×N</b> กดปุ่มนั้น</span><img src="img/steps/s10/st-ms_speed-11.webp" alt="ปุ่ม ใช้ ×N เลข 11"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ป้าย <b>LIVE</b> ขึ้นเมื่อบอร์ดต่อ Scene แล้ว ภารกิจตัดสินบน Emulator <b>บอร์ดมีปัญหา:</b> ข้ามข้อ 1–8</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE, BENTO Emulator, BENTO Scene · จอในภาพเป็นของ hmi-pos-scene-basic</div>
+<!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## งานรวม (ระดับ 5): ผ่านกรรมการทั้งสองคน (ต่อ 3)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 11">
+<li><span>ใน <b>BENTO Scene</b> ภารกิจเดิม กด <b>เริ่ม</b></span><img src="img/steps/s10/st-ms_start-12.webp" alt="ปุ่ม เริ่ม ของภารกิจ เลข 12"></li>
+<li><span>ที่จอตัวอย่าง ถ่ายวิดีโอ 10 วินาทีตอนคำสถานะเปลี่ยนเป็นเตือน</span><img src="img/steps/s10/st-mc_words-13.webp" alt="คำบอกสถานะมุมบนของจอเครื่องอัด เลข 13"></li>
+<li><span>ใน <b>BENTO Scene</b> รายงานข้อ 10–13 เขียนว่าแต่ละข้อพิสูจน์ด้วยอะไร</span><img src="img/steps/s10/st-rep_runtime-14.webp" alt="แถวข้อ 10 ถึง 13 ตรวจตอนรัน เลข 14"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ภารกิจตัดสินซ้ำกับจอที่ปรับแล้ว ผลของตัวเราเทียบกับก่อนแก้ได้ <b>บอร์ดมีปัญหา</b> ใช้ Emulator ได้ครบ</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene, BENTO Emulator · ภารกิจในภาพเป็นของระบบอื่น ปุ่มอยู่ที่เดียวกัน · จอในภาพเป็นสถานะปกติ · รายงานในภาพเป็นของ E17.py</div>
+
+---
+
+## งานรวม (ระดับ 5): ผ่านกรรมการทั้งสองคน (ต่อ 4)
+
+<div class="boss"><b>ผ่านเมื่อ:</b> ผลภารกิจหลังแก้ไม่แย่ลงกว่าก่อนแก้ (ผ่านเหมือนเดิม หรืออธิบายจากค่าตอนตัดสินว่าไม่ผ่านเพราะอะไร) ผลตรวจ 13 ข้อสองครั้ง (ก่อน/หลังแก้) และหลักฐานข้อ 10–13 อย่างน้อย 3 ข้อ</div>
+
+<div class="cols"><div><div style="overflow:hidden;width:584px;height:214px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจผ่านครบทุกข้อ" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div></div></div>
+<div style="overflow:hidden;width:584px;height:126px;border-radius:10px;border:1px solid #cfd8dc;margin-top:10px"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ ข้อ 10 ถึง 13 ตรวจตอนรัน" style="display:block;max-width:none;width:612px;margin:-664px 0 0 -14px;filter:none"></div>
+<div class="credit">ภาพจาก BENTO Scene หลักฐาน: ภารกิจผ่าน และข้อ 10–13 ที่ต้องพิสูจน์ตอนรัน</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① เคยผ่านแต่ตอนนี้ไม่ผ่าน แปลว่าการแก้ไปลบส่วนที่ส่งคำเตือน ให้เทียบโค้ดนอกบรรทัดเครื่องหมาย Studio ② จอเตือนแต่ไม่ผ่าน แปลว่าจอแสดงแต่ไม่ส่ง <code>gateway/status</code></div>
+
+<!-- emu-ok: c ภารกิจตัดสินบน Emulator (ภารกิจของคาบตัดสินบน Emulator) -->
+
+---
+
+## งานรวม (ระดับ 5): ผ่านกรรมการทั้งสองคน (ต่อ 5)
 
 <div class="think" style="font-size:.7em"><b>ทายก่อน</b> ตัวอย่างดิบไม่ผ่านข้อ 1 จนกว่าจะวาง 5 บรรทัด ส่วนข้อ 2 และ 7 ไม่ผ่านทั้งก่อนและหลังวาง (ข้อ 2: topic ต่อสตริง อ่านจากโค้ดไม่ได้ ข้อ 7: <code>mqtt.connect</code> ส่ง <code>username=</code> กับ <code>password=</code> แบบระบุชื่อ) โค้ดสองแบบนี้ถูกต้อง แต่ตัวตรวจ Scene รุ่นนี้ยังไม่รู้จัก จึงไม่ใช่เราทำพัง</div>
 
@@ -987,9 +1801,6 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 ② `topic` → ข้อ 2 หัวข้อต่อสตริง อ่านจากโค้ดไม่ได้ (ภาพ ②)
 
 </div>
-
-<div class="tip" style="font-size:.66em"><b>Program to Device มี 3 ขั้น</b> กดปุ่ม › <b>Replace</b> ถ้า IDE ถาม › <b>OK</b> ที่ <b>Upload Successful</b> (ภาพจาก Eva Kit ข้อ 33–35 ของ reTerminal ยังไม่มีภาพ)</div>
-<div style="display:flex;gap:8px;justify-content:center;align-items:center"><img src="img/steps/s10/rb-33.webp" alt="ปุ่ม Program to Device" style="max-height:105px;max-width:32%"><img src="img/steps/s10/rb-34.webp" alt="ปุ่ม Replace" style="max-height:105px;max-width:32%"><img src="img/steps/s10/rb-35.webp" alt="ปุ่ม OK ของ Upload Successful" style="max-height:105px;max-width:32%"></div>
 
 ---
 
@@ -1039,7 +1850,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) และลองต่อเอง (ต่อ 2)
 
-<div class="tip" style="font-size:.66em"><b>Program to Device มี 3 ขั้น</b> กดปุ่ม › <b>Replace</b> ถ้า IDE ถาม › <b>OK</b> ที่ <b>Upload Successful</b> (ภาพจาก Eva Kit ข้อ 33–35 ของ reTerminal ยังไม่มีภาพ)</div>
+<div class="tip" style="font-size:.66em"><b>Program to Device มี 3 ขั้น</b> กดปุ่ม › <b>Replace</b> ถ้า IDE ถาม › <b>OK</b> ที่ <b>Upload Successful</b> (Eva Kit ภาพข้อ 33–35 ส่วน reTerminal ไม่ถาม <b>Replace</b>)</div>
 <div style="display:flex;gap:8px;justify-content:center;align-items:center"><img src="img/steps/s10/rb-33.webp" alt="ปุ่ม Program to Device" style="max-height:105px;max-width:32%"><img src="img/steps/s10/rb-34.webp" alt="ปุ่ม Replace" style="max-height:105px;max-width:32%"><img src="img/steps/s10/rb-35.webp" alt="ปุ่ม OK ของ Upload Successful" style="max-height:105px;max-width:32%"></div>
 
 ---
@@ -1058,7 +1869,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO Scene</b> หน้าต่างเลือกไฟล์ เลือก <code>esi-board-live.bentoscene</code> กด <b>Open</b></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> ระบบชื่อ บอร์ดจริงในซีน มีชิ้น Eva Kit และ reTerminal</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ระบบชื่อ บอร์ดจริงในซีน มีชิ้น Eva Kit และ reTerminal</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1075,7 +1886,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO Scene</b> หน้าตั้งค่า รายการซ้าย กด <b>เครือข่าย</b></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> หน้า ความปลอดภัย แล้วหน้า เครือข่าย</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> หน้า ความปลอดภัย แล้วหน้า เครือข่าย</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1092,7 +1903,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 5"><li><span>ใน <b>BENTO Scene</b> หน้าตั้งค่า กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> ตัวเลือก ทุกเครื่องในเครือข่าย ถูกเลือก แล้วมีกล่องให้ตั้งรหัสลับ</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ตัวเลือก ทุกเครื่องในเครือข่าย ถูกเลือก แล้วมีกล่องให้ตั้งรหัสลับ</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1109,7 +1920,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 7"><li><span>ใน <b>BENTO Scene</b> กล่องเดียวกัน กด <b>ตั้งรหัสลับและล็อกเลย</b></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> กล่อง แชร์ในเครือข่ายนี้เลยไหม</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่อง แชร์ในเครือข่ายนี้เลยไหม</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1126,7 +1937,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 9"><li><span>ใน <b>BENTO Scene</b> หน้าตั้งค่า มุมขวาบน กด <b>×</b></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> แถบบนขึ้น แชร์แล้ว · เฉพาะที่จับคู่</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> แถบบนขึ้น แชร์แล้ว · เฉพาะที่จับคู่</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1143,7 +1954,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 11"><li><span>ใน <b>BENTO Scene</b> กล่อง แชร์และจับคู่ กด <b>จับคู่บอร์ด</b></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> กล่อง จับคู่บอร์ด</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่อง จับคู่บอร์ด</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1162,7 +1973,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 13"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>บทบาท</b> เลือก <b>ผู้ควบคุม (สั่งงานได้)</b></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> ชื่อ bento-eva-board บทบาท ผู้ควบคุม</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ชื่อ bento-eva-board บทบาท ผู้ควบคุม</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1179,7 +1990,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 15"><li><span>ใน <b>BENTO Scene</b> มุมล่างของกล่อง กด <b>สร้างรหัส</b></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> รหัสใช้ครั้งเดียว กับเวลานับถอยหลัง 10 นาที ห้ามถ่ายหรือส่งต่อรหัส</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> รหัสใช้ครั้งเดียว กับเวลานับถอยหลัง 10 นาที ห้ามถ่ายหรือส่งต่อรหัส</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1196,7 +2007,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 17"><li><span>ใน <b>BENTO IDE</b> หน้า Welcome มุมขวาบน กด <b>×</b></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> หน้าทำงานของ Eva Kit</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> หน้าทำงานของ Eva Kit</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1213,7 +2024,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 19"><li><span>ใน <b>BENTO IDE</b> ช่องค้นซ้ายบน พิมพ์ <code>esi-eva-board-to-scene</code></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> การ์ดตัวอย่างเหลือใบเดียว</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> การ์ดตัวอย่างเหลือใบเดียว</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1230,7 +2041,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 21"><li><span>ใน <b>BENTO IDE</b> มุมล่างของกล่องตัวอย่าง กด <b>Open in Python</b></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> โค้ดเปิดในแท็บ Python บรรทัดแรกเป็น SCENE_IP</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> โค้ดเปิดในแท็บ Python บรรทัดแรกเป็น SCENE_IP</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1247,7 +2058,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 23"><li><span>ใน <b>BENTO IDE</b> หน้าต่างของเบราว์เซอร์ เลือก <b>KitProg3 CMSIS-DAP</b></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> รายการพอร์ตมี KitProg3 ถูกเลือก</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> รายการพอร์ตมี KitProg3 ถูกเลือก</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1261,10 +2072,10 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 </div>
 <div>
 <div class="shot"><img src="img/steps/s10/rb-26.webp" alt="เลข 26 ช่องพิมพ์คำสั่ง import mqtt" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 25"><li><span>ใน <b>BENTO IDE</b> ช่องพิมพ์ใต้ TERMINAL พิมพ์ <code>import mqtt</code> กด Enter</span></li></ol>
+<ol class="steps" style="counter-reset:st 25"><li><span>ใน <b>BENTO IDE</b> ช่องใต้ TERMINAL พิมพ์ <code>import mqtt</code> แล้ว Enter</span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> แถบบนขึ้น Connected และ TERMINAL รับคำสั่ง</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> แถบบนขึ้น Connected และ TERMINAL รับคำสั่ง</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1284,7 +2095,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <div class="see">หลังข้อ 28 TERMINAL ขึ้น <code>[PAIR] paired as 'bento-eva-board'</code></div>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1301,7 +2112,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 28"><li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> กล่องปิด บอร์ดอยู่ในรายการบอร์ดของแผง ต่อบอร์ด</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่องปิด บอร์ดอยู่ในรายการบอร์ดของแผง ต่อบอร์ด</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1318,7 +2129,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 30"><li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> บรรทัด 1–6 ถูกเลือกครบ</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> บรรทัด 1–6 ถูกเลือกครบ</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้ ภาพข้อ 30 ใช้พอร์ต 18830 ของเครื่องทดลอง ของคุณมักเป็น 1883 ใช้ค่าจากเครื่องตัวเอง</div>
 
 ---
@@ -1335,7 +2146,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 32"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> IDE ถามเรื่อง Replace หรือเริ่มส่งทันที</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> IDE ถามเรื่อง Replace หรือเริ่มส่งทันที</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1352,7 +2163,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 34"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span></li></ol>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> กล่องปิด โปรแกรมรันบนบอร์ดแล้ว</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่องปิด โปรแกรมรันบนบอร์ดแล้ว</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -1370,20 +2181,125 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <div class="shot"><img src="img/steps/s10/rb-90.webp" alt="ข้อความของ Scene ว่าตัดการเชื่อมต่อบอร์ดเพราะส่งนอกสิทธิ์" style="max-height:90px"></div>
 </div>
 </div>
-<div class="see"><b>ควรเห็น</b> บอร์ดในรายการมีจุดเขียว ค่าบนชิ้นเปลี่ยนตามบอร์ด (แผงซ้ายอาจยังขึ้น ต่อแล้ว รอค่าแรก ไม่ต้องรอ)</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> บอร์ดในรายการมีจุดเขียว ค่าบนชิ้นเปลี่ยนตามบอร์ด (แผงซ้ายอาจยังขึ้น ต่อแล้ว รอค่าแรก ไม่ต้องรอ)</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal (ลองแล้วจริง)
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
 
-<div class="tip">ใช้ข้อ 11–16 และ 28–29 เหมือนกัน เปลี่ยน 2 อย่าง: ชื่อบอร์ด <code>bento-rt-board</code> ติ๊ก <code>esi/rt1/state</code> โปรแกรมคือ <code>esi-reterminal-board-to-scene</code> บนเครื่องสั่ง <code>mqtt.pair</code> แบบเดียวกับข้อ 27</div>
+## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด
 
-<div style="display:flex;gap:12px;justify-content:center;align-items:flex-start"><img src="img/steps/s10/rb-rt-scene.webp" alt="BENTO Scene ชิ้น reTerminal แสดงรอบสแกนจากเครื่องจริง บอร์ด bento-rt-board อยู่ในรายการ ปิด IP" style="max-height:270px;max-width:55%"><img src="img/steps/s10/rb-rt-screen.webp" alt="จอ reTerminal ขึ้น linked และหัวข้อ esi/rt1/state" style="max-height:270px;max-width:43%"></div>
+<div class="tip" style="font-size:.62em">ก่อนเริ่ม: ทำข้อ 1–16 ใน Scene เหมือน Eva Kit เปลี่ยน: ชื่อบอร์ด <code>bento-rt-board</code> ติ๊ก <code>esi/rt1/state</code> · reTerminal: พิมพ์ <code>mqtt.pair</code> ใน TERMINAL ตอนโปรแกรมรันอยู่ <b>ไม่เกิดอะไรขึ้น</b> จึงส่งเป็นโปรแกรม</div>
 
-<div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้น <b>linked</b> ชิ้น reTerminal ใน Scene มีรอบสแกนจากเครื่องจริง</div>
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 36">
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> กดการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s10/st-rt_card-37.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 37"></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> มุมขวาบน กด <b>×</b></span><img src="img/steps/s10/st-rt_close-38.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 38"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด เลือกทั้งหมดด้วย Ctrl+A (Mac: Cmd+A)</span><img src="img/steps/s10/st-rt_all-39.webp" alt="ช่องโค้ดของ BENTO IDE เลข 39"></li>
+<li><span>ใน <b>BENTO IDE</b> พิมพ์ 2 บรรทัดทับ: <code>import mqtt</code> และ <code>print(mqtt.pair("รหัสจากข้อ 16", "IP เครื่อง Scene"))</code></span><img src="img/steps/s10/st-rt_two-40.webp" alt="ช่องโค้ดที่จะพิมพ์ 2 บรรทัด เลข 40"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ช่องโค้ดเหลือ 2 บรรทัด</div>
+</div>
 
-<div class="warn"><b>ยังไม่มีภาพ (ยังไม่ได้ลอง):</b> ขั้นใน BENTO IDE ของ reTerminal ได้แก่ จับคู่ IDE ด้วย PIN, สั่ง <code>mqtt.pair</code>, วาง 5 บรรทัด และ <b>Program to Device</b> ตอนลองส่งโปรแกรมลงเครื่องทาง SSH</div>
+<div class="credit">ภาพจาก BENTO IDE · ภาพช่องโค้ดตอนมีโค้ดตัวอย่างอยู่ · ยังไม่มีภาพตอนพิมพ์ 2 บรรทัดแล้ว</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 40">
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span><img src="img/steps/s10/st-rt_ptd-41.webp" alt="ปุ่ม Program to Device เลข 41"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> (ครั้งแรก IDE ถาม PIN ก่อน: หน้า "กิจกรรม 1 ขั้น 1 บนเครื่องจริง" ข้อ 11–16)</span><img src="img/steps/s10/st-upok-42.webp" alt="ปุ่ม OK ของ Upload Successful เลข 42" style="max-height:140px"></li>
+<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับเข้า</b></span><img src="img/steps/s10/st-sc_accept-43.webp" alt="ปุ่ม รับเข้า เลข 43"></li>
+<li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span><img src="img/steps/s10/st-sc_done-44.webp" alt="ปุ่ม เสร็จ เลข 44"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> Scene รับบอร์ด <code>bento-rt-board</code> เข้าแล้ว กล่องปิด</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE, BENTO Scene · ภาพจากการลองบน Eva Kit ของเราขึ้นชื่อ bento-rt-board · ภาพจากการลองบน Eva Kit</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 2)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 44">
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Examples</b></span><img src="img/steps/s10/st-rt_examples-45.webp" alt="ปุ่ม Examples บนแถบเครื่องมือ เลข 45"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ <code>esi-reterminal-board-to-scene</code></span><img src="img/steps/s10/st-rt_search-46.webp" alt="ช่องค้นหาตัวอย่าง เลข 46"></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่างนั้น</span><img src="img/steps/s10/st-rt_excard-47.webp" alt="การ์ดตัวอย่าง เลข 47"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span><img src="img/steps/s10/st-rt_open-48.webp" alt="ปุ่ม Open in Python เลข 48"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> โค้ดตัวอย่างกลับมาในช่อง Python</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE · id ในช่องค้นหาของภาพเป็นตัวอย่างหนึ่ง ใช้ id ของเรา</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 3)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 48">
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span><img src="img/steps/s10/st-sc_copy-49.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 49"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s10/st-rt_sel-50.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 50"></li>
+<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (คัดลอกในข้อ 49) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s10/st-rt_pasted-51.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 51"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene, BENTO IDE</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 4)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 51">
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b> อีกครั้ง</span><img src="img/steps/s10/st-rt_ptd-52.webp" alt="ปุ่ม Program to Device เลข 52"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s10/st-upok-53.webp" alt="ปุ่ม OK ของ Upload Successful เลข 53" style="max-height:140px"></li>
+<li><span>ที่เครื่อง <b>reTerminal</b> กดปุ่ม <b>F1</b> ค้างไว้ ดูจอและชิ้นใน Scene</span><img src="img/steps/s10/st-rt_f1-54.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 54" style="max-height:130px"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้น <b>linked</b> ปุ่ม F1 ติด</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE, จอ reTerminal · จอตอนกดปุ่มจริงที่ตัวเครื่อง</div>
+
+---
+
+## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 5)
+
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ชิ้น <b>reTerminal ของคุณ</b> ใน Scene ขึ้น ปุ่ม F1 <b>1</b> และ ไฟ USR <b>1</b> เหมือนบนจอ</div></div>
+
+<div style="display:flex;gap:12px;justify-content:center;align-items:flex-start"><img src="img/steps/s10/s10-rt-f1-scene.webp" alt="BENTO Scene ชิ้น reTerminal ของคุณ ปุ่ม F1 เป็น 1 ไฟ USR เป็น 1" style="max-height:300px;max-width:44%"><img src="img/steps/s10/s10-rt-f1-unit.webp" alt="จอ reTerminal ขึ้น linked ปุ่ม F1 สีเขียว หัวข้อ esi/rt1/state" style="max-height:240px;max-width:52%"></div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอไม่ขึ้น linked แปลว่าจับคู่ไม่ผ่านหรือหัวข้อผิด จับคู่ใหม่ตั้งแต่ข้อ 12</div>
+
+<div class="credit">ภาพจากการลองจริง 1 รอบ: BENTO IDE ส่งลง reTerminal แล้วต่อ BENTO Scene</div>
 
 ---
 
