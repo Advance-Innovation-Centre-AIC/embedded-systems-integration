@@ -1016,7 +1016,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 <div class="play" style="grid-template-columns:1.5fr 1fr">
 <div>
 <div class="shot"><img src="img/steps/s09/s09-r-p7.webp" alt="การ์ดบอร์ดขอเข้าร่วม และปุ่มเสร็จ เลข 24 เลข 25" style="max-height:330px"></div>
-<div class="credit">ภาพการ์ดถ่ายกับ Eva Kit ชื่อบอร์ดของคุณคือ ret-&lt;เลขโต๊ะ&gt;</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 คำขอในภาพมาจากโปรแกรมจำลอง ไม่ใช่ reTerminal จริง กล่องทึบปิด uid และที่อยู่ ชื่อบอร์ดของคุณคือ ret-&lt;เลขโต๊ะ&gt;</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 23">
