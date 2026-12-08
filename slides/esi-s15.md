@@ -566,7 +566,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div class="play">
 <div>
 <div class="trio">
-<figure><img src="img/steps/s15/s15-crop-offline-dots.webp" alt="จอ aiot-s12-05 เลข 1 ป้าย net: online เลข 2 ตัวนับ ส่งไม่ออก"><figcaption>ก่อนถอดเน็ต ป้าย <code>net: online</code></figcaption></figure>
+<figure><img src="img/steps/s15/s15-crop-offline-dots.webp" alt="จอ aiot-s12-05 หัวเรื่องจอต้องอยู่ได้เมื่อเน็ตหลุด MQTT เชื่อมต่อแล้ว เลข 1 ข้างป้าย net: online เลข 2 ข้างตัวนับ ส่งไม่ออก: 0"><figcaption>ก่อนถอดเน็ต ป้าย <code>net: online</code></figcaption></figure>
 <figure><img src="img/steps/s05/s05-pvg-poor.webp" alt="จอ Emulator ของ aiot-s10-03 ขั้น 2 broker ปฏิเสธ และ MQTT ออฟไลน์"><figcaption>Emulator: <code>aiot-s10-03</code> รหัสผิด ขึ้น "2) broker ปฏิเสธ"</figcaption></figure>
 <figure><img src="img/course/app-stale.webp" alt="แอปในโหมดสาธิต การ์ดขึ้นขาดการติดต่อ"><figcaption>ภาพโหมดสาธิตของแอป (ข้อมูลจำลอง)</figcaption></figure>
 </div>
@@ -714,7 +714,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 </div>
 <div>
 <div class="shot"><img src="img/course/s14-sim-fallback.webp" alt="BENTO IDE ไฟล์ reTerminal เลข 1 บรรทัด BROKER และ PLC_HOST เป็นค่าว่าง เลข 2 ปุ่ม Run on Emulator เลข 3 ป้าย SIM Set SCENE_IP first บนจอจำลองที่ยังวิ่ง" style="max-height:230px"></div>
-<div class="credit">ภาพจาก BENTO Emulator บอร์ด BENTO RPi (reTerminal) บนบอร์ดจริงป้าย SIM ขึ้นเหมือนกัน เลขตรงกับแถว Wi-Fi ห้องล่ม ภาพเป็นไฟล์ตัวอย่างอื่น ในไฟล์ของเราบรรทัด BROKER อาจไม่ใช่บรรทัด 1</div>
+<div class="credit">ภาพจาก BENTO Emulator ไฟล์สายเครื่องจักร ไม่ใช่สายเรา ② ในภาพคือปุ่มรันบน Emulator (แถว reTerminal ไม่ติด) บน reTerminal จริงกด <b>Program to Device</b> ③ ป้าย SIM ขึ้นเหมือนกันบนบอร์ดจริง</div>
 <div class="duo" style="gap:8px">
 <figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอขึ้นป้าย SIM NO BROKER" style="max-height:90px"><figcaption>ป้าย SIM สีเหลือง <code>hmi-security-scene-basic</code></figcaption></figure>
 <figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ถอยห่างแล้วรีเซ็ต" style="max-height:90px"><figcaption>broker กลับมา ต่อใหม่เอง <code>aiot-s12-03-reconnect-backoff</code></figcaption></figure>
