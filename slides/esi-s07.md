@@ -177,6 +177,10 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="think" style="margin-top:0"><b>ทำไม:</b> คนหน้างานกดเปิดปั๊มบนจอ ปั๊มเดินครู่หนึ่งแล้วหยุดเอง ทั้งที่จอยังบอกว่า "เปิด" จอไม่ได้พัง PLC ในตู้ควบคุมเป็นคนตัดสินใจ วันนี้เราทำจอที่อ่าน PLC ให้ถูก และบอกตรง ๆ เมื่อข้อมูลไม่สด</div>
 
+---
+
+## วันนี้ทำอะไร (ต่อ)
+
 <div class="tiles anim-in" style="grid-template-columns:repeat(3,1fr);gap:8px">
 <div class="tile" style="display:flex;gap:8px"><img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ T-201 ระดับน้ำ ระดับตั้ง ปุ่มปั๊มเปิดปิด" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 1 ดูปั๊มตัดสินใจเอง</b><code>modbus-tank-pump</code><br>ใช้จริง: ผู้คุมสถานีสูบน้ำรู้ว่าปั๊มหยุดเพราะ PLC สั่ง ไม่ใช่จอพัง</div></div>
 <div class="tile" style="display:flex;gap:8px"><img src="img/course/s06-face-plain.webp" alt="จอมอเตอร์สายพาน M-101 ความเร็ว กระแส ป้าย SIM" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 2 อ่านตารางรีจิสเตอร์สี่ชนิด</b><code>modbus-tank-pump</code> และ <code>modbus-motor-faceplate</code><br>ใช้จริง: ช่างอ่านค่าดิบ 74 ของมอเตอร์ว่าคือ 7.4 A</div></div>
@@ -185,6 +189,10 @@ Embedded Systems Integration คาบ 7 / 15
 <div class="tile" style="background:#fff8e1;border-color:#ffe082"><b class="t">งานรวม เพิ่มค่าใหม่ 1 ค่าแล้ววาดแผนที่ข้อมูล</b>คู่ไฟล์ Eva Kit กับ reTerminal ของกิจกรรม 3<br>ใช้จริง: จอสายงานของเราบอกที่มาของทุกตัวเลขได้</div>
 <div class="tile" style="display:flex;gap:8px"><img src="img/ex/modbus-line-overview.webp" alt="จอภาพรวมสายการผลิต L-3 งานดี งานเสีย กำลังไฟ" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">เพิ่มเติม และตัวอย่างเปิดโลก</b><code>modbus-line-overview</code> (ไม่มีบน Eva Kit)<br>ทำถ้าเสร็จเร็ว</div></div>
 </div>
+
+---
+
+## วันนี้ทำอะไร (ต่อ 2)
 
 <div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=modbus-tank-pump" target="_blank"><code>modbus-tank-pump</code></a> กด <b>Open in Python</b> แล้ว <b>▶ Run on Emulator</b> ได้เลย (PLC จำลองอยู่ในไฟล์ ครั้งแรกที่เปิด IDE มีหน้า EULA ให้กดยอมรับ)<br>ชอบอ่านหลัก: อ่านหน้า "ทวนจากคาบ 1: รีจิสเตอร์สี่ชนิดของ Modbus นึกถึงแผงหน้าตู้ควบคุม" ก่อน<br>ชอบดูตัวอย่าง: ดูภาพกิจกรรม 2 แล้วถามว่าจอมอเตอร์นี้ตอบคำถามอะไรให้คนหน้าเครื่อง</div>
 
@@ -518,6 +526,10 @@ Embedded Systems Integration คาบ 7 / 15
 </svg>
 </div>
 
+---
+
+## ทุกคำสั่งต้องมีคำยืนยัน: LVGL ขั้น 6 ถามคนก่อนสั่ง อ่านกลับหลังสั่ง (ต่อ)
+
 <div class="cols">
 <div class="c45">
 <div class="shot"><img src="img/ex/aiot-s04-13-confirm-before-acting.webp" alt="จอ สั่งของจริง ต้องยืนยันก่อน ปุ่มเปิดพัดลมและปิดพัดลมแยกกัน กล่องยืนยันบอกว่าพัดลมจะเริ่มหมุนทันที ปุ่มตกลง" style="max-height:190px"></div>
@@ -554,6 +566,10 @@ Embedded Systems Integration คาบ 7 / 15
 
 <p style="font-size:.62em;margin:0 0 .2em"><b>ถ้ามีบอร์ด โค้ชทำให้ดู</b> ไม่มีบอร์ด: ทำหน้า "ลองเล่น: ดูค่าดิบเทียบค่าที่แปลงแล้ว (1/2) เปิดและรัน" ใน Emulator แทน PLC มีสามที่: <b>จำลองในไฟล์</b> (<code>SCENE_IP</code> ว่าง จอขึ้น SIM) <b>จำลองของ Emulator</b> (ใส่ 127.0.0.1 คนละโรงงานกับ Scene) และ <b>BENTO Scene</b> (หน้านี้ Scene ที่เพิ่งติดตั้งปิดเซิร์ฟเวอร์ Modbus ไว้)</p>
 
+---
+
+## เพิ่มเติม A: ต่อ Scene เปิด Modbus ให้ reTerminal (ต่อ)
+
 <div class="shot"><img src="img/course/s06-modbus-access.webp" alt="ซ้าย หน้าตั้งค่า การเข้าถึง Modbus ช่องระบบ สวิตช์เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ ช่องเพิ่มที่อยู่และปุ่มเพิ่ม ขวา หน้าต่างยืนยันว่าเป็นเจ้าของ และรายการเครื่องที่เชื่อมต่อได้ที่มีปุ่มลบ" style="max-height:130px"></div>
 
 <div class="play" style="grid-template-columns:1fr 1.15fr;gap:16px">
@@ -572,6 +588,10 @@ Embedded Systems Integration คาบ 7 / 15
 </ol>
 </div>
 </div>
+
+---
+
+## เพิ่มเติม A: ต่อ Scene เปิด Modbus ให้ reTerminal (ต่อ 2)
 
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีข้อความ "Scene ปิดการเชื่อมต่อ" แปลว่ายังไม่เปิดสวิตช์ในขั้น 2 หรือ <code>PLC_PORT</code> ไม่ตรงกับแผงต่อบอร์ด (ไม่ใช่ 502) งานคาบนี้อ่านอย่างเดียว จึงไม่ต้องตั้ง <b>ช่วงรีจิสเตอร์ที่เขียนได้</b></div>
 
