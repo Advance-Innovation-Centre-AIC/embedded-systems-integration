@@ -86,12 +86,12 @@
 <div><b>ชอบอ่านหลักก่อน</b><br />อ่านหน้า "ทวนก่อนสร้าง: เครื่องสถานะ และแผนที่หกคาบ"</div>
 <div><b>ชอบดูตัวอย่างก่อน</b><br />ดูหน้า "จอแย่ vs จอดี: 28 ชิ้นบนจอเดียว กับแท็บละเรื่อง"</div>
 </div>
-<div class="credit">ภาพจาก BENTO Emulator ขั้นที่ใช้ reTerminal โค้ชสาธิต ทุกคนทำบน Emulator ได้ ใบงาน sessions/s08-boss-first-iot-app/README.md</div>
+<div class="credit">ภาพจาก BENTO Emulator ขั้นที่ใช้ reTerminal ทำบนบอร์ดของเรา ใบงาน sessions/s08-boss-first-iot-app/README.md</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s08)" data-theme="default" lang="C" data-marpit-pagination="5" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s08);--theme:default;" data-marpit-pagination-total="39" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s08">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%9A-%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%8A%E0%B8%95%E0%B8%B4%E0%B9%8A%E0%B8%81-3-%E0%B8%82%E0%B9%89%E0%B8%AD">ด่านของคาบ: โค้ชติ๊ก 3 ข้อ</h2>
-<div class="think"><b>ด่าน 0 (ต้นคาบ)</b> เปิด <code>eva_field_node.py</code> และ <code>reterminal_panel.py</code> ของคาบ 7 กด <b>Run on Emulator</b> ทีละไฟล์ แล้วโชว์เพื่อน 1 คนว่าทั้งสองจอขึ้นป้าย SIM</div>
+<div class="think"><b>ด่าน 0 (ต้นคาบ)</b> เปิด <code>eva_field_node.py</code> ของคาบ 7 กด <b>Program to Device</b> ลง Eva Kit และ <code>reterminal_panel.py</code> ลง reTerminal (ครั้งแรกใส่ BENTO PIN) แล้วโชว์เพื่อน 1 คนว่าทั้งสองจอขึ้นป้าย SIM หรือ LIVE <b>บอร์ดมีปัญหา: Run on Emulator</b> ทีละไฟล์ ป้ายเป็น SIM</div>
 <ul class="gate">
 <li><span><b>ด่าน 1</b> กระดาษ 8 ช่อง ตารางคะแนน 3 ไอเดีย และประโยคเดียวที่ใช้ของที่ Eva วัดได้จริง (กิจกรรม 1)</span></li>
 <li><span><b>ด่าน 2</b> จอจาก HMI Studio รับค่าได้ (SIM หรือ LIVE) แตะ <b>รับทราบ</b> แล้วบรรทัดล่างเปลี่ยน (กิจกรรม 3 และ 4)</span></li>
@@ -162,8 +162,8 @@
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.74em;line-height:1.3;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:31%">ผู้เรียนลอง (3 นาที)</th><th style="width:25%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>1 ทวนก่อนสร้าง: เครื่องสถานะ</b></td><td>ชี้ป้าย SIM → LIVE → ขาด ของจอ reTerminal คาบ 7 ถามห้องว่า "ป้ายบนจอเราเป็นได้กี่สถานะพร้อมกัน"</td><td>เปิด <code>reterminal_panel.py</code> ของคาบ 7 หา <code>STALE_MS</code> กับ <code>judge()</code> แล้วทายว่าถ้าเช็กระดับก่อนเช็กว่าข้อมูลขาด ตอน Eva เงียบจอจะขึ้นอะไร</td><td>เขียนเงื่อนไขเตือนให้ถูกลำดับ ตรวจข้อที่เข้มที่สุดก่อน</td></tr>
-<tr><td><b>2 จอแย่ vs จอดี</b></td><td>เปิดสองจอคู่กัน ถามห้องว่า "ใน 3 วินาที เห็นอะไรก่อน"</td><td>เปิด <a href="https://ide.bentoedge.com/?example=dash-ctrl-full" target="_blank"><code>dash-ctrl-full</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b> มอง 3 วินาที หันหนี แล้วตอบว่าลูกบิดอยู่ที่เท่าไร</td><td>รู้ว่าจอที่รวมทุกชิ้นอ่านยาก ก่อนวาดจอของเราเอง</td></tr>
+<tr><td><b>1 ทวนก่อนสร้าง: เครื่องสถานะ</b></td><td>ชี้ป้าย SIM → LIVE → ขาด ของจอ reTerminal คาบ 7 ถามห้องว่า "ป้ายบนจอเราเป็นได้กี่สถานะพร้อมกัน"</td><td>เปิด <code>reterminal_panel.py</code> ของคาบ 7 หา <code>STALE_MS</code> กับ <code>judge()</code> แล้วทายว่าถ้าเช็กระดับก่อนเช็กว่าข้อมูลขาด ตอน Eva เงียบจอจะขึ้นอะไร</td><td>เขียนเงื่อนไขเตือนให้ถูกลำดับ เข้มสุดก่อน</td></tr>
+<tr><td><b>2 จอแย่ vs จอดี</b></td><td>เปิดสองจอคู่กัน ถามห้องว่า "ใน 3 วินาที เห็นอะไรก่อน"</td><td>เปิด <a href="https://ide.bentoedge.com/?example=dash-ctrl-full" target="_blank"><code>dash-ctrl-full</code></a> กด <b>Open in Python</b> แล้ว <b>Program to Device</b> ลง Eva Kit <b>บอร์ดมีปัญหา: Run on Emulator</b> มอง 3 วินาที หันหนี แล้วตอบว่าลูกบิดอยู่ที่เท่าไร</td><td>รู้ว่าจอรวมทุกชิ้นอ่านยาก ก่อนวาดจอเอง</td></tr>
 <tr><td><b>3 LVGL ขั้น 7 งบ widget</b></td><td>นับชิ้นบนจอของคาบ 7 เทียบกับ 28 ชิ้นของ <code>dash-ctrl-full</code></td><td>เขียนงบจอของเราลงใบงาน: จอเดียวกี่ชิ้น ชิ้นไหนตัดได้</td><td>วางจอใน HMI Studio ได้โดยไม่ล้นงบ</td></tr>
 </tbody></table>
 <p style="font-size:.8em;margin-top:.5em">รวมราว 12 นาที วิดีโอ Crazy 8s และ State Machines ดูเป็นการบ้าน</p>
@@ -339,7 +339,7 @@
 <div>
 <div class="think" style="margin-top:0"><b>ทาย</b> ก่อนรัน Eva วัดได้กี่อย่างบนจอเดียว จดตัวเลขไว้</div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<b>รัน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank"><code>aiot-s01-12-every-sense-at-once</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b> นับว่าวัดอะไรได้บ้าง</span></li>
+<li><span><b>เลือก Eva Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank"><code>aiot-s01-12-every-sense-at-once</code></a> กด <b>Open in Python</b> แล้ว <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>) <b>บอร์ดมีปัญหา: Run on Emulator</b> นับว่าวัดอะไรได้บ้าง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ขั้น 1: จอเดียวแสดงค่าเซนเซอร์ของ Eva (IMU แผ่นสัมผัส ลูกบิด)</div>
 </div>
@@ -491,7 +491,7 @@ payload = json.dumps({<span class="hljs-string">&quot;dev&quot;</span>: DEVICE, 
 <ol class="steps" style="font-size:.76em">
 <li><span>ใน <code>reterminal_panel.py</code> ของคาบ 7 แก้ <code>listen()</code> ให้อ่านคีย์ใหม่จากกิจกรรม 2</span></li>
 <li><span>เปลี่ยนหัวจอ คำบอกสถานะ <code>LOW</code> <code>HIGH</code> และ <code>STALE_MS</code> ตามคนหน้างานของเรา เหตุผลเขียนในคอมเมนต์</span></li>
-<li><span><b>Welcome</b> เลือก <b>BENTO RPi (reTerminal)</b> แล้วกด <b>Run on Emulator</b> (พิมพ์บัญชีบนจอไม่ได้ ตั้ง <code>USE_CLASS_BROKER = False</code>)</span></li>
+<li><span><b>Welcome</b> เลือก <b>BENTO RPi (reTerminal)</b> ใส่ <code>CLASS_USER</code> กับ <code>CLASS_PASSWORD</code> ในไฟล์ตามคาบ 7 (ไม่พิมพ์บนจอ reTerminal) แล้วกด <b>Program to Device</b> (ครั้งแรกใส่ BENTO PIN) <b>บอร์ดมีปัญหา: Run on Emulator</b> ตั้ง <code>USE_CLASS_BROKER = False</code></span></li>
 <li><span>ให้เพื่อน 1 คนมองจอ 3 วินาที แล้วตอบว่าปกติไหม ต้องทำอะไร</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ป้าย <b>SIM</b> ระดับขยับเอง หรือ <b>LIVE</b> เมื่อ Eva ส่งอยู่ เกินเกณฑ์แล้วคำเตือนของเราขึ้น แตะ <b>รับทราบ</b> ได้ "จำลองอยู่ ไม่ได้ส่งจริง" (SIM) หรือ "ส่งรับทราบ #n" (LIVE)<br /><b>ผ่านเมื่อ</b> จอขึ้นคำของหน้างานเรา และเพื่อนตอบถูกใน 3 วินาที</div>
@@ -501,7 +501,7 @@ payload = json.dumps({<span class="hljs-string">&quot;dev&quot;</span>: DEVICE, 
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s08)" data-theme="default" lang="C" data-marpit-pagination="21" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s08);--theme:default;" data-marpit-pagination-total="39" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s08">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-3-%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B8%88%E0%B8%AD%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B9%88%E0%B8%B2-%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%99%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%84%E0%B8%B3%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99-%E0%B8%95%E0%B9%88%E0%B8%AD">กิจกรรม 3 ต่อจอรับค่า แล้วเปลี่ยนเป็นคำของหน้างาน (ต่อ)</h2>
-<div class="hasb"><b>ลงบอร์ด reTerminal</b> โค้ชกด <b>Program to Device</b> ส่งงานของเรา 1 คนลง reTerminal จอ LIVE แล้วถอด Eva ป้ายเปลี่ยนเป็น "ขาด" <b>บอร์ดมีปัญหา:</b> <b>Run on Emulator</b> ดูภาพสำรองและจอ Emulator</div>
+<div class="hasb"><b>ลงบอร์ด reTerminal</b> กด <b>Program to Device</b> ส่งงานของเรา ลง reTerminal จอ LIVE แล้วถอด Eva ป้ายเปลี่ยนเป็น "ขาด" (ห้ามแชร์ไฟล์ที่ใส่บัญชี ลบเมื่อเลิกคลาส) <b>บอร์ดมีปัญหา:</b> <b>Run on Emulator</b> ดูภาพสำรองและจอ Emulator</div>
 <div class="tip"><b>มูลค่าของจอ</b> คนที่มองจอ reTerminal นี้คือเวรกลางคืนหรือช่างซ่อมในโรงงานและร้าน SME ที่มีคนน้อย ป้าย LIVE / ขาด ทำให้รู้ใน 3 วินาทีว่าค่าบนจอยังเชื่อได้ไหม ลดเวลาไล่หาจุดเสีย และลดการสั่งงานจากตัวเลขที่ค้าง</div>
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ค่าไม่มา ดูว่า <code>DESK</code> สองไฟล์ตรงกันไหม และสองบอร์ดใช้ชื่อผู้ใช้เดียวกันไหม</div>
 </section>
@@ -514,7 +514,7 @@ payload = json.dumps({<span class="hljs-string">&quot;dev&quot;</span>: DEVICE, 
 <div class="credit">จอ reTerminal จริงหลัง Program to Device ของ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> ยังไม่ต่อ broker จึงเป็นป้าย SIM</div>
 </div>
 <div>
-<div class="hasb" style="margin-top:0"><b>ดูโค้ชทำ</b> โค้ชทำหน้านี้บน reTerminal ให้ดู เป็นเส้นทางเดียวกับตอนส่งงานของเราลงบอร์ด ผู้เรียนดูขั้นและจอที่ควรเห็น</div>
+<div class="hasb" style="margin-top:0"><b>ทำบน reTerminal ของเรา</b> โค้ชทำให้ดูก่อน เป็นเส้นทางเดียวกับตอนส่งงานของเราลงบอร์ด ทำตามขั้นและเทียบจอที่ควรเห็น</div>
 <ol class="steps" style="font-size:.8em">
 <li><span>ที่หน้า <b>Welcome</b> ของ BENTO IDE กดการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
 <li><span>กด <b>Examples</b> ค้น <code>tiny-tank</code> กด <b>Open in Python</b></span></li>
@@ -524,7 +524,7 @@ payload = json.dumps({<span class="hljs-string">&quot;dev&quot;</span>: DEVICE, 
 <div class="see"><b>ควรเห็น</b> IDE ขึ้น <b>Upload Successful</b> จอ reTerminal ขึ้นวงโค้งระดับน้ำ ข้อความ <b>ปั๊ม P-1: หยุด</b> ปุ่ม <b>เปิด/ปิดปั๊ม</b> และป้าย <b>SIM</b></div>
 </div>
 </div>
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> <b>บอร์ดไม่พร้อม</b> กด <b>Run on Emulator</b> ตัวอย่างเดิม แล้วดูจอเดียวกันบน Emulator</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> <b>บอร์ดมีปัญหา: Run on Emulator</b> ตัวอย่างเดิม แล้วดูจอเดียวกันบน Emulator</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s08)" data-theme="default" lang="C" data-marpit-pagination="23" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s08);--theme:default;" data-marpit-pagination-total="39" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s08">หน้าหลักคอร์ส</a></header>
@@ -628,7 +628,7 @@ words, colour = judge(V[<span class="hljs-string">&quot;level&quot;</span>], fre
 <ol class="steps" style="counter-reset:st 4;font-size:.74em">
 <li><span>คลิกต้นบรรทัด 1 กด Enter 3 ครั้ง วาง <b>ก้อน A</b> ที่บรรทัด 1 แล้ววาง <b>ก้อน B</b> ที่บรรทัดว่างติดเหนือ <code>screen start</code></span></li>
 <li><span>ใต้ <code>screen end</code> แทน <code>pass</code> ของแต่ละฟังก์ชันตามตาราง</span></li>
-<li><span>กด <b>Run on Emulator</b> แล้วกด <b>Save Project</b></span></li>
+<li><span>กด <b>Program to Device</b> ลง reTerminal (<b>บอร์ดมีปัญหา: Run on Emulator</b>) แล้วกด <b>Save Project</b></span></li>
 </ol>
 <div class="tip" style="font-size:.66em;margin:.2em 0"><b>ก้อน A</b> สำเนาบรรทัด 16–138: ตั้งแต่ <code>import time, json, ui</code> ถึง <code>BROKER = ""</code><br /><b>ก้อน B</b> สำเนาบรรทัด 158–265: ตั้งแต่ <code>V = {"level": 50</code> ถึงจบ <code>draw()</code></div>
 <div style="font-size:.86em">
