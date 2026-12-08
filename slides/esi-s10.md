@@ -847,7 +847,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="see"><b>ควรเห็น</b> การ์ดขึ้น <b>ไม่ผ่าน</b> ข้อ 1 และค่าตอนตัดสินบอกว่า <code>gateway.status.alarms</code> ไม่มี <code>fridge_door_open</code> แถบบนของ Scene ขึ้นชื่อที่สะกดผิด <code>fridge_door_opn</code></div>
 </div>
 
-<div class="credit">ภาพจาก BENTO IDE, BENTO Scene · บรรทัดในภาพเป็นของตัวอย่างอื่น (man_trap_FZ2) แสดงรูปแบบเดียวกัน · การ์ดในภาพเป็นหน้าจอภาษาอังกฤษ</div>
+<div class="credit">ภาพจาก BENTO IDE, BENTO Scene · การ์ดในภาพเป็นหน้าจอภาษาอังกฤษ</div>
 <!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
 
 ---
