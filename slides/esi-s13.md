@@ -249,7 +249,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 </ul>
 
 <div class="shot"><img src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT เลข 1 ช่องที่มา เลข 2 แถวที่ที่มาเป็นบอร์ด เลข 3 แถวที่ Scene สร้างเอง" style="max-height:125px"></div>
-<div class="credit">ภาพจาก BENTO Scene คาบ 11 ใช้แทน แถวของเราเป็นหัวข้ออื่น ① ช่องที่มา ② แถวที่ที่มาเป็น <b>บอร์ด</b></div>
+<div class="credit">ภาพจาก BENTO Scene คาบ 11 ใช้แทน แถวของเราเป็นหัวข้ออื่น ① ช่องที่มา ② แถวที่ที่มาเป็น <b>บอร์ด</b> ③ แถวที่ Scene สร้างเอง (จำลอง)</div>
 
 ---
 
@@ -435,9 +435,9 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <ol class="steps" style="counter-reset:st 0">
 <li><span>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> (เฉพาะตอนพับอยู่)</span><img src="img/steps/s13/s13-ch-01.webp" alt="ภาพขั้น 1: Scene แผงต่อบอร์ด หัวข้อวิธีต่อบอร์ดใหม่ (เลข 1)"></li>
 <li><span>ใน <b>BENTO Scene</b> เลื่อนแผงซ้ายลง กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง 5 บรรทัด</span><img src="img/steps/s13/s13-ch-02.webp" alt="ภาพขั้น 2: Scene ไอคอนคัดลอกของกล่อง 5 บรรทัด (เลข 2)"></li>
-<li><span>สลับไปหน้าต่าง <b>BENTO IDE</b></span><img src="img/steps/s13/s13-ch-03.webp" alt="ภาพขั้น 3: หน้าต่าง BENTO IDE ก่อนวาง (เลข 3)"></li>
-<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)</span><img src="img/steps/s13/s13-ch-04.webp" alt="ภาพขั้น 4: BENTO IDE เลือกบรรทัด 1 ถึง 6 (เลข 4)"></li>
-<li><span>ใน <b>BENTO IDE</b> กด Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (ขั้น 2) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s13/s13-ch-05.webp" alt="ภาพขั้น 5: BENTO IDE หลังวาง 5 บรรทัด (เลข 5)"></li>
+<li><span>สลับไปหน้าต่าง <b>BENTO IDE</b> <small>(ภาพขั้น 3–6 มาจากคนละไฟล์ ดูเฉพาะตำแหน่ง)</small></span><img src="img/steps/s13/s13-ch-03.webp" alt="ภาพขั้น 3: หน้าต่าง BENTO IDE ก่อนวาง (เลข 3)"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกตั้งแต่บรรทัด 1 ถึงบรรทัด <code>PREFIX</code> (บรรทัด 1 เป็น <code>SCENE_IP</code> หรือ <code>BROKER</code> ก็ได้)</span><img src="img/steps/s13/s13-ch-04.webp" alt="ภาพขั้น 4: BENTO IDE เลือกบรรทัด 1 ถึง 6 (เลข 4)"></li>
+<li><span>ใน <b>BENTO IDE</b> กด Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (ขั้น 2) ทับที่เลือกไว้ ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว <small>(ภาพเป็นระบบตัวอย่างจึงเห็น tiny/ ของเราเป็นคำนำหน้าของสาย)</small></span><img src="img/steps/s13/s13-ch-05.webp" alt="ภาพขั้น 5: BENTO IDE หลังวาง 5 บรรทัด (เลข 5)"></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Program to Device</b></span><img src="img/steps/s13/s13-ch-06.webp" alt="ภาพขั้น 6: BENTO IDE ปุ่ม Program to Device (เลข 6)"></li>
 </ol>
 </div>
@@ -671,7 +671,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="think" style="font-size:.7em"><b>ทาย</b> ค่าบนจอ reTerminal กับบนแอปจะตรงกับค่าในแผงข้อความ MQTT ไหม</div>
 
-<div class="shot"><img src="img/steps/s13/s13-a1-35.webp" alt="จอ reTerminal จริงที่จะได้เห็นระหว่างกิจกรรมนี้" style="max-height:300px"></div>
+<div class="shot"><img src="img/steps/s13/s13-a1-35-plain.webp" alt="จอ reTerminal จริงที่จะได้เห็นระหว่างกิจกรรมนี้" style="max-height:300px"></div>
 
 ---
 
@@ -725,7 +725,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> (reTerminal ไม่มีกล่อง Replace)</span><img src="img/steps/s13/s13-a1-34.webp" alt="ภาพขั้น 34: กล่อง Upload Successful ปุ่ม OK (เลข 34)"></li>
 <li><span>ที่จอ <b>reTerminal</b> อ่านป้ายมุมซ้ายล่าง (SIM หรือ LIVE) และแถว <b>OK WARN ALARM</b></span><img src="img/steps/s13/s13-a1-35.webp" alt="ภาพขั้น 35: จอ reTerminal จริง ป้ายและแถว OK WARN ALARM (เลข 35)"></li>
 <li><span>ใน <b>Chrome</b> บนโน้ตบุ๊ก Scene กด <b>+</b> เปิดแท็บใหม่ (แท็บ BENTO IDE เปิดค้างไว้)</span><img src="img/steps/s13/s13-a1-36.webp" alt="ภาพขั้น 36: แถบแท็บของ Chrome ปุ่ม + แท็บใหม่ (เลข 36)"></li>
-<li><span>ใน <b>Chrome</b> แท็บใหม่ พิมพ์ <code>http://localhost:8000/?mode=scene</code> ในช่องที่อยู่ แล้ว Enter (แอปคาบ 12 ต้องรันอยู่)</span><img src="img/steps/s13/s13-a1-37.webp" alt="ภาพขั้น 37: ช่องที่อยู่ของ Chrome พิมพ์ที่อยู่แอป (เลข 37)"></li>
+<li><span>ใน <b>Chrome</b> แท็บใหม่ พิมพ์ <code>http://localhost:8000/?mode=scene</code> ในช่องที่อยู่ แล้ว Enter (หน้าไม่ขึ้น: ใน Terminal ที่โฟลเดอร์ my-app พิมพ์ <code>python3 -m http.server 8000</code> Windows ใช้ <code>py</code> แล้วโหลดหน้าใหม่)</span><img src="img/steps/s13/s13-a1-37.webp" alt="ภาพขั้น 37: ช่องที่อยู่ของ Chrome พิมพ์ที่อยู่แอป (เลข 37)"></li>
 </ol>
 </div>
 
@@ -739,7 +739,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <ol class="steps" style="counter-reset:st 37">
 <li><span>ในแอป ตรวจป้าย <b>ต่อแล้ว</b> และ <b>ส่งต่อให้ reTerminal: เปิด</b> แล้วเทียบค่ากับจอ <small>(ภาพ: ตำแหน่งป้าย ขณะยังไม่ต่อ)</small></span><div class="two"><img src="img/steps/s13/s13-a1-38.webp" alt="ภาพขั้น 38: หัวแอป ป้ายการเชื่อมต่อ ในภาพยังไม่ต่อ (เลข 38)"><img src="img/steps/s13/s13-a1-38-b.webp" alt="ภาพขั้น 38: หัวแอป ป้ายส่งต่อให้ reTerminal (เลข 38)"></div></li>
 <li><span>ใน <b>Chrome</b> กด <b>×</b> บนแท็บแอป <b>หน้างานของฉัน</b> (ไม่ใช่แท็บ BENTO IDE) ปิดเฉพาะแท็บแอป</span><div class="two"><img src="img/steps/s13/s13-a1-39.webp" alt="ภาพขั้น 39: แถบแท็บของ Chrome แท็บแอป (เลข 39)"><img src="img/steps/s13/s13-a1-39-b.webp" alt="ภาพขั้น 39: ปุ่ม × บนแท็บแอป ภาพขยาย (เลข 39)"></div></li>
-<li><span>ที่จอ <b>reTerminal</b> รอ 10 วินาที ต้องขึ้น <b>Eva: ข้อมูลขาด</b> <small>(ภาพ: ตำแหน่งป้ายบนจอ)</small></span><img src="img/steps/s13/s13-a1-40.webp" alt="ภาพขั้น 40: จอ reTerminal ตำแหน่งป้าย (เลข 40)"></li>
+<li><span>ที่จอ <b>reTerminal</b> รอ 10 วินาที ต้องขึ้น <b>Eva: ข้อมูลขาด</b> <small>(ภาพ: จาก Emulator)</small></span><img src="img/steps/s13/s13-a1-40.webp" alt="ภาพขั้น 40: จอ reTerminal ป้าย Eva: ข้อมูลขาด (เลข 40)"></li>
 </ol>
 </div>
 
@@ -749,7 +749,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="sg c2" style="--ph:135px">
 <ol class="steps" style="counter-reset:st 40">
-<li><span>ใน <b>Chrome</b> กด Cmd+Shift+T (Windows: Ctrl+Shift+T) แท็บแอปจะกลับมา</span><img src="img/steps/s13/s13-a1-41.webp" alt="ภาพขั้น 41: หน้าแอปหลังเปิดแท็บกลับ (เลข 41)"></li>
+<li><span>ใน <b>Chrome</b> กด Cmd+Shift+T (Windows: Ctrl+Shift+T) แท็บแอปจะกลับมา <small>(ภาพ: ตอนยังต่อไม่ติด ของเราต้องขึ้น ต่อแล้ว)</small></span><img src="img/steps/s13/s13-a1-41.webp" alt="ภาพขั้น 41: หน้าแอปหลังเปิดแท็บกลับ (เลข 41)"></li>
 <li><span>ที่ <b>Eva Kit</b> หมุนลูกบิดถึงระดับอันตราย <small>(ภาพ: ลูกบิดบน Emulator)</small></span><img src="img/steps/s13/s13-a1-42.webp" alt="ภาพขั้น 42: ลูกบิดบนแผง HW ของ Emulator ใช้แทนภาพบอร์ด (เลข 42)"></li>
 <li><span>ในแอป กด <b>รับทราบเตือน</b> (หรือกด F1 บน reTerminal)</span><img src="img/steps/s13/s13-a1-43.webp" alt="ภาพขั้น 43: แอป ปุ่มรับทราบเตือน (เลข 43)"></li>
 <li><span>ในแอป กล่องยืนยัน กด <b>ตกลง</b> ใต้ปุ่มขึ้น "บอร์ดรับแล้ว คำสั่ง #n" <small>(ภาพ: โหมดทดลอง)</small></span><img src="img/steps/s13/s13-a1-44.webp" alt="ภาพขั้น 44: กล่องยืนยันของแอป ปุ่มตกลง (เลข 44)"></li>
@@ -813,7 +813,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <li><span>ใน <b>BENTO Scene</b> เลื่อนแผงซ้ายลง กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง 5 บรรทัด</span><img src="img/steps/s13/s13-mi-07.webp" alt="ภาพขั้น 7: Scene ไอคอนคัดลอกของกล่อง 5 บรรทัด (เลข 7)"></li>
 <li><span>สลับกลับไปหน้าต่าง <b>BENTO IDE</b></span><img src="img/steps/s13/s13-mi-08.webp" alt="ภาพขั้น 8: หน้าต่าง BENTO IDE ก่อนวาง (เลข 8)"></li>
 <li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)</span><img src="img/steps/s13/s13-mi-09.webp" alt="ภาพขั้น 9: BENTO IDE เลือกบรรทัด 1 ถึง 6 (เลข 9)"></li>
-<li><span>ใน <b>BENTO IDE</b> กด Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (ขั้น 7) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s13/s13-mi-10.webp" alt="ภาพขั้น 10: BENTO IDE หลังวาง 5 บรรทัด (เลข 10)"></li>
+<li><span>ใน <b>BENTO IDE</b> กด Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (ขั้น 7) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว <small>(ภาพเป็นระบบตัวอย่างจึงเห็น tiny/ ของเราเป็นคำนำหน้าของสาย)</small></span><img src="img/steps/s13/s13-mi-10.webp" alt="ภาพขั้น 10: BENTO IDE หลังวาง 5 บรรทัด (เลข 10)"></li>
 <li><span>ใน <b>BENTO IDE</b> มุมขวาบนของช่องโค้ด กด <b>▶ Run on Emulator</b></span><img src="img/steps/s13/s13-mi-11.webp" alt="ภาพขั้น 11: BENTO IDE ปุ่ม Run on Emulator (เลข 11)"></li>
 <li><span>ใน <b>Chrome</b> ถ้าเด้งถาม <b>Access other apps and services on this device</b> กด <b>Allow</b></span><img src="img/steps/s13/s13-mi-12.webp" alt="ภาพขั้น 12: กล่องขออนุญาตของ Chrome ปุ่ม Allow (เลข 12)"></li>
 </ol>
@@ -1142,7 +1142,7 @@ while True:
 <ol class="steps" style="counter-reset:st 0">
 <li><span>ใน <b>BENTO Scene</b> ใต้แถบบน กดป้าย <b>แชร์แล้ว · เฉพาะที่จับคู่</b></span><img src="img/steps/s13/s13-sp-01.webp" alt="ภาพขั้น 1: Scene ป้ายแชร์แล้ว (เลข 1)"></li>
 <li><span>ใน <b>BENTO Scene</b> กล่อง <b>แชร์และจับคู่</b> กด <b>จับคู่บอร์ด</b></span><img src="img/steps/s13/s13-sp-02.webp" alt="ภาพขั้น 2: Scene ปุ่มจับคู่บอร์ด (เลข 2)"></li>
-<li><span>ใน <b>BENTO Scene</b> ช่อง <b>ชื่อบอร์ด</b> พิมพ์ชื่อเดียวกับ <code>CLIENT</code> ในโค้ด reTerminal ของเรา</span><img src="img/steps/s13/s13-sp-03.webp" alt="ภาพขั้น 3: Scene ช่องชื่อบอร์ด (เลข 3)"></li>
+<li><span>ใน <b>BENTO Scene</b> ช่อง <b>ชื่อบอร์ด</b> พิมพ์ชื่อเดียวกับ <code>CLIENT</code> ในโค้ด reTerminal ของเรา <small>(ภาพ: ชื่อตัวอย่าง ret-07)</small></span><img src="img/steps/s13/s13-sp-03.webp" alt="ภาพขั้น 3: Scene ช่องชื่อบอร์ด (เลข 3)"></li>
 <li><span>ใน <b>BENTO Scene</b> ช่อง <b>บทบาท</b> เลือก <b>ผู้ควบคุม (สั่งงานได้)</b></span><img src="img/steps/s13/s13-sp-04.webp" alt="ภาพขั้น 4: Scene ช่องบทบาท (เลข 4)"></li>
 <li><span>ใน <b>BENTO Scene</b> ติ๊กหัวข้อของบอร์ดเรา (คาบ 11: <code>&lt;PREFIX&gt;gateway/status</code> และหัวข้อคำสั่งของสาย) <small>(ภาพ: หัวข้อของระบบตัวอย่าง)</small></span><img src="img/steps/s13/s13-sp-05.webp" alt="ภาพขั้น 5: Scene ช่องติ๊กหัวข้อ (เลข 5)"></li>
 <li><span>ใน <b>BENTO Scene</b> กด <b>สร้างรหัส</b> (รหัสใช้ได้ 10 นาที)</span><img src="img/steps/s13/s13-sp-06.webp" alt="ภาพขั้น 6: Scene ปุ่มสร้างรหัส (เลข 6)"></li>
@@ -1221,8 +1221,8 @@ while True:
 
 <div class="sg c3" style="--ph:250px">
 <ol class="steps" style="counter-reset:st 4">
-<li><span>ในแอป (โหมด scene) B ดูว่าหน้าแอปค้างอยู่ แล้วให้ A นั่งหน้าจอ</span><img src="img/steps/s13/s13-a4-05.webp" alt="ภาพขั้น 5: หน้าแอปโหมด scene (เลข 5)"></li>
-<li><span>บนโน้ตบุ๊ก B พูดเปิดตามสคริปต์ ยื่นงาน 1, 2, 3 ทีละงาน ไม่ชี้ ไม่ใบ้ ไม่แก้ตัว</span><img src="img/steps/s13/s13-a4-06.webp" alt="ภาพขั้น 6: สคริปต์ทดสอบ ประโยคพูดเปิด (เลข 6)"></li>
+<li><span>ในแอป (โหมด scene) B ดูว่าหน้าแอปค้างอยู่ แล้วให้ A นั่งหน้าจอ <small>(ภาพ: ตอนยังต่อไม่ติด ของเราต้องขึ้น ต่อแล้ว)</small></span><img src="img/steps/s13/s13-a4-05.webp" alt="ภาพขั้น 5: หน้าแอปโหมด scene (เลข 5)"></li>
+<li><span>บนโน้ตบุ๊ก B พูดเปิดตามสคริปต์ ยื่นงาน 1, 2, 3 ทีละงาน ไม่ชี้ ไม่ใบ้ ไม่แก้ตัว</span><img src="img/steps/s13/s13-a4-06.webp" alt="ภาพขั้น 6: สคริปต์ทดสอบ ตารางงาน 3 งาน (เลข 6)"></li>
 <li><span>บนโน้ตบุ๊ก B จดลง <code>dt-5-test_th.md</code>: สำเร็จไหม เวลา ลังเลตรงไหน <b>คำพูดคำต่อคำ</b> ครบเวลาแล้วสลับบทบาท</span><img src="img/steps/s13/s13-a4-07.webp" alt="ภาพขั้น 7: ใบงาน dt-5 ตารางจดผล (เลข 7)"></li>
 </ol>
 </div>
@@ -1296,7 +1296,7 @@ while True:
 <li><span>ใน <b>BENTO Scene</b> เลื่อนแผงซ้ายลง กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง 5 บรรทัด</span><img src="img/steps/s13/s13-fx-10.webp" alt="ภาพขั้น 10: Scene ไอคอนคัดลอกของกล่อง 5 บรรทัด (เลข 10)"></li>
 <li><span>สลับไปหน้าต่าง <b>BENTO IDE</b></span><img src="img/steps/s13/s13-fx-11.webp" alt="ภาพขั้น 11: หน้าต่าง BENTO IDE ก่อนวาง (เลข 11)"></li>
 <li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)</span><img src="img/steps/s13/s13-fx-12.webp" alt="ภาพขั้น 12: BENTO IDE เลือกบรรทัด 1 ถึง 6 (เลข 12)"></li>
-<li><span>ใน <b>BENTO IDE</b> กด Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (ขั้น 10) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s13/s13-fx-13.webp" alt="ภาพขั้น 13: BENTO IDE หลังวาง 5 บรรทัด (เลข 13)"></li>
+<li><span>ใน <b>BENTO IDE</b> กด Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (ขั้น 10) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว <small>(ภาพเป็นระบบตัวอย่างจึงเห็น tiny/ ของเราเป็นคำนำหน้าของสาย)</small></span><img src="img/steps/s13/s13-fx-13.webp" alt="ภาพขั้น 13: BENTO IDE หลังวาง 5 บรรทัด (เลข 13)"></li>
 </ol>
 </div>
 
@@ -1319,7 +1319,7 @@ while True:
 <div class="sg c3" style="--ph:170px">
 <ol class="steps" style="counter-reset:st 16">
 <li><span>ที่จอ<b>บอร์ด</b> ดูจุดที่แก้ (ป้ายเตือนเกิน -18 ใหญ่และสว่างขึ้น) <small>(ภาพ: จาก Emulator)</small></span><img src="img/steps/s13/s13-fx-17.webp" alt="ภาพขั้น 17: จอ Emulator ป้ายเตือนเกินหลังแก้ (เลข 17)"></li>
-<li><span>ใน <b>BENTO Scene</b> แผง <b>ข้อความ MQTT</b> ดูว่าค่าของเรายังขึ้น</span><img src="img/steps/s13/s13-fx-18.webp" alt="ภาพขั้น 18: Scene แถวข้อความใต้ตัวกรองหัวข้อ (เลข 18)"></li>
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ข้อความ MQTT</b> ดูว่าค่าของเรายังขึ้น <small>(ภาพมีแต่แถวของ Scene ของเราต้องมีแถวที่ ที่มา เป็น บอร์ด)</small></span><img src="img/steps/s13/s13-fx-18.webp" alt="ภาพขั้น 18: Scene แถวข้อความใต้ตัวกรองหัวข้อ (เลข 18)"></li>
 <li><span>บนโน้ตบุ๊ก ให้ผู้ทดสอบทำงานเดิมอีกรอบ จับเวลา จดใบงาน dt-5 ข้อ 2 ช่อง <b>ใช้เวลา</b> เป็น "รอบ 1 / รอบ 2"</span><img src="img/steps/s13/s13-fx-19.webp" alt="ภาพขั้น 19: ใบงาน dt-5 ช่องใช้เวลา (เลข 19)"></li>
 </ol>
 </div>
