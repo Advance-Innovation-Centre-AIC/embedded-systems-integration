@@ -145,6 +145,10 @@
 
 <img src="../../slides/img/steps9/s02/heart-2.webp" alt="เลข 4 ปุ่ม Open in Python เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace" width="720">
 
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
+
 7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
 8. ที่**จอ** Eva Kit แตะไอคอนโคมไฟ ดูคำว่า **ไฟ ปิด** เปลี่ยน
 9. ใน **BENTO IDE** หา `while True:` ใกล้ท้ายไฟล์ จับคู่ `ui.poll()` `knob()` `set_lamp()` `put()` กับ วัด ตัดสิน ทำ โชว์
@@ -165,6 +169,10 @@
 4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
 <img src="../../slides/img/steps9/s02/hello-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
 
 5. ใน **BENTO IDE** **ทาย**: นับ `ui.Label(` ในโค้ด จดว่าจอจะมีข้อความกี่บรรทัด
 6. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
@@ -194,6 +202,10 @@
 4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
 <img src="../../slides/img/steps9/s02/arc-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
 
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
@@ -225,6 +237,10 @@
 4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
 <img src="../../slides/img/steps9/s02/cap-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
 
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
@@ -302,6 +318,10 @@
 
 <img src="../../slides/img/steps9/s02/rt-2.webp" alt="เลข 5 ช่อง Search examples เลข 6 การ์ดของตัวอย่าง เลข 7 ปุ่ม Open in Python เลข 8 ปุ่ม Program to Device" width="720">
 
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
+
 9. ใน **BENTO IDE** ดูการ์ด PIN ที่ขึ้น (หมดอายุใน 2 นาที)
 10. ที่ **reTerminal** หน้า **Settings** แตะเมนู **BENTO IDE**
 11. ที่ **reTerminal** ใช้แป้นตัวเลขพิมพ์ PIN จากการ์ดในขั้นก่อน
@@ -354,6 +374,10 @@
 8. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
 <img src="../../slides/img/steps9/s02/link-2.webp" alt="เลข 5 ปุ่ม Examples เลข 6 ช่อง Search examples เลข 7 การ์ดของตัวอย่าง เลข 8 ปุ่ม Open in Python" width="720">
+
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
 
 9. ใน **BENTO IDE** ลากเลือก **บรรทัด 1–6** (`SCENE_IP = ""` ถึง `PREFIX = "…"`)
 10. ใน **BENTO IDE** วาง 5 บรรทัดที่คัดลอกจาก Scene (ขั้น 4) ทับ ด้วย Ctrl+V หรือ ⌘V แล้วเช็ก: บรรทัด 1 ขึ้นต้น `BROKER =` และมี `PREFIX` บรรทัดเดียว
@@ -518,6 +542,10 @@
 
 <img src="../../slides/img/steps9/s02/rbi-18.webp" alt="เลข 18 ปุ่ม Open in Python" width="560">
 
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
+
 **19.** ใน **BENTO IDE** แถบบน กด **Welcome**
 
 <img src="../../slides/img/steps9/s02/rbi-19.webp" alt="เลข 19 ปุ่ม Welcome บนแถบบน" width="560">
@@ -643,6 +671,156 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 <img src="../../slides/img/steps/s10/rb-90.webp" alt="ข้อความของ Scene ว่าตัดการเชื่อมต่อบอร์ดเพราะส่งนอกสิทธิ์" width="560">
 
 เสร็จแล้วเลิกแชร์ Scene: ขั้นพร้อมภาพอยู่ใน [คาบ 9](../s09-scene-user/README.md)
+
+#### ต่อบอร์ดจริงเข้า Scene: reTerminal
+
+**ห้ามพิมพ์ใน TERMINAL — reTerminal ไม่รันบรรทัดที่พิมพ์ขณะโปรแกรมทำงาน และไม่ขึ้นข้อความเตือน**
+
+**ถ้าเห็นแบบนี้:** พิมพ์หลัง `>>>` ได้ แต่ไม่มีอะไรเกิดขึ้น = โปรแกรมกำลังรันอยู่
+
+```text
+Restarted MicroPython to run main.py
+>>>
+```
+
+ใน **BENTO Scene** ใช้ข้อ **1–17** ของบล็อกต่อบอร์ดจริง (Eva Kit) ข้างบน เปลี่ยน 2 อย่าง: ชื่อบอร์ด `bento-rt-board` และติ๊กหัวข้อ `esi/rt1/state` บทบาท **ผู้ควบคุม** เหมือนเดิม ค้างกล่องรหัสไว้ (รหัสใช้ได้ 10 นาที) แล้วทำข้อ 1–26 ต่อไปนี้ ไม่ต้องต่อสาย USB
+
+<img src="../../slides/img/steps9/s02/rtn-pair.webp" alt="กล่องจับคู่บอร์ด ชื่อ bento-rt-board บทบาทผู้ควบคุม ติ๊ก esi/rt1/state" width="480">
+
+**1.** ใน **BENTO IDE** หน้า **Welcome** กดการ์ด **BENTO RPi (reTerminal)**
+
+<img src="../../slides/img/steps9/s02/rtn-01.webp" alt="เลข 1 ภาพจุดที่ทำในข้อ 1" width="560">
+
+**2.** ใน **BENTO IDE** หน้า **Welcome** มุมขวาบน กด **×**
+
+<img src="../../slides/img/steps9/s02/rtn-02.webp" alt="เลข 2 ภาพจุดที่ทำในข้อ 2" width="560">
+
+**ควรเห็น:** หน้าเลือกบอร์ดปิดแล้ว IDE ขึ้นหน้า **Blocks** (ช่องโค้ดตอนนี้ยังพิมพ์ไม่ได้)
+
+**ถ้าเห็นแบบนี้:** ไม่เห็นหน้า Welcome ตอนเริ่มข้อ 1: กดปุ่ม **Welcome** บนแถบบน
+
+**3.** ใน **BENTO IDE** แถบบน กด **Python**
+
+<img src="../../slides/img/steps9/s02/rtn-03.webp" alt="เลข 3 ภาพจุดที่ทำในข้อ 3" width="560">
+
+**4.** ใน **BENTO IDE** คลิกในช่องโค้ด (ไม่ใช่ TERMINAL) ใช้คีย์ Cmd+A (Windows: Ctrl+A)
+
+<img src="../../slides/img/steps9/s02/rtn-04.webp" alt="เลข 4 ภาพจุดที่ทำในข้อ 4" width="560">
+
+**ควรเห็น:** หัวช่องโค้ดขึ้น **MICROPYTHON** และ **Editable** โค้ดในช่องถูกเลือกทั้งหมด
+
+**5.** ใน **BENTO IDE** ช่องโค้ด พิมพ์ 2 บรรทัดในกล่องโค้ดทับ
+
+```python
+import mqtt
+print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))
+```
+
+**รหัสจากข้อ 17** = ตัวอักษรใหญ่ในกล่อง จับคู่บอร์ด ของ Scene (ข้อ 17 ของบล็อกต่อบอร์ดจริง พิมพ์เอง) · **IP เครื่อง Scene** = แผง **ต่อบอร์ด** ช่อง **IP เครื่องนี้**
+
+<img src="../../slides/img/steps9/s02/rtn-05.webp" alt="เลข 5 ภาพจุดที่ทำในข้อ 5" width="560">
+
+**ควรเห็น:** ช่องโค้ดเหลือ 2 บรรทัด มีรหัสและ IP ของคุณแทนข้อความไทย
+
+**6.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device**
+
+<img src="../../slides/img/steps9/s02/rtn-06.webp" alt="เลข 6 ภาพจุดที่ทำในข้อ 6" width="560">
+
+**7.** ใน **BENTO IDE** กล่อง **Program your BENTO RPi** อ่านรหัส 6 หลัก (ใช้ในข้อ 8 ภายใน 2 นาที)
+
+<img src="../../slides/img/steps9/s02/rtn-07.webp" alt="เลข 7 ภาพจุดที่ทำในข้อ 7" width="560">
+
+**8.** ที่จอ **reTerminal** หน้า **Settings › BENTO IDE** พิมพ์รหัส 6 หลักจากข้อ 7
+
+<img src="../../slides/img/steps9/s02/rtn-08.webp" alt="เลข 8 ภาพจุดที่ทำในข้อ 8" width="560">
+
+**ถ้าเห็นแบบนี้:** เครื่องขึ้น **Connected** อยู่แล้ว: กด **Disconnect** ก่อน · ครั้งต่อไปไม่ถามรหัส ข้ามข้อ 7–10
+
+**9.** ที่จอ **reTerminal** กล่อง **Enter your BENTO PIN** พิมพ์ PIN ของเครื่อง แล้วกด **OK**
+
+<img src="../../slides/img/steps9/s02/rtn-09.webp" alt="เลข 9 ภาพจุดที่ทำในข้อ 9" width="560">
+
+**10.** ใน **BENTO IDE** กล่อง **Is this your board?** ตรวจชื่อเครื่อง กด **Yes**
+
+<img src="../../slides/img/steps9/s02/rtn-10.webp" alt="เลข 10 ภาพจุดที่ทำในข้อ 10" width="560">
+
+**11.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK** แล้วไปที่ Scene ทันที
+
+<img src="../../slides/img/steps9/s02/rtn-11.webp" alt="เลข 11 ภาพจุดที่ทำในข้อ 11" width="560">
+
+**12.** ใน **BENTO Scene** กล่อง **บอร์ดขอเข้าร่วม** ตรวจชื่อ `bento-rt-board` กด **รับเข้า** ภายใน 2 นาทีหลังข้อ 11
+
+<img src="../../slides/img/steps9/s02/rtn-12.webp" alt="เลข 12 ภาพจุดที่ทำในข้อ 12" width="560">
+
+**13.** ใน **BENTO IDE** ช่อง TERMINAL ดูบรรทัดที่มี `'device_id': 'bento-rt-board'`
+
+<img src="../../slides/img/steps9/s02/rtn-13.webp" alt="เลข 13 ภาพจุดที่ทำในข้อ 13" width="560">
+
+**ควรเห็น:** TERMINAL ขึ้นบรรทัดที่มี `device_id` = จับคู่สำเร็จ
+
+**ถ้าเห็นแบบนี้:** ไม่มีบรรทัด `device_id`: รหัสผิด หมดอายุ ใช้ไปแล้ว หรือไม่ได้กดรับเข้าใน 2 นาที สร้างรหัสใหม่ใน Scene แล้วทำข้อ 4–12 อีกรอบ · ขึ้นชื่ออื่น เช่น `rpi-01`: ชื่อบอร์ดใน Scene ไม่ใช่ `bento-rt-board` จับคู่ใหม่
+
+**14.** ใน **BENTO Scene** กล่องรหัส กด **เสร็จ**
+
+<img src="../../slides/img/steps9/s02/rtn-14.webp" alt="เลข 14 ภาพจุดที่ทำในข้อ 14" width="560">
+
+**15.** ใน **BENTO IDE** แถบเครื่องมือ กด **Examples** (รอรายการโหลด)
+
+<img src="../../slides/img/steps9/s02/rtn-15.webp" alt="เลข 15 ภาพจุดที่ทำในข้อ 15" width="560">
+
+**16.** ใน **BENTO IDE** ช่องค้นหา พิมพ์ `esi-reterminal-board-to-scene`
+
+<img src="../../slides/img/steps9/s02/rtn-16.webp" alt="เลข 16 ภาพจุดที่ทำในข้อ 16" width="560">
+
+**17.** ใน **BENTO IDE** กดการ์ดตัวอย่างนั้น
+
+<img src="../../slides/img/steps9/s02/rtn-17.webp" alt="เลข 17 ภาพจุดที่ทำในข้อ 17" width="560">
+
+**18.** ใน **BENTO IDE** หน้าต่างตัวอย่าง กด **Open in Python**
+
+<img src="../../slides/img/steps9/s02/rtn-18.webp" alt="เลข 18 ภาพจุดที่ทำในข้อ 18" width="560">
+
+**19.** ใน **BENTO IDE** กล่อง **Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/rtn-19.webp" alt="เลข 19 ภาพจุดที่ทำในข้อ 19" width="560">
+
+**ควรเห็น:** โค้ดตัวอย่างขึ้นในช่อง Python
+
+**20.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กดไอคอนคัดลอกของกล่อง 5 บรรทัด
+
+<img src="../../slides/img/steps9/s02/rtn-20.webp" alt="เลข 20 ภาพจุดที่ทำในข้อ 20" width="560">
+
+**21.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 (`SCENE_IP` ถึง `PREFIX`)
+
+<img src="../../slides/img/steps9/s02/rtn-21.webp" alt="เลข 21 ภาพจุดที่ทำในข้อ 21" width="560">
+
+**22.** ใน **BENTO IDE** ช่องโค้ด วางด้วย Cmd+V (Windows: Ctrl+V)
+
+<img src="../../slides/img/steps9/s02/rtn-22.webp" alt="เลข 22 ภาพจุดที่ทำในข้อ 22" width="560">
+
+**ควรเห็น:** บรรทัด 1 ขึ้นต้น `BROKER =` และ `BROKER_PORT` ตรงกับกล่อง 5 บรรทัดของ Scene (เลขในภาพเป็นของเครื่องทดสอบ)
+
+**23.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device**
+
+<img src="../../slides/img/steps9/s02/rtn-23.webp" alt="เลข 23 ภาพจุดที่ทำในข้อ 23" width="560">
+
+**24.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK**
+
+<img src="../../slides/img/steps9/s02/rtn-24.webp" alt="เลข 24 ภาพจุดที่ทำในข้อ 24" width="560">
+
+**25.** ที่เครื่อง **reTerminal** กดปุ่ม **F1** ค้างไว้ ดูจอ
+
+<img src="../../slides/img/steps9/s02/rtn-25.webp" alt="เลข 25 ภาพจุดที่ทำในข้อ 25" width="560">
+
+**26.** ใน **BENTO Scene** ดูชิ้น **reTerminal ของคุณ**
+
+<img src="../../slides/img/steps9/s02/rtn-26.webp" alt="เลข 26 ภาพจุดที่ทำในข้อ 26" width="560">
+
+**ควรเห็น:** จอ reTerminal ขึ้น **linked** ปุ่ม F1 สีเขียว และชิ้นใน Scene ขึ้น ปุ่ม F1 **1** ไฟ USR **1**
+
+**ถ้าเห็นแบบนี้:** จอขึ้น `no link, retry`: ยังไม่ได้จับคู่ หรือ 5 บรรทัดไม่ตรง ตรวจ `BROKER` และ `BROKER_PORT` แล้ว Program to Device ใหม่
+
+*ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำคือข้อมูลที่ปิดไว้*
 
 ### สร้างฉากของตัวเอง (มีบอร์ดในมือ)
 
@@ -835,6 +1013,10 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
 <img src="../../slides/img/steps9/s02/fish-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
 
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
+
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
@@ -867,6 +1049,10 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
 <img src="../../slides/img/steps9/s02/x7-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
 
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
@@ -910,6 +1096,10 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
 <img src="../../slides/img/steps9/s02/x3-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
 
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
+
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
@@ -929,6 +1119,10 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
 <img src="../../slides/img/steps9/s02/dune-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดนาฬิกาเนินทราย เลข 4 ปุ่ม Open in Python" width="720">
+
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
 
 5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**

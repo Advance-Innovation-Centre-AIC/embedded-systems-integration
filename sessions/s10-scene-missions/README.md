@@ -222,6 +222,10 @@
 
 <img src="../../slides/img/steps/s10/st-ide_open-4.webp" alt="ปุ่ม Open in Python ของหน้าต่างตัวอย่าง เลข 4" width="560">
 
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
+
 **5.** ใน **BENTO Scene** แถบบนซ้าย กด **เปลี่ยนระบบ**
 
 <img src="../../slides/img/steps/s10/st-sc_change-5.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 5" width="560">
@@ -287,6 +291,10 @@
 **6.** ใน **BENTO IDE** กด **Open in Python**
 
 <img src="../../slides/img/steps/s10/st-rt_open-6.webp" alt="ปุ่ม Open in Python เลข 6" width="560">
+
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
 
 **7.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กดไอคอนคัดลอกของกล่อง 5 บรรทัด
 
@@ -417,6 +425,10 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),
 
 <img src="../../slides/img/steps/s10/st-ide_open-4.webp" alt="ปุ่ม Open in Python ของหน้าต่างตัวอย่าง เลข 4" width="560">
 
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
+
 **5.** ใน **BENTO Scene** แถบบนซ้าย กด **เปลี่ยนระบบ**
 
 <img src="../../slides/img/steps/s10/st-sc_change-5.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 5" width="560">
@@ -546,6 +558,10 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),
 **6.** ใน **BENTO IDE** หน้าต่างตัวอย่าง กด **Open in Python**
 
 <img src="../../slides/img/steps/s10/st-mod_open-6.webp" alt="ปุ่ม Open in Python ของตัวอย่าง Modbus เลข 6" width="560">
+
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
 
 **7.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กดไอคอนคัดลอกของกล่อง 5 บรรทัด
 
@@ -722,6 +738,10 @@ listen()                         # 294 B ข้อ 4 อ่านก่อน su
 **4.** ใน **BENTO IDE** หน้าต่างตัวอย่าง กด **Open in Python**
 
 <img src="../../slides/img/steps/s10/st-ide_open-4.webp" alt="ปุ่ม Open in Python ของหน้าต่างตัวอย่าง เลข 4" width="560">
+
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
 
 **5.** ใน **BENTO IDE** แถบบน กด **Run on Emulator** <!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
 
@@ -946,6 +966,10 @@ listen()                         # 294 B ข้อ 4 อ่านก่อน su
 **23.** ใน **BENTO IDE** หน้าต่างตัวอย่าง กด **Open in Python**
 
 <img src="../../slides/img/steps/s10/st-ide_open-23.webp" alt="ปุ่ม Open in Python ของหน้าต่างตัวอย่าง เลข 23" width="560">
+
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
 
 **24.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
 
@@ -1239,6 +1263,10 @@ listen()                         # 294 B ข้อ 4 อ่านก่อน su
 
 <img src="../../slides/img/steps9/s02/rbi-18.webp" alt="เลข 18 ปุ่ม Open in Python" width="560">
 
+**ถ้าขึ้นกล่อง Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
+
+<img src="../../slides/img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" width="420">
+
 **19.** ใน **BENTO IDE** แถบบน กด **Welcome**
 
 <img src="../../slides/img/steps9/s02/rbi-19.webp" alt="เลข 19 ปุ่ม Welcome บนแถบบน" width="560">
@@ -1447,33 +1475,37 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 <img src="../../slides/img/steps/s10/st-rt_open-51.webp" alt="ปุ่ม Open in Python เลข 51" width="560">
 
-**52.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กดไอคอนคัดลอกของกล่อง 5 บรรทัด
+**52.** ใน **BENTO IDE** กล่อง **Replace the code in the editor?** กดปุ่มสีม่วง **Open …**
 
-<img src="../../slides/img/steps/s10/st-sc_copy-52.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 52" width="560">
+<img src="../../slides/img/steps/s10/st-rt_replace-52.webp" alt="ปุ่มสีม่วง Open เลข 52" width="560">
 
-**53.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
+**53.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กดไอคอนคัดลอกของกล่อง 5 บรรทัด
 
-<img src="../../slides/img/steps/s10/st-rt_sel-53.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 53" width="560">
+<img src="../../slides/img/steps/s10/st-sc_copy-53.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 53" width="560">
 
-**54.** ใน **BENTO IDE** วาง 5 บรรทัดจากแผง **ต่อบอร์ด** (คัดลอกในข้อ 52) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว
+**54.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
 
-<img src="../../slides/img/steps/s10/st-rt_pasted-54.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 54" width="560">
+<img src="../../slides/img/steps/s10/st-rt_sel-54.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 54" width="560">
 
-**55.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device** อีกครั้ง
+**55.** ใน **BENTO IDE** วาง 5 บรรทัดจากแผง **ต่อบอร์ด** (คัดลอกในข้อ 53) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว
 
-<img src="../../slides/img/steps/s10/st-rt_ptd-55.webp" alt="ปุ่ม Program to Device เลข 55" width="560">
+<img src="../../slides/img/steps/s10/st-rt_pasted-55.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 55" width="560">
 
-**56.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK**
+**56.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device** อีกครั้ง
 
-<img src="../../slides/img/steps/s10/st-upok-56.webp" alt="ปุ่ม OK ของ Upload Successful เลข 56" width="560">
+<img src="../../slides/img/steps/s10/st-rt_ptd-56.webp" alt="ปุ่ม Program to Device เลข 56" width="560">
 
-**57.** ที่เครื่อง **reTerminal** กดปุ่ม **F1** ค้างไว้ ดูจอและชิ้นใน Scene
+**57.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK**
 
-<img src="../../slides/img/steps/s10/st-rt_f1-57.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 57 ตัวอักษร A คำว่า linked ตัวอักษร B ชิ้น reTerminal ใน Scene ปุ่ม F1 เป็น 1" width="560">
+<img src="../../slides/img/steps/s10/st-upok-57.webp" alt="ปุ่ม OK ของ Upload Successful เลข 57" width="560">
+
+**58.** ที่เครื่อง **reTerminal** กดปุ่ม **F1** ค้างไว้ ดูจอและชิ้นใน Scene
+
+<img src="../../slides/img/steps/s10/st-rt_f1-58.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 58 ตัวอักษร A คำว่า linked ตัวอักษร B ชิ้น reTerminal ใน Scene ปุ่ม F1 เป็น 1" width="560">
 
 *ภาพจาก BENTO IDE, BENTO Scene, จอ reTerminal · ภาพจากการลองบน Eva Kit ของเราขึ้นชื่อ bento-rt-board · ภาพจากการลองบน Eva Kit · id ในช่องค้นหาของภาพเป็นตัวอย่างหนึ่ง ใช้ id ของเรา · จอตอนกดปุ่มจริงที่ตัวเครื่อง*
 
-- **ควรเห็น:** หลังข้อ 57 จอ reTerminal ขึ้น **linked** ชิ้น **reTerminal ของคุณ** ใน Scene ขึ้น ปุ่ม F1 **1** และ ไฟ USR **1**
+- **ควรเห็น:** หลังข้อ 58 จอ reTerminal ขึ้น **linked** ชิ้น **reTerminal ของคุณ** ใน Scene ขึ้น ปุ่ม F1 **1** และ ไฟ USR **1**
 
 <img src="../../slides/img/steps/s10/s10-rt-f1-scene.webp" alt="BENTO Scene ชิ้น reTerminal ของคุณ ปุ่ม F1 เป็น 1 ไฟ USR เป็น 1" width="360">
 

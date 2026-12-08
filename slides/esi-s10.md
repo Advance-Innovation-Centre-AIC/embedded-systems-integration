@@ -539,6 +539,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="see"><b>ควรเห็น</b> หน้าต่างตัวอย่างของสายเรา แล้วโค้ดเปิดในช่อง Python</div>
 </div>
 
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em">ถ้าขึ้นกล่อง <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b> <img src="img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" style="height:60px;width:auto;vertical-align:middle"></div></div>
 <div class="credit">ภาพจาก BENTO IDE · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา</div>
 
 ---
@@ -637,6 +638,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="see"><b>ควรเห็น</b> โค้ดเปิดในช่อง Python และ 5 บรรทัดจาก Scene อยู่ในคลิปบอร์ด</div>
 </div>
 
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em">ถ้าขึ้นกล่อง <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b> <img src="img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" style="height:60px;width:auto;vertical-align:middle"></div></div>
 <div class="credit">ภาพจาก BENTO IDE, BENTO Scene</div>
 
 ---
@@ -805,6 +807,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="see"><b>ควรเห็น</b> 5 บรรทัดของร้านกาแฟสาขาถูกคัดลอก</div>
 </div>
 
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em">ถ้าขึ้นกล่อง <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b> <img src="img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" style="height:60px;width:auto;vertical-align:middle"></div></div>
 <div class="credit">ภาพจาก BENTO IDE, BENTO Scene · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา · แถวร้านกาแฟสาขาอยู่ถัดลงไป ไม่อยู่ในภาพ</div>
 
 ---
@@ -1040,6 +1043,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="see"><b>ควรเห็น</b> โค้ดตัวอย่าง Modbus เปิดในช่อง Python</div>
 </div>
 
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em">ถ้าขึ้นกล่อง <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b> <img src="img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" style="height:60px;width:auto;vertical-align:middle"></div></div>
 <div class="credit">ภาพจาก BENTO Scene, BENTO IDE · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
 
 ---
@@ -1303,6 +1307,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <div class="see"><b>ควรเห็น</b> โค้ดตัวอย่างเปิดในช่อง Python</div>
 </div>
 
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em">ถ้าขึ้นกล่อง <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b> <img src="img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" style="height:60px;width:auto;vertical-align:middle"></div></div>
 <div class="credit">ภาพจาก BENTO IDE · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา</div>
 
 ---
@@ -1660,6 +1665,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <div class="see"><b>ควรเห็น</b> โค้ดตัวอย่างเปิดในช่อง Python</div>
 </div>
 
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em">ถ้าขึ้นกล่อง <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b> <img src="img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" style="height:60px;width:auto;vertical-align:middle"></div></div>
 <div class="credit">ภาพจาก BENTO Scene, BENTO IDE · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา</div>
 
 ---
@@ -2038,6 +2044,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> โค้ดเปิดแล้ว แล้วหน้าเลือกบอร์ดขึ้นมา</div></div>
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em">ถ้าขึ้นกล่อง <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b> <img src="img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" style="height:60px;width:auto;vertical-align:middle"></div></div>
 <div class="credit">ภาพจาก BENTO IDE และ GitHub ถ่ายจริง กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -2327,9 +2334,10 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 51">
-<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span><img src="img/steps/s10/st-sc_copy-52.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 52"></li>
-<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s10/st-rt_sel-53.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 53"></li>
-<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (คัดลอกในข้อ 52) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s10/st-rt_pasted-54.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 54"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b></span><img src="img/steps/s10/st-rt_replace-52.webp" alt="ปุ่มสีม่วง Open เลข 52"></li>
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span><img src="img/steps/s10/st-sc_copy-53.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 53"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s10/st-rt_sel-54.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 54"></li>
+<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (คัดลอกในข้อ 53) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s10/st-rt_pasted-55.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 55"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</div>
 </div>
@@ -2346,10 +2354,10 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 ## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 6)
 
 <div class="play sbs">
-<ol class="steps" style="counter-reset:st 54">
-<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b> อีกครั้ง</span><img src="img/steps/s10/st-rt_ptd-55.webp" alt="ปุ่ม Program to Device เลข 55"></li>
-<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s10/st-upok-56.webp" alt="ปุ่ม OK ของ Upload Successful เลข 56" style="max-height:140px"></li>
-<li><span>ที่เครื่อง <b>reTerminal</b> กดปุ่ม <b>F1</b> ค้างไว้ ดูจอและชิ้นใน Scene</span><img src="img/steps/s10/st-rt_f1-57.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 57 ตัวอักษร A คำว่า linked ตัวอักษร B ชิ้น reTerminal ใน Scene ปุ่ม F1 เป็น 1" style="max-height:130px"></li>
+<ol class="steps" style="counter-reset:st 55">
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b> อีกครั้ง</span><img src="img/steps/s10/st-rt_ptd-56.webp" alt="ปุ่ม Program to Device เลข 56"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s10/st-upok-57.webp" alt="ปุ่ม OK ของ Upload Successful เลข 57" style="max-height:140px"></li>
+<li><span>ที่เครื่อง <b>reTerminal</b> กดปุ่ม <b>F1</b> ค้างไว้ ดูจอและชิ้นใน Scene</span><img src="img/steps/s10/st-rt_f1-58.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 58 ตัวอักษร A คำว่า linked ตัวอักษร B ชิ้น reTerminal ใน Scene ปุ่ม F1 เป็น 1" style="max-height:130px"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้น <b>linked</b> ปุ่ม F1 ติด</div>
 </div>
