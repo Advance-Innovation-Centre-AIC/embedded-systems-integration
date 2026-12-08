@@ -415,7 +415,7 @@ Embedded Systems Integration คาบ 11 / 15
 </div>
 
 <div class="shot"><img src="img/steps/s11/s11-crop2-rt-emulator.webp" alt="Emulator reTerminal ปุ่ม F1 เลข 1 และแถว USR LED เลข 2" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO Emulator reTerminal ① ปุ่ม F1 ที่กดค้าง ② ป้าย USR LED: on (วงกลมเลขในภาพมาจากภาพต้นฉบับ)</div>
+<div class="credit">ภาพจาก BENTO Emulator reTerminal (ยังไม่ต่อ Scene มุมจอจึงขึ้น NO BROKER) ① ปุ่ม F1 ที่กดค้าง ② ป้าย USR LED: on</div>
 
 
 ---
