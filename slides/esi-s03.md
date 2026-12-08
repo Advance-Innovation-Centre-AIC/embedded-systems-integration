@@ -161,11 +161,17 @@ Embedded Systems Integration คาบ 3 / 15
 
 ---
 
+<style scoped>table{font-size:.58em} .tip,.no{font-size:.72em}</style>
+
 ## วันนี้ทำอะไร
+
+<p style="font-size:.8em;margin:.1em 0"><b>ทำไม:</b> ทีมหนึ่งเขียน <code>time.sleep(5)</code> เพื่อส่งค่าทุก 5 วินาที วันสาธิตกดหยุดปั๊มแล้วบางครั้งเงียบ เพราะตลอด 5 วินาทีนั้นโปรแกรมไม่ได้ดูปุ่มเลย วันนี้เราเขียนลูปที่ <b>อ่าน → ตัดสิน → ลงมือ</b> โดยไม่หลับยาว</p>
+
+---
 
 <style scoped>table{font-size:.58em} .tip,.no{font-size:.72em}</style>
 
-<p style="font-size:.8em;margin:.1em 0"><b>ทำไม:</b> ทีมหนึ่งเขียน <code>time.sleep(5)</code> เพื่อส่งค่าทุก 5 วินาที วันสาธิตกดหยุดปั๊มแล้วบางครั้งเงียบ เพราะตลอด 5 วินาทีนั้นโปรแกรมไม่ได้ดูปุ่มเลย วันนี้เราเขียนลูปที่ <b>อ่าน → ตัดสิน → ลงมือ</b> โดยไม่หลับยาว</p>
+## วันนี้ทำอะไร (ต่อ)
 
 | ภาพ | ทำอะไร (ตัวอย่างที่ใช้) | ควรเห็น | ใช้จริงตรงไหน |
 |---|---|---|---|
@@ -174,6 +180,12 @@ Embedded Systems Integration คาบ 3 / 15
 | <img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดเสียง" style="height:40px;width:auto;max-width:none;filter:none"> | **3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า** `aiot-s08-02-mic-sound-level-meter` `aiot-s01-07-ticks-and-beat` | ป้าย ห้องเงียบ / มีเสียง ช้าสะสมโตทุกรอบ | เครื่องวัดเสียงโรงงาน ปุ่มหยุดฉุกเฉินที่ลูปหลับจนไม่ตอบ |
 | <img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอเครื่องสถานะสามสถานะ" style="height:40px;width:auto;max-width:none;filter:none"> | **4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ** `aiot-s10-05-send-every-5s-still-listen` `aiot-s12-01-state-machine` ต่อยอดภารกิจ Scene `room_hot` | กดทุกครั้งถูกนับ ป้ายเปลี่ยน OK → WARN → ALERT | ป้ายเตือนเหลือง/แดงของห้องเซิร์ฟเวอร์ |
 | <img src="img/course/s02-field-watch-screen.webp" alt="จอเฝ้าเครื่องด้วยเสียง" style="height:40px;width:auto;max-width:none;filter:none"> | **งานรวม ประกอบอุปกรณ์ที่ฟังเสียงเครื่อง ตัดสิน เตือน และรอรับทราบ** `s03_field_watch.py` (ไฟล์ของคอร์ส) | ปกติ → เฝ้าดู → เตือน! กดรับทราบแล้วไฟนิ่ง | เฝ้าเสียงมอเตอร์หรือปั๊มตอนไม่มีคนอยู่ |
+
+---
+
+<style scoped>table{font-size:.58em} .tip,.no{font-size:.72em}</style>
+
+## วันนี้ทำอะไร (ต่อ 2)
 
 <div class="timeline">
 <div style="flex:10;background:#546e7a"><b>0:00</b>คลิปเพื่อน 2 คลิป</div>
@@ -307,12 +319,21 @@ Embedded Systems Integration คาบ 3 / 15
 <ol class="steps">
 <li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a> ด้วย <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
 <li><span>ในแผง <b>HW</b> หมุน <b>POTEN</b> ช้า ๆ แล้วปล่อยมือ ดูเส้นต่อเนื่อง (ค่าดิบ) กับเส้นขั้นบันได (ค่าที่รายงาน)</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ (ต่อ)
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 2">
 <li><span>อ่านบรรทัดล่าง "อ่าน __ ครั้ง / รายงาน __ ครั้ง" แล้วจดไว้</span></li>
 <li><span>แก้ 1 จุด: บรรทัด 35 เป็น <code>DEAD_PCT = 0</code> กด <b>Run on Emulator</b> อีกครั้ง (ถ้ามีบอร์ด กด <b>Program to Device</b> ถามว่าแทนที่ กด <b>Replace</b>) ดู "อ่านกี่ครั้ง รายงานจริงกี่ครั้ง" ตอนมือไม่ได้แตะ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> อ่านเป็นร้อยครั้ง รายงานจริงไม่กี่ครั้ง ตั้ง <code>DEAD_PCT = 0</code> จำนวนรายงานจริงพุ่งขึ้น</div>
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> หา <code>DEAD_PCT</code> ไม่เจอ อยู่ในส่วนตั้งค่าบนหัวไฟล์ ค่าดิบขยับเองทั้งที่ไม่มีใครแตะเป็นเรื่องปกติ ลูกบิดเป็นเลข ADC ที่สั่นนิดหน่อยตลอด</div>
-</div>
 </div>
 
 ---
@@ -494,6 +515,10 @@ Embedded Systems Integration คาบ 3 / 15
 <g><animateMotion dur="5s" repeatCount="indefinite" path="M190 145 H371 V140 H665 V120 H912"/><circle cx="0" cy="0" r="8" fill="#ff9f1c" stroke="#fff" stroke-width="2"/></g>
 </svg></div>
 
+---
+
+## สายโซ่วันนี้ และสะพานไป FreeRTOS: I/O → Eva Kit → จอ Eva (ต่อ)
+
 <div class="cols" style="margin-top:.2em">
 <div>
 <div class="warn"><b>LVGL ให้แตะได้ทีละงาน</b> ถ้าสองงานแก้จอพร้อมกัน ข้อมูลของจอพังได้ เฟิร์มแวร์ BENTO เคยล้ม (HardFault) เพราะมีงานอื่นสร้าง widget นอกงาน GFX เราจึงใช้ <code>ui.*</code> ที่ฝากคำสั่งไปให้งาน GFX วาดแทน</div>
@@ -507,9 +532,9 @@ Embedded Systems Integration คาบ 3 / 15
 
 ---
 
-## จอแย่ vs จอดี: ระดับเสียงของเครื่องจักร
-
 <style scoped>figcaption{font-size:.6em;line-height:1.3} pre{font-size:.6em;padding:8px 12px}</style>
+
+## จอแย่ vs จอดี: ระดับเสียงของเครื่องจักร
 
 <div class="cols">
 <div class="c60">
@@ -532,6 +557,12 @@ print(lv)   # ใส่แทน
 <p style="font-size:.66em;margin:.1em 0">กด <b>Run on Emulator</b> แล้วดู TERMINAL</p>
 </div>
 </div>
+
+---
+
+<style scoped>figcaption{font-size:.6em;line-height:1.3} pre{font-size:.6em;padding:8px 12px}</style>
+
+## จอแย่ vs จอดี: ระดับเสียงของเครื่องจักร (ต่อ)
 
 <div class="tip"><b>กฎจอหน้างาน</b> ให้กราฟอยู่คู่ตัวเลข และใช้สีบอกสถานะ ไม่ใช่ตกแต่ง ตัวอย่างนี้มีสองสี: เขียว = มีเสียง เทา = ห้องเงียบ (<code>QUIET = 35</code> บรรทัด 26) จอเฝ้าเครื่องจริงมักให้ตอนปกติเป็นสีเทา แล้วใช้สีเฉพาะตอนผิดปกติ</div>
 
@@ -583,12 +614,21 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 <ol class="steps" style="font-size:.74em">
 <li><span>กด <b>Run on Emulator</b> ดูสามท่าบนจอ: ไฟวิ่ง ไล่ความสว่าง รอปุ่ม (ถ้ามีบอร์ด กด <b>Program to Device</b> ถามว่าแทนที่ กด <b>Replace</b>)</span></li>
 <li><span>ท่าที่ 3 กด <b>USER BTN 1</b> ในแผง <b>HW</b> ค้าง 3 วินาที 1 ครั้ง แล้วกดสั้น ๆ 5 ครั้ง ดูตัวนับการกดบนจอ</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด (ต่อ)
+
+<div class="play" style="display:block">
+<ol class="steps" style="font-size:.74em;counter-reset:st 2">
 <li><span>อ่านโค้ด: หาบรรทัด <code>if down != was_down:</code> ① ตรงนี้คือการจับขอบ ถ้าไม่มี กดค้างครั้งเดียวจะนับเป็นร้อย</span></li>
 <li><span>แบบฝึกท้ายไฟล์ ให้ทุกการกดเลื่อนไปดวงถัดไป แก้จากล่างขึ้นบน: บรรทัด 215 <code>SHOW</code>→<code>cur</code> ลบบรรทัด 206 บรรทัด 201 แทนด้วย ดับ <code>leds[cur]</code> เลื่อน <code>cur</code> ติด <code>leds[cur]</code> ใต้บรรทัด 182 เติม <code>cur = SHOW</code> แล้วรันอีกครั้ง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ท่าที่ 1 ไฟวิ่งทีละดวง ท่าที่ 3 กดค้าง 1 ครั้ง ตัวนับขึ้น 1<br><b>ผ่านเมื่อ</b> ตัวนับขึ้น 1 (ไม่ใช่หลายสิบ) และหลังแก้ ทุกการกดไฟเลื่อนไปดวงถัดไป (บนบอร์ด หรือในแผง <b>HW</b> ของ Emulator)</div>
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่รู้จะเลื่อน <code>cur</code> อย่างไร ใช้ <code>cur = (cur + 1) % n_leds</code> ไฟชื่อ <code>RGB_RED</code> บน Eva เห็นเป็นสีน้ำเงิน ชื่อในเฟิร์มแวร์ไม่ตรงกับสีจริง ชื่อปุ่มดูจาก <code>btn.name()</code></div>
-</div>
 </div>
 
 ---
@@ -711,6 +751,12 @@ def level_of(value):
 
 ## กิจกรรม 4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ
 
+<p style="font-size:.78em;margin:.2em 0"><b>เป้า:</b> สองงานต่างรอบเวลาในลูปเดียวโดยไม่พลาดการกด และแยกค่าที่วัดออกจากสถานะที่ตัดสิน <b>ใช้จริง:</b> ป้ายเตือนห้องเซิร์ฟเวอร์ Scene <code>room_hot</code> (ทำต่อในหน้าภารกิจ My Room)</p>
+
+---
+
+## กิจกรรม 4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ (ต่อ)
+
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอลูปเดียวสอง timer" style="max-height:150px"></div>
@@ -723,7 +769,6 @@ def level_of(value):
 
 </div>
 <div>
-<p style="font-size:.78em;margin:.2em 0"><b>เป้า:</b> สองงานต่างรอบเวลาในลูปเดียวโดยไม่พลาดการกด และแยกค่าที่วัดออกจากสถานะที่ตัดสิน <b>ใช้จริง:</b> ป้ายเตือนห้องเซิร์ฟเวอร์ Scene <code>room_hot</code> (ทำต่อในหน้าภารกิจ My Room)</p>
 <ol class="steps" style="font-size:.76em">
 <li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a>: รัน กด <b>USER BTN 1</b> 10 ครั้งระหว่างรอ จด "รับได้: _ ครั้ง"</span></li>
 <li><span><b>ทดลองทำพัง</b> บรรทัด 38 <code>LOOP_MS = 5000</code> รันใหม่ กด 10 ครั้งเท่าเดิม (จดแล้วไปต่อ ไม่ต้องรอจบ)</span></li>
@@ -997,6 +1042,10 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 ## สนามของฉัน: เลือกเซนเซอร์ของ Eva Kit ที่แทนอุปกรณ์หน้างาน
 
 <div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่าภารกิจตัดสินจากค่าอะไร และเซนเซอร์ตัวไหนบน Eva Kit แทนค่านั้นได้<br><b>ทำ:</b> 1) ใน IDE เปิดตัวอย่างของกลุ่ม (กลุ่ม A ใช้ลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> เป็นตัวอย่างเฉพาะ Dev Kit ค้นจาก Eva ไม่เจอ อ่านโค้ดและลองใน Emulator เท่านั้น ห้ามส่งลงบอร์ด Eva ดูตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a>) ด้วย <b>Open in Python</b> 2) ในแผง <b>OUTLINE</b> คลิก <code>on_&lt;id ของภารกิจ&gt;()</code> หาค่าที่ใช้ตัดสิน 3) เลือกเซนเซอร์บน Eva Kit ที่แทนได้ แล้วลองขยับในแผง <b>HW</b> (ลูกบิด POTEN, CAPSENSE หรือ TILT) 4) ใน Scene แท็บ <b>Missions</b> กด <b>Start</b> ของภารกิจนั้น (Emulator ต้องต่อ Scene แล้ว ถ้ายังขึ้น SIM ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ก่อน ระหว่างขึ้น SIM ค่าใน <code>on_*()</code> มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า) ผลของภารกิจ โค้ชเฉลยบนจอ<br><b>ผ่านเมื่อ:</b> ตาราง 3 ช่อง ค่าในโค้ด, อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ</div>
+
+---
+
+## สนามของฉัน: เลือกเซนเซอร์ของ Eva Kit ที่แทนอุปกรณ์หน้างาน (ต่อ)
 
 <div class="duo"><figure><img src="img/course/myscene-s03-code.webp" alt="แผง OUTLINE และฟังก์ชัน on_curtain_stop" style="max-height:235px"></figure><figure><img src="img/course/myscene-s03-hw.webp" alt="Virtual Hardware Console: POTEN CAPSENSE TILT" style="max-height:235px"></figure></div>
 <div class="credit">ภาพจาก BENTO IDE ตัวอย่าง hmi-machine-control-scene-mid ซ้าย ① คลิกชื่อฟังก์ชันใน OUTLINE ② ฟังก์ชันที่ตอบภารกิจ ขวา แผง HW ① POTEN ② CAPSENSE ③ TILT</div>
