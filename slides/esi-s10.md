@@ -142,7 +142,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 .vid div{font-size:.6em;line-height:1.35;min-width:0}
 .vid p{margin:.15em 0}
 .vid b{font-size:1.05em}
-/* ---- รอบเขียนใหม่ 12-07: ด่าน ศัพท์ ถ้าไม่เห็นแบบนี้ ถ้ามีบอร์ด ---- */
+/* ---- รอบเขียนใหม่ 12-07: ด่าน ศัพท์ ถ้าไม่เห็นแบบนี้ กล่องบอร์ด ---- */
 .ifnot { background:#fff3e0; border-left:6px solid #ef6c00; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#5d4037; }
 .hasb { background:#f0faf8; border:2px dashed #00897b; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#004d40; }
 .gate { list-style:none; padding:0; margin:.3em 0; font-size:.9em; }
@@ -207,7 +207,7 @@ Embedded Systems Integration คาบ 10 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<div class="credit">ภาพภารกิจจาก BENTO Scene 0.7.3 ทำทุกกิจกรรมบน BENTO Emulator ได้ ลงบอร์ด reTerminal ทำเองได้ถ้ามีบอร์ด ขั้นต่อ Scene จริงบนบอร์ดและต่อ PLC โค้ชสาธิต ตัวอย่างที่ Eva ไม่มีอ่านใน Emulator เท่านั้น ใบงาน sessions/s10-scene-missions/README.md</div>
+<div class="credit">ภาพภารกิจจาก BENTO Scene 0.7.3 ลงบอร์ด reTerminal ทำเองได้ ทำทุกกิจกรรมบน BENTO Emulator ได้ (บอร์ดมีปัญหา: Run on Emulator) ขั้นต่อ Scene จริงบนบอร์ดและต่อ PLC โค้ชสาธิต ตัวอย่างที่ Eva ไม่มีอ่านใน Emulator เท่านั้น ใบงาน sessions/s10-scene-missions/README.md</div>
 
 ---
 
@@ -240,7 +240,7 @@ Embedded Systems Integration คาบ 10 / 15
 <text x="1080" y="78" font-size="13" fill="#124e78" text-anchor="end">กรอบทึบ = ส่วนที่ทำวันนี้</text>
 <rect x="20" y="95" width="360" height="235" rx="16" fill="#e0f2f1" stroke="#00897b" stroke-width="4"/>
 <text x="200" y="130" font-size="20" font-weight="700" fill="#00695c" text-anchor="middle">จอ reTerminal</text>
-<text x="200" y="154" font-size="14" fill="#37474f" text-anchor="middle">วันนี้รันใน Emulator ถ้ามีบอร์ดลงบอร์ดจริง</text>
+<text x="200" y="154" font-size="14" fill="#37474f" text-anchor="middle">วันนี้ลงบอร์ดจริง หรือรันใน Emulator</text>
 <text x="40" y="190" font-size="16" fill="#263238">① อ่านค่า แล้วตัดสินเอง</text>
 <text x="40" y="220" font-size="16" fill="#263238">② จอเตือนด้วยภาษาสถานะ</text>
 <text x="40" y="250" font-size="16" fill="#263238">③ ส่งชื่อคำเตือนกลับไป</text>
@@ -263,7 +263,7 @@ Embedded Systems Integration คาบ 10 / 15
 <text x="280" y="378" font-size="17" font-weight="700" fill="#e65100" text-anchor="middle">กรรมการ 2 มาตรฐาน Smart HMI 13 ข้อ</text>
 <text x="280" y="404" font-size="14" fill="#37474f" text-anchor="middle">Scene อ่านไฟล์ main.py ของเรา ข้อ 10–13 ต้องรันจริง</text>
 <text x="570" y="378" font-size="15" fill="#124e78">โหมดของวันนี้: <tspan font-weight="700">Emulator บนเครื่องเดียวกัน</tspan></text>
-<text x="570" y="404" font-size="15" fill="#124e78">ถ้ามีบอร์ด: <tspan font-weight="700">บอร์ดจริงใน Wi-Fi เดียวกัน</tspan> (โค้ชสาธิต)</text>
+<text x="570" y="404" font-size="15" fill="#124e78">ทางบอร์ด: <tspan font-weight="700">บอร์ดจริงใน Wi-Fi เดียวกัน</tspan> (โค้ชสาธิต)</text>
 </svg>
 </div>
 
@@ -302,8 +302,21 @@ Embedded Systems Integration คาบ 10 / 15
 | | เรื่อง | จำไว้ 1 บรรทัด | วันนี้ใช้ที่ |
 |---|---|---|---|
 | <img src="img/guide/mission_tab_running.webp" alt="แท็บภารกิจระหว่างตรวจ" style="height:44px;filter:none"> | **ภารกิจนับเวลาจากเงื่อนไข** (คาบ 9) | ภารกิจดูว่า<b>ข้อความที่บอร์ดส่ง</b>มาทันเวลาหลังเงื่อนไขเป็นจริงไหม คาบ 9 ถังน้ำเล็กได้ <b>ไม่ผ่าน</b> เพราะไม่มีแถว <code>tiny/pump/cmd</code> ที่ ×10 น้ำจาก 80 ถึง 100 % ใช้แค่ราว 7 วินาที | กิจกรรม 1 |
-| <img src="img/course/rt_board_hmi-pos-scene-basic.webp" alt="จอ reTerminal ร้านกาแฟสาขา ป้าย SIM" style="height:44px;filter:none"> | **ลงตัวอย่างบน reTerminal** (คาบ 6 และ 9 ถ้ามีบอร์ด) | <b>Program to Device</b> ใส่ PIN จากการ์ดที่ <b>Settings › BENTO IDE</b> บนบอร์ด ทำครั้งเดียวต่อคาบ ขั้นเต็มอยู่ที่คาบ 6 หน้า "กิจกรรม 1 ขั้น 2 (ถ้ามีบอร์ด): จับคู่ reTerminal กับ BENTO IDE ด้วย PIN" | กิจกรรม 1 ขั้น 1 |
+| <img src="img/course/rt_board_hmi-pos-scene-basic.webp" alt="จอ reTerminal ร้านกาแฟสาขา ป้าย SIM" style="height:44px;filter:none"> | **ลงตัวอย่างบน reTerminal** (คาบ 6 และ 9) | <b>Program to Device</b> ใส่ PIN จากการ์ดที่ <b>Settings › BENTO IDE</b> บนบอร์ด ทำครั้งเดียวต่อคาบ ขั้นเต็มอยู่ที่คาบ 6 หน้า "กิจกรรม 1 ขั้น 2: จับคู่ reTerminal กับ BENTO IDE ด้วย PIN" | กิจกรรม 1 ขั้น 1 |
 | <img src="img/guide/fnd_modbus_th.svg" alt="บอร์ดถาม PLC ตอบ" style="height:44px;filter:none;background:#fff"> | **บอร์ดถาม PLC ตอบ** (คาบ 7) | PLC ไม่ส่งค่ามาเอง ถาม 1 ครั้ง ตอบ 1 ครั้ง 599 ÷ 10 = 59.9 % ที่อยู่เริ่มจาก 0 Modbus TCP ไม่มีการล็อกอินในตัว ระบบหยุดฉุกเฉินอยู่ที่ตัวเครื่องเสมอ | กิจกรรม 2 |
+
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene จอ reTerminal จริง และ BENTO IDE ขั้นเต็มของแต่ละเรื่องอยู่ในสไลด์ของคาบนั้น</div>
+
+---
+
+## ทวนจากคาบ 6, 7 และ 9: 5 เรื่องที่วันนี้ใช้ต่อ (ต่อ)
+
+<div style="font-size:.64em">
+
+| | เรื่อง | จำไว้ 1 บรรทัด | วันนี้ใช้ที่ |
+|---|---|---|---|
 | <img src="img/guide/hmi_check_first.webp" alt="รายงานตรวจ 13 ข้อ" style="height:44px;filter:none"> | **มาตรฐาน Smart HMI 13 ข้อ** (คาบ 6) | ข้อ 1–9 อ่านจากโค้ด ข้อ 10–13 ตรวจตอนรัน ความหมายทุกข้ออยู่ที่คาบ 6 หน้า "มาตรฐาน Smart HMI 13 ข้อ" วันนี้ Scene ตรวจให้ในรายงานเดียว แล้วเราดูเฉพาะข้อที่ผลเปลี่ยน | กิจกรรม 3 |
 | <img src="img/guide/ide_first-project_shots_studio-s13.webp" alt="HMI Studio แก้หน้าจอแล้วกด Emulator" style="height:44px;filter:none"> | **HMI Studio** (คาบ 6 และ 8) | Studio เขียนใหม่เฉพาะช่วง <code># &gt;&gt;&gt; HMI Studio</code> ถึง <code># &lt;&lt;&lt; HMI Studio</code> โค้ดของเราอยู่นอกช่วงนั้น ทวนที่คาบ 6 หน้า "บรรทัดเครื่องหมาย: Studio ดูแลตรงไหน ของเราตรงไหน" | กิจกรรม 4 |
 
@@ -438,9 +451,14 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <li><span>ใน IDE เลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code> วางทับ แล้วกด <b>Run on Emulator</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แผง <b>ต่อบอร์ด</b> ขึ้นชื่อบอร์ดของตัวอย่าง (ในภาพ <code>bento-pos-basic-…</code>) พร้อมคำว่า <b>Connected</b></div>
-<div class="hasb"><b>ถ้ามีบอร์ด</b> ลงตัวอย่างเดียวกันบน reTerminal ด้วย <b>Program to Device</b> (จับคู่ PIN ครั้งเดียวต่อคาบ ตามคาบ 6) ป้ายมุมจอเป็น <b>SIM</b> ตามด้วยข้อความสีเหลือง จนกว่าจะต่อ Scene ส่วนต่อ Scene จริงจนป้ายเป็น <b>LIVE</b> โค้ชสาธิต</div>
 </div>
 </div>
+
+---
+
+## กิจกรรม 1 ขั้น 1: ต่อ Emulator เข้ากับระบบ แล้วรันตัวอย่างของสายเรา (ต่อ)
+
+<div class="hasb"><b>ลงบอร์ด reTerminal</b> ลงตัวอย่างเดียวกันด้วย <b>Program to Device</b> (จับคู่ PIN ครั้งเดียวต่อคาบ ตามคาบ 6) ป้ายมุมจอเป็น <b>SIM</b> ตามด้วยข้อความสีเหลือง จนกว่าจะต่อ Scene ส่วนต่อ Scene จริงจนป้ายเป็น <b>LIVE</b> โค้ชสาธิต</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① แผงไม่ขึ้นชื่อบอร์ด แปลว่าวางทับไม่ครบบรรทัด 1–6 หรือเปลี่ยนระบบหลังคัดลอก ให้คัดลอก 5 บรรทัดใหม่ ② IDE ขึ้น <code>KeyError: picture</code> เช่น <code>'mci_d0'</code> แปลว่าวางโค้ดลงช่องแก้โค้ดตรง ๆ ให้เปิดตัวอย่างใหม่จากลิงก์หรือกด <b>Open in Python</b></div>
 
@@ -537,7 +555,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <li><span><b>ตั้งค่า</b> มุมขวาบน › <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> › เลื่อนถึง <b>การเข้าถึง Modbus</b></span></li>
 <li><span>ช่อง <b>ระบบ</b> เลือกระบบของเราเอง (ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่)</span></li>
 <li><span>เปิดสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b></span></li>
-<li><span>ถ้ามีบอร์ด (โค้ชสาธิต): ช่อง <b>เพิ่มที่อยู่</b> ใส่ IP ของ reTerminal › <b>เพิ่ม</b></span></li>
+<li><span>ลงบอร์ด reTerminal (โค้ชสาธิต): ช่อง <b>เพิ่มที่อยู่</b> ใส่ IP ของ reTerminal › <b>เพิ่ม</b></span></li>
 <li><span><b>ยืนยันว่าเป็นเจ้าของ</b>: ใส่ <b>รหัสลับของเจ้าของ</b> › <b>ยืนยัน</b> (ใช้ได้ 5 นาที)</span></li>
 <li><span>รายการ <b>เครื่องที่เชื่อมต่อได้</b> ขึ้น IP นั้น</span></li>
 <li><span>กด ✕</span></li>
@@ -551,7 +569,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 ## เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal: ขั้นเดิมจากคาบ 7 (ต่อ)
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① Scene ขึ้นการ์ดพร้อมปุ่ม <b>อนุญาตที่อยู่นี้</b> แปลว่าลืมข้อ 4 ② ใช้พอร์ตเลขในช่อง Modbus TCP ไม่ใช่ 502 ③ <b>ไม่มีบอร์ด</b> ทำแค่ข้อ 1–3 แล้วอ่านตัวอย่างใน Emulator ซึ่งขึ้นป้าย SIM (ค่าจำลอง)</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① Scene ขึ้นการ์ดพร้อมปุ่ม <b>อนุญาตที่อยู่นี้</b> แปลว่าลืมข้อ 4 ② ใช้พอร์ตเลขในช่อง Modbus TCP ไม่ใช่ 502 ③ <b>บอร์ดมีปัญหา: Run on Emulator</b> ทำแค่ข้อ 1–3 แล้วอ่านตัวอย่างใน Emulator ซึ่งขึ้นป้าย SIM (ค่าจำลอง)</div>
 
 ---
 
@@ -575,7 +593,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <li><span>เล่นเหตุ 1 อย่าง แล้วกด <b>รีเซ็ตระบบ</b> จดค่าทั้งสามช่วง</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตาราง 3 แถว (ก่อนเหตุ หลังเหตุ หลังรีเซ็ต) × 2 คอลัมน์ (การ์ด, แผง ÷10) ต่างกันไม่เกิน 0.1</div>
-<div class="hasb"><b>ถ้ามีบอร์ด</b> (โค้ชสาธิตกับ reTerminal) วางกล่อง 5 บรรทัดทับบรรทัด 1–6 กด <b>Program to Device</b> ได้คอลัมน์ที่ 3 คือจอ reTerminal และการ์ด <b>บอร์ดอ่าน PLC</b> นับเพิ่ม</div>
+<div class="hasb"><b>ลงบอร์ด reTerminal</b> (โค้ชสาธิต) วางกล่อง 5 บรรทัดทับบรรทัด 1–6 กด <b>Program to Device</b> ได้คอลัมน์ที่ 3 คือจอ reTerminal และการ์ด <b>บอร์ดอ่าน PLC</b> นับเพิ่ม</div>
 </div>
 </div>
 
@@ -603,7 +621,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <li><span>วงเฉพาะข้อที่ผลต่างจากคาบ 6 และข้อ 10–13 แล้วหาบรรทัดในโค้ด 2 ข้อ</span></li>
 </ol>
 
-<p style="font-size:.62em;margin:.1em 0">ตัวอย่างบรรทัดจาก <code>hmi-industry-scene-basic</code> ไฟล์ mid ของสายคุณมีเลขบรรทัดต่างออกไป ให้ค้นชื่อฟังก์ชันแทน</p>
+<p style="font-size:.62em;margin:.1em 0">บรรทัดจาก <code>hmi-industry-scene-basic</code> ไฟล์ mid ของสายคุณมีเลขบรรทัดต่างออกไป ให้ค้นชื่อฟังก์ชันแทน</p>
 
 ```python
 PREFIX = "industry/"   # 6   ข้อ 2 ทุกหัวข้อขึ้นต้นด้วย PREFIX
@@ -616,7 +634,7 @@ def send():            # 529
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ข้อ 2 ขึ้นผลแปลก แปลว่าเปิดระบบผิดก่อนกดตรวจ ② ผลไม่เปลี่ยนหลังแก้ แปลว่าเลือกไฟล์เก่า ดูชื่อไฟล์บรรทัดบนสุด ความหมายของทั้ง 13 ข้ออยู่ที่คาบ 6 หน้า "มาตรฐาน Smart HMI 13 ข้อ" (โค้ดข้างบนมาจาก <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a>)</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ข้อ 2 ขึ้นผลแปลก แปลว่าเปิดระบบผิดก่อนกดตรวจ ② ผลไม่เปลี่ยนหลังแก้ แปลว่าเลือกไฟล์เก่า ดูชื่อไฟล์บรรทัดบนสุด ความหมายทั้ง 13 ข้ออยู่ที่คาบ 6 หน้า "มาตรฐาน Smart HMI 13 ข้อ" (โค้ดข้างบนมาจาก <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a>)</div>
 
 ---
 
@@ -723,13 +741,15 @@ def send():            # 529
 <p style="font-size:.78em;margin:.2em 0"><b>เป้า</b> เปลี่ยนจอ 1 อย่างตามประโยคปัญหาคาบ 9 ด้วยภาษาสถานะ เช่น ค่าปกติเป็นสีเทา คำเตือนขึ้นบนสุด ตัวเลขใหญ่พอให้อ่านจากอีกฝั่งห้อง แล้วให้ Scene ตรวจซ้ำ</p>
 <p style="font-size:.7em;margin:.2em 0"><b>คำใบ้</b> ① ตัวอย่างจากกิจกรรม 1 › <b>Open in HMI Studio</b> ② คลิกชิ้นบนจอ ③ แก้ที่แผงขวา ④ <b>Emulator</b> บนแถบของ Studio ทดสอบกับเหตุเดิม ⑤ <b>Download .py</b> › ที่ Scene กด <b>ตรวจอีกไฟล์</b> แล้ว <b>Save Project</b> เก็บ <code>.zip</code> ไว้คาบ 11<br>ใช้ Studio ไม่คล่อง ดูคาบ 6 หน้า "กิจกรรม 3 ขั้น 1: เปิดแถวเดิมใน HMI Studio"</p>
 <div class="see"><b>ผ่านเมื่อ</b> มีภาพจอก่อน/หลัง ผลตรวจครั้งที่สองไม่มีข้อไหนแย่ลง และบอกได้ 1 ประโยคว่าแก้เพื่อใคร</div>
-<div class="hasb"><b>ถ้ามีบอร์ด</b> (โค้ชสาธิต) กด <b>Program to Device</b> ลง reTerminal แล้วทดสอบกับเหตุเดิม ไม่มีบอร์ดใช้ผลบน Emulator</div>
+<div class="hasb"><b>ลงบอร์ด reTerminal</b> (โค้ชสาธิต) กด <b>Program to Device</b> ลง reTerminal แล้วทดสอบกับเหตุเดิม <b>บอร์ดมีปัญหา:</b> Run on Emulator ใช้ผลบน Emulator</div>
 </div>
 </div>
 
 ---
 
 ## กิจกรรม 4 ปรับจอให้คนหน้างานใน HMI Studio (ต่อ)
+
+<div class="tip"><b>มูลค่าของจอ</b> คนที่มองจอเครื่องอัดนี้คือช่างคุมเครื่องและหัวหน้ากะในโรงงานชิ้นส่วนหรือ SME เมื่อเครื่องหยุดกะทันหัน จอที่เตือนบนสุดด้วยคำสั้นและตัวเลขใหญ่ ช่วยให้รู้ว่าต้องทำอะไรก่อน ลดเวลาไล่หาจุดเสีย และลดการกดผิดปุ่ม</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① 5 บรรทัดหาย แปลว่าเลือก "แทนที่ด้วย …" ไป โค้ดเดิมอยู่ใน ประวัติ / History แล้ววาง 5 บรรทัดจาก Scene ใหม่ ② แผงขวาขึ้น "ชิ้นนี้เป็นของโปรแกรมแม่แบบ" ชิ้นของตัวอย่างแก้ได้เฉพาะบางช่อง ให้เลือกชิ้นอื่น</div>
 
@@ -771,9 +791,9 @@ def send():            # 529
 <li><span><b>ทั้งทีม</b> สร้างสำเนา 1 ไฟล์ → <b>Cmd+S</b> (Windows: Ctrl+S) → ส่ง <code>.bentoscene</code> ให้เพื่อน</span></li>
 <li><span><b>งานของฉัน</b> เปิดบนเครื่องตัวเอง → <b>B</b> → วางชิ้นของจุดที่ฉันดูแล → <b>Enter</b> ตั้งชื่อ</span></li>
 <li><span>เลือกชิ้นเดียว → <b>เพิ่มอุปกรณ์</b> ติ๊ก 1 ตัว → <b>B</b> → <b>Cmd+S</b></span></li>
-<li><span>คัดลอก 5 บรรทัดใหม่ เลือกบรรทัด 1–6 วางทับ → <b>Run on Emulator</b> ถ้ามีบอร์ด (โค้ชสาธิต): จับคู่ reTerminal ใหม่ → <b>LIVE</b></span></li>
+<li><span>คัดลอก 5 บรรทัดใหม่ เลือกบรรทัด 1–6 วางทับ → <b>Run on Emulator</b> ลงบอร์ด reTerminal (โค้ชสาธิต): จับคู่ reTerminal ใหม่ → <b>LIVE</b></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> แถบบนเป็นชื่อหน้างานของทีม ชิ้นของฉันมีแถวใน <b>อุปกรณ์และเซนเซอร์ที่ผูก</b> บอกได้ว่าคนหน้างานต้องรู้อะไรจากจุดนั้น <b>ไม่มีบอร์ด</b> ใช้ Emulator ได้ครบทุกขั้น</div>
+<div class="see"><b>ผ่านเมื่อ</b> แถบบนเป็นชื่อหน้างานของทีม ชิ้นของฉันมีแถวใน <b>อุปกรณ์และเซนเซอร์ที่ผูก</b> บอกได้ว่าคนหน้างานต้องรู้อะไรจากจุดนั้น <b>บอร์ดมีปัญหา</b> ใช้ Emulator ได้ครบทุกขั้น</div>
 </div>
 </div>
 
@@ -795,12 +815,12 @@ def send():            # 529
 </div>
 <div>
 <ol class="steps">
-<li><span>กด <b>Run on Emulator</b> กับจอที่ปรับแล้ว (ถ้ามีบอร์ด โค้ชสาธิต: <b>Program to Device</b> ลง reTerminal รอป้าย <b>LIVE</b>)</span></li>
+<li><span>กด <b>Run on Emulator</b> กับจอที่ปรับแล้ว (ลงบอร์ด reTerminal โค้ชสาธิต: <b>Program to Device</b> รอป้าย <b>LIVE</b>)</span></li>
 <li><span>แตะ <b>ส่งสถานะ</b> 1 ครั้ง<br>กด <b>ใช้ ×N</b> ถ้าขึ้น<br>กด <b>เริ่ม</b> ภารกิจเดิมอีกครั้ง</span></li>
 <li><span>ถ่ายวิดีโอ 10 วินาทีตอนจอเปลี่ยนเป็นเตือน</span></li>
 <li><span>เขียนหลักฐานข้อ 10–13 ว่าแต่ละข้อพิสูจน์ด้วยอะไร</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ภารกิจตัดสินซ้ำกับจอที่ปรับแล้ว ผลของตัวเราเทียบกับก่อนแก้ได้ <b>ไม่มีบอร์ด</b> ใช้ Emulator ได้ครบ</div>
+<div class="see"><b>ควรเห็น</b> ภารกิจตัดสินซ้ำกับจอที่ปรับแล้ว ผลของตัวเราเทียบกับก่อนแก้ได้ <b>บอร์ดมีปัญหา</b> ใช้ Emulator ได้ครบ</div>
 <div class="boss"><b>ผ่านเมื่อ:</b> ผลภารกิจหลังแก้ไม่แย่ลงกว่าก่อนแก้ (ผ่านเหมือนเดิม หรืออธิบายจากค่าตอนตัดสินว่าไม่ผ่านเพราะอะไร) ผลตรวจ 13 ข้อสองครั้ง (ก่อน/หลังแก้) และหลักฐานข้อ 10–13 อย่างน้อย 3 ข้อ</div>
 </div>
 </div>
@@ -899,6 +919,13 @@ def send():            # 529
 | ม่านแสง: "เริ่มไม่ได้ ต้องให้เครื่องอัดทำงานอยู่ก่อน…" หรือ not within 3 s | เครื่องอัดยังไม่เดิน แท็บ สวิตช์: เปิด ปั๊มเปิด แล้ว Cycle req ก่อนเริ่ม เปิดแล้วยังนิ่ง ให้รีเซ็ตระบบ |
 | ภารกิจไม่ผ่าน ทั้งที่จอเตือน | จอแสดงอย่างเดียว ไม่ส่ง `gateway/status` หรือชื่อคำเตือนไม่ตรง |
 | ตัวอย่าง Modbus ค้าง SIM | ดูช่อง ระบบ ว่าเป็นระบบของเรา เปิดเซิร์ฟเวอร์ Modbus + เพิ่ม IP reTerminal แล้วคัดลอก 5 บรรทัดใหม่ |
+
+---
+
+## ติดขัด? อาการที่เจอบ่อย (ต่อ)
+
+| อาการ | ลองทำ |
+|---|---|
 | ค่าในรีจิสเตอร์ไม่ตรงการ์ด 10 เท่า | ช่องนั้นเก็บเป็นสิบเท่า หาร 10 |
 | ใส่ 502 แล้วต่อไม่ได้ | Scene ไม่ใช้ 502 ใช้ `PLC_PORT` จากกล่อง 5 บรรทัด (เช่น 5020) |
 | กด Emulator ใน Studio แล้วโค้ดของเราหาย | เลือก "แทนที่ด้วย …" ไป โค้ดเดิมอยู่ใน ประวัติ / History เขียนนอกช่วง <code># >>> HMI Studio</code> |
