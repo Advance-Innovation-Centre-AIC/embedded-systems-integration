@@ -901,11 +901,11 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 
   10) IDE: การ์ด **Is this your board?** กด **Yes**
 
-     <img src="../../slides/img/steps/s15/s15-rt-3-yes.webp" alt="ปุ่ม Yes เลข 10" width="420">
+      <img src="../../slides/img/steps/s15/s15-rt-3-yes.webp" alt="ปุ่ม Yes เลข 10" width="420">
 
   11) IDE: ขึ้น **Upload Successful** กด **OK**
 
-     <img src="../../slides/img/steps/s15/s15-rt-4-ok.webp" alt="ปุ่ม OK เลข 11" width="420">
+      <img src="../../slides/img/steps/s15/s15-rt-4-ok.webp" alt="ปุ่ม OK เลข 11" width="420">
 
 <img src="../../slides/img/steps/s15/s15-sim-fallback.webp" alt="Wi-Fi ล่มหรือบอร์ดมีปัญหา: BENTO IDE ไฟล์ reTerminal A บรรทัด BROKER ว่าง B ปุ่ม Run on Emulator C ป้าย SIM" width="720">
 
