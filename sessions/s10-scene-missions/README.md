@@ -6,6 +6,7 @@
 - **สไลด์:** [slides/esi-s10.html](../../slides/esi-s10.html)
 
 <!-- glance -->
+
 <img src="../../slides/img/ex/hmi-machine-control-scene-mid.webp" alt="ภาพหน้าจอของจริงที่เกี่ยวกับคาบนี้" width="560">
 
 **ตอนจบคาบ เราจะได้:** จอหน้างานที่ผ่านภารกิจที่ Scene ตัดสินผลเอง
@@ -38,7 +39,11 @@
 | รีจิสเตอร์ PLC | ช่องตัวเลขในตู้ PLC บางช่องเก็บเป็นสิบเท่า เลข 599 ในช่องระดับถังคือ 59.9 % |
 | ตรวจตอนรัน | ข้อ 10–13 ของมาตรฐานที่อ่านจากโค้ดไม่ได้ ต้องรันจริงแล้วเก็บหลักฐานเอง ยังไม่ใช่ ผ่าน |
 
-**สายโซ่ของวันนี้:** จอ reTerminal (ลงด้วย Program to Device) อ่านค่าจาก Scene ทาง MQTT และรีจิสเตอร์ทาง Modbus ตัดสินเอง เตือนบนจอด้วยภาษาสถานะ แล้วส่งชื่อคำเตือนกลับทาง `<คำนำหน้า>gateway/status` ภารกิจของ Scene ตรวจว่าชื่อนั้นมาทันเวลาไหม (กรรมการ 1) ส่วนเมนูตรวจ 13 ข้ออ่านไฟล์ `main.py` ของเรา (กรรมการ 2) โหมดของวันนี้คือการ์ด **บอร์ดจริงใน Wi-Fi เดียวกัน** ในตัวช่วยตั้งค่าของ Scene (บอร์ดมีปัญหา: ใช้การ์ด **Emulator บนเครื่องเดียวกัน**)
+**สายโซ่ของวันนี้:** จอ reTerminal (ลงด้วย Program to Device) อ่านค่าจาก Scene ทาง MQTT และรีจิสเตอร์ทาง Modbus ตัดสินเอง เตือนบนจอด้วยภาษาสถานะ แล้วส่งชื่อคำเตือนกลับทาง `<คำนำหน้า>gateway/status` ภารกิจของ Scene ตรวจว่าชื่อนั้นมาทันเวลาไหม (กรรมการ 1) ส่วนเมนูตรวจ 13 ข้ออ่านไฟล์ `main.py` ของเรา (กรรมการ 2) โหมดของวันนี้คือการ์ด **Emulator บนเครื่องเดียวกัน** ในตัวช่วยตั้งค่าของ Scene (ภารกิจตัดสินบน Emulator) ส่วนบอร์ดจริงใช้การ์ด **บอร์ดจริงใน Wi-Fi เดียวกัน** (ทำเอง)
+
+<img src="../../slides/img/steps/s10/s10-crop-chain.webp" alt="การ์ดภารกิจผ่านของ Scene คู่กับจอ reTerminal ร้านกาแฟที่ขึ้นป้าย SIM" width="720">
+
+*ซ้าย: การ์ดภารกิจของ Scene ขวา: จอ reTerminal ของ hmi-pos-scene-basic*
 
 ## 2. จังหวะ 3 ชั่วโมง (โค้ชกับนักกีฬา)
 
@@ -63,10 +68,6 @@
   4) จอ reTerminal ถาม **Enter your BENTO PIN** ใส่ PIN ของเจ้าของบอร์ดเอง (โค้ชบอก ไม่ต้องจดลงใบงานหรือถ่ายภาพ) แล้วกด **OK**
   5) IDE ขึ้นการ์ด **Is this your board?** ถ้าใช่บอร์ดของเรากด **Yes**
   6) ดูแผง **TERMINAL** รอจนขึ้น **Upload Successful** แล้วดูจอ reTerminal
-
-     <img src="../../slides/img/course/rt_step2_ide_pin_card_masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE บอกให้เปิด Settings > BENTO IDE บนบอร์ด แล้วใส่รหัส PIN (ปิดไว้) หมดอายุใน 2 นาที" width="240"> <img src="../../slides/img/course/rt_step1_settings_bento_ide.webp" alt="จอ reTerminal หน้า Settings เมนู BENTO IDE มีช่องใส่ PIN from BENTO IDE และปุ่มตัวเลข" width="320"> <img src="../../slides/img/course/rt_step3_board_pin_pad_empty.webp" alt="จอ reTerminal ถาม Enter your BENTO PIN พร้อมปุ่มตัวเลข" width="320"> <img src="../../slides/img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ดใน IDE ถามว่า Is this your board? มีปุ่ม No และ Yes ชื่อบอร์ดถูกปิดไว้" width="240">
-
-     *ภาพตามลำดับ: ขั้น 2 การ์ดใน IDE, ขั้น 3 Settings › BENTO IDE, ขั้น 4 PIN ของเจ้าของบอร์ด, ขั้น 5 Is this your board? เลขรหัสและชื่อบอร์ดถูกปิดไว้*
 
      <img src="../../slides/img/course/rt_board_hmi-pos-scene-basic.webp" alt="จอ reTerminal ตัวอย่าง hmi-pos-scene-basic ร้านกาแฟสาขา ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" width="480">
 
@@ -106,7 +107,7 @@
 
 หาแถวของสายตัวเองแถวเดียว แล้วจด id ตัวอย่างกับชื่อภารกิจ แถวอื่นไม่ต้องอ่าน
 
-**ผลที่โค้ชรันจริง** (Scene 0.7.3 ใน Emulator) คือภารกิจของระบบเดียวกันกับตัว **basic** ที่ไม่แก้โค้ด ผ่านทั้ง 8 ภารกิจ (`overvoltage`, `fridge_door`, `air_low`, `server_room_hot`, `man_trap`, `ambulance_route`, `supervisory`, `med_cabinet`) และเมื่อแก้ชื่อคำเตือน 1 ตัวอักษรแล้วไม่ผ่านจริง 6 ภารกิจ (ทุกตัวยกเว้น `supervisory` กับ `med_cabinet` ที่ไม่มีผลแก้ชื่อที่ใช้ได้) **ตัว mid ทุกแถว และภารกิจที่ไม่อยู่ในรายการนี้ โค้ชเฉลยบนจอ** ห้ามเขียนผลผ่านหรือไม่ผ่านล่วงหน้า ยกเว้นภารกิจที่ตารางข้างล่างเขียนผลไว้ ซึ่งผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตามตัวอย่างในแถวนั้น (`ai_cough_trend`, `stale_gauge`, `ai_baby_cry`, `ai_motor_advisory`, `drive_trip`, `oee_unknown`, `fail_safe_soil`, `auto_fill`, `plc_offline`, `valve_stuck`)
+**ผลที่โค้ชรันจริง** (Scene 0.7.3 ใน Emulator) คือภารกิจของระบบเดียวกันกับตัว **basic** ที่ไม่แก้โค้ด ผ่านทั้ง 8 ภารกิจ (`overvoltage`, `fridge_door`, `air_low`, `server_room_hot`, `man_trap`, `ambulance_route`, `supervisory`, `med_cabinet`) และเมื่อแก้ชื่อคำเตือน 1 ตัวอักษรแล้วไม่ผ่านจริง 6 ภารกิจ (ทุกตัวยกเว้น `supervisory` กับ `med_cabinet` ที่ไม่มีผลแก้ชื่อที่ใช้ได้) **ตัว mid และภารกิจที่ไม่อยู่ในรายการนี้ "รันเองแล้วจด"** คือรันแล้วจดผลที่การ์ดสรุป ให้โค้ชตรวจ ยกเว้นภารกิจที่ตารางข้างล่างเขียนผลไว้ ซึ่งผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตามตัวอย่างในแถวนั้น (`ai_cough_trend`, `stale_gauge`, `ai_baby_cry`, `ai_motor_advisory`, `drive_trip`, `oee_unknown`, `fail_safe_soil`, `auto_fill`, `plc_offline`, `valve_stuck`)
 
 **ตัวอย่างที่ Eva และ reTerminal เปิดได้** (ขึ้นในช่องค้นหาของบอร์ด Eva ได้ เปิดด้วยลิงก์ได้ทุกตัว):
 
@@ -114,25 +115,33 @@
 |---|---|---|---|
 | ห้องเย็นและคลัง | [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid) | `man_trap` คนติดในห้องแช่แข็ง (บรรทัดที่ส่งชื่อของตัว basic: 554) | ผ่าน, แก้ `man_trap_FZ2`→`man_trap_FZ3` แล้วไม่ผ่าน |
 | ร้านค้า | [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) | `fridge_door` ประตูตู้แช่เปิดค้าง (ตัว basic: บรรทัด 394) | ผ่าน, แก้ `fridge_door_open`→`fridge_door_opn` แล้วไม่ผ่าน |
-| ความปลอดภัย | [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid) | `supervisory` วาล์วสปริงเกอร์ปิด, `fire_sequence` | supervisory ผ่าน (ไม่มีผลแก้ชื่อ), fire_sequence โค้ชเฉลยบนจอ |
-| ปั๊มน้ำมัน | [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `order_fuel` แก๊สโซฮอล์ 95 ต่ำกว่า 20 % | โค้ชเฉลยบนจอ |
+| ความปลอดภัย | [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid) | `supervisory` วาล์วสปริงเกอร์ปิด, `fire_sequence` | supervisory ผ่าน (ไม่มีผลแก้ชื่อ), fire_sequence รันเองแล้วจด |
+| ปั๊มน้ำมัน | [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `order_fuel` แก๊สโซฮอล์ 95 ต่ำกว่า 20 % | รันเองแล้วจด |
 | ผู้สูงอายุ | [`hmi-elder-care-scene-mid`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid) | `med_cabinet` ตู้ยาเปิดค้าง | ผ่าน (ไม่มีผลแก้ชื่อ) |
-| สุขภาพ | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid), [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) | `fridge_excursion` ตู้ยาเกิน 8 °C, `pressor_handover` ยาใกล้หมดตอนส่งเวร, `ai_cough_trend` (ของ `hmi-healthcare-scene-mid`) | `ai_cough_trend` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (อ่านและรันใน Emulator เท่านั้น), ภารกิจที่เหลือ โค้ชเฉลยบนจอ |
-| เมือง | [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) | `ambulance_route` รถพยาบาลต้องเปิดเส้นทางพิเศษ, `street_flood` | ambulance_route ผ่าน, แก้ `{"route":`→`{"rte":` (ตัว basic: บรรทัด 675) แล้วไม่ผ่าน, street_flood โค้ชเฉลยบนจอ |
+| สุขภาพ | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid), [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) | `fridge_excursion` ตู้ยาเกิน 8 °C, `pressor_handover` ยาใกล้หมดตอนส่งเวร, `ai_cough_trend` (ของ `hmi-healthcare-scene-mid`) | `ai_cough_trend` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (อ่านและรันใน Emulator เท่านั้น), ภารกิจที่เหลือ รันเองแล้วจด |
+| เมือง | [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) | `ambulance_route` รถพยาบาลต้องเปิดเส้นทางพิเศษ, `street_flood` | ambulance_route ผ่าน, แก้ `{"route":`→`{"rte":` (ตัว basic: บรรทัด 675) แล้วไม่ผ่าน, street_flood รันเองแล้วจด |
 | อาคาร | [`hmi-building-scene-mid`](https://ide.bentoedge.com/?example=hmi-building-scene-mid) | `server_room_hot` ห้องเซิร์ฟเวอร์ร้อน | ผ่าน, แก้ `srv_temp_high`→`srv_temp_hi` แล้วไม่ผ่าน |
 | พลังงาน | [`hmi-energy-scene-mid`](https://ide.bentoedge.com/?example=hmi-energy-scene-mid) | `overvoltage` อินเวอร์เตอร์ตัดเพราะแรงดันสูง | ผ่าน, แก้ `grid_overvoltage`→`grid_overvolt` แล้วไม่ผ่าน |
-| สิ่งแวดล้อม | [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) | `pm_alert` เตือนฝุ่น PM2.5, `stale_gauge` ข้อมูลค้างต้องบอกว่าค้าง | `stale_gauge` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (อ่านและรันใน Emulator เท่านั้น), `pm_alert` โค้ชเฉลยบนจอ |
-| ห้องเซิร์ฟเวอร์ | [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) | `hot_spot` แอร์ห้องเครื่องเสีย ต้องรายงานจุดร้อน | โค้ชเฉลยบนจอ |
+| สิ่งแวดล้อม | [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) | `pm_alert` เตือนฝุ่น PM2.5, `stale_gauge` ข้อมูลค้างต้องบอกว่าค้าง | `stale_gauge` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (อ่านและรันใน Emulator เท่านั้น), `pm_alert` รันเองแล้วจด |
+| ห้องเซิร์ฟเวอร์ | [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) | `hot_spot` แอร์ห้องเครื่องเสีย ต้องรายงานจุดร้อน | รันเองแล้วจด |
+
+<img src="../../slides/img/steps/s10/s10-crop-half-b.webp" alt="จอระดับกลางของศูนย์ปฏิบัติการเมือง และห้องเซิร์ฟเวอร์" width="640">
+
+*จอ mid บน Emulator: city-ops และ datacenter*
 
 **อ่านใน Emulator เท่านั้น** (เป็นตัวอย่างของ Dev Kit หรือต้องใช้ Modbus ซึ่งไม่มีบน Eva ห้ามลงบน Eva Kit ตัวอย่าง Modbus ลง reTerminal ได้ตามกิจกรรม 2 ข้อ 5 ส่วนตัวอย่างของ Dev Kit อ่านใน Emulator เท่านั้น):
 
 | สาย | ตัวอย่าง | ภารกิจ | ผลที่โค้ชรันจริง |
 |---|---|---|---|
-| โรงงานและเครื่องจักร | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) (ระบบ ส่วนเครื่องจักร มี PLC เครื่องอัด unit 1) | `curtain_stop` ม่านแสงถูกบัง เครื่องอัดต้องหยุด | โค้ชเฉลยบนจอ |
+| โรงงานและเครื่องจักร | [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) (ระบบ ส่วนเครื่องจักร มี PLC เครื่องอัด unit 1) | `curtain_stop` ม่านแสงถูกบัง เครื่องอัดต้องหยุด | รันเองแล้วจด |
 | ฟาร์มและบ่อปลา | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) (ระบบ ฟาร์มผัก มี PLC ถังน้ำ unit 1) | `fail_safe_soil`, `auto_fill`, `plc_offline`, `valve_stuck` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| สายบรรจุขวด | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก, `ai_motor_advisory`, `drive_trip`, `oee_unknown` | `ai_motor_advisory`, `drive_trip`, `oee_unknown` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, `air_low` ตัว basic ผ่าน แก้ `air_low`→`air_lo` แล้วไม่ผ่าน ตัว mid โค้ชเฉลยบนจอ |
+| สายบรรจุขวด | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก, `ai_motor_advisory`, `drive_trip`, `oee_unknown` | `ai_motor_advisory`, `drive_trip`, `oee_unknown` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, `air_low` ตัว basic ผ่าน แก้ `air_low`→`air_lo` แล้วไม่ผ่าน ตัว mid รันเองแล้วจด |
 | บ้านและเด็กเล็ก | [`hmi-living-scene-mid`](https://ide.bentoedge.com/?example=hmi-living-scene-mid) | `ai_baby_cry` AI ได้ยินเสียงลูกร้อง ส่งแจ้งเตือนพ่อแม่ | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | Modbus (กิจกรรม 2) | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (อ่านอย่างเดียว), `modbus-line-overview` (อ่านอย่างเดียว), [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (เขียน coil บรรทัด 223) | ไม่มีภารกิจของตัวเอง | อ่านใน Emulator เท่านั้น |
+
+<img src="../../slides/img/steps/s10/s10-crop-readonly.webp" alt="จอฟาร์มผัก สายบรรจุขวด และเครื่องอัด" width="720">
+
+*จอบน Emulator: farm (mid), industry (basic), machine-control (mid)*
 
 **ไม่ใช้ทำกิจกรรม:** `desat_escalation` (healthcare และ medical devices), `defrost_mask` (logistics), `tou_dispatch` (energy), `hmi-cpap-scene-*`
 
@@ -151,20 +160,36 @@
 - **ทำ:**
   1) ใน IDE กด **Examples** พิมพ์ id จากตาราง 4.0 กด **Open in Python**
   2) ที่ Scene กด **เปลี่ยนระบบ** เลือกระบบของสายเรา แผง **ต่อบอร์ด** กด **▸ วิธีต่อบอร์ดใหม่** แล้วกดไอคอน **คัดลอก** ของกล่อง 5 บรรทัด
-  3) ใน IDE ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"` แล้ววางทับ กด **Run on Emulator** (ภารกิจตัดสินบน Emulator เพราะบอร์ดที่จับคู่ส่งใต้ `dev/` ก่อน Scene 0.7.4) <!-- emu-ok: pairing before Scene 0.7.4 -->
-  4) ลงบอร์ด reTerminal ที่จับคู่แล้ว กด **Program to Device** รอจนป้ายมุมจอเป็น **LIVE** (ลงตัวอย่างเปล่าที่ยังเป็น SIM ตามหัวข้อเตรียมสนาม)
+  3) วางทับด้วย 5 บรรทัดที่คัดลอกจากแผง **ต่อบอร์ด** ในข้อ 2: ใน IDE ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"` แล้วกดวาง **ตรวจ:** บรรทัดแรกขึ้นต้นด้วย `BROKER =` และมีบรรทัด `PREFIX =` บรรทัดเดียว จากนั้นกด **Run on Emulator** (ภารกิจตัดสินบน Emulator เพราะบอร์ดที่จับคู่ส่งใต้ `dev/`) <!-- emu-ok: c ภารกิจตัดสินบน Emulator เพราะบอร์ดที่จับคู่ส่งใต้ dev/ -->
 
-     <img src="../../slides/img/course/s10-pos-board-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ด bento-pos-basic พร้อมคำว่า Connected" width="320">
+     <img src="../../slides/img/course/s10-pos-board-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ด bento-pos-basic พร้อมคำว่า Connected" width="300">
 
-     *ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) ตัวอย่าง hmi-pos-scene-basic รันใน Emulator ท้ายชื่อบอร์ดเป็นรหัสสุ่ม*
+     *ต่อได้แล้วจะขึ้นชื่อบอร์ดกับ Connected ภาพจาก BENTO Scene 0.7.3 ตัวอย่างรันใน Emulator ท้ายชื่อบอร์ดเป็นรหัสสุ่ม*
+  4) ลงบอร์ด reTerminal: กด **Program to Device** ป้ายมุมจอเป็น **SIM** จนกว่าจะต่อ Scene ส่วนต่อบอร์ดจริงกับ Scene ทำเองต่อ (Scene ที่แชร์): คัดลอก 5 บรรทัดใหม่จากแผง **ต่อบอร์ด** (วิธีของข้อ 2) วางทับบรรทัด 1–6 และตรวจแบบข้อ 3 จับคู่ reTerminal ใหม่ แล้ว **Program to Device** จนป้ายเป็น **LIVE**
+
+     <img src="../../slides/img/steps/s10/s10-crop-rt-sim-label.webp" alt="มุมล่างของจอ reTerminal ขึ้นป้าย SIM Set SCENE_IP first" width="480">
+
+     *ป้าย SIM = ยังไม่ได้ต่อ Scene (จอ hmi-pos-scene-basic เป็นตัวแทนของทุกสาย)*
   5) ถ้าจอมีปุ่ม **ส่งสถานะ** ให้แตะ 1 ครั้งตอนระบบยังปกติ
   6) ที่ Scene เปิดแผงเหตุขัดข้อง กดแท็บ **ภารกิจ** เลือกภารกิจของสายเราตามตาราง ถ้าขึ้น "ภารกิจของระบบนี้เขียนสำหรับ ×N …" กด **ใช้ ×N** แล้วกด **เริ่ม**
   7) ดูแต่ละข้อเปลี่ยนจาก รอเงื่อนไข เป็น กำลังนับ แล้วเป็น ผ่าน หรือ ไม่ผ่าน และอ่านบรรทัด **ค่าตอนตัดสิน**
 
-     <img src="../../slides/img/course/s10-pos-door-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 31.7 s ภารกิจ Chiller door left open" width="560">
+     <img src="../../slides/img/course/s10-pos-door-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held in 31.7 s ภารกิจ Chiller door left open" width="640">
 
-     *ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) โค้ชรัน `hmi-pos-scene-basic` ที่ ×10 Pass = ผ่าน*
-- **ควรเห็น:** แผง **ต่อบอร์ด** ขึ้นชื่อบอร์ดของตัวอย่างพร้อมคำว่า **Connected** (ป้ายมุมจอ reTerminal เป็น LIVE) และการ์ดภารกิจสรุปผลอย่างใดอย่างหนึ่ง: **ผ่าน**, **ไม่ผ่าน**, **ยังตัดสินไม่ได้** ตัวอย่างจริงของโค้ช (`hmi-pos-scene-basic` ภารกิจ `fridge_door`) ผ่านทุกข้อใน 31.7 วินาที ส่วนตัว mid ของสายเรา โค้ชเฉลยบนจอ
+     *ภาพจาก BENTO Scene 0.7.3 โค้ชรัน `hmi-pos-scene-basic` ใน Emulator ที่ ×10 Pass = ผ่าน*
+
+     บอร์ดส่งชื่อคำเตือนอย่างไร (`send()` ของ `hmi-machine-control-scene-mid` บรรทัด 847–848):
+
+     ```python
+     # ① "alarms": a = ชื่อคำเตือน   ② msg = ข้อความที่ส่ง
+     msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),
+            "bar": int(V["bar"]), "oil": _rnd(V["oil"], 1)}
+     ```
+
+     <img src="../../slides/img/steps/s10/s10-crop-dots-send.webp" alt="การ์ดภารกิจไม่ผ่าน เลข 1 ที่ชื่อคำเตือนที่รอ เลข 2 ที่ค่าตอนตัดสิน" width="640">
+
+     *① ชื่อใน `"alarms": a` คือชื่อที่การ์ดภารกิจรอ ② `msg` ไป `gateway/status` แล้ว Scene อ่านเป็นค่าตอนตัดสิน (ภาพการ์ด fridge_door เป็นตัวแทน)*
+- **ควรเห็น:** แผง **ต่อบอร์ด** ขึ้นชื่อบอร์ดของตัวอย่างพร้อมคำว่า **Connected** (ป้ายมุมจอ reTerminal เป็น LIVE) และการ์ดภารกิจสรุปผลอย่างใดอย่างหนึ่ง: **ผ่าน**, **ไม่ผ่าน**, **ยังตัดสินไม่ได้** ตัวอย่างจริงของโค้ช (`hmi-pos-scene-basic` ภารกิจ `fridge_door`) ผ่านทุกข้อใน 31.7 วินาที ส่วนตัว mid ของสายเรา: รันเองแล้วจด
 - **บอร์ดมีปัญหา:** ทำข้อ 1–3 และ 5–7 ด้วย Emulator ได้ครบ ข้ามข้อ 4
 - **ผ่านเมื่อ:** จดผลที่ขึ้นจริง และอธิบายได้ว่าบอร์ดส่งคำเตือนชื่ออะไรไปที่ `<คำนำหน้า>gateway/status` (ดูได้ในแผงข้อความ MQTT ตัวกรอง บอร์ด) และชี้ฟังก์ชัน `on_<id ของภารกิจ>()` ที่ตัดสินเรื่องนี้ในโค้ดได้
 - **ติดขัด:** ไม่ผ่าน ให้เปิดแถว `gateway/status` ดูว่าชื่อคำเตือนตรงกับที่ภารกิจตรวจไหม หัวไฟล์ของตัวอย่างทุกตัวเขียนชื่อคำเตือนที่ส่งไว้ (เช่น บรรทัด 16 ของ `hmi-pos-scene-mid`)
@@ -175,23 +200,30 @@
 - **ใช้จริงที่ไหน:** ระบบเฝ้าระวังที่ชื่อเหตุไม่ตรงกัน จะมองไม่เห็นเหตุจริง ทั้งที่จอยังขึ้นเตือนอยู่
 - **ตัวอย่าง:** [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) ภารกิจ `fridge_door` (โค้ชแก้แล้วรันจริงใน Emulator)
 - **ทำ:**
-  1) เปิดตัวอย่างและวาง 5 บรรทัดตามกิจกรรม 1 ข้อ 1–3 กด **Run on Emulator** แล้วให้ภารกิจ `fridge_door` ตัดสิน 1 ครั้งโดยยังไม่แก้ <!-- emu-ok: pairing before Scene 0.7.4 -->
-  2) แก้บรรทัด 394 จาก `a.append("fridge_door_open")` เป็น `a.append("fridge_door_opn")` (ตัวอักษร e หายไป 1 ตัว)
-  3) กด **Run on Emulator** อีกครั้ง ที่ Scene กด **เริ่ม** ภารกิจ `fridge_door` ใหม่ อ่านบรรทัด **ค่าตอนตัดสิน** <!-- emu-ok: pairing before Scene 0.7.4 -->
+  1) เปิดตัวอย่างและทำกิจกรรม 1 ข้อ 1–3 (คัดลอก 5 บรรทัดในข้อ 2 วางทับบรรทัด 1–6 และตรวจในข้อ 3) กด **Run on Emulator** แล้วให้ภารกิจ `fridge_door` ตัดสิน 1 ครั้งโดยยังไม่แก้ <!-- emu-ok: c ภารกิจตัดสินบน Emulator เพราะบอร์ดที่จับคู่ส่งใต้ dev/ -->
+  2) กด Ctrl+F ค้น `a.append("fridge_door_open")` แล้วแก้เป็น `a.append("fridge_door_opn")` (ตัวอักษร e หายไป 1 ตัว) (เลขบรรทัด: ก่อนวาง 394 หลังวาง 393)
+  3) กด **Run on Emulator** อีกครั้ง ที่ Scene กด **เริ่ม** ภารกิจ `fridge_door` ใหม่ อ่านบรรทัด **ค่าตอนตัดสิน** <!-- emu-ok: c ภารกิจตัดสินบน Emulator เพราะบอร์ดที่จับคู่ส่งใต้ dev/ -->
 
      <img src="../../slides/img/course/s10-pos-door-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail step 1 the board reports the alarm fridge_door_open did not happen within 4 system min และ Values then gateway.status.alarms has fridge_door_open เป็น false" width="560">
 
-     *ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) Fail = ไม่ผ่าน Values then = ค่าตอนตัดสิน*
+     *ภาพจาก BENTO Scene 0.7.3 โค้ชรันใน Emulator Fail = ไม่ผ่าน Values then = ค่าตอนตัดสิน*
 - **ควรเห็น:** การ์ดขึ้น **ไม่ผ่าน** ข้อ 1 ค่าตอนตัดสินบอกว่า `gateway.status.alarms` ไม่มี `fridge_door_open` และแถบบนของ Scene ขึ้นชื่อที่สะกดผิด `fridge_door_opn`
 - **บอร์ดมีปัญหา:** ไม่กระทบขั้นนี้ ภารกิจตัดสินบน Emulator อยู่แล้ว
 - **ผ่านเมื่อ:** ได้ภาพการ์ดไม่ผ่านของตัวเอง และบอก 1 ประโยคว่าทำไมจอที่ยังเตือนอยู่ถึงไม่ผ่านภารกิจ
-- **ลองกับสายอื่น (โค้ชแก้แล้วรันจริงใน Emulator กับตัว basic ของระบบเดียวกัน ได้ไม่ผ่านทุกตัว):** `grid_overvoltage`→`grid_overvolt` (energy), `air_low`→`air_lo` (industry), `srv_temp_high`→`srv_temp_hi` (building), `man_trap_FZ2`→`man_trap_FZ3` (logistics บรรทัด 554 ของ `hmi-logistics-scene-basic`), `{"route":`→`{"rte":` (city ops บรรทัด 675 ของ `hmi-city-ops-scene-basic`) ค้นชื่อด้วย Ctrl+F ส่วน `supervisory` (security) กับ `med_cabinet` (elder care) ไม่มีผลแก้ชื่อที่ใช้ได้ อย่าใช้สองตัวนี้ทำกิจกรรมนี้
+- **ลองกับสายอื่น (โค้ชแก้แล้วรันจริงใน Emulator กับตัว basic ของระบบเดียวกัน ได้ไม่ผ่านทุกตัว):** `grid_overvoltage`→`grid_overvolt` (energy), `air_low`→`air_lo` (industry), `srv_temp_high`→`srv_temp_hi` (building), `man_trap_FZ2`→`man_trap_FZ3` (logistics บรรทัด 554 ของ `hmi-logistics-scene-basic`), `{"route":`→`{"rte":` (city ops บรรทัด 675 ของ `hmi-city-ops-scene-basic`) ค้นชื่อด้วย Ctrl+F (เลขบรรทัดเป็นของตัวอย่างก่อนวาง หลังวางเลื่อนขึ้น 1) ส่วน `supervisory` (security) กับ `med_cabinet` (elder care) ไม่มีผลแก้ชื่อที่ใช้ได้ อย่าใช้สองตัวนี้ทำกิจกรรมนี้
+- **ติดขัด:** ยังขึ้นผ่าน แปลว่า Emulator ยังรันโค้ดเก่า กด **Run on Emulator** ใหม่ก่อนกด **เริ่ม** <!-- emu-ok: c ภารกิจของขั้นนี้ตัดสินบน Emulator -->
 
 ### กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่
 - **เป้า:** อ่านค่าเดียวกันได้สามที่ คือการ์ดบนภาพ แผงรีจิสเตอร์ PLC และจอ reTerminal ที่อ่านผ่าน Modbus (บอร์ดมีปัญหา: สองที่แรก)
 - **ใช้จริงที่ไหน:** ช่างเทียบตัวเลขบนจอกับตู้ PLC ก่อนเชื่อตัวเลข รู้ว่าช่องไหนเก็บเป็นสิบเท่า
 - **ทาย:** หลังเล่นเหตุถังน้ำต่ำ ค่าในแผงรีจิสเตอร์กับการ์ดบนภาพจะเปลี่ยนพร้อมกันไหม
 - **ก่อนเริ่ม:** สไลด์ "ลองเล่น: เปิดแผงรีจิสเตอร์ PLC ของฟาร์มผัก" และ "เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal: ขั้นเดิมจากคาบ 7"
+- **ลองเล่นก่อน:** ระบบ **ฟาร์มผัก** › แผงรีจิสเตอร์ PLC › แท็บ **ค่าวัด** ทายว่าระดับถัง 599 การ์ดถังจะเขียนเท่าไร
+
+  <img src="../../slides/img/guide/bs_modbus.webp" alt="หน้าต่าง Scene ระบบฟาร์มผัก แผงรีจิสเตอร์ PLC ด้านขวา และการ์ดถังน้ำ T-101" width="720">
+
+  *ช่องระดับถัง 599 ในแผงรีจิสเตอร์ = 59.9 % บนการ์ดถัง T-101 พอร์ตในภาพเป็นของเครื่องที่ถ่าย*
+
 - **ตัวอย่าง:** [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) กับระบบสายบรรจุขวด PET หรือ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) กับระบบฟาร์มผัก (ไม่ขึ้นในช่องค้นหาของ Eva ห้ามลง Eva Kit ลง reTerminal ได้ตามข้อ 5) เปิดเซิร์ฟเวอร์ Modbus ของระบบนั้นตามเตรียมสนามข้อ 3 ก่อน
 - **ทำ:**
   1) เปิดระบบที่มี PLC จุดข้างคำว่า PLC ต้องเป็นสีเขียว ดูช่อง **Modbus TCP** และ **Unit ID** ในแผงต่อบอร์ด
@@ -202,14 +234,32 @@
   2) เปิดแผงรีจิสเตอร์ PLC แล้วกดแท็บ **ค่าวัด** (Input, FC4)
      - อ่านช่องระดับถังหรือขวดดี
      - ชี้เมาส์ที่ชื่อเพื่อดูชื่อเดิม
+
+     <img src="../../slides/img/steps/s10/s10-crop-plc-panel.webp" alt="แผงรีจิสเตอร์ PLC แท็บค่าวัด มีคอลัมน์ ที่อยู่ ชื่อ ค่า ความหมาย" width="320">
+
+     *คอลัมน์ **ค่า** คือเลขดิบ คอลัมน์ **ความหมาย** หาร 10 ให้แล้ว (ฟาร์มผัก)*
+
   3) หาร 10 ถ้าช่องนั้นเก็บเป็นสิบเท่า แล้วเทียบกับการ์ดบนภาพ
   4) ใน IDE กด **Examples** เปิดตัวอย่าง Modbus (หรือเปิดด้วยลิงก์) กด **Open in Python** แล้วอ่านโค้ด
-  5) ที่ Scene กดไอคอน **คัดลอก** ของกล่อง 5 บรรทัด ใน IDE ลากเลือกบรรทัด 1–6 วางทับ กด **Program to Device** ลง reTerminal (ครั้งแรกใส่ BENTO PIN) แล้วอ่านค่าเดียวกันบนจอ
+  5) ที่ Scene กดไอคอน **คัดลอก** ของกล่อง 5 บรรทัดในแผง **ต่อบอร์ด** ใน IDE ลากเลือกบรรทัด 1–6 ของตัวอย่างจากข้อ 4 (`SCENE_IP = ""` ถึง `PREFIX = "…"`) แล้ววางทับ **ตรวจ:** บรรทัดแรกขึ้นต้นด้วย `BROKER =` และมีบรรทัด `PREFIX =` บรรทัดเดียว กด **Program to Device** ลง reTerminal (ครั้งแรกใส่ BENTO PIN) แล้วอ่านค่าเดียวกันบนจอ
+
+     <img src="../../slides/img/ex/modbus-register-browser.webp" alt="จอตัวอย่าง modbus-register-browser ตารางรีจิสเตอร์ของ PLC" width="420">
+
+     *`modbus-register-browser` (สายบรรจุขวด PET) บน Emulator*
+
+     <img src="../../slides/img/ex/modbus-tank-pump.webp" alt="จอตัวอย่าง modbus-tank-pump สถานีสูบน้ำ T-201" width="420">
+
+     *`modbus-tank-pump` (ฟาร์มผัก) บน Emulator*
+
   6) เล่นเหตุ 1 อย่าง (เช่น ถังน้ำต่ำ) ดูค่าเปลี่ยนพร้อมกัน แล้วกด **รีเซ็ตระบบ**
-- **ควรเห็น:** ในภาพแผงรีจิสเตอร์ของสไลด์ (ฟาร์มผัก) ระดับถัง = 599 และคอลัมน์ความหมายเขียน 59.9 % ตรงกับการ์ดถัง, หลังเล่นเหตุและรีเซ็ต ทั้งสองที่เปลี่ยนไปด้วยกัน, จอ reTerminal ตรงกับสองที่แรก และการ์ด **บอร์ดอ่าน PLC** นับเพิ่ม
+- **ควรเห็น:** ในภาพลองเล่น (ฟาร์มผัก) ระดับถัง = 599 และคอลัมน์ความหมายเขียน 59.9 % ตรงกับการ์ดถัง, หลังเล่นเหตุและรีเซ็ต ทั้งสองที่เปลี่ยนไปด้วยกัน, จอ reTerminal ตรงกับสองที่แรก และการ์ด **บอร์ดอ่าน PLC** นับเพิ่ม
 - **บอร์ดมีปัญหา:** กด **Run on Emulator** กับตัวอย่าง Modbus อ่านโค้ดและหน้าจอ (ป้าย SIM = ค่าจำลอง) ข้ามข้อ 5 ทำตารางสองคอลัมน์ (การ์ด, แผง ÷10) แทน
 - **ผ่านเมื่อ:** ตารางในสมุด 3 แถว คือก่อนเหตุ หลังเหตุ และหลังรีเซ็ต แต่ละแถวมีค่าจากการ์ดกับแผงรีจิสเตอร์ ÷10 ต่างกันไม่เกิน 0.1 (และค่าจากจอ reTerminal)
 - **ติดขัด:** จอขึ้น SIM หรือ "PLC ไม่ตอบ: เปิด Modbus ใน Scene แล้วหรือยัง" แปลว่าเซิร์ฟเวอร์ Modbus ยังปิด ยังไม่ได้เพิ่ม IP ของ reTerminal หรือยังใช้ 5 บรรทัดเก่าที่ `PLC_PORT = 0`
+
+  <img src="../../slides/img/steps/s10/s10-crop-modbus-allow.webp" alt="การ์ดของ Scene ปฏิเสธการต่อ Modbus มีปุ่ม อนุญาตที่อยู่นี้" width="430">
+
+  *ขึ้นการ์ดนี้ = ยังไม่ได้เพิ่ม IP ของ reTerminal*
 
 ### กิจกรรม 3 ตรวจจอตามมาตรฐาน 13 ข้อ ดูเฉพาะข้อที่เปลี่ยน
 - **เป้า:** รู้ว่าตัวอย่างระดับกลางของสายเราได้ผลต่างจากที่ตรวจเองในคาบ 6 ข้อไหน และชี้บรรทัดได้ ความหมายของทั้ง 13 ข้อเรียนเต็มแล้วในคาบ 6 (สไลด์ "มาตรฐาน Smart HMI 13 ข้อ" และ "งานรวม: ตรวจจอของฉันตามมาตรฐาน Smart HMI 13 ข้อ") วันนี้ไม่ทวนทีละข้อ
@@ -219,8 +269,28 @@
 
      <img src="../../slides/img/course/s09-download-py.webp" alt="แถบเครื่องมือแถวที่สองของ BENTO IDE บอร์ด reTerminal: Program to Device, Install BENTO, ไอคอน Download .py ที่มีเลข 1" width="560">
 
+     *เลข 1 ตรงกับคำใบ้ 1*
+
   2) Scene ที่เปิดระบบเดียวกันอยู่: **ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…** › เลือก `main.py`
   3) วงเฉพาะข้อที่ผลต่างจากคาบ 6 และข้อ 10–13 (ตารางด้านล่าง) แล้วหาบรรทัดในโค้ด 2 ข้อ เช่น ข้อ 2 คือบรรทัด `PREFIX = ...`
+
+     <img src="../../slides/img/steps/s10/s10-crop-dots-check26.webp" alt="รายงานตรวจ เลข 1 ที่ข้อ 2 เลข 2 ที่ข้อ 6" width="480">
+
+     *① บรรทัด `PREFIX = "industry/"` เกี่ยวกับข้อ 2: ทุกหัวข้อต้องขึ้นต้นด้วยค่านี้ ② `if not L["live"]:` เกี่ยวกับข้อ 6: ไม่ส่งค่าจำลองไป Scene (รายงานของ E17.py ระบบ industry เป็นตัวแทน)*
+
+     บรรทัดจาก `hmi-industry-scene-basic` (ตัว mid เลขบรรทัดต่างไป ให้ค้นชื่อแทน):
+
+     ```python
+     T_LINE = PREFIX + "line/status"  # 89  ข้อ 2 แบบที่อ่านจากโค้ดได้
+     mqtt.subscribe(PREFIX + t)       # 308 ① ข้อ 2 แบบเดียวกับที่รายงานอ่านไม่ได้
+     listen()                         # 294 ② ข้อ 4 อ่านก่อน subscribe ถัดไป
+         if not L["live"]:            # 530 ③ ข้อ 6 ไม่ส่งค่าจำลองไป Scene
+     ```
+
+     <img src="../../slides/img/steps/s10/s10-crop-dots-check246.webp" alt="รายงานตรวจ ข้อ 2 FAIL ข้อ 4 PASS ข้อ 6 FAIL เลข 1 ถึง 3" width="640">
+
+     *① `PREFIX + t` และ `*args` ตัวตรวจอ่านไม่ได้ ข้อ 2 จึง FAIL ② `listen()` ทำให้ข้อ 4 PASS ③ ส่งโดยไม่มีตัวบอกว่าต่ออยู่ ข้อ 6 จึง FAIL (เลขบรรทัดในภาพเป็นของ E17.py)*
+
 - **ใช้จริงที่ไหน:** ตรวจจอตามรายการก่อนส่งมอบให้ลูกค้า
 - **ควรเห็น:** รายงาน 13 แถว แต่ละแถวขึ้น PASS, FAIL, N/A หรือ ตรวจตอนรัน
 - **ผ่านเมื่อ:** มีภาพผลตรวจ จดได้ 2 ข้อพร้อมเลขบรรทัด และตอบได้ว่าทำไม **ตรวจตอนรัน ไม่ใช่ ผ่าน**
@@ -245,15 +315,32 @@
   | เตือน | ส้ม | กะพริบช้า | ดังครั้งเดียวตอนแย่ลง |
   | อันตราย | แดง | กะพริบเร็ว | ดังซ้ำไม่ถี่กว่าทุก 10 วิ กดรับทราบให้เงียบได้ แต่ไฟยังอยู่จนต้นเหตุหาย |
 
+  <img src="../../slides/img/steps/s10/s10-crop-mc-bottom.webp" alt="แถวล่างของจอเครื่องอัดระดับกลาง มีคำกำกับสถานะ" width="720">
+
+  *ทุกสีมีคำกำกับ: ปกติ, PLC แผนที่ไม่ตรง (hmi-machine-control-scene-mid บน Emulator)*
+
 - **ทำได้ด้วย `ui` ที่เรามี:** `.color()` ข้อความของป้าย และเสียง ส่วน style, flex/grid, `lv_timer` และการเลือกฟอนต์ของ LVGL ตัวเต็ม `ui` ไม่มี ให้ดูเป็นแนวคิดจากแผนภาพในสไลด์
 - **ใครวาดจอ:** ลูป Python บนแกน CM33 แค่ฝากคำสั่งลงคิว งานวาดจอบนแกน CM55 แตะ LVGL คนเดียว ส่ง `gateway/status` เสร็จแล้วกลับมา `ui.poll()` ทันที ลูปที่รอเน็ตนานทำให้จอไม่ตอบแตะ
 - **ลองเล่น:** เปิด [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) กด **Open in Python** แล้ว **Run on Emulator** (อ่านใน Emulator เท่านั้น ตัว mid บน reTerminal ยังไม่ได้ลอง) <!-- emu-ok: Emulator-only example --> หาคำบอกสถานะทุกคำบนจอ จดสี แล้ววงคำที่ใช้สีขัดกับหลัก "ปกติเป็นสีเทา" เก็บไว้เป็นตัวเลือกของกิจกรรม 4
   - **ทาย:** คนตาบอดสีดูจอนี้แล้ว จะยังอ่านสถานะออกไหม
-  - **ควรเห็น:** ทุกสถานะมีคำกำกับ เช่น **ปกติ** สีเขียว **SIM  Set SCENE_IP first** สีเหลือง **แผนที่ไม่ตรง (another map)** สีส้ม
+  - **ควรเห็น:** ทุกสถานะมีคำกำกับ เช่น **ปกติ** สีเขียว **SIM** ตามด้วยข้อความสีเหลือง **แผนที่ไม่ตรง (another map)** สีส้ม
+
+  <img src="../../slides/img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด PR-1 มีคำบอกสถานะ ปกติ กำลังอัด แผนที่ไม่ตรง และปุ่มเตือน" width="640">
+
+  *จอที่ใช้หาคำบอกสถานะ ยังไม่ต่อ Scene*
 
 ### จอแย่ vs จอดี
 - **ก่อน:** [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) ชุดพื้นฐาน จอเครื่องอัดที่ต่อ Scene ได้
 - **หลัง:** [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) ชุดกลาง ข้อมูลชุดเดียวกัน มีคำกำกับทุกสถานะ และมีภารกิจระดับกลาง `curtain_stop` ให้ Scene ตัดสิน (ตัว mid อ่านใน Emulator เท่านั้น ตัว basic ค้นไม่เจอบน Eva Kit ให้เปิดด้วยลิงก์)
+
+  <img src="../../slides/img/steps/s10/s10-pvg-poor.webp" alt="จอเครื่องอัดชุดพื้นฐาน มีกรอบเลข 1 รอบทั้งจอ" width="520">
+
+  *ก่อน (basic): กรอบ ① คือทั้งจอ วงจุดที่คนหน้าเครื่องอ่านยากเอง*
+
+  <img src="../../slides/img/steps/s10/s10-pvg-good.webp" alt="จอเครื่องอัดชุดกลาง มีกรอบเลข 1 รอบทั้งจอ" width="520">
+
+  *หลัง (mid): ข้อมูลชุดเดียวกัน มีคำกำกับทุกสถานะ*
+
 - **คุยกับเพื่อน 1 นาที:** อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร สายอื่นเทียบตัว basic กับตัว mid ของสายตัวเอง เช่น `hmi-pos-scene-basic` กับ `hmi-pos-scene-mid`
 - **ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):** ขายเป็นแพ็กเกจระดับได้ ลูกค้าเริ่มจากชุดพื้นฐานแล้วอัปเกรด. เห็นด้วยไหม เพราะอะไร
 ### กิจกรรม 4 ปรับจอให้คนหน้างาน: HMI Studio
@@ -263,7 +350,11 @@
 
      <img src="../../slides/img/course/s09-studio-edit.webp" alt="HMI Studio บอร์ด BENTO RPi (reTerminal) จอเครื่องอัด PR-1 เลือกป้ายหัวจอ แผงขวาช่องข้อความ และปุ่ม Emulator บนแถบของ Studio เลข 2 ถึง 4" width="640">
 
-     *เลข 2–4 ในภาพตรงกับคำใบ้*
+     *เลข 2–4 ในภาพตรงกับคำใบ้ (HMI Studio เปิด hmi-machine-control-scene-mid อ่านใน Emulator เท่านั้น)*
+
+     <img src="../../slides/img/steps/s10/s10-crop-mc-bignum.webp" alt="ส่วนบนของจอเครื่องอัด ตัวเลขแรงดันขนาดใหญ่" width="720">
+
+     *ตัวอย่างตัวเลขใหญ่ที่อ่านจากไกลได้ (Emulator)*
 - **ใช้จริงที่ไหน:** ขยายตัวเลขสำคัญให้คนหน้างานอ่านได้จากอีกฝั่งห้อง
 - **ลงบอร์ด reTerminal:** กด **Program to Device** ลง reTerminal (ครั้งแรกใส่ BENTO PIN) แล้วทดสอบกับเหตุขัดข้องเดิม บอร์ดมีปัญหา: กด **Run on Emulator** ใช้ผลบน Emulator
 - **ผ่านเมื่อ:** มีภาพจอก่อนและหลังแก้ ผลตรวจครั้งที่สองไม่มีข้อไหนแย่ลง และบอกได้ 1 ประโยคว่าแก้เพื่อใคร
@@ -283,7 +374,12 @@
   2) กด **B** เข้าโหมดสร้าง วางชิ้นที่ทั้งทีมเห็นตรงกันว่าหน้างานต้องมี กด **B** ออก แล้ว **Cmd+S** (Windows: Ctrl+S) ส่งไฟล์ `.bentoscene` จากโฟลเดอร์ BENTO Scene ใน Documents ให้เพื่อนในทีม
   3) **งานของฉัน:** เปิดไฟล์บนเครื่องตัวเองด้วย **ไฟล์ › เปิด…** กด **B** วางชิ้นที่ตรงกับจุดที่ฉันดูแลในหน้างานจริง 1 ชิ้น กด **Enter** ตั้งชื่อเป็นคำของหน้างาน
   4) คลิกชิ้นนั้นให้เลือกไว้ชิ้นเดียว แผง **เพิ่มอุปกรณ์** ขึ้นที่มุมขวาล่าง ติ๊กอุปกรณ์ 1 ตัว แล้วกด **เพิ่มที่เลือก** กด **B** ออก แล้วกด **Cmd+S** (Windows: Ctrl+S)
-  5) คำนำหน้าหัวข้อเปลี่ยนแล้ว คัดลอก 5 บรรทัดใหม่จากแผง **ต่อบอร์ด** วางทับบรรทัด 1–6 ของตัวอย่างในตาราง จับคู่ reTerminal ใหม่ขณะเปิดโปรเจกต์นี้ (ใส่ BENTO PIN) แล้ว **Program to Device** จนขึ้น **LIVE** (บอร์ดมีปัญหา: กด **Run on Emulator**)
+
+     <img src="../../slides/img/guide/p7_farm_s7.webp" alt="โหมดสร้างของฟาร์มผัก เลือกบ่อน้ำ PD-1 แผงเพิ่มอุปกรณ์อยู่มุมขวาล่าง" width="640">
+
+     *เลือกชิ้นเดียว (ในภาพ บ่อน้ำ PD-1) แล้วแผง **เพิ่มอุปกรณ์** ขึ้นมุมขวาล่าง*
+
+  5) คำนำหน้าหัวข้อเปลี่ยนแล้ว คัดลอก 5 บรรทัดใหม่จากแผง **ต่อบอร์ด** เปิดตัวอย่างในตาราง แล้ววางทับบรรทัด 1–6 (`SCENE_IP = ""` ถึง `PREFIX = "…"`) **ตรวจ:** บรรทัดแรกขึ้นต้นด้วย `BROKER =` และมีบรรทัด `PREFIX =` บรรทัดเดียว จับคู่ reTerminal ใหม่ขณะเปิดโปรเจกต์นี้ (ใส่ BENTO PIN) แล้ว **Program to Device** จนขึ้น **LIVE** (บอร์ดมีปัญหา: กด **Run on Emulator**)
 - **ควรเห็น:** แถบบนของ Scene เป็นชื่อหน้างานของทีม ชิ้นของฉันอยู่ในภาพ
 - **บอร์ดมีปัญหา:** ใช้ Emulator ได้ครบทุกขั้น
 - **ผ่านเมื่อ:** กล่องระบบที่แถบบนเป็นชื่อหน้างานของทีม ชิ้นของฉันอยู่ในภาพ และหัวข้อ **อุปกรณ์และเซนเซอร์ที่ผูก** ของชิ้นนั้นมีแถวใหม่ reTerminal ขึ้นในรายการบอร์ดของโปรเจกต์นี้ และบอกได้ 1 ประโยคว่าคนหน้างานต้องรู้อะไรจากจุดนั้น
@@ -292,10 +388,25 @@
 ### งานรวม (ระดับ 5): จอของฉันผ่านกรรมการทั้งสองคน
 - **เป้า:** จอที่ปรับในกิจกรรม 4 ยังผ่านภารกิจจากกิจกรรม 1 และผลตรวจ 13 ข้อไม่แย่ลง
 - **ทำ:** ทำกิจกรรมทางเลือกมา ให้ทำบนหน้างานของทีม ใช้จอจากกิจกรรม 1 แทนจอจากกิจกรรม 4 ภารกิจเดิมติดมากับสำเนาแล้ว ผลตรวจ 13 ข้อครั้งแรกคือของกิจกรรม 3 ครั้งที่สองตรวจบนหน้างานของทีม
-  1) ลงบอร์ด reTerminal: กด **Program to Device** กับจอที่ปรับแล้ว รอป้าย **LIVE** แล้วกด **Run on Emulator** กับจอเดียวกันให้ภารกิจตัดสิน (ภารกิจตัดสินบน Emulator เพราะบอร์ดที่จับคู่ส่งใต้ `dev/` ก่อน Scene 0.7.4) <!-- emu-ok: pairing before Scene 0.7.4 -->
+  1) ลงบอร์ด reTerminal: กด **Program to Device** กับจอที่ปรับแล้ว รอป้าย **LIVE** แล้วกด **Run on Emulator** กับจอเดียวกันให้ภารกิจตัดสิน (ภารกิจตัดสินบน Emulator เพราะบอร์ดที่จับคู่ส่งใต้ `dev/`) <!-- emu-ok: c ภารกิจตัดสินบน Emulator เพราะบอร์ดที่จับคู่ส่งใต้ dev/ -->
   2) ทำข้อ 5–7 ของกิจกรรม 1 ซ้ำ (**ส่งสถานะ** และ **ใช้ ×N**) แล้วกด **เริ่ม** ภารกิจเดิมอีกครั้ง
   3) ระหว่างภารกิจ ถ่ายวิดีโอ 10 วินาทีตอนจอเปลี่ยนเป็นเตือน (ใช้ในคลิป)
   4) เขียนหลักฐานข้อ 10–13 ว่าแต่ละข้อพิสูจน์ด้วยอะไรตอนรัน และตรวจ 13 ข้อทั้งสองครั้งบน Scene รุ่นเดียวกัน
+
+     <img src="../../slides/img/guide/mission_tab_pass.webp" alt="หน้าต่าง Scene แท็บภารกิจขึ้นผ่านครบทุกข้อ" width="720">
+
+     *หลักฐานที่ 1: แท็บภารกิจ (มุมขวาล่าง) ขึ้นผ่าน*
+
+     <img src="../../slides/img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ BENTO App ข้อ 1 ถึง 9 ผลจากโค้ด ข้อ 10 ถึง 13 ตรวจตอนรัน" width="480">
+
+     *หลักฐานที่ 2: รายงาน 13 ข้อ ข้อ 10–13 ต้องพิสูจน์ตอนรัน*
+
+     **ทายก่อน:** ตัวอย่างดิบไม่ผ่านข้อ 1 จนกว่าจะวาง 5 บรรทัด ข้อ 2 (topic ต่อสตริง) และข้อ 7 (`username=` กับ `password=` แบบระบุชื่อ) ไม่ผ่านทั้งก่อนและหลังวาง โค้ดสองแบบนี้ถูกต้อง ตัวตรวจ Scene รุ่นนี้ยังไม่รู้จัก
+
+     <img src="../../slides/img/steps/s10/s10-crop-dots-check12.webp" alt="รายงานตรวจ เลข 1 ที่ข้อ 1 FAIL เลข 2 ที่ข้อ 2 FAIL" width="640">
+
+     *① ไม่มีบรรทัด `PLC_HOST` ข้อ 1 ไม่ผ่านจนกว่าจะวาง 5 บรรทัด ② หัวข้อที่ต่อสตริง ตัวตรวจอ่านไม่ได้ ข้อ 2 ไม่ผ่าน*
+
 - **ควรเห็น:** ภารกิจตัดสินซ้ำกับจอที่ปรับแล้ว และเทียบผลกับก่อนแก้ได้ (บอร์ดมีปัญหา: ใช้ Emulator ได้ครบ)
 - **ผ่านเมื่อ:** ผลภารกิจหลังแก้ไม่แย่ลงกว่าก่อนแก้ (ผ่านเหมือนเดิม หรืออธิบายจากค่าตอนตัดสินว่าไม่ผ่านเพราะอะไร) มีผลตรวจ 13 ข้อสองครั้ง ก่อนและหลังแก้ และมีหลักฐานข้อ 10–13 อย่างน้อย 3 ข้อ
 - **ติดขัด:** ภารกิจเคยผ่านแต่ตอนนี้ไม่ผ่าน แปลว่าการแก้ไปลบส่วนที่ส่งคำเตือน ให้เทียบโค้ดนอกบรรทัดเครื่องหมายของ Studio
@@ -306,29 +417,48 @@
 - [ ] **ด่าน 2** ตาราง 3 แถวของค่า PLC การ์ดกับแผง ÷10 ต่างกันไม่เกิน 0.1 (กิจกรรม 2)
 - [ ] **ด่าน 3** ภาพจอก่อน/หลังแก้ ผลตรวจครั้งที่สองไม่มีข้อไหนแย่ลง และภารกิจเดิมตัดสินซ้ำกับจอใหม่ (กิจกรรม 4 และงานรวม)
 
+<img src="../../slides/img/steps/s10/s10-crop-pass-fail.webp" alt="การ์ดภารกิจผ่านคู่กับการ์ดไม่ผ่านของภารกิจเดียวกัน" width="760">
+
+*ด่าน 1 ต้องมีทั้งสองการ์ด: ผ่าน (ซ้าย) และไม่ผ่านหลังแก้ชื่อ (ขวา)*
+
 ติดเกิน 5 นาที อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้าสไลด์ ถามเพื่อนข้าง ๆ แล้วค่อยเรียกโค้ช ข้อไหนยังไม่ผ่าน โค้ชเขียน "ไปต่อ 1 ข้อ" ให้หนึ่งบรรทัด **แฟ้มหลักฐานของคาบนี้ 3 ชิ้น:** ภาพการ์ดภารกิจ (ผ่านและไม่ผ่าน) ตาราง 3 แถวของค่า PLC และภาพจอก่อน/หลังพร้อมผลตรวจ 13 ข้อสองครั้ง (ปิดชื่อบอร์ดและ IP ด้วยกล่องทึบ)
 
 ### ผสมจริง + จำลอง ขั้น B: บอร์ดจริงสั่งอุปกรณ์จำลอง
 - **เป้า:** เห็นว่าบอร์ดจริงสั่ง PLC จำลองได้ และ Scene เป็นคนตัดสิน
 - **ทำ:** ใช้ภารกิจของกลุ่มจากสนามของฉัน (เช่น `auto_fill` ที่เติมถังผ่าน PLC จำลอง อ่านใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-farm-scene-mid`) เขียน 3 บรรทัด: ใครสั่ง ใครทำ ใครตัดสิน
 - **ผ่านเมื่อ:** ตอบครบ 3 บรรทัด และแนบภาพการ์ดผลของภารกิจ (ผ่านหรือไม่ผ่านก็ได้ พร้อมค่าตอนตัดสิน)
+
+  <img src="../../slides/img/steps/s10/s10-crop-farm-plc.webp" alt="หน้าต่าง Scene ระบบฟาร์มผัก มีแผงรีจิสเตอร์ PLC จำลอง" width="640">
+
+  *PLC จำลองของฟาร์มผัก*
+
 - **อ่านต่อ:** [ผสมจริง + จำลอง](../../tracks/HYBRID_th.md)
 
 ### สนามของฉัน: ภารกิจของกลุ่มบน reTerminal
 - **เป้า:** ภารกิจของกลุ่มตัวเอง (ไม่ใช่ภารกิจตัวอย่างของโค้ช) ผ่านบน reTerminal ที่จับคู่แล้ว
 - **ทำ:** ทำครบ 4 ขั้นในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md) กับตัวอย่างระดับกลางของกลุ่ม (ลง reTerminal ด้วย Program to Device ภารกิจตัดสินบน Emulator) ใช้วิธีของกิจกรรม 1 ถ้าไม่ผ่าน อ่านบรรทัด **ค่าตอนตัดสิน** แล้วแก้ `on_<id ของภารกิจ>()` ทีละจุด
 
-  <img src="../../slides/img/course/myscene-2.webp" alt="แผงต่อบอร์ดขึ้นบอร์ด bento-mc-mid เลข 2 และแท็บภารกิจขึ้น ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที เลข 3" width="640">
-
-  *② บอร์ดของเราขึ้นในแผงต่อบอร์ด ③ ผลของภารกิจ ภาพจาก BENTO Scene 0.6.9 ภารกิจ curtain_stop*
-
 - **ผ่านเมื่อ:** ภาพแท็บภารกิจของกลุ่มขึ้น **ผ่าน** หรือขึ้น **ไม่ผ่าน** พร้อมคำอธิบายจากบรรทัด **ค่าตอนตัดสิน** ว่าตกเพราะอะไร
 - **ติดขัด:** กลุ่ม C และ D ไม่มีภารกิจ Modbus ใช้ภารกิจในตารางของหน้าสนามของฉันได้เลย
 
 ### ความสามารถเพิ่มเติม (ไม่บังคับ)
 - **เพิ่มเติม 1: ตัวจำลองอุปกรณ์** กดปุ่ม **ตัวจำลองอุปกรณ์** ท้ายแถบสถานะ ติ๊ก **แสดงภาพและการ์ด AI ที่ส่งมาทาง MQTT** หาป้ายที่มีผล AI ในระบบของสายตัวเอง อ่านแท็ก **จำลอง / ทดสอบ / ลิงก์ยังไม่ยืนยัน** แล้วอธิบายว่าทำไมผล AI ที่มาทาง MQTT ธรรมดายังเชื่อไม่ได้เต็มที่ ปิดสวิตช์เมื่อเสร็จ
+
+  <img src="../../slides/img/guide/l22_switch.webp" alt="สวิตช์ แสดงภาพและการ์ด AI ที่ส่งมาทาง MQTT ถูกติ๊กอยู่" width="560">
+
+  *สวิตช์ของเพิ่มเติม 1*
+
 - **เพิ่มเติม 2: กฎสถานะของชิ้น** ทำสำเนาระบบตามกิจกรรมทางเลือกข้อ 1 (ระบบที่มากับแอปบันทึกได้เป็นสำเนาเท่านั้น) เข้าโหมด **สร้าง** (แป้น B) เลือกชิ้นหนึ่ง ใส่กฎ เช่น `ระดับ ≥ 90 → แดง` กด ดูตัวอย่าง แล้ว + เพิ่มเงื่อนไข บันทึกด้วย Cmd+S (Windows: Ctrl+S) แล้วอธิบายว่ากฎเปลี่ยนแค่สี ส่วนเสียงเตือนจริงมาจากหัวข้อ **เตือน** ของชิ้นและปุ่มกระดิ่ง **สำเนามีคำนำหน้าหัวข้อของตัวเอง** บอร์ดต้องคัดลอก 5 บรรทัดและจับคู่ใหม่
-- **เพิ่มเติม 3: ภารกิจยาก** สายฟาร์มลอง `fail_safe_soil` (เซนเซอร์ดินไม่ส่งข้อมูล ต้องหยุดรดน้ำ) กับ [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) ส่วนสายโรงงานลอง ม่านแสง ซ้ำที่ ×1 และ ×10 แล้วเทียบผล (สองตัวอย่างนี้อ่านใน Emulator เท่านั้น `fail_safe_soil` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-farm-scene-mid` ส่วนม่านแสง ผลตัดสิน: โค้ชเฉลยบนจอ)
+
+  <img src="../../slides/img/guide/l23_rule_preview_b31.webp" alt="กฎ ระดับ มากกว่าเท่ากับ 90 เปลี่ยนเป็นแดง มีปุ่มดูตัวอย่าง และข้อความ แค่เปลี่ยนสี ไม่เตือน" width="360">
+
+  *กฎเปลี่ยนแค่สี ไม่เตือน*
+
+  <img src="../../slides/img/guide/l23_lamp_alarm.webp" alt="หน้าต่าง Scene สำเนาระบบของฉัน" width="640">
+
+  *สำเนาระบบมีคำนำหน้าหัวข้อของตัวเอง (ดูแผงต่อบอร์ด)*
+
+- **เพิ่มเติม 3: ภารกิจยาก** สายฟาร์มลอง `fail_safe_soil` (เซนเซอร์ดินไม่ส่งข้อมูล ต้องหยุดรดน้ำ) กับ [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) ส่วนสายโรงงานลอง ม่านแสง ซ้ำที่ ×1 และ ×10 แล้วเทียบผล (สองตัวอย่างนี้อ่านใน Emulator เท่านั้น `fail_safe_soil` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-farm-scene-mid` ส่วนม่านแสง ผลตัดสิน: รันเองแล้วจด)
 - **เพิ่มเติม 4: Eva Kit ดูภารกิจ** จับคู่ Eva Kit ตามความสามารถเพิ่มเติม 1 ของคาบ 9 แล้วรันตัวอย่าง basic ของสายตัวเองบน Eva Kit (เลือกตัวที่ขึ้นในช่องค้นหาของ Eva ยกเว้น `hmi-farm-scene-basic` กับ `hmi-healthcare-scene-basic` ที่ซ่อนบน Eva และ `hmi-industry-scene-basic` ที่ต้องเปิดด้วยลิงก์) ดูว่าภารกิจนับข้อความจากบอร์ดไหน บอร์ดมีปัญหา: ทำใน Emulator
 - **ลองต่อเอง:** [`aiot-s04-16-swipe-scroll-focus`](https://ide.bentoedge.com/?example=aiot-s04-16-swipe-scroll-focus) ปัด เลื่อน และโฟกัสบนจอสัมผัส กด **Open in Python** แล้ว **Program to Device** ลง Eva Kit (บอร์ดมีปัญหา: **Run on Emulator**) จดว่าจอตอบการปัดกับการแตะต่างกันอย่างไร
 
@@ -370,6 +500,10 @@
 ```
 s10 | กิจกรรม _/5 | มั่นใจ _/5 | ภารกิจ ____ ผล ____ | 13 ข้อ: PASS _ FAIL _ | ติด: ________ | คาบหน้าจะลอง: ________
 ```
+
+<img src="../../slides/img/steps/s10/s10-crop-dots-summary.webp" alt="เลข 1 ที่การ์ดภารกิจ เลข 2 ที่หัวรายงานตรวจ" width="760">
+
+*① เติม `ภารกิจ ____ ผล ____` จากการ์ดภารกิจ ② นับ `13 ข้อ: PASS _ FAIL _` จากรายงานตรวจ*
 
 ## 8. ติดขัด?
 
