@@ -970,8 +970,7 @@ D <code>json.loads(m[1])</code> → แปลงข้อความจาก E
 <div class="credit"><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a> ฟังก์ชัน draw() หลักเดียวกับ SIM / LIVE / LOST ของคาบ 6</div>
 </div>
 <div class="c40">
-<div class="shot"><img src="img/steps/s07/s07-p31-stale.webp" alt="จอ reTerminal ตอนข้อมูลขาด: ข้อความ ข้อมูลขาด ไปดูที่หน้างาน ปุ่มรับทราบ และค่าล่าสุดเมื่อ 10 วินาทีก่อน" style="height:300px;width:auto;border-radius:6px" /></div>
-<div class="credit">ในภาพเป็นโต๊ะ eva-07 ของคุณใช้เลขโต๊ะตัวเอง</div>
+<div class="shot"><img src="img/steps/s07/s07-p31-stale.webp" alt="จอ reTerminal ตอนข้อมูลขาด: ข้อความ ข้อมูลขาด ไปดูที่หน้างาน ปุ่มรับทราบ ค่าล่าสุดเมื่อ 12 วินาทีก่อน และบรรทัด ค่าขาด รอ eva-00" style="height:300px;width:auto;border-radius:6px" /></div>
 </div>
 </div>
 </section>
@@ -1056,8 +1055,8 @@ D <code>json.loads(m[1])</code> → แปลงข้อความจาก E
 <g><animateMotion dur="4s" repeatCount="indefinite" path="M105 74 V100 H315 V74 M315 74 L260 130 L260 194 L315 250 L220 282 L105 282"/><circle r="8" fill="#ef6c00" /></g>
 </svg>
 </div>
-<div class="shot"><img src="img/steps/s07/s07-p32-gap.webp" alt="ค่าจำลองจาก Scene ทดสอบ ไม่ใช่ค่าใหม่จากผู้เรียน: จอ reTerminal บน Emulator ป้าย LIVE ค่า 72 % และบรรทัด รับค่าจาก eva-07 อยู่" style="max-height:210px" /></div>
-<div class="credit">ตัวอย่างจอ reTerminal ที่ขึ้น LIVE ค่ามาจาก Scene ทดสอบ ไม่ใช่บอร์ด Eva จริง และไม่ใช่ค่าใหม่จากผู้เรียน</div>
+<div class="shot"><img src="img/steps/s07/s07-p32-gap.webp" alt="ค่าจากโปรแกรมทดสอบ ไม่ใช่ค่าใหม่จากผู้เรียน: จอ reTerminal บน Emulator ป้าย LIVE ค่า 72 % และบรรทัด รับค่าจาก eva-00 อยู่" style="max-height:210px" /></div>
+<div class="credit">ตัวอย่างจอ reTerminal ที่ขึ้น LIVE ค่ามาจากโปรแกรมทดสอบ ไม่ใช่บอร์ด Eva จริง และไม่ใช่ค่าใหม่จากผู้เรียน</div>
 <div class="tip">ฝั่ง Eva แก้ให้ครบ 4 จุด: <code>return</code> บรรทัด 76, บรรทัด 276 <code>level, call = v</code>, บรรทัด 281 <code>send(level, call)</code> และ <code>send()</code> บรรทัด 247–249</div>
 </div>
 </div>
