@@ -1144,7 +1144,7 @@ B `seg_cnt.text(str(presses))` → เลข กดไปแล้ว (ครั
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/act2b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่ม USER BTN1 (SW2) เลข 9 แผ่น CAPSENSE BTN0 บน Eva Kit" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s03/act2b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -1152,6 +1152,21 @@ B `seg_cnt.text(str(presses))` → เลข กดไปแล้ว (ครั
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 ของจริงขึ้นจอ: ปุ่มและแผ่นสัมผัส (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act2b-3.webp" alt="เลข 8 ปุ่ม USER BTN1 (SW2) บน Eva Kit ตัวอักษร A จอ (BENTO Emulator) ป้าย USER Button 1 ขึ้น PRESSED เลข 9 แผ่น CAPSENSE BTN0 ตัวอักษร B ป้าย CapSense BTN0 ขึ้น PRESSED" style="max-height:360px"></div>
+<div class="credit">ภาพบอร์ด Eva Kit และจอผลจาก BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 7">
 <li><span>ที่<b>บอร์ด</b> กด <b>USER BTN 1</b> ดูป้าย <b>PRESSED / Released</b></span></li>
 <li><span>ที่<b>บอร์ด</b> แตะแผ่น CAPSENSE (บนจอชื่อ CapSense BTN0) ดูป้าย <b>PRESSED / Released</b></span></li>
 </ol>

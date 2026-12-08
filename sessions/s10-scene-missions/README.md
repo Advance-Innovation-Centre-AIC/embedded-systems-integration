@@ -1355,7 +1355,7 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
 **41.** ใน **BENTO IDE** พิมพ์ 2 บรรทัดทับ: `import mqtt` และ `print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))`
 
-<img src="../../slides/img/steps/s10/st-rt_two-41.webp" alt="ช่องโค้ดที่จะพิมพ์ 2 บรรทัด เลข 41" width="560">
+<img src="../../slides/img/steps/s10/st-rt_two-41.webp" alt="ช่องโค้ดหลังพิมพ์ 2 บรรทัด import mqtt และ print mqtt.pair เลข 41" width="560">
 
 **42.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device**
 
@@ -1411,9 +1411,9 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
 **55.** ที่เครื่อง **reTerminal** กดปุ่ม **F1** ค้างไว้ ดูจอและชิ้นใน Scene
 
-<img src="../../slides/img/steps/s10/st-rt_f1-55.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 55" width="560">
+<img src="../../slides/img/steps/s10/st-rt_f1-55.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 55 ตัวอักษร A คำว่า linked ตัวอักษร B ชิ้น reTerminal ใน Scene ปุ่ม F1 เป็น 1" width="560">
 
-*ภาพจาก BENTO IDE, BENTO Scene, จอ reTerminal · ภาพช่องโค้ดตอนมีโค้ดตัวอย่างอยู่ · ยังไม่มีภาพตอนพิมพ์ 2 บรรทัดแล้ว · ภาพจากการลองบน Eva Kit ของเราขึ้นชื่อ bento-rt-board · ภาพจากการลองบน Eva Kit · id ในช่องค้นหาของภาพเป็นตัวอย่างหนึ่ง ใช้ id ของเรา · จอตอนกดปุ่มจริงที่ตัวเครื่อง*
+*ภาพจาก BENTO IDE, BENTO Scene, จอ reTerminal · ข้อ 40 เป็นช่องโค้ดตอนมีโค้ดตัวอย่างอยู่ ข้อ 41 เป็น 2 บรรทัดที่พิมพ์แล้ว (ใส่รหัสและ IP ของคุณแทนข้อความไทย) · ภาพจากการลองบน Eva Kit ของเราขึ้นชื่อ bento-rt-board · ภาพจากการลองบน Eva Kit · id ในช่องค้นหาของภาพเป็นตัวอย่างหนึ่ง ใช้ id ของเรา · จอตอนกดปุ่มจริงที่ตัวเครื่อง*
 
 - **ควรเห็น:** หลังข้อ 55 จอ reTerminal ขึ้น **linked** ชิ้น **reTerminal ของคุณ** ใน Scene ขึ้น ปุ่ม F1 **1** และ ไฟ USR **1**
 

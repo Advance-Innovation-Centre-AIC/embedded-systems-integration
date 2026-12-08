@@ -1851,7 +1851,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) และลองต่อเอง (ต่อ 2)
 
 <div class="tip" style="font-size:.66em"><b>Program to Device มี 3 ขั้น</b> กดปุ่ม › <b>Replace</b> ถ้า IDE ถาม › <b>OK</b> ที่ <b>Upload Successful</b> (Eva Kit ภาพข้อ 34–36 ส่วน reTerminal ไม่ถาม <b>Replace</b>)</div>
-<div style="display:flex;gap:8px;justify-content:center;align-items:center"><img src="img/steps/s10/rb-33.webp" alt="ปุ่ม Program to Device" style="max-height:105px;max-width:32%"><img src="img/steps/s10/rb-34.webp" alt="ปุ่ม Replace" style="max-height:105px;max-width:32%"><img src="img/steps/s10/rb-35.webp" alt="ปุ่ม OK ของ Upload Successful" style="max-height:105px;max-width:32%"></div>
+<div style="display:flex;gap:8px;justify-content:center;align-items:center"><img src="img/steps/s10/rb-34.webp" alt="ปุ่ม Program to Device" style="max-height:105px;max-width:32%"><img src="img/steps/s10/rb-35.webp" alt="ปุ่ม Replace" style="max-height:105px;max-width:32%"><img src="img/steps/s10/rb-36.webp" alt="ปุ่ม OK ของ Upload Successful" style="max-height:105px;max-width:32%"></div>
 
 ---
 
@@ -2204,12 +2204,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> กดการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s10/st-rt_card-38.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 38"></li>
 <li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> มุมขวาบน กด <b>×</b></span><img src="img/steps/s10/st-rt_close-39.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 39"></li>
 <li><span>ใน <b>BENTO IDE</b> ช่องโค้ด เลือกทั้งหมดด้วย Ctrl+A (Mac: Cmd+A)</span><img src="img/steps/s10/st-rt_all-40.webp" alt="ช่องโค้ดของ BENTO IDE เลข 40"></li>
-<li><span>ใน <b>BENTO IDE</b> พิมพ์ 2 บรรทัดทับ: <code>import mqtt</code> และ <code>print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))</code></span><img src="img/steps/s10/st-rt_two-41.webp" alt="ช่องโค้ดที่จะพิมพ์ 2 บรรทัด เลข 41"></li>
+<li><span>ใน <b>BENTO IDE</b> พิมพ์ 2 บรรทัดทับ: <code>import mqtt</code> และ <code>print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))</code></span><img src="img/steps/s10/st-rt_two-41.webp" alt="ช่องโค้ดหลังพิมพ์ 2 บรรทัด import mqtt และ print mqtt.pair เลข 41"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ช่องโค้ดเหลือ 2 บรรทัด</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO IDE · ภาพช่องโค้ดตอนมีโค้ดตัวอย่างอยู่ · ยังไม่มีภาพตอนพิมพ์ 2 บรรทัดแล้ว</div>
+<div class="credit">ภาพจาก BENTO IDE · ข้อ 40 เป็นช่องโค้ดตอนมีโค้ดตัวอย่างอยู่ ข้อ 41 เป็น 2 บรรทัดที่พิมพ์แล้ว (ใส่รหัสและ IP ของคุณแทนข้อความไทย)</div>
 
 ---
 
@@ -2286,12 +2286,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <ol class="steps" style="counter-reset:st 52">
 <li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b> อีกครั้ง</span><img src="img/steps/s10/st-rt_ptd-53.webp" alt="ปุ่ม Program to Device เลข 53"></li>
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s10/st-upok-54.webp" alt="ปุ่ม OK ของ Upload Successful เลข 54" style="max-height:140px"></li>
-<li><span>ที่เครื่อง <b>reTerminal</b> กดปุ่ม <b>F1</b> ค้างไว้ ดูจอและชิ้นใน Scene</span><img src="img/steps/s10/st-rt_f1-55.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 55" style="max-height:130px"></li>
+<li><span>ที่เครื่อง <b>reTerminal</b> กดปุ่ม <b>F1</b> ค้างไว้ ดูจอและชิ้นใน Scene</span><img src="img/steps/s10/st-rt_f1-55.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 55 ตัวอักษร A คำว่า linked ตัวอักษร B ชิ้น reTerminal ใน Scene ปุ่ม F1 เป็น 1" style="max-height:130px"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้น <b>linked</b> ปุ่ม F1 ติด</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO IDE, จอ reTerminal · จอตอนกดปุ่มจริงที่ตัวเครื่อง</div>
+<div class="credit">ภาพจาก BENTO IDE, จอ reTerminal และชิ้นใน BENTO Scene ตอนกดปุ่มจริงที่ตัวเครื่อง</div>
 
 ---
 
