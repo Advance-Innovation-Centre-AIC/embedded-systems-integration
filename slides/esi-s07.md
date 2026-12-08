@@ -236,7 +236,7 @@ Embedded Systems Integration คาบ 7 / 15
 ## สายโซ่ของวันนี้: Eva Kit → broker → reTerminal และ PLC
 
 <div class="fig">
-<svg viewBox="0 0 1100 460" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:400px" role="img" aria-label="สายโซ่ของคอร์ส I/O ไป Eva Kit ไปจอ reTerminal แล้วไป BENTO Scene วันนี้ทำสามกล่องแรก Eva Kit ส่งค่าทาง MQTT ผ่าน broker.bentoedge.com ไป reTerminal reTerminal ส่งคำรับทราบกลับ และถาม PLC ด้วย Modbus TCP">
+<svg viewBox="0 0 1100 460" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:350px" role="img" aria-label="สายโซ่ของคอร์ส I/O ไป Eva Kit ไปจอ reTerminal แล้วไป BENTO Scene วันนี้ทำสามกล่องแรก Eva Kit ส่งค่าทาง MQTT ผ่าน broker.bentoedge.com ไป reTerminal reTerminal ส่งคำรับทราบกลับ และถาม PLC ด้วย Modbus TCP">
 <rect x="10" y="2" width="790" height="56" rx="12" fill="#f4f8fc" stroke="#124e78" stroke-width="2" stroke-dasharray="6 5"/>
 <g font-size="15" font-weight="700" text-anchor="middle">
 <rect x="20" y="10" width="230" height="40" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2.5"/><text x="135" y="36" fill="#e65100">I/O ลูกบิด แผ่นสัมผัส</text>
@@ -280,7 +280,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="credit">Eva Kit ใช้ TLS พอร์ต 8886 reTerminal ไม่มี TLS จึงใช้พอร์ต 1884 (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) client id ต้องไม่ซ้ำกันในบัญชีเดียว ซ้ำเมื่อไร broker เตะตัวเก่าออก รายละเอียดโบรกเกอร์ห้องเรียนอยู่ในคาบ 5 และ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
 
-<img src="img/steps/s07/s07-p06-chain.webp" alt="ซ้าย: จอ Eva Kit ส่งค่า ขวา: จอ reTerminal รับค่ามาแสดงและมีปุ่มรับทราบ" style="height:190px;width:auto;border-radius:6px">
+<img src="img/steps/s07/s07-p06-chain.webp" alt="ซ้าย: จอ Eva Kit ส่งค่า ขวา: จอ reTerminal รับค่ามาแสดงและมีปุ่มรับทราบ" style="height:185px;width:auto;border-radius:6px">
 
 ---
 
@@ -309,17 +309,20 @@ Embedded Systems Integration คาบ 7 / 15
 <p style="font-size:.85em;margin:.2em 0 .1em">คาบ 1 เรากด ถังน้ำต่ำ แล้วปั๊ม P-2 หยุดเองที่ 60 % ทั้งที่ Coil 1 ยังเป็น 1 เพราะ PLC ตัดสินเอง Modbus TCP ถามหนึ่งครั้ง ตอบหนึ่งครั้ง ฝ่ายถามคือ reTerminal</p>
 
 <div class="cards anim-in" style="gap:14px;margin-top:.5em">
-<div class="card" style="background:#fff;color:#263238;border:3px solid #ef6c00;font-size:.98em"><svg viewBox="0 0 120 90" style="height:90px;width:auto;display:block;margin:0 auto"><rect x="30" y="10" width="60" height="70" rx="10" fill="#eceff1" stroke="#455a64" stroke-width="3"/><g><animateTransform attributeName="transform" type="rotate" values="-20 60 60;20 60 60;20 60 60;-20 60 60;-20 60 60" keyTimes="0;0.1;0.5;0.6;1" dur="4s" repeatCount="indefinite"/><rect x="54" y="18" width="12" height="44" rx="6" fill="#ef6c00"/></g></svg><b style="color:#e65100">Coil</b>สวิตช์ที่โยกได้<br>1 บิต อ่าน <b style="display:inline;font-size:1em">FC1</b> เขียน <b style="display:inline;font-size:1em">FC5</b><br><code>1 pump_run</code></div>
-<div class="card" style="background:#fff;color:#263238;border:3px solid #2e7d32;font-size:.98em"><svg viewBox="0 0 120 90" style="height:90px;width:auto;display:block;margin:0 auto"><circle cx="60" cy="45" r="30" fill="#c8e6c9" stroke="#455a64" stroke-width="3"/><g><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/><circle cx="60" cy="45" r="20" fill="#2e7d32"/></g></svg><b style="color:#2e7d32">Discrete input</b>ไฟแสดง ดูได้อย่างเดียว<br>1 บิต อ่าน <b style="display:inline;font-size:1em">FC2</b> เขียนไม่ได้<br><code>2 tank_high</code></div>
-<div class="card" style="background:#fff;color:#263238;border:3px solid #1565c0;font-size:.98em"><svg viewBox="0 0 120 90" style="height:90px;width:auto;display:block;margin:0 auto"><path d="M20 72 A40 40 0 0 1 100 72" fill="none" stroke="#455a64" stroke-width="5"/><g><animateTransform attributeName="transform" type="rotate" values="-60 60 72;40 60 72;-60 60 72" dur="4s" repeatCount="indefinite"/><path d="M60 72 V38" stroke="#1565c0" stroke-width="5"/></g><circle cx="60" cy="72" r="6" fill="#1565c0"/></svg><b style="color:#1565c0">Input register</b>หน้าปัด อ่านได้อย่างเดียว<br>16 บิต อ่าน <b style="display:inline;font-size:1em">FC4</b> เขียนไม่ได้<br><code>3 tank_level</code></div>
-<div class="card" style="background:#fff;color:#263238;border:3px solid #6a1b9a;font-size:.98em"><svg viewBox="0 0 120 90" style="height:90px;width:auto;display:block;margin:0 auto"><circle cx="60" cy="45" r="32" fill="#ede7f6" stroke="#455a64" stroke-width="3"/><g><animateTransform attributeName="transform" type="rotate" values="0 60 45;90 60 45;90 60 45;0 60 45" keyTimes="0;0.3;0.7;1" dur="4s" repeatCount="indefinite"/><path d="M60 45 V18" stroke="#6a1b9a" stroke-width="6" stroke-linecap="round"/></g></svg><b style="color:#6a1b9a">Holding register</b>ปุ่มหมุนตั้งค่า อ่านและหมุนได้<br>16 บิต อ่าน <b style="display:inline;font-size:1em">FC3</b> เขียน <b style="display:inline;font-size:1em">FC6 / FC16</b><br><code>1 level_sp</code></div>
+<div class="card" style="background:#fff;color:#263238;border:3px solid #ef6c00;font-size:.94em"><svg viewBox="0 0 120 90" style="height:90px;width:auto;display:block;margin:0 auto"><rect x="30" y="10" width="60" height="70" rx="10" fill="#eceff1" stroke="#455a64" stroke-width="3"/><g><animateTransform attributeName="transform" type="rotate" values="-20 60 60;20 60 60;20 60 60;-20 60 60;-20 60 60" keyTimes="0;0.1;0.5;0.6;1" dur="4s" repeatCount="indefinite"/><rect x="54" y="18" width="12" height="44" rx="6" fill="#ef6c00"/></g></svg><b style="color:#e65100">Coil</b>สวิตช์ที่โยกได้<br>1 บิต อ่าน <b style="display:inline;font-size:1em">FC1</b> เขียน <b style="display:inline;font-size:1em">FC5</b><br><code>1 pump_run</code></div>
+<div class="card" style="background:#fff;color:#263238;border:3px solid #2e7d32;font-size:.94em"><svg viewBox="0 0 120 90" style="height:90px;width:auto;display:block;margin:0 auto"><circle cx="60" cy="45" r="30" fill="#c8e6c9" stroke="#455a64" stroke-width="3"/><g><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/><circle cx="60" cy="45" r="20" fill="#2e7d32"/></g></svg><b style="color:#2e7d32">Discrete input</b>ไฟแสดง ดูได้อย่างเดียว<br>1 บิต อ่าน <b style="display:inline;font-size:1em">FC2</b> เขียนไม่ได้<br><code>2 tank_high</code></div>
+<div class="card" style="background:#fff;color:#263238;border:3px solid #1565c0;font-size:.94em"><svg viewBox="0 0 120 90" style="height:90px;width:auto;display:block;margin:0 auto"><path d="M20 72 A40 40 0 0 1 100 72" fill="none" stroke="#455a64" stroke-width="5"/><g><animateTransform attributeName="transform" type="rotate" values="-60 60 72;40 60 72;-60 60 72" dur="4s" repeatCount="indefinite"/><path d="M60 72 V38" stroke="#1565c0" stroke-width="5"/></g><circle cx="60" cy="72" r="6" fill="#1565c0"/></svg><b style="color:#1565c0">Input register</b>หน้าปัด อ่านได้อย่างเดียว<br>16 บิต อ่าน <b style="display:inline;font-size:1em">FC4</b> เขียนไม่ได้<br><code>3 tank_level</code></div>
+<div class="card" style="background:#fff;color:#263238;border:3px solid #6a1b9a;font-size:.94em"><svg viewBox="0 0 120 90" style="height:90px;width:auto;display:block;margin:0 auto"><circle cx="60" cy="45" r="32" fill="#ede7f6" stroke="#455a64" stroke-width="3"/><g><animateTransform attributeName="transform" type="rotate" values="0 60 45;90 60 45;90 60 45;0 60 45" keyTimes="0;0.3;0.7;1" dur="4s" repeatCount="indefinite"/><path d="M60 45 V18" stroke="#6a1b9a" stroke-width="6" stroke-linecap="round"/></g></svg><b style="color:#6a1b9a">Holding register</b>ปุ่มหมุนตั้งค่า อ่านและหมุนได้<br>16 บิต อ่าน <b style="display:inline;font-size:1em">FC3</b> เขียน <b style="display:inline;font-size:1em">FC6 / FC16</b><br><code>1 level_sp</code></div>
 </div>
 
+<div style="display:flex;gap:16px;align-items:flex-start">
+<div style="flex:1">
 <div class="tip">ต่างจากแผงจริงตรงที่ แต่ละชนิดเป็น <b>ตารางแยกกัน</b> และนับที่อยู่จาก 0 ใหม่ทุกตาราง Coil 1 กับ Holding 1 จึงเป็นคนละช่อง ลองซ้ำใน Scene ฟาร์มผัก: ค่าตั้ง Level sp เป็น 950 แล้วดูไฟ ถังสูง จบแล้วคืน Level sp เป็น 600 และสวิตช์ ทำงานปั๊ม เป็น 0 (ถ้าแผงรีจิสเตอร์ว่าง เปิดเซิร์ฟเวอร์ Modbus ตามคาบ 1 กิจกรรม 4)</div>
 
 <div class="credit">คู่มือ BENTO Scene พื้นฐานที่ 5 ตัวอย่างช่องจากฟาร์มผัก</div>
-
-<img src="img/steps/s07/s07-p08-regnames.webp" alt="ตารางจากตัวอย่าง modbus-register-browser คอลัมน์ ชื่อ ชนิดตาราง และที่อยู่ เช่น coil 0 disc 1 hold 0 in 0" style="height:120px;width:auto;border-radius:6px">
+</div>
+<div class="shot" style="margin:.25em 0 0"><img src="img/steps/s07/s07-p08-regnames.webp" alt="ตารางจากตัวอย่าง modbus-register-browser คอลัมน์ ชื่อ ชนิดตาราง และที่อยู่ เช่น coil 0 disc 1 hold 0 in 0" style="height:150px;width:auto;border-radius:6px"></div>
+</div>
 
 ---
 
@@ -602,7 +605,7 @@ Embedded Systems Integration คาบ 7 / 15
 ## กรอบ Modbus TCP 12 ไบต์: "ตั้งระดับ 75 %" หน้าตาแบบนี้
 
 <div class="fig">
-<svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:360px" role="img" aria-label="คำขอเขียน Holding 1 เป็น 750 สิบสองไบต์ MBAP เจ็ดไบต์ PDU ห้าไบต์ PLC ทวนกลับครบ หรือตอบ 86 ตามด้วยรหัสข้อยกเว้น">
+<svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:310px" role="img" aria-label="คำขอเขียน Holding 1 เป็น 750 สิบสองไบต์ MBAP เจ็ดไบต์ PDU ห้าไบต์ PLC ทวนกลับครบ หรือตอบ 86 ตามด้วยรหัสข้อยกเว้น">
 <rect x="20" y="24" width="606" height="34" rx="8" fill="#ede7f6"/><text x="323" y="47" font-size="17" font-weight="700" fill="#4527a0" text-anchor="middle">MBAP header 7 ไบต์ (หัวของ TCP)</text>
 <rect x="634" y="24" width="446" height="34" rx="8" fill="#fff3e0"/><text x="857" y="47" font-size="17" font-weight="700" fill="#e65100" text-anchor="middle">PDU 5 ไบต์ (ตัวคำสั่ง)</text>
 <g font-family="monospace" font-size="26" font-weight="700" text-anchor="middle">
@@ -1172,13 +1175,20 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 </svg>
 </div>
 
+<div class="cols">
+<div>
+
 ควรเห็น Eva ส่งค่าทุก 2 วินาที พอถอดสาย อายุของค่าล่าสุดเพิ่มขึ้นเรื่อย ๆ จนเกิน STALE_MS แล้วจอเปลี่ยนเป็น "ข้อมูลขาด"
 
 <div class="tip"><b>มูลค่าของจอ</b> ช่างกะดึกของโรงสูบน้ำ SME มองจอ reTerminal เพื่อรู้ว่าตัวเลขยังสดไหม จอที่ขึ้น "ข้อมูลขาด" ทันทีที่ PLC หรือ Eva Kit เงียบ ทำให้ไม่ตัดสินใจจากเลขเก่า และเรียกซ่อมได้เร็วกว่าจอที่ค้างเลขเดิมแล้วดูเหมือนปกติ</div>
 
 <div class="credit"><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a> ฟังก์ชัน draw() หลักเดียวกับ SIM / LIVE / LOST ของคาบ 6</div>
 
-<img src="img/steps/s07/s07-p31-stale.webp" alt="จอ reTerminal ตอนข้อมูลขาด: ข้อความ ข้อมูลขาด ไปดูที่หน้างาน ปุ่มรับทราบ และค่าล่าสุดเมื่อ 10 วินาทีก่อน" style="height:230px;width:auto;border-radius:6px">
+</div>
+<div class="c40">
+<div class="shot"><img src="img/steps/s07/s07-p31-stale.webp" alt="จอ reTerminal ตอนข้อมูลขาด: ข้อความ ข้อมูลขาด ไปดูที่หน้างาน ปุ่มรับทราบ และค่าล่าสุดเมื่อ 10 วินาทีก่อน" style="height:300px;width:auto;border-radius:6px"></div>
+</div>
+</div>
 
 ---
 
@@ -1267,7 +1277,7 @@ for i in range(6):       # อ่านที่ค้าง ไม่เกิ�
 <g><animateMotion dur="4s" repeatCount="indefinite" path="M105 74 V100 H315 V74 M315 74 L260 130 L260 194 L315 250 L220 282 L105 282"/><circle r="8" fill="#ef6c00"/></g>
 </svg>
 </div>
-<div class="shot"><img src="img/steps/s07/s07-p32-gap.webp" alt="ค่าจำลองจาก Scene ทดสอบ ไม่ใช่ค่าใหม่จากผู้เรียน: จอ reTerminal บน Emulator ป้าย LIVE ค่า 72 % และบรรทัด รับค่าจาก eva-07 อยู่" style="max-height:230px"></div>
+<div class="shot"><img src="img/steps/s07/s07-p32-gap.webp" alt="ค่าจำลองจาก Scene ทดสอบ ไม่ใช่ค่าใหม่จากผู้เรียน: จอ reTerminal บน Emulator ป้าย LIVE ค่า 72 % และบรรทัด รับค่าจาก eva-07 อยู่" style="max-height:210px"></div>
 <div class="credit">ตัวอย่างจอ reTerminal ที่ขึ้น LIVE ค่ามาจาก Scene ทดสอบ ไม่ใช่บอร์ด Eva จริง และไม่ใช่ค่าใหม่จากผู้เรียน</div>
 <div class="tip">ฝั่ง Eva แก้ให้ครบ 4 จุด: <code>return</code> บรรทัด 76, บรรทัด 276 <code>level, call = v</code>, บรรทัด 281 <code>send(level, call)</code> และ <code>send()</code> บรรทัด 247–249</div>
 </div>
