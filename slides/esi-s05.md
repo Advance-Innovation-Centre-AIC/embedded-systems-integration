@@ -489,8 +489,8 @@ Embedded Systems Integration · คาบ 5 / 15
 <li>ส่งข้อความไป <code>bento/&lt;ชื่อผู้ใช้&gt;/test</code> แล้วไป <code>class/&lt;รหัสรุ่น&gt;/&lt;ชื่อผู้ใช้&gt;/x</code></li>
 <li>ส่งไป <code>class/&lt;รหัสรุ่น&gt;/x</code> (ไม่มีชื่อผู้ใช้ของเรา)</li>
 </ol>
-<div class="shot"><img src="img/dots/s05/topic-own-hash.webp" alt="แถว bento/user07/# เท่ากับทุกข้อความของตัวเราเอง" style="max-height:110px"></div>
-<div class="credit">ภาพจากตัวอย่าง aiot-s10-01-topic-design (กิจกรรม 2) ไม่ใช่ MQTT Explorer: ความหมายของ topic ที่ subscribe ในขั้น 3 · หน้าจอ MQTT Explorer โค้ชเปิดให้ดูบนจอในห้อง (ไม่แสดงรหัสผ่าน)</div>
+<div class="shot"><img src="img/dots/s05/topic-own-hash.webp" alt="แถว bento/&lt;ชื่อผู้ใช้&gt;/# เท่ากับทุกข้อความของตัวเราเอง (ชื่อผู้ใช้ปิดด้วยแถบดำ)" style="max-height:110px"></div>
+<div class="credit">ภาพจากตัวอย่าง aiot-s10-01-topic-design (กิจกรรม 2) ไม่ใช่ MQTT Explorer: ความหมายของ topic ที่ subscribe ในขั้น 3 (แถบดำคือชื่อผู้ใช้ ของคุณคือ <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code>) · หน้าจอ MQTT Explorer โค้ชเปิดให้ดูบนจอในห้อง (ไม่แสดงรหัสผ่าน)</div>
 
 ---
 
@@ -659,8 +659,8 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 
 <div class="think"><b>ทายก่อนส่ง:</b> ส่งข้อความที่ไม่ใช่ JSON ไปที่บอร์ด โปรแกรมจะตายไหม</div>
 
-<div class="shot"><img src="img/dots/s05/cmd-last.webp" alt="จอรอคำสั่ง topic ที่เฝ้าอยู่ และคำสั่งล่าสุดที่ได้รับ count" style="max-height:260px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s10-04-subscribe-command</div>
+<div class="shot"><img src="img/dots/s05/cmd-last.webp" alt="จอรอคำสั่ง topic ที่เฝ้าอยู่ bento/&lt;ชื่อผู้ใช้&gt;/command (ชื่อผู้ใช้ปิดด้วยแถบดำ) และคำสั่งล่าสุดที่ได้รับ count" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s10-04-subscribe-command · แถบดำคือชื่อผู้ใช้ ของคุณคือ <code>bento/&lt;ชื่อผู้ใช้&gt;/command</code></div>
 
 ---
 
@@ -686,8 +686,8 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 
 ## กิจกรรม 4 ขั้น 1: รับคำสั่งกลับจากโน้ตบุ๊ก (ต่อ 2)
 
-<div class="shot"><img src="img/dots/s05/cmd-topic.webp" alt="ช่อง topic ที่เฝ้าอยู่ bento/user07/command" style="max-height:160px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · topic ที่ส่งจาก MQTT Explorer ต้องตรงกับบรรทัดเขียวนี้ทุกชั้น</div>
+<div class="shot"><img src="img/dots/s05/cmd-topic.webp" alt="ช่อง topic ที่เฝ้าอยู่ bento/&lt;ชื่อผู้ใช้&gt;/command (ชื่อผู้ใช้ปิดด้วยแถบดำ)" style="max-height:160px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · topic ที่ส่งจาก MQTT Explorer ต้องตรงกับบรรทัดเขียวนี้ทุกชั้น (แถบดำคือชื่อผู้ใช้ ของคุณคือ <code>bento/&lt;ชื่อผู้ใช้&gt;/command</code>)</div>
 
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไฟ MQTT ไม่เขียว ตรวจบรรทัด 21 และ 22 หรือ Wi-Fi ปิดพอร์ต 8886 · บอร์ดเงียบ topic ที่ส่งต้องตรงกับ <code>TOPIC_CMD</code> ทุกชั้น และเป็นบัญชีเดียวกัน</div>
 
@@ -783,7 +783,7 @@ while True:
     time.sleep_ms(LOOP_MS)
 ```
 
-<div class="shot"><img src="img/dots/s05/cmd-get-message.webp" alt="จอรอคำสั่ง เลข 1 ที่คำสั่งล่าสุด count" style="max-height:130px"></div>
+<div class="shot"><img src="img/dots/s05/cmd-get-message.webp" alt="จอรอคำสั่ง topic bento/&lt;ชื่อผู้ใช้&gt;/command (ชื่อผู้ใช้ปิดด้วยแถบดำ) เลข 1 ที่คำสั่งล่าสุด count" style="max-height:130px"></div>
 
 </div>
 <div>
