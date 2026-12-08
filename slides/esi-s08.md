@@ -193,14 +193,14 @@ Embedded Systems Integration คาบ 8 จาก 15
 |---|---|---|
 | <img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอ Eva Kit อ่านทุกเซนเซอร์ในคำสั่งเดียว" style="height:36px;filter:none"> | **1 คิดไอเดีย 8 แบบ แล้วเลือกหนึ่ง** ดูว่า Eva วัดอะไรด้วย `aiot-s01-12-every-sense-at-once` | ประโยคเดียวของไอเดีย ที่ใช้ของที่ Eva วัดได้จริง |
 | <img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น" style="height:36px;filter:none"> | **2 ส่งค่าจริงของ Eva ขึ้น broker** แก้ `eva_field_node.py` ของคาบ 7 | ค่าบนจอ Eva ขยับตามลูกบิด ป้าย SIM บน Emulator หรือ LIVE บนบอร์ด |
-| <img src="img/steps/s08/s08-ret-live-plain.webp" alt="จอ reTerminal ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์" style="height:36px;filter:none"> | **3 ต่อจอรับค่า แล้วเปลี่ยนเป็นคำของหน้างาน** แก้ `reterminal_panel.py` (แบบจาก `tiny-tank`) | เพื่อนมองจอ 3 วินาทีแล้วตอบถูกว่าปกติไหม |
+| <img src="img/course/s06-ret-live.webp" alt="จอ reTerminal ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์" style="height:36px;filter:none"> | **3 ต่อจอรับค่า แล้วเปลี่ยนเป็นคำของหน้างาน** แก้ `reterminal_panel.py` (แบบจาก `tiny-tank`) | เพื่อนมองจอ 3 วินาทีแล้วตอบถูกว่าปกติไหม |
 | <img src="img/guide/ide_first-project_shots_studio-s9.webp" alt="HMI Studio เขียนโค้ดแล้วรันจอใน Emulator" style="height:36px;filter:none"> | **4 ออกแบบจอใน HMI Studio** ใช้ไฟล์ของกิจกรรม 3 | จอจาก Studio รับค่า และแตะรับทราบได้ |
 | <img src="img/course/s06-eva-live.webp" alt="จอ Eva Kit ป้าย LIVE ส่งแล้ว 16 ครั้ง" style="height:36px;filter:none"> | **งานรวม สาธิตครบสาย 3 นาที ต่อหน้าทั้งห้อง** | ค่าขยับ ข้ามเกณฑ์แล้วเตือน ถอด Eva แล้วขึ้นขาด แตะรับทราบแล้ว Eva ได้รับ |
-| <img src="img/ex/tiny-tank.webp" alt="จอถังน้ำ วงโค้งระดับน้ำ ปุ่ม และป้ายสถานะ" style="height:36px;filter:none"> | **สนามของฉัน ให้ Scene ตรวจงานของเรา** `first_fill` (`tiny-tank`) และ `auto_fill` (`hmi-farm-scene-mid` ดูใน Emulator เท่านั้น ไม่มีขา Eva) | ผล `auto_fill` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ผล `first_fill` โค้ชเฉลยบนจอ |
+| <img src="img/ex/tiny-tank.webp" alt="จอถังน้ำ วงโค้งระดับน้ำ ปุ่ม และป้ายสถานะ" style="height:36px;filter:none"> | **สนามของฉัน ให้ Scene ตรวจงานของเรา** `first_fill` (`tiny-tank`) และ `auto_fill` (`modbus-tank-pump` ดูใน Emulator เท่านั้น ไม่มีขา Eva) | ผล `auto_fill` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-farm-scene-mid` ไม่ใช่ `modbus-tank-pump` ผล `first_fill` โค้ชเฉลยบนจอ |
 
 </div>
 
-<div class="shot fit"><img src="img/steps/s08/s08-p03-four-jobs.webp" alt="จอ Eva ส่งค่าออกไป (ซ้าย) และจอ reTerminal ป้ายขาด (ขวา)" style="max-height:190px"></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p03-four-jobs.webp" alt="ภาพจอทั้งสี่กิจกรรม" style="max-height:300px"></div>
 
 ---
 
@@ -264,8 +264,8 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 <div class="vocab">
 <div class="tile"><img src="img/course/s06-eva-live.webp" alt="จอ Eva Kit ป้าย LIVE ส่งแล้ว 16 ครั้ง"><b class="t">ครบสาย</b>ค่าเดินจากเซนเซอร์ ผ่าน Eva และ broker ไปถึงจอหน้างาน แล้วคำรับทราบเดินกลับมาถึง Eva</div>
-<div class="tile"><img src="img/steps/s08/s08-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน"><b class="t">ข้อมูลขาด (STALE_MS)</b>ไม่มีค่าใหม่นานเกิน <code>STALE_MS</code> จอต้องบอกว่าขาด ไม่ค้างค่าเก่าไว้</div>
-<div class="tile"><img src="img/steps/s08/s08-ret-live-plain.webp" alt="จอ reTerminal มีปุ่มรับทราบด้านล่าง"><b class="t">รับทราบ (ack)</b>คนหน้างานแตะปุ่ม แล้วข้อความวิ่งกลับไปบอกอุปกรณ์ว่ามีคนเห็นแล้ว</div>
+<div class="tile"><img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน"><b class="t">ข้อมูลขาด (STALE_MS)</b>ไม่มีค่าใหม่นานเกิน <code>STALE_MS</code> จอต้องบอกว่าขาด ไม่ค้างค่าเก่าไว้</div>
+<div class="tile"><img src="img/course/s06-ret-live.webp" alt="จอ reTerminal มีปุ่มรับทราบด้านล่าง"><b class="t">รับทราบ (ack)</b>คนหน้างานแตะปุ่ม แล้วข้อความวิ่งกลับไปบอกอุปกรณ์ว่ามีคนเห็นแล้ว</div>
 <div class="tile"><svg viewBox="0 0 200 110" role="img" aria-label="แถบนับ widget ใช้ไป 9 จากงบของฉัน 12 งบของคอร์ส 32"><rect x="10" y="44" width="180" height="22" rx="6" fill="#eceff1" stroke="#90a4ae" stroke-width="2"/><rect x="10" y="44" width="135" height="22" rx="6" fill="#90a4ae"/><text x="100" y="30" font-size="15" text-anchor="middle" fill="#37474f">ใช้ไป 9 จากงบของฉัน 12</text><text x="100" y="92" font-size="13" text-anchor="middle" fill="#546e7a">งบของคอร์ส 32</text></svg><b class="t">งบ widget</b>จำนวนชิ้นบนจอเดียวที่เราตั้งเองก่อนวาด ต้องไม่เกินงบของคอร์ส 32 เกินงบให้แยกเป็นแท็บหรือหน้าใหม่</div>
 <div class="tile"><svg viewBox="0 0 200 110" role="img" aria-label="Python ฝากคำสั่ง งานวาดจอตัวเดียวเป็นคนวาด"><rect x="6" y="30" width="62" height="44" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/><text x="37" y="57" font-size="13" text-anchor="middle" fill="#1565c0">Python</text><path d="M70 52 H120" stroke="#90a4ae" stroke-width="3"/><path d="M116 46 l8 6 l-8 6z" fill="#90a4ae"/><text x="96" y="42" font-size="11" text-anchor="middle" fill="#546e7a">คำสั่ง</text><rect x="126" y="30" width="68" height="44" rx="6" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/><text x="160" y="50" font-size="12" text-anchor="middle" fill="#4527a0">GFX</text><text x="160" y="66" font-size="11" text-anchor="middle" fill="#4527a0">วาดคนเดียว</text></svg><b class="t">งานวาดจอ (GFX)</b>บน Eva มีงานเดียวที่วาดจอ ชื่อ GFX โค้ดของเราแค่ส่งคำสั่งไปให้ ลูปต้องเรียก <code>ui.poll()</code> ทุกรอบ ถ้าลูปค้างรอ broker จอก็ค้างด้วย</div>
 </div>
@@ -424,8 +424,8 @@ Embedded Systems Integration คาบ 8 จาก 15
 ## จอแย่ vs จอดี: 28 ชิ้นบนจอเดียว กับแท็บละเรื่อง
 
 <div class="duo">
-<figure><img src="img/steps/s08/s08-pvg-poor.webp" alt="จอ dash-ctrl-full ทุก widget บนจอเดียว กรอบ ① ครอบทั้งจอ" style="height:220px"><figcaption><b>ก่อน</b> <code>dash-ctrl-full</code> การ์ด 4 ใบ (ไฟ ปุ่ม แผ่นสัมผัส ลูกบิด) รวม 28 ชิ้นบนจอเดียว กรอบ ① ในภาพครอบทั้งจอ ตาต้องกวาดทั้งจอก่อนจะเจอค่าที่อยากรู้</figcaption></figure>
-<figure><img src="img/steps/s08/s08-pvg-good.webp" alt="จอ aiot-lvgl-sec3-eva-ex08-real-dashboard 3 แท็บ ADC Accel Gyro กรอบ ① ครอบทั้งจอ" style="height:220px"><figcaption><b>หลัง</b> <code>aiot-lvgl-sec3-eva-ex08-real-dashboard</code> 3 แท็บ ADC Accel Gyro แท็บละเรื่อง กรอบ ① ในภาพครอบทั้งจอ แถบแท็บอยู่ด้านบน แท็บ ADC มีแค่หัวข้อ แถบ และตัวเลข</figcaption></figure>
+<figure><img src="img/steps/s08/s08-pvg-poor.webp" alt="จอ dash-ctrl-full ทุก widget บนจอเดียว วงจุดที่อ่านยาก" style="height:220px"><figcaption><b>ก่อน</b> <code>dash-ctrl-full</code> การ์ด 4 ใบ (ไฟ ปุ่ม แผ่นสัมผัส ลูกบิด) รวม 28 ชิ้นบนจอเดียว วงในภาพคือจุดที่อ่านยาก ตาต้องกวาดทั้งจอก่อนจะเจอค่าที่อยากรู้</figcaption></figure>
+<figure><img src="img/steps/s08/s08-pvg-good.webp" alt="จอ aiot-lvgl-sec3-eva-ex08-real-dashboard 3 แท็บ ADC Accel Gyro วงที่แถบแท็บ" style="height:220px"><figcaption><b>หลัง</b> <code>aiot-lvgl-sec3-eva-ex08-real-dashboard</code> 3 แท็บ ADC Accel Gyro แท็บละเรื่อง วงในภาพชี้แถบแท็บ แท็บ ADC มีแค่หัวข้อ แถบ และตัวเลข</figcaption></figure>
 </div>
 
 <div style="font-size:.72em;line-height:1.35;margin:.3em 0">
@@ -465,7 +465,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 </ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s08/s08-ret-stale-plain.webp" alt="จอ reTerminal ของคาบ 7 ป้ายขาด วงโค้ง คำบอกสถานะ และปุ่มรับทราบ" style="max-height:230px"></div>
+<div class="shot"><img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ของคาบ 7 ป้ายขาด วงโค้ง คำบอกสถานะ และปุ่มรับทราบ" style="max-height:230px"></div>
 <div class="credit">จอของคาบ 7 บน BENTO Emulator ป้าย วงโค้ง คำบอก ปุ่ม จอเดียวจบ</div>
 <div class="no" style="font-size:.7em">LVGL ตัวเต็มมี style, flex/grid, <code>lv_timer</code> และการเลือกฟอนต์ โมดูล <code>ui</code> ที่เราใช้ไม่มีสิ่งเหล่านี้ เราจัดตำแหน่งด้วย HMI Studio แทน หน้านี้เป็นแนวคิด ไม่มีโค้ดให้พิมพ์</div>
 </div>
@@ -599,7 +599,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 </div>
 
 
-<div class="shot fit"><img src="img/steps/s08/s08-p16-real-values.webp" alt="ตัวอย่าง aiot-s10-08 บนจอ Emulator ตัวเลข 30.0 มาจากลูกบิดที่เล่นบทอุณหภูมิ" style="max-height:300px"><div class="cap">ตัวอย่าง <code>aiot-s10-08</code> บน Emulator: เลข 30.0 มาจากลูกบิด POTEN ที่เล่นบทอุณหภูมิ เพราะ Eva ไม่มีเซนเซอร์อุณหภูมิที่ Python อ่านได้ ลูกบิดคือค่าแทน และบอกบนจอว่าเป็นค่าแทน</div></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p16-real-values.webp" alt="ค่าจริงของ Eva บนจอ Emulator" style="max-height:300px"></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> คิดไม่ออกเกิน 4 ช่อง เปลี่ยนคนหน้างาน (เวรกลางคืน เจ้าของ ช่างซ่อม) แล้วถามว่า "เขาอยากรู้อะไรเป็นอย่างแรก" ไอเดียต้องใช้เซนเซอร์ที่ Eva ไม่มี ใช้ลูกบิดแทน แล้วบอกบนจอว่าเป็นค่าแทน</div>
 
@@ -719,7 +719,7 @@ def poll_ai(now):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s08/s08-ret-live-plain.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์ ปุ่มรับทราบ" style="max-height:120px"> <img src="img/steps/s08/s08-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน" style="max-height:120px"></div>
+<div class="shot"><img src="img/course/s06-ret-live.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์ ปุ่มรับทราบ" style="max-height:120px"> <img src="img/course/s06-ret-stale-plain.webp" alt="จอ reTerminal ป้ายขาด ข้อความข้อมูลขาด ไปดูที่หน้างาน" style="max-height:120px"></div>
 <div class="credit">ภาพสำรองจาก BENTO Emulator: LIVE (ซ้าย) ขาด (ขวา) ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> แบบ API: <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> ภารกิจ <code>first_fill</code></div>
 </div>
 <div>
@@ -741,7 +741,7 @@ def poll_ai(now):
 <div class="hasb"><b>ลงบอร์ด reTerminal</b> กด <b>Program to Device</b> ส่งงานของเรา ลง reTerminal จอ LIVE แล้วถอด Eva ป้ายเปลี่ยนเป็น "ขาด" (ห้ามแชร์ไฟล์ที่ใส่บัญชี ลบเมื่อเลิกคลาส) <b>บอร์ดมีปัญหา:</b> <b>Run on Emulator</b> ดูภาพสำรองและจอ Emulator</div>
 
 
-<div class="shot fit"><img src="img/steps/s08/s08-p22-stale-panel.webp" alt="จอ reTerminal ป้ายขาด ข้อมูลขาด ไปดูที่หน้างาน วงโค้ง -- % ค่าล่าสุดเมื่อ 13 วินาทีก่อน และบรรทัด ค่าขาด รอ eva-00" style="max-height:300px"></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p22-stale-panel.webp" alt="จอ reTerminal ป้ายขาด หลังถอด Eva" style="max-height:300px"></div>
 
 <div class="tip"><b>มูลค่าของจอ</b> คนที่มองจอ reTerminal นี้คือเวรกลางคืนหรือช่างซ่อมในโรงงานและร้าน SME ที่มีคนน้อย ป้าย LIVE / ขาด ทำให้รู้ใน 3 วินาทีว่าค่าบนจอยังเชื่อได้ไหม ลดเวลาไล่หาจุดเสีย และลดการสั่งงานจากตัวเลขที่ค้าง</div>
 
@@ -757,7 +757,7 @@ def poll_ai(now):
 <div class="credit">จอ reTerminal จริงหลัง Program to Device ของ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank">tiny-tank</a> ยังไม่ต่อ broker จึงเป็นป้าย SIM</div>
 </div>
 <div>
-<div class="hasb" style="margin-top:0"><b>ทำบน reTerminal ของเรา</b> โค้ชทำให้ดูก่อน แล้วทุกคนทำตามบน reTerminal ของตัวเอง (บอร์ดไม่พร้อม ทำบน Emulator ได้) เป็นเส้นทางเดียวกับตอนส่งงานของเราลงบอร์ด ทำตามขั้นและเทียบจอที่ควรเห็น</div>
+<div class="hasb" style="margin-top:0"><b>ทำบน reTerminal ของเรา</b> โค้ชทำให้ดูก่อน เป็นเส้นทางเดียวกับตอนส่งงานของเราลงบอร์ด ทำตามขั้นและเทียบจอที่ควรเห็น</div>
 <ol class="steps" style="font-size:.8em">
 <li><span>ที่หน้า <b>Welcome</b> ของ BENTO IDE กดการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
 <li><span>กด <b>Examples</b> ค้น <code>tiny-tank</code> กด <b>Open in Python</b></span></li>
@@ -928,13 +928,13 @@ words, colour = judge(V["level"], fresh)
 </div>
 
 
-<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p29b-screen-start-and-run.webp" alt="ตัวแก้ไขโค้ดและจอ Studio ใน Emulator โปรไฟล์ TESAIoT Dev Kit (ตัวอย่างจอถังน้ำ)" style="max-height:230px"></div><div>
+<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p29b-screen-start-and-run.webp" alt="ตัวแก้ไขโค้ดและจอ Studio ใน Emulator (ตัวอย่างจอถังน้ำ)" style="max-height:230px"></div><div>
 
 <div class="dots">
 
 ① `# >>> HMI Studio: screen start` → เส้นแบ่งของ Studio ส่วนของเราวางไว้เหนือบรรทัดนี้ (ภาพ: บรรทัดในตัวแก้ไข)
 
-② `draw()` → วาดป้ายและค่าลงวิดเจ็ตของจอ Studio ที่รันใน Emulator (ภาพเป็นจอถังน้ำตัวอย่างบน Emulator โปรไฟล์ TESAIoT Dev Kit ไม่ใช่จอและบอร์ดของเรา)
+② `draw()` → วาดป้ายและค่าลงวิดเจ็ตของจอ Studio ที่รันใน Emulator (ภาพเป็นจอถังน้ำตัวอย่าง ไม่ใช่จอของเรา)
 
 </div>
 
@@ -945,7 +945,7 @@ words, colour = judge(V["level"], fresh)
 ## กิจกรรม 4 ขั้น 3: วางส่วนของเรา แล้วรันจอจาก Studio (ต่อ)
 
 
-<div class="shot fit"><img src="img/steps/s08/s08-p30-code-above-marker.webp" alt="ตัวแก้ไขโค้ด บรรทัด 1-26 บรรทัด 25 คือเครื่องหมาย screen start และส่วนตั้งค่าอยู่เหนือมัน (ตัวอย่างจอถังน้ำ)" style="max-height:300px"></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p30-code-above-marker.webp" alt="ตัวแก้ไขโค้ดเหนือเครื่องหมาย screen start (ตัวอย่างจอถังน้ำ)" style="max-height:300px"></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอไม่ขยับ ชื่อวิดเจ็ตไม่ตรงกับที่ฟังก์ชันใช้ ส่วนตั้งค่าหายหลังส่งโค้ดจาก Studio อีกครั้ง แปลว่าวางไว้ <b>ใน</b> เครื่องหมาย ให้ย้ายขึ้นไปเหนือ <code>screen start</code> เวลาไม่พอ ใช้ <code>reterminal_panel.py</code> จากกิจกรรม 3 สาธิตได้ แต่เกณฑ์ "จอ" ไม่เต็ม</div>
 
@@ -1028,7 +1028,7 @@ words, colour = judge(V["level"], fresh)
 <div class="c40">
 <div class="duo">
 <figure><img src="img/course/s06-eva-live.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม ป้าย LIVE ส่งแล้ว 16 ครั้ง" style="max-height:260px"><figcaption>Eva Kit ของฉัน</figcaption></figure>
-<figure><img src="img/steps/s08/s08-ret-live-plain.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE" style="max-height:260px"><figcaption>จอหน้างานของฉัน</figcaption></figure>
+<figure><img src="img/course/s06-ret-live.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE" style="max-height:260px"><figcaption>จอหน้างานของฉัน</figcaption></figure>
 </div>
 </div>
 </div>
@@ -1049,7 +1049,7 @@ words, colour = judge(V["level"], fresh)
 
 ## สนามของฉัน: ทำให้ IoT App ผ่านภารกิจของหน้างาน
 
-<div class="quest" style="font-size:.74em"><b class="lv">หน้างานของกลุ่ม</b> ให้ Scene ตรวจ IoT App ตัวแรกด้วยภารกิจ 1 ข้อ เช่น <code>first_fill</code> (ตัวอย่าง <code>tiny-tank</code>) หรือ <code>auto_fill</code> (ตัวอย่าง <code>hmi-farm-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันจาก Explorer ที่ความเร็ว x10)<br><b>ทำ:</b> ทำครบ 4 ขั้นกับ IoT App ของตัวเอง บน BENTO Emulator ที่ต่อ Scene ของกลุ่ม</div>
+<div class="quest" style="font-size:.74em"><b class="lv">หน้างานของกลุ่ม</b> ให้ Scene ตรวจ IoT App ตัวแรกด้วยภารกิจ 1 ข้อ เช่น <code>first_fill</code> (ตัวอย่าง <code>tiny-tank</code>) หรือ <code>auto_fill</code> (ตัวอย่าง <code>modbus-tank-pump</code> ดูใน Emulator เท่านั้น ผล <code>auto_fill</code> ที่ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 เป็นของ <code>hmi-farm-scene-mid</code> (อ่านและรันใน Emulator เท่านั้น))<br><b>ทำ:</b> ทำครบ 4 ขั้นกับ IoT App ของตัวเอง บน BENTO Emulator ที่ต่อ Scene ของกลุ่ม</div>
 
 <div class="shot fit"><img src="img/steps/s08/s08-p35a-mission-header.webp" alt="แท็บภารกิจของ Scene (ภาพจากภารกิจของ tiny-tank)" style="max-height:300px"></div>
 
@@ -1087,8 +1087,8 @@ words, colour = judge(V["level"], fresh)
 
 </div>
 <div class="c40">
-<div class="shot"><img src="img/steps/s08/s08-p41-myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อ" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO Scene ส่วนเครื่องจักรโรงงาน หน้าตาของผลที่ต้องส่ง</div>
+<div class="shot"><img src="img/course/myscene-result.webp" alt="ผลภารกิจ ผ่าน ครบทุกข้อ" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ส่วนเครื่องจักรโรงงาน หน้าตาของผลที่ต้องส่ง</div>
 </div>
 </div>
 
@@ -1192,7 +1192,7 @@ words, colour = judge(V["level"], fresh)
 <div class="goal" style="font-size:.76em">
 
 **ก่อนคาบ 9**
-- ☐ กด **บันทึก** (Save Project) ในแถบของ Studio ทั้งสองบอร์ด `s08_eva-<โต๊ะ>.zip` `s08_ret-<โต๊ะ>.zip` เก็บในเครื่องและที่เก็บออนไลน์ของตัวเอง
+- ☐ Save Project ทั้งสองบอร์ด `s08_eva-<โต๊ะ>.zip` `s08_ret-<โต๊ะ>.zip` เก็บในเครื่องและที่เก็บออนไลน์ของตัวเอง
 - ☐ ส่งคลิป "IoT App ตัวแรกของฉัน" ที่ space.bentoedge.com
 - ☐ ใบงาน DT ขั้น Empathize Define Ideate ครบ
 - ☐ BENTO Scene (ติดตั้งตั้งแต่คาบ 5) เปิดได้และเป็นรุ่นล่าสุด (ตั้งค่า › เกี่ยวกับ › อัปเดตซอฟต์แวร์ › ตรวจหาอัปเดต)
@@ -1200,7 +1200,7 @@ words, colour = judge(V["level"], fresh)
 
 </div>
 
-<div class="shot fit"><img src="img/steps/s08/s08-p39b-save-project.webp" alt="ปุ่ม บันทึก ในแถบของ Studio" style="max-height:300px"></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p39b-save-project.webp" alt="ปุ่ม Save Project ในแถบของ Studio" style="max-height:300px"></div>
 
 ---
 
