@@ -178,6 +178,10 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 <p style="font-size:.8em;margin:.1em 0"><b>ทำไม</b> งานรวมใหญ่ปิดช่วงที่ 1 ดูว่าเราต่อของจริงได้ครบสาย และอธิบายทุกบรรทัดที่ส่งได้ ทำให้เล็กพอเสร็จวันนี้: Eva ส่ง <b>ค่าเดียว</b> ขึ้นจอหน้างานจอเดียว แล้วแตะรับทราบกลับได้</p>
 
+---
+
+## วันนี้ทำอะไร: Eva ส่งค่าถึงจอหน้างาน แล้วสาธิตทั้งห้อง (ต่อ)
+
 <div style="font-size:.84em">
 
 | | กิจกรรม | ควรเห็นเมื่อเสร็จ |
@@ -190,6 +194,10 @@ Embedded Systems Integration คาบ 8 จาก 15
 | <img src="img/ex/tiny-tank.webp" alt="จอถังน้ำ วงโค้งระดับน้ำ ปุ่ม และป้ายสถานะ" style="height:36px;filter:none"> | **สนามของฉัน ให้ Scene ตรวจงานของเรา** `first_fill` (`tiny-tank`) และ `auto_fill` (`modbus-tank-pump` ดูใน Emulator เท่านั้น ไม่มีขา Eva) | ผล `auto_fill` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-farm-scene-mid` ไม่ใช่ `modbus-tank-pump` ผล `first_fill` โค้ชเฉลยบนจอ |
 
 </div>
+
+---
+
+## วันนี้ทำอะไร: Eva ส่งค่าถึงจอหน้างาน แล้วสาธิตทั้งห้อง (ต่อ)
 
 <div class="timeline">
 <div style="flex:10;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
@@ -515,6 +523,10 @@ Embedded Systems Integration คาบ 8 จาก 15
 </div>
 </div>
 
+---
+
+## กิจกรรม 2 ส่งค่าจริงของ Eva ขึ้น broker (ต่อ)
+
 <div class="hasb"><b>ถ้ามีบอร์ด</b> (Eva เฟิร์มแวร์ 1.13.4 ขึ้นไป จึงต่อ TLS พอร์ต 8886 ได้) Eva ต่อ BENTO IDE (<b>Connect</b> เลือก <b>KitProg3</b> ตามคาบ 7) ตั้ง <code>USE_CLASS_BROKER = True</code> กด <b>Program to Device</b> จอ Eva ขึ้นฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> พิมพ์ชื่อผู้ใช้จาก /me กับรหัสผ่านบนบัตร แล้วแตะ <b>เชื่อมต่อ</b> ควรเห็นป้าย <b>LIVE</b> และ "ส่งแล้ว n ครั้ง" เดินขึ้นทุก 2 วินาที</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้วพัง กลับไปไฟล์คาบ 7 ที่รันได้ แล้วแก้ทีละบรรทัด ถ้าค่าที่คืนเปลี่ยนจำนวน แก้ <code>level, call = v</code> ในลูปหลัก (บรรทัด 276) ให้ตรงด้วย ส่งไม่ออก ดูว่าข้อความเกิน 255 ไบต์ไหม</div>
@@ -587,6 +599,10 @@ def poll_ai(now):
 <div class="see"><b>ควรเห็น</b> ป้าย <b>SIM</b> ระดับขยับเอง หรือ <b>LIVE</b> เมื่อ Eva ส่งอยู่ เกินเกณฑ์แล้วคำเตือนของเราขึ้น แตะ <b>รับทราบ</b> ได้ "จำลองอยู่ ไม่ได้ส่งจริง" (SIM) หรือ "ส่งรับทราบ #n" (LIVE)<br><b>ผ่านเมื่อ</b> จอขึ้นคำของหน้างานเรา และเพื่อนตอบถูกใน 3 วินาที</div>
 </div>
 </div>
+
+---
+
+## กิจกรรม 3 ต่อจอรับค่า แล้วเปลี่ยนเป็นคำของหน้างาน (ต่อ)
 
 <div class="hasb"><b>ถ้ามีบอร์ด</b> โค้ชกด <b>Program to Device</b> ส่งงานของเรา 1 คนลง reTerminal จอ LIVE แล้วถอด Eva ป้ายเปลี่ยนเป็น "ขาด" บอร์ดไม่พร้อม ดูภาพสำรองและจอ Emulator</div>
 
@@ -684,6 +700,10 @@ words, colour = judge(V["level"], fresh)
 </div>
 </div>
 
+---
+
+## กิจกรรม 4 ขั้น 1: เก็บสำเนา เปิด Studio จอว่าง แล้ววางวิดเจ็ต 9 ชื่อ (ต่อ)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ชื่อบอร์ดที่แถบของ Studio ไม่ใช่ BENTO RPi (reTerminal) กลับไปเลือกบอร์ดที่ <b>Welcome</b> ก่อน ลืมเก็บสำเนา เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> จากลิงก์ แล้ววางเก็บใหม่</div>
 
 ---
@@ -772,6 +792,10 @@ words, colour = judge(V["level"], fresh)
 </svg>
 </div>
 
+---
+
+## งานรวม: สาธิต IoT App ตัวแรกของฉัน (ต่อ)
+
 <div class="cols">
 <div>
 <div class="boss" style="font-size:.74em">
@@ -826,6 +850,10 @@ words, colour = judge(V["level"], fresh)
 ## สนามของฉัน: ทำให้ IoT App ผ่านภารกิจของหน้างาน
 
 <div class="quest" style="font-size:.74em"><b class="lv">หน้างานของกลุ่ม</b> ให้ Scene ตรวจ IoT App ตัวแรกด้วยภารกิจ 1 ข้อ เช่น <code>first_fill</code> (ตัวอย่าง <code>tiny-tank</code>) หรือ <code>auto_fill</code> (ตัวอย่าง <code>modbus-tank-pump</code> ดูใน Emulator เท่านั้น ผล <code>auto_fill</code> ที่ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 เป็นของ <code>hmi-farm-scene-mid</code> (อ่านและรันใน Emulator เท่านั้น))<br><b>ทำ:</b> ทำครบ 4 ขั้นกับ IoT App ของตัวเอง บน BENTO Emulator ที่ต่อ Scene ของกลุ่ม<br><b>ควรเห็น:</b> แท็บภารกิจของ Scene ขึ้นผลตัดสิน (ผ่าน ไม่ผ่าน ยังตัดสินไม่ได้) พร้อมข้อที่ตรวจ ผลของภารกิจที่ยังไม่เคยเห็นในห้อง โค้ชเฉลยบนจอ<br><b>ผ่านเมื่อ:</b> เก็บภาพแท็บภารกิจ อ่านผลตัดสินแล้วบอกเหตุผลได้ 1 บรรทัด และมีโค้ดฟังก์ชัน <code>on_&lt;id ของภารกิจ&gt;()</code> ที่เป็นของฉัน</div>
+
+---
+
+## สนามของฉัน: ทำให้ IoT App ผ่านภารกิจของหน้างาน (ต่อ)
 
 <div class="cols">
 <div style="font-size:.74em">
