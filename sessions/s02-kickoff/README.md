@@ -56,15 +56,31 @@
 
 **กล่องที่ได้:** Eva Kit 1 ตัวและ reTerminal 1 ตัวต่อคน ถ้าบอร์ดมีปัญหา ใช้ Run on Emulator ก็เริ่มกิจกรรมได้
 
-- [ ] เปิด **BENTO IDE** ที่ `https://ide.bentoedge.com/` ด้วย **Chrome หรือ Edge**
-- [ ] กด **Welcome** (แถบบนสุด) แล้วคลิกการ์ด **PSoC Edge Eval Kit** (คือ Eva Kit)
-- [ ] ลงเฟิร์มแวร์ใหม่เฉพาะเมื่อโค้ชบอก ปุ่ม **Flash this board →** อยู่ในหน้า Welcome นี้ ให้ทำก่อนปิดหน้า ขั้นอยู่ในหัวข้อ "ติดขัด?" ท้ายใบงานฉบับเว็บ
-- [ ] กด **×** ปิดหน้า Welcome ช่อง **TERMINAL** ด้านล่างต้องขึ้น `Board: PSoC Edge E84 Eval Kit`
-- [ ] หาปุ่ม **Program to Device** (ซ้ายบน) ที่ส่งลงบอร์ดจริง บอร์ดมีปัญหา: ใช้ปุ่ม **Run on Emulator** (เหนือตัวแก้โค้ด หรือกด Ctrl+Enter) ที่รันในแผง **BENTO EMULATOR** ทางขวา ปุ่มนี้อยู่ในแท็บ **Python**
-- [ ] เสียบ Eva Kit ด้วยสาย USB-C ที่ส่งข้อมูลได้ เข้าช่อง KitProg3 ที่โค้ชชี้ จอบอร์ดต้องขึ้นหน้าหลัก "BENTO Make Anything." มีการ์ด **Sensor Dashboard**, **Controls**, **Edge AI** ปัดขวาจะเจอ **Wi-Fi Setting** และ **Playground**
+<img src="../../slides/img/steps9/s02/prep.webp" alt="เลข 1 หน้า BENTO IDE ที่เปิดครั้งแรก เลข 2 ปุ่ม ยอมรับ ในข้อตกลง เลข 3 การ์ด PSoC Edge Eval Kit เลข 4 ปุ่มกากบาทปิดหน้า Welcome" width="720">
+
+1. ใน **Chrome** หรือ Edge เปิด `https://ide.bentoedge.com/`
+2. ใน **BENTO IDE** หน้าต่างข้อตกลง กด **ยอมรับ** (ขึ้นครั้งแรกครั้งเดียว)
+3. ใน **BENTO IDE** หน้า Welcome คลิกการ์ด **PSoC Edge Eval Kit** (คือ Eva Kit ไม่ใช่การ์ดซ้ายสุด)
+4. ใน **BENTO IDE** กด **×** มุมขวาบนของหน้า Welcome
+
+**ควรเห็น** หน้าเขียนโค้ด แถบล่างซ้ายมีคำว่า **PSoC Edge Eval Kit**
+
+**ถ้าไม่เห็นแบบนี้:** ไม่เห็นหน้า Welcome กดปุ่ม **Welcome** ที่แถบบนสุด
+
+<img src="../../slides/img/steps9/s02/connect.webp" alt="เลข 2 ปุ่ม Connect มุมขวาบน เลข 3 แถว KitProg3 CMSIS-DAP ในหน้าต่างเลือกพอร์ต เลข 4 ปุ่ม Connect ในหน้าต่างเลือกพอร์ต" width="720">
+
+1. ที่บอร์ด **Eva Kit** เสียบสาย USB-C เข้าช่อง **KitProg3** อีกด้านเสียบโน้ตบุ๊ก
+2. ใน **BENTO IDE** กด **Connect** มุมขวาบน
+3. ใน **Chrome** หน้าต่างเลือกพอร์ต คลิกแถว **KitProg3 CMSIS-DAP**
+4. ใน **Chrome** กดปุ่ม **Connect** ของหน้าต่างนั้น
+
+**ควรเห็น** ป้ายข้างปุ่ม Connect ขึ้น **Connected · PSoC Edge Eval Kit**
+
+**ถ้าไม่เห็นแบบนี้:** บอร์ดมีปัญหา ใช้ **Run on Emulator** แทน · reTerminal ไม่ต้องกด Connect เสียบไฟแล้วรอหน้า BENTO · ถ้าโค้ชสั่ง Flash ทำตามขั้น Flash ในใบงาน
+
+- [ ] จอ Eva Kit ต้องขึ้นหน้าหลัก "BENTO Make Anything." มีการ์ด **Sensor Dashboard**, **Controls**, **Edge AI** ปัดขวาจะเจอ **Wi-Fi Setting** และ **Playground**
 - [ ] แตะการ์ด **Controls** แตะปุ่ม CAPSENSE ให้วงกลมเปลี่ยนจาก IDLE เป็น ACTIVE แล้วลากนิ้วบนสไลเดอร์ ถ้าไม่ขยับเลย แจ้งโค้ช
-- [ ] ใน IDE กด **Connect** (ขวาบน)
-- [ ] ในหน้าต่างของ Chrome เลือกพอร์ต **KitProg3 CMSIS-DAP** ป้ายข้างปุ่ม Connect ต้องเปลี่ยนเป็น **Connected · PSoC Edge Eval Kit**
+- [ ] ลงเฟิร์มแวร์ใหม่เฉพาะเมื่อโค้ชบอก ปุ่ม **Flash this board →** อยู่ในหน้า Welcome ขั้นอยู่ในหัวข้อ "ติดขัด?" ท้ายใบงานฉบับเว็บ
 - [ ] reTerminal: เสียบไฟ รอหน้า BENTO ขึ้น
 - [ ] ถ้า reTerminal ยังไม่ได้ตั้ง ทำตามหน้าตั้งค่าครั้งแรก (Wi-Fi วันเวลา)
 - [ ] จดลงสมุด: ชื่อบอร์ดของฉันคือ `eva-<เลขโต๊ะ>` และ `ret-<เลขโต๊ะ>` (ใช้เลขโต๊ะ **ไม่ใช้ชื่อจริงหรือรหัสประจำตัว**)
@@ -102,42 +118,100 @@
 | event | สิ่งที่เกิดขึ้น เช่น แตะจอ ซึ่ง `ui.poll()` ส่งให้ลูปของเรา |
 | SIM | ป้ายบอกว่าจอใช้ค่าจำลอง ยังไม่ได้รับค่าจาก Scene |
 
-**วิธีเปิดตัวอย่างทุกกิจกรรม:**
-1. กด **Examples**
-2. พิมพ์ id ในช่อง **Search examples...**
-3. คลิกการ์ดตัวอย่าง
-4. กด **Open in Python**
-
-ต้องเปิดตัวอย่างจากลิงก์หรือกด **Open in Python** เสมอ ถ้าวางโค้ดลงช่องแก้โค้ดตรง ๆ แล้วกด Program to Device (บอร์ดมีปัญหา: Run on Emulator) จะขึ้น `KeyError: picture 'mci_d0'` หน้าต่าง "รูปยังไม่ได้เก็บ" ที่ให้เลือก Continue แปลว่าเปิดตัวอย่างผิดทาง (เช่นวางโค้ด) ให้กด Cancel แล้วเปิดใหม่ด้วย **Open in Python**
-
-ลิงก์ id ในใบงานเปิด IDE แท็บใหม่ที่ยังไม่ได้ Connect จึงใช้ดูโค้ดหรือลองบน Emulator เท่านั้น งานบนบอร์ดให้เปิดจาก **Examples** ในแท็บที่ขึ้น **Connected** คำว่า "ส่งลงบอร์ด" คือกด **Program to Device** ซึ่งอาจถามว่าแทนที่โปรแกรมเดิมบนบอร์ดไหม ให้กด **Replace** ระหว่างที่หน้าต่างคำถามรออยู่ กด Program ซ้ำไม่เกิดอะไร
+**เปิดตัวอย่างอย่างไร:** แต่ละกิจกรรมมีขั้นพร้อมภาพอยู่แล้ว ทำตามลำดับ ตัวอย่างที่ค้นใน **Examples** ได้ ให้เปิดในแท็บเดิมที่ต่อบอร์ดอยู่ ตัวอย่างที่ต้องเปิดจากลิงก์จะได้แท็บใหม่ที่ยังไม่ได้ Connect ถ้าวางโค้ดลงช่องแก้โค้ดตรง ๆ จะขึ้น `KeyError: picture 'mci_d0'` ให้เปิดใหม่ด้วย **Open in Python**
 
 ### กิจกรรม 1 จอคือต้นไม้ของ object: Hello World แล้วให้ลูกบิดขับเกจ (LVGL ขั้น 1)
 - **เป้า:** เห็นว่าจอคือต้นไม้ของ widget ที่มีหน้าจอเป็นราก และเซนเซอร์ของ Eva เปลี่ยนค่าของ widget เดิมตามมือเรา
 - **แนวคิด:** โค้ด Python ของเราบนแกน CM33 ฝากคำสั่งให้งานวาดจอ (GFX) บนแกน CM55 ซึ่งเป็นงานเดียวที่แตะ LVGL เพราะ LVGL ให้หลายงานแตะพร้อมกันไม่ได้ โมดูล `ui` ที่เราใช้สร้าง widget และเปลี่ยนค่าได้ ส่วน style, flex/grid, timer และการเลือกฟอนต์ของ LVGL ตัวเต็มไม่มีใน `ui` เราเรียนเป็นแนวคิดในคาบหลัง
 - **ขั้น 1 ทายก่อนรัน Hello World แล้วนับชิ้นบนจอ:**
-  1. เปิด [`aiot-lvgl-sec2-ex01-hello-world`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-ex01-hello-world) กด **Open in Python**
-  2. **ทาย:** นับ `ui.Label(` ในโค้ด แล้วจดว่าบนจอจะมีข้อความกี่บรรทัด และบรรทัดไหนอยู่กลางจอ
-  3. **รัน:** กด **Program to Device** (ถามว่าแทนที่ กด **Replace**) นับข้อความบนจอบอร์ด เทียบกับที่ทาย (บอร์ดมีปัญหา: Run on Emulator นับบนจอจำลอง)
-  4. **แก้ 1 จุด:** เปลี่ยน `"Hello BUU!"` เป็น `"Hello Table 07"` (ใช้เลขโต๊ะของเรา) กด **Program to Device** อีกครั้ง
-  - **ควรเห็น:** พื้นสีน้ำเงิน ข้อความ 5 บรรทัด ข้อความกลางจอเปลี่ยนตามที่แก้ ช่อง TERMINAL ขึ้น `ex01_hello_world: done - widgets stay on screen`
+<img src="../../slides/img/steps9/s02/hello-1.webp" alt="เลข 1 ปุ่มปิดแท็บของ Chrome เลข 2 หน้าตัวอย่างที่เปิดจากลิงก์ เลข 3 ปุ่ม Open in Python เลข 4 ปุ่ม Connect มุมขวาบน" width="720">
+
+1. ใน **Chrome** ปิดแท็บ BENTO IDE ที่เปิดอยู่ (สาย USB ใช้ได้ทีละแท็บ)
+2. ใน **Chrome** กดลิงก์ [`aiot-lvgl-sec2-ex01-hello-world`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-ex01-hello-world)
+3. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+4. ใน **BENTO IDE** กด **Connect** มุมขวาบน
+
+<img src="../../slides/img/steps9/s02/hello-2.webp" alt="เลข 5 แถว KitProg3 CMSIS-DAP ในหน้าต่างเลือกพอร์ต เลข 6 ปุ่ม Connect ในหน้าต่างเลือกพอร์ต เลข 7 บรรทัด ui.Label ในโค้ด เลข 8 ปุ่ม Program to Device" width="720">
+
+5. ใน **Chrome** หน้าต่างเลือกพอร์ต คลิกแถว **KitProg3 CMSIS-DAP**
+6. ใน **Chrome** กดปุ่ม **Connect** ของหน้าต่างนั้น
+7. ใน **BENTO IDE** **ทาย**: นับ `ui.Label(` ในโค้ด จดว่าจอจะมีข้อความกี่บรรทัด
+8. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+
+<img src="../../slides/img/steps9/s02/hello-3.webp" alt="เลข 9 ปุ่ม Replace เลข 10 ปุ่ม OK ใต้ Upload Successful เลข 11 จอ Hello World เลข 12 บรรทัด Hello BUU ในโค้ด" width="720">
+
+9. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+10. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+11. ที่**จอ** Eva Kit นับข้อความ เทียบกับที่ทาย
+12. ใน **BENTO IDE** แก้ `"Hello BUU!"` เป็น `"Hello Table 07"` (เลขโต๊ะเรา)
+
+<img src="../../slides/img/steps9/s02/hello-4.webp" alt="เลข 13 ปุ่ม Program to Device เลข 14 ปุ่ม Replace เลข 15 ปุ่ม OK ใต้ Upload Successful" width="720">
+
+13. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+14. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+15. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+
+**ควรเห็น** พื้นสีน้ำเงิน ข้อความหลายบรรทัด (ในโค้ดมี 6 ป้าย แต่แถบส้มท้ายตัวอย่างทับบรรทัดที่ 4 จอจึงเห็น 5 ข้อความ ให้นับเฉพาะป้ายก่อนลูป `ui.poll`) ข้อความกลางจอเปลี่ยนตามที่แก้ TERMINAL ขึ้น `ex01_hello_world: done - widgets stay on screen`
+
 - **ขั้น 2 หมุนลูกบิดให้เกจบนจอขยับตาม:**
-  1. เปิด [`aiot-lvgl-sec3-eva-ex02-arc-gauge`](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge) กด **Open in Python** แล้วกด **Program to Device** (ถามว่าแทนที่ กด **Replace**) ในแท็บที่ขึ้น Connected (ปิดแท็บ IDE อื่นก่อน สาย USB ใช้ได้ทีละแท็บ)
-  2. หมุนลูกบิด **POTEN** บนบอร์ดจากซ้ายสุดไปขวาสุด (บอร์ดมีปัญหา: Run on Emulator กด **HW** แล้วหมุน **POTEN**)
-  3. **อ่าน:** ในแผง **OUTLINE** คลิก `read_raw()` แล้ว `show_percent()` ค่าดิบ 0–4095 ถูกแปลงเป็น 0–100 ก่อนส่งให้ `arc.value(p)`
-  4. **แก้ 1 จุด:** ทายก่อนว่าอะไรจะเปลี่ยน แล้วแก้ `COL_ARC = 0x00BCD4` เป็น `0x9E9E9E` (สีเทา) กด **Program to Device** อีกครั้ง
-  - **ควรเห็น:** เกจและเลขเปอร์เซ็นต์กลางวงขยับตามลูกบิด หลังแก้ เกจเป็นสีเทา ตัวอย่างเดิน 2 นาทีแล้วจบ
+<img src="../../slides/img/steps9/s02/arc-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `Arc Gauge`
+3. ใน **BENTO IDE** คลิกการ์ด **หน้าปัดวงแหวนตามลูกบิด (Arc Gauge, Eva Kit)**
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+
+<img src="../../slides/img/steps9/s02/arc-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ลูกบิด POTEN ใน Emulator" width="720">
+
+5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+8. ที่**บอร์ด** หมุนลูกบิด **POTEN** จากซ้ายสุดไปขวาสุด
+
+<img src="../../slides/img/steps9/s02/arc-3.webp" alt="เลข 9 รายชื่อฟังก์ชันในแผง OUTLINE เลข 10 บรรทัด COL_ARC เลข 11 ปุ่ม Program to Device" width="720">
+
+9. ใน **BENTO IDE** แผง **OUTLINE** คลิก `read_raw()` อ่านว่าค่าดิบ 0–4095 ถูกแปลงเป็น 0–100 อย่างไร
+10. ใน **BENTO IDE** แก้ `COL_ARC = 0x00BCD4` เป็น `0x9E9E9E` (สีเทา)
+11. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+
+<img src="../../slides/img/steps9/s02/arc-4.webp" alt="เลข 12 ปุ่ม Replace เลข 13 ปุ่ม OK ใต้ Upload Successful" width="720">
+
+12. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+13. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+
+**ควรเห็น** เกจและเลขเปอร์เซ็นต์กลางวงขยับตามลูกบิด หลังแก้ เกจเป็นสีเทา ตัวอย่างเดิน 2 นาทีแล้วจบ
+
+**ถ้าไม่เห็นแบบนี้:** บอร์ดมีปัญหา: **Run on Emulator** กด **HW** หมุน **POTEN**
+
 - **ขั้น 3 แตะแผ่นสัมผัส แล้วจดว่าตัวเลขไหนเปลี่ยน:**
-  1. เปิด [`dash-capsense`](https://ide.bentoedge.com/?example=dash-capsense) กด **Program to Device**
-  2. แตะแผ่นสัมผัสบนบอร์ดทีละปุ่ม แล้วเลื่อนนิ้วบนแถบจากซ้ายไปขวา
-  3. **ทำเอง:** ดูที่จอบอร์ด จดว่าแตะอะไรแล้วตัวเลขไหนเปลี่ยน
-  - **ควรเห็น:** จอเป็น CapSense Card มีป้าย BTN 0 BTN 1 แถบ SLIDER POSITION และตัวนับ Touch Events ที่ตอบเมื่อแตะ
-  - **บนบอร์ด:** ช่อง TERMINAL ขึ้น `Source: CapSense` เป็นข้อความคงที่ โปรแกรมนี้ไม่พิมพ์อะไรตอนแตะ ให้ดูที่จอบอร์ด โปรแกรมนี้ไม่หยุดเอง
-  - **บอร์ดมีปัญหา:** Run on Emulator แตะในแผง **HW** ดูบรรทัดล่างสุดของจอ `B0=… B1=… Slider=…%`
+<img src="../../slides/img/steps9/s02/cap-1.webp" alt="เลข 1 ปุ่มปิดแท็บของ Chrome เลข 2 หน้าตัวอย่างที่เปิดจากลิงก์ เลข 3 ปุ่ม Open in Python เลข 4 ปุ่ม Connect มุมขวาบน" width="720">
+
+1. ใน **Chrome** ปิดแท็บ BENTO IDE ที่เปิดอยู่ (สาย USB ใช้ได้ทีละแท็บ)
+2. ใน **Chrome** กดลิงก์ [`dash-capsense`](https://ide.bentoedge.com/?example=dash-capsense)
+3. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+4. ใน **BENTO IDE** กด **Connect** มุมขวาบน
+
+<img src="../../slides/img/steps9/s02/cap-2.webp" alt="เลข 5 แถว KitProg3 CMSIS-DAP ในหน้าต่างเลือกพอร์ต เลข 6 ปุ่ม Connect ในหน้าต่างเลือกพอร์ต เลข 7 ปุ่ม Program to Device เลข 8 ปุ่ม Replace" width="720">
+
+5. ใน **Chrome** หน้าต่างเลือกพอร์ต คลิกแถว **KitProg3 CMSIS-DAP**
+6. ใน **Chrome** กดปุ่ม **Connect** ของหน้าต่างนั้น
+7. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+8. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+
+<img src="../../slides/img/steps9/s02/cap-3.webp" alt="เลข 9 ปุ่ม OK ใต้ Upload Successful เลข 10 ปุ่ม BTN 0 BTN 1 และแถบ SLIDER POSITION เลข 11 ตัวนับ Touch Events" width="720">
+
+9. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+10. ที่**บอร์ด** แตะแผ่นสัมผัสทีละปุ่ม แล้วเลื่อนนิ้วบนแถบจากซ้ายไปขวา
+11. ที่**จอ**บอร์ด **ทำเอง**: จดว่าแตะอะไรแล้วตัวเลขไหนเปลี่ยน
+
+**ควรเห็น** CapSense Card มีป้าย BTN 0 BTN 1 แถบ SLIDER POSITION และตัวนับ Touch Events ที่ตอบเมื่อแตะ
+
+**ถ้าไม่เห็นแบบนี้:** TERMINAL ควรขึ้น `Source: CapSense` โปรแกรมนี้ไม่หยุดเอง
+
 - **ผ่านเมื่อ:** บอกได้ว่าเซนเซอร์ตัวไหนของ Eva ทำให้ตัวเลขไหนบนจอเปลี่ยน และชี้บรรทัด `arc.value(p)` ได้
 - **ถ้าไม่เห็นแบบนี้:** Hello World จบใน 2 วินาทีแต่ภาพยังค้างบนจอ นั่นคือปกติ ขึ้น `SyntaxError` หลังแก้ ดูว่าเครื่องหมายคำพูดครบสองข้าง เกจไม่ขยับ ดูว่าหมุน POTEN (บน Emulator เปิดแผง HW ก่อน) บนบอร์ด ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run ใหม่
 
-### จอแย่ vs จอดี: ค่าเดียวกัน คนละความหมาย
+### จอแย่ vs จอดี: ออกแบบจอต่างกัน อ่านต่างกัน
 - **ก่อน:** [`dash-capsense`](https://ide.bentoedge.com/?example=dash-capsense) ตัวเลขดิบ คนต้องเดินมาอ่านแล้วคิดเองว่าปกติไหม
 - **หลัง:** [`aiot-lvgl-sec3-eva-ex02-arc-gauge`](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge) กับ [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) เกจ เลขใหญ่ และคำบอกสถานะ
 - **สีเทา = ปกติ** สีมีไว้บอกสิ่งที่ผิดปกติเท่านั้น
@@ -149,59 +223,118 @@
 ### กิจกรรม 2 เปิดตัวช่วยตั้งค่าของ Scene แล้วหาว่าคาบ 1 ใช้แบบไหน
 - **เป้า:** เฉลยคำทายจากหน้า "ต่อจากคาบ 1: Emulator ขึ้น LIVE แต่ Eva ขึ้น SIM" ด้วยเครื่องมือจริง
 - **ทำ:**
-  1. ใน BENTO Scene กด **ตั้งค่า** › **การเชื่อมต่อ** › **เครือข่าย** แล้วกดปุ่ม **เปิดตัวช่วยตั้งค่า**
-  2. หน้าต่าง **ตัวช่วยตั้งค่า** ถาม **จะใช้แบบไหน?** อ่านการ์ด ① **Emulator บนเครื่องเดียวกัน**
-  3. ดูเส้นในการ์ด ① Scene กับ Emulator คุยกันผ่าน `127.0.0.1` บนเครื่องเดียวกัน นี่คือ **โหมด 1** ที่คาบ 1 ใช้
-  4. วาดเส้นทางโหมด 1 ลงกระดาษ แล้วตอบคำทาย ปิดหน้าต่างโดยยังไม่กด **เลือก**
-- **ควรเห็น:** การ์ด ① เขียนว่า Scene กับ Emulator อยู่ในเครื่องเดียวกัน จึงตอบได้ว่าบน Eva Kit `127.0.0.1` คือตัวบอร์ดเอง ที่นั่นไม่มี Scene จอจึงขึ้น SIM
+
+<img src="../../slides/img/steps9/s02/wiz-1.webp" alt="เลข 1 ปุ่ม ตั้งค่า มุมขวาบน เลข 2 เมนู การเชื่อมต่อ และ เครือข่าย เลข 3 ปุ่ม ตัวช่วยตั้งค่า" width="720">
+
+1. ใน **BENTO Scene** กด **ตั้งค่า** มุมขวาบน
+2. ใน **BENTO Scene** เมนูซ้าย กด **การเชื่อมต่อ** แล้ว **เครือข่าย**
+3. ใน **BENTO Scene** หัวหน้าต่าง กด **ตัวช่วยตั้งค่า**
+
+<img src="../../slides/img/steps9/s02/wiz-2.webp" alt="เลข 4 การ์ด Emulator บนเครื่องเดียวกัน เลข 5 เส้น 127.0.0.1 ในการ์ด เลข 6 ปุ่มกากบาทปิดหน้าต่าง" width="720">
+
+4. ใน **BENTO Scene** อ่านการ์ดแรก **Emulator บนเครื่องเดียวกัน**
+5. ใน **BENTO Scene** ดูเส้น `127.0.0.1` ในการ์ด: นี่คือ **โหมด 1** ที่คาบ 1 ใช้ วาดเส้นทางลงกระดาษ
+6. ใน **BENTO Scene** กด **×** ปิดหน้าต่าง โดยยังไม่กด **เลือก**
+
+**ควรเห็น** การ์ด ① เขียน Scene กับ Emulator อยู่ในเครื่องเดียวกัน จึงตอบได้ว่าบน Eva Kit `127.0.0.1` คือตัวบอร์ดเอง ที่นั่นไม่มี Scene จอจึงขึ้น SIM
+
+**ถ้าไม่เห็นแบบนี้:** การ์ด ② **บอร์ดจริงใน Wi-Fi เดียวกัน** และ ③ **ห้องร่วม** วันนี้จำแค่ชื่อ ใช้จริงในคาบ 5 และคาบ 9
+
 - การ์ด ② **บอร์ดจริงใน Wi-Fi เดียวกัน** และ ③ **ห้องร่วม** วันนี้จำแค่ชื่อ ใช้จริงในคาบ 5 และคาบ 9
 - **ผ่านเมื่อ:** ชี้การ์ด ① ได้ และบอกได้ว่าทำไมคาบ 1 จอ Eva ขึ้น SIM
-- **ถ้าไม่เห็นแบบนี้:** ไม่เจอปุ่ม ดูว่าอยู่ที่แท็บ **เครือข่าย** ใต้ **การเชื่อมต่อ** แล้ว ยังไม่เจอ ให้อ่านการ์ด ① จากภาพในสไลด์แล้วเรียกโค้ช
-
-  <img src="../../slides/img/steps/s02/s02-06-scene-3modes.webp" alt="หน้าต่าง ตัวช่วยตั้งค่า ถาม จะใช้แบบไหน มีการ์ดสามใบ หมายเลข 1 2 3" width="560">
+- **ถ้าไม่เห็นแบบนี้:** ไม่เจอปุ่ม ให้อ่านการ์ด ① จากภาพด้านบนแล้วเรียกโค้ช
 
 ### กิจกรรม 3 จอบ้านพักผู้สูงอายุ: จับคู่ reTerminal กับ BENTO IDE
 - **ตัวอย่าง:** [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic)
 - **เป้า:** เห็นจอของตัวอย่างและป้าย SIM บน reTerminal รู้ว่าใช้ BENTO IDE ตัวเดิม ต่างแค่การ์ดบอร์ดกับขั้นจับคู่ด้วย PIN
 - **บอร์ดมีปัญหา:** เปิดตัวอย่างด้วย **Open in Python** กด **Run on Emulator** หาคำว่า **SIM** 3 จุดบนจอ (การ์ดโมเดล บรรทัดล่างซ้าย บรรทัดอุปกรณ์ล่างขวา)
 - **ทางหลัก reTerminal:**
-  1. ต่อ reTerminal เข้า Wi-Fi วงเดียวกับโน้ตบุ๊ก ที่ **Welcome** กด **›** ข้างแถวการ์ด คลิกการ์ด **BENTO RPi (reTerminal)**
-  2. กด **Examples** เปิด [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) ด้วย **Open in Python**
-  3. กด **Program to Device** IDE ขึ้นการ์ด **Program your BENTO RPi** พร้อม PIN หมดอายุใน 2 นาที (ภาพ A)
-  4. ที่ reTerminal เปิด **Settings › BENTO IDE** พิมพ์ PIN จากการ์ดลงช่อง **PIN from BENTO IDE** (ภาพ B)
-  5. reTerminal ถาม **Enter your BENTO PIN** (ภาพ C) ใส่ BENTO PIN ของเจ้าของเครื่อง โค้ชเป็นผู้แจ้ง ไม่จดลงใบงานหรือคลิป
-  6. กลับมาที่ IDE การ์ด **Is this your board?** ขึ้น กด **Yes** (ภาพ D)
-  7. ดูช่อง **TERMINAL** ของ IDE ถ้าโปรแกรมยังไม่ขึ้นบอร์ด กด **Program to Device** อีกครั้ง
-  8. มองจอ reTerminal หาป้าย **SIM** มุมล่างซ้ายของจอ บอกเพื่อนข้าง ๆ ว่าแปลว่าอะไร
-  - **ควรเห็น:** การ์ด **Is this your board?** ขึ้นใน IDE หลังใส่ BENTO PIN ที่ reTerminal จากนั้น IDE ขึ้น **Upload Successful** บอร์ดรันโปรแกรม TERMINAL ขึ้นบรรทัด `Checking the pictures on the board...` และจอ reTerminal ขึ้นจอบ้านพักผู้สูงอายุ 20 เตียง มีป้าย **SIM Set SCENE_IP first** (ภาพ E) **SIM** แปลว่ายังไม่ได้ต่อ Scene จอใช้ค่าจำลอง
 
-  <img src="../../slides/img/course/rt_step2_ide_pin_card_masked.webp" alt="ภาพ A การ์ด Program your BENTO RPi ใน IDE ช่อง PIN ถูกปิดไว้" width="360">
+<img src="../../slides/img/steps9/s02/rt-1.webp" alt="เลข 1 ปุ่มลูกศรเลื่อนการ์ดบอร์ด เลข 2 การ์ด BENTO RPi (reTerminal) เลข 3 หน้าตัวอย่างที่เปิดจากลิงก์ เลข 4 ปุ่ม Open in Python" width="720">
 
-  <img src="../../slides/img/course/rt_step1_settings_bento_ide.webp" alt="ภาพ B จอ reTerminal หน้า Settings BENTO IDE ช่อง PIN from BENTO IDE ว่าง" width="420">
+1. ใน **BENTO IDE** หน้า **Welcome** กดลูกศร **›** ด้านขวาของการ์ดบอร์ด
+2. ใน **BENTO IDE** คลิกการ์ด **BENTO RPi (reTerminal)**
+3. ใน **Chrome** กดลิงก์ [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic)
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
-  <img src="../../slides/img/course/rt_step3_board_pin_pad_empty.webp" alt="ภาพ C จอ reTerminal หน้าต่าง Enter your BENTO PIN ช่องยังว่าง" width="420">
+<img src="../../slides/img/steps9/s02/rt-2.webp" alt="เลข 5 การ์ด PIN ใน IDE เลข 6 ช่อง PIN from BENTO IDE บน reTerminal เลข 7 ช่อง BENTO PIN บน reTerminal เลข 8 ปุ่ม Yes ใน IDE" width="720">
 
-  <img src="../../slides/img/course/rt_step4_is_this_your_board_masked.webp" alt="ภาพ D การ์ด Is this your board? ใน IDE ปุ่ม No และ Yes" width="360">
+5. ใน **BENTO IDE** กด **Program to Device** การ์ด PIN จะขึ้น (หมดอายุใน 2 นาที)
+6. ที่ **reTerminal** เปิด **Settings › BENTO IDE** พิมพ์ PIN จากขั้นก่อน
+7. ที่ **reTerminal** หน้าต่าง **Enter your BENTO PIN** ใส่ BENTO PIN ที่โค้ชแจ้ง
+8. ใน **BENTO IDE** การ์ด **Is this your board?** กด **Yes**
 
-  <img src="../../slides/img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="ภาพ E จอ reTerminal บ้านพักผู้สูงอายุ 20 เตียง ป้าย SIM Set SCENE_IP first มุมล่างซ้าย" width="420">
+**ถ้าไม่เห็นแบบนี้:** ก่อนเริ่ม reTerminal ต้องอยู่ Wi-Fi วงเดียวกับโน้ตบุ๊ก · PIN หมดอายุ กด **Program to Device** ใหม่ · ไม่จด BENTO PIN ลงใบงานหรือคลิป
+
+<img src="../../slides/img/steps9/s02/rt-sim.webp" alt="เลข 1 หน้าต่าง Upload Successful เลข 2 ป้าย SIM บนจอ reTerminal" width="720">
+
+1. ใน **BENTO IDE** รอ **Upload Successful** ถ้าโปรแกรมยังไม่ขึ้น กด **Program to Device** อีกครั้ง
+2. ที่**จอ** reTerminal หาป้าย **SIM** แล้วบอกเพื่อนข้าง ๆ ว่าแปลว่าอะไร
+
+**ควรเห็น** จอบ้านพักผู้สูงอายุ 20 เตียง บน Emulator คำว่า SIM ขึ้น 3 จุด (การ์ดโมเดล บรรทัดล่างซ้าย บรรทัดอุปกรณ์ล่างขวา) บน reTerminal ป้าย **SIM Set SCENE_IP first** อยู่มุมล่างซ้าย IDE ขึ้น **Upload Successful** และ `Checking the pictures on the board...`
+
+**ถ้าไม่เห็นแบบนี้:** **SIM** ถูกแล้วสำหรับวันนี้ ยังไม่ได้ต่อ Scene จอใช้ค่าจำลอง · บอร์ดมีปัญหา: **Run on Emulator**
+
 - **ผ่านเมื่อ:** บอกได้ว่าป้าย SIM แปลว่าอะไร ถ้ามี reTerminal บอกได้ว่าขั้นไหนต่างจากส่งลง Eva (การ์ดบอร์ด กับ PIN) ไม่ต้องรอให้จับคู่เสร็จ
-- **ถ้าไม่เห็นแบบนี้:** PIN หมดอายุใน 2 นาที กด **Program to Device** ใหม่เพื่อขอ PIN ใหม่ หลังใส่ PIN ของ IDE แล้ว reTerminal จะถาม BENTO PIN ของเจ้าของเครื่อง (โค้ชเป็นผู้แจ้ง) ใส่แล้วจึงขึ้นการ์ด Is this your board? ป้ายประตูทับไอคอนเล็กน้อยบนจอ reTerminal เหมือนในภาพ E ไม่ใช่เพราะเราทำผิด
+- **ถ้าไม่เห็นแบบนี้:** PIN หมดอายุใน 2 นาที กด **Program to Device** ใหม่เพื่อขอ PIN ใหม่ หลังใส่ PIN ของ IDE แล้ว reTerminal จะถาม BENTO PIN ของเจ้าของเครื่อง (โค้ชเป็นผู้แจ้ง) ใส่แล้วจึงขึ้นการ์ด Is this your board? ป้ายประตูทับไอคอนเล็กน้อยบนจอ reTerminal เหมือนในภาพ ไม่ใช่เพราะเราทำผิด
 
 ### กิจกรรม 4 ภารกิจของ Scene: อ่านการ์ด ต่อ Emulator แล้วเริ่มภารกิจบ้านโซลาร์ (หลังพัก 2:10)
 - **เป้า:** อ่านการ์ดภารกิจ แยกผลสามแบบ และรู้ว่าตัวเลขบนจอมาจากบอร์ดหรือ Scene จำลอง
-- **ทำ:**
-  1. ใน Scene แผงล่างขวา กดแท็บ **ภารกิจ** เลือกภารกิจ 1 ข้อ อ่านชื่อ บรรทัด **เริ่มด้วย …** และหมายเหตุ **ก่อนเริ่ม:**
-  2. จำผลสามแบบ: **ผ่าน** คือทุกข้อที่ตรวจผ่าน **ไม่ผ่าน** คือบอร์ดตอบไม่ตรงเกณฑ์บางข้อ **ยังตัดสินไม่ได้** ไม่ใช่ ไม่ผ่าน แปลว่าการตรวจถูกขัดกลางทาง เช่น กดรีเซ็ต หยุดเวลา หรือเปลี่ยนความเร็ว ให้กดเริ่มใหม่
-  3. ใน Scene เปิดระบบพลังงาน (บ้านโซลาร์) แผง **ต่อบอร์ด** (ซ้ายบน) กด **วิธีต่อบอร์ดใหม่** กดไอคอน **คัดลอก** ที่กล่องโค้ด 5 บรรทัด
-  4. ใน IDE เปิด [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) ด้วย **Open in Python** ลากเลือกบรรทัด 1–5 (`SCENE_IP` ถึง `PLC_PORT`) วางทับ กด **Run on Emulator** Chrome ถาม กด **Allow** ป้ายเปลี่ยนจาก SIM เป็น **LIVE** (นี่คือโหมด 1 จากกิจกรรม 2) <!-- emu-ok: Scene mode-1 teaching -->
-  5. ใน Scene เปิดแผง **ข้อความ MQTT** กดตัวกรอง **บอร์ด** คอลัมน์ **ที่มา** ขึ้น **บอร์ด** คือข้อความจาก Emulator ที่ต่ออยู่ (ภาพ F) แล้วกดตัวกรอง **ทั้งหมด** แถวที่ขึ้น **Scene** พร้อมป้าย **จำลอง** คือค่าที่ Scene สร้างเอง (ภาพ G)
-  6. แท็บ **ภารกิจ** เลือก **แจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง** กด **เริ่ม** โดยไม่แก้โค้ด ไม่แตะอะไรจนครบเวลา อ่านผลและค่าที่ใช้ตัดสิน
-- **ควรเห็น:** การ์ดภารกิจขึ้นผลพร้อมค่าที่ใช้ตัดสิน ไม่แก้โค้ด ภารกิจนี้ขึ้น **ผ่าน**
+- **ทำ (1) อ่านการ์ด:**
+
+<img src="../../slides/img/steps9/s02/mission.webp" alt="เลข 1 แท็บ ภารกิจ ที่แผงล่างขวา เลข 2 การ์ดภารกิจ ① ชื่อ ② เริ่มด้วย ③ ก่อนเริ่ม" width="720">
+
+1. ใน **BENTO Scene** แผงล่างขวา กดแท็บ **ภารกิจ**
+2. ใน **BENTO Scene** อ่านการ์ด 1 ใบ: ชื่อ ① บรรทัด **เริ่มด้วย** ② และ **ก่อนเริ่ม:** ③
+
+**ควรเห็น** บอกได้ว่า **ผ่าน** = ผ่านทุกข้อ · **ไม่ผ่าน** = บอร์ดตอบไม่ตรงบางข้อ · **ยังตัดสินไม่ได้** = ถูกขัดกลางทาง กดเริ่มใหม่
+
+**ถ้าไม่เห็นแบบนี้:** ไม่เห็นแท็บภารกิจ ดูแผงล่างขวาของ Scene
+
+- **ทำ (2) ต่อ Emulator เข้ากับ Scene:** <!-- emu-ok: Scene mode-1 teaching -->
+
+<img src="../../slides/img/steps9/s02/link-1.webp" alt="เลข 1 ปุ่ม เปลี่ยนระบบ เลข 2 รายการ บ้านโซลาร์และแบตเตอรี่ เลข 3 หัวข้อ วิธีต่อบอร์ดใหม่ เลข 4 ไอคอนคัดลอกของกล่อง 5 บรรทัด" width="720">
+
+1. ใน **BENTO Scene** กด **เปลี่ยนระบบ** มุมซ้ายบน
+2. ใน **BENTO Scene** คลิก **บ้านโซลาร์และแบตเตอรี่**
+3. ใน **BENTO Scene** แผง **ต่อบอร์ด** ด้านซ้าย กด **▸ วิธีต่อบอร์ดใหม่**
+4. ใน **BENTO Scene** กดไอคอน **คัดลอก** ของกล่อง 5 บรรทัด
+
+<img src="../../slides/img/steps9/s02/link-2.webp" alt="เลข 5 หน้าตัวอย่างที่เปิดจากลิงก์ เลข 6 ปุ่ม Open in Python เลข 7 บรรทัด 1 ถึง 6 ที่ต้องเลือก เลข 8 ตำแหน่งที่วาง" width="720">
+
+5. ใน **Chrome** กดลิงก์ [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic)
+6. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+7. ใน **BENTO IDE** ลากเลือก **บรรทัด 1–6** (`SCENE_IP = ""` ถึง `PREFIX = "…"`)
+8. ใน **BENTO IDE** วาง 5 บรรทัดที่คัดลอกจาก Scene (ขั้น 4) ทับ ด้วย Ctrl+V หรือ ⌘V แล้วเช็ก: บรรทัด 1 ขึ้นต้น `BROKER =` และมี `PREFIX` บรรทัดเดียว
+
+<img src="../../slides/img/steps9/s02/link-3.webp" alt="เลข 9 ปุ่ม Run on Emulator เลข 10 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome" width="720">
+
+9. ใน **BENTO IDE** กด **▶ Run on Emulator**
+10. ใน **Chrome** หน้าต่าง **Access other apps and services on this device** กด **Allow**
+
+**ควรเห็น** ป้าย **LIVE** บนจอจำลอง และบอร์ดจาก Emulator ขึ้นในแผงต่อบอร์ดของ Scene
+
+**ถ้าไม่เห็นแบบนี้:** ยังเป็น **SIM** แปลว่ายังไม่ได้กด Allow หรือเลือกไม่ครบบรรทัด 1–6 ก่อนวาง ขั้นเต็มอยู่ในหน้า [ผสมจริง + จำลอง](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md)
+
+- **ทำ (3) ดูที่มา แล้วเริ่มภารกิจ:**
+
+<img src="../../slides/img/steps9/s02/src-1.webp" alt="เลข 1 ตัวกรอง บอร์ด แถวที่ ที่มา ขึ้น บอร์ด เลข 2 ตัวกรอง ทั้งหมด แถวที่ขึ้น Scene กับป้าย จำลอง เลข 3 แท็บ ภารกิจ ที่แผงล่างขวา" width="720">
+
+1. ใน **BENTO Scene** แผง **ข้อความ MQTT** ด้านล่าง กดตัวกรอง **บอร์ด** ดูคอลัมน์ **ที่มา**
+2. ใน **BENTO Scene** กดตัวกรอง **ทั้งหมด** หาแถวที่ขึ้น **Scene** พร้อมป้าย **จำลอง**
+3. ใน **BENTO Scene** แผงล่างขวา กดแท็บ **ภารกิจ**
+
+<img src="../../slides/img/steps9/s02/src-2.webp" alt="เลข 5 แถบผลลัพธ์ ผ่าน" width="720">
+
+4. ใน **BENTO Scene** การ์ด **แจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง** กด **▷ เริ่ม** แล้วไม่แตะอะไรจนครบเวลา
+5. ใน **BENTO Scene** อ่านแถบผลและค่าที่ใช้ตัดสิน
+
+**ควรเห็น** ไม่แก้โค้ด ภารกิจนี้ขึ้น **ผ่าน** พร้อมค่าที่ใช้ตัดสิน
+
+**ถ้าไม่เห็นแบบนี้:** ตัวกรอง บอร์ด ว่าง แปลว่า Emulator ยังไม่ได้ต่อ · ขึ้น **ยังตัดสินไม่ได้** แปลว่ามีการแตะหรือรีเซ็ตระหว่างตรวจ
+
 - **ผ่านเมื่อ:** ตอบได้ว่าผลสามแบบต่างกันอย่างไร และชี้ได้ 1 แถวว่ามาจากบอร์ดหรือ Scene จำลอง
 
-  <img src="../../slides/img/steps/s02/s02-07-scene-source-column.webp" alt="ภาพ F แผงข้อความ MQTT ตัวกรอง บอร์ด คอลัมน์ ที่มา ขึ้น บอร์ด" width="420">
-
-  <img src="../../slides/img/steps/s02/s02-07b-scene-source-simulated.webp" alt="ภาพ G แผงข้อความ MQTT ตัวกรอง ทั้งหมด คอลัมน์ ที่มา ขึ้น Scene กับป้าย จำลอง" width="420">
 - **อ่านต่อ:** [ผสมจริง + จำลอง](../../tracks/HYBRID_th.md)
 
 ### งานรวม: สายโซ่ 4 กล่องของหน้างานที่ฉันสนใจ (ระดับ 5)
@@ -250,10 +383,24 @@
   | คีออสก์, คลังสินค้า และความปลอดภัย | [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic), [`hmi-logistics-scene-basic`](https://ide.bentoedge.com/?example=hmi-logistics-scene-basic), [`hmi-security-scene-basic`](https://ide.bentoedge.com/?example=hmi-security-scene-basic) |
 
 - **เพิ่มเติม 3 ส่งไฟกะพริบลงบอร์ด:**
-  1. เปิด [`blink-led`](https://ide.bentoedge.com/?example=blink-led) กด **Program to Device**
-  2. บอร์ดมีปัญหา: Run on Emulator ดูไฟ **RGB** ในแผง **Virtual Hardware Console** ใต้จอจำลอง (ไม่ขึ้นเอง กด **HW**) ไฟสลับ 10 ครั้งแล้วจบที่ไฟดับ
-  3. ถ้าถามว่าแทนที่โปรแกรมเดิมบนบอร์ดไหม กด **Replace** (ถามครั้งแรกเท่านั้น) รอจนแถบความคืบหน้าจบ ดูไฟบนบอร์ดจริงที่ติดสีน้ำเงิน (อยากให้เร็วขึ้น แก้บรรทัด 12 `time.sleep(0.5)` เป็น `time.sleep(0.1)` แล้วกด **Program to Device** ใหม่)
-  - **ผ่านเมื่อ:** ไฟกะพริบ **ติดขัด:** ปุ่ม Program to Device สีเทา แปลว่ายังไม่ Connect
+<img src="../../slides/img/steps9/s02/x3-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `Blink LED`
+3. ใน **BENTO IDE** คลิกการ์ด **ไฟกะพริบ (Blink LED)**
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+
+<img src="../../slides/img/steps9/s02/x3-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ไฟ RGB" width="720">
+
+5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+8. ที่**บอร์ด** ดูไฟสีน้ำเงินกะพริบ สลับ 10 ครั้งแล้วจบ
+
+**ควรเห็น** ไฟกะพริบ อยากให้เร็วขึ้น แก้ `0.5` เป็น `0.1` ที่บรรทัด 12 แล้วส่งใหม่
+
+**ถ้าไม่เห็นแบบนี้:** ปุ่มสีจาง แปลว่ายังไม่ **Connect** · บอร์ดมีปัญหา: **Run on Emulator** แล้วกด **HW** ดูไฟ RGB
+
 - **ลองต่อเอง: จอเนินทราย** เปิด [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune) กด **Program to Device** (บอร์ดมีปัญหา: **Run on Emulator**) หา `while True:` แล้วชี้ วัด ตัดสิน ทำ โชว์ ของจอนี้
 - **เพิ่มเติม 1 ขยับเซนเซอร์ Eva ทุกตัว แล้วจดว่าค่าไหนเปลี่ยน:**
   1. เปิด [`aiot-s01-12-every-sense-at-once`](https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once)
@@ -276,7 +423,7 @@
   1. เลือกกลุ่มของเราจากตารางในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md)
   2. ใน Scene เปิดระบบของกลุ่ม แผงล่างขวากดแท็บ **ภารกิจ** เลือกภารกิจ 1 ข้อ อ่านชื่อ บรรทัด **เริ่มด้วย …** และหมายเหตุ **ก่อนเริ่ม:**
   3. ใน IDE เปิดตัวอย่างของกลุ่ม (ตัวอย่างบน Eva Kit ในตาราง) ด้วย **Open in Python** ในแผง **OUTLINE** คลิก `on_<id ของภารกิจ>()`
-  4. วาง 5 บรรทัดจากแผง **ต่อบอร์ด** ทับบรรทัด 1–5 แล้วกด **Run on Emulator** (วิธีเดียวกับกิจกรรม 4 ข้อ 4 <!-- emu-ok: Scene mode-1 teaching -->) ก่อนส่งลงบอร์ด คืน `SCENE_IP = ""` แล้วกด **Program to Device** ให้ Eva Kit รันโหมด SIM
+  4. ใน IDE วาง 5 บรรทัดที่คัดลอกจากแผง **ต่อบอร์ด** ของ Scene ทับบรรทัด 1–6 (เช็ก: บรรทัด 1 ขึ้นต้น `BROKER =` และมี `PREFIX` บรรทัดเดียว) แล้วกด **Run on Emulator** (วิธีเดียวกับกิจกรรม 4 ตอน (2) <!-- emu-ok: Scene mode-1 teaching -->) ก่อนส่งลงบอร์ด คืน `SCENE_IP = ""` แล้วกด **Program to Device** ให้ Eva Kit รันโหมด SIM
   - **ผ่านเมื่อ:** ภาพแท็บภารกิจที่เลือก และชื่อฟังก์ชัน `on_<id ของภารกิจ>()` ที่ตอบภารกิจนั้น (ตัวอย่างระดับ basic ของทั้ง 8 แถว ไม่แก้โค้ดแล้วภารกิจขึ้น **ผ่าน**) **ติดขัด:** Emulator ยังขึ้น SIM แปลว่ายังไม่ได้วาง 5 บรรทัด หรือยังไม่ได้กด Allow ใน Chrome
 - **เพิ่มเติม 9 ลูกบิดเลือกสี:** เปิด [`ui-potentiometer-rgb`](https://ide.bentoedge.com/?example=ui-potentiometer-rgb) กด **Program to Device** แล้วหมุนลูกบิดบนบอร์ด (บอร์ดมีปัญหา: Run on Emulator แล้วหมุนในแผง **HW**) **ควรเห็น:** สีหมุนตามลูกบิด และบรรทัด `Hue=… RGB(…)` ในช่อง TERMINAL ทุกวินาที (ไม่แสดงเลขดิบของลูกบิด) ไม่พบลูกบิด โปรแกรมกวาดสีจำลองให้
 
