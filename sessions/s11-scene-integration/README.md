@@ -99,13 +99,13 @@
 
 2) หาชิ้น Eva Kit: ที่แท็บ **อุปกรณ์** ด้านล่าง A พิมพ์ `Evaluation` ในช่องค้น (ไม่เห็นแถบนี้ กดแป้น <kbd>B</kbd> บนคีย์บอร์ด) B การ์ด **บอร์ด PSoC Edge Evaluation Kit** คือชิ้นนี้ C คลิกชิ้น Eva Kit บนพื้น D แผงขวาบรรทัด **ชนิด** เป็น `board.evakit` และ **รหัสในไฟล์** เป็น `eva1`
 
-   <img src="../../slides/img/steps/s11/s11-r6-place-1-lettered.webp" alt="จุด A ช่องค้น Evaluation จุด B การ์ดบอร์ด จุด C ชิ้น Eva Kit บนพื้น จุด D ชนิด board.evakit" width="720">
+   <img src="../../slides/img/steps/s11/s11-r8-place-1-lettered.webp" alt="จุด A ช่องค้น Evaluation จุด B การ์ดบอร์ด จุด C ชิ้น Eva Kit บนพื้น จุด D ชนิด board.evakit" width="720">
 
    *A พิมพ์ในช่องค้น B การ์ดที่เจอ C คลิกชิ้นบนพื้น D แผงขวาบอกชนิด `board.evakit`*
 
 3) หาชิ้น reTerminal: A พิมพ์ `reTerminal` B การ์ด **เกตเวย์ BENTO IIoT (reTerminal)** ที่มีป้าย TESAIoT (ไม่ใช่ **จอ reTerminal (เกตเวย์ HMI)**) C คลิกชิ้น reTerminal D **ชนิด** เป็น `board.reterminal` และ **รหัสในไฟล์** เป็น `rt1`
 
-   <img src="../../slides/img/steps/s11/s11-r6-place-2-lettered.webp" alt="จุด A ช่องค้น reTerminal จุด B การ์ดเกตเวย์ จุด C ชิ้น reTerminal ป้ายไม่ส่งข้อมูล จุด D ชนิด board.reterminal" width="720">
+   <img src="../../slides/img/steps/s11/s11-r8-place-2-lettered.webp" alt="จุด A ช่องค้น reTerminal จุด B การ์ดเกตเวย์ จุด C ชิ้น reTerminal ที่เลือก จุด D ชนิด board.reterminal" width="720">
 
    *A พิมพ์ในช่องค้น B การ์ดที่มีป้าย TESAIoT C คลิกชิ้นบนพื้น D แผงขวาบอกชนิด `board.reterminal`*
 
@@ -1092,9 +1092,9 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 
 **9.** ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ยังไม่ต้องวาง 5 บรรทัด (บอร์ดมีปัญหา: <b>Run on Emulator</b>)
 
-<img src="../../slides/img/steps/s11/s11-r5-p-fld-09.webp" alt="เลข 9 ปุ่ม Program to Device (ในภาพวาง 5 บรรทัดแล้ว ขั้นนี้ยังไม่วาง บรรทัด 1 ของเรายังเป็น SCENE_IP =)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-fld-09.webp" alt="เลข 9 ปุ่ม Program to Device (บรรทัด 1 ยังเป็น SCENE_IP =)" width="720">
 
-*เลข 9: ปุ่ม Program to Device (ในภาพวาง 5 บรรทัดแล้ว ขั้นนี้ยังไม่วาง บรรทัด 1 ของเรายังเป็น SCENE_IP =)*
+*เลข 9: ปุ่ม Program to Device (บรรทัด 1 ยังเป็น SCENE_IP =)*
 
 **10.** ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b>
 
@@ -1197,27 +1197,27 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 **2.** ใน <b>Scene</b> กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด
 
-<img src="../../slides/img/steps/s11/s11-r5-st-send-02.webp" alt="เลข 2 ไอคอนคัดลอก IP ปิดทึบ" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-send-02.webp" alt="เลข 2 ไอคอนคัดลอก ระบบบ้านพักผู้สูงอายุ (elder/) IP ปิดทึบ" width="720">
 
-*เลข 2: ไอคอนคัดลอก IP ปิดทึบ*
+*เลข 2: ไอคอนคัดลอก ระบบบ้านพักผู้สูงอายุ (elder/) IP ปิดทึบ*
 
 **3.** ใน <b>BENTO IDE</b> (ไฟล์จากกิจกรรม 2 (2/4)) ลากเลือกบรรทัด 1–6 <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>
 
-<img src="../../slides/img/steps/s11/s11-r5-st-send-03.webp" alt="เลข 3 บรรทัด 1–6 ที่เลือก (ภาพจากตัวอย่าง Eva Kit)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-send-03.webp" alt="เลข 3 บรรทัด 1–6 ที่เลือก ไฟล์ s11_eva_field_node.py" width="720">
 
-*เลข 3: บรรทัด 1–6 ที่เลือก (ภาพจากตัวอย่าง Eva Kit)*
+*เลข 3: บรรทัด 1–6 ที่เลือก ไฟล์ s11_eva_field_node.py*
 
 **4.** ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 2 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
 
-<img src="../../slides/img/steps/s11/s11-r5-st-send-04.webp" alt="เลข 4 5 บรรทัดที่วางแล้ว IP ปิดทึบ" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-send-04.webp" alt="เลข 4 5 บรรทัดที่วางแล้ว PREFIX elder/ IP ปิดทึบ" width="720">
 
-*เลข 4: 5 บรรทัดที่วางแล้ว IP ปิดทึบ*
+*เลข 4: 5 บรรทัดที่วางแล้ว PREFIX elder/ IP ปิดทึบ*
 
 **5.** ใน <b>BENTO IDE</b> กด <b>Program to Device</b> รอจอ Eva Kit เปลี่ยนจาก <b>SIM</b> เป็น <b>LIVE</b>
 
-<img src="../../slides/img/steps/s11/s11-r5-p-send-05.webp" alt="เลข 5 ปุ่ม Program to Device" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-send-05.webp" alt="เลข 5 ปุ่ม Program to Device (PREFIX elder/ IP ปิดทึบ)" width="720">
 
-*เลข 5: ปุ่ม Program to Device*
+*เลข 5: ปุ่ม Program to Device (PREFIX elder/ IP ปิดทึบ)*
 
 **6.** ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b>
 
@@ -1462,9 +1462,9 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 **1.** ใน <b>Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด
 
-<img src="../../slides/img/steps/s11/s11-r5-xy-01.webp" alt="เลข 1 ไอคอนคัดลอก (คำนำหน้าของคุณตามโปรเจกต์ทีม)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-xy-01.webp" alt="เลข 1 ไอคอนคัดลอก ระบบบ้านพักผู้สูงอายุ (elder/) IP ปิดทึบ คำนำหน้าของคุณตามโปรเจกต์ทีม" width="720">
 
-*เลข 1: ไอคอนคัดลอก (คำนำหน้าของคุณตามโปรเจกต์ทีม)*
+*เลข 1: ไอคอนคัดลอก ระบบบ้านพักผู้สูงอายุ (elder/) IP ปิดทึบ คำนำหน้าของคุณตามโปรเจกต์ทีม*
 
 **2.** ใน <b>BENTO IDE</b> ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)
 
@@ -1474,9 +1474,9 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 **3.** ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 1 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
 
-<img src="../../slides/img/steps/s11/s11-r5-xy-03.webp" alt="เลข 3 5 บรรทัดที่วางแล้ว (&lt;IP ของ Scene&gt; คือเลขของคุณ)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-xy-03.webp" alt="เลข 3 5 บรรทัดที่วางแล้ว PREFIX elder/ IP ปิดทึบ" width="720">
 
-*เลข 3: 5 บรรทัดที่วางแล้ว (&lt;IP ของ Scene&gt; คือเลขของคุณ)*
+*เลข 3: 5 บรรทัดที่วางแล้ว PREFIX elder/ IP ปิดทึบ*
 
 **4.** ใน <b>BENTO IDE</b> แก้ <code>EVA_XY</code> ให้ป้าย Eva อยู่ที่ว่าง (เครื่องจักร <code>(640, 130)</code>, บ้านพักผู้สูงอายุ <code>(280, 14)</code>)
 
@@ -1486,9 +1486,9 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 **5.** ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ลง reTerminal (บอร์ดมีปัญหา: <b>Run on Emulator</b>)
 
-<img src="../../slides/img/steps/s11/s11-r7-xy-05.webp" alt="เลข 5 ปุ่ม Program to Device" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-xy-05.webp" alt="เลข 5 ปุ่ม Program to Device (PREFIX elder/ IP ปิดทึบ)" width="720">
 
-*เลข 5: ปุ่ม Program to Device*
+*เลข 5: ปุ่ม Program to Device (PREFIX elder/ IP ปิดทึบ)*
 
 **6.** ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b>
 
@@ -1585,9 +1585,9 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 **9.** ใน <b>Scene</b> เลื่อนถึงกล่องโค้ด 5 บรรทัด กดไอคอน <b>คัดลอก</b> (คลิปบอร์ดได้ 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code>)
 
-<img src="../../slides/img/steps/s11/s11-r8-mis-09.webp" alt="เลข 9 ไอคอนคัดลอกของกล่อง 5 บรรทัด" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-09.webp" alt="เลข 9 ไอคอนคัดลอกของกล่อง 5 บรรทัด ระบบร้านกาแฟสาขา (pos/)" width="720">
 
-*เลข 9: ไอคอนคัดลอกของกล่อง 5 บรรทัด*
+*เลข 9: ไอคอนคัดลอกของกล่อง 5 บรรทัด ระบบร้านกาแฟสาขา (pos/)*
 
 **10.** ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)
 
@@ -1597,9 +1597,9 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 **11.** ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดที่คัดลอกในขั้น 9 ทับบรรทัดที่เลือก เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
 
-<img src="../../slides/img/steps/s11/s11-r8-mis-11.webp" alt="เลข 11 5 บรรทัดที่วางแล้ว" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-11.webp" alt="เลข 11 5 บรรทัดที่วางแล้ว PREFIX pos/" width="720">
 
-*เลข 11: 5 บรรทัดที่วางแล้ว*
+*เลข 11: 5 บรรทัดที่วางแล้ว PREFIX pos/*
 
 **12.** ใน <b>BENTO IDE</b> เหนือช่องโค้ด กด <b>Run on Emulator</b> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
@@ -1609,31 +1609,31 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 **13.** ใน <b>Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b>
 
-<img src="../../slides/img/steps/s11/s11-r7-mis-13.webp" alt="เลข 13 แท็บ ภารกิจ" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-13.webp" alt="เลข 13 แท็บ ภารกิจ" width="720">
 
 *เลข 13: แท็บ ภารกิจ*
 
 **14.** ใน <b>Scene</b> กด <b>เริ่ม</b> ที่ภารกิจของสาย (ถ้าขึ้น <b>ใช้ ×N</b> ให้กดก่อน)
 
-<img src="../../slides/img/steps/s11/s11-r7-mis-14.webp" alt="เลข 14 ปุ่ม เริ่ม" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-14.webp" alt="เลข 14 ปุ่ม เริ่ม" width="720">
 
 *เลข 14: ปุ่ม เริ่ม*
 
 **15.** ใน <b>BENTO IDE</b> กด <b>Download .py</b> (ไอคอนไฟล์ลูกศรลง) ทีละโปรแกรม (reTerminal และ Eva Kit)
 
-<img src="../../slides/img/steps/s11/s11-r7-mis-15.webp" alt="เลข 15 ปุ่ม Download .py" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-15.webp" alt="เลข 15 ปุ่ม Download .py" width="720">
 
 *เลข 15: ปุ่ม Download .py*
 
 **16.** ใน <b>Scene</b> แถบบน กด <b>ไฟล์</b>
 
-<img src="../../slides/img/steps/s11/s11-r7-mis-16.webp" alt="เลข 16 ปุ่ม ไฟล์" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-16.webp" alt="เลข 16 ปุ่ม ไฟล์" width="720">
 
 *เลข 16: ปุ่ม ไฟล์*
 
 **17.** ใน <b>Scene</b> เมนู เลือก <b>ตรวจ BENTO App ตามมาตรฐาน…</b>
 
-<img src="../../slides/img/steps/s11/s11-r7-mis-17.webp" alt="เลข 17 ตรวจ BENTO App" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-17.webp" alt="เลข 17 ตรวจ BENTO App" width="720">
 
 *เลข 17: ตรวจ BENTO App*
 
@@ -1649,11 +1649,11 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 *เลข 19: ปุ่ม Open*
 
-**20.** ใน <b>Scene</b> ดูหัวรายงาน ต้องขึ้น <code>main.py</code> ไฟล์จากขั้น 18 (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ)
+**20.** ใน <b>Scene</b> อ่านหัวรายงาน ต้องขึ้น <code>main.py</code> ไฟล์จากขั้น 18 (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ) ไฟล์ตัวอย่าง <code>hmi-pos-scene-basic</code> หลังขั้น 11 ขึ้น <b>ยังไม่ผ่าน</b> 2 ข้อ: ข้อ 2 เพราะบรรทัด 592 ต่อชื่อหัวข้อด้วยตัวแปร <code>PREFIX + n</code> ตัวตรวจจึงไม่รู้ชื่อจริง (ข้อนี้ยกเว้นได้ เขียนเหตุผลลงใบงาน) ข้อ 7 เพราะบรรทัด 46 ส่ง <code>username=</code> และ <code>password=</code> แบบระบุชื่อ ซึ่งบางบอร์ดไม่รับ
 
-<img src="../../slides/img/steps/s11/s11-r8-mis-20.webp" alt="เลข 20 หัวรายงานขึ้น main.py" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis-20.webp" alt="เลข 20 หัวรายงาน main.py ระบบ pos ยังไม่ผ่าน (FAIL ข้อ 2 และ 7)" width="720">
 
-*เลข 20: หัวรายงานขึ้น main.py*
+*เลข 20: หัวรายงาน main.py ระบบ pos ยังไม่ผ่าน (FAIL ข้อ 2 และ 7)*
 
 <img src="../../slides/img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน 13 ข้อ มีแถว PASS และ FAIL" width="720">
 
@@ -1661,7 +1661,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 > <b>ควรเห็น</b> การ์ดภารกิจขึ้นผลพร้อมเหตุผล <b>ยังตัดสินไม่ได้</b> ไม่ใช่ ไม่ผ่าน กด <b>เริ่ม</b> ใหม่ <b>ผ่านเมื่อ</b> 13 ข้อของ reTerminal ไม่แย่กว่าคาบ 10 (ยกเว้นข้อ 2) และไฟล์ Eva ผ่านข้อ 1, 6, 7, 8
 
-> <b>ถ้าไม่เห็นแบบนี้:</b> ① เคยผ่านแต่ตอนนี้ไม่ผ่าน มักเพราะลูปช้าจนอ่าน MQTT ไม่ทัน เรียก <code>listen()</code> หลัง subscribe ทุกครั้ง ② ข้อ 2 FAIL แปลว่า topic ไม่ได้ขึ้นต้นด้วย <code>PREFIX +</code> ③ ข้อ 5 FAIL แปลว่าป้ายเริ่มต้นไม่มี "ยังไม่มีข้อมูล / No data yet"
+> <b>ถ้าไม่เห็นแบบนี้:</b> ① เคยผ่านแต่ตอนนี้ไม่ผ่าน มักเพราะลูปช้าจนอ่าน MQTT ไม่ทัน เรียก <code>listen()</code> หลัง subscribe ทุกครั้ง ② ข้อ 2 FAIL แปลว่าตัวตรวจอ่านชื่อ topic ไม่ออก ชื่อต้องเป็น <code>PREFIX + "ข้อความในเครื่องหมายคำพูด"</code> ถ้าต่อด้วยตัวแปร (เช่น <code>PREFIX + n</code>) หรือไม่ขึ้นต้นด้วย <code>PREFIX</code> จะ FAIL ③ ข้อ 5 FAIL แปลว่าป้ายเริ่มต้นไม่มี "ยังไม่มีข้อมูล / No data yet"
 
 
 - **ควรเห็น:** การ์ดภารกิจขึ้นผลพร้อมเหตุผล ภารกิจที่ "ผ่านแล้ว" ในตาราง 4.2 (เช่น `fridge_door` ของ `hmi-pos-scene-basic`) ขึ้น **ผ่าน** เมื่อรันตัวอย่างเดี่ยว ๆ ใน Emulator ภารกิจไม่ตัดสินกับบอร์ดจริง ถ้าการ์ดขึ้น ยังตัดสินไม่ได้ (เช่นรีเซ็ตหรือเปลี่ยนความเร็วระหว่างตรวจ) ไม่ใช่ ไม่ผ่าน ให้กด เริ่ม ใหม่
@@ -1858,7 +1858,7 @@ s11 | กิจกรรม _/5 | มั่นใจ _/5 | v0: Eva ☐ reTermina
 | คำตอบของ Eva ไม่ขึ้นบนบรรทัดข้อความของตัวอย่าง | ถูกแล้ว ตัวอย่างเขียนบรรทัดนั้นทับทุกรอบวาด คำตอบจึงขึ้นบนป้าย Eva ค้าง 5 วินาที |
 | กด F1 แล้ว Eva Kit ขึ้นแค่ "คำสั่ง #1001: acked" บนบรรทัดล่าง | ยังไม่ถึงอันตราย หมุนลูกบิดถึง 85 ขึ้นไปก่อนกด F1 |
 | อยากเห็นแบบส่งคำสั่งที่ดี | ดูแบบ `ack()` ใน [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) ส่งพร้อม `id` และบอกบนจอว่ารอผล |
-| ตรวจ 13 ข้อแล้วข้อ 2 FAIL เพราะ topic สร้างตอนรัน | ดูว่าขึ้นต้นด้วย `PREFIX +` จริง |
+| ตรวจ 13 ข้อแล้วข้อ 2 FAIL เพราะ topic สร้างตอนรัน | ตัวตรวจอ่านได้เฉพาะ `PREFIX + "ข้อความในเครื่องหมายคำพูด"` ถ้าส่วนหลัง `PREFIX +` เป็นตัวแปร (เช่น `PREFIX + n`) ให้เขียนชื่อเต็มทีละหัวข้อ หรือเขียนเหตุผลลงใบงาน |
 | ตรวจ 13 ข้อแล้วข้อ 5 FAIL | แก้ป้ายเริ่มต้นให้มีทั้ง "ยังไม่มีข้อมูล / No data yet" |
 | ไฟล์ Eva Kit ข้อ 1 หรือข้อ 3 ไม่ผ่าน | ข้อ 1 ผ่านเมื่อวาง 5 บรรทัดค่าคงที่จากแผงต่อบอร์ดแล้ว ข้อ 3 Scene วัดตอนบอร์ด LIVE ข้อความของ Eva Kit ต้องยาวไม่เกิน 255 ไบต์ |
 | เหตุที่เลือกใช้เวลานานเกิน 2 นาที | เหตุที่ค่อย ๆ ไต่ขึ้น เช่น น้ำมันไฮดรอลิกร้อนเกิน ใช้เวลานานเกิน 2 นาทีที่ความเร็ว ×1 เลือกเหตุที่เห็นผลเร็ว เช่น ม่านแสงถูกบัง |

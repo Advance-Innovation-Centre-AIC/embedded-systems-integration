@@ -209,7 +209,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
 |---|---|---|
-| <img src="img/steps/s11/s11-r6-place-1-lettered.webp" alt="ชิ้น Eva Kit และ reTerminal บนพื้นของ Scene" style="height:36px;filter:none"> | **กิจกรรม 1 วางบอร์ดใน Scene แล้วดูค่าสด** ไฟล์ <code>esi-board-live.bentoscene</code> กับตัวอย่าง Eva Kit และ reTerminal บน Emulator | เจ้าของโรงงานเห็นค่าจากเครื่องบนผังหน้างาน ไม่ต้องเดินไปดูที่เครื่อง |
+| <img src="img/steps/s11/s11-r8-place-1-lettered.webp" alt="ชิ้น Eva Kit และ reTerminal บนพื้นของ Scene" style="height:36px;filter:none"> | **กิจกรรม 1 วางบอร์ดใน Scene แล้วดูค่าสด** ไฟล์ <code>esi-board-live.bentoscene</code> กับตัวอย่าง Eva Kit และ reTerminal บน Emulator | เจ้าของโรงงานเห็นค่าจากเครื่องบนผังหน้างาน ไม่ต้องเดินไปดูที่เครื่อง |
 | <img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ aiot-s10-08 อ่านอุณหภูมิจากเซนเซอร์แล้วส่งออก" style="height:36px;filter:none"> | **กิจกรรม 2 ตรวจ topic แล้วส่งค่าลูกบิดของ Eva Kit** <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank"><code>s11_eva_field_node.py</code></a> (ลูกบิดมีบน Eva Kit เท่านั้น) | อุปกรณ์หน้างานส่งค่าไปจอห้องควบคุม เช่น ระดับน้ำในบ่อ |
 | <img src="img/course/s10-f1-emu.webp" alt="BENTO Emulator บอร์ด reTerminal ป้าย Eva และปุ่ม F1" style="height:36px;filter:none"> | **กิจกรรม 3 ดูค่าของ Eva Kit บนจอ reTerminal แล้วกด F1 รับทราบ** <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_reterminal_eva_link.py" target="_blank"><code>s11_reterminal_eva_link.py</code></a> บน <code>hmi-machine-control-scene-mid</code> หรือ <code>hmi-elder-care-scene-basic</code> | คนคุมเครื่องเห็นเตือนจากอุปกรณ์หน้างานบนจอเดียว แล้วกดรับทราบ |
 | <img src="img/course/s10-pos-door-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass ภารกิจประตูตู้แช่เปิดค้าง" style="height:36px;filter:none"> | **กิจกรรม 4 ตรวจซ้ำด้วยภารกิจของ Scene หลังรวมระบบ** ภารกิจ <code>fridge_door</code> ของ <code>hmi-pos-scene-basic</code> (รันเดี่ยวใน Emulator ผ่าน) | เพิ่มโค้ดใหม่แล้วของเดิมต้องไม่พัง |
@@ -278,7 +278,7 @@ Embedded Systems Integration คาบ 11 / 15
 ## คำศัพท์ 5 คำของวันนี้
 
 <div class="vocab">
-<div class="tile"><img src="img/steps/s11/s11-r6-place-1-lettered.webp" alt="ชิ้น Eva Kit บนพื้นของ Scene"><b class="t">ชิ้น</b>ของบนพื้นของ Scene ที่แทนอุปกรณ์จริง ชนิด <code>board.evakit</code> คือ Eva Kit</div>
+<div class="tile"><img src="img/steps/s11/s11-r8-place-1-lettered.webp" alt="ชิ้น Eva Kit บนพื้นของ Scene"><b class="t">ชิ้น</b>ของบนพื้นของ Scene ที่แทนอุปกรณ์จริง ชนิด <code>board.evakit</code> คือ Eva Kit</div>
 <div class="tile"><img src="img/guide/fnd_topic_tree_th.svg" alt="แผนผัง topic ของถังน้ำเล็ก" style="background:#fff"><b class="t">topic</b>ชื่อที่อยู่ของข้อความ เช่น <code>esi/eva1/state</code> ตัวพิมพ์ต่างกันก็เป็นคนละ topic</div>
 <div class="tile"><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="จอ aiot-s10-07 ชื่อว่างหลังบอกลา"><b class="t">client id</b>ชื่อของบอร์ดตอนต่อ broker ห้ามซ้ำกับบอร์ดอื่น ยาวไม่เกิน 23 ไบต์</div>
 <div class="tile"><img src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT ช่องที่มา"><b class="t">ที่มา</b>ช่องในแผงข้อความ MQTT บอกว่าแถวนั้นมาจาก <b>บอร์ด</b> หรือ <b>Scene</b> สร้างเอง</div>
@@ -318,7 +318,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่เจอการ์ด ลบคำในช่องค้นแล้วพิมพ์ใหม่ และดูว่าตัวเลือกข้างช่องค้นเป็น <b>ทุกอุตสาหกรรม</b> อย่าแก้ <b>รหัสในไฟล์</b> เพราะหัวข้อ MQTT จะเปลี่ยนตาม แล้วตัวอย่างจะส่งไม่ตรงชิ้น</div>
 
-<div class="shot"><img src="img/steps/s11/s11-r5-crop-search-eva-card.webp" alt="ช่องค้น Evaluation จุด A และการ์ด Eva Kit จุด B ในแถบอุปกรณ์" style="max-height:120px"></div>
+<div class="shot"><img src="img/steps/s11/s11-r8-crop-search-eva-card.webp" alt="ช่องค้น Evaluation จุด A และการ์ด Eva Kit จุด B ในแถบอุปกรณ์" style="max-height:120px"></div>
 <div class="credit">ภาพจาก BENTO Scene ช่องค้นและการ์ด Eva Kit</div>
 
 
@@ -1375,7 +1375,7 @@ A `E["at"] = time.ticks_ms()` → ไม่ได้ยิน Eva เกิน 6
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r5-st-fld-07.webp" alt="เลข 7 พอร์ต KitProg3"><figcaption>เลข 7: พอร์ต KitProg3</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-fld-08.webp" alt="เลข 8 ปุ่ม Connect ในกล่อง"><figcaption>เลข 8: ปุ่ม Connect ในกล่อง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-fld-09.webp" alt="เลข 9 ปุ่ม Program to Device (ในภาพวาง 5 บรรทัดแล้ว ขั้นนี้ยังไม่วาง บรรทัด 1 ของเรายังเป็น SCENE_IP =)"><figcaption>เลข 9: ปุ่ม Program to Device (ในภาพวาง 5 บรรทัดแล้ว ขั้นนี้ยังไม่วาง บรรทัด 1 ของเรายังเป็น SCENE_IP =)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-fld-09.webp" alt="เลข 9 ปุ่ม Program to Device (บรรทัด 1 ยังเป็น SCENE_IP =)"><figcaption>เลข 9: ปุ่ม Program to Device (บรรทัด 1 ยังเป็น SCENE_IP =)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-p-fld-10.webp" alt="เลข 10 ปุ่ม Replace"><figcaption>เลข 10: ปุ่ม Replace</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-p-fld-11.webp" alt="เลข 11 ปุ่ม OK"><figcaption>เลข 11: ปุ่ม OK</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-p-fld-12.webp" alt="เลข 12 ลูกบิดเกิน 70 (ภาพจาก Emulator)"><figcaption>เลข 12: ลูกบิดเกิน 70 (ภาพจาก Emulator)</figcaption></figure>
@@ -1463,10 +1463,10 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r5-st-send-01.webp" alt="เลข 1 หัวข้อ วิธีต่อบอร์ดใหม่"><figcaption>เลข 1: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-send-02.webp" alt="เลข 2 ไอคอนคัดลอก IP ปิดทึบ"><figcaption>เลข 2: ไอคอนคัดลอก IP ปิดทึบ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-send-03.webp" alt="เลข 3 บรรทัด 1–6 ที่เลือก (ภาพจากตัวอย่าง Eva Kit)"><figcaption>เลข 3: บรรทัด 1–6 ที่เลือก (ภาพจากตัวอย่าง Eva Kit)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-send-04.webp" alt="เลข 4 5 บรรทัดที่วางแล้ว IP ปิดทึบ"><figcaption>เลข 4: 5 บรรทัดที่วางแล้ว IP ปิดทึบ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-send-05.webp" alt="เลข 5 ปุ่ม Program to Device"><figcaption>เลข 5: ปุ่ม Program to Device</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-send-02.webp" alt="เลข 2 ไอคอนคัดลอก ระบบบ้านพักผู้สูงอายุ (elder/) IP ปิดทึบ"><figcaption>เลข 2: ไอคอนคัดลอก ระบบบ้านพักผู้สูงอายุ (elder/) IP ปิดทึบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-send-03.webp" alt="เลข 3 บรรทัด 1–6 ที่เลือก ไฟล์ s11_eva_field_node.py"><figcaption>เลข 3: บรรทัด 1–6 ที่เลือก ไฟล์ s11_eva_field_node.py</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-send-04.webp" alt="เลข 4 5 บรรทัดที่วางแล้ว PREFIX elder/ IP ปิดทึบ"><figcaption>เลข 4: 5 บรรทัดที่วางแล้ว PREFIX elder/ IP ปิดทึบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-send-05.webp" alt="เลข 5 ปุ่ม Program to Device (PREFIX elder/ IP ปิดทึบ)"><figcaption>เลข 5: ปุ่ม Program to Device (PREFIX elder/ IP ปิดทึบ)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-p-send-06.webp" alt="เลข 6 ปุ่ม Replace"><figcaption>เลข 6: ปุ่ม Replace</figcaption></figure>
 </div>
 
@@ -1652,11 +1652,11 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r5-xy-01.webp" alt="เลข 1 ไอคอนคัดลอก (คำนำหน้าของคุณตามโปรเจกต์ทีม)"><figcaption>เลข 1: ไอคอนคัดลอก (คำนำหน้าของคุณตามโปรเจกต์ทีม)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-xy-01.webp" alt="เลข 1 ไอคอนคัดลอก ระบบบ้านพักผู้สูงอายุ (elder/) IP ปิดทึบ คำนำหน้าของคุณตามโปรเจกต์ทีม"><figcaption>เลข 1: ไอคอนคัดลอก ระบบบ้านพักผู้สูงอายุ (elder/) IP ปิดทึบ คำนำหน้าของคุณตามโปรเจกต์ทีม</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-xy-02.webp" alt="เลข 2 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 2: บรรทัด 1–6 ที่เลือก</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-xy-03.webp" alt="เลข 3 5 บรรทัดที่วางแล้ว (&lt;IP ของ Scene&gt; คือเลขของคุณ)"><figcaption>เลข 3: 5 บรรทัดที่วางแล้ว (&lt;IP ของ Scene&gt; คือเลขของคุณ)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-xy-03.webp" alt="เลข 3 5 บรรทัดที่วางแล้ว PREFIX elder/ IP ปิดทึบ"><figcaption>เลข 3: 5 บรรทัดที่วางแล้ว PREFIX elder/ IP ปิดทึบ</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-xy-04.webp" alt="เลข 4 บรรทัด EVA_XY"><figcaption>เลข 4: บรรทัด EVA_XY</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r7-xy-05.webp" alt="เลข 5 ปุ่ม Program to Device"><figcaption>เลข 5: ปุ่ม Program to Device</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-xy-05.webp" alt="เลข 5 ปุ่ม Program to Device (PREFIX elder/ IP ปิดทึบ)"><figcaption>เลข 5: ปุ่ม Program to Device (PREFIX elder/ IP ปิดทึบ)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-xy-06.webp" alt="เลข 6 ปุ่ม OK"><figcaption>เลข 6: ปุ่ม OK</figcaption></figure>
 </div>
 
@@ -1726,9 +1726,9 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r8-mis-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r7-mis-08.webp" alt="เลข 8 หัวข้อ วิธีต่อบอร์ดใหม่"><figcaption>เลข 8: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r8-mis-09.webp" alt="เลข 9 ไอคอนคัดลอกของกล่อง 5 บรรทัด"><figcaption>เลข 9: ไอคอนคัดลอกของกล่อง 5 บรรทัด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-09.webp" alt="เลข 9 ไอคอนคัดลอกของกล่อง 5 บรรทัด ระบบร้านกาแฟสาขา (pos/)"><figcaption>เลข 9: ไอคอนคัดลอกของกล่อง 5 บรรทัด ระบบร้านกาแฟสาขา (pos/)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-mis-10.webp" alt="เลข 10 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 10: บรรทัด 1–6 ที่เลือก</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r8-mis-11.webp" alt="เลข 11 5 บรรทัดที่วางแล้ว"><figcaption>เลข 11: 5 บรรทัดที่วางแล้ว</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-11.webp" alt="เลข 11 5 บรรทัดที่วางแล้ว PREFIX pos/"><figcaption>เลข 11: 5 บรรทัดที่วางแล้ว PREFIX pos/</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-mis-12.webp" alt="เลข 12 ปุ่ม Run on Emulator ไฟล์ร้านกาแฟสาขาเปิดอยู่"><figcaption>เลข 12: ปุ่ม Run on Emulator ไฟล์ร้านกาแฟสาขาเปิดอยู่</figcaption></figure>
 </div>
 
@@ -1745,11 +1745,11 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <li><span>ใน <b>Scene</b> หน้าต่างเลือกไฟล์ ที่โฟลเดอร์ <b>Downloads</b> คลิกไฟล์ <code>main.py</code> (ไฟล์ reTerminal ที่ดาวน์โหลดก่อนในขั้น 15)</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r7-mis-13.webp" alt="เลข 13 แท็บ ภารกิจ"><figcaption>เลข 13: แท็บ ภารกิจ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r7-mis-14.webp" alt="เลข 14 ปุ่ม เริ่ม"><figcaption>เลข 14: ปุ่ม เริ่ม</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r7-mis-15.webp" alt="เลข 15 ปุ่ม Download .py"><figcaption>เลข 15: ปุ่ม Download .py</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r7-mis-16.webp" alt="เลข 16 ปุ่ม ไฟล์"><figcaption>เลข 16: ปุ่ม ไฟล์</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r7-mis-17.webp" alt="เลข 17 ตรวจ BENTO App"><figcaption>เลข 17: ตรวจ BENTO App</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-13.webp" alt="เลข 13 แท็บ ภารกิจ"><figcaption>เลข 13: แท็บ ภารกิจ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-14.webp" alt="เลข 14 ปุ่ม เริ่ม"><figcaption>เลข 14: ปุ่ม เริ่ม</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-15.webp" alt="เลข 15 ปุ่ม Download .py"><figcaption>เลข 15: ปุ่ม Download .py</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-16.webp" alt="เลข 16 ปุ่ม ไฟล์"><figcaption>เลข 16: ปุ่ม ไฟล์</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-17.webp" alt="เลข 17 ตรวจ BENTO App"><figcaption>เลข 17: ตรวจ BENTO App</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-mis-18.webp" alt="เลข 18 แถวไฟล์ main.py ในโฟลเดอร์ Downloads"><figcaption>เลข 18: แถวไฟล์ main.py ในโฟลเดอร์ Downloads</figcaption></figure>
 </div>
 
@@ -1759,11 +1759,11 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 18">
 <li><span>ใน <b>Scene</b> หน้าต่างเลือกไฟล์ มุมขวาล่าง กด <b>Open</b></span></li>
-<li><span>ใน <b>Scene</b> ดูหัวรายงาน ต้องขึ้น <code>main.py</code> ไฟล์จากขั้น 18 (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ)</span></li>
+<li><span>ใน <b>Scene</b> อ่านหัวรายงาน ต้องขึ้น <code>main.py</code> ไฟล์จากขั้น 18 (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ) ไฟล์ตัวอย่าง <code>hmi-pos-scene-basic</code> หลังขั้น 11 ขึ้น <b>ยังไม่ผ่าน</b> 2 ข้อ: ข้อ 2 เพราะบรรทัด 592 ต่อชื่อหัวข้อด้วยตัวแปร <code>PREFIX + n</code> ตัวตรวจจึงไม่รู้ชื่อจริง (ข้อนี้ยกเว้นได้ เขียนเหตุผลลงใบงาน) ข้อ 7 เพราะบรรทัด 46 ส่ง <code>username=</code> และ <code>password=</code> แบบระบุชื่อ ซึ่งบางบอร์ดไม่รับ</span></li>
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r8-mis-19.webp" alt="เลข 19 ปุ่ม Open"><figcaption>เลข 19: ปุ่ม Open</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r8-mis-20.webp" alt="เลข 20 หัวรายงานขึ้น main.py"><figcaption>เลข 20: หัวรายงานขึ้น main.py</figcaption></figure>
+<figure style="grid-column:span 2"><img src="img/steps/s11/s11-r8-mis-20.webp" alt="เลข 20 หัวรายงาน main.py ระบบ pos ยังไม่ผ่าน (FAIL ข้อ 2 และ 7)" style="height:340px"><figcaption>เลข 20: หัวรายงาน main.py ระบบ pos ยังไม่ผ่าน (FAIL ข้อ 2 และ 7)</figcaption></figure>
 </div>
 
 ---
@@ -1772,7 +1772,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <div class="see"><b>ควรเห็น</b> การ์ดภารกิจขึ้นผลพร้อมเหตุผล <b>ยังตัดสินไม่ได้</b> ไม่ใช่ ไม่ผ่าน กด <b>เริ่ม</b> ใหม่ <b>ผ่านเมื่อ</b> 13 ข้อของ reTerminal ไม่แย่กว่าคาบ 10 (ยกเว้นข้อ 2) และไฟล์ Eva ผ่านข้อ 1, 6, 7, 8</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① เคยผ่านแต่ตอนนี้ไม่ผ่าน มักเพราะลูปช้าจนอ่าน MQTT ไม่ทัน เรียก <code>listen()</code> หลัง subscribe ทุกครั้ง ② ข้อ 2 FAIL แปลว่า topic ไม่ได้ขึ้นต้นด้วย <code>PREFIX +</code> ③ ข้อ 5 FAIL แปลว่าป้ายเริ่มต้นไม่มี "ยังไม่มีข้อมูล / No data yet"</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① เคยผ่านแต่ตอนนี้ไม่ผ่าน มักเพราะลูปช้าจนอ่าน MQTT ไม่ทัน เรียก <code>listen()</code> หลัง subscribe ทุกครั้ง ② ข้อ 2 FAIL แปลว่าตัวตรวจอ่านชื่อ topic ไม่ออก ชื่อต้องเป็น <code>PREFIX + "ข้อความในเครื่องหมายคำพูด"</code> ถ้าต่อด้วยตัวแปร (เช่น <code>PREFIX + n</code>) หรือไม่ขึ้นต้นด้วย <code>PREFIX</code> จะ FAIL ③ ข้อ 5 FAIL แปลว่าป้ายเริ่มต้นไม่มี "ยังไม่มีข้อมูล / No data yet"</div>
 
 <div class="shot"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน 13 ข้อ มีแถว PASS และ FAIL" style="max-height:230px"></div>
 
