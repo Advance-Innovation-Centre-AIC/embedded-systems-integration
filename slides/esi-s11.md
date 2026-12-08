@@ -358,6 +358,7 @@ Embedded Systems Integration คาบ 11 / 15
 </ol>
 <div class="see"><b>ควรเห็น</b> ภาพบน ① <b>Pot 50 %</b> บนจอ และ <b>ปุ่มหมุน (%) 50</b> บนชิ้น ภาพล่าง ② ช่อง Scene บนจอขึ้น <b>warning: 1</b> และชิ้นมีสามเหลี่ยมเตือนสีเหลือง ไมค์ขึ้น <b>--</b> บนจอ Emulator และ <b>เสียง (%) 0</b> บนชิ้น เป็นปกติ</div>
 <p style="font-size:.66em;margin:.2em 0"><b>อ่าน</b> หา <code>contract()</code> ในโค้ด คีย์ <code>pot</code> คือเลขบนการ์ด <b>ปุ่มหมุน</b> ส่งไปที่ <code>esi/eva1/state</code></p>
+<p style="font-size:.66em;margin:.2em 0"><b>อ่านป้ายให้ถูก</b> ในโหมด 1 ป้ายข้างชิ้นยังเขียนว่า จำลอง ไม่ต้องสนใจ ให้ดูช่อง <b>ที่มา</b> ของแถว <code>esi/eva1/state</code> ในแผงข้อความ MQTT ต้องเป็น <b>บอร์ด</b></p>
 </div>
 </div>
 
