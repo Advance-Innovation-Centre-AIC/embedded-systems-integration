@@ -494,13 +494,16 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="budget"><span>ชื่อบอร์ด <b>eva-&lt;เลขโต๊ะ&gt;</b> และ <b>ret-&lt;เลขโต๊ะ&gt;</b></span><span>ใบงาน <b>sessions/s11-scene-integration/</b></span><span>บอร์ดมีปัญหา: <b>Run on Emulator</b></span><span>ขั้น reTerminal: <b>โค้ชสาธิต</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
-<div class="shot"><img src="img/steps/s11/s11-crop-client-id.webp" alt="จอ aiot-s10-07 ห้าขั้น เลข 1 ที่ขั้น 4 ต่อกลับด้วยชื่อเดิม" style="max-height:130px"></div>
+<div style="display:flex;gap:1em;align-items:center;font-size:inherit">
+<div>
+<div class="shot"><img src="img/steps/s11/s11-crop-client-id.webp" alt="จอ aiot-s10-07 ห้าขั้น เลข 1 ที่ขั้น 4 ต่อกลับด้วยชื่อเดิม" style="max-height:100px"></div>
 <div class="credit">ภาพจาก BENTO Emulator aiot-s10-07</div>
-
+</div>
 <div class="dots">
 
 ① `CLIENT` → ขั้น 4 บนจอ ต่อกลับด้วยชื่อเดิม (ภาพ ①)
 
+</div>
 </div>
 
 
@@ -684,6 +687,27 @@ def send(now_too):   # ③ ยังไม่มีค่าแรก = ไม�
 
 </div>
 <div>
+<div class="shot"><img src="img/steps/s11/s11-crop-code-to-screen.webp" alt="Scene ระบบอากาศ เลข 1 แถวหัวข้อในแผงข้อความ MQTT เลข 2 ชื่อบอร์ดที่จับคู่ เลข 3 ค่าบนชิ้น" style="max-height:220px"></div>
+<div class="credit">ภาพจาก BENTO Scene (ระบบอากาศ ตัวอย่างกลไกเดียวกัน)</div>
+
+<div class="dots">
+
+① `def make_topics(who):` → แถวหัวข้อในแผงข้อความ MQTT (ภาพ ①)
+② `L["who"] = p["device_id"]` → ชื่อบอร์ดที่จับคู่ในรายการ บอร์ด (ภาพ ②)
+③ `def send(now_too):` → ค่าที่ส่งแล้วขึ้นบนชิ้นใน Scene (ภาพ ③)
+
+</div>
+</div>
+</div>
+
+<div class="credit"><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank">examples/s11_eva_field_node.py</a> ต้นแบบของ link() listen() และปุ่มคือ <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a></div>
+
+---
+
+## หัวใจของโค้ด: Eva Kit ส่ง reTerminal รับ (ต่อ)
+
+<div class="cols">
+<div>
 
 ```python
 # s11_reterminal_eva_link.py: วางเหนือ while True: ของลูปหลัก
@@ -699,6 +723,17 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
     _scene_take(topic, d)  # ข้อความอื่นให้ตัวอย่างเดิมจัดการ
 ```
 
+
+<div class="shot"><img src="img/steps/s11/s11-crop-eva-label.webp" alt="จอ reTerminal ป้าย Eva: ข้อมูลขาด เลข 1" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Emulator จอ reTerminal ป้าย Eva ตอนไม่ได้ยิน Eva</div>
+
+<div class="dots">
+
+① `E["at"] = time.ticks_ms()` → ไม่ได้ยิน Eva เกิน 6 วินาที ป้ายขึ้น "Eva: ข้อมูลขาด" (ภาพ ①)
+
+</div>
+</div>
+<div style="padding-top:.2em">
 <div class="anim-in" style="font-size:.74em">
 <p>Eva ส่งทุก 5 วินาที <b>และทันทีเมื่อระดับเปลี่ยน</b> ข้อความยาวเกิน 255 B ไม่ส่ง ทุกคำสั่งตอบที่ <code>.../ack</code> พร้อม <code>id</code> เดิม</p>
 </div>
@@ -706,20 +741,6 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="tip">ถ้ามีคนหรือเครื่องมือช่วยเขียนโค้ดให้ ก่อนส่ง ชี้ให้เพื่อนดูได้ว่า ① สร้าง topic ② ใช้ชื่อที่จับคู่ ③ ส่ง อยู่ตรงไหน</div>
 </div>
 </div>
-
-<div class="credit"><a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank">examples/s11_eva_field_node.py</a> ต้นแบบของ link() listen() และปุ่มคือ <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a></div>
-
-<div class="shot"><img src="img/steps/s11/s11-crop-code-to-screen.webp" alt="Scene ระบบอากาศ เลข 1 แถวหัวข้อในแผงข้อความ MQTT เลข 2 ชื่อบอร์ดที่จับคู่ เลข 3 ค่าบนชิ้น" style="max-height:140px"></div>
-<div class="credit">ภาพจาก BENTO Scene (ระบบอากาศ ตัวอย่างกลไกเดียวกัน)</div>
-
-<div class="dots">
-
-① `def make_topics(who):` → แถวหัวข้อในแผงข้อความ MQTT (ภาพ ①)
-② `L["who"] = p["device_id"]` → ชื่อบอร์ดที่จับคู่ในรายการ บอร์ด (ภาพ ②)
-③ `def send(now_too):` → ค่าที่ส่งแล้วขึ้นบนชิ้นใน Scene (ภาพ ③)
-
-</div>
-
 
 ---
 
