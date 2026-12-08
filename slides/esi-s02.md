@@ -142,7 +142,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 .vid div{font-size:.6em;line-height:1.35;min-width:0}
 .vid p{margin:.15em 0}
 .vid b{font-size:1.05em}
-/* ---- รอบเขียนใหม่ 12-07: ด่าน ศัพท์ ถ้าไม่เห็นแบบนี้ ถ้ามีบอร์ด ---- */
+/* ---- รอบเขียนใหม่ 12-07: ด่าน ศัพท์ ถ้าไม่เห็นแบบนี้ ทางสำรอง ---- */
 .ifnot { background:#fff3e0; border-left:6px solid #ef6c00; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#5d4037; }
 .hasb { background:#f0faf8; border:2px dashed #00897b; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#004d40; }
 .gate { list-style:none; padding:0; margin:.3em 0; font-size:.9em; }
@@ -177,13 +177,15 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 ## วันนี้ทำอะไร: เซนเซอร์ของ Eva ขึ้นจอ แล้วต่อเป็นสายโซ่ถึง Scene
 
+<p><b>สายโซ่ของคอร์ส:</b> เซนเซอร์ / I/O → Eva Kit → HMI บนบอร์ด → reTerminal → Scene ของอุตสาหกรรม</p>
+
 <p style="font-size:.86em;margin:.2em 0"><b>ทำไม</b> ตีสามที่บ่อปลา ออกซิเจนตกโดยไม่มีใครรู้จนเช้า จอที่ดีทำให้คนหน้างานรู้ทันทีโดยไม่ต้องเดินไปดู วันนี้เราเริ่มจากจอบน Eva Kit</p>
 
 | | กิจกรรม | ควรเห็นเมื่อเสร็จ |
 |---|---|---|
 | <img src="img/ex/aiot-lvgl-sec3-eva-ex02-arc-gauge.webp" alt="เกจวงโค้งตามลูกบิด" style="height:40px;filter:none"> | **1 จอคือต้นไม้ของ object** Hello World แล้วให้ลูกบิดขับเกจ และแตะแผ่นสัมผัส | เกจและตัวเลขบนจอขยับตามมือเรา |
 | <img src="img/steps/s02/s02-06-scene-3modes.webp" alt="ตัวช่วยตั้งค่าของ Scene การ์ดสามแบบ" style="height:40px;filter:none"> | **2 ตัวช่วยตั้งค่าของ Scene** หาว่าคาบ 1 ใช้แบบไหน | ชี้การ์ด Emulator บนเครื่องเดียวกัน ได้ |
-| <img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุบน reTerminal" style="height:40px;filter:none"> | **3 จอบ้านพักผู้สูงอายุ** บน Emulator หรือจับคู่ reTerminal แล้วส่งลงจอ | เห็นป้าย SIM และบอกได้ว่าแปลว่าอะไร |
+| <img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุบน reTerminal" style="height:40px;filter:none"> | **3 จอบ้านพักผู้สูงอายุ** จับคู่ reTerminal แล้วส่งลงจอ (บอร์ดมีปัญหา: Run on Emulator) | เห็นป้าย SIM และบอกได้ว่าแปลว่าอะไร |
 | <img src="img/course/myscene-card.webp" alt="แท็บภารกิจของ Scene" style="height:40px;filter:none"> | **4 ภารกิจของ Scene** หลังพัก | อ่านผล ผ่าน ไม่ผ่าน ยังตัดสินไม่ได้ |
 
 ---
@@ -212,7 +214,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 ## ด่านของคาบ: โค้ชติ๊ก 3 ข้อ
 
-<div class="think"><b>ด่าน 0 (ต้นคาบ)</b> โชว์เพื่อน 1 คนว่า BENTO IDE ของเราเปิดตัวอย่างแล้วกด Run on Emulator ได้</div>
+<div class="think"><b>ด่าน 0 (ต้นคาบ)</b> โชว์เพื่อน 1 คนว่า BENTO IDE ของเราเปิดตัวอย่างแล้วกด Program to Device ส่งลง Eva Kit ได้ (บอร์ดมีปัญหา: Run on Emulator)</div>
 
 <ul class="gate">
 <li><span><b>ด่าน 1</b> หมุนลูกบิดแล้วเกจบนจอขยับตาม และชี้บรรทัด <code>arc.value(p)</code> ในโค้ดได้ (กิจกรรม 1)</span></li>
@@ -222,7 +224,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 <div class="cols">
 <div>
-<div class="goal"><b>แฟ้มหลักฐาน 3 ชิ้น</b><br>1. ภาพจอ Emulator ที่เกจขยับตามลูกบิด<br>2. บรรทัดที่แก้ใน Hello World<br>3. แผ่นสายโซ่ 4 กล่องของหน้างานฉัน</div>
+<div class="goal"><b>แฟ้มหลักฐาน 3 ชิ้น</b><br>1. ภาพจอที่เกจขยับตามลูกบิด<br>2. บรรทัดที่แก้ใน Hello World<br>3. แผ่นสายโซ่ 4 กล่องของหน้างานฉัน</div>
 </div>
 <div>
 <div class="coach"><b>ไปต่อ 1 ข้อ</b> โค้ชเขียน 1 บรรทัดในแฟ้มหลักฐาน ว่าคาบหน้าควรลองอะไรเพิ่ม</div>
@@ -271,11 +273,11 @@ Embedded Systems Integration คาบ 2 จาก 15
 <ol class="steps">
 <li><span>เปิด <code>https://ide.bentoedge.com/</code> ด้วย <b>Chrome หรือ Edge</b></span></li>
 <li><span>กด <b>Welcome</b> (แถบบนสุด) คลิกการ์ด <b>PSoC Edge Eval Kit</b> (คือ Eva Kit) ไม่ใช่การ์ด Dev Kit ที่ถูกเน้นไว้ แล้วกด <b>×</b> ปิดหน้า Welcome</span></li>
-<li><span>ถ้ามีบอร์ดและโค้ชบอก: กด <b>Flash this board →</b> ทำตามหน้าต่าง Remote Flash (ขั้นละเอียดในใบงาน) รอ <b>Flash complete</b> แล้วถอดสายทุกเส้น 10 วินาที</span></li>
-<li><span>ถ้ามีบอร์ด: เสียบสาย USB-C เข้าช่อง KitProg3 กด <b>Connect</b> (ขวาบน) เลือก <b>KitProg3 CMSIS-DAP</b></span></li>
-<li><span>ถ้ามี reTerminal: เสียบไฟ รอหน้า BENTO ขึ้น เปิดครั้งแรกให้ทำตามหน้าตั้งค่า (Wi-Fi วันเวลา)</span></li>
+<li><span>ถ้าโค้ชบอก: กด <b>Flash this board →</b> ทำตามหน้าต่าง Remote Flash (ขั้นละเอียดในใบงาน) รอ <b>Flash complete</b> แล้วถอดสายทุกเส้น 10 วินาที</span></li>
+<li><span>Eva Kit: เสียบสาย USB-C เข้าช่อง KitProg3 กด <b>Connect</b> (ขวาบน) เลือก <b>KitProg3 CMSIS-DAP</b></span></li>
+<li><span>reTerminal: เสียบไฟ รอหน้า BENTO ขึ้น เปิดครั้งแรกให้ทำตามหน้าตั้งค่า (Wi-Fi วันเวลา)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ปุ่ม <b>Run on Emulator</b> พร้อมกด ถ้ามีบอร์ด ป้ายข้างปุ่ม Connect ขึ้น <b>Connected · PSoC Edge Eval Kit</b></div>
+<div class="see"><b>ควรเห็น</b> ป้ายข้างปุ่ม Connect ขึ้น <b>Connected · PSoC Edge Eval Kit</b> (บอร์ดมีปัญหา: Run on Emulator ปุ่มต้องพร้อมกด)</div>
 </div>
 </div>
 
@@ -386,12 +388,13 @@ Embedded Systems Integration คาบ 2 จาก 15
 </div>
 <div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-ambient-evening" target="_blank"><code>hmi-ambient-evening</code></a> กด <b>Open in Python</b> บรรทัด 1 <code>SCENE_IP = ""</code> ปล่อยว่าง กด <b>Run on Emulator</b></span></li>
-<li><span>แตะไอคอนโคมไฟบนจอจำลอง ดูโคมไฟเปลี่ยนเป็นเปิด</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-ambient-evening" target="_blank"><code>hmi-ambient-evening</code></a> กด <b>Open in Python</b> บรรทัด 1 <code>SCENE_IP = ""</code> ปล่อยว่าง กด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>)</span></li>
+<li><span>แตะไอคอนโคมไฟบนจอบอร์ด ดูโคมไฟเปลี่ยนเป็นเปิด</span></li>
 <li><span>หา <code>while True:</code> แล้วชี้ <code>ui.poll()</code> <code>knob()</code> <code>set_lamp()</code> <code>put()</code></span></li>
 <li><span>จับคู่สี่บรรทัดนี้กับ วัด ตัดสิน ทำ โชว์</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ทั้งสี่อย่างอยู่ในลูปเดียว แตะหรือหมุนเมื่อไร รอบถัดไปก็เห็นผล</div>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> Run on Emulator แล้วแตะโคมไฟบนจอจำลอง</div>
 </div>
 </div>
 
@@ -447,9 +450,9 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 <div class="flow"><b>กิจกรรม 1<br>จอคือต้นไม้ของ object</b><i>→</i><b>กิจกรรม 2<br>ตัวช่วยตั้งค่าของ Scene</b><i>→</i><b>กิจกรรม 3<br>จอ reTerminal</b><i>→</i><b>กิจกรรม 4<br>ภารกิจของ Scene</b></div>
 
-<div class="lead">ทางหลักคือ BENTO Emulator ทุกกิจกรรม ถ้ามีบอร์ด ทำกล่อง "ถ้ามีบอร์ด" ต่อ ทำคนเดียวได้ทุกข้อ</div>
+<div class="lead">ทางหลักคือบอร์ดของเรา Eva Kit กด Program to Device และ reTerminal ใส่ BENTO PIN บอร์ดมีปัญหา: Run on Emulator ทำคนเดียวได้ทุกข้อ</div>
 
-<div class="tip"><b>เปิดตัวอย่างทุกครั้ง</b> กด <b>Examples</b> พิมพ์ชื่อใน <b>Search examples...</b> คลิกการ์ด แล้วกด <b>Open in Python</b> หรือเปิดจากลิงก์ในสไลด์ ห้ามวางโค้ดลงช่องแก้โค้ดตรง ๆ (จะขึ้น <code>KeyError: picture 'mci_d0'</code>)<br>หน้าต่าง "รูปยังไม่ได้เก็บ" ที่ให้เลือก Continue แปลว่าเปิดผิดทาง กด Cancel แล้วเปิดใหม่ ถ้าขึ้น "No examples match" รอ 2 ถึง 7 วินาทีแล้วดูอีกครั้ง<br>ถ้ามีบอร์ด: ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect สาย USB ใช้ได้ทีละแท็บ <b>Program to Device</b> ถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b></div>
+<div class="tip"><b>เปิดตัวอย่างทุกครั้ง</b> กด <b>Examples</b> พิมพ์ชื่อใน <b>Search examples...</b> คลิกการ์ด แล้วกด <b>Open in Python</b> หรือเปิดจากลิงก์ในสไลด์ ห้ามวางโค้ดลงช่องแก้โค้ดตรง ๆ (จะขึ้น <code>KeyError: picture 'mci_d0'</code>)<br>หน้าต่าง "รูปยังไม่ได้เก็บ" ที่ให้เลือก Continue แปลว่าเปิดผิดทาง กด Cancel แล้วเปิดใหม่ ถ้าขึ้น "No examples match" รอ 2 ถึง 7 วินาทีแล้วดูอีกครั้ง<br>ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect งานบนบอร์ดทำในแท็บที่ขึ้น Connected สาย USB ใช้ได้ทีละแท็บ <b>Program to Device</b> ถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b></div>
 
 <div class="chal"><b>ชื่อบอร์ด</b> eva-&lt;เลขโต๊ะ&gt; <b>พัก</b> 2:00 <b>ติดขัด</b> ใบงานข้อ 8</div>
 
@@ -466,10 +469,11 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <ol class="steps">
 <li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-ex01-hello-world" target="_blank"><code>aiot-lvgl-sec2-ex01-hello-world</code></a> กด <b>Open in Python</b></span></li>
 <li><span><b>ทาย</b> นับ <code>ui.Label(</code> ในโค้ด แล้วจดว่าบนจอจะมีข้อความกี่บรรทัด และบรรทัดไหนอยู่กลางจอ</span></li>
-<li><span><b>รัน</b> กด <b>Run on Emulator</b> นับข้อความบนจอจำลอง เทียบกับที่ทาย</span></li>
-<li><span><b>แก้ 1 จุด</b> เปลี่ยน <code>"Hello BUU!"</code> เป็น <code>"Hello Table 07"</code> (ใช้เลขโต๊ะของเรา) กด <b>Run on Emulator</b> อีกครั้ง</span></li>
+<li><span><b>รัน</b> กด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>) นับบนจอบอร์ด เทียบกับที่ทาย</span></li>
+<li><span><b>แก้ 1 จุด</b> เปลี่ยน <code>"Hello BUU!"</code> เป็น <code>"Hello Table 07"</code> (ใช้เลขโต๊ะของเรา) กด <b>Program to Device</b> อีกครั้ง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> พื้นสีน้ำเงิน ข้อความหลายบรรทัด (ในโค้ดมี 6 ป้าย แต่แถบส้มท้ายตัวอย่างทับบรรทัดที่ 4 จอจึงเห็น 5 ข้อความ ให้นับเฉพาะป้ายก่อนลูป <code>ui.poll</code>) ข้อความกลางจอเปลี่ยนตามที่แก้ ช่อง TERMINAL ขึ้น <code>ex01_hello_world: done - widgets stay on screen</code></div>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> Run on Emulator นับบนจอจำลอง</div>
 </div>
 </div>
 
@@ -486,17 +490,17 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 </div>
 <div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank"><code>aiot-lvgl-sec3-eva-ex02-arc-gauge</code></a> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
-<li><span>กด <b>HW</b> หมุนลูกบิด <b>POTEN</b> ช้า ๆ จากซ้ายสุดไปขวาสุด</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank"><code>aiot-lvgl-sec3-eva-ex02-arc-gauge</code></a> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>)</span></li>
+<li><span>หมุนลูกบิด <b>POTEN</b> บนบอร์ดจากซ้ายสุดไปขวาสุด</span></li>
 <li><span><b>อ่าน</b> ในแผง <b>OUTLINE</b> คลิก <code>read_raw()</code> แล้ว <code>show_percent()</code> ค่าดิบ 0–4095 ถูกแปลงเป็น 0–100 ก่อนส่งให้ <code>arc.value(p)</code></span></li>
-<li><span><b>แก้ 1 จุด</b> ทายก่อนว่าอะไรจะเปลี่ยน แล้วแก้ <code>COL_ARC = 0x00BCD4</code> เป็น <code>0x9E9E9E</code> (สีเทา) กด Run อีกครั้ง</span></li>
+<li><span><b>แก้ 1 จุด</b> ทายก่อนว่าอะไรจะเปลี่ยน แล้วแก้ <code>COL_ARC = 0x00BCD4</code> เป็น <code>0x9E9E9E</code> (สีเทา) กด Program to Device อีกครั้ง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> เกจและเลขเปอร์เซ็นต์กลางวงขยับตามลูกบิด หลังแก้ เกจเป็นสีเทา ตัวอย่างเดิน 2 นาทีแล้วจบ</div>
-<div class="hasb"><b>ถ้ามีบอร์ด</b> ในแท็บที่ขึ้น Connected กด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>) แล้วหมุนลูกบิดบนบอร์ด</div>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> Run on Emulator กด <b>HW</b> หมุน <b>POTEN</b></div>
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เกจไม่ขยับ ดูว่าเปิดแผง HW แล้วหมุน POTEN ไม่ใช่แถบอื่น บนบอร์ด ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ให้ดูที่จอบอร์ด</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เกจไม่ขยับ ดูว่าหมุน POTEN (บน Emulator เปิดแผง HW ก่อน) ไม่ใช่แถบอื่น บนบอร์ด ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ให้ดูที่จอบอร์ด</div>
 
 ---
 
@@ -509,16 +513,16 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 </div>
 <div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=dash-capsense" target="_blank"><code>dash-capsense</code></a> กด <b>Run on Emulator</b></span></li>
-<li><span>ในแผง HW แตะปุ่ม CapSense ทีละปุ่ม แล้วเลื่อนแถบจากซ้ายไปขวา</span></li>
-<li><span><b>ทำเอง</b> ดูบรรทัดล่างสุด <code>B0=… B1=… Slider=…%</code> จดว่าแตะอะไรแล้วตัวเลขไหนเปลี่ยน</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=dash-capsense" target="_blank"><code>dash-capsense</code></a> กด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>)</span></li>
+<li><span>แตะแผ่นสัมผัสบนบอร์ดทีละปุ่ม แล้วเลื่อนนิ้วบนแถบจากซ้ายไปขวา</span></li>
+<li><span><b>ทำเอง</b> ดูที่จอบอร์ด จดว่าแตะอะไรแล้วตัวเลขไหนเปลี่ยน TERMINAL ขึ้น <code>Source: CapSense</code> คงที่ โปรแกรมนี้ไม่หยุดเอง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> CapSense Card มีป้าย BTN 0 BTN 1 แถบ SLIDER POSITION และตัวนับ Touch Events ที่ตอบเมื่อแตะ</div>
-<div class="hasb"><b>ถ้ามีบอร์ด</b> กด <b>Program to Device</b> แตะแผ่นสัมผัสบนบอร์ด TERMINAL ขึ้น <code>Source: CapSense</code> คงที่ ผลอยู่ที่จอบอร์ด โปรแกรมนี้ไม่หยุดเอง</div>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> Run on Emulator แตะในแผง HW ดูบรรทัดล่างสุด <code>B0=… B1=… Slider=…%</code></div>
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวเลขไม่ขยับ ดูว่าแตะในแผง HW ไม่ใช่บนจอจำลอง เก็บคำตอบไว้ หน้าถัดไปถามว่าคนหน้างานอ่านตัวเลขนี้แล้วรู้ไหมว่าปกติหรือไม่</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวเลขไม่ขยับ ดูว่าแตะที่แผ่นสัมผัสของบอร์ด (บน Emulator แตะในแผง HW ไม่ใช่บนจอจำลอง) เก็บคำตอบไว้ หน้าถัดไปถามว่าคนหน้างานอ่านตัวเลขนี้แล้วรู้ไหมว่าปกติหรือไม่</div>
 
 ---
 
@@ -528,6 +532,8 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <figure><img src="img/steps/s02/s02-pvg-poor.webp" alt="จอ dash-capsense ขึ้นข้อความสถานะ Released, 0 % และ Events 0 ในกรอบ ① โดยไม่มีคำบอกว่าปกติหรือไม่" style="max-height:230px"><figcaption><b>ก่อน</b> <code>dash-capsense</code> ① ขึ้นแค่สถานะดิบ (<code>Released</code>, <code>0 %</code>, <code>Events: 0</code>) คนมอง ต้องเดาเองว่าแบบนี้ปกติหรือไม่</figcaption></figure>
 <figure><img src="img/steps/s02/s02-05-fish-pond.webp" alt="จอ hmi-farm-fish-pond ในกรอบ ① วงแหวนสีเขียว เลข 5.0 mg/L ตัวใหญ่ และคำว่า ปลอดภัย" style="max-height:230px"><figcaption><b>หลัง</b> <code>hmi-farm-fish-pond</code> ① วงแหวนเขียว เลขใหญ่ <code>5.0 mg/L</code> และคำว่า <b>ปลอดภัย</b> อ่านจบในครั้งเดียวโดยไม่ต้องเดา</figcaption></figure>
 </div>
+
+<div class="tip"><b>มูลค่าของจอ</b> คนเลี้ยงปลาในฟาร์ม SME มองจอบ่อปลาจากริมบ่อ จอที่อ่านออกซิเจนจบในครั้งเดียวทำให้รู้ทันทีว่าต้องเปิดเครื่องตีน้ำไหม ลดเวลาเดินไปอ่านและลดการสั่งผิดตอนตีสาม</div>
 
 ---
 
@@ -568,7 +574,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 ---
 
-## กิจกรรม 3 (1/2) จับคู่ reTerminal กับ BENTO IDE (ถ้ามีบอร์ด)
+## กิจกรรม 3 (1/2) จับคู่ reTerminal กับ BENTO IDE
 
 <div class="play">
 <div>
@@ -591,7 +597,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <li><span><b>Enter your BENTO PIN</b> (ภาพ C) ใส่ BENTO PIN ที่โค้ชแจ้ง ไม่จดลงใบงานหรือคลิป</span></li>
 <li><span>ที่ IDE การ์ด <b>Is this your board?</b> กด <b>Yes</b> (ภาพ D)</span></li>
 </ol>
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> PIN หมดอายุ กด <b>Program to Device</b> ใหม่เพื่อขอ PIN ใหม่ ไม่มี reTerminal ข้ามไปหน้าถัดไปแล้วใช้ Run on Emulator</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> PIN หมดอายุ กด <b>Program to Device</b> ใหม่เพื่อขอ PIN ใหม่ บอร์ดมีปัญหา: ข้ามไปหน้าถัดไปแล้วใช้ Run on Emulator</div>
 </div>
 </div>
 
@@ -606,11 +612,11 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 </div>
 <div>
 <ol class="steps">
-<li><span>ทางหลัก: เปิด <code>hmi-elder-care-scene-basic</code> กด <b>Run on Emulator</b></span></li>
-<li><span>ถ้ามีบอร์ด: หลังกด <b>Yes</b> ดูช่อง <b>TERMINAL</b> ถ้าโปรแกรมยังไม่ขึ้น กด <b>Program to Device</b> อีกครั้ง แล้วมองจอ reTerminal</span></li>
+<li><span>หลังกด <b>Yes</b> ดูช่อง <b>TERMINAL</b> ถ้าโปรแกรมยังไม่ขึ้น กด <b>Program to Device</b> อีกครั้ง แล้วมองจอ reTerminal</span></li>
 <li><span>หาป้าย <b>SIM</b> แล้วบอกเพื่อนข้าง ๆ ว่าแปลว่าอะไร</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอบ้านพักผู้สูงอายุ 20 เตียง บน Emulator คำว่า SIM อยู่ในการ์ดสองใบ บน reTerminal ป้าย <b>SIM Set SCENE_IP first</b> อยู่มุมล่างซ้าย IDE ขึ้น <b>Upload Successful</b> และ <code>Checking the pictures on the board...</code></div>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> เปิด <code>hmi-elder-care-scene-basic</code> กด Run on Emulator</div>
 </div>
 </div>
 
@@ -641,6 +647,8 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 ---
 
 ## กิจกรรม 4 (2/3) ต่อ Emulator เข้ากับ Scene ด้วยบ้านโซลาร์ (ไม่แก้โค้ด)
+
+<!-- emu-ok: สอนโหมด ก ของ Scene ต่อ Emulator เข้ากับ Scene บนเครื่องเดียวกัน -->
 
 <div class="play">
 <div>
@@ -703,18 +711,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 4. เลือกแถวที่ใกล้หน้างานนี้ที่สุดจากรายการในหน้า "เพิ่มเติม 7" (รันจริงคาบ 9 และ 10)
 5. เลือกเซนเซอร์ Eva 1 ตัวที่แทนค่าหลักของหน้างาน
 
-**ผ่านเมื่อ** ครบ 4 กล่อง ทุกกล่องเฉพาะเจาะจง Eva ทำงานที่ทำได้จริงจากกิจกรรม 1 และบอกได้ว่าเซนเซอร์ตัวไหนแทนค่าอะไร
-
-</div>
-
-<div style="font-size:.86em">
-
-| เซนเซอร์บน Eva Kit | แทนอะไรในหน้างานของฉัน (ตัวอย่าง) |
-|---|---|
-| ลูกบิด POTEN (0–100) | ค่าจากหัววัด เช่น ออกซิเจนในบ่อปลา |
-| เอียงและสั่น (IMU BMI270) | เครื่องจักรสั่นผิดปกติ |
-| ปุ่มสัมผัส CAPSENSE ซ้าย / ขวา | สวิตช์ ประตูเปิดปิด ปุ่มเรียก |
-| แถบสัมผัส (slider) | ตัวปรับค่า เช่น ความเร็ว |
+**ผ่านเมื่อ** ครบ 4 กล่อง ทุกกล่องเฉพาะเจาะจง Eva ทำงานที่ทำได้จริงจากกิจกรรม 1 และบอกได้ว่าเซนเซอร์ตัวไหนแทนค่าอะไร (ตารางเซนเซอร์อยู่หน้าถัดไป)
 
 </div>
 </div>
@@ -734,20 +731,35 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 ---
 
+## ทำงานรวม: เลือกเซนเซอร์ Eva ที่แทนค่าจริง (ต่อ)
+
+<div style="font-size:.9em">
+
+| เซนเซอร์บน Eva Kit | แทนอะไรในหน้างานของฉัน (ตัวอย่าง) |
+|---|---|
+| ลูกบิด POTEN (0–100) | ค่าจากหัววัด เช่น ออกซิเจนในบ่อปลา |
+| เอียงและสั่น (IMU BMI270) | เครื่องจักรสั่นผิดปกติ |
+| ปุ่มสัมผัส CAPSENSE ซ้าย / ขวา | สวิตช์ ประตูเปิดปิด ปุ่มเรียก |
+| แถบสัมผัส (slider) | ตัวปรับค่า เช่น ความเร็ว |
+
+</div>
+
+---
+
 ## เพิ่มเติม (ไม่บังคับ) บ่อปลาของตัวเอง: ลูกบิดแทนหัววัดออกซิเจน กฎสูง-ต่ำเดียวกับถังน้ำคาบ 1
 
 <div class="fish4">
 <figure><img src="img/course/eva-fish-1-card.webp" alt="① กด Examples พิมพ์ Fish Pond คลิกการ์ด Smart HMI บ่อปลาอัจฉริยะ"><figcaption>① Examples พิมพ์ Fish Pond คลิกการ์ด</figcaption></figure>
 <figure><img src="img/course/eva-fish-2-open.webp" alt="② แท็บ Screen คือภาพออกแบบของจอ กด Open in Python"><figcaption>② แท็บ Screen คือภาพออกแบบ กด Open in Python</figcaption></figure>
-<figure><img src="img/course/eva-fish-3-code.webp" alt="③ โค้ดขึ้นในตัวแก้โค้ด ป้ายขวาบนเป็น Connected กด Program to Device"><figcaption>③ ถ้ามีบอร์ด กด Program to Device</figcaption></figure>
+<figure><img src="img/course/eva-fish-3-code.webp" alt="③ โค้ดขึ้นในตัวแก้โค้ด ป้ายขวาบนเป็น Connected กด Program to Device"><figcaption>③ กด Program to Device</figcaption></figure>
 <figure><img src="img/course/eva-fish-4-running.webp" alt="④ ขึ้น Upload Successful และ Your program is running on the board กด OK"><figcaption>④ Upload Successful กด OK</figcaption></figure>
 </div>
 
 <ol style="font-size:.74em;margin:.3em 0 .3em 1.3em">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> (ภาพ ① ②) กด <b>Run on Emulator</b> แล้วกด <b>HW</b> หมุน <b>POTEN</b> ดูเลขออกซิเจน ถ้ามีบอร์ด กด Program to Device (ภาพ ③ ④) รอราว 35 วินาที</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank"><code>hmi-farm-fish-pond</code></a> (ภาพ ① ②) กด <b>Program to Device</b> (ภาพ ③ ④) รอราว 35 วินาที แล้วหมุน <b>POTEN</b> บนบอร์ด ดูเลขออกซิเจน (บอร์ดมีปัญหา: Run on Emulator แล้วกด <b>HW</b>)</span></li>
 <li><span>ทำให้ออกซิเจนต่ำกว่า 4 ดูเครื่องตีน้ำเปิดเอง แล้วหมุนให้สูงเกิน 6 ดูเครื่องตีน้ำปิด</span></li>
 <li><span>เทียบไฟล์ถังน้ำคาบ 1 <code>LOW, HIGH = 20, 80</code> กับ <code>LO = 4</code> <code>HI = 6</code> (ไฟล์บ่อปลา บรรทัด 28–29) เปิดตอนต่ำ ปิดตอนสูง</span></li>
-<li><span><b>ทาย</b> ถ้าแก้ <code>HI</code> เป็น 8 เครื่องตีน้ำจะปิดที่เท่าไร แล้วแก้ กด Run ดูว่าตรงไหม</span></li>
+<li><span><b>ทาย</b> ถ้าแก้ <code>HI</code> เป็น 8 เครื่องตีน้ำจะปิดที่เท่าไร แล้วแก้ แล้วส่งใหม่ ดูว่าตรงไหม</span></li>
 </ol>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> กดปุ่มเครื่องตีน้ำเองแล้วลูกบิดไม่คุมอีก ให้ติ๊ก อัตโนมัติ ใหม่ คำสถานะ ปลอดภัย/ต่ำ ใช้เกณฑ์ตายตัว ไม่ตาม <code>LO</code> ให้ดูที่เครื่องตีน้ำ แถวบ่อปลาไม่มีหัว Scene</div>
@@ -763,9 +775,9 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 </div>
 <div>
 <ol class="steps">
-<li><span>เลือก 1 แถวจากรายการข้างล่าง เปิดด้วย <b>Open in Python</b> กด <b>Run on Emulator</b> ดูคำว่า <b>SIM</b> ในการ์ดสองใบ</span></li>
+<li><span>เลือก 1 แถวจากรายการข้างล่าง เปิดด้วย <b>Open in Python</b> กด <b>Program to Device</b> (ถาม กด <b>Replace</b>) ดูคำว่า <b>SIM</b> บนจอ (บอร์ดมีปัญหา: Run on Emulator ดู SIM ในการ์ดสองใบ)</span></li>
 <li><span>หา <code>CLIENT = "..."</code> ใต้ <code># ===== ตั้งค่า =====</code> แก้ให้ลงท้ายด้วยเลขโต๊ะ เช่น <code>"bento-care-basic-07"</code></span></li>
-<li><span>ถ้ามีบอร์ด กด <b>Program to Device</b> (ถาม กด <b>Replace</b>)</span></li>
+<li><span>กด <b>Program to Device</b> (ถาม กด <b>Replace</b>) อีกครั้ง</span></li>
 <li><span>จด 3 อย่างที่จอให้คนหน้างานเห็น และ 1 ปุ่มที่กดได้</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> รันแถวที่เลือกได้ เห็น SIM และตอบได้ว่า "ถ้าใส่ SCENE_IP แล้ว จอนี้จะไปฟังข้อมูลจากใคร"</div>
@@ -785,8 +797,8 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 </div>
 <div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a> กด <b>Run on Emulator</b> ดูไฟ RGB ในแผง Virtual Hardware Console (ไม่ขึ้นเอง กด <b>HW</b>) สลับ 10 ครั้งแล้วจบ</span></li>
-<li><span>ถ้ามีบอร์ด กด <b>Program to Device</b> (ถาม กด <b>Replace</b>) รอแถบความคืบหน้าจบ ดูไฟสีน้ำเงินบนบอร์ดกะพริบ</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=blink-led" target="_blank"><code>blink-led</code></a> กด <b>Program to Device</b> (ถาม กด <b>Replace</b>) รอแถบความคืบหน้าจบ ดูไฟสีน้ำเงินบนบอร์ดกะพริบ สลับ 10 ครั้งแล้วจบ</span></li>
+<li><span>บอร์ดมีปัญหา: Run on Emulator ดูไฟ RGB ในแผง Virtual Hardware Console (ไม่ขึ้นเอง กด <b>HW</b>)</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ไฟกะพริบ อยากให้เร็วขึ้น แก้ <code>0.5</code> เป็น <code>0.1</code> ที่บรรทัด 12 แล้วส่งใหม่</div>
 </div>
@@ -802,7 +814,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <div class="c40">
 <div class="shot"><img src="img/ex/hmi-ambient-dune.webp" alt="จอ Smart HMI นาฬิกาเนินทราย" style="max-height:220px"></div>
 <div class="credit">ภาพจาก BENTO Emulator, ตัวอย่างเปิดโลก <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank">hmi-ambient-dune</a></div>
-<div class="quest"><b class="lv">ลองต่อเอง</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank"><code>hmi-ambient-dune</code></a> กด Run on Emulator หา <code>while True:</code> แล้วชี้ วัด ตัดสิน ทำ โชว์ ของจอนี้</div>
+<div class="quest"><b class="lv">ลองต่อเอง</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank"><code>hmi-ambient-dune</code></a> กด Program to Device (บอร์ดมีปัญหา: Run on Emulator) หา <code>while True:</code> แล้วชี้ วัด ตัดสิน ทำ โชว์ ของจอนี้</div>
 </div>
 <div>
 
@@ -822,6 +834,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 ---
 
+<!-- dense-ok: หน้าคลิปสร้างจาก tools/add_clips.py การ์ดหัวข้อ 4 ใบชุดเดียว -->
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 2: คลิปความรู้
 
@@ -902,7 +915,7 @@ s02 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 **ก่อนคาบ 3**
 - ส่งคลิปสัปดาห์ที่ 2 ที่ space.bentoedge.com
 - สนามของฉัน: Design Thinking ขั้น Empathize นัดคุยคนหน้างานจริง 1 คนก่อนคาบ 5 (ใบงานข้อ 5)
-- ลอง [`aiot-s01-11-lights-and-a-button`](https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button) ใน BENTO Emulator
+- ลอง [`aiot-s01-11-lights-and-a-button`](https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button) ส่งลง Eva Kit ด้วย Program to Device (บอร์ดมีปัญหา: ใน BENTO Emulator)
 
 </div>
 
