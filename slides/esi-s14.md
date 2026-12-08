@@ -763,7 +763,7 @@ net_icon.color(0xE5484D)
 
 <div class="credit">ภาพจาก BENTO Scene และ BENTO Emulator คู่มือ BENTO Scene บทที่ 9 ตอนที่ 21 และ 44</div>
 
-<div class="shot"><img src="img/steps/s14/s14-crop-tls-mode.webp" alt="กลุ่ม โหมด TLS ของโบรกเกอร์ ในหน้าความปลอดภัยของ Scene มีตัวเลือก ปิด TLS ฝั่งโบรกเกอร์ และ mTLS" style="max-height:120px"></div>
+<div class="shot"><img src="img/steps/s14/s14-crop-tls-mode.webp" alt="กลุ่ม โหมด TLS ของโบรกเกอร์ ในหน้าความปลอดภัยของ Scene มีตัวเลือก ปิด TLS ฝั่งโบรกเกอร์ และ mTLS" style="max-height:340px"></div>
 <div class="credit">ภาพจาก BENTO Scene หน้าความปลอดภัย ตัดเฉพาะกลุ่มโหมด TLS</div>
 
 ---
