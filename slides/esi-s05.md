@@ -313,8 +313,8 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <div class="think"><b>ทายก่อนรัน:</b> ระหว่างบอร์ดกำลังต่อ Wi-Fi จอจะขยับหรือนิ่ง</div>
 
-<div class="shot"><img src="img/dots/s05/wifi-status.webp" alt="จอสถานะต่อสำเร็จ เวลาที่ใช้ต่อ 2204 ms ช่อง IP ถูกปิดไว้" style="max-height:300px"></div>
-<div class="credit">ภาพจาก BENTO Emulator · aiot-s02-01-wifi-first-connect หลังต่อสำเร็จ (IP ถูกปิดไว้) · แถวสถานะกับเวลา (ms) ขึ้นเมื่อการต่อจบแล้ว</div>
+<div class="shot"><img src="img/dots/s05/wifi-status.webp" alt="จอสถานะต่อสำเร็จ เวลาที่ใช้ต่อ 2204 ms ชื่อ Wi-Fi และช่อง IP ถูกปิดไว้" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Emulator · aiot-s02-01-wifi-first-connect หลังต่อสำเร็จ (ชื่อ Wi-Fi และ IP ถูกปิดไว้) · แถวสถานะกับเวลา (ms) ขึ้นเมื่อการต่อจบแล้ว</div>
 
 ---
 
@@ -1196,7 +1196,7 @@ mqtt.publish(TOPIC, payload)                         # ทุก 5 วินา�
 <p style="font-size:.74em">reTerminal ก่อน 2.3.3 ไม่มี TLS ใช้ MQTT ธรรมดาในวง LAN ปิดของ Scene · 2.3.3 ขึ้นไปต่อ TLS ได้หลังจับคู่ · เลขพอร์ตจริงดูที่ Scene แสดง</p>
 
 <div class="shot"><img src="img/dots/s05/tls-on-status.webp" alt="ปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่ ตารางสถานะ TLS ตอนนี้ เปิด TLS ฝั่งโบรกเกอร์ พอร์ต 8883" style="max-height:170px"></div>
-<div class="credit">ภาพจาก BENTO Scene · ข้อ (ก): พอร์ตและสถานะ TLS อ่านจากตารางนี้</div>
+<div class="credit">ภาพจาก BENTO Scene · ข้อ (ก): พอร์ตและสถานะ TLS อ่านจากตารางนี้ · ภาพนี้จากอีกเครื่องที่ใช้พอร์ต MQTT 1883 จึงได้พอร์ต TLS 8883 (บวก 7000 เหมือนภาพหน้าก่อน) ของคุณดูที่ Scene ของคุณ</div>
 
 </div>
 </div>
