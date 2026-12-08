@@ -1827,8 +1827,8 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 6">
-<li>ที่จอ <b>Eva Kit</b> เมนูของบอร์ด เปิดหน้า <b>Secure Core Security</b> แล้วแตะแท็บ <b>Key</b><img src="img/steps/s14/s14-st-sec-07.webp" alt="จอ Eva Kit จริง หน้า Secure Core Security: เลข 7 แท็บ Key (เลขประจำเครื่องปิดทับไว้)"><span class="ok">ลายนิ้วมือกุญแจของบอร์ด (แท็บ <b>Cloud</b> มีลายนิ้วมือ CA)</span></li>
-<li>ใน <b>BENTO Scene</b> การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม<img src="img/steps/s14/s14-st-sec-08.webp" alt="ปุ่ม ไม่รับ ใต้ลายนิ้วมือกุญแจในการ์ดคำขอ เลข 8"><span class="ok">ต่างกลุ่มไหน กด <b>ไม่รับ</b></span></li>
+<li>ที่จอ <b>Eva Kit</b> หน้าแรก แตะการ์ด <b>Secure Core Security</b> (อยู่ในแถวการ์ด ปัดจึงเห็น)<img src="img/steps/s14/s14-st-sec-07.webp" alt="จอ Eva Kit จริง หน้าแรก: เลข 7 แถวการ์ดที่มีการ์ด Secure Core Security"><span class="ok">หน้า <b>Secure Core Security</b></span></li>
+<li>ที่จอ <b>Eva Kit</b> แตะแท็บ <b>Key</b><img src="img/steps/s14/s14-st-sec-08.webp" alt="จอ Eva Kit จริง หน้า Secure Core Security: เลข 8 แท็บ Key (เลขประจำเครื่องปิดทับไว้)"><span class="ok">ลายนิ้วมือกุญแจของบอร์ด (แท็บ <b>Cloud</b> มีลายนิ้วมือ CA)</span></li>
 </ol>
 </div>
 
@@ -1840,8 +1840,8 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 8">
-<li>ใน <b>BENTO Scene</b> การ์ดเดิม ที่ <b>ระดับกุญแจ</b> เลือกพร้อมผู้สอน<img src="img/steps/s14/s14-st-sec-09.webp" alt="ช่อง ระดับกุญแจ เลข 9"><span class="ok">วงกลมหน้าระดับถูกเลือก</span></li>
-<li>ใน <b>BENTO Scene</b> ตรงทุกกลุ่มแล้ว กด <b>รับเข้า</b><img src="img/steps/s14/s14-st-sec-10.webp" alt="ปุ่ม รับเข้า เลข 10"><span class="ok">Scene ถามรหัสลับ</span></li>
+<li>ใน <b>BENTO Scene</b> การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม<img src="img/steps/s14/s14-st-sec-09.webp" alt="ปุ่ม ไม่รับ ใต้ลายนิ้วมือกุญแจในการ์ดคำขอ เลข 9"><span class="ok">ต่างกลุ่มไหน กด <b>ไม่รับ</b></span></li>
+<li>ใน <b>BENTO Scene</b> การ์ดเดิม ที่ <b>ระดับกุญแจ</b> เลือกพร้อมผู้สอน<img src="img/steps/s14/s14-st-sec-10.webp" alt="ช่อง ระดับกุญแจ เลข 10"><span class="ok">วงกลมหน้าระดับถูกเลือก</span></li>
 </ol>
 </div>
 
@@ -1851,18 +1851,19 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 10">
-<li>ใน <b>BENTO Scene</b> หน้าต่างยืนยัน พิมพ์รหัสลับของเจ้าของ<img src="img/steps/s14/s14-st-sec-11.webp" alt="ช่องรหัสลับ (ภาพจากเรื่อง Modbus) เลข 11"><span class="ok">รหัสขึ้นเป็นจุด</span></li>
-<li>ใน <b>BENTO Scene</b> หน้าต่างเดียวกัน กด <b>ยืนยัน</b><img src="img/steps/s14/s14-st-sec-12.webp" alt="ปุ่ม ยืนยัน (ภาพจากเรื่อง Modbus) เลข 12"><span class="ok">แถว Eva Kit ขึ้นว่ายืนยันแล้ว</span></li>
+<li>ใน <b>BENTO Scene</b> ตรงทุกกลุ่มแล้ว กด <b>รับเข้า</b><img src="img/steps/s14/s14-st-sec-11.webp" alt="ปุ่ม รับเข้า เลข 11"><span class="ok">Scene ถามรหัสลับ</span></li>
+<li>ใน <b>BENTO Scene</b> หน้าต่างยืนยัน พิมพ์รหัสลับของเจ้าของ<img src="img/steps/s14/s14-st-sec-12.webp" alt="ช่องรหัสลับ (ภาพจากเรื่อง Modbus) เลข 12"><span class="ok">รหัสขึ้นเป็นจุด</span></li>
 </ol>
 </div>
 
 ---
 
-## เพิ่มกุญแจที่อยู่ใน Secure Core (ต่อ ขั้น 13)
+## เพิ่มกุญแจที่อยู่ใน Secure Core (ต่อ ขั้น 13–14)
 
-<div class="sg one">
+<div class="sg">
 <ol class="steps" style="counter-reset:st 12">
-<li>ใน <b>BENTO IDE</b> แถบซ้ายบน กด <b>Program to Device</b><img src="img/steps/s14/s14-st-sec-13.webp" alt="ปุ่ม Program to Device เลข 13"><span class="ok">ไฟล์ทาง A ของคาบ 5 ต่อกลับได้</span></li>
+<li>ใน <b>BENTO Scene</b> หน้าต่างเดียวกัน กด <b>ยืนยัน</b><img src="img/steps/s14/s14-st-sec-13.webp" alt="ปุ่ม ยืนยัน (ภาพจากเรื่อง Modbus) เลข 13"><span class="ok">แถว Eva Kit ขึ้นว่ายืนยันแล้ว</span></li>
+<li>ใน <b>BENTO IDE</b> แถบซ้ายบน กด <b>Program to Device</b><img src="img/steps/s14/s14-st-sec-14.webp" alt="ปุ่ม Program to Device เลข 14"><span class="ok">ไฟล์ทาง A ของคาบ 5 ต่อกลับได้</span></li>
 </ol>
 </div>
 
