@@ -5,6 +5,7 @@ paginate: true
 transition: fade
 header: "[หน้าหลักคอร์ส](../index.html#s03)"
 title: "คาบที่ 3 Eva Kit รู้สึกได้: Embedded Systems Integration"
+
 ---
 
 <!-- fit-css -->
@@ -173,6 +174,8 @@ Embedded Systems Integration คาบ 3 / 15
 
 ## วันนี้ทำอะไร (ต่อ)
 
+<!-- dense-ok: ตารางเดียว 5 แถวของกิจกรรมทั้งคาบ -->
+
 | ภาพ | ทำอะไร (ตัวอย่างที่ใช้) | ควรเห็น | ใช้จริงตรงไหน |
 |---|---|---|---|
 | <img src="img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอไฟจริงกับปุ่มจริง" style="height:40px;width:auto;max-width:none;filter:none"> | **1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด** `aiot-s01-11-lights-and-a-button` | กดค้างครั้งเดียว ตัวนับขึ้น 1 | ปุ่มเรียกลิฟต์ นับ "กี่ครั้ง" ไม่ใช่ "นานแค่ไหน" |
@@ -196,9 +199,9 @@ Embedded Systems Integration คาบ 3 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>ด่านของคาบ<br>สรุป</div>
 </div>
 
-<div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> แล้วกด <b>Run on Emulator</b> ชอบอ่านหลัก: ไปหน้า "ลองเล่น 3 ลูปเดียว หลายงาน" ชอบดูตัวอย่าง: ดูภาพในตาราง แล้วถามว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</div>
+<div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> แล้วกด <b>Program to Device</b> ชอบอ่านหลัก: ไปหน้า "ลองเล่น 3 ลูปเดียว หลายงาน" ชอบดูตัวอย่าง: ดูภาพในตาราง แล้วถามว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</div>
 
-<div class="no">ทุกขั้นทำใน Emulator ได้ (กด <b>Run on Emulator</b> แล้วใช้แผง <b>HW</b>) ถ้ามีบอร์ด กด <b>Program to Device</b> ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="no">ทุกขั้นทำบนบอร์ดได้ กด <b>Program to Device</b> บอร์ดมีปัญหา: <b>Run on Emulator</b> แล้วใช้แผง <b>HW</b> ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
 <div class="credit">ภาพจาก BENTO Emulator เรื่องปั๊มมาจากหัวไฟล์ <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank">aiot-s10-05-send-every-5s-still-listen</a> ใบงาน sessions/s03-eva-sense/README.md</div>
 
@@ -226,6 +229,7 @@ Embedded Systems Integration คาบ 3 / 15
 
 <div class="when">0:10 – 0:45 ลองเล่นก่อนลงมือ</div>
 
+<!-- dense-ok: ตารางเดียว 5 แถวของหน้าปูพื้น -->
 # ปูพื้นก่อนลงมือ: ลองเล่น 3 หน้า แล้วดูสายโซ่กับจอ
 
 <div class="lead">ต่อจากคาบ 2 ที่หน้าปัดหมุนตามลูกบิดได้แล้ว วันนี้ทำให้อ่านไม่พลาด ส่งไม่ถี่เกิน และให้จอสั่งของจริงได้</div>
@@ -234,7 +238,7 @@ Embedded Systems Integration คาบ 3 / 15
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.6em;line-height:1.25;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>ลองเล่น 1 ปุ่ม</b></td><td>ถามห้องว่า "กดค้างครั้งเดียว ควรนับกี่ครั้ง"</td><td>เปิด <code>button-press</code> กด USER BTN 1 ค้างบน Emulator แล้วหา <code>is_pressed()</code> ในลูป</td><td>แยกได้ว่า "กดอยู่" ต่างจาก "เพิ่งกด"</td></tr>
+<tr><td><b>ลองเล่น 1 ปุ่ม</b></td><td>ถามห้องว่า "กดค้างครั้งเดียว ควรนับกี่ครั้ง"</td><td>เปิด <code>button-press</code> กด USER BTN 1 ค้างบนบอร์ด แล้วหา <code>is_pressed()</code> ในลูป</td><td>แยกได้ว่า "กดอยู่" ต่างจาก "เพิ่งกด"</td></tr>
 <tr><td><b>ลองเล่น 2 ลูกบิด</b></td><td>ชี้เส้นค่าดิบกับเส้นขั้นบันได</td><td>เปิด <code>aiot-s05-03-pot-setpoint-deadband</code> หมุน POTEN อ่าน "อ่าน __ ครั้ง / รายงาน __ ครั้ง"</td><td>ลูกบิดที่สั่นตลอดส่งข้อความน้อยลงหลายเท่า</td></tr>
 <tr><td><b>ลองเล่น 3 ลูป</b></td><td>ชี้เลข "ช้าสะสม" ท่าที่ 1 กับท่าที่ 2 ใน <code>aiot-s01-07-ticks-and-beat</code></td><td>เปิด <code>aiot-s10-05-send-every-5s-still-listen</code> กด USER BTN 1 ระหว่างรอส่ง</td><td>ลูปที่ส่งทุก 5 วินาทียังนับการกดครบ</td></tr>
 <tr><td><b>สายโซ่วันนี้</b></td><td>ชี้ภาพ I/O → Eva Kit → จอ แล้วถามว่า "ใครเป็นคนวาดจอ"</td><td>ชี้ในภาพว่าโปรแกรม Python ของเราอยู่กล่องไหน</td><td>โค้ดของเราแค่ฝากคำสั่ง งาน GFX วาดจอคนเดียว</td></tr>
@@ -244,13 +248,29 @@ Embedded Systems Integration คาบ 3 / 15
 </div>
 
 ---
-
 ## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ
 
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s02-button-press.webp" alt="BENTO IDE รัน button-press บน Emulator กรอบ 1 ปุ่ม Run on Emulator กรอบ 2 กด USER BTN 1 ค้างไว้แล้วไฟ RGB ติด กรอบ 3 บรรทัด 10 ถึง 11 ลูป for ที่เรียก is_pressed" style="max-height:235px"></div>
-<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator (PSoC Edge Eval Kit) <a href="https://ide.bentoedge.com/?example=button-press" target="_blank">button-press</a> ขณะกด USER BTN 1 ค้าง เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator <a href="https://ide.bentoedge.com/?example=button-press" target="_blank">button-press</a> ขณะกด USER BTN 1 ค้าง เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<div class="think"><b>ทายก่อนรัน</b> กด USER BTN 1 ค้างไว้ ไฟ RGB จะติดค้าง กะพริบ หรือติดแวบเดียว</div>
+<ol class="steps">
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด) กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>)</span></li>
+<li><span>กด <b>USER BTN 1</b> (SW2) บนบอร์ดค้างไว้ ดูไฟ <b>RGB</b> แล้วปล่อย (บอร์ดมีปัญหา: Run on Emulator พอหัวแผงขึ้น <b>running</b> กด <b>USER BTN 1</b> ในแผง)</span></li>
+</ol>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> โปรแกรมอ่านปุ่มแค่ราว 4 วินาที กดไม่ทันให้กด <b>Program to Device</b> ใหม่ (บน Emulator ถ้าแผง Virtual Hardware Console ไม่ขึ้น กด <b>HW</b>)</div>
+</div>
+</div>
+
+---
+
+## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ (ต่อ)
+
+<div class="play">
+<div>
 <div class="fig"><svg viewBox="0 0 1000 315" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:150px" role="img" aria-label="ปุ่มหนึ่งปุ่มอ่านได้สามแบบ ระดับคือกดอยู่ไหม ขอบคือเพิ่งกด รูปแบบต้องดูเวลา">
 <text x="20" y="62" font-size="19" font-weight="700" fill="#37474f">ปุ่ม</text>
 <text x="20" y="132" font-size="19" font-weight="700" fill="#1565c0">ระดับ</text>
@@ -278,15 +298,11 @@ Embedded Systems Integration คาบ 3 / 15
 </svg></div>
 </div>
 <div>
-<div class="think"><b>ทายก่อนรัน</b> กด USER BTN 1 ค้างไว้ ไฟ RGB จะติดค้าง กะพริบ หรือติดแวบเดียว</div>
-<ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด) กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
-<li><span>พอหัวแผงขึ้น <b>running</b> กด <b>USER BTN 1</b> ในแผงค้างไว้ ดูไฟ <b>RGB</b> แล้วปล่อย</span></li>
+<ol class="steps" style="counter-reset:st 2">
 <li><span>อ่านโค้ด: หา <code>is_pressed()</code> ใน <code>for</code> (บรรทัด 10–11) ที่อ่านปุ่ม 20 รอบ รอบละ 0.2 วินาที</span></li>
 <li><span>ถามตัวเอง: ถ้าจะนับว่ากดกี่ครั้ง ต้องจำค่าอะไรของรอบก่อน</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ไฟติดตลอดที่กดค้าง นี่คือ <b>ระดับ</b> ยังนับครั้งไม่ได้ กิจกรรม 1 จะนับด้วย <b>ขอบ</b></div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> แผง Virtual Hardware Console ไม่ขึ้น กด <b>HW</b> โปรแกรมอ่านปุ่มแค่ราว 4 วินาที กดไม่ทันให้กด <b>Run on Emulator</b> ใหม่</div>
 </div>
 </div>
 
@@ -317,8 +333,8 @@ Embedded Systems Integration คาบ 3 / 15
 <div>
 <div class="think"><b>ทายก่อนรัน</b> ปล่อยลูกบิดไว้เฉย ๆ โปรแกรมจะรายงานค่าใหม่บ่อยแค่ไหน</div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a> ด้วย <b>Open in Python</b> แล้วกด <b>Run on Emulator</b></span></li>
-<li><span>ในแผง <b>HW</b> หมุน <b>POTEN</b> ช้า ๆ แล้วปล่อยมือ ดูเส้นต่อเนื่อง (ค่าดิบ) กับเส้นขั้นบันได (ค่าที่รายงาน)</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a> ด้วย <b>Open in Python</b> แล้วกด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>)</span></li>
+<li><span>หมุน <b>POTEN</b> บนบอร์ดช้า ๆ แล้วปล่อยมือ (บอร์ดมีปัญหา: Run on Emulator แล้วหมุนในแผง <b>HW</b>) ดูเส้นต่อเนื่อง (ค่าดิบ) กับเส้นขั้นบันได (ค่าที่รายงาน)</span></li>
 </ol>
 </div>
 </div>
@@ -330,14 +346,13 @@ Embedded Systems Integration คาบ 3 / 15
 <div class="play" style="display:block">
 <ol class="steps" style="counter-reset:st 2">
 <li><span>อ่านบรรทัดล่าง "อ่าน __ ครั้ง / รายงาน __ ครั้ง" แล้วจดไว้</span></li>
-<li><span>แก้ 1 จุด: บรรทัด 35 เป็น <code>DEAD_PCT = 0</code> กด <b>Run on Emulator</b> อีกครั้ง (ถ้ามีบอร์ด กด <b>Program to Device</b> ถามว่าแทนที่ กด <b>Replace</b>) ดู "อ่านกี่ครั้ง รายงานจริงกี่ครั้ง" ตอนมือไม่ได้แตะ</span></li>
+<li><span>แก้ 1 จุด: บรรทัด 35 เป็น <code>DEAD_PCT = 0</code> กด <b>Program to Device</b> อีกครั้ง (ถามว่าแทนที่ กด <b>Replace</b>) ดู "อ่านกี่ครั้ง รายงานจริงกี่ครั้ง" ตอนมือไม่ได้แตะ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> อ่านเป็นร้อยครั้ง รายงานจริงไม่กี่ครั้ง ตั้ง <code>DEAD_PCT = 0</code> จำนวนรายงานจริงพุ่งขึ้น</div>
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> หา <code>DEAD_PCT</code> ไม่เจอ อยู่ในส่วนตั้งค่าบนหัวไฟล์ ค่าดิบขยับเองทั้งที่ไม่มีใครแตะเป็นเรื่องปกติ ลูกบิดเป็นเลข ADC ที่สั่นนิดหน่อยตลอด</div>
 </div>
 
 ---
-
 ## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ
 
 <div class="play">
@@ -449,22 +464,34 @@ Embedded Systems Integration คาบ 3 / 15
 <g><animateMotion dur="10s" repeatCount="indefinite" path="M0 0 H740" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="230" y="28" width="780" height="284" fill="#fff" opacity=".8"/><line x1="230" y1="28" x2="230" y2="312" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
 </svg></div>
 <p style="font-size:.6em;margin:.1em 0">แต่ละงานมีนัดของตัวเอง ทุกรอบถาม <code>ticks_diff(now, t_last) &gt;= ทุกกี่ ms</code> ถึงนัดค่อยทำ แล้วจดเวลาใหม่ ปุ่มถูกอ่านทุก 50 ms จึงไม่พลาด</p>
-<div class="duo">
-<figure><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูป รอบที่ 40 คาบรอบ 201 ms ช้าสะสม" style="max-height:150px"><figcaption>ขั้น 1–2 aiot-s01-07-ticks-and-beat</figcaption></figure>
-<figure><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอรอบลูปทุก 100 ms ส่งทุก 5 วินาที และตัวนับการกด" style="max-height:150px"><figcaption>ขั้น 3–4 aiot-s10-05-send-every-5s-still-listen</figcaption></figure>
-</div>
+<div class="shot"><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูป รอบที่ 40 คาบรอบ 201 ms ช้าสะสม" style="max-height:150px"><div class="credit">ขั้น 1–2 aiot-s01-07-ticks-and-beat</div></div>
 <div class="credit">ภาพจาก BENTO Emulator จังหวะในภาพวาดจาก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank">s03_field_watch.py</a></div>
 </div>
 <div>
 <div class="think"><b>ทายก่อนรัน</b> ลูปที่หลับ 200 ms ทุกรอบ ผ่านไป 40 รอบ จะช้ากว่านาฬิกาไหม</div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ด้วย <b>Open in Python</b> กด <b>Run on Emulator</b> ดูเลข "ช้าสะสม" ท่าที่ 1 แล้วท่าที่ 2</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ด้วย <b>Open in Python</b> กด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>) ดูเลข "ช้าสะสม" ท่าที่ 1 แล้วท่าที่ 2</span></li>
 <li><span>อ่าน: ท่าที่ 1 หลับ 200 ms ทุกรอบ ท่าที่ 2 หักเวลางานออกก่อนหลับ</span></li>
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> กด <b>Run on Emulator</b> แล้วกด <b>USER BTN 1</b> ในแผง HW ระหว่างรอส่ง</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ท่าที่ 1 ช้าสะสมโตทุกรอบ ท่าที่ 2 หยุดโต</div>
+</div>
+</div>
+
+---
+
+## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ (ต่อ)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอรอบลูปทุก 100 ms ส่งทุก 5 วินาที และตัวนับการกด" style="max-height:150px"><div class="credit">ขั้น 3–4 aiot-s10-05-send-every-5s-still-listen</div></div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 2">
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> กด <b>Program to Device</b> แล้วกด <b>USER BTN 1</b> (SW2) บนบอร์ดระหว่างรอส่ง (บอร์ดมีปัญหา: Run on Emulator กดในแผง HW)</span></li>
 <li><span>เทียบเลขรอบลูปกับเลขที่ส่งแล้ว</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ท่าที่ 1 ช้าสะสมโตทุกรอบ ท่าที่ 2 หยุดโต ส่งทุก 5 วินาที แต่การกดยังถูกนับทันที</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> เลขช้าสะสมใน Emulator อาจต่างจากบอร์ด จดว่าได้จากที่ไหน ห้ามลบเวลาด้วย <code>t2 - t1</code> ตัวนับ ticks นับขึ้นแล้ววนกลับ ใช้ <code>time.ticks_diff(t2, t1)</code> เสมอ</div>
+<div class="see"><b>ควรเห็น</b> ส่งทุก 5 วินาที แต่การกดยังถูกนับทันที</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> เลขช้าสะสมบน Emulator อาจต่างจากบอร์ด จดว่าได้จากที่ไหน ห้ามลบเวลาด้วย <code>t2 - t1</code> ตัวนับ ticks นับขึ้นแล้ววนกลับ ใช้ <code>time.ticks_diff(t2, t1)</code> เสมอ</div>
 </div>
 </div>
 
@@ -554,9 +581,11 @@ Embedded Systems Integration คาบ 3 / 15
 print(lv)   # ใส่แทน
 ```
 
-<p style="font-size:.66em;margin:.1em 0">กด <b>Run on Emulator</b> แล้วดู TERMINAL</p>
+<p style="font-size:.66em;margin:.1em 0">กด <b>Program to Device</b> แล้วดูจอบอร์ดกับ TERMINAL (บอร์ดมีปัญหา: Run on Emulator)</p>
 </div>
 </div>
+
+<div class="tip"><b>มูลค่าของจอ</b> หัวหน้ากะหรือช่างซ่อมบำรุงในโรงงาน SME มองจอเสียงของเครื่องจักรจากไกล จอที่บอกทันทีว่ามีเสียงหรือเงียบช่วยให้หาเครื่องที่ผิดปกติได้เร็วขึ้น และลดการเดินไปตรวจผิดเครื่อง</div>
 
 ---
 
@@ -584,9 +613,12 @@ print(lv)   # ใส่แทน
 
 <div class="flow"><b>กิจกรรม 1<br>กดปุ่ม นับครั้ง</b><i>→</i><b>กิจกรรม 2<br>จอสั่งของจริง</b><i>→</i><b>กิจกรรม 3<br>วัดเสียง จับเวลา</b><i>→</i><b>กิจกรรม 4<br>กดทัน จัดสถานะ</b><i>→</i><b>งานรวม<br>ประกอบอุปกรณ์ภาคสนาม</b></div>
 
-<div class="budget"><span>ทางหลัก <b>Emulator</b> แผง <b>HW</b> แทนปุ่ม ลูกบิด CAPSENSE</span><span>ถ้ามีบอร์ด <b>Eva Kit</b> + การ์ด <b>Playground</b></span><span>ติดขัด: ใบงานข้อ 8</span></div>
+<div class="budget"><span>ทางหลัก <b>Eva Kit</b> + การ์ด <b>Playground</b></span><span>บอร์ดมีปัญหา: <b>Run on Emulator</b> แผง <b>HW</b> แทนปุ่ม ลูกบิด CAPSENSE</span><span>ติดขัด: ใบงานข้อ 8</span></div>
 
-<div class="tip"><b>เปิดตัวอย่างทุกกิจกรรม</b> <b>Examples</b> → พิมพ์ชื่อใน <b>Search examples...</b> → คลิกการ์ด → <b>Open in Python</b> สามตัวนี้ค้นหาเจอแล้ว ลิงก์มีไว้สำรอง: <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a>, <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a>, <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a> ส่วน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> เป็นตัวอย่างเฉพาะ Dev Kit เปิดจากลิงก์เพื่ออ่านใน Emulator เท่านั้น ห้ามส่งลง Eva Kit<br>ถ้ามีบอร์ด ใช้แท็บ IDE ที่ขวาบนขึ้น <b>Connected</b> แล้วกด <b>Program to Device</b> ถ้าถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b> (ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect) รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</div>
+---
+## กิจกรรมของวันนี้ (ต่อ): เปิดตัวอย่างอย่างไร
+
+<div class="tip"><b>เปิดตัวอย่างทุกกิจกรรม</b> <b>Examples</b> → พิมพ์ชื่อใน <b>Search examples...</b> → คลิกการ์ด → <b>Open in Python</b> สามตัวนี้ค้นหาเจอแล้ว ลิงก์มีไว้สำรอง: <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a>, <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a>, <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a> ส่วน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> เป็นตัวอย่างเฉพาะ Dev Kit เปิดจากลิงก์เพื่ออ่านใน Emulator เท่านั้น ห้ามส่งลง Eva Kit<br>ใช้แท็บ IDE ที่ขวาบนขึ้น <b>Connected</b> แล้วกด <b>Program to Device</b> ถ้าถามว่าแทนที่โปรแกรมเดิมไหม กด <b>Replace</b> (ลิงก์ในสไลด์เปิดแท็บใหม่ที่ยังไม่ Connect) รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</div>
 
 <div class="chal"><b>ท้าทาย:</b> ใครทำให้ <code>HYST = 0</code> สลับสถานะได้มากที่สุดใน 30 วินาที และใครทำให้ <code>HYST = 5</code> เหลือน้อยที่สุด?</div>
 
@@ -612,8 +644,8 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 <p style="font-size:.8em;margin:.2em 0"><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a> <b>ใช้จริง:</b> ปุ่มเรียกลิฟต์ต้องนับ "กี่ครั้ง" ไม่ใช่ "กดนานแค่ไหน"</p>
 <div class="think"><b>ทายก่อนรัน</b> กดค้าง 3 วินาที 1 ครั้ง ตัวนับจะขึ้นเท่าไร</div>
 <ol class="steps" style="font-size:.74em">
-<li><span>กด <b>Run on Emulator</b> ดูสามท่าบนจอ: ไฟวิ่ง ไล่ความสว่าง รอปุ่ม (ถ้ามีบอร์ด กด <b>Program to Device</b> ถามว่าแทนที่ กด <b>Replace</b>)</span></li>
-<li><span>ท่าที่ 3 กด <b>USER BTN 1</b> ในแผง <b>HW</b> ค้าง 3 วินาที 1 ครั้ง แล้วกดสั้น ๆ 5 ครั้ง ดูตัวนับการกดบนจอ</span></li>
+<li><span>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) ดูสามท่าบนจอ: ไฟวิ่ง ไล่ความสว่าง รอปุ่ม</span></li>
+<li><span>ท่าที่ 3 กด <b>USER BTN 1</b> (SW2) บนบอร์ดค้าง 3 วินาที 1 ครั้ง แล้วกดสั้น ๆ 5 ครั้ง ดูตัวนับการกดบนจอ (บอร์ดมีปัญหา: Run on Emulator แล้วกดในแผง <b>HW</b>)</span></li>
 </ol>
 </div>
 </div>
@@ -632,32 +664,48 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 </div>
 
 ---
-
 ## กิจกรรม 2 จอสั่งของจริง และของจริงขึ้นจอ (LVGL ขั้น 2)
 
-<style scoped>.play .see,.warn,.think{font-size:.68em}</style>
+<style scoped>.warn,.think{font-size:.68em}</style>
 
 <div class="play">
 <div>
 <div class="duo" style="gap:10px">
 <figure><img src="img/steps/s03/s03-ex06-led.webp" alt="Emulator รัน ex06 เลข 1 ตัวควบคุมบนจอ เลข 2 LED ใน Emulator" style="max-height:118px"><figcaption>ขั้น 1 ex06: ① ตัวควบคุมบนจอ ② LED ใน Emulator</figcaption></figure>
 <figure><img src="img/steps/s03/s03-ex07-button.webp" alt="Emulator รัน ex07 เลข 1 ปุ่มในแผง HW เลข 2 ป้ายสถานะบนจอ" style="max-height:118px"><figcaption>ขั้น 2 ex07: ① ปุ่ม ② ป้ายสถานะ</figcaption></figure>
-<figure><img src="img/steps/s03/s03-ex11-capsense.webp" alt="Emulator รัน ex11 เลข 1 แผ่นสัมผัส เลข 2 จอที่ตอบ" style="max-height:118px"><figcaption>ขั้น 4 ex11: ① แผ่นสัมผัส ② จอ</figcaption></figure>
-<figure><img src="img/ex/aiot-s05-01-capsense-dimmer.webp" alt="จอสไลเดอร์สัมผัสหรี่ไฟ กราฟตำแหน่งนิ้วกับความสว่าง" style="max-height:118px"><figcaption>ขั้น 4 เทียบกับ capsense-dimmer</figcaption></figure>
 </div>
-<div class="credit">ภาพจาก BENTO Emulator จอนี้เป็น L3 หน้าอุปกรณ์เดียว อยากเห็นสองทางบนจอเดียว ลอง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard" target="_blank"><code>aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard</code></a></div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
 <div>
-<p style="font-size:.7em;margin:.1em 0"><b>เปิด</b> ทีละไฟล์ด้วย <b>Examples</b> → <b>Open in Python</b> แล้วกด <b>Run on Emulator</b> (ถ้ามีบอร์ด กด <b>Program to Device</b>) <b>ใช้จริง:</b> ปุ่มบนจอสั่งไฟหน้าเครื่อง และไฟสถานะบนจอที่ตามปุ่มจริง</p>
+<p style="font-size:.7em;margin:.1em 0"><b>เปิด</b> ทีละไฟล์ด้วย <b>Examples</b> → <b>Open in Python</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator) <b>ใช้จริง:</b> ปุ่มบนจอสั่งไฟหน้าเครื่อง และไฟสถานะบนจอที่ตามปุ่มจริง</p>
 <div class="think"><b>ทายก่อนรัน</b> แตะปุ่ม ON บนจอ ไฟดวงไหนติด และโปรแกรมรู้ได้อย่างไรว่ามีคนแตะ</div>
 <ol class="steps" style="font-size:.7em">
 <li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control" target="_blank"><code>aiot-lvgl-sec2-eva-ex06-hw-led-control</code></a> แตะ <b>ON</b> / <b>OFF</b> บนจอ แล้วเลื่อนแถบ ดูไฟในแผง <b>HW</b> ที่ติดและหรี่ตาม</span></li>
 <li><span><a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex07-hw-button-status" target="_blank"><code>aiot-lvgl-sec2-eva-ex07-hw-button-status</code></a> กด <b>USER BTN 1</b> และแตะแผ่น <b>CAPSENSE</b> ในแผง <b>HW</b> (ในโค้ดชื่อ CapSense BTN0) ดูป้าย <b>PRESSED</b> / <b>Released</b></span></li>
+</ol>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไฟติดผิดดวง เลือกดวงจากชื่อ ไม่ใช่จากเลข ดวงที่ชื่อ RGB_RED บน Eva เป็นสีน้ำเงิน จอหยุดรับปุ่มเพราะตัวอย่างรันครบเวลาแล้ว กด <b>Program to Device</b> ใหม่ (บอร์ดมีปัญหา: Run on Emulator)</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 จอสั่งของจริง และของจริงขึ้นจอ (ต่อ)
+
+<style scoped>.see{font-size:.68em}</style>
+
+<div class="play">
+<div>
+<div class="duo" style="gap:10px">
+<figure><img src="img/steps/s03/s03-ex11-capsense.webp" alt="Emulator รัน ex11 เลข 1 แผ่นสัมผัส เลข 2 จอที่ตอบ" style="max-height:118px"><figcaption>ขั้น 4 ex11: ① แผ่นสัมผัส ② จอ</figcaption></figure>
+<figure><img src="img/ex/aiot-s05-01-capsense-dimmer.webp" alt="จอสไลเดอร์สัมผัสหรี่ไฟ กราฟตำแหน่งนิ้วกับความสว่าง" style="max-height:118px"><figcaption>ขั้น 4 เทียบกับ capsense-dimmer</figcaption></figure>
+</div>
+</div>
+<div>
+<ol class="steps" style="font-size:.7em;counter-reset:st 2">
 <li><span>อ่าน: ex06 รับ event <code>"clicked"</code> กับ <code>"value_changed"</code> จาก <code>ui.poll()</code> ส่วน ex07 อ่านปุ่มทุก 50 ms แล้วแก้จอเฉพาะตอนค่าเปลี่ยน</span></li>
 <li><span>ทำเอง: <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex11-capsense-hardware" target="_blank"><code>aiot-lvgl-sec2-eva-ex11-capsense-hardware</code></a> ลากแถบสัมผัส แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank"><code>aiot-s05-01-capsense-dimmer</code></a> ลากแบบเดียวกัน ปล่อยนิ้วแล้วไฟของสองไฟล์ทำเหมือนกันไหม หาบรรทัดที่ทำให้ต่าง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แตะจอแล้วไฟจริงติด กดปุ่มจริงแล้วป้ายบนจอเปลี่ยน<br><b>ผ่านเมื่อ</b> ชี้ได้ว่าบรรทัดไหนรับ event จากจอ บรรทัดไหนอ่านของจริงขึ้นจอ และอธิบายผลการปล่อยนิ้วของสองไฟล์ได้</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไฟติดผิดดวง เลือกดวงจากชื่อ ไม่ใช่จากเลข ดวงที่ชื่อ RGB_RED บน Eva เป็นสีน้ำเงิน จอหยุดรับปุ่มเพราะตัวอย่างรันครบเวลาแล้ว กด <b>Run on Emulator</b> ใหม่</div>
 </div>
 </div>
 
@@ -670,20 +718,37 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดระดับเสียง กราฟระดับ ค่าตอนนี้ และค่าสูงสุด" style="max-height:130px"></div>
-<div class="shot"><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูปกับช้าสะสม" style="max-height:130px"></div>
 <div class="credit">ภาพจาก BENTO Emulator aiot-s08-02 และ aiot-s01-07</div>
 </div>
 <div>
 <p style="font-size:.7em;margin:.1em 0"><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> <b>ใช้จริง:</b> เครื่องวัดเสียงโรงงาน และปุ่มหยุดฉุกเฉินที่ลูปหลับจนไม่ตอบ</p>
 <div class="think"><b>ทายก่อนรัน</b> ห้องเงียบของโต๊ะเรากับโต๊ะข้าง ๆ ได้เลขเท่ากันไหม</div>
 <ol class="steps" style="font-size:.66em">
-<li><span>ไฟล์แรก (วัดห้องได้บนบอร์ดเท่านั้น) กด <b>Program to Device</b> ให้ทั้งโต๊ะเงียบ 10 วินาที จดระดับที่เห็นบ่อยสุด ทำ 3 ครั้งเอาค่าสูงสุด แล้วจดตอนพูดปกติและตอนตบมือ<br>ไม่มีบอร์ด: <b>Run on Emulator</b> หมุน <b>POTEN</b> แทนเสียง (เกินครึ่ง = ดัง) ไว้ฝึกขั้นตอน เลขนี้ไม่ใช่เสียงห้อง เทียบโต๊ะไม่ได้</span></li>
+<li><span>ไฟล์แรก (วัดห้องได้บนบอร์ดเท่านั้น) กด <b>Program to Device</b> ให้ทั้งโต๊ะเงียบ 10 วินาที จดระดับที่เห็นบ่อยสุด ทำ 3 ครั้งเอาค่าสูงสุด แล้วจดตอนพูดปกติและตอนตบมือ<br>บอร์ดมีปัญหา: <b>Run on Emulator</b> หมุน <b>POTEN</b> แทนเสียง (เกินครึ่ง = ดัง) ไว้ฝึกขั้นตอน เลขนี้ไม่ใช่เสียงห้อง เทียบโต๊ะไม่ได้</span></li>
 <li><span>บรรทัด 26 ตั้ง <code>QUIET</code> = ค่าห้องเงียบของโต๊ะ + เผื่อเล็กน้อย (Emulator: ดูว่าหมุน POTEN ถึงไหนป้ายจึงเปลี่ยน) แล้วรันอีกครั้ง</span></li>
-<li><span>ไฟล์ที่สอง กด <b>Run on Emulator</b> ดู "ช้าสะสม" ท่าที่ 1 กับท่าที่ 2</span></li>
+</ol>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไมค์ได้ยินโต๊ะข้าง ๆ ด้วย ห้องดังทั้งห้องให้ลด <code>SENS</code></div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า (ต่อ)
+
+<style scoped>.play .see,.warn,.think{font-size:.66em}</style>
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูปกับช้าสะสม" style="max-height:130px"></div>
+</div>
+<div>
+<ol class="steps" style="font-size:.66em;counter-reset:st 2">
+<li><span>ไฟล์ที่สอง กด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator) ดู "ช้าสะสม" ท่าที่ 1 กับท่าที่ 2</span></li>
 <li><span>บรรทัด 18 ตั้ง <code>SWITCH_AT = 41</code> (41 = ไม่เปลี่ยนท่า) ทำนายช้าสะสมตอนจบลงตารางก่อน แล้วรันจดค่าจริง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แถบและเลข 0–100 ขยับตามเสียง เงียบแล้วตกลงเอง ช้าสะสมท่าที่ 1 โตทุกรอบ ท่าที่ 2 หยุดโต<br><b>ผ่านเมื่อ</b> ป้าย "ห้องเงียบ / มีเสียง" สลับถูกตามเสียงโต๊ะตัวเอง (บอร์ด) หรือตามเกณฑ์ที่ตั้งเมื่อหมุน POTEN (Emulator) และตารางช้าสะสมมีทั้งค่าทำนายกับค่าจริง จดว่าได้จากบอร์ดหรือ Emulator</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไมค์ได้ยินโต๊ะข้าง ๆ ด้วย ห้องดังทั้งห้องให้ลด <code>SENS</code> ช้าสะสม ≈ ส่วนเกินต่อรอบ × จำนวนรอบ ดูคำใบ้ท้ายไฟล์ TERMINAL ไม่มีบรรทัดแรก ๆ ให้ดูที่จอ หรือกด Ctrl+C แล้ว Run ซ้ำ</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ช้าสะสม ≈ ส่วนเกินต่อรอบ × จำนวนรอบ ดูคำใบ้ท้ายไฟล์ TERMINAL ไม่มีบรรทัดแรก ๆ ให้ดูที่จอ หรือกด Ctrl+C แล้ว Run ซ้ำ</div>
 </div>
 </div>
 
@@ -754,13 +819,11 @@ def level_of(value):
 <p style="font-size:.78em;margin:.2em 0"><b>เป้า:</b> สองงานต่างรอบเวลาในลูปเดียวโดยไม่พลาดการกด และแยกค่าที่วัดออกจากสถานะที่ตัดสิน <b>ใช้จริง:</b> ป้ายเตือนห้องเซิร์ฟเวอร์ Scene <code>room_hot</code> (ทำต่อในหน้าภารกิจ My Room)</p>
 
 ---
-
 ## กิจกรรม 4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ (ต่อ)
 
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอลูปเดียวสอง timer" style="max-height:150px"></div>
-<div class="shot"><img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอเครื่องสถานะสามสถานะ" style="max-height:150px"></div>
 
 | LOOP_MS | กดไป | บอร์ดรับได้ |
 |---|---|---|
@@ -770,12 +833,28 @@ def level_of(value):
 </div>
 <div>
 <ol class="steps" style="font-size:.76em">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a>: รัน กด <b>USER BTN 1</b> 10 ครั้งระหว่างรอ จด "รับได้: _ ครั้ง"</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a>: กด <b>Program to Device</b> แล้วกด <b>USER BTN 1</b> (SW2) 10 ครั้งระหว่างรอ จด "รับได้: _ ครั้ง" (บอร์ดมีปัญหา: Run on Emulator กดในแผง HW)</span></li>
 <li><span><b>ทดลองทำพัง</b> บรรทัด 38 <code>LOOP_MS = 5000</code> รันใหม่ กด 10 ครั้งเท่าเดิม (จดแล้วไปต่อ ไม่ต้องรอจบ)</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> <code>100</code> รับการกดเกือบทุกครั้ง <code>5000</code> รับน้อยลงมาก<br><b>ผ่านเมื่อ</b> ตารางมีเลขจริงสองแถว</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ① ปุ่มถูกอ่านแค่ตอนที่ลูปตื่น ② "ทุก 5 วินาที" คือคำถาม ไม่ใช่คำสั่งให้หลับ <code>t_last</code> เก็บว่าทำครั้งล่าสุดเมื่อไร</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอเครื่องสถานะสามสถานะ" style="max-height:150px"></div>
+</div>
+<div>
+<ol class="steps" style="font-size:.76em;counter-reset:st 2">
 <li><span><a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a>: ตัดบรรทัด 37–38 ไปวางเหนือบรรทัด 35 รัน ดูป้าย แล้วย้ายกลับ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> <code>100</code> รับการกดเกือบทุกครั้ง <code>5000</code> รับน้อยลงมาก ป้ายเปลี่ยน OK → WARN → ALERT<br><b>ผ่านเมื่อ</b> ตารางมีเลขจริงสองแถว และบนจอ state machine ที่แก้ลำดับผิด ไม่เคยขึ้น ALERT (แล้วแก้กลับให้ถูก)</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ① ปุ่มถูกอ่านแค่ตอนที่ลูปตื่น ② "ทุก 5 วินาที" คือคำถาม ไม่ใช่คำสั่งให้หลับ <code>t_last</code> เก็บว่าทำครั้งล่าสุดเมื่อไร ③ <code>btn.value()</code> ได้ 0 เมื่อกด ส่วน <code>is_pressed()</code> กลับด้านให้แล้ว กับดักอยู่บนหัวไฟล์ <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></div>
+<div class="see"><b>ควรเห็น</b> ป้ายเปลี่ยน OK → WARN → ALERT<br><b>ผ่านเมื่อ</b> บนจอ state machine ที่แก้ลำดับผิด ไม่เคยขึ้น ALERT (แล้วแก้กลับให้ถูก)</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ③ <code>btn.value()</code> ได้ 0 เมื่อกด ส่วน <code>is_pressed()</code> กลับด้านให้แล้ว กับดักอยู่บนหัวไฟล์ <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></div>
 </div>
 </div>
 
@@ -784,9 +863,6 @@ def level_of(value):
 ## กิจกรรม 4 (ต่อ) ภารกิจ My Room: เปิดตัวอย่างที่ผูกกับภารกิจ แล้วอ่านผลที่การ์ดใน Scene
 
 <style scoped>table{font-size:.6em}</style>
-
-<div class="play">
-<div>
 
 | ภารกิจใน Scene | เปิดตัวอย่างนี้ | บอร์ดต้องรายงาน | ผลที่ Scene ตัดสิน |
 |---|---|---|---|
@@ -797,17 +873,19 @@ def level_of(value):
 <div style="display:flex;gap:6px;margin:6px 0"><img src="img/course/s03-room-hot-pass.webp" alt="การ์ดภารกิจ room_hot ใน Scene ขึ้น Pass" style="height:92px;width:auto;max-width:none;filter:none"><img src="img/course/s03-plant-water-pass.webp" alt="การ์ดภารกิจ plant_water ใน Scene ขึ้น Pass" style="height:92px;width:auto;max-width:none;filter:none"><img src="img/course/s03-stuffy-air-pass.webp" alt="การ์ดภารกิจ stuffy_air ใน Scene ขึ้น Pass" style="height:92px;width:auto;max-width:none;filter:none"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 ที่ตั้งภาษาอังกฤษ การ์ดภารกิจขึ้น Pass (= ผ่าน) ขั้นหน้าถัดไปใช้ชื่อปุ่มภาษาไทย บางชื่อมีชื่ออังกฤษในวงเล็บ</div>
 
+---
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: ผลที่ต้องเห็น
+
 <div class="use"><b>ใช้จริง:</b> <code>room_hot</code> เทอร์โมสตัทที่ต้องไม่เตือนจากค่าเดียวที่กระโดด <code>plant_water</code> แจ้งเตือนความชื้นดินในเรือนกระจกหรือต้นไม้ในออฟฟิศ <code>stuffy_air</code> เตือนเปิดหน้าต่างเมื่อ CO2 สูง</div>
+
 <div class="tip">ทำทีละภารกิจ ไม่ต้องแก้ข้อความในไฟล์ ถ้าบอร์ดไม่พร้อมก็ทำได้ครบ เพราะทางนี้รันบน Emulator</div>
-</div>
-<div>
+
 <div class="tip"><b>ขั้นตอนทีละข้อ</b> อยู่หน้าถัดไป ทำตามหนังสือตอน E03 (ห้องของฉัน) แล้วดูภารกิจในแท็บภารกิจ ถ้ากดเริ่มภารกิจโดยไม่ได้รันตัวอย่าง การ์ดจะขึ้น <b>Fail</b> เพราะไม่มีบอร์ดรายงาน</div>
+
 <div class="see"><b>ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10</b> แล้วการ์ดของภารกิจนั้นขึ้นผ่าน</div>
-</div>
-</div>
 
 ---
-## กิจกรรม 4 (ต่อ) ภารกิจ My Room: ทำตามขั้นตอน
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: ทำตามขั้นตอน (ขั้น 1–2)
 
 <style scoped>.steps{font-size:.6em}</style>
 
@@ -821,8 +899,46 @@ def level_of(value):
 <ol class="steps">
 <li><span>ใน BENTO Scene กด <b>เปลี่ยนระบบ</b> แล้วเลือก <b>ห้องของฉัน</b> (My Room)<br><b>ควรเห็น</b> ชื่อระบบที่แถบบนเป็น ห้องของฉัน และการ์ดห้องนอนบอกอุณหภูมิ</span></li>
 <li><span>เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน ให้แผงข้อความ MQTT และแผงเหตุขัดข้องขึ้น ปล่อยความเร็วไว้ที่ ×10<br><b>ควรเห็น</b> <code>myroom/room</code> มาในแผงข้อความ MQTT ราวทุก 1 วินาที</span></li>
+</ol>
+
+</div>
+</div>
+
+---
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: ทำตามขั้นตอน (ขั้น 3–4)
+
+<style scoped>.steps{font-size:.6em}</style>
+
+<div class="cols">
+<div class="c40">
+<div class="shot"><img src="img/steps/s03/s03-p25-gap.webp" alt="หกขั้น: ① Scene ระบบห้องของฉัน ② แผงช่างและข้อความ MQTT ③ Scene จับคู่ BENTO IDE และ IDE วางข้อความ QR ④ บรรทัดแรก SCENE_IP ⑤ Run on Emulator กับบรรทัด connected ⑥ แท็บภารกิจขึ้น ผ่าน" style="max-height:490px"></div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE เลขในภาพตรงกับขั้นทางขวา (ปิดข้อความ QR ไว้ ของจริงห้ามโพสต์หรือส่งต่อ)</div>
+</div>
+<div>
+
+<ol class="steps" start="3">
 <li><span>ถ้ายังไม่ได้แชร์ Scene ในเครือข่าย ทำ <b>ให้บอร์ดและ Emulator ต่อเข้ามาได้</b> ก่อน ใน Scene เปิดหน้าต่าง <b>แชร์และจับคู่</b> กด <b>จับคู่ BENTO IDE</b> แล้วคัดลอกข้อความ QR ที่ขึ้น (ข้อความนี้เหมือนกุญแจเข้าห้อง ห้ามโพสต์หรือถ่ายภาพส่งต่อ)<br>ใน BENTO IDE กดปุ่ม <b>BENTO Scene</b> บนแถบเครื่องมือ วางในช่อง <b>QR text</b> แล้วกด <b>Pair</b><br><b>ควรเห็น</b> หน้าต่าง Connect to Scene มีช่อง QR text ที่วางข้อความแล้ว</span></li>
 <li><span>เปิด Chrome หรือ Edge ไปที่ลิงก์ตัวอย่างในตาราง (หน้าก่อน) กด <b>Open in Python</b> ถ้าขึ้นหน้าต่างเลือกบอร์ด เลือกการ์ดบอร์ดของคุณ (ไม่มีบอร์ดเลือก TESAIoT Dev Kit) ถ้า IDE ถามว่าแทนที่โค้ดในตัวแก้ไข กดปุ่มที่ขึ้นต้นด้วย <b>เปิด</b><br><b>ควรเห็น</b> โค้ดอยู่ในแท็บ <b>Python</b> บรรทัดแรกคือ <code>SCENE_IP = ""</code></span></li>
+</ol>
+
+</div>
+</div>
+
+---
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: ทำตามขั้นตอน (ขั้น 5–6)
+
+<!-- emu-ok: ต่อ Emulator เข้า Scene ผ่านการจับคู่ ก่อน Scene 0.7.4 -->
+
+<style scoped>.steps{font-size:.6em}</style>
+
+<div class="cols">
+<div class="c40">
+<div class="shot"><img src="img/steps/s03/s03-p25-gap.webp" alt="หกขั้น: ① Scene ระบบห้องของฉัน ② แผงช่างและข้อความ MQTT ③ Scene จับคู่ BENTO IDE และ IDE วางข้อความ QR ④ บรรทัดแรก SCENE_IP ⑤ Run on Emulator กับบรรทัด connected ⑥ แท็บภารกิจขึ้น ผ่าน" style="max-height:490px"></div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE เลขในภาพตรงกับขั้นทางขวา (ปิดข้อความ QR ไว้ ของจริงห้ามโพสต์หรือส่งต่อ)</div>
+</div>
+<div>
+
+<ol class="steps" start="5">
 <li><span>กด <b>▶ Run on Emulator</b> โดยไม่แก้โค้ด ถ้า Chrome ถามเรื่องอุปกรณ์ในเครือข่ายท้องถิ่น กด <b>Allow</b><br><b>ควรเห็น</b> TERMINAL ขึ้น <code>[emulator] connected to the real broker</code> ตามด้วยบรรทัด <code>[Scene]</code> ว่าผูกตัวอย่างนี้แล้ว</span></li>
 <li><span>ใน Scene เปิดแท็บ <b>ภารกิจ</b> (Missions) ของแผงเหตุขัดข้อง กดเริ่ม (<b>Start</b>) ภารกิจที่ตรงกับตัวอย่าง<br><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>ผ่าน</b> (<code>room_hot</code> ที่ ×10 ใช้เวลาราว 1 นาที 12 วินาที)</span></li>
 </ol>
@@ -870,7 +986,6 @@ def level_of(value):
 </div>
 
 ---
-
 ## งานรวม: ฟังเสียงเครื่องจักร ตัดสิน เตือน รับทราบ
 
 <style scoped>.play .steps{font-size:.68em} .play .see{font-size:.66em} .tip{font-size:.66em}</style>
@@ -883,12 +998,24 @@ def level_of(value):
 <div>
 <p style="font-size:.7em;margin:.1em 0"><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> วางลงแท็บ <b>Python</b> ตามหน้าก่อน</p>
 <ol class="steps">
-<li><span>บรรทัด 21 แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ กด <b>Run on Emulator</b> ดูว่าไม่มี error (บอร์ดพร้อม กด <b>Program to Device</b>)</span></li>
+<li><span>บรรทัด 21 แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ กด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>) ดูว่าไม่มี error (บอร์ดมีปัญหา: Run on Emulator)</span></li>
 <li><span><b>บอร์ด:</b> หมุนลูกบิดตั้งเกณฑ์ ทำเสียงให้ขึ้น <b>เฝ้าดู</b> แล้ว <b>เตือน!</b> ไฟกะพริบ กดปุ่มที่จอบอกในบรรทัด "กด …" แล้วไฟนิ่ง<br><b>Emulator:</b> POTEN คุมทั้งเกณฑ์และเสียงจำลอง ให้ใส่ <code>#</code> หน้าบรรทัด 152 <code>warn_at = read_setpoint(warn_at)</code> เกณฑ์จะค้างที่ 50 / 70 แล้วหมุน <b>POTEN</b> ขึ้นช้า ๆ จนป้ายเป็น <b>เฝ้าดู</b> และ <b>เตือน!</b> กด <b>USER BTN 1</b> ป้ายต่อท้ายว่า (รับทราบ)</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอขึ้น "เฝ้าเครื่องด้วยเสียง" และ TERMINAL พิมพ์บรรทัด <code>{"id": ...}</code> ทุก 3 วินาที ไม่มี error</div>
+</div>
+</div>
+
+---
+
+## งานรวม: ฟังเสียงเครื่องจักร ตัดสิน เตือน รับทราบ (ต่อ)
+
+<style scoped>.play .steps{font-size:.68em} .play .see{font-size:.66em} .tip{font-size:.66em}</style>
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 2">
 <li><span>บรรทัด 24 ตั้ง <code>HYST = 0</code> รันใหม่ ทำให้ป้ายสลับ ปกติ กับ เฝ้าดู (Emulator: เสียงจำลองขึ้นลงช้า ๆ เอง วาง POTEN ตรงที่ป้ายเริ่มสลับแล้วปล่อยมือ) แตะปุ่ม <b>Console</b> สีเขียวบนจอ นับบรรทัด "ปกติ -> เฝ้าดู" ใน 30 วินาที ตั้ง <code>HYST = 5</code> แล้วทำซ้ำที่ตำแหน่งเดิม</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอขึ้น "เฝ้าเครื่องด้วยเสียง" และ TERMINAL พิมพ์บรรทัด <code>{"id": ...}</code> ทุก 3 วินาที ไม่มี error<br><b>ผ่านเมื่อ (บอร์ด ฉบับเต็ม)</b> โค้ชเห็น ① สามสถานะเปลี่ยนพร้อมไฟจริง ② กดรับทราบแล้วไฟหยุดกะพริบ ③ ตาราง HYST 0 กับ 5 มีเลขจริง<br><b>ผ่านเมื่อ (Emulator)</b> ① ป้ายเปลี่ยนครบสามสถานะตาม POTEN ② ป้ายขึ้น (รับทราบ) ③ ตาราง HYST 0 กับ 5 นับจาก Console และเขียนว่าได้จาก Emulator</div>
-</div>
+<div class="see"><b>ผ่านเมื่อ (บอร์ด ฉบับเต็ม)</b> โค้ชเห็น ① สามสถานะเปลี่ยนพร้อมไฟจริง ② กดรับทราบแล้วไฟหยุดกะพริบ ③ ตาราง HYST 0 กับ 5 มีเลขจริง<br><b>ผ่านเมื่อ (Emulator)</b> ① ป้ายเปลี่ยนครบสามสถานะตาม POTEN ② ป้ายขึ้น (รับทราบ) ③ ตาราง HYST 0 กับ 5 นับจาก Console และเขียนว่าได้จาก Emulator</div>
 </div>
 
 <div class="tip"><b>ใช้จริง:</b> เฝ้าเสียงมอเตอร์หรือปั๊มตอนไม่มีคนอยู่ แบบฝึกการสั่นอยู่หน้าถัดไป TERMINAL ไม่มีบรรทัดแรก ๆ ให้ดูที่จอ หรือกด Ctrl+C แล้ว Run ซ้ำ</div>
@@ -921,7 +1048,7 @@ def read_vibration():
 <li><span>(ถ้าบอร์ดพร้อม) แก้บรรทัด 142 <code>level = mic.level()</code> เป็น <code>level = read_vibration()</code><br>เติมฟังก์ชันทางซ้ายใต้บรรทัด 64 (แก้จากล่างขึ้นบน เลขบรรทัดจะไม่เลื่อน) ห้ามแตะส่วน 3)<br>กด <b>Program to Device</b> แล้วเขย่าบอร์ดแทนการทำเสียง</span></li>
 <li><span>บรรทัด 27 ตั้ง <code>DRAW_MS = 5000</code> กด <b>Program to Device</b><br>กดปุ่มรับทราบ ดูว่ารับทันทีไหม แล้วตอบว่าเพราะอะไร</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> เขย่าบอร์ดแล้วสถานะขยับจาก ปกติ ไปเฝ้าดูหรือเตือน ปุ่ม Shake ใน Emulator ขึ้น <b>เตือน!</b> สั้น ๆ ราว 1–2 วินาทีแล้วกลับเป็น ปกติ<br><b>บอร์ดยังไม่พร้อม</b> กด <b>Run on Emulator</b> แล้วขยับ <b>TILT · BMI270</b> หรือ Shake ในแผง <b>HW</b><br><b>ผ่านเมื่อ</b> โค้ชเห็นว่าเขย่าแล้วสถานะเปลี่ยน และส่วน 3) ไม่ถูกแก้ตอนเปลี่ยนเซนเซอร์</div>
+<div class="see"><b>ควรเห็น</b> เขย่าบอร์ดแล้วสถานะขยับจาก ปกติ ไปเฝ้าดูหรือเตือน ปุ่ม Shake ใน Emulator ขึ้น <b>เตือน!</b> สั้น ๆ ราว 1–2 วินาทีแล้วกลับเป็น ปกติ<br><b>บอร์ดมีปัญหา</b> กด <b>Run on Emulator</b> แล้วขยับ <b>TILT · BMI270</b> หรือ Shake ในแผง <b>HW</b><br><b>ผ่านเมื่อ</b> โค้ชเห็นว่าเขย่าแล้วสถานะเปลี่ยน และส่วน 3) ไม่ถูกแก้ตอนเปลี่ยนเซนเซอร์</div>
 </div>
 </div>
 
@@ -978,7 +1105,7 @@ time.sleep_ms(LOOP_MS)
 </div>
 <div>
 <div class="shot"><img src="img/ex/aiot-s06-02-imu-fall-detection.webp" alt="จอตรวจการล้ม ลำดับสามขั้น ตกอิสระ กระแทก นิ่ง"></div>
-<div class="quest"><b class="lv">เพิ่มเติม B</b> ตรวจการล้ม รัน <a href="https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection" target="_blank"><code>aiot-s06-02-imu-fall-detection</code></a> ปล่อยบอร์ดลงเบาะนุ่ม (บอร์ดยังไม่พร้อม ใช้ <b>TILT</b> กับ Shake ในแผง <b>HW</b>) ใช้จริง: นาฬิกาเตือนผู้สูงอายุล้ม<br><b>ผ่านเมื่อ:</b> อธิบายได้ว่าทำไมต้องตรวจ "ตกอิสระ → กระแทก → นิ่ง" ตามลำดับ ดูแรงกระแทกอย่างเดียวไม่พอ</div>
+<div class="quest"><b class="lv">เพิ่มเติม B</b> ตรวจการล้ม รัน <a href="https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection" target="_blank"><code>aiot-s06-02-imu-fall-detection</code></a> ปล่อยบอร์ดลงเบาะนุ่ม (บอร์ดมีปัญหา ใช้ <b>TILT</b> กับ Shake ในแผง <b>HW</b>) ใช้จริง: นาฬิกาเตือนผู้สูงอายุล้ม<br><b>ผ่านเมื่อ:</b> อธิบายได้ว่าทำไมต้องตรวจ "ตกอิสระ → กระแทก → นิ่ง" ตามลำดับ ดูแรงกระแทกอย่างเดียวไม่พอ</div>
 </div>
 </div>
 
@@ -1054,6 +1181,7 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 
 ---
 
+<!-- dense-ok: หน้าคลิปสร้างจาก tools/add_clips.py การ์ดหัวข้อชุดเดียว -->
 <!-- clip:begin -->
 ## คลิปประจำสัปดาห์ที่ 3: คลิปความรู้
 
@@ -1099,7 +1227,7 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 
 ## ด่านของคาบ: โค้ชติ๊ก 3 ข้อ
 
-<div class="think"><b>ด่าน 0 (ต้นคาบ)</b> เปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> แล้วโชว์เพื่อน 1 คนว่ากด <b>Run on Emulator</b> ได้ และกด <b>USER BTN 1</b> แล้วไฟติด</div>
+<div class="think"><b>ด่าน 0 (ต้นคาบ)</b> เปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> แล้วโชว์เพื่อน 1 คนว่ากด <b>Program to Device</b> ได้ และกด <b>USER BTN 1</b> (SW2) บนบอร์ดแล้วไฟติด (บอร์ดมีปัญหา: Run on Emulator)</div>
 
 <div class="quest" style="font-size:.86em">
 <p>☐ <b>1 ขอบ</b> กดค้าง 1 ครั้ง ตัวนับขึ้น 1 และชี้บรรทัด <code>if down != was_down:</code> ได้ (กิจกรรม 1)</p>
@@ -1145,7 +1273,7 @@ s03 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 **ก่อนคาบ 4**
 - ส่งคลิปสัปดาห์ที่ 3 ที่ space.bentoedge.com
 - สัมภาษณ์คนหน้างาน
-- ลองเปิด [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) ใน BENTO Emulator
+- ลองเปิด [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) ส่งลง Eva Kit ด้วย Program to Device (บอร์ดมีปัญหา: ใน BENTO Emulator)
 
 </div>
 
