@@ -284,12 +284,12 @@
 
 #### ดูหลายไซต์ในภาพเดียว: อ่านตัวอย่าง pro ใน Emulator
 - **ใช้จริงที่ไหน:** สำนักงานใหญ่เห็นสามไซต์ในภาพรวมเดียว และเชื่อไซต์ที่ข้อมูลยังสด
-- **ตัวอย่าง:** `hmi-ev-scene-pro` รันใน Emulator ส่วน `hmi-farm-scene-pro` `hmi-logistics-scene-pro` ยังไม่มีสำหรับ Eva Kit ดูจากภาพในสไลด์
+- **ตัวอย่าง:** `hmi-ev-scene-pro` ลง Eva Kit ได้ ส่วน `hmi-farm-scene-pro` `hmi-logistics-scene-pro` ยังไม่มีสำหรับ Eva Kit ดูจากภาพในสไลด์
 - **ทำ:**
-  1) เปิดลิงก์ `https://ide.bentoedge.com/?example=hmi-ev-scene-pro` กด **Open in Python** แล้วกด **Run on Emulator** <!-- emu-ok: Emulator-only example -->
+  1) เปิดลิงก์ `https://ide.bentoedge.com/?example=hmi-ev-scene-pro` เลือกบอร์ด **PSoC Edge Eval Kit** ในหน้า Welcome ก่อน กด **Open in Python** แล้วกด **Program to Device** (บอร์ดมีปัญหา: กด **Run on Emulator**)
   2) ดูแถบปุ่มล่างของจอ แล้วบอกว่าแต่ละหน้าตอบคำถามอะไรของหัวหน้าที่ดูหลายไซต์
 - **ควรเห็น:** จอของไซต์แบบเดียวกับภาพประกอบของตัวอย่างนั้น
-- **ขั้นนี้ใช้ Emulator อย่างเดียว:** ภารกิจของตอนนี้ (สามไซต์ หนึ่งภาพรวม) โค้ชเฉลยบนจอ
+- **ขั้นนี้ไม่บังคับ:** ภารกิจของตอนนี้ (สามไซต์ หนึ่งภาพรวม) โค้ชเฉลยบนจอ
 
 ### ก้าวต่อไป: ย้อนดูบันได LVGL 11 ขั้น แล้วเลือกเส้นต่อไป
 
