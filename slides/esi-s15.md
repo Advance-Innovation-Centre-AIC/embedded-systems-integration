@@ -159,6 +159,8 @@ section.sec table.prep th, section.sec table.prep td { background:rgba(0,0,0,.28
 .hw3 .vid { padding:6px 8px; margin:.3em 0; }
 .hw3 .vid iframe { width:208px; height:117px; }
 .hw3 .vid div { font-size:.62em; }
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
 </style>
 
 <!-- _class: cover -->
@@ -185,7 +187,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 |---|---|---|
 | <img src="img/course/s00-thumb.webp" alt="BENTO Scene เปิดชุดระบบ" style="filter:none"> | **กิจกรรม 1 ตั้งโต๊ะ 30 วินาที** ลง <code>hmi-logistics-scene-basic</code> บน Eva Kit ด้วย <b>Program to Device</b> แล้วเปิด Scene | ช่างเปิดเครื่องที่หน้างานให้พร้อมก่อนผู้จัดการมาดู |
 | <img src="img/steps/s02/s02-06-scene-3modes.webp" alt="ตัวช่วยตั้งค่าของ Scene การ์ดสามโหมด" style="filter:none"> | **กิจกรรม 2 เล่าปัญหาและทางแก้ 1 นาที** ชี้สายโซ่ I/O → บอร์ด → จอ → Scene แล้วบอกโหมดที่ใช้ | ผู้จัดการคลังต้องรู้ว่าระบบช่วยใคร ก่อนตัดสินใจใช้ |
-| <img src="img/course/s15-man-trap-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass ภารกิจ Person trapped in a freezer" style="filter:none"> | **กิจกรรม 3 สาธิตสดครบเส้นทาง** ซ้อมกับภารกิจ <code>man_trap</code> ที่ Scene ตัดสินว่าผ่าน | คนติดในห้องแช่แข็ง ระบบต้องเตือนทุกครั้ง |
+| <img src="img/steps/s15/s15-cold-pass.webp" alt="การ์ดภารกิจของ Scene ขึ้น ผ่าน ภารกิจคนติดในห้องแช่แข็ง" style="filter:none"> | **กิจกรรม 3 สาธิตสดครบเส้นทาง** ซ้อมกับภารกิจ <code>man_trap</code> ที่ Scene ตัดสินว่าผ่าน | คนติดในห้องแช่แข็ง ระบบต้องเตือนทุกครั้ง |
 
 ---
 
@@ -196,15 +198,16 @@ Embedded Systems Integration คาบ 15 จาก 15
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
 |---|---|---|
 | <img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอตัวอย่าง aiot-s12-05 ขณะเน็ตหลุด" style="filter:none"> | **กิจกรรม 4 ของพังแล้วจอบอก** ถอดเน็ตบนบอร์ดจริง <code>aiot-s12-05-hmi-survives-offline</code> | เน็ตโรงงานหลุดตอนดึก จอหน้างานต้องบอกว่าค่าไม่สด |
-| <img src="img/course/s15-man-trap-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail เพราะชื่อคำเตือนผิด" style="filter:none"> | **งานรวม ตอบคำถามและแก้สด** ซ้อมแก้ <code>man_trap_FZ2</code> เป็น <code>man_trap_FZ3</code> (บรรทัด 554) แล้วแก้กลับ | ชื่อเตือนผิดตัวเดียว ระบบเฝ้าระวังก็มองไม่เห็นเหตุ |
+| <img src="img/course/s15-man-trap-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail เพราะชื่อคำเตือนผิด" style="filter:none"> | **งานรวม ตอบคำถามและแก้สด** ซ้อมแก้ <code>man_trap_FZ2</code> เป็น <code>man_trap_FZ3</code> (หลังวาง 5 บรรทัดคือบรรทัด 553) แล้วแก้กลับ | ชื่อเตือนผิดตัวเดียว ระบบเฝ้าระวังก็มองไม่เห็นเหตุ |
 | <img src="img/ex/hmi-ev-scene-pro.webp" alt="จอ hmi-ev-scene-pro ภาพรวมลานจอดรถไฟฟ้า" style="filter:none"> | **ไม่บังคับ ดูหลายไซต์ในภาพเดียว** ลง <code>hmi-ev-scene-pro</code> บน Eva Kit ด้วย Program to Device อีกสองไซต์ดูจากภาพ | สำนักงานใหญ่เห็นสามไซต์ในภาพรวมเดียว |
 
-<div class="hasb"><b>บอร์ดมีปัญหา:</b> กด <b>Run on Emulator</b> กับไฟล์เดียวกัน แล้วทำกิจกรรมต่อได้</div>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b> กับไฟล์เดียวกัน แล้วทำกิจกรรมต่อได้</div>
 
 ---
 
 ## วันนี้จะทำอะไร: ซ้อมสาธิตให้ครบเกณฑ์ 5 นาที (ต่อ 2)
 
+<div class="credit">เวลาในแถบ = นาฬิกาของงาน (ชั่วโมง:นาที) ส่วน 5:00 และ 2:30 = นาที:วินาที</div>
 <div class="timeline">
 <div style="flex:10;background:#37474f"><b>0:00</b>เปิดงาน</div>
 <div style="flex:56;background:#124e78"><b>0:10</b>สาธิต<br>คนที่ 1–7</div>
@@ -222,7 +225,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "จอแย่ vs จอดี: สไลด์บรรยาย กับภาพก่อนและหลังที่มีตัวเลข"</div>
 </div>
 
-<div class="credit">ทุกคนมี Eva Kit และ reTerminal ทำบนบอร์ดของตัวเอง ภาพภารกิจจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) ใบงาน sessions/s15-demo-day/README.md</div>
+<div class="credit">ทุกคนมี Eva Kit และ reTerminal ทำบนบอร์ดของตัวเอง ภาพภารกิจจาก BENTO Scene 0.7.4 ใบงาน sessions/s15-demo-day/README.md</div>
 
 <div class="shot"><img src="img/steps/s15/s15-crop-pvg-pair.webp" alt="ภาพคู่ก่อนและหลังจากหน้า จอแย่ vs จอดี ซ้าย สไลด์ข้อความล้วนที่ทีมผู้สอนทำ ขวา จอ hmi-ev-scene-pro ใน Emulator" style="max-height:130px"></div>
 <div class="credit">ภาพคู่จากหน้า "จอแย่ vs จอดี" ซ้ายสไลด์ตัวอย่างที่ทีมผู้สอนทำ ขวาจอ <code>hmi-ev-scene-pro</code> ใน BENTO Emulator</div>
@@ -239,8 +242,8 @@ Embedded Systems Integration คาบ 15 จาก 15
 <li><span><b>ด่าน 3</b> ตอบคำถามโค้ดด้วยคำของตัวเอง แก้ 1 จุดแล้วเห็นผลบนจอภายใน 2 นาที (งานรวม)</span></li>
 </ul>
 
-<div class="shot"><img src="img/course/s15-man-trap-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass every check held ภารกิจ Person trapped in a freezer" style="max-height:100px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ)</div>
+<div class="shot"><img src="img/steps/s15/s15-cold-pass.webp" alt="การ์ดภารกิจของ Scene ขึ้น ผ่าน ครบทุกข้อ ภารกิจคนติดในห้องแช่แข็ง" style="max-height:100px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4</div>
 
 ---
 
@@ -259,14 +262,14 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="dots">
 
-① `if V["mantrap"]:` → เมื่อเกิดเหตุ บอร์ดต้องรายงานคำเตือน แถว **Fail** บอกว่าไม่รายงานใน 5 วินาที (ภาพ ①)
+① `if V["mantrap"]:` → เมื่อเกิดเหตุ บอร์ดต้องรายงานคำเตือน แถว **ไม่ผ่าน** บอกว่าไม่รายงานใน 5 วินาที (ภาพ ①)
 ② `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ที่ Scene อ่าน ค่าตอนตัดสินบอกว่าไม่มีชื่อนี้ (ภาพ ②)
 
 </div>
 
 
-<div class="shot"><img src="img/steps/s15/s15-crop-rubric-fix.webp" alt="การ์ดภารกิจของ Scene ขึ้น Fail เลข 1 อยู่ที่แถว Fail ชื่อคำเตือน man_trap_FZ2 เลข 2 อยู่ที่แถว Values then" style="max-height:110px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ)</div>
+<div class="shot"><img src="img/steps/s15/s15-crop-rubric-fix.webp" alt="การ์ดภารกิจของ Scene ขึ้น ไม่ผ่าน เลข 1 อยู่ที่แถว ไม่ผ่าน เลข 2 อยู่ที่แถว ค่าตอนตัดสิน" style="max-height:110px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4</div>
 
 ---
 
@@ -342,7 +345,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
 <tr><td><img src="img/ex/hmi-ev-scene-pro.webp" alt="จอ hmi-ev-scene-pro" style="height:46px;filter:none;border-radius:4px"><br><b>3 จอแย่ vs จอดี</b></td><td>วางภาพก่อนกับหลังคู่กัน ชี้ตัวเลขที่เปลี่ยน</td><td>เลือกภาพก่อนและหลังของ MVP ตัวเอง 1 คู่ พร้อมตัวเลข 1 ตัว</td><td>เรื่องในช่วง ④ ที่มีตัวเลข ไม่ใช่แค่ความรู้สึก</td></tr>
-<tr><td><img src="img/course/s14-sim-fallback.webp" alt="ป้าย SIM" style="height:46px;filter:none;border-radius:4px"><br><b>4 ของพัง</b></td><td>ตั้ง <code>BROKER = ""</code> ในไฟล์ reTerminal กด <b>Program to Device</b> ให้ดูป้าย SIM</td><td>กด <b>Program to Device</b> ลง reTerminal ของตัวเอง 1 ครั้งตอนเน็ตยังดี</td><td>รู้ว่าป้าย SIM ขึ้นเมื่อไร แม้ Wi-Fi ห้องล่มตอนถึงคิว</td></tr>
+<tr><td><img src="img/course/s14-sim-fallback.webp" alt="ป้าย SIM" style="height:46px;filter:none;border-radius:4px"><br><b>4 ของพัง</b></td><td>ใน <b>BENTO IDE</b> ไฟล์ reTerminal ตั้ง <code>BROKER = ""</code> กด <b>Program to Device</b> ให้ดูป้าย SIM</td><td>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ลง reTerminal ของตัวเอง 1 ครั้งตอนเน็ตยังดี</td><td>รู้ว่าป้าย SIM ขึ้นเมื่อไร แม้ Wi-Fi ห้องล่มตอนถึงคิว</td></tr>
 </tbody></table>
 </div>
 
@@ -392,7 +395,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="trio anim-in" style="grid-template-columns:repeat(6,1fr);gap:8px">
 <figure><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอ hmi-logistics-scene-basic ขึ้น ทุกห้องปกติ" style="max-height:100px"><figcaption style="font-size:.66em"><b>1 ปกติ</b> จอขึ้น "ทุกห้องปกติ"</figcaption></figure>
-<figure><img src="img/course/s15-man-trap-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้น Pass ภารกิจ man_trap" style="max-height:100px"><figcaption style="font-size:.66em"><b>2 เกิดเหตุ</b> Scene ก่อเหตุ บอร์ดเตือนทัน</figcaption></figure>
+<figure><img src="img/steps/s15/s15-cold-pass.webp" alt="การ์ดภารกิจของ Scene ขึ้น ผ่าน ภารกิจ man_trap" style="max-height:100px"><figcaption style="font-size:.66em"><b>2 เกิดเหตุ</b> Scene ก่อเหตุ บอร์ดเตือนทัน</figcaption></figure>
 <figure><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="จอ aiot-s12-02-confirm-n ท้ายรอบ ป้ายเชื่อทันทีเตือน 6 ครั้ง ป้ายยืนยัน 3 รอบเตือน 1 ครั้ง" style="max-height:100px"><figcaption style="font-size:.66em"><b>3 ยืนยันกันเตือนผิด</b> ท้ายรอบ: เชื่อทันทีเตือน 6 ยืนยัน 3 รอบเตือน 1</figcaption></figure>
 <figure><img src="img/steps/s15/s15-phone-live.webp" alt="แอปมือถือกับจอ HMI วางคู่กัน ทั้งสองขึ้น −23.2 °C ตรงกัน ป้าย SIM บนจอ HMI" style="max-height:100px"><figcaption style="font-size:.66em"><b>4 มือถือ</b> ค่าเดียวกับจอบอร์ด (ตัวจำลอง SIM) *</figcaption></figure>
 <figure><img src="img/course/app-acked.webp" alt="แอปในโหมดสาธิต ปุ่มรับทราบเตือนและข้อความบอร์ดรับแล้ว" style="max-height:100px"><figcaption style="font-size:.66em"><b>5 สั่งกลับ</b> บอร์ดตอบรับ *</figcaption></figure>
@@ -401,7 +404,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="no" style="font-size:.66em">* ขั้น 4 ภาพจากตัวจำลองบนเครื่องโค้ช (จอ HMI ยังมีป้าย SIM ไม่ใช่ค่าจาก Eva Kit จริง) ขั้น 5 ภาพจากโหมดสาธิตของแอป (ข้อมูลจำลอง) — ของจริงจะขึ้นค่าเดียวกับจอบอร์ด ขั้น 4–5 ต้องให้กรรมการเห็นจอมือถือสดของเราเอง มือถือทางสะพานอ่านอย่างเดียว คำสั่งส่งจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจอ reTerminal ใช้คลิปสำรองแทนได้บางช่วง แต่ต้องบอกว่าช่วงไหน</div>
 
-<div class="credit">กรรมการ: โค้ช + แขกจากหน้างาน (ถ้ามี) คะแนนใช้ค่าเฉลี่ย ภาพจาก BENTO Emulator, BENTO Scene 0.7.3 และแม่แบบ Mobile App</div>
+<div class="credit">กรรมการ: โค้ช + แขกจากหน้างาน (ถ้ามี) คะแนนใช้ค่าเฉลี่ย ภาพจาก BENTO Emulator, BENTO Scene 0.7.4 และแม่แบบ Mobile App</div>
 
 ---
 
@@ -412,32 +415,32 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 ## กิจกรรม 1 ตั้งโต๊ะใน 30 วินาที
 
-<p style="font-size:.7em">ก่อนจับเวลา: ต่อจอโน้ตบุ๊กเข้าโปรเจกเตอร์ วางมือถือที่เปิดแอปไว้ใต้กล้องเอกสาร และจับคู่บอร์ดตามคาบ 11</p>
+<p style="font-size:.7em">ก่อนจับเวลา: ต่อโปรเจกเตอร์ เปิดแอปของเราใน <b>Chrome</b> บนมือถือวางใต้กล้องเอกสาร วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ในไฟล์ MVP (หน้า "ซ้อมแก้สด" 2/9–3/9)</p>
 
 <div class="play sbs">
 <ol class="steps">
 <li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>เปลี่ยนระบบ</b></span><img src="img/steps/s15/s15-a1-1-change.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 1"></li>
-<li><span>ใน <b>BENTO Scene</b> กดระบบของสายเรา (เป็นระบบนั้นอยู่แล้ว กดซ้ำได้)</span><img src="img/steps/s15/s15-a1-2-pick.webp" alt="รายการระบบของ Scene เลข 2"></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>ศูนย์กระจายสินค้าห้องเย็น</b> (สายอื่นกดระบบของสายตัวเอง)</span><img src="img/steps/s15/s15-a1-2-pick.webp" alt="รายการระบบของ Scene เลข 2"></li>
 <li><span>ใน <b>BENTO IDE</b> (ไฟล์ MVP เปิดและต่อบอร์ดไว้แล้ว) กด <b>Program to Device</b></span><img src="img/steps/s15/s15-a1-3-program.webp" alt="ปุ่ม Program to Device เลข 3"></li>
 <li><span>ใน <b>BENTO Scene</b> อ่านช่อง <b>คำนำหน้าหัวข้อ</b> แล้วพูดชื่อสายและ PREFIX</span><img src="img/steps/s15/s15-a1-4-prefix.webp" alt="ช่องคำนำหน้าหัวข้อในแผงต่อบอร์ด เลข 4"></li>
 </ol>
 </div>
 
 <div class="play"><div class="see"><b>ควรเห็น</b> จอ Eva Kit ขึ้นหน้าจอ MVP ของเรา</div>
-<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE ชื่อระบบและ PREFIX ของเราจะต่างจากภาพ</div></div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE BENTO Scene 0.7.4 ระบบห้องเย็น สายอื่นชื่อระบบและ PREFIX จะต่างจากภาพ</div></div>
 
 ---
 
 ## กิจกรรม 1 ตั้งโต๊ะใน 30 วินาที (ต่อ)
 
-<div class="see"><b>ควรเห็น</b> แผง <b>ต่อบอร์ด</b> ขึ้นชื่อบอร์ดของเรากับคำว่า <b>Connected</b> ชื่อ Eva Kit ของเราขึ้นในรายการ <b>บอร์ด</b> <b>ผ่านเมื่อ</b> เริ่มพูดประโยคแรกภายใน 30 วินาทีหลังคนก่อนหน้าจบ</div>
+<div class="see"><b>ควรเห็น</b> แผง <b>ต่อบอร์ด</b> ขึ้นชื่อบอร์ดของเราในรายการ <b>บอร์ด</b> กับคำว่า <b>ต่ออยู่</b> <b>ผ่านเมื่อ</b> เริ่มพูดประโยคแรกภายใน 30 วินาทีหลังคนก่อนหน้าจบ</div>
 
-<div class="hasb"><b>บอร์ดมีปัญหา:</b> กด <b>Run on Emulator</b> กับไฟล์เดียวกัน แล้วทำต่อหน้าถัดไปได้</div>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b> กับไฟล์เดียวกัน แล้วทำต่อหน้าถัดไปได้</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่ขึ้น <b>Connected</b> แปลว่า Eva Kit ยังไม่ได้ลงไฟล์ หรือบรรทัดบนสุดของไฟล์ไม่ตรงกับกล่อง 5 บรรทัดในแผงต่อบอร์ด คัดลอกกล่องนั้นใหม่ วางทับตั้งแต่ <code>BROKER =</code> ถึง <code>PREFIX =</code> (มี <code>PREFIX</code> บรรทัดเดียว) แล้วกด <b>Program to Device</b> ใหม่ โปรเจกเตอร์ไม่ติด สาธิตที่โต๊ะกรรมการ reTerminal ไม่ติด ดูหน้า "ของพังตอนถึงคิว ทำอย่างไร"</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่ขึ้น <b>ต่ออยู่</b> ใน <b>BENTO Scene</b> คัดลอกกล่อง 5 บรรทัดใหม่ ใน <b>BENTO IDE</b> วางทับบรรทัด <code>BROKER =</code> ถึง <code>PREFIX =</code> (ไฟล์ที่ยังมี <code>SCENE_IP = ""</code> เลือกบรรทัด 1–6) ตรวจว่าบรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว กด <b>Program to Device</b> ใหม่ (ภาพ: หน้า "ซ้อมแก้สด" 2/9–3/9) reTerminal ไม่ติด ดูหน้า "ของพังตอนถึงคิว ทำอย่างไร"</div>
 
-<div class="shot"><img src="img/steps/s15/s15-crop-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ดและคำว่า Connected" style="max-height:110px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ)</div>
+<div class="shot"><img src="img/steps/s15/s15-cold-board.webp" alt="รายการบอร์ดของ Scene ขึ้นชื่อบอร์ดและคำว่า ต่ออยู่" style="max-height:110px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 ชื่อบอร์ดของเราจะต่างจากภาพ</div>
 
 ---
 
@@ -467,10 +470,28 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="think"><b>มูลค่าของจอ</b> ผู้อ่านจอคือหัวหน้ากะห้องเย็นของ SME ขนส่งอาหารแช่แข็ง ต้องรู้ให้เร็วว่าห้องไหนผิดปกติและค่าที่เห็นสดหรือค้าง จอที่ดีรวมห้อง ค่า และเวลาไว้หน้าเดียว ช่วยประหยัดเวลาเดินไล่ดูทีละห้อง กันตัดสินใจจากค่าเก่า และสั่งหยุดหรือส่งคนไปทันก่อนของเสีย ตัวอย่าง (สมมติ): ไล่ดู 6 ห้อง ห้องละ 20 วินาที เหลือมองจอเดียว 5 วินาที ต่อรอบตรวจ ตอนเล่าให้บอกว่าใครอ่านจอนี้ และจอช่วยเขาเรื่องอะไร</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เล่าไม่จบใน 1 นาที ใช้ POV จากใบงาน DT ขั้น 2 และอ่านจากการ์ดได้ ไม่แน่ใจว่าใช้โหมดไหน เปิด ตั้งค่า › การเชื่อมต่อ › เครือข่าย › <b>เปิดตัวช่วยตั้งค่า</b> แล้วดูการ์ดที่เลือกอยู่</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เล่าไม่จบใน 1 นาที ใช้ POV จากใบงาน DT ขั้น 2 และอ่านจากการ์ดได้ ไม่แน่ใจว่าใช้โหมดไหน ทำ 2 ขั้นในหน้าถัดไป</div>
 
 <div class="shot"><img src="img/steps/s15/s15-crop-mode-card.webp" alt="การ์ดโหมดบอร์ดจริงใน Wi-Fi เดียวกัน ในตัวช่วยตั้งค่าของ Scene" style="max-height:110px"></div>
 <div class="credit">ภาพจาก BENTO Scene</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## กิจกรรม 2 (ต่อ ไม่แน่ใจว่าใช้โหมดไหน)
+
+<div class="play sbs">
+<ol class="steps">
+<li><span>ใน <b>BENTO Scene</b> แถบบนขวาสุด กด <b>ตั้งค่า</b></span><img src="img/steps/s15/s15-m-1-settings.webp" alt="ปุ่ม ตั้งค่า เลข 1"></li>
+<li><span>ใน <b>BENTO Scene</b> หน้าต่างตั้งค่า กด <b>ตัวช่วยตั้งค่า</b></span><img src="img/steps/s15/s15-m-2-helper.webp" alt="ปุ่ม ตัวช่วยตั้งค่า เลข 2"></li>
+</ol>
+</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> การ์ดที่เลือกอยู่คือชื่อโหมดของเรา บอกกรรมการด้วยชื่อนั้น</div><div class="credit">ภาพจาก BENTO Scene 0.7.4</div></div>
 
 ---
 
@@ -484,14 +505,14 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div class="play sbs">
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> (ไฟล์ที่วาง 5 บรรทัดแล้ว)</span><img src="img/steps/s15/s15-a3-1-program.webp" alt="ปุ่ม Program to Device เลข 1"></li>
-<li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span><img src="img/steps/s15/s15-a3-2-mission.webp" alt="แท็บภารกิจ เลข 2 และปุ่มเริ่ม เลข 3"></li>
-<li><span>ใน <b>BENTO Scene</b> แถว <b>คนติดในห้องแช่แข็ง</b> กด <b>เริ่ม</b></span></li>
-<li><span>ที่จอ <b>Eva Kit</b> ชี้การ์ดสถานะที่เปลี่ยนเป็นคำเตือน</span><img src="img/steps/s15/s15-a3-4-alarm.webp" alt="การ์ดสถานะบนจอ HMI ห้องเย็น ภาพก่อนเกิดเหตุ เลข 4"></li>
+<li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span><img src="img/steps/s15/s15-a3-2-mission.webp" alt="แท็บภารกิจ เลข 2"></li>
+<li><span>ใน <b>BENTO Scene</b> แถว <b>คนติดในห้องแช่แข็ง</b> กด <b>เริ่ม</b></span><img src="img/steps/s15/s15-a3-3-start.webp" alt="ปุ่ม เริ่ม ของแถวคนติดในห้องแช่แข็ง เลข 3"></li>
+<li><span>ที่จอ <b>Eva Kit</b> ชี้การ์ดสถานะ ตอนเกิดเหตุจะเปลี่ยนจาก "ทุกห้องปกติ" เป็นคำเตือน</span><img src="img/steps/s15/s15-a3-4-alarm.webp" alt="การ์ดสถานะบนจอ HMI ห้องเย็น ภาพก่อนเกิดเหตุ เลข 4"></li>
 </ol>
 </div>
 
-<div class="play"><div class="see"><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>ผ่าน</b> <b>บอร์ดมีปัญหา:</b> กด <b>Run on Emulator</b> แทนขั้น 1</div>
-<div class="credit">ภาพจาก BENTO IDE, BENTO Scene (ระบบศูนย์ข้อมูล ปุ่มอยู่ที่เดียวกัน) และ BENTO Emulator</div></div>
+<div class="play"><div class="see"><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>ผ่าน</b> <b>บอร์ดมีปัญหา:</b> ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b> แทนขั้น 1</div>
+<div class="credit">ภาพจาก BENTO IDE, BENTO Scene 0.7.4 และ BENTO Emulator ภาพขั้น 4 คือการ์ดตอนปกติ ก่อนเกิดเหตุ</div></div>
 
 ---
 
@@ -506,7 +527,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <ol class="steps" style="counter-reset:st 4">
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span><img src="img/steps/s15/s15-a3-5-examples.webp" alt="ปุ่ม Examples เลข 5"></li>
 <li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ <code>aiot-s12-02-confirm-n</code></span><img src="img/steps/s15/s15-a3-6-search.webp" alt="ช่องค้นหา เลข 6 และการ์ดตัวอย่าง เลข 7"></li>
-<li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่าง</span></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>Capstone · คาบ 12 · 02. ยืนยัน N รอบก่อนเปลี่ยนสถานะ</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span><img src="img/steps/s15/s15-a3-8-open.webp" alt="ปุ่ม Open in Python เลข 8"></li>
 </ol>
 </div>
@@ -540,10 +561,6 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 ---
 
-<style scoped>
-.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
-.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
-</style>
 
 ## กิจกรรม 3 สาธิตสดครบเส้นทาง (ต่อ มือถือ)
 
@@ -553,7 +570,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <li><span>ใน <b>Chrome</b> บนมือถือ (แอปของเรา โหมด scene) กด <b>รับทราบเตือน</b></span><img src="img/steps/s15/s15-a3-12-ack.webp" alt="ปุ่ม รับทราบเตือน ในแอป เลข 12"></li>
 </ol>
 </div>
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ขั้น 10 พลาดจังหวะค่าวูบ กด <b>Stop</b> แล้ว <b>Program to Device</b> ใหม่ (คาบ 4 หน้า "ลองเล่น ขั้น 3: ต้องเห็นติดกันกี่รอบถึงจะเชื่อ") ขั้น 11–12 แอปไม่ขึ้นค่า เปิดแอปตามคาบ 12 หน้า "กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene" ส่วนการกดรับทราบอยู่ในหน้า "กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่งที่ปลอดภัย"</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ขั้น 10 พลาดจังหวะค่าวูบ ใน <b>BENTO IDE</b> กด <b>Stop</b> แล้ว <b>Program to Device</b> ใหม่ (คาบ 4 หน้า "ลองเล่น ขั้น 3: ต้องเห็นติดกันกี่รอบถึงจะเชื่อ") ขั้น 11–12 แอปไม่ขึ้นค่า เปิดแอปตามคาบ 12 หน้า "กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene" ส่วนการกดรับทราบอยู่ในหน้า "กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่งที่ปลอดภัย"</div>
 
 <div class="play"><div class="see"><b>ควรเห็น</b> แอปบอกว่าบอร์ดรับคำสั่งแล้ว <b>ผ่านเมื่อ</b> กรรมการเห็นครบขั้น 1–12 บอร์ดมีปัญหา: ใช้คลิปสำรองแล้วบอกว่าช่วงไหน</div>
 <div class="credit">ภาพจากตัวจำลอง (ป้าย SIM) และโหมดสาธิตของแอป (ข้อมูลจำลอง)</div></div>
@@ -584,8 +601,8 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="play sbs">
 <ol class="steps">
-<li><span>ที่<b>มือถือ</b> ใน <b>การตั้งค่า</b> ปิดการแชร์เน็ตให้ Eva Kit แล้วชี้ป้าย <code>net:</code> บนจอบอร์ด</span><img src="img/steps/s15/s15-crop-offline-dots.webp" alt="ป้าย net online เลข 1 และตัวนับ ส่งไม่ออก เลข 2"></li>
-<li><span>ที่จอ <b>Eva Kit</b> บอกกรรมการว่าจอบอกว่าพังตรงไหน ชี้ตัวนับ <code>ส่งไม่ออก:</code></span></li>
+<li><span>ที่<b>มือถือ</b> ใน <b>การตั้งค่า</b> ปิดสวิตช์ฮอตสปอตที่แชร์ให้ Eva Kit</span><img src="img/steps/s15/s15-a4-1-hotspot.svg" alt="แผนภาพสวิตช์ฮอตสปอตบนมือถือ เลข 1"></li>
+<li><span>ที่จอ <b>Eva Kit</b> บอกว่าจอบอกว่าพังตรงไหน ชี้ป้าย <code>net:</code> และตัวนับ <code>ส่งไม่ออก:</code></span><img src="img/steps/s15/s15-crop-offline-dots.webp" alt="ป้าย net online เลข 1 และตัวนับ ส่งไม่ออก เลข 2"></li>
 </ol>
 </div>
 <div class="dots">
@@ -594,7 +611,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 ② `l_miss.text("ส่งไม่ออก: " + str(missed))` → ตัวนับเพิ่ม (ภาพ ②)
 
 </div>
-<div class="hasb"><b>บอร์ดมีปัญหา:</b> เปิด <code>aiot-s10-03-connect-and-publish</code> ปล่อยชื่อผู้ใช้และรหัสผ่านเป็นตัวยึดเดิม กด <b>Run on Emulator</b> ชี้บรรทัด "2) broker ปฏิเสธ"</div>
+<div class="hasb"><b>บอร์ดต่อ Wi-Fi ของห้อง (ห้ามปิดเราเตอร์) หรือบอร์ดมีปัญหา:</b> ใน <b>BENTO IDE</b> เปิด <code>aiot-s10-03-connect-and-publish</code> ปล่อยชื่อผู้ใช้และรหัสผ่านเป็นตัวยึดเดิม กด <b>Run on Emulator</b> ชี้บรรทัด "2) broker ปฏิเสธ"</div>
 
 <div class="play"><div class="see"><b>ควรเห็น</b> ป้ายเปลี่ยนเป็น <code>net: offline</code> และตัวนับเพิ่ม ตัวอย่างนี้ไม่ต่อกลับเอง (ดู <code>aiot-s12-03-reconnect-backoff</code>)</div>
 <div class="credit">ภาพจาก BENTO Emulator (ก่อนถอดเน็ต)</div></div>
@@ -611,7 +628,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 2">
 <li><span>ที่โน้ตบุ๊ก ใน<b>โปรแกรมสไลด์</b> กดสไลด์ภาพก่อนและหลังของเรา แล้วเล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้</span><img src="img/steps/s15/s15-a4-3-before-after.webp" alt="ตัวอย่างจอหลังแก้ เลข 3"></li>
-<li><span>ใน <b>BENTO IDE</b> ชี้ของที่ฉันทำเอง 3 อย่างในโค้ด</span><img src="img/steps/s15/s15-a4-4-code.webp" alt="บรรทัดโค้ดในตัวแก้โค้ด เลข 4"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open Project</b> เปิดไฟล์ <code>.zip</code> ของ MVP เรากลับมา แล้วชี้ของที่ฉันทำเอง 3 อย่างในโค้ด</span><img src="img/steps/s15/s15-a4-4-code.webp" alt="บรรทัดโค้ดในตัวแก้โค้ด เลข 4"></li>
 </ol>
 </div>
 
@@ -627,7 +644,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 ## กิจกรรม 4 ถอดเน็ตให้เห็นว่าระบบรอด และเล่าสิ่งที่ผู้ใช้สอน (ต่อ)
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดจริงค้างโดยไม่บอกออฟไลน์ อ่านบรรทัด 111–113 และ 150–156 ของ <code>aiot-s12-05-hmi-survives-offline</code> ว่าป้ายเปลี่ยนเมื่อไร Emulator ไม่ขึ้น "ปฏิเสธ" ดูคาบ 5 หน้า "กิจกรรม 3 ขั้น 1: ส่งขึ้น broker แก้ค่า รัน และนับ 10 ใบ" ของพังกู้ไม่ทัน เปิดคลิปสำรอง เวลาเหลือน้อย ข้ามไปสาธิตสด สาธิตสำคัญกว่าสไลด์</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดจริงค้างโดยไม่บอกออฟไลน์ ใน <b>BENTO IDE</b> อ่านบรรทัด 111–113 และ 150–156 ของ <code>aiot-s12-05-hmi-survives-offline</code> ว่าป้ายเปลี่ยนเมื่อไร Emulator ไม่ขึ้น "ปฏิเสธ" ดูคาบ 5 หน้า "กิจกรรม 3 ขั้น 1: ส่งขึ้น broker แก้ค่า รัน และนับ 10 ใบ" ของพังกู้ไม่ทัน เปิดคลิปสำรอง เวลาเหลือน้อย ข้ามไปสาธิตสด สาธิตสำคัญกว่าสไลด์</div>
 
 <div class="shot"><img src="img/steps/s15/s15-crop-broker-refused.webp" alt="จอ Emulator ของ aiot-s10-03 บันไดสามขั้น ขั้น 2 broker ปฏิเสธ" style="max-height:110px"></div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
@@ -664,9 +681,9 @@ Embedded Systems Integration คาบ 15 จาก 15
 <li><span>ที่จอ <b>Eva Kit</b> อ่านผล แล้วบอกว่าตรงกับที่แก้อย่างไร</span><img src="img/steps/s15/s15-q-3-result.webp" alt="จอ HMI ที่อ่านผล เลข 3"></li>
 </ol>
 </div>
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้ว error กลับไปไฟล์ <code>v_ok</code> อ่าน error 1 บรรทัดให้กรรมการฟัง แล้วบอกว่าจะแก้อย่างไร ยังได้คะแนน "อธิบายได้"</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้ว error ใน <b>BENTO IDE</b> กด <b>Open Project</b> กลับไปไฟล์ <code>v_ok</code> อ่าน error 1 บรรทัดให้กรรมการฟัง แล้วบอกว่าจะแก้อย่างไร ยังได้คะแนน "อธิบายได้"</div>
 
-<div class="play"><div class="see"><b>ควรเห็น</b> ผลบนจอเปลี่ยนตามที่แก้ <b>บอร์ดมีปัญหา:</b> Run on Emulator <b>ผ่านเมื่อ</b> แก้ รัน และเห็นผลภายใน 2 นาที</div>
+<div class="play"><div class="see"><b>ควรเห็น</b> ผลบนจอเปลี่ยนตามที่แก้ <b>บอร์ดมีปัญหา:</b> ใน <b>BENTO IDE</b> กด Run on Emulator <b>ผ่านเมื่อ</b> แก้ รัน และเห็นผลภายใน 2 นาที</div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div></div>
 
 ---
@@ -682,7 +699,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span><img src="img/steps/s15/s15-lg-01-examples.webp" alt="ปุ่ม Examples บนแถบของ BENTO IDE เลข 1"></li>
 <li><span>ใน <b>BENTO IDE</b> ช่องค้นหาซ้ายบน พิมพ์ <code>hmi-logistics-scene-basic</code></span><img src="img/steps/s15/s15-lg-02-search.webp" alt="ช่องค้นหา เลข 2 และการ์ดตัวอย่างห้องเย็น เลข 3 ใน Example Explorer เลข 2"></li>
-<li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>Smart HMI: ห้องเย็น</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ด <b>Smart HMI: ห้องเย็น + BENTO Scene แบบพื้นฐาน</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> มุมล่างขวา กด <b>Open in Python</b></span><img src="img/steps/s15/s15-lg-04-open.webp" alt="ปุ่ม Open in Python ใต้ภาพตัวอย่าง เลข 4"></li>
 </ol>
 </div>
@@ -709,7 +726,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 </div>
 
 <div class="play"><div class="see"><b>ควรเห็น</b> ระบบเป็นห้องเย็น และ 5 บรรทัดอยู่ในคลิปบอร์ด</div>
-<div class="credit">ภาพจาก BENTO Scene ภาพขั้น 6 และ 8 ถ่ายที่ระบบถังน้ำ ปุ่มอยู่ที่เดียวกัน เลข IP และ tiny/ ของเราจะต่างจากภาพ</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 เลขที่อยู่ของเราจะต่างจาก 127.0.0.1</div></div>
 
 ---
 
@@ -749,8 +766,20 @@ Embedded Systems Integration คาบ 15 จาก 15
 </ol>
 </div>
 
-<div class="play"><div class="see"><b>ควรเห็น</b> ถ้าขึ้นกล่อง <b>Replace … on the board?</b> กด <b>Replace</b> แล้วรอ <b>Upload Successful</b> กด <b>OK</b> จากนั้นจอ Eva Kit ขึ้น "ทุกห้องปกติ" <b>บอร์ดมีปัญหา:</b> ข้ามขั้น 12–14 แล้วกด <b>Run on Emulator</b> แทน <b>Program to Device</b> ทุกครั้ง</div>
+<div class="play"><div class="see"><b>ควรเห็น</b> ทำ A และ B ในหน้าถัดไป แล้วจอ Eva Kit ขึ้น "ทุกห้องปกติ" <b>บอร์ดมีปัญหา:</b> ข้ามขั้น 12–14 แล้วกด <b>Run on Emulator</b> แทน <b>Program to Device</b> ทุกครั้ง</div>
 <div class="credit">ภาพจาก BENTO IDE และ Chrome บน macOS ชื่อพอร์ตบน Windows ยังไม่ได้ตรวจ</div></div>
+
+---
+
+## ซ้อมแก้สด: ทุกครั้งหลังกด Program to Device
+
+<div class="duo">
+<figure><img src="img/steps/s15/s15-rep-a.webp" alt="กล่อง Replace on the board ปุ่ม Replace ตัว A"><figcaption><b>A</b> ใน <b>BENTO IDE</b> ถ้าขึ้นกล่อง <b>Replace … on the board?</b> กด <b>Replace</b></figcaption></figure>
+<figure><img src="img/steps/s15/s15-rep-b.webp" alt="กล่อง Upload Successful ปุ่ม OK ตัว B"><figcaption><b>B</b> ใน <b>BENTO IDE</b> รอจนขึ้น <b>Upload Successful</b> แล้วกด <b>OK</b></figcaption></figure>
+</div>
+
+<div class="see"><b>ควรเห็น</b> กล่องปิด และจอ Eva Kit เริ่มโปรแกรมใหม่ ไม่ขึ้นกล่อง A ก็ไปข้อ B ได้เลย</div>
+<div class="credit">ภาพจาก BENTO IDE ชื่อโปรแกรมในกล่องจะต่างจากภาพ</div>
 
 ---
 
@@ -764,13 +793,13 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 15">
 <li><span>สลับไปหน้าต่าง <b>BENTO Scene</b></span><img src="img/steps/s15/s15-lg-16-to-scene.webp" alt="หัวหน้าต่าง BENTO Scene เลข 16"></li>
-<li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span><img src="img/steps/s15/s15-lg-17-mission.webp" alt="แท็บภารกิจ เลข 17 และปุ่มเริ่มของแถวภารกิจ เลข 18"></li>
-<li><span>ใน <b>BENTO Scene</b> แถว <b>คนติดในห้องแช่แข็ง</b> กด <b>เริ่ม</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span><img src="img/steps/s15/s15-lg-17-mission.webp" alt="แท็บภารกิจ เลข 17"></li>
+<li><span>ใน <b>BENTO Scene</b> แถว <b>คนติดในห้องแช่แข็ง</b> กด <b>เริ่ม</b></span><img src="img/steps/s15/s15-lg-18-start.webp" alt="ปุ่ม เริ่ม ของแถวคนติดในห้องแช่แข็ง เลข 18"></li>
 </ol>
 </div>
 
 <div class="play"><div class="see"><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>ผ่าน</b> (Scene ก่อเหตุให้เอง)</div>
-<div class="credit">ภาพจาก BENTO Scene ภาพขั้น 17–18 ถ่ายที่ระบบศูนย์ข้อมูล ปุ่มอยู่ที่เดียวกัน</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 เลื่อนรายการภารกิจลงจนเจอแถวนี้</div></div>
 
 ---
 
@@ -807,10 +836,10 @@ Embedded Systems Integration คาบ 15 จาก 15
 <li><span>ใน <b>BENTO Scene</b> การ์ดภารกิจ กด <b>ตรวจอีกครั้ง</b></span><img src="img/steps/s15/s15-lg-23-again.webp" alt="ปุ่ม ตรวจอีกครั้ง บนการ์ดภารกิจ เลข 23"></li>
 </ol>
 </div>
-<div class="shot"><img src="img/course/s15-man-trap-edit.webp" alt="การ์ดภารกิจขึ้น Fail เพราะไม่มี man_trap_FZ2" style="max-height:150px;filter:none"></div>
+<div class="shot"><img src="img/steps/s15/s15-cold-fail.webp" alt="การ์ดภารกิจขึ้น ไม่ผ่าน เพราะไม่มี man_trap_FZ2" style="max-height:150px;filter:none"></div>
 
 <div class="play"><div class="see"><b>ควรเห็น</b> การ์ดขึ้น <b>ไม่ผ่าน</b> และบอกว่าไม่มี <code>man_trap_FZ2</code> แบบภาพล่าง</div>
-<div class="credit">ภาพปุ่มจากระบบถังน้ำ ภาพผล Fail จาก Scene ภาษาอังกฤษใน Emulator</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 ก่อนกด การ์ดยังเป็นผลรอบก่อน</div></div>
 
 ---
 
@@ -847,10 +876,10 @@ Embedded Systems Integration คาบ 15 จาก 15
 <li><span>ใน <b>BENTO Scene</b> การ์ดภารกิจ กด <b>ตรวจอีกครั้ง</b></span><img src="img/steps/s15/s15-lg-28-again.webp" alt="ปุ่ม ตรวจอีกครั้ง บนการ์ดภารกิจ เลข 28"></li>
 </ol>
 </div>
-<div class="shot"><img src="img/course/s15-man-trap-unchanged.webp" alt="การ์ดภารกิจขึ้น Pass" style="max-height:150px;filter:none"></div>
+<div class="shot"><img src="img/steps/s15/s15-cold-pass.webp" alt="การ์ดภารกิจขึ้น ผ่าน" style="max-height:150px;filter:none"></div>
 
 <div class="play"><div class="see"><b>ควรเห็น</b> การ์ดขึ้น <b>ผ่าน</b> เหมือนรอบแรก แบบภาพล่าง</div>
-<div class="credit">ภาพปุ่มจากระบบถังน้ำ ภาพผล Pass จาก Scene ภาษาอังกฤษใน Emulator</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 ก่อนกด การ์ดยังเป็นผลรอบก่อน</div></div>
 
 ---
 
@@ -858,10 +887,10 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="tip" style="font-size:.72em">ต่อจากคาบ 10 หน้า "กิจกรรม 1 ขั้น 3: ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร" ที่เราแก้กับ <code>hmi-pos-scene-basic</code> วันนี้ซ้อมวิธีเดียวกันเป็นแก้สดจับเวลา 2 นาที บนจอของสายเรา</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้วยังขึ้น <b>ผ่าน</b> แปลว่าบอร์ดยังรันโค้ดเก่า กด <b>Program to Device</b> ใหม่ก่อนกด <b>ตรวจอีกครั้ง</b></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ถ้าแก้แล้วยังเห็น <b>ผ่าน</b> แบบภาพล่าง แปลว่าบอร์ดยังรันโค้ดเก่า ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ใหม่ก่อนกด <b>ตรวจอีกครั้ง</b></div>
 
-<div class="shot"><img src="img/steps/s15/s15-crop-pass-zoom.webp" alt="การ์ดภารกิจของ Scene ขึ้น Pass every check held in 0.1 s" style="max-height:100px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ)</div>
+<div class="shot"><img src="img/steps/s15/s15-cold-pass.webp" alt="ถ้าแก้แล้วยังเห็นการ์ดขึ้น ผ่าน แปลว่าบอร์ดรันโค้ดเก่า" style="max-height:100px"></div>
+<div class="credit">เห็นแบบนี้หลังแก้เป็น FZ3 = บอร์ดยังรันโค้ดเก่า (BENTO Scene 0.7.4)</div>
 
 ---
 
@@ -871,7 +900,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 | สาย | ตัวอย่าง (basic) | ภารกิจ | ผลที่โค้ชรัน |
 |---|---|---|---|
-| ห้องเย็น | `hmi-logistics-scene-basic` | `man_trap` | ผ่าน และเมื่อแก้ `man_trap_FZ2`→`man_trap_FZ3` (บรรทัด 554) ไม่ผ่าน |
+| ห้องเย็น | `hmi-logistics-scene-basic` | `man_trap` | ผ่าน และเมื่อแก้ `man_trap_FZ2`→`man_trap_FZ3` (บรรทัด 554 ก่อนวาง หลังวาง 5 บรรทัดเป็น 553) ไม่ผ่าน |
 | ร้านค้า | `hmi-pos-scene-basic` | `fridge_door` | ผ่าน และเมื่อแก้ `fridge_door_open`→`fridge_door_opn` (บรรทัด 394) ไม่ผ่าน |
 | โรงงาน | `hmi-industry-scene-basic` (เปิดด้วยลิงก์) | `air_low` | ผ่าน และเมื่อแก้ `air_low`→`air_lo` (บรรทัด 105) ไม่ผ่าน |
 | อาคาร | `hmi-building-scene-basic` | `server_room_hot` | ผ่าน และเมื่อแก้ `srv_temp_high`→`srv_temp_hi` (บรรทัด 812) ไม่ผ่าน |
@@ -893,7 +922,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="tip">ภารกิจอื่นและตัวอย่างระดับ mid และ pro โค้ชเฉลยบนจอ ห้ามบอกว่าผ่านหรือไม่ผ่านล่วงหน้า ชื่อเดียวกันมีหลายที่ในไฟล์ แก้เฉพาะบรรทัดในตาราง</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้วยังผ่าน ตรวจว่าแก้บรรทัดที่บอกในตาราง ไม่ใช่ชื่อเดียวกันที่อื่น แล้วกด <b>Program to Device</b> ใหม่ก่อนกด <b>เริ่ม</b></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้วยังผ่าน ตรวจว่าแก้บรรทัดที่บอกในตาราง ไม่ใช่ชื่อเดียวกันที่อื่น แล้วกด <b>Program to Device</b> ใหม่ก่อนกด <b>ตรวจอีกครั้ง</b></div>
 
 <div class="shot"><img src="img/steps/s15/s15-crop-pass-rows.webp" alt="ผลภารกิจของ Scene ขึ้นผ่าน พร้อมข้อที่ตรวจ" style="max-height:230px"></div>
 <div class="credit">ภาพจาก BENTO Scene</div>
@@ -909,8 +938,8 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 | ถ้า… | ทำแบบนี้ |
 |---|---|
-| Wi-Fi ห้องล่ม | ① ในไฟล์ reTerminal ตั้ง `BROKER = ""` (และ `PLC_HOST = ""` ถ้าไฟล์อ่าน PLC) ② กด **Program to Device** ลง reTerminal ③ ป้ายขึ้น SIM สีเหลือง `SIM  Set SCENE_IP first` จอวิ่งด้วยค่าจำลอง สาธิตตรรกะ แล้วเปิดคลิปสำรอง |
-| reTerminal ไม่ติด | บอร์ดมีปัญหา: กด **Run on Emulator** กับไฟล์เดียวกัน |
+| Wi-Fi ห้องล่ม | ทำ 3 ขั้นในหน้าถัดไป |
+| reTerminal ไม่ติด | บอร์ดมีปัญหา: ใน **BENTO IDE** เลือกบอร์ด **BENTO RPi (reTerminal)** แล้วกด **Run on Emulator** กับไฟล์เดียวกัน |
 | Eva Kit ไม่ส่ง | ใช้ลูกบิดหรือค่าจำลอง แล้วบอกกรรมการ |
 | แก้สดแล้ว error | กลับ `v_ok` อ่าน error 1 บรรทัด บอกว่าจะแก้อย่างไร |
 | ตื่นเต้นจนลืม | ดูการ์ด 5 ช่วง ①–⑤ |
@@ -920,20 +949,37 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 </div>
 <div>
-<div class="shot"><img src="img/course/s14-sim-fallback.webp" alt="BENTO IDE ไฟล์ reTerminal เลข 1 บรรทัด BROKER และ PLC_HOST เป็นค่าว่าง เลข 2 ปุ่ม Run on Emulator เลข 3 ป้าย SIM Set SCENE_IP first บนจอจำลองที่ยังวิ่ง" style="max-height:230px"></div>
-<div class="credit">ภาพจาก BENTO Emulator ไฟล์สายเครื่องจักร ไม่ใช่สายเรา ② ในภาพคือปุ่มรันบน Emulator (แถว reTerminal ไม่ติด) บน reTerminal จริงกด <b>Program to Device</b> ③ ป้าย SIM ขึ้นเหมือนกันบนบอร์ดจริง</div>
 <div class="duo" style="gap:8px">
-<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอขึ้นป้าย SIM NO BROKER" style="max-height:90px"><figcaption>ป้าย SIM สีเหลือง <code>hmi-security-scene-basic</code></figcaption></figure>
-<figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ถอยห่างแล้วรีเซ็ต" style="max-height:90px"><figcaption>broker กลับมา ต่อใหม่เอง <code>aiot-s12-03-reconnect-backoff</code></figcaption></figure>
+<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอขึ้นป้าย SIM NO BROKER" style="max-height:120px"><figcaption>ป้าย SIM สีเหลือง <code>hmi-security-scene-basic</code></figcaption></figure>
+<figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ถอยห่างแล้วรีเซ็ต" style="max-height:120px"><figcaption>broker กลับมา ต่อใหม่เอง <code>aiot-s12-03-reconnect-backoff</code></figcaption></figure>
 </div>
 </div>
 </div>
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ของพังตอนถึงคิว: Wi-Fi ห้องล่ม
+
+<div class="play sbs">
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> ไฟล์ reTerminal ตั้ง <code>BROKER = ""</code> (ไฟล์ที่อ่าน PLC ตั้ง <code>PLC_HOST = ""</code> ด้วย)</span><img src="img/steps/s15/s15-w-1-broker.webp" alt="บรรทัด BROKER และ PLC_HOST เป็นค่าว่าง เลข 1"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ลง reTerminal</span><img src="img/steps/s15/s15-w-2-program.webp" alt="ปุ่ม Program to Device เลข 2"></li>
+<li><span>ที่จอ <b>reTerminal</b> ชี้ป้าย <code>SIM  Set SCENE_IP first</code> แล้วสาธิตตรรกะต่อ จากนั้นเปิดคลิปสำรอง</span><img src="img/steps/s15/s15-w-3-sim.webp" alt="ป้าย SIM Set SCENE_IP first เลข 3"></li>
+</ol>
+</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> จอยังวิ่งด้วยค่าจำลอง และป้ายบอกว่าเป็น SIM</div><div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator ไฟล์สายเครื่องจักร ไม่ใช่สายเรา</div></div>
+
+---
+
 ## ของพังตอนถึงคิว ทำอย่างไร (ต่อ)
 
-<div class="tip" style="font-size:.72em"><b>reTerminal ที่ยังไม่เคยจับคู่</b> ทำตามหน้า "กิจกรรม 1 ขั้น 2: จับคู่ reTerminal กับ BENTO IDE ด้วย PIN" ของคาบ 6 ก่อน (PIN จากการ์ดใน IDE ใส่ที่ <b>Settings</b> › <b>BENTO IDE</b> ตอบ <b>Yes</b> ที่ <b>Is this your board?</b>)</div>
+<div class="tip" style="font-size:.72em"><b>reTerminal ที่ยังไม่เคยจับคู่กับ BENTO IDE</b> ทำ 4 ขั้นในหน้าถัดไป</div>
 
 <div class="rule" style="font-size:.86em">ของพังกลางทางได้ ขอให้จอบอกได้ว่าพังตรงไหน แล้วสาธิตต่อ ทำตามลำดับที่ซ้อมในคาบ 14</div>
 
@@ -942,9 +988,29 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 ---
 
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ของพังตอนถึงคิว: จับคู่ reTerminal ด้วย PIN
+
+<div class="play sbs">
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> เลือกบอร์ด BENTO RPi แล้วกด <b>Program to Device</b> (หน้าต่าง PIN ขึ้น)</span><img src="img/steps/s15/s15-rt-1-program.webp" alt="ปุ่ม Program to Device เลข 1"></li>
+<li><span>ที่จอ <b>reTerminal</b> หน้า <b>Settings</b> › <b>BENTO IDE</b> พิมพ์ PIN 6 หลักที่ IDE แสดง</span><img src="img/steps/s15/s15-rt-2-pin.webp" alt="ช่องใส่ PIN บนจอ reTerminal เลข 2"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Is this your board?</b> กด <b>Yes</b></span><img src="img/steps/s15/s15-rt-3-yes.webp" alt="ปุ่ม Yes เลข 3"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s15/s15-rt-4-ok.webp" alt="ปุ่ม OK เลข 4"></li>
+</ol>
+</div>
+
+<div class="play"><div class="see"><b>ควรเห็น</b> โปรแกรมรันบน reTerminal ครั้งต่อไปไม่ถาม PIN อีก</div><div class="credit">ภาพจาก BENTO IDE และจอ reTerminal (ปิดเลข PIN ด้วยกล่องทึบ)</div></div>
+
+---
+
 <!-- _class: sec -->
 
-<div class="when">0:10 ใช้เวลา 56 นาที</div>
+<div class="when">นาฬิกางาน 0:10 (ชม.:นาที) ใช้เวลา 56 นาที</div>
 
 # สาธิตชุดที่ 1
 
@@ -966,7 +1032,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <!-- _class: sec -->
 
-<div class="when">1:16 ใช้เวลา 48 นาที</div>
+<div class="when">นาฬิกางาน 1:16 (ชม.:นาที) ใช้เวลา 48 นาที</div>
 
 # สาธิตชุดที่ 2
 
@@ -1068,14 +1134,21 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 ---
 
+
 ## ผสมจริง + จำลอง ขั้น E และโบรกเกอร์ห้องเรียน broker.bentoedge.com (ต่อ โบรกเกอร์ห้องเรียน)
 
-<div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> รู้ว่าวันสาธิตระบบต่อ broker ตัวไหน<br><b>ทำ:</b> รันไฟล์ของเรา แล้วดูว่าข้อความขึ้นที่ไหน: แผง <b>ข้อความ MQTT</b> ของ Scene (เปิด <b>แผงช่าง</b> ก่อน) คือ broker ของ Scene ตัวรับ MQTT Explorer ที่ Subscribe <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code> ตามคาบ 5 หน้า "ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com" คือโบรกเกอร์ห้องเรียน · ไฟล์ที่มีรหัสผ่าน (เช่นไฟล์ reTerminal ที่ต้องใส่ <code>CLASS_PASSWORD</code> เพราะแป้นบนจอยังพิมพ์ไม่ได้) ห้ามฉายหรือส่ง ส่งสำเนาที่แก้กลับเป็นตัวยึดเดิม<br><b>ผ่านเมื่อ:</b> ไม่มีรหัสผ่านปรากฏบนจอหรือในไฟล์ที่ส่งกรรมการ</div>
+<div class="play sbs">
+<ol class="steps">
+<li><span>รันไฟล์ของเรา แล้วใน <b>BENTO Scene</b> กด <b>แผงช่าง</b> ดูแผง <b>ข้อความ MQTT</b> ขึ้นที่นี่ = broker ของ Scene</span><img src="img/steps/s15/s15-br-1-tech.webp" alt="ปุ่ม แผงช่าง บนแถบบนของ Scene เลข 1"></li>
+<li><span>ใน <b>MQTT Explorer</b> ดูใต้ <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> ที่ Subscribe ไว้ตาม<a href="esi-s05.html" target="_blank">สไลด์คาบ 5</a> ขึ้นที่นี่ = โบรกเกอร์ห้องเรียน</span><img src="img/steps/s15/s15-br-2-explorer.webp" alt="ต้นไม้หัวข้อใน MQTT Explorer ใต้ bento เลข 2"></li>
+</ol>
+</div>
+
+<div class="rule" style="font-size:.7em">ไฟล์ที่มีรหัสผ่าน (เช่นไฟล์ reTerminal ที่ต้องใส่ <code>CLASS_PASSWORD</code>) ห้ามฉายหรือส่ง ส่งสำเนาที่แก้กลับเป็นตัวยึดเดิม <b>ผ่านเมื่อ:</b> ไม่มีรหัสผ่านบนจอหรือในไฟล์ที่ส่งกรรมการ</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่ขึ้นทั้งสองที่ ไฟล์ยังไม่รัน หรือ topic อยู่นอกพื้นที่ของเรา (ดูกล่อง "ถ้าไม่เห็นแบบนี้" ของหน้าคาบ 5 เดียวกัน)</div>
 
-<div class="shot"><img src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT ของ Scene คอลัมน์ที่มา และแท็บกรอง ทั้งหมด บอร์ด Scene" style="max-height:130px"></div>
-<div class="credit">ภาพจาก BENTO Scene</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 และ MQTT Explorer (ปิดชื่อด้วยกล่องทึบ) ข้อความในภาพเป็นตัวอย่างทดสอบ</div>
 
 ---
 

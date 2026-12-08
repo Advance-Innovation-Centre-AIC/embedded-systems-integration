@@ -8,7 +8,6 @@
 </g>
 <g stroke="#455a64" stroke-width="3" fill="none"><path d="M134 94 H153"/><path d="M289 94 H309"/><path d="M445 94 H464"/></g>
 <g fill="#455a64"><path d="M147 88 L155 94 L147 100z"/><path d="M303 88 L311 94 L303 100z"/><path d="M458 88 L466 94 L458 100z"/></g>
-<g><animateMotion dur="4s" repeatCount="indefinite" path="M67 152 H533"/><circle r="7" fill="#f9a825"/></g>
 <text x="2" y="186" font-size="14" font-weight="700" fill="#124e78">โหมดที่ใช้ (เขียน 1 ชื่อ ตามการ์ดในตัวช่วยตั้งค่า)</text>
 <g font-size="13" text-anchor="middle">
 <rect x="2" y="196" width="200" height="30" rx="15" fill="#fff" stroke="#124e78" stroke-width="2"/><text x="102" y="216" fill="#124e78">Emulator บนเครื่องเดียวกัน</text>
@@ -20,4 +19,4 @@
 <rect x="2" y="268" width="90" height="28" rx="6" fill="#eceff1" stroke="#78909c"/><text x="47" y="287" fill="#37474f">บอร์ด</text>
 <rect x="102" y="268" width="150" height="28" rx="6" fill="#eceff1" stroke="#78909c"/><text x="150" y="287" fill="#37474f">Scene</text><rect x="178" y="273" width="66" height="18" rx="9" fill="#5e35b1"/><text x="211" y="287" font-size="12" fill="#fff">จำลอง</text>
 </g>
-<circle cx="585" cy="20" r="15" fill="#e65100" stroke="#fff" stroke-width="3"/><text x="585" y="26" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">2</text><circle cx="470" cy="210" r="15" fill="#e65100" stroke="#fff" stroke-width="3"/><text x="470" y="216" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">3</text></g></svg>
+<circle cx="585" cy="20" r="15" fill="#e65100" stroke="#fff" stroke-width="3"/><text x="585" y="26" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">2</text><circle cx="556" cy="211" r="15" fill="#e65100" stroke="#fff" stroke-width="3"/><text x="556" y="217" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">3</text></g></svg>
