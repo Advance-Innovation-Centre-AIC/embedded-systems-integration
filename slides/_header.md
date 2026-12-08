@@ -112,6 +112,9 @@ section .files .hw ~ .f a { color:#6d4c41; }
 /* ---- v2: ภาพหน้าจอจริง ลองเล่น และแอนิเมชัน ---- */
 .shot { margin:.2em 0; } .shot img { display:block; margin:0 auto; border-radius:10px; border:1px solid #cfd8dc; filter:drop-shadow(0 4px 14px rgba(0,0,0,.28)); }
 .shot.fit img { max-height:380px; } .shot.tall img { max-height:440px; }
+.dots { margin:.35em 0 0; padding:.3em .7em; background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; font-size:.72em; line-height:1.34; }
+.dots p { margin:.22em 0; } .dots code { background:#263238; color:#ffe082; border-radius:4px; padding:0 .3em; font-size:.92em; }
+.dots strong { color:#e65100; }
 .fig { text-align:center; } .fig img, .fig svg { max-height:360px; filter:none; }
 .credit { font-size:.46em; color:#78909c; text-align:right; margin-top:.2em; }
 .play { display:grid; grid-template-columns:1.25fr 1fr; gap:22px; align-items:start; }

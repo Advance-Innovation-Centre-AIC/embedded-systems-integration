@@ -120,6 +120,9 @@ section .files .hw ~ .f a { color:#6d4c41; }
 .play .steps li { counter-increment:st; display:flex; gap:10px; margin:.32em 0; }
 .play .steps li::before { content:counter(st); flex:0 0 1.5em; height:1.5em; border-radius:50%; background:#124e78; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.85em; }
 .play .see { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin-top:.4em; font-size:.78em; }
+.dots { margin:.35em 0 0; padding:.3em .7em; background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; font-size:.72em; line-height:1.34; }
+.dots p { margin:.22em 0; } .dots code { background:#263238; color:#ffe082; border-radius:4px; padding:0 .3em; font-size:.92em; }
+.dots strong { color:#e65100; }
 .duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
 .duo figure, .trio figure { margin:0; } .duo img, .trio img { border-radius:8px; border:1px solid #cfd8dc; filter:none; width:100%; max-height:300px; object-fit:contain; background:#0d1117; }
 .five { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; } .five figure { margin:0; } .five img { border-radius:8px; border:1px solid #cfd8dc; filter:none; width:100%; max-height:118px; object-fit:contain; background:#0d1117; } .five figcaption { font-size:.6em; line-height:1.28; } .five code { font-size:.8em; word-break:break-all; }

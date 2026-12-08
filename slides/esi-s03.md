@@ -123,6 +123,9 @@ section .files .hw ~ .f a { color:#6d4c41; }
 .use { font-size:.78em; margin:.25em 0 .1em; color:#124e78; }
 .fb { background:#fff8e1; border-left:6px solid #ff9f1c; border-radius:8px; padding:.2em .6em; margin-top:.5em; font-size:.68em; }
 .play .see { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin-top:.4em; font-size:.78em; }
+.dots { margin:.35em 0 0; padding:.3em .7em; background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; font-size:.72em; line-height:1.34; }
+.dots p { margin:.22em 0; } .dots code { background:#263238; color:#ffe082; border-radius:4px; padding:0 .3em; font-size:.92em; }
+.dots strong { color:#e65100; }
 .duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
 .duo figure, .trio figure { margin:0; } .duo img, .trio img { border-radius:8px; border:1px solid #cfd8dc; filter:none; width:100%; max-height:300px; object-fit:contain; background:#0d1117; }
 figcaption { font-size:.52em; color:#546e7a; line-height:1.3; margin-top:.25em; }
