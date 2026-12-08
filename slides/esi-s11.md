@@ -234,7 +234,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 ## วันนี้ทำอะไร: วางบอร์ดใน Scene ดูค่าสด แล้วรวมเป็นต้นแบบ v0 (ต่อ 2) (ต่อ)
 
-<div class="no" style="font-size:.6em">ทุกคนมี Eva Kit และ reTerminal: กิจกรรม 2 (3/4) และ (4/4) ทำบน Eva Kit ด้วย Program to Device กิจกรรม 1 และ 2 (2/4) ทำบน BENTO Emulator บอร์ดมีปัญหา: Run on Emulator ได้ทุกขั้น ขั้นที่รับค่า Eva Kit บน reTerminal จริงโค้ชสาธิตเท่านั้น (ไม่มีภาพสำรอง มีภาพ Emulator ของป้าย "Eva: ข้อมูลขาด" ในกิจกรรม 3 หน้า 4/4) Eva Kit ไม่มี Modbus (ใช้ MQTT) ใบงาน sessions/s11-scene-integration/README.md ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย <b>การบ้าน (ไม่อยู่ในเวลาในห้อง):</b> สนามของฉัน ความสามารถเพิ่มเติม และผสมจริง + จำลอง ขั้น B</div>
+<div class="no" style="font-size:.6em">ทุกคนมี Eva Kit และ reTerminal: กิจกรรม 2 (3/4) และ (4/4) ทำบน Eva Kit ด้วย Program to Device กิจกรรม 1 ทำบน BENTO Emulator ต่อ Scene บนเครื่องเดียวกัน กิจกรรม 2 (2/4) และกิจกรรม 3 (4/4) ลงบอร์ดได้เองด้วย Program to Device บอร์ดมีปัญหา: Run on Emulator ได้ทุกขั้น ขั้นที่รับค่า Eva Kit บน reTerminal จริงโค้ชสาธิตเท่านั้น (ไม่มีภาพสำรอง มีภาพ Emulator ของป้าย "Eva: ข้อมูลขาด" ในกิจกรรม 3 หน้า 4/4) Eva Kit ไม่มี Modbus (ใช้ MQTT) ใบงาน sessions/s11-scene-integration/README.md ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย <b>การบ้าน (ไม่อยู่ในเวลาในห้อง):</b> สนามของฉัน ความสามารถเพิ่มเติม และผสมจริง + จำลอง ขั้น B</div>
 
 ---
 
@@ -326,6 +326,9 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> กิจกรรม 1 ใช้โหมด 1 อย่างเดียว อย่ากด <b>จับคู่ BENTO IDE</b> ในแผง <b>แชร์และจับคู่</b> ถ้าจับคู่ ตัวอย่างจะส่งไปใต้ <code>esi/dev/&lt;ชื่อ&gt;/</code> แต่ชิ้นในไฟล์นี้ฟัง <code>esi/eva1/state</code> กับ <code>esi/rt1/state</code> จึงค้าง 0</div>
 
 ---
+<!-- emu-ok: b โหมด 1 ของ Scene สอนบน Emulator ที่อยู่เครื่องเดียวกับ Scene -->
+<!-- coach: เส้นทางบอร์ดจริงเข้า Scene มากับ Scene 0.7.4 -->
+
 ## กิจกรรม 1 (3/5) รันตัวอย่าง Eva Kit บน Emulator แล้วหมุนลูกบิด
 
 <div class="play" style="display:block">
@@ -359,6 +362,9 @@ Embedded Systems Integration คาบ 11 / 15
 </div>
 
 ---
+<!-- emu-ok: b โหมด 1 ของ Scene สอนบน Emulator ที่อยู่เครื่องเดียวกับ Scene -->
+<!-- coach: เส้นทางบอร์ดจริงเข้า Scene มากับ Scene 0.7.4 -->
+
 ## กิจกรรม 1 (4/5) รันตัวอย่าง reTerminal กด F1 แล้วดูช่อง ที่มา
 
 <div class="play" style="display:block">
@@ -460,7 +466,7 @@ link_id = None if mqtt.paired() else CLIENT   # จับคู่แล้ว N
 <ol class="steps">
 <li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วใน BENTO IDE กด <b>Examples</b> แล้วค้น <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> (หรือกดลิงก์นี้) แล้วกด <b>Open in Python</b></span></li>
 <li><span>พิมพ์ <code>USERNAME</code> กับ <code>PASSWORD</code> ของบัญชีห้องเรียนที่บรรทัด 21–22 (ชื่อจากหน้า /me รหัสจากบัตร) หลังรันให้คืนเป็นข้อความเดิมก่อนบันทึกหรือส่งงาน</span></li>
-<li><span>กด <b>Run on Emulator</b></span></li>
+<li><span>กด <b>Program to Device</b> ลง Eva Kit แล้วดูผลบนจอบอร์ด (บอร์ดมีปัญหา: กด <b>Run on Emulator</b>)</span></li>
 </ol>
 </div>
 </div>
@@ -671,7 +677,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <ol class="steps" style="font-size:.9em">
 <li><span>จดทุกบรรทัดที่มี <code>publish(</code> <code>subscribe(</code> <code>client_id=</code> <code>PLC_PORT</code> ลงตารางข้อ 2 ของใบงาน dt-4</span></li>
 <li><span>เทียบกติกา 7 ข้อทีละแถว ติ๊กผ่านหรือไม่ผ่าน</span></li>
-<li><span>เขียนชื่อใหม่ทุกตัวที่ไม่ผ่าน ตามหน้า "สัญญาหัวข้อของ v0: ทุกสายรูปเดียวกัน" (ทวนวิธีจาก <code>aiot-s10-01-topic-design</code> และ <code>aiot-s10-02-payload-shape</code> กด <b>Run on Emulator</b>)</span></li>
+<li><span>เขียนชื่อใหม่ทุกตัวที่ไม่ผ่าน ตามหน้า "สัญญาหัวข้อของ v0: ทุกสายรูปเดียวกัน" (ทวนวิธีจาก <code>aiot-s10-01-topic-design</code> และ <code>aiot-s10-02-payload-shape</code> กด <b>Program to Device</b> ลง Eva Kit บอร์ดมีปัญหา: <b>Run on Emulator</b>)</span></li>
 <li><span>นับความยาว client id ทีละตัวอักษร</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ตาราง topic ครบทุกหัวข้อที่โค้ดใช้ ทุกแถวติ๊กผ่าน 7 กติกา <b>ผ่านเมื่อ</b> โค้ชสุ่มชี้ 2 แถวแล้วบอกได้ว่าใครส่ง ใครรับ</div>
@@ -681,33 +687,33 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ---
 
-## กิจกรรม 2 (2/4) ส่งค่าลูกบิดบน Emulator
+## กิจกรรม 2 (2/4) ส่งค่าลูกบิดจาก Eva Kit (ยังไม่ต่อ Scene)
 
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ aiot-s10-08 อ่านค่าจากลูกบิดแล้วส่งออก" style="max-height:250px"></div>
-<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board" target="_blank">aiot-s10-08-real-sensor-leaves-the-board</a> ต้นแบบของไฟล์เรา ลูกบิดมีบน Eva Kit เท่านั้น</div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board" target="_blank">aiot-s10-08-real-sensor-leaves-the-board</a> ต้นแบบของไฟล์เรา</div>
 </div>
 <div>
 <div class="think" style="font-size:.7em"><b>ทาย</b> หมุนลูกบิดเกิน 85 แล้วแตะรับทราบ สถานะบนจอจะเขียนว่าอะไร</div>
 <ol class="steps">
 <li><span>เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank"><code>s11_eva_field_node.py</code></a> คัดลอกทั้งไฟล์ไปวางแทนโค้ดในแท็บ <b>Python</b> ของ IDE แล้วแก้ส่วน 1 (<code>DEVICE</code> <code>VALUE_KEY</code> <code>VALUE_TH</code> <code>UNIT</code> และเกณฑ์) ตามสาย</span></li>
-<li><span>เลือกบอร์ด <b>PSoC Edge Eval Kit</b> ไม่ต้องวาง 5 บรรทัด แล้วกด <b>Run on Emulator</b></span></li>
-<li><span>หมุน POTEN ที่แผง <b>Virtual Hardware Console</b> ให้เกิน 70 แล้วเกิน 85</span></li>
+<li><span>กด <b>Program to Device</b> ลง Eva Kit ไม่ต้องวาง 5 บรรทัด (บอร์ดมีปัญหา: เลือก <b>PSoC Edge Eval Kit</b> แล้วกด <b>Run on Emulator</b>)</span></li>
+<li><span>หมุนลูกบิด POTEN ให้เกิน 70 แล้วเกิน 85 (บอร์ดมีปัญหา: หมุนที่แผง <b>Virtual Hardware Console</b>)</span></li>
 <li><span>แตะ <b>รับทราบเตือน</b> บนจอ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้ายมุมขวาบนเป็น <b>SIM</b> (ไม่ต่อ Scene) เลขใหญ่ตามลูกบิด สถานะ <b>ปกติ</b> → <b>เฝ้าระวัง</b> → <b>อันตราย</b> หลังแตะรับทราบขึ้น "อันตราย (รับทราบแล้ว)" <b>ผ่านเมื่อ</b> บอกได้ว่า telemetry ของเราคือ <code>&lt;PREFIX&gt;dev/&lt;ชื่อ&gt;/telemetry</code> (อ่านจากบรรทัดบนจอ)</div>
+<div class="see"><b>ควรเห็น</b> ป้ายมุมขวาบนเป็น <b>SIM</b> (ไม่ต่อ Scene) เลขใหญ่ตามลูกบิด สถานะ <b>ปกติ</b> → <b>เฝ้าระวัง</b> → <b>อันตราย</b> หลังแตะรับทราบขึ้น "อันตราย (รับทราบแล้ว)" <b>ผ่านเมื่อ</b> บอกได้ว่า telemetry ของเราคือ <code>&lt;PREFIX&gt;dev/&lt;ชื่อ&gt;/telemetry</code></div>
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีลูกบิดในแผง แปลว่าเลือกบอร์ดผิด ต้องเป็น <b>PSoC Edge Eval Kit</b> (reTerminal ไม่มีลูกบิด)</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีลูกบิด แปลว่าเลือกบอร์ดผิด ต้องเป็น <b>PSoC Edge Eval Kit</b> (reTerminal ไม่มีลูกบิด)</div>
 
 ---
 
 ## กิจกรรม 2 (3/4) จับคู่ Eva Kit กับ Scene
 
 <p style="font-size:.64em;margin:.1em 0"><b>เปลี่ยนทาง</b> กิจกรรม 1 ใช้โหมด 1 ไม่จับคู่ ตั้งแต่หน้านี้ใช้ <b>แชร์และจับคู่</b> บอร์ดหรือ Emulator ที่จับคู่แล้วส่งใต้ <code>&lt;PREFIX&gt;dev/&lt;ชื่อที่จับคู่&gt;/</code> (ไฟล์กิจกรรม 1 คือ <code>esi/dev/&lt;ชื่อ&gt;/</code>) ชิ้นที่วางใน Scene 0.7.3 จึงค้าง 0 ค่าของหน้านี้ดูที่แผงข้อความ MQTT</p>
-<p style="font-size:.66em;margin:.1em 0"><b>ก่อนเริ่ม</b> Eva Kit ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊กแล้ว (การ์ด <b>Wi-Fi Setting</b> บนจอบอร์ด) ป้ายใต้แถบบนของ Scene เขียน <b>แชร์แล้ว</b> บอร์ดมีปัญหา: Run on Emulator ตามหน้า "กิจกรรม 2 (2/4) ส่งค่าลูกบิดบน Emulator" แล้วใช้ผลจากหน้านั้น"</p>
+<p style="font-size:.66em;margin:.1em 0"><b>ก่อนเริ่ม</b> Eva Kit ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊กแล้ว (การ์ด <b>Wi-Fi Setting</b> บนจอบอร์ด) ป้ายใต้แถบบนของ Scene เขียน <b>แชร์แล้ว</b> บอร์ดมีปัญหา: Run on Emulator ตามหน้า "กิจกรรม 2 (2/4) ส่งค่าลูกบิดจาก Eva Kit" แล้วใช้ผลจากหน้านั้น"</p>
 
 ---
 
@@ -839,7 +845,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> วางผิดที่ (ในช่วงที่ HMI Studio เขียน) โค้ดหายตอนเปิดโปรเจกต์ซ้ำ ให้วางใหม่เหนือ <code>while True:</code> ของลูปหลักเท่านั้น</div>
 
 ---
-## กิจกรรม 3 (4/4) ลองใน Emulator แล้วดูโค้ชสาธิตบนบอร์ดจริง
+## กิจกรรม 3 (4/4) ลงบอร์ด reTerminal แล้วดูโค้ชสาธิตรับค่าจาก Eva Kit
 
 <div class="play">
 <div>
@@ -849,15 +855,15 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 <div>
 <ol class="steps">
 <li><span>แก้ <code>EVA_XY</code> ให้ป้าย Eva อยู่ที่ว่างของจอ (เครื่องจักร <code>(640, 130)</code>, บ้านพักผู้สูงอายุ <code>(280, 14)</code>)</span></li>
-<li><span>เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> แล้วกด <b>Run on Emulator</b></span></li>
-<li><span>กด <b>F1</b> ในแผง <b>Virtual Hardware Console</b> (แถว USER BUTTONS) ป้าย Eva ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" แปลว่า F1 ทำงานแล้ว</span></li>
+<li><span>กด <b>Program to Device</b> ลง reTerminal (จับคู่ PIN ไว้แล้วในหน้า "กิจกรรม 3 (2/4)") บอร์ดมีปัญหา: เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> แล้วกด <b>Run on Emulator</b></span></li>
+<li><span>กด <b>F1</b> บน reTerminal ป้าย Eva ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" แปลว่า F1 ทำงานแล้ว (บอร์ดมีปัญหา: กด <b>F1</b> ในแผง <b>Virtual Hardware Console</b> แถว USER BUTTONS)</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ป้ายขึ้นตามภาพและไฟล์ link ไม่มีบรรทัดแดง</div>
 </div>
 </div>
 
 ---
-## กิจกรรม 3 (4/4) ลองใน Emulator แล้วดูโค้ชสาธิตบนบอร์ดจริง (ต่อ)
+## กิจกรรม 3 (4/4) ลงบอร์ด reTerminal แล้วดูโค้ชสาธิตรับค่าจาก Eva Kit (ต่อ)
 
 <div class="play">
 <div>
@@ -985,7 +991,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 </div>
 <div style="font-size:.7em;line-height:1.35">
 <p><b>LVGL ขั้น 9</b> ค่าเดินทาง Eva Kit → reTerminal → Scene ทุกจอต้องบอกได้ว่าค่าที่เห็นยังสดอยู่ไหม ใน <code>ui</code> ทำได้ด้วยป้ายข้อความกับ <code>.color()</code> เปลี่ยนเฉพาะตอนค่าเก่า ห้ามขึ้น 0 ให้ขึ้น "ไม่ทราบ" หรือ "ยังไม่มีข้อมูล / No data yet"</p>
-<p><b>ลอง</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline" target="_blank"><code>aiot-s12-05-hmi-survives-offline</code></a> กด <b>Run on Emulator</b> ลากแถบ แล้วอ่านหัวไฟล์ว่าเส้นฟ้ากับเส้นเขียวต่างกันอย่างไร เทียบกับสิ่งที่จดตอนกด Stop ในกิจกรรม 1</p>
+<p><b>ลอง</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline" target="_blank"><code>aiot-s12-05-hmi-survives-offline</code></a> กด <b>Program to Device</b> ลง Eva Kit (บอร์ดมีปัญหา: <b>Run on Emulator</b>) ลากแถบ แล้วอ่านหัวไฟล์ว่าเส้นฟ้ากับเส้นเขียวต่างกันอย่างไร เทียบกับสิ่งที่จดตอนกด Stop ในกิจกรรม 1</p>
 </div>
 </div>
 
@@ -1013,7 +1019,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) และลองต่อเอง (ต่อ)
 
-<div class="tip"><b>ลองต่อเอง</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-appliances-scene-basic" target="_blank"><code>hmi-appliances-scene-basic</code></a> กด <b>Run on Emulator</b> แล้วดูว่าหน้างานเครื่องใช้ไฟฟ้าส่งค่าอะไรเข้า Scene และวางชิ้นของ Eva Kit ไว้ตรงไหนได้บ้าง</div>
+<div class="tip"><b>ลองต่อเอง</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-appliances-scene-basic" target="_blank"><code>hmi-appliances-scene-basic</code></a> กด <b>Program to Device</b> ลง reTerminal (บอร์ดมีปัญหา: <b>Run on Emulator</b>) แล้วดูว่าหน้างานเครื่องใช้ไฟฟ้าส่งค่าอะไรเข้า Scene และวางชิ้นของ Eva Kit ไว้ตรงไหนได้บ้าง</div>
 
 ---
 
