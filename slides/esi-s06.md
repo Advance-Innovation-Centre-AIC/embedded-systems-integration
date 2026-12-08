@@ -437,7 +437,7 @@ Embedded Systems Integration คาบ 6 จาก 15
 <div class="no">โมดูล <code>ui</code> ที่เราใช้ไม่มี style, flex/grid, lv_timer และการเลือกฟอนต์ ของเหล่านี้อยู่ในหน้าจอของเฟิร์มแวร์ที่เขียนด้วย C วันนี้รู้เป็นแนวคิด มือเราใช้ <code>.color()</code> <code>parent=</code> และลูปที่มี <code>ui.poll()</code></div>
 
 <div class="shot"><img src="img/steps/s06/s06-p11-color-crop.webp" alt="มุมขวาล่างของจอสายบรรจุขวด สายเดินสีเขียว ตัวหนังสือสีแดง OK WARN ALARM และปุ่มส่งสถานะสีเทา" style="max-height:150px"></div>
-<div class="credit">ภาพจาก BENTO Emulator, hmi-industry-scene-basic: สีเขียวและสีแดงมาคู่กับคำ ส่วนปุ่มส่งสถานะเป็นสีเทา</div>
+<div class="credit">ภาพจาก BENTO Emulator, hmi-industry-scene-basic: จอนี้ใช้สีเขียว (สายเดิน) และสีแดง (OK 12) แม้ตอนปกติ จึงยังไม่ตรงหลัก "สีเด่นเฉพาะตอนผิดปกติ" ข้างบน สีมาคู่กับคำเสมอ ส่วนปุ่มส่งสถานะเป็นสีเทา</div>
 
 ---
 
@@ -506,7 +506,7 @@ Embedded Systems Integration คาบ 6 จาก 15
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/course/rt_step2_ide_pin_card_masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE ช่อง PIN ถูกปิดไว้" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ A ขั้น 2: IDE ขึ้น PIN</figcaption></figure>
+<figure><img src="img/steps/s06/s06-p15-pin-card-masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE ช่อง PIN ถูกปิดไว้" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ A ขั้น 2: IDE ขึ้น PIN</figcaption></figure>
 <figure><img src="img/course/rt_step1_settings_bento_ide.webp" alt="จอ reTerminal หน้า Settings BENTO IDE ช่อง PIN from BENTO IDE ว่าง" style="max-height:165px"><figcaption style="font-size:.6em">ภาพ B ขั้น 3: Settings › BENTO IDE</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก BENTO IDE และจอ reTerminal ซ่อน PIN และชื่ออุปกรณ์ด้วยกล่องทึบแล้ว</div>
@@ -612,7 +612,7 @@ def show(w, key, s):  # ข้อความ
 
 <div class="duo">
 <figure><img src="img/steps/s06/s06-pvg-poor.webp" alt="จอ hmi-industry-scene-basic ทุกค่าอยู่บนจอเดียว กรอบ ① ครอบทั้งจอ"><figcaption><b>ก่อน</b> <code>hmi-industry-scene-basic</code> จอเดียวรวมทุกอย่าง ถ้ามีเรื่องผิดปกติต้องไล่อ่านทีละค่าว่าเครื่องไหน</figcaption></figure>
-<figure><img src="img/steps/s06/s06-pvg-good.webp" alt="จอ hmi-industry-3level-reterminal ระดับภาพรวมโรงงาน กรอบ ① ครอบทั้งจอ"><figcaption><b>หลัง</b> <a href="https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal" target="_blank"><code>hmi-industry-3level-reterminal</code></a> ภาพรวม → สาย → หน้าเครื่อง (แนว ISA-101) ภาพนี้คือระดับภาพรวม ค่อยลงรายละเอียดทีละระดับ</figcaption></figure>
+<figure><img src="img/guide/hmi-industry-3level-reterminal.webp" alt="จอ hmi-industry-3level-reterminal ระดับภาพรวมโรงงาน แผนที่ไอโซเมตริกมีหมุดเครื่อง และการ์ด OEE ทางขวา"><figcaption><b>หลัง</b> <a href="https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal" target="_blank"><code>hmi-industry-3level-reterminal</code></a> ภาพรวม → สาย → หน้าเครื่อง (แนว ISA-101) ภาพนี้คือระดับภาพรวม ค่อยลงรายละเอียดทีละระดับ</figcaption></figure>
 </div>
 
 <div class="chal" style="margin-top:.4em"><b>คุยกับเพื่อนข้างโต๊ะ:</b> อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</div>
@@ -828,7 +828,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 <div class="cols">
 <div class="c55">
-<div class="shot"><img src="img/course/s05-studio-event.webp" alt="แผงขวาของ HMI Studio สามขั้น กรอบ 1 แท็บ เหตุการณ์ และ + เมื่อแตะ กรอบ 2 ปุ่ม หรือตั้งเอง กรอบ 3 ช่องเลือกชิ้น lbl_call กรอบ 4 แสดงข้อความเป็น และช่องพิมพ์ข้อความ" style="max-height:330px"></div>
+<div class="shot"><img src="img/steps/s06/s06-p29-event-crop.webp" alt="แผงขวาของ HMI Studio สามขั้น กรอบ 1 แท็บ เหตุการณ์ และ + เมื่อแตะ กรอบ 2 ปุ่ม หรือตั้งเอง กรอบ 3 ช่องเลือกชิ้น lbl_call กรอบ 4 แสดงข้อความเป็น และช่องพิมพ์ข้อความ" style="max-height:330px"></div>
 <div class="credit">ภาพจาก BENTO IDE, แผงขวาของ btn_call เรียงซ้ายไปขวา เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
