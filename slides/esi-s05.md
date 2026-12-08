@@ -188,7 +188,7 @@ Embedded Systems Integration · คาบ 5 / 15
 
 <div class="think"><b>ทำไม:</b> สมมติว่ารายงานบอกว่าส่งสำเร็จ แต่กราฟห้องเย็นหายไปช่วงหนึ่ง เพราะ <code>publish()</code> คืน True แปลแค่ว่าข้อความออกจากบอร์ดแล้ว และบนพอร์ตธรรมดา ใครในวง Wi-Fi ก็อ่านได้ วันนี้เราแก้ทั้งสองเรื่อง</div>
 
-<div class="tip"><b>เริ่มตรงไหนก็ได้:</b> ชอบลงมือ เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> · ชอบอ่านหลัก อ่านหน้า "broker ส่งต่อตามชื่อ topic" · ชอบดูตัวอย่าง ดูภาพขวาสุด ส่ง 10 ใบ กลับมาจริง 10 ใบ<br>ไม่มีบอร์ดหรือ Wi-Fi: กิจกรรม 2 รันบน Emulator ได้เลย กิจกรรม 3–4 และงานรวมทำหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม" · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="tip"><b>เริ่มตรงไหนก็ได้:</b> ชอบลงมือ เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-01-topic-design" target="_blank"><code>aiot-s10-01-topic-design</code></a> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: <b>Run on Emulator</b>) · ชอบอ่านหลัก อ่านหน้า "broker ส่งต่อตามชื่อ topic" · ชอบดูตัวอย่าง ดูภาพขวาสุด ส่ง 10 ใบ กลับมาจริง 10 ใบ<br>ไม่มีบอร์ดหรือ Wi-Fi: กิจกรรม 2 รันบน Emulator ได้เลย กิจกรรม 3–4 และงานรวมทำหน้า "ถ้าบอร์ดหรือ Wi-Fi ไม่พร้อม" · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
 ---
 
@@ -261,7 +261,7 @@ Embedded Systems Integration · คาบ 5 / 15
 </div>
 <div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a> กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> (ไฟล์นี้ไม่ต่อเน็ต ไม่ต้องมีบอร์ด)</span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert" target="_blank"><code>aiot-s12-04-heartbeat-and-alert</code></a> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> (ไฟล์นี้ไม่ต่อเน็ต) · บอร์ดมีปัญหา: <b>Run on Emulator</b></span></li>
 <li><span>ดูเลข <b>beat</b> เดินตามรอบเวลา แม้ค่าไม่เปลี่ยน</span></li>
 <li><span>ดูเลข <b>alert</b> ขึ้นเฉพาะตอนค่าข้ามเส้นแดง ข้ามซ้ำเร็วเกินไปจะถูก <b>กลั้นไว้</b></span></li>
 <li><span>เปิดลิ้นชัก Console ดูทุกใบที่ส่งออกจริง</span></li>
@@ -270,7 +270,7 @@ Embedded Systems Integration · คาบ 5 / 15
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> กด <b>▶ Run on Emulator</b> แล้วไม่มีอะไรขึ้น ตรวจว่าเปิดไฟล์ด้วย <b>Open in Python</b> แล้ว และอยู่แท็บ <b>Python</b> (ครั้งแรกที่เปิด IDE ต้องกดยอมรับหน้า EULA ก่อน)</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> กด <b>Program to Device</b> (หรือ <b>▶ Run on Emulator</b> เมื่อบอร์ดมีปัญหา) แล้วไม่มีอะไรขึ้น ตรวจว่าเปิดไฟล์ด้วย <b>Open in Python</b> แล้ว และอยู่แท็บ <b>Python</b> (ครั้งแรกที่เปิด IDE ต้องกดยอมรับหน้า EULA ก่อน)</div>
 
 ---
 
@@ -372,7 +372,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <li><span>ดูจอบอร์ด: topic ที่ publish ได้ (เขียว) กับ wildcard (ส้ม)</span></li>
 <li><span>เขียน topic 4 ตัวของหน้างานที่เลือก และ wildcard 2 ตัวที่ฝั่งรับจะใช้ลงใบงาน</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> การ์ดเขียว 4 แถว <code>bento / ชื่อผู้ใช้ / telemetry · event · status · command</code> และการ์ดส้ม 2 แถว wildcard · <b>ผ่านเมื่อ</b> ใบงานมี topic ของหน้างานฉันครบ 4 ตัว<br><b>ไม่มีบอร์ด:</b> กด <b>▶ Run on Emulator</b> แทน <b>Program to Device</b> จอเหมือนกัน</div>
+<div class="see"><b>ควรเห็น</b> การ์ดเขียว 4 แถว <code>bento / ชื่อผู้ใช้ / telemetry · event · status · command</code> และการ์ดส้ม 2 แถว wildcard · <b>ผ่านเมื่อ</b> ใบงานมี topic ของหน้างานฉันครบ 4 ตัว<br><b>บอร์ดมีปัญหา:</b> <b>Run on Emulator</b> แทน <b>Program to Device</b> จอเหมือนกัน</div>
 </div>
 </div>
 
@@ -394,7 +394,7 @@ Embedded Systems Integration · คาบ 5 / 15
 <li><span>แก้ 1 จุด: <code>good</code> บรรทัด 48–51 เป็น payload ของหน้างาน มี <code>id</code> มีหน่วย ตัวเลขเป็นตัวเลข</span></li>
 <li><span>กด <b>Program to Device</b> อีกครั้ง แล้วจดขนาดใหม่ลงตาราง 4 แถวของใบงาน</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> แท่งสามแท่ง หลวมเกินไป · แน่นเกินไป · พอดี แต่ละแท่งมีขนาดเป็นไบต์ · <b>ผ่านเมื่อ</b> ตารางในใบงานครบ 4 แถว พร้อมขนาดไบต์ที่อ่านจากจอ<br><b>ไม่มีบอร์ด:</b> กด <b>▶ Run on Emulator</b> แทน อ่านขนาดไบต์จากจอ Emulator</div>
+<div class="see"><b>ควรเห็น</b> แท่งสามแท่ง หลวมเกินไป · แน่นเกินไป · พอดี แต่ละแท่งมีขนาดเป็นไบต์ · <b>ผ่านเมื่อ</b> ตารางในใบงานครบ 4 แถว พร้อมขนาดไบต์ที่อ่านจากจอ<br><b>บอร์ดมีปัญหา:</b> <b>Run on Emulator</b> แทน อ่านขนาดไบต์จากจอ Emulator</div>
 </div>
 </div>
 
@@ -563,9 +563,9 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 <div>
 <div class="think" style="margin-top:0"><b>ทายก่อนรัน:</b> ถ้าโปรแกรมหลับรอ 5 วินาทีระหว่างส่งแต่ละใบ กดปุ่มระหว่างนั้น บอร์ดจะรู้ไหม</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> กด <b>Open in Python</b> แล้วกด <b>▶ Run on Emulator</b> (ไม่ต่อเน็ต)</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> (ไม่ต่อเน็ต) · บอร์ดมีปัญหา: <b>Run on Emulator</b></span></li>
 <li><span>ดูเลข <b>รอบลูป</b> วิ่งทุก 100 ms ส่วนเลข <b>ส่งแล้ว</b> ขยับทุก 5 วินาที</span></li>
-<li><span>กด <b>HW</b> แล้วกดปุ่ม <b>SW1</b> ระหว่างแท่งยังไม่เต็ม ดูบรรทัด <b>รับได้</b></span></li>
+<li><span>กดปุ่ม <b>SW1</b> บนบอร์ด (บน Emulator กด <b>HW</b> ก่อน) ระหว่างแท่งยังไม่เต็ม ดูบรรทัด <b>รับได้</b></span></li>
 <li><span>แก้ 1 จุด: บรรทัด 38 <code>LOOP_MS = 100</code> เป็น <code>2000</code> รันใหม่ แล้วกด SW1 สั้น ๆ หลายครั้ง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> กด SW1 แล้วเลขรับได้ขึ้นทันที · หลังแก้เป็น 2000 กดสั้น ๆ หลายครั้งไม่ติด เพราะลูปหลับอยู่ ไม่มีใครถาม</div>
@@ -596,7 +596,7 @@ mqtt.disconnect()    # ปิดทุกครั้ง แม้ถูกห�
 
 <div class="tip">LVGL ไม่ปลอดภัยเมื่อหลายงานเรียกพร้อมกัน บอร์ดจึงให้ GFX task บน CM55 แตะคนเดียว ทีม BENTO เคยเจอบอร์ดล้ม (HardFault) เพราะเรียกวาดจากนอก GFX task · <b>ลองบน Eva Kit:</b> <a href="https://ide.bentoedge.com/?example=aiot-s04-17-panel-to-broker" target="_blank"><code>aiot-s04-17-panel-to-broker</code></a> แก้บรรทัด 22 23 26 27 แล้ว <b>Program to Device</b> ลากแถบบนจอระหว่างบอร์ดส่งขึ้น broker ทุก 2 วินาที ส่ง <code>{"cmd":"set","v":80}</code> ไป <code>bento/&lt;ชื่อผู้ใช้&gt;/cmd</code> แถบจะขยับเอง จบแล้วแก้บรรทัด 23 และ 27 กลับ · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> กด SW1 แล้วเลขไม่ขึ้น ตรวจว่าโปรแกรมยังรันอยู่ (แถบบนของ Emulator ขึ้น running) โปรแกรมจบเองเมื่อครบ 600 รอบ กด <b>▶ Run on Emulator</b> ใหม่</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> กด SW1 แล้วเลขไม่ขึ้น ตรวจว่าโปรแกรมยังรันอยู่ โปรแกรมจบเองเมื่อครบ 600 รอบ กด <b>Program to Device</b> ใหม่ · บอร์ดมีปัญหา: <b>Run on Emulator</b> แล้วดูแถบบนขึ้น running</div>
 
 ---
 
@@ -747,14 +747,14 @@ for i in range(1, N + 1):
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s00-ide-live.webp" alt="BENTO IDE: บรรทัด 1 ถึง 5 ที่วางจาก Scene ปุ่ม Run on Emulator ป้าย LIVE บนจอจำลอง และข้อความ connected to the real broker" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator (คาบ 1) · เลขในภาพ ① บรรทัดที่วางทับ ② Run on Emulator ③ ป้าย LIVE ④ ข้อความ connected · ใช้แทนกิจกรรม 3–4 และงานรวมเมื่อบอร์ด Wi-Fi หรือบัญชี broker ไม่พร้อม</div>
+<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator (คาบ 1) · เลขในภาพ ① บรรทัดที่วางทับ ② ปุ่มรันบน Emulator ③ ป้าย LIVE ④ ข้อความ connected · ใช้แทนกิจกรรม 3–4 และงานรวมเมื่อบอร์ดไม่พร้อม</div>
 </div>
 <div>
 <p><b>ก่อนเริ่ม</b> ตัวอย่าง <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> ส่งและรับ topic จริงกับ Scene บนโน้ตบุ๊กเครื่องเดียวกัน ไม่ใช้ Wi-Fi ห้อง ไม่ใช้บัญชี broker</p>
 <ol class="steps">
 <li><span>Scene: <b>ถังน้ำเล็ก</b> · <b>×10</b> · เปิด <b>แผงช่าง</b> · แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> · คัดลอก 5 บรรทัด (ขั้นละเอียดอยู่ในคาบ 1 กิจกรรม 1)</span></li>
 <li><span>IDE: เปิด <code>tiny-tank</code> › <b>Open in Python</b> · ลากเลือกบรรทัด 1–5 แล้ววางทับ</span></li>
-<li><span>กด <b>Run on Emulator</b> · Chrome ถาม Access other apps and services กด <b>Allow</b></span></li>
+<li><span>บอร์ดมีปัญหา: กด <b>Run on Emulator</b> · Chrome ถาม Access other apps and services กด <b>Allow</b></span></li>
 <li><span>รอป้ายมุมขวาบนของจอจำลองเป็น <b>LIVE</b> แล้วแตะ <b>เปิด/ปิดปั๊ม</b> (ก่อน Stop แตะปิดปั๊มก่อน)</span></li>
 <li><span>ที่ Scene ดูแผง <b>ข้อความ MQTT</b></span></li>
 </ol>
