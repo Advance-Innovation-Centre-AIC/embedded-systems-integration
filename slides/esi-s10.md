@@ -178,6 +178,10 @@ Embedded Systems Integration คาบ 10 / 15
 
 <div class="think" style="margin-top:0;font-size:.76em"><b>ทำไม:</b> ร้านกาแฟตั้งจอเตือนตู้แช่ไว้ จอขึ้นเตือนจริง แต่ระบบเฝ้าระวังไม่เห็นเหตุ เพราะชื่อคำเตือนที่บอร์ดส่งสะกดผิดตัวเดียว วันนี้จอของเรามีกรรมการสองคน: <b>ภารกิจ</b> ของ Scene ดูว่าบอร์ดเตือนทันเวลาไหม และ<b>มาตรฐาน Smart HMI 13 ข้อ</b> ดูว่าโค้ดไม่ส่งค่าจำลองแทนค่าจริงและไม่ฝังรหัสผ่าน</div>
 
+---
+
+## วันนี้ทำอะไร (ต่อ)
+
 <div class="tiles anim-in" style="grid-template-columns:repeat(3,1fr);gap:8px">
 <div class="tile" style="display:flex;gap:8px"><img src="img/course/s10-pos-door-unchanged.webp" alt="แท็บภารกิจของ Scene ขึ้นผ่าน ภารกิจประตูตู้แช่เปิดค้าง" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 1 ให้ Scene ตัดสิน แล้วทำให้ไม่ผ่าน</b>ตัวอย่างระดับกลางของสายเรา เช่น <code>hmi-pos-scene-mid</code><br>ใช้จริง: ร้านกาแฟรู้ว่าตู้แช่เปิดค้างก่อนนมเสีย</div></div>
 <div class="tile" style="display:flex;gap:8px"><img src="img/guide/bs_modbus.webp" alt="ฟาร์มผักกับแผงรีจิสเตอร์ PLC แท็บค่าวัด" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่</b><code>modbus-register-browser</code> (อ่านใน Emulator เท่านั้น)<br>ใช้จริง: ช่างเทียบตัวเลขบนจอกับตู้ PLC ก่อนเชื่อตัวเลข</div></div>
@@ -186,6 +190,10 @@ Embedded Systems Integration คาบ 10 / 15
 <div class="tile" style="background:#fff8e1;border-color:#ffe082"><b class="t">งานรวม ผ่านกรรมการทั้งสองคน</b>จอที่ปรับเองผ่านภารกิจเดิม และผลตรวจครั้งที่สองไม่แย่ลง<br>ใช้จริง: ส่งมอบจอพร้อมหลักฐานว่าเตือนทันเวลา</div>
 <div class="tile" style="display:flex;gap:8px"><img src="img/ex/hmi-machine-control-scene-mid.webp" alt="จอเครื่องอัด PR-1 ของตัวอย่าง hmi-machine-control-scene-mid" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">โค้ชสาธิต ม่านแสงหยุดเครื่องอัด</b><code>hmi-machine-control-scene-mid</code> (อ่านใน Emulator เท่านั้น)<br>ใช้จริง: เครื่องต้องหยุดก่อนมือคนถึง</div></div>
 </div>
+
+---
+
+## วันนี้ทำอะไร (ต่อ 2)
 
 <div class="tip" style="font-size:.7em"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b> ได้เลย ยังไม่มี Scene ก็รันได้ (ป้าย SIM)<br>ชอบอ่านหลัก: อ่านหน้า "LVGL ขั้น 8 ต่อ: ภาษาสถานะ สี จังหวะ คำ และเสียงตรงกันทุกช่องทาง" ก่อน<br>ชอบดูตัวอย่าง: ปลายทางของวันนี้อยู่ในหน้า "งานรวม (ระดับ 5): ผ่านกรรมการทั้งสองคน"</div>
 
@@ -258,6 +266,10 @@ Embedded Systems Integration คาบ 10 / 15
 <text x="570" y="404" font-size="15" fill="#124e78">ถ้ามีบอร์ด: <tspan font-weight="700">บอร์ดจริงใน Wi-Fi เดียวกัน</tspan> (โค้ชสาธิต)</text>
 </svg>
 </div>
+
+---
+
+## สายโซ่ของวันนี้: Scene ตัดสินภารกิจ จอ reTerminal รายงานกลับ (ต่อ)
 
 <div class="warn">จอที่แสดง<b>ค่าค้างเหมือนค่าปกติ</b> คือปัญหาความปลอดภัยของคนหน้าเครื่อง ข้อมูลหายต้องขึ้น "ไม่ทราบ" <b>ห้ามขึ้น 0</b></div>
 
@@ -343,11 +355,17 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 ---
 
+<style scoped>table{font-size:.72em} td,th{padding:2px 8px} td img{height:28px !important}</style>
+
 ## เลือกสายของเรา (1/2): ตัวอย่างระดับกลางที่เปิดบน Emulator ได้ทุกคน
+
+<div class="tip" style="font-size:.6em"><b>หาแถวของสายตัวเองแถวเดียว</b> แล้วจด id ตัวอย่างกับชื่อภารกิจ <b>ผลที่โค้ชรันจริง</b> คือภารกิจของระบบเดียวกันกับตัว basic ใน Emulator (Scene 0.7.3) <b>ตัว mid แถวที่ไม่ได้เขียนผลไว้</b> "รันเองแล้วจด" = รันแล้วจดผลที่การ์ดสรุป ให้โค้ชตรวจ ส่วน <code>ai_cough_trend</code> กับ <code>stale_gauge</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (อ่านและรันใน Emulator เท่านั้น)</div>
+
+---
 
 <style scoped>table{font-size:.72em} td,th{padding:2px 8px} td img{height:28px !important}</style>
 
-<div class="tip" style="font-size:.6em"><b>หาแถวของสายตัวเองแถวเดียว</b> แล้วจด id ตัวอย่างกับชื่อภารกิจ <b>ผลที่โค้ชรันจริง</b> คือภารกิจของระบบเดียวกันกับตัว basic ใน Emulator (Scene 0.7.3) <b>ตัว mid แถวที่ไม่ได้เขียนผลไว้</b> "รันเองแล้วจด" = รันแล้วจดผลที่การ์ดสรุป ให้โค้ชตรวจ ส่วน <code>ai_cough_trend</code> กับ <code>stale_gauge</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (อ่านและรันใน Emulator เท่านั้น)</div>
+## เลือกสายของเรา (1/2): ตัวอย่างระดับกลางที่เปิดบน Emulator ได้ทุกคน (ต่อ)
 
 | จอ | ตัวอย่างระดับกลาง | ภารกิจ | ผลที่โค้ชรันจริง |
 |---|---|---|---|
@@ -364,15 +382,27 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 |  | [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) | `pm_alert` ฝุ่น PM2.5, `stale_gauge` | `stale_gauge` ผ่าน, pm_alert รันเองแล้วจด |
 | <img src="img/ex/hmi-datacenter-scene-mid.webp" alt="จอห้องเซิร์ฟเวอร์" style="height:34px;filter:none"> | [`hmi-datacenter-scene-mid`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-mid) | `hot_spot` จุดร้อนห้องเครื่อง | รันเองแล้วจด |
 
+---
+
+<style scoped>table{font-size:.72em} td,th{padding:2px 8px} td img{height:28px !important}</style>
+
+## เลือกสายของเรา (1/2): ตัวอย่างระดับกลางที่เปิดบน Emulator ได้ทุกคน (ต่อ 2)
+
 <div class="no" style="font-size:.7em">ไม่ใช้ทำกิจกรรม: <code>desat_escalation</code>, <code>defrost_mask</code>, <code>tou_dispatch</code>, <code>hmi-cpap-scene-*</code></div>
 
 ---
 
+<style scoped>table{font-size:.7em} td,th{padding:2px 8px}</style>
+
 ## เลือกสายของเรา (2/2): อ่านใน Emulator เท่านั้น
+
+<div class="warn" style="font-size:.78em">ตัวอย่างข้างล่างเป็นของ Dev Kit หรือต้องใช้ Modbus ซึ่งไม่มีบน Eva <b>อ่านใน Emulator เท่านั้น</b> ไม่ใช่ขั้นลงบอร์ดของใคร (reTerminal: โค้ชสาธิต)</div>
+
+---
 
 <style scoped>table{font-size:.7em} td,th{padding:2px 8px}</style>
 
-<div class="warn" style="font-size:.78em">ตัวอย่างข้างล่างเป็นของ Dev Kit หรือต้องใช้ Modbus ซึ่งไม่มีบน Eva <b>อ่านใน Emulator เท่านั้น</b> ไม่ใช่ขั้นลงบอร์ดของใคร (reTerminal: โค้ชสาธิต)</div>
+## เลือกสายของเรา (2/2): อ่านใน Emulator เท่านั้น (ต่อ)
 
 | จอ | ตัวอย่าง | ภารกิจ | ผลที่โค้ชรันจริง |
 |---|---|---|---|
@@ -382,6 +412,12 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 | | [`hmi-living-scene-mid`](https://ide.bentoedge.com/?example=hmi-living-scene-mid) | `ai_baby_cry` AI ได้ยินเสียงลูกร้อง | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | <img src="img/ex/modbus-register-browser.webp" alt="จอตารางรีจิสเตอร์" style="height:34px;filter:none"> | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) | อ่านรีจิสเตอร์ (ไม่มีภารกิจ) | อ่านอย่างเดียว |
 | <img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ" style="height:34px;filter:none"> | [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) | เติมน้ำผ่าน PLC (เขียน coil บรรทัด 223) | เขียนได้เมื่อเปิดช่วงที่เขียนได้ |
+
+---
+
+<style scoped>table{font-size:.7em} td,th{padding:2px 8px}</style>
+
+## เลือกสายของเรา (2/2): อ่านใน Emulator เท่านั้น (ต่อ 2)
 
 <div class="tip">หน้างานจริงไม่ตรงกับระบบไหนเลย: ทำกิจกรรม 1–3 กับระบบที่ใกล้ที่สุด แล้วเลือก <b>กิจกรรมทางเลือก</b> สร้างหน้างานของทีมเองแทนกิจกรรม 4</div>
 
@@ -451,6 +487,10 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 </div>
 </div>
 
+---
+
+## กิจกรรม 1 ขั้น 3: ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร (ต่อ)
+
 <div class="tip" style="font-size:.7em"><b>ทำเอง:</b> โค้ชแก้ชื่อแล้วรันจริงแล้วได้ไม่ผ่านอีก 5 ตัว (ใช้ตัว basic ของระบบเดียวกัน): <code>grid_overvoltage</code>→<code>grid_overvolt</code>, <code>air_low</code>→<code>air_lo</code>, <code>srv_temp_high</code>→<code>srv_temp_hi</code>, <code>man_trap_FZ2</code>→<code>man_trap_FZ3</code> (บรรทัด 554 ของ <code>hmi-logistics-scene-basic</code>), <code>{"route":</code>→<code>{"rte":</code> (บรรทัด 675 ของ <code>hmi-city-ops-scene-basic</code>) ค้นชื่อด้วย Ctrl+F</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ยังขึ้นผ่าน แปลว่า Emulator ยังรันโค้ดเก่า กด <b>Run on Emulator</b> ใหม่ก่อนกด <b>เริ่ม</b> ส่วน supervisory (security) กับ med_cabinet (elder care) ไม่มีผลแก้ชื่อที่ใช้ได้ อย่าใช้สองตัวนี้ทำขั้นนี้</div>
@@ -503,6 +543,10 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 </div>
 </div>
 
+---
+
+## เปิดเซิร์ฟเวอร์ Modbus ให้ reTerminal: ขั้นเดิมจากคาบ 7 (ต่อ)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① Scene ขึ้นการ์ดพร้อมปุ่ม <b>อนุญาตที่อยู่นี้</b> แปลว่าลืมข้อ 4 ② ใช้พอร์ตเลขในช่อง Modbus TCP ไม่ใช่ 502 ③ <b>ไม่มีบอร์ด</b> ทำแค่ข้อ 1–3 แล้วอ่านตัวอย่างใน Emulator ซึ่งขึ้นป้าย SIM (ค่าจำลอง)</div>
 
 ---
@@ -530,6 +574,10 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="hasb"><b>ถ้ามีบอร์ด</b> (โค้ชสาธิตกับ reTerminal) วางกล่อง 5 บรรทัดทับบรรทัด 1–6 กด <b>Program to Device</b> ได้คอลัมน์ที่ 3 คือจอ reTerminal และการ์ด <b>บอร์ดอ่าน PLC</b> นับเพิ่ม</div>
 </div>
 </div>
+
+---
+
+## กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่ (ต่อ)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ขึ้น SIM หรือ "PLC ไม่ตอบ" แปลว่ายังไม่เปิดเซิร์ฟเวอร์ Modbus หรือใช้ 5 บรรทัดเก่า (<code>PLC_PORT = 0</code>) "another map" แปลว่าต่อถึง PLC ของระบบอื่น ② จุด PLC สีเทา แปลว่าไม่มี PLC หรือ PLC ถูกตั้งเงียบ ③ สายที่ไม่มี PLC ฝึกกับฟาร์มผักแล้วกลับมาระบบตัวเอง</div>
 
@@ -597,6 +645,10 @@ def send():            # 529
 <text x="970" y="228" font-size="13" fill="#c62828" text-anchor="middle">แต่ไฟยังอยู่จนต้นเหตุหาย</text>
 </svg>
 </div>
+
+---
+
+## LVGL ขั้น 8 ต่อ: ภาษาสถานะ สี จังหวะ คำ และเสียงตรงกันทุกช่องทาง (ต่อ)
 
 <div class="cols">
 <div class="c40">
@@ -671,6 +723,10 @@ def send():            # 529
 </div>
 </div>
 
+---
+
+## กิจกรรม 4 ปรับจอให้คนหน้างานใน HMI Studio (ต่อ)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① 5 บรรทัดหาย แปลว่าเลือก "แทนที่ด้วย …" ไป โค้ดเดิมอยู่ใน ประวัติ / History แล้ววาง 5 บรรทัดจาก Scene ใหม่ ② แผงขวาขึ้น "ชิ้นนี้เป็นของโปรแกรมแม่แบบ" ชิ้นของตัวอย่างแก้ได้เฉพาะบางช่อง ให้เลือกชิ้นอื่น</div>
 
 ---
@@ -716,6 +772,10 @@ def send():            # 529
 <div class="see"><b>ผ่านเมื่อ</b> แถบบนเป็นชื่อหน้างานของทีม ชิ้นของฉันมีแถวใน <b>อุปกรณ์และเซนเซอร์ที่ผูก</b> บอกได้ว่าคนหน้างานต้องรู้อะไรจากจุดนั้น <b>ไม่มีบอร์ด</b> ใช้ Emulator ได้ครบทุกขั้น</div>
 </div>
 </div>
+
+---
+
+## กิจกรรมทางเลือก (แทนกิจกรรม 4): สร้างหน้างานของทีมเอง (ต่อ)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① หาชิ้นไม่เจอ ให้เลือก <b>ทุกอุตสาหกรรม</b> หรือพิมพ์ aerator, barcode, rfid ② ต่อไม่ได้ เพราะคำนำหน้าเปลี่ยน ต้องจับคู่ใหม่ ③ PLC ขึ้น SIM ให้เปิดเซิร์ฟเวอร์ Modbus ของสำเนา งานรวมทำบนหน้างานของทีมด้วยจอจากกิจกรรม 1</div>
 
@@ -770,6 +830,10 @@ def send():            # 529
 </div>
 
 <div class="quest" style="font-size:.7em"><b class="lv">เพิ่มเติม 3</b> ภารกิจยาก (อ่านใน Emulator เท่านั้น ตัวอย่างของ Dev Kit): <code>fail_safe_soil</code> (ฟาร์ม ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-farm-scene-mid</code>) หรือม่านแสงที่ ×1 กับ ×10 (โรงงาน ผลตัดสิน: รันเองแล้วจด) <b class="lv">เพิ่มเติม 4</b> <span class="dev eva">Eva Kit</span> จับคู่ Eva Kit (คาบ 9 เพิ่มเติม 1) แล้วรันตัวอย่าง basic ที่ขึ้นในช่องค้นหาของ Eva (ยกเว้น <code>hmi-farm-scene-basic</code> กับ <code>hmi-healthcare-scene-basic</code> ที่ซ่อนบน Eva และ <code>hmi-industry-scene-basic</code> ที่ต้องเปิดด้วยลิงก์) แล้วดูว่าภารกิจนับข้อความจากบอร์ดไหน ไม่มี Eva: ทำใน Emulator</div>
+
+---
+
+## ความสามารถเพิ่มเติม (ไม่บังคับ) และลองต่อเอง (ต่อ)
 
 <div class="quest" style="font-size:.7em"><b class="lv">ผสมจริง + จำลอง ขั้น B</b> เห็นว่าบอร์ดจริงสั่ง PLC จำลองได้ และ Scene เป็นคนตัดสิน <b>ทำ:</b> ใช้ภารกิจของกลุ่มจากสนามของฉัน (เช่น <code>auto_fill</code> ที่เติมถังผ่าน PLC จำลอง อ่านใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-farm-scene-mid</code>) เขียน 3 บรรทัด: ใครสั่ง ใครทำ ใครตัดสิน <b>ผ่านเมื่อ:</b> ตอบครบ 3 บรรทัด และแนบภาพการ์ดผลของภารกิจ (ผ่านหรือไม่ผ่านก็ได้ พร้อมค่าตอนตัดสิน) ช่อง <b>ที่มา</b> ในแผงข้อความบอกว่าค่ามาจาก <b>บอร์ด</b> หรือ <b>Scene</b> ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
 
@@ -871,6 +935,10 @@ def send():            # 529
 </div>
 <!-- /video:1JnchSrDH1M -->
 </div>
+
+---
+
+## การบ้าน: ดูวิดีโอ 3 เรื่อง แล้วตอบเรื่องละ 1 ข้อ (ต่อ)
 
 <div class="dt" style="font-size:.66em"><b>Design Thinking: จากปัญหาสู่ต้นแบบ</b> การแก้ในกิจกรรม 4 ต้องมาจากประโยคปัญหาคาบ 9: "แก้ __ เพราะคนหน้างาน __" ภารกิจผ่านแปลว่าจอเตือนทันตามเกณฑ์ของ Scene ถ้ายังช้าไปสำหรับคนหน้างานจริง จดไว้เป็นโจทย์ MVP แล้วเริ่มเติม <code>dt-4-prototype_th.md</code> ข้อ 1 (ผังข้อมูล) ด้วยดินสอ: Scene → reTerminal ตอนนี้มี topic อะไรบ้าง คาบ 11 เราจะเอา Eva Kit และ IoT App ของคาบ 8 เข้ามาในผังนี้</div>
 
