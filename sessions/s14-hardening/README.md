@@ -947,7 +947,7 @@
 
    เห็น: ได้คลิปสำรองในเครื่อง
 
-2. บนโน้ตบุ๊ก ใน **System Settings** › **Wi-Fi** (Windows: **Settings** › **Network & internet**) กดสวิตช์ **Wi-Fi** ให้ปิด แล้วเปิดคลิป
+2. บนโน้ตบุ๊ก ใน **System Settings** › **Wi-Fi** (Windows: **Settings** หน้า **Network & internet**) กดสวิตช์ **Wi-Fi** ให้ปิด แล้วเปิดคลิป
 
    <img src="../../slides/img/steps/s14/s14-st-demo-02.webp" alt="สวิตช์ Wi-Fi ในหน้า System Settings ของ Mac เลข 2" width="640">
 
