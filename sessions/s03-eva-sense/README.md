@@ -184,7 +184,7 @@
 
   <img src="../../slides/img/dots/s03/p15-mic-dots.webp" alt="จอดีของเครื่องวัดเสียง มีกราฟ ตัวเลข และแถบ" width="640">
 
-  ① `ch.set_next(0, lv)` กราฟเส้นตามเวลา ② `seg.text(str(lv))` เลขความดังตอนนี้ ③ `bar.value(lv)` แถบ
+  A `ch.set_next(0, lv)` กราฟเส้นตามเวลา B `seg.text(str(lv))` เลขความดังตอนนี้ C `bar.value(lv)` แถบ
 
 - **จอแย่ (L4 TERMINAL):** แก้เพื่อเทียบเท่านั้น ใต้บรรทัด 78 `lv = mic.level()` ลบบรรทัด 86–88 (`ch.set_next(0, lv)`, `seg.text(str(lv))`, `bar.value(lv)`) แล้วใส่ `print(lv)` บรรทัดเดียว กด **Program to Device** แล้วดู TERMINAL จะเห็นเลขล้วน ไม่มีหน่วย ไม่มีสี เลื่อนผ่านเร็ว เสร็จแล้วเปิดตัวอย่างใหม่ (บอร์ดมีปัญหา: กด **Run on Emulator** กับไฟล์เดียวกัน)
 
@@ -724,13 +724,13 @@ def read_vibration():
 
   <img src="../../slides/img/dots/s03/p45-outline-dots.webp" alt="BENTO IDE แผง OUTLINE ที่ on_curtain_stop" width="640">
 
-  ① `on_curtain_stop()` ในแผง OUTLINE คลิกแล้วไปที่ฟังก์ชันของภารกิจ ② `return L["lc"]` ค่าที่ใช้ตัดสิน (เลขบรรทัดในภาพเป็นรุ่นก่อน ปัจจุบันบรรทัด 659)
+  A `on_curtain_stop()` ในแผง OUTLINE คลิกแล้วไปที่ฟังก์ชันของภารกิจ B `return L["lc"]` ค่าที่ใช้ตัดสิน (เลขบรรทัดในภาพเป็นรุ่นก่อน ปัจจุบันบรรทัด 659)
 
   <img src="../../slides/img/dots/s03/p45b-missions.webp" alt="แท็บ Missions ใน BENTO Scene ภารกิจขึ้น Pass" width="640">
 
-  <img src="../../slides/img/course/myscene-s03-hw.webp" alt="Virtual Hardware Console ของ BENTO Emulator เลข 1 ลูกบิด POTEN เลข 2 CAPSENSE เลข 3 TILT BMI270" width="560">
+  <img src="../../slides/img/dots/s03/hw-mine.webp" alt="Virtual Hardware Console ของ BENTO Emulator A ลูกบิด POTEN B CAPSENSE C TILT BMI270" width="560">
 
-  *ในแผง HW ① ลูกบิด POTEN ② CAPSENSE ③ TILT · BMI270* วิธีทำทีละขั้นและตารางกลุ่มอยู่ในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md)
+  *ในแผง HW A ลูกบิด POTEN B CAPSENSE C TILT · BMI270* วิธีทำทีละขั้นและตารางกลุ่มอยู่ในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md)
 - **ผ่านเมื่อ:** ตาราง 3 ช่อง ค่าในโค้ด, อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ
 - **ติดขัด:** Emulator ยังขึ้น SIM แปลว่ายังไม่ได้คัดลอก 5 บรรทัดจากแผงต่อบอร์ดของระบบกลุ่ม วางทับบรรทัด 1–6 (`SCENE_IP` ถึง `PREFIX`) หรือยังไม่ได้กด Allow ใน Chrome
 - **ต่อในสนามของฉัน 3 บรรทัด:**
@@ -747,7 +747,7 @@ def read_vibration():
 
   <img src="../../slides/img/dots/s03/p43-pm-dots.webp" alt="จอเตือนฝุ่น ค่าเฉลี่ยและระดับ" width="520">
 
-  ① `judge(avg, level)` ฝุ่นตอนนี้ / เฉลี่ย ② `band_of(pm)` ป้ายระดับ (ลูกบิดครึ่งทาง = 75.0 มคก./ลบ.ม.)
+  A `judge(avg, level)` ฝุ่นตอนนี้ / เฉลี่ย B `band_of(pm)` ป้ายระดับ (ลูกบิดครึ่งทาง = 75.0 มคก./ลบ.ม.)
 
   - เกณฑ์ PM2.5 เฉลี่ย 24 ชั่วโมง (มคก./ลบ.ม.): 0–15 ดีมาก, 15.1–25 ดี, 25.1–37.5 ปานกลาง, 37.6–75 เริ่มมีผลกระทบต่อสุขภาพ และเกิน 75 มีผลกระทบต่อสุขภาพ ไฟล์นี้ย่อเหลือ 30 วินาทีให้เห็นผลในห้อง
   - **ผ่านเมื่อ:** โค้ชเห็นบนบอร์ดจริงว่าหมุนลูกบิดจาก 0 ขึ้นสุดเร็ว ๆ แล้วระดับค่อย ๆ ไต่ขึ้นตามค่าเฉลี่ย ไม่กระโดดถึงระดับ 5 ทันที และนักกีฬาบอกได้ว่าค่าเฉลี่ยยาวช่วยอะไรและเสียอะไร พร้อมตาราง HYST 0 กับ 2 ที่มีเลขจริง

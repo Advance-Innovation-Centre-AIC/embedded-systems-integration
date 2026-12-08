@@ -213,9 +213,9 @@ Embedded Systems Integration คาบ 2 จาก 15
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "จอแย่ vs จอดี" ก่อน</div>
 </div>
 
-<div class="shot" style="text-align:center"><img src="img/dots/s02/chain-in-scene.webp" alt="Emulator Eva Kit ① Pot 50 % และ BENTO Scene ② Knob (%) 50 ของชิ้น Your Eva Kit" style="max-height:190px"></div>
+<div class="shot" style="text-align:center"><img src="img/dots/s02/chain-in-scene.webp" alt="Emulator Eva Kit A Pot 50 % และ BENTO Scene B Knob (%) 50 ของชิ้น Your Eva Kit" style="max-height:190px"></div>
 
-<div class="credit">Emulator + BENTO Scene 0.7.3 บนเครื่องเดียวกัน (โหมด 1) ภาพเดียวกัน ① Pot 50 % ② Knob (%) 50 ค่าเดียวกันไปถึง Scene · ใบงาน sessions/s02-kickoff/README.md</div>
+<div class="credit">Emulator + BENTO Scene 0.7.3 บนเครื่องเดียวกัน (โหมด 1) ภาพเดียวกัน A Pot 50 % B Knob (%) 50 ค่าเดียวกันไปถึง Scene · ใบงาน sessions/s02-kickoff/README.md</div>
 
 ---
 
@@ -234,13 +234,13 @@ Embedded Systems Integration คาบ 2 จาก 15
 <div class="goal"><b>แฟ้มหลักฐาน 3 ชิ้น</b><br>1. ภาพจอที่เกจขยับตามลูกบิด<br>2. บรรทัดที่แก้ใน Hello World<br>3. แผ่นสายโซ่ 4 กล่องของหน้างานฉัน</div>
 </div>
 <div>
-<div class="shot"><img src="img/dots/s02/gauge-dots.webp" alt="เกจวงโค้ง ① วงโค้งสีฟ้า ② เลขเปอร์เซ็นต์กลางวง" style="max-height:150px"></div>
+<div class="shot"><img src="img/dots/s02/gauge-dots.webp" alt="เกจวงโค้ง A วงโค้งสีฟ้า B เลขเปอร์เซ็นต์กลางวง" style="max-height:150px"></div>
 <div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge</div>
 
 <div class="dots">
 
-① `arc.value(p)` → วงโค้งสีฟ้ายาวตามค่า p จากลูกบิด (ภาพ ①)
-② `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์กลางวง (ภาพ ②)
+A `arc.value(p)` → วงโค้งสีฟ้ายาวตามค่า p จากลูกบิด (ภาพ A)
+B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์กลางวง (ภาพ B)
 
 </div>
 
@@ -409,8 +409,8 @@ Embedded Systems Integration คาบ 2 จาก 15
 </div>
 </div>
 <div class="c40">
-<div class="shot"><img src="img/dots/s02/chain-board.webp" alt="BENTO Emulator ① ลูกบิด POTEN อ่าน 49310 ② เกจบนจอ Eva ขึ้น 75%" style="max-height:230px"></div>
-<div class="credit">① ลูกบิด POTEN = กล่อง 1 ② เกจบนจอ Eva = กล่อง 3 · สองส่วนตัดจากภาพเดียวกันของ BENTO Emulator ลูกบิดอ่าน 49310 (ราว 75%) เกจบนจอขึ้น 75% ตรงกัน</div>
+<div class="shot"><img src="img/dots/s02/chain-board.webp" alt="BENTO Emulator A ลูกบิด POTEN อ่าน 49310 B เกจบนจอ Eva ขึ้น 75%" style="max-height:230px"></div>
+<div class="credit">A ลูกบิด POTEN = กล่อง 1 B เกจบนจอ Eva = กล่อง 3 · สองส่วนตัดจากภาพเดียวกันของ BENTO Emulator ลูกบิดอ่าน 49310 (ราว 75%) เกจบนจอขึ้น 75% ตรงกัน</div>
 </div>
 </div>
 
@@ -496,7 +496,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 <div class="cols">
 <div class="c45">
-<div class="shot"><img src="img/dots/s02/gauge-dots.webp" alt="จอ Eva Kit ① เกจวงโค้ง ② เลขเปอร์เซ็นต์กลางวง" style="max-height:200px"></div>
+<div class="shot"><img src="img/dots/s02/gauge-dots.webp" alt="จอ Eva Kit A เกจวงโค้ง B เลขเปอร์เซ็นต์กลางวง" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge</div>
 <svg viewBox="0 0 460 120" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:120px" role="img" aria-label="โค้ด Python บนแกน CM33 ฝากคำสั่งให้งานวาดจอบนแกน CM55 ซึ่งแตะ LVGL งานเดียว">
 <rect x="4" y="8" width="140" height="62" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="3"/><text x="74" y="34" font-size="14" font-weight="700" fill="#1565c0" text-anchor="middle">โค้ด Python</text><text x="74" y="56" font-size="13" fill="#37474f" text-anchor="middle">แกน CM33</text>
@@ -530,8 +530,8 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 <div class="dots">
 
-① `arc.value(p)` → วงโค้งสีฟ้ายาวตามค่า p จากลูกบิด (ภาพ ①)
-② `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์กลางวง (ภาพ ②)
+A `arc.value(p)` → วงโค้งสีฟ้ายาวตามค่า p จากลูกบิด (ภาพ A)
+B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์กลางวง (ภาพ B)
 
 </div>
 
@@ -1143,14 +1143,14 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 | เซนเซอร์บน Eva Kit | แทนอะไรในหน้างานของฉัน (ตัวอย่าง) |
 |---|---|
-| ① ลูกบิด POTEN (0–100) | ค่าจากหัววัด เช่น ออกซิเจนในบ่อปลา |
-| ② ปุ่มสัมผัส CAPSENSE ซ้าย / ขวา | สวิตช์ ประตูเปิดปิด ปุ่มเรียก |
-| ③ เอียงและสั่น (IMU BMI270) | เครื่องจักรสั่นผิดปกติ |
-| ④ แถบสัมผัส (slider) | ตัวปรับค่า เช่น ความเร็ว |
+| A ลูกบิด POTEN (0–100) | ค่าจากหัววัด เช่น ออกซิเจนในบ่อปลา |
+| B ปุ่มสัมผัส CAPSENSE ซ้าย / ขวา | สวิตช์ ประตูเปิดปิด ปุ่มเรียก |
+| C เอียงและสั่น (IMU BMI270) | เครื่องจักรสั่นผิดปกติ |
+| D แถบสัมผัส (slider) | ตัวปรับค่า เช่น ความเร็ว |
 
 </div>
 
-<div class="shot" style="text-align:center"><img src="img/dots/s02/hw-sensors.webp" alt="แผง HW ① POTEN ② CAPSENSE ③ TILT ④ SLIDER" style="max-height:300px"></div>
+<div class="shot" style="text-align:center"><img src="img/dots/s02/hw-sensors.webp" alt="แผง HW A POTEN B CAPSENSE C TILT D SLIDER" style="max-height:300px"></div>
 <div class="credit">เลขในภาพตรงกับแถวในตาราง · บนบอร์ดคือชิ้นจริงชื่อเดียวกัน · ภาพจาก BENTO Emulator (แผง HW)</div>
 
 ---
@@ -1407,8 +1407,8 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 
 **วิธีชี้ ตัวอย่างจาก Arc Gauge**
 
-① `arc.value(p)` → วงโค้งบนจอขยับตามลูกบิด (ภาพ ①)
-② `val_l.text(str(p) + "%")` → ตัวเลขกลางวงเปลี่ยนตาม (ภาพ ②)
+A `arc.value(p)` → วงโค้งบนจอขยับตามลูกบิด (ภาพ A)
+B `val_l.text(str(p) + "%")` → ตัวเลขกลางวงเปลี่ยนตาม (ภาพ B)
 
 </div>
 
@@ -1489,13 +1489,13 @@ s02 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 
 </div>
 
-<div class="shot"><img src="img/dots/s02/gauge-dots.webp" alt="เกจวงโค้ง ① วงโค้งสีฟ้า ② เลขเปอร์เซ็นต์กลางวง" style="max-height:120px"></div>
+<div class="shot"><img src="img/dots/s02/gauge-dots.webp" alt="เกจวงโค้ง A วงโค้งสีฟ้า B เลขเปอร์เซ็นต์กลางวง" style="max-height:120px"></div>
 <div class="credit">ภาพจาก BENTO Emulator, ตัวอย่าง aiot-lvgl-sec3-eva-ex02-arc-gauge</div>
 
 <div class="dots">
 
-① `arc.value(p)` → วงโค้งสีฟ้ายาวตามค่า p จากลูกบิด (ภาพ ①)
-② `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์กลางวง (ภาพ ②)
+A `arc.value(p)` → วงโค้งสีฟ้ายาวตามค่า p จากลูกบิด (ภาพ A)
+B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์กลางวง (ภาพ B)
 
 </div>
 

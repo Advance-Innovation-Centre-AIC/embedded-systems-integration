@@ -235,7 +235,7 @@ Embedded Systems Integration คาบ 3 / 15
 
 <div class="dots">
 
-① `gpio.button(0)` → ปุ่ม <b>USER BTN 1</b> ในแผง HW บางจอเรียก SW2 หรือ USER Button 1 คือปุ่มเดียวกัน (ภาพ ① ในช่อง ขอบ)
+A `gpio.button(0)` → ปุ่ม <b>USER BTN 1</b> ในแผง HW บางจอเรียก SW2 หรือ USER Button 1 คือปุ่มเดียวกัน (ภาพ A ในช่อง ขอบ)
 
 </div>
 
@@ -316,8 +316,8 @@ Embedded Systems Integration คาบ 3 / 15
 <div>
 <div class="dots">
 
-① `gpio.button(0).is_pressed()` → ปุ่ม USER BTN 1 ที่กดค้าง (ภาพ ① ใต้ปุ่ม)
-② `gpio.led(2).on()` → ไฟ RGB ในแผง HW ติดตลอดที่กดค้าง (ภาพ ② ใต้ไฟ)
+A `gpio.button(0).is_pressed()` → ปุ่ม USER BTN 1 ที่กดค้าง (ภาพ A ใต้ปุ่ม)
+B `gpio.led(2).on()` → ไฟ RGB ในแผง HW ติดตลอดที่กดค้าง (ภาพ B ใต้ไฟ)
 
 </div>
 </div>
@@ -836,9 +836,9 @@ print(lv)   # ใส่แทน
 
 <div class="dots">
 
-① `ch.set_next(0, lv)` → กราฟเส้นตามเวลา (ภาพ ①)
-② `seg.text(str(lv))` → เลขความดังตอนนี้ (ภาพ ②)
-③ `bar.value(lv)` → แถบ (ภาพ ③)
+A `ch.set_next(0, lv)` → กราฟเส้นตามเวลา (ภาพ A)
+B `seg.text(str(lv))` → เลขความดังตอนนี้ (ภาพ B)
+C `bar.value(lv)` → แถบ (ภาพ C)
 
 </div>
 
@@ -899,7 +899,7 @@ print(lv)   # ใส่แทน
 
 ```python
 down = btn.is_pressed()
-if down != was_down:       # ① นับเฉพาะตอนเปลี่ยน
+if down != was_down:       # A นับเฉพาะตอนเปลี่ยน
     was_down = down
     if down:
         presses = presses + 1
@@ -907,8 +907,8 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 
 <div class="dots">
 
-① `state_lbl.text("ปล่อยอยู่")` → ป้ายปุ่มบนบอร์ด (ภาพ ①)
-② `seg_cnt.text(str(presses))` → เลข กดไปแล้ว (ครั้ง) (ภาพ ②)
+A `state_lbl.text("ปล่อยอยู่")` → ป้ายปุ่มบนบอร์ด (ภาพ A)
+B `seg_cnt.text(str(presses))` → เลข กดไปแล้ว (ครั้ง) (ภาพ B)
 
 </div>
 
@@ -1634,9 +1634,9 @@ def level_of(value):
 <p style="font-size:.66em;margin:.15em 0">ฟังก์ชันรับค่าเข้า คืนสถานะออก ไม่แตะฮาร์ดแวร์ จึงทดสอบได้โดยไม่มีบอร์ด ค่าที่แกว่งรอบเกณฑ์เดียวสั่งเปิดปิดถี่จนรีเลย์จริงพังได้ ข้ามขึ้นเกิน 27.5 จึงเปิด ต้องตกต่ำกว่า 26.5 จึงปิด</p>
 <div class="dots">
 
-① `return "OK"` → ป้าย สถานะที่ตัดสิน (ภาพ ①)
-② `WARN_LIMIT = 8.0` → เส้นส้ม WARN 8.0 (ภาพ ②)
-③ `ALERT_LIMIT = 15.0` → เส้นแดง ALERT 15.0 (ภาพ ③)
+A `return "OK"` → ป้าย สถานะที่ตัดสิน (ภาพ A)
+B `WARN_LIMIT = 8.0` → เส้นส้ม WARN 8.0 (ภาพ B)
+C `ALERT_LIMIT = 15.0` → เส้นแดง ALERT 15.0 (ภาพ C)
 
 </div>
 <div class="think"><b>เดาก่อนรัน</b> สลับ <code>if</code> ให้เช็ก WARN ก่อน ALERT จอจะขึ้น ALERT ได้ไหม (กิจกรรม 4)</div>
@@ -2161,7 +2161,7 @@ def read_vibration():
     return min(100, int(abs(g - 9.8) * 20))
 ```
 
-<div class="shot"><img src="img/dots/s03/p40-shake-dots.webp" alt="Emulator แผง HW ช่อง TILT BMI270 และจอ s03_field_watch.py สถานะเปลี่ยนเมื่อเขย่า เลขขั้นในภาพ" style="max-height:170px"></div>
+<div class="shot"><img src="img/dots/s03/p40-shake-dots.webp" alt="Emulator แผง HW ช่อง TILT BMI270 และจอ s03_field_watch.py สถานะเปลี่ยนเมื่อเขย่า ตัวอักษร A B ในภาพ" style="max-height:170px"></div>
 
 </div>
 <div>
@@ -2170,8 +2170,8 @@ def read_vibration():
 
 <div class="dots">
 
-① `sensors.bmi270.motion()` → ปุ่ม Shake ในแผง HW ช่อง TILT · BMI270 (ภาพ ①)
-② `return min(100, int(abs(g - 9.8) * 20))` → เลขช่องแรกบนจอขึ้นถึง 100 แล้วป้ายเป็น เตือน! (ภาพ ②)
+A `sensors.bmi270.motion()` → ปุ่ม Shake ในแผง HW ช่อง TILT · BMI270 (ภาพ A)
+B `return min(100, int(abs(g - 9.8) * 20))` → เลขช่องแรกบนจอขึ้นถึง 100 แล้วป้ายเป็น เตือน! (ภาพ B)
 
 </div>
 
@@ -2265,9 +2265,9 @@ time.sleep_ms(LOOP_MS)
 
 <div class="dots">
 
-① `level = mic.level()` → เลข ความดังตอนนี้ (ภาพ ①)
-② `new = judge(level, state, warn_at)` → ป้าย สถานะ (ภาพ ②)
-③ `draw(level, warn_at, state, acked, loops)` → เลข รอบลูป (ภาพ ③)
+A `level = mic.level()` → เลข ความดังตอนนี้ (ภาพ A)
+B `new = judge(level, state, warn_at)` → ป้าย สถานะ (ภาพ B)
+C `draw(level, warn_at, state, acked, loops)` → เลข รอบลูป (ภาพ C)
 
 </div>
 
@@ -2329,8 +2329,8 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 <div class="credit">ภาพจาก BENTO Emulator ลูกบิดครึ่งทาง = 75.0 มคก./ลบ.ม.</div>
 <div class="dots">
 
-① `judge(avg, level)` → เลข ฝุ่นตอนนี้ / เฉลี่ย (ภาพ ①)
-② `band_of(pm)` → ป้าย ระดับ 4 (ภาพ ②)
+A `judge(avg, level)` → เลข ฝุ่นตอนนี้ / เฉลี่ย (ภาพ A)
+B `band_of(pm)` → ป้าย ระดับ 4 (ภาพ B)
 
 </div>
 <div class="anim-in">
@@ -2367,8 +2367,8 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 
 <div class="dots">
 
-① `on_curtain_stop()` ในแผง OUTLINE → คลิกแล้วไปที่ฟังก์ชันของภารกิจ กรอบน้ำเงินในโค้ด (ภาพ ①)
-② `return L["lc"]` → ค่าที่ใช้ตัดสิน ภารกิจขึ้นเมื่อม่านแสงถูกตัด (ภาพ ②)
+A `on_curtain_stop()` ในแผง OUTLINE → คลิกแล้วไปที่ฟังก์ชันของภารกิจ กรอบน้ำเงินในโค้ด (ภาพ A)
+B `return L["lc"]` → ค่าที่ใช้ตัดสิน ภารกิจขึ้นเมื่อม่านแสงถูกตัด (ภาพ B)
 
 </div>
 <div class="credit">ภาพจาก IDE ตัวอย่าง hmi-machine-control-scene-mid · เลขบรรทัดในภาพมาจากรุ่นก่อน ในโค้ดปัจจุบัน <code>on_curtain_stop()</code> อยู่บรรทัด 659</div>
@@ -2389,8 +2389,8 @@ def judge(avg, level):    # ขึ้นทันที ลงเมื่อพ
 
 ## สนามของฉัน: เลือกเซนเซอร์ของ Eva Kit ที่แทนอุปกรณ์หน้างาน (ต่อ)
 
-<div class="duo"><figure><img src="img/course/myscene-s03-code.webp" alt="แผง OUTLINE และฟังก์ชัน on_curtain_stop" style="max-height:235px"></figure><figure><img src="img/course/myscene-s03-hw.webp" alt="Virtual Hardware Console: POTEN CAPSENSE TILT" style="max-height:235px"></figure></div>
-<div class="credit">ภาพจาก BENTO IDE และ Emulator ตัวอย่าง hmi-machine-control-scene-mid ซ้าย ① คลิกชื่อฟังก์ชันใน OUTLINE ② ฟังก์ชันที่ตอบภารกิจ ขวา แผง HW ของ Emulator (ไม่ใช่ Scene) ① POTEN ② CAPSENSE ③ TILT</div>
+<div class="duo"><figure><img src="img/dots/s03/p45-outline-dots.webp" alt="แผง OUTLINE และฟังก์ชัน on_curtain_stop" style="max-height:235px"></figure><figure><img src="img/dots/s03/hw-mine.webp" alt="Virtual Hardware Console: A POTEN B CAPSENSE C TILT" style="max-height:235px"></figure></div>
+<div class="credit">ภาพจาก BENTO IDE และ Emulator ตัวอย่าง hmi-machine-control-scene-mid ซ้าย A คลิกชื่อฟังก์ชันใน OUTLINE B ฟังก์ชันที่ตอบภารกิจ ขวา แผง HW ของ Emulator (ไม่ใช่ Scene) A POTEN B CAPSENSE C TILT</div>
 
 <div class="tip" style="font-size:.66em"><b>ต่อในสนามของฉัน 3 บรรทัด</b> ① สัมภาษณ์คนหน้างาน (ใบงาน <code>design-thinking/dt-1-empathize_th.md</code>) เพิ่มคำถาม "รู้ได้อย่างไรว่าเครื่อง ห้อง หรือคนผิดปกติ ใช้ตา หู หรือมือ" จดคำพูดจริง ไม่จดชื่อ ② ผสมจริง + จำลอง: จด 1 บรรทัดว่าค่าจาก Eva แทนเซนเซอร์ตัวไหนใน Scene (หน่วย ช่วงค่า) ขั้นเต็มอยู่คาบ 5 ③ กราฟ flow rate: flow = ระดับที่เปลี่ยน ÷ เวลา ลองคิดจากระดับถังของ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> แล้ววาดด้วย <code>ui.Chart</code></div>
 
