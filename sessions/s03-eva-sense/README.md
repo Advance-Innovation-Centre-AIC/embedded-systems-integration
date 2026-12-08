@@ -23,13 +23,13 @@
 
 **เรื่องเดียวของวันนี้:** อ่านเซนเซอร์ → ตัดสิน → ลงมือ ในลูปเดียวที่ไม่หลับยาว ทุกกิจกรรมใช้ตัวอย่างใน BENTO IDE ที่มี id กำกับ ขั้นที่ส่งลงบอร์ดมีบรรทัด **บอร์ดมีปัญหา** ให้ทำต่อใน Emulator แผง **HW**
 
-| ภาพ | ทำอะไร (ตัวอย่างที่ใช้) | ควรเห็น | ใช้จริงตรงไหน |
-|---|---|---|---|
-| <img src="../../slides/img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอไฟจริงกับปุ่มจริง" width="90"> | **1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด** [`aiot-s01-11-lights-and-a-button`](https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button) | กดค้างครั้งเดียว ตัวนับขึ้น 1 | ปุ่มเรียกลิฟต์ นับ "กี่ครั้ง" ไม่ใช่ "นานแค่ไหน" |
-| <img src="../../slides/img/ex/aiot-s05-01-capsense-dimmer.webp" alt="จอแถบสัมผัสหรี่ไฟ" width="90"> | **2 จอสั่งของจริง และของจริงขึ้นจอ** [`aiot-lvgl-sec2-eva-ex06-hw-led-control`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control), [`aiot-lvgl-sec2-eva-ex07-hw-button-status`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex07-hw-button-status), [`aiot-lvgl-sec2-eva-ex11-capsense-hardware`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex11-capsense-hardware) | แตะ ON บนจอ ไฟจริงติด และกดปุ่มจริง ป้ายบนจอเปลี่ยน | ปุ่มบนจอสั่งไฟหน้าเครื่อง ไฟสถานะบนจอตามปุ่มจริง |
-| <img src="../../slides/img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดเสียง" width="90"> | **3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า** [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter), [`aiot-s01-07-ticks-and-beat`](https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat) | ป้าย ห้องเงียบ / มีเสียง และช้าสะสมโตทุกรอบ | เครื่องวัดเสียงโรงงาน ปุ่มหยุดฉุกเฉินที่ลูปหลับจนไม่ตอบ |
-| <img src="../../slides/img/ex/aiot-s12-01-state-machine.webp" alt="จอเครื่องสถานะสามสถานะ" width="90"> | **4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ** [`aiot-s10-05-send-every-5s-still-listen`](https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen), [`aiot-s12-01-state-machine`](https://ide.bentoedge.com/?example=aiot-s12-01-state-machine) และต่อยอดภารกิจ Scene `room_hot` ห้องร้อนเกิน 30 °C ต้องเตือน (ทำต่อในหัวข้อภารกิจ My Room) | กดทุกครั้งถูกนับ และป้ายเปลี่ยน OK → WARN → ALERT | ป้ายเตือนเหลือง/แดงของห้องเซิร์ฟเวอร์ |
-| <img src="../../slides/img/course/s02-field-watch-screen.webp" alt="จอเฝ้าเครื่องด้วยเสียง" width="90"> | **งานรวม ประกอบอุปกรณ์ที่ฟังเสียงเครื่อง ตัดสิน เตือน และรอรับทราบ** [`s03_field_watch.py`](examples/s03_field_watch.py) (ไฟล์ของคอร์ส) | ปกติ → เฝ้าดู → เตือน! กดรับทราบแล้วไฟนิ่ง | เฝ้าเสียงมอเตอร์หรือปั๊มตอนไม่มีคนอยู่ |
+| ทำอะไร (ตัวอย่างที่ใช้) | ควรเห็น | ใช้จริงตรงไหน |
+|---|---|---|
+| **1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด** [`aiot-s01-11-lights-and-a-button`](https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button) | กดค้างครั้งเดียว ตัวนับขึ้น 1 | ปุ่มเรียกลิฟต์ นับ "กี่ครั้ง" ไม่ใช่ "นานแค่ไหน" |
+| **2 จอสั่งของจริง และของจริงขึ้นจอ** [`aiot-lvgl-sec2-eva-ex06-hw-led-control`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control), [`aiot-lvgl-sec2-eva-ex07-hw-button-status`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex07-hw-button-status), [`aiot-lvgl-sec2-eva-ex11-capsense-hardware`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex11-capsense-hardware) | แตะ ON บนจอ ไฟจริงติด และกดปุ่มจริง ป้ายบนจอเปลี่ยน | ปุ่มบนจอสั่งไฟหน้าเครื่อง ไฟสถานะบนจอตามปุ่มจริง |
+| **3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า** [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter), [`aiot-s01-07-ticks-and-beat`](https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat) | ป้าย ห้องเงียบ / มีเสียง และช้าสะสมโตทุกรอบ | เครื่องวัดเสียงโรงงาน ปุ่มหยุดฉุกเฉินที่ลูปหลับจนไม่ตอบ |
+| **4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ** [`aiot-s10-05-send-every-5s-still-listen`](https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen), [`aiot-s12-01-state-machine`](https://ide.bentoedge.com/?example=aiot-s12-01-state-machine) และต่อยอดภารกิจ Scene `room_hot` ห้องร้อนเกิน 30 °C ต้องเตือน (ทำต่อในหัวข้อภารกิจ My Room) | กดทุกครั้งถูกนับ และป้ายเปลี่ยน OK → WARN → ALERT | ป้ายเตือนเหลือง/แดงของห้องเซิร์ฟเวอร์ |
+| **งานรวม ประกอบอุปกรณ์ที่ฟังเสียงเครื่อง ตัดสิน เตือน และรอรับทราบ** [`s03_field_watch.py`](examples/s03_field_watch.py) (ไฟล์ของคอร์ส) | ปกติ → เฝ้าดู → เตือน! กดรับทราบแล้วไฟนิ่ง | เฝ้าเสียงมอเตอร์หรือปั๊มตอนไม่มีคนอยู่ |
 
 ## 1. เมื่อจบคาบ ทำอะไรได้
 
@@ -72,16 +72,47 @@
 
 > โค้ช: ตรวจชื่อในแผง HW ของ Emulator จริงก่อนเริ่มคาบ (ชื่อไฟและแผ่นสัมผัส) แล้วบอกห้องตามที่เห็นบนจอวันนั้น
 
+### ปูพื้นก่อนลงมือ: ลองเล่น 3 หน้า
+
+**ลองเล่น 1 ปุ่ม** (`button-press` กด **USER BTN 1** ค้าง)
+
+<img src="../../slides/img/dots/s03/p08-press-dots.webp" alt="กดปุ่ม USER BTN 1 ค้างแล้วไฟ RGB ติดใน BENTO Emulator" width="640">
+
+① `gpio.button(0).is_pressed()` อ่านปุ่มที่กดค้าง ② `gpio.led(2).on()` ไฟ RGB ในแผง HW ติดตลอดที่กดค้าง
+
+**ลองเล่น 2 ลูกบิด** (`aiot-s05-03-pot-setpoint-deadband`) หมุน **POTEN** ช้า ๆ เทียบจำนวนครั้งที่อ่านกับที่รายงาน
+
+<img src="../../slides/img/dots/s03/p10-pot-count.webp" alt="แถบลูกบิดกับจำนวนครั้งที่อ่านและรายงาน" width="640">
+
+**ลองเล่น 3 ลูปเดียว หลายงาน** (`aiot-s10-05-send-every-5s-still-listen`) กด **USER BTN 1** ระหว่างรอส่ง
+
+<img src="../../slides/img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอลูปส่งทุก 5 วินาทีที่ยังรับการกดปุ่ม" width="640">
+
 ### สายโซ่วันนี้: I/O → Eva Kit → จอ Eva
 
 ปุ่ม ลูกบิด แถบสัมผัส IMU และไมค์ ส่งค่าเข้าโปรแกรม Python ของเราบนแกน CM33 โปรแกรมเรียก `ui.*` เพื่อฝากคำสั่งจอข้าม IPC ไปให้งาน GFX บนแกน CM55 ซึ่งเป็นงานเดียวที่แตะ LVGL แล้ววาดจอ LVGL ให้แตะได้ทีละงาน เฟิร์มแวร์ BENTO เคยล้ม (HardFault) เพราะมีงานอื่นสร้าง widget นอกงาน GFX จอแบ่งเป็นระดับ: Scene ทั้งโรงงาน = L1 (คาบ 5 ขึ้นไป) หน้าหลักของ Eva = L2 หน้าเซนเซอร์เดียว = L3 และ TERMINAL = L4
+
+<img src="../../slides/img/dots/s03/p13-eva-hw.webp" alt="จอ Eva Kit กับแผง HW ของตัวอย่าง button-press" width="640">
+
+<img src="../../slides/img/dots/s03/p14-eva-screen.webp" alt="จอ LVGL ที่งาน GFX วาด" width="640">
+
+ภาพบน: จอ Eva กับแผง HW ② คือปุ่ม USER BTN 1 ที่โปรแกรมอ่าน ภาพล่าง: จอที่งาน GFX วาด ② ช่อง BTN0 ขึ้น TOUCHED
 
 ### จอแย่ vs จอดี
 
 เทียบจอสองแบบของตัวอย่างเดียวกัน [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter)
 
 - **จอดี (L3):** รันตัวอย่างตามเดิม เห็นแถบ ตัวเลขใหญ่ กราฟตามเวลา และป้ายสองสี เขียว = มีเสียง เทา = ห้องเงียบ (`QUIET = 35` บรรทัด 26)
+
+  <img src="../../slides/img/dots/s03/p15-mic-dots.webp" alt="จอดีของเครื่องวัดเสียง มีกราฟ ตัวเลข และแถบ" width="640">
+
+  ① `ch.set_next(0, lv)` กราฟเส้นตามเวลา ② `seg.text(str(lv))` เลขความดังตอนนี้ ③ `bar.value(lv)` แถบ
+
 - **จอแย่ (L4 TERMINAL):** แก้เพื่อเทียบเท่านั้น ใต้บรรทัด 78 `lv = mic.level()` ลบบรรทัด 86–88 (`ch.set_next(0, lv)`, `seg.text(str(lv))`, `bar.value(lv)`) แล้วใส่ `print(lv)` บรรทัดเดียว กด **Program to Device** แล้วดู TERMINAL จะเห็นเลขล้วน ไม่มีหน่วย ไม่มีสี เลื่อนผ่านเร็ว เสร็จแล้วเปิดตัวอย่างใหม่ (บอร์ดมีปัญหา: กด **Run on Emulator** กับไฟล์เดียวกัน)
+
+  <img src="../../slides/img/steps/s03/s03-pvg-poor.webp" alt="จอแย่ TERMINAL พิมพ์เลขล้วนทุกรอบ" width="640">
+
+  วงในภาพคือจุดที่อ่านยาก: เลขล้วน ไม่มีหน่วย ไม่มีสี
 
 กฎจอหน้างาน: ให้กราฟอยู่คู่ตัวเลข และใช้สีบอกสถานะ ไม่ใช่ตกแต่ง จอเฝ้าเครื่องจริงมักให้ตอนปกติเป็นสีเทา แล้วใช้สีเฉพาะตอนผิดปกติ
 
@@ -126,7 +157,17 @@
   2. กด **Program to Device** (บอร์ดมีปัญหา: กด **Run on Emulator**)
   3. ดูท่าที่ 1 ไฟวิ่ง ท่าที่ 2 ไล่ความสว่าง ท่าที่ 3 รอปุ่ม
   4. ในท่าที่ 3 กดปุ่มผู้ใช้ (ใน Emulator คือ **USER BTN 1** ในแผง **HW**) ค้าง 3 วินาที 1 ครั้ง
+
+     <img src="../../slides/img/dots/s03/p19-button-dots.webp" alt="จอไฟจริงกับปุ่มจริง ป้ายปุ่มและตัวนับ" width="640">
+
+     ① `state_lbl.text("ปล่อยอยู่")` ป้ายปุ่มบนบอร์ด ② `seg_cnt.text(str(presses))` เลข กดไปแล้ว (ครั้ง)
+
   5. กดสั้น ๆ 5 ครั้ง ดูตัวนับการกดบนจอ แล้วหาบรรทัด `if down != was_down:` ในโค้ด บรรทัดนี้คือการจับขอบ ถ้าไม่มี กดค้างครั้งเดียวจะนับเป็นร้อย
+
+     <img src="../../slides/img/dots/s03/p20-button-dots.webp" alt="ตัวนับการกดและป้ายสถานะปุ่ม" width="640">
+
+     ① `if down != was_down:` เลข กดไปแล้ว ขึ้นทีละ 1 ต่อการกด ② `state_lbl.text("กดอยู่")` ป้ายสลับ ปล่อยอยู่ / กดอยู่
+
   6. ทำแบบฝึกท้ายไฟล์: ให้การกดแต่ละครั้งเลื่อนไปติดดวงถัดไป วนกลับดวงแรก ใช้ `n_leds` กับ `%` ห้ามพิมพ์เลขจำนวนดวงตรง ๆ แก้สี่ที่ ไล่จากล่างขึ้นบน
      - บรรทัด 215 `leds[SHOW].off()` แก้เป็น `leds[cur].off()`
      - บรรทัด 206 `leds[SHOW].off()` (ใต้ `else:` ตอนปล่อยปุ่ม) ลบทิ้ง ไฟจะได้ค้างหลังปล่อย
@@ -144,9 +185,26 @@
 - **ทายก่อนรัน:** แตะปุ่ม ON บนจอ ไฟดวงไหนติด และโปรแกรมรู้ได้อย่างไรว่ามีคนแตะ
 - **ทำ:** เปิดทีละไฟล์ด้วย **Examples** > **Open in Python** แล้วกด **Program to Device** (บอร์ดมีปัญหา: กด **Run on Emulator**)
   1. [`aiot-lvgl-sec2-eva-ex06-hw-led-control`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control) แตะ **ON** / **OFF** บนจอ แล้วเลื่อนแถบ ดูไฟในแผง **HW** ที่ติดและหรี่ตาม
+
+     <img src="../../slides/img/steps/s03/s03-ex06-led.webp" alt="ตัวอย่าง ex06 บน BENTO Emulator" width="640">
+
+     ① ตัวควบคุมบนจอ ② LED ใน Emulator ติดและหรี่ตาม
+
   2. [`aiot-lvgl-sec2-eva-ex07-hw-button-status`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex07-hw-button-status) กด **USER BTN 1** และแตะแผ่น **CAPSENSE** ในแผง **HW** (ในโค้ดชื่อ CapSense BTN0) ดูป้าย **PRESSED** / **Released**
+
+     <img src="../../slides/img/steps/s03/s03-ex07-button.webp" alt="ตัวอย่าง ex07 บน BENTO Emulator" width="640">
+
+     ① ปุ่ม ② ป้ายสถานะบนจอ
+
   3. อ่าน: ex06 รับ event `"clicked"` กับ `"value_changed"` จาก `ui.poll()` ส่วน ex07 อ่านปุ่มทุก 50 ms แล้วแก้จอเฉพาะตอนค่าเปลี่ยน
   4. ทำเอง: [`aiot-lvgl-sec2-eva-ex11-capsense-hardware`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex11-capsense-hardware) ลากแถบสัมผัส แล้วเปิด [`aiot-s05-01-capsense-dimmer`](https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer) ลากแบบเดียวกัน ปล่อยนิ้วแล้วไฟของสองไฟล์ทำเหมือนกันไหม หาบรรทัดที่ทำให้ต่าง
+
+     <img src="../../slides/img/steps/s03/s03-ex11-capsense.webp" alt="ตัวอย่าง ex11 ลากแถบสัมผัส" width="640">
+
+     <img src="../../slides/img/ex/aiot-s05-01-capsense-dimmer.webp" alt="ตัวอย่างหรี่ไฟด้วยแถบสัมผัส" width="640">
+
+     ภาพบน ex11: ① แผ่นสัมผัส ② จอ ภาพล่าง: ตัวหรี่ไฟที่ใช้เทียบ
+
 - **ควรเห็น:** แตะจอแล้วไฟจริงติด กดปุ่มจริงแล้วป้ายบนจอเปลี่ยน
 - **ผ่านเมื่อ:** ชี้ได้ว่าบรรทัดไหนรับ event จากจอ บรรทัดไหนอ่านของจริงขึ้นจอ และอธิบายผลการปล่อยนิ้วของสองไฟล์ได้
 - **ติดขัด:** ไฟติดผิดดวง ให้เลือกดวงจากชื่อ ไม่ใช่จากเลข ดวงที่ชื่อ RGB_RED บน Eva เป็นสีน้ำเงิน จอหยุดรับปุ่มเพราะตัวอย่างรันครบเวลาแล้ว ให้กด **Program to Device** ใหม่ (บอร์ดมีปัญหา: กด **Run on Emulator** ใหม่)
@@ -162,8 +220,14 @@
   2. ให้ทั้งโต๊ะเงียบ 10 วินาที จดระดับที่เห็นบ่อยที่สุด ทำ 3 ครั้ง ใช้ค่าสูงสุด แล้วจดตอนพูดปกติและตอนตบมือ
   3. แก้บรรทัด 26 `QUIET = 35` ให้สูงกว่าระดับห้องเงียบของโต๊ะตัวเองเล็กน้อย
   4. ส่งอีกครั้ง
+
+     <img src="../../slides/img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดระดับเสียง" width="640">
+
   5. เปิด [`aiot-s01-07-ticks-and-beat`](https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat) แล้วกด **Program to Device** (บอร์ดมีปัญหา: กด **Run on Emulator**)
   6. ดูเลข "ช้าสะสม" ในท่าที่ 1 กับท่าที่ 2
+
+     <img src="../../slides/img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอจับเวลาลูป เลขช้าสะสม" width="640">
+
   7. ทำแบบฝึกท้ายไฟล์: แก้บรรทัด 18 เป็น `SWITCH_AT = 41` (41 = ไม่เปลี่ยนท่า)
   8. **ทำนายก่อนส่ง** ว่าช้าสะสมตอนจบราวเท่าไร จดลงตาราง
   9. กด **Program to Device** แล้วจดค่าจริง
@@ -183,9 +247,19 @@
 - **ทำ:**
   1. [`aiot-s10-05-send-every-5s-still-listen`](https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen): รัน (Emulator หรือบอร์ด)
   2. กดปุ่มผู้ใช้ 10 ครั้งระหว่างรอ จด "รับได้: _ ครั้ง"
+
+     <img src="../../slides/img/dots/s03/p28-send5s.webp" alt="จอลูปส่งทุก 5 วินาที นับการกดที่รับได้" width="640">
+
+     ดูบรรทัด รับได้: _ ครั้ง ใต้แถบเวลา
+
   3. **ทดลองทำพัง:** บรรทัด 38 `LOOP_MS = 5000`
   4. รันใหม่ กดปุ่ม 10 ครั้งเท่าเดิม จดแล้วไปต่อ ไม่ต้องรอจบ
   5. [`aiot-s12-01-state-machine`](https://ide.bentoedge.com/?example=aiot-s12-01-state-machine): ตอบก่อนว่า ถ้าเช็ก WARN ก่อน ALERT ใน `level_of()` จะเกิดอะไร
+
+     <img src="../../slides/img/dots/s03/p27-state-dots.webp" alt="จอเครื่องสถานะ OK WARN ALERT" width="640">
+
+     ① `return "OK"` ป้ายสถานะที่ตัดสิน ② `WARN_LIMIT = 8.0` เส้นส้ม ③ `ALERT_LIMIT = 15.0` เส้นแดง
+
   6. ลองจริง: ตัดบรรทัด 37–38 (`if value > WARN_LIMIT:` กับ `return "WARN"`) ไปวางเหนือบรรทัด 35
   7. รัน ดูผล แล้วย้ายกลับ
 
@@ -203,12 +277,20 @@
 - **เป้า:** รันตัวอย่างที่ผูกกับภารกิจ แล้วอ่านผลที่การ์ดภารกิจใน Scene
 - **ใช้จริง:** `room_hot` เทอร์โมสตัทที่ต้องไม่เตือนจากค่าเดียวที่กระโดด, `plant_water` แจ้งเตือนความชื้นดินในเรือนกระจกหรือต้นไม้ในออฟฟิศ และ `stuffy_air` เตือนเปิดหน้าต่างเมื่อ CO2 สูง
 - **ทำ:** ทำทีละภารกิจ
-  <img src="../../slides/img/course/s03-room-hot-pass.webp" alt="การ์ดภารกิจ room_hot ใน Scene ขึ้น Pass" height="90"> <img src="../../slides/img/course/s03-plant-water-pass.webp" alt="การ์ดภารกิจ plant_water ใน Scene ขึ้น Pass" height="90"> <img src="../../slides/img/course/s03-stuffy-air-pass.webp" alt="การ์ดภารกิจ stuffy_air ใน Scene ขึ้น Pass" height="90">
+  <img src="../../slides/img/dots/s03/p32-room-pass.webp" alt="การ์ดภารกิจ room_hot ใน Scene ขึ้น Pass" width="640">
+
+  ภาพจาก BENTO Scene ที่ตั้งภาษาอังกฤษ Pass คือ ผ่าน
+
   1. ใน BENTO Scene กด **เปลี่ยนระบบ** แล้วเลือก **ห้องของฉัน** (ควรเห็น ชื่อระบบที่แถบบนเป็น ห้องของฉัน)
   2. เปิดสวิตช์ **แผงช่าง** ที่แถบบน ปล่อยความเร็วไว้ที่ ×10 (ควรเห็น `myroom/room` มาในแผงข้อความ MQTT ราวทุก 1 วินาที)
-  3. ถ้ายังไม่ได้แชร์ Scene ในเครือข่าย ทำ **ให้บอร์ดและ Emulator ต่อเข้ามาได้** ก่อน แล้วกด **จับคู่ BENTO IDE** กด **คัดลอก** ที่แถว **IDE บนเครื่องนี้** ใน BENTO IDE กดปุ่ม **BENTO Scene** บนแถบเครื่องมือ วางในช่อง **QR text** แล้วกด **Pair** (ควรเห็น หน้าต่าง Connect to Scene มีช่อง QR text ที่อยู่ Scene และรหัส 9 ตัว)
+  3. ถ้ายังไม่ได้แชร์ Scene ในเครือข่าย ทำ **ให้บอร์ดและ Emulator ต่อเข้ามาได้** ก่อน ใน Scene เปิดหน้าต่าง **แชร์และจับคู่** กด **จับคู่ BENTO IDE** แล้วคัดลอกข้อความ QR (เหมือนกุญแจเข้าห้อง ห้ามโพสต์หรือถ่ายภาพส่งต่อ) ใน BENTO IDE กดปุ่ม **BENTO Scene** บนแถบเครื่องมือ วางในช่อง **QR text** แล้วกด **Pair** (ควรเห็น หน้าต่าง Connect to Scene มีช่อง QR text ที่วางข้อความแล้ว)
+
+     <img src="../../slides/img/steps/s03/s03-p25-gap.webp" alt="ลำดับจับคู่ BENTO Scene กับ BENTO IDE" width="640">
+
+     เลข ① ถึง ⑥ ในภาพตรงกับขั้น 1 ถึง 6 (ข้อความ QR ถูกปิดไว้)
+
   4. เปิด Chrome หรือ Edge ไปที่ลิงก์ตัวอย่างในตาราง กด **Open in Python** ถ้าขึ้นหน้าต่างเลือกบอร์ด เลือกการ์ดบอร์ดของคุณ (ไม่มีบอร์ดเลือก TESAIoT Dev Kit) ถ้า IDE ถามว่าแทนที่โค้ดในตัวแก้ไข กดปุ่มที่ขึ้นต้นด้วย **เปิด** (ควรเห็น โค้ดอยู่ในแท็บ **Python** บรรทัดแรกคือ `SCENE_IP = ""`)
-  5. กด **▶ Run on Emulator** โดยไม่แก้โค้ด ถ้า Chrome ถามเรื่องอุปกรณ์ในเครือข่ายท้องถิ่น กด **Allow** (ควรเห็น TERMINAL ขึ้น `[emulator] connected to the real broker` และ Emulator ขึ้นในรายการบอร์ดของ Scene) <!-- emu-ok: Scene mode-1 teaching -->
+  5. กด **Program to Device** โดยไม่แก้โค้ด บอร์ดมีปัญหา: กด **▶ Run on Emulator** ถ้า Chrome ถามเรื่องอุปกรณ์ในเครือข่ายท้องถิ่น กด **Allow** (ควรเห็น TERMINAL ขึ้น `[emulator] connected to the real broker` ตามด้วยบรรทัด `[Scene]` ว่าผูกตัวอย่างนี้แล้ว)
   6. ใน Scene เปิดแท็บ **ภารกิจ** (Missions) ของแผงเหตุขัดข้อง กดเริ่ม (**Start**) ภารกิจที่ตรงกับตัวอย่าง (ควรเห็น การ์ดภารกิจขึ้น **Pass**) ถ้ากดเริ่มโดยไม่ได้รันตัวอย่าง การ์ดจะขึ้น **Fail** เพราะไม่มีบอร์ดรายงาน
   - **ติดขัด:** TERMINAL ขึ้น `refused` แปลว่า IDE ยังไม่ได้จับคู่กับระบบที่เปิดอยู่ ให้จับคู่ใหม่ที่ขั้น 3 ถ้าสลับระบบใน Scene ก็ต้องจับคู่ใหม่
 
@@ -219,26 +301,51 @@
   | `stuffy_air` CO2 เกิน 1200 ppm ต้องบอกให้เปิดหน้าต่าง | [`hmi-ambient-kinder-clock`](https://ide.bentoedge.com/?example=hmi-ambient-kinder-clock) | `co2_high` | ผ่าน |
 
 - **ควรเห็น:** การ์ดของภารกิจนั้นขึ้น **ผ่าน**
-- **บอร์ดมีปัญหา:** ไม่ต้องรอบอร์ด ทางนี้รันบน Emulator อยู่แล้ว
+- **บอร์ดมีปัญหา:** ใช้ **▶ Run on Emulator** ในขั้น 5 ก็ทำได้ครบ
 - ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 แล้วการ์ดของภารกิจนั้นขึ้นผ่าน
 - **ติดขัด:** การ์ดไม่ขึ้นผ่าน ตรวจว่าเปิดตัวอย่างที่ตรงกับแถวในตาราง และยังไม่ได้แก้ข้อความในไฟล์
 
 ### งานรวม: ประกอบอุปกรณ์ภาคสนามตัวแรก ที่ฟังเสียงเครื่องจักร ตัดสิน เตือน และรอรับทราบ (ระดับ 5)
 - **เป้า:** ประกอบทุกอย่างของวันนี้เป็นอุปกรณ์ภาคสนามหนึ่งตัวที่หน้างานใช้ได้จริง
 - **ใช้จริง:** เฝ้าเสียงมอเตอร์หรือปั๊มตอนไม่มีคนอยู่ ไฟล์ของคอร์ส `s03_field_watch.py` ต่อยอดจาก `aiot-s10-05-send-every-5s-still-listen` และ `aiot-s12-01-state-machine`
+
+<img src="../../slides/img/steps/s03/s03-p26-gap.webp" alt="จองานรวมสามสถานะ" width="640">
+
+ภาพ ① ใช้โค้ดตามไฟล์ ภาพ ② ③ ถ่ายหลังแก้ให้เกณฑ์ต่างจากลูกบิด POTEN
+
 - **ทำ:**
   1. เปิด [`s03_field_watch.py`](examples/s03_field_watch.py) (ไฟล์ของคอร์ส ไม่มีใน Examples)
   2. กดไอคอน **Copy raw file** ข้างปุ่ม **Raw** มุมขวาบนของกรอบโค้ด
+
+     <img src="../../slides/img/course/s02-copy-raw.webp" alt="คัดลอกไฟล์จาก GitHub ไปวางใน BENTO IDE" width="640">
+
+     ① Copy raw ② แท็บ Python ③ บรรทัด 1 หลังวาง (ภาพจากคาบก่อน ชื่อไฟล์ต่างจากวันนี้)
+
   3. ใน BENTO IDE กดแท็บ **Python**
   4. คลิกในตัวแก้โค้ด กด Ctrl+A (Mac ⌘A) แล้วกด Ctrl+V (Mac ⌘V) วางทับ บรรทัด 1 ต้องขึ้น `# s03_field_watch.py`
   5. แก้บรรทัด 21 `DEVICE_ID = "eva-00"` เป็นเลขโต๊ะ เช่น `"eva-07"`
   6. กด **Program to Device** (ถามแทนที่ กด **Replace**) จอบอร์ดต้องขึ้น "เฝ้าเครื่องด้วยเสียง" และ TERMINAL พิมพ์บรรทัด `{"id": ...}` ทุก 3 วินาทีโดยไม่มี error (บอร์ดมีปัญหา: กด **Run on Emulator** กับไฟล์เดียวกัน จอจำลองขึ้นข้อความเดียวกัน)
+
+     <img src="../../slides/img/course/s02-field-watch.webp" alt="s03_field_watch.py สถานะปกติใน BENTO Emulator" width="640">
+
+     สถานะปกติ บนบอร์ดจริงชื่อปุ่มในบรรทัดรับทราบอาจต่างจากภาพ
+
   7. ทุกครั้งที่แก้โค้ดในข้อถัดไป กด **Program to Device** ใหม่
   8. บนบอร์ด หมุนลูกบิดตั้งเกณฑ์ให้สูงกว่าเสียงห้องเงียบของโต๊ะเล็กน้อย บน Emulator ลูกบิด POTEN คุมทั้งเกณฑ์และเสียงจำลอง สถานะจึงค้างที่ ปกติ ให้ใส่ `#` หน้าบรรทัด 152 `warn_at = read_setpoint(warn_at)` เกณฑ์จะค้างที่ 50 / 70 (ค่าเริ่มในบรรทัด 128) แล้วใช้ POTEN เป็นเสียงอย่างเดียว
   9. ทำเสียง (บอร์ด) หรือหมุน **POTEN** ขึ้นช้า ๆ (Emulator) ให้ป้ายขึ้น "เฝ้าดู" แล้ว "เตือน!" ไฟ LED เปลี่ยนตาม และกะพริบตอนเตือน
+
+     <img src="../../slides/img/dots/s03/p41-loop-dots.webp" alt="จอเฝ้าเสียง เลขความดัง ป้ายสถานะ รอบลูป" width="563">
+
+     ① `level = mic.level()` ความดังตอนนี้ ② `new = judge(level, state, warn_at)` ป้ายสถานะ ③ `draw(...)` เลขรอบลูป
+
   10. กดปุ่มผู้ใช้ (บอร์ด: ชื่อปุ่มอยู่ในบรรทัด "กด … เพื่อรับทราบการเตือน" บนจอ Emulator: **USER BTN 1**) ป้ายต่อท้ายว่า (รับทราบ) และไฟติดนิ่ง
   11. แบบฝึกข้อ 1: แก้บรรทัด 24 เป็น `HYST = 0` แล้วรันใหม่ (กด **Program to Device** ใหม่ บอร์ดมีปัญหา: **Run on Emulator**)
   12. ทำให้ป้ายสลับ ปกติ กับ เฝ้าดู (บอร์ด: ทำเสียงให้แกว่งรอบเกณฑ์ Emulator: เสียงจำลองขึ้นลงช้า ๆ เอง วาง POTEN ตรงที่ป้ายเริ่มสลับแล้วปล่อยมือ) แตะปุ่ม **Console** สีเขียวบนจอ นับบรรทัด "ปกติ -> เฝ้าดู ..." ภายใน 30 วินาที แล้วทำซ้ำด้วย `HYST = 5` ที่ตำแหน่งเดิม
+
+      <img src="../../slides/img/dots/s03/p39-watch.webp" alt="ป้ายสถานะ เฝ้าดู" width="528">
+
+      ② ป้ายสถานะที่ต้องนับว่าสลับกี่ครั้ง
+
   13. แบบฝึกข้อ 2: เปลี่ยนจากฟังเสียงเป็น **วัดการสั่นจาก IMU** โดยไม่แตะส่วน 3) ลอจิกตัดสินใจ (บรรทัด 66–79) แก้สองที่ ไล่จากล่างขึ้นบน
       - บรรทัด 142 `level = mic.level()` แก้เป็น `level = read_vibration()`
       - ใต้บรรทัด 64 (บรรทัดว่างใต้ `show_leds`) เติมฟังก์ชันนี้ แล้วส่งลงบอร์ด เขย่าบอร์ดแทนการทำเสียง
@@ -254,6 +361,10 @@
           return min(100, int(abs(g - 9.8) * 20))
       ```
 
+      <img src="../../slides/img/dots/s03/p40-shake-dots.webp" alt="กด Shake ในแผง HW แล้วป้ายเป็น เตือน!" width="640">
+
+      ① `sensors.bmi270.motion()` ปุ่ม Shake ในแผง HW ② `return min(100, int(abs(g - 9.8) * 20))` เลขช่องแรกขึ้นถึง 100 ป้ายเป็น เตือน!
+
   14. แบบฝึกข้อ 3: แก้บรรทัด 27 เป็น `DRAW_MS = 5000` แล้วกด **Program to Device**
   15. กดปุ่มรับทราบ แล้วตอบว่าปุ่มยังรับทราบทันทีไหม เพราะอะไร
 - **ควรเห็น:** ขั้น 6 จอจำลองขึ้น "เฝ้าเครื่องด้วยเสียง" และ TERMINAL พิมพ์บรรทัด `{"id": ...}` ทุก 3 วินาทีโดยไม่มี error
@@ -266,11 +377,15 @@
 - **เป้า:** รู้ว่าภารกิจตัดสินจากค่าอะไร และเซนเซอร์ตัวไหนบน Eva Kit แทนค่านั้นได้
 - **ทำ:** (กลุ่ม A เปิด [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) จากลิงก์ เป็นตัวอย่างเฉพาะ Dev Kit ค้นจาก Eva ไม่เจอ อ่านโค้ดและลองใน Emulator เท่านั้น ห้ามส่งลงบอร์ด Eva) ในแผง **OUTLINE** คลิก `on_<id ของภารกิจ>()` ดูค่าที่ฟังก์ชันใช้ตัดสิน เช่น `on_curtain_stop()` ใช้ `L["lc"]` (สถานะม่านแสง) แล้วเลือกเซนเซอร์บน Eva Kit ที่แทนได้ ลองขยับตัวนั้นในแผง **HW** (Virtual Hardware Console) ของ Emulator เช่นลูกบิด **POTEN** แถบสัมผัส **CAPSENSE** หรือ **TILT · BMI270** (ไมค์อยู่ใต้ปุ่ม **Vision/Voice**) ขณะ Emulator ยังขึ้น SIM ค่าใน `on_*()` มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า จากนั้นทำขั้น 4 ผลของภารกิจ โค้ชเฉลยบนจอ
 
-  <img src="../../slides/img/course/myscene-s03-code.webp" alt="BENTO IDE แผง OUTLINE เลข 1 ที่ on_curtain_stop และเลข 2 ที่ตัวฟังก์ชันซึ่งคืนค่า L lc" width="640">
+  <img src="../../slides/img/dots/s03/p45-outline-dots.webp" alt="BENTO IDE แผง OUTLINE ที่ on_curtain_stop" width="640">
+
+  ① `on_curtain_stop()` ในแผง OUTLINE คลิกแล้วไปที่ฟังก์ชันของภารกิจ ② `return L["lc"]` ค่าที่ใช้ตัดสิน (เลขบรรทัดในภาพเป็นรุ่นก่อน ปัจจุบันบรรทัด 659)
+
+  <img src="../../slides/img/dots/s03/p45b-missions.webp" alt="แท็บ Missions ใน BENTO Scene ภารกิจขึ้น Pass" width="640">
 
   <img src="../../slides/img/course/myscene-s03-hw.webp" alt="Virtual Hardware Console ของ BENTO Emulator เลข 1 ลูกบิด POTEN เลข 2 CAPSENSE เลข 3 TILT BMI270" width="560">
 
-  *ภาพจาก BENTO IDE ตัวอย่าง hmi-machine-control-scene-mid ① คลิกชื่อฟังก์ชันในแผง OUTLINE ② ฟังก์ชันที่ตอบภารกิจ และในแผง HW ① ลูกบิด POTEN ② CAPSENSE ③ TILT · BMI270* วิธีทำทีละขั้นและตารางกลุ่มอยู่ในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md)
+  *ในแผง HW ① ลูกบิด POTEN ② CAPSENSE ③ TILT · BMI270* วิธีทำทีละขั้นและตารางกลุ่มอยู่ในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md)
 - **ผ่านเมื่อ:** ตาราง 3 ช่อง ค่าในโค้ด, อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ
 - **ติดขัด:** Emulator ยังขึ้น SIM แปลว่ายังไม่ได้วาง 5 บรรทัดจากแผงต่อบอร์ดของระบบกลุ่ม หรือยังไม่ได้กด Allow ใน Chrome
 - **ต่อในสนามของฉัน 3 บรรทัด:**
@@ -284,6 +399,11 @@
 - **เพิ่มเติม B ตรวจการล้ม:** รัน [`aiot-s06-02-imu-fall-detection`](https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection) ปล่อยบอร์ดลงเบาะนุ่ม (บอร์ดมีปัญหา ใช้ **TILT** กับ Shake ในแผง **HW**) ใช้จริง: นาฬิกาเตือนผู้สูงอายุล้ม
   - **ผ่านเมื่อ:** อธิบายได้ว่าทำไมต้องตรวจสามขั้น "ตกอิสระ กระแทก และนิ่ง" ตามลำดับ ดูแรงกระแทกอย่างเดียวไม่พอ
 - **เพิ่มเติม C เตือนฝุ่น PM2.5:** เปิด [`s03_pm25_alert.py`](examples/s03_pm25_alert.py) แล้ววางทับในแท็บ **Python** แบบเดียวกับงานรวม ลูกบิดแทนเซนเซอร์ฝุ่น ไฟล์จัดระดับ 1–5 ตามเกณฑ์ดัชนีคุณภาพอากาศของกรมควบคุมมลพิษ ชุดเดียวกับ [`hmi-environment-air-quality`](https://ide.bentoedge.com/?example=hmi-environment-air-quality) ทำแบบฝึกท้ายไฟล์ 3 ข้อ หมุนลูกบิดเริ่มจาก 0 เสมอ
+
+  <img src="../../slides/img/dots/s03/p43-pm-dots.webp" alt="จอเตือนฝุ่น ค่าเฉลี่ยและระดับ" width="520">
+
+  ① `judge(avg, level)` ฝุ่นตอนนี้ / เฉลี่ย ② `band_of(pm)` ป้ายระดับ (ลูกบิดครึ่งทาง = 75.0 มคก./ลบ.ม.)
+
   - เกณฑ์ PM2.5 เฉลี่ย 24 ชั่วโมง (มคก./ลบ.ม.): 0–15 ดีมาก, 15.1–25 ดี, 25.1–37.5 ปานกลาง, 37.6–75 เริ่มมีผลกระทบต่อสุขภาพ และเกิน 75 มีผลกระทบต่อสุขภาพ ไฟล์นี้ย่อเหลือ 30 วินาทีให้เห็นผลในห้อง
   - **ผ่านเมื่อ:** โค้ชเห็นบนบอร์ดจริงว่าหมุนลูกบิดจาก 0 ขึ้นสุดเร็ว ๆ แล้วระดับค่อย ๆ ไต่ขึ้นตามค่าเฉลี่ย ไม่กระโดดถึงระดับ 5 ทันที และนักกีฬาบอกได้ว่าค่าเฉลี่ยยาวช่วยอะไรและเสียอะไร พร้อมตาราง HYST 0 กับ 2 ที่มีเลขจริง
 
@@ -335,6 +455,10 @@
 - [ ] **ขอบ:** กดค้าง 1 ครั้ง ตัวนับขึ้น 1 และชี้บรรทัด `if down != was_down:` ได้ (กิจกรรม 1)
 - [ ] **จอกับของจริง:** แตะจอแล้วไฟติด กดปุ่มจริงแล้วป้ายบนจอเปลี่ยน และชี้บรรทัดที่รับ event ได้ (กิจกรรม 2)
 - [ ] **ลูปไม่หลับยาว:** ตาราง LOOP_MS 100 กับ 5000 มีเลขจริง และบอกได้ว่าทำไม 5000 พลาดการกด (กิจกรรม 4)
+
+<img src="../../slides/img/dots/s03/p49-ex07.webp" alt="จอ ex07 ปุ่มจริงขับป้ายบนจอ" width="640">
+
+ข้อจอกับของจริง: ② ป้าย USER Button 1 บนจอขึ้น PRESSED ตอนกดปุ่มจริง
 
 **แฟ้มหลักฐาน 3 ชิ้น**
 
