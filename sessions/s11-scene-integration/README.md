@@ -91,7 +91,7 @@
 - **ทำ:**
   1) บันทึกงานที่เปิดอยู่ใน Scene ก่อน แล้วกด **ไฟล์** › **เปิด…** เลือก `esi-board-live.bentoscene` กด **เปิด** (อย่าดับเบิลคลิกไฟล์จาก Finder หรือ File Explorer)
 
-     <img src="../../slides/img/steps/s11/s11-open-file.webp" alt="เลข 1 เมนู ไฟล์ เปิด เลข 2 ไฟล์ esi-board-live.bentoscene เลข 3 ปุ่ม Open" width="720">
+     <img src="../../slides/img/steps/s11/s11-r3-open-file.webp" alt="เลข 1 เมนู ไฟล์ เปิด เลข 2 ไฟล์ esi-board-live.bentoscene เลข 3 ปุ่ม Open" width="720">
 
      *① กด **ไฟล์ › เปิด…** ② เลือก `esi-board-live.bentoscene` ③ กด **Open** (ภาพจาก Linux กล่องเลือกไฟล์บน Mac และ Windows หน้าตาต่างกัน)*
 
@@ -113,7 +113,7 @@
 
 **5.** ใน <b>Scene</b> แถบบนขวา กด <b>ตั้งค่า</b>
 
-<img src="../../slides/img/steps/s11/s11-st-m1-05.webp" alt="เลข 5 ปุ่ม ตั้งค่า" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-m1-05.webp" alt="เลข 5 ปุ่ม ตั้งค่า" width="720">
 
 *เลข 5: ปุ่ม ตั้งค่า*
 
@@ -143,7 +143,7 @@
 
 **10.** ใน <b>Scene</b> กด <b>✕</b> ปิดกล่องตัวช่วย แล้วปิดหน้าตั้งค่า
 
-<img src="../../slides/img/steps/s11/s11-st-m1-10.webp" alt="เลข 10 ปุ่มกากบาทของตัวช่วย" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-m1-10.webp" alt="เลข 10 ปุ่มกากบาทของตัวช่วย" width="720">
 
 *เลข 10: ปุ่มกากบาทของตัวช่วย*
 
@@ -163,11 +163,11 @@
 
 #### ทางเลือก (Scene 0.7.4): จับคู่ Emulator แทนการวาง 5 บรรทัด <!-- emu-ok: pairing gives the address to the Emulator only -->
 
-<b>ข้ามได้</b> ทางหลักคือวาง 5 บรรทัดในหน้าถัดไป ทางนี้ใช้กับ <b>Emulator</b> เท่านั้น
+<b>ข้ามได้</b> ทางหลักคือวาง 5 บรรทัด ตามกิจกรรม 1 (3/5) ทางนี้ใช้กับ <b>Emulator</b> เท่านั้น
 
 **1.** ใน <b>Scene</b> ที่ตั้งรหัสลับแล้ว (คาบ 9) ใต้แถบบน กดป้าย <b>แชร์แล้ว</b>
 
-<img src="../../slides/img/steps/s11/s11-st-emp-01.webp" alt="เลข 1 ป้าย แชร์แล้ว" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-emp-01.webp" alt="เลข 1 ป้าย แชร์แล้ว" width="720">
 
 *เลข 1: ป้าย แชร์แล้ว*
 
@@ -197,11 +197,11 @@
 
 **6.** ใน <b>BENTO IDE</b> กด <b>จับคู่ · Pair</b>
 
-<img src="../../slides/img/steps/s11/s11-st-emp-06.webp" alt="เลข 6 ปุ่ม จับคู่ Pair" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-emp-06.webp" alt="เลข 6 ปุ่ม จับคู่ Pair" width="720">
 
 *เลข 6: ปุ่ม จับคู่ Pair*
 
-**7.** ใน <b>BENTO IDE</b> เปิด <code>esi-eva-board-to-scene</code> (วิธีเดียวกับกิจกรรม 1 (3/5) ขั้น 1–7) จบที่ <b>Open in Python</b>
+**7.** ใน <b>BENTO IDE</b> เปิด <code>esi-eva-board-to-scene</code> (ใช้ขั้น 1–7 ของกิจกรรม 1 (3/5) ที่อยู่ถัดไป) จบที่ <b>Open in Python</b>
 
 <img src="../../slides/img/steps/s11/s11-st-emp-07.webp" alt="เลข 7 ปุ่ม Open in Python" width="720">
 
@@ -209,7 +209,7 @@
 
 **8.** ใน <b>BENTO IDE</b> ไม่ต้องวางบรรทัดใด กด <b>Run on Emulator</b>
 
-<img src="../../slides/img/steps/s11/s11-st-emp-08.webp" alt="เลข 8 ปุ่ม Run on Emulator" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-emp-08.webp" alt="เลข 8 ปุ่ม Run on Emulator" width="720">
 
 *เลข 8: ปุ่ม Run on Emulator*
 
@@ -221,7 +221,7 @@
 
 **10.** ใน <b>Emulator</b> แผง <b>Virtual Hardware Console</b> ลากลูกบิด <b>POTEN</b>
 
-<img src="../../slides/img/steps/s11/s11-p-emp-10.webp" alt="เลข 10 ลูกบิด POTEN" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-emp-10.webp" alt="เลข 10 ลูกบิด POTEN" width="720">
 
 *เลข 10: ลูกบิด POTEN*
 
@@ -251,7 +251,7 @@
 
 **4.** ใน <b>BENTO IDE</b> แถบเครื่องมือบน กด <b>Examples</b>
 
-<img src="../../slides/img/steps/s11/s11-st-eva-04.webp" alt="เลข 4 ปุ่ม Examples" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-eva-04.webp" alt="เลข 4 ปุ่ม Examples" width="720">
 
 *เลข 4: ปุ่ม Examples*
 
@@ -287,7 +287,7 @@
 
 **10.** ใน <b>BENTO IDE</b> เหนือช่องโค้ด กด <b>Run on Emulator</b>
 
-<img src="../../slides/img/steps/s11/s11-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator" width="720">
 
 *เลข 10: ปุ่ม Run on Emulator*
 
@@ -299,17 +299,17 @@
 
 **12.** ใน <b>Emulator</b> แผง <b>Virtual Hardware Console</b> หมุน <b>POTEN</b> ไป 50
 
-<img src="../../slides/img/steps/s11/s11-p-eva-12.webp" alt="เลข 12 ลูกบิด POTEN ที่ 50" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-eva-12.webp" alt="เลข 12 ลูกบิด POTEN ที่ 50" width="720">
 
 *เลข 12: ลูกบิด POTEN ที่ 50*
 
 **13.** ใน <b>Emulator</b> หมุนลูกบิดต่อให้เกิน 70
 
-<img src="../../slides/img/steps/s11/s11-p-eva-13.webp" alt="เลข 13 ลูกบิด POTEN เกิน 70" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-eva-13.webp" alt="เลข 13 ลูกบิด POTEN เกิน 70" width="720">
 
 *เลข 13: ลูกบิด POTEN เกิน 70*
 
-> <b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>NO BROKER</b> แปลว่ายังไม่ได้วาง 5 บรรทัด หรือกด <b>Block</b> ที่ Chrome ชิ้นค้าง 0 ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ใหม่ หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> วางในแท็บ <b>Python</b>
+> <b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>NO BROKER</b> แปลว่ายังไม่ได้วาง 5 บรรทัด หรือกด <b>Block</b> ที่ Chrome (แก้: ไอคอนซ้ายช่องที่อยู่ › <b>Site settings</b> › สิทธิ์เครือข่ายในเครื่อง ตั้ง <b>Allow</b> แล้วโหลดหน้าใหม่) ชิ้นค้าง 0 ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ใหม่ หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> (GitHub ของคอร์ส คาบ 11) วางในแท็บ <b>Python</b>
 
 <img src="../../slides/img/steps/s11/s11-real-eva-pot50.webp" alt="ซ้าย Emulator Eva Kit Pot 50 เปอร์เซ็นต์ เลข 1 ขวา Scene ชิ้น Eva Kit Knob 50 เลข 2" width="720">
 
@@ -341,7 +341,7 @@
 
 **4.** ใน <b>BENTO IDE</b> แถบเครื่องมือบน กด <b>Examples</b>
 
-<img src="../../slides/img/steps/s11/s11-st-eva-04.webp" alt="เลข 4 ปุ่ม Examples" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-eva-04.webp" alt="เลข 4 ปุ่ม Examples" width="720">
 
 *เลข 4: ปุ่ม Examples*
 
@@ -377,7 +377,7 @@
 
 **10.** ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b>
 
-<img src="../../slides/img/steps/s11/s11-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)" width="720">
 
 *เลข 10: ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)*
 
@@ -389,7 +389,7 @@
 
 **12.** ใน <b>Scene</b> แถบบน กด <b>แผงช่าง</b> แล้วดูแผงข้อความ MQTT
 
-<img src="../../slides/img/steps/s11/s11-st-rt-12.webp" alt="เลข 12 ปุ่ม แผงช่าง" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-rt-12.webp" alt="เลข 12 ปุ่ม แผงช่าง" width="720">
 
 *เลข 12: ปุ่ม แผงช่าง*
 
@@ -443,7 +443,7 @@
 
 **7.** ใน <b>Scene</b> กด <b>ตั้งรหัสลับและล็อกเลย</b>
 
-<img src="../../slides/img/steps/s11/s11-st-rb-05.webp" alt="เลข 5 เลข 6 เลข 7 ช่องรหัสลับ ช่องพิมพ์ซ้ำ ปุ่มตั้งรหัสลับ" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-rb-05.webp" alt="เลข 5 เลข 6 เลข 7 ช่องรหัสลับ ช่องพิมพ์ซ้ำ ปุ่มตั้งรหัสลับ" width="720">
 
 *เลข 5 เลข 6 เลข 7: ช่องรหัสลับ ช่องพิมพ์ซ้ำ ปุ่มตั้งรหัสลับ*
 
@@ -461,7 +461,7 @@
 
 **10.** ใน <b>Scene</b> ใต้แถบบน กดป้าย <b>แชร์แล้ว · เฉพาะที่จับคู่</b>
 
-<img src="../../slides/img/steps/s11/s11-st-rb-10.webp" alt="เลข 10 ป้าย แชร์แล้ว" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-rb-10.webp" alt="เลข 10 ป้าย แชร์แล้ว" width="720">
 
 *เลข 10: ป้าย แชร์แล้ว*
 
@@ -479,13 +479,13 @@
 
 **15.** ใน <b>Scene</b> กด <b>สร้างรหัส</b>
 
-<img src="../../slides/img/steps/s11/s11-st-rb-12.webp" alt="เลข 12 เลข 13 เลข 14 เลข 15 ชื่อบอร์ด บทบาทผู้ควบคุม หัวข้อ esi/eva1/state และปุ่มสร้างรหัส" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-rb-12.webp" alt="เลข 12 เลข 13 เลข 14 เลข 15 ชื่อบอร์ด บทบาทผู้ควบคุม หัวข้อ esi/eva1/state และปุ่มสร้างรหัส" width="720">
 
 *เลข 12 เลข 13 เลข 14 เลข 15: ชื่อบอร์ด บทบาทผู้ควบคุม หัวข้อ esi/eva1/state และปุ่มสร้างรหัส*
 
 **16.** ใน <b>BENTO IDE</b> (เสียบสาย USB แล้ว เลือกบอร์ด Eval Kit) กด <b>Connect</b>
 
-<img src="../../slides/img/steps/s11/s11-st-rb-16.webp" alt="เลข 16 ปุ่ม Connect" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-rb-16.webp" alt="เลข 16 ปุ่ม Connect" width="720">
 
 *เลข 16: ปุ่ม Connect*
 
@@ -507,7 +507,7 @@
 
 *เลข 19: พิมพ์ import mqtt ใน TERMINAL*
 
-**20.** ใน <b>BENTO IDE</b> พิมพ์ <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP ของ Scene&gt;")</code> ตามเลขบนแผ่นรหัส แล้ว Enter
+**20.** ใน <b>BENTO IDE</b> พิมพ์ `mqtt.pair("<รหัส>", "<IP ของ Scene>")` ตามเลขบนแผ่นรหัส แล้ว Enter
 
 <img src="../../slides/img/steps/s11/s11-st-rb-20.webp" alt="เลข 20 บรรทัด mqtt.pair รหัสและ IP ปิดทึบ" width="720">
 
@@ -551,7 +551,7 @@
 
 **27.** ใน <b>BENTO IDE</b> บนซ้าย กด <b>Program to Device</b>
 
-<img src="../../slides/img/steps/s11/s11-p-rb-27.webp" alt="เลข 27 ปุ่ม Program to Device" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-rb-27.webp" alt="เลข 27 ปุ่ม Program to Device" width="720">
 
 *เลข 27: ปุ่ม Program to Device*
 
@@ -577,197 +577,275 @@
 
 <img src="../../slides/img/steps/s11/s11-st-rb-90.webp" alt="Scene ปฏิเสธบอร์ดที่จับคู่ด้วยบทบาทผิด" width="720">
 
-*บทบาท <b>เกตเวย์</b> ถูกปฏิเสธ*
+*ตัวอย่างที่ผิด: บทบาท <b>เกตเวย์</b> ถูกปฏิเสธ*
 
 > <b>ควรเห็น</b> หมุนลูกบิดบน Eva Kit ค่าบนชิ้นเปลี่ยนตาม แถวซ้ายอาจยังเขียน "ต่อแล้ว รอค่าแรก" ดูที่ชิ้น
 
-> <b>ถ้าไม่เห็นแบบนี้:</b> ถูกปฏิเสธ: จับคู่ใหม่ บทบาท <b>ผู้ควบคุม</b> และชื่อต้องเป็น <code>bento-eva-board</code> <code>cannot reach</code>: Wi-Fi คนละวง หรือใส่พอร์ตบนแผ่นรหัสเป็นค่าที่สาม
+> <b>ถ้าไม่เห็นแบบนี้:</b> ถูกปฏิเสธ: จับคู่ใหม่ บทบาท <b>ผู้ควบคุม</b> และชื่อต้องเป็น <code>bento-eva-board</code> <code>cannot reach</code>: Wi-Fi คนละวง หรือใส่พอร์ตบนแผ่นรหัสเป็นค่าที่สาม <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP&gt;", &lt;พอร์ต&gt;)</code>
 
 #### บอร์ดจริง: reTerminal ของฉันขยับชิ้นใน Scene
 
-<b>ก่อนเริ่ม</b> ทำขั้นแชร์ (บอร์ดจริง Eva Kit ขั้น 1–9) แล้ว reTerminal ต่อ Wi-Fi วงเดียวกัน ถ้าจับคู่ IDE กับ reTerminal แล้ว (คาบ 6) ข้ามขั้น 7–12
+<b>ก่อนเริ่ม</b> ทำขั้นแชร์ (บอร์ดจริง Eva Kit ขั้น 1–9) แล้ว reTerminal ต่อ Wi-Fi วงเดียวกัน ถ้าจับคู่ IDE กับ reTerminal แล้ว (คาบ 6) ข้ามขั้น 7–13 ถ้าขั้น 6 ขึ้นกล่อง <b>แทนที่โค้ดในตัวแก้ไข?</b> กดปุ่มม่วง
 
 **1.** ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> กดการ์ด <b>BENTO RPi (reTerminal)</b>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-01.webp" alt="เลข 1 การ์ด BENTO RPi" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-01.webp" alt="เลข 1 การ์ด BENTO RPi" width="720">
 
 *เลข 1: การ์ด BENTO RPi*
 
 **2.** ใน <b>BENTO IDE</b> กด <b>✕</b> ปิดหน้าต่าง
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-02.webp" alt="เลข 2 ปุ่มปิดหน้าต่าง" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-02.webp" alt="เลข 2 ปุ่มปิดหน้าต่าง" width="720">
 
 *เลข 2: ปุ่มปิดหน้าต่าง*
 
 **3.** ใน <b>BENTO IDE</b> กด <b>Examples</b>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-03.webp" alt="เลข 3 ปุ่ม Examples" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-03.webp" alt="เลข 3 ปุ่ม Examples" width="720">
 
 *เลข 3: ปุ่ม Examples*
 
 **4.** ใน <b>BENTO IDE</b> ช่องค้น พิมพ์ <a href="https://ide.bentoedge.com/?example=esi-reterminal-board-to-scene" target="_blank"><code>esi-reterminal-board-to-scene</code></a>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-04.webp" alt="เลข 4 ช่องค้นตัวอย่าง" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-04.webp" alt="เลข 4 ช่องค้นตัวอย่าง" width="720">
 
 *เลข 4: ช่องค้นตัวอย่าง*
 
 **5.** ใน <b>BENTO IDE</b> กดการ์ดตัวอย่าง
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-05.webp" alt="เลข 5 การ์ดตัวอย่าง" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-05.webp" alt="เลข 5 การ์ดตัวอย่าง" width="720">
 
 *เลข 5: การ์ดตัวอย่าง*
 
 **6.** ใน <b>BENTO IDE</b> กด <b>Open in Python</b>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-06.webp" alt="เลข 6 ปุ่ม Open in Python" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-06.webp" alt="เลข 6 ปุ่ม Open in Python" width="720">
 
 *เลข 6: ปุ่ม Open in Python*
 
 **7.** ใน <b>BENTO IDE</b> กด <b>Program to Device</b>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-07.webp" alt="เลข 7 ปุ่ม Program to Device" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-07.webp" alt="เลข 7 ปุ่ม Program to Device" width="720">
 
 *เลข 7: ปุ่ม Program to Device*
 
 **8.** ที่จอ <b>reTerminal</b> เปิด <b>Settings</b> › <b>BENTO IDE</b>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-08.webp" alt="เลข 8 เมนู BENTO IDE บน reTerminal" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-08.webp" alt="เลข 8 เมนู BENTO IDE บน reTerminal" width="720">
 
 *เลข 8: เมนู BENTO IDE บน reTerminal*
 
 **9.** ที่จอ <b>reTerminal</b> พิมพ์ PIN จากการ์ดใน IDE ลงช่อง <b>PIN from BENTO IDE</b>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-09a.webp" alt="เลข 9 การ์ด PIN ใน IDE (ปิดทึบ)" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-09a.webp" alt="เลข 9 การ์ด PIN ใน IDE (ปิดทึบ)" width="720">
 
 *เลข 9: การ์ด PIN ใน IDE (ปิดทึบ)*
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-09b.webp" alt="เลข 9 ช่อง PIN บน reTerminal" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-09b.webp" alt="เลข 9 ช่อง PIN บน reTerminal" width="720">
 
 *เลข 9: ช่อง PIN บน reTerminal*
 
 **10.** ที่จอ <b>reTerminal</b> ช่อง <b>Enter your BENTO PIN</b> พิมพ์ BENTO PIN ของเครื่อง (โค้ชบอก)
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-10.webp" alt="เลข 10 ช่อง BENTO PIN" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-10.webp" alt="เลข 10 ช่อง BENTO PIN" width="720">
 
 *เลข 10: ช่อง BENTO PIN*
 
 **11.** ที่จอ <b>reTerminal</b> แตะ <b>OK</b>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-11.webp" alt="เลข 11 ปุ่ม OK" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-11.webp" alt="เลข 11 ปุ่ม OK" width="720">
 
 *เลข 11: ปุ่ม OK*
 
 **12.** ใน <b>BENTO IDE</b> การ์ด <b>Is this your board?</b> กด <b>Yes</b>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-12.webp" alt="เลข 12 ปุ่ม Yes" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-12.webp" alt="เลข 12 ปุ่ม Yes" width="720">
 
 *เลข 12: ปุ่ม Yes*
 
-**13.** ใน <b>Scene</b> ใต้แถบบน กดป้าย <b>แชร์แล้ว · เฉพาะที่จับคู่</b>
+**13.** ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-13.webp" alt="เลข 13 ป้าย แชร์แล้ว" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-13.webp" alt="เลข 13 ปุ่ม OK" width="720">
 
-*เลข 13: ป้าย แชร์แล้ว*
+*เลข 13: ปุ่ม OK*
 
-**14.** ใน <b>Scene</b> กด <b>จับคู่บอร์ด</b>
+**14.** ใน <b>Scene</b> ใต้แถบบน กดป้าย <b>แชร์แล้ว · เฉพาะที่จับคู่</b>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-14.webp" alt="เลข 14 ปุ่ม จับคู่บอร์ด" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-14.webp" alt="เลข 14 ป้าย แชร์แล้ว" width="720">
 
-*เลข 14: ปุ่ม จับคู่บอร์ด*
+*เลข 14: ป้าย แชร์แล้ว*
 
-**15.** ใน <b>Scene</b> ช่อง <b>ชื่อบอร์ด</b> พิมพ์ <code>bento-rt-board</code>
+**15.** ใน <b>Scene</b> กด <b>จับคู่บอร์ด</b>
 
-**16.** ใน <b>Scene</b> ช่อง <b>บทบาท</b> เลือก <b>ผู้ควบคุม (สั่งงานได้)</b>
+<img src="../../slides/img/steps/s11/s11-r2-rtr-15.webp" alt="เลข 15 ปุ่ม จับคู่บอร์ด" width="720">
 
-**17.** ใน <b>Scene</b> ติ๊ก <code>esi/rt1/state</code> ช่องเดียว
+*เลข 15: ปุ่ม จับคู่บอร์ด*
 
-**18.** ใน <b>Scene</b> กด <b>สร้างรหัส</b>
+**16.** ใน <b>Scene</b> ช่อง <b>ชื่อบอร์ด</b> พิมพ์ <code>bento-rt-board</code>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-15.webp" alt="เลข 15 เลข 16 เลข 17 เลข 18 ฟอร์มจับคู่ (ภาพของ Eva Kit ของคุณใช้ bento-rt-board และ esi/rt1/state)" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-16a.webp" alt="เลข 16 เลข 17 ชื่อกับบทบาท (ภาพของ Eva Kit)" width="720">
 
-*เลข 15 เลข 16 เลข 17 เลข 18: ฟอร์มจับคู่ (ภาพของ Eva Kit ของคุณใช้ bento-rt-board และ esi/rt1/state)*
+*เลข 16 เลข 17: ชื่อกับบทบาท (ภาพของ Eva Kit)*
 
-**19.** ใน <b>BENTO IDE</b> ช่องล่างของ <b>TERMINAL</b> พิมพ์ <code>import mqtt</code> แล้ว Enter
+**17.** ใน <b>Scene</b> ช่อง <b>บทบาท</b> เลือก <b>ผู้ควบคุม (สั่งงานได้)</b>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-19.webp" alt="เลข 19 ช่องพิมพ์ TERMINAL" width="720">
+**18.** ใน <b>Scene</b> ติ๊ก <code>esi/rt1/state</code> ช่องเดียว
 
-*เลข 19: ช่องพิมพ์ TERMINAL*
+<img src="../../slides/img/steps/s11/s11-r2-rtr-18a.webp" alt="เลข 18 เลข 19 ติ๊ก esi/rt1/state แล้วกดสร้างรหัส" width="720">
 
-**20.** ใน <b>BENTO IDE</b> พิมพ์ <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP ของ Scene&gt;")</code> แล้ว Enter
+*เลข 18 เลข 19: ติ๊ก esi/rt1/state แล้วกดสร้างรหัส*
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-20.webp" alt="เลข 20 ช่องพิมพ์ TERMINAL" width="720">
+**19.** ใน <b>Scene</b> กด <b>สร้างรหัส</b>
 
-*เลข 20: ช่องพิมพ์ TERMINAL*
+reTerminal ที่มีโปรแกรมรันอยู่ พิมพ์ <code>mqtt.pair</code> ใน TERMINAL แล้วไม่เกิดอะไร จึงส่งเป็นโปรแกรม 2 บรรทัด (รหัสใช้ได้ 10 นาที)
 
-**21.** ใน <b>Scene</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> กด <b>รับเข้า</b>
+**20.** ใน <b>BENTO IDE</b> คลิกในช่องโค้ด
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-21.webp" alt="เลข 21 ปุ่ม รับเข้า (ภาพของ Eva Kit)" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-20.webp" alt="เลข 20 ช่องโค้ด" width="720">
 
-*เลข 21: ปุ่ม รับเข้า (ภาพของ Eva Kit)*
+*เลข 20: ช่องโค้ด*
 
-**22.** ใน <b>Scene</b> แผ่นรหัส กด <b>เสร็จ</b>
+**21.** ใน <b>BENTO IDE</b> กด Cmd+A (Windows: Ctrl+A) เลือกโค้ดทั้งหมด
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-22.webp" alt="เลข 22 ปุ่ม เสร็จ (ภาพของ Eva Kit)" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-21.webp" alt="เลข 21 โค้ดถูกเลือกทั้งหมด" width="720">
 
-*เลข 22: ปุ่ม เสร็จ (ภาพของ Eva Kit)*
+*เลข 21: โค้ดถูกเลือกทั้งหมด*
 
-**23.** ใน <b>Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด
+**22.** ใน <b>BENTO IDE</b> พิมพ์ <code>import mqtt</code> แล้ว Enter
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-23.webp" alt="เลข 23 ไอคอนคัดลอก" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-22.webp" alt="เลข 22 บรรทัด 1" width="720">
 
-*เลข 23: ไอคอนคัดลอก*
+*เลข 22: บรรทัด 1*
 
-**24.** ใน <b>BENTO IDE</b> ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code>)
+**23.** ใน <b>BENTO IDE</b> บรรทัด 2 พิมพ์ `print(mqtt.pair("<รหัส>", "<IP ของ Scene>"))` ใช้รหัสกับ IP บนแผ่นรหัสของ Scene
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-24.webp" alt="เลข 24 บรรทัด 1–6 ที่เลือก" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-23.webp" alt="เลข 23 2 บรรทัด ก่อนเติมรหัสกับ IP" width="720">
 
-*เลข 24: บรรทัด 1–6 ที่เลือก*
+*เลข 23: 2 บรรทัด ก่อนเติมรหัสกับ IP*
 
-**25.** ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 23 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
+**24.** ใน <b>BENTO IDE</b> กด <b>Program to Device</b>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-25.webp" alt="เลข 25 5 บรรทัดที่วางแล้ว" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-24.webp" alt="เลข 24 ปุ่ม Program to Device" width="720">
 
-*เลข 25: 5 บรรทัดที่วางแล้ว*
+*เลข 24: ปุ่ม Program to Device*
 
-**26.** ใน <b>BENTO IDE</b> บนซ้าย กด <b>Program to Device</b>
+**25.** ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b>
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-26.webp" alt="เลข 26 ปุ่ม Program to Device" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-rtr-25.webp" alt="เลข 25 ปุ่ม OK" width="720">
 
-*เลข 26: ปุ่ม Program to Device*
+*เลข 25: ปุ่ม OK*
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-screen.webp" alt="จอ reTerminal ขึ้น linked สีเขียว และหัวข้อ esi/rt1/state" width="720">
+**26.** ใน <b>Scene</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> กด <b>รับเข้า</b>
+
+<img src="../../slides/img/steps/s11/s11-r2-rtr-26.webp" alt="เลข 26 ปุ่ม รับเข้า (ภาพของ Eva Kit)" width="720">
+
+*เลข 26: ปุ่ม รับเข้า (ภาพของ Eva Kit)*
+
+**27.** ใน <b>Scene</b> แผ่นรหัส กด <b>เสร็จ</b>
+
+<img src="../../slides/img/steps/s11/s11-r2-rtr-27.webp" alt="เลข 27 ปุ่ม เสร็จ (ภาพของ Eva Kit)" width="720">
+
+*เลข 27: ปุ่ม เสร็จ (ภาพของ Eva Kit)*
+
+**28.** ใน <b>BENTO IDE</b> กด <b>Examples</b>
+
+<img src="../../slides/img/steps/s11/s11-r2-rtr-28.webp" alt="เลข 28 ปุ่ม Examples" width="720">
+
+*เลข 28: ปุ่ม Examples*
+
+**29.** ใน <b>BENTO IDE</b> ช่องค้น พิมพ์ <a href="https://ide.bentoedge.com/?example=esi-reterminal-board-to-scene" target="_blank"><code>esi-reterminal-board-to-scene</code></a>
+
+<img src="../../slides/img/steps/s11/s11-r2-rtr-29.webp" alt="เลข 29 ช่องค้นตัวอย่าง" width="720">
+
+*เลข 29: ช่องค้นตัวอย่าง*
+
+**30.** ใน <b>BENTO IDE</b> กดการ์ดตัวอย่าง
+
+<img src="../../slides/img/steps/s11/s11-r2-rtr-30.webp" alt="เลข 30 การ์ดตัวอย่าง" width="720">
+
+*เลข 30: การ์ดตัวอย่าง*
+
+**31.** ใน <b>BENTO IDE</b> กด <b>Open in Python</b>
+
+<img src="../../slides/img/steps/s11/s11-r2-rtr-31.webp" alt="เลข 31 ปุ่ม Open in Python" width="720">
+
+*เลข 31: ปุ่ม Open in Python*
+
+**32.** ใน <b>BENTO IDE</b> กล่อง <b>แทนที่โค้ดในตัวแก้ไข?</b> กดปุ่มม่วง <b>เปิด …</b>
+
+<img src="../../slides/img/steps/s11/s11-r2-rtr-32.webp" alt="เลข 32 กล่องแทนที่โค้ด ปุ่มม่วง" width="720">
+
+*เลข 32: กล่องแทนที่โค้ด ปุ่มม่วง*
+
+**33.** ใน <b>Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด
+
+<img src="../../slides/img/steps/s11/s11-r2-rtr-33.webp" alt="เลข 33 ไอคอนคัดลอก" width="720">
+
+*เลข 33: ไอคอนคัดลอก*
+
+**34.** ใน <b>BENTO IDE</b> ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code>)
+
+<img src="../../slides/img/steps/s11/s11-r2-rtr-34.webp" alt="เลข 34 บรรทัด 1–6 ที่เลือก" width="720">
+
+*เลข 34: บรรทัด 1–6 ที่เลือก*
+
+**35.** ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 33 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
+
+<img src="../../slides/img/steps/s11/s11-r2-rtr-35.webp" alt="เลข 35 5 บรรทัดที่วางแล้ว" width="720">
+
+*เลข 35: 5 บรรทัดที่วางแล้ว*
+
+**36.** ใน <b>BENTO IDE</b> บนซ้าย กด <b>Program to Device</b>
+
+<img src="../../slides/img/steps/s11/s11-r2-rtr-36.webp" alt="เลข 36 ปุ่ม Program to Device" width="720">
+
+*เลข 36: ปุ่ม Program to Device*
+
+**37.** ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b>
+
+<img src="../../slides/img/steps/s11/s11-r2-rtr-37.webp" alt="เลข 37 ปุ่ม OK" width="720">
+
+*เลข 37: ปุ่ม OK*
+
+<img src="../../slides/img/steps/s11/s11-r2-unit-linked.webp" alt="จอ reTerminal ขึ้น linked และ USR LED off ก่อนกด F1" width="720">
 
 *จอ reTerminal: <b>linked</b>*
 
-<img src="../../slides/img/steps/s11/s11-q-rtr-piece.webp" alt="Scene ชิ้น reTerminal ขึ้นค่าจากบอร์ด" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-piece-before.webp" alt="ชิ้น reTerminal ใน Scene ไฟ USR 0 ปุ่ม F1 0" width="720">
 
-*ชิ้น reTerminal ใน Scene ขึ้นรอบสแกน*
+*ชิ้นใน Scene ก่อนกด*
 
-> <b>ควรเห็น</b> จอ reTerminal ขึ้น <b>linked</b> และ <b>รอบสแกน (ms)</b> บนชิ้นใน Scene ขยับ
+<img src="../../slides/img/steps/s11/s11-r2-unit-f1.webp" alt="จอ reTerminal ขณะกด F1 ช่อง F1 สีเขียว USR LED on" width="720">
 
-> <b>ถ้าไม่เห็นแบบนี้:</b> กล่อง <b>Upload Successful</b> ค้างอยู่: กด <b>OK</b> จอไม่ขึ้น linked: เรียกโค้ช บอร์ดมีปัญหา: ใช้ทาง Emulator ของกิจกรรม 1 (4/5) ทางส่งจาก IDE ลง reTerminal ของหน้านี้ยังไม่ได้ลองครบ ถ้าเห็นต่าง จดบอกโค้ช
+*กด F1 ค้าง: <b>USR LED: on</b>*
 
+<img src="../../slides/img/steps/s11/s11-r2-piece-f1.webp" alt="ชิ้น reTerminal ใน Scene ไฟ USR 1 ปุ่ม F1 1" width="720">
 
-  7) **อ่าน:** หา `contract()` ในตัวอย่าง Eva Kit คีย์ `pot` คือเลขบนการ์ด **ปุ่มหมุน** ส่งไปที่ `esi/eva1/state` **แก้ 1 จุด:** แก้ `WARN_POT = 70` เป็น 50 ทายก่อนว่าเตือนจะขึ้นที่เท่าไร แล้วรันใหม่ **ลองแล้วจด:** กด **Stop** ที่ตัวอย่าง Eva Kit แล้วจดว่าชิ้น Eva ใน Scene ขึ้นอะไร ค้างเลขเดิม หรือบอกว่าออฟไลน์ (ใช้ต่อในหัวข้อ "จอแย่ vs จอดี" ตอนผู้สอนลองบน Emulator ชิ้นค้างเลขสุดท้าย ไม่ขึ้นออฟไลน์)
+*ชิ้น: <b>ปุ่ม F1 1</b> <b>ไฟ USR 1</b>*
+
+> <b>ควรเห็น</b> จอ reTerminal ขึ้น <b>linked</b> และชิ้นใน Scene ขึ้น <b>รอบสแกน (ms)</b> กดปุ่ม <b>F1</b> ของ reTerminal ค้าง: จอขึ้น <b>USR LED: on</b> และชิ้นขึ้น <b>ปุ่ม F1 1</b> <b>ไฟ USR 1</b>
+
+> <b>ถ้าไม่เห็นแบบนี้:</b> จอไม่ขึ้น linked: เรียกโค้ช บอร์ดมีปัญหา: ใช้ทาง Emulator ของกิจกรรม 1 (4/5)
+
 #### 8) ทำเอง: วางชิ้น Eva Kit ในหน้างานของทีม แล้วบันทึก
 
 <b>เป้า</b> หน้างานของทีม (คาบ 10) มีชิ้น Eva Kit ชื่อ <code>eva-07</code> บันทึกแล้วเปิดกลับมายังอยู่ ชิ้นที่วางเองยังไม่ผูกกับหัวข้อ ค่าจึงไม่ขึ้น
 
 **1.** ใน <b>Scene</b> แถบบน กด <b>ไฟล์</b>
 
-<img src="../../slides/img/steps/s11/s11-p-team-01.webp" alt="เลข 1 ปุ่ม ไฟล์" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-team-01.webp" alt="เลข 1 ปุ่ม ไฟล์" width="720">
 
 *เลข 1: ปุ่ม ไฟล์*
 
 **2.** ใน <b>Scene</b> เมนูนั้น เลือก <b>เปิดล่าสุด</b> แล้วเลือกหน้างานของทีม (ยังไม่มี ใช้ <b>ถังน้ำของฉัน</b>)
 
-<img src="../../slides/img/steps/s11/s11-p-team-02.webp" alt="เลข 2 เปิดล่าสุด" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-team-02.webp" alt="เลข 2 เปิดล่าสุด" width="720">
 
 *เลข 2: เปิดล่าสุด*
 
 **3.** ใน <b>Scene</b> แถบบน กด <b>สร้าง</b>
 
-<img src="../../slides/img/steps/s11/s11-p-team-03.webp" alt="เลข 3 ปุ่ม สร้าง" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-team-03.webp" alt="เลข 3 ปุ่ม สร้าง" width="720">
 
 *เลข 3: ปุ่ม สร้าง*
 
@@ -803,19 +881,19 @@
 
 **9.** ใน <b>Scene</b> แถบบน กด <b>ออกจากโหมดสร้าง</b>
 
-<img src="../../slides/img/steps/s11/s11-p-team-09.webp" alt="เลข 9 ออกจากโหมดสร้าง" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-team-09.webp" alt="เลข 9 ออกจากโหมดสร้าง" width="720">
 
 *เลข 9: ออกจากโหมดสร้าง*
 
 **10.** ใน <b>Scene</b> กดไอคอน <b>บันทึก</b> (Cmd+S, Windows: Ctrl+S)
 
-<img src="../../slides/img/steps/s11/s11-p-team-10.webp" alt="เลข 10 ไอคอนบันทึก" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-team-10.webp" alt="เลข 10 ไอคอนบันทึก" width="720">
 
 *เลข 10: ไอคอนบันทึก*
 
 **11.** ใน <b>Scene</b> ถ้าถามโฟลเดอร์ กด <b>เลือกโฟลเดอร์</b> แล้วเลือกโฟลเดอร์ของทีม
 
-<img src="../../slides/img/steps/s11/s11-p-team-11.webp" alt="เลข 11 ปุ่ม เลือกโฟลเดอร์" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-team-11.webp" alt="เลข 11 ปุ่ม เลือกโฟลเดอร์" width="720">
 
 *เลข 11: ปุ่ม เลือกโฟลเดอร์*
 
@@ -825,7 +903,7 @@
 
 *เลข 12: ปุ่ม เปลี่ยนระบบ*
 
-**13.** ใน <b>Scene</b> รายการ เลือก <b>ฟาร์มผัก</b>
+**13.** ใน <b>Scene</b> รายการ เลือกระบบอื่น เช่น <b>ฟาร์มผัก</b> (ออกจากงานของทีมก่อนลองเปิดกลับ)
 
 <img src="../../slides/img/steps/s11/s11-p-team-13.webp" alt="เลข 13 ระบบ ฟาร์มผัก" width="720">
 
@@ -833,13 +911,13 @@
 
 **14.** ใน <b>Scene</b> แถบบน กด <b>ไฟล์</b>
 
-<img src="../../slides/img/steps/s11/s11-p-team-14.webp" alt="เลข 14 ปุ่ม ไฟล์" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-team-14.webp" alt="เลข 14 ปุ่ม ไฟล์" width="720">
 
 *เลข 14: ปุ่ม ไฟล์*
 
 **15.** ใน <b>Scene</b> เลือก <b>เปิดล่าสุด</b> แล้วเลือกโปรเจกต์ของทีม
 
-<img src="../../slides/img/steps/s11/s11-p-team-15.webp" alt="เลข 15 เปิดล่าสุด" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-team-15.webp" alt="เลข 15 เปิดล่าสุด" width="720">
 
 *เลข 15: เปิดล่าสุด*
 
@@ -852,7 +930,7 @@
 - **ผ่านเมื่อ:** โค้ชเห็นเลขบนชิ้น Eva Kit เปลี่ยนตามลูกบิด และผู้เรียนชี้ได้ว่าแถวไหนมาจาก **บอร์ด** แถวไหน Scene สร้างเอง
 - **ติดขัด:** ชิ้นค้าง 0 ทั้งที่รันตัวอย่างแล้ว (ทางหลัก) คัดลอก 5 บรรทัดจากแผง **ต่อบอร์ด** (ขั้น 12) ใหม่ แล้ววางทับตั้งแต่บรรทัด `BROKER =` ถึง `PREFIX =` (ยังไม่เคยวาง: บรรทัด 1–6 `SCENE_IP = ""` ถึง `PREFIX = "esi/"`) เช็ก: บรรทัด 1 ขึ้นต้น `BROKER =` และมี `PREFIX` บรรทัดเดียว ใช้ทางเลือกจับคู่ ดูท้ายกล่องทางเลือก จอตัวอย่างขึ้น **NO BROKER** แปลว่ายังไม่ได้วาง 5 บรรทัด อย่าแก้ **รหัสในไฟล์** ของชิ้น เพราะหัวข้อ MQTT จะเปลี่ยนตาม ชิ้นที่ลากลงเองในหน้างานของทีมยังไม่ผูกกับหัวข้อ ค่าจึงไม่ขึ้น เป็นเรื่องปกติของวันนี้
 <!-- coach: เส้นทางบอร์ดจริงเข้า Scene มากับ Scene 0.7.4 -->
-- **ยังไม่ได้ลองในห้อง:** ขั้นคัดลอก 5 บรรทัดในโหมด 1 กับไฟล์นี้ และผลเมื่อกด Stop ถ้าเห็นต่างจากที่เขียน จดบอกโค้ช ไฟล์นี้ใช้ถึงกิจกรรม 1 เท่านั้น
+- **ถ้าเห็นต่างจากที่เขียน** (ตอนคัดลอก 5 บรรทัดในโหมด 1 หรือกด Stop) จดบอกโค้ช ไฟล์นี้ใช้ถึงกิจกรรม 1 เท่านั้น
 
 ### 4.0 กติกา 7 ข้อของหน้างาน (ใช้กิจกรรม 2 ถึงงานรวม)
 
@@ -948,15 +1026,15 @@
 
 <b>ทาย</b> หมุนลูกบิดเกิน 85 แล้วแตะรับทราบ สถานะบนจอจะเขียนว่าอะไร
 
-**1.** ใน <b>เบราว์เซอร์</b> เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank"><code>s11_eva_field_node.py</code></a> กดไอคอน <b>Copy raw file</b>
+**1.** ใน <b>เบราว์เซอร์</b> เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank" style="text-decoration:underline"><code>s11_eva_field_node.py</code></a> (GitHub ของคอร์ส คาบ 11 โฟลเดอร์ <b>examples</b>) กดไอคอน <b>Copy raw file</b>
 
-<img src="../../slides/img/steps/s11/s11-st-fld-01.webp" alt="เลข 1 ปุ่มคัดลอกไฟล์" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-fld-01.webp" alt="เลข 1 ปุ่มคัดลอกไฟล์" width="720">
 
 *เลข 1: ปุ่มคัดลอกไฟล์*
 
 **2.** ใน <b>BENTO IDE</b> กดแท็บ <b>Python</b>
 
-<img src="../../slides/img/steps/s11/s11-st-fld-02.webp" alt="เลข 2 แท็บ Python" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-fld-02.webp" alt="เลข 2 แท็บ Python" width="720">
 
 *เลข 2: แท็บ Python*
 
@@ -972,7 +1050,7 @@
 
 *เลข 4: หัวไฟล์หลังวาง*
 
-**5.** ใน <b>BENTO IDE</b> ส่วน 1 แก้ <code>DEVICE</code> <code>VALUE_KEY</code> <code>VALUE_TH</code> <code>UNIT</code> และเกณฑ์
+**5.** ใน <b>BENTO IDE</b> ส่วน 1 แก้ <code>DEVICE = "eva-&lt;เลขโต๊ะ&gt;"</code> <code>VALUE_KEY</code> ตามสายในหน้า <b>สายของฉัน</b> <code>VALUE_TH</code> <code>UNIT</code> เป็นคำของหน้างาน (เกณฑ์ 70 และ 85 ใช้ค่าเดิมได้)
 
 <img src="../../slides/img/steps/s11/s11-p-fld-05.webp" alt="เลข 5 บรรทัด DEVICE" width="720">
 
@@ -980,7 +1058,7 @@
 
 **6.** ใน <b>BENTO IDE</b> (เสียบ USB บอร์ด Eva Kit แล้ว) กด <b>Connect</b>
 
-<img src="../../slides/img/steps/s11/s11-st-fld-06.webp" alt="เลข 6 ปุ่ม Connect" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-fld-06.webp" alt="เลข 6 ปุ่ม Connect" width="720">
 
 *เลข 6: ปุ่ม Connect*
 
@@ -998,7 +1076,7 @@
 
 **9.** ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ยังไม่ต้องวาง 5 บรรทัด (บอร์ดมีปัญหา: <b>Run on Emulator</b>)
 
-<img src="../../slides/img/steps/s11/s11-p-fld-09.webp" alt="เลข 9 ปุ่ม Program to Device" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-fld-09.webp" alt="เลข 9 ปุ่ม Program to Device" width="720">
 
 *เลข 9: ปุ่ม Program to Device*
 
@@ -1016,7 +1094,7 @@
 
 **12.** ที่บอร์ด <b>Eva Kit</b> หมุนลูกบิด POTEN ให้เกิน 70
 
-<img src="../../slides/img/steps/s11/s11-p-fld-12.webp" alt="เลข 12 ลูกบิดเกิน 70 (ภาพจาก Emulator)" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-fld-12.webp" alt="เลข 12 ลูกบิดเกิน 70 (ภาพจาก Emulator)" width="720">
 
 *เลข 12: ลูกบิดเกิน 70 (ภาพจาก Emulator)*
 
@@ -1024,22 +1102,22 @@
 
 **14.** ที่จอ <b>Eva Kit</b> แตะ <b>รับทราบเตือน</b>
 
-<img src="../../slides/img/steps/s11/s11-p-fld-13.webp" alt="เลข 13 เลข 14 ลูกบิดเกิน 85 และปุ่มรับทราบเตือน (ภาพจาก Emulator)" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-fld-13.webp" alt="เลข 13 เลข 14 ลูกบิดเกิน 85 และปุ่มรับทราบเตือน (ภาพจาก Emulator)" width="720">
 
 *เลข 13 เลข 14: ลูกบิดเกิน 85 และปุ่มรับทราบเตือน (ภาพจาก Emulator)*
 
-> <b>ควรเห็น</b> ป้ายมุมขวาบนเป็น <b>SIM</b> (ไม่ต่อ Scene) สถานะ <b>ปกติ</b> → <b>เฝ้าระวัง</b> → <b>อันตราย</b> หลังแตะรับทราบขึ้น "อันตราย (รับทราบแล้ว)" <b>ผ่านเมื่อ</b> บอกได้ว่า telemetry ของเราคือ <code>&lt;PREFIX&gt;dev/&lt;ชื่อ&gt;/telemetry</code>
+> <b>ควรเห็น</b> ป้ายมุมขวาบนเป็น <b>SIM</b> (ไม่ต่อ Scene) สถานะ <b>ปกติ</b> → <b>เฝ้าระวัง</b> → <b>อันตราย</b> หลังแตะรับทราบขึ้น "อันตราย (รับทราบแล้ว)" <b>ผ่านเมื่อ</b> บอกได้ว่า telemetry ของเราคือ `<PREFIX>dev/<ชื่อ>/telemetry`
 
 > <b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีลูกบิด แปลว่าเลือกบอร์ดผิด ต้องเป็น <b>PSoC Edge Eval Kit</b> (reTerminal ไม่มีลูกบิด)
 
 #### (3/4) จับคู่ Eva Kit กับ Scene
 
-<b>บอกก่อน</b> บทบาท <b>เซนเซอร์</b> ส่งใต้ <code>&lt;PREFIX&gt;dev/&lt;ชื่อ&gt;/</code> เห็นค่าในแผงข้อความ MQTT เท่านั้น <b>ชิ้นในผังไม่ขยับ</b> (อยากให้ชิ้นขยับ ใช้หน้า "กิจกรรม 1 บอร์ดจริง")
+<b>บอกก่อน</b> บทบาท <b>เซนเซอร์</b> ส่งใต้ `<PREFIX>dev/<ชื่อ>/` เห็นค่าในแผงข้อความ MQTT เท่านั้น <b>ชิ้นในผังไม่ขยับ</b> (อยากให้ชิ้นขยับ ใช้หน้า "กิจกรรม 1 บอร์ดจริง")
 <b>ก่อนเริ่ม</b> Eva Kit ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊ก (การ์ด <b>Wi-Fi Setting</b>) ยัง <b>Connect</b> อยู่จากหน้า (2/4) ขั้น 6–8 Scene ขึ้น <b>แชร์แล้ว</b> บอร์ดมีปัญหา: ใช้ผลจากหน้า (2/4)
 
 **1.** ใน <b>Scene</b> ใต้แถบบน กดป้าย <b>แชร์แล้ว</b>
 
-<img src="../../slides/img/steps/s11/s11-st-pair-01.webp" alt="เลข 1 ป้าย แชร์แล้ว" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-pair-01.webp" alt="เลข 1 ป้าย แชร์แล้ว" width="720">
 
 *เลข 1: ป้าย แชร์แล้ว*
 
@@ -1049,23 +1127,23 @@
 
 *เลข 2: ปุ่ม จับคู่บอร์ด*
 
-**3.** ใน <b>Scene</b> ช่อง <b>ชื่อบอร์ด</b> พิมพ์ <code>eva-&lt;เลขโต๊ะ&gt;</code>
+**3.** ใน <b>Scene</b> ช่อง <b>ชื่อบอร์ด</b> พิมพ์ `eva-<เลขโต๊ะ>`
 
 **4.** ใน <b>Scene</b> ช่อง <b>บทบาท</b> เลือก <b>เซนเซอร์ (ส่งค่าอย่างเดียว)</b>
 
 **5.** ใน <b>Scene</b> กด <b>สร้างรหัส</b>
 
-<img src="../../slides/img/steps/s11/s11-st-pair-03.webp" alt="เลข 3 เลข 4 เลข 5 ชื่อบอร์ด บทบาทเซนเซอร์ ปุ่มสร้างรหัส" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-pair-03.webp" alt="เลข 3 เลข 4 เลข 5 ชื่อบอร์ด บทบาทเซนเซอร์ ปุ่มสร้างรหัส" width="720">
 
-*เลข 3 เลข 4 เลข 5: ชื่อบอร์ด บทบาทเซนเซอร์ ปุ่มสร้างรหัส*
+*เลข 3 เลข 4 เลข 5: ชื่อบอร์ด (ของคุณ eva-เลขโต๊ะ) บทบาทเซนเซอร์ ปุ่มสร้างรหัส*
 
-**6.** ใน <b>BENTO IDE</b> ช่องล่างของ <b>TERMINAL</b> พิมพ์ <code>import mqtt</code> แล้ว Enter (ไม่เห็น <code>&gt;&gt;&gt;</code> ให้ <b>Stop</b> ก่อน)
+**6.** ใน <b>BENTO IDE</b> ช่องล่างของ <b>TERMINAL</b> พิมพ์ <code>import mqtt</code> แล้ว Enter (ไม่เห็น `>>>` ให้ <b>Stop</b> ก่อน)
 
 <img src="../../slides/img/steps/s11/s11-st-pair-06.webp" alt="เลข 6 พิมพ์ import mqtt" width="720">
 
 *เลข 6: พิมพ์ import mqtt*
 
-**7.** ใน <b>BENTO IDE</b> พิมพ์ <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP ของ Scene&gt;", &lt;พอร์ตบนแผ่น&gt;, timeout_ms=120000)</code> แล้ว Enter
+**7.** ใน <b>BENTO IDE</b> พิมพ์ `mqtt.pair("<รหัส>", "<IP ของ Scene>", <พอร์ตบนแผ่น>, timeout_ms=120000)` แล้ว Enter
 
 <img src="../../slides/img/steps/s11/s11-st-pair-07.webp" alt="เลข 7 บรรทัด mqtt.pair ปิดทึบ (ในภาพพิมพ์สองค่า)" width="720">
 
@@ -1109,7 +1187,7 @@
 
 **5.** ใน <b>BENTO IDE</b> กด <b>Program to Device</b> รอจอ Eva Kit เปลี่ยนจาก <b>SIM</b> เป็น <b>LIVE</b>
 
-<img src="../../slides/img/steps/s11/s11-p-send-05.webp" alt="เลข 5 ปุ่ม Program to Device" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-send-05.webp" alt="เลข 5 ปุ่ม Program to Device" width="720">
 
 *เลข 5: ปุ่ม Program to Device*
 
@@ -1127,13 +1205,13 @@
 
 **8.** ใน <b>Scene</b> แถบบน กด <b>แผงช่าง</b> (ถ้าแผงข้อความ MQTT ยังไม่ขึ้น)
 
-<img src="../../slides/img/steps/s11/s11-p-send-08.webp" alt="เลข 8 ปุ่ม แผงช่าง" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-send-08.webp" alt="เลข 8 ปุ่ม แผงช่าง" width="720">
 
 *เลข 8: ปุ่ม แผงช่าง*
 
 **9.** ใน <b>Scene</b> แผง <b>ข้อความ MQTT</b> กดตัวกรอง <b>บอร์ด</b>
 
-<img src="../../slides/img/steps/s11/s11-p-send-09.webp" alt="เลข 9 ตัวกรอง บอร์ด" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-send-09.webp" alt="เลข 9 ตัวกรอง บอร์ด" width="720">
 
 *เลข 9: ตัวกรอง บอร์ด*
 
@@ -1145,7 +1223,7 @@
 
 > <b>ควรเห็น</b> telemetry มาจาก<b>บอร์ด</b>ทุกราว 5 วินาที และทันทีเมื่อระดับเปลี่ยน ป้ายบนจอบอร์ดเป็น <b>LIVE</b> ชิ้นในผังไม่ขยับ (บทบาทเซนเซอร์)
 
-> <b>ถ้าไม่เห็นแบบนี้:</b> ① ค้าง SIM แปลว่ายังไม่ได้วาง 5 บรรทัด (หรือไม่ได้เลือกบรรทัด 1–6) หรือ Wi-Fi คนละวง ② หลุดตอนส่งแถวแรก แปลว่าหัวข้ออยู่นอก <code>dev/&lt;ชื่อที่จับคู่&gt;/</code>
+> <b>ถ้าไม่เห็นแบบนี้:</b> ① ค้าง SIM แปลว่ายังไม่ได้วาง 5 บรรทัด (หรือไม่ได้เลือกบรรทัด 1–6) หรือ Wi-Fi คนละวง ② หลุดตอนส่งแถวแรก แปลว่าหัวข้ออยู่นอก `dev/<ชื่อที่จับคู่>/`
 
 
 - **ควรเห็น:** ตาราง topic ในใบงาน dt-4 ข้อ 2 ครบทุกหัวข้อที่โค้ดใช้และติ๊กผ่านครบ 7 กติกา ก่อนต่อ Scene ป้ายมุมขวาบนเป็น **SIM** เลขใหญ่ตามลูกบิด ข้าม 70 สถานะขึ้น เฝ้าระวัง ข้าม 85 ขึ้น อันตราย แตะ **รับทราบเตือน** แล้วขึ้น "อันตราย (รับทราบแล้ว)" เมื่อทำกับบอร์ด แถว telemetry มาจาก **บอร์ด** ทุกราว 5 วินาที และมาทันทีเมื่อระดับเปลี่ยน ป้ายบนจอบอร์ดเป็น **LIVE**
@@ -1156,7 +1234,7 @@
 - **เป้า:** จอหน้างานแสดงค่าจากอุปกรณ์หน้างาน และคนหน้างานกด F1 รับทราบเตือนของอุปกรณ์ได้
 #### (1/4) เปิดหน้าแอปส่งต่อ แล้วตรวจการจับคู่ reTerminal
 
-<b>ก่อนเริ่ม</b> ทำบนโน้ตบุ๊กเครื่องที่รัน Scene มี Python 3 Scene ขึ้น <b>แชร์แล้ว</b>
+<b>ก่อนเริ่ม</b> ทำบนโน้ตบุ๊กเครื่องที่รัน Scene มี Python 3 Scene ขึ้น <b>แชร์แล้ว</b> เปิดเทอร์มินัลที่โฟลเดอร์: Mac คลิกขวาโฟลเดอร์ › <b>New Terminal at Folder</b>, Windows พิมพ์ <code>cmd</code> ในช่องที่อยู่ของโฟลเดอร์
 
 **1.** ใน <b>Finder</b> หรือ <b>File Explorer</b> คัดลอก <code>sessions/s12-mobile-app/app-template/</code> เป็น <code>my-app</code>
 
@@ -1170,25 +1248,25 @@
 
 *เลข 2: บรรทัด WebSocket*
 
-**3.** ใน <b>โน้ตบุ๊ก</b> เปิด <code>my-app/app.js</code> แก้ <code>url</code> ของบรรทัด <code>scene:</code> ตามขั้น 2 แล้วบันทึก
+**3.** ใน <b>แอป VS Code</b> (หรือโปรแกรมแก้ข้อความอื่น) เปิด <code>my-app/app.js</code> แก้ <code>url</code> ของบรรทัด <code>scene:</code> ตามขั้น 2 แล้วบันทึก
 
 <img src="../../slides/img/steps/s11/s11-st-relay-03.webp" alt="เลข 3 ไฟล์ app.js" width="720">
 
 *เลข 3: ไฟล์ app.js*
 
-**5.** ใน <b>Chrome</b> เปิด <code>http://localhost:8000/?mode=scene&amp;prefix=&lt;คำนำหน้า&gt;&amp;device=eva-07&amp;ret=ret-07</code> ค้างไว้จนจบงานรวม
+**4.** ใน <b>เทอร์มินัล</b> ที่โฟลเดอร์ <code>my-app</code> พิมพ์ <code>python3 -m http.server 8000</code> (Windows: <code>py -m http.server 8000</code>)
+
+**5.** ใน <b>Chrome</b> เปิด `http://localhost:8000/?mode=scene&prefix=<คำนำหน้า>&device=eva-07&ret=ret-07` ค้างไว้จนจบงานรวม
 
 <img src="../../slides/img/steps/s11/s11-st-relay-05.webp" alt="เลข 5 ป้าย ส่งต่อให้ reTerminal" width="720">
 
 *เลข 5: ป้าย ส่งต่อให้ reTerminal*
 
-**6.** ใน <b>Scene</b> (โค้ชสาธิต) จับคู่ reTerminal บทบาท <b>ผู้ควบคุม</b> ติ๊ก <code>&lt;PREFIX&gt;gateway/status</code> และหัวข้อคำสั่งของสาย
+**6.** ใน <b>Scene</b> (โค้ชสาธิต) จับคู่ reTerminal ทางโปรแกรม 2 บรรทัด (กิจกรรม 1 บอร์ดจริง) บทบาท <b>ผู้ควบคุม</b> ติ๊ก `<PREFIX>gateway/status` และหัวข้อคำสั่งของสาย
 
-<img src="../../slides/img/steps/s11/s11-st-relay-06.webp" alt="เลข 6 บทบาท ผู้ควบคุม (หัวข้อของคุณต่างกัน)" width="720">
+<img src="../../slides/img/steps/s11/s11-st-relay-06.webp" alt="เลข 6 บทบาท ผู้ควบคุม (ในภาพติ๊กหัวข้ออื่น ให้ติ๊กตามขั้น 6)" width="720">
 
-*เลข 6: บทบาท ผู้ควบคุม (หัวข้อของคุณต่างกัน)*
-
-**4.** ใน <b>เทอร์มินัล</b> ที่โฟลเดอร์ <code>my-app</code> พิมพ์ <code>python3 -m http.server 8000</code> (Windows: <code>py -m http.server 8000</code>)
+*เลข 6: บทบาท ผู้ควบคุม (ในภาพติ๊กหัวข้ออื่น ให้ติ๊กตามขั้น 6)*
 
 > <b>ควรเห็น</b> ป้ายบนหัวแอปเขียน <b>ส่งต่อให้ reTerminal: เปิด</b> (โค้ชสาธิต) ชื่อ reTerminal และ Eva Kit อยู่ในรายการบอร์ดพร้อมกัน
 
@@ -1196,97 +1274,103 @@
 
 #### (2/4) ลงจอฐานบน reTerminal ก่อนต่อ Eva
 
-ถ้าจับคู่ IDE กับ reTerminal แล้ว (คาบ 6) ข้ามขั้น 8–12
+ถ้าจับคู่ IDE กับ reTerminal แล้ว (คาบ 6) ข้ามขั้น 8–12 ถ้าขั้น 6 ขึ้นกล่อง <b>แทนที่โค้ดในตัวแก้ไข?</b> กดปุ่มม่วง
 
 **1.** ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> กดการ์ด <b>BENTO RPi (reTerminal)</b>
 
-<img src="../../slides/img/steps/s11/s11-q-base-01.webp" alt="เลข 1 การ์ด BENTO RPi" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-base-01.webp" alt="เลข 1 การ์ด BENTO RPi" width="720">
 
 *เลข 1: การ์ด BENTO RPi*
 
 **2.** ใน <b>BENTO IDE</b> กด <b>✕</b> ปิดหน้าต่าง
 
-<img src="../../slides/img/steps/s11/s11-q-base-02.webp" alt="เลข 2 ปุ่มปิดหน้าต่าง" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-base-02.webp" alt="เลข 2 ปุ่มปิดหน้าต่าง" width="720">
 
 *เลข 2: ปุ่มปิดหน้าต่าง*
 
 **3.** ใน <b>BENTO IDE</b> กด <b>Examples</b>
 
-<img src="../../slides/img/steps/s11/s11-q-base-03.webp" alt="เลข 3 ปุ่ม Examples" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-base-03.webp" alt="เลข 3 ปุ่ม Examples" width="720">
 
 *เลข 3: ปุ่ม Examples*
 
 **4.** ใน <b>BENTO IDE</b> ช่องค้น พิมพ์ <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank"><code>hmi-elder-care-scene-basic</code></a>
 
-<img src="../../slides/img/steps/s11/s11-q-base-04.webp" alt="เลข 4 ช่องค้นตัวอย่าง" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-base-04.webp" alt="เลข 4 ช่องค้นตัวอย่าง" width="720">
 
 *เลข 4: ช่องค้นตัวอย่าง*
 
 **5.** ใน <b>BENTO IDE</b> กดการ์ดตัวอย่าง
 
-<img src="../../slides/img/steps/s11/s11-q-base-05.webp" alt="เลข 5 การ์ดตัวอย่าง" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-base-05.webp" alt="เลข 5 การ์ดตัวอย่าง" width="720">
 
 *เลข 5: การ์ดตัวอย่าง*
 
 **6.** ใน <b>BENTO IDE</b> กด <b>Open in Python</b>
 
-<img src="../../slides/img/steps/s11/s11-q-base-06.webp" alt="เลข 6 ปุ่ม Open in Python" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-base-06.webp" alt="เลข 6 ปุ่ม Open in Python" width="720">
 
 *เลข 6: ปุ่ม Open in Python*
 
 **7.** ใน <b>BENTO IDE</b> กด <b>Program to Device</b>
 
-<img src="../../slides/img/steps/s11/s11-q-base-07.webp" alt="เลข 7 ปุ่ม Program to Device" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-base-07.webp" alt="เลข 7 ปุ่ม Program to Device" width="720">
 
 *เลข 7: ปุ่ม Program to Device*
 
 **8.** ที่จอ <b>reTerminal</b> เปิด <b>Settings</b> › <b>BENTO IDE</b>
 
-<img src="../../slides/img/steps/s11/s11-q-base-08.webp" alt="เลข 8 เมนู BENTO IDE บน reTerminal" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-base-08.webp" alt="เลข 8 เมนู BENTO IDE บน reTerminal" width="720">
 
 *เลข 8: เมนู BENTO IDE บน reTerminal*
 
 **9.** ที่จอ <b>reTerminal</b> พิมพ์ PIN จากการ์ดใน IDE ลงช่อง <b>PIN from BENTO IDE</b>
 
-<img src="../../slides/img/steps/s11/s11-q-base-09a.webp" alt="เลข 9 การ์ด PIN ใน IDE (ปิดทึบ)" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-base-09a.webp" alt="เลข 9 การ์ด PIN ใน IDE (ปิดทึบ)" width="720">
 
 *เลข 9: การ์ด PIN ใน IDE (ปิดทึบ)*
 
-<img src="../../slides/img/steps/s11/s11-q-base-09b.webp" alt="เลข 9 ช่อง PIN บน reTerminal" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-base-09b.webp" alt="เลข 9 ช่อง PIN บน reTerminal" width="720">
 
 *เลข 9: ช่อง PIN บน reTerminal*
 
 **10.** ที่จอ <b>reTerminal</b> ช่อง <b>Enter your BENTO PIN</b> พิมพ์ BENTO PIN ของเครื่อง (โค้ชบอก)
 
-<img src="../../slides/img/steps/s11/s11-q-base-10.webp" alt="เลข 10 ช่อง BENTO PIN" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-base-10.webp" alt="เลข 10 ช่อง BENTO PIN" width="720">
 
 *เลข 10: ช่อง BENTO PIN*
 
 **11.** ที่จอ <b>reTerminal</b> แตะ <b>OK</b>
 
-<img src="../../slides/img/steps/s11/s11-q-base-11.webp" alt="เลข 11 ปุ่ม OK" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-base-11.webp" alt="เลข 11 ปุ่ม OK" width="720">
 
 *เลข 11: ปุ่ม OK*
 
 **12.** ใน <b>BENTO IDE</b> การ์ด <b>Is this your board?</b> กด <b>Yes</b>
 
-<img src="../../slides/img/steps/s11/s11-q-base-12.webp" alt="เลข 12 ปุ่ม Yes" width="720">
+<img src="../../slides/img/steps/s11/s11-r2-base-12.webp" alt="เลข 12 ปุ่ม Yes" width="720">
 
 *เลข 12: ปุ่ม Yes*
+
+**13.** ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b>
+
+<img src="../../slides/img/steps/s11/s11-r2-base-13.webp" alt="เลข 13 ปุ่ม OK" width="720">
+
+*เลข 13: ปุ่ม OK*
 
 <img src="../../slides/img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal ตัวอย่างบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน ป้าย SIM Set SCENE_IP first" width="720">
 
 *จอ reTerminal ตัวอย่างบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน ป้าย SIM Set SCENE_IP first*
 
-> <b>ควรเห็น</b> TERMINAL ขึ้น <b>Upload Successful</b> ไม่มี <code>Traceback</code> จอ reTerminal ขึ้นตามภาพ ป้ายมุมล่างซ้าย <b>SIM  Set SCENE_IP first</b>
+> <b>ควรเห็น</b> TERMINAL ไม่มี <code>Traceback</code> จอ reTerminal ขึ้นตามภาพ ป้ายมุมล่างซ้าย <b>SIM  Set SCENE_IP first</b>
 
-> <b>ถ้าไม่เห็นแบบนี้:</b> กล่อง <b>Upload Successful</b> ค้างอยู่: กด <b>OK</b> บอร์ดมีปัญหา: กด <b>Run on Emulator</b> แล้วทำต่อหน้าถัดไปได้
+> <b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: กด <b>Run on Emulator</b> แล้วทำต่อหน้าถัดไปได้
 
 #### (3/4) วางโค้ดรับค่า Eva Kit เหนือ while True
 
-**1.** ใน <b>เบราว์เซอร์</b> เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_reterminal_eva_link.py" target="_blank"><code>s11_reterminal_eva_link.py</code></a> กดไอคอน <b>Copy raw file</b>
+**1.** ใน <b>เบราว์เซอร์</b> เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_reterminal_eva_link.py" target="_blank" style="text-decoration:underline"><code>s11_reterminal_eva_link.py</code></a> (GitHub ของคอร์ส คาบ 11 โฟลเดอร์ <b>examples</b>) กดไอคอน <b>Copy raw file</b>
 
-<img src="../../slides/img/steps/s11/s11-st-link-01.webp" alt="เลข 1 ปุ่มคัดลอกไฟล์บน GitHub" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-link-01.webp" alt="เลข 1 ปุ่มคัดลอกไฟล์บน GitHub" width="720">
 
 *เลข 1: ปุ่มคัดลอกไฟล์บน GitHub*
 
@@ -1328,49 +1412,73 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 #### (4/4) ลงบอร์ด reTerminal แล้วดูโค้ชสาธิต
 
-**1.** ใน <b>BENTO IDE</b> แก้ <code>EVA_XY</code> ให้ป้าย Eva อยู่ที่ว่าง (เครื่องจักร <code>(640, 130)</code>, บ้านพักผู้สูงอายุ <code>(280, 14)</code>)
+**1.** ใน <b>Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด
 
-<img src="../../slides/img/steps/s11/s11-st-f1-01.webp" alt="เลข 1 บรรทัด EVA_XY" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-xy-01.webp" alt="เลข 1 ไอคอนคัดลอก (คำนำหน้าของคุณตามโปรเจกต์ทีม)" width="720">
 
-*เลข 1: บรรทัด EVA_XY*
+*เลข 1: ไอคอนคัดลอก (คำนำหน้าของคุณตามโปรเจกต์ทีม)*
 
-**2.** ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ลง reTerminal (บอร์ดมีปัญหา: <b>Run on Emulator</b>)
+**2.** ใน <b>BENTO IDE</b> ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)
 
-<img src="../../slides/img/steps/s11/s11-st-f1-02.webp" alt="เลข 2 ปุ่ม Program to Device" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-xy-02.webp" alt="เลข 2 บรรทัด 1–6 ที่เลือก" width="720">
 
-*เลข 2: ปุ่ม Program to Device*
+*เลข 2: บรรทัด 1–6 ที่เลือก*
 
-**3.** ที่บอร์ด <b>reTerminal</b> กดปุ่ม <b>F1</b> ป้าย Eva ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" (บอร์ดมีปัญหา: F1 ใน Emulator)
+**3.** ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 1 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
 
-<img src="../../slides/img/steps/s11/s11-q-f1-03.webp" alt="เลข 3 ปุ่ม F1 (ภาพจาก Emulator)" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-xy-03.webp" alt="เลข 3 5 บรรทัดที่วางแล้ว (&lt;IP ของ Scene&gt; คือเลขของคุณ)" width="720">
 
-*เลข 3: ปุ่ม F1 (ภาพจาก Emulator)*
+*เลข 3: 5 บรรทัดที่วางแล้ว (&lt;IP ของ Scene&gt; คือเลขของคุณ)*
 
-**4.** (โค้ชสาธิต) ที่บอร์ด <b>Eva Kit</b> หมุนลูกบิดถึงอันตราย (85 ขึ้นไป)
+**4.** ใน <b>BENTO IDE</b> แก้ <code>EVA_XY</code> ให้ป้าย Eva อยู่ที่ว่าง (เครื่องจักร <code>(640, 130)</code>, บ้านพักผู้สูงอายุ <code>(280, 14)</code>)
 
-<img src="../../slides/img/steps/s11/s11-q-f1-04.webp" alt="เลข 4 ลูกบิดเกิน 85 (ภาพจาก Emulator)" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-xy-04.webp" alt="เลข 4 บรรทัด EVA_XY" width="720">
 
-*เลข 4: ลูกบิดเกิน 85 (ภาพจาก Emulator)*
+*เลข 4: บรรทัด EVA_XY*
 
-**5.** (โค้ชสาธิต) ที่บอร์ด <b>reTerminal</b> กดปุ่ม <b>F1</b>
+**5.** ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ลง reTerminal (บอร์ดมีปัญหา: <b>Run on Emulator</b>)
 
-<img src="../../slides/img/steps/s11/s11-q-f1-05.webp" alt="เลข 5 ปุ่ม F1 (ภาพจาก Emulator)" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-xy-05.webp" alt="เลข 5 ปุ่ม Program to Device" width="720">
 
-*เลข 5: ปุ่ม F1 (ภาพจาก Emulator)*
+*เลข 5: ปุ่ม Program to Device*
+
+**6.** ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b>
+
+<img src="../../slides/img/steps/s11/s11-r3-xy-06.webp" alt="เลข 6 ปุ่ม OK" width="720">
+
+*เลข 6: ปุ่ม OK*
+
+**7.** ที่บอร์ด <b>reTerminal</b> กดปุ่ม <b>F1</b> ป้าย Eva ขึ้น "ส่งรับทราบ Eva #…" (ยังไม่ต่อ Scene หรือใน Emulator ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์")
+
+<img src="../../slides/img/steps/s11/s11-r3-xy-07.webp" alt="เลข 7 ปุ่ม F1 (ภาพจาก Emulator)" width="720">
+
+*เลข 7: ปุ่ม F1 (ภาพจาก Emulator)*
+
+**8.** (โค้ชสาธิต) ที่บอร์ด <b>Eva Kit</b> หมุนลูกบิดถึงอันตราย (85 ขึ้นไป)
+
+<img src="../../slides/img/steps/s11/s11-r3-xy-08.webp" alt="เลข 8 ลูกบิดเกิน 85 (ภาพจาก Emulator)" width="720">
+
+*เลข 8: ลูกบิดเกิน 85 (ภาพจาก Emulator)*
+
+**9.** (โค้ชสาธิต) ที่บอร์ด <b>reTerminal</b> กดปุ่ม <b>F1</b>
+
+<img src="../../slides/img/steps/s11/s11-r3-xy-09.webp" alt="เลข 9 ปุ่ม F1 (ภาพจาก Emulator)" width="720">
+
+*เลข 9: ปุ่ม F1 (ภาพจาก Emulator)*
 
 <img src="../../slides/img/course/s10-f1-emu.webp" alt="BENTO Emulator reTerminal หัวไฟล์ link ป้าย Eva: ไม่ได้ส่ง ไม่มีลิงก์ และปุ่ม F1" width="720">
 
 *BENTO Emulator reTerminal หัวไฟล์ link ป้าย Eva: ไม่ได้ส่ง ไม่มีลิงก์ และปุ่ม F1*
 
-> <b>ควรเห็น</b> <b>ผ่านเมื่อ</b> ป้ายขึ้นตามภาพและไฟล์ link ไม่มีบรรทัดแดง <b>โค้ชสาธิต:</b> ป้าย Eva เปลี่ยนตามค่า กด F1 แล้ว Eva ขึ้น "อันตราย (รับทราบแล้ว)" แผงข้อความมี <code>out/cmd</code> → <code>cmd</code> → <code>ack</code> → <code>in/ack</code> ที่ <code>id</code> ตรงกัน
+> <b>ควรเห็น</b> <b>ผ่านเมื่อ</b> กด F1 แล้วป้ายขึ้น "ส่งรับทราบ Eva #…" (ไม่มีลิงก์: ขึ้นตามภาพ จาก Emulator) และไฟล์ link ไม่มีบรรทัดแดง <b>โค้ชสาธิต:</b> ป้าย Eva เปลี่ยนตามค่า กด F1 แล้ว Eva ขึ้น "อันตราย (รับทราบแล้ว)" แผงข้อความมี <code>out/cmd</code> → <code>cmd</code> → <code>ack</code> → <code>in/ack</code> ที่ <code>id</code> ตรงกัน
 
-> <b>ถ้าไม่เห็นแบบนี้:</b> กล่อง <b>Upload Successful</b> ค้างอยู่: กด <b>OK</b> ป้าย Eva ไม่ขยับ: หน้าแอปส่งต่อปิด หรือ topic สะกดไม่ตรง หลุดตอนแตะ: ให้ใช้ <code>…/ret-07/out/cmd</code>
+> <b>ถ้าไม่เห็นแบบนี้:</b> ป้าย Eva ไม่ขยับ: หน้าแอปส่งต่อปิด หรือ topic สะกดไม่ตรง หลุดตอนแตะ: ให้ใช้ <code>…/ret-07/out/cmd</code>
 
 
 - **ควรเห็น (โค้ชสาธิต):** หมุนลูกบิดแล้วป้าย Eva บน reTerminal เปลี่ยนตามค่า หมุนต่อจนถึงอันตรายที่ค่า 85 ขึ้นไป แล้วกด F1 Eva Kit ขึ้น "อันตราย (รับทราบแล้ว)" และแผงข้อความ MQTT มีแถว `…/ret-07/out/cmd`, `…/eva-07/cmd`, `…/eva-07/ack` และ `…/ret-07/in/ack` ตามลำดับ ที่ `id` ตรงกัน
 - **บอร์ดมีปัญหา (Emulator และภาพสำรอง):** ทำ (3/4) และ (4/4) โดยเลือกบอร์ด **BENTO RPi (reTerminal)** แล้วใน **BENTO IDE** กด **▶ Run on Emulator** จากนั้นใน **BENTO Emulator** กด **F1** ป้าย Eva ขึ้น "Eva: ไม่ได้ส่ง ไม่มีลิงก์" (ภาพด้านบน) ตอนไม่มีหน้าแอปส่งต่อ ป้ายนี้จะกลับเป็น "Eva: ข้อมูลขาด" ตามโค้ดใน `draw()` ของไฟล์ link ส่วนจอ reTerminal ที่ขึ้นค่าจริงจาก Eva Kit ต้องใช้บอร์ดจริงกับ Scene ไม่มีภาพสำรอง
 
-- **ผ่านเมื่อ:** กด F1 บน reTerminal (หรือใน Emulator) แล้วป้าย Eva ขึ้นข้อความตามภาพ ไฟล์ link ไม่มีบรรทัดแดงใน IDE และอธิบายได้ว่าแถว `out/cmd` → `cmd` → `ack` → `in/ack` แต่ละแถวใครส่งให้ใคร
+- **ผ่านเมื่อ:** กด F1 บน reTerminal ที่ต่อ Scene แล้วป้าย Eva ขึ้น "ส่งรับทราบ Eva #…" (ใน Emulator ที่ไม่มีลิงก์ ขึ้นข้อความตามภาพ) ไฟล์ link ไม่มีบรรทัดแดงใน IDE และอธิบายได้ว่าแถว `out/cmd` → `cmd` → `ack` → `in/ack` แต่ละแถวใครส่งให้ใคร
 - **ติดขัด:** ป้าย Eva ไม่ขยับ ดูป้ายบนหัวแอปส่งต่อก่อนว่าเป็น **เปิด** และ `ret=` ตรงกับชื่อที่จับคู่ของ reTerminal แล้วเทียบชื่อหัวข้อตัวต่อตัวกับแถวในแผงข้อความ MQTT
 
 ### กิจกรรม 4 ตรวจซ้ำด้วยภารกิจของ Scene หลังรวมระบบ
@@ -1381,7 +1489,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 **1.** ใน <b>BENTO IDE</b> กด <b>Examples</b> เปิดตัวอย่างของภารกิจ (เช่น <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank"><code>hmi-pos-scene-basic</code></a>)
 
-<img src="../../slides/img/steps/s11/s11-st-mis-01.webp" alt="เลข 1 ปุ่ม Examples" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-mis-01.webp" alt="เลข 1 ปุ่ม Examples" width="720">
 
 *เลข 1: ปุ่ม Examples*
 
@@ -1393,7 +1501,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 **3.** ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b>
 
-<img src="../../slides/img/steps/s11/s11-st-mis-03.webp" alt="เลข 3 ปุ่ม Run on Emulator" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-mis-03.webp" alt="เลข 3 ปุ่ม Run on Emulator" width="720">
 
 *เลข 3: ปุ่ม Run on Emulator*
 
@@ -1409,21 +1517,21 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 *เลข 5: ปุ่ม เริ่ม*
 
-**6.** ใน <b>BENTO IDE</b> กด <b>Download .py</b> ทีละโปรแกรม (reTerminal และ Eva Kit)
+**6.** ใน <b>BENTO IDE</b> กด <b>Download .py</b> (ไอคอนไฟล์ลูกศรลง) ทีละโปรแกรม (reTerminal และ Eva Kit)
 
-<img src="../../slides/img/steps/s11/s11-st-mis-06.webp" alt="เลข 6 ปุ่ม Download .py" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-mis-06.webp" alt="เลข 6 ปุ่ม Download .py" width="720">
 
 *เลข 6: ปุ่ม Download .py*
 
 **7.** ใน <b>Scene</b> แถบบน กด <b>ไฟล์</b>
 
-<img src="../../slides/img/steps/s11/s11-p-mis-07.webp" alt="เลข 7 ปุ่ม ไฟล์" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-mis-07.webp" alt="เลข 7 ปุ่ม ไฟล์" width="720">
 
 *เลข 7: ปุ่ม ไฟล์*
 
 **8.** ใน <b>Scene</b> เมนู เลือก <b>ตรวจ BENTO App ตามมาตรฐาน…</b>
 
-<img src="../../slides/img/steps/s11/s11-p-mis-08.webp" alt="เลข 8 ตรวจ BENTO App" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-mis-08.webp" alt="เลข 8 ตรวจ BENTO App" width="720">
 
 *เลข 8: ตรวจ BENTO App*
 
@@ -1454,7 +1562,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 **3.** ที่บอร์ด <b>Eva Kit</b> หมุนลูกบิดจนอันตราย
 
-<img src="../../slides/img/steps/s11/s11-st-demo-03.webp" alt="เลข 3 ลูกบิด Eva (ภาพจาก Emulator)" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-demo-03.webp" alt="เลข 3 ลูกบิด Eva (ภาพจาก Emulator)" width="720">
 
 *เลข 3: ลูกบิด Eva*
 
@@ -1474,7 +1582,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 **7.** ใน <b>Scene</b> กด <b>รีเซ็ตระบบ</b> ทุกจอกลับปกติ
 
-<img src="../../slides/img/steps/s11/s11-p-demo-07.webp" alt="เลข 7 ปุ่ม รีเซ็ตระบบ" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-p-demo-07.webp" alt="เลข 7 ปุ่ม รีเซ็ตระบบ" width="720">
 
 *เลข 7: ปุ่ม รีเซ็ตระบบ*
 
@@ -1519,10 +1627,10 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 ### ใช้โบรกเกอร์ห้องเรียน broker.bentoedge.com
 - **เป้า:** รู้ว่าคาบนี้ใช้ broker ของ Scene ที่จับคู่
 - **ทำ:** Eva Kit และ reTerminal ใช้ broker ของ Scene ที่จับคู่ ตามเดิม ไม่ต้องพิมพ์ broker โบรกเกอร์ห้องเรียน หน้าแอปคาบ 12 ใช้โหมด `class` ได้ ทางหลักบนโบรกเกอร์ห้องเรียนคือ TLS พอร์ต `8886` (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ใช้ได้กับ Eva Kit ส่วน reTerminal โมดูล MQTT ใช้พอร์ต `1884` (ไม่เข้ารหัส) โค้ชบอกค่าที่ใช้ ฝั่ง Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป และต่อได้เฉพาะ `broker.bentoedge.com` โฮสต์อื่นยังขึ้น `no CA from pairing` เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต `1884` (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) รูปแบบเต็มอยู่ในลิงก์ "ค่าที่ต้องใช้" ด้านล่าง ไฟล์ `s11_eva_field_node.py` มีสวิตช์ `USE_CLASS_BROKER` (ค่าเริ่มต้น `False` = จับคู่กับ Scene ตามเดิม) ถ้าจะลอง (ต้องเฟิร์มแวร์ Eva Kit 1.13.4 ขึ้นไป):
-  - **1.1** ใน **BENTO IDE** แท็บ **Python** (ไฟล์ `s11_eva_field_node.py`) ตั้ง `USE_CLASS_BROKER = True`
+  - **1.1** ใน **BENTO IDE** แท็บ **Python** (ไฟล์ `s11_eva_field_node.py`) บรรทัด 54 ตั้ง `USE_CLASS_BROKER = True`
   - **1.2** แถบเครื่องมือด้านบนซ้าย กด **Program to Device**
-  - **1.3** ที่จอ **Eva Kit** ในฟอร์ม **บัญชีโบรกเกอร์ห้องเรียน** แตะช่อง **ชื่อผู้ใช้** พิมพ์ชื่อที่หน้า `/me` แสดง
-  - **1.4** แตะช่อง **รหัสผ่าน** พิมพ์รหัสบนบัตร (รหัสหาย กด **ขอรหัสผ่าน MQTT ใหม่** ที่ `/me` รหัสใหม่แสดงครั้งเดียว รหัสเก่าใช้ไม่ได้)
+  - **1.3** ที่จอ **Eva Kit** ในฟอร์ม **บัญชีโบรกเกอร์ห้องเรียน** แตะช่อง **ชื่อผู้ใช้** พิมพ์ชื่อที่หน้าบัญชีห้องเรียนของคุณแสดง (วิธีเปิดอยู่ในลิงก์ "ค่าที่ต้องใช้" ด้านล่าง)
+  - **1.4** แตะช่อง **รหัสผ่าน** พิมพ์รหัสบนบัตร (รหัสหาย กด **ขอรหัสผ่าน MQTT ใหม่** ที่หน้าบัญชีเดียวกัน รหัสใหม่แสดงครั้งเดียว รหัสเก่าใช้ไม่ได้)
   - **1.5** แตะ **เชื่อมต่อ**
   - **ควรเห็น:** บอร์ดต่อ `broker.bentoedge.com` ด้วย TLS พอร์ต `8886` และส่งเข้า `bento/<ชื่อผู้ใช้>/elder/dev/<ชื่อบอร์ด>/...` ถ้ารหัสผิด จอขึ้น "ต่อไม่ได้ รหัสผิดหรือไม่มีสิทธิ์ รันใหม่" (ลองได้ครั้งเดียวต่อรหัสที่พิมพ์ ให้กด **Program to Device** ใหม่)
 - **ผ่านเมื่อ:** บอกได้ว่าข้อมูลของทีมวิ่งผ่าน broker ไหน
@@ -1597,7 +1705,7 @@ s11 | กิจกรรม _/5 | มั่นใจ _/5 | v0: Eva ☐ reTermina
 | Eva Kit ค้าง SIM | ยังไม่ได้วาง 5 บรรทัด (กิจกรรม 2 (4/4) ขั้น 2) หรือ Eva Kit ไม่อยู่ Wi-Fi วงเดียวกัน ให้ลองต่อจากการ์ด Wi-Fi Setting ใหม่ |
 | กิจกรรม 1: ชิ้น Eva Kit หรือ reTerminal ค้าง 0 ทั้งที่รันตัวอย่างแล้ว | ทางหลัก: คัดลอก 5 บรรทัดจากแผง **ต่อบอร์ด** (ขั้น 12) ใหม่ วางทับตั้งแต่บรรทัด `BROKER =` ถึง `PREFIX =` (ยังไม่เคยวาง: บรรทัด 1–6) เช็กว่าบรรทัด 1 ขึ้นต้น `BROKER =` และมี `PREFIX` บรรทัดเดียว รันใหม่<br>ทางเลือกจับคู่ Emulator: ต้องเป็น Scene 0.7.4 ขึ้นไป หรือจับคู่ใหม่<br>บอร์ดจริง: ใช้กิจกรรม 1 ไม่ได้ เมื่อจับคู่แล้วค่าไปที่ `<PREFIX>dev/<ชื่อ>/` ให้ดูแผงข้อความ MQTT |
 | กิจกรรม 1: จอตัวอย่างขึ้น **NO BROKER** | ยังไม่ได้วาง 5 บรรทัดจากแผง **ต่อบอร์ด** หรือ Scene ยังไม่แชร์ ทำกิจกรรม 1 ขั้น 5–12 แล้วหัวข้อ 5) ขั้น 8–10 ใหม่ |
-| กิจกรรม 1: หาไฟล์ `esi-board-live.bentoscene` ไม่เจอ หรือเปิดแล้วไม่มีชิ้นบอร์ด | ดาวน์โหลดไฟล์จากโฟลเดอร์ใบงานคาบ 11 ใหม่ แล้วเปิดด้วย **ไฟล์** › **เปิด…** ใน Scene อย่าดับเบิลคลิกจาก Finder หรือ File Explorer เพราะยังไม่มีใครลองทางนั้น |
+| กิจกรรม 1: หาไฟล์ `esi-board-live.bentoscene` ไม่เจอ หรือเปิดแล้วไม่มีชิ้นบอร์ด | ดาวน์โหลดไฟล์จากโฟลเดอร์ใบงานคาบ 11 ใหม่ แล้วเปิดด้วย **ไฟล์** › **เปิด…** ใน Scene อย่าดับเบิลคลิกจาก Finder หรือ File Explorer |
 | สองบอร์ดผลัดกันหลุด | client id ซ้ำ ดูกติกาข้อ 4 |
 | Eva Kit ต่อได้ แต่หลุดตอนส่งแถวแรก | หัวข้ออยู่นอกพื้นที่ของบอร์ด ต้องขึ้นต้นด้วย `<PREFIX>dev/<ชื่อที่จับคู่>/` ถ้าตรงแล้วยังหลุด จดข้อความในแผงต่อบอร์ด แจ้งโค้ช |
 | reTerminal ไม่เห็นค่าจาก Eva Kit | หน้าแอปส่งต่อบนโน้ตบุ๊ก Scene ปิดอยู่ หรือป้ายไม่ใช่ **เปิด**<br>`ret=` ไม่ตรงกับชื่อที่จับคู่ของ reTerminal<br>สะกด topic ไม่ตรงตัวต่อตัว<br>subscribe ก่อนต่อสำเร็จ<br>ลืม `listen()` หลัง subscribe |
@@ -1619,7 +1727,7 @@ s11 | กิจกรรม _/5 | มั่นใจ _/5 | v0: Eva ☐ reTermina
 | Eva Kit ต่อ MQTT ไม่ได้ เมื่อจับคู่กับ Scene 0.6.9 ขึ้นไปตอนโหมด TLS ของโบรกเกอร์เปิดอยู่ | ต้องใช้ Eva Kit 1.13.2 ขึ้นไป อัปเดตเฟิร์มแวร์ก่อนแล้วจึงจับคู่ บอร์ดที่จับคู่ไว้แล้วใช้ต่อได้ ส่วนขั้นจับคู่เองยังไม่เข้ารหัสในเฟิร์มแวร์ทุกรุ่นที่ออกแล้ว |
 | บอร์ดเคยจับคู่ตอน Scene เปิดโหมด TLS ด้วยเฟิร์มแวร์ก่อน 1.13.2 | รหัสของบอร์ดอาจเคยวิ่งทางพอร์ตที่ไม่เข้ารหัส หลังอัปเดตเป็น 1.13.2 ให้ถอนสิทธิ์บอร์ดนั้นแล้วจับคู่ใหม่เพื่อได้รหัสชุดใหม่ |
 | เปลี่ยน **โหมด TLS ของโบรกเกอร์** (ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย) หลังจับคู่แล้ว | บอร์ดจำโหมดตอนจับคู่ไว้ ถ้าจับคู่ตอนปิดแล้ว Scene เปิดทีหลัง บอร์ดยังไม่มี CA ถ้าจับคู่ตอนเปิดแล้ว Scene ปิดทีหลัง เฟิร์มแวร์ใหม่จะต่อไม่ได้ ให้ถอนสิทธิ์บอร์ดแล้วจับคู่ใหม่ |
-| ไม่รู้ว่าถอนสิทธิ์บอร์ดตรงไหน | กดชิป **แชร์แล้ว · เฉพาะที่จับคู่** → **แชร์และจับคู่** → หัวข้อ **บอร์ดและเบราว์เซอร์ที่จับคู่แล้ว** กด **ถอนสิทธิ์** ที่แถวของบอร์ด แล้วกด **กดอีกครั้งเพื่อถอนสิทธิ์** → **จับคู่บอร์ด** → **สร้างรหัส** แล้วจับคู่ใหม่ที่ TERMINAL |
+| ไม่รู้ว่าถอนสิทธิ์บอร์ดตรงไหน | กดชิป **แชร์แล้ว · เฉพาะที่จับคู่** → **แชร์และจับคู่** → หัวข้อ **บอร์ดและเบราว์เซอร์ที่จับคู่แล้ว** กด **ถอนสิทธิ์** ที่แถวของบอร์ด แล้วกด **กดอีกครั้งเพื่อถอนสิทธิ์** → **จับคู่บอร์ด** → **สร้างรหัส** แล้วจับคู่ใหม่ตามบอร์ด: **Eva Kit** พิมพ์ `import mqtt` และ `mqtt.pair(...)` ใน TERMINAL ของ BENTO IDE; **reTerminal** ส่งโปรแกรม 2 บรรทัดด้วย **Program to Device** แล้วใน Scene กด **รับเข้า** (กิจกรรม 1 บอร์ดจริง reTerminal ขั้น 20–27) |
 | ไม่รู้ว่าจะคัดลอก 5 บรรทัดตรงไหน | แผง **ต่อบอร์ด** กด **▸ วิธีต่อบอร์ดใหม่** เลื่อนแผงลงจนเห็นกล่องโค้ด 5 บรรทัด กดไอคอน **คัดลอก** มุมขวาบนของกล่อง ไอคอนข้าง IP คัดลอกแค่ IP |
 | หน้าแอปส่งต่อต่อ WebSocket ไม่ได้ | ใช้ `url` ตามบรรทัด **WebSocket:** ของเครื่องตัวเอง Scene ที่แชร์แล้วขึ้น IP ของเครื่องนี้ พอร์ต 8083 ในตัวอย่างใช้เมื่อพอร์ต MQTT เป็น 1883 ของคุณอาจต่างไป ใต้บรรทัดนี้ Scene บอกว่าหน้าเว็บจากเครื่องนี้ (localhost พอร์ตใดก็ได้) ใช้ WebSocket ได้ หน้าเว็บอื่นถูกปฏิเสธ |
 | ป้ายขึ้น "Eva None% …" | ยังไม่ได้แก้ `d.get("level")` (บรรทัด 41 ของไฟล์ link) เป็นคีย์ที่เปลี่ยนในกิจกรรม 2 |
