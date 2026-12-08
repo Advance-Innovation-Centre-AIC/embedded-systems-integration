@@ -21,14 +21,14 @@
 
 ## วันนี้เราจะได้อะไร
 
-| ภาพ | กิจกรรม | ใช้จริงที่ไหน | ตัวอย่าง / ภารกิจ Scene |
-|---|---|---|---|
-| <img src="../../slides/img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าฟังเสียงไอ" width="150"> | **1** นับเสียงไอด้วยโมเดลในบอร์ด | ตึกผู้ป่วยนับเสียงไอรายโซน ไม่อัดเสียง ไม่จดชื่อ | [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor), Scene `ai_cough_trend` |
-| <img src="../../slides/img/steps/s04/s04-lvgl-wave.webp" alt="จอคลื่นเสียงจากไมค์ กราฟคลื่น แถบ Level และปุ่ม Pause" width="150"> | **2** ดูคลื่นเสียงบนจอ: รอบวาดและ ring buffer | ช่างเห็นว่าไมค์ได้ยินจริงก่อนเชื่อผล AI คลื่นอยู่บนจอเท่านั้น ไม่ออกจากบอร์ด | [`aiot-lvgl-sec3-ex14-audio-waveform`](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex14-audio-waveform) |
-| <img src="../../slides/img/course/s03-gate.webp" alt="จอประตูความมั่นใจ ช่อง AI ตอบว่า และตัวนับ ใช่ ไม่แน่ใจ ไม่ใช่" width="150"> | **3** วัดประตูความมั่นใจด้วยตัวเลข | ก่อนให้ AI เตือนคน ต้องรู้ว่ามันเตือนผิดกี่ครั้งใน 10 ครั้ง | [`s04_confidence_gate.py`](examples/s04_confidence_gate.py) (ไฟล์ของคอร์ส) |
-| <img src="../../slides/img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเฝ้าฟังเสียงเด็กร้อง" width="150"> | **4** ปรับตัวเลขให้เข้ากับหน้างาน | จอเฝ้าห้องเด็ก เตือนพ่อแม่เมื่อร้องนานเกินเกณฑ์ | [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch), Scene `ai_baby_cry` |
-| <img src="../../slides/img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น" width="150"> | **เพิ่มเติม A** ฟังเครื่องจักรสั่นผิดปกติ | โรงงานเตือนให้ซ่อม แต่คนกับเครื่องเป็นผู้ตัดสินใจหยุด | [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration), Scene `ai_motor_advisory` |
-| <img src="../../slides/img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟควบคุมด้วยท่าทาง" width="150"> | **เพิ่มเติม C** วาดวงในอากาศเพื่อเปิดไฟ | สั่งโคมไฟโดยไม่ต้องแตะ เวลามือเปียกหรือใส่ถุงมือ (วันนี้เป็นไฟบนจอ) | [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) |
+| กิจกรรม | ใช้จริงที่ไหน | ตัวอย่าง / ภารกิจ Scene |
+|---|---|---|
+| **1** นับเสียงไอด้วยโมเดลในบอร์ด | ตึกผู้ป่วยนับเสียงไอรายโซน ไม่อัดเสียง ไม่จดชื่อ | [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor), Scene `ai_cough_trend` |
+| **2** ดูคลื่นเสียงบนจอ: รอบวาดและ ring buffer | ช่างเห็นว่าไมค์ได้ยินจริงก่อนเชื่อผล AI คลื่นอยู่บนจอเท่านั้น ไม่ออกจากบอร์ด | [`aiot-lvgl-sec3-ex14-audio-waveform`](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex14-audio-waveform) |
+| **3** วัดประตูความมั่นใจด้วยตัวเลข | ก่อนให้ AI เตือนคน ต้องรู้ว่ามันเตือนผิดกี่ครั้งใน 10 ครั้ง | [`s04_confidence_gate.py`](examples/s04_confidence_gate.py) (ไฟล์ของคอร์ส) |
+| **4** ปรับตัวเลขให้เข้ากับหน้างาน | จอเฝ้าห้องเด็ก เตือนพ่อแม่เมื่อร้องนานเกินเกณฑ์ | [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch), Scene `ai_baby_cry` |
+| **เพิ่มเติม A** ฟังเครื่องจักรสั่นผิดปกติ | โรงงานเตือนให้ซ่อม แต่คนกับเครื่องเป็นผู้ตัดสินใจหยุด | [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration), Scene `ai_motor_advisory` |
+| **เพิ่มเติม C** วาดวงในอากาศเพื่อเปิดไฟ | สั่งโคมไฟโดยไม่ต้องแตะ เวลามือเปียกหรือใส่ถุงมือ (วันนี้เป็นไฟบนจอ) | [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) |
 | (ไม่มีภาพ) | **งานรวม** สร้าง AI ที่ตอบว่าไม่แน่ใจได้ | อุปกรณ์หน้างานของฉัน ใช่ = เตือน, ไม่แน่ใจ = ให้คนไปดู, ไม่ใช่ = เงียบ | [`s04_confidence_gate.py`](examples/s04_confidence_gate.py) + ไฟ LED |
 
 ทุกกิจกรรมเริ่มที่ **Program to Device** บอร์ดมีปัญหา: ทำบน **Run on Emulator** ได้ ผลของ AI บน Emulator เป็นผลจำลอง ภารกิจ Scene ข้างบนดูผลในคาบ 9, `ai_baby_cry` (`hmi-living-scene-mid`), `ai_motor_advisory` (`hmi-industry-scene-mid`), `ai_cough_trend` (`hmi-healthcare-scene-mid`) ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 อ่านและรันใน Emulator เท่านั้น ไม่ใช่ตัวอย่าง `hmi-ai-*` ในตาราง วันนี้ `SCENE_IP` ว่าง
@@ -86,10 +86,23 @@
 
 1. ใน BENTO IDE กด **Disconnect** สาย USB เส้นเดียวใช้ได้ทีละหน้าเว็บ
 2. เปิด <https://edgeai-store.tesaiot.dev> ใน Google Chrome แล้วกด **Sign in with GitHub** มุมขวาบน
+
+   <img src="../../slides/img/course/edgeai-store-top.webp" alt="หน้าแรกของ Local Edge AI Store ตอนยังไม่ต่อบอร์ด" width="640">
+
 3. เสียบสาย USB **เฉพาะบอร์ดที่จะติดตั้ง** ถอดบอร์ดอื่นออกก่อน
 4. กด **Connect a board** เลือกพอร์ตของ Eva Kit (KitProg3) หน้า Store ขึ้นว่าบอร์ดมีกี่โมเดล (Eva Kit มี 5 ตัวมากับเฟิร์มแวร์)
+
+   <img src="../../slides/img/course/s03-store.webp" alt="ปุ่ม Sign in, Connect a board, ตัวกรองเซนเซอร์ และ Deploy" width="640">
+
+   ② Sign in with GitHub ③ Connect a board ④ ตัวกรอง IMU / motion ⑤ Deploy (การ์ดในภาพเป็นตัวอย่างตำแหน่งปุ่ม ป้าย For Research Only ใช้สอนและวิจัยได้ ห้ามใส่ในสินค้า)
+
 5. แถบ SENSOR ทางซ้าย กด **IMU / motion**
 6. การ์ด **Anomalous Vibration** กด **Deploy →** แล้วกด **Deploy** ในหน้าต่างยืนยัน
+
+   <img src="../../slides/img/dots/s04/store-filter-deploy.webp" alt="ตัวกรอง IMU และปุ่ม Deploy ของการ์ด Anomalous Vibration" width="420">
+
+   ④ กด IMU / motion ⑤ กด Deploy บนการ์ด
+
 7. รอราว 25 วินาที บอร์ดรีสตาร์ทเองและจอขึ้น Programming Mode พอ Store ขึ้น **Loaded onto the board** กด Close ไม่ต้องกด reset
 8. กลับไป BENTO IDE กด Connect แล้วส่ง [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) ลงบอร์ด
 9. ถ้าใช้ [`s04_confidence_gate.py`](examples/s04_confidence_gate.py) กับโมเดลนี้ ให้แทนบรรทัด 29–30 ด้วยสองบรรทัดนี้ ไม่อย่างนั้นไฟล์จะเลือก Cough Detection ก่อน
@@ -111,9 +124,31 @@
 
 ทุกกิจกรรมเริ่มที่ **Program to Device** ส่วนทางสำรองอยู่ในข้อ **บอร์ดมีปัญหา** (Run on Emulator) แต่ละกิจกรรมเริ่มด้วย **ทาย** 1 ประโยคก่อนรัน แล้ว รัน อ่าน แก้ 1 จุด และทำเอง ขั้นตอนบอกละเอียดในกิจกรรม 1 แล้วค่อย ๆ เหลือแค่คำใบ้จนถึงกิจกรรม 4
 
+### ปูพื้นก่อนลงมือ: ลองเล่น 3 หน้า
+
+**ต้องเห็นซ้ำกี่รอบถึงจะเชื่อ** (`aiot-s12-02-confirm-n`)
+
+<img src="../../slides/img/ex/aiot-s12-02-confirm-n.webp" alt="เทียบเชื่อทันทีกับยืนยัน 3 รอบ" width="640">
+
+<img src="../../slides/img/dots/s04/confirm-n-labels.webp" alt="จำนวนครั้งที่เปลี่ยนของสองวิธี" width="640">
+
+เทียบเลข เปลี่ยนแล้ว ของ เชื่อทันที กับ ยืนยัน 3 รอบ
+
+**การสั่นวัดเป็นกี่เท่าของเส้นฐาน** (`aiot-s07-01-imu-vibration-monitor`)
+
+<img src="../../slides/img/ex/aiot-s07-01-imu-vibration-monitor.webp" alt="จอวัดการสั่นเทียบเส้นฐาน" width="640">
+
+**ช่องกลางของเสียงเด็กร้อง** (`hmi-ai-baby-cry-watch`)
+
+<img src="../../slides/img/dots/s04/baby-cry-lines.webp" alt="การ์ดร้องไห้ บอกคะแนนและเวลาที่ร้อง" width="420">
+
+<img src="../../slides/img/dots/s04/cough-gate-card.webp" alt="การ์ดเสียงไอ ยืนยันที่ 65 เปอร์เซ็นต์" width="420">
+
+สองการ์ดบอกคะแนนกับเกณฑ์ยืนยันคนละบรรทัด: ได้ยินแล้วยังไม่พอ ต้องครบเกณฑ์ก่อนจอจึงตอบใช่
+
 ### จอแย่ vs จอดี (ก่อนเริ่มกิจกรรม 1)
 
-<img src="../../slides/img/steps/s04/s04-pvg-poor.webp" alt="TERMINAL ของ BENTO IDE พิมพ์ชื่อคลาสอย่างเดียว" width="380"> <img src="../../slides/img/steps/s04/s04-pvg-good.webp" alt="จอ hmi-ai-cough-monitor บน Emulator มีคะแนน เกณฑ์ยืนยัน และสถานะไม่แน่ใจ" width="380">
+<img src="../../slides/img/steps/s04/s04-pvg-poor.webp" alt="TERMINAL ของ BENTO IDE พิมพ์ชื่อคลาสอย่างเดียว" width="640"> <img src="../../slides/img/steps/s04/s04-pvg-good.webp" alt="จอ hmi-ai-cough-monitor บน Emulator มีคะแนน เกณฑ์ยืนยัน และสถานะไม่แน่ใจ" width="640">
 
 - **จอแย่:** ฉบับที่พิมพ์ชื่อคลาสอย่างเดียวใน TERMINAL (ระดับ 4 ข้อความ serial) ไม่มีคะแนน ไม่มีเกณฑ์ ไม่เคยบอกว่าไม่แน่ใจ
 - **จอดี:** [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) บนจอ Eva (ระดับ 2) มีคะแนน มีเกณฑ์ยืนยัน มีช่องกลางที่บอกว่ายังไม่แน่ใจ ตอนปกติจุดเป็นสีเทา สีแดงขึ้นเฉพาะตอนไอ
@@ -129,11 +164,26 @@
   1. เปิด [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) ปล่อยบรรทัด 1 `SCENE_IP = ""` ว่างไว้
   2. แก้บรรทัด 66 `CLIENT` ให้ลงท้ายด้วยเลขโต๊ะ
   3. กด **Program to Device** (ถามว่าแทนที่ กด **Replace**) รอจอบอร์ดขึ้น "โมเดลบนบอร์ด: Cough Detection" (ราว 15 วินาที)
+
+     <img src="../../slides/img/dots/s04/ide-program.webp" alt="ปุ่ม Program to Device ใน BENTO IDE" width="600">
+
+     ① ปุ่ม Program to Device (ในภาพยังจางเพราะยังไม่ได้ต่อบอร์ด)
+
   4. ไอจริงหรือเปิดคลิปเสียงไอใกล้ไมค์ 5 ครั้ง แล้วพูดปกติ 5 ครั้ง ไอครบ 5 ครั้งใน 1 นาที ข้อความแดง "ไอถี่" จะขึ้น แตะ "รับทราบ" เพื่อปิด (บอร์ดมีปัญหา: กด **Run on Emulator** ควรเห็นจอจำลองขึ้น "โมเดลบนบอร์ด: Cough Detection")
+
+     <img src="../../slides/img/dots/s04/cough-model-count.webp" alt="จอเฝ้าฟังเสียงไอ ชื่อโมเดลและตัวนับครั้ง" width="640">
+
+     ① ชื่อโมเดลบนบอร์ด ② ตัวเลข ครั้ง
+
   5. อ่านส่วน `# SECURITY` บนหัวไฟล์ จดว่าอะไรถูกส่ง อะไรไม่ออกจากบอร์ด
+
+     <img src="../../slides/img/dots/s04/cough-dots.webp" alt="จุดบนจอที่ตรงกับโค้ดเรียกโมเดล" width="640">
+
+     ① หาโมเดลจากชื่อ ไม่ใช้เลขลำดับ จอขึ้นชื่อโมเดล ② `r["seq"] == S["rseq"]` ผลเก่าไม่ถูกนับซ้ำ เลข ครั้ง จึงไม่กระโดด ③ `"คะแนนไอ %d%%" % p` คะแนนของคลาสไอ ไม่ใช่ความดัง
+
 - **ควรเห็น:** ชื่อโมเดลบนจอ ตัวเลข "ครั้ง" เดินขึ้นตอนไอ ไม่เดินตอนพูดปกติ (หรือจดได้ว่าเดินผิดกี่ครั้ง)
 - **ผ่านเมื่อ:** เห็นชื่อโมเดลบนจอ และตอบได้ว่าเสียงจากไมค์ออกจากบอร์ดไหม
-- **บอร์ดมีปัญหา:** ทำข้อ 1, 2, 3 และ 6 บน Emulator ดูแผง **EDGE AI** (ป้าย จำลอง / SIM) ผลเป็นผลจำลอง
+- **บอร์ดมีปัญหา:** กด **Run on Emulator** เปิดแผง **EDGE AI** ใต้จอจำลอง กด **Start** ที่ **Audio in** เลือก **Test siren** หรือ **Audio file** ที่โค้ชแจก ผลมาจากแผง EDGE AI (ป้าย จำลอง / SIM)
 - **ติดขัด:** จอขึ้น "ไม่พบโมเดล" แปลว่าบอร์ดไม่มีโมเดลชื่อนี้ ให้แจ้งโค้ช
 
 ### กิจกรรม 2 ดูคลื่นเสียงบนจอ: รอบวาดและ ring buffer
@@ -142,7 +192,15 @@
 - **ทาย:** ถ้าบอร์ดวาดกราฟรอบละ 500 ms แทน 80 ms คลื่นจะยังดูทันเสียงไหม
 - **ทำ:**
   1. เปิด [`aiot-lvgl-sec3-ex14-audio-waveform`](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex14-audio-waveform) กด **Program to Device** (ถามแทนที่ กด **Replace**)
+
+     <img src="../../slides/img/steps/s04/s04-lvgl-wave.webp" alt="จอคลื่นเสียงจากไมค์" width="640">
+
   2. พูดหรือตบมือใกล้บอร์ด ดูคลื่นกับแถบ Level แล้วกด **Pause** บนจอ (บอร์ดมีปัญหา: **Run on Emulator** แล้วในแผง **HW** เลื่อนลูกบิดให้เกิน 50 %)
+
+     <img src="../../slides/img/dots/s04/wave-quiet-loud.webp" alt="คลื่นตอนเงียบเทียบตอนดัง" width="640">
+
+     ซ้ายตอนเงียบ ขวาตอนดัง: ① กราฟคลื่น ② แถบ Level
+
   3. อ่าน บรรทัด 108 `ch.prop(ui.PROP_CHART_POINTS, N)` (กราฟเก็บ 128 จุด) กับบรรทัด 86 `ch.set_next(0, MID + d)` (ใส่จุดใหม่ จุดเก่าหลุด)
   4. แก้ บรรทัด 52 `LOOP_MS = 80` เป็น 500 กด **Program to Device** ใหม่ เทียบกับเดิม
 - **ควรเห็น:** จุดใหม่ดันจุดเก่าออก รอบ 500 ms คลื่นกระตุกตามเสียงไม่ทัน รอบ 80 ms ลื่นกว่า
@@ -157,16 +215,40 @@
 - **ทำ:** (ถ้าไฟล์ `s04_confidence_gate.py` อยู่ใน BENTO IDE แล้ว ข้ามไปขั้นถัดไป คาบ 3 เราคัดลอกไฟล์จาก GitHub แบบนี้มาแล้ว)
   1. เปิด [`s04_confidence_gate.py`](examples/s04_confidence_gate.py) บน GitHub (ไฟล์ของคอร์ส ไม่มีใน Examples)
   2. กดไอคอน **Copy raw file** ข้างปุ่ม **Raw** มุมขวาบนของกรอบโค้ด
+
+     <img src="../../slides/img/course/s03-copy-raw.webp" alt="คัดลอกไฟล์จาก GitHub ไปวางใน BENTO IDE" width="640">
+
+     ① Copy raw ② แท็บ Python ③ บรรทัด 1 หลังวาง
+
   3. ใน BENTO IDE กดแท็บ **Python**
   4. คลิกในตัวแก้โค้ด กด Ctrl+A (Mac ⌘A) แล้วกด Ctrl+V (Mac ⌘V) วางทับ บรรทัด 1 ต้องขึ้น `# s04_confidence_gate.py`
   5. แก้บรรทัด 26 `DEVICE_ID = "eva-00"` เป็นเลขโต๊ะ
   6. กด **Program to Device** (ถามว่าแทนที่ กด **Replace**) ควรเห็นหัวจอ "ประตูความมั่นใจของ AI" และช่อง "AI ตอบว่า" (บอร์ดมีปัญหา: **Run on Emulator**)
+
+     <img src="../../slides/img/course/s03-gate.webp" alt="จอประตูความมั่นใจของ AI" width="640">
+
+     ① ชื่อจอและโมเดล ② คำตอบของ AI ③ บรรทัด K และ N (ภาพจาก Emulator ผลจำลอง ตอนตอบ ไม่ใช่)
+
   7. แตะปุ่ม **Console** สีเขียวมุมขวาล่างของจอบอร์ด ดูบรรทัด "บอร์ดนี้มีโมเดล _ ตัว" กับรายชื่อโมเดล
   8. ถ้าชื่อไม่ตรงกับ `WANT` บรรทัด 29–30 แก้ชื่อใน `WANT` ให้ตรงตามที่เห็น คงไว้สองบรรทัด แล้วกด **Program to Device** อีกครั้ง
+
+     <img src="../../slides/img/dots/s04/gate-verdict.webp" alt="จุดบนจอที่ตรงกับฟังก์ชัน gate" width="472">
+
+     ① `for p in history:` นับคะแนนใน N ผลล่าสุด จอบอก K=3 N=5 ② `if hits >= K:` ช่อง AI ตอบว่า จึงเป็น ใช่ ③ `return UNSURE` นับแยกในบรรทัด ใช่ / ไม่แน่ใจ / ไม่ใช่
+
   9. ทดสอบ 10 ครั้งด้วยเหตุการณ์จริง (เช่นเสียงไอ) จดคำตอบสุดท้ายลงตาราง
   10. ทดสอบ 10 ครั้งด้วยสิ่งที่ไม่ใช่เหตุการณ์ (พูด ตบมือ เคาะโต๊ะ) จดคำตอบสุดท้ายลงตาราง
   11. แก้บรรทัด 31 เป็น `K, N = 1, 1` กด **Program to Device** อีกครั้ง (บอร์ดมีปัญหา: **Run on Emulator**) แล้วทำซ้ำข้อ 9-10
+
+      <img src="../../slides/img/dots/s04/gate-count.webp" alt="ตัวนับและค่า K N บนจอ" width="516">
+
+      ดูตัวนับและค่า K N ท้ายบรรทัดว่าเปลี่ยนตามที่แก้
+
   12. ดูบรรทัด JSON ที่พิมพ์ใน **TERMINAL** ทุก 3 วินาที (แถว "ออกจากบอร์ด:" บนจอแสดงบรรทัดเดียวกัน) ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run ใหม่ บรรทัดที่ขึ้นทีหลังคือค่าที่ใช้
+
+      <img src="../../slides/img/dots/s04/gate-out.webp" alt="แถวออกจากบอร์ดและตัวนับ" width="516">
+
+      ① แถว ออกจากบอร์ด คือผลของ `summary()` มีแค่ id, verdict, pct, model ② ตัวนับที่ใช้กรอกตาราง
 
   | K, N | เหตุการณ์จริง 10 ครั้ง: ใช่ / ไม่แน่ใจ / ไม่ใช่ | ไม่ใช่เหตุการณ์ 10 ครั้ง: ใช่ / ไม่แน่ใจ / ไม่ใช่ |
   |---|---|---|
@@ -188,6 +270,11 @@
      - [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) บรรทัด 70 ค่า `K, N`
   2. แก้ตัวเลขใต้ `# ===== ตั้งค่า` แล้วกด **Program to Device** (บอร์ดมีปัญหา: **Run on Emulator**)
   3. หาฟังก์ชัน `ai_payload()` (cough บรรทัด 117) แล้วจดทุกช่องที่ส่งออกไป (`m` `e` `seq` ...)
+
+     <img src="../../slides/img/dots/s04/farm-ai-mark.webp" alt="ข้อความ MQTT ของผล AI ใน BENTO Scene" width="467">
+
+     ① `"m": [mid]` มีแค่รหัสโมเดล ② `"e": [[...]]` มีแค่ตัวเลข ไม่มีเสียง ไม่มีชื่อคน (ข้อมูลจำลองของ Scene ฟาร์ม รูปแบบเดียวกับ `ai_payload()`)
+
 - **ควรเห็น:** พฤติกรรมบนจอเปลี่ยนตามตัวเลขที่แก้ (เด็กร้อง: แถบแดงขึ้นเมื่อร้องเกิน `ALERT_MS` = 20 วินาที)
 - **ผ่านเมื่อ:** เล่าเหตุผล 1 ประโยคที่อ้างหน้างานจริง และชี้ใน `ai_payload()` ได้ว่าไม่มีเสียงหรือค่าดิบในข้อความ
 - **บอร์ดมีปัญหา:** ข้อ 3 บน Emulator ทำได้ทั้งหมด ผลเป็นผลจำลอง
@@ -234,21 +321,34 @@
   ```
 
   1. แก้ `WANT` บรรทัด 29–30 เป็นโมเดลที่ตรงกับหน้างานของเรา คงไว้สองบรรทัด
+
+     <img src="../../slides/img/steps/s04/s04-p27-gap.webp" alt="ตำแหน่งในโค้ดที่ต้องเติม" width="640">
+
+     กรอบแดงคือบรรทัดว่างในไฟล์ที่เติมโค้ดไฟ LED
+
   2. แก้ข้อความใน `action()` (ลำดับ ค และ ง) ว่า "ไม่แน่ใจ" ที่หน้างานของเราต้องทำอะไร เช่น "เงียบ" "ให้คนไปดู" หรือ "เตือน"
+
+     <img src="../../slides/img/dots/s04/gate-k.webp" alt="คำตอบของ AI และค่า K N บนจอ" width="472">
+
+     ① `K, N = 3, 5` ท้ายบรรทัดบนจอ ② `lbl_word.text(WORD[verdict])` คำเดียวกับที่ `action(verdict)` ของเราจะรับไป
+
   3. เติมไฟ LED 3 แบบ (ลำดับ ก ข จ ฉ ช): ถ้าใช่ ไฟเตือนติด ถ้าไม่แน่ใจ ไฟอีกดวงกะพริบช้า และถ้าไม่ใช่ ไฟดับ
   4. กด **Program to Device** ดูว่าไม่มี error (บอร์ดมีปัญหา: **Run on Emulator**)
   5. ทดสอบ 20 ครั้ง (เหตุการณ์จริง 10 ครั้ง ไม่ใช่เหตุการณ์ 10 ครั้ง) แล้วเลือก K, N ที่จะใช้จริง
-  7. คำนวณว่า K, N ที่เลือกทำให้ตอบช้าลงอย่างน้อยกี่ ms
-  8. อ่านบรรทัด JSON ใน **TERMINAL** (ทุก 3 วินาที) แล้วเขียนหนึ่งบรรทัด: "สิ่งที่ออกจากบอร์ดคือ ___ สิ่งที่ไม่ออกคือ ___" ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run ใหม่ บรรทัดที่ขึ้นทีหลังคือค่าที่ใช้
+  6. คำนวณว่า K, N ที่เลือกทำให้ตอบช้าลงอย่างน้อยกี่ ms
+  7. อ่านบรรทัด JSON ใน **TERMINAL** (ทุก 3 วินาที) แล้วเขียนหนึ่งบรรทัด: "สิ่งที่ออกจากบอร์ดคือ ___ สิ่งที่ไม่ออกคือ ___" ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run ใหม่ บรรทัดที่ขึ้นทีหลังคือค่าที่ใช้
 - **ควรเห็น:** ไฟ 3 แบบบนบอร์ดแสดง 3 คำตอบ และ Emulator ไม่ขึ้น error
 - **ผ่านเมื่อ:** ครบ 4 อย่าง ① ไฟแสดง 3 คำตอบถูก (ดูบนบอร์ดเมื่อพร้อม) ② ตาราง 20 ครั้งมีเลขที่เห็นจริง ③ เลือก K, N พร้อมเหตุผลและเวลาที่ช้าลง 1 ประโยค ④ บรรทัดความเป็นส่วนตัวตรงกับ `summary()` ในโค้ด
-- **บอร์ดมีปัญหา:** ทำข้อ 1 ถึง 4, 7 และ 8 บน Emulator ผลเป็นผลจำลอง เขียนกำกับ "จำลอง" ไฟ LED ดูได้เมื่อมีบอร์ด
+- **บอร์ดมีปัญหา:** ทำข้อ 1 ถึง 4, 6 และ 7 บน Emulator ผลเป็นผลจำลอง เขียนกำกับ "จำลอง" ไฟ LED ดูได้เมื่อมีบอร์ด
 - **ติดขัด:** คำนวณเวลาที่ช้าลงไม่ออก ใช้ K × เวลาระหว่างผลของโมเดล ซึ่งอย่างน้อยคือ K × `POLL_MS`
 
 ### ด่านของคาบ (โค้ชติ๊ก 3 ข้อ)
 - [ ] **ด่าน 0** (10 นาทีแรกของงานลงมือ): จอ `hmi-ai-cough-monitor` บน Emulator ขึ้น "โมเดลบนบอร์ด: Cough Detection" และชี้ได้ว่าตัวเลขไหนคือคะแนน
 - [ ] **กิจกรรม 3:** ตาราง K, N สองแถวมีเลขที่เห็นจริงครบ และบอกได้ว่า "เตือนผิด" เปลี่ยนไปกี่ครั้งเมื่อเปลี่ยน K, N
 - [ ] **งานรวม:** บอกได้ว่า "ไม่แน่ใจ" ที่หน้างานตัวเองทำอะไร และชี้ใน `ai_payload()` หรือ `summary()` ว่าออกจากบอร์ดแค่คลาสกับคะแนน
+
+<img src="../../slides/img/dots/s04/gate-screen.webp" alt="จอประตูความมั่นใจที่โค้ชใช้ตรวจ" width="472">
+
 
 **แฟ้มหลักฐาน 3 ชิ้น:** ภาพจอ (Emulator หรือบอร์ด) ที่ขึ้นคำตอบสามทาง, บรรทัดที่แก้, คำอธิบาย 2 บรรทัดว่าแก้ทำไม
 
@@ -266,7 +366,9 @@
 
   <img src="../../slides/img/course/myscene-s04-code.webp" alt="BENTO IDE ตัวอย่าง hmi-farm-scene-mid เลข 1 on_ai_pump_advisory ในแผง OUTLINE เลข 2 ตัวฟังก์ชันที่ตรวจ model pump_health class Anomaly และ PUMP_PCT" width="640">
 
-  <img src="../../slides/img/course/myscene-s04-mission.webp" alt="BENTO Scene ฟาร์มผัก แท็บภารกิจ เลข 1 ภารกิจ AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง เริ่มด้วย ปั๊มบูสเตอร์เกิดคาวิเทชัน 2 ข้อ" width="560">
+  <img src="../../slides/img/course/myscene-s04-mission.webp" alt="BENTO Scene ฟาร์มผัก แท็บภารกิจ เลข 1 ภารกิจ AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง เริ่มด้วย ปั๊มบูสเตอร์เกิดคาวิเทชัน 2 ข้อ" width="640">
+
+  <img src="../../slides/img/dots/s04/myscene-mission.webp" alt="แถวภารกิจ AI เตือนปั๊มผิดปกติ" width="640">
 
   *ภาพจาก BENTO IDE และ BENTO Scene 0.6.9 ฟาร์มผัก ① ฟังก์ชันใน OUTLINE ② เงื่อนไขของผล AI และในแท็บภารกิจ ① ภารกิจที่ฟังก์ชันนี้ตอบ*
 
@@ -276,12 +378,21 @@
 
 ### ความสามารถเพิ่มเติม (ไม่บังคับ) สำหรับคนที่ทำเสร็จก่อน
 - **เพิ่มเติม A ฟังเครื่องจักรสั่นผิดปกติ (สายโรงงาน):** ใช้จริง: โรงงานเตือนให้ซ่อม (Scene `ai_motor_advisory` ใช้ตัวอย่างชื่อ `hmi-industry-scene-mid` อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10) ติดตั้งโมเดล Anomalous Vibration ตามหัวข้อ "ติดตั้งโมเดลจาก Local Edge AI Store" แล้วรัน [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) (ตั้ง `BUILTIN = False` บรรทัด 71 จึงต้องมีโมเดลจาก Store บนบอร์ด) ติดบอร์ดบนพัดลมตั้งโต๊ะ
+
+  <img src="../../slides/img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น" width="640">
+
   - **ควรเห็น:** คะแนนผิดปกติต่างกันชัดระหว่างพัดลมปกติกับพัดลมที่ติดเทปถ่วงใบพัดข้างเดียว
   - **บอร์ดมีปัญหา:** กด **Run on Emulator** ดูจอ "โมเดล AnomalousVibration ทำงานอยู่" ผลเป็นผลจำลอง
 - **เพิ่มเติม B ลองต่อเอง: เด็กร้องนานแค่ไหน:** ใช้จริง: เตือนพ่อแม่เมื่อเด็กร้องนาน (Scene `ai_baby_cry` ใช้ตัวอย่างชื่อ `hmi-living-scene-mid` อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10) ส่ง [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch) ลงบอร์ด เปิดคลิปเสียงเด็กร้องที่เตรียมไว้ (ข้อ 3) ต่อเนื่อง 25 วินาที
+
+  <img src="../../slides/img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเฝ้าฟังเสียงเด็กร้อง" width="640">
+
   - **ควรเห็น:** แถบแดงขึ้นหลังร้องเกิน 20 วินาที แตะ "รับทราบ" แล้วปิด และเล่าได้ว่าทำไม "รับทราบ" ไม่เท่ากับ "หายแล้ว"
   - **บอร์ดมีปัญหา:** กด **Run on Emulator** ดูบรรทัด "ร้องมา __ วินาที"
 - **เพิ่มเติม C วาดวงในอากาศเพื่อเปิดไฟ:** ใช้จริง: สั่งโคมไฟโดยไม่ต้องแตะ ไฟในตัวอย่างอยู่บนจอ เปิด [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp)
+
+  <img src="../../slides/img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟควบคุมด้วยท่าทาง" width="640">
+
   1. แก้บรรทัด 67 `CLIENT` ลงท้ายเลขโต๊ะ
   2. กด **Program to Device** รอจนจอบอร์ดขึ้น "โมเดลบนบอร์ด: Motion Detection" (บอร์ดมีปัญหา: กด **Run on Emulator**)
   3. ถือบอร์ด (ระวังสาย USB) วาดวงในอากาศ 1 รอบ ดูไฟบนจอสลับ
