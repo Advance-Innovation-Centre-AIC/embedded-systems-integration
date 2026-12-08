@@ -217,7 +217,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 <div class="doors">
 <div><b>ชอบลงมือก่อน</b><br>เปิดคู่ไฟล์ของคาบ 7 แล้วแก้ทีละจุด</div>
-<div><b>ชอบอ่านหลักก่อน</b><br>อ่านหน้า "ทวนก่อนสร้าง: เครื่องสถานะ และแผนที่หกคาบ"</div>
+<div><b>ชอบอ่านหลักก่อน</b><br>อ่านหน้า "ทวนก่อนสร้าง: เครื่องสถานะ" และ "ทวนก่อนสร้าง: แผนที่หกคาบ"</div>
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "จอแย่ vs จอดี: 28 ชิ้นบนจอเดียว กับแท็บละเรื่อง"</div>
 </div>
 
@@ -868,8 +868,8 @@ words, colour = judge(V["level"], fresh)
 ## กิจกรรม 4 ขั้น 2: ตั้งเหตุการณ์ 4 อย่าง แล้วส่งโค้ดลงตัวแก้ไข
 
 <div class="duo" style="grid-template-columns:1fr 1fr">
-<figure><img src="img/course/s07-studio-design.webp" alt="แท็บเหตุการณ์ เรียกฟังก์ชันของฉัน on_tap และเหตุการณ์ของหน้าจอ ทุก 1 วินาที" style="max-height:220px"><figcaption>เลข ③ ขวาล่าง: แท็บ <b>เหตุการณ์</b></figcaption></figure>
-<figure><img src="img/course/s07-studio-code.webp" alt="ปุ่ม Emulator ของ Studio และกล่องตัวแก้ไขมีโค้ดอยู่แล้ว ปุ่มแทนที่ทั้งโปรแกรม" style="max-height:220px"><figcaption>เลข ④ ภาพบน: ปุ่ม <b>Emulator</b> และ <b>แทนที่ทั้งโปรแกรม</b></figcaption></figure>
+<figure><img src="img/course/s07-studio-design.webp" alt="แท็บเหตุการณ์ เรียกฟังก์ชันของฉัน on_tap และเหตุการณ์ของหน้าจอ ทุก 1 วินาที" style="max-height:220px"><figcaption>③ แท็บ <b>เหตุการณ์</b></figcaption></figure>
+<figure><img src="img/course/s07-studio-code.webp" alt="ปุ่ม Emulator ของ Studio และกล่องตัวแก้ไขมีโค้ดอยู่แล้ว ปุ่มแทนที่ทั้งโปรแกรม" style="max-height:220px"><figcaption>④ ปุ่ม <b>Emulator</b> และ <b>แทนที่ทั้งโปรแกรม</b> · เลขบรรทัดจริงคือ 273–276 (คาบ 7)</figcaption></figure>
 </div>
 
 <div class="play" style="grid-template-columns:1fr;gap:0">
@@ -898,7 +898,7 @@ words, colour = judge(V["level"], fresh)
 <div class="play" style="grid-template-columns:40% 1fr">
 <div>
 <div class="shot"><img src="img/course/s07-studio-code.webp" alt="ตัวแก้ไขที่วางส่วนของเราเหนือบรรทัด screen start ปุ่ม Program to Device และฟังก์ชัน on_start on_listen on_tick ใต้ screen end" style="max-height:300px"></div>
-<div class="credit">เลข ⑤ ภาพล่าง: ส่วนของเราอยู่เหนือ <code>screen start</code> และฟังก์ชัน <code>on_*</code> อยู่ใต้ <code>screen end</code></div>
+<div class="credit">เลข ⑤ ภาพล่าง: ส่วนของเราอยู่เหนือ <code>screen start</code> และฟังก์ชัน <code>on_*</code> อยู่ใต้ <code>screen end</code> · คอมเมนต์เลขบรรทัดในภาพเป็นของเก่า บรรทัดจริงคือ 273–276 ของไฟล์คาบ 7</div>
 </div>
 <div style="min-width:0">
 <div class="think" style="margin-top:0"><b>เป้า</b> จอจาก Studio ยังรับค่าและรับทราบได้เหมือนไฟล์คาบ 7</div>
@@ -1055,6 +1055,29 @@ words, colour = judge(V["level"], fresh)
 <div class="quest" style="font-size:.74em"><b class="lv">หน้างานของกลุ่ม</b> ให้ Scene ตรวจ IoT App ตัวแรกด้วยภารกิจ 1 ข้อ เช่น <code>first_fill</code> (ตัวอย่าง <code>tiny-tank</code>) หรือ <code>auto_fill</code> (ตัวอย่าง <code>hmi-farm-scene-mid</code> อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันจาก Explorer ที่ความเร็ว x10)<br><b>ทำ:</b> ทำครบ 4 ขั้นกับ IoT App ของตัวเอง บน BENTO Emulator ที่ต่อ Scene ของกลุ่ม</div>
 
 <div class="shot fit"><img src="img/steps/s08/s08-p35a-mission-header.webp" alt="แท็บภารกิจของ Scene (ภาพจากภารกิจของ tiny-tank)" style="max-height:300px"></div>
+
+---
+
+## สนามของฉัน: ต่อ Emulator เข้ากับ Scene ของกลุ่ม
+
+<!-- emu-ok: ภารกิจสนามของฉันรันบน Emulator ที่ต่อ Scene บนเครื่องเดียวกัน (โหมด 1) -->
+<ol class="steps" style="font-size:.7em">
+<li><span>โหมด 1 (Scene กับ IDE อยู่เครื่องเดียวกัน): ใน Scene ของกลุ่ม เปิด <b>แผงช่าง</b> แล้วที่แผง <b>ต่อบอร์ด</b> คัดลอก 5 บรรทัด (<code>BROKER</code> ถึง <code>PREFIX</code>)</span></li>
+<li><span>ในตัวอย่างภารกิจใน IDE เลือกบรรทัด <b>1–6</b> (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>) วาง 5 บรรทัดจากขั้น 1 ทับ <code>BROKER</code> กับ <code>PLC_HOST</code> ต้องเป็น <code>"127.0.0.1"</code></span></li>
+<li><span>ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX =</code> บรรทัดเดียว แล้วกด <b>Run on Emulator</b></span></li>
+</ol>
+
+<div class="cols"><div class="c55"><img src="img/course/s00-connect-copy.webp" alt="แผงต่อบอร์ดของ Scene กล่อง 5 บรรทัด BROKER ถึง PREFIX และไอคอนคัดลอก มีเลข 1 ถึง 4" style="max-height:380px"></div><div>
+
+<div class="dots">
+
+① สวิตช์ **แผงช่าง** ② กล่อง 5 บรรทัดที่จะวางทับ ③ ปุ่มคัดลอก ④ หลังรัน ชื่อบอร์ดจาก Emulator ขึ้นตรงนี้
+
+</div>
+
+<p style="font-size:.74em"><b>ภารกิจตัดสินบน Emulator · บอร์ดจริงใช้โหมด 1 ไม่ได้ ต้องใช้ Scene ที่แชร์แล้วและจับคู่บอร์ด (โหมด 2)</b></p>
+
+</div></div>
 
 ---
 
