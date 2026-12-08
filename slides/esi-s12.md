@@ -573,7 +573,7 @@ const CONFIG = {
 <div class="card" style="background:#546e7a;padding:6px 10px"><b>demo</b>ไม่ต่อเน็ต ค่าปลอม <code style="color:#fff;background:rgba(0,0,0,.25)">?mode=demo</code><br>ใครอ่านได้: <b style="display:inline">ไม่มี</b><div style="height:7px;width:6%;background:#fff;border-radius:4px;margin-top:5px"></div></div>
 <div class="card" style="background:#00897b;padding:6px 10px"><b>class</b>โบรกเกอร์ห้องเรียน (โหมดเริ่มต้น) <code style="color:#fff;background:rgba(0,0,0,.25)">wss://broker.bentoedge.com/mqtt</code><br>ใครอ่านได้: <b style="display:inline">เจ้าของบัญชี</b><div style="height:7px;width:18%;background:#fff;border-radius:4px;margin-top:5px"></div></div>
 <div class="card" style="background:#5e35b1;padding:6px 10px"><b>scene</b>Scene บนเครื่องนี้ <code style="color:#fff;background:rgba(0,0,0,.25)">ws://127.0.0.1:&lt;MQTT+6200&gt;/mqtt</code><br>ใครอ่านได้: <b style="display:inline">คนในเครื่องนี้</b><div style="height:7px;width:30%;background:#fff;border-radius:4px;margin-top:5px"></div></div>
-<div class="card" style="background:#ef6c00;padding:6px 10px"><b>bridge</b>สะพานของ Scene ไป broker ภายนอก <code style="color:#fff;background:rgba(0,0,0,.25)">bento/&lt;รหัสกลุ่ม&gt;/</code><br>ใครอ่านได้: <b style="display:inline">ใครรู้รหัสกลุ่ม</b><div style="height:7px;width:65%;background:#fff;border-radius:4px;margin-top:5px"></div></div>
+<div class="card" style="background:#ef6c00;padding:6px 10px"><b>bridge</b>สะพานของ Scene ไปโบรกเกอร์ห้องเรียน แอปใช้ <code style="color:#fff;background:rgba(0,0,0,.25)">?mode=class</code> อ่านอย่างเดียว<br>ใครอ่านได้: <b style="display:inline">ใครได้รหัสผ่านของคุณ</b><div style="height:7px;width:65%;background:#fff;border-radius:4px;margin-top:5px"></div></div>
 </div>
 
 <div class="warn">มือถือต่อ broker ของ Scene ตรง ๆ ไม่ได้ (รับเฉพาะเครื่องนี้และบอร์ดที่จับคู่แล้ว) และหน้า https ต่อ <code>ws://</code> ไม่ได้ ต้อง <code>wss://</code></div>
@@ -667,7 +667,7 @@ const CONFIG = {
 <li>คีย์ไม่รู้จัก หรือ <code>lvl</code> นอก 0–2 → <b>ทิ้ง</b></li>
 <li>ขึ้นจอด้วย <code>textContent</code> เสมอ ห้าม <code>innerHTML</code></li>
 </ul>
-<div class="think">ข้อความจากเครือข่ายผิดได้เสมอ: โค้ดของเราเอง หรือสะพานที่ใครรู้รหัสกลุ่มก็ส่งเข้ามาได้</div>
+<div class="think">ข้อความจากเครือข่ายผิดได้เสมอ: โค้ดของเราเอง หรือโปรแกรมอื่นที่ใช้บัญชีเดียวกันส่งเข้ามา</div>
 </div>
 <div>
 <div class="shot"><img src="img/guide/bs_log_row.webp" alt="BENTO Scene เปิดกล่องข้อความหนึ่งแถว เห็นหัวข้อและ JSON" style="max-height:260px"><div class="cap">Scene: คลิกแถว เห็นหัวข้อ + JSON</div></div>
@@ -1539,7 +1539,7 @@ clearTimeout(S.pending.timer);
 
 ## งานรวม: เปิดแอปบนมือถือจริงของผู้จัดการ
 
-<div class="lead2"><b>เป้า</b> ค่าจริงบนมือถือ ทาง B (โบรกเกอร์ห้องเรียน) เป็นทางหลัก: ทำทาง B ขั้น 1–6 บนโน้ตบุ๊กให้ป้ายเป็น <b>ต่อแล้ว</b> ก่อน</div>
+<div class="lead2"><b>เป้า</b> ค่าจริงบนมือถือ ทาง B (โบรกเกอร์ห้องเรียน) เป็นทางหลัก: ทำทาง B ขั้น 1–7 บนโน้ตบุ๊กให้ป้ายเป็น <b>ต่อแล้ว</b> ก่อน</div>
 
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 0">
@@ -1599,7 +1599,19 @@ clearTimeout(S.pending.timer);
 <ol class="steps" style="counter-reset:st 3">
 <li><span><span class="t"><b class="app">Chrome</b> พิมพ์ <code>localhost:8000/?mode=class</code> กด <b>Enter</b></span><img src="img/steps/s12/click/routeb-04.webp" alt="เลข 4 แถบที่อยู่ mode=class และกล่องถามรหัสผ่าน"></span></li>
 <li><span><span class="t"><b class="app">Chrome</b> ในกล่องของแอป พิมพ์รหัสผ่าน</span><img src="img/steps/s12/click/routeb-05.webp" alt="เลข 5 ช่องใส่รหัสผ่าน"></span></li>
-<li><span><span class="t"><b class="app">Chrome</b> กด <b>ต่อ</b> (Chrome ถามบันทึกรหัส ให้ปฏิเสธ)</span><img src="img/steps/s12/click/routeb-06.webp" alt="เลข 6 ปุ่ม ต่อ"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> กด <b>ต่อ</b></span><img src="img/steps/s12/click/routeb-06.webp" alt="เลข 6 ปุ่ม ต่อ"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene, Chrome และโปรแกรมแก้ข้อความบน Linux (โปรแกรมของเราหน้าตาอาจต่าง)</div>
+
+---
+
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 2)
+
+<div class="play sg one">
+<ol class="steps" style="counter-reset:st 6">
+<li><span><span class="t"><b class="app">Chrome</b> ถ้าขึ้นกล่อง <b>Save password?</b> กด <b>No thanks</b></span><img src="img/steps/s12/click/routeb-07.webp" alt="เลข 7 ปุ่ม No thanks ในกล่อง Save password"></span></li>
 </ol>
 </div>
 
@@ -1611,29 +1623,15 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 2)
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 3)
 
 <div class="lead2">ใช้ใบรับรองแบบเข้ารหัสที่พอร์ต <code>8886</code> หน้าเว็บใช้ <code>wss</code> · MQTT Explorer ที่ 8886 ยังไม่ได้ทดสอบกับโบรกเกอร์ห้องเรียน · <b>ห้าม commit รหัสผ่านลง repo</b> · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้และเมื่อต่อไม่ได้</a></div>
 
 <div class="play sg ">
-<ol class="steps" style="counter-reset:st 6">
-<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>+</b> สร้างการเชื่อมต่อใหม่</span><img src="img/steps/s12/click/routeb-07.webp" alt="เลข 7 ปุ่มบวก Connections"></span></li>
-<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Host</b> พิมพ์ <code>broker.bentoedge.com</code></span><img src="img/steps/s12/click/routeb-08.webp" alt="เลข 8 ช่อง Host"></span></li>
-<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Port</b> พิมพ์ <code>8886</code></span><img src="img/steps/s12/click/routeb-09.webp" alt="เลข 9 ช่อง Port 8886"></span></li>
-</ol>
-</div>
-
-<div class="credit">ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</div>
-
----
-
-## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 3)
-
-<div class="play sg ">
-<ol class="steps" style="counter-reset:st 9">
-<li><span><span class="t"><b class="app">MQTT Explorer</b> เปิดสวิตช์ <b>Encryption (tls)</b></span><img src="img/steps/s12/click/routeb-10.webp" alt="เลข 10 สวิตช์ Encryption tls"></span></li>
-<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Username</b> พิมพ์ชื่อผู้ใช้</span><img src="img/steps/s12/click/routeb-11.webp" alt="เลข 11 ช่อง Username"></span></li>
-<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Password</b> พิมพ์รหัสผ่าน</span><img src="img/steps/s12/click/routeb-12.webp" alt="เลข 12 ช่อง Password"></span></li>
+<ol class="steps" style="counter-reset:st 7">
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>+</b> สร้างการเชื่อมต่อใหม่</span><img src="img/steps/s12/click/routeb-08.webp" alt="เลข 8 ปุ่มบวก Connections"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Host</b> พิมพ์ <code>broker.bentoedge.com</code></span><img src="img/steps/s12/click/routeb-09.webp" alt="เลข 9 ช่อง Host"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Port</b> พิมพ์ <code>8886</code></span><img src="img/steps/s12/click/routeb-10.webp" alt="เลข 10 ช่อง Port 8886"></span></li>
 </ol>
 </div>
 
@@ -1644,10 +1642,24 @@ clearTimeout(S.pending.timer);
 ## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 4)
 
 <div class="play sg ">
-<ol class="steps" style="counter-reset:st 12">
-<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>ADVANCED</b></span><img src="img/steps/s12/click/routeb-13.webp" alt="เลข 13 ปุ่ม ADVANCED"></span></li>
-<li><span><span class="t"><b class="app">MQTT Explorer</b> กดรูปถังขยะหน้า <code>#</code> และ <code>$SYS/#</code> ให้รายการว่าง</span><img src="img/steps/s12/click/routeb-14.webp" alt="เลข 14 ปุ่มถังขยะหน้าหัวข้อในรายการ"></span></li>
-<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Topic</b> พิมพ์ <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code></span><img src="img/steps/s12/click/routeb-15.webp" alt="เลข 15 ช่อง Topic ในหน้า ADVANCED"></span></li>
+<ol class="steps" style="counter-reset:st 10">
+<li><span><span class="t"><b class="app">MQTT Explorer</b> เปิดสวิตช์ <b>Encryption (tls)</b></span><img src="img/steps/s12/click/routeb-11.webp" alt="เลข 11 สวิตช์ Encryption tls"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Username</b> พิมพ์ชื่อผู้ใช้</span><img src="img/steps/s12/click/routeb-12.webp" alt="เลข 12 ช่อง Username"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Password</b> พิมพ์รหัสผ่าน</span><img src="img/steps/s12/click/routeb-13.webp" alt="เลข 13 ช่อง Password"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</div>
+
+---
+
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 5)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 13">
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>ADVANCED</b></span><img src="img/steps/s12/click/routeb-14.webp" alt="เลข 14 ปุ่ม ADVANCED"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กดรูปถังขยะหน้า <code>#</code> และ <code>$SYS/#</code> ให้รายการว่าง</span><img src="img/steps/s12/click/routeb-15.webp" alt="เลข 15 ปุ่มถังขยะหน้าหัวข้อในรายการ"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> ช่อง <b>Topic</b> พิมพ์ <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code></span><img src="img/steps/s12/click/routeb-16.webp" alt="เลข 16 ช่อง Topic ในหน้า ADVANCED"></span></li>
 </ol>
 </div>
 
@@ -1657,13 +1669,13 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 5)
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 6)
 
 <div class="play sg ">
-<ol class="steps" style="counter-reset:st 15">
-<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>ADD</b></span><img src="img/steps/s12/click/routeb-16.webp" alt="เลข 16 ปุ่ม ADD"></span></li>
-<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>BACK</b></span><img src="img/steps/s12/click/routeb-17.webp" alt="เลข 17 ปุ่ม BACK"></span></li>
-<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>CONNECT</b></span><img src="img/steps/s12/click/routeb-18.webp" alt="เลข 18 ปุ่ม CONNECT"></span></li>
+<ol class="steps" style="counter-reset:st 16">
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>ADD</b></span><img src="img/steps/s12/click/routeb-17.webp" alt="เลข 17 ปุ่ม ADD"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>BACK</b></span><img src="img/steps/s12/click/routeb-18.webp" alt="เลข 18 ปุ่ม BACK"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>CONNECT</b></span><img src="img/steps/s12/click/routeb-19.webp" alt="เลข 19 ปุ่ม CONNECT"></span></li>
 </ol>
 </div>
 
@@ -1673,13 +1685,13 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 6)
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 7)
 
 <div class="play sg ">
-<ol class="steps" style="counter-reset:st 18">
-<li><span><span class="t"><b class="app">MQTT Explorer</b> แผง <b>Publish</b> ช่อง <b>Topic</b> พิมพ์ <code>bento/&lt;ชื่อผู้ใช้&gt;/elder/dev/eva-07/telemetry</code></span><img src="img/steps/s12/click/routeb-19.webp" alt="เลข 19 ช่อง Topic ของ Publish หัวข้อ telemetry"></span></li>
-<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>json</b> แล้วพิมพ์ในกล่อง <code>{"dev":"eva-07","seq":2,"level":92,"lvl":2,"alarms":["value_high"]}</code></span><img src="img/steps/s12/click/routeb-20.webp" alt="เลข 20 กล่องข้อความ JSON ของ telemetry"></span></li>
-<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>PUBLISH</b> (ไม่ติ๊ก retain)</span><img src="img/steps/s12/click/routeb-21.webp" alt="เลข 21 ปุ่ม PUBLISH"></span></li>
+<ol class="steps" style="counter-reset:st 19">
+<li><span><span class="t"><b class="app">MQTT Explorer</b> แผง <b>Publish</b> ช่อง <b>Topic</b> พิมพ์ <code>bento/&lt;ชื่อผู้ใช้&gt;/elder/dev/eva-07/telemetry</code></span><img src="img/steps/s12/click/routeb-20.webp" alt="เลข 20 ช่อง Topic ของ Publish หัวข้อ telemetry"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>json</b> แล้วพิมพ์ในกล่อง <code>{"dev":"eva-07","seq":2,"level":92,"lvl":2,"alarms":["value_high"]}</code></span><img src="img/steps/s12/click/routeb-21.webp" alt="เลข 21 กล่องข้อความ JSON ของ telemetry"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> กด <b>PUBLISH</b> (ไม่ติ๊ก retain)</span><img src="img/steps/s12/click/routeb-22.webp" alt="เลข 22 ปุ่ม PUBLISH"></span></li>
 </ol>
 </div>
 
@@ -1689,15 +1701,15 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 7)
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 8)
 
 <div class="lead2">แอปรอคำตอบ 5 วินาที จึงเตรียมคำตอบไว้ก่อนกด</div>
 
 <div class="play sg ">
-<ol class="steps" style="counter-reset:st 21">
-<li><span><span class="t"><b class="app">MQTT Explorer</b> เตรียมคำตอบก่อน: <b>Topic</b> เปลี่ยนท้ายเป็น <code>…/ack</code> กล่องข้อความ <code>{"id":1,"ok":1,"why":"acked"}</code></span><img src="img/steps/s12/click/routeb-22.webp" alt="เลข 22 ช่อง Topic ลงท้าย ack และ JSON คำตอบ"></span></li>
-<li><span><span class="t"><b class="app">Chrome</b> หน้าแอป กด <b>รับทราบเตือน</b></span><img src="img/steps/s12/click/routeb-23.webp" alt="เลข 23 ปุ่ม รับทราบเตือน"></span></li>
-<li><span><span class="t"><b class="app">Chrome</b> กด <b>OK</b></span><img src="img/steps/s12/click/routeb-24.webp" alt="เลข 24 ปุ่ม OK"></span></li>
+<ol class="steps" style="counter-reset:st 22">
+<li><span><span class="t"><b class="app">MQTT Explorer</b> เตรียมคำตอบก่อน: <b>Topic</b> เปลี่ยนท้ายเป็น <code>…/ack</code> กล่องข้อความ <code>{"id":1,"ok":1,"why":"acked"}</code></span><img src="img/steps/s12/click/routeb-23.webp" alt="เลข 23 ช่อง Topic ลงท้าย ack และ JSON คำตอบ"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> หน้าแอป กด <b>รับทราบเตือน</b></span><img src="img/steps/s12/click/routeb-24.webp" alt="เลข 24 ปุ่ม รับทราบเตือน"></span></li>
+<li><span><span class="t"><b class="app">Chrome</b> กด <b>OK</b></span><img src="img/steps/s12/click/routeb-25.webp" alt="เลข 25 ปุ่ม OK"></span></li>
 </ol>
 </div>
 
@@ -1705,12 +1717,12 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 8)
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 9)
 
 <div class="play sg two">
-<ol class="steps" style="counter-reset:st 24">
-<li><span><span class="t"><b class="app">MQTT Explorer</b> ทันที กด <b>PUBLISH</b> ภายใน 5 วินาที</span><img src="img/steps/s12/click/routeb-25.webp" alt="เลข 25 ปุ่ม PUBLISH คำตอบ ack"></span></li>
-<li><span><span class="t"><b class="app">MQTT Explorer</b> ฝั่งซ้าย กดแถว <code>cmd</code> อ่าน <code>id</code> ต้องตรงกับที่ตอบ (กดครั้งถัดไป id เพิ่มขึ้น)</span><img src="img/steps/s12/click/routeb-26.webp" alt="เลข 26 แถว cmd ในต้นไม้หัวข้อ"></span></li>
+<ol class="steps" style="counter-reset:st 25">
+<li><span><span class="t"><b class="app">MQTT Explorer</b> ทันที กด <b>PUBLISH</b> ภายใน 5 วินาที</span><img src="img/steps/s12/click/routeb-26.webp" alt="เลข 26 ปุ่ม PUBLISH คำตอบ ack"></span></li>
+<li><span><span class="t"><b class="app">MQTT Explorer</b> ฝั่งซ้าย กดแถว <code>cmd</code> อ่าน <code>id</code> ต้องตรงกับที่ตอบ (กดครั้งถัดไป id เพิ่มขึ้น)</span><img src="img/steps/s12/click/routeb-27.webp" alt="เลข 27 แถว cmd ในต้นไม้หัวข้อ"></span></li>
 </ol>
 </div>
 
@@ -1722,13 +1734,13 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 9)
+## งานรวม ทาง B: โบรกเกอร์ห้องเรียน แทนบอร์ดด้วย MQTT Explorer แล้วเปิดบนมือถือ (ต่อ 10)
 
 <div class="play sg ">
-<ol class="steps" style="counter-reset:st 26">
-<li><span><span class="t">บน <b>มือถือ</b> (Wi-Fi วงเดียวกัน) พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=class</code></span><img src="img/steps/s12/click/routeb-27.webp" alt="เลข 27 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊ก mode=class"></span></li>
-<li><span><span class="t">บน <b>มือถือ</b> พิมพ์รหัสผ่าน</span><img src="img/steps/s12/click/routeb-28.webp" alt="เลข 28 ช่องใส่รหัสผ่าน"></span></li>
-<li><span><span class="t"><b class="app">มือถือ</b> กด <b>ต่อ</b> (ถามบันทึกรหัส ให้ปฏิเสธ)</span><img src="img/steps/s12/click/routeb-29.webp" alt="เลข 29 ปุ่ม ต่อ"></span></li>
+<ol class="steps" style="counter-reset:st 27">
+<li><span><span class="t">บน <b>มือถือ</b> (Wi-Fi วงเดียวกัน) พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=class</code></span><img src="img/steps/s12/click/routeb-28.webp" alt="เลข 28 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊ก mode=class"></span></li>
+<li><span><span class="t">บน <b>มือถือ</b> พิมพ์รหัสผ่าน</span><img src="img/steps/s12/click/routeb-29.webp" alt="เลข 29 ช่องใส่รหัสผ่าน"></span></li>
+<li><span><span class="t"><b class="app">มือถือ</b> กด <b>ต่อ</b> (ถามบันทึกรหัส ให้ปฏิเสธ)</span><img src="img/steps/s12/click/routeb-30.webp" alt="เลข 30 ปุ่ม ต่อ"></span></li>
 </ol>
 </div>
 
@@ -1740,71 +1752,96 @@ clearTimeout(S.pending.timer);
 
 ---
 
-## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก
+## งานรวม ทาง A: สะพานของ Scene ไปโบรกเกอร์ห้องเรียน
 
-<div class="lead2">ใช้เมื่อโค้ชยืนยันว่าสะพานใช้ได้ · <b>รหัสกลุ่มไม่ใช่รหัสผ่าน</b> ใครรู้ก็อ่านได้ TLS กันแค่ทาง Scene ถึงโบรกเกอร์ ใช้กับข้อมูลฝึกเท่านั้น</div>
+<div class="lead2">ให้ค่าจาก Eva Kit ถึงมือถือ ด้วยบัญชีห้องเรียนของคุณ · ทำทาง B ขั้น 1–3 (ตั้ง <code>CLASS_USER</code>) ก่อน</div>
 
-<div class="play sg two">
+<div class="play sg ">
 <ol class="steps" style="counter-reset:st 0">
 <li><span><span class="t"><b class="app">BENTO Scene</b> แถบบน กด <b>ตั้งค่า</b></span><img src="img/steps/s12/click/routea-01.webp" alt="เลข 1 ปุ่ม ตั้งค่า"></span></li>
-<li><span><span class="t"><b class="app">BENTO Scene</b> เมนูซ้าย (การเชื่อมต่อ) กด <b>โบรกเกอร์ภายนอก</b></span><img src="img/steps/s12/click/routea-02.webp" alt="เลข 2 รายการ โบรกเกอร์ภายนอก"></span></li>
-</ol>
-</div>
-
-<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
-
----
-
-## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก (ต่อ)
-
-<div class="play sg one">
-<ol class="steps" style="counter-reset:st 2">
+<li><span><span class="t"><b class="app">BENTO Scene</b> เมนูซ้าย กด <b>โบรกเกอร์ภายนอก</b></span><img src="img/steps/s12/click/routea-02.webp" alt="เลข 2 รายการ โบรกเกอร์ภายนอก"></span></li>
 <li><span><span class="t"><b class="app">BENTO Scene</b> เปิดสวิตช์ <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b></span><img src="img/steps/s12/click/routea-03.webp" alt="เลข 3 สวิตช์ ส่งต่อไปยังโบรกเกอร์ภายนอก"></span></li>
 </ol>
 </div>
 
-<div class="credit">ภาพจาก BENTO Scene และ Chrome บน Linux</div>
+<div class="credit">ภาพจาก BENTO Scene บน Linux ต่อกับโบรกเกอร์ทดสอบในเครื่อง ไม่ใช่โบรกเกอร์จริง</div>
 
 ---
 
-## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก (ต่อ 2)
-
-<div class="lead2">เลขบรรทัดเป็นของแม่แบบเดิม เติมตารางแล้วจะเลื่อนลง ให้หาจากชื่อ</div>
-
-<div class="play sg ">
-<ol class="steps" style="counter-reset:st 3">
-<li><span><span class="t"><b class="app">BENTO Scene</b> เลื่อนลงถึง <b>หัวข้อ</b> จด <b>รหัสกลุ่ม</b></span><img src="img/steps/s12/click/routea-04.webp" alt="เลข 4 ช่อง รหัสกลุ่ม ปิดทึบ"></span></li>
-<li><span><span class="t"><b class="app">BENTO Scene</b> กด <b>บันทึกและเชื่อมต่อใหม่</b></span><img src="img/steps/s12/click/routea-05.webp" alt="เลข 5 ปุ่ม บันทึกและเชื่อมต่อใหม่"></span></li>
-<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> บรรทัด 57 <code>bridge</code>: <code>url</code> = <code>"wss://broker.emqx.io:8084/mqtt"</code></span><img src="img/steps/s12/click/routea-06.webp" alt="เลข 6 บรรทัด bridge ใน app.js"></span></li>
-</ol>
-</div>
-
-<div class="see">ไม่กด <b>บันทึกและเชื่อมต่อใหม่</b> สะพานยังปิดอยู่</div>
-
-<div class="credit">ภาพจาก BENTO Scene และโปรแกรมแก้ข้อความ บน Linux รหัสกลุ่มปิดทึบ</div>
-
----
-
-## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก (ต่อ 3)
+## งานรวม ทาง A: สะพานของ Scene ไปโบรกเกอร์ห้องเรียน (ต่อ)
 
 <div class="play sg two">
-<ol class="steps" style="counter-reset:st 6">
-<li><span><span class="t"><b class="app">โน้ตบุ๊ก · แก้ไฟล์</b> บรรทัดเดิม <code>root</code> = <code>"bento/&lt;รหัสกลุ่ม&gt;/"</code> แล้ว <b>Ctrl+S</b></span><img src="img/steps/s12/click/routea-07.webp" alt="เลข 7 ส่วน root ของบรรทัด bridge"></span></li>
-<li><span><span class="t">บน <b>มือถือ</b> พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=bridge</code></span><img src="img/steps/s12/click/routea-08.webp" alt="เลข 8 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊ก mode=bridge"></span></li>
+<ol class="steps" style="counter-reset:st 3">
+<li><span><span class="t"><b class="app">BENTO Scene</b> เลื่อนลง ช่อง <b>โบรกเกอร์</b> กดเปิดรายการ</span><img src="img/steps/s12/click/routea-04.webp" alt="เลข 4 ช่องรายการ โบรกเกอร์"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> กด <b>broker.bentoedge.com … ต้องมีบัญชี</b></span><img src="img/steps/s12/click/routea-05.webp" alt="เลข 5 แถว broker.bentoedge.com ต้องมีบัญชี"></span></li>
 </ol>
 </div>
 
-<div class="see"><b>ควรเห็น</b> บนมือถือ "ต่อแล้ว" สะพาน Scene → broker สาธารณะ และค่าจาก Eva Kit · มือถือ<b>อ่านอย่างเดียว</b> กดรับทราบที่แอปบนโน้ตบุ๊ก</div>
-
-<div class="credit">ภาพจาก Chrome บนโน้ตบุ๊ก</div>
+<div class="credit">ภาพจาก BENTO Scene บน Linux ต่อกับโบรกเกอร์ทดสอบในเครื่อง ไม่ใช่โบรกเกอร์จริง</div>
 
 ---
 
-## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก (ต่อ 4)
+## งานรวม ทาง A: สะพานของ Scene ไปโบรกเกอร์ห้องเรียน (ต่อ 2)
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีค่า หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code> มือถือเปิดหน้าแอปได้แต่ต่อ broker ไม่ได้ ดูว่า <code>url</code> ขึ้นต้นด้วย <code>wss://</code></div>
+<div class="play sg one">
+<ol class="steps" style="counter-reset:st 5">
+<li><span><span class="t"><b class="app">BENTO Scene</b> ช่อง <b>ชื่อผู้ใช้</b> พิมพ์ชื่อผู้ใช้จากหน้า /me</span><img src="img/steps/s12/click/routea-06.webp" alt="เลข 6 ช่อง ชื่อผู้ใช้"></span></li>
+</ol>
+</div>
 
-<div class="shot"><img src="img/guide/bridge_filter_th.svg" alt="สะพานไม่ส่ง security sys online sim และหัวข้อที่มีคำว่า trust ใครรู้รหัสกลุ่มอ่านได้" style="max-height:250px;background:#fff"><div class="cap">สะพานกรองอะไร ใครรู้รหัสกลุ่มอ่านได้</div></div>
+<div class="credit">ภาพจาก BENTO Scene บน Linux ต่อกับโบรกเกอร์ทดสอบในเครื่อง ไม่ใช่โบรกเกอร์จริง</div>
+
+---
+
+## งานรวม ทาง A: สะพานของ Scene ไปโบรกเกอร์ห้องเรียน (ต่อ 3)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 6">
+<li><span><span class="t"><b class="app">BENTO Scene</b> ช่อง <b>รหัสผ่าน</b> พิมพ์รหัสผ่านของบัญชี</span><img src="img/steps/s12/click/routea-07.webp" alt="เลข 7 ช่อง รหัสผ่าน"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> กด <b>เก็บรหัสผ่าน</b></span><img src="img/steps/s12/click/routea-08.webp" alt="เลข 8 ปุ่ม เก็บรหัสผ่าน"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> เลื่อนลง กด <b>บันทึกและเชื่อมต่อใหม่</b></span><img src="img/steps/s12/click/routea-09.webp" alt="เลข 9 ปุ่ม บันทึกและเชื่อมต่อใหม่ ชื่อผู้ใช้ปิดทึบ"></span></li>
+</ol>
+</div>
+
+<div class="see">รหัสผ่านเก็บในที่เก็บคีย์ของเครื่อง ไม่เขียนลงไฟล์</div>
+
+<div class="credit">ภาพจาก BENTO Scene บน Linux ต่อกับโบรกเกอร์ทดสอบในเครื่อง ไม่ใช่โบรกเกอร์จริง</div>
+
+---
+
+## งานรวม ทาง A: สะพานของ Scene ไปโบรกเกอร์ห้องเรียน (ต่อ 4)
+
+<div class="play sg ">
+<ol class="steps" style="counter-reset:st 9">
+<li><span><span class="t"><b class="app">BENTO Scene</b> เลื่อนขึ้น ดูช่อง <b>สถานะ</b> ต้องขึ้น <b>เชื่อมแล้ว</b></span><img src="img/steps/s12/click/routea-10.webp" alt="เลข 10 ช่อง สถานะ ขึ้น เชื่อมแล้ว"></span></li>
+<li><span><span class="t">บน <b>มือถือ</b> พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=class</code></span><img src="img/steps/s12/click/routea-11.webp" alt="เลข 11 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊ก mode=class"></span></li>
+<li><span><span class="t">บน <b>มือถือ</b> พิมพ์รหัสผ่าน</span><img src="img/steps/s12/click/routea-12.webp" alt="เลข 12 ช่องใส่รหัสผ่าน"></span></li>
+</ol>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene บน Linux ต่อกับโบรกเกอร์ทดสอบในเครื่อง ไม่ใช่โบรกเกอร์จริง · ภาพแอปจาก Chrome บนโน้ตบุ๊ก ไม่ใช่ภาพจากมือถือจริง</div>
+
+---
+
+## งานรวม ทาง A: สะพานของ Scene ไปโบรกเกอร์ห้องเรียน (ต่อ 5)
+
+<div class="play sg one">
+<ol class="steps" style="counter-reset:st 12">
+<li><span><span class="t">บน <b>มือถือ</b> กด <b>ต่อ</b> (ถามบันทึกรหัส ให้ปฏิเสธ)</span><img src="img/steps/s12/click/routea-13.webp" alt="เลข 13 ปุ่ม ต่อ"></span></li>
+</ol>
+</div>
+
+<div class="see"><b>ควรเห็น</b> มือถือขึ้น <b>ต่อแล้ว</b> โบรกเกอร์ห้องเรียน และค่าจาก Eva Kit · ทางนี้<b>อ่านอย่างเดียว</b>: กดรับทราบบนมือถือจะขึ้น <b>ไม่มีคำตอบใน 5 วินาที</b> ให้กดที่แอปบนโน้ตบุ๊ก (<code>?mode=scene</code>)</div>
+
+<div class="credit">ภาพจาก Chrome บนโน้ตบุ๊ก ไม่ใช่ภาพจากมือถือจริง</div>
+
+---
+
+## งานรวม ทาง A: สะพานของ Scene ไปโบรกเกอร์ห้องเรียน (ต่อ 6)
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> สถานะขึ้น <b>โบรกเกอร์ไม่รับชื่อผู้ใช้หรือรหัสผ่าน</b>: หยุด ตรวจรหัสบนบัตร แล้วเก็บรหัสผ่านใหม่ · สถานะ <b>เชื่อมแล้ว</b> แต่มือถือไม่มีค่า: <code>CLASS_USER</code> ต้องตรงกับช่อง <b>ชื่อผู้ใช้</b> และ <code>PREFIX</code> <code>DEVICE</code> ต้องตรงกับบอร์ด</div>
+<div class="tip">Scene ส่งหัวข้อของระบบออกไปใต้ <code>bento/&lt;ชื่อผู้ใช้&gt;/</code> แต่ไม่ส่ง <code>security/</code> <code>sys/</code> <code>online/</code> <code>sim/</code> หัวข้อที่มีคำว่า trust และข้อมูลใบรับรอง · ใช้เสร็จแล้วปิดสวิตช์ส่งต่อ กด <b>บันทึกและเชื่อมต่อใหม่</b> เครื่องส่วนกลางกด <b>ลบรหัสผ่าน</b> ด้วย</div>
+<div class="shot"><img src="img/steps/s12/click/routea-after.webp" alt="BENTO Scene หน้าโบรกเกอร์ภายนอก สวิตช์ส่งต่อเปิด สถานะเชื่อมแล้ว ไม่ส่งข้อมูลความปลอดภัยออก" style="max-height:230px"><div class="cap">สวิตช์และสถานะอยู่ด้านบนของหน้า โบรกเกอร์ภายนอก (ภาพต่อกับโบรกเกอร์ทดสอบ)</div></div>
 
 ---
 
@@ -2054,7 +2091,7 @@ clearTimeout(S.pending.timer);
 ## สรุปท้ายคาบ (5 นาที)
 
 ```
-s12 | กิจกรรม _/5 | มั่นใจ _/5 | โหมดที่ใช้ได้: class ☐ demo ☐ scene ☐ bridge ☐ | ติด: ___ | คาบหน้าจะลอง: ___
+s12 | กิจกรรม _/5 | มั่นใจ _/5 | โหมดที่ใช้ได้: class ☐ demo ☐ scene ☐ สะพาน ☐ | ติด: ___ | คาบหน้าจะลอง: ___
 ```
 
 **กฎหนึ่งบรรทัดของวันนี้**

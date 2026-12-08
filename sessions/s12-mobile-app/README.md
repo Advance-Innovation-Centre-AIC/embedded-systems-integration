@@ -93,7 +93,7 @@
 - [ ] บัญชีโบรกเกอร์ห้องเรียน: เปิด <https://broker.bentoedge.com/me> ดูชื่อผู้ใช้ `<ชื่อผู้ใช้>` รหัสผ่านใช้รหัสบนบัตรที่ผู้สอนแจก (ไม่ได้รับบัตร บัตรหาย หรือลืม กด **ขอรหัสผ่าน MQTT ใหม่** ที่หน้านั้น รหัสเดิมใช้ไม่ได้ทันที รหัสใหม่แสดงครั้งเดียว จดในโปรแกรมจัดการรหัสผ่านของเราเอง ไม่เขียนลงไฟล์) ขั้นตอนเต็มดูที่ [กล่อง](../../tracks/CLASS_BROKER_th.md)
 - [ ] สิ่งที่ผู้จัดการของหน้างานอยากรู้ 3 อย่าง (การบ้านจากคาบ 11)
 
-> **ระวัง:** พิมพ์รหัสผ่านโบรกเกอร์ในช่องรหัสผ่านของแอปเท่านั้น ห้ามเขียนลงไฟล์ ห้ามใส่ในลิงก์ ห้ามส่งข้อมูลส่วนตัวหรือข้อมูลจริงของหน้างาน และสะพานของ Scene (ทาง A) ใครรู้รหัสกลุ่มก็อ่านได้
+> **ระวัง:** พิมพ์รหัสผ่านโบรกเกอร์ในช่องรหัสผ่านของแอปเท่านั้น ห้ามเขียนลงไฟล์ ห้ามใส่ในลิงก์ ห้ามส่งข้อมูลส่วนตัวหรือข้อมูลจริงของหน้างาน และรหัสผ่านที่เก็บใน Scene (ทาง A) ลบออกเมื่อใช้เครื่องส่วนกลางเสร็จ
 > คำสั่งจากแอปต้องเป็นคำสั่งที่ปลอดภัยเท่านั้น คือรับทราบ ห้ามส่งคำสั่งเดินเครื่อง หยุดฉุกเฉิน หรือปลดล็อกประตูจากแอป
 
 ## 4. กิจกรรมของวันนี้ (ทำคนเดียวได้ทุกกิจกรรม)
@@ -137,7 +137,7 @@
 | `class` (โหมดเริ่มต้น) | `wss://broker.bentoedge.com/mqtt` | ข้อมูลของตัวเองบนโบรกเกอร์ห้องเรียน ต้องมีบัญชีห้องเรียนจากหน้า /me ([กล่อง](../../tracks/CLASS_BROKER_th.md)) | ส่งและฟังได้เฉพาะ topic ใต้ `bento/<ชื่อผู้ใช้>/` แอปถามรหัสผ่านตอนต่อ ห้ามเขียนรหัสลงไฟล์ |
 | `demo` | ไม่ต่อ | ทดลองหน้าตา ทำที่บ้านไม่มีบอร์ด | ค่าปลอม มีป้ายบอกตลอด |
 | `scene` | `ws://127.0.0.1:<MQTT+6200>/mqtt` | เปิดหน้าแอปบน **โน้ตบุ๊กเครื่องที่รัน Scene** แอปส่งต่อข้อความระหว่าง Eva Kit กับ reTerminal ด้วย (สัญญาคาบ 11) | ใช้ได้แค่บนเครื่องนั้น และถ้าปิดหน้าแอป reTerminal จะไม่เห็น Eva Kit |
-| `bridge` | broker ภายนอกที่ **สะพานของ Scene** ส่งข้อมูลไป (หัวข้ออยู่ใต้ `bento/<รหัสกลุ่ม>/`) | ดูจากมือถือที่ไหนก็ได้ | ใครรู้รหัสกลุ่มก็อ่านได้ ทางนี้อ่านได้อย่างเดียว คำสั่งจากข้างนอกไม่ถึงบอร์ด |
+| สะพานของ Scene (ใช้ `class`) | โบรกเกอร์ห้องเรียน Scene ส่งค่าของระบบไปใต้ `bento/<ชื่อผู้ใช้>/` | ดูจากมือถือที่ไหนก็ได้ | ใครได้รหัสผ่านของคุณก็อ่านได้ ทางนี้อ่านได้อย่างเดียว คำสั่งจากข้างนอกไม่ถึงบอร์ด |
 
 > **ทำไมมือถือต่อ Scene ตรง ๆ ไม่ได้:** Scene ที่แชร์แล้วรับการต่อจากเครือข่ายเฉพาะอุปกรณ์ที่จับคู่แล้ว และรับ WebSocket เฉพาะหน้าเว็บของ BENTO IDE กับหน้าที่เปิดจากเครื่องที่รัน Scene หน้าอื่นได้ 403
 > นอกจากนี้หน้าเว็บที่เปิดจาก https ต่อ `ws://` ธรรมดาไม่ได้ จึงมีทางเลือกหลายทางในตาราง (โหมดเริ่มต้นใช้ `wss://` ของโบรกเกอร์ห้องเรียน)
@@ -741,11 +741,11 @@
 ### งานรวม (ระดับ 5): เปิดแอปบนมือถือจริงของผู้จัดการ
 - **บอร์ดมีปัญหา:** ทาง B ใช้ MQTT Explorer ส่งค่าแทนบอร์ดได้ ทาง A ต้องมีค่าวิ่งใน Scene อยู่ก่อน
 - **เป้า:** เปิดแอปบนมือถือของตัวเอง เห็นค่าจริงจาก Eva Kit ของตัวเอง และอธิบายได้ว่าคำสั่งรับทราบวิ่งทางไหน
-- **ทำ:** ทำทาง B (โบรกเกอร์ห้องเรียน ทางหลัก) ถ้าโค้ชยืนยันว่าสะพานของ Scene ใช้ได้ จะเลือกทาง A แทนก็ได้ ลำดับ: ทาง B ขั้น 1–6 บนโน้ตบุ๊ก แล้วจึงทำบนมือถือ
+- **ทำ:** ทำทาง B (โบรกเกอร์ห้องเรียน ทางหลัก) จะเลือกทาง A แทนก็ได้ (ทำทาง B ขั้น 1–3 ก่อน) ลำดับ: ทาง B ขั้น 1–7 บนโน้ตบุ๊ก แล้วจึงทำบนมือถือ
 
 **เปิดบนมือถือ (ขั้น 1–6)**
 
-> <b>เป้า</b> ค่าจริงบนมือถือ ทาง B (โบรกเกอร์ห้องเรียน) เป็นทางหลัก: ทำทาง B ขั้น 1–6 บนโน้ตบุ๊กให้ป้ายเป็น <b>ต่อแล้ว</b> ก่อน
+> <b>เป้า</b> ค่าจริงบนมือถือ ทาง B (โบรกเกอร์ห้องเรียน) เป็นทางหลัก: ทำทาง B ขั้น 1–7 บนโน้ตบุ๊กให้ป้ายเป็น <b>ต่อแล้ว</b> ก่อน
 
 **ขั้น 1** · <b>BENTO Scene</b> · แผง <b>ต่อบอร์ด</b> จดช่อง <b>IP เครื่องนี้</b> (ขึ้น 127.0.0.1: ดู IP ในตั้งค่าเครือข่ายของเครื่อง)
 
@@ -803,9 +803,15 @@
 
 <img src="../../slides/img/steps/s12/click/routeb-05.webp" alt="เลข 5 ช่องใส่รหัสผ่าน" width="480">
 
-**ขั้น 6** · <b>Chrome</b> · กด <b>ต่อ</b> (Chrome ถามบันทึกรหัส ให้ปฏิเสธ)
+**ขั้น 6** · <b>Chrome</b> · กด <b>ต่อ</b>
 
 <img src="../../slides/img/steps/s12/click/routeb-06.webp" alt="เลข 6 ปุ่ม ต่อ" width="480">
+
+<sub>ภาพจาก BENTO Scene, Chrome และโปรแกรมแก้ข้อความบน Linux (โปรแกรมของเราหน้าตาอาจต่าง)</sub>
+
+**ขั้น 7** · <b>Chrome</b> · ถ้าขึ้นกล่อง <b>Save password?</b> กด <b>No thanks</b>
+
+<img src="../../slides/img/steps/s12/click/routeb-07.webp" alt="เลข 7 ปุ่ม No thanks ในกล่อง Save password" width="480">
 
 <b>ควรเห็น</b> ป้าย <b>ต่อแล้ว</b> โบรกเกอร์ห้องเรียน การ์ด "ยังไม่มีข้อมูล" (ไม่ใช่ 0)
 
@@ -815,77 +821,77 @@
 
 > ใช้ใบรับรองแบบเข้ารหัสที่พอร์ต <code>8886</code> หน้าเว็บใช้ <code>wss</code> · MQTT Explorer ที่ 8886 ยังไม่ได้ทดสอบกับโบรกเกอร์ห้องเรียน · <b>ห้าม commit รหัสผ่านลง repo</b> · <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้และเมื่อต่อไม่ได้</a>
 
-**ขั้น 7** · <b>MQTT Explorer</b> · กด <b>+</b> สร้างการเชื่อมต่อใหม่
+**ขั้น 8** · <b>MQTT Explorer</b> · กด <b>+</b> สร้างการเชื่อมต่อใหม่
 
-<img src="../../slides/img/steps/s12/click/routeb-07.webp" alt="เลข 7 ปุ่มบวก Connections" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-08.webp" alt="เลข 8 ปุ่มบวก Connections" width="480">
 
-**ขั้น 8** · <b>MQTT Explorer</b> · ช่อง <b>Host</b> พิมพ์ <code>broker.bentoedge.com</code>
+**ขั้น 9** · <b>MQTT Explorer</b> · ช่อง <b>Host</b> พิมพ์ <code>broker.bentoedge.com</code>
 
-<img src="../../slides/img/steps/s12/click/routeb-08.webp" alt="เลข 8 ช่อง Host" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-09.webp" alt="เลข 9 ช่อง Host" width="480">
 
-**ขั้น 9** · <b>MQTT Explorer</b> · ช่อง <b>Port</b> พิมพ์ <code>8886</code>
+**ขั้น 10** · <b>MQTT Explorer</b> · ช่อง <b>Port</b> พิมพ์ <code>8886</code>
 
-<img src="../../slides/img/steps/s12/click/routeb-09.webp" alt="เลข 9 ช่อง Port 8886" width="480">
-
-<sub>ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</sub>
-
-**ขั้น 10** · <b>MQTT Explorer</b> · เปิดสวิตช์ <b>Encryption (tls)</b>
-
-<img src="../../slides/img/steps/s12/click/routeb-10.webp" alt="เลข 10 สวิตช์ Encryption tls" width="480">
-
-**ขั้น 11** · <b>MQTT Explorer</b> · ช่อง <b>Username</b> พิมพ์ชื่อผู้ใช้
-
-<img src="../../slides/img/steps/s12/click/routeb-11.webp" alt="เลข 11 ช่อง Username" width="480">
-
-**ขั้น 12** · <b>MQTT Explorer</b> · ช่อง <b>Password</b> พิมพ์รหัสผ่าน
-
-<img src="../../slides/img/steps/s12/click/routeb-12.webp" alt="เลข 12 ช่อง Password" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-10.webp" alt="เลข 10 ช่อง Port 8886" width="480">
 
 <sub>ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</sub>
 
-**ขั้น 13** · <b>MQTT Explorer</b> · กด <b>ADVANCED</b>
+**ขั้น 11** · <b>MQTT Explorer</b> · เปิดสวิตช์ <b>Encryption (tls)</b>
 
-<img src="../../slides/img/steps/s12/click/routeb-13.webp" alt="เลข 13 ปุ่ม ADVANCED" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-11.webp" alt="เลข 11 สวิตช์ Encryption tls" width="480">
 
-**ขั้น 14** · <b>MQTT Explorer</b> · กดรูปถังขยะหน้า <code>#</code> และ <code>$SYS/#</code> ให้รายการว่าง
+**ขั้น 12** · <b>MQTT Explorer</b> · ช่อง <b>Username</b> พิมพ์ชื่อผู้ใช้
 
-<img src="../../slides/img/steps/s12/click/routeb-14.webp" alt="เลข 14 ปุ่มถังขยะหน้าหัวข้อในรายการ" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-12.webp" alt="เลข 12 ช่อง Username" width="480">
 
-**ขั้น 15** · <b>MQTT Explorer</b> · ช่อง <b>Topic</b> พิมพ์ <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code>
+**ขั้น 13** · <b>MQTT Explorer</b> · ช่อง <b>Password</b> พิมพ์รหัสผ่าน
 
-<img src="../../slides/img/steps/s12/click/routeb-15.webp" alt="เลข 15 ช่อง Topic ในหน้า ADVANCED" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-13.webp" alt="เลข 13 ช่อง Password" width="480">
+
+<sub>ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</sub>
+
+**ขั้น 14** · <b>MQTT Explorer</b> · กด <b>ADVANCED</b>
+
+<img src="../../slides/img/steps/s12/click/routeb-14.webp" alt="เลข 14 ปุ่ม ADVANCED" width="480">
+
+**ขั้น 15** · <b>MQTT Explorer</b> · กดรูปถังขยะหน้า <code>#</code> และ <code>$SYS/#</code> ให้รายการว่าง
+
+<img src="../../slides/img/steps/s12/click/routeb-15.webp" alt="เลข 15 ปุ่มถังขยะหน้าหัวข้อในรายการ" width="480">
+
+**ขั้น 16** · <b>MQTT Explorer</b> · ช่อง <b>Topic</b> พิมพ์ <code>bento/&lt;ชื่อผู้ใช้&gt;/#</code>
+
+<img src="../../slides/img/steps/s12/click/routeb-16.webp" alt="เลข 16 ช่อง Topic ในหน้า ADVANCED" width="480">
 
 ในภาพคือรายการหลังเพิ่มแล้ว (มีหัวข้ออื่นของคนถ่ายอยู่ด้วย)
 
 <sub>ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</sub>
 
-**ขั้น 16** · <b>MQTT Explorer</b> · กด <b>ADD</b>
+**ขั้น 17** · <b>MQTT Explorer</b> · กด <b>ADD</b>
 
-<img src="../../slides/img/steps/s12/click/routeb-16.webp" alt="เลข 16 ปุ่ม ADD" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-17.webp" alt="เลข 17 ปุ่ม ADD" width="480">
 
-**ขั้น 17** · <b>MQTT Explorer</b> · กด <b>BACK</b>
+**ขั้น 18** · <b>MQTT Explorer</b> · กด <b>BACK</b>
 
-<img src="../../slides/img/steps/s12/click/routeb-17.webp" alt="เลข 17 ปุ่ม BACK" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-18.webp" alt="เลข 18 ปุ่ม BACK" width="480">
 
-**ขั้น 18** · <b>MQTT Explorer</b> · กด <b>CONNECT</b>
+**ขั้น 19** · <b>MQTT Explorer</b> · กด <b>CONNECT</b>
 
-<img src="../../slides/img/steps/s12/click/routeb-18.webp" alt="เลข 18 ปุ่ม CONNECT" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-19.webp" alt="เลข 19 ปุ่ม CONNECT" width="480">
 
 <b>ควรเห็น</b> หน้าหลักของ MQTT Explorer มุมขวาบนมีปุ่ม <b>DISCONNECT</b> (เครื่องส่วนกลาง: ใช้เสร็จลบการเชื่อมต่อ)
 
 <sub>ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</sub>
 
-**ขั้น 19** · <b>MQTT Explorer</b> · แผง <b>Publish</b> ช่อง <b>Topic</b> พิมพ์ <code>bento/&lt;ชื่อผู้ใช้&gt;/elder/dev/eva-07/telemetry</code>
+**ขั้น 20** · <b>MQTT Explorer</b> · แผง <b>Publish</b> ช่อง <b>Topic</b> พิมพ์ <code>bento/&lt;ชื่อผู้ใช้&gt;/elder/dev/eva-07/telemetry</code>
 
-<img src="../../slides/img/steps/s12/click/routeb-19.webp" alt="เลข 19 ช่อง Topic ของ Publish หัวข้อ telemetry" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-20.webp" alt="เลข 20 ช่อง Topic ของ Publish หัวข้อ telemetry" width="480">
 
-**ขั้น 20** · <b>MQTT Explorer</b> · กด <b>json</b> แล้วพิมพ์ในกล่อง <code>{"dev":"eva-07","seq":2,"level":92,"lvl":2,"alarms":["value_high"]}</code>
+**ขั้น 21** · <b>MQTT Explorer</b> · กด <b>json</b> แล้วพิมพ์ในกล่อง <code>{"dev":"eva-07","seq":2,"level":92,"lvl":2,"alarms":["value_high"]}</code>
 
-<img src="../../slides/img/steps/s12/click/routeb-20.webp" alt="เลข 20 กล่องข้อความ JSON ของ telemetry" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-21.webp" alt="เลข 21 กล่องข้อความ JSON ของ telemetry" width="480">
 
-**ขั้น 21** · <b>MQTT Explorer</b> · กด <b>PUBLISH</b> (ไม่ติ๊ก retain)
+**ขั้น 22** · <b>MQTT Explorer</b> · กด <b>PUBLISH</b> (ไม่ติ๊ก retain)
 
-<img src="../../slides/img/steps/s12/click/routeb-21.webp" alt="เลข 21 ปุ่ม PUBLISH" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-22.webp" alt="เลข 22 ปุ่ม PUBLISH" width="480">
 
 <b>ควรเห็น</b> ในหน้าแอปบนโน้ตบุ๊ก ค่า 92 และแถบแดง
 
@@ -893,27 +899,27 @@
 
 > แอปรอคำตอบ 5 วินาที จึงเตรียมคำตอบไว้ก่อนกด
 
-**ขั้น 22** · <b>MQTT Explorer</b> · เตรียมคำตอบก่อน: <b>Topic</b> เปลี่ยนท้ายเป็น <code>…/ack</code> กล่องข้อความ <code>{"id":1,"ok":1,"why":"acked"}</code>
+**ขั้น 23** · <b>MQTT Explorer</b> · เตรียมคำตอบก่อน: <b>Topic</b> เปลี่ยนท้ายเป็น <code>…/ack</code> กล่องข้อความ <code>{"id":1,"ok":1,"why":"acked"}</code>
 
-<img src="../../slides/img/steps/s12/click/routeb-22.webp" alt="เลข 22 ช่อง Topic ลงท้าย ack และ JSON คำตอบ" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-23.webp" alt="เลข 23 ช่อง Topic ลงท้าย ack และ JSON คำตอบ" width="480">
 
-**ขั้น 23** · <b>Chrome</b> · หน้าแอป กด <b>รับทราบเตือน</b>
+**ขั้น 24** · <b>Chrome</b> · หน้าแอป กด <b>รับทราบเตือน</b>
 
-<img src="../../slides/img/steps/s12/click/routeb-23.webp" alt="เลข 23 ปุ่ม รับทราบเตือน" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-24.webp" alt="เลข 24 ปุ่ม รับทราบเตือน" width="480">
 
-**ขั้น 24** · <b>Chrome</b> · กด <b>OK</b>
+**ขั้น 25** · <b>Chrome</b> · กด <b>OK</b>
 
-<img src="../../slides/img/steps/s12/click/routeb-24.webp" alt="เลข 24 ปุ่ม OK" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-25.webp" alt="เลข 25 ปุ่ม OK" width="480">
 
 <sub>ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ · ภาพแอปจากโหมดทดลอง</sub>
 
-**ขั้น 25** · <b>MQTT Explorer</b> · ทันที กด <b>PUBLISH</b> ภายใน 5 วินาที
+**ขั้น 26** · <b>MQTT Explorer</b> · ทันที กด <b>PUBLISH</b> ภายใน 5 วินาที
 
-<img src="../../slides/img/steps/s12/click/routeb-25.webp" alt="เลข 25 ปุ่ม PUBLISH คำตอบ ack" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-26.webp" alt="เลข 26 ปุ่ม PUBLISH คำตอบ ack" width="480">
 
-**ขั้น 26** · <b>MQTT Explorer</b> · ฝั่งซ้าย กดแถว <code>cmd</code> อ่าน <code>id</code> ต้องตรงกับที่ตอบ (กดครั้งถัดไป id เพิ่มขึ้น)
+**ขั้น 27** · <b>MQTT Explorer</b> · ฝั่งซ้าย กดแถว <code>cmd</code> อ่าน <code>id</code> ต้องตรงกับที่ตอบ (กดครั้งถัดไป id เพิ่มขึ้น)
 
-<img src="../../slides/img/steps/s12/click/routeb-26.webp" alt="เลข 26 แถว cmd ในต้นไม้หัวข้อ" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-27.webp" alt="เลข 27 แถว cmd ในต้นไม้หัวข้อ" width="480">
 
 <b>ควรเห็น</b> ในแอป <b>บอร์ดรับแล้ว</b>
 
@@ -921,17 +927,17 @@
 
 <sub>ภาพจาก MQTT Explorer บน Linux ต่อกับโบรกเกอร์ทดสอบ ไม่ใช่โบรกเกอร์ห้องเรียน ชื่อผู้ใช้ปิดทึบ</sub>
 
-**ขั้น 27** · บน <b>มือถือ</b> (Wi-Fi วงเดียวกัน) พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=class</code>
+**ขั้น 28** · บน <b>มือถือ</b> (Wi-Fi วงเดียวกัน) พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=class</code>
 
-<img src="../../slides/img/steps/s12/click/routeb-27.webp" alt="เลข 27 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊ก mode=class" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-28.webp" alt="เลข 28 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊ก mode=class" width="480">
 
-**ขั้น 28** · บน <b>มือถือ</b> พิมพ์รหัสผ่าน
+**ขั้น 29** · บน <b>มือถือ</b> พิมพ์รหัสผ่าน
 
-<img src="../../slides/img/steps/s12/click/routeb-28.webp" alt="เลข 28 ช่องใส่รหัสผ่าน" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-29.webp" alt="เลข 29 ช่องใส่รหัสผ่าน" width="480">
 
-**ขั้น 29** · <b>มือถือ</b> · กด <b>ต่อ</b> (ถามบันทึกรหัส ให้ปฏิเสธ)
+**ขั้น 30** · <b>มือถือ</b> · กด <b>ต่อ</b> (ถามบันทึกรหัส ให้ปฏิเสธ)
 
-<img src="../../slides/img/steps/s12/click/routeb-29.webp" alt="เลข 29 ปุ่ม ต่อ" width="480">
+<img src="../../slides/img/steps/s12/click/routeb-30.webp" alt="เลข 30 ปุ่ม ต่อ" width="480">
 
 <b>ควรเห็น</b> มือถือขึ้น <b>ต่อแล้ว</b> โบรกเกอร์ห้องเรียน
 
@@ -939,55 +945,79 @@
 
 <sub>ภาพจาก Chrome บนโน้ตบุ๊ก ไม่ใช่ภาพจากมือถือจริง</sub>
 
-**ทาง A: สะพานของ Scene ไป broker ภายนอก**
+**ทาง A: สะพานของ Scene ไปโบรกเกอร์ห้องเรียน**
 
-> ใช้เมื่อโค้ชยืนยันว่าสะพานใช้ได้ · <b>รหัสกลุ่มไม่ใช่รหัสผ่าน</b> ใครรู้ก็อ่านได้ TLS กันแค่ทาง Scene ถึงโบรกเกอร์ ใช้กับข้อมูลฝึกเท่านั้น
+> ให้ค่าจาก Eva Kit ถึงมือถือ ด้วยบัญชีห้องเรียนของคุณ · ทำทาง B ขั้น 1–3 (ตั้ง <code>CLASS_USER</code>) ก่อน
 
 **ขั้น 1** · <b>BENTO Scene</b> · แถบบน กด <b>ตั้งค่า</b>
 
 <img src="../../slides/img/steps/s12/click/routea-01.webp" alt="เลข 1 ปุ่ม ตั้งค่า" width="480">
 
-**ขั้น 2** · <b>BENTO Scene</b> · เมนูซ้าย (การเชื่อมต่อ) กด <b>โบรกเกอร์ภายนอก</b>
+**ขั้น 2** · <b>BENTO Scene</b> · เมนูซ้าย กด <b>โบรกเกอร์ภายนอก</b>
 
 <img src="../../slides/img/steps/s12/click/routea-02.webp" alt="เลข 2 รายการ โบรกเกอร์ภายนอก" width="480">
-
-<sub>ภาพจาก BENTO Scene และ Chrome บน Linux</sub>
 
 **ขั้น 3** · <b>BENTO Scene</b> · เปิดสวิตช์ <b>ส่งต่อไปยังโบรกเกอร์ภายนอก</b>
 
 <img src="../../slides/img/steps/s12/click/routea-03.webp" alt="เลข 3 สวิตช์ ส่งต่อไปยังโบรกเกอร์ภายนอก" width="720">
 
-<sub>ภาพจาก BENTO Scene และ Chrome บน Linux</sub>
+<sub>ภาพจาก BENTO Scene บน Linux ต่อกับโบรกเกอร์ทดสอบในเครื่อง ไม่ใช่โบรกเกอร์จริง</sub>
 
-> เลขบรรทัดเป็นของแม่แบบเดิม เติมตารางแล้วจะเลื่อนลง ให้หาจากชื่อ
+**ขั้น 4** · <b>BENTO Scene</b> · เลื่อนลง ช่อง <b>โบรกเกอร์</b> กดเปิดรายการ
 
-**ขั้น 4** · <b>BENTO Scene</b> · เลื่อนลงถึง <b>หัวข้อ</b> จด <b>รหัสกลุ่ม</b>
+<img src="../../slides/img/steps/s12/click/routea-04.webp" alt="เลข 4 ช่องรายการ โบรกเกอร์" width="480">
 
-<img src="../../slides/img/steps/s12/click/routea-04.webp" alt="เลข 4 ช่อง รหัสกลุ่ม ปิดทึบ" width="480">
+**ขั้น 5** · <b>BENTO Scene</b> · กด <b>broker.bentoedge.com … ต้องมีบัญชี</b>
 
-**ขั้น 5** · <b>BENTO Scene</b> · กด <b>บันทึกและเชื่อมต่อใหม่</b>
+<img src="../../slides/img/steps/s12/click/routea-05.webp" alt="เลข 5 แถว broker.bentoedge.com ต้องมีบัญชี" width="480">
 
-<img src="../../slides/img/steps/s12/click/routea-05.webp" alt="เลข 5 ปุ่ม บันทึกและเชื่อมต่อใหม่" width="480">
+<sub>ภาพจาก BENTO Scene บน Linux ต่อกับโบรกเกอร์ทดสอบในเครื่อง ไม่ใช่โบรกเกอร์จริง</sub>
 
-**ขั้น 6** · <b>โน้ตบุ๊ก · แก้ไฟล์</b> · บรรทัด 57 <code>bridge</code>: <code>url</code> = <code>"wss://broker.emqx.io:8084/mqtt"</code>
+**ขั้น 6** · <b>BENTO Scene</b> · ช่อง <b>ชื่อผู้ใช้</b> พิมพ์ชื่อผู้ใช้จากหน้า /me
 
-<img src="../../slides/img/steps/s12/click/routea-06.webp" alt="เลข 6 บรรทัด bridge ใน app.js" width="480">
+<img src="../../slides/img/steps/s12/click/routea-06.webp" alt="เลข 6 ช่อง ชื่อผู้ใช้" width="480">
 
-ไม่กด <b>บันทึกและเชื่อมต่อใหม่</b> สะพานยังปิดอยู่
+<sub>ภาพจาก BENTO Scene บน Linux ต่อกับโบรกเกอร์ทดสอบในเครื่อง ไม่ใช่โบรกเกอร์จริง</sub>
 
-<sub>ภาพจาก BENTO Scene และโปรแกรมแก้ข้อความ บน Linux รหัสกลุ่มปิดทึบ</sub>
+**ขั้น 7** · <b>BENTO Scene</b> · ช่อง <b>รหัสผ่าน</b> พิมพ์รหัสผ่านของบัญชี
 
-**ขั้น 7** · <b>โน้ตบุ๊ก · แก้ไฟล์</b> · บรรทัดเดิม <code>root</code> = <code>"bento/&lt;รหัสกลุ่ม&gt;/"</code> แล้ว <b>Ctrl+S</b>
+<img src="../../slides/img/steps/s12/click/routea-07.webp" alt="เลข 7 ช่อง รหัสผ่าน" width="480">
 
-<img src="../../slides/img/steps/s12/click/routea-07.webp" alt="เลข 7 ส่วน root ของบรรทัด bridge" width="480">
+**ขั้น 8** · <b>BENTO Scene</b> · กด <b>เก็บรหัสผ่าน</b>
 
-**ขั้น 8** · บน <b>มือถือ</b> พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=bridge</code>
+<img src="../../slides/img/steps/s12/click/routea-08.webp" alt="เลข 8 ปุ่ม เก็บรหัสผ่าน" width="480">
 
-<img src="../../slides/img/steps/s12/click/routea-08.webp" alt="เลข 8 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊ก mode=bridge" width="480">
+**ขั้น 9** · <b>BENTO Scene</b> · เลื่อนลง กด <b>บันทึกและเชื่อมต่อใหม่</b>
 
-<b>ควรเห็น</b> บนมือถือ "ต่อแล้ว" สะพาน Scene → broker สาธารณะ และค่าจาก Eva Kit · มือถือ<b>อ่านอย่างเดียว</b> กดรับทราบที่แอปบนโน้ตบุ๊ก
+<img src="../../slides/img/steps/s12/click/routea-09.webp" alt="เลข 9 ปุ่ม บันทึกและเชื่อมต่อใหม่ ชื่อผู้ใช้ปิดทึบ" width="480">
 
-<sub>ภาพจาก Chrome บนโน้ตบุ๊ก</sub>
+รหัสผ่านเก็บในที่เก็บคีย์ของเครื่อง ไม่เขียนลงไฟล์
+
+<sub>ภาพจาก BENTO Scene บน Linux ต่อกับโบรกเกอร์ทดสอบในเครื่อง ไม่ใช่โบรกเกอร์จริง</sub>
+
+**ขั้น 10** · <b>BENTO Scene</b> · เลื่อนขึ้น ดูช่อง <b>สถานะ</b> ต้องขึ้น <b>เชื่อมแล้ว</b>
+
+<img src="../../slides/img/steps/s12/click/routea-10.webp" alt="เลข 10 ช่อง สถานะ ขึ้น เชื่อมแล้ว" width="480">
+
+**ขั้น 11** · บน <b>มือถือ</b> พิมพ์ <code>http://&lt;IP โน้ตบุ๊ก&gt;:8000/?mode=class</code>
+
+<img src="../../slides/img/steps/s12/click/routea-11.webp" alt="เลข 11 แถบที่อยู่พิมพ์ IP ของโน้ตบุ๊ก mode=class" width="480">
+
+**ขั้น 12** · บน <b>มือถือ</b> พิมพ์รหัสผ่าน
+
+<img src="../../slides/img/steps/s12/click/routea-12.webp" alt="เลข 12 ช่องใส่รหัสผ่าน" width="480">
+
+<sub>ภาพจาก BENTO Scene บน Linux ต่อกับโบรกเกอร์ทดสอบในเครื่อง ไม่ใช่โบรกเกอร์จริง · ภาพแอปจาก Chrome บนโน้ตบุ๊ก ไม่ใช่ภาพจากมือถือจริง</sub>
+
+**ขั้น 13** · บน <b>มือถือ</b> กด <b>ต่อ</b> (ถามบันทึกรหัส ให้ปฏิเสธ)
+
+<img src="../../slides/img/steps/s12/click/routea-13.webp" alt="เลข 13 ปุ่ม ต่อ" width="480">
+
+<b>ควรเห็น</b> มือถือขึ้น <b>ต่อแล้ว</b> โบรกเกอร์ห้องเรียน และค่าจาก Eva Kit · ทางนี้<b>อ่านอย่างเดียว</b>: กดรับทราบบนมือถือจะขึ้น <b>ไม่มีคำตอบใน 5 วินาที</b> ให้กดที่แอปบนโน้ตบุ๊ก (<code>?mode=scene</code>)
+
+<sub>ภาพจาก Chrome บนโน้ตบุ๊ก ไม่ใช่ภาพจากมือถือจริง</sub>
+
+ทางนี้อ่านได้อย่างเดียว กดรับทราบที่แอปบนโน้ตบุ๊ก · Scene ไม่ส่ง `security/` `sys/` `online/` `sim/` หัวข้อที่มีคำว่า trust และข้อมูลใบรับรอง · ใช้เสร็จแล้วปิดสวิตช์ส่งต่อ กด **บันทึกและเชื่อมต่อใหม่** เครื่องส่วนกลางกด **ลบรหัสผ่าน** ด้วย
 
   - ทั้งสองทาง: สาธิตตามลำดับ ค่าเปลี่ยน แถบแดงขึ้น กดรับทราบ แล้วบอร์ดตอบ จากนั้นอธิบายทุก topic ที่แอปใช้ (ทาง A กดรับทราบจากโน้ตบุ๊ก ทาง B กดจากมือถือได้เลย)
 - **ผ่านเมื่อ:** โค้ชเห็นบนมือถือจริงทั้งค่าจริงที่ไม่ใช่โหมดทดลอง แถบเตือน และคำสั่งรับทราบได้ `ack` อธิบายทุก topic ได้ บอกได้ว่าทางที่เลือกใครอ่านข้อมูลนี้ได้บ้าง และถ้าใช้ทาง A บอกได้ว่าทำไมสะพานไม่ส่งคำสั่งจากมือถือถึงบอร์ด
@@ -1007,7 +1037,7 @@
 
 ### ต่อแอปเข้าโบรกเกอร์ห้องเรียน broker.bentoedge.com
 - **เป้า:** แอปมือถือต่อโบรกเกอร์ห้องเรียนผ่าน wss (หน้าเว็บต้องเข้ารหัส ใช้พอร์ต `1884` ไม่ได้)
-- **ทำ:** ทำตาม **งานรวม ทาง B ขั้น 1–6** ด้านบน (ดู [กล่องค่าที่ใช้](../../tracks/CLASS_BROKER_th.md))
+- **ทำ:** ทำตาม **งานรวม ทาง B ขั้น 1–7** ด้านบน (ดู [กล่องค่าที่ใช้](../../tracks/CLASS_BROKER_th.md))
 - **ผ่านเมื่อ:** ป้ายหัวแอปขึ้น `ต่อแล้ว · โบรกเกอร์ห้องเรียน` และเห็นค่าที่ส่งเองบนหน้าแอป
 - **อ่านต่อ:** [ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้](../../tracks/CLASS_BROKER_th.md)
 
@@ -1188,7 +1218,7 @@
 จดกิจกรรมที่ผ่าน (0–5) ความมั่นใจ (1–5) ติดตรงไหน 1 ประโยค และคาบหน้าจะลองอะไร
 
 ```
-s12 | กิจกรรม _/5 | มั่นใจ _/5 | โหมดที่ใช้ได้: class ☐ demo ☐ scene ☐ bridge ☐ | ติด: ________ | คาบหน้าจะลอง: ________
+s12 | กิจกรรม _/5 | มั่นใจ _/5 | โหมดที่ใช้ได้: class ☐ demo ☐ scene ☐ สะพาน ☐ | ติด: ________ | คาบหน้าจะลอง: ________
 ```
 
 ### การบ้าน: ดูวิดีโอ 3 เรื่อง แล้วตอบเรื่องละ 1 ข้อ
@@ -1205,7 +1235,7 @@ s12 | กิจกรรม _/5 | มั่นใจ _/5 | โหมดที่
 |---|---|
 | หน้าว่าง หรือขึ้นข้อผิดพลาด CORS | อย่าเปิดไฟล์ตรง ๆ ใช้ `python3 -m http.server 8000` (Windows: `py -m http.server 8000`) แล้วเปิด `http://localhost:8000` |
 | ป้ายขึ้น "โหลด mqtt.js ไม่ได้" | ไม่มีเน็ต หรือแก้บรรทัด `<script>` จน SRI ไม่ตรง ใช้บรรทัดเดิมของแม่แบบ |
-| ป้ายขึ้น "ยังไม่ได้ตั้งที่อยู่ broker" | `BROKERS.<โหมด>.url` ว่าง หรือ `root` ยังมี `<รหัสกลุ่ม>` |
+| ป้ายขึ้น "ยังไม่ได้ตั้งที่อยู่ broker" | `BROKERS.<โหมด>.url` ว่าง หรือ `root` ยังมี `<ชื่อผู้ใช้>` |
 | ป้ายขึ้น "ตั้ง CLASS_USER ใน app.js ให้ครบ" | `CLASS_USER` ยังเป็นตัวยึด `<รหัสผู้เรียน>` แก้เป็นชื่อผู้ใช้ของเรา (พิมพ์เล็ก) แล้วโหลดหน้าใหม่ |
 | โหมด class ต่อไม่ได้ ขึ้น auth หรือ password | ชื่อผู้ใช้หรือรหัสผ่านผิด หยุดก่อน อย่าลองรหัสวนซ้ำ ตรวจรหัสผ่านบนบัตร (ถ้าบัตรหายกดขอรหัส MQTT ใหม่ที่ /me) แล้วโหลดหน้าใหม่ (ตารางเต็มอยู่ใน [กล่อง](../../tracks/CLASS_BROKER_th.md) ข้อ 7) |
 | โหมด class ต่อได้ แต่ MQTT Explorer ส่งแล้วแอปไม่ขึ้น | หัวข้อต้องตรงกับบรรทัดท้ายหน้าแอปทุกตัวอักษร และขึ้นต้น `bento/<ชื่อผู้ใช้>/` ไม่ติ๊ก retain |
@@ -1226,10 +1256,10 @@ s12 | กิจกรรม _/5 | มั่นใจ _/5 | โหมดที่
 | อยากดูแบบ "ยืนยันก่อนสั่ง" ที่ทำเสร็จแล้ว | เปิดตัวอย่าง [`aiot-s04-13-confirm-before-acting`](https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting) |
 | ไม่แน่ใจว่าจะเอาข้อความจาก MQTT ขึ้นจออย่างไร | ใช้ `textContent` เสมอ ห้ามใช้ `innerHTML` |
 | โค้ดที่เพิ่มเองรันไม่ผ่าน | เขียนและทดสอบทีละอย่าง ดู F12 › Console ว่าบรรทัดไหนผิด |
-| ทาง A หาบรรทัด `bridge: {` ไม่เจอที่บรรทัด 57 | ถ้าเติมตารางในกิจกรรม 3 แล้ว บรรทัดจะเลื่อนลงตามจำนวนบรรทัดที่เติม |
+| ทาง A สถานะใน Scene ขึ้น "โบรกเกอร์ไม่รับชื่อผู้ใช้หรือรหัสผ่าน" | หยุด อย่าลองวน ตรวจรหัสผ่านบนบัตร แล้วเก็บรหัสผ่านใหม่ใน Scene |
 | ทาง A อยากให้มือถือสั่งบอร์ดได้ | สะพานส่งทุกหัวข้อของระบบออกไป รวม `dev/<eva>/telemetry` และ `ack` แต่ไม่ส่งคำสั่งจากข้างนอกถึงบอร์ด สวิตช์ **รับคำสั่งจากโบรกเกอร์ภายนอกด้วย** ขับแค่ระบบจำลอง จึงไม่ต้องเปิด กดรับทราบจากแอปบนโน้ตบุ๊ก Scene แทน |
 | ทาง A มือถือไม่แสดง `ack` | ปกติ แอปบนมือถือไม่แสดง ack ของคำสั่งที่มันไม่ได้ส่งเอง ดูคำตอบที่แอปบนโน้ตบุ๊ก |
 | มือถือเปิดหน้าแอปได้แต่ต่อ broker ไม่ได้ | ดูว่า `url` ขึ้นต้นด้วย `wss://` |
-| ทาง A ไม่มีค่า | ดูว่าหัวข้อขึ้นต้นด้วย `bento/<รหัสกลุ่ม>/` ตรงกับที่ Scene ส่งออกจริง เทียบด้วยเครื่องมือดู MQTT ที่โค้ชเตรียม |
+| ทาง A ไม่มีค่า | ดูว่าหัวข้อขึ้นต้นด้วย `bento/<ชื่อผู้ใช้>/` ช่อง ชื่อผู้ใช้ ใน Scene กับ `CLASS_USER` ใน `app.js` ต้องตรงกัน ตรงกับที่ Scene ส่งออกจริง เทียบด้วยเครื่องมือดู MQTT ที่โค้ชเตรียม |
 | พอร์ตในบรรทัด `WebSocket:` ไม่ตรงกับตัวอย่าง | ปกติ พอร์ตนี้คือพอร์ตช่อง **MQTT** บวก 6200 และเลขของแต่ละเครื่องต่างกัน |
 | ไม่แน่ใจว่าช่อง **เว็บ** ที่แถบล่างสุดของ Scene นับอะไร | นับจำนวนเบราว์เซอร์ที่ต่อผ่าน WebSocket |
