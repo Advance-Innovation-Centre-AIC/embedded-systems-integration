@@ -371,7 +371,7 @@
 
 **ขั้น 23** · <b>BENTO Scene</b> · ช่อง <b>ชื่อบอร์ด</b> พิมพ์ <code>eva-&lt;เลขโต๊ะ&gt;</code>
 
-<img src="../../slides/img/steps/s12/click/a2c-23.webp" alt="เลข 23 ช่อง ชื่อบอร์ด" width="480">
+<img src="../../slides/img/steps/s12/click/a2c-23.webp" alt="เลข 23 ช่อง ชื่อบอร์ด พิมพ์ eva-07" width="480">
 
 **ขั้น 24** · <b>BENTO Scene</b> · ช่อง <b>บทบาท</b> เลือก <b>เซนเซอร์ (ส่งค่าอย่างเดียว)</b>
 
@@ -407,11 +407,11 @@
 
 **ขั้น 29** · สลับไปที่ <b>BENTO Scene</b>
 
-<img src="../../slides/img/steps/s12/click/a2d-29.webp" alt="เลข 29 หน้าต่าง BENTO Scene มีกล่องบอร์ดขอเข้าร่วม" width="480">
+<img src="../../slides/img/steps/s12/click/a2d-29.webp" alt="เลข 29 หน้าต่าง BENTO Scene ที่แถบชื่อ" width="480">
 
 **ขั้น 30** · <b>BENTO Scene</b> · กล่อง <b>บอร์ดขอเข้าร่วม</b> กด <b>รับเข้า</b>
 
-<img src="../../slides/img/steps/s12/click/a2d-30.webp" alt="เลข 30 ปุ่ม รับเข้า" width="480">
+<img src="../../slides/img/steps/s12/click/a2d-30.webp" alt="เลข 30 ปุ่ม รับเข้า กล่องบอกบทบาท เซนเซอร์" width="480">
 
 **ขั้น 31** · <b>BENTO Scene</b> · กด <b>เสร็จ</b>
 
@@ -421,7 +421,7 @@
 
 > <b>ถ้าไม่เห็นแบบนี้:</b> <code>pair: wrong or expired code</code> กด <b>สร้างรหัสใหม่</b> ใน Scene · <code>pair: cannot reach the Scene</code> ตรวจ IP และ Wi-Fi วงเดียวกัน (รหัสอายุ 10 นาที)
 
-<sub>ภาพจาก BENTO Scene บน Linux ที่แชร์แล้ว (ระบบและชื่อบอร์ดในภาพเป็นของเครื่องทดสอบ) IP และรหัสปิดทึบ · ภาพกล่องรับเข้าถ่ายจากรอบที่จับคู่เป็น ผู้ควบคุม ของเราจะขึ้น เซนเซอร์</sub>
+<sub>ภาพจาก BENTO Scene บน Linux ที่แชร์แล้ว (ระบบและชื่อบอร์ดในภาพเป็นของเครื่องทดสอบ) IP และรหัสปิดทึบ · คำขอเข้าร่วมในภาพมาจากโปรแกรมทดสอบแทนบอร์ด</sub>
 
 **ข. (4/4): วาง 5 บรรทัดแล้วลงบอร์ด (ขั้น 32–41)**
 

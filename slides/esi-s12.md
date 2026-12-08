@@ -1105,7 +1105,7 @@ const CONFIG = {
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 21">
 <li><span><span class="t"><b class="app">BENTO Scene</b> ถ้าเด้ง <b>แชร์ในเครือข่ายนี้เลยไหม</b> กด <b>แชร์ตอนนี้</b></span><img src="img/steps/s12/click/a2c-22.webp" alt="เลข 22 ปุ่ม แชร์ตอนนี้"></span></li>
-<li><span><span class="t"><b class="app">BENTO Scene</b> ช่อง <b>ชื่อบอร์ด</b> พิมพ์ <code>eva-&lt;เลขโต๊ะ&gt;</code></span><img src="img/steps/s12/click/a2c-23.webp" alt="เลข 23 ช่อง ชื่อบอร์ด"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> ช่อง <b>ชื่อบอร์ด</b> พิมพ์ <code>eva-&lt;เลขโต๊ะ&gt;</code></span><img src="img/steps/s12/click/a2c-23.webp" alt="เลข 23 ช่อง ชื่อบอร์ด พิมพ์ eva-07"></span></li>
 <li><span><span class="t"><b class="app">BENTO Scene</b> ช่อง <b>บทบาท</b> เลือก <b>เซนเซอร์ (ส่งค่าอย่างเดียว)</b></span><img src="img/steps/s12/click/a2c-24.webp" alt="เลข 24 ช่อง บทบาท เซนเซอร์"></span></li>
 </ol>
 </div>
@@ -1148,8 +1148,8 @@ const CONFIG = {
 
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 28">
-<li><span><span class="t">สลับไปที่ <b>BENTO Scene</b></span><img src="img/steps/s12/click/a2d-29.webp" alt="เลข 29 หน้าต่าง BENTO Scene มีกล่องบอร์ดขอเข้าร่วม"></span></li>
-<li><span><span class="t"><b class="app">BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> กด <b>รับเข้า</b></span><img src="img/steps/s12/click/a2d-30.webp" alt="เลข 30 ปุ่ม รับเข้า"></span></li>
+<li><span><span class="t">สลับไปที่ <b>BENTO Scene</b></span><img src="img/steps/s12/click/a2d-29.webp" alt="เลข 29 หน้าต่าง BENTO Scene ที่แถบชื่อ"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> กด <b>รับเข้า</b></span><img src="img/steps/s12/click/a2d-30.webp" alt="เลข 30 ปุ่ม รับเข้า กล่องบอกบทบาท เซนเซอร์"></span></li>
 <li><span><span class="t"><b class="app">BENTO Scene</b> กด <b>เสร็จ</b></span><img src="img/steps/s12/click/a2d-31.webp" alt="เลข 31 ปุ่ม เสร็จ"></span></li>
 </ol>
 </div>
@@ -1158,7 +1158,7 @@ const CONFIG = {
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> <code>pair: wrong or expired code</code> กด <b>สร้างรหัสใหม่</b> ใน Scene · <code>pair: cannot reach the Scene</code> ตรวจ IP และ Wi-Fi วงเดียวกัน (รหัสอายุ 10 นาที)</div>
 
-<div class="credit">ภาพจาก BENTO Scene บน Linux ที่แชร์แล้ว (ระบบและชื่อบอร์ดในภาพเป็นของเครื่องทดสอบ) IP และรหัสปิดทึบ · ภาพกล่องรับเข้าถ่ายจากรอบที่จับคู่เป็น ผู้ควบคุม ของเราจะขึ้น เซนเซอร์</div>
+<div class="credit">ภาพจาก BENTO Scene บน Linux ที่แชร์แล้ว (ระบบและชื่อบอร์ดในภาพเป็นของเครื่องทดสอบ) IP และรหัสปิดทึบ · คำขอเข้าร่วมในภาพมาจากโปรแกรมทดสอบแทนบอร์ด</div>
 
 ---
 
