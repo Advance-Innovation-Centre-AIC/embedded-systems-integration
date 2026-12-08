@@ -1373,7 +1373,7 @@ net_icon.color(0xE5484D)
 </ol>
 </div>
 
-<div class="ifnot"><b>บอร์ดมีปัญหา:</b> กด Run on Emulator แทน Program to Device</div>
+<div class="ifnot"><b>บอร์ดมีปัญหา:</b> จับคู่บอร์ดของเพื่อนดูผลด้วยกัน (จอจำลองต่อ TLS ไม่ได้)</div>
 
 ---
 
@@ -1754,7 +1754,7 @@ net_icon.color(0xE5484D)
 
 | ระบบ | ตัวอย่าง | ภารกิจ (บรรทัดก่อนวาง 5 บรรทัด) |
 |---|---|---|
-| ฟาร์มผัก | <code>hmi-farm-scene-mid</code> (ของ Dev Kit อ่านใน Emulator เท่านั้น) | <code>fail_safe_soil</code> (บรรทัด 1029) และ <code>plc_offline</code> (1033) |
+| ฟาร์มผัก | <code>hmi-farm-scene-basic</code> | <code>fail_safe_soil</code> (บรรทัด 924) และ <code>plc_offline</code> (928) |
 | อาคาร | <code>hmi-building-scene-basic</code> | <code>meter_comm</code> (793) |
 | สายบรรจุขวด | <code>hmi-industry-scene-basic</code> และ <code>hmi-industry-scene-mid</code> | <code>oee_unknown</code> (630 ตัว mid 844) |
 
