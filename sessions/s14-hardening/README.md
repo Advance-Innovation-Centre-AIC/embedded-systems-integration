@@ -42,7 +42,7 @@
 | เวลา | ช่วง | ใครทำอะไร |
 |---|---|---|
 | 0:00 | ดูคลิปเพื่อนและโค้ชสุ่มถามสด | เปิดคลิปลงมือของคาบ 13 (ผู้ใช้คนแรก) สัก 2–3 คลิป |
-| 0:10 | ปูพื้นก่อนลงมือ 3 ภาพ ภาพละราว 4 นาที (โค้ชทำ 1 นาที ผู้เรียนลอง 3 นาที) | ก่อนเริ่ม เปิดสำเนา `v_ok` ที่เซฟไว้ในคาบ 13 กด Program to Device ลง Eva Kit แล้วจดจุดที่ผู้ใช้ลังเลมา 1 จุด ① ต่อใหม่แบบถอยห่าง: เปิด [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) กด Program to Device ลง Eva Kit แล้วถอดปลั๊กเราเตอร์ระหว่างรัน ดูเวลารอไต่ 2000 → 4000 → 8000 ms (บอร์ดมีปัญหา: กด Run on Emulator) ② heartbeat กับ alert: เปิด `s11_eva_field_node.py` หา `SEND_MS` (บรรทัด 116) แล้วเทียบกับ `EVA_STALE_MS` ใน `s11_reterminal_eva_link.py` (บรรทัด 18) ที่จอ reTerminal ใช้ตัดสินว่าขึ้น "Eva: ข้อมูลขาด" (ตัวอย่าง `aiot-s12-04-heartbeat-and-alert` เล่นไปแล้วในคาบ 5) ③ จอรอดเน็ตหลุด: เปิด [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline) กด Program to Device ลง Eva Kit ลากสไลเดอร์บนจอ ดูตัวนับส่งไม่ออกไต่ขึ้น |
+| 0:10 | ปูพื้นก่อนลงมือ 3 ภาพ ภาพละราว 4 นาที (โค้ชทำ 1 นาที ผู้เรียนลอง 3 นาที) | ก่อนเริ่ม ลงสำเนา `v_ok` จากคาบ 13 ลง Eva Kit แล้วจดจุดที่ผู้ใช้ลังเลมา 1 จุด ① ต่อใหม่แบบถอยห่าง: กิจกรรม 2 ขั้น 1–6 แล้วถอดปลั๊กเราเตอร์ ② heartbeat กับ alert: เทียบ `SEND_MS` ของ `s11_eva_field_node.py` กับ `EVA_STALE_MS` ของ `s11_reterminal_eva_link.py` (ค่าที่จอ reTerminal ใช้ตัดสินว่า "Eva: ข้อมูลขาด") ③ จอรอดเน็ตหลุด: กิจกรรม 3 ขั้น 1–5 |
 | 0:25 | ลงมือ: กิจกรรม 1, 2 และ 3 ตามลำดับ | ชื่อและตัวตน ต่อใหม่แบบถอยห่าง และ heartbeat กับจอรอดเน็ตหลุด แล้วคุยจอแย่ vs จอดี และลองเล่นภาพบนจอ (LVGL ขั้น 11) |
 | 1:30 | พัก 10 นาที | ก่อนลุก เซฟสำเนาที่รันได้ และจดว่ากิจกรรม 1–3 ผ่านกี่กิจกรรม |
 | 1:40 | ลงมือ: กิจกรรม 4 | ลองเล่นรับทราบไม่เท่ากับแก้ แล้วทำความปลอดภัย: MQTTs บน Eva บทบาท และตรวจ 13 ข้อเฉพาะข้อที่เปลี่ยน |
@@ -68,14 +68,79 @@
 - [ ] Eva Kit ผ่านงานรวมคาบ 5 แล้ว (ทาง A จับคู่กับ Scene และต่อพอร์ต TLS ได้ หรือทาง B ตั้งค่า `tesaiot` กับ CE แล้ว)
 - [ ] รู้ชื่ออุปกรณ์ (device id) ของตัวเองที่ไม่ซ้ำกับใคร
 - [ ] Scene รุ่นเดียวกับที่จะใช้ใน Demo Day กด **เปลี่ยนระบบ** เลือกระบบของสายเราไว้แล้ว
-- [ ] ถ้าสายเราใช้ Modbus (reTerminal อ่าน PLC) ให้จับคู่ reTerminal ด้วย BENTO PIN แล้วเปิดทางให้ reTerminal เข้า Scene ตามขั้นนี้ (ทำใน Scene ทีละขั้น) บอร์ดมีปัญหา: ข้ามได้ ตัวอย่าง Modbus อ่านใน Emulator เท่านั้น
-  1. กด **ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย** แล้วเลื่อนลงถึง **การเข้าถึง Modbus**
-  2. ที่ช่อง **ระบบ** เลือกระบบของเรา
-  3. เปิดสวิตช์ **เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้**
-  4. ที่ช่อง **เพิ่มที่อยู่** ใส่ IP ของ reTerminal แล้วกด **เพิ่ม**
-  5. ใส่รหัสลับของเจ้าของ แล้วกด **ยืนยัน**
-  6. กด ✕ ปิดหน้านี้
-  7. คัดลอกกล่อง 5 บรรทัดจากแผง **ต่อบอร์ด** (ค่า PLC เพิ่งเปลี่ยน) แล้ววางทับหัวไฟล์ reTerminal: ไฟล์ที่ยังมี `SCENE_IP = ""` ลากเลือกบรรทัด 1–6 ถึง `PREFIX` ไฟล์ที่เคยวางแล้ว ลากเลือกตั้งแต่ `BROKER =` ถึง `PREFIX =` ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` และมีบรรทัด `PREFIX` บรรทัดเดียว
+- [ ] ถ้าสายเราใช้ Modbus (reTerminal อ่าน PLC) จับคู่ reTerminal ด้วย BENTO PIN แล้วทำ 12 ขั้นนี้ ไม่มี reTerminal: ข้ามได้ ตัวอย่าง Modbus อ่านใน Emulator เท่านั้น
+
+  1. ใน **BENTO Scene** มุมขวาบน กด **ตั้งค่า**
+
+     <img src="../../slides/img/steps/s14/s14-st-prep-01.webp" alt="ปุ่ม ตั้งค่า มุมขวาบนของ Scene เลข 1" width="540">
+
+     เห็น: หน้าต่าง **ตั้งค่า**
+
+  2. ใน **BENTO Scene** เมนูซ้ายของหน้าต่าง กด **ความปลอดภัย**
+
+     <img src="../../slides/img/steps/s14/s14-st-prep-02.webp" alt="เมนู ความปลอดภัย ใต้ การเชื่อมต่อ เลข 2" width="492">
+
+     เห็น: หน้า **ความปลอดภัย**
+
+  3. ใน **BENTO Scene** เลื่อนลงถึง **การเข้าถึง Modbus** ช่อง **ระบบ** เลือกระบบของเรา
+
+     <img src="../../slides/img/steps/s14/s14-st-prep-03.webp" alt="ช่อง ระบบ ใต้หัวข้อ การเข้าถึง Modbus เลข 3" width="492">
+
+     เห็น: ชื่อระบบของเราในช่อง
+
+  4. ใน **BENTO Scene** เปิดสวิตช์ **เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้**
+
+     <img src="../../slides/img/steps/s14/s14-st-prep-04.webp" alt="สวิตช์ เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้ เลข 4" width="552">
+
+     เห็น: สวิตช์เป็นสีส้ม
+
+  5. ใน **BENTO Scene** ช่อง **เพิ่มที่อยู่** พิมพ์ IP ของ reTerminal
+
+     <img src="../../slides/img/steps/s14/s14-st-prep-05.webp" alt="ช่อง เพิ่มที่อยู่ (ที่อยู่ตัวอย่างปิดไว้) เลข 5" width="492">
+
+     เห็น: IP อยู่ในช่อง
+
+  6. ใน **BENTO Scene** ข้างช่องนั้น กด **เพิ่ม**
+
+     <img src="../../slides/img/steps/s14/s14-st-prep-06.webp" alt="ปุ่ม เพิ่ม ข้างช่องที่อยู่ เลข 6" width="492">
+
+     เห็น: หน้าต่างถามรหัสลับ
+
+  7. ใน **BENTO Scene** หน้าต่างยืนยัน พิมพ์รหัสลับของเจ้าของ
+
+     <img src="../../slides/img/steps/s14/s14-st-prep-07.webp" alt="ช่องรหัสลับในหน้าต่างยืนยันว่าเป็นเจ้าของ เลข 7" width="372">
+
+     เห็น: รหัสขึ้นเป็นจุด
+
+  8. ใน **BENTO Scene** หน้าต่างเดียวกัน กด **ยืนยัน**
+
+     <img src="../../slides/img/steps/s14/s14-st-prep-08.webp" alt="ปุ่ม ยืนยัน เลข 8" width="372">
+
+     เห็น: ที่อยู่ขึ้นใต้ **เครื่องที่เชื่อมต่อได้**
+
+  9. ใน **BENTO Scene** มุมขวาของหน้าต่าง กด **✕**
+
+     <img src="../../slides/img/steps/s14/s14-st-prep-09.webp" alt="ปุ่มกากบาทปิดหน้าต่างตั้งค่า เลข 9" width="420">
+
+     เห็น: กลับมาหน้าระบบ
+
+  10. ใน **BENTO Scene** แผงซ้าย **ต่อบอร์ด** กดไอคอนคัดลอกข้างกล่อง 5 บรรทัด
+
+      <img src="../../slides/img/steps/s14/s14-st-prep-10.webp" alt="กล่อง 5 บรรทัดในแผง ต่อบอร์ด ปุ่มคัดลอกมุมขวา เลข 10" width="432">
+
+      เห็น: ได้ 5 บรรทัด `BROKER` ถึง `PREFIX` ในคลิปบอร์ด
+
+  11. ใน **BENTO IDE** ไฟล์จอ reTerminal ลากเลือกบรรทัด 1–6 (`SCENE_IP` ถึง `PREFIX`) ถ้าเคยวางแล้ว เลือก `BROKER` ถึง `PREFIX`
+
+      <img src="../../slides/img/steps/s14/s14-st-prep-11.webp" alt="หกบรรทัดแรกถูกเลือกเป็นแถบสี เลข 11" width="640">
+
+      เห็น: ช่วงที่เลือกเป็นแถบสี
+
+  12. ใน **BENTO IDE** กด **⌘V** (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 10
+
+      <img src="../../slides/img/steps/s14/s14-st-prep-12.webp" alt="ห้าบรรทัดหลังวาง ที่อยู่ปิดด้วยกล่องทึบ เลข 12" width="640">
+
+      เห็น: บรรทัด 1 ขึ้นต้น `BROKER =` และมี `PREFIX` บรรทัดเดียว
 
 ## 4. กิจกรรมของวันนี้ (ทำคนเดียวได้ทุกกิจกรรม)
 กิจกรรมที่ผ่านคือระดับของวันนี้ (0–5) จดไว้ตอนสรุปท้ายคาบ
@@ -105,51 +170,219 @@
 - **ทำไมชื่อต้องไม่ซ้ำ:** broker ให้ชื่อละหนึ่งที่ สองบอร์ดใช้ client id เดียวกัน ตัวใหม่เข้ามา ตัวเก่าถูกเตะออก แล้วตัวเก่าต่อใหม่ก็เตะอีกตัว วนไปเรื่อย ๆ ถ้าไม่เรียก `mqtt.disconnect()` ชื่อเดิมยังถูกจองจนครบ keepalive ความลับไม่อยู่ในโค้ด รหัส Wi-Fi ตั้งบนบอร์ดเท่านั้น
 - **ตัวอย่าง:** [`aiot-s10-07-disconnect-frees-id`](https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id) และ [`aiot-s10-01-topic-design`](https://ide.bentoedge.com/?example=aiot-s10-01-topic-design)
 - **ทาย:** รันตัวอย่างซ้ำทันทีด้วยชื่อเดิม broker จะรับไหม
-- **ทำ:**
-  1. เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน แล้วเปิด [`aiot-s10-07-disconnect-frees-id`](https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id) กด **Open in Python** ใส่บัญชีห้องเรียนที่ `USERNAME` `PASSWORD` บรรทัด 21–22 แล้วกด **Program to Device** ลง Eva Kit ดูรายการขั้นบนจอเปลี่ยนเป็นเขียวทีละข้อ ก่อนส่งงานคืนสองบรรทัดนั้นเป็นเดิม
+- **ทำ:** ตัวอย่างนี้ต่อโบรกเกอร์ห้องเรียน ไม่ใช่ Scene เตรียมบัตรบัญชีและรหัส Wi-Fi ของห้อง
 
-     <img src="../../slides/img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="จอ Emulator ของ aiot-s10-07 รายการขั้นเป็นสีเขียว บอกว่าชื่อว่างทันทีหลังบอกลา" width="720">
+  1. ใน **BENTO IDE** หน้าต่างเลือกบอร์ด คลิกการ์ด **PSoC Edge Eval Kit**
 
-     *ภาพจาก BENTO Emulator หลังใส่บัญชีห้องเรียน: ขั้น 1–5 เป็นสีเขียว (ชื่อผู้ใช้ในภาพแทนด้วย &lt;คุณ&gt;)*
+     <img src="../../slides/img/steps/s14/s14-st-a1-01.webp" alt="การ์ด PSoC Edge Eval Kit เลข 1" width="640">
 
-  2. กด **Program to Device** ลง Eva Kit ซ้ำทันที แล้วดูรายการ **บอร์ด** ใน Scene (ชื่อ Eva Kit ขึ้นที่นี่เมื่อจับคู่แล้ว) ว่ามีชื่อของเราชื่อเดียวและไม่หลุดสลับ
+     เห็น: แถบล่างสุดขึ้นชื่อ PSoC Edge Eval Kit
 
-     <img src="../../slides/img/steps/s14/s14-crop-tls-board-list.webp" alt="รายการบอร์ดที่ต่ออยู่ใน Scene มีบอร์ดเดียว ที่อยู่ปิดด้วยกล่องทึบ" width="560">
+  2. ใน **BENTO IDE** มุมขวาบน กด **Connect**
 
-     *รายการ **บอร์ดที่ต่ออยู่** มีชื่อเดียว (tls-watch เป็นบอร์ดตัวอย่าง ของเราจะขึ้นชื่อของเรา)*
+     <img src="../../slides/img/steps/s14/s14-st-a1-02.webp" alt="ปุ่ม Connect มุมขวาบน เลข 2" width="640">
 
-  3. เขียนตารางชื่อของ Eva Kit, reTerminal และ Mobile App ชิ้นละหนึ่งแถว บอร์ดที่จับคู่แล้วต่อด้วย `client_id=None` และใช้ชื่อที่จับคู่เป็น client id (กติกาข้อ 4 ในตาราง 4.0 ของใบงานคาบ 11) Mobile App ใช้ `app-<ชื่อบอร์ด>-<เลขสุ่ม>` ที่แม่แบบสร้างให้ ทุกชื่อยาวไม่เกิน 23 ไบต์ ใช้ได้แค่ตัวอักษร ตัวเลข `_` และ `-`
-  4. ค้นในไฟล์ทุกไฟล์ด้วยคำว่า `password` `pass` `ssid` ต้องไม่มีค่าจริงอยู่ และตรวจว่าไม่มีชิ้นไหนส่งเข้า `<prefix>sys/` เอง (กติกาข้อ 2 ในตารางเดียวกัน)
+     เห็น: หน้าต่างเลือกพอร์ตของ Chrome
 
-     <img src="../../slides/img/steps/s14/s14-crop-disconnect-lower.webp" alt="จอ Emulator ของ aiot-s10-07 เลข 1 ที่แถว 5 OSError ตามคาด เลข 2 ที่ข้อความ client_id เดิม" width="720">
+  3. ใน **Chrome** หน้าต่างเลือกพอร์ต คลิกแถว **KitProg3 CMSIS-DAP**
 
-     *① `mqtt.publish()` หลังบอกลา (บรรทัด 137) ทำให้แถว 5 ขึ้น OSError ตามคาด ② `CLIENT_ID = USERNAME + "-board"` คือชื่อเดิมที่ใช้ซ้ำทั้งสองรอบ ตามข้อความล่างสุด*
-- **ควรเห็น:** บนจอมีบรรทัด "ชื่อ … ว่างทันทีหลังบอกลา" และ "publish ตอนไม่ได้ต่อ = OSError ไม่ใช่ False" ตามภาพ ใน Scene รายการ **บอร์ด** มีชื่อของเราชื่อเดียว ถ้าไม่ใส่บัญชี ขั้น 1 บนจอขึ้น "ต่อ broker ไม่ได้" แล้วหยุด (ปกติ)
-- **บอร์ดมีปัญหา:** กด **Run on Emulator** กับไฟล์เดียวกัน แล้วเปิดโค้ดของ `aiot-s10-07-disconnect-frees-id` ดูบรรทัด 23 `CLIENT_ID` (ตัวเดียวใช้ทั้งสองรอบ) กับบรรทัด 124 (ต่อกลับด้วยชื่อเดิมหลัง `disconnect()`)
-- **ผ่านเมื่อ:** ตารางชื่อครบ 3 ชิ้นไม่ซ้ำกัน ไม่มีรหัสผ่านในโค้ด และบอกเพื่อนได้ว่าทำไมต้องเรียก `mqtt.disconnect()` ก่อนเลิกใช้ชื่อ (กด Program to Device ซ้ำทันทีแล้วรายการบอร์ดของ Scene ไม่ "ต่อติดแล้วหลุดสลับ")
-- **ถ้าไม่เห็นแบบนี้:** ต่อติดแล้วหลุดสลับกัน ดูบรรทัด `mqtt.connect` ของบอร์ดที่จับคู่แล้ว ต้องส่ง `client_id=None`
+     <img src="../../slides/img/steps/s14/s14-st-a1-03.webp" alt="แถว KitProg3 CMSIS-DAP เลข 3" width="576">
+
+     เห็น: แถวถูกเลือก
+
+     ไม่มีแถว KitProg3: ตรวจสาย USB ของบอร์ด
+
+  4. ใน **Chrome** หน้าต่างเดิม มุมขวาล่าง กด **Connect**
+
+     <img src="../../slides/img/steps/s14/s14-st-a1-04.webp" alt="ปุ่ม Connect ในหน้าต่างเลือกพอร์ต เลข 4" width="604">
+
+     เห็น: ป้าย **Disconnected** บนขวาของ IDE หายไป
+
+  5. ใน **BENTO IDE** เปิดลิงก์ [`aiot-s10-07-disconnect-frees-id`](https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id)
+
+     <img src="../../slides/img/steps/s14/s14-st-a1-05.webp" alt="การ์ดตัวอย่างใน BENTO IDE เลข 5" width="640">
+
+     เห็น: การ์ดตัวอย่างชื่อนี้กลางจอ
+
+  6. ใน **BENTO IDE** ท้ายการ์ด กด **Open in Python**
+
+     <img src="../../slides/img/steps/s14/s14-st-a1-06.webp" alt="ปุ่ม Open in Python ท้ายการ์ด เลข 6" width="640">
+
+     เห็น: โค้ดอยู่ในแท็บ **Python**
+
+     IDE ถามว่า **แทนที่โค้ดในตัวแก้ไข?** กดปุ่มสีม่วง **เปิด …** (โค้ดเก่าอยู่ใน ประวัติ / History)
+
+  7. ใน **BENTO IDE** บรรทัด 21 `USERNAME` พิมพ์ชื่อผู้ใช้บนบัตร
+
+     <img src="../../slides/img/steps/s14/s14-st-a1-07.webp" alt="บรรทัด 21 USERNAME เลข 7" width="640">
+
+     เห็น: ชื่ออยู่ในเครื่องหมายคำพูด
+
+  8. ใน **BENTO IDE** บรรทัด 22 `PASSWORD` พิมพ์รหัสผ่านบนบัตร
+
+     <img src="../../slides/img/steps/s14/s14-st-a1-08.webp" alt="บรรทัด 22 PASSWORD เลข 8" width="640">
+
+     เห็น: รหัสอยู่ในเครื่องหมายคำพูด
+
+  9. ใน **BENTO IDE** บรรทัด 24 `WIFI_SSID` พิมพ์ชื่อ Wi-Fi ของห้อง
+
+     <img src="../../slides/img/steps/s14/s14-st-a1-09.webp" alt="บรรทัด 24 WIFI_SSID เลข 9" width="640">
+
+     เห็น: ชื่อ Wi-Fi อยู่ในเครื่องหมายคำพูด
+
+  10. ใน **BENTO IDE** บรรทัด 25 `WIFI_PASS` พิมพ์รหัส Wi-Fi ของห้อง
+
+      <img src="../../slides/img/steps/s14/s14-st-a1-10.webp" alt="บรรทัด 25 WIFI_PASS เลข 10" width="640">
+
+      เห็น: รหัสอยู่ในเครื่องหมายคำพูด
+
+  11. ใน **BENTO IDE** แถบซ้ายบน กด **Program to Device**
+
+      <img src="../../slides/img/steps/s14/s14-st-a1-11.webp" alt="ปุ่ม Program to Device เลข 11" width="640">
+
+      เห็น: ช่อง TERMINAL ด้านล่างมีข้อความวิ่ง
+
+  12. ที่จอ **Eva Kit** รอดูรายการ 5 แถว
+
+      <img src="../../slides/img/steps/s14/s14-st-a1-12.webp" alt="รายการ 5 แถวสีเขียว (ภาพจาก Emulator) เลข 12" width="640">
+
+      เห็น: ทั้ง 5 แถวเป็นสีเขียว
+
+  13. ใน **BENTO IDE** แถบซ้ายบน กด **Program to Device** อีกครั้งทันที
+
+      <img src="../../slides/img/steps/s14/s14-st-a1-13.webp" alt="ปุ่ม Program to Device เลข 13" width="640">
+
+      เห็น: จอ Eva Kit เริ่มรายการใหม่
+
+  14. ที่จอ **Eva Kit** อ่านแถว **4) ต่อกลับชื่อเดิม**
+
+      <img src="../../slides/img/steps/s14/s14-st-a1-14.webp" alt="แถว 4 ต่อกลับชื่อเดิม สำเร็จ (ภาพจาก Emulator) เลข 14" width="640">
+
+      เห็น: **สำเร็จ** สีเขียวอีกครั้ง ชื่อเดิมว่างแล้ว
+
+  15. ใน **BENTO IDE** บรรทัด 22 พิมพ์ `รหัสผ่านบนบัตร` ทับรหัสจริง
+
+      <img src="../../slides/img/steps/s14/s14-st-a1-15.webp" alt="บรรทัด 22 คืนเป็นข้อความตัวยึด เลข 15" width="640">
+
+      เห็น: ไม่เหลือรหัสผ่านจริง
+
+  16. ใน **BENTO IDE** บรรทัด 25 พิมพ์ `<รหัสผ่านของห้องเรียน>` ทับรหัส Wi-Fi
+
+      <img src="../../slides/img/steps/s14/s14-st-a1-16.webp" alt="บรรทัด 25 คืนเป็นข้อความตัวยึด เลข 16" width="640">
+
+      เห็น: ไม่เหลือรหัส Wi-Fi จริง
+
+  **ตารางชื่อ 3 ชิ้น** (จดในสมุด ยาวไม่เกิน 23 ไบต์ ใช้ได้แค่ตัวอักษร ตัวเลข `_` และ `-`)
+
+  | ชิ้น | ชื่อของเรา | ดูหรือตั้งที่ไหน |
+  |---|---|---|
+  | Eva Kit | | ชื่อที่จับคู่ ในแผง **ต่อบอร์ด** ของ Scene (บอร์ดที่จับคู่ต่อด้วย `client_id=None`) |
+  | reTerminal | | ชื่อที่จับคู่ รายการเดียวกัน |
+  | Mobile App | | แม่แบบสร้างให้: `app-<ชื่อบอร์ด>-<เลขสุ่ม>` |
+
+  <img src="../../slides/img/steps/s14/s14-crop-tls-board-list.webp" alt="รายการบอร์ดที่ต่ออยู่ใน Scene ชื่อบอร์ดขึ้นตรงนี้ ที่อยู่ปิดด้วยกล่องทึบ" width="560">
+
+  *tls-watch เป็นบอร์ดตัวอย่าง ของเราจะขึ้นชื่อของเรา*
+
+  17. ใน **BENTO IDE** (เคอร์เซอร์อยู่ในช่องโค้ด) กด **⌘F** (Windows: Ctrl+F)
+
+      <img src="../../slides/img/steps/s14/s14-st-a1-17.webp" alt="ช่องค้นหาใต้โค้ด เลข 17" width="640">
+
+      เห็น: ช่องค้นหาใต้โค้ด
+
+  18. ใน **BENTO IDE** ช่องค้นหา พิมพ์ `pass`
+
+      <img src="../../slides/img/steps/s14/s14-st-a1-18.webp" alt="ช่องค้นหาพิมพ์ pass เลข 18" width="640">
+
+      เห็น: คำที่พบถูกเน้นสี ไม่มีรหัสจริง
+
+  19. ใน **BENTO IDE** ช่องเดิม พิมพ์ `ssid` แทน
+
+      <img src="../../slides/img/steps/s14/s14-st-a1-19.webp" alt="ช่องค้นหาช่องเดิม เลข 19" width="640">
+
+      เห็น: ไม่มีชื่อ Wi-Fi จริง
+
+  ทำขั้น 17–19 กับโค้ดของทุกชิ้น และไม่มีชิ้นไหนส่งเข้า `<prefix>sys/` เอง
+
+- **ควรเห็น:** จอ Eva Kit มีบรรทัด "ชื่อ … ว่างทันทีหลังบอกลา" และ "publish ตอนไม่ได้ต่อ = OSError ไม่ใช่ False"
+- **บอร์ดมีปัญหา:** กด **Run on Emulator** กับไฟล์เดียวกัน แล้วดูบรรทัด 23 `CLIENT_ID` (ตัวเดียวใช้ทั้งสองรอบ) กับบรรทัด 124 (ต่อกลับด้วยชื่อเดิมหลัง `disconnect()`)
+- **ผ่านเมื่อ:** ตารางชื่อครบ 3 ชิ้นไม่ซ้ำกัน ไม่มีรหัสผ่านในโค้ด และบอกเพื่อนได้ว่าทำไมต้องเรียก `mqtt.disconnect()` ก่อนเลิกใช้ชื่อ
+- **ถ้าไม่เห็นแบบนี้:** แถว 1 ขึ้น "ต่อ broker ไม่ได้" ตรวจ 4 บรรทัดที่พิมพ์ เฟิร์มแวร์ Eva Kit ต้อง 1.13.4 ขึ้นไป บอร์ดที่จับคู่กับ Scene แบบ TLS จะต่อ Scene แทนและไม่ใช้บัญชีนี้
 
 ### กิจกรรม 2 ทำให้ Eva Kit ต่อใหม่เองแบบถอยห่าง (reconnect กับ backoff)
 - **เป้า:** Eva Kit หลุดแล้วต่อใหม่เอง ไม่รัว และไม่รอนานเกินเมื่อกลับมาแล้ว
 - **ใช้จริงที่ไหน:** อุปกรณ์ที่กลับมาหลังเน็ตหลุดต้องรอแล้วค่อยต่อ ถ้ารัวต่อพร้อมกันหลายตัว broker จะรับไม่ไหว
 - **ตัวอย่าง:** [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) (ประกอบ [`aiot-s09-07-disconnect-rejoin`](https://ide.bentoedge.com/?example=aiot-s09-07-disconnect-rejoin))
 - **ทาย:** ต่อไม่ได้เลย ครั้งที่ 7 จะรอกี่ ms
-- **ทำ:**
-  1. เปิด [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) กด **Open in Python** แล้วกด **Program to Device** ลง Eva Kit โดยปล่อยชื่อผู้ใช้กับรหัสผ่านเป็นตัวยึดเดิม (บรรทัด 26–27) ป้าย **สายตอนนี้** จะขึ้น **offline** ตั้งแต่เริ่ม เพราะ broker ปฏิเสธ
-  2. อ่านเลข **ครั้งถัดไปรออีก (ms)** ที่เดินเป็น 2000, 4000, 8000 … และ **ลองมาแล้ว (ครั้ง)** ที่เพิ่มทีละ 1
-  3. อ่านกราฟล่าง (ขั้นบันไดคือระยะที่นัดไว้ เป็นวินาที) แล้วหาในโค้ดว่าบรรทัด 176 `backoff = min(backoff * 2, BACKOFF_MAX_MS)` คูณระยะสองเท่า และบรรทัด 169 `backoff = BACKOFF_START_MS` รีเซ็ตระยะเมื่อต่อได้
+- **ทำ:** ขั้น 1–11 ลองตัวอย่าง
 
-     <img src="../../slides/img/course/s13-backoff-emu.webp" alt="BENTO Emulator รัน aiot-s12-03 เลข 1 ปุ่ม Run on Emulator เลข 2 สายตอนนี้ offline รออีก 32000 ms ลองมาแล้ว 4 ครั้ง เลข 3 กราฟขั้นบันได" width="720">
+  1. ใน **BENTO IDE** เปิดลิงก์ [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff)
 
-     *① ปุ่ม **Run on Emulator** (ทางสำรอง ลงบอร์ดใช้ **Program to Device**) ② บรรทัด 176 คูณระยะสองเท่า เลข **ครั้งถัดไปรออีก (ms)** จึงไต่ขึ้น ③ กราฟคือระยะที่นัดไว้ (วินาที) ภาพหลังรันราว 45 วินาที*
+     <img src="../../slides/img/steps/s14/s14-st-a2-01.webp" alt="การ์ดตัวอย่างใน BENTO IDE เลข 1" width="640">
 
-  4. **แก้ 1 จุด:** บรรทัด 37 `BACKOFF_MAX_MS` (ตอนนี้ 60000 คือ 60 วินาที) เปลี่ยนเป็น 8000 แล้วรันใหม่
+     เห็น: การ์ดตัวอย่างชื่อนี้กลางจอ
 
-     <img src="../../slides/img/steps/s14/s14-crop-backoff-labels.webp" alt="ป้ายสายตอนนี้ offline ครั้งถัดไปรออีก 32000 ms ลองมาแล้ว 4 ครั้ง" width="720">
+  2. ใน **BENTO IDE** ท้ายการ์ด กด **Open in Python**
 
-     *ก่อนแก้ เลขไต่ถึง 32000 หลังแก้ต้องหยุดที่ 8000*
+     <img src="../../slides/img/steps/s14/s14-st-a2-02.webp" alt="ปุ่ม Open in Python ท้ายการ์ด เลข 2" width="640">
 
-  5. **ทำเอง:** ไฟล์ Eva ของ MVP (`s11_eva_field_node.py`) ฟังก์ชัน `link()` รอคงที่ `RETRY_MS` (บรรทัด 117 ทุก 10 วินาที) ก่อนลองใหม่ เปลี่ยนเป็นระยะที่คูณสองและรีเซ็ต ด้วย 5 บรรทัดนี้ แล้วตั้งเพดาน `WAIT_MAX` ของเราพร้อมเหตุผล (ผู้ใช้เรารอได้นานแค่ไหน)
+     เห็น: โค้ดอยู่ในแท็บ **Python**
+
+  3. ใน **BENTO IDE** แถบซ้ายบน กด **Program to Device**
+
+     <img src="../../slides/img/steps/s14/s14-st-a2-03.webp" alt="ปุ่ม Program to Device เลข 3" width="640">
+
+     เห็น: จอ Eva Kit ขึ้น ถอยห่างแล้วรีเซ็ต (บรรทัด 26–27 ไม่ต้องแก้)
+
+  4. ที่จอ **Eva Kit** อ่านช่อง **สายตอนนี้**
+
+     <img src="../../slides/img/steps/s14/s14-st-a2-04.webp" alt="ช่อง สายตอนนี้ offline (ภาพจาก Emulator) เลข 4" width="586">
+
+     เห็น: **offline** เพราะบัญชียังเป็นตัวยึด
+
+  5. ที่จอ **Eva Kit** ดูช่อง **ครั้งถัดไปรออีก (ms)**
+
+     <img src="../../slides/img/steps/s14/s14-st-a2-05.webp" alt="ช่อง ครั้งถัดไปรออีก (ภาพจาก Emulator) เลข 5" width="586">
+
+     เห็น: 2000 แล้ว 4000 แล้ว 8000
+
+  6. ที่จอ **Eva Kit** ดูกราฟด้านล่าง
+
+     <img src="../../slides/img/steps/s14/s14-st-a2-06.webp" alt="กราฟขั้นบันได (ภาพจาก Emulator) เลข 6" width="586">
+
+     เห็น: เส้นขั้นบันได สูงขึ้นทีละขั้น
+
+  7. ใน **BENTO IDE** อ่านบรรทัด 176
+
+     <img src="../../slides/img/steps/s14/s14-st-a2-07.webp" alt="บรรทัด 176 คูณระยะสองเท่า เลข 7" width="640">
+
+     เห็น: `backoff * 2` คือจุดคูณสอง
+
+  8. ใน **BENTO IDE** อ่านบรรทัด 169
+
+     <img src="../../slides/img/steps/s14/s14-st-a2-08.webp" alt="บรรทัด 169 รีเซ็ตระยะ เลข 8" width="640">
+
+     เห็น: `BACKOFF_START_MS` คือจุดรีเซ็ต
+
+  9. ใน **BENTO IDE** บรรทัด 37 `BACKOFF_MAX_MS` พิมพ์ `8000` แทน `60000`
+
+     <img src="../../slides/img/steps/s14/s14-st-a2-09.webp" alt="บรรทัด 37 BACKOFF_MAX_MS เลข 9" width="640">
+
+     เห็น: บรรทัด 37 เป็น 8000
+
+  10. ใน **BENTO IDE** แถบซ้ายบน กด **Program to Device** อีกครั้ง
+
+      <img src="../../slides/img/steps/s14/s14-st-a2-10.webp" alt="ปุ่ม Program to Device เลข 10" width="640">
+
+      เห็น: โปรแกรมเริ่มใหม่
+
+  11. ที่จอ **Eva Kit** ดู **ครั้งถัดไปรออีก (ms)** อีกรอบ
+
+      <img src="../../slides/img/steps/s14/s14-st-a2-11.webp" alt="ช่อง ครั้งถัดไปรออีก ก่อนแก้ (ภาพจาก Emulator) เลข 11" width="586">
+
+      เห็น: หยุดที่ 8000 (ภาพคือก่อนแก้)
+
+  **ทำเอง (ขั้น 12–22):** ไฟล์ Eva ของ MVP รอคงที่ `RETRY_MS` ใส่ 5 บรรทัดนี้ให้รอเพิ่มเท่าตัวและรีเซ็ต แก้จากล่างขึ้นบน เลขบรรทัดอาจเลื่อนตามไฟล์เรา ให้ยึดข้อความในบรรทัด
 
      ```python
      WAIT_MAX = 32000   # ใต้บรรทัด 117 เพดานของเรา
@@ -158,53 +391,189 @@
      L["wait"] = min(L["wait"] * 2, WAIT_MAX)  # ใต้บรรทัด 258
      L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้วรีเซ็ต
      ```
-- **ทดสอบบนบอร์ด (Eva Kit):** กด **Program to Device** ลงไฟล์ Eva ของ MVP แล้วปิด Scene 30 วินาที เปิดกลับ ดูว่า Eva Kit ต่อกลับเองโดยไม่ต้องกดอะไร และระยะห่างรีเซ็ตหลังต่อได้ ผลดูบนจอ Eva Kit ของเรา
-- **ควรเห็น:** ป้าย **offline** เลขรอไต่ขึ้นเอง (ภาพจาก Emulator: รอราว 45 วินาที ขึ้น 32000 ms ลองมาแล้ว 4 ครั้ง) หลังแก้ข้อ 4 เลขหยุดที่ 8000
-- **บอร์ดมีปัญหา:** กด **Run on Emulator** กับตัวอย่างและกับไฟล์ MVP ของเรา แล้วใช้ผลบน Emulator แทน
+
+  12. ใน **BENTO IDE** แท็บ **Python** วางโค้ดไฟล์ Eva ของ MVP เรา
+
+      <img src="../../slides/img/steps/s14/s14-st-a2-12.webp" alt="ไฟล์ Eva ของ MVP ในแท็บ Python เลข 12" width="640">
+
+      เห็น: เห็นโค้ดของ `s11_eva_field_node.py`
+
+  13. ใน **BENTO IDE** ใต้บรรทัด `if L["on"]:` (ราว 287) พิมพ์ `L["wait"] = 2000`
+
+      <img src="../../slides/img/steps/s14/s14-st-a2-13.webp" alt="บรรทัด 287 if L on เลข 13" width="640">
+
+      เห็น: ย่อหน้าเท่า `mqtt.subscribe`
+
+  14. ใน **BENTO IDE** ใต้ `L["try"] = time.ticks_ms()` (ราว 258) พิมพ์ `L["wait"] = min(L["wait"] * 2, WAIT_MAX)`
+
+      <img src="../../slides/img/steps/s14/s14-st-a2-14.webp" alt="บรรทัด 258 ตั้งเวลาลองใหม่ เลข 14" width="640">
+
+      เห็น: ย่อหน้าเท่าบรรทัดบน
+
+  15. ใน **BENTO IDE** บรรทัดที่มี `< RETRY_MS:` (ราว 256) พิมพ์ `L["wait"]` แทน `RETRY_MS`
+
+      <img src="../../slides/img/steps/s14/s14-st-a2-15.webp" alt="บรรทัด 256 เทียบกับ RETRY_MS เลข 15" width="640">
+
+      เห็น: บรรทัดเป็น `< L["wait"]:`
+
+  16. ใน **BENTO IDE** ในดิกต์ `L` ก่อน `}` (ราว 127) พิมพ์ `, "wait": 2000`
+
+      <img src="../../slides/img/steps/s14/s14-st-a2-16.webp" alt="บรรทัด 127 ท้ายดิกต์ L เลข 16" width="640">
+
+      เห็น: ดิกต์ `L` มีคีย์ `wait`
+
+  17. ใน **BENTO IDE** ใต้ `RETRY_MS = 10000` (ราว 117) พิมพ์ `WAIT_MAX = 32000`
+
+      <img src="../../slides/img/steps/s14/s14-st-a2-17.webp" alt="บรรทัด 117 RETRY_MS เลข 17" width="640">
+
+      เห็น: เพดานของเรา
+
+  18. ใน **BENTO IDE** แถบซ้ายบน กด **Program to Device**
+
+      <img src="../../slides/img/steps/s14/s14-st-a2-18.webp" alt="ปุ่ม Program to Device เลข 18" width="640">
+
+      เห็น: จอ Eva Kit ป้ายมุมขวาบน **LIVE**
+
+  19. ใน **BENTO Scene** ปิดแอป (**⌘Q** หรือปุ่มปิดหน้าต่าง)
+
+      <img src="../../slides/img/steps/s14/s14-st-a2-19.webp" alt="หน้าต่าง BENTO Scene ที่จะปิด เลข 19" width="600">
+
+      เห็น: หน้าต่าง Scene หายไป
+
+  20. ที่จอ **Eva Kit** รอ 30 วินาที ดูป้ายมุมขวาบน
+
+      <img src="../../slides/img/steps/s14/s14-st-a2-20.webp" alt="ป้าย SIM บนจอ Eva (ภาพจาก Emulator) เลข 20" width="640">
+
+      เห็น: **SIM** สีเหลือง บอกว่าไม่ได้ต่อ
+
+  21. ใน **Finder** (Windows: เมนู Start) เปิด **BENTO Scene** กลับ
+
+      <img src="../../slides/img/steps/s14/s14-st-a2-21.webp" alt="แถบบนของ BENTO Scene ที่เปิดกลับ เลข 21" width="600">
+
+      เห็น: ระบบเดิมของเรา
+
+  22. ที่จอ **Eva Kit** รอโดยไม่แตะอะไร
+
+      <img src="../../slides/img/steps/s14/s14-st-a2-22.webp" alt="ป้ายมุมขวาบนของจอ Eva (ภาพจาก Emulator ตอน SIM) เลข 22" width="640">
+
+      เห็น: ป้ายกลับเป็น **LIVE** เอง
+
+- **ควรเห็น:** ตัวอย่าง: เลขรอไต่ขึ้นเอง แก้ขั้น 9 แล้วหยุดที่ 8000 ไฟล์ของเรา: ปิด Scene แล้ว **SIM** เปิดกลับแล้ว **LIVE** เอง
+- **บอร์ดมีปัญหา:** กด **Run on Emulator** แทน **Program to Device** กับตัวอย่างและกับไฟล์ MVP
 - **ผ่านเมื่อ:** บอกได้ว่าไฟล์ของเราคูณระยะที่บรรทัดไหน รีเซ็ตที่บรรทัดไหน และเพดานเท่าไรเพราะอะไร
-- **ถ้าไม่เห็นแบบนี้:** ป้ายขึ้น online แปลว่าใส่บัญชีจริงไว้ ต่อได้จึงไม่ถอยห่าง ให้กลับเป็นตัวยึด (ห้ามเก็บรหัสผ่านลงไฟล์) ถ้าเลขค้างที่เพดานแม้ต่อได้แล้ว แปลว่าลืมรีเซ็ตระยะห่าง อ่านหัวไฟล์ตัวอย่าง
+- **ถ้าไม่เห็นแบบนี้:** ตัวอย่างขึ้น online แปลว่าใส่บัญชีจริงไว้ หรือบอร์ดจับคู่แบบ TLS อยู่ เลขค้างที่เพดานแม้ต่อได้แล้ว แปลว่าลืมขั้น 13 จอค้าง SIM ตลอด แปลว่าไฟล์ยังไม่มี 5 บรรทัดจาก Scene (คาบ 11)
 
 ### กิจกรรม 3 ส่ง heartbeat และทำให้จอรอดเน็ตหลุด
 - **เป้า:** ฝั่งรับแยกได้ว่า "ปกติดี" กับ "ตายไปแล้ว" และจอหน้างานไม่ดับตามเน็ต
 - **ใช้จริงที่ไหน:** คนหน้างานต้องรู้ว่าตัวเลขบนจอสดหรือค้าง จอที่ดับตามเน็ตทำให้ไม่เห็นแม้ค่าสุดท้าย
 - **ตัวอย่าง:** [`aiot-s12-04-heartbeat-and-alert`](https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert), [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline) และป้ายสถานะลิงก์ [`aiot-s09-06-link-panel-hmi`](https://ide.bentoedge.com/?example=aiot-s09-06-link-panel-hmi)
 - **ทาย:** เน็ตหลุดแล้ว สไลเดอร์ยังลากได้ไหม
-- **ทำ (คำใบ้):**
-  1. เปิด [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline) กด **Open in Python** แล้วกด **Program to Device** ลง Eva Kit ลากสไลเดอร์บนจอ ดูเลข **ค่าที่กำลังเฝ้าดู** และอ่านป้าย **net** กับตัวนับ **ส่งไม่ออก** (ชื่อผู้ใช้กับรหัสผ่านบรรทัด 31–32 ยังเป็นตัวยึด broker จึงปฏิเสธ เหมือนเน็ตหลุดตั้งแต่เริ่ม) คาบส่งอยู่ที่บรรทัด 47 `SEND_EVERY_MS`
+- **ทำ:**
 
-     <img src="../../slides/img/course/s13-offline-emu.webp" alt="BENTO Emulator รัน aiot-s12-05 เลข 1 ปุ่ม Run on Emulator เลข 2 ค่าที่กำลังเฝ้าดูและสไลเดอร์ เลข 3 net offline ส่งไม่ออก 9" width="720">
+  1. ใน **BENTO IDE** เปิดลิงก์ [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline)
 
-     *① ปุ่ม **Run on Emulator** (ทางสำรอง) ② ลากสไลเดอร์ ค่า **ค่าที่กำลังเฝ้าดู** เปลี่ยน ③ **net: offline** และ **ส่งไม่ออก** (ในภาพตั้ง BROKER เป็นชื่อที่ต่อไม่ได้เพื่อให้เห็นออฟไลน์)*
+     <img src="../../slides/img/steps/s14/s14-st-a3-01.webp" alt="การ์ดตัวอย่างใน BENTO IDE เลข 1" width="640">
 
-  2. เปิด [`aiot-s12-04-heartbeat-and-alert`](https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert) (ไฟล์นี้ไม่ต่อเน็ต) ดู beat เพิ่มตามบรรทัด 22 `HEARTBEAT_MS` และ alert ขึ้นเฉพาะตอนค่าข้ามเส้นแดง บรรทัด 21 `ALERT_LIMIT` ข้ามซ้ำเร็วกว่าบรรทัด 23 `ALERT_GAP_MS` จะถูก **กลั้นไว้**
+     เห็น: การ์ดตัวอย่างชื่อนี้กลางจอ
 
-     <img src="../../slides/img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="จอ Emulator ของ aiot-s12-04 beat 2 alert 1 กลั้นไว้ 1" width="720">
+  2. ใน **BENTO IDE** ท้ายการ์ด กด **Open in Python**
 
-     ***beat** 2 ใบ **alert** 1 ใบ **กลั้นไว้** 1 ใบ เส้นแดงคือเกณฑ์*
+     <img src="../../slides/img/steps/s14/s14-st-a3-02.webp" alt="ปุ่ม Open in Python ท้ายการ์ด เลข 2" width="640">
 
-  3. **ทำเอง:** ในไฟล์ Eva Kit ของ MVP ใช้ timer ตัวหนึ่งส่ง heartbeat ตามรอบเวลา และอีกตัวส่ง alert เฉพาะตอนสถานะเปลี่ยน มีช่วงเว้น
-  4. ในแอปคาบ 12 ดู `STALE_S` ใน `CONFIG` ของ `app.js` (บรรทัด 42 ค่าเดิม 15 วินาที) ต้องมากกว่าคาบส่งของ Eva ซึ่งส่งทุก 5 วินาที ถ้าเปลี่ยนคาบส่ง แก้ค่านี้ตาม เมื่อไม่ได้ยิน Eva เกินเกณฑ์ Mobile App ขึ้น "ขาดการติดต่อ … (ค่าเก่า)" ส่วนจอ reTerminal คาบ 11 ใช้ `EVA_STALE_MS = 6000` แล้วขึ้น "Eva: ข้อมูลขาด"
+     เห็น: โค้ดอยู่ในแท็บ **Python**
 
-     <img src="../../slides/img/course/app-stale.webp" alt="แอปในโหมดทดลอง ค่า 68 เปอร์เซ็นต์เป็นสีจาง ข้อความขาดการติดต่อ 18 วินาที ค่าเก่า" width="360">
+  3. ใน **BENTO IDE** แถบซ้ายบน กด **Program to Device**
 
-     *ค่าเป็นสีจาง และบอกว่า "ขาดการติดต่อ 18 วินาที (ค่าเก่า)" (ภาพโหมดทดลอง ตัวเลขเป็นค่าปลอม)*
+     <img src="../../slides/img/steps/s14/s14-st-a3-03.webp" alt="ปุ่ม Program to Device เลข 3" width="640">
 
-  5. **ไอเดีย watchdog:** ในลูปหลักของ Eva เก็บเวลารอบล่าสุด ถ้าลูปไม่เดินเกินกำหนดให้ขึ้นเตือนบนจอ
-- **ทดสอบบนบอร์ด (Eva Kit และ reTerminal):** ถอดไฟ Eva Kit แล้วปิดเราเตอร์ ดูจอ reTerminal ที่จับคู่ด้วย PIN ไว้แล้ว (ยังไม่เคย: ทำตามหน้า "กิจกรรม 1 ขั้น 2: จับคู่ reTerminal กับ BENTO IDE ด้วย PIN" ของคาบ 6) จอยังแตะได้ ขึ้น "Eva: ข้อมูลขาด" และแอปขึ้น "ขาดการติดต่อ"
+     เห็น: จอ Eva Kit มีสไลเดอร์ (บรรทัด 31–32 ไม่ต้องแก้)
 
-  <img src="../../slides/img/steps/s14/s14-crop-eva-missing.webp" alt="จอ reTerminal ใน Emulator ขึ้น Eva: ข้อมูลขาด ข้างเลข 0" width="420">
+  4. ที่จอ **Eva Kit** ลากสไลเดอร์
 
-  *ข้างเลข 0 ขึ้น "Eva: ข้อมูลขาด" (ภาพจาก BENTO Emulator)*
+     <img src="../../slides/img/steps/s14/s14-st-a3-04.webp" alt="สไลเดอร์และค่าที่กำลังเฝ้าดู (ภาพจาก Emulator) เลข 4" width="640">
 
-- **ควรเห็น:** จอไม่ค้างแม้ส่งไม่ออก (ภาพจาก Emulator) ตัวนับ **ส่งไม่ออก** ไต่ขึ้นทุก 3 วินาที เส้นฟ้า (ค่าบนจอ) ยังขยับ ส่วนเส้นเขียว (ส่งออกจริง) อยู่ที่พื้น
+     เห็น: **ค่าที่กำลังเฝ้าดู** เปลี่ยนตาม
 
-  <img src="../../slides/img/steps/s14/s14-crop-offline-counter.webp" alt="จอ aiot-s12-05 สไลเดอร์ยังลากได้ ป้าย net offline ตัวนับส่งไม่ออก และเส้นกราฟสองเส้น" width="720">
+  5. ที่จอ **Eva Kit** อ่านป้ายแดงด้านขวา
 
-  *กรอบน้ำเงิน: สไลเดอร์ยังใช้ได้ และป้ายแดงบอกว่าส่งไม่ออก*
+     <img src="../../slides/img/steps/s14/s14-st-a3-05.webp" alt="ป้าย net offline และ ส่งไม่ออก (ภาพจาก Emulator) เลข 5" width="640">
 
-- **บอร์ดมีปัญหา:** กด **Run on Emulator** ทำข้อ 1–5 ได้ครบ ส่วนบรรทัดทดสอบบนบอร์ด ดูภาพแอป "ขาดการติดต่อ … (ค่าเก่า)" ในข้อ 4 แทนการถอดไฟจริง
+     เห็น: **net: offline** และ **ส่งไม่ออก** ไต่ขึ้น
+
+  6. ใน **BENTO IDE** อ่านบรรทัด 47 `SEND_EVERY_MS`
+
+     <img src="../../slides/img/steps/s14/s14-st-a3-06.webp" alt="บรรทัด 47 SEND_EVERY_MS เลข 6" width="640">
+
+     เห็น: ส่งทุก 3000 ms
+
+  7. ใน **BENTO IDE** เปิดลิงก์ [`aiot-s12-04-heartbeat-and-alert`](https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert)
+
+     <img src="../../slides/img/steps/s14/s14-st-a3-07.webp" alt="การ์ดตัวอย่างใน BENTO IDE เลข 7" width="640">
+
+     เห็น: การ์ดตัวอย่างชื่อนี้กลางจอ
+
+  8. ใน **BENTO IDE** ท้ายการ์ด กด **Open in Python**
+
+     <img src="../../slides/img/steps/s14/s14-st-a3-08.webp" alt="ปุ่ม Open in Python ท้ายการ์ด เลข 8" width="640">
+
+     เห็น: โค้ดอยู่ในแท็บ **Python**
+
+  9. ใน **BENTO IDE** แถบซ้ายบน กด **Program to Device**
+
+     <img src="../../slides/img/steps/s14/s14-st-a3-09.webp" alt="ปุ่ม Program to Device เลข 9" width="640">
+
+     เห็น: จอ Eva Kit มีกราฟกับเส้นแดง (ไฟล์นี้ไม่ต่อเน็ต)
+
+  10. ที่จอ **Eva Kit** ดูตัวนับ **beat** และ **alert**
+
+      <img src="../../slides/img/steps/s14/s14-st-a3-10.webp" alt="ตัวนับ beat และ alert (ภาพจาก Emulator) เลข 10" width="640">
+
+      เห็น: beat นับตามเวลา alert นับเมื่อข้ามเส้นแดง
+
+  11. ใน **BENTO IDE** อ่านบรรทัด 22 `HEARTBEAT_MS`
+
+      <img src="../../slides/img/steps/s14/s14-st-a3-11.webp" alt="บรรทัด 22 HEARTBEAT_MS เลข 11" width="640">
+
+      เห็น: timer ของ heartbeat แยกจาก `ALERT_GAP_MS`
+
+  **ทำเอง:** ในไฟล์ Eva ของ MVP ให้ heartbeat (ส่งตามรอบเวลา) กับ alert (ส่งตอนสถานะเปลี่ยน มีช่วงเว้น) ใช้ timer คนละตัว แบบขั้น 11 ไอเดีย watchdog: เก็บเวลารอบล่าสุดของลูปหลัก ถ้าลูปไม่เดินให้ขึ้นเตือน
+
+  **ดูตอนเน็ตหลุดจริง** (reTerminal จับคู่ด้วย PIN ไว้แล้ว ยังไม่เคย: คาบ 6 กิจกรรม 1 ขั้น 2)
+
+  12. ใน**เบราว์เซอร์** เปิด [`app.js`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s12-mobile-app/app-template/app.js#L42) อ่านบรรทัด 42 `STALE_S`
+
+      <img src="../../slides/img/steps/s14/s14-st-a3-12.webp" alt="บรรทัด 42 STALE_S ในไฟล์ app.js เลข 12" width="640">
+
+      เห็น: ค่าเดิม 15 ต้องมากกว่าคาบส่งของ Eva (เปลี่ยนคาบส่ง แก้ค่านี้ในแอปของเราด้วย)
+
+  13. ที่บอร์ด **Eva Kit** ดึงสาย USB ออก
+
+      <img src="../../slides/img/steps/s14/s14-st-a3-13.webp" alt="บอร์ด PSoC Edge Eval Kit เลข 13" width="490">
+
+      เห็น: จอ Eva Kit ดับ
+
+  14. ที่เราเตอร์ที่**บอร์ด**ต่ออยู่ ถอดปลั๊ก
+
+      <img src="../../slides/img/steps/s14/s14-st-a3-14.webp" alt="แอปขึ้น หลุด กำลังต่อใหม่ หลังเครือข่ายดับ (เราเตอร์ไม่อยู่ในภาพ) เลข 14" width="640">
+
+      เห็น: เครือข่ายของกลุ่มดับ
+
+  15. ที่จอ **reTerminal** แตะหน้าจอ ดูข้อความข้างตัวเลข
+
+      <img src="../../slides/img/steps/s14/s14-st-a3-15.webp" alt="ข้อความ Eva ข้อมูลขาด (ภาพจาก Emulator) เลข 15" width="470">
+
+      เห็น: จอยังแตะได้ ขึ้น **Eva: ข้อมูลขาด**
+
+  16. ใน**แอป**บนโน้ตบุ๊กหรือมือถือ ดูใต้เกจ
+
+      <img src="../../slides/img/steps/s14/s14-st-a3-16.webp" alt="ข้อความขาดการติดต่อใต้เกจ เลข 16" width="420">
+
+      เห็น: **ขาดการติดต่อ … (ค่าเก่า)** สีจาง
+
+- **ควรเห็น:** จอไม่ค้างแม้ส่งไม่ออก ตัวนับ **ส่งไม่ออก** ไต่ขึ้นทุก 3 วินาที เส้นเขียว (ส่งออกจริง) อยู่ที่พื้น
+- **บอร์ดมีปัญหา:** กด **Run on Emulator** แทน **Program to Device** ขั้น 13–16 ดูจากภาพ
 - **ผ่านเมื่อ:** ชี้ได้ว่าไฟล์ของเราใช้ timer คนละตัวสำหรับ heartbeat กับ alert และบอกได้ว่าค่าที่ค้างบนจอขึ้นข้อความอะไรเมื่อเน็ตหลุด
-- **ถ้าไม่เห็นแบบนี้:** ป้าย net ขึ้น online แปลว่าใส่บัญชีจริงไว้ ให้กลับเป็นตัวยึด (บรรทัด 31–32) heartbeat กับ alert ต้องเดินคนละ timer
+- **ถ้าไม่เห็นแบบนี้:** ป้าย net ขึ้น online แปลว่าใส่บัญชีจริงไว้ ให้กลับเป็นตัวยึด
 
 ### จอรอดเน็ตหลุด (LVGL ขั้น 11)
 - **แนวคิด:** บน Eva Kit โปรแกรม Python ของเรารันบนแกน CM33 และไม่แตะ LVGL เอง แต่ส่งคำสั่งจอข้ามไปให้งานวาดจอ (GFX) บนแกน CM55 ซึ่งเป็นงานเดียวที่แตะ LVGL เพราะ LVGL ไม่รองรับหลายงานเรียกพร้อมกัน ในลูปของเรามีสองจังหวะ จังหวะจอ (ทุก 200 ms อ่านแตะด้วย `ui.poll()` แล้วแก้ตัวเลข) กับจังหวะเน็ต (ทุก 3 วินาที ส่ง MQTT ส่งไม่ออกก็นับแล้วเดินต่อ) ถ้าลูปรอเน็ตนาน คำสั่งจอจะไม่ออกและจอไม่ตอบแตะ
@@ -230,139 +599,388 @@
 ### ภาพกับหน่วยความจำ (LVGL ขั้น 11 ต่อ)
 - **แนวคิด:** ภาพ RGB565 ใช้ 2 ไบต์ต่อจุด ภาพ 24×24 ใช้ 1,152 ไบต์ ภาพ 128×128 ใช้ 32,768 ไบต์ (ราว 28 เท่า) ส่วนไอคอนในตัวส่งแค่ชื่อ จึงสร้างภาพครั้งเดียวนอกลูป แล้วเปลี่ยนแค่ไอคอนกับสีเมื่อสถานะเปลี่ยน สีเทาตอนปกติ ใช้สีเฉพาะตอนผิดปกติ โมดูล `ui` ไม่มี style ไม่มีการเลือกฟอนต์ และไม่มี lv timer
 - **ทาย:** ป้ายสถานะเน็ตบนจอ ควรสร้างภาพใหม่ทุกครั้งที่สถานะเปลี่ยน หรือใช้ภาพเดิม
-- **ลองเล่น:**
-  1. เลือกบอร์ดในหน้า Welcome ก่อน แล้วเปิด [`ui-image`](https://ide.bentoedge.com/?example=ui-image) กด **Open in Python** แล้ว **Program to Device** ลง Eva Kit (บอร์ดมีปัญหา: กด **Run on Emulator**)
-  2. แตะ **7.Status Icons** ดูไอคอน check กับ cross แล้วแตะ **< Menu**
-  3. แตะ **4.Switch Icons** ภาพเดียวเปลี่ยนไอคอนทีละชื่อ ไม่ได้สร้างใหม่
+- **ลองเล่น:** (IDE ให้เลือกบอร์ด: คลิกการ์ด **PSoC Edge Eval Kit**)
 
-     <img src="../../slides/img/steps/s14/s14-crop-ui-image-menu2.webp" alt="เมนู ui-image เลข 1 ที่ปุ่ม 7.Status Icons เลข 2 ที่ปุ่ม 4.Switch Icons" width="640">
+  1. ใน **BENTO IDE** เปิดลิงก์ [`ui-image`](https://ide.bentoedge.com/?example=ui-image)
 
-     *① ปุ่ม **7.Status Icons**: โค้ดเลือก `"check"` หรือ `"cross"` ② ปุ่ม **4.Switch Icons**: `img.icon(name)` เปลี่ยนไอคอนบนภาพเดิม*
+     <img src="../../slides/img/steps/s14/s14-st-ui-01.webp" alt="การ์ดตัวอย่างใน BENTO IDE เลข 1" width="640">
 
+     เห็น: การ์ดตัวอย่างชื่อนี้กลางจอ
+
+  2. ใน **BENTO IDE** ท้ายการ์ด กด **Open in Python**
+
+     <img src="../../slides/img/steps/s14/s14-st-ui-02.webp" alt="ปุ่ม Open in Python ท้ายการ์ด เลข 2" width="640">
+
+     เห็น: โค้ดอยู่ในแท็บ **Python**
+
+  3. ใน **BENTO IDE** แถบซ้ายบน กด **Program to Device**
+
+     <img src="../../slides/img/steps/s14/s14-st-ui-03.webp" alt="ปุ่ม Program to Device เลข 3" width="640">
+
+     เห็น: จอ Eva Kit ขึ้นเมนู **Image Examples**
+
+  4. ที่จอ **Eva Kit** แตะ **7.Status Icons**
+
+     <img src="../../slides/img/steps/s14/s14-st-ui-04.webp" alt="ปุ่ม 7.Status Icons (ภาพจาก Emulator) เลข 4" width="640">
+
+     เห็น: ไอคอน check กับ cross
+
+  5. ที่จอ **Eva Kit** มุมล่างซ้าย แตะ **&lt; Menu**
+
+     <img src="../../slides/img/steps/s14/s14-st-ui-05.webp" alt="ปุ่ม Menu (ภาพจาก Emulator) เลข 5" width="640">
+
+     เห็น: กลับเมนู
+
+  6. ที่จอ **Eva Kit** แตะ **4.Switch Icons**
+
+     <img src="../../slides/img/steps/s14/s14-st-ui-06.webp" alt="ปุ่ม 4.Switch Icons (ภาพจาก Emulator) เลข 6" width="640">
+
+     เห็น: ภาพเดียว ไอคอนเปลี่ยนไปเรื่อย ๆ
+
+  7. ใน **BENTO IDE** เปิดลิงก์ [`aiot-widget-picture`](https://ide.bentoedge.com/?example=aiot-widget-picture)
+
+     <img src="../../slides/img/steps/s14/s14-st-ui-07.webp" alt="การ์ดตัวอย่างใน BENTO IDE เลข 7" width="640">
+
+     เห็น: การ์ดตัวอย่างชื่อนี้กลางจอ
+
+  8. ใน **BENTO IDE** ท้ายการ์ด กด **Open in Python**
+
+     <img src="../../slides/img/steps/s14/s14-st-ui-08.webp" alt="ปุ่ม Open in Python ท้ายการ์ด เลข 8" width="640">
+
+     เห็น: โค้ดอยู่ในแท็บ **Python**
+
+  9. ใน **BENTO IDE** แถบซ้ายบน กด **Program to Device**
+
+     <img src="../../slides/img/steps/s14/s14-st-ui-09.webp" alt="ปุ่ม Program to Device เลข 9" width="640">
+
+     เห็น: สามภาพ: อยู่นิ่ง หมุน ย่อขยาย
+
+- **บอร์ดมีปัญหา:** กด **Run on Emulator** แทน **Program to Device**
+- **จด 1 ข้อ:** `ui.Picture` ทำอะไรได้ที่ `ui.Image` ทำไม่ได้
 - **ถ้าไม่เห็นแบบนี้:** ไม่มีภาพเลย แปลว่าชื่อไอคอนสะกดผิด ชื่อที่มีจริงอยู่ที่หัวไฟล์ `ui-image` บรรทัด 11–13
-- **ลองต่อเอง:** [`wref-picture`](https://ide.bentoedge.com/?example=wref-picture) กด **Program to Device** ลง Eva Kit (บอร์ดมีปัญหา: กด **Run on Emulator**) ภาพสามใบ ใบกลางหมุน ใบขวาโตขึ้น จดว่า `ui.Picture` ทำอะไรได้ที่ `ui.Image` ทำไม่ได้
-
-  <img src="../../slides/img/ex/wref-picture.webp" alt="จอ wref-picture ภาพสามใบ อยู่นิ่ง หมุน และย่อขยาย" width="480">
-
-  *ใบซ้ายอยู่นิ่ง ใบกลางหมุน ใบขวาย่อขยาย*
 
 ### กิจกรรม 4 ปิดช่องทางให้ปลอดภัย: MQTTs, แผงความปลอดภัย และมาตรฐาน 13 ข้อ
 - **เป้า:** ช่องทางจาก Eva Kit เข้ารหัส รู้ว่าใครสั่งอะไรได้ และจอผ่านการตรวจก่อนส่งมอบ
 - **ใช้จริงที่ไหน:** ค่าที่ส่งผ่าน Wi-Fi ร้านหรือโรงงานต้องไม่ถูกคนกลางอ่าน และจอต้องผ่านรายการตรวจก่อนส่งมอบให้ลูกค้า
 - **ตัวอย่าง:** [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls) (Eva Kit เท่านั้น) และ [`aiot-s11-05-wait-for-connected`](https://ide.bentoedge.com/?example=aiot-s11-05-wait-for-connected)
 - **ทาย:** ถ้าเข้ารหัสช่องแล้ว คนที่ได้กุญแจของจอ reTerminal ไปจะสั่งอะไรได้บ้าง
-- **ทำ:**
-  1. **เปิดโหมด TLS ใน Scene:** กด **ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย** ที่ **โหมด TLS ของโบรกเกอร์** เลือก **TLS ฝั่งโบรกเกอร์** แล้วกด **บันทึกและเริ่มโบรกเกอร์ใหม่** ทำก่อนจับคู่เสมอ
+- **ทำ:** 4 ชั้น: ① MQTTs ② ใครอ่าน ใครสั่ง ③ แผงความปลอดภัย ④ ตรวจ 13 ข้อ
 
-     <img src="../../slides/img/steps/s14/s14-crop-tls-mode.webp" alt="กลุ่มโหมด TLS ของโบรกเกอร์ มีตัวเลือก ปิด TLS ฝั่งโบรกเกอร์ และ mTLS" width="640">
+#### ① MQTTs บน Eva Kit
+ทาง A: Eva Kit ต้องจับคู่กับ Scene **หลัง**เปิด TLS (คาบ 5 งานรวม) เฟิร์มแวร์ 1.13.2 ขึ้นไป
 
-     *กรอบเลข 2 (สีน้ำเงิน) คือช่อง **โหมด** เลือก **TLS ฝั่งโบรกเกอร์** แล้วกดปุ่มบันทึกใต้กรอบ (ในภาพยังเลือก ปิด อยู่)*
+  1. ใน **BENTO Scene** มุมขวาบน กด **ตั้งค่า**
 
-  2. **MQTTs บน Eva Kit:** ย้ายการส่งของ MVP ไปพอร์ต TLS ของ Scene (ทาง A ใช้ [`s05_scene_tls_publish.py`](../s05-mqtt-mqtts/examples/s05_scene_tls_publish.py) ต้องเฟิร์มแวร์ Eva Kit 1.13.2 ขึ้นไป) หรือ CE (ทาง B ใช้ [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls) และ [`aiot-s11-05-wait-for-connected`](https://ide.bentoedge.com/?example=aiot-s11-05-wait-for-connected)) แบบงานรวมคาบ 5 ส่วนโบรกเกอร์ห้องเรียน TLS พอร์ต `8886` ต้อง 1.13.4 ขึ้นไป
+     <img src="../../slides/img/steps/s14/s14-st-a4-01.webp" alt="ปุ่ม ตั้งค่า มุมขวาบนของ Scene เลข 1" width="540">
 
-     <img src="../../slides/img/steps/s14/s14-crop-tls-board-mark.webp" alt="ป้าย TLS ข้างชื่อบอร์ดในแผงต่อบอร์ด เลข 1 ที่อยู่ปิดด้วยกล่องทึบ" width="560">
+     เห็น: หน้าต่าง **ตั้งค่า**
 
-     *① โค้ด `lbl_tls.text("ช่องเข้ารหัสพร้อม - " + ...)` เขียนข้อความบนจอ Eva Kit ดูคู่กับป้าย **TLS** ข้างชื่อบอร์ดใน Scene (tls-watch เป็นบอร์ดตัวอย่าง)*
+  2. ใน **BENTO Scene** เมนูซ้ายของหน้าต่าง กด **ความปลอดภัย**
 
-     <img src="../../slides/img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="จอ Emulator ของ aiot-s11-07 ขึ้นต่อไม่ได้ รัน 01_config_store.py ก่อน" width="720">
+     <img src="../../slides/img/steps/s14/s14-st-a4-02.webp" alt="เมนู ความปลอดภัย ใต้ การเชื่อมต่อ เลข 2" width="492">
 
-     *ทาง B ใน Emulator: ยังไม่ได้ตั้งค่า จึงขึ้น "ต่อไม่ได้ - รัน 01_config_store.py ก่อน"*
+     เห็น: หน้า **ความปลอดภัย**
 
-     <img src="../../slides/img/ex/aiot-s11-05-wait-for-connected.webp" alt="จอ aiot-s11-05 connect คืนค่าใน 0 ms แต่ต่อสำเร็จจริงที่ 2754 ms" width="720">
+  3. ใน **BENTO Scene** เลื่อนลงถึง **โหมด TLS ของโบรกเกอร์** เลือก **TLS ฝั่งโบรกเกอร์**
 
-     *`connect()` คืนค่าก่อนต่อเสร็จ ต้องรอ `is_connected` ก่อนส่ง*
+     <img src="../../slides/img/steps/s14/s14-st-a4-03.webp" alt="ตัวเลือก TLS ฝั่งโบรกเกอร์ เลข 3" width="640">
 
-  3. **บทบาทและคีย์:** กรอกตาราง "ใครอ่านอะไร ใครสั่งอะไรได้" ของ 4 ชิ้นเอง แถวแรกเป็นตัวอย่าง
+     เห็น: วงกลมหน้าตัวเลือกถูกเลือก
 
-     | ชิ้น | อ่านอะไร | สั่งอะไรได้ |
-     |---|---|---|
-     | Eva Kit | คำสั่งของตัวเอง 1 topic | ส่งค่าและ heartbeat |
-     | reTerminal | | |
-     | Mobile App | | |
-     | Scene | | |
+  4. ใน **BENTO Scene** ใต้กรอบโหมด กด **บันทึกและเริ่มโบรกเกอร์ใหม่**
 
-     กรอกเสร็จแล้วเทียบกับ **กติกาของคอร์ส** (ให้สิทธิ์เท่าที่ชิ้นนั้นต้องใช้ ไม่ใช่ผลวัด): reTerminal อ่านทุก topic ของสาย สั่งได้เรื่องเดียวที่จำเป็น เช่น รับทราบ Mobile App อ่านค่าสรุปและเตือน มือถือทางสะพานอ่านอย่างเดียว คำสั่งรับทราบส่งจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจากจอ reTerminal ส่วน Scene เห็นทุกอย่างและสั่งได้ตามบทบาทเจ้าของ
+     <img src="../../slides/img/steps/s14/s14-st-a4-04.webp" alt="ปุ่ม บันทึกและเริ่มโบรกเกอร์ใหม่ เลข 4" width="640">
 
-     <img src="../../slides/img/steps/s14/s14-crop-ack-button.webp" alt="จอที่อ่านเป็นหลัก มีปุ่มสั่งปุ่มเดียวคือรับทราบเตือน" width="480">
+     เห็น: หัวข้อ **สถานะ TLS** แถว **ตอนนี้** เป็น เปิด TLS
 
-     *ตัวอย่างจอที่อ่านเป็นหลัก: สั่งได้ปุ่มเดียวคือ **รับทราบเตือน***
+  5. ใน **BENTO Scene** มุมขวาของหน้าต่าง กด **✕**
 
-  4. **แผงความปลอดภัยของ Scene (ลองเล่นรับทราบไม่เท่ากับแก้):** กด **เปลี่ยนระบบ**
-  5. เลือก **ถังน้ำเล็ก**
-  6. กด **แผงช่าง** ที่แถบบน (แผง **เหตุขัดข้อง** ขึ้นทางขวาล่าง)
-  7. ที่แผง **เหตุขัดข้อง** กด **ใบรับรองดิจิทัลของ VT-1 หมดอายุ** แถบเตือนจะขึ้นเหนือภาพ
+     <img src="../../slides/img/steps/s14/s14-st-a4-05.webp" alt="ปุ่มกากบาทปิดหน้าต่างตั้งค่า เลข 5" width="420">
 
-     <img src="../../slides/img/guide/bs_sec_alert.webp" alt="แถบเตือนใบรับรองของ VT-1 หมดอายุ มีปุ่มดูอุปกรณ์และรับทราบ" width="720">
+     เห็น: กลับมาหน้าระบบ
 
-     *แถบเตือนเหนือภาพ มีปุ่ม **รับทราบ** ท้ายแถบ และปุ่มโล่ขึ้น 1 อันตราย*
+  6. ใน**เบราว์เซอร์** เปิด [`s05_scene_tls_publish.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s05-mqtt-mqtts/examples/s05_scene_tls_publish.py) กดไอคอน **Copy raw file**
 
-  8. กด **รับทราบ** ท้ายแถบเตือน แถบหาย
-  9. กดปุ่มโล่ในแถวใต้แถบบน (ข้าง **PLC**) ว่ายังแดง ขึ้น 1 อันตราย แผงความน่าเชื่อถือของอุปกรณ์เปิดทางขวา
+     <img src="../../slides/img/steps/s14/s14-st-a4-06.webp" alt="ไอคอน Copy raw file ข้างปุ่ม Raw เลข 6" width="640">
 
-     <img src="../../slides/img/course/s13-trust.webp" alt="Scene หลังรับทราบ แถบเตือนหายแล้ว ปุ่มโล่ยังแดง 1 อันตราย แผงความน่าเชื่อถือบอกใบรับรอง VT-1 หมดอายุ" width="720">
+     เห็น: โค้ดอยู่ในคลิปบอร์ด
 
-     *แถบเตือนหายแล้ว แต่โล่ยังแดง แผงขวาบอกว่าใบรับรองของ VT-1 หมดอายุ และบอกว่าเป็นข้อมูลจำลอง*
+  7. ใน **BENTO IDE** แท็บ **Python** คลิกกลางโค้ด
 
-  10. **ตรวจ 13 ข้อ เฉพาะข้อที่เปลี่ยน:** ใน BENTO IDE เปิดไฟล์จอ reTerminal
-  11. กดปุ่ม **Download .py** ทางขวาของ **Program to Device** (ถ้าแถบแคบ จะเหลือไอคอนลูกศรลง ชี้เมาส์แล้วขึ้น ดาวน์โหลดไฟล์ที่เปิดอยู่) ได้ไฟล์ `main.py`
+     <img src="../../slides/img/steps/s14/s14-st-a4-07.webp" alt="ช่องโค้ดในแท็บ Python เลข 7" width="640">
 
-      <img src="../../slides/img/course/s13-download-py.webp" alt="แถบเครื่องมือ BENTO IDE เลข 1 ที่ไอคอน Download .py ทางขวาของ Install BENTO" width="720">
+     เห็น: เคอร์เซอร์กะพริบ
 
-      *① ไอคอน **Download .py** อยู่แถวเดียวกับ **Program to Device***
+  8. ใน **BENTO IDE** กด **⌘A** (Windows: Ctrl+A)
 
-  12. ใน Scene เปิดระบบของสายเราไว้ก่อน (ข้อ 2 ตรวจ topic ตามระบบที่เปิดอยู่)
-  13. กด **ไฟล์ › ตรวจ BENTO App ตามมาตรฐาน…** แล้วเลือกไฟล์ที่ดาวน์โหลด
+     <img src="../../slides/img/steps/s14/s14-st-a4-08.webp" alt="โค้ดเก่าถูกเลือกทั้งหมดเป็นแถบสี เลข 8" width="640">
 
-      <img src="../../slides/img/steps/s14/s14-crop-check-rows.webp" alt="รายงานตรวจรอบแรก เลข 1 ที่ข้อ 2 FAIL เลข 2 ที่ข้อ 8 FAIL ข้อ 7 PASS" width="560">
+     เห็น: โค้ดเก่าถูกเลือกทั้งหมด
 
-      *① หัวข้อที่ไม่ได้เขียนเป็น `PREFIX + "<หัวข้อ>"` ทำให้ข้อ 2 FAIL ② ไม่มีบรรทัด `# SECURITY:` ทำให้ข้อ 8 FAIL*
+  9. ใน **BENTO IDE** กด **⌘V** (Windows: Ctrl+V)
 
-  14. เทียบกับรายงานคาบ 10 ดูเฉพาะข้อที่ผลเปลี่ยน แก้ทีละข้อ แล้วกด **Download .py** อีกครั้ง กด **ตรวจอีกไฟล์** ใน Scene แล้วเลือกไฟล์ใหม่ ข้อ 10–13 ดูตอนรันจริง
+     <img src="../../slides/img/steps/s14/s14-st-a4-09.webp" alt="ไฟล์ s05 หลังวาง เลข 9" width="640">
 
-      <img src="../../slides/img/guide/hmi_check_fixed.webp" alt="รายงานหลังแก้ ข้อ 1 และ 5 เป็น PASS ข้อ 2 6 8 ยัง FAIL ข้อ 10 ถึง 13 ตรวจตอนรัน" width="480">
+     เห็น: บรรทัด 1 ขึ้นต้น `# s05_scene_tls_publish.py`
 
-      *หลังแก้ข้อ 1 กับ 5: PASS แล้ว เหลือข้อ 2 6 8*
+  10. ใน **BENTO Scene** แผง **ต่อบอร์ด** กด **วิธีต่อบอร์ดใหม่**
 
-- **ควรเห็น:** ข้อ 2 ป้าย **TLS** ข้างชื่อบอร์ด (ทาง A) ข้อ 7–9 แถบเตือนขึ้นแล้วหายเมื่อกดรับทราบ แต่ปุ่มโล่ยังแดง ข้อ 13 Scene ขึ้นรายงานรายข้อ PASS หรือ FAIL (ตัวอย่างในสไลด์: รอบแรก FAIL ข้อ 1 2 5 6 8)
-- **บอร์ดมีปัญหา:** ข้อ 2 เปิด [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls) แล้วกด **Run on Emulator** อ่านโค้ดบรรทัด 99–107 ว่าป้าย "ต่อไม่ได้ - รัน 01_config_store.py ก่อน" (บรรทัด 100) กับป้าย "ช่องเข้ารหัสพร้อม" (บรรทัด 106) ขึ้นเมื่อไร ข้อ 1 และ 3–14 ทำที่ Scene กับ IDE อย่างเดียว ไม่ใช้บอร์ด
+      <img src="../../slides/img/steps/s14/s14-st-a4-10.webp" alt="หัวข้อ วิธีต่อบอร์ดใหม่ ในแผง ต่อบอร์ด (IP ปิดไว้) เลข 10" width="360">
+
+      เห็น: แผงกางออก เห็น **IP เครื่องนี้**
+
+  11. ใน **BENTO Scene** ใต้ **IP เครื่องนี้** กดไอคอนคัดลอก
+
+      <img src="../../slides/img/steps/s14/s14-st-a4-11.webp" alt="ไอคอนคัดลอกข้าง IP เครื่องนี้ (IP ปิดไว้) เลข 11" width="360">
+
+      เห็น: ได้ IP เครื่องนี้ในคลิปบอร์ด
+
+  12. ใน **BENTO IDE** บรรทัด 37 `SCENE_IP` คลิกระหว่าง `""`
+
+      <img src="../../slides/img/steps/s14/s14-st-a4-12.webp" alt="บรรทัด 37 SCENE_IP เลข 12" width="640">
+
+      เห็น: เคอร์เซอร์อยู่ระหว่างเครื่องหมายคำพูด
+
+  13. ใน **BENTO IDE** กด **⌘V** (Windows: Ctrl+V)
+
+      <img src="../../slides/img/steps/s14/s14-st-a4-13.webp" alt="บรรทัด 37 ที่จะวาง IP เลข 13" width="640">
+
+      เห็น: IP อยู่ในเครื่องหมายคำพูด
+
+  14. ใน **BENTO IDE** บรรทัด 40 `DESK` พิมพ์เลขโต๊ะ 2 หลักแทน `00`
+
+      <img src="../../slides/img/steps/s14/s14-st-a4-14.webp" alt="บรรทัด 40 DESK เลข 14" width="640">
+
+      เห็น: ตรงกับชื่อที่จับคู่ `eva-<เลขโต๊ะ>`
+
+  15. ใน **BENTO IDE** แถบซ้ายบน กด **Program to Device**
+
+      <img src="../../slides/img/steps/s14/s14-st-a4-15.webp" alt="ปุ่ม Program to Device เลข 15" width="640">
+
+      เห็น: จอ Eva Kit เริ่มทำงาน
+
+  16. ที่จอ **Eva Kit** อ่านป้ายและบรรทัดสถานะ
+
+      <img src="../../slides/img/steps/s14/s14-st-a4-16.webp" alt="จอของไฟล์ s05 ตอน SIM (ภาพจาก Emulator) เลข 16" width="640">
+
+      เห็น: **LIVE** และ **พอร์ต … - TLS** (ภาพคือตอน SIM)
+
+  17. ใน **BENTO Scene** แผง **ต่อบอร์ด** ดูรายการบอร์ดที่ต่ออยู่
+
+      <img src="../../slides/img/steps/s14/s14-st-a4-17.webp" alt="ป้าย TLS ข้างชื่อบอร์ดตัวอย่าง เลข 17" width="432">
+
+      เห็น: ป้าย **TLS** ข้างชื่อบอร์ดของเรา
+
+  **ทาง B** (ใช้ CE ตั้งค่าคาบ 5 แล้ว): ขั้น 18–21 แทนขั้น 6–17
+
+  18. ใน **BENTO IDE** เปิดลิงก์ [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls)
+
+      <img src="../../slides/img/steps/s14/s14-st-a4-18.webp" alt="การ์ดตัวอย่างใน BENTO IDE เลข 18" width="640">
+
+      เห็น: การ์ดตัวอย่างชื่อนี้กลางจอ
+
+  19. ใน **BENTO IDE** ท้ายการ์ด กด **Open in Python**
+
+      <img src="../../slides/img/steps/s14/s14-st-a4-19.webp" alt="ปุ่ม Open in Python ท้ายการ์ด เลข 19" width="640">
+
+      เห็น: โค้ดอยู่ในแท็บ **Python**
+
+  20. ใน **BENTO IDE** แถบซ้ายบน กด **Program to Device**
+
+      <img src="../../slides/img/steps/s14/s14-st-a4-20.webp" alt="ปุ่ม Program to Device เลข 20" width="640">
+
+      เห็น: จอ Eva Kit เริ่มทำงาน (ต้องตั้งค่าคาบ 5 ทาง B แล้ว)
+
+  21. ที่จอ **Eva Kit** อ่านป้ายสถานะ
+
+      <img src="../../slides/img/steps/s14/s14-st-a4-21.webp" alt="ป้ายสถานะของ aiot-s11-07 (ภาพจาก Emulator) เลข 21" width="640">
+
+      เห็น: **ช่องเข้ารหัสพร้อม** (ภาพคือตอนยังไม่ตั้งค่า)
+
+#### ② ใครอ่าน ใครสั่ง
+กรอกตารางของ 4 ชิ้นเอง แถวแรกเป็นตัวอย่าง
+
+  | ชิ้น | อ่านอะไร | สั่งอะไรได้ |
+  |---|---|---|
+  | Eva Kit | คำสั่งของตัวเอง 1 topic | ส่งค่าและ heartbeat |
+  | reTerminal | | |
+  | Mobile App | | |
+  | Scene | | |
+
+  กรอกเสร็จแล้วเทียบกับ **กติกาของคอร์ส** (ให้สิทธิ์เท่าที่ชิ้นนั้นต้องใช้ ไม่ใช่ผลวัด): reTerminal อ่านทุก topic ของสาย สั่งได้เรื่องเดียวที่จำเป็น เช่น รับทราบ Mobile App อ่านค่าสรุปและเตือน มือถือทางสะพานอ่านอย่างเดียว คำสั่งรับทราบส่งจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจากจอ reTerminal ส่วน Scene เห็นทุกอย่างและสั่งได้ตามบทบาทเจ้าของ
+
+<img src="../../slides/img/steps/s14/s14-crop-ack-button.webp" alt="จอที่อ่านเป็นหลัก มีปุ่มสั่งปุ่มเดียวคือรับทราบเตือน" width="480">
+
+*ตัวอย่างจอที่อ่านเป็นหลัก: สั่งได้ปุ่มเดียวคือ **รับทราบเตือน***
+
+#### ③ แผงความปลอดภัย: รับทราบ ไม่เท่ากับ แก้
+**ทาย:** กดรับทราบแล้ว ปุ่มโล่จะหายแดงไหม
+
+  1. ใน **BENTO Scene** แถบบน กด **เปลี่ยนระบบ**
+
+     <img src="../../slides/img/steps/s14/s14-st-ack-01.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 1" width="640">
+
+     เห็น: รายการระบบ
+
+  2. ใน **BENTO Scene** รายการระบบ คลิก **ถังน้ำเล็ก**
+
+     <img src="../../slides/img/steps/s14/s14-st-ack-02.webp" alt="รายการ ถังน้ำเล็ก เลข 2" width="624">
+
+     เห็น: ฉากถังน้ำเล็ก
+
+  3. ใน **BENTO Scene** แถบบน กด **แผงช่าง**
+
+     <img src="../../slides/img/steps/s14/s14-st-ack-03.webp" alt="ปุ่ม แผงช่าง เลข 3" width="480">
+
+     เห็น: แผง **เหตุขัดข้อง** ขวาล่าง
+
+  4. ใน **BENTO Scene** แผง **เหตุขัดข้อง** กด **ใบรับรองดิจิทัลของ VT-1 หมดอายุ**
+
+     <img src="../../slides/img/steps/s14/s14-st-ack-04.webp" alt="ปุ่ม ใบรับรองดิจิทัลของ VT-1 หมดอายุ เลข 4" width="540">
+
+     เห็น: แถบเตือนเหนือภาพ
+
+  5. ใน **BENTO Scene** ท้ายแถบเตือน กด **รับทราบ**
+
+     <img src="../../slides/img/steps/s14/s14-st-ack-05.webp" alt="ปุ่ม รับทราบ ท้ายแถบเตือน เลข 5" width="640">
+
+     เห็น: แถบเตือนหาย
+
+  6. ใน **BENTO Scene** แถวใต้แถบบน กดปุ่มโล่ข้าง **PLC**
+
+     <img src="../../slides/img/steps/s14/s14-st-ack-06.webp" alt="ปุ่มโล่ 1 อันตราย และแผงความน่าเชื่อถือ เลข 6" width="480">
+
+     เห็น: โล่ยังแดง **1 อันตราย** แผงความน่าเชื่อถือเปิดขวา
+
+  ปุ่มรับทราบปิดแถบหรือเสียงได้ แต่สถานะเตือนต้องอยู่จนเหตุหายจริง
+
+#### ④ ตรวจ 13 ข้อ เฉพาะข้อที่เปลี่ยน
+
+  1. ใน **BENTO IDE** แท็บ **Python** วางโค้ดจอ reTerminal ของเรา
+
+     <img src="../../slides/img/steps/s14/s14-st-c13-01.webp" alt="ไฟล์จอ reTerminal ในแท็บ Python เลข 1" width="640">
+
+     เห็น: โค้ดจอของเราเต็มช่อง
+
+  2. ใน **BENTO IDE** ทางขวาของ Program to Device กด **Download .py**
+
+     <img src="../../slides/img/steps/s14/s14-st-c13-02.webp" alt="ปุ่ม Download .py เลข 2" width="640">
+
+     เห็น: ได้ไฟล์ `main.py`
+
+     แถบแคบ: ปุ่มเหลือแต่ไอคอนลูกศรลง ชี้เมาส์แล้วขึ้น ดาวน์โหลดไฟล์ที่เปิดอยู่
+
+  3. ใน **BENTO Scene** แถบบน กด **ไฟล์**
+
+     <img src="../../slides/img/steps/s14/s14-st-c13-03.webp" alt="ปุ่ม ไฟล์ บนแถบบน เลข 3" width="480">
+
+     เห็น: เมนูเปิดลง (เปิดระบบของสายเราไว้ก่อน)
+
+  4. ใน **BENTO Scene** เมนู **ไฟล์** กด **ตรวจ BENTO App ตามมาตรฐาน…**
+
+     <img src="../../slides/img/steps/s14/s14-st-c13-04.webp" alt="ปุ่ม ไฟล์ ที่เปิดเมนูนี้ (ตัวเมนูไม่อยู่ในภาพ) เลข 4" width="480">
+
+     เห็น: หน้าต่างเลือกไฟล์
+
+  5. ใน **BENTO Scene** หน้าต่างเลือกไฟล์ เลือก `main.py`
+
+     <img src="../../slides/img/steps/s14/s14-st-c13-05.webp" alt="หัวรายงานบอกชื่อไฟล์ที่เลือก เลข 5" width="640">
+
+     เห็น: รายงานขึ้น ชื่อไฟล์อยู่หัวรายงาน
+
+  6. ใน **BENTO Scene** รายงาน อ่านแถว **FAIL** ทีละข้อ
+
+     <img src="../../slides/img/steps/s14/s14-st-c13-06.webp" alt="แถว FAIL ในรายงาน เลข 6" width="640">
+
+     เห็น: ใต้ข้อที่ FAIL บอกบรรทัดที่พบ
+
+  7. ใน **BENTO IDE** แก้ 1 ข้อตามที่รายงานบอก
+
+     <img src="../../slides/img/steps/s14/s14-st-c13-07.webp" alt="ช่องโค้ดที่จะแก้ เลข 7" width="640">
+
+     เห็น: ข้อ 8 ต้องมีบรรทัด `# SECURITY:`
+
+  8. ใน **BENTO IDE** กด **Download .py** อีกครั้ง
+
+     <img src="../../slides/img/steps/s14/s14-st-c13-08.webp" alt="ปุ่ม Download .py อีกครั้ง เลข 8" width="640">
+
+     เห็น: ได้ไฟล์ใหม่
+
+  9. ใน **BENTO Scene** หน้ารายงาน กด **ตรวจอีกไฟล์**
+
+     <img src="../../slides/img/steps/s14/s14-st-c13-09.webp" alt="หัวรายงาน (ปุ่ม ตรวจอีกไฟล์ ไม่อยู่ในภาพ) เลข 9" width="640">
+
+     เห็น: หน้าต่างเลือกไฟล์
+
+  10. ใน **BENTO Scene** หน้าต่างเลือกไฟล์ เลือกไฟล์ใหม่
+
+      <img src="../../slides/img/steps/s14/s14-st-c13-10.webp" alt="รายงานรอบใหม่หลังเลือกไฟล์ เลข 10" width="640">
+
+      เห็น: ข้อที่แก้เป็น **PASS**
+
+- **บอร์ดมีปัญหา:** เปิด [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls) กด **Run on Emulator** อ่านบรรทัด 99–107 ส่วนขั้นที่ทำใน Scene กับ IDE ไม่ใช้บอร์ด
 - **ผ่านเมื่อ:** ตารางบทบาทกรอกครบ 4 แถว ผลตรวจ 13 ข้อไม่มี FAIL ในข้อ 7 (ไม่มีรหัสผ่านในโค้ด) และข้อ 8 (มีบรรทัด `# SECURITY:`) และอธิบายได้ว่าป้ายเข้ารหัสสองแบบมาจากไหน โดยชี้ป้าย **TLS** ข้างชื่อ Eva Kit ในแผงต่อบอร์ดของ Scene (ทาง A) หรือป้าย "ช่องเข้ารหัสพร้อม" บนจอ Eva Kit (ทาง B) ให้โค้ชดู
 
   <img src="../../slides/img/steps/s14/s14-crop-check-sec.webp" alt="รายงานตรวจ ข้อ 7 PASS ข้อ 8 FAIL เลข 1 ที่ข้อ 8" width="720">
 
   *① ข้อ 8 มองหาบรรทัด `# SECURITY:` ถ้าไม่มีจะ FAIL*
 
-- **ถ้าไม่เห็นแบบนี้:** ข้อ 1 ไม่เห็นกลุ่มโหมด TLS ให้เลื่อนลงใต้กลุ่ม การเชื่อมต่อ ข้อ 2 ไม่มีป้าย TLS แปลว่าจับคู่ก่อนเปิดโหมด TLS ให้ถอนสิทธิ์แล้วจับคู่ใหม่ (คาบ 11 กิจกรรม 2) TLS ต่อไม่ติด ทาง A ดูว่าจับคู่ใหม่หลังเปลี่ยนระบบใน Scene แล้ว ส่วนทาง B ดูว่ารันไฟล์ตั้งค่าของคาบ 5 ครบแล้ว ไม่มีปุ่ม **ใบรับรองดิจิทัลของ VT-1 หมดอายุ** แปลว่ายังไม่ได้เลือก **ถังน้ำเล็ก** หรือยังไม่ได้เปิด **แผงช่าง**
-
-  <img src="../../slides/img/steps/s14/s14-crop-broker-mode.webp" alt="กลุ่มการเชื่อมต่อในหน้าความปลอดภัย เลข 1 โหมดโบรกเกอร์ ที่อยู่ปิดด้วยกล่องทึบ" width="720">
-
-  *① คือกลุ่ม **การเชื่อมต่อ** ช่องโหมด TLS อยู่ถัดลงไปใต้กลุ่มนี้*
+- **ถ้าไม่เห็นแบบนี้:** ไม่เห็นกลุ่มโหมด TLS ให้เลื่อนลงใต้กลุ่ม การเชื่อมต่อ ไม่มีป้าย TLS แปลว่าจับคู่ก่อนเปิดโหมด TLS ให้ถอนสิทธิ์แล้วจับคู่ใหม่ (คาบ 11 กิจกรรม 2) ข้อ 2 FAIL แปลว่า topic ไม่ใช่ PREFIX + topic ของระบบ หรือเปิดระบบผิดก่อนตรวจ ไม่มีปุ่ม **ใบรับรองดิจิทัลของ VT-1 หมดอายุ** แปลว่ายังไม่ได้เลือก **ถังน้ำเล็ก** หรือยังไม่ได้เปิด **แผงช่าง**
 
 ### ซ้อมสาธิต 5 นาทีและซ้อมเหตุขัดข้อง (งานรวม ระดับ 5)
 ของพังตอนซ้อมวันนี้ดีกว่าพังครั้งแรกต่อหน้ากรรมการ
 
 - **เป้า:** สาธิต 5 นาทีตามลำดับของ Demo Day และไปต่อได้เมื่อมีของพัง
-- **ทำ:**
-  1. **อัดคลิปสำรองก่อน:** รันเส้นทางเต็มหนึ่งรอบ อัดหน้าจอด้วยโปรแกรมอัดจอของเครื่องหรือมือถือ เซฟไฟล์ลงเครื่อง ปิด Wi-Fi แล้วลองเปิดดูว่าเล่นได้
-  2. ตั้งจอ Scene จอ reTerminal จอ Eva Kit และแอปให้เห็นพร้อมกัน จับเวลา 5:00 ตามลำดับใน [โจทย์ MVP ข้อ 8](../../project/MVP_BRIEF_th.md) สาธิตให้เพื่อนต่างสายดู
-  3. ระหว่างสาธิต **โค้ชหรือเพื่อนหยิบการ์ดเหตุขัดข้อง 1 ใบ** โดยไม่บอกก่อน (ปิด Scene ถอดไฟ Eva Kit ปิด Wi-Fi ของมือถือ หรือการ์ดเปล่า) พอของพัง พูด 4 ประโยค: บอกสิ่งที่เห็น ("ตอนนี้ Scene ปิดไป") ชี้ว่าระบบรู้ตัว ("จอขึ้นออฟไลน์ ค่านี้ค้างมา … วินาที") บอกว่าระบบทำอะไรต่อ ("Eva กำลังลองต่อใหม่ โดยรอนานขึ้นทีละเท่า") แล้วไปต่อ
+- **ทำ:** พอของพัง พูด 4 ประโยค: บอกสิ่งที่เห็น ("ตอนนี้ Scene ปิดไป") ชี้ว่าระบบรู้ตัว ("จอขึ้นออฟไลน์ ค่านี้ค้างมา … วินาที") บอกว่าระบบทำอะไรต่อ ("Eva กำลังลองต่อใหม่ โดยรอนานขึ้นทีละเท่า") แล้วไปต่อ ลำดับสาธิตตาม [โจทย์ MVP ข้อ 8](../../project/MVP_BRIEF_th.md) การ์ดเหตุขัดข้อง: ปิด Scene ถอดไฟ Eva Kit ปิด Wi-Fi ของมือถือ หรือการ์ดเปล่า
 
-     <img src="../../slides/img/steps/s14/s14-p28-gap.webp" alt="จอ aiot-s12-03 ออฟไลน์ เลข 1 สายตอนนี้ เลข 2 ป้าย MQTT ออฟไลน์ เลข 3 รออีก 60000 ms ลองมาแล้ว 5 ครั้ง" width="720">
+  1. บนโน้ตบุ๊กหรือมือถือ เริ่มอัดจอ แล้วรันเส้นทางเต็มหนึ่งรอบ
 
-     *① **สายตอนนี้** offline (บอกสิ่งที่เห็น) ② **MQTT: ออฟไลน์** (ระบบรู้ตัว) ③ รออีก 60000 ms ลองมาแล้ว 5 ครั้ง (ระบบทำอะไรต่อ)*
+     <img src="../../slides/img/steps/s14/s14-st-demo-01.webp" alt="จอ Scene ที่จะอัด เลข 1" width="640">
 
-     <img src="../../slides/img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยามขึ้น SIM NO BROKER สีเหลือง ที่อยู่ปิดด้วยกล่องทึบ" width="720">
+     เห็น: ได้คลิปสำรองในเครื่อง
 
-     *การ์ดปิด Scene: ป้าย **SIM NO BROKER** สีเหลือง และ Eva ถอยห่างแล้วต่อกลับเอง*
+  2. บนโน้ตบุ๊ก ปิด Wi-Fi แล้วเปิดคลิป
 
-     <img src="../../slides/img/steps/s14/s14-crop-eva-missing.webp" alt="จอ reTerminal ใน Emulator ขึ้น Eva: ข้อมูลขาด" width="420">
+     <img src="../../slides/img/steps/s14/s14-st-demo-02.webp" alt="จอที่อัดไว้ในคลิป เลข 2" width="640">
 
-     *การ์ดถอดไฟ Eva: จอ reTerminal ขึ้น "Eva: ข้อมูลขาด" และแอปขึ้น "ขาดการติดต่อ"*
+     เห็น: เล่นได้โดยไม่ใช้เน็ต
 
-     <img src="../../slides/img/course/app-scene-noconn.webp" alt="แอปป้ายหลุด กำลังต่อใหม่ เกจเป็นขีด ยังไม่มีข้อมูล" width="360">
+  3. จัดจอ Scene reTerminal Eva Kit และแอปให้เห็นพร้อมกัน จับเวลา 5:00
 
-     *หลุดจาก broker: ป้าย "หลุด กำลังต่อใหม่..." ไม่โชว์ค่าเก่า (มือถือไม่มีเน็ตเลย ป้ายขึ้น "ไม่มีเน็ต") การ์ดเปล่าคือไม่มีอะไรพัง*
+     <img src="../../slides/img/steps/s14/s14-st-demo-03.webp" alt="หน้าต่าง Scene หนึ่งในจอที่ต้องเห็น เลข 3" width="640">
 
-  4. กู้หรือข้ามไปภายใน 30 วินาที (สลับโหมด SIM หรือเปิดคลิปสำรองจากข้อ 1) แล้วสาธิตต่อจนจบ
+     เห็น: เพื่อนต่างสายเห็นครบทุกจอ
+
+  4. ที่จอที่พัง (โค้ชหยิบการ์ด 1 ใบ) พูด ก ข ค ง
+
+     <img src="../../slides/img/steps/s14/s14-st-demo-04.webp" alt="จอที่บอกว่า offline (ภาพจาก Emulator) เลข 4" width="586">
+
+     เห็น: ชี้ป้ายบนจอประกอบคำพูด
+
+  5. ที่จอเดิม กู้หรือข้ามภายใน 30 วินาที
+
+     <img src="../../slides/img/steps/s14/s14-st-demo-05.webp" alt="จอที่ยังใช้ได้ตอนออฟไลน์ (ภาพจาก Emulator) เลข 5" width="640">
+
+     เห็น: สาธิตต่อจนจบ (SIM หรือคลิปสำรอง)
+
+**การ์ดแต่ละใบ จอควรเป็นแบบนี้**
+
+  <img src="../../slides/img/steps/s14/s14-p28-gap.webp" alt="จอ aiot-s12-03 ออฟไลน์ เลข 1 สายตอนนี้ เลข 2 ป้าย MQTT ออฟไลน์ เลข 3 รออีก 60000 ms ลองมาแล้ว 5 ครั้ง" width="720">
+
+  *① **สายตอนนี้** offline (บอกสิ่งที่เห็น) ② **MQTT: ออฟไลน์** (ระบบรู้ตัว) ③ รออีก 60000 ms ลองมาแล้ว 5 ครั้ง (ระบบทำอะไรต่อ)*
+
+  <img src="../../slides/img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยามขึ้น SIM NO BROKER สีเหลือง ที่อยู่ปิดด้วยกล่องทึบ" width="720">
+
+  *การ์ดปิด Scene: ป้าย **SIM NO BROKER** สีเหลือง และ Eva ถอยห่างแล้วต่อกลับเอง*
+
+  <img src="../../slides/img/steps/s14/s14-crop-eva-missing.webp" alt="จอ reTerminal ใน Emulator ขึ้น Eva: ข้อมูลขาด" width="420">
+
+  *การ์ดถอดไฟ Eva: จอ reTerminal ขึ้น "Eva: ข้อมูลขาด" และแอปขึ้น "ขาดการติดต่อ"*
+
+  <img src="../../slides/img/course/app-scene-noconn.webp" alt="แอปป้ายหลุด กำลังต่อใหม่ เกจเป็นขีด ยังไม่มีข้อมูล" width="360">
+
+  *หลุดจาก broker: ป้าย "หลุด กำลังต่อใหม่..." ไม่โชว์ค่าเก่า (มือถือไม่มีเน็ตเลย ป้ายขึ้น "ไม่มีเน็ต") การ์ดเปล่าคือไม่มีอะไรพัง*
+
 - **ควรเห็น:** ตอนของพัง จอของเรามีป้ายหรือข้อความที่บอกว่าข้อมูลขาด (เช่น ออฟไลน์ SIM หรือ ขาดการติดต่อ … (ค่าเก่า)) ไม่ใช่โชว์ค่าเก่าเหมือนค่าสด
 - **บอร์ดมีปัญหา:** ซ้อมกับ BENTO Emulator (กด **Run on Emulator**) และใช้การ์ดปิด Scene เป็นเหตุขัดข้อง
 - **ซ้อมคนเดียว:** ตั้งเวลาปลุกในมือถือไว้กลางการสาธิต เสียงดังเมื่อไรให้ปิด Scene เอง
@@ -395,18 +1013,37 @@
 
   *① คอลัมน์ **ที่มา** ② แถวจาก **บอร์ด** ③ แถวที่ **Scene** สร้างเอง (จำลอง) ภาพนี้ใช้ Emulator แทนบอร์ด และไม่มีป้าย รับจากบอร์ดแล้ว*
 
-- **ทำ (ผสมจริง + จำลอง):**
-  1. ทำขั้น C ของหน้า ผสมจริง + จำลอง ให้ Eva Kit ของเราส่งค่าแทนอุปกรณ์
-  2. หยุดโปรแกรมบน Eva Kit
-  3. รอ 1 นาที
-  4. ดูอุปกรณ์ที่แทนไว้ ป้ายยังขึ้น **รับจากบอร์ดแล้ว** และเกจค้างที่ค่าจริงค่าสุดท้าย (Scene ไม่กลับไปจำลองเอง)
-  5. ในแผง **บอร์ดจริงแทนอุปกรณ์** กด **กลับไปให้ Scene จำลอง**
-  6. ดูป้ายกลับเป็น **จำลอง**
-  7. ตอบ: จอยังดูเหมือนสด จะรู้ได้อย่างไรว่าบอร์ดหายไปแล้ว
-- **ควรเห็น:** ข้อ 4 ป้ายยังเป็น **รับจากบอร์ดแล้ว** และเกจค้างที่ค่าสุดท้าย ข้อ 6 ป้ายเป็น **จำลอง** ผลบนจอโค้ชเฉลย
-- **บอร์ดมีปัญหา:** ทำข้อ 7 เทียบกับตัวนับ **ส่งไม่ออก** และเส้นเขียวของ `aiot-s12-05-hmi-survives-offline` ด้วย **Run on Emulator**
+- **ทำ (ผสมจริง + จำลอง):** เตรียม: ทำขั้น C ของหน้า [ผสมจริง + จำลอง](../../tracks/HYBRID_th.md) ให้ Eva Kit ส่งค่าแทนอุปกรณ์
+
+  1. ใน **BENTO Scene** แผง **บอร์ดจริงแทนอุปกรณ์** กด **ใช้ค่าจากบอร์ด** ที่แถวของเรา
+
+     <img src="../../slides/img/steps/s14/s14-st-mix-01.webp" alt="ปุ่ม ใช้ค่าจากบอร์ด เลข 1" width="406">
+
+     เห็น: ตัวนับ **รับจากบอร์ดแล้ว 1**
+
+  2. ที่บอร์ด **Eva Kit** ดึงสาย USB ออก
+
+     <img src="../../slides/img/steps/s14/s14-st-mix-02.webp" alt="บอร์ด PSoC Edge Eval Kit เลข 2" width="490">
+
+     เห็น: บอร์ดหยุดส่ง
+
+  3. ใน **BENTO Scene** รอ 1 นาที ดูตัวนับใต้ **บอร์ดจริงแทนอุปกรณ์**
+
+     <img src="../../slides/img/steps/s14/s14-st-mix-03.webp" alt="ตัวนับ จำลอง รอบอร์ด รับจากบอร์ดแล้ว เลข 3" width="377">
+
+     เห็น: ยังเป็น **รับจากบอร์ดแล้ว** เกจค้างค่าเดิม
+
+  4. ใน **BENTO Scene** แถวเดิม กด **กลับไปให้ Scene จำลอง**
+
+     <img src="../../slides/img/steps/s14/s14-st-mix-04.webp" alt="ปุ่ม กลับไปให้ Scene จำลอง เลข 4" width="406">
+
+     เห็น: ป้ายกลับเป็น **จำลอง**
+
+  **ตอบ:** จอยังดูเหมือนสด จะรู้ได้อย่างไรว่าบอร์ดหายไปแล้ว
+
+- **บอร์ดมีปัญหา:** เทียบกับตัวนับ **ส่งไม่ออก** ของ `aiot-s12-05-hmi-survives-offline` ด้วย **Run on Emulator**
 - **ผ่านเมื่อ:** มีบันทึก 1 บรรทัด: เวลาที่หยุด ป้ายที่เห็น และวิธีที่จะรู้ว่าบอร์ดหาย (เช่น ดูเวลาของข้อความล่าสุดในแผงข้อความ MQTT หรือให้บอร์ดส่ง heartbeat)
-- **ทำ (โบรกเกอร์ห้องเรียน `broker.bentoedge.com`):** โบรกเกอร์ห้องเรียนไม่รับคนไม่ระบุตัว ต้องมีรหัสผ่าน และถ้าบัญชีเดียวมีเกิน 5 การเชื่อมต่อ จะถูกตัดตัวใหม่ ลองอ่านตารางอาการต่อไม่ได้ในลิงก์ด้านล่าง แล้วเลือก 2 อาการมาเขียนว่าจะเตือนผู้ใช้อย่างไร ทางหลักบนโบรกเกอร์ห้องเรียนคือ TLS พอร์ต `8886` (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ใช้ได้กับ Eva Kit ส่วน reTerminal โมดูล MQTT ใช้พอร์ต `1884` (ไม่เข้ารหัส) โค้ชบอกค่าที่ใช้ Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป และต่อได้เฉพาะ `broker.bentoedge.com` โฮสต์อื่นยังขึ้น `no CA from pairing` เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต `1884` (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) รูปแบบเต็มอยู่ในลิงก์ "ค่าที่ต้องใช้" ด้านล่าง
+- **ทำ (โบรกเกอร์ห้องเรียน):** โบรกเกอร์ห้องเรียนไม่รับคนไม่ระบุตัว ต้องมีรหัสผ่าน และถ้าบัญชีเดียวมีเกิน 5 การเชื่อมต่อ จะถูกตัดตัวใหม่ ลองอ่านตารางอาการต่อไม่ได้ในลิงก์ด้านล่าง แล้วเลือก 2 อาการมาเขียนว่าจะเตือนผู้ใช้อย่างไร ทางหลักบนโบรกเกอร์ห้องเรียนคือ TLS พอร์ต `8886` (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ใช้ได้กับ Eva Kit ส่วน reTerminal โมดูล MQTT ใช้พอร์ต `1884` (ไม่เข้ารหัส) โค้ชบอกค่าที่ใช้ Eva Kit ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป และต่อได้เฉพาะโบรกเกอร์ห้องเรียน โฮสต์อื่นยังขึ้น `no CA from pairing` เฟิร์มแวร์เก่ากว่านั้นและ reTerminal ใช้ทางสำรองพอร์ต `1884` (ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน) รูปแบบเต็มอยู่ในลิงก์ "ค่าที่ต้องใช้" ด้านล่าง
 
   <img src="../../slides/img/steps/s14/s14-crop-broker-mode.webp" alt="โหมดโบรกเกอร์ของ Scene ไม่รับผู้เชื่อมต่อที่ไม่มีรหัสจากเครือข่าย" width="720">
 
@@ -426,23 +1063,102 @@
 | อาคาร | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | `meter_comm` จับมิเตอร์ ID ซ้ำบนสาย RS-485 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | สายบรรจุขวด | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) และ [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) (ของ Dev Kit อ่านใน Emulator เท่านั้น) | `oee_unknown` ข้อมูลเครื่องหาย ต้องแสดง OEE ว่าไม่ทราบ ห้ามแสดง 0 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-industry-scene-mid` ไม่ใช่ตัว basic |
 
-- **ทำ:**
-  1. เปิดตัวอย่างของสายเราจากลิงก์ในตาราง กด **Open in Python**
-  2. ที่ Scene กด **เปลี่ยนระบบ** เลือกระบบของตัวอย่าง คัดลอกกล่อง 5 บรรทัดจากแผง **ต่อบอร์ด** แล้วใน IDE ลากเลือกบรรทัด 1–6 (ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`) ของตัวอย่างจากข้อ 1 วางทับ ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` และมีบรรทัด `PREFIX` บรรทัดเดียว แล้วกด **Run on Emulator** (วิธีเดียวกับคาบ 10 กิจกรรม 1 ข้อ 1–3) <!-- emu-ok: Scene mode-1 teaching -->
-  3. ในแผง **OUTLINE** คลิก `on_<id ของภารกิจ>()` อ่านว่าฟังก์ชันจับความเงียบหรือของพังด้วยอะไร: `hmi-farm-scene-mid` บรรทัด 1029 `on_fail_safe_soil()` และบรรทัด 1033 `on_plc_offline()`, `hmi-building-scene-basic` บรรทัด 793 `on_meter_comm()`, `hmi-industry-scene-basic` บรรทัด 630 `on_oee_unknown()` และ `hmi-industry-scene-mid` บรรทัด 844 `on_oee_unknown()` แล้วเทียบกับวิธีนับความเงียบของกิจกรรม 3
+- **ทำ:** บรรทัดของฟังก์ชันในตัวอย่าง (ก่อนวาง 5 บรรทัด): ฟาร์ม `on_fail_safe_soil()` 1029 และ `on_plc_offline()` 1033, อาคาร `on_meter_comm()` 793, สายบรรจุขวด `on_oee_unknown()` 630 (basic) และ 844 (mid) ไม่มีแถวตรง: ใช้ภารกิจของตัวเองแล้วทำขั้น 15
 
-     <img src="../../slides/img/steps/s14/s14-crop-failsafe-code.webp" alt="โค้ด on_fail_safe_soil คืนค่า soil_stale ในกรอบเลข 2" width="640">
+  1. ใน **BENTO IDE** เปิดลิงก์ตัวอย่างของสายเรา เช่น [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic)
 
-     *กรอบ ② `on_fail_safe_soil()` คืนค่า `soil_stale()` (ภาพจาก Scene 0.6.9 รุ่นเก่า เลขบรรทัด 1014 ไม่ตรงกับปัจจุบัน ใช้เลขในข้อ 3)*
+     <img src="../../slides/img/steps/s14/s14-st-mis-01.webp" alt="การ์ดตัวอย่างอาคาร เลข 1" width="640">
 
-  4. ที่ Scene เปิดแผงเหตุขัดข้อง กดแท็บ **ภารกิจ** เลือกภารกิจของแถวเรา แล้วกด **เริ่ม**
+     เห็น: การ์ดตัวอย่าง
 
-     <img src="../../slides/img/steps/s14/s14-crop-mission-result.webp" alt="แผงภารกิจ ผ่านครบทุกข้อใน 18 วินาที ที่ความเร็ว x10 กรอบเลข 3" width="720">
+  2. ใน **BENTO IDE** ท้ายการ์ด กด **Open in Python**
 
-     *กรอบ ③ การ์ดผล: **ผ่าน** ครบทุกข้อใน 18 วินาที ที่ความเร็ว x10 (ภารกิจ `fail_safe_soil`)*
+     <img src="../../slides/img/steps/s14/s14-st-mis-02.webp" alt="ปุ่ม Open in Python ท้ายการ์ด เลข 2" width="640">
 
-  5. ดูจอตอนของพัง ต้องบอกว่าข้อมูลขาดหรือไม่ทราบ ไม่ใช่ค้างค่าเดิมหรือขึ้น 0
-  6. กลุ่มที่ไม่มีแถวตรง เริ่มภารกิจของตัวเอง แล้วกด **เซนเซอร์หยุดส่ง** ในแผงเหตุขัดข้องระหว่างรอ (แบบกิจกรรม 2 ของคาบ 1) ดูว่าจอบอกได้ไหม
+     เห็น: โค้ดอยู่ในแท็บ **Python**
+
+  3. ใน **BENTO Scene** แถบบน กด **เปลี่ยนระบบ**
+
+     <img src="../../slides/img/steps/s14/s14-st-mis-03.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 3" width="640">
+
+     เห็น: รายการระบบ
+
+  4. ใน **BENTO Scene** รายการระบบ คลิกระบบของตัวอย่าง
+
+     <img src="../../slides/img/steps/s14/s14-st-mis-04.webp" alt="รายการระบบ (ในภาพเลือกถังน้ำเล็ก) เลข 4" width="624">
+
+     เห็น: ฉากของระบบนั้น
+
+  5. ใน **BENTO Scene** แผงซ้าย **ต่อบอร์ด** กดไอคอนคัดลอกข้างกล่อง 5 บรรทัด
+
+     <img src="../../slides/img/steps/s14/s14-st-mis-05.webp" alt="กล่อง 5 บรรทัดในแผง ต่อบอร์ด ปุ่มคัดลอกมุมขวา เลข 5" width="432">
+
+     เห็น: ได้ 5 บรรทัด `BROKER` ถึง `PREFIX` ในคลิปบอร์ด
+
+  6. ใน **BENTO IDE** ลากเลือกบรรทัด 1–6 (`SCENE_IP = ""` ถึง `PREFIX = "…"`)
+
+     <img src="../../slides/img/steps/s14/s14-st-mis-06.webp" alt="หกบรรทัดแรกถูกเลือกเป็นแถบสี เลข 6" width="640">
+
+     เห็น: 6 บรรทัดเป็นแถบสี
+
+  7. ใน **BENTO IDE** กด **⌘V** (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 5
+
+     <img src="../../slides/img/steps/s14/s14-st-mis-07.webp" alt="ห้าบรรทัดหลังวาง ที่อยู่ปิดด้วยกล่องทึบ เลข 7" width="640">
+
+     เห็น: บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว
+
+  8. ใน **BENTO IDE** เหนือโค้ด กด **Run on Emulator** <!-- emu-ok: Scene mode-1 teaching -->
+
+     <img src="../../slides/img/steps/s14/s14-st-mis-08.webp" alt="ปุ่มรันบน Emulator เหนือโค้ด เลข 8" width="640">
+
+     เห็น: จอตัวอย่างขึ้นใน Emulator
+
+  9. ใน **BENTO IDE** แผง **OUTLINE** ขวา คลิก `on_meter_comm()` (ภารกิจของแถวเรา)
+
+     <img src="../../slides/img/steps/s14/s14-st-mis-09.webp" alt="on_meter_comm ในแผง OUTLINE เลข 9" width="418">
+
+     เห็น: โค้ดกระโดดไปฟังก์ชันนั้น
+
+  10. ใน **BENTO Scene** แถบบน กด **แผงช่าง**
+
+      <img src="../../slides/img/steps/s14/s14-st-mis-10.webp" alt="ปุ่ม แผงช่าง เลข 10" width="480">
+
+      เห็น: แผงขวาล่างเปิด
+
+  11. ใน **BENTO Scene** แผงขวาล่าง กดแท็บ **ภารกิจ**
+
+      <img src="../../slides/img/steps/s14/s14-st-mis-11.webp" alt="แท็บ ภารกิจ เลข 11" width="504">
+
+      เห็น: รายการภารกิจ
+
+  12. ใน **BENTO Scene** ที่ภารกิจของแถวเรา กด **เริ่ม**
+
+      <img src="../../slides/img/steps/s14/s14-st-mis-12.webp" alt="ปุ่ม เริ่ม ท้ายแถวภารกิจ เลข 12" width="504">
+
+      เห็น: เหตุขัดข้องเกิดในฉาก
+
+  13. ในจอ **Emulator** ดูตอนของพัง
+
+      <img src="../../slides/img/steps/s14/s14-st-mis-13.webp" alt="ตัวอย่างจอที่บอกว่าข้อมูลขาด (ภาพจาก Emulator) เลข 13" width="470">
+
+      เห็น: บอกว่าข้อมูลขาดหรือไม่ทราบ ไม่ใช่ 0
+
+  14. ใน **BENTO Scene** การ์ดภารกิจ อ่านผล
+
+      <img src="../../slides/img/steps/s14/s14-st-mis-14.webp" alt="การ์ดผลภารกิจ เลข 14" width="523">
+
+      เห็น: **ผ่าน** **ไม่ผ่าน** หรือ **ยังตัดสินไม่ได้**
+
+  15. ใน **BENTO Scene** (ไม่มีแถวตรง) แท็บ **เหตุขัดข้อง** แถว **เซนเซอร์หยุดส่ง** กด **หยุดส่งข้อมูล**
+
+      <img src="../../slides/img/steps/s14/s14-st-mis-15.webp" alt="ปุ่ม หยุดส่งข้อมูล เลข 15" width="540">
+
+      เห็น: จอต้องบอกว่าข้อมูลขาด
+
+  <img src="../../slides/img/steps/s14/s14-crop-failsafe-code.webp" alt="โค้ด on_fail_safe_soil คืนค่า soil_stale ในกรอบเลข 2" width="640">
+
+  *กรอบ ② `on_fail_safe_soil()` คืนค่า `soil_stale()` (ภาพจาก Scene 0.6.9 รุ่นเก่า เลขบรรทัด 1014 ไม่ตรงกับปัจจุบัน ใช้เลขในข้อ 3)*
+
 - **ควรเห็น:** การ์ดภารกิจสรุปผลอย่างใดอย่างหนึ่ง: **ผ่าน**, **ไม่ผ่าน** หรือ **ยังตัดสินไม่ได้** ผลของภารกิจกลุ่มนี้ โค้ชเฉลยบนจอ
 - **บอร์ดมีปัญหา:** ไม่กระทบขั้นนี้ ภารกิจตัดสินบน Emulator อยู่แล้ว
 - **ผ่านเมื่อ:** ภาพผลภารกิจ และภาพจอตอนข้อมูลขาด พร้อมบอกว่าจอรู้ได้อย่างไรว่าเซนเซอร์เงียบ
@@ -451,31 +1167,95 @@
 ### เพิ่มกุญแจที่อยู่ใน Secure Core (ความสามารถเพิ่มเติม ไม่บังคับ)
 - **เป้า:** Eva Kit พิสูจน์ตัวเองกับ Scene ด้วยใบรับรองของบอร์ดเอง (mTLS) และกุญแจลับไม่ออกจาก Secure Core (`CM33_S`) ของชิป
 - **ใช้จริงที่ไหน:** บอร์ดที่ไม่มีใบรับรองของตัวเองจะถูกปฏิเสธตั้งแต่ตอนต่อ ไม่ใช่แค่ถูกจับได้ทีหลัง
-- **ทำ:**
-  1. Scene: กด **ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย** ที่ช่อง **โหมด TLS ของโบรกเกอร์** เลือก **mTLS: อุปกรณ์ต้องมีใบรับรอง** แล้วกด **บันทึกและเริ่มโบรกเกอร์ใหม่** (บอร์ดที่ต่ออยู่หลุดครู่หนึ่งแล้วต่อกลับเอง)
+- **ทำ:** ทำพร้อมผู้สอน `mqtt.enrol()` บันทึกใบรับรองลง Secure Core ของ Eva Kit
 
-     <img src="../../slides/img/steps/s14/s14-crop-tls-mode.webp" alt="กลุ่มโหมด TLS ของโบรกเกอร์ มีตัวเลือก mTLS อุปกรณ์ต้องมีใบรับรอง" width="640">
+  1. ใน **BENTO Scene** มุมขวาบน กด **ตั้งค่า**
 
-     *กรอบเลข 2 คือช่อง **โหมด** ขั้นนี้เลือก **mTLS** (ตัวล่างสุด) ภาพจาก BENTO Scene 0.6.9*
+     <img src="../../slides/img/steps/s14/s14-st-sec-01.webp" alt="ปุ่ม ตั้งค่า มุมขวาบนของ Scene เลข 1" width="540">
 
-  2. Eva Kit ที่จับคู่แล้ว: ที่ TERMINAL เรียก `mqtt.enrol()` เพื่อขอใบรับรอง ทำพร้อมผู้สอนเท่านั้น เพราะคำสั่งนี้บันทึกใบรับรองลง Secure Core ของ Eva Kit
+     เห็น: หน้าต่าง **ตั้งค่า**
 
-     <img src="../../slides/img/guide/w50_enrol_card_073_th.webp" alt="หน้าการรับบอร์ดเข้าระบบ ลายนิ้วมือ CA คำขอที่รออยู่ และใบรับรองที่ออกแล้ว" width="420">
+  2. ใน **BENTO Scene** เมนูซ้ายของหน้าต่าง กด **ความปลอดภัย**
 
-     *หน้า **การรับบอร์ดเข้าระบบ**: ลายนิ้วมือ CA อยู่บน คำขอที่รออยู่อยู่กลาง (ภาพจำลองของ Scene 0.7.3 บอร์ดสมมติ)*
+     <img src="../../slides/img/steps/s14/s14-st-sec-02.webp" alt="เมนู ความปลอดภัย ใต้ การเชื่อมต่อ เลข 2" width="492">
 
-  3. การ์ดคำขอขึ้นที่ **ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย** หัวข้อ **การรับบอร์ดเข้าระบบ** ใต้ **คำขอที่รออยู่** (คำขอรอได้ 10 นาที)
-  4. เทียบลายนิ้วมือ CA ของ Scene และลายนิ้วมือกุญแจของบอร์ด กับหน้า **Secure Core Security** บนจอ Eva Kit (เปิดจากเมนูของบอร์ด) ทีละกลุ่ม ถ้าต่างกลุ่มไหน กด **ไม่รับ**
-  5. ช่อง **ระดับกุญแจ** เลือกพร้อมผู้สอน ตรงกันทุกกลุ่มแล้วกด **รับเข้า** แล้วใส่รหัสลับของเจ้าของเมื่อ Scene ถาม จากนั้นรันไฟล์ทาง A ของคาบ 5 ใหม่
+     เห็น: หน้า **ความปลอดภัย**
 
-     <img src="../../slides/img/steps/s14/s14-crop-enrol-request.webp" alt="การ์ดคำขอ มีลายนิ้วมือกุญแจ ระดับกุญแจ ปุ่มรับเข้าและไม่รับ" width="480">
+  3. ใน **BENTO Scene** ที่ **โหมด TLS ของโบรกเกอร์** เลือก **mTLS: อุปกรณ์ต้องมีใบรับรอง**
 
-     *การ์ดคำขอ: เทียบลายนิ้วมือทีละกลุ่ม เลือก **ระดับกุญแจ** แล้วกด **รับเข้า** หรือ **ไม่รับ** (บอร์ดในภาพเป็นบอร์ดสมมติ)*
+     <img src="../../slides/img/steps/s14/s14-st-sec-03.webp" alt="ตัวเลือก mTLS เลข 3" width="640">
 
-- **ควรเห็น:** ข้อ 3 การ์ดคำขอของ Eva Kit ขึ้นใต้ **คำขอที่รออยู่** ข้อ 5 แถวของ Eva Kit ขึ้นว่ายืนยันแล้ว (ผลบนจอโค้ชเฉลย)
-- **บอร์ดมีปัญหา:** ข้อ 2–5 ต้องใช้ Eva Kit กับผู้สอน ถ้าไม่มี ให้อ่านหน้า **การรับบอร์ดเข้าระบบ** จากภาพในสไลด์ (ภาพจำลองจากโค้ดหน้าจอของ Scene 0.7.3 บอร์ดในภาพเป็นบอร์ดสมมติ) แล้วตอบว่าลายนิ้วมือสองกลุ่มต้องตรงกันเพื่ออะไร
+     เห็น: ตัวเลือก mTLS ถูกเลือก
+
+     หลังเปิด mTLS บอร์ดที่ยังไม่ enrol ถูกปฏิเสธ (`tls: this Scene needs a client certificate; run mqtt.enrol() first`) เป็นเรื่องปกติ ทำขั้น 5 ต่อ
+
+  4. ใน **BENTO Scene** กด **บันทึกและเริ่มโบรกเกอร์ใหม่**
+
+     <img src="../../slides/img/steps/s14/s14-st-sec-04.webp" alt="ปุ่ม บันทึกและเริ่มโบรกเกอร์ใหม่ เลข 4" width="640">
+
+     เห็น: บอร์ดหลุดครู่หนึ่งแล้วต่อกลับ
+
+  5. ใน **BENTO IDE** ช่อง TERMINAL พิมพ์ `mqtt.enrol()` แล้ว Enter (ทำพร้อมผู้สอน)
+
+     <img src="../../slides/img/steps/s14/s14-st-sec-05.webp" alt="บรรทัดพิมพ์ใน TERMINAL เลข 5" width="640">
+
+     เห็น: บอร์ดส่งคำขอใบรับรอง
+
+  6. ใน **BENTO Scene** เลื่อนลงถึง **การรับบอร์ดเข้าระบบ**
+
+     <img src="../../slides/img/steps/s14/s14-st-sec-06.webp" alt="หัวข้อ การรับบอร์ดเข้าระบบ (ภาพจำลอง) เลข 6" width="500">
+
+     เห็น: การ์ดใต้ **คำขอที่รออยู่** (รอ 10 นาที)
+
+  7. ที่จอ **Eva Kit** เมนูของบอร์ด เปิดหน้า **Secure Core Security**
+
+     <img src="../../slides/img/steps/s14/s14-st-sec-07.webp" alt="ลายนิ้วมือ CA ที่ต้องตรงกับจอบอร์ด (จอบอร์ดไม่อยู่ในภาพ) เลข 7" width="500">
+
+     เห็น: ลายนิ้วมือ CA และกุญแจของบอร์ด
+
+  8. ใน **BENTO Scene** การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม
+
+     <img src="../../slides/img/steps/s14/s14-st-sec-08.webp" alt="ลายนิ้วมือกุญแจในการ์ดคำขอ เลข 8" width="500">
+
+     เห็น: ต่างกลุ่มไหน กด **ไม่รับ**
+
+  9. ใน **BENTO Scene** การ์ดเดิม ที่ **ระดับกุญแจ** เลือกพร้อมผู้สอน
+
+     <img src="../../slides/img/steps/s14/s14-st-sec-09.webp" alt="ช่อง ระดับกุญแจ เลข 9" width="500">
+
+     เห็น: วงกลมหน้าระดับถูกเลือก
+
+  10. ใน **BENTO Scene** ตรงทุกกลุ่มแล้ว กด **รับเข้า**
+
+      <img src="../../slides/img/steps/s14/s14-st-sec-10.webp" alt="ปุ่ม รับเข้า เลข 10" width="500">
+
+      เห็น: Scene ถามรหัสลับ
+
+  11. ใน **BENTO Scene** หน้าต่างยืนยัน พิมพ์รหัสลับของเจ้าของ
+
+      <img src="../../slides/img/steps/s14/s14-st-sec-11.webp" alt="ช่องรหัสลับ (ภาพจากเรื่อง Modbus) เลข 11" width="372">
+
+      เห็น: รหัสขึ้นเป็นจุด
+
+  12. ใน **BENTO Scene** หน้าต่างเดียวกัน กด **ยืนยัน**
+
+      <img src="../../slides/img/steps/s14/s14-st-sec-12.webp" alt="ปุ่ม ยืนยัน (ภาพจากเรื่อง Modbus) เลข 12" width="372">
+
+      เห็น: แถว Eva Kit ขึ้นว่ายืนยันแล้ว
+
+  13. ใน **BENTO IDE** แถบซ้ายบน กด **Program to Device**
+
+      <img src="../../slides/img/steps/s14/s14-st-sec-13.webp" alt="ปุ่ม Program to Device เลข 13" width="640">
+
+      เห็น: ไฟล์ทาง A ของคาบ 5 ต่อกลับได้
+
+<img src="../../slides/img/guide/w50_enrol_card_073_th.webp" alt="หน้าการรับบอร์ดเข้าระบบ ลายนิ้วมือ CA คำขอที่รออยู่ และใบรับรองที่ออกแล้ว" width="420">
+
+*หน้า **การรับบอร์ดเข้าระบบ** (ภาพจำลองของ Scene 0.7.3 บอร์ดสมมติ)*
+
+- **ควรเห็น:** ขั้น 6 การ์ดคำขอของ Eva Kit ขึ้นใต้ **คำขอที่รออยู่** ขั้น 12 แถวของ Eva Kit ขึ้นว่ายืนยันแล้ว (ผลบนจอโค้ชเฉลย)
+- **บอร์ดมีปัญหา:** ขั้น 5–13 ต้องใช้ Eva Kit กับผู้สอน ถ้าไม่มี ให้อ่านหน้า **การรับบอร์ดเข้าระบบ** จากภาพในสไลด์ (ภาพจำลองจากโค้ดหน้าจอของ Scene 0.7.3 บอร์ดในภาพเป็นบอร์ดสมมติ) แล้วตอบว่าลายนิ้วมือสองกลุ่มต้องตรงกันเพื่ออะไร
 - **ผ่านเมื่อ:** แถวของ Eva Kit ใน Scene ขึ้นว่ายืนยันแล้ว และบอกโค้ชได้ว่าทำไมบอร์ดที่ไม่มีใบรับรองถูกปฏิเสธตั้งแต่ handshake
-- **ถ้าไม่เห็นแบบนี้:** หลังขั้น 1 TERMINAL ขึ้น `tls: this Scene needs a client certificate; run mqtt.enrol() first` เป็นเรื่องปกติของบอร์ดที่ยังไม่ enrol ทำขั้น 2 ต่อ
 - **ระวัง:** บอร์ดของห้องเปิด debug port ไว้ ปิดแล้วย้อนกลับไม่ได้ ห้ามปิด
 
 ### การบ้าน
