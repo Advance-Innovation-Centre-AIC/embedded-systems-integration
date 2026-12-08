@@ -276,6 +276,12 @@ Embedded Systems Integration คาบ 12 จาก 15
 
 ## กิจกรรม 1 เปิดแอปของฉันในโหมดทดลอง
 
+<p style="font-size:.74em"><b>เปิด</b> ถ้ายังมี <code>my-app</code> กับ <code>http.server</code> จากคาบ 11 ใช้ต่อได้ ไม่งั้น ก. คัดลอก <code>app-template</code> เปลี่ยนชื่อสำเนาเป็น <code>my-app</code> ข. เปิด Terminal (Windows: Command Prompt) ในโฟลเดอร์นั้น ค. รัน <code>python3 -m http.server 8000</code> ค้างไว้</p>
+
+---
+
+## กิจกรรม 1 เปิดแอปของฉันในโหมดทดลอง (ต่อ)
+
 <div class="play">
 <div>
 <div class="duo">
@@ -285,7 +291,6 @@ Embedded Systems Integration คาบ 12 จาก 15
 <div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส ขนาดมือถือ เลขในภาพตรงกับขั้นทางขวา (ขั้น 2–3 ไม่มีในภาพ)</div>
 </div>
 <div>
-<p style="font-size:.74em"><b>เปิด</b> ถ้ายังมี <code>my-app</code> กับ <code>http.server</code> จากคาบ 11 ใช้ต่อได้ ไม่งั้น ก. คัดลอก <code>app-template</code> เปลี่ยนชื่อสำเนาเป็น <code>my-app</code> ข. เปิด Terminal (Windows: Command Prompt) ในโฟลเดอร์นั้น ค. รัน <code>python3 -m http.server 8000</code> ค้างไว้</p>
 <div class="think" style="margin-top:0"><b>ทาย</b> ก่อนเปิด แอปที่ยังไม่ต่อบอร์ดเลยจะโชว์ตัวเลขไหม ถ้าโชว์ จะบอกเราอย่างไรว่าเป็นเลขปลอม</div>
 <ol class="steps" style="font-size:.74em">
 <li><span><b>รัน</b> เปิด Chrome พิมพ์ <code>http://localhost:8000/?mode=demo</code> ในช่องที่อยู่</span></li>
@@ -296,6 +301,10 @@ Embedded Systems Integration คาบ 12 จาก 15
 <div class="see"><b>ควรเห็น</b> ชื่อและหน่วยของหน้างานตัวเอง ป้าย "โหมดทดลอง" และบรรทัดท้ายหน้าตรงกับตารางใน dt-4 <b>ไม่มีบอร์ด</b> ทำได้เลย กิจกรรมนี้ไม่ใช้บอร์ด</div>
 </div>
 </div>
+
+---
+
+## กิจกรรม 1 เปิดแอปของฉันในโหมดทดลอง (ต่อ 2)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① หน้าว่าง แปลว่าเปิดด้วย <code>file://</code> ② แก้แล้วไม่เปลี่ยน กด Shift+โหลดใหม่ (เบราว์เซอร์เก็บไฟล์เก่า) ③ ดู F12 › Console ④ Windows ใช้ <code>py -m http.server 8000</code></div>
 
@@ -437,6 +446,10 @@ const CONFIG = {
 
 <p style="font-size:.7em;margin:.1em 0">บอร์ดคุยกับ broker ทาง TCP แต่เบราว์เซอร์คุยได้แค่ WebSocket จึงต่อที่พอร์ต MQTT บวก 6200 ทาง <code>/mqtt</code> reTerminal ฟังหัวข้อของ Eva Kit ตรง ๆ ไม่ได้ แอปบนโน้ตบุ๊ก Scene จึงส่งสำเนาให้ที่ <code>dev/ret-07/in/eva</code></p>
 
+---
+
+## แอปก็เป็นแค่ผู้รับอีกคนของ broker เดียวกัน (ต่อ)
+
 <h3 style="font-size:.8em">ต่อได้ 4 ทาง ยิ่งไกล ยิ่งมีคนอ่านได้มาก</h3>
 
 <div class="cards anim-in" style="font-size:.78em">
@@ -475,6 +488,10 @@ const CONFIG = {
 </div>
 </div>
 
+---
+
+## ลองเล่น: อ่านพอร์ต WebSocket แล้วดูป้ายบนหัวแอป (ต่อ)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เปิด Scene แล้วป้ายยังเป็น "หลุด กำลังต่อใหม่..." แปลว่าพอร์ตใน <code>url</code> ยังเป็นค่าเดิมของแม่แบบ (<code>app.js</code> บรรทัด 54) แก้ในกิจกรรม 2 ขั้น 1 เลขพอร์ตของเครื่องเราไม่ตรงกับในภาพเป็นเรื่องปกติ</div>
 
 ---
@@ -506,6 +523,10 @@ const CONFIG = {
 <div class="see"><b>ควรเห็น</b> ในกิจกรรม 2 หัวข้อของ Eva Kit ตรงกับท้ายแอปทุกตัวอักษร ค่าจึงขึ้นจอ ต่างแม้ตัวเดียว แอปเงียบ ไม่มีใครเตือน</div>
 </div>
 </div>
+
+---
+
+## JSON จากเน็ต ตรวจก่อนใช้ทุกครั้ง (ต่อ)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่เห็นแผง <b>ข้อความ MQTT</b> แปลว่ายังไม่ได้เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน</div>
 
@@ -563,11 +584,20 @@ const CONFIG = {
 <ol class="steps" style="font-size:.72em">
 <li><span>เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank"><code>aiot-s04-13-confirm-before-acting</code></a> แล้วกด <b>Open in Python</b> ถ้าขึ้นหน้าเลือกบอร์ด เลือก <b>PSoC Edge Eval Kit</b><br>กด <b>▶ Run on Emulator</b> (เดโมรัน 30 วินาที)</span></li>
 <li><span>คลิก <b>เปิดพัดลม</b> บนจอจำลอง อ่านกล่องยืนยันทางขวา: <b>ยืนยัน เปิด</b> และ <b>พัดลมจะเริ่มหมุนทันที</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ)
+
+<div class="play" style="display:block">
+<ol class="steps" style="font-size:.72em;counter-reset:st 2">
 <li><span>คลิก <b>ปิดพัดลม</b> กล่องเปลี่ยนเป็น <b>ยืนยัน ปิด</b> แต่บรรทัด <b>ตอนนี้: พัดลมปิดอยู่</b> ยังไม่เปลี่ยน</span></li>
 <li><span>ปุ่ม <b>ตกลง</b> ในกล่องคือจุดเดียวที่สั่งจริง (บน BENTO Emulator ตอนนี้ปุ่มนี้ยังไม่ส่งเหตุการณ์ให้โค้ด บรรทัด ตอนนี้ จึงไม่เปลี่ยน)<br>อ่านในโค้ดบรรทัด 79–86 ว่ากิ่ง <code>mb.id()</code> เปลี่ยนบรรทัดนี้อย่างไร (ตาราง <code>ACTION</code> อยู่บรรทัด 61–62)</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> คลิกปุ่มซ้ายกี่ครั้งก็แค่เปลี่ยนข้อความในกล่อง ยังไม่สั่งอะไร แม่แบบแอปของเราใช้หน้าต่างยืนยันแบบเดียวกันก่อนส่งรับทราบ</div>
-</div>
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เดโมหยุดเองหลัง 30 วินาที ถ้าจอนิ่งแล้วปุ่มไม่ตอบ ให้กด <b>▶ Run on Emulator</b> ใหม่</div>
@@ -594,6 +624,10 @@ const CONFIG = {
 </div>
 
 <div class="warn">หยุดฉุกเฉินและอินเตอร์ล็อกอยู่ที่ตัวเครื่องเสมอ ดูหัวจอป้อมยาม: "รีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น"</div>
+
+---
+
+## ของจริงในแอป: คำสั่งเดียว ผลได้สามแบบ และสั่งอะไรได้จากมือถือ (ต่อ)
 
 <div class="try" style="font-size:.7em"><b>อ่านเอง ใน Emulator</b> <code>hmi-security-scene-basic</code> บรรทัด 162 (ป้ายหัวจอ) และ <code>hmi-home-ui-scene-mid</code> บรรทัด 550 <code>CONFIRM_MS = 60000</code> คำสั่งเสียงรอยืนยัน ส่วน <code>hmi-home-ui-scene-pro</code> เป็นของ Dev Kit อ่านใน Emulator เท่านั้น</div>
 
@@ -637,6 +671,10 @@ const CONFIG = {
 <div class="see"><b>ควรเห็น</b> ป้ายหัวแอปเป็น <b>ต่อแล้ว</b> ช่อง เว็บ และ อุปกรณ์ เพิ่มขึ้น 1 การ์ดขึ้น "ยังไม่มีข้อมูล" จนกว่าจะมีค่าแรก</div>
 </div>
 </div>
+
+---
+
+## กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene (ต่อ)
 
 <div class="hasb"><b>ถ้ามีบอร์ด</b> <b>Eva Kit:</b> รัน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank"><code>s11_eva_field_node.py</code></a> จนป้ายบนจอบอร์ดเปลี่ยนจาก SIM เป็น LIVE (ตามกิจกรรม 2 คาบ 11) หมุนลูกบิดดูตัวเลขบนแอปเปลี่ยนตาม แล้ว <b>Eva Kit:</b> ถอดสายแล้วดูแอป ควรเห็นตัวเลขตรงกับจอ Eva Kit หลังบอร์ดส่งรอบถัดไป และถอดสายแล้วการ์ดจางลง ขึ้น "ขาดการติดต่อ" เมื่อเงียบเกิน <code>STALE_S</code></div>
 
@@ -797,6 +835,10 @@ clearTimeout(S.pending.timer);
 </div>
 </div>
 
+---
+
+## งานรวม: เปิดแอปบนมือถือจริงของผู้จัดการ (ต่อ)
+
 <div class="ifnot" style="font-size:.62em"><b>ถ้าไม่เห็นแบบนี้:</b> ① มือถือเปิดหน้าไม่ขึ้น: อยู่คนละ Wi-Fi หรือ firewall ของโน้ตบุ๊กกันพอร์ต 8000 ② หน้าขึ้นแต่ป้ายไม่เป็น ต่อแล้ว: พิมพ์รหัสผ่านในแอปบนมือถืออีกครั้ง ③ มือถือติดตั้งเป็นแอปไม่ได้ เป็นเรื่องปกติของ <code>http://&lt;IP&gt;</code> ติดตั้งบนโน้ตบุ๊กที่ localhost ④ เสร็จแล้วกด Ctrl+C ในหน้าต่างที่รัน <code>http.server</code> ระหว่างที่รันอยู่ คนใน Wi-Fi เดียวกันเปิดโฟลเดอร์ <code>my-app</code> ได้ ส่งภาพจอมือถือ: ปิดทึบ IP ชื่อ Wi-Fi และชื่อผู้ใช้ก่อน</div>
 
 ---
@@ -853,6 +895,10 @@ clearTimeout(S.pending.timer);
 </div>
 </div>
 
+---
+
+## งานรวม ทาง A: สะพานของ Scene ไป broker ภายนอก (ต่อ)
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีค่า หัวข้อต้องขึ้นต้น <code>bento/&lt;รหัสกลุ่ม&gt;/</code> มือถือเปิดหน้าแอปได้แต่ต่อ broker ไม่ได้ ดูว่า <code>url</code> ขึ้นต้นด้วย <code>wss://</code></div>
 
 ---
@@ -877,6 +923,10 @@ clearTimeout(S.pending.timer);
 ## สนามของฉัน: ให้แอปแสดงค่าที่ภารกิจใช้ตัดสิน และผสมจริง + จำลอง ขั้น A
 
 <div class="quest"><b class="lv">หน้างานของกลุ่ม</b> แอปแสดงหัวข้อที่ภารกิจของกลุ่มใช้ตัดสิน<br><b>ทำ:</b> ① อ่าน <code>on_&lt;id&gt;()</code> ว่าใช้หัวข้อไหน แล้วหาแถวนั้นในแผง <b>ข้อความ MQTT</b> (เปิดสวิตช์ <b>แผงช่าง</b> ก่อน) ② ใน <code>app.js</code> บรรทัด 47 ใส่ <code>SCENE_TOPICS: ["machine_control/press/state"],</code> (ใส่คำนำหน้าด้วย) แล้วบันทึกไฟล์ ③ โหลดแอป <code>?mode=scene</code> ใหม่ ดูส่วน <b>หน้างาน (ไม่บังคับ)</b> ④ ใน Scene แผง <b>เหตุขัดข้อง</b> แท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> ดูว่าค่าเปลี่ยนตอนไหน<br><b>ผ่านเมื่อ:</b> ภาพแอปที่ขึ้นหัวข้อของภารกิจ และบอกได้ว่าค่าไหนที่ภารกิจใช้ตัดสิน</div>
+
+---
+
+## สนามของฉัน: ให้แอปแสดงค่าที่ภารกิจใช้ตัดสิน และผสมจริง + จำลอง ขั้น A (ต่อ)
 
 <div class="shot"><img src="img/course/myscene-s12-app.webp" alt="เลข 1 แอปคาบ 12 ส่วนหน้างาน บรรทัด machine_control/press/state พร้อมข้อมูล เลข 2 แถวเดียวกันในแผงข้อความ MQTT ของ Scene" style="max-height:150px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.6.9 ① ส่วนหน้างานของแอป ② แถวเดียวกันในแผงข้อความ MQTT</div>
