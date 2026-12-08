@@ -402,6 +402,222 @@
 
 - **อ่านต่อ:** [ผสมจริง + จำลอง](../../tracks/HYBRID_th.md)
 
+### ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ)
+
+สำหรับ Eva Kit (ลองแล้วจริง) ภารกิจยังตัดสินบน Emulator ปุ่ม **จับคู่ BENTO IDE** ช่วยเฉพาะ Emulator ไม่ใช่บอร์ดจริง โน้ตบุ๊กกับบอร์ดอยู่ Wi-Fi เดียวกัน (บอร์ดยังไม่เคยต่อ Wi-Fi ดู [คาบ 5](../s05-mqtt-mqtts/README.md)) โหลดไฟล์ [`esi-board-live.bentoscene`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene) ก่อน · มี reTerminal ใช้ขั้นใน [คาบ 10](../s10-scene-missions/README.md#real-board) · บทบาท **เกตเวย์** ใช้ไม่ได้ Scene จะตัดการเชื่อมต่อบอร์ด
+
+#### ก: เปิดระบบ แล้วแชร์ในเครือข่าย
+
+**1.** ใน **BENTO Scene** แถบบน กด **ไฟล์**
+
+<img src="../../slides/img/steps/s10/rb-01.webp" alt="เลข 1 ปุ่ม ไฟล์ บนแถบบน" width="560">
+
+**2.** ใน **BENTO Scene** หน้าต่างเลือกไฟล์ เลือก `esi-board-live.bentoscene` กด **Open**
+
+<img src="../../slides/img/steps/s10/rb-02.webp" alt="เลข 2 ปุ่ม Open" width="560">
+
+- **ควรเห็น:** ระบบชื่อ บอร์ดจริงในซีน มีชิ้น Eva Kit และ reTerminal
+
+**3.** ใน **BENTO Scene** แผงซ้าย กล่องเหลือง กด **ตั้งค่าความปลอดภัย**
+
+<img src="../../slides/img/steps/s10/rb-03.webp" alt="เลข 3 ลิงก์ ตั้งค่าความปลอดภัย" width="560">
+
+**4.** ใน **BENTO Scene** หน้าตั้งค่า รายการซ้าย กด **เครือข่าย**
+
+<img src="../../slides/img/steps/s10/rb-04.webp" alt="เลข 4 แท็บ เครือข่าย" width="560">
+
+- **ควรเห็น:** หน้า ความปลอดภัย แล้วหน้า เครือข่าย
+
+**5.** ใน **BENTO Scene** หน้าตั้งค่า เลื่อนลง เลือก **ทุกเครื่องในเครือข่าย**
+
+<img src="../../slides/img/steps/s10/rb-05.webp" alt="เลข 5 ตัวเลือก ทุกเครื่องในเครือข่าย" width="560">
+
+**6.** ใน **BENTO Scene** หน้าตั้งค่า กด **บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่**
+
+<img src="../../slides/img/steps/s10/rb-06.webp" alt="เลข 6 ปุ่มบันทึกและเริ่มใหม่" width="560">
+
+- **ควรเห็น:** ตัวเลือก ทุกเครื่องในเครือข่าย ถูกเลือก แล้วมีกล่องให้ตั้งรหัสลับ
+
+**7.** ใน **BENTO Scene** กล่องกลางจอ ช่อง **รหัสลับ** พิมพ์รหัสลับของเรา (12 ตัวขึ้นไป)
+
+<img src="../../slides/img/steps/s10/rb-07.webp" alt="เลข 7 ช่องรหัสลับ" width="560">
+
+**8.** ใน **BENTO Scene** ช่อง **พิมพ์ซ้ำ** พิมพ์รหัสเดิมอีกครั้ง
+
+<img src="../../slides/img/steps/s10/rb-08.webp" alt="เลข 8 ช่องพิมพ์ซ้ำ" width="560">
+
+**9.** ใน **BENTO Scene** กล่องเดียวกัน กด **ตั้งรหัสลับและล็อกเลย**
+
+<img src="../../slides/img/steps/s10/rb-09.webp" alt="เลข 9 ปุ่ม ตั้งรหัสลับและล็อกเลย" width="560">
+
+- **ควรเห็น:** กล่อง แชร์ในเครือข่ายนี้เลยไหม
+
+**10.** ใน **BENTO Scene** กล่องกลางจอ กด **แชร์ตอนนี้**
+
+<img src="../../slides/img/steps/s10/rb-10.webp" alt="เลข 10 ปุ่ม แชร์ตอนนี้" width="560">
+
+**11.** ใน **BENTO Scene** หน้าตั้งค่า มุมขวาบน กด **×**
+
+<img src="../../slides/img/steps/s10/rb-11.webp" alt="เลข 11 ปุ่มปิดหน้าตั้งค่า" width="560">
+
+- **ควรเห็น:** แถบบนขึ้น แชร์แล้ว · เฉพาะที่จับคู่
+
+#### ข: จับคู่บอร์ด
+
+**12.** ใน **BENTO Scene** แถบบน กด **แชร์แล้ว · เฉพาะที่จับคู่**
+
+<img src="../../slides/img/steps/s10/rb-12.webp" alt="เลข 12 ป้าย แชร์แล้ว" width="560">
+
+**13.** ใน **BENTO Scene** กล่อง แชร์และจับคู่ กด **จับคู่บอร์ด**
+
+<img src="../../slides/img/steps/s10/rb-13.webp" alt="เลข 13 ปุ่ม จับคู่บอร์ด" width="560">
+
+- **ควรเห็น:** กล่อง จับคู่บอร์ด
+
+**14.** ใน **BENTO Scene** ช่อง **ชื่อบอร์ด** พิมพ์ `bento-eva-board` (ต้องตรงกับ `CLIENT` ในโปรแกรม)
+
+<img src="../../slides/img/steps/s10/rb-14.webp" alt="เลข 14 ช่องชื่อบอร์ด" width="560">
+
+**15.** ใน **BENTO Scene** ช่อง **บทบาท** เลือก **ผู้ควบคุม (สั่งงานได้)**
+
+<img src="../../slides/img/steps/s10/rb-15.webp" alt="เลข 15 ช่องบทบาทเลือกผู้ควบคุม" width="560">
+
+- **ควรเห็น:** ชื่อ bento-eva-board บทบาท ผู้ควบคุม
+
+**16.** ใน **BENTO Scene** กรอบหัวข้อ ติ๊ก `esi/eva1/state`
+
+<img src="../../slides/img/steps/s10/rb-16.webp" alt="เลข 16 ช่องติ๊กหัวข้อของบอร์ด" width="560">
+
+**17.** ใน **BENTO Scene** มุมล่างของกล่อง กด **สร้างรหัส**
+
+<img src="../../slides/img/steps/s10/rb-17.webp" alt="เลข 17 ปุ่ม สร้างรหัส" width="560">
+
+- **ควรเห็น:** รหัสใช้ครั้งเดียว กับเวลานับถอยหลัง 10 นาที ห้ามถ่ายหรือส่งต่อรหัส
+
+#### ค: เปิดโปรแกรมใน BENTO IDE
+
+**18.** ใน **BENTO IDE** หน้า Welcome กดการ์ด **PSoC Edge Eval Kit**
+
+<img src="../../slides/img/steps/s10/rb-18.webp" alt="เลข 18 การ์ด PSoC Edge Eval Kit" width="560">
+
+**19.** ใน **BENTO IDE** หน้า Welcome มุมขวาบน กด **×**
+
+<img src="../../slides/img/steps/s10/rb-19.webp" alt="เลข 19 ปุ่มปิด Welcome" width="560">
+
+- **ควรเห็น:** หน้าทำงานของ Eva Kit
+
+**20.** ใน **BENTO IDE** แถบเครื่องมือ กด **Examples**
+
+<img src="../../slides/img/steps/s10/rb-20.webp" alt="เลข 20 ปุ่ม Examples" width="560">
+
+**21.** ใน **BENTO IDE** ช่องค้นซ้ายบน พิมพ์ `esi-eva-board-to-scene`
+
+<img src="../../slides/img/steps/s10/rb-21.webp" alt="เลข 21 ช่องค้นตัวอย่าง" width="560">
+
+- **ควรเห็น:** การ์ดตัวอย่างเหลือใบเดียว
+
+**22.** ใน **BENTO IDE** กดการ์ด **Eva Kit ส่งค่าจริงขึ้น BENTO Scene**
+
+<img src="../../slides/img/steps/s10/rb-22.webp" alt="เลข 22 การ์ดตัวอย่าง" width="560">
+
+**23.** ใน **BENTO IDE** มุมล่างของกล่องตัวอย่าง กด **Open in Python**
+
+<img src="../../slides/img/steps/s10/rb-23.webp" alt="เลข 23 ปุ่ม Open in Python" width="560">
+
+- **ควรเห็น:** โค้ดเปิดในแท็บ Python บรรทัดแรกเป็น SCENE_IP
+
+#### ง: บอร์ดใส่รหัส
+
+**24.** ใน **BENTO IDE** เสียบสาย USB แล้วกด **Connect** มุมขวาบน
+
+<img src="../../slides/img/steps/s10/rb-24.webp" alt="เลข 24 ปุ่ม Connect" width="560">
+
+**25.** ใน **BENTO IDE** หน้าต่างของเบราว์เซอร์ เลือก **KitProg3 CMSIS-DAP**
+
+<img src="../../slides/img/steps/s10/rb-25.webp" alt="เลข 25 รายการ KitProg3" width="560">
+
+- **ควรเห็น:** รายการพอร์ตมี KitProg3 ถูกเลือก
+
+**26.** ใน **BENTO IDE** หน้าต่างเดียวกัน กด **Connect**
+
+<img src="../../slides/img/steps/s10/rb-26.webp" alt="เลข 26 ปุ่ม Connect ในหน้าต่าง" width="560">
+
+**27.** ใน **BENTO IDE** ช่องใต้ TERMINAL พิมพ์ `import mqtt` แล้ว Enter
+
+<img src="../../slides/img/steps/s10/rb-27.webp" alt="เลข 27 ช่องพิมพ์คำสั่ง import mqtt" width="560">
+
+- **ควรเห็น:** แถบบนขึ้น Connected และ TERMINAL รับคำสั่ง
+
+**28.** ใน **BENTO IDE** ช่องเดิม พิมพ์ `mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")` กด Enter
+
+<img src="../../slides/img/steps/s10/rb-28.webp" alt="เลข 28 ช่องพิมพ์คำสั่ง mqtt.pair ปิดรหัสและ IP" width="560">
+
+รหัสดูจากกล่องรหัสของข้อ 17 ส่วน IP ดูที่แผง **ต่อบอร์ด** ช่อง **IP เครื่องนี้**
+
+- **ควรเห็น:** Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม
+
+**29.** ใน **BENTO Scene** กล่อง บอร์ดขอเข้าร่วม ตรวจชื่อ แล้วกด **รับเข้า**
+
+<img src="../../slides/img/steps/s10/rb-29.webp" alt="เลข 29 ปุ่ม รับเข้า" width="560">
+
+TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
+
+<img src="../../slides/img/steps/s10/rb-pair-result.webp" alt="TERMINAL ขึ้น PAIR paired as bento-eva-board ปิด IP และรหัส" width="560">
+
+**30.** ใน **BENTO Scene** กล่องรหัส กด **เสร็จ**
+
+<img src="../../slides/img/steps/s10/rb-30.webp" alt="เลข 30 ปุ่ม เสร็จ" width="560">
+
+- **ควรเห็น:** กล่องปิด บอร์ดอยู่ในรายการบอร์ดของแผง ต่อบอร์ด
+
+#### จ: ใส่ 5 บรรทัด แล้วส่งลงบอร์ด
+
+**31.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กดไอคอนคัดลอกของกล่อง 5 บรรทัด (ไม่เห็นกล่อง ให้กาง **▸ วิธีต่อบอร์ดใหม่**)
+
+<img src="../../slides/img/steps/s10/rb-31.webp" alt="เลข 31 ไอคอนคัดลอก 5 บรรทัด" width="560">
+
+*ภาพใช้พอร์ต 18830 ของเครื่องทดลอง ของคุณมักเป็น 1883 ใช้ค่าจากเครื่องตัวเอง*
+
+**32.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "esi/"`
+
+<img src="../../slides/img/steps/s10/rb-32.webp" alt="เลข 32 บรรทัด 1 ถึง 6 ที่เลือก" width="560">
+
+- **ควรเห็น:** บรรทัด 1–6 ถูกเลือกครบ
+
+**33.** ใน **BENTO IDE** วาง 5 บรรทัดที่คัดลอกในข้อ 31 ทับ ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` และมี `PREFIX` บรรทัดเดียว
+
+<img src="../../slides/img/steps/s10/rb-33.webp" alt="เลข 33 5 บรรทัดที่วางแล้ว" width="560">
+
+<a id="ptd"></a>
+
+**34.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device**
+
+<img src="../../slides/img/steps/s10/rb-34.webp" alt="เลข 34 ปุ่ม Program to Device" width="560">
+
+- **ควรเห็น:** IDE ถามเรื่อง Replace หรือเริ่มส่งทันที
+
+**35.** ใน **BENTO IDE** กล่อง **Replace … on the board?** กด **Replace** (ขึ้นเมื่อบอร์ดมีโปรแกรมอยู่แล้ว ไม่ขึ้นก็ข้ามไปข้อ 36)
+
+<img src="../../slides/img/steps/s10/rb-35.webp" alt="เลข 35 ปุ่ม Replace" width="560">
+
+**36.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK**
+
+<img src="../../slides/img/steps/s10/rb-36.webp" alt="เลข 36 ปุ่ม OK ของ Upload Successful" width="560">
+
+- **ควรเห็น:** กล่องปิด โปรแกรมรันบนบอร์ดแล้ว
+
+**37.** ใน **BENTO Scene** ดูชิ้น **บอร์ด Eva Kit ของคุณ** แล้วเอียงบอร์ดจริง
+
+<img src="../../slides/img/steps/s10/rb-37.webp" alt="เลข 37 ชิ้นบอร์ด Eva Kit ที่ค่าตามบอร์ด" width="560">
+
+- **ควรเห็น:** บอร์ดในรายการมีจุดเขียว ค่าบนชิ้นเปลี่ยนตามบอร์ด (แผงซ้ายอาจยังขึ้น ต่อแล้ว รอค่าแรก ไม่ต้องรอ)
+
+**ถ้าไม่เห็นแบบนี้:** Scene ตัดการเชื่อมต่อ (ภาพล่าง) แปลว่าบทบาทหรือหัวข้อผิด จับคู่ใหม่ตั้งแต่ข้อ 13 โปรแกรมอื่น: ชื่อ = `CLIENT` และติ๊กหัวข้อที่โปรแกรมนั้นส่ง
+
+<img src="../../slides/img/steps/s10/rb-90.webp" alt="ข้อความของ Scene ว่าตัดการเชื่อมต่อบอร์ดเพราะส่งนอกสิทธิ์" width="560">
+
+เสร็จแล้วเลิกแชร์ Scene: ขั้นพร้อมภาพอยู่ใน [คาบ 9](../s09-scene-user/README.md)
+
 ### งานรวม: สายโซ่ 4 กล่องของหน้างานที่ฉันสนใจ (ระดับ 5)
 - **เป้า:** วางบอร์ดในมือลงในหน้างานจริงหนึ่งที่ ก่อนเริ่มสร้างอะไร
 
