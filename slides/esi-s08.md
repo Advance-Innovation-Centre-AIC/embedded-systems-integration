@@ -407,7 +407,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 <div class="play" style="grid-template-columns:54% minmax(0,1fr)">
 <div>
-<div class="shot"><img src="img/steps/s08/s08-st6-pair1.webp" alt="แถว Wi-Fi บนจอ reTerminal เลข 1 ปุ่ม Settings เลข 2 เมนู BENTO IDE เลข 3 การ์ดขอ PIN เลข 4" style="max-height:500px"></div>
+<div class="shot"><img src="img/steps/s08/s08-st6-pair1.webp" alt="แถว Wi-Fi บนจอ reTerminal เลข 1 ปุ่ม Settings เลข 2 เมนู BENTO IDE เลข 3 เลข PIN บนการ์ดขอ PIN เลข 4" style="max-height:500px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 0;font-size:.78em">
@@ -426,7 +426,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 <div class="play" style="grid-template-columns:34% minmax(0,1fr)">
 <div>
-<div class="shot"><img src="img/steps/s08/s08-st6-pair2.webp" alt="แป้นพิมพ์ PIN เลข 1 หน้าต่าง BENTO PIN เลข 2 ปุ่ม OK เลข 3 ปุ่ม Yes เลข 4" style="max-height:186px"></div>
+<div class="shot"><img src="img/steps/s08/s08-st6-pair2.webp" alt="ช่อง PIN from BENTO IDE เลข 1 หน้าต่าง BENTO PIN เลข 2 ปุ่ม OK เลข 3 ปุ่ม Yes เลข 4" style="max-height:186px"></div>
 <div class="shot"><img src="img/steps/s08/s08-st-pd-5.webp" alt="ปุ่ม Program to Device เลข 5" style="max-height:186px"></div>
 <div class="shot"><img src="img/steps/s08/s08-st-upok-6.webp" alt="กล่อง Upload Successful ปุ่ม OK เลข 6" style="max-height:186px"></div>
 </div>
@@ -803,15 +803,15 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 <div class="dots">
 
-① `ui.Tabview` → แบ่งจอเป็นแท็บ ADC Accel Gyro (เลข 1 ในภาพล่าง)
+**A** `ui.Tabview` → แบ่งจอเป็นแท็บ ADC Accel Gyro (อักษร A ในภาพล่าง)
 
-② อ่านลูกบิดทุกรอบลูป → แถบ ADC และตัวเลขโวลต์เปลี่ยน (เลข 2 ในภาพล่าง ซ้ายก่อนหมุน ขวาหลังหมุน)
+**B** อ่านลูกบิดทุกรอบลูป → แถบ ADC และตัวเลขโวลต์เปลี่ยน (อักษร B ในภาพล่าง ซ้ายก่อนหมุน ขวาหลังหมุน)
 
-③ `time.sleep_ms(LOOP_MS)` → จังหวะลูป ตัวเลขบนจอเขียนใหม่ได้ไม่ถี่กว่าจังหวะนี้ (อยู่ในโค้ดเท่านั้น ไม่มีในภาพ)
+**C** `time.sleep_ms(LOOP_MS)` → จังหวะลูป ตัวเลขบนจอเขียนใหม่ได้ไม่ถี่กว่าจังหวะนี้ (อยู่ในโค้ดเท่านั้น ไม่มีในภาพ)
 
 </div>
 
-<div class="shot fit"><img src="img/steps/s08/s08-p13b-tabs-bar-before-after.webp" alt="แท็บ ADC เลข 1 แถบ ADC ก่อนและหลังหมุนลูกบิด เลข 2" style="max-height:170px"></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p13b-tabs-bar-ab.webp" alt="แถบแท็บ ADC Accel Gyro อักษร A แถบ ADC และตัวเลขโวลต์หลังหมุนลูกบิด อักษร B" style="max-height:170px"></div>
 
 ---
 

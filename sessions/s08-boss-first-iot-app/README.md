@@ -319,9 +319,9 @@
 3. ที่จอ **reTerminal** แถบซ้าย แตะ **BENTO IDE**
 4. ใน **BENTO IDE** อ่านเลข PIN บนการ์ด **Program your BENTO RPi**
 
-<img src="../../slides/img/steps/s08/s08-st6-pair1.webp" alt="แถว Wi-Fi บนจอ reTerminal เลข 1 ปุ่ม Settings เลข 2 เมนู BENTO IDE เลข 3 การ์ดขอ PIN เลข 4" width="760">
+<img src="../../slides/img/steps/s08/s08-st6-pair1.webp" alt="แถว Wi-Fi บนจอ reTerminal เลข 1 ปุ่ม Settings เลข 2 เมนู BENTO IDE เลข 3 เลข PIN บนการ์ดขอ PIN เลข 4" width="760">
 
-*ในภาพ: แถว Wi-Fi บนจอ reTerminal เลข 1 ปุ่ม Settings เลข 2 เมนู BENTO IDE เลข 3 การ์ดขอ PIN เลข 4*
+*ในภาพ: แถว Wi-Fi บนจอ reTerminal เลข 1 ปุ่ม Settings เลข 2 เมนู BENTO IDE เลข 3 เลข PIN บนการ์ดขอ PIN เลข 4*
 
 **ควรเห็น** ช่อง **PIN from BENTO IDE** บนจอ reTerminal
 
@@ -334,9 +334,9 @@
 5. ใน **BENTO IDE** กด **Program to Device** อีกครั้ง
 6. ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK**
 
-<img src="../../slides/img/steps/s08/s08-st6-pair2.webp" alt="แป้นพิมพ์ PIN เลข 1 หน้าต่าง BENTO PIN เลข 2 ปุ่ม OK เลข 3 ปุ่ม Yes เลข 4" width="760">
+<img src="../../slides/img/steps/s08/s08-st6-pair2.webp" alt="ช่อง PIN from BENTO IDE เลข 1 หน้าต่าง BENTO PIN เลข 2 ปุ่ม OK เลข 3 ปุ่ม Yes เลข 4" width="760">
 
-*ในภาพ: แป้นพิมพ์ PIN เลข 1 หน้าต่าง BENTO PIN เลข 2 ปุ่ม OK เลข 3 ปุ่ม Yes เลข 4*
+*ในภาพ: ช่อง PIN from BENTO IDE เลข 1 หน้าต่าง BENTO PIN เลข 2 ปุ่ม OK เลข 3 ปุ่ม Yes เลข 4*
 
 <img src="../../slides/img/steps/s08/s08-st-pd-5.webp" alt="ปุ่ม Program to Device เลข 5" width="760">
 
