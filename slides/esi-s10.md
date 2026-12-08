@@ -368,7 +368,12 @@ Embedded Systems Integration คาบ 10 / 15
 
 ## ภารกิจระดับกลางตรวจ "ชื่อคำเตือน" ที่บอร์ดส่ง
 
-<div class="fig"><img src="img/guide/gateway_status_th.svg" alt="บอร์ดตัดสินเอง แล้วรายงานทาง gateway/status Scene รับรายงาน ภารกิจอ่านชื่อคำเตือน" style="max-height:110px;background:#fff;width:100%;object-fit:contain"></div>
+<div class="fig"><img src="img/guide/gateway_status_th.svg" alt="บอร์ดตัดสินเอง แล้วรายงานทาง gateway/status Scene รับรายงาน ภารกิจอ่านชื่อคำเตือน" style="max-height:260px;background:#fff;width:100%;object-fit:contain"></div>
+<div class="credit">ภาพ: แผนภาพ gateway/status ของคู่มือ BENTO Scene</div>
+
+---
+
+## ภารกิจระดับกลางตรวจ "ชื่อคำเตือน" ที่บอร์ดส่ง (ต่อ)
 
 <div class="cols">
 <div>
@@ -392,7 +397,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <div class="credit">คู่มือ BENTO Scene "บอร์ดตัดสิน แล้วรายงานทาง gateway/status" send() (อ่านใน Emulator เท่านั้น) ใน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a></div>
 
-<div class="shot"><img src="img/steps/s10/s10-crop-dots-send.webp" alt="การ์ดภารกิจไม่ผ่าน เลข 1 ที่ชื่อคำเตือนที่รอ เลข 2 ที่ค่าตอนตัดสิน gateway.status.alarms" style="max-height:100px"></div>
+<div class="shot"><img src="img/steps/s10/s10-crop-dots-send.webp" alt="การ์ดภารกิจไม่ผ่าน เลข 1 ที่ชื่อคำเตือนที่รอ เลข 2 ที่ค่าตอนตัดสิน gateway.status.alarms" style="max-height:140px"></div>
 <div class="credit">ภาพจาก BENTO Scene การ์ดภารกิจ fridge_door ของ hmi-pos-scene-basic (ร้านกาแฟ) เป็นตัวแทน โค้ดข้างบนเป็นของเครื่องอัด ชื่อคำเตือนในภาพคือ fridge_door_open</div>
 <div class="dots">
 
