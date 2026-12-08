@@ -1224,7 +1224,7 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 
 ## ของพังตอนถึงคิว ทำอย่างไร (ต่อ)
 
-<div class="tip" style="font-size:.72em"><b>reTerminal ที่ยังไม่เคยจับคู่กับ BENTO IDE</b> ทำ 4 ขั้นในหน้าถัดไป</div>
+<div class="tip" style="font-size:.72em"><b>reTerminal ที่ยังไม่เคยจับคู่กับ BENTO IDE</b> ทำ 5 ขั้นในหน้าถัดไป</div>
 
 <div class="rule" style="font-size:.86em">ของพังกลางทางได้ ขอให้จอบอกได้ว่าพังตรงไหน แล้วสาธิตต่อ ทำตามลำดับที่ซ้อมในคาบ 14</div>
 
@@ -1234,18 +1234,19 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 ---
 
 <style scoped>
-.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
-.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:104px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.12em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:84px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
 </style>
 
 ## ของพังตอนถึงคิว: จับคู่ reTerminal ด้วย PIN
 
 <div class="play sbs">
 <ol class="steps">
-<li><span>ใน <b>BENTO IDE</b> เลือกบอร์ด BENTO RPi แล้วกด <b>Program to Device</b> (หน้าต่าง PIN ขึ้น)</span><img src="img/steps/s15/s15-rt-1-program.webp" alt="ปุ่ม Program to Device เลข 1"></li>
-<li><span>ที่จอ <b>reTerminal</b> หน้า <b>Settings</b> › <b>BENTO IDE</b> พิมพ์ PIN 6 หลักที่ IDE แสดง</span><img src="img/steps/s15/s15-rt-2-pin.webp" alt="ช่องใส่ PIN บนจอ reTerminal เลข 2"></li>
-<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Is this your board?</b> กด <b>Yes</b></span><img src="img/steps/s15/s15-rt-3-yes.webp" alt="ปุ่ม Yes เลข 3"></li>
-<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s15/s15-rt-4-ok.webp" alt="ปุ่ม OK เลข 4"></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> คลิกการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s15/s15-rt-board.webp" alt="การ์ด BENTO RPi (reTerminal) เลข 1"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> (หน้าต่าง PIN ขึ้น)</span><img src="img/steps/s15/s15-rt-1-program.webp" alt="ปุ่ม Program to Device เลข 2"></li>
+<li><span>ที่จอ <b>reTerminal</b> หน้า <b>Settings</b> › <b>BENTO IDE</b> พิมพ์ PIN 6 หลักที่ IDE แสดง</span><img src="img/steps/s15/s15-rt-2-pin.webp" alt="ช่องใส่ PIN บนจอ reTerminal เลข 3"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Is this your board?</b> กด <b>Yes</b></span><img src="img/steps/s15/s15-rt-3-yes.webp" alt="ปุ่ม Yes เลข 4"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s15/s15-rt-4-ok.webp" alt="ปุ่ม OK เลข 5"></li>
 </ol>
 </div>
 
