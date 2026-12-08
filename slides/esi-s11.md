@@ -420,6 +420,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 ---
 
+<!-- emu-ok: ทางจับคู่ใช้กับ Emulator เท่านั้น -->
 ## กิจกรรม 1 ทางเลือก (Scene 0.7.4): จับคู่ Emulator แทนการวาง 5 บรรทัด (ต่อ)
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 6">
@@ -429,7 +430,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Emulator</b> แผง <b>Virtual Hardware Console</b> ลากลูกบิด <b>POTEN</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-emp-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r4-st-emp-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r3-st-emp-08.webp" alt="เลข 8 ปุ่ม Run on Emulator"><figcaption>เลข 8: ปุ่ม Run on Emulator</figcaption></figure>
 <figure><img src="img/steps/s11/s11-p-emp-09.webp" alt="เลข 9 ปุ่ม Allow ในกล่องของ Chrome"><figcaption>เลข 9: ปุ่ม Allow ในกล่องของ Chrome</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r3-p-emp-10.webp" alt="เลข 10 ลูกบิด POTEN"><figcaption>เลข 10: ลูกบิด POTEN</figcaption></figure>
@@ -438,6 +439,9 @@ Embedded Systems Integration คาบ 11 / 15
 ---
 
 ## กิจกรรม 1 ทางเลือก (Scene 0.7.4): จับคู่ Emulator แทนการวาง 5 บรรทัด (ต่อ)
+
+<div class="shot"><img src="img/steps/s11/s11-real-eva-pot50.webp" alt="จอ Emulator ลูกบิด 50 และชิ้น Eva Kit ใน Scene ขึ้น Knob 50" style="max-height:290px"></div>
+<div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ Scene (ขวา) ลูกบิด 50</div>
 
 <div class="see"><b>ควรเห็น</b> ชิ้น <b>Eva Kit</b> ใน Scene ขยับตามลูกบิด</div>
 
@@ -468,6 +472,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 ---
 
+<!-- emu-ok: กิจกรรม 1 โหมด 1 Emulator แทนบอร์ด -->
 ## กิจกรรม 1 (3/5) รันตัวอย่าง Eva Kit บน Emulator แล้วหมุนลูกบิด (ต่อ)
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 6">
@@ -479,7 +484,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Emulator</b> แผง <b>Virtual Hardware Console</b> หมุน <b>POTEN</b> ไป 50</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-eva-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r4-st-eva-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
 <figure><img src="img/steps/s11/s11-st-eva-08.webp" alt="เลข 8 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 8: บรรทัด 1–6 ที่เลือก</figcaption></figure>
 <figure><img src="img/steps/s11/s11-st-eva-09.webp" alt="เลข 9 5 บรรทัดที่วางแล้ว IP ปิดทึบ"><figcaption>เลข 9: 5 บรรทัดที่วางแล้ว IP ปิดทึบ</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r3-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator"><figcaption>เลข 10: ปุ่ม Run on Emulator</figcaption></figure>
@@ -501,6 +506,9 @@ Embedded Systems Integration คาบ 11 / 15
 ---
 
 ## กิจกรรม 1 (3/5) รันตัวอย่าง Eva Kit บน Emulator แล้วหมุนลูกบิด (ต่อ)
+
+<div class="shot"><img src="img/steps/s11/s11-r4-eva-nobroker.webp" alt="จอตัวอย่าง Eva Kit บน Emulator ป้าย NO BROKER" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Emulator: <b>NO BROKER</b> คือจอทำงาน แต่ยังไม่ได้ต่อ Scene</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>NO BROKER</b> แปลว่ายังไม่ได้วาง 5 บรรทัด หรือกด <b>Block</b> ที่ Chrome (แก้: ไอคอนซ้ายช่องที่อยู่ › <b>Site settings</b> › สิทธิ์เครือข่ายในเครื่อง ตั้ง <b>Allow</b> แล้วโหลดหน้าใหม่) ชิ้นค้าง 0 ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ใหม่ หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> (GitHub ของคอร์ส คาบ 11) วางในแท็บ <b>Python</b></div>
 
@@ -554,6 +562,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 ---
 
+<!-- emu-ok: กิจกรรม 1 โหมด 1 Emulator แทนบอร์ด -->
 ## กิจกรรม 1 (4/5) รันตัวอย่าง reTerminal กด F1 แล้วดูช่อง ที่มา (ต่อ)
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 6">
@@ -565,7 +574,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Scene</b> แถบบน กด <b>แผงช่าง</b> แล้วดูแผงข้อความ MQTT</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-rt-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r4-st-rt-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
 <figure><img src="img/steps/s11/s11-st-rt-08.webp" alt="เลข 8 บรรทัด 1–6 ของตัวอย่าง"><figcaption>เลข 8: บรรทัด 1–6 ของตัวอย่าง</figcaption></figure>
 <figure><img src="img/steps/s11/s11-st-eva-09.webp" alt="เลข 9 หน้าตาหลังวาง 5 บรรทัด (ภาพจากไฟล์ Eva Kit) IP ปิดทึบ"><figcaption>เลข 9: หน้าตาหลังวาง 5 บรรทัด (ภาพจากไฟล์ Eva Kit) IP ปิดทึบ</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r3-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)"><figcaption>เลข 10: ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)</figcaption></figure>
@@ -668,7 +677,7 @@ Embedded Systems Integration คาบ 11 / 15
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-st-rb-17.webp" alt="เลข 17 พอร์ต KitProg3"><figcaption>เลข 17: พอร์ต KitProg3</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-rb-18.webp" alt="เลข 18 ปุ่ม Connect ในกล่องพอร์ต"><figcaption>เลข 18: ปุ่ม Connect ในกล่องพอร์ต</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r4-st-rb-18.webp" alt="เลข 18 ปุ่ม Connect ในกล่องพอร์ต"><figcaption>เลข 18: ปุ่ม Connect ในกล่องพอร์ต</figcaption></figure>
 <figure><img src="img/steps/s11/s11-st-rb-19.webp" alt="เลข 19 พิมพ์ import mqtt ใน TERMINAL"><figcaption>เลข 19: พิมพ์ import mqtt ใน TERMINAL</figcaption></figure>
 <figure><img src="img/steps/s11/s11-st-rb-20.webp" alt="เลข 20 บรรทัด mqtt.pair รหัสและ IP ปิดทึบ"><figcaption>เลข 20: บรรทัด mqtt.pair รหัสและ IP ปิดทึบ</figcaption></figure>
 <figure><img src="img/steps/s11/s11-st-rb-21.webp" alt="เลข 21 ปุ่ม รับเข้า"><figcaption>เลข 21: ปุ่ม รับเข้า</figcaption></figure>
@@ -689,7 +698,7 @@ Embedded Systems Integration คาบ 11 / 15
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-st-rb-23.webp" alt="เลข 23 ไอคอนคัดลอกกล่อง 5 บรรทัด"><figcaption>เลข 23: ไอคอนคัดลอกกล่อง 5 บรรทัด</figcaption></figure>
-<figure><img src="img/steps/s11/s11-p-rb-24.webp" alt="เลข 24 ปุ่ม Open in Python"><figcaption>เลข 24: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r4-p-rb-24.webp" alt="เลข 24 ปุ่ม Open in Python"><figcaption>เลข 24: ปุ่ม Open in Python</figcaption></figure>
 <figure><img src="img/steps/s11/s11-p-rb-25.webp" alt="เลข 25 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 25: บรรทัด 1–6 ที่เลือก</figcaption></figure>
 <figure><img src="img/steps/s11/s11-p-rb-26s.webp" alt="เลข 26 5 บรรทัดที่วางแล้ว"><figcaption>เลข 26: 5 บรรทัดที่วางแล้ว</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r3-p-rb-27.webp" alt="เลข 27 ปุ่ม Program to Device"><figcaption>เลข 27: ปุ่ม Program to Device</figcaption></figure>
@@ -923,6 +932,9 @@ Embedded Systems Integration คาบ 11 / 15
 
 ## กิจกรรม 1 (5/5) ทำเอง: วางชิ้น Eva Kit ในหน้างานของทีม แล้วบันทึก (ต่อ)
 
+<div class="shot"><img src="img/steps/s11/s11-r4-team-piece.webp" alt="Scene มีชิ้นบอร์ด Eva Kit ชื่อ eva-07" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Scene: ชิ้นที่วางและตั้งชื่อ <b>eva-07</b> (ผังในภาพคือถังน้ำ)</div>
+
 <div class="see"><b>ควรเห็น</b> หลังเปิดกลับ ชิ้นยังอยู่ และคำนำหน้าหัวข้อยังเป็นค่าเดิม <b>ผ่านเมื่อ</b> ชี้ชิ้นของตัวเองแล้วบอกได้ว่าแทนอะไรในหน้างานจริง</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เปิดกลับแล้วชิ้นหาย แปลว่ายังไม่ได้บันทึก ทำข้อ 10–11 ใหม่ ไฟล์ <code>esi-board-live.bentoscene</code> ใช้ถึงกิจกรรม 1 เท่านั้น กิจกรรม 2 ถึงงานรวมทำบนโปรเจกต์ทีม ต้องจับคู่ใหม่และวาง 5 บรรทัดของโปรเจกต์นี้</div>
@@ -1000,7 +1012,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ที่จอ <b>Eva Kit</b> อ่านกล่องล่าง ชื่อว่างเมื่อไร</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-st-s10-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r4-st-s10-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
 <figure><img src="img/steps/s11/s11-st-s10-08.webp" alt="เลข 8 เลข 9 บรรทัด USERNAME และ PASSWORD"><figcaption>เลข 8 เลข 9: บรรทัด USERNAME และ PASSWORD</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r3-p-s10-10.webp" alt="เลข 10 ปุ่ม Program to Device"><figcaption>เลข 10: ปุ่ม Program to Device</figcaption></figure>
 <figure><img src="img/steps/s11/s11-p-s10-11.webp" alt="เลข 11 ปุ่ม Replace"><figcaption>เลข 11: ปุ่ม Replace</figcaption></figure>
@@ -1315,6 +1327,9 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ## กิจกรรม 2 (1/4) กติกาชื่อ topic 7 ข้อ: ตรวจ IoT App ของตัวเอง (ต่อ)
 
+<div class="shot"><img src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT มีคอลัมน์ที่มาและหัวข้อ" style="max-height:300px"></div>
+<div class="credit">ภาพจากกิจกรรม 1: แผงข้อความ MQTT คอลัมน์ <b>หัวข้อ</b> คือชื่อที่ต้องอยู่ในตาราง</div>
+
 <div class="see"><b>ควรเห็น</b> ตาราง topic ครบทุกหัวข้อที่โค้ดใช้ ทุกแถวติ๊กผ่าน 7 กติกา <b>ผ่านเมื่อ</b> โค้ชสุ่มชี้ 2 แถวแล้วบอกได้ว่าใครส่ง ใครรับ</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> topic ที่ต่อสตริงหลายชั้น ให้ <code>print()</code> ออกมาดู <code>PREFIX[:-1]</code> คือคำนำหน้าที่ตัด <code>/</code> ท้ายออก ผล AI อยู่ที่ <code>device/</code> ซึ่ง Scene ฟังที่นั่นที่เดียว</div>
@@ -1329,7 +1344,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="play sgl"><ol class="steps" style="counter-reset:st 0">
 <li><span>ใน <b>เบราว์เซอร์</b> เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/examples/s11_eva_field_node.py" target="_blank" style="text-decoration:underline"><code>s11_eva_field_node.py</code></a> (GitHub ของคอร์ส คาบ 11 โฟลเดอร์ <b>examples</b>) กดไอคอน <b>Copy raw file</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> กดแท็บ <b>Python</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> คลิกในโค้ด แป้น <b>Cmd+A</b> (Windows: Ctrl+A)</span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกในช่องโค้ด แป้น <b>Cmd+A</b> (Windows: Ctrl+A)</span></li>
 <li><span>ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วางไฟล์จากขั้น 1 ทับทั้งหมด (เช็ก: บรรทัด 1 ขึ้นต้น <code>SCENE_IP =</code>)</span></li>
 <li><span>ใน <b>BENTO IDE</b> ส่วน 1 แก้ <code>DEVICE = "eva-&lt;เลขโต๊ะ&gt;"</code> <code>VALUE_KEY</code> ตามสายในหน้า <b>สายของฉัน</b> <code>VALUE_TH</code> <code>UNIT</code> เป็นคำของหน้างาน (เกณฑ์ 70 และ 85 ใช้ค่าเดิมได้)</span></li>
 <li><span>ใน <b>BENTO IDE</b> (เสียบ USB บอร์ด Eva Kit แล้ว) กด <b>Connect</b></span></li>
@@ -1337,7 +1352,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r3-st-fld-01.webp" alt="เลข 1 ปุ่มคัดลอกไฟล์"><figcaption>เลข 1: ปุ่มคัดลอกไฟล์</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r3-st-fld-02.webp" alt="เลข 2 แท็บ Python"><figcaption>เลข 2: แท็บ Python</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-fld-03.webp" alt="เลข 3 คลิกในโค้ด"><figcaption>เลข 3: คลิกในโค้ด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-st-fld-03.webp" alt="เลข 3 คลิกในช่องโค้ด"><figcaption>เลข 3: คลิกในช่องโค้ด</figcaption></figure>
 <figure><img src="img/steps/s11/s11-p-fld-04.webp" alt="เลข 4 หัวไฟล์หลังวาง"><figcaption>เลข 4: หัวไฟล์หลังวาง</figcaption></figure>
 <figure><img src="img/steps/s11/s11-p-fld-05.webp" alt="เลข 5 บรรทัด DEVICE"><figcaption>เลข 5: บรรทัด DEVICE</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r3-st-fld-06.webp" alt="เลข 6 ปุ่ม Connect"><figcaption>เลข 6: ปุ่ม Connect</figcaption></figure>
@@ -1357,7 +1372,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-st-fld-07.webp" alt="เลข 7 พอร์ต KitProg3"><figcaption>เลข 7: พอร์ต KitProg3</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-fld-08.webp" alt="เลข 8 ปุ่ม Connect ในกล่อง"><figcaption>เลข 8: ปุ่ม Connect ในกล่อง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r4-st-fld-08.webp" alt="เลข 8 ปุ่ม Connect ในกล่อง"><figcaption>เลข 8: ปุ่ม Connect ในกล่อง</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r3-p-fld-09.webp" alt="เลข 9 ปุ่ม Program to Device"><figcaption>เลข 9: ปุ่ม Program to Device</figcaption></figure>
 <figure><img src="img/steps/s11/s11-p-fld-10.webp" alt="เลข 10 ปุ่ม Replace"><figcaption>เลข 10: ปุ่ม Replace</figcaption></figure>
 <figure><img src="img/steps/s11/s11-p-fld-11.webp" alt="เลข 11 ปุ่ม OK"><figcaption>เลข 11: ปุ่ม OK</figcaption></figure>
@@ -1380,6 +1395,15 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ## กิจกรรม 2 (2/4) ส่งค่าลูกบิดจาก Eva Kit (ยังไม่ต่อ Scene) (ต่อ)
 
+<div class="shot" style="display:flex;gap:14px;justify-content:center;align-items:center"><img src="img/steps/s11/s11-r4-field-sim75.webp" alt="จออุปกรณ์หน้างาน eva-07 ค่า 75 เฝ้าระวัง ป้าย SIM มีเลข 1 2 3" style="max-height:230px;max-width:49%"><img src="img/steps/s11/s11-r4-field-sim93.webp" alt="จอเดียวกันค่า 93 อันตราย" style="max-height:230px;max-width:49%"></div>
+<div class="dots">
+
+① `DEVICE = "eva-07"` → หัวจอ "อุปกรณ์หน้างาน eva-07" และชื่อในหัวข้อ
+② `VALUE_TH` `UNIT` → ชื่อการ์ด "ค่าที่วัด (%)"
+③ `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และสถานะ เฝ้าระวัง / อันตราย
+
+</div>
+
 <div class="see"><b>ควรเห็น</b> ป้ายมุมขวาบนเป็น <b>SIM</b> (ไม่ต่อ Scene) สถานะ <b>ปกติ</b> → <b>เฝ้าระวัง</b> → <b>อันตราย</b> หลังแตะรับทราบขึ้น "อันตราย (รับทราบแล้ว)" <b>ผ่านเมื่อ</b> บอกได้ว่า telemetry ของเราคือ <code>&lt;PREFIX&gt;dev/&lt;ชื่อ&gt;/telemetry</code></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีลูกบิด แปลว่าเลือกบอร์ดผิด ต้องเป็น <b>PSoC Edge Eval Kit</b> (reTerminal ไม่มีลูกบิด)</div>
@@ -1389,8 +1413,8 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ## กิจกรรม 2 (3/4) จับคู่ Eva Kit กับ Scene
 
-<p style="font-size:.64em;margin:.1em 0"><b>บอกก่อน</b> บทบาท <b>เซนเซอร์</b> ส่งใต้ <code>&lt;PREFIX&gt;dev/&lt;ชื่อ&gt;/</code> เห็นค่าในแผงข้อความ MQTT เท่านั้น <b>ชิ้นในผังไม่ขยับ</b> (อยากให้ชิ้นขยับ ใช้หน้า "กิจกรรม 1 บอร์ดจริง")</p>
-<p style="font-size:.64em;margin:.1em 0"><b>ก่อนเริ่ม</b> Eva Kit ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊ก (การ์ด <b>Wi-Fi Setting</b>) ยัง <b>Connect</b> อยู่จากหน้า (2/4) ขั้น 6–8 Scene ขึ้น <b>แชร์แล้ว</b> บอร์ดมีปัญหา: ใช้ผลจากหน้า (2/4)</p>
+<p style="font-size:.64em;margin:.1em 0"><b>บอกก่อน</b> บทบาท <b>เซนเซอร์</b>: ค่าขึ้นในแผงข้อความ MQTT ชิ้นในผังไม่ขยับ</p>
+<p style="font-size:.64em;margin:.1em 0"><b>ก่อนเริ่ม</b> Eva Kit อยู่ Wi-Fi วงเดียวกับโน้ตบุ๊ก ยัง <b>Connect</b> จากหน้า (2/4) Scene ขึ้น <b>แชร์แล้ว</b> บอร์ดมีปัญหา: ใช้ผลหน้า (2/4)</p>
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 0">
 <li><span>ใน <b>Scene</b> ใต้แถบบน กดป้าย <b>แชร์แล้ว</b></span></li>
@@ -1405,15 +1429,18 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r3-st-pair-01.webp" alt="เลข 1 ป้าย แชร์แล้ว"><figcaption>เลข 1: ป้าย แชร์แล้ว</figcaption></figure>
 <figure><img src="img/steps/s11/s11-st-pair-02.webp" alt="เลข 2 ปุ่ม จับคู่บอร์ด"><figcaption>เลข 2: ปุ่ม จับคู่บอร์ด</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r3-st-pair-03.webp" alt="เลข 3 เลข 4 เลข 5 ชื่อบอร์ด บทบาทเซนเซอร์ ปุ่มสร้างรหัส"><figcaption>เลข 3 เลข 4 เลข 5: ชื่อบอร์ด (ของคุณ eva-เลขโต๊ะ) บทบาทเซนเซอร์ ปุ่มสร้างรหัส</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r3-st-pair-03.webp" alt="เลข 3 เลข 4 เลข 5 ชื่อบอร์ด บทบาทเซนเซอร์ ปุ่มสร้างรหัส"><figcaption>เลข 3 เลข 4 เลข 5: ชื่อ บทบาท สร้างรหัส</figcaption></figure>
 <figure><img src="img/steps/s11/s11-st-pair-06.webp" alt="เลข 6 พิมพ์ import mqtt"><figcaption>เลข 6: พิมพ์ import mqtt</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-pair-07.webp" alt="เลข 7 บรรทัด mqtt.pair ปิดทึบ (ในภาพพิมพ์สองค่า)"><figcaption>เลข 7: บรรทัด mqtt.pair ปิดทึบ (ในภาพพิมพ์สองค่า)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-pair-08.webp" alt="เลข 8 ปุ่ม รับเข้า (ภาพจากรอบผู้ควบคุม การ์ดของคุณขึ้นเซนเซอร์)"><figcaption>เลข 8: ปุ่ม รับเข้า (ภาพจากรอบผู้ควบคุม การ์ดของคุณขึ้นเซนเซอร์)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-st-pair-07.webp" alt="เลข 7 บรรทัด mqtt.pair ปิดทึบ (ในภาพพิมพ์สองค่า)"><figcaption>เลข 7: บรรทัด mqtt.pair</figcaption></figure>
+<figure><img src="img/steps/s11/s11-st-pair-08.webp" alt="เลข 8 ปุ่ม รับเข้า (ภาพจากรอบผู้ควบคุม การ์ดของคุณขึ้นเซนเซอร์)"><figcaption>เลข 8: ปุ่ม รับเข้า</figcaption></figure>
 </div>
 
 ---
 
 ## กิจกรรม 2 (3/4) จับคู่ Eva Kit กับ Scene (ต่อ)
+
+<div class="shot"><img src="img/steps/s11/s11-p-rb-pair-result.webp" alt="TERMINAL ขึ้น PAIR paired as ที่อยู่ปิดทึบ" style="max-height:230px"></div>
+<div class="credit">ภาพจากรอบจับคู่ผู้ควบคุม พิมพ์สองค่า ชื่อในภาพ bento-eva-board ของคุณคือ eva-เลขโต๊ะ บทบาท <b>เซนเซอร์</b></div>
 
 <div class="see"><b>ควรเห็น</b> TERMINAL ขึ้นบรรทัด <code>[PAIR] paired as</code> ตามด้วยชื่อบอร์ด ชื่อ Eva Kit ขึ้นในรายการบอร์ด</div>
 
@@ -1462,6 +1489,9 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ## กิจกรรม 2 (4/4) ส่งค่าของ Eva Kit เข้า Scene (ต่อ)
 
+<div class="shot" style="display:flex;gap:14px;justify-content:center;align-items:center"><img src="img/steps/s11/s11-r4-field-live.webp" alt="จออุปกรณ์หน้างาน eva-07 ป้าย LIVE" style="max-height:230px;max-width:49%"><img src="img/steps/s11/s11-p-send-10.webp" alt="แผงข้อความมีแถวจากบอร์ด" style="max-height:230px;max-width:49%"></div>
+<div class="credit">ซ้าย: จอบอร์ดเมื่อต่อแล้ว (ภาพรอบโบรกเกอร์ห้องเรียน) ขวา: แถวจาก <b>บอร์ด</b> (ภาพจากระบบถังน้ำ) หัวข้อของคุณต่างกัน</div>
+
 <div class="see"><b>ควรเห็น</b> telemetry มาจาก<b>บอร์ด</b>ทุกราว 5 วินาที และทันทีเมื่อระดับเปลี่ยน ป้ายบนจอบอร์ดเป็น <b>LIVE</b> ชิ้นในผังไม่ขยับ (บทบาทเซนเซอร์)</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ค้าง SIM แปลว่ายังไม่ได้วาง 5 บรรทัด (หรือไม่ได้เลือกบรรทัด 1–6) หรือ Wi-Fi คนละวง ② หลุดตอนส่งแถวแรก แปลว่าหัวข้ออยู่นอก <code>dev/&lt;ชื่อที่จับคู่&gt;/</code></div>
@@ -1471,27 +1501,30 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ## กิจกรรม 3 (1/4) เปิดหน้าแอปส่งต่อ แล้วตรวจการจับคู่ reTerminal
 
-<p style="font-size:.64em;margin:.1em 0"><b>ก่อนเริ่ม</b> ทำบนโน้ตบุ๊กเครื่องที่รัน Scene มี Python 3 Scene ขึ้น <b>แชร์แล้ว</b> เปิดเทอร์มินัลที่โฟลเดอร์: Mac คลิกขวาโฟลเดอร์ › <b>New Terminal at Folder</b>, Windows พิมพ์ <code>cmd</code> ในช่องที่อยู่ของโฟลเดอร์</p>
+<p style="font-size:.64em;margin:.1em 0"><b>ก่อนเริ่ม</b> โน้ตบุ๊กที่รัน Scene (มี Python 3) เปิดเทอร์มินัลในโฟลเดอร์: Mac คลิกขวา › <b>New Terminal at Folder</b> · Windows พิมพ์ <code>cmd</code> ในช่องที่อยู่</p>
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 0">
 <li><span>ใน <b>Finder</b> หรือ <b>File Explorer</b> คัดลอก <code>sessions/s12-mobile-app/app-template/</code> เป็น <code>my-app</code></span></li>
 <li><span>ใน <b>Scene</b> แผง <b>ต่อบอร์ด</b> จดบรรทัด <b>WebSocket:</b> ใต้กล่อง 5 บรรทัด</span></li>
-<li><span>ใน <b>แอป VS Code</b> (หรือโปรแกรมแก้ข้อความอื่น) เปิด <code>my-app/app.js</code> แก้ <code>url</code> ของบรรทัด <code>scene:</code> ตามขั้น 2 แล้วบันทึก</span></li>
+<li><span>ใน <b>แอป VS Code</b> เปิด <code>my-app/app.js</code> แก้ <code>url</code> ของ <code>scene:</code> ตามขั้น 2 แล้วบันทึก</span></li>
 <li><span>ใน <b>เทอร์มินัล</b> ที่โฟลเดอร์ <code>my-app</code> พิมพ์ <code>python3 -m http.server 8000</code> (Windows: <code>py -m http.server 8000</code>)</span></li>
-<li><span>ใน <b>Chrome</b> เปิด <code>http://localhost:8000/?mode=scene&amp;prefix=&lt;คำนำหน้า&gt;&amp;device=eva-07&amp;ret=ret-07</code> ค้างไว้จนจบงานรวม</span></li>
-<li><span>ใน <b>Scene</b> (โค้ชสาธิต) จับคู่ reTerminal ทางโปรแกรม 2 บรรทัด (กิจกรรม 1 บอร์ดจริง) บทบาท <b>ผู้ควบคุม</b> ติ๊ก <code>&lt;PREFIX&gt;gateway/status</code> และหัวข้อคำสั่งของสาย</span></li>
+<li><span>ใน <b>Chrome</b> เปิด <code>http://localhost:8000/?mode=scene&amp;prefix=&lt;คำนำหน้า&gt;&amp;device=eva-07&amp;ret=ret-07</code> เปิดค้างไว้</span></li>
+<li><span>ใน <b>Scene</b> (โค้ชสาธิต) จับคู่ reTerminal ด้วยโปรแกรม 2 บรรทัด บทบาท <b>ผู้ควบคุม</b> ติ๊ก <code>&lt;PREFIX&gt;gateway/status</code> และหัวข้อคำสั่ง</span></li>
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-st-relay-01.webp" alt="เลข 1 โฟลเดอร์ app-template"><figcaption>เลข 1: โฟลเดอร์ app-template</figcaption></figure>
 <figure><img src="img/steps/s11/s11-st-relay-02.webp" alt="เลข 2 บรรทัด WebSocket"><figcaption>เลข 2: บรรทัด WebSocket</figcaption></figure>
 <figure><img src="img/steps/s11/s11-st-relay-03.webp" alt="เลข 3 ไฟล์ app.js"><figcaption>เลข 3: ไฟล์ app.js</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-relay-05.webp" alt="เลข 5 ป้าย ส่งต่อให้ reTerminal"><figcaption>เลข 5: ป้าย ส่งต่อให้ reTerminal</figcaption></figure>
-<figure><img src="img/steps/s11/s11-st-relay-06.webp" alt="เลข 6 บทบาท ผู้ควบคุม (ในภาพติ๊กหัวข้ออื่น ให้ติ๊กตามขั้น 6)"><figcaption>เลข 6: บทบาท ผู้ควบคุม (ในภาพติ๊กหัวข้ออื่น ให้ติ๊กตามขั้น 6)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-st-relay-05.webp" alt="เลข 5 ป้าย ส่งต่อให้ reTerminal"><figcaption>เลข 5: ป้ายส่งต่อ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-st-relay-06.webp" alt="เลข 6 บทบาท ผู้ควบคุม (ในภาพติ๊กหัวข้ออื่น ให้ติ๊กตามขั้น 6)"><figcaption>เลข 6: บทบาท ผู้ควบคุม</figcaption></figure>
 </div>
 
 ---
 
 ## กิจกรรม 3 (1/4) เปิดหน้าแอปส่งต่อ แล้วตรวจการจับคู่ reTerminal (ต่อ)
+
+<div class="shot"><img src="img/steps/s11/s11-st-relay-05.webp" alt="ป้ายหัวแอป ส่งต่อให้ reTerminal เปิด" style="max-height:230px"></div>
+<div class="credit">ภาพหัวแอปบนโน้ตบุ๊ก ดูป้าย <b>ส่งต่อให้ reTerminal</b> (ภาพจับคู่ขั้น 6 ติ๊กหัวข้ออื่น ให้ติ๊กตามข้อความ)</div>
 
 <div class="see"><b>ควรเห็น</b> ป้ายบนหัวแอปเขียน <b>ส่งต่อให้ reTerminal: เปิด</b> (โค้ชสาธิต) ชื่อ reTerminal และ Eva Kit อยู่ในรายการบอร์ดพร้อมกัน</div>
 
@@ -1518,7 +1551,7 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <figure><img src="img/steps/s11/s11-r2-base-03.webp" alt="เลข 3 ปุ่ม Examples"><figcaption>เลข 3: ปุ่ม Examples</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r2-base-04.webp" alt="เลข 4 ช่องค้นตัวอย่าง"><figcaption>เลข 4: ช่องค้นตัวอย่าง</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r2-base-05.webp" alt="เลข 5 การ์ดตัวอย่าง"><figcaption>เลข 5: การ์ดตัวอย่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r2-base-06.webp" alt="เลข 6 ปุ่ม Open in Python"><figcaption>เลข 6: ปุ่ม Open in Python</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r4-base-06.webp" alt="เลข 6 ปุ่ม Open in Python"><figcaption>เลข 6: ปุ่ม Open in Python</figcaption></figure>
 </div>
 
 ---
@@ -1589,11 +1622,14 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 
 ## กิจกรรม 3 (3/4) วางโค้ดรับค่า Eva Kit เหนือ while True (ต่อ)
 
-```python
-T_EVA = PREFIX + "dev/ret-07/in/eva"
-T_EVA_ACK = PREFIX + "dev/ret-07/in/ack"
-T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
-```
+<div class="shot"><img src="img/course/s10-f1-emu.webp" alt="IDE และ Emulator เลข 1 หัวไฟล์ link เลข 2 ป้าย Eva เลข 3 ปุ่ม F1" style="max-height:290px"></div>
+<div class="dots">
+
+① ไฟล์ link (ขึ้นต้นด้วย `T_EVA = PREFIX + "dev/ret-07/in/eva"`) อยู่ในโค้ดเหนือ `while True:` → รับหัวข้อของ Eva
+② `eva_lbl = label(...)` → ป้าย Eva บนจอ (ภาพนี้ยังไม่มีลิงก์ จึงขึ้น "ไม่ได้ส่ง ไม่มีลิงก์")
+③ `F1 = gpio.button(0)` → ปุ่ม **F1** ส่งรับทราบ
+
+</div>
 
 <div class="see"><b>ควรเห็น</b> หัวไฟล์ link อยู่เหนือ <code>while True:</code> และไม่มีบรรทัดแดงใน IDE</div>
 
@@ -1649,6 +1685,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 ---
 
 
+<!-- emu-ok: ภารกิจของ Scene ตัดสินบน Emulator เท่านั้น -->
 ## กิจกรรม 4 ตรวจซ้ำด้วยภารกิจของ Scene หลังรวมระบบ
 
 <p style="font-size:.64em;margin:.1em 0"><b>เป้า</b> รวมระบบแล้วภารกิจของสายยังผ่าน และผลตรวจ 13 ข้อไม่แย่กว่าคาบ 10 <b>ภารกิจตัดสินบน Emulator เท่านั้น</b> ไม่ใช้บอร์ดจริง</p>
@@ -1738,7 +1775,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
-<li><span>ใน <b>Chrome</b> ปิดแท็บหน้าแอปส่งต่อ 10 วินาที ป้าย Eva บน reTerminal ขึ้น <b>Eva: ข้อมูลขาด</b> (ไม่ใช่ปกติ และไม่ใช่ 0 ตรงกับภารกิจ <code>stale_gauge</code> <code>stale_not_normal</code> <code>fail_safe_soil</code>, <code>stale_gauge</code> กับ <code>fail_safe_soil</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, <code>stale_not_normal</code> ของ <code>hmi-healthcare-scene-mid</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10)</span></li>
+<li><span>ใน <b>Chrome</b> ปิดแท็บหน้าแอปส่งต่อ 10 วินาที ป้าย Eva บน reTerminal ขึ้น <b>Eva: ข้อมูลขาด</b> (ไม่ใช่ปกติ และไม่ใช่ 0)</span></li>
 <li><span>ใน <b>Chrome</b> เปิดแท็บกลับ (Cmd+Shift+T, Windows Ctrl+Shift+T) ป้าย Eva กลับมา</span></li>
 <li><span>ใน <b>Scene</b> กด <b>รีเซ็ตระบบ</b> ทุกจอกลับปกติ</span></li>
 <li><span>ใน <b>Scene</b> แผงข้อความ MQTT ชี้ในใบงาน dt-4 ว่าแต่ละขั้นวิ่งผ่านหัวข้อไหน</span></li>
@@ -1759,6 +1796,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 <figure><img src="img/steps/s11/s11-p-demo-08m.webp" alt="เลข 8 แถวข้อความ (ภาพจากระบบถังน้ำ)"><figcaption>เลข 8: แถวข้อความ (ภาพจากระบบถังน้ำ)</figcaption></figure>
 </div>
 
+<p style="font-size:.6em;margin:.2em 0">ขั้น 5 ตรงกับภารกิจ <code>stale_gauge</code> <code>stale_not_normal</code> <code>fail_safe_soil</code>, <code>stale_gauge</code> กับ <code>fail_safe_soil</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, <code>stale_not_normal</code> ของ <code>hmi-healthcare-scene-mid</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10</p>
 
 ---
 

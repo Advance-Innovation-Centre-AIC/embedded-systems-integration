@@ -203,15 +203,15 @@
 
 **7.** ใน <b>BENTO IDE</b> เปิด <code>esi-eva-board-to-scene</code> (ใช้ขั้น 1–7 ของกิจกรรม 1 (3/5) ที่อยู่ถัดไป) จบที่ <b>Open in Python</b>
 
-<img src="../../slides/img/steps/s11/s11-st-emp-07.webp" alt="เลข 7 ปุ่ม Open in Python" width="720">
+<img src="../../slides/img/steps/s11/s11-r4-st-emp-07.webp" alt="เลข 7 ปุ่ม Open in Python" width="720">
 
 *เลข 7: ปุ่ม Open in Python*
 
-**8.** ใน <b>BENTO IDE</b> ไม่ต้องวางบรรทัดใด กด <b>Run on Emulator</b>
+**8.** ใน <b>BENTO IDE</b> ไม่ต้องวางบรรทัดใด กด <b>Run on Emulator</b> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
-<img src="../../slides/img/steps/s11/s11-r3-st-emp-08.webp" alt="เลข 8 ปุ่ม Run on Emulator" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-emp-08.webp" alt="เลข 8 ปุ่ม Run on Emulator" width="720"> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
-*เลข 8: ปุ่ม Run on Emulator*
+*เลข 8: ปุ่ม Run on Emulator* <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
 **9.** ใน <b>Chrome</b> ครั้งแรกถ้าขึ้นกล่องขอสิทธิ์ กด <b>Allow</b>
 
@@ -224,6 +224,10 @@
 <img src="../../slides/img/steps/s11/s11-r3-p-emp-10.webp" alt="เลข 10 ลูกบิด POTEN" width="720">
 
 *เลข 10: ลูกบิด POTEN*
+
+<img src="../../slides/img/steps/s11/s11-real-eva-pot50.webp" alt="จอ Emulator ลูกบิด 50 และชิ้น Eva Kit ใน Scene ขึ้น Knob 50" width="720">
+
+*ภาพจาก BENTO Emulator (ซ้าย) และ Scene (ขวา) ลูกบิด 50*
 
 > <b>ควรเห็น</b> ชิ้น <b>Eva Kit</b> ใน Scene ขยับตามลูกบิด
 
@@ -269,7 +273,7 @@
 
 **7.** ใน <b>BENTO IDE</b> กด <b>Open in Python</b>
 
-<img src="../../slides/img/steps/s11/s11-st-eva-07.webp" alt="เลข 7 ปุ่ม Open in Python" width="720">
+<img src="../../slides/img/steps/s11/s11-r4-st-eva-07.webp" alt="เลข 7 ปุ่ม Open in Python" width="720">
 
 *เลข 7: ปุ่ม Open in Python*
 
@@ -285,11 +289,11 @@
 
 *เลข 9: 5 บรรทัดที่วางแล้ว IP ปิดทึบ*
 
-**10.** ใน <b>BENTO IDE</b> เหนือช่องโค้ด กด <b>Run on Emulator</b>
+**10.** ใน <b>BENTO IDE</b> เหนือช่องโค้ด กด <b>Run on Emulator</b> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
-<img src="../../slides/img/steps/s11/s11-r3-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator" width="720"> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
-*เลข 10: ปุ่ม Run on Emulator*
+*เลข 10: ปุ่ม Run on Emulator* <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
 **11.** ใน <b>Chrome</b> ครั้งแรกถ้าขึ้นกล่องขอสิทธิ์ กด <b>Allow</b>
 
@@ -308,6 +312,10 @@
 <img src="../../slides/img/steps/s11/s11-r3-p-eva-13.webp" alt="เลข 13 ลูกบิด POTEN เกิน 70" width="720">
 
 *เลข 13: ลูกบิด POTEN เกิน 70*
+
+<img src="../../slides/img/steps/s11/s11-r4-eva-nobroker.webp" alt="จอตัวอย่าง Eva Kit บน Emulator ป้าย NO BROKER" width="720">
+
+*NO BROKER คือจอทำงาน แต่ยังไม่ได้ต่อ Scene*
 
 > <b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>NO BROKER</b> แปลว่ายังไม่ได้วาง 5 บรรทัด หรือกด <b>Block</b> ที่ Chrome (แก้: ไอคอนซ้ายช่องที่อยู่ › <b>Site settings</b> › สิทธิ์เครือข่ายในเครื่อง ตั้ง <b>Allow</b> แล้วโหลดหน้าใหม่) ชิ้นค้าง 0 ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ใหม่ หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> (GitHub ของคอร์ส คาบ 11) วางในแท็บ <b>Python</b>
 
@@ -359,7 +367,7 @@
 
 **7.** ใน <b>BENTO IDE</b> กด <b>Open in Python</b>
 
-<img src="../../slides/img/steps/s11/s11-st-rt-07.webp" alt="เลข 7 ปุ่ม Open in Python" width="720">
+<img src="../../slides/img/steps/s11/s11-r4-st-rt-07.webp" alt="เลข 7 ปุ่ม Open in Python" width="720">
 
 *เลข 7: ปุ่ม Open in Python*
 
@@ -375,11 +383,11 @@
 
 *เลข 9: หน้าตาหลังวาง 5 บรรทัด (ภาพจากไฟล์ Eva Kit) IP ปิดทึบ*
 
-**10.** ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b>
+**10.** ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
-<img src="../../slides/img/steps/s11/s11-r3-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)" width="720"> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
-*เลข 10: ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)*
+*เลข 10: ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)* <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
 **11.** ใน <b>Emulator</b> แผง <b>Virtual Hardware Console</b> กด <b>F1</b> ค้างไว้
 
@@ -497,7 +505,7 @@
 
 **18.** ใน <b>Chrome</b> กล่องเดิม กด <b>Connect</b>
 
-<img src="../../slides/img/steps/s11/s11-st-rb-18.webp" alt="เลข 18 ปุ่ม Connect ในกล่องพอร์ต" width="720">
+<img src="../../slides/img/steps/s11/s11-r4-st-rb-18.webp" alt="เลข 18 ปุ่ม Connect ในกล่องพอร์ต" width="720">
 
 *เลข 18: ปุ่ม Connect ในกล่องพอร์ต*
 
@@ -533,7 +541,7 @@
 
 **24.** ใน <b>BENTO IDE</b> เปิด <code>esi-eva-board-to-scene</code> ใหม่ (กิจกรรม 1 (3/5) ขั้น 4–7) จบที่ <b>Open in Python</b>
 
-<img src="../../slides/img/steps/s11/s11-p-rb-24.webp" alt="เลข 24 ปุ่ม Open in Python" width="720">
+<img src="../../slides/img/steps/s11/s11-r4-p-rb-24.webp" alt="เลข 24 ปุ่ม Open in Python" width="720">
 
 *เลข 24: ปุ่ม Open in Python*
 
@@ -921,6 +929,10 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 
 *เลข 15: เปิดล่าสุด*
 
+<img src="../../slides/img/steps/s11/s11-r4-team-piece.webp" alt="Scene มีชิ้นบอร์ด Eva Kit ชื่อ eva-07" width="720">
+
+*ชิ้นที่วางและตั้งชื่อ eva-07 (ผังในภาพคือถังน้ำ)*
+
 > <b>ควรเห็น</b> หลังเปิดกลับ ชิ้นยังอยู่ และคำนำหน้าหัวข้อยังเป็นค่าเดิม <b>ผ่านเมื่อ</b> ชี้ชิ้นของตัวเองแล้วบอกได้ว่าแทนอะไรในหน้างานจริง
 
 > <b>ถ้าไม่เห็นแบบนี้:</b> เปิดกลับแล้วชิ้นหาย แปลว่ายังไม่ได้บันทึก ทำข้อ 10–11 ใหม่ ไฟล์ <code>esi-board-live.bentoscene</code> ใช้ถึงกิจกรรม 1 เท่านั้น กิจกรรม 2 ถึงงานรวมทำบนโปรเจกต์ทีม ต้องจับคู่ใหม่และวาง 5 บรรทัดของโปรเจกต์นี้
@@ -1018,6 +1030,10 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 
 *เลข 4: บรรทัด client_id*
 
+<img src="../../slides/img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT มีคอลัมน์ที่มาและหัวข้อ" width="720">
+
+*ภาพจากกิจกรรม 1: คอลัมน์ หัวข้อ คือชื่อที่ต้องอยู่ในตาราง*
+
 > <b>ควรเห็น</b> ตาราง topic ครบทุกหัวข้อที่โค้ดใช้ ทุกแถวติ๊กผ่าน 7 กติกา <b>ผ่านเมื่อ</b> โค้ชสุ่มชี้ 2 แถวแล้วบอกได้ว่าใครส่ง ใครรับ
 
 > <b>ถ้าไม่เห็นแบบนี้:</b> topic ที่ต่อสตริงหลายชั้น ให้ <code>print()</code> ออกมาดู <code>PREFIX[:-1]</code> คือคำนำหน้าที่ตัด <code>/</code> ท้ายออก ผล AI อยู่ที่ <code>device/</code> ซึ่ง Scene ฟังที่นั่นที่เดียว
@@ -1070,7 +1086,7 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 
 **8.** ใน <b>Chrome</b> กล่องเดิม กด <b>Connect</b>
 
-<img src="../../slides/img/steps/s11/s11-st-fld-08.webp" alt="เลข 8 ปุ่ม Connect ในกล่อง" width="720">
+<img src="../../slides/img/steps/s11/s11-r4-st-fld-08.webp" alt="เลข 8 ปุ่ม Connect ในกล่อง" width="720">
 
 *เลข 8: ปุ่ม Connect ในกล่อง*
 
@@ -1105,6 +1121,14 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 <img src="../../slides/img/steps/s11/s11-r3-p-fld-13.webp" alt="เลข 13 เลข 14 ลูกบิดเกิน 85 และปุ่มรับทราบเตือน (ภาพจาก Emulator)" width="720">
 
 *เลข 13 เลข 14: ลูกบิดเกิน 85 และปุ่มรับทราบเตือน (ภาพจาก Emulator)*
+
+<img src="../../slides/img/steps/s11/s11-r4-field-sim75.webp" alt="จออุปกรณ์หน้างาน eva-07 ค่า 75 เฝ้าระวัง ป้าย SIM มีเลข 1 2 3" width="720">
+
+<img src="../../slides/img/steps/s11/s11-r4-field-sim93.webp" alt="จอเดียวกันค่า 93 อันตราย" width="720">
+
+① `DEVICE = "eva-07"` → หัวจอ "อุปกรณ์หน้างาน eva-07" และชื่อในหัวข้อ<br>
+② `VALUE_TH` `UNIT` → ชื่อการ์ด "ค่าที่วัด (%)"<br>
+③ `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และสถานะ เฝ้าระวัง / อันตราย
 
 > <b>ควรเห็น</b> ป้ายมุมขวาบนเป็น <b>SIM</b> (ไม่ต่อ Scene) สถานะ <b>ปกติ</b> → <b>เฝ้าระวัง</b> → <b>อันตราย</b> หลังแตะรับทราบขึ้น "อันตราย (รับทราบแล้ว)" <b>ผ่านเมื่อ</b> บอกได้ว่า telemetry ของเราคือ `<PREFIX>dev/<ชื่อ>/telemetry`
 
@@ -1154,6 +1178,10 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 <img src="../../slides/img/steps/s11/s11-st-pair-08.webp" alt="เลข 8 ปุ่ม รับเข้า (ภาพจากรอบผู้ควบคุม การ์ดของคุณขึ้นเซนเซอร์)" width="720">
 
 *เลข 8: ปุ่ม รับเข้า (ภาพจากรอบผู้ควบคุม การ์ดของคุณขึ้นเซนเซอร์)*
+
+<img src="../../slides/img/steps/s11/s11-p-rb-pair-result.webp" alt="TERMINAL ขึ้น PAIR paired as ที่อยู่ปิดทึบ" width="720">
+
+*ภาพจากรอบจับคู่ผู้ควบคุม พิมพ์สองค่า ชื่อในภาพ bento-eva-board ของคุณคือ eva-เลขโต๊ะ บทบาทเซนเซอร์*
 
 > <b>ควรเห็น</b> TERMINAL ขึ้นบรรทัด <code>[PAIR] paired as</code> ตามด้วยชื่อบอร์ด ชื่อ Eva Kit ขึ้นในรายการบอร์ด
 
@@ -1221,6 +1249,12 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 
 *เลข 10: แถวข้อความ (ภาพจากระบบถังน้ำ หัวข้อของคุณต่างกัน)*
 
+<img src="../../slides/img/steps/s11/s11-r4-field-live.webp" alt="จออุปกรณ์หน้างาน eva-07 ป้าย LIVE" width="720">
+
+<img src="../../slides/img/steps/s11/s11-p-send-10.webp" alt="แผงข้อความมีแถวจากบอร์ด" width="720">
+
+*บน: จอบอร์ดเมื่อต่อแล้ว (ภาพรอบโบรกเกอร์ห้องเรียน) ล่าง: แถวจากบอร์ด (ภาพจากระบบถังน้ำ) หัวข้อของคุณต่างกัน*
+
 > <b>ควรเห็น</b> telemetry มาจาก<b>บอร์ด</b>ทุกราว 5 วินาที และทันทีเมื่อระดับเปลี่ยน ป้ายบนจอบอร์ดเป็น <b>LIVE</b> ชิ้นในผังไม่ขยับ (บทบาทเซนเซอร์)
 
 > <b>ถ้าไม่เห็นแบบนี้:</b> ① ค้าง SIM แปลว่ายังไม่ได้วาง 5 บรรทัด (หรือไม่ได้เลือกบรรทัด 1–6) หรือ Wi-Fi คนละวง ② หลุดตอนส่งแถวแรก แปลว่าหัวข้ออยู่นอก `dev/<ชื่อที่จับคู่>/`
@@ -1268,6 +1302,10 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 
 *เลข 6: บทบาท ผู้ควบคุม (ในภาพติ๊กหัวข้ออื่น ให้ติ๊กตามขั้น 6)*
 
+<img src="../../slides/img/steps/s11/s11-st-relay-05.webp" alt="ป้ายหัวแอป ส่งต่อให้ reTerminal เปิด" width="720">
+
+*ภาพหัวแอปบนโน้ตบุ๊ก ดูป้าย ส่งต่อให้ reTerminal (ภาพจับคู่ขั้น 6 ติ๊กหัวข้ออื่น ให้ติ๊กตามข้อความ)*
+
 > <b>ควรเห็น</b> ป้ายบนหัวแอปเขียน <b>ส่งต่อให้ reTerminal: เปิด</b> (โค้ชสาธิต) ชื่อ reTerminal และ Eva Kit อยู่ในรายการบอร์ดพร้อมกัน
 
 > <b>ถ้าไม่เห็นแบบนี้:</b> ป้ายเขียน <b>ปิด</b> ตรวจว่า <code>http.server</code> ยังรันอยู่ และ <code>url</code> ตรงกับบรรทัด <b>WebSocket:</b> ติ๊กหัวข้อไม่ครบ reTerminal จะถูกตัดตอนกดสั่ง ให้จับคู่ใหม่
@@ -1308,7 +1346,7 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 
 **6.** ใน <b>BENTO IDE</b> กด <b>Open in Python</b>
 
-<img src="../../slides/img/steps/s11/s11-r2-base-06.webp" alt="เลข 6 ปุ่ม Open in Python" width="720">
+<img src="../../slides/img/steps/s11/s11-r4-base-06.webp" alt="เลข 6 ปุ่ม Open in Python" width="720">
 
 *เลข 6: ปุ่ม Open in Python*
 
@@ -1399,6 +1437,12 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 <img src="../../slides/img/steps/s11/s11-st-link-06.webp" alt="เลข 6 บรรทัด d.get level" width="720">
 
 *เลข 6: บรรทัด d.get level*
+
+<img src="../../slides/img/course/s10-f1-emu.webp" alt="IDE และ Emulator เลข 1 หัวไฟล์ link เลข 2 ป้าย Eva เลข 3 ปุ่ม F1" width="720">
+
+① ไฟล์ link (ขึ้นต้นด้วย `T_EVA = PREFIX + "dev/ret-07/in/eva"`) อยู่เหนือ `while True:` → รับหัวข้อของ Eva<br>
+② `eva_lbl = label(...)` → ป้าย Eva บนจอ (ภาพนี้ยังไม่มีลิงก์)<br>
+③ `F1 = gpio.button(0)` → ปุ่ม F1 ส่งรับทราบ
 
 > <b>ควรเห็น</b> หัวไฟล์ link อยู่เหนือ <code>while True:</code> และไม่มีบรรทัดแดงใน IDE
 
@@ -1499,11 +1543,11 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 *เลข 2: 5 บรรทัดที่วางแล้ว*
 
-**3.** ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b>
+**3.** ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
-<img src="../../slides/img/steps/s11/s11-r3-st-mis-03.webp" alt="เลข 3 ปุ่ม Run on Emulator" width="720">
+<img src="../../slides/img/steps/s11/s11-r3-st-mis-03.webp" alt="เลข 3 ปุ่ม Run on Emulator" width="720"> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
-*เลข 3: ปุ่ม Run on Emulator*
+*เลข 3: ปุ่ม Run on Emulator* <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
 **4.** ใน <b>Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b>
 
@@ -1572,7 +1616,9 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 *เลข 4: ปุ่มรับทราบบนจอ reTerminal*
 
-**5.** ใน <b>Chrome</b> ปิดแท็บหน้าแอปส่งต่อ 10 วินาที ป้าย Eva บน reTerminal ขึ้น <b>Eva: ข้อมูลขาด</b> (ไม่ใช่ปกติ และไม่ใช่ 0 ตรงกับภารกิจ <code>stale_gauge</code> <code>stale_not_normal</code> <code>fail_safe_soil</code>, <code>stale_gauge</code> กับ <code>fail_safe_soil</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, <code>stale_not_normal</code> ของ <code>hmi-healthcare-scene-mid</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10)
+**5.** ใน <b>Chrome</b> ปิดแท็บหน้าแอปส่งต่อ 10 วินาที ป้าย Eva บน reTerminal ขึ้น <b>Eva: ข้อมูลขาด</b> (ไม่ใช่ปกติ และไม่ใช่ 0)
+
+ขั้น 5 ตรงกับภารกิจ <code>stale_gauge</code> <code>stale_not_normal</code> <code>fail_safe_soil</code>, <code>stale_gauge</code> กับ <code>fail_safe_soil</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, <code>stale_not_normal</code> ของ <code>hmi-healthcare-scene-mid</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10
 
 **6.** ใน <b>Chrome</b> เปิดแท็บกลับ (Cmd+Shift+T, Windows Ctrl+Shift+T) ป้าย Eva กลับมา
 
