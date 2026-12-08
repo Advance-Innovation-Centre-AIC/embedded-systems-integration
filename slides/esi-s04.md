@@ -339,13 +339,22 @@ Embedded Systems Integration คาบ 4 / 15
 <ol class="steps">
 <li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank"><code>hmi-ai-baby-cry-watch</code></a> ปล่อย <code>SCENE_IP = ""</code> ว่างไว้ กด <b>Run on Emulator</b></span></li>
 <li><span>เปิดแผง <b>EDGE AI</b> ใต้จอจำลอง กด <b>Start</b> ที่ <b>Audio in</b> เลือก <b>Test siren</b> (ตัวเลือกมี Off, Microphone, Test siren, Audio file) แล้วดูว่าตัวเลขเดิน</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น: ช่องกลางของเสียงเด็กร้อง (ต่อ)
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 2">
 <li><span>ดูบรรทัด "ร้องมา __ วินาที" กับ "ยังไม่ถึง 20 วินาที"</span></li>
 <li><span>หา <code>ALERT_MS</code> กับ <code>END_MS</code> ใต้ <code># ===== ตั้งค่า</code></span></li>
 <li><span>ตอบ: ร้อง 10 วินาทีแล้วเงียบ จอควรทำอะไร</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ร้องแล้วแต่ยังไม่นานพอ คือช่องกลาง ยังไม่เตือน เงียบนานพอจึงนับว่าจบรอบร้อง AI ก็มีช่องกลางแบบนี้ คือ "ไม่แน่ใจ"</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวเลขไม่เดิน กลับไปดูว่าแผง <b>EDGE AI</b> กด <b>Start</b> แล้ว และ <b>Audio in</b> ไม่ได้เป็น Off ผลบน Emulator มีป้าย จำลอง / SIM เป็นผลจำลอง ตัวเลขเดินตามความดังของเสียง แยกชนิดเสียงจริงทำบนบอร์ด</div>
-</div>
 </div>
 
 ---
