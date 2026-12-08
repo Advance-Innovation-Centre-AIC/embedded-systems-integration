@@ -273,11 +273,6 @@ Embedded Systems Integration คาบ 3 / 15
 </div>
 <div>
 <div class="think"><b>ทายก่อนรัน</b> กด USER BTN 1 ค้างไว้ ไฟ RGB จะติดค้าง กะพริบ หรือติดแวบเดียว</div>
-<ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=button-press" target="_blank"><code>button-press</code></a> (<b>Examples</b> → <b>Search examples...</b> → การ์ด) กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>)</span></li>
-<li><span>กด <b>USER BTN 1</b> (SW2) บนบอร์ดค้างไว้ ดูไฟ <b>RGB</b> แล้วปล่อย (บอร์ดมีปัญหา: Run on Emulator พอหัวแผงขึ้น <b>running</b> กด <b>USER BTN 1</b> ในแผง)</span></li>
-</ol>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> โปรแกรมอ่านปุ่มแค่ราว 4 วินาที กดไม่ทันให้กด <b>Program to Device</b> ใหม่ (บน Emulator ถ้าแผง Virtual Hardware Console ไม่ขึ้น กด <b>HW</b>)</div>
 </div>
 </div>
 
@@ -316,11 +311,6 @@ Embedded Systems Integration คาบ 3 / 15
 <div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง button-press</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 2">
-<li><span>อ่านโค้ด: หา <code>is_pressed()</code> ใน <code>for</code> (บรรทัด 10–11) ที่อ่านปุ่ม 20 รอบ รอบละ 0.2 วินาที</span></li>
-<li><span>ถามตัวเอง: ถ้าจะนับว่ากดกี่ครั้ง ต้องจำค่าอะไรของรอบก่อน</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ไฟติดตลอดที่กดค้าง นี่คือ <b>ระดับ</b> ยังนับครั้งไม่ได้ กิจกรรม 1 จะนับด้วย <b>ขอบ</b></div>
 <div class="dots">
 
 ① `gpio.button(0).is_pressed()` → ปุ่ม USER BTN 1 ที่กดค้าง (ภาพ ① ใต้ปุ่ม)
@@ -329,6 +319,90 @@ Embedded Systems Integration คาบ 3 / 15
 </div>
 </div>
 </div>
+
+---
+
+## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ · ทำตาม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play1-1.webp" alt="เลข 1 การ์ด PSoC Edge Eval Kit เลข 2 ปุ่มกากบาทปิดหน้า Welcome เลข 3 ปุ่ม Connect เลข 4 แถว KitProg3 CMSIS-DAP" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE, Chrome และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> คลิกการ์ด <b>PSoC Edge Eval Kit</b> (ถ้าแถบล่างซ้ายขึ้นชื่อนี้แล้ว ข้ามขั้นนี้และขั้นถัดไป)</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>×</b> มุมขวาบนของหน้า Welcome</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Connect</b> มุมขวาบน (ถ้าขึ้น <b>Connected</b> แล้ว ข้ามไปขั้น Examples)</span></li>
+<li><span>ใน <b>Chrome</b> หน้าต่างเลือกพอร์ต คลิกแถว <b>KitProg3 CMSIS-DAP</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ · ทำตาม (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play1-2.webp" alt="เลข 5 ปุ่ม Connect ในหน้าต่างเลือกพอร์ต เลข 6 ปุ่ม Examples เลข 7 ช่อง Search examples เลข 8 การ์ดของตัวอย่าง" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE, Chrome และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>Chrome</b> กดปุ่ม <b>Connect</b> ของหน้าต่างนั้น</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>Button Press</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>กดปุ่มแล้วไฟติด (Button Press Check)</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ · ทำตาม (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play1-3.webp" alt="เลข 9 ปุ่ม Open in Python เลข 10 ปุ่ม Program to Device เลข 11 ปุ่ม Replace เลข 12 ปุ่ม OK ใต้ Upload Successful" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE, Chrome และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ · ทำตาม (ต่อ 3)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play1-4.webp" alt="เลข 13 ปุ่ม USER BTN 1 กับไฟ RGB เลข 14 บรรทัด 10 ถึง 11" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE, Chrome และ BENTO Emulator</div>
+
+<div class="dots" style="font-size:.6em">
+
+① `gpio.button(0).is_pressed()` → ปุ่ม USER BTN 1 ที่กดค้าง (ภาพ ① ใต้ปุ่ม)
+② `gpio.led(2).on()` → ไฟ RGB ในแผง HW ติดตลอดที่กดค้าง (ภาพ ② ใต้ไฟ)
+
+</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 12">
+<li><span>ที่<b>บอร์ด</b> กด <b>USER BTN 1</b> (SW2) ค้างไว้ ดูไฟ RGB แล้วปล่อย</span></li>
+<li><span>ใน <b>BENTO IDE</b> หาบรรทัด 10–11 ที่เรียก <code>is_pressed()</code> แล้วคิดต่อ: ถ้าจะนับครั้ง ต้องจำค่าอะไรของรอบก่อน</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ไฟติดตลอดที่กดค้าง นี่คือ <b>ระดับ</b> ยังนับครั้งไม่ได้ กิจกรรม 1 จะนับด้วย <b>ขอบ</b></div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> โปรแกรมอ่านปุ่มแค่ราว 4 วินาที กดไม่ทันให้กด <b>Program to Device</b> ใหม่ (บน Emulator ถ้าแผง Virtual Hardware Console ไม่ขึ้น กด <b>HW</b>)</div>
 
 ---
 
@@ -356,10 +430,6 @@ Embedded Systems Integration คาบ 3 / 15
 </div>
 <div>
 <div class="think"><b>ทายก่อนรัน</b> ปล่อยลูกบิดไว้เฉย ๆ โปรแกรมจะรายงานค่าใหม่บ่อยแค่ไหน</div>
-<ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank"><code>aiot-s05-03-pot-setpoint-deadband</code></a> ด้วย <b>Open in Python</b> แล้วกด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>)</span></li>
-<li><span>หมุน <b>POTEN</b> บนบอร์ดช้า ๆ แล้วปล่อยมือ (บอร์ดมีปัญหา: Run on Emulator แล้วหมุนในแผง <b>HW</b>) ดูเส้นต่อเนื่อง (ค่าดิบ) กับเส้นขั้นบันได (ค่าที่รายงาน)</span></li>
-</ol>
 </div>
 </div>
 
@@ -370,13 +440,84 @@ Embedded Systems Integration คาบ 3 / 15
 ![bg right:34% contain](img/dots/s03/p10-pot-count.webp)
 
 <div class="play" style="display:block">
-<ol class="steps" style="counter-reset:st 2">
-<li><span>อ่านบรรทัดล่าง "อ่าน __ ครั้ง / รายงาน __ ครั้ง" แล้วจดไว้</span></li>
-<li><span>แก้ 1 จุด: บรรทัด 35 เป็น <code>DEAD_PCT = 0</code> กด <b>Program to Device</b> อีกครั้ง (ถามว่าแทนที่ กด <b>Replace</b>) ดู "อ่านกี่ครั้ง รายงานจริงกี่ครั้ง" ตอนมือไม่ได้แตะ</span></li>
+</div>
+
+---
+
+## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ · ทำตาม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play2-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>Pot setpoint</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>ลูกบิดตั้งค่าพร้อมแถบตาย (Pot setpoint with dead-band)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ · ทำตาม (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play2-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 จอลูกบิดตั้งค่า" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>บอร์ด</b> หมุน <b>POTEN</b> ช้า ๆ แล้วปล่อยมือ ดูเส้นค่าดิบกับเส้นขั้นบันได</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ · ทำตาม (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play2-3.webp" alt="เลข 9 บรรทัดนับจำนวนครั้ง เลข 10 บรรทัด DEAD_PCT เลข 11 ปุ่ม Program to Device เลข 12 ปุ่ม Replace" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ที่<b>จอ</b> จดบรรทัด <b>อ่าน __ ครั้ง / รายงาน __ ครั้ง</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 35 แก้ <code>DEAD_PCT = 2.0</code> เป็น <code>DEAD_PCT = 0</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ · ทำตาม (ต่อ 3)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play2-4.webp" alt="เลข 13 ปุ่ม OK ใต้ Upload Successful เลข 14 จำนวนครั้งที่รายงาน" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 12">
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>จอ</b> ไม่แตะลูกบิด ดูจำนวน <b>รายงาน</b> อีกครั้ง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> อ่านเป็นร้อยครั้ง รายงานจริงไม่กี่ครั้ง ตั้ง <code>DEAD_PCT = 0</code> จำนวนรายงานจริงพุ่งขึ้น</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> หา <code>DEAD_PCT</code> ไม่เจอ อยู่ในส่วนตั้งค่าบนหัวไฟล์ ค่าดิบขยับเองทั้งที่ไม่มีใครแตะเป็นเรื่องปกติ ลูกบิดเป็นเลข ADC ที่สั่นนิดหน่อยตลอด</div>
 </div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> หา <code>DEAD_PCT</code> ไม่เจอ อยู่ในส่วนตั้งค่าบนหัวไฟล์ ค่าดิบขยับเองทั้งที่ไม่มีใครแตะเป็นเรื่องปกติ ลูกบิดเป็นเลข ADC ที่สั่นนิดหน่อยตลอด · บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> แทน แล้วกดหรือหมุนในแผง <b>HW</b></div>
 
 ---
 ## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ
@@ -495,31 +636,106 @@ Embedded Systems Integration คาบ 3 / 15
 </div>
 <div>
 <div class="think"><b>ทายก่อนรัน</b> ลูปที่หลับ 200 ms ทุกรอบ ผ่านไป 40 รอบ จะช้ากว่านาฬิกาไหม</div>
-<ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> ด้วย <b>Open in Python</b> กด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>) ดูเลข "ช้าสะสม" ท่าที่ 1 แล้วท่าที่ 2</span></li>
-<li><span>อ่าน: ท่าที่ 1 หลับ 200 ms ทุกรอบ ท่าที่ 2 หักเวลางานออกก่อนหลับ</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ท่าที่ 1 ช้าสะสมโตทุกรอบ ท่าที่ 2 หยุดโต</div>
 </div>
 </div>
 
 ---
 
-## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ (ต่อ)
+## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ทำตาม
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอรอบลูปทุก 100 ms ส่งทุก 5 วินาที และตัวนับการกด" style="max-height:150px"><div class="credit">ขั้น 3–4 aiot-s10-05-send-every-5s-still-listen</div></div>
+<div class="shot"><img src="img/steps9/s03/play3a-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 2">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a> กด <b>Program to Device</b> แล้วกด <b>USER BTN 1</b> (SW2) บนบอร์ดระหว่างรอส่ง (บอร์ดมีปัญหา: Run on Emulator กดในแผง HW)</span></li>
-<li><span>เทียบเลขรอบลูปกับเลขที่ส่งแล้ว</span></li>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>ticks_ms</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>ตอนที่ 1 · คาบ 01 · 07. ticks_ms กับคาบจริงของลูป</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ทำตาม (ต่อ)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play3a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 จอช้าสะสม" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>จอ</b> ดูเลข <b>ช้าสะสม</b> ท่าที่ 1 (หลับ 200 ms ทุกรอบ) แล้วท่าที่ 2 (หักเวลางานก่อนหลับ)</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ท่าที่ 1 ช้าสะสมโตทุกรอบ ท่าที่ 2 หยุดโต</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> แทน แล้วกดหรือหมุนในแผง <b>HW</b></div>
+
+---
+
+## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ฟังปุ่มระหว่างรอ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play3b-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>ส่งทุก 5 วิ</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>ตอนที่ 4 · คาบ 10 · 05. ส่งทุก 5 วิ โดยไม่หยุดฟังคำสั่ง</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ฟังปุ่มระหว่างรอ (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play3b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ฟังปุ่มระหว่างรอ (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play3b-3.webp" alt="เลข 8 ตัวนับการกด เลข 9 เลขรอบลูปและเลขที่ส่ง" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 7">
+<li><span>ที่<b>บอร์ด</b> กด <b>USER BTN 1</b> (SW2) ระหว่างรอส่ง</span></li>
+<li><span>ที่<b>จอ</b> เทียบเลขรอบลูปกับเลขที่ส่งแล้ว</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ส่งทุก 5 วินาที แต่การกดยังถูกนับทันที</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> เลขช้าสะสมบน Emulator อาจต่างจากบอร์ด จดว่าได้จากที่ไหน ห้ามลบเวลาด้วย <code>t2 - t1</code> ตัวนับ ticks นับขึ้นแล้ววนกลับ ใช้ <code>time.ticks_diff(t2, t1)</code> เสมอ</div>
 </div>
 </div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> เลขช้าสะสมบน Emulator อาจต่างจากบอร์ด จดว่าได้จากที่ไหน ห้ามลบเวลาด้วย <code>t2 - t1</code> ตัวนับ ticks นับขึ้นแล้ววนกลับ ใช้ <code>time.ticks_diff(t2, t1)</code> เสมอ · บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> แทน แล้วกดหรือหมุนในแผง <b>HW</b></div>
 
 ---
 
@@ -697,78 +913,255 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 <div>
 <p style="font-size:.8em;margin:.2em 0"><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a> <b>ใช้จริง:</b> ปุ่มเรียกลิฟต์ต้องนับ "กี่ครั้ง" ไม่ใช่ "กดนานแค่ไหน"</p>
 <div class="think"><b>ทายก่อนรัน</b> กดค้าง 3 วินาที 1 ครั้ง ตัวนับจะขึ้นเท่าไร</div>
-<ol class="steps" style="font-size:.74em">
-<li><span>กด <b>Program to Device</b> (ถามว่าแทนที่ กด <b>Replace</b>) ดูสามท่าบนจอ: ไฟวิ่ง ไล่ความสว่าง รอปุ่ม</span></li>
-<li><span>ท่าที่ 3 กด <b>USER BTN 1</b> (SW2) บนบอร์ดค้าง 3 วินาที 1 ครั้ง แล้วกดสั้น ๆ 5 ครั้ง ดูตัวนับการกดบนจอ (บอร์ดมีปัญหา: Run on Emulator แล้วกดในแผง <b>HW</b>)</span></li>
-</ol>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด (ต่อ)
-
-![bg right:32% contain](img/dots/s03/p20-button-dots.webp)
-
-<div class="play" style="display:block">
-<ol class="steps" style="font-size:.74em;counter-reset:st 2">
-<li><span>อ่านโค้ด: หาบรรทัด <code>if down != was_down:</code> ① ตรงนี้คือการจับขอบ ถ้าไม่มี กดค้างครั้งเดียวจะนับเป็นร้อย</span></li>
-<li><span>แบบฝึกท้ายไฟล์ ให้ทุกการกดเลื่อนไปดวงถัดไป แก้จากล่างขึ้นบน: บรรทัด 215 <code>SHOW</code>→<code>cur</code> ลบบรรทัด 206 บรรทัด 201 แทนด้วย ดับ <code>leds[cur]</code> เลื่อน <code>cur</code> ติด <code>leds[cur]</code> ใต้บรรทัด 182 เติม <code>cur = SHOW</code> แล้วรันอีกครั้ง</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ท่าที่ 1 ไฟวิ่งทีละดวง ท่าที่ 3 กดค้าง 1 ครั้ง ตัวนับขึ้น 1<br><b>ผ่านเมื่อ</b> ตัวนับขึ้น 1 (ไม่ใช่หลายสิบ) และหลังแก้ ทุกการกดไฟเลื่อนไปดวงถัดไป (บนบอร์ด หรือในแผง <b>HW</b> ของ Emulator)</div>
-<div class="dots">
-
-① `if down != was_down:` → เลข กดไปแล้ว ขึ้นทีละ 1 ต่อการกด (ภาพ ①)
-② `state_lbl.text("กดอยู่")` → ป้ายสลับ ปล่อยอยู่ / กดอยู่ (ภาพ ②)
-
-</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่รู้จะเลื่อน <code>cur</code> อย่างไร ใช้ <code>cur = (cur + 1) % n_leds</code> ไฟชื่อ <code>RGB_RED</code> บน Eva เห็นเป็นสีน้ำเงิน ชื่อในเฟิร์มแวร์ไม่ตรงกับสีจริง ชื่อปุ่มดูจาก <code>btn.name()</code></div>
-</div>
-
----
-## กิจกรรม 2 จอสั่งของจริง และของจริงขึ้นจอ (LVGL ขั้น 2)
-
-<style scoped>.warn,.think{font-size:.68em}</style>
+## กิจกรรม 1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด · ทำตาม
 
 <div class="play">
 <div>
-<div class="duo" style="gap:10px">
-<figure><img src="img/steps/s03/s03-ex06-led.webp" alt="Emulator รัน ex06 เลข 1 ตัวควบคุมบนจอ เลข 2 LED ใน Emulator" style="max-height:118px"><figcaption>ขั้น 1 ex06: ① ตัวควบคุมบนจอ ② LED ใน Emulator</figcaption></figure>
-<figure><img src="img/steps/s03/s03-ex07-button.webp" alt="Emulator รัน ex07 เลข 1 ปุ่มในแผง HW เลข 2 ป้ายสถานะบนจอ" style="max-height:118px"><figcaption>ขั้น 2 ex07: ① ปุ่ม ② ป้ายสถานะ</figcaption></figure>
-</div>
-<div class="credit">ภาพจาก BENTO Emulator</div>
+<div class="shot"><img src="img/steps9/s03/act1a-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
-<p style="font-size:.7em;margin:.1em 0"><b>เปิด</b> ทีละไฟล์ด้วย <b>Examples</b> → <b>Open in Python</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator) <b>ใช้จริง:</b> ปุ่มบนจอสั่งไฟหน้าเครื่อง และไฟสถานะบนจอที่ตามปุ่มจริง</p>
-<div class="think"><b>ทายก่อนรัน</b> แตะปุ่ม ON บนจอ ไฟดวงไหนติด และโปรแกรมรู้ได้อย่างไรว่ามีคนแตะ</div>
-<ol class="steps" style="font-size:.7em">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control" target="_blank"><code>aiot-lvgl-sec2-eva-ex06-hw-led-control</code></a> แตะ <b>ON</b> / <b>OFF</b> บนจอ แล้วเลื่อนแถบ ดูไฟในแผง <b>HW</b> ที่ติดและหรี่ตาม</span></li>
-<li><span><a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex07-hw-button-status" target="_blank"><code>aiot-lvgl-sec2-eva-ex07-hw-button-status</code></a> กด <b>USER BTN 1</b> และแตะแผ่น <b>CAPSENSE</b> ในแผง <b>HW</b> (บนจอชื่อ CapSense BTN0) ดูป้าย <b>PRESSED</b> / <b>Released</b></span></li>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>Lights and a button</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>หลอดไฟกับปุ่มจริงตัวแรก (Lights and a button)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
 </ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด · ทำตาม (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act1a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 จอไฟจริงกับปุ่มจริง" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>จอ</b> ดูท่าที่ 1 ไฟวิ่ง และท่าที่ 2 ไล่ความสว่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด · ทำตาม (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act1a-3.webp" alt="เลข 9 ป้ายปุ่มและตัวนับการกด เลข 10 บรรทัดจับขอบ" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ที่<b>บอร์ด</b> ท่าที่ 3 กด <b>USER BTN 1</b> ค้าง 3 วินาที 1 ครั้ง แล้วกดสั้น ๆ 5 ครั้ง</span></li>
+<li><span>ใน <b>BENTO IDE</b> หาบรรทัด <code>if down != was_down:</code> นี่คือการจับขอบ</span></li>
+</ol>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> แทน แล้วกดหรือหมุนในแผง <b>HW</b></div>
+
+---
+
+## กิจกรรม 1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด · แบบฝึกไฟเลื่อน (แก้จากล่างขึ้นบน)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act1b-1.webp" alt="เลข 1 บรรทัด 215 เลข 2 บรรทัด 206 เลข 3 บรรทัด 201 เลข 4 บรรทัด 182" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 215 แก้ <code>SHOW</code> เป็น <code>cur</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> ลบบรรทัด 206 (<code>leds[SHOW].off()</code>)</span></li>
+<li><span>ใน <b>BENTO IDE</b> แทนบรรทัด 201 ด้วยสามบรรทัด <code>leds[cur].off()</code> · <code>cur = (cur + 1) % n_leds</code> · <code>leds[cur].on()</code> (เยื้องเท่าบรรทัดเดิม)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ใต้บรรทัด 182 เติม <code>cur = SHOW</code> (เยื้องเท่าบรรทัดบน)</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด · แบบฝึกไฟเลื่อน (แก้จากล่างขึ้นบน) (ต่อ)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act1b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ไฟที่เลื่อนตามการกด" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+
+<div class="dots" style="font-size:.6em">
+
+`cur = (cur + 1) % n_leds` → ดวงถัดไปติดเมื่อกดครั้งต่อไป
+
+</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>บอร์ด</b> กด <b>USER BTN 1</b> หลายครั้ง ดูไฟเลื่อน</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ตัวนับขึ้น 1 (ไม่ใช่หลายสิบ) และหลังแก้ ทุกการกดไฟเลื่อนไปดวงถัดไป (บนบอร์ด หรือในแผง <b>HW</b> ของ Emulator)</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่รู้จะเลื่อน <code>cur</code> อย่างไร ใช้ <code>cur = (cur + 1) % n_leds</code> ไฟชื่อ <code>RGB_RED</code> บน Eva เห็นเป็นสีน้ำเงิน ชื่อในเฟิร์มแวร์ไม่ตรงกับสีจริง ชื่อปุ่มดูจาก <code>btn.name()</code></div>
+
+---
+
+## กิจกรรม 2 จอสั่งของจริง และของจริงขึ้นจอ (LVGL ขั้น 2)
+
+<div class="think"><b>ทายก่อนรัน</b> แตะปุ่ม ON บนจอ ไฟดวงไหนติด และโปรแกรมรู้ได้อย่างไรว่ามีคนแตะ</div>
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act2a-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>HW LED Control</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>ปุ่มและสไลเดอร์คุมไฟจริง (HW LED Control, Eva Kit)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 จอสั่งของจริง และของจริงขึ้นจอ (LVGL ขั้น 2) (ต่อ)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act2a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ตัวควบคุมบนจอกับ LED" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>จอ</b> แตะ <b>ON</b> แล้ว <b>OFF</b> แล้วเลื่อนแถบ ดูไฟจริงติดและหรี่ตาม</span></li>
+</ol>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> แทน แล้วกดหรือหมุนในแผง <b>HW</b></div>
+
+---
+
+## กิจกรรม 2 ของจริงขึ้นจอ: ปุ่มและแผ่นสัมผัส
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act2b-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>HW Button Status</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>สถานะปุ่มจริงบนจอ (HW Button Status, Eva Kit)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 ของจริงขึ้นจอ: ปุ่มและแผ่นสัมผัส (ต่อ)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act2b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ปุ่มกับป้ายสถานะ" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>บอร์ด</b> กด <b>USER BTN 1</b> และแตะแผ่น CAPSENSE (บนจอชื่อ CapSense BTN0) ดูป้าย <b>PRESSED / Released</b></span></li>
+</ol>
+</div>
+</div>
+
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไฟติดผิดดวง เลือกดวงจากชื่อ ไม่ใช่จากเลข ดวงที่ชื่อ RGB_RED บน Eva เป็นสีน้ำเงิน จอหยุดรับปุ่มเพราะตัวอย่างรันครบเวลาแล้ว กด <b>Program to Device</b> ใหม่ (บอร์ดมีปัญหา: Run on Emulator)</div>
-</div>
-</div>
 
 ---
 
 ## LVGL ต่อ GPIO: ไฟและปุ่มจริงขับ widget บนจอ
 
-<style scoped>.think,.see,.warn{font-size:.68em}</style>
+<div class="think" style="font-size:.62em"><b>เทคนิค LVGL</b> สร้าง <code>ui.Bar</code> กับ <code>ui.Seg7</code> ครั้งเดียว แล้วลูปแก้เฉพาะค่า (<code>bar.value(pct)</code> <code>seg_led.text(...)</code>) และเรียก <code>ui.poll()</code> ทุกก้าวให้จอไม่ค้างระหว่างไฟวิ่ง</div>
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอไฟจริงกับปุ่มจริง ตัวนับการกดและชื่อปุ่ม" style="max-height:200px"></div>
-<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง <code>aiot-s01-11-lights-and-a-button</code></div>
+<div class="shot"><img src="img/steps9/s03/lvgl-gpio-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+
+<div class="dots" style="font-size:.6em">
+
+`bar.value(pct)` → แถบความสว่างบนจอ · `ui.poll()` → จอไม่ค้างระหว่างไฟวิ่ง
+
+</div>
 </div>
 <div>
-<ol class="steps" style="font-size:.74em">
-<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a> กด <b>Open in Python</b></span></li>
-<li><span>ต่อ Eva Kit ทาง USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator)</span></li>
-<li><span>มองไฟบนบอร์ดวิ่งทีละดวง พร้อมเลขดวงและชื่อไฟบนจอ แล้วดูแถบความสว่างขึ้นลง</span></li>
-<li><span>เมื่อจอรอปุ่ม กดปุ่มบนบอร์ดตามชื่อที่จอบอก ดูตัวนับ กดไปแล้ว (ครั้ง) เพิ่มทุกครั้งที่กด</span></li>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>Lights and a button</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>หลอดไฟกับปุ่มจริงตัวแรก (Lights and a button)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## LVGL ต่อ GPIO: ไฟและปุ่มจริงขับ widget บนจอ (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/lvgl-gpio-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## LVGL ต่อ GPIO: ไฟและปุ่มจริงขับ widget บนจอ (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/lvgl-gpio-3.webp" alt="เลข 8 จอไฟจริง เลข 9 ตัวนับการกด" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 7">
+<li><span>ที่<b>บอร์ด</b> ดูไฟวิ่งทีละดวง พร้อมเลขดวงและชื่อไฟบนจอ แล้วดูแถบความสว่าง</span></li>
+<li><span>ที่<b>บอร์ด</b> เมื่อจอรอปุ่ม กดปุ่มตามชื่อที่จอบอก ดูตัวนับ <b>กดไปแล้ว (ครั้ง)</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ไฟบนบอร์ดกับ widget บนจอเปลี่ยนพร้อมกัน</div>
-<div class="think"><b>เทคนิค LVGL</b> สร้าง <code>ui.Bar</code> กับ <code>ui.Seg7</code> ครั้งเดียว แล้วลูปแก้เฉพาะค่า (<code>bar.value(pct)</code> <code>seg_led.text(...)</code>) และเรียก <code>ui.poll()</code> ทุกก้าวให้จอไม่ค้างระหว่างไฟวิ่ง</div>
 </div>
 </div>
 
@@ -778,22 +1171,62 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 
 ## LVGL ต่อไมค์: เสียงขับแถบ ตัวเลข และกราฟบนจอ
 
-<style scoped>.think,.see,.warn{font-size:.68em}</style>
+<div class="think" style="font-size:.62em"><b>เทคนิค LVGL</b> <code>mic.level()</code> ให้ตัวเลขเดียว แล้วส่งให้ widget สามชิ้นพร้อมกัน: <code>ch.set_next(0, lv)</code> ของ <code>ui.Chart</code> <code>seg.text(...)</code> และ <code>bar.value(lv)</code> แล้ว <code>ui.poll()</code> ก่อน <code>time.sleep_ms(PERIOD_MS)</code> ทุกรอบ</div>
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดระดับเสียง กราฟ แถบ และตัวเลขความดัง" style="max-height:200px"></div>
-<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง <code>aiot-s08-02-mic-sound-level-meter</code></div>
+<div class="shot"><img src="img/steps9/s03/lvgl-mic-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+
+<div class="dots" style="font-size:.6em">
+
+`lv = mic.level()` → เลขเดียว ส่งให้กราฟ แถบ และตัวเลขบนจอ
+
+</div>
 </div>
 <div>
-<ol class="steps" style="font-size:.74em">
-<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> กด <b>Open in Python</b></span></li>
-<li><span>ต่อ Eva Kit ทาง USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator)</span></li>
-<li><span>พูดใส่บอร์ดตอนจอขึ้น พูดใส่บอร์ดได้เลย ดูกราฟ แถบ และตัวเลขความดังขยับพร้อมกัน</span></li>
-<li><span>หยุดพูด ดูทั้งสามอย่างตกลงมาเอง ส่วน ดังที่สุดที่เจอ ค้างค่าสูงสุด</span></li>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>Sound level meter</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>เครื่องวัดระดับเสียงในห้อง (Sound level meter)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## LVGL ต่อไมค์: เสียงขับแถบ ตัวเลข และกราฟบนจอ (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/lvgl-mic-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## LVGL ต่อไมค์: เสียงขับแถบ ตัวเลข และกราฟบนจอ (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/lvgl-mic-3.webp" alt="เลข 8 เครื่องวัดระดับเสียง เลข 9 ค่าสูงสุดบนจอ" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 7">
+<li><span>ที่<b>บอร์ด</b> พูดใส่บอร์ด ดูกราฟ แถบ และตัวเลขความดังขยับพร้อมกัน</span></li>
+<li><span>ที่<b>จอ</b> หยุดพูด ดูค่าตกลงเอง ส่วน <b>ดังที่สุดที่เจอ</b> ค้างค่าสูงสุด</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> กราฟ แถบ และตัวเลข 0 ถึง 100 ขยับพร้อมกัน ห้องเงียบแล้วตกลงมาเอง</div>
-<div class="think"><b>เทคนิค LVGL</b> <code>mic.level()</code> ให้ตัวเลขเดียว แล้วส่งให้ widget สามชิ้นพร้อมกัน: <code>ch.set_next(0, lv)</code> ของ <code>ui.Chart</code> <code>seg.text(...)</code> และ <code>bar.value(lv)</code> แล้ว <code>ui.poll()</code> ก่อน <code>time.sleep_ms(PERIOD_MS)</code> ทุกรอบ</div>
 </div>
 </div>
 
@@ -801,25 +1234,171 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 
 ---
 
-## กิจกรรม 2 จอสั่งของจริง และของจริงขึ้นจอ (ต่อ)
-
-<style scoped>.see{font-size:.68em}</style>
+## กิจกรรม 2 อ่านโค้ด: จอสั่ง กับ ของจริงขึ้นจอ
 
 <div class="play">
 <div>
-<div class="duo" style="gap:10px">
-<figure><img src="img/steps/s03/s03-ex11-capsense.webp" alt="Emulator รัน ex11 เลข 1 แผ่นสัมผัส เลข 2 จอที่ตอบ" style="max-height:118px"><figcaption>ขั้น 4 ex11: ① แผ่นสัมผัส ② จอ</figcaption></figure>
-<figure><img src="img/ex/aiot-s05-01-capsense-dimmer.webp" alt="จอสไลเดอร์สัมผัสหรี่ไฟ กราฟตำแหน่งนิ้วกับความสว่าง" style="max-height:118px"><figcaption>ขั้น 4 เทียบกับ capsense-dimmer</figcaption></figure>
+<div class="shot"><img src="img/steps9/s03/act2c-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE</div>
+
+<div class="dots" style="font-size:.6em">
+
+`ui.poll()` → รับการแตะจอ ปุ่ม ON/OFF บนจอจึงสั่งไฟได้ · `read_buttons()` → ป้าย PRESSED / Released บนจอเปลี่ยน
+
 </div>
 </div>
 <div>
-<ol class="steps" style="font-size:.7em;counter-reset:st 2">
-<li><span>อ่าน: ex06 รับ event <code>"clicked"</code> กับ <code>"value_changed"</code> จาก <code>ui.poll()</code> ส่วน ex07 อ่านปุ่มทุก 50 ms แล้วแก้จอเฉพาะตอนค่าเปลี่ยน</span></li>
-<li><span>ทำเอง: <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex11-capsense-hardware" target="_blank"><code>aiot-lvgl-sec2-eva-ex11-capsense-hardware</code></a> ลากแถบสัมผัส แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank"><code>aiot-s05-01-capsense-dimmer</code></a> ลากแบบเดียวกัน ปล่อยนิ้วแล้วไฟของสองไฟล์ทำเหมือนกันไหม หาบรรทัดที่ทำให้ต่าง</span></li>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>HW LED Control</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>ปุ่มและสไลเดอร์คุมไฟจริง (HW LED Control, Eva Kit)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> แตะจอแล้วไฟจริงติด กดปุ่มจริงแล้วป้ายบนจอเปลี่ยน<br><b>ผ่านเมื่อ</b> ชี้ได้ว่าบรรทัดไหนรับ event จากจอ บรรทัดไหนอ่านของจริงขึ้นจอ และอธิบายผลการปล่อยนิ้วของสองไฟล์ได้</div>
 </div>
 </div>
+
+---
+
+## กิจกรรม 2 อ่านโค้ด: จอสั่ง กับ ของจริงขึ้นจอ (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act2c-2.webp" alt="เลข 5 บรรทัดรับ event เลข 6 ปุ่ม Examples เลข 7 ช่อง Search examples เลข 8 การ์ดของตัวอย่าง" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE</div>
+
+<div class="dots" style="font-size:.6em">
+
+`ui.poll()` → รับการแตะจอ ปุ่ม ON/OFF บนจอจึงสั่งไฟได้ · `read_buttons()` → ป้าย PRESSED / Released บนจอเปลี่ยน
+
+</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> หาบรรทัด 138–143: รับ <code>clicked</code> และ <code>value_changed</code> จาก <code>ui.poll()</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>HW Button Status</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>สถานะปุ่มจริงบนจอ (HW Button Status, Eva Kit)</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 อ่านโค้ด: จอสั่ง กับ ของจริงขึ้นจอ (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act2c-3.webp" alt="เลข 9 ปุ่ม Open in Python เลข 10 บรรทัดอ่านปุ่ม" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE</div>
+
+<div class="dots" style="font-size:.6em">
+
+`ui.poll()` → รับการแตะจอ ปุ่ม ON/OFF บนจอจึงสั่งไฟได้ · `read_buttons()` → ป้าย PRESSED / Released บนจอเปลี่ยน
+
+</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+<li><span>ใน <b>BENTO IDE</b> หาบรรทัด 125–126: อ่านปุ่มทุกรอบ แล้วแก้จอเฉพาะตอนค่าเปลี่ยน</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 ทำเอง: ปล่อยนิ้วแล้วไฟของสองไฟล์ต่างกันไหม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act2d-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>CapSense Hardware</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>ปุ่มสัมผัสจริงคุมไฟ (CapSense Hardware, Eva Kit)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 ทำเอง: ปล่อยนิ้วแล้วไฟของสองไฟล์ต่างกันไหม (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act2d-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 แผ่นสัมผัสกับจอ" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>บอร์ด</b> ลากแถบสัมผัส แล้วปล่อยนิ้ว จดว่าไฟทำอย่างไร</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 ทำเอง: ปล่อยนิ้วแล้วไฟของสองไฟล์ต่างกันไหม (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act2d-3.webp" alt="เลข 9 ปุ่ม Examples เลข 10 ช่อง Search examples เลข 11 การ์ดของตัวอย่าง เลข 12 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>CapSense dimmer</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>สไลเดอร์สัมผัสหรี่ไฟ (CapSense dimmer)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 ทำเอง: ปล่อยนิ้วแล้วไฟของสองไฟล์ต่างกันไหม (ต่อ 3)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act2d-4.webp" alt="เลข 13 ปุ่ม Program to Device เลข 14 ปุ่ม Replace เลข 15 ปุ่ม OK ใต้ Upload Successful" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 12">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 ทำเอง: ปล่อยนิ้วแล้วไฟของสองไฟล์ต่างกันไหม (ต่อ 4)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act2d-5.webp" alt="เลข 16 สไลเดอร์สัมผัสหรี่ไฟ เลข 17 โค้ดของ capsense dimmer" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 15">
+<li><span>ที่<b>บอร์ด</b> ลากแบบเดียวกัน แล้วปล่อยนิ้ว</span></li>
+<li><span>ใน <b>BENTO IDE</b> หาบรรทัดที่ทำให้สองไฟล์ต่างกัน</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ชี้ได้ว่าบรรทัดไหนรับ event จากจอ บรรทัดไหนอ่านของจริงขึ้นจอ และอธิบายผลการปล่อยนิ้วของสองไฟล์ได้</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> แทน แล้วกดหรือหมุนในแผง <b>HW</b></div>
 
 ---
 
@@ -835,34 +1414,159 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 <div>
 <p style="font-size:.7em;margin:.1em 0"><b>เปิด</b> <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> ก่อน แล้วต่อด้วย <a href="https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat" target="_blank"><code>aiot-s01-07-ticks-and-beat</code></a> <b>ใช้จริง:</b> เครื่องวัดเสียงโรงงาน และปุ่มหยุดฉุกเฉินที่ลูปหลับจนไม่ตอบ</p>
 <div class="think"><b>ทายก่อนรัน</b> ห้องเงียบของโต๊ะเรากับโต๊ะข้าง ๆ ได้เลขเท่ากันไหม</div>
-<ol class="steps" style="font-size:.66em">
-<li><span>ไฟล์แรก (วัดห้องได้บนบอร์ดเท่านั้น) กด <b>Program to Device</b> ให้ทั้งโต๊ะเงียบ 10 วินาที จดระดับที่เห็นบ่อยสุด ทำ 3 ครั้งเอาค่าสูงสุด แล้วจดตอนพูดปกติและตอนตบมือ<br>บอร์ดมีปัญหา: <b>Run on Emulator</b> หมุน <b>POTEN</b> แทนเสียง (เกินครึ่ง = ดัง) ไว้ฝึกขั้นตอน เลขนี้ไม่ใช่เสียงห้อง เทียบโต๊ะไม่ได้</span></li>
-<li><span>บรรทัด 26 ตั้ง <code>QUIET</code> = ค่าห้องเงียบของโต๊ะ + เผื่อเล็กน้อย (Emulator: ดูว่าหมุน POTEN ถึงไหนป้ายจึงเปลี่ยน) แล้วรันอีกครั้ง</span></li>
-</ol>
-
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไมค์ได้ยินโต๊ะข้าง ๆ ด้วย ห้องดังทั้งห้องให้ลด <code>SENS</code></div>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า (ต่อ)
-
-<style scoped>.play .see,.warn,.think{font-size:.66em}</style>
+## กิจกรรม 3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า · ไฟล์ที่ 1
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูปกับช้าสะสม" style="max-height:130px"></div>
+<div class="shot"><img src="img/steps9/s03/act3a-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
-<ol class="steps" style="font-size:.66em;counter-reset:st 2">
-<li><span>ไฟล์ที่สอง กด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator) ดู "ช้าสะสม" ท่าที่ 1 กับท่าที่ 2</span></li>
-<li><span>บรรทัด 18 ตั้ง <code>SWITCH_AT = 41</code> (41 = ไม่เปลี่ยนท่า) ทำนายช้าสะสมตอนจบลงตารางก่อน แล้วรันจดค่าจริง</span></li>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>Sound level meter</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>เครื่องวัดระดับเสียงในห้อง (Sound level meter)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า · ไฟล์ที่ 1 (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act3a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ระดับเสียงห้องเงียบ" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>จอ</b> ทั้งโต๊ะเงียบ 10 วินาที จดระดับที่เห็นบ่อยสุด ทำ 3 ครั้งเอาค่าสูงสุด</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า · ไฟล์ที่ 1 (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act3a-3.webp" alt="เลข 9 ระดับเสียงตอนพูด เลข 10 บรรทัด QUIET เลข 11 ปุ่ม Program to Device" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ที่<b>จอ</b> จดระดับตอนพูดปกติ และตอนตบมือ</span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 26 แก้ <code>QUIET = 35</code> เป็นค่าห้องเงียบของโต๊ะ บวกเผื่อเล็กน้อย</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า · ไฟล์ที่ 1 (ต่อ 3)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act3a-4.webp" alt="เลข 12 ปุ่ม Replace เลข 13 ปุ่ม OK ใต้ Upload Successful" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 11">
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+</ol>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไมค์ได้ยินโต๊ะข้าง ๆ ด้วย ห้องดังทั้งห้องให้ลด <code>SENS</code> · วัดห้องได้บนบอร์ดเท่านั้น บน Emulator หมุน <b>POTEN</b> แทนเสียงเพื่อฝึกขั้น เทียบโต๊ะไม่ได้</div>
+
+---
+
+## กิจกรรม 3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า · ไฟล์ที่ 2
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act3b-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>ticks_ms</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>ตอนที่ 1 · คาบ 01 · 07. ticks_ms กับคาบจริงของลูป</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า · ไฟล์ที่ 2 (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act3b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ช้าสะสม" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>จอ</b> ดู <b>ช้าสะสม</b> ท่าที่ 1 กับท่าที่ 2</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า · ไฟล์ที่ 2 (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act3b-3.webp" alt="เลข 9 บรรทัด SWITCH_AT เลข 10 ปุ่ม Program to Device เลข 11 ปุ่ม Replace" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 18 แก้ <code>SWITCH_AT = 20</code> เป็น <code>SWITCH_AT = 41</code> (ไม่เปลี่ยนท่า) แล้วจดคำทำนายช้าสะสมก่อนรัน</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า · ไฟล์ที่ 2 (ต่อ 3)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act3b-4.webp" alt="เลข 12 ปุ่ม OK ใต้ Upload Successful เลข 13 ช้าสะสมตอนจบ" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 11">
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>จอ</b> จดช้าสะสมตอนจบ เทียบกับที่ทำนาย</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> แถบและเลข 0–100 ขยับตามเสียง เงียบแล้วตกลงเอง ช้าสะสมท่าที่ 1 โตทุกรอบ ท่าที่ 2 หยุดโต<br><b>ผ่านเมื่อ</b> ป้าย "ห้องเงียบ / มีเสียง" สลับถูกตามเสียงโต๊ะตัวเอง (บอร์ด) หรือตามเกณฑ์ที่ตั้งเมื่อหมุน POTEN (Emulator) และตารางช้าสะสมมีทั้งค่าทำนายกับค่าจริง จดว่าได้จากบอร์ดหรือ Emulator</div>
+</div>
+</div>
+
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ช้าสะสม ≈ ส่วนเกินต่อรอบ × จำนวนรอบ ดูคำใบ้ท้ายไฟล์ TERMINAL ไม่มีบรรทัดแรก ๆ ให้ดูที่จอ หรือกด Ctrl+C แล้ว Run ซ้ำ</div>
-</div>
-</div>
 
 ---
 
@@ -942,44 +1646,151 @@ def level_of(value):
 <div class="credit">ภาพจาก BENTO Emulator aiot-s10-05-send-every-5s-still-listen</div>
 
 ---
-## กิจกรรม 4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ (ต่อ)
 
-<div class="play">
-<div>
-<div class="shot"><img src="img/ex/aiot-s10-05-send-every-5s-still-listen.webp" alt="จอลูปเดียวสอง timer" style="max-height:150px"></div>
+## กิจกรรม 4 ลูปหลับนาน ปุ่มหายไหม
 
 | LOOP_MS | กดไป | บอร์ดรับได้ |
 |---|---|---|
 | 100 | 10 | |
 | 5000 | 10 | |
 
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act4a-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
-<ol class="steps" style="font-size:.76em">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<a href="https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen" target="_blank"><code>aiot-s10-05-send-every-5s-still-listen</code></a>: กด <b>Program to Device</b> แล้วกด <b>USER BTN 1</b> (SW2) 10 ครั้งระหว่างรอ จด "รับได้: _ ครั้ง" (บอร์ดมีปัญหา: Run on Emulator กดในแผง HW)</span></li>
-<li><span><b>ทดลองทำพัง</b> บรรทัด 38 <code>LOOP_MS = 5000</code> รันใหม่ กด 10 ครั้งเท่าเดิม (จดแล้วไปต่อ ไม่ต้องรอจบ)</span></li>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>ส่งทุก 5 วิ</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>ตอนที่ 4 · คาบ 10 · 05. ส่งทุก 5 วิ โดยไม่หยุดฟังคำสั่ง</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> <code>100</code> รับการกดเกือบทุกครั้ง <code>5000</code> รับน้อยลงมาก<br><b>ผ่านเมื่อ</b> ตารางมีเลขจริงสองแถว</div>
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ① ปุ่มถูกอ่านแค่ตอนที่ลูปตื่น ② "ทุก 5 วินาที" คือคำถาม ไม่ใช่คำสั่งให้หลับ <code>t_last</code> เก็บว่าทำครั้งล่าสุดเมื่อไร</div>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ (ต่อ 2)
+## กิจกรรม 4 ลูปหลับนาน ปุ่มหายไหม (ต่อ 1)
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/ex/aiot-s12-01-state-machine.webp" alt="จอเครื่องสถานะสามสถานะ" style="max-height:150px"></div>
+<div class="shot"><img src="img/steps9/s03/act4a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 จำนวนที่รับได้" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
-<ol class="steps" style="font-size:.76em;counter-reset:st 2">
-<li><span><a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a>: ตัดบรรทัด 37–38 ไปวางเหนือบรรทัด 35 รัน ดูป้าย แล้วย้ายกลับ</span></li>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>บอร์ด</b> กด <b>USER BTN 1</b> 10 ครั้งระหว่างรอ จด <b>รับได้ __ ครั้ง</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 ลูปหลับนาน ปุ่มหายไหม (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act4a-3.webp" alt="เลข 9 บรรทัด LOOP_MS เลข 10 ปุ่ม Program to Device เลข 11 ปุ่ม Replace" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 38 แก้ <code>LOOP_MS = 100</code> เป็น <code>LOOP_MS = 5000</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 ลูปหลับนาน ปุ่มหายไหม (ต่อ 3)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act4a-4.webp" alt="เลข 12 ปุ่ม OK ใต้ Upload Successful เลข 13 จำนวนที่รับได้ตอนลูปหลับนาน" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 11">
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>บอร์ด</b> กด 10 ครั้งเท่าเดิม จดแล้วไปต่อ ไม่ต้องรอจบ</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> <code>100</code> รับการกดเกือบทุกครั้ง <code>5000</code> รับน้อยลงมาก<br><b>ผ่านเมื่อ</b> ตารางมีเลขจริงสองแถว</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ① ปุ่มถูกอ่านแค่ตอนที่ลูปตื่น ② "ทุก 5 วินาที" คือคำถาม ไม่ใช่คำสั่งให้หลับ <code>t_last</code> เก็บว่าทำครั้งล่าสุดเมื่อไร · บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> แทน แล้วกดหรือหมุนในแผง <b>HW</b></div>
+
+---
+
+## กิจกรรม 4 สลับลำดับเงื่อนไข แล้วดูว่าอะไรพัง
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act4b-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>เครื่องสถานะ</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>Capstone · คาบ 12 · 01. เครื่องสถานะ OK / WARN / ALERT</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 สลับลำดับเงื่อนไข แล้วดูว่าอะไรพัง (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act4b-2.webp" alt="เลข 5 บรรทัด 37 ถึง 38 เลข 6 ตัดสองบรรทัด เลข 7 บรรทัด 35 เลข 8 ปุ่ม Program to Device" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> ลากเลือกบรรทัด 37–38 (<code>if value &gt; WARN_LIMIT:</code> กับ <code>return "WARN"</code>)</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Ctrl+X</b> (Mac <b>⌘X</b>) ตัดสองบรรทัดนั้น</span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกหน้าคำว่า <code>if</code> ของบรรทัด 35 กด <b>Ctrl+V</b> (Mac <b>⌘V</b>) แล้วจัดเยื้องให้ตรงบรรทัดอื่น</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 สลับลำดับเงื่อนไข แล้วดูว่าอะไรพัง (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/act4b-3.webp" alt="เลข 9 ปุ่ม Replace เลข 10 ปุ่ม OK ใต้ Upload Successful เลข 11 ป้ายสถานะ เลข 12 ย้อนกลับ" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+
+<div class="dots" style="font-size:.6em">
+
+`if value > ALERT_LIMIT:` → ต้องถามค่าสูงสุดก่อน ป้ายบนจอจึงขึ้น ALERT ได้
+
+</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>จอ</b> ทำให้ค่าสูงสุด ดูว่าป้ายขึ้น <b>ALERT</b> ไหม</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Ctrl+Z</b> (Mac <b>⌘Z</b>) จนบรรทัดกลับที่เดิม</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ป้ายเปลี่ยน OK → WARN → ALERT<br><b>ผ่านเมื่อ</b> บนจอ state machine ที่แก้ลำดับผิด ไม่เคยขึ้น ALERT (แล้วแก้กลับให้ถูก)</div>
+</div>
+</div>
+
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ③ <code>btn.value()</code> ได้ 0 เมื่อกด ส่วน <code>is_pressed()</code> กลับด้านให้แล้ว กับดักอยู่บนหัวไฟล์ <a href="https://ide.bentoedge.com/?example=aiot-s12-01-state-machine" target="_blank"><code>aiot-s12-01-state-machine</code></a></div>
-</div>
-</div>
 
 ---
 
@@ -1012,68 +1823,124 @@ def level_of(value):
 <div class="credit">ภาพจาก Scene แท็บ Missions ภารกิจ room_hot ขึ้น Pass</div>
 
 ---
-## กิจกรรม 4 (ต่อ) ภารกิจ My Room: ทำตามขั้นตอน (ขั้น 1–2)
 
-<style scoped>.steps{font-size:.6em}</style>
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: เตรียมห้องใน Scene
 
-<div class="cols">
-<div class="c40">
-<div class="shot"><img src="img/steps/s03/s03-p25-gap.webp" alt="หกขั้น: ① Scene ระบบห้องของฉัน ② แผงช่างและข้อความ MQTT ③ Scene จับคู่ BENTO IDE และ IDE วางข้อความ QR ④ บรรทัดแรก SCENE_IP ⑤ Run on Emulator กับบรรทัด connected ⑥ แท็บภารกิจขึ้น ผ่าน" style="max-height:490px"></div>
-<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE เลขในภาพตรงกับขั้นทางขวา (ปิดข้อความ QR ไว้ ของจริงห้ามโพสต์หรือส่งต่อ)</div>
+<!-- emu-ok: ภารกิจตัดสินบน Emulator -->
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/room1.webp" alt="เลข 1 ปุ่ม เปลี่ยนระบบ เลข 2 ระบบห้องของฉันหลังเลือก เลข 3 ปุ่ม แผงช่าง" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO Scene</div>
 </div>
 <div>
-
 <ol class="steps">
-<li><span>ใน BENTO Scene กด <b>เปลี่ยนระบบ</b> แล้วเลือก <b>ห้องของฉัน</b> (My Room)<br><b>ควรเห็น</b> ชื่อระบบที่แถบบนเป็น ห้องของฉัน และการ์ดห้องนอนบอกอุณหภูมิ</span></li>
-<li><span>เปิดสวิตช์ <b>แผงช่าง</b> ที่แถบบน ให้แผงข้อความ MQTT และแผงเหตุขัดข้องขึ้น ปล่อยความเร็วไว้ที่ ×10<br><b>ควรเห็น</b> <code>myroom/room</code> มาในแผงข้อความ MQTT ราวทุก 1 วินาที</span></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>เปลี่ยนระบบ</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> เลื่อนรายการ แล้วคลิก <b>ห้องของฉัน</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> กดสวิตช์ <b>แผงช่าง</b> ที่แถบบน ปล่อยความเร็วไว้ที่ <b>×10</b></span></li>
 </ol>
-
+<div class="see"><b>ควรเห็น</b> แผง <b>ข้อความ MQTT</b> มี <code>myroom/room</code> มาราวทุก 1 วินาที</div>
 </div>
 </div>
 
 ---
-## กิจกรรม 4 (ต่อ) ภารกิจ My Room: ทำตามขั้นตอน (ขั้น 3–4)
 
-<style scoped>.steps{font-size:.6em}</style>
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: จับคู่ IDE กับ Scene
 
-<div class="cols">
-<div class="c40">
-<div class="shot"><img src="img/steps/s03/s03-p25-gap.webp" alt="หกขั้น: ① Scene ระบบห้องของฉัน ② แผงช่างและข้อความ MQTT ③ Scene จับคู่ BENTO IDE และ IDE วางข้อความ QR ④ บรรทัดแรก SCENE_IP ⑤ Run on Emulator กับบรรทัด connected ⑥ แท็บภารกิจขึ้น ผ่าน" style="max-height:490px"></div>
-<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE เลขในภาพตรงกับขั้นทางขวา (ปิดข้อความ QR ไว้ ของจริงห้ามโพสต์หรือส่งต่อ)</div>
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/room2-1.webp" alt="เลข 1 ป้าย แชร์แล้ว เลข 2 ปุ่ม จับคู่ BENTO IDE เลข 3 ปุ่ม คัดลอก แถว IDE บนเครื่องนี้" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE (ปิดข้อความ QR ด้วยกล่องทึบ)</div>
 </div>
 <div>
-
-<ol class="steps" start="3">
-<li><span>ถ้ายังไม่ได้แชร์ Scene ในเครือข่าย ทำ <b>ให้บอร์ดและ Emulator ต่อเข้ามาได้</b> ก่อน ใน Scene เปิดหน้าต่าง <b>แชร์และจับคู่</b> กด <b>จับคู่ BENTO IDE</b> แล้วคัดลอกข้อความ QR ที่ขึ้น (ข้อความนี้เหมือนกุญแจเข้าห้อง ห้ามโพสต์หรือถ่ายภาพส่งต่อ)<br>ใน BENTO IDE กดปุ่ม <b>BENTO Scene</b> บนแถบเครื่องมือ วางในช่อง <b>QR text</b> แล้วกด <b>Pair</b><br><b>ควรเห็น</b> หน้าต่าง Connect to Scene มีช่อง QR text ที่วางข้อความแล้ว</span></li>
-<li><span>เปิด Chrome หรือ Edge ไปที่ลิงก์ตัวอย่างในตาราง (หน้าก่อน) กด <b>Open in Python</b> ถ้าขึ้นหน้าต่างเลือกบอร์ด เลือกการ์ดบอร์ดของคุณ (ไม่มีบอร์ดเลือก TESAIoT Dev Kit) ถ้า IDE ถามว่าแทนที่โค้ดในตัวแก้ไข กดปุ่มที่ขึ้นต้นด้วย <b>เปิด</b><br><b>ควรเห็น</b> โค้ดอยู่ในแท็บ <b>Python</b> บรรทัดแรกคือ <code>SCENE_IP = ""</code></span></li>
+<ol class="steps">
+<li><span>ใน <b>BENTO Scene</b> กดป้าย <b>แชร์แล้ว</b> ใต้แถบบน (ยังไม่แชร์ ทำขั้นแชร์ของคาบ 1 ก่อน)</span></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>จับคู่ BENTO IDE</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> แถว <b>IDE บนเครื่องนี้</b> กด <b>คัดลอก</b> (ข้อความนี้คือกุญแจเข้าห้อง ห้ามส่งต่อ)</span></li>
 </ol>
-
 </div>
 </div>
 
 ---
-## กิจกรรม 4 (ต่อ) ภารกิจ My Room: ทำตามขั้นตอน (ขั้น 5–6)
 
-<!-- emu-ok: ต่อ Emulator เข้า Scene ผ่านการจับคู่ ก่อน Scene 0.7.4 -->
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: จับคู่ IDE กับ Scene (ต่อ)
 
-<style scoped>.steps{font-size:.6em}</style>
-
-<div class="cols">
-<div class="c40">
-<div class="shot"><img src="img/steps/s03/s03-p25-gap.webp" alt="หกขั้น: ① Scene ระบบห้องของฉัน ② แผงช่างและข้อความ MQTT ③ Scene จับคู่ BENTO IDE และ IDE วางข้อความ QR ④ บรรทัดแรก SCENE_IP ⑤ Run on Emulator กับบรรทัด connected ⑥ แท็บภารกิจขึ้น ผ่าน" style="max-height:490px"></div>
-<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE เลขในภาพตรงกับขั้นทางขวา (ปิดข้อความ QR ไว้ ของจริงห้ามโพสต์หรือส่งต่อ)</div>
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/room2-2.webp" alt="เลข 4 ปุ่ม BENTO Scene เลข 5 ช่อง QR text เลข 6 ปุ่ม จับคู่" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE (ปิดข้อความ QR ด้วยกล่องทึบ)</div>
 </div>
 <div>
-
-<ol class="steps" start="5">
-<li><span>กด <b>▶ Run on Emulator</b> โดยไม่แก้โค้ด ถ้า Chrome ถามเรื่องอุปกรณ์ในเครือข่ายท้องถิ่น กด <b>Allow</b><br><b>ควรเห็น</b> TERMINAL ขึ้น <code>[emulator] connected to the real broker</code> ตามด้วยบรรทัด <code>[Scene]</code> ว่าผูกตัวอย่างนี้แล้ว</span></li>
-<li><span>ใน Scene เปิดแท็บ <b>ภารกิจ</b> (Missions) ของแผงเหตุขัดข้อง กดเริ่ม (<b>Start</b>) ภารกิจที่ตรงกับตัวอย่าง<br><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>ผ่าน</b> (<code>room_hot</code> ที่ ×10 ใช้เวลาราว 1 นาที 12 วินาที)</span></li>
+<ol class="steps" style="counter-reset:st 3">
+<li><span>ใน <b>BENTO IDE</b> กดปุ่ม <b>BENTO Scene</b> บนแถบเครื่องมือ</span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกช่อง <b>QR text</b> แล้ววาง (<b>Ctrl+V</b> / <b>⌘V</b>)</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>จับคู่ · Pair</b></span></li>
 </ol>
-
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> TERMINAL ขึ้น <code>refused</code> แปลว่า IDE ยังไม่ได้จับคู่กับระบบที่เปิดอยู่ ให้จับคู่ใหม่ที่ขั้น 3 ถ้าสลับระบบใน Scene ก็ต้องจับคู่ใหม่</div>
+---
+
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: รันแล้วอ่านผล
+
+<!-- emu-ok: ภารกิจตัดสินบน Emulator -->
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/room3-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Scene</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>หน้าต่างยามเย็น</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>Smart HMI: หน้าต่างยามเย็น</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: รันแล้วอ่านผล (ต่อ 1)
+
+<!-- emu-ok: ภารกิจตัดสินบน Emulator -->
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/room3-2.webp" alt="เลข 5 ปุ่ม Run on Emulator เลข 6 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome เลข 7 แท็บ ภารกิจ" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Scene</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b></span></li>
+<li><span>ใน <b>Chrome</b> หน้าต่าง <b>Access other apps and services on this device</b> กด <b>Allow</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: รันแล้วอ่านผล (ต่อ 2)
+
+<!-- emu-ok: ภารกิจตัดสินบน Emulator -->
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/room3-3.webp" alt="เลข 9 แถบผล ผ่าน" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Scene</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 7">
+<li><span>ใน <b>BENTO Scene</b> การ์ด <b>ห้องร้อนเกิน 30 °C ต้องเตือน</b> กด <b>▷ เริ่ม</b> แล้วรอ</span></li>
+<li><span>ใน <b>BENTO Scene</b> อ่านแถบผล (ที่ ×10 ใช้เวลาราว 1 นาที 12 วินาที)</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> การ์ดภารกิจขึ้น <b>ผ่าน</b></div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> TERMINAL ขึ้น <code>refused</code> แปลว่า IDE ยังไม่ได้จับคู่กับระบบที่เปิดอยู่ ให้จับคู่ใหม่ที่หน้าจับคู่ ถ้าสลับระบบใน Scene ก็ต้องจับคู่ใหม่</div>
 
 ---
 
@@ -1098,19 +1965,38 @@ def level_of(value):
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s02-copy-raw.webp" alt="ตัวอย่างจากคาบก่อน: บน หน้าไฟล์บน GitHub ไอคอน Copy raw file ข้างปุ่ม Raw ล่าง BENTO IDE แท็บ Python และบรรทัด 1 หลังวาง ชื่อไฟล์ในภาพต่างจากของวันนี้" style="max-height:420px"></div>
-<div class="credit">ภาพจาก GitHub และ BENTO IDE ใน Chrome ภาพนี้ถ่ายจากคาบก่อน ชื่อไฟล์ในภาพต่างจากของวันนี้ เลข 1 ถึง 3 ในภาพคือลำดับย่อยของภาพ (Copy raw, แท็บ Python, บรรทัด 1 หลังวาง)</div>
+<div class="shot"><img src="img/steps9/s03/copy-1.webp" alt="เลข 1 ไฟล์ s03_field_watch.py บน GitHub เลข 2 ไอคอน Copy raw file เลข 3 แท็บ Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก GitHub และ BENTO IDE</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> บน GitHub<br>กดไอคอน <b>Copy raw file</b> ข้างปุ่ม <b>Raw</b> มุมขวาบนของกรอบโค้ด</span></li>
-<li><span>ใน BENTO IDE กดแท็บ <b>Python</b> (ป้าย MICROPYTHON ขึ้น Editable)</span></li>
-<li><span>คลิกในตัวแก้โค้ด<br>กด Ctrl+A (Mac ⌘A)<br>กด Ctrl+V (Mac ⌘V) วางทับทั้งไฟล์</span></li>
+<li><span>ใน <b>Chrome</b> เปิดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> บน GitHub</span></li>
+<li><span>ใน <b>Chrome</b> กดไอคอน <b>Copy raw file</b> ข้างปุ่ม Raw</span></li>
+<li><span>ใน <b>BENTO IDE</b> กดแท็บ <b>Python</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## งานรวม (เปิดไฟล์): คัดลอกไฟล์ของคอร์สจาก GitHub ไปวางใน BENTO IDE (ต่อ)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/copy-2.webp" alt="เลข 4 ตัวแก้โค้ด เลข 5 เลือกทั้งไฟล์ เลข 6 บรรทัด 1 หลังวาง" style="max-height:360px"></div>
+<div class="credit">ภาพจาก GitHub และ BENTO IDE</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 3">
+<li><span>ใน <b>BENTO IDE</b> คลิกในตัวแก้โค้ด</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Ctrl+A</b> (Mac <b>⌘A</b>) เลือกทั้งไฟล์</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Ctrl+V</b> (Mac <b>⌘V</b>) วางทับ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้น <code># s03_field_watch.py</code> และไฟล์ยาว 189 บรรทัด</div>
-<div class="tip">ไฟล์นี้เป็นของคอร์ส ไม่มีใน Examples วางโดยไม่กด Ctrl+A ก่อน โค้ดเก่าจะค้างปนอยู่ในไฟล์</div>
 </div>
 </div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไฟล์นี้เป็นของคอร์ส ไม่มีใน Examples วางโดยไม่กด Ctrl+A ก่อน โค้ดเก่าจะค้างปนอยู่ในไฟล์</div>
 
 ---
 ## งานรวม: ฟังเสียงเครื่องจักร ตัดสิน เตือน รับทราบ
@@ -1124,30 +2010,106 @@ def level_of(value):
 </div>
 <div>
 <p style="font-size:.7em;margin:.1em 0"><b>เปิด</b> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank"><code>s03_field_watch.py</code></a> วางลงแท็บ <b>Python</b> ตามหน้าก่อน</p>
-<ol class="steps">
-<li><span>บรรทัด 21 แก้ <code>DEVICE_ID</code> เป็นเลขโต๊ะ กด <b>Program to Device</b> (ถามแทนที่ กด <b>Replace</b>) ดูว่าไม่มี error (บอร์ดมีปัญหา: Run on Emulator)</span></li>
-<li><span><b>บอร์ด:</b> หมุนลูกบิดตั้งเกณฑ์ ทำเสียงให้ขึ้น <b>เฝ้าดู</b> แล้ว <b>เตือน!</b> ไฟกะพริบ กดปุ่มที่จอบอกในบรรทัด "กด …" แล้วไฟนิ่ง<br><b>Emulator:</b> POTEN คุมทั้งเกณฑ์และเสียงจำลอง ให้ใส่ <code>#</code> หน้าบรรทัด 152 <code>warn_at = read_setpoint(warn_at)</code> เกณฑ์จะค้างที่ 50 / 70 แล้วหมุน <b>POTEN</b> ขึ้นช้า ๆ จนป้ายเป็น <b>เฝ้าดู</b> และ <b>เตือน!</b> กด <b>USER BTN 1</b> ป้ายต่อท้ายว่า (รับทราบ)</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> จอขึ้น "เฝ้าเครื่องด้วยเสียง" และ TERMINAL พิมพ์บรรทัด <code>{"id": ...}</code> ทุก 3 วินาที ไม่มี error</div>
 </div>
 </div>
 
 ---
 
-## งานรวม: ฟังเสียงเครื่องจักร ตัดสิน เตือน รับทราบ (ต่อ)
+## งานรวม: ฟังเสียงเครื่องจักร ตัดสิน เตือน รับทราบ · ทำตาม
 
-![bg right:30% contain](img/dots/s03/p39-watch.webp)
-
-<style scoped>.play .steps{font-size:.68em} .play .see{font-size:.66em} .tip{font-size:.66em}</style>
-
-<div class="play" style="display:block">
-<ol class="steps" style="counter-reset:st 2">
-<li><span>บรรทัด 24 ตั้ง <code>HYST = 0</code> รันใหม่ ทำให้ป้ายสลับ ปกติ กับ เฝ้าดู (Emulator: เสียงจำลองขึ้นลงช้า ๆ เอง วาง POTEN ตรงที่ป้ายเริ่มสลับแล้วปล่อยมือ) แตะปุ่ม <b>Console</b> สีเขียวบนจอ นับบรรทัด "ปกติ -> เฝ้าดู" ใน 30 วินาที ตั้ง <code>HYST = 5</code> แล้วทำซ้ำที่ตำแหน่งเดิม</span></li>
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/fw1-1.webp" alt="เลข 1 บรรทัด DEVICE_ID เลข 2 ปุ่ม Program to Device เลข 3 ปุ่ม Replace เลข 4 ปุ่ม OK ใต้ Upload Successful" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 21 แก้ <code>DEVICE_ID = "eva-00"</code> เป็นเลขโต๊ะ เช่น <code>"eva-07"</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ (บอร์ด ฉบับเต็ม)</b> โค้ชเห็น ① สามสถานะเปลี่ยนพร้อมไฟจริง ② กดรับทราบแล้วไฟหยุดกะพริบ ③ ตาราง HYST 0 กับ 5 มีเลขจริง<br><b>ผ่านเมื่อ (Emulator)</b> ① ป้ายเปลี่ยนครบสามสถานะตาม POTEN ② ป้ายขึ้น (รับทราบ) ③ ตาราง HYST 0 กับ 5 นับจาก Console และเขียนว่าได้จาก Emulator</div>
+</div>
 </div>
 
-<div class="tip"><b>ใช้จริง:</b> เฝ้าเสียงมอเตอร์หรือปั๊มตอนไม่มีคนอยู่ แบบฝึกการสั่นอยู่หน้าถัดไป TERMINAL ไม่มีบรรทัดแรก ๆ ให้ดูที่จอ หรือกด Ctrl+C แล้ว Run ซ้ำ</div>
+---
+
+## งานรวม: ฟังเสียงเครื่องจักร ตัดสิน เตือน รับทราบ · ทำตาม (ต่อ)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/fw1-2.webp" alt="เลข 5 จอ s03_field_watch.py เลข 6 จอ s03_field_watch.py" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ที่<b>บอร์ด</b> หมุนลูกบิดตั้งเกณฑ์ ทำเสียงให้ขึ้น <b>เฝ้าดู</b> แล้ว <b>เตือน!</b></span></li>
+<li><span>ที่<b>บอร์ด</b> กดปุ่มที่จอบอกในบรรทัด <b>กด …</b> ไฟหยุดกะพริบ</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอขึ้น "เฝ้าเครื่องด้วยเสียง" และ TERMINAL พิมพ์บรรทัด <code>{"id": ...}</code> ทุก 3 วินาที ไม่มี error</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: ใส่ <code>#</code> หน้าบรรทัด 152 กด <b>▶ Run on Emulator</b> เกณฑ์จะค้างที่ 50 / 70 แล้วหมุน POTEN แทนเสียง</div>
+
+---
+
+## งานรวม: เทียบ HYST 0 กับ 5
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/fw2-1.webp" alt="เลข 1 บรรทัด HYST เลข 2 ปุ่ม Program to Device เลข 3 ปุ่ม Replace เลข 4 ปุ่ม OK ใต้ Upload Successful" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 24 แก้ <code>HYST = 5</code> เป็น <code>HYST = 0</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## งานรวม: เทียบ HYST 0 กับ 5 (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/fw2-2.webp" alt="เลข 5 จอที่ป้ายสลับ เลข 6 บรรทัดใน Console เลข 7 บรรทัด HYST เลข 8 ปุ่ม Program to Device" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ที่<b>จอ</b> ทำให้ป้ายสลับ <b>ปกติ</b> กับ <b>เฝ้าดู</b> แล้วแตะปุ่ม <b>Console</b> สีเขียว</span></li>
+<li><span>ที่<b>จอ</b> นับบรรทัด <b>ปกติ -&gt; เฝ้าดู</b> ใน 30 วินาที จดลงตาราง</span></li>
+<li><span>ใน <b>BENTO IDE</b> แก้กลับเป็น <code>HYST = 5</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## งานรวม: เทียบ HYST 0 กับ 5 (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/fw2-3.webp" alt="เลข 9 ปุ่ม Replace เลข 10 ปุ่ม OK ใต้ Upload Successful เลข 11 นับซ้ำ" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>จอ</b> นับซ้ำที่ตำแหน่งเดิม จดลงตาราง</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> <b>ผ่านเมื่อ (บอร์ด ฉบับเต็ม)</b> โค้ชเห็น ① สามสถานะเปลี่ยนพร้อมไฟจริง ② กดรับทราบแล้วไฟหยุดกะพริบ ③ ตาราง HYST 0 กับ 5 มีเลขจริง<br><b>ผ่านเมื่อ (Emulator)</b> ① ป้ายเปลี่ยนครบสามสถานะตาม POTEN ② ป้ายขึ้น (รับทราบ) ③ ตาราง HYST 0 กับ 5 นับจาก Console และเขียนว่าได้จาก Emulator</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> <b>ใช้จริง:</b> เฝ้าเสียงมอเตอร์หรือปั๊มตอนไม่มีคนอยู่ แบบฝึกการสั่นอยู่หน้าถัดไป TERMINAL ไม่มีบรรทัดแรก ๆ ให้ดูที่จอ หรือกด Ctrl+C แล้ว Run ซ้ำ</div>
 
 ---
 
@@ -1173,11 +2135,6 @@ def read_vibration():
 
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 3">
-<li><span>(ถ้าบอร์ดพร้อม) แก้บรรทัด 142 <code>level = mic.level()</code> เป็น <code>level = read_vibration()</code><br>เติมฟังก์ชันทางซ้ายใต้บรรทัด 64 (แก้จากล่างขึ้นบน เลขบรรทัดจะไม่เลื่อน) ห้ามแตะส่วน 3)<br>กด <b>Program to Device</b> แล้วเขย่าบอร์ดแทนการทำเสียง</span></li>
-<li><span>บรรทัด 27 ตั้ง <code>DRAW_MS = 5000</code> กด <b>Program to Device</b><br>กดปุ่มรับทราบ ดูว่ารับทันทีไหม แล้วตอบว่าเพราะอะไร</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> เขย่าบอร์ดแล้วสถานะขยับจาก ปกติ ไปเฝ้าดูหรือเตือน ปุ่ม Shake ใน Emulator ขึ้น <b>เตือน!</b> สั้น ๆ ราว 1–2 วินาทีแล้วกลับเป็น ปกติ<br><b>บอร์ดมีปัญหา</b> กด <b>Run on Emulator</b> แล้วขยับ <b>TILT · BMI270</b> หรือ Shake ในแผง <b>HW</b><br><b>ผ่านเมื่อ</b> โค้ชเห็นว่าเขย่าแล้วสถานะเปลี่ยน และส่วน 3) ไม่ถูกแก้ตอนเปลี่ยนเซนเซอร์</div>
 </div>
 </div>
 
@@ -1186,6 +2143,63 @@ def read_vibration():
 ① `sensors.bmi270.motion()` → ปุ่ม Shake ในแผง HW ช่อง TILT · BMI270 (ภาพ ①)
 ② `return min(100, int(abs(g - 9.8) * 20))` → เลขช่องแรกบนจอขึ้นถึง 100 แล้วป้ายเป็น เตือน! (ภาพ ②)
 
+</div>
+
+---
+
+## งานรวม (ต่อ): เปลี่ยนเป็นวัดการสั่น แล้วลองหน่วงการวาดจอ · ทำตาม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/fw3-1.webp" alt="เลข 1 บรรทัด 142 เลข 2 บรรทัด 64 เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม Replace" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 142 แก้ <code>level = mic.level()</code> เป็น <code>level = read_vibration()</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> ใต้บรรทัด 64 วางฟังก์ชัน <code>read_vibration</code> จากหน้าก่อน (ห้ามแตะส่วน 3)</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## งานรวม (ต่อ): เปลี่ยนเป็นวัดการสั่น แล้วลองหน่วงการวาดจอ · ทำตาม (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/fw3-2.webp" alt="เลข 5 ปุ่ม OK ใต้ Upload Successful เลข 6 สถานะเปลี่ยนเมื่อเขย่า เลข 7 บรรทัด DRAW_MS เลข 8 ปุ่ม Program to Device" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>บอร์ด</b> เขย่าบอร์ดแทนการทำเสียง</span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 27 แก้ <code>DRAW_MS = 500</code> เป็น <code>DRAW_MS = 5000</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## งานรวม (ต่อ): เปลี่ยนเป็นวัดการสั่น แล้วลองหน่วงการวาดจอ · ทำตาม (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/fw3-3.webp" alt="เลข 9 ปุ่ม Replace เลข 10 ปุ่ม OK ใต้ Upload Successful เลข 11 จอหลังหน่วงการวาด" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>บอร์ด</b> กดปุ่มรับทราบ ดูว่ารับทันทีไหม แล้วบอกเหตุผล</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> เขย่าบอร์ดแล้วสถานะขยับจาก ปกติ ไปเฝ้าดูหรือเตือน ปุ่ม Shake ใน Emulator ขึ้น <b>เตือน!</b> สั้น ๆ ราว 1–2 วินาทีแล้วกลับเป็น ปกติ<br><b>บอร์ดมีปัญหา</b> กด <b>Run on Emulator</b> แล้วขยับ <b>TILT · BMI270</b> หรือ Shake ในแผง <b>HW</b><br><b>ผ่านเมื่อ</b> โค้ชเห็นว่าเขย่าแล้วสถานะเปลี่ยน และส่วน 3) ไม่ถูกแก้ตอนเปลี่ยนเซนเซอร์</div>
+</div>
 </div>
 
 ---
