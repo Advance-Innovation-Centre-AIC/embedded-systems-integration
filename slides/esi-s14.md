@@ -142,7 +142,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 .vid div{font-size:.6em;line-height:1.35;min-width:0}
 .vid p{margin:.15em 0}
 .vid b{font-size:1.05em}
-/* ---- รอบเขียนใหม่ 12-08: ด่าน ศัพท์ ถ้าไม่เห็นแบบนี้ ถ้ามีบอร์ด ---- */
+/* ---- รอบเขียนใหม่ 12-08: ด่าน ศัพท์ ถ้าไม่เห็นแบบนี้ กล่องบอร์ด ---- */
 .ifnot { background:#fff3e0; border-left:6px solid #ef6c00; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#5d4037; }
 .hasb { background:#f0faf8; border:2px dashed #00897b; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#004d40; }
 .gate { list-style:none; padding:0; margin:.3em 0; font-size:.9em; }
@@ -181,13 +181,28 @@ Embedded Systems Integration คาบ 14 / 15
 | <img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอ Emulator ของ aiot-s12-03 ป้ายสายตอนนี้ ครั้งถัดไปรออีก และกราฟขั้นบันได" style="height:40px;filter:none"> | **ปูพื้น 3 ภาพ: ถอยห่าง heartbeat และจอรอดเน็ตหลุด** <code>aiot-s12-03-reconnect-backoff</code> <code>aiot-s12-05-hmi-survives-offline</code> | สถานีวัดที่เน็ตหลุดกลางคืน ต้องต่อกลับเองก่อนเช้า |
 | <img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="จอ Emulator ของ aiot-s10-07 รายการขั้นเป็นสีเขียว" style="height:40px;filter:none"> | **กิจกรรม 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร** <code>aiot-s10-07-disconnect-frees-id</code> | มิเตอร์ไฟสองตัวใช้เลขที่อยู่เดียวกันบน RS-485 ได้ค่าผิดที่ดูเหมือนถูก |
 | <img src="img/course/s13-backoff-emu.webp" alt="จอ Emulator ของ aiot-s12-03 ป้าย offline ครั้งถัดไปรออีก 32000 ms" style="height:40px;filter:none"> | **กิจกรรม 2 ทำให้ Eva Kit ต่อใหม่เองแบบถอยห่าง** <code>aiot-s12-03-reconnect-backoff</code> | อุปกรณ์ที่กลับมาหลังเน็ตหลุด ต้องรอแล้วค่อยต่อ ไม่รัวใส่ broker |
+
+</div>
+
+---
+
+## วันนี้ทำอะไร (ต่อ กิจกรรม 3 ถึง ภารกิจ)
+
+<div style="font-size:.92em">
+
+| ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
+|---|---|---|
 | <img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอ Emulator ของ aiot-s12-05 สไลเดอร์ ป้าย net และตัวนับส่งไม่ออก" style="height:40px;filter:none"> | **กิจกรรม 3 ส่ง heartbeat และทำให้จอรอดเน็ตหลุด** <code>aiot-s12-04-heartbeat-and-alert</code> <code>aiot-s12-05-hmi-survives-offline</code> | คนหน้างานต้องรู้ว่าตัวเลขบนจอสดหรือค้าง |
 | <img src="img/guide/tls_boards.webp" alt="แผงต่อบอร์ดของ Scene บอร์ด tls-watch มีป้าย TLS" style="height:40px;filter:none"> | **กิจกรรม 4 ปิดช่องทางให้ปลอดภัย 4 ชั้น** <code>aiot-s11-07-real-reading-over-tls</code> (Eva Kit เท่านั้น) | กันคนกลางอ่านค่าที่ส่ง และตรวจจอก่อนส่งมอบ |
 | <img src="img/course/myscene-s14-failsafe.webp" alt="แผง OUTLINE คลิก on_fail_safe_soil และการ์ดภารกิจของ Scene 0.6.9" style="height:40px;filter:none"> | **ทำภารกิจที่เริ่มด้วยของพัง** <code>fail_safe_soil</code> <code>plc_offline</code> <code>meter_comm</code> <code>oee_unknown</code> (แต่ละข้อ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตามตัวอย่างในตารางกลุ่ม) | ของเงียบหรือพังต้องเตือนหรือหยุดงาน ไม่ใช่โชว์ 0 หรือปกติ |
 
 </div>
 
-<div class="tip" style="font-size:.68em"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b> ได้เลย<br>ชอบอ่านหลัก: อ่านหน้า "heartbeat บอกว่า "ยังอยู่" ส่วน alert บอกว่า "เปลี่ยน"" ก่อน<br>ชอบดูตัวอย่าง: ปลายทางของวันนี้อยู่ในหน้า "จอแย่ vs จอดี: เน็ตหลุดแล้วจอค้างเงียบ กับจอที่บอกสถานะ"</div>
+---
+
+## วันนี้ทำอะไร (ต่อ เริ่มตรงไหนและเวลา)
+
+<div class="tip" style="font-size:.68em"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> กด <b>Open in Python</b> แล้ว <b>Program to Device</b> ลง Eva Kit ได้เลย<br>ชอบอ่านหลัก: อ่านหน้า "heartbeat บอกว่า "ยังอยู่" ส่วน alert บอกว่า "เปลี่ยน"" ก่อน<br>ชอบดูตัวอย่าง: ปลายทางของวันนี้อยู่ในหน้า "จอแย่ vs จอดี: เน็ตหลุดแล้วจอค้างเงียบ กับจอที่บอกสถานะ"</div>
 
 <div class="timeline">
 <div style="flex:10;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
@@ -199,7 +214,7 @@ Embedded Systems Integration คาบ 14 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene ทำทุกกิจกรรมบน BENTO Emulator ได้ ขั้นที่ลงบอร์ด Eva Kit หรือ reTerminal อยู่ในกล่อง ถ้ามีบอร์ด ใบงาน sessions/s14-hardening/README.md</div>
+<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene ทุกกิจกรรมลงมือบน Eva Kit และ reTerminal ของเราเอง บอร์ดมีปัญหา: Run on Emulator ใบงาน sessions/s14-hardening/README.md</div>
 
 ---
 
@@ -261,7 +276,7 @@ Embedded Systems Integration คาบ 14 / 15
 </svg>
 </div>
 
-<div class="credit">แผนภาพของคอร์ส ตัวอย่างคาบ 12 ชุดนี้ต่อโบรกเกอร์ห้องเรียน ไม่ใช่ Scene ถ้ายังไม่ใส่บัญชีจะต่อไม่ได้ จึงเห็นอาการเน็ตหลุดโดยไม่ต้องถอดอะไร ถ้ามีบอร์ด โค้ชสาธิตแบบบอร์ดจริงใน Wi-Fi เดียวกันแล้วถอดปลั๊กเราเตอร์</div>
+<div class="credit">แผนภาพของคอร์ส ตัวอย่างคาบ 12 ชุดนี้ต่อโบรกเกอร์ห้องเรียน ไม่ใช่ Scene ถ้ายังไม่ใส่บัญชีจะต่อไม่ได้ จึงเห็นอาการเน็ตหลุดโดยไม่ต้องถอดอะไร ส่วน Eva Kit ของเราเองใน Wi-Fi เดียวกัน ให้ถอดปลั๊กเราเตอร์ดูเอง</div>
 
 ---
 
@@ -271,17 +286,30 @@ Embedded Systems Integration คาบ 14 / 15
 
 # ปูพื้นก่อนลงมือ: สามภาพของความเสถียร
 
-<div class="lead">ต่อจากคาบ 13: เปิดสำเนา <code>v_ok</code> ที่เซฟไว้ กด Run on Emulator แล้วจดจุดที่ผู้ใช้ลังเลมา 1 จุด วันนี้ไม่เพิ่มชิ้นใหม่ ทำให้ MVP ชุดเดิมไม่พัง</div>
+<div class="lead">ต่อจากคาบ 13: เปิดสำเนา <code>v_ok</code> ที่เซฟไว้ กด Program to Device ลง Eva Kit แล้วจดจุดที่ผู้ใช้ลังเลมา 1 จุด วันนี้ไม่เพิ่มชิ้นใหม่ ทำให้ MVP ชุดเดิมไม่พัง</div>
 
 <div class="anim-in">
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.62em;line-height:1.28;color:#fff">
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>1 ต่อใหม่แบบถอยห่าง</b></td><td>ถ้ามีบอร์ด ถอดปลั๊กเราเตอร์ระหว่างรัน ถามห้องว่า "บอร์ดควรรอกี่วินาทีก่อนลองต่อใหม่"</td><td>เปิด <code>aiot-s12-03-reconnect-backoff</code> กด Run on Emulator ดู ครั้งถัดไปรออีก (ms) ไต่ 2000 → 4000 → 8000 แล้วปล่อยไว้ ใช้ต่อในกิจกรรม 2</td><td>ลูปต่อใหม่ที่ไม่รัว broker และกลับมารอสั้นเมื่อต่อได้แล้ว</td></tr>
-<tr><td><b>2 heartbeat กับ alert</b></td><td>ชี้สามการ์ด ถามห้องว่า "ค่านิ่งเพราะสบายดี หรือเพราะบอร์ดหลุด ดูจากอะไร"</td><td>เปิด <code>s11_eva_field_node.py</code> (คาบ 11 ส่งทุก <code>SEND_MS</code> และทันทีเมื่อระดับเปลี่ยน) หา <code>SEND_MS</code> (บรรทัด 116) แล้วเทียบกับ <code>EVA_STALE_MS</code> ใน <code>s11_reterminal_eva_link.py</code> (บรรทัด 18) ที่จอ reTerminal ใช้ตัดสินว่าขึ้น "Eva: ข้อมูลขาด"</td><td>แยก "ยังอยู่" ออกจาก "เปลี่ยน" จอจึงบอกได้ว่าบอร์ดหลุด ไม่ใช่แค่ค่านิ่ง</td></tr>
-<tr><td><b>3 จอรอดเน็ตหลุด</b></td><td>ชี้แผนภาพสองแกน ถามห้องว่า "จอโชว์ -19 °C เฉย ๆ ตอนเน็ตหลุด คนหน้างานเข้าใจว่าอะไร"</td><td>เปิด <code>aiot-s12-05-hmi-survives-offline</code> ลากสไลเดอร์ ดูค่าบนจอเปลี่ยนทันที ส่วน ส่งไม่ออก ไต่ขึ้น</td><td>จอหน้างานใช้ได้ต่อตอนเน็ตหลุด และบอกว่าค่านี้ค้างมานานเท่าไร</td></tr>
+<tr><td><b>1 ต่อใหม่แบบถอยห่าง</b></td><td>ถามห้องว่า "บอร์ดควรรอกี่วินาทีก่อนลองต่อใหม่"</td><td>เปิด <code>aiot-s12-03-reconnect-backoff</code> กด Program to Device ลง Eva Kit แล้วถอดปลั๊กเราเตอร์ระหว่างรัน ดู ครั้งถัดไปรออีก (ms) ไต่ 2000 → 4000 → 8000 แล้วปล่อยไว้ ใช้ต่อในกิจกรรม 2 (บอร์ดมีปัญหา: Run on Emulator)</td><td>ลูปต่อใหม่ที่ไม่รัว broker และกลับมารอสั้นเมื่อต่อได้แล้ว</td></tr>
 </tbody></table>
-<p style="font-size:.8em;margin-top:.5em">รวมราว 15 นาที แล้วเริ่มกิจกรรม 1 ทันที เรื่องรับทราบกับเรื่องภาพบนจอมีหน้าลองเล่นสั้น ๆ ก่อนกิจกรรมที่ใช้ วิดีโอ 3 เรื่องอยู่ในหน้าการบ้าน</p>
+<p style="font-size:.8em;margin-top:.5em">สามภาพรวมราว 15 นาที แล้วเริ่มกิจกรรม 1 ทันที เรื่องรับทราบกับเรื่องภาพบนจอมีหน้าลองเล่นสั้น ๆ ก่อนกิจกรรมที่ใช้ วิดีโอ 3 เรื่องอยู่ในหน้าการบ้าน</p>
+</div>
+
+---
+
+<!-- _class: sec -->
+
+# ปูพื้นก่อนลงมือ (ต่อ ภาพ 2–3)
+
+<div class="anim-in">
+<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.62em;line-height:1.28;color:#fff">
+<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
+<tbody>
+<tr><td><b>2 heartbeat กับ alert</b></td><td>ชี้สามการ์ด ถามห้องว่า "ค่านิ่งเพราะสบายดี หรือเพราะบอร์ดหลุด ดูจากอะไร"</td><td>เปิด <code>s11_eva_field_node.py</code> (คาบ 11 ส่งทุก <code>SEND_MS</code> และทันทีเมื่อระดับเปลี่ยน) หา <code>SEND_MS</code> (บรรทัด 116) แล้วเทียบกับ <code>EVA_STALE_MS</code> ใน <code>s11_reterminal_eva_link.py</code> (บรรทัด 18) ที่จอ reTerminal ใช้ตัดสินว่าขึ้น "Eva: ข้อมูลขาด"</td><td>แยก "ยังอยู่" ออกจาก "เปลี่ยน" จอจึงบอกได้ว่าบอร์ดหลุด ไม่ใช่แค่ค่านิ่ง</td></tr>
+<tr><td><b>3 จอรอดเน็ตหลุด</b></td><td>ชี้แผนภาพสองแกน ถามห้องว่า "จอโชว์ -19 °C เฉย ๆ ตอนเน็ตหลุด คนหน้างานเข้าใจว่าอะไร"</td><td>เปิด <code>aiot-s12-05-hmi-survives-offline</code> กด Program to Device ลง Eva Kit ลากสไลเดอร์บนจอ ดูค่าบนจอเปลี่ยนทันที ส่วน ส่งไม่ออก ไต่ขึ้น (บอร์ดมีปัญหา: Run on Emulator)</td><td>จอหน้างานใช้ได้ต่อตอนเน็ตหลุด และบอกว่าค่านี้ค้างมานานเท่าไร</td></tr>
+</tbody></table>
 </div>
 
 ---
@@ -390,7 +418,7 @@ Embedded Systems Integration คาบ 14 / 15
 
 <div class="lead">ไล่จากกิจกรรม 1 ขึ้นไป เพราะกิจกรรมหลังใช้ของจากกิจกรรมก่อน ทุกกิจกรรมเริ่มด้วย ทาย 1 ประโยค แล้วรัน อ่าน แก้ 1 จุด และทำเองกับไฟล์ MVP ติดตรงไหนเรียกโค้ช</div>
 
-<div class="budget"><span>เซฟสำเนาที่รันได้ <b>ก่อนแก้</b></span><span>ถ้ามีบอร์ด Eva Kit ผ่าน <b>งานรวมคาบ 5</b> แล้ว</span><span>Scene รุ่นเดียวกับ <b>Demo Day</b></span><span>ก่อนพัก <b>จดว่าผ่านกี่กิจกรรม</b></span></div>
+<div class="budget"><span>เซฟสำเนาที่รันได้ <b>ก่อนแก้</b></span><span>Eva Kit ผ่าน <b>งานรวมคาบ 5</b> แล้ว</span><span>Scene รุ่นเดียวกับ <b>Demo Day</b></span><span>ก่อนพัก <b>จดว่าผ่านกี่กิจกรรม</b></span></div>
 
 ---
 
@@ -414,17 +442,31 @@ Embedded Systems Integration คาบ 14 / 15
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> รันตัวอย่างซ้ำทันทีด้วยชื่อเดิม broker จะรับไหม</div>
 <ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> กด <b>Open in Python</b> ใส่บัญชีห้องเรียนที่ <code>USERNAME</code> <code>PASSWORD</code> บรรทัด 21–22 แล้ว <b>Run on Emulator</b> ก่อนส่งงานคืนสองบรรทัดนั้นเป็นเดิม</span></li>
+<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id" target="_blank"><code>aiot-s10-07-disconnect-frees-id</code></a> กด <b>Open in Python</b> ใส่บัญชีห้องเรียนที่ <code>USERNAME</code> <code>PASSWORD</code> บรรทัด 21–22 แล้วกด <b>Program to Device</b> ลง Eva Kit ก่อนส่งงานคืนสองบรรทัดนั้นเป็นเดิม</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร (ต่อ ขั้น 2–4)
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 1">
+<li><span>กดรันซ้ำทันทีด้วยชื่อเดิม ดูรายการ <b>บอร์ด</b> ใน Scene (ชื่อ Eva Kit ขึ้นที่นี่เมื่อจับคู่แล้ว) ต้องมีชื่อเราชื่อเดียวและไม่หลุดสลับ</span></li>
 <li><span>เขียนตารางชื่อ 3 ชิ้น: Eva Kit, reTerminal, Mobile App บอร์ดที่จับคู่แล้วต่อด้วย <code>client_id=None</code> (กติกาข้อ 4 ตาราง 4.0 ของคาบ 11) Mobile App ใช้ <code>app-&lt;ชื่อบอร์ด&gt;-&lt;เลขสุ่ม&gt;</code> ไม่เกิน 23 ไบต์</span></li>
 <li><span>ค้นทุกไฟล์ด้วย <code>password</code> <code>pass</code> <code>ssid</code> ต้องไม่มีค่าจริง และไม่มีชิ้นไหนส่งเข้า <code>&lt;prefix&gt;sys/</code> เอง (กติกาข้อ 2)</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ใส่บัญชีแล้วขึ้น "ชื่อ … ว่างทันทีหลังบอกลา" และ "publish ตอนไม่ได้ต่อ = OSError ไม่ใช่ False" ไม่ใส่: ขั้น 1 "ต่อ broker ไม่ได้" แล้วหยุด (ปกติ)</div>
-<div class="hasb"><b>ถ้ามีบอร์ด (Eva Kit)</b> กดรันบอร์ดซ้ำทันที ดูรายการ <b>บอร์ด</b> ใน Scene มีชื่อเราชื่อเดียวและไม่หลุดสลับ</div>
-<div class="boss"><b>ผ่านเมื่อ</b> ตารางชื่อไม่ซ้ำกัน โค้ดไม่มีรหัสผ่าน และบอกเพื่อนได้ว่าทำไมต้องเรียก <code>mqtt.disconnect()</code></div>
-</div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ต่อติดแล้วหลุดสลับกัน แปลว่า client id ซ้ำ บอร์ดที่จับคู่ต้องต่อด้วย <code>client_id=None</code> ชื่อที่จับคู่ซ้ำเพื่อน ให้จับคู่ใหม่ด้วยเลขโต๊ะตัวเอง<br><b>ไม่มีบอร์ด</b> อ่านโค้ดของตัวอย่าง บรรทัด 23 <code>CLIENT_ID</code> ตัวเดียวทั้งสองรอบ กับบรรทัด 124 ต่อกลับด้วยชื่อเดิม ภารกิจ <code>meter_comm</code> (มิเตอร์ ID ซ้ำ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-building-scene-basic</code>) ทำในหน้า "ทำภารกิจที่เริ่มด้วยของพัง (สนามของฉัน)"</div>
+---
+
+## กิจกรรม 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร (ต่อ ผ่านเมื่อ)
+
+<div class="boss"><b>ผ่านเมื่อ</b> ตารางชื่อไม่ซ้ำกัน โค้ดไม่มีรหัสผ่าน และบอกเพื่อนได้ว่าทำไมต้องเรียก <code>mqtt.disconnect()</code></div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ต่อติดแล้วหลุดสลับกัน แปลว่า client id ซ้ำ บอร์ดที่จับคู่ต้องต่อด้วย <code>client_id=None</code> ชื่อที่จับคู่ซ้ำเพื่อน ให้จับคู่ใหม่ด้วยเลขโต๊ะตัวเอง<br><b>บอร์ดมีปัญหา:</b> Run on Emulator แล้วอ่านโค้ดของตัวอย่าง บรรทัด 23 <code>CLIENT_ID</code> ตัวเดียวทั้งสองรอบ กับบรรทัด 124 ต่อกลับด้วยชื่อเดิม ภารกิจ <code>meter_comm</code> (มิเตอร์ ID ซ้ำ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-building-scene-basic</code>) ทำในหน้า "ทำภารกิจที่เริ่มด้วยของพัง (สนามของฉัน)"</div>
 
 ---
 
@@ -447,15 +489,24 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ต่อไม่ได้เลย ครั้งที่ 7 จะรอกี่ ms</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> กด <b>Open in Python</b> แล้ว ① <b>Run on Emulator</b> ไม่ต้องแก้บรรทัด 26–27</span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank"><code>aiot-s12-03-reconnect-backoff</code></a> กด <b>Open in Python</b> แล้ว ① กด <b>Program to Device</b> ลง Eva Kit ไม่ต้องแก้บรรทัด 26–27 (บอร์ดมีปัญหา: <b>Run on Emulator</b> ตามปุ่ม ① ในภาพ)</span></li>
 <li><span>② อ่าน <b>สายตอนนี้</b> <b>ครั้งถัดไปรออีก (ms)</b> <b>ลองมาแล้ว (ครั้ง)</b> ③ ดูกราฟ แล้วหาจุดคูณสองที่บรรทัด 176 กับจุดรีเซ็ตที่บรรทัด 169</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 ทำให้ Eva Kit ต่อใหม่เองแบบถอยห่าง (ต่อ ขั้น 3–5)
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 2">
 <li><span>แก้ 1 จุด: บรรทัด 37 <code>BACKOFF_MAX_MS</code> เป็น 8000 แล้วรันใหม่</span></li>
 <li><span>ทำเอง: ในไฟล์ Eva ของ MVP (<code>s11_eva_field_node.py</code>) <code>link()</code> รอคงที่ <code>RETRY_MS</code> ใส่ 5 บรรทัดในกรอบซ้ายแทน แล้วตั้งเพดานของเราพร้อมเหตุผล</span></li>
+<li><span>กด <b>Program to Device</b> ลงไฟล์ Eva ของ MVP แล้วปิด Scene 30 วินาที เปิดกลับ ดูว่า Eva Kit ต่อกลับเอง ผลดูบนจอ Eva Kit ของเรา</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> 2000 → 4000 → 8000 ไต่ขึ้นเอง หลังแก้ขั้น 3 เลขหยุดที่ 8000</div>
-<div class="hasb"><b>ถ้ามีบอร์ด (Eva Kit)</b> กด <b>Program to Device</b> โค้ชปิด Scene 30 วินาทีแล้วเปิดกลับ ดูว่า Eva Kit ต่อกลับเอง ผลบนจอโค้ชเฉลย</div>
 <div class="boss"><b>ผ่านเมื่อ</b> บอกได้ว่าไฟล์ของเราคูณระยะที่บรรทัดไหน รีเซ็ตที่ไหน และเพดานเท่าไรเพราะอะไร</div>
-</div>
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายขึ้น online แปลว่าใส่บัญชีจริงไว้ ต่อได้จึงไม่ถอยห่าง ให้กลับเป็นตัวยึด (ห้ามเก็บรหัสผ่านลงไฟล์) เลขค้างที่เพดานแม้ต่อได้แล้ว แปลว่าลืมรีเซ็ต</div>
@@ -472,8 +523,8 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> เน็ตหลุดแล้ว สไลเดอร์ยังลากได้ไหม</div>
 <ol class="steps">
-<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline" target="_blank"><code>aiot-s12-05-hmi-survives-offline</code></a> กด <b>Open in Python</b> แล้ว ① <b>Run on Emulator</b></span></li>
-<li><span>② ลากสไลเดอร์ ดู <b>ค่าที่กำลังเฝ้าดู</b> ③ อ่าน <b>net: offline</b> กับ <b>ส่งไม่ออก</b> คาบส่งอยู่ที่บรรทัด 47 <code>SEND_EVERY_MS</code></span></li>
+<li><span>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline" target="_blank"><code>aiot-s12-05-hmi-survives-offline</code></a> กด <b>Open in Python</b> แล้ว ① กด <b>Program to Device</b> ลง Eva Kit (บอร์ดมีปัญหา: <b>Run on Emulator</b> ตามปุ่ม ① ในภาพ)</span></li>
+<li><span>② ลากสไลเดอร์บนจอ ดู <b>ค่าที่กำลังเฝ้าดู</b> ③ อ่าน <b>net: offline</b> กับ <b>ส่งไม่ออก</b> คาบส่งอยู่ที่บรรทัด 47 <code>SEND_EVERY_MS</code></span></li>
 </ol>
 </div>
 </div>
@@ -486,9 +537,9 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 <ol class="steps" style="counter-reset:st 2">
 <li><span>ทำเอง: ในไฟล์ Eva ของ MVP ให้ heartbeat กับ alert ใช้ timer คนละตัว (แบบ <code>aiot-s12-04-heartbeat-and-alert</code> บรรทัด 22 <code>HEARTBEAT_MS</code>)</span></li>
 <li><span>ในแอปคาบ 12 ดู <code>STALE_S</code> ใน <code>CONFIG</code> ของ <code>app.js</code> (บรรทัด 42 ค่าเดิม 15) ต้องมากกว่าคาบส่งของ Eva ถ้าเปลี่ยนคาบส่ง แก้ค่านี้ตาม</span></li>
+<li><span>ถอดไฟ Eva Kit ของเราแล้วปิดเราเตอร์ ดูจอ reTerminal ของเราที่จับคู่ด้วย PIN ไว้แล้ว (ยังไม่เคย: ทำตามหน้า "กิจกรรม 1 ขั้น 2: จับคู่ reTerminal กับ BENTO IDE ด้วย PIN" ของคาบ 6) จอยังแตะได้ ขึ้น "Eva: ข้อมูลขาด" และแอปขึ้น "ขาดการติดต่อ"</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอไม่ค้าง ตัวนับไต่ขึ้นทุก 3 วินาที เส้นเขียวอยู่ที่พื้น</div>
-<div class="hasb"><b>ถ้ามีบอร์ด (โค้ชสาธิต)</b> ถอดไฟ Eva Kit แล้วปิดเราเตอร์ จอ reTerminal ยังแตะได้ ขึ้น "Eva: ข้อมูลขาด" แอปขึ้น "ขาดการติดต่อ" ผลบนจอโค้ชเฉลย</div>
 <div class="boss"><b>ผ่านเมื่อ</b> ชี้ได้ว่า heartbeat กับ alert ใช้ timer คนละตัว และบอกได้ว่าค่าที่ค้างขึ้นข้อความอะไร</div>
 </div>
 
@@ -508,6 +559,20 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 <div class="goal"><b>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):</b> หน้างานไม่ต้องเรียกช่างเมื่อเราเตอร์รีบูต. เห็นด้วยไหม เพราะอะไร</div>
 
 <div class="credit">ภาพจาก BENTO Emulator สีเทาคือปกติ ใช้สีเฉพาะตอนผิดปกติ ป้ายแดงจึงเห็นได้ทันที</div>
+
+---
+
+## มูลค่าของจอ: จอที่ไม่ค้างเงียบตอนข้อมูลขาด
+
+<div class="cols">
+<div class="c55">
+<div class="think"><b>มูลค่าของจอ</b> คนที่มองจอนี้คือหัวหน้ากะในโรงงานแช่เย็นของ SME ที่ต้องตัดสินใจว่าจะเดินไปดูตู้หรือรอ จอที่ขึ้น "-19 °C ค้าง 2 นาที" และ "net: offline" ช่วยประหยัดเวลาเดินไปตรวจโดยไม่จำเป็น กันการตัดสินใจผิดจากค่าเก่า และบอกได้ว่าควรหยุดงานหรือเรียกช่างเมื่อใด จอที่โชว์ค่าเก่าเหมือนค่าสดทำให้เชื่อตัวเลขผิดโดยไม่รู้ตัว</div>
+<div class="goal"><b>ทำ:</b> เขียน 1 ประโยค ใครมองจอของทีมเรา (ตำแหน่ง) ในธุรกิจแบบไหน และจอที่บอกว่าข้อมูลขาดช่วยเขาประหยัดอะไร: เวลา การตัดสินใจผิด หรือการหยุดงาน ถ้าจะใส่ตัวเลข ให้เขียนว่า "สมมติ" ตรงตัวเลขนั้น</div>
+</div>
+<div>
+<div class="shot"><img src="img/steps/s14/s14-pvg-good.webp" alt="จอ Emulator ของ aiot-s12-05 ป้าย net: offline สีแดง และตัวนับ ส่งไม่ออก" style="max-height:260px"></div>
+</div>
+</div>
 
 ---
 
@@ -533,7 +598,7 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ป้ายสถานะเน็ตบนจอ ควรสร้างภาพใหม่ทุกครั้งที่สถานะเปลี่ยน หรือใช้ภาพเดิม</div>
 <ol class="steps" style="font-size:.74em">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=ui-image" target="_blank"><code>ui-image</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=ui-image" target="_blank"><code>ui-image</code></a> กด <b>Open in Python</b> แล้ว <b>Program to Device</b> ลง Eva Kit (บอร์ดมีปัญหา: <b>Run on Emulator</b>)</span></li>
 <li><span>แตะ <b>7.Status Icons</b> ดูไอคอน check กับ cross แล้วแตะ <b>&lt; Menu</b></span></li>
 <li><span>แตะ <b>4.Switch Icons</b> ภาพเดียวเปลี่ยนไอคอนทีละชื่อ ไม่ได้สร้างใหม่</span></li>
 </ol>
@@ -546,13 +611,14 @@ net_icon.color(0xE5484D)
 ```
 
 <div class="no" style="font-size:.66em">โมดูล <code>ui</code> ไม่มี style ไม่มีการเลือกฟอนต์ และไม่มี lv timer ภาพที่ใช้ได้คือไอคอนในตัวกับภาพ RGB565 ของเราเอง</div>
-<div class="tip" style="font-size:.66em"><b>ลองต่อเอง</b> เปิด <a href="https://ide.bentoedge.com/?example=wref-picture" target="_blank"><code>wref-picture</code></a> แล้ว <b>Run on Emulator</b> ภาพสามใบ ใบกลางหมุน ใบขวาโตขึ้น จดว่า <code>ui.Picture</code> ทำอะไรได้ที่ <code>ui.Image</code> ทำไม่ได้</div>
 </div>
 </div>
 
 ---
 
 ## LVGL ขั้น 11 ต่อ: ภาพกับหน่วยความจำ (ต่อ)
+
+<div class="tip" style="font-size:.66em"><b>ลองต่อเอง</b> เปิด <a href="https://ide.bentoedge.com/?example=wref-picture" target="_blank"><code>wref-picture</code></a> แล้ว <b>Program to Device</b> ลง Eva Kit (บอร์ดมีปัญหา: <b>Run on Emulator</b>) ภาพสามใบ ใบกลางหมุน ใบขวาโตขึ้น จดว่า <code>ui.Picture</code> ทำอะไรได้ที่ <code>ui.Image</code> ทำไม่ได้</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีภาพเลย แปลว่าชื่อไอคอนสะกดผิด ชื่อที่มีจริงอยู่ที่หัวไฟล์ <code>ui-image</code> บรรทัด 11–13</div>
 
@@ -596,8 +662,8 @@ net_icon.color(0xE5484D)
 <div class="think" style="margin-top:0"><b>ทาย:</b> ถ้าเข้ารหัสช่องแล้ว คนที่ได้กุญแจของจอ reTerminal ไปจะสั่งอะไรได้บ้าง</div>
 <ol class="steps">
 <li><span>Scene: <b>ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย</b> ที่ <b>โหมด TLS ของโบรกเกอร์</b> เลือก <b>TLS ฝั่งโบรกเกอร์</b> กด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b> (ทำก่อนจับคู่)</span></li>
-<li><span>รันตัวอย่างตามหน้าถัดไป ถ้ามีบอร์ด ทาง A ดูป้าย <b>TLS</b> ข้างชื่อบอร์ด ไม่มีบอร์ด อ่าน <code>aiot-s11-07-real-reading-over-tls</code> บรรทัด 99–107</span></li>
-<li><span>กรอกตาราง "ใครอ่าน ใครสั่ง" 4 แถวในหน้าถัดไป</span></li>
+<li><span>รันตัวอย่างตามหน้าถัดไปบน Eva Kit ทาง A ดูป้าย <b>TLS</b> ข้างชื่อบอร์ดใน Scene (บอร์ดมีปัญหา: <b>Run on Emulator</b> แล้วอ่าน <code>aiot-s11-07-real-reading-over-tls</code> บรรทัด 99–107)</span></li>
+<li><span>กรอกตาราง "ใครอ่าน ใครสั่ง" 4 แถวในหน้าที่ตามมา</span></li>
 <li><span>ตรวจ 13 ข้อในหน้า "④ ตรวจ 13 ข้อ เฉพาะข้อที่เปลี่ยน" (ชั้น ③ แผงความปลอดภัย ทำแล้วในหน้า "รับทราบ ไม่เท่ากับ แก้")</span></li>
 </ol>
 <div class="boss"><b>ผ่านเมื่อ</b> ตารางครบ 4 แถว ผลตรวจข้อ 7 (ไม่มีรหัสผ่านในโค้ด) และข้อ 8 (มีบรรทัด <code># SECURITY:</code>) ไม่ FAIL และบอกได้ว่าป้ายเข้ารหัสสองแบบมาจากไหน</div>
@@ -625,6 +691,13 @@ net_icon.color(0xE5484D)
 <p style="font-size:.7em">ทาง A <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s05-mqtt-mqtts/examples/s05_scene_tls_publish.py" target="_blank"><code>s05_scene_tls_publish.py</code></a> ส่งเข้าพอร์ต TLS ของ Scene<br>reTerminal 2.3.3 ขึ้นไปจับคู่แล้วต่อ TLS ได้ ก่อน 2.3.3 ใช้ MQTT ธรรมดา: สาธิต MQTTs ของ Eva แยกช่วง แล้วรันทั้งชุดตอนโหมด TLS ปิด<br><b>เฟิร์มแวร์ Eva Kit:</b> พอร์ต TLS ของ Scene ที่จับคู่ (ทาง A) ใช้ 1.13.2 ขึ้นไป โบรกเกอร์ห้องเรียน TLS พอร์ต 8886 ใช้ 1.13.4 ขึ้นไป</p>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
+</div>
+
+---
+
+## ① MQTTs บน Eva Kit เท่านั้น ② ใครอ่าน ใครสั่ง (ต่อ ขั้น 3 กรอกตาราง)
+
+<div class="cols">
 <div>
 
 <p style="font-size:.7em;margin:0 0 .2em"><b>ขั้น 3 กรอกเอง</b> แถวแรกเป็นตัวอย่าง ใช้ <b>กติกาของคอร์ส</b>: ให้สิทธิ์เท่าที่ชิ้นนั้นต้องใช้</p>
@@ -674,12 +747,23 @@ net_icon.color(0xE5484D)
 
 <div class="cols">
 <div>
-<div class="quest" style="font-size:.7em"><b class="lv">ผสมจริง + จำลอง</b> บอร์ดจริงที่เงียบไป ไม่ทำให้ Scene กลับไปใช้ค่าจำลองเอง<br><b>ทำ:</b> ① ถ้ามีบอร์ด (โค้ชสาธิต) ทำขั้น C ของหน้า ผสมจริง + จำลอง ให้บอร์ดส่งค่าแทนอุปกรณ์ ② หยุดโปรแกรมบนบอร์ด ③ รอ 1 นาที ④ ดูอุปกรณ์ที่แทนไว้: ป้ายยังขึ้น <b>รับจากบอร์ดแล้ว</b> และเกจค้างที่ค่าจริงค่าสุดท้าย ⑤ ในแผง <b>บอร์ดจริงแทนอุปกรณ์</b> กด <b>กลับไปให้ Scene จำลอง</b> ⑥ ดูป้ายกลับเป็น <b>จำลอง</b> ⑦ ตอบ: จอยังดูเหมือนสด จะรู้ได้อย่างไรว่าบอร์ดหายไปแล้ว<br><b>ไม่มีบอร์ด:</b> ข้าม ①–⑥ ทำ ⑦ เทียบกับตัวนับ <b>ส่งไม่ออก</b> ของ <code>aiot-s12-05-hmi-survives-offline</code><br><b>ผ่านเมื่อ:</b> บันทึก 1 บรรทัด: เวลาที่หยุด ป้ายที่เห็น และวิธีที่จะรู้ว่าบอร์ดหาย (เช่น ดูเวลาของข้อความล่าสุดในแผงข้อความ MQTT หรือให้บอร์ดส่ง heartbeat)</div>
-<div class="quest" style="font-size:.7em"><b class="lv">โบรกเกอร์ห้องเรียน</b> ไม่รับคนไม่ระบุตัว ต้องมีรหัสผ่าน และถ้าบัญชีเดียวมีเกิน 5 การเชื่อมต่อ จะถูกตัดตัวใหม่<br><b>ทำ:</b> อ่านตารางอาการต่อไม่ได้ในลิงก์ด้านล่าง เลือก 2 อาการมาเขียนว่าจะเตือนผู้ใช้อย่างไร<br><b>ผ่านเมื่อ:</b> มี 2 อาการพร้อมข้อความเตือนที่คนทั่วไปเข้าใจ</div>
+<div class="quest" style="font-size:.7em"><b class="lv">ผสมจริง + จำลอง</b> บอร์ดจริงที่เงียบไป ไม่ทำให้ Scene กลับไปใช้ค่าจำลองเอง<br><b>ทำ:</b> ① ทำขั้น C ของหน้า ผสมจริง + จำลอง ให้ Eva Kit ของเราส่งค่าแทนอุปกรณ์ ② หยุดโปรแกรมบน Eva Kit ③ รอ 1 นาที ④ ดูอุปกรณ์ที่แทนไว้: ป้ายยังขึ้น <b>รับจากบอร์ดแล้ว</b> และเกจค้างที่ค่าจริงค่าสุดท้าย ⑤ ในแผง <b>บอร์ดจริงแทนอุปกรณ์</b> กด <b>กลับไปให้ Scene จำลอง</b> ⑥ ดูป้ายกลับเป็น <b>จำลอง</b> ⑦ ตอบ: จอยังดูเหมือนสด จะรู้ได้อย่างไรว่าบอร์ดหายไปแล้ว<br><b>บอร์ดมีปัญหา:</b> ทำ ⑦ เทียบกับตัวนับ <b>ส่งไม่ออก</b> ของ <code>aiot-s12-05-hmi-survives-offline</code> ด้วย <b>Run on Emulator</b><br><b>ผ่านเมื่อ:</b> บันทึก 1 บรรทัด: เวลาที่หยุด ป้ายที่เห็น และวิธีที่จะรู้ว่าบอร์ดหาย (เช่น ดูเวลาของข้อความล่าสุดในแผงข้อความ MQTT หรือให้บอร์ดส่ง heartbeat)</div>
 </div>
 <div class="c40">
 <div class="shot"><img src="img/steps/s02/s02-07-scene-source-column.webp" alt="แผงข้อความ MQTT ของ Scene ตัวกรอง บอร์ด คอลัมน์ที่มาขึ้น บอร์ด" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO Scene คอลัมน์ ที่มา ขึ้น บอร์ด เมื่อค่ามาจากบอร์ดหรือโปรแกรมที่จับคู่ ขึ้น Scene พร้อมป้าย จำลอง เมื่อ Scene สร้างเอง แท็บกรอง ทั้งหมด / บอร์ด / Scene</div>
+</div>
+</div>
+
+---
+
+## ผสมจริง + จำลอง และโบรกเกอร์ห้องเรียน: รู้ว่าค่ามาจากไหน (ต่อ โบรกเกอร์ห้องเรียน)
+
+<div class="cols">
+<div>
+<div class="quest" style="font-size:.7em"><b class="lv">โบรกเกอร์ห้องเรียน</b> ไม่รับคนไม่ระบุตัว ต้องมีรหัสผ่าน และถ้าบัญชีเดียวมีเกิน 5 การเชื่อมต่อ จะถูกตัดตัวใหม่<br><b>ทำ:</b> อ่านตารางอาการต่อไม่ได้ในลิงก์ด้านล่าง เลือก 2 อาการมาเขียนว่าจะเตือนผู้ใช้อย่างไร<br><b>ผ่านเมื่อ:</b> มี 2 อาการพร้อมข้อความเตือนที่คนทั่วไปเข้าใจ</div>
+</div>
+<div class="c40">
 <div class="tip" style="font-size:.62em">ทางหลักของ <code>broker.bentoedge.com</code> คือ TLS พอร์ต <code>8886</code> (ใบรับรองสาธารณะ ไม่ต้องติดตั้งไฟล์) ใช้ได้กับ Eva Kit เฟิร์มแวร์ 1.13.4 ขึ้นไป reTerminal โมดูล MQTT และเฟิร์มแวร์ที่เก่ากว่าใช้พอร์ต <code>1884</code> (ไม่เข้ารหัส) โค้ชบอกค่าที่ใช้ <code>mosquitto</code> และ Python (paho 2) ใช้ได้ทั้งสองพอร์ต MQTT Explorer ให้ใช้ทางจับคู่กับ Scene ตามเดิม หน้าเว็บใช้ <code>wss</code> <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a> ขั้นเต็มของผสมจริง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
 </div>
 </div>
@@ -690,7 +774,16 @@ net_icon.color(0xE5484D)
 
 <div class="cols"><div>
 
-<div class="quest" style="font-size:.74em"><b class="lv">หน้างานของกลุ่ม</b> ภารกิจที่เริ่มด้วยเหตุขัดข้อง และจอบอกเองว่าข้อมูลขาด<br><b>ทำ:</b> ① เปิดตัวอย่างของแถวเรา วาง 5 บรรทัดจาก Scene รันบน Emulator ② คลิก <code>on_&lt;id&gt;()</code> ใน OUTLINE ③ แท็บ <b>ภารกิจ</b> เลือกภารกิจของแถวเรา กด <b>เริ่ม</b> ④ ดูจอตอนของพัง ต้องบอกว่าข้อมูลขาด ไม่ใช่ค้างค่าเดิมหรือขึ้น 0 ⑤ กลุ่มที่ไม่มีแถวตรง กด <b>เซนเซอร์หยุดส่ง</b> ระหว่างภารกิจของตัวเอง<br><b>ควรเห็น:</b> การ์ดภารกิจขึ้น ผ่าน ไม่ผ่าน หรือ ยังตัดสินไม่ได้ (ผลกลุ่มเรา โค้ชเฉลยบนจอ)<br><b>ไม่มีบอร์ด:</b> ขั้นนี้ใช้ Emulator อยู่แล้ว<br><b>ผ่านเมื่อ:</b> ภาพผลภารกิจ และบอกได้ว่าจอรู้ได้อย่างไรว่าข้อมูลขาด</div>
+<div class="quest" style="font-size:.74em"><b class="lv">หน้างานของกลุ่ม</b> ภารกิจที่เริ่มด้วยเหตุขัดข้อง และจอบอกเองว่าข้อมูลขาด<br><b>ทำ:</b> ① เปิดตัวอย่างของแถวเรา วาง 5 บรรทัดจาก Scene รันบน Emulator ② คลิก <code>on_&lt;id&gt;()</code> ใน OUTLINE ③ แท็บ <b>ภารกิจ</b> เลือกภารกิจของแถวเรา กด <b>เริ่ม</b> ④ ดูจอตอนของพัง ต้องบอกว่าข้อมูลขาด ไม่ใช่ค้างค่าเดิมหรือขึ้น 0 ⑤ กลุ่มที่ไม่มีแถวตรง กด <b>เซนเซอร์หยุดส่ง</b> ระหว่างภารกิจของตัวเอง<br><b>ควรเห็น:</b> การ์ดภารกิจขึ้น ผ่าน ไม่ผ่าน หรือ ยังตัดสินไม่ได้ (ผลกลุ่มเรา โค้ชเฉลยบนจอ)<br><b>บอร์ดมีปัญหา:</b> ไม่กระทบขั้นนี้ ภารกิจตัดสินบน Emulator อยู่แล้ว<br><b>ผ่านเมื่อ:</b> ภาพผลภารกิจ และบอกได้ว่าจอรู้ได้อย่างไรว่าข้อมูลขาด</div>
+
+</div><div class="c40">
+<div class="shot"><img src="img/course/myscene-s14-failsafe.webp" alt="เลข 1 แผง OUTLINE คลิก on_fail_safe_soil เลข 2 โค้ดของ on_fail_safe_soil คืนค่า soil_stale เลข 3 การ์ดภารกิจเซนเซอร์ดินไม่ส่งข้อมูลของ Scene 0.6.9" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 (รุ่นเก่า เลขบรรทัดในภาพไม่ตรงปัจจุบัน) ① OUTLINE ② <code>soil_stale()</code> ③ ผลของรุ่นนี้ โค้ชเฉลยบนจอ</div>
+</div></div>
+
+---
+
+## ทำภารกิจที่เริ่มด้วยของพัง (ต่อ ตารางภารกิจของแต่ละสาย)
 
 | ระบบ | ตัวอย่าง | ภารกิจ (ฟังก์ชัน) |
 |---|---|---|
@@ -700,10 +793,6 @@ net_icon.color(0xE5484D)
 
 <div class="tip" style="font-size:.7em">ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> ทั้งสี่ภารกิจ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (oee_unknown เป็นของตัว mid ซึ่งอ่านและรันใน Emulator เท่านั้น)</div>
 
-</div><div class="c40">
-<div class="shot"><img src="img/course/myscene-s14-failsafe.webp" alt="เลข 1 แผง OUTLINE คลิก on_fail_safe_soil เลข 2 โค้ดของ on_fail_safe_soil คืนค่า soil_stale เลข 3 การ์ดภารกิจเซนเซอร์ดินไม่ส่งข้อมูลของ Scene 0.6.9" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 (รุ่นเก่า เลขบรรทัดในภาพไม่ตรงปัจจุบัน) ① OUTLINE ② <code>soil_stale()</code> ③ ผลของรุ่นนี้ โค้ชเฉลยบนจอ</div>
-</div></div>
 
 ---
 
@@ -720,13 +809,22 @@ net_icon.color(0xE5484D)
 <div>
 <ol class="steps">
 <li><span>Scene: กด <b>ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย</b> ที่ช่อง <b>โหมด TLS ของโบรกเกอร์</b> เลือก <b>mTLS: อุปกรณ์ต้องมีใบรับรอง</b> กด <b>บันทึกและเริ่มโบรกเกอร์ใหม่</b> (บอร์ดที่ต่ออยู่หลุดครู่หนึ่งแล้วต่อกลับเอง)</span></li>
-<li><span>ถ้ามีบอร์ด (Eva Kit ที่จับคู่แล้ว) ที่ TERMINAL เรียก <code>mqtt.enrol()</code> พร้อมผู้สอน</span></li>
+<li><span>ที่ TERMINAL ของ Eva Kit ที่จับคู่แล้ว เรียก <code>mqtt.enrol()</code> พร้อมผู้สอน</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## เพิ่มกุญแจที่อยู่ใน Secure Core (ต่อ ขั้น 3–4)
+
+<div class="play" style="display:block">
+<ol class="steps" style="counter-reset:st 2">
 <li><span>หน้าเดียวกัน หัวข้อ <b>การรับบอร์ดเข้าระบบ</b> (คำขอรอ 10 นาที) เปิดหน้า <b>Secure Core Security</b> บนจอ Eva Kit เทียบลายนิ้วมือทีละกลุ่ม ต่างกลุ่มไหน กด <b>ไม่รับ</b></span></li>
 <li><span>ช่อง <b>ระดับกุญแจ</b> เลือกพร้อมผู้สอน ตรงทุกกลุ่มแล้วกด <b>รับเข้า</b> ใส่รหัสลับของเจ้าของเมื่อ Scene ถาม แล้วรันไฟล์ทาง A ของคาบ 5 ใหม่</span></li>
 </ol>
-<div class="see" style="font-size:.66em"><b>ควรเห็น</b> การ์ดคำขอขึ้นใต้ <b>คำขอที่รออยู่</b> แล้วแถวขึ้นว่ายืนยันแล้ว (ผลบนจอโค้ชเฉลย) <b>ไม่มีบอร์ด</b> อ่านหน้า <b>การรับบอร์ดเข้าระบบ</b> ในภาพ ตอบว่าลายนิ้วมือต้องตรงกันเพื่ออะไร</div>
+<div class="see" style="font-size:.66em"><b>ควรเห็น</b> การ์ดคำขอขึ้นใต้ <b>คำขอที่รออยู่</b> แล้วแถวขึ้นว่ายืนยันแล้ว (ผลบนจอโค้ชเฉลย) <b>บอร์ดมีปัญหา:</b> อ่านหน้า <b>การรับบอร์ดเข้าระบบ</b> ในภาพ ตอบว่าลายนิ้วมือต้องตรงกันเพื่ออะไร</div>
 <div class="warn" style="font-size:.62em"><code>mqtt.enrol()</code> ทำพร้อมผู้สอน ต่ออายุด้วย <code>renew=True</code> ได้ครั้งละหนึ่งต่อการรีเซ็ต (เฟิร์มแวร์ Eva Kit 1.13.0 ขึ้นไป) ใบรับรองบอกว่าบอร์ดไหนส่ง ไม่ได้บอกว่าเซนเซอร์วัดถูก Eva Kit เก็บกุญแจใน secure core (Cortex-M33) เสียบ OPTIGA™ Trust M shield เพิ่มได้ (แยกซื้อ) ห้ามปิด debug port ของบอร์ดห้อง (ย้อนกลับไม่ได้)</div>
-</div>
 </div>
 
 ---
@@ -743,18 +841,25 @@ net_icon.color(0xE5484D)
 <div>
 <ol style="font-size:.66em;margin:0;padding-left:1.3em">
 <li>อัดคลิปสำรองก่อน: รันเส้นทางเต็มหนึ่งรอบ อัดหน้าจอด้วยโปรแกรมอัดจอของเครื่องหรือมือถือ เซฟไฟล์ลงเครื่อง ปิด Wi-Fi แล้วลองเปิดดู</li>
-<li>ตั้งจอ Scene จอ reTerminal (หรือ Emulator) และแอปให้เห็นพร้อมกัน จับเวลา 5:00 ตามโจทย์ MVP ข้อ 8 สาธิตให้เพื่อนต่างสายดู</li>
+<li>ตั้งจอ Scene จอ reTerminal และ Eva Kit ของเรา กับแอปให้เห็นพร้อมกัน จับเวลา 5:00 ตามโจทย์ MVP ข้อ 8 สาธิตให้เพื่อนต่างสายดู</li>
 <li>ระหว่างสาธิต โค้ชหรือเพื่อนหยิบการ์ดเหตุขัดข้อง 1 ใบ (หน้าถัดไป) พอของพัง พูด ก ถึง ง ตามกล่องบน</li>
 <li>กู้หรือข้ามไปภายใน 30 วินาที แล้วสาธิตต่อจนจบ</li>
 </ol>
-<div class="boss" style="color:#37474f;font-size:.66em"><b>ผ่านเมื่อ</b> สาธิตจบภายใน 5:00 ตอนของพัง จอบอกได้เองว่าพังตรงไหน กู้หรือข้ามได้ภายใน 30 วินาที และเปิดคลิปสำรองได้โดยไม่ใช้เน็ต</div>
-<div class="ifnot" style="font-size:.62em"><b>ถ้าไม่เห็นแบบนี้:</b> ของพังแล้วจอไม่บอกอะไร กลับไปกิจกรรม 3 ให้จอขึ้นว่าค่าค้าง <b>ไม่มีบอร์ด</b> ซ้อมกับ Emulator ใช้การ์ดปิด Scene <b>ซ้อมคนเดียว</b> ตั้งเวลาปลุกในมือถือไว้กลางการสาธิต เสียงดังเมื่อไรให้ปิด Scene เอง</div>
 </div>
 <div class="c40">
 <div class="shot"><img src="img/steps/s14/s14-p28-gap.webp" alt="จอ Emulator ขึ้นออฟไลน์ แสดงเวลารอครั้งถัดไปและจำนวนครั้งที่ลองต่อใหม่ เลข 1–3 ตรงกับสามกล่องแรก" style="max-height:230px"></div>
 <div class="credit" style="color:#e3f2fd">เลข 1 สายตอนนี้ offline (ก) เลข 2 MQTT: ออฟไลน์ (ข) เลข 3 ครั้งถัดไปรออีก 60000 ms ลองมาแล้ว 5 ครั้ง (ค) ภาพจาก <code>aiot-s12-03-reconnect-backoff</code> ใน Emulator ส่วน ง ไปต่อ เป็นคำพูด ไม่อยู่ในภาพ</div>
 </div>
 </div>
+
+---
+
+<!-- _class: sec -->
+
+# ซ้อมสาธิต + ซ้อมเหตุขัดข้อง (ต่อ ผ่านเมื่อ)
+
+<div class="boss" style="color:#37474f;font-size:.66em"><b>ผ่านเมื่อ</b> สาธิตจบภายใน 5:00 ตอนของพัง จอบอกได้เองว่าพังตรงไหน กู้หรือข้ามได้ภายใน 30 วินาที และเปิดคลิปสำรองได้โดยไม่ใช้เน็ต</div>
+<div class="ifnot" style="font-size:.62em"><b>ถ้าไม่เห็นแบบนี้:</b> ของพังแล้วจอไม่บอกอะไร กลับไปกิจกรรม 3 ให้จอขึ้นว่าค่าค้าง <b>บอร์ดมีปัญหา:</b> Run on Emulator ใช้การ์ดปิด Scene <b>ซ้อมคนเดียว</b> ตั้งเวลาปลุกในมือถือไว้กลางการสาธิต เสียงดังเมื่อไรให้ปิด Scene เอง</div>
 
 ---
 
@@ -780,9 +885,16 @@ net_icon.color(0xE5484D)
 
 <div class="clip"><b>โค้ชสุ่มให้คุณ 1 หัวข้อจากการ์ดข้างล่าง</b> ทำคลิป ยาวไม่เกิน 2:00 นาที แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) อธิบายให้เพื่อนเข้าใจ แล้วส่งที่ space.bentoedge.com ส่งก่อนคาบ 15 หัวข้อหนึ่งมีคนได้ 3–4 คนรวมคุณ จึงต้องยกตัวอย่างจากหน้างานของตัวเอง คลิปจะได้ไม่ซ้ำกัน</div>
 
-<div class="cards clipcards anim-in">
+<div class="cards clipcards anim-in" style="grid-template-columns:repeat(2,1fr)">
 <div class="card" style="background:#124e78"><b>a1 ชื่อซ้ำ broker เตะตัวเก่าออก</b>ทำไม client id ต้องไม่ซ้ำ สองบอร์ดที่ใช้ชื่อเดียวกันต่อติดแล้วหลุดสลับกันอย่างไร และกฎชื่อของ Scene มีอะไรบ้าง<span class="where">อ่านที่ สไลด์ "กิจกรรม 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร" (กล่องทำไมชื่อต้องไม่ซ้ำ) และ <code>aiot-s10-07-disconnect-frees-id</code></span></div>
 <div class="card" style="background:#6a1b9a"><b>a2 ต่อใหม่แบบถอยห่าง</b>ทำไมรอนานขึ้นทีละเท่าแทนการต่อรัว ตั้งเพดานจากอะไร และทำไมต้องรีเซ็ตระยะห่างเมื่อต่อได้แล้ว<span class="where">อ่านที่ สไลด์ "ต่อใหม่แบบถอยห่าง: รอนานขึ้นทีละเท่า ต่อได้แล้วรีเซ็ต" และ <code>aiot-s12-03-reconnect-backoff</code></span></div>
+</div>
+
+---
+
+## คลิปประจำสัปดาห์ที่ 14: คลิปความรู้ (ต่อ หัวข้อ a3–a4)
+
+<div class="cards clipcards anim-in" style="grid-template-columns:repeat(2,1fr)">
 <div class="card" style="background:#00695c"><b>a3 heartbeat กับ alert และค่าที่ค้าง</b>heartbeat บอกว่ายังอยู่ alert บอกว่ามีอะไรเปลี่ยน ฝั่งรับรู้ได้อย่างไรว่าอีกฝั่งเงียบไป และจอต้องบอกอย่างไรว่าค่าค้าง<span class="where">อ่านที่ สไลด์ <i>heartbeat บอกว่า &quot;ยังอยู่&quot; ส่วน alert บอกว่า &quot;เปลี่ยน&quot;</i> และ "จอรอดเน็ตหลุด: ลูปจอแยกจากลูปเน็ต", <code>aiot-s12-04-heartbeat-and-alert</code> และ <code>aiot-s12-05-hmi-survives-offline</code></span></div>
 <div class="card" style="background:#bf360c"><b>a4 ใครอ่าน ใครสั่ง: MQTTs กับสิทธิ์ของแต่ละชิ้น</b>MQTTs ปิดท่อระหว่าง Eva Kit กับ Scene แต่ไม่ได้กำหนดว่าใครสั่งอะไรได้ ทำไมจอที่อ่านเป็นหลักควรสั่งได้แค่เรื่องเดียวที่จำเป็น<span class="where">อ่านที่ สไลด์ "① MQTTs บน Eva Kit เท่านั้น ② ใครอ่าน ใครสั่ง" และ "รับทราบ ไม่เท่ากับ แก้"</span></div>
 </div>
@@ -814,6 +926,13 @@ net_icon.color(0xE5484D)
 </div>
 </div>
 <!-- /video:VbMKRb6SmX8 -->
+</div>
+
+---
+
+## การบ้าน: ดูวิดีโอ 3 เรื่อง แล้วตอบเรื่องละ 1 ข้อ (ต่อ เรื่องที่ 3)
+
+<div class="hw3">
 <!-- video:dNy9GEXngoE -->
 <div class="vid">
 <iframe width="208" height="117" src="https://www.youtube.com/embed/dNy9GEXngoE" title="MQTT Last Will and Testament | MQTT Essentials Part 10" loading="lazy" frameborder="0" allowfullscreen></iframe>
