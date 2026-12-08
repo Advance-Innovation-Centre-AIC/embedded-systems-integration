@@ -1850,7 +1850,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) และลองต่อเอง (ต่อ 2)
 
-<div class="tip" style="font-size:.66em"><b>Program to Device มี 3 ขั้น</b> กดปุ่ม › <b>Replace</b> ถ้า IDE ถาม › <b>OK</b> ที่ <b>Upload Successful</b> (Eva Kit ภาพข้อ 33–35 ส่วน reTerminal ไม่ถาม <b>Replace</b>)</div>
+<div class="tip" style="font-size:.66em"><b>Program to Device มี 3 ขั้น</b> กดปุ่ม › <b>Replace</b> ถ้า IDE ถาม › <b>OK</b> ที่ <b>Upload Successful</b> (Eva Kit ภาพข้อ 34–36 ส่วน reTerminal ไม่ถาม <b>Replace</b>)</div>
 <div style="display:flex;gap:8px;justify-content:center;align-items:center"><img src="img/steps/s10/rb-33.webp" alt="ปุ่ม Program to Device" style="max-height:105px;max-width:32%"><img src="img/steps/s10/rb-34.webp" alt="ปุ่ม Replace" style="max-height:105px;max-width:32%"><img src="img/steps/s10/rb-35.webp" alt="ปุ่ม OK ของ Upload Successful" style="max-height:105px;max-width:32%"></div>
 
 ---
