@@ -977,6 +977,24 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ---
 
+## กิจกรรม 3 (2/2) กลับมาที่บอร์ด Eva Kit ก่อนทำต่อ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s02/rt-back.webp" alt="เลข 3 ปุ่ม Welcome เลข 4 การ์ด PSoC Edge Eval Kit" style="max-height:220px"></div>
+<div class="credit">ภาพจาก BENTO IDE</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 2;font-size:.62em">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Welcome</b> ที่แถบบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>PSoC Edge Eval Kit</b> (ไม่เห็นการ์ด กดลูกศร ‹)</span></li>
+</ol>
+<div class="see" style="font-size:.62em"><b>ควรเห็น</b> IDE กลับเป็น PSoC Edge Eval Kit ปุ่ม <b>Program to Device</b> ของกิจกรรมต่อไปจะส่งลง Eva</div>
+</div>
+</div>
+
+---
+
 ## กิจกรรม 4 (1/3) อ่านการ์ดภารกิจของ Scene แล้วแยกผลสามแบบ
 
 <div class="play">
@@ -1086,7 +1104,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s02/src-2.webp" alt="เลข 4 ปุ่ม ▷ เริ่ม ของการ์ดแรงดันสูง เลข 5 แถบผลลัพธ์ ผ่าน" style="max-height:260px"></div>
-<div class="credit">ภาพจาก BENTO Scene</div>
+<div class="credit">ภาพจาก BENTO Scene · ภาพแถบผล (เลข 5) เป็นของภารกิจถังน้ำ ไม่ใช่ภารกิจอินเวอร์เตอร์ ดูตำแหน่งแถบผลเท่านั้น</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 3">

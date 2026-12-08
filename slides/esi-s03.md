@@ -840,15 +840,34 @@ C `bar.value(lv)` → แถบ (ภาพ C)
 
 ---
 
-## ทำจอแย่เอง: ตัดจอออก เหลือแต่เลข
+## ทำจอแย่เอง: เปิดตัวอย่างเครื่องวัดเสียง
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/bad-1.webp" alt="เลข 1 ลากคลุมบรรทัด 86 ถึง 88 เลข 2 ที่เดียวกันสำหรับพิมพ์ทับ เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม Replace" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO IDE (แก้เพื่อเทียบเท่านั้น)</div>
+<div class="shot"><img src="img/steps9/s03/bad-0.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดเครื่องวัดระดับเสียง เลข 4 ปุ่ม Open in Python" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO IDE</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 0;font-size:.62em">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>Sound level meter</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>เครื่องวัดระดับเสียงในห้อง (Sound level meter)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ทำจอแย่เอง: ตัดจอออก เหลือแต่เลข (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/bad-1.webp" alt="เลข 5 ลากคลุมบรรทัด 86 ถึง 88 เลข 6 ที่เดียวกันสำหรับพิมพ์ทับ เลข 7 ปุ่ม Program to Device เลข 8 ปุ่ม Replace" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO IDE (แก้เพื่อเทียบเท่านั้น)</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4;font-size:.62em">
 <li><span>ใน <b>BENTO IDE</b> ลากคลุมตั้งแต่ <code>ch</code> บรรทัด 86 ถึงท้ายบรรทัด 88</span></li>
 <li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>print(lv)</code> ทับ</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
@@ -860,15 +879,15 @@ C `bar.value(lv)` → แถบ (ภาพ C)
 
 ---
 
-## ทำจอแย่เอง (ต่อ)
+## ทำจอแย่เอง (ต่อ 2)
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/bad-2.webp" alt="เลข 5 ปุ่ม OK ใต้ Upload Successful เลข 6 TERMINAL ที่พิมพ์เลขล้วน" style="max-height:200px"></div>
+<div class="shot"><img src="img/steps9/s03/bad-2.webp" alt="เลข 9 ปุ่ม OK ใต้ Upload Successful เลข 10 TERMINAL ที่พิมพ์เลขล้วน" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO IDE</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 4;font-size:.62em">
+<ol class="steps" style="counter-reset:st 8;font-size:.62em">
 <li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> ดู TERMINAL จนเห็นเลขเลื่อนลงมาเรื่อย ๆ</span></li>
 </ol>
@@ -1905,6 +1924,43 @@ C `ALERT_LIMIT = 15.0` → เส้นแดง ALERT 15.0 (ภาพ C)
 
 ---
 
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: แชร์ Scene ก่อนจับคู่
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/room-share-1.webp" alt="เลข 5 ป้าย เครื่องนี้เท่านั้น เลข 6 ปุ่มตั้งรหัสลับแล้วแชร์ เลข 7 ช่องรหัสลับ เลข 8 ช่องพิมพ์ซ้ำ" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO Scene</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4;font-size:.62em">
+<li><span>ใน <b>BENTO Scene</b> กดป้าย <b>เครื่องนี้เท่านั้น</b> บนแถบสถานะ (ป้ายขึ้น <b>แชร์แล้ว</b> อยู่แล้ว ข้ามขั้น 5–11)</span></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> ช่อง <b>รหัสลับ</b> พิมพ์อย่างน้อย 12 ตัวอักษร (อย่าใช้รหัสจริงของตัวเอง)</span></li>
+<li><span>ใน <b>BENTO Scene</b> ช่อง <b>พิมพ์ซ้ำ</b> พิมพ์รหัสเดิม</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## กิจกรรม 4 (ต่อ) ภารกิจ My Room: แชร์ Scene ก่อนจับคู่ (ต่อ)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/room-share-2.webp" alt="เลข 9 ปุ่มตั้งรหัสลับและล็อกเลย เลข 10 ปุ่มแชร์ตอนนี้ เลข 11 บรรทัดแชร์แล้ว" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO Scene</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8;font-size:.62em">
+<li><span>ใน <b>BENTO Scene</b> กด <b>ตั้งรหัสลับและล็อกเลย</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> อ่านคำเตือน แล้วกด <b>แชร์ตอนนี้</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> อ่านบรรทัด <b>แชร์แล้ว · เฉพาะที่จับคู่</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
 ## กิจกรรม 4 (ต่อ) ภารกิจ My Room: จับคู่ IDE กับ Scene
 
 <div class="play">
@@ -1914,7 +1970,7 @@ C `ALERT_LIMIT = 15.0` → เส้นแดง ALERT 15.0 (ภาพ C)
 </div>
 <div>
 <ol class="steps">
-<li><span>ใน <b>BENTO Scene</b> กดป้าย <b>แชร์แล้ว</b> ใต้แถบบน (ยังไม่แชร์ ทำขั้นแชร์ของคาบ 1 ก่อน)</span></li>
+<li><span>ใน <b>BENTO Scene</b> กดป้าย <b>แชร์แล้ว</b> ใต้แถบบน</span></li>
 <li><span>ใน <b>BENTO Scene</b> กด <b>จับคู่ BENTO IDE</b></span></li>
 <li><span>ใน <b>BENTO Scene</b> แถว <b>IDE บนเครื่องนี้</b> กด <b>คัดลอก</b> (ข้อความนี้คือกุญแจเข้าห้อง ห้ามส่งต่อ)</span></li>
 </ol>
@@ -2413,22 +2469,21 @@ B `band_of(pm)` → ป้าย ระดับ 4 (ภาพ B)
 
 ---
 
-## สนามของฉัน (ต่อ): ลองเซนเซอร์ และต่อ Emulator กับ Scene
+## สนามของฉัน (ต่อ): ลองเซนเซอร์ และเปิดระบบของกลุ่มใน Scene
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/mine-2.webp" alt="เลข 5 ลูกบิด POTEN เลข 6 หัวข้อวิธีต่อบอร์ดใหม่ เลข 7 ไอคอนคัดลอก เลข 8 ลากคลุมบรรทัด 1 ถึง 6 เลข 9 ที่เดียวกันสำหรับวางทับ" style="max-height:430px"></div>
-<div class="credit">ภาพจาก BENTO Emulator, BENTO Scene และ BENTO IDE</div>
+<div class="shot"><img src="img/steps9/s03/mine-2.webp" alt="เลข 5 ลูกบิด POTEN เลข 6 ปุ่ม เปลี่ยนระบบ เลข 7 แถวระบบในรายการ เลข 8 หัวข้อวิธีต่อบอร์ดใหม่ เลข 9 ไอคอนคัดลอก" style="max-height:430px"></div>
+<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4;font-size:.62em">
 <li><span>ใน <b>BENTO Emulator</b> แผง <b>HW</b> ลองขยับตัวที่จะใช้แทน: ลูกบิด <b>POTEN</b> (A), <b>CAPSENSE</b> (B) หรือ <b>TILT</b> (C)</span></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>เปลี่ยนระบบ</b> ที่แถบบน</span></li>
+<li><span>ใน <b>BENTO Scene</b> เลื่อนรายการ คลิกแถวระบบของกลุ่มตามตาราง สนามของฉัน (ภาพคือแถว ฟาร์มผัก)</span></li>
 <li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กด <b>วิธีต่อบอร์ดใหม่</b> (เปิดอยู่แล้วข้ามได้)</span></li>
 <li><span>ใน <b>BENTO Scene</b> กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด</span></li>
-<li><span>ใน <b>BENTO IDE</b> ลากคลุมบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>)</span></li>
-<li><span>ใน <b>BENTO IDE</b> วางทับด้วย Ctrl+V (Mac ⌘V)</span></li>
 </ol>
-<div class="see" style="font-size:.62em">ระหว่างจอขึ้น SIM ค่าใน <code>on_*()</code> มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า ทำขั้น 6–11 ก่อน</div>
 </div>
 </div>
 
@@ -2436,17 +2491,35 @@ B `band_of(pm)` → ป้าย ระดับ 4 (ภาพ B)
 
 <!-- emu-ok: ภารกิจสนามของฉันทำบน Emulator -->
 
+## สนามของฉัน (ต่อ): ต่อ Emulator กับ Scene
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/mine-3.webp" alt="เลข 10 ลากคลุมบรรทัด 1 ถึง 6 เลข 11 ที่เดียวกันสำหรับวางทับ เลข 12 ปุ่มรันบน Emulator เลข 13 ปุ่ม Allow" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ Chrome</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 9;font-size:.62em">
+<li><span>ใน <b>BENTO IDE</b> ลากคลุมบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>)</span></li>
+<li><span>ใน <b>BENTO IDE</b> วางทับด้วย Ctrl+V (Mac ⌘V)</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b> อีกครั้ง</span></li>
+<li><span>ใน <b>Chrome</b> หน้าต่าง <b>Access other apps and services on this device</b> กด <b>Allow</b></span></li>
+</ol>
+<div class="see" style="font-size:.62em">ระหว่างจอขึ้น SIM ค่าใน <code>on_*()</code> มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า ทำขั้น 8–13 ก่อน</div>
+</div>
+</div>
+
+---
+
 ## สนามของฉัน (ต่อ): เริ่มภารกิจใน Scene
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/mine-3.webp" alt="เลข 10 ปุ่มรันบน Emulator เลข 11 ปุ่ม Allow เลข 12 แท็บ ภารกิจ เลข 13 ปุ่ม เริ่ม" style="max-height:330px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ BENTO Scene</div>
+<div class="shot"><img src="img/steps9/s03/mine-4.webp" alt="เลข 14 แท็บ ภารกิจ เลข 15 ปุ่ม เริ่ม" style="max-height:300px"></div>
+<div class="credit">ภาพจาก BENTO Scene</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 9;font-size:.62em">
-<li><span>ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b> อีกครั้ง</span></li>
-<li><span>ใน <b>Chrome</b> หน้าต่าง <b>Access other apps and services on this device</b> กด <b>Allow</b></span></li>
+<ol class="steps" style="counter-reset:st 13;font-size:.62em">
 <li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span></li>
 <li><span>ใน <b>BENTO Scene</b> การ์ดภารกิจของกลุ่ม กด <b>▷ เริ่ม</b> แล้วรอ (ภาพเป็นการ์ดภารกิจห้อง)</span></li>
 </ol>

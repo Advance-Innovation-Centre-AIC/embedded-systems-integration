@@ -188,17 +188,24 @@
 
 - **จอแย่ (L4 TERMINAL):** แก้เพื่อเทียบเท่านั้น ทำตามขั้นข้างล่าง
 
-1. ใน **BENTO IDE** ลากคลุมตั้งแต่ `ch` บรรทัด 86 ถึงท้ายบรรทัด 88
-2. ใน **BENTO IDE** พิมพ์ `print(lv)` ทับ
-3. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
-4. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+1. ใน **BENTO IDE** กด **Examples**
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `Sound level meter`
+3. ใน **BENTO IDE** คลิกการ์ด **เครื่องวัดระดับเสียงในห้อง (Sound level meter)**
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python**
 
-<img src="../../slides/img/steps9/s03/bad-1.webp" alt="เลข 1 ลากคลุมบรรทัด 86 ถึง 88 เลข 2 ที่เดียวกันสำหรับพิมพ์ทับ เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม Replace" width="720">
+<img src="../../slides/img/steps9/s03/bad-0.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดเครื่องวัดระดับเสียง เลข 4 ปุ่ม Open in Python" width="720">
 
-5. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
-6. ใน **BENTO IDE** ดู TERMINAL จนเห็นเลขเลื่อนลงมาเรื่อย ๆ
+5. ใน **BENTO IDE** ลากคลุมตั้งแต่ `ch` บรรทัด 86 ถึงท้ายบรรทัด 88
+6. ใน **BENTO IDE** พิมพ์ `print(lv)` ทับ
+7. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+8. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 
-<img src="../../slides/img/steps9/s03/bad-2.webp" alt="เลข 5 ปุ่ม OK ใต้ Upload Successful เลข 6 TERMINAL ที่พิมพ์เลขล้วน" width="720">
+<img src="../../slides/img/steps9/s03/bad-1.webp" alt="เลข 5 ลากคลุมบรรทัด 86 ถึง 88 เลข 6 ที่เดียวกันสำหรับพิมพ์ทับ เลข 7 ปุ่ม Program to Device เลข 8 ปุ่ม Replace" width="720">
+
+9. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+10. ใน **BENTO IDE** ดู TERMINAL จนเห็นเลขเลื่อนลงมาเรื่อย ๆ
+
+<img src="../../slides/img/steps9/s03/bad-2.webp" alt="เลข 9 ปุ่ม OK ใต้ Upload Successful เลข 10 TERMINAL ที่พิมพ์เลขล้วน" width="720">
 
 **ควรเห็น** เลขล้วน ไม่มีหน่วย ไม่มีสี เลื่อนผ่านเร็ว เทียบกับจอดีแล้วเปิดตัวอย่างใหม่
 
@@ -589,9 +596,24 @@
 
 <img src="../../slides/img/steps9/s03/room1-2.webp" alt="เลข 3 แถว ห้องของฉัน ในรายการเลือกระบบ เลข 4 ปุ่ม แผงช่าง" width="720">
 
-**จับคู่ IDE กับ Scene**
+**แชร์ Scene ก่อนจับคู่ (ทำครั้งเดียว ต่อจากขั้น 4):**
 
-1. ใน **BENTO Scene** กดป้าย **แชร์แล้ว** ใต้แถบบน (ยังไม่แชร์ ทำขั้นแชร์ของคาบ 1 ก่อน)
+5. ใน **BENTO Scene** กดป้าย **เครื่องนี้เท่านั้น** บนแถบสถานะ (ป้ายขึ้น **แชร์แล้ว** อยู่แล้ว ข้ามขั้น 5–11)
+6. ใน **BENTO Scene** กด **ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้**
+7. ใน **BENTO Scene** ช่อง **รหัสลับ** พิมพ์อย่างน้อย 12 ตัวอักษร (อย่าใช้รหัสจริงของตัวเอง)
+8. ใน **BENTO Scene** ช่อง **พิมพ์ซ้ำ** พิมพ์รหัสเดิม
+
+<img src="../../slides/img/steps9/s03/room-share-1.webp" alt="เลข 5 ป้าย เครื่องนี้เท่านั้น เลข 6 ปุ่มตั้งรหัสลับแล้วแชร์ เลข 7 ช่องรหัสลับ เลข 8 ช่องพิมพ์ซ้ำ" width="720">
+
+9. ใน **BENTO Scene** กด **ตั้งรหัสลับและล็อกเลย**
+10. ใน **BENTO Scene** อ่านคำเตือน แล้วกด **แชร์ตอนนี้**
+11. ใน **BENTO Scene** อ่านบรรทัด **แชร์แล้ว · เฉพาะที่จับคู่**
+
+<img src="../../slides/img/steps9/s03/room-share-2.webp" alt="เลข 9 ปุ่มตั้งรหัสลับและล็อกเลย เลข 10 ปุ่มแชร์ตอนนี้ เลข 11 บรรทัดแชร์แล้ว" width="720">
+
+**จับคู่ IDE กับ Scene:**
+
+1. ใน **BENTO Scene** กดป้าย **แชร์แล้ว** ใต้แถบบน
 2. ใน **BENTO Scene** กด **จับคู่ BENTO IDE**
 3. ใน **BENTO Scene** แถว **IDE บนเครื่องนี้** กด **คัดลอก** (ข้อความนี้คือกุญแจเข้าห้อง ห้ามส่งต่อ)
 
@@ -748,21 +770,26 @@ def read_vibration():
 <img src="../../slides/img/steps9/s03/mine-1.webp" alt="เลข 1 ปุ่ม Open in Python เลข 2 on_curtain_stop ในแผง OUTLINE เลข 3 บรรทัด return เลข 4 ปุ่มรันบน Emulator" width="720">
 
 5. ใน **BENTO Emulator** แผง **HW** ลองขยับตัวที่จะใช้แทน: ลูกบิด **POTEN** (A), **CAPSENSE** (B) หรือ **TILT** (C)
-6. ใน **BENTO Scene** แผง **ต่อบอร์ด** กด **วิธีต่อบอร์ดใหม่** (เปิดอยู่แล้วข้ามได้)
-7. ใน **BENTO Scene** กดไอคอน **คัดลอก** ของกล่อง 5 บรรทัด
-8. ใน **BENTO IDE** ลากคลุมบรรทัด 1–6 (`SCENE_IP` ถึง `PREFIX`)
-9. ใน **BENTO IDE** วางทับด้วย Ctrl+V (Mac ⌘V)
+6. ใน **BENTO Scene** กด **เปลี่ยนระบบ** ที่แถบบน
+7. ใน **BENTO Scene** เลื่อนรายการ คลิกแถวระบบของกลุ่มตามตาราง สนามของฉัน (ภาพคือแถว ฟาร์มผัก)
+8. ใน **BENTO Scene** แผง **ต่อบอร์ด** กด **วิธีต่อบอร์ดใหม่** (เปิดอยู่แล้วข้ามได้)
+9. ใน **BENTO Scene** กดไอคอน **คัดลอก** ของกล่อง 5 บรรทัด
 
-ระหว่างจอขึ้น SIM ค่าใน `on_*()` มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า ทำขั้น 6–11 ก่อน
+<img src="../../slides/img/steps9/s03/mine-2.webp" alt="เลข 5 ลูกบิด POTEN เลข 6 ปุ่ม เปลี่ยนระบบ เลข 7 แถวระบบในรายการ เลข 8 หัวข้อวิธีต่อบอร์ดใหม่ เลข 9 ไอคอนคัดลอก" width="720">
 
-<img src="../../slides/img/steps9/s03/mine-2.webp" alt="เลข 5 ลูกบิด POTEN เลข 6 หัวข้อวิธีต่อบอร์ดใหม่ เลข 7 ไอคอนคัดลอก เลข 8 ลากคลุมบรรทัด 1 ถึง 6 เลข 9 ที่เดียวกันสำหรับวางทับ" width="720">
+10. ใน **BENTO IDE** ลากคลุมบรรทัด 1–6 (`SCENE_IP` ถึง `PREFIX`)
+11. ใน **BENTO IDE** วางทับด้วย Ctrl+V (Mac ⌘V)
+12. ใน **BENTO IDE** กด **▶ Run on Emulator** อีกครั้ง <!-- emu-ok: ภารกิจสนามของฉันทำบน Emulator -->
+13. ใน **Chrome** หน้าต่าง **Access other apps and services on this device** กด **Allow**
 
-10. ใน **BENTO IDE** กด **▶ Run on Emulator** อีกครั้ง <!-- emu-ok: ภารกิจสนามของฉันทำบน Emulator -->
-11. ใน **Chrome** หน้าต่าง **Access other apps and services on this device** กด **Allow**
-12. ใน **BENTO Scene** แผงล่างขวา กดแท็บ **ภารกิจ**
-13. ใน **BENTO Scene** การ์ดภารกิจของกลุ่ม กด **▷ เริ่ม** แล้วรอ (ภาพเป็นการ์ดภารกิจห้อง)
+ระหว่างจอขึ้น SIM ค่าใน `on_*()` มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า ทำขั้น 8–13 ก่อน
 
-<img src="../../slides/img/steps9/s03/mine-3.webp" alt="เลข 10 ปุ่มรันบน Emulator เลข 11 ปุ่ม Allow เลข 12 แท็บ ภารกิจ เลข 13 ปุ่ม เริ่ม" width="720">
+<img src="../../slides/img/steps9/s03/mine-3.webp" alt="เลข 10 ลากคลุมบรรทัด 1 ถึง 6 เลข 11 ที่เดียวกันสำหรับวางทับ เลข 12 ปุ่มรันบน Emulator เลข 13 ปุ่ม Allow" width="720">
+
+14. ใน **BENTO Scene** แผงล่างขวา กดแท็บ **ภารกิจ**
+15. ใน **BENTO Scene** การ์ดภารกิจของกลุ่ม กด **▷ เริ่ม** แล้วรอ (ภาพเป็นการ์ดภารกิจห้อง)
+
+<img src="../../slides/img/steps9/s03/mine-4.webp" alt="เลข 14 แท็บ ภารกิจ เลข 15 ปุ่ม เริ่ม" width="720">
 
 ผลของภารกิจ โค้ชเฉลยบนจอ ตัวอย่างการ์ดที่ผ่านแล้ว:
 
