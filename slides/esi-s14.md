@@ -1827,7 +1827,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 6">
-<li>ที่จอ <b>Eva Kit</b> เมนูของบอร์ด เปิดหน้า <b>Secure Core Security</b><img src="img/steps/s14/s14-st-sec-07.webp" alt="เลข 7 จอของบอร์ด Eva Kit"><span class="ok">ลายนิ้วมือ CA และกุญแจของบอร์ด</span></li>
+<li>ที่จอ <b>Eva Kit</b> เมนูของบอร์ด เปิดหน้า <b>Secure Core Security</b> แล้วแตะแท็บ <b>Key</b><img src="img/steps/s14/s14-st-sec-07.webp" alt="จอ Eva Kit จริง หน้า Secure Core Security: เลข 7 แท็บ Key (เลขประจำเครื่องปิดทับไว้)"><span class="ok">ลายนิ้วมือกุญแจของบอร์ด (แท็บ <b>Cloud</b> มีลายนิ้วมือ CA)</span></li>
 <li>ใน <b>BENTO Scene</b> การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม<img src="img/steps/s14/s14-st-sec-08.webp" alt="ปุ่ม ไม่รับ ใต้ลายนิ้วมือกุญแจในการ์ดคำขอ เลข 8"><span class="ok">ต่างกลุ่มไหน กด <b>ไม่รับ</b></span></li>
 </ol>
 </div>

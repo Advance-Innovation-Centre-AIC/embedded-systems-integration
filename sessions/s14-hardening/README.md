@@ -1216,11 +1216,11 @@
 
    เห็น: การ์ดใต้ **คำขอที่รออยู่** (รอ 10 นาที)
 
-7. ที่จอ **Eva Kit** เมนูของบอร์ด เปิดหน้า **Secure Core Security**
+7. ที่จอ **Eva Kit** เมนูของบอร์ด เปิดหน้า **Secure Core Security** แล้วแตะแท็บ **Key**
 
-   <img src="../../slides/img/steps/s14/s14-st-sec-07.webp" alt="เลข 7 จอของบอร์ด Eva Kit" width="500">
+   <img src="../../slides/img/steps/s14/s14-st-sec-07.webp" alt="จอ Eva Kit จริง หน้า Secure Core Security: เลข 7 แท็บ Key (เลขประจำเครื่องปิดทับไว้)" width="500">
 
-   เห็น: ลายนิ้วมือ CA และกุญแจของบอร์ด
+   เห็น: ลายนิ้วมือกุญแจของบอร์ด (แท็บ **Cloud** มีลายนิ้วมือ CA)
 
 8. ใน **BENTO Scene** การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม
 
