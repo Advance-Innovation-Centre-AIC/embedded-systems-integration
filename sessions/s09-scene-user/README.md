@@ -12,7 +12,7 @@
 
 | ชอบลงมือก่อน | ชอบอ่านหลักก่อน | ชอบดูตัวอย่างก่อน |
 |---|---|---|
-| เปิด `hmi-industry-scene-basic` กด Open in Python แล้วกด **Program to Device** (บอร์ดมีปัญหา: กด **Run on Emulator**) | อ่านหน้า "ปุ่มและแผงของ Scene" ในสไลด์ก่อน แล้วค่อยเริ่มกิจกรรม 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
+| เปิด `hmi-industry-scene-basic` กด **Open in Python** แล้วกด **Run on Emulator** ได้เลย | อ่านหน้า "ปุ่มและแผงของ Scene" ในสไลด์ก่อน แล้วค่อยเริ่มกิจกรรม 1 | ดูภาพด้านบน แล้วบอกตัวเองว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน |
 
 ติดตรงไหนแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย
 <!-- /glance -->
@@ -30,7 +30,7 @@
 - **LO3** เล่นเหตุขัดข้อง 1 อย่าง ชี้ได้ว่าข้อความ MQTT แถวไหนเปลี่ยน แล้วรีเซ็ตระบบกลับได้
 - **LO4** อ่านภารกิจ 1 ข้อ แล้วแปลเป็นภาษาคนได้ (เริ่มด้วยเหตุอะไร ต้องเห็นอะไร ภายในกี่วินาที)
 - **LO5** อธิบายสามโหมดของตัวช่วยตั้งค่าใน Scene ได้ (Emulator บนเครื่องเดียวกัน, บอร์ดจริงใน Wi-Fi เดียวกัน, ห้องร่วม) บอกค่า `BROKER` ของแต่ละโหมด และแชร์ Scene ด้วยรหัสลับของเจ้าของได้
-- **LO6** รันตัวอย่างของสายตัวเองบน Emulator (สายโรงงาน `hmi-industry-3level-reterminal` สายอื่น `hmi-<ชุด>-scene-basic`) จนจอต่อกับ Scene ได้ และให้ภารกิจตัดสิน (ลงบอร์ด: จับคู่ reTerminal ตามการ์ดจับคู่ แล้วใช้ `hmi-<ชุด>-3level-reterminal`)
+- **LO6** รันตัวอย่างของสายตัวเองบน Emulator (`hmi-<ชุด>-scene-basic` สายโรงงาน `hmi-industry-scene-basic`) จนจอต่อกับ Scene ได้ และให้ภารกิจตัดสิน (ลงบอร์ด: จับคู่ reTerminal ตามการ์ดจับคู่ แล้วใช้ `hmi-<ชุด>-3level-reterminal`)
 - **LO7** บอกได้ว่าจอแบบไหนที่ลูกค้ายอมจ่าย: ปกติสีเทา เตือนด้วยรูปทรงคู่สี และแบ่งจอเป็น 3 ระดับ (LVGL ขั้น 8)
 - **LO8** ทวน Design Thinking ขั้น Empathize จากมุมของคนหน้างานใน Scene
 
@@ -82,15 +82,32 @@
 
 | สาย | ระบบใน Scene (คำนำหน้าหัวข้อ) | บน Emulator (งานรวม) | บน Eva Kit (เพิ่มเติม) | อย่าใช้ทำกิจกรรม และตัวที่ใช้แทน |
 |---|---|---|---|---|
-| โรงงานและเครื่องจักร | สายบรรจุขวด PET (`industry/`) หรือ ส่วนเครื่องจักร (`machine_control/`) | [`hmi-industry-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal) หรือ [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) | [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) (Edge AI จาก IMU) `hmi-industry-scene-basic` และ `hmi-machine-control-scene-basic` ค้นบน Eva ไม่เจอ ดูใน Emulator เท่านั้น | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) (Dev Kit เท่านั้น) ให้ใช้ [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) แทน |
+| โรงงานและเครื่องจักร | สายบรรจุขวด PET (`industry/`) หรือ ส่วนเครื่องจักร (`machine_control/`) | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) หรือ [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) | [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) (Edge AI จาก IMU) `hmi-industry-scene-basic` และ `hmi-machine-control-scene-basic` ค้นบน Eva ไม่เจอ ดูใน Emulator เท่านั้น | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) (Dev Kit เท่านั้น) ให้ใช้ [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) แทน |
 | ฟาร์มและบ่อปลา | ฟาร์มผัก (`farm/`) | [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) (ใช้ Modbus) | [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) (บ่อปลา รันเองไม่ต่อ Scene หมุนลูกบิดแทนหัววัดออกซิเจน) ส่วน `hmi-farm-scene-basic` ซ่อนบน Eva ดูใน Emulator เท่านั้น | ไม่มี |
 | ดูแลผู้สูงอายุและสุขภาพ | บ้านพักผู้สูงอายุ (`elder/`), หอผู้ป่วย (`healthcare/`), ICU 8 เตียง (`medical_devices/`) หรือ CPAP (`cpap/`) | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) หรือ [`hmi-healthcare-scene-basic`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic) หรือ [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) หรือ [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) | [`hmi-healthcare-scene-basic`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic) ซ่อนบน Eva บน Eva ใช้ [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) แทน |
 | อาคาร พลังงาน และเมือง | อาคาร (`building/`), บ้านโซลาร์ (`energy/`), เมือง (`city/`), คลองแสนแสบ (`environment/`) หรือศูนย์ข้อมูล (`dc/`) | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic), [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic), [`hmi-city-ops-scene-basic`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic), [`hmi-environment-scene-basic`](https://ide.bentoedge.com/?example=hmi-environment-scene-basic) หรือ [`hmi-datacenter-scene-basic`](https://ide.bentoedge.com/?example=hmi-datacenter-scene-basic) | ตัวเดียวกับช่องซ้าย | [`hmi-weather-scene-basic`](https://ide.bentoedge.com/?example=hmi-weather-scene-basic) ให้ใช้ [`hmi-environment-scene-basic`](https://ide.bentoedge.com/?example=hmi-environment-scene-basic) แทน |
 | คลังสินค้า ความปลอดภัย และร้านค้า | ห้องเย็น (`logistics/`), ความปลอดภัยโรงงาน (`security/`), ร้านกาแฟสาขา (`pos/`) หรือปั๊มน้ำมัน (`fuelstation/`) | [`hmi-logistics-scene-basic`](https://ide.bentoedge.com/?example=hmi-logistics-scene-basic), [`hmi-security-scene-basic`](https://ide.bentoedge.com/?example=hmi-security-scene-basic), [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) หรือ [`hmi-fuel-station-scene-basic`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-basic) | ตัวเดียวกับช่องซ้าย | [`hmi-pet-scene-basic`](https://ide.bentoedge.com/?example=hmi-pet-scene-basic) ให้ใช้ [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) แทน |
 
-> **reTerminal:** ตัว `-scene-basic` ในตารางทำไว้สำหรับ Eva Kit / Dev Kit บน reTerminal ใช้ [`hmi-industry-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal), [`hmi-farm-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-farm-3level-reterminal) หรือ [`hmi-building-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-building-3level-reterminal) (ที่ **Welcome** เลือก **BENTO RPi (reTerminal)** ก่อน) สายอื่นทำทางหลักบน Emulator
+> **กติกาเลือกตัวอย่าง:** ทางหลักและภารกิจ (กิจกรรม 3 และงานรวม) รัน `-scene-basic` บน Emulator ที่ **Welcome** เลือก **TESAIoT Dev Kit**
+>
+> **reTerminal:** (การ์ดจับคู่ งานรวมส่วนลงบอร์ด และ LVGL ขั้น 8) ใช้ [`hmi-industry-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal), [`hmi-farm-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-farm-3level-reterminal) หรือ [`hmi-building-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-building-3level-reterminal) (ที่ **Welcome** เลือก **BENTO RPi (reTerminal)** ก่อน) สายอื่นทำทางหลักบน Emulator
 
 > ทุกตัวอย่างในตารางเป็นงานสาธิตการสอน ไม่ใช่ระบบควบคุมหรืออุปกรณ์การแพทย์จริง
+
+### ชื่อบนจอ Scene: ระบบ ภารกิจ และปุ่มเหตุ
+
+| สาย | ระบบ (พิมพ์ในช่อง ค้นหาระบบ) | ภารกิจ (แท็บ ภารกิจ) | ปุ่มเหตุ (แท็บ เหตุขัดข้อง) |
+|---|---|---|---|
+| โรงงาน | สายการผลิตบรรจุขวด PET | ลมอัดตก | ลมอัดตก |
+| ดูแลคน | บ้านพักผู้สูงอายุ 20 เตียง | ตู้ยาเปิดค้าง ต้องเตือน | ตู้ยาเปิดค้างหลังรอบแจกยา |
+| อาคาร | สำนักงาน ชั้น 7 | เฝ้าห้องเซิร์ฟเวอร์ | แอร์ห้องเซิร์ฟเวอร์เสียกลางคืน |
+| อาคาร | สำนักงาน ชั้น 7 | จับมิเตอร์ ID ซ้ำบนสาย RS-485 | มิเตอร์ใหม่ตั้งเลข ID ซ้ำ |
+| พลังงาน | บ้านโซลาร์และแบตเตอรี่ | แจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง | แรงดันกริดสูงจนอินเวอร์เตอร์ตัด |
+| พลังงาน | บ้านโซลาร์และแบตเตอรี่ | ไม่ทำตามคำสั่ง retained ที่ค้างอยู่ | ฝังคำสั่ง retained ไม่ให้แบตจ่ายไฟ |
+| เมือง | ศูนย์ปฏิบัติการเมืองอัจฉริยะ เทศบาลนคร | รถพยาบาลมา ต้องเปิดเส้นทางพิเศษถึงโรงพยาบาล | 1669 สั่งรถพยาบาลนำผู้ป่วยวิกฤตไปโรงพยาบาลทางถนนสายโรงพยาบาล |
+| คลัง | ศูนย์กระจายสินค้าห้องเย็น | คนติดในห้องแช่แข็ง | คนติดในห้องแช่แข็ง 2 |
+| ความปลอดภัย | ระบบความปลอดภัยโรงงานในนิคม EEC | วาล์วสปริงเกอร์ปิด ต้องแจ้งก่อนเข้ากะ | วาล์วสปริงเกอร์ถูกปิด |
+| ร้านค้า | ร้านกาแฟสาขา | ประตูตู้แช่เปิดค้าง | ลืมปิดประตูตู้แช่นมใต้บาร์ |
 
 ### 4.1 ภารกิจของสาย: Scene ตรวจอะไร และหาในโค้ดตรงไหน
 
@@ -124,8 +141,16 @@
 - **เป้า:** ติดตั้ง Scene เปิดระบบของสายตัวเอง และอ่านการ์ดค่าได้
 - **ทาย:** เปลี่ยนระบบแล้ว คำนำหน้าหัวข้อจะเหมือนบรรทัดไหนในตัวอย่างของสาย
 - **ติดตั้ง Scene (ทำครั้งเดียว ถ้ายังไม่ได้ติดตั้ง):** ตรวจลายนิ้วมือไฟล์ก่อน ตัวเลขสองชุดต้องตรงกันทุกหลัก แล้วติดตั้ง เลขขั้นติดตั้ง 1–4 แยกจากเลขขั้นใน **ทำ**
-  - Windows: เปิด PowerShell ไปที่โฟลเดอร์ของไฟล์ พิมพ์ `Get-FileHash <ชื่อไฟล์ติดตั้งที่แจก> -Algorithm SHA256` เทียบกับบรรทัดของไฟล์เดียวกันใน `SHA256SUMS` จากนั้นดับเบิลคลิกไฟล์ติดตั้ง
-  - macOS: เปิด Terminal ที่โฟลเดอร์ที่มีไฟล์ติดตั้งและ `SHA256SUMS` แล้วทำ 4 ขั้นนี้
+  - Windows:
+    - เปิด **File Explorer** ไปที่โฟลเดอร์ของไฟล์ติดตั้ง
+    - เปิด **PowerShell** ที่โฟลเดอร์นั้น (คลิกขวาที่ว่าง แล้วเลือก **Open in Terminal**)
+    - พิมพ์ `Get-FileHash <ชื่อไฟล์ติดตั้งที่แจก> -Algorithm SHA256` แล้ว Enter
+    - เทียบกับบรรทัดของไฟล์เดียวกันใน `SHA256SUMS` ไม่ตรง อย่าเปิดไฟล์
+    - ดับเบิลคลิกไฟล์ติดตั้ง
+  - macOS ก่อนข้อ 1:
+    - ให้ไฟล์ `.dmg` และ `SHA256SUMS` อยู่ในโฟลเดอร์ **Downloads**
+    - กด Cmd+Space พิมพ์ `Terminal` แล้ว Enter
+    - พิมพ์ `cd ~/Downloads` แล้ว Enter
 
   1) เทอร์มินัล: พิมพ์ `shasum -a 256 BENTO-Scene_*_macos-aarch64.dmg` แล้ว Enter
   2) เทอร์มินัล: พิมพ์ `grep dmg SHA256SUMS` แล้ว Enter
@@ -135,23 +160,28 @@
 
   ภาพจาก macOS (ไฟล์ติดตั้งรุ่น 0.7.4) เลขในภาพตรงกับขั้น กล่องทึบปิดชื่อเครื่อง
 
-  4) Finder: ในหน้าต่างของไฟล์ `.dmg` ลาก **BENTO Scene** ไปวางบน **Applications**
+  4) Finder: ดับเบิลคลิกไฟล์ `.dmg` ใน Downloads ในหน้าต่างที่เปิดขึ้น ลาก **BENTO Scene** ไปวางบน **Applications**
 
-  <img src="../../slides/img/steps/s09/s09-r-i2.webp" alt="หน้าต่าง BENTO Scene จากไฟล์ dmg บน macOS ลูกศรจาก BENTO Scene ไป Applications เลข 4" width="520">
+  <img src="../../slides/img/steps/s09/s09-r-i2.webp" alt="หน้าต่าง BENTO Scene จากไฟล์ dmg บน macOS ไอคอน BENTO Scene เลข 4" width="520">
 
   ภาพจาก macOS เลขในภาพตรงกับขั้น
 
+  ควรเห็น **BENTO Scene** อยู่ในโฟลเดอร์ **Applications** ถ้า macOS ไม่ยอมเปิด:
+    - เปิด **System Settings**
+    - กด **Privacy & Security**
+    - กด **Open Anyway**
+
 - **ทำ:**
 
-  1) เปิดแอป **BENTO Scene** (ยังไม่ได้ติดตั้ง: ทำ "ติดตั้ง Scene" ด้านบนก่อน)
+  1) เปิดแอป **BENTO Scene** จาก Applications (ยังไม่ได้ติดตั้ง: ทำ "ติดตั้ง Scene" ด้านบนก่อน)
   2) Scene: กด **เปลี่ยนระบบ** รายการระบบขึ้น
-  3) Scene: พิมพ์ชื่อระบบของสายในช่อง **ค้นหาระบบ** (ดูหน้า "สายของฉัน")
+  3) Scene: พิมพ์ชื่อระบบของสายในช่อง **ค้นหาระบบ** (ตาราง "ชื่อบนจอ Scene" ด้านบน)
 
   <img src="../../slides/img/steps/s09/s09-r-a1a.webp" alt="หน้าต่าง BENTO Scene ปุ่มเปลี่ยนระบบ และช่องค้นหาระบบ เลข 1 เลข 2 เลข 3" width="720">
 
   ภาพจาก BENTO Scene เลขในภาพตรงกับขั้น
 
-  4) Scene: คลิกแถวระบบของสาย (โรงงาน: **PET Bottling Line**)
+  4) Scene: คลิกแถวระบบของสาย (โรงงาน: **สายการผลิตบรรจุขวด PET**)
   5) Scene: ที่แผง **ต่อบอร์ด** อ่าน **คำนำหน้าหัวข้อ** เช่น `industry/`
   6) Scene: ชี้เมาส์ที่อุปกรณ์ 3 ชิ้น อ่านการ์ดค่า 3 บรรทัด
 
@@ -161,9 +191,7 @@
 
 - **ควรเห็น:** คำนำหน้าเดียวกับบรรทัด `PREFIX` (บรรทัดที่ 6) ของตัวอย่างสายตัวเอง เช่น `"industry/"` ใน `hmi-industry-scene-basic`
 - **ผ่านเมื่อ:** บอกโค้ชได้ว่าคำนำหน้าหัวข้อคืออะไร และการ์ดทั้ง 3 ใบเขียนอะไร
-- **ติดขัด:** การ์ดหายหมด กดแป้น L ค่าไม่ขยับแปลว่ากดหยุดไว้ ให้กด **เล่น** macOS ไม่ยอมเปิด Scene ไปที่ System Settings › Privacy & Security › Open Anyway
-
-  <img src="../../slides/img/course/s08-speed-pause.webp" alt="กลุ่มปุ่มความเร็ว ตอนหยุดอยู่ปุ่มซ้ายสุดเขียนว่าเล่น กดแล้วกลับเป็นหยุด" width="520">
+- **ติดขัด:** การ์ดหายหมด กดแป้น L ค่าไม่ขยับแปลว่ากดหยุดไว้ ให้กดปุ่มซ้ายสุดของกลุ่มความเร็ว (ขึ้นว่า **เล่น**) macOS ไม่ยอมเปิด Scene ดูขั้นติดตั้งด้านบน
 
 ### กิจกรรม 2 ทำให้หน้างานเสีย: เล่นเหตุขัดข้องแล้วรีเซ็ต
 - **เป้า:** เห็นว่าเมื่อเครื่องเสีย ข้อความ MQTT เปลี่ยนอย่างไร
@@ -171,24 +199,25 @@
 - **ทำ:** ใช้ระบบของสายตัวเองต่อจากกิจกรรม 1
 
   1) Scene: ถ้าแผงล่างยังไม่ขึ้น กด **แผงช่าง**
-  2) Scene: ที่แผง **ข้อความ MQTT** กดตัวกรอง **Scene** (บางรุ่น **ระบบงาน**)
+  2) Scene: ที่แผง **ข้อความ MQTT** กดตัวกรอง **Scene**
   3) Scene: จด topic 1 ตัว และคีย์ 2 คีย์พร้อมค่า
 
-  <img src="../../slides/img/steps/s09/s09-r-a2a.webp" alt="ปุ่มแผงช่าง ตัวกรอง Scene ของแผงข้อความ MQTT และรายการ topic เลข 1 เลข 2 เลข 3" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-a2a.webp" alt="ปุ่มแผงช่าง ตัวกรอง Scene และหัวข้อในแผงข้อความ เลข 1 เลข 2 เลข 3" width="720">
 
   ภาพจาก BENTO Scene เลขในภาพตรงกับขั้น
 
-  4) Scene: กดปุ่มเหตุ 1 ปุ่มที่ใกล้ภารกิจของสาย
-  5) Scene: ดูการ์ดแดง และค่าใน topic เดิม
-  6) Scene: กด **รีเซ็ตระบบ** ทุกอย่างกลับสีปกติ
-  7) Scene: **แก้ 1 จุด** กดเหตุอีกปุ่ม แล้วทำข้อ 5–6 ซ้ำ
+  4) Scene: กดแท็บ **เหตุขัดข้อง**
+  5) Scene: กดเหตุ **ลมอัดตก** (สายอื่นดูตาราง "ชื่อบนจอ Scene" ปุ่มอยู่ไกลให้เลื่อนรายการ)
+  6) Scene: ดูการ์ดขอบส้ม และค่าใน topic เดิม
+  7) Scene: กด **รีเซ็ตระบบ** ทุกอย่างกลับสีปกติ
+  8) Scene: **แก้ 1 จุด** กดเหตุอีกปุ่ม เช่น **ถังบรรจุพร่อง** แล้วทำข้อ 6–7 ซ้ำ
 
-  <img src="../../slides/img/steps/s09/s09-r-a2b.webp" alt="ปุ่มเหตุขัดข้อง การ์ดเครื่องเป็นสีแดง ปุ่มรีเซ็ตระบบ และปุ่มเหตุอีกปุ่ม เลข 4 เลข 5 เลข 6 เลข 7" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-a2b.webp" alt="แผงเหตุขัดข้องและการ์ดค่าของเครื่องอัดลม เลข 4 เลข 5 เลข 6 เลข 7 เลข 8" width="720">
 
   ภาพจาก BENTO Scene สายโรงงาน เลขในภาพตรงกับขั้น
 
-  เลือกเหตุที่ใกล้ภารกิจในตาราง 4.1 ที่สุด (เช่น สายโรงงาน: ลมอัดตก คู่กับ `air_low`)
-- **ควรเห็น:** ปุ่มเหตุกรอบแดง การ์ดที่เกี่ยวข้องเป็นสีแดง ค่าในแถว topic เปลี่ยน หลังรีเซ็ตกลับปกติ
+- **ควรเห็น:** ปุ่มเหตุที่กดมีจุดสี การ์ดที่เกี่ยวข้องขอบส้ม ค่าในแถว topic เปลี่ยน หลังรีเซ็ตกลับปกติ
+
 - **ผ่านเมื่อ:** จดลงสมุดได้ 1 บรรทัด `เหตุ ____ → topic ____ คีย์ ____ เปลี่ยนจาก ____ เป็น ____` และระบบกลับปกติหลังรีเซ็ต
 - **ติดขัด:** รายการไม่เลื่อน แปลว่าปุ่มสองขีด (หยุดชั่วคราว) ถูกกดค้าง กดอีกครั้ง
 
@@ -196,9 +225,9 @@
 - **เป้า:** รู้ว่า Scene ตัดสินว่า "ผ่าน" ด้วยอะไร ก่อนจะต่อบอร์ดเข้า Scene
 - **ทำ:** ข้อ 1–4 ทำตอนที่ยังไม่มีบอร์ดต่อ
 
-  1) Scene: กดแท็บ **ภารกิจ (N)** อ่าน **เริ่มด้วย … · N ข้อ** ของสาย
+  1) Scene: กดแท็บ **ภารกิจ (N)**
   2) Scene: ถ้าขึ้นปุ่ม **ใช้ ×1** (หรือ ×N) กดปุ่มนั้น
-  3) Scene: กด **เริ่ม** ท้ายแถวภารกิจของสาย
+  3) Scene: เลื่อนหาภารกิจของสาย (โรงงาน: **ลมอัดตก**) กด **เริ่ม** ท้ายแถว
   4) Scene: อ่านทุกข้อ (**ภายใน … หลัง …** / **ต้องไม่เกิด:**) เขียนภาษาคน 3 บรรทัด
 
   <img src="../../slides/img/steps/s09/s09-r-a3a.webp" alt="แท็บภารกิจ (13) ปุ่มใช้ x1 ปุ่มเริ่ม และรายการที่กำลังตรวจ เลข 1 เลข 2 เลข 3 เลข 4" width="720">
@@ -207,23 +236,26 @@
 
   **อ่านข้อย่อย:** **ภายใน … วินาที หลัง …** คือหลังเกิดอะไร ต้องเห็นอะไรในกี่วินาที **ต้องไม่เกิด:** คือห้ามเกิดตลอดภารกิจ (ขึ้น **เฝ้าดู**) แล้วเทียบกับบรรทัด **ค่าตอนตัดสิน:**
 
-  ถ้าสายอยู่ในตาราง 4.1 ทำข้อ 5–10 ต่อ
+  ถ้าสายอยู่ในตาราง 4.1 ทำข้อ 5–11 ต่อ
 
-  5) IDE: กด **Examples**
-  6) IDE: พิมพ์ชื่อตัวอย่างของสายในช่องค้นหา
+  5) IDE: เปิด BENTO IDE ในเบราว์เซอร์ (ที่ **Welcome** เลือก **TESAIoT Dev Kit**) แล้วกด **Examples**
+  6) IDE: พิมพ์ชื่อตัวอย่างของสาย (โรงงาน: `hmi-industry-scene-basic`)
   7) IDE: คลิกการ์ดตัวอย่างนั้น
   8) IDE: กด **Open in Python**
 
-  <img src="../../slides/img/steps/s09/s09-r-a3b.webp" alt="BENTO IDE ปุ่ม Examples ช่องค้นหา การ์ดตัวอย่าง และปุ่ม Open in Python เลข 5 เลข 6 เลข 7 เลข 8" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-a3b.webp" alt="BENTO IDE เปิดตัวอย่างสายโรงงาน เลข 5 เลข 6 เลข 7 เลข 8" width="720">
 
-  ภาพจาก BENTO IDE ในภาพเปิดตัวอย่างสายโรงงานสำหรับ reTerminal
+  ภาพจาก BENTO IDE ตัวอย่างสายโรงงาน
 
   9) IDE: กด **Run on Emulator** <!-- emu-ok: c ภารกิจของคาบนี้ตัดสินบน Emulator -->
-  10) Scene: กด **เริ่ม** ภารกิจเดิมอีกรอบ
+  10) Scene: คลิกกลับมาที่หน้าต่าง **BENTO Scene**
+  11) Scene: กด **เริ่ม** ภารกิจเดิมอีกรอบ
 
-  <img src="../../slides/img/steps/s09/s09-r-a3c.webp" alt="ปุ่ม Run on Emulator ใน BENTO IDE และปุ่มเริ่มใน Scene เลข 9 เลข 10" width="720"> <!-- emu-ok: c ภาพประกอบขั้นบน Emulator -->
+  <img src="../../slides/img/steps/s09/s09-r-a3c.webp" alt="ปุ่ม Run on Emulator หน้าต่าง Scene และปุ่มเริ่มภารกิจ เลข 9 เลข 10 เลข 11" width="720">
 
-  ภาพบน BENTO IDE ภาพล่าง BENTO Scene
+  ภาพบน BENTO IDE ภาพล่าง BENTO Scene <!-- emu-ok: c ภาพประกอบขั้นบน Emulator -->
+
+  หลังข้อ 9 หน้าต่าง **BENTO Emulator** ขึ้นจอของตัวอย่าง
 
 - **ควรเห็น:** สายที่มี **ผ่าน** ในตาราง 4.1 ขึ้น **ผ่าน** (Scene 0.7.3 Emulator) สายอื่น โค้ชเฉลยบนจอ
 - **ผ่านเมื่อ:** ภารกิจเขียนเป็นภาษาคนครบ 3 บรรทัด และอธิบายได้ว่า **ไม่ผ่าน** กับ **ยังตัดสินไม่ได้** ต่างกันอย่างไร
@@ -273,7 +305,7 @@
 
   ภาพจาก BENTO Scene เลขในภาพตรงกับขั้น
 
-  **ก่อนกด แชร์ตอนนี้:** บอร์ดที่ต่ออยู่จะหลุดแล้วต่อใหม่ และเครื่องใน Wi-Fi/LAN เดียวกันจะเห็น Scene (เข้าได้เฉพาะที่จับคู่) Scene ไม่แสดงรหัสลับอีก เก็บไว้ในที่ปลอดภัย
+  **อ่านก่อนทำข้อ 10:** บอร์ดที่ต่ออยู่จะหลุดแล้วต่อใหม่ และเครื่องใน Wi-Fi/LAN เดียวกันจะเห็น Scene (เข้าได้เฉพาะที่จับคู่) Scene ไม่แสดงรหัสลับอีก เก็บไว้ในที่ปลอดภัย
 
   9) Scene: กด **ตั้งรหัสลับและล็อกเลย**
   10) Scene: อ่านคำเตือน แล้วกด **แชร์ตอนนี้**
@@ -283,14 +315,15 @@
 
   ภาพจาก BENTO Scene เลขในภาพตรงกับขั้น
 
-  **เลิกแชร์** (ข้อ 12–15 ทำก่อนงานรวมทาง Emulator และก่อนปิดเครื่อง)
+  **เลิกแชร์ (ทำตอนท้าย)** ทำก่อนงานรวมทาง Emulator และก่อนปิดเครื่อง
 
-  12) Scene: กด **ตั้งค่า**
-  13) Scene: กด **เครือข่าย**
-  14) Scene: เลื่อนลงที่ **ใครเชื่อมต่อได้** คลิก **เครื่องนี้เท่านั้น**
-  15) Scene: กด **บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่**
+  1) Scene: กด **ตั้งค่า**
+  2) Scene: กด **การเชื่อมต่อ**
+  3) Scene: กด **เครือข่าย**
+  4) Scene: เลื่อนลงที่ **ใครเชื่อมต่อได้** คลิก **เครื่องนี้เท่านั้น**
+  5) Scene: กด **บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่**
 
-  <img src="../../slides/img/steps/s09/s09-r-un.webp" alt="ปุ่มตั้งค่า เมนูเครือข่าย ตัวเลือกเครื่องนี้เท่านั้น และปุ่มบันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่ เลข 12 เลข 13 เลข 14 เลข 15" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-un.webp" alt="หน้าตั้งค่าเครือข่ายสำหรับเลิกแชร์ เลข 1 เลข 2 เลข 3 เลข 4 เลข 5" width="720">
 
   ภาพจาก BENTO Scene เลขในภาพตรงกับขั้น
 
@@ -298,12 +331,21 @@
 
 - **ทำ (ส่วน 3/3) โหมด 3 ห้องร่วม แล้วอธิบาย:**
 
-  1) Scene: ที่การ์ด **ห้องร่วม** กด **เลือก**
-  2) Scene: อ่านข้อที่ยัง **ไม่ผ่าน** และ **วิธีแก้**
+  1) Scene: กด **ตั้งค่า**
+  2) Scene: กด **การเชื่อมต่อ**
+  3) Scene: กด **เครือข่าย**
+  4) Scene: กด **เปิดตัวช่วยตั้งค่า**
 
-  <img src="../../slides/img/steps/s09/s09-r-m3.webp" alt="ตัวช่วยตั้งค่า ปุ่มเลือกของการ์ดห้องร่วม และข้อที่ไม่ผ่าน เลข 1 เลข 2" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-w1.webp" alt="ปุ่มตั้งค่า การเชื่อมต่อ เครือข่าย และเปิดตัวช่วยตั้งค่า เลข 1 เลข 2 เลข 3 เลข 4" width="720">
 
-  ภาพจาก BENTO Scene ก่อนข้อ 1 เปิดตัวช่วยอีกครั้ง (ข้อ 1–4 ของ 1/3) วันนี้ไม่ต้องกรอกช่องใด
+  ภาพจาก BENTO Scene เลขในภาพตรงกับขั้น
+
+  5) Scene: ที่การ์ด **ห้องร่วม** กด **เลือก**
+  6) Scene: อ่านข้อที่ยัง **ไม่ผ่าน** และ **วิธีแก้**
+
+  <img src="../../slides/img/steps/s09/s09-r-m3.webp" alt="การ์ดห้องร่วมในตัวช่วยตั้งค่า เลข 5 เลข 6" width="720">
+
+  ภาพจาก BENTO Scene วันนี้ไม่ต้องกรอกช่องใด
 
   **ในใบงาน** (วันนี้ไม่ต้องกรอกช่องใดในการ์ดห้องร่วม)
   - วาดเส้นทางข้อมูลของ 3 โหมดลงใบงาน 3 ช่อง
@@ -315,37 +357,37 @@
 ### การ์ดจับคู่ reTerminal (ใช้ซ้ำทุกคาบ)
 - **เป้า:** reTerminal ขึ้นเป็นอุปกรณ์ที่จับคู่แล้วของ Scene ของฉัน
 - **ก่อนเริ่ม:** Scene แชร์ในเครือข่ายห้องแล้ว (กิจกรรม 4 ส่วน 2/3)
-- **ทำ:** ข้อ 1–13 ต่อ reTerminal กับ BENTO IDE ข้อ 14–23 จับคู่กับ Scene
+- **ทำ:** ข้อ 1–13 ต่อ reTerminal กับ BENTO IDE ข้อ 14–25 จับคู่กับ Scene ข้อ 26–29 ส่งตัวอย่างลงบอร์ดอีกครั้ง
 
   1) IDE: ที่ **Welcome** คลิกการ์ด **BENTO RPi (reTerminal)**
   2) IDE: กด **X** ปิดหน้าต่าง Welcome
   3) IDE: กด **Examples**
-  4) IDE: พิมพ์ `hmi-industry-3level-reterminal` (หรือ farm, building ของสาย)
+  4) IDE: พิมพ์ `hmi-industry-3level-reterminal` (สาย farm หรือ building เปลี่ยนคำกลาง สายอื่นยังไม่มีตัวอย่างสำหรับ reTerminal)
   5) IDE: คลิกการ์ดตัวอย่าง
 
-  <img src="../../slides/img/steps/s09/s09-r-p1.webp" alt="BENTO IDE การ์ด BENTO RPi ปุ่มปิดหน้าต่าง ปุ่ม Examples ช่องค้นหา และการ์ดตัวอย่าง 3 ระดับ เลข 1 เลข 2 เลข 3 เลข 4 เลข 5" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-p1.webp" alt="BENTO IDE เลือก reTerminal และเปิดตัวอย่าง เลข 1 เลข 2 เลข 3 เลข 4 เลข 5" width="720">
 
   ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น
 
   6) IDE: กด **Open in Python**
   7) IDE: กด **Program to Device**
   8) IDE: ครั้งแรกขึ้น **Program your BENTO RPi** อ่าน PIN
-  9) reTerminal: ที่ **Settings › BENTO IDE** พิมพ์ PIN นั้น
+  9) reTerminal: ที่ **Settings** แตะ **BENTO IDE**
+  10) reTerminal: พิมพ์ PIN ที่ IDE แสดง
 
-  <img src="../../slides/img/steps/s09/s09-r-p2.webp" alt="ปุ่ม Open in Python ปุ่ม Program to Device การ์ด PIN ใน IDE และหน้า Settings BENTO IDE บน reTerminal เลข 6 เลข 7 เลข 8 เลข 9" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-p2.webp" alt="Open in Python, Program to Device และ PIN ที่ reTerminal เลข 6 เลข 7 เลข 8 เลข 9 เลข 10" width="720">
 
   ภาพจาก BENTO IDE และ reTerminal กล่องทึบปิด PIN
 
-  10) reTerminal: ใส่ BENTO PIN ของเจ้าของบอร์ด
-  11) IDE: การ์ด **Is this your board?** กด **Yes**
-  12) IDE: ถ้าถาม **Replace … on the board?** กด **Replace**
+  11) reTerminal: พิมพ์ **BENTO PIN** ที่โค้ชบอก (ไม่ใช่ PIN จาก IDE ข้อ 8)
+  12) IDE: การ์ด **Is this your board?** กด **Yes**
   13) IDE: ขึ้น **Upload Successful** กด **OK**
 
-  <img src="../../slides/img/steps/s09/s09-r-p3.webp" alt="หน้าจอ reTerminal ใส่ BENTO PIN การ์ด Is this your board ปุ่ม Replace และปุ่ม OK เลข 10 เลข 11 เลข 12 เลข 13" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-p3.webp" alt="BENTO PIN, Is this your board และ Upload Successful เลข 11 เลข 12 เลข 13" width="720">
 
-  ภาพข้อ 12–13 ถ่ายกับ Eva Kit ชื่อโปรแกรมของคุณจะต่างไป
+  ภาพจาก BENTO IDE และ reTerminal
 
-  ตัว `-scene-basic` ทำไว้สำหรับ Eva Kit / Dev Kit PIN หมดอายุใน 2 นาที PIN ของเจ้าของบอร์ดไม่จดลงไฟล์หรือใบงาน
+  ครั้งต่อไปกด **Program to Device** แล้วขึ้น **Upload Successful** เลย PIN หมดอายุใน 2 นาที PIN ของเจ้าของบอร์ดไม่จดลงไฟล์หรือใบงาน
 
   **ตรวจรุ่นก่อนจับคู่:** ที่ TERMINAL พิมพ์ `import bento; print(bento.board.info()["bento_version"])`
   - **ก่อน 2.3.3:** ใน Scene ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย › **โหมด TLS ของโบรกเกอร์** เป็น **ปิด** แล้วกด **บันทึกและเริ่มโบรกเกอร์ใหม่**
@@ -353,58 +395,70 @@
 
   14) Scene: กดป้าย **แชร์แล้ว · เฉพาะที่จับคู่**
   15) Scene: กด **จับคู่บอร์ด**
-  16) Scene: ช่อง **ชื่อบอร์ด** พิมพ์ `ret-<เลขโต๊ะ>` ชนิดอุปกรณ์ **บอร์ด BENTO**
+  16) Scene: ช่อง **ชื่อบอร์ด** พิมพ์ `ret-<เลขโต๊ะ>`
+  17) Scene: ช่อง **ชนิดอุปกรณ์** เลือก **บอร์ด BENTO**
 
-  <img src="../../slides/img/steps/s09/s09-r-p4.webp" alt="ป้ายแชร์แล้ว เฉพาะที่จับคู่ ปุ่มจับคู่บอร์ด และช่องชื่อบอร์ด เลข 14 เลข 15 เลข 16" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-p4.webp" alt="BENTO Scene จับคู่บอร์ด ชื่อบอร์ด และชนิดอุปกรณ์ เลข 14 เลข 15 เลข 16 เลข 17" width="720">
 
-  ภาพจาก BENTO Scene (ถ่ายกับ Eva Kit) กล่องทึบปิดที่อยู่และรหัส
+  ภาพจาก BENTO Scene ชื่อ ret-07 เป็นตัวอย่าง
 
-  17) Scene: ช่อง **บทบาท** คลิกเลือก **ผู้ควบคุม (สั่งงานได้)**
-  18) Scene: ติ๊ก `<คำนำหน้า>gateway/status` เท่านั้น
-  19) Scene: กด **สร้างรหัส** แผ่นรหัสขึ้น
+  18) Scene: ช่อง **บทบาท** เลือก **ผู้ควบคุม (สั่งงานได้)**
+  19) Scene: ให้ติ๊กไว้เฉพาะ `<คำนำหน้า>gateway/status`
+  20) Scene: กด **สร้างรหัส** แผ่นรหัสขึ้น
 
-  <img src="../../slides/img/steps/s09/s09-r-p5.webp" alt="ช่องบทบาท ช่องติ๊กหัวข้อที่ให้บอร์ดส่ง และปุ่มสร้างรหัส เลข 17 เลข 18 เลข 19" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-p5.webp" alt="บทบาทผู้ควบคุม หัวข้อ gateway status และสร้างรหัส เลข 18 เลข 19 เลข 20" width="720">
 
-  ในภาพยังเป็นบทบาทเซนเซอร์ และเป็นหัวข้อของระบบอื่น
+  ภาพจาก BENTO Scene สายโรงงาน ปล่อยติ๊ก **ให้บอร์ดอ่านค่าของระบบนี้ได้** ไว้
 
-  20) TERMINAL ของ IDE: พิมพ์ `import mqtt` กด Enter
-  21) TERMINAL: พิมพ์ `mqtt.pair("<รหัส>", "<IP>", <พอร์ตบนแผ่น>, timeout=120)`
-  22) Scene: การ์ด **บอร์ดขอเข้าร่วม** ตรวจชื่อ แล้วกด **รับเข้า**
-  23) Scene: กด **เสร็จ**
-
-  <img src="../../slides/img/steps/s09/s09-r-p6.webp" alt="TERMINAL พิมพ์ import mqtt และ mqtt.pair การ์ดบอร์ดขอเข้าร่วม ปุ่มรับเข้า ปุ่มเสร็จ และข้อความ PAIR paired as เลข 20 เลข 21 เลข 22 เลข 23" width="720">
-
-  ล่างสุด: TERMINAL หลังรับเข้า ถ่ายกับ Eva Kit กล่องทึบปิดรหัสและที่อยู่
-
-  บรรทัดสำหรับข้อ 20–21:
+  21) Scene: อ่าน **รหัส** และ **IP** บนแผ่นรหัส
+  22) IDE: ในช่องแก้โค้ด กด Cmd+A (Windows: Ctrl+A) แล้วพิมพ์ทับ 2 บรรทัดด้านล่าง
+  23) IDE: กด **Program to Device**
 
   ```python
   import mqtt
-  mqtt.pair("<รหัสจาก Scene>", "<IP ของเครื่องที่เปิด Scene>", <พอร์ตบนแผ่นจับคู่>, timeout=120)
+  print(mqtt.pair("<รหัส>", "<IP>"))
   ```
 
-  พอร์ตดูบนแผ่นจับคู่ของ Scene (ช่วง 8090–8099) ถ้าสายส่งคำสั่งหัวข้ออื่นด้วย ติ๊กหัวข้อนั้นในข้อ 18 (ดูหัวไฟล์ของตัวอย่าง)
+  <img src="../../slides/img/steps/s09/s09-r-p6.webp" alt="แผ่นรหัส โปรแกรมจับคู่ 2 บรรทัด และ Program to Device เลข 21 เลข 22 เลข 23" width="720">
 
-- **ควรเห็น:** ชื่อ `ret-<เลขโต๊ะ>` ขึ้นในรายการ **บอร์ดและเบราว์เซอร์ที่จับคู่แล้ว** และ TERMINAL แสดงผลที่มี `device_id`
-- **ติดขัด:** ขึ้น `cannot reach the Scene` แปลว่า IP ไม่อยู่วงเดียวกัน หรือไฟร์วอลล์ของ Mac ยังไม่อนุญาต (System Settings › Network › Firewall › Options)
+  ภาพจาก BENTO Scene และ BENTO IDE กล่องทึบปิดรหัสและที่อยู่ `<IP>` คือที่อยู่บนแผ่นรหัส พิมพ์ `mqtt.pair` ใน TERMINAL ตอนโปรแกรมยังรันอยู่จะไม่มีผล จึงส่งเป็นโปรแกรม
+
+  24) Scene: การ์ด **บอร์ดขอเข้าร่วม** ตรวจชื่อ แล้วกด **รับเข้า**
+  25) Scene: กด **เสร็จ**
+
+  <img src="../../slides/img/steps/s09/s09-r-p7.webp" alt="การ์ดบอร์ดขอเข้าร่วม และปุ่มเสร็จ เลข 24 เลข 25" width="720">
+
+  ภาพการ์ดถ่ายกับ Eva Kit ชื่อบอร์ดของคุณคือ `ret-<เลขโต๊ะ>`
+
+  26) IDE: กด **Examples**
+  27) IDE: คลิกการ์ดตัวอย่างเดิม
+  28) IDE: กด **Open in Python**
+  29) IDE: กด **Program to Device**
+
+  <img src="../../slides/img/steps/s09/s09-r-p8.webp" alt="เปิดตัวอย่างเดิมแล้ว Program to Device อีกครั้ง เลข 26 เลข 27 เลข 28 เลข 29" width="720">
+
+  ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น
+
+- **ควรเห็น:** ชื่อ `ret-<เลขโต๊ะ>` ขึ้นในรายการ **บอร์ดและเบราว์เซอร์ที่จับคู่แล้ว** และจอ reTerminal ขึ้นจอของตัวอย่าง
+- **ติดขัด:** การ์ด **บอร์ดขอเข้าร่วม** ไม่ขึ้น แปลว่า Wi-Fi คนละวง หรือไฟร์วอลล์ของ Mac ยังไม่อนุญาต (System Settings › Network › Firewall › Options) รหัสหมดอายุ สร้างรหัสใหม่แล้วทำข้อ 21–23 อีกครั้ง ถ้าสายส่งคำสั่งหัวข้ออื่นด้วย ติ๊กหัวข้อนั้นในข้อ 19 (ดูหัวไฟล์ของตัวอย่าง)
 
 ### งานรวม (ระดับ 5): ต่อจอของสายเข้า Scene แล้วให้ภารกิจตัดสิน
 - **เป้า:** จอของสายตัวเองต่อกับ Scene ระบบเดียวกัน และภารกิจของสายตัดสินได้
-- **ทำ (ทางหลัก BENTO Emulator):** ใช้ Scene ที่ **ไม่แชร์** ถ้าแชร์ไว้ ทำข้อ 12–15 ของกิจกรรม 4 ส่วน 2/3 ก่อน
+- **ทำ (ทางหลัก BENTO Emulator):** ใช้ Scene ที่ **ไม่แชร์** ถ้าแชร์ไว้ ทำ "เลิกแชร์" ข้อ 1–5 ของกิจกรรม 4 ส่วน 2/3 ก่อน
 
-  1) IDE: ที่ **Welcome** คลิกการ์ดบอร์ดของตัวอย่าง (โรงงาน: **BENTO RPi (reTerminal)**)
+  1) IDE: ที่ **Welcome** คลิกการ์ด **TESAIoT Dev Kit**
   2) IDE: กด **X** ปิดหน้าต่าง Welcome
   3) IDE: กด **Examples**
-  4) IDE: พิมพ์ชื่อตัวอย่าง: โรงงาน `hmi-industry-3level-reterminal` สายอื่น `hmi-<ชุด>-scene-basic`
+  4) IDE: พิมพ์ `hmi-industry-scene-basic` (สายอื่น `hmi-<ชุด>-scene-basic`)
   5) IDE: คลิกการ์ดตัวอย่าง
 
-  <img src="../../slides/img/steps/s09/s09-r-j1.webp" alt="BENTO IDE การ์ดบอร์ด ปุ่มปิดหน้าต่าง ปุ่ม Examples ช่องค้นหา และการ์ดตัวอย่างของสาย เลข 1 เลข 2 เลข 3 เลข 4 เลข 5" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-j1.webp" alt="BENTO IDE เลือก TESAIoT Dev Kit และเปิดตัวอย่างสายโรงงาน เลข 1 เลข 2 เลข 3 เลข 4 เลข 5" width="720">
 
   ภาพจาก BENTO IDE สายโรงงาน เลขในภาพตรงกับขั้น
 
   6) IDE: กด **Open in Python**
   7) Scene: ที่แผง **ต่อบอร์ด** กด **▸ วิธีต่อบอร์ดใหม่**
-  8) Scene: กดปุ่มคัดลอกที่กล่อง 5 บรรทัด
+  8) Scene: กดไอคอนคัดลอกมุมขวาบนของกล่อง 5 บรรทัด
   9) IDE: ลากเลือกบรรทัด 1–6 (`SCENE_IP` ถึง `PREFIX`)
 
   <img src="../../slides/img/steps/s09/s09-r-j2.webp" alt="ปุ่ม Open in Python หัวข้อวิธีต่อบอร์ดใหม่ ปุ่มคัดลอก 5 บรรทัด และบรรทัด 1 ถึง 6 ในโปรแกรม เลข 6 เลข 7 เลข 8 เลข 9" width="720">
@@ -417,7 +471,7 @@
 
   <img src="../../slides/img/steps/s09/s09-r-j3.webp" alt="บรรทัดที่วางแล้ว ปุ่ม Run on Emulator และปุ่มเริ่มของภารกิจ เลข 10 เลข 11 เลข 12" width="720"> <!-- emu-ok: c ภาพประกอบขั้นบน Emulator -->
 
-  ภาพข้อ 10 มาจากตัวอย่างอื่น ที่อยู่ถูกปิดไว้
+  ภาพจาก BENTO IDE และ BENTO Scene สายโรงงาน
 
   **เช็กหลังวาง:** บรรทัด 1 คือ `BROKER = "127.0.0.1"` และมี `PREFIX` บรรทัดเดียว
 
@@ -441,16 +495,15 @@
 - **ลงบอร์ด (reTerminal):** บอร์ดจริงต้องใช้ Scene ที่แชร์ และทำการ์ดจับคู่ reTerminal ก่อน ภารกิจยังตัดสินบน Emulator
 
   13) Scene (แชร์อยู่): กด **▸ วิธีต่อบอร์ดใหม่**
-  14) Scene: กดปุ่มคัดลอก
-  15) IDE: ลากเลือกบรรทัด 1–6
+  14) Scene: กดไอคอนคัดลอกมุมขวาบนของกล่อง 5 บรรทัด
+  15) IDE: เปิด `hmi-industry-3level-reterminal` (ข้อ 1–6 ของการ์ดจับคู่) ลากเลือกบรรทัด 1–6
   16) IDE: กด Cmd+V หรือ Ctrl+V บรรทัด 1 ขึ้น `BROKER =` เป็น IP ที่แผงแสดง
   17) IDE: กด **Program to Device**
-  18) IDE: ถ้าถาม Replace กด **Replace**
-  19) IDE: ขึ้น **Upload Successful** กด **OK**
+  18) IDE: ขึ้น **Upload Successful** กด **OK**
 
-  <img src="../../slides/img/steps/s09/s09-r-j4.webp" alt="หัวข้อวิธีต่อบอร์ดใหม่ ปุ่มคัดลอก บรรทัด 1 ถึง 6 บรรทัดที่วางแล้ว ปุ่ม Program to Device ปุ่ม Replace และปุ่ม OK เลข 13 เลข 14 เลข 15 เลข 16 เลข 17 เลข 18 เลข 19" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-j4.webp" alt="คัดลอก 5 บรรทัดจาก Scene ที่แชร์ วางใน IDE แล้ว Program to Device เลข 13 เลข 14 เลข 15 เลข 16 เลข 17 เลข 18" width="720">
 
-  ภาพข้อ 16, 18, 19 ถ่ายกับ Eva Kit
+  ภาพจาก BENTO Scene และ BENTO IDE ค่าในภาพข้อ 16 เป็นของเครื่องเดียวกัน ของคุณเป็น IP ที่แผงแสดง
 
   **ไม่ต้องแก้บรรทัด `mqtt.connect(...)`** สายอื่นยังไม่มีตัวอย่างสำหรับ reTerminal ใช้ Eva Kit ตามเพิ่มเติม 1 TERMINAL อาจไม่ขึ้นบรรทัดแรก ๆ ให้ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run อีกครั้ง
 - **หมายเหตุ:** สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจของสายในตาราง 4.1 อยู่ในตารางนั้น สายนอกตาราง โค้ชเฉลยบนจอ
@@ -479,22 +532,29 @@
 
   1) IDE: ที่ **Welcome** คลิกการ์ด **BENTO RPi (reTerminal)**
   2) IDE: กด **X** ปิดหน้าต่าง Welcome
-  3) IDE: เปิด [`hmi-industry-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal) (หรือ farm, building) กด **Open in Python**
-  4) IDE: กด **Program to Device** (ครั้งแรกใส่ BENTO PIN) **บอร์ดมีปัญหา: Run on Emulator**
-  5) IDE: ถ้าถาม Replace กด **Replace**
-  6) IDE: ขึ้น **Upload Successful** กด **OK**
+  3) IDE: กด **Examples**
+  4) IDE: พิมพ์ [`hmi-industry-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal) (หรือ farm, building)
+  5) IDE: คลิกการ์ดตัวอย่าง
 
-  <img src="../../slides/img/steps/s09/s09-r-l1.webp" alt="การ์ด BENTO RPi ปุ่มปิดหน้าต่าง ปุ่ม Open in Python ปุ่ม Program to Device ปุ่ม Replace และปุ่ม OK เลข 1 เลข 2 เลข 3 เลข 4 เลข 5 เลข 6" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-p1.webp" alt="BENTO IDE เลือก reTerminal และเปิดตัวอย่าง เลข 1 เลข 2 เลข 3 เลข 4 เลข 5" width="720">
 
-  ภาพข้อ 5–6 ถ่ายกับ Eva Kit
+  ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น
 
-  7) จอ: ดูระดับ 1 ภาพรวม ค่าปกติเป็นสีเทา
-  8) **ทาย** แล้วบนจอแตะหมุดใต้ป้ายเครื่อง ลงระดับ 2
-  9) จอ: แตะป้ายเครื่องอีกครั้ง ลงระดับ 3 อ่านสัญญาณเตือน
-  10) จอ: กด **< กลับ** ขึ้นทีละระดับ
-  11) IDE: อ่านหัวไฟล์บรรทัด **ISA-18.2** จดว่าสีไหนคู่รูปทรงอะไร
+  6) IDE: กด **Open in Python**
+  7) IDE: กด **Program to Device** (ครั้งแรกใส่ PIN ตามการ์ดจับคู่ ข้อ 8–12) **บอร์ดมีปัญหา: Run on Emulator** แล้วข้ามข้อ 8
+  8) IDE: ขึ้น **Upload Successful** กด **OK**
 
-  <img src="../../slides/img/steps/s09/s09-r-l2.webp" alt="จอระดับ 1 จอระดับ 2 จอระดับ 3 ปุ่มกลับ และบรรทัด ISA-18.2 ในหัวไฟล์ เลข 7 เลข 8 เลข 9 เลข 10 เลข 11" width="720">
+  <img src="../../slides/img/steps/s09/s09-r-l1.webp" alt="Open in Python, Program to Device และ Upload Successful เลข 6 เลข 7 เลข 8" width="720">
+
+  ภาพจาก BENTO IDE
+
+  9) reTerminal หรือ BENTO Emulator: ดูระดับ 1 ภาพรวม ค่าปกติเป็นสีเทา
+  10) จอเดิม: **ทาย** แล้วแตะหมุดใต้ป้ายเครื่อง ลงระดับ 2
+  11) จอเดิม: แตะป้ายเครื่องอีกครั้ง ลงระดับ 3 อ่านสัญญาณเตือน
+  12) จอเดิม: กด **< กลับ** ขึ้นทีละระดับ
+  13) IDE: อ่านหัวไฟล์บรรทัด **ISA-18.2** จดว่าสีไหนคู่รูปทรงอะไร
+
+  <img src="../../slides/img/steps/s09/s09-r-l2.webp" alt="จอสามระดับบน BENTO Emulator และหัวไฟล์ใน BENTO IDE เลข 9 เลข 10 เลข 11 เลข 12 เลข 13" width="720">
 
   ภาพจอจาก BENTO Emulator ภาพล่างขวาจาก BENTO IDE
 
@@ -535,7 +595,12 @@
 
 ### สนามของฉัน: จับคู่บอร์ดของกลุ่ม ภารกิจยังตัดสินบน Emulator
 - **เป้า:** จับคู่บอร์ดของกลุ่มกับ Scene และให้ภารกิจของกลุ่มตัดสินจากตัวอย่างที่รันบน Emulator ตัวอย่างในตารางทำไว้สำหรับ Eva Kit / Dev Kit บน reTerminal ใช้ `hmi-<ชุด>-3level-reterminal`
-- **ทำ:** แชร์ Scene อีกครั้ง (**ตั้งค่า** › **การเชื่อมต่อ** › **เครือข่าย** › **ใครเชื่อมต่อได้** เลือก **ทุกเครื่องในเครือข่าย** แล้วกด **บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่**) จับคู่บอร์ดของกลุ่มตามการ์ดจับคู่ ให้ชื่อบอร์ดขึ้นในแผงต่อบอร์ด แล้วทำ 4 ขั้นในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md) กับตัวอย่างของกลุ่มบน Emulator ให้ภารกิจตัดสิน
+- **ทำ:**
+  - ใน Scene กด **ตั้งค่า** › **การเชื่อมต่อ** › **เครือข่าย**
+  - ที่ **ใครเชื่อมต่อได้** เลือก **ทุกเครื่องในเครือข่าย**
+  - กด **บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่**
+  - จับคู่บอร์ดของกลุ่มตามการ์ดจับคู่
+  - ให้ชื่อบอร์ดขึ้นในแผงต่อบอร์ด แล้วทำ 4 ขั้นในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md) กับตัวอย่างของกลุ่มบน Emulator ให้ภารกิจตัดสิน
 
   <img src="../../slides/img/course/myscene-s09-ret.webp" alt="เลข 1 แถวบอร์ด bento-farm-mid บรรทัดสถานะถูกปิด เลข 2 ภารกิจเติมน้ำอัตโนมัติ ผ่าน ครบทุกข้อใน 3 นาที 0 วินาที" width="560">
 
@@ -568,11 +633,11 @@
 
   <img src="../../slides/img/steps/s09/s09-r-x1a.webp" alt="ป้ายแชร์แล้ว ปุ่มจับคู่บอร์ด ช่องชื่อบอร์ด ช่องบทบาท ช่องติ๊กหัวข้อ และปุ่มสร้างรหัส เลข 1 เลข 2 เลข 3 เลข 4 เลข 5 เลข 6" width="720">
 
-  ภาพถ่ายจาก Eva Kit ของโต๊ะทดสอบ กล่องทึบปิดที่อยู่และรหัส
+  ภาพจาก BENTO Scene ชื่อ ret-07 เป็นตัวอย่าง ของ Eva Kit ใช้ `eva-<เลขโต๊ะ>`
 
   7) IDE: ที่ **Welcome** คลิกการ์ด **PSoC Edge Eval Kit**
   8) IDE: กด **X** ปิดหน้าต่าง Welcome
-  9) IDE: เสียบสาย USB แล้วกด **Connect**
+  9) IDE: กด **Connect** (เสียบสาย USB ของ Eva Kit ก่อน)
   10) เบราว์เซอร์: คลิกพอร์ต **KitProg3 CMSIS-DAP**
   11) เบราว์เซอร์: กด **Connect** ป้ายใน IDE ขึ้น **Connected**
 
@@ -599,7 +664,7 @@
   ภาพแสดงตัวอย่างอื่น ใช้ชื่อตัวอย่างของสายตัวเอง
 
   20) Scene: ที่แผง **ต่อบอร์ด** กด **▸ วิธีต่อบอร์ดใหม่**
-  21) Scene: กดปุ่มคัดลอกที่กล่อง 5 บรรทัด
+  21) Scene: กดไอคอนคัดลอกมุมขวาบนของกล่อง 5 บรรทัด
   22) IDE: ลากเลือกบรรทัด 1–6 (`SCENE_IP` ถึง `PREFIX`)
   23) IDE: กด Cmd+V หรือ Ctrl+V บรรทัด 1 ขึ้น `BROKER =` เป็น IP ที่แผงแสดง และมี `PREFIX` บรรทัดเดียว
   24) IDE: กด **Program to Device** (ไม่ต้องแก้ `CLIENT`)
@@ -727,7 +792,7 @@ s09 | กิจกรรม _/5 | มั่นใจ _/5 | สาย ____ ระ
 | TERMINAL ขึ้น `mqtt: paired over TLS, so port … (plain) becomes TLS port … with the pinned CA` | เป็นเรื่องปกติของรุ่น 2.3.3 ขึ้นไป หลังจับคู่ `mqtt.connect()` ต่อพอร์ต TLS ให้เอง ไม่ต้องแก้อะไร |
 | จะจับคู่บนเครือข่ายอื่นนอกห้องเรียน | ขั้นจับคู่ยังไม่เข้ารหัสบนเฟิร์มแวร์ทุกรุ่นที่ออกแล้ว (Eva Kit, Dev Kit และ reTerminal) แม้ Scene จะเปิดโหมด TLS อยู่ ใครในวงเดียวกันที่ดักฟังได้อาจเห็นรหัสจับคู่ ให้จับคู่บนเครือข่ายของห้องที่ไว้ใจได้เท่านั้น |
 | รหัสจับคู่ใช้ไม่ได้แล้ว | รหัสใช้ได้ครั้งเดียว กด สร้างรหัสใหม่ บน Scene |
-| ไม่แน่ใจว่าใส่ `timeout=` หรือ `timeout_ms=` | reTerminal ใช้ `timeout=` เป็นวินาที ส่วน Eva Kit ใช้ `timeout_ms=` อย่าสลับกัน |
+| พิมพ์ `mqtt.pair` ใน TERMINAL ของ reTerminal แล้วไม่มีอะไรเกิดขึ้น | ตอนโปรแกรมยังรันอยู่ TERMINAL ไม่รับคำสั่ง ให้ส่งโปรแกรม 2 บรรทัดด้วย **Program to Device** ตามการ์ดจับคู่ ข้อ 22–23 (Eva Kit พิมพ์ใน TERMINAL ได้ และใช้ `timeout_ms=`) |
 | Scene เป็นภาษาอังกฤษ หาปุ่ม **รับเข้า** ไม่เจอ | หน้าจอภาษาอังกฤษเขียนว่า Let in |
 | กด **รับเข้า** แล้วแผ่นรหัสยังเปิดอยู่ | การ์ดปิดไปแล้ว กด **เสร็จ** ที่แผ่นรหัส แผ่นนี้มี QR ด้วย แต่วันนี้เราพิมพ์รหัสเองที่ TERMINAL |
 | ไม่รู้ว่าต้องคัดลอกไอคอนไหนในแผงต่อบอร์ด | ไอคอนมุมขวาบนของกล่อง 5 บรรทัดคัดลอกครบ ไอคอนข้าง IP คัดลอกแค่ IP ถ้าจอเตี้ยจนกล่องเหลือ 1–2 บรรทัด ไอคอนมุมขวาบนก็ยังคัดลอกครบ อยากเห็นทั้งกล่อง ปิดสวิตช์ **แผงช่าง** ชั่วคราว |
