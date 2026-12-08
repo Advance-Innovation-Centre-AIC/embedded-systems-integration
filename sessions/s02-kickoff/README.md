@@ -665,7 +665,7 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
 <img src="../../slides/img/steps9/s02/own-a3.webp" alt="เลข 3 ชิ้นที่วางบนพื้น" width="560">
 
-**4.** ใน **BENTO Scene** ใช้คีย์ **Esc** เพื่อเลิกเลือกชิ้น
+**4.** ใน **BENTO Scene** ใช้คีย์ **Esc** ให้ชิ้นหลุดจากเมาส์
 
 <img src="../../slides/img/steps9/s02/own-a4.webp" alt="เลข 4 ชิ้นที่ยังถูกเลือกในแถบชิ้นส่วน" width="560">
 
@@ -743,7 +743,7 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
 <img src="../../slides/img/steps9/s02/own-b12.webp" alt="เลข 12 ชิ้นบอร์ดบนพื้น" width="560">
 
-**13.** ใน **BENTO Scene** ใช้คีย์ **Esc** เพื่อเลิกเลือกชิ้น
+**13.** ใน **BENTO Scene** ใช้คีย์ **Esc** ให้ชิ้นหลุดจากเมาส์
 
 <img src="../../slides/img/steps9/s02/own-b13.webp" alt="เลข 13 ชิ้นที่ยังถูกเลือกในแถบชิ้นส่วน" width="560">
 
