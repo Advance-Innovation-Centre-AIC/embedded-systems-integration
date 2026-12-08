@@ -636,6 +636,151 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
 เสร็จแล้วเลิกแชร์ Scene: ขั้นพร้อมภาพอยู่ใน [คาบ 9](../s09-scene-user/README.md)
 
+### สร้างฉากของตัวเอง (มีบอร์ดในมือ)
+
+- **ทาง A (แนะนำ)** เปิดไฟล์วิชา เพิ่มชิ้นของเรา แล้วบันทึกเป็นชื่อใหม่ ได้ครบ 5 ค่า
+- **ทาง B** เริ่มจากฉากเปล่า ได้ค่าลูกบิดค่าเดียว
+
+**จุดที่พลาดง่าย** ตอนจับคู่: ชื่อ = `bento-eva-board` บทบาท = **ผู้ควบคุม** และติ๊กหัวข้อของบอร์ด · อย่าคลิกนอกหน้าต่างรหัสจนพิมพ์รหัสลงบอร์ดเสร็จ
+
+**ถ้าเห็นแบบนี้:** บอร์ดที่จับคู่เป็น **เซนเซอร์** หรือใช้ชื่ออื่น จะไม่มีค่าขึ้นบนการ์ด และ Scene ไม่ฟ้อง ให้กด **แชร์แล้ว · เฉพาะที่จับคู่** › **ถอนสิทธิ์** (กดสองครั้ง) แล้วจับคู่ใหม่
+
+<img src="../../slides/img/steps9/s02/own-see.webp" alt="ชิ้นบอร์ด Eva Kit แสดงครบ 5 ค่า" width="560">
+
+*ภาพจากการทดลองด้วยโปรแกรมจำลองบอร์ด*
+
+#### ทาง A (แนะนำ): เริ่มจากไฟล์วิชา
+
+เริ่ม: ทำข้อ 1–2 ของบล็อกต่อบอร์ดจริง (เปิด `esi-board-live.bentoscene`) ก่อน
+
+**1.** ใน **BENTO Scene** แถบบน กด **สร้าง**
+
+<img src="../../slides/img/steps9/s02/own-a1.webp" alt="เลข 1 ปุ่ม สร้าง บนแถบบน" width="560">
+
+**2.** ใน **BENTO Scene** แถบชิ้นส่วนด้านล่าง กดชิ้นที่อยากเพิ่ม (ในภาพ: เซนเซอร์ความเข้มแสง)
+
+<img src="../../slides/img/steps9/s02/own-a2.webp" alt="เลข 2 ชิ้นในแถบชิ้นส่วนด้านล่าง" width="560">
+
+**3.** ใน **BENTO Scene** พื้นฉาก กดหนึ่งครั้งเพื่อวาง
+
+<img src="../../slides/img/steps9/s02/own-a3.webp" alt="เลข 3 ชิ้นที่วางบนพื้น" width="560">
+
+**4.** ใน **BENTO Scene** กดคีย์ **Esc** เพื่อหยุดวาง
+
+<img src="../../slides/img/steps9/s02/own-a4.webp" alt="เลข 4 ชิ้นที่ยังถูกเลือกในแถบชิ้นส่วน" width="560">
+
+**5.** ใน **BENTO Scene** แถบบน กด **ไฟล์**
+
+<img src="../../slides/img/steps9/s02/own-a5.webp" alt="เลข 5 ปุ่ม ไฟล์" width="560">
+
+**6.** ใน **BENTO Scene** เมนู กด **บันทึกเป็น…**
+
+<img src="../../slides/img/steps9/s02/own-a6.webp" alt="เลข 6 เมนู บันทึกเป็น" width="560">
+
+**7.** ใน **BENTO Scene** หน้าต่างบันทึก ช่อง **Name** พิมพ์ `my-boards`
+
+<img src="../../slides/img/steps9/s02/own-a7.webp" alt="เลข 7 ช่องชื่อไฟล์" width="560">
+
+**8.** ใน **BENTO Scene** หน้าต่างบันทึก กด **Save**
+
+<img src="../../slides/img/steps9/s02/own-a8.webp" alt="เลข 8 ปุ่ม Save" width="560">
+
+**9.** ใน **BENTO Scene** แถบบน กด **ออกจากโหมดสร้าง**
+
+<img src="../../slides/img/steps9/s02/own-a9.webp" alt="เลข 9 ปุ่ม ออกจากโหมดสร้าง" width="560">
+
+จากนั้นทำข้อ 3–37 ของบล็อกต่อบอร์ดจริง (ติ๊ก `esi/eva1/state`) · reTerminal: ชื่อ `bento-rt-board` ติ๊ก `esi/rt1/state`
+
+#### ทาง B: เริ่มจากฉากเปล่า
+
+ใน 0.7.4 ทางนี้ได้ **ค่าเดียว** (ลูกบิด): เพิ่มค่าที่สองจากหัวข้อเดียวกันยังไม่ได้ ส่วนชิ้น reTerminal ในฉากเปล่ายังไม่ได้ลอง
+
+**1.** ใน **BENTO Scene** แถบบน กด **ไฟล์**
+
+<img src="../../slides/img/steps9/s02/own-b1.webp" alt="เลข 1 ปุ่ม ไฟล์" width="560">
+
+**2.** ใน **BENTO Scene** เมนู กด **โปรเจกต์ Scene ใหม่…**
+
+<img src="../../slides/img/steps9/s02/own-b2.webp" alt="เลข 2 เมนู โปรเจกต์ Scene ใหม่" width="560">
+
+**3.** ใน **BENTO Scene** หน้าต่างสร้างโปรเจกต์ กด **ฉากเปล่า (พร้อมต่อบอร์ด)**
+
+<img src="../../slides/img/steps9/s02/own-b3.webp" alt="เลข 3 ตัวเลือก ฉากเปล่า" width="560">
+
+**4.** ใน **BENTO Scene** เลื่อนลง ช่อง **ชื่อไทย** พิมพ์ `myboards`
+
+<img src="../../slides/img/steps9/s02/own-b4.webp" alt="เลข 4 ช่องชื่อไทย" width="560">
+
+**5.** ใน **BENTO Scene** ช่อง **ชื่ออังกฤษ** พิมพ์ `myboards`
+
+<img src="../../slides/img/steps9/s02/own-b5.webp" alt="เลข 5 ช่องชื่ออังกฤษ" width="560">
+
+**6.** ใน **BENTO Scene** ช่อง **คำนำหน้าหัวข้อ MQTT** พิมพ์ `mine`
+
+<img src="../../slides/img/steps9/s02/own-b6.webp" alt="เลข 6 ช่องคำนำหน้าหัวข้อ" width="560">
+
+**7.** ใน **BENTO Scene** มุมล่างของหน้าต่าง กด **สร้าง**
+
+<img src="../../slides/img/steps9/s02/own-b7.webp" alt="เลข 7 ปุ่ม สร้าง ของหน้าต่าง" width="560">
+
+**8.** ใน **BENTO Scene** แถบบน กด **สร้าง** (เข้าโหมดสร้าง)
+
+<img src="../../slides/img/steps9/s02/own-b8.webp" alt="เลข 8 ปุ่ม สร้าง บนแถบบน" width="560">
+
+**9.** ใน **BENTO Scene** แถบชิ้นส่วนด้านล่าง ช่องค้นหา พิมพ์ `evaluation`
+
+<img src="../../slides/img/steps9/s02/own-b9.webp" alt="เลข 9 ช่องค้นหาชิ้นส่วน" width="560">
+
+**10.** ใน **BENTO Scene** ใต้ช่องค้นหา กด **ดูทุกอุตสาหกรรม**
+
+<img src="../../slides/img/steps9/s02/own-b10.webp" alt="เลข 10 ลิงก์ ดูทุกอุตสาหกรรม" width="560">
+
+**11.** ใน **BENTO Scene** กดชิ้น **บอร์ด PSoC Edge Evaluation Kit**
+
+<img src="../../slides/img/steps9/s02/own-b11.webp" alt="เลข 11 ชิ้น บอร์ด PSoC Edge Evaluation Kit" width="560">
+
+**12.** ใน **BENTO Scene** พื้นฉาก กดหนึ่งครั้งเพื่อวาง
+
+<img src="../../slides/img/steps9/s02/own-b12.webp" alt="เลข 12 ชิ้นบอร์ดบนพื้น" width="560">
+
+**13.** ใน **BENTO Scene** กดคีย์ **Esc** เพื่อหยุดวาง
+
+<img src="../../slides/img/steps9/s02/own-b13.webp" alt="เลข 13 ชิ้นที่ยังถูกเลือกในแถบชิ้นส่วน" width="560">
+
+**14.** ใน **BENTO Scene** แผงขวา เลื่อนลงล่างสุด ถึงกล่อง **ระบบของคุณเอง**
+
+<img src="../../slides/img/steps9/s02/own-b14.webp" alt="เลข 14 กล่อง ระบบของคุณเอง" width="560">
+
+**15.** ใน **BENTO Scene** จุดของชิ้นนี้เป็น `connected_devices` ช่องหัวข้อ พิมพ์ `eva1/state`
+
+<img src="../../slides/img/steps9/s02/own-b15.webp" alt="เลข 15 ช่องหัวข้อ" width="560">
+
+**16.** ใน **BENTO Scene** ช่องชื่อคีย์ พิมพ์ `pot`
+
+<img src="../../slides/img/steps9/s02/own-b16.webp" alt="เลข 16 ช่องชื่อคีย์" width="560">
+
+**17.** ใน **BENTO Scene** กล่องเดียวกัน กด **เชื่อมต่อ**
+
+<img src="../../slides/img/steps9/s02/own-b17.webp" alt="เลข 17 ปุ่ม เชื่อมต่อ" width="560">
+
+**18.** ใน **BENTO Scene** แถบบน กดรูป**แผ่นดิสก์** (บันทึก)
+
+<img src="../../slides/img/steps9/s02/own-b18.webp" alt="เลข 18 ปุ่มบันทึกรูปแผ่นดิสก์" width="560">
+
+**19.** ใน **BENTO Scene** แถบบน กด **ออกจากโหมดสร้าง**
+
+<img src="../../slides/img/steps9/s02/own-b19.webp" alt="เลข 19 ปุ่ม ออกจากโหมดสร้าง" width="560">
+
+**20.** ใน **BENTO Scene** ทำข้อ 3–15 ของบล็อกต่อบอร์ดจริงก่อน แล้วติ๊ก `mine/eva1/state` อย่างเดียว
+
+<img src="../../slides/img/steps9/s02/own-b20.webp" alt="เลข 20 ช่องติ๊กหัวข้อ mine/eva1/state" width="560">
+
+**21.** ใน **BENTO Scene** ทำข้อ 17–36 ต่อ แล้วกดที่ชิ้นบอร์ด ดูการ์ด **Connected devices**
+
+<img src="../../slides/img/steps9/s02/own-b21.webp" alt="เลข 21 การ์ดของชิ้นแสดง Connected devices" width="560">
+
+ข้อ 33 ของบล็อกต่อบอร์ดจริงต้องได้ `PREFIX = "mine/"` · บรรทัด "ต่อแล้ว รอค่าแรก" อาจค้างอยู่ ไม่ต้องรอ
+
 ### งานรวม: สายโซ่ 4 กล่องของหน้างานที่ฉันสนใจ (ระดับ 5)
 - **เป้า:** วางบอร์ดในมือลงในหน้างานจริงหนึ่งที่ ก่อนเริ่มสร้างอะไร
 
