@@ -451,8 +451,8 @@ Embedded Systems Integration คาบ 15 จาก 15
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ถ้ากรรมการเห็นแค่หน้าสายโซ่ เขาจะบอกได้ไหมว่าเราใช้บอร์ดจริงหรือ Emulator</div>
 <ol class="steps">
-<li><span>ที่โน้ตบุ๊ก เปิดสไลด์ "ปัญหาและผู้ใช้" แล้วพูด 1 ประโยคจากบันทึก Empathize</span></li>
-<li><span>ที่โน้ตบุ๊ก เปิดสไลด์ "ผังข้อมูล 4 ชิ้น" แล้วชี้ทีละกล่อง จาก I/O ถึง Scene</span></li>
+<li><span>ที่โน้ตบุ๊ก ใน<b>โปรแกรมสไลด์</b> กดสไลด์ "ปัญหาและผู้ใช้" แล้วพูด 1 ประโยคจากบันทึก Empathize</span></li>
+<li><span>ที่โน้ตบุ๊ก ใน<b>โปรแกรมสไลด์</b> กดสไลด์ "ผังข้อมูล 4 ชิ้น" แล้วชี้ทีละกล่อง จาก I/O ถึง Scene</span></li>
 <li><span>ที่จอเดิม บอกโหมดที่ใช้ และค่าไหนมาจากบอร์ด ค่าไหน Scene จำลอง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> กรรมการบอกได้ว่าใครเดือดร้อน และข้อมูลมาจากไหน</div>
@@ -549,8 +549,8 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 10">
-<li><span>ที่<b>มือถือ</b> ชี้ค่าในแอป ว่าตรงกับจอบอร์ด</span><img src="img/steps/s15/s15-a3-11-phone.webp" alt="แอปมือถือกับจอ HMI ขึ้นค่าเดียวกัน เลข 11"></li>
-<li><span>ในแอปบน<b>มือถือ</b> (โหมด scene) กด <b>รับทราบเตือน</b></span><img src="img/steps/s15/s15-a3-12-ack.webp" alt="ปุ่ม รับทราบเตือน ในแอป เลข 12"></li>
+<li><span>ใน <b>Chrome</b> บนมือถือ (แอปของเรา) ชี้ค่าบนการ์ด ว่าตรงกับจอบอร์ด</span><img src="img/steps/s15/s15-a3-11-phone.webp" alt="แอปมือถือกับจอ HMI ขึ้นค่าเดียวกัน เลข 11"></li>
+<li><span>ใน <b>Chrome</b> บนมือถือ (แอปของเรา โหมด scene) กด <b>รับทราบเตือน</b></span><img src="img/steps/s15/s15-a3-12-ack.webp" alt="ปุ่ม รับทราบเตือน ในแอป เลข 12"></li>
 </ol>
 </div>
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ขั้น 10 พลาดจังหวะค่าวูบ กด <b>Stop</b> แล้ว <b>Program to Device</b> ใหม่ (คาบ 4 หน้า "ลองเล่น ขั้น 3: ต้องเห็นติดกันกี่รอบถึงจะเชื่อ") ขั้น 11–12 แอปไม่ขึ้นค่า เปิดแอปตามคาบ 12 หน้า "กิจกรรม 2 อ่านค่าจริงจาก Eva Kit ในโหมด Scene" ส่วนการกดรับทราบอยู่ในหน้า "กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่งที่ปลอดภัย"</div>
@@ -584,7 +584,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="play sbs">
 <ol class="steps">
-<li><span>ที่<b>มือถือ</b>ที่แชร์เน็ตให้ Eva Kit ปิดการแชร์ แล้วชี้ป้าย <code>net:</code></span><img src="img/steps/s15/s15-crop-offline-dots.webp" alt="ป้าย net online เลข 1 และตัวนับ ส่งไม่ออก เลข 2"></li>
+<li><span>ที่<b>มือถือ</b> ใน <b>การตั้งค่า</b> ปิดการแชร์เน็ตให้ Eva Kit แล้วชี้ป้าย <code>net:</code> บนจอบอร์ด</span><img src="img/steps/s15/s15-crop-offline-dots.webp" alt="ป้าย net online เลข 1 และตัวนับ ส่งไม่ออก เลข 2"></li>
 <li><span>ที่จอ <b>Eva Kit</b> บอกกรรมการว่าจอบอกว่าพังตรงไหน ชี้ตัวนับ <code>ส่งไม่ออก:</code></span></li>
 </ol>
 </div>
@@ -610,7 +610,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 2">
-<li><span>ที่<b>โน้ตบุ๊ก</b> เปิดภาพก่อนและหลังของเรา เล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้</span><img src="img/steps/s15/s15-a4-3-before-after.webp" alt="ตัวอย่างจอหลังแก้ เลข 3"></li>
+<li><span>ที่โน้ตบุ๊ก ใน<b>โปรแกรมสไลด์</b> กดสไลด์ภาพก่อนและหลังของเรา แล้วเล่า 1 อย่างที่ผู้ทดสอบทำไม่ได้ และสิ่งที่แก้</span><img src="img/steps/s15/s15-a4-3-before-after.webp" alt="ตัวอย่างจอหลังแก้ เลข 3"></li>
 <li><span>ใน <b>BENTO IDE</b> ชี้ของที่ฉันทำเอง 3 อย่างในโค้ด</span><img src="img/steps/s15/s15-a4-4-code.webp" alt="บรรทัดโค้ดในตัวแก้โค้ด เลข 4"></li>
 </ol>
 </div>
