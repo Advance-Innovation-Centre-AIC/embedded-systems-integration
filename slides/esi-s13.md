@@ -216,7 +216,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 </div>
 
 <div class="doors">
-<div><b>ชอบลงมือก่อน</b><br>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report" target="_blank"><code>aiot-s12-06-sense-decide-act-report</code></a> กด <b>Program to Device</b> ลง Eva Kit ได้เลย</div>
+<div><b>ชอบลงมือก่อน</b><br>ใน <b>BENTO IDE</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report" target="_blank"><code>aiot-s12-06-sense-decide-act-report</code></a> กด <b>Open in Python</b> แล้ว <b>Program to Device</b> ลง Eva Kit</div>
 <div><b>ชอบอ่านหลักก่อน</b><br>อ่านหน้า "ทดสอบกับผู้ใช้: ลองเล่น ดูโค้ชทดสอบสด 10 นาที แล้วจดตาม"</div>
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "จอแย่ vs จอดี: หาเกณฑ์เตือนไม่เจอ กับจอที่แก้ 1 จุดแล้วจับเวลาซ้ำ"</div>
 </div>
@@ -249,10 +249,10 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="tip" style="font-size:.66em"><b>เช็กลิสต์ระดับ 1 ทั้ง 6 ข้อ (project/MVP_BRIEF_th.md) ติ๊กเองระหว่างคาบ</b>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px 14px;margin:.15em 0">
-<span>☐ ① ครบ 4 ชิ้น 1 เส้นทาง: กิจกรรม 1 ขั้น 1–7</span>
-<span>☐ ② คำสั่งกลับ 1 คำสั่ง: กิจกรรม 1 ขั้น 8</span>
-<span>☐ ③ client id และชื่อบอร์ดไม่ซ้ำ: กิจกรรม 1 ขั้น 4</span>
-<span>☐ ④ ไม่มี Scene จอยังรันโหมด SIM: กิจกรรม 1 ขั้น 6</span>
+<span>☐ ① ครบ 4 ชิ้น 1 เส้นทาง: กิจกรรม 1 ขั้น 1–26</span>
+<span>☐ ② คำสั่งกลับ 1 คำสั่ง: กิจกรรม 1 ขั้น 27–29</span>
+<span>☐ ③ client id และชื่อบอร์ดไม่ซ้ำ: กิจกรรม 1 ขั้น 17</span>
+<span>☐ ④ ไม่มี Scene จอยังรันโหมด SIM: กิจกรรม 1 ขั้น 23</span>
 <span>☐ ⑤ ของที่ฉันทำเอง 3 อย่าง: กิจกรรม 2 กับงานรวมนับได้ 2 อย่าง</span>
 <span>☐ ⑥ หลักฐาน DT ครบ: กิจกรรม 3–4 ใบงาน dt-5</span>
 </div>
@@ -307,7 +307,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
 <tbody>
 <tr><td><b>1 MVP ครบทั้งสาย</b></td><td>ชี้สายโซ่ I/O → Eva Kit → Scene → reTerminal และ Mobile App ที่คาบ 12 ต่อครบแล้ว ถามห้องว่า "ข้อไหนในเช็กลิสต์ 6 ข้อทำแล้ว"</td><td>เปิดแอปของคาบ 12 (โหมด scene หรือโหมดทดลอง) ดูป้ายหัวแอป แล้วติ๊กในใจว่า MVP ของตัวเองผ่านกี่ข้อ ข้อไหนยังขาด</td><td>วันนี้ไม่ต่อชิ้นใหม่ แต่เช็กว่าสี่ชิ้นที่ต่อแล้วครบระดับ 1</td></tr>
-<tr><td><b>2 ไล่จากต้นทาง</b></td><td>ชี้ลำดับไล่จากต้นทาง ถามห้องว่า "ค่าไม่ขึ้นบนมือถือ เช็กชิ้นไหนก่อน"</td><td>ลงจอพื้นฐานของสาย (เช่น <code>hmi-security-scene-basic</code>) บน Eva Kit ด้วย <b>Program to Device</b> อ่านป้ายมุมซ้ายล่างว่า SIM หรือ LIVE แล้วตอบว่าชิ้นไหนยังต่อไม่ถึง (บอร์ดมีปัญหา: <b>Run on Emulator</b>)</td><td>หาจุดพังแรกได้เร็ว และจอยังเดินด้วยโหมด SIM ระหว่างรอต่อ</td></tr>
+<tr><td><b>2 ไล่จากต้นทาง</b></td><td>ชี้ลำดับไล่จากต้นทาง ถามห้องว่า "ค่าไม่ขึ้นบนมือถือ เช็กชิ้นไหนก่อน"</td><td>ใน <b>BENTO IDE</b> เปิดจอพื้นฐานของสาย (เช่น <code>hmi-security-scene-basic</code>) กด <b>Program to Device</b> ที่แถบบน แล้วที่จอ <b>Eva Kit</b> อ่านป้ายมุมซ้ายล่างว่า SIM หรือ LIVE (บอร์ดมีปัญหา: ใน BENTO IDE กด <b>▶ Run on Emulator</b>)</td><td>หาจุดพังแรกได้เร็ว และจอยังเดินด้วยโหมด SIM ระหว่างรอต่อ</td></tr>
 </tbody></table>
 </div>
 
@@ -380,7 +380,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 ---
 
-## ชิ้นไหนไม่ขึ้น? ไล่จากต้นทาง แก้จุดพังแรกก่อน
+## ชิ้นไหนไม่ขึ้น? ไล่จากต้นทาง แก้จุดพังแรกก่อน (1/2)
 
 <div class="fig">
 <svg viewBox="0 0 1100 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px" role="img" aria-label="ตรวจทีละชิ้นจาก Eva Kit ไป Scene ผ่านทั้งสอง แล้วเจอ topic ไม่ตรงที่ชิ้นที่สาม จึงแก้ตรงนั้นก่อน ไม่ต้องไปดูมือถือ">
@@ -408,13 +408,35 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <div class="credit">ภาพจาก BENTO Emulator ① ปุ่ม <b>▶ Run on Emulator</b> ② ป้าย <b>SIM  Set SCENE_IP first</b> สีเหลืองมุมซ้ายล่าง</div>
 </div>
 <div style="font-size:.74em">
-<p><b>ทวนจากคาบ 9–10</b> ป้ายมุมจอ <b>SIM</b> ใช้ค่าจำลอง <b>LIVE</b> ค่ามาจาก Scene คัดลอกกล่อง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> วางทับบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>) บรรทัด 1 ต้องเป็น <code>BROKER =</code> มี <code>PREFIX</code> เดียว ป้ายจึงเป็น LIVE</p>
+<p><b>ทวนจากคาบ 9–10</b> ป้ายมุมจอ <b>SIM</b> ใช้ค่าจำลอง <b>LIVE</b> ค่ามาจาก Scene วิธีต่อทีละคลิกอยู่หน้าถัดไป</p>
 <p><b>วันนี้ใช้ต่อ</b> ชิ้นไหนต่อไม่ถึง ตั้ง <code>BROKER = ""</code> ให้จอรันโหมด SIM ไปก่อน ป้ายเหลืองบอกตรง ๆ ว่ายังไม่ต่อ จึงทดสอบกับผู้ใช้ด้วยจอ SIM ได้</p>
-<p><b>ลองตอบ</b> ลงจอพื้นฐานของสายบน Eva Kit ด้วย <b>Program to Device</b> อ่านป้ายมุมซ้ายล่างกับแถว <b>OK WARN ALARM</b> แล้วตอบว่าค่าบนจอตอนนี้มาจากไหน</p>
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายเหลืองไม่หายหลังวาง 5 บรรทัด แปลว่ายังไม่ได้เลือกบรรทัด 1–6 ก่อนวาง หรือ Wi-Fi คนละวง อย่าพิมพ์ IP เอง IP ผิดทำให้ MQTT ค้างนาน ใช้ค่าจาก 5 บรรทัดในแผงต่อบอร์ดเท่านั้น</div>
+---
+
+## ชิ้นไหนไม่ขึ้น? ต่อจอกับ Scene ทีละคลิก (2/2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s12-sim-badge.webp" alt="BENTO Emulator จอป้อมยาม เลข 1 ที่ปุ่ม Run on Emulator และชื่อบอร์ด BENTO RPi (reTerminal) เลข 2 ที่ป้าย SIM Set SCENE_IP first มุมซ้ายล่าง และแถว OK WARN ALARM มุมขวาล่าง" style="max-height:230px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ① ปุ่ม <b>▶ Run on Emulator</b> ② ป้าย <b>SIM  Set SCENE_IP first</b> สีเหลืองมุมซ้ายล่าง (เลขในภาพไม่ใช่เลขขั้น)</div>
+<p style="font-size:.66em"><b>ก่อนเริ่ม (บอร์ดจริง)</b> ใน <b>BENTO Scene</b> ป้ายใต้แถบบนเขียน <b>แชร์แล้ว</b> และใน <b>BENTO IDE</b> เปิดโค้ดของชิ้นนั้นอยู่</p>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายเหลืองไม่หาย แปลว่าไม่ได้เลือกบรรทัด 1–6 ก่อนวาง หรือ Wi-Fi คนละวง อย่าพิมพ์ IP เอง IP ผิดทำให้ MQTT ค้างนาน</div>
+</div>
+<div>
+<ol class="steps" style="font-size:.72em">
+<li><span>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> (เฉพาะตอนพับอยู่)</span></li>
+<li><span>ใน <b>BENTO Scene</b> เลื่อนแผงซ้ายลง กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง 5 บรรทัด</span></li>
+<li><span>สลับไปหน้าต่าง <b>BENTO IDE</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)</span></li>
+<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (ขั้น 2) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Program to Device</b></span></li>
+<li><span>ที่จอ<b>บอร์ด</b> อ่านป้ายมุมซ้ายล่าง และแถว <b>OK WARN ALARM</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ที่จอบอร์ด ป้ายเปลี่ยนจาก <b>SIM</b> เป็น <b>LIVE</b> ตอบได้ว่าค่าบนจอตอนนี้มาจากไหน</div>
+</div>
+</div>
 
 ---
 
@@ -523,75 +545,114 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="play">
 <div>
-<figure class="shot" style="margin:0"><img src="img/course/s13-switch-system.webp" alt="เลข 1 ปุ่มเปลี่ยนระบบ เลข 2 รายการเลือกระบบ ช่องค้นหาระบบ" style="max-height:230px"><figcaption>ขั้น 2: ① <b>เปลี่ยนระบบ</b> ② รายการระบบ</figcaption></figure>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 ระบบถังน้ำเล็ก ภาพนี้เป็นระบบอื่น ค่าของเราจะต่าง</div>
+<figure class="shot" style="margin:0"><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอ Eva Kit ตัวอย่าง วัด ตัดสิน สั่ง รายงาน" style="max-height:230px"><figcaption>ตัวอย่างจอ Eva Kit (จาก BENTO Emulator) ไฟล์ของเราหน้าตาต่างได้</figcaption></figure>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> ข้ามขั้น 4–7 ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b> แทนขั้น 8</div>
 </div>
 <div>
-<div class="think" style="font-size:.72em"><b>ทาย</b> แถวของเราจะขึ้นต้นด้วยอะไร และช่อง <b>ที่มา</b> จะเขียนว่าอะไร</div>
-<p style="font-size:.7em;margin:.1em 0"><b>ก่อนเริ่ม</b> Scene เปิดอยู่ Eva Kit จับคู่แล้วในคาบ 11 และมีไฟล์ Eva ของเราจากคาบ 11 (<code>s11_eva_field_node.py</code> ที่วาง 5 บรรทัดแล้ว)</p>
-<ol class="steps" style="font-size:.74em">
-<li><span>ใน IDE เปิดไฟล์ Eva ของเรา เลือกบอร์ด <b>PSoC Edge Eval Kit</b> กด <b>Program to Device</b> รอป้ายบนจอ Eva Kit เป็น <b>LIVE</b></span></li>
-<li><span>ที่ Scene กด <b>เปลี่ยนระบบ</b> เลือกระบบของสายเรา (พิมพ์ในช่อง <b>ค้นหาระบบ</b> ได้) แล้วเปิดสวิตช์ <b>แผงช่าง</b></span></li>
+<div class="think" style="font-size:.7em"><b>ทาย</b> แถวของเราจะขึ้นต้นด้วยอะไร และช่อง <b>ที่มา</b> จะเขียนว่าอะไร</div>
+<p style="font-size:.64em;margin:.1em 0"><b>ก่อนเริ่ม</b> Scene แชร์แล้ว (ป้ายใต้แถบบนเขียน <b>แชร์แล้ว</b>) Eva Kit จับคู่แล้วในคาบ 11 และมีไฟล์ <code>s11_eva_field_node.py</code> ของเราที่วาง 5 บรรทัดแล้ว</p>
+<ol class="steps" style="font-size:.68em">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า Welcome กดการ์ด <b>PSoC Edge Eval Kit</b> (หน้าต่างยังค้าง กด ✕)</span></li>
+<li><span>ใน <b>BENTO IDE</b> วางไฟล์ Eva ของเราลงแท็บ <b>Python</b> แทนโค้ดเดิม</span></li>
+<li><span>ที่บอร์ด <b>Eva Kit</b> เสียบสาย USB เข้าช่อง <b>KitProg3</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> มุมขวาบน กด <b>Connect</b></span></li>
+<li><span>ใน <b>Chrome</b> กล่องที่เด้งขึ้น เลือก <b>KitProg3 CMSIS-DAP</b></span></li>
+<li><span>ใน <b>Chrome</b> กล่องเดิม กด <b>Connect</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Program to Device</b></span></li>
+<li><span>ที่จอ <b>Eva Kit</b> รอป้ายเป็น <b>LIVE</b></span></li>
 </ol>
-<div class="hasb"><b>บอร์ดมีปัญหา:</b> กด <b>▶ Run on Emulator</b> แทน</div>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 1 เช็กลิสต์ระดับ 1 (1/3) Eva Kit และ Scene: หาข้อความของเรา (ต่อ ขั้น 3–4)
+## กิจกรรม 1 เช็กลิสต์ระดับ 1 (1/3) Eva Kit และ Scene: หาข้อความของเรา (ต่อ ขั้น 10–13)
 
 <div class="play">
 <div>
-<figure class="shot" style="margin:0"><img src="img/course/s13-mqtt-source-left.webp" alt="แผงข้อความ MQTT ฝั่งทั้งหมด ระบบฟาร์ม เลข 1 ข้างหัวคอลัมน์ที่มา ทุกแถวขึ้น Scene กับป้าย จำลอง" style="max-height:180px"><figcaption>ขั้น 3: ① คอลัมน์ <b>ที่มา</b> (ภาพนี้เป็นฝั่งทั้งหมด ปุ่ม <b>+ หัวข้อ</b> อยู่ฝั่งขวา ที่เน้นดู)</figcaption></figure>
-<figure class="shot" style="margin:.3em 0 0"><img src="img/course/s13-p17-prefix-0073.webp" alt="แผงต่อบอร์ดของ Scene IP 127.0.0.1 MQTT 1883 เลข 1 ช่องคำนำหน้าหัวข้อ tiny/" style="height:100px;width:auto;display:inline-block"> <img src="img/course/s13-p17-board-0073.webp" alt="หัวข้อบอร์ด เลข 2 แถว bento-tiny-tank-emu ต่อแล้ว รอค่าแรก" style="height:100px;width:auto;display:inline-block"><figcaption>ขั้น 4: ① <b>คำนำหน้าหัวข้อ</b> ② ใต้หัวข้อ <b>บอร์ด</b> (พอร์ต MQTT 1883)</figcaption></figure>
-<div class="credit">ภาพจาก BENTO Scene เป็นระบบอื่น (ฟาร์ม และถังน้ำเล็ก) ขั้น 3 แถวขึ้น Scene กับป้าย จำลอง แถวของเราต้องขึ้น บอร์ด</div>
+<figure class="shot" style="margin:0"><img src="img/course/s13-switch-system.webp" alt="เลข 1 ปุ่มเปลี่ยนระบบ เลข 2 รายการเลือกระบบ ช่องค้นหาระบบ" style="max-height:270px"><figcaption>① <b>เปลี่ยนระบบ</b> (ขั้น 11) ② รายการระบบ (ขั้น 12)</figcaption></figure>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 ระบบถังน้ำเล็ก ภาพนี้เป็นระบบอื่น ค่าของเราจะต่าง</div>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 2;font-size:.74em">
-<li><span>ฝั่งขวา <b>ที่เน้นดู</b> กด <b>+ หัวข้อ</b> พิมพ์ PREFIX ของเรา (ค่าหลัง <code>PREFIX =</code> เช่น <code>security/</code>) แล้วกด Enter</span></li>
-<li><span>แผง <b>ต่อบอร์ด</b>: ช่อง <b>คำนำหน้าหัวข้อ</b> ต้องตรงกับ PREFIX และชื่อ Eva Kit ของเราขึ้นใต้หัวข้อ <b>บอร์ด</b> 1 แถว ไม่ซ้ำเพื่อน</span></li>
+<ol class="steps" style="counter-reset:st 9;font-size:.76em">
+<li><span>สลับไปหน้าต่าง <b>BENTO Scene</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>เปลี่ยนระบบ</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> กล่อง <b>เลือกระบบ</b> กดระบบของสายเรา (พิมพ์ชื่อในช่อง <b>ค้นหาระบบงาน</b> ได้)</span></li>
+<li><span>ใน <b>BENTO Scene</b> แถบบน กดสวิตช์ <b>แผงช่าง</b> (รูปประแจ)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ราว 5 วินาทีมีแถว <code>…/telemetry</code> ขึ้นฝั่งขวา (ไฟล์คาบ 11 ส่งทุก 5 วินาที) ช่อง <b>ที่มา</b> เป็น <b>บอร์ด</b> และชื่อ Eva Kit ที่จับคู่ไว้อยู่ใต้หัวข้อ <b>บอร์ด</b></div>
+<div class="see"><b>ควรเห็น</b> ใน BENTO Scene ชื่อระบบของสายเรา และแผง <b>ข้อความ MQTT</b> ขึ้นด้านล่าง</div>
 </div>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีแถว แปลว่า PREFIX ไม่ตรง (ลืม <code>/</code> ท้าย) หรือ topic ที่ส่งกับที่ subscribe สะกดไม่ตรง ไล่จาก Eva ไป Scene ก่อน ไม่เห็นช่องคำนำหน้า คลิก <b>▸ วิธีต่อบอร์ดใหม่</b> หนึ่งครั้ง</div>
+---
+
+## กิจกรรม 1 เช็กลิสต์ระดับ 1 (1/3) Eva Kit และ Scene: หาข้อความของเรา (ต่อ ขั้น 14–17)
+
+<div class="play">
+<div>
+<figure class="shot" style="margin:0"><img src="img/course/s13-mqtt-source-left.webp" alt="แผงข้อความ MQTT ฝั่งทั้งหมด ระบบฟาร์ม เลข 1 ข้างหัวคอลัมน์ที่มา ทุกแถวขึ้น Scene กับป้าย จำลอง" style="max-height:180px"><figcaption>① คอลัมน์ <b>ที่มา</b> (ดูตอนแถวขึ้นหลังขั้น 15 ภาพนี้เป็นฝั่ง <b>ทั้งหมด</b> ปุ่ม <b>+ หัวข้อ</b> อยู่ฝั่งขวา <b>ที่เน้นดู</b>)</figcaption></figure>
+<figure class="shot" style="margin:.3em 0 0"><img src="img/course/s13-p17-prefix-0073.webp" alt="แผงต่อบอร์ดของ Scene IP 127.0.0.1 MQTT 1883 เลข 1 ช่องคำนำหน้าหัวข้อ tiny/" style="height:100px;width:auto;display:inline-block"> <img src="img/course/s13-p17-board-0073.webp" alt="หัวข้อบอร์ด เลข 2 แถว bento-tiny-tank-emu ต่อแล้ว รอค่าแรก" style="height:100px;width:auto;display:inline-block"><figcaption>① <b>คำนำหน้าหัวข้อ</b> (ขั้น 17) ② ใต้หัวข้อ <b>บอร์ด</b> (ขั้น 17)</figcaption></figure>
+<div class="credit">ภาพจาก BENTO Scene เป็นระบบอื่น (ฟาร์ม และถังน้ำเล็ก) แถวในภาพขึ้น Scene กับป้าย จำลอง แถวของเราต้องขึ้น บอร์ด</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 13;font-size:.72em">
+<li><span>ใน <b>BENTO Scene</b> แผงล่าง <b>ข้อความ MQTT</b> ฝั่งขวา <b>ที่เน้นดู</b> กด <b>+ หัวข้อ</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> พิมพ์ PREFIX ของเรา (ค่าหลัง <code>PREFIX =</code> เช่น <code>security/</code>) แล้วกด Enter</span></li>
+<li><span>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> (เฉพาะตอนพับอยู่)</span></li>
+<li><span>ใน <b>BENTO Scene</b> แผงซ้าย ตรวจว่า <b>คำนำหน้าหัวข้อ</b> ตรงกับ PREFIX และใต้หัวข้อ <b>บอร์ด</b> มีชื่อ Eva Kit ของเรา 1 แถว ไม่ซ้ำเพื่อน</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ใน BENTO Scene ราว 5 วินาทีมีแถว <code>…/telemetry</code> ฝั่งขวา ช่อง <b>ที่มา</b> เป็น <b>บอร์ด</b></div>
+</div>
+</div>
+
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีแถว แปลว่า PREFIX ไม่ตรง (ลืม <code>/</code> ท้าย) หรือ topic ที่ส่งกับที่ subscribe สะกดไม่ตรง ไล่จาก Eva ไป Scene ก่อน</div>
 
 ---
 
 ## กิจกรรม 1 เช็กลิสต์ระดับ 1 (2/3) reTerminal และ Mobile App
 
-<div class="think" style="font-size:.78em"><b>ทาย</b> ค่าบนจอ reTerminal กับบนแอปจะตรงกับค่าในแผงข้อความ MQTT ไหม</div>
-
-<div class="play" style="display:block">
-<ol class="steps" style="counter-reset:st 4;font-size:.78em">
-<li><span>ใน IDE เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> เปิดไฟล์ reTerminal ของเรา (จอฐาน + <code>s11_reterminal_eva_link.py</code>) กด <b>Program to Device</b> ยังไม่เคยจับคู่ reTerminal กับ IDE ทำตามหน้า "ลงจอของเพื่อนต่างสายบน reTerminal (2/2) จับคู่บอร์ดกับ IDE" ก่อน</span></li>
-<li><span>อ่านป้ายสถานะมุมซ้ายล่าง (SIM เหลือง หรือ LIVE) และแถว <b>OK WARN ALARM</b> เทียบกับค่าในแผงข้อความ MQTT</span></li>
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal จริง ป้าย SIM มุมซ้ายล่างและแถว OK WARN ALARM มุมขวาล่าง" style="max-height:230px"></div>
+<div class="credit">ภาพจาก reTerminal จริง (BENTO RPi reTerminal) ป้าย SIM และแถว OK WARN ALARM ที่ขั้น 23 ให้อ่าน</div>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b> แทนขั้น 21–22</div>
+</div>
+<div>
+<div class="think" style="font-size:.7em"><b>ทาย</b> ค่าบนจอ reTerminal กับบนแอปจะตรงกับค่าในแผงข้อความ MQTT ไหม</div>
+<ol class="steps" style="counter-reset:st 17;font-size:.7em">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า Welcome กดการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> วางไฟล์ reTerminal ของเรา (จอฐาน + <code>s11_reterminal_eva_link.py</code>) ลงแท็บ <b>Python</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Program to Device</b> (ถ้ากล่อง <b>Program your BENTO RPi</b> เด้งขึ้น ทำหน้า "ลงจอของเพื่อนต่างสายบน reTerminal (2/2) จับคู่บอร์ดกับ IDE")</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบล่าง <b>TERMINAL</b> รอ <b>Upload Successful</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> อ่านป้ายมุมซ้ายล่าง (SIM เหลือง หรือ LIVE) และแถว <b>OK WARN ALARM</b></span></li>
 </ol>
 </div>
-
-<div class="shot"><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal จริง ป้าย SIM มุมซ้ายล่างและแถว OK WARN ALARM มุมขวาล่าง" style="max-height:130px"></div>
-<div class="credit">ภาพจาก reTerminal จริง (BENTO RPi reTerminal) ป้าย SIM  แถว OK WARN ALARM ที่ขั้น 6 ให้อ่าน</div>
-
-<div class="hasb"><b>บอร์ดมีปัญหา:</b> เลือก <b>BENTO RPi (reTerminal)</b> แล้วกด <b>▶ Run on Emulator</b> ขั้น 8 เปิดแอป <code>?mode=demo</code> รอแถบแดง กดรับทราบ (บอร์ดทดลองในแอปตอบ ไม่ใช่บอร์ดจริง)</div>
+</div>
 
 ---
 
-## กิจกรรม 1 เช็กลิสต์ระดับ 1 (2/3) reTerminal และ Mobile App (ต่อ ขั้น 7–8)
+## กิจกรรม 1 เช็กลิสต์ระดับ 1 (2/3) reTerminal และ Mobile App (ต่อ ขั้น 24–29)
 
 <div class="play">
 <div>
-<figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับคำสั่งแล้ว" style="max-height:165px;display:block;margin:0 auto"><figcaption style="text-align:center">ขั้น 8: แอปขึ้น "บอร์ดรับแล้ว คำสั่ง #n" (แม่แบบ Mobile App ของคอร์ส โหมดทดลอง ข้อมูลจำลอง)</figcaption></figure>
+<figure><img src="img/course/app-acked.webp" alt="แอปบอกว่าบอร์ดรับคำสั่งแล้ว" style="max-height:165px;display:block;margin:0 auto"><figcaption style="text-align:center">ขั้น 29: แอปขึ้น "บอร์ดรับแล้ว คำสั่ง #n" (แม่แบบ Mobile App ของคอร์ส โหมดทดลอง ข้อมูลจำลอง)</figcaption></figure>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 6;font-size:.72em">
-<li><span>บนโน้ตบุ๊ก Scene เปิด Chrome พิมพ์ <code>http://localhost:8000/?mode=scene</code> (แอปคาบ 12 ต้องรันอยู่) ป้ายหัวแอปต้องเป็น <b>ต่อแล้ว</b> และ <b>ส่งต่อให้ reTerminal: เปิด</b> แล้วเทียบค่ากับจอ ปิดแท็บแอป 10 วินาที ป้าย Eva เป็น <b>Eva: ข้อมูลขาด</b> แล้วเปิดแท็บกลับ</span></li>
-<li><span>หมุนลูกบิดบน Eva Kit ถึงระดับอันตราย บนแอปกด <b>รับทราบเตือน</b> แล้ว <b>ตกลง</b> ใต้ปุ่มขึ้น "บอร์ดรับแล้ว คำสั่ง #n" (หรือกด F1 บน reTerminal)</span></li>
+<ol class="steps" style="counter-reset:st 23;font-size:.68em">
+<li><span>บนโน้ตบุ๊ก Scene เปิด <b>Chrome</b> พิมพ์ <code>http://localhost:8000/?mode=scene</code> (แอปคาบ 12 ต้องรันอยู่)</span></li>
+<li><span>ในแอป ตรวจป้ายหัวแอป <b>ต่อแล้ว</b> และ <b>ส่งต่อให้ reTerminal: เปิด</b> แล้วเทียบค่ากับจอ</span></li>
+<li><span>ปิดแท็บแอป 10 วินาที ดูจอ reTerminal ขึ้น <b>Eva: ข้อมูลขาด</b> แล้วเปิดแท็บกลับ</span></li>
+<li><span>ที่ <b>Eva Kit</b> หมุนลูกบิดถึงระดับอันตราย</span></li>
+<li><span>ในแอป กด <b>รับทราบเตือน</b> (หรือกด F1 บน reTerminal)</span></li>
+<li><span>ในกล่องยืนยันของแอป กด <b>ตกลง</b> ใต้ปุ่มขึ้น "บอร์ดรับแล้ว คำสั่ง #n"</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> ค่าเดียวกันบน 3 ที่ คือแผง MQTT จอ reTerminal จริง และแอปโหมด scene ขั้น 8 ขึ้น "บอร์ดรับแล้ว" และบอร์ดจริงเปลี่ยนเมื่อกดรับทราบ</div>
+<div class="see"><b>ผ่านเมื่อ</b> ค่าเดียวกันบน 3 ที่ คือแผง MQTT จอ reTerminal จริง และแอปโหมด scene ขั้น 29 ขึ้น "บอร์ดรับแล้ว" และบอร์ดจริงเปลี่ยนเมื่อกดรับทราบ</div>
 </div>
 </div>
+
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> ขั้น 24 เปิดแอป <code>?mode=demo</code> รอแถบแดง กดรับทราบ (บอร์ดทดลองในแอปตอบ ไม่ใช่บอร์ดจริง)</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้าย Eva ไม่ขยับ แปลว่าแท็บแอปโหมด scene ปิดอยู่ หรือ <code>ret=</code> ไม่ตรงชื่อที่จับคู่ กดรับทราบจากมือถือทางสะพานแล้วไม่มีอะไรเกิด ถูกแล้ว มือถือทางสะพานอ่านอย่างเดียว</div>
 
@@ -617,17 +678,68 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 ---
 
-## กิจกรรม 1 เช็กลิสต์ระดับ 1 (3/3) ให้ Scene ตัดสินภารกิจของสายเรา (ต่อ ขั้น 1–4)
+## กิจกรรม 1 เช็กลิสต์ระดับ 1 (3/3) ให้ Scene ตัดสินภารกิจของสายเรา (ต่อ ขั้น 1–7)
+
+<!-- emu-ok: ภารกิจของสายตัดสินจาก Emulator ที่ต่อ Scene (Scene mode-1 teaching) บอร์ดที่จับคู่ส่งหัวข้อคนละที่ -->
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="ตัวอย่างจอพื้นฐานของสาย จอห้องเย็นบน BENTO Emulator" style="max-height:230px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่างจอพื้นฐาน (สายห้องเย็น)</div>
+</div>
+<div>
+<div class="think" style="font-size:.72em"><b>ทาย</b> ตัวอย่างที่ยังไม่แก้โค้ด จะผ่านภารกิจของสายเราไหม</div>
+<ol class="steps" style="font-size:.72em">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> กล่องตัวอย่าง พิมพ์ชื่อจอของสาย (ตารางหน้าก่อน) ในช่องค้นหา</span></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ดจอนั้น</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span></li>
+<li><span>สลับไปหน้าต่าง <b>BENTO Scene</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> (เฉพาะตอนพับอยู่)</span></li>
+<li><span>ใน <b>BENTO Scene</b> เลื่อนแผงซ้ายลง กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง 5 บรรทัด</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ใน BENTO IDE โค้ดของจอสายเรา บรรทัด 1 คือ <code>SCENE_IP = ""</code></div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 เช็กลิสต์ระดับ 1 (3/3) ให้ Scene ตัดสินภารกิจของสายเรา (ต่อ ขั้น 8–13)
+
+<!-- emu-ok: ภารกิจของสายตัดสินจาก Emulator ที่ต่อ Scene (Scene mode-1 teaching) บอร์ดที่จับคู่ส่งหัวข้อคนละที่ -->
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s12-sim-badge.webp" alt="BENTO Emulator จอป้อมยาม เลข 1 ที่ปุ่ม Run on Emulator และชื่อบอร์ด BENTO RPi (reTerminal) เลข 2 ที่ป้าย SIM Set SCENE_IP first มุมซ้ายล่าง และแถว OK WARN ALARM มุมขวาล่าง" style="max-height:250px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ① ปุ่ม <b>▶ Run on Emulator</b> ② ป้าย <b>SIM  Set SCENE_IP first</b> สีเหลืองมุมซ้ายล่าง ① คือปุ่มของขั้น 11 ② คือป้ายก่อนต่อ (เลขในภาพไม่ใช่เลขขั้น)</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 7;font-size:.72em">
+<li><span>สลับกลับไปหน้าต่าง <b>BENTO IDE</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)</span></li>
+<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (ขั้น 7) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
+<li><span>ใน <b>BENTO IDE</b> มุมขวาบนของช่องโค้ด กด <b>▶ Run on Emulator</b></span></li>
+<li><span>ใน <b>Chrome</b> ถ้าเด้งถาม <b>Access other apps and services on this device</b> กด <b>Allow</b></span></li>
+<li><span>ที่จอ <b>Emulator</b> ตอนระบบปกติ แตะ <b>ส่งสถานะ</b> 1 ครั้ง (ถ้ามีปุ่ม)</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ใน BENTO IDE แถบ TERMINAL ขึ้น <code>[emulator] connected to the real broker</code> และป้ายบนจอ Emulator ไม่เป็น SIM แล้ว</div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 1 เช็กลิสต์ระดับ 1 (3/3) ให้ Scene ตัดสินภารกิจของสายเรา (ต่อ ขั้น 14–19)
 
 <!-- emu-ok: ภารกิจของสายตัดสินจาก Emulator ที่ต่อ Scene (Scene mode-1 teaching) บอร์ดที่จับคู่ส่งหัวข้อคนละที่ -->
 
 <div class="play" style="display:block">
-<div class="think" style="font-size:.72em"><b>ทาย</b> ตัวอย่างที่ยังไม่แก้โค้ด จะผ่านภารกิจของสายเราไหม</div>
-<ol class="steps" style="font-size:.74em">
-<li><span>เปิดจอพื้นฐานของสายเรา (ตารางหน้าก่อน) กด <b>Open in Python</b> คัดลอกกล่อง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> วางทับบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>) ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว แล้วกด <b>▶ Run on Emulator</b></span></li>
-<li><span>บนจอตัวอย่าง แตะ <b>ส่งสถานะ</b> 1 ครั้งตอนระบบปกติ (ถ้ามีปุ่ม)</span></li>
-<li><span>ที่ Scene เปิดแผงช่าง กดแท็บ <b>ภารกิจ</b> (ภาพ: Missions) เลือกภารกิจของสาย กด <b>ใช้ ×N</b> ถ้าขึ้น แล้วกด <b>เริ่ม</b></span></li>
-<li><span>ดูแต่ละข้อจนสรุปผล</span></li>
+<ol class="steps" style="counter-reset:st 13;font-size:.74em">
+<li><span>สลับไปหน้าต่าง <b>BENTO Scene</b> (ถ้าแผงด้านล่างยังไม่ขึ้น กด <b>แผงช่าง</b> ที่แถบบน)</span></li>
+<li><span>ใน <b>BENTO Scene</b> แผงล่าง กดแท็บ <b>ภารกิจ</b> (ภาพ: Missions)</span></li>
+<li><span>ใน <b>BENTO Scene</b> กดภารกิจของสายเราในรายการ</span></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>ใช้ ×N</b> (ถ้าขึ้น)</span></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>เริ่ม</b> (ภาพ: Start again คือปุ่มเดียวกันหลังเริ่มแล้ว)</span></li>
+<li><span>ดูแต่ละข้อใน BENTO Scene จนการ์ดสรุปผลขึ้น</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> การ์ดสรุปผลอย่างใดอย่างหนึ่ง: <b>ผ่าน</b> <b>ไม่ผ่าน</b> หรือ <b>ยังตัดสินไม่ได้</b> ตัวอย่างของโค้ช ห้องเย็นผ่านทุกข้อใน 0.1 วินาที (เวลาระบบ) รักษาความปลอดภัยผ่านใน 1.6 วินาที สายอื่นโค้ชเฉลยบนจอ</div>
 </div>
@@ -635,7 +747,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <div class="shot"><img src="img/steps/s13/s13-crop-mission-start.webp" alt="แท็บ Missions ของ Scene เลือกภารกิจแล้ว ปุ่ม Start again และการ์ดสรุป Pass" style="max-height:105px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> <b>ยังตัดสินไม่ได้</b> แปลว่ามีการกดรีเซ็ตระบบหรือหยุดเวลาระหว่างตรวจ ไม่ใช่ไม่ผ่าน <b>ไม่ผ่าน</b> ให้เปิดแถว <code>gateway/status</code> ในแผงข้อความ ดูชื่อคำเตือนที่บอร์ดส่ง ไม่เจอจอของสาย กด <b>Examples</b> ค้น <code>hmi-&lt;ชุด&gt;-scene-basic</code></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> <b>ยังตัดสินไม่ได้</b> แปลว่ามีการกดรีเซ็ตระบบหรือหยุดเวลาระหว่างตรวจ ไม่ใช่ไม่ผ่าน <b>ไม่ผ่าน</b> ให้เปิดแถว <code>gateway/status</code> ในแผงข้อความ ดูชื่อคำเตือนที่บอร์ดส่ง</div>
 
 ---
 
@@ -643,30 +755,53 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="play">
 <div>
-<figure style="margin:0"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ" style="max-height:170px;display:block;margin:0 auto;filter:none"><figcaption>ขั้น 1: <a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> ภาพจาก BENTO Emulator ภาพท้ายรอบ: เชื่อทันทีเตือน 6 ครั้ง ยืนยัน 3 รอบเตือน 1 ครั้ง</figcaption></figure>
+<figure style="margin:0"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ" style="max-height:170px;display:block;margin:0 auto;filter:none"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> ภาพจาก BENTO Emulator ภาพท้ายรอบ: เชื่อทันทีเตือน 6 ครั้ง ยืนยัน 3 รอบเตือน 1 ครั้ง</figcaption></figure>
 </div>
 <div>
 <div class="think" style="font-size:.72em"><b>ทาย</b> ค่ากระโดดวูบเดียว ป้ายซ้ายกับป้ายขวาจะต่างกันอย่างไร</div>
-<ol class="steps" style="font-size:.72em">
-<li><span><b>รัน</b> เปิด <code>aiot-s12-02-confirm-n</code> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> ลง Eva Kit ดูป้ายสองใบตอนค่าวูบ แล้วอ่านตัวเลข <b>เปลี่ยนแล้ว</b> ใต้ป้ายท้ายรอบ</span></li>
-<li><span><b>อ่าน</b> ในตัวอย่าง บรรทัด 87–88 (<code>pending</code> <code>streak</code>) และ 103–110 (นับ streak เปลี่ยนเมื่อครบ <code>CONFIRM_N</code>) แล้วในไฟล์ Eva ของเรา หาบรรทัด <code>V["level"] = judge(...)</code> (ราวบรรทัด 378)</span></li>
+<ol class="steps" style="font-size:.74em">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า Welcome กดการ์ด <b>PSoC Edge Eval Kit</b> (หน้าต่างยังค้าง กด ✕)</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> กล่องตัวอย่าง พิมพ์ <code>aiot-s12-02-confirm-n</code> ในช่องค้นหา</span></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่างนั้น</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span></li>
 </ol>
-<div class="hasb"><b>บอร์ดมีปัญหา:</b> <b>▶ Run on Emulator</b> รอช่องสถานะมุมขวาบนขึ้น <b>done</b></div>
+<div class="see"><b>ควรเห็น</b> ใน BENTO IDE โค้ดของตัวอย่างในแท็บ <b>Python</b></div>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 2 กันเตือนผิด: ยืนยัน N รอบ (ต่อ ขั้น 3–4)
+## กิจกรรม 2 กันเตือนผิด: ยืนยัน N รอบ (ต่อ ขั้น 7–10)
+
+<div class="play">
+<div>
+<figure style="margin:0"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายเชื่อทันทีกับยืนยัน 3 รอบ" style="max-height:170px;display:block;margin:0 auto;filter:none"><figcaption><a href="https://ide.bentoedge.com/?example=aiot-s12-02-confirm-n" target="_blank"><code>aiot-s12-02-confirm-n</code></a> ภาพจาก BENTO Emulator ภาพท้ายรอบ: เชื่อทันทีเตือน 6 ครั้ง ยืนยัน 3 รอบเตือน 1 ครั้ง</figcaption></figure>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 6;font-size:.72em">
+<li><span>ใน <b>BENTO IDE</b> มุมขวาบน กด <b>Connect</b> เลือก <b>KitProg3</b> (ต่อค้างอยู่แล้ว ข้ามได้)</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Program to Device</b></span></li>
+<li><span>ที่จอ <b>Eva Kit</b> ดูป้ายสองใบตอนค่าวูบ แล้วอ่านตัวเลข <b>เปลี่ยนแล้ว</b> ใต้ป้ายท้ายรอบ</span></li>
+<li><span><b>อ่าน</b> ใน BENTO IDE บรรทัด 87–88 (<code>pending</code> <code>streak</code>) และ 103–110 (เปลี่ยนเมื่อครบ <code>CONFIRM_N</code>) แล้วในไฟล์ Eva ของเรา หาบรรทัด <code>V["level"] = judge(...)</code> (ราวบรรทัด 378)</span></li>
+</ol>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> แทนขั้น 7–8 ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b> รอช่องสถานะมุมขวาบนของ Emulator ขึ้น <b>done</b></div>
+</div>
+</div>
+
+---
+
+## กิจกรรม 2 กันเตือนผิด: ยืนยัน N รอบ (ต่อ ขั้น 11–13)
 
 <div class="play">
 <div>
 
 ```python
-# ขั้น 3 ก: วางเหนือบรรทัด while True:
+# ขั้น 11 ก: วางเหนือบรรทัด while True:
 CONFIRM_N = 3              # ช้าลง 3 x READ_MS
 pending, streak = 0, 0
-# ขั้น 3 ข: แทนบรรทัด V["level"] = judge(...)
+# ขั้น 11 ข: แทนบรรทัด V["level"] = judge(...)
         new = judge(V["value"], old, V["warn"])
         if new == pending:
             streak += 1
@@ -678,12 +813,13 @@ pending, streak = 0, 0
 
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 2;font-size:.72em">
-<li><span><b>แก้</b> ใส่โค้ดในกรอบซ้ายตามจุด ก กับ ข ตั้ง N เอง เขียนเหตุผลของ N ในหัวไฟล์ แล้วกด <b>Program to Device</b></span></li>
-<li><span><b>ทำ</b> หมุนลูกบิดบน Eva Kit ข้ามเกณฑ์แล้วรีบหมุนกลับ จอต้องไม่เตือน หมุนค้างไว้ จอต้องเตือน</span></li>
+<ol class="steps" style="counter-reset:st 10;font-size:.72em">
+<li><span><b>แก้</b> ใน <b>BENTO IDE</b> เปิดไฟล์ Eva ของเรา ใส่โค้ดกรอบซ้ายตามจุด ก กับ ข ตั้ง N เอง เขียนเหตุผลในหัวไฟล์</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Program to Device</b></span></li>
+<li><span><b>ทำ</b> ที่ <b>Eva Kit</b> หมุนลูกบิดข้ามเกณฑ์แล้วรีบหมุนกลับ จอต้องไม่เตือน หมุนค้างไว้ จอต้องเตือน</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> สาธิต 2 กรณี ค่าเกินวูบเดียวไม่เตือน ค่าเกินต่อเนื่องเตือน และตอบได้ว่า "ช้าไปกี่วินาที" (N × <code>READ_MS</code> 500 ms)</div>
-<div class="hasb"><b>บอร์ดมีปัญหา:</b> <b>▶ Run on Emulator</b> แล้วหมุนลูกบิดที่แผง <b>HW</b></div>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b> แล้วหมุนลูกบิดที่แผง <b>HW</b> ของ Emulator</div>
 </div>
 </div>
 
@@ -740,7 +876,7 @@ pending, streak = 0, 0
 <li><span>อ่านทวนหาคำเทคนิค เขียนใหม่เป็นคำของผู้ใช้ แล้วซ้อมพูดเปิดกับเพื่อนข้าง ๆ 1 รอบ</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> โค้ชอ่านแล้วไม่มีคำเทคนิค และทุกงานวัดผลได้ (สำเร็จ / ไม่สำเร็จ / เวลา) ผูกกับจอจริง เช่น เหตุ <code>man_trap</code> ของ <code>hmi-logistics-scene-basic</code></div>
-<div class="hasb"><b>บอร์ดมีปัญหา:</b> <b>▶ Run on Emulator</b> แล้วทำให้เกิดเหตุที่แผง <b>HW</b></div>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b> แล้วทำให้เกิดเหตุที่แผง <b>HW</b> ของ Emulator</div>
 </div>
 
 <div class="shot"><img src="img/steps/s13/s13-crop-app-ack.webp" alt="แอปโหมดทดลอง ปุ่มรับทราบเตือน และข้อความบอร์ดรับแล้ว คำสั่ง #1 ของงาน 3 สั่งจากไกล" style="max-height:120px"></div>
@@ -769,7 +905,7 @@ pending, streak = 0, 0
 <li><span>B จดลง <code>dt-5-test_th.md</code>: สำเร็จไหม เวลา ลังเลตรงไหน <b>คำพูดคำต่อคำ</b> ครบเวลาแล้วสลับบทบาท</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ใบงาน DT ขั้น 5 มีผลครบ 3 งาน และคำพูดของผู้ทดสอบอย่างน้อย 2 ประโยค</div>
-<div class="hasb"><b>บอร์ดมีปัญหา:</b> เปิดจอของสายใน <b>▶ Run on Emulator</b> แทน</div>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> ใน <b>BENTO IDE</b> เปิดจอของสาย แล้วกด <b>▶ Run on Emulator</b> แทน</div>
 </div>
 </div>
 
@@ -793,11 +929,15 @@ pending, streak = 0, 0
 </div>
 <div>
 <div class="hasb" style="margin-top:0"><b>บอร์ดมีปัญหา:</b> ทั้งหน้านี้และหน้าถัดไป เลือกบอร์ด <b>BENTO RPi (reTerminal)</b> แล้วกด <b>▶ Run on Emulator</b> ได้เลย</div>
-<ol class="steps">
-<li><span>ใน BENTO IDE ที่หน้า Welcome กดการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
-<li><span>ในหน้าตัวอย่าง (Examples) กดการ์ด <code>hmi-elder-care-scene-basic</code> แล้วกด <b>Open in Python</b></span></li>
-<li><span>กด <b>Program to Device</b></span></li>
-<li><span>ถ้า IDE ขึ้นการ์ด <b>Program your BENTO RPi</b> ทำตามหน้าถัดไป แล้วดู TERMINAL จนขึ้น <b>Upload Successful</b></span></li>
+<ol class="steps" style="font-size:.7em">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า Welcome กดการ์ด <b>BENTO RPi (reTerminal)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> กล่องตัวอย่าง กดการ์ด <code>hmi-elder-care-scene-basic</code> (พิมพ์ชื่อในช่องค้นหาได้)</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Program to Device</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้ากล่อง <b>Program your BENTO RPi</b> เด้งขึ้น ทำตามหน้าถัดไป</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบล่าง <b>TERMINAL</b> รอ <b>Upload Successful</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้นจอบ้านพักผู้สูงอายุ ป้ายมุมซ้ายล่างเป็น <b>SIM  Set SCENE_IP first</b> (ยังไม่ได้ใส่ที่อยู่ Scene จอจึงวิ่งด้วยค่าจำลอง)</div>
 </div>
@@ -812,22 +952,25 @@ pending, streak = 0, 0
 <div class="play">
 <div>
 <div class="duo">
-<figure><img src="img/course/rt_step1_settings_bento_ide.webp" alt="จอ reTerminal หน้า Settings เลือก BENTO IDE มีกล่อง PIN ว่าง" style="max-height:150px"><figcaption style="font-size:.66em">① Settings > BENTO IDE</figcaption></figure>
-<figure><img src="img/course/rt_step2_ide_pin_card_masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE ปิดเลข PIN ไว้" style="max-height:150px"><figcaption style="font-size:.66em">② การ์ดใน IDE</figcaption></figure>
+<figure><img src="img/course/rt_step1_settings_bento_ide.webp" alt="จอ reTerminal หน้า Settings เลือก BENTO IDE มีกล่อง PIN ว่าง" style="max-height:150px"><figcaption style="font-size:.66em">① Settings > BENTO IDE (ขั้น 1–2)</figcaption></figure>
+<figure><img src="img/course/rt_step2_ide_pin_card_masked.webp" alt="การ์ด Program your BENTO RPi ใน IDE ปิดเลข PIN ไว้" style="max-height:150px"><figcaption style="font-size:.66em">② การ์ดใน IDE (ขั้น 3)</figcaption></figure>
 </div>
 <div class="duo">
-<figure><img src="img/course/rt_step3_board_pin_pad_empty.webp" alt="จอ reTerminal ขอ Enter your BENTO PIN ช่องว่าง" style="max-height:150px"><figcaption style="font-size:.66em">③ จอบอร์ดขอ BENTO PIN</figcaption></figure>
-<figure><img src="img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ด Is this your board? ปุ่ม No และ Yes" style="max-height:150px"><figcaption style="font-size:.66em">④ Is this your board?</figcaption></figure>
+<figure><img src="img/course/rt_step3_board_pin_pad_empty.webp" alt="จอ reTerminal ขอ Enter your BENTO PIN ช่องว่าง" style="max-height:150px"><figcaption style="font-size:.66em">③ จอบอร์ดขอ BENTO PIN (ขั้น 5–6)</figcaption></figure>
+<figure><img src="img/course/rt_step4_is_this_your_board_masked.webp" alt="การ์ด Is this your board? ปุ่ม No และ Yes" style="max-height:150px"><figcaption style="font-size:.66em">④ Is this your board? (ขั้น 7)</figcaption></figure>
 </div>
 <div class="credit">ภาพจาก reTerminal และ IDE จริง ปิดเลข PIN แล้ว</div>
 </div>
 <div>
-<div class="coach" style="margin-top:0;font-size:.7em"><b>โค้ชนำหน้านี้</b> PIN มี 2 ตัวไม่เหมือนกัน ขั้น 2 ใช้ PIN ในการ์ดของ IDE (หมดอายุใน 2 นาที) ขั้น 3 ใช้ BENTO PIN ของเจ้าของบอร์ด ซึ่งต้องได้จากโค้ช</div>
-<ol class="steps">
-<li><span>บน reTerminal กด <b>Settings</b> แล้วเลือก <b>BENTO IDE</b> จะเห็นกล่องใส่ PIN</span></li>
-<li><span>ดู PIN ในการ์ด <b>Program your BENTO RPi</b> ของ IDE แล้วพิมพ์ลงกล่องบนจอ reTerminal (PIN หมดอายุใน 2 นาที)</span></li>
-<li><span>จอ reTerminal ขึ้น <b>Enter your BENTO PIN</b> ให้เจ้าของบอร์ดพิมพ์ BENTO PIN ของตัวเอง (โค้ชบอก ไม่จดลงใบงาน) แล้วกด <b>OK</b></span></li>
-<li><span>ใน IDE เมื่อการ์ด <b>Is this your board?</b> ขึ้น กด <b>Yes</b></span></li>
+<div class="coach" style="margin-top:0;font-size:.7em"><b>โค้ชนำหน้านี้</b> PIN มี 2 ตัวไม่เหมือนกัน ขั้น 4 ใช้ PIN ในการ์ดของ IDE (หมดอายุใน 2 นาที) ขั้น 5 ใช้ BENTO PIN ของเจ้าของบอร์ด ซึ่งต้องได้จากโค้ช</div>
+<ol class="steps" style="font-size:.7em">
+<li><span>ที่จอ <b>reTerminal</b> กด <b>Settings</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> แผงซ้าย กด <b>BENTO IDE</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> อ่าน PIN กลางกล่อง <b>Program your BENTO RPi</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> กดตัวเลขด้านขวาใส่ PIN นั้นในช่อง <b>PIN from BENTO IDE</b></span></li>
+<li><span>ที่จอ <b>reTerminal</b> กล่อง <b>Enter your BENTO PIN</b> เด้งขึ้น เจ้าของบอร์ดพิมพ์ BENTO PIN ของตัวเอง (โค้ชบอก ไม่จดลงใบงาน)</span></li>
+<li><span>ที่จอ <b>reTerminal</b> กล่องเดิม กด <b>OK</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Is this your board?</b> กด <b>Yes</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> การ์ด <b>Is this your board?</b> ขึ้นหลังพิมพ์ PIN ครบ กด <b>Yes</b> แล้ว TERMINAL ขึ้น <b>Upload Successful</b></div>
 <div class="warn">ไม่ถ่ายรูปหรือจดเลข PIN ไว้ในใบงานหรือสไลด์</div>
@@ -838,7 +981,7 @@ pending, streak = 0, 0
 
 ## ลงจอของเพื่อนต่างสายบน reTerminal (2/2) จับคู่บอร์ดกับ IDE (ต่อ)
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> PIN หมดอายุก่อนพิมพ์เสร็จ กด <b>Program to Device</b> ใหม่เพื่อขอการ์ดใบใหม่ บอร์ดมีปัญหา: ข้ามหน้านี้ ใช้ <b>▶ Run on Emulator</b></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> PIN หมดอายุก่อนพิมพ์เสร็จ ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ใหม่เพื่อขอการ์ดใบใหม่ บอร์ดมีปัญหา: ข้ามหน้านี้ ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b></div>
 
 <!-- nopic-ok: หน้าต่อมีกล่องแก้ปัญหาเรื่อง PIN หมดอายุอย่างเดียว ภาพการ์ด PIN ในคลังถูกปิดเลขไว้แล้ว และไม่มีภาพจับตอนหมดอายุ -->
 
@@ -849,7 +992,7 @@ pending, streak = 0, 0
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps/s13/s13-p27-gap-capture-marked.webp" alt="IDE กับ Emulator โปรไฟล์บอร์ด Eval Kit ของ hmi-logistics-scene-basic เลข 2 ข้างบรรทัด 182 ที่แก้เป็น 24, T1 เลขบรรทัด 181 และ 182 อ่านได้ เลข 3 ข้างปุ่ม Stop ที่ขึ้นแทน Run ตอนกำลังรัน และข้างป้ายเตือนเกิน -18 บนจอที่ใหญ่ขึ้น" style="max-height:200px"></div>
-<div class="credit">ภาพขั้นของหน้านี้ เลขในภาพตรงกับเลขขั้น (① ไม่อยู่ในภาพ) ② ข้างบรรทัด 182 ③ ข้างปุ่ม Stop และข้างป้ายเตือนเกิน -18 ภาพจาก BENTO IDE และ BENTO Emulator โปรไฟล์บอร์ด Eval Kit</div>
+<div class="credit">เลขในภาพไม่ใช่เลขขั้น ② บรรทัด 182 (ขั้น 8) ③ ปุ่ม Stop และป้ายเตือนเกิน -18 ตอนกำลังรัน ภาพจาก BENTO IDE และ BENTO Emulator โปรไฟล์บอร์ด Eval Kit</div>
 <table style="font-size:.56em;width:100%;margin-top:.3em">
 <thead><tr><th>เห็นอะไร</th><th>แปลว่าอะไร</th><th>จะแก้อะไร</th></tr></thead>
 <tbody>
@@ -857,31 +1000,54 @@ pending, streak = 0, 0
 <tr><td>แตะป้ายสถานะ 3 ครั้ง</td><td>ป้ายดูเหมือนปุ่ม</td><td>ป้ายเป็นแถบสีเรียบ ปุ่มจริงมีขอบ</td></tr>
 <tr><td>"สีเหลืองนี่เสียหรือยัง"</td><td>สีไม่บอกความหมาย</td><td>เพิ่มคำ "เฝ้าระวัง" ข้างสี</td></tr>
 </tbody></table>
-<div class="credit">ตารางตัวอย่าง แถวแรกทำตามได้จริงในขั้น 2</div>
+<div class="credit">ตารางตัวอย่าง แถวแรกทำตามได้จริงในขั้น 8</div>
 </div>
 <div>
 <div class="flow" style="margin-top:0"><b>เห็นอะไร<br>ข้อเท็จจริง</b><i>→</i><b>แปลว่าอะไร<br>ตีความ</b><i>→</i><b>จะแก้อะไร<br>1 จุด</b><i>→</i><b>ทดสอบซ้ำ<br>จับเวลา</b></div>
-<ol class="steps" style="font-size:.7em">
+<ol class="steps" style="font-size:.72em">
 <li><span>เขียนตาราง เห็นอะไร แปลว่าอะไร จะแก้อะไร ลง <code>project/USER_TEST_SCRIPT_th.md</code> ข้อ 6 เลือกแถวที่ทำให้งานติดนานที่สุด 1 แถว</span></li>
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วแก้ 1 บรรทัดในไฟล์จอของเรา ตัวอย่าง: เปิด <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank"><code>hmi-logistics-scene-basic</code></a> กด <b>Open in Python</b> บรรทัด 182 <code>label("เตือนเกิน -18", ...)</code> เปลี่ยน <code>20, T3</code> เป็น <code>24, T1</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า Welcome กดการ์ดบอร์ดที่จอของเราใช้ (<b>BENTO RPi (reTerminal)</b> หรือ <b>PSoC Edge Eval Kit</b>)</span></li>
 </ol>
 </div>
 </div>
 
 ---
 
-## งานรวม: แก้ 1 จุด แล้วทดสอบซ้ำ (ต่อ)
+## งานรวม: แก้ 1 จุด แล้วทดสอบซ้ำ (ต่อ ขั้น 4–8)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps/s13/s13-p27-gap-capture-marked.webp" alt="IDE กับ Emulator โปรไฟล์บอร์ด Eval Kit ของ hmi-logistics-scene-basic เลข 2 ข้างบรรทัด 182 ที่แก้เป็น 24, T1 เลขบรรทัด 181 และ 182 อ่านได้ เลข 3 ข้างปุ่ม Stop ที่ขึ้นแทน Run ตอนกำลังรัน และข้างป้ายเตือนเกิน -18 บนจอที่ใหญ่ขึ้น" style="max-height:300px"></div>
+<div class="credit">เลขในภาพไม่ใช่เลขขั้น ② บรรทัด 182 (ขั้น 8) ③ ปุ่ม Stop และป้ายเตือนเกิน -18 ภาพจาก BENTO IDE และ BENTO Emulator โปรไฟล์บอร์ด Eval Kit</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 3;font-size:.74em">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>hmi-logistics-scene-basic</code> ในช่องค้นหา (ตัวอย่าง หรือเปิดไฟล์จอของเราเอง)</span></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่างนั้น</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 182 <code>label("เตือนเกิน -18", ...)</code> พิมพ์แก้ <code>20, T3</code> เป็น <code>24, T1</code></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## งานรวม: แก้ 1 จุด แล้วทดสอบซ้ำ (ต่อ ขั้น 9–12)
 
 <div class="play" style="display:block">
-<ol class="steps" style="font-size:.7em;counter-reset:st 2">
-<li><span>กด <b>Program to Device</b> ลงบอร์ดที่เลือก ควรเห็นจุดที่แก้เปลี่ยนบนจอ (ตัวอย่าง: ป้ายเตือนเกิน -18 ใหญ่และสว่างเท่าป้ายสูงสุด) และค่าของเรายังขึ้นในแผงข้อความ MQTT</span></li>
+<ol class="steps" style="counter-reset:st 8;font-size:.7em">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Program to Device</b></span></li>
+<li><span>ที่จอ<b>บอร์ด</b> ดูจุดที่แก้ (ตัวอย่าง: ป้ายเตือนเกิน -18 ใหญ่และสว่างเท่าป้ายสูงสุด)</span></li>
+<li><span>ใน <b>BENTO Scene</b> แผงล่าง <b>ข้อความ MQTT</b> ดูว่าค่าของเรายังขึ้น</span></li>
 <li><span>ให้ผู้ทดสอบทำงานเดิมอีกรอบ จับเวลา จดในใบงาน dt-5 ข้อ 2 แถวของงานนั้น ช่อง <b>ใช้เวลา</b> เป็น "รอบ 1 / รอบ 2"</span></li>
 </ol>
 <div class="boss" style="color:#37474f"><b>ผ่านเมื่อ</b> งานที่เคยไม่สำเร็จหรือช้า สำเร็จหรือเร็วขึ้นในรอบที่ 2 และชี้บรรทัดที่แก้ให้โค้ชดูได้ (นับเป็นของที่ฉันทำเอง 1 อย่าง)</div>
-<div class="shot"><img src="img/steps/s13/s13-crop-after-label.webp" alt="ป้ายเตือนเกิน -18 หลังแก้บรรทัด 182 ใหญ่และสว่างเท่าป้ายสูงสุด ตรงกับขั้น 3" style="max-height:115px"></div>
+<div class="shot"><img src="img/steps/s13/s13-crop-after-label.webp" alt="ป้ายเตือนเกิน -18 หลังแก้บรรทัด 182 ใหญ่และสว่างเท่าป้ายสูงสุด ตรงกับขั้น 10" style="max-height:115px"></div>
 <div class="credit">ภาพจาก BENTO Emulator ซูมจุดที่แก้ของ hmi-logistics-scene-basic</div>
 
-<div class="hasb"><b>บอร์ดมีปัญหา:</b> ขั้น 3 กด <b>▶ Run on Emulator</b> แทน</div>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> ขั้น 9 ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b> แทน</div>
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่รู้จะแก้อะไร เลือกจุดที่ผู้ทดสอบลังเลนานที่สุด แล้วแก้ขนาด สี หรือคำของป้ายตรงนั้น 1 บรรทัดแบบแถวแรกของตาราง รอบ 2 ยังช้าเท่าเดิม แปลว่าแก้ผิดจุด กลับไปดูคำพูดคำต่อคำในใบงาน แก้แอปแล้วไม่เห็นผล ให้โหลดหน้าแอปใหม่</div>
@@ -962,13 +1128,35 @@ pending, streak = 0, 0
 
 ---
 
-## LVGL ขั้น 10: บันทึกเหตุการณ์บนจอ และกันแตะพลาดตอนมือเปียก (ต่อ ขั้น 1–4)
+## LVGL ขั้น 10: บันทึกเหตุการณ์บนจอ และกันแตะพลาดตอนมือเปียก (ต่อ ขั้น 1–6)
 
-<ol class="steps" style="font-size:.8em;list-style:decimal;padding-left:1.3em">
-<li>เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-07-spangroup-event-log" target="_blank"><code>aiot-s12-07-spangroup-event-log</code></a> กด <b>Open in Python</b> แล้ว <b>Program to Device</b> ลง Eva Kit (บอร์ดมีปัญหา: <b>▶ Run on Emulator</b>)</li>
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s12-07-spangroup-event-log.webp" alt="จอบันทึกเหตุการณ์บนจอ บรรทัดแรก 3 s ปกติ เริ่มทำงาน รอบส่ง 5 วินาที" style="max-height:230px"></div>
+<div class="credit">ภาพจาก BENTO Emulator aiot-s12-07-spangroup-event-log</div>
+</div>
+<div>
+<ol class="steps" style="font-size:.74em">
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b> แล้วดูว่าเลือก <b>PSoC Edge Eval Kit</b> (ยังไม่ใช่ กดการ์ดนั้น)</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Examples</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> พิมพ์ <a href="https://ide.bentoedge.com/?example=aiot-s12-07-spangroup-event-log" target="_blank"><code>aiot-s12-07-spangroup-event-log</code></a> ในช่องค้นหา แล้วกดการ์ดนั้น</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> มุมขวาบน กด <b>Connect</b> เลือก <b>KitProg3</b> (ต่อค้างอยู่แล้ว ข้ามได้)</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Program to Device</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ที่จอ Eva Kit บันทึกเหตุการณ์บรรทัดแรก</div>
+<div class="hasb"><b>บอร์ดมีปัญหา:</b> แทนขั้น 5–6 ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b></div>
+</div>
+</div>
+
+---
+
+## LVGL ขั้น 10: บันทึกเหตุการณ์บนจอ และกันแตะพลาดตอนมือเปียก (ต่อ ขั้น 7–9)
+
+<ol class="steps" start="7" style="font-size:.8em;list-style:decimal;padding-left:1.3em">
 <li><b>ทาย</b> หรี่ตามองจอ บรรทัดไหนจะยังโดดออกมา แล้วรอราว 1 นาทีให้บรรทัดเพิ่ม</li>
 <li><b>อ่าน</b> <code>log.pen(...)</code> มีผลกับท่อนที่เติมหลังจากนั้น ไม่ใช่ท่อนเดิม</li>
-<li><b>แก้ 1 จุด</b> เอา <code>decor</code> ออกจาก <code>add_span</code> ท่อนที่สอง ลงบอร์ดใหม่ ดูว่าเหลือแค่สีบอกระดับ</li>
+<li><b>แก้ 1 จุด</b> ใน <b>BENTO IDE</b> เอา <code>decor</code> ออกจาก <code>add_span</code> ท่อนที่สอง กด <b>Program to Device</b> อีกครั้ง ดูว่าเหลือแค่สีบอกระดับ</li>
 </ol>
 
 <div class="shot"><img src="img/steps/s13/s13-crop-eventlog-markers.webp" alt="แถวบันทึกเหตุการณ์ 3 s ปกติ เริ่มทำงาน เลข 1 เวลาสีจาง เลข 2 คำระดับสีเขียว เลข 3 เนื้อความสีปกติ" style="max-height:115px"></div>
@@ -990,7 +1178,7 @@ pending, streak = 0, 0
 
 <div class="cols">
 <div>
-<div class="quest"><b class="lv">เพิ่มเติม 1</b> <b>ใส่ยืนยัน N รอบใน <code>on_&lt;id&gt;()</code></b> แล้วดูว่าภารกิจของสายยังทันเวลา ① จดเวลาจากข้อ <b>ภายใน … วินาที</b> ② นับรอบที่เงื่อนไขจริงติดกัน คืน <code>True</code> เมื่อครบ N ③ รันบน Emulator ที่ต่อ Scene แล้วกด <b>เริ่ม</b> ④ เพิ่ม N หาค่ามากสุดที่ยังผ่าน<br><b>ผ่านเมื่อ:</b> บอกได้ว่า N เท่าไรเริ่มไม่ทัน เพราะอะไร ผลของสายเรา โค้ชเฉลยบนจอ</div>
+<div class="quest"><b class="lv">เพิ่มเติม 1</b> <b>ใส่ยืนยัน N รอบใน <code>on_&lt;id&gt;()</code></b> แล้วดูว่าภารกิจของสายยังทันเวลา ① จดเวลาจากข้อ <b>ภายใน … วินาที</b> ② นับรอบที่เงื่อนไขจริงติดกัน คืน <code>True</code> เมื่อครบ N ③ ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b> (ต่อ Scene แบบกิจกรรม 1 (3/3) ขั้น 5–12) แล้วใน <b>BENTO Scene</b> แท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> ④ เพิ่ม N หาค่ามากสุดที่ยังผ่าน<br><b>ผ่านเมื่อ:</b> บอกได้ว่า N เท่าไรเริ่มไม่ทัน เพราะอะไร ผลของสายเรา โค้ชเฉลยบนจอ</div>
 <div class="credit">ภาพตัวอย่างจากสายเครื่องจักร ถ่ายบน BENTO Scene รุ่นก่อน 0.7.3 ① N = 2 ② การ์ดภารกิจ กด <b>เริ่ม</b> แล้วไม่นับ: สลับสวิตช์ <b>Cycle req</b> ในแผงรีจิสเตอร์ PLC ใหม่หนึ่งครั้ง ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 </div>
 <div class="c55">
@@ -1004,9 +1192,9 @@ pending, streak = 0, 0
 
 <div class="cols">
 <div>
-<div class="quest"><b class="lv">เพิ่มเติม 2</b> <b>ผสมจริง + จำลอง ขั้น C</b> (ต้องมี Eva Kit) ส่ง <code>{"soil": ค่า}</code> ไปหัวข้อ <code>farm/field/soil1</code> แล้วกด <b>ใช้ค่าจากบอร์ด</b> ที่แถว <b>ความชื้นดิน</b> ควรเห็นตัวนับ <b>รับจากบอร์ดแล้ว 1</b> และเกจขึ้น <b>จริง</b> ขั้นเต็มในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
+<div class="quest"><b class="lv">เพิ่มเติม 2</b> <b>ผสมจริง + จำลอง ขั้น C</b> (ต้องมี Eva Kit) ส่ง <code>{"soil": ค่า}</code> ไปหัวข้อ <code>farm/field/soil1</code> แล้วใน <b>BENTO Scene</b> กด <b>ใช้ค่าจากบอร์ด</b> ที่แถว <b>ความชื้นดิน</b> ควรเห็นตัวนับ <b>รับจากบอร์ดแล้ว 1</b> และเกจขึ้น <b>จริง</b> ขั้นเต็มในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
 <div class="quest"><b class="lv">โบรกเกอร์ห้องเรียน</b> MVP ใช้ broker ของ Scene ที่จับคู่ตามเดิม ไม่ต้องพิมพ์ <code>broker.bentoedge.com</code> ถ้าจะใช้ ทางหลักคือ TLS พอร์ต <code>8886</code> reTerminal ใช้พอร์ต <code>1884</code> (ไม่เข้ารหัส) <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank">ค่าที่ต้องใช้ topic และเมื่อต่อไม่ได้</a></div>
-<div class="quest" style="background:#f1f8e9;border-color:#7cb342"><b class="lv" style="background:#558b2f">ลองต่อเอง</b> เมนูสัมผัสสองปุ่มกับมือเปียก <a href="https://ide.bentoedge.com/?example=aiot-s05-02-capsense-menu-wet-hand" target="_blank"><code>aiot-s05-02-capsense-menu-wet-hand</code></a> ลง Eva Kit ด้วย <b>Program to Device</b> แตะ CAP1 กับ CAP2 บนบอร์ด เลื่อนเมนู (บอร์ดมีปัญหา: <b>▶ Run on Emulator</b> แล้วแตะที่แผง <b>HW</b>) แล้วอ่านหัวไฟล์ว่าทำไมน้ำบนแผ่นสัมผัสทำให้เครื่องคิดว่ามีนิ้วแตะค้าง ใช้จริง: แผงตู้กดน้ำหรือเครื่องล้างจานที่ต้องเช็ดได้ทั้งแผง</div>
+<div class="quest" style="background:#f1f8e9;border-color:#7cb342"><b class="lv" style="background:#558b2f">ลองต่อเอง</b> เมนูสัมผัสสองปุ่มกับมือเปียก <a href="https://ide.bentoedge.com/?example=aiot-s05-02-capsense-menu-wet-hand" target="_blank"><code>aiot-s05-02-capsense-menu-wet-hand</code></a> ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ลง Eva Kit แตะ CAP1 กับ CAP2 บนบอร์ด เลื่อนเมนู (บอร์ดมีปัญหา: <b>▶ Run on Emulator</b> แล้วแตะที่แผง <b>HW</b>) แล้วอ่านหัวไฟล์ว่าทำไมน้ำบนแผ่นสัมผัสทำให้เครื่องคิดว่ามีนิ้วแตะค้าง ใช้จริง: แผงตู้กดน้ำหรือเครื่องล้างจานที่ต้องเช็ดได้ทั้งแผง</div>
 </div>
 </div>
 
