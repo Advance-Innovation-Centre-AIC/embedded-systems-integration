@@ -268,9 +268,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช ตารางอาการเต็มอยู่ในใบงานข้อ 8 "ติดขัด?"<br>โค้ชติ๊กจากสิ่งที่เห็นบนจอ ข้อไหนยังไม่ได้ โค้ชเขียน "ไปต่อ 1 ข้อ" ให้หนึ่งบรรทัด</div>
 
-<div class="tip"><b>แฟ้มหลักฐานของคาบนี้ 3 ชิ้น:</b> ภาพ Scene ที่ชิ้น Eva Kit ขึ้นค่าลูกบิด (ปิดชื่อเครื่องด้วยกล่องทึบ) ตาราง topic ที่ติ๊กครบ และผังเส้นทาง 6 ขั้นของต้นแบบ v0</div>
-
-<div class="shot"><img src="img/steps/s11/s11-r5-real-eva-scene-knob50.webp" alt="ชิ้น Eva Kit ใน Scene Knob 50 จุด A" style="max-height:132px"></div>
+<div style="display:flex;gap:.6em;align-items:center"><div class="tip" style="flex:1"><b>แฟ้มหลักฐานของคาบนี้ 3 ชิ้น:</b> ภาพ Scene ที่ชิ้น Eva Kit ขึ้นค่าลูกบิด (ปิดชื่อเครื่องด้วยกล่องทึบ) ตาราง topic ที่ติ๊กครบ และผังเส้นทาง 6 ขั้นของต้นแบบ v0</div><div class="shot" style="flex:0 0 auto;margin:0"><img src="img/steps/s11/s11-r5-real-eva-scene-knob50.webp" alt="ชิ้น Eva Kit ใน Scene Knob 50 จุด A" style="max-height:104px"></div></div>
 <div class="credit">ภาพจาก BENTO Emulator A Knob 50 บนชิ้น Eva</div>
 
 
