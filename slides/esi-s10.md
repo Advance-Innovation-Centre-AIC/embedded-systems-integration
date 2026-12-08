@@ -971,7 +971,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 ## งานรวม (ระดับ 5): ผ่านกรรมการทั้งสองคน (ต่อ)
 
-<div class="think" style="font-size:.7em"><b>ทายก่อน</b> ตัวอย่างดิบไม่ผ่านข้อ 1 จนกว่าจะวาง 5 บรรทัด ส่วนข้อ 2 และ 7 ไม่ผ่านทั้งก่อนและหลังวาง (ข้อ 2: topic ต่อสตริง อ่านจากโค้ดไม่ได้ ข้อ 7: <code>mqtt.connect</code> ส่ง <code>username=</code> กับ <code>password=</code> แบบระบุชื่อ) เป็นของเดิมในตัวอย่าง ไม่ใช่เราทำพัง</div>
+<div class="think" style="font-size:.7em"><b>ทายก่อน</b> ตัวอย่างดิบไม่ผ่านข้อ 1 จนกว่าจะวาง 5 บรรทัด ส่วนข้อ 2 และ 7 ไม่ผ่านทั้งก่อนและหลังวาง (ข้อ 2: topic ต่อสตริง อ่านจากโค้ดไม่ได้ ข้อ 7: <code>mqtt.connect</code> ส่ง <code>username=</code> กับ <code>password=</code> แบบระบุชื่อ) โค้ดสองแบบนี้ถูกต้อง แต่ตัวตรวจ Scene รุ่นนี้ยังไม่รู้จัก จึงไม่ใช่เราทำพัง</div>
 
 <div class="shot"><img src="img/steps/s10/s10-crop-dots-check12.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐานของ E17.py เลข 1 ข้างข้อ 1 FAIL ไม่มีบรรทัด PLC_HOST และ PLC_PORT เลข 2 ข้างข้อ 2 FAIL" style="max-height:150px"></div>
 <div class="credit">ภาพ: รายงานตรวจของ E17.py (ระบบ industry) เป็นตัวแทน</div>
