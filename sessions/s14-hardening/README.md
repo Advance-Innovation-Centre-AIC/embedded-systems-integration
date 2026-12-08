@@ -548,7 +548,7 @@
 
   13. ที่บอร์ด **Eva Kit** ดึงสาย USB ออก
 
-      <img src="../../slides/img/steps/s14/s14-st-a3-13.webp" alt="บอร์ด PSoC Edge Eval Kit เลข 13" width="490">
+      <img src="../../slides/img/steps/s14/s14-st-a3-13.webp" alt="สาย USB ที่ช่อง KITPROG3 ของบอร์ด Eva Kit เลข 13" width="490">
 
       เห็น: จอ Eva Kit ดับ
 
@@ -1023,7 +1023,7 @@
 
   2. ที่บอร์ด **Eva Kit** ดึงสาย USB ออก
 
-     <img src="../../slides/img/steps/s14/s14-st-mix-02.webp" alt="บอร์ด PSoC Edge Eval Kit เลข 2" width="490">
+     <img src="../../slides/img/steps/s14/s14-st-mix-02.webp" alt="สาย USB ที่ช่อง KITPROG3 ของบอร์ด Eva Kit เลข 2" width="490">
 
      เห็น: บอร์ดหยุดส่ง
 

@@ -1033,7 +1033,7 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 12">
-<li>ที่บอร์ด <b>Eva Kit</b> ดึงสาย USB ออก<img src="img/steps/s14/s14-st-a3-13.webp" alt="บอร์ด PSoC Edge Eval Kit เลข 13"><span class="ok">จอ Eva Kit ดับ</span></li>
+<li>ที่บอร์ด <b>Eva Kit</b> ดึงสาย USB ออก<img src="img/steps/s14/s14-st-a3-13.webp" alt="สาย USB ที่ช่อง KITPROG3 ของบอร์ด Eva Kit เลข 13"><span class="ok">จอ Eva Kit ดับ</span></li>
 <li>ที่เราเตอร์ที่<b>บอร์ด</b>ต่ออยู่ ถอดปลั๊ก<img src="img/steps/s14/s14-st-a3-14.webp" alt="แอปขึ้น หลุด กำลังต่อใหม่ หลังเครือข่ายดับ (เราเตอร์ไม่อยู่ในภาพ) เลข 14"><span class="ok">เครือข่ายของกลุ่มดับ</span></li>
 </ol>
 </div>
@@ -1592,7 +1592,7 @@ net_icon.color(0xE5484D)
 <div class="sg">
 <ol class="steps" style="counter-reset:st 0">
 <li>ใน <b>BENTO Scene</b> แผง <b>บอร์ดจริงแทนอุปกรณ์</b> กด <b>ใช้ค่าจากบอร์ด</b> ที่แถวของเรา<img src="img/steps/s14/s14-st-mix-01.webp" alt="ปุ่ม ใช้ค่าจากบอร์ด เลข 1"><span class="ok">ตัวนับ <b>รับจากบอร์ดแล้ว 1</b></span></li>
-<li>ที่บอร์ด <b>Eva Kit</b> ดึงสาย USB ออก<img src="img/steps/s14/s14-st-mix-02.webp" alt="บอร์ด PSoC Edge Eval Kit เลข 2"><span class="ok">บอร์ดหยุดส่ง</span></li>
+<li>ที่บอร์ด <b>Eva Kit</b> ดึงสาย USB ออก<img src="img/steps/s14/s14-st-mix-02.webp" alt="สาย USB ที่ช่อง KITPROG3 ของบอร์ด Eva Kit เลข 2"><span class="ok">บอร์ดหยุดส่ง</span></li>
 </ol>
 </div>
 
