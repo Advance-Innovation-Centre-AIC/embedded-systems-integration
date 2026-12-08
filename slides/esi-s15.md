@@ -262,13 +262,13 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="dots">
 
-① `if V["mantrap"]:` → เมื่อเกิดเหตุ บอร์ดต้องรายงานคำเตือน แถว **ไม่ผ่าน** บอกว่าไม่รายงานใน 5 วินาที (ภาพ ①)
-② `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ที่ Scene อ่าน ค่าตอนตัดสินบอกว่าไม่มีชื่อนี้ (ภาพ ②)
+A `if V["mantrap"]:` → เมื่อเกิดเหตุ บอร์ดต้องรายงานคำเตือน แถว **ไม่ผ่าน** บอกว่าไม่รายงานใน 5 วินาที (ภาพ A)
+B `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ที่ Scene อ่าน ค่าตอนตัดสินบอกว่าไม่มีชื่อนี้ (ภาพ B)
 
 </div>
 
 
-<div class="shot"><img src="img/steps/s15/s15-crop-rubric-fix.webp" alt="การ์ดภารกิจของ Scene ขึ้น ไม่ผ่าน เลข 1 อยู่ที่แถว ไม่ผ่าน เลข 2 อยู่ที่แถว ค่าตอนตัดสิน" style="max-height:110px"></div>
+<div class="shot"><img src="img/steps/s15/s15-crop-rubric-fix.webp" alt="การ์ดภารกิจของ Scene ขึ้น ไม่ผ่าน ตัว A อยู่ที่แถว ไม่ผ่าน ตัว B อยู่ที่แถว ค่าตอนตัดสิน" style="max-height:110px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.4</div>
 
 ---
