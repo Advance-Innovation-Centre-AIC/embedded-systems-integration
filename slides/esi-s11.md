@@ -222,6 +222,12 @@ Embedded Systems Integration คาบ 11 / 15
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "สัญญาหัวข้อของ v0: ทุกสายรูปเดียวกัน" ก่อน</div>
 </div>
 
+---
+
+<style scoped>section table{font-size:.58em} section td,section th{padding:2px 8px}</style>
+
+## วันนี้ทำอะไร: วางบอร์ดใน Scene ดูค่าสด แล้วรวมเป็นต้นแบบ v0 (ต่อ 2) (ต่อ)
+
 <div class="no" style="font-size:.6em">ทำบน BENTO Emulator ได้ทุกขั้น ข้อที่เขียนว่า "ถ้ามีบอร์ด" ทำเมื่อมี Eva Kit หรือ reTerminal ขั้นที่รับค่า Eva Kit บน reTerminal จริงโค้ชสาธิตเท่านั้น (ไม่มีภาพสำรอง มีภาพ Emulator ของป้าย "Eva: ข้อมูลขาด" ในกิจกรรม 3 หน้า 4/4) Eva Kit ไม่มี Modbus (ใช้ MQTT) ใบงาน sessions/s11-scene-integration/README.md ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย <b>การบ้าน (ไม่อยู่ในเวลาในห้อง):</b> สนามของฉัน ความสามารถเพิ่มเติม และผสมจริง + จำลอง ขั้น B</div>
 
 ---
@@ -274,6 +280,10 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="see"><b>ควรเห็น</b> ชิ้น Eva Kit กับ reTerminal อยู่บนพื้น การ์ดค่าทุกช่องเป็น 0</div>
 </div>
 </div>
+
+---
+
+## กิจกรรม 1 (1/5) เปิดไฟล์ esi-board-live แล้วหาชิ้น Eva Kit (ต่อ)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่เจอการ์ด ลบคำในช่องค้นแล้วพิมพ์ใหม่ และดูว่าตัวเลือกข้างช่องค้นเป็น <b>ทุกอุตสาหกรรม</b> อย่าแก้ <b>รหัสในไฟล์</b> เพราะหัวข้อ MQTT จะเปลี่ยนตาม แล้วตัวอย่างจะส่งไม่ตรงชิ้น</div>
 
@@ -599,6 +609,12 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 | <img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอวัดระดับเสียง" style="height:40px;filter:none"> | อาคาร: เสียง [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter), ลูกบิดแทน CO2 | `noise_db`, `co2_ppm` | [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid), [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | `server_room_hot` ผ่านแล้ว, `stale_gauge`, `meter_comm` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | <img src="img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอค่าจากลูกบิดออกจากบอร์ด" style="height:40px;filter:none"> | คลัง/ร้าน: ลูกบิดแทนอุณหภูมิ [`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board) | `temp_c`, `tilt_deg` | [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid), [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) | `fridge_door` ผ่านแล้ว, `order_fuel` ดูผลกับโค้ช |
 
+---
+
+<style scoped>section table{font-size:.64em} section td,section th{padding:2px 8px}</style>
+
+## สายของฉัน: Eva วัดอะไร reTerminal แสดงอะไร (ต่อ)
+
 <div class="no">ตัวอย่างวัดค่าและ <code>hmi-ai-*</code> มีบน <b>Eva Kit เท่านั้น</b> (Eva Kit ไม่มีเซนเซอร์อุณหภูมิ ใช้ลูกบิดแทน), "ผ่านแล้ว" = รันตัวอย่างพื้นฐานเดี่ยว ๆ ใน Emulator การ์ดภารกิจขึ้นผ่าน, <code>-scene-mid</code> ที่ค้นไม่เจอบน Eva Kit เปิดบน reTerminal หรือ Emulator</div>
 
 <div class="tip">สร้างหน้างานของทีมไว้แล้วในคาบ 10: ทำทุกกิจกรรมวันนี้บนหน้างานของทีมได้ ดูหน้า "กิจกรรม 1 (5/5) ทำเอง: วางชิ้น Eva Kit ในหน้างานของทีม แล้วบันทึก"</div>
@@ -687,6 +703,10 @@ def take(topic, d):        # ค่า Eva แยกไว้ ไม่แตะ
 <div class="see"><b>ควรเห็น</b> TERMINAL พิมพ์บรรทัดขึ้นต้น <code>[PAIR] paired as</code> ตามด้วยชื่อบอร์ด ชื่อ Eva Kit ขึ้นในรายการบอร์ดของแผ่น <b>แชร์และจับคู่</b></div>
 </div>
 </div>
+
+---
+
+## กิจกรรม 2 (3/4) ถ้ามีบอร์ด: จับคู่ Eva Kit กับ Scene (ต่อ) (ต่อ)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① <code>pair: wrong or expired code</code> กด <b>สร้างรหัสใหม่</b> ใน Scene แล้วพิมพ์ใหม่ ② <code>pair: cannot reach the Scene</code> ตรวจว่า IP ถูก Wi-Fi วงเดียวกัน และรหัสยังไม่หมดอายุ (10 นาที) ③ <code>AttributeError</code> คำว่า pair แปลว่าเฟิร์มแวร์ยังเก่า</div>
 
@@ -928,6 +948,10 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 <p><b>ลอง</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline" target="_blank"><code>aiot-s12-05-hmi-survives-offline</code></a> กด <b>Run on Emulator</b> ลากแถบ แล้วอ่านหัวไฟล์ว่าเส้นฟ้ากับเส้นเขียวต่างกันอย่างไร เทียบกับสิ่งที่จดตอนกด Stop ในกิจกรรม 1</p>
 </div>
 </div>
+
+---
+
+## จอแย่ vs จอดี: เลขค้างที่ไม่บอก กับจอที่บอกว่าค่ายังออกไม่ได้ (LVGL ขั้น 9) (ต่อ) (ต่อ)
 
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b><br>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง): ไม่มีใครตัดสินใจจากเลขเก่าโดยไม่รู้ตัว. เห็นด้วยไหม เพราะอะไร</div>
 
