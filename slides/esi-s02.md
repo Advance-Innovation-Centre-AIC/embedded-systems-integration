@@ -470,6 +470,12 @@ Embedded Systems Integration คาบ 2 จาก 15
 <div>
 <div class="shot"><img src="img/steps9/s02/heart-3.webp" alt="เลข 6 ปุ่มโคมไฟบนจอ เลข 7 ลูป while True ในโค้ด" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+
+<div class="dots" style="font-size:.6em">
+
+`ui.poll()` → บอกว่าแตะอะไรบนจอ · `knob()` → อ่านลูกบิด · `set_lamp()` → เปลี่ยนโคมไฟบนจอและ LED · `put()` → สั่งจอเมื่อค่าเปลี่ยน
+
+</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 5">
@@ -616,6 +622,12 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 <div>
 <div class="shot"><img src="img/steps9/s02/hello-1.webp" alt="เลข 1 หน้าตัวอย่างที่เปิดจากลิงก์ เลข 2 ปุ่ม Open in Python เลข 3 บรรทัด ui.Label ในโค้ด เลข 4 ปุ่ม Program to Device" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE</div>
+
+<div class="dots" style="font-size:.6em">
+
+`ui.Panel(...)` → พื้นน้ำเงินเต็มจอ · `ui.Label(...)` หนึ่งคำสั่ง → ข้อความหนึ่งชิ้น · `t = "Hello BUU!"` → ข้อความกลางจอ
+
+</div>
 </div>
 <div>
 <ol class="steps">
@@ -635,6 +647,12 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 <div>
 <div class="shot"><img src="img/steps9/s02/hello-2.webp" alt="เลข 5 ปุ่ม Replace เลข 6 ปุ่ม OK ใต้ Upload Successful เลข 7 จอ Hello World เลข 8 บรรทัด Hello BUU ในโค้ด" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO IDE</div>
+
+<div class="dots" style="font-size:.6em">
+
+`ui.Panel(...)` → พื้นน้ำเงินเต็มจอ · `ui.Label(...)` หนึ่งคำสั่ง → ข้อความหนึ่งชิ้น · `t = "Hello BUU!"` → ข้อความกลางจอ
+
+</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
@@ -654,6 +672,12 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 <div>
 <div class="shot"><img src="img/steps9/s02/hello-3.webp" alt="เลข 9 ปุ่ม Program to Device เลข 10 ปุ่ม Replace เลข 11 ปุ่ม OK ใต้ Upload Successful" style="max-height:220px"></div>
 <div class="credit">ภาพจาก BENTO IDE</div>
+
+<div class="dots" style="font-size:.6em">
+
+`ui.Panel(...)` → พื้นน้ำเงินเต็มจอ · `ui.Label(...)` หนึ่งคำสั่ง → ข้อความหนึ่งชิ้น · `t = "Hello BUU!"` → ข้อความกลางจอ
+
+</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 8">
@@ -727,13 +751,6 @@ val_l.text(str(p) + "%")     # บรรทัด 50: ป้ายกลาง�
 ---
 
 ## กิจกรรม 1 ขั้น 3: แตะแผ่นสัมผัส แล้วจดว่าตัวเลขไหนเปลี่ยน
-
-```python
-b0, b1 = sensors.capsense.buttons()   # บรรทัด 74
-btn0_label.text("  BTN 0: TOUCHED  ")  # บรรทัด 79
-slider_bar.value(slider)              # บรรทัด 102
-touch_count += 1                      # บรรทัด 94
-```
 
 <div class="play">
 <div>
@@ -1121,6 +1138,12 @@ touch_count += 1                      # บรรทัด 94
 <div>
 <div class="shot"><img src="img/steps9/s02/x7-2.webp" alt="เลข 5 ปุ่ม OK ใต้ Upload Successful เลข 6 คำว่า SIM บนจอ เลข 7 บรรทัด CLIENT ในโค้ด เลข 8 ปุ่ม Program to Device" style="max-height:360px"></div>
 <div class="credit">ตัวอย่างในภาพคือแถวผู้สูงอายุ</div>
+
+<div class="dots" style="font-size:.6em">
+
+`CLIENT = "..."` → ชื่อบอร์ดบนโบรกเกอร์ ห้ามซ้ำกัน ยังไม่เห็นบนจอตอนเป็น SIM
+
+</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
