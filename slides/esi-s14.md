@@ -1827,7 +1827,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 6">
-<li>ที่จอ <b>Eva Kit</b> หน้าแรก แตะการ์ด <b>Secure Core Security</b> (อยู่ในแถวการ์ด ปัดจึงเห็น)<img src="img/steps/s14/s14-st-sec-07.webp" alt="จอ Eva Kit จริง หน้าแรก: เลข 7 แถวการ์ดที่มีการ์ด Secure Core Security"><span class="ok">หน้า <b>Secure Core Security</b></span></li>
+<li>ที่จอ <b>Eva Kit</b> หน้าแรก แตะการ์ด <b>Secure Core Security</b> (อยู่ในแถวการ์ด ปัดจึงเห็น)<img src="img/steps/s14/s14-st-sec-07.webp" alt="รูปบอร์ด Eva Kit (ไม่ใช่ภาพหน้าแรก): เลข 7 จอสัมผัสของบอร์ด"><span class="ok">หน้า <b>Secure Core Security</b></span></li>
 <li>ที่จอ <b>Eva Kit</b> แตะแท็บ <b>Key</b><img src="img/steps/s14/s14-st-sec-08.webp" alt="จอ Eva Kit จริง หน้า Secure Core Security: เลข 8 แท็บ Key (เลขประจำเครื่องปิดทับไว้)"><span class="ok">ลายนิ้วมือกุญแจของบอร์ด (แท็บ <b>Cloud</b> มีลายนิ้วมือ CA)</span></li>
 </ol>
 </div>
@@ -1896,7 +1896,7 @@ net_icon.color(0xE5484D)
 <div class="sg">
 <ol class="steps" style="counter-reset:st 0">
 <li>บนโน้ตบุ๊กหรือมือถือ เริ่มอัดจอ แล้วรันเส้นทางเต็มหนึ่งรอบ<img src="img/steps/s14/s14-st-demo-01.webp" alt="จอ Scene ที่จะอัด เลข 1"><span class="ok">ได้คลิปสำรองในเครื่อง</span></li>
-<li>บนโน้ตบุ๊ก ใน <b>System Settings</b> › <b>Wi-Fi</b> (Windows: <b>Settings</b> หน้า <b>Network &amp; internet</b>) กดสวิตช์ <b>Wi-Fi</b> ให้ปิด แล้วเปิดคลิป<img src="img/steps/s14/s14-st-demo-02.webp" alt="สวิตช์ Wi-Fi ในหน้า System Settings ของ Mac เลข 2"><span class="ok">เล่นได้โดยไม่ใช้เน็ต</span></li>
+<li>บนโน้ตบุ๊ก ใน <b>System Settings</b> › <b>Wi-Fi</b> (Windows: <b>Settings</b> หน้า <b>Network &amp; internet</b>) กดสวิตช์ <b>Wi-Fi</b> ให้ปิด<img src="img/steps/s14/s14-st-demo-02.webp" alt="สวิตช์ Wi-Fi ในหน้า System Settings ของ Mac เลข 2"><span class="ok">สวิตช์ <b>Wi-Fi</b> เป็นสีเทา</span></li>
 </ol>
 </div>
 
@@ -1906,20 +1906,19 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 2">
-<li>จัดจอ Scene reTerminal Eva Kit และแอปให้เห็นพร้อมกัน จับเวลา 5:00<img src="img/steps/s14/s14-st-demo-03.webp" alt="หน้าต่าง Scene หนึ่งในจอที่ต้องเห็น เลข 3"><span class="ok">เพื่อนต่างสายเห็นครบทุกจอ</span></li>
-<li>ที่จอที่พัง (โค้ชหยิบการ์ด 1 ใบ) พูด ก ข ค ง<img src="img/steps/s14/s14-st-demo-04.webp" alt="จอที่บอกว่า offline (ภาพจาก Emulator) เลข 4"><span class="ok">ชี้ป้ายบนจอประกอบคำพูด</span></li>
+<li>บนโน้ตบุ๊ก ใน <b>Finder</b> (Windows: <b>File Explorer</b>) ดับเบิลคลิกไฟล์คลิปที่อัดไว้<img src="img/steps/s14/s14-st-demo-03.webp" alt="ไฟล์ คลิปสำรอง.mov ในหน้าต่าง Finder เลข 3"><span class="ok">เล่นได้โดยไม่ใช้เน็ต</span></li>
+<li>จัดจอ Scene reTerminal Eva Kit และแอปให้เห็นพร้อมกัน จับเวลา 5:00<img src="img/steps/s14/s14-st-demo-04.webp" alt="หน้าต่าง Scene หนึ่งในจอที่ต้องเห็น เลข 4"><span class="ok">เพื่อนต่างสายเห็นครบทุกจอ</span></li>
 </ol>
 </div>
 
-<div class="credit">ภาพจอบอร์ดมาจาก BENTO Emulator</div>
-
 ---
 
-## ซ้อมสาธิต + ซ้อมเหตุขัดข้อง (ต่อ ขั้น 5)
+## ซ้อมสาธิต + ซ้อมเหตุขัดข้อง (ต่อ ขั้น 5–6)
 
-<div class="sg one">
+<div class="sg">
 <ol class="steps" style="counter-reset:st 4">
-<li>ที่จอเดิม กู้หรือข้ามภายใน 30 วินาที<img src="img/steps/s14/s14-st-demo-05.webp" alt="จอที่ยังใช้ได้ตอนออฟไลน์ (ภาพจาก Emulator) เลข 5"><span class="ok">สาธิตต่อจนจบ (SIM หรือคลิปสำรอง)</span></li>
+<li>ที่จอที่พัง (โค้ชหยิบการ์ด 1 ใบ) พูด ก ข ค ง<img src="img/steps/s14/s14-st-demo-05.webp" alt="จอที่บอกว่า offline (ภาพจาก Emulator) เลข 5"><span class="ok">ชี้ป้ายบนจอประกอบคำพูด</span></li>
+<li>ที่จอเดิม กู้หรือข้ามภายใน 30 วินาที<img src="img/steps/s14/s14-st-demo-06.webp" alt="จอที่ยังใช้ได้ตอนออฟไลน์ (ภาพจาก Emulator) เลข 6"><span class="ok">สาธิตต่อจนจบ (SIM หรือคลิปสำรอง)</span></li>
 </ol>
 </div>
 

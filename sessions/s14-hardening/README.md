@@ -947,27 +947,33 @@
 
    เห็น: ได้คลิปสำรองในเครื่อง
 
-2. บนโน้ตบุ๊ก ใน **System Settings** › **Wi-Fi** (Windows: **Settings** หน้า **Network & internet**) กดสวิตช์ **Wi-Fi** ให้ปิด แล้วเปิดคลิป
+2. บนโน้ตบุ๊ก ใน **System Settings** › **Wi-Fi** (Windows: **Settings** หน้า **Network & internet**) กดสวิตช์ **Wi-Fi** ให้ปิด
 
    <img src="../../slides/img/steps/s14/s14-st-demo-02.webp" alt="สวิตช์ Wi-Fi ในหน้า System Settings ของ Mac เลข 2" width="640">
 
+   เห็น: สวิตช์ **Wi-Fi** เป็นสีเทา
+
+3. บนโน้ตบุ๊ก ใน **Finder** (Windows: **File Explorer**) ดับเบิลคลิกไฟล์คลิปที่อัดไว้
+
+   <img src="../../slides/img/steps/s14/s14-st-demo-03.webp" alt="ไฟล์ คลิปสำรอง.mov ในหน้าต่าง Finder เลข 3" width="640">
+
    เห็น: เล่นได้โดยไม่ใช้เน็ต
 
-3. จัดจอ Scene reTerminal Eva Kit และแอปให้เห็นพร้อมกัน จับเวลา 5:00
+4. จัดจอ Scene reTerminal Eva Kit และแอปให้เห็นพร้อมกัน จับเวลา 5:00
 
-   <img src="../../slides/img/steps/s14/s14-st-demo-03.webp" alt="หน้าต่าง Scene หนึ่งในจอที่ต้องเห็น เลข 3" width="640">
+   <img src="../../slides/img/steps/s14/s14-st-demo-04.webp" alt="หน้าต่าง Scene หนึ่งในจอที่ต้องเห็น เลข 4" width="640">
 
    เห็น: เพื่อนต่างสายเห็นครบทุกจอ
 
-4. ที่จอที่พัง (โค้ชหยิบการ์ด 1 ใบ) พูด ก ข ค ง
+5. ที่จอที่พัง (โค้ชหยิบการ์ด 1 ใบ) พูด ก ข ค ง
 
-   <img src="../../slides/img/steps/s14/s14-st-demo-04.webp" alt="จอที่บอกว่า offline (ภาพจาก Emulator) เลข 4" width="586">
+   <img src="../../slides/img/steps/s14/s14-st-demo-05.webp" alt="จอที่บอกว่า offline (ภาพจาก Emulator) เลข 5" width="586">
 
    เห็น: ชี้ป้ายบนจอประกอบคำพูด
 
-5. ที่จอเดิม กู้หรือข้ามภายใน 30 วินาที
+6. ที่จอเดิม กู้หรือข้ามภายใน 30 วินาที
 
-   <img src="../../slides/img/steps/s14/s14-st-demo-05.webp" alt="จอที่ยังใช้ได้ตอนออฟไลน์ (ภาพจาก Emulator) เลข 5" width="640">
+   <img src="../../slides/img/steps/s14/s14-st-demo-06.webp" alt="จอที่ยังใช้ได้ตอนออฟไลน์ (ภาพจาก Emulator) เลข 6" width="640">
 
    เห็น: สาธิตต่อจนจบ (SIM หรือคลิปสำรอง)
 
@@ -1218,7 +1224,7 @@
 
 7. ที่จอ **Eva Kit** หน้าแรก แตะการ์ด **Secure Core Security** (อยู่ในแถวการ์ด ปัดจึงเห็น)
 
-   <img src="../../slides/img/steps/s14/s14-st-sec-07.webp" alt="จอ Eva Kit จริง หน้าแรก: เลข 7 แถวการ์ดที่มีการ์ด Secure Core Security" width="500">
+   <img src="../../slides/img/steps/s14/s14-st-sec-07.webp" alt="รูปบอร์ด Eva Kit (ไม่ใช่ภาพหน้าแรก): เลข 7 จอสัมผัสของบอร์ด" width="500">
 
    เห็น: หน้า **Secure Core Security**
 
