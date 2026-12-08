@@ -1479,7 +1479,7 @@ while True:
 <div class="cols">
 <div>
 <div class="quest"><b class="lv">เพิ่มเติม 1</b> <b>ใส่ยืนยัน N รอบใน <code>on_&lt;id&gt;()</code></b> แล้วดูว่าภารกิจของสายยังทันเวลา ① จดเวลาจากข้อ <b>ภายใน … วินาที</b> ② นับรอบที่เงื่อนไขจริงติดกัน คืน <code>True</code> เมื่อครบ N ③ ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b> (ต่อ Scene แบบกิจกรรม 1 (3/3) ขั้น 5–12) แล้วใน <b>BENTO Scene</b> แท็บ <b>ภารกิจ</b> กด <b>เริ่ม</b> ④ เพิ่ม N หาค่ามากสุดที่ยังผ่าน<br><b>ผ่านเมื่อ:</b> บอกได้ว่า N เท่าไรเริ่มไม่ทัน เพราะอะไร ผลของสายเรา โค้ชเฉลยบนจอ</div>
-<div class="credit">ภาพตัวอย่างจากสายเครื่องจักร ถ่ายบน BENTO Scene รุ่นก่อน 0.7.3 A คือ N = 2, B คือการ์ดภารกิจ กด <b>เริ่ม</b> แล้วไม่นับ: สลับสวิตช์ <b>Cycle req</b> ในแผงรีจิสเตอร์ PLC ใหม่หนึ่งครั้ง ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
+<div class="credit">ภาพตัวอย่างจากสายเครื่องจักร บน BENTO Scene 0.7.4 ไม่ใช่ผลจากบอร์ดจริง A คือ N = 2, B คือการ์ดภารกิจ กด <b>เริ่ม</b> แล้วไม่นับ: สลับสวิตช์ <b>Cycle req</b> ในแผงรีจิสเตอร์ PLC ใหม่หนึ่งครั้ง ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 </div>
 <div class="c55">
 <div class="shot"><img src="img/steps/s13/s13-crop-confirm-code.webp" alt="A on_curtain_stop ที่แก้ให้นับ lc_n แล้วคืน True เมื่อเห็นม่านถูกบัง 2 รอบติด B การ์ดภารกิจม่านแสงถูกบัง light_curtain_trip ข้อ ภายใน 3 วินาที" style="max-height:430px"></div>
