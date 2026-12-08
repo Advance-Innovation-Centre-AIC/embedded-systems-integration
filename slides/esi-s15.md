@@ -257,7 +257,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 </div>
 
-<div class="dots" style="font-size:.64em;line-height:1.35">
+<div class="dots">
 
 ① `if V["mantrap"]:` → เมื่อเกิดเหตุ บอร์ดต้องรายงานคำเตือน แถว **Fail** บอกว่าไม่รายงานใน 5 วินาที (ภาพ ①)
 ② `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ที่ Scene อ่าน ค่าตอนตัดสินบอกว่าไม่มีชื่อนี้ (ภาพ ②)
@@ -327,7 +327,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 </tbody></table>
 </div>
 
-<div class="duo" style="gap:10px;margin-top:.3em"><figure><img src="img/steps/s15/s15-crop-demo-live.webp" alt="จอ hmi-logistics-scene-basic ขึ้นห้องเย็น ค่า -23.0 ใน Emulator" style="max-height:120px"><figcaption style="font-size:.55em">แถว 1 จอ MVP ห้องเย็นที่ใช้สาธิต (<code>hmi-logistics-scene-basic</code> ใน BENTO Emulator)</figcaption></figure><figure><img src="img/steps/s15/s15-crop-modes.webp" alt="ตัวช่วยตั้งค่าของ Scene การ์ดสามโหมด" style="max-height:120px"><figcaption style="font-size:.55em">แถว 2 การ์ดโหมดในตัวช่วยตั้งค่าของ BENTO Scene</figcaption></figure></div>
+<div class="duo" style="gap:10px;margin-top:.3em"><figure><img src="img/steps/s15/s15-crop-demo-live.webp" alt="จอ hmi-logistics-scene-basic ขึ้นห้องเย็น ค่า -23.0 ใน Emulator" style="max-height:120px"><figcaption>แถว 1 จอ MVP ห้องเย็นที่ใช้สาธิต (<code>hmi-logistics-scene-basic</code> ใน BENTO Emulator)</figcaption></figure><figure><img src="img/steps/s15/s15-crop-modes.webp" alt="ตัวช่วยตั้งค่าของ Scene การ์ดสามโหมด" style="max-height:120px"><figcaption>แถว 2 การ์ดโหมดในตัวช่วยตั้งค่าของ BENTO Scene</figcaption></figure></div>
 
 ---
 
@@ -348,7 +348,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 <div class="budget"><span>สไลด์ไม่เกิน <b>3 หน้า</b></span><span>ไฟล์ล่าสุดเปิดใน <b>BENTO IDE</b> + <b>v_ok</b></span><span>คลิปสำรอง <b>ในเครื่อง</b></span><span>กรรมการติ๊กกิจกรรมที่ผ่าน <b>0–5</b></span></div>
 
-<div class="duo" style="gap:10px;margin-top:.3em"><figure><img src="img/steps/s15/s15-crop-pvg-pair.webp" alt="ภาพคู่ก่อนและหลัง สไลด์ข้อความล้วน กับจอ hmi-ev-scene-pro" style="max-height:120px"><figcaption style="font-size:.55em">แถว 3 คู่ก่อนและหลัง (สไลด์ตัวอย่างที่ทีมผู้สอนทำ กับ <code>hmi-ev-scene-pro</code> ใน BENTO Emulator)</figcaption></figure><figure><img src="img/course/s14-sim-fallback.webp" alt="ไฟล์ reTerminal เลข 1 BROKER ว่าง เลข 2 ปุ่ม Run on Emulator เลข 3 ป้าย SIM" style="max-height:120px"><figcaption style="font-size:.55em">แถว 4 ป้าย SIM บนจอจำลอง (ภาพจาก BENTO Emulator ไฟล์ตัวอย่างอื่น)</figcaption></figure></div>
+<div class="duo" style="gap:10px;margin-top:.3em"><figure><img src="img/steps/s15/s15-crop-pvg-pair.webp" alt="ภาพคู่ก่อนและหลัง สไลด์ข้อความล้วน กับจอ hmi-ev-scene-pro" style="max-height:120px"><figcaption>แถว 3 คู่ก่อนและหลัง (สไลด์ตัวอย่างที่ทีมผู้สอนทำ กับ <code>hmi-ev-scene-pro</code> ใน BENTO Emulator)</figcaption></figure><figure><img src="img/course/s14-sim-fallback.webp" alt="ไฟล์ reTerminal เลข 1 BROKER ว่าง เลข 2 ปุ่ม Run on Emulator เลข 3 ป้าย SIM" style="max-height:120px"><figcaption>แถว 4 ป้าย SIM บนจอจำลอง (ภาพจาก BENTO Emulator ไฟล์ตัวอย่างอื่น)</figcaption></figure></div>
 
 ---
 
@@ -581,7 +581,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 <li><span>บอกของที่ฉันทำเอง 3 อย่าง ชี้ในโค้ด</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอไม่ค้างและบอกว่าพังตรงไหน (ตัวนับ <code>ส่งไม่ออก:</code> บรรทัด 158 เพิ่มขึ้นตอนเน็ตหลุด) <b>ผ่านเมื่อ</b> ครบ 4 ข้อ และสาธิตทั้งหมดจบภายใน 5:00</div>
-<div class="dots" style="font-size:.62em;line-height:1.3">
+<div class="dots">
 
 ① `l_net.text("net: offline")` → ป้าย net เปลี่ยนจาก online (ภาพ ①)
 ② `l_miss.text("ส่งไม่ออก: " + str(missed))` → ตัวนับเพิ่ม (ภาพ ②)
@@ -658,7 +658,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 ---
 
-<style scoped>table{font-size:.68em} td,th{padding:1px 8px}</style>
+<style scoped>table{font-size:.72em} td,th{padding:2px 8px}</style>
 
 ## เลือกตัวซ้อมของสายเรา (ผลที่โค้ชรันจริงใน Emulator)
 
@@ -666,7 +666,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 |---|---|---|---|
 | ห้องเย็น | `hmi-logistics-scene-basic` | `man_trap` | ผ่าน และเมื่อแก้ `man_trap_FZ2`→`man_trap_FZ3` (บรรทัด 554) ไม่ผ่าน |
 | ร้านค้า | `hmi-pos-scene-basic` | `fridge_door` | ผ่าน และเมื่อแก้ `fridge_door_open`→`fridge_door_opn` (บรรทัด 394) ไม่ผ่าน |
-| โรงงาน | `hmi-industry-scene-basic` (อ่านใน Emulator: เปิดด้วยลิงก์) | `air_low` | ผ่าน และเมื่อแก้ `air_low`→`air_lo` (บรรทัด 105) ไม่ผ่าน |
+| โรงงาน | `hmi-industry-scene-basic` (เปิดด้วยลิงก์) | `air_low` | ผ่าน และเมื่อแก้ `air_low`→`air_lo` (บรรทัด 105) ไม่ผ่าน |
 | อาคาร | `hmi-building-scene-basic` | `server_room_hot` | ผ่าน และเมื่อแก้ `srv_temp_high`→`srv_temp_hi` (บรรทัด 812) ไม่ผ่าน |
 | อาคาร | `hmi-building-scene-basic` | `meter_comm` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | พลังงาน | `hmi-energy-scene-basic` | `overvoltage` | ผ่าน และเมื่อแก้ `grid_overvoltage`→`grid_overvolt` (บรรทัด 369) ไม่ผ่าน |
@@ -675,8 +675,8 @@ Embedded Systems Integration คาบ 15 จาก 15
 | ความปลอดภัย | `hmi-security-scene-basic` | `supervisory` | ผ่าน (ไม่มีผลแก้ชื่อ) |
 | ผู้สูงอายุ | `hmi-elder-care-scene-basic` | `med_cabinet` | ผ่าน (ไม่มีผลแก้ชื่อ) |
 
-<div class="shot"><img src="img/steps/s15/s15-crop-basic-eight.webp" alt="จอจริงของตัวอย่าง basic ทั้ง 8 ตามลำดับแถวในตาราง แต่ละภาพมีชื่อตัวอย่างใต้ภาพ" style="max-height:104px"></div>
-<div class="credit">จอของตัวอย่าง 8 ตัวในตาราง ตามลำดับแถว (ภาพจาก BENTO Emulator) ไม่ใช่ผลภารกิจ ผลดูในคอลัมน์ขวา</div>
+<div class="shot"><img src="img/steps/s15/s15-crop-basic-eight.webp" alt="จอจริงของตัวอย่าง basic ทั้ง 8 ตามลำดับแถวในตาราง แต่ละภาพมีชื่อตัวอย่างใต้ภาพ" style="max-height:100px"></div>
+<div class="credit">จอของตัวอย่างทั้ง 8 ตามลำดับแถว (BENTO Emulator)</div>
 
 ---
 
