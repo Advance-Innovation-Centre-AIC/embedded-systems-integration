@@ -142,7 +142,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 .vid div{font-size:.6em;line-height:1.35;min-width:0}
 .vid p{margin:.15em 0}
 .vid b{font-size:1.05em}
-/* ---- รอบเขียนใหม่ 12-07: ด่าน ศัพท์ ถ้าไม่เห็นแบบนี้ ถ้ามีบอร์ด ---- */
+/* ---- รอบเขียนใหม่ 12-07: ด่าน ศัพท์ ถ้าไม่เห็นแบบนี้ กล่องบอร์ด ---- */
 .ifnot { background:#fff3e0; border-left:6px solid #ef6c00; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#5d4037; }
 .hasb { background:#f0faf8; border:2px dashed #00897b; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#004d40; }
 .gate { list-style:none; padding:0; margin:.3em 0; font-size:.9em; }
@@ -313,7 +313,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 ---
 
-## ทวนก่อนสร้าง: เครื่องสถานะ และแผนที่หกคาบ
+## ทวนก่อนสร้าง: เครื่องสถานะ
 
 <div class="cols">
 <div class="c55">
@@ -344,6 +344,16 @@ Embedded Systems Integration คาบ 8 จาก 15
 </div>
 <p style="font-size:.72em">ป้ายมีได้ทีละสถานะเดียว SIM เปลี่ยนเป็น LIVE เมื่อได้ค่าแรก และเปลี่ยนเป็น ขาด เมื่อไม่มีค่าใหม่นานเกิน <code>STALE_MS</code> คาบ 3 เขียน <code>level_of()</code> ไล่จากเข้มที่สุดลงมา คาบ 7 ใช้หลักเดียวกันกับป้ายของจอ</p>
 </div>
+</div>
+
+<div class="no" style="font-size:.74em">Eva Kit <b>ไม่มีเซนเซอร์อุณหภูมิที่ Python อ่านได้</b> ไอเดียที่ต้องใช้อุณหภูมิ ก๊าซ หรือน้ำ ใช้ลูกบิดแทน แล้วจดเซนเซอร์จริงไว้ใน "ไว้ทีหลัง"</div>
+
+<div class="credit">ป้าย SIM / LIVE / ขาด ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a></div>
+
+---
+
+## ทวนก่อนสร้าง: แผนที่หกคาบ
+
 <div style="font-size:.84em">
 
 | คาบ | วันนี้ใช้ตรงไหน |
@@ -356,11 +366,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 | **7** ค่าไม่สด จอต้องบอก | กิจกรรม 3 ตั้ง `STALE_MS` |
 
 </div>
-</div>
 
-<div class="no" style="font-size:.74em">Eva Kit <b>ไม่มีเซนเซอร์อุณหภูมิที่ Python อ่านได้</b> ไอเดียที่ต้องใช้อุณหภูมิ ก๊าซ หรือน้ำ ใช้ลูกบิดแทน แล้วจดเซนเซอร์จริงไว้ใน "ไว้ทีหลัง"</div>
-
-<div class="credit">ป้าย SIM / LIVE / ขาด ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank">reterminal_panel.py</a></div>
 
 ---
 
@@ -461,7 +467,22 @@ Embedded Systems Integration คาบ 8 จาก 15
 <div>
 <div class="shot"><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จออ่านทุกเซนเซอร์ของ Eva ในคำสั่งเดียว IMU CapSense ลูกบิด" style="max-height:150px"></div>
 <div class="credit">ของที่ Eva วัดได้จริงในจอเดียว ใช้เติมช่อง "Eva วัดอะไร" ภาพจาก BENTO Emulator</div>
+</div>
+<div>
+<div class="think" style="margin-top:0"><b>ทาย</b> ก่อนรัน Eva วัดได้กี่อย่างบนจอเดียว จดตัวเลขไว้</div>
+<ol class="steps">
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<b>รัน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank"><code>aiot-s01-12-every-sense-at-once</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b> นับว่าวัดอะไรได้บ้าง</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ขั้น 1: จอเดียวแสดงค่าเซนเซอร์ของ Eva (IMU แผ่นสัมผัส ลูกบิด)</div>
+</div>
+</div>
 
+---
+
+## กิจกรรม 1 คิดไอเดีย 8 แบบ แล้วเลือกหนึ่ง (ต่อ)
+
+<div class="play">
+<div>
 <div style="font-size:.8em">
 
 | ไอเดีย | ช่วยผู้ใช้ (1–5) | ทันใน 7 คาบ (1–5) | ใช้ 4 ชิ้นครบ (1–5) | **ทันใน 75 นาทีวันนี้ (1–5)** | รวม |
@@ -473,14 +494,12 @@ Embedded Systems Integration คาบ 8 จาก 15
 </div>
 </div>
 <div>
-<div class="think" style="margin-top:0"><b>ทาย</b> ก่อนรัน Eva วัดได้กี่อย่างบนจอเดียว จดตัวเลขไว้</div>
-<ol class="steps">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<b>รัน</b> เปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank"><code>aiot-s01-12-every-sense-at-once</code></a> กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b> นับว่าวัดอะไรได้บ้าง</span></li>
+<ol class="steps" start="2" style="counter-reset:st 1">
 <li><span><b>อ่าน</b> คำถาม HMW ข้อที่ชอบที่สุดจากขั้น Define แล้วทำ Crazy 8s ทุกช่องมี "Eva วัดอะไร" "จอบอกใคร"</span></li>
 <li><span><b>แก้</b> คัดเหลือ 3 ให้คะแนนตามตาราง (ข้อ 4: ทันใน 75 นาทีด้วยคู่ไฟล์คาบ 7)</span></li>
 <li><span><b>ทำเอง</b> เขียนประโยคเดียว: "IoT App ของฉันช่วย ___ (ใคร) ให้รู้ ___ (อะไร) ทันที เมื่อ ___ (เหตุการณ์)"</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ขั้น 1: จอเดียวแสดงค่าเซนเซอร์ของ Eva (IMU แผ่นสัมผัส ลูกบิด)<br><b>ผ่านเมื่อ</b> โค้ชเห็นกระดาษ 8 ช่อง ตารางคะแนน 3 ไอเดีย และประโยคเดียวที่ใช้ของที่ Eva วัดได้จริง</div>
+<div class="see"><b>ผ่านเมื่อ</b> โค้ชเห็นกระดาษ 8 ช่อง ตารางคะแนน 3 ไอเดีย และประโยคเดียวที่ใช้ของที่ Eva วัดได้จริง</div>
 </div>
 </div>
 
@@ -516,10 +535,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 <ol class="steps" style="font-size:.76em">
 <li><span>ในไฟล์คาบ 7 แก้ <code>read_field()</code> (บรรทัด 63–76) ให้คืนค่าที่ไอเดียต้องใช้</span></li>
 <li><span>แก้คีย์ JSON ใน <code>send()</code> (บรรทัด 248–249) ให้สั้น รวมไม่เกิน 255 ไบต์ และป้ายบรรทัด 157 กับ 161 ให้บอกว่าวัดอะไร</span></li>
-<li><span>ตั้ง <code>USE_CLASS_BROKER = False</code> เลือก <b>PSoC Edge Eval Kit</b> แล้วกด <b>Run on Emulator</b></span></li>
-<li><span>หมุนลูกบิด POTEN ที่แผง HW ของ Emulator ดูตัวเลขบนจอ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ป้ายมุมจอเป็น <b>SIM</b> ค่าขยับตามลูกบิด<br><b>ผ่านเมื่อ</b> อธิบายได้ว่า <code>read_field()</code> อ่านอะไร จากเซนเซอร์ไหน</div>
 </div>
 </div>
 
@@ -527,7 +543,12 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 ## กิจกรรม 2 ส่งค่าจริงของ Eva ขึ้น broker (ต่อ)
 
-<div class="hasb"><b>ถ้ามีบอร์ด</b> (Eva เฟิร์มแวร์ 1.13.4 ขึ้นไป จึงต่อ TLS พอร์ต 8886 ได้) Eva ต่อ BENTO IDE (<b>Connect</b> เลือก <b>KitProg3</b> ตามคาบ 7) ตั้ง <code>USE_CLASS_BROKER = True</code> กด <b>Program to Device</b> จอ Eva ขึ้นฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> พิมพ์ชื่อผู้ใช้จาก /me กับรหัสผ่านบนบัตร แล้วแตะ <b>เชื่อมต่อ</b> ควรเห็นป้าย <b>LIVE</b> และ "ส่งแล้ว n ครั้ง" เดินขึ้นทุก 2 วินาที</div>
+<ol class="steps" start="3" style="font-size:.76em">
+<li><span><b>ลงบอร์ด Eva</b> (เฟิร์มแวร์ 1.13.4 ขึ้นไป จึงต่อ TLS พอร์ต 8886 ได้) ต่อ BENTO IDE (<b>Connect</b> เลือก <b>KitProg3</b> ตามคาบ 7) ตั้ง <code>USE_CLASS_BROKER = True</code> กด <b>Program to Device</b> จอ Eva ขึ้นฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> พิมพ์ชื่อผู้ใช้จาก /me กับรหัสผ่านบนบัตร แล้วแตะ <b>เชื่อมต่อ</b></span></li>
+<li><span>หมุนลูกบิด POTEN บนบอร์ด Eva ดูตัวเลขบนจอ</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ป้ายมุมจอ Eva เป็น <b>LIVE</b> ค่าขยับตามลูกบิด และ "ส่งแล้ว n ครั้ง" เดินขึ้นทุก 2 วินาที (ภาพในหน้าก่อนมาจาก Emulator จึงเป็นป้าย SIM)<br><b>ผ่านเมื่อ</b> อธิบายได้ว่า <code>read_field()</code> อ่านอะไร จากเซนเซอร์ไหน</div>
+<div class="hasb" style="font-size:.7em"><b>บอร์ดมีปัญหา:</b> ตั้ง <code>USE_CLASS_BROKER = False</code> เลือก <b>PSoC Edge Eval Kit</b> แล้วกด <b>Run on Emulator</b> หมุนลูกบิด POTEN ที่แผง HW ของ Emulator ป้ายเป็น <b>SIM</b></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> แก้แล้วพัง กลับไปไฟล์คาบ 7 ที่รันได้ แล้วแก้ทีละบรรทัด ถ้าค่าที่คืนเปลี่ยนจำนวน แก้ <code>level, call = v</code> ในลูปหลัก (บรรทัด 276) ให้ตรงด้วย ส่งไม่ออก ดูว่าข้อความเกิน 255 ไบต์ไหม</div>
 
@@ -604,7 +625,9 @@ def poll_ai(now):
 
 ## กิจกรรม 3 ต่อจอรับค่า แล้วเปลี่ยนเป็นคำของหน้างาน (ต่อ)
 
-<div class="hasb"><b>ถ้ามีบอร์ด</b> โค้ชกด <b>Program to Device</b> ส่งงานของเรา 1 คนลง reTerminal จอ LIVE แล้วถอด Eva ป้ายเปลี่ยนเป็น "ขาด" บอร์ดไม่พร้อม ดูภาพสำรองและจอ Emulator</div>
+<div class="hasb"><b>ลงบอร์ด reTerminal</b> โค้ชกด <b>Program to Device</b> ส่งงานของเรา 1 คนลง reTerminal จอ LIVE แล้วถอด Eva ป้ายเปลี่ยนเป็น "ขาด" <b>บอร์ดมีปัญหา:</b> <b>Run on Emulator</b> ดูภาพสำรองและจอ Emulator</div>
+
+<div class="tip"><b>มูลค่าของจอ</b> คนที่มองจอ reTerminal นี้คือเวรกลางคืนหรือช่างซ่อมในโรงงานและร้าน SME ที่มีคนน้อย ป้าย LIVE / ขาด ทำให้รู้ใน 3 วินาทีว่าค่าบนจอยังเชื่อได้ไหม ลดเวลาไล่หาจุดเสีย และลดการสั่งงานจากตัวเลขที่ค้าง</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ค่าไม่มา ดูว่า <code>DESK</code> สองไฟล์ตรงกันไหม และสองบอร์ดใช้ชื่อผู้ใช้เดียวกันไหม</div>
 
