@@ -495,8 +495,8 @@
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-3-44-%E0%B8%94%E0%B8%B9%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B8%88%E0%B8%B2%E0%B8%81-eva-%E0%B9%84%E0%B8%9B%E0%B8%96%E0%B8%B6%E0%B8%87-reterminal">กิจกรรม 3 (4/4) ดูค่าวิ่งจาก Eva ไปถึง reTerminal</h2>
 <div class="play">
 <div>
-<figure><img src="img/course/s06-ret-live.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์ บรรทัดสถานะ รับค่าจาก eva-00 อยู่" /><figcaption>ฝั่ง reTerminal: <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a></figcaption></figure>
-<div class="credit">ภาพจาก BENTO Emulator เลขในภาพตรงกับขั้นทางขวา</div>
+<figure><img src="img/steps/s07/s07-p30-ret-plain.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์ ปุ่มเรียก ว่าง บรรทัดสถานะ รับค่าจาก eva-00 อยู่" style="max-height:300px;width:auto" /><figcaption>ฝั่ง reTerminal: <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a></figcaption></figure>
+<div class="credit">ภาพจาก BENTO Emulator ก่อนแตะแผ่นสัมผัส (ปุ่มเรียก: ว่าง) เมื่อแตะแล้วไฟปุ่มเรียกจะติด</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 2">
@@ -513,8 +513,8 @@
 <div class="cols">
 <div>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># eva_field_node.py</span>
-mqtt.connect(broker=BROKER, port=<span class="hljs-number">8886</span>,   <span class="hljs-comment"># ① TLS 8886</span>
-             username=USER, password=PASS, tls=<span class="hljs-literal">True</span>)
+ok = mqtt.connect(broker=BROKER, port=BROKER_PORT,  <span class="hljs-comment"># ① TLS 8886</span>
+                  username=CRED[<span class="hljs-string">&quot;user&quot;</span>], password=CRED[<span class="hljs-string">&quot;pw&quot;</span>], tls=<span class="hljs-literal">True</span>)
 T_FIELD = PREFIX + DEVICE + <span class="hljs-string">&quot;/field&quot;</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">need_send</span>(<span class="hljs-params">now, last_at, call, last_call</span>):
     <span class="hljs-keyword">if</span> call != last_call:           <span class="hljs-comment"># ② ปุ่มเรียกเปลี่ยน: ส่งทันที</span>
@@ -531,7 +531,7 @@ mqtt.publish(T_FIELD, payload)      <span class="hljs-comment"># สั้นก
 </div>
 <div class="dots">
 <p>① <code>mqtt.connect(... tls=True)</code> → ต่อ broker แบบเข้ารหัสสำเร็จ จอ Eva ขึ้นจุดเขียว LIVE (ภาพ ①)<br />
-② <code>need_send(...)</code> → ส่งเมื่อค่าเปลี่ยนหรือครบเวลา จอ Eva นับ &quot;ส่งแล้ว ... ครั้ง&quot; และบอก &quot;ส่งทุก 2 วินาที&quot; (ภาพ ②)</p>
+② <code>mqtt.publish(T_FIELD, payload)</code> → ส่งขึ้นหัวข้อ …/field จอ Eva แสดงชื่อหัวข้อนั้นและนับ &quot;ส่งแล้ว ... ครั้ง&quot; (ภาพ ②)</p>
 </div>
 <p>① Eva ต่อแบบเข้ารหัส (<code>tls</code> เป็นคีย์เวิร์ด) ต้องเฟิร์มแวร์ 1.13.4 ขึ้นไป รหัสผ่านใช้รหัสบนบัตร (ไม่มีบัตร ขอใหม่ที่ /me) ไม่เขียนลงไฟล์ client id ซ้ำ broker เตะตัวเก่าออก ② ส่งทุก 2 วินาทีแม้ค่านิ่ง ปลายทางจึงรู้ว่ายังอยู่</p>
 </section>

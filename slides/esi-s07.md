@@ -738,8 +738,8 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<figure><img src="img/course/s06-ret-live.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์ บรรทัดสถานะ รับค่าจาก eva-00 อยู่"><figcaption>ฝั่ง reTerminal: <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a></figcaption></figure>
-<div class="credit">ภาพจาก BENTO Emulator เลขในภาพตรงกับขั้นทางขวา</div>
+<figure><img src="img/steps/s07/s07-p30-ret-plain.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์ ปุ่มเรียก ว่าง บรรทัดสถานะ รับค่าจาก eva-00 อยู่" style="max-height:300px;width:auto"><figcaption>ฝั่ง reTerminal: <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a></figcaption></figure>
+<div class="credit">ภาพจาก BENTO Emulator ก่อนแตะแผ่นสัมผัส (ปุ่มเรียก: ว่าง) เมื่อแตะแล้วไฟปุ่มเรียกจะติด</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 2">
@@ -759,8 +759,8 @@ Embedded Systems Integration คาบ 7 / 15
 
 ```python
 # eva_field_node.py
-mqtt.connect(broker=BROKER, port=8886,   # ① TLS 8886
-             username=USER, password=PASS, tls=True)
+ok = mqtt.connect(broker=BROKER, port=BROKER_PORT,  # ① TLS 8886
+                  username=CRED["user"], password=CRED["pw"], tls=True)
 T_FIELD = PREFIX + DEVICE + "/field"
 def need_send(now, last_at, call, last_call):
     if call != last_call:           # ② ปุ่มเรียกเปลี่ยน: ส่งทันที
@@ -782,7 +782,7 @@ mqtt.publish(T_FIELD, payload)      # สั้นกว่า 255 ไบต์
 <div class="dots">
 
 ① `mqtt.connect(... tls=True)` → ต่อ broker แบบเข้ารหัสสำเร็จ จอ Eva ขึ้นจุดเขียว LIVE (ภาพ ①)
-② `need_send(...)` → ส่งเมื่อค่าเปลี่ยนหรือครบเวลา จอ Eva นับ "ส่งแล้ว ... ครั้ง" และบอก "ส่งทุก 2 วินาที" (ภาพ ②)
+② `mqtt.publish(T_FIELD, payload)` → ส่งขึ้นหัวข้อ …/field จอ Eva แสดงชื่อหัวข้อนั้นและนับ "ส่งแล้ว ... ครั้ง" (ภาพ ②)
 
 </div>
 
