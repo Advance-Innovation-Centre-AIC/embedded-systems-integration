@@ -111,11 +111,11 @@
 
   **ควรเห็น** แถบล่างสุดของ BENTO IDE ขึ้น **BENTO RPi (reTerminal)**
 
-  <img src="../../slides/img/steps/s07/s07-st-reg.webp" alt="เลข 5 การ์ดตัวอย่างที่เปิดจากลิงก์ เลข 6 ปุ่ม Open in Python เลข 7 บรรทัด 1 SCENE_IP เลข 8 ปุ่ม Run on Emulator" width="560"> <!-- emu-ok: Emulator-only try-it (simulated PLC of the Emulator) -->
+  <img src="../../slides/img/steps/s07/s07-st-reg.webp" alt="เลข 5 ลิงก์ในขั้นบนหน้าสไลด์ เลข 6 ปุ่ม Open in Python เลข 7 บรรทัด 1 SCENE_IP เลข 8 ปุ่ม Run on Emulator" width="560"> <!-- emu-ok: Emulator-only try-it (simulated PLC of the Emulator) -->
 
-  *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น*
+  *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น ภาพลิงก์ถ่ายจากหน้าสไลด์ ในใบงานกดลิงก์ในขั้นได้เลย*
 
-  - **ขั้น 5** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (การ์ดตัวอย่างเปิดในแท็บใหม่)
+  - **ขั้น 5** ใน **Chrome** ในใบงานนี้ กดลิงก์ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (การ์ดตัวอย่างเปิดในแท็บใหม่)
   - **ขั้น 6** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
   - **ขั้น 7** ใน **BENTO IDE** บรรทัด 1 พิมพ์ `127.0.0.1` ในเครื่องหมายคำพูดของ `SCENE_IP`
   - **ขั้น 8** ใน **BENTO IDE** เหนือช่องโค้ด กด **▶ Run on Emulator** <!-- emu-ok: Emulator-only try-it (simulated PLC of the Emulator) -->
@@ -141,11 +141,11 @@
 
   **(1/4) เปิดและส่ง**
 
-  <img src="../../slides/img/steps/s07/s07-st-tankopen.webp" alt="เลข 1 การ์ดตัวอย่างสถานีสูบน้ำ เลข 2 ปุ่ม Open in Python เลข 3 ปุ่ม Program to Device เลข 4 การ์ด Program your BENTO RPi ช่องเลข PIN ถูกปิด" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-tankopen.webp" alt="เลข 1 ลิงก์ modbus-tank-pump บนหน้าสไลด์ เลข 2 ปุ่ม Open in Python เลข 3 ปุ่ม Program to Device เลข 4 การ์ด Program your BENTO RPi ช่องเลข PIN ถูกปิด" width="560">
 
-  *ภาพจาก BENTO IDE เลข PIN ถูกปิดไว้*
+  *ภาพจาก BENTO IDE เลข PIN ถูกปิดไว้ ภาพลิงก์ถ่ายจากหน้าสไลด์ ในใบงานกดลิงก์ในขั้นได้เลย*
 
-  - **ขั้น 1** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (การ์ดตัวอย่างเปิดในแท็บใหม่)
+  - **ขั้น 1** ใน **Chrome** ในใบงานนี้ กดลิงก์ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (การ์ดตัวอย่างเปิดในแท็บใหม่)
   - **ขั้น 2** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
   - **ขั้น 3** ใน **BENTO IDE** บนซ้าย กด **Program to Device**
   - **ขั้น 4** ใน **BENTO IDE** อ่านเลข PIN 6 หลักบนการ์ด **Program your BENTO RPi** (ครั้งแรกครั้งเดียว)
@@ -200,11 +200,11 @@
 - **ทาย:** ถ้าปล่อยคำสั่งปั๊ม "เปิด" ไว้ ปั๊มจะเดินตลอดไหม
 - **ทำ:**
 
-  <img src="../../slides/img/steps/s07/s07-st-act1.webp" alt="เลข 1 การ์ดตัวอย่าง เลข 2 ปุ่ม Open in Python เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม OK ของกล่อง Upload Successful เลข 5 ป้าย SIM PLC จำลองในไฟล์" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-act1.webp" alt="เลข 1 ลิงก์ในขั้นบนหน้าสไลด์ เลข 2 ปุ่ม Open in Python เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม OK ของกล่อง Upload Successful เลข 5 ป้าย SIM PLC จำลองในไฟล์" width="560">
 
-  *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น*
+  *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น ภาพลิงก์ถ่ายจากหน้าสไลด์ ในใบงานกดลิงก์ในขั้นได้เลย*
 
-  - **ขั้น 1** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (การ์ดตัวอย่างเปิดในแท็บใหม่)
+  - **ขั้น 1** ใน **Chrome** ในใบงานนี้ กดลิงก์ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (การ์ดตัวอย่างเปิดในแท็บใหม่)
   - **ขั้น 2** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
   - **ขั้น 3** ใน **BENTO IDE** บนซ้าย กด **Program to Device**
   - **ขั้น 4** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
@@ -268,11 +268,11 @@
 
   **ถ้าไม่เห็นแบบนี้:** ยังไม่ได้กด Program to Device หลังแก้บรรทัด 69 · บอร์ดมีปัญหา: **▶ Run on Emulator**
 
-  <img src="../../slides/img/steps/s07/s07-st-act2c.webp" alt="เลข 7 การ์ดตัวอย่างมอเตอร์ เลข 8 ปุ่ม Open in Python เลข 9 ปุ่ม Program to Device เลข 10 ปุ่ม OK ของกล่อง Upload Successful เลข 11 บรรทัด 79 current เลข 12 ช่องกระแส A บนจอ" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-act2c.webp" alt="เลข 7 ลิงก์ modbus-motor-faceplate บนหน้าสไลด์ เลข 8 ปุ่ม Open in Python เลข 9 ปุ่ม Program to Device เลข 10 ปุ่ม OK ของกล่อง Upload Successful เลข 11 บรรทัด 79 current เลข 12 ช่องกระแส A บนจอ" width="560">
 
-  *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น*
+  *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น ภาพลิงก์ถ่ายจากหน้าสไลด์ ในใบงานกดลิงก์ในขั้นได้เลย*
 
-  - **ขั้น 7** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) (การ์ดตัวอย่างเปิดในแท็บใหม่)
+  - **ขั้น 7** ใน **Chrome** ในใบงานนี้ กดลิงก์ [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate) (การ์ดตัวอย่างเปิดในแท็บใหม่)
   - **ขั้น 8** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
   - **ขั้น 9** ใน **BENTO IDE** บนซ้าย กด **Program to Device**
   - **ขั้น 10** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
@@ -301,11 +301,11 @@
 
   **ควรเห็น** แถบล่างของ IDE ขึ้น **PSoC Edge Eval Kit**
 
-  <img src="../../slides/img/steps/s07/s07-st-confirm.webp" alt="เลข 5 การ์ดตัวอย่าง เลข 6 ปุ่ม Open in Python เลข 7 ปุ่ม Connect เลข 8 แถว KitProg3 เลข 9 ปุ่ม Connect ในกล่อง" width="480">
+  <img src="../../slides/img/steps/s07/s07-st-confirm.webp" alt="เลข 5 ลิงก์ในขั้นบนหน้าสไลด์ เลข 6 ปุ่ม Open in Python เลข 7 ปุ่ม Connect เลข 8 แถว KitProg3 เลข 9 ปุ่ม Connect ในกล่อง" width="480">
 
-  *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น*
+  *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น ภาพลิงก์ถ่ายจากหน้าสไลด์ ในใบงานกดลิงก์ในขั้นได้เลย*
 
-  - **ขั้น 5** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`aiot-s04-13-confirm-before-acting`](https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting) (การ์ดตัวอย่างเปิดในแท็บใหม่)
+  - **ขั้น 5** ใน **Chrome** ในใบงานนี้ กดลิงก์ [`aiot-s04-13-confirm-before-acting`](https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting) (การ์ดตัวอย่างเปิดในแท็บใหม่)
   - **ขั้น 6** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
   - **ขั้น 7** ใน **BENTO IDE** มุมขวาบน กด **Connect**
   - **ขั้น 8** ใน **Chrome** กล่องเลือกพอร์ต คลิกแถว **KitProg3**
@@ -363,14 +363,14 @@
 
   **(1/8) เลือก Eva Kit แล้วคัดลอกไฟล์**
 
-  <img src="../../slides/img/steps/s07/s07-st-eva1.webp" alt="เลข 1 ปุ่ม Welcome เลข 2 การ์ด PSoC Edge Eval Kit เลข 3 ปุ่มกากบาท เลข 4 ชื่อไฟล์บนหน้าที่เปิดจากลิงก์ เลข 5 ไอคอน Copy raw file" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-eva1.webp" alt="เลข 1 ปุ่ม Welcome เลข 2 การ์ด PSoC Edge Eval Kit เลข 3 ปุ่มกากบาท เลข 4 ลิงก์ eva_field_node.py บนหน้าสไลด์ เลข 5 ไอคอน Copy raw file" width="560">
 
-  *ภาพจาก BENTO IDE และหน้าไฟล์บน GitHub เลขในภาพตรงกับขั้น*
+  *ภาพจาก BENTO IDE และหน้าไฟล์บน GitHub เลขในภาพตรงกับขั้น ภาพลิงก์ถ่ายจากหน้าสไลด์ ในใบงานกดลิงก์ในขั้นได้เลย*
 
   - **ขั้น 1** ใน **BENTO IDE** แถบบนสุด กด **Welcome**
   - **ขั้น 2** ใน **BENTO IDE** กดการ์ด **PSoC Edge Eval Kit**
   - **ขั้น 3** ใน **BENTO IDE** มุมขวาบนของหน้าต่าง กด ✕
-  - **ขั้น 4** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`eva_field_node.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py) (หน้าไฟล์เปิดในแท็บใหม่)
+  - **ขั้น 4** ใน **Chrome** ในใบงานนี้ กดลิงก์ [`eva_field_node.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py) (หน้าไฟล์เปิดในแท็บใหม่)
   - **ขั้น 5** ใน **Chrome** หน้าไฟล์ แถบเหนือโค้ดด้านขวา กดไอคอน **Copy raw file**
 
   **ควรเห็น** แถบล่างของ IDE ขึ้น PSoC Edge Eval Kit
@@ -429,11 +429,11 @@
 
   **ก่อนเริ่ม** Eva ขึ้น **LIVE** แล้ว อย่าปิดแท็บ Eva
 
-  <img src="../../slides/img/steps/s07/s07-st-ret1.webp" alt="เลข 1 หน้า BENTO IDE ในแท็บใหม่ เลข 2 ปุ่ม Welcome เลข 3 ช่อง Search boards เลข 4 การ์ด BENTO RPi reTerminal เลข 5 ปุ่มกากบาท ล่างสุดคือแถบล่างของแท็บ Eva และแท็บ reTerminal" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-ret1.webp" alt="เลข 1 ลิงก์ BENTO IDE บนหน้าสไลด์ เลข 2 ปุ่ม Welcome เลข 3 ช่อง Search boards เลข 4 การ์ด BENTO RPi reTerminal เลข 5 ปุ่มกากบาท ล่างสุดคือแถบล่างของแท็บ Eva และแท็บ reTerminal" width="560">
 
-  *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น*
+  *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น ภาพลิงก์ถ่ายจากหน้าสไลด์ ในใบงานกดลิงก์ในขั้นได้เลย*
 
-  - **ขั้น 1** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [BENTO IDE](https://ide.bentoedge.com/) (เปิดแท็บใหม่ คือแท็บ reTerminal)
+  - **ขั้น 1** ใน **Chrome** ในใบงานนี้ กดลิงก์ [BENTO IDE](https://ide.bentoedge.com/) (เปิดแท็บใหม่ คือแท็บ reTerminal)
   - **ขั้น 2** ใน **BENTO IDE** แท็บ **reTerminal** แถบบนสุด กด **Welcome**
   - **ขั้น 3** ใน **BENTO IDE** แท็บ **reTerminal** ช่อง **Search boards...** พิมพ์ reTerminal
   - **ขั้น 4** ใน **BENTO IDE** แท็บ **reTerminal** กดการ์ด **BENTO RPi (reTerminal)**
@@ -443,11 +443,11 @@
 
   **(6/8) วางไฟล์ reTerminal แล้วตั้งเลขโต๊ะ**
 
-  <img src="../../slides/img/steps/s07/s07-st-ret2.webp" alt="เลข 1 ชื่อไฟล์บนหน้าที่เปิดจากลิงก์ เลข 2 ไอคอน Copy raw file เลข 3 แถบล่างของแท็บ reTerminal เลข 4 เลือกโค้ดทั้งหมด เลข 5 บรรทัด 1 เป็นชื่อไฟล์ เลข 6 บรรทัด 30 DESK" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-ret2.webp" alt="เลข 1 ลิงก์ reterminal_panel.py บนหน้าสไลด์ เลข 2 ไอคอน Copy raw file เลข 3 แถบล่างของแท็บ reTerminal เลข 4 เลือกโค้ดทั้งหมด เลข 5 บรรทัด 1 เป็นชื่อไฟล์ เลข 6 บรรทัด 30 DESK" width="560">
 
-  *ภาพจาก BENTO IDE และหน้าไฟล์บน GitHub เลขในภาพตรงกับขั้น*
+  *ภาพจาก BENTO IDE และหน้าไฟล์บน GitHub เลขในภาพตรงกับขั้น ภาพลิงก์ถ่ายจากหน้าสไลด์ ในใบงานกดลิงก์ในขั้นได้เลย*
 
-  - **ขั้น 1** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`reterminal_panel.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py)
+  - **ขั้น 1** ใน **Chrome** ในใบงานนี้ กดลิงก์ [`reterminal_panel.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py)
   - **ขั้น 2** ใน **Chrome** หน้าไฟล์ แถบเหนือโค้ดด้านขวา กดไอคอน **Copy raw file**
   - **ขั้น 3** ใน **Chrome** คลิกแท็บ reTerminal (แถบล่างขึ้น BENTO RPi (reTerminal))
   - **ขั้น 4** ใน **BENTO IDE** แท็บ **reTerminal** คลิกในช่องโค้ด กด Ctrl+A (Mac ⌘A)
@@ -655,11 +655,11 @@
 
     **ฝั่ง reTerminal**
 
-    <img src="../../slides/img/steps/s07/s07-st-mb3.webp" alt="เลข 1 การ์ดตัวอย่าง เลข 2 ปุ่ม Open in Python เลข 3 IP เครื่องนี้ในแผงต่อบอร์ด เลข 4 บรรทัด 1 SCENE_IP เลข 5 ช่อง Modbus TCP เลข 6 บรรทัด 5 PLC_PORT" width="560">
+    <img src="../../slides/img/steps/s07/s07-st-mb3.webp" alt="เลข 1 ลิงก์ในขั้นบนหน้าสไลด์ เลข 2 ปุ่ม Open in Python เลข 3 IP เครื่องนี้ในแผงต่อบอร์ด เลข 4 บรรทัด 1 SCENE_IP เลข 5 ช่อง Modbus TCP เลข 6 บรรทัด 5 PLC_PORT" width="560">
 
-    *ภาพจาก BENTO IDE และ BENTO Scene เลข IP และพอร์ตของคุณจะต่างไป*
+    *ภาพจาก BENTO IDE และ BENTO Scene เลข IP และพอร์ตของคุณจะต่างไป ภาพลิงก์ถ่ายจากหน้าสไลด์ ในใบงานกดลิงก์ในขั้นได้เลย*
 
-    - **ขั้น 1** ใน **Chrome** หน้าสไลด์นี้ กดลิงก์ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (การ์ดตัวอย่างเปิดในแท็บใหม่)
+    - **ขั้น 1** ใน **Chrome** ในใบงานนี้ กดลิงก์ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (การ์ดตัวอย่างเปิดในแท็บใหม่)
     - **ขั้น 2** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
     - **ขั้น 3** ใน **BENTO Scene** แผง **ต่อบอร์ด** อ่านเลขใต้ **IP เครื่องนี้**
     - **ขั้น 4** ใน **BENTO IDE** บรรทัด 1 `SCENE_IP` พิมพ์เลข IP จากขั้น 3

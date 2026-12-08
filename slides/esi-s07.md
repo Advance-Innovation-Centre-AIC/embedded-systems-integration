@@ -362,7 +362,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-reg.webp" alt="เลข 5 การ์ดตัวอย่างที่เปิดจากลิงก์ เลข 6 ปุ่ม Open in Python เลข 7 บรรทัด 1 SCENE_IP เลข 8 ปุ่ม Run on Emulator" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-reg.webp" alt="เลข 5 ลิงก์ในขั้นบนหน้าสไลด์ เลข 6 ปุ่ม Open in Python เลข 7 บรรทัด 1 SCENE_IP เลข 8 ปุ่ม Run on Emulator" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
@@ -419,7 +419,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-tankopen.webp" alt="เลข 1 การ์ดตัวอย่างสถานีสูบน้ำ เลข 2 ปุ่ม Open in Python เลข 3 ปุ่ม Program to Device เลข 4 การ์ด Program your BENTO RPi ช่องเลข PIN ถูกปิด" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-tankopen.webp" alt="เลข 1 ลิงก์ modbus-tank-pump บนหน้าสไลด์ เลข 2 ปุ่ม Open in Python เลข 3 ปุ่ม Program to Device เลข 4 การ์ด Program your BENTO RPi ช่องเลข PIN ถูกปิด" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO IDE เลข PIN ถูกปิดไว้</div>
 </div>
 <div>
@@ -523,7 +523,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-act1.webp" alt="เลข 1 การ์ดตัวอย่าง เลข 2 ปุ่ม Open in Python เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม OK ของกล่อง Upload Successful เลข 5 ป้าย SIM PLC จำลองในไฟล์" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-act1.webp" alt="เลข 1 ลิงก์ในขั้นบนหน้าสไลด์ เลข 2 ปุ่ม Open in Python เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม OK ของกล่อง Upload Successful เลข 5 ป้าย SIM PLC จำลองในไฟล์" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น</div>
 </div>
 <div>
@@ -622,7 +622,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-act2c.webp" alt="เลข 7 การ์ดตัวอย่างมอเตอร์ เลข 8 ปุ่ม Open in Python เลข 9 ปุ่ม Program to Device เลข 10 ปุ่ม OK ของกล่อง Upload Successful เลข 11 บรรทัด 79 current เลข 12 ช่องกระแส A บนจอ" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-act2c.webp" alt="เลข 7 ลิงก์ modbus-motor-faceplate บนหน้าสไลด์ เลข 8 ปุ่ม Open in Python เลข 9 ปุ่ม Program to Device เลข 10 ปุ่ม OK ของกล่อง Upload Successful เลข 11 บรรทัด 79 current เลข 12 ช่องกระแส A บนจอ" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น</div>
 </div>
 <div>
@@ -778,7 +778,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-confirm.webp" alt="เลข 5 การ์ดตัวอย่าง เลข 6 ปุ่ม Open in Python เลข 7 ปุ่ม Connect เลข 8 แถว KitProg3 เลข 9 ปุ่ม Connect ในกล่อง" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-confirm.webp" alt="เลข 5 ลิงก์ในขั้นบนหน้าสไลด์ เลข 6 ปุ่ม Open in Python เลข 7 ปุ่ม Connect เลข 8 แถว KitProg3 เลข 9 ปุ่ม Connect ในกล่อง" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
@@ -914,7 +914,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-mb3.webp" alt="เลข 1 การ์ดตัวอย่าง เลข 2 ปุ่ม Open in Python เลข 3 IP เครื่องนี้ในแผงต่อบอร์ด เลข 4 บรรทัด 1 SCENE_IP เลข 5 ช่อง Modbus TCP เลข 6 บรรทัด 5 PLC_PORT" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-mb3.webp" alt="เลข 1 ลิงก์ในขั้นบนหน้าสไลด์ เลข 2 ปุ่ม Open in Python เลข 3 IP เครื่องนี้ในแผงต่อบอร์ด เลข 4 บรรทัด 1 SCENE_IP เลข 5 ช่อง Modbus TCP เลข 6 บรรทัด 5 PLC_PORT" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Scene เลข IP และพอร์ตของคุณจะต่างไป</div>
 </div>
 <div>
@@ -973,7 +973,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-eva1.webp" alt="เลข 1 ปุ่ม Welcome เลข 2 การ์ด PSoC Edge Eval Kit เลข 3 ปุ่มกากบาท เลข 4 ชื่อไฟล์บนหน้าที่เปิดจากลิงก์ เลข 5 ไอคอน Copy raw file" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-eva1.webp" alt="เลข 1 ปุ่ม Welcome เลข 2 การ์ด PSoC Edge Eval Kit เลข 3 ปุ่มกากบาท เลข 4 ลิงก์ eva_field_node.py บนหน้าสไลด์ เลข 5 ไอคอน Copy raw file" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO IDE และหน้าไฟล์บน GitHub เลขในภาพตรงกับขั้น</div>
 </div>
 <div>
@@ -1062,7 +1062,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-ret1.webp" alt="เลข 1 หน้า BENTO IDE ในแท็บใหม่ เลข 2 ปุ่ม Welcome เลข 3 ช่อง Search boards เลข 4 การ์ด BENTO RPi reTerminal เลข 5 ปุ่มกากบาท ล่างสุดคือแถบล่างของแท็บ Eva และแท็บ reTerminal" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-ret1.webp" alt="เลข 1 ลิงก์ BENTO IDE บนหน้าสไลด์ เลข 2 ปุ่ม Welcome เลข 3 ช่อง Search boards เลข 4 การ์ด BENTO RPi reTerminal เลข 5 ปุ่มกากบาท ล่างสุดคือแถบล่างของแท็บ Eva และแท็บ reTerminal" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
@@ -1084,7 +1084,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-ret2.webp" alt="เลข 1 ชื่อไฟล์บนหน้าที่เปิดจากลิงก์ เลข 2 ไอคอน Copy raw file เลข 3 แถบล่างของแท็บ reTerminal เลข 4 เลือกโค้ดทั้งหมด เลข 5 บรรทัด 1 เป็นชื่อไฟล์ เลข 6 บรรทัด 30 DESK" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-ret2.webp" alt="เลข 1 ลิงก์ reterminal_panel.py บนหน้าสไลด์ เลข 2 ไอคอน Copy raw file เลข 3 แถบล่างของแท็บ reTerminal เลข 4 เลือกโค้ดทั้งหมด เลข 5 บรรทัด 1 เป็นชื่อไฟล์ เลข 6 บรรทัด 30 DESK" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO IDE และหน้าไฟล์บน GitHub เลขในภาพตรงกับขั้น</div>
 </div>
 <div>
