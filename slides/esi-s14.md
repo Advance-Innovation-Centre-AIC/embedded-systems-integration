@@ -214,7 +214,7 @@ Embedded Systems Integration คาบ 14 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene ทุกกิจกรรมลงมือบน Eva Kit และ reTerminal ของเราเอง บอร์ดมีปัญหา: Run on Emulator ใบงาน sessions/s14-hardening/README.md</div>
+<div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene ทุกกิจกรรมลงมือบน Eva Kit และ reTerminal ของเราเอง ใบงาน sessions/s14-hardening/README.md</div>
 
 ---
 

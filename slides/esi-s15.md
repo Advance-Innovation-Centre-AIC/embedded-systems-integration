@@ -654,7 +654,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 </div>
 <div>
 <div class="shot"><img src="img/course/s14-sim-fallback.webp" alt="BENTO IDE ไฟล์ reTerminal เลข 1 บรรทัด BROKER และ PLC_HOST เป็นค่าว่าง เลข 2 ปุ่ม Run on Emulator เลข 3 ป้าย SIM Set SCENE_IP first บนจอจำลองที่ยังวิ่ง" style="max-height:230px"></div>
-<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator บอร์ด BENTO RPi (reTerminal) บอร์ดมีปัญหา: ถ่ายตอนกด Run on Emulator ลงบอร์ดจริงด้วย Program to Device ป้าย SIM ขึ้นเหมือนกัน เลขตรงกับแถว Wi-Fi ห้องล่ม ภาพเป็นไฟล์ตัวอย่างอื่น ในไฟล์ของเราบรรทัด BROKER อาจไม่ใช่บรรทัด 1</div>
+<div class="credit">ภาพจาก BENTO Emulator บอร์ด BENTO RPi (reTerminal) บนบอร์ดจริงป้าย SIM ขึ้นเหมือนกัน เลขตรงกับแถว Wi-Fi ห้องล่ม ภาพเป็นไฟล์ตัวอย่างอื่น ในไฟล์ของเราบรรทัด BROKER อาจไม่ใช่บรรทัด 1</div>
 <div class="duo" style="gap:8px">
 <figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอขึ้นป้าย SIM NO BROKER" style="max-height:90px"><figcaption>ป้าย SIM สีเหลือง <code>hmi-security-scene-basic</code></figcaption></figure>
 <figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ถอยห่างแล้วรีเซ็ต" style="max-height:90px"><figcaption>broker กลับมา ต่อใหม่เอง <code>aiot-s12-03-reconnect-backoff</code></figcaption></figure>
