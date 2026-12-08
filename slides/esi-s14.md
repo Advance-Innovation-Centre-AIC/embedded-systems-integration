@@ -181,9 +181,9 @@ Embedded Systems Integration คาบ 14 / 15
 
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
 |---|---|---|
-| <img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอ Emulator ของ aiot-s12-03 ป้ายสายตอนนี้ ครั้งถัดไปรออีก และกราฟขั้นบันได" style="height:40px;filter:none"> | **ปูพื้น 3 ภาพ: ถอยห่าง heartbeat และจอรอดเน็ตหลุด** <code>aiot-s12-03-reconnect-backoff</code> <code>aiot-s12-05-hmi-survives-offline</code> | สถานีวัดที่เน็ตหลุดกลางคืน ต้องต่อกลับเองก่อนเช้า |
-| <img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="จอ Emulator ของ aiot-s10-07 รายการขั้นเป็นสีเขียว" style="height:40px;filter:none"> | **กิจกรรม 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร** <code>aiot-s10-07-disconnect-frees-id</code> | มิเตอร์ไฟสองตัวใช้เลขที่อยู่เดียวกันบน RS-485 ได้ค่าผิดที่ดูเหมือนถูก |
-| <img src="img/course/s13-backoff-emu.webp" alt="จอ Emulator ของ aiot-s12-03 ป้าย offline ครั้งถัดไปรออีก 32000 ms" style="height:40px;filter:none"> | **กิจกรรม 2 ทำให้ Eva Kit ต่อใหม่เองแบบถอยห่าง** <code>aiot-s12-03-reconnect-backoff</code> | อุปกรณ์ที่กลับมาหลังเน็ตหลุด ต้องรอแล้วค่อยต่อ ไม่รัวใส่ broker |
+| <img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอ Emulator ของ aiot-s12-03 ป้ายสายตอนนี้ ครั้งถัดไปรออีก และกราฟขั้นบันได" style="height:100px;filter:none"> | **ปูพื้น 3 ภาพ: ถอยห่าง heartbeat และจอรอดเน็ตหลุด** <code>aiot-s12-03-reconnect-backoff</code> <code>aiot-s12-05-hmi-survives-offline</code> | สถานีวัดที่เน็ตหลุดกลางคืน ต้องต่อกลับเองก่อนเช้า |
+| <img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="จอ Emulator ของ aiot-s10-07 รายการขั้นเป็นสีเขียว" style="height:100px;filter:none"> | **กิจกรรม 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร** <code>aiot-s10-07-disconnect-frees-id</code> | มิเตอร์ไฟสองตัวใช้เลขที่อยู่เดียวกันบน RS-485 ได้ค่าผิดที่ดูเหมือนถูก |
+| <img src="img/course/s13-backoff-emu.webp" alt="จอ Emulator ของ aiot-s12-03 ป้าย offline ครั้งถัดไปรออีก 32000 ms" style="height:100px;filter:none"> | **กิจกรรม 2 ทำให้ Eva Kit ต่อใหม่เองแบบถอยห่าง** <code>aiot-s12-03-reconnect-backoff</code> | อุปกรณ์ที่กลับมาหลังเน็ตหลุด ต้องรอแล้วค่อยต่อ ไม่รัวใส่ broker |
 
 </div>
 
@@ -195,9 +195,9 @@ Embedded Systems Integration คาบ 14 / 15
 
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
 |---|---|---|
-| <img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอ Emulator ของ aiot-s12-05 สไลเดอร์ ป้าย net และตัวนับส่งไม่ออก" style="height:40px;filter:none"> | **กิจกรรม 3 ส่ง heartbeat และทำให้จอรอดเน็ตหลุด** <code>aiot-s12-04-heartbeat-and-alert</code> <code>aiot-s12-05-hmi-survives-offline</code> | คนหน้างานต้องรู้ว่าตัวเลขบนจอสดหรือค้าง |
-| <img src="img/guide/tls_boards.webp" alt="แผงต่อบอร์ดของ Scene บอร์ด tls-watch มีป้าย TLS" style="height:40px;filter:none"> | **กิจกรรม 4 ปิดช่องทางให้ปลอดภัย 4 ชั้น** <code>aiot-s11-07-real-reading-over-tls</code> (Eva Kit เท่านั้น) | กันคนกลางอ่านค่าที่ส่ง และตรวจจอก่อนส่งมอบ |
-| <img src="img/course/myscene-s14-failsafe.webp" alt="แผง OUTLINE คลิก on_fail_safe_soil และการ์ดภารกิจของ Scene 0.6.9" style="height:40px;filter:none"> | **ทำภารกิจที่เริ่มด้วยของพัง** <code>fail_safe_soil</code> <code>plc_offline</code> <code>meter_comm</code> <code>oee_unknown</code> (แต่ละข้อ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตามตัวอย่างในตารางกลุ่ม) | ของเงียบหรือพังต้องเตือนหรือหยุดงาน ไม่ใช่โชว์ 0 หรือปกติ |
+| <img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอ Emulator ของ aiot-s12-05 สไลเดอร์ ป้าย net และตัวนับส่งไม่ออก" style="height:100px;filter:none"> | **กิจกรรม 3 ส่ง heartbeat และทำให้จอรอดเน็ตหลุด** <code>aiot-s12-04-heartbeat-and-alert</code> <code>aiot-s12-05-hmi-survives-offline</code> | คนหน้างานต้องรู้ว่าตัวเลขบนจอสดหรือค้าง |
+| <img src="img/guide/tls_boards.webp" alt="แผงต่อบอร์ดของ Scene บอร์ด tls-watch มีป้าย TLS" style="height:100px;filter:none"> | **กิจกรรม 4 ปิดช่องทางให้ปลอดภัย 4 ชั้น** <code>aiot-s11-07-real-reading-over-tls</code> (Eva Kit เท่านั้น) | กันคนกลางอ่านค่าที่ส่ง และตรวจจอก่อนส่งมอบ |
+| <img src="img/course/myscene-s14-failsafe.webp" alt="แผง OUTLINE คลิก on_fail_safe_soil และการ์ดภารกิจของ Scene 0.6.9" style="height:100px;filter:none"> | **ทำภารกิจที่เริ่มด้วยของพัง** <code>fail_safe_soil</code> <code>plc_offline</code> <code>meter_comm</code> <code>oee_unknown</code> (แต่ละข้อ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตามตัวอย่างในตารางกลุ่ม) | ของเงียบหรือพังต้องเตือนหรือหยุดงาน ไม่ใช่โชว์ 0 หรือปกติ |
 
 </div>
 
@@ -219,6 +219,8 @@ Embedded Systems Integration คาบ 14 / 15
 
 <div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene ทุกกิจกรรมลงมือบน Eva Kit และ reTerminal ของเราเอง ใบงาน sessions/s14-hardening/README.md</div>
 
+<!-- nopic-ok: หน้าเส้นเวลาของคาบ ไม่มีภาพจับจากจอที่ตรงกับตารางเวลา -->
+
 ---
 
 ## ด่านของคาบ: โค้ชติ๊ก 3 ข้อ
@@ -234,6 +236,8 @@ Embedded Systems Integration คาบ 14 / 15
 <div class="coach"><b>ติดเกิน 5 นาที</b> ① อ่านกล่อง "ถ้าไม่เห็นแบบนี้" ท้ายหน้า ② ถามเพื่อนข้าง ๆ ③ ยกมือเรียกโค้ช<br><b>ผ่าน</b> ดูจากสิ่งที่โค้ชเห็นบนจอ ข้อไหนยังไม่ผ่าน โค้ชเขียน "ไปต่อ 1 ข้อ" ให้หนึ่งบรรทัด<br>ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
 <div class="tip"><b>แฟ้มหลักฐานของคาบนี้ 3 ชิ้น:</b> ตารางชื่อ 3 ชิ้น ภาพจอตอนส่งไม่ออกหรือ "Eva: ข้อมูลขาด" และผลตรวจ 13 ข้อพร้อมคลิปสำรอง (ปิดชื่อบอร์ดและ IP ด้วยกล่องทึบ)</div>
+
+<div class="shot"><img src="img/steps/s14/s14-crop-backoff-labels.webp" alt="ป้าย สายตอนนี้ ครั้งถัดไปรออีก และ ลองมาแล้ว บนจอ Emulator ของ aiot-s12-03" style="max-height:100px"></div>
 
 ---
 
@@ -281,6 +285,8 @@ Embedded Systems Integration คาบ 14 / 15
 
 <div class="credit">แผนภาพของคอร์ส ตัวอย่างคาบ 12 ชุดนี้ต่อโบรกเกอร์ห้องเรียน ไม่ใช่ Scene ถ้ายังไม่ใส่บัญชีจะต่อไม่ได้ จึงเห็นอาการเน็ตหลุดโดยไม่ต้องถอดอะไร ส่วน Eva Kit ของเราเองใน Wi-Fi เดียวกัน ให้ถอดปลั๊กเราเตอร์ดูเอง</div>
 
+<!-- nopic-ok: แผนภาพสายโซ่ของวันนี้เป็นภาพวาดของคอร์ส ไม่มีภาพจับจากจอที่ตรงกับทั้งสาย -->
+
 ---
 
 <!-- _class: sec -->
@@ -300,6 +306,9 @@ Embedded Systems Integration คาบ 14 / 15
 <p style="font-size:.8em;margin-top:.5em">สามภาพรวมราว 15 นาที แล้วเริ่มกิจกรรม 1 ทันที เรื่องรับทราบกับเรื่องภาพบนจอมีหน้าลองเล่นสั้น ๆ ก่อนกิจกรรมที่ใช้ วิดีโอ 3 เรื่องอยู่ในหน้าการบ้าน</p>
 </div>
 
+<div class="shot"><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอ Emulator ของ aiot-s12-03 ป้ายสายตอนนี้ ครั้งถัดไปรออีก และกราฟขั้นบันได" style="max-height:130px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง aiot-s12-03-reconnect-backoff</div>
+
 ---
 
 <!-- _class: sec -->
@@ -314,6 +323,9 @@ Embedded Systems Integration คาบ 14 / 15
 <tr><td><b>3 จอรอดเน็ตหลุด</b></td><td>ชี้แผนภาพสองแกน ถามห้องว่า "จอโชว์ -19 °C เฉย ๆ ตอนเน็ตหลุด คนหน้างานเข้าใจว่าอะไร"</td><td>เปิด <code>aiot-s12-05-hmi-survives-offline</code> กด Program to Device ลง Eva Kit ลากสไลเดอร์บนจอ ดูค่าบนจอเปลี่ยนทันที ส่วน ส่งไม่ออก ไต่ขึ้น (บอร์ดมีปัญหา: Run on Emulator)</td><td>จอหน้างานใช้ได้ต่อตอนเน็ตหลุด และบอกว่าค่านี้ค้างมานานเท่าไร</td></tr>
 </tbody></table>
 </div>
+
+<div class="duo"><figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="จอ Emulator ของ aiot-s12-04 ตัวนับ beat กับ alert" style="max-height:120px"><figcaption>ภาพ 2 heartbeat กับ alert</figcaption></figure><figure><img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอ Emulator ของ aiot-s12-05 ป้าย net และตัวนับส่งไม่ออก" style="max-height:120px"><figcaption>ภาพ 3 จอรอดเน็ตหลุด</figcaption></figure></div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
 
 ---
 
@@ -347,6 +359,9 @@ Embedded Systems Integration คาบ 14 / 15
 <div class="warn">กับดักข้อ 1: ถ้า<b>ลืมรีเซ็ต</b> หลุดครั้งหน้าจะเริ่มที่เพดานเลย<br>กับดักข้อ 2: ถ้า<b>ไม่ถอยห่าง</b> บอร์ด 13 ตัวจะรัว broker พร้อมกันตอน Scene เพิ่งเปิด</div>
 
 <div class="credit">ตัวเลขตามตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff" target="_blank">aiot-s12-03-reconnect-backoff</a> เพดานตั้งเองตามที่ผู้ใช้รอได้</div>
+
+<div class="shot"><img src="img/steps/s14/s14-crop-backoff-graph.webp" alt="กราฟขั้นบันไดของระยะรอบนจอ Emulator ของ aiot-s12-03" style="max-height:110px"></div>
+<div class="credit">ภาพจาก BENTO Emulator (ตัดมาจากภาพกิจกรรม 2)</div>
 
 ---
 
@@ -423,6 +438,8 @@ Embedded Systems Integration คาบ 14 / 15
 
 <div class="budget"><span>เซฟสำเนาที่รันได้ <b>ก่อนแก้</b></span><span>Eva Kit ผ่าน <b>งานรวมคาบ 5</b> แล้ว</span><span>Scene รุ่นเดียวกับ <b>Demo Day</b></span><span>ก่อนพัก <b>จดว่าผ่านกี่กิจกรรม</b></span></div>
 
+<!-- nopic-ok: หน้าแบ่งช่วงของคาบ เป็นลูกศรลำดับกิจกรรม ไม่มีภาพจับจากจอ -->
+
 ---
 
 ## กิจกรรม 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร
@@ -463,6 +480,9 @@ Embedded Systems Integration คาบ 14 / 15
 <div class="see"><b>ควรเห็น</b> ใส่บัญชีแล้วขึ้น "ชื่อ … ว่างทันทีหลังบอกลา" และ "publish ตอนไม่ได้ต่อ = OSError ไม่ใช่ False" ไม่ใส่: ขั้น 1 "ต่อ broker ไม่ได้" แล้วหยุด (ปกติ)</div>
 </div>
 
+<div class="shot"><img src="img/steps/s14/s14-crop-tls-board-list.webp" alt="รายการ บอร์ดที่ต่ออยู่ ใน Scene มีชื่อบอร์ดเดียว (ที่อยู่ปิดด้วยกล่องทึบ)" style="max-height:100px"></div>
+<div class="credit">ภาพจาก BENTO Scene แผงต่อบอร์ด ใช้บอร์ดตัวอย่าง tls-watch เป็นตัวแทน ชื่อบอร์ดของเราจะขึ้นตรงนี้ ที่อยู่ปิดด้วยกล่องทึบ</div>
+
 ---
 
 ## กิจกรรม 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร (ต่อ ผ่านเมื่อ)
@@ -470,6 +490,17 @@ Embedded Systems Integration คาบ 14 / 15
 <div class="boss"><b>ผ่านเมื่อ</b> ตารางชื่อไม่ซ้ำกัน โค้ดไม่มีรหัสผ่าน และบอกเพื่อนได้ว่าทำไมต้องเรียก <code>mqtt.disconnect()</code></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ต่อติดแล้วหลุดสลับกัน แปลว่า client id ซ้ำ บอร์ดที่จับคู่ต้องต่อด้วย <code>client_id=None</code> ชื่อที่จับคู่ซ้ำเพื่อน ให้จับคู่ใหม่ด้วยเลขโต๊ะตัวเอง<br><b>บอร์ดมีปัญหา:</b> Run on Emulator แล้วอ่านโค้ดของตัวอย่าง บรรทัด 23 <code>CLIENT_ID</code> ตัวเดียวทั้งสองรอบ กับบรรทัด 124 ต่อกลับด้วยชื่อเดิม ภารกิจ <code>meter_comm</code> (มิเตอร์ ID ซ้ำ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-building-scene-basic</code>) ทำในหน้า "ทำภารกิจที่เริ่มด้วยของพัง (สนามของฉัน)"</div>
+
+<div class="dots">
+
+① `result = mqtt.disconnect()` → แถว 3 บนจอขึ้นผลของการบอกลา และ is_connected เป็น False (ภาพ ①)
+② `mqtt.publish(TOPIC, json.dumps({"round": 3}))` → ส่งหลังตัด แถว 5 ขึ้น OSError ตามคาด (ภาพ ②)
+③ `CLIENT_ID = USERNAME + "-board"` → ต่อกลับด้วยชื่อเดิม ข้อความล่างบอกว่าใช้ client_id เดิมซ้ำสองรอบ (ภาพ ③)
+
+</div>
+
+<div class="shot"><img src="img/steps/s14/s14-crop-disconnect-steps.webp" alt="จอ Emulator ของ aiot-s10-07 มีเลข ① ที่แถว 3 disconnect เลข ② ที่แถว 5 OSError และเลข ③ ที่ข้อความ client_id เดิม" style="max-height:140px"></div>
+<div class="credit">ภาพจาก BENTO Emulator (ตัดมาจากภาพกิจกรรม 1) เลข ①–③ ตรงกับบรรทัดโค้ดด้านบน</div>
 
 ---
 
@@ -487,6 +518,13 @@ WAIT_MAX = 32000   # ใต้บรรทัด 117 เพดานของเ
 L["wait"] = min(L["wait"] * 2, WAIT_MAX)  # ใต้บรรทัด 258
 L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้วรีเซ็ต
 ```
+
+<div class="dots">
+
+② `backoff = min(backoff * 2, BACKOFF_MAX_MS)` → ป้าย ครั้งถัดไปรออีก (ms) คูณสองทุกครั้งที่ต่อไม่ติด จนชนเพดาน (ภาพ ②)
+③ `backoff = BACKOFF_START_MS` → ต่อได้แล้วระยะรอเริ่มนับ 2000 ใหม่ กราฟขั้นบันได (ภาพ ③) จึงเริ่มต้นใหม่
+
+</div>
 
 </div>
 <div>
@@ -513,6 +551,9 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้ายขึ้น online แปลว่าใส่บัญชีจริงไว้ ต่อได้จึงไม่ถอยห่าง ให้กลับเป็นตัวยึด (ห้ามเก็บรหัสผ่านลงไฟล์) เลขค้างที่เพดานแม้ต่อได้แล้ว แปลว่าลืมรีเซ็ต</div>
+
+<div class="shot"><img src="img/steps/s14/s14-crop-backoff-labels.webp" alt="ป้าย ครั้งถัดไปรออีก (ms) ก่อนแก้ ไต่ถึง 32000 ให้เทียบกับหลังแก้ที่หยุด 8000" style="max-height:100px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ก่อนแก้เพดาน หลังแก้ขั้น 3 เลขต้องหยุดที่ 8000</div>
 
 ---
 
@@ -547,6 +588,8 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ป้าย net ขึ้น online แปลว่าใส่บัญชีจริงไว้ ให้กลับเป็นตัวยึดบรรทัด 31–32 หา <code>machine.WDT</code> บน Eva Kit ไม่เจอ: เฟิร์มแวร์ไม่มี watchdog ให้โปรแกรมใช้ ให้เก็บเวลารอบล่าสุดของลูปหลักเอง</div>
+
+<div class="shot"><img src="img/steps/s14/s14-crop-offline-counter.webp" alt="จอ Emulator ของ aiot-s12-05 สไลเดอร์ยังลากได้ ป้าย net: offline ตัวนับส่งไม่ออก และเส้นกราฟสองเส้น" style="max-height:130px"></div>
 
 ---
 
@@ -613,6 +656,16 @@ net_icon.icon("cross")
 net_icon.color(0xE5484D)
 ```
 
+<div class="dots">
+
+① `icon_name = "check" if ok else "cross"` → แตะ 7.Status Icons เห็น check กับ cross (ภาพ ①)
+② `img.icon(name)` → แตะ 4.Switch Icons ภาพเดียวเปลี่ยนไอคอน (ภาพ ②)
+
+</div>
+
+<div class="shot"><img src="img/steps/s14/s14-crop-ui-image-menu.webp" alt="เมนูตัวอย่าง ui-image มีเลข ① ที่ปุ่ม 7.Status Icons และเลข ② ที่ปุ่ม 4.Switch Icons" style="max-height:130px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง ui-image</div>
+
 <div class="no" style="font-size:.66em">โมดูล <code>ui</code> ไม่มี style ไม่มีการเลือกฟอนต์ และไม่มี lv timer ภาพที่ใช้ได้คือไอคอนในตัวกับภาพ RGB565 ของเราเอง</div>
 </div>
 </div>
@@ -624,6 +677,9 @@ net_icon.color(0xE5484D)
 <div class="tip" style="font-size:.66em"><b>ลองต่อเอง</b> เปิด <a href="https://ide.bentoedge.com/?example=wref-picture" target="_blank"><code>wref-picture</code></a> แล้ว <b>Program to Device</b> ลง Eva Kit (บอร์ดมีปัญหา: <b>Run on Emulator</b>) ภาพสามใบ ใบกลางหมุน ใบขวาโตขึ้น จดว่า <code>ui.Picture</code> ทำอะไรได้ที่ <code>ui.Image</code> ทำไม่ได้</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีภาพเลย แปลว่าชื่อไอคอนสะกดผิด ชื่อที่มีจริงอยู่ที่หัวไฟล์ <code>ui-image</code> บรรทัด 11–13</div>
+
+<div class="shot"><img src="img/ex/wref-picture.webp" alt="จอ Emulator ของ wref-picture ภาพสามใบ ใบซ้ายอยู่นิ่ง ใบกลางหมุน ใบขวาย่อขยาย" style="max-height:130px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง wref-picture</div>
 
 ---
 
@@ -656,10 +712,10 @@ net_icon.color(0xE5484D)
 
 <div class="play" style="grid-template-columns:1fr 1.15fr">
 <div class="duo" style="gap:10px">
-<figure><img src="img/course/s14-security.webp" alt="หน้าความปลอดภัยของ Scene กลุ่มโหมด TLS ของโบรกเกอร์ ปิด TLS ฝั่งโบรกเกอร์ mTLS และปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่" style="max-height:150px"><figcaption><b>ขั้น 1</b> โหมด TLS ของโบรกเกอร์ (เลข ② ในภาพ)</figcaption></figure>
-<figure><img src="img/guide/tls_boards.webp" alt="ป้าย TLS ข้างชื่อบอร์ดในแผงต่อบอร์ด" style="max-height:150px"><figcaption><b>ขั้น 2</b> ป้าย TLS ข้างชื่อบอร์ด</figcaption></figure>
+<figure><img src="img/course/s14-security.webp" alt="หน้าความปลอดภัยของ Scene กลุ่มโหมด TLS ของโบรกเกอร์ ปิด TLS ฝั่งโบรกเกอร์ mTLS และปุ่มบันทึกและเริ่มโบรกเกอร์ใหม่" style="max-height:150px"><figcaption><b>ขั้น 1</b> โหมด TLS ของโบรกเกอร์ (กรอบ 2 สีน้ำเงิน)</figcaption></figure>
+<figure><img src="img/steps/s14/s14-crop-tls-board-mark.webp" alt="ป้าย TLS ข้างชื่อบอร์ดในแผงต่อบอร์ด มีเลข ① (ที่อยู่ปิดด้วยกล่องทึบ)" style="max-height:150px"><figcaption><b>ขั้น 2</b> ป้าย TLS ข้างชื่อบอร์ด ①</figcaption></figure>
 <figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอที่สั่งได้เรื่องเดียวคือรับทราบเตือน" style="max-height:150px"><figcaption><b>ขั้น 3</b> จอที่อ่านเป็นหลัก สั่งได้เรื่องเดียว</figcaption></figure>
-<figure><img src="img/guide/hmi_check_first.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน มี PASS และ FAIL" style="max-height:150px"><figcaption><b>ขั้น 4</b> รายงานตรวจ 13 ข้อ</figcaption></figure>
+<figure><img src="img/steps/s14/s14-crop-check-sec.webp" alt="รายงานตรวจ BENTO App ข้อ 7 PASS และข้อ 8 FAIL มีเลข ② ที่ข้อ 8" style="max-height:150px"><figcaption><b>ขั้น 4</b> รายงานตรวจ ②</figcaption></figure>
 </div>
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ถ้าเข้ารหัสช่องแล้ว คนที่ได้กุญแจของจอ reTerminal ไปจะสั่งอะไรได้บ้าง</div>
@@ -670,8 +726,17 @@ net_icon.color(0xE5484D)
 <li><span>ตรวจ 13 ข้อในหน้า "④ ตรวจ 13 ข้อ เฉพาะข้อที่เปลี่ยน" (ชั้น ③ แผงความปลอดภัย ทำแล้วในหน้า "รับทราบ ไม่เท่ากับ แก้")</span></li>
 </ol>
 <div class="boss"><b>ผ่านเมื่อ</b> ตารางครบ 4 แถว ผลตรวจข้อ 7 (ไม่มีรหัสผ่านในโค้ด) และข้อ 8 (มีบรรทัด <code># SECURITY:</code>) ไม่ FAIL และบอกได้ว่าป้ายเข้ารหัสสองแบบมาจากไหน</div>
+
+<div class="dots">
+
+① `lbl_tls.text("ช่องเข้ารหัสพร้อม - " + tesaiot.device_id())` → จอ Eva ขึ้นข้อความนี้ ดูคู่ป้าย TLS (ภาพ ①)
+② `# SECURITY:` → ข้อ 8 หาบรรทัดนี้ (ภาพ ②)
+
+
 </div>
 </div>
+</div>
+<!-- dense-ok: หน้ากิจกรรม 4 ขั้นมีภาพ 4 ใบกับกล่อง dots เกินเพดานราว 50 ตัวอักษร ตัดเนื้อสอนไม่ได้ -->
 
 ---
 
@@ -680,6 +745,9 @@ net_icon.color(0xE5484D)
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ขั้น 1 ไม่มีกลุ่มโหมด TLS ให้เลื่อนลงใต้กลุ่ม การเชื่อมต่อ ขั้น 2 ไม่มีป้าย TLS แปลว่าจับคู่ก่อนเปิดโหมด TLS ให้ถอนสิทธิ์แล้วจับคู่ใหม่ (คาบ 11 กิจกรรม 2) ขั้น 4 ข้อ 2 FAIL ดูกล่องท้ายหน้า ④</div>
 
 <div class="credit">ภาพจาก BENTO Scene และ BENTO Emulator คู่มือ BENTO Scene บทที่ 9 ตอนที่ 21 และ 44</div>
+
+<div class="shot"><img src="img/steps/s14/s14-crop-tls-mode.webp" alt="กลุ่ม โหมด TLS ของโบรกเกอร์ ในหน้าความปลอดภัยของ Scene มีตัวเลือก ปิด TLS ฝั่งโบรกเกอร์ และ mTLS" style="max-height:120px"></div>
+<div class="credit">ภาพจาก BENTO Scene หน้าความปลอดภัย ตัดเฉพาะกลุ่มโหมด TLS</div>
 
 ---
 
@@ -718,6 +786,9 @@ net_icon.color(0xE5484D)
 </div>
 </div>
 
+<div class="shot"><img src="img/steps/s14/s14-crop-ack-button.webp" alt="จอที่อ่านเป็นหลัก มีปุ่มเดียวที่สั่งได้คือ รับทราบเตือน" style="max-height:100px"></div>
+<div class="credit">ภาพจาก BENTO Emulator จอ hmi-elder-care-scene-basic ตัดเฉพาะปุ่มรับทราบเตือน</div>
+
 ---
 
 ## ④ ตรวจ 13 ข้อ เฉพาะข้อที่เปลี่ยน
@@ -726,7 +797,7 @@ net_icon.color(0xE5484D)
 <div>
 <div class="shot" style="margin:0 0 8px"><img src="img/course/s13-download-py.webp" alt="แถบเครื่องมือแถวที่สองของ BENTO IDE บอร์ด reTerminal: Program to Device, Install BENTO, ไอคอน Download .py เลข 1" style="max-height:80px"></div>
 <div class="duo">
-<figure><img src="img/guide/hmi_check_first.webp" alt="รายงานรอบแรก ยังไม่ผ่าน ข้อ 1 2 5 6 8 FAIL"><figcaption>รอบแรก: FAIL 5 ข้อ พร้อมบรรทัดที่พบ</figcaption></figure>
+<figure><img src="img/steps/s14/s14-crop-check-rows.webp" alt="รายงานรอบแรก มีเลข ① ที่ข้อ 2 FAIL และเลข ② ที่ข้อ 8 FAIL ส่วนข้อ 7 PASS"><figcaption>รอบแรก: FAIL 5 ข้อ พร้อมบรรทัดที่พบ </figcaption></figure>
 <figure><img src="img/guide/hmi_check_fixed.webp" alt="รายงานหลังแก้ข้อ 1 และ 5 เป็น PASS"><figcaption>หลังแก้ข้อ 1 กับ 5: PASS แล้ว เหลือ 2 6 8</figcaption></figure>
 </div>
 <div class="credit">บน: BENTO IDE เลข 1 ตรงกับขั้น 1 ล่าง: ภาพจาก BENTO Scene คู่มือ BENTO Scene ตอนที่ 21</div>
@@ -740,6 +811,13 @@ net_icon.color(0xE5484D)
 </ol>
 <div class="see"><b>ต้องผ่านแน่ ๆ</b> ข้อ 7 ไม่มีรหัสผ่านในโค้ด และข้อ 8 มีบรรทัด <code># SECURITY:</code> ข้อ 10–13 ดูตอนรันจริง ทำที่ Scene กับ IDE อย่างเดียว ไม่ใช้บอร์ด</div>
 </div>
+</div>
+
+<div class="dots">
+
+① `PREFIX + "<หัวข้อ>"` → ข้อ 2 FAIL หัวข้ออ่านจากโค้ดไม่ได้ (ภาพ ①)
+② `# SECURITY:` → ข้อ 8 FAIL ไม่มีบรรทัดนี้ (ภาพ ②)
+
 </div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ข้อ 2 FAIL แปลว่า topic ไม่ใช่ PREFIX + topic ที่ระบบมี หรือเปิดระบบผิดก่อนตรวจ หาปุ่ม Download .py ไม่เจอ อยู่ทางขวาของ Program to Device ถ้าแถบแคบเหลือแต่ไอคอนลูกศรลง</div>
@@ -771,6 +849,9 @@ net_icon.color(0xE5484D)
 </div>
 </div>
 
+<div class="shot"><img src="img/steps/s11/s11-live-4-mqtt-source-column.webp" alt="แผงข้อความ MQTT ใน Scene คอลัมน์ ที่มา แยก บอร์ด กับ Scene (จำลอง) พร้อมเลข ① ถึง ③" style="max-height:100px"></div>
+<div class="credit">ภาพจาก BENTO Scene แผงข้อความ MQTT คอลัมน์ที่มาบอกว่าค่ามาจากบอร์ดหรือจำลอง</div>
+
 ---
 
 ## ทำภารกิจที่เริ่มด้วยของพัง (สนามของฉัน)
@@ -796,6 +877,8 @@ net_icon.color(0xE5484D)
 
 <div class="tip" style="font-size:.7em">ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> ทั้งสี่ภารกิจ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (oee_unknown เป็นของตัว mid ซึ่งอ่านและรันใน Emulator เท่านั้น)</div>
 
+<div class="shot"><img src="img/steps/s14/s14-crop-mission-result.webp" alt="แผงภารกิจของ Scene ผ่าน ครบทุกข้อใน 18 วินาที ที่ความเร็ว x10" style="max-height:110px"></div>
+<div class="credit">ภาพจาก BENTO Scene แผงภารกิจ ผลของภารกิจ fail_safe_soil</div>
 
 ---
 
@@ -829,6 +912,9 @@ net_icon.color(0xE5484D)
 <div class="see" style="font-size:.66em"><b>ควรเห็น</b> การ์ดคำขอขึ้นใต้ <b>คำขอที่รออยู่</b> แล้วแถวขึ้นว่ายืนยันแล้ว (ผลบนจอโค้ชเฉลย) <b>บอร์ดมีปัญหา:</b> อ่านหน้า <b>การรับบอร์ดเข้าระบบ</b> ในภาพ ตอบว่าลายนิ้วมือต้องตรงกันเพื่ออะไร</div>
 <div class="warn" style="font-size:.62em"><code>mqtt.enrol()</code> ทำพร้อมผู้สอน ต่ออายุด้วย <code>renew=True</code> ได้ครั้งละหนึ่งต่อการรีเซ็ต (เฟิร์มแวร์ Eva Kit 1.13.0 ขึ้นไป) ใบรับรองบอกว่าบอร์ดไหนส่ง ไม่ได้บอกว่าเซนเซอร์วัดถูก Eva Kit เก็บกุญแจใน secure core (Cortex-M33) เสียบ OPTIGA™ Trust M shield เพิ่มได้ (แยกซื้อ) ห้ามปิด debug port ของบอร์ดห้อง (ย้อนกลับไม่ได้)</div>
 </div>
+
+<div class="shot"><img src="img/steps/s14/s14-crop-enrol-request.webp" alt="การ์ดคำขอรับบอร์ดเข้าระบบ มีลายนิ้วมือกุญแจ ระดับกุญแจ และปุ่ม รับเข้า กับ ไม่รับ" style="max-height:140px"></div>
+<div class="credit">ภาพจาก BENTO Scene หน้าการรับบอร์ดเข้าระบบ</div>
 
 ---
 
@@ -864,6 +950,9 @@ net_icon.color(0xE5484D)
 <div class="boss" style="color:#37474f;font-size:.66em"><b>ผ่านเมื่อ</b> สาธิตจบภายใน 5:00 ตอนของพัง จอบอกได้เองว่าพังตรงไหน กู้หรือข้ามได้ภายใน 30 วินาที และเปิดคลิปสำรองได้โดยไม่ใช้เน็ต</div>
 <div class="ifnot" style="font-size:.62em"><b>ถ้าไม่เห็นแบบนี้:</b> ของพังแล้วจอไม่บอกอะไร กลับไปกิจกรรม 3 ให้จอขึ้นว่าค่าค้าง <b>บอร์ดมีปัญหา:</b> Run on Emulator ใช้การ์ดปิด Scene <b>ซ้อมคนเดียว</b> ตั้งเวลาปลุกในมือถือไว้กลางการสาธิต เสียงดังเมื่อไรให้ปิด Scene เอง</div>
 
+<div class="shot"><img src="img/steps/s14/s14-crop-poor-screen.webp" alt="จอ Emulator ตอนเน็ตหลุดที่ไม่บอกอะไร ไม่มีป้ายสถานะเน็ตและไม่มีตัวนับ" style="max-height:110px"></div>
+<div class="credit">ภาพจาก BENTO Emulator จอแบบที่ไม่บอกว่าเน็ตหลุด เทียบกับจอที่บอกในหน้า จอแย่ vs จอดี</div>
+
 ---
 
 ## การ์ดเหตุขัดข้อง (โค้ชสุ่มหยิบ ไม่บอกก่อน)
@@ -893,6 +982,9 @@ net_icon.color(0xE5484D)
 <div class="card" style="background:#6a1b9a"><b>a2 ต่อใหม่แบบถอยห่าง</b>ทำไมรอนานขึ้นทีละเท่าแทนการต่อรัว ตั้งเพดานจากอะไร และทำไมต้องรีเซ็ตระยะห่างเมื่อต่อได้แล้ว<span class="where">อ่านที่ สไลด์ "ต่อใหม่แบบถอยห่าง: รอนานขึ้นทีละเท่า ต่อได้แล้วรีเซ็ต" และ <code>aiot-s12-03-reconnect-backoff</code></span></div>
 </div>
 
+<div class="duo"><figure><img src="img/ex/aiot-s10-07-disconnect-frees-id.webp" alt="จอ Emulator ของ aiot-s10-07" style="max-height:110px"><figcaption>a1 ชื่อซ้ำ</figcaption></figure><figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="จอ Emulator ของ aiot-s12-03" style="max-height:110px"><figcaption>a2 ถอยห่าง</figcaption></figure></div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
+
 ---
 
 ## คลิปประจำสัปดาห์ที่ 14: คลิปความรู้ (ต่อ หัวข้อ a3–a4)
@@ -903,6 +995,8 @@ net_icon.color(0xE5484D)
 </div>
 
 <div class="tip"><b>เล่า 3 เรื่อง</b> ① มันคืออะไร ② มีประโยชน์อย่างไร ③ เทคนิคง่าย ๆ ที่ช่วยให้เข้าใจ เช่น เปรียบเทียบกับของใกล้ตัว<br>ห้ามมีรหัส Wi-Fi รหัสผ่าน หรือข้อมูลส่วนตัวของคนอื่น <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
+
+<div class="duo"><figure><img src="img/ex/aiot-s12-04-heartbeat-and-alert.webp" alt="จอ Emulator ของ aiot-s12-04" style="max-height:110px"><figcaption>a3 heartbeat กับ alert</figcaption></figure><figure><img src="img/steps/s14/s14-crop-tls-board-list.webp" alt="ป้าย TLS ข้างชื่อบอร์ดใน Scene" style="max-height:100px"><figcaption>a4 ป้าย TLS</figcaption></figure></div>
 
 ---
 
@@ -931,6 +1025,8 @@ net_icon.color(0xE5484D)
 <!-- /video:VbMKRb6SmX8 -->
 </div>
 
+<!-- nopic-ok: หน้าการบ้านวิดีโอ YouTube ฝังจากเว็บ ไม่มีภาพจับจากระบบของเรา -->
+
 ---
 
 ## การบ้าน: ดูวิดีโอ 3 เรื่อง แล้วตอบเรื่องละ 1 ข้อ (ต่อ เรื่องที่ 3)
@@ -950,6 +1046,8 @@ net_icon.color(0xE5484D)
 <div class="dt" style="font-size:.66em"><b>Design Thinking: Test รอบ 2</b> ตอนซ้อมเหตุขัดข้อง ถามตัวเองว่า "ตอนเน็ตหลุด ผู้ใช้ของเรารู้ไหมว่าค่าบนจอยังเชื่อได้" ใช้ใบงาน <code>dt-5-test_th.md</code></div>
 
 <div class="clip" style="font-size:.66em"><b>คลิปประจำสัปดาห์:</b> ทำคลิปตามโจทย์ในหน้า "คลิปประจำสัปดาห์ที่ 14: คลิปความรู้" ส่งที่ space.bentoedge.com ก่อนคาบ 15</div>
+
+<!-- nopic-ok: หน้าการบ้านวิดีโอ YouTube ต่อจากหน้าก่อน ไม่มีภาพจับจากระบบของเรา -->
 
 ---
 
@@ -971,3 +1069,5 @@ net_icon.color(0xE5484D)
 <div class="lead" style="font-size:.8em">สถานะ 3 บรรทัด ส่งให้ทีมและโค้ช: <b>ทำแล้ว</b> 1 บรรทัด <b>ติดอยู่</b> 1 บรรทัด <b>ต่อไป</b> 1 บรรทัด</div>
 
 <div class="chal">DT Test รอบ 2: ตอนเน็ตหลุด ผู้ใช้ของเรารู้ไหมว่าค่าบนจอยังเชื่อได้ ถ้ายังไม่รู้ แก้ข้อนี้ก่อน Demo Day เขียนตามที่เกิดขึ้นจริง ยังไม่รอดก็เขียนว่ายังไม่รอด</div>
+
+<!-- nopic-ok: หน้าสรุปท้ายคาบ เป็นรายการทบทวนและงานส่ง ไม่มีภาพจับจากจอ -->
