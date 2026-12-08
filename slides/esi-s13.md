@@ -198,6 +198,9 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 </div>
 
+<div class="shot"><img src="img/steps/s13/s13-crop-overview-strip.webp" alt="ภาพจริงเรียงตามแถว: การ์ดภารกิจ Scene ผ่าน, ป้ายยืนยัน 3 รอบ, จอห้องเย็น, แอปรับทราบ, จอบ้านพักผู้สูงอายุ" style="max-height:110px"></div>
+<div class="credit">ภาพจาก BENTO Scene, BENTO Emulator และแม่แบบ Mobile App เรียงซ้ายไปขวาตรงกับแถว 1 ถึงงานรวม</div>
+
 ---
 
 ## วันนี้ทำอะไร: ทำ MVP ให้ครบระดับ 1 แล้วให้คนต่างสายลองใช้ (ต่อ)
@@ -218,6 +221,9 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "จอแย่ vs จอดี: หาเกณฑ์เตือนไม่เจอ กับจอที่แก้ 1 จุดแล้วจับเวลาซ้ำ"</div>
 </div>
 
+<div class="shot"><img src="img/ex/aiot-s12-06-sense-decide-act-report.webp" alt="จอ Eva Kit ตัวอย่างวัด ตัดสิน สั่ง รายงาน ที่เปิดจากประตูชอบลงมือก่อน" style="max-height:105px"></div>
+<div class="credit">ภาพจาก BENTO Emulator aiot-s12-06-sense-decide-act-report</div>
+
 <div class="no" style="font-size:.66em">ทุกคนมี Eva Kit และ reTerminal ทางหลักทุกกิจกรรมคือบอร์ดจริง Eva Kit ลงด้วย <b>Program to Device</b> reTerminal จับคู่ด้วย BENTO PIN แล้ว Scene บนโน้ตบุ๊กรับค่าจากบอร์ด บอร์ดมีปัญหา: Run on Emulator ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
 ---
@@ -231,6 +237,9 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <li><span><b>ด่าน 2</b> สาธิต 2 กรณี ค่าเกินวูบเดียวไม่เตือน ค่าเกินต่อเนื่องเตือน แล้วตอบเป็นตัวเลขว่าเตือนช้าลงกี่วินาที (กิจกรรม 2)</span></li>
 <li><span><b>ด่าน 3</b> ใบงาน <code>dt-5-test_th.md</code> มีผลครบ 3 งาน คำพูดของผู้ทดสอบอย่างน้อย 2 ประโยค และงานที่แก้แล้ว รอบ 2 สำเร็จหรือเร็วขึ้น (กิจกรรม 4 และงานรวม)</span></li>
 </ul>
+
+<div class="shot"><img src="img/course/s13-mqtt-split.webp" alt="แผงข้อความ MQTT สองฝั่ง ช่องที่มาเป็นบอร์ดคือสิ่งที่ด่าน 1 ต้องเห็น" style="max-height:120px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.0 ระบบฟาร์ม ภาพนี้เป็นระบบอื่น แถวของเราต้องขึ้น <b>บอร์ด</b></div>
 
 ---
 
@@ -248,6 +257,9 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <span>☐ ⑥ หลักฐาน DT ครบ: กิจกรรม 3–4 ใบงาน dt-5</span>
 </div>
 <b>แฟ้มหลักฐาน 3 ชิ้น</b> ภาพการ์ดภารกิจที่สรุปผล ใบงาน dt-5 ที่จดแล้ว (ใช้บทบาท ไม่ใส่ชื่อ) ภาพจอก่อนกับหลังแก้ 1 จุด</div>
+
+<div class="shot"><img src="img/steps/s13/s13-crop-before-after-label.webp" alt="ภาพจอก่อน (ป้ายเตือนเกิน -18 ตัวเล็กสีจาง) กับหลังแก้ 1 จุด (ป้ายใหญ่และสว่างขึ้น) เป็นหลักฐานชิ้นที่ 3" style="max-height:120px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ซ้าย ก่อน ขวา หลัง ภาพตัวอย่างของคอร์ส ไม่ใช่ผลของใคร</div>
 
 ---
 
@@ -277,6 +289,9 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <div class="lead">โค้ชสุ่มถามคนละ 1 ข้อ (ด่าน 0) คู่หูเขียนตอบ 3 บรรทัด: ชอบ ไม่เข้าใจ ข้อเสนอ</div>
 </div>
 
+<div class="shot"><img src="img/ex/hmi-logistics-scene-basic.webp" alt="จอห้องเย็นที่ผู้ใช้เห็น มีแต่จอ ไม่มีโค้ด" style="max-height:130px"></div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
+
 <div class="chal">ผู้ใช้กดผิด <b>ให้แก้ที่จอของเรา</b></div>
 
 ---
@@ -296,6 +311,9 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 </tbody></table>
 </div>
 
+<div class="shot"><img src="img/course/s12-sim-badge.webp" alt="BENTO Emulator เลข 1 ปุ่ม Run on Emulator เลข 2 ป้าย SIM Set SCENE_IP first มุมซ้ายล่างของจอ" style="max-height:120px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ① ปุ่ม Run ② ป้าย SIM หรือ LIVE ที่ภาพ 2 ให้อ่าน</div>
+
 ---
 
 <!-- _class: sec -->
@@ -313,6 +331,9 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 </tbody></table>
 <p style="font-size:.78em;margin-top:.5em">รวมราว 25 นาที (ภาพ 4 มีทดสอบสด 10 นาที) วิดีโอ 3 คลิปดูเป็นการบ้าน</p>
 </div>
+
+<div class="shot"><img src="img/steps/s13/s13-crop-confirm-badges.webp" alt="ป้ายเชื่อทันทีกับป้ายยืนยัน 3 รอบ ตัวอย่างของภาพ 3" style="max-height:90px"></div>
+<div class="credit">ภาพจาก BENTO Emulator aiot-s12-02-confirm-n</div>
 
 ---
 
@@ -353,6 +374,9 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <div class="no" style="font-size:.64em">มือถือทางสะพานอ่านอย่างเดียว คำสั่ง (รับทราบ) ส่งจากแอปโหมด scene บนโน้ตบุ๊ก Scene หรือจากจอ reTerminal ชิ้น Eva Kit จะใช้ผล Edge AI จากคาบ 4 ก็ได้ เช่น <code>hmi-ai-cough-monitor</code> อยากต่อเป็นโปรเจกต์จบหรือโปรเจกต์ที่ทำงาน ใช้ MVP นี้เป็นต้นแบบได้ (ถามผู้ดูแลโปรเจกต์ก่อน)</div>
 
 <div class="credit">ภาพจาก BENTO Emulator, BENTO Scene และแม่แบบ Mobile App ติ๊ก 6 ข้อนี้ในหน้า "ด่านของคาบ: โค้ชติ๊ก 3 ข้อ"</div>
+
+<div class="shot"><img src="img/steps/s13/s13-crop-mission-verdict.webp" alt="การ์ดภารกิจของ Scene ขึ้น Pass every check held แปลว่าเช็กลิสต์ข้อ 1 ผ่าน" style="max-height:95px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) Pass = ผ่าน</div>
 
 ---
 
@@ -446,6 +470,8 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <p><b>N 10 × อ่านทุก 1 วิ</b> <span style="display:inline-block;width:200px;height:14px;background:#c62828;border-radius:4px;vertical-align:middle"></span> ช้า 10 วิ <b>ไฟไหม้ ช้าเกินไป</b></p>
 </div>
 <div>
+<div class="shot"><img src="img/ex/aiot-s12-02-confirm-n.webp" alt="ป้ายซ้ายเชื่อทันทีเตือน 6 ครั้ง ป้ายขวายืนยัน 3 รอบเตือน 1 ครั้ง" style="max-height:110px"></div>
+<div class="credit">ภาพจาก BENTO Emulator aiot-s12-02-confirm-n</div>
 <div class="think" style="font-size:.78em"><b>เตือนช้าลง = N × รอบอ่านค่า</b> ไฟล์คาบ 11 อ่านทุก 500 ms N = 3 ช้า 1.5 วิ ตัวนับต้อง <b>รีเซ็ตเมื่อค่ากลับมาปกติ</b> ไม่อย่างนั้นวูบสามครั้งห่าง ๆ กันก็เตือนผิดอยู่ดี</div>
 </div>
 </div>
@@ -488,6 +514,8 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <div class="budget"><span>เซฟสำเนา <b>v_ok</b> ก่อนแก้</span><span>หัวไฟล์: <b>ของที่ฉันทำเอง</b></span><span>ใบงาน <b>dt-5-test_th.md</b></span></div>
 
 <div class="chal">ตัดที่ <b>1:50</b> ทุกคนเริ่มทดสอบ แม้ระดับ 1 ยังไม่ครบ จอโหมด SIM ก็ทดสอบได้</div>
+
+<!-- nopic-ok: หน้าคั่นหัวข้อช่วงลงมือ มีแต่แผนภาพขั้นตอนของวัน ไม่มีภาพจับจากจอที่ตรงกับหน้า -->
 
 ---
 
@@ -542,6 +570,9 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <li><span>อ่านป้ายสถานะมุมซ้ายล่าง (SIM เหลือง หรือ LIVE) และแถว <b>OK WARN ALARM</b> เทียบกับค่าในแผงข้อความ MQTT</span></li>
 </ol>
 </div>
+
+<div class="shot"><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal จริง ป้าย SIM มุมซ้ายล่างและแถว OK WARN ALARM มุมขวาล่าง" style="max-height:130px"></div>
+<div class="credit">ภาพจาก reTerminal จริง (BENTO RPi reTerminal) ป้าย SIM  แถว OK WARN ALARM ที่ขั้น 6 ให้อ่าน</div>
 
 <div class="hasb"><b>บอร์ดมีปัญหา:</b> เลือก <b>BENTO RPi (reTerminal)</b> แล้วกด <b>▶ Run on Emulator</b> ขั้น 8 เปิดแอป <code>?mode=demo</code> รอแถบแดง กดรับทราบ (บอร์ดทดลองในแอปตอบ ไม่ใช่บอร์ดจริง)</div>
 
@@ -601,6 +632,9 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <div class="see"><b>ควรเห็น</b> การ์ดสรุปผลอย่างใดอย่างหนึ่ง: <b>ผ่าน</b> <b>ไม่ผ่าน</b> หรือ <b>ยังตัดสินไม่ได้</b> ตัวอย่างของโค้ช ห้องเย็นผ่านทุกข้อใน 0.1 วินาที (เวลาระบบ) รักษาความปลอดภัยผ่านใน 1.6 วินาที สายอื่นโค้ชเฉลยบนจอ</div>
 </div>
 
+<div class="shot"><img src="img/steps/s13/s13-crop-mission-start.webp" alt="แท็บ Missions ของ Scene เลือกภารกิจแล้ว ปุ่ม Start again และการ์ดสรุป Pass" style="max-height:105px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.3</div>
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> <b>ยังตัดสินไม่ได้</b> แปลว่ามีการกดรีเซ็ตระบบหรือหยุดเวลาระหว่างตรวจ ไม่ใช่ไม่ผ่าน <b>ไม่ผ่าน</b> ให้เปิดแถว <code>gateway/status</code> ในแผงข้อความ ดูชื่อคำเตือนที่บอร์ดส่ง ไม่เจอจอของสาย กด <b>Examples</b> ค้น <code>hmi-&lt;ชุด&gt;-scene-basic</code></div>
 
 ---
@@ -653,6 +687,17 @@ pending, streak = 0, 0
 </div>
 </div>
 
+<div class="shot"><img src="img/steps/s13/s13-crop-confirm-markers.webp" alt="ตัวอย่าง aiot-s12-02-confirm-n เลข 1 ป้ายยืนยัน 3 รอบ เลข 2 แถบ streak เลข 3 จำนวนครั้งที่เปลี่ยนแล้วของป้ายยืนยัน" style="max-height:120px"></div>
+<div class="credit">ภาพจาก BENTO Emulator aiot-s12-02-confirm-n ขยาย เลขในภาพตรงกับเลขในกล่องข้างล่าง</div>
+
+<div class="dots">
+
+① `CONFIRM_N = 3` → ป้าย "ยืนยัน 3 รอบ" (ภาพ ①)
+② `streak += 1` → แถบ streak ยาวขึ้นทีละรอบที่ค่ายังเกิน (ภาพ ②)
+③ `V["level"] = new` → ระดับเปลี่ยนจริง ตัวเลข "เปลี่ยนแล้ว" ของป้ายนี้เพิ่ม 1 (ภาพ ③)
+
+</div>
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> วูบห่าง ๆ 3 ครั้งแล้วจอเตือน แปลว่าตัวนับไม่รีเซ็ตเมื่อค่ากลับมาปกติ ดูตัวแปร streak ในตัวอย่าง จอไม่ตอบลูกบิด ดูหัวไฟล์คาบ 11</div>
 
 ---
@@ -662,6 +707,8 @@ pending, streak = 0, 0
 # พัก 10 นาที
 
 เซฟไฟล์ที่รันได้เป็นสำเนา `v_ok` ก่อนลุก
+
+<!-- nopic-ok: หน้าพัก 10 นาที ไม่มีเนื้อหาให้ประกอบภาพ -->
 
 ---
 
@@ -696,6 +743,9 @@ pending, streak = 0, 0
 <div class="hasb"><b>บอร์ดมีปัญหา:</b> <b>▶ Run on Emulator</b> แล้วทำให้เกิดเหตุที่แผง <b>HW</b></div>
 </div>
 
+<div class="shot"><img src="img/steps/s13/s13-crop-app-ack.webp" alt="แอปโหมดทดลอง ปุ่มรับทราบเตือน และข้อความบอร์ดรับแล้ว คำสั่ง #1 ของงาน 3 สั่งจากไกล" style="max-height:120px"></div>
+<div class="credit">ภาพจาก แม่แบบ Mobile App โหมดทดลอง ข้อมูลจำลอง</div>
+
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ยังมีคำอย่าง topic, MQTT หรือ payload ให้ถามตัวเองว่า "ผู้ใช้ของเราพูดคำนี้ไหม" หรือให้เพื่อนต่างสายอ่าน ถ้าเขาไม่เข้าใจ เขียนใหม่</div>
 
 ---
@@ -728,6 +778,9 @@ pending, streak = 0, 0
 ## กิจกรรม 4 ทดสอบจริงกับผู้ใช้ 1 คน (ต่อ)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ผู้ทดสอบติดเกิน 2 นาที พูดว่า "ไม่เป็นไร ไปงานต่อไป" แล้วจดว่างานไหนติด ไม่จดชื่อ ใช้บทบาทแทน ขออนุญาตก่อนอัด มีคนหน้างานจริง ทดสอบกับเขาแทน (โทรวิดีโอได้)</div>
+
+<div class="shot"><img src="img/steps/s13/s13-crop-elder-alarm-panel.webp" alt="จอบ้านพักผู้สูงอายุฝั่งขวา จำนวนเรียกที่ยังเปิดและปุ่มรับทราบเตือน ที่ผู้ทดสอบต้องหาให้เจอ" style="max-height:170px"></div>
+<div class="credit">ภาพจาก BENTO Emulator hmi-elder-care-scene-basic ส่วนที่ผู้ทดสอบมักลังเล</div>
 
 ---
 
@@ -787,6 +840,8 @@ pending, streak = 0, 0
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> PIN หมดอายุก่อนพิมพ์เสร็จ กด <b>Program to Device</b> ใหม่เพื่อขอการ์ดใบใหม่ บอร์ดมีปัญหา: ข้ามหน้านี้ ใช้ <b>▶ Run on Emulator</b></div>
 
+<!-- nopic-ok: หน้าต่อมีกล่องแก้ปัญหาเรื่อง PIN หมดอายุอย่างเดียว ภาพการ์ด PIN ในคลังถูกปิดเลขไว้แล้ว และไม่มีภาพจับตอนหมดอายุ -->
+
 ---
 
 ## งานรวม: แก้ 1 จุด แล้วทดสอบซ้ำ
@@ -823,6 +878,9 @@ pending, streak = 0, 0
 <li><span>ให้ผู้ทดสอบทำงานเดิมอีกรอบ จับเวลา จดในใบงาน dt-5 ข้อ 2 แถวของงานนั้น ช่อง <b>ใช้เวลา</b> เป็น "รอบ 1 / รอบ 2"</span></li>
 </ol>
 <div class="boss" style="color:#37474f"><b>ผ่านเมื่อ</b> งานที่เคยไม่สำเร็จหรือช้า สำเร็จหรือเร็วขึ้นในรอบที่ 2 และชี้บรรทัดที่แก้ให้โค้ชดูได้ (นับเป็นของที่ฉันทำเอง 1 อย่าง)</div>
+<div class="shot"><img src="img/steps/s13/s13-crop-after-label.webp" alt="ป้ายเตือนเกิน -18 หลังแก้บรรทัด 182 ใหญ่และสว่างเท่าป้ายสูงสุด ตรงกับขั้น 3" style="max-height:115px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ซูมจุดที่แก้ของ hmi-logistics-scene-basic</div>
+
 <div class="hasb"><b>บอร์ดมีปัญหา:</b> ขั้น 3 กด <b>▶ Run on Emulator</b> แทน</div>
 </div>
 
@@ -857,6 +915,9 @@ pending, streak = 0, 0
 | ห้องเย็น | หัวหน้ากะคลังสินค้าห้องเย็น | เวลาหาเกณฑ์เตือน และการรับมือที่ช้าเมื่อมีคนติดในห้อง |
 | ร้านค้า | พนักงานร้านสะดวกซื้อ | เห็นประตูตู้แช่เปิดค้างเร็วขึ้น ของไม่เสีย |
 | โรงงาน | ช่างซ่อมบำรุงโรงงานชิ้นส่วน | ไม่ตีความแรงดันลมต่ำผิดจนหยุดสายผลิตโดยไม่จำเป็น |
+
+<div class="shot"><img src="img/steps/s13/s13-crop-value-three-screens.webp" alt="จอตัวอย่างสามจอ ห้องเย็น ร้านค้า โรงงาน ตามแถวของตาราง" style="max-height:105px"></div>
+<div class="credit">ภาพจาก BENTO Emulator hmi-logistics-scene-basic, hmi-pos-scene-basic และ hmi-industry-scene-basic</div>
 
 <div class="tip" style="font-size:.7em">ตัวเลขเงินหรือนาทีที่ประหยัดได้ ถ้าจะเขียนในรายงาน ให้ระบุว่า "สมมติ" และใช้เวลารอบ 1 กับรอบ 2 ที่จับเองในงานรวมเป็นฐาน ไม่ยืมตัวเลขของคนอื่น</div>
 
@@ -910,6 +971,9 @@ pending, streak = 0, 0
 <li><b>แก้ 1 จุด</b> เอา <code>decor</code> ออกจาก <code>add_span</code> ท่อนที่สอง ลงบอร์ดใหม่ ดูว่าเหลือแค่สีบอกระดับ</li>
 </ol>
 
+<div class="shot"><img src="img/steps/s13/s13-crop-event-log-row.webp" alt="แถวบันทึกเหตุการณ์ 3 s ปกติ เริ่มทำงาน ซูมจากจอตัวอย่าง" style="max-height:72px"></div>
+<div class="credit">ภาพจาก BENTO Emulator aiot-s12-07-spangroup-event-log ซูมแถวแรก</div>
+
 <div class="no" style="font-size:.64em">สองตัวอย่างนี้ใช้คำสั่ง <code>ui</code> ที่เรามี (SpanGroup ป้าย แถบ และเสียง) ส่วน style, flex/grid, <code>lv_timer</code> และการเลือกฟอนต์ของ LVGL ตัวเต็ม <code>ui</code> ไม่มี ดูเป็นแนวคิดจากแผนภาพ ฝั่งมือเปียกลองเองได้ในหน้า "ความสามารถเพิ่มเติม (ไม่บังคับ) และลองต่อเอง"</div>
 
 ---
@@ -935,6 +999,9 @@ pending, streak = 0, 0
 <div class="quest" style="background:#f1f8e9;border-color:#7cb342"><b class="lv" style="background:#558b2f">ลองต่อเอง</b> เมนูสัมผัสสองปุ่มกับมือเปียก <a href="https://ide.bentoedge.com/?example=aiot-s05-02-capsense-menu-wet-hand" target="_blank"><code>aiot-s05-02-capsense-menu-wet-hand</code></a> ลง Eva Kit ด้วย <b>Program to Device</b> แตะ CAP1 กับ CAP2 บนบอร์ด เลื่อนเมนู (บอร์ดมีปัญหา: <b>▶ Run on Emulator</b> แล้วแตะที่แผง <b>HW</b>) แล้วอ่านหัวไฟล์ว่าทำไมน้ำบนแผ่นสัมผัสทำให้เครื่องคิดว่ามีนิ้วแตะค้าง ใช้จริง: แผงตู้กดน้ำหรือเครื่องล้างจานที่ต้องเช็ดได้ทั้งแผง</div>
 </div>
 </div>
+
+<div class="shot"><img src="img/course/hybrid-real-value.webp" alt="BENTO Scene ผสมจริง จำลอง เลข 1 บอร์ด farm-soil1 เลข 2 รับจากบอร์ดแล้ว 1 เลข 3 เกจความชื้นดินขึ้น จริง เลข 4 แถว บอร์ด ใน MQTT" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Scene ระบบฟาร์ม ① บอร์ดที่จับคู่ ② ตัวนับรับจากบอร์ด ③ เกจขึ้น <b>จริง</b> ④ แถวที่มา <b>บอร์ด</b></div>
 
 ---
 
@@ -1023,6 +1090,8 @@ pending, streak = 0, 0
 
 <div class="dt" style="font-size:.66em"><b>Design Thinking สัปดาห์นี้: Test</b> ใบงาน <code>design-thinking/dt-5-test_th.md</code> สคริปต์ <code>project/USER_TEST_SCRIPT_th.md</code> จด ① ผู้ทดสอบ (บทบาท ไม่ใส่ชื่อ) ② งาน 3 งาน สำเร็จไหม เวลา เขาพูดอะไร ③ สิ่งที่เห็น ลังเล ชอบ ไม่ได้ใช้เลย ④ สิ่งที่จะแก้ก่อน Demo Day เรียงตามความสำคัญ ระหว่างสัปดาห์ทดสอบกับ <b>คนหน้างานจริง</b> อีก 1 คน ถ้าทำได้</div>
 
+<!-- nopic-ok: หน้าการบ้านเป็นวิดีโอ YouTube 3 เรื่องกับใบงาน ไม่มีภาพจับจาก BENTO ที่ตรงกับหน้า -->
+
 ---
 
 <!-- _class: sec -->
@@ -1043,3 +1112,5 @@ pending, streak = 0, 0
 </ul>
 
 <div class="chal">คาบหน้า: ให้ MVP กลับมาทำงานเองหลังล่ม และซ้อมสาธิต เตรียม MVP ระดับ 1 รันได้ Eva Kit ตั้งค่า TLS ของคาบ 5 แล้ว ชื่ออุปกรณ์ไม่ซ้ำใคร</div>
+
+<!-- nopic-ok: หน้าสรุปท้ายคาบเป็นข้อความทบทวนและโจทย์คาบหน้า ไม่มีภาพจับที่ตรงกับหน้า -->
