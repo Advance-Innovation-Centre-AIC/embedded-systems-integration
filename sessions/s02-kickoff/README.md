@@ -746,8 +746,27 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
 **ถ้าไม่เห็นแบบนี้:** ปุ่มสีจาง แปลว่ายังไม่ **Connect**
 
-- **ลองต่อเอง: จอเนินทราย** เปิด [`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune) กด **Program to Device** หา `while True:` แล้วชี้ วัด ตัดสิน ทำ โชว์ ของจอนี้
-  - **ไม่มีบอร์ด (ทำที่บ้าน):** กด **Run on Emulator** จอเนินทรายขึ้นพร้อมป้าย SIM แล้วชี้ วัด ตัดสิน ทำ โชว์ จาก `while True:` เหมือนเดิม <!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
+**ลองต่อเอง: จอเนินทราย** ([`hmi-ambient-dune`](https://ide.bentoedge.com/?example=hmi-ambient-dune))
+
+1. ใน **BENTO IDE** แถวปุ่มที่สอง กด **Examples**
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `hmi-ambient-dune`
+3. ใน **BENTO IDE** คลิกการ์ด **Smart HMI: นาฬิกาเนินทราย (Ambient Dune)**
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+
+<img src="../../slides/img/steps9/s02/dune-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดนาฬิกาเนินทราย เลข 4 ปุ่ม Open in Python" width="720">
+
+5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+
+<img src="../../slides/img/steps9/s02/dune-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" width="720">
+
+*ภาพขั้น 5–7: หน้าต่างในภาพมาจากโปรแกรมอื่น ตำแหน่งปุ่มเหมือนกัน*
+
+**ควรเห็น** จอเนินทรายบน Eva Kit จากนั้นในช่องโค้ดหา `while True:` แล้วชี้ วัด ตัดสิน ทำ โชว์ ของจอนี้
+
+**ไม่มีบอร์ด (ทำที่บ้าน):** กด **Run on Emulator** จอเนินทรายขึ้นพร้อมป้าย SIM แล้วชี้ วัด ตัดสิน ทำ โชว์ จาก `while True:` เหมือนเดิม <!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
+
 
 **เพิ่มเติม 1 ขยับเซนเซอร์ Eva ทุกตัว แล้วจดว่าค่าไหนเปลี่ยน:**
 
@@ -784,8 +803,9 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 4. ใน IDE วาง 5 บรรทัดที่คัดลอกจากแผง **ต่อบอร์ด** ของ Scene ทับบรรทัด 1–6 (เช็ก: บรรทัด 1 ขึ้นต้น `BROKER =` และมี `PREFIX` บรรทัดเดียว) แล้วกด **Run on Emulator** (วิธีเดียวกับกิจกรรม 4 ตอน (1) <!-- emu-ok: Scene mode-1 teaching -->) ก่อนส่งลงบอร์ด คืน `SCENE_IP = ""` แล้วกด **Program to Device** ให้ Eva Kit รันโหมด SIM
 - **ผ่านเมื่อ:** ภาพแท็บภารกิจที่เลือก และชื่อฟังก์ชัน `on_<id ของภารกิจ>()` ที่ตอบภารกิจนั้น (ตัวอย่างระดับ basic ของทั้ง 8 แถว ไม่แก้โค้ดแล้วภารกิจขึ้น **ผ่าน**) **ติดขัด:** Emulator ยังขึ้น SIM แปลว่ายังไม่ได้วาง 5 บรรทัด หรือยังไม่ได้กด Allow ใน Chrome
 
-- **เพิ่มเติม 9 ลูกบิดเลือกสี:** เปิด [`ui-potentiometer-rgb`](https://ide.bentoedge.com/?example=ui-potentiometer-rgb) กด **Program to Device** แล้วหมุนลูกบิดบนบอร์ด **ควรเห็น:** สีหมุนตามลูกบิด และบรรทัด `Hue=… RGB(…)` ในช่อง TERMINAL ทุกวินาที (ไม่แสดงเลขดิบของลูกบิด) ไม่พบลูกบิด โปรแกรมกวาดสีจำลองให้
+- **เพิ่มเติม 9 ลูกบิดเลือกสี:**
   - **ข้ามข้อนี้ไปก่อน:** ตอนนี้ตัวอย่างนี้ลูกบิดยังไม่คุมสี (จอขึ้น `Source: Simulated` สีเปลี่ยนเอง) กำลังแก้ตัวอย่าง ฝึกลูกบิดกับบ่อปลาแทน <!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
+  - (เมื่อแก้ตัวอย่างแล้ว) เปิด [`ui-potentiometer-rgb`](https://ide.bentoedge.com/?example=ui-potentiometer-rgb) กด **Program to Device** แล้วหมุนลูกบิดบนบอร์ด **ควรเห็น:** สีหมุนตามลูกบิด และบรรทัด `Hue=… RGB(…)` ในช่อง TERMINAL ทุกวินาที (ไม่แสดงเลขดิบของลูกบิด) ไม่พบลูกบิด โปรแกรมกวาดสีจำลองให้
 
 ## 5. สนามของฉัน: Design Thinking สัปดาห์นี้
 

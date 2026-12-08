@@ -1709,17 +1709,57 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ---
 
-## ลองต่อเอง (ไม่บังคับ): จอเนินทราย และข้อเพิ่มเติมอื่น
+## ลองต่อเอง (ไม่บังคับ): จอเนินทราย
+
+<!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s02/dune-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดนาฬิกาเนินทราย เลข 4 ปุ่ม Open in Python" style="max-height:340px"></div>
+<div class="credit">ภาพจาก BENTO IDE</div>
+</div>
+<div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> แถวปุ่มที่สอง กด <b>Examples</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>hmi-ambient-dune</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>Smart HMI: นาฬิกาเนินทราย (Ambient Dune)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+<div class="tip" style="font-size:.66em"><b>ไม่มีบอร์ด (ทำที่บ้าน):</b> กด <b>Run on Emulator</b> จอเนินทรายขึ้นพร้อมป้าย SIM แล้วชี้ วัด ตัดสิน ทำ โชว์ จาก <code>while True:</code> เหมือนเดิม</div>
+</div>
+</div>
+
+---
+
+## ลองต่อเอง (ไม่บังคับ): จอเนินทราย (ต่อ)
+
+<!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s02/dune-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" style="max-height:340px"></div>
+<div class="credit">ภาพจาก BENTO IDE (หน้าต่างในภาพมาจากโปรแกรมอื่น ตำแหน่งปุ่มเหมือนกัน)</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> จอเนินทรายบน Eva Kit จากนั้นในช่องโค้ดหา <code>while True:</code> แล้วชี้ วัด ตัดสิน ทำ โชว์ ของจอนี้</div>
+</div>
+</div>
+
+---
+
+## ข้อเพิ่มเติมอื่น (ไม่บังคับ)
 
 <div class="cols">
 <div class="c40">
-<div class="shot"><img src="img/ex/hmi-ambient-dune.webp" alt="จอ Smart HMI นาฬิกาเนินทราย" style="max-height:220px"></div>
-<div class="credit">ภาพจาก BENTO Emulator, ตัวอย่างเปิดโลก <a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank">hmi-ambient-dune</a></div>
-<div class="quest"><b class="lv">ลองต่อเอง</b> ใน BENTO IDE กด Examples พิมพ์ <code>hmi-ambient-dune</code> กด Open in Python กด Program to Device กด Replace แล้ว OK หา <code>while True:</code> แล้วชี้ วัด ตัดสิน ทำ โชว์ ของจอนี้</div>
-<!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
-<div class="tip" style="font-size:.6em"><b>ไม่มีบอร์ด (ทำที่บ้าน):</b> กด <b>Run on Emulator</b> จอเนินทรายขึ้นพร้อมป้าย SIM แล้วชี้ วัด ตัดสิน ทำ โชว์ จาก <code>while True:</code> เหมือนเดิม</div>
+<div class="shot"><img src="img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอของตัวอย่างเพิ่มเติม 1" style="max-height:220px"></div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
 </div>
-<div>
+<div style="font-size:.74em">
 
 | เพิ่มเติม | เปิด (พิมพ์ id ใน Examples) | ควรเห็น |
 |---|---|---|
@@ -1730,10 +1770,10 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 | 8 | ตัวอย่างของกลุ่มจาก [สนามของฉัน](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md) | ชื่อ `on_<id ของภารกิจ>()` ที่ตอบภารกิจ |
 | 9 | `ui-potentiometer-rgb` | ข้ามข้อนี้ไปก่อน (กำลังแก้ตัวอย่าง) |
 
-<div class="credit">ขั้นเต็มของทุกข้ออยู่ในใบงาน หัวข้อความสามารถเพิ่มเติม</div>
+</div>
+</div>
 
-</div>
-</div>
+<div class="credit">ขั้นเต็มของทุกข้ออยู่ในใบงาน หัวข้อความสามารถเพิ่มเติม</div>
 
 ---
 
