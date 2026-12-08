@@ -1359,81 +1359,85 @@ TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
 ก่อนเริ่ม: ทำข้อ 1–17 ใน Scene เหมือน Eva Kit เปลี่ยน 2 อย่าง: ชื่อบอร์ด `bento-rt-board` ติ๊ก `esi/rt1/state` บน reTerminal การพิมพ์ `mqtt.pair` ในช่อง TERMINAL ตอนมีโปรแกรมรันอยู่ **ไม่เกิดอะไรขึ้น** จึงส่งเป็นโปรแกรมแทน
 
-**38.** ใน **BENTO IDE** หน้า **Welcome** กดการ์ด **BENTO RPi (reTerminal)**
+**38.** ใน **BENTO IDE** แถบบน กด **Welcome**
 
-<img src="../../slides/img/steps/s10/st-rt_card-38.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 38" width="560">
+<img src="../../slides/img/steps/s10/st-welcome-38.webp" alt="ปุ่ม Welcome บนแถบบน เลข 38" width="560">
 
-**39.** ใน **BENTO IDE** หน้า **Welcome** มุมขวาบน กด **×**
+**39.** ใน **BENTO IDE** หน้าเลือกบอร์ด กดการ์ด **BENTO RPi (reTerminal)**
 
-<img src="../../slides/img/steps/s10/st-rt_close-39.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 39" width="560">
+<img src="../../slides/img/steps/s10/st-rt_card-39.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 39" width="560">
 
-**40.** ใน **BENTO IDE** ช่องโค้ด เลือกทั้งหมดด้วย Ctrl+A (Mac: Cmd+A)
+**40.** ใน **BENTO IDE** หน้า **Welcome** มุมขวาบน กด **×**
 
-<img src="../../slides/img/steps/s10/st-rt_all-40.webp" alt="ช่องโค้ดของ BENTO IDE เลข 40" width="560">
+<img src="../../slides/img/steps/s10/st-rt_close-40.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 40" width="560">
 
-**41.** ใน **BENTO IDE** พิมพ์ 2 บรรทัดทับ: `import mqtt` และ `print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))`
+**41.** ใน **BENTO IDE** ช่องโค้ด เลือกทั้งหมดด้วย Ctrl+A (Mac: Cmd+A)
 
-<img src="../../slides/img/steps/s10/st-rt_two-41.webp" alt="ช่องโค้ดหลังพิมพ์ 2 บรรทัด import mqtt และ print mqtt.pair เลข 41" width="560">
+<img src="../../slides/img/steps/s10/st-rt_all-41.webp" alt="ช่องโค้ดของ BENTO IDE เลข 41" width="560">
 
-**42.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device**
+**42.** ใน **BENTO IDE** พิมพ์ 2 บรรทัดทับ: `import mqtt` และ `print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))`
 
-<img src="../../slides/img/steps/s10/st-rt_ptd-42.webp" alt="ปุ่ม Program to Device เลข 42" width="560">
+<img src="../../slides/img/steps/s10/st-rt_two-42.webp" alt="ช่องโค้ดหลังพิมพ์ 2 บรรทัด import mqtt และ print mqtt.pair เลข 42" width="560">
 
-**43.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK** (ครั้งแรก IDE ถาม PIN ก่อน: หน้า "กิจกรรม 1 ขั้น 1 บนเครื่องจริง" ข้อ 11–16)
+**43.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device**
 
-<img src="../../slides/img/steps/s10/st-upok-43.webp" alt="ปุ่ม OK ของ Upload Successful เลข 43" width="560">
+<img src="../../slides/img/steps/s10/st-rt_ptd-43.webp" alt="ปุ่ม Program to Device เลข 43" width="560">
 
-**44.** ใน **BENTO Scene** กล่อง **บอร์ดขอเข้าร่วม** ตรวจชื่อ `bento-rt-board` กด **รับเข้า**
+**44.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK** (ครั้งแรก IDE ถาม PIN ก่อน: หน้า "กิจกรรม 1 ขั้น 1 บนเครื่องจริง" ข้อ 11–16)
 
-<img src="../../slides/img/steps/s10/st-sc_accept-44.webp" alt="ปุ่ม รับเข้า เลข 44" width="560">
+<img src="../../slides/img/steps/s10/st-upok-44.webp" alt="ปุ่ม OK ของ Upload Successful เลข 44" width="560">
 
-**45.** ใน **BENTO Scene** กล่องรหัส กด **เสร็จ**
+**45.** ใน **BENTO Scene** กล่อง **บอร์ดขอเข้าร่วม** ตรวจชื่อ `bento-rt-board` กด **รับเข้า**
 
-<img src="../../slides/img/steps/s10/st-sc_done-45.webp" alt="ปุ่ม เสร็จ เลข 45" width="560">
+<img src="../../slides/img/steps/s10/st-sc_accept-45.webp" alt="ปุ่ม รับเข้า เลข 45" width="560">
 
-**46.** ใน **BENTO IDE** แถบเครื่องมือ กด **Examples**
+**46.** ใน **BENTO Scene** กล่องรหัส กด **เสร็จ**
 
-<img src="../../slides/img/steps/s10/st-rt_examples-46.webp" alt="ปุ่ม Examples บนแถบเครื่องมือ เลข 46" width="560">
+<img src="../../slides/img/steps/s10/st-sc_done-46.webp" alt="ปุ่ม เสร็จ เลข 46" width="560">
 
-**47.** ใน **BENTO IDE** ช่องค้นหา พิมพ์ `esi-reterminal-board-to-scene`
+**47.** ใน **BENTO IDE** แถบเครื่องมือ กด **Examples**
 
-<img src="../../slides/img/steps/s10/st-rt_search-47.webp" alt="ช่องค้นหาตัวอย่าง เลข 47" width="560">
+<img src="../../slides/img/steps/s10/st-rt_examples-47.webp" alt="ปุ่ม Examples บนแถบเครื่องมือ เลข 47" width="560">
 
-**48.** ใน **BENTO IDE** กดการ์ดตัวอย่างนั้น
+**48.** ใน **BENTO IDE** ช่องค้นหา พิมพ์ `esi-reterminal-board-to-scene`
 
-<img src="../../slides/img/steps/s10/st-rt_excard-48.webp" alt="การ์ดตัวอย่าง เลข 48" width="560">
+<img src="../../slides/img/steps/s10/st-rt_search-48.webp" alt="ช่องค้นหาตัวอย่าง เลข 48" width="560">
 
-**49.** ใน **BENTO IDE** กด **Open in Python**
+**49.** ใน **BENTO IDE** กดการ์ดตัวอย่างนั้น
 
-<img src="../../slides/img/steps/s10/st-rt_open-49.webp" alt="ปุ่ม Open in Python เลข 49" width="560">
+<img src="../../slides/img/steps/s10/st-rt_excard-49.webp" alt="การ์ดตัวอย่าง เลข 49" width="560">
 
-**50.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กดไอคอนคัดลอกของกล่อง 5 บรรทัด
+**50.** ใน **BENTO IDE** กด **Open in Python**
 
-<img src="../../slides/img/steps/s10/st-sc_copy-50.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 50" width="560">
+<img src="../../slides/img/steps/s10/st-rt_open-50.webp" alt="ปุ่ม Open in Python เลข 50" width="560">
 
-**51.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
+**51.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กดไอคอนคัดลอกของกล่อง 5 บรรทัด
 
-<img src="../../slides/img/steps/s10/st-rt_sel-51.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 51" width="560">
+<img src="../../slides/img/steps/s10/st-sc_copy-51.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 51" width="560">
 
-**52.** ใน **BENTO IDE** วาง 5 บรรทัดจากแผง **ต่อบอร์ด** (คัดลอกในข้อ 50) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว
+**52.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
 
-<img src="../../slides/img/steps/s10/st-rt_pasted-52.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 52" width="560">
+<img src="../../slides/img/steps/s10/st-rt_sel-52.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 52" width="560">
 
-**53.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device** อีกครั้ง
+**53.** ใน **BENTO IDE** วาง 5 บรรทัดจากแผง **ต่อบอร์ด** (คัดลอกในข้อ 51) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว
 
-<img src="../../slides/img/steps/s10/st-rt_ptd-53.webp" alt="ปุ่ม Program to Device เลข 53" width="560">
+<img src="../../slides/img/steps/s10/st-rt_pasted-53.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 53" width="560">
 
-**54.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK**
+**54.** ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device** อีกครั้ง
 
-<img src="../../slides/img/steps/s10/st-upok-54.webp" alt="ปุ่ม OK ของ Upload Successful เลข 54" width="560">
+<img src="../../slides/img/steps/s10/st-rt_ptd-54.webp" alt="ปุ่ม Program to Device เลข 54" width="560">
 
-**55.** ที่เครื่อง **reTerminal** กดปุ่ม **F1** ค้างไว้ ดูจอและชิ้นใน Scene
+**55.** ใน **BENTO IDE** กล่อง **Upload Successful** กด **OK**
 
-<img src="../../slides/img/steps/s10/st-rt_f1-55.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 55 ตัวอักษร A คำว่า linked ตัวอักษร B ชิ้น reTerminal ใน Scene ปุ่ม F1 เป็น 1" width="560">
+<img src="../../slides/img/steps/s10/st-upok-55.webp" alt="ปุ่ม OK ของ Upload Successful เลข 55" width="560">
 
-*ภาพจาก BENTO IDE, BENTO Scene, จอ reTerminal · ข้อ 40 เป็นช่องโค้ดตอนมีโค้ดตัวอย่างอยู่ ข้อ 41 เป็น 2 บรรทัดที่พิมพ์แล้ว (ใส่รหัสและ IP ของคุณแทนข้อความไทย) · ภาพจากการลองบน Eva Kit ของเราขึ้นชื่อ bento-rt-board · ภาพจากการลองบน Eva Kit · id ในช่องค้นหาของภาพเป็นตัวอย่างหนึ่ง ใช้ id ของเรา · จอตอนกดปุ่มจริงที่ตัวเครื่อง*
+**56.** ที่เครื่อง **reTerminal** กดปุ่ม **F1** ค้างไว้ ดูจอและชิ้นใน Scene
 
-- **ควรเห็น:** หลังข้อ 55 จอ reTerminal ขึ้น **linked** ชิ้น **reTerminal ของคุณ** ใน Scene ขึ้น ปุ่ม F1 **1** และ ไฟ USR **1**
+<img src="../../slides/img/steps/s10/st-rt_f1-56.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 56 ตัวอักษร A คำว่า linked ตัวอักษร B ชิ้น reTerminal ใน Scene ปุ่ม F1 เป็น 1" width="560">
+
+*ภาพจาก BENTO IDE, BENTO Scene, จอ reTerminal · ข้อ 41 เป็นช่องโค้ดตอนมีโค้ดตัวอย่างอยู่ ข้อ 42 เป็น 2 บรรทัดที่พิมพ์แล้ว (ใส่รหัสและ IP ของคุณแทนข้อความไทย) · ภาพจากการลองบน Eva Kit ของเราขึ้นชื่อ bento-rt-board · ภาพจากการลองบน Eva Kit · id ในช่องค้นหาของภาพเป็นตัวอย่างหนึ่ง ใช้ id ของเรา · จอตอนกดปุ่มจริงที่ตัวเครื่อง*
+
+- **ควรเห็น:** หลังข้อ 56 จอ reTerminal ขึ้น **linked** ชิ้น **reTerminal ของคุณ** ใน Scene ขึ้น ปุ่ม F1 **1** และ ไฟ USR **1**
 
 <img src="../../slides/img/steps/s10/s10-rt-f1-scene.webp" alt="BENTO Scene ชิ้น reTerminal ของคุณ ปุ่ม F1 เป็น 1 ไฟ USR เป็น 1" width="360">
 

@@ -2228,15 +2228,14 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 37">
-<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> กดการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s10/st-rt_card-38.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 38"></li>
-<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> มุมขวาบน กด <b>×</b></span><img src="img/steps/s10/st-rt_close-39.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 39"></li>
-<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด เลือกทั้งหมดด้วย Ctrl+A (Mac: Cmd+A)</span><img src="img/steps/s10/st-rt_all-40.webp" alt="ช่องโค้ดของ BENTO IDE เลข 40"></li>
-<li><span>ใน <b>BENTO IDE</b> พิมพ์ 2 บรรทัดทับ: <code>import mqtt</code> และ <code>print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))</code></span><img src="img/steps/s10/st-rt_two-41.webp" alt="ช่องโค้ดหลังพิมพ์ 2 บรรทัด import mqtt และ print mqtt.pair เลข 41"></li>
+<li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span><img src="img/steps/s10/st-welcome-38.webp" alt="ปุ่ม Welcome บนแถบบน เลข 38"></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าเลือกบอร์ด กดการ์ด <b>BENTO RPi (reTerminal)</b></span><img src="img/steps/s10/st-rt_card-39.webp" alt="การ์ด BENTO RPi (reTerminal) ในหน้า Welcome เลข 39"></li>
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> มุมขวาบน กด <b>×</b></span><img src="img/steps/s10/st-rt_close-40.webp" alt="ปุ่มปิดหน้าต่าง Welcome เลข 40"></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ช่องโค้ดเหลือ 2 บรรทัด</div>
+<div class="see"><b>ควรเห็น</b> ช่องโค้ดของ BENTO RPi (reTerminal) หน้าเลือกบอร์ดปิดแล้ว</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO IDE · ข้อ 40 เป็นช่องโค้ดตอนมีโค้ดตัวอย่างอยู่ ข้อ 41 เป็น 2 บรรทัดที่พิมพ์แล้ว (ใส่รหัสและ IP ของคุณแทนข้อความไทย)</div>
+<div class="credit">ภาพจาก BENTO IDE</div>
 
 ---
 
@@ -2248,11 +2247,30 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 ## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ)
 
 <div class="play sbs">
-<ol class="steps" style="counter-reset:st 41">
-<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span><img src="img/steps/s10/st-rt_ptd-42.webp" alt="ปุ่ม Program to Device เลข 42"></li>
-<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> (ครั้งแรก IDE ถาม PIN ก่อน: หน้า "กิจกรรม 1 ขั้น 1 บนเครื่องจริง" ข้อ 11–16)</span><img src="img/steps/s10/st-upok-43.webp" alt="ปุ่ม OK ของ Upload Successful เลข 43" style="max-height:140px"></li>
-<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับเข้า</b></span><img src="img/steps/s10/st-sc_accept-44.webp" alt="ปุ่ม รับเข้า เลข 44"></li>
-<li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span><img src="img/steps/s10/st-sc_done-45.webp" alt="ปุ่ม เสร็จ เลข 45"></li>
+<ol class="steps" style="counter-reset:st 40">
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด เลือกทั้งหมดด้วย Ctrl+A (Mac: Cmd+A)</span><img src="img/steps/s10/st-rt_all-41.webp" alt="ช่องโค้ดของ BENTO IDE เลข 41"></li>
+<li><span>ใน <b>BENTO IDE</b> พิมพ์ 2 บรรทัดทับ: <code>import mqtt</code> และ <code>print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))</code></span><img src="img/steps/s10/st-rt_two-42.webp" alt="ช่องโค้ดหลังพิมพ์ 2 บรรทัด import mqtt และ print mqtt.pair เลข 42"></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ช่องโค้ดเหลือ 2 บรรทัด</div>
+</div>
+
+<div class="credit">ภาพจาก BENTO IDE · ข้อ 41 เป็นช่องโค้ดตอนมีโค้ดตัวอย่างอยู่ ข้อ 42 เป็น 2 บรรทัดที่พิมพ์แล้ว (ใส่รหัสและ IP ของคุณแทนข้อความไทย)</div>
+
+---
+
+<style scoped>
+.sbs{display:block} .sbs .steps{font-size:.8em} .sbs .steps li{align-items:center;margin:.2em 0}
+.sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
+</style>
+
+## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 2)
+
+<div class="play sbs">
+<ol class="steps" style="counter-reset:st 42">
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span><img src="img/steps/s10/st-rt_ptd-43.webp" alt="ปุ่ม Program to Device เลข 43"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> (ครั้งแรก IDE ถาม PIN ก่อน: หน้า "กิจกรรม 1 ขั้น 1 บนเครื่องจริง" ข้อ 11–16)</span><img src="img/steps/s10/st-upok-44.webp" alt="ปุ่ม OK ของ Upload Successful เลข 44" style="max-height:140px"></li>
+<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับเข้า</b></span><img src="img/steps/s10/st-sc_accept-45.webp" alt="ปุ่ม รับเข้า เลข 45"></li>
+<li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span><img src="img/steps/s10/st-sc_done-46.webp" alt="ปุ่ม เสร็จ เลข 46"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> Scene รับบอร์ด <code>bento-rt-board</code> เข้าแล้ว กล่องปิด</div>
 </div>
@@ -2266,14 +2284,14 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 .sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
 </style>
 
-## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 2)
+## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 3)
 
 <div class="play sbs">
-<ol class="steps" style="counter-reset:st 45">
-<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Examples</b></span><img src="img/steps/s10/st-rt_examples-46.webp" alt="ปุ่ม Examples บนแถบเครื่องมือ เลข 46"></li>
-<li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ <code>esi-reterminal-board-to-scene</code></span><img src="img/steps/s10/st-rt_search-47.webp" alt="ช่องค้นหาตัวอย่าง เลข 47"></li>
-<li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่างนั้น</span><img src="img/steps/s10/st-rt_excard-48.webp" alt="การ์ดตัวอย่าง เลข 48"></li>
-<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span><img src="img/steps/s10/st-rt_open-49.webp" alt="ปุ่ม Open in Python เลข 49"></li>
+<ol class="steps" style="counter-reset:st 46">
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Examples</b></span><img src="img/steps/s10/st-rt_examples-47.webp" alt="ปุ่ม Examples บนแถบเครื่องมือ เลข 47"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ <code>esi-reterminal-board-to-scene</code></span><img src="img/steps/s10/st-rt_search-48.webp" alt="ช่องค้นหาตัวอย่าง เลข 48"></li>
+<li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่างนั้น</span><img src="img/steps/s10/st-rt_excard-49.webp" alt="การ์ดตัวอย่าง เลข 49"></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span><img src="img/steps/s10/st-rt_open-50.webp" alt="ปุ่ม Open in Python เลข 50"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> โค้ดตัวอย่างกลับมาในช่อง Python</div>
 </div>
@@ -2287,13 +2305,13 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 .sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
 </style>
 
-## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 3)
+## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 4)
 
 <div class="play sbs">
-<ol class="steps" style="counter-reset:st 49">
-<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span><img src="img/steps/s10/st-sc_copy-50.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 50"></li>
-<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s10/st-rt_sel-51.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 51"></li>
-<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (คัดลอกในข้อ 50) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s10/st-rt_pasted-52.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 52"></li>
+<ol class="steps" style="counter-reset:st 50">
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span><img src="img/steps/s10/st-sc_copy-51.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 51"></li>
+<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s10/st-rt_sel-52.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 52"></li>
+<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (คัดลอกในข้อ 51) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s10/st-rt_pasted-53.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 53"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</div>
 </div>
@@ -2307,13 +2325,13 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 .sbs .steps li span{flex:1} .sbs .steps li img{width:52%;max-height:100px;object-fit:contain;object-position:right center;filter:none;border-radius:6px}
 </style>
 
-## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 4)
+## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 5)
 
 <div class="play sbs">
-<ol class="steps" style="counter-reset:st 52">
-<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b> อีกครั้ง</span><img src="img/steps/s10/st-rt_ptd-53.webp" alt="ปุ่ม Program to Device เลข 53"></li>
-<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s10/st-upok-54.webp" alt="ปุ่ม OK ของ Upload Successful เลข 54" style="max-height:140px"></li>
-<li><span>ที่เครื่อง <b>reTerminal</b> กดปุ่ม <b>F1</b> ค้างไว้ ดูจอและชิ้นใน Scene</span><img src="img/steps/s10/st-rt_f1-55.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 55 ตัวอักษร A คำว่า linked ตัวอักษร B ชิ้น reTerminal ใน Scene ปุ่ม F1 เป็น 1" style="max-height:130px"></li>
+<ol class="steps" style="counter-reset:st 53">
+<li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b> อีกครั้ง</span><img src="img/steps/s10/st-rt_ptd-54.webp" alt="ปุ่ม Program to Device เลข 54"></li>
+<li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span><img src="img/steps/s10/st-upok-55.webp" alt="ปุ่ม OK ของ Upload Successful เลข 55" style="max-height:140px"></li>
+<li><span>ที่เครื่อง <b>reTerminal</b> กดปุ่ม <b>F1</b> ค้างไว้ ดูจอและชิ้นใน Scene</span><img src="img/steps/s10/st-rt_f1-56.webp" alt="จอ reTerminal ปุ่ม F1 ติด เลข 56 ตัวอักษร A คำว่า linked ตัวอักษร B ชิ้น reTerminal ใน Scene ปุ่ม F1 เป็น 1" style="max-height:130px"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้น <b>linked</b> ปุ่ม F1 ติด</div>
 </div>
@@ -2322,7 +2340,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 ---
 
-## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 5)
+## ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 6)
 
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ชิ้น <b>reTerminal ของคุณ</b> ใน Scene ขึ้น ปุ่ม F1 <b>1</b> และ ไฟ USR <b>1</b> เหมือนบนจอ</div></div>
 
