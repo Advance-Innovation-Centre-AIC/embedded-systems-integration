@@ -186,6 +186,10 @@ Embedded Systems Integration คาบ 2 จาก 15
 | <img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุบน reTerminal" style="height:40px;filter:none"> | **3 จอบ้านพักผู้สูงอายุ** บน Emulator หรือจับคู่ reTerminal แล้วส่งลงจอ | เห็นป้าย SIM และบอกได้ว่าแปลว่าอะไร |
 | <img src="img/course/myscene-card.webp" alt="แท็บภารกิจของ Scene" style="height:40px;filter:none"> | **4 ภารกิจของ Scene** หลังพัก | อ่านผล ผ่าน ไม่ผ่าน ยังตัดสินไม่ได้ |
 
+---
+
+## วันนี้ทำอะไร: เซนเซอร์ของ Eva ขึ้นจอ แล้วต่อเป็นสายโซ่ถึง Scene (ต่อ)
+
 <div class="timeline">
 <div style="flex:10;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
 <div style="flex:15;background:#1e88e5"><b>0:10</b>เตรียมสนาม</div>
@@ -274,6 +278,10 @@ Embedded Systems Integration คาบ 2 จาก 15
 <div class="see"><b>ควรเห็น</b> ปุ่ม <b>Run on Emulator</b> พร้อมกด ถ้ามีบอร์ด ป้ายข้างปุ่ม Connect ขึ้น <b>Connected · PSoC Edge Eval Kit</b></div>
 </div>
 </div>
+
+---
+
+## เตรียมสนาม: ทำให้ครบก่อนเริ่มกิจกรรม (ต่อ)
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> Chrome ไม่เห็นพอร์ต ให้เปลี่ยนเป็นสาย USB-C ที่ส่งข้อมูลได้ (สายชาร์จอย่างเดียวใช้ไม่ได้) จดชื่อบอร์ด <code>eva-&lt;เลขโต๊ะ&gt;</code> และ <code>ret-&lt;เลขโต๊ะ&gt;</code> ใช้เลขโต๊ะ ไม่ใช้ชื่อจริง</div>
 
@@ -520,6 +528,10 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <figure><img src="img/steps/s02/s02-pvg-poor.webp" alt="จอ dash-capsense ขึ้นข้อความสถานะ Released, 0 % และ Events 0 ในกรอบ ① โดยไม่มีคำบอกว่าปกติหรือไม่" style="max-height:230px"><figcaption><b>ก่อน</b> <code>dash-capsense</code> ① ขึ้นแค่สถานะดิบ (<code>Released</code>, <code>0 %</code>, <code>Events: 0</code>) คนมอง ต้องเดาเองว่าแบบนี้ปกติหรือไม่</figcaption></figure>
 <figure><img src="img/steps/s02/s02-05-fish-pond.webp" alt="จอ hmi-farm-fish-pond ในกรอบ ① วงแหวนสีเขียว เลข 5.0 mg/L ตัวใหญ่ และคำว่า ปลอดภัย" style="max-height:230px"><figcaption><b>หลัง</b> <code>hmi-farm-fish-pond</code> ① วงแหวนเขียว เลขใหญ่ <code>5.0 mg/L</code> และคำว่า <b>ปลอดภัย</b> อ่านจบในครั้งเดียวโดยไม่ต้องเดา</figcaption></figure>
 </div>
+
+---
+
+## จอแย่ vs จอดี: ค่าเดียวกัน คนละความหมาย (ต่อ)
 
 <div style="font-size:.74em;line-height:1.35;margin:.3em 0">
 <p><b>ใช้สีให้น้อยที่สุดที่ยังบอกสถานะได้</b> หลักของจอระดับ L1–L2 คือสีเด่นไว้บอกสิ่งผิดปกติ ตัวอย่างบ่อปลาข้างบนยังใช้สีเขียวตอนปกติ เทียบกับหลักนี้แล้วเห็นอะไร</p>
