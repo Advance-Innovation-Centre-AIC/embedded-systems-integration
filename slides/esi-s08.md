@@ -929,7 +929,7 @@ words, colour = judge(V["level"], fresh)
 </div>
 
 
-<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p29b-screen-start-and-run.webp" alt="ตัวแก้ไขโค้ดและจอ Studio ใน Emulator โปรไฟล์ TESAIoT Dev Kit (ตัวอย่างจอถังน้ำ) แถบดำปิดค่าของบรรทัด 1 3 17 ซึ่งต้องวางจากแผง Connect a board ของ Scene ไม่ใช่ค่าว่าง" style="max-height:230px"></div><div>
+<div class="cols"><div class="c45"><img src="img/steps/s08/s08-p29b-screen-start-and-run.webp" alt="ตัวแก้ไขโค้ดและจอ Studio ใน Emulator โปรไฟล์ TESAIoT Dev Kit (ตัวอย่างจอถังน้ำ) แถบดำปิดค่าของบรรทัด 1 3 17 ไม่ใช่ค่าว่าง บรรทัด 1 และ 3 วางจากแผง Connect a board ของ Scene บรรทัด 17 คือชื่อเครื่องของเรา" style="max-height:230px"></div><div>
 
 <div class="dots">
 
@@ -946,7 +946,7 @@ words, colour = judge(V["level"], fresh)
 ## กิจกรรม 4 ขั้น 3: วางส่วนของเรา แล้วรันจอจาก Studio (ต่อ)
 
 
-<div class="shot fit"><img src="img/steps/s08/s08-p30-code-above-marker.webp" alt="ตัวแก้ไขโค้ด บรรทัด 1-26 บรรทัด 25 คือเครื่องหมาย screen start และส่วนตั้งค่าอยู่เหนือมัน (ตัวอย่างจอถังน้ำ) แถบดำปิดค่าที่วางจากแผง Connect a board" style="max-height:300px"></div>
+<div class="shot fit"><img src="img/steps/s08/s08-p30-code-above-marker.webp" alt="ตัวแก้ไขโค้ด บรรทัด 1-26 บรรทัด 25 คือเครื่องหมาย screen start และส่วนตั้งค่าอยู่เหนือมัน (ตัวอย่างจอถังน้ำ) แถบดำปิดค่าของบรรทัด 1 3 17 ไม่ใช่ค่าว่าง" style="max-height:300px"></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอไม่ขยับ ชื่อวิดเจ็ตไม่ตรงกับที่ฟังก์ชันใช้ ส่วนตั้งค่าหายหลังส่งโค้ดจาก Studio อีกครั้ง แปลว่าวางไว้ <b>ใน</b> เครื่องหมาย ให้ย้ายขึ้นไปเหนือ <code>screen start</code> เวลาไม่พอ ใช้ <code>reterminal_panel.py</code> จากกิจกรรม 3 สาธิตได้ แต่เกณฑ์ "จอ" ไม่เต็ม</div>
 
