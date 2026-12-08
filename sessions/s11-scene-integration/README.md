@@ -1319,6 +1319,12 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 *เลข 10: แถวข้อความ (ภาพจากระบบถังน้ำ หัวข้อของคุณต่างกัน)*
 
+**11.** ใน <b>BENTO IDE</b> กด <b>Download .py</b> (ไอคอนไฟล์ลูกศรลง) เก็บไฟล์ Eva Kit ไว้ตรวจในกิจกรรม 4 (ได้ <code>main.py</code> ในโฟลเดอร์ Downloads)
+
+<img src="../../slides/img/steps/s11/s11-r8-send-11.webp" alt="เลข 11 ปุ่ม Download .py ไฟล์ Eva Kit (elder/)" width="720">
+
+*เลข 11: ปุ่ม Download .py ไฟล์ Eva Kit (elder/)*
+
 <img src="../../slides/img/steps/s11/s11-r4-field-live.webp" alt="จออุปกรณ์หน้างาน eva-07 ป้าย LIVE" width="720">
 
 <img src="../../slides/img/steps/s11/s11-r5-p-send-10.webp" alt="แผงข้อความมีแถวจากบอร์ด" width="720">
@@ -1709,7 +1715,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 *เลข 14: ปุ่ม เริ่ม*
 
-**15.** ใน <b>BENTO IDE</b> กด <b>Download .py</b> (ไอคอนไฟล์ลูกศรลง) ทีละโปรแกรม (reTerminal และ Eva Kit)
+**15.** ใน <b>BENTO IDE</b> กด <b>Download .py</b> (ไอคอนไฟล์ลูกศรลง) ได้ไฟล์ reTerminal (ไฟล์ Eva Kit ดาวน์โหลดแล้วในกิจกรรม 2 (4/4) ขั้น 11)
 
 <img src="../../slides/img/steps/s11/s11-r8-mis-15.webp" alt="เลข 15 ปุ่ม Download .py" width="720">
 
@@ -1727,23 +1733,23 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 *เลข 17: ตรวจ BENTO App*
 
-**18.** ใน <b>Scene</b> หน้าต่างเลือกไฟล์ ที่โฟลเดอร์ <b>Downloads</b> คลิกไฟล์ <code>main.py</code> (ไฟล์ reTerminal ที่ดาวน์โหลดก่อนในขั้น 15)
+**18.** ใน <b>Scene</b> หน้าต่างเลือกไฟล์ ที่โฟลเดอร์ <b>Downloads</b> คลิกไฟล์ที่ <b>Modified</b> ใหม่สุด (ไฟล์ reTerminal จากขั้น 15 ชื่อ <code>main (1).py</code> เพราะ <code>main.py</code> ที่เก่ากว่าคือไฟล์ Eva Kit)
 
-<img src="../../slides/img/steps/s11/s11-r8-mis-18.webp" alt="เลข 18 แถวไฟล์ main.py ในโฟลเดอร์ Downloads" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis2-18.webp" alt="เลข 18 แถวไฟล์ main (1).py ใหม่สุด ในโฟลเดอร์ Downloads" width="720">
 
-*เลข 18: แถวไฟล์ main.py ในโฟลเดอร์ Downloads*
+*เลข 18: แถวไฟล์ main (1).py ใหม่สุด ในโฟลเดอร์ Downloads*
 
 **19.** ใน <b>Scene</b> หน้าต่างเลือกไฟล์ มุมขวาล่าง กด <b>Open</b>
 
-<img src="../../slides/img/steps/s11/s11-r8-mis-19.webp" alt="เลข 19 ปุ่ม Open" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis2-19.webp" alt="เลข 19 ปุ่ม Open" width="720">
 
 *เลข 19: ปุ่ม Open*
 
-**20.** ใน <b>Scene</b> อ่านหัวรายงาน ต้องขึ้น <code>main.py</code> ไฟล์จากขั้น 18 (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ) ไฟล์ตัวอย่าง <code>hmi-pos-scene-basic</code> หลังขั้น 11 ขึ้น <b>ยังไม่ผ่าน</b> 2 ข้อ: ข้อ 2 เพราะบรรทัด 592 ต่อชื่อหัวข้อด้วยตัวแปร <code>PREFIX + n</code> ตัวตรวจจึงไม่รู้ชื่อจริง (ข้อนี้ยกเว้นได้ เขียนเหตุผลลงใบงาน) ข้อ 7 เพราะบรรทัด 46 ส่ง <code>username=</code> และ <code>password=</code> แบบระบุชื่อ ซึ่งบางบอร์ดไม่รับ
+**20.** ใน <b>Scene</b> อ่านหัวรายงาน ต้องขึ้นชื่อไฟล์จากขั้น 18 (ในภาพ <code>main (1).py</code>) (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ ขั้น 18 ใช้ <code>main.py</code>) ไฟล์ตัวอย่าง <code>hmi-pos-scene-basic</code> หลังขั้น 11 ขึ้น <b>ยังไม่ผ่าน</b> 2 ข้อ: ข้อ 2 เพราะบรรทัด 592 ต่อชื่อหัวข้อด้วยตัวแปร <code>PREFIX + n</code> ตัวตรวจจึงไม่รู้ชื่อจริง (ข้อนี้ยกเว้นได้ เขียนเหตุผลลงใบงาน) ข้อ 7 เพราะบรรทัด 46 ส่ง <code>username=</code> และ <code>password=</code> แบบระบุชื่อ ซึ่งบางบอร์ดไม่รับ
 
-<img src="../../slides/img/steps/s11/s11-r8-mis-20.webp" alt="เลข 20 หัวรายงาน main.py ระบบ pos ยังไม่ผ่าน (FAIL ข้อ 2 และ 7)" width="720">
+<img src="../../slides/img/steps/s11/s11-r8-mis2-20.webp" alt="เลข 20 หัวรายงาน main (1).py ระบบ pos ยังไม่ผ่าน (FAIL ข้อ 2 และ 7)" width="720">
 
-*เลข 20: หัวรายงาน main.py ระบบ pos ยังไม่ผ่าน (FAIL ข้อ 2 และ 7)*
+*เลข 20: หัวรายงาน main (1).py ระบบ pos ยังไม่ผ่าน (FAIL ข้อ 2 และ 7)*
 
 <img src="../../slides/img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน 13 ข้อ มีแถว PASS และ FAIL" width="720">
 

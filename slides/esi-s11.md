@@ -1521,12 +1521,14 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <li><span>ใน <b>Scene</b> แถบบน กด <b>แผงช่าง</b> (ถ้าแผงข้อความ MQTT ยังไม่ขึ้น)</span></li>
 <li><span>ใน <b>Scene</b> แผง <b>ข้อความ MQTT</b> กดตัวกรอง <b>บอร์ด</b></span></li>
 <li><span>ใน <b>Scene</b> หาแถว <code>…/telemetry</code> แล้วหมุนลูกบิดบน Eva Kit ดู <code>lvl</code> เปลี่ยน</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Download .py</b> (ไอคอนไฟล์ลูกศรลง) เก็บไฟล์ Eva Kit ไว้ตรวจในกิจกรรม 4 (ได้ <code>main.py</code> ในโฟลเดอร์ Downloads)</span></li>
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r5-p-send-07.webp" alt="เลข 7 ปุ่ม OK"><figcaption>เลข 7: ปุ่ม OK</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-p-send-08.webp" alt="เลข 8 ปุ่ม แผงช่าง"><figcaption>เลข 8: ปุ่ม แผงช่าง</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-p-send-09.webp" alt="เลข 9 ตัวกรอง บอร์ด"><figcaption>เลข 9: ตัวกรอง บอร์ด</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-p-send-10.webp" alt="เลข 10 แถวข้อความ (ภาพจากระบบถังน้ำ หัวข้อของคุณต่างกัน)"><figcaption>เลข 10: แถวข้อความ (ภาพจากระบบถังน้ำ หัวข้อของคุณต่างกัน)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-send-11.webp" alt="เลข 11 ปุ่ม Download .py ไฟล์ Eva Kit (elder/)"><figcaption>เลข 11: ปุ่ม Download .py ไฟล์ Eva Kit (elder/)</figcaption></figure>
 </div>
 
 ---
@@ -1797,10 +1799,10 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <div class="play sgl"><ol class="steps" style="counter-reset:st 12">
 <li><span>ใน <b>Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span></li>
 <li><span>ใน <b>Scene</b> กด <b>เริ่ม</b> ที่ภารกิจของสาย (ถ้าขึ้น <b>ใช้ ×N</b> ให้กดก่อน)</span></li>
-<li><span>ใน <b>BENTO IDE</b> กด <b>Download .py</b> (ไอคอนไฟล์ลูกศรลง) ทีละโปรแกรม (reTerminal และ Eva Kit)</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Download .py</b> (ไอคอนไฟล์ลูกศรลง) ได้ไฟล์ reTerminal (ไฟล์ Eva Kit ดาวน์โหลดแล้วในกิจกรรม 2 (4/4) ขั้น 11)</span></li>
 <li><span>ใน <b>Scene</b> แถบบน กด <b>ไฟล์</b></span></li>
 <li><span>ใน <b>Scene</b> เมนู เลือก <b>ตรวจ BENTO App ตามมาตรฐาน…</b></span></li>
-<li><span>ใน <b>Scene</b> หน้าต่างเลือกไฟล์ ที่โฟลเดอร์ <b>Downloads</b> คลิกไฟล์ <code>main.py</code> (ไฟล์ reTerminal ที่ดาวน์โหลดก่อนในขั้น 15)</span></li>
+<li><span>ใน <b>Scene</b> หน้าต่างเลือกไฟล์ ที่โฟลเดอร์ <b>Downloads</b> คลิกไฟล์ที่ <b>Modified</b> ใหม่สุด (ไฟล์ reTerminal จากขั้น 15 ชื่อ <code>main (1).py</code> เพราะ <code>main.py</code> ที่เก่ากว่าคือไฟล์ Eva Kit)</span></li>
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r8-mis-13.webp" alt="เลข 13 แท็บ ภารกิจ"><figcaption>เลข 13: แท็บ ภารกิจ</figcaption></figure>
@@ -1808,7 +1810,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <figure><img src="img/steps/s11/s11-r8-mis-15.webp" alt="เลข 15 ปุ่ม Download .py"><figcaption>เลข 15: ปุ่ม Download .py</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-mis-16.webp" alt="เลข 16 ปุ่ม ไฟล์"><figcaption>เลข 16: ปุ่ม ไฟล์</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-mis-17.webp" alt="เลข 17 ตรวจ BENTO App"><figcaption>เลข 17: ตรวจ BENTO App</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r8-mis-18.webp" alt="เลข 18 แถวไฟล์ main.py ในโฟลเดอร์ Downloads"><figcaption>เลข 18: แถวไฟล์ main.py ในโฟลเดอร์ Downloads</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis2-18.webp" alt="เลข 18 แถวไฟล์ main (1).py ใหม่สุด ในโฟลเดอร์ Downloads"><figcaption>เลข 18: แถวไฟล์ main (1).py ใหม่สุด ในโฟลเดอร์ Downloads</figcaption></figure>
 </div>
 
 ---
@@ -1817,11 +1819,11 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 18">
 <li><span>ใน <b>Scene</b> หน้าต่างเลือกไฟล์ มุมขวาล่าง กด <b>Open</b></span></li>
-<li><span>ใน <b>Scene</b> อ่านหัวรายงาน ต้องขึ้น <code>main.py</code> ไฟล์จากขั้น 18 (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ) ไฟล์ตัวอย่าง <code>hmi-pos-scene-basic</code> หลังขั้น 11 ขึ้น <b>ยังไม่ผ่าน</b> 2 ข้อ: ข้อ 2 เพราะบรรทัด 592 ต่อชื่อหัวข้อด้วยตัวแปร <code>PREFIX + n</code> ตัวตรวจจึงไม่รู้ชื่อจริง (ข้อนี้ยกเว้นได้ เขียนเหตุผลลงใบงาน) ข้อ 7 เพราะบรรทัด 46 ส่ง <code>username=</code> และ <code>password=</code> แบบระบุชื่อ ซึ่งบางบอร์ดไม่รับ</span></li>
+<li><span>ใน <b>Scene</b> อ่านหัวรายงาน ต้องขึ้นชื่อไฟล์จากขั้น 18 (ในภาพ <code>main (1).py</code>) (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ ขั้น 18 ใช้ <code>main.py</code>) ไฟล์ตัวอย่าง <code>hmi-pos-scene-basic</code> หลังขั้น 11 ขึ้น <b>ยังไม่ผ่าน</b> 2 ข้อ: ข้อ 2 เพราะบรรทัด 592 ต่อชื่อหัวข้อด้วยตัวแปร <code>PREFIX + n</code> ตัวตรวจจึงไม่รู้ชื่อจริง (ข้อนี้ยกเว้นได้ เขียนเหตุผลลงใบงาน) ข้อ 7 เพราะบรรทัด 46 ส่ง <code>username=</code> และ <code>password=</code> แบบระบุชื่อ ซึ่งบางบอร์ดไม่รับ</span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r8-mis-19.webp" alt="เลข 19 ปุ่ม Open"><figcaption>เลข 19: ปุ่ม Open</figcaption></figure>
-<figure style="grid-column:span 2"><img src="img/steps/s11/s11-r8-mis-20.webp" alt="เลข 20 หัวรายงาน main.py ระบบ pos ยังไม่ผ่าน (FAIL ข้อ 2 และ 7)" style="height:340px"><figcaption>เลข 20: หัวรายงาน main.py ระบบ pos ยังไม่ผ่าน (FAIL ข้อ 2 และ 7)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis2-19.webp" alt="เลข 19 ปุ่ม Open"><figcaption>เลข 19: ปุ่ม Open</figcaption></figure>
+<figure style="grid-column:span 2"><img src="img/steps/s11/s11-r8-mis2-20.webp" alt="เลข 20 หัวรายงาน main (1).py ระบบ pos ยังไม่ผ่าน (FAIL ข้อ 2 และ 7)" style="height:340px"><figcaption>เลข 20: หัวรายงาน main (1).py ระบบ pos ยังไม่ผ่าน (FAIL ข้อ 2 และ 7)</figcaption></figure>
 </div>
 
 ---
