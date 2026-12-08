@@ -235,12 +235,12 @@ Embedded Systems Integration คาบ 10 / 15
 
 <div class="credit">ภาพจาก BENTO Scene และแผนภาพของคอร์ส</div>
 
-<div class="shot"><img src="img/steps/s10/s10-crop-dots-vocab.webp" alt="การ์ดภารกิจไม่ผ่าน เลข 1 ที่ชื่อคำเตือน fridge_door_open เลข 2 ที่บรรทัดค่าตอนตัดสิน" style="max-height:100px"></div>
+<div class="shot"><img src="img/steps/s10/s10-crop-dots-vocab.webp" alt="การ์ดภารกิจไม่ผ่าน ตัว A ที่ชื่อคำเตือน fridge_door_open ตัว B ที่บรรทัดค่าตอนตัดสิน" style="max-height:100px"></div>
 <div class="credit">ภาพจาก BENTO Scene การ์ดภารกิจ fridge_door ของ hmi-pos-scene-basic (ร้านกาแฟ) เป็นตัวแทน ชื่อคำเตือนในภาพคือ fridge_door_open</div>
 <div class="dots">
 
-① `fridge_door_open` → ชื่อที่การ์ดภารกิจรอ (ภาพ ①)
-② `alarms` → ค่าตอนตัดสินอ่านจากรายการนี้ (ภาพ ②)
+**A** `fridge_door_open` → ชื่อที่การ์ดภารกิจรอ (ภาพ A)
+**B** `alarms` → ค่าตอนตัดสินอ่านจากรายการนี้ (ภาพ B)
 
 </div>
 
@@ -355,12 +355,12 @@ Embedded Systems Integration คาบ 10 / 15
 
 <div class="credit">ภาพจาก BENTO Scene จอ reTerminal จริง และ BENTO IDE ขั้นเต็มของแต่ละเรื่องอยู่ในสไลด์ของคาบนั้น</div>
 
-<div class="shot"><img src="img/steps/s10/s10-crop-dots-studio-report.webp" alt="เลข 1 ที่ปุ่มใน HMI Studio เลข 2 ที่หัวรายงานตรวจ BENTO App" style="max-height:120px"></div>
+<div class="shot"><img src="img/steps/s10/s10-crop-dots-studio-report.webp" alt="ตัว A ที่ปุ่มใน HMI Studio ตัว B ที่หัวรายงานตรวจ BENTO App" style="max-height:120px"></div>
 <div class="credit">ภาพ: HMI Studio ตัวอย่าง Bangkok weather · รายงานตรวจของ E17.py (ระบบ industry) เป็นตัวแทน</div>
 <div class="dots">
 
-① `# >>> HMI Studio` → Studio เขียนใหม่เฉพาะช่วงนี้ เมื่อแก้ปุ่ม (ภาพ ①)
-② `# <<< HMI Studio` → ปลายช่วง นอกช่วงเป็นของเรา ผลตรวจดูในรายงาน (ภาพ ②)
+**A** `# >>> HMI Studio` → Studio เขียนใหม่เฉพาะช่วงนี้ เมื่อแก้ปุ่ม (ภาพ A)
+**B** `# <<< HMI Studio` → ปลายช่วง นอกช่วงเป็นของเรา ผลตรวจดูในรายงาน (ภาพ B)
 
 </div>
 
@@ -397,12 +397,12 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <div class="credit">คู่มือ BENTO Scene "บอร์ดตัดสิน แล้วรายงานทาง gateway/status" send() (อ่านใน Emulator เท่านั้น) ใน <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a></div>
 
-<div class="shot"><img src="img/steps/s10/s10-crop-dots-send.webp" alt="การ์ดภารกิจไม่ผ่าน เลข 1 ที่ชื่อคำเตือนที่รอ เลข 2 ที่ค่าตอนตัดสิน gateway.status.alarms" style="max-height:140px"></div>
+<div class="shot"><img src="img/steps/s10/s10-crop-dots-send.webp" alt="การ์ดภารกิจไม่ผ่าน ตัว A ที่ชื่อคำเตือนที่รอ ตัว B ที่ค่าตอนตัดสิน gateway.status.alarms" style="max-height:140px"></div>
 <div class="credit">ภาพจาก BENTO Scene การ์ดภารกิจ fridge_door ของ hmi-pos-scene-basic (ร้านกาแฟ) เป็นตัวแทน โค้ดข้างบนเป็นของเครื่องอัด ชื่อคำเตือนในภาพคือ fridge_door_open</div>
 <div class="dots">
 
-① `"alarms": a` → ชื่อในรายการนี้คือชื่อที่การ์ดภารกิจรอ (ภาพ ①)
-② `msg = {` → ข้อความนี้ไป `gateway/status` แล้ว Scene อ่านเป็นค่าตอนตัดสิน (ภาพ ②)
+**A** `"alarms": a` → ชื่อในรายการนี้คือชื่อที่การ์ดภารกิจรอ (ภาพ A)
+**B** `msg = {` → ข้อความนี้ไป `gateway/status` แล้ว Scene อ่านเป็นค่าตอนตัดสิน (ภาพ B)
 
 </div>
 
@@ -1182,13 +1182,13 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① ข้อ 2 ขึ้นผลแปลก แปลว่าเปิดระบบผิดก่อนกดตรวจ ② ผลไม่เปลี่ยนหลังแก้ แปลว่าเลือกไฟล์เก่า ดูชื่อไฟล์บรรทัดบนสุด ความหมายทั้ง 13 ข้ออยู่ที่คาบ 6 หน้า "มาตรฐาน Smart HMI 13 ข้อ" </div>
 
-<div class="shot"><img src="img/steps/s10/s10-crop-dots-check26.webp" alt="รายงานตรวจครั้งแรก เลข 1 ที่ข้อ 2 เลข 2 ที่ข้อ 6" style="max-height:300px"></div>
+<div class="shot"><img src="img/steps/s10/s10-crop-dots-check26.webp" alt="รายงานตรวจครั้งแรก ตัว A ที่ข้อ 2 ตัว B ที่ข้อ 6" style="max-height:300px"></div>
 <div class="credit">ภาพ: รายงานตรวจของ E17.py (ระบบ industry) เป็นตัวแทน</div>
 
 <div class="dots">
 
-① `PREFIX = "industry/"` → ข้อ 2 ในรายงาน: ทุกหัวข้อต้องขึ้นต้นด้วยค่านี้ (ภาพ ①)
-② `if not L["live"]:` → ข้อ 6 ในรายงาน: ไม่ส่งค่าจำลองไป Scene (ภาพ ②)
+**A** `PREFIX = "industry/"` → ข้อ 2 ในรายงาน: ทุกหัวข้อต้องขึ้นต้นด้วยค่านี้ (ภาพ A)
+**B** `if not L["live"]:` → ข้อ 6 ในรายงาน: ไม่ส่งค่าจำลองไป Scene (ภาพ B)
 
 </div>
 
@@ -1198,7 +1198,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s10/s10-crop-dots-check246.webp" alt="รายงานตรวจครั้งแรกของ E17.py ข้อ 2 ถึง 6 เลข 1 ข้างข้อ 2 FAIL ชี้บรรทัด 54 และ 46 หัวข้ออ่านจากโค้ดไม่ได้ เลข 2 ข้างข้อ 4 PASS เลข 3 ข้างข้อ 6 FAIL บรรทัด 46 ส่งโดยไม่มีตัวบอกว่าต่ออยู่" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps/s10/s10-crop-dots-check246.webp" alt="รายงานตรวจครั้งแรกของ E17.py ข้อ 2 ถึง 6 ตัว A ข้างข้อ 2 FAIL ชี้บรรทัด 54 และ 46 หัวข้ออ่านจากโค้ดไม่ได้ ตัว B ข้างข้อ 4 PASS ตัว C ข้างข้อ 6 FAIL บรรทัด 46 ส่งโดยไม่มีตัวบอกว่าต่ออยู่" style="max-height:260px"></div>
 <div class="credit">ภาพ: รายงานตรวจของ E17.py (ระบบ industry) เลขบรรทัดในรายงานเป็นของ E17.py ไม่ใช่ของตัวอย่าง</div>
 </div>
 <div>
@@ -1213,9 +1213,9 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="dots">
 
-① ข้อ 2 FAIL เพราะบรรทัด 54 และ 46 ของ E17.py ต่อหัวข้อแบบ `PREFIX + t` และ `*args` ตัวตรวจอ่านไม่ได้ ในตัวอย่างค้น `PREFIX + t` (ภาพ ①)
-② `listen()` → ข้อ 4 PASS (ภาพ ②)
-③ ข้อ 6 FAIL เพราะบรรทัด 46 ของ E17.py ส่งโดยไม่มีตัวบอกว่าต่ออยู่ ในตัวอย่างคือ `if not L["live"]:` (ภาพ ③)
+**A** ข้อ 2 FAIL เพราะบรรทัด 54 และ 46 ของ E17.py ต่อหัวข้อแบบ `PREFIX + t` และ `*args` ตัวตรวจอ่านไม่ได้ ในตัวอย่างค้น `PREFIX + t` (ภาพ A)
+**B** `listen()` → ข้อ 4 PASS (ภาพ B)
+**C** ข้อ 6 FAIL เพราะบรรทัด 46 ของ E17.py ส่งโดยไม่มีตัวบอกว่าต่ออยู่ ในตัวอย่างคือ `if not L["live"]:` (ภาพ C)
 
 </div>
 </div>
@@ -1342,8 +1342,8 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 ## จอแย่ vs จอดี: ชุดพื้นฐาน กับชุดกลางของเครื่องอัด
 
 <div class="duo">
-<figure><img src="img/steps/s10/s10-pvg-poor.webp" alt="จอ hmi-machine-control-scene-basic บน Emulator ชุดพื้นฐาน กรอบ ① ครอบทั้งจอ" style="max-height:260px"><figcaption style="font-size:.6em"><b>ก่อน</b> <code>hmi-machine-control-scene-basic</code> ชุดพื้นฐาน จอเครื่องอัดที่ต่อ Scene ได้ กรอบ ① คือทั้งจอ ให้วงจุดที่คนหน้าเครื่องอ่านยากเองบนภาพ</figcaption></figure>
-<figure><img src="img/steps/s10/s10-pvg-good.webp" alt="จอ hmi-machine-control-scene-mid บน Emulator ชุดกลาง กรอบ ① ครอบทั้งจอ" style="max-height:260px"><figcaption style="font-size:.6em"><b>หลัง</b> <code>hmi-machine-control-scene-mid</code> ชุดกลาง ข้อมูลชุดเดียวกัน มีคำกำกับทุกสถานะ และมีภารกิจระดับกลางให้ Scene ตัดสิน</figcaption></figure>
+<figure><img src="img/steps/s10/s10-pvg-poor.webp" alt="จอ hmi-machine-control-scene-basic บน Emulator ชุดพื้นฐาน กรอบ A ครอบทั้งจอ" style="max-height:260px"><figcaption style="font-size:.6em"><b>ก่อน</b> <code>hmi-machine-control-scene-basic</code> ชุดพื้นฐาน จอเครื่องอัดที่ต่อ Scene ได้ กรอบ A คือทั้งจอ ให้วงจุดที่คนหน้าเครื่องอ่านยากเองบนภาพ</figcaption></figure>
+<figure><img src="img/steps/s10/s10-pvg-good.webp" alt="จอ hmi-machine-control-scene-mid บน Emulator ชุดกลาง กรอบ A ครอบทั้งจอ" style="max-height:260px"><figcaption style="font-size:.6em"><b>หลัง</b> <code>hmi-machine-control-scene-mid</code> ชุดกลาง ข้อมูลชุดเดียวกัน มีคำกำกับทุกสถานะ และมีภารกิจระดับกลางให้ Scene ตัดสิน</figcaption></figure>
 </div>
 
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b> คุยกับเพื่อนข้างตัว 1 นาที แล้วตอบเป็นประโยคเดียว สายอื่นเทียบตัว basic กับตัว mid ของสายตัวเอง เช่น <code>hmi-pos-scene-basic</code> กับ <code>hmi-pos-scene-mid</code></div>
@@ -1793,12 +1793,12 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="think" style="font-size:.7em"><b>ทายก่อน</b> ตัวอย่างดิบไม่ผ่านข้อ 1 จนกว่าจะวาง 5 บรรทัด ส่วนข้อ 2 และ 7 ไม่ผ่านทั้งก่อนและหลังวาง (ข้อ 2: topic ต่อสตริง อ่านจากโค้ดไม่ได้ ข้อ 7: <code>mqtt.connect</code> ส่ง <code>username=</code> กับ <code>password=</code> แบบระบุชื่อ) โค้ดสองแบบนี้ถูกต้อง แต่ตัวตรวจ Scene รุ่นนี้ยังไม่รู้จัก จึงไม่ใช่เราทำพัง</div>
 
-<div class="shot"><img src="img/steps/s10/s10-crop-dots-check12.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐานของ E17.py เลข 1 ข้างข้อ 1 FAIL ไม่มีบรรทัด PLC_HOST และ PLC_PORT เลข 2 ข้างข้อ 2 FAIL" style="max-height:150px"></div>
+<div class="shot"><img src="img/steps/s10/s10-crop-dots-check12.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐานของ E17.py ตัว A ข้างข้อ 1 FAIL ไม่มีบรรทัด PLC_HOST และ PLC_PORT ตัว B ข้างข้อ 2 FAIL" style="max-height:150px"></div>
 <div class="credit">ภาพ: รายงานตรวจของ E17.py (ระบบ industry) เป็นตัวแทน</div>
 <div class="dots">
 
-① `PLC_HOST` → ข้อ 1 ไม่ผ่านจนกว่าจะวาง 5 บรรทัด (ภาพ ①)
-② `topic` → ข้อ 2 หัวข้อต่อสตริง อ่านจากโค้ดไม่ได้ (ภาพ ②)
+**A** `PLC_HOST` → ข้อ 1 ไม่ผ่านจนกว่าจะวาง 5 บรรทัด (ภาพ A)
+**B** `topic` → ข้อ 2 หัวข้อต่อสตริง อ่านจากโค้ดไม่ได้ (ภาพ B)
 
 </div>
 
@@ -2312,8 +2312,8 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <div class="tip">สี่ขั้นทุกคาบ: ① ทายจากการ์ดภารกิจ ② คลิก <code>on_&lt;id&gt;()</code> ในแผง OUTLINE แล้วรันบน Emulator ที่ต่อ Scene ③ แก้ให้เป็นของฉัน ④ ให้ภารกิจตัดสิน ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 
 </div><div class="c40">
-<div class="shot"><img src="img/course/myscene-2.webp" alt="แผงต่อบอร์ดขึ้นบอร์ด bento-mc-mid และแท็บภารกิจขึ้นผ่าน" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 (รุ่นก่อน ภาพนี้ยังไม่ตั้งรหัสลับ ของเราต้องตั้ง) ② บอร์ดของเรา ③ ผลของภารกิจ</div>
+<div class="shot"><img src="img/steps/s10/s10-myscene-2-ab.webp" alt="แผงต่อบอร์ดขึ้นบอร์ด bento-mc-mid และแท็บภารกิจขึ้นผ่าน" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.6.9 (รุ่นก่อน ภาพนี้ยังไม่ตั้งรหัสลับ ของเราต้องตั้ง) A บอร์ดของเรา B ผลของภารกิจ</div>
 </div></div>
 
 ---
@@ -2453,11 +2453,11 @@ s10 | กิจกรรม _/5 | มั่นใจ _/5 | ภารกิจ __
 </div>
 </div>
 
-<div class="shot"><img src="img/steps/s10/s10-crop-dots-summary.webp" alt="เลข 1 ข้างกล่อง Pass ของการ์ดภารกิจ Chiller door left open เลข 2 ข้างหัวรายงานตรวจ BENTO App ของ E17.py" style="max-height:110px"></div>
+<div class="shot"><img src="img/steps/s10/s10-crop-dots-summary.webp" alt="ตัว A ข้างกล่อง Pass ของการ์ดภารกิจ Chiller door left open ตัว B ข้างหัวรายงานตรวจ BENTO App ของ E17.py" style="max-height:110px"></div>
 <div class="credit">ภาพ: การ์ดภารกิจ fridge_door ของ hmi-pos-scene-basic (ร้านกาแฟ) · รายงานตรวจของ E17.py</div>
 <div class="dots">
 
-① `ภารกิจ ____ ผล ____` → เติมจากการ์ดภารกิจ (ภาพ ①)
-② `13 ข้อ: PASS _ FAIL _` → นับจากรายงานตรวจ (ภาพ ②)
+**A** `ภารกิจ ____ ผล ____` → เติมจากการ์ดภารกิจ (ภาพ A)
+**B** `13 ข้อ: PASS _ FAIL _` → นับจากรายงานตรวจ (ภาพ B)
 
 </div>
