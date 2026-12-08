@@ -511,7 +511,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 </div>
 
-<div class="shot"><img src="img/steps/s09/s09-crop-mission-rows.webp" alt="แถวภารกิจในแท็บภารกิจของ BENTO Scene" style="height:100px"></div>
+<div class="shot"><img src="img/steps/s09/s09-r-tabs.webp" alt="แท็บเหตุขัดข้องและแท็บภารกิจใน BENTO Scene" style="height:100px"></div>
 <!-- dense-ok: ตารางค้นชื่อ ผู้เรียนอ่านแถวของสายตัวเองแถวเดียว -->
 
 ---
@@ -888,7 +888,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 <div class="see"><b>ผ่านเมื่อ</b> อธิบายให้เพื่อน 1 คนฟังได้ครบ 3 โหมดใน 2 นาที และเพื่อนเล่ากลับได้</div>
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> วันนี้ไม่ต้องกรอกช่องใดในการ์ดห้องร่วม ค่าของโบรกเกอร์ห้องเรียนอยู่ในหน้า "ผสมจริง + จำลอง ขั้น A และโบรกเกอร์ห้องเรียน broker.bentoedge.com" ตอบข้อ ค ไม่ได้ อ่านข้อควรรู้ของโหมด 2 ข้อ 1 เรื่อง Wi-Fi ที่กันไม่ให้เครื่องเห็นกัน</div>
 
-<div class="shot"><img src="img/steps/s09/s09-modes-2-wifi.webp" alt="การ์ดโหมดบอร์ดจริงใน Wi-Fi เดียวกันในตัวช่วยตั้งค่า" style="height:120px"></div>
+<div class="shot"><img src="img/steps/s09/s09-r-room.webp" alt="การ์ดห้องร่วมในตัวช่วยตั้งค่าของ BENTO Scene" style="height:130px"></div>
 
 ---
 
