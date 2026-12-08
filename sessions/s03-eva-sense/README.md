@@ -186,7 +186,24 @@
 
   A `ch.set_next(0, lv)` กราฟเส้นตามเวลา B `seg.text(str(lv))` เลขความดังตอนนี้ C `bar.value(lv)` แถบ
 
-- **จอแย่ (L4 TERMINAL):** แก้เพื่อเทียบเท่านั้น ใต้บรรทัด 78 `lv = mic.level()` ลบบรรทัด 86–88 (`ch.set_next(0, lv)`, `seg.text(str(lv))`, `bar.value(lv)`) แล้วใส่ `print(lv)` บรรทัดเดียว กด **Program to Device** แล้วดู TERMINAL จะเห็นเลขล้วน ไม่มีหน่วย ไม่มีสี เลื่อนผ่านเร็ว เสร็จแล้วเปิดตัวอย่างใหม่ (บอร์ดมีปัญหา: กด **Run on Emulator** กับไฟล์เดียวกัน)
+- **จอแย่ (L4 TERMINAL):** แก้เพื่อเทียบเท่านั้น ทำตามขั้นข้างล่าง
+
+1. ใน **BENTO IDE** ลากคลุมตั้งแต่ `ch` บรรทัด 86 ถึงท้ายบรรทัด 88
+2. ใน **BENTO IDE** พิมพ์ `print(lv)` ทับ
+3. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+4. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+
+<img src="../../slides/img/steps9/s03/bad-1.webp" alt="เลข 1 ลากคลุมบรรทัด 86 ถึง 88 เลข 2 ที่เดียวกันสำหรับพิมพ์ทับ เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม Replace" width="720">
+
+5. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+6. ใน **BENTO IDE** ดู TERMINAL จนเห็นเลขเลื่อนลงมาเรื่อย ๆ
+
+<img src="../../slides/img/steps9/s03/bad-2.webp" alt="เลข 5 ปุ่ม OK ใต้ Upload Successful เลข 6 TERMINAL ที่พิมพ์เลขล้วน" width="720">
+
+**ควรเห็น** เลขล้วน ไม่มีหน่วย ไม่มีสี เลื่อนผ่านเร็ว เทียบกับจอดีแล้วเปิดตัวอย่างใหม่
+
+**ถ้าไม่เห็นแบบนี้:** บอร์ดมีปัญหา: กด **▶ Run on Emulator** กับไฟล์เดียวกัน
+
 
   <img src="../../slides/img/steps/s03/s03-pvg-poor.webp" alt="จอแย่ TERMINAL พิมพ์เลขล้วนทุกรอบ" width="640">
 
@@ -520,7 +537,7 @@
 12. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
 13. ที่**บอร์ด** กด 10 ครั้งเท่าเดิม จดแล้วไปต่อ ไม่ต้องรอจบ
 
-<img src="../../slides/img/steps9/s03/act4a-4.webp" alt="เลข 12 ปุ่ม OK ใต้ Upload Successful เลข 13 ปุ่ม USER BTN1 (SW2) บน Eva Kit" width="720">
+<img src="../../slides/img/steps9/s03/act4a-4.webp" alt="เลข 12 ปุ่ม OK ใต้ Upload Successful เลข 13 ปุ่ม USER BTN1 (SW2) บน Eva Kit และจอตอน LOOP_MS = 5000 รับ 0 จาก 10 ครั้ง" width="720">
 
 **สลับลำดับเงื่อนไข**
 
@@ -612,7 +629,7 @@
   |---|---|---|---|
   | `room_hot` ห้องร้อนเกิน 30 °C ต้องเตือน | [`hmi-ambient-evening`](https://ide.bentoedge.com/?example=hmi-ambient-evening) | `room_too_hot` | ผ่าน |
   | `plant_water` ต้นไม้ขาดน้ำ ต้องบอกให้รดน้ำ | [`hmi-ambient-nature-lake`](https://ide.bentoedge.com/?example=hmi-ambient-nature-lake) | `plant_dry` | ผ่าน |
-  | `stuffy_air` CO2 เกิน 1200 ppm ต้องบอกให้เปิดหน้าต่าง | [`hmi-ambient-kinder-clock`](https://ide.bentoedge.com/?example=hmi-ambient-kinder-clock) | `co2_high` | ผ่าน |
+  | `stuffy_air` CO2 เกิน 1200 ppm ต้องบอกให้เปิดหน้าต่าง | [`hmi-ambient-nature-lake`](https://ide.bentoedge.com/?example=hmi-ambient-nature-lake) | `co2_high` | ผ่าน |
 
 - **ควรเห็น:** การ์ดของภารกิจนั้นขึ้น **ผ่าน**
 - **บอร์ดมีปัญหา:** ไม่ต้องรอบอร์ด ทางนี้รันบน Emulator อยู่แล้ว
@@ -720,17 +737,37 @@ def read_vibration():
 
 ### สนามของฉัน: เลือกเซนเซอร์ของ Eva Kit ที่แทนอุปกรณ์หน้างาน
 - **เป้า:** รู้ว่าภารกิจตัดสินจากค่าอะไร และเซนเซอร์ตัวไหนบน Eva Kit แทนค่านั้นได้
-- **ทำ:** (กลุ่ม A เปิด [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) จากลิงก์ เป็นตัวอย่างเฉพาะ Dev Kit ค้นจาก Eva ไม่เจอ อ่านโค้ดและลองใน Emulator เท่านั้น ห้ามส่งลงบอร์ด Eva) ในแผง **OUTLINE** คลิก `on_<id ของภารกิจ>()` ดูค่าที่ฟังก์ชันใช้ตัดสิน เช่น `on_curtain_stop()` ใช้ `L["lc"]` (สถานะม่านแสง) แล้วเลือกเซนเซอร์บน Eva Kit ที่แทนได้ ลองขยับตัวนั้นในแผง **HW** (Virtual Hardware Console) ของ Emulator เช่นลูกบิด **POTEN** แถบสัมผัส **CAPSENSE** หรือ **TILT · BMI270** (ไมค์อยู่ใต้ปุ่ม **Vision/Voice**) ขณะ Emulator ยังขึ้น SIM ค่าใน `on_*()` มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า จากนั้นทำขั้น 4 ผลของภารกิจ โค้ชเฉลยบนจอ
 
-  <img src="../../slides/img/dots/s03/p45-outline-dots.webp" alt="BENTO IDE แผง OUTLINE ที่ on_curtain_stop" width="640">
+**ทำ:** กลุ่ม A เปิด [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) จากลิงก์ เป็นตัวอย่างเฉพาะ Dev Kit ค้นจาก Eva ไม่เจอ อ่านโค้ดและลองใน Emulator เท่านั้น ห้ามส่งลงบอร์ด Eva ตารางกลุ่มอยู่ในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md)
 
-  A `on_curtain_stop()` ในแผง OUTLINE คลิกแล้วไปที่ฟังก์ชันของภารกิจ B `return L["lc"]` ค่าที่ใช้ตัดสิน (เลขบรรทัดในภาพเป็นรุ่นก่อน ปัจจุบันบรรทัด 659)
+1. ใน **BENTO IDE** การ์ดตัวอย่างของกลุ่ม (เปิดจากลิงก์ id ในตาราง สนามของฉัน) กด **Open in Python**
+2. ใน **BENTO IDE** แผง **OUTLINE** เลื่อนลง คลิก `on_curtain_stop()` (กลุ่มอื่นใช้ `on_<id ภารกิจของกลุ่ม>()`)
+3. ใน **BENTO IDE** อ่านบรรทัดใต้ `def` จดค่าที่ใช้ตัดสิน เช่น `L["lc"]` คือสถานะม่านแสง
+4. ใน **BENTO IDE** กด **▶ Run on Emulator** <!-- emu-ok: ภารกิจสนามของฉันทำบน Emulator -->
 
-  <img src="../../slides/img/dots/s03/p45b-missions.webp" alt="แท็บ Missions ใน BENTO Scene ภารกิจขึ้น Pass" width="640">
+<img src="../../slides/img/steps9/s03/mine-1.webp" alt="เลข 1 ปุ่ม Open in Python เลข 2 on_curtain_stop ในแผง OUTLINE เลข 3 บรรทัด return เลข 4 ปุ่มรันบน Emulator" width="720">
 
-  <img src="../../slides/img/dots/s03/hw-mine.webp" alt="Virtual Hardware Console ของ BENTO Emulator A ลูกบิด POTEN B CAPSENSE C TILT BMI270" width="560">
+5. ใน **BENTO Emulator** แผง **HW** ลองขยับตัวที่จะใช้แทน: ลูกบิด **POTEN** (A), **CAPSENSE** (B) หรือ **TILT** (C)
+6. ใน **BENTO Scene** แผง **ต่อบอร์ด** กด **วิธีต่อบอร์ดใหม่** (เปิดอยู่แล้วข้ามได้)
+7. ใน **BENTO Scene** กดไอคอน **คัดลอก** ของกล่อง 5 บรรทัด
+8. ใน **BENTO IDE** ลากคลุมบรรทัด 1–6 (`SCENE_IP` ถึง `PREFIX`)
+9. ใน **BENTO IDE** วางทับด้วย Ctrl+V (Mac ⌘V)
 
-  *ในแผง HW A ลูกบิด POTEN B CAPSENSE C TILT · BMI270* วิธีทำทีละขั้นและตารางกลุ่มอยู่ในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md)
+ระหว่างจอขึ้น SIM ค่าใน `on_*()` มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า ทำขั้น 6–11 ก่อน
+
+<img src="../../slides/img/steps9/s03/mine-2.webp" alt="เลข 5 ลูกบิด POTEN เลข 6 หัวข้อวิธีต่อบอร์ดใหม่ เลข 7 ไอคอนคัดลอก เลข 8 ลากคลุมบรรทัด 1 ถึง 6 เลข 9 ที่เดียวกันสำหรับวางทับ" width="720">
+
+10. ใน **BENTO IDE** กด **▶ Run on Emulator** อีกครั้ง <!-- emu-ok: ภารกิจสนามของฉันทำบน Emulator -->
+11. ใน **Chrome** หน้าต่าง **Access other apps and services on this device** กด **Allow**
+12. ใน **BENTO Scene** แผงล่างขวา กดแท็บ **ภารกิจ**
+13. ใน **BENTO Scene** การ์ดภารกิจของกลุ่ม กด **▷ เริ่ม** แล้วรอ (ภาพเป็นการ์ดภารกิจห้อง)
+
+<img src="../../slides/img/steps9/s03/mine-3.webp" alt="เลข 10 ปุ่มรันบน Emulator เลข 11 ปุ่ม Allow เลข 12 แท็บ ภารกิจ เลข 13 ปุ่ม เริ่ม" width="720">
+
+ผลของภารกิจ โค้ชเฉลยบนจอ ตัวอย่างการ์ดที่ผ่านแล้ว:
+
+<img src="../../slides/img/dots/s03/p45b-missions.webp" alt="แท็บ ภารกิจ ใน BENTO Scene การ์ดภารกิจขึ้น ผ่าน" width="640">
+
 - **ผ่านเมื่อ:** ตาราง 3 ช่อง ค่าในโค้ด, อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ
 - **ติดขัด:** Emulator ยังขึ้น SIM แปลว่ายังไม่ได้คัดลอก 5 บรรทัดจากแผงต่อบอร์ดของระบบกลุ่ม วางทับบรรทัด 1–6 (`SCENE_IP` ถึง `PREFIX`) หรือยังไม่ได้กด Allow ใน Chrome
 - **ต่อในสนามของฉัน 3 บรรทัด:**

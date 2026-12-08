@@ -824,16 +824,6 @@ B `gpio.led(2).on()` → ไฟ RGB ในแผง HW ติดตลอดท�
 </div>
 </div>
 <div>
-<p style="font-size:.66em;margin:.1em 0"><b>ทำจอแย่เอง</b> (แก้เพื่อเทียบเท่านั้น เสร็จแล้วเปิดตัวอย่างใหม่) ใต้บรรทัด 78 <code>lv = mic.level()</code> ลบบรรทัด 86–88 แล้วใส่บรรทัดเดียว:</p>
-
-```python
-# ลบ 3 บรรทัดนี้ (บรรทัด 86-88)
-#   ch.set_next(0, lv)
-#   seg.text(str(lv))
-#   bar.value(lv)
-print(lv)   # ใส่แทน
-```
-
 <div class="dots">
 
 A `ch.set_next(0, lv)` → กราฟเส้นตามเวลา (ภาพ A)
@@ -842,11 +832,51 @@ C `bar.value(lv)` → แถบ (ภาพ C)
 
 </div>
 
-<p style="font-size:.66em;margin:.1em 0">กด <b>Program to Device</b> แล้วดูจอบอร์ดกับ TERMINAL (บอร์ดมีปัญหา: Run on Emulator)</p>
+<p style="font-size:.66em;margin:.1em 0">อยากเห็นจอแย่บนบอร์ดของตัวเอง ทำตามสองหน้าถัดไป</p>
 </div>
 </div>
 
 <div class="tip"><b>มูลค่าของจอ</b> หัวหน้ากะหรือช่างซ่อมบำรุงในโรงงาน SME มองจอเสียงของเครื่องจักรจากไกล จอที่บอกทันทีว่ามีเสียงหรือเงียบช่วยให้หาเครื่องที่ผิดปกติได้เร็วขึ้น และลดการเดินไปตรวจผิดเครื่อง</div>
+
+---
+
+## ทำจอแย่เอง: ตัดจอออก เหลือแต่เลข
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/bad-1.webp" alt="เลข 1 ลากคลุมบรรทัด 86 ถึง 88 เลข 2 ที่เดียวกันสำหรับพิมพ์ทับ เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม Replace" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO IDE (แก้เพื่อเทียบเท่านั้น)</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 0;font-size:.62em">
+<li><span>ใน <b>BENTO IDE</b> ลากคลุมตั้งแต่ <code>ch</code> บรรทัด 86 ถึงท้ายบรรทัด 88</span></li>
+<li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>print(lv)</code> ทับ</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+</ol>
+<div class="see" style="font-size:.62em">ใต้บรรทัด 78 <code>lv = mic.level()</code> สามบรรทัดที่จะแทนคือ <code>ch.set_next</code>, <code>seg.text</code>, <code>bar.value</code></div>
+</div>
+</div>
+
+---
+
+## ทำจอแย่เอง (ต่อ)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/bad-2.webp" alt="เลข 5 ปุ่ม OK ใต้ Upload Successful เลข 6 TERMINAL ที่พิมพ์เลขล้วน" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO IDE</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4;font-size:.62em">
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ดู TERMINAL จนเห็นเลขเลื่อนลงมาเรื่อย ๆ</span></li>
+</ol>
+<div class="see" style="font-size:.62em"><b>ควรเห็น</b> เลขล้วน ไม่มีหน่วย ไม่มีสี เลื่อนผ่านเร็ว เทียบกับจอดีแล้วเปิดตัวอย่างใหม่</div>
+</div>
+</div>
+
+<div class="warn" style="font-size:.6em"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> กับไฟล์เดียวกัน</div>
 
 ---
 
@@ -1724,7 +1754,7 @@ C `ALERT_LIMIT = 15.0` → เส้นแดง ALERT 15.0 (ภาพ C)
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/act4a-4.webp" alt="เลข 12 ปุ่ม OK ใต้ Upload Successful เลข 13 ปุ่ม USER BTN1 (SW2) บน Eva Kit" style="max-height:260px"></div>
+<div class="shot"><img src="img/steps9/s03/act4a-4.webp" alt="เลข 12 ปุ่ม OK ใต้ Upload Successful เลข 13 ปุ่ม USER BTN1 (SW2) บน Eva Kit และจอตอน LOOP_MS = 5000 รับ 0 จาก 10 ครั้ง" style="max-height:260px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
 </div>
 <div>
@@ -1814,7 +1844,7 @@ C `ALERT_LIMIT = 15.0` → เส้นแดง ALERT 15.0 (ภาพ C)
 |---|---|---|---|
 | <code>room_hot</code> ห้องร้อนเกิน 30 °C ต้องเตือน | <code>hmi-ambient-evening</code> | <code>room_too_hot</code> | ผ่าน |
 | <code>plant_water</code> ต้นไม้ขาดน้ำ ต้องบอกให้รดน้ำ | <code>hmi-ambient-nature-lake</code> | <code>plant_dry</code> | ผ่าน |
-| <code>stuffy_air</code> CO2 เกิน 1200 ppm ต้องบอกให้เปิดหน้าต่าง | <code>hmi-ambient-kinder-clock</code> | <code>co2_high</code> | ผ่าน |
+| <code>stuffy_air</code> CO2 เกิน 1200 ppm ต้องบอกให้เปิดหน้าต่าง | <code>hmi-ambient-nature-lake</code> | <code>co2_high</code> | ผ่าน |
 
 <div style="display:flex;gap:6px;margin:6px 0"><img src="img/course/s03-room-hot-pass.webp" alt="การ์ดภารกิจ room_hot ใน Scene ขึ้น Pass" style="height:100px;width:auto;max-width:none;filter:none"><img src="img/course/s03-plant-water-pass.webp" alt="การ์ดภารกิจ plant_water ใน Scene ขึ้น Pass" style="height:100px;width:auto;max-width:none;filter:none"><img src="img/course/s03-stuffy-air-pass.webp" alt="การ์ดภารกิจ stuffy_air ใน Scene ขึ้น Pass" style="height:100px;width:auto;max-width:none;filter:none"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 ที่ตั้งภาษาอังกฤษ การ์ดภารกิจขึ้น Pass (= ผ่าน) ขั้นหน้าถัดไปใช้ชื่อปุ่มภาษาไทย บางชื่อมีชื่ออังกฤษในวงเล็บ</div>
@@ -2359,31 +2389,72 @@ B `band_of(pm)` → ป้าย ระดับ 4 (ภาพ B)
 
 ---
 
+<!-- emu-ok: ภารกิจสนามของฉันทำบน Emulator -->
+
 ## สนามของฉัน: เลือกเซนเซอร์ของ Eva Kit ที่แทนอุปกรณ์หน้างาน
 
-![bg right:28% contain](img/dots/s03/p45-outline-dots.webp)
-
-<div class="quest"><b class="lv">หน้างานของกลุ่ม</b> รู้ว่าภารกิจตัดสินจากค่าอะไร และเซนเซอร์ตัวไหนบน Eva Kit แทนค่านั้นได้<br><b>ทำ:</b> 1) ใน IDE เปิดตัวอย่างของกลุ่ม (กลุ่ม A ใช้ลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> เป็นตัวอย่างเฉพาะ Dev Kit ค้นจาก Eva ไม่เจอ อ่านโค้ดและลองใน Emulator เท่านั้น ห้ามส่งลงบอร์ด Eva ดูตารางในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a>) ด้วย <b>Open in Python</b> 2) ในแผง <b>OUTLINE</b> คลิก <code>on_&lt;id ของภารกิจ&gt;()</code> หาค่าที่ใช้ตัดสิน 3) เลือกเซนเซอร์บน Eva Kit ที่แทนได้ แล้วลองขยับในแผง <b>HW</b> (ลูกบิด POTEN, CAPSENSE หรือ TILT)<br>ทำต่อข้อ 4 หน้าถัดไป</div>
-
-<div class="dots">
-
-A `on_curtain_stop()` ในแผง OUTLINE → คลิกแล้วไปที่ฟังก์ชันของภารกิจ กรอบน้ำเงินในโค้ด (ภาพ A)
-B `return L["lc"]` → ค่าที่ใช้ตัดสิน ภารกิจขึ้นเมื่อม่านแสงถูกตัด (ภาพ B)
-
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/mine-1.webp" alt="เลข 1 ปุ่ม Open in Python เลข 2 on_curtain_stop ในแผง OUTLINE เลข 3 บรรทัด return เลข 4 ปุ่มรันบน Emulator" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO IDE ตัวอย่าง hmi-machine-control-scene-mid</div>
 </div>
-<div class="credit">ภาพจาก IDE ตัวอย่าง hmi-machine-control-scene-mid · เลขบรรทัดในภาพมาจากรุ่นก่อน ในโค้ดปัจจุบัน <code>on_curtain_stop()</code> อยู่บรรทัด 659</div>
+<div>
+<ol class="steps" style="counter-reset:st 0;font-size:.62em">
+<li><span>ใน <b>BENTO IDE</b> การ์ดตัวอย่างของกลุ่ม (เปิดจากลิงก์ id ในตาราง สนามของฉัน) กด <b>Open in Python</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> แผง <b>OUTLINE</b> เลื่อนลง คลิก <code>on_curtain_stop()</code> (กลุ่มอื่นใช้ <code>on_&lt;id ภารกิจของกลุ่ม&gt;()</code>)</span></li>
+<li><span>ใน <b>BENTO IDE</b> อ่านบรรทัดใต้ <code>def</code> จดค่าที่ใช้ตัดสิน เช่น <code>L["lc"]</code> คือสถานะม่านแสง</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b></span></li>
+</ol>
+<div class="see" style="font-size:.62em"><b>เป้า</b> รู้ว่าภารกิจตัดสินจากค่าอะไร และเซนเซอร์ตัวไหนบน Eva Kit แทนค่านั้นได้</div>
+</div>
+</div>
+
+<div class="warn" style="font-size:.6em"><b>กลุ่ม A</b> ใช้ลิงก์ <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank"><code>hmi-machine-control-scene-mid</code></a> เป็นตัวอย่างเฉพาะ Dev Kit ค้นจาก Eva ไม่เจอ ใช้ดูและลองใน Emulator เท่านั้น ห้ามส่งลงบอร์ด Eva · ตารางกลุ่มอยู่หน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a></div>
 
 ---
 
+## สนามของฉัน (ต่อ): ลองเซนเซอร์ และต่อ Emulator กับ Scene
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/mine-2.webp" alt="เลข 5 ลูกบิด POTEN เลข 6 หัวข้อวิธีต่อบอร์ดใหม่ เลข 7 ไอคอนคัดลอก เลข 8 ลากคลุมบรรทัด 1 ถึง 6 เลข 9 ที่เดียวกันสำหรับวางทับ" style="max-height:430px"></div>
+<div class="credit">ภาพจาก BENTO Emulator, BENTO Scene และ BENTO IDE</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4;font-size:.62em">
+<li><span>ใน <b>BENTO Emulator</b> แผง <b>HW</b> ลองขยับตัวที่จะใช้แทน: ลูกบิด <b>POTEN</b> (A), <b>CAPSENSE</b> (B) หรือ <b>TILT</b> (C)</span></li>
+<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กด <b>วิธีต่อบอร์ดใหม่</b> (เปิดอยู่แล้วข้ามได้)</span></li>
+<li><span>ใน <b>BENTO Scene</b> กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด</span></li>
+<li><span>ใน <b>BENTO IDE</b> ลากคลุมบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>)</span></li>
+<li><span>ใน <b>BENTO IDE</b> วางทับด้วย Ctrl+V (Mac ⌘V)</span></li>
+</ol>
+<div class="see" style="font-size:.62em">ระหว่างจอขึ้น SIM ค่าใน <code>on_*()</code> มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า ทำขั้น 6–11 ก่อน</div>
+</div>
+</div>
+
+---
+
+<!-- emu-ok: ภารกิจสนามของฉันทำบน Emulator -->
+
 ## สนามของฉัน (ต่อ): เริ่มภารกิจใน Scene
 
-![bg right:40% contain](img/dots/s03/p45b-missions.webp)
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/mine-3.webp" alt="เลข 10 ปุ่มรันบน Emulator เลข 11 ปุ่ม Allow เลข 12 แท็บ ภารกิจ เลข 13 ปุ่ม เริ่ม" style="max-height:330px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Scene</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 9;font-size:.62em">
+<li><span>ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b> อีกครั้ง</span></li>
+<li><span>ใน <b>Chrome</b> หน้าต่าง <b>Access other apps and services on this device</b> กด <b>Allow</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> การ์ดภารกิจของกลุ่ม กด <b>▷ เริ่ม</b> แล้วรอ (ภาพเป็นการ์ดภารกิจห้อง)</span></li>
+</ol>
+<div class="see" style="font-size:.62em"><b>ควรเห็น</b> การ์ดภารกิจแสดงผลตรวจ โค้ชเฉลยบนจอ<br><b>ผ่านเมื่อ</b> ตาราง 3 ช่อง: ค่าที่ใช้ตัดสิน (ขั้น 3), อุปกรณ์จริงในหน้างาน, เซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ</div>
+</div>
+</div>
 
-<div class="quest">4) ใน Scene แท็บ <b>ภารกิจ</b> กด <b>▷ เริ่ม</b> ของภารกิจนั้น (Emulator ต้องต่อ Scene แล้ว ถ้ายังขึ้น SIM ให้คัดลอก 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> วางทับบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>) ก่อน ระหว่างขึ้น SIM ค่าใน <code>on_*()</code> มาจากตัวสร้างค่าจำลอง ขยับ POTEN ยังไม่เปลี่ยนค่า) ผลของภารกิจ โค้ชเฉลยบนจอ<br><b>ผ่านเมื่อ:</b> ตาราง 3 ช่อง ค่าที่ใช้ตัดสิน (ข้อ 2), อุปกรณ์จริงในหน้างาน และเซนเซอร์ Eva Kit ที่แทน พร้อมภาพแท็บภารกิจ</div>
-
-<p style="font-size:.7em">ทำไมถึงเห็นแบบนี้: การ์ดภารกิจขึ้น Pass เมื่อค่าที่บอร์ดรายงานผ่านทุกจุดตรวจตามเวลาที่ภารกิจกำหนด</p>
-
-<div class="credit">ภาพจาก Scene แท็บ Missions ภารกิจ stuffy_air ขึ้น Pass</div>
+<div class="warn" style="font-size:.6em">ทำไมถึงเห็นแบบนี้: การ์ดภารกิจขึ้น ผ่าน เมื่อค่าที่บอร์ดรายงานผ่านทุกจุดตรวจตามเวลาที่ภารกิจกำหนด</div>
 
 ---
 

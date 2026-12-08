@@ -80,7 +80,7 @@
 
 - [ ] จอ Eva Kit ต้องขึ้นหน้าหลัก "BENTO Make Anything." มีการ์ด **Sensor Dashboard**, **Controls**, **Edge AI** ปัดขวาจะเจอ **Wi-Fi Setting** และ **Playground**
 - [ ] แตะการ์ด **Controls** แตะปุ่ม CAPSENSE ให้วงกลมเปลี่ยนจาก IDLE เป็น ACTIVE แล้วลากนิ้วบนสไลเดอร์ ถ้าไม่ขยับเลย แจ้งโค้ช
-- [ ] ลงเฟิร์มแวร์ใหม่เฉพาะเมื่อโค้ชบอก ปุ่ม **Flash this board →** อยู่ในหน้า Welcome ขั้นอยู่ในหัวข้อ "ติดขัด?" ท้ายใบงานฉบับเว็บ
+- [ ] ลงเฟิร์มแวร์ใหม่เฉพาะเมื่อโค้ชบอก ปุ่ม **Flash this board →** อยู่ในหน้า Welcome ขั้นอยู่ในหัวข้อ "ลงเฟิร์มแวร์ใหม่" ท้ายใบงานฉบับเว็บ
 - [ ] reTerminal: เสียบไฟ รอหน้า BENTO ขึ้น
 - [ ] ถ้า reTerminal ยังไม่ได้ตั้ง ทำตามหน้าตั้งค่าครั้งแรก (Wi-Fi วันเวลา)
 - [ ] จดลงสมุด: ชื่อบอร์ดของฉันคือ `eva-<เลขโต๊ะ>` และ `ret-<เลขโต๊ะ>` (ใช้เลขโต๊ะ **ไม่ใช้ชื่อจริงหรือรหัสประจำตัว**)
@@ -571,10 +571,37 @@ s02 | กิจกรรม _ | มั่นใจ _/5 | ติด: ____________
 | `MemoryError` หรือโปรแกรมใหญ่ส่งไม่ลง | Eva Kit มีเพดานหน่วยความจำของโปรแกรม เลือกแถวที่เล็กกว่า หรือกด RESET แล้วส่งใหม่ |
 | Smart HMI ขึ้นคำว่า SIM | ถูกต้องสำหรับวันนี้ เพราะ `SCENE_IP` ว่าง จอจึงยังไม่ได้ต่อ Scene ห้ามเดา IP เพราะ IP ที่ไม่มีอยู่ทำให้บอร์ดค้างนาน |
 | reTerminal ไม่ยอมรับ PIN | ดูว่าพิมพ์ PIN ที่ Settings › BENTO IDE และ PIN ยังไม่หมดอายุ หรือกด Program to Device ใหม่เพื่อขอ PIN ใหม่ |
-| โค้ชบอกให้ลงเฟิร์มแวร์ใหม่ | หน้า Welcome ที่เลือก PSoC Edge Eval Kit แล้ว แผง **BENTO Firmware — PSoC Edge Eval Kit** กด **Flash this board →** ในหน้าต่าง **Remote Flash** ขั้น 1 ดาวน์โหลด **TESAIoT Programmer** ตามระบบเครื่อง (macOS, Windows หรือ Linux) ติดตั้งแล้วเปิด เสียบบอร์ด สลับโปรแกรมเป็นโหมด **Remote** แล้วกด **I’m ready →**<br>ขั้น 2 ใส่รหัสจากช่อง **SESSION** ในโปรแกรม เมื่อจับคู่แล้วปุ่มล่างเปลี่ยนจาก Waiting for Programmer to pair… เป็น **Flash this board** กดแล้วรอ **Flash complete**<br>ถอดสายทุกเส้นราว 10 วินาที แล้วเสียบใหม่ |
+| โค้ชบอกให้ลงเฟิร์มแวร์ใหม่ | ทำตามหัวข้อ **ลงเฟิร์มแวร์ใหม่ (เฉพาะเมื่อโค้ชบอก)** ใต้ตารางนี้ |
 | IDE ให้เลือกบอร์ดครั้งแรก | คลิกการ์ด **PSoC Edge Eval Kit** คือ Eva Kit อย่าเลือกการ์ด Dev Kit ที่ถูกเน้นไว้เป็นค่าแรก |
 | กดลิงก์ id ในใบงานแล้วได้ IDE แท็บใหม่ที่ยังไม่ได้ Connect | สาย USB ใช้ได้ทีละแท็บ ใช้ลิงก์ไว้ดูโค้ดหรือลองบน Emulator งานบนบอร์ดให้เปิดจาก **Examples** ในแท็บที่ Connect ไว้ |
 | ไม่เห็นแผง Virtual Hardware Console ใต้จอจำลอง | กด **HW** ที่หัวแผง BENTO EMULATOR |
 | ค่า `az` ราว 9.8 ตอนวางบอร์ดราบ | คือแรงโน้มถ่วง ไม่ใช่ค่าผิด |
 | ไม่แน่ใจว่าค่าไหนขยับในเพิ่มเติม 1 | ดูคอมเมนต์ "ใบ้" ท้ายไฟล์ |
 | เปิดตัวอย่างแล้ว IDE ยังไม่เปลี่ยนเป็นบอร์ด reTerminal | ที่ **Welcome** คลิกการ์ด **BENTO RPi (reTerminal)** ก่อนเปิดตัวอย่าง เปิดตัวอย่างแล้วบอร์ดของ IDE ไม่เปลี่ยนตามให้เอง |
+
+### ลงเฟิร์มแวร์ใหม่ (เฉพาะเมื่อโค้ชบอก)
+
+1. ใน **BENTO IDE** กด **Welcome** ที่แถบบน
+2. ใน **BENTO IDE** คลิกการ์ด **PSoC Edge Eval Kit**
+3. ใน **BENTO IDE** แผง **BENTO Firmware — PSoC Edge Eval Kit** กด **Flash this board**
+4. ใน **BENTO IDE** หน้าต่าง **Remote Flash** กดชื่อระบบของเครื่องคุณ (**macOS**, **Windows** หรือ **Linux**) เพื่อดาวน์โหลด **TESAIoT Programmer**
+
+<img src="../../slides/img/steps9/s02/fw-1.webp" width="720" alt="ขั้น 1 ถึง 4: ปุ่ม Welcome การ์ด PSoC Edge Eval Kit ปุ่ม Flash this board และปุ่ม macOS">
+
+5. ใน **คอมพิวเตอร์** ติดตั้งไฟล์ที่ดาวน์โหลดมา
+6. ใน **คอมพิวเตอร์** เปิดโปรแกรม **TESAIoT Programmer**
+7. ที่**บอร์ด** เสียบสาย USB เข้าช่อง KitProg3
+8. ใน **TESAIoT Programmer** สลับเป็นโหมด **Remote** แล้วเปิดโปรแกรมทิ้งไว้
+
+<img src="../../slides/img/steps9/s02/fw-2.webp" width="720" alt="ขั้น 5 ถึง 8: คำแนะนำติดตั้งในหน้าต่าง Remote Flash และช่อง USB ของบอร์ด">
+
+9. ใน **BENTO IDE** กด **I’m ready**
+10. ใน **TESAIoT Programmer** ใส่รหัสจากช่อง **SESSION** ที่หน้า IDE แสดง (ในภาพปิดรหัสไว้)
+11. ใน **BENTO IDE** เมื่อปุ่มล่างเปลี่ยนจาก **Waiting for Programmer to pair…** เป็น **Flash this board** กดปุ่มนั้น แล้วรอ **Flash complete**
+12. ที่**บอร์ด** ถอดสายทุกเส้น รอราว 10 วินาที
+13. ที่**บอร์ด** เสียบสายกลับ
+
+<img src="../../slides/img/steps9/s02/fw-3.webp" width="720" alt="ขั้น 9 ถึง 13: ปุ่ม I’m ready ช่อง SESSION ปุ่มล่างของหน้าต่าง และสาย USB">
+
+ผลที่ควรเห็น: ในหน้าต่าง Remote Flash ขึ้น **Flash complete** หลังเสียบสายกลับ จอบอร์ดติดอีกครั้ง
+

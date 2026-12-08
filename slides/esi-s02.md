@@ -1004,7 +1004,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s02/link-1.webp" alt="เลข 1 ปุ่ม เปลี่ยนระบบ เลข 2 รายการ บ้านโซลาร์และแบตเตอรี่ เลข 3 หัวข้อ วิธีต่อบอร์ดใหม่ เลข 4 ไอคอนคัดลอกของกล่อง 5 บรรทัด" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE (กล่อง 5 บรรทัดถ่ายจากถังน้ำ อยู่ที่เดียวกันทุกระบบ)</div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE</div>
 </div>
 <div>
 <ol class="steps">
@@ -1025,7 +1025,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s02/link-2.webp" alt="เลข 5 ปุ่ม Examples เลข 6 ช่อง Search examples เลข 7 การ์ดของตัวอย่าง เลข 8 ปุ่ม Open in Python" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE (กล่อง 5 บรรทัดถ่ายจากถังน้ำ อยู่ที่เดียวกันทุกระบบ)</div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
@@ -1046,7 +1046,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s02/link-3.webp" alt="เลข 9 บรรทัด 1 ถึง 6 ที่ต้องเลือก เลข 10 หลังวาง บรรทัด 1 ถึง 5 ในตัวแก้โค้ด เลข 11 ปุ่ม รันบน Emulator เลข 12 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE (กล่อง 5 บรรทัดถ่ายจากถังน้ำ อยู่ที่เดียวกันทุกระบบ)</div>
+<div class="credit">ภาพจาก BENTO Scene และ BENTO IDE</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 8">
