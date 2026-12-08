@@ -879,7 +879,7 @@ def show(w, key, s):  # ข้อความ
 <li><span>ใน <b>BENTO IDE</b> ขึ้นหน้าต่าง <b>Replace the code in the editor?</b> กดปุ่มม่วง (ไม่ขึ้นก็ข้าม)</span></li>
 <li><span>ใน <b>BENTO IDE</b> ใต้ <code># ===== ตั้งค่า =====</code> แก้ <code>CLIENT</code> ให้ลงท้ายเลขโต๊ะ</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> <code>SCENE_IP = ""</code> ยังว่าง และ <code>CLIENT</code> มีเลขโต๊ะ เช่น <code>"bento-care-07"</code></div>
+<div class="see"><b>ควรเห็น</b> <code>SCENE_IP = ""</code> ยังว่าง และ <code>CLIENT</code> มีเลขโต๊ะ ยาวรวมไม่เกิน 23 ตัวอักษร เช่น <code>"bento-care-07"</code></div>
 </div>
 </div>
 
