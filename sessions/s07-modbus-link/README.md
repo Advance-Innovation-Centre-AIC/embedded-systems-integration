@@ -494,7 +494,7 @@
 
   **อ่านโค้ด 4 จุด:** จับคู่เลขในโค้ดกับเลขในภาพ
 
-  <img src="../../slides/img/steps/s07/s07-p30a-eva.webp" alt="จอ Eva Kit เลข 1 ที่ป้าย LIVE เลข 2 ที่บรรทัด topic และ ส่งแล้ว 16 ครั้ง" width="480">
+  <img src="../../slides/img/steps/s07/s07-p30a-eva.webp" alt="จอ Eva Kit เลข 1 ที่ป้าย LIVE เลข 2 ที่บรรทัด topic และ ส่งแล้ว 18 ครั้ง" width="480">
 
   *① `mqtt.connect(... tls=True)` ต่อสำเร็จ จอขึ้น LIVE ② `mqtt.publish(T_FIELD, payload)` ส่งขึ้น topic …/field และตัวนับ "ส่งแล้ว" เดิน*
 
@@ -556,7 +556,9 @@
   4. วาดแผนที่การเดินทางของข้อมูล 1 หน้า: Eva (client id) → topic → broker (ชื่อ:พอร์ต) → topic → reTerminal (client id) และทางกลับของคำรับทราบ
   5. สาธิตให้โค้ชดู 2 นาที (ไม่มี Eva: ใช้แผงฮาร์ดแวร์จำลองของแท็บ Eva)
 
-  <img src="../../slides/img/steps/s07/s07-p32-gap.webp" alt="จอ reTerminal ป้าย LIVE ค่า 72 เปอร์เซ็นต์ รับค่าจาก eva-00 อยู่" width="480">
+  <img src="../../slides/img/steps/s07/s07-p32-gap.webp" alt="จอ reTerminal ป้าย LIVE ค่า 72 เปอร์เซ็นต์ รับค่าจาก eva-07 อยู่" width="480">
+
+  *ในภาพเป็นโต๊ะ eva-07 ของคุณใช้เลขโต๊ะตัวเอง*
 
   *ตัวอย่างจอที่ขึ้น LIVE (กรอบแดง) ค่ามาจาก Scene ทดสอบ ไม่ใช่บอร์ด Eva จริง และยังไม่มีค่าใหม่ของเรา*
 
