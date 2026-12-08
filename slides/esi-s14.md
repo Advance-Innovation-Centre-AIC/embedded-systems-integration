@@ -1525,7 +1525,7 @@ net_icon.color(0xE5484D)
 <div class="sg">
 <ol class="steps" style="counter-reset:st 2">
 <li>ใน <b>BENTO Scene</b> แถบบน กด <b>ไฟล์</b><img src="img/steps/s14/s14-st-c13-03.webp" alt="ปุ่ม ไฟล์ บนแถบบน เลข 3"><span class="ok">เมนูเปิดลง (เปิดระบบของสายเราไว้ก่อน)</span></li>
-<li>ใน <b>BENTO Scene</b> เมนู <b>ไฟล์</b> กด <b>ตรวจ BENTO App ตามมาตรฐาน…</b><img src="img/steps/s14/s14-st-c13-04.webp" alt="ปุ่ม ไฟล์ ที่เปิดเมนูนี้ (ตัวเมนูไม่อยู่ในภาพ) เลข 4"><span class="ok">หน้าต่างเลือกไฟล์</span></li>
+<li>ใน <b>BENTO Scene</b> เมนู <b>ไฟล์</b> กด <b>ตรวจ BENTO App ตามมาตรฐาน…</b><img src="img/steps/s14/s14-st-c13-04.webp" alt="เมนู ตรวจ BENTO App ตามมาตรฐาน ในเมนู ไฟล์ เลข 4"><span class="ok">หน้าต่างเลือกไฟล์</span></li>
 </ol>
 </div>
 
@@ -1566,7 +1566,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 8">
-<li>ใน <b>BENTO Scene</b> หน้ารายงาน กด <b>ตรวจอีกไฟล์</b><img src="img/steps/s14/s14-st-c13-09.webp" alt="หัวรายงาน (ปุ่ม ตรวจอีกไฟล์ ไม่อยู่ในภาพ) เลข 9"><span class="ok">หน้าต่างเลือกไฟล์</span></li>
+<li>ใน <b>BENTO Scene</b> หน้ารายงาน กด <b>ตรวจอีกไฟล์</b><img src="img/steps/s14/s14-st-c13-09.webp" alt="ปุ่ม ตรวจอีกไฟล์ ท้ายรายงาน เลข 9"><span class="ok">หน้าต่างเลือกไฟล์</span></li>
 <li>ใน <b>BENTO Scene</b> หน้าต่างเลือกไฟล์ เลือกไฟล์ใหม่<img src="img/steps/s14/s14-st-c13-10.webp" alt="รายงานรอบใหม่หลังเลือกไฟล์ เลข 10"><span class="ok">ข้อที่แก้เป็น <b>PASS</b></span></li>
 </ol>
 </div>
