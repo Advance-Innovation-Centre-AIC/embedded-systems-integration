@@ -511,7 +511,30 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="shot"><img src="img/steps/s11/s11-r4-eva-nobroker.webp" alt="จอตัวอย่าง Eva Kit บน Emulator ป้าย NO BROKER" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO Emulator: <b>NO BROKER</b> คือจอทำงาน แต่ยังไม่ได้ต่อ Scene</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>NO BROKER</b> แปลว่ายังไม่ได้วาง 5 บรรทัด หรือกด <b>Block</b> ที่ Chrome (แก้: ไอคอนซ้ายช่องที่อยู่ › <b>Site settings</b> › สิทธิ์เครือข่ายในเครื่อง ตั้ง <b>Allow</b> แล้วโหลดหน้าใหม่) ชิ้นค้าง 0 ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ใหม่ หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> (GitHub ของคอร์ส คาบ 11) วางในแท็บ <b>Python</b></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>NO BROKER</b> แปลว่ายังไม่ได้วาง 5 บรรทัด หรือกด <b>Block</b> ที่ Chrome (แก้: ทำ 6 ขั้นในหน้าถัดไป) ชิ้นค้าง 0 ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ใหม่ หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> (GitHub ของคอร์ส คาบ 11) วางในแท็บ <b>Python</b></div>
+
+---
+
+## กิจกรรม 1 (3/5) แก้เมื่อกด Block ใน Chrome
+
+<div class="play sgl"><ol class="steps" style="counter-reset:st 0">
+<li><span>ใน <b>Chrome</b> กดไอคอนซ้ายช่องที่อยู่</span></li>
+<li><span>ใน <b>Chrome</b> ในเมนูที่เปิด กด <b>Site settings</b></span></li>
+<li><span>ใน <b>Chrome</b> หน้า Settings ล่างสุด แถว <b>Local network</b> กดช่องข้างแถวนั้น</span></li>
+<li><span>ใน <b>Chrome</b> ในรายการที่เปิด กด <b>Allow</b></span></li>
+<li><span>ใน <b>Chrome</b> กดแท็บ <b>BENTO AI IDE</b></span></li>
+<li><span>ใน <b>Chrome</b> แถบใต้ช่องที่อยู่ กด <b>Reload</b></span></li>
+</ol></div>
+<div class="sg">
+<figure><img src="img/steps/s11/s11-st-net-1.webp" alt="เลข 1 ไอคอนซ้ายช่องที่อยู่"><figcaption>เลข 1</figcaption></figure>
+<figure><img src="img/steps/s11/s11-st-net-2.webp" alt="เลข 2 เมนู Site settings"><figcaption>เลข 2</figcaption></figure>
+<figure><img src="img/steps/s11/s11-st-net-3.webp" alt="เลข 3 ช่องของแถว Local network"><figcaption>เลข 3</figcaption></figure>
+<figure><img src="img/steps/s11/s11-st-net-4.webp" alt="เลข 4 รายการ Allow"><figcaption>เลข 4</figcaption></figure>
+<figure><img src="img/steps/s11/s11-st-net-5.webp" alt="เลข 5 แท็บ BENTO AI IDE"><figcaption>เลข 5</figcaption></figure>
+<figure><img src="img/steps/s11/s11-st-net-6.webp" alt="เลข 6 ปุ่ม Reload"><figcaption>เลข 6</figcaption></figure>
+</div>
+
+<div class="credit">ภาพจาก Chrome ภาษาอังกฤษ ในภาพช่องยังเป็น Ask ของคุณอาจเป็น Block บางรุ่นชื่อแถวว่า Local network access ถ้า Scene อยู่เครื่องเดียวกันและใช้ <code>127.0.0.1</code> ตั้งแถว <b>Apps on device</b> แบบเดียวกัน</div>
 
 ---
 ## กิจกรรม 1 (3/5) รันตัวอย่าง Eva Kit บน Emulator แล้วหมุนลูกบิด (ต่อ)
@@ -1501,9 +1524,25 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 ---
 
 
+## กิจกรรม 3 ก่อนเริ่ม: ดาวน์โหลดไฟล์ของคอร์ส
+
+<div class="play sgl"><ol class="steps" style="counter-reset:st 0">
+<li><span>ใน <b>Chrome</b> เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration" target="_blank">GitHub ของคอร์ส</a></span></li>
+<li><span>ใน <b>Chrome</b> กดปุ่ม <b>Code</b></span></li>
+<li><span>ใน <b>Chrome</b> ในเมนูที่เปิด กด <b>Download ZIP</b></span></li>
+</ol></div>
+<div class="sg">
+<figure><img src="img/steps/s11/s11-st-zip-1.webp" alt="เลข 1 ชื่อคลังของคอร์ส"><figcaption>เลข 1</figcaption></figure>
+<figure><img src="img/steps/s11/s11-st-zip-23.webp" alt="เลข 2 ปุ่ม Code เลข 3 เมนู Download ZIP"><figcaption>เลข 2 และ 3</figcaption></figure>
+</div>
+
+<div class="credit">มีไฟล์คอร์สแล้ว ข้ามหน้านี้ · ดาวน์โหลดเสร็จ แตกไฟล์ ZIP แล้วทำหน้าถัดไป</div>
+
+---
+
 ## กิจกรรม 3 (1/4) เปิดแอปส่งต่อ ตรวจคู่ reTerminal
 
-<p style="font-size:.64em;margin:.1em 0"><b>ก่อนเริ่ม</b> ไม่มีไฟล์คอร์ส: <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration" target="_blank">GitHub ของคอร์ส</a> › <b>Code</b> › <b>Download ZIP</b> แตกไฟล์ · เทอร์มินัลในโฟลเดอร์ (Python 3): Mac คลิกขวา › <b>New Terminal at Folder</b> · Windows พิมพ์ <code>cmd</code> ในช่องที่อยู่</p>
+<p style="font-size:.64em;margin:.1em 0"><b>ก่อนเริ่ม</b> ไม่มีไฟล์คอร์ส: ทำหน้าก่อน · เทอร์มินัลในโฟลเดอร์ (Python 3): Mac ใช้เมนูคลิกขวา <b>New Terminal at Folder</b> · Windows พิมพ์ <code>cmd</code> ในช่องที่อยู่</p>
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 0">
 <li><span>ใน <b>Finder</b> หรือ <b>File Explorer</b> คัดลอก <code>sessions/s12-mobile-app/app-template/</code> เป็น <code>my-app</code></span></li>
@@ -1528,9 +1567,6 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <div class="shot"><img src="img/steps/s11/s11-r6-app-header.webp" alt="ป้ายหัวแอป จุด A ส่งต่อให้ reTerminal เปิด" style="max-height:230px"></div>
 <div class="credit">ภาพหัวแอปบนโน้ตบุ๊ก A คือป้าย <b>ส่งต่อให้ reTerminal</b> (ภาพจับคู่ขั้น 6 ติ๊กหัวข้ออื่น ให้ติ๊กตามข้อความ)</div>
-
-<div class="shot"><img src="img/steps/s11/s11-r6-zip.webp" alt="A ปุ่ม Code B เมนู Download ZIP" style="max-height:150px"></div>
-<div class="credit">ก่อนเริ่ม (หน้าก่อน): A ปุ่ม <b>Code</b> · B <b>Download ZIP</b></div>
 
 <div class="see"><b>ควรเห็น</b> ป้ายบนหัวแอปเขียน <b>ส่งต่อให้ reTerminal: เปิด</b> (โค้ชสาธิต) ชื่อ reTerminal และ Eva Kit อยู่ในรายการบอร์ดพร้อมกัน</div>
 

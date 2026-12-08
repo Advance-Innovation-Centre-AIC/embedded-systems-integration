@@ -319,7 +319,47 @@
 
 *NO BROKER คือจอทำงาน แต่ยังไม่ได้ต่อ Scene*
 
-> <b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>NO BROKER</b> แปลว่ายังไม่ได้วาง 5 บรรทัด หรือกด <b>Block</b> ที่ Chrome (แก้: ไอคอนซ้ายช่องที่อยู่ › <b>Site settings</b> › สิทธิ์เครือข่ายในเครื่อง ตั้ง <b>Allow</b> แล้วโหลดหน้าใหม่) ชิ้นค้าง 0 ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ใหม่ หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> (GitHub ของคอร์ส คาบ 11) วางในแท็บ <b>Python</b>
+> <b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>NO BROKER</b> แปลว่ายังไม่ได้วาง 5 บรรทัด หรือกด <b>Block</b> ที่ Chrome (แก้: ทำ 6 ขั้นด้านล่าง) ชิ้นค้าง 0 ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ใหม่ หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> (GitHub ของคอร์ส คาบ 11) วางในแท็บ <b>Python</b>
+
+**แก้เมื่อกด Block ใน Chrome**
+
+1. ใน **Chrome** กดไอคอนซ้ายช่องที่อยู่
+
+   <img src="../../slides/img/steps/s11/s11-st-net-1.webp" alt="เลข 1 ไอคอนซ้ายช่องที่อยู่" width="640">
+
+   เห็น: เมนูของเว็บเปิด
+
+2. ใน **Chrome** ในเมนูที่เปิด กด **Site settings**
+
+   <img src="../../slides/img/steps/s11/s11-st-net-2.webp" alt="เลข 2 เมนู Site settings" width="640">
+
+   เห็น: หน้า Settings ของเว็บ IDE
+
+3. ใน **Chrome** หน้า Settings ล่างสุด แถว **Local network** กดช่องข้างแถวนั้น
+
+   <img src="../../slides/img/steps/s11/s11-st-net-3.webp" alt="เลข 3 ช่องของแถว Local network" width="640">
+
+   เห็น: รายการ Ask Allow Block
+
+4. ใน **Chrome** ในรายการที่เปิด กด **Allow**
+
+   <img src="../../slides/img/steps/s11/s11-st-net-4.webp" alt="เลข 4 รายการ Allow" width="640">
+
+   เห็น: ช่องเขียน **Allow**
+
+5. ใน **Chrome** กดแท็บ **BENTO AI IDE**
+
+   <img src="../../slides/img/steps/s11/s11-st-net-5.webp" alt="เลข 5 แท็บ BENTO AI IDE" width="640">
+
+   เห็น: แถบ Reload this page
+
+6. ใน **Chrome** แถบใต้ช่องที่อยู่ กด **Reload**
+
+   <img src="../../slides/img/steps/s11/s11-st-net-6.webp" alt="เลข 6 ปุ่ม Reload" width="640">
+
+   เห็น: หน้า IDE โหลดใหม่
+
+*ภาพจาก Chrome ภาษาอังกฤษ ในภาพช่องยังเป็น Ask ของคุณอาจเป็น Block บางรุ่นชื่อแถวว่า Local network access ถ้า Scene อยู่เครื่องเดียวกันและใช้ `127.0.0.1` ตั้งแถว Apps on device แบบเดียวกัน*
 
 <img src="../../slides/img/steps/s11/s11-r5-real-eva-pot50.webp" alt="ซ้าย Emulator Eva Kit Pot 50 เปอร์เซ็นต์ จุด A ขวา Scene ชิ้น Eva Kit Knob 50 จุด B" width="720">
 
@@ -1268,9 +1308,27 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 - **เป้า:** จอหน้างานแสดงค่าจากอุปกรณ์หน้างาน และคนหน้างานกด F1 รับทราบเตือนของอุปกรณ์ได้
 #### (1/4) เปิดหน้าแอปส่งต่อ แล้วตรวจการจับคู่ reTerminal
 
-<b>ก่อนเริ่ม</b> ทำบนโน้ตบุ๊กเครื่องที่รัน Scene มี Python 3 Scene ขึ้น <b>แชร์แล้ว</b> เปิดเทอร์มินัลที่โฟลเดอร์: Mac คลิกขวาโฟลเดอร์ › <b>New Terminal at Folder</b>, Windows พิมพ์ <code>cmd</code> ในช่องที่อยู่ของโฟลเดอร์ ไฟล์ของคอร์สยังไม่อยู่ในเครื่อง: เปิด <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration" target="_blank">GitHub ของคอร์ส</a> กด <b>Code</b> › <b>Download ZIP</b> แล้วแตกไฟล์ (ภาพขั้น 1 คือโฟลเดอร์เดียวกันบน GitHub)
+<b>ก่อนเริ่ม</b> ทำบนโน้ตบุ๊กเครื่องที่รัน Scene มี Python 3 Scene ขึ้น <b>แชร์แล้ว</b> เปิดเทอร์มินัลที่โฟลเดอร์: บน Mac ใช้เมนูคลิกขวาของโฟลเดอร์ <b>New Terminal at Folder</b>, Windows พิมพ์ <code>cmd</code> ในช่องที่อยู่ของโฟลเดอร์ ยังไม่มีไฟล์ของคอร์ส: ทำ 3 ขั้นต่อไปนี้ก่อน (ภาพขั้น 1 ของกิจกรรมคือโฟลเดอร์เดียวกันบน GitHub)
 
-<img src="../../slides/img/steps/s11/s11-r6-zip.webp" alt="A ปุ่ม Code B เมนู Download ZIP" width="404">
+1. ใน **Chrome** เปิด [GitHub ของคอร์ส](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration)
+
+   <img src="../../slides/img/steps/s11/s11-st-zip-1.webp" alt="เลข 1 ชื่อคลังของคอร์ส" width="640">
+
+   เห็น: หน้า embedded-systems-integration
+
+2. ใน **Chrome** กดปุ่ม **Code**
+
+   เห็น: เมนูเปิด
+
+3. ใน **Chrome** ในเมนูที่เปิด กด **Download ZIP**
+
+   <img src="../../slides/img/steps/s11/s11-st-zip-23.webp" alt="เลข 2 ปุ่ม Code เลข 3 เมนู Download ZIP" width="404">
+
+   เห็น: ได้ไฟล์ ZIP ในโฟลเดอร์ดาวน์โหลด
+
+ดาวน์โหลดเสร็จ แตกไฟล์ ZIP แล้วเปิดเทอร์มินัลในโฟลเดอร์นั้น
+
+**เริ่มกิจกรรม**
 
 **1.** ใน <b>Finder</b> หรือ <b>File Explorer</b> คัดลอก <code>sessions/s12-mobile-app/app-template/</code> เป็น <code>my-app</code>
 

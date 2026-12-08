@@ -120,6 +120,9 @@ section .files .hw ~ .f a { color:#6d4c41; }
 .play .steps li { counter-increment:st; display:flex; gap:10px; margin:.32em 0; }
 .play .steps li::before { content:counter(st); flex:0 0 1.5em; height:1.5em; border-radius:50%; background:#124e78; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.85em; }
 .play .see { background:#e8f5e9; border-left:6px solid #2e7d32; border-radius:8px; padding:.25em .7em; margin-top:.4em; font-size:.78em; }
+.play.sgl{display:block} .sgl .steps{columns:2;column-gap:26px;font-size:.62em;margin:.1em 0} .sgl .steps li{break-inside:avoid;margin:.12em 0}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:.2em 0} .sg figure{margin:0;min-width:0} .sg img{width:100%;height:215px;object-fit:contain;border-radius:8px;filter:none;background:#0d1117;border:1px solid #cfd8dc;margin:0} .sg figcaption{font-size:.48em;line-height:1.25;text-align:center}
+.sg.c4 img{height:170px}
 .dots { margin:.35em 0 0; padding:.3em .7em; background:#fff8e1; border-left:6px solid #f9a825; border-radius:8px; font-size:.72em; line-height:1.34; }
 .dots p { margin:.22em 0; } .dots code { background:#263238; color:#ffe082; border-radius:4px; padding:0 .3em; font-size:.92em; }
 .dots strong { color:#e65100; }
@@ -1979,12 +1982,31 @@ def on_tap(e):
 - ☐ กด **บันทึก** (Save Project) ในแถบของ Studio ทั้งสองบอร์ด `s08_eva-<โต๊ะ>.zip` `s08_ret-<โต๊ะ>.zip` เก็บในเครื่องและที่เก็บออนไลน์ของตัวเอง
 - ☐ ส่งคลิป "IoT App ตัวแรกของฉัน" ที่ space.bentoedge.com
 - ☐ ใบงาน DT ขั้น Empathize Define Ideate ครบ
-- ☐ BENTO Scene (ติดตั้งตั้งแต่คาบ 5) เปิดได้และเป็นรุ่นล่าสุด (ตั้งค่า › เกี่ยวกับ › อัปเดตซอฟต์แวร์ › ตรวจหาอัปเดต)
+- ☐ BENTO Scene (ติดตั้งตั้งแต่คาบ 5) เปิดได้และเป็นรุ่นล่าสุด (วิธีตรวจ: หน้าถัดไป)
 - ☐ ลบรหัสผ่านหรือ IP ที่เผลอพิมพ์ไว้ก่อนแชร์ เก็บบอร์ดในกล่อง ไม่ถอดชิ้นส่วน
 
 </div>
 
 <div class="shot fit"><img src="img/steps/s08/s08-p39b-save-project.webp" alt="ปุ่ม บันทึก ในแถบของ Studio" style="max-height:300px"></div>
+
+---
+
+## สรุปท้ายคาบ: ตรวจว่า BENTO Scene เป็นรุ่นล่าสุด
+
+<div class="play sgl"><ol class="steps" style="counter-reset:st 0">
+<li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>ตั้งค่า</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> แถบซ้ายของหน้าต่าง กด <b>เกี่ยวกับ</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> ใต้ <b>เกี่ยวกับ</b> กด <b>อัปเดตซอฟต์แวร์</b></span></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>ตรวจหาอัปเดต</b></span></li>
+</ol></div>
+<div class="sg c4">
+<figure><img src="img/steps/s08/s08-st-upd-1.webp" alt="เลข 1 ปุ่ม ตั้งค่า บนแถบบน"><figcaption>เลข 1</figcaption></figure>
+<figure><img src="img/steps/s08/s08-st-upd-2.webp" alt="เลข 2 เมนู เกี่ยวกับ"><figcaption>เลข 2</figcaption></figure>
+<figure><img src="img/steps/s08/s08-st-upd-3.webp" alt="เลข 3 เมนู อัปเดตซอฟต์แวร์"><figcaption>เลข 3</figcaption></figure>
+<figure><img src="img/steps/s08/s08-st-upd-4.webp" alt="เลข 4 ปุ่ม ตรวจหาอัปเดต"><figcaption>เลข 4: แถว รุ่นที่ใช้อยู่ และ สถานะ</figcaption></figure>
+</div>
+
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 ถ้าสถานะบอกว่ามีรุ่นใหม่ ให้อัปเดตตามที่หน้าจอบอก</div>
 
 ---
 
