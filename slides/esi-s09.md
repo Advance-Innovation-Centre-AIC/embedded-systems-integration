@@ -220,6 +220,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 <div><b>ชอบอ่านหลักก่อน</b><br>อ่านหน้า "ปุ่มและแผงของ Scene: หน้าต่าง 8 ส่วน"</div>
 <div><b>ชอบดูตัวอย่างก่อน</b><br>ดูหน้า "จอแย่ vs จอดี" ก่อน</div>
 </div>
+<!-- emu-ok: b สอน Scene โหมด 1 ต่อ Emulator เข้ากับ Scene บนเครื่องเดียวกัน -->
 
 <div class="no" style="font-size:.66em">ทุกค่าใน Scene เป็นค่าจำลอง ตัวอย่างทุกตัวเป็นงานสาธิตการสอน ไม่ใช่ระบบควบคุมหรืออุปกรณ์การแพทย์จริง ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
@@ -551,6 +552,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 </div>
 </div>
 
+<!-- emu-ok: c ภารกิจตัดสินจากชิ้นใน Scene 0.7.3 บอร์ดที่จับคู่ส่งใต้ dev/ ชิ้นค้างที่ 0 จึงรันบน Emulator ก่อน Scene 0.7.4 -->
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> คลิกแถวแล้วไม่ขยาย ถูกแล้ว ข้อย่อยขึ้นหลังกด <b>เริ่ม</b> <b>ภายใน … วินาที</b> นับวินาทีจริง <b>ภายใน … นาทีในระบบ</b> นับเวลาของระบบ ภารกิจส่วนใหญ่ตรวจคำเตือนที่บอร์ดส่งไป <code>&lt;คำนำหน้า&gt;gateway/status</code></div>
 
 ---
@@ -776,6 +778,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 </div>
 </div>
 
+<!-- emu-ok: c ต่อจอเข้า Scene ผ่านการจับคู่ ก่อน Scene 0.7.4 ภารกิจตัดสินบน Emulator -->
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> แปลว่า 5 บรรทัดยังเก่า (ยังไม่ได้เลือกบรรทัด 1–6 ก่อนวาง) หรือเปิด Scene คนละระบบ TERMINAL ไม่ขึ้นบรรทัดแรก ๆ ดูที่จอ หรือกด Ctrl+C แล้ว Run อีกครั้ง</div>
 
 ---
@@ -827,7 +830,7 @@ def send():           # บรรทัด 529-532 (ย่อ)
 <div class="shot"><img src="img/guide/hmi-industry-3level-reterminal.webp" alt="จอ reTerminal ภาพรวมโรงงาน ระดับ 1 ค่าปกติเป็นสีเทา ตัวนับเตือน 3 ช่องเป็น 0 และคำว่าไม่มีเตือน" style="max-height:170px"></div>
 <div class="credit">ภาพจากการจำลอง จอ reTerminal ระดับ 1 ภาพรวมโรงงาน มุมล่างซ้าย: ตัวนับเตือน 3 ช่องเป็น 0 และคำว่า ไม่มีเตือน</div>
 <ol class="steps" style="font-size:.66em;list-style:decimal;padding-left:1.3em">
-<li>ที่ <b>Welcome</b> เลือก <b>BENTO RPi (reTerminal)</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal" target="_blank"><code>hmi-industry-3level-reterminal</code></a> (หรือ farm, building ของสาย) กด <b>Open in Python</b> แล้ว <b>Run on Emulator</b></li>
+<li>ที่ <b>Welcome</b> เลือก <b>BENTO RPi (reTerminal)</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal" target="_blank"><code>hmi-industry-3level-reterminal</code></a> (หรือ farm, building ของสาย) กด <b>Open in Python</b> แล้ว <b>Program to Device</b> (ครั้งแรกใส่ BENTO PIN) <b>บอร์ดมีปัญหา: Run on Emulator</b></li>
 <li><b>ทาย</b> แตะหมุดใต้ป้ายเครื่องหนึ่งตัวแล้วจะไปหน้าไหน แล้วแตะจริง ลงถึงระดับ 3 กด <b>&lt; กลับ</b></li>
 <li><b>อ่าน</b> หัวไฟล์บรรทัดที่เขียน ISA-18.2 จดว่าสีไหนคู่กับรูปทรงอะไร</li>
 </ol>
