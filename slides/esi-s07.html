@@ -394,7 +394,7 @@
 </div>
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b> คุยกับเพื่อนข้างตัว 1 นาที แล้วตอบเป็นประโยคเดียว</div>
 <div class="goal"><b>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):</b> ช่างหน้างานสั่งได้โดยไม่ต้องรู้เลขรีจิสเตอร์ และปุ่มแยกกันทำให้กดผิดน้อยลง. เห็นด้วยไหม เพราะอะไร</div>
-<div class="credit">ภาพจาก BENTO Emulator ทั้งสองจอเป็น reTerminal อ่านค่าจาก PLC จำลอง (คนละตัวอย่าง คนละชุดรีจิสเตอร์) เทียบกันที่วิธีแสดงผล</div>
+<div class="credit">ภาพจาก BENTO Emulator คนละตัวอย่าง คนละชุดรีจิสเตอร์ · reTerminal ที่ <code>SCENE_IP</code> ว่าง จอซ้ายขึ้น "ต่อ PLC ไม่ได้" ไม่ใช่ SIM ตามภาพ</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s07)" data-theme="default" lang="C" data-marpit-pagination="23" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s07);--theme:default;" data-marpit-pagination-total="47" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s07">หน้าหลักคอร์ส</a></header>
@@ -449,9 +449,9 @@
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ถ้าสองไฟล์ตั้ง DESK ไม่ตรงกัน จอ reTerminal จะเห็นอะไร</div>
 <ol class="steps">
-<li><span>1.1 <b>Welcome</b> › <b>PSoC Edge Eval Kit</b> › ✕<br />1.2 วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> ทับทั้งไฟล์ (<b>Copy raw file</b> แล้ว Ctrl+A, Ctrl+V) ต้องได้ 288 บรรทัด<br />1.3 บรรทัด 37 <code>DESK</code> แก้ 00 เป็นเลขโต๊ะ<br />1.4 Eva ต่อ Wi-Fi ที่ออกอินเทอร์เน็ตได้ก่อน (แตะการ์ด <b>Wi-Fi Setting</b> บนจอ Eva) เสียบ USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> พิมพ์ชื่อผู้ใช้จาก /me กับรหัสบนบัตรในฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> บนจอ Eva แล้วแตะ <b>เชื่อมต่อ</b><br />1.5 ดูมุมขวาบนต้องเป็น <b>LIVE</b></span></li>
+<li><span>1.1 <b>Welcome</b> › <b>PSoC Edge Eval Kit</b> › ✕<br />1.2 <b>Copy raw file</b> จาก GitHub ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/eva_field_node.py" target="_blank"><code>eva_field_node.py</code></a> วางทับทั้งหมด (Ctrl+A, Ctrl+V) บรรทัด 1 <code style="white-space:nowrap"># eva_field_node.py</code> จบที่ 288<br />1.3 บรรทัด 37 <code>DESK</code> แก้ 00 เป็นเลขโต๊ะ<br />1.4 Eva ต่อ Wi-Fi ที่ออกอินเทอร์เน็ตได้ก่อน (แตะการ์ด <b>Wi-Fi Setting</b> บนจอ Eva) เสียบ USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> พิมพ์ชื่อผู้ใช้จาก /me กับรหัสบนบัตรในฟอร์ม <b>บัญชีโบรกเกอร์ห้องเรียน</b> บนจอ Eva แล้วแตะ <b>เชื่อมต่อ</b><br />1.5 ดูมุมขวาบนต้องเป็น <b>LIVE</b></span></li>
 </ol>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น LOST แปลว่ายังต่อ broker ไม่ได้ อ่านบรรทัดล่างของจอ ถ้าเป็น "รหัสผิด รันใหม่" ตรวจชื่อผู้ใช้ (พิมพ์เล็ก) กับรหัสที่ /me แล้วรันใหม่ ไฟล์ไม่ครบ 288 บรรทัด วางใหม่โดยกด Ctrl+A ก่อน · บอร์ดมีปัญหา: <b>▶ Run on Emulator</b></div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น LOST แปลว่ายังต่อ broker ไม่ได้ อ่านบรรทัดล่างของจอ ถ้าเป็น "รหัสผิด รันใหม่" ตรวจชื่อผู้ใช้ (พิมพ์เล็ก) กับรหัสที่ /me แล้วรันใหม่ ไฟล์ไม่ครบ ทำข้อ 1.2 ใหม่ · บอร์ดมีปัญหา: <b>▶ Run on Emulator</b></div>
 </div>
 </div>
 </section>
@@ -466,7 +466,7 @@
 <div>
 <p style="font-size:.72em;margin:0 0 .3em"><b>ก่อนเริ่ม</b> Eva ขึ้น <b>LIVE</b> แล้ว เปิด <code>ide.bentoedge.com</code> อีกแท็บ ขั้นนี้ไม่ต้องมี reTerminal</p>
 <ol class="steps" style="counter-reset:st 1">
-<li><span>2.1 <b>Welcome</b> พิมพ์ reTerminal ในช่อง <b>Search boards...</b> คลิก <b>BENTO RPi (reTerminal)</b> › ✕<br />2.2 วาง <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> ทับทั้งไฟล์ (Ctrl+A, Ctrl+V)<br />2.3 บรรทัด 30 <code>DESK</code> แก้เป็น<b>เลขเดียวกับ Eva</b></span></li>
+<li><span>2.1 <b>Welcome</b> พิมพ์ reTerminal ในช่อง <b>Search boards...</b> คลิก <b>BENTO RPi (reTerminal)</b> › ✕<br />2.2 บน GitHub กด <b>Copy raw file</b> ของ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s07-modbus-link/examples/reterminal_panel.py" target="_blank"><code>reterminal_panel.py</code></a> แล้ววางทับโค้ดทั้งหมด (Ctrl+A, Ctrl+V) ตรวจ: บรรทัด 1 ขึ้นต้น <code># reterminal_panel.py</code> โค้ดจบบรรทัด 289<br />2.3 บรรทัด 30 <code>DESK</code> แก้เป็น<b>เลขเดียวกับ Eva</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ตัวแก้ไขแสดง <code>reterminal_panel.py</code> บรรทัด 30 เป็นเลขโต๊ะของเรา แถบล่างของ IDE ขึ้น BENTO RPi (reTerminal)</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> วางโดยไม่กด Ctrl+A ก่อน โค้ดเก่าจะค้างปนอยู่ ไม่เห็นการ์ด BENTO RPi (reTerminal) เพราะอยู่ท้ายแถว พิมพ์ reTerminal ในช่องค้นหา</div>

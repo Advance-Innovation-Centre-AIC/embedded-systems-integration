@@ -100,7 +100,7 @@
 
 - [ ] **② ค่าดิบกับหน่วย:** 1) เปิด [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) กด **Open in Python** 2) พิมพ์ reTerminal ในช่อง **Search boards...** คลิก **BENTO RPi (reTerminal)** 3) บรรทัด 1 แก้เป็น `SCENE_IP = "127.0.0.1"` 4) กด **▶ Run on Emulator** (ข้อนี้ใช้ PLC จำลองของ Emulator) 5) หัวจอขึ้น "PLC 127.0.0.1 ตอบ แต่ค่าไม่ตรงชุด industry" <!-- emu-ok: Emulator-only try-it -->
 
-  <img src="../../slides/img/steps/s07/s07-p9-gap.webp" alt="ห้าภาพตามลำดับ เลข 1 Open in Python เลข 2 การ์ด BENTO RPi reTerminal เลข 3 บรรทัด SCENE_IP 127.0.0.1 เลข 4 ปุ่ม Run on Emulator เลข 5 หัวจอ PLC 127.0.0.1 ตอบ" width="640">
+  <img src="../../slides/img/steps/s07/s07-p9-gap.webp" alt="ห้าภาพตามลำดับ เลข 1 Open in Python เลข 2 การ์ด BENTO RPi reTerminal เลข 3 บรรทัด SCENE_IP 127.0.0.1 เลข 4 ปุ่มรันใน Emulator เลข 5 หัวจอ PLC 127.0.0.1 ตอบ" width="640">
 
   *เลข ① ถึง ⑤ ในภาพตรงกับข้อ 1) ถึง 5)*
 
@@ -121,9 +121,9 @@
   0) เปิด [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) กด **Open in Python** (ครั้งแรกที่เปิด IDE จะมีหน้า EULA ให้กดยอมรับก่อน) ถ้า IDE ให้เลือกบอร์ด พิมพ์ reTerminal ในช่อง **Search boards...** แล้วคลิก **BENTO RPi (reTerminal)**
   1) 1.1 บรรทัด 1 `SCENE_IP = ""` ปล่อยว่างไว้ ไม่ต้องแก้ 1.2 เปิดแท็บ **Python** (ถ้าอยู่แท็บ Blocks จะขึ้น No code to program) แล้วกด **Program to Device** ลง reTerminal ต้องต่อ IDE ด้วย PIN แล้วเหมือนคาบ 6 ถ้าบอร์ดมีโปรแกรมอยู่แล้ว IDE จะถาม Replace อ่านชื่อโปรเจกต์ก่อนกดยืนยัน เพราะไฟล์ของโปรเจกต์เดิมจะถูกลบ 1.3 ป้ายขวาบนของจอขึ้น "SIM PLC จำลองในไฟล์" (บอร์ดมีปัญหา: กด **▶ Run on Emulator**)
 
-  <img src="../../slides/img/steps/s07/s07-p15-gap.webp" alt="ห้าภาพตามลำดับ เลข 1 Open in Python เลข 2 การ์ด BENTO RPi reTerminal เลข 3 SCENE_IP ว่าง เลข 4 ปุ่ม Run on Emulator เลข 5 ป้าย SIM PLC จำลองในไฟล์" width="640">
+  <img src="../../slides/img/steps/s07/s07-p15-gap.webp" alt="ห้าภาพตามลำดับ เลข 1 Open in Python เลข 2 การ์ด BENTO RPi reTerminal เลข 3 SCENE_IP ว่าง เลข 4 ปุ่มรันใน Emulator เลข 5 ป้าย SIM PLC จำลองในไฟล์" width="640">
 
-  *① เปิดตัวอย่าง ② เลือกบอร์ด ③ `SCENE_IP = ""` ทำให้ ⑤ จอขึ้นป้าย SIM ส่วน ④ ในภาพเป็นทางสำรอง Run on Emulator (บอร์ดจริงกด Program to Device)*
+  *① เปิดตัวอย่าง ② เลือกบอร์ด ③ `SCENE_IP = ""` ทำให้ ⑤ จอขึ้นป้าย SIM ส่วน ④ ในภาพเป็นทางสำรอง (บอร์ดมีปัญหา: Run on Emulator บอร์ดจริงกด Program to Device)*
 
   2) แถว **คำสั่งปั๊ม** ทางขวาต้องขึ้น **เปิด** ถ้าขึ้น ปิด ให้แตะปุ่ม **ปั๊ม เปิด / ปิด** หนึ่งครั้ง
   3) 3.1 แตะ **-** ข้างเลขระดับที่ตั้งจนต่ำกว่าระดับน้ำ ดูปั๊มหยุด 3.2 แตะ **+** จนสูงกว่าระดับน้ำ 5 % ขึ้นไป แล้วรอ
@@ -191,7 +191,7 @@
 
   <img src="../../slides/img/steps/s07/s07-pvg-poor.webp" alt="จอแย่ modbus-register-browser เลข 1 ครอบตารางรีจิสเตอร์ดิบ" width="420"> <img src="../../slides/img/steps/s07/s07-pvg-good.webp" alt="จอดี modbus-motor-faceplate เลข 1 ครอบแผงหน้าเครื่องมอเตอร์" width="420">
 
-  *① ในแต่ละภาพครอบส่วนที่ให้เทียบ: ภาพแรกตารางดิบ ภาพที่สองแผงเครื่อง (ถ่ายจาก BENTO Emulator)*
+  *① ในแต่ละภาพครอบส่วนที่ให้เทียบ: ภาพแรกตารางดิบ ภาพที่สองแผงเครื่อง (ถ่ายจาก BENTO Emulator) บน reTerminal ที่ `SCENE_IP` ว่าง จอแรกขึ้น "ต่อ PLC ไม่ได้" ไม่ใช่ SIM ตามภาพ*
 
 - **คำถาม:** อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร
 - **ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง):** ช่างหน้างานสั่งได้โดยไม่ต้องรู้เลขรีจิสเตอร์ และปุ่มแยกกันทำให้กดผิดน้อยลง. เห็นด้วยไหม เพราะอะไร
@@ -199,23 +199,23 @@
 ### กิจกรรม 3 ส่งค่าจาก Eva Kit ไปจอ reTerminal ผ่าน MQTT (`eva_field_node.py` + `reterminal_panel.py`)
 - **เป้า:** ค่าจริงจากอุปกรณ์ภาคสนามไปถึงจอหน้างาน ผ่าน broker
 - **ทาย:** ถ้าสองไฟล์ตั้ง `DESK` ไม่ตรงกัน จอ reTerminal จะเห็นอะไร
-- **ทำ:** ส่ง Eva ก่อน แล้วค่อยเปิดแท็บ IDE ที่สองสำหรับฝั่ง reTerminal ทั้งสองฝั่งรันใน Emulator ได้ วางไฟล์จาก GitHub ทั้งสองไฟล์แบบนี้: กดไอคอน **Copy raw file** ข้างปุ่ม **Raw** แล้วคลิกในตัวแก้ไขของ IDE กด Ctrl+A แล้ว Ctrl+V (Mac: ⌘A แล้ว ⌘V) ไฟล์ Eva ต้องได้ครบ 288 บรรทัด **ก่อนเริ่ม:** มีชื่อผู้ใช้จาก /me กับรหัสผ่านบนบัตร
+- **ทำ:** ส่ง Eva ก่อน แล้วค่อยเปิดแท็บ IDE ที่สองสำหรับฝั่ง reTerminal ทั้งสองฝั่งรันใน Emulator ได้ ไฟล์ทั้งสองคัดลอกจาก GitHub: เปิดลิงก์ไฟล์ กดไอคอน **Copy raw file** ข้างปุ่ม **Raw** แล้ววางทับโค้ดทั้งหมดในตัวแก้ไขของ IDE (Ctrl+A แล้ว Ctrl+V, Mac: ⌘A แล้ว ⌘V) **ก่อนเริ่ม:** มีชื่อผู้ใช้จาก /me กับรหัสผ่านบนบัตร
 
-  1. **Eva Kit:** 1.1 กด **Welcome** เลือก **PSoC Edge Eval Kit** แล้วกด ✕ 1.2 วาง [`eva_field_node.py`](examples/eva_field_node.py) ทับทั้งไฟล์ 1.3 บรรทัด 37 `DESK = "00"` แก้ `00` เป็นเลขโต๊ะ 1.4 ต่อ Wi-Fi ที่ออกอินเทอร์เน็ตได้ก่อน โดยแตะการ์ด **Wi-Fi Setting** บนจอ Eva แล้วเสียบสาย USB กด **Connect** เลือก **KitProg3** และกด **Program to Device** ฟอร์ม **บัญชีโบรกเกอร์ห้องเรียน** ขึ้นบนจอ Eva พิมพ์ชื่อผู้ใช้กับรหัสผ่านบนบัตร แล้วแตะ **เชื่อมต่อ** (รหัสผ่านขึ้นเป็นดาว ไม่เก็บลงไฟล์) 1.5 มุมขวาบนจอต้องขึ้น **LIVE** (บอร์ดมีปัญหา: **▶ Run on Emulator**)
+  1. **Eva Kit:** 1.1 กด **Welcome** เลือก **PSoC Edge Eval Kit** แล้วกด ✕ 1.2 กด **Copy raw file** ของ [`eva_field_node.py`](examples/eva_field_node.py) บน GitHub แล้ววางทับโค้ดทั้งหมด (ตรวจ: บรรทัด 1 ขึ้นต้น `# eva_field_node.py` โค้ดจบบรรทัด 288) 1.3 บรรทัด 37 `DESK = "00"` แก้ `00` เป็นเลขโต๊ะ 1.4 ต่อ Wi-Fi ที่ออกอินเทอร์เน็ตได้ก่อน โดยแตะการ์ด **Wi-Fi Setting** บนจอ Eva แล้วเสียบสาย USB กด **Connect** เลือก **KitProg3** และกด **Program to Device** ฟอร์ม **บัญชีโบรกเกอร์ห้องเรียน** ขึ้นบนจอ Eva พิมพ์ชื่อผู้ใช้กับรหัสผ่านบนบัตร แล้วแตะ **เชื่อมต่อ** (รหัสผ่านขึ้นเป็นดาว ไม่เก็บลงไฟล์) 1.5 มุมขวาบนจอต้องขึ้น **LIVE** (บอร์ดมีปัญหา: **▶ Run on Emulator**)
 
      <img src="../../slides/img/course/s06-eva-live.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม eva-00 เลข 1 ที่ป้าย LIVE" width="480">
 
      *① ป้าย LIVE = ข้อ 1.5 ต่อ broker ติดแล้ว (ถ่ายจาก Emulator `DESK = "00"` ชื่อผู้ใช้ถูกปิดไว้)*
 
-  2. **reTerminal:** 2.1 กด **Welcome** พิมพ์ reTerminal ในช่อง **Search boards...** คลิก **BENTO RPi (reTerminal)** แล้วกด ✕ 2.2 วาง [`reterminal_panel.py`](examples/reterminal_panel.py) ทับทั้งไฟล์ 2.3 บรรทัด 30 `DESK = "00"` แก้เป็น**เลขเดียวกับ Eva ของตัวเอง** 2.4 แป้นพิมพ์บนจอ reTerminal พิมพ์ตัวเลขและแถวตัวอักษร q ถึง p กับ a ถึง l ไม่ได้ (runtime 2.3.5-1) จึงใส่บรรทัด 40 `CLASS_USER` และบรรทัด 41 `CLASS_PASSWORD` ในไฟล์ แล้วกด **Program to Device** 2.5 บอร์ดมีปัญหา (Emulator): ฟอร์ม **บัญชีโบรกเกอร์ห้องเรียน** ใช้ชื่อผู้ใช้กับรหัสผ่านบนบัตรชุดเดียวกับ Eva แล้วแตะ **เชื่อมต่อ** 2.6 จอ reTerminal ต้องขึ้น **LIVE** (ขั้นนี้แค่ดูว่าต่อติด) (บอร์ดมีปัญหา: **▶ Run on Emulator** ปล่อย `CLASS_USER` กับ `CLASS_PASSWORD` ว่างไว้ แล้วพิมพ์ในฟอร์มบนจอ) **ห้าม commit ห้ามส่งหรือแชร์ไฟล์ที่ใส่รหัสแล้ว และลบรหัสออกเมื่อเลิกคลาส** reTerminal ใช้พอร์ต `1884` ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน
+  2. **reTerminal:** 2.1 กด **Welcome** พิมพ์ reTerminal ในช่อง **Search boards...** คลิก **BENTO RPi (reTerminal)** แล้วกด ✕ 2.2 กด **Copy raw file** ของ [`reterminal_panel.py`](examples/reterminal_panel.py) บน GitHub แล้ววางทับโค้ดทั้งหมด (ตรวจ: บรรทัด 1 ขึ้นต้น `# reterminal_panel.py` โค้ดจบบรรทัด 289) 2.3 บรรทัด 30 `DESK = "00"` แก้เป็น**เลขเดียวกับ Eva ของตัวเอง** 2.4 แป้นพิมพ์บนจอ reTerminal พิมพ์ตัวเลขและแถวตัวอักษร q ถึง p กับ a ถึง l ไม่ได้ (runtime 2.3.5-1) จึงใส่บรรทัด 40 `CLASS_USER` และบรรทัด 41 `CLASS_PASSWORD` ในไฟล์ แล้วกด **Program to Device** 2.5 บอร์ดมีปัญหา (Emulator): ฟอร์ม **บัญชีโบรกเกอร์ห้องเรียน** ใช้ชื่อผู้ใช้กับรหัสผ่านบนบัตรชุดเดียวกับ Eva แล้วแตะ **เชื่อมต่อ** 2.6 จอ reTerminal ต้องขึ้น **LIVE** (ขั้นนี้แค่ดูว่าต่อติด) (บอร์ดมีปัญหา: **▶ Run on Emulator** ปล่อย `CLASS_USER` กับ `CLASS_PASSWORD` ว่างไว้ แล้วพิมพ์ในฟอร์มบนจอ) **ห้าม commit ห้ามส่งหรือแชร์ไฟล์ที่ใส่รหัสแล้ว และลบรหัสออกเมื่อเลิกคลาส** reTerminal ใช้พอร์ต `1884` ไม่เข้ารหัส ใช้เฉพาะรหัสห้องเรียน
 
      <img src="../../slides/img/steps/s07/s07-p25-gap.webp" alt="เลข 2.1 ค้นหา reTerminal เลือกการ์ดแล้วกดกากบาท เลข 2.2 ไฟล์ที่วางทับ เลข 2.3 บรรทัด 30 DESK" width="640">
 
      *2.1 เลือกบอร์ด 2.2 วางไฟล์ 2.3 `DESK` ต้องเลขเดียวกับ Eva (`"07"` ในภาพเป็นเลขสมมติ)*
 
-     <img src="../../slides/img/steps/s07/s07-p26-gap.webp" alt="เลข 2.4 ปุ่ม Run on Emulator เลข 2.5 ฟอร์มบัญชีโบรกเกอร์ห้องเรียนที่ช่องยังว่าง" width="560">
+     <img src="../../slides/img/steps/s07/s07-p26-gap.webp" alt="เลข 2.4 ปุ่มรันใน Emulator เลข 2.5 ฟอร์มบัญชีโบรกเกอร์ห้องเรียนที่ช่องยังว่าง" width="560">
 
-     *ภาพของทางสำรอง Emulator: 2.4 กด Run on Emulator แล้ว 2.5 ฟอร์มบัญชีขึ้นบนจอ (บอร์ดจริงใส่บัญชีในไฟล์แล้วกด Program to Device)*
+     *ภาพของทางสำรอง (บอร์ดมีปัญหา: Run on Emulator): 2.4 กดปุ่มรัน แล้ว 2.5 ฟอร์มบัญชีขึ้นบนจอ (บอร์ดจริงใส่บัญชีในไฟล์แล้วกด Program to Device)*
 
   3. 3.1 หมุนลูกบิด POTEN ดูวงโค้งบนจอ reTerminal ขยับตาม 3.2 แตะแผ่นสัมผัส ดูไฟ "ปุ่มเรียก" ติด (ใน Emulator กดปุ่ม **HW** ในหน้าต่าง BENTO Emulator ของแท็บ Eva แล้วหมุน POTEN ในแผงจำลอง)
 
@@ -296,7 +296,7 @@
   *ภาพจาก BENTO Scene 0.6.9 ส่วนเครื่องจักรโรงงาน ① แท็บค่าวัด ② รีจิสเตอร์ที่บอร์ดอ่านได้อย่างเดียว ที่อยู่ ชื่อ และค่าดิบ*
 
 - **ผ่านเมื่อ:** ตาราง 2 แถว รีจิสเตอร์, ชนิด, ค่าดิบ และหน่วย ของหน้างานฉัน
-- **ติดขัด:** Emulator ยังขึ้น SIM แปลว่ายังไม่ได้วาง 5 บรรทัด (หรือถ้า Scene แชร์แล้ว ยังไม่ได้จับคู่ BENTO IDE ดูขั้น 2 ของ [สนามของฉัน](../../tracks/MY_SCENE_th.md))จากแผงต่อบอร์ดของระบบกลุ่ม หรือยังไม่ได้กด Allow ใน Chrome
+- **ติดขัด:** Emulator ยังขึ้น SIM แปลว่า (ก) ยังไม่ได้วาง 5 บรรทัดที่คัดลอกจากแผง **ต่อบอร์ด** ของ Scene ในขั้น 2 ของ [สนามของฉัน](../../tracks/MY_SCENE_th.md) ทับบรรทัด 1–6 (`SCENE_IP = ""` ถึง `PREFIX = "…"`) ของตัวอย่าง ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` และมี `PREFIX` บรรทัดเดียว (ข) Scene แชร์แล้วแต่ยังไม่ได้จับคู่ BENTO IDE หรือ (ค) ยังไม่ได้กด Allow ใน Chrome
 
 ### ความสามารถเพิ่มเติม (ไม่บังคับ): ทำเพิ่มถ้าเสร็จเร็ว
 - **เพิ่มเติม A: PLC ตัวจริงใน BENTO Scene (โค้ชเตรียม Scene และสาธิตกับ reTerminal จริง ถ้าบอร์ดไม่พร้อมใช้ภาพด้านล่างและ Emulator)**
@@ -331,7 +331,7 @@
 
   - **ควรเห็น/ผ่านเมื่อ:** หัวจอขึ้น `PLC <IP>:<พอร์ต> unit 1 อ่านอย่างเดียว` ตารางขึ้นค่าดิบและค่าที่แปลงแล้วครบ 8 แถว สถิติ "อ่านสำเร็จ" เดินขึ้น และอธิบายได้ว่าทำไมจอนี้ "อ่านอย่างเดียว"
   - **ติดขัด:** จอขึ้น "PLC ไม่ตอบ" ดูว่าช่อง **ระบบ** เป็นสายการผลิตบรรจุขวด PET ช่องนี้ไม่เปลี่ยนตามระบบที่เปิดอยู่ ต้องเลือกเอง และดูว่าเลข `PLC_PORT` ตรงกับช่อง **Modbus TCP** บนแผงต่อบอร์ด
-- **เพิ่มเติม B: ฝึกที่บ้านใน BENTO Emulator** เปิด `https://ide.bentoedge.com` สองแท็บใน Chrome แท็บแรกเลือก **PSoC Edge Eval Kit** แล้ววาง `eva_field_node.py` แท็บที่สองเลือก **BENTO RPi (reTerminal)** แล้ววาง `reterminal_panel.py` ใส่ชื่อผู้ใช้กับรหัสผ่านบนบัตรของตัวเองในฟอร์มของทั้งสองแท็บ (บัญชีเดียวกัน จึงอยู่ในพื้นที่ `bento/<ชื่อผู้ใช้>/` เดียวกัน ไม่ต้องแก้ `PREFIX`) แล้วกด **▶ Run on Emulator** ทั้งสองแท็บ ใช้กับ BENTO Emulator เท่านั้น ห้ามส่งข้อมูลจริง บัญชีหนึ่งต่อพร้อมกันได้ไม่เกิน 5 การเชื่อมต่อ ปิดแท็บที่ไม่ใช้ **ผ่านเมื่อ:** แท็บ reTerminal ขึ้น LIVE และขยับตามลูกบิด POTEN ในแผงฮาร์ดแวร์จำลองของแท็บ Eva (กดปุ่ม **HW** ในหน้าต่าง BENTO Emulator) <!-- emu-ok: home practice without the board -->
+- **เพิ่มเติม B: ฝึกที่บ้านใน BENTO Emulator** เปิด `https://ide.bentoedge.com` สองแท็บใน Chrome แท็บแรกเลือก **PSoC Edge Eval Kit** แล้ววาง `eva_field_node.py` แท็บที่สองเลือก **BENTO RPi (reTerminal)** แล้ววาง `reterminal_panel.py` (คัดลอกจาก GitHub วางทับโค้ดทั้งหมด และตรวจแบบกิจกรรม 3 ข้อ 1.2 กับ 2.2) ใส่ชื่อผู้ใช้กับรหัสผ่านบนบัตรของตัวเองในฟอร์มของทั้งสองแท็บ (บัญชีเดียวกัน จึงอยู่ในพื้นที่ `bento/<ชื่อผู้ใช้>/` เดียวกัน ไม่ต้องแก้ `PREFIX`) แล้วกด **▶ Run on Emulator** ทั้งสองแท็บ ใช้กับ BENTO Emulator เท่านั้น ห้ามส่งข้อมูลจริง บัญชีหนึ่งต่อพร้อมกันได้ไม่เกิน 5 การเชื่อมต่อ ปิดแท็บที่ไม่ใช้ **ผ่านเมื่อ:** แท็บ reTerminal ขึ้น LIVE และขยับตามลูกบิด POTEN ในแผงฮาร์ดแวร์จำลองของแท็บ Eva (กดปุ่ม **HW** ในหน้าต่าง BENTO Emulator) <!-- emu-ok: home practice without the board -->
 
   <img src="../../slides/img/course/s06-eva-plain.webp" alt="จอ Eva Kit ส่งค่าออกไป ป้าย LIVE" width="420">
 
@@ -390,7 +390,7 @@ s07 | กิจกรรม _ | มั่นใจ _/5 | ติด: ____________
 
 | อาการ | ลองทำ |
 |---|---|
-| [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) ขึ้น "ต่อ PLC ไม่ได้" ตอน `SCENE_IP` ว่าง | ถูกต้อง ไฟล์นี้ไม่มี PLC จำลองบนบอร์ดที่มีโมดูล `modbus` ใช้ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) แทน หรือทำเพิ่มเติม A กับ Scene ของโค้ช ส่วนใน BENTO Emulator ใส่ `SCENE_IP = "127.0.0.1"` แล้วจะอ่าน PLC จำลองของ Emulator |
+| [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) ขึ้น "ต่อ PLC ไม่ได้" ตอน `SCENE_IP` ว่าง | ถูกต้อง หัวจอขึ้น "ต่อ PLC ไม่ได้" ทุกแถวเป็น `-` อ่านสำเร็จ 0 และ Terminal ขึ้น "ตั้งค่า SCENE_IP ก่อน" ไฟล์นี้ใช้ PLC จำลองในไฟล์ (ป้าย SIM) เฉพาะบอร์ดที่ไม่มีโมดูล `modbus` ใช้ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) แทน หรือทำเพิ่มเติม A กับ Scene ของโค้ช ส่วนใน BENTO Emulator ใส่ `SCENE_IP = "127.0.0.1"` แล้วจะอ่าน PLC จำลองของ Emulator |
 | จอ Modbus ขึ้น "PLC ไม่ตอบ: เปิด Modbus ใน Scene แล้วหรือยัง" | Scene ที่เพิ่งติดตั้งปิดเซิร์ฟเวอร์ Modbus ไว้ ทำขั้น 1–5 ในความสามารถเพิ่มเติม A: ช่อง **ระบบ** ต้องเป็นระบบที่อ่าน (ไม่เปลี่ยนตามระบบที่เปิดอยู่), สวิตช์ **เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้** ต้องเปิด และ **เครื่องที่เชื่อมต่อได้** ต้องมี IP ของ reTerminal จากนั้นตรวจว่า `PLC_PORT` ตรงกับช่อง Modbus TCP บนแผงต่อบอร์ด (ไม่ใช่ 502) |
 | จอขึ้น "PLC ตอบผิดพลาด code 2" | อ่านหรือเขียนช่องที่ PLC ไม่มี ตรวจ address ในตาราง `REGISTERS` (ทุกตารางเริ่มนับที่ 0) |
 | Eva ขึ้น "ping ... ไม่ตอบ" | เกิดเฉพาะเมื่อตั้ง `BROKER` เป็นเลข IP (คาบ 9 ขึ้นไป) ตรวจ IP ของโน้ตบุ๊กที่เปิด Scene |
