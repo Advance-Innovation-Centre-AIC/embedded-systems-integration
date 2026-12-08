@@ -947,9 +947,9 @@
 
    เห็น: ได้คลิปสำรองในเครื่อง
 
-2. บนโน้ตบุ๊ก ปิด Wi-Fi แล้วเปิดคลิป
+2. บนโน้ตบุ๊ก ใน **System Settings** › **Wi-Fi** (Windows: **Settings** › **Network & internet**) กดสวิตช์ **Wi-Fi** ให้ปิด แล้วเปิดคลิป
 
-   <img src="../../slides/img/steps/s14/s14-st-demo-02.webp" alt="จอที่อัดไว้ในคลิป เลข 2" width="640">
+   <img src="../../slides/img/steps/s14/s14-st-demo-02.webp" alt="สวิตช์ Wi-Fi ในหน้า System Settings ของ Mac เลข 2" width="640">
 
    เห็น: เล่นได้โดยไม่ใช้เน็ต
 
