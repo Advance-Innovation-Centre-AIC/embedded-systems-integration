@@ -1134,11 +1134,11 @@ C <code># SECURITY:</code> → ข้อ 8 มีบรรทัดแนวท�
 <div class="credit">ภาพ Scene และโค้ดเป็นระบบตัวอย่าง ของกลุ่มเราค่าต่างกันได้</div>
 </div>
 <div>
-<div class="tip" style="margin-top:0">Scene กับ IDE อยู่เครื่องเดียวกัน (ใช้ Emulator) <code>BROKER</code> จึงเป็น <code>127.0.0.1</code></div>
+<div class="tip" style="margin-top:0">Scene กับ IDE อยู่เครื่องเดียวกัน (ใช้ Emulator) <code>BROKER</code> จึงเป็น <code>127.0.0.1</code><br />Scene แชร์แล้ว: หลังขั้น 3 แก้ <code>BROKER</code> <code>PLC_HOST</code> เป็น <code>"127.0.0.1"</code></div>
 <ol class="steps">
-<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดปุ่มคัดลอกที่กล่อง 5 บรรทัด</span></li>
+<li><span>ใน <b>BENTO Scene</b> ระบบของกลุ่ม แผง <b>ต่อบอร์ด</b> เปิด <b>▸ วิธีต่อบอร์ดใหม่</b> เลื่อนลง กดคัดลอกกล่อง 5 บรรทัด</span></li>
 <li><span>ใน <b>BENTO IDE</b> ลากเลือกบรรทัด <b>1–6</b> (<code>SCENE_IP</code> ถึง <code>PREFIX</code>)</span></li>
-<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดที่คัดลอกจาก Scene ในขั้น 1 ทับ ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
+<li><span>ใน <b>BENTO IDE</b> วางทับ ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b></span></li>
 <li><span>ใน <b>BENTO Scene</b> กดแท็บ <b>ภารกิจ</b> อ่าน <b>ก่อนเริ่ม:</b></span></li>
 <li><span>ใน <b>BENTO Scene</b> ที่ภารกิจของเรา กด <b>เริ่ม</b></span></li>
