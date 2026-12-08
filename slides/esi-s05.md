@@ -314,6 +314,10 @@ Embedded Systems Integration · คาบ 5 / 15
 </div>
 </div>
 
+---
+
+## กิจกรรม 1 ขั้น 1: ต่อ Wi-Fi ครั้งแรก เปิดไฟล์และใส่ Wi-Fi (ต่อ) (ต่อ)
+
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น "No examples match" รอ 2-7 วินาทีให้ตัวอย่างโหลดแล้วดูอีกครั้ง</div>
 
 ---
@@ -1033,6 +1037,10 @@ mqtt.publish(TOPIC, payload)                         # ③ ทุก 5 วิน
 </g>
 </svg>
 </div>
+
+---
+
+## งานรวม ขั้น 5: ตอบสามข้อจากแผนที่พอร์ตของวันนี้ (ต่อ)
 
 <div class="cols">
 <div class="c55">
