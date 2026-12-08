@@ -194,7 +194,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 |---|---|---|
 | <img src="img/ex/aiot-s12-05-hmi-survives-offline.webp" alt="จอตัวอย่าง aiot-s12-05 ขณะเน็ตหลุด" style="filter:none"> | **กิจกรรม 4 ของพังแล้วจอบอก** ถอดเน็ตบนบอร์ดจริง <code>aiot-s12-05-hmi-survives-offline</code> | เน็ตโรงงานหลุดตอนดึก จอหน้างานต้องบอกว่าค่าไม่สด |
 | <img src="img/course/s15-man-trap-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail เพราะชื่อคำเตือนผิด" style="filter:none"> | **งานรวม ตอบคำถามและแก้สด** ซ้อมแก้ <code>man_trap_FZ2</code> เป็น <code>man_trap_FZ3</code> (บรรทัด 554) แล้วแก้กลับ | ชื่อเตือนผิดตัวเดียว ระบบเฝ้าระวังก็มองไม่เห็นเหตุ |
-| <img src="img/ex/hmi-ev-scene-pro.webp" alt="จอ hmi-ev-scene-pro ภาพรวมลานจอดรถไฟฟ้า" style="filter:none"> | **ไม่บังคับ ดูหลายไซต์ในภาพเดียว** รัน <code>hmi-ev-scene-pro</code> ใน Emulator อีกสองไซต์ดูจากภาพ | สำนักงานใหญ่เห็นสามไซต์ในภาพรวมเดียว |
+| <img src="img/ex/hmi-ev-scene-pro.webp" alt="จอ hmi-ev-scene-pro ภาพรวมลานจอดรถไฟฟ้า" style="filter:none"> | **ไม่บังคับ ดูหลายไซต์ในภาพเดียว** ลง <code>hmi-ev-scene-pro</code> บน Eva Kit ด้วย Program to Device อีกสองไซต์ดูจากภาพ | สำนักงานใหญ่เห็นสามไซต์ในภาพรวมเดียว |
 
 <div class="hasb"><b>บอร์ดมีปัญหา:</b> กด <b>Run on Emulator</b> กับไฟล์เดียวกัน แล้วทำกิจกรรมต่อได้</div>
 
@@ -871,7 +871,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 
 ## ขยาย MVP ต่อ: อยากทำเรื่องไหน (ต่อ ไม่บังคับ ดูหลายไซต์ในภาพเดียว)
 
-<p style="font-size:.72em;margin:.3em 0 .1em"><b>ไม่บังคับ ดูหลายไซต์ในภาพเดียว: อ่านตัวอย่าง pro ใน Emulator</b></p>
+<p style="font-size:.72em;margin:.3em 0 .1em"><b>ไม่บังคับ ดูหลายไซต์ในภาพเดียว: อ่านตัวอย่าง pro บน Eva Kit</b></p>
 
 <div class="cols">
 <div class="c55">
@@ -883,14 +883,13 @@ Embedded Systems Integration คาบ 15 จาก 15
 </div>
 <div>
 <ol class="steps" style="font-size:.66em">
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิดลิงก์ <code>ide.bentoedge.com/?example=hmi-ev-scene-pro</code> กด <b>Open in Python</b> แล้วกด <b>Run on Emulator</b> อีกสองไซต์ดูจากภาพ</span></li>
+<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิดลิงก์ <code>ide.bentoedge.com/?example=hmi-ev-scene-pro</code> กด <b>Open in Python</b> แล้วกด <b>Program to Device</b> อีกสองไซต์ดูจากภาพ <b>บอร์ดมีปัญหา:</b> Run on Emulator</span></li>
 <li><span>ดูแถบปุ่มล่างของจอ แล้วบอกว่าแต่ละหน้าตอบคำถามอะไรของหัวหน้าที่ดูหลายไซต์</span></li>
 </ol>
 </div>
 </div>
 
-<!-- emu-ok: Emulator-only example; the page says the step is optional -->
-<div class="see" style="font-size:.62em"><b>ควรเห็น</b> จอไซต์แบบเดียวกับภาพ ขั้นนี้ไม่บังคับและใช้ Emulator อย่างเดียว สองตัวแรกยังไม่มีสำหรับ Eva Kit ภารกิจของตอนนี้ (สามไซต์ หนึ่งภาพรวม) โค้ชเฉลยบนจอ ใช้จริง: สำนักงานใหญ่เห็นสามไซต์ในภาพเดียวและเชื่อไซต์ที่ข้อมูลยังสด</div>
+<div class="see" style="font-size:.62em"><b>ควรเห็น</b> จอไซต์แบบเดียวกับภาพ ขั้นนี้ไม่บังคับ ตัวอย่างนี้ลง Eva Kit ได้ สองตัวแรกยังไม่มีสำหรับ Eva Kit ภารกิจของตอนนี้ (สามไซต์ หนึ่งภาพรวม) โค้ชเฉลยบนจอ ใช้จริง: สำนักงานใหญ่เห็นสามไซต์ในภาพเดียวและเชื่อไซต์ที่ข้อมูลยังสด</div>
 
 ---
 

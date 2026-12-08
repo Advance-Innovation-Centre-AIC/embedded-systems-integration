@@ -689,6 +689,56 @@ if down != was_down:       # ① นับเฉพาะตอนเปลี�
 
 ---
 
+## LVGL ต่อ GPIO: ไฟและปุ่มจริงขับ widget บนจอ
+
+<style scoped>.think,.see,.warn{font-size:.68em}</style>
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s01-11-lights-and-a-button.webp" alt="จอไฟจริงกับปุ่มจริง ตัวนับการกดและชื่อปุ่ม" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง <code>aiot-s01-11-lights-and-a-button</code></div>
+</div>
+<div>
+<ol class="steps" style="font-size:.74em">
+<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button" target="_blank"><code>aiot-s01-11-lights-and-a-button</code></a> กด <b>Open in Python</b></span></li>
+<li><span>ต่อ Eva Kit ทาง USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator)</span></li>
+<li><span>มองไฟบนบอร์ดวิ่งทีละดวง พร้อมเลขดวงและชื่อไฟบนจอ แล้วดูแถบความสว่างขึ้นลง</span></li>
+<li><span>เมื่อจอรอปุ่ม กดปุ่มบนบอร์ดตามชื่อที่จอบอก ดูตัวนับ กดไปแล้ว (ครั้ง) เพิ่มทุกครั้งที่กด</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ไฟบนบอร์ดกับ widget บนจอเปลี่ยนพร้อมกัน</div>
+<div class="think"><b>เทคนิค LVGL</b> สร้าง <code>ui.Bar</code> กับ <code>ui.Seg7</code> ครั้งเดียว แล้วลูปแก้เฉพาะค่า (<code>bar.value(pct)</code> <code>seg_led.text(...)</code>) และเรียก <code>ui.poll()</code> ทุกก้าวให้จอไม่ค้างระหว่างไฟวิ่ง</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> จอนิ่ง ตัวนับไม่ขยับ กด <b>Program to Device</b> ใหม่ แล้วกดปุ่มตามที่จอบอกชื่อ</div>
+
+---
+
+## LVGL ต่อไมค์: เสียงขับแถบ ตัวเลข และกราฟบนจอ
+
+<style scoped>.think,.see,.warn{font-size:.68em}</style>
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s08-02-mic-sound-level-meter.webp" alt="จอเครื่องวัดระดับเสียง กราฟ แถบ และตัวเลขความดัง" style="max-height:200px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง <code>aiot-s08-02-mic-sound-level-meter</code></div>
+</div>
+<div>
+<ol class="steps" style="font-size:.74em">
+<li><span><b>เลือกบอร์ด PSoC Edge Eval Kit ในหน้า Welcome ก่อน</b> แล้วเปิด <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank"><code>aiot-s08-02-mic-sound-level-meter</code></a> กด <b>Open in Python</b></span></li>
+<li><span>ต่อ Eva Kit ทาง USB กด <b>Connect</b> เลือก <b>KitProg3</b> แล้วกด <b>Program to Device</b> (บอร์ดมีปัญหา: Run on Emulator)</span></li>
+<li><span>พูดใส่บอร์ดตอนจอขึ้น พูดใส่บอร์ดได้เลย ดูกราฟ แถบ และตัวเลขความดังขยับพร้อมกัน</span></li>
+<li><span>หยุดพูด ดูทั้งสามอย่างตกลงมาเอง ส่วน ดังที่สุดที่เจอ ค้างค่าสูงสุด</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> กราฟ แถบ และตัวเลข 0 ถึง 100 ขยับพร้อมกัน ห้องเงียบแล้วตกลงมาเอง</div>
+<div class="think"><b>เทคนิค LVGL</b> <code>mic.level()</code> ให้ตัวเลขเดียว แล้วส่งให้ widget สามชิ้นพร้อมกัน: <code>ch.set_next(0, lv)</code> ของ <code>ui.Chart</code> <code>seg.text(...)</code> และ <code>bar.value(lv)</code> แล้ว <code>ui.poll()</code> ก่อน <code>time.sleep_ms(PERIOD_MS)</code> ทุกรอบ</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวเลขไม่ขยับเมื่อพูด พูดให้ใกล้บอร์ดและดังขึ้น หรือกด <b>Program to Device</b> ใหม่</div>
+
+---
+
 ## กิจกรรม 2 จอสั่งของจริง และของจริงขึ้นจอ (ต่อ)
 
 <style scoped>.see{font-size:.68em}</style>

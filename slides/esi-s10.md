@@ -208,7 +208,7 @@ Embedded Systems Integration คาบ 10 / 15
 <div style="flex:15;background:#37474f"><b>2:45</b>สรุป</div>
 </div>
 
-<p style="font-size:.7em;margin:.3em 0"><b>ลงบอร์ด reTerminal</b> ทำเองได้ ขั้นต่อ PLC โค้ชสาธิต บอร์ดมีปัญหา: Run on Emulator ทำได้ทุกกิจกรรม</p>
+<p style="font-size:.7em;margin:.3em 0"><b>ลงบอร์ด reTerminal</b> ทำเองทุกกิจกรรม รวมขั้นต่อ Scene จนป้ายเป็น <b>LIVE</b> และต่อ PLC บอร์ดมีปัญหา: Run on Emulator (โค้ชสาธิตเฉพาะตอนบอร์ดของคุณใช้ไม่ได้)</p>
 
 <div class="credit">ภาพภารกิจจาก BENTO Scene 0.7.3 ตัวอย่างที่ Eva ไม่มีอ่านใน Emulator เท่านั้น ใบงาน sessions/s10-scene-missions/README.md</div>
 
