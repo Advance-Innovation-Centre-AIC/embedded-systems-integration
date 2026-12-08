@@ -909,47 +909,37 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 <!-- clip:begin -->
 <!-- dense-ok: หน้าคลิปสร้างจาก tools/add_clips.py การ์ดหัวข้อชุดเดียว -->
 <!-- nopic-ok: หน้ารายการหัวข้อคลิป -->
-## คลิปประจำสัปดาห์ที่ 2: เลือกวิดเจ็ตของตัวเอง (1/3)
+## คลิปประจำสัปดาห์ที่ 2: ผสมวิดเจ็ตกับฮาร์ดแวร์ (1/3)
 
-<div class="clip"><b>เลือก 1 หัวข้อ บอกโค้ชเลขที่เลือก ใครบอกก่อนได้ก่อน</b> 13 คน 13 หัวข้อ ไม่ซ้ำกัน ทำคลิป ยาวไม่เกิน 2:00 นาที · แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) ส่งที่ space.bentoedge.com ส่งก่อนคาบ 3</div>
+<div class="clip"><b>โค้ชสุ่มให้คุณ 1 หัวข้อจากการ์ดข้างล่าง</b> ทำคลิป ยาวไม่เกิน 2:00 นาที · แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) ส่งที่ space.bentoedge.com ส่งก่อนคาบ 3 หัวข้อหนึ่งมีคนได้ 3–4 คนรวมคุณ จึงต้องยกตัวอย่างจากหน้างานของตัวเอง เลือกตัวอย่าง 2 ตัวจากหัวข้อที่ได้ ผูกกับหน้างานจริง 1 แห่งที่คุณเลือก</div>
 
-<div class="cards clipcards anim-in" style="grid-template-columns:repeat(4,1fr)">
-<div class="card" style="background:#124e78"><b>1 Button · สั่งงาน</b>แตะปุ่มบนจอ → LED บนบอร์ดติด<span class="where">ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-part1-ex06-hw-led-control" target="_blank">Part 1 (legacy) · 06. HW LED Control</a></span></div>
-<div class="card" style="background:#6a1b9a"><b>2 Button · สั่งงาน</b>แตะปุ่มบนจอ → ลำโพงส่งเสียง (ui.tone)<span class="where">ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback" target="_blank">เสียงตอบรับตอนแตะปุ่ม (Sound feedback)</a></span></div>
-<div class="card" style="background:#00695c"><b>3 Switch + Led · สั่งงาน</b>สลับสวิตช์บนจอ → LED จริงติดหรือดับ<span class="where">ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-part1-ex04-switch-toggle" target="_blank">Part 1 (legacy) · 04. Switch Toggle</a></span></div>
-<div class="card" style="background:#bf360c"><b>4 Slider · สั่งงาน</b>เลื่อนสไลเดอร์ (value_changed) → ความสว่าง LED<span class="where">ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex18-hw-scope" target="_blank">สโคปสัญญาณ PWM ที่ขับหลอดจริง (Hardware Scope, Eva Kit)</a></span></div>
-<div class="card" style="background:#455a64"><b>5 Slider · แสดงผล</b>แถบสัมผัส CAPSENSE → สไลเดอร์บนจอเลื่อนตาม<span class="where">ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex11-capsense-hardware" target="_blank">ปุ่มสัมผัสจริงคุมไฟ (CapSense Hardware, Eva Kit)</a></span></div>
-<div class="card" style="background:#124e78"><b>6 Arc · แสดงผล</b>ลูกบิด → หน้าปัดวงแหวน<span class="where">ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank">หน้าปัดวงแหวนตามลูกบิด (Arc Gauge, Eva Kit)</a></span></div>
-<div class="card" style="background:#6a1b9a"><b>7 Arc หรือ Scale · แสดงผล</b>เอียงบอร์ด (BMI270) → วงแหวนหรือเข็มบอกมุม เลือกตัวอย่างใดตัวอย่างหนึ่ง<span class="where">ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex09-arc-roll" target="_blank">วงแหวนบอกมุมเอียงซ้ายขวา (Arc Roll Indicator)</a> หรือ <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex10-scale-pitch" target="_blank">หน้าปัดเข็มบอกมุมก้มเงย (Scale Pitch Indicator)</a></span></div>
+<div class="cards clipcards anim-in" style="grid-template-columns:repeat(2,1fr)">
+<div class="card" style="background:#124e78"><b>b1 จอสั่งฮาร์ดแวร์ (UI → HW)</b>แตะหรือเลื่อนบนจอ แล้ว Eva Kit ทำงานจริง เหตุการณ์ clicked, toggled, value_changed → gpio.led เปิด ปิด หรือหรี่ และ ui.tone <i>(จอ → บอร์ด สั่งงาน)</i><span class="where">เลือก 2 ตัวอย่าง: <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex03-led-control" target="_blank">ตอนที่ 2 · UI→HW · 03. LED Control (Eva Kit)</a> · <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex04-switch-toggle" target="_blank">สวิตช์สลับไฟบนจอ (Switch Toggle, Eva Kit)</a> · <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control" target="_blank">ปุ่มและสไลเดอร์คุมไฟจริง (HW LED Control, Eva Kit)</a> · <a href="https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback" target="_blank">เสียงตอบรับตอนแตะปุ่ม (Sound feedback)</a></span><span class="where">เทคนิค: เช็ก ev["handle"] ว่าเป็นวิดเจ็ตตัวไหน · แปลง 0–255 เป็น 0–100 %</span></div>
+<div class="card" style="background:#6a1b9a"><b>b2 ฮาร์ดแวร์ขึ้นหน้าปัด (HW → ค่าเดียวบนจอ)</b>เซนเซอร์หรือปุ่มจริงหนึ่งตัวขับวิดเจ็ตหนึ่งตัว ลูกบิด → Arc, เอียงบอร์ด → Arc หรือ Scale, BMM350 → Compass + Seg7, ปุ่มจริง → Led <i>(บอร์ด → จอ แสดงผล)</i><span class="where">เลือก 2 ตัวอย่าง: <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge" target="_blank">หน้าปัดวงแหวนตามลูกบิด (Arc Gauge, Eva Kit)</a> · <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex09-arc-roll" target="_blank">วงแหวนบอกมุมเอียงซ้ายขวา (Arc Roll Indicator)</a> · <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex10-scale-pitch" target="_blank">หน้าปัดเข็มบอกมุมก้มเงย (Scale Pitch Indicator)</a> · <a href="https://ide.bentoedge.com/?example=aiot-s08-06-compass-readout" target="_blank">เข็มทิศพร้อมตัวเลของศา (Compass readout)</a> · <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex07-hw-button-status" target="_blank">สถานะปุ่มจริงบนจอ (HW Button Status, Eva Kit)</a></span><span class="where">เทคนิค: แปลงช่วงดิบเป็นมุมหรือ 0–100 · อัปเดตเฉพาะตอนค่าเปลี่ยน (เข็มทิศ: เกิน 1 องศา) · Seg7 ใช้ .text() ส่วน .value() เงียบ</span></div>
 </div>
 
 ---
 
 <!-- dense-ok: หน้าคลิปสร้างจาก tools/add_clips.py การ์ดหัวข้อชุดเดียว -->
 <!-- nopic-ok: หน้ารายการหัวข้อคลิป -->
-## คลิปประจำสัปดาห์ที่ 2: เลือกวิดเจ็ตของตัวเอง (2/3)
+## คลิปประจำสัปดาห์ที่ 2: ผสมวิดเจ็ตกับฮาร์ดแวร์ (2/3)
 
-<div class="cards clipcards anim-in" style="grid-template-columns:repeat(3,1fr)">
-<div class="card" style="background:#00695c"><b>8 Bar · แสดงผล</b>ระดับเสียงจากไมค์ → แถบระดับ<span class="where">ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank">เครื่องวัดระดับเสียงในห้อง (Sound level meter)</a></span></div>
-<div class="card" style="background:#bf360c"><b>9 Bar · แสดงผล</b>ลูกบิด → แถบระดับ<span class="where">ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard" target="_blank">แดชบอร์ดสามแท็บจากเซนเซอร์จริง (Real Sensor Dashboard, Eva Kit)</a></span></div>
-<div class="card" style="background:#455a64"><b>10 Chart · แสดงผล</b>ความเร่งจาก IMU ตามเวลา → กราฟเส้น<span class="where">ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex03-accel-chart" target="_blank">กราฟความเร่ง XYZ จาก BMI270 (Accelerometer Chart)</a></span></div>
-<div class="card" style="background:#124e78"><b>11 Chart · แสดงผล</b>รูปคลื่นเสียงจากไมค์ → กราฟ<span class="where">ตัวอย่าง <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex14-audio-waveform" target="_blank">รูปคลื่นเสียงจากไมค์ (Audio Waveform)</a></span></div>
-<div class="card" style="background:#6a1b9a"><b>12 Seg7 + Label · แสดงผล</b>ค่าแสง lux เป็นเลขใหญ่ บน reTerminal (ข้อเดียวที่ใช้ reTerminal)<span class="where">ตัวอย่าง <a href="https://ide.bentoedge.com/?example=hmi-rt-light-meter" target="_blank">เครื่องวัดแสง reTerminal: มืด ปกติ สว่าง (Light Meter, reTerminal)</a></span></div>
-<div class="card" style="background:#00695c"><b>13 Smart HMI ป้ายสถานะ + เสียงเตือน · แสดงผล + เสียงเตือน</b>ระดับเสียงจากไมค์ข้ามเกณฑ์ → ลำโพงส่งเสียงสูงขึ้นตามระดับ และป้ายสถานะ นิ่ง กะพริบช้า กะพริบเร็ว ต้องพูดในคลิปว่าค่า dB ยังไม่ได้สอบเทียบ (โค้ดเขียนบอกไว้เอง)<span class="where">ตัวอย่าง <a href="https://ide.bentoedge.com/?example=hmi-environment-flood-noise" target="_blank">Smart HMI: ระดับน้ำคลองและเสียง (Flood and Noise)</a></span></div>
+<div class="cards clipcards anim-in" style="grid-template-columns:repeat(2,1fr)">
+<div class="card" style="background:#00695c"><b>b3 ค่าตามเวลา (HW → Chart และ Bar)</b>เก็บค่าจากเซนเซอร์ซ้ำ ๆ แล้ววาดเป็นเส้นหรือแถบ ความเร่ง ไจโร และระดับเสียง <i>(บอร์ด → จอ แสดงผลตามเวลา)</i><span class="where">เลือก 2 ตัวอย่าง: <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex03-accel-chart" target="_blank">กราฟความเร่ง XYZ จาก BMI270 (Accelerometer Chart)</a> · <a href="https://ide.bentoedge.com/?example=dash-gyro-chart" target="_blank">Gyroscope 3-Axis Chart</a> · <a href="https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter" target="_blank">เครื่องวัดระดับเสียงในห้อง (Sound level meter)</a></span><span class="where">เทคนิค: add_series สร้างเส้นข้อมูล · อัตราเก็บค่ากับความกว้างกราฟ · ปรับสเกลให้พอดี min/max ของกราฟ</span></div>
+<div class="card" style="background:#bf360c"><b>b4 วงปิดและหลายหน้าจอ</b>สัมผัสเข้า แล้วจอและ LED ตอบกลับ และเซนเซอร์หลายตัวบนหลายแท็บ แถบสัมผัส CAPSENSE → Seg7 + Bar + LED, Tabview สามแท็บ <i>(สัมผัส → จอ + LED และเซนเซอร์หลายตัว → แท็บ)</i><span class="where">เลือก 2 ตัวอย่าง: <a href="https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer" target="_blank">สไลเดอร์สัมผัสหรี่ไฟ (CapSense dimmer)</a> · <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard" target="_blank">แดชบอร์ดสามแท็บจากเซนเซอร์จริง (Real Sensor Dashboard, Eva Kit)</a></span><span class="where">เทคนิค: คงค่าล่าสุดไว้เมื่อยกนิ้วออก · จัดหน้าจอด้วยแท็บ</span></div>
 </div>
-
 
 ---
 
 <!-- dense-ok: หน้าคลิปสร้างจาก tools/add_clips.py โครงคลิปและเกณฑ์ชุดเดียว -->
-## คลิปประจำสัปดาห์ที่ 2: เลือกวิดเจ็ตของตัวเอง (3/3): โครงคลิป 2:00 และเกณฑ์ตรวจ
+## คลิปประจำสัปดาห์ที่ 2: ผสมวิดเจ็ตกับฮาร์ดแวร์ (3/3): โครงคลิป 2:00 และเกณฑ์ตรวจ
 
 ![bg right:34% contain](img/dots/s02/gauge-dots.webp)
 
 <ol class="story" style="font-size:.74em;padding-left:1.1em;margin:.2em 0">
-<li><b>0:00–0:30</b> วิดเจ็ตคืออะไร: เมื่อไรควรเลือกตัวนี้แทนวิดเจ็ตข้างเคียง</li>
-<li><b>0:30–1:15</b> หัวใจของโค้ด 3 จุด: ① สร้าง ui.X(...) ② อัปเดต .value() หรือ .text() ③ เหตุการณ์จาก ui.poll() (วิดเจ็ตแสดงผลอย่างเดียวใช้การอ่านเซนเซอร์) ทุกจุดโชว์บรรทัดโค้ดและสิ่งที่เปลี่ยนบนจอ บอกเทคนิค 1 อย่าง เช่น อัปเดตเฉพาะตอนค่าเปลี่ยน หรือแปลงช่วงดิบเป็น 0–100</li>
-<li><b>1:15–2:00</b> ผูกกับฮาร์ดแวร์จริง: บน Eva Kit ของตัวเอง (ข้อ 12 ใช้ reTerminal) แก้ 1 ค่าในโค้ด โชว์ก่อนและหลัง ใส่ลิงก์ตัวอย่างในคำอธิบายคลิป</li>
+<li><b>0:00–0:20</b> ลวดลายของหัวข้อ: บอกลวดลายที่ได้ และใช้ตรงไหนในหน้างานที่คุณเลือก</li>
+<li><b>0:20–1:20</b> หัวใจของโค้ดจากตัวอย่างทั้งสอง: ① สร้าง ui.X(...) ② อัปเดต .value() หรือ .text() ③ เหตุการณ์จาก ui.poll() หรืออ่านเซนเซอร์ ทุกจุดโชว์บรรทัดโค้ดและสิ่งที่เปลี่ยนบนจอ แล้วบอกเทคนิค 1 อย่างจากการ์ด</li>
+<li><b>1:20–2:00</b> ทำสดบน Eva Kit: แก้ค่าคงที่ 1 ค่า โชว์ก่อนและหลัง ใส่ลิงก์ตัวอย่างทั้งสองในคำอธิบายคลิป</li>
 </ol>
 
 <div class="dots">
@@ -961,7 +951,7 @@ val_l.text(str(p) + "%")   # ป้ายกลางวง
 
 </div>
 
-<div class="tip"><b>เกณฑ์ตรวจ 4 ข้อ</b> ☐ อธิบายวิดเจ็ตและเหตุผลที่เลือกได้ · ☐ โค้ด 3 จุดชี้ตรงกับสิ่งที่เปลี่ยนบนจอ · ☐ ฮาร์ดแวร์ทำงานให้เห็นสด ๆ · ☐ แก้ 1 ค่าและโชว์ก่อนกับหลัง<br>ห้ามมีรหัส Wi-Fi รหัสผ่าน PIN ชื่อจริง หรือ IP ในคลิป <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
+<div class="tip"><b>เกณฑ์ตรวจ 5 ข้อ</b> ☐ อธิบายลวดลายและหน้างานที่เลือกได้ · ☐ ตัวอย่าง 2 ตัวเชื่อมกันด้วยลวดลายเดียว · ☐ โค้ด 3 จุดชี้ตรงกับสิ่งที่เปลี่ยนบนจอ · ☐ ฮาร์ดแวร์ทำงานสด ๆ บน Eva Kit · ☐ แก้ 1 ค่าและโชว์ก่อนกับหลัง<br>ห้ามมีรหัส Wi-Fi รหัสผ่าน PIN ชื่อจริง หรือ IP ในคลิป <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank">อ่านกติกาเต็ม</a></div>
 
 ---
 

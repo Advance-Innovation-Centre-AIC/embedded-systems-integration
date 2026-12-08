@@ -294,45 +294,37 @@
   5. เคยลองใช้อุปกรณ์หรือแอปอะไรแล้วเลิกใช้ เพราะอะไร
 - จดคำพูดจริง (quote) อย่างน้อย 3 ประโยค **ห้ามจดชื่อ เบอร์ หรือข้อมูลที่ระบุตัวคนได้ลงในรีโปหรือคลิป** ใช้ "พนักงานซ่อมบำรุง โรงงาน A" แทน
 
-## 6. คลิปประจำสัปดาห์ที่ 2: เลือกวิดเจ็ตของตัวเอง (ส่งก่อนคาบถัดไป)
+## 6. คลิปประจำสัปดาห์ที่ 2: ผสมวิดเจ็ตกับฮาร์ดแวร์ (ส่งก่อนคาบถัดไป)
 
-**คลิปเลือกวิดเจ็ตเอง** คาบนี้เริ่มใช้บอร์ดกับจอ LVGL แล้ว คลิปจึงให้แต่ละคนเลือก 1 วิดเจ็ตที่ผูกกับฮาร์ดแวร์จริงบน Eva Kit (ข้อ 12 ใช้ reTerminal) อธิบายโค้ดสามจุดให้เห็นผลบนจอ แล้วแก้ค่าหนึ่งอย่างให้เพื่อนดูก่อนและหลัง
+**คลิปความรู้** คาบนี้เริ่มใช้บอร์ดกับจอ LVGL แล้ว วิดเจ็ตเดี่ยวง่ายเกินไป คลิปจึงให้แต่ละคนอธิบายตัวอย่าง 2 ตัวที่ใช้ลวดลายเดียวกันบน Eva Kit ของตัวเอง ผูกกับหน้างาน 1 แห่ง แล้วแก้ค่าคงที่ 1 ค่าให้เห็นก่อนและหลัง
 
-ผู้เรียน 13 คน มี 13 หัวข้อ คนละ 1 หัวข้อ ไม่ซ้ำกัน เลือกเอง **บอกโค้ชเลขที่เลือก ใครบอกก่อนได้ก่อน**
+โค้ชสุ่มหัวข้อให้คุณ 1 ข้อจากตารางนี้ แล้วประกาศผลให้ทั้งห้อง รวมคุณ 3–4 คนจะได้หัวข้อเดียวกัน แต่ละคนยกตัวอย่างจากหน้างานของตัวเอง คลิปจึงไม่ซ้ำกัน เลือกตัวอย่าง 2 ตัวจากหัวข้อที่ได้ ผูกกับหน้างานจริง 1 แห่งที่คุณเลือก
 
-| # | วิดเจ็ต | ผูกกับ | ทิศทาง | ตัวอย่างใน Example Explorer |
+| หัวข้อ | ลวดลาย | ทิศทาง | ตัวอย่างให้เลือก | เทคนิคที่เล่าได้ |
 |---|---|---|---|---|
-| **1** | Button | แตะปุ่มบนจอ → LED บนบอร์ดติด | สั่งงาน | [Part 1 (legacy) · 06. HW LED Control](https://ide.bentoedge.com/?example=aiot-lvgl-part1-ex06-hw-led-control) |
-| **2** | Button | แตะปุ่มบนจอ → ลำโพงส่งเสียง (ui.tone) | สั่งงาน | [เสียงตอบรับตอนแตะปุ่ม (Sound feedback)](https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback) |
-| **3** | Switch + Led | สลับสวิตช์บนจอ → LED จริงติดหรือดับ | สั่งงาน | [Part 1 (legacy) · 04. Switch Toggle](https://ide.bentoedge.com/?example=aiot-lvgl-part1-ex04-switch-toggle) |
-| **4** | Slider | เลื่อนสไลเดอร์ (value_changed) → ความสว่าง LED | สั่งงาน | [สโคปสัญญาณ PWM ที่ขับหลอดจริง (Hardware Scope, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex18-hw-scope) |
-| **5** | Slider | แถบสัมผัส CAPSENSE → สไลเดอร์บนจอเลื่อนตาม | แสดงผล | [ปุ่มสัมผัสจริงคุมไฟ (CapSense Hardware, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex11-capsense-hardware) |
-| **6** | Arc | ลูกบิด → หน้าปัดวงแหวน | แสดงผล | [หน้าปัดวงแหวนตามลูกบิด (Arc Gauge, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge) |
-| **7** | Arc หรือ Scale | เอียงบอร์ด (BMI270) → วงแหวนหรือเข็มบอกมุม เลือกตัวอย่างใดตัวอย่างหนึ่ง | แสดงผล | [วงแหวนบอกมุมเอียงซ้ายขวา (Arc Roll Indicator)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex09-arc-roll) หรือ [หน้าปัดเข็มบอกมุมก้มเงย (Scale Pitch Indicator)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex10-scale-pitch) |
-| **8** | Bar | ระดับเสียงจากไมค์ → แถบระดับ | แสดงผล | [เครื่องวัดระดับเสียงในห้อง (Sound level meter)](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter) |
-| **9** | Bar | ลูกบิด → แถบระดับ | แสดงผล | [แดชบอร์ดสามแท็บจากเซนเซอร์จริง (Real Sensor Dashboard, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard) |
-| **10** | Chart | ความเร่งจาก IMU ตามเวลา → กราฟเส้น | แสดงผล | [กราฟความเร่ง XYZ จาก BMI270 (Accelerometer Chart)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex03-accel-chart) |
-| **11** | Chart | รูปคลื่นเสียงจากไมค์ → กราฟ | แสดงผล | [รูปคลื่นเสียงจากไมค์ (Audio Waveform)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex14-audio-waveform) |
-| **12** | Seg7 + Label | ค่าแสง lux เป็นเลขใหญ่ บน reTerminal (ข้อเดียวที่ใช้ reTerminal) | แสดงผล | [เครื่องวัดแสง reTerminal: มืด ปกติ สว่าง (Light Meter, reTerminal)](https://ide.bentoedge.com/?example=hmi-rt-light-meter) |
-| **13** | Smart HMI ป้ายสถานะ + เสียงเตือน | ระดับเสียงจากไมค์ข้ามเกณฑ์ → ลำโพงส่งเสียงสูงขึ้นตามระดับ และป้ายสถานะ นิ่ง กะพริบช้า กะพริบเร็ว · ต้องพูดในคลิปว่าค่า dB ยังไม่ได้สอบเทียบ (โค้ดเขียนบอกไว้เอง) | แสดงผล + เสียงเตือน | [Smart HMI: ระดับน้ำคลองและเสียง (Flood and Noise)](https://ide.bentoedge.com/?example=hmi-environment-flood-noise) |
+| **b1** จอสั่งฮาร์ดแวร์ (UI → HW) | แตะหรือเลื่อนบนจอ แล้ว Eva Kit ทำงานจริง เหตุการณ์ clicked, toggled, value_changed → gpio.led เปิด ปิด หรือหรี่ และ ui.tone | จอ → บอร์ด สั่งงาน | [ตอนที่ 2 · UI→HW · 03. LED Control (Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex03-led-control) · [สวิตช์สลับไฟบนจอ (Switch Toggle, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex04-switch-toggle) · [ปุ่มและสไลเดอร์คุมไฟจริง (HW LED Control, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control) · [เสียงตอบรับตอนแตะปุ่ม (Sound feedback)](https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback) | เช็ก ev["handle"] ว่าเป็นวิดเจ็ตตัวไหน · แปลง 0–255 เป็น 0–100 % |
+| **b2** ฮาร์ดแวร์ขึ้นหน้าปัด (HW → ค่าเดียวบนจอ) | เซนเซอร์หรือปุ่มจริงหนึ่งตัวขับวิดเจ็ตหนึ่งตัว ลูกบิด → Arc, เอียงบอร์ด → Arc หรือ Scale, BMM350 → Compass + Seg7, ปุ่มจริง → Led | บอร์ด → จอ แสดงผล | [หน้าปัดวงแหวนตามลูกบิด (Arc Gauge, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge) · [วงแหวนบอกมุมเอียงซ้ายขวา (Arc Roll Indicator)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex09-arc-roll) · [หน้าปัดเข็มบอกมุมก้มเงย (Scale Pitch Indicator)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex10-scale-pitch) · [เข็มทิศพร้อมตัวเลของศา (Compass readout)](https://ide.bentoedge.com/?example=aiot-s08-06-compass-readout) · [สถานะปุ่มจริงบนจอ (HW Button Status, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex07-hw-button-status) | แปลงช่วงดิบเป็นมุมหรือ 0–100 · อัปเดตเฉพาะตอนค่าเปลี่ยน (เข็มทิศ: เกิน 1 องศา) · Seg7 ใช้ .text() ส่วน .value() เงียบ |
+| **b3** ค่าตามเวลา (HW → Chart และ Bar) | เก็บค่าจากเซนเซอร์ซ้ำ ๆ แล้ววาดเป็นเส้นหรือแถบ ความเร่ง ไจโร และระดับเสียง | บอร์ด → จอ แสดงผลตามเวลา | [กราฟความเร่ง XYZ จาก BMI270 (Accelerometer Chart)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex03-accel-chart) · [Gyroscope 3-Axis Chart](https://ide.bentoedge.com/?example=dash-gyro-chart) · [เครื่องวัดระดับเสียงในห้อง (Sound level meter)](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter) | add_series สร้างเส้นข้อมูล · อัตราเก็บค่ากับความกว้างกราฟ · ปรับสเกลให้พอดี min/max ของกราฟ |
+| **b4** วงปิดและหลายหน้าจอ | สัมผัสเข้า แล้วจอและ LED ตอบกลับ และเซนเซอร์หลายตัวบนหลายแท็บ แถบสัมผัส CAPSENSE → Seg7 + Bar + LED, Tabview สามแท็บ | สัมผัส → จอ + LED และเซนเซอร์หลายตัว → แท็บ | [สไลเดอร์สัมผัสหรี่ไฟ (CapSense dimmer)](https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer) · [แดชบอร์ดสามแท็บจากเซนเซอร์จริง (Real Sensor Dashboard, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard) | คงค่าล่าสุดไว้เมื่อยกนิ้วออก · จัดหน้าจอด้วยแท็บ |
 
 ทุกคลิปใช้โครงเดียวกัน ยาวไม่เกิน 2:00 นาที
 
-- **0:00–0:30** วิดเจ็ตคืออะไร: เมื่อไรควรเลือกตัวนี้แทนวิดเจ็ตข้างเคียง
-- **0:30–1:15** หัวใจของโค้ด 3 จุด: ① สร้าง ui.X(...) ② อัปเดต .value() หรือ .text() ③ เหตุการณ์จาก ui.poll() (วิดเจ็ตแสดงผลอย่างเดียวใช้การอ่านเซนเซอร์) ทุกจุดโชว์บรรทัดโค้ดและสิ่งที่เปลี่ยนบนจอ บอกเทคนิค 1 อย่าง เช่น อัปเดตเฉพาะตอนค่าเปลี่ยน หรือแปลงช่วงดิบเป็น 0–100
-- **1:15–2:00** ผูกกับฮาร์ดแวร์จริง: บน Eva Kit ของตัวเอง (ข้อ 12 ใช้ reTerminal) แก้ 1 ค่าในโค้ด โชว์ก่อนและหลัง ใส่ลิงก์ตัวอย่างในคำอธิบายคลิป
+- **0:00–0:20** ลวดลายของหัวข้อ: บอกลวดลายที่ได้ และใช้ตรงไหนในหน้างานที่คุณเลือก
+- **0:20–1:20** หัวใจของโค้ดจากตัวอย่างทั้งสอง: ① สร้าง ui.X(...) ② อัปเดต .value() หรือ .text() ③ เหตุการณ์จาก ui.poll() หรืออ่านเซนเซอร์ ทุกจุดโชว์บรรทัดโค้ดและสิ่งที่เปลี่ยนบนจอ แล้วบอกเทคนิค 1 อย่างจากการ์ด
+- **1:20–2:00** ทำสดบน Eva Kit: แก้ค่าคงที่ 1 ค่า โชว์ก่อนและหลัง ใส่ลิงก์ตัวอย่างทั้งสองในคำอธิบายคลิป
 
-เกณฑ์ตรวจ 4 ข้อ ทุกข้อต้องมีในคลิป
+เกณฑ์ตรวจ 5 ข้อ ทุกข้อต้องมีในคลิป
 
-- [ ] อธิบายวิดเจ็ตและเหตุผลที่เลือกได้
+- [ ] อธิบายลวดลายและหน้างานที่เลือกได้
+- [ ] ตัวอย่าง 2 ตัวเชื่อมกันด้วยลวดลายเดียว
 - [ ] โค้ด 3 จุดชี้ตรงกับสิ่งที่เปลี่ยนบนจอ
-- [ ] ฮาร์ดแวร์ทำงานให้เห็นสด ๆ
+- [ ] ฮาร์ดแวร์ทำงานสด ๆ บน Eva Kit
 - [ ] แก้ 1 ค่าและโชว์ก่อนกับหลัง
 
 - ยาวไม่เกิน 2:00 นาที · แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้)
 - ส่งที่ [space.bentoedge.com](https://space.bentoedge.com) ด้วยบัญชี @go.buu.ac.th (วิธีโพสต์: สไลด์คาบ 1 และ [clips/README_th.md](../../clips/README_th.md))
 - ห้ามมีรหัส Wi-Fi รหัสผ่าน PIN ชื่อจริง หรือ IP ในคลิป ข้อห้ามมีเท่านี้: รหัสลับ (รหัสผ่าน PIN รหัสจับคู่ โทเคน) และข้อมูลส่วนตัวของคนอื่น
-- กติกาเต็ม: [clips/README_th.md](../../clips/README_th.md)
+- กติกาเต็มและวิธีสุ่ม: [clips/README_th.md](../../clips/README_th.md)
 
 ## 7. สรุปท้ายคาบ (5 นาที)
 
