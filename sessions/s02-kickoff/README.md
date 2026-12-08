@@ -404,7 +404,21 @@
 
 ### ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ)
 
-สำหรับ Eva Kit (ลองแล้วจริง) ภารกิจยังตัดสินบน Emulator ปุ่ม **จับคู่ BENTO IDE** ช่วยเฉพาะ Emulator ไม่ใช่บอร์ดจริง โน้ตบุ๊กกับบอร์ดอยู่ Wi-Fi เดียวกัน (บอร์ดยังไม่เคยต่อ Wi-Fi ดู [คาบ 5](../s05-mqtt-mqtts/README.md)) โหลดไฟล์ [`esi-board-live.bentoscene`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene) ก่อน · มี reTerminal ใช้ขั้นใน [คาบ 10](../s10-scene-missions/README.md#real-board) · บทบาท **เกตเวย์** ใช้ไม่ได้ Scene จะตัดการเชื่อมต่อบอร์ด
+สำหรับ Eva Kit (ลองแล้วจริง) ภารกิจยังตัดสินบน Emulator ปุ่ม **จับคู่ BENTO IDE** ช่วยเฉพาะ Emulator ไม่ใช่บอร์ดจริง โน้ตบุ๊กกับบอร์ดอยู่ Wi-Fi เดียวกัน (บอร์ดยังไม่เคยต่อ Wi-Fi ดู [คาบ 5](../s05-mqtt-mqtts/README.md)) · มี reTerminal ใช้ขั้นใน [คาบ 10](../s10-scene-missions/README.md#real-board) · บทบาท **เกตเวย์** ใช้ไม่ได้ Scene จะตัดการเชื่อมต่อบอร์ด
+
+#### ก่อนเริ่ม: โหลด 2 อย่าง
+
+**1.** ใน **Chrome** กดลิงก์ [**ไฟล์ Scene**](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene)
+
+<img src="../../slides/img/steps9/s02/rbp-1.webp" alt="เลข 1 ชื่อไฟล์ esi-board-live.bentoscene" width="560">
+
+**2.** ใน **Chrome** หน้า GitHub กดปุ่ม **Download raw file** (ลูกศรลง ขวาสุด)
+
+<img src="../../slides/img/steps9/s02/rbp-2.webp" alt="เลข 2 ใต้ปุ่ม Download raw file" width="560">
+
+**3.** ใน **Chrome** กดลิงก์ [**โปรแกรม Eva**](https://ide.bentoedge.com/?example=esi-eva-board-to-scene) (รอโหลดราว 15 วินาที ถ้ามีหน้าข้อตกลง กดยอมรับก่อน)
+
+<img src="../../slides/img/steps9/s02/rbp-3.webp" alt="เลข 3 หน้าต่างตัวอย่าง Eva Kit" width="560">
 
 #### ก: เปิดระบบ แล้วแชร์ในเครือข่าย
 
@@ -412,7 +426,7 @@
 
 <img src="../../slides/img/steps/s10/rb-01.webp" alt="เลข 1 ปุ่ม ไฟล์ บนแถบบน" width="560">
 
-**2.** ใน **BENTO Scene** หน้าต่างเลือกไฟล์ เลือก `esi-board-live.bentoscene` กด **Open**
+**2.** ใน **BENTO Scene** หน้าต่างเลือกไฟล์ โฟลเดอร์ **Downloads** เลือก `esi-board-live.bentoscene` กด **Open**
 
 <img src="../../slides/img/steps/s10/rb-02.webp" alt="เลข 2 ปุ่ม Open" width="560">
 
@@ -492,39 +506,37 @@
 
 <img src="../../slides/img/steps/s10/rb-17.webp" alt="เลข 17 ปุ่ม สร้างรหัส" width="560">
 
+**ถ้าไม่เห็นแบบนี้:** หน้าต่างรหัสปิดเมื่อคลิกนอกหน้าต่าง ห้ามคลิกนอกหน้าต่างจนพิมพ์รหัสในข้อ 28 เสร็จ ถ้าปิดไปแล้ว ทำข้อ 12–17 ใหม่ (กด จับคู่บอร์ด › สร้างรหัส)
+
 - **ควรเห็น:** รหัสใช้ครั้งเดียว กับเวลานับถอยหลัง 10 นาที ห้ามถ่ายหรือส่งต่อรหัส
 
 #### ค: เปิดโปรแกรมใน BENTO IDE
 
-**18.** ใน **BENTO IDE** หน้า Welcome กดการ์ด **PSoC Edge Eval Kit**
+ค้นใน **Examples** แล้วขึ้น 0 examples แปลว่าเลือกบอร์ดอื่นอยู่ ใช้ลิงก์ในก่อนเริ่มจะเปิดได้เลย
 
-<img src="../../slides/img/steps/s10/rb-18.webp" alt="เลข 18 การ์ด PSoC Edge Eval Kit" width="560">
+**18.** ใน **BENTO IDE** แท็บจากก่อนเริ่ม ข้อ 3 มุมล่างของกล่องตัวอย่าง กด **Open in Python**
 
-**19.** ใน **BENTO IDE** หน้า Welcome มุมขวาบน กด **×**
+<img src="../../slides/img/steps9/s02/rbi-18.webp" alt="เลข 18 ปุ่ม Open in Python" width="560">
 
-<img src="../../slides/img/steps/s10/rb-19.webp" alt="เลข 19 ปุ่มปิด Welcome" width="560">
+**19.** ใน **BENTO IDE** แถบบน กด **Welcome**
 
-- **ควรเห็น:** หน้าทำงานของ Eva Kit
+<img src="../../slides/img/steps9/s02/rbi-19.webp" alt="เลข 19 ปุ่ม Welcome บนแถบบน" width="560">
 
-**20.** ใน **BENTO IDE** แถบเครื่องมือ กด **Examples**
+**20.** ใน **BENTO IDE** หน้าเลือกบอร์ด กดการ์ด **PSoC Edge Eval Kit**
 
-<img src="../../slides/img/steps/s10/rb-20.webp" alt="เลข 20 ปุ่ม Examples" width="560">
+<img src="../../slides/img/steps9/s02/rbi-20.webp" alt="เลข 20 การ์ด PSoC Edge Eval Kit" width="560">
 
-**21.** ใน **BENTO IDE** ช่องค้นซ้ายบน พิมพ์ `esi-eva-board-to-scene`
+**21.** ใน **BENTO IDE** หน้าเดียวกัน มุมขวาบน กด **×**
 
-<img src="../../slides/img/steps/s10/rb-21.webp" alt="เลข 21 ช่องค้นตัวอย่าง" width="560">
+<img src="../../slides/img/steps9/s02/rbi-21.webp" alt="เลข 21 ปุ่มปิดหน้าเลือกบอร์ด" width="560">
 
-- **ควรเห็น:** การ์ดตัวอย่างเหลือใบเดียว
+**22.** ใน **BENTO IDE** ดูมุมล่างซ้าย ต้องเป็น **PSoC Edge Eval Kit**
 
-**22.** ใน **BENTO IDE** กดการ์ด **Eva Kit ส่งค่าจริงขึ้น BENTO Scene**
+<img src="../../slides/img/steps9/s02/rbi-22.webp" alt="เลข 22 ชื่อบอร์ดมุมล่างซ้าย" width="560">
 
-<img src="../../slides/img/steps/s10/rb-22.webp" alt="เลข 22 การ์ดตัวอย่าง" width="560">
+**23.** ใน **BENTO IDE** ดูช่องโค้ด บรรทัด 1 ต้องเป็น `SCENE_IP = ""`
 
-**23.** ใน **BENTO IDE** มุมล่างของกล่องตัวอย่าง กด **Open in Python**
-
-<img src="../../slides/img/steps/s10/rb-23.webp" alt="เลข 23 ปุ่ม Open in Python" width="560">
-
-- **ควรเห็น:** โค้ดเปิดในแท็บ Python บรรทัดแรกเป็น SCENE_IP
+<img src="../../slides/img/steps9/s02/rbi-23.webp" alt="เลข 23 บรรทัดแรกของโค้ด" width="560">
 
 #### ง: บอร์ดใส่รหัส
 
@@ -551,6 +563,8 @@
 **28.** ใน **BENTO IDE** ช่องเดิม พิมพ์ `mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")` กด Enter
 
 <img src="../../slides/img/steps/s10/rb-28.webp" alt="เลข 28 ช่องพิมพ์คำสั่ง mqtt.pair ปิดรหัสและ IP" width="560">
+
+Scene ไม่มีปุ่มคัดลอกรหัส อ่านรหัสจากหน้าต่างของ Scene แล้วพิมพ์เอง ไม่ต้องสแกน QR
 
 รหัสดูจากกล่องรหัสของข้อ 17 ส่วน IP ดูที่แผง **ต่อบอร์ด** ช่อง **IP เครื่องนี้**
 
