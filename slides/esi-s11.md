@@ -959,14 +959,14 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 15">
 <li><span>ใน <b>Scene</b> แถบบน กด <b>เปลี่ยนระบบ</b></span></li>
-<li><span>ใน <b>Scene</b> รายการ เลือกระบบอื่น เช่น <b>ฟาร์มผัก</b> (ออกจากงานของทีมก่อนลองเปิดกลับ)</span></li>
+<li><span>ใน <b>Scene</b> รายการ เลือกระบบอื่นที่ไม่ใช่ระบบที่เปิดอยู่ (ออกจากงานของทีมก่อนลองเปิดกลับ ถ้าทำข้อ 11–14 รายการมีเฉพาะระบบในโฟลเดอร์ของทีม เช่น <b>ถังน้ำเล็ก (สำเนา)</b> ถ้าไม่ได้ทำ ใช้ <b>ฟาร์มผัก</b>)</span></li>
 <li><span>ใน <b>Scene</b> แถบบน กด <b>ไฟล์</b></span></li>
 <li><span>ใน <b>Scene</b> เมนูนั้น เลือก <b>เปิดล่าสุด</b></span></li>
 <li><span>ใน <b>Scene</b> หน้าต่าง <b>เปิดล่าสุด</b> เลือกโปรเจกต์ของทีม</span></li>
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r8-team-16.webp" alt="เลข 16 ปุ่ม เปลี่ยนระบบ"><figcaption>เลข 16: ปุ่ม เปลี่ยนระบบ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r8-team-17.webp" alt="เลข 17 ระบบ ฟาร์มผัก"><figcaption>เลข 17: ระบบ ฟาร์มผัก</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-17f.webp" alt="เลข 17 ระบบอื่นในโฟลเดอร์ของทีม (ทำข้อ 11–14 แล้ว)"><figcaption>เลข 17: ระบบอื่นในโฟลเดอร์ของทีม (ทำข้อ 11–14 แล้ว)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-team-18.webp" alt="เลข 18 ปุ่ม ไฟล์"><figcaption>เลข 18: ปุ่ม ไฟล์</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-team-19.webp" alt="เลข 19 เปิดล่าสุด"><figcaption>เลข 19: เปิดล่าสุด</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-team-20.webp" alt="เลข 20 โปรเจกต์ของทีม"><figcaption>เลข 20: โปรเจกต์ของทีม</figcaption></figure>
@@ -981,7 +981,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="see"><b>ควรเห็น</b> หลังเปิดกลับ ชิ้นยังอยู่ และคำนำหน้าหัวข้อยังเป็นค่าเดิม <b>ผ่านเมื่อ</b> ชี้ชิ้นของตัวเองแล้วบอกได้ว่าแทนอะไรในหน้างานจริง</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เปิดกลับแล้วชิ้นหาย แปลว่ายังไม่ได้บันทึก ทำข้อ 10–14 ใหม่ ไฟล์ <code>esi-board-live.bentoscene</code> ใช้ถึงกิจกรรม 1 เท่านั้น กิจกรรม 2 ถึงงานรวมทำบนโปรเจกต์ทีม ต้องจับคู่ใหม่และวาง 5 บรรทัดของโปรเจกต์นี้</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> เปิดกลับแล้วชิ้นหาย แปลว่ายังไม่ได้บันทึก ทำข้อ 10–14 ใหม่ ถ้าทำข้อ 11–14 สำเนาจะไม่อยู่ใน <b>เปิดล่าสุด</b> เปิดกลับจาก <b>เปลี่ยนระบบ</b> ที่ชื่อลงท้าย (สำเนา) ไฟล์ <code>esi-board-live.bentoscene</code> ใช้ถึงกิจกรรม 1 เท่านั้น กิจกรรม 2 ถึงงานรวมทำบนโปรเจกต์ทีม ต้องจับคู่ใหม่และวาง 5 บรรทัดของโปรเจกต์นี้</div>
 
 ---
 
