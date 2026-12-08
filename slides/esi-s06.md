@@ -217,16 +217,26 @@ Embedded Systems Integration คาบ 6 จาก 15
 
 <div class="credit">ทุกขั้นทำบน reTerminal ของเราได้ ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย ใบงาน sessions/s06-reterminal-hmi/README.md</div>
 
+<div class="shot"><img src="img/steps/s06/s06-p3-answer-crop.webp" alt="จอสายบรรจุขวด PET ตัวเลขใหญ่สุดคือความเร็วสาย 131 ขวดต่อนาที จาก 133 มีแถบดีและเสีย" style="max-height:190px"></div>
+<div class="credit">ภาพจาก BENTO Emulator, hmi-industry-scene-basic: ตัวเลขใหญ่สุดคือความเร็วสาย 131 จาก 133 ขวดต่อนาที ใต้ตัวเลขมีแถบ ดี 12015 และ เสีย 0.8 %</div>
+
 ---
 
 ## คำศัพท์ 5 คำ
 
 <div class="vocab anim-in">
 <div><img src="img/ex/aiot-s04-01-first-widgets.webp" alt="จอ widget ตัวแรก ปุ่มทักทายและลาก่อน"><b>วิดเจ็ต</b>ชิ้นบนจอ เช่น ป้าย ปุ่ม แถบ สร้างครั้งเดียวตอนเริ่ม แล้วส่งไปเฉพาะค่าที่เปลี่ยน</div>
-<div><img src="img/ex/tiny-tank.webp" alt="จอถัง T-1 กับปุ่มเปิดปิดปั๊ม"><b>ui.poll()</b>ถามคิวการแตะทุกรอบลูป ถ้าไม่ถาม แตะจอแล้วเงียบ จอดูเหมือนค้าง</div>
+<div><img src="img/steps/s06/s06-p4-vocab-dots.webp" alt="จอถัง T-1 กับปุ่มเปิดปิดปั๊ม จาก Emulator กรอบ 1 ที่ปุ่ม กรอบ 2 ที่ตัวเลข 38 %"><b>ui.poll()</b>ถามคิวการแตะทุกรอบลูป ถ้าไม่ถาม แตะจอแล้วเงียบ จอดูเหมือนค้าง</div>
 <div><svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" role="img" aria-label="ป้ายอยู่ในการ์ด พิกัดของป้ายนับจากมุมการ์ด"><rect x="8" y="8" width="184" height="94" rx="6" fill="#1b232c" stroke="#455a64"/><rect x="40" y="30" width="140" height="64" rx="8" fill="#263241" stroke="#4a9eff" stroke-width="2"/><text x="14" y="24" font-size="11" fill="#90a4ae">จอ</text><text x="46" y="46" font-size="11" fill="#4a9eff">การ์ด (พ่อ)</text><rect x="58" y="56" width="90" height="24" rx="4" fill="#e8eaed"/><text x="103" y="72" font-size="11" fill="#1b232c" text-anchor="middle">ป้าย (ลูก)</text><path d="M40 30 L58 56" stroke="#ffd54f" stroke-width="2" stroke-dasharray="3 2"/></svg><b>กล่อง (parent=)</b>วิดเจ็ตที่เป็นพ่อ ลูกนับพิกัดจากมุมของพ่อ ไม่ใช่มุมจอ</div>
 <div><img src="img/guide/hmi-industry-3level-reterminal.webp" alt="จอภาพรวมโรงงาน มีหมุดบนเครื่อง"><b>ลำดับชั้นของจอ</b>ภาพรวม → สาย → หน้าเครื่อง แตะหมุดเพื่อลงลึก แต่ละชั้นตอบคำถามคนละระดับ</div>
 <div><img src="img/course/s05-studio-markers.webp" alt="ตัวแก้ไข บรรทัด HMI Studio edits start"><b>บรรทัดเครื่องหมาย</b>ช่วงในโค้ดที่ HMI Studio เขียนเองทุกครั้ง แก้ด้วยมือในช่วงนี้แล้วจะถูกเขียนทับ</div>
+</div>
+
+<div class="dots">
+
+① `ui.poll()` → ถามคิวการแตะทุกรอบลูป ปุ่ม "เปิด/ปิดปั๊ม" (ภาพ ①) จึงตอบเมื่อแตะ ถ้าไม่ถาม แตะแล้วเงียบ
+② `pct.text("%d %%" % V["level"])` → สั่งป้ายเฉพาะค่าที่เปลี่ยน ตัวเลข "38 %" กลางวงแหวน (ภาพ ②) จึงเปลี่ยนตามระดับน้ำ
+
 </div>
 
 <div class="tip">อย่าสับสนกับระดับจอของทั้งคอร์ส: Scene ภาพรวมหน้างาน (L1) จอของ Eva Kit (L2) หน้าเซนเซอร์ตัวเดียว (L3) และ serial (L4) เป็นจอคนละเครื่อง ส่วน 3 ระดับวันนี้คือหน้าที่ซ้อนกันในจอ reTerminal จอเดียว</div>
@@ -269,6 +279,7 @@ Embedded Systems Integration คาบ 6 จาก 15
 ---
 
 <!-- _class: sec -->
+<!-- nopic-ok: หน้าตารางเตรียมตัว ภาพของทั้งสามแถวอยู่หน้าลองเล่นถัดไป -->
 <!-- dense-ok: ตารางเตรียมตัว 3 ภาพ ตารางเดียวแยกไม่ได้ -->
 
 <div class="when">0:20 – 0:40 ปูพื้น + ลองเล่น</div>
@@ -425,6 +436,9 @@ Embedded Systems Integration คาบ 6 จาก 15
 <div class="tip">สีเทา = ปกติ สีเด่นเฉพาะตอนผิดปกติ เตือนใช้สีคู่กับรูปทรงและคำ คนตาบอดสีจึงอ่านได้ เสียงตอบรับช่วยคนที่มองจอไม่ถนัดรู้ว่าเครื่องรับคำสั่งแล้ว</div>
 <div class="no">โมดูล <code>ui</code> ที่เราใช้ไม่มี style, flex/grid, lv_timer และการเลือกฟอนต์ ของเหล่านี้อยู่ในหน้าจอของเฟิร์มแวร์ที่เขียนด้วย C วันนี้รู้เป็นแนวคิด มือเราใช้ <code>.color()</code> <code>parent=</code> และลูปที่มี <code>ui.poll()</code></div>
 
+<div class="shot"><img src="img/steps/s06/s06-p11-color-crop.webp" alt="มุมขวาล่างของจอสายบรรจุขวด สายเดินสีเขียว ตัวหนังสือสีแดง OK WARN ALARM และปุ่มส่งสถานะสีเทา" style="max-height:150px"></div>
+<div class="credit">ภาพจาก BENTO Emulator, hmi-industry-scene-basic: สีเขียวและสีแดงมาคู่กับคำ ส่วนปุ่มส่งสถานะเป็นสีเทา</div>
+
 ---
 
 ## LVGL ต่อลำโพง: การแตะปุ่มบนจอสั่งเสียง
@@ -443,9 +457,13 @@ Embedded Systems Integration คาบ 6 จาก 15
 
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ตัวนับเดินแต่ไม่มีเสียง ตรวจลำโพงและระดับเสียงของบอร์ด ตัวนับไม่เดิน กด <b>Program to Device</b> ใหม่</div>
 
+<div class="shot"><img src="img/steps/s06/s06-sound-feedback.webp" alt="จอ aiot-s04-05-sound-feedback ใน BENTO Emulator ตัวนับเล่นเสียงไปแล้ว 0 ครั้ง เสียงล่าสุดยังไม่มี และปุ่ม ยืนยัน ปฏิเสธ ไล่โน้ต ในกรอบ 1" style="max-height:170px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ก่อนแตะ: ตัวนับเป็น 0 เสียงล่าสุดยังไม่มี กรอบ ① คือปุ่ม ยืนยัน ปฏิเสธ ไล่โน้ต ที่ต้องแตะ</div>
+
 ---
 
 <!-- _class: sec -->
+<!-- nopic-ok: หน้าขึ้นช่วงกิจกรรม -->
 
 <div class="when">0:40 – 1:50 ลงมือ กิจกรรม 1 → 3</div>
 
@@ -574,13 +592,18 @@ def show(w, key, s):  # ข้อความ
 
 </div>
 <div class="c40">
-<div class="anim-in">
-<p>① <b>SIM</b> เมื่อ <code>SCENE_IP</code> ว่าง จอใช้ค่าจำลอง และลองต่อใหม่ทุก 10 วินาที ค่าจริงมาคาบ 9</p>
-<p>② <b>ห้ามเดา IP</b> IP ที่ไม่มีเครื่องอยู่ทำบอร์ดค้างนาน</p>
-<p>③ <code>CLIENT</code> ห้ามซ้ำในห้อง ลงท้ายด้วยเลขโต๊ะ</p>
-<p>④ <code>show()</code> สั่งจอเฉพาะเมื่อค่าเปลี่ยน ถ้าลบ <code>if</code> จอยังถูก แต่บอร์ดทำงานหนักเปล่า ๆ</p>
-<p>⑤ ทุกแถวเขียนบนกริด 792x398 แล้วขยายด้วย <code>ui.width()</code> จึงใช้ได้ทั้ง Eva Kit 800x480 และ reTerminal 853x480</p>
+<div class="shot"><img src="img/steps/s06/s06-p18-header-dots.webp" alt="จอสายบรรจุขวด PET จาก Emulator กรอบหมายเลข 1 ที่ป้าย SIM ล่างซ้าย 2 ที่บรรทัดโต๊ะสะสมและลม 3 กลางจอ" style="max-height:170px"></div>
+<div class="credit">ภาพจาก BENTO Emulator, hmi-industry-scene-basic (ปิดช่องที่อยู่ด้วยกล่องทึบ)</div>
+
+<div class="dots">
+
+① `SCENE_IP = ""` → ว่าง จอจึงใช้ค่าจำลอง และขึ้นป้าย SIM สีเหลืองล่างซ้าย ลองต่อใหม่ทุก 10 วินาที ค่าจริงมาคาบ 9
+② `show(w, key, s)` → สั่งจอเฉพาะเมื่อข้อความเปลี่ยน เช่น บรรทัด "โต๊ะสะสม 24 % ลม 6.7 bar" ถ้าลบ `if` จอยังถูก แต่บอร์ดทำงานหนักเปล่า ๆ
+③ `ui.width()` → ทุกแถวเขียนบนกริด 792x398 แล้วขยายเต็มจอ ใช้ได้ทั้ง Eva Kit 800x480 และ reTerminal 853x480
+
 </div>
+
+<p style="font-size:.78em">ห้ามเดา IP เพราะ IP ที่ไม่มีเครื่องอยู่ทำบอร์ดค้างนาน และ <code>CLIENT</code> ห้ามซ้ำในห้อง ลงท้ายด้วยเลขโต๊ะ</p>
 </div>
 </div>
 
@@ -691,8 +714,16 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 </div>
 <div class="c45">
-<div class="shot"><img src="img/course/s05-studio-markers.webp" alt="ตัวแก้ไขของ BENTO IDE หลังปิด Studio บรรทัด 7 คือ # >>> HMI Studio: edits start และ Emulator รันจอบ้านพักผู้สูงอายุที่แก้หัวจอแล้ว" style="max-height:250px"></div>
+<div class="shot"><img src="img/steps/s06/s06-p23-markers-dots.webp" alt="ตัวแก้ไขของ BENTO IDE บรรทัด 7 คือ edits start และ Emulator จอบ้านพักผู้สูงอายุ กรอบ 1 ป้าย SIM กรอบ 2 บรรทัด 7 กรอบ 3 หัวจอ" style="max-height:210px"></div>
 <div class="credit">ภาพจาก BENTO IDE, hmi-elder-care-scene-basic หลังกด Emulator ใน Studio แล้วปิด Studio: บรรทัด 7 คือ <code>edits start</code></div>
+<div class="dots">
+
+① `SCENE_IP = ""` → ว่าง จอจึงขึ้นป้าย SIM สีเหลืองล่างซ้าย
+② `# >>> HMI Studio: edits start` → ในภาพนี้คือบรรทัด 7 เริ่มช่วงที่ Studio เขียนให้ แก้ด้วยมือในช่วงนี้จะถูกเขียนทับ
+③ `_BENTO_EDITS = {8: ("Label", (21, 9, -1, -1), ...` → ตำแหน่ง x 21 y 9 ของป้ายหัวจอ ผลคือ "บ้านพักผู้สูงอายุ โต๊ะ 07" มุมซ้ายบน
+
+</div>
+
 <div class="think">ค่าที่โปรแกรมเปลี่ยนเองตอนรัน (เวลา ค่าเซนเซอร์ สถานะ) แก้ใน Studio ไม่ได้ ต้องแก้ในโค้ดนอกเครื่องหมาย</div>
 </div>
 </div>
@@ -769,6 +800,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 # พัก 10 นาที
 
 กลับมาแล้วต่อกิจกรรม 4: ปุ่มที่แตะแล้วป้ายเปลี่ยน
+<!-- nopic-ok: หน้าพัก -->
 
 ---
 
@@ -819,7 +851,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s05-studio-save.webp" alt="HMI Studio กรอบ 5 ปุ่ม บันทึก บนแถบบน และข้อความ บันทึกแล้ว พร้อมชื่อไฟล์ zip" style="max-height:200px"></div>
+<div class="shot"><img src="img/steps/s06/s06-p30-save-dots.webp" alt="HMI Studio จอตัวอย่างบ้านพักผู้สูงอายุ กรอบ 1 ที่จอตัวอย่าง และกรอบ 2 ที่ข้อความ บันทึกแล้ว พร้อมชื่อไฟล์ zip" style="max-height:200px"></div>
 <div class="credit">ภาพจาก BENTO IDE, HMI Studio แถว hmi-elder-care-scene-basic</div>
 </div>
 <div>
@@ -828,6 +860,13 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <li><span>ปิด Studio แก้ <code>CLIENT</code> ใหม่ ค้น <code>added widgets start</code> ดูว่าชิ้นที่เพิ่มอยู่ในช่วงนี้</span></li>
 <li><span>กลับไป Studio กด <b>บันทึก</b> ตั้งชื่อ <code>s06_ret-&lt;เลขโต๊ะ&gt;.zip</code></span></li>
 </ol>
+<div class="dots">
+
+① `added widgets start` → ค้นคำนี้ใน main.py เพื่อหาชิ้นที่เพิ่ม ส่วนในภาพ ① คือจอตัวอย่างของ Studio ที่ชิ้นที่เลือกมีกรอบ
+② `s06_ret-<เลขโต๊ะ>.zip` → กด <b>บันทึก</b> แล้วแถบล่างขึ้น "บันทึกแล้ว … .zip" (ภาพ ②)
+
+</div>
+
 <div class="see"><b>ควรเห็น</b> Studio ขึ้น <b>บันทึกแล้ว</b> พร้อมชื่อไฟล์ .zip <b>ผ่านเมื่อ</b> บอกได้ว่าวิดเจ็ตนี้ตอบคำถามข้อไหน</div>
 <div class="tip"><b>บนจอจริง:</b> โค้ชกด <b>Program to Device</b> ส่งงานของผู้เรียน 1 คนลง reTerminal แล้วแตะปุ่มบนจอจริงให้ดู (บอร์ดมีปัญหา: <b>Run on Emulator</b>)</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> Chrome ตั้งชื่อไฟล์เป็นชื่อแม่แบบ เปลี่ยนก่อนกดบันทึก ห้ามมีรหัสผ่านในโค้ด</div>
@@ -850,7 +889,6 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="credit">ภาพจาก BENTO IDE ไฟล์ตัวอย่าง ไม่ใช่ main.py ของผู้เรียน</div>
 
 ---
-
 ## มาตรฐาน Smart HMI 13 ข้อ
 
 <div class="cols">
@@ -871,6 +909,24 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 
 </div>
 <div class="c45">
+<div class="shot"><img src="img/steps/s06/s06-p32-check-dots.webp" alt="รายงานตรวจ BENTO App ข้อ 1 ถึง 9 PASS ข้อ 3 N/A กรอบ 1 ที่ข้อ 2 กรอบ 2 ที่ข้อ 4 กรอบ 3 ที่ข้อ 8" style="max-height:230px"></div>
+<div class="credit">ภาพจากเมนูตรวจ BENTO App ของ BENTO Scene (ไฟล์ E17.py ที่แก้ให้ผ่าน)</div>
+
+<div class="dots">
+
+① `PREFIX` → ข้อ 2 ทุกหัวข้อที่รับหรือส่งเป็น PREFIX + หัวข้อที่ระบบมี รายงานขึ้น PASS
+② `subscribe` → ข้อ 4 อ่านข้อความหลัง subscribe ทุกครั้ง รายงานขึ้น PASS
+③ `# SECURITY:` → ข้อ 8 มีบรรทัดแนวทางความปลอดภัย รายงานขึ้น PASS
+
+</div>
+</div>
+</div>
+
+---
+## มาตรฐาน Smart HMI 13 ข้อ: ทดสอบ 3 วินาที (ต่อ)
+
+<div class="cols">
+<div class="c45">
 <div class="fig">
 <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:260px" role="img" aria-label="ทดสอบ 3 วินาที เปิดจอให้เพื่อนดูสามวินาที แล้วปิด ถามว่าตอนนี้ปกติไหม และต้องทำอะไร">
 <image href="img/ex/hmi-elder-care-scene-basic.webp" x="0" y="0" width="300" height="180"/>
@@ -885,6 +941,10 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <g opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.66;0.67;0.96;1"/><text x="280" y="226" font-size="17" fill="#37474f" text-anchor="middle">ตอบผิด = จอยังไม่ชัด</text><text x="280" y="256" font-size="17" fill="#37474f" text-anchor="middle">แก้ 1 จุด แล้วทดสอบซ้ำ</text></g>
 </svg>
 </div>
+</div>
+<div class="c45">
+<div class="shot"><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุจาก Emulator ที่ใช้เปิดให้เพื่อนดู 3 วินาที" style="max-height:200px"></div>
+<div class="credit">จอที่เปิดให้เพื่อนดู 3 วินาทีในแอนิเมชันซ้าย ภาพจาก BENTO Emulator, hmi-elder-care-scene-basic</div>
 <div class="tip"><b>ทดสอบ 3 วินาที</b> เปิดจอให้เพื่อนดู 3 วินาทีแล้วปิด ถาม "ตอนนี้ปกติไหม และต้องทำอะไร" จุดที่แก้แล้วดีขึ้นทันที: ตัวเลขสำคัญใหญ่ขึ้น สีเตือนเฉพาะของที่ผิดปกติ คำคู่กับไฟ ป้าย SIM / LIVE ที่เดิมทุกหน้า</div>
 </div>
 </div>
@@ -929,6 +989,8 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="goal"><b>แฟ้มหลักฐาน 3 ชิ้น</b><br>1. ภาพจอ Emulator หรือจอ reTerminal หลังแก้ (ปิดชื่ออุปกรณ์ด้วยกล่องทึบ)<br>2. บรรทัดที่แก้ และบรรทัดเครื่องหมายของ Studio<br>3. คำอธิบาย 2 บรรทัดว่าวิดเจ็ตที่เพิ่มตอบคำถามข้อไหน</div>
 </div>
 <div>
+<div class="shot"><img src="img/steps/s06/s06-p34-board-tank.webp" alt="จอ reTerminal ของ tiny-tank ถัง T-1 กับปั๊ม P-1 ระดับน้ำ 27 เปอร์เซ็นต์ ป้าย SIM" style="max-height:130px"></div>
+<div class="credit">ภาพจอ tiny-tank ที่ใช้ในด่าน 0: ป้าย SIM มุมขวาบน</div>
 <div class="coach"><b>ไปต่อ 1 ข้อ</b> ข้อไหนยังไม่ผ่าน โค้ชเขียน 1 บรรทัดในแฟ้มหลักฐาน ว่าคาบหน้าควรลองอะไรเพิ่ม</div>
 </div>
 </div>
@@ -938,11 +1000,11 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว
 
 <div class="tiles" style="grid-template-columns:repeat(3,1fr);gap:8px">
-<div class="tile"><img src="img/ex/rt-keys-was-pressed.webp" alt="จอ rt-keys-was-pressed ไฟ USR STA_RED STA_GREEN กับปุ่ม F1 F2 F3" style="height:96px"><b class="t">A ปุ่ม F1 ของ reTerminal</b><a href="https://ide.bentoedge.com/?example=rt-keys-was-pressed" target="_blank"><code>rt-keys-was-pressed</code></a> อ่านว่า <code>was_pressed()</code> ต่างจาก <code>is_pressed()</code> อย่างไร ทำไมคนใส่ถุงมือชอบปุ่มจริง</div>
-<div class="tile"><img src="img/ex/hmi-water-supply-scene-basic.webp" alt="จอโรงผลิตน้ำประปา" style="height:96px"><b class="t">B จอเดียวกันบน Eva Kit</b>Welcome เลือก <b>PSoC Edge Eval Kit</b> เปิดแถวเดิม (ไม่ใช่ฟาร์ม โรงงาน เครื่องจักร) แล้ว Open in HMI Studio บอก 2 จุดที่เลย์เอาต์ต่าง</div>
-<div class="tile"><img src="img/ex/aiot-s04-01-first-widgets.webp" alt="จอ widget ตัวแรก ปุ่มทักทายและลาก่อน" style="height:96px"><b class="t">C LVGL ด้วยมือ (Eva Kit)</b><a href="https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets" target="_blank"><code>aiot-s04-01-first-widgets</code></a> เพิ่มวิดเจ็ตเอง 1 ชิ้น ชี้บรรทัดสร้างกับบรรทัดอัปเดต</div>
-<div class="tile"><img src="img/ex/hmi-environment-air-quality.webp" alt="จอสถานีคุณภาพอากาศ AQI จาก PM2.5" style="height:96px"><b class="t">D จอคุณภาพอากาศ</b><a href="https://ide.bentoedge.com/?example=hmi-environment-air-quality" target="_blank"><code>hmi-environment-air-quality</code></a> คนเดินผ่านอ่านอะไรก่อน สี คำ หรือตัวเลข แตะปุ่มสลับคำแนะนำของกลุ่มเสี่ยง</div>
-<div class="tile"><img src="img/ex/hmi-ambient-dune.webp" alt="จอเนินทรายเต็มจอ นาฬิกา ประโยคไทยและอังกฤษ" style="height:96px"><b class="t">E จอบรรยากาศ แก้ประโยคของเรา</b><a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank"><code>hmi-ambient-dune</code></a> แก้แถวกลาง <code>LINES[1]</code> เป็นประโยคของตัวเอง reTerminal ไม่มีลูกบิด จึงใช้แถวกลางเสมอ</div>
+<div class="tile"><img src="img/ex/rt-keys-was-pressed.webp" alt="จอ rt-keys-was-pressed ไฟ USR STA_RED STA_GREEN กับปุ่ม F1 F2 F3" style="height:104px"><b class="t">A ปุ่ม F1 ของ reTerminal</b><a href="https://ide.bentoedge.com/?example=rt-keys-was-pressed" target="_blank"><code>rt-keys-was-pressed</code></a> อ่านว่า <code>was_pressed()</code> ต่างจาก <code>is_pressed()</code> อย่างไร ทำไมคนใส่ถุงมือชอบปุ่มจริง</div>
+<div class="tile"><img src="img/ex/hmi-water-supply-scene-basic.webp" alt="จอโรงผลิตน้ำประปา" style="height:104px"><b class="t">B จอเดียวกันบน Eva Kit</b>Welcome เลือก <b>PSoC Edge Eval Kit</b> เปิดแถวเดิม (ไม่ใช่ฟาร์ม โรงงาน เครื่องจักร) แล้ว Open in HMI Studio บอก 2 จุดที่เลย์เอาต์ต่าง</div>
+<div class="tile"><img src="img/ex/aiot-s04-01-first-widgets.webp" alt="จอ widget ตัวแรก ปุ่มทักทายและลาก่อน" style="height:104px"><b class="t">C LVGL ด้วยมือ (Eva Kit)</b><a href="https://ide.bentoedge.com/?example=aiot-s04-01-first-widgets" target="_blank"><code>aiot-s04-01-first-widgets</code></a> เพิ่มวิดเจ็ตเอง 1 ชิ้น ชี้บรรทัดสร้างกับบรรทัดอัปเดต</div>
+<div class="tile"><img src="img/ex/hmi-environment-air-quality.webp" alt="จอสถานีคุณภาพอากาศ AQI จาก PM2.5" style="height:104px"><b class="t">D จอคุณภาพอากาศ</b><a href="https://ide.bentoedge.com/?example=hmi-environment-air-quality" target="_blank"><code>hmi-environment-air-quality</code></a> คนเดินผ่านอ่านอะไรก่อน สี คำ หรือตัวเลข แตะปุ่มสลับคำแนะนำของกลุ่มเสี่ยง</div>
+<div class="tile"><img src="img/ex/hmi-ambient-dune.webp" alt="จอเนินทรายเต็มจอ นาฬิกา ประโยคไทยและอังกฤษ" style="height:104px"><b class="t">E จอบรรยากาศ แก้ประโยคของเรา</b><a href="https://ide.bentoedge.com/?example=hmi-ambient-dune" target="_blank"><code>hmi-ambient-dune</code></a> แก้แถวกลาง <code>LINES[1]</code> เป็นประโยคของตัวเอง reTerminal ไม่มีลูกบิด จึงใช้แถวกลางเสมอ</div>
 <div class="tile" style="background:#fff8e1;border-color:#ffe082"><b class="t">F ลองต่อเอง: เมนูภาษาไทย (Eva Kit)</b><a href="https://ide.bentoedge.com/?example=devii-s02-thai-menu" target="_blank"><code>devii-s02-thai-menu</code></a> หน้าตั้งค่าเกมที่มีปุ่ม dropdown และ checkbox ในไฟล์มีช่อง "เติม:" 2 จุด ลองเติมให้ครบ แล้วดูว่าป้ายไทยบนจอขึ้นครบทุกชิ้นไหม</div>
 </div>
 
@@ -951,6 +1013,9 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 ## ความสามารถเพิ่มเติม (ไม่บังคับ) ทำเพิ่มถ้าเสร็จเร็ว (ต่อ)
 
 <div class="tip"><b>ส่งลง reTerminal:</b> ทุกตัวอย่างในหน้านี้ส่งลงได้ด้วย <b>Program to Device</b> หลังจับคู่ในกิจกรรม 1 (ยกเว้น B, C และ F ที่ใช้ Eva Kit) ภาพจอบอร์ดและสิ่งที่ควรเห็นอยู่ในใบงาน</div>
+
+<div class="shot"><img src="img/steps/s06/s06-p36-board-pos.webp" alt="จอร้านกาแฟ hmi-pos-scene-basic บน reTerminal ป้าย SIM Set SCENE_IP first" style="max-height:220px"></div>
+<div class="credit">ตัวอย่างจอที่ส่งลง reTerminal ได้: hmi-pos-scene-basic ขึ้นป้าย SIM Set SCENE_IP first มุมล่างซ้าย</div>
 
 ---
 
@@ -984,11 +1049,26 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 | เหตุการณ์ไม่ทำงาน | ชิ้นต้องมีชื่อ กด Emulator ใน Studio ใหม่ และลูปต้องเรียก `ui.poll()` |
 | ภาษาไทยถูกตัด หรือ ° เป็นกล่อง | ป้ายละราว 126 ไบต์ ย่อข้อความ และแยก °C เป็นป้ายของตัวเอง |
 
+<div class="cols">
+<div class="c40"><div class="shot"><img src="img/steps/s06/s06-p38-poll-dots.webp" alt="จอ tiny-tank จาก Emulator กรอบ 1 ที่ปุ่ม เปิด/ปิดปั๊ม" style="max-height:150px"></div></div>
+<div>
+
+<div class="dots">
+
+① `ui.poll()` → ถ้าลูปไม่เรียก แตะปุ่ม "เปิด/ปิดปั๊ม" แล้วเงียบ จอดูเหมือนค้าง
+
+</div>
+
+</div>
+</div>
+
 <div class="no">แก้ระหว่างบรรทัดเครื่องหมายแล้วหาย: ส่วนนั้น Studio ดูแล ย้ายไปแก้ใน Studio หรือนอกเครื่องหมาย</div>
 
 ---
 
 ## การบ้าน
+
+<!-- nopic-ok: หน้าการบ้าน มีวิดีโอฝังอยู่ -->
 
 <div class="hw">
 <div>
@@ -1017,6 +1097,8 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 ---
 
 ## การบ้าน (ต่อ): คลิปประจำสัปดาห์
+
+<!-- nopic-ok: หน้าการบ้าน การ์ดคลิปเป็นข้อความ -->
 
 <!-- dense-ok: ชุดการ์ดคลิป 4 ใบ สร้างโดย tools/add_clips.py เป็นชุดเดียว แยกไม่ได้ -->
 <!-- clip:begin -->
@@ -1065,11 +1147,16 @@ s06 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 
 </div>
 
-<div class="goal">
+<div class="shot"><img src="img/steps/s06/s06-p41-sum-dots.webp" alt="จอบ้านพักผู้สูงอายุจาก Emulator กรอบ 1 ที่ตัวเลขเรียกที่ยังเปิด 2 ที่ปุ่มรับทราบเตือน 3 ที่ป้าย SIM" style="max-height:150px"></div>
 
-**ก่อนคาบ 7** ทำหน้า "การบ้าน" (วิดีโอ และคลิป) เก็บ `s06_ret-<เลขโต๊ะ>.zip` เขียนคำถาม 3 ข้อใน `dt-2-define_th.md`
+<div class="dots">
+
+① `.text(s)` เฉพาะตอนค่าเปลี่ยน → เลขใหญ่ "เรียกที่ยังเปิด" ถูกสั่งใหม่เมื่อค่าเปลี่ยนเท่านั้น
+② `ui.poll()` → ปุ่ม "รับทราบเตือน" ตอบการแตะ เพราะลูปถามทุกรอบ
+③ `SCENE_IP = ""` → ป้าย SIM ล่างซ้ายบอกว่ายังเป็นค่าจำลอง
 
 </div>
+
 
 </div>
 </div>
@@ -1081,3 +1168,10 @@ s06 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 # เจอกันคาบ 7
 
 <div class="lead">คาบหน้า: reTerminal คุยกับ PLC ด้วย Modbus TCP และรับค่าจาก Eva Kit ทาง MQTT มาขึ้นจอที่เราแต่งวันนี้</div>
+
+<!-- nopic-ok: หน้าปิดคาบ -->
+<div class="goal">
+
+**ก่อนคาบ 7** ทำหน้า "การบ้าน" (วิดีโอ และคลิป) เก็บ `s06_ret-<เลขโต๊ะ>.zip` เขียนคำถาม 3 ข้อใน `dt-2-define_th.md`
+
+</div>
