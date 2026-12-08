@@ -84,33 +84,51 @@
 
 โมเดลที่ไม่ได้มากับเฟิร์มแวร์ ติดตั้งจาก **Local Edge AI Store** ไม่ต้อง flash บอร์ดใหม่ ต้องมีบัญชี GitHub (แชร์แค่ชื่อสาธารณะและรูปของบัญชี)
 
-1. ใน BENTO IDE กด **Disconnect** สาย USB เส้นเดียวใช้ได้ทีละหน้าเว็บ
-2. เปิด <https://edgeai-store.tesaiot.dev> ใน Google Chrome แล้วกด **Sign in with GitHub** มุมขวาบน
+1. ใน **BENTO IDE** กด **Disconnect** มุมขวาบน (สาย USB ใช้ได้ทีละหน้าเว็บ)
+2. ใน **Chrome** เปิดลิงก์ [Local Edge AI Store](https://edgeai-store.tesaiot.dev)
+3. ใน **Chrome** กด **Sign in with GitHub** มุมขวาบน (ต้องมีบัญชี)
+4. ที่**บอร์ด** เสียบสาย USB เฉพาะบอร์ดที่จะติดตั้ง ถอดบอร์ดอื่นออกก่อน
 
-   <img src="../../slides/img/course/edgeai-store-top.webp" alt="หน้าแรกของ Local Edge AI Store ตอนยังไม่ต่อบอร์ด" width="640">
+<img src="../../slides/img/steps9/s04/store-1.webp" alt="เลข 1 ปุ่ม Disconnect เลข 2 ชื่อหน้า Edge AI Store เลข 3 ปุ่ม Sign in with GitHub เลข 4 บอร์ดที่เสียบ USB" width="720">
 
-3. เสียบสาย USB **เฉพาะบอร์ดที่จะติดตั้ง** ถอดบอร์ดอื่นออกก่อน
-4. กด **Connect a board** เลือกพอร์ตของ Eva Kit (KitProg3) หน้า Store ขึ้นว่าบอร์ดมีกี่โมเดล (Eva Kit มี 5 ตัวมากับเฟิร์มแวร์)
+5. ใน **Chrome** กด **Connect a board**
+6. ใน **Chrome** หน้าต่างเลือกพอร์ต คลิกแถว **KitProg3 CMSIS-DAP**
+7. ใน **Chrome** กดปุ่ม **Connect** ของหน้าต่างนั้น
+8. ใน **Chrome** แถบ **SENSOR** ทางซ้าย กด **IMU / motion**
 
-   <img src="../../slides/img/course/s03-store.webp" alt="ปุ่ม Sign in, Connect a board, ตัวกรองเซนเซอร์ และ Deploy" width="640">
+<img src="../../slides/img/steps9/s04/store-2.webp" alt="เลข 5 ปุ่ม Connect a board เลข 6 แถว KitProg3 CMSIS-DAP เลข 7 ปุ่ม Connect ในหน้าต่างเลือกพอร์ต เลข 8 ตัวกรอง IMU / motion" width="720">
 
-   ② Sign in with GitHub ③ Connect a board ④ ตัวกรอง IMU / motion ⑤ Deploy (การ์ดในภาพเป็นตัวอย่างตำแหน่งปุ่ม ป้าย For Research Only ใช้สอนและวิจัยได้ ห้ามใส่ในสินค้า)
+9. ใน **Chrome** การ์ด **Anomalous Vibration** กด **Deploy**
+10. ใน **Chrome** หน้าต่างยืนยัน กด **Deploy** อีกครั้ง
+11. ที่**บอร์ด** รอราว 25 วินาที บอร์ดรีสตาร์ทเอง จอขึ้น Programming Mode ไม่ต้องกด reset
+12. ใน **Chrome** เมื่อ Store ขึ้น **Loaded onto the board** ปิดแท็บ Store
 
-5. แถบ SENSOR ทางซ้าย กด **IMU / motion**
-6. การ์ด **Anomalous Vibration** กด **Deploy →** แล้วกด **Deploy** ในหน้าต่างยืนยัน
+<img src="../../slides/img/steps9/s04/store-3.webp" alt="เลข 9 ปุ่ม Deploy บนการ์ด เลข 10 ปุ่มชื่อ Deploy เลข 11 บอร์ดรีสตาร์ท เลข 12 ปุ่มปิดแท็บของ Chrome" width="720">
 
-   <img src="../../slides/img/dots/s04/store-filter-deploy.webp" alt="ตัวกรอง IMU และปุ่ม Deploy ของการ์ด Anomalous Vibration" width="420">
+13. ใน **BENTO IDE** กด **Connect** มุมขวาบน (ถ้าขึ้น **Connected** แล้ว ข้ามขั้นนี้และสองขั้นถัดไป)
+14. ใน **Chrome** หน้าต่างเลือกพอร์ต คลิกแถว **KitProg3 CMSIS-DAP**
+15. ใน **Chrome** กดปุ่ม **Connect** ของหน้าต่างนั้น
+16. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
 
-   ④ กด IMU / motion ⑤ กด Deploy บนการ์ด
+<img src="../../slides/img/steps9/s04/store-4.webp" alt="เลข 13 ปุ่ม Connect เลข 14 แถว KitProg3 CMSIS-DAP เลข 15 ปุ่ม Connect ในหน้าต่างเลือกพอร์ต เลข 16 ปุ่ม Examples" width="720">
 
-7. รอราว 25 วินาที บอร์ดรีสตาร์ทเองและจอขึ้น Programming Mode พอ Store ขึ้น **Loaded onto the board** กด Close ไม่ต้องกด reset
-8. กลับไป BENTO IDE กด Connect แล้วส่ง [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) ลงบอร์ด
-9. ถ้าใช้ [`s04_confidence_gate.py`](examples/s04_confidence_gate.py) กับโมเดลนี้ ให้แทนบรรทัด 29–30 ด้วยสองบรรทัดนี้ ไม่อย่างนั้นไฟล์จะเลือก Cough Detection ก่อน
+17. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `hmi-ai-machine-vibration`
+18. ใน **BENTO IDE** คลิกการ์ด **Smart HMI: สุขภาพเครื่องจักรจากการสั่น**
+19. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+20. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 
-   ```python
-   WANT = ("AnomalousVibration", "Cough Detection",
-           "Baby Cry Detection", "Motion Detection")
-   ```
+<img src="../../slides/img/steps9/s04/store-5.webp" alt="เลข 17 ช่อง Search examples เลข 18 การ์ดของตัวอย่าง เลข 19 ปุ่ม Open in Python เลข 20 ปุ่ม Program to Device" width="720">
+
+21. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+22. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+23. ที่**จอ** ดูชื่อโมเดลที่ตัวอย่างใช้ ต้องไม่ขึ้น "ไม่พบโมเดล"
+24. ใน **BENTO IDE** ถ้าใช้ `s04_confidence_gate.py` กับโมเดลนี้ แทนบรรทัด 29–30 ด้วย `WANT = ("AnomalousVibration", "Cough Detection",` `"Baby Cry Detection", "Motion Detection")`
+
+<img src="../../slides/img/steps9/s04/store-6.webp" alt="เลข 21 ปุ่ม Replace เลข 22 ปุ่ม OK ใต้ Upload Successful เลข 23 จอสุขภาพเครื่องจักร เลข 24 บรรทัด WANT" width="720">
+
+**ควรเห็น** รันตัวอย่างใหม่แล้วจอขึ้นชื่อโมเดล ถอดโมเดลออกด้วย **Unload from the board** ที่การ์ดเดิม
+
+**ถ้าไม่เห็นแบบนี้:** บอร์ดมีปัญหา: เปิด `hmi-ai-machine-vibration` แล้วกด **▶ Run on Emulator** ได้เลย ไม่ต้องติดตั้ง
 
 **ถอดโมเดลออก:** กด **Unload from the board** ที่การ์ดเดิม
 
@@ -134,9 +152,69 @@
 
 เทียบเลข เปลี่ยนแล้ว ของ เชื่อทันที กับ ยืนยัน 3 รอบ
 
+1. ใน **BENTO IDE** หน้า **Welcome** คลิกการ์ด **PSoC Edge Eval Kit** (ถ้าแถบล่างซ้ายขึ้นชื่อนี้แล้ว ข้ามขั้นนี้และขั้นถัดไป)
+2. ใน **BENTO IDE** กด **×** มุมขวาบนของหน้า Welcome
+3. ใน **BENTO IDE** กด **Connect** มุมขวาบน (ถ้าขึ้น **Connected** แล้ว ข้ามขั้นนี้และสองขั้นถัดไป)
+4. ใน **Chrome** หน้าต่างเลือกพอร์ต คลิกแถว **KitProg3 CMSIS-DAP**
+
+<img src="../../slides/img/steps9/s04/play1-1.webp" alt="เลข 1 การ์ด PSoC Edge Eval Kit เลข 2 ปุ่มกากบาทปิดหน้า Welcome เลข 3 ปุ่ม Connect เลข 4 แถว KitProg3 CMSIS-DAP" width="720">
+
+5. ใน **Chrome** กดปุ่ม **Connect** ของหน้าต่างนั้น
+6. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+7. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `aiot-s12-02-confirm-n`
+8. ใน **BENTO IDE** คลิกการ์ด **ยืนยัน N รอบก่อนเปลี่ยนสถานะ**
+
+<img src="../../slides/img/steps9/s04/play1-2.webp" alt="เลข 5 ปุ่ม Connect ในหน้าต่างเลือกพอร์ต เลข 6 ปุ่ม Examples เลข 7 ช่อง Search examples เลข 8 การ์ดของตัวอย่าง" width="720">
+
+9. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+10. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+11. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+12. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+
+<img src="../../slides/img/steps9/s04/play1-3.webp" alt="เลข 9 ปุ่ม Open in Python เลข 10 ปุ่ม Program to Device เลข 11 ปุ่ม Replace เลข 12 ปุ่ม OK ใต้ Upload Successful" width="720">
+
+13. ที่**จอ** ดูป้ายซ้าย **เชื่อทันที** กับป้ายขวา **ยืนยัน 3 รอบ** นับว่าป้ายไหนเปลี่ยนบ่อยกว่า
+14. ใน **BENTO IDE** อ่านบรรทัด 16 `CONFIRM_N = 3` กับบรรทัด 17 `LOOP_MS = 250` แล้วคิดว่าช้าไปกี่วินาที
+15. ใน **BENTO IDE** แก้บรรทัด 16 เป็น `CONFIRM_N = 1`
+16. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+
+<img src="../../slides/img/steps9/s04/play1-4.webp" alt="เลข 13 ป้ายเชื่อทันทีกับยืนยัน 3 รอบ เลข 14 บรรทัด CONFIRM_N เลข 15 บรรทัดที่แก้ เลข 16 ปุ่ม Program to Device" width="720">
+
+17. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+18. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+19. ที่**จอ** ดูป้ายขวาอีกครั้ง ว่าเปลี่ยนบ่อยขึ้นไหม
+
+<img src="../../slides/img/steps9/s04/play1-5.webp" alt="เลข 17 ปุ่ม Replace เลข 18 ปุ่ม OK ใต้ Upload Successful เลข 19 ป้ายขวาหลังแก้" width="720">
+
+**ถ้าไม่เห็นแบบนี้:** บอร์ดมีปัญหา: กด **▶ Run on Emulator** แทน แล้วหมุน กด หรือเขย่าในแผง **HW**
+
 **การสั่นวัดเป็นกี่เท่าของเส้นฐาน** (`aiot-s07-01-imu-vibration-monitor`)
 
 <img src="../../slides/img/ex/aiot-s07-01-imu-vibration-monitor.webp" alt="จอวัดการสั่นเทียบเส้นฐาน" width="640">
+
+1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `aiot-s07-01-imu-vibration-monitor`
+3. ใน **BENTO IDE** คลิกการ์ด **เฝ้าการสั่นของเครื่องจักร (Vibration monitor)**
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+
+<img src="../../slides/img/steps9/s04/play2-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+8. ที่**บอร์ด** วางนิ่ง ๆ ให้จอเก็บเส้นฐาน 3 หน้าต่างแรก
+
+<img src="../../slides/img/steps9/s04/play2-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 จอเก็บเส้นฐาน" width="720">
+
+9. ที่**บอร์ด** ยกขึ้นแล้วเขย่าเบา ๆ
+10. ที่**จอ** ดูเส้น RMS กับตัวเลข **กี่เท่าของเส้นฐาน** ขวามือ
+11. ใน **BENTO IDE** เลื่อนไปบรรทัด 12 อ่านกับดักเรื่องเส้นฐาน
+
+<img src="../../slides/img/steps9/s04/play2-3.webp" alt="เลข 9 บอร์ด Eva Kit เลข 10 เส้น RMS และตัวเลขเท่าของเส้นฐาน เลข 11 บรรทัดกับดัก" width="720">
+
+**ควรเห็น** ตัวเลขบอกเป็น "กี่เท่าของเส้นฐาน" ไม่ใช่ค่าดิบ ค่าเฉลี่ยของการสั่นเป็นศูนย์ จึงใช้ RMS
+
+**ถ้าไม่เห็นแบบนี้:** เขย่าก่อนเก็บเส้นฐานเสร็จ เส้นฐานจะสูงจนไม่มีอะไรเกิน รันใหม่แล้วปล่อยนิ่งก่อน บอร์ดมีปัญหา: กด **▶ Run on Emulator** แทน แล้วหมุน กด หรือเขย่าในแผง **HW**
 
 **ช่องกลางของเสียงเด็กร้อง** (`hmi-ai-baby-cry-watch`)
 
@@ -145,6 +223,57 @@
 <img src="../../slides/img/dots/s04/cough-gate-card.webp" alt="การ์ดเสียงไอ ยืนยันที่ 65 เปอร์เซ็นต์" width="420">
 
 สองการ์ดบอกคะแนนกับเกณฑ์ยืนยันคนละบรรทัด: ได้ยินแล้วยังไม่พอ ต้องครบเกณฑ์ก่อนจอจึงตอบใช่
+
+**ทำตาม: ช่องกลางของเสียงเด็กร้อง**
+
+1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `hmi-ai-baby-cry-watch`
+3. ใน **BENTO IDE** คลิกการ์ด **Smart HMI: เฝ้าฟังเสียงเด็กร้อง**
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+
+<img src="../../slides/img/steps9/s04/play3-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+8. ที่**บอร์ด** เปิดคลิปเสียงเด็กร้องใกล้ไมค์ (ปล่อย `SCENE_IP` ว่างไว้)
+
+<img src="../../slides/img/steps9/s04/play3-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 บอร์ดฟังเสียง" width="720">
+
+9. ที่**จอ** ดูบรรทัด **ร้องมา __ วินาที** กับ **ยังไม่ถึง 20 วินาที**
+10. ใน **BENTO IDE** เลื่อนไปบรรทัด 78 หา `ALERT_MS`
+11. ใน **BENTO IDE** เลื่อนไปบรรทัด 73 หา `END_MS`
+12. ที่**จอ** ทำนาย: ร้อง 10 วินาทีแล้วเงียบ จอควรทำอะไร จด 1 ประโยค
+
+<img src="../../slides/img/steps9/s04/play3-3.webp" alt="เลข 9 บรรทัดเวลาที่ร้อง เลข 10 บรรทัด ALERT_MS เลข 11 บรรทัด END_MS เลข 12 การ์ดสถานะร้องไห้" width="720">
+
+**ควรเห็น** ร้องแล้วแต่ยังไม่นานพอ คือช่องกลาง ยังไม่เตือน เงียบนานพอจึงนับว่าจบรอบร้อง AI ก็มีช่องกลางแบบนี้ คือ "ไม่แน่ใจ"
+
+**ถ้าไม่เห็นแบบนี้:** บอร์ดมีปัญหา: กด **▶ Run on Emulator** แทน
+
+**ทำตาม: สถานะสามแบบของเสียงไอ** (`hmi-ai-cough-monitor`)
+
+1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `hmi-ai-cough-monitor`
+3. ใน **BENTO IDE** คลิกการ์ด **Smart HMI: เฝ้าฟังเสียงไอ**
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+
+<img src="../../slides/img/steps9/s04/play4-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+
+<img src="../../slides/img/steps9/s04/play4-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" width="720">
+
+8. ใน **BENTO IDE** เลื่อนไปบรรทัด 69 อ่าน `K, N = 3, 5` และบรรทัด 72 `DEF_TH = (40, 65, 30)`
+9. ที่**จอ** ดูสถานะมุมซ้ายบน: เงียบ, เหมือนเสียงไอ, ไอ ! แล้วจับคู่กับ ไม่ใช่, ไม่แน่ใจ, ใช่
+
+<img src="../../slides/img/steps9/s04/play4-3.webp" alt="เลข 8 บรรทัด K, N เลข 9 สถานะของการ์ดเสียงไอ" width="720">
+
+**ควรเห็น** "ยืนยันที่ 65%" บนจอคือเกณฑ์ confirm ส่วน `DEF_TH` เป็นค่าสำรอง บอร์ดใช้เกณฑ์ของโมเดลก่อน (บรรทัด 258)
+
+**ถ้าไม่เห็นแบบนี้:** บอร์ดมีปัญหา: กด **▶ Run on Emulator** แทน
 
 ### จอแย่ vs จอดี (ก่อนเริ่มกิจกรรม 1)
 
@@ -161,48 +290,132 @@
 - **เป้า:** เห็น AI ในบอร์ดทำงาน และรู้ว่าผลของมันคือ "คลาสกับคะแนน"
 - **ทาย:** พูดปกติใกล้ไมค์ ตัวเลข "ครั้ง" จะเดินไหม
 - **ทำ:**
-  1. เปิด [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) ปล่อยบรรทัด 1 `SCENE_IP = ""` ว่างไว้
-  2. แก้บรรทัด 66 `CLIENT` ให้ลงท้ายด้วยเลขโต๊ะ
-  3. กด **Program to Device** (ถามว่าแทนที่ กด **Replace**) รอจอบอร์ดขึ้น "โมเดลบนบอร์ด: Cough Detection" (ราว 15 วินาที)
 
-     <img src="../../slides/img/dots/s04/ide-program.webp" alt="ปุ่ม Program to Device ใน BENTO IDE" width="600">
+1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `hmi-ai-cough-monitor`
+3. ใน **BENTO IDE** คลิกการ์ด **Smart HMI: เฝ้าฟังเสียงไอ**
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
-     ① ปุ่ม Program to Device (ในภาพยังจางเพราะยังไม่ได้ต่อบอร์ด)
+<img src="../../slides/img/steps9/s04/act1-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
 
-  4. ไอจริงหรือเปิดคลิปเสียงไอใกล้ไมค์ 5 ครั้ง แล้วพูดปกติ 5 ครั้ง ไอครบ 5 ครั้งใน 1 นาที ข้อความแดง "ไอถี่" จะขึ้น แตะ "รับทราบ" เพื่อปิด (บอร์ดมีปัญหา: กด **Run on Emulator** ควรเห็นจอจำลองขึ้น "โมเดลบนบอร์ด: Cough Detection")
+5. ใน **BENTO IDE** ดูบรรทัด 1 `SCENE_IP = ""` ปล่อยว่างไว้
+6. ใน **BENTO IDE** เลื่อนไปบรรทัด 66 แก้ `CLIENT` ให้ลงท้ายด้วยเลขโต๊ะ
+7. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+8. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 
-     <img src="../../slides/img/dots/s04/cough-model-count.webp" alt="จอเฝ้าฟังเสียงไอ ชื่อโมเดลและตัวนับครั้ง" width="640">
+<img src="../../slides/img/steps9/s04/act1-2.webp" alt="เลข 5 บรรทัด SCENE_IP เลข 6 บรรทัด CLIENT เลข 7 ปุ่ม Program to Device เลข 8 ปุ่ม Replace" width="720">
 
-     ① ชื่อโมเดลบนบอร์ด ② ตัวเลข ครั้ง
+9. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+10. ที่**จอ** รอจนขึ้น **โมเดลบนบอร์ด: Cough Detection** (ราว 15 วินาที)
+11. ที่**บอร์ด** ไอใกล้ไมค์ หรือเปิดคลิปเสียงไอ 5 ครั้ง
+12. ที่**บอร์ด** พูดปกติใกล้ไมค์ 5 ครั้ง
 
-  5. อ่านส่วน `# SECURITY` บนหัวไฟล์ จดว่าอะไรถูกส่ง อะไรไม่ออกจากบอร์ด
+<img src="../../slides/img/steps9/s04/act1-3.webp" alt="เลข 9 ปุ่ม OK ใต้ Upload Successful เลข 10 ชื่อโมเดลบนบอร์ด เลข 11 บอร์ด Eva Kit เลข 12 บอร์ด Eva Kit ตอนพูด" width="720">
 
-     <img src="../../slides/img/dots/s04/cough-dots.webp" alt="จุดบนจอที่ตรงกับโค้ดเรียกโมเดล" width="640">
+13. ที่**จอ** จดตัวเลข **ครั้ง** ว่าเดินตอนไอกี่ครั้ง ตอนพูดกี่ครั้ง
+14. ใน **BENTO IDE** เลื่อนไปบรรทัด 27 อ่านส่วน `# SECURITY` จดว่าอะไรส่ง อะไรไม่ออกจากบอร์ด
 
-     ① หาโมเดลจากชื่อ ไม่ใช้เลขลำดับ จอขึ้นชื่อโมเดล ② `r["seq"] == S["rseq"]` ผลเก่าไม่ถูกนับซ้ำ เลข ครั้ง จึงไม่กระโดด ③ `"คะแนนไอ %d%%" % p` คะแนนของคลาสไอ ไม่ใช่ความดัง
+<img src="../../slides/img/steps9/s04/act1-4.webp" alt="เลข 13 ตัวนับครั้ง เลข 14 ส่วน SECURITY" width="720">
+
+<img src="../../slides/img/dots/s04/cough-dots.webp" alt="A หาโมเดลจากชื่อ ไม่ใช้เลขลำดับ จอขึ้นชื่อโมเดล B r["seq"] == S["rseq"] ผลเก่าไม่ถูกนับซ้ำ เลข ครั้ง จึงไม่กระโดด C "คะแนนไอ %d%%" % p คะแนนของคลาสไอ ไม่ใช่ความดัง" width="640">
+
+A หาโมเดลจากชื่อ ไม่ใช้เลขลำดับ จอขึ้นชื่อโมเดล B `r["seq"] == S["rseq"]` ผลเก่าไม่ถูกนับซ้ำ เลข ครั้ง จึงไม่กระโดด C `"คะแนนไอ %d%%" % p` คะแนนของคลาสไอ ไม่ใช่ความดัง
 
 - **ควรเห็น:** ชื่อโมเดลบนจอ ตัวเลข "ครั้ง" เดินขึ้นตอนไอ ไม่เดินตอนพูดปกติ (หรือจดได้ว่าเดินผิดกี่ครั้ง)
 - **ผ่านเมื่อ:** เห็นชื่อโมเดลบนจอ และตอบได้ว่าเสียงจากไมค์ออกจากบอร์ดไหม
 - **บอร์ดมีปัญหา:** กด **Run on Emulator** เปิดแผง **EDGE AI** ใต้จอจำลอง กด **Start** ที่ **Audio in** เลือก **Test siren** หรือ **Audio file** ที่โค้ชแจก ผลมาจากแผง EDGE AI (ป้าย จำลอง / SIM)
 - **ติดขัด:** จอขึ้น "ไม่พบโมเดล" แปลว่าบอร์ดไม่มีโมเดลชื่อนี้ ให้แจ้งโค้ช
 
+### LVGL ต่อเซนเซอร์: ลูกบิดกับ CAPSENSE
+
+**ลูกบิดขับหน้าปัดวงแหวน** (`aiot-lvgl-sec3-eva-ex02-arc-gauge`)
+
+1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `Arc Gauge`
+3. ใน **BENTO IDE** คลิกการ์ด **หน้าปัดวงแหวนตามลูกบิด (Arc Gauge, Eva Kit)**
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+
+<img src="../../slides/img/steps9/s04/lvgl-pot-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+
+<img src="../../slides/img/steps9/s04/lvgl-pot-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" width="720">
+
+8. ที่**บอร์ด** หมุนลูกบิด **POTEN**
+9. ที่**จอ** ดูส่วนโค้งกับเลขเปอร์เซ็นต์กลางวงขยับตาม
+
+<img src="../../slides/img/steps9/s04/lvgl-pot-3.webp" alt="เลข 8 ลูกบิด POTEN บนบอร์ด เลข 9 วงโค้งและเลขเปอร์เซ็นต์" width="720">
+
+**ควรเห็น** เลข 0 ถึง 100 เปอร์เซ็นต์ตามตำแหน่งลูกบิด
+
+**ถ้าไม่เห็นแบบนี้:** จอไม่ตามลูกบิด กด **Program to Device** ใหม่ บอร์ดมีปัญหา: กด **▶ Run on Emulator** แทน แล้วหมุน กด หรือเขย่าในแผง **HW**
+
+**การแตะขับป้ายและแถบ** (`dash-capsense`)
+
+1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `Card Dashboard`
+3. ใน **BENTO IDE** คลิกการ์ด **CapSense Card Dashboard**
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
+
+<img src="../../slides/img/steps9/s04/lvgl-caps-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+8. ที่**บอร์ด** แตะแผ่นสัมผัส **CAPSENSE** ทีละปุ่ม
+
+<img src="../../slides/img/steps9/s04/lvgl-caps-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 แผ่นสัมผัสสองปุ่ม" width="720">
+
+9. ที่**จอ** ดูป้ายเปลี่ยนจาก **Released** เป็น **TOUCHED**
+10. ที่**บอร์ด** เลื่อนนิ้วบนแถบสไลเดอร์
+11. ที่**จอ** ดูแถบกับเลข % ขยับ และตัวนับ **Touch Events** เพิ่ม
+
+<img src="../../slides/img/steps9/s04/lvgl-caps-3.webp" alt="เลข 9 ป้ายปุ่มสัมผัส เลข 10 แถบสไลเดอร์ เลข 11 แถบสไลเดอร์และตัวนับ" width="720">
+
+**ควรเห็น** ป้ายปุ่มสองป้าย แถบตำแหน่ง และตัวนับเปลี่ยนตามนิ้ว
+
+**ถ้าไม่เห็นแบบนี้:** ป้ายไม่เปลี่ยนเมื่อแตะ กด **Program to Device** ใหม่ บอร์ดมีปัญหา: กด **▶ Run on Emulator** แทน แล้วหมุน กด หรือเขย่าในแผง **HW**
+
 ### กิจกรรม 2 ดูคลื่นเสียงบนจอ: รอบวาดและ ring buffer
 - **ตัวอย่าง:** [`aiot-lvgl-sec3-ex14-audio-waveform`](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex14-audio-waveform) ใช้จริง: ช่างเห็นว่าไมค์ได้ยินจริงก่อนเชื่อผล AI คลื่นอยู่บนจอเท่านั้น ไม่ออกจากบอร์ด
 - **เป้า:** เห็นสายโซ่ ไมค์ (I/O) → Eva Kit → จอของ Eva และอธิบายได้ว่าจอวาดเป็นรอบ กราฟเก็บแค่ N จุดล่าสุด และมีงานเดียวที่แตะ LVGL
 - **ทาย:** ถ้าบอร์ดวาดกราฟรอบละ 500 ms แทน 80 ms คลื่นจะยังดูทันเสียงไหม
 - **ทำ:**
-  1. เปิด [`aiot-lvgl-sec3-ex14-audio-waveform`](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex14-audio-waveform) กด **Program to Device** (ถามแทนที่ กด **Replace**)
 
-     <img src="../../slides/img/steps/s04/s04-lvgl-wave.webp" alt="จอคลื่นเสียงจากไมค์" width="640">
+1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ `aiot-lvgl-sec3-ex14-audio-waveform`
+3. ใน **BENTO IDE** คลิกการ์ด **รูปคลื่นเสียงจากไมค์ (Audio Waveform)**
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
-  2. พูดหรือตบมือใกล้บอร์ด ดูคลื่นกับแถบ Level แล้วกด **Pause** บนจอ (บอร์ดมีปัญหา: **Run on Emulator** แล้วในแผง **HW** เลื่อนลูกบิดให้เกิน 50 %)
+<img src="../../slides/img/steps9/s04/act2-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
 
-     <img src="../../slides/img/dots/s04/wave-quiet-loud.webp" alt="คลื่นตอนเงียบเทียบตอนดัง" width="640">
+5. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+6. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+7. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+8. ที่**บอร์ด** พูดหรือตบมือใกล้ไมค์
 
-     ซ้ายตอนเงียบ ขวาตอนดัง: ① กราฟคลื่น ② แถบ Level
+<img src="../../slides/img/steps9/s04/act2-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 บอร์ด Eva Kit" width="720">
 
-  3. อ่าน บรรทัด 108 `ch.prop(ui.PROP_CHART_POINTS, N)` (กราฟเก็บ 128 จุด) กับบรรทัด 86 `ch.set_next(0, MID + d)` (ใส่จุดใหม่ จุดเก่าหลุด)
-  4. แก้ บรรทัด 52 `LOOP_MS = 80` เป็น 500 กด **Program to Device** ใหม่ เทียบกับเดิม
+9. ที่**จอ** ดูคลื่นกับแถบ **Level** ตอนเงียบเทียบตอนดัง
+10. ที่**จอ** แตะปุ่ม **Pause**
+11. ใน **BENTO IDE** เลื่อนไปบรรทัด 108 อ่าน `ch.prop(ui.PROP_CHART_POINTS, N)` (กราฟเก็บ 128 จุด)
+12. ใน **BENTO IDE** เลื่อนไปบรรทัด 86 อ่าน `ch.set_next(0, MID + d)` (จุดใหม่เข้า จุดเก่าหลุด)
+
+<img src="../../slides/img/steps9/s04/act2-3.webp" alt="เลข 9 คลื่นตอนเงียบและตอนดัง เลข 10 ปุ่ม Pause บนจอ เลข 11 บรรทัดจำนวนจุดกราฟ เลข 12 บรรทัดใส่จุดใหม่" width="720">
+
+13. ใน **BENTO IDE** แก้บรรทัด 52 `LOOP_MS = 80` เป็น 500
+14. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+15. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+
+<img src="../../slides/img/steps9/s04/act2-4.webp" alt="เลข 13 บรรทัด LOOP_MS เลข 14 ปุ่ม Program to Device เลข 15 ปุ่ม Replace" width="720">
+
+16. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+17. ที่**จอ** เทียบความลื่นของคลื่นกับรอบ 80 ms
+
+<img src="../../slides/img/steps9/s04/act2-5.webp" alt="เลข 16 ปุ่ม OK ใต้ Upload Successful เลข 17 คลื่นหลังแก้รอบวาด" width="720">
+
 - **ควรเห็น:** จุดใหม่ดันจุดเก่าออก รอบ 500 ms คลื่นกระตุกตามเสียงไม่ทัน รอบ 80 ms ลื่นกว่า
 - **ผ่านเมื่อ:** อธิบายได้ 2 ประโยค ว่า ring buffer คืออะไร และทำไม `LOOP_MS` เปลี่ยนความลื่นของจอ
 - **ทำไมมีงานเดียวที่แตะจอ:** LVGL ไม่ปลอดภัยเมื่อหลายงานเรียกพร้อมกัน โมดูล `ui` บน CM33 จึงแค่ฝากคำสั่งเข้าคิว (IPC) ให้งานวาดจอบน CM55 ซึ่งเป็นงานเดียวที่เรียก LVGL ทีมที่ทำเฟิร์มแวร์เคยเจอบอร์ดค้าง (HardFault) เพราะสร้าง widget จากงานอื่น โมดูล `ui` ไม่มี style, flex/grid, lv_timer และการเลือกฟอนต์ วันนี้รู้เป็นแนวคิด
@@ -212,48 +425,61 @@
 - **ตัวอย่าง:** [`s04_confidence_gate.py`](examples/s04_confidence_gate.py) (ไฟล์ของคอร์ส) ใช้จริง: ก่อนให้ AI เตือนคน ต้องรู้ว่ามันเตือนผิดกี่ครั้งใน 10 ครั้ง
 - **เป้า:** ทดสอบ AI ด้วยตัวเลข และเห็นว่าการยืนยันหลายรอบทำให้ตอบช้าลง
 - **ทาย:** เปลี่ยนจาก K, N = 3, 5 เป็น 1, 1 แล้วเตือนผิดใน 10 ครั้งจะเพิ่มกี่ครั้ง เขียนตัวเลขไว้ก่อนวัด
-- **ทำ:** (ถ้าไฟล์ `s04_confidence_gate.py` อยู่ใน BENTO IDE แล้ว ข้ามไปขั้นถัดไป คาบ 3 เราคัดลอกไฟล์จาก GitHub แบบนี้มาแล้ว)
-  1. เปิด [`s04_confidence_gate.py`](examples/s04_confidence_gate.py) บน GitHub (ไฟล์ของคอร์ส ไม่มีใน Examples)
-  2. กดไอคอน **Copy raw file** ข้างปุ่ม **Raw** มุมขวาบนของกรอบโค้ด
+- **ทำ:**
 
-     <img src="../../slides/img/course/s03-copy-raw.webp" alt="คัดลอกไฟล์จาก GitHub ไปวางใน BENTO IDE" width="640">
+**ก. คัดลอกไฟล์ของคอร์ส**
 
-     ① Copy raw ② แท็บ Python ③ บรรทัด 1 หลังวาง
+1. ใน **Chrome** เปิดลิงก์ [`s04_confidence_gate.py`](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s04-eva-edge-ai/examples/s04_confidence_gate.py) บน GitHub
+2. ใน **Chrome** กดไอคอน **Copy raw file** ข้างปุ่ม Raw
+3. ใน **BENTO IDE** กดแท็บ **Python**
+4. ใน **BENTO IDE** คลิกในตัวแก้โค้ด
 
-  3. ใน BENTO IDE กดแท็บ **Python**
-  4. คลิกในตัวแก้โค้ด กด Ctrl+A (Mac ⌘A) แล้วกด Ctrl+V (Mac ⌘V) วางทับ บรรทัด 1 ต้องขึ้น `# s04_confidence_gate.py`
-  5. แก้บรรทัด 26 `DEVICE_ID = "eva-00"` เป็นเลขโต๊ะ
-  6. กด **Program to Device** (ถามว่าแทนที่ กด **Replace**) ควรเห็นหัวจอ "ประตูความมั่นใจของ AI" และช่อง "AI ตอบว่า" (บอร์ดมีปัญหา: **Run on Emulator**)
+<img src="../../slides/img/steps9/s04/copy-1.webp" alt="เลข 1 หัวไฟล์บน GitHub เลข 2 ไอคอน Copy raw file เลข 3 แท็บ Python เลข 4 พื้นที่ตัวแก้โค้ด" width="720">
 
-     <img src="../../slides/img/course/s03-gate.webp" alt="จอประตูความมั่นใจของ AI" width="640">
+5. ใน **BENTO IDE** กด Ctrl+A (Mac ⌘A) เลือกโค้ดเดิมทั้งหมด
+6. ใน **BENTO IDE** กด Ctrl+V (Mac ⌘V) วางทับ
 
-     ① ชื่อจอและโมเดล ② คำตอบของ AI ③ บรรทัด K และ N (ภาพจาก Emulator ผลจำลอง ตอนตอบ ไม่ใช่)
+<img src="../../slides/img/steps9/s04/copy-2.webp" alt="เลข 5 โค้ดเดิมในตัวแก้ เลข 6 บรรทัดแรกหลังวาง" width="720">
 
-  7. แตะปุ่ม **Console** สีเขียวมุมขวาล่างของจอบอร์ด ดูบรรทัด "บอร์ดนี้มีโมเดล _ ตัว" กับรายชื่อโมเดล
-  8. ถ้าชื่อไม่ตรงกับ `WANT` บรรทัด 29–30 แก้ชื่อใน `WANT` ให้ตรงตามที่เห็น คงไว้สองบรรทัด แล้วกด **Program to Device** อีกครั้ง
+**ควรเห็น** บรรทัด 1 ขึ้น `# s04_confidence_gate.py` (ถ้าไฟล์นี้อยู่ใน IDE แล้ว ข้ามขั้นชุดนี้)
 
-     <img src="../../slides/img/dots/s04/gate-verdict.webp" alt="จุดบนจอที่ตรงกับฟังก์ชัน gate" width="472">
+**ข. วัดด้วยตัวเลข**
 
-     ① `for p in history:` นับคะแนนใน N ผลล่าสุด จอบอก K=3 N=5 ② `if hits >= K:` ช่อง AI ตอบว่า จึงเป็น ใช่ ③ `return UNSURE` นับแยกในบรรทัด ใช่ / ไม่แน่ใจ / ไม่ใช่
+1. ใน **BENTO IDE** แก้บรรทัด 26 `DEVICE_ID = "eva-00"` เป็นเลขโต๊ะ
+2. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+3. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+4. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
 
-  9. ทดสอบ 10 ครั้งด้วยเหตุการณ์จริง (เช่นเสียงไอ) จดคำตอบสุดท้ายลงตาราง
-  10. ทดสอบ 10 ครั้งด้วยสิ่งที่ไม่ใช่เหตุการณ์ (พูด ตบมือ เคาะโต๊ะ) จดคำตอบสุดท้ายลงตาราง
-  11. แก้บรรทัด 31 เป็น `K, N = 1, 1` กด **Program to Device** อีกครั้ง (บอร์ดมีปัญหา: **Run on Emulator**) แล้วทำซ้ำข้อ 9-10
+<img src="../../slides/img/steps9/s04/act3-1.webp" alt="เลข 1 บรรทัด DEVICE_ID เลข 2 ปุ่ม Program to Device เลข 3 ปุ่ม Replace เลข 4 ปุ่ม OK ใต้ Upload Successful" width="720">
 
-      <img src="../../slides/img/dots/s04/gate-count.webp" alt="ตัวนับและค่า K N บนจอ" width="516">
+5. ที่**จอ** ดูหัวจอ **ประตูความมั่นใจของ AI** กับช่อง **AI ตอบว่า**
+6. ที่**จอ** แตะปุ่ม **Console** สีเขียวมุมขวาล่าง ดูบรรทัด "บอร์ดนี้มีโมเดล _ ตัว" กับรายชื่อ
+7. ใน **BENTO IDE** ถ้าชื่อโมเดลไม่ตรง แก้ `WANT` บรรทัด 29–30 ให้ตรงที่เห็น คงไว้สองบรรทัด แล้วส่งใหม่
+8. ที่**บอร์ด** ทำเหตุการณ์จริง (เช่นไอ) 10 ครั้ง เว้นครั้งละ 3 วินาที จดคำตอบลงตาราง
 
-      ดูตัวนับและค่า K N ท้ายบรรทัดว่าเปลี่ยนตามที่แก้
+<img src="../../slides/img/steps9/s04/act3-2.webp" alt="เลข 5 หัวจอและช่องคำตอบ เลข 6 ปุ่ม Console สีเขียว (หน้าตาเดียวกันทุกจอ) เลข 7 บรรทัด WANT เลข 8 ช่อง AI ตอบว่า" width="720">
 
-  12. ดูบรรทัด JSON ที่พิมพ์ใน **TERMINAL** ทุก 3 วินาที (แถว "ออกจากบอร์ด:" บนจอแสดงบรรทัดเดียวกัน) ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run ใหม่ บรรทัดที่ขึ้นทีหลังคือค่าที่ใช้
+9. ที่**บอร์ด** ทำสิ่งที่ไม่ใช่เหตุการณ์ (พูด ตบมือ เคาะโต๊ะ) 10 ครั้ง จดคำตอบ
+10. ใน **BENTO IDE** แก้บรรทัด 31 เป็น `K, N = 1, 1`
+11. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+12. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 
-      <img src="../../slides/img/dots/s04/gate-out.webp" alt="แถวออกจากบอร์ดและตัวนับ" width="516">
+<img src="../../slides/img/steps9/s04/act3-3.webp" alt="เลข 9 ตัวนับคำตอบ เลข 10 บรรทัด K, N เลข 11 ปุ่ม Program to Device เลข 12 ปุ่ม Replace" width="720">
 
-      ① แถว ออกจากบอร์ด คือผลของ `summary()` มีแค่ id, verdict, pct, model ② ตัวนับที่ใช้กรอกตาราง
+13. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+14. ที่**บอร์ด** ทดสอบ 10 + 10 ครั้งซ้ำ จดแถว K, N = 1, 1
+15. ที่**จอ** ดูแถว **ออกจากบอร์ด:** (บรรทัดเดียวกับใน TERMINAL ทุก 3 วินาที)
+
+<img src="../../slides/img/steps9/s04/act3-4.webp" alt="เลข 13 ปุ่ม OK ใต้ Upload Successful เลข 14 บรรทัด K และ N เลข 15 แถวออกจากบอร์ด" width="720">
 
   | K, N | เหตุการณ์จริง 10 ครั้ง: ใช่ / ไม่แน่ใจ / ไม่ใช่ | ไม่ใช่เหตุการณ์ 10 ครั้ง: ใช่ / ไม่แน่ใจ / ไม่ใช่ |
   |---|---|---|
   | 3, 5 | __ / __ / __ | __ / __ / __ |
   | 1, 1 | __ / __ / __ | __ / __ / __ |
+
+<img src="../../slides/img/dots/s04/gate-verdict.webp" alt="A for p in history: นับคะแนนใน N ผลล่าสุด จอบอก K=3 N=5 B if hits >= K: ช่อง AI ตอบว่า จึงเป็น ใช่ C return UNSURE นับแยกในบรรทัด ใช่ / ไม่แน่ใจ / ไม่ใช่" width="472">
+
+A `for p in history:` นับคะแนนใน N ผลล่าสุด จอบอก K=3 N=5 B `if hits >= K:` ช่อง AI ตอบว่า จึงเป็น ใช่ C `return UNSURE` นับแยกในบรรทัด ใช่ / ไม่แน่ใจ / ไม่ใช่
 
 - **ควรเห็น:** ตัวนับ ใช่ / ไม่แน่ใจ / ไม่ใช่ ขึ้นตามคำตอบ และแถว "ออกจากบอร์ด: {...}" บนจอ
 - **ผ่านเมื่อ:** ตารางครบด้วยเลขที่เห็นจริง และบอกได้ว่าจำนวนครั้งที่ไม่ใช่เหตุการณ์แต่ตอบใช่ เปลี่ยนไปเท่าไรเมื่อเปลี่ยน K, N
@@ -264,16 +490,34 @@
 - **ตัวอย่าง:** เลือก 1 แถว ใช้จริง: จอเฝ้าห้องเด็กเตือนพ่อแม่ (Scene `ai_baby_cry` ใช้ตัวอย่างชื่อ `hmi-living-scene-mid` อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10) หรือจอเฝ้าไอรายโซน (ภารกิจ Scene `ai_cough_trend` ตัวอย่างของภารกิจคือ `hmi-healthcare-scene-mid` อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10)
 - **เป้า:** เปลี่ยนตัวเลขหนึ่งตัวในโปรแกรม AI ด้วยเหตุผลจากหน้างานจริงในบทสัมภาษณ์ และชี้ได้ว่าอะไรออกจากบอร์ด
 - **ทำเอง (คำใบ้):**
-  1. เลือก 1 แถวที่ใกล้หน้างานที่สุด
-     - [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) บรรทัด 76 ค่า `ALERT_N, ALERT_MS` คือไอกี่ครั้งในกี่ ms จึงเตือน
-     - [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch) บรรทัด 78 ค่า `ALERT_MS` คือร้องต่อเนื่องนานเกินกี่ ms จึงเตือน และบรรทัด 73 `END_MS` คือเงียบนานเท่าไรจึงนับว่าจบรอบร้อง
-     - [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) บรรทัด 70 ค่า `K, N`
-  2. แก้ตัวเลขใต้ `# ===== ตั้งค่า` แล้วกด **Program to Device** (บอร์ดมีปัญหา: **Run on Emulator**)
-  3. หาฟังก์ชัน `ai_payload()` (cough บรรทัด 117) แล้วจดทุกช่องที่ส่งออกไป (`m` `e` `seq` ...)
+- [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) บรรทัด 76 ค่า `ALERT_N, ALERT_MS` คือไอกี่ครั้งในกี่ ms จึงเตือน
+- [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch) บรรทัด 78 ค่า `ALERT_MS` คือร้องต่อเนื่องนานเกินกี่ ms จึงเตือน และบรรทัด 73 `END_MS` คือเงียบนานเท่าไรจึงนับว่าจบรอบร้อง
+- [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) บรรทัด 70 ค่า `K, N`
 
-     <img src="../../slides/img/dots/s04/farm-ai-mark.webp" alt="ข้อความ MQTT ของผล AI ใน BENTO Scene" width="467">
+1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
+2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ id ของแถวที่เลือกจากตาราง
+3. ใน **BENTO IDE** คลิกการ์ดของตัวอย่างนั้น
+4. ใน **BENTO IDE** หน้าตัวอย่าง กด **Open in Python** มุมขวาล่าง
 
-     ① `"m": [mid]` มีแค่รหัสโมเดล ② `"e": [[...]]` มีแค่ตัวเลข ไม่มีเสียง ไม่มีชื่อคน (ข้อมูลจำลองของ Scene ฟาร์ม รูปแบบเดียวกับ `ai_payload()`)
+<img src="../../slides/img/steps9/s04/act4-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
+
+5. ใน **BENTO IDE** แถวเสียงไอ: แก้บรรทัด 76 `ALERT_N, ALERT_MS` (ทำเฉพาะแถวที่เลือก)
+6. ใน **BENTO IDE** แถวเด็กร้อง: แก้บรรทัด 78 `ALERT_MS` หรือบรรทัด 73 `END_MS`
+7. ใน **BENTO IDE** แถวท่าทาง: แก้บรรทัด 70 `K, N = 3, 5`
+8. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+
+<img src="../../slides/img/steps9/s04/act4-2.webp" alt="เลข 5 บรรทัด ALERT_N เลข 6 บรรทัด ALERT_MS เลข 7 บรรทัด K, N เลข 8 ปุ่ม Program to Device" width="720">
+
+9. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+10. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
+11. ที่**จอ** ดูว่าพฤติกรรมเปลี่ยนตามเลขที่แก้ จดเหตุผลจากหน้างาน 1 ประโยค
+12. ใน **BENTO IDE** แถวเสียงไอบรรทัด 117 หา `ai_payload()` (แถวอื่นดูใน OUTLINE) จดทุกช่องที่ส่งออก
+
+<img src="../../slides/img/steps9/s04/act4-3.webp" alt="เลข 9 ปุ่ม Replace เลข 10 ปุ่ม OK ใต้ Upload Successful เลข 11 จอตัวอย่างหลังแก้ เลข 12 ฟังก์ชัน ai_payload" width="720">
+
+<img src="../../slides/img/dots/s04/farm-ai-mark.webp" alt="A "m": [mid] มีแค่รหัสโมเดล B "e": [[...]] มีแค่ตัวเลข ไม่มีเสียง ไม่มีชื่อคน (ข้อมูลจำลองของ Scene ฟาร์ม รูปแบบเดียวกับ ai_payload())" width="467">
+
+A `"m": [mid]` มีแค่รหัสโมเดล B `"e": [[...]]` มีแค่ตัวเลข ไม่มีเสียง ไม่มีชื่อคน (ข้อมูลจำลองของ Scene ฟาร์ม รูปแบบเดียวกับ `ai_payload()`)
 
 - **ควรเห็น:** พฤติกรรมบนจอเปลี่ยนตามตัวเลขที่แก้ (เด็กร้อง: แถบแดงขึ้นเมื่อร้องเกิน `ALERT_MS` = 20 วินาที)
 - **ผ่านเมื่อ:** เล่าเหตุผล 1 ประโยคที่อ้างหน้างานจริง และชี้ใน `ai_payload()` ได้ว่าไม่มีเสียงหรือค่าดิบในข้อความ
@@ -320,23 +564,37 @@
           gpio.led(LED_WARN).on()
   ```
 
-  1. แก้ `WANT` บรรทัด 29–30 เป็นโมเดลที่ตรงกับหน้างานของเรา คงไว้สองบรรทัด
+1. ใน **BENTO IDE** (ก) ใต้บรรทัด 214 `pass` เติมสองบรรทัดดับไฟ (โค้ด ก)
+2. ใน **BENTO IDE** (ข) ใต้บรรทัด 202 เติม `show_leds(verdict, (now // 1000) % 2 == 0)`
+3. ใน **BENTO IDE** (ค) บรรทัด 197 เติม `, action(new)` ก่อนวงเล็บปิด
+4. ใน **BENTO IDE** (ง) ใต้บรรทัด 110 เติมฟังก์ชัน `action()` (โค้ด ง)
 
-     <img src="../../slides/img/steps/s04/s04-p27-gap.webp" alt="ตำแหน่งในโค้ดที่ต้องเติม" width="640">
+<img src="../../slides/img/steps9/s04/total-1.webp" alt="เลข 1 บรรทัด pass เลข 2 บรรทัด draw เลข 3 บรรทัด lcd.print เลข 4 บรรทัดว่างใต้ gate" width="720">
 
-     กรอบแดงคือบรรทัดว่างในไฟล์ที่เติมโค้ดไฟ LED
+5. ใน **BENTO IDE** (จ) ใต้บรรทัด 94 เติมฟังก์ชัน `show_leds()` (โค้ด จ)
+6. ใน **BENTO IDE** (ฉ) ใต้บรรทัด 45 เติม `LED_OK, LED_WARN, LED_ALERT = 1, 2, 0`
+7. ใน **BENTO IDE** (ช) บรรทัด 19 เติม `, gpio` ท้ายบรรทัด
+8. ใน **BENTO IDE** แก้ `WANT` (เดิมบรรทัด 29–30) เป็นโมเดลที่ตรงหน้างาน คงไว้สองบรรทัด
 
-  2. แก้ข้อความใน `action()` (ลำดับ ค และ ง) ว่า "ไม่แน่ใจ" ที่หน้างานของเราต้องทำอะไร เช่น "เงียบ" "ให้คนไปดู" หรือ "เตือน"
+<img src="../../slides/img/steps9/s04/total-2.webp" alt="เลข 5 บรรทัดว่างใต้ read_result เลข 6 บรรทัด WORD_COL เลข 7 บรรทัด import เลข 8 บรรทัด WANT" width="720">
 
-     <img src="../../slides/img/dots/s04/gate-k.webp" alt="คำตอบของ AI และค่า K N บนจอ" width="472">
+9. ใน **BENTO IDE** แก้ข้อความใน `action()` ว่า "ไม่แน่ใจ" ที่หน้างานต้องทำอะไร
+10. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
+11. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
+12. ใน **BENTO IDE** รอ **Upload Successful** แล้วกด **OK**
 
-     ① `K, N = 3, 5` ท้ายบรรทัดบนจอ ② `lbl_word.text(WORD[verdict])` คำเดียวกับที่ `action(verdict)` ของเราจะรับไป
+<img src="../../slides/img/steps9/s04/total-3.webp" alt="เลข 9 ตำแหน่งฟังก์ชัน action เลข 10 ปุ่ม Program to Device เลข 11 ปุ่ม Replace เลข 12 ปุ่ม OK ใต้ Upload Successful" width="720">
 
-  3. เติมไฟ LED 3 แบบ (ลำดับ ก ข จ ฉ ช): ถ้าใช่ ไฟเตือนติด ถ้าไม่แน่ใจ ไฟอีกดวงกะพริบช้า และถ้าไม่ใช่ ไฟดับ
-  4. กด **Program to Device** ดูว่าไม่มี error (บอร์ดมีปัญหา: **Run on Emulator**)
-  5. ทดสอบ 20 ครั้ง (เหตุการณ์จริง 10 ครั้ง ไม่ใช่เหตุการณ์ 10 ครั้ง) แล้วเลือก K, N ที่จะใช้จริง
-  6. คำนวณว่า K, N ที่เลือกทำให้ตอบช้าลงอย่างน้อยกี่ ms
-  7. อ่านบรรทัด JSON ใน **TERMINAL** (ทุก 3 วินาที) แล้วเขียนหนึ่งบรรทัด: "สิ่งที่ออกจากบอร์ดคือ ___ สิ่งที่ไม่ออกคือ ___" ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Run ใหม่ บรรทัดที่ขึ้นทีหลังคือค่าที่ใช้
+13. ที่**บอร์ด** ทดสอบ 20 ครั้ง (เหตุการณ์จริง 10 ไม่ใช่เหตุการณ์ 10) ดูไฟ 3 แบบ แล้วตัดสินว่าจะใช้ K, N เท่าไร
+14. ที่**จอ** คำนวณว่า K, N ที่จะใช้ทำให้ตอบช้าลงอย่างน้อยกี่ ms (K × `POLL_MS`)
+15. ที่**จอ** อ่านแถว **ออกจากบอร์ด:** แล้วเขียน "สิ่งที่ออกจากบอร์ดคือ ___ สิ่งที่ไม่ออกคือ ___"
+
+<img src="../../slides/img/steps9/s04/total-4.webp" alt="เลข 13 ช่องคำตอบของ AI เลข 14 บรรทัด K และ N เลข 15 แถวออกจากบอร์ด" width="720">
+
+<img src="../../slides/img/dots/s04/gate-k.webp" alt="A K, N = 3, 5 ท้ายบรรทัดบนจอ B lbl_word.text(WORD[verdict]) คำเดียวกับที่ action(verdict) ของเราจะรับไป" width="472">
+
+A `K, N = 3, 5` ท้ายบรรทัดบนจอ B `lbl_word.text(WORD[verdict])` คำเดียวกับที่ `action(verdict)` ของเราจะรับไป
+
 - **ควรเห็น:** ไฟ 3 แบบบนบอร์ดแสดง 3 คำตอบ และ Emulator ไม่ขึ้น error
 - **ผ่านเมื่อ:** ครบ 4 อย่าง ① ไฟแสดง 3 คำตอบถูก (ดูบนบอร์ดเมื่อพร้อม) ② ตาราง 20 ครั้งมีเลขที่เห็นจริง ③ เลือก K, N พร้อมเหตุผลและเวลาที่ช้าลง 1 ประโยค ④ บรรทัดความเป็นส่วนตัวตรงกับ `summary()` ในโค้ด
 - **บอร์ดมีปัญหา:** ทำข้อ 1 ถึง 4, 6 และ 7 บน Emulator ผลเป็นผลจำลอง เขียนกำกับ "จำลอง" ไฟ LED ดูได้เมื่อมีบอร์ด
@@ -348,7 +606,6 @@
 - [ ] **งานรวม:** บอกได้ว่า "ไม่แน่ใจ" ที่หน้างานตัวเองทำอะไร และชี้ใน `ai_payload()` หรือ `summary()` ว่าออกจากบอร์ดแค่คลาสกับคะแนน
 
 <img src="../../slides/img/dots/s04/gate-screen.webp" alt="จอประตูความมั่นใจที่โค้ชใช้ตรวจ" width="472">
-
 
 **แฟ้มหลักฐาน 3 ชิ้น:** ภาพจอ (Emulator หรือบอร์ด) ที่ขึ้นคำตอบสามทาง, บรรทัดที่แก้, คำอธิบาย 2 บรรทัดว่าแก้ทำไม
 
@@ -364,13 +621,13 @@
 - **เป้า:** เห็นว่าผล AI ในบอร์ดเข้าไปอยู่ในการตัดสินของหน้างานอย่างไร
 - **ทำ:** ในตัวอย่างของกลุ่ม หาฟังก์ชันที่ขึ้นต้นด้วย `on_ai_` ในแผง **OUTLINE** ถ้ามี อ่านว่าผล AI แบบไหนทำให้เตือน เช่นใน `hmi-farm-scene-mid` (ของ Dev Kit ค้นบน Eva Kit ไม่เจอ เปิดอ่านด้วยลิงก์ใน Emulator) ฟังก์ชัน `on_ai_pump_advisory()` เตือนเมื่อโมเดล `pump_health` ตอบ `Anomaly` และความมั่นใจถึงเกณฑ์ `PUMP_PCT` ซึ่งเป็นคำตอบของภารกิจ **AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง** ถ้าไม่มี เขียนว่าโมเดลของวันนี้ช่วยภารกิจของฉันตรงไหน และประตูความมั่นใจควรตั้งเท่าไร วิธีทำทีละขั้นและตารางกลุ่มอยู่ในหน้า [สนามของฉัน](../../tracks/MY_SCENE_th.md)
 
-  <img src="../../slides/img/course/myscene-s04-code.webp" alt="BENTO IDE ตัวอย่าง hmi-farm-scene-mid เลข 1 on_ai_pump_advisory ในแผง OUTLINE เลข 2 ตัวฟังก์ชันที่ตรวจ model pump_health class Anomaly และ PUMP_PCT" width="640">
+  <img src="../../slides/img/course/myscene-s04-code.webp" alt="BENTO IDE ตัวอย่าง hmi-farm-scene-mid A on_ai_pump_advisory ในแผง OUTLINE B ตัวฟังก์ชันที่ตรวจ model pump_health class Anomaly และ PUMP_PCT" width="640">
 
-  <img src="../../slides/img/course/myscene-s04-mission.webp" alt="BENTO Scene ฟาร์มผัก แท็บภารกิจ เลข 1 ภารกิจ AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง เริ่มด้วย ปั๊มบูสเตอร์เกิดคาวิเทชัน 2 ข้อ" width="640">
+  <img src="../../slides/img/course/myscene-s04-mission.webp" alt="BENTO Scene ฟาร์มผัก แท็บภารกิจ A ภารกิจ AI เตือนว่าปั๊มผิดปกติ แต่ไม่หยุดปั๊มเอง เริ่มด้วย ปั๊มบูสเตอร์เกิดคาวิเทชัน 2 ข้อ" width="640">
 
   <img src="../../slides/img/dots/s04/myscene-mission.webp" alt="แถวภารกิจ AI เตือนปั๊มผิดปกติ" width="640">
 
-  *ภาพจาก BENTO IDE และ BENTO Scene 0.6.9 ฟาร์มผัก ① ฟังก์ชันใน OUTLINE ② เงื่อนไขของผล AI และในแท็บภารกิจ ① ภารกิจที่ฟังก์ชันนี้ตอบ*
+  *ภาพจาก BENTO IDE และ BENTO Scene 0.6.9 ฟาร์มผัก A ฟังก์ชันใน OUTLINE B เงื่อนไขของผล AI และในแท็บภารกิจ A ภารกิจที่ฟังก์ชันนี้ตอบ*
 
 - **ผ่านเมื่อ:** คำอธิบาย 3 ประโยค เชื่อมผล AI กับภารกิจ และค่าความมั่นใจที่เลือก
 - **ทางแยก AI หรือ IoT:** เขียน 1 บรรทัดว่าภารกิจของฉันใช้ AI ในบอร์ด หรือส่งค่าออกเน็ต (คาบ 5 [`aiot-s10-03-connect-and-publish`](https://ide.bentoedge.com/?example=aiot-s10-03-connect-and-publish)) คาบ 13 ผล AI ของวันนี้จะเป็น 1 ใน 4 ชิ้นของ MVP
