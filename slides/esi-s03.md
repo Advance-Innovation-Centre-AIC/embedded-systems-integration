@@ -1977,6 +1977,8 @@ C `ALERT_LIMIT = 15.0` → เส้นแดง ALERT 15.0 (ภาพ C)
 </div>
 </div>
 
+<div class="tip" style="font-size:.64em"><b>จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน 1 ครั้งต่อเบราว์เซอร์</b> (ขั้นพร้อมภาพ: <a href="esi-s02.html#45">คาบ 2</a>)</div>
+
 ---
 
 ## กิจกรรม 4 (ต่อ) ภารกิจ My Room: จับคู่ IDE กับ Scene

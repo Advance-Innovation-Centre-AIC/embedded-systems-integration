@@ -388,7 +388,76 @@
 
 **ควรเห็น** ป้าย **LIVE** บนจอจำลอง และแผง **ต่อบอร์ด** ของ Scene ขึ้นบอร์ด `bento-energy-basic` ว่า **ต่ออยู่**
 
-**ถ้าไม่เห็นแบบนี้:** ยังเป็น **SIM** แปลว่ายังไม่ได้กด Allow หรือเลือกไม่ครบบรรทัด 1–6 ก่อนวาง ขั้นเต็มอยู่ในหน้า [ผสมจริง + จำลอง](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md)
+**ถ้าไม่เห็นแบบนี้:** ยังเป็น **SIM** แปลว่ายังไม่ได้กด Allow หรือเลือกไม่ครบบรรทัด 1–6 ก่อนวาง ขั้นเต็มอยู่ในหน้า [ผสมจริง + จำลอง](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md) · TERMINAL ขึ้น `rc=5`: Scene ตั้งรหัสลับไว้ ดูหัวข้อ "ถ้า Scene ไม่รับ Emulator" ด้านล่าง
+
+#### ดูเฉพาะข้อความของบอร์ด: กรองหัวข้อ
+
+**1.** ใน **BENTO Scene** แถบบน กด **แผงช่าง** (แผงล่างขึ้นอยู่แล้ว ข้ามขั้นนี้)
+
+<img src="../../slides/img/steps9/s02a4/f1.webp" alt="เลข 1" width="520">
+
+**2.** ใน **BENTO Scene** แผง **ข้อความ MQTT** กดแท็บ **ค่าล่าสุดต่อหัวข้อ**
+
+<img src="../../slides/img/steps9/s02a4/f2.webp" alt="เลข 2" width="520">
+
+**3.** ใน **BENTO Scene** ช่อง **กรองหัวข้อ** พิมพ์ `energy/gateway/status` แล้ว Enter
+
+<img src="../../slides/img/steps9/s02a4/f3.webp" alt="เลข 3" width="520">
+
+<img src="../../slides/img/steps9/s02a4/f4.webp" alt="A แถวเดียวจากบอร์ด" width="720">
+
+**ควรเห็น:** เหลือแถวเดียว (A) ที่มา = **บอร์ด** ช่อง **ข้อมูล** มี `"board": "bento-energy-basic"` · เอาตัวกรองออก: **ล้างทั้งหมด** · ไม่เห็นช่อง ข้อมูล: กดปุ่ม **−** ของรายการ **ทั้งหมด** ฝั่งซ้าย
+
+#### ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE ครั้งเดียว
+
+**ถ้าเห็นแบบนี้:** Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: IDE ต้องส่งรหัสเข้าร่วมหรือชื่อผู้ใช้และรหัสผ่านมาด้วย Scene ไม่รับหน้า IDE ที่ไม่มีรหัสเมื่อแชร์ในเครือข่าย" หรือจอ Emulator ค้าง `SIM NO BROKER` และ TERMINAL ขึ้น `CONNACK refused rc=5`
+
+Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น **เครื่องนี้เท่านั้น** ก็ยังไม่รับ · จับคู่ 1 ครั้งต่อเบราว์เซอร์ (เปลี่ยนระบบใน Scene แล้วถูกปฏิเสธอีก ให้จับคู่ใหม่)
+
+**1.** ใน **BENTO Scene** ใต้แถบบน กดป้าย **ตั้งรหัสแล้ว** (หรือ **แชร์แล้ว**)
+
+<img src="../../slides/img/steps9/pair/p01.webp" alt="เลข 1 ป้าย เครื่องนี้เท่านั้น ตั้งรหัสแล้ว" width="480">
+
+**2.** ใน **BENTO Scene** หน้าต่าง **แชร์และจับคู่** กด **จับคู่ BENTO IDE**
+
+<img src="../../slides/img/steps9/pair/p02.webp" alt="เลข 2 ปุ่ม จับคู่ BENTO IDE" width="480">
+
+**3.** ใน **BENTO Scene** ดูรหัส 9 ตัว เปิดหน้าต่างนี้ค้างไว้
+
+<img src="../../slides/img/steps9/pair/p03.webp" alt="เลข 3 รหัส 9 ตัว ปิดทึบ" width="480">
+
+**4.** ใน **BENTO IDE** แถบเครื่องมือ กด **BENTO Scene**
+
+<img src="../../slides/img/steps9/pair/p04.webp" alt="เลข 4 ปุ่ม BENTO Scene" width="480">
+
+**5.** ใน **BENTO IDE** กด **ใช้ 127.0.0.1**
+
+<img src="../../slides/img/steps9/pair/p05.webp" alt="เลข 5 ปุ่ม ใช้ 127.0.0.1" width="480">
+
+**6.** ใน **BENTO IDE** ช่อง **รหัส 9 ตัว** พิมพ์รหัสจากข้อ 3
+
+<img src="../../slides/img/steps9/pair/p06.webp" alt="เลข 6 ช่องรหัส 9 ตัว" width="480">
+
+**7.** ใน **BENTO IDE** กด **จับคู่ · Pair**
+
+<img src="../../slides/img/steps9/pair/p07.webp" alt="เลข 7 ปุ่ม จับคู่ Pair" width="480">
+
+**8.** ใน **BENTO IDE** เมื่อขึ้น **จับคู่กับ … แล้ว** กด **ปิด · Close**
+
+<img src="../../slides/img/steps9/pair/p08.webp" alt="เลข 8 ปุ่ม ปิด Close" width="480">
+
+**9.** ใน **BENTO IDE** หัวแผง Emulator กด **■ Stop**
+
+<img src="../../slides/img/steps9/pair/p09.webp" alt="เลข 9 ปุ่ม Stop" width="480">
+
+**10.** ใน **BENTO IDE** กด **▶ Run on Emulator** <!-- emu-ok: จับคู่ BENTO IDE ใช้กับ Emulator เท่านั้น -->
+
+<img src="../../slides/img/steps9/pair/p10.webp" alt="เลข 10 ปุ่มรันจอจำลอง" width="480">
+
+ถ้า Chrome ขึ้นกล่องขอสิทธิ์ต่อกับเครื่องนี้ กด **Allow** · รหัสใช้ได้ 10 นาที ใช้ครั้งเดียว
+
+**ควรเห็น:** จอ Emulator ขึ้น **LIVE** และแผง **ต่อบอร์ด** ของ Scene ขึ้นบอร์ดว่า **ต่ออยู่**
+
 
 - **ทำ (2) ตัวเลขบนหน้างานมาจากไหน:**
 
@@ -399,6 +468,8 @@
 <img src="../../slides/img/steps9/s02/src-1.webp" alt="เลข 1 ปุ่ม แผงช่าง เลข 2 ตัวกรอง บอร์ด แถวมาจากบอร์ด หัวข้อ energy/gateway/status เลข 3 ตัวกรอง ทั้งหมด แถวจาก Scene มีป้าย จำลอง" width="480">
 
 **ควรเห็น** กด **บอร์ด**: ทุกแถวมาจาก **บอร์ด** หัวข้อเดียว `energy/gateway/status` ทุก 10 วินาที คือรายการเตือนและแบต % ที่ Emulator ส่ง · กด **ทั้งหมด**: แถว **Scene** ป้าย **จำลอง** เช่น `energy/meter/smk1` `energy/ac/ac4/state` คือค่ามิเตอร์และแอร์ที่ Scene สร้างเอง
+
+โค้ดที่ส่ง: `watch()` เรียก `status()` เมื่อรายการเตือนเปลี่ยนหรือครบ 10 วินาที แล้ว `send()` ส่งไป `energy/gateway/status`
 
 **ถ้าไม่เห็นแบบนี้:** ตัวกรอง **บอร์ด** ว่าง รอ 10 วินาที ยังว่าง ดูป้าย **LIVE** บนจอจำลอง
 
@@ -415,6 +486,27 @@
 <img src="../../slides/img/steps9/s02/src-3.webp" alt="อินเวอร์เตอร์ตัดขายไฟ แรงดันที่เสาไฟ 254.0 V และเลข 4 แถบผล ผ่าน" width="720">
 
 **ควรเห็น** แรงดันกริดสูง อินเวอร์เตอร์ตัดขายไฟ บอร์ดรายงาน `grid_overvoltage` ภารกิจขึ้น **ผ่าน** โดยไม่แก้โค้ด (เวลาที่ใช้อาจต่างจากภาพ)
+
+#### โค้ดส่วนไหนทำให้ภารกิจผ่าน
+
+**1.** ใน **BENTO IDE** คลิกในช่องโค้ด
+
+<img src="../../slides/img/steps9/s02a4/c1.webp" alt="เลข 1 ช่องโค้ด" width="520">
+
+**2.** ใน **BENTO IDE** กด ⌘F (Ctrl+F)
+
+<img src="../../slides/img/steps9/s02a4/c2.webp" alt="เลข 2 กล่องค้นหาที่เปิดขึ้น" width="520">
+
+**3.** ใน **BENTO IDE** กล่องค้นหา พิมพ์ `def on_overvoltage` แล้ว Enter
+
+<img src="../../slides/img/steps9/s02a4/c3.webp" alt="เลข 3 กล่องค้นหา" width="520">
+
+**4.** ใน **BENTO IDE** อ่าน 2 บรรทัดใต้ชื่อฟังก์ชัน (ปิดกล่องค้นหาด้วย Esc)
+
+<img src="../../slides/img/steps9/s02a4/c4.webp" alt="เลข 4 สองบรรทัดใน on_overvoltage" width="520">
+
+**สายโซ่ของภารกิจนี้:** `on_overvoltage()` จดว่าอินเวอร์เตอร์ตัด หรือแรงดันเกิน 253 V → `alarms()` ใส่ชื่อ `grid_overvoltage` → `status()` เรียก `send()` → หัวข้อ `energy/gateway/status` → ภารกิจใน Scene ขึ้น **ผ่าน**
+
 
 | ผล | แปลว่า |
 |---|---|
@@ -493,6 +585,8 @@
 <img src="../../slides/img/steps/s10/rb-09.webp" alt="เลข 9 ปุ่ม ตั้งรหัสลับและล็อกเลย" width="560">
 
 - **ควรเห็น:** กล่อง แชร์ในเครือข่ายนี้เลยไหม
+
+> **จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน 1 ครั้งต่อเบราว์เซอร์** (เมื่อ Scene ไม่รับ ดูหัวข้อ "ถ้า Scene ไม่รับ Emulator")
 
 **10.** ใน **BENTO Scene** กล่องกลางจอ กด **แชร์ตอนนี้**
 
@@ -605,6 +699,14 @@ mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")
 ```
 
 **รหัสจากข้อ 17** = ตัวอักษรใหญ่ในกล่อง จับคู่บอร์ด ของ Scene (พิมพ์เอง · รุ่น 0.7.5 ขึ้นไปมีปุ่มคัดลอกด้วย) · **IP เครื่อง Scene** = แผง **ต่อบอร์ด** ช่อง **IP เครื่องนี้**
+
+<img src="../../slides/img/steps9/pair/a-code.webp" alt="A รหัส 9 ตัว ปิดทึบ" width="420">
+
+**A** = รหัส 9 ตัวนี้ → ใส่แทน **รหัสจากข้อ 17**
+
+<img src="../../slides/img/steps9/pair/b-ip.webp" alt="B ช่อง IP เครื่องนี้ ปิดทึบ" width="300">
+
+**B** = ใส่แทน **IP เครื่อง Scene**
 
 <img src="../../slides/img/steps/s10/rb-28.webp" alt="เลข 28 ช่องพิมพ์คำสั่ง mqtt.pair ปิดรหัสและ IP" width="560">
 
@@ -739,6 +841,14 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 ```
 
 **รหัสจากข้อ 17** = ตัวอักษรใหญ่ในกล่อง จับคู่บอร์ด ของ Scene (ข้อ 17 ของบล็อกต่อบอร์ดจริง พิมพ์เอง) · **IP เครื่อง Scene** = แผง **ต่อบอร์ด** ช่อง **IP เครื่องนี้**
+
+<img src="../../slides/img/steps9/pair/a-code.webp" alt="A รหัส 9 ตัว ปิดทึบ" width="420">
+
+**A** = รหัส 9 ตัวนี้ → ใส่แทน **รหัสจากข้อ 17**
+
+<img src="../../slides/img/steps9/pair/b-ip.webp" alt="B ช่อง IP เครื่องนี้ ปิดทึบ" width="300">
+
+**B** = ใส่แทน **IP เครื่อง Scene**
 
 <img src="../../slides/img/steps9/s02/rtn-05.webp" alt="เลข 5 ภาพจุดที่ทำในข้อ 5" width="560">
 

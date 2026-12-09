@@ -1068,7 +1068,106 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น <b>SIM</b> แปลว่ายังไม่ได้กด Allow หรือเลือกไม่ครบบรรทัด 1–6 ก่อนวาง ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a></div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น <b>SIM</b> แปลว่ายังไม่ได้กด Allow หรือเลือกไม่ครบบรรทัด 1–6 ก่อนวาง ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> · TERMINAL ขึ้น <code>rc=5</code>: Scene ตั้งรหัสลับไว้ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ถัดจากหน้ากรองหัวข้อ</div>
+
+---
+
+
+## กิจกรรม 4 (1/3) ดูเฉพาะข้อความของบอร์ด: กรองหัวข้อ
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02a4/f1.webp" alt="เลข 1 ปุ่ม แผงช่าง" style="max-height:130px"></div>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>แผงช่าง</b> (แผงล่างขึ้นอยู่แล้ว ข้ามขั้นนี้)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02a4/f2.webp" alt="เลข 2 แท็บ ค่าล่าสุดต่อหัวข้อ" style="max-height:130px"></div>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO Scene</b> แผง <b>ข้อความ MQTT</b> กดแท็บ <b>ค่าล่าสุดต่อหัวข้อ</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02a4/f3.webp" alt="เลข 3 ช่อง กรองหัวข้อ" style="max-height:130px"></div>
+<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>กรองหัวข้อ</b> พิมพ์ <code>energy/gateway/status</code> แล้ว Enter</span></li></ol>
+</div>
+</div>
+<div class="shot"><img src="img/steps9/s02a4/f4.webp" alt="A แถวเดียว ที่มา บอร์ด ข้อมูลมี board bento-energy-basic" style="max-height:170px"></div>
+<div class="play" style="display:block"><div class="see" style="font-size:.7em"><b>ควรเห็น</b> เหลือแถวเดียว (A) ที่มา = <b>บอร์ด</b> ช่อง <b>ข้อมูล</b> มี <code>"board": "bento-energy-basic"</code> · เอาตัวกรองออก: <b>ล้างทั้งหมด</b></div></div>
+<div class="tip" style="font-size:.64em">ไม่เห็นช่อง ข้อมูล: กดปุ่ม <b>−</b> ของรายการ <b>ทั้งหมด</b> ฝั่งซ้าย ช่องที่เน้นดูจะกว้างขึ้น</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.5 ต่อกับ BENTO Emulator</div>
+
+---
+
+
+## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE ครั้งเดียว
+
+<div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: IDE ต้องส่งรหัสเข้าร่วมหรือชื่อผู้ใช้และรหัสผ่านมาด้วย Scene ไม่รับหน้า IDE ที่ไม่มีรหัสเมื่อแชร์ในเครือข่าย" หรือจอ Emulator ค้าง <code>SIM NO BROKER</code> และ TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
+<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · จับคู่ 1 ครั้งต่อเบราว์เซอร์ (เปลี่ยนระบบใน Scene แล้วถูกปฏิเสธอีก ให้จับคู่ใหม่)</div>
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/pair/p01.webp" alt="เลข 1 ป้าย เครื่องนี้เท่านั้น ตั้งรหัสแล้ว" style="max-height:190px"></div>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO Scene</b> ใต้แถบบน กดป้าย <b>ตั้งรหัสแล้ว</b> (หรือ <b>แชร์แล้ว</b>)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/pair/p02.webp" alt="เลข 2 ปุ่ม จับคู่ BENTO IDE" style="max-height:190px"></div>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO Scene</b> หน้าต่าง <b>แชร์และจับคู่</b> กด <b>จับคู่ BENTO IDE</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/pair/p03.webp" alt="เลข 3 รหัส 9 ตัว ปิดทึบ" style="max-height:190px"></div>
+<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO Scene</b> ดูรหัส 9 ตัว เปิดหน้าต่างนี้ค้างไว้</span></li></ol>
+</div>
+</div>
+<div class="credit">ภาพจากการลองจริง BENTO Scene 0.7.5 กับ BENTO IDE กล่องเทา = รหัสที่ปิดไว้</div>
+
+---
+
+
+## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE ครั้งเดียว (ต่อ)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/pair/p04.webp" alt="เลข 4 ปุ่ม BENTO Scene" style="max-height:150px"></div>
+<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>BENTO Scene</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/pair/p05.webp" alt="เลข 5 ปุ่ม ใช้ 127.0.0.1" style="max-height:150px"></div>
+<ol class="steps" style="counter-reset:st 4"><li><span>ใน <b>BENTO IDE</b> กด <b>ใช้ 127.0.0.1</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/pair/p06.webp" alt="เลข 6 ช่องรหัส 9 ตัว" style="max-height:150px"></div>
+<ol class="steps" style="counter-reset:st 5"><li><span>ใน <b>BENTO IDE</b> ช่อง <b>รหัส 9 ตัว</b> พิมพ์รหัสจากข้อ 3</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/pair/p07.webp" alt="เลข 7 ปุ่ม จับคู่ Pair" style="max-height:150px"></div>
+<ol class="steps" style="counter-reset:st 6"><li><span>ใน <b>BENTO IDE</b> กด <b>จับคู่ · Pair</b></span></li></ol>
+</div>
+</div>
+<div class="tip" style="font-size:.66em">ถ้า Chrome ขึ้นกล่องขอสิทธิ์ต่อกับเครื่องนี้ กด <b>Allow</b> · รหัสใช้ได้ 10 นาที ใช้ครั้งเดียว</div>
+<div class="credit">ภาพจากการลองจริง BENTO Scene 0.7.5 กับ BENTO IDE กล่องเทา = รหัสที่ปิดไว้</div>
+
+---
+
+
+## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE ครั้งเดียว (ต่อ 2)
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/pair/p08.webp" alt="เลข 8 ปุ่ม ปิด Close" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 7"><li><span>ใน <b>BENTO IDE</b> เมื่อขึ้น <b>จับคู่กับ … แล้ว</b> กด <b>ปิด · Close</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/pair/p09.webp" alt="เลข 9 ปุ่ม Stop" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 8"><li><span>ใน <b>BENTO IDE</b> หัวแผง Emulator กด <b>■ Stop</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/pair/p10.webp" alt="เลข 10 ปุ่ม Run on Emulator" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 9"><li><span>ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b></span></li></ol>
+</div>
+</div>
+<!-- emu-ok: จับคู่ BENTO IDE ใช้กับ Emulator เท่านั้น -->
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> จอ Emulator ขึ้น <b>LIVE</b> และแผง <b>ต่อบอร์ด</b> ของ Scene ขึ้นบอร์ดว่า <b>ต่ออยู่</b></div></div>
+<div class="credit">ภาพจากการลองจริง BENTO Scene 0.7.5 กับ BENTO IDE กล่องเทา = รหัสที่ปิดไว้</div>
 
 ---
 
@@ -1085,7 +1184,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <li><span>ใน <b>BENTO Scene</b> แผง <b>ข้อความ MQTT</b> ด้านล่าง กดตัวกรอง <b>บอร์ด</b></span></li>
 <li><span>ใน <b>BENTO Scene</b> กดตัวกรอง <b>ทั้งหมด</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> กด <b>บอร์ด</b>: ทุกแถวมาจาก <b>บอร์ด</b> หัวข้อเดียว <code>energy/gateway/status</code> ทุก 10 วินาที คือรายการเตือนและแบต % ที่ Emulator ส่ง<br>กด <b>ทั้งหมด</b>: แถว <b>Scene</b> ป้าย <b>จำลอง</b> เช่น <code>energy/meter/smk1</code> <code>energy/ac/ac4/state</code> คือค่ามิเตอร์และแอร์ที่ Scene สร้างเอง</div>
+<div class="see"><b>ควรเห็น</b> กด <b>บอร์ด</b>: ทุกแถวมาจาก <b>บอร์ด</b> หัวข้อเดียว <code>energy/gateway/status</code> ทุก 10 วินาที คือรายการเตือนและแบต % ที่ Emulator ส่ง<br>กด <b>ทั้งหมด</b>: แถว <b>Scene</b> ป้าย <b>จำลอง</b> เช่น <code>energy/meter/smk1</code> <code>energy/ac/ac4/state</code> คือค่ามิเตอร์และแอร์ที่ Scene สร้างเอง<br>โค้ดที่ส่ง: <code>watch()</code> เรียก <code>status()</code> เมื่อรายการเตือนเปลี่ยนหรือครบ 10 วินาที แล้ว <code>send()</code> ส่งไป <code>energy/gateway/status</code></div>
 </div>
 </div>
 
@@ -1128,6 +1227,32 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น <b>ยังตัดสินไม่ได้</b> มีการแตะหรือรีเซ็ตระหว่างตรวจ กด <b>ตรวจอีกครั้ง</b></div>
+
+---
+
+
+## กิจกรรม 4 (3/3) โค้ดส่วนไหนทำให้ภารกิจผ่าน
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:12px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02a4/c1.webp" alt="เลข 1 ช่องโค้ด" style="max-height:120px"></div>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO IDE</b> คลิกในช่องโค้ด</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02a4/c2.webp" alt="เลข 2 กล่องค้นหาที่เปิดขึ้น" style="max-height:120px"></div>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO IDE</b> กด ⌘F (Ctrl+F)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02a4/c3.webp" alt="เลข 3 กล่องค้นหา" style="max-height:120px"></div>
+<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO IDE</b> กล่องค้นหา พิมพ์ <code>def on_overvoltage</code> แล้ว Enter</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02a4/c4.webp" alt="เลข 4 สองบรรทัดใน on_overvoltage" style="max-height:120px"></div>
+<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO IDE</b> อ่าน 2 บรรทัดใต้ชื่อฟังก์ชัน (ปิดกล่องค้นหาด้วย Esc)</span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see" style="font-size:.7em"><b>สายโซ่ของภารกิจนี้</b> <code>on_overvoltage()</code> จดว่าอินเวอร์เตอร์ตัด หรือแรงดันเกิน 253 V → <code>alarms()</code> ใส่ชื่อ <code>grid_overvoltage</code> → <code>status()</code> เรียก <code>send()</code> → หัวข้อ <code>energy/gateway/status</code> → ภารกิจใน Scene ขึ้น <b>ผ่าน</b></div></div>
+<div class="credit">ภาพจาก BENTO IDE ตัวอย่าง Smart HMI บ้านโซลาร์ เลขบรรทัดของคุณอาจต่างเล็กน้อย</div>
 
 ---
 
@@ -1225,6 +1350,8 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่อง แชร์ในเครือข่ายนี้เลยไหม</div></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.4 (ภาพ 9 จากการลองจริงบน Eva Kit) กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+<div class="tip" style="font-size:.64em"><b>จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน 1 ครั้งต่อเบราว์เซอร์</b> (เมื่อ Scene ไม่รับ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ในกิจกรรม 4)</div>
 
 ---
 
@@ -1391,15 +1518,18 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 ## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ง: บอร์ดใส่รหัส (ต่อ 2)
 
 <pre style="font-size:1.05em;line-height:1.45;margin:.25em 0;padding:.45em .9em"><code>mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")</code></pre>
-<div class="tip" style="font-size:.66em"><b>รหัสจากข้อ 17</b> = ตัวอักษรใหญ่ในกล่อง จับคู่บอร์ด ของ Scene (พิมพ์เอง · รุ่น 0.7.5 ขึ้นไปมีปุ่มคัดลอกด้วย) · <b>IP เครื่อง Scene</b> = แผง <b>ต่อบอร์ด</b> ช่อง <b>IP เครื่องนี้</b></div>
+<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:.15em 0;align-items:start">
+<figure style="margin:0;text-align:center"><img src="img/steps9/pair/a-code.webp" alt="A รหัส 9 ตัวในกล่อง จับคู่บอร์ด ของ Scene ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>A</b> = รหัส 9 ตัวนี้ → ใส่แทน <b>รหัสจากข้อ 17</b> (พิมพ์เอง)</figcaption></figure>
+<figure style="margin:0;text-align:center"><img src="img/steps9/pair/b-ip.webp" alt="B ช่อง IP เครื่องนี้ ในแผง ต่อบอร์ด ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>B</b> = ใส่แทน <b>IP เครื่อง Scene</b></figcaption></figure>
+</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-28.webp" alt="เลข 28 ช่องพิมพ์คำสั่ง mqtt.pair ปิดรหัสและ IP" style="max-height:170px"></div>
+<div class="shot"><img src="img/steps/s10/rb-28.webp" alt="เลข 28 ช่องพิมพ์คำสั่ง mqtt.pair ปิดรหัสและ IP" style="max-height:100px"></div>
 <ol class="steps" style="counter-reset:st 27"><li><span>ใน <b>BENTO IDE</b> ช่องเดิม พิมพ์บรรทัดในกล่องโค้ด แล้ว Enter</span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps/s10/rb-pair-result.webp" alt="TERMINAL ขึ้น PAIR paired as bento-eva-board ปิด IP และรหัส" style="max-height:150px"></div>
+<div class="shot"><img src="img/steps/s10/rb-pair-result.webp" alt="TERMINAL ขึ้น PAIR paired as bento-eva-board ปิด IP และรหัส" style="max-height:100px"></div>
 <div class="see" style="font-size:.66em"><b>ควรเห็น</b> Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม ภายใน 2 นาที หลังข้อ 29 TERMINAL ขึ้น <code>[PAIR] paired as 'bento-eva-board'</code></div>
 </div>
 </div>
@@ -1577,8 +1707,11 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play" style="display:block"><ol class="steps" style="counter-reset:st 4"><li><span>ใน <b>BENTO IDE</b> ช่องโค้ด พิมพ์ 2 บรรทัดในกล่องโค้ดทับ</span></li></ol></div>
 <pre style="font-size:1.05em;line-height:1.5;margin:.25em 0;padding:.5em .9em"><code>import mqtt
 print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))</code></pre>
-<div class="tip" style="font-size:.66em"><b>รหัสจากข้อ 17</b> = ตัวอักษรใหญ่ในกล่อง จับคู่บอร์ด ของ Scene (ข้อ 17 ของบล็อกต่อบอร์ดจริง พิมพ์เอง) · <b>IP เครื่อง Scene</b> = แผง <b>ต่อบอร์ด</b> ช่อง <b>IP เครื่องนี้</b></div>
-<div class="shot"><img src="img/steps9/s02/rtn-05.webp" alt="เลข 5 ภาพจุดที่ทำในข้อ 5" style="max-height:200px"></div>
+<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:.15em 0;align-items:start">
+<figure style="margin:0;text-align:center"><img src="img/steps9/pair/a-code.webp" alt="A รหัส 9 ตัวในกล่อง จับคู่บอร์ด ของ Scene ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>A</b> = รหัส 9 ตัวนี้ → ใส่แทน <b>รหัสจากข้อ 17</b> (พิมพ์เอง)</figcaption></figure>
+<figure style="margin:0;text-align:center"><img src="img/steps9/pair/b-ip.webp" alt="B ช่อง IP เครื่องนี้ ในแผง ต่อบอร์ด ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>B</b> = ใส่แทน <b>IP เครื่อง Scene</b></figcaption></figure>
+</div>
+<div class="shot"><img src="img/steps9/s02/rtn-05.webp" alt="เลข 5 ภาพจุดที่ทำในข้อ 5" style="max-height:100px"></div>
 <div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> ช่องโค้ดเหลือ 2 บรรทัด มีรหัสและ IP ของคุณแทนข้อความไทย</div></div>
 <div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 

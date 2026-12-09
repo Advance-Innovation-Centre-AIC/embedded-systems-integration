@@ -334,7 +334,7 @@ gpio.led(1).on()
 
 **10.** ใน <b>BENTO IDE</b> เหนือช่องโค้ด กด <b>Run on Emulator</b> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
-<img src="../../slides/img/steps/s11/s11-r5-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator" width="720"> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
+<img src="../../slides/img/steps/s11/s11-r5-st-eva-10.webp" alt="เลข 10 ปุ่มรันจอจำลอง" width="720"> <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
 *เลข 10: ปุ่ม Run on Emulator* <!-- emu-ok: โหมดที่ Emulator เป็นทางหลัก -->
 
@@ -409,6 +409,56 @@ gpio.led(1).on()
 <img src="../../slides/img/steps/s11/s11-r5-real-eva-pot91-warning.webp" alt="ซ้าย Emulator Pot 91 จุด A และ warning: 1 จุด B ขวา Scene Knob 91 กับสามเหลี่ยมเตือน จุด C" width="720">
 
 *ภาพจาก BENTO Emulator (ซ้าย) และ Scene (ขวา): A Pot 91 B **warning: 1** C สามเหลี่ยมเตือนบนชิ้น*
+
+#### ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE ครั้งเดียว
+
+**ถ้าเห็นแบบนี้:** Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: IDE ต้องส่งรหัสเข้าร่วมหรือชื่อผู้ใช้และรหัสผ่านมาด้วย Scene ไม่รับหน้า IDE ที่ไม่มีรหัสเมื่อแชร์ในเครือข่าย" หรือจอ Emulator ค้าง `SIM NO BROKER` และ TERMINAL ขึ้น `CONNACK refused rc=5`
+
+Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น **เครื่องนี้เท่านั้น** ก็ยังไม่รับ · จับคู่ 1 ครั้งต่อเบราว์เซอร์ (เปลี่ยนระบบใน Scene แล้วถูกปฏิเสธอีก ให้จับคู่ใหม่)
+
+**1.** ใน **BENTO Scene** ใต้แถบบน กดป้าย **ตั้งรหัสแล้ว** (หรือ **แชร์แล้ว**)
+
+<img src="../../slides/img/steps9/pair/p01.webp" alt="เลข 1 ป้าย เครื่องนี้เท่านั้น ตั้งรหัสแล้ว" width="480">
+
+**2.** ใน **BENTO Scene** หน้าต่าง **แชร์และจับคู่** กด **จับคู่ BENTO IDE**
+
+<img src="../../slides/img/steps9/pair/p02.webp" alt="เลข 2 ปุ่ม จับคู่ BENTO IDE" width="480">
+
+**3.** ใน **BENTO Scene** ดูรหัส 9 ตัว เปิดหน้าต่างนี้ค้างไว้
+
+<img src="../../slides/img/steps9/pair/p03.webp" alt="เลข 3 รหัส 9 ตัว ปิดทึบ" width="480">
+
+**4.** ใน **BENTO IDE** แถบเครื่องมือ กด **BENTO Scene**
+
+<img src="../../slides/img/steps9/pair/p04.webp" alt="เลข 4 ปุ่ม BENTO Scene" width="480">
+
+**5.** ใน **BENTO IDE** กด **ใช้ 127.0.0.1**
+
+<img src="../../slides/img/steps9/pair/p05.webp" alt="เลข 5 ปุ่ม ใช้ 127.0.0.1" width="480">
+
+**6.** ใน **BENTO IDE** ช่อง **รหัส 9 ตัว** พิมพ์รหัสจากข้อ 3
+
+<img src="../../slides/img/steps9/pair/p06.webp" alt="เลข 6 ช่องรหัส 9 ตัว" width="480">
+
+**7.** ใน **BENTO IDE** กด **จับคู่ · Pair**
+
+<img src="../../slides/img/steps9/pair/p07.webp" alt="เลข 7 ปุ่ม จับคู่ Pair" width="480">
+
+**8.** ใน **BENTO IDE** เมื่อขึ้น **จับคู่กับ … แล้ว** กด **ปิด · Close**
+
+<img src="../../slides/img/steps9/pair/p08.webp" alt="เลข 8 ปุ่ม ปิด Close" width="480">
+
+**9.** ใน **BENTO IDE** หัวแผง Emulator กด **■ Stop**
+
+<img src="../../slides/img/steps9/pair/p09.webp" alt="เลข 9 ปุ่ม Stop" width="480">
+
+**10.** ใน **BENTO IDE** กด **▶ Run on Emulator** <!-- emu-ok: จับคู่ BENTO IDE ใช้กับ Emulator เท่านั้น -->
+
+<img src="../../slides/img/steps9/pair/p10.webp" alt="เลข 10 ปุ่มรันจอจำลอง" width="480">
+
+ถ้า Chrome ขึ้นกล่องขอสิทธิ์ต่อกับเครื่องนี้ กด **Allow** · รหัสใช้ได้ 10 นาที ใช้ครั้งเดียว
+
+**ควรเห็น:** จอ Emulator ขึ้น **LIVE** และแผง **ต่อบอร์ด** ของ Scene ขึ้นบอร์ดว่า **ต่ออยู่**
 
 #### 6) รันตัวอย่าง reTerminal บน Emulator แล้วกด F1 <!-- emu-ok: Scene mode-1 teaching -->
 
@@ -533,6 +583,8 @@ gpio.led(1).on()
 <img src="../../slides/img/steps/s11/s11-r5-st-rb-05.webp" alt="เลข 5 เลข 6 เลข 7 ช่องรหัสลับ ช่องพิมพ์ซ้ำ ปุ่มตั้งรหัสลับ" width="720">
 
 *เลข 5 เลข 6 เลข 7: ช่องรหัสลับ ช่องพิมพ์ซ้ำ ปุ่มตั้งรหัสลับ*
+
+> **จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน 1 ครั้งต่อเบราว์เซอร์** (เมื่อ Scene ไม่รับ ดูหัวข้อ "ถ้า Scene ไม่รับ Emulator")
 
 **8.** ใน <b>Scene</b> กด <b>แชร์ตอนนี้</b>
 

@@ -554,6 +554,81 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="credit">ภาพจาก Chrome ภาษาอังกฤษ ในภาพช่องยังเป็น Ask ของคุณอาจเป็น Block บางรุ่นชื่อแถวว่า Local network access ถ้า Scene อยู่เครื่องเดียวกันและใช้ <code>127.0.0.1</code> ตั้งแถว <b>Apps on device</b> แบบเดียวกัน</div>
 
 ---
+
+
+## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE ครั้งเดียว
+
+<div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: IDE ต้องส่งรหัสเข้าร่วมหรือชื่อผู้ใช้และรหัสผ่านมาด้วย Scene ไม่รับหน้า IDE ที่ไม่มีรหัสเมื่อแชร์ในเครือข่าย" หรือจอ Emulator ค้าง <code>SIM NO BROKER</code> และ TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
+<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · จับคู่ 1 ครั้งต่อเบราว์เซอร์ (เปลี่ยนระบบใน Scene แล้วถูกปฏิเสธอีก ให้จับคู่ใหม่)</div>
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/pair/p01.webp" alt="เลข 1 ป้าย เครื่องนี้เท่านั้น ตั้งรหัสแล้ว" style="max-height:190px"></div>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO Scene</b> ใต้แถบบน กดป้าย <b>ตั้งรหัสแล้ว</b> (หรือ <b>แชร์แล้ว</b>)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/pair/p02.webp" alt="เลข 2 ปุ่ม จับคู่ BENTO IDE" style="max-height:190px"></div>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO Scene</b> หน้าต่าง <b>แชร์และจับคู่</b> กด <b>จับคู่ BENTO IDE</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/pair/p03.webp" alt="เลข 3 รหัส 9 ตัว ปิดทึบ" style="max-height:190px"></div>
+<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO Scene</b> ดูรหัส 9 ตัว เปิดหน้าต่างนี้ค้างไว้</span></li></ol>
+</div>
+</div>
+<div class="credit">ภาพจากการลองจริง BENTO Scene 0.7.5 กับ BENTO IDE กล่องเทา = รหัสที่ปิดไว้</div>
+
+---
+
+
+## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE ครั้งเดียว (ต่อ)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/pair/p04.webp" alt="เลข 4 ปุ่ม BENTO Scene" style="max-height:150px"></div>
+<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>BENTO Scene</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/pair/p05.webp" alt="เลข 5 ปุ่ม ใช้ 127.0.0.1" style="max-height:150px"></div>
+<ol class="steps" style="counter-reset:st 4"><li><span>ใน <b>BENTO IDE</b> กด <b>ใช้ 127.0.0.1</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/pair/p06.webp" alt="เลข 6 ช่องรหัส 9 ตัว" style="max-height:150px"></div>
+<ol class="steps" style="counter-reset:st 5"><li><span>ใน <b>BENTO IDE</b> ช่อง <b>รหัส 9 ตัว</b> พิมพ์รหัสจากข้อ 3</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/pair/p07.webp" alt="เลข 7 ปุ่ม จับคู่ Pair" style="max-height:150px"></div>
+<ol class="steps" style="counter-reset:st 6"><li><span>ใน <b>BENTO IDE</b> กด <b>จับคู่ · Pair</b></span></li></ol>
+</div>
+</div>
+<div class="tip" style="font-size:.66em">ถ้า Chrome ขึ้นกล่องขอสิทธิ์ต่อกับเครื่องนี้ กด <b>Allow</b> · รหัสใช้ได้ 10 นาที ใช้ครั้งเดียว</div>
+<div class="credit">ภาพจากการลองจริง BENTO Scene 0.7.5 กับ BENTO IDE กล่องเทา = รหัสที่ปิดไว้</div>
+
+---
+
+
+## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE ครั้งเดียว (ต่อ 2)
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/pair/p08.webp" alt="เลข 8 ปุ่ม ปิด Close" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 7"><li><span>ใน <b>BENTO IDE</b> เมื่อขึ้น <b>จับคู่กับ … แล้ว</b> กด <b>ปิด · Close</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/pair/p09.webp" alt="เลข 9 ปุ่ม Stop" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 8"><li><span>ใน <b>BENTO IDE</b> หัวแผง Emulator กด <b>■ Stop</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/pair/p10.webp" alt="เลข 10 ปุ่ม Run on Emulator" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 9"><li><span>ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b></span></li></ol>
+</div>
+</div>
+<!-- emu-ok: จับคู่ BENTO IDE ใช้กับ Emulator เท่านั้น -->
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> จอ Emulator ขึ้น <b>LIVE</b> และแผง <b>ต่อบอร์ด</b> ของ Scene ขึ้นบอร์ดว่า <b>ต่ออยู่</b></div></div>
+<div class="credit">ภาพจากการลองจริง BENTO Scene 0.7.5 กับ BENTO IDE กล่องเทา = รหัสที่ปิดไว้</div>
+
+---
 ## กิจกรรม 1 (3/5) รันตัวอย่าง Eva Kit บน Emulator แล้วหมุนลูกบิด (ต่อ)
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
@@ -682,6 +757,8 @@ Embedded Systems Integration คาบ 11 / 15
 <figure><img src="img/steps/s11/s11-r5-st-rb-05.webp" alt="เลข 5 เลข 6 เลข 7 ช่องรหัสลับ ช่องพิมพ์ซ้ำ ปุ่มตั้งรหัสลับ"><figcaption>เลข 5 เลข 6 เลข 7: ช่องรหัสลับ ช่องพิมพ์ซ้ำ ปุ่มตั้งรหัสลับ</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-rb-08.webp" alt="เลข 8 ปุ่ม แชร์ตอนนี้"><figcaption>เลข 8: ปุ่ม แชร์ตอนนี้</figcaption></figure>
 </div>
+
+<div class="tip" style="font-size:.64em"><b>จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน 1 ครั้งต่อเบราว์เซอร์</b> (เมื่อ Scene ไม่รับ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ในกิจกรรม 1 (3/5))</div>
 
 ---
 

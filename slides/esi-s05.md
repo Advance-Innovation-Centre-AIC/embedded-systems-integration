@@ -1610,6 +1610,8 @@ C `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "�
 </div>
 </div>
 
+<div class="tip" style="font-size:.64em"><b>จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน 1 ครั้งต่อเบราว์เซอร์</b> (ขั้นพร้อมภาพ: <a href="esi-s02.html#45">คาบ 2</a>)</div>
+
 ---
 
 ## งานรวม ขั้น 1: แชร์ Scene ในเครือข่ายของห้อง (ต่อ 2)
