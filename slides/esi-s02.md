@@ -198,6 +198,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 
 ## วันนี้ทำอะไร: เซนเซอร์ของ Eva ขึ้นจอ แล้วต่อเป็นสายโซ่ถึง Scene (ต่อ)
 
+<div class="goal" style="font-size:.66em"><b>วันนี้ในห้อง:</b> กิจกรรม 1–4 (Eva Kit, Emulator + Scene บนโน้ตบุ๊ก, reTerminal จับคู่กับ IDE) · <b>ต่อบอร์ดจริงเข้า Scene ทำต้นคาบ 3 ในห้อง</b> เพราะบอร์ดอยู่ที่ห้อง</div>
 <div class="timeline">
 <div style="flex:10;background:#546e7a"><b>0:00</b>คลิปเพื่อน</div>
 <div style="flex:15;background:#1e88e5"><b>0:10</b>เตรียมสนาม</div>
@@ -553,7 +554,6 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play" style="display:block">
 <div class="think"><b>เทคนิค LVGL</b> <code>ui.screen()</code> เป็นราก พื้นหลัง <code>ui.Panel</code> เต็มจอเป็นชิ้นแรก แล้ว <code>ui.Label</code> ซ้อนทีละชิ้น ตำแหน่ง <code>x y</code> สี <code>color=</code> และขนาด <code>value=</code> คือ style ของแต่ละชิ้น</div>
 </div>
-
 
 ---
 
@@ -1256,920 +1256,6 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ---
 
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ก่อนเริ่ม: โหลด 2 อย่าง
-
-<div class="tip" style="font-size:.7em"><b>สำหรับ Eva Kit (ลองแล้วจริง)</b> ภารกิจยังตัดสินบน Emulator ปุ่ม <b>จับคู่ BENTO IDE</b> ช่วยเฉพาะ Emulator ไม่ใช่บอร์ดจริง โน้ตบุ๊กกับบอร์ดอยู่ Wi-Fi เดียวกัน (บอร์ดยังไม่เคยต่อ Wi-Fi ดู <a href="esi-s05.html">คาบ 5</a>) · มี reTerminal ใช้ขั้นใน <a href="esi-s10.html">คาบ 10</a></div>
-
-<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rbp-1.webp" alt="เลข 1 ชื่อไฟล์ esi-board-live.bentoscene บนหน้า GitHub" style="max-height:170px"></div>
-<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><b>ไฟล์ Scene</b></a></span></li></ol>
-<div style="font-size:.4em;line-height:1.3;word-break:break-all;color:#555;margin:.1em 0">https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene</div>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rbp-2.webp" alt="เลข 2 ใต้ปุ่ม Download raw file" style="max-height:170px"></div>
-<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>Chrome</b> หน้า GitHub กดปุ่ม <b>Download raw file</b> (ลูกศรลง ขวาสุด)</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rbp-3.webp" alt="เลข 3 หน้าต่างตัวอย่าง Eva Kit ส่งค่าจริงขึ้น BENTO Scene" style="max-height:230px"></div>
-<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=esi-eva-board-to-scene" target="_blank"><b>โปรแกรม Eva</b></a> (รอโหลดราว 15 วินาที)</span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ไฟล์ <code>esi-board-live.bentoscene</code> (ราว 17 KB) อยู่ใน Downloads และแท็บ BENTO IDE เปิดหน้าต่างตัวอย่างค้างไว้ (ถ้ามีหน้าข้อตกลง กดยอมรับก่อน)</div></div>
-<div class="credit">ภาพจาก BENTO IDE และ GitHub ถ่ายจริง กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ก: เปิดระบบ แล้วแชร์ในเครือข่าย
-
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rb-open.webp" alt="เลข 1 เมนู เปิด… ใต้ปุ่ม ไฟล์" style="max-height:220px"></div>
-<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO Scene</b> กด <b>⌘O</b> (Windows: <b>Ctrl+O</b>) หรือเมนู <b>ไฟล์</b> › <b>เปิด…</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-02.webp" alt="เลข 2 ปุ่ม Open" style="max-height:220px"></div>
-<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO Scene</b> หน้าต่างเลือกไฟล์ โฟลเดอร์ <b>Downloads</b> เลือก <code>esi-board-live.bentoscene</code> กด <b>Open</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ระบบชื่อ บอร์ดจริงในซีน มีชิ้น Eva Kit และ reTerminal</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ก: เปิดระบบ แล้วแชร์ในเครือข่าย (ต่อ)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-03.webp" alt="เลข 3 ลิงก์ ตั้งค่าความปลอดภัย" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO Scene</b> แผงซ้าย กล่องเหลือง กด <b>ตั้งค่าความปลอดภัย</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-04.webp" alt="เลข 4 แท็บ เครือข่าย" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO Scene</b> หน้าตั้งค่า รายการซ้าย กด <b>เครือข่าย</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> หน้า ความปลอดภัย แล้วหน้า เครือข่าย</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ก: เปิดระบบ แล้วแชร์ในเครือข่าย (ต่อ 2)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-05.webp" alt="เลข 5 ตัวเลือก ทุกเครื่องในเครือข่าย" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 4"><li><span>ใน <b>BENTO Scene</b> หน้าตั้งค่า เลื่อนลง เลือก <b>ทุกเครื่องในเครือข่าย</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-06.webp" alt="เลข 6 ปุ่มบันทึกและเริ่มใหม่" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 5"><li><span>ใน <b>BENTO Scene</b> หน้าตั้งค่า กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ตัวเลือก ทุกเครื่องในเครือข่าย ถูกเลือก แล้วมีกล่องให้ตั้งรหัสลับ</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ก: เปิดระบบ แล้วแชร์ในเครือข่าย (ต่อ 3)
-
-<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-07.webp" alt="เลข 7 ช่องรหัสลับ" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 6"><li><span>ใน <b>BENTO Scene</b> กล่องกลางจอ ช่อง <b>รหัสลับ</b> พิมพ์รหัสลับของเรา (12 ตัวขึ้นไป)</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-08.webp" alt="เลข 8 ช่องพิมพ์ซ้ำ" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 7"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>พิมพ์ซ้ำ</b> พิมพ์รหัสเดิมอีกครั้ง</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-09.webp" alt="เลข 9 ปุ่ม ตั้งรหัสลับและล็อกเลย" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 8"><li><span>ใน <b>BENTO Scene</b> กล่องเดียวกัน กด <b>ตั้งรหัสลับและล็อกเลย</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่อง แชร์ในเครือข่ายนี้เลยไหม</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 (ภาพ 9 จากการลองจริงบน Eva Kit) กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
-<div class="tip" style="font-size:.64em"><b>จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน 1 ครั้งต่อเบราว์เซอร์</b> (เมื่อ Scene ไม่รับ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ในกิจกรรม 4)</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ก: เปิดระบบ แล้วแชร์ในเครือข่าย (ต่อ 4)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-10.webp" alt="เลข 10 ปุ่ม แชร์ตอนนี้" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 9"><li><span>ใน <b>BENTO Scene</b> กล่องกลางจอ กด <b>แชร์ตอนนี้</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-11.webp" alt="เลข 11 ปุ่มปิดหน้าตั้งค่า" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 10"><li><span>ใน <b>BENTO Scene</b> หน้าตั้งค่า มุมขวาบน กด <b>×</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> แถบบนขึ้น แชร์แล้ว · เฉพาะที่จับคู่</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ข: จับคู่บอร์ด
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-12.webp" alt="เลข 12 ป้าย แชร์แล้ว" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 11"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>แชร์แล้ว · เฉพาะที่จับคู่</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-13.webp" alt="เลข 13 ปุ่ม จับคู่บอร์ด" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 12"><li><span>ใน <b>BENTO Scene</b> กล่อง แชร์และจับคู่ กด <b>จับคู่บอร์ด</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่อง จับคู่บอร์ด</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ข: จับคู่บอร์ด (ต่อ)
-
-<div class="warn">บทบาท <b>เกตเวย์</b> ใช้ไม่ได้ Scene จะตัดการเชื่อมต่อบอร์ด</div>
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-14.webp" alt="เลข 14 ช่องชื่อบอร์ด" style="max-height:220px"></div>
-<ol class="steps" style="counter-reset:st 13"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>ชื่อบอร์ด</b> พิมพ์ <code>bento-eva-board</code> (ต้องตรงกับ <code>CLIENT</code> ในโปรแกรม)</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-15.webp" alt="เลข 15 ช่องบทบาทเลือกผู้ควบคุม" style="max-height:220px"></div>
-<ol class="steps" style="counter-reset:st 14"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>บทบาท</b> เลือก <b>ผู้ควบคุม (สั่งงานได้)</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ชื่อ bento-eva-board บทบาท ผู้ควบคุม</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ข: จับคู่บอร์ด (ต่อ 2)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-16.webp" alt="เลข 16 ช่องติ๊กหัวข้อของบอร์ด" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 15"><li><span>ใน <b>BENTO Scene</b> กรอบหัวข้อ ติ๊ก <code>esi/eva1/state</code></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-17.webp" alt="เลข 17 ปุ่ม สร้างรหัส" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 16"><li><span>ใน <b>BENTO Scene</b> มุมล่างของกล่อง กด <b>สร้างรหัส</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> รหัสใช้ครั้งเดียว กับเวลานับถอยหลัง 10 นาที ห้ามถ่ายหรือส่งต่อรหัส</div></div>
-<div class="ifnot" style="font-size:.72em"><b>ถ้าไม่เห็นแบบนี้:</b> หน้าต่างรหัสปิดก่อนพิมพ์รหัสในข้อ 28 เสร็จ (รุ่น 0.7.4 ปิดเมื่อคลิกนอกหน้าต่าง) ให้ทำข้อ 12–17 ใหม่ (กด จับคู่บอร์ด › สร้างรหัส)</div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ค: เปิดโปรแกรมใน BENTO IDE
-
-<div class="tip" style="font-size:.72em">ค้นใน <b>Examples</b> แล้วขึ้น 0 examples แปลว่าเลือกบอร์ดอื่นอยู่ ใช้ลิงก์ในก่อนเริ่มจะเปิดได้เลย</div>
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rbi-18.webp" alt="เลข 18 ปุ่ม Open in Python" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 17"><li><span>ใน <b>BENTO IDE</b> แท็บจากก่อนเริ่ม ข้อ 3 มุมล่างของกล่องตัวอย่าง กด <b>Open in Python</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rbi-19.webp" alt="เลข 19 ปุ่ม Welcome บนแถบบน" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 18"><li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> โค้ดเปิดแล้ว แล้วหน้าเลือกบอร์ดขึ้นมา</div></div>
-<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em">ถ้าขึ้นกล่อง <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b> <img src="img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" style="height:60px;width:auto;vertical-align:middle"></div></div>
-<div class="credit">ภาพจาก BENTO IDE และ GitHub ถ่ายจริง กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ค: เปิดโปรแกรมใน BENTO IDE (ต่อ)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rbi-20.webp" alt="เลข 20 การ์ด PSoC Edge Eval Kit" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 19"><li><span>ใน <b>BENTO IDE</b> หน้าเลือกบอร์ด กดการ์ด <b>PSoC Edge Eval Kit</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rbi-21.webp" alt="เลข 21 ปุ่มปิดหน้าเลือกบอร์ด" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO IDE</b> หน้าเดียวกัน มุมขวาบน กด <b>×</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> การ์ด Eval Kit มีกรอบม่วง แล้วหน้าเลือกบอร์ดปิด</div></div>
-<div class="credit">ภาพจาก BENTO IDE และ GitHub ถ่ายจริง กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ค: เปิดโปรแกรมใน BENTO IDE (ต่อ 2)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rbi-22.webp" alt="เลข 22 ชื่อบอร์ดมุมล่างซ้าย PSoC Edge Eval Kit" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 21"><li><span>ใน <b>BENTO IDE</b> ดูมุมล่างซ้าย ต้องเป็น <b>PSoC Edge Eval Kit</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rbi-23.webp" alt="เลข 23 บรรทัดแรกของโค้ด SCENE_IP" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 22"><li><span>ใน <b>BENTO IDE</b> ดูช่องโค้ด บรรทัด 1 ต้องเป็น <code>SCENE_IP = ""</code></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> บอร์ดเป็น Eva Kit และโค้ดตัวอย่างยังอยู่ครบ</div></div>
-<div class="credit">ภาพจาก BENTO IDE และ GitHub ถ่ายจริง กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ง: บอร์ดใส่รหัส
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-24.webp" alt="เลข 24 ปุ่ม Connect" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 23"><li><span>ใน <b>BENTO IDE</b> เสียบสาย USB แล้วกด <b>Connect</b> มุมขวาบน</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-25.webp" alt="เลข 25 รายการ KitProg3" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 24"><li><span>ใน <b>BENTO IDE</b> หน้าต่างของเบราว์เซอร์ เลือก <b>KitProg3 CMSIS-DAP</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> รายการพอร์ตมี KitProg3 ถูกเลือก</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ง: บอร์ดใส่รหัส (ต่อ)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-26.webp" alt="เลข 26 ปุ่ม Connect ในหน้าต่าง" style="max-height:260px"></div>
-<ol class="steps" style="counter-reset:st 25"><li><span>ใน <b>BENTO IDE</b> หน้าต่างเดียวกัน กด <b>Connect</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-27.webp" alt="เลข 27 ช่องพิมพ์คำสั่ง import mqtt" style="max-height:260px"></div>
-<ol class="steps" style="counter-reset:st 26"><li><span>ใน <b>BENTO IDE</b> ช่องใต้ TERMINAL พิมพ์บรรทัดในกล่องโค้ด แล้ว Enter</span></li></ol>
-<pre style="font-size:1.05em;line-height:1.45;margin:.25em 0;padding:.45em .9em"><code>import mqtt</code></pre>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> TERMINAL ขึ้น <code>Connected to PSoC Edge E84</code> (ยังไม่ขึ้น อย่าเพิ่งทำข้อ 28)</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ง: บอร์ดใส่รหัส (ต่อ 2)
-
-<pre style="font-size:1.05em;line-height:1.45;margin:.25em 0;padding:.45em .9em"><code>mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")</code></pre>
-<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:.15em 0;align-items:start">
-<figure style="margin:0;text-align:center"><img src="img/steps9/pair/a-code.webp" alt="A รหัส 9 ตัวในกล่อง จับคู่บอร์ด ของ Scene ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>A</b> = รหัส 9 ตัวนี้ → ใส่แทน <b>รหัสจากข้อ 17</b> (พิมพ์เอง)</figcaption></figure>
-<figure style="margin:0;text-align:center"><img src="img/steps9/pair/b-ip.webp" alt="B ช่อง IP เครื่องนี้ ในแผง ต่อบอร์ด ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>B</b> = ใส่แทน <b>IP เครื่อง Scene</b></figcaption></figure>
-</div>
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-28.webp" alt="เลข 28 ช่องพิมพ์คำสั่ง mqtt.pair ปิดรหัสและ IP" style="max-height:100px"></div>
-<ol class="steps" style="counter-reset:st 27"><li><span>ใน <b>BENTO IDE</b> ช่องเดิม พิมพ์บรรทัดในกล่องโค้ด แล้ว Enter</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-pair-result.webp" alt="TERMINAL ขึ้น PAIR paired as bento-eva-board ปิด IP และรหัส" style="max-height:100px"></div>
-<div class="see" style="font-size:.66em"><b>ควรเห็น</b> Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม ภายใน 2 นาที หลังข้อ 29 TERMINAL ขึ้น <code>[PAIR] paired as 'bento-eva-board'</code></div>
-</div>
-</div>
-<div class="ifnot" style="font-size:.64em"><b>ถ้าเห็นแบบนี้:</b> ถ้า TERMINAL ขึ้น <code>[REPL→Emulator] ไม่ได้เชื่อมต่อบอร์ด</code> หรือ <code>no attribute 'pair'</code> = ยังไม่ได้ต่อบอร์ด ทำข้อ 24–26 (Connect → KitProg3) จนเห็น <code>Connected to PSoC Edge E84</code> แล้วทำข้อ 27–28 ใหม่ เกิน 10 นาทีแล้ว ให้สร้างรหัสใหม่ใน Scene ก่อน</div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) ง: บอร์ดใส่รหัส (ต่อ 3)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-29.webp" alt="เลข 29 ปุ่ม รับเข้า" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 28"><li><span>ใน <b>BENTO Scene</b> กล่อง บอร์ดขอเข้าร่วม ตรวจชื่อ แล้วกด <b>รับเข้า</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-30.webp" alt="เลข 30 ปุ่ม เสร็จ" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 29"><li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่องปิด บอร์ดอยู่ในรายการบอร์ดของแผง ต่อบอร์ด</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) จ: ใส่ 5 บรรทัด แล้วส่งลงบอร์ด
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-31.webp" alt="เลข 31 ไอคอนคัดลอก 5 บรรทัด" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 30"><li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด (ไม่เห็นกล่อง ให้กาง <b>▸ วิธีต่อบอร์ดใหม่</b>)</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-32.webp" alt="เลข 32 บรรทัด 1 ถึง 6 ที่เลือก" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 31"><li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> บรรทัด 1–6 ถูกเลือกครบ</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้ ภาพข้อ 31 ใช้พอร์ต 18830 ของเครื่องทดลอง ของคุณมักเป็น 1883 ใช้ค่าจากเครื่องตัวเอง</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) จ: ใส่ 5 บรรทัด แล้วส่งลงบอร์ด (ต่อ)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-33.webp" alt="เลข 33 5 บรรทัดที่วางแล้ว" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 32"><li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดที่คัดลอกในข้อ 31 ทับ ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-34.webp" alt="เลข 34 ปุ่ม Program to Device" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 33"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> IDE ถามเรื่อง Replace หรือเริ่มส่งทันที</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) จ: ใส่ 5 บรรทัด แล้วส่งลงบอร์ด (ต่อ 2)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-35.webp" alt="เลข 35 ปุ่ม Replace" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 34"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Replace … on the board?</b> กด <b>Replace</b> (ขึ้นเมื่อบอร์ดมีโปรแกรมอยู่แล้ว ไม่ขึ้นก็ข้ามไปข้อ 36)</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps/s10/rb-36.webp" alt="เลข 36 ปุ่ม OK ของ Upload Successful" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 35"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่องปิด โปรแกรมรันบนบอร์ดแล้ว</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene (มีบอร์ดในมือ) จ: ใส่ 5 บรรทัด แล้วส่งลงบอร์ด (ต่อ 3)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps/s10/rb-37.webp" alt="เลข 37 ชิ้นบอร์ด Eva Kit ที่ค่าตามบอร์ด" style="max-height:220px"></div>
-<ol class="steps" style="counter-reset:st 36"><li><span>ใน <b>BENTO Scene</b> ดูชิ้น <b>บอร์ด Eva Kit ของคุณ</b> แล้วเอียงบอร์ดจริง</span></li></ol>
-</div>
-<div>
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> Scene ตัดการเชื่อมต่อ (ภาพล่าง) แปลว่าบทบาทหรือหัวข้อผิด จับคู่ใหม่ตั้งแต่ข้อ 13 โปรแกรมอื่น: ชื่อ = <code>CLIENT</code> และติ๊กหัวข้อที่โปรแกรมนั้นส่ง</div>
-
-<div class="shot"><img src="img/steps/s10/rb-90.webp" alt="ข้อความของ Scene ว่าตัดการเชื่อมต่อบอร์ดเพราะส่งนอกสิทธิ์" style="max-height:90px"></div>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> บอร์ดในรายการมีจุดเขียว ค่าบนชิ้นเปลี่ยนตามบอร์ด (แผงซ้ายอาจยังขึ้น ต่อแล้ว รอค่าแรก ไม่ต้องรอ)</div></div>
-<div class="tip" style="font-size:.66em"><b>ปุ่มและสัมผัสบนบอร์ด:</b> กดค้างไว้ 2–3 วินาที (บอร์ดส่งค่าวินาทีละครั้ง กดสั้นการ์ดอาจไม่ทันเห็น)</div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
-<div class="tip" style="font-size:.66em">เสร็จแล้วเลิกแชร์ Scene: ขั้นพร้อมภาพอยู่ใน <a href="esi-s09.html">คาบ 9</a></div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal: อ่านก่อนเริ่ม
-
-<div class="ifnot"><b>ห้ามพิมพ์ใน TERMINAL — reTerminal ไม่รันบรรทัดที่พิมพ์ขณะโปรแกรมทำงาน และไม่ขึ้นข้อความเตือน</b></div>
-
-<div class="play" style="grid-template-columns:1.15fr .85fr;gap:14px;align-items:start">
-<div>
-<div class="ifnot" style="font-size:.7em"><b>ถ้าเห็นแบบนี้:</b> พิมพ์หลัง <code>&gt;&gt;&gt;</code> ได้ แต่ไม่มีอะไรเกิดขึ้น = โปรแกรมกำลังรันอยู่</div>
-<pre style="font-size:.7em;margin:.3em 0;padding:.5em .9em"><code>Restarted MicroPython to run main.py
-&gt;&gt;&gt;</code></pre>
-
-<div class="tip" style="font-size:.75em">ใน <b>BENTO Scene</b> ใช้ข้อ <b>1–17</b> ของบล็อกต่อบอร์ดจริง (Eva Kit) ข้างหน้า เปลี่ยน 2 อย่าง: ชื่อบอร์ด <code>bento-rt-board</code> และติ๊กหัวข้อ <code>esi/rt1/state</code> · บทบาท <b>ผู้ควบคุม</b> เหมือนเดิม · ค้างกล่องรหัสไว้ (รหัสใช้ได้ 10 นาที) แล้วทำข้อ 1–26 ในหน้าถัดไป ไม่ต้องต่อสาย USB</div>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-pair.webp" alt="กล่องจับคู่บอร์ด ชื่อ bento-rt-board บทบาทผู้ควบคุม ติ๊ก esi/rt1/state" style="max-height:340px"></div>
-</div>
-</div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal ก่อนเริ่ม: โหลดไฟล์ Scene
-
-<div class="tip" style="font-size:.7em">โหลดไฟล์นี้แล้ว (บล็อก Eva Kit) ข้ามหน้านี้ได้</div>
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rbp-1.webp" alt="เลข 1 ชื่อไฟล์ esi-board-live.bentoscene บนหน้า GitHub" style="max-height:170px"></div>
-<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><b>ไฟล์ Scene</b></a></span></li></ol>
-<div style="font-size:.4em;line-height:1.3;word-break:break-all;color:#555;margin:.1em 0">https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene</div>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rbp-2.webp" alt="เลข 2 ใต้ปุ่ม Download raw file" style="max-height:170px"></div>
-<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>Chrome</b> หน้า GitHub กดปุ่ม <b>Download raw file</b> (ลูกศรลง ขวาสุด)</span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ไฟล์ <code>esi-board-live.bentoscene</code> (ราว 17 KB) อยู่ใน Downloads</div></div>
-<div class="credit">ภาพจาก GitHub</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 1)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-01.webp" alt="เลข 1 ภาพจุดที่ทำในข้อ 1" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> กดการ์ด <b>BENTO RPi (reTerminal)</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-02.webp" alt="เลข 2 ภาพจุดที่ทำในข้อ 2" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> มุมขวาบน กด <b>×</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> หน้าเลือกบอร์ดปิดแล้ว IDE ขึ้นหน้า <b>Blocks</b> (ช่องโค้ดตอนนี้ยังพิมพ์ไม่ได้)</div></div>
-<div class="play" style="display:block"><div class="ifnot" style="font-size:.62em"><b>ถ้าเห็นแบบนี้:</b> ไม่เห็นหน้า Welcome ตอนเริ่มข้อ 1: กดปุ่ม <b>Welcome</b> บนแถบบน</div></div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 2)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-03.webp" alt="เลข 3 ภาพจุดที่ทำในข้อ 3" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Python</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-04.webp" alt="เลข 4 ภาพจุดที่ทำในข้อ 4" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO IDE</b> คลิกในช่องโค้ด (ไม่ใช่ TERMINAL) ใช้คีย์ Cmd+A (Windows: Ctrl+A)</span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> หัวช่องโค้ดขึ้น <b>MICROPYTHON</b> และ <b>Editable</b> โค้ดในช่องถูกเลือกทั้งหมด</div></div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 3)
-
-<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 4"><li><span>ใน <b>BENTO IDE</b> ช่องโค้ด พิมพ์ 2 บรรทัดในกล่องโค้ดทับ</span></li></ol></div>
-<pre style="font-size:1.05em;line-height:1.5;margin:.25em 0;padding:.5em .9em"><code>import mqtt
-print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))</code></pre>
-<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:.15em 0;align-items:start">
-<figure style="margin:0;text-align:center"><img src="img/steps9/pair/a-code.webp" alt="A รหัส 9 ตัวในกล่อง จับคู่บอร์ด ของ Scene ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>A</b> = รหัส 9 ตัวนี้ → ใส่แทน <b>รหัสจากข้อ 17</b> (พิมพ์เอง)</figcaption></figure>
-<figure style="margin:0;text-align:center"><img src="img/steps9/pair/b-ip.webp" alt="B ช่อง IP เครื่องนี้ ในแผง ต่อบอร์ด ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>B</b> = ใส่แทน <b>IP เครื่อง Scene</b></figcaption></figure>
-</div>
-<div class="shot"><img src="img/steps9/s02/rtn-05.webp" alt="เลข 5 ภาพจุดที่ทำในข้อ 5" style="max-height:100px"></div>
-<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> ช่องโค้ดเหลือ 2 บรรทัด มีรหัสและ IP ของคุณแทนข้อความไทย</div></div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 4)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-06.webp" alt="เลข 6 ภาพจุดที่ทำในข้อ 6" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 5"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-07.webp" alt="เลข 7 ภาพจุดที่ทำในข้อ 7" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 6"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Program your BENTO RPi</b> อ่านรหัส 6 หลัก (ใช้ในข้อ 8 ภายใน 2 นาที)</span></li></ol>
-</div>
-</div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 5)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-08.webp" alt="เลข 8 ภาพจุดที่ทำในข้อ 8" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 7"><li><span>ที่จอ <b>reTerminal</b> หน้า <b>Settings › BENTO IDE</b> พิมพ์รหัส 6 หลักจากข้อ 7</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-09.webp" alt="เลข 9 ภาพจุดที่ทำในข้อ 9" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 8"><li><span>ที่จอ <b>reTerminal</b> กล่อง <b>Enter your BENTO PIN</b> พิมพ์ PIN ของเครื่อง แล้วกด <b>OK</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="ifnot" style="font-size:.62em"><b>ถ้าเห็นแบบนี้:</b> เครื่องขึ้น <b>Connected</b> อยู่แล้ว: กด <b>Disconnect</b> ก่อน · ครั้งต่อไปไม่ถามรหัส ข้ามข้อ 7–10</div></div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 6)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-10.webp" alt="เลข 10 ภาพจุดที่ทำในข้อ 10" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 9"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Is this your board?</b> ตรวจชื่อเครื่อง กด <b>Yes</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-11.webp" alt="เลข 11 ภาพจุดที่ทำในข้อ 11" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 10"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> แล้วไปที่ Scene ทันที</span></li></ol>
-</div>
-</div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 7)
-
-<div class="shot"><img src="img/steps9/s02/rtn-12.webp" alt="เลข 12 ภาพจุดที่ทำในข้อ 12" style="max-height:300px"></div>
-<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 11"><li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับเข้า</b> ภายใน 2 นาทีหลังข้อ 11</span></li></ol></div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 8)
-
-<div class="shot"><img src="img/steps9/s02/rtn-13.webp" alt="เลข 13 ภาพจุดที่ทำในข้อ 13" style="max-height:150px"></div>
-<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 12"><li><span>ใน <b>BENTO IDE</b> ช่อง TERMINAL ดูบรรทัดที่มี <code>'device_id': 'bento-rt-board'</code></span></li></ol></div>
-<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> TERMINAL ขึ้นบรรทัดที่มี <code>device_id</code> = จับคู่สำเร็จ</div></div>
-<div class="play" style="display:block"><div class="ifnot" style="font-size:.62em"><b>ถ้าเห็นแบบนี้:</b> ไม่มีบรรทัด <code>device_id</code>: รหัสผิด หมดอายุ ใช้ไปแล้ว หรือไม่ได้กดรับเข้าใน 2 นาที สร้างรหัสใหม่ใน Scene แล้วทำข้อ 4–12 อีกรอบ · ขึ้นชื่ออื่น เช่น <code>rpi-01</code>: ชื่อบอร์ดใน Scene ไม่ใช่ <code>bento-rt-board</code> จับคู่ใหม่</div></div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 9)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-14.webp" alt="เลข 14 ภาพจุดที่ทำในข้อ 14" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 13"><li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-15.webp" alt="เลข 15 ภาพจุดที่ทำในข้อ 15" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 14"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Examples</b> (รอรายการโหลด)</span></li></ol>
-</div>
-</div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 10)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-16.webp" alt="เลข 16 ภาพจุดที่ทำในข้อ 16" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 15"><li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ <code>esi-reterminal-board-to-scene</code></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-17.webp" alt="เลข 17 ภาพจุดที่ทำในข้อ 17" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 16"><li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่างนั้น</span></li></ol>
-</div>
-</div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 11)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-18.webp" alt="เลข 18 ภาพจุดที่ทำในข้อ 18" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 17"><li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-19.webp" alt="เลข 19 ภาพจุดที่ทำในข้อ 19" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 18"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> โค้ดตัวอย่างขึ้นในช่อง Python</div></div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 12)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-20.webp" alt="เลข 20 ภาพจุดที่ทำในข้อ 20" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 19"><li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-21.webp" alt="เลข 21 ภาพจุดที่ทำในข้อ 21" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>)</span></li></ol>
-</div>
-</div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 13)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-22.webp" alt="เลข 22 ภาพจุดที่ทำในข้อ 22" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 21"><li><span>ใน <b>BENTO IDE</b> ช่องโค้ด วางด้วย Cmd+V (Windows: Ctrl+V)</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-23.webp" alt="เลข 23 ภาพจุดที่ทำในข้อ 23" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 22"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และ <code>BROKER_PORT</code> ตรงกับกล่อง 5 บรรทัดของ Scene (เลขในภาพเป็นของเครื่องทดสอบ)</div></div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 14)
-
-<div class="shot"><img src="img/steps9/s02/rtn-24.webp" alt="เลข 24 ภาพจุดที่ทำในข้อ 24" style="max-height:300px"></div>
-<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 23"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span></li></ol></div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 15)
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-25.webp" alt="เลข 25 ภาพจุดที่ทำในข้อ 25" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 24"><li><span>ที่เครื่อง <b>reTerminal</b> กดปุ่ม <b>F1</b> ค้างไว้ ดูจอ</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/rtn-26.webp" alt="เลข 26 ภาพจุดที่ทำในข้อ 26" style="max-height:270px"></div>
-<ol class="steps" style="counter-reset:st 25"><li><span>ใน <b>BENTO Scene</b> ดูชิ้น <b>reTerminal ของคุณ</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> จอ reTerminal ขึ้น <b>linked</b> ปุ่ม F1 สีเขียว และชิ้นใน Scene ขึ้น ปุ่ม F1 <b>1</b> ไฟ USR <b>1</b></div></div>
-<div class="play" style="display:block"><div class="ifnot" style="font-size:.62em"><b>ถ้าเห็นแบบนี้:</b> จอขึ้น <code>no link, retry</code>: ยังไม่ได้จับคู่ หรือ 5 บรรทัดไม่ตรง ตรวจ <code>BROKER</code> และ <code>BROKER_PORT</code> แล้ว Program to Device ใหม่</div></div>
-<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
-
----
-
-## สร้างฉากของตัวเอง เลือก 1 ใน 2 ทาง
-
-<div class="play" style="grid-template-columns:1.2fr 1fr;gap:16px;align-items:start">
-<div>
-<div class="tip" style="font-size:.78em"><b>ทาง A (แนะนำ)</b> เปิดไฟล์วิชา เพิ่มชิ้นของเรา แล้วบันทึกเป็นชื่อใหม่ ได้ครบ 5 ค่า (ลูกบิด สัมผัส เอียง เสียง ปุ่ม)<br><b>ทาง B</b> เริ่มจากฉากเปล่า ลากชิ้นบอร์ดเอง ผูกค่าทีละค่า (รุ่น 0.7.5 ขึ้นไปได้หลายค่า)</div>
-
-<div class="warn" style="font-size:.72em"><b>จุดที่พลาดง่าย</b> ตอนจับคู่: ชื่อ = <code>bento-eva-board</code> บทบาท = <b>ผู้ควบคุม</b> และติ๊กหัวข้อของบอร์ด · อย่าปิดหน้าต่างรหัสจนพิมพ์รหัสลงบอร์ดเสร็จ</div>
-
-<div class="ifnot" style="font-size:.7em"><b>ถ้าเห็นแบบนี้:</b> บอร์ดที่จับคู่เป็น <b>เซนเซอร์</b> หรือใช้ชื่ออื่น จะไม่มีค่าขึ้นบนการ์ด และ Scene ไม่ฟ้อง ให้กด <b>แชร์แล้ว · เฉพาะที่จับคู่</b> › <b>ถอนสิทธิ์</b> (กดสองครั้ง) แล้วจับคู่ใหม่</div>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-see.webp" alt="ชิ้นบอร์ด Eva Kit แสดงครบ 5 ค่า" style="max-height:300px"></div>
-<div class="see" style="font-size:.7em">ทาง A เมื่อสำเร็จ: ค่าลอยเหนือชิ้น (ภาพจากการทดลองด้วยโปรแกรมจำลองบอร์ด)</div>
-</div>
-</div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
-
----
-
-## สร้างฉากของตัวเอง ทาง A (แนะนำ): เริ่มจากไฟล์วิชา
-
-<div class="tip" style="font-size:.72em">เริ่ม: ทำข้อ 1–2 ของบล็อกต่อบอร์ดจริง (เปิด <code>esi-board-live.bentoscene</code>) ก่อน ยังไม่มีไฟล์: กดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><b>ไฟล์ Scene</b></a> แล้วกดปุ่ม <b>Download raw file</b><div style="font-size:.6em;line-height:1.3;word-break:break-all;color:#555;margin:.1em 0">https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene</div></div>
-
-<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/own-a1.webp" alt="เลข 1 ปุ่ม สร้าง บนแถบบน" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>สร้าง</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-a2.webp" alt="เลข 2 ชิ้นในแถบชิ้นส่วนด้านล่าง" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO Scene</b> แถบชิ้นส่วนด้านล่าง กดชิ้นที่อยากเพิ่ม (ในภาพ: เซนเซอร์ความเข้มแสง)</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-a3.webp" alt="เลข 3 ชิ้นที่วางบนพื้น" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO Scene</b> พื้นฉาก กดหนึ่งครั้งเพื่อวาง</span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> โหมดสร้างเปิด ชิ้นใหม่วางอยู่บนพื้น</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
-
----
-
-## สร้างฉากของตัวเอง ทาง A (แนะนำ): เริ่มจากไฟล์วิชา (ต่อ 1)
-
-<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/own-a4.webp" alt="เลข 4 ชิ้นที่ยังถูกเลือกในแถบชิ้นส่วน" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO Scene</b> ใช้คีย์ <b>Esc</b> ให้ชิ้นหลุดจากเมาส์</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-a5.webp" alt="เลข 5 ปุ่ม ไฟล์" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 4"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>ไฟล์</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-a6.webp" alt="เลข 6 เมนู บันทึกเป็น" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 5"><li><span>ใน <b>BENTO Scene</b> เมนู กด <b>บันทึกเป็น…</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ชิ้นใหม่วางแล้ว และเมนู ไฟล์ เปิดอยู่</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
-
----
-
-## สร้างฉากของตัวเอง ทาง A (แนะนำ): เริ่มจากไฟล์วิชา (ต่อ 2)
-
-<div class="tip" style="font-size:.72em">จากนั้นทำข้อ 3–37 ของบล็อกต่อบอร์ดจริง (ติ๊ก <code>esi/eva1/state</code>) · reTerminal: ชื่อ <code>bento-rt-board</code> ติ๊ก <code>esi/rt1/state</code><br><b>ปุ่มและสัมผัสบนบอร์ด:</b> กดค้างไว้ 2–3 วินาที (บอร์ดส่งค่าวินาทีละครั้ง กดสั้นการ์ดอาจไม่ทันเห็น)</div>
-
-<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/own-a7.webp" alt="เลข 7 ช่องชื่อไฟล์" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 6"><li><span>ใน <b>BENTO Scene</b> หน้าต่างบันทึก ช่อง <b>Name</b> พิมพ์ <code>my-boards</code></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-a8.webp" alt="เลข 8 ปุ่ม Save" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 7"><li><span>ใน <b>BENTO Scene</b> หน้าต่างบันทึก กด <b>Save</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-a9.webp" alt="เลข 9 ปุ่ม ออกจากโหมดสร้าง" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 8"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>ออกจากโหมดสร้าง</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ข้อความบันทึกแล้ว ชื่อไฟล์ <code>my-boards.bentoscene</code> อยู่ใน เอกสาร › BENTO Scene</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
-
----
-
-## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า
-
-<div class="warn" style="font-size:.72em">รุ่น 0.7.5 ขึ้นไป ชิ้นเดียวแสดงได้ <b>หลายค่า</b> จากหัวข้อเดียวกัน (ผูก ลูกบิด และ เอียง) ถ้าใช้ 0.7.4 อัปเดตเป็น 0.7.5 ก่อน · ชิ้น reTerminal ในฉากเปล่ายังไม่ได้ลอง</div>
-
-<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b1.webp" alt="เลข 1 ปุ่ม ไฟล์" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>ไฟล์</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b2.webp" alt="เลข 2 เมนู โปรเจกต์ Scene ใหม่" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO Scene</b> เมนู กด <b>โปรเจกต์ Scene ใหม่…</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b3.webp" alt="เลข 3 ตัวเลือก ฉากเปล่า" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO Scene</b> หน้าต่างสร้างโปรเจกต์ กด <b>ฉากเปล่า (พร้อมต่อบอร์ด)</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> หน้าต่างสร้างโปรเจกต์ ฉากเปล่าถูกเลือก</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
-
----
-
-## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 1)
-
-<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b4.webp" alt="เลข 4 ช่องชื่อไทย" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO Scene</b> เลื่อนลง ช่อง <b>ชื่อไทย</b> พิมพ์ <code>myboards</code></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b5.webp" alt="เลข 5 ช่องชื่ออังกฤษ" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 4"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>ชื่ออังกฤษ</b> พิมพ์ <code>myboards</code></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b6.webp" alt="เลข 6 ช่องคำนำหน้าหัวข้อ" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 5"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>คำนำหน้าหัวข้อ MQTT</b> พิมพ์ <code>mine</code></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ช่องชื่อและคำนำหน้ากรอกครบ</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
-
----
-
-## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 2)
-
-<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b7.webp" alt="เลข 7 ปุ่ม สร้าง ของหน้าต่าง" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 6"><li><span>ใน <b>BENTO Scene</b> มุมล่างของหน้าต่าง กด <b>สร้าง</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b8.webp" alt="เลข 8 ปุ่ม สร้าง บนแถบบน" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 7"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>สร้าง</b> (เข้าโหมดสร้าง)</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b9.webp" alt="เลข 9 ช่องค้นหาชิ้นส่วน" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 8"><li><span>ใน <b>BENTO Scene</b> แถบชิ้นส่วนด้านล่าง ช่องค้นหา พิมพ์ <code>evaluation</code></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ฉาก myboards ในโหมดสร้าง มีแถบชิ้นส่วนด้านล่าง</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
-
----
-
-## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 3)
-
-<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b10.webp" alt="เลข 10 ลิงก์ ดูทุกอุตสาหกรรม" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 9"><li><span>ใน <b>BENTO Scene</b> ใต้ช่องค้นหา กด <b>ดูทุกอุตสาหกรรม</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b11.webp" alt="เลข 11 ชิ้น บอร์ด PSoC Edge Evaluation Kit" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 10"><li><span>ใน <b>BENTO Scene</b> กดชิ้น <b>บอร์ด PSoC Edge Evaluation Kit</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b12.webp" alt="เลข 12 ชิ้นบอร์ดบนพื้น" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 11"><li><span>ใน <b>BENTO Scene</b> พื้นฉาก กดหนึ่งครั้งเพื่อวาง</span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> พบชิ้นบอร์ด 1 ชิ้น</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
-
----
-
-## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 4)
-
-<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b13.webp" alt="เลข 13 ชิ้นที่ยังถูกเลือกในแถบชิ้นส่วน" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 12"><li><span>ใน <b>BENTO Scene</b> ใช้คีย์ <b>Esc</b> ให้ชิ้นหลุดจากเมาส์</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b14.webp" alt="เลข 14 กล่อง ระบบของคุณเอง" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 13"><li><span>ใน <b>BENTO Scene</b> แผงขวา เลื่อนลงล่างสุด ถึงกล่อง <b>ระบบของคุณเอง</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b15.webp" alt="เลข 15 ตัวเลือก ปุ่มหมุน" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 14"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>จุดของชิ้นนี้</b> เลือก <b>ปุ่มหมุน (%)</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ช่อง จุดของชิ้นนี้ ไม่มี ปุ่มหมุน = Scene เก่ากว่า 0.7.5 ให้อัปเดตก่อน</div></div>
-<div class="credit">ภาพข้อ 13 จาก Scene 0.7.4 ข้อ 14–15 จาก 0.7.5</div>
-
----
-
-## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 5)
-
-<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b16.webp" alt="เลข 16 ช่องหัวข้อ" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 15"><li><span>ใน <b>BENTO Scene</b> ช่องหัวข้อ พิมพ์ <code>eva1/state</code></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b17.webp" alt="เลข 17 ช่องชื่อคีย์" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 16"><li><span>ใน <b>BENTO Scene</b> ช่องชื่อคีย์ พิมพ์ <code>pot</code></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b18.webp" alt="เลข 18 ปุ่ม เชื่อมต่อ" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 17"><li><span>ใน <b>BENTO Scene</b> กล่องเดียวกัน กด <b>เชื่อมต่อ</b></span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ข้อความ เชื่อมแล้ว: mine/eva1/state</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.5</div>
-
----
-
-## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 6)
-
-<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b19.webp" alt="เลข 19 กล่อง ระบบของคุณเอง อีกครั้ง" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 18"><li><span>ใน <b>BENTO Scene</b> แผงขวา เลื่อนลงล่างสุดอีกครั้ง ถึงกล่องเดิม (ช่องว่างใหม่)</span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b20.webp" alt="เลข 20 ตัวเลือก เอียง" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 19"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>จุดของชิ้นนี้</b> เลือก <b>เอียง (องศา)</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b21.webp" alt="เลข 21 ช่องหัวข้อ" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO Scene</b> ช่องหัวข้อ พิมพ์ <code>eva1/state</code> เหมือนเดิม</span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ช่อง จุดของชิ้นนี้ เป็น เอียง (องศา) และหัวข้อเป็น eva1/state</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.5</div>
-
----
-
-## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 7)
-
-<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b22.webp" alt="เลข 22 ช่องชื่อคีย์" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 21"><li><span>ใน <b>BENTO Scene</b> ช่องชื่อคีย์ พิมพ์ <code>tilt</code></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b23.webp" alt="เลข 23 ปุ่ม เชื่อมต่อ" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 22"><li><span>ใน <b>BENTO Scene</b> กล่องเดียวกัน กด <b>เชื่อมต่อ</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b24.webp" alt="เลข 24 ปุ่มบันทึกรูปแผ่นดิสก์" style="max-height:250px"></div>
-<ol class="steps" style="counter-reset:st 23"><li><span>ใน <b>BENTO Scene</b> แถบบน กดรูป<b>แผ่นดิสก์</b> (บันทึก)</span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> แผงขวามีอุปกรณ์ที่ผูก 2 แถว คือ ปุ่มหมุน และ เอียง</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.5</div>
-
----
-
-## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 8)
-
-<div class="tip" style="font-size:.7em">หลังข้อ 26 ทำข้อ 17–36 ให้เสร็จ · ข้อ 33 ต้องได้ <code>PREFIX = "mine/"</code> · บรรทัด "ต่อแล้ว รอค่าแรก" อาจค้างอยู่ ไม่ต้องรอ<br><b>ปุ่มและสัมผัสบนบอร์ด:</b> กดค้างไว้ 2–3 วินาที (บอร์ดส่งค่าวินาทีละครั้ง กดสั้นการ์ดอาจไม่ทันเห็น)</div>
-
-<div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> บอร์ดที่จับคู่เป็น <b>เซนเซอร์</b> หรือใช้ชื่ออื่น จะไม่มีค่าขึ้นบนการ์ด และ Scene ไม่ฟ้อง ให้กด <b>แชร์แล้ว · เฉพาะที่จับคู่</b> › <b>ถอนสิทธิ์</b> (กดสองครั้ง) แล้วจับคู่ใหม่</div>
-
-<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b25.webp" alt="เลข 25 ปุ่ม ออกจากโหมดสร้าง" style="max-height:180px"></div>
-<ol class="steps" style="counter-reset:st 24"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>ออกจากโหมดสร้าง</b></span></li></ol>
-</div>
-<div>
-<div class="shot"><img src="img/steps9/s02/own-b26.webp" alt="เลข 26 ช่องติ๊กหัวข้อ mine/eva1/state" style="max-height:180px"></div>
-<ol class="steps" style="counter-reset:st 25"><li><span>ใน <b>BENTO Scene</b> ทำข้อ 3–15 ของบล็อกต่อบอร์ดจริงก่อน แล้วติ๊ก <code>mine/eva1/state</code> อย่างเดียว</span></li></ol>
-</div>
-</div>
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> การ์ดเหนือชิ้นแสดง <b>ปุ่มหมุน (%)</b> และ <b>เอียง (องศา)</b> หมุนลูกบิดหรือเอียงบอร์ดแล้วเลขเปลี่ยน</div></div>
-<div style="text-align:center;margin-top:6px"><img src="img/steps9/s02/own-card.webp" alt="การ์ดของชิ้นแสดงปุ่มหมุน 73 และเอียง 12.5" style="height:100px;width:auto"></div>
-<div class="credit">ภาพข้อ 25 และการ์ดจาก Scene 0.7.5 (ค่าจากโปรแกรมจำลองบอร์ด) ข้อ 26 จาก 0.7.4</div>
-
----
-
 ## ทำงานรวม: วาดสายโซ่ 4 กล่องของหน้างานฉัน และเลือกเซนเซอร์ Eva ที่แทนค่าจริง
 
 <div class="cols">
@@ -2612,6 +1698,23 @@ B `val_l.text(str(p) + "%")` → ตัวเลขกลางวงเปล�
 
 ---
 
+## การบ้านปฏิบัติ: 2 อย่าง ทำที่บ้านด้วย Emulator
+
+<div class="play" style="grid-template-columns:1.25fr 1fr;gap:16px;align-items:start">
+<div>
+<div class="goal" style="font-size:.78em"><b>1. สร้างฉากของตัวเอง ทาง A หรือ B ด้วย Emulator</b> · <a href="#76">เปิดขั้นทำ</a><br><b>นำมาคาบ 3:</b> ภาพ Scene ของเรา 1 ภาพ ที่การ์ดบอร์ดมีค่าขึ้น</div>
+<div class="goal" style="font-size:.78em"><b>2. เตรียมตัวก่อนคาบ 3: ลองเล่น 1–3 ด้วย Emulator</b> · <a href="esi-s03.html#134">เปิดขั้นทำ (สไลด์คาบ 3)</a></div>
+<div class="tip" style="font-size:.7em"><b>ต่อบอร์ดจริงเข้า Scene</b> ไม่ใช่การบ้าน ทำต้นคาบ 3 ในห้อง (<a href="esi-s03.html#6">กิจกรรม 0</a>)</div>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/hw/card.webp" alt="การ์ดบอร์ด Eva Kit ใน Scene มีค่าจาก Emulator"></div>
+<div class="see" style="font-size:.66em">B = ภาพแบบที่ต้องนำมา: การ์ดบอร์ดมีค่าขึ้น</div>
+</div>
+</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.5 กับ BENTO Emulator</div>
+
+---
+
 <!-- clip:end -->
 
 <!-- nopic-ok: หน้าการบ้าน วิดีโอ -->
@@ -2679,6 +1782,7 @@ s02 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 <div class="goal">
 
 **ก่อนคาบ 3**
+- การบ้านปฏิบัติ 2 อย่าง ด้วย Emulator ([หน้าการบ้าน](#72))
 - ส่งคลิปสัปดาห์ที่ 2 ที่ space.bentoedge.com
 - สนามของฉัน: Design Thinking ขั้น Empathize นัดคุยคนหน้างานจริง 1 คนก่อนคาบ 5 (ใบงานข้อ 5)
 - ลอง [`aiot-s01-11-lights-and-a-button`](https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button) ส่งลง Eva Kit ด้วย Program to Device (บอร์ดมีปัญหา: ใน BENTO Emulator)
@@ -2710,3 +1814,320 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="lead">คาบหน้า: อ่านปุ่ม สัมผัส ลูกบิด IMU ไมค์ บน Eva Kit และเขียนลูปเดียวที่ทำหลายงานต่างรอบเวลา</div>
 
 <div class="chal"><b>การบ้านท้าทาย:</b> หาให้เจอว่าไฟดวงไหนบน Eva Kit ชื่อที่โปรแกรมเรียกไม่ตรงกับสีจริง</div>
+
+---
+
+## การบ้าน 1: สร้างฉากของตัวเอง ด้วย Emulator เลือก 1 ใน 2 ทาง
+
+<div class="play" style="grid-template-columns:1.2fr 1fr;gap:16px;align-items:start">
+<div>
+<div class="tip" style="font-size:.78em"><b>ทาง A (แนะนำ)</b> เปิดไฟล์วิชา เพิ่มชิ้นของเรา แล้วบันทึกเป็นชื่อใหม่ ได้ค่าครบจากแผง HW ของ Emulator (ลูกบิด สัมผัส เอียง ปุ่ม เสียง)<br><b>ทาง B</b> เริ่มจากฉากเปล่า ลากชิ้นบอร์ดเอง ผูกค่าทีละค่า (รุ่น 0.7.5 ขึ้นไปได้หลายค่า)</div>
+
+<div class="warn" style="font-size:.72em"><b>จุดที่พลาดง่าย</b> ต้องวาง 5 บรรทัดจาก Scene ก่อนกด <b>▶ Run on Emulator</b> (หน้า <a href="#89">ให้ Emulator ส่งค่าเข้า Scene</a>) <!-- emu-ok: การบ้านไม่มีบอร์ด --></div>
+
+<div class="goal" style="font-size:.72em"><b>นำมาคาบ 3:</b> ภาพ Scene ของเรา 1 ภาพ ที่การ์ดบอร์ดมีค่าขึ้น</div>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/hw/card.webp" alt="การ์ดบอร์ด Eva Kit ใน Scene มีค่าจาก Emulator"></div>
+<div class="see" style="font-size:.7em">B = ทาง A เมื่อสำเร็จ: ค่าลอยเหนือชิ้นบอร์ด</div>
+</div>
+</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.5 กับ BENTO Emulator</div>
+
+---
+
+## สร้างฉากของตัวเอง ทาง A (แนะนำ): เริ่มจากไฟล์วิชา
+
+<div class="tip" style="font-size:.72em">เริ่ม: ใน <b>BENTO Scene</b> กด <b>⌘O</b> (Windows: <b>Ctrl+O</b>) เลือก <code>esi-board-live.bentoscene</code> จาก Downloads ยังไม่มีไฟล์: ใน <b>Chrome</b> กดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><b>ไฟล์ Scene</b></a> แล้วกดปุ่ม <b>Download raw file</b><div style="font-size:.6em;line-height:1.3;word-break:break-all;color:#555;margin:.1em 0">https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene</div></div>
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/own-a1.webp" alt="เลข 1 ปุ่ม สร้าง บนแถบบน" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>สร้าง</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-a2.webp" alt="เลข 2 ชิ้นในแถบชิ้นส่วนด้านล่าง" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO Scene</b> แถบชิ้นส่วนด้านล่าง กดชิ้นที่อยากเพิ่ม (ในภาพ: เซนเซอร์ความเข้มแสง)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-a3.webp" alt="เลข 3 ชิ้นที่วางบนพื้น" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO Scene</b> พื้นฉาก กดหนึ่งครั้งเพื่อวาง</span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> โหมดสร้างเปิด ชิ้นใหม่วางอยู่บนพื้น</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## สร้างฉากของตัวเอง ทาง A (แนะนำ): เริ่มจากไฟล์วิชา (ต่อ 1)
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/own-a4.webp" alt="เลข 4 ชิ้นที่ยังถูกเลือกในแถบชิ้นส่วน" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO Scene</b> ใช้คีย์ <b>Esc</b> ให้ชิ้นหลุดจากเมาส์</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-a5.webp" alt="เลข 5 ปุ่ม ไฟล์" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 4"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>ไฟล์</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-a6.webp" alt="เลข 6 เมนู บันทึกเป็น" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 5"><li><span>ใน <b>BENTO Scene</b> เมนู กด <b>บันทึกเป็น…</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ชิ้นใหม่วางแล้ว และเมนู ไฟล์ เปิดอยู่</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## สร้างฉากของตัวเอง ทาง A (แนะนำ): เริ่มจากไฟล์วิชา (ต่อ 2)
+
+<div class="tip" style="font-size:.72em">จากนั้นทำหน้า <a href="#89"><b>ให้ Emulator ส่งค่าเข้า Scene</b></a><br><b>ปุ่มและสัมผัสในแผง HW:</b> กดค้างไว้ 2–3 วินาที (ส่งค่าวินาทีละครั้ง กดสั้นการ์ดอาจไม่ทันเห็น)</div>
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/own-a7.webp" alt="เลข 7 ช่องชื่อไฟล์" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 6"><li><span>ใน <b>BENTO Scene</b> หน้าต่างบันทึก ช่อง <b>Name</b> พิมพ์ <code>my-boards</code></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-a8.webp" alt="เลข 8 ปุ่ม Save" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 7"><li><span>ใน <b>BENTO Scene</b> หน้าต่างบันทึก กด <b>Save</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-a9.webp" alt="เลข 9 ปุ่ม ออกจากโหมดสร้าง" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 8"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>ออกจากโหมดสร้าง</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ข้อความบันทึกแล้ว ชื่อไฟล์ <code>my-boards.bentoscene</code> อยู่ใน เอกสาร › BENTO Scene</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า
+
+<div class="warn" style="font-size:.72em">รุ่น 0.7.5 ขึ้นไป ชิ้นเดียวแสดงได้ <b>หลายค่า</b> จากหัวข้อเดียวกัน (ผูก ลูกบิด และ เอียง) ถ้าใช้ 0.7.4 อัปเดตเป็น 0.7.5 ก่อน · ชิ้น reTerminal ในฉากเปล่ายังไม่ได้ลอง</div>
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b1.webp" alt="เลข 1 ปุ่ม ไฟล์" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>ไฟล์</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b2.webp" alt="เลข 2 เมนู โปรเจกต์ Scene ใหม่" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO Scene</b> เมนู กด <b>โปรเจกต์ Scene ใหม่…</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b3.webp" alt="เลข 3 ตัวเลือก ฉากเปล่า" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO Scene</b> หน้าต่างสร้างโปรเจกต์ กด <b>ฉากเปล่า (พร้อมต่อบอร์ด)</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> หน้าต่างสร้างโปรเจกต์ ฉากเปล่าถูกเลือก</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 1)
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b4.webp" alt="เลข 4 ช่องชื่อไทย" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO Scene</b> เลื่อนลง ช่อง <b>ชื่อไทย</b> พิมพ์ <code>myboards</code></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b5.webp" alt="เลข 5 ช่องชื่ออังกฤษ" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 4"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>ชื่ออังกฤษ</b> พิมพ์ <code>myboards</code></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b6.webp" alt="เลข 6 ช่องคำนำหน้าหัวข้อ" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 5"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>คำนำหน้าหัวข้อ MQTT</b> พิมพ์ <code>mine</code></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ช่องชื่อและคำนำหน้ากรอกครบ</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 2)
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b7.webp" alt="เลข 7 ปุ่ม สร้าง ของหน้าต่าง" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 6"><li><span>ใน <b>BENTO Scene</b> มุมล่างของหน้าต่าง กด <b>สร้าง</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b8.webp" alt="เลข 8 ปุ่ม สร้าง บนแถบบน" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 7"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>สร้าง</b> (เข้าโหมดสร้าง)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b9.webp" alt="เลข 9 ช่องค้นหาชิ้นส่วน" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 8"><li><span>ใน <b>BENTO Scene</b> แถบชิ้นส่วนด้านล่าง ช่องค้นหา พิมพ์ <code>evaluation</code></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ฉาก myboards ในโหมดสร้าง มีแถบชิ้นส่วนด้านล่าง</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 3)
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b10.webp" alt="เลข 10 ลิงก์ ดูทุกอุตสาหกรรม" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 9"><li><span>ใน <b>BENTO Scene</b> ใต้ช่องค้นหา กด <b>ดูทุกอุตสาหกรรม</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b11.webp" alt="เลข 11 ชิ้น บอร์ด PSoC Edge Evaluation Kit" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 10"><li><span>ใน <b>BENTO Scene</b> กดชิ้น <b>บอร์ด PSoC Edge Evaluation Kit</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b12.webp" alt="เลข 12 ชิ้นบอร์ดบนพื้น" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 11"><li><span>ใน <b>BENTO Scene</b> พื้นฉาก กดหนึ่งครั้งเพื่อวาง</span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> พบชิ้นบอร์ด 1 ชิ้น</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 4)
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b13.webp" alt="เลข 13 ชิ้นที่ยังถูกเลือกในแถบชิ้นส่วน" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 12"><li><span>ใน <b>BENTO Scene</b> ใช้คีย์ <b>Esc</b> ให้ชิ้นหลุดจากเมาส์</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b14.webp" alt="เลข 14 กล่อง ระบบของคุณเอง" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 13"><li><span>ใน <b>BENTO Scene</b> แผงขวา เลื่อนลงล่างสุด ถึงกล่อง <b>ระบบของคุณเอง</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b15.webp" alt="เลข 15 ตัวเลือก ปุ่มหมุน" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 14"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>จุดของชิ้นนี้</b> เลือก <b>ปุ่มหมุน (%)</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ช่อง จุดของชิ้นนี้ ไม่มี ปุ่มหมุน = Scene เก่ากว่า 0.7.5 ให้อัปเดตก่อน</div></div>
+<div class="credit">ภาพข้อ 13 จาก Scene 0.7.4 ข้อ 14–15 จาก 0.7.5</div>
+
+---
+
+## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 5)
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b16.webp" alt="เลข 16 ช่องหัวข้อ" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 15"><li><span>ใน <b>BENTO Scene</b> ช่องหัวข้อ พิมพ์ <code>eva1/state</code></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b17.webp" alt="เลข 17 ช่องชื่อคีย์" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 16"><li><span>ใน <b>BENTO Scene</b> ช่องชื่อคีย์ พิมพ์ <code>pot</code></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b18.webp" alt="เลข 18 ปุ่ม เชื่อมต่อ" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 17"><li><span>ใน <b>BENTO Scene</b> กล่องเดียวกัน กด <b>เชื่อมต่อ</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ข้อความ เชื่อมแล้ว: mine/eva1/state</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.5</div>
+
+---
+
+## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 6)
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b19.webp" alt="เลข 19 กล่อง ระบบของคุณเอง อีกครั้ง" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 18"><li><span>ใน <b>BENTO Scene</b> แผงขวา เลื่อนลงล่างสุดอีกครั้ง ถึงกล่องเดิม (ช่องว่างใหม่)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b20.webp" alt="เลข 20 ตัวเลือก เอียง" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 19"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>จุดของชิ้นนี้</b> เลือก <b>เอียง (องศา)</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b21.webp" alt="เลข 21 ช่องหัวข้อ" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO Scene</b> ช่องหัวข้อ พิมพ์ <code>eva1/state</code> เหมือนเดิม</span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ช่อง จุดของชิ้นนี้ เป็น เอียง (องศา) และหัวข้อเป็น eva1/state</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.5</div>
+
+---
+
+## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 7)
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b22.webp" alt="เลข 22 ช่องชื่อคีย์" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 21"><li><span>ใน <b>BENTO Scene</b> ช่องชื่อคีย์ พิมพ์ <code>tilt</code></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b23.webp" alt="เลข 23 ปุ่ม เชื่อมต่อ" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 22"><li><span>ใน <b>BENTO Scene</b> กล่องเดียวกัน กด <b>เชื่อมต่อ</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b24.webp" alt="เลข 24 ปุ่มบันทึกรูปแผ่นดิสก์" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 23"><li><span>ใน <b>BENTO Scene</b> แถบบน กดรูป<b>แผ่นดิสก์</b> (บันทึก)</span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> แผงขวามีอุปกรณ์ที่ผูก 2 แถว คือ ปุ่มหมุน และ เอียง</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.5</div>
+
+---
+
+## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 8)
+
+<div class="tip" style="font-size:.7em">จากนั้นทำหน้า <a href="#89"><b>ให้ Emulator ส่งค่าเข้า Scene</b></a> โดยต้องได้ <code>PREFIX = "mine/"</code> · บรรทัด "ต่อแล้ว รอค่าแรก" อาจค้างอยู่ ไม่ต้องรอ</div>
+
+
+<div class="play" style="grid-template-columns:1fr;gap:14px;max-width:46%;margin:0 auto;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/own-b25.webp" alt="เลข 25 ปุ่ม ออกจากโหมดสร้าง" style="max-height:180px"></div>
+<ol class="steps" style="counter-reset:st 24"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>ออกจากโหมดสร้าง</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> การ์ดเหนือชิ้นแสดง <b>ปุ่มหมุน (%)</b> และ <b>เอียง (องศา)</b> (หลังต่อ Emulator) หมุนลูกบิดหรือเอียงในแผง HW แล้วเลขเปลี่ยน</div></div>
+<div style="text-align:center;margin-top:6px"><img src="img/steps9/s02/own-card.webp" alt="การ์ดของชิ้นแสดงปุ่มหมุน 73 และเอียง 12.5" style="height:100px;width:auto"></div>
+<div class="credit">ภาพข้อ 25 และการ์ดจาก Scene 0.7.5 (ค่าจากโปรแกรมจำลองบอร์ด)</div>
+
+---
+
+## สร้างฉากของตัวเอง: ให้ Emulator ส่งค่าเข้า Scene (ทาง A และ B)
+
+<!-- emu-ok: การบ้านไม่มีบอร์ด ใช้ Emulator แทน -->
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/hw/s1.webp" alt="เลข 1 ตำแหน่งที่ทำในขั้นนี้"></div>
+<ol class="steps" style="counter-reset:st 0;font-size:.62em"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=esi-eva-board-to-scene" target="_blank"><b>โปรแกรม Eva</b></a> (ถ้ามีหน้าเลือกบอร์ด กดการ์ด <b>PSoC Edge Eval Kit</b>)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/hw/s2.webp" alt="เลข 2 ตำแหน่งที่ทำในขั้นนี้"></div>
+<ol class="steps" style="counter-reset:st 1;font-size:.62em"><li><span>ใน <b>BENTO IDE</b> มุมล่างของกล่องตัวอย่าง กด <b>Open in Python</b> (ถ้าถาม <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b>)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/hw/s3.webp" alt="เลข 3 ตำแหน่งที่ทำในขั้นนี้"></div>
+<ol class="steps" style="counter-reset:st 2;font-size:.62em"><li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด (ไม่เห็นกล่อง กาง <b>▸ วิธีต่อบอร์ดใหม่</b>)</span></li></ol>
+</div>
+</div>
+<div class="ifnot" style="font-size:.58em">Scene ที่ตั้งรหัสลับไว้จะไม่รับ Emulator: ทำหน้า <a href="#45">ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE</a> ก่อน</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.5 กับ BENTO Emulator</div>
+
+---
+
+## สร้างฉากของตัวเอง: ให้ Emulator ส่งค่าเข้า Scene (ทาง A และ B) (ต่อ)
+
+<!-- emu-ok: การบ้านไม่มีบอร์ด ใช้ Emulator แทน -->
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/hw/s4.webp" alt="เลข 4 ตำแหน่งที่ทำในขั้นนี้"></div>
+<ol class="steps" style="counter-reset:st 3;font-size:.62em"><li><span>ใน <b>BENTO IDE</b> ลากเลือกบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>) แล้ววางทับด้วย <b>⌘V</b> / <b>Ctrl+V</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/hw/s5.webp" alt="เลข 5 ตำแหน่งที่ทำในขั้นนี้"></div>
+<ol class="steps" style="counter-reset:st 4;font-size:.62em"><li><span>ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b> (ถ้า Chrome ถามขอสิทธิ์ กด <b>Allow</b>)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/hw/s6.webp" alt="เลข 6 ตำแหน่งที่ทำในขั้นนี้"></div>
+<ol class="steps" style="counter-reset:st 5;font-size:.62em"><li><span>ใน <b>BENTO IDE</b> แผง <b>Virtual Hardware Console</b> หมุน <b>POTEN</b> และลาก <b>TILT</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see" style="font-size:.62em"><b>ควรเห็น</b> จอจำลองขึ้น <b>linked</b> และตัวเลขบนการ์ดใน Scene เปลี่ยนตาม</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.5 กับ BENTO Emulator</div>

@@ -206,14 +206,14 @@ Embedded Systems Integration คาบ 3 / 15
 
 <div class="timeline">
 <div style="flex:10;background:#546e7a"><b>0:00</b>คลิปเพื่อน 2 คลิป</div>
-<div style="flex:35;background:#8e24aa"><b>0:10</b>ลองเล่น 3 หน้า<br>จอแย่ vs จอดี</div>
+<div style="flex:35;background:#8e24aa"><b>0:10</b>กิจกรรม 0<br>จอแย่ vs จอดี</div>
 <div style="flex:80;background:#2e7d32"><b>0:45</b>ลงมือ<br>กิจกรรม 1 → 4</div>
 <div style="flex:10;background:#ff9f1c"><b>2:05</b>พัก</div>
 <div style="flex:30;background:#c62828"><b>2:15</b>งานรวม<br>อุปกรณ์ภาคสนาม</div>
 <div style="flex:15;background:#37474f"><b>2:45</b>ด่านของคาบ<br>สรุป</div>
 </div>
 
-<div class="tip"><b>เริ่มตรงไหนก็ได้</b> ชอบลงมือ: ไปขั้นของ <b>ลองเล่น 3</b> (ค้น <code>ticks_ms</code> ใน Examples) ชอบอ่านหลัก: ไปหน้า "ลองเล่น 3 ลูปเดียว หลายงาน" ชอบดูตัวอย่าง: ดูภาพในตาราง แล้วถามว่าจอนี้ตอบคำถามอะไรให้คนหน้างาน</div>
+<div class="tip"><b>ต้นคาบ:</b> <a href="#6">กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene</a> · <b>ทำมาก่อนคาบ:</b> <a href="#134">ลองเล่น 1–3</a> ด้วย Emulator ยังไม่ได้ทำ: ทำต่อหลังกิจกรรม 0 ก่อนกิจกรรม 1</div>
 
 <div class="no">ทุกขั้นทำบนบอร์ดได้ กด <b>Program to Device</b> บอร์ดมีปัญหา: <b>Run on Emulator</b> แล้วใช้แผง <b>HW</b> ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
@@ -231,7 +231,7 @@ Embedded Systems Integration คาบ 3 / 15
 <div class="tile"><img src="img/course/s02-field-watch.webp" alt="จอเฝ้าเครื่องด้วยเสียง เกณฑ์สองค่า"><b class="t">hysteresis</b>เกณฑ์เปิดกับเกณฑ์ปิดแยกกัน ค่าแกว่งใกล้เส้นแล้วสถานะไม่สลับรัว</div>
 </div>
 
-<div class="tip">เจอคำเหล่านี้ในหน้าลองเล่นและกิจกรรม ถ้าลืมความหมาย กลับมาดูหน้านี้</div>
+<div class="tip">เจอคำเหล่านี้ในลองเล่น (ทำก่อนคาบ) และกิจกรรม ถ้าลืมความหมาย กลับมาดูหน้านี้</div>
 
 <div class="dots">
 
@@ -244,501 +244,651 @@ A `gpio.button(0)` → ปุ่ม <b>USER BTN 1</b> ในแผง HW บา�
 ---
 
 <!-- _class: sec -->
+<div class="when">0:10 กิจกรรม 0 (ในห้อง)</div>
 
-<div class="when">0:10 – 0:45 ลองเล่นก่อนลงมือ</div>
+# กิจกรรม 0: ต่อบอร์ดจริงเข้า Scene
 
-<!-- nopic-ok: หน้าแบ่งช่วงลองเล่น -->
-<!-- dense-ok: ตารางเดียว 5 แถวของหน้าปูพื้น -->
-# ปูพื้นก่อนลงมือ: ลองเล่น 3 หน้า แล้วดูสายโซ่กับจอ
-
-<div class="lead">ต่อจากคาบ 2 ที่หน้าปัดหมุนตามลูกบิดได้แล้ว วันนี้ทำให้อ่านไม่พลาด ส่งไม่ถี่เกิน และให้จอสั่งของจริงได้</div>
-
-<div class="anim-in">
-<table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.6em;line-height:1.25;color:#fff">
-<thead><tr><th style="width:17%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:27%">ได้อะไร</th></tr></thead>
-<tbody>
-<tr><td><b>ลองเล่น 1 ปุ่ม</b></td><td>ถามห้องว่า "กดค้างครั้งเดียว ควรนับกี่ครั้ง"</td><td>เปิด <code>button-press</code> กด USER BTN 1 ค้างบนบอร์ด แล้วหา <code>is_pressed()</code> ในลูป</td><td>แยกได้ว่า "กดอยู่" ต่างจาก "เพิ่งกด"</td></tr>
-<tr><td><b>ลองเล่น 2 ลูกบิด</b></td><td>ชี้เส้นค่าดิบกับเส้นขั้นบันได</td><td>เปิด <code>aiot-s05-03-pot-setpoint-deadband</code> หมุน POTEN อ่าน "อ่าน __ ครั้ง / รายงาน __ ครั้ง"</td><td>ลูกบิดที่สั่นตลอดส่งข้อความน้อยลงหลายเท่า</td></tr>
-<tr><td><b>ลองเล่น 3 ลูป</b></td><td>ชี้เลข "ช้าสะสม" ท่าที่ 1 กับท่าที่ 2 ใน <code>aiot-s01-07-ticks-and-beat</code></td><td>เปิด <code>aiot-s10-05-send-every-5s-still-listen</code> กด USER BTN 1 ระหว่างรอส่ง</td><td>ลูปที่ส่งทุก 5 วินาทียังนับการกดครบ</td></tr>
-<tr><td><b>สายโซ่วันนี้</b></td><td>ชี้ภาพ I/O → Eva Kit → จอ แล้วถามว่า "ใครเป็นคนวาดจอ"</td><td>ชี้ในภาพว่าโปรแกรม Python ของเราอยู่กล่องไหน</td><td>โค้ดของเราแค่ฝากคำสั่ง งาน GFX วาดจอคนเดียว</td></tr>
-<tr><td><b>จอแย่ vs จอดี</b></td><td>เปิดสองภาพ ถามว่า "หัวหน้ากะดูจอไหนแล้วรู้ทันที"</td><td>บอกจุดที่อ่านยากบนภาพซ้าย และจุดที่อ่านง่ายบนภาพขวา</td><td>จอที่ดีบอกว่ามีเสียงหรือเงียบได้ในแวบเดียว</td></tr>
-</tbody></table>
-<p style="font-size:.8em;margin-top:.5em">วิดีโอ 3 เรื่อง อยู่ในหน้าการบ้าน</p>
-</div>
-
----
-## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ
-
-<div class="play">
-<div>
-<div class="shot"><img src="img/course/s02-button-press.webp" alt="BENTO IDE รัน button-press บน Emulator กรอบ 1 ปุ่ม Run on Emulator กรอบ 2 กด USER BTN 1 ค้างไว้แล้วไฟ RGB ติด กรอบ 3 บรรทัด 10 ถึง 11 ลูป for ที่เรียก is_pressed" style="max-height:235px"></div>
-<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator <a href="https://ide.bentoedge.com/?example=button-press" target="_blank">button-press</a> ขณะกด USER BTN 1 ค้าง เลขในภาพตรงกับขั้นทางขวา</div>
-</div>
-<div>
-<div class="think"><b>ทายก่อนรัน</b> กด USER BTN 1 ค้างไว้ ไฟ RGB จะติดค้าง กะพริบ หรือติดแวบเดียว</div>
-</div>
-</div>
+<div class="lead"><b>ทำไมเริ่มที่นี่:</b> บอร์ดอยู่ที่ห้องเรียน จึงทำตอนต้นคาบในห้อง<br>
+<b>สำเร็จเมื่อ:</b> การ์ดบอร์ดของฉันใน Scene ค่าเปลี่ยนตามมือ<br>
+<b>ที่บ้านต้องทำมาแล้ว:</b> <a href="#134" style="color:#fff">ลองเล่น 1–3</a> ด้วย Emulator · ยังไม่ได้ทำ: ทำต่อหลังกิจกรรม 0 ก่อนกิจกรรม 1<br>
+มี <b>Eva Kit</b>: หน้าถัดไป · มี <b>reTerminal</b>: <a href="#27" style="color:#fff">หน้า 27</a></div>
+<div style="text-align:center;margin-top:8px"><img src="img/steps9/hw/card.webp" alt="การ์ดบอร์ดใน Scene มีค่าขึ้น" style="max-height:170px;height:170px"></div>
 
 ---
 
-## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ (ต่อ)
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ก่อนเริ่ม: โหลด 2 อย่าง
 
-<div class="play">
+<div class="tip" style="font-size:.7em"><b>สำหรับ Eva Kit (ลองแล้วจริง)</b> ภารกิจยังตัดสินบน Emulator ปุ่ม <b>จับคู่ BENTO IDE</b> ช่วยเฉพาะ Emulator ไม่ใช่บอร์ดจริง โน้ตบุ๊กกับบอร์ดอยู่ Wi-Fi เดียวกัน (บอร์ดยังไม่เคยต่อ Wi-Fi ดู <a href="esi-s05.html">คาบ 5</a>) · มี reTerminal ใช้ขั้นใน <a href="esi-s10.html">คาบ 10</a></div>
+
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="fig"><svg viewBox="0 0 1000 315" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:150px" role="img" aria-label="ปุ่มหนึ่งปุ่มอ่านได้สามแบบ ระดับคือกดอยู่ไหม ขอบคือเพิ่งกด รูปแบบต้องดูเวลา">
-<text x="20" y="62" font-size="19" font-weight="700" fill="#37474f">ปุ่ม</text>
-<text x="20" y="132" font-size="19" font-weight="700" fill="#1565c0">ระดับ</text>
-<text x="20" y="202" font-size="19" font-weight="700" fill="#6a1b9a">ขอบ</text>
-<text x="20" y="272" font-size="19" font-weight="700" fill="#e65100">รูปแบบ</text>
-<polyline points="170,80 269,80 269,44 298,44 298,80 417,80 417,44 614,44 614,80 762,80 762,44 782,44 782,80 812,80 812,44 832,44 832,80 960,80" fill="none" stroke="#37474f" stroke-width="4"/>
-<text x="20" y="92" font-size="12" fill="#78909c">สูง = กดอยู่</text>
-<rect x="269" y="112" width="30" height="30" rx="4" fill="#42a5f5"/>
-<rect x="417" y="112" width="198" height="30" rx="4" fill="#42a5f5"/>
-<rect x="762" y="112" width="20" height="30" rx="4" fill="#42a5f5"/>
-<rect x="812" y="112" width="20" height="30" rx="4" fill="#42a5f5"/>
-<text x="516" y="133" font-size="14" fill="#fff" text-anchor="middle">LED ติดตลอดที่กด</text>
-<line x1="170" y1="202" x2="960" y2="202" stroke="#e1bee7" stroke-width="2"/>
-<circle cx="269" cy="202" r="10" fill="#8e24aa"/><text x="269" y="184" font-size="15" font-weight="700" fill="#6a1b9a" text-anchor="middle">1</text>
-<circle cx="417" cy="202" r="10" fill="#8e24aa"/><text x="417" y="184" font-size="15" font-weight="700" fill="#6a1b9a" text-anchor="middle">2</text>
-<circle cx="762" cy="202" r="10" fill="#8e24aa"/><text x="762" y="184" font-size="15" font-weight="700" fill="#6a1b9a" text-anchor="middle">3</text>
-<circle cx="812" cy="202" r="10" fill="#8e24aa"/><text x="812" y="184" font-size="15" font-weight="700" fill="#6a1b9a" text-anchor="middle">4</text>
-<rect x="300" y="254" width="76" height="30" rx="15" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="338" y="275" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">คลิก</text>
-<rect x="458" y="254" width="76" height="30" rx="15" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="496" y="275" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ค้าง</text>
-<rect x="794" y="254" width="76" height="30" rx="15" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="832" y="275" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ดับเบิล</text>
-<text x="269" y="306" font-size="13" fill="#78909c">ปล่อยแล้วรอ 0.4 วิ</text>
-<text x="417" y="306" font-size="13" fill="#78909c">ค้างเกิน 0.8 วิ</text>
-<text x="723" y="306" font-size="13" fill="#78909c">กดสองครั้งติดกัน</text>
-<g><animateMotion dur="9s" repeatCount="indefinite" path="M0 0 H790" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="170" y="30" width="830" height="260" fill="#fff" opacity=".8"/><line x1="170" y1="30" x2="170" y2="290" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
-</svg></div>
-<img src="img/dots/s03/p08-press-dots.webp" alt="แผง HW ปุ่ม USER BTN 1 กับไฟ RGB ที่ติดตอนกดค้าง" style="height:120px;width:auto">
-<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง button-press</div>
+<div class="shot"><img src="img/steps9/s02/rbp-1.webp" alt="เลข 1 ชื่อไฟล์ esi-board-live.bentoscene บนหน้า GitHub" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><b>ไฟล์ Scene</b></a></span></li></ol>
+<div style="font-size:.4em;line-height:1.3;word-break:break-all;color:#555;margin:.1em 0">https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene</div>
 </div>
 <div>
-<div class="dots">
-
-A `gpio.button(0).is_pressed()` → ปุ่ม USER BTN 1 ที่กดค้าง (ภาพ A)
-B `gpio.led(2).on()` → ไฟ RGB ในแผง HW ติดตลอดที่กดค้าง (ภาพ B)
-
+<div class="shot"><img src="img/steps9/s02/rbp-2.webp" alt="เลข 2 ใต้ปุ่ม Download raw file" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>Chrome</b> หน้า GitHub กดปุ่ม <b>Download raw file</b> (ลูกศรลง ขวาสุด)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rbp-3.webp" alt="เลข 3 หน้าต่างตัวอย่าง Eva Kit ส่งค่าจริงขึ้น BENTO Scene" style="max-height:230px"></div>
+<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=esi-eva-board-to-scene" target="_blank"><b>โปรแกรม Eva</b></a> (รอโหลดราว 15 วินาที)</span></li></ol>
 </div>
 </div>
-</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ไฟล์ <code>esi-board-live.bentoscene</code> (ราว 17 KB) อยู่ใน Downloads และแท็บ BENTO IDE เปิดหน้าต่างตัวอย่างค้างไว้ (ถ้ามีหน้าข้อตกลง กดยอมรับก่อน)</div></div>
+<div class="credit">ภาพจาก BENTO IDE และ GitHub ถ่ายจริง กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ · ทำตาม
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ก: เปิดระบบ แล้วแชร์ในเครือข่าย
 
-<div class="play">
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s03/play1-1.webp" alt="เลข 1 การ์ด PSoC Edge Eval Kit เลข 2 ปุ่มกากบาทปิดหน้า Welcome เลข 3 ปุ่ม Connect เลข 4 แถว KitProg3 CMSIS-DAP" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO IDE, Chrome และ BENTO Emulator</div>
+<div class="shot"><img src="img/steps9/s02/rb-open.webp" alt="เลข 1 เมนู เปิด… ใต้ปุ่ม ไฟล์" style="max-height:220px"></div>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO Scene</b> กด <b>⌘O</b> (Windows: <b>Ctrl+O</b>) หรือเมนู <b>ไฟล์</b> › <b>เปิด…</b></span></li></ol>
 </div>
 <div>
-<ol class="steps">
-<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> คลิกการ์ด <b>PSoC Edge Eval Kit</b> (ถ้าแถบล่างซ้ายขึ้นชื่อนี้แล้ว ข้ามขั้นนี้และขั้นถัดไป)</span></li>
-<li><span>ใน <b>BENTO IDE</b> กด <b>×</b> มุมขวาบนของหน้า Welcome</span></li>
-<li><span>ใน <b>BENTO IDE</b> กด <b>Connect</b> มุมขวาบน (ถ้าขึ้น <b>Connected</b> แล้ว ข้ามไปขั้น Examples)</span></li>
-<li><span>ใน <b>Chrome</b> หน้าต่างเลือกพอร์ต คลิกแถว <b>KitProg3 CMSIS-DAP</b></span></li>
-</ol>
+<div class="shot"><img src="img/steps/s10/rb-02.webp" alt="เลข 2 ปุ่ม Open" style="max-height:220px"></div>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO Scene</b> หน้าต่างเลือกไฟล์ โฟลเดอร์ <b>Downloads</b> เลือก <code>esi-board-live.bentoscene</code> กด <b>Open</b></span></li></ol>
 </div>
 </div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ระบบชื่อ บอร์ดจริงในซีน มีชิ้น Eva Kit และ reTerminal</div></div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ · ทำตาม (ต่อ 1)
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ก: เปิดระบบ แล้วแชร์ในเครือข่าย (ต่อ)
 
-<div class="play">
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s03/play1-2.webp" alt="เลข 5 ปุ่ม Connect ในหน้าต่างเลือกพอร์ต เลข 6 ปุ่ม Examples เลข 7 ช่อง Search examples เลข 8 การ์ดของตัวอย่าง" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO IDE, Chrome และ BENTO Emulator</div>
+<div class="shot"><img src="img/steps/s10/rb-03.webp" alt="เลข 3 ลิงก์ ตั้งค่าความปลอดภัย" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO Scene</b> แผงซ้าย กล่องเหลือง กด <b>ตั้งค่าความปลอดภัย</b></span></li></ol>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 4">
-<li><span>ใน <b>Chrome</b> กดปุ่ม <b>Connect</b> ของหน้าต่างนั้น</span></li>
-<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
-<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>Button Press</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>กดปุ่มแล้วไฟติด (Button Press Check)</b></span></li>
-</ol>
+<div class="shot"><img src="img/steps/s10/rb-04.webp" alt="เลข 4 แท็บ เครือข่าย" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO Scene</b> หน้าตั้งค่า รายการซ้าย กด <b>เครือข่าย</b></span></li></ol>
 </div>
 </div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> หน้า ความปลอดภัย แล้วหน้า เครือข่าย</div></div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ · ทำตาม (ต่อ 2)
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ก: เปิดระบบ แล้วแชร์ในเครือข่าย (ต่อ 2)
 
-<div class="play">
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s03/play1-3.webp" alt="เลข 9 ปุ่ม Open in Python เลข 10 ปุ่ม Program to Device เลข 11 ปุ่ม Replace เลข 12 ปุ่ม OK ใต้ Upload Successful" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO IDE, Chrome และ BENTO Emulator</div>
+<div class="shot"><img src="img/steps/s10/rb-05.webp" alt="เลข 5 ตัวเลือก ทุกเครื่องในเครือข่าย" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 4"><li><span>ใน <b>BENTO Scene</b> หน้าตั้งค่า เลื่อนลง เลือก <b>ทุกเครื่องในเครือข่าย</b></span></li></ol>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 8">
-<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
-<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
-<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
-</ol>
+<div class="shot"><img src="img/steps/s10/rb-06.webp" alt="เลข 6 ปุ่มบันทึกและเริ่มใหม่" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 5"><li><span>ใน <b>BENTO Scene</b> หน้าตั้งค่า กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b></span></li></ol>
 </div>
 </div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ตัวเลือก ทุกเครื่องในเครือข่าย ถูกเลือก แล้วมีกล่องให้ตั้งรหัสลับ</div></div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ · ทำตาม (ต่อ 3)
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ก: เปิดระบบ แล้วแชร์ในเครือข่าย (ต่อ 3)
 
-<div class="play">
+<div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s03/play1-4.webp" alt="เลข 13 ปุ่ม USER BTN1 (SW2) บน Eva Kit เลข 14 บรรทัด 10 ถึง 11" style="max-height:260px"></div>
-<div class="credit">ภาพจาก BENTO IDE, Chrome และ BENTO Emulator</div>
-
-<div class="dots" style="font-size:.6em">
-
-`gpio.button(0).is_pressed()` → ปุ่ม USER BTN 1 ที่กดค้าง (ในภาพ เลข 13)
-`gpio.led(2).on()` → ไฟ RGB บนบอร์ดติดตลอดที่กดค้าง (บรรทัด 12 ในภาพ)
-
-</div>
+<div class="shot"><img src="img/steps/s10/rb-07.webp" alt="เลข 7 ช่องรหัสลับ" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 6"><li><span>ใน <b>BENTO Scene</b> กล่องกลางจอ ช่อง <b>รหัสลับ</b> พิมพ์รหัสลับของเรา (12 ตัวขึ้นไป)</span></li></ol>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 12">
-<li><span>ที่<b>บอร์ด</b> กด <b>USER BTN 1</b> (SW2) ค้างไว้ ดูไฟ RGB แล้วปล่อย</span></li>
-<li><span>ใน <b>BENTO IDE</b> หาบรรทัด 10–11 ที่เรียก <code>is_pressed()</code> แล้วคิดต่อ: ถ้าจะนับครั้ง ต้องจำค่าอะไรของรอบก่อน</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ไฟติดตลอดที่กดค้าง นี่คือ <b>ระดับ</b> ยังนับครั้งไม่ได้ กิจกรรม 1 จะนับด้วย <b>ขอบ</b></div>
+<div class="shot"><img src="img/steps/s10/rb-08.webp" alt="เลข 8 ช่องพิมพ์ซ้ำ" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 7"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>พิมพ์ซ้ำ</b> พิมพ์รหัสเดิมอีกครั้ง</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps/s10/rb-09.webp" alt="เลข 9 ปุ่ม ตั้งรหัสลับและล็อกเลย" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 8"><li><span>ใน <b>BENTO Scene</b> กล่องเดียวกัน กด <b>ตั้งรหัสลับและล็อกเลย</b></span></li></ol>
 </div>
 </div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่อง แชร์ในเครือข่ายนี้เลยไหม</div></div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 (ภาพ 9 จากการลองจริงบน Eva Kit) กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> โปรแกรมอ่านปุ่มแค่ราว 4 วินาที กดไม่ทันให้กด <b>Program to Device</b> ใหม่ (บน Emulator ถ้าแผง Virtual Hardware Console ไม่ขึ้น กด <b>HW</b>)</div>
+<div class="tip" style="font-size:.64em"><b>จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน 1 ครั้งต่อเบราว์เซอร์</b> (เมื่อ Scene ไม่รับ ทำหน้า <a href="esi-s02.html#45">ถ้า Scene ไม่รับ Emulator</a> ของคาบ 2)</div>
 
 ---
 
-## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ก: เปิดระบบ แล้วแชร์ในเครือข่าย (ต่อ 4)
 
-<div class="play">
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="จอลูกบิดตั้งอุณหภูมิ เส้นค่าดิบกับเส้นขั้นบันได และบรรทัดอ่านกี่ครั้ง รายงานกี่ครั้ง" style="max-height:220px"></div>
-<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank">aiot-s05-03-pot-setpoint-deadband</a></div>
-<div class="fig"><svg viewBox="0 0 1000 305" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:150px" role="img" aria-label="ลูกบิดหมุนจาก 20 ไป 98 เปอร์เซ็นต์ ค่าดิบสั่นตลอด ค่าที่รายงานเป็นขั้นบันไดและยึดปลายสเกลที่ 100">
-<g stroke="#b0bec5" stroke-width="2" stroke-dasharray="6 6"><path d="M390 270.0 H960"/><path d="M390 49.99999999999997 H960"/></g>
-<g font-size="14" fill="#78909c"><text x="382" y="275.0" text-anchor="end">0 %</text><text x="382" y="54.99999999999997" text-anchor="end">100 %</text></g>
-<polyline points="390.0,227.7 393.0,229.4 396.0,224.5 399.0,230.1 402.1,225.7 405.1,227.3 408.1,230.3 411.1,225.9 414.1,230.5 417.1,226.6 420.2,230.2 423.2,230.0 426.2,226.7 429.2,222.8 432.2,229.6 435.2,228.7 438.3,224.8 441.3,221.7 444.3,225.3 447.3,227.0 450.3,221.4 453.3,230.4 456.3,222.5 459.4,228.0 462.4,229.4 465.4,229.7 468.4,227.9 471.4,222.9 474.4,229.1 477.5,225.2 480.5,224.7 483.5,227.2 486.5,225.5 489.5,230.2 492.5,230.3 495.6,228.8 498.6,224.3 501.6,226.7 504.6,227.8 507.6,225.2 510.6,226.5 513.7,227.9 516.7,223.2 519.7,224.1 522.7,228.5 525.7,225.3 528.7,225.8 531.7,222.4 534.8,223.8 537.8,228.1 540.8,221.4 543.8,229.7 546.8,226.8 549.8,223.5 552.9,229.4 555.9,226.1 558.9,230.5 561.9,223.5 564.9,219.5 567.9,218.3 571.0,212.4 574.0,214.8 577.0,208.1 580.0,206.0 583.0,203.1 586.0,201.3 589.0,194.6 592.1,190.5 595.1,192.1 598.1,187.2 601.1,190.0 604.1,180.8 607.1,178.3 610.2,171.9 613.2,170.5 616.2,172.7 619.2,168.7 622.2,162.9 625.2,166.2 628.3,158.9 631.3,158.7 634.3,156.2 637.3,153.7 640.3,143.8 643.3,147.0 646.3,142.8 649.4,138.4 652.4,130.7 655.4,135.3 658.4,128.7 661.4,124.7 664.4,118.5 667.5,116.1 670.5,112.6 673.5,115.3 676.5,110.9 679.5,108.4 682.5,100.3 685.6,96.6 688.6,101.4 691.6,98.1 694.6,94.5 697.6,91.5 700.6,86.0 703.7,82.0 706.7,82.1 709.7,81.6 712.7,74.6 715.7,72.0 718.7,67.1 721.7,60.3 724.8,59.8 727.8,58.5 730.8,54.5 733.8,52.7 736.8,58.7 739.8,50.5 742.9,51.7 745.9,50.8 748.9,51.5 751.9,55.4 754.9,55.4 757.9,58.2 761.0,53.1 764.0,58.6 767.0,58.6 770.0,57.2 773.0,57.7 776.0,55.9 779.0,58.7 782.1,59.2 785.1,57.8 788.1,58.3 791.1,55.7 794.1,59.0 797.1,50.8 800.2,53.3 803.2,57.8 806.2,56.8 809.2,55.9 812.2,55.7 815.2,58.1 818.3,51.0 821.3,50.0 824.3,54.7 827.3,54.6 830.3,58.4 833.3,58.3 836.3,55.9 839.4,56.7 842.4,51.2 845.4,57.7 848.4,59.0 851.4,50.0 854.4,54.1 857.5,57.8 860.5,54.0 863.5,59.0 866.5,54.1 869.5,50.0 872.5,50.9 875.6,52.5 878.6,56.7 881.6,55.7 884.6,57.6 887.6,51.8 890.6,54.1 893.7,51.7 896.7,56.0 899.7,57.1 902.7,51.4 905.7,50.0 908.7,51.0 911.7,51.4 914.8,51.3 917.8,52.1 920.8,57.0 923.8,54.2 926.8,55.8 929.8,59.0 932.9,59.0 935.9,56.5 938.9,56.7 941.9,52.5 944.9,50.0 947.9,54.9 951.0,50.2 954.0,50.0 957.0,50.0 960.0,55.7" fill="none" stroke="#90caf9" stroke-width="2.5"/>
-<polyline points="390.0,226.0 393.0,226.0 396.0,226.0 399.0,226.0 402.1,226.0 405.1,226.0 408.1,226.0 411.1,226.0 414.1,226.0 417.1,226.0 420.2,226.0 423.2,226.0 426.2,226.0 429.2,226.0 432.2,226.0 435.2,226.0 438.3,226.0 441.3,226.0 444.3,226.0 447.3,226.0 450.3,226.0 453.3,226.0 456.3,226.0 459.4,226.0 462.4,226.0 465.4,226.0 468.4,226.0 471.4,226.0 474.4,226.0 477.5,226.0 480.5,226.0 483.5,226.0 486.5,226.0 489.5,226.0 492.5,226.0 495.6,226.0 498.6,226.0 501.6,226.0 504.6,226.0 507.6,226.0 510.6,226.0 513.7,226.0 516.7,226.0 519.7,226.0 522.7,226.0 525.7,226.0 528.7,226.0 531.7,226.0 534.8,226.0 537.8,226.0 540.8,226.0 543.8,226.0 546.8,226.0 549.8,226.0 552.9,226.0 555.9,226.0 558.9,226.0 561.9,226.0 564.9,226.0 567.9,226.0 571.0,226.0 571.0,212.8 574.0,212.8 577.0,212.8 580.0,212.8 583.0,212.8 586.0,212.8 586.0,201.8 589.0,201.8 592.1,201.8 592.1,190.8 595.1,190.8 598.1,190.8 601.1,190.8 604.1,190.8 607.1,190.8 607.1,177.6 610.2,177.6 613.2,177.6 616.2,177.6 619.2,177.6 622.2,177.6 622.2,162.2 625.2,162.2 628.3,162.2 631.3,162.2 634.3,162.2 637.3,162.2 640.3,162.2 640.3,144.6 643.3,144.6 646.3,144.6 649.4,144.6 652.4,144.6 652.4,131.4 655.4,131.4 658.4,131.4 661.4,131.4 664.4,131.4 664.4,118.2 667.5,118.2 670.5,118.2 673.5,118.2 676.5,118.2 679.5,118.2 682.5,118.2 682.5,100.6 685.6,100.6 688.6,100.6 691.6,100.6 694.6,100.6 697.6,100.6 700.6,100.6 700.6,85.2 703.7,85.2 706.7,85.2 709.7,85.2 712.7,85.2 715.7,85.2 715.7,72.0 718.7,72.0 721.7,72.0 721.7,61.0 724.8,61.0 727.8,61.0 730.8,61.0 733.8,61.0 736.8,61.0 739.8,61.0 742.9,61.0 745.9,61.0 748.9,61.0 751.9,61.0 754.9,61.0 757.9,61.0 761.0,61.0 764.0,61.0 767.0,61.0 770.0,61.0 773.0,61.0 776.0,61.0 779.0,61.0 782.1,61.0 785.1,61.0 788.1,61.0 791.1,61.0 794.1,61.0 797.1,61.0 800.2,61.0 803.2,61.0 806.2,61.0 809.2,61.0 812.2,61.0 815.2,61.0 818.3,61.0 821.3,61.0 824.3,61.0 827.3,61.0 830.3,61.0 833.3,61.0 836.3,61.0 839.4,61.0 842.4,61.0 845.4,61.0 848.4,61.0 851.4,61.0 854.4,61.0 857.5,61.0 860.5,61.0 863.5,61.0 866.5,61.0 869.5,61.0 872.5,61.0 875.6,61.0 878.6,61.0 881.6,61.0 884.6,61.0 887.6,61.0 890.6,61.0 893.7,61.0 896.7,61.0 899.7,61.0 902.7,61.0 905.7,61.0 908.7,61.0 911.7,61.0 914.8,61.0 917.8,61.0 920.8,61.0 923.8,61.0 926.8,61.0 929.8,61.0 932.9,61.0 935.9,61.0 938.9,61.0 941.9,61.0 944.9,61.0 947.9,61.0 951.0,61.0 954.0,61.0 957.0,61.0 960.0,61.0" fill="none" stroke="#1565c0" stroke-width="4"/>
-<text x="400" y="208" font-size="15" fill="#1565c0">ไม่แตะ แต่ค่าดิบยังสั่น ค่าที่รายงานนิ่ง</text>
-<text x="960" y="26" font-size="15" fill="#c62828" text-anchor="end">หมุนสุดได้แค่ 98 → ยึดเป็น 100</text>
-<g font-size="15"><rect x="400" y="290" width="22" height="4" fill="#90caf9"/><text x="430" y="297" fill="#37474f">ค่าดิบ</text><rect x="520" y="289" width="22" height="6" fill="#1565c0"/><text x="550" y="297" fill="#37474f">ค่าที่รายงาน (ขั้นบันได)</text></g>
-<circle cx="170" cy="160" r="104" fill="#eceff1"/>
-<path d="M 96.5 233.5 A 104 104 0 1 1 243.5 233.5" fill="none" stroke="#b0bec5" stroke-width="6"/>
-<g><animateTransform attributeName="transform" type="rotate" dur="9s" repeatCount="indefinite" values="-81.0 170 160;-81.0 170 160;129.60000000000002 170 160;129.60000000000002 170 160" keyTimes="0;0.276;0.552;1"/><circle cx="170" cy="160" r="78" fill="#37474f"/><rect x="164" y="88" width="12" height="44" rx="6" fill="#ffd54f"/></g>
-<text x="170" y="296" font-size="18" font-weight="700" fill="#37474f" text-anchor="middle">ลูกบิด POTEN</text>
-<g><animateMotion dur="9s" repeatCount="indefinite" path="M0 0 H570" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="390" y="30" width="610" height="250" fill="#fff" opacity=".8"/><line x1="390" y1="30" x2="390" y2="280" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
-</svg></div>
-<div class="credit">ตัวเลขในภาพวาดเป็นตัวอย่าง หมุนสุดได้แค่ 98 จึงยึดเป็น 100</div>
+<div class="shot"><img src="img/steps/s10/rb-10.webp" alt="เลข 10 ปุ่ม แชร์ตอนนี้" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 9"><li><span>ใน <b>BENTO Scene</b> กล่องกลางจอ กด <b>แชร์ตอนนี้</b></span></li></ol>
 </div>
 <div>
-<div class="think"><b>ทายก่อนรัน</b> ปล่อยลูกบิดไว้เฉย ๆ โปรแกรมจะรายงานค่าใหม่บ่อยแค่ไหน</div>
+<div class="shot"><img src="img/steps/s10/rb-11.webp" alt="เลข 11 ปุ่มปิดหน้าตั้งค่า" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 10"><li><span>ใน <b>BENTO Scene</b> หน้าตั้งค่า มุมขวาบน กด <b>×</b></span></li></ol>
 </div>
 </div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> แถบบนขึ้น แชร์แล้ว · เฉพาะที่จับคู่</div></div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ (ต่อ)
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ข: จับคู่บอร์ด
 
-![bg right:34% contain](img/dots/s03/p10-pot-count.webp)
-
-<div class="play" style="display:block">
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps/s10/rb-12.webp" alt="เลข 12 ป้าย แชร์แล้ว" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 11"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>แชร์แล้ว · เฉพาะที่จับคู่</b></span></li></ol>
 </div>
+<div>
+<div class="shot"><img src="img/steps/s10/rb-13.webp" alt="เลข 13 ปุ่ม จับคู่บอร์ด" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 12"><li><span>ใน <b>BENTO Scene</b> กล่อง แชร์และจับคู่ กด <b>จับคู่บอร์ด</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่อง จับคู่บอร์ด</div></div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ · ทำตาม
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ข: จับคู่บอร์ด (ต่อ)
 
-<div class="play">
+<div class="warn">บทบาท <b>เกตเวย์</b> ใช้ไม่ได้ Scene จะตัดการเชื่อมต่อบอร์ด</div>
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s03/play2-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+<div class="shot"><img src="img/steps/s10/rb-14.webp" alt="เลข 14 ช่องชื่อบอร์ด" style="max-height:220px"></div>
+<ol class="steps" style="counter-reset:st 13"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>ชื่อบอร์ด</b> พิมพ์ <code>bento-eva-board</code> (ต้องตรงกับ <code>CLIENT</code> ในโปรแกรม)</span></li></ol>
 </div>
 <div>
-<ol class="steps">
-<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
-<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>Pot setpoint</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>ลูกบิดตั้งค่าพร้อมแถบตาย (Pot setpoint with dead-band)</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
-</ol>
+<div class="shot"><img src="img/steps/s10/rb-15.webp" alt="เลข 15 ช่องบทบาทเลือกผู้ควบคุม" style="max-height:220px"></div>
+<ol class="steps" style="counter-reset:st 14"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>บทบาท</b> เลือก <b>ผู้ควบคุม (สั่งงานได้)</b></span></li></ol>
 </div>
 </div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ชื่อ bento-eva-board บทบาท ผู้ควบคุม</div></div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ · ทำตาม (ต่อ 1)
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ข: จับคู่บอร์ด (ต่อ 2)
 
-<div class="play">
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s03/play2-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ลูกบิด POTEN บน Eva Kit" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+<div class="shot"><img src="img/steps/s10/rb-16.webp" alt="เลข 16 ช่องติ๊กหัวข้อของบอร์ด" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 15"><li><span>ใน <b>BENTO Scene</b> กรอบหัวข้อ ติ๊ก <code>esi/eva1/state</code></span></li></ol>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 4">
-<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
-<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
-<li><span>ที่<b>บอร์ด</b> หมุน <b>POTEN</b> ช้า ๆ แล้วปล่อยมือ ดูเส้นค่าดิบกับเส้นขั้นบันได</span></li>
-</ol>
+<div class="shot"><img src="img/steps/s10/rb-17.webp" alt="เลข 17 ปุ่ม สร้างรหัส" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 16"><li><span>ใน <b>BENTO Scene</b> มุมล่างของกล่อง กด <b>สร้างรหัส</b></span></li></ol>
 </div>
 </div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> รหัสใช้ครั้งเดียว กับเวลานับถอยหลัง 10 นาที ห้ามถ่ายหรือส่งต่อรหัส</div></div>
+<div class="ifnot" style="font-size:.72em"><b>ถ้าไม่เห็นแบบนี้:</b> หน้าต่างรหัสปิดก่อนพิมพ์รหัสในข้อ 28 เสร็จ (รุ่น 0.7.4 ปิดเมื่อคลิกนอกหน้าต่าง) ให้ทำข้อ 12–17 ใหม่ (กด จับคู่บอร์ด › สร้างรหัส)</div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ · ทำตาม (ต่อ 2)
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ค: เปิดโปรแกรมใน BENTO IDE
 
-<div class="play">
+<div class="tip" style="font-size:.72em">ค้นใน <b>Examples</b> แล้วขึ้น 0 examples แปลว่าเลือกบอร์ดอื่นอยู่ ใช้ลิงก์ในก่อนเริ่มจะเปิดได้เลย</div>
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s03/play2-3.webp" alt="เลข 9 บรรทัดนับจำนวนครั้ง เลข 10 บรรทัด DEAD_PCT เลข 11 ปุ่ม Program to Device เลข 12 ปุ่ม Replace" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+<div class="shot"><img src="img/steps9/s02/rbi-18.webp" alt="เลข 18 ปุ่ม Open in Python" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 17"><li><span>ใน <b>BENTO IDE</b> แท็บจากก่อนเริ่ม ข้อ 3 มุมล่างของกล่องตัวอย่าง กด <b>Open in Python</b></span></li></ol>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 8">
-<li><span>ที่<b>จอ</b> จดบรรทัด <b>อ่าน __ ครั้ง / รายงาน __ ครั้ง</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 35 แก้ <code>DEAD_PCT = 2.0</code> เป็น <code>DEAD_PCT = 0</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
-<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
-</ol>
+<div class="shot"><img src="img/steps9/s02/rbi-19.webp" alt="เลข 19 ปุ่ม Welcome บนแถบบน" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 18"><li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Welcome</b></span></li></ol>
 </div>
 </div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> โค้ดเปิดแล้ว แล้วหน้าเลือกบอร์ดขึ้นมา</div></div>
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em">ถ้าขึ้นกล่อง <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b> <img src="img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" style="height:60px;width:auto;vertical-align:middle"></div></div>
+<div class="credit">ภาพจาก BENTO IDE และ GitHub ถ่ายจริง กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ · ทำตาม (ต่อ 3)
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ค: เปิดโปรแกรมใน BENTO IDE (ต่อ)
 
-<div class="play">
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s03/play2-4.webp" alt="เลข 13 ปุ่ม OK ใต้ Upload Successful เลข 14 จำนวนครั้งที่รายงาน" style="max-height:260px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
-</div>
-<div>
-<ol class="steps" style="counter-reset:st 12">
-<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
-<li><span>ที่<b>จอ</b> ไม่แตะลูกบิด ดูจำนวน <b>รายงาน</b> อีกครั้ง</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> อ่านเป็นร้อยครั้ง รายงานจริงไม่กี่ครั้ง ตั้ง <code>DEAD_PCT = 0</code> จำนวนรายงานจริงพุ่งขึ้น</div>
-</div>
-</div>
-
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> หา <code>DEAD_PCT</code> ไม่เจอ อยู่ในส่วนตั้งค่าบนหัวไฟล์ ค่าดิบขยับเองทั้งที่ไม่มีใครแตะเป็นเรื่องปกติ ลูกบิดเป็นเลข ADC ที่สั่นนิดหน่อยตลอด · บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> แทน แล้วกดหรือหมุนในแผง <b>HW</b></div>
-
----
-## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ
-
-<div class="play">
-<div>
-<div class="fig"><svg viewBox="0 0 1000 365" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:175px" role="img" aria-label="ลูปเดียวมีหลาย timer อ่านทุก 50 มิลลิวินาทีจึงจับการกดได้ทุกครั้ง ตัดสิน วาดจอ และรายงานห่างกว่า">
-<text x="20" y="56" font-size="17" font-weight="700" fill="#e65100">ปุ่ม (เหตุการณ์)</text>
-<text x="20" y="116" font-size="17" font-weight="700" fill="#1565c0">อ่าน ทุก 50 ms</text>
-<text x="20" y="176" font-size="17" font-weight="700" fill="#6a1b9a">ตัดสิน ทุก 200 ms</text>
-<text x="20" y="236" font-size="17" font-weight="700" fill="#2e7d32">วาดจอ ทุก 500 ms</text>
-<text x="20" y="296" font-size="17" font-weight="700" fill="#455a64">รายงาน ทุก 3 วิ</text>
-<rect x="332.2" y="36" width="34.1" height="28" rx="6" fill="#ffb74d"/>
-<rect x="558.5" y="36" width="24.3" height="28" rx="6" fill="#ffb74d"/>
-<rect x="767.8" y="36" width="41.4" height="28" rx="6" fill="#ffb74d"/>
-<line x1="230.0" y1="94" x2="230.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="242.2" y1="94" x2="242.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="254.3" y1="94" x2="254.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="266.5" y1="94" x2="266.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="278.7" y1="94" x2="278.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="290.8" y1="94" x2="290.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="303.0" y1="94" x2="303.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="315.2" y1="94" x2="315.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="327.3" y1="94" x2="327.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="339.5" y1="94" x2="339.5" y2="126" stroke="#e65100" stroke-width="4"/>
-<line x1="351.7" y1="94" x2="351.7" y2="126" stroke="#e65100" stroke-width="4"/>
-<line x1="363.8" y1="94" x2="363.8" y2="126" stroke="#e65100" stroke-width="4"/>
-<line x1="376.0" y1="94" x2="376.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="388.2" y1="94" x2="388.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="400.3" y1="94" x2="400.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="412.5" y1="94" x2="412.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="424.7" y1="94" x2="424.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="436.8" y1="94" x2="436.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="449.0" y1="94" x2="449.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="461.2" y1="94" x2="461.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="473.3" y1="94" x2="473.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="485.5" y1="94" x2="485.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="497.7" y1="94" x2="497.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="509.8" y1="94" x2="509.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="522.0" y1="94" x2="522.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="534.2" y1="94" x2="534.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="546.3" y1="94" x2="546.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="558.5" y1="94" x2="558.5" y2="126" stroke="#e65100" stroke-width="4"/>
-<line x1="570.7" y1="94" x2="570.7" y2="126" stroke="#e65100" stroke-width="4"/>
-<line x1="582.8" y1="94" x2="582.8" y2="126" stroke="#e65100" stroke-width="4"/>
-<line x1="595.0" y1="94" x2="595.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="607.2" y1="94" x2="607.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="619.3" y1="94" x2="619.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="631.5" y1="94" x2="631.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="643.7" y1="94" x2="643.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="655.8" y1="94" x2="655.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="668.0" y1="94" x2="668.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="680.2" y1="94" x2="680.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="692.3" y1="94" x2="692.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="704.5" y1="94" x2="704.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="716.7" y1="94" x2="716.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="728.8" y1="94" x2="728.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="741.0" y1="94" x2="741.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="753.2" y1="94" x2="753.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="765.3" y1="94" x2="765.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="777.5" y1="94" x2="777.5" y2="126" stroke="#e65100" stroke-width="4"/>
-<line x1="789.7" y1="94" x2="789.7" y2="126" stroke="#e65100" stroke-width="4"/>
-<line x1="801.8" y1="94" x2="801.8" y2="126" stroke="#e65100" stroke-width="4"/>
-<line x1="814.0" y1="94" x2="814.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="826.2" y1="94" x2="826.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="838.3" y1="94" x2="838.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="850.5" y1="94" x2="850.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="862.7" y1="94" x2="862.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="874.8" y1="94" x2="874.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="887.0" y1="94" x2="887.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="899.2" y1="94" x2="899.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="911.3" y1="94" x2="911.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="923.5" y1="94" x2="923.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="935.7" y1="94" x2="935.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="947.8" y1="94" x2="947.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<line x1="960.0" y1="94" x2="960.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
-<rect x="225.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="273.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="322.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="371.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="419.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="468.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="517.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="565.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="614.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="663.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="711.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="760.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="809.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="857.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="906.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="955.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
-<rect x="221.0" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
-<rect x="342.7" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
-<rect x="464.3" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
-<rect x="586.0" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
-<rect x="707.7" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
-<rect x="829.3" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
-<rect x="951.0" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
-<rect x="216.0" y="274" width="28" height="30" rx="5" fill="#78909c"/>
-<rect x="946.0" y="274" width="28" height="30" rx="5" fill="#78909c"/>
-<line x1="230" y1="322" x2="960" y2="322" stroke="#90a4ae" stroke-width="2"/>
-<text x="230" y="342" font-size="14" fill="#546e7a" text-anchor="middle">0</text>
-<text x="352" y="342" font-size="14" fill="#546e7a" text-anchor="middle">500</text>
-<text x="473" y="342" font-size="14" fill="#546e7a" text-anchor="middle">1000</text>
-<text x="595" y="342" font-size="14" fill="#546e7a" text-anchor="middle">1500</text>
-<text x="717" y="342" font-size="14" fill="#546e7a" text-anchor="middle">2000</text>
-<text x="838" y="342" font-size="14" fill="#546e7a" text-anchor="middle">2500</text>
-<text x="960" y="342" font-size="14" fill="#546e7a" text-anchor="middle">3000</text>
-<text x="960" y="362" font-size="14" fill="#546e7a" text-anchor="end">ms</text>
-<g><animateMotion dur="10s" repeatCount="indefinite" path="M0 0 H740" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="230" y="28" width="780" height="284" fill="#fff" opacity=".8"/><line x1="230" y1="28" x2="230" y2="312" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
-</svg></div>
-<p style="font-size:.6em;margin:.1em 0">แต่ละงานมีนัดของตัวเอง ทุกรอบถาม <code>ticks_diff(now, t_last) &gt;= ทุกกี่ ms</code> ถึงนัดค่อยทำ แล้วจดเวลาใหม่ ปุ่มถูกอ่านทุก 50 ms จึงไม่พลาด</p>
-<div class="shot"><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูป รอบที่ 40 คาบรอบ 201 ms ช้าสะสม" style="max-height:150px"><div class="credit">ขั้น 1–2 aiot-s01-07-ticks-and-beat</div></div>
-<div class="credit">ภาพจาก BENTO Emulator จังหวะในภาพวาดจาก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank">s03_field_watch.py</a></div>
+<div class="shot"><img src="img/steps9/s02/rbi-20.webp" alt="เลข 20 การ์ด PSoC Edge Eval Kit" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 19"><li><span>ใน <b>BENTO IDE</b> หน้าเลือกบอร์ด กดการ์ด <b>PSoC Edge Eval Kit</b></span></li></ol>
 </div>
 <div>
-<div class="think"><b>ทายก่อนรัน</b> ลูปที่หลับ 200 ms ทุกรอบ ผ่านไป 40 รอบ จะช้ากว่านาฬิกาไหม</div>
+<div class="shot"><img src="img/steps9/s02/rbi-21.webp" alt="เลข 21 ปุ่มปิดหน้าเลือกบอร์ด" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO IDE</b> หน้าเดียวกัน มุมขวาบน กด <b>×</b></span></li></ol>
 </div>
 </div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> การ์ด Eval Kit มีกรอบม่วง แล้วหน้าเลือกบอร์ดปิด</div></div>
+<div class="credit">ภาพจาก BENTO IDE และ GitHub ถ่ายจริง กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ทำตาม
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ค: เปิดโปรแกรมใน BENTO IDE (ต่อ 2)
 
-<div class="play">
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s03/play3a-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+<div class="shot"><img src="img/steps9/s02/rbi-22.webp" alt="เลข 22 ชื่อบอร์ดมุมล่างซ้าย PSoC Edge Eval Kit" style="max-height:250px"></div>
+<ol class="steps" style="counter-reset:st 21"><li><span>ใน <b>BENTO IDE</b> ดูมุมล่างซ้าย ต้องเป็น <b>PSoC Edge Eval Kit</b></span></li></ol>
 </div>
 <div>
-<ol class="steps">
-<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
-<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>ticks_ms</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>คาบ 01 · 07. ticks_ms กับคาบจริงของลูป</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
-</ol>
+<div class="shot"><img src="img/steps9/s02/rbi-23.webp" alt="เลข 23 บรรทัดแรกของโค้ด SCENE_IP" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 22"><li><span>ใน <b>BENTO IDE</b> ดูช่องโค้ด บรรทัด 1 ต้องเป็น <code>SCENE_IP = ""</code></span></li></ol>
 </div>
 </div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> บอร์ดเป็น Eva Kit และโค้ดตัวอย่างยังอยู่ครบ</div></div>
+<div class="credit">ภาพจาก BENTO IDE และ GitHub ถ่ายจริง กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ทำตาม (ต่อ)
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ง: บอร์ดใส่รหัส
 
-<div class="play">
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s03/play3a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 จอช้าสะสม" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+<div class="shot"><img src="img/steps/s10/rb-24.webp" alt="เลข 24 ปุ่ม Connect" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 23"><li><span>ใน <b>BENTO IDE</b> เสียบสาย USB แล้วกด <b>Connect</b> มุมขวาบน</span></li></ol>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 4">
-<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
-<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
-<li><span>ที่<b>จอ</b> ดูเลข <b>ช้าสะสม</b> ท่าที่ 1 (หลับ 200 ms ทุกรอบ) แล้วท่าที่ 2 (หักเวลางานก่อนหลับ)</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ท่าที่ 1 ช้าสะสมโตทุกรอบ ท่าที่ 2 หยุดโต</div>
+<div class="shot"><img src="img/steps/s10/rb-25.webp" alt="เลข 25 รายการ KitProg3" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 24"><li><span>ใน <b>BENTO IDE</b> หน้าต่างของเบราว์เซอร์ เลือก <b>KitProg3 CMSIS-DAP</b></span></li></ol>
 </div>
 </div>
-
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> แทน แล้วกดหรือหมุนในแผง <b>HW</b></div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> รายการพอร์ตมี KitProg3 ถูกเลือก</div></div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ฟังปุ่มระหว่างรอ
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ง: บอร์ดใส่รหัส (ต่อ)
 
-<div class="play">
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s03/play3b-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+<div class="shot"><img src="img/steps/s10/rb-26.webp" alt="เลข 26 ปุ่ม Connect ในหน้าต่าง" style="max-height:260px"></div>
+<ol class="steps" style="counter-reset:st 25"><li><span>ใน <b>BENTO IDE</b> หน้าต่างเดียวกัน กด <b>Connect</b></span></li></ol>
 </div>
 <div>
-<ol class="steps">
-<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
-<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>ส่งทุก 5 วิ</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>คาบ 10 · 05. ส่งทุก 5 วิ โดยไม่หยุดฟังคำสั่ง</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
-</ol>
+<div class="shot"><img src="img/steps/s10/rb-27.webp" alt="เลข 27 ช่องพิมพ์คำสั่ง import mqtt" style="max-height:260px"></div>
+<ol class="steps" style="counter-reset:st 26"><li><span>ใน <b>BENTO IDE</b> ช่องใต้ TERMINAL พิมพ์บรรทัดในกล่องโค้ด แล้ว Enter</span></li></ol>
+<pre style="font-size:1.05em;line-height:1.45;margin:.25em 0;padding:.45em .9em"><code>import mqtt</code></pre>
 </div>
 </div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> TERMINAL ขึ้น <code>Connected to PSoC Edge E84</code> (ยังไม่ขึ้น อย่าเพิ่งทำข้อ 28)</div></div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ฟังปุ่มระหว่างรอ (ต่อ 1)
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ง: บอร์ดใส่รหัส (ต่อ 2)
 
-<div class="play">
+<pre style="font-size:1.05em;line-height:1.45;margin:.25em 0;padding:.45em .9em"><code>mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")</code></pre>
+<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:.15em 0;align-items:start">
+<figure style="margin:0;text-align:center"><img src="img/steps9/pair/a-code.webp" alt="A รหัส 9 ตัวในกล่อง จับคู่บอร์ด ของ Scene ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>A</b> = รหัส 9 ตัวนี้ → ใส่แทน <b>รหัสจากข้อ 17</b> (พิมพ์เอง)</figcaption></figure>
+<figure style="margin:0;text-align:center"><img src="img/steps9/pair/b-ip.webp" alt="B ช่อง IP เครื่องนี้ ในแผง ต่อบอร์ด ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>B</b> = ใส่แทน <b>IP เครื่อง Scene</b></figcaption></figure>
+</div>
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s03/play3b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+<div class="shot"><img src="img/steps/s10/rb-28.webp" alt="เลข 28 ช่องพิมพ์คำสั่ง mqtt.pair ปิดรหัสและ IP" style="max-height:100px"></div>
+<ol class="steps" style="counter-reset:st 27"><li><span>ใน <b>BENTO IDE</b> ช่องเดิม พิมพ์บรรทัดในกล่องโค้ด แล้ว Enter</span></li></ol>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 4">
-<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
-<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
-</ol>
+<div class="shot"><img src="img/steps/s10/rb-pair-result.webp" alt="TERMINAL ขึ้น PAIR paired as bento-eva-board ปิด IP และรหัส" style="max-height:100px"></div>
+<div class="see" style="font-size:.66em"><b>ควรเห็น</b> Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม ภายใน 2 นาที หลังข้อ 29 TERMINAL ขึ้น <code>[PAIR] paired as 'bento-eva-board'</code></div>
 </div>
 </div>
+<div class="ifnot" style="font-size:.64em"><b>ถ้าเห็นแบบนี้:</b> ถ้า TERMINAL ขึ้น <code>[REPL→Emulator] ไม่ได้เชื่อมต่อบอร์ด</code> หรือ <code>no attribute 'pair'</code> = ยังไม่ได้ต่อบอร์ด ทำข้อ 24–26 (Connect → KitProg3) จนเห็น <code>Connected to PSoC Edge E84</code> แล้วทำข้อ 27–28 ใหม่ เกิน 10 นาทีแล้ว ให้สร้างรหัสใหม่ใน Scene ก่อน</div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
-## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ฟังปุ่มระหว่างรอ (ต่อ 2)
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ง: บอร์ดใส่รหัส (ต่อ 3)
 
-<div class="play">
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/s03/play3b-3.webp" alt="เลข 8 ปุ่ม USER BTN1 (SW2) บน Eva Kit เลข 9 เลขรอบลูปและเลขที่ส่ง" style="max-height:260px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+<div class="shot"><img src="img/steps/s10/rb-29.webp" alt="เลข 29 ปุ่ม รับเข้า" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 28"><li><span>ใน <b>BENTO Scene</b> กล่อง บอร์ดขอเข้าร่วม ตรวจชื่อ แล้วกด <b>รับเข้า</b></span></li></ol>
 </div>
 <div>
-<ol class="steps" style="counter-reset:st 7">
-<li><span>ที่<b>บอร์ด</b> กด <b>USER BTN 1</b> (SW2) ระหว่างรอส่ง</span></li>
-<li><span>ที่<b>จอ</b> เทียบเลขรอบลูปกับเลขที่ส่งแล้ว</span></li>
-</ol>
-<div class="see"><b>ควรเห็น</b> ส่งทุก 5 วินาที แต่การกดยังถูกนับทันที</div>
+<div class="shot"><img src="img/steps/s10/rb-30.webp" alt="เลข 30 ปุ่ม เสร็จ" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 29"><li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span></li></ol>
 </div>
 </div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่องปิด บอร์ดอยู่ในรายการบอร์ดของแผง ต่อบอร์ด</div></div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> เลขช้าสะสมบน Emulator อาจต่างจากบอร์ด จดว่าได้จากที่ไหน ห้ามลบเวลาด้วย <code>t2 - t1</code> ตัวนับ ticks นับขึ้นแล้ววนกลับ ใช้ <code>time.ticks_diff(t2, t1)</code> เสมอ · บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> แทน แล้วกดหรือหมุนในแผง <b>HW</b></div>
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene จ: ใส่ 5 บรรทัด แล้วส่งลงบอร์ด
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps/s10/rb-31.webp" alt="เลข 31 ไอคอนคัดลอก 5 บรรทัด" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 30"><li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด (ไม่เห็นกล่อง ให้กาง <b>▸ วิธีต่อบอร์ดใหม่</b>)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps/s10/rb-32.webp" alt="เลข 32 บรรทัด 1 ถึง 6 ที่เลือก" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 31"><li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> บรรทัด 1–6 ถูกเลือกครบ</div></div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้ ภาพข้อ 31 ใช้พอร์ต 18830 ของเครื่องทดลอง ของคุณมักเป็น 1883 ใช้ค่าจากเครื่องตัวเอง</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene จ: ใส่ 5 บรรทัด แล้วส่งลงบอร์ด (ต่อ)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps/s10/rb-33.webp" alt="เลข 33 5 บรรทัดที่วางแล้ว" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 32"><li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดที่คัดลอกในข้อ 31 ทับ ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps/s10/rb-34.webp" alt="เลข 34 ปุ่ม Program to Device" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 33"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> IDE ถามเรื่อง Replace หรือเริ่มส่งทันที</div></div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene จ: ใส่ 5 บรรทัด แล้วส่งลงบอร์ด (ต่อ 2)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps/s10/rb-35.webp" alt="เลข 35 ปุ่ม Replace" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 34"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Replace … on the board?</b> กด <b>Replace</b> (ขึ้นเมื่อบอร์ดมีโปรแกรมอยู่แล้ว ไม่ขึ้นก็ข้ามไปข้อ 36)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps/s10/rb-36.webp" alt="เลข 36 ปุ่ม OK ของ Upload Successful" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 35"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่องปิด โปรแกรมรันบนบอร์ดแล้ว</div></div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene จ: ใส่ 5 บรรทัด แล้วส่งลงบอร์ด (ต่อ 3)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps/s10/rb-37.webp" alt="เลข 37 ชิ้นบอร์ด Eva Kit ที่ค่าตามบอร์ด" style="max-height:220px"></div>
+<ol class="steps" style="counter-reset:st 36"><li><span>ใน <b>BENTO Scene</b> ดูชิ้น <b>บอร์ด Eva Kit ของคุณ</b> แล้วเอียงบอร์ดจริง</span></li></ol>
+</div>
+<div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> Scene ตัดการเชื่อมต่อ (ภาพล่าง) แปลว่าบทบาทหรือหัวข้อผิด จับคู่ใหม่ตั้งแต่ข้อ 13 โปรแกรมอื่น: ชื่อ = <code>CLIENT</code> และติ๊กหัวข้อที่โปรแกรมนั้นส่ง</div>
+
+<div class="shot"><img src="img/steps/s10/rb-90.webp" alt="ข้อความของ Scene ว่าตัดการเชื่อมต่อบอร์ดเพราะส่งนอกสิทธิ์" style="max-height:90px"></div>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> บอร์ดในรายการมีจุดเขียว ค่าบนชิ้นเปลี่ยนตามบอร์ด (แผงซ้ายอาจยังขึ้น ต่อแล้ว รอค่าแรก ไม่ต้องรอ)</div></div>
+<div class="tip" style="font-size:.66em"><b>ปุ่มและสัมผัสบนบอร์ด:</b> กดค้างไว้ 2–3 วินาที (บอร์ดส่งค่าวินาทีละครั้ง กดสั้นการ์ดอาจไม่ทันเห็น)</div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+<div class="tip" style="font-size:.66em">เสร็จแล้วเลิกแชร์ Scene: ขั้นพร้อมภาพอยู่ใน <a href="esi-s09.html">คาบ 9</a></div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal: อ่านก่อนเริ่ม
+
+<div class="ifnot"><b>ห้ามพิมพ์ใน TERMINAL — reTerminal ไม่รันบรรทัดที่พิมพ์ขณะโปรแกรมทำงาน และไม่ขึ้นข้อความเตือน</b></div>
+
+<div class="play" style="grid-template-columns:1.15fr .85fr;gap:14px;align-items:start">
+<div>
+<div class="ifnot" style="font-size:.7em"><b>ถ้าเห็นแบบนี้:</b> พิมพ์หลัง <code>&gt;&gt;&gt;</code> ได้ แต่ไม่มีอะไรเกิดขึ้น = โปรแกรมกำลังรันอยู่</div>
+<pre style="font-size:.7em;margin:.3em 0;padding:.5em .9em"><code>Restarted MicroPython to run main.py
+&gt;&gt;&gt;</code></pre>
+
+<div class="tip" style="font-size:.75em">ใน <b>BENTO Scene</b> ใช้ข้อ <b>1–17</b> ของบล็อกต่อบอร์ดจริง (Eva Kit) ข้างหน้า เปลี่ยน 2 อย่าง: ชื่อบอร์ด <code>bento-rt-board</code> และติ๊กหัวข้อ <code>esi/rt1/state</code> · บทบาท <b>ผู้ควบคุม</b> เหมือนเดิม · ค้างกล่องรหัสไว้ (รหัสใช้ได้ 10 นาที) แล้วทำข้อ 1–26 ในหน้าถัดไป ไม่ต้องต่อสาย USB</div>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-pair.webp" alt="กล่องจับคู่บอร์ด ชื่อ bento-rt-board บทบาทผู้ควบคุม ติ๊ก esi/rt1/state" style="max-height:340px"></div>
+</div>
+</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal ก่อนเริ่ม: โหลดไฟล์ Scene
+
+<div class="tip" style="font-size:.7em">โหลดไฟล์นี้แล้ว (บล็อก Eva Kit) ข้ามหน้านี้ได้</div>
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rbp-1.webp" alt="เลข 1 ชื่อไฟล์ esi-board-live.bentoscene บนหน้า GitHub" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><b>ไฟล์ Scene</b></a></span></li></ol>
+<div style="font-size:.4em;line-height:1.3;word-break:break-all;color:#555;margin:.1em 0">https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene</div>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rbp-2.webp" alt="เลข 2 ใต้ปุ่ม Download raw file" style="max-height:170px"></div>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>Chrome</b> หน้า GitHub กดปุ่ม <b>Download raw file</b> (ลูกศรลง ขวาสุด)</span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ไฟล์ <code>esi-board-live.bentoscene</code> (ราว 17 KB) อยู่ใน Downloads</div></div>
+<div class="credit">ภาพจาก GitHub</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 1)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-01.webp" alt="เลข 1 ภาพจุดที่ทำในข้อ 1" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> กดการ์ด <b>BENTO RPi (reTerminal)</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-02.webp" alt="เลข 2 ภาพจุดที่ทำในข้อ 2" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> มุมขวาบน กด <b>×</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> หน้าเลือกบอร์ดปิดแล้ว IDE ขึ้นหน้า <b>Blocks</b> (ช่องโค้ดตอนนี้ยังพิมพ์ไม่ได้)</div></div>
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.62em"><b>ถ้าเห็นแบบนี้:</b> ไม่เห็นหน้า Welcome ตอนเริ่มข้อ 1: กดปุ่ม <b>Welcome</b> บนแถบบน</div></div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 2)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-03.webp" alt="เลข 3 ภาพจุดที่ทำในข้อ 3" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Python</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-04.webp" alt="เลข 4 ภาพจุดที่ทำในข้อ 4" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 3"><li><span>ใน <b>BENTO IDE</b> คลิกในช่องโค้ด (ไม่ใช่ TERMINAL) ใช้คีย์ Cmd+A (Windows: Ctrl+A)</span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> หัวช่องโค้ดขึ้น <b>MICROPYTHON</b> และ <b>Editable</b> โค้ดในช่องถูกเลือกทั้งหมด</div></div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 3)
+
+<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 4"><li><span>ใน <b>BENTO IDE</b> ช่องโค้ด พิมพ์ 2 บรรทัดในกล่องโค้ดทับ</span></li></ol></div>
+<pre style="font-size:1.05em;line-height:1.5;margin:.25em 0;padding:.5em .9em"><code>import mqtt
+print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))</code></pre>
+<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:.15em 0;align-items:start">
+<figure style="margin:0;text-align:center"><img src="img/steps9/pair/a-code.webp" alt="A รหัส 9 ตัวในกล่อง จับคู่บอร์ด ของ Scene ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>A</b> = รหัส 9 ตัวนี้ → ใส่แทน <b>รหัสจากข้อ 17</b> (พิมพ์เอง)</figcaption></figure>
+<figure style="margin:0;text-align:center"><img src="img/steps9/pair/b-ip.webp" alt="B ช่อง IP เครื่องนี้ ในแผง ต่อบอร์ด ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>B</b> = ใส่แทน <b>IP เครื่อง Scene</b></figcaption></figure>
+</div>
+<div class="shot"><img src="img/steps9/s02/rtn-05.webp" alt="เลข 5 ภาพจุดที่ทำในข้อ 5" style="max-height:100px"></div>
+<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> ช่องโค้ดเหลือ 2 บรรทัด มีรหัสและ IP ของคุณแทนข้อความไทย</div></div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 4)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-06.webp" alt="เลข 6 ภาพจุดที่ทำในข้อ 6" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 5"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-07.webp" alt="เลข 7 ภาพจุดที่ทำในข้อ 7" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 6"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Program your BENTO RPi</b> อ่านรหัส 6 หลัก (ใช้ในข้อ 8 ภายใน 2 นาที)</span></li></ol>
+</div>
+</div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 5)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-08.webp" alt="เลข 8 ภาพจุดที่ทำในข้อ 8" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 7"><li><span>ที่จอ <b>reTerminal</b> หน้า <b>Settings › BENTO IDE</b> พิมพ์รหัส 6 หลักจากข้อ 7</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-09.webp" alt="เลข 9 ภาพจุดที่ทำในข้อ 9" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 8"><li><span>ที่จอ <b>reTerminal</b> กล่อง <b>Enter your BENTO PIN</b> พิมพ์ PIN ของเครื่อง แล้วกด <b>OK</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.62em"><b>ถ้าเห็นแบบนี้:</b> เครื่องขึ้น <b>Connected</b> อยู่แล้ว: กด <b>Disconnect</b> ก่อน · ครั้งต่อไปไม่ถามรหัส ข้ามข้อ 7–10</div></div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 6)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-10.webp" alt="เลข 10 ภาพจุดที่ทำในข้อ 10" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 9"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Is this your board?</b> ตรวจชื่อเครื่อง กด <b>Yes</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-11.webp" alt="เลข 11 ภาพจุดที่ทำในข้อ 11" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 10"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> แล้วไปที่ Scene ทันที</span></li></ol>
+</div>
+</div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 7)
+
+<div class="shot"><img src="img/steps9/s02/rtn-12.webp" alt="เลข 12 ภาพจุดที่ทำในข้อ 12" style="max-height:300px"></div>
+<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 11"><li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับเข้า</b> ภายใน 2 นาทีหลังข้อ 11</span></li></ol></div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 8)
+
+<div class="shot"><img src="img/steps9/s02/rtn-13.webp" alt="เลข 13 ภาพจุดที่ทำในข้อ 13" style="max-height:150px"></div>
+<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 12"><li><span>ใน <b>BENTO IDE</b> ช่อง TERMINAL ดูบรรทัดที่มี <code>'device_id': 'bento-rt-board'</code></span></li></ol></div>
+<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> TERMINAL ขึ้นบรรทัดที่มี <code>device_id</code> = จับคู่สำเร็จ</div></div>
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.62em"><b>ถ้าเห็นแบบนี้:</b> ไม่มีบรรทัด <code>device_id</code>: รหัสผิด หมดอายุ ใช้ไปแล้ว หรือไม่ได้กดรับเข้าใน 2 นาที สร้างรหัสใหม่ใน Scene แล้วทำข้อ 4–12 อีกรอบ · ขึ้นชื่ออื่น เช่น <code>rpi-01</code>: ชื่อบอร์ดใน Scene ไม่ใช่ <code>bento-rt-board</code> จับคู่ใหม่</div></div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 9)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-14.webp" alt="เลข 14 ภาพจุดที่ทำในข้อ 14" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 13"><li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-15.webp" alt="เลข 15 ภาพจุดที่ทำในข้อ 15" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 14"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Examples</b> (รอรายการโหลด)</span></li></ol>
+</div>
+</div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 10)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-16.webp" alt="เลข 16 ภาพจุดที่ทำในข้อ 16" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 15"><li><span>ใน <b>BENTO IDE</b> ช่องค้นหา พิมพ์ <code>esi-reterminal-board-to-scene</code></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-17.webp" alt="เลข 17 ภาพจุดที่ทำในข้อ 17" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 16"><li><span>ใน <b>BENTO IDE</b> กดการ์ดตัวอย่างนั้น</span></li></ol>
+</div>
+</div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 11)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-18.webp" alt="เลข 18 ภาพจุดที่ทำในข้อ 18" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 17"><li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-19.webp" alt="เลข 19 ภาพจุดที่ทำในข้อ 19" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 18"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> โค้ดตัวอย่างขึ้นในช่อง Python</div></div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 12)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-20.webp" alt="เลข 20 ภาพจุดที่ทำในข้อ 20" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 19"><li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-21.webp" alt="เลข 21 ภาพจุดที่ทำในข้อ 21" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 20"><li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>)</span></li></ol>
+</div>
+</div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 13)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-22.webp" alt="เลข 22 ภาพจุดที่ทำในข้อ 22" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 21"><li><span>ใน <b>BENTO IDE</b> ช่องโค้ด วางด้วย Cmd+V (Windows: Ctrl+V)</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-23.webp" alt="เลข 23 ภาพจุดที่ทำในข้อ 23" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 22"><li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และ <code>BROKER_PORT</code> ตรงกับกล่อง 5 บรรทัดของ Scene (เลขในภาพเป็นของเครื่องทดสอบ)</div></div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 14)
+
+<div class="shot"><img src="img/steps9/s02/rtn-24.webp" alt="เลข 24 ภาพจุดที่ทำในข้อ 24" style="max-height:300px"></div>
+<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 23"><li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span></li></ol></div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+
+---
+
+## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 15)
+
+<div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-25.webp" alt="เลข 25 ภาพจุดที่ทำในข้อ 25" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 24"><li><span>ที่เครื่อง <b>reTerminal</b> กดปุ่ม <b>F1</b> ค้างไว้ ดูจอ</span></li></ol>
+</div>
+<div>
+<div class="shot"><img src="img/steps9/s02/rtn-26.webp" alt="เลข 26 ภาพจุดที่ทำในข้อ 26" style="max-height:270px"></div>
+<ol class="steps" style="counter-reset:st 25"><li><span>ใน <b>BENTO Scene</b> ดูชิ้น <b>reTerminal ของคุณ</b></span></li></ol>
+</div>
+</div>
+<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> จอ reTerminal ขึ้น <b>linked</b> ปุ่ม F1 สีเขียว และชิ้นใน Scene ขึ้น ปุ่ม F1 <b>1</b> ไฟ USR <b>1</b></div></div>
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.62em"><b>ถ้าเห็นแบบนี้:</b> จอขึ้น <code>no link, retry</code>: ยังไม่ได้จับคู่ หรือ 5 บรรทัดไม่ตรง ตรวจ <code>BROKER</code> และ <code>BROKER_PORT</code> แล้ว Program to Device ใหม่</div></div>
+<div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
 
@@ -2610,7 +2760,7 @@ B `band_of(pm)` → ป้าย ระดับ 4 (ภาพ B)
 
 ![bg right:28% contain](img/dots/s03/p49-ex07.webp)
 
-<div class="think"><b>ด่าน 0 (ต้นคาบ)</b> ค้น <code>button-press</code> ใน Examples แล้วโชว์เพื่อน 1 คนว่ากด <b>Program to Device</b> ได้ และกด <b>USER BTN 1</b> (SW2) บนบอร์ดแล้วไฟติด (บอร์ดมีปัญหา: Run on Emulator)</div>
+<div class="think"><b>ด่าน 0 (กิจกรรม 0)</b> การ์ดบอร์ดจริงของฉันใน <b>Scene</b> ค่าเปลี่ยนตามมือ โชว์เพื่อน 1 คน</div>
 
 <div class="quest" style="font-size:.86em">
 <p>☐ <b>1 ขอบ</b> กดค้าง 1 ครั้ง ตัวนับขึ้น 1 และชี้บรรทัด <code>if down != was_down:</code> ได้ (กิจกรรม 1)</p>
@@ -2672,3 +2822,497 @@ B `band_of(pm)` → ป้าย ระดับ 4 (ภาพ B)
 # เจอกันคาบ 4
 
 <div class="lead">คาบหน้า: Edge AI บน Eva Kit โมเดลเสียงและท่าทางในบอร์ด ที่ตอบได้ว่า "ไม่แน่ใจ"</div>
+
+---
+
+<!-- _class: sec -->
+<div class="when">ทำมาก่อนคาบ 3 · ในห้องไม่สอนซ้ำ</div>
+<!-- nopic-ok: หน้าแบ่งส่วนเตรียมตัว -->
+<!-- emu-ok: ทำที่บ้าน ไม่มีบอร์ด -->
+
+# เตรียมตัวก่อนคาบ 3: ลองเล่น 1–3 ด้วย Emulator
+
+<div class="lead">ที่บ้านไม่มีบอร์ด: เปิดตัวอย่างตามขั้น แล้วกด <b>▶ Run on Emulator</b> แทนขั้น Connect, Program to Device, Replace และ Upload Successful · ที่บอร์ดและที่จอ = แผง <b>HW</b> และจอจำลอง<br>
+<b>ลองเล่น 1 ปุ่ม</b> แยก "กดอยู่" กับ "เพิ่งกด" · <b>ลองเล่น 2 ลูกบิด</b> ส่งข้อความน้อยลงด้วย deadband · <b>ลองเล่น 3 ลูป</b> ลูปที่ส่งทุก 5 วินาทียังฟังปุ่ม</div>
+
+---
+## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s02-button-press.webp" alt="BENTO IDE รัน button-press บน Emulator กรอบ 1 ปุ่ม Run on Emulator กรอบ 2 กด USER BTN 1 ค้างไว้แล้วไฟ RGB ติด กรอบ 3 บรรทัด 10 ถึง 11 ลูป for ที่เรียก is_pressed" style="max-height:235px"></div>
+<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator <a href="https://ide.bentoedge.com/?example=button-press" target="_blank">button-press</a> ขณะกด USER BTN 1 ค้าง เลขในภาพตรงกับขั้นทางขวา</div>
+</div>
+<div>
+<div class="think"><b>ทายก่อนรัน</b> กด USER BTN 1 ค้างไว้ ไฟ RGB จะติดค้าง กะพริบ หรือติดแวบเดียว</div>
+</div>
+</div>
+
+---
+
+## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ (ต่อ)
+
+<div class="play">
+<div>
+<div class="fig"><svg viewBox="0 0 1000 315" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:150px" role="img" aria-label="ปุ่มหนึ่งปุ่มอ่านได้สามแบบ ระดับคือกดอยู่ไหม ขอบคือเพิ่งกด รูปแบบต้องดูเวลา">
+<text x="20" y="62" font-size="19" font-weight="700" fill="#37474f">ปุ่ม</text>
+<text x="20" y="132" font-size="19" font-weight="700" fill="#1565c0">ระดับ</text>
+<text x="20" y="202" font-size="19" font-weight="700" fill="#6a1b9a">ขอบ</text>
+<text x="20" y="272" font-size="19" font-weight="700" fill="#e65100">รูปแบบ</text>
+<polyline points="170,80 269,80 269,44 298,44 298,80 417,80 417,44 614,44 614,80 762,80 762,44 782,44 782,80 812,80 812,44 832,44 832,80 960,80" fill="none" stroke="#37474f" stroke-width="4"/>
+<text x="20" y="92" font-size="12" fill="#78909c">สูง = กดอยู่</text>
+<rect x="269" y="112" width="30" height="30" rx="4" fill="#42a5f5"/>
+<rect x="417" y="112" width="198" height="30" rx="4" fill="#42a5f5"/>
+<rect x="762" y="112" width="20" height="30" rx="4" fill="#42a5f5"/>
+<rect x="812" y="112" width="20" height="30" rx="4" fill="#42a5f5"/>
+<text x="516" y="133" font-size="14" fill="#fff" text-anchor="middle">LED ติดตลอดที่กด</text>
+<line x1="170" y1="202" x2="960" y2="202" stroke="#e1bee7" stroke-width="2"/>
+<circle cx="269" cy="202" r="10" fill="#8e24aa"/><text x="269" y="184" font-size="15" font-weight="700" fill="#6a1b9a" text-anchor="middle">1</text>
+<circle cx="417" cy="202" r="10" fill="#8e24aa"/><text x="417" y="184" font-size="15" font-weight="700" fill="#6a1b9a" text-anchor="middle">2</text>
+<circle cx="762" cy="202" r="10" fill="#8e24aa"/><text x="762" y="184" font-size="15" font-weight="700" fill="#6a1b9a" text-anchor="middle">3</text>
+<circle cx="812" cy="202" r="10" fill="#8e24aa"/><text x="812" y="184" font-size="15" font-weight="700" fill="#6a1b9a" text-anchor="middle">4</text>
+<rect x="300" y="254" width="76" height="30" rx="15" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="338" y="275" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">คลิก</text>
+<rect x="458" y="254" width="76" height="30" rx="15" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="496" y="275" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ค้าง</text>
+<rect x="794" y="254" width="76" height="30" rx="15" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="832" y="275" font-size="15" font-weight="700" fill="#e65100" text-anchor="middle">ดับเบิล</text>
+<text x="269" y="306" font-size="13" fill="#78909c">ปล่อยแล้วรอ 0.4 วิ</text>
+<text x="417" y="306" font-size="13" fill="#78909c">ค้างเกิน 0.8 วิ</text>
+<text x="723" y="306" font-size="13" fill="#78909c">กดสองครั้งติดกัน</text>
+<g><animateMotion dur="9s" repeatCount="indefinite" path="M0 0 H790" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="170" y="30" width="830" height="260" fill="#fff" opacity=".8"/><line x1="170" y1="30" x2="170" y2="290" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+</svg></div>
+<img src="img/dots/s03/p08-press-dots.webp" alt="แผง HW ปุ่ม USER BTN 1 กับไฟ RGB ที่ติดตอนกดค้าง" style="height:120px;width:auto">
+<div class="credit">ภาพจาก BENTO Emulator ตัวอย่าง button-press</div>
+</div>
+<div>
+<div class="dots">
+
+A `gpio.button(0).is_pressed()` → ปุ่ม USER BTN 1 ที่กดค้าง (ภาพ A)
+B `gpio.led(2).on()` → ไฟ RGB ในแผง HW ติดตลอดที่กดค้าง (ภาพ B)
+
+</div>
+</div>
+</div>
+
+---
+
+## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ · ทำตาม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play1-1.webp" alt="เลข 1 การ์ด PSoC Edge Eval Kit เลข 2 ปุ่มกากบาทปิดหน้า Welcome เลข 3 ปุ่ม Connect เลข 4 แถว KitProg3 CMSIS-DAP" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE, Chrome และ BENTO Emulator</div>
+</div>
+<div>
+<!-- emu-ok: ทำก่อนคาบที่บ้าน -->
+<div class="tip" style="font-size:.62em;margin:0 0 .2em">ทำที่บ้าน: ใช้ <b>▶ Run on Emulator</b> แทน Connect, Program to Device, Replace, Upload Successful</div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> หน้า <b>Welcome</b> คลิกการ์ด <b>PSoC Edge Eval Kit</b> (ถ้าแถบล่างซ้ายขึ้นชื่อนี้แล้ว ข้ามขั้นนี้และขั้นถัดไป)</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>×</b> มุมขวาบนของหน้า Welcome</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Connect</b> มุมขวาบน (ถ้าขึ้น <b>Connected</b> แล้ว ข้ามไปขั้น Examples)</span></li>
+<li><span>ใน <b>Chrome</b> หน้าต่างเลือกพอร์ต คลิกแถว <b>KitProg3 CMSIS-DAP</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ · ทำตาม (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play1-2.webp" alt="เลข 5 ปุ่ม Connect ในหน้าต่างเลือกพอร์ต เลข 6 ปุ่ม Examples เลข 7 ช่อง Search examples เลข 8 การ์ดของตัวอย่าง" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE, Chrome และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>Chrome</b> กดปุ่ม <b>Connect</b> ของหน้าต่างนั้น</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>Button Press</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>กดปุ่มแล้วไฟติด (Button Press Check)</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ · ทำตาม (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play1-3.webp" alt="เลข 9 ปุ่ม Open in Python เลข 10 ปุ่ม Program to Device เลข 11 ปุ่ม Replace เลข 12 ปุ่ม OK ใต้ Upload Successful" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE, Chrome และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ · ทำตาม (ต่อ 3)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play1-4.webp" alt="เลข 13 ปุ่ม USER BTN1 (SW2) บน Eva Kit เลข 14 บรรทัด 10 ถึง 11" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE, Chrome และ BENTO Emulator</div>
+
+<div class="dots" style="font-size:.6em">
+
+`gpio.button(0).is_pressed()` → ปุ่ม USER BTN 1 ที่กดค้าง (ในภาพ เลข 13)
+`gpio.led(2).on()` → ไฟ RGB บนบอร์ดติดตลอดที่กดค้าง (บรรทัด 12 ในภาพ)
+
+</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 12">
+<li><span>ที่<b>บอร์ด</b> กด <b>USER BTN 1</b> (SW2) ค้างไว้ ดูไฟ RGB แล้วปล่อย</span></li>
+<li><span>ใน <b>BENTO IDE</b> หาบรรทัด 10–11 ที่เรียก <code>is_pressed()</code> แล้วคิดต่อ: ถ้าจะนับครั้ง ต้องจำค่าอะไรของรอบก่อน</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ไฟติดตลอดที่กดค้าง นี่คือ <b>ระดับ</b> ยังนับครั้งไม่ได้ กิจกรรม 1 จะนับด้วย <b>ขอบ</b></div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> โปรแกรมอ่านปุ่มแค่ราว 4 วินาที กดไม่ทันให้กด <b>Program to Device</b> ใหม่ (บน Emulator ถ้าแผง Virtual Hardware Console ไม่ขึ้น กด <b>HW</b>)</div>
+
+---
+
+## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="จอลูกบิดตั้งอุณหภูมิ เส้นค่าดิบกับเส้นขั้นบันได และบรรทัดอ่านกี่ครั้ง รายงานกี่ครั้ง" style="max-height:220px"></div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank">aiot-s05-03-pot-setpoint-deadband</a></div>
+<div class="fig"><svg viewBox="0 0 1000 305" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:150px" role="img" aria-label="ลูกบิดหมุนจาก 20 ไป 98 เปอร์เซ็นต์ ค่าดิบสั่นตลอด ค่าที่รายงานเป็นขั้นบันไดและยึดปลายสเกลที่ 100">
+<g stroke="#b0bec5" stroke-width="2" stroke-dasharray="6 6"><path d="M390 270.0 H960"/><path d="M390 49.99999999999997 H960"/></g>
+<g font-size="14" fill="#78909c"><text x="382" y="275.0" text-anchor="end">0 %</text><text x="382" y="54.99999999999997" text-anchor="end">100 %</text></g>
+<polyline points="390.0,227.7 393.0,229.4 396.0,224.5 399.0,230.1 402.1,225.7 405.1,227.3 408.1,230.3 411.1,225.9 414.1,230.5 417.1,226.6 420.2,230.2 423.2,230.0 426.2,226.7 429.2,222.8 432.2,229.6 435.2,228.7 438.3,224.8 441.3,221.7 444.3,225.3 447.3,227.0 450.3,221.4 453.3,230.4 456.3,222.5 459.4,228.0 462.4,229.4 465.4,229.7 468.4,227.9 471.4,222.9 474.4,229.1 477.5,225.2 480.5,224.7 483.5,227.2 486.5,225.5 489.5,230.2 492.5,230.3 495.6,228.8 498.6,224.3 501.6,226.7 504.6,227.8 507.6,225.2 510.6,226.5 513.7,227.9 516.7,223.2 519.7,224.1 522.7,228.5 525.7,225.3 528.7,225.8 531.7,222.4 534.8,223.8 537.8,228.1 540.8,221.4 543.8,229.7 546.8,226.8 549.8,223.5 552.9,229.4 555.9,226.1 558.9,230.5 561.9,223.5 564.9,219.5 567.9,218.3 571.0,212.4 574.0,214.8 577.0,208.1 580.0,206.0 583.0,203.1 586.0,201.3 589.0,194.6 592.1,190.5 595.1,192.1 598.1,187.2 601.1,190.0 604.1,180.8 607.1,178.3 610.2,171.9 613.2,170.5 616.2,172.7 619.2,168.7 622.2,162.9 625.2,166.2 628.3,158.9 631.3,158.7 634.3,156.2 637.3,153.7 640.3,143.8 643.3,147.0 646.3,142.8 649.4,138.4 652.4,130.7 655.4,135.3 658.4,128.7 661.4,124.7 664.4,118.5 667.5,116.1 670.5,112.6 673.5,115.3 676.5,110.9 679.5,108.4 682.5,100.3 685.6,96.6 688.6,101.4 691.6,98.1 694.6,94.5 697.6,91.5 700.6,86.0 703.7,82.0 706.7,82.1 709.7,81.6 712.7,74.6 715.7,72.0 718.7,67.1 721.7,60.3 724.8,59.8 727.8,58.5 730.8,54.5 733.8,52.7 736.8,58.7 739.8,50.5 742.9,51.7 745.9,50.8 748.9,51.5 751.9,55.4 754.9,55.4 757.9,58.2 761.0,53.1 764.0,58.6 767.0,58.6 770.0,57.2 773.0,57.7 776.0,55.9 779.0,58.7 782.1,59.2 785.1,57.8 788.1,58.3 791.1,55.7 794.1,59.0 797.1,50.8 800.2,53.3 803.2,57.8 806.2,56.8 809.2,55.9 812.2,55.7 815.2,58.1 818.3,51.0 821.3,50.0 824.3,54.7 827.3,54.6 830.3,58.4 833.3,58.3 836.3,55.9 839.4,56.7 842.4,51.2 845.4,57.7 848.4,59.0 851.4,50.0 854.4,54.1 857.5,57.8 860.5,54.0 863.5,59.0 866.5,54.1 869.5,50.0 872.5,50.9 875.6,52.5 878.6,56.7 881.6,55.7 884.6,57.6 887.6,51.8 890.6,54.1 893.7,51.7 896.7,56.0 899.7,57.1 902.7,51.4 905.7,50.0 908.7,51.0 911.7,51.4 914.8,51.3 917.8,52.1 920.8,57.0 923.8,54.2 926.8,55.8 929.8,59.0 932.9,59.0 935.9,56.5 938.9,56.7 941.9,52.5 944.9,50.0 947.9,54.9 951.0,50.2 954.0,50.0 957.0,50.0 960.0,55.7" fill="none" stroke="#90caf9" stroke-width="2.5"/>
+<polyline points="390.0,226.0 393.0,226.0 396.0,226.0 399.0,226.0 402.1,226.0 405.1,226.0 408.1,226.0 411.1,226.0 414.1,226.0 417.1,226.0 420.2,226.0 423.2,226.0 426.2,226.0 429.2,226.0 432.2,226.0 435.2,226.0 438.3,226.0 441.3,226.0 444.3,226.0 447.3,226.0 450.3,226.0 453.3,226.0 456.3,226.0 459.4,226.0 462.4,226.0 465.4,226.0 468.4,226.0 471.4,226.0 474.4,226.0 477.5,226.0 480.5,226.0 483.5,226.0 486.5,226.0 489.5,226.0 492.5,226.0 495.6,226.0 498.6,226.0 501.6,226.0 504.6,226.0 507.6,226.0 510.6,226.0 513.7,226.0 516.7,226.0 519.7,226.0 522.7,226.0 525.7,226.0 528.7,226.0 531.7,226.0 534.8,226.0 537.8,226.0 540.8,226.0 543.8,226.0 546.8,226.0 549.8,226.0 552.9,226.0 555.9,226.0 558.9,226.0 561.9,226.0 564.9,226.0 567.9,226.0 571.0,226.0 571.0,212.8 574.0,212.8 577.0,212.8 580.0,212.8 583.0,212.8 586.0,212.8 586.0,201.8 589.0,201.8 592.1,201.8 592.1,190.8 595.1,190.8 598.1,190.8 601.1,190.8 604.1,190.8 607.1,190.8 607.1,177.6 610.2,177.6 613.2,177.6 616.2,177.6 619.2,177.6 622.2,177.6 622.2,162.2 625.2,162.2 628.3,162.2 631.3,162.2 634.3,162.2 637.3,162.2 640.3,162.2 640.3,144.6 643.3,144.6 646.3,144.6 649.4,144.6 652.4,144.6 652.4,131.4 655.4,131.4 658.4,131.4 661.4,131.4 664.4,131.4 664.4,118.2 667.5,118.2 670.5,118.2 673.5,118.2 676.5,118.2 679.5,118.2 682.5,118.2 682.5,100.6 685.6,100.6 688.6,100.6 691.6,100.6 694.6,100.6 697.6,100.6 700.6,100.6 700.6,85.2 703.7,85.2 706.7,85.2 709.7,85.2 712.7,85.2 715.7,85.2 715.7,72.0 718.7,72.0 721.7,72.0 721.7,61.0 724.8,61.0 727.8,61.0 730.8,61.0 733.8,61.0 736.8,61.0 739.8,61.0 742.9,61.0 745.9,61.0 748.9,61.0 751.9,61.0 754.9,61.0 757.9,61.0 761.0,61.0 764.0,61.0 767.0,61.0 770.0,61.0 773.0,61.0 776.0,61.0 779.0,61.0 782.1,61.0 785.1,61.0 788.1,61.0 791.1,61.0 794.1,61.0 797.1,61.0 800.2,61.0 803.2,61.0 806.2,61.0 809.2,61.0 812.2,61.0 815.2,61.0 818.3,61.0 821.3,61.0 824.3,61.0 827.3,61.0 830.3,61.0 833.3,61.0 836.3,61.0 839.4,61.0 842.4,61.0 845.4,61.0 848.4,61.0 851.4,61.0 854.4,61.0 857.5,61.0 860.5,61.0 863.5,61.0 866.5,61.0 869.5,61.0 872.5,61.0 875.6,61.0 878.6,61.0 881.6,61.0 884.6,61.0 887.6,61.0 890.6,61.0 893.7,61.0 896.7,61.0 899.7,61.0 902.7,61.0 905.7,61.0 908.7,61.0 911.7,61.0 914.8,61.0 917.8,61.0 920.8,61.0 923.8,61.0 926.8,61.0 929.8,61.0 932.9,61.0 935.9,61.0 938.9,61.0 941.9,61.0 944.9,61.0 947.9,61.0 951.0,61.0 954.0,61.0 957.0,61.0 960.0,61.0" fill="none" stroke="#1565c0" stroke-width="4"/>
+<text x="400" y="208" font-size="15" fill="#1565c0">ไม่แตะ แต่ค่าดิบยังสั่น ค่าที่รายงานนิ่ง</text>
+<text x="960" y="26" font-size="15" fill="#c62828" text-anchor="end">หมุนสุดได้แค่ 98 → ยึดเป็น 100</text>
+<g font-size="15"><rect x="400" y="290" width="22" height="4" fill="#90caf9"/><text x="430" y="297" fill="#37474f">ค่าดิบ</text><rect x="520" y="289" width="22" height="6" fill="#1565c0"/><text x="550" y="297" fill="#37474f">ค่าที่รายงาน (ขั้นบันได)</text></g>
+<circle cx="170" cy="160" r="104" fill="#eceff1"/>
+<path d="M 96.5 233.5 A 104 104 0 1 1 243.5 233.5" fill="none" stroke="#b0bec5" stroke-width="6"/>
+<g><animateTransform attributeName="transform" type="rotate" dur="9s" repeatCount="indefinite" values="-81.0 170 160;-81.0 170 160;129.60000000000002 170 160;129.60000000000002 170 160" keyTimes="0;0.276;0.552;1"/><circle cx="170" cy="160" r="78" fill="#37474f"/><rect x="164" y="88" width="12" height="44" rx="6" fill="#ffd54f"/></g>
+<text x="170" y="296" font-size="18" font-weight="700" fill="#37474f" text-anchor="middle">ลูกบิด POTEN</text>
+<g><animateMotion dur="9s" repeatCount="indefinite" path="M0 0 H570" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="390" y="30" width="610" height="250" fill="#fff" opacity=".8"/><line x1="390" y1="30" x2="390" y2="280" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+</svg></div>
+<div class="credit">ตัวเลขในภาพวาดเป็นตัวอย่าง หมุนสุดได้แค่ 98 จึงยึดเป็น 100</div>
+</div>
+<div>
+<div class="think"><b>ทายก่อนรัน</b> ปล่อยลูกบิดไว้เฉย ๆ โปรแกรมจะรายงานค่าใหม่บ่อยแค่ไหน</div>
+</div>
+</div>
+
+---
+
+## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ (ต่อ)
+
+![bg right:34% contain](img/dots/s03/p10-pot-count.webp)
+
+<div class="play" style="display:block">
+</div>
+
+---
+
+## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ · ทำตาม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play2-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<!-- emu-ok: ทำก่อนคาบที่บ้าน -->
+<div class="tip" style="font-size:.62em;margin:0 0 .2em">ทำที่บ้าน: ใช้ <b>▶ Run on Emulator</b> แทน Connect, Program to Device, Replace, Upload Successful</div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>Pot setpoint</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>ลูกบิดตั้งค่าพร้อมแถบตาย (Pot setpoint with dead-band)</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ · ทำตาม (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play2-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ลูกบิด POTEN บน Eva Kit" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>บอร์ด</b> หมุน <b>POTEN</b> ช้า ๆ แล้วปล่อยมือ ดูเส้นค่าดิบกับเส้นขั้นบันได</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ · ทำตาม (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play2-3.webp" alt="เลข 9 บรรทัดนับจำนวนครั้ง เลข 10 บรรทัด DEAD_PCT เลข 11 ปุ่ม Program to Device เลข 12 ปุ่ม Replace" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 8">
+<li><span>ที่<b>จอ</b> จดบรรทัด <b>อ่าน __ ครั้ง / รายงาน __ ครั้ง</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 35 แก้ <code>DEAD_PCT = 2.0</code> เป็น <code>DEAD_PCT = 0</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด: deadband + ยึดขอบ · ทำตาม (ต่อ 3)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play2-4.webp" alt="เลข 13 ปุ่ม OK ใต้ Upload Successful เลข 14 จำนวนครั้งที่รายงาน" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 12">
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>จอ</b> ไม่แตะลูกบิด ดูจำนวน <b>รายงาน</b> อีกครั้ง</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> อ่านเป็นร้อยครั้ง รายงานจริงไม่กี่ครั้ง ตั้ง <code>DEAD_PCT = 0</code> จำนวนรายงานจริงพุ่งขึ้น</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> หา <code>DEAD_PCT</code> ไม่เจอ อยู่ในส่วนตั้งค่าบนหัวไฟล์ ค่าดิบขยับเองทั้งที่ไม่มีใครแตะเป็นเรื่องปกติ ลูกบิดเป็นเลข ADC ที่สั่นนิดหน่อยตลอด · บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> แทน แล้วกดหรือหมุนในแผง <b>HW</b></div>
+
+---
+## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ
+
+<div class="play">
+<div>
+<div class="fig"><svg viewBox="0 0 1000 365" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:175px" role="img" aria-label="ลูปเดียวมีหลาย timer อ่านทุก 50 มิลลิวินาทีจึงจับการกดได้ทุกครั้ง ตัดสิน วาดจอ และรายงานห่างกว่า">
+<text x="20" y="56" font-size="17" font-weight="700" fill="#e65100">ปุ่ม (เหตุการณ์)</text>
+<text x="20" y="116" font-size="17" font-weight="700" fill="#1565c0">อ่าน ทุก 50 ms</text>
+<text x="20" y="176" font-size="17" font-weight="700" fill="#6a1b9a">ตัดสิน ทุก 200 ms</text>
+<text x="20" y="236" font-size="17" font-weight="700" fill="#2e7d32">วาดจอ ทุก 500 ms</text>
+<text x="20" y="296" font-size="17" font-weight="700" fill="#455a64">รายงาน ทุก 3 วิ</text>
+<rect x="332.2" y="36" width="34.1" height="28" rx="6" fill="#ffb74d"/>
+<rect x="558.5" y="36" width="24.3" height="28" rx="6" fill="#ffb74d"/>
+<rect x="767.8" y="36" width="41.4" height="28" rx="6" fill="#ffb74d"/>
+<line x1="230.0" y1="94" x2="230.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="242.2" y1="94" x2="242.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="254.3" y1="94" x2="254.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="266.5" y1="94" x2="266.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="278.7" y1="94" x2="278.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="290.8" y1="94" x2="290.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="303.0" y1="94" x2="303.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="315.2" y1="94" x2="315.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="327.3" y1="94" x2="327.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="339.5" y1="94" x2="339.5" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="351.7" y1="94" x2="351.7" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="363.8" y1="94" x2="363.8" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="376.0" y1="94" x2="376.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="388.2" y1="94" x2="388.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="400.3" y1="94" x2="400.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="412.5" y1="94" x2="412.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="424.7" y1="94" x2="424.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="436.8" y1="94" x2="436.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="449.0" y1="94" x2="449.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="461.2" y1="94" x2="461.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="473.3" y1="94" x2="473.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="485.5" y1="94" x2="485.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="497.7" y1="94" x2="497.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="509.8" y1="94" x2="509.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="522.0" y1="94" x2="522.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="534.2" y1="94" x2="534.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="546.3" y1="94" x2="546.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="558.5" y1="94" x2="558.5" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="570.7" y1="94" x2="570.7" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="582.8" y1="94" x2="582.8" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="595.0" y1="94" x2="595.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="607.2" y1="94" x2="607.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="619.3" y1="94" x2="619.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="631.5" y1="94" x2="631.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="643.7" y1="94" x2="643.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="655.8" y1="94" x2="655.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="668.0" y1="94" x2="668.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="680.2" y1="94" x2="680.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="692.3" y1="94" x2="692.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="704.5" y1="94" x2="704.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="716.7" y1="94" x2="716.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="728.8" y1="94" x2="728.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="741.0" y1="94" x2="741.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="753.2" y1="94" x2="753.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="765.3" y1="94" x2="765.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="777.5" y1="94" x2="777.5" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="789.7" y1="94" x2="789.7" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="801.8" y1="94" x2="801.8" y2="126" stroke="#e65100" stroke-width="4"/>
+<line x1="814.0" y1="94" x2="814.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="826.2" y1="94" x2="826.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="838.3" y1="94" x2="838.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="850.5" y1="94" x2="850.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="862.7" y1="94" x2="862.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="874.8" y1="94" x2="874.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="887.0" y1="94" x2="887.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="899.2" y1="94" x2="899.2" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="911.3" y1="94" x2="911.3" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="923.5" y1="94" x2="923.5" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="935.7" y1="94" x2="935.7" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="947.8" y1="94" x2="947.8" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<line x1="960.0" y1="94" x2="960.0" y2="126" stroke="#64b5f6" stroke-width="2"/>
+<rect x="225.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="273.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="322.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="371.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="419.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="468.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="517.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="565.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="614.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="663.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="711.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="760.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="809.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="857.7" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="906.3" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="955.0" y="157" width="10" height="26" rx="3" fill="#ab47bc"/>
+<rect x="221.0" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
+<rect x="342.7" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
+<rect x="464.3" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
+<rect x="586.0" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
+<rect x="707.7" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
+<rect x="829.3" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
+<rect x="951.0" y="216" width="18" height="28" rx="4" fill="#66bb6a"/>
+<rect x="216.0" y="274" width="28" height="30" rx="5" fill="#78909c"/>
+<rect x="946.0" y="274" width="28" height="30" rx="5" fill="#78909c"/>
+<line x1="230" y1="322" x2="960" y2="322" stroke="#90a4ae" stroke-width="2"/>
+<text x="230" y="342" font-size="14" fill="#546e7a" text-anchor="middle">0</text>
+<text x="352" y="342" font-size="14" fill="#546e7a" text-anchor="middle">500</text>
+<text x="473" y="342" font-size="14" fill="#546e7a" text-anchor="middle">1000</text>
+<text x="595" y="342" font-size="14" fill="#546e7a" text-anchor="middle">1500</text>
+<text x="717" y="342" font-size="14" fill="#546e7a" text-anchor="middle">2000</text>
+<text x="838" y="342" font-size="14" fill="#546e7a" text-anchor="middle">2500</text>
+<text x="960" y="342" font-size="14" fill="#546e7a" text-anchor="middle">3000</text>
+<text x="960" y="362" font-size="14" fill="#546e7a" text-anchor="end">ms</text>
+<g><animateMotion dur="10s" repeatCount="indefinite" path="M0 0 H740" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear"/><rect x="230" y="28" width="780" height="284" fill="#fff" opacity=".8"/><line x1="230" y1="28" x2="230" y2="312" stroke="#124e78" stroke-width="2" stroke-dasharray="5 5"/></g>
+</svg></div>
+<p style="font-size:.6em;margin:.1em 0">แต่ละงานมีนัดของตัวเอง ทุกรอบถาม <code>ticks_diff(now, t_last) &gt;= ทุกกี่ ms</code> ถึงนัดค่อยทำ แล้วจดเวลาใหม่ ปุ่มถูกอ่านทุก 50 ms จึงไม่พลาด</p>
+<div class="shot"><img src="img/ex/aiot-s01-07-ticks-and-beat.webp" alt="จอรอบเวลาของลูป รอบที่ 40 คาบรอบ 201 ms ช้าสะสม" style="max-height:150px"><div class="credit">ขั้น 1–2 aiot-s01-07-ticks-and-beat</div></div>
+<div class="credit">ภาพจาก BENTO Emulator จังหวะในภาพวาดจาก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s03-eva-sense/examples/s03_field_watch.py" target="_blank">s03_field_watch.py</a></div>
+</div>
+<div>
+<div class="think"><b>ทายก่อนรัน</b> ลูปที่หลับ 200 ms ทุกรอบ ผ่านไป 40 รอบ จะช้ากว่านาฬิกาไหม</div>
+</div>
+</div>
+
+---
+
+## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ทำตาม
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play3a-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<!-- emu-ok: ทำก่อนคาบที่บ้าน -->
+<div class="tip" style="font-size:.62em;margin:0 0 .2em">ทำที่บ้าน: ใช้ <b>▶ Run on Emulator</b> แทน Connect, Program to Device, Replace, Upload Successful</div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>ticks_ms</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>คาบ 01 · 07. ticks_ms กับคาบจริงของลูป</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ทำตาม (ต่อ)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play3a-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 จอช้าสะสม" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+<li><span>ที่<b>จอ</b> ดูเลข <b>ช้าสะสม</b> ท่าที่ 1 (หลับ 200 ms ทุกรอบ) แล้วท่าที่ 2 (หักเวลางานก่อนหลับ)</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ท่าที่ 1 ช้าสะสมโตทุกรอบ ท่าที่ 2 หยุดโต</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> แทน แล้วกดหรือหมุนในแผง <b>HW</b></div>
+
+---
+
+## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ฟังปุ่มระหว่างรอ
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play3b-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<!-- emu-ok: ทำก่อนคาบที่บ้าน -->
+<div class="tip" style="font-size:.62em;margin:0 0 .2em">ทำที่บ้าน: ใช้ <b>▶ Run on Emulator</b> แทน Connect, Program to Device, Replace, Upload Successful</div>
+<ol class="steps">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b> ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ช่อง <b>Search examples...</b> พิมพ์ <code>ส่งทุก 5 วิ</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> คลิกการ์ด <b>คาบ 10 · 05. ส่งทุก 5 วิ โดยไม่หยุดฟังคำสั่ง</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> หน้าตัวอย่าง กด <b>Open in Python</b> มุมขวาล่าง</span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ฟังปุ่มระหว่างรอ (ต่อ 1)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play3b-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" style="max-height:360px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 4">
+<li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
+</ol>
+</div>
+</div>
+
+---
+
+## ลองเล่น 3 ลูปเดียว หลายงาน: เช็กเวลา ไม่ sleep รอ · ฟังปุ่มระหว่างรอ (ต่อ 2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/steps9/s03/play3b-3.webp" alt="เลข 8 ปุ่ม USER BTN1 (SW2) บน Eva Kit เลข 9 เลขรอบลูปและเลขที่ส่ง" style="max-height:260px"></div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator</div>
+</div>
+<div>
+<ol class="steps" style="counter-reset:st 7">
+<li><span>ที่<b>บอร์ด</b> กด <b>USER BTN 1</b> (SW2) ระหว่างรอส่ง</span></li>
+<li><span>ที่<b>จอ</b> เทียบเลขรอบลูปกับเลขที่ส่งแล้ว</span></li>
+</ol>
+<div class="see"><b>ควรเห็น</b> ส่งทุก 5 วินาที แต่การกดยังถูกนับทันที</div>
+</div>
+</div>
+
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> เลขช้าสะสมบน Emulator อาจต่างจากบอร์ด จดว่าได้จากที่ไหน ห้ามลบเวลาด้วย <code>t2 - t1</code> ตัวนับ ticks นับขึ้นแล้ววนกลับ ใช้ <code>time.ticks_diff(t2, t1)</code> เสมอ · บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> แทน แล้วกดหรือหมุนในแผง <b>HW</b></div>
