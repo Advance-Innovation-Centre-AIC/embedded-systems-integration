@@ -737,7 +737,8 @@ Embedded Systems Integration คาบ 11 / 15
 
 ## กิจกรรม 1 บอร์ดจริง: Eva Kit ของฉันขยับชิ้นใน Scene
 
-<p style="font-size:.64em;margin:.1em 0"><b>ก่อนเริ่ม</b> เปิด <code>esi-board-live.bentoscene</code> ใน Scene Eva Kit ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊ก (การ์ด <b>Wi-Fi Setting</b> บนจอบอร์ด) เสียบ USB</p>
+<p style="font-size:.64em;margin:.1em 0"><b>ก่อนเริ่ม</b> เปิด <code>esi-board-live.bentoscene</code> ใน Scene Eva Kit ต่อ Wi-Fi วงเดียวกับโน้ตบุ๊ก (การ์ด <b>Wi-Fi Setting</b> บนจอบอร์ด) เสียบ USB · <b>หลังขั้น 7 (ตั้งรหัสลับ)</b> Emulator ต้องจับคู่ BENTO IDE 1 ครั้งต่อเบราว์เซอร์ (กิจกรรม 1 (3/5))</p>
+<!-- dense-ok: 8 คลิกพร้อมภาพ ตรวจแล้วอ่านได้และอยู่เหนือแถบหน้า -->
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 0">
 <li><span>ใน <b>Scene</b> แผงซ้าย กล่องเหลือง กด <b>ตั้งค่าความปลอดภัย</b></span></li>
@@ -749,6 +750,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Scene</b> กด <b>ตั้งรหัสลับและล็อกเลย</b></span></li>
 <li><span>ใน <b>Scene</b> กด <b>แชร์ตอนนี้</b></span></li>
 </ol></div>
+<style scoped>.sg figure img{max-height:118px !important;height:118px !important;object-fit:contain}</style>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r5-st-rb-01.webp" alt="เลข 1 ลิงก์ ตั้งค่าความปลอดภัย"><figcaption>เลข 1: ลิงก์ ตั้งค่าความปลอดภัย</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-rb-02.webp" alt="เลข 2 เมนู เครือข่าย"><figcaption>เลข 2: เมนู เครือข่าย</figcaption></figure>
@@ -758,7 +760,6 @@ Embedded Systems Integration คาบ 11 / 15
 <figure><img src="img/steps/s11/s11-r5-st-rb-08.webp" alt="เลข 8 ปุ่ม แชร์ตอนนี้"><figcaption>เลข 8: ปุ่ม แชร์ตอนนี้</figcaption></figure>
 </div>
 
-<div class="tip" style="font-size:.64em"><b>จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน 1 ครั้งต่อเบราว์เซอร์</b> (เมื่อ Scene ไม่รับ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ในกิจกรรม 1 (3/5))</div>
 
 ---
 
