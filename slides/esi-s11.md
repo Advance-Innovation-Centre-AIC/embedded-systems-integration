@@ -565,6 +565,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div>
 <div class="think" style="font-size:.7em"><b>ทาย</b> หมุนลูกบิดเกิน 70 ชิ้น Eva Kit ใน Scene จะเปลี่ยนอย่างไร</div>
 <div class="see"><b>ควรเห็น</b> ภาพบน A <b>Pot 50 %</b> บนจอ B <b>Knob (%) 50</b> บนชิ้น ภาพล่าง A <b>Pot 91 %</b> B <b>warning: 1</b> บนจอ C <b>Knob 91</b> กับสามเหลี่ยมเตือนสีเหลืองบนชิ้น <b>B0:---</b> คือยังไม่แตะ CapSense (แตะแล้วขึ้น ON) ไมค์บน Emulator เป็นค่าจำลอง <b>Mic (%)</b> บนชิ้นจึงขยับเอง</div>
+<p style="font-size:.66em;margin:.2em 0"><b>ปุ่มและสัมผัสบนบอร์ด:</b> กดค้างไว้ 2–3 วินาที (บอร์ดส่งค่าวินาทีละครั้ง กดสั้นการ์ดอาจไม่ทันเห็น)</p>
 <p style="font-size:.66em;margin:.2em 0"><b>อ่าน</b> หา <code>contract()</code> ในโค้ด คีย์ <code>pot</code> คือเลขบนการ์ด <b>ปุ่มหมุน</b> ส่งไปที่ <code>esi/eva1/state</code></p>
 <p style="font-size:.66em;margin:.2em 0"><b>อ่านป้ายให้ถูก</b> ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม ให้ดูคอลัมน์ <b>ที่มา</b> ของแถว <code>esi/eva1/state</code> ในแผงข้อความ MQTT ต้องเป็น <b>บอร์ด</b> และดูค่าบนชิ้น</p>
 </div>
@@ -764,6 +765,8 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="sg"><figure><img src="img/steps/s11/s11-p-rb-pair-result.webp" alt="TERMINAL หลังจับคู่ ขึ้น PAIR paired as bento-eva-board"><figcaption>หลังขั้น 22: <code>[PAIR] paired as 'bento-eva-board'</code></figcaption></figure><figure><img src="img/steps/s11/s11-p-rb-live.webp" alt="Scene ชิ้น Eva Kit ขึ้นค่าจากบอร์ดจริง จุดเขียว"><figcaption>หลังขั้น 29: จุดเขียว ค่าบนชิ้นตามบอร์ด</figcaption></figure><figure><img src="img/steps/s11/s11-st-rb-90.webp" alt="Scene ปฏิเสธบอร์ดที่จับคู่ด้วยบทบาทผิด"><figcaption>ตัวอย่างที่ผิด: บทบาท <b>เกตเวย์</b> ถูกปฏิเสธ</figcaption></figure></div>
 
 <div class="see"><b>ควรเห็น</b> หมุนลูกบิดบน Eva Kit ค่าบนชิ้นเปลี่ยนตาม แถวซ้ายอาจยังเขียน "ต่อแล้ว รอค่าแรก" ดูที่ชิ้น</div>
+
+<div class="tip" style="font-size:.66em"><b>ปุ่มและสัมผัสบนบอร์ด:</b> กดค้างไว้ 2–3 วินาที (บอร์ดส่งค่าวินาทีละครั้ง กดสั้นการ์ดอาจไม่ทันเห็น)</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ถูกปฏิเสธ: จับคู่ใหม่ บทบาท <b>ผู้ควบคุม</b> และชื่อต้องเป็น <code>bento-eva-board</code> <code>cannot reach</code>: Wi-Fi คนละวง หรือใส่พอร์ตบนแผ่นรหัสเป็นค่าที่สาม <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP&gt;", &lt;พอร์ต&gt;)</code></div>
 

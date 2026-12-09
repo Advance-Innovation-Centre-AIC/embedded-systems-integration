@@ -1490,6 +1490,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> บอร์ดในรายการมีจุดเขียว ค่าบนชิ้นเปลี่ยนตามบอร์ด (แผงซ้ายอาจยังขึ้น ต่อแล้ว รอค่าแรก ไม่ต้องรอ)</div></div>
+<div class="tip" style="font-size:.66em"><b>ปุ่มและสัมผัสบนบอร์ด:</b> กดค้างไว้ 2–3 วินาที (บอร์ดส่งค่าวินาทีละครั้ง กดสั้นการ์ดอาจไม่ทันเห็น)</div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 <div class="tip" style="font-size:.66em">เสร็จแล้วเลิกแชร์ Scene: ขั้นพร้อมภาพอยู่ใน <a href="esi-s09.html">คาบ 9</a></div>
@@ -1823,7 +1824,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 ## สร้างฉากของตัวเอง ทาง A (แนะนำ): เริ่มจากไฟล์วิชา (ต่อ 2)
 
-<div class="tip" style="font-size:.72em">จากนั้นทำข้อ 3–37 ของบล็อกต่อบอร์ดจริง (ติ๊ก <code>esi/eva1/state</code>) · reTerminal: ชื่อ <code>bento-rt-board</code> ติ๊ก <code>esi/rt1/state</code></div>
+<div class="tip" style="font-size:.72em">จากนั้นทำข้อ 3–37 ของบล็อกต่อบอร์ดจริง (ติ๊ก <code>esi/eva1/state</code>) · reTerminal: ชื่อ <code>bento-rt-board</code> ติ๊ก <code>esi/rt1/state</code><br><b>ปุ่มและสัมผัสบนบอร์ด:</b> กดค้างไว้ 2–3 วินาที (บอร์ดส่งค่าวินาทีละครั้ง กดสั้นการ์ดอาจไม่ทันเห็น)</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
@@ -2016,7 +2017,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 ## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า (ต่อ 8)
 
-<div class="tip" style="font-size:.7em">หลังข้อ 26 ทำข้อ 17–36 ให้เสร็จ · ข้อ 33 ต้องได้ <code>PREFIX = "mine/"</code> · บรรทัด "ต่อแล้ว รอค่าแรก" อาจค้างอยู่ ไม่ต้องรอ</div>
+<div class="tip" style="font-size:.7em">หลังข้อ 26 ทำข้อ 17–36 ให้เสร็จ · ข้อ 33 ต้องได้ <code>PREFIX = "mine/"</code> · บรรทัด "ต่อแล้ว รอค่าแรก" อาจค้างอยู่ ไม่ต้องรอ<br><b>ปุ่มและสัมผัสบนบอร์ด:</b> กดค้างไว้ 2–3 วินาที (บอร์ดส่งค่าวินาทีละครั้ง กดสั้นการ์ดอาจไม่ทันเห็น)</div>
 
 <div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> บอร์ดที่จับคู่เป็น <b>เซนเซอร์</b> หรือใช้ชื่ออื่น จะไม่มีค่าขึ้นบนการ์ด และ Scene ไม่ฟ้อง ให้กด <b>แชร์แล้ว · เฉพาะที่จับคู่</b> › <b>ถอนสิทธิ์</b> (กดสองครั้ง) แล้วจับคู่ใหม่</div>
 
