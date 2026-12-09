@@ -850,6 +850,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play" style="display:block"><div class="tip" style="font-size:.62em">ไฟ LED2 / LED3 เป็น 0 เพราะตัวอย่างนี้สั่งเฉพาะ LED1 ลองเพิ่มบรรทัดในกล่องใต้ <code>led_red = gpio.led(0)</code> ในโปรแกรม รันใหม่ แล้วดูการ์ดเปลี่ยน</div></div>
 <pre style="font-size:.78em;margin:.2em 0;padding:.35em .9em"><code>gpio.led(1).on()</code></pre>
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em"><b>ถ้าเห็นแบบนี้:</b> ชิ้นในฉากขึ้นออฟไลน์หลังราว 30 นาที = โปรแกรมหยุดเองตามที่ออกแบบ กดปุ่ม <b>RESET</b> บนบอร์ด (หรือ <b>Program to Device</b> อีกครั้ง)</div></div>
 
 ---
 
@@ -993,6 +994,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้น <b>linked</b> และชิ้นใน Scene ขึ้น <b>รอบสแกน (ms)</b> กดปุ่ม <b>F1</b> ของ reTerminal ค้าง: จอขึ้น <b>USR LED: on</b> และชิ้นขึ้น <b>ปุ่ม F1 1</b> <b>ไฟ USR 1</b></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอไม่ขึ้น linked: เรียกโค้ช บอร์ดมีปัญหา: ใช้ทาง Emulator ของกิจกรรม 1 (4/5)</div>
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em"><b>ถ้าเห็นแบบนี้:</b> ชิ้นในฉากขึ้นออฟไลน์หลังราว 30 นาที = โปรแกรมหยุดเองตามที่ออกแบบ กด <b>Program to Device</b> อีกครั้ง</div></div>
 
 ---
 

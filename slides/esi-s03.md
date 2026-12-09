@@ -148,6 +148,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 .vid div{font-size:.6em;line-height:1.35;min-width:0}
 .vid p{margin:.15em 0}
 .vid b{font-size:1.05em}
+.ifnot { background:#fff3e0; border-left:6px solid #ef6c00; border-radius:8px; padding:.2em .7em; margin:.3em 0; font-size:.74em; color:#5d4037; }
 </style>
 
 <!-- _class: cover -->
@@ -621,6 +622,7 @@ A `gpio.button(0)` → ปุ่ม <b>USER BTN 1</b> ในแผง HW บา�
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> บอร์ดในรายการมีจุดเขียว ค่าบนชิ้นเปลี่ยนตามบอร์ด (แผงซ้ายอาจยังขึ้น ต่อแล้ว รอค่าแรก ไม่ต้องรอ)</div></div>
 <div class="tip" style="font-size:.66em"><b>ปุ่มและสัมผัสบนบอร์ด:</b> กดค้างไว้ 2–3 วินาที (บอร์ดส่งค่าวินาทีละครั้ง กดสั้นการ์ดอาจไม่ทันเห็น)</div>
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em"><b>ถ้าเห็นแบบนี้:</b> ชิ้นในฉากขึ้นออฟไลน์หลังราว 30 นาที = โปรแกรมหยุดเองตามที่ออกแบบ กดปุ่ม <b>RESET</b> บนบอร์ด (หรือ <b>Program to Device</b> อีกครั้ง)</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 <div class="tip" style="font-size:.66em">เสร็จแล้วเลิกแชร์ Scene: ขั้นพร้อมภาพอยู่ใน <a href="esi-s09.html">คาบ 9</a></div>
@@ -888,6 +890,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 </div>
 <div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> จอ reTerminal ขึ้น <b>linked</b> ปุ่ม F1 สีเขียว และชิ้นใน Scene ขึ้น ปุ่ม F1 <b>1</b> ไฟ USR <b>1</b></div></div>
 <div class="play" style="display:block"><div class="ifnot" style="font-size:.62em"><b>ถ้าเห็นแบบนี้:</b> จอขึ้น <code>no link, retry</code>: ยังไม่ได้จับคู่ หรือ 5 บรรทัดไม่ตรง ตรวจ <code>BROKER</code> และ <code>BROKER_PORT</code> แล้ว Program to Device ใหม่</div></div>
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em"><b>ถ้าเห็นแบบนี้:</b> ชิ้นในฉากขึ้นออฟไลน์หลังราว 30 นาที = โปรแกรมหยุดเองตามที่ออกแบบ กด <b>Program to Device</b> อีกครั้ง</div></div>
 <div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---

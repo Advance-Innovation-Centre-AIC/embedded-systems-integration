@@ -2301,6 +2301,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> บอร์ดในรายการมีจุดเขียว ค่าบนชิ้นเปลี่ยนตามบอร์ด (แผงซ้ายอาจยังขึ้น ต่อแล้ว รอค่าแรก ไม่ต้องรอ)</div></div>
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em"><b>ถ้าเห็นแบบนี้:</b> ชิ้นในฉากขึ้นออฟไลน์หลังราว 30 นาที = โปรแกรมหยุดเองตามที่ออกแบบ กดปุ่ม <b>RESET</b> บนบอร์ด (หรือ <b>Program to Device</b> อีกครั้ง)</div></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -2478,6 +2479,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอไม่ขึ้น linked แปลว่าจับคู่ไม่ผ่านหรือหัวข้อผิด จับคู่ใหม่ตั้งแต่ข้อ 13</div>
 
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.6em"><b>ถ้าเห็นแบบนี้:</b> ชิ้นในฉากขึ้นออฟไลน์หลังราว 30 นาที = โปรแกรมหยุดเองตามที่ออกแบบ กด <b>Program to Device</b> อีกครั้ง</div></div>
 <div class="credit">ภาพจากการลองจริง 1 รอบ: BENTO IDE ส่งลง reTerminal แล้วต่อ BENTO Scene</div>
 
 ---
