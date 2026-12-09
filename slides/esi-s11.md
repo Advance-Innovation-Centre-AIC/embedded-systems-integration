@@ -762,7 +762,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 ## กิจกรรม 1 บอร์ดจริง: Eva Kit ของฉันขยับชิ้นใน Scene (ต่อ)
 
-<div class="sg"><figure><img src="img/steps/s11/s11-p-rb-pair-result.webp" alt="TERMINAL หลังจับคู่ ขึ้น PAIR paired as bento-eva-board"><figcaption>หลังขั้น 22: <code>[PAIR] paired as 'bento-eva-board'</code></figcaption></figure><figure><img src="img/steps/s11/s11-p-rb-live.webp" alt="Scene ชิ้น Eva Kit ขึ้นค่าจากบอร์ดจริง จุดเขียว"><figcaption>หลังขั้น 29: จุดเขียว ค่าบนชิ้นตามบอร์ด</figcaption></figure><figure><img src="img/steps/s11/s11-st-rb-90.webp" alt="Scene ปฏิเสธบอร์ดที่จับคู่ด้วยบทบาทผิด"><figcaption>ตัวอย่างที่ผิด: บทบาท <b>เกตเวย์</b> ถูกปฏิเสธ</figcaption></figure></div>
+<div class="sg"><figure><img style="max-height:165px;object-fit:contain" src="img/steps/s11/s11-p-rb-pair-result.webp" alt="TERMINAL หลังจับคู่ ขึ้น PAIR paired as bento-eva-board"><figcaption>หลังขั้น 22: <code>[PAIR] paired as 'bento-eva-board'</code></figcaption></figure><figure><img style="max-height:165px;object-fit:contain" src="img/steps/s11/s11-p-rb-live.webp" alt="Scene ชิ้น Eva Kit ขึ้นค่าจากบอร์ดจริง จุดเขียว"><figcaption>หลังขั้น 29: จุดเขียว ค่าบนชิ้นตามบอร์ด</figcaption></figure><figure><img style="max-height:165px;object-fit:contain" src="img/steps/s11/s11-st-rb-90.webp" alt="Scene ปฏิเสธบอร์ดที่จับคู่ด้วยบทบาทผิด"><figcaption>ตัวอย่างที่ผิด: บทบาท <b>เกตเวย์</b> ถูกปฏิเสธ</figcaption></figure></div>
 
 <div class="see"><b>ควรเห็น</b> หมุนลูกบิดบน Eva Kit ค่าบนชิ้นเปลี่ยนตาม แถวซ้ายอาจยังเขียน "ต่อแล้ว รอค่าแรก" ดูที่ชิ้น</div>
 
