@@ -2129,5 +2129,5 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps" style="counter-reset:st 5;font-size:.62em"><li><span>ใน <b>BENTO IDE</b> แผง <b>Virtual Hardware Console</b> หมุน <b>POTEN</b> และลาก <b>TILT</b></span></li></ol>
 </div>
 </div>
-<div class="play" style="display:block"><div class="see" style="font-size:.62em"><b>ควรเห็น</b> จอจำลองขึ้น <b>linked</b> และตัวเลขบนการ์ดใน Scene เปลี่ยนตาม</div></div>
+<div class="play" style="display:block"><div class="see" style="font-size:.62em"><b>ควรเห็น</b> จอจำลองขึ้น <b>linked</b> และตัวเลขบนการ์ดใน Scene เปลี่ยนตาม</div><div class="ifnot" style="font-size:.62em"><b>ถ้าเห็นแบบนี้:</b> Emulator หยุดส่งหลังราว 30 นาที = โปรแกรมจบตามที่ออกแบบ กด <b>▶ Run on Emulator</b> อีกครั้ง</div></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.5 กับ BENTO Emulator</div>

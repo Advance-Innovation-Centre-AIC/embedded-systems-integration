@@ -991,6 +991,8 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 **ควรเห็น:** จอจำลองขึ้น **linked** และตัวเลขบนการ์ดใน Scene เปลี่ยนตาม · Scene ที่ตั้งรหัสลับไว้จะไม่รับ Emulator: ทำหัวข้อ **ถ้า Scene ไม่รับ Emulator** ในกิจกรรม 4 ก่อน
 
+**ถ้าเห็นแบบนี้:** Emulator หยุดส่งหลังราว 30 นาที = โปรแกรมจบตามที่ออกแบบ กด **▶ Run on Emulator** อีกครั้ง <!-- emu-ok: การบ้านไม่มีบอร์ด -->
+
 <img src="../../slides/img/steps9/hw/emu.webp" alt="A ลูกบิด POTEN และ TILT ในแผง Virtual Hardware Console" width="560">
 
 <img src="../../slides/img/steps9/hw/card.webp" alt="B การ์ดบอร์ดใน Scene เปลี่ยนตาม Emulator" width="460">
