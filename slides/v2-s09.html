@@ -178,7 +178,7 @@
 </div><div>
 <div class="shot fit"><img style="max-height:262px" src="img/v2/s03_E_22_register_panel_no_writes.webp" alt="BENTO Scene ระบบ ส่วนเครื่องจักรโรงงาน แผงขวา รีจิสเตอร์ PLC หัวแผง ยังไม่มีการเขียน แท็บ ค่าตั้ง 3 ค่าวัด 11 สถานะ 5 สวิตช์ 3 แท็บค่าวัด แถว 2 อุณหภูมิน้ำมัน 370 แถว 6 OSSD disc 1 แถว 7 สถานะเครื่องอัด 4 แผงซ้ายบนกล่อง Scene ปิดการเชื่อมต่อ Modbus 379 ครั้ง ปุ่ม อนุญาตที่อยู่นี้ และ ไม่ใช่ แผงล่างขวา ภารกิจ OSSD ไม่ตรงกัน ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที" /></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.5 ที่อยู่และชื่อบอร์ดถูกปิดไว้ · แผงขวา <b>รีจิสเตอร์ PLC</b> แท็บ <b>ค่าวัด</b> (ในภาพมี 11 แถว 0-10 บอร์ดอ่านแถว 0-7)</div>
-<div class="fig"><img src="img/v2/dg_s09_raw_to_unit.svg" alt="ค่าดิบ input 2 เท่ากับ 370 หาร 10 ด้วย r[2] / 10 บรรทัด 614 ได้ 37.0 องศา ป้าย HPU-1 ถ้าลืมหาร 10 ช่างจะเห็น 370 องศา" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:210px" /></div>
+<div class="fig"><img src="img/v2/dg_s09_raw_to_unit.svg" alt="ค่าดิบ input 2 เท่ากับ 370 หาร 10 ด้วย r[2] / 10 บรรทัด 616 ได้ 37.0 องศา ป้าย HPU-1 ถ้าลืมหาร 10 ช่างจะเห็น 370 องศา" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:210px" /></div>
 <div class="credit">ในภาพ แถว 2 = <b>370</b> ส่วนป้าย HPU-1 บนภาพระบบขึ้น <b>37.0 °C</b> บอร์ดต้องหาร 10 เองจึงได้ค่าเดียวกับป้าย</div>
 </div></div>
 </section>
@@ -399,11 +399,11 @@
         PL[<span class="hljs-string">&quot;oil&quot;</span>], PL[<span class="hljs-string">&quot;ok&quot;</span>] = r[<span class="hljs-number">2</span>] / <span class="hljs-number">10</span>, <span class="hljs-literal">True</span>
         hpu_guard()
 </code></pre>
-<div class="src">app.py บรรทัด 601-615 ในฟังก์ชัน <code>plc_poll()</code> (เลขบรรทัดของไฟล์ต้นฉบับ ในไฟล์ของคุณหาด้วย Ctrl+F <code>def plc_poll</code>)</div>
+<div class="src">app.py บรรทัด 603-617 ในฟังก์ชัน <code>plc_poll()</code> (เลขบรรทัดของไฟล์ต้นฉบับ ในไฟล์ของคุณหาด้วย Ctrl+F <code>def plc_poll</code>)</div>
 <div class="fig"><img src="img/v2/dg_s09_map_check.svg" alt="ครั้งแรกบอร์ดอ่าน holding 0 ถึง 2: holding 0 = 200 ไม่เกิน 500 และ holding 1 = 900 อยู่ในช่วง 100-2000 ผ่านทั้งสองข้อ map = 1 แล้วอ่าน input ทุก 1 วินาที ไม่ผ่านข้อใด map = 2 แล้ว return" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:120px" /></div>
 </div><div>
-<div class="think"><b>บรรทัด 605-611</b> ตรวจแผนที่ก่อนเขียน: ถ้า holding 0 และ 1 ไม่อยู่ในช่วงของ PLC เครื่องอัด โปรแกรมเลิกคุยกับ PLC ตัวนั้น ต่อผิดตู้ก็ไม่สั่งอะไรเลย</div>
-<div class="think"><b>บรรทัด 612</b> อ่าน input 8 ช่องในคำขอเดียว เร็วกว่าถาม 8 ครั้ง</div>
+<div class="think"><b>บรรทัด 607-613</b> ตรวจแผนที่ก่อนเขียน: ถ้า holding 0 และ 1 ไม่อยู่ในช่วงของ PLC เครื่องอัด โปรแกรมเลิกคุยกับ PLC ตัวนั้น ต่อผิดตู้ก็ไม่สั่งอะไรเลย</div>
+<div class="think"><b>บรรทัด 614</b> อ่าน input 8 ช่องในคำขอเดียว เร็วกว่าถาม 8 ครั้ง</div>
 <div style="display:flex;gap:10px;align-items:flex-start;margin-top:.3em"><img src="img/v2/s09_W2_register_values_before_lockout.webp" alt="แผงรีจิสเตอร์ PLC ของ BENTO Scene แท็บ ค่าวัด แถว 0 ความดัน 0, 1 กระแสปั๊ม 0, 2 อุณหภูมิน้ำมัน 445, 3 ระดับน้ำมัน 850, 4 Ram pos 1236, 5 จำนวนครั้งที่กด 0, 6 OSSD disc 0, 7 สถานะเครื่องอัด 0, 8 กำลังไฟสูง 0" style="max-height:205px;width:auto;border-radius:6px" /><div class="credit" style="text-align:left;margin:0">ฝั่ง PLC ใน Scene แท็บ <b>ค่าวัด</b>: แถว 0-7 คือ 8 ช่องที่ <code>read_input(0, 8)</code> ขอ · แถว 2 = <b>445</b> ถ้าบอร์ดอ่านได้ <code>r[2] / 10</code> = <b>44.5</b> °C (ภาพจาก Scene 0.7.5 ก่อนเริ่มภารกิจ)</div></div>
 <div class="tip"><b>ดูใน Scene:</b> ภาพระบบมีป้าย <b>บอร์ดอ่าน PLC เครื่องอัด PLC-PR</b> พร้อมจำนวน <b>ครั้ง</b> ถ้า reTerminal ถามได้ ตัวเลขนี้ควรเพิ่มทุกวินาที</div>
 </div></div>
@@ -421,12 +421,12 @@
     <span class="hljs-keyword">except</span> modbus.ModbusError <span class="hljs-keyword">as</span> e:
         say(<span class="hljs-string">&quot;PLC ไม่รับ code %d&quot;</span> % e.code)
 </code></pre>
-<div class="src">app.py บรรทัด 663-670 ใน <code>pump_start()</code> · <code>estop_ok()</code> อ่าน discrete 4 (บรรทัด 627-628)</div>
+<div class="src">app.py บรรทัด 672-679 ใน <code>pump_start()</code> · <code>estop_ok()</code> อ่าน discrete 4 (บรรทัด 636-637)</div>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">    <span class="hljs-keyword">try</span>:
         PL[<span class="hljs-string">&quot;c&quot;</span>].write_coil(<span class="hljs-number">0</span>, <span class="hljs-literal">False</span>)   <span class="hljs-comment"># ปิดปั๊ม: ไม่ใช่สัญญาณนิรภัย</span>
         say(<span class="hljs-string">&quot;หยุดปั๊ม HPU อัตโนมัติ น้ำมัน %.1f C&quot;</span> % hpu_oil())
 </code></pre>
-<div class="src">app.py บรรทัด 644-646 ใน <code>hpu_guard()</code> ทำงานเมื่อน้ำมันเกิน 69 °C (<code>HPU_OFF</code> บรรทัด 89)</div>
+<div class="src">app.py บรรทัด 653-655 ใน <code>hpu_guard()</code> ทำงานเมื่อน้ำมันเกิน 69 °C (<code>HPU_OFF</code> บรรทัด 90)</div>
 </div><div>
 <div class="fig"><img src="img/v2/dg_s09_pump_two_hands.svg" alt="coil 0 ปั๊ม HPU เปิดได้เฉพาะเมื่อคนแตะ pump_start อ่าน estop_ok ก่อน ปิดได้เองด้วย hpu_guard เมื่อน้ำมันเกิน 69 องศา หรือคนปิดที่แท็บสวิตช์ แถว 0" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:240px" /></div>
 <div class="credit">เปิดปั๊มต้องมีคนแตะ ปิดปั๊มโปรแกรมทำเองได้ (หัวไฟล์ app.py บรรทัด 28-29)</div>
@@ -698,7 +698,7 @@
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%87%E0%B8%B2%E0%B8%99-3-%E0%B9%83%E0%B8%AB%E0%B9%89-ai-agent-%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%99-%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%AD%E0%B8%98%E0%B8%B4%E0%B8%9A%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%AD%E0%B8%87-eva">งาน 3: ให้ AI agent เขียน แล้วคุณอธิบายเอง (Eva)</h2>
 <div class="cols"><div>
-<p><b>ปัญหา:</b> <code>L["spin"]</code> (บรรทัด 544) และ <code>L["fan"]</code> (บรรทัด 551) เป็น True แล้วไม่มีที่ไหนตั้งกลับ Eva จึงส่ง <code>spindle_maintenance</code> และ <code>fan_imbalance</code> ไปตลอดจนกว่าจะเริ่มโปรแกรมใหม่</p>
+<p><b>ปัญหา:</b> <code>L["spin"]</code> (บรรทัด 546) และ <code>L["fan"]</code> (บรรทัด 553) เป็น True แล้วไม่มีที่ไหนตั้งกลับ Eva จึงส่ง <code>spindle_maintenance</code> และ <code>fan_imbalance</code> ไปตลอดจนกว่าจะเริ่มโปรแกรมใหม่</p>
 <p><strong>ข้อความที่พิมพ์ให้ agent</strong> (แนบไฟล์ app.py ของ Eva)</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-text">ในไฟล์ app.py นี้ L[&quot;spin&quot;] และ L[&quot;fan&quot;] เป็น True แล้วไม่กลับเป็น False เลย
 แก้ให้เตือนสองตัวนี้ค้างไว้ 10 นาทีหลังผล AI ผิดปกติครั้งล่าสุด แล้วหายเอง
@@ -711,7 +711,7 @@
 <br />☐ ยังเป็นแค่คำแนะนำ: ไม่มีอะไรสั่งหยุด CNC 2
 <br />☐ คุณอธิบายทุกบรรทัดที่เปลี่ยนเป็นภาษาไทยได้เอง</div>
 <p style="font-size:.8em"><b>ทดสอบ (ด่านออก):</b> ลงโปรแกรมที่แก้แล้วบน Eva › หน้า <b>ปลดล็อกหลัง safety_lockout</b> › <b>รีเซ็ตระบบ</b> รอรายการเตือนว่าง › ภารกิจ <code>safety_lockout</code> ต้อง <b>ผ่าน</b> เหมือนเดิม (การแก้ส่วน AI ต้องไม่ทำให้รายงานนิรภัยเสีย)</p>
-<div class="no">ภารกิจ <b>AI จับพัดลมไม่สมดุลจากกระแสมอเตอร์</b> (<code>ai_fan_imbalance</code>) ยังไม่ได้ลองบนบอร์ดจริง ลองเป็นโจทย์เสริมได้ (×10 แล้วดูว่า <code>fan_imbalance</code> หายจาก <code>alarms</code> 10 นาทีจริงหลังผลผิดปกติล่าสุด) แต่ไม่นับเป็นด่านออก · ผล AI ในระบบนี้เป็นผลจำลองของ Scene</div>
+<div class="tip">ลองบน Emulator แล้ว: ที่ ×10 ภารกิจ <code>ai_fan_imbalance</code> ผ่าน และ <code>fan_imbalance</code> หายจาก <code>alarms</code> เองราว 10 นาทีจริงหลังผลผิดปกติล่าสุด (การ์ดใบพัดบนจออาจยังค้างคำว่า ไม่สมดุล ให้ดูแถบเตือนของ Scene) · ลองเป็นโจทย์เสริมได้ ไม่นับเป็นด่านออก · ผล AI ในระบบนี้เป็นผลจำลองของ Scene</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="36" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="36" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="44" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -850,23 +850,23 @@
 <td>เงื่อนไขก่อนเริ่ม</td>
 <td>reTerminal</td>
 <td>คนแตะ <b>เปิดปั๊ม HPU</b>: อ่าน discrete 4 แล้วเขียน coil 0</td>
-<td><code>pump_start()</code> 653-672</td>
+<td><code>pump_start()</code> 662-681</td>
 </tr>
 <tr>
 <td>ข้อตรวจที่ 1</td>
 <td>Eva</td>
 <td>น้ำมันจาก <code>press/state</code> เกิน 63.0 → <code>oil_hot</code> ใน <code>gateway/status</code></td>
-<td><code>on_oil_hot()</code> 497-500, <code>send()</code> 708-737</td>
+<td><code>on_oil_hot()</code> 499-502, <code>send()</code> 717-746</td>
 </tr>
 <tr>
 <td>ข้อต้องไม่เกิด</td>
 <td>reTerminal</td>
 <td>น้ำมันเกิน 69 → coil 0 ปิด ก่อนเส้น 70 °C ของ Scene</td>
-<td><code>hpu_guard()</code> 638-650</td>
+<td><code>hpu_guard()</code> 647-659</td>
 </tr>
 </tbody>
 </table>
-<div class="credit">เวลาและเกณฑ์มาจากชุดภารกิจใน Scene · ยังไม่ได้ลองบนบอร์ดจริง</div>
+<div class="credit">เวลาและเกณฑ์มาจากชุดภารกิจใน Scene · ลองบน Emulator ที่ ×1 ผ่าน ครบทุกข้อใน 9 นาที 57 วินาที</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="43" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="43" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="44" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
@@ -892,8 +892,8 @@
 </tr>
 <tr>
 <td><b>PLC ไม่ตอบ ไม่ได้สั่ง</b></td>
-<td>ต่อได้แล้วแต่สายขาดตอนเขียน</td>
-<td>แตะใหม่หลัง 5 วินาที (โปรแกรมต่อใหม่เอง)</td>
+<td>ต่อได้แล้วแต่สายขาดตอนเขียน (ถ้าขาดก่อนแตะ จอขึ้น <b>ไม่มี PLC เครื่องอัด สั่งปั๊มไม่ได้</b> แทน)</td>
+<td>แท็บ <b>เหตุขัดข้อง</b> ปุ่ม PLC ต้องเป็น <b>ปกติ</b> แล้วแตะใหม่หลัง 10 วินาที</td>
 </tr>
 <tr>
 <td><b>PLC ไม่รับ code 1</b></td>
@@ -903,7 +903,7 @@
 <tr>
 <td><b>ปลดปุ่มหยุดฉุกเฉินก่อน</b></td>
 <td>discrete 4 <code>estop_ok</code> เป็น 0</td>
-<td>ดูแท็บ <b>สถานะ</b> แถว 4 · เหตุขัดข้องบางข้อกดปุ่มหยุดฉุกเฉิน</td>
+<td>ดูแท็บ <b>สถานะ</b> แถว 4 ต้องเป็น 1 ถ้าเป็น 0 เรียกโค้ช</td>
 </tr>
 <tr>
 <td><b>น้ำมันร้อนหรือล็อก ไม่เปิดปั๊ม</b></td>
@@ -917,7 +917,7 @@
 </tr>
 </tbody>
 </table>
-<div class="src">ข้อความทุกบรรทัดมาจาก app.py บรรทัด 654-672 · ลองแล้ว: PLC ไม่รับ code 1 · กล่อง Scene ปิดการเชื่อมต่อ Modbus · ปั๊ม HPU เดิน · แถวแรก (PLC_PORT = 0) ดูได้บน reTerminal เท่านั้น บน Emulator Scene เติมค่าให้เอง · แถวอื่นและทางแก้ยังไม่ได้ลอง ถ้าแก้แล้วไม่หาย เรียกโค้ช</div>
+<div class="src">ข้อความทุกบรรทัดมาจาก app.py บรรทัด 662-681 · ลองแล้ว: PLC ไม่รับ code 1 · กล่อง Scene ปิดการเชื่อมต่อ Modbus · ปั๊ม HPU เดิน · น้ำมันร้อนหรือล็อก ไม่เปิดปั๊ม · PLC เงียบ · แถวแรก (PLC_PORT = 0) ดูได้บน reTerminal เท่านั้น · แถวหยุดฉุกเฉินและปุ่มไม่เปลี่ยน ถ้าแก้แล้วไม่หาย เรียกโค้ช</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="44" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="44" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="44" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>

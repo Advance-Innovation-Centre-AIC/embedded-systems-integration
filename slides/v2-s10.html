@@ -347,7 +347,7 @@
 <span class="hljs-addition">+    if not SEND:</span>
 <span class="hljs-addition">+        return</span>
 ...
- def send():
+ def send(tapped=False):
 <span class="hljs-addition">+    if not SEND:</span>
 <span class="hljs-addition">+        show(note_lbl, &quot;note&quot;, &quot;บอร์ดนี้ไม่ส่งสถานะ (SEND = False)&quot;)</span>
 <span class="hljs-addition">+        return</span>
@@ -729,7 +729,7 @@
 <img src="img/v2/an_s10_readback.svg" alt="readback Eva แตะสั่ง 500 ชิ้น ส่ง press/order ไป Scene Scene ตอบ press/order/state Eva แสดง Scene ใบสั่ง นับเมื่อเลขอ่านกลับตรงกับเลขบนปุ่ม ก่อนแตะต้องจับคู่ใหม่โดยติ๊ก press/order" style="width:100%;height:auto;max-height:226px;object-fit:contain;filter:none" />
 </div>
 </div><div>
-<div class="think">ส่งได้ไม่ได้แปลว่าเครื่องรับ จึงนับจากค่าที่ Scene ตอบกลับทาง <code>press/order/state</code> (app.py บรรทัด 382-385) ซึ่งเป็นค่าที่เครื่องตั้งไว้จริง ในโรงงานเรียกการตรวจแบบนี้ว่า readback</div>
+<div class="think">ส่งได้ไม่ได้แปลว่าเครื่องรับ จึงนับจากค่าที่ Scene ตอบกลับทาง <code>press/order/state</code> (app.py บรรทัด 384-387) ซึ่งเป็นค่าที่เครื่องตั้งไว้จริง ในโรงงานเรียกการตรวจแบบนี้ว่า readback</div>
 <div class="tip">ลองบน Emulator แตะ 10 ครั้งที่ ×1: บรรทัดหมายเหตุขึ้น <b>Scene: ใบสั่ง … ชิ้น</b> 8–10 ครั้ง ครั้งที่ไม่เห็นให้แตะใหม่ ไม่นับเป็นพลาด · ที่ ×10 ขึ้นแค่ 4-6 ครั้ง ทั้งที่ Scene ตอบกลับครบ จึงกด ×1 ก่อนทำข้อนี้</div>
 <div class="warn">ปุ่มนี้ส่ง <code>press/order</code> ซึ่งไม่ได้ติ๊กตอนจับคู่ในคาบ 8 หน้าจับคู่ของ Scene เขียนว่า "บอร์ดที่ส่งคำสั่งซึ่งยังไม่ได้รับสิทธิ์ จะถูก Scene ตัดการเชื่อมต่อ" จะลองต้องจับคู่ใหม่โดยติ๊ก <code>machine_control/press/order</code> เพิ่มก่อน</div>
 <div class="shot"><img src="img/v2/s10_E_15g_grants_press_order.webp" alt="BENTO Scene หน้าต่าง จับคู่บอร์ด กล่อง ให้บอร์ดสั่งงานที่หัวข้อเหล่านี้ได้ ติ๊กเฉพาะ machine_control/gateway/status แถว machine_control/press/order ไม่ได้ติ๊ก บรรทัดล่าง บอร์ดที่ส่งคำสั่งซึ่งยังไม่ได้รับสิทธิ์ จะถูก Scene ตัดการเชื่อมต่อ" style="max-height:200px" /></div>
