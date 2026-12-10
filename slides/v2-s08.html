@@ -900,7 +900,7 @@
 </tr>
 <tr>
 <td><code>ai_fan_imbalance</code></td>
-<td>ผ่านภายในไม่กี่วินาที ถ้าเริ่มก่อนบอร์ดรายงาน <code>fan_imbalance</code> ถ้าไม่ผ่าน ส่งโปรแกรมใหม่แล้วเริ่มใหม่ ทำหลังภารกิจหลัก เพราะคำเตือน <code>fan_imbalance</code> ค้างจนกว่าจะส่งโปรแกรมใหม่</td>
+<td>ผ่าน ถ้าเริ่มก่อนบอร์ดรายงาน <code>fan_imbalance</code> ถ้าไม่ผ่าน ส่งโปรแกรมใหม่แล้วเริ่มใหม่ ทำหลังภารกิจหลัก เพราะคำเตือน <code>fan_imbalance</code> ค้างจนกว่าจะส่งโปรแกรมใหม่</td>
 </tr>
 <tr>
 <td><code>oil_hot</code></td>
@@ -913,7 +913,7 @@
 </tbody>
 </table>
 <div class="think"><b>ทำไม oil_hot และ curtain_stop ยังเริ่มไม่ได้กับโปรแกรมพื้นฐาน:</b> ต้องเปิดสวิตช์ 0 (coil 0 ปั๊มเปิด) ก่อน ตามข้อความของ Scene ถ้าจะให้บอร์ดสั่งเอง ต้องเขียนทาง Modbus แต่ Scene ปฏิเสธการเชื่อมต่อ Modbus จาก reTerminal จนกว่าที่อยู่ของ reTerminal จะอยู่ในรายการ (การเพิ่มต้องใช้รหัสลับของเจ้าของ) รายละเอียดอยู่ในคาบ 9</div>
-<div class="no">สองข้อแรก และการเขียน Modbus จากบอร์ด ยังไม่ได้ลองบนบอร์ดจริง ถ้าไม่ขึ้นตามนี้ เรียกโค้ช</div>
+<div class="tip">ลองบน Emulator แล้ว: สองข้อแรกผ่านที่ ×1 · การเขียน Modbus ต้องจับคู่ BENTO IDE กับ Scene ก่อน (แตะ <b>เปิดปั๊ม HPU</b> จอขึ้น <b>สั่งเปิดปั๊ม HPU แล้ว</b> และ Scene ขึ้น <b>เขียนล่าสุด Coil 0 = 1</b>) ถ้าไม่ขึ้นตามนี้ เรียกโค้ช</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="40" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s08)" data-theme="default" lang="en-US" data-marpit-pagination="40" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s08);--theme:default;" data-marpit-pagination-total="43" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s08">หน้าหลักคอร์ส</a></header>
