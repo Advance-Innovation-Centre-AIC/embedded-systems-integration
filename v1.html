@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Embedded Systems Integration · หน้าเดิม (v1)</title>
+<meta name="description" content="Embedded Systems Integration · หลักสูตร 15 คาบ: ต่อ Eva Kit, reTerminal, BENTO Scene และ Mobile App ของตัวเองให้เป็นระบบเดียว จนได้ MVP ที่แก้ปัญหาจริง">
+<link rel="icon" href="sessions/s12-mobile-app/app-template/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#edf2fa;--muted:#9fb0c8;--faint:#7d8ea8;--bg:#0a1220;--card:#0f1a2c;--card2:#132138;--line:#1e2d46;
+ --btn:rgba(255,255,255,.04);--code:#cfe0f7;--glow1:#13284a;--glow2:#0f2c33;
+ --eva:#62acf3;--ret:#3cc9b4;--scene:#ab92f2;--app:#f1ab55;--boss:#f07a76;--focus:#8cc8ff}
+@media (prefers-color-scheme: light){:root{--ink:#12203a;--muted:#46566f;--faint:#5d6c84;--bg:#f3f6fa;--card:#ffffff;--card2:#fbfcfe;
+ --line:#d8e0ea;--btn:#eef3f8;--code:#173a63;--glow1:#dcebfb;--glow2:#d9f2ee;
+ --eva:#1462b8;--ret:#00715f;--scene:#5b3aab;--app:#9a4a06;--boss:#b3261e;--focus:#1462b8}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:var(--line) var(--bg)}
+body{font-family:"IBM Plex Sans Thai","Noto Sans Thai",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ background:radial-gradient(1100px 620px at 88% -120px,var(--glow1) 0,transparent 60%),
+  radial-gradient(900px 560px at 6% 20px,var(--glow2) 0,transparent 55%),var(--bg);
+ color:var(--ink);padding:48px max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left));min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ret);color:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto}
+.card{scroll-margin-top:24px}
+a{color:var(--eva);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:8px}
+code{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:700;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+h1 b{color:var(--ret);font-weight:700}
+.sub{color:var(--muted);margin-top:14px;font-size:clamp(1rem,1.5vw,1.18rem);max-width:68ch}
+.sub b{color:var(--ink);font-weight:600;white-space:nowrap}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pill{font-size:.82rem;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--btn);border:1px solid var(--line);color:var(--muted)}
+.pill b{color:var(--ink);font-weight:600}
+.block{margin:44px 0 0}
+.block>h2{font-size:1.6rem;font-weight:700;border-left:4px solid var(--ret);padding-left:12px;margin:0 0 16px;line-height:1.3}
+.block>p.lead{color:var(--muted);max-width:72ch;margin:-6px 0 16px}
+.grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+ box-shadow:inset 0 4px 0 var(--c,var(--ret));border-radius:18px;padding:22px 20px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card.is-boss{border-color:color-mix(in srgb,var(--boss) 55%,var(--line))}
+.ct .no{color:var(--c,var(--ret));white-space:nowrap;margin-right:4px}
+.ch .dev{color:var(--ink);font-weight:600;white-space:nowrap}
+.ct{font-weight:700;font-size:1.12rem;line-height:1.35;text-wrap:balance}
+.ch{color:var(--muted);font-size:.92rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:7px;font-size:.86rem;font-weight:600;padding:8px 13px;border-radius:10px;text-decoration:none;
+ color:var(--ink);background:var(--btn);border:1px solid var(--line);transition:border-color .15s}
+.btn:hover{border-color:var(--c,var(--ret))}
+svg{flex:none}
+.btn svg,.ex svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.btn svg{color:var(--c,var(--ret))}
+.exs{margin-top:6px;display:grid;gap:6px}
+.ex{display:grid;grid-template-columns:auto 1fr;column-gap:8px;padding:9px 12px;background:var(--btn);border:1px solid var(--line);
+ border-radius:12px;text-decoration:none;color:var(--ink);font-size:.86rem;min-width:0}
+.ex:hover{border-color:var(--c,var(--ret))}
+.ex svg{grid-row:span 2;margin-top:3px;color:var(--faint)}
+.ex code{font-size:.8rem;color:var(--code);word-break:break-all}
+.ex span{color:var(--muted)}
+.phase{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:28px 0 12px}
+.phase h3{font-size:1.02rem;font-weight:700}
+.phase p{color:var(--faint);font-size:.88rem}
+.thumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top left;border-radius:12px;border:1px solid var(--line);background:#05080f;margin-bottom:4px}
+.real{display:grid;grid-template-columns:1.9fr 1fr 1fr .55fr;gap:12px;margin-top:14px;align-items:start}
+.real figure{margin:0;min-width:0}
+.real img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#05080f;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.real figure:last-child img{aspect-ratio:9/16}
+.real figcaption,.theme figcaption{font-size:.84rem;color:var(--muted);margin-top:6px;line-height:1.4}
+.real figcaption b,.theme b{color:var(--c,var(--ink));font-weight:600;display:block}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.door{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:inset 0 4px 0 var(--c)}
+.door h3{font-size:1.06rem;margin-bottom:6px;color:var(--c)}
+.door p{color:var(--muted);font-size:.94rem}
+.helps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:12px}
+.helps p{background:var(--btn);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:.92rem}
+.helps b{color:var(--ink);font-weight:600}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.theme{margin:0;display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;transition:border-color .15s}
+.theme:hover{border-color:var(--ret)}
+.theme img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#05080f}
+.card.appsec{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px 30px;align-items:center;padding:20px}
+.trio{margin:0;min-width:0}
+.trio img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#05080f}
+.trio figcaption{font-size:.84rem;color:var(--muted);margin-top:8px}
+.appsec-text{min-width:0}
+.ticks{list-style:none;display:grid;gap:10px;margin:14px 0 16px}
+.ticks li{position:relative;padding-left:18px;color:var(--muted);font-size:.92rem}
+.ticks li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.ticks b{display:block;color:var(--ink);font-weight:600}
+.ticks code{font-size:.84em;color:var(--code)}
+@media (max-width:860px){.card.appsec{grid-template-columns:minmax(0,1fr);padding:14px}}
+@media (max-width:760px){.real{grid-template-columns:1fr 1fr}.real figure:first-child{grid-column:1/-1}.real figure:last-child img{aspect-ratio:9/14}}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;overflow-x:auto}
+.sys{display:block;width:100%;min-width:620px;height:auto;font-family:inherit}
+.sys .node rect{fill:var(--card2);stroke-width:2.5}
+.sys .scene rect{stroke:var(--scene)}.sys .app rect{stroke:var(--app)}.sys .ret rect{stroke:var(--ret)}.sys .eva rect{stroke:var(--eva)}
+.sys .nt{font-size:26px;font-weight:700}
+.sys .scene .nt{fill:var(--scene)}.sys .app .nt{fill:var(--app)}.sys .ret .nt{fill:var(--ret)}.sys .eva .nt{fill:var(--eva)}
+.sys .ns{font-size:17px;fill:var(--ink)}
+.sys .nm{font-size:15px;fill:var(--muted)}
+.sys .wire path{fill:none;stroke:var(--faint);stroke-width:2.2}
+.sys .wire .dash{stroke-dasharray:6 6}
+.sys .ahp{fill:var(--faint)}
+.sys .wl{font-size:15px;fill:var(--muted)}
+.sys-list{display:none;list-style:none;gap:10px}
+.sys-list li{border:2px solid var(--c);border-radius:14px;padding:10px 14px;color:var(--muted);font-size:.92rem}
+.sys-list b{display:block;color:var(--c);font-size:1.05rem}
+@media (max-width:700px){.sys{display:none}.sys-list{display:grid}.diagram{padding:10px;background:none;border:0}}
+.cap{color:var(--faint);font-size:.84rem;margin-top:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.steps{counter-reset:s;list-style:none;display:grid;gap:12px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
+.steps li::before{content:counter(s);flex:0 0 32px;height:32px;border-radius:50%;background:var(--c,var(--ret));color:var(--bg);
+ font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.92rem}
+.steps code,.ch code,.note code{font-size:.84em;color:var(--code)}
+.note{background:var(--btn);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:.9rem;margin-top:12px}
+.note b{color:var(--ink);font-weight:600}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.doc{display:block;padding:12px 14px;background:var(--btn);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
+.doc:hover{border-color:var(--ret)}
+.doc b{display:block;font-weight:600}
+.doc span{color:var(--muted);font-size:.86rem}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:.84rem;display:grid;gap:4px}
+@media (min-width:1600px){body{font-size:18px}.wrap{max-width:1400px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<h1>Embedded Systems <b>Integration</b></h1>
+<p class="sub">ต่ออุปกรณ์หน้างาน จอ HMI หน้างานจำลอง และแอปของผู้จัดการให้เป็น<b>ระบบเดียว</b> แล้วใช้มันแก้ปัญหาของคนหน้างานหนึ่งคน ผู้เรียนทุกคนมี <b>Eva Kit</b> และ <b>reTerminal</b> ของตัวเอง และรัน <b>BENTO Scene</b> บนโน้ตบุ๊กของตัวเอง</p>
+<div class="meta"><span class="pill">หลักสูตร <b>15 คาบ</b> · คาบละ 3 ชั่วโมง</span><span class="pill"><b>BENTO IDE</b> + HMI Studio + BENTO Emulator</span><span class="pill">ทุกกิจกรรมทำคนเดียวได้</span></div>
+<div class="btns" style="margin-top:18px"><a class="btn" href="index.html" style="border-color:var(--eva);color:var(--ink);font-weight:700;font-size:1.05em;padding:10px 18px">ทางเรียนใหม่ คาบ 1–15 →</a></div>
+</header>
+
+<section class="block"><h2>หน้าตาของจริง</h2>
+<div class="real">
+<figure style="--c:var(--scene)"><img src="slides/img/course/s00-thumb.webp" alt="หน้าต่าง BENTO Scene เปิดระบบถังน้ำเล็ก มีภาพหน้างานและแผงต่อบอร์ด" loading="lazy"><figcaption><b>BENTO Scene บนโน้ตบุ๊ก</b>หน้างานจำลองที่มี broker และ PLC ในตัว</figcaption></figure>
+<figure style="--c:var(--ret)"><img src="slides/img/ex/hmi-industry-scene-basic.webp" alt="จอ Smart HMI สายบรรจุขวด แสดงความเร็วสายพาน ถังบรรจุ และปุ่มส่งสถานะ" loading="lazy"><figcaption><b>จอ HMI บน reTerminal</b>Smart HMI ของสายบรรจุขวด</figcaption></figure>
+<figure style="--c:var(--eva)"><img src="slides/img/ex/hmi-ai-cough-monitor.webp" alt="จอ Eva Kit ที่ฟังเสียงไอด้วย Edge AI บอกความมั่นใจและจำนวนครั้ง" loading="lazy"><figcaption><b>Eva Kit</b>Edge AI ฟังเสียงไอ บอกความมั่นใจ</figcaption></figure>
+<figure style="--c:var(--app)"><img src="slides/img/course/app-template-demo.webp" alt="แอปบนมือถือ แสดงค่าที่วัด สถานะเฝ้าระวัง และปุ่มรับทราบเตือน" loading="lazy"><figcaption><b>Mobile App</b>แอปที่ผู้เรียนทำเอง</figcaption></figure>
+</div>
+<p class="cap">ภาพหน้าจอจาก BENTO Scene, BENTO Emulator ใน BENTO IDE และแม่แบบแอปของคอร์ส · ค่าในภาพเป็นข้อมูลจำลอง</p>
+</section>
+
+<section class="block"><h2>เริ่มตรงไหนดี</h2>
+<p class="lead">แต่ละคนเริ่มต่างกันได้ เลือกทางที่ถนัดก่อน แล้วค่อยเติมอีกสองทางทีหลัง</p>
+<div class="doors">
+<div class="door" style="--c:var(--eva)"><h3>ชอบลงมือก่อน</h3><p>กดลิงก์ตัวอย่างของคาบนั้น กด Open in Python แล้วกด Run on Emulator ได้เลย เห็นผลก่อน แล้วค่อยกลับมาดูว่าทำไมมันทำงานแบบนั้น</p></div>
+<div class="door" style="--c:var(--scene)"><h3>ชอบอ่านหลักก่อน</h3><p>เปิดสไลด์ไปที่หน้าพื้นฐานของวันนั้น ทุกหลักการมีภาพหนึ่งภาพให้ดูก่อนลงมือ อ่านภาพเดียวพอแล้วค่อยเริ่มกิจกรรม 1</p></div>
+<div class="door" style="--c:var(--app)"><h3>ชอบดูตัวอย่างก่อน</h3><p>ดูภาพหน้าจอของจริงบนการ์ดแต่ละคาบด้านล่าง แล้วลองบอกตัวเองว่าจอนั้นตอบคำถามอะไรให้คนหน้างาน</p></div>
+</div>
+<div class="helps">
+<p><b>ติดแล้วไม่อยากถามหน้าห้อง</b> ส่งข้อความหาโค้ชได้เลย ไม่ต้องรอให้ถึงคาบ</p>
+<p><b>ใช้เครื่องมือ AI ช่วยเขียนโค้ดได้</b> ก่อนส่ง ลองอธิบายให้เพื่อนฟังว่าบรรทัดสำคัญ 3 บรรทัดทำอะไร ถ้าอธิบายได้ แปลว่าโค้ดเป็นของเราแล้ว</p>
+<p><b>เริ่มจากกิจกรรม 1 เสมอ</b> กิจกรรมแรกของทุกคาบเป็นกิจกรรมอุ่นเครื่องที่ทำจบได้ในช่วงต้นคาบ ผ่านแล้วค่อยขยับขึ้น</p>
+</div>
+</section>
+
+<section class="block"><h2>เลือกหน้างานที่อยากแก้</h2>
+<p class="lead">ช่วงที่ 2 แต่ละคนเลือกหน้างานหนึ่งที่ใน BENTO Scene แล้วสร้าง MVP ของตัวเองบนหน้างานนั้น</p>
+<div class="themes">
+<a class="theme" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/README_th.md" target="_blank" rel="noopener"><img src="slides/img/guide/w7_30_track_factory.webp" alt="BENTO Scene สายโรงงาน ส่วนเครื่องจักร" loading="lazy"><figcaption><b>โรงงานและคุณภาพการผลิต</b>ส่วนเครื่องจักร สายบรรจุขวด</figcaption></a>
+<a class="theme" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/README_th.md" target="_blank" rel="noopener"><img src="slides/img/guide/w7_31_track_farm.webp" alt="BENTO Scene สายเกษตร ฟาร์มผัก" loading="lazy"><figcaption><b>เกษตรและสัตว์น้ำ</b>ฟาร์มผัก บ่อปลา</figcaption></a>
+<a class="theme" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/README_th.md" target="_blank" rel="noopener"><img src="slides/img/guide/p7_elder-care_done.webp" alt="BENTO Scene บ้านพักผู้สูงอายุ 20 เตียง" loading="lazy"><figcaption><b>ดูแลผู้สูงอายุและผู้ป่วย</b>บ้านพักผู้สูงอายุ หอผู้ป่วย</figcaption></a>
+<a class="theme" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/README_th.md" target="_blank" rel="noopener"><img src="slides/img/guide/w7_35_track_shop.webp" alt="BENTO Scene ศูนย์กระจายสินค้าห้องเย็น" loading="lazy"><figcaption><b>ร้าน คลังสินค้า และห้องเย็น</b>ศูนย์กระจายสินค้า งานหน้าร้าน</figcaption></a>
+</div>
+<p class="cap">ภาพจาก BENTO Scene · มีหน้างานให้เลือกมากกว่านี้ ดูทั้งหมดในแผนที่สายอุตสาหกรรม</p>
+</section>
+
+<section class="block"><h2>ภาพรวมระบบ</h2>
+<div class="diagram"><svg class="sys" viewBox="0 0 1000 380" role="img" aria-labelledby="sysT sysD">
+<title id="sysT">ภาพรวมระบบของคอร์ส</title>
+<desc id="sysD">BENTO Scene บนโน้ตบุ๊กเป็นหน้างานจำลอง คุยกับ reTerminal ทาง MQTT และ Modbus TCP (พอร์ตอ่านจากแผงต่อบอร์ด) · Eva Kit ส่งค่าให้ reTerminal ทาง MQTT · Mobile App ของผู้จัดการต่อ broker ทาง WebSocket</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="ahp"/></marker></defs>
+<g class="node scene"><rect x="20" y="20" width="560" height="120" rx="16"/>
+<text x="44" y="62" class="nt">BENTO Scene</text><text x="44" y="92" class="ns">หน้างานจำลองบนโน้ตบุ๊ก: โรงงาน ฟาร์ม โรงพยาบาล</text>
+<text x="44" y="118" class="nm">broker MQTT · PLC Modbus TCP · ภารกิจ</text></g>
+<g class="node app"><rect x="700" y="20" width="280" height="120" rx="16"/>
+<text x="724" y="62" class="nt">Mobile App</text><text x="724" y="92" class="ns">ฝั่งผู้จัดการ ผู้เรียนทำเอง</text><text x="724" y="118" class="nm">เว็บแอป · WebSocket</text></g>
+<g class="node ret"><rect x="20" y="240" width="380" height="120" rx="16"/>
+<text x="44" y="282" class="nt">reTerminal</text><text x="44" y="312" class="ns">จอ HMI และ gateway หน้างาน</text><text x="44" y="338" class="nm">Smart HMI · Modbus TCP · MQTT</text></g>
+<g class="node eva"><rect x="520" y="240" width="460" height="120" rx="16"/>
+<text x="544" y="282" class="nt">Eva Kit</text><text x="544" y="312" class="ns">อุปกรณ์หน้างาน: เซนเซอร์และ Edge AI</text><text x="544" y="338" class="nm">MQTT · MQTTs (TLS) · กุญแจใน Secure Core</text></g>
+<g class="wire"><path d="M210 236V144" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="222" y="196" class="wl">MQTT + Modbus TCP</text>
+<path d="M516 300H404" marker-end="url(#ah)"/><text x="412" y="290" class="wl">MQTT</text>
+<path d="M700 236V184H520V144" marker-end="url(#ah)"/><text x="560" y="176" class="wl">ค่าเข้า Scene</text>
+<path d="M584 80H696" marker-start="url(#ah)" marker-end="url(#ah)" class="dash"/><text x="600" y="66" class="wl">WebSocket</text></g>
+</svg>
+<ol class="sys-list">
+<li style="--c:var(--scene)"><b>BENTO Scene</b> หน้างานจำลองบนโน้ตบุ๊ก มี broker MQTT และ PLC Modbus TCP (พอร์ตอ่านจากแผงต่อบอร์ด เช่น MQTT 1883 · Modbus 5020)</li>
+<li style="--c:var(--ret)"><b>reTerminal</b> จอ HMI และ gateway คุยกับ Scene ทาง MQTT และ Modbus TCP</li>
+<li style="--c:var(--eva)"><b>Eva Kit</b> อุปกรณ์หน้างาน ส่งค่าให้ reTerminal และ Scene ทาง MQTT หรือ MQTTs</li>
+<li style="--c:var(--app)"><b>Mobile App</b> ฝั่งผู้จัดการ ต่อ broker ทาง WebSocket ดูค่าและสั่งได้ 1 คำสั่ง</li>
+</ol></div>
+<p class="cap">คาบ 5–8 บอร์ดคุยกันผ่านโบรกเกอร์ห้องเรียน <code>broker.bentoedge.com</code> (ต้องมีบัญชีของตัวเองจากหน้า /me แต่ละคนมีพื้นที่ topic ของตัวเอง ส่งแต่ค่าทดสอบ) ยกเว้นงานรวม MQTTs คาบ 5 ที่ส่งเข้า Scene บนโน้ตบุ๊กของตัวเอง · ตั้งแต่คาบ 9 ใช้ broker ของ BENTO Scene ในวงแลนของห้อง</p>
+</section>
+
+<section class="block"><h2>เตรียมบอร์ดครั้งแรก</h2>
+<div class="two">
+<div class="card" style="--c:var(--eva)"><ol class="steps">
+<li><div>เปิด <a href="https://ide.bentoedge.com/" target="_blank" rel="noopener">BENTO IDE</a> ด้วย <b>Chrome</b> หรือ <b>Edge</b> (WebSerial ใช้ได้เฉพาะสองตัวนี้) → หน้า Welcome คลิกการ์ด <b>PSoC Edge Eval Kit</b> (คือ Eva Kit · reTerminal คือการ์ด <b>BENTO RPi (reTerminal)</b>) แล้วกด ✕ ปิดหน้าต่าง</div></li>
+<li><div>เสียบ Eva Kit ด้วยสาย USB-C ที่ส่งข้อมูลได้ → กด <b>Connect</b> → เลือกพอร์ต <b>KitProg3</b> → IDE ขึ้น Connected</div></li>
+<li><div>เสียบไฟ reTerminal รอหน้า BENTO ขึ้น ตั้ง Wi-Fi และวันเวลาตามหน้าตั้งค่าครั้งแรก</div></li>
+<li><div>ติดตั้ง <b>BENTO Scene</b> บนโน้ตบุ๊กจากไฟล์ที่อาจารย์แจก (Mac และ Windows) ก่อนคาบ 1 ถ้าทำได้ อย่างช้าก่อนคาบ 5</div></li>
+<li><div>ตั้งชื่อบอร์ดด้วยเลขโต๊ะ <code>eva-07</code> <code>ret-07</code> ห้ามใช้ชื่อจริงหรือรหัสประจำตัว</div></li>
+</ol>
+<div class="note"><b>มี TESAIoT Dev Kit แทน Eva Kit?</b> หน้า Welcome เลือก <b>TESAIoT Dev Kit</b> แล้วเรียนตามได้ทุกคาบ ตัวอย่างที่ต้องสลับอยู่ใน <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/DEVKIT_th.md" target="_blank" rel="noopener">เส้นทาง Dev Kit</a></div>
+</div>
+<div class="card" style="--c:var(--app)"><h3 class="ct">ยังไม่มีบอร์ดอยู่ใกล้มือ</h3>
+<p class="ch">ตัวอย่าง Smart HMI และ Ambient รันใน <b>BENTO Emulator</b> ได้เลย (กด <b>▶ Run on Emulator</b> ที่แถบบนของ BENTO IDE) เมื่อเว้น <code>SCENE_IP</code> ว่าง จอจะขึ้นป้าย SIM และใช้ค่าจำลอง</p>
+<h3 class="ct" style="margin-top:8px">แก้ปัญหาเร็ว</h3>
+<p class="ch">IDE ไม่เห็นบอร์ด: เปลี่ยนสายหรือพอร์ต USB · ต่อ Wi-Fi ไม่ได้: วงที่ต้อง login ผ่านหน้าเว็บใช้กับบอร์ดไม่ได้</p>
+<div class="note"><b>Modbus TCP</b> ใช้บน reTerminal · <b>MQTTs</b> ใช้บน Eva Kit · reTerminal ก่อน 2.3.3 ใช้ MQTT ธรรมดาในวงแลนของ Scene ส่วน 2.3.3 ขึ้นไปต่อ TLS ได้หลังจับคู่</div>
+</div>
+</div>
+</section>
+
+<section class="block"><h2>เส้นทางการเรียน</h2>
+<p class="lead">ทุกคาบมีกิจกรรม 1 ถึง 4 งานรวม และความสามารถเพิ่มเติม ระดับของวันนั้นคือกิจกรรมสูงสุดที่ผ่าน หลังคาบทำคลิปยาวไม่เกิน 2:00 นาทีอธิบายเรื่องที่เรียน ส่งที่ space.bentoedge.com ก่อนคาบถัดไป</p>
+<div class="phase"><h3>ช่วงที่ 1 · ค่ายฝึก</h3><p>คาบ 1–8 ปูพื้นและสร้างแอปตัวแรก</p></div>
+<div class="grid">
+<article class="card" id="s01" style="--c:var(--scene)">
+<a href="slides/esi-s01.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/course/s00-thumb.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 1</span> ปูพื้นก่อนลงมือ: วงจรแรกบนโน้ตบุ๊กของเรา</h3>
+<p class="ch"><b class="dev">BENTO Scene</b> · วงจรแรก BENTO Emulator ต่อ BENTO Scene · เซนเซอร์เงียบไป บอร์ดรู้ไหม · เติมโค้ดให้บอร์ดสั่งปั๊มเองแล้วผ่านภารกิจ · PLC และ Modbus TCP บนฟาร์มผัก · ส่งโปรแกรมเดียวกันลง Eva Kit · พื้นฐาน 9 เรื่อง: broker, topic, JSON, รีจิสเตอร์ Modbus, ความปลอดภัย · 3 ชั่วโมง</p>
+<div class="btns">
+<a class="btn" href="slides/esi-s01.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s01-foundation/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+</div>
+</article>
+<article class="card" id="s02" style="--c:var(--ret)">
+<a href="slides/esi-s02.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/ex/hmi-elder-care-scene-basic.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 2</span> เปิดสนาม: บอร์ดสองตัวของเรา</h3>
+<p class="ch"><b class="dev">reTerminal</b> · ลงเฟิร์มแวร์และต่อ BENTO IDE · จอแรกบน Eva Kit และ reTerminal · เลือกหน้างานที่สนใจ · Design Thinking ขั้น Empathize</p>
+<div class="btns">
+<a class="btn" href="slides/esi-s02.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์</a>
+<a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-kickoff/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงาน</a>
+</div>
+</article>
+<article class="card" id="s03" style="--c:var(--eva)">
+<a href="index.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="slides/img/v2/s03_A2_25_pos_running_live_emu_eva.webp" alt="" loading="lazy" width="640" height="360"></a>
+<h3 class="ct"><span class="no">คาบ 3–15</span> ทางเรียนใหม่: 5 MVP จากหน้างานจริง</h3>
+<p class="ch"><b class="dev">Eva Kit + reTerminal + BENTO Scene</b> · ร้านกาแฟสาขา บ้านพักผู้สูงอายุ ส่วนเครื่องจักรโรงงาน ศูนย์ข้อมูล และไซต์ของตัวเอง คาบละหนึ่งชุดสไลด์ ลองบนบอร์ดจริงแล้วทุกคาบ</p>
+<div class="btns">
+<a class="btn" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg>แผนทางเรียน</a>
+<a class="btn" href="slides/v2-s03.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M8 11.5V14M5 14h6"/></svg>สไลด์คาบ 3</a>
+</div>
+<span id="s04" aria-hidden="true"></span><span id="s05" aria-hidden="true"></span><span id="s06" aria-hidden="true"></span><span id="s07" aria-hidden="true"></span><span id="s08" aria-hidden="true"></span><span id="s09" aria-hidden="true"></span><span id="s10" aria-hidden="true"></span><span id="s11" aria-hidden="true"></span><span id="s12" aria-hidden="true"></span><span id="s13" aria-hidden="true"></span><span id="s14" aria-hidden="true"></span><span id="s15" aria-hidden="true"></span>
+</article>
+</div>
+</section>
+
+<section class="block"><h2>Mobile App ของผู้จัดการ</h2>
+<div class="card appsec" style="--c:var(--app)">
+<figure class="trio"><img src="slides/img/course/app-trio.webp" alt="แม่แบบแอปบนมือถือสามจอ: ธีมเกษตรแบบถังค่าปกติ ธีมดูแลผู้สูงอายุแบบหน้าปัดขึ้นแถบแดงอันตราย และธีมห้องเย็นที่บอร์ดตอบรับคำสั่งรับทราบแล้ว" loading="lazy" width="1600" height="900"><figcaption>ซ้ายไปขวา: ค่าปกติ · อันตราย · บอร์ดรับคำสั่งแล้ว (โหมดทดลอง ค่าในภาพเป็นข้อมูลจำลอง)</figcaption></figure>
+<div class="appsec-text"><p class="ch">แอปแต่ละคนเริ่มจากแม่แบบของคาบ 12 เปิดบนมือถือได้ ดูค่าจากหน้างาน และส่งคำสั่งรับทราบได้ 1 คำสั่งจากแอปบนโน้ตบุ๊ก Scene (มือถือทางสะพานอ่านอย่างเดียว) แอปถามยืนยันก่อนส่งและรอให้บอร์ดตอบทุกครั้ง โหมดทดลองไม่ต่อเน็ตและใช้ข้อมูลจำลอง</p>
+<ul class="ticks">
+<li><b>ภาพที่ขยับตามค่าจริง</b>หน้าปัดครึ่งวงหรือถัง พร้อมแถบเกณฑ์ เลือกที่ <code>VISUAL</code></li>
+<li><b>สีของหน้างานเรา</b>เกษตร โรงงาน ดูแลผู้สูงอายุ ห้องเย็น เลือกที่ <code>THEME</code> ใช้ได้ทั้งจอสว่างและจอมืด</li>
+<li><b>บอกความจริงกับผู้จัดการ</b>ป้ายบอกว่าต่อ broker อยู่ไหม บอร์ดเงียบมากี่วินาที และคำสั่งถึงบอร์ดจริงหรือยัง</li>
+</ul>
+<div class="btns"><a class="btn" href="sessions/s12-mobile-app/app-template/index.html?mode=demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2.5h4.5V7M13.5 2.5 7.5 8.5"/></svg>เปิดแม่แบบ (โหมดทดลอง)</a><a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/tree/main/sessions/s12-mobile-app/app-template" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>ดูโค้ดแม่แบบ</a><a class="btn" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s12-mobile-app/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>ใบงานคาบ 12</a></div>
+</div></div>
+</section>
+
+<section class="block"><h2>เอกสารประกอบ</h2>
+<div class="docs">
+<a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/clips/README_th.md" target="_blank" rel="noopener"><b>คลิปประจำสัปดาห์</b><span>คลิปความรู้ คลิปลงมือ วิธีโพสต์ที่ space.bentoedge.com และวิธีสุ่มหัวข้อ</span></a>
+<a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/tree/main/design-thinking" target="_blank" rel="noopener"><b>Design Thinking</b><span>ใบงาน 5 ขั้น จาก Empathize ถึง Test</span></a>
+<a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/README_th.md" target="_blank" rel="noopener"><b>สายอุตสาหกรรม</b><span>หน้างานใน BENTO Scene กับตัวอย่าง Smart HMI ของแต่ละสาย</span></a>
+<a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/DEVKIT_th.md" target="_blank" rel="noopener"><b>เส้นทาง TESAIoT Dev Kit</b><span>เรียนทุกคาบด้วย Dev Kit แทน Eva Kit ตัวอย่างที่ต้องสลับ และของที่ Dev Kit เพิ่มให้</span></a>
+<a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/CLASS_BROKER_th.md" target="_blank" rel="noopener"><b>โบรกเกอร์ห้องเรียน</b><span>broker.bentoedge.com: ขอบัญชี ค่าที่ต้องใส่ topic ที่ใช้ได้ และเมื่อต่อไม่ได้</span></a>
+<a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/project/MVP_BRIEF_th.md" target="_blank" rel="noopener"><b>โจทย์ MVP</b><span>ระดับ 1 ถึง 3 และลำดับการสาธิต</span></a>
+<a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/project/DEMO_DAY_SCORESHEET_th.md" target="_blank" rel="noopener"><b>ใบให้คะแนน Demo Day</b><span>เกณฑ์ที่กรรมการใช้</span></a>
+<a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/project/USER_TEST_SCRIPT_th.md" target="_blank" rel="noopener"><b>สคริปต์ทดสอบกับผู้ใช้</b><span>ใช้ในคาบ 13</span></a>
+</div>
+</section>
+
+<section class="block"><h2>เครื่องมือ</h2>
+<div class="docs">
+<a class="doc" href="https://ide.bentoedge.com/" target="_blank" rel="noopener"><b>BENTO IDE</b><span>Examples · HMI Studio · BENTO Emulator · Program to Device</span></a>
+<a class="doc" href="https://advance-innovation-centre-aic.github.io/aiot-development-for-smart-farm/" target="_blank" rel="noopener"><b>AIoT Development for Smart Farm</b><span>คอร์สพี่น้อง บอร์ด TESAIoT Dev Kit</span></a>
+<a class="doc" href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration" target="_blank" rel="noopener"><b>รีโปของคอร์สบน GitHub</b><span>ไฟล์ทั้งหมดของคอร์สนี้</span></a>
+</div>
+</section>
+
+<footer class="foot"><span>BENTO : : Make Anything. · © 2026 รองศาสตราจารย์ วิรุฬห์ ศรีบริรักษ์ · Advance Innovation Centre (AIC) มหาวิทยาลัยบูรพา · เนื้อหา <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.th" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> ใช้เชิงพาณิชย์ต้อง<a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/issues/new?template=commercial-use.yml" target="_blank" rel="noopener">ขออนุญาตก่อน</a></span></footer>
+</div></body></html>
