@@ -56,7 +56,7 @@
 </div><div>
 <div class="goal"><b>ทางจับคู่ใหม่:</b> คาบ 9 หน้า <b>เริ่มคาบ</b> (สรุปขั้น 3-10 ของคาบ 8) · Eva เริ่มด้วย TERMINAL <code>print(6*7)</code> ต้องขึ้น <code>42</code> ถ้าไม่ขึ้น Program to Device <code>print("ready")</code> › <b>Replace</b> ก่อนจับคู่</div>
 <div class="dt">ถ้าคาบ 9 จบด้วย <code>safety_lockout</code> เครื่องอัดยังล็อกอยู่ ให้ทำหน้า <b>ปลดล็อกหลัง safety_lockout</b> ของคาบ 9 ก่อนข้อ ①</div>
-<div class="no">ยังไม่ได้ลองว่าการจับคู่อยู่รอดหลังปิด Scene หรือข้ามสัปดาห์ ถ้าบอร์ดไม่ขึ้น LIVE จับคู่ใหม่ หรือเรียกโค้ช</div>
+<div class="no">ลองแล้วบน Emulator: ปิด Scene แล้วเปิดใหม่ภายในไม่กี่วินาที บอร์ดต่อกลับเอง แต่ความเร็วกลับเป็น ×1 ให้กด ×10 ใหม่ · ข้ามสัปดาห์และบอร์ดจริงที่จับคู่ด้วยรหัสยังไม่ได้ลอง ถ้าบอร์ดไม่ขึ้น LIVE จับคู่ใหม่ หรือเรียกโค้ช</div>
 <div class="fig">
 <img src="img/v2/an_s10_data_path.svg" alt="Eva และ reTerminal ส่ง machine_control/gateway/status ด้วยชื่อ bento-mc-basic ไปที่ Scene แถวในแผงต่อบอร์ดต้องไม่มีคำว่าหลุดตั้งแต่" style="width:100%;height:auto;max-height:250px;object-fit:contain;filter:none" />
 </div>
@@ -318,7 +318,7 @@
 </tr>
 <tr>
 <td><code>feed_hold_not_alarm</code> · <code>ai_fan_imbalance</code></td>
-<td>ยังไม่ได้ลอง</td>
+<td>Feed Hold ตั้ง <b>×1</b> ก่อนเริ่ม <b>ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที</b> ด้วยโปรแกรมพื้นฐาน (ที่ ×10 ไม่ผ่าน) · พัดลมผ่านในไม่กี่วินาทีถ้าเริ่มก่อนบอร์ดเตือน <code>fan_imbalance</code> ไม่งั้นส่งโปรแกรมใหม่ (Emulator)</td>
 </tr>
 <tr>
 <td><code>oil_hot</code> · <code>curtain_stop</code></td>
@@ -485,7 +485,7 @@
 <h1 id="%E0%B8%89%E0%B8%B2%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B1%E0%B8%99-%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99-3-%E0%B9%80%E0%B8%AB%E0%B8%95%E0%B8%B8%E0%B8%82%E0%B8%B1%E0%B8%94%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B8%82%E0%B9%89%E0%B8%AD-%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B8%82%E0%B9%89%E0%B8%AD">ฉากของฉัน ขั้น 3: เหตุขัดข้องหนึ่งข้อ ภารกิจหนึ่งข้อ</h1>
 <div class="lead">ภารกิจตรวจได้เฉพาะคำเตือนที่ฉากประกาศไว้ใน <code>gateway/status</code> แล้วเท่านั้น</div>
 <div class="flow"><b>Scene<br />บันทึกเป็นสำเนา</b><i>→</i><b>scene-author<br />ทำสำเนาเหตุขัดข้อง</b><i>→</i><b>scene-author<br />ทำสำเนาภารกิจ</b><i>→</i><b>Scene<br />เปิดสำเนาใหม่</b><i>→</i><b>จับคู่บอร์ดใหม่<br />แล้วเริ่ม</b></div>
-<div class="tip">ทางนี้ลองบนบอร์ดจริงแล้วกับสำเนาของระบบร้านกาแฟ: บันทึกสำเนา ทำสำเนาเหตุขัดข้องและภารกิจ เปิดสำเนา จับคู่สองบอร์ดใหม่ แล้วภารกิจใหม่ <b>ผ่าน ครบทุกข้อใน 5.5 วินาที</b> · สำเนาของส่วนเครื่องจักรยังไม่ได้ลอง</div>
+<div class="tip">ทางนี้ลองบนบอร์ดจริงแล้วกับสำเนาของระบบร้านกาแฟ: บันทึกสำเนา ทำสำเนาเหตุขัดข้องและภารกิจ เปิดสำเนา จับคู่สองบอร์ดใหม่ แล้วภารกิจใหม่ <b>ผ่าน ครบทุกข้อใน 5.5 วินาที</b> · สำเนาของส่วนเครื่องจักร: บันทึกสำเนาและเปิดสำเนาลองแล้วบน Scene 0.7.5 กับ Emulator ภารกิจใหม่ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที · ขั้นใน scene-author (3.2-3.4) และสองบอร์ดจริงยังไม่ได้ลอง</div>
 <div class="fig">
 <img src="img/v2/dg_s10_scenario_copies.svg" alt="scenario.yaml ของสำเนา เหตุขัดข้อง ossd_discrepancy ทำสำเนาเป็น ossd_again ภารกิจ safety_lockout ทำสำเนาเป็น my_ossd ข้อตรวจเดิม 3 ข้อ my_ossd เริ่มด้วยเหตุขัดข้อง ossd_again" style="width:100%;height:auto;max-height:230px;object-fit:contain;filter:none" />
 </div>
@@ -615,7 +615,6 @@
 <div class="tip"><b>Eva ก่อนจับคู่:</b> TERMINAL พิมพ์ <code>print(6*7)</code> ต้องขึ้น <code>42</code> ถ้าไม่ขึ้น <b>Program to Device</b> โปรแกรมบรรทัดเดียว <code>print("ready")</code> › <b>Replace</b> แล้วตรวจ <code>42</code> อีกครั้ง</div>
 <div class="see"><b>ควรเห็น:</b> กล่องผลขึ้น <b>ผ่าน ครบทุกข้อใน …</b> เหมือน <code>safety_lockout</code> โดยไม่ได้แก้โปรแกรมบนบอร์ดเลย</div>
 <div class="tip">ถ้าเครื่องอัดยังล็อกจาก <code>safety_lockout</code> (แถว 7 = 4) ภารกิจนี้อาจเริ่มไม่ได้ ทำหน้า <b>ปลดล็อกหลัง safety_lockout</b> ของคาบ 9 ก่อน</div>
-<div class="no">ทางนี้บนสำเนาของส่วนเครื่องจักรยังไม่ได้ลองบนบอร์ดจริง (บนสำเนาร้านกาแฟผ่านแล้ว) ถ้าไม่ขึ้นตามนี้ เรียกโค้ช</div>
 <div class="dt"><b>เวลา:</b> ขั้น 3.1-3.5 ใช้ราว 8 นาที การจับคู่สองบอร์ดใช้เวลามากที่สุด เริ่มขั้น 3.6 ก่อนหมดคาบอย่างน้อย 25 นาที</div>
 </div></div>
 </section>
@@ -709,7 +708,7 @@
 <header><a href="../index.html#s10">หน้าหลักคอร์ส</a></header>
 
 <h1 id="%E0%B8%88%E0%B8%9A%E0%B9%80%E0%B8%AA%E0%B9%89%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%9A-10">จบเส้นทางหลักของคาบ 10</h1>
-<p>หน้าถัดไปเป็นส่วนเพิ่มเติม: แผนที่ต่อจุด ตัวเลข (ง) ที่ยังไม่ได้ลองบนบอร์ดจริง และอาการที่เจอบ่อย</p>
+<p>หน้าถัดไปเป็นส่วนเพิ่มเติม: แผนที่ต่อจุด ตัวเลข (ง) ที่ลองบน Emulator แล้วแต่ยังไม่ได้ลองบนบอร์ดจริง และอาการที่เจอบ่อย</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="32" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s10)" data-theme="default" lang="en-US" data-marpit-pagination="32" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s10);--theme:default;" data-marpit-pagination-total="34" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s10">หน้าหลักคอร์ส</a></header>
@@ -731,7 +730,7 @@
 </div>
 </div><div>
 <div class="think">ส่งได้ไม่ได้แปลว่าเครื่องรับ จึงนับจากค่าที่ Scene ตอบกลับทาง <code>press/order/state</code> (app.py บรรทัด 382-385) ซึ่งเป็นค่าที่เครื่องตั้งไว้จริง ในโรงงานเรียกการตรวจแบบนี้ว่า readback</div>
-<div class="no">ข้อนี้ยังไม่ได้ลองบนบอร์ดจริง ถ้าไม่ขึ้นตามนี้ เรียกโค้ช</div>
+<div class="no">ลองบน Emulator แตะ 10 ครั้ง: ที่ ×1 บรรทัดหมายเหตุขึ้น Scene: ใบสั่ง … ชิ้น ครบ 10/10 · ที่ ×10 ขึ้นแค่ 4-6 ครั้ง ทั้งที่ Scene ตอบกลับครบ จึงกด ×1 ก่อนทำข้อนี้ · บอร์ดจริงยังไม่ได้ลอง</div>
 <div class="warn">ปุ่มนี้ส่ง <code>press/order</code> ซึ่งไม่ได้ติ๊กตอนจับคู่ในคาบ 8 หน้าจับคู่ของ Scene เขียนว่า "บอร์ดที่ส่งคำสั่งซึ่งยังไม่ได้รับสิทธิ์ จะถูก Scene ตัดการเชื่อมต่อ" จะลองต้องจับคู่ใหม่โดยติ๊ก <code>machine_control/press/order</code> เพิ่มก่อน</div>
 <div class="shot"><img src="img/v2/s10_E_15g_grants_press_order.webp" alt="BENTO Scene หน้าต่าง จับคู่บอร์ด กล่อง ให้บอร์ดสั่งงานที่หัวข้อเหล่านี้ได้ ติ๊กเฉพาะ machine_control/gateway/status แถว machine_control/press/order ไม่ได้ติ๊ก บรรทัดล่าง บอร์ดที่ส่งคำสั่งซึ่งยังไม่ได้รับสิทธิ์ จะถูก Scene ตัดการเชื่อมต่อ" style="max-height:200px" /></div>
 <div class="credit">หน้าจับคู่ในคาบ 8: แถว <code>machine_control/press/order</code> ไม่ได้ติ๊ก</div>
