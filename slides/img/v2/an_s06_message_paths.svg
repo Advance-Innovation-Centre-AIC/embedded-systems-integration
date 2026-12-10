@@ -1,0 +1,67 @@
+<svg width="1000" height="320" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ข้อความของบ้านพัก: Scene ส่ง elder/alarms ให้ทั้งสองบอร์ด บอร์ดส่ง elder/gateway/status กลับ reTerminal ส่ง elder/alarm/ack elder/night/set และ elder/mat/bm1 ถึง bm8/set เมื่อคนแตะ Scene ตัดสินภารกิจจาก elder/gateway/status และจากคำสั่งที่ reTerminal ส่ง"><style>@media (prefers-reduced-motion: no-preference) {
+.s6-d1 { animation: s6-d1 4s linear infinite; } .s6-d2 { animation: s6-d2 4s linear infinite 1.3s; }
+.s6-d3 { animation: s6-d3 4s linear infinite .6s; } .s6-d4 { animation: s6-d4 4s linear infinite 2s; }
+.s6-pk { animation: s6-pk 3s linear infinite; }
+.s6-st { animation: s6-st 6s linear infinite; } .s6-st2 { animation-delay:-4.8s; } .s6-st3 { animation-delay:-3.6s; } .s6-st4 { animation-delay:-2.4s; } .s6-st5 { animation-delay:-1.2s; }
+.s6-cur { animation: s6-cur 5s linear infinite; } .s6-ok { animation: s6-ok 5s linear infinite; }
+.s6-fr { animation: s6-fr 5s linear infinite; } .s6-al { animation: s6-al 5s linear infinite; }
+.s6-mk1 { animation: s6-mk1 4s steps(1) infinite; }
+.s6-mk2 { animation: s6-mk2 4s steps(1) infinite; }
+.s6-mk3 { animation: s6-mk3 4s steps(1) infinite; }
+.s6-mk4 { animation: s6-mk4 4s steps(1) infinite; }
+.s6-mk5 { animation: s6-mk5 4s steps(1) infinite; }
+.s6-mk6 { animation: s6-mk6 4s steps(1) infinite; }
+.s6-mk7 { animation: s6-mk7 4s steps(1) infinite; }
+.s6-mk8 { animation: s6-mk8 4s steps(1) infinite; }
+.s6-ring { animation: s6-ring 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes s6-d1 { from { transform: translate(0,0); } to { transform: translate(-318px,-34px); } }
+@keyframes s6-d2 { from { transform: translate(0,0); } to { transform: translate(318px,34px); } }
+@keyframes s6-d3 { from { transform: translate(0,0); } to { transform: translate(-318px,34px); } }
+@keyframes s6-d4 { from { transform: translate(0,0); } to { transform: translate(318px,-34px); } }
+@keyframes s6-pk { from { transform: translate(0,0); } to { transform: translate(255px,0); } }
+@keyframes s6-st { 0%, 18% { opacity:1; } 20%, 100% { opacity:.35; } }
+@keyframes s6-cur { 0% { transform: translate(0,0); } 100% { transform: translate(600px,0); } }
+@keyframes s6-ok { 0%, 9% { opacity:0; } 10%, 100% { opacity:1; } }
+@keyframes s6-fr { 0% { transform: translate(-300px,62px); } 75%, 100% { transform: translate(0,0); } }
+@keyframes s6-al { 0%, 65% { opacity:0; } 66%, 100% { opacity:1; } }
+@keyframes s6-mk1 { 0% { fill:#eef2f7; } 7.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk2 { 0% { fill:#eef2f7; } 15.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk3 { 0% { fill:#eef2f7; } 22.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk4 { 0% { fill:#eef2f7; } 30.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk5 { 0% { fill:#eef2f7; } 37.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk6 { 0% { fill:#eef2f7; } 45.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk7 { 0% { fill:#eef2f7; } 52.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk8 { 0% { fill:#eef2f7; } 60.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-ring { 0%, 100% { transform: scale(1); opacity:1; } 50% { transform: scale(1.18); opacity:.55; } }
+</style>
+<rect x="8" y="14" width="300" height="122" rx="14" fill="#e2f6f3" stroke="#1f9c89" stroke-width="3"/>
+<text x="158" y="48" font-size="22" font-weight="700" text-anchor="middle" fill="#135c51">reTerminal</text>
+<text x="158" y="78" font-size="18" text-anchor="middle" fill="#1b2638">bento-rt-board · จอที่เคาน์เตอร์</text>
+<text x="158" y="108" font-size="18" text-anchor="middle" fill="#1b2638">คนแตะ: รับทราบ · ตั้งเตือน</text>
+<rect x="8" y="184" width="300" height="122" rx="14" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="3"/>
+<text x="158" y="218" font-size="22" font-weight="700" text-anchor="middle" fill="#1d4f86">Eva Kit</text>
+<text x="158" y="248" font-size="18" text-anchor="middle" fill="#1b2638">bento-eva-board</text>
+<text x="158" y="278" font-size="18" text-anchor="middle" fill="#1b2638">โปรแกรมเดียวกัน (app.py)</text>
+<rect x="640" y="40" width="352" height="240" rx="16" fill="#efeafc" stroke="#7a5fd0" stroke-width="3"/>
+<text x="816" y="80" font-size="22" font-weight="700" text-anchor="middle" fill="#46318f">BENTO Scene</text>
+<text x="816" y="116" font-size="18" text-anchor="middle" fill="#1b2638">โบรกเกอร์ พอร์ต 1884</text>
+<text x="816" y="144" font-size="18" text-anchor="middle" fill="#1b2638">(เปิด TLS: 8884)</text>
+<rect x="664" y="166" width="304" height="94" rx="12" fill="#fff" stroke="#7a5fd0" stroke-width="2"/>
+<text x="816" y="196" font-size="18" font-weight="700" text-anchor="middle" fill="#46318f">ผู้ตัดสินภารกิจ</text>
+<text x="816" y="224" font-size="17" text-anchor="middle" fill="#1b2638">คำใน "alarms" ของ gateway/status</text>
+<text x="816" y="248" font-size="17" text-anchor="middle" fill="#1b2638">และคำสั่งที่ reTerminal ส่งเมื่อคนแตะ</text>
+<line x1="636" y1="66" x2="314" y2="32" stroke="#7a5fd0" stroke-width="3"/>
+<line x1="314" y1="118" x2="636" y2="152" stroke="#3f9a5c" stroke-width="3"/>
+<line x1="636" y1="198" x2="314" y2="232" stroke="#7a5fd0" stroke-width="3"/>
+<line x1="314" y1="288" x2="636" y2="254" stroke="#3f9a5c" stroke-width="3"/>
+<text x="475" y="38" font-size="18" text-anchor="middle" fill="#46318f">elder/alarms (Scene → บอร์ด)</text>
+<text x="475" y="104" font-size="17" text-anchor="middle" fill="#225c37">elder/gateway/status · elder/alarm/ack</text>
+<text x="475" y="168" font-size="17" text-anchor="middle" fill="#225c37">elder/night/set · elder/mat/bm1–8/set</text>
+<text x="475" y="204" font-size="18" text-anchor="middle" fill="#46318f">elder/alarms</text>
+<text x="475" y="298" font-size="18" text-anchor="middle" fill="#225c37">elder/gateway/status</text>
+<circle class="s6-d1" cx="636" cy="66" r="9" fill="#7a5fd0"/>
+<circle class="s6-d2" cx="314" cy="118" r="9" fill="#3f9a5c"/>
+<circle class="s6-d3" cx="636" cy="198" r="9" fill="#7a5fd0"/>
+<circle class="s6-d4" cx="314" cy="288" r="9" fill="#3f9a5c"/>
+</svg>

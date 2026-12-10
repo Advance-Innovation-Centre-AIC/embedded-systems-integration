@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="640" height="160" viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="ร้านกาแฟสาขา ระบบต้นฉบับ prefix pos/ บันทึกเป็นสำเนา ได้ระบบของคุณ prefix pos2/ บัตรผ่านของ pos/ ใช้กับ pos2/ ไม่ได้ ต้องจับคู่บอร์ดใหม่">
+<defs><marker id="s13-m8" viewBox="0 0 14 14" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="19" markerHeight="15.2" refX="14" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4f86"/></marker></defs>
+<rect x="5" y="10" width="230" height="84" rx="12" fill="#eef2f7" stroke="#9aa8bc" stroke-width="3"/><text x="120" y="44" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2638">ระบบต้นฉบับ</text><text x="120" y="76" text-anchor="middle" font-size="20" font-family="'IBM Plex Mono',Menlo,monospace" fill="#1b2638">pos/</text>
+<line x1="238" y1="52" x2="400" y2="52" stroke="#1d4f86" stroke-width="4" marker-end="url(#s13-m8)"/><text x="320" y="40" text-anchor="middle" font-size="18" fill="#1d4f86">บันทึกเป็นสำเนา</text>
+<rect x="405" y="10" width="230" height="84" rx="12" fill="#fdf1e2" stroke="#f1ab55" stroke-width="3"/><text x="520" y="44" text-anchor="middle" font-size="19" font-weight="700" fill="#5d4037">ระบบของคุณ</text><text x="520" y="76" text-anchor="middle" font-size="20" font-family="'IBM Plex Mono',Menlo,monospace" fill="#5d4037">pos2/</text>
+<text x="320" y="132" text-anchor="middle" font-size="19" fill="#8a2c29">บัตรผ่านของ pos/ ใช้กับ pos2/ ไม่ได้ → จับคู่ใหม่ (ข้อ 33, 42)</text>
+</svg>

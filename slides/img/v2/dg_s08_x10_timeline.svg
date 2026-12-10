@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1170" height="164" viewBox="0 0 1170 164" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="สองภารกิจต้องรอจนครบเวลาที่ ×10 tool_change 70 นาทีในระบบ ราว 7 นาที ai_spindle_advisory 7 ชั่วโมงในระบบ ราว 42 นาที กดรีเซ็ตก่อนครบ ผลเป็น ยังตัดสินไม่ได้">
+<text x="10" y="40" font-size="18" font-weight="700" fill="#1b2638">tool_change</text>
+<rect x="250" y="16" width="137" height="36" rx="8" fill="#fdf1e2" stroke="#f1ab55" stroke-width="2"/><text x="399" y="41" font-size="18" fill="#74470c">ราว 7 นาที (70 นาทีในระบบ ÷ 10)</text>
+<text x="250" y="76" font-size="18" fill="#5b6b82">รอให้ครบก่อน ถ้ากดรีเซ็ตก่อนครบ Scene ขึ้น ยังตัดสินไม่ได้</text>
+<text x="10" y="114" font-size="18" font-weight="700" fill="#1b2638">ai_spindle_advisory</text>
+<rect x="250" y="90" width="820" height="36" rx="8" fill="#fdf1e2" stroke="#f1ab55" stroke-width="2"/><text x="264" y="115" font-size="18" fill="#74470c">ราว 42 นาที (7 ชั่วโมงในระบบ ÷ 10) ยาวกว่าช่วงภารกิจหลักทั้งช่วง เหมาะทำนอกคาบ</text>
+<line x1="250" y1="134" x2="1070" y2="134" stroke="#9aa8bc" stroke-width="2"/><text x="250" y="156" font-size="16" fill="#5b6b82">0</text><text x="387" y="156" text-anchor="middle" font-size="16" fill="#5b6b82">7</text><text x="1070" y="156" text-anchor="end" font-size="16" fill="#5b6b82">42 นาที (×10)</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg width="600" height="300" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การจับคู่สองชุด ชุดจาก MVP 1 พอร์ต TLS 0 สิทธิ์ส่งหัวข้อของร้านกาแฟ ชุดใหม่มีพอร์ต TLS และสิทธิ์ส่งหัวข้อของบ้านพัก พอร์ต TLS อยู่ในบันทึกบนบอร์ด สิทธิ์ส่งหัวข้อ Scene เก็บไว้เอง">
+<rect x="10" y="20" width="270" height="250" rx="14" fill="#eef2f7" stroke="#9aa8bc" stroke-width="3"/>
+<text x="145" y="56" font-size="19" font-weight="700" text-anchor="middle" fill="#1b2638">การจับคู่จาก MVP 1</text>
+<text x="30" y="104" font-size="18" fill="#1b2638">บนบอร์ด: TLS port 0</text>
+<text x="30" y="140" font-size="18" fill="#1b2638">ส่งได้: pos/gateway/status</text>
+<text x="30" y="170" font-size="18" fill="#1b2638">pos/counter/ack</text>
+<text x="30" y="198" font-size="18" fill="#1b2638">(รายการส่งได้: Scene เก็บเอง)</text>
+<text x="30" y="230" font-size="18" fill="#c84b47">ไม่มีหัวข้อของบ้านพัก</text>
+<path d="M290 145 H318" stroke="#1f9c89" stroke-width="6"/><path d="M314 130 l18 15 -18 15z" fill="#1f9c89"/>
+<rect x="335" y="20" width="255" height="250" rx="14" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="3"/>
+<text x="462" y="56" font-size="19" font-weight="700" text-anchor="middle" fill="#225c37">การจับคู่ใหม่ (วันนี้)</text>
+<text x="352" y="104" font-size="18" fill="#225c37">บนบอร์ด: TLS port (ถ้าเปิด)</text>
+<text x="352" y="140" font-size="18" fill="#225c37">ส่งได้: elder/gateway/status</text>
+<text x="352" y="170" font-size="18" fill="#225c37">elder/alarm/ack</text>
+<text x="352" y="198" font-size="18" fill="#225c37">elder/night/set</text>
+<text x="352" y="226" font-size="18" fill="#225c37">elder/mat/bm1–8/set</text>
+<text x="352" y="254" font-size="18" fill="#225c37">(รายการส่งได้: Scene เก็บเอง)</text>
+</svg>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="560" height="300" viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="ภาพประกอบวาดด้วย AI ไม่ใช่ภาพจริง: ม่านแสงนิรภัย ตัวส่งยิงลำแสงหลายเส้นไปตัวรับ มือบังลำแสงสามเส้น ตัวรับตัดสัญญาณ OSSD สองเส้นไปที่รีเลย์นิรภัย เครื่องอัดหยุดเองในฮาร์ดแวร์ บอร์ดอ่านค่าอย่างเดียว">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .hand { animation:lc-hand 5s ease-in-out infinite; }
+  .cut { animation:lc-cut 5s steps(1) infinite; }
+}
+@keyframes lc-hand { 0%,15% { transform:translateY(-120px); opacity:0 } 35%,80% { transform:translateY(0); opacity:1 } 95%,100% { transform:translateY(-120px); opacity:0 } }
+@keyframes lc-cut { 0%,30% { opacity:0 } 31%,85% { opacity:1 } 86%,100% { opacity:0 } }
+</style>
+<rect x="0" y="0" width="560" height="300" rx="14" fill="#fafafa"/>
+<text x="32" y="24" font-size="18" fill="#1f9c89" text-anchor="middle">ตัวส่ง</text>
+<text x="242" y="24" font-size="18" fill="#1f9c89" text-anchor="middle">ตัวรับ</text>
+<rect x="20" y="34" width="24" height="200" rx="6" fill="#f1ab55" stroke="#5b6b82" stroke-width="2"/>
+<rect x="230" y="34" width="24" height="200" rx="6" fill="#f1ab55" stroke="#5b6b82" stroke-width="2"/>
+<g stroke="#c84b47" stroke-width="3">
+<line x1="44" y1="50" x2="230" y2="50"/><line x1="44" y1="80" x2="230" y2="80"/><line x1="44" y1="110" x2="230" y2="110"/>
+<line x1="44" y1="200" x2="230" y2="200"/><line x1="44" y1="226" x2="230" y2="226"/>
+<line x1="44" y1="140" x2="120" y2="140"/><line x1="44" y1="170" x2="120" y2="170"/>
+</g>
+<g class="cut"><g stroke="#fdecea" stroke-width="3" stroke-dasharray="4 6"><line x1="170" y1="140" x2="230" y2="140"/><line x1="170" y1="170" x2="230" y2="170"/></g></g>
+<g class="hand">
+<rect x="124" y="116" width="11" height="22" rx="5" fill="#fdecea" stroke="#8d6e63" stroke-width="2"/>
+<rect x="138" y="114" width="11" height="24" rx="5" fill="#fdecea" stroke="#8d6e63" stroke-width="2"/>
+<rect x="152" y="116" width="11" height="22" rx="5" fill="#fdecea" stroke="#8d6e63" stroke-width="2"/>
+<rect x="118" y="128" width="54" height="58" rx="20" fill="#fdecea" stroke="#8d6e63" stroke-width="2"/>
+</g>
+<g stroke="#c84b47" stroke-width="4"><path d="M254 90 H330"/><path d="M254 118 H330"/></g>
+<text x="292" y="82" font-size="18" fill="#8a2c29" text-anchor="middle">OSSD 1</text>
+<text x="292" y="142" font-size="18" fill="#8a2c29" text-anchor="middle">OSSD 2</text>
+<rect x="332" y="62" width="218" height="80" rx="12" fill="#fdecea" stroke="#c84b47" stroke-width="3"/>
+<text x="441" y="96" font-size="18" fill="#8a2c29" text-anchor="middle" font-weight="700">รีเลย์นิรภัย</text>
+<text x="441" y="124" font-size="18" fill="#8a2c29" text-anchor="middle">หยุดเครื่องอัดเอง</text>
+<path d="M441 144 V172" stroke="#2f7fd0" stroke-width="3" stroke-dasharray="6 6"/>
+<rect x="332" y="174" width="218" height="60" rx="12" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="3"/>
+<text x="441" y="211" font-size="18" fill="#1d4f86" text-anchor="middle">บอร์ด: อ่านอย่างเดียว</text>
+<text x="280" y="284" font-size="18" fill="#5b6b82" text-anchor="middle">ภาพประกอบวาดด้วย AI (ไม่ใช่ภาพจริง)</text>
+</svg>

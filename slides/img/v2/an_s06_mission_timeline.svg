@@ -1,0 +1,47 @@
+<svg width="1000" height="190" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" viewBox="0 0 1000 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="เส้นเวลาของภารกิจ med_cabinet ที่ ×10 กดเริ่มที่ 0 วินาที บอร์ดส่ง med_cabinet_open ไม่นานหลังกดเริ่ม Scene ขึ้นผ่าน ถ้าถึง 12 วินาทีแล้วยังไม่ส่ง ไม่ผ่าน"><style>@media (prefers-reduced-motion: no-preference) {
+.s6-d1 { animation: s6-d1 4s linear infinite; } .s6-d2 { animation: s6-d2 4s linear infinite 1.3s; }
+.s6-d3 { animation: s6-d3 4s linear infinite .6s; } .s6-d4 { animation: s6-d4 4s linear infinite 2s; }
+.s6-pk { animation: s6-pk 3s linear infinite; }
+.s6-st { animation: s6-st 6s linear infinite; } .s6-st2 { animation-delay:-4.8s; } .s6-st3 { animation-delay:-3.6s; } .s6-st4 { animation-delay:-2.4s; } .s6-st5 { animation-delay:-1.2s; }
+.s6-cur { animation: s6-cur 5s linear infinite; } .s6-ok { animation: s6-ok 5s linear infinite; }
+.s6-fr { animation: s6-fr 5s linear infinite; } .s6-al { animation: s6-al 5s linear infinite; }
+.s6-mk1 { animation: s6-mk1 4s steps(1) infinite; }
+.s6-mk2 { animation: s6-mk2 4s steps(1) infinite; }
+.s6-mk3 { animation: s6-mk3 4s steps(1) infinite; }
+.s6-mk4 { animation: s6-mk4 4s steps(1) infinite; }
+.s6-mk5 { animation: s6-mk5 4s steps(1) infinite; }
+.s6-mk6 { animation: s6-mk6 4s steps(1) infinite; }
+.s6-mk7 { animation: s6-mk7 4s steps(1) infinite; }
+.s6-mk8 { animation: s6-mk8 4s steps(1) infinite; }
+.s6-ring { animation: s6-ring 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes s6-d1 { from { transform: translate(0,0); } to { transform: translate(-318px,-34px); } }
+@keyframes s6-d2 { from { transform: translate(0,0); } to { transform: translate(318px,34px); } }
+@keyframes s6-d3 { from { transform: translate(0,0); } to { transform: translate(-318px,34px); } }
+@keyframes s6-d4 { from { transform: translate(0,0); } to { transform: translate(318px,-34px); } }
+@keyframes s6-pk { from { transform: translate(0,0); } to { transform: translate(255px,0); } }
+@keyframes s6-st { 0%, 18% { opacity:1; } 20%, 100% { opacity:.35; } }
+@keyframes s6-cur { 0% { transform: translate(0,0); } 100% { transform: translate(600px,0); } }
+@keyframes s6-ok { 0%, 9% { opacity:0; } 10%, 100% { opacity:1; } }
+@keyframes s6-fr { 0% { transform: translate(-300px,62px); } 75%, 100% { transform: translate(0,0); } }
+@keyframes s6-al { 0%, 65% { opacity:0; } 66%, 100% { opacity:1; } }
+@keyframes s6-mk1 { 0% { fill:#eef2f7; } 7.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk2 { 0% { fill:#eef2f7; } 15.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk3 { 0% { fill:#eef2f7; } 22.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk4 { 0% { fill:#eef2f7; } 30.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk5 { 0% { fill:#eef2f7; } 37.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk6 { 0% { fill:#eef2f7; } 45.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk7 { 0% { fill:#eef2f7; } 52.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk8 { 0% { fill:#eef2f7; } 60.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-ring { 0%, 100% { transform: scale(1); opacity:1; } 50% { transform: scale(1.18); opacity:.55; } }
+</style>
+<rect x="4" y="4" width="992" height="182" rx="14" fill="#ffffff" opacity=".95"/>
+<text x="24" y="38" font-size="20" font-weight="700" fill="#1d4f86">med_cabinet ที่ ×10: Scene ให้เวลา 2 นาทีในระบบ = 12 วินาทีจริง</text>
+<line x1="80" y1="100" x2="900" y2="100" stroke="#9aa8bc" stroke-width="6" stroke-linecap="round"/>
+<rect x="80" y="88" width="82" height="24" rx="6" fill="#7fd49a"/>
+<line x1="80" y1="76" x2="80" y2="124" stroke="#7a5fd0" stroke-width="4"/><text x="80" y="148" font-size="18" text-anchor="middle" fill="#46318f">0 กดเริ่ม</text>
+<line x1="162" y1="76" x2="162" y2="124" stroke="#3f9a5c" stroke-width="4"/><text x="170" y="70" font-size="18" fill="#225c37">บอร์ดส่ง med_cabinet_open</text>
+<line x1="900" y1="76" x2="900" y2="124" stroke="#c84b47" stroke-width="4"/><text x="900" y="148" font-size="18" text-anchor="end" fill="#8a2c29">12 วิ ยังไม่ส่ง = ไม่ผ่าน</text>
+<g class="s6-ok"><rect x="300" y="132" width="330" height="40" rx="10" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="3"/><text x="465" y="159" font-size="19" font-weight="700" text-anchor="middle" fill="#225c37">Scene ขึ้น ผ่าน</text></g>
+<g class="s6-cur"><circle cx="80" cy="100" r="11" fill="#1d4f86"/></g>
+</svg>

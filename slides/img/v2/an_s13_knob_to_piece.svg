@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="640" height="170" viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="ลูกบิดของ Eva Kit ส่ง pos2/eva1/state คีย์ pot 83 ไปชิ้น B-1 ปุ่มหมุน เปอร์เซ็นต์ 83 ใน Scene และเป็นแถวที่มา บอร์ด ในแผงข้อความ MQTT"><style>@media (prefers-reduced-motion: no-preference){@keyframes s13-knob{from{transform:translateX(0)}to{transform:translateX(280px)}}.s13-knob{animation:s13-knob 3s linear infinite}}</style>
+<defs><marker id="s13-m9" viewBox="0 0 14 14" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="14.4" refX="14" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4f86"/></marker></defs>
+<rect x="5" y="30" width="150" height="80" rx="12" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="3"/><text x="80" y="64" text-anchor="middle" font-size="19" font-weight="700" fill="#1d4f86">Eva Kit</text><text x="80" y="92" text-anchor="middle" font-size="18" fill="#1d4f86">ลูกบิด</text>
+<line x1="158" y1="70" x2="446" y2="70" stroke="#1d4f86" stroke-width="4" marker-end="url(#s13-m9)"/>
+<text x="302" y="56" text-anchor="middle" font-size="18" font-family="'IBM Plex Mono',Menlo,monospace" fill="#1d4f86">pos2/eva1/state</text><text x="302" y="98" text-anchor="middle" font-size="18" font-family="'IBM Plex Mono',Menlo,monospace" fill="#1b2638">{"pot": 83}</text>
+<circle class="s13-knob" cx="158" cy="70" r="8" fill="#2f7fd0"/>
+<rect x="450" y="30" width="185" height="80" rx="12" fill="#efeafc" stroke="#7a5fd0" stroke-width="3"/><text x="542" y="64" text-anchor="middle" font-size="19" font-weight="700" fill="#46318f">ชิ้น B-1</text><text x="542" y="92" text-anchor="middle" font-size="18" fill="#46318f">ปุ่มหมุน (%) 83</text>
+<text x="320" y="150" text-anchor="middle" font-size="18" fill="#1b2638">แผง ข้อความ MQTT: ที่มา บอร์ด · บอร์ดจริงส่ง 84 แล้ว 83</text>
+</svg>

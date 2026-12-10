@@ -1,0 +1,49 @@
+<svg width="560" height="210" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ตัวอย่างรูปแบบ ไม่ใช่ไบต์ที่จับได้ สองทาง พอร์ต 1884 MQTT ธรรมดา คนในวง Wi-Fi อ่านได้ว่า elder/gateway/status และรายการเตือนในข้อความ พอร์ต 8884 TLS เห็นหัว 17 03 03 แล้วตามด้วยไบต์ที่อ่านไม่ออก"><style>@media (prefers-reduced-motion: no-preference) {
+.s6-d1 { animation: s6-d1 4s linear infinite; } .s6-d2 { animation: s6-d2 4s linear infinite 1.3s; }
+.s6-d3 { animation: s6-d3 4s linear infinite .6s; } .s6-d4 { animation: s6-d4 4s linear infinite 2s; }
+.s6-pk { animation: s6-pk 3s linear infinite; }
+.s6-st { animation: s6-st 6s linear infinite; } .s6-st2 { animation-delay:-4.8s; } .s6-st3 { animation-delay:-3.6s; } .s6-st4 { animation-delay:-2.4s; } .s6-st5 { animation-delay:-1.2s; }
+.s6-cur { animation: s6-cur 5s linear infinite; } .s6-ok { animation: s6-ok 5s linear infinite; }
+.s6-fr { animation: s6-fr 5s linear infinite; } .s6-al { animation: s6-al 5s linear infinite; }
+.s6-mk1 { animation: s6-mk1 4s steps(1) infinite; }
+.s6-mk2 { animation: s6-mk2 4s steps(1) infinite; }
+.s6-mk3 { animation: s6-mk3 4s steps(1) infinite; }
+.s6-mk4 { animation: s6-mk4 4s steps(1) infinite; }
+.s6-mk5 { animation: s6-mk5 4s steps(1) infinite; }
+.s6-mk6 { animation: s6-mk6 4s steps(1) infinite; }
+.s6-mk7 { animation: s6-mk7 4s steps(1) infinite; }
+.s6-mk8 { animation: s6-mk8 4s steps(1) infinite; }
+.s6-ring { animation: s6-ring 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes s6-d1 { from { transform: translate(0,0); } to { transform: translate(-318px,-34px); } }
+@keyframes s6-d2 { from { transform: translate(0,0); } to { transform: translate(318px,34px); } }
+@keyframes s6-d3 { from { transform: translate(0,0); } to { transform: translate(-318px,34px); } }
+@keyframes s6-d4 { from { transform: translate(0,0); } to { transform: translate(318px,-34px); } }
+@keyframes s6-pk { from { transform: translate(0,0); } to { transform: translate(214px,0); } }
+@keyframes s6-st { 0%, 18% { opacity:1; } 20%, 100% { opacity:.35; } }
+@keyframes s6-cur { 0% { transform: translate(0,0); } 100% { transform: translate(600px,0); } }
+@keyframes s6-ok { 0%, 9% { opacity:0; } 10%, 100% { opacity:1; } }
+@keyframes s6-fr { 0% { transform: translate(-300px,62px); } 75%, 100% { transform: translate(0,0); } }
+@keyframes s6-al { 0%, 65% { opacity:0; } 66%, 100% { opacity:1; } }
+@keyframes s6-mk1 { 0% { fill:#eef2f7; } 7.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk2 { 0% { fill:#eef2f7; } 15.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk3 { 0% { fill:#eef2f7; } 22.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk4 { 0% { fill:#eef2f7; } 30.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk5 { 0% { fill:#eef2f7; } 37.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk6 { 0% { fill:#eef2f7; } 45.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk7 { 0% { fill:#eef2f7; } 52.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk8 { 0% { fill:#eef2f7; } 60.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-ring { 0%, 100% { transform: scale(1); opacity:1; } 50% { transform: scale(1.18); opacity:.55; } }
+</style>
+<rect x="4" y="8" width="552" height="92" rx="12" fill="#fdecea" stroke="#c84b47" stroke-width="2"/>
+<text x="16" y="34" font-size="19" font-weight="700" fill="#8a2c29">พอร์ต 1884 · MQTT ธรรมดา</text>
+<text x="16" y="88" font-size="18" fill="#8a2c29">คนในวง Wi-Fi อ่านออก: จอเตือนเรื่องอะไร</text>
+<line x1="20" y1="56" x2="540" y2="56" stroke="#c84b47" stroke-width="2" stroke-dasharray="6 6"/>
+<g class="s6-pk"><rect x="40" y="42" width="300" height="30" rx="6" fill="#fff" stroke="#c84b47" stroke-width="2"/><text x="190" y="63" font-size="17" text-anchor="middle" fill="#1b2638">elder/gateway/status "alarms"</text></g>
+<rect x="4" y="110" width="552" height="92" rx="12" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="2"/>
+<text x="16" y="136" font-size="19" font-weight="700" fill="#225c37">พอร์ต 8884 · TLS</text>
+<text x="544" y="136" font-size="13" text-anchor="end" fill="#225c37">ตัวอย่างรูปแบบ ไม่ใช่ไบต์ที่จับได้</text>
+<text x="16" y="190" font-size="18" fill="#225c37">คนในวง Wi-Fi เห็นแต่ไบต์ อ่านไม่ออก</text>
+<line x1="20" y1="158" x2="540" y2="158" stroke="#3f9a5c" stroke-width="2" stroke-dasharray="6 6"/>
+<g class="s6-pk"><rect x="40" y="144" width="300" height="30" rx="6" fill="#1b2638"/><text x="190" y="165" font-size="18" text-anchor="middle" fill="#7fd49a">17 03 03 xx xx xx …</text></g>
+</svg>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="560" height="210" viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="ตาราง 20 ครั้ง: วาดวง 10 ครั้ง จอเตือน คือ เตือนจริง จอไม่เตือน คือ พลาด ไม่ใช่ท่า 10 ครั้ง จอเตือน คือ เตือนผิด จอไม่เตือน คือ ถูก เปอร์เซ็นต์เตือนผิด เท่ากับ เตือนผิด หาร 10 คูณ 100">
+<text x="280" y="26" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2638">จอเตือน</text><text x="460" y="26" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2638">จอไม่เตือน</text>
+<text x="95" y="78" text-anchor="middle" font-size="19" fill="#1b2638">วาดวง 10 ครั้ง</text><text x="95" y="146" text-anchor="middle" font-size="19" fill="#1b2638">ไม่ใช่ท่า 10 ครั้ง</text>
+<rect x="190" y="40" width="180" height="62" rx="10" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="3"/><text x="280" y="78" text-anchor="middle" font-size="20" font-weight="700" fill="#225c37">เตือนจริง</text>
+<rect x="375" y="40" width="180" height="62" rx="10" fill="#fdf1e2" stroke="#c27a1e" stroke-width="3"/><text x="465" y="78" text-anchor="middle" font-size="20" font-weight="700" fill="#c27a1e">พลาด</text>
+<rect x="190" y="108" width="180" height="62" rx="10" fill="#fdecea" stroke="#c84b47" stroke-width="3"/><text x="280" y="146" text-anchor="middle" font-size="20" font-weight="700" fill="#8a2c29">เตือนผิด</text>
+<rect x="375" y="108" width="180" height="62" rx="10" fill="#eef2f7" stroke="#9aa8bc" stroke-width="3"/><text x="465" y="146" text-anchor="middle" font-size="20" fill="#1b2638">ถูก (เงียบ)</text>
+<text x="280" y="200" text-anchor="middle" font-size="19" fill="#8a2c29">% เตือนผิด = เตือนผิด ÷ 10 × 100</text>
+</svg>

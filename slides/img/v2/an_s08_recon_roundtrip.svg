@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="520" height="250" viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="ไปกลับหนึ่งรอบ: Scene เพิ่มตัวนับ mb_req ในหัวข้อ press/state บอร์ดเห็นค่าเพิ่ม ส่ง modbus_recon ทาง gateway/status แล้ว Scene ขึ้น ผ่าน ครบทุกข้อใน 0.1 วินาที">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .go1 { animation:m8-go1 4s linear infinite; } .go2 { animation:m8-go2 4s linear infinite; } .pop { animation:m8-pop 4s infinite; }
+}
+@keyframes m8-go1 { 0% { transform:translateX(0); opacity:1 } 35% { transform:translateX(190px); opacity:1 } 36%,100% { opacity:0 } }
+@keyframes m8-go2 { 0%,39% { opacity:0; transform:translateX(0) } 40% { opacity:1; transform:translateX(0) } 70% { opacity:1; transform:translateX(-190px) } 71%,100% { opacity:0 } }
+@keyframes m8-pop { 0%,70% { opacity:.15 } 74%,100% { opacity:1 } }
+</style>
+<defs><marker id="m8k2" viewBox="0 0 16 16" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="14.4" refX="16" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#7a5fd0"/></marker><marker id="m8k3" viewBox="0 0 16 16" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="14.4" refX="16" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#2f7fd0"/></marker></defs>
+<rect x="6" y="30" width="150" height="140" rx="14" fill="#efeafc" stroke="#7a5fd0" stroke-width="3"/><text x="81" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#46318f">Scene</text><text x="81" y="106" text-anchor="middle" font-size="18" fill="#1b2638">PLC นับคำขอ</text><text x="81" y="136" text-anchor="middle" font-size="18" fill="#1b2638">mb_req</text>
+<rect x="364" y="30" width="150" height="140" rx="14" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="3"/><text x="439" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#2f7fd0">บอร์ด</text><text x="439" y="106" text-anchor="middle" font-size="18" fill="#1b2638">on_sec_recon()</text><text x="439" y="136" text-anchor="middle" font-size="18" fill="#1b2638">ค่าเพิ่มขึ้น</text>
+<line x1="158" y1="70" x2="358" y2="70" stroke="#7a5fd0" stroke-width="4" marker-end="url(#m8k2)"/><text x="259" y="58" text-anchor="middle" font-size="18" fill="#46318f">press/state</text><text x="259" y="96" text-anchor="middle" font-size="18" fill="#46318f">mb_req เพิ่มขึ้น</text>
+<line x1="362" y1="140" x2="162" y2="140" stroke="#2f7fd0" stroke-width="4" marker-end="url(#m8k3)"/><text x="259" y="128" text-anchor="middle" font-size="18" fill="#1d4f86">gateway/status</text><text x="259" y="164" text-anchor="middle" font-size="18" fill="#1d4f86">modbus_recon</text>
+<circle class="go1" cx="170" cy="70" r="9" fill="#7a5fd0"/><circle class="go2" cx="350" cy="140" r="9" fill="#2f7fd0"/>
+<g class="pop"><rect x="100" y="192" width="320" height="50" rx="12" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="3"/><text x="260" y="224" text-anchor="middle" font-size="19" font-weight="700" fill="#225c37">ผ่าน ครบทุกข้อใน 0.1 วินาที</text></g>
+</svg>

@@ -1,0 +1,9 @@
+<svg width="540" height="220" viewBox="0 0 540 220" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="ปุ่มรับทราบบนจอ และ CAPSENSE แผ่นแรกผ่าน cap_ack เรียก ack_tap เดียวกัน ack_tap เช็กว่าต่อ Scene และไม่ใช่ค่าจำลอง แล้วส่ง pos/counter/ack และบอกผลบนจอ">
+<defs><marker id="s5a5" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="14.4" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4f86"/></marker></defs>
+<rect x="6" y="8" width="230" height="56" rx="12" fill="#e2f6f3" stroke="#1f9c89" stroke-width="3"/><text x="121" y="43" font-size="18" text-anchor="middle" fill="#135c51">แตะ "รับทราบ" บนจอ</text>
+<rect x="6" y="80" width="230" height="56" rx="12" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="3"/><text x="121" y="115" font-size="18" text-anchor="middle" fill="#1d4f86">CAPSENSE → cap_ack()</text>
+<line x1="238" y1="36" x2="290" y2="66" stroke="#1d4f86" stroke-width="3" marker-end="url(#s5a5)"/><line x1="238" y1="108" x2="290" y2="80" stroke="#1d4f86" stroke-width="3" marker-end="url(#s5a5)"/>
+<rect x="294" y="44" width="238" height="56" rx="12" fill="#fdf1e2" stroke="#f1ab55" stroke-width="3"/><text x="413" y="79" font-size="20" font-weight="700" text-anchor="middle" fill="#5d4037" font-family="'IBM Plex Mono',ui-monospace,Menlo,monospace">ack_tap()</text>
+<line x1="413" y1="102" x2="413" y2="140" stroke="#1d4f86" stroke-width="3" marker-end="url(#s5a5)"/>
+<rect x="150" y="146" width="382" height="66" rx="12" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="3"/><text x="341" y="174" font-size="18" text-anchor="middle" fill="#225c37">เช็กต่อ Scene / ไม่ใช่ SIM (430-435)</text><text x="341" y="200" font-size="18" text-anchor="middle" fill="#1b2638">ส่ง pos/counter/ack + บอกผล (443-447)</text>
+</svg>

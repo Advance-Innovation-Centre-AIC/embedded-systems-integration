@@ -1,0 +1,15 @@
+<svg viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg" width="1000" height="200" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="reTerminal แตะรับทราบ ส่ง pos/counter/ack ไป BENTO Scene Scene บันทึกแล้วตอบ pos/counter/ack/state กลับจอ">
+<rect width="1000" height="200" rx="16" fill="#0f2a44"/><defs><marker id="a4" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="17.5" markerHeight="14" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f1ab55"/></marker></defs>
+<rect x="10" y="40" width="260" height="120" rx="14" fill="#e2f6f3" stroke="#1f9c89" stroke-width="3"/>
+<text x="140" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#135c51">reTerminal แตะ รับทราบ</text>
+<text x="140" y="115" text-anchor="middle" font-size="17" fill="#1b2638">ส่งแล้ว รอผลจาก Scene</text>
+<text x="140" y="142" text-anchor="middle" font-size="17" fill="#1b2638">→ Scene: รับทราบแล้ว</text>
+<rect x="730" y="40" width="260" height="120" rx="14" fill="#efeafc" stroke="#7a5fd0" stroke-width="3"/>
+<text x="860" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#46318f">BENTO Scene</text>
+<text x="860" y="115" text-anchor="middle" font-size="17" fill="#1b2638">บันทึก counter.ack = 1</text>
+<text x="860" y="142" text-anchor="middle" font-size="17" fill="#1b2638">ตอบผลกลับให้จอ</text>
+<line x1="275" y1="75" x2="722" y2="75" stroke="#f1ab55" stroke-width="4" marker-end="url(#a4)"/>
+<text x="500" y="62" text-anchor="middle" font-size="18" fill="#fff">pos/counter/ack {"ack": 1}</text>
+<line x1="725" y1="130" x2="280" y2="130" stroke="#f1ab55" stroke-width="4" marker-end="url(#a4)"/>
+<text x="500" y="170" text-anchor="middle" font-size="18" fill="#fff">pos/counter/ack/state {"ack": 1, "paper": 1, "pay": 0, …}</text>
+</svg>

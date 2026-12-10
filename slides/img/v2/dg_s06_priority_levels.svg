@@ -1,0 +1,7 @@
+<svg width="1000" height="96" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" viewBox="0 0 1000 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ลำดับเตือนบนจอ 1 กดเรียกข้างเตียง 2 ลุกเตียงหรือประตู 3 เชือกดึงในห้องน้ำ เลขยิ่งสูงยิ่งต้องรีบ">
+<rect x="8" y="10" width="290" height="64" rx="12" fill="#fdf1e2" stroke="#f1ab55" stroke-width="3"/><text x="153" y="50" font-size="20" text-anchor="middle" fill="#5d4037">1 กดเรียกข้างเตียง</text>
+<rect x="340" y="10" width="290" height="64" rx="12" fill="#fdf1e2" stroke="#c27a1e" stroke-width="3"/><text x="485" y="50" font-size="20" text-anchor="middle" fill="#c27a1e">2 ลุกเตียง / ประตู</text>
+<rect x="672" y="10" width="320" height="64" rx="12" fill="#fdecea" stroke="#c84b47" stroke-width="3"/><text x="832" y="50" font-size="20" font-weight="700" text-anchor="middle" fill="#8a2c29">3 เชือกดึงในห้องน้ำ</text>
+<path d="M300 42 h36" stroke="#9aa8bc" stroke-width="4"/><path d="M632 42 h36" stroke="#9aa8bc" stroke-width="4"/>
+<text x="500" y="92" font-size="18" text-anchor="middle" fill="#5b6b82">ช่อง ลำดับสูงสุด บนจอโชว์เลขที่สูงที่สุดที่ยังเปิดอยู่ · เลขยิ่งสูง ยิ่งต้องรีบ</text>
+</svg>

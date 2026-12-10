@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="640" height="250" viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="สิทธิ์ที่บอร์ดได้หลังจับคู่: อ่านค่าทุกหัวข้อของระบบนี้ได้ ส่งได้เฉพาะ machine_control/gateway/status หัวข้อที่ไม่ได้ติ๊ก เช่น press/order mcc/vfd/vfd4/cmd vfd5/cmd ห้ามส่ง Scene เก็บสิทธิ์นี้ไว้และบังคับเอง">
+<rect x="6" y="6" width="628" height="238" rx="16" fill="#f6faf5" stroke="#cfe3c9" stroke-width="2"/>
+<text x="24" y="42" font-size="21" font-weight="700" fill="#225c37">สิทธิ์ของ bento-eva-board (Scene เก็บไว้และบังคับเอง)</text>
+<rect x="24" y="60" width="592" height="46" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2"/><text x="40" y="91" font-size="19" fill="#1d4f86">อ่านได้: ทุกหัวข้อของระบบนี้ (ช่อง ให้บอร์ดอ่านค่าฯ ติ๊กไว้)</text>
+<rect x="24" y="116" width="592" height="46" rx="10" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="2"/><text x="40" y="147" font-size="19" fill="#225c37">ส่งได้: machine_control/gateway/status เท่านั้น</text>
+<rect x="24" y="172" width="592" height="62" rx="10" fill="#fdecea" stroke="#c84b47" stroke-width="2"/><text x="40" y="199" font-size="18" fill="#8a2c29">ไม่ได้ติ๊ก: press/order · mcc/vfd/vfd4/cmd · vfd5/cmd</text><text x="40" y="224" font-size="18" fill="#8a2c29">ส่งไปเมื่อไร Scene ตัดการเชื่อมต่อ (ข้อความในหน้าจับคู่)</text>
+</svg>

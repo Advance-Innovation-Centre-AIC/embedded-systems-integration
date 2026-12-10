@@ -1,0 +1,43 @@
+<svg width="1000" height="150" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" viewBox="0 0 1000 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การจับคู่ 5 จังหวะ 1 Scene สร้างรหัส ใช้ได้ 10 นาที 2 บอร์ดส่ง mqtt.pair รหัส 3 Scene ขึ้นการ์ด บอร์ดขอเข้าร่วม คนกดรับเข้า 4 Scene ส่งบันทึกการจับคู่ port 1884 tls_port หัวข้อ elder 5 บอร์ดต่อโบรกเกอร์ด้วยบันทึกนั้น"><style>@media (prefers-reduced-motion: no-preference) {
+.s6-d1 { animation: s6-d1 4s linear infinite; } .s6-d2 { animation: s6-d2 4s linear infinite 1.3s; }
+.s6-d3 { animation: s6-d3 4s linear infinite .6s; } .s6-d4 { animation: s6-d4 4s linear infinite 2s; }
+.s6-pk { animation: s6-pk 3s linear infinite; }
+.s6-st { animation: s6-st 6s linear infinite; } .s6-st2 { animation-delay:-4.8s; } .s6-st3 { animation-delay:-3.6s; } .s6-st4 { animation-delay:-2.4s; } .s6-st5 { animation-delay:-1.2s; }
+.s6-cur { animation: s6-cur 5s linear infinite; } .s6-ok { animation: s6-ok 5s linear infinite; }
+.s6-fr { animation: s6-fr 5s linear infinite; } .s6-al { animation: s6-al 5s linear infinite; }
+.s6-mk1 { animation: s6-mk1 4s steps(1) infinite; }
+.s6-mk2 { animation: s6-mk2 4s steps(1) infinite; }
+.s6-mk3 { animation: s6-mk3 4s steps(1) infinite; }
+.s6-mk4 { animation: s6-mk4 4s steps(1) infinite; }
+.s6-mk5 { animation: s6-mk5 4s steps(1) infinite; }
+.s6-mk6 { animation: s6-mk6 4s steps(1) infinite; }
+.s6-mk7 { animation: s6-mk7 4s steps(1) infinite; }
+.s6-mk8 { animation: s6-mk8 4s steps(1) infinite; }
+.s6-ring { animation: s6-ring 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes s6-d1 { from { transform: translate(0,0); } to { transform: translate(-318px,-34px); } }
+@keyframes s6-d2 { from { transform: translate(0,0); } to { transform: translate(318px,34px); } }
+@keyframes s6-d3 { from { transform: translate(0,0); } to { transform: translate(-318px,34px); } }
+@keyframes s6-d4 { from { transform: translate(0,0); } to { transform: translate(318px,-34px); } }
+@keyframes s6-pk { from { transform: translate(0,0); } to { transform: translate(255px,0); } }
+@keyframes s6-st { 0%, 18% { opacity:1; } 20%, 100% { opacity:.35; } }
+@keyframes s6-cur { 0% { transform: translate(0,0); } 100% { transform: translate(600px,0); } }
+@keyframes s6-ok { 0%, 9% { opacity:0; } 10%, 100% { opacity:1; } }
+@keyframes s6-fr { 0% { transform: translate(-300px,62px); } 75%, 100% { transform: translate(0,0); } }
+@keyframes s6-al { 0%, 65% { opacity:0; } 66%, 100% { opacity:1; } }
+@keyframes s6-mk1 { 0% { fill:#eef2f7; } 7.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk2 { 0% { fill:#eef2f7; } 15.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk3 { 0% { fill:#eef2f7; } 22.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk4 { 0% { fill:#eef2f7; } 30.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk5 { 0% { fill:#eef2f7; } 37.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk6 { 0% { fill:#eef2f7; } 45.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk7 { 0% { fill:#eef2f7; } 52.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk8 { 0% { fill:#eef2f7; } 60.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-ring { 0%, 100% { transform: scale(1); opacity:1; } 50% { transform: scale(1.18); opacity:.55; } }
+</style>
+<g class="s6-st"><rect x="4" y="8" width="184" height="134" rx="12" fill="#efeafc" stroke="#7a5fd0" stroke-width="3"/><text x="96" y="44" font-size="20" font-weight="700" text-anchor="middle" fill="#46318f">1 Scene</text><text x="96" y="76" font-size="18" text-anchor="middle" fill="#1b2638">สร้างรหัส</text><text x="96" y="104" font-size="18" text-anchor="middle" fill="#1b2638">ใช้ได้ 10 นาที</text><text x="96" y="130" font-size="18" text-anchor="middle" fill="#1b2638">ครั้งเดียว</text></g>
+<g class="s6-st s6-st2"><rect x="204" y="8" width="184" height="134" rx="12" fill="#e2f6f3" stroke="#1f9c89" stroke-width="3"/><text x="296" y="44" font-size="20" font-weight="700" text-anchor="middle" fill="#135c51">2 บอร์ด</text><text x="296" y="76" font-size="18" text-anchor="middle" fill="#1b2638">mqtt.pair(</text><text x="296" y="104" font-size="18" text-anchor="middle" fill="#1b2638">รหัส, IP)</text><text x="296" y="130" font-size="18" text-anchor="middle" fill="#1b2638">ส่งจาก IDE</text></g>
+<g class="s6-st s6-st3"><rect x="404" y="8" width="184" height="134" rx="12" fill="#efeafc" stroke="#7a5fd0" stroke-width="3"/><text x="496" y="44" font-size="20" font-weight="700" text-anchor="middle" fill="#46318f">3 Scene</text><text x="496" y="76" font-size="18" text-anchor="middle" fill="#1b2638">การ์ด บอร์ด</text><text x="496" y="104" font-size="18" text-anchor="middle" fill="#1b2638">ขอเข้าร่วม</text><text x="496" y="130" font-size="18" font-weight="700" text-anchor="middle" fill="#3f9a5c">กด รับเข้า</text></g>
+<g class="s6-st s6-st4"><rect x="604" y="8" width="184" height="134" rx="12" fill="#fdf1e2" stroke="#f1ab55" stroke-width="3"/><text x="696" y="44" font-size="20" font-weight="700" text-anchor="middle" fill="#5d4037">4 บันทึก</text><text x="696" y="76" font-size="18" text-anchor="middle" fill="#1b2638">port 1884</text><text x="696" y="104" font-size="18" text-anchor="middle" fill="#1b2638">tls_port 0/8884</text><text x="696" y="130" font-size="18" text-anchor="middle" fill="#1b2638">หัวข้อ elder/…</text></g>
+<g class="s6-st s6-st5"><rect x="804" y="8" width="192" height="134" rx="12" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="3"/><text x="900" y="44" font-size="20" font-weight="700" text-anchor="middle" fill="#225c37">5 จอ</text><text x="900" y="76" font-size="18" text-anchor="middle" fill="#1b2638">Program</text><text x="900" y="104" font-size="18" text-anchor="middle" fill="#1b2638">to Device</text><text x="900" y="130" font-size="18" font-weight="700" text-anchor="middle" fill="#225c37">LIVE elder/</text></g>
+</svg>

@@ -1,0 +1,8 @@
+<svg width="1000" height="170" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" viewBox="0 0 1000 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ไม่กดรีเซ็ตระบบ คำเตือนของข้อก่อนค้างอยู่ Scene ขึ้นไม่ผ่าน บอร์ดรายงานไว้แล้วก่อนเริ่มเหตุขัดข้อง กดรีเซ็ตระบบแล้ว alarms ว่าง เริ่ม บอร์ดส่งคำใหม่ ผ่าน">
+<rect x="4" y="4" width="992" height="76" rx="12" fill="#fdecea" stroke="#c84b47" stroke-width="3"/>
+<text x="20" y="34" font-size="19" font-weight="700" fill="#8a2c29">ไม่กด รีเซ็ตระบบ</text>
+<text x="20" y="64" font-size="18" fill="#1b2638">"alarms": ["med_cabinet_open"] ค้าง → กดเริ่ม → ไม่ผ่าน: บอร์ดรายงานไว้แล้วก่อนเริ่มเหตุขัดข้อง</text>
+<rect x="4" y="90" width="992" height="76" rx="12" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="3"/>
+<text x="20" y="120" font-size="19" font-weight="700" fill="#225c37">กด รีเซ็ตระบบ ก่อน</text>
+<text x="20" y="150" font-size="18" fill="#1b2638">รอ "alarms": [] → กดเริ่ม → เหตุเกิด → บอร์ดส่งคำใหม่ → ผ่าน</text>
+</svg>

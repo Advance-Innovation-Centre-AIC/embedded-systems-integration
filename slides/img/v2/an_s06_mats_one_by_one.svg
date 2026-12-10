@@ -1,0 +1,50 @@
+<svg width="560" height="150" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แตะ ตั้งเตือนประตู บอร์ดส่ง elder/night/set แตะ ตั้งแผ่น บอร์ดส่ง elder/mat/bm1/set ถึง bm8/set ทีละแผ่นห่างกัน 0.3 วินาที"><style>@media (prefers-reduced-motion: no-preference) {
+.s6-d1 { animation: s6-d1 4s linear infinite; } .s6-d2 { animation: s6-d2 4s linear infinite 1.3s; }
+.s6-d3 { animation: s6-d3 4s linear infinite .6s; } .s6-d4 { animation: s6-d4 4s linear infinite 2s; }
+.s6-pk { animation: s6-pk 3s linear infinite; }
+.s6-st { animation: s6-st 6s linear infinite; } .s6-st2 { animation-delay:-4.8s; } .s6-st3 { animation-delay:-3.6s; } .s6-st4 { animation-delay:-2.4s; } .s6-st5 { animation-delay:-1.2s; }
+.s6-cur { animation: s6-cur 5s linear infinite; } .s6-ok { animation: s6-ok 5s linear infinite; }
+.s6-fr { animation: s6-fr 5s linear infinite; } .s6-al { animation: s6-al 5s linear infinite; }
+.s6-mk1 { animation: s6-mk1 4s steps(1) infinite; }
+.s6-mk2 { animation: s6-mk2 4s steps(1) infinite; }
+.s6-mk3 { animation: s6-mk3 4s steps(1) infinite; }
+.s6-mk4 { animation: s6-mk4 4s steps(1) infinite; }
+.s6-mk5 { animation: s6-mk5 4s steps(1) infinite; }
+.s6-mk6 { animation: s6-mk6 4s steps(1) infinite; }
+.s6-mk7 { animation: s6-mk7 4s steps(1) infinite; }
+.s6-mk8 { animation: s6-mk8 4s steps(1) infinite; }
+.s6-ring { animation: s6-ring 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes s6-d1 { from { transform: translate(0,0); } to { transform: translate(-318px,-34px); } }
+@keyframes s6-d2 { from { transform: translate(0,0); } to { transform: translate(318px,34px); } }
+@keyframes s6-d3 { from { transform: translate(0,0); } to { transform: translate(-318px,34px); } }
+@keyframes s6-d4 { from { transform: translate(0,0); } to { transform: translate(318px,-34px); } }
+@keyframes s6-pk { from { transform: translate(0,0); } to { transform: translate(255px,0); } }
+@keyframes s6-st { 0%, 18% { opacity:1; } 20%, 100% { opacity:.35; } }
+@keyframes s6-cur { 0% { transform: translate(0,0); } 100% { transform: translate(600px,0); } }
+@keyframes s6-ok { 0%, 9% { opacity:0; } 10%, 100% { opacity:1; } }
+@keyframes s6-fr { 0% { transform: translate(-300px,62px); } 75%, 100% { transform: translate(0,0); } }
+@keyframes s6-al { 0%, 65% { opacity:0; } 66%, 100% { opacity:1; } }
+@keyframes s6-mk1 { 0% { fill:#eef2f7; } 7.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk2 { 0% { fill:#eef2f7; } 15.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk3 { 0% { fill:#eef2f7; } 22.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk4 { 0% { fill:#eef2f7; } 30.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk5 { 0% { fill:#eef2f7; } 37.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk6 { 0% { fill:#eef2f7; } 45.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk7 { 0% { fill:#eef2f7; } 52.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk8 { 0% { fill:#eef2f7; } 60.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-ring { 0%, 100% { transform: scale(1); opacity:1; } 50% { transform: scale(1.18); opacity:.55; } }
+</style>
+<rect x="4" y="6" width="130" height="64" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="3"/><text x="69" y="34" font-size="18" text-anchor="middle" fill="#1d4f86">ประตู</text><text x="69" y="58" font-size="16" text-anchor="middle" fill="#1d4f86">night/set</text>
+<rect class="s6-mk1" x="150" y="6" width="44" height="64" rx="8" fill="#7fd49a" stroke="#3f9a5c" stroke-width="2"/>
+<rect class="s6-mk2" x="200" y="6" width="44" height="64" rx="8" fill="#7fd49a" stroke="#3f9a5c" stroke-width="2"/>
+<rect class="s6-mk3" x="250" y="6" width="44" height="64" rx="8" fill="#7fd49a" stroke="#3f9a5c" stroke-width="2"/>
+<rect class="s6-mk4" x="300" y="6" width="44" height="64" rx="8" fill="#7fd49a" stroke="#3f9a5c" stroke-width="2"/>
+<rect class="s6-mk5" x="350" y="6" width="44" height="64" rx="8" fill="#7fd49a" stroke="#3f9a5c" stroke-width="2"/>
+<rect class="s6-mk6" x="400" y="6" width="44" height="64" rx="8" fill="#7fd49a" stroke="#3f9a5c" stroke-width="2"/>
+<rect class="s6-mk7" x="450" y="6" width="44" height="64" rx="8" fill="#7fd49a" stroke="#3f9a5c" stroke-width="2"/>
+<rect class="s6-mk8" x="500" y="6" width="44" height="64" rx="8" fill="#7fd49a" stroke="#3f9a5c" stroke-width="2"/>
+<text x="172" y="44" font-size="18" text-anchor="middle" fill="#225c37">1</text><text x="222" y="44" font-size="18" text-anchor="middle" fill="#225c37">2</text><text x="272" y="44" font-size="18" text-anchor="middle" fill="#225c37">3</text><text x="322" y="44" font-size="18" text-anchor="middle" fill="#225c37">4</text><text x="372" y="44" font-size="18" text-anchor="middle" fill="#225c37">5</text><text x="422" y="44" font-size="18" text-anchor="middle" fill="#225c37">6</text><text x="472" y="44" font-size="18" text-anchor="middle" fill="#225c37">7</text><text x="522" y="44" font-size="18" text-anchor="middle" fill="#225c37">8</text>
+<text x="280" y="102" font-size="18" text-anchor="middle" fill="#1b2638">แตะ ตั้งแผ่น 0/8 ครั้งเดียว: บอร์ดส่ง elder/mat/bm1/set … bm8/set</text>
+<text x="280" y="132" font-size="18" text-anchor="middle" fill="#1b2638">ทีละแผ่น ห่างกัน 0.3 วินาที แถวล่างนับ ส่งคำสั่งแผ่น 1/8 … 8/8</text>
+</svg>

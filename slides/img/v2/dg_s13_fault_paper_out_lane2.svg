@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="640" height="200" viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="เหตุ paper_out_lane2 ใช้ฝูง printer สองเครื่อง อาการค้างที่ค่าที่กำหนด pr1 ไม่โดน pr2 โดน printer_paper เท่ากับ out จอร้านกาแฟจึงเตือน printer_paper_out">
+<defs><marker id="s13-m10" viewBox="0 0 14 14" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="14.4" refX="14" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4f86"/></marker><marker id="s13-m10_s119" viewBox="0 0 14 14" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="11.9" markerHeight="9.5" refX="14" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4f86"/></marker></defs>
+<rect x="5" y="5" width="630" height="42" rx="10" fill="#fdf1e2" stroke="#c27a1e" stroke-width="3"/><text x="320" y="33" text-anchor="middle" font-size="19" fill="#c27a1e"><tspan font-family="'IBM Plex Mono',Menlo,monospace">paper_out_lane2</tspan> กระดาษใบเสร็จช่องที่ 2 หมด</text>
+<line x1="320" y1="48" x2="320" y2="62" stroke="#1d4f86" stroke-width="3" marker-end="url(#s13-m10_s119)"/>
+<rect x="5" y="66" width="630" height="42" rx="10" fill="#eef2f7" stroke="#9aa8bc" stroke-width="3"/><text x="320" y="94" text-anchor="middle" font-size="19" fill="#1b2638">ฝูง printer (2) · ค้างที่ค่าที่กำหนด (stuck)</text>
+<line x1="160" y1="109" x2="160" y2="123" stroke="#1d4f86" stroke-width="3" marker-end="url(#s13-m10_s119)"/><line x1="480" y1="109" x2="480" y2="123" stroke="#1d4f86" stroke-width="3" marker-end="url(#s13-m10_s119)"/>
+<rect x="5" y="127" width="300" height="42" rx="10" fill="#fff" stroke="#c9d3e1" stroke-width="2" stroke-dasharray="6 4"/><text x="155" y="155" text-anchor="middle" font-size="19" fill="#9aa8bc">pr1 ดับ: ไม่โดน</text>
+<rect x="335" y="127" width="300" height="42" rx="10" fill="#fdecea" stroke="#c84b47" stroke-width="3"/><text x="485" y="155" text-anchor="middle" font-size="18" fill="#8a2c29">pr2 ติด: <tspan font-family="'IBM Plex Mono',Menlo,monospace">printer_paper = out</tspan></text>
+<text x="320" y="192" text-anchor="middle" font-size="18" fill="#1b2638">จอร้านกาแฟบน reTerminal จึงเตือน <tspan font-family="'IBM Plex Mono',Menlo,monospace">printer_paper_out</tspan> (ข้อ 53)</text>
+</svg>

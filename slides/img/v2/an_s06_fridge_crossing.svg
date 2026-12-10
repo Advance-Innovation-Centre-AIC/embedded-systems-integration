@@ -1,0 +1,47 @@
+<svg width="560" height="200" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="อุณหภูมิตู้เย็นยาไต่จาก 5 องศาข้ามเส้น 8 องศา เมื่อเกิน 8 บอร์ดส่ง fridge_excursion ช่วงปลอดภัย 2 ถึง 8 องศา"><style>@media (prefers-reduced-motion: no-preference) {
+.s6-d1 { animation: s6-d1 4s linear infinite; } .s6-d2 { animation: s6-d2 4s linear infinite 1.3s; }
+.s6-d3 { animation: s6-d3 4s linear infinite .6s; } .s6-d4 { animation: s6-d4 4s linear infinite 2s; }
+.s6-pk { animation: s6-pk 3s linear infinite; }
+.s6-st { animation: s6-st 6s linear infinite; } .s6-st2 { animation-delay:-4.8s; } .s6-st3 { animation-delay:-3.6s; } .s6-st4 { animation-delay:-2.4s; } .s6-st5 { animation-delay:-1.2s; }
+.s6-cur { animation: s6-cur 5s linear infinite; } .s6-ok { animation: s6-ok 5s linear infinite; }
+.s6-fr { animation: s6-fr 5s linear infinite; } .s6-al { animation: s6-al 5s linear infinite; }
+.s6-mk1 { animation: s6-mk1 4s steps(1) infinite; }
+.s6-mk2 { animation: s6-mk2 4s steps(1) infinite; }
+.s6-mk3 { animation: s6-mk3 4s steps(1) infinite; }
+.s6-mk4 { animation: s6-mk4 4s steps(1) infinite; }
+.s6-mk5 { animation: s6-mk5 4s steps(1) infinite; }
+.s6-mk6 { animation: s6-mk6 4s steps(1) infinite; }
+.s6-mk7 { animation: s6-mk7 4s steps(1) infinite; }
+.s6-mk8 { animation: s6-mk8 4s steps(1) infinite; }
+.s6-ring { animation: s6-ring 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes s6-d1 { from { transform: translate(0,0); } to { transform: translate(-318px,-34px); } }
+@keyframes s6-d2 { from { transform: translate(0,0); } to { transform: translate(318px,34px); } }
+@keyframes s6-d3 { from { transform: translate(0,0); } to { transform: translate(-318px,34px); } }
+@keyframes s6-d4 { from { transform: translate(0,0); } to { transform: translate(318px,-34px); } }
+@keyframes s6-pk { from { transform: translate(0,0); } to { transform: translate(255px,0); } }
+@keyframes s6-st { 0%, 18% { opacity:1; } 20%, 100% { opacity:.35; } }
+@keyframes s6-cur { 0% { transform: translate(0,0); } 100% { transform: translate(600px,0); } }
+@keyframes s6-ok { 0%, 9% { opacity:0; } 10%, 100% { opacity:1; } }
+@keyframes s6-fr { 0% { transform: translate(-300px,62px); } 75%, 100% { transform: translate(0,0); } }
+@keyframes s6-al { 0%, 65% { opacity:0; } 66%, 100% { opacity:1; } }
+@keyframes s6-mk1 { 0% { fill:#eef2f7; } 7.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk2 { 0% { fill:#eef2f7; } 15.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk3 { 0% { fill:#eef2f7; } 22.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk4 { 0% { fill:#eef2f7; } 30.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk5 { 0% { fill:#eef2f7; } 37.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk6 { 0% { fill:#eef2f7; } 45.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk7 { 0% { fill:#eef2f7; } 52.5%, 100% { fill:#7fd49a; } }
+@keyframes s6-mk8 { 0% { fill:#eef2f7; } 60.0%, 100% { fill:#7fd49a; } }
+@keyframes s6-ring { 0%, 100% { transform: scale(1); opacity:1; } 50% { transform: scale(1.18); opacity:.55; } }
+</style>
+<rect x="60" y="40" width="490" height="120" fill="#e8f6ed"/>
+<line x1="60" y1="40" x2="550" y2="40" stroke="#c84b47" stroke-width="3" stroke-dasharray="8 5"/><text x="54" y="46" font-size="18" text-anchor="end" fill="#8a2c29">8 °C</text>
+<line x1="60" y1="160" x2="550" y2="160" stroke="#2f7fd0" stroke-width="3" stroke-dasharray="8 5"/><text x="54" y="166" font-size="18" text-anchor="end" fill="#1d4f86">2 °C</text>
+<text x="120" y="140" font-size="18" fill="#225c37">ช่วงปลอดภัยของยา 2–8 °C</text>
+<path d="M70 94 L370 32" fill="none" stroke="#c27a1e" stroke-width="4"/>
+<text x="70" y="120" font-size="18" fill="#c27a1e">5.0 °C</text><text x="330" y="70" font-size="18" fill="#c27a1e">8.2</text>
+<g class="s6-fr"><circle cx="370" cy="32" r="9" fill="#c27a1e"/></g>
+<g class="s6-al"><rect x="384" y="6" width="170" height="30" rx="8" fill="#fdecea" stroke="#c84b47" stroke-width="2"/><text x="469" y="27" font-size="18" text-anchor="middle" fill="#8a2c29">fridge_excursion</text></g>
+<text x="300" y="192" font-size="18" text-anchor="middle" fill="#5b6b82">เกิน 8 °C แล้ว บอร์ดต้องส่งภายใน 30 วินาทีจริง (×10)</text>
+</svg>

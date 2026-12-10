@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1170" height="150" viewBox="0 0 1170 150" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="หกขั้นของแกน: หัวข้อ press/state อ่านใน listen เก็บใน take ตัดสินใน on_sec_recon รวมใน alarms ส่งใน send ไป gateway/status จุดสีเหลืองวิ่งตามลำดับ">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .run6 { animation:m8-run6 6s linear infinite; }
+}
+@keyframes m8-run6 { 0% { transform:translateX(0) } 100% { transform:translateX(1000px) } }
+</style>
+<rect x="0" y="0" width="1170" height="150" rx="14" fill="rgba(255,255,255,.12)"/>
+<rect x="10" y="10" width="160" height="92" rx="12" fill="#fdf1e2" stroke="#c27a1e" stroke-width="3"/><text x="90" y="46" text-anchor="middle" font-size="21" font-weight="700" fill="#c27a1e">หัวข้อ</text><text x="90" y="80" text-anchor="middle" font-size="18" fill="#1b2638">press/state</text>
+<path d="M200 56 L182 48.8 L182 63.2 z" fill="#f1ab55"/>
+<rect x="206" y="10" width="160" height="92" rx="12" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="3"/><text x="286" y="46" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4f86">อ่าน</text><text x="286" y="80" text-anchor="middle" font-size="18" fill="#1b2638">listen()</text>
+<path d="M396 56 L378 48.8 L378 63.2 z" fill="#f1ab55"/>
+<rect x="402" y="10" width="160" height="92" rx="12" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="3"/><text x="482" y="46" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4f86">เก็บ</text><text x="482" y="80" text-anchor="middle" font-size="18" fill="#1b2638">take()</text>
+<path d="M592 56 L574 48.8 L574 63.2 z" fill="#f1ab55"/>
+<rect x="598" y="10" width="160" height="92" rx="12" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="3"/><text x="678" y="46" text-anchor="middle" font-size="21" font-weight="700" fill="#225c37">ตัดสิน</text><text x="678" y="80" text-anchor="middle" font-size="18" fill="#1b2638">on_sec_recon()</text>
+<path d="M788 56 L770 48.8 L770 63.2 z" fill="#f1ab55"/>
+<rect x="794" y="10" width="160" height="92" rx="12" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="3"/><text x="874" y="46" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4f86">รวม</text><text x="874" y="80" text-anchor="middle" font-size="18" fill="#1b2638">alarms()</text>
+<path d="M984 56 L966 48.8 L966 63.2 z" fill="#f1ab55"/>
+<rect x="990" y="10" width="160" height="92" rx="12" fill="#fdf1e2" stroke="#c27a1e" stroke-width="3"/><text x="1070" y="46" text-anchor="middle" font-size="21" font-weight="700" fill="#c27a1e">ส่ง</text><text x="1070" y="80" text-anchor="middle" font-size="18" fill="#1b2638">send()</text>
+<line x1="0" y1="126" x2="1000" y2="126" stroke="#f1ab55" stroke-width="3" stroke-dasharray="8 8"/>
+<circle class="run6" cx="0" cy="126" r="10" fill="#f1ab55"/>
+<text x="1160" y="132" text-anchor="end" font-size="18" fill="#fff">→ gateway/status</text>
+</svg>

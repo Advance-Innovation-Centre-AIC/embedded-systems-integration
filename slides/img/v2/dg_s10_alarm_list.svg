@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="560" height="300" viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="บอร์ดส่งคำเตือน safety_fault ที่อยู่ในรายการ alarms ของ gateway/status Scene รับและตรวจได้ คำว่า ossd_alarm ไม่อยู่ในรายการ ตรวจไม่ได้">
+<rect x="20" y="20" width="520" height="120" rx="14" fill="#efeafc" stroke="#7a5fd0" stroke-width="3"/>
+<text x="280" y="52" font-size="19" font-weight="700" fill="#46318f" text-anchor="middle">gateway/status · alarms: [ ... 13 คำ ]</text>
+<text x="280" y="85" font-size="16" font-family="monospace" fill="#1b2638" text-anchor="middle">light_curtain_trip, safety_fault, oil_hot,</text>
+<text x="280" y="110" font-size="16" font-family="monospace" fill="#1b2638" text-anchor="middle">extraction_low_dp, ... fan_imbalance</text>
+<rect x="20" y="170" width="250" height="110" rx="14" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="3"/>
+<text x="145" y="210" font-size="17" font-family="monospace" fill="#225c37" text-anchor="middle">safety_fault</text>
+<text x="145" y="245" font-size="17" fill="#225c37" text-anchor="middle">อยู่ในรายการ: ตรวจได้</text>
+<rect x="290" y="170" width="250" height="110" rx="14" fill="#fdecea" stroke="#c84b47" stroke-width="3"/>
+<text x="415" y="210" font-size="17" font-family="monospace" fill="#8a2c29" text-anchor="middle">ossd_alarm</text>
+<text x="415" y="245" font-size="17" fill="#8a2c29" text-anchor="middle">ไม่อยู่: ตรวจไม่ได้</text>
+</svg>

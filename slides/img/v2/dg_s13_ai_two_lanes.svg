@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="560" height="250" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="สาย S Scene AI จำลอง ส่ง dc/ai/last ไปป้ายบนจอ reTerminal สาย R Eva Kit Motion Detection ส่ง ai/inference ไปการ์ดยังไม่ยืนยันและกฎ AI ทั้งสองสายไม่ขยับภารกิจ">
+<defs><marker id="s13-m7" viewBox="0 0 14 14" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="14.4" refX="14" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4f86"/></marker></defs>
+<text x="5" y="22" font-size="19" font-weight="700" fill="#46318f">สาย S</text>
+<rect x="5" y="32" width="150" height="56" rx="10" fill="#efeafc" stroke="#7a5fd0" stroke-width="3"/><text x="80" y="66" text-anchor="middle" font-size="18" fill="#46318f">Scene จำลอง</text>
+<rect x="195" y="32" width="160" height="56" rx="10" fill="#fff" stroke="#9aa8bc" stroke-width="2"/><text x="275" y="66" text-anchor="middle" font-size="18" font-family="'IBM Plex Mono',Menlo,monospace" fill="#1b2638">dc/ai/last</text>
+<rect x="395" y="32" width="160" height="56" rx="10" fill="#e2f6f3" stroke="#1f9c89" stroke-width="3"/><text x="475" y="66" text-anchor="middle" font-size="18" fill="#135c51">ป้ายบนจอ</text>
+<text x="5" y="118" font-size="19" font-weight="700" fill="#1d4f86">สาย R</text>
+<rect x="5" y="128" width="150" height="56" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="3"/><text x="80" y="162" text-anchor="middle" font-size="18" fill="#1d4f86">Eva Kit จริง</text>
+<rect x="195" y="128" width="160" height="56" rx="10" fill="#fff" stroke="#9aa8bc" stroke-width="2"/><text x="275" y="162" text-anchor="middle" font-size="18" font-family="'IBM Plex Mono',Menlo,monospace" fill="#1b2638">…/ai/inference</text>
+<rect x="395" y="128" width="160" height="56" rx="10" fill="#efeafc" stroke="#7a5fd0" stroke-width="3"/><text x="475" y="152" text-anchor="middle" font-size="18" fill="#46318f">การ์ดยังไม่ยืนยัน</text><text x="475" y="175" text-anchor="middle" font-size="18" fill="#46318f">+ กฎ AI</text>
+<line x1="157" y1="60" x2="191" y2="60" stroke="#1d4f86" stroke-width="3" marker-end="url(#s13-m7)"/><line x1="357" y1="60" x2="391" y2="60" stroke="#1d4f86" stroke-width="3" marker-end="url(#s13-m7)"/><line x1="157" y1="156" x2="191" y2="156" stroke="#1d4f86" stroke-width="3" marker-end="url(#s13-m7)"/><line x1="357" y1="156" x2="391" y2="156" stroke="#1d4f86" stroke-width="3" marker-end="url(#s13-m7)"/>
+<rect x="5" y="200" width="550" height="44" rx="10" fill="#fdecea" stroke="#c84b47" stroke-width="3"/><text x="280" y="229" text-anchor="middle" font-size="19" fill="#8a2c29">✕ ทั้งสองสายไม่ขยับภารกิจของศูนย์ข้อมูล</text>
+</svg>

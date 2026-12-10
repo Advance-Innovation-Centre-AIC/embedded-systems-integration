@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="520" height="100" viewBox="0 0 520 100" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="ป้ายห้าแบบเรียงตามลำดับ SIM ไม่ส่ง ยังไม่มีข้อมูล ไม่ส่ง LIVE ส่ง STALE ส่งค่าเดิม LOST ไม่ส่ง">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .st { animation:m8-lit 6s infinite both; }
+  .st.d1 { animation-delay:1.2s } .st.d2 { animation-delay:2.4s } .st.d3 { animation-delay:3.6s } .st.d4 { animation-delay:4.8s }
+}
+@keyframes m8-lit { 0%,17% { opacity:1 } 21%,96% { opacity:.28 } 100% { opacity:1 } }
+</style>
+<g class="st"><rect x="4" y="6" width="70" height="44" rx="10" fill="#fdf1e2" stroke="#f1ab55" stroke-width="3"/><text x="39" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#74470c">SIM</text><text x="39" y="84" text-anchor="middle" font-size="18" fill="#9aa8bc">ไม่ส่ง</text></g>
+<g class="st d1"><rect x="88" y="6" width="134" height="44" rx="10" fill="#fdf1e2" stroke="#f1ab55" stroke-width="3"/><text x="155" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#74470c">ยังไม่มีข้อมูล</text><text x="155" y="84" text-anchor="middle" font-size="18" fill="#9aa8bc">ไม่ส่ง</text></g>
+<g class="st d2"><rect x="236" y="6" width="80" height="44" rx="10" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="3"/><text x="276" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#225c37">LIVE</text><text x="276" y="84" text-anchor="middle" font-size="18" font-weight="700" fill="#225c37">ส่ง</text></g>
+<g class="st d3"><rect x="330" y="6" width="90" height="44" rx="10" fill="#fdf1e2" stroke="#f1ab55" stroke-width="3"/><text x="375" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#74470c">STALE</text><text x="375" y="84" text-anchor="middle" font-size="18" fill="#74470c">ส่งค่าเดิม</text></g>
+<g class="st d4"><rect x="434" y="6" width="82" height="44" rx="10" fill="#fdecea" stroke="#c84b47" stroke-width="3"/><text x="475" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#8a2c29">LOST</text><text x="475" y="84" text-anchor="middle" font-size="18" fill="#9aa8bc">ไม่ส่ง</text></g>
+</svg>

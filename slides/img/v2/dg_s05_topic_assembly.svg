@@ -1,0 +1,8 @@
+<svg width="556" height="110" viewBox="0 0 556 110" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="คำนำหน้า mine จากข้อ 2 ต่อด้วยทับ ต่อด้วย eva1/state จากข้อ 6 ได้หัวข้อเต็ม mine/eva1/state">
+<rect x="4" y="8" width="110" height="52" rx="10" fill="#efeafc" stroke="#7a5fd0" stroke-width="3"/><text x="59" y="42" font-size="20" text-anchor="middle" fill="#46318f" font-family="'IBM Plex Mono',ui-monospace,Menlo,monospace">mine</text>
+<text x="150" y="44" font-size="24" text-anchor="middle" fill="#1b2638">+ / +</text>
+<rect x="186" y="8" width="150" height="52" rx="10" fill="#fdf1e2" stroke="#c27a1e" stroke-width="3"/><text x="261" y="42" font-size="20" text-anchor="middle" fill="#c27a1e" font-family="'IBM Plex Mono',ui-monospace,Menlo,monospace">eva1/state</text>
+<text x="354" y="44" font-size="24" text-anchor="middle" fill="#1b2638">=</text>
+<rect x="372" y="8" width="180" height="52" rx="10" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="3"/><text x="462" y="42" font-size="18" text-anchor="middle" fill="#225c37" font-family="'IBM Plex Mono',ui-monospace,Menlo,monospace">mine/eva1/state</text>
+<text x="59" y="88" font-size="18" text-anchor="middle" fill="#5b6b82">ข้อ 2</text><text x="261" y="88" font-size="18" text-anchor="middle" fill="#5b6b82">ข้อ 6–7</text><text x="462" y="88" font-size="18" text-anchor="middle" fill="#5b6b82">บอร์ดส่งมาที่นี่</text>
+</svg>
