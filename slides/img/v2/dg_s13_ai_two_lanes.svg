@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="560" height="250" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="สาย S Scene AI จำลอง ส่ง dc/ai/last ไปป้ายบนจอ reTerminal สาย R Eva Kit Motion Detection ส่ง ai/inference ไปการ์ดยังไม่ยืนยันและกฎ AI ทั้งสองสายไม่ขยับภารกิจ">
+<svg width="560" height="250" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="สาย S Scene AI จำลอง ส่ง dc/ai/last ไปป้ายบนจอ reTerminal สาย R Eva Kit AnomalousVibration ส่ง ai/inference ไปการ์ดยังไม่ยืนยันและกฎ AI ทั้งสองสายไม่ขยับภารกิจ">
 <defs><marker id="s13-m7" viewBox="0 0 14 14" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="14.4" refX="14" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4f86"/></marker></defs>
 <text x="5" y="22" font-size="19" font-weight="700" fill="#46318f">สาย S</text>
 <rect x="5" y="32" width="150" height="56" rx="10" fill="#efeafc" stroke="#7a5fd0" stroke-width="3"/><text x="80" y="66" text-anchor="middle" font-size="18" fill="#46318f">Scene จำลอง</text>
