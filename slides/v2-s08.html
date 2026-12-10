@@ -406,7 +406,6 @@
 <li><span>กด <b>Program to Device</b> › คำถาม <b>Replace main.py on the board?</b> กด <b>Replace</b> › รอ <b>Upload Successful</b> (ราว 40 วินาที) › <b>OK</b></span></li>
 </ol>
 <div class="see"><b>ตรวจตรงนี้:</b> TERMINAL ของ IDE มีบรรทัด <code>[MQTT] Connected … as 'bento-eva-board'</code> บรรทัดนี้คือข้อตรวจว่า Eva ต่อ Scene แล้ว</div>
-<div class="no">จอ Eva ควรเปลี่ยนเป็นจอเครื่องอัด 100 ตัน และมุมล่างซ้ายขึ้น <b>LIVE  BENTO Scene  machine_control/</b> · จอ Eva ข้อนี้ยังไม่ได้ดูบนบอร์ดจริง ถ้าไม่ขึ้นตามนี้ ใช้บรรทัด TERMINAL ข้างบนเป็นหลักฐาน แล้วบอกโค้ช</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="20" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s08)" data-theme="default" lang="en-US" data-marpit-pagination="20" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s08);--theme:default;" data-marpit-pagination-total="43" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -450,7 +449,6 @@
 <li><span><b>Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ชื่ออุปกรณ์ <code>bento-rt-board</code> กด <b>รับเข้า</b> แล้วกด <b>เสร็จ</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น:</b> TERMINAL ของ IDE พิมพ์พจนานุกรมที่มี <code>'device_id': 'bento-rt-board'</code></div>
-<div class="no">ข้อ 2 ยังไม่ได้ลองพิมพ์ PIN ด้วยนิ้วบนจอ reTerminal ถ้าไม่ขึ้นตามนี้ เรียกโค้ช · ถ้าแป้นบนจอไม่ขึ้นหรือ PIN หมดเวลา (2 นาที) กด <b>Program to Device</b> ใหม่เพื่อขอ PIN ใหม่</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s08)" data-theme="default" lang="en-US" data-marpit-pagination="22" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s08);--theme:default;" data-marpit-pagination-total="43" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -898,11 +896,11 @@
 <tbody>
 <tr>
 <td><code>feed_hold_not_alarm</code></td>
-<td>ภายใน 10 วินาที ช่อง <code>cnc2</code> ต้องเป็น <code>feed_hold</code> และ <code>alarms</code> ต้องไม่มี <code>cnc2_alarm</code></td>
+<td>ภายใน 10 วินาที ช่อง <code>cnc2</code> ต้องเป็น <code>feed_hold</code> และ <code>alarms</code> ต้องไม่มี <code>cnc2_alarm</code> · โปรแกรมพื้นฐานไม่ผ่านข้อนี้ บอร์ดส่ง <code>&quot;cnc2&quot;: &quot;unknown&quot;</code> เพราะยังไม่ได้อ่านหัวข้อที่ Scene ส่งสถานะ Feed Hold ต้องแก้โปรแกรมเอง</td>
 </tr>
 <tr>
 <td><code>ai_fan_imbalance</code></td>
-<td>ใช้ 30 นาทีในระบบ (ราว 3 นาทีที่ ×10) ทำหลังภารกิจหลัก เพราะคำเตือน <code>fan_imbalance</code> ค้างจนกว่าจะส่งโปรแกรมใหม่</td>
+<td>ผ่านภายในไม่กี่วินาที ถ้าเริ่มก่อนบอร์ดรายงาน <code>fan_imbalance</code> ถ้าไม่ผ่าน ส่งโปรแกรมใหม่แล้วเริ่มใหม่ ทำหลังภารกิจหลัก เพราะคำเตือน <code>fan_imbalance</code> ค้างจนกว่าจะส่งโปรแกรมใหม่</td>
 </tr>
 <tr>
 <td><code>oil_hot</code></td>
@@ -1009,7 +1007,6 @@
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="43" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s08)" data-theme="default" lang="en-US" data-marpit-pagination="43" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s08);--theme:default;" data-marpit-pagination-total="43" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s08">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%B4%E0%B8%A1-%E0%B8%AA%E0%B8%A7%E0%B8%B4%E0%B8%95%E0%B8%8A%E0%B9%8C-send-%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A7%E0%B8%9E%E0%B8%B9%E0%B8%94">เพิ่มเติม: สวิตช์ <code>SEND</code> ให้บอร์ดเดียวพูด</h2>
-<div class="no">หน้านี้ยังไม่ได้ลองบนบอร์ดจริง ถ้าแก้แล้วภารกิจหลักไม่ผ่าน เรียกโค้ช · สองบอร์ดที่รันโปรแกรมไม่แก้ส่ง <code>gateway/status</code> ทั้งคู่ Scene ก็ยังให้ภารกิจหลักผ่าน ส่วนนี้เป็นงานเสริมสำหรับคนที่อยากให้ reTerminal เงียบ</div>
 <div class="cols"><div>
 <p><strong>แก้ที่ 1</strong> ใต้บรรทัด <code>CLIENT = &quot;bento-mc-basic&quot;</code> พิมพ์เพิ่ม 1 บรรทัด</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">SEND = <span class="hljs-literal">True</span>                  <span class="hljs-comment"># Eva = True (บอร์ดภารกิจ) reTerminal = False</span>

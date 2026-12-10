@@ -758,7 +758,6 @@ mqtt.subscribe(T_ALARMS)                          <span class="hljs-comment"># �
 </ul>
 <div class="think">ถ้าผู้ดูแลหาปุ่มไม่เจอตอน 21:00 แผ่นเตียงจะไม่ได้ตั้งทั้งคืน ใครลุกจากเตียงก็ไม่มีใครรู้ ภาพทับปุ่มเป็นข้อบกพร่องของจอนี้ คาบ 7 งาน 1 จะแก้</div>
 <div class="tip">แตะที่จุดขวาของตัวหนังสือบนปุ่มทั้งสอง ลองบนบอร์ดจริงแล้ว ภารกิจ <code>night_round</code> <code>bed_exit</code> <code>wander</code> <code>sec_mat_disarm</code> ผ่านทั้งหมด · แตะแล้วแถวล่างของจอไม่เปลี่ยน: แตะใหม่ให้ชิดขอบขวาของปุ่ม</div>
-<div class="no">ข้อนี้ยังไม่ได้ลองด้วยนิ้วบนบอร์ดจริง ถ้าไม่ขึ้นตามนี้ เรียกโค้ช</div>
 </div>
 </div>
 </section>
@@ -779,8 +778,7 @@ mqtt.subscribe(T_ALARMS)                          <span class="hljs-comment"># �
 <li><span>แตะปุ่ม <b>ตั้งแผ่น 0/8</b> หนึ่งครั้ง แถวล่างนับ <b>ส่งคำสั่งแผ่น 1/8</b> ถึง <b>8/8</b> (ทีละแผ่นห่าง 0.3 วินาที)</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> Scene ขึ้นกรอบเขียว <b>ผ่าน ครบทุกข้อใน …</b> · บนจอการ์ด <b>เตือนประตู</b> เป็น <b>ตั้งแล้ว</b> และการ์ด <b>ลุกเตียง / ตั้งเตือน</b> เป็น <b>0 / 8</b> · แผง <b>ข้อความ MQTT</b> มีแถว <code>elder/night/set</code> และ <code>elder/mat/bm1/set</code> ถึง <code>bm8/set</code> จากบอร์ด · ไม่แตะ = ไม่ผ่าน (ภาพซ้าย)</div>
-<div class="no">ข้อนี้ยังไม่ได้ลองด้วยนิ้วบนบอร์ดจริง ถ้าไม่ขึ้นตามนี้ เรียกโค้ช</div>
-<div class="warn">ปุ่มขวาเป็น <b>ปลดแผ่น 8/8</b> อยู่แล้วก่อนแตะ: <b>อย่าแตะ</b> เพราะจะปลดทั้ง 8 กด <b>รีเซ็ตระบบ</b> แล้วเริ่มใหม่</div>
+<div class="warn">ปุ่มขวาเป็น <b>ปลดแผ่น 8/8</b> อยู่แล้วก่อนเริ่ม: <b>รีเซ็ตระบบ</b> อย่างเดียวไม่ปลดปุ่ม ภารกิจจะค้างไม่ผ่าน · แตะ <b>ปลดเตือนประตู</b> และ <b>ปลดแผ่น 8/8</b> ก่อน ให้ปุ่มกลับเป็น <b>ตั้งแผ่น 0/8</b> แล้วกด <b>รีเซ็ตระบบ</b> รอ <code>"alarms": []</code> แล้วเริ่มใหม่</div>
 </div>
 </div>
 </section>
@@ -799,7 +797,6 @@ mqtt.subscribe(T_ALARMS)                          <span class="hljs-comment"># �
 <figure><img src="img/v2/s06_W2_call_ack_pass.webp" alt="แผงภารกิจ มีคนกดเรียก ต้องรับทราบที่เคาน์เตอร์ 6.2 วินาที ×10 กรอบเขียว ผ่าน ครบทุกข้อใน 6.2 วินาที แถว ผ่าน ที่ 6.2 วินาที ภายใน 2 นาทีในระบบ (= 12 วินาที): care.ack_prio >= 1" /><figcaption>แตะเมื่อเห็นการเรียก: <b>ผ่าน</b></figcaption></figure>
 </div>
 <div class="s6cap">ผลรอบที่<b>ไม่แตะ</b>: กรอบแดง <b>ไม่ผ่าน</b> · <code>care.ack_prio = 0</code> = ไม่มีใครรับทราบ · รอบนี้ไม่มีใครแตะจอ แถว <code>elder/alarm/ack</code> จึงไม่มาเลย</div>
-<div class="no" style="font-size:.7em;margin-top:6px">ข้อนี้ยังไม่ได้ลองด้วยนิ้วบนบอร์ดจริง ถ้าไม่ขึ้นตามนี้ เรียกโค้ช</div>
 </div>
 <div>
 <ol class="steps">
@@ -808,7 +805,7 @@ mqtt.subscribe(T_ALARMS)                          <span class="hljs-comment"># �
 <li><span>แตะปุ่ม <b>รับทราบเตือน</b> ถ้า Scene ยังไม่ขึ้นผ่าน แตะซ้ำทุกราว 4 วินาที</span></li>
 <li><span>แผง <b>ข้อความ MQTT</b> หาแถว <code>elder/alarm/ack</code> จดเลข <code>id</code> แล้วหาแถว <code>elder/alarms</code> ถัดไป จดเลข <code>aid</code> = <b>ตัวเลขหลักฐาน (ก)</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> Scene ขึ้นกรอบเขียว <b>ผ่าน ครบทุกข้อใน …</b> · <code>id</code> กับ <code>aid</code> เป็นเลขเดียวกัน · แถวล่างของจอควรขึ้น <b>ส่งรับทราบ #… แล้ว</b></div>
+<div class="see"><b>ควรเห็น</b> Scene ขึ้นกรอบเขียว <b>ผ่าน ครบทุกข้อใน …</b> · <code>id</code> กับ <code>aid</code> เป็นเลขเดียวกัน · แถวล่างของจอขึ้น <b>ส่งรับทราบ #… แล้ว รอ Scene</b> แวบเดียว แล้วเป็น <b>Scene รับคำสั่ง #… แล้ว</b></div>
 <div class="warn">แตะก่อนจอเห็นการเรียก บอร์ดส่ง <code>{"prio": 0, …}</code> Scene ไม่นับ แตะอีกครั้ง</div>
 </div>
 </div>
@@ -822,7 +819,6 @@ mqtt.subscribe(T_ALARMS)                          <span class="hljs-comment"># �
 <div class="credit">ภาพรอบที่<b>ไม่แตะจอ</b>: ข้อ 1 ผ่าน (บอร์ดส่งเอง) ข้อ 2 ไม่ผ่าน · ดูสามแถวของสามข้อ</div>
 <div class="s6v" style="margin-top:.3em"><img src="img/v2/s06_W2_pullcord_pass.webp" alt="แผงภารกิจ เชือกดึงในห้องน้ำ 18.9 วินาที ×10 กรอบเขียว ผ่าน ครบทุกข้อใน 18.9 วินาที แถว ผ่าน ที่ 0.9 วินาที pullcord_call แถว ผ่าน ที่ 6.2 วินาที care.ack_prio == 3 แถว ผ่าน ที่ 18.9 วินาที ระหว่าง 3 นาทีในระบบ (= 18 วินาที) ถึง 3 นาทีในระบบ + 30 วินาทีในระบบ" style="max-height:120px" /></div>
 <div class="s6cap">รอบที่<b>แตะ</b>: สามแถวเขียว</div>
-<div class="no" style="font-size:.7em;margin-top:6px">ข้อนี้ยังไม่ได้ลองด้วยนิ้วบนบอร์ดจริง ถ้าไม่ขึ้นตามนี้ เรียกโค้ช</div>
 </div>
 <div>
 <ol class="steps">
@@ -846,7 +842,6 @@ mqtt.subscribe(T_ALARMS)                          <span class="hljs-comment"># �
 <figure><img src="img/v2/s06_X_wander_verdict_fail.webp" alt="แผงภารกิจ ผู้สูงอายุสมองเสื่อมที่ประตูทางออกกลางคืน ต้องเตือน 6 วินาที กรอบแดง ไม่ผ่าน ข้อ 1 บอร์ดรายงานสัญญาณเตือน wander_exit ไม่เกิดภายใน 1 นาทีในระบบ (= 6 วินาที)" style="max-height:170px" /><figcaption><code>wander</code> ไม่แตะ: <b>ไม่ผ่าน</b></figcaption></figure>
 </div>
 <div class="tip">มีเวลา 6 วินาทีสำหรับสองปุ่มที่ภาพบังครึ่งปุ่ม · <b>แตะไม่ทัน:</b> กด <b>รีเซ็ตระบบ</b> เปลี่ยนความเร็วเป็น <b>×1</b> ก่อนกดเริ่ม ได้เวลา 1 นาทีจริง</div>
-<div class="no">ข้อนี้ยังไม่ได้ลองด้วยนิ้วบนบอร์ดจริง ถ้าไม่ขึ้นตามนี้ เรียกโค้ช</div>
 </div>
 <div>
 <ol class="steps">
@@ -882,7 +877,6 @@ PULL_MAX = <span class="hljs-number">120</span>               <span class="hljs-
 <li><span>อ่านผล แล้ว<b>แก้กลับเป็น 180</b> กด <b>Program to Device</b> แล้วกด <b>รีเซ็ตระบบ</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> <b>ไม่ผ่าน</b> ข้อ 3 พร้อมคำว่า <b>เกิดเร็วเกินไป ก่อน</b> 3 นาทีในระบบ</div>
-<div class="no">ข้อนี้ยังไม่ได้ลองบนบอร์ดจริง ผลที่เขียนไว้มาจากกติกาของภารกิจ (ข้อ 3 ต้องไม่เกิดก่อน 3 นาทีในระบบ) ถ้าไม่ขึ้นตามนี้ เรียกโค้ช</div>
 <div class="tip">Scene รับคำ <code>pullcord_unanswered</code> เฉพาะช่วง 3:00–3:30 นาที เตือนที่ 2 นาทีคือเรียกซ้ำตอนที่ผู้ดูแลยังมีเวลาเดินไปถึง</div>
 </div>
 </div>
