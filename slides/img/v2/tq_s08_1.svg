@@ -1,0 +1,19 @@
+<svg width="1000" height="372" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" viewBox="0 0 1000 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="เทียบโครงบ้านพักกับส่วนเครื่องจักร จอ บ้านพักใช้การ์ดสีเดียว เครื่องจักรใช้ภาพเต็มจอ ui.background เปิดไม่ได้ใช้การ์ด ฟัง เก็บ ส่ง เหมือนกัน listen take send รายการเตือน บ้านพัก on_ เติมคำ เครื่องจักร active 12 ช่องกับ AL_NAME ลูปเรียกเพิ่ม บ้านพัก mat_step คิวแผ่นเตียง เครื่องจักร plc_poll อ่าน PLC ใช้คาบ 9 วาดจอ บ้านพักทีละส่วนทุก 125 ms เครื่องจักรทั้งจอทุก 0.5 วินาที">
+<rect x="0" y="0" width="1000" height="372" fill="#fff"/>
+<text x="400" y="30" font-size="19" font-weight="700" text-anchor="middle" fill="#1b2638">บ้านพัก (คาบ 6–7)</text>
+<text x="790" y="30" font-size="19" font-weight="700" text-anchor="middle" fill="#1b2638">ส่วนเครื่องจักร (วันนี้)</text>
+<rect x="6" y="44" width="182" height="56" rx="10" fill="#eef2f7"/><text x="22" y="79" font-size="18" font-weight="700" fill="#1b2638">จอ</text>
+<rect x="198" y="44" width="400" height="56" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="214" y="79" font-size="17" fill="#1b2638">การ์ดสีเดียว 7 ใบ</text>
+<rect x="608" y="44" width="386" height="56" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="624" y="79" font-size="17" fill="#1b2638">ภาพเต็มจอ ui.background() (เปิดไม่ได้: การ์ด)</text>
+<rect x="6" y="110" width="182" height="56" rx="10" fill="#eef2f7"/><text x="22" y="145" font-size="18" font-weight="700" fill="#1b2638">ฟัง เก็บ ส่ง</text>
+<rect x="198" y="110" width="796" height="56" rx="10" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="2"/><text x="596" y="145" font-size="17" text-anchor="middle" fill="#225c37">เหมือนกัน: listen() → take() → send() → gateway/status</text>
+<rect x="6" y="176" width="182" height="56" rx="10" fill="#eef2f7"/><text x="22" y="211" font-size="18" font-weight="700" fill="#1b2638">รายการเตือน</text>
+<rect x="198" y="176" width="400" height="56" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="214" y="211" font-size="17" fill="#1b2638">on_…(a) เติมคำเอง</text>
+<rect x="608" y="176" width="386" height="56" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="624" y="211" font-size="17" fill="#1b2638">active() 12 ช่อง → AL_NAME</text>
+<rect x="6" y="242" width="182" height="56" rx="10" fill="#eef2f7"/><text x="22" y="277" font-size="18" font-weight="700" fill="#1b2638">ลูปเรียกเพิ่ม</text>
+<rect x="198" y="242" width="400" height="56" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="214" y="277" font-size="17" fill="#1b2638">mat_step() ส่งคิวแผ่นเตียง</text>
+<rect x="608" y="242" width="386" height="56" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="624" y="277" font-size="17" fill="#1b2638">plc_poll() อ่าน PLC (ใช้คาบ 9)</text>
+<rect x="6" y="308" width="182" height="56" rx="10" fill="#eef2f7"/><text x="22" y="343" font-size="18" font-weight="700" fill="#1b2638">วาดจอ</text>
+<rect x="198" y="308" width="400" height="56" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="214" y="343" font-size="17" fill="#1b2638">ทีละส่วน ทุก 125 ms</text>
+<rect x="608" y="308" width="386" height="56" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="624" y="343" font-size="17" fill="#1b2638">ทั้งจอ ทุก 0.5 วินาที</text>
+</svg>

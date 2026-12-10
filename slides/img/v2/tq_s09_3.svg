@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 334" width="640" height="334" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="ทาง 1 ส่งให้ Scene ตัดสิน on_safety_lockout 494-496 PLC ล็อก alarms 692 send 717 ส่ง safety_fault Scene ตรวจ safety_fault ภายใน 3 วินาที ผ่าน ทาง 2 งาน 2 reset_tap แตะรีเซ็ตเตือน อ่าน input 6 ไม่ใช่ 0 ไม่เขียน coil บอก OSSD ยังไม่ตรงกัน เป็น 0 coil 2 เป็น 1 นาน 500 ms แล้ว 0 บอก รีเซ็ตเตือนแล้ว ทุกทางออกมี say"><defs><marker id="a1565c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565c0"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="a6a1b9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker></defs>
+<rect width="640" height="334" fill="#ffffff"/>
+<text x="16" y="26" font-size="18" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">ฟังก์ชันในภารกิจ safety_lockout</text>
+<text x="16" y="52" font-size="14" font-weight="700" text-anchor="start" fill="#1565c0" xml:space="preserve">ทาง 1 · ส่งให้ Scene ตัดสิน</text>
+<rect x="10" y="62" width="196" height="66" rx="10" fill="#fff8e1" stroke="#e69100" stroke-width="2"/>
+<text x="22" y="87" font-size="13" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">on_safety_lockout()</tspan></text>
+<text x="22" y="112" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve">494-496 · PLC ล็อก</text>
+<rect x="222" y="62" width="196" height="66" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="234" y="87" font-size="13" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">alarms() › send()</tspan></text>
+<text x="234" y="112" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve">692 · 717 ส่ง safety_fault</text>
+<rect x="434" y="62" width="196" height="66" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="446" y="87" font-size="14" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">BENTO Scene</text>
+<text x="446" y="112" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve">safety_fault ใน 3 วินาที ✓</text>
+<line x1="206" y1="95" x2="220" y2="95" stroke="#1565c0" stroke-width="2.2" marker-end="url(#a1565c0)"/>
+<line x1="418" y1="95" x2="432" y2="95" stroke="#1565c0" stroke-width="2.2" marker-end="url(#a1565c0)"/>
+<text x="16" y="162" font-size="14" font-weight="700" text-anchor="start" fill="#6a1b9a" xml:space="preserve">ทาง 2 · สั่ง PLC อย่างระวัง (งาน 2)</text>
+<rect x="10" y="196" width="150" height="64" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<text x="22" y="221" font-size="14" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">แตะ รีเซ็ตเตือน</text>
+<text x="22" y="246" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">reset_tap()</tspan></text>
+<rect x="184" y="196" width="170" height="64" rx="10" fill="#fff8e1" stroke="#e69100" stroke-width="2"/>
+<text x="196" y="221" font-size="14" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">อ่าน input 6</text>
+<text x="196" y="246" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve">เป็น 0 ไหม?</text>
+<rect x="388" y="172" width="242" height="58" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+<text x="400" y="196" font-size="14" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">ไม่ใช่ 0: ไม่เขียน coil</text>
+<text x="400" y="219" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve">say: OSSD ยังไม่ตรงกัน…</text>
+<rect x="388" y="244" width="242" height="58" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="400" y="268" font-size="14" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">0: coil 2 = 1 › 500 ms › 0</text>
+<text x="400" y="291" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve">say: รีเซ็ตเตือนแล้ว</text>
+<line x1="160" y1="228" x2="182" y2="228" stroke="#6a1b9a" stroke-width="2.2" marker-end="url(#a6a1b9a)"/>
+<line x1="354" y1="216" x2="386" y2="202" stroke="#c62828" stroke-width="2.2" marker-end="url(#ac62828)"/>
+<text x="358" y="196" font-size="12" text-anchor="start" fill="#c62828" xml:space="preserve">ไม่ใช่</text>
+<line x1="354" y1="240" x2="386" y2="270" stroke="#2e7d32" stroke-width="2.2" marker-end="url(#a2e7d32)"/>
+<text x="358" y="274" font-size="12" text-anchor="start" fill="#2e7d32" xml:space="preserve">ใช่</text>
+<text x="320" y="326" font-size="14" text-anchor="middle" fill="#546e7a" xml:space="preserve">ทุกทางออกของฟังก์ชันมี say() บอกคนบนจอ</text>
+</svg>

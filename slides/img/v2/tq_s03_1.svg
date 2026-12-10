@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 436" width="640" height="436" font-family="'IBM Plex Sans Thai','Sarabun','Noto Sans Thai',system-ui,sans-serif" role="img" aria-label="app.py ของจอร้าน 6 ชั้นจากบนลงล่าง 5 บรรทัดจาก Scene 1-6 import ตั้งค่า หัวข้อ สี กริด 7-131 สร้างจอครั้งเดียว 133-183 กล่องค่า V L 185-202 ฟังก์ชัน อ่าน ตัดสิน ส่ง วาด 205-718 ลูปหลัก while True 721-745 ทุก 50 ms เรียกฟังก์ชัน"><defs><marker id="ah" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="14.4" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker></defs>
+<rect width="640" height="436" fill="#ffffff"/>
+<text x="16" y="30" font-size="20" font-weight="700" fill="#1b2638" text-anchor="start" xml:space="preserve">app.py ของจอร้าน: 6 ชั้น จากบนลงล่าง</text>
+<rect x="16" y="48" width="420" height="46" rx="10" fill="#efeafc" stroke="#7a5fd0" stroke-width="2"/>
+<text x="32" y="78" font-size="18" font-weight="700" fill="#46318f" text-anchor="start" xml:space="preserve">5 บรรทัดจาก Scene</text>
+<text x="422" y="78" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#46318f" text-anchor="end" xml:space="preserve">1–6</text>
+<rect x="16" y="106" width="420" height="46" rx="10" fill="#eef2f7" stroke="#9aa8bc" stroke-width="2"/>
+<text x="32" y="136" font-size="18" font-weight="700" fill="#1b2638" text-anchor="start" xml:space="preserve">import ตั้งค่า หัวข้อ สี กริด</text>
+<text x="422" y="136" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="end" xml:space="preserve">7–131</text>
+<rect x="16" y="164" width="420" height="46" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2"/>
+<text x="32" y="194" font-size="18" font-weight="700" fill="#1d4f86" text-anchor="start" xml:space="preserve">สร้างจอครั้งเดียว (วิดเจ็ต)</text>
+<text x="422" y="194" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1d4f86" text-anchor="end" xml:space="preserve">133–183</text>
+<rect x="16" y="222" width="420" height="46" rx="10" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2"/>
+<text x="32" y="252" font-size="18" font-weight="700" fill="#74470c" text-anchor="start" xml:space="preserve">กล่องค่า V L (ค่าของร้าน)</text>
+<text x="422" y="252" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#74470c" text-anchor="end" xml:space="preserve">185–202</text>
+<rect x="16" y="280" width="420" height="46" rx="10" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="2"/>
+<text x="32" y="310" font-size="18" font-weight="700" fill="#225c37" text-anchor="start" xml:space="preserve">ฟังก์ชัน (อ่าน ตัดสิน ส่ง วาด)</text>
+<text x="422" y="310" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#225c37" text-anchor="end" xml:space="preserve">205–718</text>
+<rect x="16" y="338" width="420" height="46" rx="10" fill="#e2f6f3" stroke="#1f9c89" stroke-width="2"/>
+<text x="32" y="368" font-size="18" font-weight="700" fill="#135c51" text-anchor="start" xml:space="preserve">ลูปหลัก while True</text>
+<text x="422" y="368" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#135c51" text-anchor="end" xml:space="preserve">721–745</text>
+<text x="452" y="194" font-size="18" fill="#1d4f86" text-anchor="start" xml:space="preserve">ก่อนลูป ครั้งเดียว</text>
+<path d="M436,361 H486 V303 H440" fill="none" stroke="#5b6b82" stroke-width="3" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="498" y="333" font-size="18" font-weight="700" fill="#135c51" text-anchor="start" xml:space="preserve">ทุก 50 ms</text>
+<text x="498" y="357" font-size="18" fill="#135c51" text-anchor="start" xml:space="preserve">เรียกฟังก์ชัน</text>
+<text x="16" y="424" font-size="16" fill="#5b6b82" text-anchor="start" xml:space="preserve">เลขบรรทัดไฟล์ต้นฉบับ · ในตัวแก้ไขลบ 1</text>
+</svg>

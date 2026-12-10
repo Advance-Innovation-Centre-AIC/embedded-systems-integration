@@ -1,0 +1,24 @@
+<svg width="1000" height="250" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" viewBox="0 0 1000 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="อินพุตสองทางเข้าฟังก์ชันเดียว แตะปุ่ม รับทราบเตือน บนจอ ผ่าน ui.poll บรรทัด 961 และแตะแผ่น CAPSENSE ผ่าน cap_ack ของงาน 3 ทั้งสองเรียก on_call_ack บรรทัด 566 ซึ่งเรียก ack บรรทัด 675 จอ SIM ไม่ส่ง ลิงก์หลุดไม่ส่ง ปกติ publish elder/alarm/ack แล้ว Scene ตรวจ care.ack_prio">
+<rect x="0" y="0" width="1000" height="250" fill="#fff"/>
+<rect x="6" y="14" width="250" height="90" rx="12" fill="#e2f6f3" stroke="#1f9c89" stroke-width="3"/>
+<text x="131" y="50" font-size="18" font-weight="700" text-anchor="middle" fill="#135c51">แตะ รับทราบเตือน บนจอ</text>
+<text x="131" y="82" font-size="16" text-anchor="middle" fill="#1b2638">ui.poll() · บรรทัด 961</text>
+<rect x="6" y="142" width="250" height="90" rx="12" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="3"/>
+<text x="131" y="178" font-size="18" font-weight="700" text-anchor="middle" fill="#1d4f86">แตะแผ่น CAPSENSE</text>
+<text x="131" y="210" font-size="16" text-anchor="middle" fill="#1b2638">cap_ack() · งาน 3</text>
+<path d="M258 59 L300 112" stroke="#46556b" stroke-width="4"/><path d="M306 120 l-14 -3 9 -9z" fill="#46556b"/>
+<path d="M258 187 L300 136" stroke="#46556b" stroke-width="4"/><path d="M306 128 l-14 3 9 9z" fill="#46556b"/>
+<rect x="312" y="80" width="200" height="90" rx="12" fill="#fff8e1" stroke="#f5a623" stroke-width="3"/>
+<text x="412" y="116" font-size="19" font-weight="700" text-anchor="middle" fill="#7a4b00">on_call_ack()</text>
+<text x="412" y="148" font-size="16" text-anchor="middle" fill="#1b2638">ตัวเดียว · บรรทัด 566</text>
+<path d="M514 125 H540" stroke="#46556b" stroke-width="4"/><path d="M546 125 l-12 -7 0 14z" fill="#46556b"/>
+<rect x="550" y="40" width="240" height="170" rx="12" fill="#eef2f7" stroke="#9aa8bc" stroke-width="3"/>
+<text x="670" y="74" font-size="19" font-weight="700" text-anchor="middle" fill="#1b2638">ack() · บรรทัด 675</text>
+<text x="570" y="110" font-size="16" fill="#c84b47">จอ SIM: ไม่ส่ง (677–680)</text>
+<text x="570" y="142" font-size="16" fill="#c84b47">ลิงก์หลุด: ไม่ส่ง (681–683)</text>
+<text x="570" y="174" font-size="16" fill="#225c37">ปกติ: publish (686)</text>
+<path d="M792 125 H818" stroke="#46556b" stroke-width="4"/><path d="M824 125 l-12 -7 0 14z" fill="#46556b"/>
+<rect x="828" y="80" width="166" height="90" rx="12" fill="#efeafc" stroke="#7a5fd0" stroke-width="3"/>
+<text x="911" y="116" font-size="16" font-weight="700" text-anchor="middle" fill="#46318f">elder/alarm/ack</text>
+<text x="911" y="148" font-size="15" text-anchor="middle" fill="#1b2638">Scene: care.ack_prio</text>
+</svg>

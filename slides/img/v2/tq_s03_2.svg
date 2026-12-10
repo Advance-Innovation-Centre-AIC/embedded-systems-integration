@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" width="640" height="410" font-family="'IBM Plex Sans Thai','Sarabun','Noto Sans Thai',system-ui,sans-serif" role="img" aria-label="ป้ายตู้แช่นม ผูกกับโค้ด 3 ที่ หนึ่ง สร้างครั้งเดียว บรรทัด 173 cold_lbl สอง ค่าเข้า take 339-342 V tmax V door สาม วาดทุก 0.5 วินาที draw 494-500 show และ tint ของ cold_lbl ไปที่จอ 6.1 C เปิด สีเหลือง show เขียนจอเฉพาะเมื่อข้อความเปลี่ยน 206-209"><defs><marker id="ah" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="14.4" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker></defs>
+<rect width="640" height="410" fill="#ffffff"/>
+<text x="16" y="30" font-size="20" font-weight="700" fill="#1b2638" text-anchor="start" xml:space="preserve">ป้าย ตู้แช่นม: โค้ด 3 ที่</text>
+<rect x="16" y="56" width="300" height="100" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2"/>
+<text x="32" y="90" font-size="18" font-weight="700" fill="#1d4f86" text-anchor="start" xml:space="preserve">① สร้างครั้งเดียว · 173</text>
+<text x="32" y="128" font-size="17" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1d4f86" text-anchor="start" xml:space="preserve">cold_lbl = label(" ", …)</text>
+<rect x="16" y="200" width="300" height="100" rx="10" fill="#efeafc" stroke="#7a5fd0" stroke-width="2"/>
+<text x="32" y="234" font-size="18" font-weight="700" fill="#46318f" text-anchor="start" xml:space="preserve">② ค่าเข้า · take() 339–342</text>
+<text x="32" y="272" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#46318f" text-anchor="start" xml:space="preserve">V["tmax"]  V["door"]</text>
+<rect x="370" y="110" width="254" height="130" rx="10" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="2"/>
+<text x="386" y="144" font-size="18" font-weight="700" fill="#225c37" text-anchor="start" xml:space="preserve">③ วาด · draw() 494–500</text>
+<text x="386" y="182" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#225c37" text-anchor="start" xml:space="preserve">show(cold_lbl, …)</text>
+<text x="386" y="214" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#225c37" text-anchor="start" xml:space="preserve">tint(cold_lbl, …)</text>
+<line x1="316" y1="106" x2="368" y2="158" stroke="#5b6b82" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="316" y1="250" x2="368" y2="200" stroke="#5b6b82" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="370" y="296" width="254" height="58" rx="10" fill="#eef2f7" stroke="#9aa8bc" stroke-width="2"/>
+<text x="386" y="332" font-size="18" font-weight="700" fill="#1b2638" text-anchor="start" xml:space="preserve">จอ: 6.1 C เปิด (เหลือง)</text>
+<line x1="497" y1="240" x2="497" y2="294" stroke="#5b6b82" stroke-width="3" marker-end="url(#ah)"/>
+<text x="16" y="394" font-size="16" fill="#5b6b82" text-anchor="start" xml:space="preserve">show() เขียนจอเฉพาะเมื่อข้อความเปลี่ยน (206–209) · 6.1 = ตัวอย่าง</text>
+</svg>

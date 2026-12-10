@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 446" width="640" height="446" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="app.py ของจอเครื่องจักร 7 ชั้นจากบนลงล่าง ตั้งค่า 65-91 หัวข้อ MQTT 98-119 สร้างจอครั้งเดียว 171-224 ค่าและ show 226-280 ฟังก์ชัน 290-789 วาดจอ 809-906 ลูปหลัก 908-934 งาน 2 เพิ่ม ก PULSE_MS ในตั้งค่า ข reset_btn ในสร้างจอ จ reset_tap ในฟังก์ชัน ค show ในวาดจอ ง reset_btn.id ในลูปหลัก"><defs><marker id="a6a1b9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker></defs>
+<rect width="640" height="446" fill="#ffffff"/>
+<text x="16" y="26" font-size="18" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">app.py ของจอเครื่องจักร: อ่านจากบนลงล่าง</text>
+<text x="16" y="50" font-size="13" text-anchor="start" fill="#546e7a" xml:space="preserve">ชั้นของไฟล์ · บรรทัด (ไฟล์ต้นฉบับ)</text>
+<text x="414" y="50" font-size="13" font-weight="700" text-anchor="start" fill="#6a1b9a" xml:space="preserve">งาน 2 เพิ่มตรงนี้</text>
+<rect x="16" y="58" width="384" height="42" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="30" y="85" font-size="16" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">ตั้งค่า</text>
+<text x="388" y="85" font-size="14" text-anchor="end" fill="#546e7a" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">65-91</tspan></text>
+<rect x="16" y="108" width="384" height="42" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="30" y="135" font-size="16" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">หัวข้อ MQTT</text>
+<text x="388" y="135" font-size="14" text-anchor="end" fill="#546e7a" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">98-119</tspan></text>
+<rect x="16" y="158" width="384" height="42" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="30" y="185" font-size="16" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">สร้างจอครั้งเดียว</text>
+<text x="388" y="185" font-size="14" text-anchor="end" fill="#546e7a" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">171-224</tspan></text>
+<rect x="16" y="208" width="384" height="42" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="30" y="235" font-size="16" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">ค่า V L PL และ show()</text>
+<text x="388" y="235" font-size="14" text-anchor="end" fill="#546e7a" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">226-280</tspan></text>
+<rect x="16" y="258" width="384" height="42" rx="10" fill="#fff8e1" stroke="#e69100" stroke-width="2"/>
+<text x="30" y="285" font-size="16" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">ฟังก์ชัน: รับ ตัดสิน ส่ง สั่ง PLC</text>
+<text x="388" y="285" font-size="14" text-anchor="end" fill="#546e7a" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">290-789</tspan></text>
+<rect x="16" y="308" width="384" height="42" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="30" y="335" font-size="16" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">วาดจอ draw() draw_link()</text>
+<text x="388" y="335" font-size="14" text-anchor="end" fill="#546e7a" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">809-906</tspan></text>
+<rect x="16" y="358" width="384" height="76" rx="10" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<text x="30" y="385" font-size="16" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">ลูปหลัก while True</text>
+<text x="388" y="385" font-size="14" text-anchor="end" fill="#546e7a" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">908-934</tspan></text>
+<text x="30" y="406" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">ui.poll() › link() › listen() › plc_poll()</tspan></text>
+<text x="30" y="425" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">› auto_send() › draw() </tspan><tspan font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif">ทุก</tspan><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace"> 0.5 </tspan><tspan font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif">วินาที</tspan></text>
+<rect x="414" y="62" width="220" height="34" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<circle cx="432" cy="79" r="12" fill="#6a1b9a"/>
+<text x="432" y="84" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff" xml:space="preserve">ก</text>
+<text x="451" y="84" font-size="12.5" font-weight="700" text-anchor="start" fill="#6a1b9a" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">PULSE_MS = 500</tspan></text>
+<line x1="414" y1="79" x2="403" y2="79" stroke="#6a1b9a" stroke-width="2.2" marker-end="url(#a6a1b9a)"/>
+<rect x="414" y="162" width="220" height="34" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<circle cx="432" cy="179" r="12" fill="#6a1b9a"/>
+<text x="432" y="184" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff" xml:space="preserve">ข</text>
+<text x="451" y="184" font-size="12.5" font-weight="700" text-anchor="start" fill="#6a1b9a" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">reset_btn = ui.Button</tspan></text>
+<line x1="414" y1="179" x2="403" y2="179" stroke="#6a1b9a" stroke-width="2.2" marker-end="url(#a6a1b9a)"/>
+<rect x="414" y="262" width="220" height="34" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<circle cx="432" cy="279" r="12" fill="#6a1b9a"/>
+<text x="432" y="284" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff" xml:space="preserve">จ</text>
+<text x="451" y="284" font-size="12.5" font-weight="700" text-anchor="start" fill="#6a1b9a" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">def reset_tap()</tspan></text>
+<line x1="414" y1="279" x2="403" y2="279" stroke="#6a1b9a" stroke-width="2.2" marker-end="url(#a6a1b9a)"/>
+<rect x="414" y="312" width="220" height="34" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<circle cx="432" cy="329" r="12" fill="#6a1b9a"/>
+<text x="432" y="334" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff" xml:space="preserve">ค</text>
+<text x="451" y="334" font-size="12.5" font-weight="700" text-anchor="start" fill="#6a1b9a" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">show(reset_btn, …)</tspan></text>
+<line x1="414" y1="329" x2="403" y2="329" stroke="#6a1b9a" stroke-width="2.2" marker-end="url(#a6a1b9a)"/>
+<rect x="414" y="362" width="220" height="34" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<circle cx="432" cy="379" r="12" fill="#6a1b9a"/>
+<text x="432" y="384" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff" xml:space="preserve">ง</text>
+<text x="451" y="384" font-size="12.5" font-weight="700" text-anchor="start" fill="#6a1b9a" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">reset_btn.id()</tspan></text>
+<line x1="414" y1="379" x2="403" y2="379" stroke="#6a1b9a" stroke-width="2.2" marker-end="url(#a6a1b9a)"/>
+</svg>

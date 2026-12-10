@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" font-family="'IBM Plex Sans Thai','Sarabun','Noto Sans Thai',system-ui,sans-serif" role="img" aria-label="ค่า pot เดียว ไป 2 ทาง read_all บรรทัด 114 v pot 0-100 ทางหนึ่ง จอบอร์ด pot_l สร้าง 177 เขียน 239 อีกทาง contract บรรทัด 39 คีย์ pot ไปหัวข้อ esi/eva1/state บรรทัด 46 ไป Scene ชิ้น Eva คีย์ pot ชื่อคีย์กำหนดที่เดียว"><defs><marker id="ah" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="14.4" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker></defs>
+<rect width="640" height="440" fill="#ffffff"/>
+<text x="16" y="30" font-size="20" font-weight="700" fill="#1b2638" text-anchor="start" xml:space="preserve">ค่า pot เดียว ไป 2 ทาง</text>
+<rect x="170" y="46" width="300" height="66" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2"/>
+<text x="186" y="74" font-size="18" font-weight="700" fill="#1d4f86" text-anchor="start" xml:space="preserve">read_all() · 114</text>
+<text x="186" y="100" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1d4f86" text-anchor="start" xml:space="preserve">v["pot"] = 0–100</text>
+<rect x="16" y="170" width="280" height="66" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2"/>
+<text x="32" y="198" font-size="18" font-weight="700" fill="#1d4f86" text-anchor="start" xml:space="preserve">จอบอร์ด: pot_l</text>
+<text x="32" y="224" font-size="18" fill="#1d4f86" text-anchor="start" xml:space="preserve">สร้าง 177 · เขียน 239</text>
+<rect x="344" y="170" width="280" height="66" rx="10" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2"/>
+<text x="360" y="198" font-size="18" font-weight="700" fill="#74470c" text-anchor="start" xml:space="preserve">contract() · 39</text>
+<text x="360" y="224" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#74470c" text-anchor="start" xml:space="preserve">"pot": v["pot"]</text>
+<rect x="344" y="274" width="280" height="52" rx="10" fill="#e2f6f3" stroke="#1f9c89" stroke-width="2"/>
+<text x="360" y="306" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#135c51" text-anchor="start" xml:space="preserve">esi/eva1/state · 46</text>
+<rect x="344" y="362" width="280" height="52" rx="10" fill="#efeafc" stroke="#7a5fd0" stroke-width="2"/>
+<text x="360" y="394" font-size="18" font-weight="700" fill="#46318f" text-anchor="start" xml:space="preserve">Scene: ชิ้น Eva คีย์ pot</text>
+<line x1="250" y1="112" x2="170" y2="168" stroke="#5b6b82" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="390" y1="112" x2="470" y2="168" stroke="#5b6b82" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="484" y1="236" x2="484" y2="272" stroke="#5b6b82" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="484" y1="326" x2="484" y2="360" stroke="#5b6b82" stroke-width="3" marker-end="url(#ah)"/>
+<text x="16" y="290" font-size="16" fill="#5b6b82" text-anchor="start" xml:space="preserve">ชื่อคีย์กำหนดที่เดียว:</text>
+<text x="16" y="314" font-size="16" fill="#5b6b82" text-anchor="start" xml:space="preserve">contract() "แก้ที่นี่ที่เดียว" (28)</text>
+<text x="16" y="350" font-size="16" fill="#5b6b82" text-anchor="start" xml:space="preserve">Scene รู้แค่ หัวข้อ + ชื่อคีย์</text>
+<text x="16" y="374" font-size="16" fill="#5b6b82" text-anchor="start" xml:space="preserve">ไม่รู้ชื่อตัวแปรในโค้ด</text>
+</svg>

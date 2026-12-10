@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 372" width="640" height="372" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" role="img" aria-label="ทางเข้า listen 457 take 362 plc_poll 595 ตัดสิน on_ 489-575 active 684 alarms 692 ทางออก mqtt.publish send 737 auto_send 749 VFD 45 Hz 529-530 กันด้วย SEND order_tap 779 report_self 335 ไม่กัน สวิตช์ SEND ในชั้นตั้งค่าใต้ CLIENT"><defs><marker id="a6a1b9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker><marker id="ae69100" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e69100"/></marker></defs>
+<rect width="640" height="372" fill="#ffffff"/>
+<text x="16" y="26" font-size="18" font-weight="700" text-anchor="start" fill="#263238" xml:space="preserve">รู้ทางออกก่อนแก้: Change 0 กัน 3 ทางด้วยสวิตช์เดียว</text>
+<rect x="190" y="40" width="260" height="50" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+<text x="320" y="62" font-size="15" font-weight="700" text-anchor="middle" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif">ตั้งค่า</tspan><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">: SEND = True / False</tspan></text>
+<text x="320" y="82" font-size="12" text-anchor="middle" fill="#546e7a" xml:space="preserve">Change 0 เพิ่มใต้ CLIENT (บรรทัด 66)</text>
+<rect x="10" y="116" width="170" height="200" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="95.0" y="142" font-size="15" font-weight="700" text-anchor="middle" fill="#263238" xml:space="preserve">ทางเข้า</text>
+<text x="24" y="178" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">listen() 457</tspan></text>
+<text x="24" y="212" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">take() 362</tspan></text>
+<text x="24" y="246" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">plc_poll() 595</tspan></text>
+<rect x="196" y="116" width="170" height="200" rx="10" fill="#fff8e1" stroke="#e69100" stroke-width="2"/>
+<text x="281.0" y="142" font-size="15" font-weight="700" text-anchor="middle" fill="#263238" xml:space="preserve">ตัดสิน</text>
+<text x="210" y="178" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">on_…() 489-575</tspan></text>
+<text x="210" y="212" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">active() 684</tspan></text>
+<text x="210" y="246" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">alarms() 692</tspan></text>
+<line x1="180" y1="216" x2="194" y2="216" stroke="#e69100" stroke-width="2.2" marker-end="url(#ae69100)"/>
+<line x1="366" y1="216" x2="380" y2="216" stroke="#6a1b9a" stroke-width="2.2" marker-end="url(#a6a1b9a)"/>
+<rect x="382" y="116" width="248" height="200" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<text x="506" y="142" font-size="15" font-weight="700" text-anchor="middle" fill="#263238" xml:space="preserve">ทางออกไป broker</text>
+<text x="394" y="175" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">send() 737 </tspan><tspan font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif">สถานะ</tspan></text>
+<rect x="566" y="160" width="54" height="22" rx="6" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="593" y="176" font-size="12" font-weight="700" text-anchor="middle" fill="#c62828" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">SEND</tspan></text>
+<text x="394" y="205" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">auto_send() 749</tspan></text>
+<rect x="566" y="190" width="54" height="22" rx="6" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="593" y="206" font-size="12" font-weight="700" text-anchor="middle" fill="#c62828" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">SEND</tspan></text>
+<text x="394" y="235" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">VFD 45 Hz 529-530</tspan></text>
+<rect x="566" y="220" width="54" height="22" rx="6" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="593" y="236" font-size="12" font-weight="700" text-anchor="middle" fill="#c62828" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">SEND</tspan></text>
+<text x="394" y="265" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">order_tap() 779</tspan></text>
+<text x="593" y="266" font-size="12" text-anchor="middle" fill="#546e7a" xml:space="preserve">ไม่กัน</text>
+<text x="394" y="295" font-size="13" text-anchor="start" fill="#263238" xml:space="preserve"><tspan font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace">report_self() 335</tspan></text>
+<text x="593" y="296" font-size="12" text-anchor="middle" fill="#546e7a" xml:space="preserve">ไม่กัน</text>
+<polyline points="450,65 612,65 612,157" fill="none" stroke="#c62828" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ac62828)"/>
+<text x="320" y="344" font-size="14" text-anchor="middle" fill="#546e7a" xml:space="preserve">SEND = False: reTerminal ยังรับค่าและเตือนบนจอ</text>
+<text x="320" y="364" font-size="14" text-anchor="middle" fill="#546e7a" xml:space="preserve">แต่ไม่ส่งในนามส่วนเครื่องจักร</text>
+</svg>

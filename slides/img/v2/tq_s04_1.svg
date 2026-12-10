@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 436" width="640" height="436" font-family="'IBM Plex Sans Thai','Sarabun','Noto Sans Thai',system-ui,sans-serif" role="img" aria-label="งานปรับแต่ละงานแก้คนละชั้นของ app.py งาน 1 สี ACC บรรทัด 105 ในชั้นตั้งค่า และป้ายบรรทัด 151 ในชั้นสร้างจอ งาน 2 take_more ในชั้นฟังก์ชัน งาน 3 ฟังก์ชันใหม่ cap_ack ในชั้นฟังก์ชัน และเรียก cap_ack หนึ่งบรรทัดในลูปหลัก"><defs><marker id="ah" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="14.4" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker></defs>
+<rect width="640" height="436" fill="#ffffff"/>
+<text x="16" y="30" font-size="20" font-weight="700" fill="#1b2638" text-anchor="start" xml:space="preserve">งานปรับแต่ละงาน แก้คนละชั้น</text>
+<rect x="16" y="48" width="300" height="40" rx="10" fill="#efeafc" stroke="#7a5fd0" stroke-width="2"/>
+<text x="30" y="75" font-size="18" font-weight="700" fill="#46318f" text-anchor="start" xml:space="preserve">5 บรรทัดจาก Scene</text>
+<text x="304" y="75" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#46318f" text-anchor="end" xml:space="preserve">1–6</text>
+<rect x="16" y="98" width="300" height="40" rx="10" fill="#eef2f7" stroke="#9aa8bc" stroke-width="2"/>
+<text x="30" y="125" font-size="18" font-weight="700" fill="#1b2638" text-anchor="start" xml:space="preserve">ตั้งค่า หัวข้อ สี</text>
+<text x="304" y="125" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="end" xml:space="preserve">7–131</text>
+<rect x="16" y="148" width="300" height="40" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2"/>
+<text x="30" y="175" font-size="18" font-weight="700" fill="#1d4f86" text-anchor="start" xml:space="preserve">สร้างจอครั้งเดียว</text>
+<text x="304" y="175" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1d4f86" text-anchor="end" xml:space="preserve">133–183</text>
+<rect x="16" y="198" width="300" height="40" rx="10" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2"/>
+<text x="30" y="225" font-size="18" font-weight="700" fill="#74470c" text-anchor="start" xml:space="preserve">กล่องค่า V L</text>
+<text x="304" y="225" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#74470c" text-anchor="end" xml:space="preserve">185–202</text>
+<rect x="16" y="248" width="300" height="96" rx="10" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="2"/>
+<text x="30" y="275" font-size="18" font-weight="700" fill="#225c37" text-anchor="start" xml:space="preserve">ฟังก์ชัน</text>
+<text x="304" y="275" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#225c37" text-anchor="end" xml:space="preserve">205–718</text>
+<rect x="16" y="354" width="300" height="40" rx="10" fill="#e2f6f3" stroke="#1f9c89" stroke-width="2"/>
+<text x="30" y="381" font-size="18" font-weight="700" fill="#135c51" text-anchor="start" xml:space="preserve">ลูปหลัก</text>
+<text x="304" y="381" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#135c51" text-anchor="end" xml:space="preserve">721–745</text>
+<rect x="384" y="98" width="240" height="40" rx="20" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2"/>
+<text x="400" y="125" font-size="18" font-weight="700" fill="#74470c" text-anchor="start" xml:space="preserve">งาน 1: สี ACC 105</text>
+<line x1="382" y1="118" x2="318" y2="118" stroke="#5b6b82" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="384" y="148" width="240" height="40" rx="20" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2"/>
+<text x="400" y="175" font-size="18" font-weight="700" fill="#74470c" text-anchor="start" xml:space="preserve">งาน 1: ป้าย 151</text>
+<line x1="382" y1="168" x2="318" y2="168" stroke="#5b6b82" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="384" y="252" width="240" height="40" rx="20" fill="#fdecea" stroke="#c84b47" stroke-width="2"/>
+<text x="400" y="279" font-size="18" font-weight="700" fill="#8a2c29" text-anchor="start" xml:space="preserve">งาน 2: take_more()</text>
+<line x1="382" y1="272" x2="318" y2="272" stroke="#5b6b82" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="384" y="300" width="240" height="40" rx="20" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2"/>
+<text x="400" y="327" font-size="18" font-weight="700" fill="#1d4f86" text-anchor="start" xml:space="preserve">งาน 3: cap_ack() ใหม่</text>
+<line x1="382" y1="320" x2="318" y2="320" stroke="#5b6b82" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="384" y="354" width="240" height="40" rx="20" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2"/>
+<text x="400" y="381" font-size="18" font-weight="700" fill="#1d4f86" text-anchor="start" xml:space="preserve">งาน 3: เรียก cap_ack()</text>
+<line x1="382" y1="374" x2="318" y2="374" stroke="#5b6b82" stroke-width="3" marker-end="url(#ah)"/>
+<text x="16" y="424" font-size="16" fill="#5b6b82" text-anchor="start" xml:space="preserve">ไฟล์ต้นฉบับ · งาน 1 ทางโค้ด (ไม่ผ่าน Studio)</text>
+</svg>

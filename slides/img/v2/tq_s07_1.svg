@@ -1,0 +1,36 @@
+<svg width="1000" height="420" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="สามงานปรับอยู่คนละส่วนของ app.py งาน 1 แก้ y ของสองภาพในส่วนชิ้นจาก HMI Studio บรรทัด 928 ถึง 929 งาน 2 แก้ฟังก์ชัน on_night_round บรรทัด 559 ถึง 563 ในส่วนฟังก์ชัน งาน 3 เพิ่มฟังก์ชัน cap_ack เหนือ def doors บรรทัด 693 และเรียก cap_ack หนึ่งบรรทัดในลูปหลักใต้บรรทัด 964">
+<rect x="0" y="0" width="1000" height="420" fill="#fff"/>
+<rect x="8" y="8" width="430" height="56" rx="12" fill="#eef2f7" stroke="#9aa8bc" stroke-width="3"/>
+<text x="24" y="43" font-size="19" font-weight="700" fill="#1b2638">1 หัวไฟล์ ค่าตั้ง ชื่อหัวข้อ</text>
+<text x="426" y="43" font-size="16" text-anchor="end" fill="#46556b">1–135</text>
+<rect x="8" y="76" width="430" height="56" rx="12" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="3"/>
+<text x="24" y="111" font-size="19" font-weight="700" fill="#1d4f86">2 สร้างจอครั้งเดียว</text>
+<text x="426" y="111" font-size="16" text-anchor="end" fill="#46556b">137–214</text>
+<rect x="8" y="144" width="430" height="56" rx="12" fill="#eef2f7" stroke="#9aa8bc" stroke-width="3"/>
+<text x="24" y="179" font-size="19" font-weight="700" fill="#1b2638">3 ค่าที่จำ V L AK</text>
+<text x="426" y="179" font-size="16" text-anchor="end" fill="#46556b">216–244</text>
+<rect x="8" y="212" width="430" height="72" rx="12" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="3"/>
+<text x="24" y="242" font-size="19" font-weight="700" fill="#225c37">4 ฟังก์ชัน รับ กฎ ส่ง วาด</text>
+<text x="24" y="270" font-size="16" fill="#46556b">on_night_round() · ack() · doors()</text>
+<text x="426" y="242" font-size="16" text-anchor="end" fill="#46556b">247–915</text>
+<rect x="8" y="296" width="430" height="56" rx="12" fill="#efeafc" stroke="#7a5fd0" stroke-width="3"/>
+<text x="24" y="331" font-size="19" font-weight="700" fill="#46318f">5 ชิ้นจาก HMI Studio &gt;&gt;&gt; … &lt;&lt;&lt;</text>
+<text x="426" y="331" font-size="16" text-anchor="end" fill="#46556b">922–957</text>
+<rect x="8" y="364" width="430" height="48" rx="12" fill="#e2f6f3" stroke="#1f9c89" stroke-width="3"/>
+<text x="24" y="395" font-size="19" font-weight="700" fill="#135c51">6 ลูปหลัก ↻</text>
+<text x="426" y="395" font-size="16" text-anchor="end" fill="#46556b">958–976</text>
+<rect x="530" y="160" width="462" height="48" rx="10" fill="#5e35b1"/>
+<text x="546" y="191" font-size="18" font-weight="700" fill="#fff">งาน 2 · แก้ on_night_round() 559–563</text>
+<path d="M528 184 L444 240" stroke="#5e35b1" stroke-width="4"/><path d="M440 243 l14 -2 -6 -10z" fill="#5e35b1"/>
+<rect x="530" y="222" width="462" height="48" rx="10" fill="#1aa39a"/>
+<text x="546" y="253" font-size="18" font-weight="700" fill="#fff">งาน 3 · เพิ่ม cap_ack() เหนือ def doors() 693</text>
+<path d="M528 246 L444 258" stroke="#1aa39a" stroke-width="4"/><path d="M440 259 l12 -7 1 11z" fill="#1aa39a"/>
+<rect x="530" y="300" width="462" height="48" rx="10" fill="#124e78"/>
+<text x="546" y="331" font-size="18" font-weight="700" fill="#fff">งาน 1 · y ของสองภาพ 928–929 ผ่าน Studio</text>
+<path d="M528 324 H448" stroke="#124e78" stroke-width="4"/><path d="M442 324 l12 -7 0 14z" fill="#124e78"/>
+<rect x="530" y="364" width="462" height="48" rx="10" fill="#1aa39a"/>
+<text x="546" y="395" font-size="18" font-weight="700" fill="#fff">งาน 3 · เรียก cap_ack() 1 บรรทัด ใต้ 964</text>
+<path d="M528 388 H448" stroke="#1aa39a" stroke-width="4"/><path d="M442 388 l12 -7 0 14z" fill="#1aa39a"/>
+<text x="530" y="40" font-size="17" fill="#46556b">เลขบรรทัดของต้นฉบับ (ไฟล์คุณลบ 1)</text>
+<text x="530" y="70" font-size="17" fill="#46556b">หนึ่งงาน แก้ส่วนเดียว + ลูปหลักไม่เกิน 1 บรรทัด</text>
+</svg>
