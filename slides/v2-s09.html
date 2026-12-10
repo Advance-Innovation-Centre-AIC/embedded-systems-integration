@@ -52,7 +52,7 @@
 <li><span><b>จอ reTerminal</b> มุมล่างซ้ายต้องขึ้น <b>LIVE  BENTO Scene  machine_control/</b></span></li>
 <li><span><b>Eva</b>: ถ้าไม่แน่ใจว่าต่ออยู่ จับคู่ใหม่เลย ทางนั้นจบด้วย <code>[MQTT] Connected … as 'bento-eva-board'</code> ใน TERMINAL</span></li>
 </ol>
-<div class="no">ยังไม่ได้ลองว่าการจับคู่อยู่รอดหลังปิด Scene หรือข้ามสัปดาห์ ถ้าบอร์ดไม่ขึ้น LIVE จับคู่ใหม่ หรือเรียกโค้ช</div>
+<div class="no">ลองแล้ว: ปิด Scene แล้วเปิดใหม่ การจับคู่ยังอยู่ บอร์ดขึ้น LIVE เหมือนเดิม · ข้ามสัปดาห์ยังไม่ได้ลอง ถ้าบอร์ดไม่ขึ้น LIVE จับคู่ใหม่ หรือเรียกโค้ช</div>
 </div><div>
 <div class="goal"><b>ทางจับคู่ใหม่ (ทำตามคาบ 8 ทุกคลิก)</b><br /><b>Eva</b> (ขั้น 3-7): TERMINAL พิมพ์ <code>print(6*7)</code> ต้องขึ้น <code>42</code> ถ้าไม่ขึ้น Program to Device <code>print("ready")</code> › <b>Replace</b> · จับคู่ใน TERMINAL · Examples › <b>All</b> › Open in Python › วาง 5 บรรทัด › Program to Device<br /><b>reTerminal</b> (ขั้น 8-10): โปรแกรม 2 บรรทัด <code>import mqtt</code> / <code>print(mqtt.pair(…))</code> · กด รับเข้า ใน Scene · ลง Smart HMI อีกครั้ง</div>
 <div class="dt"><b>รอได้ อย่ากดซ้ำ:</b> หลังเปลี่ยนระบบ Program to Device ครั้งแรกอาจค้างที่ <b>Preparing device... 10%</b> ได้ถึง 6 นาที (จอยังขึ้น LOST) · รหัสใช้ได้ 10 นาที: กด <b>สร้างรหัส</b> แล้วกด Program to Device ทันที · ถ้า TERMINAL ขึ้น <code>PairError: unreachable</code> (reTerminal) หรือ <code>OSError: pair: …</code> (Eva) ให้กด <b>สร้างรหัสใหม่</b> (ฟอร์มจะกลับเป็น dk-01 / เซนเซอร์: กรอกชื่อ บทบาท และติ๊ก topic ใหม่) แล้วส่งใหม่</div>
@@ -371,7 +371,6 @@
 <li><span>ใต้ชื่อแผงอ่านบรรทัดเล็ก: ก่อนบอร์ดเขียนอะไร จะขึ้น <b>ยังไม่มีการเขียน</b> และ <b>บอร์ดอ่านได้อย่างเดียว</b></span></li>
 </ol>
 <div class="see"><b>ถ้าแผงว่าง</b> และแผงซ้ายขึ้น <b>ระบบนี้ไม่มี PLC หรือยังไม่ได้เปิดเซิร์ฟเวอร์ Modbus</b> ให้กลับไปขั้น 1 · ถ้ายังเห็นกล่องสีส้ม <b>Scene ปิดการเชื่อมต่อ Modbus</b> แปลว่าขั้น 3 ยังไม่เสร็จ</div>
-<div class="no">หลังโค้ชรับที่อยู่แล้ว ป้าย <b>บอร์ดอ่าน PLC เครื่องอัด PLC-PR</b> บนภาพระบบควรนับ <b>ครั้ง</b> เพิ่มขึ้น ข้อนี้ยังไม่ได้ลองบนบอร์ดจริง ถ้าตัวเลขไม่ขยับ เรียกโค้ช</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="19" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="44" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -380,7 +379,6 @@
 <p><span class="when">20 นาที</span></p>
 <h1 id="reterminal-%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99-input-0-7-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%99-coil-%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B9%80%E0%B8%AD%E0%B8%87">reTerminal อ่าน input 0-7 และเขียน coil ของตัวเอง</h1>
 <div class="lead">อ่านโค้ด 3 ฟังก์ชันก่อน แล้วแตะปุ่มบนจอ ดูค่าเปลี่ยนในแผงรีจิสเตอร์ของ Scene</div>
-<div class="no">สามหน้าต่อจากนี้ยังไม่ได้ลองบนบอร์ดจริง สิ่งที่ "ควรเห็น" มาจากโค้ดของโปรแกรม ถ้าบอร์ดไม่ขึ้นตามนี้ เรียกโค้ช</div>
 <div class="fig"><img src="img/v2/an_s09_poll_loop.svg" alt="แอนิเมชัน วงรอบ plc_poll หกขั้น ต่อ PLC ตรวจแผนที่ อ่าน input 0 ถึง 7 อ่าน coil 0 hpu_guard รอ 1 วินาที" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:330px;border-radius:12px" /></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="20" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="20" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="44" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -449,7 +447,6 @@
 <li><span>ปิดปั๊มก่อนทำภารกิจ: <b>Scene</b> แท็บ <b>สวิตช์</b> คลิกสวิตช์แถว 0 ให้เป็น 0</span></li>
 </ol>
 </div><div>
-<div class="no">ข้อนี้ยังไม่ได้ลองบนบอร์ดจริง ถ้าไม่ขึ้นตามนี้ เรียกโค้ช</div>
 <div class="dt">ถ้าขึ้น <b>PLC ไม่รับ code 1</b> โค้ชทำขั้น 4 · ถ้าขึ้น <b>ไม่มี PLC เครื่องอัด สั่งปั๊มไม่ได้</b> โค้ชทำขั้น 3 (หรือกลับไปขั้น 1-2 ถ้า <code>PLC_PORT</code> เป็น 0)</div>
 <div class="fig"><img src="img/v2/an_s09_coil_roundtrip.svg" alt="แอนิเมชัน ลำดับแตะเปิดปั๊ม HPU estop_ok เขียน coil 0 FC5 Scene สวิตช์แถว 0 เป็น 1 อ่านกลับภายใน 1 วินาที ปุ่มเปลี่ยนเป็น ปั๊ม HPU เดิน" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:300px" /></div>
 <div class="tip">ถ้าแตะแล้วไม่มีอะไรเปลี่ยน ข้ามหน้านี้ได้: ภารกิจหลักของวันนี้ (<code>safety_lockout</code>) ผ่านได้โดยบอร์ดไม่ต้องเขียน coil เลย</div>
@@ -490,7 +487,6 @@
 </div><div>
 <div class="dt"><b>เครื่องอัดยังล็อกอยู่หลังภารกิจจบ</b> (โปรแกรมพื้นฐานไม่เขียน coil 2) ทำภารกิจนี้เป็น <b>ข้อสุดท้าย</b> ของรอบ และก่อนเริ่มรอบถัดไป (ด่านออก หรือคาบ MCP) ทำหน้า <b>ปลดล็อกหลัง safety_lockout</b> ก่อน</div>
 <div class="tip">ถ้า Eva หลุดจาก Scene ก่อนภารกิจนี้ ภารกิจยังผ่านได้จาก reTerminal ตัวเดียว เพราะทั้งสองบอร์ดส่งชื่อ <code>bento-mc-basic</code></div>
-<div class="no">คำว่า <b>ล็อก !!</b> บนจอบอร์ดยังไม่ได้ลองบนบอร์ดจริง ถ้าภารกิจผ่านแต่จอไม่ขึ้นคำนี้ เรียกโค้ช</div>
 <div class="shot"><img src="img/v2/s09_W2_safety_lockout_pass.webp" alt="แผงภารกิจของ BENTO Scene OSSD ไม่ตรงกัน ต้องล็อกและเรียกช่าง 1 นาที 0 วินาที ×10 กรอบเขียว ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที บรรทัด ตรวจที่ ×10 ภารกิจนี้เขียนสำหรับ ×1 ผ่าน ที่ 0.1 วินาที safety_fault และสองแถว เฝ้าดู" style="max-height:220px" /></div>
 <div class="credit">กล่องผล <b>ผ่าน</b> ของ <code>safety_lockout</code> ที่ ×10</div>
 </div></div>
@@ -508,8 +504,7 @@
 </ol>
 <div class="fig"><img src="img/v2/dg_s09_unlock_sequence_W2.svg" alt="ผังปลดล็อก รีเซ็ตระบบ แถว 6 เป็น 0 ไหม ไม่ใช่หยุดเรียกช่าง แถว 7 เป็น 4 ไหม ไม่ใช่ข้าม สวิตช์แถว 2 คลิกครั้งเดียว แถว 7 ไม่ใช่ 4 ภาพจาก Scene Coil 2 เป็น 1 แล้วแถว 7 เป็น 0" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:200px" /></div>
 </div><div>
-<div class="tip">ลองแล้วโดยคลิกใน Scene (ไม่ใช่จากบอร์ด): หัวแผงขึ้น <b>เขียนล่าสุด Coil 2 = 1</b> แถว 6 = 0 และแถว 7 = <b>0</b> ตามภาพข้างล่าง ใน Scene ที่ไม่มีบอร์ดต่ออยู่ สวิตช์กลับเป็น 0 เองภายในครึ่งวินาที เมื่อมีบอร์ดต่อจริงค่านี้ยังไม่ได้ลอง</div>
-<div class="no">ข้อนี้ยังไม่ได้ลองด้วยนิ้วบนบอร์ดจริง ถ้าไม่ขึ้นตามนี้ เรียกโค้ช</div>
+<div class="tip">ลองแล้วโดยคลิกใน Scene (ไม่ใช่จากบอร์ด): หัวแผงขึ้น <b>เขียนล่าสุด Coil 2 = 1</b> แถว 6 = 0 และแถว 7 = <b>0</b> ตามภาพข้างล่าง ใน Scene ที่ไม่มีบอร์ดต่ออยู่ สวิตช์กลับเป็น 0 เองภายในครึ่งวินาที</div>
 <div class="shot"><img src="img/v2/s09_W2_unlock_coil2_written_state0.webp" alt="แผงรีจิสเตอร์ PLC ของ BENTO Scene หัวแผง เขียนล่าสุด Coil 2 = 1 แท็บ ค่าวัด แถว 6 OSSD disc 0 แถว 7 สถานะเครื่องอัด 0" style="max-height:190px" /></div>
 <div class="credit">ข้อ 4–5: หัวแผง <b>เขียนล่าสุด Coil 2 = 1</b> แถว 7 = 0</div>
 <div class="think">PLC ปลดล็อกเมื่อได้รีเซ็ต <b>และ</b> OSSD ตรงกันแล้วเท่านั้น กดรีเซ็ตใส่ระบบนิรภัยที่ยังเสียก็เท่ากับพยายามข้ามมัน ช่างในโรงงานจึงดูต้นเหตุก่อนกดรีเซ็ตเสมอ</div>
@@ -649,7 +644,6 @@
             reset_tap()
 </code></pre>
 <div class="src">ย่อหน้า 8 ช่องเหมือนบรรทัด <code>if e["type"] …</code> ข้างบน</div>
-<div class="no">ตำแหน่งปุ่ม <code>sy(120)</code> ยังไม่ได้ลองบนบอร์ดจริง ถ้าปุ่มทับป้ายบนภาพ ขยับ <code>sy(...)</code> แล้วบอกโค้ชว่าใช้ค่าไหน</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="34" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="34" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="44" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -694,13 +688,13 @@
 <td><b>ผ่าน</b> (coil 2 ไม่เคยเปิดขณะ input 6 = 1)</td>
 </tr>
 <tr>
-<td>รีเซ็ตระบบ แล้วแตะอีกครั้ง</td>
-<td><b>รีเซ็ตเตือนแล้ว</b> · ค่าวัดแถว 7 ไม่ใช่ 4</td>
+<td>รอกรอบเขียว <b>ผ่าน</b> › รีเซ็ตระบบ › แตะอีกครั้ง</td>
+<td>Scene หัวแผง <b>เขียนล่าสุด Coil 2 = 0</b> · ค่าวัดแถว 7 ไม่ใช่ 4</td>
 </tr>
 </tbody>
 </table>
 <div class="dt">ถ้า Scene ยังไม่รับที่อยู่ของ reTerminal ปุ่มจะขึ้น <b>ไม่มี PLC เครื่องอัด รีเซ็ตไม่ได้</b> และไม่เขียนอะไร ภารกิจยังต้อง <b>ผ่าน</b></div>
-<div class="no">ปุ่มนี้ยังไม่ได้ลองบนบอร์ดจริง ถ้าไม่ขึ้นตามตาราง เรียกโค้ช</div>
+<div class="tip">ลองแล้ว: ดูผลที่ Scene ไม่ใช่ที่จอ บรรทัดล่างของจอขึ้น <b>ส่งสถานะ #n แล้ว</b> แทน <b>รีเซ็ตเตือนแล้ว</b> ถ้า Scene ไม่ขึ้นตามตาราง เรียกโค้ช</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="35" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="35" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="44" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -805,8 +799,8 @@
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="41" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="41" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="44" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%97%E0%B8%B2%E0%B8%A2-oil_hot-%E0%B9%81%E0%B8%A5%E0%B8%B0-curtain_stop">ท้าทาย: <code>oil_hot</code> และ <code>curtain_stop</code></h2>
-<div class="tip"><b>ไม่ใช่ภารกิจที่ต้องผ่าน:</b> ทั้งสองข้อต้องให้บอร์ดเขียน coil 0 (ปั๊ม HPU) ก่อน ถ้า Scene ยังไม่รับที่อยู่ของ reTerminal (ขั้น 3 ต้องใช้รหัสลับของเจ้าของ) กด <b>เริ่ม</b> แล้วจะขึ้น <b>เริ่มไม่ได้</b> ทั้งคู่</div>
-<div class="no">หลังโค้ชทำขั้น 3-4 ทั้งสองข้อยังไม่ได้ลองบนบอร์ดจริง ถ้า Scene ยังขึ้น เริ่มไม่ได้ จดข้อความแล้วเรียกโค้ช</div>
+<div class="tip"><b>ไม่ใช่ภารกิจที่ต้องผ่าน:</b> ทั้งสองข้อต้องให้บอร์ดเขียน coil 0 (ปั๊ม HPU) ก่อน (<code>curtain_stop</code> ต้องเปิดสวิตช์ 1 ด้วย ลองแล้ว ปั๊มอย่างเดียวยังขึ้น เริ่มไม่ได้) ถ้า Scene ยังไม่รับที่อยู่ของ reTerminal (ขั้น 3 ต้องใช้รหัสลับของเจ้าของ) กด <b>เริ่ม</b> แล้วจะขึ้น <b>เริ่มไม่ได้</b> ทั้งคู่</div>
+<div class="no"><code>oil_hot</code> หลังเปิดปั๊มยังไม่ได้ลองเริ่มจริง ถ้า Scene ยังขึ้น เริ่มไม่ได้ จดข้อความแล้วเรียกโค้ช</div>
 <div class="fig"><img src="img/v2/dg_s09_challenge_preconditions.svg" alt="oil_hot ต้องให้ปั๊มเดินก่อน curtain_stop ต้องให้เครื่องอัดทำงานก่อน ถ้า reTerminal ยังเขียน coil 0 ไม่ได้ ทั้งสองเริ่มไม่ได้" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:62px" /></div>
 <table>
 <thead>
@@ -926,7 +920,7 @@
 </tr>
 </tbody>
 </table>
-<div class="src">ข้อความทุกบรรทัดมาจาก app.py บรรทัด 654-672 · ทางแก้ในตารางยังไม่ได้ลองบนบอร์ดจริง ถ้าแก้แล้วไม่หาย เรียกโค้ช</div>
+<div class="src">ข้อความทุกบรรทัดมาจาก app.py บรรทัด 654-672 · ลองแล้ว: PLC ไม่รับ code 1 · กล่อง Scene ปิดการเชื่อมต่อ Modbus · ปั๊ม HPU เดิน · แถวแรก (PLC_PORT = 0) ดูได้บน reTerminal เท่านั้น บน Emulator Scene เติมค่าให้เอง · แถวอื่นและทางแก้ยังไม่ได้ลอง ถ้าแก้แล้วไม่หาย เรียกโค้ช</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="44" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="44" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="44" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
