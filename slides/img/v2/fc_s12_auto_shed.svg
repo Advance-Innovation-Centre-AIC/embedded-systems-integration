@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 465" width="1420" height="465" font-family="'IBM Plex Sans Thai','Sarabun','Noto Sans Thai',system-ui,sans-serif" role="img" aria-label="auto_shed(): ลูปตัดโหลดเองเมื่อไร ลูปหลัก ทุก 50 ms auto_shed() SHED_AUTO เปิด และ PDU A เกิน 150 kW? on_pdu_overload() ตัดอยู่แล้ว หรือ ยังรอค่ากลับ? V[&quot;shed&quot;] · L[&quot;pk&quot;] ส่งตัดโหลด (ถ้ามีลิงก์) send_shed() → {&quot;shed&quot;: 1} จำว่ารอ shed = 1 wait_back(&quot;shed&quot;, 1) พัก แล้ววนใหม่ time.sleep_ms(LOOP_MS) รอบต่อ ๆ ไป: Scene ตอบ it/state  shed = 1 ค่ากลับตรง: เลิกรอ check_back() ไม่มีค่ากลับใน 35 วินาที เลิกรอ แล้วส่งใหม่ได้ WAIT_MS">
+<defs><marker id="ah" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12.8" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker></defs>
+<rect width="1420" height="465" fill="#ffffff"/>
+
+<g transform="translate(16,12)">
+<path d="M191.9,84.6 C213.6,84.6 237.1,84.6 260.7,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M589.3,84.6 C611.7,84.6 634.8,84.6 657.5,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M425.0,169.4 C425.0,186.8 425.0,204.2 425.0,218.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1007.7,84.6 C1030.5,84.6 1053.8,84.6 1076.2,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M738.5,124.0 C670.2,152.5 578.5,190.9 511.9,218.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1232.6,120.8 C1232.6,149.6 1232.6,189.9 1232.6,218.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1118.2,255.2 C970.8,255.2 715.0,255.2 558.8,255.2" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1232.6,291.5 C1232.6,310.5 1232.6,333.8 1232.6,352.9" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1101.9,389.2 C1043.1,389.2 975.1,389.2 922.2,389.2" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M354.8,218.8 C299.2,190.0 221.9,149.9 166.2,121.1" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="-0.0" y="48.6" width="191.7" height="72.0" rx="36.0" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="2.2"/>
+<text x="95.8" y="77.6" font-size="18" font-weight="600" fill="#225c37" text-anchor="middle" xml:space="preserve">ลูปหลัก ทุก 50 ms</text>
+<text x="95.8" y="101.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">auto_shed()</text>
+<polygon points="425.0,0.0 588.4,84.6 425.0,169.2 261.7,84.6" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="425.0" y="65.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">SHED_AUTO เปิด และ</text>
+<text x="425.0" y="89.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">PDU A เกิน 150 kW?</text>
+<text x="425.0" y="113.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">on_pdu_overload()</text>
+<polygon points="832.5,0.0 1006.7,84.6 832.5,169.2 658.4,84.6" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="832.5" y="65.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">ตัดอยู่แล้ว หรือ</text>
+<text x="832.5" y="89.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">ยังรอค่ากลับ?</text>
+<text x="832.5" y="113.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">V[&quot;shed&quot;] · L[&quot;pk&quot;]</text>
+<polygon points="1092.7,48.6 1388.5,48.6 1372.5,120.6 1076.7,120.6" fill="#efeafc" stroke="#7a5fd0" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1232.6" y="77.6" font-size="18" font-weight="600" fill="#46318f" text-anchor="middle" xml:space="preserve">ส่งตัดโหลด (ถ้ามีลิงก์)</text>
+<text x="1232.6" y="101.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">send_shed() → {&quot;shed&quot;: 1}</text>
+<rect x="1118.7" y="219.2" width="227.9" height="72.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="1232.6" y="248.2" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">จำว่ารอ shed = 1</text>
+<text x="1232.6" y="272.2" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">wait_back(&quot;shed&quot;, 1)</text>
+<rect x="291.5" y="219.2" width="267.1" height="72.0" rx="36.0" fill="#eef2f7" stroke="#5b6b82" stroke-width="2.2"/>
+<text x="425.0" y="248.2" font-size="18" font-weight="600" fill="#1b2638" text-anchor="middle" xml:space="preserve">พัก แล้ววนใหม่</text>
+<text x="425.0" y="272.2" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">time.sleep_ms(LOOP_MS)</text>
+<polygon points="1118.3,353.2 1362.9,353.2 1346.9,425.2 1102.3,425.2" fill="#efeafc" stroke="#7a5fd0" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1232.6" y="382.2" font-size="18" font-weight="600" fill="#46318f" text-anchor="middle" xml:space="preserve">รอบต่อ ๆ ไป: Scene ตอบ</text>
+<text x="1232.6" y="406.2" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">it/state  shed = 1</text>
+<rect x="743.2" y="353.2" width="178.7" height="72.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="832.5" y="382.2" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">ค่ากลับตรง: เลิกรอ</text>
+<text x="832.5" y="406.2" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">check_back()</text>
+<rect x="322.9" y="341.2" width="204.3" height="96.0" rx="10" fill="#ffffff" stroke="#9aa8bc" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="425.0" y="370.2" font-size="18" font-weight="600" fill="#5b6b82" text-anchor="middle" xml:space="preserve">ไม่มีค่ากลับใน 35 วินาที</text>
+<text x="425.0" y="394.2" font-size="18" font-weight="600" fill="#5b6b82" text-anchor="middle" xml:space="preserve">เลิกรอ แล้วส่งใหม่ได้</text>
+<text x="425.0" y="418.2" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">WAIT_MS</text>
+<rect x="595.6" y="71.6" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="609.8" y="89.6" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="403.1" y="171.2" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="425.0" y="189.2" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+<rect x="1006.3" y="71.6" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="1028.2" y="89.6" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+<rect x="656.4" y="139.4" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="670.6" y="157.4" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+</g>
+</svg>

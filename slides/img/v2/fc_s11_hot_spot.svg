@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1311 538" width="1311" height="538" font-family="'IBM Plex Sans Thai','Sarabun','Noto Sans Thai',system-ui,sans-serif" role="img" aria-label="จุดร้อนในห้องแร็ค: จอทำอะไรในหนึ่งรอบ ลูปหลัก วนทุก 50 ms while True: รับลมเข้าแร็ค 4 แถว dc/hall → take_values() แถวที่ร้อนสุด เกิน 27 C? on_hot_spot() ใส่ hot_spot ในรายการเตือน flags() → alarms() การ์ดบนจอขึ้น จุดร้อนในห้องแร็ค ! เช็กเรื่องอื่นต่อ on_chiller_trip() … รายการเตือนเปลี่ยน หรือครบ 30 วินาที? auto_send() ส่งสถานะไป Scene dc/gateway/status Scene ตรวจคำ hot_spot ใน 5 นาที วาดจอ แล้ววนใหม่ draw() · sleep_ms(LOOP_MS)">
+<defs><marker id="ah" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12.8" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker></defs>
+<rect width="1311" height="538" fill="#ffffff"/>
+
+<g transform="translate(16,12)">
+<path d="M259.4,84.6 C296.0,84.6 337.6,84.6 376.7,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M669.9,84.6 C693.4,84.6 717.5,84.6 740.5,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1001.0,84.6 C1024.1,84.6 1047.8,84.6 1070.0,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M870.8,169.7 C870.8,203.6 870.8,240.8 870.8,267.5" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1174.7,133.0 C1174.7,173.6 1174.7,230.7 1174.7,267.5" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1107.6,133.0 C1051.4,173.6 972.2,230.7 921.2,267.5" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M761.3,303.8 C733.0,303.8 702.0,303.8 672.0,303.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M523.3,388.6 C523.3,406.0 523.3,423.4 523.3,438.0" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M374.4,303.8 C351.8,303.8 328.4,303.8 305.7,303.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M641.0,474.4 C686.5,474.4 737.9,474.4 780.5,474.4" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M444.3,438.0 C381.7,409.2 294.6,369.1 232.0,340.3" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M152.7,267.6 C152.7,227.0 152.7,161.5 152.7,120.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="46.5" y="48.6" width="212.4" height="72.0" rx="36.0" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="2.2"/>
+<text x="152.7" y="77.6" font-size="18" font-weight="600" fill="#225c37" text-anchor="middle" xml:space="preserve">ลูปหลัก วนทุก 50 ms</text>
+<text x="152.7" y="101.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">while True:</text>
+<polygon points="393.0,48.6 669.6,48.6 653.6,120.6 377.0,120.6" fill="#efeafc" stroke="#7a5fd0" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="523.3" y="77.6" font-size="18" font-weight="600" fill="#46318f" text-anchor="middle" xml:space="preserve">รับลมเข้าแร็ค 4 แถว</text>
+<text x="523.3" y="101.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">dc/hall → take_values()</text>
+<polygon points="870.8,-0.0 1000.4,84.6 870.8,169.2 741.3,84.6" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="870.8" y="65.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">แถวที่ร้อนสุด</text>
+<text x="870.8" y="89.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">เกิน 27 C?</text>
+<text x="870.8" y="113.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">on_hot_spot()</text>
+<rect x="1070.4" y="36.6" width="208.7" height="96.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="1174.7" y="65.6" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">ใส่ hot_spot</text>
+<text x="1174.7" y="89.6" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">ในรายการเตือน</text>
+<text x="1174.7" y="113.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">flags() → alarms()</text>
+<rect x="1085.1" y="267.8" width="179.3" height="72.0" rx="10" fill="#ffffff" stroke="#9aa8bc" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1174.7" y="296.8" font-size="18" font-weight="600" fill="#5b6b82" text-anchor="middle" xml:space="preserve">การ์ดบนจอขึ้น</text>
+<text x="1174.7" y="320.8" font-size="18" font-weight="600" fill="#5b6b82" text-anchor="middle" xml:space="preserve">จุดร้อนในห้องแร็ค !</text>
+<rect x="761.7" y="267.8" width="218.3" height="72.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="870.8" y="296.8" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">เช็กเรื่องอื่นต่อ</text>
+<text x="870.8" y="320.8" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">on_chiller_trip() …</text>
+<polygon points="523.3,219.2 671.2,303.8 523.3,388.4 375.4,303.8" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="523.3" y="284.8" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">รายการเตือนเปลี่ยน</text>
+<text x="523.3" y="308.8" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">หรือครบ 30 วินาที?</text>
+<text x="523.3" y="332.8" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">auto_send()</text>
+<polygon points="421.8,438.4 640.9,438.4 624.9,510.4 405.8,510.4" fill="#efeafc" stroke="#7a5fd0" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="523.3" y="467.4" font-size="18" font-weight="600" fill="#46318f" text-anchor="middle" xml:space="preserve">ส่งสถานะไป Scene</text>
+<text x="523.3" y="491.4" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">dc/gateway/status</text>
+<rect x="780.8" y="438.4" width="180.1" height="72.0" rx="10" fill="#ffffff" stroke="#9aa8bc" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="870.8" y="467.4" font-size="18" font-weight="600" fill="#5b6b82" text-anchor="middle" xml:space="preserve">Scene ตรวจคำ</text>
+<text x="870.8" y="491.4" font-size="18" font-weight="600" fill="#5b6b82" text-anchor="middle" xml:space="preserve">hot_spot ใน 5 นาที</text>
+<rect x="-0.0" y="267.8" width="305.4" height="72.0" rx="36.0" fill="#eef2f7" stroke="#5b6b82" stroke-width="2.2"/>
+<text x="152.7" y="296.8" font-size="18" font-weight="600" fill="#1b2638" text-anchor="middle" xml:space="preserve">วาดจอ แล้ววนใหม่</text>
+<text x="152.7" y="320.8" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">draw() · sleep_ms(LOOP_MS)</text>
+<rect x="1007.6" y="71.6" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="1021.7" y="89.6" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="848.8" y="186.0" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="870.8" y="204.0" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+<rect x="509.2" y="390.4" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="523.3" y="408.4" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="331.8" y="290.8" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="353.8" y="308.8" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+</g>
+</svg>

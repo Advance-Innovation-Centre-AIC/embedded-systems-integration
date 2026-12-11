@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1323 538" width="1323" height="538" font-family="'IBM Plex Sans Thai','Sarabun','Noto Sans Thai',system-ui,sans-serif" role="img" aria-label="แตะ รับทราบ: เกิดอะไรตามลำดับ ลูปหลัก วนทุก 20 ms for e in ui.poll(): แตะปุ่ม รับทราบ? ack_btn.id() ตอนนี้ อันตราย หรือ จบ? ack() อันตราย → รับทราบแล้ว จบ → ปกติ S[&quot;st&quot;] = ACKED / NORMAL ต่อลิงก์ ฟังข้อความ อ่านผล AI ทุก 100 ms link() listen() poll_ai() ครบ 0.5 วินาที จากวาดครั้งก่อน? DRAW_MS วาดจอใหม่จากสถานะ draw(now) ปุ่มเลิกเป็นสีแดง ป้าย: รับทราบแล้ว ยังสูงอยู่ พัก แล้ววนใหม่ time.sleep_ms(LOOP_MS)">
+<defs><marker id="ah" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12.8" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker></defs>
+<rect width="1323" height="538" fill="#ffffff"/>
+
+<g transform="translate(16,12)">
+<path d="M252.8,84.6 C281.4,84.6 312.1,84.6 341.2,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M605.2,84.6 C635.2,84.6 666.8,84.6 696.3,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M530.4,121.0 C588.1,157.8 677.5,214.8 741.2,255.3" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M937.9,84.6 C966.0,84.6 996.0,84.6 1024.6,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M817.2,169.7 C817.2,198.8 817.2,230.3 817.2,255.5" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1083.0,133.0 C1026.4,169.3 949.2,219.0 892.6,255.4" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M679.3,303.8 C656.5,303.8 632.9,303.8 610.1,303.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M473.2,388.6 C473.2,406.0 473.2,423.4 473.2,438.0" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M336.5,303.8 C313.8,303.8 290.2,303.8 267.5,303.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M570.9,474.4 C610.6,474.4 656.9,474.4 698.5,474.4" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M400.8,438.0 C343.4,409.2 263.6,369.1 206.2,340.3" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M133.5,267.6 C133.5,227.0 133.5,161.5 133.5,120.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="14.4" y="48.6" width="238.3" height="72.0" rx="36.0" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="2.2"/>
+<text x="133.5" y="77.6" font-size="18" font-weight="600" fill="#225c37" text-anchor="middle" xml:space="preserve">ลูปหลัก วนทุก 20 ms</text>
+<text x="133.5" y="101.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">for e in ui.poll():</text>
+<polygon points="473.2,20.4 604.3,84.6 473.2,148.8 342.1,84.6" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="473.2" y="77.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">แตะปุ่ม รับทราบ?</text>
+<text x="473.2" y="101.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">ack_btn.id()</text>
+<polygon points="817.2,-0.0 937.4,84.6 817.2,169.2 697.0,84.6" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="817.2" y="65.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">ตอนนี้ อันตราย</text>
+<text x="817.2" y="89.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">หรือ จบ?</text>
+<text x="817.2" y="113.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">ack()</text>
+<rect x="1025.1" y="36.6" width="266.2" height="96.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="1158.2" y="65.6" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">อันตราย → รับทราบแล้ว</text>
+<text x="1158.2" y="89.6" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">จบ → ปกติ</text>
+<text x="1158.2" y="113.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">S[&quot;st&quot;] = ACKED / NORMAL</text>
+<rect x="679.3" y="255.8" width="275.8" height="96.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="817.2" y="284.8" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">ต่อลิงก์ ฟังข้อความ</text>
+<text x="817.2" y="308.8" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">อ่านผล AI ทุก 100 ms</text>
+<text x="817.2" y="332.8" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">link() listen() poll_ai()</text>
+<polygon points="473.2,219.2 609.3,303.8 473.2,388.4 337.1,303.8" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="473.2" y="284.8" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">ครบ 0.5 วินาที</text>
+<text x="473.2" y="308.8" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">จากวาดครั้งก่อน?</text>
+<text x="473.2" y="332.8" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">DRAW_MS</text>
+<rect x="375.9" y="438.4" width="194.7" height="72.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="473.2" y="467.4" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">วาดจอใหม่จากสถานะ</text>
+<text x="473.2" y="491.4" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">draw(now)</text>
+<rect x="698.9" y="438.4" width="236.6" height="72.0" rx="10" fill="#ffffff" stroke="#9aa8bc" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="817.2" y="467.4" font-size="18" font-weight="600" fill="#5b6b82" text-anchor="middle" xml:space="preserve">ปุ่มเลิกเป็นสีแดง</text>
+<text x="817.2" y="491.4" font-size="18" font-weight="600" fill="#5b6b82" text-anchor="middle" xml:space="preserve">ป้าย: รับทราบแล้ว ยังสูงอยู่</text>
+<rect x="-0.0" y="267.8" width="267.1" height="72.0" rx="36.0" fill="#eef2f7" stroke="#5b6b82" stroke-width="2.2"/>
+<text x="133.5" y="296.8" font-size="18" font-weight="600" fill="#1b2638" text-anchor="middle" xml:space="preserve">พัก แล้ววนใหม่</text>
+<text x="133.5" y="320.8" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">time.sleep_ms(LOOP_MS)</text>
+<rect x="618.4" y="71.6" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="632.6" y="89.6" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="571.7" y="148.3" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="593.6" y="166.3" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+<rect x="949.8" y="71.6" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="963.9" y="89.6" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="795.2" y="182.4" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="817.2" y="200.4" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+<rect x="459.1" y="390.4" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="473.2" y="408.4" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="293.8" y="290.8" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="315.8" y="308.8" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+</g>
+</svg>

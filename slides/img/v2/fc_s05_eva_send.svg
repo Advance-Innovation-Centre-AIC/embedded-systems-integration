@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1189 489" width="1189" height="489" font-family="'IBM Plex Sans Thai','Sarabun','Noto Sans Thai',system-ui,sans-serif" role="img" aria-label="Eva Kit ส่งค่าขึ้น Scene: ส่งเมื่อไร ลูปหลัก วนทุกรอบ while …: อ่านค่าทุกตัว แล้ววาดจอ v = read_all() warning = 1 เมื่อ ลูกบิดถึง 70 % pot &gt;= WARN_POT ต่อ broker อยู่ (หรือต่อใหม่ได้)? link_up warning เปลี่ยน หรือครบ 1 วินาที? SEND_MS = 1000 ทำ JSON สั้น แล้วส่ง PREFIX + &quot;eva1/state&quot; broker รับ: sent +1 ไม่รับ: lost +1 if mqtt.publish(…): จำ warning และ เวลาที่ส่งไว้ prev_warn, last_sent พัก 100 ms แล้ววนใหม่ time.sleep_ms(LOOP_MS)">
+<defs><marker id="ah" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12.8" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker></defs>
+<rect width="1189" height="489" fill="#ffffff"/>
+
+<g transform="translate(16,12)">
+<path d="M189.7,84.6 C212.0,84.6 236.0,84.6 258.8,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M367.6,120.7 C367.6,148.7 367.6,187.9 367.6,218.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M476.3,84.6 C500.9,84.6 527.3,84.6 552.6,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M806.4,84.6 C831.2,84.6 857.2,84.6 882.4,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M679.6,169.8 C679.6,186.6 679.6,203.7 679.6,218.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1020.1,169.8 C1020.1,191.3 1020.1,213.4 1020.1,231.0" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M946.6,124.0 C894.8,151.8 825.1,189.2 769.9,218.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1020.1,303.7 C1020.1,322.2 1020.1,344.9 1020.1,364.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M910.5,413.2 C873.3,413.2 831.6,413.2 794.0,413.2" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M679.6,365.0 C679.6,349.0 679.6,331.3 679.6,315.4" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M545.8,225.4 C437.0,191.5 286.2,144.4 189.6,114.2" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="0.0" y="48.6" width="189.2" height="72.0" rx="36.0" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="2.2"/>
+<text x="94.6" y="77.6" font-size="18" font-weight="600" fill="#225c37" text-anchor="middle" xml:space="preserve">ลูปหลัก วนทุกรอบ</text>
+<text x="94.6" y="101.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">while …:</text>
+<rect x="259.2" y="48.6" width="216.9" height="72.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="367.6" y="77.6" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">อ่านค่าทุกตัว แล้ววาดจอ</text>
+<text x="367.6" y="101.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">v = read_all()</text>
+<rect x="277.7" y="219.2" width="179.9" height="96.0" rx="10" fill="#ffffff" stroke="#9aa8bc" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="367.6" y="248.2" font-size="18" font-weight="600" fill="#5b6b82" text-anchor="middle" xml:space="preserve">warning = 1 เมื่อ</text>
+<text x="367.6" y="272.2" font-size="18" font-weight="600" fill="#5b6b82" text-anchor="middle" xml:space="preserve">ลูกบิดถึง 70 %</text>
+<text x="367.6" y="296.2" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">pot &gt;= WARN_POT</text>
+<polygon points="679.6,0.0 805.8,84.6 679.6,169.2 553.4,84.6" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="679.6" y="65.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">ต่อ broker อยู่</text>
+<text x="679.6" y="89.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">(หรือต่อใหม่ได้)?</text>
+<text x="679.6" y="113.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">link_up</text>
+<polygon points="1020.1,0.0 1157.1,84.6 1020.1,169.2 883.1,84.6" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1020.1" y="65.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">warning เปลี่ยน</text>
+<text x="1020.1" y="89.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">หรือครบ 1 วินาที?</text>
+<text x="1020.1" y="113.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">SEND_MS = 1000</text>
+<polygon points="899.4,231.2 1156.8,231.2 1140.8,303.2 883.4,303.2" fill="#efeafc" stroke="#7a5fd0" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1020.1" y="260.2" font-size="18" font-weight="600" fill="#46318f" text-anchor="middle" xml:space="preserve">ทำ JSON สั้น แล้วส่ง</text>
+<text x="1020.1" y="284.2" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">PREFIX + &quot;eva1/state&quot;</text>
+<rect x="911.0" y="365.2" width="218.3" height="96.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="1020.1" y="394.2" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">broker รับ: sent +1</text>
+<text x="1020.1" y="418.2" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">ไม่รับ: lost +1</text>
+<text x="1020.1" y="442.2" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">if mqtt.publish(…):</text>
+<rect x="565.7" y="365.2" width="227.9" height="96.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="679.6" y="394.2" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">จำ warning และ</text>
+<text x="679.6" y="418.2" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">เวลาที่ส่งไว้</text>
+<text x="679.6" y="442.2" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">prev_warn, last_sent</text>
+<rect x="546.1" y="219.2" width="267.1" height="96.0" rx="48.0" fill="#eef2f7" stroke="#5b6b82" stroke-width="2.2"/>
+<text x="679.6" y="248.2" font-size="18" font-weight="600" fill="#1b2638" text-anchor="middle" xml:space="preserve">พัก 100 ms</text>
+<text x="679.6" y="272.2" font-size="18" font-weight="600" fill="#1b2638" text-anchor="middle" xml:space="preserve">แล้ววนใหม่</text>
+<text x="679.6" y="296.2" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">time.sleep_ms(LOOP_MS)</text>
+<rect x="815.0" y="71.6" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="829.2" y="89.6" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="657.6" y="171.5" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="679.6" y="189.5" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+<rect x="1006.0" y="175.1" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="1020.1" y="193.1" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="871.6" y="139.4" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="893.6" y="157.4" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+</g>
+</svg>

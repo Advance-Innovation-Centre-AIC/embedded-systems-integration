@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1282 562" width="1282" height="562" font-family="'IBM Plex Sans Thai','Sarabun','Noto Sans Thai',system-ui,sans-serif" role="img" aria-label="แตะ เปิดปั๊ม HPU: โปรแกรมตรวจอะไรก่อนสั่ง แตะ เปิดปั๊ม HPU pump_start() ต่อ PLC เครื่องอัด ได้แล้ว? plc_real() ปั๊มเดินอยู่แล้ว? PL[&quot;pump&quot;] น้ำมันเกิน 69 C หรือเครื่องล็อก? hpu_oil() &gt; HPU_OFF จอ: ไม่มี PLC เครื่องอัด สั่งปั๊มไม่ได้ ไม่เปิดปั๊ม จอบอกเหตุผล say(...) ปุ่มหยุดฉุกเฉิน ปลดอยู่? estop_ok() เขียน coil 0 = 1 write_coil(0, True) จอ: สั่งเปิดปั๊ม HPU แล้ว say(...) ปุ่มขึ้น ปั๊ม HPU เดิน เมื่ออ่าน coil 0 กลับ plc_poll()">
+<defs><marker id="ah" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12.8" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker></defs>
+<rect width="1282" height="562" fill="#ffffff"/>
+
+<g transform="translate(16,12)">
+<path d="M181.6,84.6 C203.4,84.6 227.1,84.6 250.5,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M523.6,84.6 C546.3,84.6 569.6,84.6 591.9,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M387.1,169.7 C387.1,203.6 387.1,240.8 387.1,267.5" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M832.6,84.6 C854.4,84.6 877.5,84.6 900.5,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M712.3,149.2 C712.3,183.1 712.3,224.1 712.3,255.3" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M997.8,131.6 C937.3,168.1 853.7,218.5 792.6,255.3" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1075.8,169.7 C1075.8,185.8 1075.8,202.7 1075.8,218.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M960.8,303.8 C906.4,303.8 842.7,303.8 793.5,303.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1075.8,388.9 C1075.8,410.5 1075.8,432.6 1075.8,450.2" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1003.5,450.1 C943.0,419.7 856.5,376.3 793.6,344.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M948.1,486.4 C909.6,486.4 867.4,486.4 829.6,486.4" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M594.9,486.4 C556.1,486.4 513.7,486.4 477.3,486.4" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="-0.0" y="48.6" width="181.4" height="72.0" rx="36.0" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="2.2"/>
+<text x="90.7" y="77.6" font-size="18" font-weight="600" fill="#225c37" text-anchor="middle" xml:space="preserve">แตะ เปิดปั๊ม HPU</text>
+<text x="90.7" y="101.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">pump_start()</text>
+<polygon points="387.1,-0.0 522.8,84.6 387.1,169.2 251.3,84.6" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="387.1" y="65.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">ต่อ PLC เครื่องอัด</text>
+<text x="387.1" y="89.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">ได้แล้ว?</text>
+<text x="387.1" y="113.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">plc_real()</text>
+<polygon points="712.3,20.4 831.6,84.6 712.3,148.8 592.9,84.6" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="712.3" y="77.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">ปั๊มเดินอยู่แล้ว?</text>
+<text x="712.3" y="101.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">PL[&quot;pump&quot;]</text>
+<polygon points="1075.8,-0.0 1250.0,84.6 1075.8,169.2 901.6,84.6" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1075.8" y="65.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">น้ำมันเกิน 69 C</text>
+<text x="1075.8" y="89.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">หรือเครื่องล็อก?</text>
+<text x="1075.8" y="113.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">hpu_oil() &gt; HPU_OFF</text>
+<rect x="274.8" y="267.8" width="224.5" height="72.0" rx="36.0" fill="#eef2f7" stroke="#5b6b82" stroke-width="2.2"/>
+<text x="387.1" y="296.8" font-size="18" font-weight="600" fill="#1b2638" text-anchor="middle" xml:space="preserve">จอ: ไม่มี PLC เครื่องอัด</text>
+<text x="387.1" y="320.8" font-size="18" font-weight="600" fill="#1b2638" text-anchor="middle" xml:space="preserve">สั่งปั๊มไม่ได้</text>
+<rect x="631.5" y="255.8" width="161.7" height="96.0" rx="48.0" fill="#eef2f7" stroke="#5b6b82" stroke-width="2.2"/>
+<text x="712.3" y="284.8" font-size="18" font-weight="600" fill="#1b2638" text-anchor="middle" xml:space="preserve">ไม่เปิดปั๊ม</text>
+<text x="712.3" y="308.8" font-size="18" font-weight="600" fill="#1b2638" text-anchor="middle" xml:space="preserve">จอบอกเหตุผล</text>
+<text x="712.3" y="332.8" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">say(...)</text>
+<polygon points="1075.8,219.2 1190.0,303.8 1075.8,388.4 961.6,303.8" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1075.8" y="284.8" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">ปุ่มหยุดฉุกเฉิน</text>
+<text x="1075.8" y="308.8" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">ปลดอยู่?</text>
+<text x="1075.8" y="332.8" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">estop_ok()</text>
+<polygon points="964.7,450.4 1202.9,450.4 1186.9,522.4 948.7,522.4" fill="#efeafc" stroke="#7a5fd0" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1075.8" y="479.4" font-size="18" font-weight="600" fill="#46318f" text-anchor="middle" xml:space="preserve">เขียน coil 0 = 1</text>
+<text x="1075.8" y="503.4" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">write_coil(0, True)</text>
+<rect x="595.3" y="450.4" width="234.0" height="72.0" rx="36.0" fill="#eef2f7" stroke="#5b6b82" stroke-width="2.2"/>
+<text x="712.3" y="479.4" font-size="18" font-weight="600" fill="#1b2638" text-anchor="middle" xml:space="preserve">จอ: สั่งเปิดปั๊ม HPU แล้ว</text>
+<text x="712.3" y="503.4" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">say(...)</text>
+<rect x="297.3" y="438.4" width="179.7" height="96.0" rx="10" fill="#ffffff" stroke="#9aa8bc" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="387.1" y="467.4" font-size="18" font-weight="600" fill="#5b6b82" text-anchor="middle" xml:space="preserve">ปุ่มขึ้น ปั๊ม HPU เดิน</text>
+<text x="387.1" y="491.4" font-size="18" font-weight="600" fill="#5b6b82" text-anchor="middle" xml:space="preserve">เมื่ออ่าน coil 0 กลับ</text>
+<text x="387.1" y="515.4" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">plc_poll()</text>
+<rect x="529.9" y="71.6" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="544.1" y="89.6" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="365.1" y="186.0" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="387.1" y="204.0" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+<rect x="831.0" y="71.6" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="853.0" y="89.6" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+<rect x="698.1" y="168.0" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="712.3" y="186.0" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="922.1" y="155.7" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="936.3" y="173.7" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="1053.8" y="171.4" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="1075.8" y="189.4" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+<rect x="888.6" y="290.8" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="910.6" y="308.8" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+<rect x="1061.7" y="394.3" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="1075.8" y="412.3" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="886.3" y="405.5" width="108.4" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="940.5" y="423.5" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่รับ / ไม่ตอบ</text>
+<rect x="874.9" y="473.4" width="75.3" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="912.6" y="491.4" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ตอบปกติ</text>
+</g>
+</svg>

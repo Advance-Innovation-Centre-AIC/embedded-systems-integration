@@ -18,13 +18,13 @@
 <div class="budget"><span><b>5 นาที</b> ตรวจบอร์ด</span><span><b>20 นาที</b> Modbus</span><span><b>25 นาที</b> ตั้ง Scene</span><span><b>20 นาที</b> reTerminal อ่านเขียน</span><span><b>10 นาที</b> พัก</span><span><b>35 นาที</b> ภารกิจหลัก</span><span><b>15 นาที</b> MCP</span><span><b>40 นาที</b> งานปรับ</span><span><b>10 นาที</b> ด่านออก</span></div>
 <p>ต่อจากคาบ 8: สองบอร์ดต่อ ส่วนเครื่องจักรโรงงาน และรัน hmi-machine-control-scene-basic อยู่แล้ว</p>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="2" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="2" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B8%88%E0%B8%B8%E0%B8%94-%E0%B8%84%E0%B8%B2%E0%B8%9A-9-%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B8%88%E0%B8%B8%E0%B8%94%E0%B9%84%E0%B8%AB%E0%B8%99">แผนที่ต่อจุด: คาบ 9 ต่อจุดไหน</h2>
 <div class="fig"><img src="img/v2/map_s09.svg" alt="แผนที่ต่อจุด คาบ 9 PLC กับ reTerminal อีกทางนอกจาก MQTT" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:460px;border-radius:14px" /></div>
 <div class="goal"><b>วันนี้ต่อจุดนี้:</b> ค่าจากเครื่องอัด (OSSD ปั๊ม HPU) อยู่ใน <b>รีจิสเตอร์และ coil ของ PLC</b> → reTerminal ถามทาง <b>Modbus TCP</b> ทุก 1 วินาที ตรงไปที่ PLC ใน Scene ไม่ผ่านโบรกเกอร์ → จอ LVGL ขึ้นค่า · สถานะ "ล็อก" มาทาง MQTT <code>machine_control/press/state</code> → บอร์ดรายงาน <code>safety_fault</code> ใน <code>machine_control/gateway/status</code> → BENTO Scene ตัดสิน <code>safety_lockout</code> → ช่างที่ถูกเรียก</div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="3" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="3" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%97%E0%B8%B3%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%88%E0%B8%9A%E0%B8%84%E0%B8%B2%E0%B8%9A%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B9%84%E0%B8%A3">วันนี้ทำอะไร และจบคาบเมื่อไร</h2>
 <div class="cols"><div class="c55">
@@ -41,7 +41,7 @@
 <div class="tip">ลองบนบอร์ดจริงแล้ว: <code>safety_lockout</code> <b>ผ่าน ครบทุกข้อใน 1 นาที 0 วินาที</b> (×10 ตัวอย่างที่ยังไม่แก้) · เปิดเซิร์ฟเวอร์ Modbus ได้ · <code>oil_hot</code> <code>curtain_stop</code> ต้องให้บอร์ดเปิดปั๊มก่อน: โจทย์ท้าทาย</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="4" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="4" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%80%E0%B8%A3%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%84%E0%B8%B2%E0%B8%9A-%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%97%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%AA%E0%B8%AD%E0%B8%87%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B8%A2%E0%B8%B1%E0%B8%87%E0%B8%95%E0%B9%88%E0%B8%AD-scene-%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88-5-%E0%B8%99%E0%B8%B2%E0%B8%97%E0%B8%B5">เริ่มคาบ: ตรวจว่าทั้งสองบอร์ดยังต่อ Scene อยู่ (5 นาที)</h2>
 <div class="cols"><div>
@@ -59,7 +59,7 @@
 <div class="credit">ข้อ 3: จอจริง</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="5" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="5" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 
 <p><span class="when">20 นาที</span></p>
@@ -67,7 +67,7 @@
 <div class="lead">reTerminal ถาม PLC ตอบ ถามหนึ่งครั้ง ตอบหนึ่งครั้ง PLC ไม่เคยส่งมาเอง</div>
 <div class="flow"><b>client<br />reTerminal</b><i>→</i><b>คำขอ<br />อ่าน input 0-7</b><i>→</i><b>server<br />PLC ใน Scene</b><i>→</i><b>คำตอบ<br />8 ตัวเลข</b></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="6" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="6" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%96%E0%B8%B2%E0%B8%A1%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87-%E0%B8%95%E0%B8%AD%E0%B8%9A%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87-%E0%B9%83%E0%B8%84%E0%B8%A3%E0%B8%96%E0%B8%B2%E0%B8%A1-%E0%B9%83%E0%B8%84%E0%B8%A3%E0%B8%95%E0%B8%AD%E0%B8%9A">ถามหนึ่งครั้ง ตอบหนึ่งครั้ง: ใครถาม ใครตอบ</h2>
 <div class="fig">
@@ -97,7 +97,7 @@
 </div></div>
 <div class="credit">ตัวเลขเป็นตัวอย่าง (452 = 45.2 °C, 850 = 85.0 %) · พอร์ต: คัดลอกจากแผง ต่อบอร์ด ของเครื่องคุณ</div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="7" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="7" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%A3%E0%B8%B5%E0%B8%88%E0%B8%B4%E0%B8%AA%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%8A%E0%B8%99%E0%B8%B4%E0%B8%94-%E0%B8%99%E0%B8%B6%E0%B8%81%E0%B8%96%E0%B8%B6%E0%B8%87%E0%B9%81%E0%B8%9C%E0%B8%87%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%95%E0%B8%B9%E0%B9%89%E0%B8%84%E0%B8%A7%E0%B8%9A%E0%B8%84%E0%B8%B8%E0%B8%A1">รีจิสเตอร์สี่ชนิด: นึกถึงแผงหน้าตู้ควบคุม</h2>
 <div class="cards anim-in" style="gap:14px">
@@ -109,7 +109,7 @@
 <div class="tip">สี่ชนิด = <b>สี่ตารางแยกกัน</b> นับจาก 0 ใหม่ทุกตาราง: coil 0 (ปั๊ม) กับ input 0 (แรงดัน) เป็นคนละช่อง</div>
 <div class="credit">ตรงกับแผง รีจิสเตอร์ PLC ใน Scene 0.7.5</div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="8" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="8" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A3%E0%B8%B5%E0%B8%88%E0%B8%B4%E0%B8%AA%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%82%E0%B8%AD%E0%B8%87-plc-%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%AD%E0%B8%B1%E0%B8%94-%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B8%94%E0%B8%B4%E0%B8%9A%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%AB%E0%B8%99%E0%B9%88%E0%B8%A7%E0%B8%A2">แผนที่รีจิสเตอร์ของ PLC เครื่องอัด: ค่าดิบกับหน่วย</h2>
 <div class="cols"><div class="c55">
@@ -182,7 +182,7 @@
 <div class="credit">แถว 2 = <b>370</b> ป้าย HPU-1 ขึ้น <b>37.0 °C</b>: บอร์ดต้องหาร 10 เอง</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="9" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="9" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%83%E0%B8%84%E0%B8%A3%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87-coil-%E0%B9%84%E0%B8%AB%E0%B8%99-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B9%81%E0%B8%95%E0%B8%B0">ใครเป็นเจ้าของ coil ไหน และอะไรที่บอร์ดไม่มีวันแตะ</h2>
 <div class="fig">
@@ -207,7 +207,7 @@
 <div class="warn"><b>กติกา:</b> PLC ล็อกเมื่อไร จอต้องขึ้น "ล็อก !!" ไม่มีปุ่มไหนซ่อนหรือข้ามได้ · ปุ่มรีเซ็ตของงานปรับข้อ 2 <b>ต้องปฏิเสธ</b> ตราบที่ OSSD ยังไม่ตรงกัน</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="10" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="10" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87%E0%B9%83%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B8%87%E0%B8%B2%E0%B8%99-%E0%B9%81%E0%B8%95%E0%B9%88%E0%B8%A5%E0%B8%B0%E0%B8%8A%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B8%84%E0%B8%B7%E0%B8%AD%E0%B8%8A%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%84%E0%B8%AB%E0%B8%99%E0%B9%83%E0%B8%99-plc">ของจริงในโรงงาน: แต่ละชิ้นคือช่องไหนใน PLC</h2>
 <div class="duo" style="grid-template-columns:1fr 1fr 1fr 1fr;gap:12px">
@@ -218,7 +218,7 @@
 </div>
 <div style="display:flex;gap:14px;align-items:flex-start;margin-top:.4em"><div class="think" style="flex:1;margin:0">ม่านแสง (OSSD) ดูใน Scene: ป้าย <b>ม่านแสงนิรภัย LC-1</b> และแท็บ ค่าวัด แถว 6 <b>OSSD disc</b></div><figure style="margin:0;flex:0 0 50%;display:flex;gap:8px;align-items:flex-start"><img src="img/v2/s09_W2_rt_live_machine_control.webp" alt="จอ reTerminal ระบบส่วนเครื่องจักร ภาพเครื่องอัดกับม่านแสงและชุด HPU ปุ่ม เปิดปั๊ม HPU การ์ดแรงดันเครื่องอัด 0 bar การ์ดน้ำมัน HPU ปกติ 43.0 C มุมล่างซ้าย LIVE BENTO Scene machine_control/" style="max-height:200px;width:auto" /><figcaption style="font-size:.55em">จอ HMI ข้างเครื่อง = reTerminal: <b>เปิดปั๊ม HPU</b> = เขียน coil 0 · การ์ด <b>น้ำมัน HPU</b> = ชุด HPU</figcaption></figure></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="11" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="11" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%96%E0%B9%89%E0%B8%B2-plc-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A2%E0%B8%AD%E0%B8%A1-exception-code">ถ้า PLC ไม่ยอม: exception code</h2>
 <div class="cols"><div>
@@ -263,13 +263,13 @@
 <div class="think">"code 1" บอกช่างทันทีว่าแก้ที่สิทธิ์ ไม่ใช่สายหลุด</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="12" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="12" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B9%81%E0%B8%95%E0%B8%B0%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%9B%E0%B8%B1%E0%B9%8A%E0%B8%A1-%E0%B8%88%E0%B8%AD%E0%B8%9A%E0%B8%AD%E0%B8%81%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%87">เมื่อแตะเปิดปั๊ม จอบอกอะไรได้บ้าง</h2>
 <div class="fig"><img src="img/v2/dg_s09_exception_paths.svg" alt="คำขอเขียน coil 0 ห้าผล คำตอบปกติ สั่งเปิดปั๊ม HPU แล้ว exception 01 PLC ไม่รับ code 1 exception 02 PLC ไม่รับ code 2 ถูกปิดสายตั้งแต่ต่อ ไม่มี PLC เครื่องอัด สั่งปั๊มไม่ได้ สายหลุดระหว่างสั่ง PLC ไม่ตอบ ไม่ได้สั่ง" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:470px" /></div>
 <div class="credit">ข้อความจาก <code>pump_start()</code> ใน app.py</div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="13" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="13" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 
 <p><span class="when">25 นาที</span></p>
@@ -278,7 +278,7 @@
 <div class="flow"><b>ตั้งค่า › การเชื่อมต่อ<br />› ความปลอดภัย</b><i>→</i><b>เปิดเซิร์ฟเวอร์ Modbus<br />ของระบบนี้</b><i>→</i><b>คัดลอก 5 บรรทัดใหม่<br />ให้ reTerminal</b><i>→</i><b>อนุญาตที่อยู่นี้</b><i>→</i><b>ช่วงที่เขียนได้<br />0 ถึง 0</b></div>
 <div class="fig"><img src="img/v2/dg_s09_three_gates.svg" alt="สามประตู เปิดเซิร์ฟเวอร์ Modbus คุณทำ รับที่อยู่ของ reTerminal โค้ชทำ เปิดช่วงเขียนได้ coil 0 โค้ชทำ" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:300px;border-radius:12px" /></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="14" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="14" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99-1-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%80%E0%B8%8B%E0%B8%B4%E0%B8%A3%E0%B9%8C%E0%B8%9F%E0%B9%80%E0%B8%A7%E0%B8%AD%E0%B8%A3%E0%B9%8C-modbus-%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%99%E0%B8%B5%E0%B9%89">ขั้น 1: เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</h2>
 <div class="play"><div>
@@ -295,7 +295,7 @@
 <div class="see"><b>ควรเห็น:</b> แผงซ้าย <b>ต่อบอร์ด</b> ขึ้น <b>Unit ID 1</b> และ <code>PLC_PORT</code> ไม่ใช่ 0 · <b>เครื่องที่เชื่อมต่อได้</b> ยังขึ้น <b>ยังไม่มีเครื่องอื่นในรายการ (เฉพาะเครื่องนี้)</b></div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="15" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="15" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99-2-%E0%B8%84%E0%B8%B1%E0%B8%94%E0%B8%A5%E0%B8%AD%E0%B8%81-5-%E0%B8%9A%E0%B8%A3%E0%B8%A3%E0%B8%97%E0%B8%B1%E0%B8%94%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%A5%E0%B8%87%E0%B8%9A%E0%B8%99-reterminal-%E0%B8%AD%E0%B8%B5%E0%B8%81%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87">ขั้น 2: คัดลอก 5 บรรทัดใหม่ แล้วลงบน reTerminal อีกครั้ง</h2>
 <div class="cols"><div class="c60">
@@ -319,7 +319,7 @@
 <div class="credit">ภาพจากคาบ 8 · กล่องทึบ = PIN</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="16" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="16" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99-3-%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%8A%E0%B8%97%E0%B8%B3-%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B8%82%E0%B8%AD%E0%B8%87-reterminal">ขั้น 3 (โค้ชทำ): รับที่อยู่ของ reTerminal</h2>
 <div class="play"><div>
@@ -337,7 +337,7 @@
 <div class="see"><b>ควรเห็น:</b> <b>เครื่องที่เชื่อมต่อได้</b> มีที่อยู่ reTerminal · กล่องส้มหาย</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="17" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="17" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99-4-%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%8A%E0%B8%97%E0%B8%B3-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B9%84%E0%B8%94%E0%B9%89%E0%B9%80%E0%B8%89%E0%B8%9E%E0%B8%B2%E0%B8%B0-coil-%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87">ขั้น 4 (โค้ชทำ): เปิดให้เขียนได้เฉพาะ coil ที่บอร์ดเป็นเจ้าของ</h2>
 <div class="play"><div>
@@ -353,7 +353,7 @@
 <div class="dt">ช่วงนับที่อยู่ไม่แยกตาราง: holding 0 ก็เขียนได้ (ตัวอย่างไม่เขียน holding) · งานปรับข้อ 2 ค่อยเพิ่มช่วง <code>2</code></div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="18" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="18" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9D%E0%B8%B1%E0%B9%88%E0%B8%87-scene-%E0%B9%81%E0%B8%9C%E0%B8%87%E0%B8%A3%E0%B8%B5%E0%B8%88%E0%B8%B4%E0%B8%AA%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C-plc">ตรวจจากฝั่ง Scene: แผงรีจิสเตอร์ PLC</h2>
 <div class="play"><div>
@@ -369,7 +369,7 @@
 <div class="see"><b>แผงว่าง</b> + แผงซ้ายขึ้น <b>ระบบนี้ไม่มี PLC หรือยังไม่ได้เปิดเซิร์ฟเวอร์ Modbus</b> → ขั้น 1 · ยังมีกล่องส้ม <b>Scene ปิดการเชื่อมต่อ Modbus</b> → ขั้น 3 ยังไม่เสร็จ</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="19" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="19" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 
 <p><span class="when">20 นาที</span></p>
@@ -377,7 +377,7 @@
 <div class="lead">อ่านโค้ด 3 ฟังก์ชันก่อน แล้วแตะปุ่มบนจอ ดูค่าเปลี่ยนในแผงรีจิสเตอร์ของ Scene</div>
 <div class="fig"><img src="img/v2/an_s09_poll_loop.svg" alt="แอนิเมชัน วงรอบ plc_poll หกขั้น ต่อ PLC ตรวจแผนที่ อ่าน input 0 ถึง 7 อ่าน coil 0 hpu_guard รอ 1 วินาที" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:330px;border-radius:12px" /></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="20" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="20" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="20" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="20" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99-plc_poll-%E0%B8%96%E0%B8%B2%E0%B8%A1-plc-%E0%B8%97%E0%B8%B8%E0%B8%81-1-%E0%B8%A7%E0%B8%B4%E0%B8%99%E0%B8%B2%E0%B8%97%E0%B8%B5">อ่าน: <code>plc_poll()</code> ถาม PLC ทุก 1 วินาที</h2>
 <div class="cols"><div>
@@ -406,7 +406,13 @@
 <div class="tip"><b>ดูใน Scene:</b> ป้าย <b>บอร์ดอ่าน PLC เครื่องอัด PLC-PR</b> จำนวน <b>ครั้ง</b> ถ้า reTerminal ถามได้ ควรเพิ่มทุกวินาที</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="21" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="21" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
+<header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
+<h2 id="%E0%B8%9C%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B3%E0%B8%87%E0%B8%B2%E0%B8%99-%E0%B9%81%E0%B8%95%E0%B8%B0-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%9B%E0%B8%B1%E0%B9%8A%E0%B8%A1-hpu-%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%81%E0%B8%81%E0%B8%A3%E0%B8%A1%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B9%88%E0%B8%87">ผังการทำงาน: แตะ เปิดปั๊ม HPU แล้วโปรแกรมตรวจอะไรก่อนสั่ง</h2>
+<div class="fig"><img src="img/v2/fc_s09_pump_start.svg" alt="ผังการทำงานเมื่อแตะปุ่ม เปิดปั๊ม HPU บน reTerminal pump_start ถามว่าต่อ PLC เครื่องอัดได้แล้วไหม plc_real ถ้าไม่ใช่ จอขึ้น ไม่มี PLC เครื่องอัด สั่งปั๊มไม่ได้ ถ้าใช่ ถามว่าปั๊มเดินอยู่แล้วไหม ถ้าใช่ ไม่เปิดปั๊ม จอบอกเหตุผล ถ้าไม่ใช่ ถามว่าน้ำมันเกิน 69 C หรือเครื่องล็อกไหม ถ้าใช่ ไม่เปิดปั๊ม จอบอกเหตุผล ถ้าไม่ใช่ ถามว่าปุ่มหยุดฉุกเฉินปลดอยู่ไหม estop_ok ถ้าไม่ใช่ ไม่เปิดปั๊ม จอบอกเหตุผล ถ้าใช่ เขียน coil 0 เป็น 1 write_coil ถ้า PLC ไม่รับหรือไม่ตอบ จอบอกเหตุผล ถ้าตอบปกติ จอขึ้น สั่งเปิดปั๊ม HPU แล้ว และปุ่มขึ้น ปั๊ม HPU เดิน เมื่อ plc_poll อ่าน coil 0 กลับ" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:470px" /></div>
+<div class="think"><b>ไล่ลูกศรกับเพื่อน:</b> โค้ชยังไม่ได้รับที่อยู่ของ reTerminal (ขั้น 3) แล้วคุณแตะ <b>เปิดปั๊ม HPU</b> ลูกศรหยุดที่กล่องไหน จอขึ้นว่าอะไร</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="22" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99-pump_start-%E0%B9%81%E0%B8%A5%E0%B8%B0-hpu_guard-%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%99-coil-0">อ่าน: <code>pump_start()</code> และ <code>hpu_guard()</code> เขียน coil 0</h2>
 <div class="cols"><div>
@@ -431,7 +437,7 @@
 <div class="think">ก่อนสั่งปั๊ม โปรแกรมอ่าน estop_ok ก่อน ถ้าปุ่มหยุดฉุกเฉินถูกกดอยู่ ก็ไม่ส่งคำสั่งที่ PLC จะไม่ทำตามอยู่ดี และบอกคนบนจอว่าทำไม</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="22" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="23" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%95%E0%B8%B0-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%9B%E0%B8%B1%E0%B9%8A%E0%B8%A1-hpu-%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%94%E0%B8%B9%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%A5%E0%B8%B1%E0%B8%9A">ลองแตะ: เปิดปั๊ม HPU แล้วดูค่าอ่านกลับ</h2>
 <div class="cols"><div>
@@ -448,7 +454,7 @@
 <div class="tip">แตะแล้วไม่มีอะไรเปลี่ยน: ข้ามหน้านี้ได้ <code>safety_lockout</code> ผ่านได้โดยบอร์ดไม่เขียน coil</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="23" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="24" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 
 <p><span class="when">35 นาที</span></p>
@@ -457,7 +463,7 @@
 <div class="flow"><b>Scene<br />OSSD ไม่ตรงกัน</b><i>→</i><b>PLC<br />ล็อก (สถานะ 4)</b><i>→</i><b>บอร์ด<br />safety_fault</b><i>→</i><b>ห้าม<br />coil 2 ระหว่างเหตุ</b></div>
 <div class="fig"><img src="img/v2/an_s09_ossd_lockout.svg" alt="แอนิเมชัน safety_lockout Scene ทำให้ OSSD ไม่ตรงกัน แถว 6 เป็น 1 PLC ล็อกแถว 7 เป็น 4 บอร์ดรายงาน safety_fault ภายใน 3 วินาที ห้ามรีเซ็ต coil 2 ระหว่างเหตุ" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:300px;border-radius:12px" /></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="24" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="25" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="25" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="safety_lockout-%E0%B8%A5%E0%B9%87%E0%B8%AD%E0%B8%81%E0%B8%95%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99%E0%B9%80%E0%B8%AA%E0%B8%A1%E0%B8%AD-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%AB%E0%B9%89%E0%B8%B2%E0%B8%A1%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%95%E0%B8%97%E0%B8%B1%E0%B8%9A"><code>safety_lockout</code>: ล็อกต้องขึ้นเสมอ และห้ามรีเซ็ตทับ</h2>
 <div class="play"><div>
@@ -472,7 +478,7 @@
 </ol>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="25" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="25" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="26" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="26" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="safety_lockout-%E0%B8%9C%E0%B8%A5-%E0%B8%88%E0%B8%94%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3%E0%B8%A5%E0%B8%87%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%94"><code>safety_lockout</code> (ผล): จดอะไรลงสมุด</h2>
 <div class="cols"><div>
@@ -487,7 +493,7 @@
 <div class="credit">กล่องผล <b>ผ่าน</b> ที่ ×10</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="26" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="26" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="27" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="27" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%9B%E0%B8%A5%E0%B8%94%E0%B8%A5%E0%B9%87%E0%B8%AD%E0%B8%81%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87-safety_lockout-reset-coil-2-%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%A1%E0%B8%B5%E0%B8%A5%E0%B8%B3%E0%B8%94%E0%B8%B1%E0%B8%9A">ปลดล็อกหลัง <code>safety_lockout</code>: reset coil 2 แบบมีลำดับ</h2>
 <div class="cols"><div>
@@ -506,7 +512,7 @@
 <div class="think">PLC ปลดล็อกเมื่อได้รีเซ็ต <b>และ</b> OSSD ตรงกันแล้วเท่านั้น ช่างจึงดูต้นเหตุก่อนกดรีเซ็ตเสมอ</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="27" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="27" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="28" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 
 <p><span class="when">15 นาที</span></p>
@@ -515,7 +521,7 @@
 <div class="cols"><div class="c60"><div class="fig"><img src="img/v2/dg_s09_ai_reads_human_decides.svg" alt="AI agent ถามผ่าน MCP ของ Scene ด้วยเครื่องมืออ่าน AI เขียนค่าเองไม่ได้ถ้าคนไม่อนุมัติ คุณเทียบคำตอบกับแผงของ Scene แล้วตัดสิน" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:300px;border-radius:12px" /></div></div><div><div class="fig"><img src="img/v2/ph_scada_control_desk.webp" alt="ห้องควบคุมจริง จอ SCADA สี่จอบนโต๊ะผู้ควบคุม พร้อมสมุดจดค่าของกะ" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:230px;border-radius:10px" /></div>
 <div class="credit">ห้องควบคุมจริง: จอ SCADA สี่จอบนโต๊ะผู้ควบคุม ข้างสมุดจดค่าของกะ · ภาพ: Rsparks3 · CC0 · Wikimedia Commons</div></div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="28" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="29" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="mcp-%E0%B8%84%E0%B8%B7%E0%B8%AD%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3%E0%B9%84%E0%B8%94%E0%B9%89">MCP คืออะไร และระบบนี้ให้อ่านอะไรได้</h2>
 <div class="cols"><div>
@@ -526,7 +532,7 @@
 </div></div>
 <div class="credit">ระบบนี้ไม่ต้องอนุญาตเรื่องข้อมูลส่วนบุคคล แต่ทุกครั้งที่ AI ขอต่อ ยังต้องกด <b>อนุญาต</b></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="29" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="30" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="30" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%8A%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B9%89-ai-%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99-%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%96%E0%B8%B2%E0%B8%A1%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B3%E0%B8%96%E0%B8%B2%E0%B8%A1">เปิดช่องให้ AI อ่าน แล้วถามหนึ่งคำถาม</h2>
 <div class="fig"><img src="img/v2/dg_s09_mcp_switch_path.svg" alt="ทางไปสวิตช์ ตั้งค่า AI และ API ผู้ช่วย AI สวิตช์ ให้ AI อ่านข้อมูลจาก Scene สถานะ เปิดอยู่ รอ AI มาเชื่อมต่อ" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:142px" /></div>
@@ -545,7 +551,7 @@
 <div class="tip">ขึ้น <b>ย้าย BENTO Scene ไปไว้ในโฟลเดอร์ Applications ก่อน</b>: แจ้งโค้ช</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="30" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="30" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="31" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="31" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%84%E0%B8%B3%E0%B8%95%E0%B8%AD%E0%B8%9A%E0%B8%82%E0%B8%AD%E0%B8%87-ai-%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%95%E0%B8%A3%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%9A-scene-%E0%B9%80%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%B1%E0%B9%89%E0%B8%99">ตรวจคำตอบของ AI: เชื่อเมื่อตรงกับ Scene เท่านั้น</h2>
 <div class="cols"><div>
@@ -587,7 +593,7 @@
 <div class="tip">เลิกใช้: <b>ตัดการเชื่อมต่อ</b> › ปิดสวิตช์ <b>ให้ AI อ่านข้อมูลจาก Scene</b></div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="31" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="31" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="32" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="32" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 
 <p><span class="when">40 นาที</span></p>
@@ -599,7 +605,7 @@
 </div>
 <div class="fig"><img src="img/v2/dg_s09_three_tasks_links.svg" alt="งานปรับสามข้อบนเส้นต่อจุด งาน 1 จอ LVGL บน Eva งาน 2 reTerminal อ่าน input 6 แล้วเขียน coil 2 งาน 3 เตือน AI ของ Eva หายเองใน 10 นาที" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:330px;border-radius:12px" /></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="32" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="32" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="33" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="33" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%87%E0%B8%B2%E0%B8%99-1-%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%95%E0%B8%B2%E0%B9%83%E0%B8%99-hmi-studio-eva">งาน 1: หน้าตาใน HMI Studio (Eva)</h2>
 <div class="cols"><div>
@@ -617,7 +623,7 @@
 <div class="credit">ข้อ 1: <b>Open in HMI Studio</b> แถวล่างของการ์ด</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="33" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="33" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="34" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="34" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%87%E0%B8%B2%E0%B8%99-2-%E0%B8%9B%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%95%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A2%E0%B8%AD%E0%B8%A1%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%95%E0%B8%97%E0%B8%B1%E0%B8%9A%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%99%E0%B8%B4%E0%B8%A3%E0%B8%A0%E0%B8%B1%E0%B8%A2-reterminal-12">งาน 2: ปุ่มรีเซ็ตที่ไม่ยอมรีเซ็ตทับระบบนิรภัย (reTerminal) 1/2</h2>
 <div class="cols"><div>
@@ -640,7 +646,7 @@
 <div class="src">ย่อหน้า 8 ช่องเหมือนบรรทัด <code>if e["type"] …</code> ข้างบน</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="34" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="34" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="35" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="35" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%87%E0%B8%B2%E0%B8%99-2-%E0%B8%9F%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B9%8C%E0%B8%8A%E0%B8%B1%E0%B8%99-reset_tap-22">งาน 2: ฟังก์ชัน <code>reset_tap()</code> (2/2)</h2>
 <div class="cols"><div>
@@ -691,7 +697,7 @@
 <div class="tip">ลองแล้ว: จอขึ้น <b>รีเซ็ตเตือนแล้ว</b> ~5 วินาที แล้ว <b>ส่งสถานะ #n แล้ว broker ได้รับ</b> · ไม่ตรงตาราง: เรียกโค้ช</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="35" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="35" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="36" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="36" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%87%E0%B8%B2%E0%B8%99-3-%E0%B9%83%E0%B8%AB%E0%B9%89-ai-agent-%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%99-%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%AD%E0%B8%98%E0%B8%B4%E0%B8%9A%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%AD%E0%B8%87-eva">งาน 3: ให้ AI agent เขียน แล้วคุณอธิบายเอง (Eva)</h2>
 <div class="cols"><div>
@@ -711,7 +717,7 @@
 <div class="tip">ลองบน Emulator แล้ว (×10): <code>ai_fan_imbalance</code> ผ่าน · <code>fan_imbalance</code> หายเองราว 10 นาที (ดูแถบเตือน Scene) · โจทย์เสริม ไม่นับด่านออก · ผล AI เป็นผลจำลอง</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="36" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="36" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="37" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="37" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%87%E0%B8%B2%E0%B8%99-2-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%87%E0%B8%B2%E0%B8%99-3-%E0%B9%83%E0%B8%99%E0%B8%A0%E0%B8%B2%E0%B8%9E">งาน 2 และงาน 3 ในภาพ</h2>
 <div class="cols"><div class="c45">
@@ -724,7 +730,7 @@
 <div class="credit">งาน 3: ผล AI บน Eva ขึ้นเป็นคำเตือนใน <code>alarms</code> ทาง MQTT แล้วไปขึ้นที่แถบเตือนของ Scene · ทั้งสองภาพวาดจากโค้ดของงาน</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="37" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="37" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="38" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="38" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%80%E0%B8%97%E0%B8%84%E0%B8%99%E0%B8%B4%E0%B8%84%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%9A%E0%B8%99%E0%B8%B5%E0%B9%89-13--%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%88%E0%B8%AD-smart-hmi-%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%96%E0%B8%B9%E0%B8%81%E0%B8%8A%E0%B8%B1%E0%B9%89%E0%B8%99">เทคนิคของคาบนี้ 1/3 · โครงจอ Smart HMI: ของใหม่วางให้ถูกชั้น</h2>
 <div class="cols"><div class="c55">
@@ -734,13 +740,13 @@
 <li>ไฟล์เรียงชั้นตายตัว: ตั้งค่า → สร้างจอ → ฟังก์ชัน → วาดจอ → ลูปหลัก</li>
 <li>จอสร้างครั้งเดียว (171-224) ลูปไม่สร้างวิดเจ็ตใหม่</li>
 <li>ลูปเดียวทำทีละนิดทุก 50 ms · <code>plc_poll()</code> เทียบเวลาด้วย <code>ticks_diff</code> (599) ไม่นั่งรอ</li>
-<li>งาน 2 เพิ่ม 5 จุด ก–จ ลงคนละชั้น (หน้า 33–34)</li>
+<li>งาน 2 เพิ่ม 5 จุด ก–จ ลงคนละชั้น (หน้า 34–35)</li>
 </ul>
 <div class="goal"><b>ลองเอง (1 นาที):</b> ไฟล์ของคุณ Ctrl+F <code>=====</code> ไล่ดูหัวชั้น แล้วชี้ว่าบรรทัดที่คุณแก้วันนี้อยู่ใต้หัวไหน</div>
 <div class="src">app.py ของ hmi-machine-control-scene-basic · เลขบรรทัดไฟล์ต้นฉบับ</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="38" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="38" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="39" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="39" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%80%E0%B8%97%E0%B8%84%E0%B8%99%E0%B8%B4%E0%B8%84%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%9A%E0%B8%99%E0%B8%B5%E0%B9%89-23--%E0%B8%9C%E0%B8%B9%E0%B8%81%E0%B8%A7%E0%B8%B4%E0%B8%94%E0%B9%80%E0%B8%88%E0%B9%87%E0%B8%95%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94-%E0%B8%9B%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B8%9B%E0%B8%B8%E0%B9%88%E0%B8%A1--3-%E0%B8%97%E0%B8%B5%E0%B9%88">เทคนิคของคาบนี้ 2/3 · ผูกวิดเจ็ตกับโค้ด: ปุ่มหนึ่งปุ่ม = 3 ที่</h2>
 <div class="cols"><div class="c55">
@@ -748,13 +754,13 @@
 </div><div>
 <ul>
 <li>① สร้างด้วยข้อความว่าง · ② ป้ายจริงมาจาก <code>show()</code> ใน <code>draw_link()</code> · ③ แตะ = เหตุการณ์ใน <code>ui.poll()</code> จับคู่ด้วย <code>.id()</code></li>
-<li>ป้าย <b>ปั๊ม HPU เดิน</b> มาจาก coil 0 ที่อ่านกลับ ไม่ได้มาจากการแตะ (หน้า 22)</li>
+<li>ป้าย <b>ปั๊ม HPU เดิน</b> มาจาก coil 0 ที่อ่านกลับ ไม่ได้มาจากการแตะ (หน้า 23)</li>
 <li>งาน 2: <code>reset_btn</code> ก็ 3 ที่ (ข ค ง) + ฟังก์ชัน <code>reset_tap()</code> (จ)</li>
 </ul>
 <div class="goal"><b>ลองเอง (1 นาที):</b> Ctrl+F <code>pump_btn</code> ต้องเจอ 3 ที่ · ทำงาน 2: <code>reset_btn</code> ต้องเจอ 3 ที่ · ทาย: ถ้าขาดจุด ค ปุ่มจะขึ้นอะไร</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="39" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="39" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="40" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="40" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%80%E0%B8%97%E0%B8%84%E0%B8%99%E0%B8%B4%E0%B8%84%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%9A%E0%B8%99%E0%B8%B5%E0%B9%89-33--%E0%B8%9F%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B9%8C%E0%B8%8A%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B3%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88-%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99-%E0%B8%AA%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87-%E0%B8%9A%E0%B8%AD%E0%B8%81%E0%B8%9C%E0%B8%A5%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B8%97%E0%B8%B2%E0%B8%87">เทคนิคของคาบนี้ 3/3 · ฟังก์ชันทำภารกิจ: ตรวจก่อน สั่งทีหลัง บอกผลทุกทาง</h2>
 <div class="cols"><div class="c55">
@@ -762,13 +768,13 @@
 </div><div>
 <ul>
 <li>ส่งให้ Scene: เงื่อนไขอยู่ใน <code>on_safety_lockout()</code> หนึ่งฟังก์ชันต่อภารกิจ แล้วออกทาง <code>alarms()</code> → <code>send()</code></li>
-<li>สั่ง PLC: อ่านก่อนเขียน เหมือน <code>pump_start()</code> อ่าน <code>estop_ok()</code> (หน้า 21)</li>
+<li>สั่ง PLC: อ่านก่อนเขียน เหมือน <code>pump_start()</code> อ่าน <code>estop_ok()</code> (หน้า 22)</li>
 <li>ทุก <code>return</code> และ <code>except</code> มี <code>say()</code> คนบนจอจึงรู้ว่าทำไมไม่สั่ง</li>
 </ul>
 <div class="goal"><b>ลองเอง (1 นาที):</b> ใน <code>pump_start()</code> นับ <code>return</code> (4 ที่) ทุกที่มี <code>say()</code> ก่อนไหม · ทำงาน 2: ตรวจ <code>reset_tap()</code> ของคุณแบบเดียวกัน</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="40" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="40" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="41" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="41" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%94%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%AD%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%9A-9-safety_lockout--%E0%B8%84%E0%B8%B3%E0%B8%96%E0%B8%B2%E0%B8%A1%E0%B8%9B%E0%B8%B2%E0%B8%81%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B9%88%E0%B8%B2-2-%E0%B8%82%E0%B9%89%E0%B8%AD">ด่านออกของคาบ 9: <code>safety_lockout</code> + คำถามปากเปล่า 2 ข้อ</h2>
 <div class="cols"><div>
@@ -806,7 +812,7 @@
 <div class="src">เฉลยอยู่ที่โค้ช</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="41" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="41" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="42" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="42" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%AA%E0%B8%A3%E0%B8%B8%E0%B8%9B%E0%B8%84%E0%B8%B2%E0%B8%9A-9-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%84%E0%B8%B2%E0%B8%9A-10">สรุปคาบ 9 และงานก่อนคาบ 10</h2>
 <div class="cols"><div>
@@ -818,33 +824,24 @@
 <li>AI agent อ่านและเสนอได้ เขียนเองไม่ได้ถ้าคนไม่อนุมัติ ตรวจกับ Scene ก่อนเชื่อ</li>
 </ul>
 </div><div>
-<div class="goal"><b>การบ้าน:</b> เตรียมใบส่งงาน 4 ข้อของคาบ 10: จดเวลาผ่านของ <code>safety_lockout</code> ค่าแถว 6 และ 7 (แท็บ ค่าวัด) ระหว่างเหตุ · เลือกงานปรับที่จะส่ง</div>
+<div class="goal"><b>การบ้าน:</b> เตรียมใบส่งงาน 4 ข้อของคาบ 10: จดเวลาผ่านของ <code>safety_lockout</code> ค่าแถว 6 และ 7 (แท็บ ค่าวัด) ระหว่างเหตุ · เลือกงานปรับที่จะส่ง · คลิป หน้า 49</div>
 <div class="tip">ปิดคาบ: เปิดปั๊มไว้ → ปิดที่แท็บ <b>สวิตช์</b> แถว 0 · เซิร์ฟเวอร์ Modbus เปิดทิ้งไว้ (คาบ 10 ใช้ต่อ) · เปลี่ยนระบบใน Scene = จับคู่สองบอร์ดใหม่</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="42" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="42" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="43" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="43" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B8%88%E0%B8%B8%E0%B8%94-%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B8%88%E0%B8%B8%E0%B8%94%E0%B9%84%E0%B8%AB%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1">แผนที่ต่อจุด: วันนี้ต่อจุดไหนเพิ่ม</h2>
 <div class="fig"><img src="img/v2/map_s09.svg" alt="แผนที่ต่อจุด คาบ 9 เต็มขนาด" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:460px;border-radius:12px" /></div>
 <div class="think"><b>วันนี้เพิ่ม</b>: OSSD และปั๊ม HPU → รีจิสเตอร์และ coil ของ PLC → reTerminal ถามทาง Modbus TCP (ทางใหม่ นอกจาก MQTT) → <code>safety_fault</code> → Scene ตัดสิน <code>safety_lockout</code> → ช่าง</div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="43" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="43" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
-<header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B8%84%E0%B8%A5%E0%B8%B4%E0%B8%9B%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%9A%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2-%E0%B9%80%E0%B8%A5%E0%B8%B7%E0%B8%AD%E0%B8%81-1-%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87">คลิปส่งคาบหน้า: เลือก 1 เรื่อง</h2>
-<div class="cards clipcards" style="grid-template-columns:repeat(3,1fr)">
-<div class="card" style="background:#124e78"><b>Modbus: รหัสคำสั่ง</b>1) FC 1 2 4 5 ทำอะไร<br />2) <code>code 1</code> แปลว่าอะไร<br />3) ทำไมนับจาก 0<span class="where">เริ่มอ่าน: เว็บ Modbus Organization หน้าข้อกำหนด</span></div>
-<div class="card" style="background:#2e7d32"><b>ถามเป็นรอบ กับ รอฟัง</b>1) <code>plc_poll()</code> ต่างจาก MQTT ตรงไหน<br />2) ถามถี่ไปเสียอะไร<br />3) ทำไมใช้ทั้งสองแบบ<span class="where">เริ่มอ่าน: เว็บ MQTT · หน้า 20</span></div>
-<div class="card" style="background:#6a1b9a"><b>OSSD สองช่อง</b>1) สองช่องตรวจอะไร<br />2) ทำไมโปรแกรมห้ามรีเซ็ตทับ<br />3) ช่างทำอะไรก่อนรีเซ็ต<span class="where">เริ่มอ่าน: หน้า 24 และ 26</span></div>
-</div>
-<div class="clip"><b>ทุกเรื่อง:</b> คลิปไม่เกิน 2 นาที เล่าให้เพื่อนฟัง พร้อมตัวอย่าง 1 อย่างจากบอร์ดหรือ Scene ของคุณ · ห้ามมีชื่อ Wi-Fi รหัส IP ในภาพ · ส่งที่ Creative &amp; Sharing Space ของวิชา ก่อนคาบ 10</div>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="44" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="44" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="44" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="44" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 
 <h1 id="%E0%B8%88%E0%B8%9A%E0%B9%80%E0%B8%AA%E0%B9%89%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%9A-9">จบเส้นทางหลักของคาบ 9</h1>
+<div class="lead"><b>การบ้าน ก่อนคาบ 10:</b> คลิปไม่เกิน 2 นาที เลือก 1 เรื่อง · รายละเอียดหน้า 49 (หน้าสุดท้าย)</div>
 <p>หน้าถัดไปเป็นส่วนเพิ่มเติม: โจทย์ท้าทาย (<code>oil_hot</code> <code>curtain_stop</code> ซึ่งต้องให้บอร์ดเปิดปั๊มก่อน) อาการ Modbus ที่เจอบ่อย และกรอบ Modbus TCP ทีละไบต์</p>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="45" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="45" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="45" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="45" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%97%E0%B8%B2%E0%B8%A2-oil_hot-%E0%B9%81%E0%B8%A5%E0%B8%B0-curtain_stop">ท้าทาย: <code>oil_hot</code> และ <code>curtain_stop</code></h2>
 <div class="tip"><b>ไม่ต้องผ่าน:</b> ทั้งคู่ต้องให้บอร์ดเปิดปั๊ม (coil 0) ก่อน · Scene ยังไม่รับที่อยู่ reTerminal = <b>เริ่มไม่ได้</b></div>
@@ -877,7 +874,7 @@
 <div class="quest"><b class="lv">★</b> <code>curtain_stop</code>: เปิดสวิตช์ 1 <b>Cycle req</b> (แท็บ <b>สวิตช์</b>) เอง ตัวอย่างไม่เขียน coil 1 · ล็อกอยู่: ปลดก่อน</div>
 </div></div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="46" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="46" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="46" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="46" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%97%E0%B8%B2%E0%B8%A2-oil_hot-%E0%B9%83%E0%B8%84%E0%B8%A3%E0%B8%97%E0%B8%B3%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3">ท้าทาย: <code>oil_hot</code> ใครทำอะไร</h2>
 <div class="fig">
@@ -922,7 +919,7 @@
 </table>
 <div class="credit">เวลาและเกณฑ์จากชุดภารกิจ · ลองบน Emulator ×1: ผ่าน ครบทุกข้อใน 9 นาที 57 วินาที</div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="47" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="47" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="47" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="47" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%B4%E0%B8%A1-%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3-modbus-%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%88%E0%B8%AD%E0%B8%9A%E0%B9%88%E0%B8%AD%E0%B8%A2">เพิ่มเติม: อาการ Modbus ที่เจอบ่อย</h2>
 <table>
@@ -973,7 +970,7 @@
 </table>
 <div class="src">จาก app.py 662-681 · ลองแล้ว: code 1 · กล่องส้ม · ปั๊ม HPU เดิน · น้ำมันร้อนหรือล็อก · PLC เงียบ · แถวแรกเห็นบน reTerminal เท่านั้น · แก้แล้วไม่หาย: เรียกโค้ช</div>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="48" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="48" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="48">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="48" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="48" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%B4%E0%B8%A1-%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%9A-modbus-tcp-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%9B%E0%B8%B1%E0%B9%8A%E0%B8%A1-%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%95%E0%B8%B2%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%99%E0%B8%B5%E0%B9%89">เพิ่มเติม: กรอบ Modbus TCP &quot;เปิดปั๊ม&quot; หน้าตาแบบนี้</h2>
 <div class="fig">
@@ -1004,6 +1001,16 @@
 </div>
 <p style="font-size:.8em">โค้ดเขียนแค่ <code>PL["c"].write_coil(0, True)</code> โมดูล <code>modbus</code> สร้างกรอบนี้ให้ (เลขรายการเป็นตัวอย่าง)</p>
 <div class="credit">รูปแบบกรอบตามมาตรฐาน Modbus TCP: MBAP 7 ไบต์ + PDU (FC 05 เขียน coil เดียว ค่า FF00 = เปิด 0000 = ปิด)</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="49" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="en-US" data-marpit-pagination="49" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="49">
+<header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
+<h2 id="%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99--%E0%B8%84%E0%B8%A5%E0%B8%B4%E0%B8%9B%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%9A%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2-%E0%B9%80%E0%B8%A5%E0%B8%B7%E0%B8%AD%E0%B8%81-1-%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87">การบ้าน · คลิปส่งคาบหน้า: เลือก 1 เรื่อง</h2>
+<div class="cards clipcards" style="grid-template-columns:repeat(3,1fr)">
+<div class="card" style="background:#124e78"><b>Modbus: รหัสคำสั่ง</b>1) FC 1 2 4 5 ทำอะไร<br />2) <code>code 1</code> แปลว่าอะไร<br />3) ทำไมนับจาก 0<span class="where">เริ่มอ่าน: เว็บ Modbus Organization หน้าข้อกำหนด</span></div>
+<div class="card" style="background:#2e7d32"><b>ถามเป็นรอบ กับ รอฟัง</b>1) <code>plc_poll()</code> ต่างจาก MQTT ตรงไหน<br />2) ถามถี่ไปเสียอะไร<br />3) ทำไมใช้ทั้งสองแบบ<span class="where">เริ่มอ่าน: เว็บ MQTT · หน้า 20</span></div>
+<div class="card" style="background:#6a1b9a"><b>OSSD สองช่อง</b>1) สองช่องตรวจอะไร<br />2) ทำไมโปรแกรมห้ามรีเซ็ตทับ<br />3) ช่างทำอะไรก่อนรีเซ็ต<span class="where">เริ่มอ่าน: หน้า 25 และ 27</span></div>
+</div>
+<div class="clip"><b>ทุกเรื่อง:</b> คลิปไม่เกิน 2 นาที เล่าให้เพื่อนฟัง พร้อมตัวอย่าง 1 อย่างจากบอร์ดหรือ Scene ของคุณ · ห้ามมีชื่อ Wi-Fi รหัส IP ในภาพ · ส่งที่ Creative &amp; Sharing Space ของวิชา ก่อนคาบ 10</div>
 </section>
 <script>!function(){"use strict";const t={h1:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"1"},style:"display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h2:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"2"},style:"display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h3:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"3"},style:"display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h4:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"4"},style:"display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h5:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"5"},style:"display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h6:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"6"},style:"display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},span:{proto:()=>HTMLSpanElement},pre:{proto:()=>HTMLElement,style:"display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;"}},e="data-marp-auto-scaling-wrapper",i="data-marp-auto-scaling-svg",n="data-marp-auto-scaling-container";class s extends HTMLElement{container;containerSize;containerObserver;svg;svgComputedStyle;svgPreserveAspectRatio="xMinYMid meet";wrapper;wrapperSize;wrapperObserver;constructor(){super();const t=t=>([e])=>{const{width:i,height:n}=e.contentRect;this[t]={width:i,height:n},this.updateSVGRect()};this.attachShadow({mode:"open"}),this.containerObserver=new ResizeObserver(t("containerSize")),this.wrapperObserver=new ResizeObserver((...e)=>{t("wrapperSize")(...e),this.flushSvgDisplay()})}static get observedAttributes(){return["data-downscale-only"]}connectedCallback(){this.shadowRoot.innerHTML=`\n<style>\n  svg[${i}] { display: block; width: 100%; height: auto; vertical-align: top; }\n  span[${n}] { display: table; white-space: var(--marp-auto-scaling-white-space, nowrap); width: max-content; }\n</style>\n<div ${e}>\n  <svg part="svg" ${i}>\n    <foreignObject><span ${n}><slot></slot></span></foreignObject>\n  </svg>\n</div>\n    `.split(/\n\s*/).join(""),this.wrapper=this.shadowRoot.querySelector(`div[${e}]`)??void 0;const t=this.svg;this.svg=this.wrapper?.querySelector(`svg[${i}]`)??void 0,this.svg!==t&&(this.svgComputedStyle=this.svg?window.getComputedStyle(this.svg):void 0),this.container=this.svg?.querySelector(`span[${n}]`)??void 0,this.observe()}disconnectedCallback(){this.svg=void 0,this.svgComputedStyle=void 0,this.wrapper=void 0,this.container=void 0,this.observe()}attributeChangedCallback(){this.observe()}flushSvgDisplay(){const{svg:t}=this;t&&(t.style.display="inline",requestAnimationFrame(()=>{t.style.display=""}))}observe(){this.containerObserver.disconnect(),this.wrapperObserver.disconnect(),this.wrapper&&this.wrapperObserver.observe(this.wrapper),this.container&&this.containerObserver.observe(this.container),this.svgComputedStyle&&this.observeSVGStyle(this.svgComputedStyle)}observeSVGStyle(t){const e=()=>{const i=(()=>{const e=t.getPropertyValue("--preserve-aspect-ratio");if(e)return e.trim();return`x${(({textAlign:t,direction:e})=>{if(t.endsWith("left"))return"Min";if(t.endsWith("right"))return"Max";if("start"===t||"end"===t){let i="rtl"===e;return"end"===t&&(i=!i),i?"Max":"Min"}return"Mid"})(t)}YMid meet`})();i!==this.svgPreserveAspectRatio&&(this.svgPreserveAspectRatio=i,this.updateSVGRect()),t===this.svgComputedStyle&&requestAnimationFrame(e)};e()}updateSVGRect(){let t=Math.ceil(this.containerSize?.width??0);const e=Math.ceil(this.containerSize?.height??0);void 0!==this.dataset.downscaleOnly&&(t=Math.max(t,this.wrapperSize?.width??0));const i=this.svg?.querySelector(":scope > foreignObject");if(i?.setAttribute("width",`${t}`),i?.setAttribute("height",`${e}`),this.svg&&(this.svg.setAttribute("viewBox",`0 0 ${t} ${e}`),this.svg.setAttribute("preserveAspectRatio",this.svgPreserveAspectRatio),this.svg.style.height=t<=0||e<=0?"0":""),this.container){const t=this.svgPreserveAspectRatio.toLowerCase();this.container.style.marginLeft=t.startsWith("xmid")||t.startsWith("xmax")?"auto":"0",this.container.style.marginRight=t.startsWith("xmi")?"auto":"0"}}}const r=(t,{attrs:e={},style:i})=>class extends t{constructor(...t){super(...t);for(const[t,i]of Object.entries(e))this.hasAttribute(t)||this.setAttribute(t,i);this._shadow()}static get observedAttributes(){return["data-auto-scaling"]}connectedCallback(){this._update()}attributeChangedCallback(){this._update()}_shadow(){if(!this.shadowRoot)try{this.attachShadow({mode:"open"})}catch(t){if(!(t instanceof Error&&"NotSupportedError"===t.name))throw t}return this.shadowRoot}_update(){const t=this._shadow();if(t){const e=i?`<style>:host { ${i} }</style>`:"";let n="<slot></slot>";const{autoScaling:s}=this.dataset;if(void 0!==s){n=`<marp-auto-scaling exportparts="svg:auto-scaling" ${"downscale-only"===s?"data-downscale-only":""}>${n}</marp-auto-scaling>`}t.innerHTML=e+n}}};let o;const a=()=>o??(o=!!document.createElement("div",{is:"marp-auto-scaling"}).outerHTML.startsWith("<div is"),o),l=Symbol();let c;const d="marpitSVGPolyfill:setZoomFactor,",h=Symbol(),g=Symbol();const p=()=>{const t="Apple Computer, Inc."===navigator.vendor,e=t?[v]:[],i={then:e=>(t?(async()=>{if(void 0===c){const t=document.createElement("canvas");t.width=10,t.height=10;const e=t.getContext("2d"),i=new Image(10,10),n=new Promise(t=>{i.addEventListener("load",()=>t())});i.crossOrigin="anonymous",i.src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%201%201%22%3E%3CforeignObject%20width%3D%221%22%20height%3D%221%22%20requiredExtensions%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22width%3A%201px%3B%20height%3A%201px%3B%20background%3A%20red%3B%20position%3A%20relative%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3C%2Fsvg%3E",await n,e.drawImage(i,0,0),c=e.getImageData(5,5,1,1).data[3]<128}return c})().then(t=>{null==e||e(t?[v]:[])}):null==e||e([]),i)};return Object.assign(e,i)};let m,u;function v(t){const e="object"==typeof t&&t.target||document,i="object"==typeof t?t.zoom:t;window[g]||(Object.defineProperty(window,g,{configurable:!0,value:!0}),document.body.style.zoom=1.0001,document.body.offsetHeight,document.body.style.zoom=1,window.addEventListener("message",({data:t,origin:e})=>{if(e===window.origin)try{if(t&&"string"==typeof t&&t.startsWith(d)){const[,e]=t.split(","),i=Number.parseFloat(e);Number.isNaN(i)||(u=i)}}catch(t){console.error(t)}}));let n=!1;Array.from(e.querySelectorAll("svg[data-marpit-svg]"),t=>{var e,s,r,o;t.style.transform||(t.style.transform="translateZ(0)");const a=i||u||t.currentScale||1;m!==a&&(m=a,n=a);const l=t.getBoundingClientRect(),{length:c}=t.children;for(let i=0;i<c;i+=1){const n=t.children[i];if(n.getScreenCTM){const t=n.getScreenCTM();if(t){const i=null!==(s=null===(e=n.x)||void 0===e?void 0:e.baseVal.value)&&void 0!==s?s:0,c=null!==(o=null===(r=n.y)||void 0===r?void 0:r.baseVal.value)&&void 0!==o?o:0,d=n.children.length;for(let e=0;e<d;e+=1){const s=n.children[e];if("SECTION"===s.tagName){const{style:e}=s;e.transformOrigin||(e.transformOrigin=`${-i}px ${-c}px`),e.transform=`scale(${a}) matrix(${t.a}, ${t.b}, ${t.c}, ${t.d}, ${t.e-l.left}, ${t.f-l.top}) translateZ(0.0001px)`;break}}}}}}),!1!==n&&Array.from(e.querySelectorAll("iframe"),({contentWindow:t})=>{null==t||t.postMessage(`${d}${n}`,"null"===window.origin?"*":window.origin)})}function w({once:t=!1,target:e=document}={}){const i=function(t=document){if(t[h])return t[h];let e=!0;const i=()=>{e=!1,delete t[h]};Object.defineProperty(t,h,{configurable:!0,value:i});let n=[],s=!1;(async()=>{try{n=await p()}finally{s=!0}})();const r=()=>{for(const e of n)e({target:t});s&&0===n.length||e&&window.requestAnimationFrame(r)};return r(),i}(e);return t?(i(),()=>{}):i}m=1,u=void 0;const b=Symbol(),y=(e=document)=>{if("undefined"==typeof window)throw new Error("Marp Core's browser script is valid only in browser context.");if(((e=document)=>{const i=window[l];i||customElements.define("marp-auto-scaling",s);for(const n of Object.keys(t)){const s=`marp-${n}`,o=t[n].proto();a()&&o!==HTMLElement?i||customElements.define(s,r(o,{style:t[n].style}),{extends:n}):(i||customElements.define(s,r(HTMLElement,t[n])),e.querySelectorAll(`${n}[is="${s}"]`).forEach(t=>{t.outerHTML=t.outerHTML.replace(new RegExp(`^<${n}`,"i"),`<${s}`).replace(new RegExp(`</${n}>$`,"i"),`</${s}>`)}))}window[l]=!0})(e),e[b])return e[b];const i=w({target:e}),n=()=>{i(),delete e[b]},o=Object.assign(n,{cleanup:n,update:()=>y(e)});return Object.defineProperty(e,b,{configurable:!0,value:o}),o},f=document.currentScript;y(f?f.getRootNode():document)}();
 </script></foreignObject></svg></div><script>/*!! License: https://unpkg.com/@marp-team/marp-cli@4.5.1/lib/bespoke.js.LICENSE.txt */

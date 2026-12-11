@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1396 319" width="1396" height="319" font-family="'IBM Plex Sans Thai','Sarabun','Noto Sans Thai',system-ui,sans-serif" role="img" aria-label="แตะแผ่น CAPSENSE: cap_ack() ทำอะไรในหนึ่งรอบลูป ทุกรอบลูป (50 ms) cap_ack() บอร์ดนี้ไม่มี CAPSENSE? CAPS is None อ่านแผ่นแรกได้? CAPS.buttons()[0] แตะอยู่ แต่รอบก่อน ยังไม่แตะ? now and not CAP[&quot;was&quot;] ทำเหมือนแตะ รับทราบเตือน on_call_ack() จำค่ารอบนี้ไว้ CAP[&quot;was&quot;] = now กลับไปลูปหลัก link() ทำต่อ">
+<defs><marker id="ah" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12.8" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker></defs>
+<rect width="1396" height="319" fill="#ffffff"/>
+
+<g transform="translate(16,12)">
+<path d="M198.7,84.6 C220.8,84.6 244.6,84.6 267.6,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M513.5,84.6 C535.5,84.6 558.6,84.6 581.5,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M390.6,169.4 C390.6,186.8 390.6,204.2 390.6,218.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M902.7,84.6 C924.7,84.6 947.5,84.6 970.1,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M669.2,119.9 C609.7,148.8 525.9,189.5 465.7,218.7" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1167.8,169.4 C1167.8,186.8 1167.8,204.2 1167.8,218.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1065.5,125.6 C994.7,154.0 901.2,191.4 832.9,218.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1047.2,255.2 C980.7,255.2 899.3,255.2 837.3,255.2" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M646.9,255.2 C595.4,255.2 532.0,255.2 481.2,255.2" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="-0.0" y="48.6" width="198.5" height="72.0" rx="36.0" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="2.2"/>
+<text x="99.3" y="77.6" font-size="18" font-weight="600" fill="#225c37" text-anchor="middle" xml:space="preserve">ทุกรอบลูป (50 ms)</text>
+<text x="99.3" y="101.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">cap_ack()</text>
+<polygon points="390.6,0.0 512.7,84.6 390.6,169.2 268.4,84.6" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="390.6" y="65.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">บอร์ดนี้ไม่มี</text>
+<text x="390.6" y="89.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">CAPSENSE?</text>
+<text x="390.6" y="113.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">CAPS is None</text>
+<polygon points="742.0,20.4 901.3,84.6 742.0,148.8 582.8,84.6" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="742.0" y="77.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">อ่านแผ่นแรกได้?</text>
+<text x="742.0" y="101.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">CAPS.buttons()[0]</text>
+<polygon points="1167.8,0.0 1364.3,84.6 1167.8,169.2 971.3,84.6" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1167.8" y="65.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">แตะอยู่ แต่รอบก่อน</text>
+<text x="1167.8" y="89.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">ยังไม่แตะ?</text>
+<text x="1167.8" y="113.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">now and not CAP[&quot;was&quot;]</text>
+<rect x="1047.5" y="219.2" width="240.6" height="72.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="1167.8" y="248.2" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">ทำเหมือนแตะ รับทราบเตือน</text>
+<text x="1167.8" y="272.2" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">on_call_ack()</text>
+<rect x="647.3" y="219.2" width="189.5" height="72.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="742.0" y="248.2" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">จำค่ารอบนี้ไว้</text>
+<text x="742.0" y="272.2" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">CAP[&quot;was&quot;] = now</text>
+<rect x="300.2" y="219.2" width="180.7" height="72.0" rx="36.0" fill="#eef2f7" stroke="#5b6b82" stroke-width="2.2"/>
+<text x="390.6" y="248.2" font-size="18" font-weight="600" fill="#1b2638" text-anchor="middle" xml:space="preserve">กลับไปลูปหลัก</text>
+<text x="390.6" y="272.2" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">link() ทำต่อ</text>
+<rect x="511.9" y="71.6" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="533.9" y="89.6" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+<rect x="376.4" y="171.2" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="390.6" y="189.2" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="908.8" y="71.6" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="922.9" y="89.6" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="586.2" y="136.6" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="608.2" y="154.6" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+<rect x="1153.7" y="171.2" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="1167.8" y="189.2" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="973.8" y="140.5" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="995.7" y="158.5" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+</g>
+</svg>

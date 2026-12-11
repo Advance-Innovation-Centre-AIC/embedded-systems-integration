@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1434 538" width="1434" height="538" font-family="'IBM Plex Sans Thai','Sarabun','Noto Sans Thai',system-ui,sans-serif" role="img" aria-label="เชือกดึงในห้องน้ำ: บอร์ดทำอะไรในหนึ่งรอบ ลูปหลัก วนทุก 50 ms while True: รับ elder/alarms listen() → take() เชือกค้างถึง 180 วินาที? pull_s &gt;= PULL_MAX ใส่คำ pullcord_unanswered a.append(…) ตอนนี้มีเชือก ถูกดึงอยู่? V[&quot;pulls&quot;] &gt; 0 ใส่คำ pullcord_call a.append(…) เช็กอีก 10 เรื่อง on_ai_fall(a) … เตือนหรือลำดับเปลี่ยน หรือครบ 30 วินาที? auto_send() ส่งสถานะไป Scene elder/gateway/status Scene ตรวจคำ ในรายการ alarms พักสั้น ๆ แล้ววนใหม่ time.sleep_ms(LOOP_MS)">
+<defs><marker id="ah" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12.8" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker></defs>
+<rect width="1434" height="538" fill="#ffffff"/>
+
+<g transform="translate(16,12)">
+<path d="M239.8,84.6 C283.1,84.6 333.4,84.6 377.9,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M613.8,84.6 C648.3,84.6 686.7,84.6 723.6,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1059.1,84.6 C1092.4,84.6 1126.5,84.6 1157.1,84.6" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M968.9,130.0 C1035.2,169.0 1130.1,224.6 1194.4,262.3" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1265.1,133.0 C1265.1,158.2 1265.1,189.8 1265.1,218.9" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1127.3,303.8 C1079.5,303.8 1027.0,303.8 983.7,303.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1185.9,340.0 C1122.7,368.8 1034.5,409.1 971.2,438.0" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M891.4,340.0 C891.4,368.8 891.4,409.1 891.4,438.0" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M807.1,438.0 C741.4,409.7 650.5,370.5 583.9,341.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M495.9,388.6 C495.9,406.0 495.9,423.4 495.9,438.0" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M336.2,303.8 C313.2,303.8 289.8,303.8 267.4,303.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M363.6,474.4 C315.8,474.4 263.2,474.4 220.4,474.4" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M418.6,438.0 C357.4,409.2 272.3,369.1 211.0,340.3" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M133.5,267.6 C133.5,227.0 133.5,161.5 133.5,120.8" fill="none" stroke="#5b6b82" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="27.3" y="48.6" width="212.4" height="72.0" rx="36.0" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="2.2"/>
+<text x="133.5" y="77.6" font-size="18" font-weight="600" fill="#225c37" text-anchor="middle" xml:space="preserve">ลูปหลัก วนทุก 50 ms</text>
+<text x="133.5" y="101.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">while True:</text>
+<polygon points="394.4,48.6 613.5,48.6 597.5,120.6 378.4,120.6" fill="#efeafc" stroke="#7a5fd0" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="495.9" y="77.6" font-size="18" font-weight="600" fill="#46318f" text-anchor="middle" xml:space="preserve">รับ elder/alarms</text>
+<text x="495.9" y="101.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">listen() → take()</text>
+<polygon points="891.4,-0.0 1058.2,84.6 891.4,169.2 724.7,84.6" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="891.4" y="65.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">เชือกค้างถึง</text>
+<text x="891.4" y="89.6" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">180 วินาที?</text>
+<text x="891.4" y="113.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">pull_s &gt;= PULL_MAX</text>
+<rect x="1157.6" y="36.6" width="215.0" height="96.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="1265.1" y="65.6" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">ใส่คำ</text>
+<text x="1265.1" y="89.6" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">pullcord_unanswered</text>
+<text x="1265.1" y="113.6" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">a.append(…)</text>
+<polygon points="1265.1,219.2 1402.1,303.8 1265.1,388.4 1128.1,303.8" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1265.1" y="284.8" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">ตอนนี้มีเชือก</text>
+<text x="1265.1" y="308.8" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">ถูกดึงอยู่?</text>
+<text x="1265.1" y="332.8" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">V[&quot;pulls&quot;] &gt; 0</text>
+<rect x="799.4" y="267.8" width="184.0" height="72.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="891.4" y="296.8" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">ใส่คำ pullcord_call</text>
+<text x="891.4" y="320.8" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">a.append(…)</text>
+<rect x="801.5" y="438.4" width="179.9" height="72.0" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2.2"/>
+<text x="891.4" y="467.4" font-size="18" font-weight="600" fill="#1d4f86" text-anchor="middle" xml:space="preserve">เช็กอีก 10 เรื่อง</text>
+<text x="891.4" y="491.4" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">on_ai_fall(a) …</text>
+<polygon points="495.9,219.2 654.7,303.8 495.9,388.4 337.1,303.8" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="495.9" y="284.8" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">เตือนหรือลำดับเปลี่ยน</text>
+<text x="495.9" y="308.8" font-size="18" font-weight="600" fill="#74470c" text-anchor="middle" xml:space="preserve">หรือครบ 30 วินาที?</text>
+<text x="495.9" y="332.8" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">auto_send()</text>
+<polygon points="380.0,438.4 627.9,438.4 611.9,510.4 364.0,510.4" fill="#efeafc" stroke="#7a5fd0" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="495.9" y="467.4" font-size="18" font-weight="600" fill="#46318f" text-anchor="middle" xml:space="preserve">ส่งสถานะไป Scene</text>
+<text x="495.9" y="491.4" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">elder/gateway/status</text>
+<rect x="47.0" y="438.4" width="173.0" height="72.0" rx="10" fill="#ffffff" stroke="#9aa8bc" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="133.5" y="467.4" font-size="18" font-weight="600" fill="#5b6b82" text-anchor="middle" xml:space="preserve">Scene ตรวจคำ</text>
+<text x="133.5" y="491.4" font-size="18" font-weight="600" fill="#5b6b82" text-anchor="middle" xml:space="preserve">ในรายการ alarms</text>
+<rect x="-0.0" y="267.8" width="267.1" height="72.0" rx="36.0" fill="#eef2f7" stroke="#5b6b82" stroke-width="2.2"/>
+<text x="133.5" y="296.8" font-size="18" font-weight="600" fill="#1b2638" text-anchor="middle" xml:space="preserve">พักสั้น ๆ แล้ววนใหม่</text>
+<text x="133.5" y="320.8" font-size="16" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1b2638" text-anchor="middle" xml:space="preserve">time.sleep_ms(LOOP_MS)</text>
+<rect x="1074.4" y="71.6" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="1088.5" y="89.6" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="1014.5" y="156.7" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="1036.5" y="174.7" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+<rect x="1070.1" y="290.8" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="1084.2" y="308.8" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="1099.5" y="356.4" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="1121.5" y="374.4" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+<rect x="481.8" y="390.4" width="28.3" height="25" rx="12" fill="#ffffff" stroke="#225c37" stroke-width="1.4"/><text x="495.9" y="408.4" font-size="16" font-weight="700" fill="#225c37" text-anchor="middle">ใช่</text>
+<rect x="293.6" y="290.8" width="44.0" height="25" rx="12" fill="#ffffff" stroke="#8a2c29" stroke-width="1.4"/><text x="315.5" y="308.8" font-size="16" font-weight="700" fill="#8a2c29" text-anchor="middle">ไม่ใช่</text>
+</g>
+</svg>
