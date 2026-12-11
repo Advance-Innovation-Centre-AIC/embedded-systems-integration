@@ -35,30 +35,54 @@
 
 ## เส้นทาง 15 คาบ
 
-### ช่วงที่ 1 · ค่ายฝึก (คาบ 1–8)
+หน้าหลักของคอร์สคือ [index.html](index.html) (สถานะการลองบนบอร์ดจริงของแต่ละคาบอยู่ที่นั่น)
 
-| คาบ | หัวข้อ | งานรวม | Design Thinking |
+### ปูพื้น (คาบ 1–2)
+
+| คาบ | หัวข้อ | สิ่งที่ทำ | Design Thinking |
 |---|---|---|---|
-| [1](sessions/s01-foundation/) | ปูพื้นก่อนลงมือ: วงจรแรกด้วย BENTO Scene + BENTO Emulator บนโน้ตบุ๊ก เติมโค้ดให้บอร์ดสั่งปั๊มเอง แล้วส่งลง Eva Kit (สัปดาห์แรก 3 ชั่วโมง) | โปรแกรมเดียวกันบน Eva Kit | |
-| [2](sessions/s02-kickoff/) | เปิดสนาม: แกะกล่อง Eva Kit + reTerminal และภาพใหญ่ 4 ชิ้น | จอแรกบนบอร์ดของตัวเอง | Empathize |
-| [3](sessions/s03-eva-sense/) | Eva Kit 1: MicroPython, เซนเซอร์, จังหวะเวลา | อ่าน → ตัดสิน → ลงมือ บนบอร์ด | |
-| [4](sessions/s04-eva-edge-ai/) | Eva Kit 2: Edge AI บนบอร์ด | AI ที่ตอบว่า "ไม่แน่ใจ" ได้ | |
-| [5](sessions/s05-mqtt-mqtts/) | ส่งข้อมูล: MQTT → MQTTs | Eva Kit ส่งค่าจริงแบบเข้ารหัส | Define |
-| [6](sessions/s06-reterminal-hmi/) | reTerminal + Smart HMI + Ambient + HMI Studio | จอ HMI ของตัวเอง | |
-| [7](sessions/s07-modbus-link/) | Modbus TCP บน reTerminal + เชื่อม Eva Kit → reTerminal | reTerminal แสดงค่าจาก Eva Kit และ PLC | |
-| [8](sessions/s08-boss-first-iot-app/) | งานรวมใหญ่: IoT App ตัวแรกของฉัน | สาธิตปิดช่วงที่ 1 | Ideate |
+| [1](sessions/s01-foundation/) | ปูพื้นก่อนลงมือ: วงจรแรกบนโน้ตบุ๊กของคุณ | BENTO Emulator + BENTO Scene เติมโค้ดให้บอร์ดสั่งปั๊มเองจนภารกิจผ่าน | |
+| [2](sessions/s02-kickoff/) | เปิดสนาม: บอร์ดสองตัวของคุณ | ขึ้นจอแรกบน Eva Kit และ reTerminal | Empathize |
 
-### ช่วงที่ 2 · ลงมือจริง (คาบ 9–15)
+### MVP 1 ร้านกาแฟสาขา (คาบ 3–5)
 
-| คาบ | หัวข้อ | Design Thinking |
-|---|---|---|
-| [9](sessions/s09-scene-user/) | เป็นผู้ใช้ BENTO Scene: จับคู่บอร์ด เล่นสายอุตสาหกรรมของตัวเอง | Empathize อีกรอบจากหน้างาน |
-| [10](sessions/s10-scene-missions/) | ภารกิจ Scene และปรับ Smart HMI ของหน้างาน | |
-| [11](sessions/s11-scene-integration/) | เอา IoT App ของตัวเองเข้า Scene → ต้นแบบ v0 | Prototype |
-| [12](sessions/s12-mobile-app/) | Mobile App ฝั่งผู้จัดการ | |
-| [13](sessions/s13-mvp-sprint/) | สปรินต์ MVP + ให้ผู้ใช้ลอง | Test |
-| [14](sessions/s14-hardening/) | ทำให้เสถียรและปลอดภัย + ซ้อมสาธิต | |
-| [15](sessions/s15-demo-day/) | Demo Day | |
+| คาบ | หัวข้อ | สิ่งที่ทำ | ใบงาน |
+|---|---|---|---|
+| [3](slides/v2-s03.html) | ร้านกาแฟสาขา: ใครลืมปิดตู้แช่ | สร้างฉาก `my-boards` ใน Scene จับคู่บอร์ดทั้งสอง ลงจอผู้จัดการร้าน ให้ภารกิจแรกผ่าน | [v2-s03](worksheets/v2-s03.md) |
+| [4](slides/v2-s04.html) | ต่อปุ่มจริง แล้วปรับจอให้เป็นของคุณ | ปรับจอ LVGL ใน HMI Studio ต่อปุ่ม CAPSENSE รับทราบ รับเหตุขัดข้องจาก Scene | [v2-s04](worksheets/v2-s04.md) |
+| [5](slides/v2-s05.html) | ส่งงาน MVP 1 | ส่งใบงาน 4 ข้อ สาธิตพร้อมกัน แล้วเริ่มฉากของตัวเอง ขั้น 1 | [v2-s05](worksheets/v2-s05.md) |
+
+### MVP 2 บ้านพักผู้สูงอายุ (คาบ 6–7)
+
+| คาบ | หัวข้อ | สิ่งที่ทำ | ใบงาน |
+|---|---|---|---|
+| [6](slides/v2-s06.html) | บ้านพักผู้สูงอายุ 20 เตียง ตอนกลางคืน | เปิด TLS ใน Scene ก่อน แล้วจับคู่ใหม่และลงโปรแกรมสองบอร์ด | [v2-s06](worksheets/v2-s06.md) |
+| [7](slides/v2-s07.html) | ปิด MVP 2: จอเคาน์เตอร์ที่ผู้ดูแลใช้ได้ตอนรอบ 21:00 | แตะครั้งเดียวพอ ต่อ CAPSENSE รับทราบ ส่งงาน แล้วฉากของตัวเอง ขั้น 2 | [v2-s07](worksheets/v2-s07.md) |
+
+### MVP 3 ส่วนเครื่องจักรโรงงาน (คาบ 8–10)
+
+| คาบ | หัวข้อ | สิ่งที่ทำ | ใบงาน |
+|---|---|---|---|
+| [8](slides/v2-s08.html) | เครื่องอัด 100 ตันกับจอสองบอร์ด | Smart HMI สองบอร์ด ภารกิจหลักทาง MQTT ตามรอยจากจอถึง topic | [v2-s08](worksheets/v2-s08.md) |
+| [9](slides/v2-s09.html) | Modbus TCP บน reTerminal: PLC เครื่องอัดและล็อกนิรภัย | reTerminal อ่านและเขียนรีจิสเตอร์ PLC ให้ภารกิจล็อกนิรภัยผ่าน | [v2-s09](worksheets/v2-s09.md) |
+| [10](slides/v2-s10.html) | ส่งมอบส่วนเครื่องจักร: 4 ข้อที่เจ้าของเซ็นรับได้ | ใบส่งงาน 4 ข้อ สาธิต แล้วเพิ่มเหตุขัดข้องในฉากของตัวเอง ขั้น 3 | [v2-s10](worksheets/v2-s10.md) |
+
+### MVP 4 ศูนย์ข้อมูล (คาบ 11–13)
+
+| คาบ | หัวข้อ | สิ่งที่ทำ | ใบงาน |
+|---|---|---|---|
+| [11](slides/v2-s11.html) | ศูนย์ข้อมูล: พัดลมแอร์หยุดตอนตีสอง | จอห้องแร็คบน reTerminal และโมเดล AI บนชิปของ Eva Kit | [v2-s11](worksheets/v2-s11.md) |
+| [12](slides/v2-s12.html) | AI ปลุกเวรได้ แต่ไม่ได้ตัดสิน | ส่งผล AI จริงไป Scene นับเตือนผิด ตั้งกฎ AI | [v2-s12](worksheets/v2-s12.md) |
+| [13](slides/v2-s13.html) | ส่งงาน MVP 4 | ใบงาน 4 ข้อพร้อมตัวเลข แล้วเริ่มไซต์ของตัวเองจากสำเนาระบบ | [v2-s13](worksheets/v2-s13.md) |
+
+### MVP 5 ไซต์ของฉัน + Demo Day (คาบ 14–15)
+
+| คาบ | หัวข้อ | สิ่งที่ทำ | ใบงาน |
+|---|---|---|---|
+| [14](slides/v2-s14.html) | ไซต์ของฉัน: ปิดงานให้พร้อมสาธิต | ภารกิจของฉัน หน้าผู้จัดการ ความทนทานเมื่อเครือข่ายหลุด TLS | [v2-s14](worksheets/v2-s14.md) |
+| [15](slides/v2-s15.html) | Demo Day: ไซต์ของฉัน | สาธิต 5 นาที ถาม 3 นาที ให้คะแนนเพื่อน สรุปคอร์ส | [v2-s15](worksheets/v2-s15.md) |
+
+ใบงานคาบ 3–15 ชุดเดิม (v1) ยังอยู่ใน `sessions/` และ [หน้าเดิม](v1.html) เพื่ออ้างอิงเท่านั้น
 
 สายอุตสาหกรรมให้เลือกอยู่ใน [tracks/](tracks/README_th.md) · โจทย์ MVP อยู่ใน [project/](project/MVP_BRIEF_th.md)
 
@@ -74,7 +98,8 @@
 
 | โฟลเดอร์ | เนื้อหา |
 |---|---|
-| [`sessions/`](sessions/) | ใบงาน 15 คาบ แต่ละคาบมีกิจกรรม ตัวอย่าง และคลิปประจำสัปดาห์ |
+| [`sessions/`](sessions/) | ใบงานคาบ 1–2 และใบงานชุดเดิม (v1) ของคาบ 3–15 |
+| [`worksheets/`](worksheets/) | ใบงานคาบ 3–15 (เส้นทาง MVP ปัจจุบัน) |
 | [`slides/`](slides/) | สไลด์ประกอบแต่ละคาบ (เปิดไฟล์ `.html` ได้เลย) |
 | [`clips/`](clips/README_th.md) | คลิปสองแบบ สิ่งที่ทุกคลิปต้องมี และวิธีสุ่มหัวข้อ |
 | [`design-thinking/`](design-thinking/) | ใบงาน Design Thinking 5 ขั้น |

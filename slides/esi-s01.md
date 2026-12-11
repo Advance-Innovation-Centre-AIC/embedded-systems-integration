@@ -362,7 +362,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <li><span>ครบ 20 วินาทีกด <b>ส่งข้อมูลต่อ</b> ตัวเลขบนจอจำลองเดินต่อ</span></li>
 </ol>
 <div class="see"><b>ตอบให้ได้</b> ทำไมจอจำลองยังบอก LIVE ทั้งที่ไม่ได้ข้อมูลมา 20 วินาที</div>
-<div class="tip">บอร์ดรู้แค่สิ่งที่ได้รับ ไม่มีข้อความมา = ไม่มีอะไรเปลี่ยน ไม่มีใครแจ้ง โปรแกรมต้องจำเวลาของข้อความล่าสุดเอง (คาบ 3 และ 5)</div>
+<div class="tip">บอร์ดรู้แค่สิ่งที่ได้รับ ไม่มีข้อความมา = ไม่มีอะไรเปลี่ยน ไม่มีใครแจ้ง โปรแกรมต้องจำเวลาของข้อความล่าสุดเอง (คาบ 3 ป้าย STALE)</div>
 </div>
 </div>
 
@@ -373,7 +373,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <div class="play">
 <div>
 
-<p style="font-size:.72em;margin:0 0 .2em"><b>ที่ 1</b> คลิกบรรทัดว่าง 168 (เหนือ <code>def draw():</code> บรรทัด 169) แล้ววาง</p>
+<p style="font-size:.72em;margin:0 0 .2em"><b>ที่ 1</b> คลิกบรรทัดว่างที่อยู่ติดเหนือ <code>def draw():</code> แล้ววาง (<code>def draw():</code> ต้องยังอยู่บรรทัดของมันเอง)</p>
 
 ```python
 LOW, HIGH = 20, 80
@@ -395,7 +395,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <div>
 <ol class="steps">
 <li><span>กด <b>Stop</b> ในแผง Emulator</span></li>
-<li><span>วาง <b>ที่ 1</b> บนบรรทัดว่าง 168</span></li>
+<li><span>วาง <b>ที่ 1</b> บนบรรทัดว่างติดเหนือ <code>def draw():</code></span></li>
 <li><span>วาง <b>ที่ 2</b> หน้า <code>draw()</code> ใต้ <code>simulate()</code> แล้วกด Enter</span></li>
 <li><span>กด <b>Run on Emulator</b> อีกครั้ง ไม่ต้องแตะปุ่มบนจอจำลอง</span></li>
 </ol>
@@ -485,7 +485,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <li><span>ดูปั๊มจำลองเปิดปิดเองระหว่าง 20 กับ 80</span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> อธิบายได้ว่าทำไมบอร์ดขึ้น SIM ทั้งที่ Emulator ขึ้น LIVE: <code>127.0.0.1</code> คือเครื่องตัวเอง สำหรับ Eva Kit คือตัวบอร์ด ไม่ใช่โน้ตบุ๊ก</div>
-<div class="tip">ให้บอร์ดจริงต่อ Scene ต้องแชร์ Scene ในเครือข่ายและจับคู่บอร์ด เราทำในคาบ 9</div>
+<div class="tip">ให้บอร์ดจริงต่อ Scene ต้องแชร์ Scene ในเครือข่ายและจับคู่บอร์ด เราทำต้นคาบ 3</div>
 </div>
 </div>
 
@@ -875,7 +875,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 <div class="cols" style="margin-top:.4em">
 <div style="font-size:.7em;line-height:1.5">
 
-① โบรกเกอร์ MQTT ② PLC ③ ปกติทั้งหมด (ความน่าเชื่อถืออุปกรณ์) ④ ซูมออก ⑤ ซูมเข้า ⑥ หมุนซ้าย Q ⑦ หมุนขวา E ⑧ มุมเริ่มต้น ⑨ ดูทั้งระบบ ⑩ ป้าย ทั้งหมด เฉพาะค่า ซ่อน (แป้น L)
+① โบรกเกอร์ MQTT ② PLC ③ ปกติทั้งหมด (ความน่าเชื่อถืออุปกรณ์) ④ ซูมออก ⑤ ซูมเข้า ⑥ หมุนซ้าย Q ⑦ หมุนขวา E ⑧ มุมเริ่มต้น ⑨ ดูทั้งระบบ ⑩ ป้าย แสดง เฉพาะค่า ซ่อน (แป้น L)
 
 </div>
 <div class="c45">
@@ -976,19 +976,19 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 ## เรื่องไหนลงลึกต่อในคาบไหน
 
 <div class="cards anim-in">
-<div class="card" style="background:#546e7a"><b>คาบ 2 · คาบ 6</b>7 ปุ่มของ BENTO IDE<br>Program to Device ครั้งแรก · HMI Studio</div>
-<div class="card" style="background:#ef6c00"><b>คาบ 5</b>1 topic · 2 publish/subscribe<br>3 JSON · 8 คำสั่งที่ตรวจผลได้ + MQTTs (MQTT แบบเข้ารหัส)</div>
-<div class="card" style="background:#124e78"><b>คาบ 7</b>4 PLC และ Modbus TCP<br>5 รีจิสเตอร์สี่ชนิด บน reTerminal</div>
-<div class="card" style="background:#5e35b1"><b>คาบ 9</b>0 บทเรียนที่ 0<br>6 ปุ่มและแผงของ Scene · จับคู่บอร์ด</div>
+<div class="card" style="background:#546e7a"><b>คาบ 2 · คาบ 4</b>7 ปุ่มของ BENTO IDE<br>Program to Device ครั้งแรก · HMI Studio</div>
+<div class="card" style="background:#ef6c00"><b>คาบ 3 · 5 · 6</b>1 topic · 2 publish/subscribe · 3 JSON (คาบ 3)<br>8 คำสั่งที่ตรวจผลได้ (คาบ 5) · MQTTs (คาบ 6)</div>
+<div class="card" style="background:#124e78"><b>คาบ 8–9</b>4 PLC และ Modbus TCP<br>5 รีจิสเตอร์สี่ชนิด บน reTerminal</div>
+<div class="card" style="background:#5e35b1"><b>คาบ 3</b>0 บทเรียนที่ 0<br>6 ปุ่มและแผงของ Scene · จับคู่บอร์ด</div>
 </div>
 
 <div class="timeline" style="margin-top:1em">
 <div style="flex:1;background:#2e7d32"><b>คาบ 1</b>ภาพใหญ่ เก้าเรื่อง</div>
 <div style="flex:1;background:#546e7a"><b>คาบ 2</b>ปุ่ม IDE จริง</div>
-<div style="flex:1;background:#ef6c00"><b>คาบ 5</b>MQTT MQTTs</div>
-<div style="flex:1;background:#546e7a"><b>คาบ 6</b>HMI Studio</div>
-<div style="flex:1;background:#124e78"><b>คาบ 7</b>Modbus TCP</div>
-<div style="flex:1;background:#5e35b1"><b>คาบ 9</b>ลงมือ Scene</div>
+<div style="flex:1;background:#5e35b1"><b>คาบ 3</b>จับคู่ + MQTT</div>
+<div style="flex:1;background:#546e7a"><b>คาบ 4</b>HMI Studio</div>
+<div style="flex:1;background:#ef6c00"><b>คาบ 6</b>MQTTs</div>
+<div style="flex:1;background:#124e78"><b>คาบ 8–9</b>Modbus TCP</div>
 </div>
 
 <div class="goal">เจอคำไหนในคาบหน้าแล้วนึกไม่ออก กลับมาเปิดหน้า "ภาพใหญ่ในภาพเดียว" ของคาบนี้ได้เสมอ</div>

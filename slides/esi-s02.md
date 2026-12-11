@@ -272,7 +272,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 <div class="duo">
 <figure><img src="img/guide/board_eva_th.svg" alt="Eva Kit ต่อ BENTO Scene ส่งโปรแกรมทาง USB" style="background:#fff;max-height:250px"><figcaption><b>Eva Kit</b> มีลูกบิด POTEN <code>snapshot()["pot"]</code> แผ่นสัมผัส CapSense 2 ปุ่มกับแถบ <code>snapshot()["capsense"]</code> IMU BMI270 ไมโครโฟน ปุ่ม SW2 ไฟ LED และจอสัมผัส 800x480 (<code>ui.*</code>) ส่งโปรแกรมทางสาย USB</figcaption></figure>
-<figure><img src="img/guide/board_reterminal_th.svg" alt="reTerminal ต่อ BENTO Scene มี Modbus ส่งโปรแกรมด้วย PIN" style="background:#fff;max-height:250px"><figcaption><b>reTerminal</b> จอ 853x480 ติดผนังหน้างาน จับคู่กับ IDE ด้วย PIN คุยกับ PLC ด้วย Modbus TCP (คาบ 6 และ 7)</figcaption></figure>
+<figure><img src="img/guide/board_reterminal_th.svg" alt="reTerminal ต่อ BENTO Scene มี Modbus ส่งโปรแกรมด้วย PIN" style="background:#fff;max-height:250px"><figcaption><b>reTerminal</b> จอ 853x480 ติดผนังหน้างาน จับคู่กับ IDE ด้วย PIN (คาบ 2–3) คุยกับ PLC ด้วย Modbus TCP (คาบ 8–9)</figcaption></figure>
 </div>
 
 <div class="warn">Eva Kit ไม่มีเซนเซอร์อุณหภูมิที่ Python อ่านได้ ตัวอย่างที่โชว์อุณหภูมิบน Eva ใช้ค่าจำลอง</div>
@@ -364,21 +364,21 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 <div>
 <ol class="steps">
-<li><span>ใน <b>BENTO IDE</b> ดูภาพนี้: บรรทัด <code>SCENE_IP</code> ของโปรแกรมถังน้ำคาบ 1 (ไม่ต้องเปิดไฟล์)</span></li>
+<li><span>ใน <b>BENTO IDE</b> เปิดโปรแกรมถังน้ำคาบ 1 ของคุณ ดูบรรทัด 1–5 ที่วางจาก Scene: ชี้ไป <code>127.0.0.1</code> (ภาพนี้ถ่ายก่อนวาง <code>SCENE_IP</code> จึงยังว่าง)</span></li>
 <li><span><b>จอ</b> Eva Kit ขึ้น <b>SIM</b> แต่ Emulator ขึ้น <b>LIVE</b> ทายว่า <code>127.0.0.1</code> บนบอร์ดคือเครื่องไหน จดไว้</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> บรรทัด <code>SCENE_IP</code> และคำทายที่จดไว้ (เฉลยในกิจกรรม 2)</div>
+<div class="see"><b>ควรเห็น</b> บรรทัดที่มี <code>127.0.0.1</code> และคำทายที่จดไว้ (เฉลยในกิจกรรม 2)</div>
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีไฟล์ถังน้ำของคาบ 1 ขอไฟล์เฉลยจากโค้ช · ไม่ใส่รหัส Wi-Fi หรือรหัสผ่านจริงในไฟล์ที่จะแชร์</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีไฟล์ถังน้ำของคาบ 1 ขอไฟล์เฉลยจากโค้ช แล้ววาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 ก่อน · ไม่ใส่รหัส Wi-Fi หรือรหัสผ่านจริงในไฟล์ที่จะแชร์</div>
 
 ---
 
 ## สี่ชิ้นของระบบ และสายโซ่ 4 ขั้น
 
 <div class="fig">
-<svg viewBox="0 0 1000 270" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px" role="img" aria-label="สายโซ่ เซนเซอร์ ไป Eva Kit ไป จอ ไป BENTO Scene และ Mobile App ของผู้จัดการ">
+<svg viewBox="0 0 1000 270" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:230px" role="img" aria-label="สายโซ่ เซนเซอร์ ไป Eva Kit ไป จอ ไป BENTO Scene และหน้าผู้จัดการ">
 <defs><g id="s02-env"><rect x="-18" y="-12" width="36" height="24" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M-18 -12 L0 2 L18 -12" fill="none" stroke="#ef6c00" stroke-width="3"/></g></defs>
 <g font-size="20" font-weight="700" text-anchor="middle">
 <rect x="20" y="50" width="200" height="120" rx="16" fill="#fff8e1" stroke="#f9a825" stroke-width="4"/><text x="120" y="96" fill="#8d6e00">1 เซนเซอร์</text>
@@ -395,7 +395,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <g stroke="#90a4ae" stroke-width="4" fill="none"><path d="M222 110 H266"/><path d="M482 110 H526"/><path d="M742 110 H786"/></g>
 <g fill="#90a4ae"><path d="M266 102 L278 110 L266 118 Z"/><path d="M526 102 L538 110 L526 118 Z"/><path d="M786 102 L798 110 L786 118 Z"/></g>
 <rect x="600" y="205" width="380" height="50" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3" stroke-dasharray="8 6"/>
-<text x="790" y="237" font-size="17" font-weight="700" fill="#e65100" text-anchor="middle">Mobile App ผู้จัดการ (คาบ 12)</text>
+<text x="790" y="237" font-size="17" font-weight="700" fill="#e65100" text-anchor="middle">หน้าผู้จัดการ (คาบ 13–15)</text>
 <path d="M885 172 V203" stroke="#ef6c00" stroke-width="3" stroke-dasharray="6 5"/>
 <g opacity="0"><use href="#s02-env"/><animateMotion dur="7s" repeatCount="indefinite" path="M120 30 H885" calcMode="linear"/><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.05;0.92;1"/></g>
 </svg>
@@ -407,7 +407,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <p><b>หน้างาน</b> คือ BENTO Scene บนโน้ตบุ๊ก มีเครื่อง ถัง ห้อง ให้บอร์ดตอบ</p>
 <p><b>จอหน้างาน</b> คือ reTerminal ที่ติดผนังให้คนดูและกด</p>
 <p><b>อุปกรณ์ภาคสนาม</b> คือ Eva Kit ติดใกล้เครื่อง วัดแล้วตัดสินเอง</p>
-<p><b>ผู้จัดการ</b> คือ Mobile App ดูและสั่งจากที่ไกล</p>
+<p><b>ผู้จัดการ</b> คือหน้าผู้จัดการ ดูและสั่งจากที่ไกล (คาบ 13–15)</p>
 </div>
 </div>
 <div class="c40">
@@ -485,7 +485,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps" style="counter-reset:st 6">
 <li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
 <li><span>ที่<b>จอ</b> Eva Kit แตะไอคอนโคมไฟ ดูคำว่า <b>ไฟ ปิด</b> เปลี่ยน</span></li>
-<li><span>ใน <b>BENTO IDE</b> หา <code>while True:</code> ใกล้ท้ายไฟล์ จับคู่ <code>ui.poll()</code> <code>knob()</code> <code>set_lamp()</code> <code>put()</code> กับ วัด ตัดสิน ทำ โชว์</span></li>
+<li><span>ใน <b>BENTO IDE</b> หา <code>while True:</code> ใกล้ท้ายไฟล์ จับคู่ <code>ui.poll()</code> <code>knob()</code> <code>set_lamp()</code> <code>put()</code> กับ วัด ทำ โชว์ แล้วชี้บรรทัด <code>if</code> ที่ทำหน้าที่ ตัดสิน</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ทั้งสี่อย่างอยู่ในลูปเดียว แตะหรือหมุนเมื่อไร รอบถัดไปก็เห็นผล</div>
 </div>
@@ -716,7 +716,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 8">
-<li><span>ใน <b>BENTO IDE</b> แผง <b>OUTLINE</b> คลิก <code>read_raw()</code> อ่านว่าค่าดิบ 0–4095 ถูกแปลงเป็น 0–100 อย่างไร</span></li>
+<li><span>ใน <b>BENTO IDE</b> แผง <b>OUTLINE</b> คลิก <code>read_raw()</code> ดูการย่อ 0–65535 เป็น 0–4095 แล้ว ⌘F (Windows: Ctrl+F) หา <code>ADC_MAX</code> ดูการแปลงเป็น 0–100</span></li>
 <li><span>ใน <b>BENTO IDE</b> บรรทัด 19 <code>COL_ARC</code> ดับเบิลคลิกค่า <code>0x00BCD4</code></span></li>
 <li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>0x9E9E9E</code> (สีเทา)</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
@@ -822,7 +822,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 <div style="font-size:.74em;line-height:1.35;margin:.3em 0">
 <p><b>ใช้สีให้น้อยที่สุดที่ยังบอกสถานะได้</b> หลักของจอระดับ L1–L2 คือสีเด่นไว้บอกสิ่งผิดปกติ ตัวอย่างบ่อปลาข้างบนยังใช้วงสีเขียวตอนปกติ (ภาพ ①) เทียบกับหลักนี้แล้วเห็นอะไร</p>
-<p><b>ระดับของจอ (การจัดของคอร์สนี้)</b> Scene ทั้งหน้างาน = L1 จอหลักของ Eva = L2 หน้าค่าเซนเซอร์หนึ่งตัว = L3 ช่อง TERMINAL = L4 ตัวเลขดิบเหมาะกับ L3 และ L4 ของช่าง ไม่ใช่จอที่คนหน้างานมองทั้งวัน</p>
+<p><b>ระดับของจอ (เทียบ Level 1–4 ของ ISA-101)</b> Scene ทั้งหน้างาน = L1 จอหลักของ Eva = L2 หน้าค่าเซนเซอร์หนึ่งตัว = L3 ช่อง TERMINAL = L4 ตัวเลขดิบเหมาะกับ L3 และ L4 ของช่าง ไม่ใช่จอที่คนหน้างานมองทั้งวัน</p>
 </div>
 
 <div class="think"><b>อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร</b><br>ลองคิดต่อ (ข้อสันนิษฐาน ไม่ใช่ข้อเท็จจริง): มองจากอีกฝั่งบ่อก็รู้ว่าออกซิเจนปกติไหม ไม่ต้องเดินไปอ่าน. เห็นด้วยไหม เพราะอะไร</div>
@@ -882,7 +882,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> การ์ด ② <b>บอร์ดจริงใน Wi-Fi เดียวกัน</b> และ ③ <b>ห้องร่วม</b> วันนี้จำแค่ชื่อ ใช้จริงในคาบ 5 และคาบ 9</div>
+<div class="warn"><b>ถ้าไม่เห็นการ์ด ①:</b> กด × แล้วกด <b>ตัวช่วยตั้งค่า</b> อีกครั้ง ยังไม่เห็น เรียกโค้ช · การ์ด ② <b>บอร์ดจริงใน Wi-Fi เดียวกัน</b> ใช้จริงในคาบ 3 กิจกรรม 0 · ③ <b>ห้องร่วม</b> ไม่ได้ใช้ในคอร์สนี้</div>
 
 ---
 
@@ -1267,7 +1267,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 1. เลือกหน้างานจริง 1 ที่
 2. วาด 4 กล่องเรียงกัน เซนเซอร์ → Eva Kit → จอ → Scene ใต้กล่องเขียนของจริงของหน้างานนี้
 3. เขียนใต้เส้นว่าคาบ 1 ใช้โหมดไหน (โหมด 1 การ์ด Emulator บนเครื่องเดียวกัน)
-4. เลือกแถวที่ใกล้หน้างานนี้ที่สุดจากรายการในหน้า "เพิ่มเติม 7" (รันจริงคาบ 9 และ 10)
+4. เลือกแถวที่ใกล้หน้างานนี้ที่สุดจากรายการในหน้า "เพิ่มเติม 7" (ใช้ต่อในไซต์ของฉัน คาบ 14–15)
 5. เลือกเซนเซอร์ Eva 1 ตัวที่แทนค่าหลักของหน้างาน
 
 **ผ่านเมื่อ** ครบ 4 กล่อง ทุกกล่องเฉพาะเจาะจง Eva ทำงานที่ทำได้จริงจากกิจกรรม 1 และบอกได้ว่าเซนเซอร์ตัวไหนแทนค่าอะไร (ตารางเซนเซอร์อยู่หน้าถัดไป)
@@ -1365,7 +1365,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <li><span>ที่<b>บอร์ด</b> หมุนให้ออกซิเจนต่ำกว่า <b>4</b> ดูเครื่องตีน้ำเปิดเอง</span></li>
 <li><span>ที่<b>บอร์ด</b> หมุนให้สูงเกิน <b>6</b> ดูเครื่องตีน้ำปิด</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> เครื่องตีน้ำเปิดตอนออกซิเจนต่ำ ปิดตอนสูง · เทียบ <code>LO = 4</code> <code>HI = 6</code> (บรรทัด 28–29) กับถังน้ำคาบ 1</div>
+<div class="see"><b>ควรเห็น</b> เครื่องตีน้ำเปิดตอนออกซิเจนต่ำ ปิดตอนสูง · เทียบ <code>LO = 4</code> <code>HI = 6</code> (บรรทัด 28–29) กับถังน้ำคาบ 1 · ช่วงกลางที่ไม่สั่งอะไรเรียกว่า <b>hysteresis</b> (deadband)</div>
 </div>
 </div>
 
@@ -1727,7 +1727,7 @@ B `val_l.text(str(p) + "%")` → ตัวเลขกลางวงเปล�
 <iframe width="208" height="117" src="https://www.youtube.com/embed/RfhgL6lJMj0" title="IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง" frameborder="0" allowfullscreen></iframe>
 <div>
 <p><b>IoT- Internet of Things : เรามาถึงจุดนี้ได้ยังไง</b> ช่อง กสทช. / NBTC Thailand ราว 5 นาที <a href="https://www.youtube.com/watch?v=RfhgL6lJMj0" target="_blank" rel="noopener">youtube.com/watch?v=RfhgL6lJMj0</a></p>
-<p><b>ดูแล้วตอบ:</b> ในระบบของคอร์สนี้ ชิ้นไหนคืออุปกรณ์หน้างาน ชิ้นไหนคือจอ HMI และชิ้นไหนคือแอปมือถือ</p>
+<p><b>ดูแล้วตอบ:</b> ในระบบของคอร์สนี้ ชิ้นไหนคืออุปกรณ์หน้างาน ชิ้นไหนคือจอ HMI และชิ้นไหนคือหน้าผู้จัดการ</p>
 </div>
 </div>
 <!-- /video:RfhgL6lJMj0 -->
@@ -1784,7 +1784,7 @@ s02 | กิจกรรม _ | มั่นใจ _/5 | ติด: ___ | ต่
 **ก่อนคาบ 3**
 - การบ้านปฏิบัติ 2 อย่าง ด้วย Emulator ([หน้าการบ้าน](#72))
 - ส่งคลิปสัปดาห์ที่ 2 ที่ space.bentoedge.com
-- สนามของฉัน: Design Thinking ขั้น Empathize นัดคุยคนหน้างานจริง 1 คนก่อนคาบ 5 (ใบงานข้อ 5)
+- สนามของฉัน: Design Thinking ขั้น Empathize นัดคุยคนหน้างานจริง 1 คนก่อนคาบ 14 (ใบงานข้อ 5)
 - ลอง [`aiot-s01-11-lights-and-a-button`](https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button) ส่งลง Eva Kit ด้วย Program to Device (บอร์ดมีปัญหา: ใน BENTO Emulator)
 
 </div>
@@ -1811,7 +1811,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 # เจอกันคาบ 3
 
-<div class="lead">คาบหน้า: อ่านปุ่ม สัมผัส ลูกบิด IMU ไมค์ บน Eva Kit และเขียนลูปเดียวที่ทำหลายงานต่างรอบเวลา</div>
+<div class="lead">คาบหน้า: ร้านกาแฟสาขา ต่อ Eva Kit และ reTerminal จริงเข้า Scene ลงจอผู้จัดการร้าน แล้วทำภารกิจประตูตู้แช่ให้ผ่าน</div>
 
 <div class="chal"><b>การบ้านท้าทาย:</b> หาให้เจอว่าไฟดวงไหนบน Eva Kit ชื่อที่โปรแกรมเรียกไม่ตรงกับสีจริง</div>
 

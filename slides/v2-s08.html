@@ -200,7 +200,7 @@
 <header><a href="../index.html#s08">หน้าหลักคอร์ส</a></header>
 <h2 id="mvp-3-%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B9%87%E0%B8%88%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD">MVP 3 เสร็จเมื่อ…</h2>
 <div class="cards anim-in">
-<div class="card" style="background:#1565c0"><b>① ภารกิจหลักผ่าน</b><code style="background:rgba(0,0,0,.25);color:#fff">sec_recon</code> <code style="background:rgba(0,0,0,.25);color:#fff">sec_safety_untouched</code> <code style="background:rgba(0,0,0,.25);color:#fff">safety_lockout</code> ผ่าน บนบอร์ดจริง ขณะ reTerminal LIVE (Eva หลุด: จดเวลา จับคู่ใหม่)</div>
+<div class="card" style="background:#1565c0"><b>① ภารกิจหลักผ่าน</b><code style="background:rgba(0,0,0,.25);color:#fff">sec_recon</code> <code style="background:rgba(0,0,0,.25);color:#fff">sec_safety_untouched</code> <code style="background:rgba(0,0,0,.25);color:#fff">safety_lockout</code> ผ่าน บนบอร์ดจริง ขณะ reTerminal LIVE (บอร์ดหลุด: หน้า 47)</div>
 <div class="card" style="background:#6a1b9a"><b>② ชิ้นงานของฉัน</b>งานปรับ 1 ใน 3 ข้อของคาบ 9 บนบอร์ดของคุณ</div>
 <div class="card" style="background:#2e7d32"><b>③ ตัวเลขหลักฐาน</b>คัดลอกจาก Scene: ข้อความผลและเวลาของภารกิจหลัก 3 ข้อ · บรรทัด <code style="background:rgba(0,0,0,.25);color:#fff">gateway/status</code> ที่มี <code style="background:rgba(0,0,0,.25);color:#fff">safety_fault</code> · แถว 6, 7 ของแผงรีจิสเตอร์หลัง <code style="background:rgba(0,0,0,.25);color:#fff">safety_lockout</code></div>
 <div class="card" style="background:#e65100"><b>④ อธิบายได้</b>ตอบปากเปล่า 2 ข้อ + ใน <code style="background:rgba(0,0,0,.25);color:#fff">safety_lockout</code> Scene ตรวจอะไร 3 ข้อ</div>
@@ -239,6 +239,7 @@
 </ol>
 <div class="see"><b>ควรเห็น:</b> เครื่องอัด เครื่องกัด หอผึ่งเย็น · <b>เวลาในระบบ</b> 08:00 · แท็บ <b>ภารกิจ (12)</b> · แผงซ้าย <code>machine_control/</code></div>
 <div class="tip">เปิดระบบ<b>ก่อน</b>จับคู่ · ความเร็วอาจกลับเป็น <b>×1</b>: กด <b>×10</b> ในหน้า 26</div>
+<div class="no"><b>ไม่พบระบบที่ค้นหา</b> / มีแต่สำเนา: <b>ตั้งค่า › ระบบ › ที่มาของระบบ › ระบบที่มากับโปรแกรม</b> แล้วค้นใหม่</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s08)" data-theme="default" lang="en-US" data-marpit-pagination="12" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s08);--theme:default;" data-marpit-pagination-total="49">
@@ -255,7 +256,7 @@
 <li><span><span class="dev scene">BENTO Scene</span> มุมขวาบน <b>ตั้งค่า</b></span></li>
 <li><span>เมนูซ้าย <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> › เลื่อนถึง <b>การเข้าถึง Modbus</b></span></li>
 <li><span>ช่อง <b>ระบบ</b> = <b>ส่วนเครื่องจักรโรงงาน (bento.machine_control…)</b></span></li>
-<li><span>เปิด <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b> (ถามรหัสลับ: เรียกโค้ช) › <b>×</b></span></li>
+<li><span>เปิด <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b> (ไม่ถามรหัส) › <b>×</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น:</b> แผงซ้าย <b>Unit ID 1</b> · <code>PLC_PORT</code> เป็นตัวเลข (ใช้เลขบนแผงของคุณ)</div>
 <div class="tip">ทำก่อนคัดลอก 5 บรรทัด ไม่งั้น <code>PLC_PORT</code> เป็น 0</div>
@@ -311,7 +312,7 @@
 <div class="credit">กล่องทึบ = รหัส ที่อยู่ และลายนิ้วมือ</div>
 </div><div>
 <ol class="steps">
-<li><span><span class="dev scene">BENTO Scene</span> <b>สร้างรหัส</b> (ขึ้น <b>ยืนยันว่าเป็นเจ้าของ</b>: โค้ชพิมพ์รหัสลับ)</span></li>
+<li><span><span class="dev scene">BENTO Scene</span> <b>สร้างรหัส</b> (ขึ้น <b>ยืนยันว่าเป็นเจ้าของ</b>: ผู้ที่ตั้งรหัสลับในคาบ 3 พิมพ์)</span></li>
 <li><span><b>ใช้ได้อีก 09:58</b>: ลากเลือกบรรทัด <code>mqtt.pair(…)</code> ทั้งบรรทัด › Ctrl+C (ไม่ใช่ปุ่ม <b>คัดลอกรหัส</b>)</span></li>
 <li><span><b>BENTO IDE</b> <b>TERMINAL</b> <code>import mqtt</code> <span class="kbd">Enter</span> › วาง <code>mqtt.pair(…)</code> <span class="kbd">Enter</span></span></li>
 <li><span><span class="dev scene">BENTO Scene</span> <b>บอร์ดขอเข้าร่วม</b> <b>ชื่ออุปกรณ์</b> <code>bento-eva-board</code> › <b>รับเข้า</b> › <b>เสร็จ</b></span></li>
@@ -878,7 +879,7 @@
 <div class="no"><b>ไม่นับ:</b> ผลจาก Emulator ต้องเป็นบอร์ดจริงของตัวเอง</div>
 </div><div>
 <div class="see">ทำที่ ×10 จดข้อความผลทั้งบรรทัดของสองภารกิจ (หลักฐานข้อ ③ คาบ 10)</div>
-<div class="no">บอร์ดขึ้น <b>LOST</b> หรือ <code>bento-mc-basic</code> <b>หลุดตั้งแต่ …</b> (เคยเจอ Eva หลุดหลัง ~20 นาที ยังไม่รู้สาเหตุ): จดเวลา บอกโค้ช ทำขั้น 3–7 ของ Eva ใหม่</div>
+<div class="no">บอร์ดหลุด (<b>LOST</b> หรือ <b>หลุดตั้งแต่ …</b>): ① จดเวลา ② ชี้เมาส์ค้างที่ชื่อแถวใน <b>ต่อบอร์ด</b> ดูว่าบอร์ดไหน ③ IDE ต่อบอร์ดนั้น › <b>Program to Device</b> ใหม่ ④ ขึ้น <code>pair:</code> error จึงจับคู่ใหม่ ⑤ ยังไม่หาย: โค้ช (หน้า 47)</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="41" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s08)" data-theme="default" lang="en-US" data-marpit-pagination="41" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s08);--theme:default;" data-marpit-pagination-total="49">
@@ -1041,9 +1042,9 @@
 <td>BOARD › <b>All</b></td>
 </tr>
 <tr>
-<td>Eva ค่าไม่ขยับ (ไม่มี <code>gateway/status</code> ใหม่) แต่ Scene ว่าต่ออยู่</td>
-<td>ยังไม่รู้สาเหตุ (เคยเจอ 3 ครั้ง 3.5–6 นาทีหลังเริ่ม)</td>
-<td><b>Program to Device</b> ใหม่</td>
+<td>บอร์ดหลุด / ค่าไม่ขยับ</td>
+<td>ยังไม่รู้</td>
+<td>① จดเวลา ② ชี้เมาส์ที่ชื่อแถวใน <b>ต่อบอร์ด</b> ③ <b>Program to Device</b> ใหม่ ④ <code>pair:</code> error: จับคู่ใหม่ ⑤ โค้ช</td>
 </tr>
 <tr>
 <td><b>LOST</b> หลังเปลี่ยนระบบ</td>
@@ -1097,8 +1098,8 @@
 <div class="cards clipcards" style="grid-template-columns:repeat(2,1fr)">
 <div class="card" style="background:#124e78"><b>ออกแบบด้วยตาราง (table-driven)</b>เพิ่มรายการ = เพิ่มแถว<span class="where">อ่านที่: Code Complete, Table-Driven Methods</span></div>
 <div class="card" style="background:#2e7d32"><b>ขนาดข้อความกับ UTF-8 (payload size)</b>อังกฤษ 1 ไบต์ ไทย 3 ไบต์<span class="where">อ่านที่: RFC 3629 (UTF-8)</span></div>
-<div class="card" style="background:#6a1b9a"><b>การสแกนสำรวจ (reconnaissance)</b>อ่านหลายที่อยู่เพื่อหาเป้า<span class="where">อ่านที่: MITRE ATT&amp;CK for ICS</span></div>
-<div class="card" style="background:#b45309"><b>ล็อกและติดป้าย (lockout/tagout)</b>ตัดพลังงาน ใส่กุญแจของช่างก่อนซ่อม<span class="where">อ่านที่: OSHA 29 CFR 1910.147</span></div>
+<div class="card" style="background:#6a1b9a"><b>สำรวจหาเป้า (Discovery)</b>ไล่อ่านหลายที่อยู่เพื่อหาเครื่อง<span class="where">อ่านที่: MITRE ATT&amp;CK for ICS T0846</span></div>
+<div class="card" style="background:#b45309"><b>ล็อกและติดป้าย (LOTO)</b>คนล็อกพลังงานด้วยกุญแจตัวเองก่อนซ่อม (≠ เครื่องล็อกเอง)<span class="where">อ่านที่: OSHA 29 CFR 1910.147</span></div>
 </div>
 <div class="clip"><b>คลิปความรู้:</b> ① ข้อเท็จจริงหลัก (นิยาม หลักการทำงาน) จากแหล่งที่น่าเชื่อถือ ② ใช้ในหน้างานจริงอย่างไร ยกตัวอย่าง 1 อย่าง ③ ทำให้คนไม่มีพื้นฐานเข้าใจง่าย เช่น ภาพหรือเปรียบเทียบ · บอกแหล่งข้อมูลในคลิป · ไม่เกิน 2 นาที · ห้ามมีชื่อ Wi-Fi รหัส IP PIN ในภาพ · ส่งที่ Creative &amp; Sharing Space ก่อนคาบ 9</div>
 </section>

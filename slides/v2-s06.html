@@ -38,7 +38,7 @@
 </div>
 <div class="cols">
 <div>
-<div class="goal"><b>ด่านออก (โค้ชติ๊ก 3 ข้อ)</b><br />1. reTerminal <b>LIVE BENTO Scene elder/</b> · Eva TERMINAL <code>[MQTT] Connected to …</code> · จด <b>TLS port = __</b> (0 ก็ผ่าน)<br />2. <code>med_cabinet</code> ขึ้น <b>ผ่าน</b><br />3. ชี้ <code>on_pullcord()</code> ได้ และบอกหัวข้อที่ส่ง <code>pullcord_call</code></div>
+<div class="goal"><b>ด่านออก (โค้ชติ๊ก 3 ข้อ)</b><br />1. reTerminal <b>LIVE BENTO Scene elder/</b> · Eva TERMINAL <code>[MQTT] Connected to …</code> · จด <b>TLS port = __</b> (0 ก็ผ่าน) และป้ายข้าง <b>bento-care-basic</b><br />2. <code>med_cabinet</code> ขึ้น <b>ผ่าน</b><br />3. ชี้ <code>on_pullcord()</code> ได้ และบอกหัวข้อที่ส่ง <code>pullcord_call</code></div>
 </div>
 <div class="c40">
 <div class="think"><b>บนโต๊ะ</b><br />โน้ตบุ๊ก BENTO Scene 0.7.5 (แชร์แล้ว) · Chrome เปิด BENTO IDE · reTerminal วง Wi-Fi เดียวกัน · Eva Kit ต่อ USB</div>
@@ -127,6 +127,10 @@
 <td>แถวล่างซ้าย</td>
 <td>ต่อ Scene อยู่ไหม (SIM / LIVE / LOST)</td>
 </tr>
+<tr>
+<td>ขวาล่าง <strong>OK WARN ALARM</strong></td>
+<td>ความปลอดภัยของอุปกรณ์ ไม่ใช่เตือนผู้พัก (ALARM กะพริบแดง)</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -185,38 +189,38 @@
 </tr>
 <tr>
 <td>2</td>
-<td><code>wander</code></td>
-<td>ผู้สูงอายุสมองเสื่อมที่ประตูทางออกกลางคืน ต้องเตือน</td>
-<td><strong>คนแตะ</strong> 2 ปุ่ม › ส่ง <code>wander_exit</code></td>
-<td>6 วินาที</td>
-</tr>
-<tr>
-<td>3</td>
 <td><code>fridge_warm</code></td>
 <td>ตู้เย็นยาเกิน 8 °C ต้องเตือน</td>
 <td>ส่ง <code>fridge_excursion</code> เอง</td>
 <td>30 วินาทีหลังเกิน 8 °C</td>
 </tr>
 <tr>
-<td>4</td>
+<td>3</td>
 <td><code>night_round</code></td>
 <td>รอบ 21:00 ตั้งเตือนแผ่นทั้ง 8 และประตูทางออก</td>
 <td><strong>คนแตะ</strong> 2 ปุ่ม</td>
 <td>60 วินาที</td>
 </tr>
 <tr>
-<td>5</td>
+<td>4</td>
 <td><code>call_ack</code></td>
 <td>มีคนกดเรียก ต้องรับทราบที่เคาน์เตอร์</td>
 <td><strong>คนแตะ</strong> รับทราบเตือน</td>
 <td>12 วินาที</td>
 </tr>
 <tr>
-<td>6</td>
+<td>5</td>
 <td><code>pullcord</code></td>
 <td>เชือกดึงในห้องน้ำ: เตือน รับทราบ และเตือนอีกครั้งถ้าไม่มีใครไปภายใน 3 นาที</td>
 <td>ส่งเอง + <strong>คนแตะ</strong> + เตือนซ้ำ</td>
 <td>3 ข้อ (หน้า 38)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>wander</code></td>
+<td>ผู้สูงอายุสมองเสื่อมที่ประตูทางออกกลางคืน ต้องเตือน</td>
+<td><strong>คนแตะ</strong> ปุ่มประตู › ส่ง <code>wander_exit</code></td>
+<td>6 วินาที</td>
 </tr>
 </tbody>
 </table>
@@ -241,7 +245,7 @@
 <td><code>bed_exit</code></td>
 <td>ผู้สูงอายุลุกจากแผ่นที่ตั้งเตือนไว้ ต้องเตือน</td>
 <td><code>bed_exit</code></td>
-<td><strong>คนแตะ</strong> 2 ปุ่ม</td>
+<td><strong>คนแตะ</strong> ปุ่มแผ่น</td>
 </tr>
 <tr>
 <td><code>fridge_cold</code></td>
@@ -305,7 +309,7 @@
 <div class="when">0:15 – 0:40 · ช่วง 1 · BENTO Scene</div>
 <h1 id="%E0%B8%8A%E0%B9%88%E0%B8%A7%E0%B8%87-1-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9E%E0%B8%B1%E0%B8%81%E0%B9%83%E0%B8%99-scene-%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94-tls">ช่วง 1: เปิดบ้านพักใน Scene แล้วลองเปิด TLS</h1>
 <div class="lead">ดูก่อนว่าข้อความของบ้านพักวิ่งในเครือข่ายแบบอ่านออกทุกตัว แล้วลองเปิด TLS ก่อนบอร์ดตัวแรกจะต่อ (TLS เป็นการลอง ไม่ให้คะแนน)</div>
-<div class="flow"><b>เปลี่ยนระบบ<br />เป็นบ้านพัก</b><i>→</i><b>ดูแผง<br />ข้อความ MQTT</b><i>→</i><b>ตั้งค่า › ความปลอดภัย<br />TLS ฝั่งโบรกเกอร์</b><i>→</i><b>สถานะ TLS<br />จดค่าที่เห็น</b></div>
+<div class="flow"><b>เปลี่ยนระบบ<br />เป็นบ้านพัก</b><i>→</i><b>ดูแผง<br />ข้อความ MQTT</b><i>→</i><b>ตั้งค่า › การเชื่อมต่อ › ความปลอดภัย<br />TLS ฝั่งโบรกเกอร์</b><i>→</i><b>สถานะ TLS<br />จดค่าที่เห็น</b></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s06)" data-theme="default" lang="en-US" data-marpit-pagination="13" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s06);--theme:default;" data-marpit-pagination-total="54">
 <header><a href="../index.html#s06">หน้าหลักคอร์ส</a></header>
@@ -367,7 +371,7 @@
 <li>แผง <b>ข้อความ MQTT</b> อยู่ใน Scene (ปลายทาง) จึงยังอ่านออก</li>
 <li>TLS ไม่แก้ค่าที่เซนเซอร์วัดผิด</li>
 </ul>
-<div class="think">"เชือกดึงห้อง 107" เป็นข้อมูลสุขภาพตาม PDPA โค้ดห้ามส่งขึ้นโบรกเกอร์ที่ใครก็อ่านได้ (app.py บรรทัด 35–38)</div>
+<div class="think">"เชือกดึงห้อง 107" เป็นข้อมูลสุขภาพตาม PDPA คอมเมนต์ในโค้ด (app.py บรรทัด 35–38) ห้ามส่งขึ้นโบรกเกอร์ที่ไม่มีรหัสผ่าน แต่โค้ดไม่ได้ตรวจ TLS ให้ ต้องเปิดเอง</div>
 </div>
 </div>
 </section>
@@ -418,7 +422,7 @@
 <header><a href="../index.html#s06">หน้าหลักคอร์ส</a></header>
 <div class="when">0:40 – 1:20 · ช่วง 2 · reTerminal ก่อน แล้ว Eva Kit</div>
 <h1 id="%E0%B8%8A%E0%B9%88%E0%B8%A7%E0%B8%87-2-%E0%B8%88%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%A5%E0%B8%87-smart-hmi-%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9E%E0%B8%B1%E0%B8%81%E0%B8%9A%E0%B8%99%E0%B8%AA%E0%B8%AD%E0%B8%87%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94">ช่วง 2: จับคู่ใหม่ แล้วลง Smart HMI บ้านพักบนสองบอร์ด</h1>
-<div class="lead">โปรแกรมเดียวกันทั้งสองบอร์ด (app.py บรรทัด 34) ทำ reTerminal ก่อน (จับคู่ด้วยโปรแกรม 2 บรรทัด) แล้วค่อยทำ Eva Kit</div>
+<div class="lead">ตัวอย่างเดียวกันลงได้ทั้งสองบอร์ด (ตัวกรอง Board ใน Examples หน้า 24) ทำ reTerminal ก่อน (จับคู่ด้วยโปรแกรม 2 บรรทัด) แล้วค่อยทำ Eva Kit</div>
 <div class="flow"><b>Scene<br />จับคู่บอร์ด</b><i>→</i><b>IDE<br />ส่งรหัสจับคู่</b><i>→</i><b>Scene<br />รับเข้า</b><i>→</i><b>IDE เปิดตัวอย่าง<br />วาง 5 บรรทัด</b><i>→</i><b>Program<br />to Device</b><i>→</i><b>จอขึ้น<br />LIVE</b></div>
 <div class="fig" style="margin-top:.4em">
 <img class="s6dg" src="img/v2/an_s06_pairing_steps.svg" alt="การจับคู่ 5 จังหวะ 1 Scene สร้างรหัส ใช้ได้ 10 นาที 2 บอร์ดส่ง mqtt.pair รหัส 3 Scene ขึ้นการ์ด บอร์ดขอเข้าร่วม คนกดรับเข้า 4 Scene ส่งบันทึกการจับคู่ port 1884 tls_port หัวข้อ elder 5 บอร์ดต่อโบรกเกอร์ด้วยบันทึกนั้น" style="max-height:170px" />
@@ -581,7 +585,7 @@ mqtt.pair(<span class="hljs-string">&quot;&lt;รหัสจาก Scene&gt;&qu
 <ol class="steps">
 <li><span><span class="dev scene">BENTO Scene</span> แผงซ้าย <b>ต่อบอร์ด</b> › <b>บอร์ด</b> › <b>bento-care-basic</b> <b>ต่ออยู่</b> 2 แถว</span></li>
 <li><span>จดป้ายข้างชื่อ: TLS ปิด = <b>ไม่เข้ารหัส</b> · TLS เปิด = <b>TLS</b></span></li>
-<li><span><b>ตั้งค่า</b> › <b>ความปลอดภัย</b> › <b>สถานะ TLS</b> › จดค่า <b>ยืนยันตัวตนแล้ว</b> (0 ก็ถูก)</span></li>
+<li><span><b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b> › <b>สถานะ TLS</b> › จดค่า <b>ยืนยันตัวตนแล้ว</b> (= อุปกรณ์ที่ผ่าน mTLS · TLS ฝั่งโบรกเกอร์ได้ 0 ถูกแล้ว)</span></li>
 </ol>
 <div class="see"><b>ผ่านด่านออกข้อ 1</b> เมื่อ reTerminal LIVE · Eva <code>[MQTT] Connected to …</code> · จด TLS port แล้ว</div>
 <div class="warn">เปิด TLS แล้วยัง <b>ไม่เข้ารหัส</b>: จับคู่ใหม่ › Program to Device ใหม่ · <b>หลุดตั้งแต่ …</b>: หน้า 51</div>
@@ -617,6 +621,7 @@ mqtt.pair(<span class="hljs-string">&quot;&lt;รหัสจาก Scene&gt;&qu
 <li><span>แถว <b>ตู้ยาเปิดค้าง ต้องเตือน</b> › <b>เริ่ม</b> › มองจอทั้งสองบอร์ด</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ภายใน 12 วินาที กรอบเขียว <b>ผ่าน ครบทุกข้อใน … วินาที</b></div>
+<div class="warn" style="font-size:.74em">สองบอร์ดส่งชื่อ <code>bento-care-basic</code> เหมือนกัน Scene แยกไม่ออกว่าบอร์ดไหนทำให้ผ่าน · มองแถวล่างจอ Eva: <b>ส่งสถานะ #… แล้ว</b> เลขต้องเพิ่ม = Eva ส่งเอง</div>
 </div>
 </div>
 </section>
@@ -691,7 +696,7 @@ mqtt.pair(<span class="hljs-string">&quot;&lt;รหัสจาก Scene&gt;&qu
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="32" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s06)" data-theme="default" lang="en-US" data-marpit-pagination="32" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s06);--theme:default;" data-marpit-pagination-total="54">
 <header><a href="../index.html#s06">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B9%81%E0%B8%81%E0%B8%99-20-%E0%B8%9A%E0%B8%A3%E0%B8%A3%E0%B8%97%E0%B8%B1%E0%B8%94-%E0%B8%81%E0%B8%8E%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%94%E0%B8%B6%E0%B8%87%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B8%95%E0%B8%A3%E0%B8%87%E0%B8%99%E0%B8%B5%E0%B9%89">แกน 20 บรรทัด: กฎเชือกดึงอยู่ตรงนี้</h2>
+<h2 id="%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%81%E0%B8%81%E0%B8%A3%E0%B8%A1-%E0%B8%81%E0%B8%8E%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%94%E0%B8%B6%E0%B8%87%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B8%95%E0%B8%A3%E0%B8%87%E0%B8%99%E0%B8%B5%E0%B9%89">แกนของโปรแกรม: กฎเชือกดึงอยู่ตรงนี้</h2>
 <div class="cols">
 <div class="c55">
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># hmi_examples/elder_care/scene_basic/app.py เลขบรรทัด = ต้นฉบับ ไฟล์คุณลบ 1 (อ่านอย่างเดียว ไม่ต้องพิมพ์)</span>
@@ -706,6 +711,7 @@ mqtt.subscribe(T_ALARMS)                          <span class="hljs-comment"># �
         a.append(<span class="hljs-string">&quot;pullcord_unanswered&quot;</span>)
     <span class="hljs-keyword">if</span> V[<span class="hljs-string">&quot;pulls&quot;</span>] &gt; <span class="hljs-number">0</span>:
         a.append(<span class="hljs-string">&quot;pullcord_call&quot;</span>)
+<span class="hljs-comment"># … ใน send() (บรรทัด 648) ส่งรายการเตือนที่รวมแล้ว</span>
     msg = {<span class="hljs-string">&quot;board&quot;</span>: CLIENT, <span class="hljs-string">&quot;n&quot;</span>: L[<span class="hljs-string">&quot;n&quot;</span>], <span class="hljs-string">&quot;alarms&quot;</span>: a,   <span class="hljs-comment"># บรรทัด 653</span>
            <span class="hljs-string">&quot;top_priority&quot;</span>: top(), <span class="hljs-string">&quot;ack&quot;</span>: <span class="hljs-built_in">int</span>(AK[<span class="hljs-string">&quot;ack&quot;</span>])}
         mqtt.publish(T_STATUS, json.dumps(msg))  <span class="hljs-comment"># บรรทัด 658</span>
@@ -732,7 +738,7 @@ mqtt.subscribe(T_ALARMS)                          <span class="hljs-comment"># �
 <div class="when">2:00 – 2:30 · ช่วง 4 · ภารกิจที่ต้องมีคนแตะ</div>
 <h1 id="%E0%B8%8A%E0%B9%88%E0%B8%A7%E0%B8%87-4-%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94%E0%B8%97%E0%B8%B3%E0%B9%81%E0%B8%97%E0%B8%99%E0%B8%84%E0%B8%99%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%84%E0%B8%94%E0%B9%89">ช่วง 4: ภารกิจที่โค้ดทำแทนคนไม่ได้</h1>
 <div class="lead">night_round · call_ack · pullcord ต้องมีผู้ดูแลแตะจอ และ bed_exit กับ wander ต้องแตะตั้งเตือนทันทีหลังกดเริ่ม</div>
-<div class="flow"><b>รีเซ็ตระบบ<br />ก่อนทุกข้อ</b><i>→</i><b>night_round<br />แตะ 2 ปุ่ม</b><i>→</i><b>call_ack<br />รอ แล้วแตะ</b><i>→</i><b>pullcord<br />แตะ แล้วรอ</b><i>→</i><b>bed_exit · wander<br />แตะ 2 ปุ่มหลังเริ่ม</b></div>
+<div class="flow"><b>รีเซ็ตระบบ<br />ก่อนทุกข้อ</b><i>→</i><b>night_round<br />แตะ 2 ปุ่ม</b><i>→</i><b>call_ack<br />รอ แล้วแตะ</b><i>→</i><b>pullcord<br />แตะ แล้วรอ</b><i>→</i><b>bed_exit · wander<br />แตะปุ่มของข้อนั้นหลังเริ่ม</b></div>
 <div class="budget"><span>ความเร็ว <b>×10</b></span><span>แตะที่ <b>reTerminal</b></span><span>แตะไม่ทัน ใช้ <b>×1</b></span></div>
 <div class="fig" style="margin-top:.3em">
 <img class="s6dg" src="img/v2/dg_s06_reset_before_mission.svg" alt="ไม่กดรีเซ็ตระบบ คำเตือนของข้อก่อนค้างอยู่ Scene ขึ้นไม่ผ่าน บอร์ดรายงานไว้แล้วก่อนเริ่มเหตุขัดข้อง กดรีเซ็ตระบบแล้ว alarms ว่าง เริ่ม บอร์ดส่งคำใหม่ ผ่าน" style="max-height:175px" />
@@ -777,7 +783,7 @@ mqtt.subscribe(T_ALARMS)                          <span class="hljs-comment"># �
 <li><span>แตะ <b>ตั้งแผ่น 0/8</b> 1 ครั้ง · แถวล่างนับ <b>ส่งคำสั่งแผ่น 1/8</b> ถึง <b>8/8</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> กรอบเขียว <b>ผ่าน ครบทุกข้อใน …</b> · จอ: <b>เตือนประตู</b> = <b>ตั้งแล้ว</b> · <b>ลุกเตียง / ตั้งเตือน</b> = <b>0 / 8</b></div>
-<div class="warn">ก่อนเริ่มปุ่มขวาเป็น <b>ปลดแผ่น 8/8</b> อยู่แล้ว (รีเซ็ตระบบไม่ปลดปุ่ม): แตะ <b>ปลดเตือนประตู</b> และ <b>ปลดแผ่น 8/8</b> › <b>รีเซ็ตระบบ</b> › เริ่มใหม่</div>
+<div class="warn"><b>ก่อนเริ่มทุกข้อในช่วงนี้:</b> ปุ่มไหนขึ้นคำว่า <b>ปลด…</b> แตะปุ่มนั้นจนเป็น <b>ตั้ง…</b> › <b>รีเซ็ตระบบ</b> › แล้วจึงเริ่ม (รีเซ็ตอย่างเดียวไม่ปลดปุ่ม)</div>
 </div>
 </div>
 </section>
@@ -800,7 +806,7 @@ mqtt.subscribe(T_ALARMS)                          <span class="hljs-comment"># �
 <li><span><span class="dev scene">BENTO Scene</span> <b>×10</b> › <b>รีเซ็ตระบบ</b> › รอ <code>"alarms": []</code> › <b>ภารกิจ</b> › <b>มีคนกดเรียก ต้องรับทราบที่เคาน์เตอร์</b> › <b>เริ่ม</b></span></li>
 <li><span><span class="dev ret">reTerminal</span> <b>รอ</b>ให้ <b>เรียกที่ยังเปิด</b> มากกว่า 0</span></li>
 <li><span>แตะ <b>รับทราบเตือน</b> (ยังไม่ผ่าน: แตะซ้ำทุกราว 4 วินาที)</span></li>
-<li><span><span class="dev scene">BENTO Scene</span> <b>ข้อความ MQTT</b> › แถว <code>elder/alarm/ack</code> จด <code>id</code> › แถว <code>elder/alarms</code> ถัดไป จด <code>aid</code> = <b>หลักฐาน (ก)</b></span></li>
+<li><span><span class="dev scene">BENTO Scene</span> <b>ข้อความ MQTT</b> › แถว <code>elder/alarm/ack</code> › <span class="kbd">Enter</span> (ขยายแถว) จด <code>id</code> › แถว <code>elder/alarms</code> ถัดไป › <span class="kbd">Enter</span> จด <code>aid</code> = <b>หลักฐาน (ก)</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> กรอบเขียว <b>ผ่าน</b> · <code>id</code> = <code>aid</code> · แถวล่างจอ <b>Scene รับคำสั่ง #… แล้ว</b></div>
 <div class="warn">แตะก่อนจอเห็นการเรียก บอร์ดส่ง <code>{"prio": 0, …}</code> Scene ไม่นับ แตะอีกครั้ง</div>
@@ -831,7 +837,7 @@ mqtt.subscribe(T_ALARMS)                          <span class="hljs-comment"># �
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="39" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s06)" data-theme="default" lang="en-US" data-marpit-pagination="39" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s06);--theme:default;" data-marpit-pagination-total="54">
 <header><a href="../index.html#s06">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88-bed_exit-%E0%B9%81%E0%B8%A5%E0%B8%B0-wander-%E0%B9%81%E0%B8%95%E0%B8%B0%E0%B8%AA%E0%B8%AD%E0%B8%87%E0%B8%9B%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%97%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B8%94%E0%B9%80%E0%B8%A3%E0%B8%B4%E0%B9%88%E0%B8%A1">ภารกิจ <code>bed_exit</code> และ <code>wander</code>: แตะสองปุ่มทันทีหลังกดเริ่ม</h2>
+<h2 id="%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88-bed_exit-%E0%B9%81%E0%B8%A5%E0%B8%B0-wander-%E0%B9%81%E0%B8%95%E0%B8%B0%E0%B8%9B%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%99%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B8%97%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B8%94%E0%B9%80%E0%B8%A3%E0%B8%B4%E0%B9%88%E0%B8%A1">ภารกิจ <code>bed_exit</code> และ <code>wander</code>: แตะปุ่มของข้อนั้นทันทีหลังกดเริ่ม</h2>
 <div class="play">
 <div>
 <div class="duo">
@@ -842,10 +848,10 @@ mqtt.subscribe(T_ALARMS)                          <span class="hljs-comment"># �
 </div>
 <div>
 <ol class="steps">
-<li><span><span class="dev scene">BENTO Scene</span> <b>×10</b> › <b>รีเซ็ตระบบ</b> › รอ <code>"alarms": []</code></span></li>
+<li><span><span class="dev ret">reTerminal</span> ปุ่มไหนขึ้น <b>ปลด…</b> แตะจนเป็น <b>ตั้ง…</b> › <span class="dev scene">BENTO Scene</span> <b>×10</b> › <b>รีเซ็ตระบบ</b> › รอ <code>"alarms": []</code></span></li>
 <li><span><b>ภารกิจ</b> › <b>ผู้สูงอายุลุกจากแผ่นที่ตั้งเตือนไว้ ต้องเตือน</b> › <b>เริ่ม</b></span></li>
-<li><span><span class="dev ret">reTerminal</span> <b>ทันที</b> แตะ <b>ตั้งเตือนประตู</b> แล้ว <b>ตั้งแผ่น 0/8</b> (หน้า 35)</span></li>
-<li><span>ทำข้อ 1–3 ซ้ำกับ <b>ผู้สูงอายุสมองเสื่อมที่ประตูทางออกกลางคืน ต้องเตือน</b> (<code>wander</code>)</span></li>
+<li><span><span class="dev ret">reTerminal</span> <b>ทันที</b> แตะ <b>ตั้งแผ่น 0/8</b> ปุ่มเดียว (หน้า 35)</span></li>
+<li><span>ทำข้อ 1–2 ซ้ำกับ <b>ผู้สูงอายุสมองเสื่อมที่ประตูทางออกกลางคืน ต้องเตือน</b> (<code>wander</code>) แล้วแตะ <b>ตั้งเตือนประตู</b> ปุ่มเดียว</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> กรอบเขียว <b>ผ่าน</b> ทั้งสองข้อ</div>
 <div class="think"><b>ทำไม:</b> Scene นับคนลุกเฉพาะแผ่นที่ตั้งเตือน · ไม่ตั้งเตือนประตู บอร์ดไม่ส่ง <code>wander_exit</code></div>
@@ -869,7 +875,7 @@ PULL_MAX = <span class="hljs-number">120</span>               <span class="hljs-
 <div>
 <div class="think" style="margin-top:0"><b>ทายก่อน:</b> บอร์ดเตือน "ไม่มีใครไป" ที่ 2 นาที <code>pullcord</code> จะผ่านไหม เพราะอะไร</div>
 <ol class="steps">
-<li><span><b>BENTO IDE</b> (ต่อ reTerminal) › ค้น <code>PULL_MAX = 180</code> › แก้เป็น <code>120</code> › <b>Program to Device</b></span></li>
+<li><span><b>BENTO IDE</b> (บอร์ดที่ต่ออยู่) › ค้น <code>PULL_MAX = 180</code> › แก้เป็น <code>120</code> › <b>Program to Device</b></span></li>
 <li><span><span class="dev scene">BENTO Scene</span> <b>×10</b> › <b>รีเซ็ตระบบ</b> › รอ <code>"alarms": []</code> › เริ่ม <code>pullcord</code> › แตะรับทราบตามเดิม › รอ</span></li>
 <li><span>อ่านผล › <b>แก้กลับเป็น 180</b> › <b>Program to Device</b> › <b>รีเซ็ตระบบ</b></span></li>
 </ol>
@@ -949,7 +955,7 @@ PULL_MAX = <span class="hljs-number">120</span>               <span class="hljs-
 <li><code>draw()</code> วาด 1 ใน 4 ส่วนทุก 125 ms (900–906) บอร์ดจึงอ่าน MQTT ทัน</li>
 <li><code>show()</code> สั่งวิดเจ็ตเฉพาะเมื่อข้อความเปลี่ยน</li>
 </ul>
-<div class="try"><b>ลองเอง:</b> ค้น <code>V["darmed"] =</code> ตอบว่าการ์ด <b>เตือนประตู</b> ได้ค่าจากหัวข้อไหนของ Scene (ชื่อหัวข้ออยู่บรรทัด 98–102)</div>
+<div class="try"><b>ลองเอง:</b> ค้น <code>V["darmed"] =</code> ตอบว่าการ์ด <b>เตือนประตู</b> ได้ค่าจากหัวข้อไหน<b>บ้าง</b> (มี 2) ของ Scene (ชื่อหัวข้ออยู่บรรทัด 98–102)</div>
 </div>
 </div>
 </section>
@@ -1222,10 +1228,10 @@ PULL_MAX = <span class="hljs-number">120</span>               <span class="hljs-
 <header><a href="../index.html#s06">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99--%E0%B8%84%E0%B8%A5%E0%B8%B4%E0%B8%9B%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%A3%E0%B8%B9%E0%B9%89-%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%8A%E0%B8%AA%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%84%E0%B8%99%E0%B8%A5%E0%B8%B0-1-%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87">การบ้าน · คลิปความรู้: โค้ชสุ่มให้คนละ 1 เรื่อง</h2>
 <div class="cards clipcards" style="grid-template-columns:repeat(2,1fr)">
-<div class="card" style="background:#124e78"><b>poll กับ callback (event-driven)</b>ถามเป็นรอบ หรือระบบเรียกเมื่อเกิดเหตุ<span class="where">อ่านที่: LVGL docs: Events</span></div>
-<div class="card" style="background:#6a1b9a"><b>ลำดับเตือน (alarm priority)</b>ระดับตามความรุนแรงและเวลาที่ต้องตอบ<span class="where">อ่านที่: ISA-18.2 · หน้า 6</span></div>
-<div class="card" style="background:#2e7d32"><b>จออ่านในพริบตา (high-performance HMI)</b>สีเฉพาะสิ่งผิดปกติ เรื่องสำคัญเห็นก่อน<span class="where">อ่านที่: ISA-101 · หน้า 6</span></div>
-<div class="card" style="background:#bf360c"><b>ระบบเรียกพยาบาล (nurse call)</b>สัญญาณค้างจนมีคนไปรีเซ็ตที่ห้อง<span class="where">อ่านที่: UL 1069 · หน้า 5 และ 7</span></div>
+<div class="card" style="background:#124e78"><b>poll กับ callback</b>ถามเป็นรอบ หรือระบบเรียกเมื่อเกิดเหตุ<span class="where">อ่านที่: LVGL docs: Events · สไลด์หน้า 46</span></div>
+<div class="card" style="background:#6a1b9a"><b>ลำดับเตือน (alarm priority)</b>ระดับตามความรุนแรงและเวลาที่ต้องตอบ<span class="where">อ่านที่: ISA-18.2 · สไลด์หน้า 6</span></div>
+<div class="card" style="background:#2e7d32"><b>จออ่านในพริบตา (high-performance HMI)</b>สีเฉพาะสิ่งผิดปกติ<span class="where">อ่านที่: ISA-101 · สไลด์หน้า 6</span></div>
+<div class="card" style="background:#bf360c"><b>ระบบเรียกพยาบาล (nurse call)</b>สัญญาณค้างจนมีคนไปรีเซ็ตที่ห้อง<span class="where">อ่านที่: UL 1069 · สไลด์หน้า 5, 7</span></div>
 </div>
 <div class="clip"><b>คลิปความรู้:</b> ① ข้อเท็จจริงหลัก (นิยาม หลักการทำงาน) จากแหล่งที่น่าเชื่อถือ ② ใช้ในหน้างานจริงอย่างไร ยกตัวอย่าง 1 อย่าง ③ ทำให้คนไม่มีพื้นฐานเข้าใจง่าย เช่น ภาพหรือเปรียบเทียบ · บอกแหล่งข้อมูลในคลิป · ไม่เกิน 2 นาที · ห้ามมีชื่อ Wi-Fi รหัส IP PIN ในภาพ · ส่งที่ Creative &amp; Sharing Space ก่อนคาบ 7</div>
 </section>

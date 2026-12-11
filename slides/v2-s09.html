@@ -237,13 +237,13 @@
 <td><b>สั่งเปิดปั๊ม HPU แล้ว</b></td>
 </tr>
 <tr>
-<td>exception 01</td>
-<td>ที่อยู่นี้ไม่อยู่ในช่วงที่เขียนได้</td>
+<td>exception 01 (Illegal Function)</td>
+<td>ทำคำขอนี้ไม่ได้ตอนนี้: Scene ตอบเมื่อที่อยู่ไม่อยู่ในช่วงที่เขียนได้</td>
 <td><b>PLC ไม่รับ code 1</b></td>
 </tr>
 <tr>
-<td>exception 02</td>
-<td>ไม่มีช่องนี้</td>
+<td>exception 02 (Illegal Data Address)</td>
+<td>ไม่มีที่อยู่นี้</td>
 <td><b>PLC ไม่รับ code 2</b></td>
 </tr>
 <tr>
@@ -332,7 +332,7 @@
 <ol class="steps">
 <li><span>reTerminal รันโปรแกรมแล้ว: <b>Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> ขึ้นกล่องส้ม <b>Scene ปิดการเชื่อมต่อ Modbus จาก … (N ครั้ง)</b> ปุ่ม <b>อนุญาตที่อยู่นี้</b> / <b>ไม่ใช่</b></span></li>
 <li><span>กด <b>อนุญาตที่อยู่นี้</b> › หน้า <b>การเข้าถึง Modbus</b> ช่อง <b>เพิ่มที่อยู่</b> มีที่อยู่แล้ว › <b>เพิ่ม</b> (ไม่มีอะไรขึ้น: <b>ตั้งค่า</b> › <b>✕</b> › กด <b>อนุญาตที่อยู่นี้</b> ใหม่)</span></li>
-<li><span>หน้าต่าง <b>ยืนยันว่าเป็นเจ้าของ</b>: <b>โค้ช</b> พิมพ์ <b>รหัสลับของเจ้าของ</b> › <b>ยืนยัน</b> (คุณไม่ต้องรู้รหัส)</span></li>
+<li><span>หน้าต่าง <b>ยืนยันว่าเป็นเจ้าของ</b>: <b>ผู้ที่ตั้งรหัสลับในคาบ 3</b> (โค้ช หรือคุณเอง) พิมพ์ <b>รหัสลับของเจ้าของ</b> › <b>ยืนยัน</b> · คนอื่นหันจอออก</span></li>
 </ol>
 <div class="see"><b>ควรเห็น:</b> <b>เครื่องที่เชื่อมต่อได้</b> มีที่อยู่ reTerminal · กล่องส้มหาย</div>
 </div></div>
@@ -347,7 +347,7 @@
 <ol class="steps">
 <li><span>หน้าเดิม เลื่อนถึง <b>ช่วงรีจิสเตอร์ที่เขียนได้</b> (ขึ้น <b>ยังไม่มีช่วงที่เขียนได้ (อ่านได้อย่างเดียว)</b>)</span></li>
 <li><span>แถว <b>เพิ่มช่วงที่เขียนได้</b>: <b>เริ่ม</b> = <code>0</code> · <b>สุดท้าย</b> ว่าง (= ที่อยู่เดียว)</span></li>
-<li><span>กด <b>เพิ่มช่วง</b> · ขึ้น <b>ยืนยันว่าเป็นเจ้าของ</b>: โค้ชใส่รหัสลับ › <b>ยืนยัน</b> (ใช้ได้ 5 นาที)</span></li>
+<li><span>กด <b>เพิ่มช่วง</b> · ขึ้น <b>ยืนยันว่าเป็นเจ้าของ</b>: ผู้ถือรหัส (หน้า 16) ใส่รหัสลับ › <b>ยืนยัน</b> (ใช้ได้ 5 นาที)</span></li>
 </ol>
 <div class="think">บอร์ดเขียนแค่ปั๊ม (coil 0) จึงเปิดแค่ 0: ช่องที่เขียนได้ต้องแคบที่สุด</div>
 <div class="dt">ช่วงนับที่อยู่ไม่แยกตาราง: holding 0 ก็เขียนได้ (ตัวอย่างไม่เขียน holding) · งานปรับข้อ 2 ค่อยเพิ่มช่วง <code>2</code></div>
@@ -506,10 +506,10 @@
 </ol>
 <div class="fig"><img src="img/v2/dg_s09_unlock_sequence_W2.svg" alt="ผังปลดล็อก รีเซ็ตระบบ แถว 6 เป็น 0 ไหม ไม่ใช่หยุดเรียกช่าง แถว 7 เป็น 4 ไหม ไม่ใช่ข้าม สวิตช์แถว 2 คลิกครั้งเดียว แถว 7 ไม่ใช่ 4 ภาพจาก Scene Coil 2 เป็น 1 แล้วแถว 7 เป็น 0" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:200px" /></div>
 </div><div>
-<div class="tip">ลองแล้ว (คลิกใน Scene ไม่ใช่จากบอร์ด): <b>เขียนล่าสุด Coil 2 = 1</b> แถว 6 = 0 แถว 7 = <b>0</b> · Scene ไม่มีบอร์ดต่อ: สวิตช์กลับเป็น 0 เองในครึ่งวินาที</div>
+<div class="tip">ลองแล้ว (คลิกใน Scene ไม่ใช่จากบอร์ด): <b>เขียนล่าสุด Coil 2 = 1</b> แถว 6 = 0 แถว 7 = <b>0</b> · สวิตช์กลับเป็น 0 เองในครึ่งวินาที (PLC ล้างบิตรีเซ็ตเอง)</div>
 <div class="shot"><img src="img/v2/s09_W2_unlock_coil2_written_state0.webp" alt="แผงรีจิสเตอร์ PLC ของ BENTO Scene หัวแผง เขียนล่าสุด Coil 2 = 1 แท็บ ค่าวัด แถว 6 OSSD disc 0 แถว 7 สถานะเครื่องอัด 0" style="max-height:190px" /></div>
 <div class="credit">ข้อ 4–5 ในภาพ</div>
-<div class="think">PLC ปลดล็อกเมื่อได้รีเซ็ต <b>และ</b> OSSD ตรงกันแล้วเท่านั้น ช่างจึงดูต้นเหตุก่อนกดรีเซ็ตเสมอ</div>
+<div class="think">PLC ปลดล็อกเมื่อได้รีเซ็ต <b>และ</b> OSSD ตรงกันแล้วเท่านั้น ช่างจึงดูต้นเหตุก่อนกดรีเซ็ตเสมอ · โรงงานจริง: รีเซ็ตนิรภัยด้วย<b>ปุ่มเดินสาย</b> ตรงจุดที่มองเห็นเขตอันตราย (ISO 13849-1) ไม่ใช่จากจอหรือ Modbus</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-class="sec" data-theme="default" lang="en-US" class="sec" data-marpit-pagination="28" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--class:sec;--theme:default;" data-marpit-pagination-total="49">
@@ -1006,10 +1006,10 @@
 <header><a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99--%E0%B8%84%E0%B8%A5%E0%B8%B4%E0%B8%9B%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%A3%E0%B8%B9%E0%B9%89-%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%8A%E0%B8%AA%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%84%E0%B8%99%E0%B8%A5%E0%B8%B0-1-%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87">การบ้าน · คลิปความรู้: โค้ชสุ่มให้คนละ 1 เรื่อง</h2>
 <div class="cards clipcards" style="grid-template-columns:repeat(2,1fr)">
-<div class="card" style="background:#124e78"><b>interlock: ตรวจก่อนสั่ง</b>ทุกเงื่อนไขต้องจริง เครื่องจึงเดิน<span class="where">อ่านที่: ISO 13849-1 · หน้า 21–22</span></div>
-<div class="card" style="background:#2e7d32"><b>หยุดฉุกเฉิน (E-stop)</b>กดแล้วค้าง ปลดแล้วเครื่องต้องไม่เดินเอง<span class="where">อ่านที่: ISO 13850 · หน้า 21</span></div>
-<div class="card" style="background:#6a1b9a"><b>OSSD: สัญญาณนิรภัยสองช่อง</b>สองช่องต้องตรงกัน ไม่ตรง เครื่องหยุด<span class="where">อ่านที่: IEC 61496-1 · หน้า 25</span></div>
-<div class="card" style="background:#e65100"><b>field I/O: เครื่องจริงต่อเข้า PLC</b>อุปกรณ์แต่ละชิ้นเดินสายเข้าช่อง I/O<span class="where">อ่านที่: IEC 61131-2 · หน้า 9–10</span></div>
+<div class="card" style="background:#124e78"><b>interlock: ตรวจก่อนสั่ง</b>ทุกเงื่อนไขต้องจริง เครื่องจึงเดิน<span class="where">อ่านที่: ISO 12100 ข้อ 3.28.1 · สไลด์หน้า 21–22</span></div>
+<div class="card" style="background:#2e7d32"><b>หยุดฉุกเฉิน (E-stop)</b>กดแล้วค้าง ปลดแล้วไม่เดินเอง<span class="where">อ่านที่: ISO 13850 · สไลด์หน้า 21</span></div>
+<div class="card" style="background:#6a1b9a"><b>OSSD: สัญญาณนิรภัย 2 ช่อง</b>ม่านถูกบัง สองช่องไป OFF เครื่องหยุด<span class="where">อ่านที่: IEC 61496-1 · สไลด์หน้า 25</span></div>
+<div class="card" style="background:#e65100"><b>field I/O: เครื่องจริงเข้า PLC</b>แต่ละชิ้นเดินสายเข้าช่อง I/O<span class="where">อ่านที่: IEC 61131-2 · สไลด์หน้า 9–10</span></div>
 </div>
 <div class="clip"><b>คลิปความรู้:</b> ① ข้อเท็จจริงหลัก (นิยาม หลักการทำงาน) จากแหล่งที่น่าเชื่อถือ ② ใช้ในหน้างานจริงอย่างไร ยกตัวอย่าง 1 อย่าง ③ ทำให้คนไม่มีพื้นฐานเข้าใจง่าย เช่น ภาพหรือเปรียบเทียบ · บอกแหล่งข้อมูลในคลิป · ไม่เกิน 2 นาที · ห้ามมีชื่อ Wi-Fi รหัส IP PIN ในภาพ · ส่งที่ Creative &amp; Sharing Space ก่อนคาบ 10</div>
 </section>

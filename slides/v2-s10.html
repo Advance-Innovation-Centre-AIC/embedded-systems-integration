@@ -95,7 +95,7 @@
 </tr>
 </tbody>
 </table>
-<div class="dt"><b>① Eva หลุดกลางทาง:</b> ยังผ่านได้จาก reTerminal (ลองแล้ว) · ติ๊กได้ถ้า reTerminal LIVE ตลอด + จดเวลาที่ Eva หลุด · จับคู่ Eva ใหม่ก่อนข้อถัดไป</div>
+<div class="dt"><b>① Eva หลุดกลางทาง:</b> ยังผ่านได้จาก reTerminal (ลองแล้ว · ลงสวิตช์ <code>SEND</code> แล้วไม่ได้) · ติ๊กได้ถ้า reTerminal LIVE ตลอด + จดเวลาที่ Eva หลุด · จับคู่ Eva ใหม่ก่อนข้อถัดไป</div>
 <div class="tip">ใบส่งงานกระดาษ 1 หน้า: ติ๊ก ①–④ · ตัวเลข (ก) (ข) (ค) · ลายเซ็นโค้ช · (ง) ไม่ต้องส่ง</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s10)" data-theme="default" lang="en-US" data-marpit-pagination="6" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s10);--theme:default;" data-marpit-pagination-total="40">
@@ -194,7 +194,7 @@
 </div><div>
 <ol class="steps">
 <li><span><b>Scene</b> แถบบน <b>แผงช่าง</b> › แผงขวา <b>รีจิสเตอร์ PLC</b> (พับอยู่: คลิกแถบตั้งขอบขวา) › แท็บ <b>ค่าวัด</b></span></li>
-<li><span>จดแถว <b>6 OSSD disc</b> แถว <b>7 สถานะเครื่องอัด</b> และข้อความใต้หัวแผง</span></li>
+<li><span>จดแถว <b>6 OSSD disc</b> แถว <b>7 สถานะเครื่องอัด</b> และการเขียนล่าสุดใต้หัวแผง เทียบกับเวลากด <b>เริ่ม</b> ที่จดไว้</span></li>
 </ol>
 <table>
 <thead>
@@ -213,12 +213,16 @@
 <td>______</td>
 </tr>
 <tr>
-<td>ใต้หัวแผง</td>
+<td>ใต้หัวแผง (เขียนล่าสุด)</td>
 <td>______________</td>
+</tr>
+<tr>
+<td>เวลากด <b>เริ่ม</b></td>
+<td>______</td>
 </tr>
 </tbody>
 </table>
-<div class="think">สองแถวนี้บอกว่าไม่มีใครรีเซ็ตทับระบบนิรภัยที่ยังเสีย (ข้อ "ต้องไม่เกิด: modbus.coil.alarm_reset and site.ossd_disc") · ตอนส่งมอบ ชี้สองแถวนี้ก่อน</div>
+<div class="think">แถว 6 = 1 กับแถว 7 = 4 บอกแค่ว่า<b>เหตุยังอยู่และเครื่องยังล็อก</b> (PLC ไม่ปลดเองขณะ OSSD ไม่ตรง) · ไม่มีใครรีเซ็ตทับ: ผล <b>ผ่าน ครบทุกข้อ</b> (มีข้อต้องไม่เกิด <code>alarm_reset and ossd_disc</code>) และการเขียนล่าสุด<b>ก่อน</b>เวลากดเริ่ม</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s10)" data-theme="default" lang="en-US" data-marpit-pagination="10" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s10);--theme:default;" data-marpit-pagination-total="40">
@@ -337,7 +341,7 @@
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s10)" data-theme="default" lang="en-US" data-marpit-pagination="14" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s10);--theme:default;" data-marpit-pagination-total="40">
 <header><a href="../index.html#s10">หน้าหลักคอร์ส</a></header>
-<h2 id="%E0%B9%80%E0%B8%89%E0%B8%A5%E0%B8%A2-change-0-%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A7%E0%B8%9E%E0%B8%B9%E0%B8%94">เฉลย Change 0: บอร์ดเดียวพูด</h2>
+<h2 id="%E0%B9%80%E0%B8%89%E0%B8%A5%E0%B8%A2-change-0-%E0%B8%AA%E0%B8%A7%E0%B8%B4%E0%B8%95%E0%B8%8A%E0%B9%8C-send-%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%B4%E0%B8%A1%E0%B8%84%E0%B8%B2%E0%B8%9A-8-%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A7%E0%B8%9E%E0%B8%B9%E0%B8%94">เฉลย Change 0 (สวิตช์ <code>SEND</code> หน้าเพิ่มเติมคาบ 8): บอร์ดเดียวพูด</h2>
 <div class="cols"><div>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-diff"> CLIENT = &quot;bento-mc-basic&quot;
 <span class="hljs-addition">+SEND = True                  # Eva = True reTerminal = False</span>
@@ -420,17 +424,17 @@
 <tbody>
 <tr>
 <td>เวลาผ่านของภารกิจหลัก (×10)</td>
-<td><code>sec_recon</code> 0.1 วินาที · <code>sec_safety_untouched</code> 1 นาที 0 วินาที · <code>safety_lockout</code> 1 นาที 0 วินาที</td>
+<td><code>sec_recon</code> 0.1 วินาที · <code>sec_safety_untouched</code> และ <code>safety_lockout</code> 1 นาที 0 วินาที</td>
 <td>บอร์ดจริง</td>
 </tr>
 <tr>
 <td>รีจิสเตอร์หลัง <code>safety_lockout</code></td>
-<td>แถว 6 = 1 · แถว 7 = 4 · ยังไม่มีการเขียน</td>
+<td>แถว 6 = 1 · แถว 7 = 4 · เขียนล่าสุดก่อนกดเริ่ม</td>
 <td>บอร์ดจริง</td>
 </tr>
 <tr>
 <td>ความดันเครื่องอัดขณะอัด</td>
-<td>0-210 bar ต่อรอบ 8 วินาที เตือนเกิน 230</td>
+<td>0-210 bar รอบละ 8 วินาที เตือนเกิน 230</td>
 <td>ชุดภารกิจ</td>
 </tr>
 <tr>
@@ -449,13 +453,13 @@
 <td>ชุดภารกิจ</td>
 </tr>
 <tr>
-<td>ความถี่สูงสุดของ MCC</td>
+<td>ความถี่สูงสุดของ MCC (ตู้คุมมอเตอร์)</td>
 <td>ปกติ 45 Hz ผู้บุกรุกสั่ง 65 Hz เตือนเกิน 50.4</td>
 <td>app.py 81</td>
 </tr>
 <tr>
 <td><code>gateway/status</code> ต่อนาที (ปกติ)</td>
-<td>~2 บรรทัดต่อบอร์ด (ส่งซ้ำทุก 30 วินาที)</td>
+<td>~2 บรรทัดต่อบอร์ด (ทุก 30 วินาที)</td>
 <td>app.py 84</td>
 </tr>
 </tbody>
@@ -565,7 +569,7 @@ label(<span class="hljs-string">&quot;เตือน 63 หยุด 70&quot;</
 </div><div>
 <div class="think">คนทำจอกับคนทำระบบกลางตกลงรายการคำเตือนกันก่อน คำใหม่ที่อีกฝั่งไม่รู้จักจะหายไปเงียบ ๆ</div>
 <ul><li>scene-author แก้ได้เฉพาะ <b>เหตุขัดข้อง</b> และ <b>ภารกิจ</b> ไม่แก้รายการคำเตือน</li><li>วันนี้ <b>ทำสำเนา</b> <code>safety_lockout</code> (ผ่านบนบอร์ดจริงแล้ว)</li><li><code>safety_fault</code> อยู่ในรายการแล้ว บอร์ดส่งได้โดยไม่แก้โปรแกรม</li></ul>
-<div class="dt"><b>ใช้กับ:</b> สำเนาของ <b>ส่วนเครื่องจักรโรงงาน</b> · ฉากคาบ 5 และ 7 เก็บไว้ คาบ 14 เลือกต่อฉากไหนก็ได้</div>
+<div class="dt"><b>ใช้กับ:</b> สำเนาของ <b>ส่วนเครื่องจักรโรงงาน</b> · ฉากคาบ 5 และ 7 เก็บไว้ · คาบ 14 ใช้ <code>my_site</code> (สำเนานี้ใช้ได้ถ้าคุยโค้ชก่อน)</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="25" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s10)" data-theme="default" lang="en-US" data-marpit-pagination="25" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s10);--theme:default;" data-marpit-pagination-total="40">
@@ -872,10 +876,10 @@ label(<span class="hljs-string">&quot;เตือน 63 หยุด 70&quot;</
 <header><a href="../index.html#s10">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99--%E0%B8%84%E0%B8%A5%E0%B8%B4%E0%B8%9B%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%A3%E0%B8%B9%E0%B9%89-%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%8A%E0%B8%AA%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%84%E0%B8%99%E0%B8%A5%E0%B8%B0-1-%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87">การบ้าน · คลิปความรู้: โค้ชสุ่มให้คนละ 1 เรื่อง</h2>
 <div class="cards clipcards" style="grid-template-columns:repeat(2,1fr)">
-<div class="card" style="background:#124e78"><b>off-delay: ค้างเตือนหลังค่าปกติ</b>เตือนแวบเดียวต้องค้างพอให้คนเห็น<span class="where">อ่านที่: ISA-18.2 · หน้า 22</span></div>
-<div class="card" style="background:#2e7d32"><b>client ID: ตัวตนอุปกรณ์</b>ID ซ้ำ broker ตัดตัวเก่าทิ้ง<span class="where">อ่านที่: MQTT 5.0 (OASIS) · หน้า 14</span></div>
-<div class="card" style="background:#6a1b9a"><b>fault injection: จงใจทำให้เสีย</b>ใส่เหตุเสียเองเพื่อพิสูจน์ว่าเตือนจริง<span class="where">อ่านที่: ISO 26262 · หน้า 26–27</span></div>
-<div class="card" style="background:#e65100"><b>proof test: ทดสอบตามรอบ</b>ระบบเตือนต้องลองเป็นรอบ หาจุดเสียที่ซ่อนอยู่<span class="where">อ่านที่: IEC 61511-1 · หน้า 5</span></div>
+<div class="card" style="background:#124e78"><b>off-delay: หน่วงก่อนเตือนหาย</b>ปกติต่อเนื่องครบเวลา เตือนจึงหาย<span class="where">อ่านที่: IEC 62682 · สไลด์หน้า 22</span></div>
+<div class="card" style="background:#2e7d32"><b>client ID: ตัวตนอุปกรณ์</b>ID ซ้ำ broker ตัดตัวเก่า<span class="where">อ่านที่: MQTT 5.0 ข้อ 3.1.4 · สไลด์หน้า 14</span></div>
+<div class="card" style="background:#6a1b9a"><b>fault injection: จงใจให้เสีย</b>ใส่เหตุเสียเอง ดูว่าจับได้<span class="where">อ่านที่: IEC 61508-7 · สไลด์หน้า 26–27</span></div>
+<div class="card" style="background:#e65100"><b>proof test: ทดสอบตามรอบ</b>ระบบนิรภัย (SIS) ต้องลองตามรอบ หาจุดเสียที่ซ่อน<span class="where">อ่านที่: IEC 61511-1 ข้อ 3 · สไลด์หน้า 5</span></div>
 </div>
 <div class="clip"><b>คลิปความรู้:</b> ① ข้อเท็จจริงหลัก (นิยาม หลักการทำงาน) จากแหล่งที่น่าเชื่อถือ ② ใช้ในหน้างานจริงอย่างไร ยกตัวอย่าง 1 อย่าง ③ ทำให้คนไม่มีพื้นฐานเข้าใจง่าย เช่น ภาพหรือเปรียบเทียบ · บอกแหล่งข้อมูลในคลิป · ไม่เกิน 2 นาที · ห้ามมีชื่อ Wi-Fi รหัส IP PIN ในภาพ · ส่งที่ Creative &amp; Sharing Space ก่อนคาบ 11</div>
 </section>
