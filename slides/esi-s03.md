@@ -483,6 +483,8 @@ A `gpio.button(0)` → ปุ่ม <b>USER BTN 1</b> ในแผง HW บา�
 
 ## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ง: บอร์ดใส่รหัส
 
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
 <div class="shot"><img src="img/steps/s10/rb-24.webp" alt="เลข 24 ปุ่ม Connect" style="max-height:330px"></div>
@@ -2646,7 +2648,7 @@ B `band_of(pm)` → ป้าย ระดับ 4 (ภาพ B)
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/mine-2.webp" alt="เลข 5 ลูกบิด POTEN เลข 6 ปุ่ม เปลี่ยนระบบ เลข 7 แถวระบบในรายการ เลข 8 หัวข้อวิธีต่อบอร์ดใหม่ เลข 9 ไอคอนคัดลอก" style="max-height:430px"></div>
+<div class="shot"><img src="img/steps9/s03/mine-2.webp" alt="เลข 5 ลูกบิด POTEN เลข 6 ปุ่ม เปลี่ยนระบบ เลข 7 แถวระบบในรายการ เลข 8 หัวข้อวิธีต่อบอร์ดใหม่ เลข 9 กล่อง 5 บรรทัดสำหรับบอร์ดจริง ไม่ต้องคัดลอก" style="max-height:430px"></div>
 <div class="credit">ภาพจาก BENTO Emulator และ BENTO Scene</div>
 </div>
 <div>
@@ -2654,8 +2656,8 @@ B `band_of(pm)` → ป้าย ระดับ 4 (ภาพ B)
 <li><span>ใน <b>BENTO Emulator</b> แผง <b>HW</b> ลองขยับตัวที่จะใช้แทน: ลูกบิด <b>POTEN</b> (A), <b>CAPSENSE</b> (B) หรือ <b>TILT</b> (C)</span></li>
 <li><span>ใน <b>BENTO Scene</b> กด <b>เปลี่ยนระบบ</b> ที่แถบบน</span></li>
 <li><span>ใน <b>BENTO Scene</b> เลื่อนรายการ คลิกแถวระบบของกลุ่มตามตาราง สนามของฉัน (ภาพคือแถว ฟาร์มผัก)</span></li>
-<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กด <b>วิธีต่อบอร์ดใหม่</b> (เปิดอยู่แล้วข้ามได้)</span></li>
-<li><span>ใน <b>BENTO Scene</b> กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด</span></li>
+<li><span>จับคู่ BENTO IDE ไว้แล้วตั้งแต่คาบ 1 ข้ามได้ · ยังไม่ได้จับคู่: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1)</span></li>
+<li><span>ไม่ต้องคัดลอกกล่อง 5 บรรทัด กล่องนี้ใช้กับบอร์ดจริง</span></li>
 </ol>
 </div>
 </div>
@@ -2668,13 +2670,13 @@ B `band_of(pm)` → ป้าย ระดับ 4 (ภาพ B)
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s03/mine-3.webp" alt="เลข 10 ลากคลุมบรรทัด 1 ถึง 6 เลข 11 ที่เดียวกันสำหรับวางทับ เลข 12 ปุ่มรันบน Emulator เลข 13 ปุ่ม Allow" style="max-height:330px"></div>
+<div class="shot"><img src="img/steps9/s03/mine-3.webp" alt="เลข 10 และ 11 บรรทัดบนสุดของโค้ด (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้) เลข 12 ปุ่มรันบน Emulator เลข 13 ปุ่ม Allow" style="max-height:330px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ Chrome</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 9;font-size:.62em">
-<li><span>ใน <b>BENTO IDE</b> ลากคลุมบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>)</span></li>
-<li><span>ใน <b>BENTO IDE</b> วางทับด้วย Ctrl+V (Mac ⌘V)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้ (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด)</span></li>
+<li><span>ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b> อีกครั้ง</span></li>
 <li><span>ใน <b>Chrome</b> หน้าต่าง <b>Access other apps and services on this device</b> กด <b>Allow</b></span></li>
 </ol>
@@ -2898,6 +2900,8 @@ B `gpio.led(2).on()` → ไฟ RGB ในแผง HW ติดตลอดท�
 ---
 
 ## ลองเล่น 1 ปุ่มเดียว อ่านได้ 3 แบบ: ระดับ → ขอบ → รูปแบบ · ทำตาม
+
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
 
 <div class="play">
 <div>

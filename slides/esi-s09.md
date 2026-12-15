@@ -1142,15 +1142,15 @@ C `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BR
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s09/s09-r-j2.webp" alt="Open in Python วิธีต่อบอร์ดใหม่ ไอคอนคัดลอก และบรรทัด 1 ถึง 6 เลข 6 เลข 7 เลข 8 เลข 9" style="max-height:455px"></div>
-<div class="credit">ภาพจาก BENTO IDE และ BENTO Scene เลขในภาพตรงกับขั้น</div>
+<div class="shot"><img src="img/steps/s09/s09-r-j2.webp" alt="Open in Python เลข 6 วิธีต่อบอร์ดใหม่และกล่อง 5 บรรทัดสำหรับบอร์ดจริง เลข 7 เลข 8 บรรทัด 1 ถึง 6 เลข 9" style="max-height:455px"></div>
+<div class="credit">ภาพถ่ายตอนยังวาง 5 บรรทัด เลข 7–8 ไม่ต้องทำแล้ว</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 5">
 <li><span>IDE: กด <b>Open in Python</b></span></li>
-<li><span>Scene: ที่แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b></span></li>
-<li><span>Scene: กดไอคอนคัดลอกมุมขวาบนของกล่อง 5 บรรทัด</span></li>
-<li><span>IDE: ลากเลือกบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>)</span></li>
+<li><span>จับคู่หลังเปิดระบบนี้ (ระบบนี้จับคู่แล้วข้าม): ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็ม คาบ 1 กิจกรรม 1)</span></li>
+<li><span>Scene: ไม่ต้องคัดลอกกล่อง 5 บรรทัด กล่องนี้ใช้กับบอร์ดจริง</span></li>
+<li><span>IDE: ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span></li>
 </ol>
 
 </div>
@@ -1162,16 +1162,16 @@ C `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BR
 
 <div class="play" style="grid-template-columns:1.25fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s09/s09-r-j3.webp" alt="บรรทัดที่วางแล้ว ปุ่ม Run on Emulator และปุ่มเริ่มของภารกิจ เลข 10 เลข 11 เลข 12" style="max-height:455px"></div>
+<div class="shot"><img src="img/steps/s09/s09-r-j3.webp" alt="บรรทัดบนสุดของโค้ด (ภาพถ่ายตอนยังวาง 5 บรรทัด) เลข 10 ปุ่ม Run on Emulator เลข 11 และปุ่มเริ่มของภารกิจ เลข 12" style="max-height:455px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Scene สายโรงงาน</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 9">
-<li><span>IDE: กด Cmd+V (Windows: Ctrl+V) วางทับ</span></li>
+<li><span>IDE: ไม่ต้องวาง IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span></li>
 <li><span>IDE: กด <b>Run on Emulator</b></span></li>
 <li><span>Scene: กด <b>เริ่ม</b> ภารกิจของสาย</span></li>
 </ol>
-<div class="see"><b>เช็กหลังวาง</b> บรรทัด 1 คือ <code>BROKER = "127.0.0.1"</code> และมี <code>PREFIX</code> บรรทัดเดียว</div>
+<div class="see"><b>เช็กก่อนรัน</b> บรรทัด 1 คือ <code>SCENE_IP = ""</code> และการ์ด <b>เชื่อมต่อ BENTO Scene</b> ขึ้น <b>จับคู่กับ … แล้ว</b></div>
 </div>
 </div>
 <!-- emu-ok: c ต่อจอเข้า Scene ผ่านการจับคู่ ภารกิจของคาบนี้ตัดสินบน Emulator -->

@@ -365,7 +365,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 ## กิจกรรม 1 (2/5) หาชิ้น reTerminal แล้วเลือกโหมด Emulator บนเครื่องเดียวกัน (ต่อ)
 
-<p style="font-size:.64em;margin:.1em 0"><b>แล้วเตรียมทาง</b> เลือกโหมด Emulator และคัดลอก 5 บรรทัดไว้วาง</p>
+<p style="font-size:.64em;margin:.1em 0"><b>แล้วเตรียมทาง</b> เลือกโหมด Emulator แล้วจับคู่ BENTO IDE</p>
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 4">
 <li><span>ใน <b>Scene</b> แถบบนขวา กด <b>ตั้งค่า</b></span></li>
@@ -389,15 +389,15 @@ Embedded Systems Integration คาบ 11 / 15
 ## กิจกรรม 1 (2/5) หาชิ้น reTerminal แล้วเลือกโหมด Emulator บนเครื่องเดียวกัน (ต่อ)
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 10">
-<li><span>ใน <b>Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b></span></li>
-<li><span>ใน <b>Scene</b> เลื่อนถึงกล่องโค้ด 5 บรรทัด กดไอคอน <b>คัดลอก</b></span></li>
+<li><span>ใน <b>Scene</b> ไม่ต้องเปิด <b>▸ วิธีต่อบอร์ดใหม่</b> และไม่ต้องคัดลอกกล่อง 5 บรรทัด กล่องนี้ใช้กับบอร์ดจริง</span></li>
+<li><span>ทำหน้า <b>จับคู่ BENTO IDE</b> ถัดไป (ขั้น 1–6) เปิดระบบเดิมที่จับคู่ไว้แล้ว ข้ามได้ เปลี่ยนระบบต้องจับคู่ใหม่</span></li>
 </ol></div>
 <div class="sg">
-<figure><img src="img/steps/s11/s11-r5-st-m1-11.webp" alt="เลข 11 หัวข้อ วิธีต่อบอร์ดใหม่"><figcaption>เลข 11: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r8-st-m1-12.webp" alt="เลข 12 ไอคอนคัดลอกของกล่อง 5 บรรทัด"><figcaption>เลข 12: ไอคอนคัดลอกของกล่อง 5 บรรทัด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-m1-11.webp" alt="เลข 11 หัวข้อ วิธีต่อบอร์ดใหม่ (สำหรับบอร์ดจริง ไม่ต้องกด)"><figcaption>เลข 11: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-st-m1-12.webp" alt="เลข 12 กล่อง 5 บรรทัดสำหรับบอร์ดจริง ไม่ต้องคัดลอก"><figcaption>เลข 12: ไอคอนคัดลอกของกล่อง 5 บรรทัด</figcaption></figure>
 </div>
 
-<div class="see"><b>ควรเห็น</b> ในคลิปบอร์ดมี 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code></div>
+<div class="see"><b>ควรเห็น</b> ป้ายใต้แถบบนของ Scene เป็น <b>เครื่องนี้เท่านั้น</b></div>
 
 ---
 
@@ -405,7 +405,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="think" style="font-size:.66em;margin:.2em 0"><b>อธิบาย 2 นาที:</b> บอกเพื่อนว่าการ์ด 3 ใบของตัวช่วย (Emulator บนเครื่องเดียวกัน, บอร์ดจริงใน Wi-Fi เดียวกัน, ห้องร่วม) ต่างกันที่ใครต่อกับใคร และทำไม Emulator ใช้ใบแรก ส่วนบอร์ดจริงใช้ใบที่สอง</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ทาง Emulator ของกิจกรรม 1 ใช้โหมด 1 ไม่ต้องจับคู่ (ทางจับคู่ Emulator เป็นทางเลือกในหน้าถัดไป บอร์ดจริงมีหน้าของตัวเอง)</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ทาง Emulator ของกิจกรรม 1 ใช้โหมด 1 แล้วจับคู่ BENTO IDE ในหน้าถัดไป (บอร์ดจริงมีหน้าของตัวเอง)</div>
 
 <div class="shot"><img src="img/steps/s11/s11-crop2-mode1-cards.webp" alt="การ์ดโหมด 1 Emulator บนเครื่องเดียวกัน เลข 1 ที่ถูกเลือก" style="max-height:150px"></div>
 <div class="credit">ภาพจาก BENTO Scene การ์ดตัวช่วยต่อบอร์ด การ์ดแรกคือโหมด 1</div>
@@ -415,12 +415,12 @@ Embedded Systems Integration คาบ 11 / 15
 
 <!-- emu-ok: การจับคู่ BENTO IDE ให้ที่อยู่ Scene แก่ Emulator เท่านั้น บอร์ดจริงไม่ได้รับ -->
 
-## กิจกรรม 1 ทางเลือก (Scene 0.7.4): จับคู่ Emulator แทนการวาง 5 บรรทัด
+## กิจกรรม 1 จับคู่ BENTO IDE (ทำใหม่เมื่อเปลี่ยนระบบ)
 
-<p style="font-size:.64em;margin:.1em 0"><b>ข้ามได้</b> ทางหลักคือวาง 5 บรรทัด ตามกิจกรรม 1 (3/5) ทางนี้ใช้กับ <b>Emulator</b> เท่านั้น</p>
+<p style="font-size:.64em;margin:.1em 0"><b>ทางหลักของ Emulator</b> ไม่ต้องวาง 5 บรรทัด ทางนี้ใช้กับ <b>Emulator</b> เท่านั้น บอร์ดจริงมีหน้าของตัวเอง</p>
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 0">
-<li><span>ใน <b>Scene</b> ที่ตั้งรหัสลับแล้ว (คาบ 9) ใต้แถบบน กดป้าย <b>แชร์แล้ว</b></span></li>
+<li><span>ใน <b>Scene</b> ที่ตั้งรหัสลับแล้ว (คาบ 9) ใต้แถบบน กดป้าย (<b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b> หรือ <b>แชร์แล้ว</b>)</span></li>
 <li><span>ใน <b>Scene</b> หน้าต่าง <b>แชร์และจับคู่</b> กด <b>จับคู่ BENTO IDE</b></span></li>
 <li><span>ใน <b>Scene</b> กด <b>คัดลอก</b> ข้อความจับคู่ (ห้ามโพสต์หรือส่งภาพต่อ)</span></li>
 <li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือบน กดปุ่ม <b>BENTO Scene</b></span></li>
@@ -439,7 +439,7 @@ Embedded Systems Integration คาบ 11 / 15
 ---
 
 <!-- emu-ok: ทางจับคู่ใช้กับ Emulator เท่านั้น -->
-## กิจกรรม 1 ทางเลือก (Scene 0.7.4): จับคู่ Emulator แทนการวาง 5 บรรทัด (ต่อ)
+## กิจกรรม 1 จับคู่ BENTO IDE (ทำใหม่เมื่อเปลี่ยนระบบ) (ต่อ)
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 6">
 <li><span>ใน <b>BENTO IDE</b> เปิด <code>esi-eva-board-to-scene</code> (ใช้ขั้น 1–7 ของกิจกรรม 1 (3/5) ที่อยู่ถัดไป) จบที่ <b>Open in Python</b></span></li>
@@ -456,7 +456,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 ---
 
-## กิจกรรม 1 ทางเลือก (Scene 0.7.4): จับคู่ Emulator แทนการวาง 5 บรรทัด (ต่อ)
+## กิจกรรม 1 จับคู่ BENTO IDE (ทำใหม่เมื่อเปลี่ยนระบบ) (ต่อ)
 
 <div class="shot"><img src="img/steps/s11/s11-r5-real-eva-pot50.webp" alt="จอ Emulator ลูกบิด 50 และชิ้น Eva Kit ใน Scene ขึ้น Knob 50" style="max-height:290px"></div>
 <div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ Scene (ขวา) ลูกบิด 50</div>
@@ -495,19 +495,19 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 6">
 <li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code>)</span></li>
-<li><span>ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดที่คัดลอกจาก Scene ในกิจกรรม 1 (2/5) ขั้น 12 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
+<li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span></li>
+<li><span>ไม่ต้องวาง 5 บรรทัด เบราว์เซอร์นี้จับคู่ BENTO IDE แล้ว IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> เหนือช่องโค้ด กด <b>Run on Emulator</b></span></li>
 <li><span>ใน <b>Chrome</b> ครั้งแรกถ้าขึ้นกล่องขอสิทธิ์ กด <b>Allow</b></span></li>
 <li><span>ใน <b>Emulator</b> แผง <b>Virtual Hardware Console</b> หมุน <b>POTEN</b> ไป 50</span></li>
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r5-st-eva-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-eva-08.webp" alt="เลข 8 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 8: บรรทัด 1–6 ที่เลือก</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-eva-09.webp" alt="เลข 9 5 บรรทัดที่วางแล้ว IP ปิดทึบ"><figcaption>เลข 9: 5 บรรทัดที่วางแล้ว IP ปิดทึบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-08.webp" alt="เลข 8 บรรทัด 1–6 เริ่มที่ SCENE_IP (ภาพถ่ายตอนลากเลือกไว้ ไม่ต้องเลือก)"><figcaption>เลข 8: บรรทัด 1–6 ที่เลือก</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-09.webp" alt="เลข 9 บรรทัดบนสุดของโค้ด (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)"><figcaption>เลข 9: ภาพถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อยว่างไว้</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator"><figcaption>เลข 10: ปุ่ม Run on Emulator</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-p-eva-11.webp" alt="เลข 11 ปุ่ม Allow"><figcaption>เลข 11: ปุ่ม Allow</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-p-eva-12.webp" alt="เลข 12 ลูกบิด POTEN ที่ 50 (ภาพถ่ายก่อนวาง 5 บรรทัด จอจึงขึ้น NO BROKER ของเราหลังวางต้องไม่ขึ้นป้ายนี้)"><figcaption>เลข 12: ลูกบิด POTEN ที่ 50 (ภาพถ่ายก่อนวาง 5 บรรทัด จอจึงขึ้น NO BROKER ของเราหลังวางต้องไม่ขึ้นป้ายนี้)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-eva-12.webp" alt="เลข 12 ลูกบิด POTEN ที่ 50 (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น NO BROKER ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)"><figcaption>เลข 12: ลูกบิด POTEN ที่ 50 (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น NO BROKER ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)</figcaption></figure>
 </div>
 
 ---
@@ -518,7 +518,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Emulator</b> หมุนลูกบิดต่อให้เกิน 70</span></li>
 </ol></div>
 <div class="sg">
-<figure><img src="img/steps/s11/s11-r5-p-eva-13.webp" alt="เลข 13 ลูกบิด POTEN เกิน 70 (ภาพถ่ายก่อนวาง 5 บรรทัด จอจึงขึ้น NO BROKER ของเราหลังวางต้องไม่ขึ้นป้ายนี้)"><figcaption>เลข 13: ลูกบิด POTEN เกิน 70 (ภาพถ่ายก่อนวาง 5 บรรทัด จอจึงขึ้น NO BROKER ของเราหลังวางต้องไม่ขึ้นป้ายนี้)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-p-eva-13.webp" alt="เลข 13 ลูกบิด POTEN เกิน 70 (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น NO BROKER ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)"><figcaption>เลข 13: ลูกบิด POTEN เกิน 70 (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น NO BROKER ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)</figcaption></figure>
 </div>
 
 ---
@@ -528,7 +528,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="shot"><img src="img/steps/s11/s11-r4-eva-nobroker.webp" alt="จอตัวอย่าง Eva Kit บน Emulator ป้าย NO BROKER" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO Emulator: <b>NO BROKER</b> คือจอทำงาน แต่ยังไม่ได้ต่อ Scene</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>NO BROKER</b> แปลว่ายังไม่ได้วาง 5 บรรทัด หรือกด <b>Block</b> ที่ Chrome (แก้: ทำ 6 ขั้นในหน้าถัดไป) ชิ้นค้าง 0 ให้วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> ใหม่ หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> (GitHub ของคอร์ส คาบ 11) วางในแท็บ <b>Python</b></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>NO BROKER</b> แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่ หรือกด <b>Block</b> ที่ Chrome (แก้: ทำ 6 ขั้นในหน้าถัดไป) ชิ้นค้าง 0 ให้จับคู่ BENTO IDE ใหม่ และปล่อย <code>SCENE_IP = ""</code> ว่าง หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> (GitHub ของคอร์ส คาบ 11) วางในแท็บ <b>Python</b></div>
 
 ---
 
@@ -684,18 +684,18 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 6">
 <li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "esi/"</code>)</span></li>
-<li><span>ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดที่คัดลอกจาก Scene ในกิจกรรม 1 (2/5) ขั้น 12 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
+<li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span></li>
+<li><span>ไม่ต้องวาง 5 บรรทัด เบราว์เซอร์นี้จับคู่ BENTO IDE แล้ว IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b></span></li>
 <li><span>ใน <b>Emulator</b> แผง <b>Virtual Hardware Console</b> กด <b>F1</b> ค้างไว้</span></li>
 <li><span>ใน <b>Scene</b> แถบบน กด <b>แผงช่าง</b> แล้วดูแผงข้อความ MQTT</span></li>
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r5-st-rt-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-rt-08.webp" alt="เลข 8 บรรทัด 1–6 ของตัวอย่าง"><figcaption>เลข 8: บรรทัด 1–6 ของตัวอย่าง</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-eva-09.webp" alt="เลข 9 หน้าตาหลังวาง 5 บรรทัด (ภาพจากไฟล์ Eva Kit) IP ปิดทึบ"><figcaption>เลข 9: หน้าตาหลังวาง 5 บรรทัด (ภาพจากไฟล์ Eva Kit) IP ปิดทึบ</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rt-08.webp" alt="เลข 8 บรรทัด 1–6 ของตัวอย่าง เริ่มที่ SCENE_IP"><figcaption>เลข 8: บรรทัด 1–6 ของตัวอย่าง</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-eva-09.webp" alt="เลข 9 บรรทัดบนสุดของโค้ด (ภาพจากไฟล์ Eva Kit ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)"><figcaption>เลข 9: ภาพจากไฟล์ Eva Kit ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อยว่างไว้</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-eva-10.webp" alt="เลข 10 ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)"><figcaption>เลข 10: ปุ่ม Run on Emulator (ภาพจากไฟล์ Eva Kit)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-rt-11.webp" alt="เลข 11 ปุ่ม F1 ในแผง Virtual Hardware Console (ภาพถ่ายก่อนวาง 5 บรรทัด จอจึงขึ้น NO BROKER ของเราหลังวางต้องไม่ขึ้นป้ายนี้)"><figcaption>เลข 11: ปุ่ม F1 ในแผง Virtual Hardware Console (ภาพถ่ายก่อนวาง 5 บรรทัด จอจึงขึ้น NO BROKER ของเราหลังวางต้องไม่ขึ้นป้ายนี้)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rt-11.webp" alt="เลข 11 ปุ่ม F1 ในแผง Virtual Hardware Console (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น NO BROKER ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)"><figcaption>เลข 11: ปุ่ม F1 ในแผง Virtual Hardware Console (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น NO BROKER ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-rt-12.webp" alt="เลข 12 ปุ่ม แผงช่าง"><figcaption>เลข 12: ปุ่ม แผงช่าง</figcaption></figure>
 </div>
 
@@ -730,7 +730,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="see"><b>ควรเห็น</b> ภาพล่าง จุด A ช่อง <b>ที่มา</b> จุด B แถว <code>esi/rt1/state</code> มาจาก <b>บอร์ด</b> จุด C แถว <code>esi/rt1/seen</code> ที่มาเป็น Scene ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม (แก้ใน Scene รุ่นถัดไป) ให้ดูคอลัมน์ <b>ที่มา</b></div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> มีแต่แถว <b>Scene</b> ไม่มีแถว <b>บอร์ด</b> แปลว่าตัวอย่างส่งไปหัวข้ออื่น ดูว่า <code>PREFIX</code> เป็น <code>esi/</code> และวาง 5 บรรทัดแล้ว (ถ้าใช้ทางจับคู่ Emulator ดูว่า Scene เป็นรุ่น 0.7.4 ขึ้นไป)</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> มีแต่แถว <b>Scene</b> ไม่มีแถว <b>บอร์ด</b> แปลว่าตัวอย่างส่งไปหัวข้ออื่น ดูว่า <code>PREFIX</code> เป็น <code>esi/</code> และเบราว์เซอร์นี้จับคู่ BENTO IDE แล้ว (Scene รุ่น 0.7.4 ขึ้นไป)</div>
 
 ---
 
@@ -764,6 +764,8 @@ Embedded Systems Integration คาบ 11 / 15
 ---
 
 ## กิจกรรม 1 บอร์ดจริง: Eva Kit ของฉันขยับชิ้นใน Scene (ต่อ)
+
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 8">
 <li><span>ใน <b>Scene</b> กด <b>✕</b> ปิดหน้าตั้งค่า</span></li>
@@ -1486,6 +1488,8 @@ A `E["at"] = time.ticks_ms()` → ไม่ได้ยิน Eva เกิน 6
 
 ## กิจกรรม 2 (2/4) ส่งค่าลูกบิดจาก Eva Kit (ยังไม่ต่อ Scene)
 
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+
 <div class="think" style="font-size:.66em"><b>ทาย</b> หมุนลูกบิดเกิน 85 แล้วแตะรับทราบ สถานะบนจอจะเขียนว่าอะไร</div>
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 0">
@@ -1880,18 +1884,18 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 6">
 <li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span></li>
-<li><span>ใน <b>Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b></span></li>
-<li><span>ใน <b>Scene</b> เลื่อนถึงกล่องโค้ด 5 บรรทัด กดไอคอน <b>คัดลอก</b> (คลิปบอร์ดได้ 5 บรรทัด <code>BROKER</code> ถึง <code>PREFIX</code>)</span></li>
-<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)</span></li>
-<li><span>ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดที่คัดลอกในขั้น 9 ทับบรรทัดที่เลือก เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
+<li><span>ใน <b>Scene</b> ระบบร้านกาแฟสาขาเปิดอยู่ ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> (เปลี่ยนระบบแล้วต้องจับคู่ใหม่)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ปุ่ม <b>BENTO Scene</b> › วางในช่อง <b>ข้อความ QR</b> › <b>จับคู่ · Pair</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span></li>
+<li><span>ใน <b>BENTO IDE</b> ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> เหนือช่องโค้ด กด <b>Run on Emulator</b></span></li>
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r8-mis-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r7-mis-08.webp" alt="เลข 8 หัวข้อ วิธีต่อบอร์ดใหม่"><figcaption>เลข 8: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r8-mis-09.webp" alt="เลข 9 ไอคอนคัดลอกของกล่อง 5 บรรทัด ระบบร้านกาแฟสาขา (pos/)"><figcaption>เลข 9: ไอคอนคัดลอกของกล่อง 5 บรรทัด ระบบร้านกาแฟสาขา (pos/)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r8-mis-10.webp" alt="เลข 10 บรรทัด 1–6 ที่เลือก"><figcaption>เลข 10: บรรทัด 1–6 ที่เลือก</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r8-mis-11.webp" alt="เลข 11 5 บรรทัดที่วางแล้ว PREFIX pos/"><figcaption>เลข 11: 5 บรรทัดที่วางแล้ว PREFIX pos/</figcaption></figure>
+<figure><img src="img/course/s01-pair-scene.webp" alt="เลข 8 หน้าแชร์และจับคู่ของ Scene ปุ่มจับคู่ BENTO IDE"><figcaption>เลข 8: ปุ่ม จับคู่ BENTO IDE และ คัดลอก</figcaption></figure>
+<figure><img src="img/course/s01-pair-ide.webp" alt="เลข 9 การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว"><figcaption>เลข 9: การ์ด เชื่อมต่อ BENTO Scene หลังจับคู่</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-10.webp" alt="เลข 10 บรรทัดบนสุดของโค้ด บรรทัด 1 เป็น SCENE_IP ว่าง"><figcaption>เลข 10: บรรทัดบนสุดของโค้ด</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-mis-11.webp" alt="เลข 11 บรรทัดบนสุดของโค้ด (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)"><figcaption>เลข 11: ภาพถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อยว่างไว้</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-mis-12.webp" alt="เลข 12 ปุ่ม Run on Emulator ไฟล์ร้านกาแฟสาขาเปิดอยู่"><figcaption>เลข 12: ปุ่ม Run on Emulator ไฟล์ร้านกาแฟสาขาเปิดอยู่</figcaption></figure>
 </div>
 

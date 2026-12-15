@@ -305,6 +305,8 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ## เตรียมสนาม (2/2) ต่อบอร์ดกับ BENTO IDE
 
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s02/connect.webp" alt="เลข 1 ช่อง KitProg3 USB บน Eva Kit (ภาพจากคู่มือ Infineon KIT_PSE84_EVAL) เลข 2 ปุ่ม Connect มุมขวาบน เลข 3 แถว KitProg3 CMSIS-DAP ในหน้าต่างเลือกพอร์ต เลข 4 ปุ่ม Connect ในหน้าต่างเลือกพอร์ต" style="max-height:360px"></div>
@@ -345,7 +347,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <table class="prep" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.74em;line-height:1.3;color:#fff">
 <thead><tr><th style="width:19%">ภาพ</th><th style="width:27%">โค้ชทำ (1 นาที)</th><th style="width:29%">ผู้เรียนลอง (3 นาที)</th><th style="width:25%">ได้อะไร</th></tr></thead>
 <tbody>
-<tr><td><b>1 ต่อจากคาบ 1</b></td><td>ทวนว่าคาบ 1 Emulator ขึ้น LIVE แต่ Eva ขึ้น SIM</td><td>เปิดไฟล์ถังน้ำของคาบ 1 หาบรรทัด <code>SCENE_IP</code> แล้วทายว่า <code>127.0.0.1</code> คือเครื่องไหน</td><td>เฉลยเองในกิจกรรม 2</td></tr>
+<tr><td><b>1 ต่อจากคาบ 1</b></td><td>ทวนว่าคาบ 1 Emulator ขึ้น LIVE แต่ Eva ขึ้น SIM</td><td>เปิดไฟล์ถังน้ำของคาบ 1 หาบรรทัด <code>SCENE_IP</code> แล้วทายว่า <code>127.0.0.1</code> ที่ IDE ใส่ให้ตอนรัน คือเครื่องไหน</td><td>เฉลยเองในกิจกรรม 2</td></tr>
 <tr><td><b>2 สี่ชิ้นของระบบ และสายโซ่</b></td><td>ชี้สายโซ่ เซนเซอร์ → Eva → จอ → Scene</td><td>ชี้ว่าบอร์ดในมือเราอยู่กล่องไหน</td><td>รู้ว่าโปรแกรมรันอยู่ตรงไหนของระบบ</td></tr>
 <tr><td><b>3 หัวใจดวงเดียว</b></td><td>รัน <code>hmi-ambient-evening</code> แตะโคมไฟ</td><td>หา วัด ตัดสิน ทำ โชว์ ในลูปเดียว</td><td>อ่านตัวอย่างไหนก็เจอโครงเดียวกัน</td></tr>
 <tr><td><b>4 จอคือต้นไม้ของ object</b></td><td>ชี้ต้นไม้ข้างภาพเกจ</td><td>นับ widget บนภาพเกจ</td><td>พร้อมเริ่มกิจกรรม 1</td></tr>
@@ -364,14 +366,14 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 <div>
 <ol class="steps">
-<li><span>ใน <b>BENTO IDE</b> เปิดโปรแกรมถังน้ำคาบ 1 ของคุณ ดูบรรทัด 1–5 ที่วางจาก Scene: ชี้ไป <code>127.0.0.1</code> (ภาพนี้ถ่ายก่อนวาง <code>SCENE_IP</code> จึงยังว่าง)</span></li>
-<li><span><b>จอ</b> Eva Kit ขึ้น <b>SIM</b> แต่ Emulator ขึ้น <b>LIVE</b> ทายว่า <code>127.0.0.1</code> บนบอร์ดคือเครื่องไหน จดไว้</span></li>
+<li><span>ใน <b>BENTO IDE</b> เปิดโปรแกรมถังน้ำคาบ 1 ของคุณ ดูบรรทัด 1: <code>SCENE_IP = ""</code> ยังว่าง ตอนกด <b>Run on Emulator</b> IDE ใส่ <code>127.0.0.1</code> ให้เอง</span></li>
+<li><span><b>จอ</b> Eva Kit ขึ้น <b>SIM</b> แต่ Emulator ขึ้น <b>LIVE</b> ทายว่าถ้าใส่ <code>127.0.0.1</code> บนบอร์ด จะชี้ไปเครื่องไหน จดไว้</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> บรรทัดที่มี <code>127.0.0.1</code> และคำทายที่จดไว้ (เฉลยในกิจกรรม 2)</div>
+<div class="see"><b>ควรเห็น</b> บรรทัด <code>SCENE_IP</code> ที่ยังว่าง และคำทายที่จดไว้ (เฉลยในกิจกรรม 2)</div>
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีไฟล์ถังน้ำของคาบ 1 ขอไฟล์เฉลยจากโค้ช แล้ววาง 5 บรรทัดจาก Scene ทับบรรทัด 1–6 ก่อน · ไม่ใส่รหัส Wi-Fi หรือรหัสผ่านจริงในไฟล์ที่จะแชร์</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีไฟล์ถังน้ำของคาบ 1 ขอไฟล์เฉลยจากโค้ช ไม่ต้องวาง 5 บรรทัด ปล่อย <code>SCENE_IP = ""</code> ว่าง · ไม่ใส่รหัส Wi-Fi หรือรหัสผ่านจริงในไฟล์ที่จะแชร์</div>
 
 ---
 
@@ -1003,7 +1005,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ---
 
-## กิจกรรม 4 (1/3) ต่อ Emulator เข้ากับบ้านโซลาร์ (วางโค้ดสำเร็จรูป 5 บรรทัด ไม่ต้องเขียนเอง)
+## กิจกรรม 4 (1/3) ต่อ Emulator เข้ากับบ้านโซลาร์ (จับคู่ ไม่ต้องแก้โค้ด)
 
 <!-- emu-ok: สอนโหมด 1 ของ Scene ต่อ Emulator เข้ากับ Scene บนเครื่องเดียวกัน -->
 
@@ -1011,22 +1013,22 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/link-1.webp" alt="เลข 1 ปุ่ม เปลี่ยนระบบ เลข 2 รายการ บ้านโซลาร์และแบตเตอรี่ เลข 3 หัวข้อ วิธีต่อบอร์ดใหม่ เลข 4 ไอคอนคัดลอกของกล่อง 5 บรรทัด" style="max-height:300px"></div>
+<div class="shot"><img src="img/steps9/s02/link-1.webp" alt="เลข 1 ปุ่ม เปลี่ยนระบบ เลข 2 รายการ บ้านโซลาร์และแบตเตอรี่ เลข 3 หัวข้อ วิธีต่อบอร์ดใหม่ เลข 4 กล่อง 5 บรรทัดสำหรับบอร์ดจริง ไม่ต้องคัดลอก" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO Scene และ BENTO IDE</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>ใน <b>BENTO Scene</b> กด <b>เปลี่ยนระบบ</b> มุมซ้ายบน</span></li>
 <li><span>ใน <b>BENTO Scene</b> คลิก <b>บ้านโซลาร์และแบตเตอรี่</b></span></li>
-<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> ด้านซ้าย กด <b>▸ วิธีต่อบอร์ดใหม่</b></span></li>
-<li><span>ใน <b>BENTO Scene</b> กดไอคอน <b>คัดลอก</b> ของกล่อง 5 บรรทัด</span></li>
+<li><span>จับคู่ไว้แล้วตั้งแต่คาบ 1 ข้ามได้ · ยังไม่ได้จับคู่: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1)</span></li>
+<li><span>ไม่ต้องคัดลอกกล่อง 5 บรรทัด กล่องนี้ใช้กับบอร์ดจริง</span></li>
 </ol>
 </div>
 </div>
 
 ---
 
-## กิจกรรม 4 (1/3) ต่อ Emulator เข้ากับบ้านโซลาร์ (วางโค้ดสำเร็จรูป 5 บรรทัด ไม่ต้องเขียนเอง) (ต่อ 1)
+## กิจกรรม 4 (1/3) ต่อ Emulator เข้ากับบ้านโซลาร์ (จับคู่ ไม่ต้องแก้โค้ด) (ต่อ 1)
 
 <!-- emu-ok: สอนโหมด 1 ของ Scene ต่อ Emulator เข้ากับ Scene บนเครื่องเดียวกัน -->
 
@@ -1048,19 +1050,19 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ---
 
-## กิจกรรม 4 (1/3) ต่อ Emulator เข้ากับบ้านโซลาร์ (วางโค้ดสำเร็จรูป 5 บรรทัด ไม่ต้องเขียนเอง) (ต่อ 2)
+## กิจกรรม 4 (1/3) ต่อ Emulator เข้ากับบ้านโซลาร์ (จับคู่ ไม่ต้องแก้โค้ด) (ต่อ 2)
 
 <!-- emu-ok: สอนโหมด 1 ของ Scene ต่อ Emulator เข้ากับ Scene บนเครื่องเดียวกัน -->
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps9/s02/link-3.webp" alt="เลข 9 บรรทัด 1 ถึง 6 ที่ต้องเลือก เลข 10 หลังวาง บรรทัด 1 ถึง 5 ในตัวแก้โค้ด เลข 11 ปุ่ม รันบน Emulator เลข 12 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome" style="max-height:360px"></div>
+<div class="shot"><img src="img/steps9/s02/link-3.webp" alt="เลข 9 และ 10 บรรทัดบนสุดของโค้ด (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้) เลข 11 ปุ่ม รันบน Emulator เลข 12 ปุ่ม Allow ในหน้าต่างขออนุญาตของ Chrome" style="max-height:360px"></div>
 <div class="credit">ภาพจาก BENTO Scene และ BENTO IDE</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 8">
-<li><span>ใน <b>BENTO IDE</b> ลากเลือก <b>บรรทัด 1–6</b> (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)</span></li>
-<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดที่คัดลอกจาก Scene (ขั้น 4) ทับ ด้วย Ctrl+V หรือ ⌘V แล้วเช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
+<li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้ (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด)</span></li>
+<li><span>ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b></span></li>
 <li><span>ใน <b>Chrome</b> หน้าต่าง <b>Access other apps and services on this device</b> กด <b>Allow</b></span></li>
 </ol>
@@ -1068,7 +1070,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น <b>SIM</b> แปลว่ายังไม่ได้กด Allow หรือเลือกไม่ครบบรรทัด 1–6 ก่อนวาง ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> · TERMINAL ขึ้น <code>rc=5</code>: Scene ตั้งรหัสลับไว้ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ถัดจากหน้ากรองหัวข้อ</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น <b>SIM</b> แปลว่ายังไม่ได้กด Allow หรือเบราว์เซอร์นี้ยังไม่ได้จับคู่ ดูเพิ่มที่หน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> · TERMINAL ขึ้น <code>rc=5</code>: Scene ตั้งรหัสลับไว้ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ถัดจากหน้ากรองหัวข้อ</div>
 
 ---
 
@@ -1638,7 +1640,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 **เพิ่มเติม 6**<br>**ไม่มีบอร์ด (ทำที่บ้าน):** กด **Run on Emulator** แล้วคลิกป้าย **ไฟ ปิด** บนจอ Emulator ไฟ **RGB** ในแผง **HW** ติด คลิกอีกครั้งดับ
 
-**เพิ่มเติม 8**<br>**ไม่มีบอร์ด (ทำที่บ้าน):** ขั้นนี้ใช้ Emulator อยู่แล้ว ถ้ายังไม่วาง 5 บรรทัดจาก Scene จอขึ้น SIM ได้เลย
+**เพิ่มเติม 8**<br>**ไม่มีบอร์ด (ทำที่บ้าน):** ขั้นนี้ใช้ Emulator อยู่แล้ว ถ้าเบราว์เซอร์ยังไม่ได้จับคู่กับ Scene จอขึ้น SIM ได้เลย
 
 **เพิ่มเติม 9**<br>**ไม่มีบอร์ด (ทำที่บ้าน):** กด **Run on Emulator** แล้วหมุน **POTEN** ในแผง **HW** สีบนจอเปลี่ยนตาม
 
@@ -1823,7 +1825,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div>
 <div class="tip" style="font-size:.78em"><b>ทาง A (แนะนำ)</b> เปิดไฟล์วิชา เพิ่มชิ้นของเรา แล้วบันทึกเป็นชื่อใหม่ ได้ค่าครบจากแผง HW ของ Emulator (ลูกบิด สัมผัส เอียง ปุ่ม เสียง)<br><b>ทาง B</b> เริ่มจากฉากเปล่า ลากชิ้นบอร์ดเอง ผูกค่าทีละค่า (รุ่น 0.7.5 ขึ้นไปได้หลายค่า)</div>
 
-<div class="warn" style="font-size:.72em"><b>จุดที่พลาดง่าย</b> ต้องวาง 5 บรรทัดจาก Scene ก่อนกด <b>▶ Run on Emulator</b> (หน้า <a href="#89">ให้ Emulator ส่งค่าเข้า Scene</a>) <!-- emu-ok: การบ้านไม่มีบอร์ด --></div>
+<div class="warn" style="font-size:.72em"><b>จุดที่พลาดง่าย</b> ต้องจับคู่ BENTO IDE กับ Scene ก่อนกด <b>▶ Run on Emulator</b> ไม่ต้องวาง 5 บรรทัด (หน้า <a href="#89">ให้ Emulator ส่งค่าเข้า Scene</a>) <!-- emu-ok: การบ้านไม่มีบอร์ด --></div>
 
 <div class="goal" style="font-size:.72em"><b>นำมาคาบ 3:</b> ภาพ Scene ของเรา 1 ภาพ ที่การ์ดบอร์ดมีค่าขึ้น</div>
 </div>
@@ -2103,8 +2105,8 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps" style="counter-reset:st 1;font-size:.62em"><li><span>ใน <b>BENTO IDE</b> มุมล่างของกล่องตัวอย่าง กด <b>Open in Python</b> (ถ้าถาม <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b>)</span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps9/hw/s3.webp" alt="เลข 3 ตำแหน่งที่ทำในขั้นนี้"></div>
-<ol class="steps" style="counter-reset:st 2;font-size:.62em"><li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด (ไม่เห็นกล่อง กาง <b>▸ วิธีต่อบอร์ดใหม่</b>)</span></li></ol>
+<div class="shot"><img src="img/course/s01-pair-ide.webp" alt="เลข 3 การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว"></div>
+<ol class="steps" style="counter-reset:st 2;font-size:.62em"><li><span>ใน <b>BENTO Scene</b> และ <b>BENTO IDE</b> จับคู่หลังเปิดฉากของตัวเอง: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็ม คาบ 1 กิจกรรม 1)</span></li></ol>
 </div>
 </div>
 <div class="ifnot" style="font-size:.58em">Scene ที่ตั้งรหัสลับไว้จะไม่รับ Emulator: ทำหน้า <a href="#45">ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE</a> ก่อน</div>
@@ -2117,8 +2119,8 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <!-- emu-ok: การบ้านไม่มีบอร์ด ใช้ Emulator แทน -->
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps9/hw/s4.webp" alt="เลข 4 ตำแหน่งที่ทำในขั้นนี้"></div>
-<ol class="steps" style="counter-reset:st 3;font-size:.62em"><li><span>ใน <b>BENTO IDE</b> ลากเลือกบรรทัด 1–6 (<code>SCENE_IP</code> ถึง <code>PREFIX</code>) แล้ววางทับด้วย <b>⌘V</b> / <b>Ctrl+V</b></span></li></ol>
+<div class="shot"><img src="img/steps9/hw/s4.webp" alt="เลข 4 บรรทัดบนสุดของโค้ด (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)"></div>
+<ol class="steps" style="counter-reset:st 3;font-size:.62em"><li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span></li></ol>
 </div>
 <div>
 <div class="shot"><img src="img/steps9/hw/s5.webp" alt="เลข 5 ตำแหน่งที่ทำในขั้นนี้"></div>

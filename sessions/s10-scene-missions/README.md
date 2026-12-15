@@ -199,7 +199,7 @@
 
 ### กิจกรรม 1 รันตัวอย่างของสายเรา แล้วให้ Scene ตัดสินภารกิจแรก
 - **เป้า:** ตัวอย่างระดับกลางของสายตัวเองรันและต่อกับ Scene ได้ และอ่านผลของภารกิจ 1 ข้อได้
-- **ทาย:** วาง 5 บรรทัดจาก Scene แล้วกด Run แผง **ต่อบอร์ด** ของ Scene จะขึ้นอะไร และถ้าไม่แตะ **ส่งสถานะ** ก่อนกดเริ่ม ภารกิจจะตัดสินว่าอะไร
+- **ทาย:** จับคู่ BENTO IDE แล้วกด Run แผง **ต่อบอร์ด** ของ Scene จะขึ้นอะไร และถ้าไม่แตะ **ส่งสถานะ** ก่อนกดเริ่ม ภารกิจจะตัดสินว่าอะไร
 - **ใช้จริงที่ไหน:** ร้านกาแฟต้องรู้ว่าตู้แช่เปิดค้างก่อนนมเสีย คนเฝ้าระบบเห็นผลจากการ์ดภารกิจแทนการเดา
 - **ตัวอย่าง:** id จากตารางส่วนที่ Eva เปิดได้ (ตัวอย่างจริงที่โค้ชรัน: `hmi-pos-scene-basic` ภารกิจ `fridge_door`)
 - **ทำ:**
@@ -234,21 +234,21 @@
 
 <img src="../../slides/img/steps/s10/st-sc_syslist-6.webp" alt="รายการระบบของ Scene เลข 6" width="560">
 
-**7.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กด **▸ วิธีต่อบอร์ดใหม่**
+**7.** ใน **BENTO Scene** ตั้ง **เครื่องนี้เท่านั้น** › กด **จับคู่ BENTO IDE** › กด **คัดลอก** (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1 · จับคู่หลังเปิดระบบในข้อ 6 เปลี่ยนระบบต้องจับคู่ใหม่)
 
-<img src="../../slides/img/steps/s10/st-sc_howto-7.webp" alt="หัวข้อ วิธีต่อบอร์ดใหม่ ในแผงต่อบอร์ด เลข 7" width="560">
+<img src="../../slides/img/course/s01-pair-scene.webp" alt="หน้าแชร์และจับคู่ของ Scene ปุ่มจับคู่ BENTO IDE และปุ่มคัดลอก" width="560">
 
-**8.** ใน **BENTO Scene** กล่อง 5 บรรทัด กดไอคอนคัดลอก
+**8.** ใน **BENTO IDE** ปุ่ม **BENTO Scene** › วางในช่อง **ข้อความ QR** › **จับคู่ · Pair**
 
-<img src="../../slides/img/steps/s10/st-sc_copy-8.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 8" width="560">
+<img src="../../slides/img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว" width="560">
 
-**9.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
+**9.** ใน **BENTO IDE** ดูบรรทัด 1 ยังเป็น `SCENE_IP = ""` ไม่ต้องแก้
 
-<img src="../../slides/img/steps/s10/st-ide_sel-9.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 9" width="560">
+<img src="../../slides/img/steps/s10/st-ide_sel-9.webp" alt="บรรทัดบนสุดของโค้ด บรรทัด 1 เป็น SCENE_IP ว่าง เลข 9" width="560">
 
-**10.** ใน **BENTO IDE** วาง 5 บรรทัดจากแผง **ต่อบอร์ด** (คัดลอกในข้อ 8) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว
+**10.** ใน **BENTO IDE** ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด **Run on Emulator**
 
-<img src="../../slides/img/steps/s10/st-ide_paste-10.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 10" width="560">
+<img src="../../slides/img/steps/s10/st-ide_paste-10.webp" alt="บรรทัดบนสุดของโค้ด เลข 10 (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)" width="560">
 
 **11.** ใน **BENTO IDE** แถบบน กด **Run on Emulator** <!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
 
@@ -487,17 +487,17 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 <img src="../../slides/img/steps/s10/st-sc_sysfind-6.webp" alt="หัวรายการระบบของ Scene เลข 6" width="560">
 
-**7.** ใน **BENTO Scene** แผง **ต่อบอร์ด** กดไอคอนคัดลอกของกล่อง 5 บรรทัด
+**7.** ใน **BENTO Scene** และ **BENTO IDE** จับคู่ใหม่หลังเปิดร้านกาแฟสาขา: ตั้ง **เครื่องนี้เท่านั้น** › กด **จับคู่ BENTO IDE** › ปล่อย `SCENE_IP` ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1)
 
-<img src="../../slides/img/steps/s10/st-sc_copy-7.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 7" width="560">
+<img src="../../slides/img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 7" width="560">
 
-**8.** ใน **BENTO IDE** ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ `SCENE_IP = ""` ถึง `PREFIX = "…"`
+**8.** ใน **BENTO IDE** ดูบรรทัด 1 ยังเป็น `SCENE_IP = ""` ไม่ต้องแก้
 
-<img src="../../slides/img/steps/s10/st-ide_sel-8.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 8" width="560">
+<img src="../../slides/img/steps/s10/st-ide_sel-8.webp" alt="บรรทัดบนสุดของโค้ด บรรทัด 1 เป็น SCENE_IP ว่าง เลข 8" width="560">
 
-**9.** ใน **BENTO IDE** วาง 5 บรรทัดจากแผง **ต่อบอร์ด** (คัดลอกในข้อ 7) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น `BROKER =` มี `PREFIX` บรรทัดเดียว
+**9.** ใน **BENTO IDE** ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด **Run on Emulator**
 
-<img src="../../slides/img/steps/s10/st-ide_paste-9.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 9" width="560">
+<img src="../../slides/img/steps/s10/st-ide_paste-9.webp" alt="บรรทัดบนสุดของโค้ด เลข 9 (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)" width="560">
 
 **10.** ใน **BENTO IDE** แถบบน กด **Run on Emulator** <!-- emu-ok: c ภารกิจและการทดลองของคาบรันบน Emulator -->
 
@@ -507,7 +507,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 <img src="../../slides/img/steps/s10/st-ms_start-11.webp" alt="ปุ่ม เริ่ม ของภารกิจ เลข 11" width="560">
 
-**12.** ใน **BENTO IDE** บรรทัด 393 (หาด้วย Ctrl+F) แก้ `"fridge_door_open"` เป็น `"fridge_door_opn"`
+**12.** ใน **BENTO IDE** บรรทัด 394 (หาด้วย Ctrl+F) แก้ `"fridge_door_open"` เป็น `"fridge_door_opn"`
 
 <img src="../../slides/img/steps/s10/st-alarm_line-12.webp" alt="บรรทัดโค้ดที่ใส่ชื่อคำเตือน เลข 12" width="560">
 
@@ -525,7 +525,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 *ภาพจาก BENTO IDE, BENTO Scene · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา · แถวร้านกาแฟสาขาอยู่ถัดลงไป ไม่อยู่ในภาพ · ภารกิจในภาพเป็นของระบบอื่น ปุ่มอยู่ที่เดียวกัน · การ์ดในภาพเป็นหน้าจอภาษาอังกฤษ*
 
-เลขบรรทัดของ `a.append("fridge_door_open")`: ก่อนวาง 394 หลังวาง 393
+เลขบรรทัดของ `a.append("fridge_door_open")` คือ 394 (ไม่ได้วาง 5 บรรทัด เลขจึงไม่เลื่อน ถ้าวางไปแล้วจะเป็น 393)
 
 <img src="../../slides/img/course/s10-pos-door-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail step 1 the board reports the alarm fridge_door_open did not happen within 4 system min และ Values then gateway.status.alarms has fridge_door_open เป็น false" width="560">
 
@@ -534,7 +534,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 - **ควรเห็น:** การ์ดขึ้น **ไม่ผ่าน** ข้อ 1 ค่าตอนตัดสินบอกว่า `gateway.status.alarms` ไม่มี `fridge_door_open` และแถบบนของ Scene ขึ้นชื่อที่สะกดผิด `fridge_door_opn`
 - **บอร์ดมีปัญหา:** ไม่กระทบขั้นนี้ ภารกิจตัดสินบน Emulator อยู่แล้ว
 - **ผ่านเมื่อ:** ได้ภาพการ์ดไม่ผ่านของตัวเอง และบอก 1 ประโยคว่าทำไมจอที่ยังเตือนอยู่ถึงไม่ผ่านภารกิจ
-- **ลองกับสายอื่น (โค้ชแก้แล้วรันจริงใน Emulator กับตัว basic ของระบบเดียวกัน ได้ไม่ผ่านทุกตัว):** `grid_overvoltage`→`grid_overvolt` (energy), `air_low`→`air_lo` (industry), `srv_temp_high`→`srv_temp_hi` (building), `man_trap_FZ2`→`man_trap_FZ3` (logistics บรรทัด 554 ของ `hmi-logistics-scene-basic`), `{"route":`→`{"rte":` (city ops บรรทัด 675 ของ `hmi-city-ops-scene-basic`) ค้นชื่อด้วย Ctrl+F (เลขบรรทัดเป็นของตัวอย่างก่อนวาง หลังวางเลื่อนขึ้น 1) ส่วน `supervisory` (security) กับ `med_cabinet` (elder care) ไม่มีผลแก้ชื่อที่ใช้ได้ อย่าใช้สองตัวนี้ทำกิจกรรมนี้
+- **ลองกับสายอื่น (โค้ชแก้แล้วรันจริงใน Emulator กับตัว basic ของระบบเดียวกัน ได้ไม่ผ่านทุกตัว):** `grid_overvoltage`→`grid_overvolt` (energy), `air_low`→`air_lo` (industry), `srv_temp_high`→`srv_temp_hi` (building), `man_trap_FZ2`→`man_trap_FZ3` (logistics บรรทัด 554 ของ `hmi-logistics-scene-basic`), `{"route":`→`{"rte":` (city ops บรรทัด 675 ของ `hmi-city-ops-scene-basic`) ค้นชื่อด้วย Ctrl+F (เลขบรรทัดเป็นของตัวอย่างที่ไม่ได้วาง 5 บรรทัด) ส่วน `supervisory` (security) กับ `med_cabinet` (elder care) ไม่มีผลแก้ชื่อที่ใช้ได้ อย่าใช้สองตัวนี้ทำกิจกรรมนี้
 - **ติดขัด:** ยังขึ้นผ่าน แปลว่า Emulator ยังรันโค้ดเก่า กด **Run on Emulator** ใหม่ก่อนกด **เริ่ม** <!-- emu-ok: c ภารกิจของขั้นนี้ตัดสินบน Emulator -->
 
 ### กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่
@@ -1344,6 +1344,12 @@ listen()                         # 294 B ข้อ 4 อ่านก่อน su
 <img src="../../slides/img/steps9/s02/rbi-23.webp" alt="เลข 23 บรรทัดแรกของโค้ด" width="560">
 
 #### ง: บอร์ดใส่รหัส
+
+> **เช็คก่อนต่อบอร์ด:** ที่จอบอร์ด หน้า Home › การ์ด **BENTO Playground** ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน
+> - กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น **Tap again** ให้กดซ้ำ)
+> - ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › **Delete** › **Tap again**
+>
+> บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น `[MQTT] Connecting to …` เองทั้งที่ยังไม่ได้รันอะไร
 
 **24.** ใน **BENTO IDE** เสียบสาย USB แล้วกด **Connect** มุมขวาบน
 

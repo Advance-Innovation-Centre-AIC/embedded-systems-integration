@@ -409,6 +409,8 @@ Embedded Systems Integration · คาบ 5 / 15
 
 ## กิจกรรม 1 ขั้น 2: รัน อ่านผล และเก็บกวาด
 
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+
 <div class="shot"><img src="img/steps/s05/w-conn-1.webp" alt="BENTO IDE: เลข 1 แท็บ Python" style="max-height:100px"></div>
 <div class="shot"><img src="img/steps/s05/w-conn-2.webp" alt="BENTO IDE: เลข 2 ปุ่ม Connect" style="max-height:100px"></div>
 <div class="credit">ภาพจาก BENTO IDE · มุมบนของหน้า</div>
@@ -1396,13 +1398,13 @@ C `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "�
 
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s05/sc-fb-5-6.webp" alt="BENTO Scene แผงต่อบอร์ด: เลข 5 บรรทัด วิธีต่อบอร์ดใหม่ · เลข 6 ไอคอนคัดลอกของกล่อง 5 บรรทัด" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 · IP ถูกปิดไว้</div>
+<div class="shot"><img src="img/course/s01-pair-scene.webp" alt="BENTO Scene หน้าแชร์และจับคู่: ปุ่มจับคู่ BENTO IDE และปุ่มคัดลอก" style="max-height:400px"></div>
+<div class="credit">ภาพจาก BENTO Scene</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
-<li><span>Scene: ที่แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b></span></li>
-<li><span>Scene: กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span></li>
+<li><span>Scene: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1 · เปิดระบบเดิมที่จับคู่ไว้แล้ว ข้ามได้ เปลี่ยนระบบต้องจับคู่ใหม่)</span></li>
+<li><span>IDE: ปุ่ม <b>BENTO Scene</b> › วางในช่อง <b>ข้อความ QR</b> › <b>จับคู่ · Pair</b></span></li>
 </ol>
 </div>
 </div>
@@ -1428,15 +1430,15 @@ C `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "�
 
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s05/fb-ide-9-10.webp" alt="ตัวแก้โค้ดของ BENTO IDE: เลข 10 บรรทัด 1 ถึง 6 ที่เลือกไว้ · เลข 11 5 บรรทัดหลังวาง" style="max-height:380px"></div>
+<div class="shot"><img src="img/steps/s05/fb-ide-9-10.webp" alt="ตัวแก้โค้ดของ BENTO IDE (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)" style="max-height:380px"></div>
 <div class="credit">ภาพจาก BENTO IDE · IP ถูกปิดไว้</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 9">
-<li><span>IDE: ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span></li>
-<li><span>IDE: วาง (Ctrl+V · Mac ⌘V) 5 บรรทัดที่คัดลอกจากแผง <b>ต่อบอร์ด</b> ของ Scene ในขั้น 6 ทับบรรทัด 1–6</span></li>
+<li><span>IDE: ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span></li>
+<li><span>IDE: ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span></li>
 </ol>
-<div class="see"><b>ตรวจ:</b> บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</div>
+<div class="see"><b>ตรวจ:</b> บรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code></div>
 </div>
 </div>
 

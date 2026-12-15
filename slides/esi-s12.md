@@ -837,6 +837,8 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 
 ## คำสั่งต้องมีคำยืนยัน: เงียบไม่ใช่สำเร็จ (ต่อ 2)
 
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 3">
 <li><span><span class="t"><b class="app">BENTO IDE</b> มุมขวาบน กด <b>Connect</b></span><img src="img/steps/s12/click/confirm-04.webp" alt="เลข 4 ปุ่ม Connect มุมขวาบนของ BENTO IDE"></span></li>
@@ -1041,6 +1043,8 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 ---
 
 ## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (1/4): ต่อบอร์ดกับ IDE (ต่อ)
+
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
 
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 11">
@@ -1274,6 +1278,8 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 ---
 
 ## กิจกรรม 2 ต่อ โค้ชสาธิต 5 นาที: ค่าเก่าในตัวอย่างหน้างาน hmi-elder-care-scene-basic (ต่อ)
+
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
 
 <div class="lead2">Eva Kit: เสียบสาย USB ก่อน · reTerminal ไม่ต้องกด Connect</div>
 
@@ -1893,7 +1899,7 @@ C `id !== S.pending.id` → ack ที่ id ตรงเท่านั้น �
 
 ## สนามของฉัน: ต่อตัวอย่างของกลุ่มเข้า Scene (1/2): Emulator จับคู่กับ Scene
 
-<div class="lead2">ใช้บน <b>BENTO Emulator</b> เมื่อ Scene แชร์แล้ว ทำครั้งเดียวต่อเบราว์เซอร์ · บอร์ดจริงใช้หน้า "ต่อ Eva Kit เข้า Scene"</div>
+<div class="lead2">ใช้บน <b>BENTO Emulator</b> เมื่อ Scene แชร์แล้ว ทำใหม่เมื่อเปลี่ยนระบบหรือเบราว์เซอร์ · บอร์ดจริงใช้หน้า "ต่อ Eva Kit เข้า Scene"</div>
 
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 0">

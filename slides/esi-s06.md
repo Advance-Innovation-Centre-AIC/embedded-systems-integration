@@ -589,6 +589,8 @@ B `pct.text("%d %%" % V["level"])` → สั่งป้ายเฉพาะ�
 
 ## LVGL ต่อลำโพง (2/3): ต่อ Eva Kit แล้วส่งโปรแกรม
 
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps/s06/s06-st-snd2.webp" alt="ปุ่ม Connect มุมขวาบน เลข 1 ; หน้าต่างเลือกพอร์ตของ Chrome แถว KitProg3 เลข 2 ; หน้าต่างเลือกพอร์ต ปุ่ม Connect เลข 3 ; ปุ่ม Program to Device เลข 4 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 5 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 6" style="max-height:560px"></div>
@@ -1424,26 +1426,26 @@ C `# SECURITY:` → ข้อ 8 มีบรรทัดแนวทางคว
 
 ---
 
-## สนามของฉัน (2/2): วาง 5 บรรทัดจาก Scene แล้วเริ่มภารกิจ
+## สนามของฉัน (2/2): ต่อ Emulator กับ Scene แล้วเริ่มภารกิจ
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s06/s06-st-my2.webp" alt="แผง ต่อบอร์ด ของ BENTO Scene ปุ่มคัดลอก 5 บรรทัด เลข 1 ; บรรทัด 1 ถึง 6 ถูกเลือกใน BENTO IDE เลข 2 ; หลังวาง บรรทัด 1 ขึ้นต้น BROKER เลข 3 ; ปุ่ม Run on Emulator เลข 4 ; แท็บ ภารกิจ เลข 5 ปุ่ม เริ่ม เลข 6" style="max-height:540px"></div>
+<div class="shot"><img src="img/steps/s06/s06-st-my2.webp" alt="แผง ต่อบอร์ด ของ BENTO Scene เลข 1 ; บรรทัดบนสุดของโค้ดใน BENTO IDE เลข 2 และ 3 (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้) ; ปุ่ม Run on Emulator เลข 4 ; แท็บ ภารกิจ เลข 5 ปุ่ม เริ่ม เลข 6" style="max-height:540px"></div>
 <div class="credit">ภาพ Scene และโค้ดเป็นระบบตัวอย่าง ของกลุ่มเราค่าต่างกันได้</div>
 </div>
 <div>
-<div class="tip" style="margin-top:0">Scene กับ IDE อยู่เครื่องเดียวกัน (ใช้ Emulator) <code>BROKER</code> จึงเป็น <code>127.0.0.1</code><br>Scene แชร์แล้ว: หลังขั้น 3 แก้ <code>BROKER</code> <code>PLC_HOST</code> เป็น <code>"127.0.0.1"</code></div>
+<div class="tip" style="margin-top:0">Scene กับ IDE อยู่เครื่องเดียวกัน (ใช้ Emulator): ไม่ต้องวาง 5 บรรทัด ไม่ต้องพิมพ์ <code>127.0.0.1</code> เอง<br>ยังไม่ได้จับคู่: TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
 <ol class="steps">
-<li><span>ใน <b>BENTO Scene</b> ระบบของกลุ่ม แผง <b>ต่อบอร์ด</b> เปิด <b>▸ วิธีต่อบอร์ดใหม่</b> เลื่อนลง กดคัดลอกกล่อง 5 บรรทัด</span></li>
-<li><span>ใน <b>BENTO IDE</b> ลากเลือกบรรทัด <b>1–6</b> (<code>SCENE_IP</code> ถึง <code>PREFIX</code>)</span></li>
-<li><span>ใน <b>BENTO IDE</b> วางทับ ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
+<li><span>ใน <b>BENTO Scene</b> เปิดระบบของกลุ่ม</span></li>
+<li><span>จับคู่ไว้แล้วข้ามได้ · ยังไม่ได้จับคู่: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1)</span></li>
+<li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b></span></li>
 <li><span>ใน <b>BENTO Scene</b> กดแท็บ <b>ภารกิจ</b> อ่าน <b>ก่อนเริ่ม:</b></span></li>
 <li><span>ใน <b>BENTO Scene</b> ที่ภารกิจของเรา กด <b>เริ่ม</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอ Emulator ขึ้น <b>LIVE</b> แล้ว Scene ตัดสินภารกิจ</div>
 <!-- emu-ok: Scene mode-1 teaching -->
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ยังขึ้น SIM: ยังไม่ได้วาง 5 บรรทัด · ภารกิจโรงงานเริ่มไม่ได้: เปิดสวิตช์ 0 และ 1 ในแผงรีจิสเตอร์ PLC แท็บ <b>สวิตช์</b></div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ยังขึ้น SIM: เบราว์เซอร์นี้ยังไม่ได้จับคู่ · ภารกิจโรงงานเริ่มไม่ได้: เปิดสวิตช์ 0 และ 1 ในแผงรีจิสเตอร์ PLC แท็บ <b>สวิตช์</b></div>
 </div>
 </div>
 

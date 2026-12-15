@@ -527,7 +527,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 ## กิจกรรม 1 ขั้น 1: ต่อ Emulator เข้ากับระบบ แล้วรันตัวอย่างของสายเรา
 
-<div class="think" style="margin-top:0"><b>ทาย:</b> วาง 5 บรรทัดจาก Scene แล้วกด Run แผง <b>ต่อบอร์ด</b> ของ Scene จะขึ้นอะไร</div>
+<div class="think" style="margin-top:0"><b>ทาย:</b> จับคู่ BENTO IDE แล้วกด Run แผง <b>ต่อบอร์ด</b> ของ Scene จะขึ้นอะไร</div>
 
 <div class="play sbs">
 <ol class="steps">
@@ -555,10 +555,10 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <ol class="steps" style="counter-reset:st 4">
 <li><span>ใน <b>BENTO Scene</b> แถบบนซ้าย กด <b>เปลี่ยนระบบ</b></span><img src="img/steps/s10/st-sc_change-5.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 5"></li>
 <li><span>ใน <b>BENTO Scene</b> รายการระบบ กดระบบของสายเรา</span><img src="img/steps/s10/st-sc_syslist-6.webp" alt="รายการระบบของ Scene เลข 6"></li>
-<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b></span><img src="img/steps/s10/st-sc_howto-7.webp" alt="หัวข้อ วิธีต่อบอร์ดใหม่ ในแผงต่อบอร์ด เลข 7"></li>
-<li><span>ใน <b>BENTO Scene</b> กล่อง 5 บรรทัด กดไอคอนคัดลอก</span><img src="img/steps/s10/st-sc_copy-8.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 8"></li>
+<li><span>ใน <b>BENTO Scene</b> ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1 · จับคู่หลังเปิดระบบในข้อ 6 เปลี่ยนระบบต้องจับคู่ใหม่)</span><img src="img/course/s01-pair-scene.webp" alt="หน้าแชร์และจับคู่ของ Scene ปุ่มจับคู่ BENTO IDE เลข 7"></li>
+<li><span>ใน <b>BENTO IDE</b> ปุ่ม <b>BENTO Scene</b> › วางในช่อง <b>ข้อความ QR</b> › <b>จับคู่ · Pair</b></span><img src="img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 8"></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> 5 บรรทัดของระบบเราถูกคัดลอกแล้ว</div>
+<div class="see"><b>ควรเห็น</b> การ์ด <b>เชื่อมต่อ BENTO Scene</b> ขึ้น <b>จับคู่กับ … แล้ว</b></div>
 </div>
 
 <div class="credit">ภาพจาก BENTO Scene</div>
@@ -574,8 +574,8 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 8">
-<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s10/st-ide_sel-9.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 9"></li>
-<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (คัดลอกในข้อ 8) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s10/st-ide_paste-10.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 10"></li>
+<li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span><img src="img/steps/s10/st-ide_sel-9.webp" alt="บรรทัดบนสุดของโค้ด บรรทัด 1 เป็น SCENE_IP ว่าง เลข 9"></li>
+<li><span>ใน <b>BENTO IDE</b> ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_paste-10.webp" alt="บรรทัดบนสุดของโค้ด เลข 10 (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)"></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_run-11.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 11"></li>
 <li><span>ใน <b>Chrome</b> ถ้ามีกล่องขอต่ออุปกรณ์ในเครือข่าย กด <b>Allow</b></span><img src="img/steps/s10/st-chrome_allow-12.webp" alt="กล่องของ Chrome ขอเข้าถึงอุปกรณ์ในเครือข่าย ปุ่ม Allow เลข 12"></li>
 </ol>
@@ -594,7 +594,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="shot"><img src="img/course/s10-pos-board-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ด bento-pos-basic พร้อมคำว่า Connected" style="max-height:330px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) ตัวอย่าง hmi-pos-scene-basic รันใน Emulator ท้ายชื่อบอร์ดเป็นรหัสสุ่ม ของคุณจะต่างไป</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① แผงไม่ขึ้นชื่อบอร์ด แปลว่าวางทับไม่ครบบรรทัด 1–6 หรือเปลี่ยนระบบหลังคัดลอก ให้คัดลอก 5 บรรทัดใหม่ ② IDE ขึ้น <code>KeyError: picture</code> เช่น <code>'mci_d0'</code> แปลว่าวางโค้ดลงช่องแก้โค้ดตรง ๆ ให้เปิดตัวอย่างใหม่จากลิงก์หรือกด <b>Open in Python</b></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① แผงไม่ขึ้นชื่อบอร์ด แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่ หรือจับคู่ก่อนเปลี่ยนระบบ (TERMINAL ขึ้น <code>CONNACK refused rc=5</code>) ให้จับคู่ใหม่หลังเปิดระบบของสายเรา แล้วปล่อย <code>SCENE_IP</code> ว่าง ② IDE ขึ้น <code>KeyError: picture</code> เช่น <code>'mci_d0'</code> แปลว่าวางโค้ดลงช่องแก้โค้ดตรง ๆ ให้เปิดตัวอย่างใหม่จากลิงก์หรือกด <b>Open in Python</b></div>
 
 <!-- emu-ok: c ต่อ Emulator เข้า Scene ภารกิจของคาบตัดสินบน Emulator -->
 
@@ -802,9 +802,9 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span><img src="img/steps/s10/st-ide_open-4.webp" alt="ปุ่ม Open in Python ของหน้าต่างตัวอย่าง เลข 4"></li>
 <li><span>ใน <b>BENTO Scene</b> แถบบนซ้าย กด <b>เปลี่ยนระบบ</b></span><img src="img/steps/s10/st-sc_change-5.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 5"></li>
 <li><span>ใน <b>BENTO Scene</b> รายการระบบ เลื่อนหาแล้วกด <b>ร้านกาแฟสาขา</b></span><img src="img/steps/s10/st-sc_sysfind-6.webp" alt="หัวรายการระบบของ Scene เลข 6"></li>
-<li><span>ใน <b>BENTO Scene</b> แผง <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span><img src="img/steps/s10/st-sc_copy-7.webp" alt="ไอคอนคัดลอกของกล่อง 5 บรรทัด เลข 7"></li>
+<li><span>ใน <b>BENTO Scene</b> และ <b>BENTO IDE</b> จับคู่ใหม่หลังเปิดร้านกาแฟสาขา: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1)</span><img src="img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 7"></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> 5 บรรทัดของร้านกาแฟสาขาถูกคัดลอก</div>
+<div class="see"><b>ควรเห็น</b> IDE จับคู่กับร้านกาแฟสาขาแล้ว</div>
 </div>
 
 <div class="play" style="display:block"><div class="ifnot" style="font-size:.6em">ถ้าขึ้นกล่อง <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b> <img src="img/steps9/s02/replace-box.webp" alt="กล่องถามว่าจะแทนโค้ดในช่องไหม ปุ่มสีม่วง Open" style="height:60px;width:auto;vertical-align:middle"></div></div>
@@ -821,8 +821,8 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 7">
-<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 ตั้งแต่ <code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code></span><img src="img/steps/s10/st-ide_sel-8.webp" alt="บรรทัด 1 ถึง 6 ที่เลือกในช่องโค้ด เลข 8"></li>
-<li><span>ใน <b>BENTO IDE</b> วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (คัดลอกในข้อ 7) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX</code> บรรทัดเดียว</span><img src="img/steps/s10/st-ide_paste-9.webp" alt="5 บรรทัดที่วางแล้ว บรรทัดแรกเป็น BROKER เลข 9"></li>
+<li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span><img src="img/steps/s10/st-ide_sel-8.webp" alt="บรรทัดบนสุดของโค้ด บรรทัด 1 เป็น SCENE_IP ว่าง เลข 8"></li>
+<li><span>ใน <b>BENTO IDE</b> ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_paste-9.webp" alt="บรรทัดบนสุดของโค้ด เลข 9 (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)"></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_run-10.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 10"></li>
 <li><span>ใน <b>BENTO Scene</b> ภารกิจ <code>fridge_door</code> กด <b>เริ่ม</b> ตัดสิน 1 รอบก่อนแก้</span><img src="img/steps/s10/st-ms_start-11.webp" alt="ปุ่ม เริ่ม ของภารกิจ เลข 11"></li>
 </ol>
@@ -843,7 +843,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 11">
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 393 (หาด้วย Ctrl+F) แก้ <code>"fridge_door_open"</code> เป็น <code>"fridge_door_opn"</code></span><img src="img/steps/s10/st-alarm_line-12.webp" alt="บรรทัดโค้ดที่ใส่ชื่อคำเตือน เลข 12"></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 394 (หาด้วย Ctrl+F) แก้ <code>"fridge_door_open"</code> เป็น <code>"fridge_door_opn"</code></span><img src="img/steps/s10/st-alarm_line-12.webp" alt="บรรทัดโค้ดที่ใส่ชื่อคำเตือน เลข 12"></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_run-13.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 13"></li>
 <li><span>ใน <b>BENTO Scene</b> การ์ดภารกิจ กดเริ่มภารกิจ <code>fridge_door</code> อีกครั้ง</span><img src="img/steps/s10/st-card_again-14.webp" alt="ปุ่มเริ่มภารกิจอีกครั้งบนการ์ด เลข 14"></li>
 <li><span>ใน <b>BENTO Scene</b> อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span><img src="img/steps/s10/st-card_values-15.webp" alt="บรรทัดค่าตอนตัดสิน Values then เลข 15"></li>
@@ -2162,6 +2162,8 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 ---
 
 ## ต่อบอร์ดจริงเข้า Scene ง: บอร์ดใส่รหัส
+
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>

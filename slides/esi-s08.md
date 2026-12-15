@@ -303,6 +303,8 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 ## ด่าน 0: เอาคู่ไฟล์คาบ 7 ลงสองบอร์ด (ต่อ 3/9 Eva ต่อบอร์ดแล้วส่ง)
 
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+
 <div class="play" style="grid-template-columns:38% minmax(0,1fr)">
 <div>
 <div class="shot"><img src="img/steps/s08/s08-st7-eva3.webp" alt="ปุ่ม Connect เลข 1 แถว KitProg3 เลข 2 ปุ่ม Connect ของกล่อง เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม Replace เลข 5 ปุ่ม OK เลข 6" style="max-height:540px"></div>
@@ -661,6 +663,8 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 ## ลองจอรวม: ส่ง dash-ctrl-full ลง Eva Kit (3/3)
 
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+
 <div class="play" style="grid-template-columns:38% minmax(0,1fr)">
 <div>
 <div class="shot"><img src="img/steps/s08/s08-st7-eva3.webp" alt="ปุ่ม Connect เลข 1 แถว KitProg3 เลข 2 ปุ่ม Connect ของกล่อง เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม Replace เลข 5 ปุ่ม OK เลข 6" style="max-height:540px"></div>
@@ -756,6 +760,8 @@ Embedded Systems Integration คาบ 8 จาก 15
 <style scoped>.think,.see,.warn{font-size:.68em}</style>
 
 ## LVGL ต่อจอ: งบการรีเฟรชของแดชบอร์ดจริง (ต่อ 2)
+
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
 
 <div class="play" style="grid-template-columns:38% minmax(0,1fr)">
 <div>
@@ -894,6 +900,8 @@ Embedded Systems Integration คาบ 8 จาก 15
 
 ## กิจกรรม 1 ดูว่า Eva วัดอะไรได้ (ต่อ 2)
 
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+
 <div class="play" style="grid-template-columns:38% minmax(0,1fr)">
 <div>
 <div class="shot"><img src="img/steps/s08/s08-st7-eva3.webp" alt="ปุ่ม Connect เลข 1 แถว KitProg3 เลข 2 ปุ่ม Connect ของกล่อง เลข 3 ปุ่ม Program to Device เลข 4 ปุ่ม Replace เลข 5 ปุ่ม OK เลข 6" style="max-height:540px"></div>
@@ -999,6 +1007,8 @@ Embedded Systems Integration คาบ 8 จาก 15
 ---
 
 ## กิจกรรม 2 ส่งค่าจริงของ Eva ขึ้น broker (ต่อ 2 ส่งลง Eva)
+
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
 
 <div class="play" style="grid-template-columns:38% minmax(0,1fr)">
 <div>
@@ -1799,16 +1809,16 @@ def on_tap(e):
 
 <div class="play" style="grid-template-columns:52% minmax(0,1fr)">
 <div>
-<div class="shot"><img src="img/steps/s08/s08-st7-conn1.webp" alt="ไอคอนคัดลอกใน Scene เลข 1 หน้าต่าง BENTO IDE เลข 2 บรรทัด 1 ถึง 6 ถูกเลือก เลข 3 ห้าบรรทัดหลังวาง เลข 4" style="max-height:500px"></div>
+<div class="shot"><img src="img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 1 ปุ่มตรวจการเชื่อมต่อ เลข 2 ชื่อ Scene ที่จับคู่และ PREFIX เลข 3 ปุ่มเปิดใน Scene" style="max-height:500px"></div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 0;font-size:.78em">
-<li><span>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กดไอคอนคัดลอกของกล่อง 5 บรรทัด</span></li>
+<li><span>ใน <b>BENTO Scene</b> และ <b>BENTO IDE</b> จับคู่หลังเปิดระบบนี้: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1 · เปิดระบบเดิมที่จับคู่ไว้แล้ว ข้ามได้ เปลี่ยนระบบต้องจับคู่ใหม่)</span></li>
 <li><span>สลับไปหน้าต่าง <b>BENTO IDE</b> ที่เปิดตัวอย่างของกลุ่ม</span></li>
-<li><span>ใน <b>BENTO IDE</b> ลากเลือกบรรทัด <b>1–6</b> (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)</span></li>
-<li><span>ใน <b>BENTO IDE</b> กด <b>Ctrl+V</b> (Mac ⌘V) วาง 5 บรรทัดที่คัดลอกจาก Scene ในขั้น 1 ทับ</span></li>
+<li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span></li>
+<li><span>ใน <b>BENTO IDE</b> ไม่ต้องวาง 5 บรรทัดจาก Scene (5 บรรทัดใช้กับบอร์ดจริง)</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> บรรทัด 1 ขึ้นต้น <code>BROKER =</code> มี <code>PREFIX =</code> บรรทัดเดียว และ <code>BROKER</code> กับ <code>PLC_HOST</code> เป็น <code>"127.0.0.1"</code></div>
+<div class="see"><b>ควรเห็น</b> การ์ด <b>เชื่อมต่อ BENTO Scene</b> ขึ้น <b>จับคู่กับ … แล้ว</b> และบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code></div>
 </div>
 </div>
 

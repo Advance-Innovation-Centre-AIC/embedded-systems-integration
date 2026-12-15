@@ -599,6 +599,8 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 ## กิจกรรม 1 เช็กลิสต์ระดับ 1 (1/3) Eva Kit และ Scene: หาข้อความของเรา (ต่อ ขั้น 5–8)
 
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+
 <div class="sg c2" style="--ph:180px">
 <ol class="steps" style="counter-reset:st 4">
 <li><span>ที่บอร์ด <b>Eva Kit</b> เสียบสาย USB เข้าช่อง <b>KitProg3</b> <small>(ภาพจาก KIT_PSE84_EVAL user guide ของ Infineon)</small></span><img src="img/steps/s13/s13-a1-05.webp" alt="ภาพขั้น 5: บอร์ด Eva Kit ช่อง USB KitProg3 มุมซ้ายบน (เลข 5)"></li>
@@ -798,7 +800,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <li><span>ใน <b>BENTO IDE</b> กดการ์ดจอนั้น</span><img src="img/steps/s13/s13-mi-03.webp" alt="ภาพขั้น 3: การ์ดตัวอย่างจอของสาย (เลข 3)"></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b> (ถ้าขึ้นกล่อง <b>แทนที่โค้ดในตัวแก้ไข?</b> กดปุ่มม่วง <b>เปิด …</b>)</span><img src="img/steps/s13/s13-mi-04.webp" alt="ภาพขั้น 4: ปุ่ม Open in Python (เลข 4)"></li>
 <li><span>สลับไปหน้าต่าง <b>BENTO Scene</b></span><img src="img/steps/s13/s13-mi-05.webp" alt="ภาพขั้น 5: หน้าต่าง BENTO Scene (เลข 5)"></li>
-<li><span>ใน <b>BENTO Scene</b> แผงซ้าย <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> (เฉพาะตอนพับอยู่)</span><img src="img/steps/s13/s13-mi-06.webp" alt="ภาพขั้น 6: Scene แผงต่อบอร์ด หัวข้อวิธีต่อบอร์ดใหม่ (เลข 6)"></li>
+<li><span>ใน <b>BENTO Scene</b> จับคู่หลังเปิดระบบนี้ (ระบบนี้จับคู่แล้วข้าม 6–7): ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> (ขั้นเต็ม คาบ 1 กิจกรรม 1)</span><img src="img/course/s01-pair-scene.webp" alt="หน้าต่างจับคู่ BENTO IDE ของ Scene เลข 1 รหัส 9 ตัวกับเวลาที่ใช้ได้อีก เลข 2 คิวอาร์ เลข 3 รายการที่อยู่สำหรับคัดลอก แถวล่างสุดคือ IDE บนเครื่องนี้"></li>
 </ol>
 </div>
 
@@ -810,10 +812,10 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="sg c3">
 <ol class="steps" style="counter-reset:st 6">
-<li><span>ใน <b>BENTO Scene</b> เลื่อนแผงซ้ายลง กดไอคอน <b>คัดลอก</b> มุมขวาบนของกล่อง 5 บรรทัด</span><img src="img/steps/s13/s13-mi-07.webp" alt="ภาพขั้น 7: Scene ไอคอนคัดลอกของกล่อง 5 บรรทัด (เลข 7)"></li>
+<li><span>ใน <b>BENTO IDE</b> ปุ่ม <b>BENTO Scene</b> › วางในช่อง <b>ข้อความ QR</b> › <b>จับคู่ · Pair</b></span><img src="img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 1 ปุ่มตรวจการเชื่อมต่อ เลข 2 ชื่อ Scene ที่จับคู่และ PREFIX เลข 3 ปุ่มเปิดใน Scene"></li>
 <li><span>สลับกลับไปหน้าต่าง <b>BENTO IDE</b></span><img src="img/steps/s13/s13-mi-08.webp" alt="ภาพขั้น 8: หน้าต่าง BENTO IDE ก่อนวาง (เลข 8)"></li>
-<li><span>ใน <b>BENTO IDE</b> ช่องโค้ด ลากเลือกบรรทัด 1–6 (<code>SCENE_IP = ""</code> ถึง <code>PREFIX = "…"</code>)</span><img src="img/steps/s13/s13-mi-09.webp" alt="ภาพขั้น 9: BENTO IDE เลือกบรรทัด 1 ถึง 6 (เลข 9)"></li>
-<li><span>ใน <b>BENTO IDE</b> กด Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากแผง <b>ต่อบอร์ด</b> (ขั้น 7) ทับบรรทัด 1–6 ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว <small>(ภาพเป็นระบบตัวอย่างจึงเห็น tiny/ ของเราเป็นคำนำหน้าของสาย)</small></span><img src="img/steps/s13/s13-mi-10.webp" alt="ภาพขั้น 10: BENTO IDE หลังวาง 5 บรรทัด (เลข 10)"></li>
+<li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้ <small>(ภาพถ่ายตอนลากเลือกไว้ ไม่ต้องเลือก)</small></span><img src="img/steps/s13/s13-mi-09.webp" alt="ภาพขั้น 9: BENTO IDE บรรทัด 1 ถึง 6 เริ่มที่ SCENE_IP (เลข 9)"></li>
+<li><span>ไม่ต้องวาง 5 บรรทัดจาก Scene IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b> อย่าพิมพ์ IP หรือ <code>localhost</code> เอง</span></li>
 <li><span>ใน <b>BENTO IDE</b> มุมขวาบนของช่องโค้ด กด <b>▶ Run on Emulator</b></span><img src="img/steps/s13/s13-mi-11.webp" alt="ภาพขั้น 11: BENTO IDE ปุ่ม Run on Emulator (เลข 11)"></li>
 <li><span>ใน <b>Chrome</b> ถ้าเด้งถาม <b>Access other apps and services on this device</b> กด <b>Allow</b></span><img src="img/steps/s13/s13-mi-12.webp" alt="ภาพขั้น 12: กล่องขออนุญาตของ Chrome ปุ่ม Allow (เลข 12)"></li>
 </ol>
@@ -884,6 +886,8 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 ---
 
 ## กิจกรรม 2 กันเตือนผิด: ยืนยัน N รอบ (ต่อ ขั้น 7–12)
+
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
 
 <div class="sg c3">
 <ol class="steps" style="counter-reset:st 6">
@@ -1407,6 +1411,8 @@ while True:
 ---
 
 ## LVGL ขั้น 10: บันทึกเหตุการณ์บนจอ และกันแตะพลาดตอนมือเปียก (ต่อ ขั้น 1–6)
+
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
 
 <div class="sg c3">
 <ol class="steps" style="counter-reset:st 0">

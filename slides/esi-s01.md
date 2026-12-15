@@ -263,22 +263,21 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 
 ---
 
-## กิจกรรม 1 (1/3) วงจรแรก ฝั่ง Scene: คัดลอก 5 บรรทัด
+## กิจกรรม 1 (1/3) วงจรแรก ฝั่ง Scene: จับคู่ BENTO IDE
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s00-connect-copy.webp" alt="Scene ถังน้ำเล็ก แผงต่อบอร์ดเลื่อนลงแล้ว เห็นกล่องโค้ด 5 บรรทัด BROKER ถึง PREFIX และไอคอนคัดลอกมุมขวาบนของกล่อง" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 หลังเลื่อนแผงต่อบอร์ดลง · เลขในภาพตรงกับขั้นทางขวา · พอร์ตในภาพเป็นของเครื่องที่ถ่าย</div>
+<div class="shot"><img src="img/course/s01-pair-scene.webp" alt="หน้าต่างจับคู่ BENTO IDE ของ Scene เลข 1 รหัส 9 ตัวกับเวลาที่ใช้ได้อีก เลข 2 คิวอาร์ เลข 3 รายการที่อยู่สำหรับคัดลอก แถวล่างสุดคือ IDE บนเครื่องนี้" style="max-height:400px"></div>
+<div class="credit">หน้าต่าง จับคู่ BENTO IDE ของ Scene · ① รหัส 9 ตัว ② คิวอาร์ ③ แถวให้กดคัดลอก · ทำใหม่เมื่อเปลี่ยนระบบหรือเบราว์เซอร์</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>Scene: <b>ถังน้ำเล็ก</b> · กด <b>×10</b> · เปิด <b>แผงช่าง</b> · ป้าย <b>เครื่องนี้เท่านั้น</b> เป็นค่าเริ่มต้น ไม่ต้องแก้</span></li>
-<li><span>แผง <b>ต่อบอร์ด</b> (ซ้าย) กด <b>▸ วิธีต่อบอร์ดใหม่</b> แล้ว<b>เลื่อนแผงนี้ลง</b>จนเห็นกล่องโค้ด 5 บรรทัด</span></li>
-<li><span>กดไอคอน <b>คัดลอก</b> ที่มุมขวาบนของกล่อง ได้ 5 บรรทัด (ไอคอนข้าง <code>127.0.0.1</code> คัดลอกแค่ IP)</span></li>
-<li><span>ชื่อบอร์ดจำลองจะขึ้นใต้ <b>บอร์ด</b> หลังทำหน้าถัดไปเสร็จ</span></li>
+<li><span>Scene: <b>ถังน้ำเล็ก</b> · กด <b>×10</b> · เปิด <b>แผงช่าง</b></span></li>
+<li><span>ตั้งค่า › การเชื่อมต่อ › เครือข่าย › ใครเชื่อมต่อได้ › เลือก <b>เครื่องนี้เท่านั้น</b> › กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b></span></li>
+<li><span>กดป้ายใต้แถบบน (<b>เครื่องนี้เท่านั้น</b>) › <b>แชร์และจับคู่</b> › <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถวใดก็ได้ แล้วเปิดหน้านี้ค้างไว้</span></li>
 </ol>
-<div class="tip">กล่องโดนตัดเหลือ 1–2 บรรทัดเพราะจอเตี้ย ไม่เป็นไร ไอคอนมุมขวาบนของกล่องยังคัดลอกครบ 5 บรรทัด</div>
-<div class="see"><b>ต่อไป</b> เปิดตัวอย่างใน BENTO IDE (หน้าถัดไป) แล้ววาง 5 บรรทัดที่คัดลอกไว้</div>
+<div class="tip">ยังไม่มีปุ่มนี้: กด <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b> › ตั้งรหัสลับ › กด <b>ไว้ทีหลัง</b> ป้ายจะเป็น "เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว" แล้วกด <b>จับคู่ BENTO IDE</b></div>
+<div class="see"><b>ต่อไป</b> เปิดตัวอย่างใน BENTO IDE (หน้าถัดไป) แล้ววางข้อความที่คัดลอกไว้ (หน้า 3/3)</div>
 </div>
 </div>
 
@@ -306,22 +305,22 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 
 ---
 
-## กิจกรรม 1 (3/3) วงจรแรก ฝั่ง BENTO IDE: วาง รัน แล้วดู LIVE
+## กิจกรรม 1 (3/3) วงจรแรก ฝั่ง BENTO IDE: จับคู่ รัน แล้วดู LIVE
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s00-ide-live.webp" alt="BENTO IDE: บรรทัด 1 ถึง 5 ที่วางจาก Scene ปุ่ม Run on Emulator ป้าย LIVE บนจอจำลอง และข้อความ connected to the real broker" style="max-height:390px"></div>
-<div class="credit">ภาพจาก BENTO IDE + BENTO Emulator · เลขในภาพตรงกับขั้นทางขวา</div>
+<div class="shot"><img src="img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 1 ปุ่มตรวจการเชื่อมต่อ เลข 2 ชื่อ Scene ที่จับคู่และ PREFIX เลข 3 ปุ่มเปิดใน Scene" style="max-height:390px"></div>
+<div class="credit">การ์ด เชื่อมต่อ BENTO Scene หลังจับคู่แล้ว · ① ตรวจการเชื่อมต่อ ② ชื่อ Scene ที่จับคู่ ③ เปิดใน Scene</div>
 </div>
 <div>
 <ol class="steps">
-<li><span>ในตัวแก้ไข <b>ลากเลือกบรรทัด 1–6</b> (<code>SCENE_IP</code> ถึง <code>PREFIX</code>) แล้ววาง <b>5 บรรทัดที่คัดลอกจากแผง ต่อบอร์ด ของ Scene</b> (หน้า 1/3 ขั้น 3) ทับ · ตรวจ: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว</span></li>
-<li><span>กด <b>Run on Emulator</b> · Chrome ถาม "Access other apps and services on this device" กด <b>Allow</b></span></li>
+<li><span>ปุ่ม <b>BENTO Scene</b> บนแถบเครื่องมือ › วางในช่อง <b>ข้อความ QR</b> › <b>จับคู่ · Pair</b> (ถ้าเบราว์เซอร์ถามเรื่องอุปกรณ์ในเครือข่าย ให้กดอนุญาต)</span></li>
+<li><span>ในโค้ด: ปล่อย <code>SCENE_IP = ""</code> ว่างไว้ ไม่ต้องวาง 5 บรรทัด · กด <b>Run on Emulator</b> · Chrome ถาม "Access other apps and services on this device" กด <b>Allow</b></span></li>
 <li><span>ป้ายมุมขวาบนของจอจำลองเปลี่ยนจาก SIM เป็น <b>LIVE</b></span></li>
-<li><span>TERMINAL ขึ้น <code>connected to the real broker 127.0.0.1</code> แล้วแตะ <b>เปิด/ปิดปั๊ม</b></span></li>
+<li><span>TERMINAL ขึ้น <code>[Scene] เติมค่าของ … ให้รอบนี้</code> แล้วแตะ <b>เปิด/ปิดปั๊ม</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ชี้ในแผงข้อความ MQTT ของ Scene ได้ว่า <code>tiny/tank</code> Scene ส่ง · <code>tiny/pump/cmd</code> บอร์ดส่ง · <code>tiny/pump/state</code> Scene ตอบ</div>
-<div class="tip">วางโดยไม่เลือกบรรทัด = จอค้าง SIM · เผลอกด Block ดูหน้าถัดไป · ก่อน Stop ให้แตะปิดปั๊มก่อน</div>
+<div class="tip">พิมพ์ 127.0.0.1 เองไม่พอ: Scene ที่ตั้งรหัสลับแล้วรับเฉพาะเบราว์เซอร์ที่จับคู่ ไม่อย่างนั้นได้ <code>CONNACK refused rc=5</code> · เปลี่ยนระบบ เปลี่ยนเบราว์เซอร์ หน้าต่างส่วนตัว หรือล้างข้อมูลเว็บ ต้องจับคู่ใหม่ · เผลอกด Block ดูหน้าถัดไป</div>
 </div>
 </div>
 
@@ -400,7 +399,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <li><span>กด <b>Run on Emulator</b> อีกครั้ง ไม่ต้องแตะปุ่มบนจอจำลอง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ในแผงข้อความ MQTT แถว <code>tiny/pump/cmd</code> จาก<b>บอร์ด</b>ขึ้นเองเมื่อน้ำถึง 20 % และ 80 %</div>
-<div class="credit">เฉลย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s01-foundation/examples/s01_tiny_tank_auto.py" target="_blank">examples/s01_tiny_tank_auto.py</a> · คัดลอกทั้งไฟล์ ต้องเลือกบรรทัด 1–6 แล้ววาง 5 บรรทัดจากแผง ต่อบอร์ด (กิจกรรม 1) ทับอีกครั้ง</div>
+<div class="credit">เฉลย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s01-foundation/examples/s01_tiny_tank_auto.py" target="_blank">examples/s01_tiny_tank_auto.py</a> · คัดลอกทั้งไฟล์ได้ บรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</div>
 </div>
 </div>
 
@@ -471,6 +470,8 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 ## งานรวม: โปรแกรมเดียวกันบน Eva Kit
 
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s00-to-eva.webp" alt="BENTO IDE ปุ่ม Welcome Connect Save Project Program to Device และจอจำลองของ PSoC Edge Eval Kit" style="max-height:390px"></div>
@@ -484,7 +485,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <li><span>รอประมาณ 40 วินาทีตอนบูตครั้งแรก ข้อความ <code>OPTIGA TIMEOUT</code> ไม่ใช่ error ของโปรแกรมคุณ</span></li>
 <li><span>ดูปั๊มจำลองเปิดปิดเองระหว่าง 20 กับ 80</span></li>
 </ol>
-<div class="see"><b>ผ่านเมื่อ</b> อธิบายได้ว่าทำไมบอร์ดขึ้น SIM ทั้งที่ Emulator ขึ้น LIVE: <code>127.0.0.1</code> คือเครื่องตัวเอง สำหรับ Eva Kit คือตัวบอร์ด ไม่ใช่โน้ตบุ๊ก</div>
+<div class="see"><b>ผ่านเมื่อ</b> อธิบายได้ว่าทำไมบอร์ดขึ้น SIM ทั้งที่ Emulator ขึ้น LIVE: <code>SCENE_IP</code> ว่าง IDE เติมค่าให้เฉพาะตอน Run on Emulator บอร์ดจริงจึงไม่รู้ว่า Scene อยู่ไหน</div>
 <div class="tip">ให้บอร์ดจริงต่อ Scene ต้องแชร์ Scene ในเครือข่ายและจับคู่บอร์ด เราทำต้นคาบ 3</div>
 </div>
 </div>

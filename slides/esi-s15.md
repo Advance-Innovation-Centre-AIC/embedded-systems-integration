@@ -1002,6 +1002,8 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 
 ## ซ้อมแก้สด: ทำให้ภารกิจไม่ผ่าน แล้วแก้กลับ (4/9) ต่อบอร์ดแล้วลงโปรแกรม
 
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 11">
 <li><span>ใน <b>BENTO IDE</b> มุมบนขวา กด <b>Connect</b></span><img src="img/steps/s15/s15-lg-12-connect.webp" alt="ปุ่ม Connect มุมบนขวา เลข 12"></li>
