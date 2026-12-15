@@ -199,7 +199,7 @@ Embedded Systems Integration คาบ 15 จาก 15
 | ภาพ | วันนี้ทำอะไร | ใช้จริงที่ไหน |
 |---|---|---|
 | <img src="img/steps/s15/s15-tile-offline.webp" alt="จอตัวอย่าง aiot-s12-05 ขณะเน็ตหลุด ขึ้น net offline" style="filter:none"> | **กิจกรรม 4 ของพังแล้วจอบอก** ถอดเน็ตบนบอร์ดจริง <code>aiot-s12-05-hmi-survives-offline</code> | เน็ตโรงงานหลุดตอนดึก จอหน้างานต้องบอกว่าค่าไม่สด |
-| <img src="img/course/s15-man-trap-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail เพราะชื่อคำเตือนผิด" style="filter:none"> | **งานรวม ตอบคำถามและแก้สด** ซ้อมแก้ <code>man_trap_FZ2</code> เป็น <code>man_trap_FZ3</code> (หลังวาง 5 บรรทัดคือบรรทัด 553) แล้วแก้กลับ | ชื่อเตือนผิดตัวเดียว ระบบเฝ้าระวังก็มองไม่เห็นเหตุ |
+| <img src="img/course/s15-man-trap-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail เพราะชื่อคำเตือนผิด" style="filter:none"> | **งานรวม ตอบคำถามและแก้สด** ซ้อมแก้ <code>man_trap_FZ2</code> เป็น <code>man_trap_FZ3</code> (หลังวาง 5 บรรทัดคือบรรทัด 557) แล้วแก้กลับ | ชื่อเตือนผิดตัวเดียว ระบบเฝ้าระวังก็มองไม่เห็นเหตุ |
 | <img src="img/ex/hmi-ev-scene-pro.webp" alt="จอ hmi-ev-scene-pro ภาพรวมลานจอดรถไฟฟ้า" style="filter:none"> | **ไม่บังคับ ดูหลายไซต์ในภาพเดียว** ลง <code>hmi-ev-scene-pro</code> บน Eva Kit ด้วย Program to Device อีกสองไซต์ดูจากภาพ | สำนักงานใหญ่เห็นสามไซต์ในภาพรวมเดียว |
 
 <div class="hasb"><b>บอร์ดมีปัญหา:</b> ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b> กับไฟล์เดียวกัน แล้วทำกิจกรรมต่อได้</div>
@@ -1060,7 +1060,7 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 18">
 <li><span>สลับไปหน้าต่าง <b>BENTO IDE</b></span><img src="img/steps/s15/s15-lg-19-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 19"></li>
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 553 แก้ <code>man_trap_FZ2</code> เป็น <code>man_trap_FZ3</code></span><img src="img/steps/s15/s15-lg-20-line.webp" alt="บรรทัด 553 a.append man_trap_FZ2 เลข 20"></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 557 แก้ <code>man_trap_FZ2</code> เป็น <code>man_trap_FZ3</code></span><img src="img/steps/s15/s15-lg-20-line.webp" alt="บรรทัด a.append man_trap_FZ2 เลข 20"></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b></span><img src="img/steps/s15/s15-lg-21-program.webp" alt="ปุ่ม Program to Device เลข 21"></li>
 </ol>
 </div>
@@ -1100,7 +1100,7 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 23">
 <li><span>สลับไปหน้าต่าง <b>BENTO IDE</b></span><img src="img/steps/s15/s15-lg-24-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 24"></li>
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 553 แก้กลับเป็น <code>man_trap_FZ2</code></span><img src="img/steps/s15/s15-lg-25-back.webp" alt="บรรทัด 553 ที่ยังเป็น FZ3 เลข 25"></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 557 แก้กลับเป็น <code>man_trap_FZ2</code></span><img src="img/steps/s15/s15-lg-25-back.webp" alt="บรรทัดที่ยังเป็น FZ3 เลข 25"></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b></span><img src="img/steps/s15/s15-lg-26-program.webp" alt="ปุ่ม Program to Device เลข 26"></li>
 </ol>
 </div>
@@ -1147,14 +1147,14 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 
 | สาย | ตัวอย่าง (basic) | ภารกิจ | ผลที่โค้ชรัน |
 |---|---|---|---|
-| ห้องเย็น | `hmi-logistics-scene-basic` | `man_trap` | ผ่าน และเมื่อแก้ `man_trap_FZ2`→`man_trap_FZ3` (บรรทัด 554 ก่อนวาง หลังวาง 5 บรรทัดเป็น 553) ไม่ผ่าน |
-| ร้านค้า | `hmi-pos-scene-basic` | `fridge_door` | ผ่าน และเมื่อแก้ `fridge_door_open`→`fridge_door_opn` (บรรทัด 394) ไม่ผ่าน |
-| โรงงาน | `hmi-industry-scene-basic` (<a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">เปิดด้วยลิงก์</a>) | `air_low` | ผ่าน และเมื่อแก้ `air_low`→`air_lo` (บรรทัด 105) ไม่ผ่าน |
-| อาคาร | `hmi-building-scene-basic` | `server_room_hot` | ผ่าน และเมื่อแก้ `srv_temp_high`→`srv_temp_hi` (บรรทัด 812) ไม่ผ่าน |
+| ห้องเย็น | `hmi-logistics-scene-basic` | `man_trap` | ผ่าน และเมื่อแก้ `man_trap_FZ2`→`man_trap_FZ3` (บรรทัด 558 ก่อนวาง หลังวาง 5 บรรทัดเป็น 557) ไม่ผ่าน |
+| ร้านค้า | `hmi-pos-scene-basic` | `fridge_door` | ผ่าน และเมื่อแก้ `fridge_door_open`→`fridge_door_opn` (บรรทัด 396) ไม่ผ่าน |
+| โรงงาน | `hmi-industry-scene-basic` (<a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">เปิดด้วยลิงก์</a>) | `air_low` | ผ่าน และเมื่อแก้ `air_low`→`air_lo` (บรรทัด 106) ไม่ผ่าน |
+| อาคาร | `hmi-building-scene-basic` | `server_room_hot` | ผ่าน และเมื่อแก้ `srv_temp_high`→`srv_temp_hi` (บรรทัด 816) ไม่ผ่าน |
 | อาคาร | `hmi-building-scene-basic` | `meter_comm` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| พลังงาน | `hmi-energy-scene-basic` | `overvoltage` | ผ่าน และเมื่อแก้ `grid_overvoltage`→`grid_overvolt` (บรรทัด 369) ไม่ผ่าน |
+| พลังงาน | `hmi-energy-scene-basic` | `overvoltage` | ผ่าน และเมื่อแก้ `grid_overvoltage`→`grid_overvolt` (บรรทัด 373) ไม่ผ่าน |
 | พลังงาน | `hmi-energy-scene-basic` | `sec_retained` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| เมือง | `hmi-city-ops-scene-basic` | `ambulance_route` | ผ่าน และเมื่อแก้ `{"route":`→`{"rte":` (บรรทัด 675) ไม่ผ่าน |
+| เมือง | `hmi-city-ops-scene-basic` | `ambulance_route` | ผ่าน และเมื่อแก้ `{"route":`→`{"rte":` (บรรทัด 683) ไม่ผ่าน |
 | ความปลอดภัย | `hmi-security-scene-basic` | `supervisory` | ผ่าน (ไม่มีผลแก้ชื่อ) |
 | ผู้สูงอายุ | `hmi-elder-care-scene-basic` | `med_cabinet` | ผ่าน (ไม่มีผลแก้ชื่อ) |
 
@@ -1216,7 +1216,7 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> ไฟล์ reTerminal ตั้ง <code>BROKER = ""</code> (ไฟล์ที่อ่าน PLC ตั้ง <code>PLC_HOST = ""</code> ด้วย)</span><img src="img/steps/s15/s15-w-1-broker.webp" alt="บรรทัด BROKER และ PLC_HOST เป็นค่าว่าง เลข 1"></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ลง reTerminal</span><img src="img/steps/s15/s15-w-2-program.webp" alt="ปุ่ม Program to Device เลข 2"></li>
-<li><span>ที่จอ <b>reTerminal</b> ชี้ป้าย <code>SIM  Set SCENE_IP first</code> แล้วสาธิตตรรกะต่อ จากนั้นเปิดคลิปสำรอง</span><img src="img/steps/s15/s15-w-3-sim.webp" alt="ป้าย SIM Set SCENE_IP first เลข 3"></li>
+<li><span>ที่จอ <b>reTerminal</b> ชี้ป้าย <code>SIM  จับคู่ BENTO IDE ใน Scene</code> (คำในภาพเป็นรุ่นก่อน) แล้วสาธิตตรรกะต่อ จากนั้นเปิดคลิปสำรอง</span><img src="img/steps/s15/s15-w-3-sim.webp" alt="ป้าย SIM เลข 3"></li>
 </ol>
 </div>
 

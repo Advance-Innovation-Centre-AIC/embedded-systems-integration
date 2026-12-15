@@ -359,13 +359,13 @@ A `SCENE_IP = ""` ว่าง จอจึงใช้ค่าจำลอง�
 
 #### กิจกรรม 1 ขั้น 3: ส่งจอโรงงานลง reTerminal แล้วดูจอบอร์ด
 
-<img src="../../slides/img/steps/s06/s06-st-a13.webp" alt="ปุ่ม Program to Device ของ BENTO IDE เลข 1 ; หน้าต่าง Upload Successful ของ reTerminal ปุ่ม OK เลข 2 ; จอ reTerminal จริง เลข 3 ที่ป้าย SIM Set SCENE_IP first" width="640">
+<img src="../../slides/img/steps/s06/s06-st-a13.webp" alt="ปุ่ม Program to Device ของ BENTO IDE เลข 1 ; หน้าต่าง Upload Successful ของ reTerminal ปุ่ม OK เลข 2 ; จอ reTerminal จริง เลข 3 ที่ป้าย SIM" width="640">
 
 *ปุ่มและหน้าต่าง Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ reTerminal จริง (reTerminal ไม่ถาม Replace ครั้งแรกถาม PIN ก่อน) จอล่างคือ reTerminal จริง*
 
 1. ใน **BENTO IDE** แถบเครื่องมือ กด **Program to Device**
 2. ใน **BENTO IDE** หน้าต่าง **Upload Successful** กด **OK**
-3. ที่จอ **reTerminal** หาป้าย **SIM Set SCENE_IP first** มุมล่างซ้าย แล้วอ่านป้ายไทยให้ครบ
+3. ที่จอ **reTerminal** หาป้าย **SIM จับคู่ BENTO IDE ใน Scene** (คำในภาพเป็นรุ่นก่อน) มุมล่างซ้าย แล้วอ่านป้ายไทยให้ครบ
 
 - **ควรเห็น:** จอสายบรรจุขวดบน reTerminal ตัวเลขใหญ่อยู่ที่เดิม ป้ายไทยอ่านออก
 - **ถ้าไม่เห็นแบบนี้:** IDE ไปหน้าขอ PIN: ยังไม่จับคู่ ทำขั้น 2 ก่อน / บอร์ดมีปัญหา: **Run on Emulator**
@@ -431,7 +431,7 @@ A `SCENE_IP = ""` ว่าง จอจึงใช้ค่าจำลอง�
 2. ใน **BENTO IDE** หน้าต่าง **Upload Successful** กด **OK**
 3. ที่จอ **reTerminal** ดูจอ แล้วจดในสมุด: ใครยืนดู จอตอบ 3 คำถามอะไร วิดเจ็ตไหนตอบข้อไหน
 
-- **ควรเห็น:** จอขึ้นป้าย **SIM Set SCENE_IP first** **ผ่านเมื่อ** ชี้บนจอได้ว่าวิดเจ็ตไหนตอบคำถามไหน
+- **ควรเห็น:** จอขึ้นป้าย **SIM จับคู่ BENTO IDE ใน Scene** **ผ่านเมื่อ** ชี้บนจอได้ว่าวิดเจ็ตไหนตอบคำถามไหน
 - **ถ้าไม่เห็นแบบนี้:** ขึ้น SIM ถูกแล้วสำหรับวันนี้ อย่าเดา IP ใส่เอง / บอร์ดมีปัญหา: **Run on Emulator**
 
 - **ผ่านเมื่อ:** reTerminal รันแถวที่เลือก มีป้าย **SIM สีเหลือง** และนักกีฬาชี้บนจอได้ว่าวิดเจ็ตไหนตอบคำถามไหน

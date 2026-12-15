@@ -120,7 +120,7 @@
 | 2 | เล่าปัญหาและทางแก้ใน 1 นาที ชี้สายโซ่และบอกโหมด | เล่าจากห้องแช่แข็งของ `hmi-logistics-scene-basic` | ผู้จัดการคลังต้องรู้ว่าระบบช่วยใคร ก่อนตัดสินใจใช้ |
 | 3 | สาธิตสดครบเส้นทาง | ภารกิจ `man_trap` Scene ตัดสินว่าผ่าน | คนติดในห้องแช่แข็ง ระบบต้องเตือนทุกครั้ง |
 | 4 | ของพังแล้วจอบอก | บนบอร์ดจริงถอดเน็ต `aiot-s12-05-hmi-survives-offline` (บอร์ดมีปัญหา: ใน Emulator ให้ broker ปฏิเสธ `aiot-s10-03-connect-and-publish`) | เน็ตโรงงานหลุดตอนดึก จอหน้างานต้องบอกว่าค่าไม่สด |
-| งานรวม | ตอบคำถามและแก้สด | แก้ `man_trap_FZ2` เป็น `man_trap_FZ3` บรรทัด 553 แล้วแก้กลับ | ชื่อเตือนผิดตัวเดียว ระบบเฝ้าระวังก็มองไม่เห็นเหตุ |
+| งานรวม | ตอบคำถามและแก้สด | แก้ `man_trap_FZ2` เป็น `man_trap_FZ3` บรรทัด 557 แล้วแก้กลับ | ชื่อเตือนผิดตัวเดียว ระบบเฝ้าระวังก็มองไม่เห็นเหตุ |
 | ไม่บังคับ | ดูหลายไซต์ในภาพเดียว | ลง `hmi-ev-scene-pro` บน Eva Kit ด้วย **Program to Device** ส่วน `hmi-farm-scene-pro` `hmi-logistics-scene-pro` ดูจากภาพ | สำนักงานใหญ่เห็นสามไซต์ในภาพรวมเดียว |
 
 ภารกิจจาก BENTO Scene ที่โค้ชรันใน Emulator ผลของภารกิจอื่นที่ไม่อยู่ในตารางตัวซ้อม โค้ชเฉลยบนจอ
@@ -562,9 +562,9 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 
     <img src="../../slides/img/steps/s15/s15-lg-19-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 19" width="576">
 
-20) ใน **BENTO IDE** บรรทัด 553 แก้ `man_trap_FZ2` เป็น `man_trap_FZ3`
+20) ใน **BENTO IDE** บรรทัด 557 แก้ `man_trap_FZ2` เป็น `man_trap_FZ3`
 
-    <img src="../../slides/img/steps/s15/s15-lg-20-line.webp" alt="บรรทัด 553 a.append man_trap_FZ2 เลข 20" width="640">
+    <img src="../../slides/img/steps/s15/s15-lg-20-line.webp" alt="บรรทัด a.append man_trap_FZ2 เลข 20" width="640">
 
 21) ใน **BENTO IDE** กด **Program to Device**
 
@@ -590,9 +590,9 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 
     <img src="../../slides/img/steps/s15/s15-lg-24-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 24" width="576">
 
-25) ใน **BENTO IDE** บรรทัด 553 แก้กลับเป็น `man_trap_FZ2`
+25) ใน **BENTO IDE** บรรทัด 557 แก้กลับเป็น `man_trap_FZ2`
 
-    <img src="../../slides/img/steps/s15/s15-lg-25-back.webp" alt="บรรทัด 553 ที่ยังเป็น FZ3 เลข 25" width="640">
+    <img src="../../slides/img/steps/s15/s15-lg-25-back.webp" alt="บรรทัดที่ยังเป็น FZ3 เลข 25" width="640">
 
 26) ใน **BENTO IDE** กด **Program to Device**
 
@@ -625,14 +625,14 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 
 | สาย | ตัวอย่าง (basic) | ภารกิจ | ผลที่โค้ชรัน |
 |---|---|---|---|
-| ห้องเย็น | `hmi-logistics-scene-basic` | `man_trap` | ผ่าน และเมื่อแก้ `man_trap_FZ2`→`man_trap_FZ3` (บรรทัด 554 ก่อนวาง หลังวาง 5 บรรทัดเป็น 553) ไม่ผ่าน |
-| ร้านค้า | `hmi-pos-scene-basic` | `fridge_door` | ผ่าน และเมื่อแก้ `fridge_door_open`→`fridge_door_opn` (บรรทัด 394) ไม่ผ่าน |
-| โรงงาน | `hmi-industry-scene-basic` (อ่านใน Emulator เท่านั้น: ไม่ขึ้นในช่องค้นหาของ Eva โค้ช[เปิดด้วยลิงก์](https://ide.bentoedge.com/?example=hmi-industry-scene-basic)ให้ดู) | `air_low` | ผ่าน และเมื่อแก้ `air_low`→`air_lo` (บรรทัด 105) ไม่ผ่าน |
-| อาคาร | `hmi-building-scene-basic` | `server_room_hot` | ผ่าน และเมื่อแก้ `srv_temp_high`→`srv_temp_hi` (บรรทัด 812) ไม่ผ่าน |
+| ห้องเย็น | `hmi-logistics-scene-basic` | `man_trap` | ผ่าน และเมื่อแก้ `man_trap_FZ2`→`man_trap_FZ3` (บรรทัด 558 ก่อนวาง หลังวาง 5 บรรทัดเป็น 557) ไม่ผ่าน |
+| ร้านค้า | `hmi-pos-scene-basic` | `fridge_door` | ผ่าน และเมื่อแก้ `fridge_door_open`→`fridge_door_opn` (บรรทัด 396) ไม่ผ่าน |
+| โรงงาน | `hmi-industry-scene-basic` (อ่านใน Emulator เท่านั้น: ไม่ขึ้นในช่องค้นหาของ Eva โค้ช[เปิดด้วยลิงก์](https://ide.bentoedge.com/?example=hmi-industry-scene-basic)ให้ดู) | `air_low` | ผ่าน และเมื่อแก้ `air_low`→`air_lo` (บรรทัด 106) ไม่ผ่าน |
+| อาคาร | `hmi-building-scene-basic` | `server_room_hot` | ผ่าน และเมื่อแก้ `srv_temp_high`→`srv_temp_hi` (บรรทัด 816) ไม่ผ่าน |
 | อาคาร | `hmi-building-scene-basic` | `meter_comm` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| พลังงาน | `hmi-energy-scene-basic` | `overvoltage` | ผ่าน และเมื่อแก้ `grid_overvoltage`→`grid_overvolt` (บรรทัด 369) ไม่ผ่าน |
+| พลังงาน | `hmi-energy-scene-basic` | `overvoltage` | ผ่าน และเมื่อแก้ `grid_overvoltage`→`grid_overvolt` (บรรทัด 373) ไม่ผ่าน |
 | พลังงาน | `hmi-energy-scene-basic` | `sec_retained` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| เมือง | `hmi-city-ops-scene-basic` | `ambulance_route` | ผ่าน และเมื่อแก้ `{"route":`→`{"rte":` (บรรทัด 675) ไม่ผ่าน |
+| เมือง | `hmi-city-ops-scene-basic` | `ambulance_route` | ผ่าน และเมื่อแก้ `{"route":`→`{"rte":` (บรรทัด 683) ไม่ผ่าน |
 | ความปลอดภัย | `hmi-security-scene-basic` | `supervisory` | ผ่าน (ไม่มีผลแก้ชื่อที่ใช้ได้) |
 | ผู้สูงอายุ | `hmi-elder-care-scene-basic` | `med_cabinet` | ผ่าน (ไม่มีผลแก้ชื่อที่ใช้ได้) |
 
@@ -853,7 +853,7 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 ## 8. ติดขัด?
 | อาการ | ลองทำ |
 |---|---|
-| Wi-Fi ห้องล่มตอนถึงคิว | ใน **BENTO IDE** ไฟล์ reTerminal ตั้ง `BROKER = ""` (และ `PLC_HOST = ""` ถ้าไฟล์อ่าน PLC) แล้วกด **Program to Device** ลง reTerminal ป้ายขึ้น `SIM  Set SCENE_IP first` จอยังวิ่งด้วยค่าจำลอง สาธิตตรรกะบนจอ แล้วเปิดคลิปสำรอง ถ้าอธิบายได้ไม่หักคะแนน<br>กด Program to Device ลง reTerminal ของตัวเอง 1 ครั้งก่อนถึงคิวตอนเน็ตยังดี รู้ว่าป้าย SIM ขึ้นเมื่อไร (บอร์ดมีปัญหา: กด Run on Emulator ไว้สักครั้งก่อนถึงคิวตอนเน็ตยังดี เพราะ Emulator ที่ยังไม่เคยเปิดในแท็บนั้นเปิดไม่ขึ้นตอนไม่มีเน็ต) |
+| Wi-Fi ห้องล่มตอนถึงคิว | ใน **BENTO IDE** ไฟล์ reTerminal ตั้ง `BROKER = ""` (และ `PLC_HOST = ""` ถ้าไฟล์อ่าน PLC) แล้วกด **Program to Device** ลง reTerminal ป้ายขึ้น `SIM  จับคู่ BENTO IDE ใน Scene` จอยังวิ่งด้วยค่าจำลอง สาธิตตรรกะบนจอ แล้วเปิดคลิปสำรอง ถ้าอธิบายได้ไม่หักคะแนน<br>กด Program to Device ลง reTerminal ของตัวเอง 1 ครั้งก่อนถึงคิวตอนเน็ตยังดี รู้ว่าป้าย SIM ขึ้นเมื่อไร (บอร์ดมีปัญหา: กด Run on Emulator ไว้สักครั้งก่อนถึงคิวตอนเน็ตยังดี เพราะ Emulator ที่ยังไม่เคยเปิดในแท็บนั้นเปิดไม่ขึ้นตอนไม่มีเน็ต) |
 | reTerminal ไม่ติด | บอร์ดมีปัญหา: เลือกบอร์ด **BENTO RPi (reTerminal)** แล้วกด **Run on Emulator** กับไฟล์เดียวกันใน BENTO IDE |
 | Eva Kit ไม่ส่ง | ใช้ลูกบิดหรือค่าจำลองแทน และบอกกรรมการ |
 | แก้สดแล้ว error | กลับไปไฟล์ `v_ok` อ่าน error 1 บรรทัดให้กรรมการฟัง แล้วบอกว่าจะแก้อย่างไร (ยังได้คะแนนการอธิบาย) |
@@ -915,7 +915,7 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 
 <img src="../../slides/img/steps/s15/s15-sim-fallback.webp" alt="Wi-Fi ล่มหรือบอร์ดมีปัญหา: BENTO IDE ไฟล์ reTerminal A บรรทัด BROKER ว่าง B ปุ่ม Program to Device C ป้าย SIM" width="720">
 
-*Wi-Fi ล่ม: A `BROKER = ""` และ `PLC_HOST = ""` แล้วบน reTerminal กด B **Program to Device** จอขึ้นป้าย C `SIM  Set SCENE_IP first` (ภาพ: ไฟล์ `hmi-logistics-scene-basic` จอ C คือ BENTO Emulator)*
+*Wi-Fi ล่ม: A `BROKER = ""` และ `PLC_HOST = ""` แล้วบน reTerminal กด B **Program to Device** จอขึ้นป้าย C `SIM  จับคู่ BENTO IDE ใน Scene` (คำในภาพเป็นรุ่นก่อน ภาพ: ไฟล์ `hmi-logistics-scene-basic` จอ C คือ BENTO Emulator)*
 
 <img src="../../slides/img/ex/hmi-security-scene-basic.webp" alt="จอ hmi-security-scene-basic ป้าย SIM NO BROKER" width="480">
 

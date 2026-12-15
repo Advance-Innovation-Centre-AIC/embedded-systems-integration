@@ -98,7 +98,7 @@ if USE_CLASS_BROKER:
     BROKER_PORT = 8886
     PREFIX = "bento/" + CRED["user"] + "/elder/"   # หัวข้อเต็ม bento/<ชื่อผู้ใช้>/elder/dev/<ชื่อบอร์ด>/...
 if not BROKER:  # SCENE_IP ว่าง: ไม่ต่อ (IP ที่ไม่มีอยู่ทำบอร์ดค้าง)
-    print("ตั้งค่า SCENE_IP ก่อน / Set SCENE_IP first")
+    print("จับคู่ BENTO IDE หรือวาง 5 บรรทัด · Pair or paste 5")
 
 
 # ---- 1) ตั้งค่า (แก้ได้) ----

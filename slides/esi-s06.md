@@ -271,7 +271,7 @@ B `pct.text("%d %%" % V["level"])` → สั่งป้ายเฉพาะ�
 </div>
 </div>
 <div>
-<div class="shot"><img src="img/course/rt_board_hmi-industry-scene-basic.webp" alt="จอ reTerminal จริง สายบรรจุขวด PET ความเร็วสาย 132 ป้าย SIM Set SCENE_IP first"></div>
+<div class="shot"><img src="img/course/rt_board_hmi-industry-scene-basic.webp" alt="จอ reTerminal จริง สายบรรจุขวด PET ความเร็วสาย 132 ป้าย SIM"></div>
 <div class="credit">จอ reTerminal จริง รัน hmi-industry-scene-basic ตอน SCENE_IP ยังว่าง</div>
 <ul style="font-size:.72em">
 <li>จอ 5 นิ้ว ใช้งานเป็น <b>853x480</b></li>
@@ -771,14 +771,14 @@ B `pct.text("%d %%" % V["level"])` → สั่งป้ายเฉพาะ�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s06/s06-st-a13.webp" alt="ปุ่ม Program to Device ของ BENTO IDE เลข 1 ; หน้าต่าง Upload Successful ของ reTerminal ปุ่ม OK เลข 2 ; จอ reTerminal จริง เลข 3 ที่ป้าย SIM Set SCENE_IP first" style="max-height:560px"></div>
+<div class="shot"><img src="img/steps/s06/s06-st-a13.webp" alt="ปุ่ม Program to Device ของ BENTO IDE เลข 1 ; หน้าต่าง Upload Successful ของ reTerminal ปุ่ม OK เลข 2 ; จอ reTerminal จริง เลข 3 ที่ป้าย SIM" style="max-height:560px"></div>
 <div class="credit">ปุ่มและหน้าต่าง Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ reTerminal จริง (reTerminal ไม่ถาม Replace ครั้งแรกถาม PIN ก่อน) จอล่างคือ reTerminal จริง</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
-<li><span>ที่จอ <b>reTerminal</b> หาป้าย <b>SIM Set SCENE_IP first</b> มุมล่างซ้าย แล้วอ่านป้ายไทยให้ครบ</span></li>
+<li><span>ที่จอ <b>reTerminal</b> หาป้าย <b>SIM จับคู่ BENTO IDE ใน Scene</b> (คำในภาพเป็นรุ่นก่อน) มุมล่างซ้าย แล้วอ่านป้ายไทยให้ครบ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอสายบรรจุขวดบน reTerminal ตัวเลขใหญ่อยู่ที่เดิม ป้ายไทยอ่านออก</div>
 <div class="dots">
@@ -819,17 +819,17 @@ def show(w, key, s):  # ข้อความ
 
 </div>
 <div class="c40">
-<div class="shot"><img src="img/steps/s06/s06-p18-header-dots.webp" alt="จอ reTerminal สายบรรจุขวด PET ตัวอักษร A ที่ป้าย SIM Set SCENE_IP first ล่างซ้าย ตัวอักษร B ที่บรรทัดโต๊ะสะสมและลม" style="max-height:170px"></div>
+<div class="shot"><img src="img/steps/s06/s06-p18-header-dots.webp" alt="จอ reTerminal สายบรรจุขวด PET ตัวอักษร A ที่ป้าย SIM ล่างซ้าย ตัวอักษร B ที่บรรทัดโต๊ะสะสมและลม" style="max-height:170px"></div>
 <div class="credit">ภาพจากจอ reTerminal ที่รัน hmi-industry-scene-basic โดย SCENE_IP ว่าง</div>
 
 <div class="dots">
 
-A `SCENE_IP = ""` → ว่าง จอจึงใช้ค่าจำลอง และขึ้นป้าย SIM สีเหลืองล่างซ้าย ในภาพคือ "SIM Set SCENE_IP first" ค่าจริงมาคาบ 9
+A `SCENE_IP = ""` → ว่าง จอจึงใช้ค่าจำลอง และขึ้นป้าย SIM สีเหลืองล่างซ้าย อ่านว่า "SIM จับคู่ BENTO IDE ใน Scene" (คำในภาพเป็นรุ่นก่อน) ค่าจริงมาคาบ 9
 B `show(w, key, s)` → สั่งจอเฉพาะเมื่อข้อความเปลี่ยน เช่น บรรทัด "โต๊ะสะสม 24 % ลม 6.7 bar" ถ้าลบ `if` จอยังถูก แต่บอร์ดทำงานหนักเปล่า ๆ
 
 </div>
 
-<p style="font-size:.78em">ทุกแถวเขียนบนกริด 792x398 แล้วขยายเต็มจอ (<code>ui.width()</code> บรรทัด 157 ของตัวอย่างเต็ม) ใช้ได้ทั้ง Eva Kit 800x480 และ reTerminal 853x480 ห้ามเดา IP เพราะ IP ที่ไม่มีเครื่องอยู่ทำบอร์ดค้างนาน และ <code>CLIENT</code> ห้ามซ้ำในห้อง ตั้งเป็น <code>ret-&lt;เลขโต๊ะ&gt;</code></p>
+<p style="font-size:.78em">ทุกแถวเขียนบนกริด 792x398 แล้วขยายเต็มจอ (<code>ui.width()</code> บรรทัด 158 ของตัวอย่างเต็ม) ใช้ได้ทั้ง Eva Kit 800x480 และ reTerminal 853x480 ห้ามเดา IP เพราะ IP ที่ไม่มีเครื่องอยู่ทำบอร์ดค้างนาน และ <code>CLIENT</code> ห้ามซ้ำในห้อง ตั้งเป็น <code>ret-&lt;เลขโต๊ะ&gt;</code></p>
 </div>
 </div>
 
@@ -902,7 +902,7 @@ B `show(w, key, s)` → สั่งจอเฉพาะเมื่อข้�
 <li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
 <li><span>ที่จอ <b>reTerminal</b> ดูจอ แล้วจดในสมุด: ใครยืนดู จอตอบ 3 คำถามอะไร วิดเจ็ตไหนตอบข้อไหน</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอขึ้นป้าย <b>SIM Set SCENE_IP first</b> <b>ผ่านเมื่อ</b> ชี้บนจอได้ว่าวิดเจ็ตไหนตอบคำถามไหน</div>
+<div class="see"><b>ควรเห็น</b> จอขึ้นป้าย <b>SIM จับคู่ BENTO IDE ใน Scene</b> <b>ผ่านเมื่อ</b> ชี้บนจอได้ว่าวิดเจ็ตไหนตอบคำถามไหน</div>
 <div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ขึ้น SIM ถูกแล้วสำหรับวันนี้ อย่าเดา IP ใส่เอง · บอร์ดมีปัญหา: <b>Run on Emulator</b></div>
 </div>
 </div>
@@ -961,7 +961,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="credit">ภาพจาก BENTO IDE, hmi-elder-care-scene-basic หลังกด Emulator ใน Studio แล้วปิด Studio: บรรทัด 7 คือ <code>edits start</code></div>
 <div class="dots">
 
-A `SCENE_IP = ""` → ว่าง จอจึงขึ้นป้าย "SIM Set SCENE_IP first" สีเหลืองล่างซ้าย (ภาพ A)
+A `SCENE_IP = ""` → ว่าง จอจึงขึ้นป้าย "SIM จับคู่ BENTO IDE ใน Scene" สีเหลืองล่างซ้าย (ภาพ A คำในภาพเป็นรุ่นก่อน)
 B `# >>> HMI Studio: edits start` → ในภาพนี้คือบรรทัด 7 เริ่มช่วงที่ Studio เขียนให้ แก้ด้วยมือในช่วงนี้จะถูกเขียนทับ
 C `_BENTO_EDITS = {8: ("Label", (21, 9, -1, -1), ...` → ตำแหน่ง x 21 y 9 ของป้ายหัวจอ ผลคือ "บ้านพักผู้สูงอายุ โต๊ะ 07" มุมซ้ายบน
 
@@ -1397,8 +1397,8 @@ C `# SECURITY:` → ข้อ 8 มีบรรทัดแนวทางคว
 
 <div class="tip"><b>ส่งลง reTerminal:</b> ทุกตัวอย่างในหน้านี้ส่งลงได้ด้วย <b>Program to Device</b> หลังจับคู่ในกิจกรรม 1 (ยกเว้น B, C และ F ที่ใช้ Eva Kit) ภาพจอบอร์ดและสิ่งที่ควรเห็นอยู่ในใบงาน</div>
 
-<div class="shot"><img src="img/steps/s06/s06-p36-board-pos.webp" alt="จอร้านกาแฟ hmi-pos-scene-basic บน reTerminal ป้าย SIM Set SCENE_IP first" style="max-height:220px"></div>
-<div class="credit">ตัวอย่างจอที่ส่งลง reTerminal ได้: hmi-pos-scene-basic ขึ้นป้าย SIM Set SCENE_IP first มุมล่างซ้าย</div>
+<div class="shot"><img src="img/steps/s06/s06-p36-board-pos.webp" alt="จอร้านกาแฟ hmi-pos-scene-basic บน reTerminal ป้าย SIM" style="max-height:220px"></div>
+<div class="credit">ตัวอย่างจอที่ส่งลง reTerminal ได้: hmi-pos-scene-basic ขึ้นป้าย SIM จับคู่ BENTO IDE ใน Scene มุมล่างซ้าย (คำในภาพเป็นรุ่นก่อน)</div>
 
 ---
 

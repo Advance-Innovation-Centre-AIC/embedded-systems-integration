@@ -185,13 +185,13 @@
 
   **(4/4) กด + แล้วหาบรรทัด**
 
-  <img src="../../slides/img/steps/s07/s07-st-tankread.webp" alt="เลข 12 ปุ่มบวกของระดับที่ตั้ง เลข 13 บรรทัด 547 write level_sp เลข 14 บรรทัด 551 อ่านกลับ level_sp" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-tankread.webp" alt="เลข 12 ปุ่มบวกของระดับที่ตั้ง เลข 13 บรรทัด write level_sp เลข 14 บรรทัดอ่านกลับ level_sp" width="560">
 
   *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น*
 
   - **ขั้น 12** ที่จอ **reTerminal** แตะ **+** สองครั้ง
-  - **ขั้น 13** ใน **BENTO IDE** เลื่อนหาบรรทัด 547 `write("level_sp", sp)`
-  - **ขั้น 14** ใน **BENTO IDE** เลื่อนต่อถึงบรรทัด 551 ใน `refresh()`
+  - **ขั้น 13** ใน **BENTO IDE** เลื่อนหาบรรทัด 548 `write("level_sp", sp)`
+  - **ขั้น 14** ใน **BENTO IDE** เลื่อนต่อถึงบรรทัด 552 ใน `refresh()`
 
   **ควรเห็น** "ระดับที่ตั้ง" 60% → 70% ตัวเลขนี้มาจากการ **อ่านกลับ** จาก PLC
 
@@ -235,12 +235,12 @@
 - **ทาย:** ระดับตั้ง 75 % ส่งไป PLC เป็นค่าดิบเท่าไร
 - **ทำ:**
 
-  <img src="../../slides/img/steps/s07/s07-st-act2.webp" alt="เลข 1 ตาราง REGISTERS บรรทัด 61 เลข 2 บรรทัด 219 value = int(round(value / scale))" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-act2.webp" alt="เลข 1 ตาราง REGISTERS เลข 2 บรรทัด value = int(round(value / scale))" width="560">
 
   *ภาพจาก BENTO IDE เลขในภาพตรงกับขั้น*
 
-  - **ขั้น 1** ใน **BENTO IDE** บรรทัด 61 อ่าน `REGISTERS` แล้วกรอกตารางในใบงาน
-  - **ขั้น 2** ใน **BENTO IDE** บรรทัด 219 ใน `write()` ตรวจคำทาย
+  - **ขั้น 1** ใน **BENTO IDE** บรรทัด 62 อ่าน `REGISTERS` แล้วกรอกตารางในใบงาน
+  - **ขั้น 2** ใน **BENTO IDE** บรรทัด 220 ใน `write()` ตรวจคำทาย
 
   แต่ละแถวคือ (ตาราง, address, จำนวน, scale, หน่วย) `"pump"` = Coil 1, `"level_sp"` = Holding 1
 
@@ -255,20 +255,20 @@
   | `level` | | | | | | 599 คือ ___ % |
   | `flow` | | | | | | 400 คือ ___ L/min |
 
-  <img src="../../slides/img/steps/s07/s07-st-act2b.webp" alt="เลข 3 บรรทัด 69 LEVEL_STEP เลข 4 ปุ่ม Program to Device เลข 5 ปุ่ม OK ของกล่อง Upload Successful เลข 6 ปุ่มบวกบนจอ" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-act2b.webp" alt="เลข 3 บรรทัด LEVEL_STEP เลข 4 ปุ่ม Program to Device เลข 5 ปุ่ม OK ของกล่อง Upload Successful เลข 6 ปุ่มบวกบนจอ" width="560">
 
   *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น*
 
-  - **ขั้น 3** ใน **BENTO IDE** บรรทัด 69 `LEVEL_STEP = 5` แก้เป็น `10`
+  - **ขั้น 3** ใน **BENTO IDE** บรรทัด 70 `LEVEL_STEP = 5` แก้เป็น `10`
   - **ขั้น 4** ใน **BENTO IDE** บนซ้าย กด **Program to Device**
   - **ขั้น 5** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
   - **ขั้น 6** ที่จอ **reTerminal** แตะ **+** ดูว่าขยับทีละเท่าไร
 
   **ควรเห็น** ระดับที่ตั้งขยับทีละ 10
 
-  **ถ้าไม่เห็นแบบนี้:** ยังไม่ได้กด Program to Device หลังแก้บรรทัด 69 · บอร์ดมีปัญหา: **▶ Run on Emulator**
+  **ถ้าไม่เห็นแบบนี้:** ยังไม่ได้กด Program to Device หลังแก้บรรทัด 70 · บอร์ดมีปัญหา: **▶ Run on Emulator**
 
-  <img src="../../slides/img/steps/s07/s07-st-act2c.webp" alt="เลข 7 ลิงก์ modbus-motor-faceplate บนหน้าสไลด์ เลข 8 ปุ่ม Open in Python เลข 9 ปุ่ม Program to Device เลข 10 ปุ่ม OK ของกล่อง Upload Successful เลข 11 บรรทัด 79 current เลข 12 ช่องกระแส A บนจอ" width="560">
+  <img src="../../slides/img/steps/s07/s07-st-act2c.webp" alt="เลข 7 ลิงก์ modbus-motor-faceplate บนหน้าสไลด์ เลข 8 ปุ่ม Open in Python เลข 9 ปุ่ม Program to Device เลข 10 ปุ่ม OK ของกล่อง Upload Successful เลข 11 บรรทัด current เลข 12 ช่องกระแส A บนจอ" width="560">
 
   *ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น ภาพลิงก์ถ่ายจากหน้าสไลด์ ในใบงานกดลิงก์ในขั้นได้เลย*
 
@@ -276,14 +276,14 @@
   - **ขั้น 8** ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
   - **ขั้น 9** ใน **BENTO IDE** บนซ้าย กด **Program to Device**
   - **ขั้น 10** ใน **BENTO IDE** รอกล่อง **Upload Successful** แล้วกด **OK**
-  - **ขั้น 11** ใน **BENTO IDE** บรรทัด 79 ดูว่า `current` อยู่ตารางไหน
+  - **ขั้น 11** ใน **BENTO IDE** บรรทัด 80 ดูว่า `current` อยู่ตารางไหน
   - **ขั้น 12** ที่จอ **reTerminal** ดูช่อง **กระแส (A)**
 
   **ผ่านเมื่อ** ตารางถูก (โค้ชสุ่ม 3 แถว) และตอบได้ว่าค่าดิบ 74 คือ 7.4 A เพราะเก็บเป็นสิบเท่า
 
 - **ควรเห็น:** แตะ + − บนจอแล้วระดับตั้งขยับทีละ 10 % และ `current` อยู่ในตาราง `input` ที่ address 1 scale 0.1
 - **ผ่านเมื่อ:** ตารางถูกใน 3 แถวที่โค้ชสุ่มตรวจ และตอบได้ว่าค่าดิบ 74 คือกี่แอมแปร์ เพราะอะไร
-- **ติดขัด:** แตะ + - แล้วไม่ขยับทีละ 10 แปลว่ายังไม่ได้กด Program to Device ใหม่ (หรือ Run on Emulator เมื่อบอร์ดมีปัญหา) หลังแก้บรรทัด 69 แยกสี่ชนิดไม่ออก ให้นึกถึงของในตู้ควบคุม Coil คือสวิตช์ที่โยกได้ Discrete คือไฟแสดงที่ดูได้อย่างเดียว Input คือหน้าปัดที่อ่านได้อย่างเดียว Holding คือปุ่มหมุนตั้งค่าที่ทั้งอ่านและหมุนได้
+- **ติดขัด:** แตะ + - แล้วไม่ขยับทีละ 10 แปลว่ายังไม่ได้กด Program to Device ใหม่ (หรือ Run on Emulator เมื่อบอร์ดมีปัญหา) หลังแก้บรรทัด 70 แยกสี่ชนิดไม่ออก ให้นึกถึงของในตู้ควบคุม Coil คือสวิตช์ที่โยกได้ Discrete คือไฟแสดงที่ดูได้อย่างเดียว Input คือหน้าปัดที่อ่านได้อย่างเดียว Holding คือปุ่มหมุนตั้งค่าที่ทั้งอ่านและหมุนได้
 
 ### ยืนยันก่อนสั่งเครื่อง (LVGL ขั้น 6): ถามคนก่อนสั่ง อ่านกลับหลังสั่ง
 - **เป้า:** รู้ว่าคำสั่งที่ทำให้ของจริงขยับต้องมีสองขั้น ขั้น 1 ถามคนด้วยกล่องยืนยันที่บอกสิ่งที่จะเกิด ขั้น 2 อ่านกลับจาก PLC ก่อนโชว์ว่าทำแล้ว และถ้า PLC เงียบเกิน 1 วินาที จอต้องขึ้นว่า PLC ไม่ตอบ
@@ -755,7 +755,7 @@ s07 | กิจกรรม _ | มั่นใจ _/5 | ติด: ____________
 
 | อาการ | ลองทำ |
 |---|---|
-| [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) ขึ้น "ต่อ PLC ไม่ได้" ตอน `SCENE_IP` ว่าง | ถูกต้อง หัวจอขึ้น "ต่อ PLC ไม่ได้" ทุกแถวเป็น `-` อ่านสำเร็จ 0 และ Terminal ขึ้น "ตั้งค่า SCENE_IP ก่อน" ไฟล์นี้ใช้ PLC จำลองในไฟล์ (ป้าย SIM) เฉพาะบอร์ดที่ไม่มีโมดูล `modbus` ใช้ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) แทน หรือทำเพิ่มเติม A กับ Scene ของโค้ช ส่วนใน BENTO Emulator ใส่ `SCENE_IP = "127.0.0.1"` แล้วจะอ่าน PLC จำลองของ Emulator |
+| [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) ขึ้น "ต่อ PLC ไม่ได้" ตอน `SCENE_IP` ว่าง | ถูกต้อง หัวจอขึ้น "ต่อ PLC ไม่ได้" ทุกแถวเป็น `-` อ่านสำเร็จ 0 และ Terminal ขึ้น "จับคู่ BENTO IDE หรือวาง 5 บรรทัด · Pair or paste 5" ไฟล์นี้ใช้ PLC จำลองในไฟล์ (ป้าย SIM) เฉพาะบอร์ดที่ไม่มีโมดูล `modbus` ใช้ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) แทน หรือทำเพิ่มเติม A กับ Scene ของโค้ช ส่วนใน BENTO Emulator ใส่ `SCENE_IP = "127.0.0.1"` แล้วจะอ่าน PLC จำลองของ Emulator |
 | จอ Modbus ขึ้น "PLC ไม่ตอบ: เปิด Modbus ใน Scene แล้วหรือยัง" | Scene ที่เพิ่งติดตั้งปิดเซิร์ฟเวอร์ Modbus ไว้ ทำขั้น 1–10 ในความสามารถเพิ่มเติม A: ช่อง **ระบบ** ต้องเป็นระบบที่อ่าน (ไม่เปลี่ยนตามระบบที่เปิดอยู่), สวิตช์ **เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้** ต้องเปิด และ **เครื่องที่เชื่อมต่อได้** ต้องมี IP ของ reTerminal จากนั้นตรวจว่า `PLC_PORT` ตรงกับช่อง Modbus TCP บนแผงต่อบอร์ด (ไม่ใช่ 502) |
 | จอขึ้น "PLC ตอบผิดพลาด code 2" | อ่านหรือเขียนช่องที่ PLC ไม่มี ตรวจ address ในตาราง `REGISTERS` (ทุกตารางเริ่มนับที่ 0) |
 | Eva ขึ้น "ping ... ไม่ตอบ" | เกิดเฉพาะเมื่อตั้ง `BROKER` เป็นเลข IP (คาบ 9 ขึ้นไป) ตรวจ IP ของโน้ตบุ๊กที่เปิด Scene |

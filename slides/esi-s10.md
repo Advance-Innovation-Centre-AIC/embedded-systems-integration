@@ -380,7 +380,7 @@ Embedded Systems Integration คาบ 10 / 15
 <div>
 
 ```python
-# send() ใน hmi-machine-control-scene-mid บรรทัด 847-848
+# send() ใน hmi-machine-control-scene-mid บรรทัด 852-853
 msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื่อคำเตือน
        "bar": int(V["bar"]), "oil": _rnd(V["oil"], 1)}
 ```
@@ -502,7 +502,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 |  | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก, `ai_motor_advisory`, `drive_trip`, `oee_unknown` | `ai_motor_advisory`, `drive_trip`, `oee_unknown` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ส่วน `air_low` ตัว basic ผ่าน แก้ชื่อแล้วไม่ผ่าน ตัว mid รันเองแล้วจด |
 | | [`hmi-living-scene-mid`](https://ide.bentoedge.com/?example=hmi-living-scene-mid) | `ai_baby_cry` AI ได้ยินเสียงลูกร้อง | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | <img src="img/ex/modbus-register-browser.webp" alt="จอตารางรีจิสเตอร์" style="height:34px;filter:none"> | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) | อ่านรีจิสเตอร์ (ไม่มีภารกิจ) | อ่านอย่างเดียว |
-| <img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ" style="height:34px;filter:none"> | [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) | เติมน้ำผ่าน PLC (เขียน coil บรรทัด 223) | เขียนได้เมื่อเปิดช่วงที่เขียนได้ |
+| <img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ" style="height:34px;filter:none"> | [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) | เติมน้ำผ่าน PLC (เขียน coil บรรทัด 224) | เขียนได้เมื่อเปิดช่วงที่เขียนได้ |
 
 <div class="shot"><img src="img/steps/s10/s10-crop-modbus-pair.webp" alt="จอตารางรีจิสเตอร์และจอสถานีสูบน้ำ ของตัวอย่าง Modbus บน Emulator" style="max-height:110px"></div>
 <div class="credit">ภาพจาก Emulator ตัวอย่าง modbus-register-browser และ modbus-tank-pump</div>
@@ -707,7 +707,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> จอ reTerminal ขึ้นจอของตัวอย่าง ป้าย <b>SIM</b> จนกว่าจะต่อ Scene: หน้า <b>ต่อบอร์ดจริงเข้า Scene</b> <b>บอร์ดมีปัญหา:</b> ข้ามหน้านี้ ใช้ Emulator</div></div>
 
-<div class="shot"><img src="img/steps/s10/s10-crop-rt-sim-label.webp" alt="มุมล่างของจอ reTerminal ขึ้นป้าย SIM Set SCENE_IP first จนกว่าจะต่อ Scene" style="max-height:80px"></div>
+<div class="shot"><img src="img/steps/s10/s10-crop-rt-sim-label.webp" alt="มุมล่างของจอ reTerminal ขึ้นป้าย SIM จนกว่าจะต่อ Scene" style="max-height:80px"></div>
 <div class="credit">ภาพจอ reTerminal ตัวอย่าง hmi-pos-scene-basic ขึ้นป้าย SIM เป็นตัวแทนของทุกสาย</div>
 
 <div style="display:flex;gap:12px;justify-content:center;align-items:flex-start"><img src="img/steps/s10/s10-rt-f1-scene.webp" alt="BENTO Scene ชิ้น reTerminal ของคุณ ปุ่ม F1 เป็น 1 ไฟ USR เป็น 1" style="max-height:240px;max-width:44%"><img src="img/steps/s10/s10-rt-f1-unit.webp" alt="จอ reTerminal ขึ้น linked ปุ่ม F1 สีเขียว หัวข้อ esi/rt1/state" style="max-height:240px;max-width:52%"></div>
@@ -843,7 +843,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 11">
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 394 (หาด้วย Ctrl+F) แก้ <code>"fridge_door_open"</code> เป็น <code>"fridge_door_opn"</code></span><img src="img/steps/s10/st-alarm_line-12.webp" alt="บรรทัดโค้ดที่ใส่ชื่อคำเตือน เลข 12"></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 396 (หาด้วย Ctrl+F) แก้ <code>"fridge_door_open"</code> เป็น <code>"fridge_door_opn"</code></span><img src="img/steps/s10/st-alarm_line-12.webp" alt="บรรทัดโค้ดที่ใส่ชื่อคำเตือน เลข 12"></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_run-13.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 13"></li>
 <li><span>ใน <b>BENTO Scene</b> การ์ดภารกิจ กดเริ่มภารกิจ <code>fridge_door</code> อีกครั้ง</span><img src="img/steps/s10/st-card_again-14.webp" alt="ปุ่มเริ่มภารกิจอีกครั้งบนการ์ด เลข 14"></li>
 <li><span>ใน <b>BENTO Scene</b> อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span><img src="img/steps/s10/st-card_values-15.webp" alt="บรรทัดค่าตอนตัดสิน Values then เลข 15"></li>
@@ -933,7 +933,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 ## กิจกรรม 1 ขั้น 3: ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร (ต่อ 4)
 
-<div class="tip" style="font-size:.7em"><b>ทำเอง:</b> โค้ชแก้ชื่อแล้วรันจริงแล้วได้ไม่ผ่านอีก 5 ตัว (ใช้ตัว basic ของระบบเดียวกัน): <code>grid_overvoltage</code>→<code>grid_overvolt</code>, <code>air_low</code>→<code>air_lo</code>, <code>srv_temp_high</code>→<code>srv_temp_hi</code>, <code>man_trap_FZ2</code>→<code>man_trap_FZ3</code> (บรรทัด 554 ของ <code>hmi-logistics-scene-basic</code>), <code>{"route":</code>→<code>{"rte":</code> (บรรทัด 675 ของ <code>hmi-city-ops-scene-basic</code>) ค้นชื่อด้วย Ctrl+F (เลขบรรทัดเป็นของก่อนวาง)</div>
+<div class="tip" style="font-size:.7em"><b>ทำเอง:</b> โค้ชแก้ชื่อแล้วรันจริงแล้วได้ไม่ผ่านอีก 5 ตัว (ใช้ตัว basic ของระบบเดียวกัน): <code>grid_overvoltage</code>→<code>grid_overvolt</code>, <code>air_low</code>→<code>air_lo</code>, <code>srv_temp_high</code>→<code>srv_temp_hi</code>, <code>man_trap_FZ2</code>→<code>man_trap_FZ3</code> (บรรทัด 558 ของ <code>hmi-logistics-scene-basic</code>), <code>{"route":</code>→<code>{"rte":</code> (บรรทัด 683 ของ <code>hmi-city-ops-scene-basic</code>) ค้นชื่อด้วย Ctrl+F (เลขบรรทัดเป็นของก่อนวาง)</div>
 
 <!-- emu-ok: c ภารกิจตัดสินบน Emulator (ภารกิจของคาบตัดสินบน Emulator) -->
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ยังขึ้นผ่าน แปลว่า Emulator ยังรันโค้ดเก่า กด <b>Run on Emulator</b> ใหม่ก่อนกด <b>เริ่ม</b> ส่วน supervisory (security) กับ med_cabinet (elder care) ไม่มีผลแก้ชื่อที่ใช้ได้ อย่าใช้สองตัวนี้ทำขั้นนี้</div>

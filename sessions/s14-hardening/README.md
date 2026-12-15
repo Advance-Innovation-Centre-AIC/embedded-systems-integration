@@ -1083,7 +1083,7 @@
 | อาคาร | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | `meter_comm` จับมิเตอร์ ID ซ้ำบนสาย RS-485 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | สายบรรจุขวด | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) และ [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) (ของ Dev Kit อ่านใน Emulator เท่านั้น) | `oee_unknown` ข้อมูลเครื่องหาย ต้องแสดง OEE ว่าไม่ทราบ ห้ามแสดง 0 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-industry-scene-mid` ไม่ใช่ตัว basic |
 
-**ทำ:** บรรทัดของฟังก์ชันในตัวอย่าง (ก่อนวาง 5 บรรทัด): ฟาร์ม `on_fail_safe_soil()` 924 และ `on_plc_offline()` 928, อาคาร `on_meter_comm()` 793, สายบรรจุขวด `on_oee_unknown()` 630 (basic) และ 844 (mid) ไม่มีแถวตรง: ใช้ภารกิจของตัวเองแล้วทำขั้น 15
+**ทำ:** บรรทัดของฟังก์ชันในตัวอย่าง (ก่อนวาง 5 บรรทัด): ฟาร์ม `on_fail_safe_soil()` 958 และ `on_plc_offline()` 962, อาคาร `on_meter_comm()` 797, สายบรรจุขวด `on_oee_unknown()` 655 (basic) และ 869 (mid) ไม่มีแถวตรง: ใช้ภารกิจของตัวเองแล้วทำขั้น 15
 
 1. ใน **BENTO IDE** เปิดลิงก์ตัวอย่างของสายเรา เช่น [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic)
 

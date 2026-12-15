@@ -9,7 +9,7 @@
 <!-- glance -->
 <img src="../../slides/img/ex/hmi-datacenter-scene-mid.webp" alt="ภาพหน้าจอของจริงที่เกี่ยวกับคาบนี้" width="560">
 
-*ตัวอย่างจอหน้างานสายศูนย์ข้อมูล ป้าย **SIM Set SCENE_IP first** แปลว่ายังไม่ได้ต่อ Scene*
+*ตัวอย่างจอหน้างานสายศูนย์ข้อมูล ป้าย **SIM จับคู่ BENTO IDE ใน Scene** แปลว่ายังไม่ได้ต่อ Scene (คำในภาพเป็นรุ่นก่อน)*
 
 **ตอนจบคาบ เราจะได้:** ต้นแบบ v0 ที่ชี้ได้ว่าข้อความวิ่งจาก Eva Kit ผ่าน Scene ไปถึงจอ reTerminal และคำสั่งวิ่งกลับมาทางหัวข้อไหน (ลงบอร์ดจริงด้วย Program to Device บอร์ดมีปัญหา: ทำบน BENTO Emulator ได้ทุกขั้น)
 
@@ -1609,11 +1609,11 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 *เลข 13: ปุ่ม OK*
 
-<img src="../../slides/img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal ตัวอย่างบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน ป้าย SIM Set SCENE_IP first" width="720">
+<img src="../../slides/img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal ตัวอย่างบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน ป้าย SIM" width="720">
 
-*จอ reTerminal ตัวอย่างบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน ป้าย SIM Set SCENE_IP first*
+*จอ reTerminal ตัวอย่างบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน ป้าย SIM จับคู่ BENTO IDE ใน Scene (คำในภาพเป็นรุ่นก่อน)*
 
-> <b>ควรเห็น</b> TERMINAL ไม่มี <code>Traceback</code> จอ reTerminal ขึ้นตามภาพ ป้ายมุมล่างซ้าย <b>SIM  Set SCENE_IP first</b>
+> <b>ควรเห็น</b> TERMINAL ไม่มี <code>Traceback</code> จอ reTerminal ขึ้นตามภาพ ป้ายมุมล่างซ้าย <b>SIM  จับคู่ BENTO IDE ใน Scene</b>
 
 > <b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: กด <b>Run on Emulator</b> แล้วทำต่อหน้าถัดไปได้
 
@@ -1639,11 +1639,11 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 *เลข 4: หัวไฟล์ link ที่วางแล้ว*
 
-**5.** ใน <b>BENTO IDE</b> แก้ <code>ret-07</code> สามบรรทัด (บรรทัด 14–16 ของไฟล์ link หลังวางคือ 971–973) เป็นชื่อ reTerminal ของเรา
+**5.** ใน <b>BENTO IDE</b> แก้ <code>ret-07</code> สามบรรทัด (บรรทัด 14–16 ของไฟล์ link หลังวางคือ 999–1001) เป็นชื่อ reTerminal ของเรา
 
-<img src="../../slides/img/steps/s11/s11-r5-st-link-05.webp" alt="เลข 5 สามบรรทัด T_EVA (หลังวางในตัวอย่างนี้เป็นบรรทัด 971–973)" width="720">
+<img src="../../slides/img/steps/s11/s11-r5-st-link-05.webp" alt="เลข 5 สามบรรทัด T_EVA (ภาพจากตัวอย่างรุ่นก่อน)" width="720">
 
-*เลข 5: สามบรรทัด T_EVA (หลังวางในตัวอย่างนี้เป็นบรรทัด 971–973)*
+*เลข 5: สามบรรทัด T_EVA (หลังวางในตัวอย่างนี้เป็นบรรทัด 999–1001 · ภาพจากรุ่นก่อน เลขในภาพน้อยกว่า)*
 
 **6.** ใน <b>BENTO IDE</b> ถ้าเปลี่ยน <code>VALUE_KEY</code> แก้ <code>d.get("level")</code> (บรรทัด 41 ของไฟล์ link) ให้ตรง
 
@@ -1858,7 +1858,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 *เลข 19: ปุ่ม Open*
 
-**20.** ใน <b>Scene</b> อ่านหัวรายงาน ต้องขึ้นชื่อไฟล์จากขั้น 18 (ในภาพ <code>main (1).py</code>) (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ ขั้น 18 ใช้ <code>main.py</code>) ไฟล์ตัวอย่าง <code>hmi-pos-scene-basic</code> หลังขั้น 11 ขึ้น <b>ยังไม่ผ่าน</b> 2 ข้อ: ข้อ 2 เพราะบรรทัด 592 ต่อชื่อหัวข้อด้วยตัวแปร <code>PREFIX + n</code> ตัวตรวจจึงไม่รู้ชื่อจริง (ข้อนี้ยกเว้นได้ เขียนเหตุผลลงใบงาน) ข้อ 7 เพราะบรรทัด 46 ส่ง <code>username=</code> และ <code>password=</code> แบบระบุชื่อ ซึ่งบางบอร์ดไม่รับ
+**20.** ใน <b>Scene</b> อ่านหัวรายงาน ต้องขึ้นชื่อไฟล์จากขั้น 18 (ในภาพ <code>main (1).py</code>) (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ ขั้น 18 ใช้ <code>main.py</code>) ไฟล์ตัวอย่าง <code>hmi-pos-scene-basic</code> หลังขั้น 11 ขึ้น <b>ยังไม่ผ่าน</b> 2 ข้อ: ข้อ 2 เพราะบรรทัด 595 ต่อชื่อหัวข้อด้วยตัวแปร <code>PREFIX + n</code> ตัวตรวจจึงไม่รู้ชื่อจริง (ข้อนี้ยกเว้นได้ เขียนเหตุผลลงใบงาน) ข้อ 7 เพราะบรรทัด 46 ส่ง <code>username=</code> และ <code>password=</code> แบบระบุชื่อ ซึ่งบางบอร์ดไม่รับ
 
 <img src="../../slides/img/steps/s11/s11-r8-mis2-20.webp" alt="เลข 20 หัวรายงาน main (1).py ระบบ pos ยังไม่ผ่าน (FAIL ข้อ 2 และ 7)" width="720">
 

@@ -321,7 +321,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 </tbody></table>
 </div>
 
-<div class="shot"><img src="img/course/s12-sim-badge.webp" alt="BENTO Emulator เลข 1 ปุ่ม Run on Emulator เลข 2 ป้าย SIM Set SCENE_IP first มุมซ้ายล่างของจอ" style="max-height:120px"></div>
+<div class="shot"><img src="img/course/s12-sim-badge.webp" alt="BENTO Emulator เลข 1 ปุ่ม Run on Emulator เลข 2 ป้าย SIM มุมซ้ายล่างของจอ" style="max-height:120px"></div>
 <div class="credit">ภาพจาก BENTO Emulator ① ปุ่ม Run ② ป้าย SIM หรือ LIVE ที่ภาพ 2 ให้อ่าน</div>
 
 ---
@@ -416,8 +416,8 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="cols">
 <div class="c40">
-<div class="shot"><img src="img/course/s12-sim-badge.webp" alt="BENTO Emulator จอป้อมยาม เลข 1 ที่ปุ่ม Run on Emulator และชื่อบอร์ด BENTO RPi (reTerminal) เลข 2 ที่ป้าย SIM Set SCENE_IP first มุมซ้ายล่าง และแถว OK WARN ALARM มุมขวาล่าง" style="max-height:165px"></div>
-<div class="credit">ภาพจาก BENTO Emulator ① ปุ่ม <b>▶ Run on Emulator</b> ② ป้าย <b>SIM  Set SCENE_IP first</b> สีเหลืองมุมซ้ายล่าง</div>
+<div class="shot"><img src="img/course/s12-sim-badge.webp" alt="BENTO Emulator จอป้อมยาม เลข 1 ที่ปุ่ม Run on Emulator และชื่อบอร์ด BENTO RPi (reTerminal) เลข 2 ที่ป้าย SIM มุมซ้ายล่าง และแถว OK WARN ALARM มุมขวาล่าง" style="max-height:165px"></div>
+<div class="credit">ภาพจาก BENTO Emulator ① ปุ่ม <b>▶ Run on Emulator</b> ② ป้าย <b>SIM  จับคู่ BENTO IDE ใน Scene</b> สีเหลืองมุมซ้ายล่าง (คำในภาพเป็นรุ่นก่อน)</div>
 </div>
 <div style="font-size:.74em">
 <p><b>ทวนจากคาบ 9–10</b> ป้ายมุมจอ <b>SIM</b> ใช้ค่าจำลอง <b>LIVE</b> ค่ามาจาก Scene วิธีต่อทีละคลิกอยู่หน้าถัดไป</p>
@@ -1130,7 +1130,7 @@ while True:
 </ol>
 </div>
 
-<div class="goal"><b>ควรเห็น</b> จอ reTerminal ขึ้นจอบ้านพักผู้สูงอายุ ป้ายมุมซ้ายล่างเป็น <b>SIM  Set SCENE_IP first</b> (ยังไม่ได้ใส่ที่อยู่ Scene จอจึงวิ่งด้วยค่าจำลอง)</div>
+<div class="goal"><b>ควรเห็น</b> จอ reTerminal ขึ้นจอบ้านพักผู้สูงอายุ ป้ายมุมซ้ายล่างเป็น <b>SIM  จับคู่ BENTO IDE ใน Scene</b> (ยังไม่ได้ใส่ที่อยู่ Scene จอจึงวิ่งด้วยค่าจำลอง)</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ภาพจากบอร์ดจริงที่คอร์สมีตอนนี้คือ <code>hmi-elder-care-scene-basic</code> ตัวเดียว ตัวอย่างอื่นลงแล้วจอไม่ขึ้น ถามโค้ช บอร์ดมีปัญหา: <b>▶ Run on Emulator</b></div>
 

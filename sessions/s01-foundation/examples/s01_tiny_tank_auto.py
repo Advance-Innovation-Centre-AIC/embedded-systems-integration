@@ -37,7 +37,7 @@ def broker_connect(link_id):
         link = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)
     return link
 if not BROKER:  # SCENE_IP ว่าง: ไม่ต่อ (IP ที่ไม่มีอยู่ทำบอร์ดค้าง)
-    print("ตั้งค่า SCENE_IP ก่อน / Set SCENE_IP first")
+    print("จับคู่ BENTO IDE หรือวาง 5 บรรทัด · Pair or paste 5")
 
 CLIENT = "bento-tiny-tank"
 T_TANK = PREFIX + "tank"            # {"level": 0-100, "pump": 0|1}

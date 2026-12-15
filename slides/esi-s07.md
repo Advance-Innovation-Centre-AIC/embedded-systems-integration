@@ -482,14 +482,14 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-tankread.webp" alt="เลข 12 ปุ่มบวกของระดับที่ตั้ง เลข 13 บรรทัด 547 write level_sp เลข 14 บรรทัด 551 อ่านกลับ level_sp" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-tankread.webp" alt="เลข 12 ปุ่มบวกของระดับที่ตั้ง เลข 13 บรรทัด write level_sp เลข 14 บรรทัดอ่านกลับ level_sp" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 11">
 <li><span>ที่จอ <b>reTerminal</b> แตะ <b>+</b> สองครั้ง</span></li>
-<li><span>ใน <b>BENTO IDE</b> เลื่อนหาบรรทัด 547 <code>write("level_sp", sp)</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> เลื่อนต่อถึงบรรทัด 551 ใน <code>refresh()</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> เลื่อนหาบรรทัด 548 <code>write("level_sp", sp)</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> เลื่อนต่อถึงบรรทัด 552 ใน <code>refresh()</code></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> "ระดับที่ตั้ง" 60% → 70% ตัวเลขนี้มาจากการ <b>อ่านกลับ</b> จาก PLC</div>
 <div class="dots">
@@ -572,14 +572,14 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-act2.webp" alt="เลข 1 ตาราง REGISTERS บรรทัด 61 เลข 2 บรรทัด 219 value = int(round(value / scale))" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-act2.webp" alt="เลข 1 ตาราง REGISTERS เลข 2 บรรทัด value = int(round(value / scale))" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับขั้นทางขวา</div>
 </div>
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ระดับตั้ง 75 % ส่งไป PLC เป็นค่าดิบเท่าไร</div>
 <ol class="steps">
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 61 อ่าน <code>REGISTERS</code> แล้วกรอกตารางในใบงาน</span></li>
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 219 ใน <code>write()</code> ตรวจคำทาย</span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 62 อ่าน <code>REGISTERS</code> แล้วกรอกตารางในใบงาน</span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 220 ใน <code>write()</code> ตรวจคำทาย</span></li>
 </ol>
 <div class="see">แต่ละแถวคือ (ตาราง, address, จำนวน, scale, หน่วย) <code>"pump"</code> = Coil 1, <code>"level_sp"</code> = Holding 1</div>
 <div class="dots">
@@ -598,18 +598,18 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-act2b.webp" alt="เลข 3 บรรทัด 69 LEVEL_STEP เลข 4 ปุ่ม Program to Device เลข 5 ปุ่ม OK ของกล่อง Upload Successful เลข 6 ปุ่มบวกบนจอ" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-act2b.webp" alt="เลข 3 บรรทัด LEVEL_STEP เลข 4 ปุ่ม Program to Device เลข 5 ปุ่ม OK ของกล่อง Upload Successful เลข 6 ปุ่มบวกบนจอ" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 2">
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 69 <code>LEVEL_STEP = 5</code> แก้เป็น <code>10</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 70 <code>LEVEL_STEP = 5</code> แก้เป็น <code>10</code></span></li>
 <li><span>ใน <b>BENTO IDE</b> บนซ้าย กด <b>Program to Device</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> รอกล่อง <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
 <li><span>ที่จอ <b>reTerminal</b> แตะ <b>+</b> ดูว่าขยับทีละเท่าไร</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ระดับที่ตั้งขยับทีละ 10</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ยังไม่ได้กด Program to Device หลังแก้บรรทัด 69 · บอร์ดมีปัญหา: <b>▶ Run on Emulator</b></div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ยังไม่ได้กด Program to Device หลังแก้บรรทัด 70 · บอร์ดมีปัญหา: <b>▶ Run on Emulator</b></div>
 <div class="dots">
 ③ <code>LEVEL_STEP</code> → ขนาดก้าวของปุ่ม ⑥
 </div>
@@ -622,7 +622,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-act2c.webp" alt="เลข 7 ลิงก์ modbus-motor-faceplate บนหน้าสไลด์ เลข 8 ปุ่ม Open in Python เลข 9 ปุ่ม Program to Device เลข 10 ปุ่ม OK ของกล่อง Upload Successful เลข 11 บรรทัด 79 current เลข 12 ช่องกระแส A บนจอ" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-act2c.webp" alt="เลข 7 ลิงก์ modbus-motor-faceplate บนหน้าสไลด์ เลข 8 ปุ่ม Open in Python เลข 9 ปุ่ม Program to Device เลข 10 ปุ่ม OK ของกล่อง Upload Successful เลข 11 บรรทัด current เลข 12 ช่องกระแส A บนจอ" style="max-height:470px"></div>
 <div class="credit">ภาพจาก BENTO IDE และจอบอร์ด (หรือ Emulator จอเดียวกัน) เลขในภาพตรงกับขั้น</div>
 </div>
 <div>
@@ -631,7 +631,7 @@ Embedded Systems Integration คาบ 7 / 15
 <li><span>ใน <b>BENTO IDE</b> ด้านล่างของการ์ดตัวอย่าง กด <b>Open in Python</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> บนซ้าย กด <b>Program to Device</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> รอกล่อง <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 79 ดูว่า <code>current</code> อยู่ตารางไหน</span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 80 ดูว่า <code>current</code> อยู่ตารางไหน</span></li>
 <li><span>ที่จอ <b>reTerminal</b> ดูช่อง <b>กระแส (A)</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตารางถูก (โค้ชสุ่ม 3 แถว) และตอบได้ว่าค่าดิบ 74 คือ 7.4 A เพราะเก็บเป็นสิบเท่า</div>

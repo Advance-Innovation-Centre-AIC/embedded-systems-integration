@@ -349,7 +349,7 @@
 
 <img src="../../slides/img/steps9/s02/rt-sim.webp" alt="เลข 1 หน้าต่าง Upload Successful เลข 2 ป้าย SIM บนจอ reTerminal" width="720">
 
-**ควรเห็น** จอบ้านพักผู้สูงอายุ 20 เตียง บน Emulator คำว่า SIM ขึ้น 3 จุด (การ์ดโมเดล บรรทัดล่างซ้าย บรรทัดอุปกรณ์ล่างขวา) บน reTerminal ป้าย **SIM Set SCENE_IP first** อยู่มุมล่างซ้าย IDE ขึ้น **Upload Successful** และ `Checking the pictures on the board...`
+**ควรเห็น** จอบ้านพักผู้สูงอายุ 20 เตียง บน Emulator คำว่า SIM ขึ้น 3 จุด (การ์ดโมเดล บรรทัดล่างซ้าย บรรทัดอุปกรณ์ล่างขวา) บน reTerminal ป้าย **SIM  จับคู่ BENTO IDE ใน Scene** อยู่มุมล่างซ้าย IDE ขึ้น **Upload Successful** และ `Checking the pictures on the board...`
 
 **ถ้าไม่เห็นแบบนี้:** **SIM** ถูกแล้วสำหรับวันนี้ ยังไม่ได้ต่อ Scene จอใช้ค่าจำลอง · บอร์ดมีปัญหา: **Run on Emulator**
 

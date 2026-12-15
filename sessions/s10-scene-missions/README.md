@@ -64,10 +64,10 @@
 - [ ] **reTerminal:** จับคู่ BENTO IDE กับบอร์ดด้วย BENTO PIN แล้วลง `hmi-pos-scene-basic` (ทำครั้งเดียวต่อคาบ บอร์ดมีปัญหา: ข้ามได้ ใช้ Emulator กับตัวอย่างเดียวกัน ขั้นนี้สอนเต็มในคาบ 6 สไลด์ "กิจกรรม 1 ขั้น 2: จับคู่ reTerminal กับ BENTO IDE ด้วย PIN")
   - ทำตามหัวข้อ [1ข ลง reTerminal ทีละคลิก](#rt-steps) โดยค้น `hmi-pos-scene-basic`
 
-     <img src="../../slides/img/course/rt_board_hmi-pos-scene-basic.webp" alt="จอ reTerminal ตัวอย่าง hmi-pos-scene-basic ร้านกาแฟสาขา ป้ายมุมล่างซ้าย SIM Set SCENE_IP first" width="480">
+     <img src="../../slides/img/course/rt_board_hmi-pos-scene-basic.webp" alt="จอ reTerminal ตัวอย่าง hmi-pos-scene-basic ร้านกาแฟสาขา ป้ายมุมล่างซ้าย SIM" width="480">
      
      *ภาพจากจอ reTerminal จริงหลัง Program to Device ป้ายมุมล่างซ้าย SIM = ยังไม่ได้ใส่ที่อยู่ Scene*
-  - **ควรเห็น:** TERMINAL ขึ้น **Upload Successful** และไม่มี `Traceback` จอ reTerminal ขึ้นร้านกาแฟสาขาตามภาพ ป้ายมุมล่างซ้ายเป็น **SIM  Set SCENE_IP first** TERMINAL มีบรรทัด **Picture memory** บอกขนาดภาพ
+  - **ควรเห็น:** TERMINAL ขึ้น **Upload Successful** และไม่มี `Traceback` จอ reTerminal ขึ้นร้านกาแฟสาขาตามภาพ ป้ายมุมล่างซ้ายเป็น **SIM  จับคู่ BENTO IDE ใน Scene** (คำในภาพเป็นรุ่นก่อน) TERMINAL มีบรรทัด **Picture memory** บอกขนาดภาพ
   - จับคู่แล้ว ลงตัวอย่างอื่นต่อในคาบเดียวกันได้ด้วย **Program to Device** ไม่ต้องจับคู่ใหม่ TERMINAL อาจไม่โชว์บรรทัดแรก ๆ หลัง `Restarted MicroPython` ให้ดูที่จอบอร์ด หรือกด **Ctrl+C** แล้ว Run ใหม่
 - [ ] **ทุกคนก่อนกิจกรรม 2 (ทำที่ Scene อย่างเดียว ไม่ต้องมีบอร์ด):** เปิด **เซิร์ฟเวอร์ Modbus** ของระบบที่มี PLC (ส่วนเครื่องจักร ฟาร์มผัก หรือสายบรรจุขวด PET) ถ้ายังไม่เปิด กล่อง 5 บรรทัดจะให้ `PLC_PORT = 0` (ขั้นเดิมจากคาบ 7 สไลด์ "เพิ่มเติม A: ต่อ Scene เปิด Modbus ให้ reTerminal")
   - ทำตามหัวข้อ [เปิดเซิร์ฟเวอร์ Modbus ทีละคลิก](#modbus-on) ใต้รายการนี้
@@ -138,7 +138,7 @@
 - **ควรเห็น:** หลังข้อ 6 **เวลาในระบบ** กลับไปที่ 08:00 และ `PLC_PORT` ในกล่องเท่ากับช่อง Modbus TCP ไม่ใช่ 0
 - **บอร์ดมีปัญหา:** ทำแค่ข้อ 1–6 แล้วอ่านตัวอย่างใน Emulator ซึ่งขึ้นป้าย SIM (ค่าจำลอง)
 
-> **ระวังเรื่อง Modbus:** Modbus TCP ไม่มีการล็อกอินในตัว ใครเข้าถึงพอร์ตได้ก็สั่งได้ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) และ `modbus-line-overview` **อ่านอย่างเดียว** ส่วน [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) สั่ง coil 0 (ปั๊ม HPU) ที่บรรทัด 762 (หยุดปั๊มเองเมื่อน้ำมันเกิน 69 C) และ 784 (ผู้ควบคุมแตะ) [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) เขียน coil 1 (ปั๊มเติม) ที่บรรทัด 542 เมื่อถังถึง 20 % เปิดและ 57 % ปิด และ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) เขียนเมื่อแตะปุ่มปั๊มหรือ − + (บรรทัด 223 และ 225) การเขียนจากบอร์ดต้องเปิด **ช่วงรีจิสเตอร์ที่เขียนได้** ก่อน ระบบหยุดฉุกเฉินอยู่ที่ตัวเครื่องเสมอ ไม่ย้ายมาเป็นปุ่มบนจอ
+> **ระวังเรื่อง Modbus:** Modbus TCP ไม่มีการล็อกอินในตัว ใครเข้าถึงพอร์ตได้ก็สั่งได้ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) และ `modbus-line-overview` **อ่านอย่างเดียว** ส่วน [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) สั่ง coil 0 (ปั๊ม HPU) ที่บรรทัด 767 (หยุดปั๊มเองเมื่อน้ำมันเกิน 69 C) และ 789 (ผู้ควบคุมแตะ) [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) เขียน coil 1 (ปั๊มเติม) ที่บรรทัด 547 เมื่อถังถึง 20 % เปิดและ 57 % ปิด และ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) เขียนเมื่อแตะปุ่มปั๊มหรือ − + (บรรทัด 224 และ 226) การเขียนจากบอร์ดต้องเปิด **ช่วงรีจิสเตอร์ที่เขียนได้** ก่อน ระบบหยุดฉุกเฉินอยู่ที่ตัวเครื่องเสมอ ไม่ย้ายมาเป็นปุ่มบนจอ
 
 ## 4. กิจกรรมของวันนี้ (ทำคนเดียวได้ทุกกิจกรรม)
 
@@ -158,13 +158,13 @@
 
 | สาย | ตัวอย่างระดับกลาง | ภารกิจ (id ในไฟล์ระบบ) | ผลที่โค้ชรันจริง |
 |---|---|---|---|
-| ห้องเย็นและคลัง | [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid) | `man_trap` คนติดในห้องแช่แข็ง (บรรทัดที่ส่งชื่อของตัว basic: 554) | ผ่าน, แก้ `man_trap_FZ2`→`man_trap_FZ3` แล้วไม่ผ่าน |
-| ร้านค้า | [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) | `fridge_door` ประตูตู้แช่เปิดค้าง (ตัว basic: บรรทัด 394) | ผ่าน, แก้ `fridge_door_open`→`fridge_door_opn` แล้วไม่ผ่าน |
+| ห้องเย็นและคลัง | [`hmi-logistics-scene-mid`](https://ide.bentoedge.com/?example=hmi-logistics-scene-mid) | `man_trap` คนติดในห้องแช่แข็ง (บรรทัดที่ส่งชื่อของตัว basic: 558) | ผ่าน, แก้ `man_trap_FZ2`→`man_trap_FZ3` แล้วไม่ผ่าน |
+| ร้านค้า | [`hmi-pos-scene-mid`](https://ide.bentoedge.com/?example=hmi-pos-scene-mid) | `fridge_door` ประตูตู้แช่เปิดค้าง (ตัว basic: บรรทัด 396) | ผ่าน, แก้ `fridge_door_open`→`fridge_door_opn` แล้วไม่ผ่าน |
 | ความปลอดภัย | [`hmi-security-scene-mid`](https://ide.bentoedge.com/?example=hmi-security-scene-mid) | `supervisory` วาล์วสปริงเกอร์ปิด, `fire_sequence` | supervisory ผ่าน (ไม่มีผลแก้ชื่อ), fire_sequence รันเองแล้วจด |
 | ปั๊มน้ำมัน | [`hmi-fuel-station-scene-mid`](https://ide.bentoedge.com/?example=hmi-fuel-station-scene-mid) | `order_fuel` แก๊สโซฮอล์ 95 ต่ำกว่า 20 % | รันเองแล้วจด |
 | ผู้สูงอายุ | [`hmi-elder-care-scene-mid`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-mid) | `med_cabinet` ตู้ยาเปิดค้าง | ผ่าน (ไม่มีผลแก้ชื่อ) |
 | สุขภาพ | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid), [`hmi-medical-devices-scene-mid`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-mid) | `fridge_excursion` ตู้ยาเกิน 8 °C, `pressor_handover` ยาใกล้หมดตอนส่งเวร, `ai_cough_trend` (ของ `hmi-healthcare-scene-mid`) | `ai_cough_trend` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (อ่านและรันใน Emulator เท่านั้น), ภารกิจที่เหลือ รันเองแล้วจด |
-| เมือง | [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) | `ambulance_route` รถพยาบาลต้องเปิดเส้นทางพิเศษ, `street_flood` | ambulance_route ผ่าน, แก้ `{"route":`→`{"rte":` (ตัว basic: บรรทัด 675) แล้วไม่ผ่าน, street_flood รันเองแล้วจด |
+| เมือง | [`hmi-city-ops-scene-mid`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-mid) | `ambulance_route` รถพยาบาลต้องเปิดเส้นทางพิเศษ, `street_flood` | ambulance_route ผ่าน, แก้ `{"route":`→`{"rte":` (ตัว basic: บรรทัด 683) แล้วไม่ผ่าน, street_flood รันเองแล้วจด |
 | อาคาร | [`hmi-building-scene-mid`](https://ide.bentoedge.com/?example=hmi-building-scene-mid) | `server_room_hot` ห้องเซิร์ฟเวอร์ร้อน | ผ่าน, แก้ `srv_temp_high`→`srv_temp_hi` แล้วไม่ผ่าน |
 | พลังงาน | [`hmi-energy-scene-mid`](https://ide.bentoedge.com/?example=hmi-energy-scene-mid) | `overvoltage` อินเวอร์เตอร์ตัดเพราะแรงดันสูง | ผ่าน, แก้ `grid_overvoltage`→`grid_overvolt` แล้วไม่ผ่าน |
 | สิ่งแวดล้อม | [`hmi-environment-scene-mid`](https://ide.bentoedge.com/?example=hmi-environment-scene-mid) | `pm_alert` เตือนฝุ่น PM2.5, `stale_gauge` ข้อมูลค้างต้องบอกว่าค้าง | `stale_gauge` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (อ่านและรันใน Emulator เท่านั้น), `pm_alert` รันเองแล้วจด |
@@ -182,7 +182,7 @@
 | ฟาร์มและบ่อปลา | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) (ระบบ ฟาร์มผัก มี PLC ถังน้ำ unit 1) | `fail_safe_soil`, `auto_fill`, `plc_offline`, `valve_stuck` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | สายบรรจุขวด | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก, `ai_motor_advisory`, `drive_trip`, `oee_unknown` | `ai_motor_advisory`, `drive_trip`, `oee_unknown` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, `air_low` ตัว basic ผ่าน แก้ `air_low`→`air_lo` แล้วไม่ผ่าน ตัว mid รันเองแล้วจด |
 | บ้านและเด็กเล็ก | [`hmi-living-scene-mid`](https://ide.bentoedge.com/?example=hmi-living-scene-mid) | `ai_baby_cry` AI ได้ยินเสียงลูกร้อง ส่งแจ้งเตือนพ่อแม่ | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| Modbus (กิจกรรม 2) | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (อ่านอย่างเดียว), `modbus-line-overview` (อ่านอย่างเดียว), [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (เขียน coil บรรทัด 223) | ไม่มีภารกิจของตัวเอง | อ่านใน Emulator เท่านั้น |
+| Modbus (กิจกรรม 2) | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (อ่านอย่างเดียว), `modbus-line-overview` (อ่านอย่างเดียว), [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (เขียน coil บรรทัด 224) | ไม่มีภารกิจของตัวเอง | อ่านใน Emulator เท่านั้น |
 
 <img src="../../slides/img/steps/s10/s10-crop-readonly.webp" alt="จอฟาร์มผัก สายบรรจุขวด และเครื่องอัด" width="720">
 
@@ -192,7 +192,7 @@
 
 ตัวอย่างระดับกลางที่ Eva เปิดได้อาจไม่ขึ้นในช่องค้นหาทุกตัว ให้เปิดด้วยลิงก์ในตาราง ต้องเปิดตัวอย่างจากลิงก์หรือกด **Open in Python** เสมอ ถ้าวางโค้ดลงช่องแก้โค้ดตรง ๆ แล้วกดรัน จะขึ้น `KeyError: picture 'mci_d0'` `modbus-tank-pump` บน Eva จะขึ้น "ui: create failed" เพราะหน่วยความจำภาพไม่พอ
 
-โค้ดที่ตอบแต่ละภารกิจอยู่ในฟังก์ชันชื่อ `on_<id ของภารกิจ>()` ของตัวอย่าง เช่น `on_curtain_stop()` (บรรทัด 659 ของ `hmi-machine-control-scene-mid`) ใน IDE คลิกชื่อฟังก์ชันในแผง **OUTLINE** ทางขวาของตัวแก้โค้ด เพื่อไปที่ฟังก์ชันของภารกิจที่เลือก
+โค้ดที่ตอบแต่ละภารกิจอยู่ในฟังก์ชันชื่อ `on_<id ของภารกิจ>()` ของตัวอย่าง เช่น `on_curtain_stop()` (บรรทัด 664 ของ `hmi-machine-control-scene-mid`) ใน IDE คลิกชื่อฟังก์ชันในแผง **OUTLINE** ทางขวาของตัวแก้โค้ด เพื่อไปที่ฟังก์ชันของภารกิจที่เลือก
 
 > เปลี่ยนระบบใน Scene แล้ว คำนำหน้าหัวข้อเปลี่ยน ต้องคัดลอก 5 บรรทัดใหม่ และอาจต้องจับคู่บอร์ดใหม่ ทำกิจกรรม 2 เสร็จให้กลับมาที่ระบบของสายตัวเอง
 > หน้างานจริงของทีมไม่ตรงกับระบบไหนในตารางเลย เช่น บ่อเลี้ยงปลา ร้านแพ็กของขาย หรือการติดตามแม่พิมพ์ข้ามสถานี ไม่เป็นไร ทำกิจกรรม 1–3 กับระบบที่ใกล้ที่สุดไปก่อน แล้วเลือก **กิจกรรมทางเลือก: สร้างหน้างานของทีมเอง** แทนกิจกรรม 4 ได้
@@ -344,7 +344,7 @@
 
 จับคู่ครั้งเดียวต่อคาบ จับคู่แล้วข้ามข้อ 11–16 ป้ายมุมจอเป็น **SIM** จนกว่าจะต่อ Scene: หัวข้อ [ต่อบอร์ดจริงเข้า Scene](#real-board) (ลองแล้วจริงบน Eva Kit และ reTerminal)
 
-<img src="../../slides/img/steps/s10/s10-crop-rt-sim-label.webp" alt="มุมล่างของจอ reTerminal ขึ้นป้าย SIM Set SCENE_IP first" width="480">
+<img src="../../slides/img/steps/s10/s10-crop-rt-sim-label.webp" alt="มุมล่างของจอ reTerminal ขึ้นป้าย SIM" width="480">
 
 *ป้าย SIM = ยังไม่ได้ต่อ Scene (จอ hmi-pos-scene-basic เป็นตัวแทนของทุกสาย)*
 
@@ -386,7 +386,7 @@
 
 *ภาพจาก BENTO Scene 0.7.3 โค้ชรัน `hmi-pos-scene-basic` ใน Emulator ที่ ×10 Pass = ผ่าน*
 
-บอร์ดส่งชื่อคำเตือนอย่างไร (`send()` ของ `hmi-machine-control-scene-mid` บรรทัด 847–848):
+บอร์ดส่งชื่อคำเตือนอย่างไร (`send()` ของ `hmi-machine-control-scene-mid` บรรทัด 852–853):
 
 ```python
 # A "alarms": a = ชื่อคำเตือน   B msg = ข้อความที่ส่ง
@@ -507,7 +507,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 <img src="../../slides/img/steps/s10/st-ms_start-11.webp" alt="ปุ่ม เริ่ม ของภารกิจ เลข 11" width="560">
 
-**12.** ใน **BENTO IDE** บรรทัด 394 (หาด้วย Ctrl+F) แก้ `"fridge_door_open"` เป็น `"fridge_door_opn"`
+**12.** ใน **BENTO IDE** บรรทัด 396 (หาด้วย Ctrl+F) แก้ `"fridge_door_open"` เป็น `"fridge_door_opn"`
 
 <img src="../../slides/img/steps/s10/st-alarm_line-12.webp" alt="บรรทัดโค้ดที่ใส่ชื่อคำเตือน เลข 12" width="560">
 
@@ -525,7 +525,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 *ภาพจาก BENTO IDE, BENTO Scene · หน้าต่างตัวอย่างในภาพเป็นของสายผู้สูงอายุ ของเราขึ้นชื่อสายเรา · แถวร้านกาแฟสาขาอยู่ถัดลงไป ไม่อยู่ในภาพ · ภารกิจในภาพเป็นของระบบอื่น ปุ่มอยู่ที่เดียวกัน · การ์ดในภาพเป็นหน้าจอภาษาอังกฤษ*
 
-เลขบรรทัดของ `a.append("fridge_door_open")` คือ 394 (ไม่ได้วาง 5 บรรทัด เลขจึงไม่เลื่อน ถ้าวางไปแล้วจะเป็น 393)
+เลขบรรทัดของ `a.append("fridge_door_open")` คือ 396 (ไม่ได้วาง 5 บรรทัด เลขจึงไม่เลื่อน ถ้าวางไปแล้วจะเป็น 395)
 
 <img src="../../slides/img/course/s10-pos-door-edit.webp" alt="แท็บภารกิจของ Scene ขึ้น Fail step 1 the board reports the alarm fridge_door_open did not happen within 4 system min และ Values then gateway.status.alarms has fridge_door_open เป็น false" width="560">
 
@@ -534,7 +534,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 - **ควรเห็น:** การ์ดขึ้น **ไม่ผ่าน** ข้อ 1 ค่าตอนตัดสินบอกว่า `gateway.status.alarms` ไม่มี `fridge_door_open` และแถบบนของ Scene ขึ้นชื่อที่สะกดผิด `fridge_door_opn`
 - **บอร์ดมีปัญหา:** ไม่กระทบขั้นนี้ ภารกิจตัดสินบน Emulator อยู่แล้ว
 - **ผ่านเมื่อ:** ได้ภาพการ์ดไม่ผ่านของตัวเอง และบอก 1 ประโยคว่าทำไมจอที่ยังเตือนอยู่ถึงไม่ผ่านภารกิจ
-- **ลองกับสายอื่น (โค้ชแก้แล้วรันจริงใน Emulator กับตัว basic ของระบบเดียวกัน ได้ไม่ผ่านทุกตัว):** `grid_overvoltage`→`grid_overvolt` (energy), `air_low`→`air_lo` (industry), `srv_temp_high`→`srv_temp_hi` (building), `man_trap_FZ2`→`man_trap_FZ3` (logistics บรรทัด 554 ของ `hmi-logistics-scene-basic`), `{"route":`→`{"rte":` (city ops บรรทัด 675 ของ `hmi-city-ops-scene-basic`) ค้นชื่อด้วย Ctrl+F (เลขบรรทัดเป็นของตัวอย่างที่ไม่ได้วาง 5 บรรทัด) ส่วน `supervisory` (security) กับ `med_cabinet` (elder care) ไม่มีผลแก้ชื่อที่ใช้ได้ อย่าใช้สองตัวนี้ทำกิจกรรมนี้
+- **ลองกับสายอื่น (โค้ชแก้แล้วรันจริงใน Emulator กับตัว basic ของระบบเดียวกัน ได้ไม่ผ่านทุกตัว):** `grid_overvoltage`→`grid_overvolt` (energy), `air_low`→`air_lo` (industry), `srv_temp_high`→`srv_temp_hi` (building), `man_trap_FZ2`→`man_trap_FZ3` (logistics บรรทัด 558 ของ `hmi-logistics-scene-basic`), `{"route":`→`{"rte":` (city ops บรรทัด 683 ของ `hmi-city-ops-scene-basic`) ค้นชื่อด้วย Ctrl+F (เลขบรรทัดเป็นของตัวอย่างที่ไม่ได้วาง 5 บรรทัด) ส่วน `supervisory` (security) กับ `med_cabinet` (elder care) ไม่มีผลแก้ชื่อที่ใช้ได้ อย่าใช้สองตัวนี้ทำกิจกรรมนี้
 - **ติดขัด:** ยังขึ้นผ่าน แปลว่า Emulator ยังรันโค้ดเก่า กด **Run on Emulator** ใหม่ก่อนกด **เริ่ม** <!-- emu-ok: c ภารกิจของขั้นนี้ตัดสินบน Emulator -->
 
 ### กิจกรรม 2 อ่านค่า PLC ให้ตรงกันสามที่

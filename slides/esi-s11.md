@@ -1761,9 +1761,9 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 ## กิจกรรม 3 (2/4) ลงจอฐานบน reTerminal ก่อนต่อ Eva (ต่อ)
 
-<div class="shot"><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal ตัวอย่างบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน ป้าย SIM Set SCENE_IP first" style="max-height:270px"></div>
+<div class="shot"><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal ตัวอย่างบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน ป้าย SIM" style="max-height:270px"></div>
 
-<div class="see"><b>ควรเห็น</b> TERMINAL ไม่มี <code>Traceback</code> จอ reTerminal ขึ้นตามภาพ ป้ายมุมล่างซ้าย <b>SIM  Set SCENE_IP first</b></div>
+<div class="see"><b>ควรเห็น</b> TERMINAL ไม่มี <code>Traceback</code> จอ reTerminal ขึ้นตามภาพ ป้ายมุมล่างซ้าย <b>SIM  จับคู่ BENTO IDE ใน Scene</b> (คำในภาพเป็นรุ่นก่อน)</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: กด <b>Run on Emulator</b> แล้วทำต่อหน้าถัดไปได้</div>
 
@@ -1777,14 +1777,14 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <li><span>ใน <b>BENTO IDE</b> คลิกต้นบรรทัด <code>while True:</code> ของลูปหลัก (ใกล้ท้ายไฟล์ นอกส่วนของ HMI Studio)</span></li>
 <li><span>ใน <b>BENTO IDE</b> แป้น <b>Enter</b> ให้มีบรรทัดว่างด้านบน แล้ววางเคอร์เซอร์ที่บรรทัดว่างนั้น</span></li>
 <li><span>ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วางทั้งไฟล์จากขั้น 1 ในบรรทัดว่าง (แทรก ไม่ทับบรรทัดเดิม) เช็ก: หัวไฟล์ link อยู่เหนือ <code>while True:</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> แก้ <code>ret-07</code> สามบรรทัด (บรรทัด 14–16 ของไฟล์ link หลังวางคือ 971–973) เป็นชื่อ reTerminal ของเรา</span></li>
+<li><span>ใน <b>BENTO IDE</b> แก้ <code>ret-07</code> สามบรรทัด (บรรทัด 14–16 ของไฟล์ link หลังวางคือ 999–1001) เป็นชื่อ reTerminal ของเรา</span></li>
 <li><span>ใน <b>BENTO IDE</b> ถ้าเปลี่ยน <code>VALUE_KEY</code> แก้ <code>d.get("level")</code> (บรรทัด 41 ของไฟล์ link) ให้ตรง</span></li>
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r5-st-link-01.webp" alt="เลข 1 ปุ่มคัดลอกไฟล์บน GitHub"><figcaption>เลข 1: ปุ่มคัดลอกไฟล์บน GitHub</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-link-02.webp" alt="เลข 2 เลข 3 บรรทัด while True"><figcaption>เลข 2 เลข 3: บรรทัด while True</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-link-04.webp" alt="เลข 4 หัวไฟล์ link ที่วางแล้ว"><figcaption>เลข 4: หัวไฟล์ link ที่วางแล้ว</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-link-05.webp" alt="เลข 5 สามบรรทัด T_EVA (หลังวางในตัวอย่างนี้เป็นบรรทัด 971–973)"><figcaption>เลข 5: สามบรรทัด T_EVA (หลังวางในตัวอย่างนี้เป็นบรรทัด 971–973)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-link-05.webp" alt="เลข 5 สามบรรทัด T_EVA (ภาพจากตัวอย่างรุ่นก่อน)"><figcaption>เลข 5: สามบรรทัด T_EVA (หลังวางในตัวอย่างนี้เป็นบรรทัด 999–1001 · ภาพจากรุ่นก่อน)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-link-06.webp" alt="เลข 6 บรรทัด d.get level"><figcaption>เลข 6: บรรทัด d.get level</figcaption></figure>
 </div>
 
@@ -1926,7 +1926,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 18">
 <li><span>ใน <b>Scene</b> หน้าต่างเลือกไฟล์ มุมขวาล่าง กด <b>Open</b></span></li>
-<li><span>ใน <b>Scene</b> อ่านหัวรายงาน ต้องขึ้นชื่อไฟล์จากขั้น 18 (ในภาพ <code>main (1).py</code>) (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ ขั้น 18 ใช้ <code>main.py</code>) ไฟล์ตัวอย่าง <code>hmi-pos-scene-basic</code> หลังขั้น 11 ขึ้น <b>ยังไม่ผ่าน</b> 2 ข้อ: ข้อ 2 เพราะบรรทัด 592 ต่อชื่อหัวข้อด้วยตัวแปร <code>PREFIX + n</code> ตัวตรวจจึงไม่รู้ชื่อจริง (ข้อนี้ยกเว้นได้ เขียนเหตุผลลงใบงาน) ข้อ 7 เพราะบรรทัด 46 ส่ง <code>username=</code> และ <code>password=</code> แบบระบุชื่อ ซึ่งบางบอร์ดไม่รับ</span></li>
+<li><span>ใน <b>Scene</b> อ่านหัวรายงาน ต้องขึ้นชื่อไฟล์จากขั้น 18 (ในภาพ <code>main (1).py</code>) (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ ขั้น 18 ใช้ <code>main.py</code>) ไฟล์ตัวอย่าง <code>hmi-pos-scene-basic</code> หลังขั้น 11 ขึ้น <b>ยังไม่ผ่าน</b> 2 ข้อ: ข้อ 2 เพราะบรรทัด 595 ต่อชื่อหัวข้อด้วยตัวแปร <code>PREFIX + n</code> ตัวตรวจจึงไม่รู้ชื่อจริง (ข้อนี้ยกเว้นได้ เขียนเหตุผลลงใบงาน) ข้อ 7 เพราะบรรทัด 46 ส่ง <code>username=</code> และ <code>password=</code> แบบระบุชื่อ ซึ่งบางบอร์ดไม่รับ</span></li>
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r8-mis2-19.webp" alt="เลข 19 ปุ่ม Open"><figcaption>เลข 19: ปุ่ม Open</figcaption></figure>

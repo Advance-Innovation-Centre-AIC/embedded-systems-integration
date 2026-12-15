@@ -1756,9 +1756,9 @@ net_icon.color(0xE5484D)
 
 | ระบบ | ตัวอย่าง | ภารกิจ (บรรทัดก่อนวาง 5 บรรทัด) |
 |---|---|---|
-| ฟาร์มผัก | <code>hmi-farm-scene-basic</code> | <code>fail_safe_soil</code> (บรรทัด 924) และ <code>plc_offline</code> (928) |
-| อาคาร | <code>hmi-building-scene-basic</code> | <code>meter_comm</code> (793) |
-| สายบรรจุขวด | <code>hmi-industry-scene-basic</code> และ <code>hmi-industry-scene-mid</code> | <code>oee_unknown</code> (630 ตัว mid 844) |
+| ฟาร์มผัก | <code>hmi-farm-scene-basic</code> | <code>fail_safe_soil</code> (บรรทัด 958) และ <code>plc_offline</code> (962) |
+| อาคาร | <code>hmi-building-scene-basic</code> | <code>meter_comm</code> (797) |
+| สายบรรจุขวด | <code>hmi-industry-scene-basic</code> และ <code>hmi-industry-scene-mid</code> | <code>oee_unknown</code> (655 ตัว mid 869) |
 
 <div class="tip" style="font-size:.7em">ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> ทั้งสี่ภารกิจ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (oee_unknown เป็นของตัว mid ซึ่งอ่านและรันใน Emulator เท่านั้น)</div>
 

@@ -445,7 +445,7 @@
 <tr>
 <td>โหลดสปินเดิล CNC 1</td>
 <td>ปกติ 20-60 % เตือนเปลี่ยนดอกเกิน 70</td>
-<td>app.py 80</td>
+<td>app.py 81</td>
 </tr>
 <tr>
 <td>ความดันท่อดูด</td>
@@ -455,12 +455,12 @@
 <tr>
 <td>ความถี่สูงสุดของ MCC (ตู้คุมมอเตอร์)</td>
 <td>ปกติ 45 Hz ผู้บุกรุกสั่ง 65 Hz เตือนเกิน 50.4</td>
-<td>app.py 81</td>
+<td>app.py 82</td>
 </tr>
 <tr>
 <td><code>gateway/status</code> ต่อนาที (ปกติ)</td>
 <td>~2 บรรทัดต่อบอร์ด (ทุก 30 วินาที)</td>
-<td>app.py 84</td>
+<td>app.py 85</td>
 </tr>
 </tbody>
 </table>
@@ -485,7 +485,7 @@
 <header><a href="../index.html#s10">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B9%80%E0%B8%97%E0%B8%84%E0%B8%99%E0%B8%B4%E0%B8%84%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%9A%E0%B8%99%E0%B8%B5%E0%B9%89-13--%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%88%E0%B8%AD-smart-hmi-%E0%B8%A3%E0%B8%B9%E0%B9%89%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AD%E0%B8%AD%E0%B8%81%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%89">เทคนิคของคาบนี้ 1/3 · โครงจอ Smart HMI: รู้ทุกทางออกก่อนแก้</h2>
 <div class="cols"><div class="c55">
-<div class="fig"><img src="img/v2/tq_s10_1.svg" alt="ทางเข้า listen take plc_poll ไปตัดสิน on_ active alarms ไปทางออกไป broker send auto_send และคำสั่ง VFD 529-530 กันด้วยสวิตช์ SEND ส่วน order_tap และ report_self ไม่กัน" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:400px" /></div>
+<div class="fig"><img src="img/v2/tq_s10_1.svg" alt="ทางเข้า listen take plc_poll ไปตัดสิน on_ active alarms ไปทางออกไป broker send auto_send และคำสั่ง VFD 534-535 กันด้วยสวิตช์ SEND ส่วน order_tap และ report_self ไม่กัน" style="filter:none;width:100%;height:auto;object-fit:contain;max-height:400px" /></div>
 </div><div>
 <ul>
 <li>โปรแกรมแบ่ง 3 ส่วน: ทางเข้า → ตัดสิน → ทางออก</li>
@@ -503,18 +503,18 @@
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">temp_lbl = label(<span class="hljs-string">&quot; &quot;</span>, num_x + <span class="hljs-number">60</span>, sy(<span class="hljs-number">235</span>), <span class="hljs-number">24</span>, T1)
 label(<span class="hljs-string">&quot;เตือน 63 หยุด 70&quot;</span>, sx(<span class="hljs-number">636</span>), sy(<span class="hljs-number">235</span>) + <span class="hljs-number">4</span>, <span class="hljs-number">20</span>, T3)
 </code></pre>
-<div class="src">สร้างจอ บรรทัด 202-203</div>
+<div class="src">สร้างจอ บรรทัด 203-204</div>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">    show(temp_lbl, <span class="hljs-string">&quot;temp&quot;</span>, <span class="hljs-string">&quot;%.1f C&quot;</span> % V[<span class="hljs-string">&quot;oil&quot;</span>])
     level(oil_bar, <span class="hljs-string">&quot;obar&quot;</span>, <span class="hljs-built_in">max</span>(<span class="hljs-number">30</span>, <span class="hljs-built_in">min</span>(<span class="hljs-number">80</span>, <span class="hljs-built_in">int</span>(V[<span class="hljs-string">&quot;oil&quot;</span>]))))
 </code></pre>
-<div class="src">ใน <code>draw()</code> บรรทัด 829-830</div>
+<div class="src">ใน <code>draw()</code> บรรทัด 854-855</div>
 </div><div>
 <ul>
 <li>เก็บชื่อไว้ (<code>temp_lbl</code>) = ผูกกับโค้ด: <code>draw()</code> เขียนใหม่จาก <code>V["oil"]</code></li>
-<li>ไม่เก็บชื่อ (203) = ข้อความคงที่ แก้ใน Studio ได้ (งาน 1 คาบ 9)</li>
-<li>ค่าเดียว <code>V["oil"]</code> ขับ 4 วิดเจ็ต: ภาพ ป้าย ตัวเลข แถบ (820-831)</li>
+<li>ไม่เก็บชื่อ (204) = ข้อความคงที่ แก้ใน Studio ได้ (งาน 1 คาบ 9)</li>
+<li>ค่าเดียว <code>V["oil"]</code> ขับ 4 วิดเจ็ต: ภาพ ป้าย ตัวเลข แถบ (845-856)</li>
 </ul>
-<div class="goal"><b>ลองเอง (1 นาที):</b> ถ้าแก้ <code>OIL_WARN = 60</code> (บรรทัด 75) ป้าย <b>เตือน 63 หยุด 70</b> เปลี่ยนเองไหม · Ctrl+F <code>เตือน 63</code> แล้วตอบ</div>
+<div class="goal"><b>ลองเอง (1 นาที):</b> ถ้าแก้ <code>OIL_WARN = 60</code> (บรรทัด 76) ป้าย <b>เตือน 63 หยุด 70</b> เปลี่ยนเองไหม · Ctrl+F <code>เตือน 63</code> แล้วตอบ</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s10)" data-theme="default" lang="C" data-marpit-pagination="21" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s10);--theme:default;" data-marpit-pagination-total="40">
@@ -536,15 +536,15 @@ label(<span class="hljs-string">&quot;เตือน 63 หยุด 70&quot;</
     <span class="hljs-keyword">except</span> OSError:
         L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-literal">False</span>
 </code></pre>
-<div class="src">ใน <code>on_sec_block_overspeed()</code> บรรทัด 525-532</div>
+<div class="src">ใน <code>on_sec_block_overspeed()</code> บรรทัด 530-537</div>
 </div><div>
 <ul>
 <li>หนึ่งภารกิจ = หนึ่งฟังก์ชัน <code>on_…()</code>: ตรวจ → จำเวลา → สั่งพัดลมกลับ 45 Hz</li>
-<li>เตือนอยู่ใน <code>overspeed()</code> (535-538): ค้าง <code>HOLD_MS</code> 60 วินาทีหลังเกินครั้งล่าสุด แล้วหายเอง</li>
+<li>เตือนอยู่ใน <code>overspeed()</code> (540-543): ค้าง <code>HOLD_MS</code> 60 วินาทีหลังเกินครั้งล่าสุด แล้วหายเอง</li>
 <li>Change 0 ใส่ <code>if not SEND: return</code> ใต้ <code>L["ovr"]</code>: reTerminal ยังเตือน แต่ไม่สั่ง VFD</li>
 <li>งาน 3 <code>ai_held()</code> ใช้รูปเดียวกัน (หน้า 15)</li>
 </ul>
-<div class="goal"><b>ลองเอง (1 นาที):</b> Ctrl+F <code>def overspeed</code> อ่าน 4 บรรทัด · ทาย: แก้ <code>HOLD_MS = 10000</code> (บรรทัด 82) เตือน <b>คนแปลกสั่ง VFD</b> ค้างกี่วินาที</div>
+<div class="goal"><b>ลองเอง (1 นาที):</b> Ctrl+F <code>def overspeed</code> อ่าน 4 บรรทัด · ทาย: แก้ <code>HOLD_MS = 10000</code> (บรรทัด 83) เตือน <b>คนแปลกสั่ง VFD</b> ค้างกี่วินาที</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s10)" data-class="sec" data-theme="default" lang="C" class="sec" data-marpit-pagination="23" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s10);--class:sec;--theme:default;" data-marpit-pagination-total="40">
@@ -807,7 +807,7 @@ label(<span class="hljs-string">&quot;เตือน 63 หยุด 70&quot;</
 <img src="img/v2/an_s10_readback.svg" alt="readback Eva แตะสั่ง 500 ชิ้น ส่ง press/order ไป Scene Scene ตอบ press/order/state Eva แสดง Scene ใบสั่ง นับเมื่อเลขอ่านกลับตรงกับเลขบนปุ่ม ก่อนแตะต้องจับคู่ใหม่โดยติ๊ก press/order" style="width:100%;height:auto;max-height:226px;object-fit:contain;filter:none" />
 </div>
 </div><div>
-<div class="think">ส่งได้ ≠ เครื่องรับ: นับจากค่าที่ Scene ตอบทาง <code>press/order/state</code> (app.py 384-387) เรียกว่า readback</div>
+<div class="think">ส่งได้ ≠ เครื่องรับ: นับจากค่าที่ Scene ตอบทาง <code>press/order/state</code> (app.py 389-392) เรียกว่า readback</div>
 <div class="tip">ลองบน Emulator (×1, 10 ครั้ง): ขึ้น <b>Scene: ใบสั่ง … ชิ้น</b> 8–10 ครั้ง (ไม่เห็น: แตะใหม่ ไม่นับพลาด) · ×10 ขึ้นแค่ 4-6 ครั้งทั้งที่ Scene ตอบครบ: ใช้ ×1</div>
 <div class="shot"><img src="img/v2/s10_E_15g_grants_press_order.webp" alt="BENTO Scene หน้าต่าง จับคู่บอร์ด กล่อง ให้บอร์ดสั่งงานที่หัวข้อเหล่านี้ได้ ติ๊กเฉพาะ machine_control/gateway/status แถว machine_control/press/order ไม่ได้ติ๊ก บรรทัดล่าง บอร์ดที่ส่งคำสั่งซึ่งยังไม่ได้รับสิทธิ์ จะถูก Scene ตัดการเชื่อมต่อ" style="max-height:200px" /></div>
 <div class="credit">หน้าจับคู่คาบ 8: <code>machine_control/press/order</code> ไม่ได้ติ๊ก</div>

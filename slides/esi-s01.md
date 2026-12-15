@@ -935,7 +935,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 <li><span><b>Compile</b> แล้ว <b>Run on Emulator</b> (Ctrl+Enter)</span></li>
 <li><span><b>Stop</b> แล้ว <b>Save Project</b> ได้ .zip</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> คอมไพล์ผ่านพร้อมขนาดเป็นไบต์ · จอขึ้นป้าย SIM · Terminal ขึ้น <code>Set SCENE_IP first</code> ถูกแล้ว ยังไม่ได้ต่อ Scene</div>
+<div class="see"><b>ควรเห็น</b> คอมไพล์ผ่านพร้อมขนาดเป็นไบต์ · จอขึ้นป้าย SIM · Terminal ขึ้น <code>จับคู่ BENTO IDE หรือวาง 5 บรรทัด · Pair or paste 5</code> ถูกแล้ว ยังไม่ได้ต่อ Scene</div>
 </div>
 </div>
 
