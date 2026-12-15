@@ -1103,7 +1103,7 @@ C <code>NB = &quot;NO BROKER&quot; if BROKER</code> กับ <code>if not L[&qu
 <div>
 <ol class="steps" style="counter-reset:st 5">
 <li><span>IDE: กด <b>Open in Python</b></span></li>
-<li><span>จับคู่หลังเปิดระบบนี้ (ระบบนี้จับคู่แล้วข้าม): ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็ม คาบ 1 กิจกรรม 1)</span></li>
+<li><span>เปลี่ยนระบบแล้ว ต้องกด จับคู่ BENTO IDE ใหม่: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็ม คาบ 1 กิจกรรม 1)</span></li>
 <li><span>Scene: ไม่ต้องคัดลอกกล่อง 5 บรรทัด กล่องนี้ใช้กับบอร์ดจริง</span></li>
 <li><span>IDE: ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span></li>
 </ol>
@@ -1143,7 +1143,7 @@ C <code>NB = &quot;NO BROKER&quot; if BROKER</code> กับ <code>if not L[&qu
 <div>
 <div class="boss" style="font-size:.72em"><b>ผ่านเมื่อ (โค้ชดู):</b> สายบนหัวจอ (A สายบรรจุขวด PET) ตรงกับระบบใน Scene (C PET Bottling Line = สายการผลิตบรรจุขวด PET) และชื่อบอร์ดขึ้นใต้ <b>บอร์ด</b> (Boards) ว่า <b>ต่อแล้ว</b> (Connected D)<br />ภาพหยุดที่ขั้นนี้: จอยังเป็น SIM และ Scene ยังรอค่าแรก สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจ โค้ชเฉลยบนจอ</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> แปลว่า 5 บรรทัดยังเก่า (ยังไม่ได้เลือกบรรทัด 1–6 ก่อนวาง) หรือเปิด Scene คนละระบบ TERMINAL ไม่ขึ้นบรรทัดแรก ๆ ดูที่จอ หรือกด Ctrl+C แล้ว Run อีกครั้ง</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่ หรือจับคู่ก่อนเปลี่ยนระบบ (TERMINAL ขึ้น <code>CONNACK refused rc=5</code>) เปลี่ยนระบบแล้ว ต้องกด จับคู่ BENTO IDE ใหม่ และปล่อย <code>SCENE_IP</code> ว่าง หรือเปิด Scene คนละระบบ TERMINAL ไม่ขึ้นบรรทัดแรก ๆ ดูที่จอ หรือกด Ctrl+C แล้ว Run อีกครั้ง</div>
 </div>
 </div>
 </section>

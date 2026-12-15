@@ -274,7 +274,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <ol class="steps">
 <li><span>Scene: <b>ถังน้ำเล็ก</b> · กด <b>×10</b> · เปิด <b>แผงช่าง</b></span></li>
 <li><span>ตั้งค่า › การเชื่อมต่อ › เครือข่าย › ใครเชื่อมต่อได้ › เลือก <b>เครื่องนี้เท่านั้น</b> › กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b></span></li>
-<li><span>กดป้ายใต้แถบบน (<b>เครื่องนี้เท่านั้น</b>) › <b>แชร์และจับคู่</b> › <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถวใดก็ได้ แล้วเปิดหน้านี้ค้างไว้</span></li>
+<li><span>กดป้ายใต้แถบบน (<b>เครื่องนี้เท่านั้น</b>) › <b>แชร์และจับคู่</b> › <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> แล้วเปิดหน้านี้ค้างไว้</span></li>
 </ol>
 <div class="tip">ยังไม่มีปุ่มนี้: กด <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b> › ตั้งรหัสลับ › กด <b>ไว้ทีหลัง</b> ป้ายจะเป็น "เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว" แล้วกด <b>จับคู่ BENTO IDE</b></div>
 <div class="see"><b>ต่อไป</b> เปิดตัวอย่างใน BENTO IDE (หน้าถัดไป) แล้ววางข้อความที่คัดลอกไว้ (หน้า 3/3)</div>
@@ -470,7 +470,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 ## งานรวม: โปรแกรมเดียวกันบน Eva Kit
 
-<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:6px;padding:.1em .5em;margin:.1em 0;font-size:.6em"><b>เช็กก่อนต่อ:</b> จอบอร์ด › BENTO Playground ยังมีโปรแกรมเก่า? ลบก่อน (ถังขยะ › Tap again)</div>
 
 <div class="play">
 <div>

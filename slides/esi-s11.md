@@ -390,7 +390,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 10">
 <li><span>ใน <b>Scene</b> ไม่ต้องเปิด <b>▸ วิธีต่อบอร์ดใหม่</b> และไม่ต้องคัดลอกกล่อง 5 บรรทัด กล่องนี้ใช้กับบอร์ดจริง</span></li>
-<li><span>ทำหน้า <b>จับคู่ BENTO IDE</b> ถัดไป (ขั้น 1–6) เปิดระบบเดิมที่จับคู่ไว้แล้ว ข้ามได้ เปลี่ยนระบบต้องจับคู่ใหม่</span></li>
+<li><span>ทำหน้า <b>จับคู่ BENTO IDE</b> ถัดไป (ขั้น 1–6) เปลี่ยนระบบแล้ว ต้องกด จับคู่ BENTO IDE ใหม่</span></li>
 </ol></div>
 <div class="sg">
 <figure><img src="img/steps/s11/s11-r5-st-m1-11.webp" alt="เลข 11 หัวข้อ วิธีต่อบอร์ดใหม่ (สำหรับบอร์ดจริง ไม่ต้องกด)"><figcaption>เลข 11: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
@@ -417,12 +417,12 @@ Embedded Systems Integration คาบ 11 / 15
 
 ## กิจกรรม 1 จับคู่ BENTO IDE (ทำใหม่เมื่อเปลี่ยนระบบ)
 
-<p style="font-size:.64em;margin:.1em 0"><b>ทางหลักของ Emulator</b> ไม่ต้องวาง 5 บรรทัด ทางนี้ใช้กับ <b>Emulator</b> เท่านั้น บอร์ดจริงมีหน้าของตัวเอง</p>
+<p style="font-size:.6em;margin:.1em 0"><b>ทางหลักของ Emulator</b> ไม่ต้องวาง 5 บรรทัด (บอร์ดจริงมีหน้าของตัวเอง) · ก่อนขั้น 1 ใน <b>Scene</b>: ตั้งค่า › การเชื่อมต่อ › เครือข่าย › ใครเชื่อมต่อได้ › <b>เครื่องนี้เท่านั้น</b> › <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b></p>
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 0">
 <li><span>ใน <b>Scene</b> ที่ตั้งรหัสลับแล้ว (คาบ 9) ใต้แถบบน กดป้าย (<b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b> หรือ <b>แชร์แล้ว</b>)</span></li>
-<li><span>ใน <b>Scene</b> หน้าต่าง <b>แชร์และจับคู่</b> กด <b>จับคู่ BENTO IDE</b></span></li>
-<li><span>ใน <b>Scene</b> กด <b>คัดลอก</b> ข้อความจับคู่ (ห้ามโพสต์หรือส่งภาพต่อ)</span></li>
+<li><span>ใน <b>Scene</b> หน้าต่าง <b>แชร์และจับคู่</b> กด <b>จับคู่ BENTO IDE</b> (ไม่มีปุ่มนี้: กด <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b> › ตั้งรหัสลับ › กด <b>ไว้ทีหลัง</b> แล้วกด <b>จับคู่ BENTO IDE</b>)</span></li>
+<li><span>ใน <b>Scene</b> กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> (ห้ามโพสต์หรือส่งภาพต่อ)</span></li>
 <li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือบน กดปุ่ม <b>BENTO Scene</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> วางข้อความที่คัดลอกในขั้น 3 ลงช่อง <b>ข้อความ QR · QR text</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>จับคู่ · Pair</b></span></li>
@@ -556,7 +556,7 @@ Embedded Systems Integration คาบ 11 / 15
 ---
 
 
-## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE ครั้งเดียว
+## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE
 
 <div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: IDE ต้องส่งรหัสเข้าร่วมหรือชื่อผู้ใช้และรหัสผ่านมาด้วย Scene ไม่รับหน้า IDE ที่ไม่มีรหัสเมื่อแชร์ในเครือข่าย" หรือจอ Emulator ค้าง <code>SIM NO BROKER</code> และ TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
 <div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · จับคู่ 1 ครั้งต่อเบราว์เซอร์ (เปลี่ยนระบบใน Scene แล้วถูกปฏิเสธอีก ให้จับคู่ใหม่)</div>
@@ -580,7 +580,7 @@ Embedded Systems Integration คาบ 11 / 15
 ---
 
 
-## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE ครั้งเดียว (ต่อ)
+## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE (ต่อ)
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
@@ -608,7 +608,7 @@ Embedded Systems Integration คาบ 11 / 15
 ---
 
 
-## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE ครั้งเดียว (ต่อ 2)
+## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE (ต่อ 2)
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
@@ -765,7 +765,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 ## กิจกรรม 1 บอร์ดจริง: Eva Kit ของฉันขยับชิ้นใน Scene (ต่อ)
 
-<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:6px;padding:.1em .5em;margin:.1em 0;font-size:.6em"><b>เช็กก่อนต่อ:</b> จอบอร์ด › BENTO Playground ยังมีโปรแกรมเก่า? ลบก่อน (ถังขยะ › Tap again)</div>
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 8">
 <li><span>ใน <b>Scene</b> กด <b>✕</b> ปิดหน้าตั้งค่า</span></li>
@@ -1488,7 +1488,7 @@ A `E["at"] = time.ticks_ms()` → ไม่ได้ยิน Eva เกิน 6
 
 ## กิจกรรม 2 (2/4) ส่งค่าลูกบิดจาก Eva Kit (ยังไม่ต่อ Scene)
 
-<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:8px;padding:.2em .6em;margin:.15em 0;font-size:.58em;line-height:1.35"><b>เช็คก่อนต่อบอร์ด:</b> ที่จอบอร์ด หน้า Home › การ์ด <b>BENTO Playground</b> ถ้ายังมีโปรแกรมเก่ารันอยู่ ให้ลบก่อน<br>· กดปุ่มถังขยะที่แถวบนของหน้า (ถ้าขึ้น <b>Tap again</b> ให้กดซ้ำ)<br>· ถ้าโปรแกรมเต็มจอ ให้แตะมุมซ้ายบนของจอ › <b>Delete</b> › <b>Tap again</b><br>บอร์ดจะเริ่มใหม่เอง ถ้าข้ามขั้นนี้ TERMINAL จะขึ้น <code>[MQTT] Connecting to …</code> เองทั้งที่ยังไม่ได้รันอะไร</div>
+<div class="boardcheck" style="background:#fff3e0;border-left:6px solid #ef6c00;border-radius:6px;padding:.1em .5em;margin:.1em 0;font-size:.6em"><b>เช็กก่อนต่อ:</b> จอบอร์ด › BENTO Playground ยังมีโปรแกรมเก่า? ลบก่อน (ถังขยะ › Tap again)</div>
 
 <div class="think" style="font-size:.66em"><b>ทาย</b> หมุนลูกบิดเกิน 85 แล้วแตะรับทราบ สถานะบนจอจะเขียนว่าอะไร</div>
 
@@ -1884,7 +1884,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 6">
 <li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span></li>
-<li><span>ใน <b>Scene</b> ระบบร้านกาแฟสาขาเปิดอยู่ ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> (เปลี่ยนระบบแล้วต้องจับคู่ใหม่)</span></li>
+<li><span>ใน <b>Scene</b> ระบบร้านกาแฟสาขาเปิดอยู่ ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> (เปลี่ยนระบบแล้ว ต้องกด จับคู่ BENTO IDE ใหม่)</span></li>
 <li><span>ใน <b>BENTO IDE</b> ปุ่ม <b>BENTO Scene</b> › วางในช่อง <b>ข้อความ QR</b> › <b>จับคู่ · Pair</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span></li>
 <li><span>ใน <b>BENTO IDE</b> ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span></li>
