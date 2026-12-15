@@ -45,8 +45,8 @@
 <text x="158" y="278" font-size="18" text-anchor="middle" fill="#1b2638">โปรแกรมเดียวกัน (app.py)</text>
 <rect x="640" y="40" width="352" height="240" rx="16" fill="#efeafc" stroke="#7a5fd0" stroke-width="3"/>
 <text x="816" y="80" font-size="22" font-weight="700" text-anchor="middle" fill="#46318f">BENTO Scene</text>
-<text x="816" y="116" font-size="18" text-anchor="middle" fill="#1b2638">โบรกเกอร์ พอร์ต 1884</text>
-<text x="816" y="144" font-size="18" text-anchor="middle" fill="#1b2638">(เปิด TLS: 8884)</text>
+<text x="816" y="116" font-size="18" text-anchor="middle" fill="#1b2638">โบรกเกอร์ พอร์ตของ Scene</text>
+<text x="816" y="144" font-size="18" text-anchor="middle" fill="#1b2638">(เปิด TLS: พอร์ต + 7000)</text>
 <rect x="664" y="166" width="304" height="94" rx="12" fill="#fff" stroke="#7a5fd0" stroke-width="2"/>
 <text x="816" y="196" font-size="18" font-weight="700" text-anchor="middle" fill="#46318f">ผู้ตัดสินภารกิจ</text>
 <text x="816" y="224" font-size="17" text-anchor="middle" fill="#1b2638">คำใน "alarms" ของ gateway/status</text>

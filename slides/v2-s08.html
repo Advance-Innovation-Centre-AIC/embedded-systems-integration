@@ -327,7 +327,7 @@
 <div class="shot fit"><img src="img/v2/s03_E_09_ide_eva_paired_terminal.webp" alt="BENTO IDE ต่อกับ PSoC Edge Eval Kit ตัวแก้ไขมี print(&quot;ready&quot;) บรรทัดเดียว TERMINAL มี import mqtt บรรทัด mqtt.pair ที่ถูกปิด แล้ว [PAIR] paired as 'bento-eva-board' และพจนานุกรม device_id bento-eva-board port 1884" /></div>
 <div class="credit">ภาพจาก BENTO IDE ต่อ Eva Kit กล่องทึบ = รหัสและที่อยู่</div>
 </div><div>
-<div class="see"><b>ควรเห็นใน TERMINAL:</b><br /><code>[PAIR] paired as 'bento-eva-board' …</code><br />และบรรทัด <code>{'mtls': False, 'device_id': 'bento-eva-board', … 'port': 1884, …}</code></div>
+<div class="see"><b>ควรเห็นใน TERMINAL:</b><br /><code>[PAIR] paired as 'bento-eva-board' …</code><br />และบรรทัด <code>{'mtls': False, 'device_id': 'bento-eva-board', … 'port': &lt;พอร์ต&gt;, …}</code></div>
 <div class="tip">ตัวแก้ไขยังเป็น <code>print("ready")</code> จากขั้น 3 ถูกต้องแล้ว ขั้นถัดไปเปิด Smart HMI มาแทน</div>
 <div class="no">ถ้าไม่ขึ้น <code>[PAIR] paired</code> แต่ TERMINAL เงียบ ให้กลับไปขั้น 3 (โปรแกรมเดิมยังทำงานอยู่)</div>
 </div></div>
@@ -444,7 +444,7 @@
 <figure><img src="img/v2/s03_E_21_rt_panel_machine_live.webp" alt="จอ reTerminal Smart HMI เครื่องอัด 100 ตัน ส่วนเครื่องจักร แรงดัน 0 หยุดพัก น้ำมัน HPU ปกติ 44.7 C ปุ่ม เปิดปั๊ม HPU ส่งสถานะ สั่ง 500 ชิ้น มุมล่างซ้าย LIVE BENTO Scene machine_control/ ส่งสถานะ #3 แล้ว OK 9 WARN 4 ALARM 0" /><figcaption>จอ reTerminal: LIVE</figcaption></figure>
 </div>
 <div class="shot" style="margin-top:6px"><img src="img/v2/s08_W_rt_tls_8884.webp" alt="TERMINAL ของ BENTO IDE หลังส่งโปรแกรมลง reTerminal: MPY soft reboot แล้วบรรทัด mqtt: paired over TLS, so port 1884 (plain) becomes TLS port 8884 with the pinned CA แล้ว Restarted MicroPython to run main.py" /></div>
-<div class="cap">TLS เปิดก่อนจับคู่ (คาบ 6): <code>paired over TLS … port 1884 (plain) becomes TLS port 8884</code> ไม่ต้องแก้ <code>BROKER_PORT</code> · TLS ปิด: ไม่มีบรรทัดนี้</div>
+<div class="cap">TLS เปิดก่อนจับคู่ (คาบ 6): <code>paired over TLS … port 188x (plain) becomes TLS port 888x</code> ไม่ต้องแก้ <code>BROKER_PORT</code> · TLS ปิด: ไม่มีบรรทัดนี้</div>
 </div><div>
 <ol class="steps">
 <li><span><b>BENTO IDE</b> (reTerminal) <b>Examples</b> › <code>hmi-machine-control-scene-basic</code> › การ์ด › <b>Open in Python</b> › <b>เปิด</b></span></li>
@@ -1064,7 +1064,7 @@
 <tr>
 <td><b>Scene ปิดการเชื่อมต่อ Modbus จาก …</b></td>
 <td>reTerminal ต่อ Modbus ที่อยู่ยังไม่อยู่ในรายการ</td>
-<td>ไม่ต้องทำอะไร (คาบ 9)</td>
+<td>วันนี้ไม่ต้องทำ · คาบ 9 กด <b>อนุญาตที่อยู่นี้</b></td>
 </tr>
 </tbody>
 </table>

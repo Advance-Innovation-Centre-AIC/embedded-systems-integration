@@ -1,4 +1,4 @@
-<svg width="560" height="210" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ตัวอย่างรูปแบบ ไม่ใช่ไบต์ที่จับได้ สองทาง พอร์ต 1884 MQTT ธรรมดา คนในวง Wi-Fi อ่านได้ว่า elder/gateway/status และรายการเตือนในข้อความ พอร์ต 8884 TLS เห็นหัว 17 03 03 แล้วตามด้วยไบต์ที่อ่านไม่ออก"><style>@media (prefers-reduced-motion: no-preference) {
+<svg width="560" height="210" font-family="'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif" viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ตัวอย่างรูปแบบ ไม่ใช่ไบต์ที่จับได้ สองทาง พอร์ตที่ Scene แสดง MQTT ธรรมดา คนในวง Wi-Fi อ่านได้ว่า elder/gateway/status และรายการเตือนในข้อความ พอร์ต TLS (พอร์ตนั้น + 7000) เห็นหัว 17 03 03 แล้วตามด้วยไบต์ที่อ่านไม่ออก"><style>@media (prefers-reduced-motion: no-preference) {
 .s6-d1 { animation: s6-d1 4s linear infinite; } .s6-d2 { animation: s6-d2 4s linear infinite 1.3s; }
 .s6-d3 { animation: s6-d3 4s linear infinite .6s; } .s6-d4 { animation: s6-d4 4s linear infinite 2s; }
 .s6-pk { animation: s6-pk 3s linear infinite; }
@@ -36,12 +36,12 @@
 @keyframes s6-ring { 0%, 100% { transform: scale(1); opacity:1; } 50% { transform: scale(1.18); opacity:.55; } }
 </style>
 <rect x="4" y="8" width="552" height="92" rx="12" fill="#fdecea" stroke="#c84b47" stroke-width="2"/>
-<text x="16" y="34" font-size="19" font-weight="700" fill="#8a2c29">พอร์ต 1884 · MQTT ธรรมดา</text>
+<text x="16" y="34" font-size="19" font-weight="700" fill="#8a2c29">พอร์ตที่ Scene แสดง · MQTT ธรรมดา</text>
 <text x="16" y="88" font-size="18" fill="#8a2c29">คนในวง Wi-Fi อ่านออก: จอเตือนเรื่องอะไร</text>
 <line x1="20" y1="56" x2="540" y2="56" stroke="#c84b47" stroke-width="2" stroke-dasharray="6 6"/>
 <g class="s6-pk"><rect x="40" y="42" width="300" height="30" rx="6" fill="#fff" stroke="#c84b47" stroke-width="2"/><text x="190" y="63" font-size="17" text-anchor="middle" fill="#1b2638">elder/gateway/status "alarms"</text></g>
 <rect x="4" y="110" width="552" height="92" rx="12" fill="#e8f6ed" stroke="#3f9a5c" stroke-width="2"/>
-<text x="16" y="136" font-size="19" font-weight="700" fill="#225c37">พอร์ต 8884 · TLS</text>
+<text x="16" y="136" font-size="19" font-weight="700" fill="#225c37">พอร์ตนั้น + 7000 · TLS</text>
 <text x="544" y="136" font-size="13" text-anchor="end" fill="#225c37">ตัวอย่างรูปแบบ ไม่ใช่ไบต์ที่จับได้</text>
 <text x="16" y="190" font-size="18" fill="#225c37">คนในวง Wi-Fi เห็นแต่ไบต์ อ่านไม่ออก</text>
 <line x1="20" y1="158" x2="540" y2="158" stroke="#3f9a5c" stroke-width="2" stroke-dasharray="6 6"/>
