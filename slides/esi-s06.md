@@ -382,7 +382,7 @@ B `pct.text("%d %%" % V["level"])` → สั่งป้ายเฉพาะ�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s06/s06-st-tank3.webp" alt="บรรทัด time.sleep_ms(50) ในตัวแก้ไข เลข 1 ; ปุ่ม Program to Device ของ BENTO IDE เลข 2 ; หน้าต่าง Upload Successful ของ reTerminal ปุ่ม OK เลข 3 ; จอ tiny-tank ใน Emulator ปุ่ม เปิด/ปิดปั๊ม เลข 4 ; บรรทัด time.sleep_ms(3000) ที่แก้กลับ เลข 5" style="max-height:560px"></div>
+<div class="shot"><img src="img/steps/s06/s06-st-tank3.webp" alt="บรรทัด time.sleep_ms(50) ในตัวแก้ไข เลข 1 ; ปุ่ม Program to Device ของ BENTO IDE เลข 2 ; หน้าต่าง Upload Successful ของ reTerminal ปุ่ม OK เลข 3 ; จอ tiny-tank ใน Emulator ปุ่ม เปิด/ปิดปั๊ม เลข 4 ; บรรทัด time.sleep_ms(3000) ที่แก้กลับ เลข 5" style="max-height:540px"></div>
 <div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator · ปุ่มและหน้าต่าง Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ reTerminal จริง (reTerminal ไม่ถาม Replace ครั้งแรกถาม PIN ก่อน)</div>
 </div>
 <div>
@@ -593,7 +593,7 @@ B `pct.text("%d %%" % V["level"])` → สั่งป้ายเฉพาะ�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s06/s06-st-snd2.webp" alt="ปุ่ม Connect มุมขวาบน เลข 1 ; หน้าต่างเลือกพอร์ตของ Chrome แถว KitProg3 เลข 2 ; หน้าต่างเลือกพอร์ต ปุ่ม Connect เลข 3 ; ปุ่ม Program to Device เลข 4 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 5 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 6" style="max-height:560px"></div>
+<div class="shot"><img src="img/steps/s06/s06-st-snd2.webp" alt="ปุ่ม Connect มุมขวาบน เลข 1 ; หน้าต่างเลือกพอร์ตของ Chrome แถว KitProg3 เลข 2 ; หน้าต่างเลือกพอร์ต ปุ่ม Connect เลข 3 ; ปุ่ม Program to Device เลข 4 ; หน้าต่างถาม Replace on the board ปุ่ม Replace เลข 5 ; หน้าต่าง Upload Successful ปุ่ม OK เลข 6" style="max-height:530px"></div>
 <div class="credit">ภาพจาก BENTO IDE ใน Chrome ตอนต่อ Eva Kit จริง</div>
 </div>
 <div>
@@ -1227,7 +1227,7 @@ C `_BENTO_EDITS = {8: ("Label", (21, 9, -1, -1), ...` → ตำแหน่ง 
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s06/s06-st-a44.webp" alt="ปุ่มกากบาทปิด Studio เลข 1 ; บรรทัด CLIENT ใต้ ตั้งค่า เลข 2 ; ปุ่ม Program to Device ของ BENTO IDE เลข 3 ; หน้าต่าง Upload Successful ของ reTerminal ปุ่ม OK เลข 4 ; ปุ่มที่เพิ่ม แตะแล้วป้ายขึ้น แจ้งแล้ว รอหัวหน้ากะ เลข 5" style="max-height:560px"></div>
+<div class="shot"><img src="img/steps/s06/s06-st-a44.webp" alt="ปุ่มกากบาทปิด Studio เลข 1 ; บรรทัด CLIENT ใต้ ตั้งค่า เลข 2 ; ปุ่ม Program to Device ของ BENTO IDE เลข 3 ; หน้าต่าง Upload Successful ของ reTerminal ปุ่ม OK เลข 4 ; ปุ่มที่เพิ่ม แตะแล้วป้ายขึ้น แจ้งแล้ว รอหัวหน้ากะ เลข 5" style="max-height:540px"></div>
 <div class="credit">ภาพปุ่มถ่ายจาก BENTO Emulator · ปุ่มและหน้าต่าง Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ reTerminal จริง (reTerminal ไม่ถาม Replace ครั้งแรกถาม PIN ก่อน)</div>
 </div>
 <div>

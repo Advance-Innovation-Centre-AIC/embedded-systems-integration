@@ -1140,9 +1140,9 @@ while True:
 
 ## ลงจอของเพื่อนต่างสายบน reTerminal (2/2) จับคู่ reTerminal กับ BENTO Scene (ถ้ายังไม่เคย)
 
-<p style="font-size:.64em;margin:.1em 0">ใช้เมื่อ Scene ยังไม่เคยจับคู่ reTerminal ของเรา (คนละเรื่องกับ PIN ของ IDE) reTerminal ที่มีโปรแกรมรันอยู่ พิมพ์ <code>mqtt.pair</code> ใน TERMINAL แล้วไม่เกิดอะไร จึงส่งเป็นโปรแกรม 2 บรรทัด · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b></p>
+<p style="font-size:.64em;margin:.1em 0">ใช้เมื่อ Scene ยังไม่เคยจับคู่ reTerminal ของเรา (ไม่ใช่ PIN ของ IDE) reTerminal ที่รันโปรแกรมอยู่ พิมพ์ <code>mqtt.pair</code> ใน TERMINAL ไม่เกิดอะไร จึงส่งโปรแกรม 2 บรรทัด · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b></p>
 
-<div class="sg c3" style="--ph:170px">
+<div class="sg c3" style="--ph:160px">
 <ol class="steps" style="counter-reset:st 0">
 <li><span>ใน <b>BENTO Scene</b> ใต้แถบบน กดป้าย <b>แชร์แล้ว · เฉพาะที่จับคู่</b></span><img src="img/steps/s13/s13-sp-01.webp" alt="ภาพขั้น 1: Scene ป้ายแชร์แล้ว (เลข 1)"></li>
 <li><span>ใน <b>BENTO Scene</b> กล่อง <b>แชร์และจับคู่</b> กด <b>จับคู่บอร์ด</b></span><img src="img/steps/s13/s13-sp-02.webp" alt="ภาพขั้น 2: Scene ปุ่มจับคู่บอร์ด (เลข 2)"></li>

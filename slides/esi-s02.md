@@ -234,6 +234,7 @@ Embedded Systems Integration คาบ 2 จาก 15
 <div class="cols">
 <div>
 <div class="goal"><b>แฟ้มหลักฐาน 3 ชิ้น</b><br>1. ภาพจอที่เกจขยับตามลูกบิด<br>2. บรรทัดที่แก้ใน Hello World<br>3. แผ่นสายโซ่ 4 กล่องของหน้างานฉัน</div>
+<div class="coach"><b>ไปต่อ 1 ข้อ</b> โค้ชเขียน 1 บรรทัดในแฟ้มหลักฐาน</div>
 </div>
 <div>
 <div class="shot"><img src="img/dots/s02/gauge-dots.webp" alt="เกจวงโค้ง A วงโค้งสีฟ้า B เลขเปอร์เซ็นต์กลางวง" style="max-height:150px"></div>
@@ -245,8 +246,6 @@ A `arc.value(p)` → วงโค้งสีฟ้ายาวตามค่�
 B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์กลางวง (ภาพ B)
 
 </div>
-
-<div class="coach"><b>ไปต่อ 1 ข้อ</b> โค้ชเขียน 1 บรรทัดในแฟ้มหลักฐาน</div>
 </div>
 </div>
 
@@ -2105,7 +2104,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps" style="counter-reset:st 1;font-size:.62em"><li><span>ใน <b>BENTO IDE</b> มุมล่างของกล่องตัวอย่าง กด <b>Open in Python</b> (ถ้าถาม <b>Replace the code in the editor?</b> กดปุ่มสีม่วง <b>Open …</b>)</span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/course/s01-pair-ide.webp" alt="เลข 3 การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว"></div>
+<div class="shot"><img src="img/course/s01-pair-ide.webp" alt="เลข 3 การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว" style="max-height:440px"></div>
 <ol class="steps" style="counter-reset:st 2;font-size:.62em"><li><span>ใน <b>BENTO Scene</b> และ <b>BENTO IDE</b> จับคู่หลังเปิดฉากของตัวเอง: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็ม คาบ 1 กิจกรรม 1)</span></li></ol>
 </div>
 </div>
