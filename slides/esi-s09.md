@@ -1007,7 +1007,7 @@ B `a.append("med_cabinet_open")` → บรรทัด 621 แจ้ง `med_ca
 <li><span>IDE: ในช่องแก้โค้ด กด Cmd+A (Windows: Ctrl+A) แล้วพิมพ์ทับ 2 บรรทัด <code style="display:block">import mqtt</code> <code style="display:block">print(mqtt.pair("&lt;รหัส&gt;", "&lt;IP&gt;"))</code></span></li>
 <li><span>IDE: กด <b>Program to Device</b></span></li>
 </ol>
-<div class="tip" style="font-size:.7em">พิมพ์ <code>mqtt.pair</code> ใน TERMINAL ตอนโปรแกรมยังรันอยู่จะไม่มีผล จึงส่งเป็นโปรแกรม <code>&lt;IP&gt;</code> คือที่อยู่บนแผ่นรหัส</div>
+<div class="tip" style="font-size:.7em">พิมพ์ <code>mqtt.pair</code> ใน TERMINAL ตอนโปรแกรมยังรันอยู่จะไม่มีผล จึงส่งเป็นโปรแกรม <code>&lt;IP&gt;</code> คือที่อยู่บนแผ่นรหัส · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b></div>
 </div>
 </div>
 
@@ -1148,7 +1148,7 @@ C `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BR
 <div>
 <ol class="steps" style="counter-reset:st 5">
 <li><span>IDE: กด <b>Open in Python</b></span></li>
-<li><span>เปลี่ยนระบบแล้ว ต้องกด จับคู่ BENTO IDE ใหม่: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็ม คาบ 1 กิจกรรม 1)</span></li>
+<li><span>Scene ต้องเปิดระบบตรงกับตัวอย่าง · ยังไม่เคยจับคู่: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็ม คาบ 1 กิจกรรม 1)</span></li>
 <li><span>Scene: ไม่ต้องคัดลอกกล่อง 5 บรรทัด กล่องนี้ใช้กับบอร์ดจริง</span></li>
 <li><span>IDE: ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span></li>
 </ol>
@@ -1167,7 +1167,7 @@ C `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BR
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 9">
-<li><span>IDE: ไม่ต้องวาง IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span></li>
+<li><span>IDE: ไม่ต้องวาง IDE ใส่ที่อยู่และพอร์ตให้เองตอนกด <b>Run on Emulator</b></span></li>
 <li><span>IDE: กด <b>Run on Emulator</b></span></li>
 <li><span>Scene: กด <b>เริ่ม</b> ภารกิจของสาย</span></li>
 </ol>
@@ -1191,7 +1191,7 @@ C `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BR
 <div>
 <div class="boss" style="font-size:.72em"><b>ผ่านเมื่อ (โค้ชดู):</b> สายบนหัวจอ (A สายบรรจุขวด PET) ตรงกับระบบใน Scene (C PET Bottling Line = สายการผลิตบรรจุขวด PET) และชื่อบอร์ดขึ้นใต้ <b>บอร์ด</b> (Boards) ว่า <b>ต่อแล้ว</b> (Connected D)<br>ภาพหยุดที่ขั้นนี้: จอยังเป็น SIM และ Scene ยังรอค่าแรก สายอื่นใช้คำนำหน้าของสายตัวเอง ผลภารกิจ โค้ชเฉลยบนจอ</div>
 <!-- emu-ok: c ต่อจอเข้า Scene ผ่านการจับคู่ ภารกิจของคาบนี้ตัดสินบน Emulator -->
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่ หรือจับคู่ก่อนเปลี่ยนระบบ (TERMINAL ขึ้น <code>CONNACK refused rc=5</code>) เปลี่ยนระบบแล้ว ต้องกด จับคู่ BENTO IDE ใหม่ และปล่อย <code>SCENE_IP</code> ว่าง หรือเปิด Scene คนละระบบ TERMINAL ไม่ขึ้นบรรทัดแรก ๆ ดูที่จอ หรือกด Ctrl+C แล้ว Run อีกครั้ง</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ไม่มีชื่อบอร์ดใต้หัวข้อ <b>บอร์ด</b> แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่ (TERMINAL ขึ้น <code>CONNACK refused rc=5</code>) จับคู่ BENTO IDE และปล่อย <code>SCENE_IP</code> ว่าง · Scene เปิดคนละระบบกับตัวอย่าง: <code>Scene refused pack: manifest is for …</code> หรือเปิด Scene คนละระบบ TERMINAL ไม่ขึ้นบรรทัดแรก ๆ ดูที่จอ หรือกด Ctrl+C แล้ว Run อีกครั้ง</div>
 </div>
 </div>
 

@@ -268,7 +268,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s01-pair-scene.webp" alt="หน้าต่างจับคู่ BENTO IDE ของ Scene เลข 1 รหัส 9 ตัวกับเวลาที่ใช้ได้อีก เลข 2 คิวอาร์ เลข 3 รายการที่อยู่สำหรับคัดลอก แถวล่างสุดคือ IDE บนเครื่องนี้" style="max-height:400px"></div>
-<div class="credit">หน้าต่าง จับคู่ BENTO IDE ของ Scene · ① รหัส 9 ตัว ② คิวอาร์ ③ แถวให้กดคัดลอก · ทำใหม่เมื่อเปลี่ยนระบบหรือเบราว์เซอร์</div>
+<div class="credit">หน้าต่าง จับคู่ BENTO IDE ของ Scene · ① รหัส 9 ตัว ② คิวอาร์ ③ แถวให้กดคัดลอก · ทำใหม่เมื่อเปลี่ยนเบราว์เซอร์</div>
 </div>
 <div>
 <ol class="steps">
@@ -320,7 +320,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <li><span>TERMINAL ขึ้น <code>[Scene] เติมค่าของ … ให้รอบนี้</code> แล้วแตะ <b>เปิด/ปิดปั๊ม</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ชี้ในแผงข้อความ MQTT ของ Scene ได้ว่า <code>tiny/tank</code> Scene ส่ง · <code>tiny/pump/cmd</code> บอร์ดส่ง · <code>tiny/pump/state</code> Scene ตอบ</div>
-<div class="tip">พิมพ์ 127.0.0.1 เองไม่พอ: Scene ที่ตั้งรหัสลับแล้วรับเฉพาะเบราว์เซอร์ที่จับคู่ ไม่อย่างนั้นได้ <code>CONNACK refused rc=5</code> · เปลี่ยนระบบ เปลี่ยนเบราว์เซอร์ หน้าต่างส่วนตัว หรือล้างข้อมูลเว็บ ต้องจับคู่ใหม่ · เผลอกด Block ดูหน้าถัดไป</div>
+<div class="tip">อย่าพิมพ์ 127.0.0.1 เอง: ปล่อย <code>SCENE_IP = ""</code> แล้วจับคู่ พิมพ์เองได้ <code>could not reach … nothing answered</code> · เปลี่ยนเบราว์เซอร์ หน้าต่างส่วนตัว หรือล้างข้อมูลเว็บ ต้องจับคู่ใหม่ · เผลอกด Block ดูหน้าถัดไป</div>
 </div>
 </div>
 

@@ -11,7 +11,7 @@ PREFIX = "tiny/"
 # ผ่านภารกิจ "เติมน้ำให้ถัง แล้วปิดปั๊มก่อนน้ำล้น" ของถังน้ำเล็ก: เปิดภายใน 30 วินาทีหลังน้ำถึง 20 %
 #   ปิดภายใน 10 วินาทีหลังน้ำถึง 80 % และน้ำต้องไม่ถึง 100 % (ใช้ >= ไม่ใช้ == เพราะค่าอาจกระโดดข้าม 80)
 # รันบน BENTO Emulator หรือ Eva Kit · SCENE_IP ว่าง = SIM (ถังจำลองในบอร์ด)
-# Emulator ต่อ Scene บนเครื่องเดียวกัน: จับคู่ BENTO IDE (คาบ 1 กิจกรรม 1 · เปลี่ยนระบบแล้ว ต้องกด จับคู่ BENTO IDE ใหม่) ปล่อย SCENE_IP ว่าง แล้วกด Run on Emulator
+# Emulator ต่อ Scene บนเครื่องเดียวกัน: จับคู่ BENTO IDE (คาบ 1 กิจกรรม 1 · Scene ต้องเปิดระบบตรงกับตัวอย่าง) ปล่อย SCENE_IP ว่าง แล้วกด Run on Emulator
 BROKER_USER = ""   # ว่าง = ไม่ล็อกอิน (Scene) / empty = no login
 BROKER_PASS = ""   # BENTO Edge Broker: ใส่ username กับรหัสจากบัตร
 # BENTO Edge Broker ต้องล็อกอิน: ใส่ BROKER_USER และ BROKER_PASS เอง

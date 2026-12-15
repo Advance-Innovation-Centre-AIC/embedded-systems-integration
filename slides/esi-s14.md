@@ -1678,7 +1678,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 4">
-<li>เปลี่ยนระบบแล้ว ต้องกด จับคู่ BENTO IDE ใหม่: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็ม คาบ 1 กิจกรรม 1)<img src="img/course/s01-pair-scene.webp" alt="หน้าต่างจับคู่ BENTO IDE ของ Scene เลข 1 รหัส 9 ตัวกับเวลาที่ใช้ได้อีก เลข 2 คิวอาร์ เลข 3 รายการที่อยู่สำหรับคัดลอก แถวล่างสุดคือ IDE บนเครื่องนี้"><span class="ok">การ์ด <b>เชื่อมต่อ BENTO Scene</b> ขึ้น <b>จับคู่กับ … แล้ว</b></span></li>
+<li>Scene ต้องเปิดระบบตรงกับตัวอย่าง · ยังไม่เคยจับคู่: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็ม คาบ 1 กิจกรรม 1)<img src="img/course/s01-pair-scene.webp" alt="หน้าต่างจับคู่ BENTO IDE ของ Scene เลข 1 รหัส 9 ตัวกับเวลาที่ใช้ได้อีก เลข 2 คิวอาร์ เลข 3 รายการที่อยู่สำหรับคัดลอก แถวล่างสุดคือ IDE บนเครื่องนี้"><span class="ok">การ์ด <b>เชื่อมต่อ BENTO Scene</b> ขึ้น <b>จับคู่กับ … แล้ว</b></span></li>
 <li>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้<img src="img/steps/s14/s14-st-mis-06.webp" alt="หกบรรทัดแรกของโค้ด เริ่มที่ SCENE_IP เลข 6 (ภาพถ่ายตอนลากเลือกไว้ ไม่ต้องเลือก)"><span class="ok">บรรทัด 1 คือ <code>SCENE_IP = ""</code></span></li>
 </ol>
 </div>
@@ -1690,12 +1690,12 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 6">
-<li>ไม่ต้องวาง 5 บรรทัดจาก Scene IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b><img src="img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 1 ปุ่มตรวจการเชื่อมต่อ เลข 2 ชื่อ Scene ที่จับคู่และ PREFIX เลข 3 ปุ่มเปิดใน Scene"><span class="ok">ไม่ได้พิมพ์ IP หรือ <code>localhost</code> ลงในโค้ด</span></li>
+<li>ไม่ต้องวาง 5 บรรทัดจาก Scene IDE ใส่ที่อยู่และพอร์ตให้เองตอนกด <b>Run on Emulator</b><img src="img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 1 ปุ่มตรวจการเชื่อมต่อ เลข 2 ชื่อ Scene ที่จับคู่และ PREFIX เลข 3 ปุ่มเปิดใน Scene"><span class="ok">ไม่ได้พิมพ์ IP หรือ <code>localhost</code> ลงในโค้ด</span></li>
 <li>ใน <b>BENTO IDE</b> เหนือโค้ด กด <b>Run on Emulator</b><img src="img/steps/s14/s14-st-mis-08.webp" alt="ปุ่มรันบน Emulator เหนือโค้ด เลข 8"><span class="ok">จอตัวอย่างขึ้นใน Emulator</span></li>
 </ol>
 </div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> TERMINAL ขึ้น <code>CONNACK refused rc=5</code> แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่ หรือในโค้ดมี IP ที่พิมพ์เอง ปล่อย <code>SCENE_IP = ""</code> ว่าง แล้วจับคู่ใหม่</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> TERMINAL ขึ้น <code>CONNACK refused rc=5</code> แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่ · ขึ้น <code>could not reach … nothing answered</code> แปลว่าในโค้ดมี IP ที่พิมพ์เอง ปล่อย <code>SCENE_IP = ""</code> ว่าง แล้วจับคู่ใหม่</div>
 
 ---
 

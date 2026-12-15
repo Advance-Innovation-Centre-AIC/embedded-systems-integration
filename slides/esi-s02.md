@@ -1020,7 +1020,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps">
 <li><span>ใน <b>BENTO Scene</b> กด <b>เปลี่ยนระบบ</b> มุมซ้ายบน</span></li>
 <li><span>ใน <b>BENTO Scene</b> คลิก <b>บ้านโซลาร์และแบตเตอรี่</b></span></li>
-<li><span>เปลี่ยนระบบแล้ว ต้องกด จับคู่ BENTO IDE ใหม่: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1)</span></li>
+<li><span>Scene ต้องเปิดระบบตรงกับตัวอย่าง · ยังไม่เคยจับคู่: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1)</span></li>
 <li><span>ไม่ต้องคัดลอกกล่อง 5 บรรทัด กล่องนี้ใช้กับบอร์ดจริง</span></li>
 </ol>
 </div>
@@ -1062,7 +1062,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div>
 <ol class="steps" style="counter-reset:st 8">
 <li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้ (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด)</span></li>
-<li><span>ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span></li>
+<li><span>ไม่ต้องวาง 5 บรรทัด IDE ใส่ที่อยู่และพอร์ตให้เองตอนกด <b>Run on Emulator</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b></span></li>
 <li><span>ใน <b>Chrome</b> หน้าต่าง <b>Access other apps and services on this device</b> กด <b>Allow</b></span></li>
 </ol>
@@ -1102,7 +1102,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 ## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE
 
 <div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: IDE ต้องส่งรหัสเข้าร่วมหรือชื่อผู้ใช้และรหัสผ่านมาด้วย Scene ไม่รับหน้า IDE ที่ไม่มีรหัสเมื่อแชร์ในเครือข่าย" หรือจอ Emulator ค้าง <code>SIM NO BROKER</code> และ TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
-<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · จับคู่ 1 ครั้งต่อเบราว์เซอร์ (เปลี่ยนระบบใน Scene แล้วถูกปฏิเสธอีก ให้จับคู่ใหม่)</div>
+<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · จับคู่ 1 ครั้งต่อเบราว์เซอร์ (เปลี่ยนระบบไม่ต้องจับคู่ใหม่ แต่ต้องเปิดระบบให้ตรงกับตัวอย่าง)</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
@@ -2120,7 +2120,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start">
 <div>
 <div class="shot"><img src="img/steps9/hw/s4.webp" alt="เลข 4 บรรทัดบนสุดของโค้ด (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)"></div>
-<ol class="steps" style="counter-reset:st 3;font-size:.62em"><li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span></li></ol>
+<ol class="steps" style="counter-reset:st 3;font-size:.62em"><li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องวาง 5 บรรทัด IDE ใส่ที่อยู่และพอร์ตให้เองตอนกด <b>Run on Emulator</b></span></li></ol>
 </div>
 <div>
 <div class="shot"><img src="img/steps9/hw/s5.webp" alt="เลข 5 ตำแหน่งที่ทำในขั้นนี้"></div>

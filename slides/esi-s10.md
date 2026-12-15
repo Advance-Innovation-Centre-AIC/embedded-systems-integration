@@ -555,7 +555,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <ol class="steps" style="counter-reset:st 4">
 <li><span>ใน <b>BENTO Scene</b> แถบบนซ้าย กด <b>เปลี่ยนระบบ</b></span><img src="img/steps/s10/st-sc_change-5.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 5"></li>
 <li><span>ใน <b>BENTO Scene</b> รายการระบบ กดระบบของสายเรา</span><img src="img/steps/s10/st-sc_syslist-6.webp" alt="รายการระบบของ Scene เลข 6"></li>
-<li><span>ใน <b>BENTO Scene</b> ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1 · จับคู่หลังเปิดระบบในข้อ 6 · เปลี่ยนระบบแล้ว ต้องกด จับคู่ BENTO IDE ใหม่)</span><img src="img/course/s01-pair-scene.webp" alt="หน้าแชร์และจับคู่ของ Scene ปุ่มจับคู่ BENTO IDE เลข 7"></li>
+<li><span>ใน <b>BENTO Scene</b> ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1 · Scene ต้องเปิดระบบตรงกับตัวอย่าง)</span><img src="img/course/s01-pair-scene.webp" alt="หน้าแชร์และจับคู่ของ Scene ปุ่มจับคู่ BENTO IDE เลข 7"></li>
 <li><span>ใน <b>BENTO IDE</b> ปุ่ม <b>BENTO Scene</b> › วางในช่อง <b>ข้อความ QR</b> › <b>จับคู่ · Pair</b></span><img src="img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 8"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> การ์ด <b>เชื่อมต่อ BENTO Scene</b> ขึ้น <b>จับคู่กับ … แล้ว</b></div>
@@ -575,7 +575,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 8">
 <li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span><img src="img/steps/s10/st-ide_sel-9.webp" alt="บรรทัดบนสุดของโค้ด บรรทัด 1 เป็น SCENE_IP ว่าง เลข 9"></li>
-<li><span>ใน <b>BENTO IDE</b> ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_paste-10.webp" alt="บรรทัดบนสุดของโค้ด เลข 10 (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)"></li>
+<li><span>ใน <b>BENTO IDE</b> ไม่ต้องวาง 5 บรรทัด IDE ใส่ที่อยู่และพอร์ตให้เองตอนกด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_paste-10.webp" alt="บรรทัดบนสุดของโค้ด เลข 10 (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)"></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_run-11.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 11"></li>
 <li><span>ใน <b>Chrome</b> ถ้ามีกล่องขอต่ออุปกรณ์ในเครือข่าย กด <b>Allow</b></span><img src="img/steps/s10/st-chrome_allow-12.webp" alt="กล่องของ Chrome ขอเข้าถึงอุปกรณ์ในเครือข่าย ปุ่ม Allow เลข 12"></li>
 </ol>
@@ -594,7 +594,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="shot"><img src="img/course/s10-pos-board-connected.webp" alt="แผงต่อบอร์ดของ Scene ขึ้นชื่อบอร์ด bento-pos-basic พร้อมคำว่า Connected" style="max-height:330px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 (หน้าจอภาษาอังกฤษ) ตัวอย่าง hmi-pos-scene-basic รันใน Emulator ท้ายชื่อบอร์ดเป็นรหัสสุ่ม ของคุณจะต่างไป</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① แผงไม่ขึ้นชื่อบอร์ด แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่ หรือจับคู่ก่อนเปลี่ยนระบบ (TERMINAL ขึ้น <code>CONNACK refused rc=5</code>) ให้จับคู่ใหม่หลังเปิดระบบของสายเรา แล้วปล่อย <code>SCENE_IP</code> ว่าง ② IDE ขึ้น <code>KeyError: picture</code> เช่น <code>'mci_d0'</code> แปลว่าวางโค้ดลงช่องแก้โค้ดตรง ๆ ให้เปิดตัวอย่างใหม่จากลิงก์หรือกด <b>Open in Python</b></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① แผงไม่ขึ้นชื่อบอร์ด แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่ (TERMINAL ขึ้น <code>CONNACK refused rc=5</code>) หรือ Scene ยังไม่เปิดระบบของสายเรา (<code>Scene refused pack: …</code>) ให้จับคู่ เปิดระบบของสายเรา แล้วปล่อย <code>SCENE_IP</code> ว่าง ② IDE ขึ้น <code>KeyError: picture</code> เช่น <code>'mci_d0'</code> แปลว่าวางโค้ดลงช่องแก้โค้ดตรง ๆ ให้เปิดตัวอย่างใหม่จากลิงก์หรือกด <b>Open in Python</b></div>
 
 <!-- emu-ok: c ต่อ Emulator เข้า Scene ภารกิจของคาบตัดสินบน Emulator -->
 
@@ -822,7 +822,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 7">
 <li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span><img src="img/steps/s10/st-ide_sel-8.webp" alt="บรรทัดบนสุดของโค้ด บรรทัด 1 เป็น SCENE_IP ว่าง เลข 8"></li>
-<li><span>ใน <b>BENTO IDE</b> ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_paste-9.webp" alt="บรรทัดบนสุดของโค้ด เลข 9 (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)"></li>
+<li><span>ใน <b>BENTO IDE</b> ไม่ต้องวาง 5 บรรทัด IDE ใส่ที่อยู่และพอร์ตให้เองตอนกด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_paste-9.webp" alt="บรรทัดบนสุดของโค้ด เลข 9 (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)"></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_run-10.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 10"></li>
 <li><span>ใน <b>BENTO Scene</b> ภารกิจ <code>fridge_door</code> กด <b>เริ่ม</b> ตัดสิน 1 รอบก่อนแก้</span><img src="img/steps/s10/st-ms_start-11.webp" alt="ปุ่ม เริ่ม ของภารกิจ เลข 11"></li>
 </ol>
@@ -860,7 +860,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 ## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE
 
 <div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: IDE ต้องส่งรหัสเข้าร่วมหรือชื่อผู้ใช้และรหัสผ่านมาด้วย Scene ไม่รับหน้า IDE ที่ไม่มีรหัสเมื่อแชร์ในเครือข่าย" หรือจอ Emulator ค้าง <code>SIM NO BROKER</code> และ TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
-<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · จับคู่ 1 ครั้งต่อเบราว์เซอร์ (เปลี่ยนระบบใน Scene แล้วถูกปฏิเสธอีก ให้จับคู่ใหม่)</div>
+<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · จับคู่ 1 ครั้งต่อเบราว์เซอร์ (เปลี่ยนระบบไม่ต้องจับคู่ใหม่ แต่ต้องเปิดระบบให้ตรงกับตัวอย่าง)</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
@@ -2216,7 +2216,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 <div class="see" style="font-size:.66em"><b>ควรเห็น</b> Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม ภายใน 2 นาที หลังข้อ 29 TERMINAL ขึ้น <code>[PAIR] paired as 'bento-eva-board'</code></div>
 </div>
 </div>
-<div class="ifnot" style="font-size:.64em"><b>ถ้าเห็นแบบนี้:</b> ถ้า TERMINAL ขึ้น <code>[REPL→Emulator] ไม่ได้เชื่อมต่อบอร์ด</code> หรือ <code>no attribute 'pair'</code> = ยังไม่ได้ต่อบอร์ด ทำข้อ 24–26 (Connect → KitProg3) จนเห็น <code>Connected to PSoC Edge E84</code> แล้วทำข้อ 27–28 ใหม่ เกิน 10 นาทีแล้ว ให้สร้างรหัสใหม่ใน Scene ก่อน · <b>เช็กก่อนต่อ:</b> จอบอร์ด › BENTO Playground ยังมีโปรแกรมเก่า? ลบก่อน (ถังขยะ › Tap again)</div>
+<div class="ifnot" style="font-size:.64em"><b>ถ้าเห็นแบบนี้:</b> ถ้า TERMINAL ขึ้น <code>[REPL→Emulator] ไม่ได้เชื่อมต่อบอร์ด</code> หรือ <code>no attribute 'pair'</code> = ยังไม่ได้ต่อบอร์ด ทำข้อ 24–26 (Connect → KitProg3) จนเห็น <code>Connected to PSoC Edge E84</code> แล้วทำข้อ 27–28 ใหม่ เกิน 10 นาทีแล้ว ให้สร้างรหัสใหม่ใน Scene ก่อน · <b>เช็กก่อนต่อ:</b> จอบอร์ด › BENTO Playground ยังมีโปรแกรมเก่า? ลบก่อน (ถังขยะ › Tap again) · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b></div>
 <div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---

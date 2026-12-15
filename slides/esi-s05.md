@@ -1403,7 +1403,7 @@ C `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "�
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
-<li><span>Scene: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1 · เปลี่ยนระบบแล้ว ต้องกด จับคู่ BENTO IDE ใหม่)</span></li>
+<li><span>Scene: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1 · Scene ต้องเปิดระบบตรงกับตัวอย่าง)</span></li>
 <li><span>IDE: ปุ่ม <b>BENTO Scene</b> › วางในช่อง <b>ข้อความ QR</b> › <b>จับคู่ · Pair</b></span></li>
 </ol>
 </div>
@@ -1436,7 +1436,7 @@ C `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "�
 <div>
 <ol class="steps" style="counter-reset:st 9">
 <li><span>IDE: ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span></li>
-<li><span>IDE: ไม่ต้องวาง 5 บรรทัด IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b></span></li>
+<li><span>IDE: ไม่ต้องวาง 5 บรรทัด IDE ใส่ที่อยู่และพอร์ตให้เองตอนกด <b>Run on Emulator</b></span></li>
 </ol>
 <div class="see"><b>ตรวจ:</b> บรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code></div>
 </div>
@@ -1793,7 +1793,7 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 
 <div class="dots">
 
-<code>mqtt.pair(...)</code> → Scene ขึ้นการ์ด "บอร์ดขอเข้าร่วม" · ต้องกด "รับเข้า" ภายใน 2 นาที · พอร์ตบนแผ่นรหัสไม่ใช่ 8090: พิมพ์ต่อเป็นค่าที่สาม
+<code>mqtt.pair(...)</code> → Scene ขึ้นการ์ด "บอร์ดขอเข้าร่วม" · ต้องกด "รับเข้า" ภายใน 2 นาที · พอร์ตบนแผ่นรหัสไม่ใช่ 8090: พิมพ์ต่อเป็นค่าที่สาม · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b>
 
 </div>
 

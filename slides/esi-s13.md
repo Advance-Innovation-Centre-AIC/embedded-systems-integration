@@ -800,7 +800,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <li><span>ใน <b>BENTO IDE</b> กดการ์ดจอนั้น</span><img src="img/steps/s13/s13-mi-03.webp" alt="ภาพขั้น 3: การ์ดตัวอย่างจอของสาย (เลข 3)"></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b> (ถ้าขึ้นกล่อง <b>แทนที่โค้ดในตัวแก้ไข?</b> กดปุ่มม่วง <b>เปิด …</b>)</span><img src="img/steps/s13/s13-mi-04.webp" alt="ภาพขั้น 4: ปุ่ม Open in Python (เลข 4)"></li>
 <li><span>สลับไปหน้าต่าง <b>BENTO Scene</b></span><img src="img/steps/s13/s13-mi-05.webp" alt="ภาพขั้น 5: หน้าต่าง BENTO Scene (เลข 5)"></li>
-<li><span>ใน <b>BENTO Scene</b> จับคู่หลังเปิดระบบนี้ (เปลี่ยนระบบแล้ว ต้องกด จับคู่ BENTO IDE ใหม่): ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> (ขั้นเต็ม คาบ 1 กิจกรรม 1)</span><img src="img/course/s01-pair-scene.webp" alt="หน้าต่างจับคู่ BENTO IDE ของ Scene เลข 1 รหัส 9 ตัวกับเวลาที่ใช้ได้อีก เลข 2 คิวอาร์ เลข 3 รายการที่อยู่สำหรับคัดลอก แถวล่างสุดคือ IDE บนเครื่องนี้"></li>
+<li><span>ใน <b>BENTO Scene</b> เปิดระบบนี้ใน Scene ก่อน (จับคู่ครั้งเดียวพอ · Scene ต้องเปิดระบบตรงกับตัวอย่าง): ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> (ขั้นเต็ม คาบ 1 กิจกรรม 1)</span><img src="img/course/s01-pair-scene.webp" alt="หน้าต่างจับคู่ BENTO IDE ของ Scene เลข 1 รหัส 9 ตัวกับเวลาที่ใช้ได้อีก เลข 2 คิวอาร์ เลข 3 รายการที่อยู่สำหรับคัดลอก แถวล่างสุดคือ IDE บนเครื่องนี้"></li>
 </ol>
 </div>
 
@@ -815,7 +815,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <li><span>สลับกลับไปหน้าต่าง <b>BENTO IDE</b></span><img src="img/steps/s13/s13-mi-08.webp" alt="ภาพขั้น 7: หน้าต่าง BENTO IDE ก่อนวาง (เลข 7)"></li>
 <li><span>ใน <b>BENTO IDE</b> ปุ่ม <b>BENTO Scene</b> › วางในช่อง <b>ข้อความ QR</b> › <b>จับคู่ · Pair</b></span><img src="img/course/s01-pair-ide.webp" alt="ขั้น 8 การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 1 ปุ่มตรวจการเชื่อมต่อ เลข 2 ชื่อ Scene ที่จับคู่และ PREFIX เลข 3 ปุ่มเปิดใน Scene"></li>
 <li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้ <small>(ภาพถ่ายตอนลากเลือกไว้ ไม่ต้องเลือก)</small></span><img src="img/steps/s13/s13-mi-09.webp" alt="ภาพขั้น 9: BENTO IDE บรรทัด 1 ถึง 6 เริ่มที่ SCENE_IP (เลข 9)"></li>
-<li><span>ไม่ต้องวาง 5 บรรทัดจาก Scene IDE ใส่ 127.0.0.1 พอร์ต และ PREFIX ให้เองตอนกด <b>Run on Emulator</b> อย่าพิมพ์ IP หรือ <code>localhost</code> เอง</span></li>
+<li><span>ไม่ต้องวาง 5 บรรทัดจาก Scene IDE ใส่ที่อยู่และพอร์ตให้เองตอนกด <b>Run on Emulator</b> อย่าพิมพ์ IP หรือ <code>localhost</code> เอง</span></li>
 <li><span>ใน <b>BENTO IDE</b> มุมขวาบนของช่องโค้ด กด <b>▶ Run on Emulator</b></span><img src="img/steps/s13/s13-mi-11.webp" alt="ภาพขั้น 11: BENTO IDE ปุ่ม Run on Emulator (เลข 11)"></li>
 <li><span>ใน <b>Chrome</b> ถ้าเด้งถาม <b>Access other apps and services on this device</b> กด <b>Allow</b></span><img src="img/steps/s13/s13-mi-12.webp" alt="ภาพขั้น 12: กล่องขออนุญาตของ Chrome ปุ่ม Allow (เลข 12)"></li>
 </ol>
@@ -1140,7 +1140,7 @@ while True:
 
 ## ลงจอของเพื่อนต่างสายบน reTerminal (2/2) จับคู่ reTerminal กับ BENTO Scene (ถ้ายังไม่เคย)
 
-<p style="font-size:.64em;margin:.1em 0">ใช้เมื่อ Scene ยังไม่เคยจับคู่ reTerminal ของเรา (คนละเรื่องกับ PIN ของ IDE) reTerminal ที่มีโปรแกรมรันอยู่ พิมพ์ <code>mqtt.pair</code> ใน TERMINAL แล้วไม่เกิดอะไร จึงส่งเป็นโปรแกรม 2 บรรทัด</p>
+<p style="font-size:.64em;margin:.1em 0">ใช้เมื่อ Scene ยังไม่เคยจับคู่ reTerminal ของเรา (คนละเรื่องกับ PIN ของ IDE) reTerminal ที่มีโปรแกรมรันอยู่ พิมพ์ <code>mqtt.pair</code> ใน TERMINAL แล้วไม่เกิดอะไร จึงส่งเป็นโปรแกรม 2 บรรทัด · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b></p>
 
 <div class="sg c3" style="--ph:170px">
 <ol class="steps" style="counter-reset:st 0">

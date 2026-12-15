@@ -1160,7 +1160,7 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 
 <div class="see"><b>ควรเห็น</b> TERMINAL ใน IDE ขึ้น <code>[PAIR] paired as</code> และชื่อบอร์ดขึ้นในรายการบอร์ดของ Scene</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> <code>pair: wrong or expired code</code> กด <b>สร้างรหัสใหม่</b> ใน Scene · <code>pair: cannot reach the Scene</code> ตรวจ IP และ Wi-Fi วงเดียวกัน (รหัสอายุ 10 นาที)</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> <code>pair: wrong or expired code</code> กด <b>สร้างรหัสใหม่</b> ใน Scene · <code>pair: cannot reach the Scene</code> ตรวจ IP และ Wi-Fi วงเดียวกัน (รหัสอายุ 10 นาที) · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b></div>
 
 <div class="credit">ภาพจาก BENTO Scene บน Linux ที่แชร์แล้ว (ระบบและชื่อบอร์ดในภาพเป็นของเครื่องทดสอบ) IP และรหัสปิดทึบ · คำขอเข้าร่วมในภาพมาจากโปรแกรมทดสอบแทนบอร์ด</div>
 
@@ -1899,7 +1899,7 @@ C `id !== S.pending.id` → ack ที่ id ตรงเท่านั้น �
 
 ## สนามของฉัน: ต่อตัวอย่างของกลุ่มเข้า Scene (1/2): Emulator จับคู่กับ Scene
 
-<div class="lead2">ใช้บน <b>BENTO Emulator</b> เมื่อ Scene แชร์แล้ว ทำใหม่เมื่อเปลี่ยนระบบหรือเบราว์เซอร์ · บอร์ดจริงใช้หน้า "ต่อ Eva Kit เข้า Scene"</div>
+<div class="lead2">ใช้บน <b>BENTO Emulator</b> เมื่อ Scene แชร์แล้ว ทำใหม่เมื่อเปลี่ยนเบราว์เซอร์ · บอร์ดจริงใช้หน้า "ต่อ Eva Kit เข้า Scene"</div>
 
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 0">
