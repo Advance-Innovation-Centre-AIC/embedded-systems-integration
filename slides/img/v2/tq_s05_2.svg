@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" font-family="'IBM Plex Sans Thai','Sarabun','Noto Sans Thai',system-ui,sans-serif" role="img" aria-label="ค่า pot เดียว ไป 2 ทาง read_all บรรทัด 114 v pot 0-100 ทางหนึ่ง จอบอร์ด pot_l สร้าง 177 เขียน 239 อีกทาง contract บรรทัด 39 คีย์ pot ไปหัวข้อ esi/eva1/state บรรทัด 46 ไป Scene ชิ้น Eva คีย์ pot ชื่อคีย์กำหนดที่เดียว"><defs><marker id="ah" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="14.4" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" font-family="'IBM Plex Sans Thai','Sarabun','Noto Sans Thai',system-ui,sans-serif" role="img" aria-label="ค่า pot เดียว ไป 2 ทาง read_all บรรทัด 114 v pot 0-100 ทางหนึ่ง จอบอร์ด pot_l สร้าง 177 เขียน 244 อีกทาง contract บรรทัด 39 คีย์ pot ไปหัวข้อ esi/eva1/state บรรทัด 46 ไป Scene ชิ้น Eva คีย์ pot ชื่อคีย์กำหนดที่เดียว"><defs><marker id="ah" viewBox="0 0 10 10" preserveAspectRatio="none" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="14.4" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker></defs>
 <rect width="640" height="440" fill="#ffffff"/>
 <text x="16" y="30" font-size="20" font-weight="700" fill="#1b2638" text-anchor="start" xml:space="preserve">ค่า pot เดียว ไป 2 ทาง</text>
 <rect x="170" y="46" width="300" height="66" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2"/>
@@ -6,7 +6,7 @@
 <text x="186" y="100" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#1d4f86" text-anchor="start" xml:space="preserve">v["pot"] = 0–100</text>
 <rect x="16" y="170" width="280" height="66" rx="10" fill="#e6f0fc" stroke="#2f7fd0" stroke-width="2"/>
 <text x="32" y="198" font-size="18" font-weight="700" fill="#1d4f86" text-anchor="start" xml:space="preserve">จอบอร์ด: pot_l</text>
-<text x="32" y="224" font-size="18" fill="#1d4f86" text-anchor="start" xml:space="preserve">สร้าง 177 · เขียน 239</text>
+<text x="32" y="224" font-size="18" fill="#1d4f86" text-anchor="start" xml:space="preserve">สร้าง 177 · เขียน 244</text>
 <rect x="344" y="170" width="280" height="66" rx="10" fill="#fdf1e2" stroke="#c27a1e" stroke-width="2"/>
 <text x="360" y="198" font-size="18" font-weight="700" fill="#74470c" text-anchor="start" xml:space="preserve">contract() · 39</text>
 <text x="360" y="224" font-size="18" font-family="'IBM Plex Mono','Menlo','IBM Plex Sans Thai',monospace" fill="#74470c" text-anchor="start" xml:space="preserve">"pot": v["pot"]</text>
