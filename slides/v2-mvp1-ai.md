@@ -255,17 +255,66 @@ AI: มีเหตุขัดข้อง: กระดาษใบเสร�
 
 ---
 
+## ทางเลือก: ต่อ AI ตัวอื่นผ่าน MCP (ต้องมีบัญชีของบริการนั้น)
+
+**Scene** › **ตั้งค่า** › **AI และ API** › **ผู้ช่วย AI** › กลุ่ม **ต่อ AI กับ Scene** › กดปุ่ม **คัดลอก** ของโปรแกรมคุณ <b>ไม่พิมพ์เอง</b>
+
+| โปรแกรม | วางที่ไหน | ข้อความที่คัดลอกได้หน้าตาแบบนี้ |
+|---|---|---|
+| **Claude Desktop** | Settings › Developer › Edit Config แล้วปิดเปิดโปรแกรม | `{"mcpServers": {"bento-scene": {...}}}` |
+| **Claude Code** | วางใน terminal แล้วพิมพ์ `claude` | `claude mcp add ... bento-scene -- "..." --mcp` |
+| **Codex** | `~/.codex/config.toml` หรือวางคำสั่งใน terminal | `codex mcp add bento-scene -- "..." --mcp` |
+
+<div class="cols"><div>
+
+ต่อแล้วถาม **1 คำถาม** แล้วกด **อนุญาต** ในหน้าต่างของ Scene ภายใน 2 นาที
+
+```text
+ตอนนี้ร้านกาแฟมีเหตุขัดข้องอะไรเปิดอยู่ และมีเตือนอะไรค้างอยู่
+```
+
+<div class="think">ระบบนี้มีข้อมูลคน ต้องเปิด <b>ให้ AI อ่านระบบนี้ครั้งนี้</b> ด้วย</div>
+</div><div>
+<div class="warn">สิ่งที่ AI อ่านจะถูกส่งไปยังบริการนั้น (นอกประเทศ) ใช้กับระบบจำลองเท่านั้น</div>
+<div class="warn">Claude Code และ Codex สั่งเครื่องได้: เปิดจาก<b>โฟลเดอร์ว่าง</b> ใน terminal ที่<b>ไม่มี token</b> · อย่าใส่ใน <code>.mcp.json</code> ของโปรเจกต์</div>
+<div class="credit">ยังไม่ได้ซ้อมกับสามโปรแกรมนี้ (ซ้อมเฉพาะ agent ในเครื่อง) และยังไม่ได้เช็กว่าแพ็กเกจฟรีใช้ได้หรือไม่</div>
+</div></div>
+
+---
+
 <!-- _class: sec -->
 
 <span class="when">คาบ 5 · 40 นาที · ทำหลังส่งงานของคาบ</span>
 
 # ร้านกาแฟส่งข้อความหาเจ้าของร้านเอง
 
-<div class="lead">กระดาษใบเสร็จหมด › Scene ส่ง webhook › โปรแกรม relay บนโน้ตบุ๊ก › ข้อความเข้า Telegram · ไม่ต้องเขียนโค้ด แก้แค่ <code>routes.yaml</code></div>
+<div class="lead">กระดาษใบเสร็จหมด › Scene ส่ง webhook › โปรแกรม relay บนโน้ตบุ๊ก › ข้อความเข้า <b>LINE</b> หรือ <b>Telegram</b> (เลือกทางเดียว) · ไม่ต้องเขียนโค้ด แก้แค่ <code>routes.yaml</code></div>
 
 ---
 
-## สร้างบอต และเก็บ token ไว้ใน terminal เท่านั้น
+## ทาง ก · LINE: เก็บ token ไว้ใน terminal เท่านั้น
+
+<div class="cols"><div>
+
+1. สร้าง **LINE Official Account** และ **Messaging API channel** (ตามหน้าเว็บของ LINE) · เพิ่มบัญชีนั้นเป็นเพื่อน
+2. terminal ใหม่ที่โฟลเดอร์ **cookbook-kit**
+
+```bash
+read -s LINE_CHANNEL_TOKEN; export LINE_CHANNEL_TOKEN
+export LINE_TO=<Your user ID ใน LINE Developers>
+```
+
+<div class="tip"><b>ยังไม่มีบัญชี LINE OA:</b> ซ้อมกับ LINE จำลองในอีกหน้าต่าง <code>python3 -m tests.fakes.fake_line --token any</code> แล้ว <code>export LINE_CHANNEL_TOKEN=any LINE_TO=test LINE_API_BASE=http://127.0.0.1:&lt;พอร์ตที่พิมพ์&gt;</code></div>
+</div><div>
+<div class="warn"><b>ห้าม</b>วาง token ในโค้ด แชต ไฟล์ หรือภาพหน้าจอ · terminal นี้<b>ห้ามใช้รัน AI agent</b></div>
+<div class="tip">เลิกคาบ: กด <b>reissue</b> token · ข้อความที่ส่งนับโควตาของบัญชี</div>
+<div class="think">ใช้ Messaging API (LINE Notify ปิดบริการแล้ว)</div>
+<div class="credit">ขั้นตอนบนเว็บ LINE ยังไม่ได้ลองตอนซ้อม</div>
+</div></div>
+
+---
+
+## ทาง ข · Telegram: สร้างบอต และเก็บ token ไว้ใน terminal
 
 <div class="cols"><div>
 
@@ -293,12 +342,32 @@ export TELEGRAM_CHAT_ID=<เลขที่โปรแกรมบอก>
 
 ## กติกาของร้าน: ไฟล์ `my-routes.yaml`
 
+<div class="cols"><div>
+
+**LINE**
+
 ```yaml
-- when: {type: alarm, asset: counter, priority: [high, medium]}
+- when: {type: alarm, asset: counter,
+         priority: [high, medium]}
+  send: line
+  to: env:LINE_TO
+  text: {th: "ร้านกาแฟ: เคาน์เตอร์มีเตือน ({asset}) ระดับ {priority}",
+         en: "Cafe: counter alarm ({asset}), priority {priority}"}
+```
+
+</div><div>
+
+**Telegram** (ไม่มีบรรทัด `to:`)
+
+```yaml
+- when: {type: alarm, asset: counter,
+         priority: [high, medium]}
   send: telegram
   text: {th: "ร้านกาแฟ: เคาน์เตอร์มีเตือน ({asset}) ระดับ {priority}",
          en: "Cafe: counter alarm ({asset}), priority {priority}"}
 ```
+
+</div></div>
 
 <div class="cols"><div>
 <div class="think"><b>when</b> เตือนแบบไหนจึงส่ง · <b>send</b> ส่งทางไหน · <b>text</b> ข้อความที่คนอ่าน</div>
@@ -322,10 +391,11 @@ python3 -m bento_cookbook relay --routes my-routes.yaml --dry-run
 4. **รีเซ็ตระบบ** › กด **กระดาษใบเสร็จหมด** › ควรเห็นข้อความที่<i>จะ</i>ส่ง (token ไม่ถูกพิมพ์ออกมา)
 
 ```text
-telegram would send:
-   POST .../bot<TELEGRAM_BOT_TOKEN>/sendMessage
-   {"chat_id": "<TELEGRAM_CHAT_ID>", "text": "ร้านกาแฟ: เคาน์เตอร์มีเตือน (counter) ..."}
-route 1 -> telegram: ok
+line would send:                      (Telegram ขึ้น telegram would send:)
+   POST .../v2/bot/message/push
+   Authorization: Bearer <LINE_CHANNEL_TOKEN>
+   {"to": "<LINE_TO>", "messages": [{"type": "text", "text": "ร้านกาแฟ: ..."}]}
+route 1 -> line: ok
 ```
 
 ---
@@ -343,10 +413,10 @@ route 1 -> telegram: ok
 Cafe: counter alarm (counter), priority medium
 ```
 
-<div class="credit">ข้อความนี้มาจากการซ้อมกับ Telegram จำลอง ยังไม่ได้ลองกับ Telegram จริง</div>
+<div class="credit">ข้อความจากการซ้อมกับปลายทางจำลอง ยังไม่ได้ลองกับ LINE หรือ Telegram จริง · ฝั่ง LINE ทดสอบด้วย webhook จำลอง ยังไม่ได้ต่อจาก Scene</div>
 
 </div><div>
 <div class="goal"><b>ผ่านเมื่อ:</b> ได้ข้อความ <b>1 ครั้ง</b> และอธิบายได้ว่าเตือนชิ้นเดิมภายใน 30 วินาทีทำไมไม่ส่งซ้ำ</div>
 <div class="tip">ห้องไม่มีเน็ต: ส่งงานด้วยผลของ <code>--dry-run</code></div>
-<div class="tip">เลิกคาบ: ปิด relay · ปิด <b>API ในเครื่อง</b> · <code>/revoke</code> บอต</div>
+<div class="tip">เลิกคาบ: ปิด relay · ปิด <b>API ในเครื่อง</b> · reissue token (LINE) หรือ <code>/revoke</code> บอต</div>
 </div></div>
