@@ -234,12 +234,12 @@ python3 -m bento_cookbook dashboard
 
 1. เปิด `http://127.0.0.1:8088/`
 2. Scene › **API ในเครื่อง** เปิด › โทเคน**อ่าน** › **บันทึกลงไฟล์**
-3. ในหน้าเว็บ เลือกมุมมอง **Farm** (แสดงรหัสอุปกรณ์กับความสำคัญ) › เลือกไฟล์โทเคน › **Connect**
+3. ในหน้าเว็บ มุมมอง **ศูนย์ข้อมูล / Data centre** › เลือกไฟล์โทเคน › **เชื่อมต่อ**
 4. สร้างเรื่องแอร์เสีย ดูรายการขึ้นเอง
 
 <div class="tip">โทเคนอยู่ในหน้าเว็บเท่านั้น ปิดแท็บหรือกด <i>Forget token</i> แล้วหาย</div>
 </div><div>
-<img src="img/v2/ai/dashboard_dc.webp" alt="หน้าจอสัญญาณเตือน มี crah2 hall และ r2" style="max-height:400px">
+<img src="img/v2/ai/dashboard_mvp4.webp" alt="หน้าจอสัญญาณเตือน มี crah2 hall และ r2" style="max-height:400px">
 </div></div>
 
 ---

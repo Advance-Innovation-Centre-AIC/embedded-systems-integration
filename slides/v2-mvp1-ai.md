@@ -420,3 +420,26 @@ Cafe: counter alarm (counter), priority medium
 <div class="tip">ห้องไม่มีเน็ต: ส่งงานด้วยผลของ <code>--dry-run</code></div>
 <div class="tip">เลิกคาบ: ปิด relay · ปิด <b>API ในเครื่อง</b> · reissue token (LINE) หรือ <code>/revoke</code> บอต</div>
 </div></div>
+
+---
+
+## ทางเลือก: ดูเตือนบนหน้าจอมือถือ (ไม่ต้องมีบัญชี)
+
+<div class="cols"><div>
+
+```bash
+# โฟลเดอร์ cookbook-kit
+python3 -m bento_cookbook dashboard
+```
+
+1. เปิด `http://127.0.0.1:8088/` บนเครื่องนี้
+2. **Scene** › **API ในเครื่อง** เปิด › โทเคน**อ่าน** › **บันทึกลงไฟล์** นอกโฟลเดอร์ kit
+3. มุมมอง: **ร้านกาแฟ / Cafe** › เลือกไฟล์โทเคน › **เชื่อมต่อ**
+
+<div class="think"><b>คิด:</b> กระดาษหมดครั้งเดียว ทำไมขึ้น 3 รายการ (<code>counter</code> <code>pr1</code> <code>qd1</code>)</div>
+<div class="tip">หน้านี้อ่านอย่างเดียว · ปิดแท็บหรือกด <i>Forget token</i> แล้วโทเคนหาย</div>
+</div><div>
+<img src="img/v2/ai/dashboard_mvp1.webp" alt="หน้าจอสัญญาณเตือนมุมมอง ร้านกาแฟ / Cafe" style="max-height:440px">
+<div class="credit">ภาพจาก Scene จริงตอนซ้อม เหตุ กระดาษใบเสร็จหมด</div>
+</div></div>
+
