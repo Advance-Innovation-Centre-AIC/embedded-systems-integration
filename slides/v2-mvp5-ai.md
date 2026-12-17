@@ -2,7 +2,7 @@
 marp: true
 theme: default
 paginate: true
-header: "[หน้าหลักคอร์ส](../index.html#s15) · ร่าง รอโค้ชตรวจ"
+header: "[หน้าหลักคอร์ส](../index.html#s15)"
 title: "MVP 5 ไซต์ของฉัน · AI agent และข้อความจาก Scene · Embedded Systems Integration"
 ---
 

@@ -2,7 +2,7 @@
 marp: true
 theme: default
 paginate: true
-header: "[หน้าหลักคอร์ส](../index.html#s07) · ร่าง รอโค้ชตรวจ"
+header: "[หน้าหลักคอร์ส](../index.html#s07)"
 title: "MVP 2 บ้านพักผู้สูงอายุ · AI agent และข้อความจาก Scene · Embedded Systems Integration"
 ---
 
