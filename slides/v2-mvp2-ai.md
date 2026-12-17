@@ -195,29 +195,39 @@ AI: มีเตือนดังนี้:
 
 ---
 
+<style scoped>
+section { font-size: 21px; }
+section table { font-size: 18px; }
+section th, section td { padding: 3px 10px; }
+section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
+</style>
+
 ## ทางเลือก: ต่อ AI ตัวอื่นผ่าน MCP (ต้องมีบัญชีของบริการนั้น)
 
 **Scene** › **ตั้งค่า** › **AI และ API** › **ผู้ช่วย AI** › กลุ่ม **ต่อ AI กับ Scene** › กดปุ่ม **คัดลอก** ของโปรแกรมคุณ <b>ไม่พิมพ์เอง</b>
 
 | โปรแกรม | วางที่ไหน | ข้อความที่คัดลอกได้หน้าตาแบบนี้ |
 |---|---|---|
-| **Claude Desktop** | Settings › Developer › Edit Config แล้วปิดเปิดโปรแกรม | `{"mcpServers": {"bento-scene": {...}}}` |
+| **Claude Desktop** | Settings › Developer › Edit Config · <b>เพิ่ม</b> <code>"bento-scene"</code> เข้าใน <code>"mcpServers"</code> เดิม แล้วปิดเปิดโปรแกรม | `{"mcpServers": {"bento-scene": {...}}}` |
 | **Claude Code** | วางใน terminal แล้วพิมพ์ `claude` | `claude mcp add ... bento-scene -- "..." --mcp` |
-| **Codex** | `~/.codex/config.toml` หรือวางคำสั่งใน terminal | `codex mcp add bento-scene -- "..." --mcp` |
+| **Codex** | <b>เพิ่ม</b>ต่อท้ายไฟล์ `~/.codex/config.toml` | `[mcp_servers.bento-scene]` `command = "..."` `args = ["--mcp"]` |
 
 <div class="cols"><div>
 
-ต่อแล้วถาม **1 คำถาม** แล้วกด **อนุญาต** ในหน้าต่างของ Scene ภายใน 2 นาที
+ต่อแล้วถาม **1 คำถาม** · Scene เด้งกล่องขออนุญาต<b>ทุกครั้งที่เปิดโปรแกรม AI ใหม่</b> กด **อนุญาต** ภายใน 2 นาที
 
 ```text
 ตอนนี้มีเตือนอะไรในบ้านพัก และอยู่ห้องไหน
 ```
 
 <div class="think">ระบบนี้มีข้อมูลคน ต้องเปิด <b>ให้ AI อ่านระบบนี้ครั้งนี้</b> ด้วย</div>
+<div class="think">อย่าเชื่อเวลาที่ AI บอก ให้ดูเวลาบนจอ Scene (กำลังแก้ใน 0.8.4)</div>
 </div><div>
+<div class="warn"><b>Claude Desktop:</b> ห้ามวาง JSON ทับทั้งไฟล์ ไม่อย่างนั้น MCP ตัวอื่นและค่าตั้งของแอปจะหาย</div>
+<div class="warn"><b>Codex</b> ที่มากับแอป ChatGPT รุ่นใหม่ต้องใช้ <b>Scene 0.8.4 ขึ้นไป</b> (0.8.3 ต่อไม่ได้ และไม่มีอะไรเตือน) · Codex CLI รุ่นเก่าใช้ <code>codex mcp add</code> ไม่ได้ จึงให้แก้ไฟล์เป็นหลัก</div>
 <div class="warn">สิ่งที่ AI อ่านจะถูกส่งไปยังบริการนั้น (นอกประเทศ) ใช้กับระบบจำลองเท่านั้น</div>
 <div class="warn">Claude Code และ Codex สั่งเครื่องได้: เปิดจาก<b>โฟลเดอร์ว่าง</b> ใน terminal ที่<b>ไม่มี token</b> · อย่าใส่ใน <code>.mcp.json</code> ของโปรเจกต์</div>
-<div class="credit">ยังไม่ได้ซ้อมกับสามโปรแกรมนี้ (ซ้อมเฉพาะ agent ในเครื่อง) และยังไม่ได้เช็กว่าแพ็กเกจฟรีใช้ได้หรือไม่</div>
+<div class="credit">ลองแล้ว: Claude Code และ Claude Desktop ตอบตรงกับจอ Scene ทั้งก่อนและหลังอนุญาต · Codex ยังไม่ได้ยืนยันผล · ยังไม่ได้เช็กว่าแพ็กเกจฟรีใช้ได้หรือไม่</div>
 </div></div>
 
 ---
