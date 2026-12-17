@@ -1906,7 +1906,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า
 
-<div class="warn" style="font-size:.72em">รุ่น 0.7.5 ขึ้นไป ชิ้นเดียวแสดงได้ <b>หลายค่า</b> จากหัวข้อเดียวกัน (ผูก ลูกบิด และ เอียง) ถ้าใช้ 0.7.4 อัปเดตเป็น 0.7.5 ก่อน · ชิ้น reTerminal ในฉากเปล่ายังไม่ได้ลอง</div>
+<div class="warn" style="font-size:.72em">รุ่น 0.7.5 ขึ้นไป ชิ้นเดียวแสดงได้ <b>หลายค่า</b> จากหัวข้อเดียวกัน (ผูก ลูกบิด และ เอียง) ถ้าใช้รุ่นเก่า อัปเดตเป็น 0.8.3 ก่อน · ชิ้น reTerminal ในฉากเปล่ายังไม่ได้ลอง</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
@@ -2006,7 +2006,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps" style="counter-reset:st 14"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>จุดของชิ้นนี้</b> เลือก <b>ปุ่มหมุน (%)</b></span></li></ol>
 </div>
 </div>
-<div class="play" style="display:block"><div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ช่อง จุดของชิ้นนี้ ไม่มี ปุ่มหมุน = Scene เก่ากว่า 0.7.5 ให้อัปเดตก่อน</div></div>
+<div class="play" style="display:block"><div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ช่อง จุดของชิ้นนี้ ไม่มี ปุ่มหมุน = Scene รุ่นเก่า ให้อัปเดตเป็น 0.8.3 ก่อน</div></div>
 <div class="credit">ภาพข้อ 13 จาก Scene 0.7.4 ข้อ 14–15 จาก 0.7.5</div>
 
 ---

@@ -16,7 +16,7 @@ section img { max-width: 100%; height: auto; }
 section svg { max-height: 330px; width: 100%; }
 section table { font-size: .78em; }
 section pre { font-size: .70em; line-height: 1.32; background:#0d1117; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:12px 16px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
-section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787}
+section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787} section pre .hljs-variable,section pre .hljs-template-variable{color:#ffa657} section pre .hljs-subst,section pre .hljs-params,section pre .hljs-operator,section pre .hljs-punctuation,section pre .hljs-property{color:#e6edf3} section pre .hljs-type,section pre .hljs-symbol,section pre .hljs-regexp{color:#79c0ff}
 section blockquote { margin: .25em 0; font-size: .92em; }
 section p > img + img { margin-left: 10px; }
 section { overflow-y: auto; overflow-x: hidden; }
@@ -161,6 +161,8 @@ section .phone { display: none; }
 
 <div class="lead">ทางเลือกสำหรับคนที่ไม่มีบัญชี AI · ระบบนี้ไม่มีข้อมูลคน จึงกดอนุญาตครั้งเดียว</div>
 
+<div class="tip">ใช้ <b>Codex</b> ต่อผ่าน MCP ต้องใช้ Scene <b>0.8.4</b> ขึ้นไป</div>
+
 ---
 
 ## ทำให้น้ำมันใกล้ร้อน แล้วถาม
@@ -176,6 +178,8 @@ section .phone { display: none; }
 ```text
 เครื่องอัดมีเตือนอะไรอยู่ตอนนี้
 ```
+
+<div class="tip">รัน: <code>python3 local_agent.py --chat</code> · Windows: <code>python local_agent.py --chat</code></div>
 
 </div><div>
 <img src="img/v2/ai/scene_mvp3.webp" alt="Scene ส่วนเครื่องจักรโรงงาน เครื่องอัดไฮดรอลิกมีกรอบเตือน">
@@ -198,40 +202,16 @@ AI: มีเตือน: เครื่องอัดไฮดรอลิ�
 
 ---
 
-<style scoped>
-section { font-size: 21px; }
-section table { font-size: 18px; }
-section th, section td { padding: 3px 10px; }
-section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
-</style>
-
 ## ทางเลือก: ต่อ AI ตัวอื่นผ่าน MCP (ต้องมีบัญชีของบริการนั้น)
 
-**Scene** › **ตั้งค่า** › **AI และ API** › **ผู้ช่วย AI** › กลุ่ม **ต่อ AI กับ Scene** › กดปุ่ม **คัดลอก** ของโปรแกรมคุณ <b>ไม่พิมพ์เอง</b>
-
-| โปรแกรม | วางที่ไหน | ข้อความที่คัดลอกได้หน้าตาแบบนี้ |
-|---|---|---|
-| **Claude Desktop** | Settings › Developer › Edit Config · <b>เพิ่ม</b> <code>"bento-scene"</code> เข้าใน <code>"mcpServers"</code> เดิม แล้วปิดเปิดโปรแกรม | `{"mcpServers": {"bento-scene": {...}}}` |
-| **Claude Code** | วางใน terminal แล้วพิมพ์ `claude` | `claude mcp add ... bento-scene -- "..." --mcp` |
-| **Codex** | <b>เพิ่ม</b>ต่อท้ายไฟล์ `~/.codex/config.toml` | `[mcp_servers.bento-scene]` `command = "..."` `args = ["--mcp"]` |
-
-<div class="cols"><div>
-
-ต่อแล้วถาม **1 คำถาม** · Scene เด้งกล่องขออนุญาต<b>ทุกครั้งที่เปิดโปรแกรม AI ใหม่</b> กด **อนุญาต** ภายใน 2 นาที
+ขั้นต่อทั้งหมดอยู่ใน <a href="v2-mvp1-ai.html#7">สไลด์ AI ของ MVP 1 หน้า 7</a> · ต่อแล้วเปิดระบบของวันนี้ ถาม **1 คำถาม**:
 
 ```text
 เครื่องอัดมีเตือนอะไรอยู่ตอนนี้
 ```
 
 <div class="think">ระบบทางการนี้ไม่มีข้อมูลคน เปิดสวิตช์ให้อ่านอย่างเดียวพอ</div>
-<div class="think">อย่าเชื่อเวลาที่ AI บอก ให้ดูเวลาบนจอ Scene (กำลังแก้ใน 0.8.4)</div>
-</div><div>
-<div class="warn"><b>Claude Desktop:</b> ห้ามวาง JSON ทับทั้งไฟล์ ไม่อย่างนั้น MCP ตัวอื่นและค่าตั้งของแอปจะหาย</div>
-<div class="warn"><b>Codex</b> ที่มากับแอป ChatGPT รุ่นใหม่ต้องใช้ <b>Scene 0.8.4 ขึ้นไป</b> (0.8.3 ต่อไม่ได้ และไม่มีอะไรเตือน) · Codex CLI รุ่นเก่าใช้ <code>codex mcp add</code> ไม่ได้ จึงให้แก้ไฟล์เป็นหลัก</div>
-<div class="warn">สิ่งที่ AI อ่านจะถูกส่งไปยังบริการนั้น (นอกประเทศ) ใช้กับระบบจำลองเท่านั้น</div>
-<div class="warn">Claude Code และ Codex สั่งเครื่องได้: เปิดจาก<b>โฟลเดอร์ว่าง</b> ใน terminal ที่<b>ไม่มี token</b> · อย่าใส่ใน <code>.mcp.json</code> ของโปรเจกต์</div>
-<div class="credit">ลองแล้ว: Claude Code และ Claude Desktop ตอบตรงกับจอ Scene ทั้งก่อนและหลังอนุญาต · Codex ยังไม่ได้ยืนยันผล · ยังไม่ได้เช็กว่าแพ็กเกจฟรีใช้ได้หรือไม่</div>
-</div></div>
+<div class="warn">สิ่งที่ AI อ่านจะถูกส่งไปยังบริการนั้น (นอกประเทศ) ใช้กับระบบจำลองเท่านั้น · Claude Code และ Codex: เปิดจาก<b>โฟลเดอร์ว่าง</b> ใน terminal ที่<b>ไม่มี token</b></div>
 
 ---
 
@@ -249,7 +229,9 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 
 ## ให้สคริปต์อ่าน Scene ได้
 
-1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด › โทเคน**อ่าน** › **บันทึกลงไฟล์** นอกโฟลเดอร์ cookbook-kit
+<style scoped>section{font-size:23px} pre{font-size:.66em}</style>
+
+1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด › โทเคน**อ่าน** › **บันทึกลงไฟล์** นอกโฟลเดอร์ cookbook-kit (<code>~/.config/bento-scene/token</code> (Windows <code>%APPDATA%\bento-scene\token</code>) ใช้ต่อจาก MVP ก่อนได้)
 2. terminal ที่โฟลเดอร์ cookbook-kit
 
 ```bash
@@ -258,7 +240,13 @@ python3 -m bento_cookbook doctor
 python3 -m bento_cookbook run r3-press-oil-hot --dry-run
 ```
 
-3. สร้างเรื่องให้น้ำมันร้อน (หน้าก่อน) แล้วรอ
+```powershell
+$env:BENTO_SCENE_TOKEN_FILE="$env:APPDATA\bento-scene\token"
+python -m bento_cookbook doctor
+python -m bento_cookbook run r3-press-oil-hot --dry-run
+```
+
+3. สร้างเรื่องให้น้ำมันร้อน (หน้าก่อน) แล้วรอดูข้อความที่<i>จะ</i>ส่ง · ทำหน้าถัดไป แล้วรันใหม่<b>ไม่ใส่</b> <code>--dry-run</code>
 
 <div class="warn">ใช้เฉพาะโทเคน<b>อ่าน</b> (<code>bsr_</code>) ห้ามใช้โทเคนเขียน · ห้ามเปิดไฟล์โทเคนให้คนอื่นเห็น</div>
 
@@ -266,9 +254,11 @@ python3 -m bento_cookbook run r3-press-oil-hot --dry-run
 
 ## เลือกช่องทาง และใส่ค่าลงข้อความ
 
+<style scoped>section{font-size:22px} pre{font-size:.66em} .tip,.think{font-size:.85em;margin:4px 0}</style>
+
 <div class="cols"><div>
 
-`routes.yaml` ของสูตรส่งไป **LINE** และ **Google Sheets** ให้เปลี่ยน `send:` เป็นช่องของคุณ และลบกติกา `sheets` ถ้าไม่มี
+`routes.yaml` ของสูตรส่งไป **LINE** และ **Google Sheets** · ลบกติกา `sheets` ถ้าไม่มี แล้วเติม `({value} °C)` ท้ายข้อความ
 
 ```yaml
 - when:
@@ -277,14 +267,14 @@ python3 -m bento_cookbook run r3-press-oil-hot --dry-run
   send: line
   to: env:LINE_TO_MAINTENANCE_GROUP
   text:
-    th: "น้ำมันไฮดรอลิกเครื่องอัดร้อนเกิน 63 °C ({value} °C)"
-    en: "Press hydraulic oil above 63 C ({value} C)"
+    th: "น้ำมันไฮดรอลิกเครื่องอัดร้อนเกิน 63 °C ตรวจสอบด่วน ({value} °C)"
+    en: "Press hydraulic oil above 63 C, please check now ({value} C)"
 ```
 
 </div><div>
-<div class="tip"><b>ใช้ LINE:</b> ตั้ง token ตามคาบ 7 แล้ว <code>export LINE_TO_MAINTENANCE_GROUP=&lt;ID ผู้รับ&gt;</code></div>
-<div class="tip"><b>ใช้ Telegram:</b> <code>send: telegram</code> ลบบรรทัด <code>to:</code> และตั้ง token ตามคาบ 5</div>
-<div class="tip">ตอนซ้อมได้ค่า <code>63.1</code> หลังเติม <code>({value} °C)</code></div>
+<div class="tip"><b>ทางผ่าน: LINE จำลอง</b> ตั้งเหมือนคาบ 5 แล้วเพิ่ม <code>export LINE_TO_MAINTENANCE_GROUP=test</code> · Windows <code>$env:LINE_TO_MAINTENANCE_GROUP="test"</code></div>
+<div class="tip"><b>LINE จริง (ไม่บังคับ):</b> token ตามคาบ 5 และใส่ ID ผู้รับใน <code>LINE_TO_MAINTENANCE_GROUP</code> · <code>cookbook-kit/docs/line-setup</code></div>
+<div class="tip"><b>ใช้ Telegram:</b> <code>send: telegram</code> ลบบรรทัด <code>to:</code> และตั้ง token ตามคาบ 5 (ของจริง ไม่บังคับ)</div>
 <div class="think"><b>งาน:</b> เปลี่ยนเกณฑ์ <code>limit</code> หรือ <code>cooldown_s</code> ใน <code>scene.json</code> แล้วอธิบายว่าข้อความเปลี่ยนอย่างไร</div>
 <div class="think"><b>คิด:</b> ทำไมเรื่องนี้ใช้ relay แบบคาบ 5 ไม่ได้ ต้องใช้สคริปต์</div>
 </div></div>
@@ -294,11 +284,11 @@ python3 -m bento_cookbook run r3-press-oil-hot --dry-run
 ## ผ่านเมื่อ
 
 ```text
-น้ำมันไฮดรอลิกเครื่องอัดร้อนเกิน 63 °C ตรวจสอบด่วน
-Press hydraulic oil above 63 C, please check now
+น้ำมันไฮดรอลิกเครื่องอัดร้อนเกิน 63 °C ตรวจสอบด่วน (63.1 °C)
+Press hydraulic oil above 63 C, please check now (63.1 C)
 ```
 
-<div class="credit">ข้อความจากการซ้อมกับ LINE จำลอง ยังไม่ได้ลองกับ LINE จริง</div>
+<div class="credit">ข้อความจากการซ้อมกับ LINE จำลอง · ส่งเข้า LINE จำลองก็ผ่าน</div>
 <div class="goal">ได้ข้อความที่มี<b>ค่าอุณหภูมิ</b> 1 ครั้ง · อธิบายได้ว่าทำไมต้องมีช่วงพักก่อนส่งซ้ำ (<code>cooldown</code>)</div>
 <div class="tip">เลิกคาบ: หยุดสคริปต์ · ปิด API ในเครื่อง · ออกโทเคนใหม่ (โทเคนเก่าใช้ไม่ได้ทันที)</div>
 
@@ -311,6 +301,10 @@ Press hydraulic oil above 63 C, please check now
 ```bash
 # โฟลเดอร์ cookbook-kit
 python3 -m bento_cookbook dashboard
+```
+
+```powershell
+python -m bento_cookbook dashboard
 ```
 
 1. เปิด `http://127.0.0.1:8088/` บนเครื่องนี้

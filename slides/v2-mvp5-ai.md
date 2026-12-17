@@ -16,7 +16,7 @@ section img { max-width: 100%; height: auto; }
 section svg { max-height: 330px; width: 100%; }
 section table { font-size: .78em; }
 section pre { font-size: .70em; line-height: 1.32; background:#0d1117; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:12px 16px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
-section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787}
+section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787} section pre .hljs-variable,section pre .hljs-template-variable{color:#ffa657} section pre .hljs-subst,section pre .hljs-params,section pre .hljs-operator,section pre .hljs-punctuation,section pre .hljs-property{color:#e6edf3} section pre .hljs-type,section pre .hljs-symbol,section pre .hljs-regexp{color:#79c0ff}
 section blockquote { margin: .25em 0; font-size: .92em; }
 section p > img + img { margin-left: 10px; }
 section { overflow-y: auto; overflow-x: hidden; }
@@ -161,6 +161,8 @@ section .phone { display: none; }
 
 <div class="lead">ระบบของคุณเองเป็น<b>สำเนา</b> Scene ถือว่าอาจมีข้อมูลคน จึงต้องอนุญาตสองชั้นทุกครั้ง</div>
 
+<div class="tip">ใช้ <b>Codex</b> ต่อผ่าน MCP ต้องใช้ Scene <b>0.8.4</b> ขึ้นไป</div>
+
 ---
 
 ## ทำสำเนาเป็นไซต์ของฉัน แล้วถาม
@@ -199,40 +201,16 @@ AI: มีเตือน: ชั้น 3, มิเตอร์ไฟห้อ�
 
 ---
 
-<style scoped>
-section { font-size: 21px; }
-section table { font-size: 18px; }
-section th, section td { padding: 3px 10px; }
-section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
-</style>
-
 ## ทางเลือก: ต่อ AI ตัวอื่นผ่าน MCP (ต้องมีบัญชีของบริการนั้น)
 
-**Scene** › **ตั้งค่า** › **AI และ API** › **ผู้ช่วย AI** › กลุ่ม **ต่อ AI กับ Scene** › กดปุ่ม **คัดลอก** ของโปรแกรมคุณ <b>ไม่พิมพ์เอง</b>
-
-| โปรแกรม | วางที่ไหน | ข้อความที่คัดลอกได้หน้าตาแบบนี้ |
-|---|---|---|
-| **Claude Desktop** | Settings › Developer › Edit Config · <b>เพิ่ม</b> <code>"bento-scene"</code> เข้าใน <code>"mcpServers"</code> เดิม แล้วปิดเปิดโปรแกรม | `{"mcpServers": {"bento-scene": {...}}}` |
-| **Claude Code** | วางใน terminal แล้วพิมพ์ `claude` | `claude mcp add ... bento-scene -- "..." --mcp` |
-| **Codex** | <b>เพิ่ม</b>ต่อท้ายไฟล์ `~/.codex/config.toml` | `[mcp_servers.bento-scene]` `command = "..."` `args = ["--mcp"]` |
-
-<div class="cols"><div>
-
-ต่อแล้วถาม **1 คำถาม** · Scene เด้งกล่องขออนุญาต<b>ทุกครั้งที่เปิดโปรแกรม AI ใหม่</b> กด **อนุญาต** ภายใน 2 นาที
+ขั้นต่อทั้งหมดอยู่ใน <a href="v2-mvp1-ai.html#7">สไลด์ AI ของ MVP 1 หน้า 7</a> · ต่อแล้วเปิดระบบของวันนี้ ถาม **1 คำถาม**:
 
 ```text
 สรุปสถานะระบบของฉัน: มีเตือนอะไร และเหตุขัดข้องอะไรเปิดอยู่
 ```
 
 <div class="think">สำเนาของคุณต้องเปิด <b>ให้ AI อ่านระบบนี้ครั้งนี้</b> ด้วย</div>
-<div class="think">อย่าเชื่อเวลาที่ AI บอก ให้ดูเวลาบนจอ Scene (กำลังแก้ใน 0.8.4)</div>
-</div><div>
-<div class="warn"><b>Claude Desktop:</b> ห้ามวาง JSON ทับทั้งไฟล์ ไม่อย่างนั้น MCP ตัวอื่นและค่าตั้งของแอปจะหาย</div>
-<div class="warn"><b>Codex</b> ที่มากับแอป ChatGPT รุ่นใหม่ต้องใช้ <b>Scene 0.8.4 ขึ้นไป</b> (0.8.3 ต่อไม่ได้ และไม่มีอะไรเตือน) · Codex CLI รุ่นเก่าใช้ <code>codex mcp add</code> ไม่ได้ จึงให้แก้ไฟล์เป็นหลัก</div>
-<div class="warn">สิ่งที่ AI อ่านจะถูกส่งไปยังบริการนั้น (นอกประเทศ) ใช้กับระบบจำลองเท่านั้น</div>
-<div class="warn">Claude Code และ Codex สั่งเครื่องได้: เปิดจาก<b>โฟลเดอร์ว่าง</b> ใน terminal ที่<b>ไม่มี token</b> · อย่าใส่ใน <code>.mcp.json</code> ของโปรเจกต์</div>
-<div class="credit">ลองแล้ว: Claude Code และ Claude Desktop ตอบตรงกับจอ Scene ทั้งก่อนและหลังอนุญาต · Codex ยังไม่ได้ยืนยันผล · ยังไม่ได้เช็กว่าแพ็กเกจฟรีใช้ได้หรือไม่</div>
-</div></div>
+<div class="warn">สิ่งที่ AI อ่านจะถูกส่งไปยังบริการนั้น (นอกประเทศ) ใช้กับระบบจำลองเท่านั้น · Claude Code และ Codex: เปิดจาก<b>โฟลเดอร์ว่าง</b> ใน terminal ที่<b>ไม่มี token</b></div>
 
 ---
 
@@ -244,11 +222,13 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 
 # ไซต์ของฉันส่งข้อความเอง
 
-<div class="lead">ข้อความหนึ่งครั้งจากเหตุของคุณเอง ส่งถึงคนที่ต้องรู้ · เลือก LINE หรือ Telegram ตั้ง token เหมือนคาบ 5</div>
+<div class="lead">ข้อความหนึ่งครั้งจากเหตุของคุณเอง · ส่งเข้า <b>LINE จำลอง</b> ก็ผ่าน (ตั้งเหมือนคาบ 5) · LINE หรือ Telegram จริงเป็นทางเลือก</div>
 
 ---
 
 ## กติกาของไซต์ฉัน
+
+<style scoped>section{font-size:22px} pre{font-size:.66em}</style>
 
 <div class="cols"><div>
 
@@ -267,6 +247,12 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 python3 -m bento_cookbook relay --routes my-routes.yaml --dry-run
 ```
 
+```powershell
+python -m bento_cookbook relay --routes my-routes.yaml --dry-run
+```
+
+<div class="tip">ไฟล์ความลับ webhook และ <code>BENTO_WEBHOOK_SECRET_FILE</code> ตั้งเหมือนคาบ 5</div>
+
 </div><div>
 
 ```text
@@ -274,7 +260,7 @@ python3 -m bento_cookbook relay --routes my-routes.yaml --dry-run
 ไซต์ของฉัน: มีเตือน rm312 ระดับ medium
 ```
 
-<div class="credit">ข้อความจากการซ้อมกับ Telegram จำลอง · ฝั่ง LINE ลองเฉพาะ <code>rm312</code> ด้วย webhook จำลอง</div>
+<div class="credit">ข้อความจากการซ้อมกับ Telegram และ LINE จำลอง</div>
 <div class="think"><b>งาน:</b> เพิ่ม <code>asset:</code> ให้เหลือเฉพาะเตือนที่คนรับอยากรู้ และเขียนข้อความเป็นคำของคนใช้ ไม่ใช่รหัส</div>
 </div></div>
 
@@ -286,8 +272,8 @@ python3 -m bento_cookbook relay --routes my-routes.yaml --dry-run
 2. เติม README ให้ครบทุกหัวข้อ พร้อม `scene.json` และ `routes.yaml`
 3. ซ้อม `--dry-run` ก่อน แล้วส่งจริง
 
-<div class="goal">คาบ 15: กดเหตุของคุณสด โทรศัพท์ได้ข้อความจริง <b>1 ครั้ง</b> และบอกได้ว่าใครต้องทำอะไรต่อ</div>
-<div class="warn">ห้ามใส่ชื่อคนจริง ห้องของคนจริง หรือ token ลงในสูตร · เลิกคาบ: ถอน token ของบอตและ LINE</div>
+<div class="goal">คาบ 15: กดเหตุของคุณสด LINE จำลอง (หรือโทรศัพท์) ได้ข้อความ <b>1 ครั้ง</b> และบอกได้ว่าใครต้องทำอะไรต่อ</div>
+<div class="warn">ห้ามใส่ชื่อคนจริง ห้องของคนจริง หรือ token ลงในสูตร · เลิกคาบ: ถ้าใช้ token จริง ถอน token ของบอตและ LINE</div>
 
 ---
 
@@ -298,6 +284,10 @@ python3 -m bento_cookbook relay --routes my-routes.yaml --dry-run
 ```bash
 # โฟลเดอร์ cookbook-kit
 python3 -m bento_cookbook dashboard
+```
+
+```powershell
+python -m bento_cookbook dashboard
 ```
 
 1. เปิด `http://127.0.0.1:8088/` บนเครื่องนี้

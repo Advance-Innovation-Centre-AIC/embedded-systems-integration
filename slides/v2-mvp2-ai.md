@@ -16,7 +16,7 @@ section img { max-width: 100%; height: auto; }
 section svg { max-height: 330px; width: 100%; }
 section table { font-size: .78em; }
 section pre { font-size: .70em; line-height: 1.32; background:#0d1117; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:12px 16px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
-section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787}
+section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787} section pre .hljs-variable,section pre .hljs-template-variable{color:#ffa657} section pre .hljs-subst,section pre .hljs-params,section pre .hljs-operator,section pre .hljs-punctuation,section pre .hljs-property{color:#e6edf3} section pre .hljs-type,section pre .hljs-symbol,section pre .hljs-regexp{color:#79c0ff}
 section blockquote { margin: .25em 0; font-size: .92em; }
 section p > img + img { margin-left: 10px; }
 section { overflow-y: auto; overflow-x: hidden; }
@@ -161,6 +161,8 @@ section .phone { display: none; }
 
 <div class="lead">ใช้ AI agent ตัวเดิมจากคาบ 4 · วันนี้ฝึกเรื่องเดียว: <b>เชื่อเฉพาะสิ่งที่ Scene มีข้อมูลจริง</b></div>
 
+<div class="tip">ใช้ <b>Codex</b> ต่อผ่าน MCP ต้องใช้ Scene <b>0.8.4</b> ขึ้นไป</div>
+
 ---
 
 ## ต่อใหม่ แล้วถาม
@@ -176,6 +178,8 @@ section .phone { display: none; }
 ```bash
 python3 local_agent.py --chat
 ```
+
+<div class="tip">Windows: <code>python local_agent.py --chat</code></div>
 
 ```text
 ตอนนี้มีเตือนอะไรในบ้านพัก และอยู่ห้องไหน
@@ -204,40 +208,16 @@ AI: มีเตือนดังนี้:
 
 ---
 
-<style scoped>
-section { font-size: 21px; }
-section table { font-size: 18px; }
-section th, section td { padding: 3px 10px; }
-section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
-</style>
-
 ## ทางเลือก: ต่อ AI ตัวอื่นผ่าน MCP (ต้องมีบัญชีของบริการนั้น)
 
-**Scene** › **ตั้งค่า** › **AI และ API** › **ผู้ช่วย AI** › กลุ่ม **ต่อ AI กับ Scene** › กดปุ่ม **คัดลอก** ของโปรแกรมคุณ <b>ไม่พิมพ์เอง</b>
-
-| โปรแกรม | วางที่ไหน | ข้อความที่คัดลอกได้หน้าตาแบบนี้ |
-|---|---|---|
-| **Claude Desktop** | Settings › Developer › Edit Config · <b>เพิ่ม</b> <code>"bento-scene"</code> เข้าใน <code>"mcpServers"</code> เดิม แล้วปิดเปิดโปรแกรม | `{"mcpServers": {"bento-scene": {...}}}` |
-| **Claude Code** | วางใน terminal แล้วพิมพ์ `claude` | `claude mcp add ... bento-scene -- "..." --mcp` |
-| **Codex** | <b>เพิ่ม</b>ต่อท้ายไฟล์ `~/.codex/config.toml` | `[mcp_servers.bento-scene]` `command = "..."` `args = ["--mcp"]` |
-
-<div class="cols"><div>
-
-ต่อแล้วถาม **1 คำถาม** · Scene เด้งกล่องขออนุญาต<b>ทุกครั้งที่เปิดโปรแกรม AI ใหม่</b> กด **อนุญาต** ภายใน 2 นาที
+ขั้นต่อทั้งหมดอยู่ใน <a href="v2-mvp1-ai.html#7">สไลด์ AI ของ MVP 1 หน้า 7</a> · ต่อแล้วเปิดระบบของวันนี้ ถาม **1 คำถาม**:
 
 ```text
 ตอนนี้มีเตือนอะไรในบ้านพัก และอยู่ห้องไหน
 ```
 
 <div class="think">ระบบนี้มีข้อมูลคน ต้องเปิด <b>ให้ AI อ่านระบบนี้ครั้งนี้</b> ด้วย</div>
-<div class="think">อย่าเชื่อเวลาที่ AI บอก ให้ดูเวลาบนจอ Scene (กำลังแก้ใน 0.8.4)</div>
-</div><div>
-<div class="warn"><b>Claude Desktop:</b> ห้ามวาง JSON ทับทั้งไฟล์ ไม่อย่างนั้น MCP ตัวอื่นและค่าตั้งของแอปจะหาย</div>
-<div class="warn"><b>Codex</b> ที่มากับแอป ChatGPT รุ่นใหม่ต้องใช้ <b>Scene 0.8.4 ขึ้นไป</b> (0.8.3 ต่อไม่ได้ และไม่มีอะไรเตือน) · Codex CLI รุ่นเก่าใช้ <code>codex mcp add</code> ไม่ได้ จึงให้แก้ไฟล์เป็นหลัก</div>
-<div class="warn">สิ่งที่ AI อ่านจะถูกส่งไปยังบริการนั้น (นอกประเทศ) ใช้กับระบบจำลองเท่านั้น</div>
-<div class="warn">Claude Code และ Codex สั่งเครื่องได้: เปิดจาก<b>โฟลเดอร์ว่าง</b> ใน terminal ที่<b>ไม่มี token</b> · อย่าใส่ใน <code>.mcp.json</code> ของโปรเจกต์</div>
-<div class="credit">ลองแล้ว: Claude Code และ Claude Desktop ตอบตรงกับจอ Scene ทั้งก่อนและหลังอนุญาต · Codex ยังไม่ได้ยืนยันผล · ยังไม่ได้เช็กว่าแพ็กเกจฟรีใช้ได้หรือไม่</div>
-</div></div>
+<div class="warn">สิ่งที่ AI อ่านจะถูกส่งไปยังบริการนั้น (นอกประเทศ) ใช้กับระบบจำลองเท่านั้น · Claude Code และ Codex: เปิดจาก<b>โฟลเดอร์ว่าง</b> ใน terminal ที่<b>ไม่มี token</b></div>
 
 ---
 
@@ -249,26 +229,43 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 
 # เชือกห้องน้ำถูกดึง ส่ง LINE หาคนเวร
 
-<div class="lead">สูตร <code>r8-pull-cord</code> ใน cookbook-kit · ไม่ต้องเขียนโค้ด · ถ้าไม่มี LINE Official Account ใช้ Telegram เหมือนคาบ 5</div>
+<div class="lead">สูตร <code>r8-pull-cord</code> ใน cookbook-kit · ไม่ต้องเขียนโค้ด · ส่งเข้า <b>LINE จำลอง</b> ก็ผ่าน · LINE หรือ Telegram จริงเป็นทางเลือก</div>
 
 ---
 
-## กุญแจของ LINE อยู่ใน terminal เท่านั้น
+## ทางผ่าน: LINE จำลองบนโน้ตบุ๊ก (เหมือนคาบ 5)
+
+<style scoped>pre{font-size:.56em}</style>
 
 <div class="cols"><div>
 
-1. สร้าง **LINE Official Account** และ **Messaging API channel** (ตามหน้าเว็บของ LINE) · เพิ่มบัญชีนั้นเป็นเพื่อน
-2. terminal ที่โฟลเดอร์ **cookbook-kit**
+**หน้าต่าง LINE จำลอง** (โฟลเดอร์ cookbook-kit)
 
 ```bash
-read -s LINE_CHANNEL_TOKEN; export LINE_CHANNEL_TOKEN
-export LINE_TO=<Your user ID ใน LINE Developers>
+python3 -m tests.fakes.fake_line --token any
 ```
 
+```powershell
+python -m tests.fakes.fake_line --token any
+```
+
+<div class="see"><b>ควรเห็น</b> <code>fake LINE on http://127.0.0.1:&lt;พอร์ต&gt;</code> จดเลขพอร์ตไว้ ปล่อยหน้าต่างเปิด</div>
 </div><div>
-<div class="warn">ห้ามวาง token ในไฟล์ แชต หรือภาพหน้าจอ · terminal นี้ห้ามรัน AI agent · เลิกคาบกด <b>reissue</b> token</div>
-<div class="tip">ข้อความที่ส่งแต่ละครั้งนับโควตาของบัญชี ส่งเข้ากลุ่มนับตามจำนวนคน</div>
-<div class="credit">ขั้นตอนบนเว็บ LINE ยังไม่ได้ลองตอนซ้อม</div>
+
+**หน้าต่าง relay** (โฟลเดอร์ cookbook-kit) ใส่ค่าจำลอง
+
+```bash
+export LINE_CHANNEL_TOKEN=any LINE_TO=test
+export LINE_API_BASE=http://127.0.0.1:<พอร์ต>
+```
+
+```powershell
+$env:LINE_CHANNEL_TOKEN="any"; $env:LINE_TO="test"
+$env:LINE_API_BASE="http://127.0.0.1:<พอร์ต>"
+```
+
+<div class="tip"><b>ส่งจริง (ไม่บังคับ):</b> ตั้ง token ตาม <a href="v2-mvp1-ai.html">สไลด์ AI ของ MVP 1</a> ทาง ก หรือ ข · พร้อมรูป: <code>cookbook-kit/docs/line-setup/README_th.md</code>, <code>docs/telegram-setup/README_th.md</code></div>
+<div class="warn">token จริงอยู่ใน terminal นี้เท่านั้น ห้ามวางในไฟล์ แชต ภาพหน้าจอ · terminal นี้ห้ามรัน AI agent</div>
 </div></div>
 
 ---
@@ -283,8 +280,8 @@ export LINE_TO=<Your user ID ใน LINE Developers>
   send: line
   to: env:LINE_TO
   text:
-    th: "สายดึงห้องน้ำ 107 ยังไม่มีคนตอบ โปรดไปดู"
-    en: "Bathroom 107 pull cord not answered, please check"
+    th: "สายดึงห้องน้ำ 107 ถูกดึง โปรดไปดู"
+    en: "Bathroom 107 pull cord pulled, please check"
 ```
 
 <div class="cols"><div>
@@ -293,11 +290,13 @@ export LINE_TO=<Your user ID ใน LINE Developers>
 <div class="think"><b>คิด 2:</b> เตือนเชือกไม่มีระดับความสำคัญ relay นับเป็น <code>medium</code> · ถ้าเขียนแค่ <code>[high]</code> จะเกิดอะไร</div>
 </div></div>
 <div class="warn">ข้อความบอกแค่ <b>ห้องและเหตุการณ์</b> ห้ามใส่ชื่อคนหรืออาการ</div>
-<div class="tip"><b>ใช้ Telegram:</b> เปลี่ยนเป็น <code>send: telegram</code> ลบบรรทัด <code>to:</code> และตั้ง token ตามคาบ 5</div>
+<div class="tip"><b>ใช้ Telegram:</b> เปลี่ยนเป็น <code>send: telegram</code> ลบบรรทัด <code>to:</code> และตั้ง token ตามคาบ 5 (ของจริงเท่านั้น)</div>
 
 ---
 
 ## ต่อ webhook แล้วลองแบบไม่ส่งจริงก่อน
+
+<style scoped>section{font-size:22px} pre{font-size:.62em}</style>
 
 1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด
 2. **Webhooks** › เพิ่ม **alarm** › เลือกอุปกรณ์ `pc07` › `http://127.0.0.1:8765/hook` › **อนุญาต http ไปยังเครื่องนี้** › **บันทึกความลับ** นอกโฟลเดอร์ kit
@@ -305,6 +304,11 @@ export LINE_TO=<Your user ID ใน LINE Developers>
 ```bash
 export BENTO_WEBHOOK_SECRET_FILE=~/.config/bento-scene/webhook-secret
 python3 -m bento_cookbook relay --routes recipes/nursing-home/r8-pull-cord/routes.yaml --dry-run
+```
+
+```powershell
+$env:BENTO_WEBHOOK_SECRET_FILE="$env:APPDATA\bento-scene\webhook-secret"
+python -m bento_cookbook relay --routes recipes/nursing-home/r8-pull-cord/routes.yaml --dry-run
 ```
 
 3. **รีเซ็ตระบบ** › ดึงเชือก 107 › เห็นข้อความที่จะส่ง › รันใหม่ไม่ใส่ `--dry-run` › ดึงอีกครั้ง
@@ -316,16 +320,15 @@ python3 -m bento_cookbook relay --routes recipes/nursing-home/r8-pull-cord/route
 <div class="cols"><div>
 
 ```text
-สายดึงห้องน้ำ 107 ยังไม่มีคนตอบ โปรดไปดู
-Bathroom 107 pull cord not answered, please check
+สายดึงห้องน้ำ 107 ถูกดึง โปรดไปดู
+Bathroom 107 pull cord pulled, please check
 ```
 
-<div class="credit">ข้อความจากการซ้อมกับ LINE จำลอง ยังไม่ได้ลองกับ LINE จริง</div>
-<div class="goal">โทรศัพท์ได้ข้อความ <b>1 ครั้ง</b> บอกห้องและเหตุการณ์ · อธิบายได้ว่าตัวกรอง <code>priority</code> ทำงานอย่างไร</div>
+<div class="credit">ข้อความจากการซ้อมกับ LINE จำลอง</div>
+<div class="goal">LINE จำลอง (หรือโทรศัพท์) ได้ข้อความ <b>1 ครั้ง</b> บอกห้องและเหตุการณ์ · อธิบายได้ว่าตัวกรอง <code>priority</code> ทำงานอย่างไร</div>
 </div><div>
-<div class="tip"><b>ห้องไม่มีเน็ต:</b> <code>python3 -m tests.fakes.fake_line --token any</code> แล้ว <code>export LINE_CHANNEL_TOKEN=any LINE_TO=test LINE_API_BASE=http://127.0.0.1:&lt;พอร์ตที่พิมพ์&gt;</code></div>
 <div class="think"><b>คิดต่อ:</b> ส่งครั้งเดียวพอไหม ถ้าไม่มีใครรับทราบใน 3 นาที ต้องทำอย่างไร (ต้องใช้สคริปต์ระดับ 2)</div>
-<div class="tip">เลิกคาบ: ปิด relay · ปิด API ในเครื่อง · reissue token</div>
+<div class="tip">เลิกคาบ: ปิด relay · ปิด API ในเครื่อง · ถ้าใช้ token จริง reissue หรือ <code>/revoke</code></div>
 </div></div>
 
 ---
@@ -337,6 +340,10 @@ Bathroom 107 pull cord not answered, please check
 ```bash
 # โฟลเดอร์ cookbook-kit
 python3 -m bento_cookbook dashboard
+```
+
+```powershell
+python -m bento_cookbook dashboard
 ```
 
 1. เปิด `http://127.0.0.1:8088/` บนเครื่องนี้

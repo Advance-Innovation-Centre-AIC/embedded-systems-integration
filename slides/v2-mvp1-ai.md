@@ -16,7 +16,7 @@ section img { max-width: 100%; height: auto; }
 section svg { max-height: 330px; width: 100%; }
 section table { font-size: .78em; }
 section pre { font-size: .70em; line-height: 1.32; background:#0d1117; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:12px 16px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
-section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787}
+section pre code { white-space: pre-wrap; background:transparent; color:inherit; } section pre .hljs-comment{color:#8b949e;font-style:italic} section pre .hljs-keyword,section pre .hljs-built_in,section pre .hljs-literal{color:#ff7b72} section pre .hljs-string{color:#a5d6ff} section pre .hljs-number{color:#79c0ff} section pre .hljs-title,section pre .hljs-title.function_,section pre .hljs-section{color:#d2a8ff} section pre .hljs-meta{color:#ffa657} section pre .hljs-attr,section pre .hljs-attribute,section pre .hljs-name{color:#7ee787} section pre .hljs-variable,section pre .hljs-template-variable{color:#ffa657} section pre .hljs-subst,section pre .hljs-params,section pre .hljs-operator,section pre .hljs-punctuation,section pre .hljs-property{color:#e6edf3} section pre .hljs-type,section pre .hljs-symbol,section pre .hljs-regexp{color:#79c0ff}
 section blockquote { margin: .25em 0; font-size: .92em; }
 section p > img + img { margin-left: 10px; }
 section { overflow-y: auto; overflow-x: hidden; }
@@ -161,34 +161,57 @@ section .phone { display: none; }
 
 <div class="lead">ต่อ AI ที่รันบนโน้ตบุ๊กของคุณเอง แล้วถามว่า "ตอนนี้ร้านมีอะไรผิดปกติ" · ไม่ต้องมีบัญชีหรือคีย์ · AI อ่านได้อย่างเดียว สั่งอุปกรณ์ไม่ได้</div>
 
+<div class="tip">ใช้ <b>Codex</b> ต่อผ่าน MCP ต้องใช้ Scene <b>0.8.4</b> ขึ้นไป</div>
+
 ---
 
-## เตรียมเครื่อง (ดาวน์โหลดโมเดลมาจากบ้าน ราว 2.5 GB · RAM ว่างราว 4 GB)
+## เตรียมเครื่อง (ทำจากบ้าน: โมเดลราว 2.5 GB · RAM ว่างราว 4 GB)
+
+<style scoped>pre{font-size:.56em} .tip,.warn,.think{font-size:.78em;margin:4px 0}</style>
 
 <div class="cols"><div>
 
+**macOS / Linux**
+
 ```bash
-# เปิด Ollama ไว้ในหน้าต่างหนึ่ง
+# หน้าต่างที่ 1
 OLLAMA_CONTEXT_LENGTH=8192 ollama serve
 ```
 
 ```bash
-# อีกหน้าต่าง: โฟลเดอร์ cookbook-kit
+# หน้าต่างที่ 2: โฟลเดอร์ cookbook-kit
 ollama pull qwen3:4b-instruct
 cd apps/local-ai-agent
 export LLM_URL="http://127.0.0.1:11434/v1/chat/completions"
 export LLM_MODEL="qwen3:4b-instruct"
-export LLM_TIMEOUT=900   # รอคำตอบได้นานสุด 900 วินาที
+export LLM_TIMEOUT=900
 python3 local_agent.py --check
 ```
 
 </div><div>
-<div class="goal"><b>ควรเห็น:</b> <code>model says:</code> ตามด้วยคำตอบสั้นๆ</div>
-<div class="think">ขึ้นว่าพอร์ตถูกใช้แล้ว (address already in use): แอป Ollama เปิดอยู่ ให้ปิดแอปก่อน แล้วรันบรรทัดแรกใหม่</div>
-<div class="think">ใช้ llama.cpp แทน Ollama ก็ได้ ดูคำสั่งใน <code>apps/local-ai-agent/README.md</code></div>
-<div class="warn">ต้องใช้ <code>qwen3:4b-instruct</code> · <code>qwen3:4b</code> เฉยๆ เป็นรุ่นคิดก่อนตอบ ช้ากว่า · โมเดลเล็ก <code>qwen2.5:1.5b</code> ลองแล้วตอบผิด อย่าใช้แทน</div>
-<div class="think">Windows: ใช้ <code>python</code> และ <code>$env:LLM_URL="..."</code></div>
+
+**Windows (PowerShell)**
+
+```powershell
+# หน้าต่างที่ 1
+$env:OLLAMA_CONTEXT_LENGTH="8192"; ollama serve
+```
+
+```powershell
+# หน้าต่างที่ 2: โฟลเดอร์ cookbook-kit
+ollama pull qwen3:4b-instruct
+cd apps\local-ai-agent
+$env:LLM_URL="http://127.0.0.1:11434/v1/chat/completions"
+$env:LLM_MODEL="qwen3:4b-instruct"
+$env:LLM_TIMEOUT="900"
+python local_agent.py --check
+```
+
 </div></div>
+
+<div class="goal"><b>ควรเห็น:</b> <code>model says:</code> ตามด้วยคำตอบสั้นๆ · โฟลเดอร์ <b>cookbook-kit</b> อยู่ใน <b>BENTO Documents</b> ที่ได้รับแจก</div>
+<div class="think">address already in use: แอป Ollama เปิดอยู่ ปิดแอปก่อน แล้วรันหน้าต่างที่ 1 ใหม่ · ใช้ llama.cpp แทนได้ (<code>apps/local-ai-agent/README.md</code>)</div>
+<div class="warn">ต้องใช้ <code>qwen3:4b-instruct</code> · <code>qwen3:4b</code> เฉยๆ ช้ากว่า · โมเดลเล็ก <code>qwen2.5:1.5b</code> ตอบผิด อย่าใช้แทน</div>
 
 ---
 
@@ -204,6 +227,8 @@ python3 local_agent.py --check
 ```bash
 python3 local_agent.py --chat
 ```
+
+<div class="tip">Windows: <code>python local_agent.py --chat</code></div>
 
 ```text
 ตอนนี้ร้านกาแฟมีเหตุขัดข้องอะไรเปิดอยู่ และมีเตือนอะไรค้างอยู่
@@ -297,7 +322,7 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 <div class="warn"><b>Codex</b> ที่มากับแอป ChatGPT รุ่นใหม่ต้องใช้ <b>Scene 0.8.4 ขึ้นไป</b> (0.8.3 ต่อไม่ได้ และไม่มีอะไรเตือน) · Codex CLI รุ่นเก่าใช้ <code>codex mcp add</code> ไม่ได้ จึงให้แก้ไฟล์เป็นหลัก</div>
 <div class="warn">สิ่งที่ AI อ่านจะถูกส่งไปยังบริการนั้น (นอกประเทศ) ใช้กับระบบจำลองเท่านั้น</div>
 <div class="warn">Claude Code และ Codex สั่งเครื่องได้: เปิดจาก<b>โฟลเดอร์ว่าง</b> ใน terminal ที่<b>ไม่มี token</b> · อย่าใส่ใน <code>.mcp.json</code> ของโปรเจกต์</div>
-<div class="credit">ลองแล้ว: Claude Code และ Claude Desktop ตอบตรงกับจอ Scene ทั้งก่อนและหลังอนุญาต · Codex ยังไม่ได้ยืนยันผล · ยังไม่ได้เช็กว่าแพ็กเกจฟรีใช้ได้หรือไม่</div>
+<div class="credit">ลองแล้ว: Claude Code และ Claude Desktop ตอบตรงกับจอ Scene ทั้งก่อนและหลังอนุญาต</div>
 </div></div>
 
 ---
@@ -310,11 +335,47 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 
 # ร้านกาแฟส่งข้อความหาเจ้าของร้านเอง
 
-<div class="lead">กระดาษใบเสร็จหมด › Scene ส่ง webhook › โปรแกรม relay บนโน้ตบุ๊ก › ข้อความเข้า <b>LINE</b> หรือ <b>Telegram</b> (เลือกทางเดียว) · ไม่ต้องเขียนโค้ด แก้แค่ <code>routes.yaml</code></div>
+<div class="lead">ประตูตู้แช่นมเปิดค้าง › Scene ส่ง webhook › โปรแกรม relay บนโน้ตบุ๊ก › ข้อความเข้า <b>LINE จำลอง</b> (ผ่านได้เลย) · LINE หรือ Telegram จริงเป็นทางเลือก · ไม่ต้องเขียนโค้ด แก้แค่ <code>routes.yaml</code></div>
 
 ---
 
-## ทาง ก · LINE: เก็บ token ไว้ใน terminal เท่านั้น
+## ทางผ่าน: LINE จำลองบนโน้ตบุ๊ก (ไม่ต้องมีบัญชี)
+
+<style scoped>pre{font-size:.56em}</style>
+
+<div class="cols"><div>
+
+**หน้าต่าง LINE จำลอง** (โฟลเดอร์ cookbook-kit)
+
+```bash
+python3 -m tests.fakes.fake_line --token any
+```
+
+```powershell
+python -m tests.fakes.fake_line --token any
+```
+
+<div class="see"><b>ควรเห็น</b> <code>fake LINE on http://127.0.0.1:&lt;พอร์ต&gt;</code> จดเลขพอร์ตไว้ ปล่อยหน้าต่างเปิด</div>
+</div><div>
+
+**หน้าต่าง relay** (โฟลเดอร์ cookbook-kit) ใส่ค่าจำลอง
+
+```bash
+export LINE_CHANNEL_TOKEN=any LINE_TO=test
+export LINE_API_BASE=http://127.0.0.1:<พอร์ต>
+```
+
+```powershell
+$env:LINE_CHANNEL_TOKEN="any"; $env:LINE_TO="test"
+$env:LINE_API_BASE="http://127.0.0.1:<พอร์ต>"
+```
+
+<div class="tip">โทเคนอ่านของ Scene บันทึกครั้งเดียวที่ <code>~/.config/bento-scene/token</code> (Windows <code>%APPDATA%\bento-scene\token</code>) ใช้ต่อได้ทุก MVP</div>
+</div></div>
+
+---
+
+## ทาง ก (ไม่บังคับ) · LINE จริง: เก็บ token ไว้ใน terminal เท่านั้น
 
 <div class="cols"><div>
 
@@ -323,20 +384,28 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 
 ```bash
 read -s LINE_CHANNEL_TOKEN; export LINE_CHANNEL_TOKEN
-export LINE_TO=<Your user ID ใน LINE Developers>
+read -s LINE_TO; export LINE_TO
+unset LINE_API_BASE
 ```
 
-<div class="tip"><b>ยังไม่มีบัญชี LINE OA:</b> ซ้อมกับ LINE จำลองในอีกหน้าต่าง <code>python3 -m tests.fakes.fake_line --token any</code> แล้ว <code>export LINE_CHANNEL_TOKEN=any LINE_TO=test LINE_API_BASE=http://127.0.0.1:&lt;พอร์ตที่พิมพ์&gt;</code></div>
+```powershell
+function ask($p) { [System.Net.NetworkCredential]::new('',
+  (Read-Host -AsSecureString $p)).Password }
+$env:LINE_CHANNEL_TOKEN = ask "LINE token"
+$env:LINE_TO = ask "Your user ID"
+Remove-Item Env:LINE_API_BASE -ErrorAction SilentlyContinue
+```
+
+<div class="tip">ขั้นตอนบนเว็บ LINE พร้อมรูป: <code>cookbook-kit/docs/line-setup/README_th.md</code></div>
 </div><div>
 <div class="warn"><b>ห้าม</b>วาง token ในโค้ด แชต ไฟล์ หรือภาพหน้าจอ · terminal นี้<b>ห้ามใช้รัน AI agent</b></div>
 <div class="tip">เลิกคาบ: กด <b>reissue</b> token · ข้อความที่ส่งนับโควตาของบัญชี</div>
 <div class="think">ใช้ Messaging API (LINE Notify ปิดบริการแล้ว)</div>
-<div class="credit">ขั้นตอนบนเว็บ LINE ยังไม่ได้ลองตอนซ้อม</div>
 </div></div>
 
 ---
 
-## ทาง ข · Telegram: สร้างบอต และเก็บ token ไว้ใน terminal
+## ทาง ข (ไม่บังคับ) · Telegram จริง: สร้างบอต เก็บ token ไว้ใน terminal
 
 <div class="cols"><div>
 
@@ -347,6 +416,12 @@ export LINE_TO=<Your user ID ใน LINE Developers>
 read -s TELEGRAM_BOT_TOKEN; export TELEGRAM_BOT_TOKEN
 ```
 
+```powershell
+function ask($p) { [System.Net.NetworkCredential]::new('',
+  (Read-Host -AsSecureString $p)).Password }
+$env:TELEGRAM_BOT_TOKEN = ask "Telegram token"
+```
+
 3. ทักบอตของคุณ 1 ข้อความ แล้วรัน
 
 ```bash
@@ -354,10 +429,15 @@ python3 tools/whoami_telegram.py
 export TELEGRAM_CHAT_ID=<เลขที่โปรแกรมบอก>
 ```
 
+```powershell
+python tools/whoami_telegram.py
+$env:TELEGRAM_CHAT_ID = "<เลขที่โปรแกรมบอก>"
+```
+
 </div><div>
 <div class="warn"><b>ห้าม</b>วาง token ในโค้ด แชต หรือไฟล์ในโฟลเดอร์ · <b>ห้าม</b>ถ่ายภาพหน้าแชต BotFather</div>
 <div class="warn">terminal ที่ถือ token <b>ห้ามใช้รัน AI agent</b> ให้แยกคนละหน้าต่าง</div>
-<div class="tip">เลิกคาบ: BotFather › <code>/revoke</code></div>
+<div class="tip">เลิกคาบ: BotFather › <code>/revoke</code> · พร้อมรูป: <code>cookbook-kit/docs/telegram-setup/README_th.md</code></div>
 </div></div>
 
 ---
@@ -371,13 +451,13 @@ export TELEGRAM_CHAT_ID=<เลขที่โปรแกรมบอก>
 ```yaml
 - when:
     type: alarm
-    asset: counter
+    asset: dr1
     priority: [high, medium]
   send: line
   to: env:LINE_TO
   text:
-    th: "ร้านกาแฟ: เคาน์เตอร์มีเตือน ({asset}) ระดับ {priority}"
-    en: "Cafe: counter alarm ({asset}), priority {priority}"
+    th: "ร้านกาแฟ: ประตูตู้แช่นมเปิดค้าง ({asset}) ระดับ {priority}"
+    en: "Cafe: milk chiller door open ({asset}), priority {priority}"
 ```
 
 </div><div>
@@ -387,12 +467,12 @@ export TELEGRAM_CHAT_ID=<เลขที่โปรแกรมบอก>
 ```yaml
 - when:
     type: alarm
-    asset: counter
+    asset: dr1
     priority: [high, medium]
   send: telegram
   text:
-    th: "ร้านกาแฟ: เคาน์เตอร์มีเตือน ({asset}) ระดับ {priority}"
-    en: "Cafe: counter alarm ({asset}), priority {priority}"
+    th: "ร้านกาแฟ: ประตูตู้แช่นมเปิดค้าง ({asset}) ระดับ {priority}"
+    en: "Cafe: milk chiller door open ({asset}), priority {priority}"
 ```
 
 </div></div>
@@ -400,7 +480,7 @@ export TELEGRAM_CHAT_ID=<เลขที่โปรแกรมบอก>
 <div class="cols"><div>
 <div class="think"><b>when</b> เตือนแบบไหนจึงส่ง · <b>send</b> ส่งทางไหน · <b>text</b> ข้อความที่คนอ่าน</div>
 </div><div>
-<div class="think"><b>คิด:</b> กระดาษหมดครั้งเดียว มีเตือน 3 รายการ (เคาน์เตอร์ เครื่องพิมพ์ จอคิว) ทำไมเราเลือกส่งเฉพาะ <code>counter</code></div>
+<div class="think"><b>คิด:</b> ทำไมเราส่งเฉพาะเตือนของ <code>dr1</code> (ประตูตู้แช่นม) ไม่ส่งทุกเตือนในร้าน</div>
 </div></div>
 
 ---
@@ -416,36 +496,41 @@ export BENTO_WEBHOOK_SECRET_FILE=~/.config/bento-scene/webhook-secret
 python3 -m bento_cookbook relay --routes my-routes.yaml --dry-run
 ```
 
-4. **รีเซ็ตระบบ** › กด **กระดาษใบเสร็จหมด** › ควรเห็นข้อความที่<i>จะ</i>ส่ง (token ไม่ถูกพิมพ์ออกมา)
+```powershell
+$env:BENTO_WEBHOOK_SECRET_FILE="$env:APPDATA\bento-scene\webhook-secret"
+python -m bento_cookbook relay --routes my-routes.yaml --dry-run
+```
+
+4. **รีเซ็ตระบบ** › กด **ลืมปิดประตูตู้แช่นมใต้บาร์** › ควรเห็นข้อความที่<i>จะ</i>ส่ง (token ไม่ถูกพิมพ์ออกมา)
 
 ```text
 line would send:                      (Telegram ขึ้น telegram would send:)
    POST .../v2/bot/message/push
    Authorization: Bearer <LINE_CHANNEL_TOKEN>
-   {"to": "<LINE_TO>", "messages": [{"type": "text", "text": "ร้านกาแฟ: ..."}]}
+   {"to": "<LINE_TO>", "messages": [{"type": "text", "text": "ร้านกาแฟ: ประตู..."}]}
 route 1 -> line: ok
 ```
 
 ---
 
-## ส่งจริง
+## ส่ง: ดูข้อความที่ปลายทาง
 
 <div class="cols"><div>
 
 1. หยุด relay (Ctrl+C) แล้วรันใหม่ **ไม่ใส่** `--dry-run`
-2. **รีเซ็ตระบบ** › กด **กระดาษใบเสร็จหมด**
-3. ดูมือถือ
+2. **รีเซ็ตระบบ** › กด **ลืมปิดประตูตู้แช่นมใต้บาร์**
+3. ดูหน้าต่าง LINE จำลอง (หรือมือถือ ถ้าใช้ของจริง)
 
 ```text
-ร้านกาแฟ: เคาน์เตอร์มีเตือน (counter) ระดับ medium
-Cafe: counter alarm (counter), priority medium
+received: ร้านกาแฟ: ประตูตู้แช่นมเปิดค้าง (dr1) ระดับ medium
+Cafe: milk chiller door open (dr1), priority medium
 ```
 
-<div class="credit">ข้อความจากการซ้อมกับปลายทางจำลอง ยังไม่ได้ลองกับ LINE หรือ Telegram จริง · ฝั่ง LINE ทดสอบด้วย webhook จำลอง ยังไม่ได้ต่อจาก Scene</div>
+<div class="credit">ข้อความจากการซ้อมกับ LINE จำลอง (Scene 0.8.3)</div>
 
 </div><div>
 <div class="goal"><b>ผ่านเมื่อ:</b> ได้ข้อความ <b>1 ครั้ง</b> และอธิบายได้ว่าเตือนชิ้นเดิมภายใน 30 วินาทีทำไมไม่ส่งซ้ำ</div>
-<div class="tip">ห้องไม่มีเน็ต: ส่งงานด้วยผลของ <code>--dry-run</code></div>
+<div class="tip">LINE จำลองไม่ต้องมีเน็ต · ถ้าใช้ไม่ได้ ส่งผลของ <code>--dry-run</code></div>
 <div class="tip">เลิกคาบ: ปิด relay · ปิด <b>API ในเครื่อง</b> · reissue token (LINE) หรือ <code>/revoke</code> บอต</div>
 </div></div>
 
@@ -458,6 +543,10 @@ Cafe: counter alarm (counter), priority medium
 ```bash
 # โฟลเดอร์ cookbook-kit
 python3 -m bento_cookbook dashboard
+```
+
+```powershell
+python -m bento_cookbook dashboard
 ```
 
 1. เปิด `http://127.0.0.1:8088/` บนเครื่องนี้
