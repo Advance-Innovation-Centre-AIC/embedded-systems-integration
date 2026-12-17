@@ -3,7 +3,7 @@ marp: true
 theme: default
 paginate: true
 header: "[หน้าหลักคอร์ส](../index.html#s10)"
-title: "MVP 3 เครื่องจักรโรงงาน · AI agent และข้อความจาก Scene · Embedded Systems Integration"
+title: "MVP 3 เครื่องจักรโรงงาน · AI อ่าน Scene และส่งข้อความเตือน · Embedded Systems Integration"
 ---
 
 <style>
