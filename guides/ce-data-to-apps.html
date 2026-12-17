@@ -28,9 +28,11 @@ h1{font-size:1.5rem;line-height:1.4}h2{margin-top:2.5rem;border-bottom:2px solid
 <h2 id="s1">ก่อนเริ่ม: เตรียมเครื่อง (ไม่อยู่ในวิดีโอนี้ ถ้าทำตามวิดีโอติดตั้งครบแล้ว ช่องเหล่านี้รันซ้ำได้ไม่เสียหาย)</h2>
 <p class="note">CE ต้องมีแพ็กเกจ acl (คำสั่ง setfacl) ถ้าไม่มี บริการ tesa-apisix จะ restart วน (Permission denied)</p>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>sudo apt-get install -y acl</code></pre></div>
-<p class="note">ถ้าติดตั้ง CE ไปแล้วโดยไม่มี acl หรือ tesa-apisix restart วน: ให้สิทธิ์ผู้ใช้ 636 แล้วเริ่มบริการใหม่</p>
+<p class="note">ตรวจก่อน: บรรทัด Summary ได้ 12 up, 0 down ให้ข้ามไปส่วนที่ 1</p>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; make health</code></pre></div>
+<p class="note">ถ้า apisix ขึ้น DOWN: ให้สิทธิ์ผู้ใช้ 636 แล้วเริ่มบริการใหม่ (อาจมีข้อความ ps: not found หลายบรรทัด ให้รอจนขึ้น gateway ready)</p>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; setfacl -m u:636:rw config/apisix/config.yaml &amp;&amp; setfacl -m u:636:r config/apisix/apisix.yaml &amp;&amp; docker compose restart apisix &amp;&amp; sleep 20 &amp;&amp; make init-apisix</code></pre></div>
-<p class="note">ตรวจ: บรรทัด Summary ต้องได้ 12 up, 0 down</p>
+<p class="note">ตรวจอีกครั้ง: ต้องได้ 12 up, 0 down</p>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; make health</code></pre></div>
 <h2 id="s2">ส่วนที่ 1: คีย์อ่านอย่างเดียว</h2>
 <p class="note">บรรทัดแรกจะรอรหัส: เปิดไฟล์ ~/tesaiot-community-edition/.env บนเครื่องของคุณ คัดลอกค่าหลัง ADMIN_PASSWORD= มาวาง แล้วกด Enter (อย่าเปิดไฟล์นี้ตอนแชร์จอ)</p>
@@ -148,7 +150,7 @@ END_OF_FILE
 <h2 id="s4">ส่วนที่ 3: React dashboard (react-telemetry-dashboard)</h2>
 <p class="note">ถ้าหน้าเว็บส่วนที่ 2 ยังรันอยู่ กด Ctrl+C หยุดก่อน (ส่วนนี้ใช้ localhost:3000 เหมือนกัน)</p>
 <p class="note">ตั้งรหัสผู้ใช้ใหม่เอง ห้ามมีเครื่องหมาย " หรือ \</p>
-<p class="note">ผลที่ควรได้: ความยาวโทเคนเป็นตัวเลข แล้วได้ 201 (สร้างผู้ใช้สำเร็จ) · CE ให้บัญชีผู้ใช้ทั่วไปล็อกอินได้ 5 ครั้งใน 15 นาที หน้านี้ใช้ 2 ครั้งทุกครั้งที่โหลด จึงไม่ควรรีเฟรชบ่อย</p>
+<p class="note">ผลที่ควรได้: ความยาวโทเคนเป็นตัวเลข แล้วได้ 201 (สร้างผู้ใช้สำเร็จ ถ้าทำส่วนนี้ซ้ำจะได้ 400 เพราะมีผู้ใช้นี้แล้ว ใช้รหัสเดิมต่อได้) · CE ให้บัญชีผู้ใช้ทั่วไปล็อกอินได้ 5 ครั้งใน 15 นาที หน้านี้ใช้ 2 ครั้งทุกครั้งที่โหลด จึงไม่ควรรีเฟรชบ่อย</p>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; read -rsp "ADMIN_PASSWORD: " PW; echo</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>read -rsp "ตั้งรหัสผ่านผู้ใช้ใหม่: " VPW; echo</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>TOKEN=$(printf '{"email":"admin@localhost","password":"%s"}' "$PW" | curl -s --cacert config/tls/ca-bundle.pem https://localhost/api/v1/auth/login -H 'Content-Type: application/json' -d @- | python3 -c 'import sys,json; print(json.load(sys.stdin)["token"])'); unset PW; echo ${#TOKEN}</code></pre></div>
@@ -183,9 +185,10 @@ END_OF_FILE
 <h4>1) เปิด n8n</h4>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; docker run -d --name n8n --network host -e N8N_LISTEN_ADDRESS=127.0.0.1 -e N8N_PERSONALIZATION_ENABLED=false -e N8N_DIAGNOSTICS_ENABLED=false -e GENERIC_TIMEZONE=Asia/Bangkok -e NODE_EXTRA_CA_CERTS=/certs/ca-bundle.pem -v "$PWD/config/tls/ca-bundle.pem:/certs/ca-bundle.pem:ro" -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n:3.6.5</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>until docker logs n8n 2&gt;&amp;1 | grep -q "Editor is now"; do sleep 2; done; echo n8n ready</code></pre></div>
-<p class="note">เปิด http://localhost:5678 สร้างบัญชีเจ้าของ (อีเมล ชื่อ นามสกุล รหัสผ่าน 8 ตัวขึ้นไป มีตัวเลขและตัวพิมพ์ใหญ่) ถ้ามีหน้าต่าง n8n Assistant ให้ปิด</p>
+<p class="note">เปิด http://localhost:5678 สร้างบัญชีเจ้าของ (อีเมล ชื่อ นามสกุล รหัสผ่าน 8 ตัวขึ้นไป มีตัวเลขและตัวพิมพ์ใหญ่) ถ้ามีหน้า n8n Assistant หรือแบบสอบถาม ให้ปิดหรือกด Set up later</p>
 <h4>2) นำเข้า</h4>
-<p class="note">คำสั่ง xclip ใช้ได้บนหน้าจอเดสก์ท็อป (ติดตั้งด้วย sudo apt-get install -y xclip) ถ้าทำผ่าน SSH ให้ cat ไฟล์นี้แล้วคัดลอกข้อความเอง</p>
+<p class="note">คำสั่ง xclip ใช้ได้บนหน้าจอเดสก์ท็อป ถ้าทำผ่าน SSH ให้ cat ไฟล์นี้แล้วคัดลอกข้อความเอง ถ้ายังไม่มี xclip ให้ติดตั้งก่อน:</p>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>sudo apt-get install -y xclip</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>xclip -selection clipboard &lt; examples/integrations/n8n-automation/workflows/telemetry-to-sheets.json</code></pre></div>
 <p class="note">เปิด http://localhost:5678/workflow/new รอจนผืนงานขึ้น คลิกที่ว่างหนึ่งครั้ง แล้วกด Ctrl+V · ถ้ามีหน้าต่าง Pasting this from an AI tool? ให้กด Skip</p>
 <h4>3) แก้</h4>
