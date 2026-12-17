@@ -150,6 +150,12 @@ section .phone { display: none; }
 </style>
 
 <style>section pre .hljs-bullet{color:#ffa657}</style>
+<style>
+.os{display:table;font-size:13px;line-height:1.3;font-weight:700;color:#fff;background:#546e7a;border-radius:6px 6px 0 0;padding:2px 10px;margin:6px 0 0}
+span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
+.os.win{background:#0067b8} .os.all{background:#2e7d32}
+.os + pre{margin-top:0;border-top-left-radius:0}
+</style>
 
 <!-- _class: sec -->
 
@@ -249,13 +255,18 @@ AI: มีเตือน: ชั้น 3, มิเตอร์ไฟห้อ�
     en: "My site: alarm {asset}, priority {priority}"
 ```
 
+<div class="os">macOS · Linux</div>
+
 ```bash
 python3 -m bento_cookbook relay --routes my-routes.yaml --dry-run
 ```
 
+<div class="os win">Windows PowerShell</div>
+
 ```powershell
 python -m bento_cookbook relay --routes my-routes.yaml --dry-run
 ```
+
 
 <div class="tip">ไฟล์ความลับ webhook และ <code>BENTO_WEBHOOK_SECRET_FILE</code> ตั้งเหมือนคาบ 5</div>
 
@@ -287,10 +298,14 @@ python -m bento_cookbook relay --routes my-routes.yaml --dry-run
 
 <div class="cols"><div>
 
+<div class="os">macOS · Linux</div>
+
 ```bash
 # โฟลเดอร์ cookbook-kit
 python3 -m bento_cookbook dashboard
 ```
+
+<div class="os win">Windows PowerShell</div>
 
 ```powershell
 python -m bento_cookbook dashboard

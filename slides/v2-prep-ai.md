@@ -146,6 +146,12 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 .side{display:flex;gap:22px;align-items:flex-start} .side>div:first-child{flex:1;min-width:0} .side>div:last-child{flex:0 0 46%;text-align:center}
 .side img{max-height:540px;max-width:100%;filter:none;border-radius:8px}
 </style>
+<style>
+.os{display:table;font-size:13px;line-height:1.3;font-weight:700;color:#fff;background:#546e7a;border-radius:6px 6px 0 0;padding:2px 10px;margin:6px 0 0}
+span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
+.os.win{background:#0067b8} .os.all{background:#2e7d32}
+.os + pre{margin-top:0;border-top-left-radius:0}
+</style>
 
 <!-- _class: sec -->
 
@@ -191,18 +197,25 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 
 1. โค้ชแจกโฟลเดอร์ **BENTO Documents** คัดลอกลงเครื่อง วางไว้ที่ใดก็ได้
 2. เปิด **Terminal** (macOS) หรือ **PowerShell** (Windows)
-3. พิมพ์ `cd ` (มีเว้นวรรค) แล้วลากโฟลเดอร์ `cookbook-kit` มาวาง กด Enter
-4. เช็ก Python (ยังไม่มี: ดาวน์โหลดจาก [python.org/downloads](https://www.python.org/downloads/))
+3. พิมพ์ `cd ` (มีเว้นวรรค) แล้วลากโฟลเดอร์ `cookbook-kit` มาวาง กด Enter · PowerShell: ที่อยู่มีเว้นวรรคต้องอยู่ใน `"..."`
+4. เช็ก Python (ยังไม่มี: ดาวน์โหลดจาก [python.org/downloads](https://www.python.org/downloads/) · Windows ติ๊ก **Add python.exe to PATH** ตอนติดตั้ง)
+
+<div class="os">macOS · Linux</div>
 
 ```bash
 python3 --version
 ```
 
+<div class="os win">Windows PowerShell</div>
+
 ```powershell
 python --version
+# ให้ Python ตรวจใบรับรองแบบเดียวกับเบราว์เซอร์ (LINE/Telegram)
+python -m pip install truststore
 ```
 
-<div class="see"><b>ควรเห็น</b> <code>Python 3.</code> ตามด้วยเลขรุ่น</div>
+<div class="see"><b>ควรเห็น</b> <code>Python 3.</code> ตามด้วยเลขรุ่น · Windows: <code>Successfully installed truststore</code></div>
+<div class="tip">ข้อความไทยอาจมีช่องว่างแทรกระหว่างพยางค์ เป็นการแสดงผลของ Windows Terminal ข้อมูลไม่ผิด</div>
 
 ---
 
@@ -210,6 +223,8 @@ python --version
 
 1. ดาวน์โหลดจาก [ollama.com/download](https://ollama.com/download) แล้วติดตั้ง
 2. ใน terminal พิมพ์
+
+<div class="os all">ทุกระบบพิมพ์เหมือนกัน (macOS · Linux · Windows PowerShell)</div>
 
 ```bash
 ollama pull qwen3:4b-instruct
@@ -295,7 +310,9 @@ Scene ถามยืนยันทุกครั้ง
 
 ## บันทึกโทเคนอ่านลงไฟล์
 
-เลื่อนลงที่ **โทเคนอ่าน** › **บันทึกลงไฟล์** · เก็บไว้**นอก**โฟลเดอร์ `cookbook-kit` และนอก Dropbox/OneDrive · ห้ามส่งไฟล์นี้ให้ใคร
+เลื่อนลงที่ **โทเคนอ่าน** › **บันทึกลงไฟล์** · ตั้งชื่อ `token.txt` (macOS/Linux: ใน `~/.config/bento-scene`) · เก็บไว้**นอก**โฟลเดอร์ `cookbook-kit` และนอก Dropbox/OneDrive · ห้ามส่งไฟล์นี้ให้ใคร
+
+**Windows:** ใน PowerShell พิมพ์ `New-Item -ItemType Directory -Force $env:APPDATA\bento-scene` ก่อน แล้วบันทึกในโฟลเดอร์นั้น ชื่อ `token.txt` · หน้าต่างบันทึกเปิดที่ System32: เลือกโฟลเดอร์ก่อนกด Save
 
 <div class="fig"><img src="img/v2/ai/prep_scene_token.webp" alt="บันทึกโทเคนอ่านลงไฟล์"></div>
 
@@ -475,17 +492,26 @@ OA Manager › **Settings** › **Messaging API** › **Enable Messaging API** �
 
 ใส่ใน terminal ที่จะรันสคริปต์ ค่าหายเมื่อปิด terminal
 
+<style scoped>pre{font-size:.62em}</style>
+
+<div class="os">macOS · Linux</div>
+
 ```bash
 printf 'LINE token: '; read -rs LINE_CHANNEL_TOKEN; echo; export LINE_CHANNEL_TOKEN
 printf 'Your user ID: '; read -rs LINE_TO; echo; export LINE_TO
 ```
 
+<div class="os win">Windows PowerShell</div>
+
 ```powershell
-$env:LINE_CHANNEL_TOKEN = [System.Net.NetworkCredential]::new('', (Read-Host -AsSecureString "LINE token")).Password
-$env:LINE_TO = [System.Net.NetworkCredential]::new('', (Read-Host -AsSecureString "Your user ID")).Password
+$s = Read-Host -AsSecureString 'LINE token'
+$env:LINE_CHANNEL_TOKEN = [System.Net.NetworkCredential]::new('', $s).Password
+$s = Read-Host -AsSecureString 'Your user ID'
+$env:LINE_TO = [System.Net.NetworkCredential]::new('', $s).Password
 ```
 
 <div class="warn">terminal ที่มี token ห้ามรัน AI agent · token หลุด: ดูวิธีเพิกถอนใน <code>cookbook-kit/docs/line-setup/README_th.md</code></div>
+
 
 ---
 
@@ -565,15 +591,22 @@ $env:LINE_TO = [System.Net.NetworkCredential]::new('', (Read-Host -AsSecureStrin
 
 ## 6 · หา chat id (โฟลเดอร์ cookbook-kit)
 
+<div class="os">macOS · Linux</div>
+
 ```bash
 printf 'Telegram token: '; read -rs TELEGRAM_BOT_TOKEN; echo; export TELEGRAM_BOT_TOKEN
 python3 tools/whoami_telegram.py
 ```
 
+<div class="os win">Windows PowerShell</div>
+
 ```powershell
-$env:TELEGRAM_BOT_TOKEN = [System.Net.NetworkCredential]::new('', (Read-Host -AsSecureString "Telegram token")).Password
+python -m pip install truststore
+$s = Read-Host -AsSecureString 'Telegram token'
+$env:TELEGRAM_BOT_TOKEN = [System.Net.NetworkCredential]::new('', $s).Password
 python tools/whoami_telegram.py
 ```
+
 
 <div class="see"><b>ควรเห็น</b> <code>chat id 123456789 (private)</code> แล้วตั้ง <code>TELEGRAM_CHAT_ID</code> เป็นเลขนั้น</div>
 

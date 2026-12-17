@@ -150,6 +150,12 @@ section .phone { display: none; }
 </style>
 
 <style>section pre .hljs-bullet{color:#ffa657}</style>
+<style>
+.os{display:table;font-size:13px;line-height:1.3;font-weight:700;color:#fff;background:#546e7a;border-radius:6px 6px 0 0;padding:2px 10px;margin:6px 0 0}
+span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
+.os.win{background:#0067b8} .os.all{background:#2e7d32}
+.os + pre{margin-top:0;border-top-left-radius:0}
+</style>
 
 <!-- _class: sec -->
 
@@ -175,11 +181,19 @@ section .phone { display: none; }
 4. รัน agent ถามก่อน **หนึ่งครั้ง** ให้เห็นว่ายังอ่านไม่ได้
 5. เปิด **ให้ AI อ่านระบบนี้ครั้งนี้** › **อนุญาตเฉพาะครั้งนี้** › ถามอีกครั้ง
 
+<style scoped>pre{font-size:.62em}</style>
+
+<div class="os">macOS · Linux</div>
+
 ```bash
 python3 local_agent.py --chat
 ```
 
-<div class="tip">Windows: <code>python local_agent.py --chat</code></div>
+<div class="os win">Windows PowerShell</div>
+
+```powershell
+python local_agent.py --chat
+```
 
 ```text
 ตอนนี้มีเตือนอะไรในบ้านพัก และอยู่ห้องไหน
@@ -247,28 +261,37 @@ AI: มีเตือนดังนี้:
 
 **หน้าต่าง LINE จำลอง** (โฟลเดอร์ cookbook-kit)
 
+<div class="os">macOS · Linux</div>
+
 ```bash
 python3 -m tests.fakes.fake_line --token any
 ```
+
+<div class="os win">Windows PowerShell</div>
 
 ```powershell
 python -m tests.fakes.fake_line --token any
 ```
 
-<div class="see"><b>ควรเห็น</b> <code>fake LINE on http://127.0.0.1:&lt;พอร์ต&gt;</code> จดเลขพอร์ตไว้ ปล่อยหน้าต่างเปิด</div>
+<div class="see"><b>ควรเห็น</b> <code>fake LINE on http://127.0.0.1:&lt;พอร์ต&gt;</code> จดเลขพอร์ตไว้ · ใช้ <code>cookbook-kit</code> ชุดล่าสุดจากโค้ช ปล่อยหน้าต่างเปิด</div>
 </div><div>
 
 **หน้าต่าง relay** (โฟลเดอร์ cookbook-kit) ใส่ค่าจำลอง
+
+<div class="os">macOS · Linux</div>
 
 ```bash
 export LINE_CHANNEL_TOKEN=any LINE_TO=test
 export LINE_API_BASE=http://127.0.0.1:<พอร์ต>
 ```
 
+<div class="os win">Windows PowerShell</div>
+
 ```powershell
-$env:LINE_CHANNEL_TOKEN="any"; $env:LINE_TO="test"
-$env:LINE_API_BASE="http://127.0.0.1:<พอร์ต>"
+$env:LINE_CHANNEL_TOKEN = 'any'; $env:LINE_TO = 'test'
+$env:LINE_API_BASE = 'http://127.0.0.1:<พอร์ต>'
 ```
+
 
 <div class="tip"><b>ส่งจริง (ไม่บังคับ):</b> ตั้ง token ตาม <a href="v2-mvp1-ai.html">สไลด์ AI ของ MVP 1</a> ทาง ก หรือ ข · พร้อมรูป: <code>cookbook-kit/docs/line-setup/README_th.md</code>, <code>docs/telegram-setup/README_th.md</code></div>
 <div class="warn">token จริงอยู่ใน terminal นี้เท่านั้น ห้ามวางในไฟล์ แชต ภาพหน้าจอ · terminal นี้ห้ามรัน AI agent</div>
@@ -305,17 +328,24 @@ $env:LINE_API_BASE="http://127.0.0.1:<พอร์ต>"
 <style scoped>section{font-size:22px} pre{font-size:.62em}</style>
 
 1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด
-2. **Webhooks** › เพิ่ม **alarm** › เลือกอุปกรณ์ `pc07` › `http://127.0.0.1:8765/hook` › **อนุญาต http ไปยังเครื่องนี้** › **บันทึกความลับ** นอกโฟลเดอร์ kit
+2. **Webhooks** › เพิ่ม **alarm** › เลือกอุปกรณ์ `pc07` › `http://127.0.0.1:8765/hook` › **อนุญาต http ไปยังเครื่องนี้** › **บันทึกความลับ** นอกโฟลเดอร์ kit ชื่อ `webhook-secret.txt`
+
+<div class="os">macOS · Linux</div>
 
 ```bash
-export BENTO_WEBHOOK_SECRET_FILE=~/.config/bento-scene/webhook-secret
+export BENTO_WEBHOOK_SECRET_FILE=~/.config/bento-scene/webhook-secret.txt
 python3 -m bento_cookbook relay --routes recipes/nursing-home/r8-pull-cord/routes.yaml --dry-run
 ```
 
+<div class="os win">Windows PowerShell</div>
+
 ```powershell
-$env:BENTO_WEBHOOK_SECRET_FILE="$env:APPDATA\bento-scene\webhook-secret"
+New-Item -ItemType Directory -Force "$env:APPDATA\bento-scene" | Out-Null
+# บันทึกความลับในโฟลเดอร์นี้ ชื่อ webhook-secret.txt
+$env:BENTO_WEBHOOK_SECRET_FILE = "$env:APPDATA\bento-scene\webhook-secret.txt"
 python -m bento_cookbook relay --routes recipes/nursing-home/r8-pull-cord/routes.yaml --dry-run
 ```
+
 
 3. **รีเซ็ตระบบ** › ดึงเชือก 107 › เห็นข้อความที่จะส่ง › รันใหม่ไม่ใส่ `--dry-run` › ดึงอีกครั้ง
 
@@ -343,10 +373,14 @@ Bathroom 107 pull cord pulled, please check
 
 <div class="cols"><div>
 
+<div class="os">macOS · Linux</div>
+
 ```bash
 # โฟลเดอร์ cookbook-kit
 python3 -m bento_cookbook dashboard
 ```
+
+<div class="os win">Windows PowerShell</div>
 
 ```powershell
 python -m bento_cookbook dashboard

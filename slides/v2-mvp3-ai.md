@@ -150,6 +150,12 @@ section .phone { display: none; }
 </style>
 
 <style>section pre .hljs-bullet{color:#ffa657}</style>
+<style>
+.os{display:table;font-size:13px;line-height:1.3;font-weight:700;color:#fff;background:#546e7a;border-radius:6px 6px 0 0;padding:2px 10px;margin:6px 0 0}
+span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
+.os.win{background:#0067b8} .os.all{background:#2e7d32}
+.os + pre{margin-top:0;border-top-left-radius:0}
+</style>
 
 <!-- _class: sec -->
 
@@ -179,7 +185,7 @@ section .phone { display: none; }
 เครื่องอัดมีเตือนอะไรอยู่ตอนนี้
 ```
 
-<div class="tip">รัน: <code>python3 local_agent.py --chat</code> · Windows: <code>python local_agent.py --chat</code></div>
+<div class="tip">รัน agent <span class="os">macOS · Linux</span> <code>python3 local_agent.py --chat</code><br><span class="os win">Windows PowerShell</span> <code>python local_agent.py --chat</code></div>
 
 </div><div>
 <img src="img/v2/ai/scene_mvp3.webp" alt="Scene ส่วนเครื่องจักรโรงงาน เครื่องอัดไฮดรอลิกมีกรอบเตือน">
@@ -237,22 +243,30 @@ AI: มีเตือน: เครื่องอัดไฮดรอลิ�
 
 <style scoped>section{font-size:23px} pre{font-size:.66em}</style>
 
-1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด › โทเคน**อ่าน** › **บันทึกลงไฟล์** นอกโฟลเดอร์ cookbook-kit (<code>~/.config/bento-scene/token</code> (Windows <code>%APPDATA%\bento-scene\token</code>) ใช้ต่อจาก MVP ก่อนได้)
+1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด › โทเคน**อ่าน** › **บันทึกลงไฟล์** นอกโฟลเดอร์ cookbook-kit (<code>~/.config/bento-scene/token.txt</code> (Windows <code>%APPDATA%\bento-scene\token.txt</code>) ใช้ต่อจาก MVP ก่อนได้)
 2. terminal ที่โฟลเดอร์ cookbook-kit
 
+<div class="os">macOS · Linux</div>
+
 ```bash
-export BENTO_SCENE_TOKEN_FILE=~/.config/bento-scene/token
+export BENTO_SCENE_TOKEN_FILE=~/.config/bento-scene/token.txt
 python3 -m bento_cookbook doctor
 python3 -m bento_cookbook run r3-press-oil-hot --dry-run
 ```
 
+<div class="os win">Windows PowerShell</div>
+
 ```powershell
-$env:BENTO_SCENE_TOKEN_FILE="$env:APPDATA\bento-scene\token"
+New-Item -ItemType Directory -Force "$env:APPDATA\bento-scene" | Out-Null
+# บันทึกโทเคนในโฟลเดอร์นี้ ชื่อ token.txt
+$env:BENTO_SCENE_TOKEN_FILE = "$env:APPDATA\bento-scene\token.txt"
 python -m bento_cookbook doctor
 python -m bento_cookbook run r3-press-oil-hot --dry-run
 ```
 
-3. สร้างเรื่องให้น้ำมันร้อน (หน้าก่อน) แล้วรอดูข้อความที่<i>จะ</i>ส่ง · ทำหน้าถัดไป แล้วรันใหม่<b>ไม่ใส่</b> <code>--dry-run</code>
+
+3. ทำให้น้ำมันร้อนเกิน 63 °C: **ตั้งค่า** › **การเชื่อมต่อ** › **ความปลอดภัย** เปิดเซิร์ฟเวอร์ Modbus › **แผงช่าง** › **รีจิสเตอร์ PLC** › **สวิตช์** › **ปั๊มเปิด** (Coil 0) = 1 › **×60** › **เหตุขัดข้อง** › **น้ำมันไฮดรอลิกร้อนเกิน** (ไม่ใช่ "ใกล้ร้อนเกิน") › รอราว 1.5 นาที
+4. เห็นข้อความที่<i>จะ</i>ส่ง · ทำหน้าถัดไป แล้วรันใหม่<b>ไม่ใส่</b> <code>--dry-run</code>
 
 <div class="warn">ใช้เฉพาะโทเคน<b>อ่าน</b> (<code>bsr_</code>) ห้ามใช้โทเคนเขียน · ห้ามเปิดไฟล์โทเคนให้คนอื่นเห็น</div>
 
@@ -278,7 +292,7 @@ python -m bento_cookbook run r3-press-oil-hot --dry-run
 ```
 
 </div><div>
-<div class="tip"><b>ทางผ่าน: LINE จำลอง</b> ตั้งเหมือนคาบ 5 แล้วเพิ่ม <code>export LINE_TO_MAINTENANCE_GROUP=test</code> · Windows <code>$env:LINE_TO_MAINTENANCE_GROUP="test"</code></div>
+<div class="tip"><b>ทางผ่าน: LINE จำลอง</b> ตั้งเหมือนคาบ 5 แล้วเพิ่ม<br><span class="os">macOS · Linux</span> <code>export LINE_TO_MAINTENANCE_GROUP=test</code><br><span class="os win">Windows PowerShell</span> <code>$env:LINE_TO_MAINTENANCE_GROUP = 'test'</code></div>
 <div class="tip"><b>LINE จริง (ไม่บังคับ):</b> token ตามคาบ 5 และใส่ ID ผู้รับใน <code>LINE_TO_MAINTENANCE_GROUP</code> · <code>cookbook-kit/docs/line-setup</code></div>
 <div class="tip"><b>ใช้ Telegram:</b> <code>send: telegram</code> ลบบรรทัด <code>to:</code> และตั้ง token ตามคาบ 5 (ของจริง ไม่บังคับ)</div>
 <div class="think"><b>งาน:</b> เปลี่ยนเกณฑ์ <code>limit</code> หรือ <code>cooldown_s</code> ใน <code>scene.json</code> แล้วอธิบายว่าข้อความเปลี่ยนอย่างไร</div>
@@ -304,10 +318,14 @@ Press hydraulic oil above 63 C, please check now (63.1 C)
 
 <div class="cols"><div>
 
+<div class="os">macOS · Linux</div>
+
 ```bash
 # โฟลเดอร์ cookbook-kit
 python3 -m bento_cookbook dashboard
 ```
+
+<div class="os win">Windows PowerShell</div>
 
 ```powershell
 python -m bento_cookbook dashboard
