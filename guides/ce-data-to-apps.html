@@ -18,13 +18,21 @@ h1{font-size:1.5rem;line-height:1.4}h2{margin-top:2.5rem;border-bottom:2px solid
 <p>หน้านี้คือคำสั่งทั้งหมดของวิดีโอ เรียงตามลำดับ กดปุ่มคัดลอกแล้ววางในเทอร์มินัลทีละช่อง</p>
 <p class="note">สิ่งที่ต้องมีก่อน: เครื่อง Linux (ทดสอบบน Debian 12) ที่ติดตั้ง TESAIoT CE 1.3.8 ไว้แล้ว และ BENTO Scene (ถังน้ำเล็ก) กำลังส่งค่า level และ pump เข้าอุปกรณ์ tiny-tank ทุกคำสั่งทำบนเครื่องเดียวกับ CE</p>
 <ul>
-<li><a href="#s1">ส่วนที่ 1: คีย์อ่านอย่างเดียว</a></li>
-<li><a href="#s2">ส่วนที่ 2: หน้าเว็บอ่านค่าสด (live-streaming-dashboard)</a></li>
-<li><a href="#s3">ส่วนที่ 3: React dashboard (react-telemetry-dashboard)</a></li>
-<li><a href="#s4">ส่วนที่ 4: Node-RED (nodered-integration)</a></li>
-<li><a href="#s5">ส่วนที่ 5: n8n</a></li>
+<li><a href="#s1">ก่อนเริ่ม: เตรียมเครื่อง (ไม่อยู่ในวิดีโอนี้ ถ้าทำตามวิดีโอติดตั้งครบแล้ว ช่องเหล่านี้รันซ้ำได้ไม่เสียหาย)</a></li>
+<li><a href="#s2">ส่วนที่ 1: คีย์อ่านอย่างเดียว</a></li>
+<li><a href="#s3">ส่วนที่ 2: หน้าเว็บอ่านค่าสด (live-streaming-dashboard)</a></li>
+<li><a href="#s4">ส่วนที่ 3: React dashboard (react-telemetry-dashboard)</a></li>
+<li><a href="#s5">ส่วนที่ 4: Node-RED (nodered-integration)</a></li>
+<li><a href="#s6">ส่วนที่ 5: n8n</a></li>
 </ul>
-<h2 id="s1">ส่วนที่ 1: คีย์อ่านอย่างเดียว</h2>
+<h2 id="s1">ก่อนเริ่ม: เตรียมเครื่อง (ไม่อยู่ในวิดีโอนี้ ถ้าทำตามวิดีโอติดตั้งครบแล้ว ช่องเหล่านี้รันซ้ำได้ไม่เสียหาย)</h2>
+<p class="note">CE ต้องมีแพ็กเกจ acl (คำสั่ง setfacl) ถ้าไม่มี บริการ tesa-apisix จะ restart วน (Permission denied)</p>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>sudo apt-get install -y acl</code></pre></div>
+<p class="note">ถ้าติดตั้ง CE ไปแล้วโดยไม่มี acl หรือ tesa-apisix restart วน: ให้สิทธิ์ผู้ใช้ 636 แล้วเริ่มบริการใหม่</p>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; setfacl -m u:636:rw config/apisix/config.yaml &amp;&amp; setfacl -m u:636:r config/apisix/apisix.yaml &amp;&amp; docker compose restart apisix &amp;&amp; sleep 20 &amp;&amp; make init-apisix</code></pre></div>
+<p class="note">ตรวจ: บรรทัด Summary ต้องได้ 12 up, 0 down</p>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; make health</code></pre></div>
+<h2 id="s2">ส่วนที่ 1: คีย์อ่านอย่างเดียว</h2>
 <p class="note">บรรทัดแรกจะรอรหัส: เปิดไฟล์ ~/tesaiot-community-edition/.env บนเครื่องของคุณ คัดลอกค่าหลัง ADMIN_PASSWORD= มาวาง แล้วกด Enter (อย่าเปิดไฟล์นี้ตอนแชร์จอ)</p>
 <p class="note">ผลที่ควรได้: บรรทัดที่ 2 พิมพ์ความยาวโทเคนเป็นตัวเลข (ได้ 0 = รหัสผิด) สองคำสั่งท้ายของส่วนนี้ต้องได้ 403 และ 401: คีย์อ่านอย่างเดียวเขียนค่าไม่ได้และขอรายการอุปกรณ์ไม่ได้</p>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; read -rsp "ADMIN_PASSWORD: " PW; echo</code></pre></div>
@@ -33,7 +41,7 @@ h1{font-size:1.5rem;line-height:1.4}h2{margin-top:2.5rem;border-bottom:2px solid
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>for i in 1 2 3; do curl -s --cacert config/tls/ca-bundle.pem -H @$HOME/ce-readonly.header https://localhost/api/v1/devices/tiny-tank/telemetry/last | python3 -c 'import sys,json; i=json.load(sys.stdin)["items"][0]; print(i["timestamp"], i["data"])'; sleep 10; done</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>curl -s -o /dev/null -w '%{http_code}\n' --cacert config/tls/ca-bundle.pem -H @$HOME/ce-readonly.header -H 'Content-Type: application/json' -X POST https://localhost/api/v1/telemetry -d '{"device_id":"tiny-tank","data":{"level":99}}'</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>curl -s -o /dev/null -w '%{http_code}\n' --cacert config/tls/ca-bundle.pem -H @$HOME/ce-readonly.header https://localhost/api/v1/devices</code></pre></div>
-<h2 id="s2">ส่วนที่ 2: หน้าเว็บอ่านค่าสด (live-streaming-dashboard)</h2>
+<h2 id="s3">ส่วนที่ 2: หน้าเว็บอ่านค่าสด (live-streaming-dashboard)</h2>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>curl -fsSL https://deb.nodesource.com/setup_22.x -o ~/nodesource_setup.sh &amp;&amp; sudo -E bash ~/nodesource_setup.sh</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>sudo apt-get install -y nodejs &amp;&amp; node -v</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition/examples/applications/live-streaming-dashboard</code></pre></div>
@@ -137,7 +145,7 @@ END_OF_FILE
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>npm install --no-audit --no-fund</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>NODE_EXTRA_CA_CERTS=$HOME/tesaiot-community-edition/config/tls/ca-bundle.pem npm run dev</code></pre></div>
 <p class="note">เปิด http://localhost:3000 พิมพ์ tiny-tank แล้วกด Enter</p>
-<h2 id="s3">ส่วนที่ 3: React dashboard (react-telemetry-dashboard)</h2>
+<h2 id="s4">ส่วนที่ 3: React dashboard (react-telemetry-dashboard)</h2>
 <p class="note">ถ้าหน้าเว็บส่วนที่ 2 ยังรันอยู่ กด Ctrl+C หยุดก่อน (ส่วนนี้ใช้ localhost:3000 เหมือนกัน)</p>
 <p class="note">ตั้งรหัสผู้ใช้ใหม่เอง ห้ามมีเครื่องหมาย " หรือ \</p>
 <p class="note">ผลที่ควรได้: ความยาวโทเคนเป็นตัวเลข แล้วได้ 201 (สร้างผู้ใช้สำเร็จ) · CE ให้บัญชีผู้ใช้ทั่วไปล็อกอินได้ 5 ครั้งใน 15 นาที หน้านี้ใช้ 2 ครั้งทุกครั้งที่โหลด จึงไม่ควรรีเฟรชบ่อย</p>
@@ -153,7 +161,7 @@ END_OF_FILE
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>NODE_EXTRA_CA_CERTS=$HOME/tesaiot-community-edition/config/tls/ca-bundle.pem npm run dev</code></pre></div>
 <p class="note">เปิด http://localhost:3000</p>
 <p class="note">เลือกอุปกรณ์ Tiny tank แล้วกด Load Telemetry Data · ดูค่าโดยเอาเมาส์ชี้บนกราฟ กราฟไม่อัปเดตเอง</p>
-<h2 id="s4">ส่วนที่ 4: Node-RED (nodered-integration)</h2>
+<h2 id="s5">ส่วนที่ 4: Node-RED (nodered-integration)</h2>
 <p class="note">หน้าเว็บส่วนที่ 3 รันค้างในเทอร์มินัล: กด Ctrl+C หยุดก่อน</p>
 <p class="note">ถ้าได้ KeyError: token แล้วตามด้วย 0: รหัสผิด หรือล็อกอินครบ 5 ครั้งใน 15 นาทีแล้ว ให้รอ 15 นาที แล้วเริ่มจากบรรทัดแรกของส่วนนี้ใหม่</p>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; read -rsp "รหัสผ่านผู้ใช้ video-viewer: " VPW; echo</code></pre></div>
@@ -169,7 +177,7 @@ END_OF_FILE
 <p class="note">เปิด http://localhost:1880/api/dashboard/tesaiot-dashboard</p>
 <p class="note">หน้านี้ไม่อัปเดตเอง กด Refresh now เมื่อต้องการค่าล่าสุด</p>
 <p class="note">โทเคนหมดอายุใน 24 ชั่วโมง: ล็อกอินใหม่ เขียน .env ใหม่ แล้ว ./run.sh start</p>
-<h2 id="s5">ส่วนที่ 5: n8n</h2>
+<h2 id="s6">ส่วนที่ 5: n8n</h2>
 <p class="note">Node-RED รันค้างในเทอร์มินัล: กด Ctrl+C หรือเปิดเทอร์มินัลใหม่</p>
 <h3>n8n กับ CE 1.3.8 (ใช้คีย์จากส่วนที่ 1)</h3>
 <h4>1) เปิด n8n</h4>
