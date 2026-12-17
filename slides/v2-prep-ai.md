@@ -310,7 +310,7 @@ Scene ถามยืนยันทุกครั้ง
 
 ## บันทึกโทเคนอ่านลงไฟล์
 
-เลื่อนลงที่ **โทเคนอ่าน** › **บันทึกลงไฟล์** · ตั้งชื่อ `token.txt` (macOS/Linux: ใน `~/.config/bento-scene`) · เก็บไว้**นอก**โฟลเดอร์ `cookbook-kit` และนอก Dropbox/OneDrive · ห้ามส่งไฟล์นี้ให้ใคร
+เลื่อนลงที่ **โทเคนอ่าน** › **บันทึกลงไฟล์** · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ `token.txt` (macOS/Linux: ใน `~/.config/bento-scene`) · เก็บไว้**นอก**โฟลเดอร์ `cookbook-kit` และนอก Dropbox/OneDrive · ห้ามส่งไฟล์นี้ให้ใคร
 
 **Windows:** ใน PowerShell พิมพ์ `New-Item -ItemType Directory -Force $env:APPDATA\bento-scene` ก่อน แล้วบันทึกในโฟลเดอร์นั้น ชื่อ `token.txt` · หน้าต่างบันทึกเปิดที่ System32: เลือกโฟลเดอร์ก่อนกด Save
 

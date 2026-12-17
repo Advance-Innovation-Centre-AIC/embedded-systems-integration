@@ -398,7 +398,7 @@ $env:LINE_CHANNEL_TOKEN = 'any'; $env:LINE_TO = 'test'
 $env:LINE_API_BASE = 'http://127.0.0.1:<พอร์ต>'
 ```
 
-<div class="tip">โทเคนอ่านของ Scene บันทึกครั้งเดียวที่ <code>~/.config/bento-scene/token.txt</code> (Windows <code>%APPDATA%\bento-scene\token.txt</code> · ตั้งชื่อ <code>token.txt</code>) ใช้ต่อได้ทุก MVP</div>
+<div class="tip">โทเคนอ่านของ Scene บันทึกครั้งเดียวที่ <code>~/.config/bento-scene/token.txt</code> (Windows <code>%APPDATA%\bento-scene\token.txt</code> · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ <code>token.txt</code>) ใช้ต่อได้ทุก MVP</div>
 </div></div>
 
 
@@ -535,7 +535,7 @@ $env:TELEGRAM_CHAT_ID = '<เลขที่โปรแกรมบอก>'
 
 1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด (webhook ส่งเฉพาะตอน API เปิด)
 2. **Webhooks** › เพิ่มเหตุการณ์ **alarm** › ที่อยู่ `http://127.0.0.1:8765/hook` › ติ๊ก **อนุญาต http ไปยังเครื่องนี้**
-3. **บันทึกความลับ** ลงไฟล์ **นอก** โฟลเดอร์ cookbook-kit: `~/.config/bento-scene/webhook-secret.txt` (Windows: `%APPDATA%\bento-scene\webhook-secret.txt`)
+3. **บันทึกความลับ** ลงไฟล์ **นอก** โฟลเดอร์ cookbook-kit: `~/.config/bento-scene/webhook-secret.txt` (Windows: `%APPDATA%\bento-scene\webhook-secret.txt`) · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ `webhook-secret.txt`
 
 <style scoped>pre{font-size:.56em}</style>
 

@@ -328,7 +328,7 @@ $env:LINE_API_BASE = 'http://127.0.0.1:<พอร์ต>'
 <style scoped>section{font-size:22px} pre{font-size:.62em}</style>
 
 1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด
-2. **Webhooks** › เพิ่ม **alarm** › เลือกอุปกรณ์ `pc07` › `http://127.0.0.1:8765/hook` › **อนุญาต http ไปยังเครื่องนี้** › **บันทึกความลับ** นอกโฟลเดอร์ kit ชื่อ `webhook-secret.txt`
+2. **Webhooks** › เพิ่ม **alarm** › เลือกอุปกรณ์ `pc07` › `http://127.0.0.1:8765/hook` › **อนุญาต http ไปยังเครื่องนี้** › **บันทึกความลับ** นอกโฟลเดอร์ kit · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ `webhook-secret.txt`
 
 <div class="os">macOS · Linux</div>
 
