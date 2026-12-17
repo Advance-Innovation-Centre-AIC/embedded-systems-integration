@@ -25,7 +25,8 @@ h1{font-size:1.5rem;line-height:1.4}h2{margin-top:2.5rem;border-bottom:2px solid
 <li><a href="#s5">ส่วนที่ 5: n8n</a></li>
 </ul>
 <h2 id="s1">ส่วนที่ 1: คีย์อ่านอย่างเดียว</h2>
-<p class="note">บรรทัดแรกจะรอรหัส: วาง ADMIN_PASSWORD จากไฟล์ .env แล้วกด Enter</p>
+<p class="note">บรรทัดแรกจะรอรหัส: เปิดไฟล์ ~/tesaiot-community-edition/.env บนเครื่องของคุณ คัดลอกค่าหลัง ADMIN_PASSWORD= มาวาง แล้วกด Enter (อย่าเปิดไฟล์นี้ตอนแชร์จอ)</p>
+<p class="note">ผลที่ควรได้: บรรทัดที่ 2 พิมพ์ความยาวโทเคนเป็นตัวเลข (ได้ 0 = รหัสผิด) สองคำสั่งท้ายของส่วนนี้ต้องได้ 403 และ 401: คีย์อ่านอย่างเดียวเขียนค่าไม่ได้และขอรายการอุปกรณ์ไม่ได้</p>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; read -rsp "ADMIN_PASSWORD: " PW; echo</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>TOKEN=$(printf '{"email":"admin@localhost","password":"%s"}' "$PW" | curl -s --cacert config/tls/ca-bundle.pem https://localhost/api/v1/auth/login -H 'Content-Type: application/json' -d @- | python3 -c 'import sys,json; print(json.load(sys.stdin)["token"])'); unset PW; echo ${#TOKEN}</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>(umask 077; curl -s --cacert config/tls/ca-bundle.pem -X POST https://localhost/api/v1/organizations/default-org/api-keys -H @&lt;(printf 'Authorization: Bearer %s' "$TOKEN") -H 'Content-Type: application/json' -d '{"name":"conn6","expires_in_days":7}' | python3 -c 'import sys,json; print(json.load(sys.stdin)["api_key"])' &gt; ~/ce-readonly.key; printf 'X-API-KEY: %s\n' "$(cat ~/ce-readonly.key)" &gt; ~/ce-readonly.header); unset TOKEN; ls -l ~/ce-readonly.*</code></pre></div>
@@ -139,6 +140,7 @@ END_OF_FILE
 <h2 id="s3">ส่วนที่ 3: React dashboard (react-telemetry-dashboard)</h2>
 <p class="note">ถ้าหน้าเว็บส่วนที่ 2 ยังรันอยู่ กด Ctrl+C หยุดก่อน (ส่วนนี้ใช้ localhost:3000 เหมือนกัน)</p>
 <p class="note">ตั้งรหัสผู้ใช้ใหม่เอง ห้ามมีเครื่องหมาย " หรือ \</p>
+<p class="note">ผลที่ควรได้: ความยาวโทเคนเป็นตัวเลข แล้วได้ 201 (สร้างผู้ใช้สำเร็จ) · CE ให้บัญชีผู้ใช้ทั่วไปล็อกอินได้ 5 ครั้งใน 15 นาที หน้านี้ใช้ 2 ครั้งทุกครั้งที่โหลด จึงไม่ควรรีเฟรชบ่อย</p>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; read -rsp "ADMIN_PASSWORD: " PW; echo</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>read -rsp "ตั้งรหัสผ่านผู้ใช้ใหม่: " VPW; echo</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>TOKEN=$(printf '{"email":"admin@localhost","password":"%s"}' "$PW" | curl -s --cacert config/tls/ca-bundle.pem https://localhost/api/v1/auth/login -H 'Content-Type: application/json' -d @- | python3 -c 'import sys,json; print(json.load(sys.stdin)["token"])'); unset PW; echo ${#TOKEN}</code></pre></div>
@@ -150,8 +152,10 @@ END_OF_FILE
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>npm install --no-audit --no-fund</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>NODE_EXTRA_CA_CERTS=$HOME/tesaiot-community-edition/config/tls/ca-bundle.pem npm run dev</code></pre></div>
 <p class="note">เปิด http://localhost:3000</p>
+<p class="note">เลือกอุปกรณ์ Tiny tank แล้วกด Load Telemetry Data · ดูค่าโดยเอาเมาส์ชี้บนกราฟ กราฟไม่อัปเดตเอง</p>
 <h2 id="s4">ส่วนที่ 4: Node-RED (nodered-integration)</h2>
 <p class="note">หน้าเว็บส่วนที่ 3 รันค้างในเทอร์มินัล: กด Ctrl+C หยุดก่อน</p>
+<p class="note">ถ้าได้ KeyError: token แล้วตามด้วย 0: รหัสผิด หรือล็อกอินครบ 5 ครั้งใน 15 นาทีแล้ว ให้รอ 15 นาที แล้วเริ่มจากบรรทัดแรกของส่วนนี้ใหม่</p>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; read -rsp "รหัสผ่านผู้ใช้ video-viewer: " VPW; echo</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>TOKEN=$(printf '{"email":"video-viewer@localhost","password":"%s"}' "$VPW" | curl -s --cacert config/tls/ca-bundle.pem https://localhost/api/v1/auth/login -H 'Content-Type: application/json' -d @- | python3 -c 'import sys,json; print(json.load(sys.stdin)["token"])'); unset VPW; echo ${#TOKEN}</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd examples/applications/nodered-integration</code></pre></div>
@@ -163,6 +167,7 @@ END_OF_FILE
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>./run.sh build</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>./run.sh start</code></pre></div>
 <p class="note">เปิด http://localhost:1880/api/dashboard/tesaiot-dashboard</p>
+<p class="note">หน้านี้ไม่อัปเดตเอง กด Refresh now เมื่อต้องการค่าล่าสุด</p>
 <p class="note">โทเคนหมดอายุใน 24 ชั่วโมง: ล็อกอินใหม่ เขียน .env ใหม่ แล้ว ./run.sh start</p>
 <h2 id="s5">ส่วนที่ 5: n8n</h2>
 <p class="note">Node-RED รันค้างในเทอร์มินัล: กด Ctrl+C หรือเปิดเทอร์มินัลใหม่</p>
@@ -170,10 +175,15 @@ END_OF_FILE
 <h4>1) เปิด n8n</h4>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; docker run -d --name n8n --network host -e N8N_LISTEN_ADDRESS=127.0.0.1 -e N8N_PERSONALIZATION_ENABLED=false -e N8N_DIAGNOSTICS_ENABLED=false -e GENERIC_TIMEZONE=Asia/Bangkok -e NODE_EXTRA_CA_CERTS=/certs/ca-bundle.pem -v "$PWD/config/tls/ca-bundle.pem:/certs/ca-bundle.pem:ro" -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n:3.6.5</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>until docker logs n8n 2&gt;&amp;1 | grep -q "Editor is now"; do sleep 2; done; echo n8n ready</code></pre></div>
+<p class="note">เปิด http://localhost:5678 สร้างบัญชีเจ้าของ (อีเมล ชื่อ นามสกุล รหัสผ่าน 8 ตัวขึ้นไป มีตัวเลขและตัวพิมพ์ใหญ่) ถ้ามีหน้าต่าง n8n Assistant ให้ปิด</p>
 <h4>2) นำเข้า</h4>
+<p class="note">คำสั่ง xclip ใช้ได้บนหน้าจอเดสก์ท็อป (ติดตั้งด้วย sudo apt-get install -y xclip) ถ้าทำผ่าน SSH ให้ cat ไฟล์นี้แล้วคัดลอกข้อความเอง</p>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>xclip -selection clipboard &lt; examples/integrations/n8n-automation/workflows/telemetry-to-sheets.json</code></pre></div>
-<p>สร้างบัญชีที่ localhost:5678 &gt; /workflow/new &gt; Ctrl+V</p>
+<p class="note">เปิด http://localhost:5678/workflow/new รอจนผืนงานขึ้น คลิกที่ว่างหนึ่งครั้ง แล้วกด Ctrl+V · ถ้ามีหน้าต่าง Pasting this from an AI tool? ให้กด Skip</p>
 <h4>3) แก้</h4>
+<p class="note">ลบโหนด: คลิกโหนดแล้วกดปุ่ม Delete · เพิ่มโหนดโค้ด: พิมพ์ code เลือก Code &gt; Code in JavaScript แล้วแทนที่โค้ดตัวอย่างทั้งหมด</p>
+<p class="note">ดูคีย์สำหรับกรอก credential (อย่าให้ขึ้นจอที่คนอื่นเห็น):</p>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cat ~/ce-readonly.key</code></pre></div>
 <p>- ลบ List Active Devices, Split Devices</p>
 <p>- Get Latest Telemetry &gt; URL: https://localhost/api/v1/devices/tiny-tank/telemetry/last?limit=1</p>
 <p>- Connect to Header Auth: Name X-API-KEY, Value คีย์ใน ~/ce-readonly.key, ชื่อ credential X-API-KEY, Save</p>
@@ -181,11 +191,12 @@ END_OF_FILE
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>const last = $input.first().json.items[0];
 return [{json:{timestamp:last.timestamp,device_id:last.device_id,level:last.data.level,pump:last.data.pump}}];</code></pre></div>
 <h4>4) Execute + เทียบ</h4>
+<p class="note">วางคำสั่งนี้แล้วกด Execute ใน n8n ภายใน 8 วินาที เวลาและค่า level ต้องตรงกัน</p>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; for i in $(seq 8); do curl -s --cacert config/tls/ca-bundle.pem -H @$HOME/ce-readonly.header https://localhost/api/v1/devices/tiny-tank/telemetry/last | python3 -c 'import sys,json;i=json.load(sys.stdin)["items"][0];print(i["timestamp"][11:19],"level",i["data"]["level"])'; sleep 1; done</code></pre></div>
 <h3>n8n ส่วน 5b: workflow แจ้งเตือน (ต่อจากส่วน 5 n8n ยังเปิดอยู่ มี credential X-API-KEY แล้ว)</h3>
 <h4>1) นำเข้า</h4>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; xclip -selection clipboard &lt; examples/integrations/n8n-automation/workflows/device-alert-slack.json</code></pre></div>
-<p>localhost:5678/workflow/new &gt; คลิกพื้นที่ว่าง &gt; Ctrl+V</p>
+<p class="note">เปิด http://localhost:5678/workflow/new คลิกที่ว่างหนึ่งครั้ง แล้วกด Ctrl+V (ถ้ามีหน้าต่าง Pasting this from an AI tool? ให้กด Skip)</p>
 <h4>2) แก้</h4>
 <p>A. ลบ Webhook, Filter Anomaly &gt; + มุมขวาบน &gt; Schedule &gt; Trigger Interval: Minutes (5)</p>
 <p>ลากจาก Schedule Trigger ไป Get Device Info &gt; Tidy up</p>
@@ -197,6 +208,7 @@ const level = last.data.level;
 const alert = level &lt; 30;
 return [{json:{alert,text:(alert?"LOW water ":"OK ")+level+"%",device_id:last.device_id,timestamp:last.timestamp}}];</code></pre></div>
 <h4>3) Execute + เทียบ</h4>
+<p class="note">วางคำสั่งนี้แล้วกด Execute ใน n8n ภายใน 8 วินาที เวลาและค่า level ต้องตรงกัน</p>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; for i in $(seq 8); do curl -s --cacert config/tls/ca-bundle.pem -H @$HOME/ce-readonly.header https://localhost/api/v1/devices/tiny-tank/telemetry/last | python3 -c 'import sys,json;i=json.load(sys.stdin)["items"][0];print(i["timestamp"][11:19],"level",i["data"]["level"])'; sleep 1; done</code></pre></div>
 <script>
 document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",()=>{
