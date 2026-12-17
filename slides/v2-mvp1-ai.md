@@ -209,7 +209,7 @@ python local_agent.py --check
 
 </div></div>
 
-<div class="goal"><b>ควรเห็น:</b> <code>model says:</code> ตามด้วยคำตอบสั้นๆ · โฟลเดอร์ <b>cookbook-kit</b> อยู่ใน <b>BENTO Documents</b> ที่ได้รับแจก</div>
+<div class="goal">ยังไม่มีโปรแกรม: <a href="https://www.python.org/downloads/">python.org/downloads</a> · <a href="https://ollama.com/download">ollama.com/download</a><br><b>ควรเห็น:</b> <code>model says:</code> ตามด้วยคำตอบสั้นๆ · โฟลเดอร์ <b>cookbook-kit</b> อยู่ใน <b>BENTO Documents</b> ที่ได้รับแจก</div>
 <div class="think">address already in use: แอป Ollama เปิดอยู่ ปิดแอปก่อน แล้วรันหน้าต่างที่ 1 ใหม่ · ใช้ llama.cpp แทนได้ (<code>apps/local-ai-agent/README.md</code>)</div>
 <div class="warn">ต้องใช้ <code>qwen3:4b-instruct</code> · <code>qwen3:4b</code> เฉยๆ ช้ากว่า · โมเดลเล็ก <code>qwen2.5:1.5b</code> ตอบผิด อย่าใช้แทน</div>
 

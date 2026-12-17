@@ -26,6 +26,5 @@
 <rect x="20" y="402" width="196" height="32" rx="7" fill="#d9480f"/>
 <text x="118" y="424" font-family="Anuphan, 'IBM Plex Sans Thai', Sarabun, 'Noto Sans Thai', sans-serif" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">4 · USER BTN1 (SW2)</text>
 <text x="593" y="452" font-family="Anuphan, Sarabun, 'Noto Sans Thai', sans-serif" font-size="14" fill="#a3360a" text-anchor="middle">สไลเดอร์อยู่ใต้ขอบจอ</text>
-<text x="118" y="452" font-family="Anuphan, Sarabun, 'Noto Sans Thai', sans-serif" font-size="14" fill="#a3360a" text-anchor="middle">รอยืนยันบนบอร์ด</text>
 <text x="712" y="473" font-family="Anuphan, Sarabun, sans-serif" font-size="12" fill="#555" text-anchor="end">ภาพ: Zephyr Project (Apache-2.0)</text>
 </svg>

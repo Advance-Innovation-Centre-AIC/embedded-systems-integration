@@ -69,7 +69,7 @@ topic ลึกได้ไม่เกิน 12 ระดับ ใช้ QoS 0
 
 ภาพทีละขั้น: [สไลด์คาบ 5 หน้าโบรกเกอร์ห้องเรียน](../slides/esi-s05.html)
 
-1. สร้างการเชื่อมต่อใหม่ ใส่ Host `broker.bentoedge.com`, Port `8886`, Username และ Password ตามข้อ 1 **เปิด** Encryption (tls) และเปิดตรวจใบรับรอง (Validate certificate) ไว้ ไม่ต้องเลือกไฟล์ใบรับรอง (ถ้าต่อไม่ได้และต้องใช้ทางสำรอง: Port `1884` และปิด Encryption)
+1. ติดตั้ง MQTT Explorer จาก [mqtt-explorer.com](https://mqtt-explorer.com/) แล้วสร้างการเชื่อมต่อใหม่ ใส่ Host `broker.bentoedge.com`, Port `8886`, Username และ Password ตามข้อ 1 **เปิด** Encryption (tls) และเปิดตรวจใบรับรอง (Validate certificate) ไว้ ไม่ต้องเลือกไฟล์ใบรับรอง (ถ้าต่อไม่ได้และต้องใช้ทางสำรอง: Port `1884` และปิด Encryption)
 2. กด Connect แล้ว subscribe `bento/<ชื่อผู้ใช้>/#`
 3. Publish ไปที่ `bento/<ชื่อผู้ใช้>/test` ข้อความ `hello` ต้องเห็นข้อความขึ้นในรายการ
 
@@ -182,7 +182,7 @@ BROKER_PASS = "<รหัสบนบัตร>"       # พิมพ์เอ�
 | reTerminal | ไม่มี TLS ใช้ทางสำรองพอร์ต `1884` เท่านั้น |
 | หน้าเว็บ/แอปมือถือ | `wss://broker.bentoedge.com/mqtt` (พอร์ต 443) |
 
-ชื่อผู้ใช้ รหัสผ่าน และ topic เหมือนกันทุกพอร์ต แอปของคาบ 12 ใช้ทางนี้: ตั้ง `CLASS_USER` (พิมพ์เล็กทั้งหมด) ใน `app.js` (ไฟล์ `sessions/s12-mobile-app/app-template/app.js` · โหมดเริ่มต้นของแอปคือ class อยู่แล้ว `USE_CLASS_BROKER: true`) แอปจะถามรหัสผ่านในช่องที่ไม่โชว์ตัวอักษร (ถ้า Chrome ถามบันทึกรหัสผ่าน กด **ไม่**)
+ชื่อผู้ใช้ รหัสผ่าน และ topic เหมือนกันทุกพอร์ต แอปของคาบ 12 ใช้ทางนี้: ตั้ง `CLASS_USER` (พิมพ์เล็กทั้งหมด) ใน `app.js` (ไฟล์ `sessions/s12-mobile-app/app-template/app.js` เปิดด้วย VS Code (ฟรี) หรือ TextEdit/Notepad โหมดข้อความล้วน · โหมดเริ่มต้นของแอปคือ class อยู่แล้ว `USE_CLASS_BROKER: true`) แอปจะถามรหัสผ่านในช่องที่ไม่โชว์ตัวอักษร (ถ้า Chrome ถามบันทึกรหัสผ่าน กด **ไม่**)
 
 ## 7. ต่อไม่ได้ หรือส่งแล้วเงียบ
 

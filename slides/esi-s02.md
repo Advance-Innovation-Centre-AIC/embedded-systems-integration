@@ -1567,13 +1567,13 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 | 2 | `aiot-s01-10-board-knows-itself` | LED กี่ดวง ปุ่มกี่ปุ่ม |
 | 4 | `aiot-s01-01-first-line` | ข้อความขึ้นสามที่ ป้ายบนจอ ลิ้นชัก Console และ TERMINAL |
 | 6 | `hmi-ambient-evening` แก้ประโยคใน `LINES` | ประโยคของเราขึ้นจอเมื่อหมุนลูกบิด |
-| 8 | ตัวอย่างของกลุ่มจาก [สนามของฉัน](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md) | ชื่อ `on_<id ของภารกิจ>()` ที่ตอบภารกิจ |
+| 8 | ตัวอย่างของกลุ่มจาก [สนามของฉัน](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md) | ในแผง **OUTLINE** คลิก `on_<id ของภารกิจ>()` |
 | 9 | `ui-potentiometer-rgb` | หมุนลูกบิด สีบนจอเปลี่ยนตาม (หน้าถัดไป) |
 
 </div>
 </div>
 
-<div class="credit">ขั้นเต็มของทุกข้ออยู่ในใบงาน หัวข้อความสามารถเพิ่มเติม</div>
+<div class="credit">ขั้นเต็มของทุกข้ออยู่ใน<a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-kickoff/README.md">ใบงาน</a> หัวข้อความสามารถเพิ่มเติม</div>
 
 ---
 

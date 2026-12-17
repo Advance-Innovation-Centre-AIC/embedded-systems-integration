@@ -192,7 +192,7 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 1. โค้ชแจกโฟลเดอร์ **BENTO Documents** คัดลอกลงเครื่อง วางไว้ที่ใดก็ได้
 2. เปิด **Terminal** (macOS) หรือ **PowerShell** (Windows)
 3. พิมพ์ `cd ` (มีเว้นวรรค) แล้วลากโฟลเดอร์ `cookbook-kit` มาวาง กด Enter
-4. เช็ก Python
+4. เช็ก Python (ยังไม่มี: ดาวน์โหลดจาก [python.org/downloads](https://www.python.org/downloads/))
 
 ```bash
 python3 --version
@@ -208,7 +208,7 @@ python --version
 
 ## ติดตั้ง Ollama แล้วดึงโมเดล
 
-1. ดาวน์โหลดจาก `https://ollama.com/download` แล้วติดตั้ง
+1. ดาวน์โหลดจาก [ollama.com/download](https://ollama.com/download) แล้วติดตั้ง
 2. ใน terminal พิมพ์
 
 ```bash
@@ -223,7 +223,7 @@ ollama pull qwen3:4b-instruct
 
 ## Ollama: ดาวน์โหลด
 
-เปิด `https://ollama.com/download` เลือกระบบของคุณ · บน Mac กด **Download manually**
+เปิด [ollama.com/download](https://ollama.com/download) เลือกระบบของคุณ · บน Mac กด **Download manually**
 
 <div class="fig"><img src="img/v2/ai/prep_ol_download.webp" alt="Ollama: ดาวน์โหลด"></div>
 

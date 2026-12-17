@@ -195,7 +195,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 
 <div class="tip">ถ้าใช้เครื่องมือ AI ช่วยอ่าน: ก่อนไปคาบ 2 เล่าภาพใหญ่ให้เพื่อนฟังได้ด้วยคำของตัวเอง โดยไม่เปิดโน้ต</div>
 
-<div class="no">ติดตั้ง Scene ไม่ทันก็เริ่มได้ ภาพทุกภาพคือสิ่งที่ควรเห็น และงานรวมทำได้โดยไม่มี Scene · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="no">ขั้นติดตั้ง Scene: <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s09-scene-user/README.md">ใบงานคาบ 9 กิจกรรม 1</a> (ตัวติดตั้งรับจากโค้ชใน Creative & Sharing Space) · ติดตั้งไม่ทันก็เริ่มได้ ภาพทุกภาพคือสิ่งที่ควรเห็น และงานรวมทำได้โดยไม่มี Scene · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
 ---
 
@@ -1057,7 +1057,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 <div class="pstep"><div class="pn">2</div><div class="pslot"><img src="img/course/space-home.webp" alt="ปุ่ม + โพสต์คลิป บนการ์ดของรอบงาน"></div><div class="pcap">กด <b>+ โพสต์คลิป</b> ในรอบสัปดาห์ที่ 1</div></div>
 <div class="pstep"><div class="pn">3</div><div class="pslot"><img src="img/course/space-pick.webp" alt="หน้า เลือกคลิป ขั้น 1/3 มีปุ่ม เลือกคลิปจากเครื่อง และข้อความ ยาวไม่เกิน 2:00 ไฟล์ไม่เกิน 500 MB"></div><div class="pcap"><b>เลือกคลิป</b> ยาวไม่เกิน <b>2:00</b> ไม่เกิน <b>500 MB</b></div></div>
 <div class="pstep"><div class="pn">4</div><div class="pslot"><img src="img/course/space-cover.webp" alt="หน้า เลือกภาพปก มีแถบเลื่อนหาภาพในคลิป และปุ่ม ยกเลิก กับ ใช้ภาพนี้เป็นภาพปก"></div><div class="pcap"><b>เลือกภาพปก</b> ไม่เลือก ระบบเลือกให้เอง</div></div>
-<div class="pstep"><div class="pn">5</div><div class="pslot"><img src="img/course/space-react.webp" alt="หน้าดูคลิปในรอบสัปดาห์ที่ 1 ของ space.bentoedge.com"></div><div class="pcap"><b>ดูคลิปในรอบ</b> กดให้เพื่อนตามเกณฑ์ 3 ครั้ง/เกณฑ์/รอบ</div></div>
+<div class="pstep"><div class="pn">5</div><div class="pslot"><img src="img/course/space-react.webp" alt="หน้าดูคลิปในรอบสัปดาห์ที่ 1 ของ space.bentoedge.com"></div><div class="pcap"><b>ดูคลิปในรอบ</b> กดให้เพื่อนตามเกณฑ์ 3 ครั้ง/เกณฑ์/รอบ (ภาพตัวอย่าง ปุ่มเกณฑ์อยู่บรรทัดล่าง)</div></div>
 </div>
 
 <div class="see pdead"><b>รอบ สัปดาห์ที่ 1 ปิดพุธ 9 ธ.ค. 13:00</b> · โพสต์ทันเวลา = คะแนนงาน · ให้ reaction = คะแนนโบนัส</div>

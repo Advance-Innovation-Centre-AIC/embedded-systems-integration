@@ -91,7 +91,7 @@
 
 - **Smart HMI ของ `farm/` ไม่มีบน Eva ทุกระดับ** ให้ reTerminal รันจอฟาร์ม ส่วน Eva เป็นอุปกรณ์หน้างานที่ส่งค่าเข้ามาทาง MQTT
 - **Smart HMI อื่นของสายนี้ (Eva ได้):** [`hmi-farm-soil`](https://ide.bentoedge.com/?example=hmi-farm-soil), [`hmi-farm-greenhouse`](https://ide.bentoedge.com/?example=hmi-farm-greenhouse), [`hmi-farm-hydroponics`](https://ide.bentoedge.com/?example=hmi-farm-hydroponics), [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond)
-- **Edge AI บน Eva:** ไม่มีแถว AI ของฟาร์มโดยตรง ถ้าจะฟังเสียงปั๊มหรือเครื่องตีน้ำ ใช้ [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) (PREFIX เดิมคือ `industry/` ต้องแก้ topic เอง)
+- **Edge AI บน Eva:** ไม่มีแถว AI ของฟาร์มโดยตรง ถ้าจะฟังเสียงปั๊มหรือเครื่องตีน้ำ ใช้ [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) (ต้นไฟล์มีบรรทัด `PREFIX = "industry/"` แก้เป็น `"farm/"` หรือวางกล่อง 5 บรรทัดจาก Scene ของระบบฟาร์ม ซึ่งมี PREFIX มาให้)
   - ถ้าจะใช้กฎแทน: [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor), [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter)
   - ตัวอย่างที่ครบวง วัด-ตัดสิน-สั่ง-รายงาน: [`aiot-s12-06-sense-decide-act-report`](https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report)
 - **Modbus บน reTerminal:** มี ใช้ได้กับ [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid), [`hmi-farm-scene-pro`](https://ide.bentoedge.com/?example=hmi-farm-scene-pro), [`hmi-farm-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-farm-3level-reterminal) ฝึกพื้นฐานก่อนด้วย [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump)
@@ -170,12 +170,12 @@
   - สิ่งแวดล้อม: [`hmi-environment-air-quality`](https://ide.bentoedge.com/?example=hmi-environment-air-quality), [`hmi-environment-water-quality`](https://ide.bentoedge.com/?example=hmi-environment-water-quality), [`hmi-environment-flood-noise`](https://ide.bentoedge.com/?example=hmi-environment-flood-noise)
 - **Edge AI บน Eva:** [`hmi-ai-room-presence`](https://ide.bentoedge.com/?example=hmi-ai-room-presence) ใช้เรดาร์ของ Dev Kit **ไม่มีบน Eva** ใช้ตัวอย่างอื่นแทนได้:
   - วัดเสียงในห้อง: [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter), [`aiot-s08-07-mic-window-stats`](https://ide.bentoedge.com/?example=aiot-s08-07-mic-window-stats)
-  - สั่งไฟด้วยท่าทาง: [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) (PREFIX `homeui/` ต้องแก้ topic เอง)
+  - สั่งไฟด้วยท่าทาง: [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) (ต้นไฟล์มีบรรทัด `PREFIX = "homeui/"` แก้เป็น PREFIX ของระบบที่คุณเปิด หรือวางกล่อง 5 บรรทัดจาก Scene)
 - **Modbus บน reTerminal:** ไม่มีแถว Scene ของสายนี้ที่ใช้ Modbus ถ้าอยากฝึก ใช้ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser)
 - **หลุมที่ต้องเลี่ยง:**
   - [`hmi-building-scene-mid`](https://ide.bentoedge.com/?example=hmi-building-scene-mid) ให้ใช้ภารกิจ "คอมเพรสเซอร์ VRF ตัดจนห้องร้อน" แทน `co2_dcv`
   - [`hmi-energy-scene-mid`](https://ide.bentoedge.com/?example=hmi-energy-scene-mid) ให้ใช้ภารกิจ "อินเวอร์เตอร์ตัดเพราะแรงดันสูง" แทน `tou_dispatch`
-  - [`hmi-weather-scene-basic`](https://ide.bentoedge.com/?example=hmi-weather-scene-basic) รายงานชื่อบอร์ดตายตัว ถ้าหลายคนใช้ Scene เดียวกันจะชนกัน ให้ใช้ [`hmi-weather-scene-mid`](https://ide.bentoedge.com/?example=hmi-weather-scene-mid) หรือแก้ชื่อบอร์ดเอง
+  - [`hmi-weather-scene-basic`](https://ide.bentoedge.com/?example=hmi-weather-scene-basic) และ `-mid` ใช้ชื่อบอร์ดตายตัว ถ้าหลายคนใช้ Scene เดียวกันจะชนกัน ให้แก้บรรทัด `CLIENT = "bento-weather-basic"` (หรือ `"bento-weather-mid"`) เป็นชื่อที่ไม่ซ้ำ
   - ภารกิจ `storm_alert` ของฝั่ง Scene ยาก อย่าใช้เป็นกิจกรรมบังคับ
 
 **เมล็ดไอเดีย MVP**
