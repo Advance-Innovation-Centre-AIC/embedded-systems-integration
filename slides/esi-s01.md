@@ -400,6 +400,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 </ol>
 <div class="see"><b>ควรเห็น</b> ในแผงข้อความ MQTT แถว <code>tiny/pump/cmd</code> จาก<b>บอร์ด</b>ขึ้นเองเมื่อน้ำถึง 20 % และ 80 %</div>
 <div class="credit">เฉลย <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s01-foundation/examples/s01_tiny_tank_auto.py" target="_blank">examples/s01_tiny_tank_auto.py</a> · คัดลอกทั้งไฟล์ได้ บรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</div>
+<div class="credit"><a href="#49">ดูภาพประกอบทีละข้อ หน้า 49</a></div>
 </div>
 </div>
 
@@ -1109,3 +1110,26 @@ s01 | ลองเล่น _/9 | ทบทวน _/9 | มั่นใจ _/5 |
 # เจอกันคาบ 2
 
 <div class="lead">คาบหน้า: จอ Smart HMI ตัวแรกบน Eva Kit และ reTerminal ต่อจากวงจรที่เราเพิ่งทำวันนี้</div>
+
+---
+
+<style scoped>section{font-size:20px}</style>
+
+## ภาคผนวก: ภาพประกอบกิจกรรม 3 (1/2)
+
+<div class="play">
+<div>
+<div class="shot"><img src="img/course/s01-k-auto.webp" alt="โค้ดที่ 1 ที่วางแล้ว: LOW, HIGH = 20, 80 และฟังก์ชัน auto() อยู่ติดเหนือ def draw()" style="max-height:200px"></div>
+<div class="credit">ข้อ 2: <b>ที่ 1</b> อยู่ติดเหนือ <code>def draw():</code></div>
+<div class="shot"><img src="img/course/s01-k-loop.webp" alt="ท้ายไฟล์: simulate() แล้ว auto() แล้ว draw()" style="max-height:100px"></div>
+<div class="credit">ข้อ 3: <code>auto()</code> อยู่ใต้ <code>simulate()</code> และอยู่หน้า <code>draw()</code></div>
+</div>
+<div>
+<div class="shot"><img src="img/course/s01-k-screen.webp" alt="จอจำลองขึ้น LIVE ระดับน้ำ 39 % ปั๊ม P-1 เดิน สั่งแล้ว: เปิด" style="max-height:200px"></div>
+<div class="credit">ข้อ 4: จอขึ้น <b>LIVE</b> · ภาพจาก BENTO Emulator ไม่ใช่บอร์ดจริง</div>
+<div class="shot"><img src="img/course/s01-k-rows.webp" alt="ข้อความ MQTT ใน BENTO Scene สองแถว tiny/pump/cmd ที่มาจากบอร์ด" style="max-height:130px"></div>
+<div class="credit">ควรเห็น: แถว <code>tiny/pump/cmd</code> จาก<b>บอร์ด</b></div>
+</div>
+</div>
+
+<div class="credit"><a href="#11">กลับไปหน้า 11</a></div>

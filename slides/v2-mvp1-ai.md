@@ -235,7 +235,7 @@ python local_agent.py --check
 
 1. **Scene** เปิดระบบ **ร้านกาแฟสาขา** ตัวทางการ (ไม่ใช่ `my-boards`)
 2. **แผงช่าง** › **เหตุขัดข้อง** › **กระดาษใบเสร็จหมด**
-3. **ตั้งค่า** › **AI และ API** › **ผู้ช่วย AI** › เปิด **ให้ AI อ่านข้อมูลจาก Scene**
+3. **ตั้งค่า** › **AI และ API** › **ผู้ช่วย AI** › เปิด **ให้ AI อ่านข้อมูลจาก Scene** › หน้าต่าง **เปิดผู้ช่วย AI (MCP)** กด **อนุญาต** (ปุ่มที่เลือกไว้คือ **ไม่อนุญาต**)
 4. รัน agent แล้วพิมพ์คำถาม
 
 <div class="os">macOS · Linux</div>
@@ -255,7 +255,12 @@ python local_agent.py --chat
 ```
 
 </div><div>
-<img src="img/v2/ai/popup_connect.webp" alt="หน้าต่าง โปรแกรม (ชื่อแอป) ขออ่านข้อมูลจาก Scene ปุ่ม อนุญาต และ ไม่อนุญาต" style="max-height:340px">
+
+<img src="img/v2/s04_K_ai_popup_on.webp" alt="หน้าต่าง เปิดผู้ช่วย AI (MCP) ที่ขึ้นตอนเปิดสวิตช์" style="width:62%;display:block;margin:0 auto;box-shadow:none">
+<img src="img/v2/s04_K_ai_popup_on_btn.webp" alt="ปุ่ม อนุญาต และ ไม่อนุญาต โดยปุ่มที่เลือกไว้คือ ไม่อนุญาต" style="width:62%;display:block;margin:0 auto;box-shadow:none">
+<div class="credit">ข้อ 3 (ครั้งที่ 1) กด <b>อนุญาต</b> · ด้านล่างคือครั้งที่ 2 ตอนถาม</div>
+
+<img src="img/v2/ai/popup_connect.webp" alt="หน้าต่าง โปรแกรม (ชื่อแอป) ขออ่านข้อมูลจาก Scene ปุ่ม อนุญาต และ ไม่อนุญาต" style="max-height:265px;display:block;margin:0 auto">
 <div class="warn">หน้าต่างนี้ขึ้นตอนถามข้อแรก กด <b>อนุญาต</b> ภายใน 2 นาที · ปุ่มที่เลือกไว้คือ <b>ไม่อนุญาต</b> อย่ากด Enter</div>
 <div class="credit">ในภาพ โปรแกรมชื่อ mcptee.sh คือตัวบันทึกของผู้ซ้อม เครื่องคุณจะขึ้นชื่ออื่น</div>
 </div></div>
@@ -431,6 +436,8 @@ $env:LINE_TO = [System.Net.NetworkCredential]::new('', $s).Password
 Remove-Item Env:LINE_API_BASE -ErrorAction SilentlyContinue
 ```
 
+<div class="tip">Windows: ถ้าขึ้นคำเตือนวางหลายบรรทัด กด <b>Paste anyway</b> · วางแล้ว<b>อย่าเพิ่งกด Enter</b> พิมพ์ค่าตรงที่ถามแล้วกด <span class="kbd">Enter</span> ทีละค่า · หลังค่าสุดท้ายกด <span class="kbd">Enter</span> อีกครั้ง</div>
+
 <div class="tip">ขั้นตอนบนเว็บ LINE พร้อมรูป: <code>cookbook-kit/docs/line-setup/README_th.md</code></div>
 </div><div>
 <div class="warn"><b>ห้าม</b>วาง token ในโค้ด แชต ไฟล์ หรือภาพหน้าจอ · terminal นี้<b>ห้ามใช้รัน AI agent</b></div>
@@ -462,6 +469,8 @@ read -s TELEGRAM_BOT_TOKEN; export TELEGRAM_BOT_TOKEN
 $s = Read-Host -AsSecureString 'Telegram token'
 $env:TELEGRAM_BOT_TOKEN = [System.Net.NetworkCredential]::new('', $s).Password
 ```
+
+<div class="tip">Windows: ถ้าขึ้นคำเตือนวางหลายบรรทัด กด <b>Paste anyway</b> · วางแล้ว<b>อย่าเพิ่งกด Enter</b> พิมพ์ค่าตรงที่ถามแล้วกด <span class="kbd">Enter</span> ทีละค่า · หลังค่าสุดท้ายกด <span class="kbd">Enter</span> อีกครั้ง</div>
 
 3. ทักบอตของคุณ 1 ข้อความ แล้วรัน
 

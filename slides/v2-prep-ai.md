@@ -512,6 +512,8 @@ $s = Read-Host -AsSecureString 'Your user ID'
 $env:LINE_TO = [System.Net.NetworkCredential]::new('', $s).Password
 ```
 
+<div class="tip">Windows: ถ้าขึ้นคำเตือนวางหลายบรรทัด กด <b>Paste anyway</b> · วางแล้ว<b>อย่าเพิ่งกด Enter</b> พิมพ์ค่าตรงที่ถามแล้วกด <span class="kbd">Enter</span> ทีละค่า · หลังค่าสุดท้ายกด <span class="kbd">Enter</span> อีกครั้ง</div>
+
 <div class="warn">terminal ที่มี token ห้ามรัน AI agent · token หลุด: ดูวิธีเพิกถอนใน <code>cookbook-kit/docs/line-setup/README_th.md</code></div>
 
 
@@ -608,6 +610,8 @@ $s = Read-Host -AsSecureString 'Telegram token'
 $env:TELEGRAM_BOT_TOKEN = [System.Net.NetworkCredential]::new('', $s).Password
 python tools/whoami_telegram.py
 ```
+
+<div class="tip">Windows: ถ้าขึ้นคำเตือนวางหลายบรรทัด กด <b>Paste anyway</b> · วางแล้ว<b>อย่าเพิ่งกด Enter</b> พิมพ์ค่าตรงที่ถามแล้วกด <span class="kbd">Enter</span> ทีละค่า · หลังค่าสุดท้ายกด <span class="kbd">Enter</span> อีกครั้ง</div>
 
 
 <div class="see"><b>ควรเห็น</b> <code>chat id 123456789 (private)</code> แล้วตั้ง <code>TELEGRAM_CHAT_ID</code> เป็นเลขนั้น</div>
