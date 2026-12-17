@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ดึงค่าจาก TESAIoT CE ไปใช้ในแอปอื่น: คำสั่งทั้งหมด</title>
+<style>
+body{font-family:"IBM Plex Sans Thai",system-ui,sans-serif;max-width:52rem;margin:0 auto;padding:1.5rem;line-height:1.7;color:#1c1f24;background:#fff}
+h1{font-size:1.5rem;line-height:1.4}h2{margin-top:2.5rem;border-bottom:2px solid #d98e04;padding-bottom:.2rem;font-size:1.25rem}h3{font-size:1.1rem}h4{margin-bottom:.3rem}
+.cmd{position:relative;margin:.6rem 0}pre{background:#0f1217;color:#e6e8eb;padding:2.4rem .9rem .9rem;border-radius:6px;overflow:auto;max-height:26rem;font-size:.85rem;line-height:1.5}
+.cmd button{position:absolute;top:.45rem;right:.5rem;font:inherit;font-size:.8rem;padding:.1rem .7rem;border-radius:4px;border:1px solid #6b7280;background:#1f2430;color:#fff;cursor:pointer}
+.note{background:#fff6e0;border-left:4px solid #d98e04;padding:.4rem .8rem}
+@media(prefers-color-scheme:dark){body{background:#15171b;color:#e6e8eb}.note{background:#2b2413}}
+</style>
+</head>
+<body>
+<h1>ดึงค่าจาก TESAIoT CE ไปใช้ในแอปอื่น: หน้าเว็บ, React, Node-RED, n8n</h1>
+<p>หน้านี้คือคำสั่งทั้งหมดของวิดีโอ เรียงตามลำดับ กดปุ่มคัดลอกแล้ววางในเทอร์มินัลทีละช่อง</p>
+<p class="note">สิ่งที่ต้องมีก่อน: เครื่อง Linux (ทดสอบบน Debian 12) ที่ติดตั้ง TESAIoT CE 1.3.8 ไว้แล้ว และ BENTO Scene (ถังน้ำเล็ก) กำลังส่งค่า level และ pump เข้าอุปกรณ์ tiny-tank ทุกคำสั่งทำบนเครื่องเดียวกับ CE</p>
+<ul>
+<li><a href="#s1">ส่วนที่ 1: คีย์อ่านอย่างเดียว</a></li>
+<li><a href="#s2">ส่วนที่ 2: หน้าเว็บอ่านค่าสด (live-streaming-dashboard)</a></li>
+<li><a href="#s3">ส่วนที่ 3: React dashboard (react-telemetry-dashboard)</a></li>
+<li><a href="#s4">ส่วนที่ 4: Node-RED (nodered-integration)</a></li>
+<li><a href="#s5">ส่วนที่ 5: n8n</a></li>
+</ul>
+<h2 id="s1">ส่วนที่ 1: คีย์อ่านอย่างเดียว</h2>
+<p class="note">บรรทัดแรกจะรอรหัส: วาง ADMIN_PASSWORD จากไฟล์ .env แล้วกด Enter</p>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; read -rsp "ADMIN_PASSWORD: " PW; echo</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>TOKEN=$(printf '{"email":"admin@localhost","password":"%s"}' "$PW" | curl -s --cacert config/tls/ca-bundle.pem https://localhost/api/v1/auth/login -H 'Content-Type: application/json' -d @- | python3 -c 'import sys,json; print(json.load(sys.stdin)["token"])'); unset PW; echo ${#TOKEN}</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>(umask 077; curl -s --cacert config/tls/ca-bundle.pem -X POST https://localhost/api/v1/organizations/default-org/api-keys -H @&lt;(printf 'Authorization: Bearer %s' "$TOKEN") -H 'Content-Type: application/json' -d '{"name":"conn6","expires_in_days":7}' | python3 -c 'import sys,json; print(json.load(sys.stdin)["api_key"])' &gt; ~/ce-readonly.key; printf 'X-API-KEY: %s\n' "$(cat ~/ce-readonly.key)" &gt; ~/ce-readonly.header); unset TOKEN; ls -l ~/ce-readonly.*</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>for i in 1 2 3; do curl -s --cacert config/tls/ca-bundle.pem -H @$HOME/ce-readonly.header https://localhost/api/v1/devices/tiny-tank/telemetry/last | python3 -c 'import sys,json; i=json.load(sys.stdin)["items"][0]; print(i["timestamp"], i["data"])'; sleep 10; done</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>curl -s -o /dev/null -w '%{http_code}\n' --cacert config/tls/ca-bundle.pem -H @$HOME/ce-readonly.header -H 'Content-Type: application/json' -X POST https://localhost/api/v1/telemetry -d '{"device_id":"tiny-tank","data":{"level":99}}'</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>curl -s -o /dev/null -w '%{http_code}\n' --cacert config/tls/ca-bundle.pem -H @$HOME/ce-readonly.header https://localhost/api/v1/devices</code></pre></div>
+<h2 id="s2">ส่วนที่ 2: หน้าเว็บอ่านค่าสด (live-streaming-dashboard)</h2>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>curl -fsSL https://deb.nodesource.com/setup_22.x -o ~/nodesource_setup.sh &amp;&amp; sudo -E bash ~/nodesource_setup.sh</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>sudo apt-get install -y nodejs &amp;&amp; node -v</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition/examples/applications/live-streaming-dashboard</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cat &gt; src/PollingApp.tsx &lt;&lt;'END_OF_FILE'
+// Read-only live view: asks CE for the latest reading once a second (REST, not MQTT).
+// The API key never reaches the browser: the Vite dev server adds it (vite.config.ts).
+import { useEffect, useState } from 'react';
+import { StreamChart } from './components/Charts/StreamChart';
+import type { ChartDataPoint, SeriesConfig } from './types';
+
+const COLORS = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#a855f7', '#06b6d4'];
+
+export default function PollingApp() {
+  const [deviceId, setDeviceId] = useState('');
+  const [watching, setWatching] = useState('');
+  const [points, setPoints] = useState&lt;ChartDataPoint[]&gt;([]);
+  const [note, setNote] = useState('Type a device ID, then press Watch');
+
+  useEffect(() =&gt; {
+    if (!watching) return;
+    setPoints([]);
+    let last = '';
+    const read = async () =&gt; {
+      const res = await fetch(`/api/v1/devices/${encodeURIComponent(watching)}/telemetry/last`);
+      if (!res.ok) return setNote(`CE answered ${res.status}`);
+      const item = (await res.json()).items?.[0];
+      if (!item) return setNote('No data yet');
+      setNote(`Latest reading: ${item.timestamp}`);
+      if (item.timestamp === last) return;
+      last = item.timestamp;
+      const numbers = Object.fromEntries(
+        Object.entries(item.data as Record&lt;string, unknown&gt;).filter(([, v]) =&gt; typeof v === 'number'),
+      );
+      setPoints((p) =&gt; [...p, { timestamp: item.timestamp, ...numbers }].slice(-300));
+    };
+    const timer = setInterval(() =&gt; void read(), 1000);
+    return () =&gt; clearInterval(timer);
+  }, [watching]);
+
+  const newest = points[points.length - 1] ?? {};
+  const series: SeriesConfig[] = Object.keys(newest)
+    .filter((key) =&gt; key !== 'timestamp')
+    .map((key, i) =&gt; ({ key, name: key, color: COLORS[i % COLORS.length], yAxisId: 'left', visible: true }));
+
+  return (
+    &lt;div className="min-h-screen bg-gray-900 text-white p-6 space-y-4"&gt;
+      &lt;h1 className="text-2xl font-bold"&gt;TESAIoT live values (read-only)&lt;/h1&gt;
+      &lt;form className="flex gap-2" onSubmit={(e) =&gt; { e.preventDefault(); setWatching(deviceId.trim()); }}&gt;
+        &lt;input className="px-4 py-2 bg-gray-800 border border-gray-600 rounded" placeholder="device ID"
+          value={deviceId} onChange={(e) =&gt; setDeviceId(e.target.value)} /&gt;
+        &lt;button className="px-4 py-2 bg-blue-600 rounded"&gt;Watch&lt;/button&gt;
+      &lt;/form&gt;
+      &lt;p className="text-gray-400"&gt;{note}&lt;/p&gt;
+      &lt;div className="flex flex-wrap gap-4"&gt;
+        {series.map((s) =&gt; (
+          &lt;div key={s.key} className="bg-gray-800 rounded p-3"&gt;
+            &lt;div className="text-sm text-gray-400"&gt;{s.key}&lt;/div&gt;
+            &lt;div className="text-2xl" style={{ color: s.color }}&gt;{String(newest[s.key as keyof typeof newest])}&lt;/div&gt;
+          &lt;/div&gt;
+        ))}
+      &lt;/div&gt;
+      {points.length &gt; 0 &amp;&amp; &lt;StreamChart data={points} series={series} height={380} /&gt;}
+    &lt;/div&gt;
+  );
+}
+END_OF_FILE
+</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cat &gt; vite.config.ts &lt;&lt;'END_OF_FILE'
+import { defineConfig, loadEnv } from 'vite';
+import react from '@vitejs/plugin-react';
+import path from 'path';
+
+// https://vitejs.dev/config/
+export default defineConfig(({ mode }) =&gt; {
+  // TESAIOT_ORG_KEY has no VITE_ prefix, so it stays in this server and never enters the page.
+  const env = loadEnv(mode, process.cwd(), '');
+  return {
+    plugins: [react()],
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, './src'),
+      },
+    },
+    server: {
+      port: 3000,
+      open: false,
+      proxy: {
+        '/api': { target: 'https://localhost', headers: { 'X-API-KEY': env.TESAIOT_ORG_KEY } },
+      },
+    },
+    build: {
+      outDir: 'dist',
+      sourcemap: true,
+    },
+  };
+});
+END_OF_FILE
+</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>sed -i "s#import App from './App';#import App from './PollingApp';#" src/main.tsx &amp;&amp; grep -n PollingApp src/main.tsx</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>printf 'TESAIOT_ORG_KEY=%s\n' "$(cat ~/ce-readonly.key)" &gt; .env &amp;&amp; chmod 600 .env &amp;&amp; grep -n '^.env' .gitignore</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>npm install --no-audit --no-fund</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>NODE_EXTRA_CA_CERTS=$HOME/tesaiot-community-edition/config/tls/ca-bundle.pem npm run dev</code></pre></div>
+<p class="note">เปิด http://localhost:3000 พิมพ์ tiny-tank แล้วกด Enter</p>
+<h2 id="s3">ส่วนที่ 3: React dashboard (react-telemetry-dashboard)</h2>
+<p class="note">ถ้าหน้าเว็บส่วนที่ 2 ยังรันอยู่ กด Ctrl+C หยุดก่อน (ส่วนนี้ใช้ localhost:3000 เหมือนกัน)</p>
+<p class="note">ตั้งรหัสผู้ใช้ใหม่เอง ห้ามมีเครื่องหมาย " หรือ \</p>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; read -rsp "ADMIN_PASSWORD: " PW; echo</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>read -rsp "ตั้งรหัสผ่านผู้ใช้ใหม่: " VPW; echo</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>TOKEN=$(printf '{"email":"admin@localhost","password":"%s"}' "$PW" | curl -s --cacert config/tls/ca-bundle.pem https://localhost/api/v1/auth/login -H 'Content-Type: application/json' -d @- | python3 -c 'import sys,json; print(json.load(sys.stdin)["token"])'); unset PW; echo ${#TOKEN}</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>curl -s -o /dev/null -w '%{http_code}\n' --cacert config/tls/ca-bundle.pem -X POST https://localhost/api/v1/users/ -H @&lt;(printf 'Authorization: Bearer %s' "$TOKEN") -H 'Content-Type: application/json' -d @&lt;(printf '{"email":"video-viewer@localhost","password":"%s","role":"user"}' "$VPW"); unset TOKEN</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd examples/applications/react-telemetry-dashboard</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>sed -i 's#"@vitejs/plugin-react": "^4.7.0"#"@vitejs/plugin-react": "^6.3.1"#; s#"vite": "^5.4.21"#"vite": "^8.4.4"#; s#"vitest": "^4.0.16"#"vitest": "^5.1.2"#' package.json</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>sed -i 's/secure: false/secure: true/' vite.config.ts &amp;&amp; grep -n 'secure' vite.config.ts</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>(umask 077; printf 'VITE_DEV_PROXY_TARGET=https://localhost\nVITE_ADMIN_EMAIL=video-viewer@localhost\nVITE_ADMIN_PASSWORD=%s\n' "$VPW" &gt; .env); unset VPW</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>npm install --no-audit --no-fund</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>NODE_EXTRA_CA_CERTS=$HOME/tesaiot-community-edition/config/tls/ca-bundle.pem npm run dev</code></pre></div>
+<p class="note">เปิด http://localhost:3000</p>
+<h2 id="s4">ส่วนที่ 4: Node-RED (nodered-integration)</h2>
+<p class="note">หน้าเว็บส่วนที่ 3 รันค้างในเทอร์มินัล: กด Ctrl+C หยุดก่อน</p>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; read -rsp "รหัสผ่านผู้ใช้ video-viewer: " VPW; echo</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>TOKEN=$(printf '{"email":"video-viewer@localhost","password":"%s"}' "$VPW" | curl -s --cacert config/tls/ca-bundle.pem https://localhost/api/v1/auth/login -H 'Content-Type: application/json' -d @- | python3 -c 'import sys,json; print(json.load(sys.stdin)["token"])'); unset VPW; echo ${#TOKEN}</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd examples/applications/nodered-integration</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>(umask 077; printf 'TESAIOT_BASE_URL=https://localhost/api/v1\nTESAIOT_API_KEY=%s\nNODE_RED_FLOW_FILE=flows/tesaiot-dashboard.json\nNODE_RED_CREDENTIAL_SECRET=%s\nNODE_RED_LOG_LEVEL=info\nTESAIOT_DEFAULT_DEVICE_ID=tiny-tank\nNODE_EXTRA_CA_CERTS=../../../config/tls/ca-bundle.pem\n' "$TOKEN" "$(openssl rand -hex 16)" &gt; .env); unset TOKEN</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>sed -i '623s/"height": 8,/"height": 0,/; 1257s/"height": 8,/"height": 0,/; s/data?\.data_temperature ??/data?.level ?? data?.data_temperature ??/; s/payload?\.data_temperature ??/payload?.level ?? payload?.data_temperature ??/; s/Temp \\u00b0C/Level/g; s/Avg temp/Avg level/; s/ + .\s*\\u00b0C.//' flows/tesaiot-dashboard.json</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>sed -i 's/headers\[.X-API-KEY.\] = config\.apiKey;/headers[\x27Authorization\x27] = `Bearer ${config.apiKey}`;/' src/lib/client.ts</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>sed -i '/npm_exec run patch-dashboard/d' run.sh</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>grep -c 'level' flows/tesaiot-dashboard.json; grep -n 'Authorization' src/lib/client.ts; grep -c patch-dashboard run.sh</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>./run.sh build</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>./run.sh start</code></pre></div>
+<p class="note">เปิด http://localhost:1880/api/dashboard/tesaiot-dashboard</p>
+<p class="note">โทเคนหมดอายุใน 24 ชั่วโมง: ล็อกอินใหม่ เขียน .env ใหม่ แล้ว ./run.sh start</p>
+<h2 id="s5">ส่วนที่ 5: n8n</h2>
+<p class="note">Node-RED รันค้างในเทอร์มินัล: กด Ctrl+C หรือเปิดเทอร์มินัลใหม่</p>
+<h3>n8n กับ CE 1.3.8 (ใช้คีย์จากส่วนที่ 1)</h3>
+<h4>1) เปิด n8n</h4>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; docker run -d --name n8n --network host -e N8N_LISTEN_ADDRESS=127.0.0.1 -e N8N_PERSONALIZATION_ENABLED=false -e N8N_DIAGNOSTICS_ENABLED=false -e GENERIC_TIMEZONE=Asia/Bangkok -e NODE_EXTRA_CA_CERTS=/certs/ca-bundle.pem -v "$PWD/config/tls/ca-bundle.pem:/certs/ca-bundle.pem:ro" -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n:3.6.5</code></pre></div>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>until docker logs n8n 2&gt;&amp;1 | grep -q "Editor is now"; do sleep 2; done; echo n8n ready</code></pre></div>
+<h4>2) นำเข้า</h4>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>xclip -selection clipboard &lt; examples/integrations/n8n-automation/workflows/telemetry-to-sheets.json</code></pre></div>
+<p>สร้างบัญชีที่ localhost:5678 &gt; /workflow/new &gt; Ctrl+V</p>
+<h4>3) แก้</h4>
+<p>- ลบ List Active Devices, Split Devices</p>
+<p>- Get Latest Telemetry &gt; URL: https://localhost/api/v1/devices/tiny-tank/telemetry/last?limit=1</p>
+<p>- Connect to Header Auth: Name X-API-KEY, Value คีย์ใน ~/ce-readonly.key, ชื่อ credential X-API-KEY, Save</p>
+<p>- ลบ Append to Sheet &gt; + &gt; Code in JavaScript ชื่อ Sheet row (stand-in):</p>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>const last = $input.first().json.items[0];
+return [{json:{timestamp:last.timestamp,device_id:last.device_id,level:last.data.level,pump:last.data.pump}}];</code></pre></div>
+<h4>4) Execute + เทียบ</h4>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; for i in $(seq 8); do curl -s --cacert config/tls/ca-bundle.pem -H @$HOME/ce-readonly.header https://localhost/api/v1/devices/tiny-tank/telemetry/last | python3 -c 'import sys,json;i=json.load(sys.stdin)["items"][0];print(i["timestamp"][11:19],"level",i["data"]["level"])'; sleep 1; done</code></pre></div>
+<h3>n8n ส่วน 5b: workflow แจ้งเตือน (ต่อจากส่วน 5 n8n ยังเปิดอยู่ มี credential X-API-KEY แล้ว)</h3>
+<h4>1) นำเข้า</h4>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; xclip -selection clipboard &lt; examples/integrations/n8n-automation/workflows/device-alert-slack.json</code></pre></div>
+<p>localhost:5678/workflow/new &gt; คลิกพื้นที่ว่าง &gt; Ctrl+V</p>
+<h4>2) แก้</h4>
+<p>A. ลบ Webhook, Filter Anomaly &gt; + มุมขวาบน &gt; Schedule &gt; Trigger Interval: Minutes (5)</p>
+<p>ลากจาก Schedule Trigger ไป Get Device Info &gt; Tidy up</p>
+<p>B. Get Device Info &gt; URL: https://localhost/api/v1/devices/tiny-tank/telemetry/last?limit=1</p>
+<p>ชื่อโหนด Get latest level (Header Auth: X-API-KEY ตัวเดิม)</p>
+<p>C. ลบ Send Slack Alert &gt; + &gt; Code in JavaScript ชื่อ Alert text (stand-in):</p>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>const last = $input.first().json.items[0];
+const level = last.data.level;
+const alert = level &lt; 30;
+return [{json:{alert,text:(alert?"LOW water ":"OK ")+level+"%",device_id:last.device_id,timestamp:last.timestamp}}];</code></pre></div>
+<h4>3) Execute + เทียบ</h4>
+<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; for i in $(seq 8); do curl -s --cacert config/tls/ca-bundle.pem -H @$HOME/ce-readonly.header https://localhost/api/v1/devices/tiny-tank/telemetry/last | python3 -c 'import sys,json;i=json.load(sys.stdin)["items"][0];print(i["timestamp"][11:19],"level",i["data"]["level"])'; sleep 1; done</code></pre></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",()=>{
+  navigator.clipboard.writeText(b.nextElementSibling.textContent).then(()=>{b.textContent="คัดลอกแล้ว";setTimeout(()=>b.textContent="คัดลอก",1500)});
+}));
+</script>
+</body>
+</html>
