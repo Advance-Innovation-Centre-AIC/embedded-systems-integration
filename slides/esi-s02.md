@@ -322,7 +322,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา ใช้ <b>Run on Emulator</b> แทน · reTerminal ไม่ต้องกด Connect เสียบไฟแล้วรอหน้า BENTO · ถ้าโค้ชสั่ง Flash ทำตามขั้น Flash ในใบงาน</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา ใช้ <b>Run on Emulator</b> แทน · reTerminal ไม่ต้องกด Connect เสียบไฟแล้วรอหน้า BENTO · ถ้าโค้ชสั่ง Flash ทำตาม <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s02-kickoff/README.md#ลงเฟิร์มแวร์ใหม่-เฉพาะเมื่อโค้ชบอก">ขั้นลงเฟิร์มแวร์ใหม่ในใบงาน</a></div>
 
 ---
 
@@ -1144,7 +1144,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps" style="counter-reset:st 6"><li><span>ใน <b>BENTO IDE</b> กด <b>จับคู่ · Pair</b></span></li></ol>
 </div>
 </div>
-<div class="tip" style="font-size:.66em">ถ้า Chrome ขึ้นกล่องขอสิทธิ์ต่อกับเครื่องนี้ กด <b>Allow</b> · รหัสใช้ได้ 10 นาที ใช้ครั้งเดียว</div>
+<div class="tip" style="font-size:.66em">ถ้า Chrome ขึ้นกล่องขอสิทธิ์ต่อกับเครื่องนี้ กด <b>Allow</b> · รหัสใช้ได้ 10 นาที ใช้ครั้งเดียว · จับคู่ได้สองทาง: ข้อความ QR (คาบ 1) หรือรหัส 9 ตัว (หน้านี้)</div>
 <div class="credit">ภาพจากการลองจริง BENTO Scene 0.7.5 กับ BENTO IDE กล่องเทา = รหัสที่ปิดไว้</div>
 
 ---
@@ -1653,7 +1653,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <!-- nopic-ok: หน้ารายการหัวข้อคลิป -->
 ## คลิปประจำสัปดาห์ที่ 2: ผสมวิดเจ็ตกับฮาร์ดแวร์ (1/3)
 
-<div class="clip"><b>โค้ชสุ่มให้คุณ 1 หัวข้อจากการ์ดข้างล่าง</b> ทำคลิป ยาวไม่เกิน 2:00 นาที · แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) ส่งที่ space.bentoedge.com ส่งก่อนคาบ 3 หัวข้อหนึ่งมีคนได้ 3–4 คนรวมคุณ เลือกตัวอย่าง 2 ตัวจากหัวข้อที่ได้ คนในหัวข้อเดียวกันต่างกันที่คู่ตัวอย่าง และเทคนิคหรือกับดักที่แต่ละคนอธิบาย คนดูคือคนทั่วไปที่ยังไม่รู้เรื่องนี้ ไม่ใช่เฉพาะเพื่อนในห้อง</div>
+<div class="clip"><b>โค้ชสุ่มให้คุณ 1 หัวข้อจากการ์ดข้างล่าง</b> ทำคลิป ยาวไม่เกิน 2:00 นาที · แนะนำแนวตั้ง 9:16 (แนวนอนก็ได้) ส่งที่ space.bentoedge.com ส่งก่อนคาบ 3 หัวข้อหนึ่งมีคนได้ 3–4 คนรวมคุณ เลือกตัวอย่าง 2 ตัวจากหัวข้อที่ได้ คนในหัวข้อเดียวกันต่างกันที่คู่ตัวอย่าง และเทคนิคหรือกับดักที่แต่ละคนอธิบาย คนดูคือคนทั่วไปที่ยังไม่รู้เรื่องนี้ ไม่ใช่เฉพาะเพื่อนในห้อง · อัดบอร์ดจริง: ถ่ายจอบอร์ดด้วยมือถือ อย่าให้เห็นชื่อ Wi-Fi รหัส หรือ PIN</div>
 
 <div class="cards clipcards anim-in" style="grid-template-columns:repeat(2,1fr)">
 <div class="card" style="background:#124e78"><b>b1 จอสั่งฮาร์ดแวร์ (UI → HW)</b>แตะหรือเลื่อนบนจอ แล้ว Eva Kit ทำงานจริง เหตุการณ์ clicked, toggled, value_changed → gpio.led เปิด ปิด หรือหรี่ และ ui.tone <i>(จอ → บอร์ด สั่งงาน)</i><span class="where">เลือก 2 ตัวอย่าง: <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex03-led-control" target="_blank">ตอนที่ 2 · UI→HW · 03. LED Control (Eva Kit)</a> · <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex04-switch-toggle" target="_blank">สวิตช์สลับไฟบนจอ (Switch Toggle, Eva Kit)</a> · <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control" target="_blank">ปุ่มและสไลเดอร์คุมไฟจริง (HW LED Control, Eva Kit)</a> · <a href="https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback" target="_blank">เสียงตอบรับตอนแตะปุ่ม (Sound feedback)</a></span><span class="where">เทคนิค: เช็ก ev["handle"] ว่าเป็นวิดเจ็ตตัวไหน · แปลง 0–255 เป็น 0–100 %</span><span class="where">กับดัก: ลืมเช็ก ev["handle"] แล้วปุ่มไหนถูกกดก็ทำงานเหมือนกันหมด</span></div>
@@ -1704,7 +1704,7 @@ B `val_l.text(str(p) + "%")` → ตัวเลขกลางวงเปล�
 <div class="play" style="grid-template-columns:1.25fr 1fr;gap:16px;align-items:start">
 <div>
 <div class="goal" style="font-size:.78em"><b>1. สร้างฉากของตัวเอง ทาง A หรือ B ด้วย Emulator</b> · <a href="#76">เปิดขั้นทำ</a><br><b>นำมาคาบ 3:</b> ภาพ Scene ของเรา 1 ภาพ ที่การ์ดบอร์ดมีค่าขึ้น</div>
-<div class="goal" style="font-size:.78em"><b>2. เตรียมบอร์ดก่อนคาบ 3</b> · <a href="../index.html#prep">ดูรายการเตรียมของคาบ 3</a></div>
+<div class="goal" style="font-size:.78em"><b>2. เตรียมบอร์ดก่อนคาบ 3</b> · <a href="../index.html#prep">ดูรายการเตรียมของคาบ 3</a> · <a href="#8">ขั้นต่อบอร์ดแบบมีภาพ</a></div>
 <div class="tip" style="font-size:.7em"><b>ต่อบอร์ดจริงเข้า Scene</b> ไม่ใช่การบ้าน ทำต้นคาบ 3 ในห้อง (<a href="v2-s03.html#9">กิจกรรม 0</a>)</div>
 </div>
 <div>

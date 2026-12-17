@@ -165,7 +165,7 @@ section .phone { display: none; }
 
 ---
 
-## เตรียมเครื่อง (ทำจากบ้าน: โมเดลราว 2.5 GB · RAM ว่างราว 4 GB)
+## เตรียมเครื่องจากบ้าน · <a href="v2-prep-ai.html">ภาพทีละขั้น</a> (โมเดลราว 2.5 GB · RAM ว่าง 4 GB)
 
 <style scoped>pre{font-size:.56em} .tip,.warn,.think{font-size:.78em;margin:4px 0}</style>
 
@@ -299,7 +299,7 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 
 ## ทางเลือก: ต่อ AI ตัวอื่นผ่าน MCP (ต้องมีบัญชีของบริการนั้น)
 
-**Scene** › **ตั้งค่า** › **AI และ API** › **ผู้ช่วย AI** › กลุ่ม **ต่อ AI กับ Scene** › กดปุ่ม **คัดลอก** ของโปรแกรมคุณ <b>ไม่พิมพ์เอง</b>
+**Scene** › **ตั้งค่า** › **AI และ API** › **ผู้ช่วย AI** › กลุ่ม **ต่อ AI กับ Scene** › กดปุ่ม **คัดลอก** ของโปรแกรมคุณ <b>ไม่พิมพ์เอง</b> · ภาพทีละขั้น: <a href="v2-prep-ai.html">สไลด์เตรียมเครื่อง</a> ส่วน ข
 
 | โปรแกรม | วางที่ไหน | ข้อความที่คัดลอกได้หน้าตาแบบนี้ |
 |---|---|---|
@@ -316,7 +316,7 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 ```
 
 <div class="think">ระบบนี้มีข้อมูลคน ต้องเปิด <b>ให้ AI อ่านระบบนี้ครั้งนี้</b> ด้วย</div>
-<div class="think">อย่าเชื่อเวลาที่ AI บอก ให้ดูเวลาบนจอ Scene (กำลังแก้ใน 0.8.4)</div>
+<div class="think">อย่าเชื่อเวลาที่ AI บอก ให้ดูเวลาบนจอ Scene</div>
 </div><div>
 <div class="warn"><b>Claude Desktop:</b> ห้ามวาง JSON ทับทั้งไฟล์ ไม่อย่างนั้น MCP ตัวอื่นและค่าตั้งของแอปจะหาย</div>
 <div class="warn"><b>Codex</b> ที่มากับแอป ChatGPT รุ่นใหม่ต้องใช้ <b>Scene 0.8.4 ขึ้นไป</b> (0.8.3 ต่อไม่ได้ และไม่มีอะไรเตือน) · Codex CLI รุ่นเก่าใช้ <code>codex mcp add</code> ไม่ได้ จึงให้แก้ไฟล์เป็นหลัก</div>
@@ -331,7 +331,7 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 
 <div class="phone">ดูบนมือถือ: หมุนจอแนวนอน หรือเปิดบนโน้ตบุ๊ก</div>
 
-<span class="when">คาบ 5 · 40 นาที · ทำหลังส่งงานของคาบ</span>
+<span class="when">คาบ 5 · 1:40–2:00 (20 นาที) · LINE/Telegram จริงทำเพิ่มที่บ้านได้</span>
 
 # ร้านกาแฟส่งข้อความหาเจ้าของร้านเอง
 

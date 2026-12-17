@@ -310,7 +310,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 1 ปุ่มตรวจการเชื่อมต่อ เลข 2 ชื่อ Scene ที่จับคู่และ PREFIX เลข 3 ปุ่มเปิดใน Scene" style="max-height:390px"></div>
-<div class="credit">การ์ด เชื่อมต่อ BENTO Scene หลังจับคู่แล้ว · ① ตรวจการเชื่อมต่อ ② ชื่อ Scene ที่จับคู่ ③ เปิดใน Scene</div>
+<div class="credit">การ์ด เชื่อมต่อ BENTO Scene หลังจับคู่แล้ว · ① ตรวจการเชื่อมต่อ ② ชื่อ Scene ที่จับคู่ ③ เปิดใน Scene · PREFIX ในภาพ (farm/) มาจากอีกระบบ ของคุณจะไม่เหมือน</div>
 </div>
 <div>
 <ol class="steps">
@@ -320,7 +320,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <li><span>TERMINAL ขึ้น <code>[Scene] เติมค่าของ … ให้รอบนี้</code> แล้วแตะ <b>เปิด/ปิดปั๊ม</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ชี้ในแผงข้อความ MQTT ของ Scene ได้ว่า <code>tiny/tank</code> Scene ส่ง · <code>tiny/pump/cmd</code> บอร์ดส่ง · <code>tiny/pump/state</code> Scene ตอบ</div>
-<div class="tip">อย่าพิมพ์ 127.0.0.1 เอง: ปล่อย <code>SCENE_IP = ""</code> แล้วจับคู่ พิมพ์เองได้ <code>could not reach … nothing answered</code> · เปลี่ยนเบราว์เซอร์ หน้าต่างส่วนตัว หรือล้างข้อมูลเว็บ ต้องจับคู่ใหม่ · เผลอกด Block ดูหน้าถัดไป</div>
+<div class="tip">อย่าพิมพ์ 127.0.0.1 เอง: ปล่อย <code>SCENE_IP = ""</code> แล้วจับคู่ พิมพ์เองได้ <code>could not reach … nothing answered</code> · เปลี่ยนเบราว์เซอร์ หน้าต่างส่วนตัว หรือล้างข้อมูลเว็บ ต้องจับคู่ใหม่ · จับคู่ได้สองทาง: วางข้อความ QR (หน้านี้) หรือพิมพ์รหัส 9 ตัว (คาบ 2) · เผลอกด Block ดูหน้าถัดไป</div>
 </div>
 </div>
 
@@ -492,6 +492,12 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 ---
 
+## บอร์ดจริง Eva Kit: ของที่จะได้จับ อยู่ตรงไหน
+
+<div class="fig"><img src="img/steps/s01/eva-kit-parts.svg" alt="PSoC Edge E8 Evaluation Kit: 1 ช่อง USB KitProg3 (J8) มุมซ้ายบน · 2 ลูกบิด POT · 3 ปุ่มสัมผัส CAPSENSE ใต้จอ · 4 ปุ่ม USER BTN1 (SW2) มุมซ้ายล่าง" style="display:block;width:100%;max-height:560px;object-fit:contain;margin:0 auto"></div>
+
+---
+
 ## ความสามารถเพิ่มเติม: สำหรับคนที่เสร็จก่อนเพื่อน
 
 <div class="quest"><b class="lv">เพิ่มเติม A</b> ทำกิจกรรมไหนเสร็จแล้ว กดชื่อหน้าในแถวของกิจกรรมนั้น ทำตามขั้นในหน้านั้นราว 3 นาที<br><b>ผ่านเมื่อ:</b> เห็นผลตรงกับช่อง <b>ควรเห็น</b> ของหน้านั้น</div>
@@ -500,15 +506,15 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 
 | ทำเสร็จแล้ว | ไปหน้าลองเล่น |
 |---|---|
-| เตรียมสนาม | [หน้า 19 Scene ของเราล็อกขั้นไหนแล้ว](#19), [หน้า 37 หาปุ่มจากงานที่ต้องทำ](#37) และ [หน้า 39 รอบเดียวครบสามโซน](#39) |
-| กิจกรรม 1 วงจรแรก | [หน้า 23 วาดแผนผัง topic จากหน้าจอ Scene](#23) |
-| กิจกรรม 2 เซนเซอร์เงียบ | [หน้า 26 ผู้รับไม่รู้ว่าผู้ส่งเงียบไป](#26) |
-| กิจกรรม 3 บอร์ดสั่งปั๊มเอง | [หน้า 29 เปิดข้อความจริงหนึ่งแถว แล้วนับไบต์](#29) และ [หน้า 41 คำตอบที่หลอกตา](#41) |
-| กิจกรรม 4 PLC ฟาร์มผัก | [หน้า 33 PLC ตัดสินใจเอง](#33) และ [หน้า 35 ยกค่าตั้งแล้วดูไฟ ถังสูง](#35) |
+| เตรียมสนาม | [หน้า 20 Scene ของเราล็อกขั้นไหนแล้ว](#20), [หน้า 38 หาปุ่มจากงานที่ต้องทำ](#38) และ [หน้า 40 รอบเดียวครบสามโซน](#40) |
+| กิจกรรม 1 วงจรแรก | [หน้า 24 วาดแผนผัง topic จากหน้าจอ Scene](#24) |
+| กิจกรรม 2 เซนเซอร์เงียบ | [หน้า 27 ผู้รับไม่รู้ว่าผู้ส่งเงียบไป](#27) |
+| กิจกรรม 3 บอร์ดสั่งปั๊มเอง | [หน้า 30 เปิดข้อความจริงหนึ่งแถว แล้วนับไบต์](#30) และ [หน้า 42 คำตอบที่หลอกตา](#42) |
+| กิจกรรม 4 PLC ฟาร์มผัก | [หน้า 34 PLC ตัดสินใจเอง](#34) และ [หน้า 36 ยกค่าตั้งแล้วดูไฟ ถังสูง](#36) |
 
 </div>
 
-<div class="quest"><b class="lv">เพิ่มเติม B</b> ทำ <a href="#23">หน้า 23</a> ให้ครบขั้น 4 คือวาดแผนผัง topic ของ <b>ฟาร์มผัก</b> ต่อจากถังน้ำเล็ก<br><b>ผ่านเมื่อ:</b> ชี้บนแผนผังได้ว่าฟาร์มผักแบ่งเป็นส่วนใดบ้าง เช่น <code>farm/field</code> และ <code>farm/gh</code></div>
+<div class="quest"><b class="lv">เพิ่มเติม B</b> ทำ <a href="#24">หน้า 24</a> ให้ครบขั้น 4 คือวาดแผนผัง topic ของ <b>ฟาร์มผัก</b> ต่อจากถังน้ำเล็ก<br><b>ผ่านเมื่อ:</b> ชี้บนแผนผังได้ว่าฟาร์มผักแบ่งเป็นส่วนใดบ้าง เช่น <code>farm/field</code> และ <code>farm/gh</code></div>
 
 ---
 
@@ -884,7 +890,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 </div>
 </div>
 
-<div style="margin-top:.6em;font-size:.82em"><b>แป้นลัดที่ใช้บ่อย</b> &nbsp; <span class="kbd">L</span> ป้าย &nbsp; <span class="kbd">Q</span> <span class="kbd">E</span> หมุนภาพ &nbsp; <span class="kbd">B</span> โหมดสร้าง &nbsp; <span class="kbd">Cmd+1</span> <span class="kbd">Cmd+2</span> <span class="kbd">Cmd+3</span> พับแผงซ้าย ล่าง ขวา &nbsp; <span class="kbd">Esc</span> ปิดกล่อง</div>
+<div style="margin-top:.6em;font-size:.82em"><b>แป้นลัดที่ใช้บ่อย</b> &nbsp; <span class="kbd">L</span> ป้าย &nbsp; <span class="kbd">Q</span> <span class="kbd">E</span> หมุนภาพ &nbsp; <span class="kbd">B</span> โหมดสร้าง &nbsp; <span class="kbd">Cmd+1</span> <span class="kbd">Cmd+2</span> <span class="kbd">Cmd+3</span> พับแผงซ้าย ล่าง ขวา (Windows: <span class="kbd">Ctrl+1</span> ซ้าย <span class="kbd">Ctrl+2</span> ล่าง) &nbsp; <span class="kbd">Esc</span> ปิดกล่อง</div>
 
 <div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 6 ภาพที่ 14</div>
 
