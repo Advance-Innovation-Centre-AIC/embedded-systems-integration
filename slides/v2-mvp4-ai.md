@@ -402,5 +402,5 @@ python course\mvp4_ai_alarms.py
 </div><div>
 <div class="goal">หน้าจอกว้างเท่ามือถือเห็น <code>crah2</code> สด · LINE จำลอง (หรือโทรศัพท์) ได้ข้อความจาก relay · อ่านสรุปของ <code>mvp4_ai_alarms.py</code> แล้วบอกได้ว่าควรส่งคนหรือยัง</div>
 <div class="think"><b>คิด:</b> Scene ส่งได้ 1 ข้อความต่อ 30 วินาทีต่อ webhook · ถ้าเลือก <b>ทุกอุปกรณ์</b> เตือนของ CRAH 2 อาจไม่ได้ส่ง เพราะอะไร</div>
-<div class="tip">เลิกคาบ: ปิด relay และหน้าเว็บ · ปิด API ในเครื่อง · ถ้าใช้ token จริง reissue (LINE) หรือ <code>/revoke</code> บอต</div>
+<div class="tip">เลิกคาบ: ปิด relay และหน้าเว็บ · <b>เว็บฮุก</b> แถว <code>crah</code> กด <b>ลบ</b> แล้วกด <b>กดอีกครั้งเพื่อลบ</b> · ปิด API ในเครื่อง · ถ้าใช้ token จริง reissue (LINE) หรือ <code>/revoke</code> บอต</div>
 </div></div>

@@ -388,6 +388,8 @@ Scene ถามยืนยันทุกครั้ง
 
 <div class="fig"><img src="img/v2/ai/prep_scene_secret.webp" alt="บันทึกความลับของ webhook"></div>
 
+<div class="tip">ลองเสร็จแล้ว ลบแถวที่เพิ่ม: กด <b>ลบ</b> แล้วกด <b>กดอีกครั้งเพื่อลบ</b> · แต่ละ MVP เพิ่ม webhook ของตัวเอง แถวเก่าที่ค้างทำให้ relay ขึ้น <code>rejected: bad_signature</code></div>
+
 ---
 
 <!-- _class: sec -->

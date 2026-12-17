@@ -255,7 +255,7 @@ python local_agent.py --chat
 ```
 
 </div><div>
-<img src="img/v2/ai/popup_connect.webp" alt="หน้าต่าง มีโปรแกรม AI ขออ่านข้อมูลจาก Scene ปุ่ม อนุญาต และ ไม่อนุญาต" style="max-height:340px">
+<img src="img/v2/ai/popup_connect.webp" alt="หน้าต่าง โปรแกรม (ชื่อแอป) ขออ่านข้อมูลจาก Scene ปุ่ม อนุญาต และ ไม่อนุญาต" style="max-height:340px">
 <div class="warn">หน้าต่างนี้ขึ้นตอนถามข้อแรก กด <b>อนุญาต</b> ภายใน 2 นาที · ปุ่มที่เลือกไว้คือ <b>ไม่อนุญาต</b> อย่ากด Enter</div>
 <div class="credit">ในภาพ โปรแกรมชื่อ mcptee.sh คือตัวบันทึกของผู้ซ้อม เครื่องคุณจะขึ้นชื่ออื่น</div>
 </div></div>
@@ -534,7 +534,7 @@ $env:TELEGRAM_CHAT_ID = '<เลขที่โปรแกรมบอก>'
 ## ต่อ Scene เข้ากับ relay: ลองแบบไม่ส่งจริงก่อน
 
 1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด (webhook ส่งเฉพาะตอน API เปิด)
-2. **Webhooks** › เพิ่มเหตุการณ์ **alarm** › ที่อยู่ `http://127.0.0.1:8765/hook` › ติ๊ก **อนุญาต http ไปยังเครื่องนี้**
+2. **เว็บฮุก (Webhook)** › **ชื่อ** `cafe-line` · **ที่อยู่** `http://127.0.0.1:8765/hook` · เปิด **อนุญาต http ไปยังเครื่องนี้** › **เพิ่ม webhook** (หน้าถัดไป)
 3. **บันทึกความลับ** ลงไฟล์ **นอก** โฟลเดอร์ cookbook-kit: `~/.config/bento-scene/webhook-secret.txt` (Windows: `%APPDATA%\bento-scene\webhook-secret.txt`) · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ `webhook-secret.txt`
 
 <style scoped>pre{font-size:.56em}</style>
@@ -572,6 +572,15 @@ line would send:                      (Telegram ขึ้น telegram would send
 route 1 -> line: ok
 ```
 
+
+---
+
+## เว็บฮุก: ใส่ชื่อก่อนกดเพิ่ม
+
+<div style="text-align:center"><img src="img/v2/mvp1_K_webhook_name.webp" alt="ฟอร์มเว็บฮุกของ BENTO Scene ช่องชื่อ cafe-line ที่อยู่ เมื่อ สัญญาณเตือนทุกระดับ ของอุปกรณ์ ทุกอุปกรณ์ เปิดอนุญาต http ไปยังเครื่องนี้ และปุ่ม เพิ่ม webhook" style="max-height:420px"></div>
+
+<div class="see">ช่อง <b>ที่อยู่</b> แคบ เห็นแค่บางส่วน พิมพ์ให้ครบ <code>http://127.0.0.1:8765/hook</code> · ไม่ใส่ชื่อ จะขึ้นตัวแดง <b>ตั้งชื่อก่อน</b> ใต้ช่องที่อยู่</div>
+
 ---
 
 ## ส่ง: ดูข้อความที่ปลายทาง
@@ -592,7 +601,7 @@ Cafe: milk chiller door open (dr1), priority medium
 </div><div>
 <div class="goal"><b>ผ่านเมื่อ:</b> ได้ข้อความ <b>1 ครั้ง</b> และอธิบายได้ว่าเตือนชิ้นเดิมภายใน 30 วินาทีทำไมไม่ส่งซ้ำ</div>
 <div class="tip">LINE จำลองไม่ต้องมีเน็ต · ถ้าใช้ไม่ได้ ส่งผลของ <code>--dry-run</code></div>
-<div class="tip">เลิกคาบ: ปิด relay · ปิด <b>API ในเครื่อง</b> · reissue token (LINE) หรือ <code>/revoke</code> บอต</div>
+<div class="tip">เลิกคาบ: ปิด relay · <b>เว็บฮุก</b> แถว <code>cafe-line</code> กด <b>ลบ</b> แล้วกด <b>กดอีกครั้งเพื่อลบ</b> · ปิด <b>API ในเครื่อง</b> · reissue token (LINE) หรือ <code>/revoke</code> บอต</div>
 </div></div>
 
 ---

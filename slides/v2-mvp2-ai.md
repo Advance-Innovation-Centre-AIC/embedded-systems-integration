@@ -328,7 +328,7 @@ $env:LINE_API_BASE = 'http://127.0.0.1:<พอร์ต>'
 <style scoped>section{font-size:22px} pre{font-size:.62em}</style>
 
 1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด
-2. **Webhooks** › เพิ่ม **alarm** › เลือกอุปกรณ์ `pc07` › `http://127.0.0.1:8765/hook` › **อนุญาต http ไปยังเครื่องนี้** › **บันทึกความลับ** นอกโฟลเดอร์ kit · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ `webhook-secret.txt`
+2. **เว็บฮุก (Webhook)** › **ชื่อ** `pull-cord-107` · **ที่อยู่** `http://127.0.0.1:8765/hook` · **ของอุปกรณ์** ใช้ **ทุกอุปกรณ์** · เปิด **อนุญาต http ไปยังเครื่องนี้** › **เพิ่ม webhook** (หน้าถัดไป) › **บันทึกความลับ** นอกโฟลเดอร์ kit · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ `webhook-secret.txt`
 
 <div class="os">macOS · Linux</div>
 
@@ -349,6 +349,15 @@ python -m bento_cookbook relay --routes recipes/nursing-home/r8-pull-cord/routes
 
 3. **รีเซ็ตระบบ** › ดึงเชือก 107 › เห็นข้อความที่จะส่ง › รันใหม่ไม่ใส่ `--dry-run` › ดึงอีกครั้ง
 
+
+---
+
+## เว็บฮุก: ใส่ชื่อก่อนกดเพิ่ม
+
+<div style="text-align:center"><img src="img/v2/mvp2_K_webhook_name.webp" alt="ฟอร์มเว็บฮุกของ BENTO Scene ช่องชื่อ pull-cord-107 ที่อยู่ เมื่อ สัญญาณเตือนทุกระดับ ของอุปกรณ์ ทุกอุปกรณ์ เปิดอนุญาต http ไปยังเครื่องนี้ และปุ่ม เพิ่ม webhook" style="max-height:420px"></div>
+
+<div class="see">ช่อง <b>ที่อยู่</b> แคบ เห็นแค่บางส่วน พิมพ์ให้ครบ <code>http://127.0.0.1:8765/hook</code> · ไม่ใส่ชื่อ จะขึ้นตัวแดง <b>ตั้งชื่อก่อน</b> ใต้ช่องที่อยู่ · รายการ <b>ของอุปกรณ์</b> ไม่มีสายดึง ไฟล์เส้นทางกรอง <code>pc07</code> ให้อยู่แล้ว</div>
+
 ---
 
 ## ผ่านเมื่อ
@@ -364,7 +373,7 @@ Bathroom 107 pull cord pulled, please check
 <div class="goal">LINE จำลอง (หรือโทรศัพท์) ได้ข้อความ <b>1 ครั้ง</b> บอกห้องและเหตุการณ์ · อธิบายได้ว่าตัวกรอง <code>priority</code> ทำงานอย่างไร</div>
 </div><div>
 <div class="think"><b>คิดต่อ:</b> ส่งครั้งเดียวพอไหม ถ้าไม่มีใครรับทราบใน 3 นาที ต้องทำอย่างไร (ต้องใช้สคริปต์ระดับ 2)</div>
-<div class="tip">เลิกคาบ: ปิด relay · ปิด API ในเครื่อง · ถ้าใช้ token จริง reissue หรือ <code>/revoke</code></div>
+<div class="tip">เลิกคาบ: ปิด relay · <b>เว็บฮุก</b> แถว <code>pull-cord-107</code> กด <b>ลบ</b> แล้วกด <b>กดอีกครั้งเพื่อลบ</b> · ปิด API ในเครื่อง · ถ้าใช้ token จริง reissue หรือ <code>/revoke</code></div>
 </div></div>
 
 ---
