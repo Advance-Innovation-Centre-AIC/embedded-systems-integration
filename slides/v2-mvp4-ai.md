@@ -268,11 +268,15 @@ python3 -m bento_cookbook dashboard
 ## ให้มือถือได้ข้อความด้วย: `my-routes.yaml`
 
 ```yaml
-- when: {type: alarm, asset: [crah2, r2, hall], priority: [high, medium]}
+- when:
+    type: alarm
+    asset: [crah2, r2, hall]
+    priority: [high, medium]
   send: line              # Telegram: send: telegram และลบบรรทัด to:
   to: env:LINE_TO
-  text: {th: "ศูนย์ข้อมูล: เตือน {asset} ระดับ {priority}",
-         en: "Datacenter alarm: {asset}, priority {priority}"}
+  text:
+    th: "ศูนย์ข้อมูล: เตือน {asset} ระดับ {priority}"
+    en: "Datacenter alarm: {asset}, priority {priority}"
 ```
 
 <div class="cols"><div>

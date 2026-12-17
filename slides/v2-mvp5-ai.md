@@ -253,11 +253,14 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 <div class="cols"><div>
 
 ```yaml
-- when: {type: alarm, priority: [high, medium]}
+- when:
+    type: alarm
+    priority: [high, medium]
   send: line       # Telegram: send: telegram ลบบรรทัด to:
   to: env:LINE_TO
-  text: {th: "ไซต์ของฉัน: มีเตือน {asset} ระดับ {priority}",
-         en: "My site: alarm {asset}, priority {priority}"}
+  text:
+    th: "ไซต์ของฉัน: มีเตือน {asset} ระดับ {priority}"
+    en: "My site: alarm {asset}, priority {priority}"
 ```
 
 ```bash

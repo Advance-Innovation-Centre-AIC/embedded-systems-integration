@@ -276,11 +276,15 @@ export LINE_TO=<Your user ID ใน LINE Developers>
 ## กติกา: `recipes/nursing-home/r8-pull-cord/routes.yaml`
 
 ```yaml
-- when: {type: alarm, asset: pc07, priority: [high, medium]}
+- when:
+    type: alarm
+    asset: pc07
+    priority: [high, medium]
   send: line
   to: env:LINE_TO
-  text: {th: "สายดึงห้องน้ำ 107 ยังไม่มีคนตอบ โปรดไปดู",
-         en: "Bathroom 107 pull cord not answered, please check"}
+  text:
+    th: "สายดึงห้องน้ำ 107 ยังไม่มีคนตอบ โปรดไปดู"
+    en: "Bathroom 107 pull cord not answered, please check"
 ```
 
 <div class="cols"><div>

@@ -271,11 +271,14 @@ python3 -m bento_cookbook run r3-press-oil-hot --dry-run
 `routes.yaml` ของสูตรส่งไป **LINE** และ **Google Sheets** ให้เปลี่ยน `send:` เป็นช่องของคุณ และลบกติกา `sheets` ถ้าไม่มี
 
 ```yaml
-- when: {type: alarm, reason: oil_temp}
+- when:
+    type: alarm
+    reason: oil_temp
   send: line
   to: env:LINE_TO_MAINTENANCE_GROUP
-  text: {th: "น้ำมันไฮดรอลิกเครื่องอัดร้อนเกิน 63 °C ({value} °C)",
-         en: "Press hydraulic oil above 63 C ({value} C)"}
+  text:
+    th: "น้ำมันไฮดรอลิกเครื่องอัดร้อนเกิน 63 °C ({value} °C)"
+    en: "Press hydraulic oil above 63 C ({value} C)"
 ```
 
 </div><div>

@@ -369,12 +369,15 @@ export TELEGRAM_CHAT_ID=<เลขที่โปรแกรมบอก>
 **LINE**
 
 ```yaml
-- when: {type: alarm, asset: counter,
-         priority: [high, medium]}
+- when:
+    type: alarm
+    asset: counter
+    priority: [high, medium]
   send: line
   to: env:LINE_TO
-  text: {th: "ร้านกาแฟ: เคาน์เตอร์มีเตือน ({asset}) ระดับ {priority}",
-         en: "Cafe: counter alarm ({asset}), priority {priority}"}
+  text:
+    th: "ร้านกาแฟ: เคาน์เตอร์มีเตือน ({asset}) ระดับ {priority}"
+    en: "Cafe: counter alarm ({asset}), priority {priority}"
 ```
 
 </div><div>
@@ -382,11 +385,14 @@ export TELEGRAM_CHAT_ID=<เลขที่โปรแกรมบอก>
 **Telegram** (ไม่มีบรรทัด `to:`)
 
 ```yaml
-- when: {type: alarm, asset: counter,
-         priority: [high, medium]}
+- when:
+    type: alarm
+    asset: counter
+    priority: [high, medium]
   send: telegram
-  text: {th: "ร้านกาแฟ: เคาน์เตอร์มีเตือน ({asset}) ระดับ {priority}",
-         en: "Cafe: counter alarm ({asset}), priority {priority}"}
+  text:
+    th: "ร้านกาแฟ: เคาน์เตอร์มีเตือน ({asset}) ระดับ {priority}"
+    en: "Cafe: counter alarm ({asset}), priority {priority}"
 ```
 
 </div></div>
