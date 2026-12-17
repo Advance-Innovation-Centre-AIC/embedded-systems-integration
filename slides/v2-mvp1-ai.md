@@ -169,6 +169,7 @@ ollama pull qwen3:4b-instruct
 cd apps/local-ai-agent
 export LLM_URL="http://127.0.0.1:11434/v1/chat/completions"
 export LLM_MODEL="qwen3:4b-instruct"
+export LLM_TIMEOUT=900   # รอคำตอบได้นานสุด 900 วินาที
 python3 local_agent.py --check
 ```
 
@@ -250,7 +251,7 @@ AI: มีเหตุขัดข้อง: กระดาษใบเสร�
 <div class="goal">บรรทัด <b>ตาม Scene</b> โปรแกรมพิมพ์จาก Scene เอง ถ้าประโยคของโมเดลไม่ตรง ให้เชื่อบรรทัดนี้</div>
 </div><div>
 <img src="img/v2/ai/scene_mvp1.webp" alt="Scene ร้านกาแฟ การ์ดเคาน์เตอร์สั่งและชำระเงินเตือน กระดาษหมดหรือเครื่องรับชำระเงินออฟไลน์">
-<div class="tip">เครื่องซ้อมที่ยุ่งใช้ 1–4 นาทีต่อคำถาม · ถ้าขึ้น <b>โมเดลตอบไม่ทัน</b> ให้ถามซ้ำ หรือ <code>export LLM_TIMEOUT=900</code></div>
+<div class="tip">เครื่องซ้อมที่ยุ่งใช้ 1–4 นาทีต่อคำถาม · ตั้งรอไว้ 900 วินาทีแล้ว (<code>LLM_TIMEOUT</code>) ถ้าขึ้น <b>โมเดลตอบไม่ทัน</b> ให้ถามซ้ำ</div>
 </div></div>
 
 ---
