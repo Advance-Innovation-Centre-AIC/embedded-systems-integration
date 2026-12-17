@@ -227,6 +227,8 @@ h1 .nw{white-space:nowrap}
 @media (min-width:1600px){body{font-size:18px}.wrap{max-width:1400px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
+.phonehint{display:none}
+@media (orientation:portrait) and (max-width:700px){.phonehint{display:block;font-weight:700;padding:8px 12px;border-radius:10px;background:#ffd54f;color:#111}}
 </style>
 </head>
 <body><div class="wrap">
@@ -236,6 +238,7 @@ h1 .nw{white-space:nowrap}
 <p class="en">15 คาบ · ปูพื้น 2 คาบ แล้วห้า MVP</p>
 <p class="sub">ห้าหน้างานแบบที่พบในอุตสาหกรรม จำลองใน BENTO Scene ทุกหน้างานเดินเส้นเดียวกัน เซนเซอร์อ่านเหตุในไซต์ บอร์ดกับจอ Smart HMI ตัดสินแล้วส่งผ่าน MQTT ให้ Scene ตรวจว่าเตือนทันไหม แล้วส่งต่อถึงคนที่ต้องลงมือ</p>
 <p class="kit"><b>คาบ 1–2 ปูพื้น · คาบ 3–15 ห้า MVP</b> · ใช้ Eva Kit กับ reTerminal ของตัวเอง BENTO Scene 0.7.5 บนโน้ตบุ๊ก และ BENTO IDE ที่ ide.bentoedge.com</p>
+<p class="phonehint">ดูบนมือถือ: หมุนจอแนวนอน หรือเปิดบนโน้ตบุ๊ก</p>
 <div class="cta"><a class="btn go" href="slides/v2-s03.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg>เริ่มที่คาบ 3</a><a class="btn" href="#prep"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1.5"/><path d="M6 1v2M10 1v2M6 13v2M10 13v2M1 6h2M1 10h2M13 6h2M13 10h2"/></svg>เตรียมบอร์ดก่อนคาบ 3</a></div>
 </div>
 <figure class="hero-shot"><img src="slides/img/v2/s03_A1_03_scene_cafe_open.webp" width="1920" height="1122" alt="BENTO Scene เปิดระบบร้านกาแฟสาขา ภาพร้านแบบสามมิติ ป้ายค่าจากอุปกรณ์ และปุ่มความเร็ว ×1 ×10 ×60"><figcaption>BENTO Scene บนโน้ตบุ๊ก เปิดระบบร้านกาแฟสาขาของ MVP 1 broker และภารกิจอยู่ในโปรแกรมนี้ ค่าในภาพเป็นข้อมูลจำลองของ Scene</figcaption></figure>

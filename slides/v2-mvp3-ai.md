@@ -142,9 +142,18 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 .vid b{font-size:1.05em}
 </style>
 
+<style>
+section .phone { display: none; }
+@media (orientation: portrait) and (max-width: 700px) {
+  section .phone { display: block; font-size: 44px; font-weight: 700; background: #ffd54f; color: #111 !important; text-shadow: none !important; padding: 10px 18px; border-radius: 10px; }
+}
+</style>
+
 <style>section pre .hljs-bullet{color:#ffa657}</style>
 
 <!-- _class: sec -->
+
+<div class="phone">ดูบนมือถือ: หมุนจอแนวนอน หรือเปิดบนโน้ตบุ๊ก</div>
 
 <span class="when">คาบ 9 · 5–8 นาที · ต่อจากหน้า MCP</span>
 
@@ -227,6 +236,8 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 ---
 
 <!-- _class: sec -->
+
+<div class="phone">ดูบนมือถือ: หมุนจอแนวนอน หรือเปิดบนโน้ตบุ๊ก</div>
 
 <span class="when">คาบ 10 · 40 นาที · ทำหลังส่งงานของคาบ</span>
 
