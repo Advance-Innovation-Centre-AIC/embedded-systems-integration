@@ -196,40 +196,16 @@ AI: มีเตือนว่า แอร์ CRAH 2 เสีย
 
 ---
 
-<style scoped>
-section { font-size: 21px; }
-section table { font-size: 18px; }
-section th, section td { padding: 3px 10px; }
-section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
-</style>
-
 ## ทางเลือก: ต่อ AI ตัวอื่นผ่าน MCP (ต้องมีบัญชีของบริการนั้น)
 
-**Scene** › **ตั้งค่า** › **AI และ API** › **ผู้ช่วย AI** › กลุ่ม **ต่อ AI กับ Scene** › กดปุ่ม **คัดลอก** ของโปรแกรมคุณ <b>ไม่พิมพ์เอง</b>
-
-| โปรแกรม | วางที่ไหน | ข้อความที่คัดลอกได้หน้าตาแบบนี้ |
-|---|---|---|
-| **Claude Desktop** | Settings › Developer › Edit Config · <b>เพิ่ม</b> <code>"bento-scene"</code> เข้าใน <code>"mcpServers"</code> เดิม แล้วปิดเปิดโปรแกรม | `{"mcpServers": {"bento-scene": {...}}}` |
-| **Claude Code** | วางใน terminal แล้วพิมพ์ `claude` | `claude mcp add ... bento-scene -- "..." --mcp` |
-| **Codex** | <b>เพิ่ม</b>ต่อท้ายไฟล์ `~/.codex/config.toml` | `[mcp_servers.bento-scene]` `command = "..."` `args = ["--mcp"]` |
-
-<div class="cols"><div>
-
-ต่อแล้วถาม **1 คำถาม** · Scene เด้งกล่องขออนุญาต<b>ทุกครั้งที่เปิดโปรแกรม AI ใหม่</b> กด **อนุญาต** ภายใน 2 นาที
+ขั้นต่อทั้งหมดอยู่ใน <a href="v2-mvp1-ai.html#7">สไลด์ AI ของ MVP 1 หน้า 7</a> · ต่อแล้วเปิดระบบของวันนี้ ถาม **1 คำถาม**:
 
 ```text
 ตอนนี้ศูนย์ข้อมูลมีเตือนอะไร แอร์ตัวไหนเสีย
 ```
 
 <div class="think">ระบบนี้ต้องเปิด <b>ให้ AI อ่านระบบนี้ครั้งนี้</b> ด้วย</div>
-<div class="think">อย่าเชื่อเวลาที่ AI บอก ให้ดูเวลาบนจอ Scene (กำลังแก้ใน 0.8.4)</div>
-</div><div>
-<div class="warn"><b>Claude Desktop:</b> ห้ามวาง JSON ทับทั้งไฟล์ ไม่อย่างนั้น MCP ตัวอื่นและค่าตั้งของแอปจะหาย</div>
-<div class="warn"><b>Codex</b> ที่มากับแอป ChatGPT รุ่นใหม่ต้องใช้ <b>Scene 0.8.4 ขึ้นไป</b> (0.8.3 ต่อไม่ได้ และไม่มีอะไรเตือน) · Codex CLI รุ่นเก่าใช้ <code>codex mcp add</code> ไม่ได้ จึงให้แก้ไฟล์เป็นหลัก</div>
-<div class="warn">สิ่งที่ AI อ่านจะถูกส่งไปยังบริการนั้น (นอกประเทศ) ใช้กับระบบจำลองเท่านั้น</div>
-<div class="warn">Claude Code และ Codex สั่งเครื่องได้: เปิดจาก<b>โฟลเดอร์ว่าง</b> ใน terminal ที่<b>ไม่มี token</b> · อย่าใส่ใน <code>.mcp.json</code> ของโปรเจกต์</div>
-<div class="credit">ลองแล้ว: Claude Code และ Claude Desktop ตอบตรงกับจอ Scene ทั้งก่อนและหลังอนุญาต · Codex ยังไม่ได้ยืนยันผล · ยังไม่ได้เช็กว่าแพ็กเกจฟรีใช้ได้หรือไม่</div>
-</div></div>
+<div class="warn">สิ่งที่ AI อ่านจะถูกส่งไปยังบริการนั้น (นอกประเทศ) ใช้กับระบบจำลองเท่านั้น · Claude Code และ Codex: เปิดจาก<b>โฟลเดอร์ว่าง</b> ใน terminal ที่<b>ไม่มี token</b></div>
 
 ---
 
@@ -253,6 +229,10 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 python3 -m bento_cookbook dashboard
 ```
 
+```powershell
+python -m bento_cookbook dashboard
+```
+
 1. เปิด `http://127.0.0.1:8088/`
 2. Scene › **API ในเครื่อง** เปิด › โทเคน**อ่าน** › **บันทึกลงไฟล์**
 3. ในหน้าเว็บ มุมมอง **ศูนย์ข้อมูล / Data centre** › เลือกไฟล์โทเคน › **เชื่อมต่อ**
@@ -267,42 +247,124 @@ python3 -m bento_cookbook dashboard
 
 ## ให้มือถือได้ข้อความด้วย: `my-routes.yaml`
 
+สร้างไฟล์ `my-routes.yaml` ในโฟลเดอร์ `cookbook-kit`
+
 ```yaml
 - when:
     type: alarm
-    asset: [crah2, r2, hall]
+    asset: crah2
     priority: [high, medium]
   send: line              # Telegram: send: telegram และลบบรรทัด to:
   to: env:LINE_TO
   text:
-    th: "ศูนย์ข้อมูล: เตือน {asset} ระดับ {priority}"
-    en: "Datacenter alarm: {asset}, priority {priority}"
+    th: "ศูนย์ข้อมูล: เตือน {asset} ระดับ {priority} ดูผล AI ก่อนส่งคน"
+    en: "Datacenter alarm: {asset}, priority {priority}. Check the AI result first"
 ```
+
+<div class="think"><b>คิด:</b> ข้อความบอกว่าอุปกรณ์ไหนและระดับใด แต่ให้ดูผล AI ก่อนส่งคน เพราะอะไร</div>
+
+---
+
+## ต่อ webhook แล้วลองแบบไม่ส่งจริงก่อน
+
+<style scoped>section{font-size:23px} pre{font-size:.62em}</style>
+
+1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด
+2. **เว็บฮุก (Webhook)** › ชื่อ `crah` · ที่อยู่ `http://127.0.0.1:8765/hook` · ของอุปกรณ์ **แอร์ CRAH 2** · เปิด **อนุญาต http ไปยังเครื่องนี้** › **เพิ่ม webhook**
+3. **บันทึกความลับ** › บันทึกไฟล์ `bento-scene-webhook-secret.txt` ไว้ที่โฟลเดอร์ home (นอก `cookbook-kit`)
 
 <div class="cols"><div>
 
 ```bash
+export BENTO_WEBHOOK_SECRET_FILE=~/bento-scene-webhook-secret.txt
 python3 -m bento_cookbook relay --routes my-routes.yaml --dry-run
 ```
 
-<div class="tip">webhook และ token (LINE หรือ Telegram) ตั้งเหมือนคาบ 5</div>
 </div><div>
 
-```text
-ศูนย์ข้อมูล: เตือน crah2 ระดับ medium
-ศูนย์ข้อมูล: เตือน hall ระดับ medium
-ศูนย์ข้อมูล: เตือน r2 ระดับ medium
+```powershell
+$env:BENTO_WEBHOOK_SECRET_FILE="$env:USERPROFILE\bento-scene-webhook-secret.txt"
+python -m bento_cookbook relay --routes my-routes.yaml --dry-run
 ```
 
-<div class="credit">ข้อความจากการซ้อมกับ Telegram จำลอง · ฝั่ง LINE ลองเฉพาะ <code>crah2</code> ด้วย webhook จำลอง</div>
 </div></div>
+
+4. **รีเซ็ตระบบ** › กด **แอร์ CRAH 2 เสีย** › หน้าต่าง relay ต้องแสดงข้อความที่<i>จะ</i>ส่ง
+
+```text
+line would send:
+   POST https://api.line.me/v2/bot/message/push
+   Authorization: Bearer <LINE_CHANNEL_TOKEN>
+   {"to": "<LINE_TO>", "messages": [{"type": "text", "text": "ศูนย์ข้อมูล: เตือน crah2 ระดับ medium ...
+route 1 -> line: ok
+```
+
+---
+
+## ทางผ่าน: LINE จำลองบนโน้ตบุ๊ก (เหมือนคาบ 5)
+
+<style scoped>section{font-size:23px} pre{font-size:.6em}</style>
+
+ปิด relay รอบก่อน (Ctrl+C) · ใช้ 2 หน้าต่างในโฟลเดอร์ `cookbook-kit`
+
+<div class="cols"><div>
+
+**1 · LINE จำลอง**
+
+```bash
+python3 -m tests.fakes.fake_line --token any
+```
+
+```powershell
+python -m tests.fakes.fake_line --token any
+```
+
+<div class="see"><b>ควรเห็น</b> <code>fake LINE on http://127.0.0.1:&lt;พอร์ต&gt;</code> จดเลขพอร์ตไว้</div>
+<div class="tip"><b>ส่งจริง (ไม่บังคับ):</b> ตั้ง token ตาม <a href="v2-mvp1-ai.html">สไลด์ AI ของ MVP 1</a> · พร้อมรูป: <code>cookbook-kit/docs/line-setup/README_th.md</code>, <code>docs/telegram-setup/README_th.md</code></div>
+</div><div>
+
+**2 · relay** (ตั้ง `BENTO_WEBHOOK_SECRET_FILE` แบบหน้าก่อน)
+
+```bash
+export LINE_CHANNEL_TOKEN=any LINE_TO=test
+export LINE_API_BASE=http://127.0.0.1:<พอร์ต>
+python3 -m bento_cookbook relay --routes my-routes.yaml
+```
+
+```powershell
+$env:LINE_CHANNEL_TOKEN="any"; $env:LINE_TO="test"
+$env:LINE_API_BASE="http://127.0.0.1:<พอร์ต>"
+python -m bento_cookbook relay --routes my-routes.yaml
+```
+
+<div class="warn">token จริงอยู่ใน terminal นี้เท่านั้น ห้ามวางในไฟล์ แชต ภาพหน้าจอ · terminal นี้ห้ามรัน AI agent</div>
+</div></div>
+
+**รีเซ็ตระบบ** › รอครึ่งนาที › กด **แอร์ CRAH 2 เสีย** อีกครั้ง
 
 ---
 
 ## ผ่านเมื่อ
 
-<div class="goal">หน้าจอกว้างเท่ามือถือเห็น <code>crah2</code> สด และโทรศัพท์ได้ข้อความจาก relay</div>
-<div class="think"><b>คิด 1:</b> ต้นเรื่องเดียวได้ 3 ข้อความ คนเวรอยากได้กี่ข้อความ แก้กติกาอย่างไร</div>
-<div class="think"><b>คิด 2:</b> ทำไมหน้าเว็บนี้ไม่มีปุ่ม "ส่งข้อความ"</div>
-<div class="tip"><b>ท้าทาย (ยังไม่ได้ซ้อม):</b> เพิ่มอุณหภูมิลมเข้าแถว R2 ใต้รายการเตือน จาก <code>/api/v1/devices/{id}</code></div>
-<div class="tip">เลิกคาบ: ปิด relay และหน้าเว็บ · ปิด API ในเครื่อง · reissue token (LINE) หรือ <code>/revoke</code> บอต</div>
+<div class="cols"><div>
+
+```text
+received: ศูนย์ข้อมูล: เตือน crah2 ระดับ medium ดูผล AI ก่อนส่งคน
+Datacenter alarm: crah2, priority medium. Check the AI result first
+```
+
+<div class="credit">หน้าต่าง LINE จำลองจากการซ้อม</div>
+
+```bash
+python3 course/mvp4_ai_alarms.py
+```
+
+```powershell
+python course\mvp4_ai_alarms.py
+```
+
+</div><div>
+<div class="goal">หน้าจอกว้างเท่ามือถือเห็น <code>crah2</code> สด · LINE จำลอง (หรือโทรศัพท์) ได้ข้อความจาก relay · อ่านสรุปของ <code>mvp4_ai_alarms.py</code> แล้วบอกได้ว่าควรส่งคนหรือยัง</div>
+<div class="think"><b>คิด:</b> Scene ส่งได้ 1 ข้อความต่อ 30 วินาทีต่อ webhook · ถ้าเลือก <b>ทุกอุปกรณ์</b> เตือนของ CRAH 2 อาจไม่ได้ส่ง เพราะอะไร</div>
+<div class="tip">เลิกคาบ: ปิด relay และหน้าเว็บ · ปิด API ในเครื่อง · ถ้าใช้ token จริง reissue (LINE) หรือ <code>/revoke</code> บอต</div>
+</div></div>
