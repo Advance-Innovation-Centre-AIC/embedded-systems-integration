@@ -1609,7 +1609,7 @@ C `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "�
 <li><span>Scene: ช่อง <b>พิมพ์ซ้ำ</b> ใส่รหัสเดิม (จำไว้เอง ห้ามจดลงไฟล์ที่ส่งงาน)</span></li>
 <li><span>Scene: กด <b>ตั้งรหัสลับและล็อกเลย</b></span></li>
 </ol>
-<div class="tip" style="font-size:.64em"><b>จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน 1 ครั้งต่อเบราว์เซอร์</b> (ขั้นพร้อมภาพ: <a href="esi-s02.html#45">คาบ 2</a>)</div>
+<div class="tip" style="font-size:.64em"><b>จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน</b> · BENTO IDE จำการจับคู่ครั้งล่าสุดเท่านั้น เปลี่ยนไปใช้อีกระบบ หรือกลับมาจากระบบอื่นที่จับคู่ไว้ ให้จับคู่ใหม่ (ขั้นพร้อมภาพ: <a href="esi-s02.html#45">คาบ 2</a>)</div>
 </div>
 </div>
 

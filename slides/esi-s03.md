@@ -352,7 +352,7 @@ A `gpio.button(0)` → ปุ่ม <b>USER BTN 1</b> ในแผง HW บา�
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่อง แชร์ในเครือข่ายนี้เลยไหม</div></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.4 (ภาพ 9 จากการลองจริงบน Eva Kit) กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
-<div class="tip" style="font-size:.64em"><b>จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน 1 ครั้งต่อเบราว์เซอร์</b> (เมื่อ Scene ไม่รับ ทำหน้า <a href="esi-s02.html#45">ถ้า Scene ไม่รับ Emulator</a> ของคาบ 2)</div>
+<div class="tip" style="font-size:.64em"><b>จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน</b> · BENTO IDE จำการจับคู่ครั้งล่าสุดเท่านั้น เปลี่ยนไปใช้อีกระบบ หรือกลับมาจากระบบอื่นที่จับคู่ไว้ ให้จับคู่ใหม่ (เมื่อ Scene ไม่รับ ทำหน้า <a href="esi-s02.html#45">ถ้า Scene ไม่รับ Emulator</a> ของคาบ 2)</div>
 
 ---
 
@@ -2132,7 +2132,7 @@ C `ALERT_LIMIT = 15.0` → เส้นแดง ALERT 15.0 (ภาพ C)
 </div>
 </div>
 
-<div class="tip" style="font-size:.64em"><b>จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน 1 ครั้งต่อเบราว์เซอร์</b> (ขั้นพร้อมภาพ: <a href="esi-s02.html#45">คาบ 2</a>)</div>
+<div class="tip" style="font-size:.64em"><b>จากนี้ Emulator ต้องจับคู่ BENTO IDE ก่อน</b> · BENTO IDE จำการจับคู่ครั้งล่าสุดเท่านั้น เปลี่ยนไปใช้อีกระบบ หรือกลับมาจากระบบอื่นที่จับคู่ไว้ ให้จับคู่ใหม่ (ขั้นพร้อมภาพ: <a href="esi-s02.html#45">คาบ 2</a>)</div>
 
 ---
 
@@ -2231,7 +2231,7 @@ C `ALERT_LIMIT = 15.0` → เส้นแดง ALERT 15.0 (ภาพ C)
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> TERMINAL ขึ้น <code>refused</code> แปลว่า IDE ยังไม่ได้จับคู่กับระบบที่เปิดอยู่ ให้จับคู่ใหม่ที่หน้าจับคู่ เปลี่ยนระบบแล้วต้องจับคู่ BENTO IDE ใหม่ทุกครั้ง</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> TERMINAL ขึ้น <code>refused</code> แปลว่า IDE ยังไม่ได้จับคู่กับระบบที่เปิดอยู่ ให้จับคู่ใหม่ที่หน้าจับคู่ · BENTO IDE จำการจับคู่ครั้งล่าสุดเท่านั้น เปลี่ยนไปใช้อีกระบบ หรือกลับมาจากระบบอื่นที่จับคู่ไว้ ให้จับคู่ใหม่</div>
 
 ---
 
@@ -2656,7 +2656,7 @@ B `band_of(pm)` → ป้าย ระดับ 4 (ภาพ B)
 <li><span>ใน <b>BENTO Emulator</b> แผง <b>HW</b> ลองขยับตัวที่จะใช้แทน: ลูกบิด <b>POTEN</b> (A), <b>CAPSENSE</b> (B) หรือ <b>TILT</b> (C)</span></li>
 <li><span>ใน <b>BENTO Scene</b> กด <b>เปลี่ยนระบบ</b> ที่แถบบน</span></li>
 <li><span>ใน <b>BENTO Scene</b> เลื่อนรายการ คลิกแถวระบบของกลุ่มตามตาราง สนามของฉัน (ภาพคือแถว ฟาร์มผัก)</span></li>
-<li><span>Scene ต้องเปิดระบบตรงกับตัวอย่าง · ยังไม่เคยจับคู่: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1)</span></li>
+<li><span>Scene ต้องเปิดระบบตรงกับตัวอย่าง · ถ้าจับคู่ครั้งล่าสุดไม่ใช่ระบบนี้: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1)</span></li>
 <li><span>ไม่ต้องคัดลอกกล่อง 5 บรรทัด กล่องนี้ใช้กับบอร์ดจริง</span></li>
 </ol>
 </div>

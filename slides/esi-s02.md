@@ -1019,7 +1019,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps">
 <li><span>ใน <b>BENTO Scene</b> กด <b>เปลี่ยนระบบ</b> มุมซ้ายบน</span></li>
 <li><span>ใน <b>BENTO Scene</b> คลิก <b>บ้านโซลาร์และแบตเตอรี่</b></span></li>
-<li><span>จับคู่ใหม่ทุกครั้งที่เปลี่ยนระบบ (แม้เคยจับคู่ในคาบ 1): เปิดระบบให้ตรงกับตัวอย่างก่อน › กดป้ายใต้แถบบน › <b>จับคู่ BENTO IDE</b> (ยังไม่มีปุ่มนี้ ตั้งรหัสลับก่อน ตามคาบ 1) › กด <b>คัดลอก</b> ในแถว <b>127.0.0.1:8083 · IDE บนเครื่องนี้</b> (ไม่ใช่ปุ่มข้างบรรทัด <code>bento-pair</code> ยาว) › วางในช่อง <b>ข้อความ QR</b> ของ IDE › <b>จับคู่ · Pair</b> › ปล่อย <code>SCENE_IP</code> ว่าง · อย่าปิดหน้าจับคู่ใน Scene จนวางใน IDE เสร็จ</span></li>
+<li><span>จับคู่ใหม่ (BENTO IDE จำการจับคู่ครั้งล่าสุดเท่านั้น เปลี่ยนไปใช้อีกระบบ หรือกลับมาจากระบบอื่นที่จับคู่ไว้ ให้จับคู่ใหม่): เปิดระบบให้ตรงกับตัวอย่างก่อน › กดป้ายใต้แถบบน › <b>จับคู่ BENTO IDE</b> (ยังไม่มีปุ่มนี้ ตั้งรหัสลับก่อน ตามคาบ 1) › กด <b>คัดลอก</b> ในแถว <b>127.0.0.1:8083 · IDE บนเครื่องนี้</b> (ไม่ใช่ปุ่มข้างบรรทัด <code>bento-pair</code> ยาว) › วางในช่อง <b>ข้อความ QR</b> ของ IDE › <b>จับคู่ · Pair</b> › ปล่อย <code>SCENE_IP</code> ว่าง · อย่าปิดหน้าจับคู่ใน Scene จนวางใน IDE เสร็จ</span></li>
 <li><span>ไม่ต้องคัดลอกกล่อง 5 บรรทัด กล่องนี้ใช้กับบอร์ดจริง</span></li>
 </ol>
 </div>
@@ -1069,7 +1069,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น <b>SIM</b> แปลว่ายังไม่ได้กด Allow หรือยังไม่ได้จับคู่กับระบบที่เปิดอยู่ (เปลี่ยนระบบแล้วต้องจับคู่ BENTO IDE ใหม่ทุกครั้ง) สลับระบบแล้วไม่จับคู่ใหม่ TERMINAL ขึ้น <code>[Scene] ไม่มีคำตอบจาก BENTO Scene ใน 10 วินาที…</code> · เลขบนจอยังขยับเป็นค่าจำลอง ไม่ได้แปลว่าต่อติด ให้ดูคำว่า <b>LIVE BENTO Scene</b> · ดูเพิ่มที่หน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> · TERMINAL ขึ้น <code>rc=5</code>: Scene ตั้งรหัสลับไว้ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ถัดจากหน้ากรองหัวข้อ</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น <b>SIM</b> แปลว่ายังไม่ได้กด Allow หรือยังไม่ได้จับคู่กับระบบที่เปิดอยู่ (BENTO IDE จำการจับคู่ครั้งล่าสุดเท่านั้น เปลี่ยนไปใช้อีกระบบ หรือกลับมาจากระบบอื่นที่จับคู่ไว้ ให้จับคู่ใหม่) สลับระบบแล้วไม่จับคู่ใหม่ TERMINAL ขึ้น <code>[Scene] ไม่มีคำตอบจาก BENTO Scene ใน 10 วินาที…</code> · เลขบนจอยังขยับเป็นค่าจำลอง ไม่ได้แปลว่าต่อติด ให้ดูคำว่า <b>LIVE BENTO Scene</b> · ดูเพิ่มที่หน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> · TERMINAL ขึ้น <code>rc=5</code>: Scene ตั้งรหัสลับไว้ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ถัดจากหน้ากรองหัวข้อ</div>
 
 ---
 
@@ -1098,7 +1098,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 ## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE
 
 <div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: หน้านี้ยังไม่ได้จับคู่ ให้จับคู่ BENTO IDE ก่อน …" หรือจอ Emulator ค้าง <code>SIM NO BROKER</code> และ TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
-<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · การจับคู่ผูกกับระบบที่เปิดอยู่ตอนจับคู่ เปลี่ยนระบบใน Scene แล้วต้องจับคู่ BENTO IDE ใหม่ทุกครั้ง</div>
+<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · การจับคู่ผูกกับระบบที่เปิดอยู่ตอนจับคู่ · BENTO IDE จำการจับคู่ครั้งล่าสุดเท่านั้น เปลี่ยนไปใช้อีกระบบ หรือกลับมาจากระบบอื่นที่จับคู่ไว้ ให้จับคู่ใหม่</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>

@@ -1813,7 +1813,7 @@ def on_tap(e):
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 0;font-size:.78em">
-<li><span>ใน <b>BENTO Scene</b> และ <b>BENTO IDE</b> เปิดระบบนี้ใน Scene ก่อน · ยังไม่เคยจับคู่: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1 · Scene ต้องเปิดระบบตรงกับตัวอย่าง)</span></li>
+<li><span>ใน <b>BENTO Scene</b> และ <b>BENTO IDE</b> เปิดระบบนี้ใน Scene ก่อน · ถ้าจับคู่ครั้งล่าสุดไม่ใช่ระบบนี้: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1 · Scene ต้องเปิดระบบตรงกับตัวอย่าง)</span></li>
 <li><span>สลับไปหน้าต่าง <b>BENTO IDE</b> ที่เปิดตัวอย่างของกลุ่ม</span></li>
 <li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span></li>
 <li><span>ใน <b>BENTO IDE</b> ไม่ต้องวาง 5 บรรทัดจาก Scene (5 บรรทัดใช้กับบอร์ดจริง)</span></li>

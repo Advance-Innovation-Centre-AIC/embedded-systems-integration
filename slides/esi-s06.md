@@ -1437,7 +1437,7 @@ C `# SECURITY:` → ข้อ 8 มีบรรทัดแนวทางคว
 <div class="tip" style="margin-top:0">Scene กับ IDE อยู่เครื่องเดียวกัน (ใช้ Emulator): ไม่ต้องวาง 5 บรรทัด ไม่ต้องพิมพ์ <code>127.0.0.1</code> เอง<br>ยังไม่ได้จับคู่: TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
 <ol class="steps">
 <li><span>ใน <b>BENTO Scene</b> เปิดระบบของกลุ่ม</span></li>
-<li><span>Scene ต้องเปิดระบบตรงกับตัวอย่าง · ยังไม่เคยจับคู่: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1)</span></li>
+<li><span>Scene ต้องเปิดระบบตรงกับตัวอย่าง · ถ้าจับคู่ครั้งล่าสุดไม่ใช่ระบบนี้: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1)</span></li>
 <li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Run on Emulator</b></span></li>
 <li><span>ใน <b>BENTO Scene</b> กดแท็บ <b>ภารกิจ</b> อ่าน <b>ก่อนเริ่ม:</b></span></li>
