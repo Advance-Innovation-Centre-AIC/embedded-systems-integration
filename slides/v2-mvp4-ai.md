@@ -287,7 +287,7 @@ python3 -m bento_cookbook dashboard
 
 1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด
 2. **เว็บฮุก (Webhook)** › ชื่อ `crah` · ที่อยู่ `http://127.0.0.1:8765/hook` · ของอุปกรณ์ **แอร์ CRAH 2** · เปิด **อนุญาต http ไปยังเครื่องนี้** › **เพิ่ม webhook**
-3. **บันทึกความลับ** › บันทึกไฟล์ `bento-scene-webhook-secret.txt` ไว้ที่โฟลเดอร์ home (นอก `cookbook-kit`)
+3. **บันทึกความลับ** › **Windows:** พิมพ์ `%USERPROFILE%\bento-scene-webhook-secret.txt` ลงช่องชื่อไฟล์ · macOS/Linux: บันทึกชื่อเดียวกันไว้ที่โฟลเดอร์ home
 
 <div class="cols"><div>
 

@@ -328,7 +328,7 @@ export LINE_API_BASE=http://127.0.0.1:<พอร์ต>
 <style scoped>section{font-size:22px} pre{font-size:.62em}</style>
 
 1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด
-2. **เว็บฮุก (Webhook)** › **ชื่อ** `pull-cord-107` · **ที่อยู่** `http://127.0.0.1:8765/hook` · **ของอุปกรณ์** ใช้ **ทุกอุปกรณ์** · เปิด **อนุญาต http ไปยังเครื่องนี้** › **เพิ่ม webhook** (หน้าถัดไป) › **บันทึกความลับ** นอกโฟลเดอร์ kit · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ `webhook-secret.txt` · มีไฟล์เดิมอยู่แล้ว หน้าต่างจะถามว่าแทนที่ไหม กด <b>Yes</b> (Windows)
+2. **เว็บฮุก (Webhook)** › **ชื่อ** `pull-cord-107` · **ที่อยู่** `http://127.0.0.1:8765/hook` · **ของอุปกรณ์** ใช้ **ทุกอุปกรณ์** · เปิด **อนุญาต http ไปยังเครื่องนี้** › **เพิ่ม webhook** (หน้าถัดไป) › **บันทึกความลับ** · ลบชื่อเดิมในช่องชื่อไฟล์ให้หมด · Windows พิมพ์ `%APPDATA%\bento-scene\webhook-secret.txt` (Mac/Linux บันทึกใน `~/.config/bento-scene`) · มีไฟล์เดิมอยู่แล้ว หน้าต่างจะถามว่าแทนที่ไหม กด <b>Yes</b> (Windows)
 
 <div class="os win">Windows PowerShell</div>
 

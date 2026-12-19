@@ -310,9 +310,9 @@ Scene ถามยืนยันทุกครั้ง
 
 ## บันทึกโทเคนอ่านลงไฟล์
 
-เลื่อนลงที่ **โทเคนอ่าน** › **บันทึกลงไฟล์** · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ `token.txt` · เก็บไว้**นอก**โฟลเดอร์ `cookbook-kit` และนอก Dropbox/OneDrive · ห้ามส่งไฟล์นี้ให้ใคร
+เลื่อนลงที่ **โทเคนอ่าน** › **บันทึกลงไฟล์** · ลบชื่อเดิมในช่องชื่อไฟล์ให้หมด (Windows พิมพ์ที่อยู่เต็มตามบรรทัดล่าง · macOS/Linux พิมพ์ `token.txt`) · เก็บไว้**นอก**โฟลเดอร์ `cookbook-kit` และนอก Dropbox/OneDrive · ห้ามส่งไฟล์นี้ให้ใคร
 
-**Windows:** ใน PowerShell พิมพ์ `New-Item -ItemType Directory -Force $env:APPDATA\bento-scene` ก่อน · หน้าต่างบันทึกอาจเปิดที่ `OneDrive\เอกสาร`: **เปลี่ยนไปที่ `%APPDATA%\bento-scene` ก่อนกด Save** · macOS/Linux: บันทึกใน `~/.config/bento-scene`
+**Windows:** ใน PowerShell พิมพ์ `New-Item -ItemType Directory -Force $env:APPDATA\bento-scene` ก่อน · หน้าต่างบันทึกอาจเปิดที่ `OneDrive\เอกสาร`: **พิมพ์ `%APPDATA%\bento-scene\token.txt` ทั้งบรรทัดลงช่องชื่อไฟล์ แล้วกด Save** · macOS/Linux: บันทึกใน `~/.config/bento-scene`
 
 <div class="fig"><img src="img/v2/ai/prep_scene_token.webp" alt="บันทึกโทเคนอ่านลงไฟล์"></div>
 
@@ -384,7 +384,7 @@ Scene ถามยืนยันทุกครั้ง
 
 ## บันทึกความลับของ webhook
 
-ในแถวที่เพิ่มแล้ว กด **บันทึกความลับ** › บันทึก `bento-scene-webhook-secret.txt` ไว้ที่โฟลเดอร์ home (นอก `cookbook-kit`)
+ในแถวที่เพิ่มแล้ว กด **บันทึกความลับ** · **Windows:** ลบชื่อเดิมในช่องชื่อไฟล์ให้หมด พิมพ์ `%USERPROFILE%\bento-scene-webhook-secret.txt` แล้วกด Save · macOS/Linux: บันทึกชื่อ `bento-scene-webhook-secret.txt` ไว้ที่โฟลเดอร์ home
 
 <div class="fig"><img src="img/v2/ai/prep_scene_secret.webp" alt="บันทึกความลับของ webhook"></div>
 

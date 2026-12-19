@@ -544,7 +544,7 @@ export TELEGRAM_CHAT_ID=<เลขที่โปรแกรมบอก>
 
 1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด (webhook ส่งเฉพาะตอน API เปิด)
 2. **เว็บฮุก (Webhook)** › **ชื่อ** `cafe-line` · **ที่อยู่** `http://127.0.0.1:8765/hook` · เปิด **อนุญาต http ไปยังเครื่องนี้** › **เพิ่ม webhook** (หน้าถัดไป)
-3. **บันทึกความลับ** ลงไฟล์ **นอก** โฟลเดอร์ cookbook-kit: **Windows:** `%APPDATA%\bento-scene\webhook-secret.txt` (เปลี่ยนไปที่โฟลเดอร์นี้ก่อนกด Save · Mac/Linux: `~/.config/bento-scene/webhook-secret.txt`) · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ `webhook-secret.txt`
+3. **บันทึกความลับ** ลงไฟล์ **นอก** โฟลเดอร์ cookbook-kit: ลบชื่อเดิมในช่องชื่อไฟล์ให้หมด · **Windows:** พิมพ์ `%APPDATA%\bento-scene\webhook-secret.txt` ทั้งบรรทัด · Mac/Linux: บันทึกเป็น `~/.config/bento-scene/webhook-secret.txt`
 
 <style scoped>pre{font-size:.56em}</style>
 
