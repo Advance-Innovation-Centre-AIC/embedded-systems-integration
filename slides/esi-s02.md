@@ -1098,7 +1098,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 ## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE
 
 <div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: หน้านี้ยังไม่ได้จับคู่ ให้จับคู่ BENTO IDE ก่อน …" หรือจอ Emulator ค้าง <code>SIM NO BROKER</code> และ TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
-<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · การจับคู่ผูกกับระบบที่เปิดอยู่ตอนจับคู่ · BENTO IDE จำการจับคู่ครั้งล่าสุดเท่านั้น เปลี่ยนไปใช้อีกระบบ หรือกลับมาจากระบบอื่นที่จับคู่ไว้ ให้จับคู่ใหม่</div>
+<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · การจับคู่ผูกกับระบบที่เปิดอยู่ตอนจับคู่ · BENTO IDE จำการจับคู่ครั้งล่าสุดเท่านั้น เปลี่ยนไปใช้อีกระบบ หรือกลับมาจากระบบอื่นที่จับคู่ไว้ ให้จับคู่ใหม่ · กดป้ายแล้วมีแค่ปุ่ม <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b> = ยังไม่ได้ตั้งรหัสลับ: ตั้งก่อน (คาบ 1 กิจกรรม 1) แล้วเลือก <b>ไว้ทีหลัง</b></div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
@@ -2102,7 +2102,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 <div>
 <div class="shot"><img src="img/course/s01-pair-ide.webp" alt="เลข 3 การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว" style="max-height:440px"></div>
-<ol class="steps" style="counter-reset:st 2;font-size:.6em"><li><span>เปิดฉากของตัวเองก่อน แล้วจับคู่ใหม่: ป้ายใต้แถบบน › <b>จับคู่ BENTO IDE</b> › <b>คัดลอก</b> แถว <b>127.0.0.1:8083 · IDE บนเครื่องนี้</b> (ไม่ใช่บรรทัด <code>bento-pair</code>) › วางช่อง <b>ข้อความ QR</b> ของ IDE › <b>จับคู่ · Pair</b> (อย่าปิดหน้าจับคู่ก่อนวางเสร็จ)</span></li></ol>
+<ol class="steps" style="counter-reset:st 2;font-size:.6em"><li><span>เปิดฉากของตัวเองก่อน แล้วจับคู่ใหม่: ป้ายใต้แถบบน › <b>จับคู่ BENTO IDE</b> (ไม่มีปุ่มนี้ = ตั้งรหัสลับก่อน ตามคาบ 1) › <b>คัดลอก</b> แถว <b>127.0.0.1:8083 · IDE บนเครื่องนี้</b> (ไม่ใช่บรรทัด <code>bento-pair</code>) › วางช่อง <b>ข้อความ QR</b> ของ IDE › <b>จับคู่ · Pair</b> (อย่าปิดหน้าจับคู่ก่อนวางเสร็จ)</span></li></ol>
 </div>
 </div>
 <div class="ifnot" style="font-size:.58em">Scene ที่ตั้งรหัสลับไว้จะไม่รับ Emulator: ทำหน้า <a href="#45">ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE</a> ก่อน · เลขบนจอขยับไม่ได้แปลว่าต่อติด ดูคำว่า <b>LIVE BENTO Scene</b></div>
