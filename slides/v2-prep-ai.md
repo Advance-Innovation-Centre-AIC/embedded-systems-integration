@@ -168,7 +168,7 @@ span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
 | ต้องมี | ใช้ทำอะไร |
 |---|---|
 | BENTO Scene ที่โค้ชแจก | ระบบจำลองและ API ในเครื่อง |
-| โฟลเดอร์ `cookbook-kit` ใน BENTO Documents ที่โค้ชแจก | สคริปต์ส่งข้อความ และ LINE จำลอง |
+| โฟลเดอร์ `cookbook-kit` จากไฟล์ดาวน์โหลด (หน้า 4) | สคริปต์ส่งข้อความ และ LINE จำลอง |
 | Python 3 | รันสคริปต์ |
 | Ollama + โมเดล `qwen3:4b-instruct` (RAM ว่างราว 4 GB) | AI ในเครื่อง ไม่ส่งข้อมูลออกนอกเครื่อง |
 | Codex หรือ Claude (ถ้ามีบัญชี) | AI อีกเส้นทาง · สิ่งที่ AI อ่านถูกส่งไปยังบริการนั้น |
@@ -181,15 +181,17 @@ span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
 
 # cookbook-kit และโมเดลในเครื่อง
 
-<div class="lead">โฟลเดอร์จากโค้ช → PowerShell (Mac: Terminal) → Python → Ollama</div>
+<div class="lead">ดาวน์โหลด cookbook-kit → PowerShell (Mac: Terminal) → Python → Ollama</div>
 
 ---
 
-## ใน BENTO Documents มีโฟลเดอร์ cookbook-kit
+## ดาวน์โหลด cookbook-kit แล้วแตกไฟล์
 
-โค้ชแจกโฟลเดอร์ **BENTO Documents** · เปิดแล้วเข้า `cookbook-kit` · คำสั่งทุกข้อของ AI และข้อความเริ่มจากโฟลเดอร์นี้
+1. ดาวน์โหลด [**cookbook-kit.zip**](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/releases/download/cookbook-kit/cookbook-kit.zip)
+2. **Windows:** ในโฟลเดอร์ **Downloads** คลิกขวาไฟล์ zip › **Extract All…** › **Extract** · macOS/Linux: ดับเบิลคลิกแตกไฟล์
+3. เปิดโฟลเดอร์ `cookbook-kit` ที่แตกออกมา จะเห็นโฟลเดอร์ `apps`, `course`, `tools` ทันที
 
-<div class="fig"><img src="img/v2/ai/prep_cb_folder.webp" alt="ใน BENTO Documents มีโฟลเดอร์ cookbook-kit"></div>
+<div class="see"><b>ควรเห็น</b> <code>apps</code> <code>course</code> <code>tools</code> ในโฟลเดอร์ <code>cookbook-kit</code> · คำสั่งทุกข้อของ AI และข้อความเริ่มจากที่นี่</div>
 
 ---
 
@@ -197,7 +199,7 @@ span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
 
 <div class="play"><div style="font-size:.82em">
 
-1. โค้ชแจกโฟลเดอร์ **BENTO Documents** คัดลอกลงเครื่อง วางไว้ที่ใดก็ได้
+1. ดาวน์โหลดและแตกไฟล์ `cookbook-kit` แล้ว (หน้าก่อน)
 2. เปิด **PowerShell** (Windows) หรือ **Terminal** (macOS/Linux)
 3. พิมพ์ `cd ` (มีเว้นวรรค) แล้วลากโฟลเดอร์ `cookbook-kit` มาวาง กด Enter · PowerShell: ที่อยู่มีเว้นวรรคต้องอยู่ใน `"..."`
 4. เช็ก Python · ยังไม่มี: [python.org/downloads](https://www.python.org/downloads/) · **Windows** (ภาพขวา): อย่ากดปุ่มใหญ่ **install manager** ให้กดลิงก์เล็กหลังคำว่า *standalone installer* · หน้าแรกของตัวติดตั้ง **ติ๊กเอง** ช่องล่างสุด **Add python.exe to PATH** ก่อนติดตั้ง (ไม่ได้ติ๊กมาให้)
