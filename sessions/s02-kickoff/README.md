@@ -222,7 +222,7 @@
 
 <img src="../../slides/img/steps9/s02/arc-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ลูกบิด POTEN บน Eva Kit" width="720">
 
-9. ใน **BENTO IDE** แผง **OUTLINE** คลิก `read_raw()` ดูว่าค่าดิบ 0–65535 ถูกย่อเป็น 0–4095 (`>> 4`) แล้วหา `ADC_MAX` ด้วย ⌘F (Windows: Ctrl+F) ดูบรรทัดที่แปลงเป็น 0–100
+9. ใน **BENTO IDE** แผง **OUTLINE** คลิก `read_raw()` ดูว่าค่าดิบ 0–65535 ถูกย่อเป็น 0–4095 (`>> 4`) แล้วหา `ADC_MAX` ด้วย Ctrl+F (Mac ⌘F) ดูบรรทัดที่แปลงเป็น 0–100
 10. ใน **BENTO IDE** บรรทัด 19 `COL_ARC` ดับเบิลคลิกค่า `0x00BCD4`
 11. ใน **BENTO IDE** พิมพ์ `0x9E9E9E` (สีเทา)
 12. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
@@ -501,7 +501,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 <img src="../../slides/img/steps9/s02a4/c1.webp" alt="เลข 1 ช่องโค้ด" width="520">
 
-**2.** ใน **BENTO IDE** กด ⌘F (Ctrl+F)
+**2.** ใน **BENTO IDE** กด Ctrl+F (Mac ⌘F)
 
 <img src="../../slides/img/steps9/s02a4/c2.webp" alt="เลข 2 กล่องค้นหาที่เปิดขึ้น" width="520">
 
@@ -809,7 +809,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 #### ทาง A (แนะนำ): เริ่มจากไฟล์วิชา
 
-เริ่ม: ใน **BENTO Scene** กด **⌘O** (Windows: **Ctrl+O**) เลือก `esi-board-live.bentoscene` จาก Downloads ยังไม่มีไฟล์: ใน **Chrome** กดลิงก์ [**ไฟล์ Scene**](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene) แล้วกดปุ่ม **Download raw file**
+เริ่ม: ใน **BENTO Scene** กด **Ctrl+O** (Mac **⌘O**) เลือก `esi-board-live.bentoscene` จาก Downloads ยังไม่มีไฟล์: ใน **Chrome** กดลิงก์ [**ไฟล์ Scene**](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene) แล้วกดปุ่ม **Download raw file**
 
 <sub>https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene</sub>
 
@@ -1048,7 +1048,7 @@ s02 | กิจกรรม _ | มั่นใจ _/5 | ติด: ____________
 1. ใน **BENTO IDE** กด **Welcome** ที่แถบบน
 2. ใน **BENTO IDE** คลิกการ์ด **PSoC Edge Eval Kit**
 3. ใน **BENTO IDE** แผง **BENTO Firmware — PSoC Edge Eval Kit** กด **Flash this board**
-4. ใน **BENTO IDE** หน้าต่าง **Remote Flash** กดชื่อระบบของเครื่องคุณ (**macOS**, **Windows** หรือ **Linux**) เพื่อดาวน์โหลด **TESAIoT Programmer**
+4. ใน **BENTO IDE** หน้าต่าง **Remote Flash** กดชื่อระบบของเครื่องคุณ (**Windows**, **macOS** หรือ **Linux**) เพื่อดาวน์โหลด **TESAIoT Programmer**
 
 <img src="../../slides/img/steps9/s02/fw-1.webp" width="720" alt="ขั้น 1 ถึง 4: ปุ่ม Welcome การ์ด PSoC Edge Eval Kit ปุ่ม Flash this board และปุ่ม macOS">
 

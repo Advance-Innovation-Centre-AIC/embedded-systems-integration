@@ -75,7 +75,7 @@ topic ลึกได้ไม่เกิน 12 ระดับ ใช้ QoS 0
 
 ## 5. ลองต่อด้วย Terminal, Python หรือบอร์ด (ไม่ให้รหัสผ่านโผล่ในบรรทัดคำสั่ง)
 
-**Terminal (Mac/Linux, Windows ใช้ MQTT Explorer ในข้อ 4):** ติดตั้ง `mosquitto` ก่อน (Mac: `brew install mosquitto`) เก็บค่าต่อไว้ในโฟลเดอร์แยกของห้องนี้ ไม่ใช้ไฟล์ตั้งค่ากลางของ mosquitto เพราะ mosquitto อ่านไฟล์นั้นทุกครั้ง ถ้าเคยสร้าง `~/.config/mosquitto_sub` หรือ `~/.config/mosquitto_pub` ไว้ ให้ลบทิ้ง (ไม่งั้นการต่อ broker อื่นด้วย `mosquitto` จะถูกพอร์ตและรหัสผ่านห้องเรียนไปด้วย)
+**Windows ใช้ MQTT Explorer ในข้อ 4** · ข้อนี้สำหรับ Terminal บน Mac/Linux: ติดตั้ง `mosquitto` ก่อน (Mac: `brew install mosquitto`) เก็บค่าต่อไว้ในโฟลเดอร์แยกของห้องนี้ ไม่ใช้ไฟล์ตั้งค่ากลางของ mosquitto เพราะ mosquitto อ่านไฟล์นั้นทุกครั้ง ถ้าเคยสร้าง `~/.config/mosquitto_sub` หรือ `~/.config/mosquitto_pub` ไว้ ให้ลบทิ้ง (ไม่งั้นการต่อ broker อื่นด้วย `mosquitto` จะถูกพอร์ตและรหัสผ่านห้องเรียนไปด้วย)
 
 ```
 mkdir -p ~/.config/bento-class && chmod 700 ~/.config/bento-class

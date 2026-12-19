@@ -58,7 +58,7 @@
 - [ ] โค้ด IoT App ของตัวเองจากคาบ 8 (ฝั่ง Eva Kit และฝั่ง reTerminal) เปิดได้ใน BENTO IDE
 - [ ] โปรเจกต์ HMI Studio ที่บันทึกในคาบ 10 (`.zip`) หรือตัวอย่าง `-scene-basic` หรือ `-scene-mid` ของสายตัวเอง
 - [ ] Scene แชร์แล้ว เปิดระบบของสายตัวเอง (หรือหน้างานของทีมจากคาบ 10) ส่วน reTerminal จับคู่เป็นผู้ควบคุมโดยโค้ช (สาธิต) reTerminal มีปัญหา: ใช้บอร์ด **BENTO RPi (reTerminal)** ใน BENTO Emulator แทน
-- [ ] โน้ตบุ๊ก Scene มี Python 3 (`python3 --version`) และโฟลเดอร์ [`sessions/s12-mobile-app/app-template/`](../s12-mobile-app/app-template/) สำหรับกิจกรรม 3
+- [ ] โน้ตบุ๊ก Scene มี Python 3 (`py --version` · Mac: `python3 --version`) และโฟลเดอร์ [`sessions/s12-mobile-app/app-template/`](../s12-mobile-app/app-template/) สำหรับกิจกรรม 3
 - [ ] Eva Kit มีเฟิร์มแวร์ BENTO สำหรับ Eva Kit (MicroPython) รุ่นปัจจุบัน และต่อ Wi-Fi วงเดียวกับโน้ตบุ๊กจากการ์ด **Wi-Fi Setting** บนจอบอร์ด Eva Kit มีปัญหา: ใช้บอร์ด **PSoC Edge Eval Kit** ใน BENTO Emulator แทน
 - [ ] ชื่อบอร์ด: `eva-<เลขโต๊ะ>` และ `ret-<เลขโต๊ะ>`
 - [ ] ใน Scene กด **แผงช่าง** (รูปประแจ) ที่แถบบนหนึ่งครั้ง แผงข้อความ MQTT จะขึ้นล่างซ้าย (ปิดอยู่ตอนเปิดครั้งแรก)
@@ -105,11 +105,11 @@
 
 **ควรเห็น** ไฟล์ `esi-board-live.bentoscene` (ราว 17 KB) อยู่ใน Downloads
 
-1) บันทึกงานที่เปิดอยู่ใน Scene ก่อน แล้วกด **ไฟล์** › **เปิด…** เลือก `esi-board-live.bentoscene` กด **เปิด** (อย่าดับเบิลคลิกไฟล์จาก Finder หรือ File Explorer)
+1) บันทึกงานที่เปิดอยู่ใน Scene ก่อน แล้วกด **ไฟล์** › **เปิด…** เลือก `esi-board-live.bentoscene` กด **เปิด** (อย่าดับเบิลคลิกไฟล์จาก File Explorer หรือ Finder)
 
    <img src="../../slides/img/steps/s11/s11-r5-open-file.webp" alt="เลข 1 เมนู ไฟล์ เปิด เลข 2 ไฟล์ esi-board-live.bentoscene เลข 3 ปุ่ม Open" width="720">
 
-   *① กด **ไฟล์ › เปิด…** ② เลือก `esi-board-live.bentoscene` ③ กด **Open** (ภาพจาก Linux กล่องเลือกไฟล์บน Mac และ Windows หน้าตาต่างกัน)*
+   *① กด **ไฟล์ › เปิด…** ② เลือก `esi-board-live.bentoscene` ③ กด **Open** (ภาพจาก Linux กล่องเลือกไฟล์บน Windows และ Mac หน้าตาต่างกัน)*
 
 2) หาชิ้น Eva Kit: ที่แท็บ **อุปกรณ์** ด้านล่าง A พิมพ์ `Evaluation` ในช่องค้น (ไม่เห็นแถบนี้ กดแป้น <kbd>B</kbd> บนคีย์บอร์ด) B การ์ด **บอร์ด PSoC Edge Evaluation Kit** คือชิ้นนี้ C คลิกชิ้น Eva Kit บนพื้น D แผงขวาบรรทัด **ชนิด** เป็น `board.evakit` และ **รหัสในไฟล์** เป็น `eva1`
 
@@ -690,7 +690,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 *เลข 25: บรรทัด 1–6 ที่เลือก*
 
-**26.** ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 23 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
+**26.** ใน <b>BENTO IDE</b> Ctrl+V (Mac ⌘V) วาง 5 บรรทัดจากขั้น 23 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
 
 <img src="../../slides/img/steps/s11/s11-r5-p-rb-26s.webp" alt="เลข 26 5 บรรทัดที่วางแล้ว" width="720">
 
@@ -858,7 +858,7 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 
 *เลข 21: ช่องโค้ด*
 
-**22.** ใน <b>BENTO IDE</b> กด Cmd+A (Windows: Ctrl+A) เลือกโค้ดทั้งหมด
+**22.** ใน <b>BENTO IDE</b> กด Ctrl+A (Mac ⌘A) เลือกโค้ดทั้งหมด
 
 <img src="../../slides/img/steps/s11/s11-r7-rtr-22.webp" alt="เลข 22 โค้ดถูกเลือกทั้งหมด" width="720">
 
@@ -942,7 +942,7 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 
 *เลข 35: บรรทัด 1–6 ที่เลือก*
 
-**36.** ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 34 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
+**36.** ใน <b>BENTO IDE</b> Ctrl+V (Mac ⌘V) วาง 5 บรรทัดจากขั้น 34 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
 
 <img src="../../slides/img/steps/s11/s11-r7-rtr-36.webp" alt="เลข 36 5 บรรทัดที่วางแล้ว" width="720">
 
@@ -1231,13 +1231,13 @@ reTerminal ที่มีโปรแกรมรันอยู่ พิม�
 
 *เลข 2: แท็บ Python*
 
-**3.** ใน <b>BENTO IDE</b> คลิกในโค้ด แป้น <b>Cmd+A</b> (Windows: Ctrl+A)
+**3.** ใน <b>BENTO IDE</b> คลิกในโค้ด แป้น <b>Ctrl+A</b> (Mac <b>⌘A</b>)
 
 <img src="../../slides/img/steps/s11/s11-r5-st-fld-03.webp" alt="เลข 3 คลิกในโค้ด" width="720">
 
 *เลข 3: คลิกในโค้ด*
 
-**4.** ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วางไฟล์จากขั้น 1 ทับทั้งหมด (เช็ก: บรรทัด 1 ขึ้นต้น <code>SCENE_IP =</code>)
+**4.** ใน <b>BENTO IDE</b> Ctrl+V (Mac ⌘V) วางไฟล์จากขั้น 1 ทับทั้งหมด (เช็ก: บรรทัด 1 ขึ้นต้น <code>SCENE_IP =</code>)
 
 <img src="../../slides/img/steps/s11/s11-r5-p-fld-04.webp" alt="เลข 4 หัวไฟล์หลังวาง" width="720">
 
@@ -1390,7 +1390,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 *เลข 3: บรรทัด 1–6 ที่เลือก ไฟล์ s11_eva_field_node.py*
 
-**4.** ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 2 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
+**4.** ใน <b>BENTO IDE</b> Ctrl+V (Mac ⌘V) วาง 5 บรรทัดจากขั้น 2 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
 
 <img src="../../slides/img/steps/s11/s11-r8-send-04.webp" alt="เลข 4 5 บรรทัดที่วางแล้ว PREFIX elder/ IP ปิดทึบ" width="720">
 
@@ -1457,7 +1457,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 - **เป้า:** จอหน้างานแสดงค่าจากอุปกรณ์หน้างาน และคนหน้างานกด F1 รับทราบเตือนของอุปกรณ์ได้
 #### (1/4) เปิดหน้าแอปส่งต่อ แล้วตรวจการจับคู่ reTerminal
 
-<b>ก่อนเริ่ม</b> ทำบนโน้ตบุ๊กเครื่องที่รัน Scene มี Python 3 Scene ขึ้น <b>แชร์แล้ว</b> เปิดเทอร์มินัลที่โฟลเดอร์: บน Mac ใช้เมนูคลิกขวาของโฟลเดอร์ <b>New Terminal at Folder</b>, Windows พิมพ์ <code>cmd</code> ในช่องที่อยู่ของโฟลเดอร์ ยังไม่มีไฟล์ของคอร์ส: ทำ 3 ขั้นต่อไปนี้ก่อน (ภาพขั้น 1 ของกิจกรรมคือโฟลเดอร์เดียวกันบน GitHub)
+<b>ก่อนเริ่ม</b> ทำบนโน้ตบุ๊กเครื่องที่รัน Scene มี Python 3 Scene ขึ้น <b>แชร์แล้ว</b> เปิดเทอร์มินัลที่โฟลเดอร์: Windows พิมพ์ <code>cmd</code> ในช่องที่อยู่ของโฟลเดอร์, บน Mac ใช้เมนูคลิกขวาของโฟลเดอร์ <b>New Terminal at Folder</b> ยังไม่มีไฟล์ของคอร์ส: ทำ 3 ขั้นต่อไปนี้ก่อน (ภาพขั้น 1 ของกิจกรรมคือโฟลเดอร์เดียวกันบน GitHub)
 
 1. ใน **Chrome** เปิด [GitHub ของคอร์ส](https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration)
 
@@ -1479,7 +1479,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 **เริ่มกิจกรรม**
 
-**1.** ใน <b>Finder</b> หรือ <b>File Explorer</b> คัดลอก <code>sessions/s12-mobile-app/app-template/</code> เป็น <code>my-app</code>
+**1.** ใน <b>File Explorer</b> (Mac: <b>Finder</b>) คัดลอก <code>sessions/s12-mobile-app/app-template/</code> เป็น <code>my-app</code>
 
 <img src="../../slides/img/steps/s11/s11-r5-st-relay-01.webp" alt="เลข 1 โฟลเดอร์ app-template" width="720">
 
@@ -1497,7 +1497,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 *เลข 3: ไฟล์ app.js*
 
-**4.** ใน <b>เทอร์มินัล</b> ที่โฟลเดอร์ <code>my-app</code> พิมพ์ <code>python3 -m http.server 8000</code> (Windows: <code>py -m http.server 8000</code>)
+**4.** ใน <b>เทอร์มินัล</b> ที่โฟลเดอร์ <code>my-app</code> พิมพ์ <code>py -m http.server 8000</code> (Mac: <code>python3 -m http.server 8000</code>)
 
 <img src="../../slides/img/steps/s11/s11-r6-term-04.webp" alt="เลข 4 คำสั่ง python3 -m http.server 8000 ในเทอร์มินัล" width="720">
 
@@ -1633,7 +1633,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 *เลข 2 เลข 3: บรรทัด while True*
 
-**4.** ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วางทั้งไฟล์จากขั้น 1 ในบรรทัดว่าง (แทรก ไม่ทับบรรทัดเดิม) เช็ก: หัวไฟล์ link อยู่เหนือ <code>while True:</code>
+**4.** ใน <b>BENTO IDE</b> Ctrl+V (Mac ⌘V) วางทั้งไฟล์จากขั้น 1 ในบรรทัดว่าง (แทรก ไม่ทับบรรทัดเดิม) เช็ก: หัวไฟล์ link อยู่เหนือ <code>while True:</code>
 
 <img src="../../slides/img/steps/s11/s11-r5-st-link-04.webp" alt="เลข 4 หัวไฟล์ link ที่วางแล้ว" width="720">
 
@@ -1681,7 +1681,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 *เลข 2: บรรทัด 1–6 ที่เลือก*
 
-**3.** ใน <b>BENTO IDE</b> Cmd+V (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 1 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
+**3.** ใน <b>BENTO IDE</b> Ctrl+V (Mac ⌘V) วาง 5 บรรทัดจากขั้น 1 ทับ เช็ก: บรรทัด 1 ขึ้นต้น <code>BROKER =</code> และมี <code>PREFIX</code> บรรทัดเดียว
 
 <img src="../../slides/img/steps/s11/s11-r8-xy-03.webp" alt="เลข 3 5 บรรทัดที่วางแล้ว PREFIX elder/ IP ปิดทึบ" width="720">
 
@@ -1915,7 +1915,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 ขั้น 6 ตรงกับภารกิจ <code>stale_gauge</code> <code>stale_not_normal</code> <code>fail_safe_soil</code>, <code>stale_gauge</code> กับ <code>fail_safe_soil</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, <code>stale_not_normal</code> ของ <code>hmi-healthcare-scene-mid</code> ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10
 
-**7.** ใน <b>Chrome</b> เปิดแท็บกลับ (Cmd+Shift+T, Windows Ctrl+Shift+T) ป้าย Eva กลับมา
+**7.** ใน <b>Chrome</b> เปิดแท็บกลับ (Ctrl+Shift+T, Mac ⌘⇧T) ป้าย Eva กลับมา
 
 <img src="../../slides/img/steps/s11/s11-r8-demo-07.webp" alt="เลข 7 แท็บหน้าแอปส่งต่อที่เปิดกลับมา" width="720">
 
@@ -2046,7 +2046,7 @@ s11 | กิจกรรม _/5 | มั่นใจ _/5 | v0: Eva ☐ reTermina
 | Eva Kit ค้าง SIM | ยังไม่ได้วาง 5 บรรทัด (กิจกรรม 2 (4/4) ขั้น 2) หรือ Eva Kit ไม่อยู่ Wi-Fi วงเดียวกัน ให้ลองต่อจากการ์ด Wi-Fi Setting ใหม่ |
 | กิจกรรม 1: ชิ้น Eva Kit หรือ reTerminal ค้าง 0 ทั้งที่รันตัวอย่างแล้ว | Emulator: ปล่อย `SCENE_IP = ""` ว่าง (ถ้าวาง 5 บรรทัดหรือพิมพ์ IP ไว้ ให้เปิดตัวอย่างใหม่) แล้วจับคู่ BENTO IDE ใหม่ Scene ต้องเป็นรุ่น 0.8.4 ขึ้นไป รันใหม่<br>บอร์ดจริง: ใช้กิจกรรม 1 ไม่ได้ เมื่อจับคู่แล้วค่าไปที่ `<PREFIX>dev/<ชื่อ>/` ให้ดูแผงข้อความ MQTT |
 | กิจกรรม 1: จอตัวอย่างขึ้น **NO BROKER** | เบราว์เซอร์นี้ยังไม่ได้จับคู่ (TERMINAL ขึ้น `CONNACK refused rc=5`) ทำหัวข้อ จับคู่ BENTO IDE · ขึ้น `Scene refused pack: manifest is for …` = Scene เปิดคนละระบบกับตัวอย่าง ปล่อย `SCENE_IP = ""` ว่าง แล้วรันใหม่ |
-| กิจกรรม 1: หาไฟล์ `esi-board-live.bentoscene` ไม่เจอ หรือเปิดแล้วไม่มีชิ้นบอร์ด | ดาวน์โหลดไฟล์จากโฟลเดอร์ใบงานคาบ 11 ใหม่ แล้วเปิดด้วย **ไฟล์** › **เปิด…** ใน Scene อย่าดับเบิลคลิกจาก Finder หรือ File Explorer |
+| กิจกรรม 1: หาไฟล์ `esi-board-live.bentoscene` ไม่เจอ หรือเปิดแล้วไม่มีชิ้นบอร์ด | ดาวน์โหลดไฟล์จากโฟลเดอร์ใบงานคาบ 11 ใหม่ แล้วเปิดด้วย **ไฟล์** › **เปิด…** ใน Scene อย่าดับเบิลคลิกจาก File Explorer หรือ Finder |
 | สองบอร์ดผลัดกันหลุด | client id ซ้ำ ดูกติกาข้อ 4 |
 | Eva Kit ต่อได้ แต่หลุดตอนส่งแถวแรก | หัวข้ออยู่นอกพื้นที่ของบอร์ด ต้องขึ้นต้นด้วย `<PREFIX>dev/<ชื่อที่จับคู่>/` ถ้าตรงแล้วยังหลุด จดข้อความในแผงต่อบอร์ด แจ้งโค้ช |
 | reTerminal ไม่เห็นค่าจาก Eva Kit | หน้าแอปส่งต่อบนโน้ตบุ๊ก Scene ปิดอยู่ หรือป้ายไม่ใช่ **เปิด**<br>`ret=` ไม่ตรงกับชื่อที่จับคู่ของ reTerminal<br>สะกด topic ไม่ตรงตัวต่อตัว<br>subscribe ก่อนต่อสำเร็จ<br>ลืม `listen()` หลัง subscribe |

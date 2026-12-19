@@ -717,7 +717,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 8">
-<li><span>ใน <b>BENTO IDE</b> แผง <b>OUTLINE</b> คลิก <code>read_raw()</code> ดูการย่อ 0–65535 เป็น 0–4095 แล้ว ⌘F (Windows: Ctrl+F) หา <code>ADC_MAX</code> ดูการแปลงเป็น 0–100</span></li>
+<li><span>ใน <b>BENTO IDE</b> แผง <b>OUTLINE</b> คลิก <code>read_raw()</code> ดูการย่อ 0–65535 เป็น 0–4095 แล้ว Ctrl+F (Mac ⌘F) หา <code>ADC_MAX</code> ดูการแปลงเป็น 0–100</span></li>
 <li><span>ใน <b>BENTO IDE</b> บรรทัด 19 <code>COL_ARC</code> ดับเบิลคลิกค่า <code>0x00BCD4</code></span></li>
 <li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>0x9E9E9E</code> (สีเทา)</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
@@ -1241,7 +1241,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 <div>
 <div class="shot"><img src="img/steps9/s02a4/c2.webp" alt="เลข 2 กล่องค้นหาที่เปิดขึ้น" style="max-height:120px"></div>
-<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO IDE</b> กด ⌘F (Ctrl+F)</span></li></ol>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO IDE</b> กด Ctrl+F (Mac ⌘F)</span></li></ol>
 </div>
 <div>
 <div class="shot"><img src="img/steps9/s02a4/c3.webp" alt="เลข 3 กล่องค้นหา" style="max-height:120px"></div>
@@ -1839,7 +1839,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ## สร้างฉากของตัวเอง ทาง A (แนะนำ): เริ่มจากไฟล์วิชา
 
-<div class="tip" style="font-size:.72em">เริ่ม: ใน <b>BENTO Scene</b> กด <b>⌘O</b> (Windows: <b>Ctrl+O</b>) เลือก <code>esi-board-live.bentoscene</code> จาก Downloads ยังไม่มีไฟล์: ใน <b>Chrome</b> กดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><b>ไฟล์ Scene</b></a> แล้วกดปุ่ม <b>Download raw file</b><div style="font-size:.6em;line-height:1.3;word-break:break-all;color:#555;margin:.1em 0">https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene</div></div>
+<div class="tip" style="font-size:.72em">เริ่ม: ใน <b>BENTO Scene</b> กด <b>Ctrl+O</b> (Mac <b>⌘O</b>) เลือก <code>esi-board-live.bentoscene</code> จาก Downloads ยังไม่มีไฟล์: ใน <b>Chrome</b> กดลิงก์ <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene" target="_blank"><b>ไฟล์ Scene</b></a> แล้วกดปุ่ม <b>Download raw file</b><div style="font-size:.6em;line-height:1.3;word-break:break-all;color:#555;margin:.1em 0">https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/esi-board-live.bentoscene</div></div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>

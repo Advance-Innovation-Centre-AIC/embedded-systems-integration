@@ -70,7 +70,7 @@
 
 - [ ] ต้นแบบ v0 จากคาบ 11 รันได้: Eva Kit ส่ง `<PREFIX>dev/<eva>/telemetry` และตอบ `.../ack`
 - [ ] คัดลอกโฟลเดอร์ [`app-template/`](app-template/) ทั้งโฟลเดอร์ แล้วเปลี่ยนชื่อสำเนาเป็น `my-app` (มีจากคาบ 11 แล้วใช้โฟลเดอร์เดิมได้)
-- [ ] โน้ตบุ๊กมี Python 3 (Mac: `python3 --version` ส่วน Windows: `py --version`)
+- [ ] โน้ตบุ๊กมี Python 3 (Windows: `py --version` ส่วน Mac: `python3 --version`)
 - [ ] จดบรรทัด WebSocket ของ Scene
 
 **ขั้น 1** · <b>BENTO Scene</b> · แผงซ้าย <b>ต่อบอร์ด</b> กด <b>▸ วิธีต่อบอร์ดใหม่</b> (เปิดอยู่แล้ว ไม่ต้องกด)
@@ -148,25 +148,25 @@
 - **ทำ:** ใช้โฟลเดอร์ `my-app/` ที่คัดลอกจาก [`app-template/`](app-template/)
 > ยังมี <code>my-app</code> และ <code>http.server</code> ค้างจากคาบ 11: ข้ามไปขั้น 7
 
-**ขั้น 1** · <b>Finder / File Explorer</b> · คลิกขวาโฟลเดอร์ <code>app-template</code> กด <b>Copy</b>
+**ขั้น 1** · <b>File Explorer</b> (Mac: Finder) · คลิกขวาโฟลเดอร์ <code>app-template</code> กด <b>Copy</b>
 
 <img src="../../slides/img/steps/s12/click/a1-01.webp" alt="เลข 1 เมนูคลิกขวาของโฟลเดอร์ app-template ที่คำสั่ง Copy" width="480">
 
-**ขั้น 2** · <b>Finder / File Explorer</b> · คลิกขวาที่ว่าง กด <b>Paste</b>
+**ขั้น 2** · <b>File Explorer</b> (Mac: Finder) · คลิกขวาที่ว่าง กด <b>Paste</b>
 
 <img src="../../slides/img/steps/s12/click/a1-02.webp" alt="เลข 2 เมนูคลิกขวาที่ว่าง คำสั่ง Paste" width="480">
 
-**ขั้น 3** · <b>Finder / File Explorer</b> · คลิกขวาสำเนา กด <b>Rename</b>
+**ขั้น 3** · <b>File Explorer</b> (Mac: Finder) · คลิกขวาสำเนา กด <b>Rename</b>
 
 <img src="../../slides/img/steps/s12/click/a1-03.webp" alt="เลข 3 เมนูคลิกขวาของโฟลเดอร์สำเนา คำสั่ง Rename" width="480">
 
 <sub>ภาพจากตัวจัดการไฟล์และ Terminal บน Linux เมนูบน Mac/Windows ชื่อใกล้เคียงกัน</sub>
 
-**ขั้น 4** · <b>Finder / File Explorer</b> · พิมพ์ <code>my-app</code> แล้วกด <b>Rename</b>
+**ขั้น 4** · <b>File Explorer</b> (Mac: Finder) · พิมพ์ <code>my-app</code> แล้วกด <b>Rename</b>
 
 <img src="../../slides/img/steps/s12/click/a1-04.webp" alt="เลข 4 กล่องเปลี่ยนชื่อ พิมพ์ my-app" width="480">
 
-**ขั้น 5** · <b>โน้ตบุ๊ก · Terminal</b> · ในโฟลเดอร์ <code>my-app</code> พิมพ์ <code>python3 -m http.server 8000</code> (Windows: <code>py</code> แทน <code>python3</code>)
+**ขั้น 5** · <b>โน้ตบุ๊ก · เทอร์มินัล</b> · ในโฟลเดอร์ <code>my-app</code> พิมพ์ <code>py -m http.server 8000</code> (Mac: <code>python3</code> แทน <code>py</code>)
 
 <img src="../../slides/img/steps/s12/click/a1-05.webp" alt="เลข 5 Terminal พิมพ์คำสั่ง python3 -m http.server 8000" width="480">
 
@@ -202,7 +202,7 @@
 
 <img src="../../slides/img/steps/s12/click/a1-11.webp" alt="เลข 11 รายการรุ่นมือถือ เลือก iPhone 16" width="480">
 
-**ขั้น 12** · <b>Finder / File Explorer</b> · ดับเบิลคลิกเปิด <code>app.js</code> ใน <code>my-app</code> ด้วยโปรแกรมแก้ข้อความ
+**ขั้น 12** · <b>File Explorer</b> (Mac: Finder) · ดับเบิลคลิกเปิด <code>app.js</code> ใน <code>my-app</code> ด้วยโปรแกรมแก้ข้อความ
 
 <img src="../../slides/img/steps/s12/click/a1-12.webp" alt="เลข 12 หน้าต่างโปรแกรมแก้ข้อความที่เปิด app.js" width="480">
 
@@ -1267,7 +1267,7 @@ s12 | กิจกรรม _/5 | มั่นใจ _/5 | โหมดที่
 
 | อาการ | ลองทำ |
 |---|---|
-| หน้าว่าง หรือขึ้นข้อผิดพลาด CORS | อย่าเปิดไฟล์ตรง ๆ ใช้ `python3 -m http.server 8000` (Windows: `py -m http.server 8000`) แล้วเปิด `http://localhost:8000` |
+| หน้าว่าง หรือขึ้นข้อผิดพลาด CORS | อย่าเปิดไฟล์ตรง ๆ ใช้ `py -m http.server 8000` (Mac: `python3 -m http.server 8000`) แล้วเปิด `http://localhost:8000` |
 | ป้ายขึ้น "โหลด mqtt.js ไม่ได้" | ไม่มีเน็ต หรือแก้บรรทัด `<script>` จน SRI ไม่ตรง ใช้บรรทัดเดิมของแม่แบบ |
 | ป้ายขึ้น "ยังไม่ได้ตั้งที่อยู่ broker" | `BROKERS.<โหมด>.url` ว่าง หรือ `root` ยังมี `<ชื่อผู้ใช้>` |
 | ป้ายขึ้น "ตั้ง CLASS_USER ใน app.js ให้ครบ" | `CLASS_USER` ยังเป็นตัวยึด `<รหัสผู้เรียน>` แก้เป็นชื่อผู้ใช้ของเรา (พิมพ์เล็ก) แล้วโหลดหน้าใหม่ |

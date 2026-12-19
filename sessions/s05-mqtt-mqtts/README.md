@@ -589,7 +589,7 @@ XDG_CONFIG_HOME=~/.config/bento-class mosquitto_sub -t "bento/<ชื่อผ�
 
     ในภาพ: เลข 20 บรรทัด 22 PASSWORD · เลข 21 บรรทัด 25 WIFI_PASS (ภาพจาก BENTO IDE)
 
-broker พอร์ต 8886 (TLS) และ client id ตั้งให้แล้ว (client id มีตัวท้ายสุ่มทุกรอบที่รัน ที่ `SESSION_ID` บรรทัด 30) topic รับคำสั่งคือ `TOPIC_CMD` บรรทัด 31 ส่งจาก Terminal ของ Mac หรือ Linux แทน MQTT Explorer ได้:
+broker พอร์ต 8886 (TLS) และ client id ตั้งให้แล้ว (client id มีตัวท้ายสุ่มทุกรอบที่รัน ที่ `SESSION_ID` บรรทัด 30) topic รับคำสั่งคือ `TOPIC_CMD` บรรทัด 31 Windows ใช้ MQTT Explorer ตามด้านบน · บน Mac หรือ Linux ส่งจาก Terminal แทนได้:
 
 ```
 XDG_CONFIG_HOME=~/.config/bento-class mosquitto_pub \

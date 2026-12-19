@@ -137,7 +137,7 @@
 
     เห็น: ช่วงที่เลือกเป็นแถบสี
 
-12. ใน **BENTO IDE** กด **⌘V** (Windows: Ctrl+V) วาง 5 บรรทัดจากขั้น 10
+12. ใน **BENTO IDE** กด **Ctrl+V** (Mac **⌘V**) วาง 5 บรรทัดจากขั้น 10
 
     <img src="../../slides/img/steps/s14/s14-st-prep-12.webp" alt="ห้าบรรทัดที่วางทับแล้วในตัวแก้โค้ด เลข 12" width="640">
 
@@ -292,7 +292,7 @@
 
 *tls-watch เป็นบอร์ดตัวอย่าง ของเราจะขึ้นชื่อของเรา*
 
-17. ใน **BENTO IDE** (เคอร์เซอร์อยู่ในช่องโค้ด) กด **⌘F** (Windows: Ctrl+F)
+17. ใน **BENTO IDE** (เคอร์เซอร์อยู่ในช่องโค้ด) กด **Ctrl+F** (Mac **⌘F**)
 
     <img src="../../slides/img/steps/s14/s14-st-a1-17.webp" alt="ช่องค้นหาใต้โค้ด เลข 17" width="640">
 
@@ -401,7 +401,7 @@
    L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้วรีเซ็ต
    ```
 
-12. ใน **BENTO IDE** แท็บ **Python** คลิกในตัวแก้ เลือกทั้งหมดด้วย ⌘A (Windows: Ctrl+A) แล้ววางโค้ดไฟล์ Eva ของ MVP เราทับ
+12. ใน **BENTO IDE** แท็บ **Python** คลิกในตัวแก้ เลือกทั้งหมดด้วย Ctrl+A (Mac ⌘A) แล้ววางโค้ดไฟล์ Eva ของ MVP เราทับ
 
     <img src="../../slides/img/steps/s14/s14-st-a2-12.webp" alt="ไฟล์ Eva ของ MVP ในแท็บ Python เลข 12" width="640">
 
@@ -443,7 +443,7 @@
 
     เห็น: จอ Eva Kit ป้ายมุมขวาบน **LIVE**
 
-19. ใน **BENTO Scene** ปิดแอป (**⌘Q** หรือปุ่มปิดหน้าต่าง)
+19. ใน **BENTO Scene** ปิดแอป (ปุ่มปิดหน้าต่าง · Mac: **⌘Q**)
 
     <img src="../../slides/img/steps/s14/s14-st-a2-19.webp" alt="ปุ่มปิดหน้าต่าง BENTO Scene มุมขวาบน เลข 19" width="600">
 
@@ -455,7 +455,7 @@
 
     เห็น: **SIM** สีเหลือง บอกว่าไม่ได้ต่อ
 
-21. ใน **Finder** (Windows: เมนู Start) ดับเบิลคลิก **BENTO Scene** เพื่อเปิดกลับ
+21. ใน **เมนู Start** (Mac: **Finder**) ดับเบิลคลิก **BENTO Scene** เพื่อเปิดกลับ
 
     <img src="../../slides/img/steps/s14/s14-st-a2-21.webp" alt="แถว BENTO Scene ใน Finder โฟลเดอร์ Applications เลข 21" width="600">
 
@@ -724,13 +724,13 @@
 
      เห็น: เคอร์เซอร์กะพริบ
 
-  8. ใน **BENTO IDE** กด **⌘A** (Windows: Ctrl+A)
+  8. ใน **BENTO IDE** กด **Ctrl+A** (Mac **⌘A**)
 
      <img src="../../slides/img/steps/s14/s14-st-a4-08.webp" alt="โค้ดเก่าถูกเลือกทั้งหมดเป็นแถบสี เลข 8" width="640">
 
      เห็น: โค้ดเก่าถูกเลือกทั้งหมด
 
-  9. ใน **BENTO IDE** กด **⌘V** (Windows: Ctrl+V)
+  9. ใน **BENTO IDE** กด **Ctrl+V** (Mac **⌘V**)
 
      <img src="../../slides/img/steps/s14/s14-st-a4-09.webp" alt="ไฟล์ s05 หลังวาง เลข 9" width="640">
 
@@ -754,7 +754,7 @@
 
       เห็น: เคอร์เซอร์อยู่ระหว่างเครื่องหมายคำพูด
 
-  13. ใน **BENTO IDE** กด **⌘V** (Windows: Ctrl+V)
+  13. ใน **BENTO IDE** กด **Ctrl+V** (Mac **⌘V**)
 
       <img src="../../slides/img/steps/s14/s14-st-a4-13.webp" alt="บรรทัด 37 ที่จะวาง IP เลข 13" width="640">
 
@@ -959,7 +959,7 @@
 
    เห็น: สวิตช์ **Wi-Fi** เป็นสีเทา
 
-3. บนโน้ตบุ๊ก ใน **Finder** (Windows: **File Explorer**) ดับเบิลคลิกไฟล์คลิปที่อัดไว้
+3. บนโน้ตบุ๊ก ใน **File Explorer** (Mac: **Finder**) ดับเบิลคลิกไฟล์คลิปที่อัดไว้
 
    <img src="../../slides/img/steps/s14/s14-st-demo-03.webp" alt="ไฟล์ คลิปสำรอง.mov ในหน้าต่าง Finder เลข 3" width="640">
 

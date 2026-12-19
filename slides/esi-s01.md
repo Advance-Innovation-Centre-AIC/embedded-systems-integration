@@ -891,7 +891,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 </div>
 </div>
 
-<div style="margin-top:.6em;font-size:.82em"><b>แป้นลัดที่ใช้บ่อย</b> &nbsp; <span class="kbd">L</span> ป้าย &nbsp; <span class="kbd">Q</span> <span class="kbd">E</span> หมุนภาพ &nbsp; <span class="kbd">B</span> โหมดสร้าง &nbsp; <span class="kbd">Cmd+1</span> <span class="kbd">Cmd+2</span> <span class="kbd">Cmd+3</span> พับแผงซ้าย ล่าง ขวา (Windows: <span class="kbd">Ctrl+1</span> ซ้าย <span class="kbd">Ctrl+2</span> ล่าง) &nbsp; <span class="kbd">Esc</span> ปิดกล่อง</div>
+<div style="margin-top:.6em;font-size:.82em"><b>แป้นลัดที่ใช้บ่อย</b> &nbsp; <span class="kbd">L</span> ป้าย &nbsp; <span class="kbd">Q</span> <span class="kbd">E</span> หมุนภาพ &nbsp; <span class="kbd">B</span> โหมดสร้าง &nbsp; <span class="kbd">Ctrl+1</span> <span class="kbd">Ctrl+2</span> พับแผงซ้าย ล่าง (Mac: <span class="kbd">Cmd+1</span> <span class="kbd">Cmd+2</span> <span class="kbd">Cmd+3</span> ซ้าย ล่าง ขวา) &nbsp; <span class="kbd">Esc</span> ปิดกล่อง</div>
 
 <div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 6 ภาพที่ 14</div>
 
@@ -912,7 +912,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 <li><span>พับแผงทั้งสามด้วยแป้นลัด แล้วกางกลับ</span></li>
 <li><span>เล่น <b>ปั๊มค้าง ไม่ยอมเดิน</b> แล้ว <b>รีเซ็ตระบบ</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> แป้น L · แป้น E สองครั้ง · ปุ่มสองขีด · Cmd+1 Cmd+2 Cmd+3 · ปุ่มเหตุเปลี่ยนสีแล้วกลับปกติ</div>
+<div class="see"><b>ควรเห็น</b> แป้น L · แป้น E สองครั้ง · ปุ่มสองขีด · Ctrl+1 Ctrl+2 (Mac: Cmd+1 Cmd+2 Cmd+3) · ปุ่มเหตุเปลี่ยนสีแล้วกลับปกติ</div>
 </div>
 </div>
 

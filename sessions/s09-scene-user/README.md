@@ -424,7 +424,7 @@ B `a.append("med_cabinet_open")` บรรทัด 629 แจ้ง `med_cabine
 ภาพจาก BENTO Scene สายโรงงาน ปล่อยติ๊ก **ให้บอร์ดอ่านค่าของระบบนี้ได้** ไว้
 
 21) Scene: อ่าน **รหัส** และ **IP** บนแผ่นรหัส
-22) IDE: ในช่องแก้โค้ด กด Cmd+A (Windows: Ctrl+A) แล้วพิมพ์ทับ 2 บรรทัดด้านล่าง
+22) IDE: ในช่องแก้โค้ด กด Ctrl+A (Mac ⌘A) แล้วพิมพ์ทับ 2 บรรทัดด้านล่าง
 23) IDE: กด **Program to Device**
 
 ```python
@@ -524,7 +524,7 @@ A ชื่อสายบนหัวจอ B **SIM PLC NOT THIS LINE** คื�
 21) Scene (แชร์อยู่): กด **▸ วิธีต่อบอร์ดใหม่**
 22) Scene: กดไอคอนคัดลอกมุมขวาบนของกล่อง 5 บรรทัด
 23) IDE: ลากเลือกบรรทัด 1–6
-24) IDE: กด Cmd+V หรือ Ctrl+V บรรทัด 1 ขึ้น `BROKER =` เป็น IP ที่แผงแสดง
+24) IDE: กด Ctrl+V (Mac ⌘V) บรรทัด 1 ขึ้น `BROKER =` เป็น IP ที่แผงแสดง
 25) IDE: กด **Program to Device**
 26) IDE: ขึ้น **Upload Successful** กด **OK**
 
@@ -704,7 +704,7 @@ A จอ **ก่อน**: สามระดับเป็นคำสีแ�
 20) Scene: ที่แผง **ต่อบอร์ด** กด **▸ วิธีต่อบอร์ดใหม่**
 21) Scene: กดไอคอนคัดลอกมุมขวาบนของกล่อง 5 บรรทัด
 22) IDE: ลากเลือกบรรทัด 1–6 (`SCENE_IP` ถึง `PREFIX`)
-23) IDE: กด Cmd+V หรือ Ctrl+V บรรทัด 1 ขึ้น `BROKER =` เป็น IP ที่แผงแสดง และมี `PREFIX` บรรทัดเดียว
+23) IDE: กด Ctrl+V (Mac ⌘V) บรรทัด 1 ขึ้น `BROKER =` เป็น IP ที่แผงแสดง และมี `PREFIX` บรรทัดเดียว
 24) IDE: กด **Program to Device** (ไม่ต้องแก้ `CLIENT`)
 25) IDE: ถ้าถาม **Replace … on the board?** กด **Replace**
 26) IDE: ขึ้น **Upload Successful** กด **OK**

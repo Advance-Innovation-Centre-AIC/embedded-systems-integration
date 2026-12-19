@@ -100,7 +100,7 @@
 
 #### ก: เปิดระบบ แล้วแชร์ในเครือข่าย
 
-**1.** ใน **BENTO Scene** กด **⌘O** (Windows: **Ctrl+O**) หรือเมนู **ไฟล์** › **เปิด…**
+**1.** ใน **BENTO Scene** กด **Ctrl+O** (Mac **⌘O**) หรือเมนู **ไฟล์** › **เปิด…**
 
 <img src="../../slides/img/steps9/s02/rb-open.webp" alt="เลข 1 เมนู เปิด… ใต้ปุ่ม ไฟล์" width="560">
 
@@ -393,7 +393,7 @@ Restarted MicroPython to run main.py
 
 <img src="../../slides/img/steps9/s02/rtn-03.webp" alt="เลข 3 ภาพจุดที่ทำในข้อ 3" width="560">
 
-**4.** ใน **BENTO IDE** คลิกในช่องโค้ด (ไม่ใช่ TERMINAL) ใช้คีย์ Cmd+A (Windows: Ctrl+A)
+**4.** ใน **BENTO IDE** คลิกในช่องโค้ด (ไม่ใช่ TERMINAL) ใช้คีย์ Ctrl+A (Mac ⌘A)
 
 <img src="../../slides/img/steps9/s02/rtn-04.webp" alt="เลข 4 ภาพจุดที่ทำในข้อ 4" width="560">
 
@@ -492,7 +492,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 <img src="../../slides/img/steps9/s02/rtn-21.webp" alt="เลข 21 ภาพจุดที่ทำในข้อ 21" width="560">
 
-**22.** ใน **BENTO IDE** ช่องโค้ด วางด้วย Cmd+V (Windows: Ctrl+V)
+**22.** ใน **BENTO IDE** ช่องโค้ด วางด้วย Ctrl+V (Mac ⌘V)
 
 <img src="../../slides/img/steps9/s02/rtn-22.webp" alt="เลข 22 ภาพจุดที่ทำในข้อ 22" width="560">
 
