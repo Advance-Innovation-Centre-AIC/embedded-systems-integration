@@ -555,7 +555,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <ol class="steps" style="counter-reset:st 4">
 <li><span>ใน <b>BENTO Scene</b> แถบบนซ้าย กด <b>เปลี่ยนระบบ</b></span><img src="img/steps/s10/st-sc_change-5.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 5"></li>
 <li><span>ใน <b>BENTO Scene</b> รายการระบบ กดระบบของสายเรา</span><img src="img/steps/s10/st-sc_syslist-6.webp" alt="รายการระบบของ Scene เลข 6"></li>
-<li><span>ใน <b>BENTO Scene</b> ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1 · Scene ต้องเปิดระบบตรงกับตัวอย่าง)</span><img src="img/course/s01-pair-scene.webp" alt="หน้าแชร์และจับคู่ของ Scene ปุ่มจับคู่ BENTO IDE เลข 7"></li>
+<li><span>ใน <b>BENTO Scene</b> ถ้า Scene แชร์ให้บอร์ดอยู่แล้ว ไม่ต้องเปลี่ยนการเชื่อมต่อ จับคู่ได้เลย ถ้ายังไม่แชร์ ให้ตั้งเป็น <b>เครื่องนี้เท่านั้น</b> ก่อน › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1 · Scene ต้องเปิดระบบตรงกับตัวอย่าง)</span><img src="img/course/s01-pair-scene.webp" alt="หน้าแชร์และจับคู่ของ Scene ปุ่มจับคู่ BENTO IDE เลข 7"></li>
 <li><span>ใน <b>BENTO IDE</b> ปุ่ม <b>BENTO Scene</b> › วางในช่อง <b>ข้อความ QR</b> › <b>จับคู่ · Pair</b></span><img src="img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 8"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> การ์ด <b>เชื่อมต่อ BENTO Scene</b> ขึ้น <b>จับคู่กับ … แล้ว</b></div>
@@ -802,7 +802,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <li><span>ใน <b>BENTO IDE</b> หน้าต่างตัวอย่าง กด <b>Open in Python</b></span><img src="img/steps/s10/st-ide_open-4.webp" alt="ปุ่ม Open in Python ของหน้าต่างตัวอย่าง เลข 4"></li>
 <li><span>ใน <b>BENTO Scene</b> แถบบนซ้าย กด <b>เปลี่ยนระบบ</b></span><img src="img/steps/s10/st-sc_change-5.webp" alt="ปุ่ม เปลี่ยนระบบ เลข 5"></li>
 <li><span>ใน <b>BENTO Scene</b> รายการระบบ เลื่อนหาแล้วกด <b>ร้านกาแฟสาขา</b></span><img src="img/steps/s10/st-sc_sysfind-6.webp" alt="หัวรายการระบบของ Scene เลข 6"></li>
-<li><span>ใน <b>BENTO Scene</b> และ <b>BENTO IDE</b> จับคู่ใหม่หลังเปิดร้านกาแฟสาขา: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1)</span><img src="img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 7"></li>
+<li><span>ใน <b>BENTO Scene</b> และ <b>BENTO IDE</b> จับคู่ใหม่หลังเปิดร้านกาแฟสาขา: ถ้า Scene แชร์ให้บอร์ดอยู่แล้ว ไม่ต้องเปลี่ยนการเชื่อมต่อ จับคู่ได้เลย ถ้ายังไม่แชร์ ให้ตั้งเป็น <b>เครื่องนี้เท่านั้น</b> ก่อน › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1)</span><img src="img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 7"></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> IDE จับคู่กับร้านกาแฟสาขาแล้ว</div>
 </div>
