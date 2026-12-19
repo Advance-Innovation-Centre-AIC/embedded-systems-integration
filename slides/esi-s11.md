@@ -397,7 +397,7 @@ Embedded Systems Integration คาบ 11 / 15
 <figure><img src="img/steps/s11/s11-r8-st-m1-12.webp" alt="เลข 12 กล่อง 5 บรรทัดสำหรับบอร์ดจริง ไม่ต้องคัดลอก"><figcaption>เลข 12: ไอคอนคัดลอกของกล่อง 5 บรรทัด</figcaption></figure>
 </div>
 
-<div class="see"><b>ควรเห็น</b> ป้ายใต้แถบบนของ Scene เป็น <b>เครื่องนี้เท่านั้น</b></div>
+<div class="see"><b>ควรเห็น</b> ป้ายใต้แถบบนของ Scene เป็น <b>เครื่องนี้เท่านั้น</b> (หรือ <b>แชร์แล้ว · เฉพาะที่จับคู่</b> ถ้าคงการแชร์ไว้)</div>
 
 ---
 
