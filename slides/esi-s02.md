@@ -1019,7 +1019,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps">
 <li><span>ใน <b>BENTO Scene</b> กด <b>เปลี่ยนระบบ</b> มุมซ้ายบน</span></li>
 <li><span>ใน <b>BENTO Scene</b> คลิก <b>บ้านโซลาร์และแบตเตอรี่</b></span></li>
-<li><span>จับคู่ใหม่ทุกครั้งที่เปลี่ยนระบบ (แม้เคยจับคู่ในคาบ 1): เปิดระบบให้ตรงกับตัวอย่างก่อน › กดป้ายใต้แถบบน › <b>จับคู่ BENTO IDE</b> (ยังไม่มีปุ่มนี้ ตั้งรหัสลับก่อน ตามคาบ 1) › กด <b>คัดลอก</b> ในแถว <b>127.0.0.1:8083 · IDE บนเครื่องนี้</b> (ไม่ใช่ปุ่มข้างบรรทัด <code>bento-pair</code> ยาว) › วางในช่อง <b>ข้อความ QR</b> ของ IDE › <b>จับคู่ · Pair</b> › ปล่อย <code>SCENE_IP</code> ว่าง</span></li>
+<li><span>จับคู่ใหม่ทุกครั้งที่เปลี่ยนระบบ (แม้เคยจับคู่ในคาบ 1): เปิดระบบให้ตรงกับตัวอย่างก่อน › กดป้ายใต้แถบบน › <b>จับคู่ BENTO IDE</b> (ยังไม่มีปุ่มนี้ ตั้งรหัสลับก่อน ตามคาบ 1) › กด <b>คัดลอก</b> ในแถว <b>127.0.0.1:8083 · IDE บนเครื่องนี้</b> (ไม่ใช่ปุ่มข้างบรรทัด <code>bento-pair</code> ยาว) › วางในช่อง <b>ข้อความ QR</b> ของ IDE › <b>จับคู่ · Pair</b> › ปล่อย <code>SCENE_IP</code> ว่าง · อย่าปิดหน้าจับคู่ใน Scene จนวางใน IDE เสร็จ</span></li>
 <li><span>ไม่ต้องคัดลอกกล่อง 5 บรรทัด กล่องนี้ใช้กับบอร์ดจริง</span></li>
 </ol>
 </div>
@@ -1069,7 +1069,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น <b>SIM</b> แปลว่ายังไม่ได้กด Allow หรือยังไม่ได้จับคู่กับระบบที่เปิดอยู่ (เปลี่ยนระบบแล้วต้องจับคู่ใหม่) ดูเพิ่มที่หน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> · TERMINAL ขึ้น <code>rc=5</code>: Scene ตั้งรหัสลับไว้ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ถัดจากหน้ากรองหัวข้อ</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น <b>SIM</b> แปลว่ายังไม่ได้กด Allow หรือยังไม่ได้จับคู่กับระบบที่เปิดอยู่ (เปลี่ยนระบบแล้วต้องจับคู่ใหม่) สลับระบบแล้วไม่จับคู่ใหม่ TERMINAL ขึ้น <code>[Scene] ไม่มีคำตอบจาก BENTO Scene ใน 10 วินาที…</code> · เลขบนจอยังขยับเป็นค่าจำลอง ไม่ได้แปลว่าต่อติด ให้ดูคำว่า <b>LIVE BENTO Scene</b> · ดูเพิ่มที่หน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> · TERMINAL ขึ้น <code>rc=5</code>: Scene ตั้งรหัสลับไว้ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ถัดจากหน้ากรองหัวข้อ</div>
 
 ---
 
@@ -1082,16 +1082,13 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO Scene</b> แถบบน กด <b>แผงช่าง</b> (แผงล่างขึ้นอยู่แล้ว ข้ามขั้นนี้)</span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps9/s02a4/f2.webp" alt="เลข 2 แท็บ ค่าล่าสุดต่อหัวข้อ" style="max-height:130px"></div>
-<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO Scene</b> แผง <b>ข้อความ MQTT</b> กดแท็บ <b>ค่าล่าสุดต่อหัวข้อ</b></span></li></ol>
+<ol class="steps" style="counter-reset:st 1"><li><span>ใน <b>BENTO Scene</b> แผง <b>ข้อความ MQTT</b> กดแท็บ <b>ทุกข้อความที่ตรง</b></span></li></ol>
 </div>
 <div>
-<div class="shot"><img src="img/steps9/s02a4/f3.webp" alt="เลข 3 ช่อง กรองหัวข้อ" style="max-height:130px"></div>
-<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>กรองหัวข้อ</b> พิมพ์ <code>energy/gateway/status</code> แล้ว Enter</span></li></ol>
+<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>กรองหัวข้อ</b> พิมพ์ <code>gateway/status</code> แล้ว Enter</span></li></ol>
 </div>
 </div>
-<div class="shot"><img src="img/steps9/s02a4/f4.webp" alt="A แถวเดียว ที่มา บอร์ด ข้อมูลมี board bento-energy-basic" style="max-height:170px"></div>
-<div class="play" style="display:block"><div class="see" style="font-size:.7em"><b>ควรเห็น</b> เหลือแถวเดียว (A) ที่มา = <b>บอร์ด</b> ช่อง <b>ข้อมูล</b> มี <code>"board": "bento-energy-basic"</code> · เอาตัวกรองออก: <b>ล้างทั้งหมด</b></div></div>
+<div class="play" style="display:block"><div class="see" style="font-size:.7em"><b>ควรเห็น</b> เห็นทั้งแถวที่มา <b>Scene</b> และแถวที่มา <b>บอร์ด</b> · แถว <b>บอร์ด</b> ช่อง <b>ข้อมูล</b> มี <code>"board": "bento-energy-basic"</code> · เอาตัวกรองออก: <b>ล้างทั้งหมด</b></div></div>
 <div class="tip" style="font-size:.64em">ไม่เห็นช่อง ข้อมูล: กดปุ่ม <b>−</b> ของรายการ <b>ทั้งหมด</b> ฝั่งซ้าย ช่องที่เน้นดูจะกว้างขึ้น</div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.5 ต่อกับ BENTO Emulator</div>
 
@@ -1114,7 +1111,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 <div>
 <div class="shot"><img src="img/steps9/pair/p03.webp" alt="เลข 3 รหัส 9 ตัว ปิดทึบ" style="max-height:190px"></div>
-<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO Scene</b> ดูรหัส 9 ตัว เปิดหน้าต่างนี้ค้างไว้</span></li></ol>
+<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>BENTO Scene</b> ดูรหัส 9 ตัว อย่าปิดหน้าต่างนี้จนจับคู่ใน IDE เสร็จ (ปิดก่อนจะขึ้น <code>Scene ไม่รับรหัสนี้ (ใช้แล้วหรือหมดอายุ)</code>)</span></li></ol>
 </div>
 </div>
 <div class="credit">ภาพจากการลองจริง BENTO Scene 0.7.5 กับ BENTO IDE กล่องเทา = รหัสที่ปิดไว้</div>
@@ -1185,7 +1182,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <li><span>ใน <b>BENTO Scene</b> แผง <b>ข้อความ MQTT</b> ด้านล่าง กดตัวกรอง <b>บอร์ด</b></span></li>
 <li><span>ใน <b>BENTO Scene</b> กดตัวกรอง <b>ทั้งหมด</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> กด <b>บอร์ด</b>: ทุกแถวมาจาก <b>บอร์ด</b> หัวข้อเดียว <code>energy/gateway/status</code> ทุก 10 วินาที คือรายการเตือนและแบต % ที่ Emulator ส่ง<br>กด <b>ทั้งหมด</b>: แถว <b>Scene</b> ป้าย <b>จำลอง</b> เช่น <code>energy/meter/smk1</code> <code>energy/ac/ac4/state</code> คือค่ามิเตอร์และแอร์ที่ Scene สร้างเอง<br>โค้ดที่ส่ง: <code>watch()</code> เรียก <code>status()</code> เมื่อรายการเตือนเปลี่ยนหรือครบ 10 วินาที แล้ว <code>send()</code> ส่งไป <code>energy/gateway/status</code></div>
+<div class="see"><b>ควรเห็น</b> กด <b>บอร์ด</b>: ทุกแถวมาจาก <b>บอร์ด</b> หัวข้อลงท้าย <code>gateway/status</code> ทุก 10 วินาที คือรายการเตือนและแบต % ที่ Emulator ส่ง<br>กด <b>ทั้งหมด</b>: แถว <b>Scene</b> ป้าย <b>จำลอง</b> เช่น <code>energy/meter/smk1</code> <code>energy/ac/ac4/state</code> คือค่ามิเตอร์และแอร์ที่ Scene สร้างเอง<br>โค้ดที่ส่ง: <code>watch()</code> เรียก <code>status()</code> เมื่อรายการเตือนเปลี่ยนหรือครบ 10 วินาที แล้ว <code>send()</code> ส่งไป <code>energy/gateway/status</code></div>
 </div>
 </div>
 
@@ -2105,10 +2102,10 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 <div>
 <div class="shot"><img src="img/course/s01-pair-ide.webp" alt="เลข 3 การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว" style="max-height:440px"></div>
-<ol class="steps" style="counter-reset:st 2;font-size:.6em"><li><span>เปิดฉากของตัวเองก่อน แล้วจับคู่ใหม่: ป้ายใต้แถบบน › <b>จับคู่ BENTO IDE</b> › <b>คัดลอก</b> แถว <b>127.0.0.1:8083 · IDE บนเครื่องนี้</b> (ไม่ใช่บรรทัด <code>bento-pair</code>) › วางช่อง <b>ข้อความ QR</b> ของ IDE › <b>จับคู่ · Pair</b></span></li></ol>
+<ol class="steps" style="counter-reset:st 2;font-size:.6em"><li><span>เปิดฉากของตัวเองก่อน แล้วจับคู่ใหม่: ป้ายใต้แถบบน › <b>จับคู่ BENTO IDE</b> › <b>คัดลอก</b> แถว <b>127.0.0.1:8083 · IDE บนเครื่องนี้</b> (ไม่ใช่บรรทัด <code>bento-pair</code>) › วางช่อง <b>ข้อความ QR</b> ของ IDE › <b>จับคู่ · Pair</b> (อย่าปิดหน้าจับคู่ก่อนวางเสร็จ)</span></li></ol>
 </div>
 </div>
-<div class="ifnot" style="font-size:.58em">Scene ที่ตั้งรหัสลับไว้จะไม่รับ Emulator: ทำหน้า <a href="#45">ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE</a> ก่อน</div>
+<div class="ifnot" style="font-size:.58em">Scene ที่ตั้งรหัสลับไว้จะไม่รับ Emulator: ทำหน้า <a href="#45">ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE</a> ก่อน · เลขบนจอขยับไม่ได้แปลว่าต่อติด ดูคำว่า <b>LIVE BENTO Scene</b></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.5 กับ BENTO Emulator</div>
 
 ---
