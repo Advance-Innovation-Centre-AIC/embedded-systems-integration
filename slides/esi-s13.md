@@ -688,7 +688,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 </ol>
 </div>
 
-<div class="ifnot" style="font-size:.62em"><b>reTerminal ยังไม่เคยจับคู่กับ Scene</b> (คนละเรื่องกับ PIN ของ IDE) ทำหัวข้อ "จับคู่ reTerminal กับ BENTO Scene" ก่อน</div>
+<div class="ifnot" style="font-size:.62em"><b>reTerminal กับ Scene</b> (คนละเรื่องกับ PIN ของ IDE): ถ้าจับคู่ครั้งล่าสุดกับระบบนี้ ข้ามได้ ถ้าไม่ใช่หรือไม่แน่ใจ ให้จับคู่ใหม่ ตามหัวข้อ "จับคู่ reTerminal กับ BENTO Scene"</div>
 
 ---
 
@@ -1138,9 +1138,9 @@ while True:
 
 ---
 
-## ลงจอของเพื่อนต่างสายบน reTerminal (2/2) จับคู่ reTerminal กับ BENTO Scene (ถ้ายังไม่เคย)
+## ลงจอของเพื่อนต่างสายบน reTerminal (2/2) จับคู่ reTerminal กับ BENTO Scene
 
-<p style="font-size:.64em;margin:.1em 0">ใช้เมื่อ Scene ยังไม่เคยจับคู่ reTerminal ของเรา (ไม่ใช่ PIN ของ IDE) reTerminal ที่รันโปรแกรมอยู่ พิมพ์ <code>mqtt.pair</code> ใน TERMINAL ไม่เกิดอะไร จึงส่งโปรแกรม 2 บรรทัด · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b></p>
+<p style="font-size:.64em;margin:.1em 0">ถ้าจับคู่ครั้งล่าสุดกับระบบนี้ ข้ามได้ ถ้าไม่ใช่หรือไม่แน่ใจ ให้จับคู่ใหม่ (ไม่ใช่ PIN ของ IDE) reTerminal ที่รันโปรแกรมอยู่ พิมพ์ <code>mqtt.pair</code> ใน TERMINAL ไม่เกิดอะไร จึงส่งโปรแกรม 2 บรรทัด · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b></p>
 
 <div class="sg c3" style="--ph:160px">
 <ol class="steps" style="counter-reset:st 0">
@@ -1161,7 +1161,7 @@ while True:
 
 ---
 
-## ลงจอของเพื่อนต่างสายบน reTerminal (2/2) จับคู่ reTerminal กับ BENTO Scene (ถ้ายังไม่เคย) (ต่อ ขั้น 7–12)
+## ลงจอของเพื่อนต่างสายบน reTerminal (2/2) จับคู่ reTerminal กับ BENTO Scene (ต่อ ขั้น 7–12)
 
 <div class="sg c3">
 <ol class="steps" style="counter-reset:st 6">
@@ -1176,7 +1176,7 @@ while True:
 
 ---
 
-## ลงจอของเพื่อนต่างสายบน reTerminal (2/2) จับคู่ reTerminal กับ BENTO Scene (ถ้ายังไม่เคย) (ต่อ ขั้น 13–16)
+## ลงจอของเพื่อนต่างสายบน reTerminal (2/2) จับคู่ reTerminal กับ BENTO Scene (ต่อ ขั้น 13–16)
 
 <div class="sg c2" style="--ph:150px">
 <ol class="steps" style="counter-reset:st 12">
