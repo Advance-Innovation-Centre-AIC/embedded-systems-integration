@@ -222,7 +222,7 @@ python3 --version
 </div><div>
 <div class="shot"><img src="img/v2/ai/prep_win_python_page.webp" alt="หน้า python.org/downloads บน Windows ปุ่มใหญ่ Download Python install manager และใต้ปุ่มมีลิงก์เล็ก Or get the standalone installer for Python"></div>
 <div class="credit">1 · กดลิงก์เล็กใต้ปุ่มเหลือง</div>
-<div class="shot" style="position:relative;display:table;margin:8px auto 0"><img src="img/v2/ai/prep_win_python_setup.webp" alt="หน้าต่างติดตั้ง Python ช่องล่างสุด Add python.exe to PATH ยังไม่ได้ติ๊ก"><span style="position:absolute;left:27.8%;top:89.4%;width:27%;height:5.6%;border:3px solid #d32f2f;border-radius:4px"></span></div>
+<div class="shot" style="position:relative;display:table;margin:8px auto 0"><img src="img/v2/ai/prep_win_python_setup.webp" alt="หน้าต่างติดตั้ง Python ช่องล่างสุด Add python.exe to PATH ยังไม่ได้ติ๊ก"><span style="position:absolute;left:27.8%;top:88.2%;width:27%;height:6.8%;border:3px solid #d32f2f;border-radius:4px"></span></div>
 <div class="credit">2 · ติ๊กช่องในกรอบแดง</div>
 </div></div>
 
@@ -335,9 +335,31 @@ Scene ถามยืนยันทุกครั้ง
 
 ---
 
+## ติดตั้ง Codex บน Windows (ถ้าจะใช้ Codex)
+
+ไม่ต้องมี Node.js ไม่ต้องเป็นผู้ดูแล · คำสั่งนี้โหลดตัวติดตั้งจากเว็บของ OpenAI มารัน ให้คัดลอกจาก[หน้าทางการของ Codex](https://github.com/openai/codex)เท่านั้น · `ByPass` มีผลกับคำสั่งนี้คำสั่งเดียว
+
+<div class="os win">Windows PowerShell</div>
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
+```
+
+1. ถาม **Start Codex now?** พิมพ์ `n` กด Enter
+
+<div class="shot"><img src="img/v2/ai/prep_win_codex_install.webp" alt="PowerShell รันคำสั่งติดตั้ง Codex จนขึ้นว่าติดตั้งสำเร็จ และถาม Start Codex now ตอบ n" style="width:880px;max-width:100%"></div>
+
+2. **ปิดหน้าต่าง แล้วเปิด PowerShell ใหม่** แล้วพิมพ์ `codex --version` (หน้าต่างเดิมจะขึ้น `not recognized`)
+
+<div class="shot"><img src="img/v2/ai/prep_win_codex_version.webp" alt="PowerShell หน้าต่างใหม่ พิมพ์ codex --version แล้วขึ้นเลขรุ่น codex-cli" style="width:400px"></div>
+
+<div class="tip">macOS/Linux: ดูคำสั่งในหน้าทางการเดียวกัน · บน Windows ขั้นหลังล็อกอินยังไม่ได้ทดสอบ</div>
+
+---
+
 ## ต่อ Codex
 
-กด **คัดลอก** ใต้กล่องข้อความ แล้ว<b>ต่อท้าย</b>ไฟล์ `config.toml` ของ Codex (Mac: `~/.codex/config.toml` · ห้ามทับของเดิม) · คัดลอกจาก Scene ของคุณเอง เพราะที่อยู่โปรแกรมต่างกันในแต่ละเครื่อง · ต้องใช้ Scene 0.8.4 ขึ้นไป
+กด **คัดลอก** ใต้กล่องข้อความ แล้ว<b>ต่อท้าย</b>ไฟล์ `config.toml` ของ Codex (Windows: `%USERPROFILE%\.codex\config.toml` · Mac: `~/.codex/config.toml` · ห้ามทับของเดิม) · คัดลอกจาก Scene ของคุณเอง เพราะที่อยู่โปรแกรมต่างกันในแต่ละเครื่อง · ต้องใช้ Scene 0.8.4 ขึ้นไป
 
 <div class="fig"><img src="img/v2/ai/prep_scene_codex.webp" alt="ต่อ Codex"></div>
 
