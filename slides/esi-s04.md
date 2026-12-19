@@ -398,7 +398,7 @@ Embedded Systems Integration คาบ 4 / 15
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s07-01-imu-vibration-monitor.webp" alt="จอเฝ้าการสั่นของเครื่องจักร กราฟ RMS เส้นเกณฑ์สองเส้น และกี่เท่าของเส้นฐาน" style="max-height:260px"></div>
-<div class="credit">ภาพจาก BENTO Emulator, <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor" target="_blank">aiot-s07-01-imu-vibration-monitor</a> คะแนนของ AI ก็แกว่งแบบรูปซ้ายบน</div>
+<div class="credit">ภาพจาก BENTO Emulator, <a href="https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor&board=ifx.psoc_edge_e84.eval_epc2" target="_blank">aiot-s07-01-imu-vibration-monitor</a> คะแนนของ AI ก็แกว่งแบบรูปซ้ายบน</div>
 </div>
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> เครื่องสองเครื่องสั่นไม่เท่ากันตอนปกติ ตัวเลขแบบไหนเทียบกันได้</div>

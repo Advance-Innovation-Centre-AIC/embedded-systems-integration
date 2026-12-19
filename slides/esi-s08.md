@@ -652,7 +652,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 0;font-size:.78em">
-<li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=dash-ctrl-full" target="_blank"><code>dash-ctrl-full</code></a></span></li>
+<li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=dash-ctrl-full&board=ifx.psoc_edge_e84.eval_epc2" target="_blank"><code>dash-ctrl-full</code></a></span></li>
 <li><span>ใน <b>BENTO IDE</b> ด้านล่างของการ์ดตัวอย่าง กด <b>Open in Python</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ตัวแก้ไขมีโค้ดของ <code>dash-ctrl-full</code></div>
@@ -748,7 +748,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 0;font-size:.78em">
-<li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard" target="_blank"><code>aiot-lvgl-sec3-eva-ex08-real-dashboard</code></a></span></li>
+<li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard&board=ifx.psoc_edge_e84.eval_epc2" target="_blank"><code>aiot-lvgl-sec3-eva-ex08-real-dashboard</code></a></span></li>
 <li><span>ใน <b>BENTO IDE</b> ด้านล่างของการ์ดตัวอย่าง กด <b>Open in Python</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ตัวแก้ไขมีโค้ดแดชบอร์ดสามแท็บ</div>
@@ -889,7 +889,7 @@ Embedded Systems Integration คาบ 8 จาก 15
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 0;font-size:.78em">
-<li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once" target="_blank"><code>aiot-s01-12-every-sense-at-once</code></a></span></li>
+<li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once&board=ifx.psoc_edge_e84.eval_epc2" target="_blank"><code>aiot-s01-12-every-sense-at-once</code></a></span></li>
 <li><span>ใน <b>BENTO IDE</b> ด้านล่างของการ์ดตัวอย่าง กด <b>Open in Python</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ตัวแก้ไขมีโค้ดอ่านทุกเซนเซอร์</div>

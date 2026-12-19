@@ -1395,7 +1395,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 17">
-<li>ใน <b>BENTO IDE</b> เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls" target="_blank"><code>aiot-s11-07-real-reading-over-tls</code></a><img src="img/steps/s14/s14-st-a4-18.webp" alt="การ์ดตัวอย่างใน BENTO IDE เลข 18"><span class="ok">การ์ดตัวอย่างชื่อนี้กลางจอ</span></li>
+<li>ใน <b>BENTO IDE</b> เปิดลิงก์ <a href="https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls&board=ifx.psoc_edge_e84.eval_epc2" target="_blank"><code>aiot-s11-07-real-reading-over-tls</code></a><img src="img/steps/s14/s14-st-a4-18.webp" alt="การ์ดตัวอย่างใน BENTO IDE เลข 18"><span class="ok">การ์ดตัวอย่างชื่อนี้กลางจอ</span></li>
 <li>ใน <b>BENTO IDE</b> ท้ายการ์ด กด <b>Open in Python</b><img src="img/steps/s14/s14-st-a4-19.webp" alt="ปุ่ม Open in Python ท้ายการ์ด เลข 19"><span class="ok">โค้ดอยู่ในแท็บ <b>Python</b></span></li>
 </ol>
 </div>
@@ -1447,7 +1447,7 @@ net_icon.color(0xE5484D)
 <div class="cols">
 <div class="c45">
 <div class="duo">
-<figure><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="ค่าจริงส่งแบบเข้ารหัส"><figcaption>ทาง B <a href="https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls" target="_blank"><code>aiot-s11-07-real-reading-over-tls</code></a></figcaption></figure>
+<figure><img src="img/ex/aiot-s11-07-real-reading-over-tls.webp" alt="ค่าจริงส่งแบบเข้ารหัส"><figcaption>ทาง B <a href="https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls&board=ifx.psoc_edge_e84.eval_epc2" target="_blank"><code>aiot-s11-07-real-reading-over-tls</code></a></figcaption></figure>
 <figure><img src="img/ex/aiot-s11-05-wait-for-connected.webp" alt="connect คืนค่าก่อนต่อเสร็จ"><figcaption>รอ <code>is_connected</code> ก่อนเชื่อ</figcaption></figure>
 </div>
 <p style="font-size:.7em">ทาง A <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s05-mqtt-mqtts/examples/s05_scene_tls_publish.py" target="_blank"><code>s05_scene_tls_publish.py</code></a> ส่งเข้าพอร์ต TLS ของ Scene<br>reTerminal 2.3.3 ขึ้นไปจับคู่แล้วต่อ TLS ได้ ก่อน 2.3.3 ใช้ MQTT ธรรมดา: สาธิต MQTTs ของ Eva แยกช่วง แล้วรันทั้งชุดตอนโหมด TLS ปิด<br><b>เฟิร์มแวร์ Eva Kit:</b> พอร์ต TLS ของ Scene ที่จับคู่ (ทาง A) ใช้ 1.13.2 ขึ้นไป โบรกเกอร์ห้องเรียน TLS พอร์ต 8886 ใช้ 1.13.4 ขึ้นไป</p>

@@ -1215,7 +1215,7 @@ listen()                         # 294 B ข้อ 4 อ่านก่อน su
 
 **ควรเห็น** ไฟล์ `esi-board-live.bentoscene` (ราว 17 KB) อยู่ใน Downloads
 
-**3.** ใน **Chrome** กดลิงก์ [**โปรแกรม Eva**](https://ide.bentoedge.com/?example=esi-eva-board-to-scene) (รอโหลดราว 15 วินาที ถ้ามีหน้าข้อตกลง กดยอมรับก่อน)
+**3.** ใน **Chrome** กดลิงก์ [**โปรแกรม Eva**](https://ide.bentoedge.com/?example=esi-eva-board-to-scene&board=ifx.psoc_edge_e84.eval_epc2) (รอโหลดราว 15 วินาที ถ้ามีหน้าข้อตกลง กดยอมรับก่อน)
 
 <img src="../../slides/img/steps9/s02/rbp-3.webp" alt="เลข 3 หน้าต่างตัวอย่าง Eva Kit" width="560">
 

@@ -99,9 +99,9 @@
 |---|---|---|
 | ไฟ LED หลายดวง | `gpio.led(n)` และ `gpio.num_leds()` | [`blink-led`](https://ide.bentoedge.com/?example=blink-led), [`aiot-s01-11-lights-and-a-button`](https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button) |
 | ปุ่มผู้ใช้ 1 ปุ่ม (บนแผ่นวงจรพิมพ์ SW2) | `gpio.button(0)` ส่วนชื่อจริงให้ถาม `.name()` | [`button-press`](https://ide.bentoedge.com/?example=button-press) |
-| เซนเซอร์ความเคลื่อนไหว BMI270 (IMU) | `sensors.snapshot()["bmi270"]` | [`aiot-s01-12-every-sense-at-once`](https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once) |
-| แผ่นสัมผัส CapSense 2 ปุ่มและแถบเลื่อน | `sensors.snapshot()["capsense"]` | [`aiot-s05-01-capsense-dimmer`](https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer) |
-| ลูกบิด (POTEN) | `sensors.snapshot()["pot"]` | [`aiot-s05-03-pot-setpoint-deadband`](https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband) |
+| เซนเซอร์ความเคลื่อนไหว BMI270 (IMU) | `sensors.snapshot()["bmi270"]` | [`aiot-s01-12-every-sense-at-once`](https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once&board=ifx.psoc_edge_e84.eval_epc2) |
+| แผ่นสัมผัส CapSense 2 ปุ่มและแถบเลื่อน | `sensors.snapshot()["capsense"]` | [`aiot-s05-01-capsense-dimmer`](https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer&board=ifx.psoc_edge_e84.eval_epc2) |
+| ลูกบิด (POTEN) | `sensors.snapshot()["pot"]` | [`aiot-s05-03-pot-setpoint-deadband`](https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband&board=ifx.psoc_edge_e84.eval_epc2) |
 | ไมโครโฟน | `mic.start()` และ `mic.level()` | ลองเองได้ (คาบ 3–15 ไม่ได้ใช้) |
 | จอสัมผัส 800x480 | `ui.*` | ทุกตัวอย่าง |
 
@@ -270,8 +270,8 @@
 - **ถ้าไม่เห็นแบบนี้:** Hello World จบใน 2 วินาทีแต่ภาพยังค้างบนจอ นั่นคือปกติ ขึ้น `SyntaxError` หลังแก้ ดูว่าเครื่องหมายคำพูดครบสองข้าง เกจไม่ขยับ ดูว่าหมุน POTEN (บน Emulator เปิดแผง HW ก่อน) บนบอร์ด ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Program to Device ใหม่
 
 ### จอแย่ vs จอดี: ออกแบบจอต่างกัน อ่านต่างกัน
-- **ก่อน:** [`dash-capsense`](https://ide.bentoedge.com/?example=dash-capsense) ตัวเลขดิบ คนต้องเดินมาอ่านแล้วคิดเองว่าปกติไหม
-- **หลัง:** [`aiot-lvgl-sec3-eva-ex02-arc-gauge`](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge) กับ [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) เกจ เลขใหญ่ และคำบอกสถานะ
+- **ก่อน:** [`dash-capsense`](https://ide.bentoedge.com/?example=dash-capsense&board=ifx.psoc_edge_e84.eval_epc2) ตัวเลขดิบ คนต้องเดินมาอ่านแล้วคิดเองว่าปกติไหม
+- **หลัง:** [`aiot-lvgl-sec3-eva-ex02-arc-gauge`](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge&board=ifx.psoc_edge_e84.eval_epc2) กับ [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) เกจ เลขใหญ่ และคำบอกสถานะ
 - **สีเทา = ปกติ** สีมีไว้บอกสิ่งที่ผิดปกติเท่านั้น
 - **ระดับของจอ (เทียบลำดับชั้นจอ Level 1–4 ของ ANSI/ISA-101.01):** Scene ทั้งหน้างาน = L1 จอหลักของ Eva = L2 หน้าค่าเซนเซอร์หนึ่งตัว = L3 ช่อง TERMINAL = L4 ตัวเลขดิบเหมาะกับ L3 และ L4 ของช่าง ไม่ใช่จอที่คนหน้างานมองทั้งวัน
 - **ตอบ:** อันไหนที่โรงงาน/SME ยอมจ่าย เพราะอะไร
@@ -693,7 +693,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 **ไม่มีบอร์ด (ทำที่บ้าน):** กด **Run on Emulator** แล้วในแผง **HW** ลากลูกบอล **TILT · BMI270** ไปด้านข้าง กดค้าง **CAP1** แล้ว **CAP2** เลื่อน **SLIDER** และหมุน **POTEN** สุดซ้ายไปสุดขวา ทีละอย่าง จดเลขบนจอ Emulator ลงตารางได้ครบ 4 แถว <!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
 
-1. เปิด [`aiot-s01-12-every-sense-at-once`](https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once)
+1. เปิด [`aiot-s01-12-every-sense-at-once`](https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once&board=ifx.psoc_edge_e84.eval_epc2)
 2. แก้บรรทัด 24 `RUN_MS = 30000` เป็น `RUN_MS = 120000` ให้เดิน 2 นาทีแทน 30 วินาที
 3. กด **Program to Device** (ถามว่าแทนที่ กด **Replace** ครั้งแรกเท่านั้น) รอค่าชุดแรกขึ้นบนจอ Eva (หลังเสียบไฟใหม่อาจรอถึงราว 13 วินาที)
 4. เอียงบอร์ด แตะแผ่นสัมผัส เลื่อนนิ้วบนแถบ หมุนลูกบิด ทีละอย่าง แล้วกรอกตารางข้างล่าง
@@ -707,7 +707,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 - **ผ่านเมื่อ:** ตารางครบทุกแถวด้วยเลขจริง **ติดขัด:** จอขึ้น "จบแล้ว" ก่อนกรอกเสร็จ กด Program to Device อีกครั้ง อยากดูมุมเอียงบนหน้าปัด เปิด [`dash-tilt-angle`](https://ide.bentoedge.com/?example=dash-tilt-angle)
 
-- **เพิ่มเติม 2 ถามบอร์ดว่ามีอะไร:** เปิด [`aiot-s01-10-board-knows-itself`](https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself) ด้วย **Open in Python** แล้วกด **Program to Device** ผ่านเมื่อบอกได้ว่าบอร์ดมี LED กี่ดวง ปุ่มกี่ปุ่ม และ `machine` ของบอร์ดนี้ไม่มีคำสั่งใดที่โค้ดจากอินเทอร์เน็ตชอบเรียก
+- **เพิ่มเติม 2 ถามบอร์ดว่ามีอะไร:** เปิด [`aiot-s01-10-board-knows-itself`](https://ide.bentoedge.com/?example=aiot-s01-10-board-knows-itself&board=ifx.psoc_edge_e84.eval_epc2) ด้วย **Open in Python** แล้วกด **Program to Device** ผ่านเมื่อบอกได้ว่าบอร์ดมี LED กี่ดวง ปุ่มกี่ปุ่ม และ `machine` ของบอร์ดนี้ไม่มีคำสั่งใดที่โค้ดจากอินเทอร์เน็ตชอบเรียก
   - **ไม่มีบอร์ด (ทำที่บ้าน):** กด **Run on Emulator** ไม่ต้องใช้แผง **HW** จอ Emulator บอกจำนวน LED ปุ่ม และสิ่งที่ `machine` มี ช่อง **TERMINAL** พิมพ์ชุดเดียวกัน (Emulator ตอบตามบอร์ดจำลอง เทียบกับบอร์ดจริงในคาบ) <!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
 - **เพิ่มเติม 4 หาข้อความที่ขึ้นในสามที่:** เปิด [`aiot-s01-01-first-line`](https://ide.bentoedge.com/?example=aiot-s01-01-first-line) แตะการ์ด **Playground** บนจอบอร์ด กด **Program to Device** แล้วหาข้อความในสามที่: ป้ายบนจอบอร์ด ลิ้นชัก Console (แตะปุ่ม **Console** สีเขียวมุมขวาล่างของจอบอร์ด) และช่อง **TERMINAL** ใต้ตัวแก้โค้ดของ BENTO IDE **ติดขัด:** จอดำหรือเงียบ แปลว่ายังไม่ได้อยู่หน้า Playground แตะการ์ด Playground ก่อน แล้วส่งใหม่
   - **ไม่มีบอร์ด (ทำที่บ้าน):** กด **Run on Emulator** (Emulator เปิดหน้า Playground ให้เอง ไม่ต้องแตะการ์ด) อ่านป้ายบนจอ Emulator แตะปุ่ม **☰** สีเขียวมุมขวาล่างของจอเพื่อเปิดลิ้นชัก Console แล้วดูช่อง **TERMINAL** ครบสามที่ <!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
@@ -756,10 +756,10 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 | หัวข้อ | ลวดลาย | ทิศทาง | ตัวอย่างให้เลือก | เทคนิค | กับดักมือใหม่ |
 |---|---|---|---|---|---|
-| **b1** จอสั่งฮาร์ดแวร์ (UI → HW) | แตะหรือเลื่อนบนจอ แล้ว Eva Kit ทำงานจริง เหตุการณ์ clicked, toggled, value_changed → gpio.led เปิด ปิด หรือหรี่ และ ui.tone | จอ → บอร์ด สั่งงาน | [ตอนที่ 2 · UI→HW · 03. LED Control (Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex03-led-control) · [สวิตช์สลับไฟบนจอ (Switch Toggle, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex04-switch-toggle) · [ปุ่มและสไลเดอร์คุมไฟจริง (HW LED Control, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control) · [เสียงตอบรับตอนแตะปุ่ม (Sound feedback)](https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback) | เช็ก ev["handle"] ว่าเป็นวิดเจ็ตตัวไหน · แปลง 0–255 เป็น 0–100 % | ลืมเช็ก ev["handle"] แล้วปุ่มไหนถูกกดก็ทำงานเหมือนกันหมด |
-| **b2** ฮาร์ดแวร์ขึ้นหน้าปัด (HW → ค่าเดียวบนจอ) | เซนเซอร์หรือปุ่มจริงหนึ่งตัวขับวิดเจ็ตหนึ่งตัว ลูกบิด → Arc, เอียงบอร์ด → Arc หรือ Scale, BMM350 → Compass + Seg7, ปุ่มจริง → Led | บอร์ด → จอ แสดงผล | [หน้าปัดวงแหวนตามลูกบิด (Arc Gauge, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge) · [วงแหวนบอกมุมเอียงซ้ายขวา (Arc Roll Indicator)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex09-arc-roll) · [หน้าปัดเข็มบอกมุมก้มเงย (Scale Pitch Indicator)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex10-scale-pitch) · [เข็มทิศพร้อมตัวเลของศา (Compass readout)](https://ide.bentoedge.com/?example=aiot-s08-06-compass-readout) · [สถานะปุ่มจริงบนจอ (HW Button Status, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex07-hw-button-status) | แปลงช่วงดิบเป็นมุมหรือ 0–100 · อัปเดตเฉพาะตอนค่าเปลี่ยน (เข็มทิศ: เกิน 1 องศา) · Seg7 ใช้ .text() ส่วน .value() เงียบ | Seg7 ต้องใช้ .text() ถ้าใช้ .value() จะเงียบ ไม่ขึ้นตัวเลขและไม่มี error |
+| **b1** จอสั่งฮาร์ดแวร์ (UI → HW) | แตะหรือเลื่อนบนจอ แล้ว Eva Kit ทำงานจริง เหตุการณ์ clicked, toggled, value_changed → gpio.led เปิด ปิด หรือหรี่ และ ui.tone | จอ → บอร์ด สั่งงาน | [ตอนที่ 2 · UI→HW · 03. LED Control (Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex03-led-control&board=ifx.psoc_edge_e84.eval_epc2) · [สวิตช์สลับไฟบนจอ (Switch Toggle, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex04-switch-toggle&board=ifx.psoc_edge_e84.eval_epc2) · [ปุ่มและสไลเดอร์คุมไฟจริง (HW LED Control, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control&board=ifx.psoc_edge_e84.eval_epc2) · [เสียงตอบรับตอนแตะปุ่ม (Sound feedback)](https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback) | เช็ก ev["handle"] ว่าเป็นวิดเจ็ตตัวไหน · แปลง 0–255 เป็น 0–100 % | ลืมเช็ก ev["handle"] แล้วปุ่มไหนถูกกดก็ทำงานเหมือนกันหมด |
+| **b2** ฮาร์ดแวร์ขึ้นหน้าปัด (HW → ค่าเดียวบนจอ) | เซนเซอร์หรือปุ่มจริงหนึ่งตัวขับวิดเจ็ตหนึ่งตัว ลูกบิด → Arc, เอียงบอร์ด → Arc หรือ Scale, BMM350 → Compass + Seg7, ปุ่มจริง → Led | บอร์ด → จอ แสดงผล | [หน้าปัดวงแหวนตามลูกบิด (Arc Gauge, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex02-arc-gauge&board=ifx.psoc_edge_e84.eval_epc2) · [วงแหวนบอกมุมเอียงซ้ายขวา (Arc Roll Indicator)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex09-arc-roll) · [หน้าปัดเข็มบอกมุมก้มเงย (Scale Pitch Indicator)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex10-scale-pitch) · [เข็มทิศพร้อมตัวเลของศา (Compass readout)](https://ide.bentoedge.com/?example=aiot-s08-06-compass-readout) · [สถานะปุ่มจริงบนจอ (HW Button Status, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex07-hw-button-status&board=ifx.psoc_edge_e84.eval_epc2) | แปลงช่วงดิบเป็นมุมหรือ 0–100 · อัปเดตเฉพาะตอนค่าเปลี่ยน (เข็มทิศ: เกิน 1 องศา) · Seg7 ใช้ .text() ส่วน .value() เงียบ | Seg7 ต้องใช้ .text() ถ้าใช้ .value() จะเงียบ ไม่ขึ้นตัวเลขและไม่มี error |
 | **b3** ค่าตามเวลา (HW → Chart และ Bar) | เก็บค่าจากเซนเซอร์ซ้ำ ๆ แล้ววาดเป็นเส้นหรือแถบ ความเร่ง ไจโร และระดับเสียง | บอร์ด → จอ แสดงผลตามเวลา | [กราฟความเร่ง XYZ จาก BMI270 (Accelerometer Chart)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-ex03-accel-chart) · [Gyroscope 3-Axis Chart](https://ide.bentoedge.com/?example=dash-gyro-chart) · [เครื่องวัดระดับเสียงในห้อง (Sound level meter)](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter) | add_series สร้างเส้นข้อมูล · อัตราเก็บค่ากับความกว้างกราฟ · ปรับสเกลให้พอดี min/max ของกราฟ | ช่วง min/max ของกราฟต้องครอบช่วงค่าเซนเซอร์ ไม่งั้นเส้นติดขอบกราฟ |
-| **b4** วงปิดและหลายหน้าจอ | สัมผัสเข้า แล้วจอและ LED ตอบกลับ และเซนเซอร์หลายตัวบนหลายแท็บ แถบสัมผัส CAPSENSE → Seg7 + Bar + LED, Tabview สามแท็บ | สัมผัส → จอ + LED และเซนเซอร์หลายตัว → แท็บ | [สไลเดอร์สัมผัสหรี่ไฟ (CapSense dimmer)](https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer) · [แดชบอร์ดสามแท็บจากเซนเซอร์จริง (Real Sensor Dashboard, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard) | คงค่าล่าสุดไว้เมื่อยกนิ้วออก · จัดหน้าจอด้วยแท็บ | ตอนยกนิ้วค่าดิบติดลบได้ ถ้าใช้ตรง ๆ จอและ LED จะกระโดด ต้องค้างระดับล่าสุดไว้ |
+| **b4** วงปิดและหลายหน้าจอ | สัมผัสเข้า แล้วจอและ LED ตอบกลับ และเซนเซอร์หลายตัวบนหลายแท็บ แถบสัมผัส CAPSENSE → Seg7 + Bar + LED, Tabview สามแท็บ | สัมผัส → จอ + LED และเซนเซอร์หลายตัว → แท็บ | [สไลเดอร์สัมผัสหรี่ไฟ (CapSense dimmer)](https://ide.bentoedge.com/?example=aiot-s05-01-capsense-dimmer&board=ifx.psoc_edge_e84.eval_epc2) · [แดชบอร์ดสามแท็บจากเซนเซอร์จริง (Real Sensor Dashboard, Eva Kit)](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard&board=ifx.psoc_edge_e84.eval_epc2) | คงค่าล่าสุดไว้เมื่อยกนิ้วออก · จัดหน้าจอด้วยแท็บ | ตอนยกนิ้วค่าดิบติดลบได้ ถ้าใช้ตรง ๆ จอและ LED จะกระโดด ต้องค้างระดับล่าสุดไว้ |
 
 คนดูคือคนทั่วไปที่ยังไม่รู้เรื่องนี้ ไม่ใช่เฉพาะเพื่อนในห้อง คลิปยาวไม่เกิน 2:00 นาที เล่าเป็นเรื่องให้คนฟังเข้าใจ ตามลำดับนี้
 
@@ -967,7 +967,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 #### ให้ Emulator ส่งค่าเข้า Scene (ทาง A และ B)
 
 <!-- emu-ok: การบ้านไม่มีบอร์ด ใช้ Emulator แทน -->
-**1.** ใน **Chrome** กดลิงก์ [**โปรแกรม Eva**](https://ide.bentoedge.com/?example=esi-eva-board-to-scene) (ถ้ามีหน้าเลือกบอร์ด กดการ์ด **PSoC Edge Eval Kit**)
+**1.** ใน **Chrome** กดลิงก์ [**โปรแกรม Eva**](https://ide.bentoedge.com/?example=esi-eva-board-to-scene&board=ifx.psoc_edge_e84.eval_epc2) (ถ้ามีหน้าเลือกบอร์ด กดการ์ด **PSoC Edge Eval Kit**)
 
 <img src="../../slides/img/steps9/hw/s1.webp" alt="เลข 1 ตำแหน่งที่ทำในขั้นนี้" width="560">
 

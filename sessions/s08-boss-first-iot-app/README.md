@@ -32,8 +32,8 @@
 
 | ภาพ | ทำอะไร | ตัวอย่างหรือภารกิจ | ใช้จริงที่ไหน |
 |---|---|---|---|
-| <img src="../../slides/img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอ Eva Kit อ่านทุกเซนเซอร์ในคำสั่งเดียว" width="120"> | กิจกรรม 1 คิดไอเดีย 8 แบบ แล้วเลือกหนึ่ง | [`aiot-s01-12-every-sense-at-once`](https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once) (Eva Kit เท่านั้น) | ทีมผลิตภัณฑ์คัดไอเดียก่อนลงทุนสร้างจริง |
-| <img src="../../slides/img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น" width="120"> | กิจกรรม 2 ส่งค่าจริงของ Eva ขึ้น broker | [`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board) (Eva Kit เท่านั้น) | ค่าจากเซนเซอร์หน้างานขึ้นระบบกลางให้คนที่อยู่ไกลเห็น (วันนี้ลูกบิดแทนค่าที่ Eva ไม่มี) |
+| <img src="../../slides/img/ex/aiot-s01-12-every-sense-at-once.webp" alt="จอ Eva Kit อ่านทุกเซนเซอร์ในคำสั่งเดียว" width="120"> | กิจกรรม 1 คิดไอเดีย 8 แบบ แล้วเลือกหนึ่ง | [`aiot-s01-12-every-sense-at-once`](https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once&board=ifx.psoc_edge_e84.eval_epc2) (Eva Kit เท่านั้น) | ทีมผลิตภัณฑ์คัดไอเดียก่อนลงทุนสร้างจริง |
+| <img src="../../slides/img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น" width="120"> | กิจกรรม 2 ส่งค่าจริงของ Eva ขึ้น broker | [`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board&board=ifx.psoc_edge_e84.eval_epc2) (Eva Kit เท่านั้น) | ค่าจากเซนเซอร์หน้างานขึ้นระบบกลางให้คนที่อยู่ไกลเห็น (วันนี้ลูกบิดแทนค่าที่ Eva ไม่มี) |
 | <img src="../../slides/img/steps/s07/s07-p30-ret-plain.webp" alt="จอ reTerminal ค่าจาก eva-00 ป้าย LIVE วงโค้ง 50 เปอร์เซ็นต์" width="120"> | กิจกรรม 3 ต่อจอรับค่า แล้วเปลี่ยนเป็นคำของหน้างาน | `reterminal_panel.py` (แบบจาก [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank), ภารกิจ Scene `first_fill`) | คนเฝ้าถังมองจอครั้งเดียวรู้ว่าต้องไปเปิดปั๊มไหม |
 | <img src="../../slides/img/guide/ide_first-project_shots_studio-s9.webp" alt="HMI Studio เขียนโค้ดแล้วรันจอใน Emulator" width="120"> | กิจกรรม 4 ออกแบบจอใน HMI Studio | ไฟล์ของกิจกรรม 3 | ช่างปรับคำและสีจอให้ตรงหน้างาน โดยไม่ต้องจัดตำแหน่งเอง |
 | <img src="../../slides/img/steps/s08/s08-p02-eva-field.webp" alt="จอ Eva Kit อุปกรณ์ภาคสนาม ป้าย LIVE ส่งแล้ว 18 ครั้ง" width="120"> | งานรวม สาธิตครบสาย 3 นาที | `eva_field_node.py` + `reterminal_panel.py` | รายงานก่อนส่งมอบว่าค่าถึงจอ เตือนเมื่อข้ามเกณฑ์ และคนหน้างานรับทราบกลับถึงอุปกรณ์ |
@@ -48,7 +48,7 @@
 | เวลา | ช่วง | ใครทำอะไร |
 |---|---|---|
 | 0:00 | ดูคลิปเพื่อนและโค้ชสุ่มถามสด (10 นาที) | เปิดคลิปความรู้ของคาบ 7 จากคนละหัวข้อ 2 คลิป แล้วถาม 1 ข้อต่อคน |
-| 0:10 | โค้ชอธิบายกติกางานรวม (ลำดับสาธิต เกณฑ์ 20 คะแนน สิ่งที่โค้ชจะขอแก้สด) แล้วปูพื้นก่อนลงมือ 3 ภาพ ภาพละราว 4 นาที (โค้ชทำ 1 นาที ผู้เรียนลอง 3 นาที) | ① ทวนก่อนสร้าง เครื่องสถานะ: โค้ชชี้ป้าย SIM → LIVE → ขาด ผู้เรียนเปิด `reterminal_panel.py` ของคาบ 7 หา `STALE_MS` กับ `judge()` แล้วทายว่าถ้าเช็กระดับก่อนเช็กว่าข้อมูลขาด ตอน Eva เงียบจอจะขึ้นอะไร (ลำดับตรวจจากเข้มสุดเรียนในคาบ 3 แล้ว) ② จอแย่ vs จอดี: ผู้เรียนเปิด [`dash-ctrl-full`](https://ide.bentoedge.com/?example=dash-ctrl-full) มองจอ 3 วินาที หันหนี แล้วตอบว่าลูกบิดอยู่ที่เท่าไร ③ LVGL ขั้น 7 งบ widget: ผู้เรียนเขียนงบจอของตัวเองลงใบงาน จอเดียวกี่ชิ้น ชิ้นไหนตัดได้ วิดีโอ Crazy 8s และ State Machines ดูเป็นการบ้าน |
+| 0:10 | โค้ชอธิบายกติกางานรวม (ลำดับสาธิต เกณฑ์ 20 คะแนน สิ่งที่โค้ชจะขอแก้สด) แล้วปูพื้นก่อนลงมือ 3 ภาพ ภาพละราว 4 นาที (โค้ชทำ 1 นาที ผู้เรียนลอง 3 นาที) | ① ทวนก่อนสร้าง เครื่องสถานะ: โค้ชชี้ป้าย SIM → LIVE → ขาด ผู้เรียนเปิด `reterminal_panel.py` ของคาบ 7 หา `STALE_MS` กับ `judge()` แล้วทายว่าถ้าเช็กระดับก่อนเช็กว่าข้อมูลขาด ตอน Eva เงียบจอจะขึ้นอะไร (ลำดับตรวจจากเข้มสุดเรียนในคาบ 3 แล้ว) ② จอแย่ vs จอดี: ผู้เรียนเปิด [`dash-ctrl-full`](https://ide.bentoedge.com/?example=dash-ctrl-full&board=ifx.psoc_edge_e84.eval_epc2) มองจอ 3 วินาที หันหนี แล้วตอบว่าลูกบิดอยู่ที่เท่าไร ③ LVGL ขั้น 7 งบ widget: ผู้เรียนเขียนงบจอของตัวเองลงใบงาน จอเดียวกี่ชิ้น ชิ้นไหนตัดได้ วิดีโอ Crazy 8s และ State Machines ดูเป็นการบ้าน |
 | 0:25 | Ideate: Crazy 8s แล้วเลือก 1 | กิจกรรม 1 (ทำคนเดียว 20 นาที) |
 | 0:45 | สปรินต์สร้าง | กิจกรรม 2, 3 และ 4 ตามลำดับ (ยืดเส้น 5 นาทีราว 1:20) โดยโค้ชเดินดูทีละโต๊ะ |
 | 2:00 | รอบสาธิต (งานรวม) | คนละ 3 นาที และแก้สด 1 จุดที่โค้ชขอ ไม่เกิน 2 นาที เรียงตามเลขโต๊ะ ส่วนคนที่ยังไม่ถึงคิวขัดเกลางานต่อ รอบนี้ทันราว 10 คน คนที่ไม่ทันคิวสาธิตต้นคาบ 9 ด้วยเกณฑ์เดียวกัน (ช่วงต้นของคาบ 9 กันเวลาไว้ให้แล้ว) |
@@ -68,7 +68,7 @@
 
 | ก่อน | หลัง | ลองคิดต่อ (ข้อสันนิษฐาน) |
 |---|---|---|
-| [`dash-ctrl-full`](https://ide.bentoedge.com/?example=dash-ctrl-full) การ์ด 4 ใบ (ไฟ ปุ่ม แผ่นสัมผัส ลูกบิด) รวม 28 ชิ้นบนจอเดียว | [`aiot-lvgl-sec3-eva-ex08-real-dashboard`](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard) 3 แท็บ ADC Accel Gyro แท็บละเรื่อง | จอที่คนหน้างานมองแวบเดียวแล้วรู้ว่าต้องทำอะไร โดยไม่ต้องอบรม |
+| [`dash-ctrl-full`](https://ide.bentoedge.com/?example=dash-ctrl-full&board=ifx.psoc_edge_e84.eval_epc2) การ์ด 4 ใบ (ไฟ ปุ่ม แผ่นสัมผัส ลูกบิด) รวม 28 ชิ้นบนจอเดียว | [`aiot-lvgl-sec3-eva-ex08-real-dashboard`](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard&board=ifx.psoc_edge_e84.eval_epc2) 3 แท็บ ADC Accel Gyro แท็บละเรื่อง | จอที่คนหน้างานมองแวบเดียวแล้วรู้ว่าต้องทำอะไร โดยไม่ต้องอบรม |
 
 <img src="../../slides/img/steps/s08/s08-pvg-poor.webp" alt="จอ dash-ctrl-full ทุก widget บนจอเดียว กรอบ 1 ครอบทั้งจอ" width="400"> <img src="../../slides/img/steps/s08/s08-pvg-good.webp" alt="จอ 3 แท็บ ADC Accel Gyro กรอบ 1 ครอบทั้งจอ" width="400">
 
@@ -94,7 +94,7 @@
 
 #### ลองจอรวม: ส่ง dash-ctrl-full ลง Eva Kit (2/3)
 
-1. ใน **Chrome** กดลิงก์ [`dash-ctrl-full`](https://ide.bentoedge.com/?example=dash-ctrl-full)
+1. ใน **Chrome** กดลิงก์ [`dash-ctrl-full`](https://ide.bentoedge.com/?example=dash-ctrl-full&board=ifx.psoc_edge_e84.eval_epc2)
 2. ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
 
 <img src="../../slides/img/steps/s08/s08-st-pop-dash.webp" alt="การ์ดตัวอย่าง dash-ctrl-full ที่ขึ้นหลังกดลิงก์ เลข 1 ปุ่ม Open in Python เลข 2" width="760">
@@ -141,7 +141,7 @@
 
 #### LVGL ต่อจอ: งบการรีเฟรชของแดชบอร์ดจริง (ต่อ 1)
 
-1. ใน **Chrome** กดลิงก์ [`aiot-lvgl-sec3-eva-ex08-real-dashboard`](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard)
+1. ใน **Chrome** กดลิงก์ [`aiot-lvgl-sec3-eva-ex08-real-dashboard`](https://ide.bentoedge.com/?example=aiot-lvgl-sec3-eva-ex08-real-dashboard&board=ifx.psoc_edge_e84.eval_epc2)
 2. ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
 
 <img src="../../slides/img/steps/s08/s08-st-pop-ex08.webp" alt="การ์ดตัวอย่าง aiot-lvgl-sec3-eva-ex08-real-dashboard ที่ขึ้นหลังกดลิงก์ เลข 1 ปุ่ม Open in Python เลข 2" width="760">
@@ -396,7 +396,7 @@
 
 #### กิจกรรม 1 ดูว่า Eva วัดอะไรได้ (ต่อ 1)
 
-1. ใน **Chrome** กดลิงก์ [`aiot-s01-12-every-sense-at-once`](https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once)
+1. ใน **Chrome** กดลิงก์ [`aiot-s01-12-every-sense-at-once`](https://ide.bentoedge.com/?example=aiot-s01-12-every-sense-at-once&board=ifx.psoc_edge_e84.eval_epc2)
 2. ใน **BENTO IDE** ด้านล่างของการ์ดตัวอย่าง กด **Open in Python**
 
 <img src="../../slides/img/steps/s08/s08-st-pop-s0112.webp" alt="การ์ดตัวอย่าง aiot-s01-12-every-sense-at-once ที่ขึ้นหลังกดลิงก์ เลข 1 ปุ่ม Open in Python เลข 2" width="760">
@@ -444,7 +444,7 @@
 ### กิจกรรม 2 ส่งค่าจริงของ Eva ขึ้น broker
 - **เป้า:** Eva Kit ส่งค่าที่ไอเดียของเราต้องใช้ แทนค่าเดิมของไฟล์ตัวอย่าง
 - **ก่อนเริ่ม:** Eva ต่อ BENTO IDE อยู่ (**Welcome** เลือก **PSoC Edge Eval Kit** แล้วกด **Connect** เลือก **KitProg3** ตามคาบ 7) และตัวแก้ไขมี `eva_field_node.py` ของคาบ 7
-- **ทำ:** แก้ `eva_field_node.py` ของตัวเองจากคาบ 7 (แบบ API จาก [`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board) ตัวอย่างนั้นใช้ลูกบิดแทนอุณหภูมิ เพราะ Eva ไม่มีเซนเซอร์อุณหภูมิ) เลขบรรทัดนับจากไฟล์คาบ 7 ที่ยังไม่แก้
+- **ทำ:** แก้ `eva_field_node.py` ของตัวเองจากคาบ 7 (แบบ API จาก [`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board&board=ifx.psoc_edge_e84.eval_epc2) ตัวอย่างนั้นใช้ลูกบิดแทนอุณหภูมิ เพราะ Eva ไม่มีเซนเซอร์อุณหภูมิ) เลขบรรทัดนับจากไฟล์คาบ 7 ที่ยังไม่แก้
 
      <img src="../../slides/img/ex/aiot-s10-08-real-sensor-leaves-the-board.webp" alt="จอ Eva Kit ค่าจริงจากโต๊ะนี้ออกไปหาคนอื่น" width="560">
 

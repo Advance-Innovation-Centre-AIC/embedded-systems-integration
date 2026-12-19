@@ -26,7 +26,7 @@
 | ทำอะไร (ตัวอย่างที่ใช้) | ควรเห็น | ใช้จริงตรงไหน |
 |---|---|---|
 | **1 กดปุ่มแล้วนับ ให้ไฟตามทุกครั้งที่กด** [`aiot-s01-11-lights-and-a-button`](https://ide.bentoedge.com/?example=aiot-s01-11-lights-and-a-button) | กดค้างครั้งเดียว ตัวนับขึ้น 1 | ปุ่มเรียกลิฟต์ นับ "กี่ครั้ง" ไม่ใช่ "นานแค่ไหน" |
-| **2 จอสั่งของจริง และของจริงขึ้นจอ** [`aiot-lvgl-sec2-eva-ex06-hw-led-control`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control), [`aiot-lvgl-sec2-eva-ex07-hw-button-status`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex07-hw-button-status), [`aiot-lvgl-sec2-eva-ex11-capsense-hardware`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex11-capsense-hardware) | แตะ ON บนจอ ไฟจริงติด และกดปุ่มจริง ป้ายบนจอเปลี่ยน | ปุ่มบนจอสั่งไฟหน้าเครื่อง ไฟสถานะบนจอตามปุ่มจริง |
+| **2 จอสั่งของจริง และของจริงขึ้นจอ** [`aiot-lvgl-sec2-eva-ex06-hw-led-control`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex06-hw-led-control&board=ifx.psoc_edge_e84.eval_epc2), [`aiot-lvgl-sec2-eva-ex07-hw-button-status`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex07-hw-button-status&board=ifx.psoc_edge_e84.eval_epc2), [`aiot-lvgl-sec2-eva-ex11-capsense-hardware`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex11-capsense-hardware&board=ifx.psoc_edge_e84.eval_epc2) | แตะ ON บนจอ ไฟจริงติด และกดปุ่มจริง ป้ายบนจอเปลี่ยน | ปุ่มบนจอสั่งไฟหน้าเครื่อง ไฟสถานะบนจอตามปุ่มจริง |
 | **3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า** [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter), [`aiot-s01-07-ticks-and-beat`](https://ide.bentoedge.com/?example=aiot-s01-07-ticks-and-beat) | ป้าย ห้องเงียบ / มีเสียง และช้าสะสมโตทุกรอบ | เครื่องวัดเสียงโรงงาน ปุ่มหยุดฉุกเฉินที่ลูปหลับจนไม่ตอบ |
 | **4 กดปุ่มระหว่างลูปส่งข้อมูล และจัดสถานะ 3 ระดับ** [`aiot-s10-05-send-every-5s-still-listen`](https://ide.bentoedge.com/?example=aiot-s10-05-send-every-5s-still-listen), [`aiot-s12-01-state-machine`](https://ide.bentoedge.com/?example=aiot-s12-01-state-machine) และต่อยอดภารกิจ Scene `room_hot` ห้องร้อนเกิน 30 °C ต้องเตือน (ทำต่อในหัวข้อภารกิจ My Room) | กดทุกครั้งถูกนับ และป้ายเปลี่ยน OK → WARN → ALERT | ป้ายเตือนเหลือง/แดงของห้องเซิร์ฟเวอร์ |
 | **งานรวม ประกอบอุปกรณ์ที่ฟังเสียงเครื่อง ตัดสิน เตือน และรอรับทราบ** [`s03_field_watch.py`](examples/s03_field_watch.py) (ไฟล์ของคอร์ส) | ปกติ → เฝ้าดู → เตือน! กดรับทราบแล้วไฟนิ่ง | เฝ้าเสียงมอเตอร์หรือปั๊มตอนไม่มีคนอยู่ |
@@ -94,7 +94,7 @@
 
 **ควรเห็น** ไฟล์ `esi-board-live.bentoscene` (ราว 17 KB) อยู่ใน Downloads
 
-**3.** ใน **Chrome** กดลิงก์ [**โปรแกรม Eva**](https://ide.bentoedge.com/?example=esi-eva-board-to-scene) (รอโหลดราว 15 วินาที ถ้ามีหน้าข้อตกลง กดยอมรับก่อน)
+**3.** ใน **Chrome** กดลิงก์ [**โปรแกรม Eva**](https://ide.bentoedge.com/?example=esi-eva-board-to-scene&board=ifx.psoc_edge_e84.eval_epc2) (รอโหลดราว 15 วินาที ถ้ามีหน้าข้อตกลง กดยอมรับก่อน)
 
 <img src="../../slides/img/steps9/s02/rbp-3.webp" alt="เลข 3 หน้าต่างตัวอย่าง Eva Kit" width="560">
 
@@ -803,7 +803,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 - **ควรเห็น:** แตะจอแล้วไฟจริงติด กดปุ่มจริงแล้วป้ายบนจอเปลี่ยน
 - **ผ่านเมื่อ:** ชี้ได้ว่าบรรทัดไหนรับ event จากจอ บรรทัดไหนอ่านของจริงขึ้นจอ และอธิบายผลการปล่อยนิ้วของสองไฟล์ได้
 - **ติดขัด:** ไฟติดผิดดวง ให้เลือกดวงจากชื่อ ไม่ใช่จากเลข ดวงที่ชื่อ RGB_RED บน Eva เป็นสีน้ำเงิน จอหยุดรับปุ่มเพราะตัวอย่างรันครบเวลาแล้ว ให้กด **Program to Device** ใหม่ (บอร์ดมีปัญหา: กด **Run on Emulator** ใหม่)
-- **อยากเห็นสองทางบนจอเดียว:** ลอง [`aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard)
+- **อยากเห็นสองทางบนจอเดียว:** ลอง [`aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard&board=ifx.psoc_edge_e84.eval_epc2)
 - **ย้ายมาจากกิจกรรมเดิม:** ขั้นหมุนลูกบิดและตั้ง `DEAD_PCT = 0` อยู่ในหน้า "ลองเล่น 2 ลูกบิดคือเลขที่สั่นตลอด" ของสไลด์แล้ว (แก้บรรทัด 35 เป็น `DEAD_PCT = 0` กด **Program to Device** อีกครั้ง (บอร์ดมีปัญหา: **Run on Emulator**) แล้วเทียบ "รายงานจริง" ตอน `DEAD_PCT = 2.0` กับ `0` ตอนมือไม่ได้แตะ)
 
 ### กิจกรรม 3 วัดเสียงห้อง และจับเวลาลูปที่เดินช้า
@@ -1182,8 +1182,8 @@ def read_vibration():
   - **ผ่านเมื่อ:** โค้ชเห็นบนบอร์ดจริงว่าหมุนลูกบิดจาก 0 ขึ้นสุดเร็ว ๆ แล้วระดับค่อย ๆ ไต่ขึ้นตามค่าเฉลี่ย ไม่กระโดดถึงระดับ 5 ทันที และนักกีฬาบอกได้ว่าค่าเฉลี่ยยาวช่วยอะไรและเสียอะไร พร้อมตาราง HYST 0 กับ 2 ที่มีเลขจริง
 
 ### ลองต่อเอง: ตัวอย่างเปิดโลกของคาบนี้ (ไม่บังคับ)
-- [`aiot-s05-02-capsense-menu-wet-hand`](https://ide.bentoedge.com/?example=aiot-s05-02-capsense-menu-wet-hand) เมนูสี่รายการที่เลื่อนด้วยปุ่มสัมผัสสองปุ่ม และตอบกลับทุกครั้งด้วยจอ ไฟ และเสียง ลองตอบว่า น้ำบนแผ่นสัมผัสทำให้เครื่องคิดว่ามีนิ้วแตะค้าง ไฟล์นี้รู้ได้อย่างไร
-- [`aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard) แผงเดียวที่มีทั้งสองทาง ลองตอบว่าในลูปเดียว ไฟล์นี้ทำอะไรก่อนหลัง
+- [`aiot-s05-02-capsense-menu-wet-hand`](https://ide.bentoedge.com/?example=aiot-s05-02-capsense-menu-wet-hand&board=ifx.psoc_edge_e84.eval_epc2) เมนูสี่รายการที่เลื่อนด้วยปุ่มสัมผัสสองปุ่ม และตอบกลับทุกครั้งด้วยจอ ไฟ และเสียง ลองตอบว่า น้ำบนแผ่นสัมผัสทำให้เครื่องคิดว่ามีนิ้วแตะค้าง ไฟล์นี้รู้ได้อย่างไร
+- [`aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard`](https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard&board=ifx.psoc_edge_e84.eval_epc2) แผงเดียวที่มีทั้งสองทาง ลองตอบว่าในลูปเดียว ไฟล์นี้ทำอะไรก่อนหลัง
 - โจทย์คิดต่อ แสงเป็นบิต: ไฟเปิดแทน 1 ไฟปิดแทน 0 ถ้าบอร์ดหนึ่งกะพริบไฟเป็นจังหวะ อีกบอร์ดที่มีเซนเซอร์แสงจะถอดกลับเป็นข้อความได้อย่างไร ยังไม่มีตัวอย่างสำเร็จรูปใน IDE วาดแผนลงใบงานพอ
 
 <a id="pre"></a>
@@ -1376,5 +1376,5 @@ s03 | กิจกรรม _ | มั่นใจ _/5 | ติด: ____________
 | ค่าดิบของลูกบิดขยับทั้งที่ไม่มีใครแตะ | เป็นเรื่องปกติ ลูกบิดเป็นเลข ADC ที่สั่นนิดหน่อยตลอด |
 | ใช้ `slider() == 0` เช็กว่าปล่อยนิ้ว | อย่าเชื่อแบบนั้น ดูกับดักบนหัวไฟล์ `aiot-s05-01-capsense-dimmer` |
 | ไม่แน่ใจว่าสลับลำดับ WARN กับ ALERT แล้วจะเกิดอะไร | อ่านกับดักบนหัวไฟล์ `aiot-s12-01-state-machine` |
-| อยากรู้ว่า `read_vibration()` คิดการสั่นอย่างไร | อ่าน IMU ด้วย `sensors.bmi270.motion()` แบบเดียวกับ [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor) การสั่นคือขนาดความเร่งที่ต่างจากแรงโน้มถ่วง 9.8 แปลงเป็น 0–100 เปิดตัวอย่างนั้นดูวิธีคิด RMS |
+| อยากรู้ว่า `read_vibration()` คิดการสั่นอย่างไร | อ่าน IMU ด้วย `sensors.bmi270.motion()` แบบเดียวกับ [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor&board=ifx.psoc_edge_e84.eval_epc2) การสั่นคือขนาดความเร่งที่ต่างจากแรงโน้มถ่วง 9.8 แปลงเป็น 0–100 เปิดตัวอย่างนั้นดูวิธีคิด RMS |
 | ระดับ PM2.5 กระโดดถึงระดับ 5 ทันที (เพิ่มเติม C) | เริ่มหมุนลูกบิดจาก 0 เสมอ ถ้าเริ่มที่ครึ่งทาง ค่า 75.0 อยู่ปลายระดับ 4 พอดี ค่าใหม่ค่าเดียวก็ข้ามเส้นแล้ว |

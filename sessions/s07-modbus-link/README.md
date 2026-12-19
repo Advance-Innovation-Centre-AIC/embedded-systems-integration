@@ -774,7 +774,7 @@ s07 | กิจกรรม _ | มั่นใจ _/5 | ติด: ____________
 | หาไอคอนคัดลอกบน GitHub ไม่เจอ | อยู่ข้างปุ่ม **Raw** มุมขวาบนของโค้ด ชี้เมาส์แล้วขึ้น Copy raw file |
 | คลิกการ์ดบอร์ดแล้วหน้าต่างไม่ปิด | หน้าต่างไม่ปิดเอง กด ✕ มุมขวาบนของหน้าต่าง |
 | สลับไป reTerminal แล้วสถานะข้างปุ่ม Connect ขึ้น Disconnected | กด **Connect** แล้วใส่ PIN ที่ reTerminal เหมือนคาบ 6 |
-| อยากดูตัวอย่างต้นแบบของคู่ไฟล์คาบนี้ | ทั้งสองไฟล์ลอกแบบ API มาจาก [`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board), [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) และ [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank) |
+| อยากดูตัวอย่างต้นแบบของคู่ไฟล์คาบนี้ | ทั้งสองไฟล์ลอกแบบ API มาจาก [`aiot-s10-08-real-sensor-leaves-the-board`](https://ide.bentoedge.com/?example=aiot-s10-08-real-sensor-leaves-the-board&board=ifx.psoc_edge_e84.eval_epc2), [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) และ [`tiny-tank`](https://ide.bentoedge.com/?example=tiny-tank) |
 | จอไม่ขึ้นขาด หรือขึ้นไม่ตรงเวลาที่ตั้ง | ดูฟังก์ชัน `draw()` บรรทัด `fresh = age < STALE_MS` และกติกา "ค่าไม่สด จอต้องบอก" ในสไลด์ |
 | ค่าใหม่ของงานรวมไม่ขึ้นบน reTerminal | ฝั่ง reTerminal อ่านด้วย `d.get("ชื่อ")` ใน `listen()` ป้ายใหม่สร้างครั้งเดียวในส่วน 4) หน้าจอ แล้วสั่ง `.text()` ใน `draw()` |
 | ไม่แน่ใจว่าแผนที่การเดินทางของข้อมูลชัดพอ | ให้เพื่อนอ่านแผนที่แล้วเล่ากลับ ถ้าเพื่อนเล่าไม่ได้ แปลว่าแผนที่ยังไม่ชัด |

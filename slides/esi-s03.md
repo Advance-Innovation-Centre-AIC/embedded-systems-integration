@@ -273,7 +273,7 @@ A `gpio.button(0)` → ปุ่ม <b>USER BTN 1</b> ในแผง HW บา�
 </div>
 <div>
 <div class="shot"><img src="img/steps9/s02/rbp-3.webp" alt="เลข 3 หน้าต่างตัวอย่าง Eva Kit ส่งค่าจริงขึ้น BENTO Scene" style="max-height:230px"></div>
-<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=esi-eva-board-to-scene" target="_blank"><b>โปรแกรม Eva</b></a> (รอโหลดราว 15 วินาที)</span></li></ol>
+<ol class="steps" style="counter-reset:st 2"><li><span>ใน <b>Chrome</b> กดลิงก์ <a href="https://ide.bentoedge.com/?example=esi-eva-board-to-scene&board=ifx.psoc_edge_e84.eval_epc2" target="_blank"><b>โปรแกรม Eva</b></a> (รอโหลดราว 15 วินาที)</span></li></ol>
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ไฟล์ <code>esi-board-live.bentoscene</code> (ราว 17 KB) อยู่ใน Downloads และแท็บ BENTO IDE เปิดหน้าต่างตัวอย่างค้างไว้ (ถ้ามีหน้าข้อตกลง กดยอมรับก่อน)</div></div>
@@ -1862,7 +1862,7 @@ C `ALERT_LIMIT = 15.0` → เส้นแดง ALERT 15.0 (ภาพ C)
 
 </div>
 <div class="think"><b>เดาก่อนรัน</b> สลับ <code>if</code> ให้เช็ก WARN ก่อน ALERT จอจะขึ้น ALERT ได้ไหม (กิจกรรม 4)</div>
-<div class="credit">ค่าเกณฑ์จาก <a href="https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report" target="_blank">aiot-s12-06-sense-decide-act-report</a> (อุณหภูมิจำลอง เพราะ Eva ไม่มีเซนเซอร์อุณหภูมิ) เส้นค่าที่วัดเป็นตัวอย่าง</div>
+<div class="credit">ค่าเกณฑ์จาก <a href="https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report&board=ifx.psoc_edge_e84.eval_epc2" target="_blank">aiot-s12-06-sense-decide-act-report</a> (อุณหภูมิจำลอง เพราะ Eva ไม่มีเซนเซอร์อุณหภูมิ) เส้นค่าที่วัดเป็นตัวอย่าง</div>
 </div>
 </div>
 
@@ -2609,10 +2609,10 @@ B `band_of(pm)` → ป้าย ระดับ 4 (ภาพ B)
 
 <div class="cols">
 <div>
-<div class="quest"><b class="lv">เปิดโลก</b> <a href="https://ide.bentoedge.com/?example=aiot-s05-02-capsense-menu-wet-hand" target="_blank"><code>aiot-s05-02-capsense-menu-wet-hand</code></a> เมนูสี่รายการที่เลื่อนด้วยปุ่มสัมผัสสองปุ่ม และตอบกลับทุกครั้งด้วยจอ ไฟ และเสียง ใช้จริง: แผงตู้กดน้ำหรือเครื่องล้างจานที่ต้องเช็ดได้ทั้งแผง<br><b>ลองตอบ:</b> น้ำบนแผ่นสัมผัสทำให้เครื่องคิดว่ามีนิ้วแตะค้าง ไฟล์นี้รู้ได้อย่างไร</div>
+<div class="quest"><b class="lv">เปิดโลก</b> <a href="https://ide.bentoedge.com/?example=aiot-s05-02-capsense-menu-wet-hand&board=ifx.psoc_edge_e84.eval_epc2" target="_blank"><code>aiot-s05-02-capsense-menu-wet-hand</code></a> เมนูสี่รายการที่เลื่อนด้วยปุ่มสัมผัสสองปุ่ม และตอบกลับทุกครั้งด้วยจอ ไฟ และเสียง ใช้จริง: แผงตู้กดน้ำหรือเครื่องล้างจานที่ต้องเช็ดได้ทั้งแผง<br><b>ลองตอบ:</b> น้ำบนแผ่นสัมผัสทำให้เครื่องคิดว่ามีนิ้วแตะค้าง ไฟล์นี้รู้ได้อย่างไร</div>
 </div>
 <div>
-<div class="quest"><b class="lv">LVGL ขั้น 2c</b> <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard" target="_blank"><code>aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard</code></a> แผงเดียวที่มีทั้งสองทาง สวิตช์บนจอสั่ง LED ปุ่มจริงขึ้นสถานะบนจอ และลูกบิดหรี่หลอดน้ำเงิน<br><b>ลองตอบ:</b> ในลูปเดียว ไฟล์นี้ทำอะไรก่อนหลัง</div>
+<div class="quest"><b class="lv">LVGL ขั้น 2c</b> <a href="https://ide.bentoedge.com/?example=aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard&board=ifx.psoc_edge_e84.eval_epc2" target="_blank"><code>aiot-lvgl-sec2-eva-ex09-hw-gpio-dashboard</code></a> แผงเดียวที่มีทั้งสองทาง สวิตช์บนจอสั่ง LED ปุ่มจริงขึ้นสถานะบนจอ และลูกบิดหรี่หลอดน้ำเงิน<br><b>ลองตอบ:</b> ในลูปเดียว ไฟล์นี้ทำอะไรก่อนหลัง</div>
 </div>
 </div>
 
@@ -2992,7 +2992,7 @@ B `gpio.led(2).on()` → ไฟ RGB ในแผง HW ติดตลอดท�
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/aiot-s05-03-pot-setpoint-deadband.webp" alt="จอลูกบิดตั้งอุณหภูมิ เส้นค่าดิบกับเส้นขั้นบันได และบรรทัดอ่านกี่ครั้ง รายงานกี่ครั้ง" style="max-height:220px"></div>
-<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband" target="_blank">aiot-s05-03-pot-setpoint-deadband</a></div>
+<div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s05-03-pot-setpoint-deadband&board=ifx.psoc_edge_e84.eval_epc2" target="_blank">aiot-s05-03-pot-setpoint-deadband</a></div>
 <div class="fig"><svg viewBox="0 0 1000 305" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:150px" role="img" aria-label="ลูกบิดหมุนจาก 20 ไป 98 เปอร์เซ็นต์ ค่าดิบสั่นตลอด ค่าที่รายงานเป็นขั้นบันไดและยึดปลายสเกลที่ 100">
 <g stroke="#b0bec5" stroke-width="2" stroke-dasharray="6 6"><path d="M390 270.0 H960"/><path d="M390 49.99999999999997 H960"/></g>
 <g font-size="14" fill="#78909c"><text x="382" y="275.0" text-anchor="end">0 %</text><text x="382" y="54.99999999999997" text-anchor="end">100 %</text></g>

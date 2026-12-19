@@ -162,7 +162,7 @@
 | 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร | [`aiot-s10-07-disconnect-frees-id`](https://ide.bentoedge.com/?example=aiot-s10-07-disconnect-frees-id) และภารกิจ `meter_comm` ใน [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) (ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10) | มิเตอร์ไฟสองตัวใช้เลขที่อยู่เดียวกันบนสาย RS-485 ได้ค่าที่ผิดแต่ดูเหมือนถูก |
 | 2 ทำให้ Eva Kit ต่อใหม่เองแบบถอยห่าง | [`aiot-s12-03-reconnect-backoff`](https://ide.bentoedge.com/?example=aiot-s12-03-reconnect-backoff) | อุปกรณ์ที่กลับมาหลังเน็ตหลุดต้องรอแล้วค่อยต่อ ไม่รัวใส่ broker |
 | 3 ส่ง heartbeat และทำให้จอรอดเน็ตหลุด | [`aiot-s12-04-heartbeat-and-alert`](https://ide.bentoedge.com/?example=aiot-s12-04-heartbeat-and-alert) และ [`aiot-s12-05-hmi-survives-offline`](https://ide.bentoedge.com/?example=aiot-s12-05-hmi-survives-offline) | หน้างานต้องรู้ว่าตัวเลขบนจอสดหรือค้าง |
-| 4 ปิดช่องทางให้ปลอดภัย 4 ชั้น | [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls) (Eva Kit เท่านั้น) | กันคนกลางอ่านค่าที่ส่ง และตรวจจอก่อนส่งมอบ |
+| 4 ปิดช่องทางให้ปลอดภัย 4 ชั้น | [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls&board=ifx.psoc_edge_e84.eval_epc2) (Eva Kit เท่านั้น) | กันคนกลางอ่านค่าที่ส่ง และตรวจจอก่อนส่งมอบ |
 | ทำภารกิจที่เริ่มด้วยของพัง (สนามของฉัน) | `fail_safe_soil`, `plc_offline`, `meter_comm` และ `oee_unknown` (แต่ละข้อ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ตามตัวอย่างในตารางข้อ 4) | เซนเซอร์ดินเงียบต้องหยุดรดน้ำ PLC ไม่ตอบต้องเตือน ข้อมูลเครื่องหายต้องขึ้น OEE ไม่ทราบ ไม่ใช่ 0 |
 
 ### กิจกรรม 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร
@@ -673,7 +673,7 @@
 ### กิจกรรม 4 ปิดช่องทางให้ปลอดภัย: MQTTs, แผงความปลอดภัย และมาตรฐาน 13 ข้อ
 - **เป้า:** ช่องทางจาก Eva Kit เข้ารหัส รู้ว่าใครสั่งอะไรได้ และจอผ่านการตรวจก่อนส่งมอบ
 - **ใช้จริงที่ไหน:** ค่าที่ส่งผ่าน Wi-Fi ร้านหรือโรงงานต้องไม่ถูกคนกลางอ่าน และจอต้องผ่านรายการตรวจก่อนส่งมอบให้ลูกค้า
-- **ตัวอย่าง:** [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls) (Eva Kit เท่านั้น) และ [`aiot-s11-05-wait-for-connected`](https://ide.bentoedge.com/?example=aiot-s11-05-wait-for-connected)
+- **ตัวอย่าง:** [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls&board=ifx.psoc_edge_e84.eval_epc2) (Eva Kit เท่านั้น) และ [`aiot-s11-05-wait-for-connected`](https://ide.bentoedge.com/?example=aiot-s11-05-wait-for-connected)
 - **ทาย:** ถ้าเข้ารหัสช่องแล้ว คนที่ได้กุญแจของจอ reTerminal ไปจะสั่งอะไรได้บ้าง
 - **ทำ:** 4 ชั้น: ① MQTTs ② ใครอ่าน ใครสั่ง ③ แผงความปลอดภัย ④ ตรวจ 13 ข้อ
 
@@ -786,7 +786,7 @@
 
   **ทาง B (ทางเลือก ไม่ใช่ทางหลัก)** (ใช้ CE ตั้งค่าคาบ 5 แล้ว): ขั้น 18–21 แทนขั้น 6–17
 
-  18. ใน **BENTO IDE** เปิดลิงก์ [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls)
+  18. ใน **BENTO IDE** เปิดลิงก์ [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls&board=ifx.psoc_edge_e84.eval_epc2)
 
       <img src="../../slides/img/steps/s14/s14-st-a4-18.webp" alt="การ์ดตัวอย่างใน BENTO IDE เลข 18" width="640">
 
@@ -931,7 +931,7 @@
 
       เห็น: ข้อที่แก้เป็น **PASS**
 
-- **บอร์ดมีปัญหา:** เปิด [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls) กด **Run on Emulator** อ่านบรรทัด 99–107 ส่วนขั้นที่ทำใน Scene กับ IDE ไม่ใช้บอร์ด
+- **บอร์ดมีปัญหา:** เปิด [`aiot-s11-07-real-reading-over-tls`](https://ide.bentoedge.com/?example=aiot-s11-07-real-reading-over-tls&board=ifx.psoc_edge_e84.eval_epc2) กด **Run on Emulator** อ่านบรรทัด 99–107 ส่วนขั้นที่ทำใน Scene กับ IDE ไม่ใช้บอร์ด
 - **ผ่านเมื่อ:** ตารางบทบาทกรอกครบ 4 แถว ผลตรวจ 13 ข้อไม่มี FAIL ในข้อ 7 (ไม่มีรหัสผ่านในโค้ด) และข้อ 8 (มีบรรทัด `# SECURITY:`) และอธิบายได้ว่าป้ายเข้ารหัสสองแบบมาจากไหน โดยชี้ป้าย **TLS** ข้างชื่อ Eva Kit ในแผงต่อบอร์ดของ Scene (ทาง A) หรือป้าย "ช่องเข้ารหัสพร้อม" บนจอ Eva Kit (ทาง B) ให้โค้ชดู
 
   <img src="../../slides/img/steps/s14/s14-crop-check-sec.webp" alt="รายงานตรวจ ข้อ 7 PASS ข้อ 8 FAIL เลข 1 ที่ข้อ 8" width="720">

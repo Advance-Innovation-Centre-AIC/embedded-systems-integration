@@ -59,7 +59,7 @@
 
 - **Smart HMI อื่นของสายนี้:** [`hmi-industry-predictive`](https://ide.bentoedge.com/?example=hmi-industry-predictive), [`hmi-machine-control-cnc`](https://ide.bentoedge.com/?example=hmi-machine-control-cnc) (Eva ได้), [`hmi-industry-line`](https://ide.bentoedge.com/?example=hmi-industry-line), [`hmi-industry-automation`](https://ide.bentoedge.com/?example=hmi-industry-automation), [`hmi-industry-oee`](https://ide.bentoedge.com/?example=hmi-industry-oee), [`hmi-machine-control-press`](https://ide.bentoedge.com/?example=hmi-machine-control-press) (ใช้ Modbus · คอร์สนี้รันบน reTerminal)
 - **Edge AI บน Eva:** [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) ใช้โมเดล Anomalous Vibration จาก Local Edge AI Store (https://edgeai-store.tesaiot.dev) ต้องติดตั้งลงบอร์ดก่อน (PREFIX `industry/`)
-  - ถ้าจะใช้กฎธรรมดาแทน: [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor), [`aiot-s07-02-fft64-two-tones`](https://ide.bentoedge.com/?example=aiot-s07-02-fft64-two-tones)
+  - ถ้าจะใช้กฎธรรมดาแทน: [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor&board=ifx.psoc_edge_e84.eval_epc2), [`aiot-s07-02-fft64-two-tones`](https://ide.bentoedge.com/?example=aiot-s07-02-fft64-two-tones)
 - **Modbus บน reTerminal:** มี ใช้ได้กับ [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid), [`hmi-machine-control-scene-pro`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-pro), [`hmi-industry-scene-pro`](https://ide.bentoedge.com/?example=hmi-industry-scene-pro), [`hmi-industry-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal)
   - ฝึกพื้นฐานก่อนด้วย [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate), [`modbus-line-overview`](https://ide.bentoedge.com/?example=modbus-line-overview), [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser)
 - **หลุมที่ต้องเลี่ยง:**
@@ -92,8 +92,8 @@
 - **Smart HMI ของ `farm/` ไม่มีบน Eva ทุกระดับ** ให้ reTerminal รันจอฟาร์ม ส่วน Eva เป็นอุปกรณ์หน้างานที่ส่งค่าเข้ามาทาง MQTT
 - **Smart HMI อื่นของสายนี้ (Eva ได้):** [`hmi-farm-soil`](https://ide.bentoedge.com/?example=hmi-farm-soil), [`hmi-farm-greenhouse`](https://ide.bentoedge.com/?example=hmi-farm-greenhouse), [`hmi-farm-hydroponics`](https://ide.bentoedge.com/?example=hmi-farm-hydroponics), [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond)
 - **Edge AI บน Eva:** ไม่มีแถว AI ของฟาร์มโดยตรง ถ้าจะฟังเสียงปั๊มหรือเครื่องตีน้ำ ใช้ [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) (ต้นไฟล์มีบรรทัด `PREFIX = "industry/"` แก้เป็น `"farm/"` หรือวางกล่อง 5 บรรทัดจาก Scene ของระบบฟาร์ม ซึ่งมี PREFIX มาให้)
-  - ถ้าจะใช้กฎแทน: [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor), [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter)
-  - ตัวอย่างที่ครบวง วัด-ตัดสิน-สั่ง-รายงาน: [`aiot-s12-06-sense-decide-act-report`](https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report)
+  - ถ้าจะใช้กฎแทน: [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor&board=ifx.psoc_edge_e84.eval_epc2), [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter)
+  - ตัวอย่างที่ครบวง วัด-ตัดสิน-สั่ง-รายงาน: [`aiot-s12-06-sense-decide-act-report`](https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report&board=ifx.psoc_edge_e84.eval_epc2)
 - **Modbus บน reTerminal:** มี ใช้ได้กับ [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid), [`hmi-farm-scene-pro`](https://ide.bentoedge.com/?example=hmi-farm-scene-pro), [`hmi-farm-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-farm-3level-reterminal) ฝึกพื้นฐานก่อนด้วย [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump)
 - **หลุมที่ต้องเลี่ยง:**
   - ภารกิจ `fail_safe_soil` (เซนเซอร์ดินเงียบต้องหยุดรดน้ำ) ยังไม่ยืนยันบนบอร์ดจริง ใช้เป็นความสามารถเพิ่มเติมได้ ห้ามใช้เป็นกิจกรรมบังคับ กิจกรรมบังคับให้ใช้ภารกิจ "PLC ไม่ตอบ ต้องเตือน" ของ [`hmi-farm-scene-pro`](https://ide.bentoedge.com/?example=hmi-farm-scene-pro)
@@ -209,7 +209,7 @@
   - หน้าร้าน: [`hmi-pos-cafe`](https://ide.bentoedge.com/?example=hmi-pos-cafe), [`hmi-pos-checkout`](https://ide.bentoedge.com/?example=hmi-pos-checkout), [`hmi-pos-queue`](https://ide.bentoedge.com/?example=hmi-pos-queue)
   - ปั๊มน้ำมันเล็กสำหรับเริ่มต้น: [`tiny-fuel`](https://ide.bentoedge.com/?example=tiny-fuel) (PREFIX `fuel/`)
 - **Edge AI บน Eva:** ไม่มีแถว AI ของสายนี้โดยตรง ใช้เซนเซอร์บน Eva แบบกฎแทน:
-  - กล่องพัสดุถูกกระแทกหรือตก: [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor), [`aiot-s06-02-imu-fall-detection`](https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection)
+  - กล่องพัสดุถูกกระแทกหรือตก: [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor&board=ifx.psoc_edge_e84.eval_epc2), [`aiot-s06-02-imu-fall-detection`](https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection)
   - เสียงดังผิดปกติในโกดังกลางคืน: [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter)
 - **Modbus บน reTerminal:** ไม่มีแถว Scene ของสายนี้ที่ใช้ Modbus
 - **หลุมที่ต้องเลี่ยง:**
