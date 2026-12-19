@@ -268,15 +268,15 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <div class="play">
 <div>
 <div class="shot"><img src="img/course/s01-pair-scene.webp" alt="หน้าต่างจับคู่ BENTO IDE ของ Scene เลข 1 รหัส 9 ตัวกับเวลาที่ใช้ได้อีก เลข 2 คิวอาร์ เลข 3 รายการที่อยู่สำหรับคัดลอก แถวล่างสุดคือ IDE บนเครื่องนี้" style="max-height:400px"></div>
-<div class="credit">หน้าต่าง จับคู่ BENTO IDE ของ Scene · ① รหัส 9 ตัว ② คิวอาร์ ③ แถวให้กดคัดลอก · ทำใหม่เมื่อเปลี่ยนเบราว์เซอร์</div>
+<div class="credit">หน้าต่าง จับคู่ BENTO IDE ของ Scene · ① รหัส 9 ตัว ② คิวอาร์ ③ แถวให้กดคัดลอก (เลขพอร์ตในภาพเป็นของเครื่องทดลอง) · ทำใหม่เมื่อเปลี่ยนเบราว์เซอร์หรือเปลี่ยนระบบ</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>Scene: <b>ถังน้ำเล็ก</b> · กด <b>×10</b> · เปิด <b>แผงช่าง</b></span></li>
 <li><span>ตั้งค่า › การเชื่อมต่อ › เครือข่าย › ใครเชื่อมต่อได้ › เลือก <b>เครื่องนี้เท่านั้น</b> › กด <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b></span></li>
-<li><span>กดป้ายใต้แถบบน (<b>เครื่องนี้เท่านั้น</b>) › <b>แชร์และจับคู่</b> › <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> แล้วเปิดหน้านี้ค้างไว้</span></li>
+<li><span>กดป้ายใต้แถบบน (<b>เครื่องนี้เท่านั้น</b>) › <b>แชร์และจับคู่</b> › <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ในแถว <b>127.0.0.1:8083 · IDE บนเครื่องนี้</b> (ไม่ใช่ปุ่มข้างบรรทัด <code>bento-pair</code> ยาว) แล้วเปิดหน้านี้ค้างไว้</span></li>
 </ol>
-<div class="tip">ยังไม่มีปุ่มนี้: กด <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b> › ตั้งรหัสลับ › กด <b>ไว้ทีหลัง</b> ป้ายจะเป็น "เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว" แล้วกด <b>จับคู่ BENTO IDE</b></div>
+<div class="tip">เครื่องที่เพิ่งติดตั้ง: กด <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b> › รหัสลับ 2 ช่อง (อย่างน้อย 12 ตัว) › <b>ตั้งรหัสลับและล็อกเลย</b> › <b>ไว้ทีหลัง</b> › กดป้าย <b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b> › <b>จับคู่ BENTO IDE</b></div>
 <div class="see"><b>ต่อไป</b> เปิดตัวอย่างใน BENTO IDE (หน้าถัดไป) แล้ววางข้อความที่คัดลอกไว้ (หน้า 3/3)</div>
 </div>
 </div>
@@ -295,7 +295,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 <div>
 <ol class="steps">
 <li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้วเปิดลิงก์ <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> ครั้งแรกจะขึ้นกล่องข้อตกลง (EULA) กดยอมรับก่อน ไม่อย่างนั้นใช้ IDE ไม่ได้</span></li>
-<li><span>หน้าต่างตัวอย่างขึ้น กด <b>Open in Python</b><br>รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</span></li>
+<li><span>หน้าต่างตัวอย่างขึ้น กด <b>Open in Python</b> (ถ้าถาม <b>แทนที่โค้ดในตัวแก้ไข?</b> กดปุ่มม่วง <b>เปิด …</b>)<br>รอ 2-7 วินาทีให้ตัวอย่างโหลด ถ้ายังขึ้น "No examples match" ให้รอแล้วดูอีกครั้ง</span></li>
 <li><span>ถ้า IDE ให้เลือกบอร์ด (ครั้งแรกในเบราว์เซอร์นี้) คลิกการ์ด <b>PSoC Edge Eval Kit</b> คือ Eva Kit ของเรา</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> โค้ดขึ้นในแท็บ Python บรรทัด 1 คือ <code>SCENE_IP = ""</code></div>
@@ -437,7 +437,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <div>
 <p style="font-size:.8em;margin:0 0 .4em">ก่อนเริ่ม: กด <b>เปลี่ยนระบบ</b> เลือก <b>ฟาร์มผัก</b> แล้วเปิด <b>แผงช่าง</b></p>
 <ol class="steps">
-<li><span>กด <b>ตั้งค่า</b> (ซ้ายบน)</span></li>
+<li><span>กด <b>ตั้งค่า</b> (ขวาบน)</span></li>
 <li><span>เมนู <b>การเชื่อมต่อ</b> → <b>ความปลอดภัย</b> แล้วเลื่อนลงถึง <b>การเข้าถึง Modbus</b></span></li>
 <li><span>ช่อง <b>ระบบ</b> เลือกฟาร์มผัก (บางเครื่องขึ้นเป็น <code>bento.farm.smart_farm</code>)</span></li>
 <li><span>เปิดสวิตช์ <b>เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้</b> แล้วกด ✕ ปิดหน้าตั้งค่า</span></li>
@@ -482,7 +482,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 <ol class="steps">
 <li><span><b>Save Project</b> ก่อน · <b>Welcome</b> เลือก <b>PSoC Edge Eval Kit</b> · เสียบสาย · กด <b>Connect</b> (ขวาบน) เลือก <b>KitProg3</b></span></li>
 <li><span>เปิดแท็บ <b>Python</b> ก่อน (ถ้าอยู่แท็บ Blocks จะขึ้น "No code to program") แล้วกด <b>Program to Device</b></span></li>
-<li><span>ถ้าถาม "Replace ...?" แปลว่าบอร์ดมีโปรแกรมเดิมอยู่ กด <b>Replace</b> ไฟล์ของโปรแกรมเดิมจะถูกลบ</span></li>
+<li><span>ถ้าถาม "Replace ...?" แปลว่าบอร์ดมีโปรแกรมเดิมอยู่ กด <b>Replace</b> ไฟล์ของโปรแกรมเดิมจะถูกลบ · รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
 <li><span>รอประมาณ 40 วินาทีตอนบูตครั้งแรก ข้อความ <code>OPTIGA TIMEOUT</code> ไม่ใช่ error ของโปรแกรมคุณ</span></li>
 <li><span>ดูปั๊มจำลองเปิดปิดเองระหว่าง 20 กับ 80</span></li>
 </ol>
@@ -551,7 +551,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 </div>
 <div>
 <ol class="steps">
-<li><span>อ่านกรอบสีเหลืองบนแผง <b>ต่อบอร์ด</b> ซ้ายบน</span></li>
+<li><span>อ่านกรอบ (เหลืองหรือเทา) บนแผง <b>ต่อบอร์ด</b> ซ้ายบน</span></li>
 <li><span><b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b></span></li>
 <li><span>อ่านแถว รับการเชื่อมต่อจาก · โหมด TLS · Modbus TCP</span></li>
 <li><span>เทียบกับบันได: ขั้นนี้พิสูจน์อะไร มีใน Scene แล้วหรือยัง</span></li>
@@ -891,7 +891,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 </div>
 </div>
 
-<div style="margin-top:.6em;font-size:.82em"><b>แป้นลัดที่ใช้บ่อย</b> &nbsp; <span class="kbd">L</span> ป้าย &nbsp; <span class="kbd">Q</span> <span class="kbd">E</span> หมุนภาพ &nbsp; <span class="kbd">B</span> โหมดสร้าง &nbsp; <span class="kbd">Ctrl+1</span> <span class="kbd">Ctrl+2</span> พับแผงซ้าย ล่าง (Mac: <span class="kbd">Cmd+1</span> <span class="kbd">Cmd+2</span> <span class="kbd">Cmd+3</span> ซ้าย ล่าง ขวา) &nbsp; <span class="kbd">Esc</span> ปิดกล่อง</div>
+<div style="margin-top:.6em;font-size:.82em"><b>แป้นลัดที่ใช้บ่อย</b> &nbsp; <span class="kbd">L</span> ป้าย &nbsp; <span class="kbd">Q</span> <span class="kbd">E</span> หมุนภาพ &nbsp; <span class="kbd">B</span> โหมดสร้าง &nbsp; <span class="kbd">Ctrl+1</span> <span class="kbd">Ctrl+2</span> <span class="kbd">Ctrl+3</span> พับแผงซ้าย ล่าง ขวา (Mac: <span class="kbd">Cmd+1</span> <span class="kbd">Cmd+2</span> <span class="kbd">Cmd+3</span> ซ้าย ล่าง ขวา) &nbsp; <span class="kbd">Esc</span> ปิดกล่อง</div>
 
 <div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene พื้นฐานที่ 6 ภาพที่ 14</div>
 
@@ -912,7 +912,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 <li><span>พับแผงทั้งสามด้วยแป้นลัด แล้วกางกลับ</span></li>
 <li><span>เล่น <b>ปั๊มค้าง ไม่ยอมเดิน</b> แล้ว <b>รีเซ็ตระบบ</b></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> แป้น L · แป้น E สองครั้ง · ปุ่มสองขีด · Ctrl+1 Ctrl+2 (Mac: Cmd+1 Cmd+2 Cmd+3) · ปุ่มเหตุเปลี่ยนสีแล้วกลับปกติ</div>
+<div class="see"><b>ควรเห็น</b> แป้น L · แป้น E สองครั้ง · ปุ่มสองขีด · Ctrl+1 Ctrl+2 Ctrl+3 (Mac: Cmd+1 Cmd+2 Cmd+3) · ปุ่มเหตุเปลี่ยนสีแล้วกลับปกติ</div>
 </div>
 </div>
 
@@ -938,7 +938,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 <div>
 <ol class="steps">
 <li><span><b>Welcome</b> เลือก <b>PSoC Edge Eval Kit</b> (ยังไม่ต้องเสียบบอร์ด)</span></li>
-<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> แล้วกด <b>Open in Python</b></span></li>
+<li><span><b>เลือกบอร์ดในหน้า Welcome ก่อน</b> แล้ว<b>Examples</b> ค้น <a href="https://ide.bentoedge.com/?example=tiny-tank" target="_blank"><code>tiny-tank</code></a> แล้วกด <b>Open in Python</b> (ถ้าถามแทนที่โค้ด กดปุ่มม่วง <b>เปิด …</b>)</span></li>
 <li><span><b>Compile</b> แล้ว <b>Run on Emulator</b> (Ctrl+Enter)</span></li>
 <li><span><b>Stop</b> แล้ว <b>Save Project</b> ได้ .zip</span></li>
 </ol>
@@ -970,7 +970,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 </div>
 <div>
 <ol class="steps">
-<li><span>ถังน้ำเล็กที่ ×10 · เปิด <b>แผงช่าง</b> · อ่านกรอบสีเหลือง</span></li>
+<li><span>ถังน้ำเล็กที่ ×10 · เปิด <b>แผงช่าง</b> · อ่านกรอบบนแผง <b>ต่อบอร์ด</b></span></li>
 <li><span>กด <b>ปั๊มค้าง ไม่ยอมเดิน</b></span></li>
 <li><span>ดู <code>tiny/pump/state</code> และ <code>level</code> ใน <code>tiny/tank</code></span></li>
 <li><span>กด <b>รีเซ็ตระบบ</b></span></li>

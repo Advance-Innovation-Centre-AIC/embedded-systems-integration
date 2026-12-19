@@ -1019,7 +1019,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps">
 <li><span>ใน <b>BENTO Scene</b> กด <b>เปลี่ยนระบบ</b> มุมซ้ายบน</span></li>
 <li><span>ใน <b>BENTO Scene</b> คลิก <b>บ้านโซลาร์และแบตเตอรี่</b></span></li>
-<li><span>Scene ต้องเปิดระบบตรงกับตัวอย่าง · ยังไม่เคยจับคู่: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1)</span></li>
+<li><span>จับคู่ใหม่ทุกครั้งที่เปลี่ยนระบบ (แม้เคยจับคู่ในคาบ 1): เปิดระบบให้ตรงกับตัวอย่างก่อน › กดป้ายใต้แถบบน › <b>จับคู่ BENTO IDE</b> (ยังไม่มีปุ่มนี้ ตั้งรหัสลับก่อน ตามคาบ 1) › กด <b>คัดลอก</b> ในแถว <b>127.0.0.1:8083 · IDE บนเครื่องนี้</b> (ไม่ใช่ปุ่มข้างบรรทัด <code>bento-pair</code> ยาว) › วางในช่อง <b>ข้อความ QR</b> ของ IDE › <b>จับคู่ · Pair</b> › ปล่อย <code>SCENE_IP</code> ว่าง</span></li>
 <li><span>ไม่ต้องคัดลอกกล่อง 5 บรรทัด กล่องนี้ใช้กับบอร์ดจริง</span></li>
 </ol>
 </div>
@@ -1069,7 +1069,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น <b>SIM</b> แปลว่ายังไม่ได้กด Allow หรือเบราว์เซอร์นี้ยังไม่ได้จับคู่ ดูเพิ่มที่หน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> · TERMINAL ขึ้น <code>rc=5</code>: Scene ตั้งรหัสลับไว้ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ถัดจากหน้ากรองหัวข้อ</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น <b>SIM</b> แปลว่ายังไม่ได้กด Allow หรือยังไม่ได้จับคู่กับระบบที่เปิดอยู่ (เปลี่ยนระบบแล้วต้องจับคู่ใหม่) ดูเพิ่มที่หน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> · TERMINAL ขึ้น <code>rc=5</code>: Scene ตั้งรหัสลับไว้ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ถัดจากหน้ากรองหัวข้อ</div>
 
 ---
 
@@ -1100,13 +1100,13 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE
 
-<div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: IDE ต้องส่งรหัสเข้าร่วมหรือชื่อผู้ใช้และรหัสผ่านมาด้วย Scene ไม่รับหน้า IDE ที่ไม่มีรหัสเมื่อแชร์ในเครือข่าย" หรือจอ Emulator ค้าง <code>SIM NO BROKER</code> และ TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
-<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · จับคู่ 1 ครั้งต่อเบราว์เซอร์ (เปลี่ยนระบบไม่ต้องจับคู่ใหม่ แต่ต้องเปิดระบบให้ตรงกับตัวอย่าง)</div>
+<div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: หน้านี้ยังไม่ได้จับคู่ ให้จับคู่ BENTO IDE ก่อน …" หรือจอ Emulator ค้าง <code>SIM NO BROKER</code> และ TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
+<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · การจับคู่ผูกกับระบบที่เปิดอยู่ตอนจับคู่ เปลี่ยนระบบใน Scene แล้วต้องจับคู่ BENTO IDE ใหม่</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
 <div class="shot"><img src="img/steps9/pair/p01.webp" alt="เลข 1 ป้าย เครื่องนี้เท่านั้น ตั้งรหัสแล้ว" style="max-height:190px"></div>
-<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO Scene</b> ใต้แถบบน กดป้าย <b>ตั้งรหัสแล้ว</b> (หรือ <b>แชร์แล้ว</b>)</span></li></ol>
+<ol class="steps" style="counter-reset:st 0"><li><span>ใน <b>BENTO Scene</b> ใต้แถบบน กดป้าย <b>เครื่องนี้เท่านั้น · ตั้งรหัสแล้ว</b> (หรือ <b>แชร์แล้ว</b>)</span></li></ol>
 </div>
 <div>
 <div class="shot"><img src="img/steps9/pair/p02.webp" alt="เลข 2 ปุ่ม จับคู่ BENTO IDE" style="max-height:190px"></div>
@@ -1204,7 +1204,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps">
 <li><span>ใน <b>BENTO Scene</b> แผงล่างขวา กดแท็บ <b>ภารกิจ</b></span></li>
 <li><span>ใน <b>BENTO Scene</b> อ่านการ์ด <b>แจ้งเตือนอินเวอร์เตอร์ตัดเพราะแรงดันสูง</b>: ชื่อ = สิ่งที่บอร์ดต้องทำ · <b>เริ่มด้วย</b> = เหตุที่ Scene จะทำให้เกิด</span></li>
-<li><span>ใน <b>BENTO Scene</b> การ์ดเดียวกัน กด <b>▷ เริ่ม</b> แล้วไม่แตะอะไร</span></li>
+<li><span>ใน <b>BENTO Scene</b> การ์ดเดียวกัน กด <b>รีเซ็ตระบบ</b> › รอ 10 วินาที › กด <b>▷ เริ่ม</b> แล้วไม่แตะอะไร</span></li>
 </ol>
 </div>
 </div>
@@ -2105,7 +2105,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 <div>
 <div class="shot"><img src="img/course/s01-pair-ide.webp" alt="เลข 3 การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว" style="max-height:440px"></div>
-<ol class="steps" style="counter-reset:st 2;font-size:.62em"><li><span>ใน <b>BENTO Scene</b> และ <b>BENTO IDE</b> จับคู่หลังเปิดฉากของตัวเอง: ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็ม คาบ 1 กิจกรรม 1)</span></li></ol>
+<ol class="steps" style="counter-reset:st 2;font-size:.6em"><li><span>เปิดฉากของตัวเองก่อน แล้วจับคู่ใหม่: ป้ายใต้แถบบน › <b>จับคู่ BENTO IDE</b> › <b>คัดลอก</b> แถว <b>127.0.0.1:8083 · IDE บนเครื่องนี้</b> (ไม่ใช่บรรทัด <code>bento-pair</code>) › วางช่อง <b>ข้อความ QR</b> ของ IDE › <b>จับคู่ · Pair</b></span></li></ol>
 </div>
 </div>
 <div class="ifnot" style="font-size:.58em">Scene ที่ตั้งรหัสลับไว้จะไม่รับ Emulator: ทำหน้า <a href="#45">ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE</a> ก่อน</div>
