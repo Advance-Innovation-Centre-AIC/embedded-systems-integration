@@ -377,9 +377,9 @@ powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1
 
 ## ต่อ Claude Desktop
 
-ใน Claude Desktop เปิด Settings › Developer › Edit Config แล้ววางข้อความที่**คัดลอก**ไว้ข้างใน `mcpServers` (ห้ามวางทับทั้งไฟล์) แล้วเปิดแอปใหม่
+**Windows รุ่น Microsoft Store:** Settings › ค้น <code>MCP</code> › <b>Local MCP servers</b> › <b>Edit config</b> › File Explorer เลือก <code>claude_desktop_config.json</code> ไว้ › คลิกขวาไฟล์ › <b>Edit in Notepad</b><br>**macOS / รุ่นอื่น:** Settings › Developer › Edit Config<br>แล้ววางข้อความที่**คัดลอก**ไว้ข้างใน `mcpServers` (ห้ามวางทับทั้งไฟล์) แล้วเปิดแอปใหม่
 
-<div class="fig"><img src="img/v2/ai/prep_scene_claude_desktop.webp" alt="ต่อ Claude Desktop"></div>
+<div style="display:flex;gap:14px;align-items:flex-start;justify-content:center"><img src="img/v2/ai/prep_scene_claude_desktop.webp" alt="ต่อ Claude Desktop" style="max-height:300px;max-width:40%"><img src="img/v2/ai/prep_win_claude_local_mcp.webp" alt="Claude Desktop บน Windows หน้า Local MCP servers ปุ่ม Edit config" style="max-height:300px;max-width:25%"><img src="img/v2/ai/prep_win_claude_config_file.webp" alt="File Explorer เปิดขึ้นมาโดยเลือกไฟล์ claude_desktop_config.json ไว้" style="max-height:300px;max-width:33%"></div>
 
 ---
 

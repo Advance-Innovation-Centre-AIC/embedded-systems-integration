@@ -328,7 +328,7 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 
 | โปรแกรม | วางที่ไหน | ข้อความที่คัดลอกได้หน้าตาแบบนี้ |
 |---|---|---|
-| **Claude Desktop** | Settings › Developer › Edit Config · <b>เพิ่ม</b> <code>"bento-scene"</code> เข้าใน <code>"mcpServers"</code> เดิม แล้วปิดเปิดโปรแกรม | `{"mcpServers": {"bento-scene": {...}}}` |
+| **Claude Desktop** | <b>Edit config</b> (รุ่น Store: ค้น <code>MCP</code> › คลิกขวาไฟล์ › Edit in Notepad · รุ่นอื่น: Settings › Developer) · <b>เพิ่ม</b> <code>"bento-scene"</code> เข้าใน <code>"mcpServers"</code> เดิม แล้วปิดเปิดโปรแกรม | `{"mcpServers": {"bento-scene": {...}}}` |
 | **Claude Code** | วางใน terminal แล้วพิมพ์ `claude` | `claude mcp add ... bento-scene -- "..." --mcp` |
 | **Codex** | <b>เพิ่ม</b>ต่อท้ายไฟล์ `config.toml` (Mac: `~/.codex/config.toml`) | `[mcp_servers.bento-scene]` `command = "..."` `args = ["--mcp"]` |
 
