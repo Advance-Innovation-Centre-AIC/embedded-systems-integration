@@ -860,7 +860,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 ## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE
 
 <div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: IDE ต้องส่งรหัสเข้าร่วมหรือชื่อผู้ใช้และรหัสผ่านมาด้วย Scene ไม่รับหน้า IDE ที่ไม่มีรหัสเมื่อแชร์ในเครือข่าย" หรือจอ Emulator ค้าง <code>SIM NO BROKER</code> และ TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
-<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · จับคู่ 1 ครั้งต่อเบราว์เซอร์ (เปลี่ยนระบบไม่ต้องจับคู่ใหม่ แต่ต้องเปิดระบบให้ตรงกับตัวอย่าง)</div>
+<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · จับคู่ครั้งเดียวต่อระบบ เปลี่ยนระบบต้องจับคู่ใหม่ (เปลี่ยนเบราว์เซอร์ก็ต้องจับคู่ใหม่)</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>

@@ -390,7 +390,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 10">
 <li><span>ใน <b>Scene</b> ไม่ต้องเปิด <b>▸ วิธีต่อบอร์ดใหม่</b> และไม่ต้องคัดลอกกล่อง 5 บรรทัด กล่องนี้ใช้กับบอร์ดจริง</span></li>
-<li><span>ทำหน้า <b>จับคู่ BENTO IDE</b> ถัดไป (ขั้น 1–6) จับคู่ครั้งเดียวพอ</span></li>
+<li><span>ทำหน้า <b>จับคู่ BENTO IDE</b> ถัดไป (ขั้น 1–6) จับคู่ครั้งเดียวต่อระบบ เปลี่ยนระบบต้องจับคู่ใหม่</span></li>
 </ol></div>
 <div class="sg">
 <figure><img src="img/steps/s11/s11-r5-st-m1-11.webp" alt="เลข 11 หัวข้อ วิธีต่อบอร์ดใหม่ (สำหรับบอร์ดจริง ไม่ต้องกด)"><figcaption>เลข 11: หัวข้อ วิธีต่อบอร์ดใหม่</figcaption></figure>
@@ -415,7 +415,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <!-- emu-ok: การจับคู่ BENTO IDE ให้ที่อยู่ Scene แก่ Emulator เท่านั้น บอร์ดจริงไม่ได้รับ -->
 
-## กิจกรรม 1 จับคู่ BENTO IDE (ครั้งเดียวต่อเบราว์เซอร์)
+## กิจกรรม 1 จับคู่ BENTO IDE (ครั้งเดียวต่อระบบ)
 
 <p style="font-size:.6em;margin:.1em 0"><b>ทางหลักของ Emulator</b> ไม่ต้องวาง 5 บรรทัด (บอร์ดจริงมีหน้าของตัวเอง) · ก่อนขั้น 1 ใน <b>Scene</b>: ตั้งค่า › การเชื่อมต่อ › เครือข่าย › ใครเชื่อมต่อได้ › <b>เครื่องนี้เท่านั้น</b> › <b>บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่</b></p>
 
@@ -439,7 +439,7 @@ Embedded Systems Integration คาบ 11 / 15
 ---
 
 <!-- emu-ok: ทางจับคู่ใช้กับ Emulator เท่านั้น -->
-## กิจกรรม 1 จับคู่ BENTO IDE (ครั้งเดียวต่อเบราว์เซอร์) (ต่อ)
+## กิจกรรม 1 จับคู่ BENTO IDE (ครั้งเดียวต่อระบบ) (ต่อ)
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 6">
 <li><span>ใน <b>BENTO IDE</b> เปิด <code>esi-eva-board-to-scene</code> (ใช้ขั้น 1–7 ของกิจกรรม 1 (3/5) ที่อยู่ถัดไป) จบที่ <b>Open in Python</b></span></li>
@@ -456,7 +456,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 ---
 
-## กิจกรรม 1 จับคู่ BENTO IDE (ครั้งเดียวต่อเบราว์เซอร์) (ต่อ)
+## กิจกรรม 1 จับคู่ BENTO IDE (ครั้งเดียวต่อระบบ) (ต่อ)
 
 <div class="shot"><img src="img/steps/s11/s11-r5-real-eva-pot50.webp" alt="จอ Emulator ลูกบิด 50 และชิ้น Eva Kit ใน Scene ขึ้น Knob 50" style="max-height:290px"></div>
 <div class="credit">ภาพจาก BENTO Emulator (ซ้าย) และ Scene (ขวา) ลูกบิด 50</div>
@@ -559,7 +559,7 @@ Embedded Systems Integration คาบ 11 / 15
 ## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE
 
 <div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: IDE ต้องส่งรหัสเข้าร่วมหรือชื่อผู้ใช้และรหัสผ่านมาด้วย Scene ไม่รับหน้า IDE ที่ไม่มีรหัสเมื่อแชร์ในเครือข่าย" หรือจอ Emulator ค้าง <code>SIM NO BROKER</code> และ TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
-<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · จับคู่ 1 ครั้งต่อเบราว์เซอร์ (เปลี่ยนระบบไม่ต้องจับคู่ใหม่ แต่ต้องเปิดระบบให้ตรงกับตัวอย่าง)</div>
+<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · จับคู่ครั้งเดียวต่อระบบ เปลี่ยนระบบต้องจับคู่ใหม่ (เปลี่ยนเบราว์เซอร์ก็ต้องจับคู่ใหม่)</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
@@ -1884,7 +1884,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 6">
 <li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span></li>
-<li><span>ใน <b>Scene</b> ระบบร้านกาแฟสาขาเปิดอยู่ ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> (จับคู่ครั้งเดียวพอ · Scene ต้องเปิดระบบตรงกับตัวอย่าง)</span></li>
+<li><span>ใน <b>Scene</b> ระบบร้านกาแฟสาขาเปิดอยู่ ตั้ง <b>เครื่องนี้เท่านั้น</b> › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> (จับคู่ครั้งเดียวต่อระบบ เปลี่ยนระบบต้องจับคู่ใหม่ · Scene ต้องเปิดระบบตรงกับตัวอย่าง)</span></li>
 <li><span>ใน <b>BENTO IDE</b> ปุ่ม <b>BENTO Scene</b> › วางในช่อง <b>ข้อความ QR</b> › <b>จับคู่ · Pair</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้</span></li>
 <li><span>ใน <b>BENTO IDE</b> ไม่ต้องวาง 5 บรรทัด IDE ใส่ที่อยู่และพอร์ตให้เองตอนกด <b>Run on Emulator</b></span></li>
