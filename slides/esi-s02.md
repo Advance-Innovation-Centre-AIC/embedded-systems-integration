@@ -1069,7 +1069,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 
-<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น <b>SIM</b> แปลว่ายังไม่ได้กด Allow หรือยังไม่ได้จับคู่กับระบบที่เปิดอยู่ (เปลี่ยนระบบแล้วต้องจับคู่ใหม่) สลับระบบแล้วไม่จับคู่ใหม่ TERMINAL ขึ้น <code>[Scene] ไม่มีคำตอบจาก BENTO Scene ใน 10 วินาที…</code> · เลขบนจอยังขยับเป็นค่าจำลอง ไม่ได้แปลว่าต่อติด ให้ดูคำว่า <b>LIVE BENTO Scene</b> · ดูเพิ่มที่หน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> · TERMINAL ขึ้น <code>rc=5</code>: Scene ตั้งรหัสลับไว้ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ถัดจากหน้ากรองหัวข้อ</div>
+<div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> ยังเป็น <b>SIM</b> แปลว่ายังไม่ได้กด Allow หรือยังไม่ได้จับคู่กับระบบที่เปิดอยู่ (เปลี่ยนระบบแล้วต้องจับคู่ BENTO IDE ใหม่ทุกครั้ง) สลับระบบแล้วไม่จับคู่ใหม่ TERMINAL ขึ้น <code>[Scene] ไม่มีคำตอบจาก BENTO Scene ใน 10 วินาที…</code> · เลขบนจอยังขยับเป็นค่าจำลอง ไม่ได้แปลว่าต่อติด ให้ดูคำว่า <b>LIVE BENTO Scene</b> · ดูเพิ่มที่หน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> · TERMINAL ขึ้น <code>rc=5</code>: Scene ตั้งรหัสลับไว้ ทำหน้า "ถ้า Scene ไม่รับ Emulator" ถัดจากหน้ากรองหัวข้อ</div>
 
 ---
 
@@ -1098,7 +1098,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 ## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE
 
 <div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: หน้านี้ยังไม่ได้จับคู่ ให้จับคู่ BENTO IDE ก่อน …" หรือจอ Emulator ค้าง <code>SIM NO BROKER</code> และ TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
-<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · การจับคู่ผูกกับระบบที่เปิดอยู่ตอนจับคู่ เปลี่ยนระบบใน Scene แล้วต้องจับคู่ BENTO IDE ใหม่</div>
+<div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · การจับคู่ผูกกับระบบที่เปิดอยู่ตอนจับคู่ เปลี่ยนระบบใน Scene แล้วต้องจับคู่ BENTO IDE ใหม่ทุกครั้ง</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
