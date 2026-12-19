@@ -185,7 +185,7 @@ span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
 เครื่องอัดมีเตือนอะไรอยู่ตอนนี้
 ```
 
-<div class="tip">รัน agent <span class="os">macOS · Linux</span> <code>python3 local_agent.py --chat</code><br><span class="os win">Windows PowerShell</span> <code>python local_agent.py --chat</code></div>
+<div class="tip">รัน agent <span class="os win">Windows PowerShell</span> <code>python local_agent.py --chat</code><br><span class="os">macOS · Linux</span> <code>python3 local_agent.py --chat</code></div>
 
 </div><div>
 <img src="img/v2/ai/scene_mvp3.webp" alt="Scene ส่วนเครื่องจักรโรงงาน เครื่องอัดไฮดรอลิกมีกรอบเตือน">
@@ -212,7 +212,7 @@ AI: มีเตือน: เครื่องอัดไฮดรอลิ�
 
 ขั้นต่อทั้งหมดอยู่ใน <a href="v2-mvp1-ai.html#7">สไลด์ AI ของ MVP 1 หน้า 7</a> · ภาพทีละขั้น: <a href="v2-prep-ai.html">สไลด์เตรียมเครื่อง</a> ส่วน ข
 
-**ตัวอย่าง Codex:** ต่อท้าย `~/.codex/config.toml` ด้วยข้อความจากปุ่ม**คัดลอก** แล้วเปิด `codex` จากโฟลเดอร์ว่าง
+**ตัวอย่าง Codex:** ต่อท้ายไฟล์ `config.toml` ของ Codex (Mac: `~/.codex/config.toml`) ด้วยข้อความจากปุ่ม**คัดลอก** แล้วเปิด `codex` จากโฟลเดอร์ว่าง
 
 <img src="img/v2/ai/prep_mcp_codex_file.webp" alt="ไฟล์ config.toml มีบล็อก mcp_servers.bento-scene" style="max-height:105px">
 
@@ -243,16 +243,8 @@ AI: มีเตือน: เครื่องอัดไฮดรอลิ�
 
 <style scoped>section{font-size:23px} pre{font-size:.66em}</style>
 
-1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด › โทเคน**อ่าน** › **บันทึกลงไฟล์** นอกโฟลเดอร์ cookbook-kit (<code>~/.config/bento-scene/token.txt</code> (Windows <code>%APPDATA%\bento-scene\token.txt</code>) ใช้ต่อจาก MVP ก่อนได้)
+1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด › โทเคน**อ่าน** › **บันทึกลงไฟล์** นอกโฟลเดอร์ cookbook-kit (<code>%APPDATA%\bento-scene\token.txt</code> (Windows · Mac/Linux <code>~/.config/bento-scene/token.txt</code>) ใช้ต่อจาก MVP ก่อนได้)
 2. terminal ที่โฟลเดอร์ cookbook-kit
-
-<div class="os">macOS · Linux</div>
-
-```bash
-export BENTO_SCENE_TOKEN_FILE=~/.config/bento-scene/token.txt
-python3 -m bento_cookbook doctor
-python3 -m bento_cookbook run r3-press-oil-hot --dry-run
-```
 
 <div class="os win">Windows PowerShell</div>
 
@@ -262,6 +254,14 @@ New-Item -ItemType Directory -Force "$env:APPDATA\bento-scene" | Out-Null
 $env:BENTO_SCENE_TOKEN_FILE = "$env:APPDATA\bento-scene\token.txt"
 python -m bento_cookbook doctor
 python -m bento_cookbook run r3-press-oil-hot --dry-run
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+export BENTO_SCENE_TOKEN_FILE=~/.config/bento-scene/token.txt
+python3 -m bento_cookbook doctor
+python3 -m bento_cookbook run r3-press-oil-hot --dry-run
 ```
 
 
@@ -292,7 +292,7 @@ python -m bento_cookbook run r3-press-oil-hot --dry-run
 ```
 
 </div><div>
-<div class="tip"><b>ทางผ่าน: LINE จำลอง</b> ตั้งเหมือนคาบ 5 แล้วเพิ่ม<br><span class="os">macOS · Linux</span> <code>export LINE_TO_MAINTENANCE_GROUP=test</code><br><span class="os win">Windows PowerShell</span> <code>$env:LINE_TO_MAINTENANCE_GROUP = 'test'</code></div>
+<div class="tip"><b>ทางผ่าน: LINE จำลอง</b> ตั้งเหมือนคาบ 5 แล้วเพิ่ม<br><span class="os win">Windows PowerShell</span> <code>$env:LINE_TO_MAINTENANCE_GROUP = 'test'</code><br><span class="os">macOS · Linux</span> <code>export LINE_TO_MAINTENANCE_GROUP=test</code></div>
 <div class="tip"><b>LINE จริง (ไม่บังคับ):</b> token ตามคาบ 5 และใส่ ID ผู้รับใน <code>LINE_TO_MAINTENANCE_GROUP</code> · <code>cookbook-kit/docs/line-setup</code></div>
 <div class="tip"><b>ใช้ Telegram:</b> <code>send: telegram</code> ลบบรรทัด <code>to:</code> และตั้ง token ตามคาบ 5 (ของจริง ไม่บังคับ)</div>
 <div class="think"><b>งาน:</b> เปลี่ยนเกณฑ์ <code>limit</code> หรือ <code>cooldown_s</code> ใน <code>scene.json</code> แล้วอธิบายว่าข้อความเปลี่ยนอย่างไร</div>
@@ -318,17 +318,17 @@ Press hydraulic oil above 63 C, please check now (63.1 C)
 
 <div class="cols"><div>
 
+<div class="os win">Windows PowerShell</div>
+
+```powershell
+python -m bento_cookbook dashboard
+```
+
 <div class="os">macOS · Linux</div>
 
 ```bash
 # โฟลเดอร์ cookbook-kit
 python3 -m bento_cookbook dashboard
-```
-
-<div class="os win">Windows PowerShell</div>
-
-```powershell
-python -m bento_cookbook dashboard
 ```
 
 1. เปิด `http://127.0.0.1:8088/` บนเครื่องนี้

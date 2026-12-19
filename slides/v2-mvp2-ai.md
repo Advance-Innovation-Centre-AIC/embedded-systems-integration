@@ -183,16 +183,16 @@ span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
 
 <style scoped>pre{font-size:.62em}</style>
 
-<div class="os">macOS · Linux</div>
-
-```bash
-python3 local_agent.py --chat
-```
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
 python local_agent.py --chat
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+python3 local_agent.py --chat
 ```
 
 ```text
@@ -226,7 +226,7 @@ AI: มีเตือนดังนี้:
 
 ขั้นต่อทั้งหมดอยู่ใน <a href="v2-mvp1-ai.html#7">สไลด์ AI ของ MVP 1 หน้า 7</a> · ภาพทีละขั้น: <a href="v2-prep-ai.html">สไลด์เตรียมเครื่อง</a> ส่วน ข
 
-**ตัวอย่าง Codex:** ต่อท้าย `~/.codex/config.toml` ด้วยข้อความจากปุ่ม**คัดลอก** แล้วเปิด `codex` จากโฟลเดอร์ว่าง
+**ตัวอย่าง Codex:** ต่อท้ายไฟล์ `config.toml` ของ Codex (Mac: `~/.codex/config.toml`) ด้วยข้อความจากปุ่ม**คัดลอก** แล้วเปิด `codex` จากโฟลเดอร์ว่าง
 
 <img src="img/v2/ai/prep_mcp_codex_file.webp" alt="ไฟล์ config.toml มีบล็อก mcp_servers.bento-scene" style="max-height:105px">
 
@@ -261,16 +261,16 @@ AI: มีเตือนดังนี้:
 
 **หน้าต่าง LINE จำลอง** (โฟลเดอร์ cookbook-kit)
 
-<div class="os">macOS · Linux</div>
-
-```bash
-python3 -m tests.fakes.fake_line --token any
-```
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
 python -m tests.fakes.fake_line --token any
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+python3 -m tests.fakes.fake_line --token any
 ```
 
 <div class="see"><b>ควรเห็น</b> <code>fake LINE on http://127.0.0.1:&lt;พอร์ต&gt;</code> จดเลขพอร์ตไว้ · ใช้ <code>cookbook-kit</code> ชุดล่าสุดจากโค้ช ปล่อยหน้าต่างเปิด</div>
@@ -278,18 +278,18 @@ python -m tests.fakes.fake_line --token any
 
 **หน้าต่าง relay** (โฟลเดอร์ cookbook-kit) ใส่ค่าจำลอง
 
-<div class="os">macOS · Linux</div>
-
-```bash
-export LINE_CHANNEL_TOKEN=any LINE_TO=test
-export LINE_API_BASE=http://127.0.0.1:<พอร์ต>
-```
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
 $env:LINE_CHANNEL_TOKEN = 'any'; $env:LINE_TO = 'test'
 $env:LINE_API_BASE = 'http://127.0.0.1:<พอร์ต>'
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+export LINE_CHANNEL_TOKEN=any LINE_TO=test
+export LINE_API_BASE=http://127.0.0.1:<พอร์ต>
 ```
 
 
@@ -330,13 +330,6 @@ $env:LINE_API_BASE = 'http://127.0.0.1:<พอร์ต>'
 1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด
 2. **เว็บฮุก (Webhook)** › **ชื่อ** `pull-cord-107` · **ที่อยู่** `http://127.0.0.1:8765/hook` · **ของอุปกรณ์** ใช้ **ทุกอุปกรณ์** · เปิด **อนุญาต http ไปยังเครื่องนี้** › **เพิ่ม webhook** (หน้าถัดไป) › **บันทึกความลับ** นอกโฟลเดอร์ kit · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ `webhook-secret.txt` · มีไฟล์เดิมอยู่แล้ว หน้าต่างจะถามว่าแทนที่ไหม กด <b>Yes</b> (Windows)
 
-<div class="os">macOS · Linux</div>
-
-```bash
-export BENTO_WEBHOOK_SECRET_FILE=~/.config/bento-scene/webhook-secret.txt
-python3 -m bento_cookbook relay --routes recipes/nursing-home/r8-pull-cord/routes.yaml --dry-run
-```
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
@@ -344,6 +337,13 @@ New-Item -ItemType Directory -Force "$env:APPDATA\bento-scene" | Out-Null
 # บันทึกความลับในโฟลเดอร์นี้ ชื่อ webhook-secret.txt
 $env:BENTO_WEBHOOK_SECRET_FILE = "$env:APPDATA\bento-scene\webhook-secret.txt"
 python -m bento_cookbook relay --routes recipes/nursing-home/r8-pull-cord/routes.yaml --dry-run
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+export BENTO_WEBHOOK_SECRET_FILE=~/.config/bento-scene/webhook-secret.txt
+python3 -m bento_cookbook relay --routes recipes/nursing-home/r8-pull-cord/routes.yaml --dry-run
 ```
 
 
@@ -382,17 +382,17 @@ Bathroom 107 pull cord pulled, please check
 
 <div class="cols"><div>
 
+<div class="os win">Windows PowerShell</div>
+
+```powershell
+python -m bento_cookbook dashboard
+```
+
 <div class="os">macOS · Linux</div>
 
 ```bash
 # โฟลเดอร์ cookbook-kit
 python3 -m bento_cookbook dashboard
-```
-
-<div class="os win">Windows PowerShell</div>
-
-```powershell
-python -m bento_cookbook dashboard
 ```
 
 1. เปิด `http://127.0.0.1:8088/` บนเครื่องนี้

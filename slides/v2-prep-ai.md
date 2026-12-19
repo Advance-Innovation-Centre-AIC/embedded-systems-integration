@@ -181,7 +181,7 @@ span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
 
 # cookbook-kit และโมเดลในเครื่อง
 
-<div class="lead">โฟลเดอร์จากโค้ช → terminal → Python → Ollama</div>
+<div class="lead">โฟลเดอร์จากโค้ช → PowerShell (Mac: Terminal) → Python → Ollama</div>
 
 ---
 
@@ -193,18 +193,12 @@ span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
 
 ---
 
-## เปิด terminal ในโฟลเดอร์ cookbook-kit
+## เปิด PowerShell ในโฟลเดอร์ cookbook-kit
 
 1. โค้ชแจกโฟลเดอร์ **BENTO Documents** คัดลอกลงเครื่อง วางไว้ที่ใดก็ได้
-2. เปิด **Terminal** (macOS) หรือ **PowerShell** (Windows)
+2. เปิด **PowerShell** (Windows) หรือ **Terminal** (macOS/Linux)
 3. พิมพ์ `cd ` (มีเว้นวรรค) แล้วลากโฟลเดอร์ `cookbook-kit` มาวาง กด Enter · PowerShell: ที่อยู่มีเว้นวรรคต้องอยู่ใน `"..."`
 4. เช็ก Python (ยังไม่มี: ดาวน์โหลดจาก [python.org/downloads](https://www.python.org/downloads/) · Windows ติ๊ก **Add python.exe to PATH** ตอนติดตั้ง)
-
-<div class="os">macOS · Linux</div>
-
-```bash
-python3 --version
-```
 
 <div class="os win">Windows PowerShell</div>
 
@@ -214,6 +208,12 @@ python --version
 python -m pip install truststore
 ```
 
+<div class="os">macOS · Linux</div>
+
+```bash
+python3 --version
+```
+
 <div class="see"><b>ควรเห็น</b> <code>Python 3.</code> ตามด้วยเลขรุ่น · Windows: <code>Successfully installed truststore</code></div>
 <div class="tip">ข้อความไทยอาจมีช่องว่างแทรกระหว่างพยางค์ เป็นการแสดงผลของ Windows Terminal ข้อมูลไม่ผิด</div>
 
@@ -221,10 +221,10 @@ python -m pip install truststore
 
 ## ติดตั้ง Ollama แล้วดึงโมเดล
 
-1. ดาวน์โหลดจาก [ollama.com/download](https://ollama.com/download) แล้วติดตั้ง
-2. ใน terminal พิมพ์
+1. ดาวน์โหลดจาก [ollama.com/download](https://ollama.com/download) (กด **Download manually**) แล้วติดตั้ง
+2. ใน PowerShell พิมพ์ (Mac/Linux: Terminal)
 
-<div class="os all">ทุกระบบพิมพ์เหมือนกัน (macOS · Linux · Windows PowerShell)</div>
+<div class="os all">ทุกระบบพิมพ์เหมือนกัน (Windows PowerShell · macOS · Linux)</div>
 
 ```bash
 ollama pull qwen3:4b-instruct
@@ -238,7 +238,7 @@ ollama pull qwen3:4b-instruct
 
 ## Ollama: ดาวน์โหลด
 
-เปิด [ollama.com/download](https://ollama.com/download) เลือกระบบของคุณ · บน Mac กด **Download manually**
+เปิด [ollama.com/download](https://ollama.com/download) เลือกระบบของคุณ · **Windows** และ Mac: กด **Download manually** (ไม่ต้องใช้คำสั่งที่หน้าเว็บขึ้นให้ก่อน)
 
 <div class="fig"><img src="img/v2/ai/prep_ol_download.webp" alt="Ollama: ดาวน์โหลด"></div>
 
@@ -246,7 +246,7 @@ ollama pull qwen3:4b-instruct
 
 ## Ollama บน Mac: ลากไปที่ Applications
 
-เปิดไฟล์ `Ollama.dmg` ที่ดาวน์โหลด แล้วลาก **Ollama** ไปที่ **Applications**
+**เฉพาะ Mac** (Windows ข้ามหน้านี้) · เปิดไฟล์ `Ollama.dmg` ที่ดาวน์โหลด แล้วลาก **Ollama** ไปที่ **Applications**
 
 <div class="fig"><img src="img/v2/ai/prep_ol_drag.webp" alt="Ollama บน Mac: ลากไปที่ Applications"></div>
 
@@ -274,7 +274,7 @@ ollama pull qwen3:4b-instruct
 
 # BENTO Scene: เปิดช่องให้ AI และสคริปต์
 
-<div class="lead">ภาพจาก BENTO Scene 0.8.4 บน Linux · บน Mac และ Windows ชื่อปุ่มเหมือนกัน</div>
+<div class="lead">ภาพจาก BENTO Scene 0.8.4 บน Linux · บน Windows และ Mac ชื่อปุ่มเหมือนกัน</div>
 
 ---
 
@@ -310,9 +310,9 @@ Scene ถามยืนยันทุกครั้ง
 
 ## บันทึกโทเคนอ่านลงไฟล์
 
-เลื่อนลงที่ **โทเคนอ่าน** › **บันทึกลงไฟล์** · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ `token.txt` (macOS/Linux: ใน `~/.config/bento-scene`) · เก็บไว้**นอก**โฟลเดอร์ `cookbook-kit` และนอก Dropbox/OneDrive · ห้ามส่งไฟล์นี้ให้ใคร
+เลื่อนลงที่ **โทเคนอ่าน** › **บันทึกลงไฟล์** · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ `token.txt` · เก็บไว้**นอก**โฟลเดอร์ `cookbook-kit` และนอก Dropbox/OneDrive · ห้ามส่งไฟล์นี้ให้ใคร
 
-**Windows:** ใน PowerShell พิมพ์ `New-Item -ItemType Directory -Force $env:APPDATA\bento-scene` ก่อน แล้วบันทึกในโฟลเดอร์นั้น ชื่อ `token.txt` · หน้าต่างบันทึกเปิดที่ System32: เลือกโฟลเดอร์ก่อนกด Save
+**Windows:** ใน PowerShell พิมพ์ `New-Item -ItemType Directory -Force $env:APPDATA\bento-scene` ก่อน · หน้าต่างบันทึกอาจเปิดที่ `OneDrive\เอกสาร`: **เปลี่ยนไปที่ `%APPDATA%\bento-scene` ก่อนกด Save** · macOS/Linux: บันทึกใน `~/.config/bento-scene`
 
 <div class="fig"><img src="img/v2/ai/prep_scene_token.webp" alt="บันทึกโทเคนอ่านลงไฟล์"></div>
 
@@ -328,7 +328,7 @@ Scene ถามยืนยันทุกครั้ง
 
 ## ต่อ Codex
 
-กด **คัดลอก** ใต้กล่องข้อความ แล้ว<b>ต่อท้าย</b> `~/.codex/config.toml` (ห้ามทับของเดิม) · คัดลอกจาก Scene ของคุณเอง เพราะที่อยู่โปรแกรมต่างกันในแต่ละเครื่อง · ต้องใช้ Scene 0.8.4 ขึ้นไป
+กด **คัดลอก** ใต้กล่องข้อความ แล้ว<b>ต่อท้าย</b>ไฟล์ `config.toml` ของ Codex (Mac: `~/.codex/config.toml` · ห้ามทับของเดิม) · คัดลอกจาก Scene ของคุณเอง เพราะที่อยู่โปรแกรมต่างกันในแต่ละเครื่อง · ต้องใช้ Scene 0.8.4 ขึ้นไป
 
 <div class="fig"><img src="img/v2/ai/prep_scene_codex.webp" alt="ต่อ Codex"></div>
 
@@ -360,7 +360,7 @@ Scene ถามยืนยันทุกครั้ง
 
 ## ต่อ Claude Code
 
-กด **คัดลอก** แล้ววางคำสั่งใน terminal · เปิด Claude Code จาก**โฟลเดอร์ว่าง** ใน terminal ที่**ไม่มี token**
+กด **คัดลอก** แล้ววางคำสั่งใน PowerShell (Mac/Linux: Terminal) · เปิด Claude Code จาก**โฟลเดอร์ว่าง** ใน terminal ที่**ไม่มี token**
 
 <div class="fig"><img src="img/v2/ai/prep_scene_claude_code.webp" alt="ต่อ Claude Code"></div>
 
@@ -492,16 +492,9 @@ OA Manager › **Settings** › **Messaging API** › **Enable Messaging API** �
 
 ## 12 · ใส่ค่าใน terminal (ไม่แสดงบนจอ)
 
-ใส่ใน terminal ที่จะรันสคริปต์ ค่าหายเมื่อปิด terminal
+ใส่ใน PowerShell (Mac/Linux: Terminal) หน้าต่างที่จะรันสคริปต์ ค่าหายเมื่อปิดหน้าต่าง
 
 <style scoped>pre{font-size:.62em}</style>
-
-<div class="os">macOS · Linux</div>
-
-```bash
-printf 'LINE token: '; read -rs LINE_CHANNEL_TOKEN; echo; export LINE_CHANNEL_TOKEN
-printf 'Your user ID: '; read -rs LINE_TO; echo; export LINE_TO
-```
 
 <div class="os win">Windows PowerShell</div>
 
@@ -510,6 +503,13 @@ $s = Read-Host -AsSecureString 'LINE token'
 $env:LINE_CHANNEL_TOKEN = [System.Net.NetworkCredential]::new('', $s).Password
 $s = Read-Host -AsSecureString 'Your user ID'
 $env:LINE_TO = [System.Net.NetworkCredential]::new('', $s).Password
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+printf 'LINE token: '; read -rs LINE_CHANNEL_TOKEN; echo; export LINE_CHANNEL_TOKEN
+printf 'Your user ID: '; read -rs LINE_TO; echo; export LINE_TO
 ```
 
 <div class="tip">Windows: ถ้าขึ้นคำเตือนวางหลายบรรทัด กด <b>Paste anyway</b> · วางแล้ว<b>อย่าเพิ่งกด Enter</b> พิมพ์ค่าตรงที่ถามแล้วกด <span class="kbd">Enter</span> ทีละค่า · หลังค่าสุดท้ายกด <span class="kbd">Enter</span> อีกครั้ง</div>
@@ -595,13 +595,6 @@ $env:LINE_TO = [System.Net.NetworkCredential]::new('', $s).Password
 
 ## 6 · หา chat id (โฟลเดอร์ cookbook-kit)
 
-<div class="os">macOS · Linux</div>
-
-```bash
-printf 'Telegram token: '; read -rs TELEGRAM_BOT_TOKEN; echo; export TELEGRAM_BOT_TOKEN
-python3 tools/whoami_telegram.py
-```
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
@@ -609,6 +602,13 @@ python -m pip install truststore
 $s = Read-Host -AsSecureString 'Telegram token'
 $env:TELEGRAM_BOT_TOKEN = [System.Net.NetworkCredential]::new('', $s).Password
 python tools/whoami_telegram.py
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+printf 'Telegram token: '; read -rs TELEGRAM_BOT_TOKEN; echo; export TELEGRAM_BOT_TOKEN
+python3 tools/whoami_telegram.py
 ```
 
 <div class="tip">Windows: ถ้าขึ้นคำเตือนวางหลายบรรทัด กด <b>Paste anyway</b> · วางแล้ว<b>อย่าเพิ่งกด Enter</b> พิมพ์ค่าตรงที่ถามแล้วกด <span class="kbd">Enter</span> ทีละค่า · หลังค่าสุดท้ายกด <span class="kbd">Enter</span> อีกครั้ง</div>

@@ -177,27 +177,6 @@ span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
 
 <div class="cols"><div>
 
-<div class="os">macOS · Linux</div>
-
-```bash
-# หน้าต่างที่ 1
-OLLAMA_CONTEXT_LENGTH=8192 ollama serve
-```
-
-<div class="os">macOS · Linux</div>
-
-```bash
-# หน้าต่างที่ 2: โฟลเดอร์ cookbook-kit
-ollama pull qwen3:4b-instruct
-cd apps/local-ai-agent
-export LLM_URL="http://127.0.0.1:11434/v1/chat/completions"
-export LLM_MODEL="qwen3:4b-instruct"
-export LLM_TIMEOUT=900
-python3 local_agent.py --check
-```
-
-</div><div>
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
@@ -219,6 +198,27 @@ $env:LLM_TIMEOUT = '900'
 python local_agent.py --check
 ```
 
+</div><div>
+
+<div class="os">macOS · Linux</div>
+
+```bash
+# หน้าต่างที่ 1
+OLLAMA_CONTEXT_LENGTH=8192 ollama serve
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+# หน้าต่างที่ 2: โฟลเดอร์ cookbook-kit
+ollama pull qwen3:4b-instruct
+cd apps/local-ai-agent
+export LLM_URL="http://127.0.0.1:11434/v1/chat/completions"
+export LLM_MODEL="qwen3:4b-instruct"
+export LLM_TIMEOUT=900
+python3 local_agent.py --check
+```
+
 </div></div>
 
 <div class="goal">ยังไม่มีโปรแกรม: <a href="https://www.python.org/downloads/">python.org/downloads</a> · <a href="https://ollama.com/download">ollama.com/download</a><br><b>ควรเห็น:</b> <code>model says:</code> ตามด้วยคำตอบสั้นๆ · โฟลเดอร์ <b>cookbook-kit</b> อยู่ใน <b>BENTO Documents</b> ที่ได้รับแจก</div>
@@ -238,16 +238,16 @@ python local_agent.py --check
 3. **ตั้งค่า** › **AI และ API** › **ผู้ช่วย AI** › เปิด **ให้ AI อ่านข้อมูลจาก Scene** › หน้าต่าง **เปิดผู้ช่วย AI (MCP)** กด **อนุญาต** (ปุ่มที่เลือกไว้คือ **ไม่อนุญาต**)
 4. รัน agent แล้วพิมพ์คำถาม
 
-<div class="os">macOS · Linux</div>
-
-```bash
-python3 local_agent.py --chat
-```
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
 python local_agent.py --chat
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+python3 local_agent.py --chat
 ```
 
 ```text
@@ -330,7 +330,7 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 |---|---|---|
 | **Claude Desktop** | Settings › Developer › Edit Config · <b>เพิ่ม</b> <code>"bento-scene"</code> เข้าใน <code>"mcpServers"</code> เดิม แล้วปิดเปิดโปรแกรม | `{"mcpServers": {"bento-scene": {...}}}` |
 | **Claude Code** | วางใน terminal แล้วพิมพ์ `claude` | `claude mcp add ... bento-scene -- "..." --mcp` |
-| **Codex** | <b>เพิ่ม</b>ต่อท้ายไฟล์ `~/.codex/config.toml` | `[mcp_servers.bento-scene]` `command = "..."` `args = ["--mcp"]` |
+| **Codex** | <b>เพิ่ม</b>ต่อท้ายไฟล์ `config.toml` (Mac: `~/.codex/config.toml`) | `[mcp_servers.bento-scene]` `command = "..."` `args = ["--mcp"]` |
 
 <div class="cols"><div>
 
@@ -372,29 +372,22 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 
 **หน้าต่าง LINE จำลอง** (โฟลเดอร์ cookbook-kit)
 
-<div class="os">macOS · Linux</div>
-
-```bash
-python3 -m tests.fakes.fake_line --token any
-```
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
 python -m tests.fakes.fake_line --token any
 ```
 
+<div class="os">macOS · Linux</div>
+
+```bash
+python3 -m tests.fakes.fake_line --token any
+```
+
 <div class="see"><b>ควรเห็น</b> <code>fake LINE on http://127.0.0.1:&lt;พอร์ต&gt;</code> จดเลขพอร์ตไว้ · ใช้ <code>cookbook-kit</code> ชุดล่าสุดจากโค้ช ปล่อยหน้าต่างเปิด</div>
 </div><div>
 
 **หน้าต่าง relay** (โฟลเดอร์ cookbook-kit) ใส่ค่าจำลอง
-
-<div class="os">macOS · Linux</div>
-
-```bash
-export LINE_CHANNEL_TOKEN=any LINE_TO=test
-export LINE_API_BASE=http://127.0.0.1:<พอร์ต>
-```
 
 <div class="os win">Windows PowerShell</div>
 
@@ -403,7 +396,14 @@ $env:LINE_CHANNEL_TOKEN = 'any'; $env:LINE_TO = 'test'
 $env:LINE_API_BASE = 'http://127.0.0.1:<พอร์ต>'
 ```
 
-<div class="tip">โทเคนอ่านของ Scene บันทึกครั้งเดียวที่ <code>~/.config/bento-scene/token.txt</code> (Windows <code>%APPDATA%\bento-scene\token.txt</code> · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ <code>token.txt</code>) ใช้ต่อได้ทุก MVP</div>
+<div class="os">macOS · Linux</div>
+
+```bash
+export LINE_CHANNEL_TOKEN=any LINE_TO=test
+export LINE_API_BASE=http://127.0.0.1:<พอร์ต>
+```
+
+<div class="tip">โทเคนอ่านของ Scene บันทึกครั้งเดียวที่ <code>%APPDATA%\bento-scene\token.txt</code> (Windows · Mac/Linux <code>~/.config/bento-scene/token.txt</code> · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ <code>token.txt</code>) ใช้ต่อได้ทุก MVP</div>
 </div></div>
 
 
@@ -418,14 +418,6 @@ $env:LINE_API_BASE = 'http://127.0.0.1:<พอร์ต>'
 1. สร้าง **LINE Official Account** และ **Messaging API channel** (ตามหน้าเว็บของ LINE) · เพิ่มบัญชีนั้นเป็นเพื่อน
 2. terminal ใหม่ที่โฟลเดอร์ **cookbook-kit**
 
-<div class="os">macOS · Linux</div>
-
-```bash
-read -s LINE_CHANNEL_TOKEN; export LINE_CHANNEL_TOKEN
-read -s LINE_TO; export LINE_TO
-unset LINE_API_BASE
-```
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
@@ -434,6 +426,14 @@ $env:LINE_CHANNEL_TOKEN = [System.Net.NetworkCredential]::new('', $s).Password
 $s = Read-Host -AsSecureString 'Your user ID'
 $env:LINE_TO = [System.Net.NetworkCredential]::new('', $s).Password
 Remove-Item Env:LINE_API_BASE -ErrorAction SilentlyContinue
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+read -s LINE_CHANNEL_TOKEN; export LINE_CHANNEL_TOKEN
+read -s LINE_TO; export LINE_TO
+unset LINE_API_BASE
 ```
 
 <div class="tip">Windows: ถ้าขึ้นคำเตือนวางหลายบรรทัด กด <b>Paste anyway</b> · วางแล้ว<b>อย่าเพิ่งกด Enter</b> พิมพ์ค่าตรงที่ถามแล้วกด <span class="kbd">Enter</span> ทีละค่า · หลังค่าสุดท้ายกด <span class="kbd">Enter</span> อีกครั้ง</div>
@@ -457,12 +457,6 @@ Remove-Item Env:LINE_API_BASE -ErrorAction SilentlyContinue
 1. Telegram › คุยกับ **BotFather** › `/newbot`
 2. terminal ใหม่ที่โฟลเดอร์ **cookbook-kit**
 
-<div class="os">macOS · Linux</div>
-
-```bash
-read -s TELEGRAM_BOT_TOKEN; export TELEGRAM_BOT_TOKEN
-```
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
@@ -470,22 +464,28 @@ $s = Read-Host -AsSecureString 'Telegram token'
 $env:TELEGRAM_BOT_TOKEN = [System.Net.NetworkCredential]::new('', $s).Password
 ```
 
-<div class="tip">Windows: ถ้าขึ้นคำเตือนวางหลายบรรทัด กด <b>Paste anyway</b> · วางแล้ว<b>อย่าเพิ่งกด Enter</b> พิมพ์ค่าตรงที่ถามแล้วกด <span class="kbd">Enter</span> ทีละค่า · หลังค่าสุดท้ายกด <span class="kbd">Enter</span> อีกครั้ง</div>
-
-3. ทักบอตของคุณ 1 ข้อความ แล้วรัน
-
 <div class="os">macOS · Linux</div>
 
 ```bash
-python3 tools/whoami_telegram.py
-export TELEGRAM_CHAT_ID=<เลขที่โปรแกรมบอก>
+read -s TELEGRAM_BOT_TOKEN; export TELEGRAM_BOT_TOKEN
 ```
+
+<div class="tip">Windows: ถ้าขึ้นคำเตือนวางหลายบรรทัด กด <b>Paste anyway</b> · วางแล้ว<b>อย่าเพิ่งกด Enter</b> พิมพ์ค่าตรงที่ถามแล้วกด <span class="kbd">Enter</span> ทีละค่า · หลังค่าสุดท้ายกด <span class="kbd">Enter</span> อีกครั้ง</div>
+
+3. ทักบอตของคุณ 1 ข้อความ แล้วรัน
 
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
 python tools/whoami_telegram.py
 $env:TELEGRAM_CHAT_ID = '<เลขที่โปรแกรมบอก>'
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+python3 tools/whoami_telegram.py
+export TELEGRAM_CHAT_ID=<เลขที่โปรแกรมบอก>
 ```
 
 
@@ -544,20 +544,11 @@ $env:TELEGRAM_CHAT_ID = '<เลขที่โปรแกรมบอก>'
 
 1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด (webhook ส่งเฉพาะตอน API เปิด)
 2. **เว็บฮุก (Webhook)** › **ชื่อ** `cafe-line` · **ที่อยู่** `http://127.0.0.1:8765/hook` · เปิด **อนุญาต http ไปยังเครื่องนี้** › **เพิ่ม webhook** (หน้าถัดไป)
-3. **บันทึกความลับ** ลงไฟล์ **นอก** โฟลเดอร์ cookbook-kit: `~/.config/bento-scene/webhook-secret.txt` (Windows: `%APPDATA%\bento-scene\webhook-secret.txt`) · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ `webhook-secret.txt`
+3. **บันทึกความลับ** ลงไฟล์ **นอก** โฟลเดอร์ cookbook-kit: **Windows:** `%APPDATA%\bento-scene\webhook-secret.txt` (เปลี่ยนไปที่โฟลเดอร์นี้ก่อนกด Save · Mac/Linux: `~/.config/bento-scene/webhook-secret.txt`) · ลบชื่อเดิมในช่องให้หมด แล้วพิมพ์ `webhook-secret.txt`
 
 <style scoped>pre{font-size:.56em}</style>
 
 <div class="cols"><div>
-
-<div class="os">macOS · Linux</div>
-
-```bash
-export BENTO_WEBHOOK_SECRET_FILE=~/.config/bento-scene/webhook-secret.txt
-python3 -m bento_cookbook relay --routes my-routes.yaml --dry-run
-```
-
-</div><div>
 
 <div class="os win">Windows PowerShell</div>
 
@@ -566,6 +557,15 @@ New-Item -ItemType Directory -Force "$env:APPDATA\bento-scene" | Out-Null
 # บันทึกความลับในโฟลเดอร์นี้ ชื่อ webhook-secret.txt
 $env:BENTO_WEBHOOK_SECRET_FILE = "$env:APPDATA\bento-scene\webhook-secret.txt"
 python -m bento_cookbook relay --routes my-routes.yaml --dry-run
+```
+
+</div><div>
+
+<div class="os">macOS · Linux</div>
+
+```bash
+export BENTO_WEBHOOK_SECRET_FILE=~/.config/bento-scene/webhook-secret.txt
+python3 -m bento_cookbook relay --routes my-routes.yaml --dry-run
 ```
 
 </div></div>
@@ -619,17 +619,17 @@ Cafe: milk chiller door open (dr1), priority medium
 
 <div class="cols"><div>
 
+<div class="os win">Windows PowerShell</div>
+
+```powershell
+python -m bento_cookbook dashboard
+```
+
 <div class="os">macOS · Linux</div>
 
 ```bash
 # โฟลเดอร์ cookbook-kit
 python3 -m bento_cookbook dashboard
-```
-
-<div class="os win">Windows PowerShell</div>
-
-```powershell
-python -m bento_cookbook dashboard
 ```
 
 1. เปิด `http://127.0.0.1:8088/` บนเครื่องนี้

@@ -211,7 +211,7 @@ AI: มีเตือน: ชั้น 3, มิเตอร์ไฟห้อ�
 
 ขั้นต่อทั้งหมดอยู่ใน <a href="v2-mvp1-ai.html#7">สไลด์ AI ของ MVP 1 หน้า 7</a> · ภาพทีละขั้น: <a href="v2-prep-ai.html">สไลด์เตรียมเครื่อง</a> ส่วน ข
 
-**ตัวอย่าง Codex:** ต่อท้าย `~/.codex/config.toml` ด้วยข้อความจากปุ่ม**คัดลอก** แล้วเปิด `codex` จากโฟลเดอร์ว่าง
+**ตัวอย่าง Codex:** ต่อท้ายไฟล์ `config.toml` ของ Codex (Mac: `~/.codex/config.toml`) ด้วยข้อความจากปุ่ม**คัดลอก** แล้วเปิด `codex` จากโฟลเดอร์ว่าง
 
 <img src="img/v2/ai/prep_mcp_codex_file.webp" alt="ไฟล์ config.toml มีบล็อก mcp_servers.bento-scene" style="max-height:105px">
 
@@ -255,16 +255,16 @@ AI: มีเตือน: ชั้น 3, มิเตอร์ไฟห้อ�
     en: "My site: alarm {asset}, priority {priority}"
 ```
 
-<div class="os">macOS · Linux</div>
-
-```bash
-python3 -m bento_cookbook relay --routes my-routes.yaml --dry-run
-```
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
 python -m bento_cookbook relay --routes my-routes.yaml --dry-run
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+python3 -m bento_cookbook relay --routes my-routes.yaml --dry-run
 ```
 
 
@@ -298,17 +298,17 @@ python -m bento_cookbook relay --routes my-routes.yaml --dry-run
 
 <div class="cols"><div>
 
+<div class="os win">Windows PowerShell</div>
+
+```powershell
+python -m bento_cookbook dashboard
+```
+
 <div class="os">macOS · Linux</div>
 
 ```bash
 # โฟลเดอร์ cookbook-kit
 python3 -m bento_cookbook dashboard
-```
-
-<div class="os win">Windows PowerShell</div>
-
-```powershell
-python -m bento_cookbook dashboard
 ```
 
 1. เปิด `http://127.0.0.1:8088/` บนเครื่องนี้

@@ -206,7 +206,7 @@ AI: มีเตือนว่า แอร์ CRAH 2 เสีย
 
 ขั้นต่อทั้งหมดอยู่ใน <a href="v2-mvp1-ai.html#7">สไลด์ AI ของ MVP 1 หน้า 7</a> · ภาพทีละขั้น: <a href="v2-prep-ai.html">สไลด์เตรียมเครื่อง</a> ส่วน ข
 
-**ตัวอย่าง Codex:** ต่อท้าย `~/.codex/config.toml` ด้วยข้อความจากปุ่ม**คัดลอก** แล้วเปิด `codex` จากโฟลเดอร์ว่าง
+**ตัวอย่าง Codex:** ต่อท้ายไฟล์ `config.toml` ของ Codex (Mac: `~/.codex/config.toml`) ด้วยข้อความจากปุ่ม**คัดลอก** แล้วเปิด `codex` จากโฟลเดอร์ว่าง
 
 <img src="img/v2/ai/prep_mcp_codex_file.webp" alt="ไฟล์ config.toml มีบล็อก mcp_servers.bento-scene" style="max-height:105px">
 
@@ -237,16 +237,16 @@ AI: มีเตือนว่า แอร์ CRAH 2 เสีย
 
 <div class="cols"><div>
 
-<div class="os">macOS · Linux</div>
-
-```bash
-python3 -m bento_cookbook dashboard
-```
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
 python -m bento_cookbook dashboard
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+python3 -m bento_cookbook dashboard
 ```
 
 1. เปิด `http://127.0.0.1:8088/`
@@ -291,20 +291,20 @@ python -m bento_cookbook dashboard
 
 <div class="cols"><div>
 
-<div class="os">macOS · Linux</div>
-
-```bash
-export BENTO_WEBHOOK_SECRET_FILE=~/bento-scene-webhook-secret.txt
-python3 -m bento_cookbook relay --routes my-routes.yaml --dry-run
-```
-
-</div><div>
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
 $env:BENTO_WEBHOOK_SECRET_FILE = "$env:USERPROFILE\bento-scene-webhook-secret.txt"
 python -m bento_cookbook relay --routes my-routes.yaml --dry-run
+```
+
+</div><div>
+
+<div class="os">macOS · Linux</div>
+
+```bash
+export BENTO_WEBHOOK_SECRET_FILE=~/bento-scene-webhook-secret.txt
+python3 -m bento_cookbook relay --routes my-routes.yaml --dry-run
 ```
 
 </div></div>
@@ -332,16 +332,16 @@ route 1 -> line: ok
 
 **1 · LINE จำลอง**
 
-<div class="os">macOS · Linux</div>
-
-```bash
-python3 -m tests.fakes.fake_line --token any
-```
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
 python -m tests.fakes.fake_line --token any
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+python3 -m tests.fakes.fake_line --token any
 ```
 
 <div class="see"><b>ควรเห็น</b> <code>fake LINE on http://127.0.0.1:&lt;พอร์ต&gt;</code> จดเลขพอร์ตไว้ · ใช้ <code>cookbook-kit</code> ชุดล่าสุดจากโค้ช</div>
@@ -350,20 +350,20 @@ python -m tests.fakes.fake_line --token any
 
 **2 · relay** (ตั้ง `BENTO_WEBHOOK_SECRET_FILE` แบบหน้าก่อน)
 
-<div class="os">macOS · Linux</div>
-
-```bash
-export LINE_CHANNEL_TOKEN=any LINE_TO=test
-export LINE_API_BASE=http://127.0.0.1:<พอร์ต>
-python3 -m bento_cookbook relay --routes my-routes.yaml
-```
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
 $env:LINE_CHANNEL_TOKEN = 'any'; $env:LINE_TO = 'test'
 $env:LINE_API_BASE = 'http://127.0.0.1:<พอร์ต>'
 python -m bento_cookbook relay --routes my-routes.yaml
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+export LINE_CHANNEL_TOKEN=any LINE_TO=test
+export LINE_API_BASE=http://127.0.0.1:<พอร์ต>
+python3 -m bento_cookbook relay --routes my-routes.yaml
 ```
 
 
@@ -385,18 +385,18 @@ Datacenter alarm: crah2, priority medium. Check the AI result first
 
 <div class="credit">หน้าต่าง LINE จำลองจากการซ้อม</div>
 
-<div class="os">macOS · Linux</div>
-
-```bash
-export BENTO_SCENE_TOKEN_FILE=~/.config/bento-scene/token.txt
-python3 course/mvp4_ai_alarms.py
-```
-
 <div class="os win">Windows PowerShell</div>
 
 ```powershell
 $env:BENTO_SCENE_TOKEN_FILE = "$env:APPDATA\bento-scene\token.txt"
 python course\mvp4_ai_alarms.py
+```
+
+<div class="os">macOS · Linux</div>
+
+```bash
+export BENTO_SCENE_TOKEN_FILE=~/.config/bento-scene/token.txt
+python3 course/mvp4_ai_alarms.py
 ```
 
 </div><div>
