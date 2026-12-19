@@ -221,7 +221,7 @@ python3 local_agent.py --check
 
 </div></div>
 
-<div class="goal">ยังไม่มีโปรแกรม: <a href="https://www.python.org/downloads/">python.org/downloads</a> (Windows: <a href="v2-prep-ai.html#5">สไลด์เตรียมเครื่อง หน้า 5</a>) · <a href="https://ollama.com/download">ollama.com/download</a><br><b>ควรเห็น:</b> <code>model says:</code> ตามด้วยคำตอบสั้นๆ · โฟลเดอร์ <b>cookbook-kit</b> อยู่ใน <b>BENTO Documents</b> ที่ได้รับแจก</div>
+<div class="goal">ยังไม่มีโปรแกรม: <a href="https://www.python.org/downloads/">python.org/downloads</a> (Windows: <a href="v2-prep-ai.html#5">สไลด์เตรียมเครื่อง หน้า 5</a>) · <a href="https://ollama.com/download">ollama.com/download</a><br><b>ควรเห็น:</b> <code>model says:</code> ตามด้วยคำตอบสั้นๆ · โฟลเดอร์ <b>cookbook-kit</b> แตกจาก<a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/releases/download/cookbook-kit/cookbook-kit.zip">ไฟล์ดาวน์โหลด</a> (<a href="v2-prep-ai.html#4">วิธี</a>)</div>
 <div class="think">address already in use (Windows: <i>Only one usage…</i>): แอป Ollama เปิดอยู่ ปิดแอปก่อน แล้วรันหน้าต่างที่ 1 ใหม่ · ใช้ llama.cpp แทนได้ (<code>apps/local-ai-agent/README.md</code>)</div>
 
 

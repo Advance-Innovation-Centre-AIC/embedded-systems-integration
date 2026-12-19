@@ -243,7 +243,7 @@ AI: มีเตือน: เครื่องอัดไฮดรอลิ�
 
 <style scoped>section{font-size:23px} pre{font-size:.66em}</style>
 
-1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด › โทเคน**อ่าน** › **บันทึกลงไฟล์** นอกโฟลเดอร์ cookbook-kit (Windows พิมพ์ <code>%APPDATA%\bento-scene\token.txt</code> ลงช่องชื่อไฟล์ · Mac/Linux <code>~/.config/bento-scene/token.txt</code>) ใช้ต่อจาก MVP ก่อนได้)
+1. **Scene** › **ตั้งค่า** › **AI และ API** › **API ในเครื่อง** เปิด › โทเคน**อ่าน** › **บันทึกลงไฟล์** นอกโฟลเดอร์ cookbook-kit (Windows พิมพ์ <code>%APPDATA%\bento-scene\token.txt</code> ลงช่องชื่อไฟล์ · Mac/Linux <code>~/.config/bento-scene/token.txt</code>) ใช้ต่อจาก MVP ก่อนได้
 2. terminal ที่โฟลเดอร์ cookbook-kit · Scene ต้องเปิดระบบโรงงานอยู่ (ระบบอื่นจะหยุดด้วย `404`)
 
 <div class="os win">Windows PowerShell</div>
