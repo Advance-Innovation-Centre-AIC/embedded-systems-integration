@@ -195,10 +195,12 @@ span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
 
 ## เปิด PowerShell ในโฟลเดอร์ cookbook-kit
 
+<div class="play"><div style="font-size:.82em">
+
 1. โค้ชแจกโฟลเดอร์ **BENTO Documents** คัดลอกลงเครื่อง วางไว้ที่ใดก็ได้
 2. เปิด **PowerShell** (Windows) หรือ **Terminal** (macOS/Linux)
 3. พิมพ์ `cd ` (มีเว้นวรรค) แล้วลากโฟลเดอร์ `cookbook-kit` มาวาง กด Enter · PowerShell: ที่อยู่มีเว้นวรรคต้องอยู่ใน `"..."`
-4. เช็ก Python (ยังไม่มี: ดาวน์โหลดจาก [python.org/downloads](https://www.python.org/downloads/) · Windows ติ๊ก **Add python.exe to PATH** ตอนติดตั้ง)
+4. เช็ก Python · ยังไม่มี: [python.org/downloads](https://www.python.org/downloads/) · **Windows** (ภาพขวา): อย่ากดปุ่มใหญ่ **install manager** ให้กดลิงก์เล็กหลังคำว่า *standalone installer* · หน้าแรกของตัวติดตั้ง **ติ๊กเอง** ช่องล่างสุด **Add python.exe to PATH** ก่อนติดตั้ง (ไม่ได้ติ๊กมาให้)
 
 <div class="os win">Windows PowerShell</div>
 
@@ -216,6 +218,13 @@ python3 --version
 
 <div class="see"><b>ควรเห็น</b> <code>Python 3.</code> ตามด้วยเลขรุ่น · Windows: <code>Successfully installed truststore</code></div>
 <div class="tip">ข้อความไทยอาจมีช่องว่างแทรกระหว่างพยางค์ เป็นการแสดงผลของ Windows Terminal ข้อมูลไม่ผิด</div>
+
+</div><div>
+<div class="shot"><img src="img/v2/ai/prep_win_python_page.webp" alt="หน้า python.org/downloads บน Windows ปุ่มใหญ่ Download Python install manager และใต้ปุ่มมีลิงก์เล็ก Or get the standalone installer for Python"></div>
+<div class="credit">1 · กดลิงก์เล็กใต้ปุ่มเหลือง</div>
+<div class="shot" style="position:relative;display:table;margin:8px auto 0"><img src="img/v2/ai/prep_win_python_setup.webp" alt="หน้าต่างติดตั้ง Python ช่องล่างสุด Add python.exe to PATH ยังไม่ได้ติ๊ก"><span style="position:absolute;left:27.8%;top:89.4%;width:27%;height:5.6%;border:3px solid #d32f2f;border-radius:4px"></span></div>
+<div class="credit">2 · ติ๊กช่องในกรอบแดง</div>
+</div></div>
 
 ---
 
