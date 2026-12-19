@@ -16,8 +16,8 @@ h1{font-size:1.5rem;line-height:1.4}h2{margin-top:2.5rem;border-bottom:2px solid
 <body>
 <h1>ดึงค่าจาก TESAIoT CE ไปใช้ในแอปอื่น: หน้าเว็บ, React, Node-RED, n8n</h1>
 <p>หน้านี้คือคำสั่งทั้งหมดของวิดีโอ เรียงตามลำดับ กดปุ่มคัดลอกแล้ววางในเทอร์มินัลทีละช่อง</p>
-<p class="note">สิ่งที่ต้องมีก่อน: เครื่อง Linux (ทดสอบบน Debian 12) ที่ติดตั้ง TESAIoT CE 1.3.9 ไว้แล้ว และ BENTO Scene (ถังน้ำเล็ก) กำลังส่งค่า level และ pump เข้าอุปกรณ์ tiny-tank ทุกคำสั่งทำบนเครื่องเดียวกับ CE</p>
-<p class="note">วิดีโอถ่ายบน CE 1.3.8 ส่วนบน 1.3.9 ลองกับข้อมูลจริงแล้วเฉพาะ Node-RED ไฟล์ตัวอย่างหน้าเว็บ React และ n8n ไม่เปลี่ยน แต่ยังไม่ได้ลองซ้ำ ถ้ายังใช้ 1.3.8 ให้ทำช่องที่เขียนว่า เฉพาะ 1.3.8 ด้วย</p>
+<p class="note">สิ่งที่ต้องมีก่อน: เครื่อง Linux (ทดสอบบน Debian 12) ที่ติดตั้ง TESAIoT CE รุ่นล่าสุดไว้แล้ว และ BENTO Scene (ถังน้ำเล็ก) กำลังส่งค่า level และ pump เข้าอุปกรณ์ tiny-tank ทุกคำสั่งทำบนเครื่องเดียวกับ CE</p>
+<p class="note">วิดีโอถ่ายบน CE 1.3.9 ทุกส่วน ถ้าใช้รุ่นเก่ากว่านี้ ให้อัปเดตเป็นรุ่นล่าสุดก่อน</p>
 <ul>
 <li><a href="#s1">ก่อนเริ่ม: เตรียมเครื่อง (ไม่อยู่ในวิดีโอนี้ ถ้าทำตามวิดีโอติดตั้งครบแล้ว ช่องเหล่านี้รันซ้ำได้ไม่เสียหาย)</a></li>
 <li><a href="#s2">ส่วนที่ 1: คีย์อ่านอย่างเดียว</a></li>
@@ -27,13 +27,9 @@ h1{font-size:1.5rem;line-height:1.4}h2{margin-top:2.5rem;border-bottom:2px solid
 <li><a href="#s6">ส่วนที่ 5: n8n</a></li>
 </ul>
 <h2 id="s1">ก่อนเริ่ม: เตรียมเครื่อง (ไม่อยู่ในวิดีโอนี้ ถ้าทำตามวิดีโอติดตั้งครบแล้ว ช่องเหล่านี้รันซ้ำได้ไม่เสียหาย)</h2>
-<p class="note">CE ต้องมีแพ็กเกจ acl (1.3.9: make preflight หยุดถ้าไม่มี · 1.3.8: บริการ tesa-apisix จะ restart วน)</p>
+<p class="note">CE ต้องมีแพ็กเกจ acl (ไม่มี make preflight จะหยุด)</p>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>sudo apt-get install -y acl</code></pre></div>
 <p class="note">ตรวจก่อน: บรรทัด Summary ได้ 12 up, 0 down ให้ข้ามไปส่วนที่ 1</p>
-<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; make health</code></pre></div>
-<p class="note">เฉพาะ 1.3.8 (1.3.9 ให้สิทธิ์เอง ข้ามได้): ถ้า apisix ขึ้น DOWN ให้สิทธิ์ผู้ใช้ 636 แล้วเริ่มบริการใหม่ (อาจมีข้อความ ps: not found หลายบรรทัด ให้รอจนขึ้น gateway ready)</p>
-<div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; setfacl -m u:636:rw config/apisix/config.yaml &amp;&amp; setfacl -m u:636:r config/apisix/apisix.yaml &amp;&amp; docker compose restart apisix &amp;&amp; sleep 20 &amp;&amp; make init-apisix</code></pre></div>
-<p class="note">ตรวจอีกครั้ง: ต้องได้ 12 up, 0 down</p>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; make health</code></pre></div>
 <h2 id="s2">ส่วนที่ 1: คีย์อ่านอย่างเดียว</h2>
 <p class="note">บรรทัดแรกจะรอรหัส: เปิดไฟล์ ~/tesaiot-community-edition/.env บนเครื่องของคุณ คัดลอกค่าหลัง ADMIN_PASSWORD= มาวาง แล้วกด Enter (อย่าเปิดไฟล์นี้ตอนแชร์จอ)</p>
@@ -183,7 +179,7 @@ END_OF_FILE
 <p class="note">CE 1.3.9: ./run.sh start ครั้งแรกดาวน์โหลด Node-RED ต้องต่ออินเทอร์เน็ต (ลองกับข้อมูลจริงจาก CE 1.3.9 แล้ว)</p>
 <h2 id="s6">ส่วนที่ 5: n8n</h2>
 <p class="note">Node-RED รันค้างในเทอร์มินัล: กด Ctrl+C หรือเปิดเทอร์มินัลใหม่</p>
-<h3>n8n (ทำบน CE 1.3.8 · ไฟล์ตัวอย่างใน 1.3.9 ไม่เปลี่ยน ยังไม่ได้ลองซ้ำ · ใช้คีย์จากส่วนที่ 1)</h3>
+<h3>n8n (ใช้คีย์จากส่วนที่ 1)</h3>
 <h4>1) เปิด n8n</h4>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>cd ~/tesaiot-community-edition &amp;&amp; docker run -d --name n8n --network host -e N8N_LISTEN_ADDRESS=127.0.0.1 -e N8N_PERSONALIZATION_ENABLED=false -e N8N_DIAGNOSTICS_ENABLED=false -e GENERIC_TIMEZONE=Asia/Bangkok -e NODE_EXTRA_CA_CERTS=/certs/ca-bundle.pem -v "$PWD/config/tls/ca-bundle.pem:/certs/ca-bundle.pem:ro" -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n:3.6.5</code></pre></div>
 <div class="cmd"><button type="button">คัดลอก</button><pre><code>until docker logs n8n 2&gt;&amp;1 | grep -q "Editor is now"; do sleep 2; done; echo n8n ready</code></pre></div>
