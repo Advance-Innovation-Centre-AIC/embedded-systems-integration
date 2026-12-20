@@ -1,4 +1,4 @@
-SCENE_IP = ""  # ใส่ IP ของเครื่องที่รัน BENTO Scene
+SCENE_IP = ""  # ใส่ IP ของเครื่องที่รัน BENTO Scene  [ชุดเก่า ไม่ใช้อ้างอิง]
 BROKER = SCENE_IP
 BROKER_PORT = 1883
 PLC_HOST = SCENE_IP

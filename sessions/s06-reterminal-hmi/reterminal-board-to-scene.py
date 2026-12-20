@@ -1,4 +1,4 @@
-SCENE_IP = ""  # Emulator: ว่างไว้ แล้วจับคู่ BENTO IDE · บอร์ด: วาง 5 บรรทัด
+SCENE_IP = ""  # Emulator: ว่างไว้ แล้วจับคู่ BENTO IDE · บอร์ด: วาง 5 บรรทัด  [ชุดเก่า ไม่ใช้อ้างอิง]
 BROKER = SCENE_IP
 BROKER_PORT = 1883
 PLC_HOST = SCENE_IP
