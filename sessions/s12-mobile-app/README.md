@@ -1,5 +1,7 @@
 # คาบที่ 12 Mobile App ฝั่งผู้จัดการ: ค่าจริงจากหน้างานบนมือถือ และคำสั่งที่ปลอดภัย 1 คำสั่ง
 
+> **ชุดเก่า ไม่ใช้อ้างอิง** · ชุดปัจจุบันของคาบ 12: [สไลด์](../../slides/v2-s12.html) · [ใบงาน](../../worksheets/v2-s12.md)
+
 - **หลักสูตร:** Embedded Systems Integration
 - **คาบที่:** 12 จาก 15 ใช้เวลา 3 ชั่วโมง
 - **อุปกรณ์:** Mobile App, Eva Kit, reTerminal และ BENTO Scene บนโน้ตบุ๊ก ขั้นที่ใช้ Eva Kit ทำบนบอร์ดจริงด้วย Program to Device (บอร์ดมีปัญหา: ใช้ BENTO Emulator หรือโหมดทดลองแทนได้) ลงตัวอย่าง `hmi-elder-care-scene-basic` ได้ทั้งบน Eva Kit และบน reTerminal (reTerminal จับคู่ด้วย BENTO PIN) ส่วนขั้นที่ reTerminal รับค่าจาก Eva Kit โค้ชตั้งค่าแอปให้ มีภาพสำรอง

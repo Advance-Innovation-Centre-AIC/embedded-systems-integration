@@ -3,7 +3,7 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s04)"
+header: "ชุดเก่า ไม่ใช้อ้างอิง · [สไลด์ชุดปัจจุบัน](v2-s04.html) · [หน้าหลักคอร์ส](../index.html#s04)"
 title: "คาบที่ 4 Edge AI บน Eva Kit: Embedded Systems Integration"
 
 ---

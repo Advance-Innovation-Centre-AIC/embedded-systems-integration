@@ -1,4 +1,4 @@
-// app.js - Mobile App ฝั่งผู้จัดการ (แม่แบบคาบ 12 Embedded Systems Integration)
+// app.js - Mobile App ฝั่งผู้จัดการ (แม่แบบคาบ 12 Embedded Systems Integration)  [ชุดเก่า ไม่ใช้อ้างอิง]
 //
 // ทำอะไร  : ฟังค่าจากอุปกรณ์หน้างาน (Eva Kit) ทาง MQTT ผ่าน WebSocket แสดงบนมือถือ
 //           เตือนเมื่ออันตราย บอกเมื่อบอร์ดเงียบ และส่งคำสั่งที่ปลอดภัย 1 คำสั่ง (รับทราบ)

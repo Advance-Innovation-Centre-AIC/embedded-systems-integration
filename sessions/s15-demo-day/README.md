@@ -1,5 +1,7 @@
 # คาบที่ 15 Demo Day: สาธิต MVP และแก้โค้ดสดต่อหน้ากรรมการ
 
+> **ชุดเก่า ไม่ใช้อ้างอิง** · ชุดปัจจุบันของคาบ 15: [สไลด์](../../slides/v2-s15.html) · [ใบงาน](../../worksheets/v2-s15.md)
+
 - **หลักสูตร:** Embedded Systems Integration
 - **คาบที่:** 15 จาก 15 ใช้เวลา 3 ชั่วโมง
 - **อุปกรณ์:** Eva Kit, reTerminal, BENTO Scene บนโน้ตบุ๊ก และ Mobile App

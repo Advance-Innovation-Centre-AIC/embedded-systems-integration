@@ -1,4 +1,4 @@
-# s05_scene_tls_publish.py - Eva Kit ส่งค่าเข้า BENTO Scene ผ่านพอร์ต TLS
+# s05_scene_tls_publish.py - Eva Kit ส่งค่าเข้า BENTO Scene ผ่านพอร์ต TLS  [ชุดเก่า ไม่ใช้อ้างอิง]
 # คาบ 05 งานรวม ทาง A · Scene บนโน้ตบุ๊กของตัวเองเป็น server
 #
 # ใช้กับ : Eva Kit (เฟิร์มแวร์ BENTO สำหรับ Eva Kit (MicroPython))

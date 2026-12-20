@@ -3,7 +3,7 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s10)"
+header: "ชุดเก่า ไม่ใช้อ้างอิง · [สไลด์ชุดปัจจุบัน](v2-s10.html) · [หน้าหลักคอร์ส](../index.html#s10)"
 title: "คาบที่ 10 ภารกิจ Scene และ Smart HMI: Embedded Systems Integration"
 
 ---

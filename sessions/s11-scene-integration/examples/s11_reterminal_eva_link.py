@@ -1,4 +1,4 @@
-# s11_reterminal_eva_link.py - ให้จอ reTerminal เห็นค่าจาก Eva Kit (คาบ 11 กิจกรรม 3)
+# s11_reterminal_eva_link.py - ให้จอ reTerminal เห็นค่าจาก Eva Kit (คาบ 11 กิจกรรม 3)  [ชุดเก่า ไม่ใช้อ้างอิง]
 # วางในตัวอย่าง Scene ของสายคุณ ระดับพื้นฐานหรือกลาง (เช่น
 #   hmi-elder-care-scene-basic หรือ hmi-machine-control-scene-mid) บนบรรทัดว่าง
 #   เหนือ while True: ของลูปหลัก นอกบรรทัดเครื่องหมายของ HMI Studio

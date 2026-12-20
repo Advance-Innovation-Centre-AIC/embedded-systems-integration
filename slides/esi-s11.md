@@ -3,7 +3,7 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s11)"
+header: "ชุดเก่า ไม่ใช้อ้างอิง · [สไลด์ชุดปัจจุบัน](v2-s11.html) · [หน้าหลักคอร์ส](../index.html#s11)"
 title: "คาบที่ 11 เอา IoT App เข้า Scene: Embedded Systems Integration"
 
 ---

@@ -3,7 +3,7 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s08)"
+header: "ชุดเก่า ไม่ใช้อ้างอิง · [สไลด์ชุดปัจจุบัน](v2-s08.html) · [หน้าหลักคอร์ส](../index.html#s08)"
 title: "คาบที่ 8 งานรวมใหญ่ IoT App ตัวแรกของฉัน: Embedded Systems Integration"
 ---
 

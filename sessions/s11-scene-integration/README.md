@@ -1,5 +1,7 @@
 # คาบที่ 11 รวมทีมในสนาม: เอา IoT App ของฉันเข้า BENTO Scene จนได้ต้นแบบ v0
 
+> **ชุดเก่า ไม่ใช้อ้างอิง** · ชุดปัจจุบันของคาบ 11: [สไลด์](../../slides/v2-s11.html) · [ใบงาน](../../worksheets/v2-s11.md)
+
 - **หลักสูตร:** Embedded Systems Integration
 - **คาบที่:** 11 จาก 15 ใช้เวลา 3 ชั่วโมง
 - **อุปกรณ์:** Eva Kit, reTerminal และ BENTO Scene บนโน้ตบุ๊ก กิจกรรม 1 ทำบน BENTO Emulator ต่อ Scene บนเครื่องเดียวกัน กิจกรรมอื่นลงบอร์ดของตัวเองด้วย Program to Device ส่วนขั้นที่ต่อ Scene และรับค่า Eva Kit บน reTerminal จริงเป็นโค้ชสาธิต (บอร์ดมีปัญหา: Run on Emulator ได้ทุกขั้น ส่วนการรับค่า Eva Kit บน reTerminal จริงโค้ชสาธิตเท่านั้น ไม่มีภาพสำรอง)

@@ -1,5 +1,7 @@
 # คาบที่ 7 สายสนาม: reTerminal คุยกับ PLC ด้วย Modbus TCP และรับค่าจาก Eva Kit ทาง MQTT บน broker.bentoedge.com
 
+> **ชุดเก่า ไม่ใช้อ้างอิง** · ชุดปัจจุบันของคาบ 7: [สไลด์](../../slides/v2-s07.html) · [ใบงาน](../../worksheets/v2-s07.md)
+
 - **หลักสูตร:** Embedded Systems Integration
 - **คาบที่:** 7 จาก 15 ใช้เวลา 3 ชั่วโมง
 - **อุปกรณ์:** BENTO IDE บนโน้ตบุ๊กกับ Eva Kit และ reTerminal ของตัวเอง (บอร์ดมีปัญหา: Run on Emulator) Eva Kit ใช้ในกิจกรรม 3 และ 4 ตัวอย่าง Modbus ไม่มีบน Eva Kit และใช้โบรกเกอร์ห้องเรียน `broker.bentoedge.com` (ต้องมีบัญชีของตัวเอง ดู [ค่าที่ต้องใช้](../../tracks/CLASS_BROKER_th.md) ข้อ 0)

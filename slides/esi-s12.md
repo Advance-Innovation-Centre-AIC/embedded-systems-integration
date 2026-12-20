@@ -3,7 +3,7 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s12)"
+header: "ชุดเก่า ไม่ใช้อ้างอิง · [สไลด์ชุดปัจจุบัน](v2-s12.html) · [หน้าหลักคอร์ส](../index.html#s12)"
 title: "คาบที่ 12 Mobile App ฝั่งผู้จัดการ: Embedded Systems Integration"
 ---
 

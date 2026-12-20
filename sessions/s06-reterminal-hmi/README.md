@@ -1,5 +1,7 @@
 # คาบที่ 6 จอหน้างานบน reTerminal: Smart HMI และ HMI Studio
 
+> **ชุดเก่า ไม่ใช้อ้างอิง** · ชุดปัจจุบันของคาบ 6: [สไลด์](../../slides/v2-s06.html) · [ใบงาน](../../worksheets/v2-s06.md)
+
 - **หลักสูตร:** Embedded Systems Integration
 - **คาบที่:** 6 จาก 15 ใช้เวลา 3 ชั่วโมง
 - **อุปกรณ์:** BENTO IDE บนโน้ตบุ๊กกับ reTerminal ของตัวเอง (บอร์ดมีปัญหา: Run on Emulator), Eva Kit ใช้เฉพาะลองเล่น LVGL ขั้น 5 และความสามารถเพิ่มเติม

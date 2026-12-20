@@ -1,5 +1,7 @@
 # คาบที่ 5 Eva Kit ส่งข้อมูลออกเน็ต: Wi-Fi, MQTT และ MQTTs
 
+> **ชุดเก่า ไม่ใช้อ้างอิง** · ชุดปัจจุบันของคาบ 5: [สไลด์](../../slides/v2-s05.html) · [ใบงาน](../../worksheets/v2-s05.md)
+
 - **หลักสูตร:** Embedded Systems Integration
 - **คาบที่:** 5 จาก 15 ใช้เวลา 3 ชั่วโมง
 - **อุปกรณ์:** Eva Kit, BENTO IDE กับ BENTO Emulator บนโน้ตบุ๊ก, โบรกเกอร์ห้องเรียน `broker.bentoedge.com` (บัญชีของตัวเองจาก `/me`) และ BENTO Scene บนโน้ตบุ๊ก (งานรวม)

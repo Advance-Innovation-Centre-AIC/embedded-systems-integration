@@ -3,7 +3,7 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s06)"
+header: "ชุดเก่า ไม่ใช้อ้างอิง · [สไลด์ชุดปัจจุบัน](v2-s06.html) · [หน้าหลักคอร์ส](../index.html#s06)"
 title: "คาบที่ 6 จอหน้างาน reTerminal และ HMI Studio: Embedded Systems Integration"
 ---
 

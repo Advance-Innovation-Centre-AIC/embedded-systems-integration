@@ -1,4 +1,4 @@
-# s04_confidence_gate.py - ประตูความมั่นใจ: AI ในบอร์ดตอบได้สามแบบ ใช่ / ไม่แน่ใจ / ไม่ใช่
+# s04_confidence_gate.py - ประตูความมั่นใจ: AI ในบอร์ดตอบได้สามแบบ ใช่ / ไม่แน่ใจ / ไม่ใช่  [ชุดเก่า ไม่ใช้อ้างอิง]
 # คาบ 04 · กิจกรรม 3 และงานรวม · Embedded Systems Integration
 #
 # ใช้กับ    : Eva Kit (บน BENTO Emulator ใช้โมเดลจำลองของ BENTO Emulator)

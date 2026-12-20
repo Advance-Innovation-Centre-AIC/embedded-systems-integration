@@ -3,7 +3,7 @@ marp: true
 theme: default
 paginate: true
 transition: fade
-header: "[หน้าหลักคอร์ส](../index.html#s14)"
+header: "ชุดเก่า ไม่ใช้อ้างอิง · [สไลด์ชุดปัจจุบัน](v2-s14.html) · [หน้าหลักคอร์ส](../index.html#s14)"
 title: "คาบที่ 14 ทำให้เสถียรและปลอดภัย แล้วซ้อมสาธิต: Embedded Systems Integration"
 ---
 

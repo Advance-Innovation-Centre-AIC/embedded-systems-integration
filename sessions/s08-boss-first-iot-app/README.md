@@ -1,5 +1,7 @@
 # คาบที่ 8 งานรวมใหญ่ปิดช่วงที่ 1: IoT App ตัวแรกของฉัน (Eva Kit กับ reTerminal)
 
+> **ชุดเก่า ไม่ใช้อ้างอิง** · ชุดปัจจุบันของคาบ 8: [สไลด์](../../slides/v2-s08.html) · [ใบงาน](../../worksheets/v2-s08.md)
+
 - **หลักสูตร:** Embedded Systems Integration
 - **คาบที่:** 8 จาก 15 ใช้เวลา 3 ชั่วโมง
 - **อุปกรณ์:** Eva Kit, BENTO IDE กับ HMI Studio และ BENTO Emulator บนโน้ตบุ๊ก, โบรกเกอร์ห้องเรียน `broker.bentoedge.com` และ reTerminal ของผู้เรียนเอง (ได้มาตั้งแต่คาบ 2) มีภาพสำรองให้ดู ถ้าบอร์ดไม่พร้อมทุกขั้นของ reTerminal ทำบน Emulator ได้

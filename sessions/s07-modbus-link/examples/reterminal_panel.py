@@ -1,4 +1,4 @@
-# reterminal_panel.py - จอหน้างาน: reTerminal ฟังค่าจาก Eva Kit แล้วบอกคนหน้างาน
+# reterminal_panel.py - จอหน้างาน: reTerminal ฟังค่าจาก Eva Kit แล้วบอกคนหน้างาน  [ชุดเก่า ไม่ใช้อ้างอิง]
 # คาบ 07 (ใช้ต่อในคาบ 08) · คู่กับ eva_field_node.py บน Eva Kit
 #
 # ใช้กับ : reTerminal (จอ 853x480 เต็มจอ) และ BENTO Emulator

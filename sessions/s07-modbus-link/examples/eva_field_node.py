@@ -1,4 +1,4 @@
-# eva_field_node.py - อุปกรณ์ภาคสนาม: Eva Kit วัดค่าแล้วส่งให้จอหน้างาน
+# eva_field_node.py - อุปกรณ์ภาคสนาม: Eva Kit วัดค่าแล้วส่งให้จอหน้างาน  [ชุดเก่า ไม่ใช้อ้างอิง]
 # คาบ 07 (ใช้ต่อในคาบ 08) · คู่กับ reterminal_panel.py บน reTerminal
 #
 # ใช้กับ : Eva Kit (เฟิร์มแวร์ BENTO สำหรับ Eva Kit (MicroPython))
