@@ -960,7 +960,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 <img src="../../slides/img/steps9/s02/own-card.webp" alt="การ์ดของชิ้นแสดงปุ่มหมุน 49 และเอียง -40.3" width="460">
 
-*ภาพขั้น 14–25 จาก BENTO Scene 0.7.5 · การ์ดจาก BENTO Scene 0.9.0 กับ BENTO Emulator*
+*ภาพขั้น 14–23 จาก BENTO Scene 0.9.0 · ขั้น 24–25 จาก 0.7.5 · การ์ดจาก BENTO Scene 0.9.0 กับ BENTO Emulator*
 
 จากนั้นทำหัวข้อ **ให้ Emulator ส่งค่าเข้า Scene** ด้านล่าง · ไม่ต้องแก้ `PREFIX` ในโค้ด IDE เติมค่าของ Scene ให้ตอนกด Run (ขึ้นต้นด้วย `mine/dev/ide-…`)
 

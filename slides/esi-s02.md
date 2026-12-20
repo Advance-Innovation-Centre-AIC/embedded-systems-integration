@@ -2006,7 +2006,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 <div class="play" style="display:block"><div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ช่อง ค่าของชิ้นนี้ ไม่มี ปุ่มหมุน = Scene รุ่นเก่า ให้อัปเดตเป็น 0.9.0 ก่อน</div></div>
-<div class="credit">ภาพข้อ 13 จาก Scene 0.7.4 ข้อ 14–15 จาก 0.7.5</div>
+<div class="credit">ภาพข้อ 13 จาก Scene 0.7.4 ข้อ 14–15 จาก 0.9.0</div>
 
 ---
 
@@ -2027,7 +2027,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ข้อความ เชื่อมแล้ว: mine/eva1/state</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.5</div>
+<div class="credit">ภาพจาก BENTO Scene 0.9.0</div>
 
 ---
 
@@ -2048,7 +2048,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ช่อง ค่าของชิ้นนี้ เป็น เอียง (องศา) และหัวข้อเป็น eva1/state</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.5</div>
+<div class="credit">ภาพจาก BENTO Scene 0.9.0</div>
 
 ---
 
@@ -2069,7 +2069,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> แผงขวามีอุปกรณ์ที่ผูก 2 แถว คือ ปุ่มหมุน และ เอียง</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.5</div>
+<div class="credit">ภาพข้อ 22–23 จาก BENTO Scene 0.9.0 ข้อ 24 จาก 0.7.5</div>
 
 ---
 
