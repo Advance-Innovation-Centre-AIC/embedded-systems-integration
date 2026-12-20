@@ -195,7 +195,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 
 <div class="tip">ถ้าใช้เครื่องมือ AI ช่วยอ่าน: ก่อนไปคาบ 2 เล่าภาพใหญ่ให้เพื่อนฟังได้ด้วยคำของตัวเอง โดยไม่เปิดโน้ต</div>
 
-<div class="no">ขั้นติดตั้ง Scene: <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s09-scene-user/README.md">ใบงานคาบ 9 กิจกรรม 1</a> (ตัวติดตั้งรับจากโค้ชใน Creative & Sharing Space) · ติดตั้งไม่ทันก็เริ่มได้ ภาพทุกภาพคือสิ่งที่ควรเห็น และงานรวมทำได้โดยไม่มี Scene · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
+<div class="no">ขั้นติดตั้ง Scene: <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/guides/install-bento-scene.md">ติดตั้ง BENTO Scene</a> (ตัวติดตั้งรับจากโค้ชใน Creative & Sharing Space) · ติดตั้งไม่ทันก็เริ่มได้ ภาพทุกภาพคือสิ่งที่ควรเห็น และงานรวมทำได้โดยไม่มี Scene · ติดแล้วไม่อยากถามหน้าห้อง ส่งข้อความหาโค้ชได้เลย</div>
 
 ---
 

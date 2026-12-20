@@ -35,7 +35,7 @@
 
    reTerminal: ชื่อ `bento-rt-board` ติ๊ก `esi/rt1/state` ขั้นใน BENTO IDE ของ reTerminal (รวม Program to Device) ยังไม่ได้ลอง ตอนลองส่งโปรแกรมทาง SSH
 
-   ทำตามภาพทีละคลิกที่ [ใบงานคาบ 10](../sessions/s10-scene-missions/README.md#real-board)
+   ภาพการจับคู่ทีละคลิกอยู่ในสไลด์คาบ 6: [reTerminal](../slides/v2-s06.html#19) (หน้า 19–22) · [Eva Kit](../slides/v2-s06.html#23) (หน้า 23–25)
 
    <img src="../slides/img/course/s01-pair-scene.webp" alt="หน้าต่างจับคู่ BENTO IDE ของ Scene เลข 1 รหัส 9 ตัวกับเวลาที่ใช้ได้อีก เลข 2 คิวอาร์ เลข 3 รายการที่อยู่สำหรับคัดลอก แถวล่างสุดคือ IDE บนเครื่องนี้" width="420">
    <img src="../slides/img/course/s01-pair-ide.webp" alt="การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว เลข 1 ปุ่มตรวจการเชื่อมต่อ เลข 2 ชื่อ Scene ที่จับคู่และ PREFIX เลข 3 ปุ่มเปิดใน Scene" width="300">

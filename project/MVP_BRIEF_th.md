@@ -65,19 +65,18 @@
 - `aiot-s12-04-heartbeat-and-alert`
 - `aiot-s12-05-hmi-survives-offline`
 - `aiot-s11-07-real-reading-over-tls`
-- `sessions/s05-mqtt-mqtts/examples/s05_scene_tls_publish.py`
 
 ## 3. ปฏิทิน 7 คาบ
 
-| คาบ | สิ่งที่ต้องเสร็จก่อนจบคาบ | DT |
-|---|---|---|
-| 9 | เลือกสาย (เปลี่ยนได้จนจบคาบนี้) · จับคู่บอร์ดกับ Scene · รันจอพื้นฐานของสายบน reTerminal | Empathize รอบ 2 |
-| 10 | ผ่านภารกิจของสาย 1 ภารกิจ · ปรับจอ Smart HMI ให้เป็นของผู้ใช้เรา | |
-| 11 | **ต้นแบบ v0:** Eva ส่งค่าจริงเข้า Scene ด้วย PREFIX ของสาย จอ reTerminal เห็นค่านั้น | Prototype |
-| 12 | Mobile App เห็นค่าและส่งคำสั่งกลับได้ | |
-| 13 | ครบระดับ 1 · ให้ผู้ใช้ลอง 1 คน · แก้ 1 จุดจากผลทดสอบ | Test |
-| 14 | ระดับ 2 (เสถียรและปลอดภัย) · ซ้อมสาธิตพร้อมซ้อมเหตุขัดข้อง · อัดคลิปสำรอง | |
-| 15 | **Demo Day** | |
+| คาบ | เรื่องของคาบ | สไลด์ | ใบงาน |
+|---|---|---|---|
+| 9 | Modbus TCP บน reTerminal: PLC เครื่องอัดและภารกิจล็อกนิรภัย | [v2-s09](../slides/v2-s09.html) | [v2-s09](../worksheets/v2-s09.md) |
+| 10 | ส่งมอบส่วนเครื่องจักร: 4 ข้อที่เจ้าของเซ็นรับได้ | [v2-s10](../slides/v2-s10.html) | [v2-s10](../worksheets/v2-s10.md) |
+| 11 | ศูนย์ข้อมูล: พัดลมแอร์หยุดตอนตีสอง | [v2-s11](../slides/v2-s11.html) | [v2-s11](../worksheets/v2-s11.md) |
+| 12 | ศูนย์ข้อมูล: AI ปลุกเวรได้ แต่ไม่ได้ตัดสิน | [v2-s12](../slides/v2-s12.html) | [v2-s12](../worksheets/v2-s12.md) |
+| 13 | ศูนย์ข้อมูล: ส่งงาน MVP 4 | [v2-s13](../slides/v2-s13.html) | [v2-s13](../worksheets/v2-s13.md) |
+| 14 | ไซต์ของฉัน: ปิดงานให้พร้อมสาธิต | [v2-s14](../slides/v2-s14.html) | [v2-s14](../worksheets/v2-s14.md) |
+| 15 | Demo Day: ไซต์ของฉัน | [v2-s15](../slides/v2-s15.html) | [v2-s15](../worksheets/v2-s15.md) |
 
 ## 4. หลักฐาน Design Thinking (ต้องส่งครบ)
 
@@ -190,8 +189,6 @@
 ## แหล่งอ้างอิง
 
 - แผนที่สายอุตสาหกรรม: [tracks/README_th.md](../tracks/README_th.md)
-- ตรวจจอตามมาตรฐาน 13 ข้อ: [คาบ 10](../sessions/s10-scene-missions/README.md) กิจกรรม 3
-- ชื่อ ตัวตน และ client id ของบอร์ดที่จับคู่: [คาบ 11](../sessions/s11-scene-integration/README.md) ตาราง 4.0
-- Mobile App และคำสั่งที่รอคำตอบ: [คาบ 12](../sessions/s12-mobile-app/README.md)
-- เฝ้าระวัง รับมือเหตุ และแผงความปลอดภัยของ Scene: [คาบ 14](../sessions/s14-hardening/README.md)
+- จับคู่บอร์ดกับ Scene: [สไลด์คาบ 6](../slides/v2-s06.html#19)
+- หน้าผู้จัดการ ขนาดจอมือถือ: [สไลด์คาบ 14](../slides/v2-s14.html#21)
 - BENTO IDE: <https://ide.bentoedge.com/> (ใช้ BENTO Emulator จากเมนูของ IDE เมื่อไม่มีบอร์ด)
