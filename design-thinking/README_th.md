@@ -4,10 +4,10 @@
 
 | ขั้น | ทำในคาบ | ใบงาน | ได้อะไรออกมา |
 |---|---|---|---|
-| 1 Empathize | 2 (และทวนในคาบ 9) | [dt-1-empathize_th.md](dt-1-empathize_th.md) | บันทึกสัมภาษณ์ + แผนที่ความรู้สึก |
+| 1 Empathize | 2 (นำมาใช้ในคาบ 14) | [dt-1-empathize_th.md](dt-1-empathize_th.md) | บันทึกสัมภาษณ์ + แผนที่ความรู้สึก |
 | 2 Define | 5 | [dt-2-define_th.md](dt-2-define_th.md) | ประโยคโจทย์ (POV) + คำถาม "เราจะ…ได้อย่างไร" |
 | 3 Ideate | 8 | [dt-3-ideate_th.md](dt-3-ideate_th.md) | 8 ไอเดีย → เลือก 1 |
-| 4 Prototype | 11 | [dt-4-prototype_th.md](dt-4-prototype_th.md) | ต้นแบบ v0 ที่ต่อครบ 4 ชิ้น |
-| 5 Test | 13 | [dt-5-test_th.md](dt-5-test_th.md) | ผลทดสอบกับผู้ใช้ + สิ่งที่จะแก้ |
+| 4 Prototype | 14 | [dt-4-prototype_th.md](dt-4-prototype_th.md) | ต้นแบบ v0 ที่ต่อครบ 4 ชิ้น |
+| 5 Test | ก่อน Demo Day (ไม่บังคับ) | [dt-5-test_th.md](dt-5-test_th.md) | ผลทดสอบกับผู้ใช้ + สิ่งที่จะแก้ |
 
-เก็บใบงานทั้ง 5 ไว้ในโฟลเดอร์ของตัวเอง ใช้เป็นหลักฐานใน Demo Day
+เก็บใบงานทั้ง 5 ไว้ในโฟลเดอร์ของตัวเอง เป็นบันทึกของตัวเอง ไม่มีคะแนนแยกในเกณฑ์ Demo Day
