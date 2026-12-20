@@ -1,12 +1,12 @@
-# แผนที่สายอุตสาหกรรม (Industry Tracks)
+# แผนที่อุตสาหกรรมสำหรับต่อยอด
 
-ช่วงที่ 2 ของคอร์ส (คาบ 9–15) ทุกคนเลือก **สายอุตสาหกรรม 1 สาย** แล้วสร้าง MVP ของสายนั้น ไม่ต้องกังวลว่าจะเลือกผิด ให้เริ่มจากหน้างานที่เราอยากรู้จักจริง ๆ ส่วนเรื่องว่าใช้ตัวอย่างไหนบนบอร์ดไหน ตารางข้างล่างช่วยบอกไว้แล้ว
+งานในคอร์สคือไซต์ของทีมตาม [โจทย์ MVP](../project/MVP_BRIEF_th.md) หน้านี้ใช้เมื่ออยากทำหน้างานอื่นต่อ ให้เริ่มจากหน้างานที่เราอยากรู้จักจริง ๆ ส่วนเรื่องว่าใช้ตัวอย่างไหนบนบอร์ดไหน ตารางข้างล่างช่วยบอกไว้แล้ว
 
 หน้านี้บอกว่าแต่ละสายใช้ชุดระบบ (pack) ไหนใน BENTO Scene ใช้ตัวอย่าง Smart HMI ตัวไหนบนบอร์ดไหน มี Edge AI และ Modbus ให้ใช้ไหม และมีหลุมอะไรที่ต้องเลี่ยง
 
 > ทุก id เป็นลิงก์ กดแล้ว BENTO IDE ขึ้นหน้าต่างตัวอย่าง ให้กด **Open in Python** (บางตัวค้นในช่องค้นหาไม่เจอ แต่เปิดผ่านลิงก์ได้เสมอ)
 
-## 1. เลือกสายอย่างไร
+## 1. เริ่มดูจากสายไหน
 
 | ถ้าอยากทำงานเป็น… | สายที่เหมาะ |
 |---|---|
@@ -15,25 +15,18 @@
 | วิศวกรอุปกรณ์การแพทย์, HealthTech, ระบบดูแลผู้สูงอายุ | [สาย 3 · ดูแลผู้สูงอายุและสุขภาพ](#สาย-3--ดูแลผู้สูงอายุและสุขภาพ) |
 | วิศวกรอาคาร, พลังงาน, Smart City, ผู้ดูแลศูนย์ข้อมูล | [สาย 4 · อาคาร พลังงาน เมือง สิ่งแวดล้อม ศูนย์ข้อมูล](#สาย-4--อาคาร-พลังงาน-เมือง-สิ่งแวดล้อม-ศูนย์ข้อมูล) |
 | วิศวกรระบบคลังสินค้า, ระบบรักษาความปลอดภัย, ระบบหน้าร้านและตู้สั่งงาน | [สาย 5 · โลจิสติกส์ ความปลอดภัย หน้าร้าน ปั๊มน้ำมัน](#สาย-5--โลจิสติกส์-ความปลอดภัย-หน้าร้าน-ปั๊มน้ำมัน) |
-| ยังไม่แน่ใจ หรืออยากได้หน้างานอื่น | ดู [ชุดระบบอื่น](#6-ชุดระบบอื่น-other-packs) แล้วคุยกับโค้ช |
-
-**กติกาการเลือก**
-
-- ยังไม่แน่ใจเรื่องอาชีพก็ไม่เป็นไร ให้เลือกหน้างานที่ **อยากคุยกับคนทำงานจริง** มากที่สุด เพราะ Design Thinking ต้องไปฟังคนหน้างาน
-- **เปลี่ยนสายได้จนจบคาบ 9** หลังจากนั้นอยู่สายเดิม เพราะคาบ 10–11 ต้องทำภารกิจและต่อ IoT App ของตัวเองเข้าชุดระบบนั้น
-- นั่งรวมเป็น "กลุ่มสาย" กับเพื่อนสายเดียวกันได้ แต่ MVP และการอธิบายเป็นงานรายคน คนสายเดียวกันต้องแก้ปัญหาคนละเรื่อง เพราะวันสาธิตแต่ละคนต้องอธิบายงานของตัวเองได้ทุกชิ้น
-- ทุกสายใช้อุปกรณ์ 4 ชิ้นเหมือนกัน: <span>BENTO Scene บนโน้ตบุ๊ก</span> เป็นหน้างานจำลอง, <span>reTerminal</span> เป็นจอ HMI / gateway, <span>Eva Kit</span> เป็นอุปกรณ์หน้างาน และ <span>หน้าผู้จัดการ</span> บนแล็ปท็อปเป็นฝั่งผู้จัดการ (อ่านอย่างเดียว)
+| ยังไม่แน่ใจ หรืออยากได้หน้างานอื่น | ดู [ชุดระบบอื่น](#6-ชุดระบบอื่น-other-packs) |
 
 ## 2. วิธีอ่านตาราง
 
 - **PREFIX** คือคำนำหน้าของ topic ของชุดระบบ เช่น `industry/` บรรทัด `PREFIX = "industry/"` ที่หัวโปรแกรม Smart HMI ต้องตรงกับชุดระบบที่เปิดใน Scene
 - **id เต็ม** ของ Smart HMI ที่ต่อ Scene คือ `hmi-<ชื่อ>-scene-basic` / `-mid` / `-pro` เช่น [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic)
-- คอลัมน์ **Eva**: "ได้" คือเปิดบน Eva Kit ได้ "ไม่ได้" คือ IDE ไม่ให้เปิดบน Eva Kit ให้ใช้บน reTerminal แทน
+- คอลัมน์ **Eva**: "ได้" คือรายการตัวอย่างของ Eva Kit ใน BENTO IDE แสดงตัวนี้ "ไม่ได้" คือไม่แสดง ให้ใช้บน reTerminal แทน
 - คอลัมน์ **reT**: "ได้" คือรันบน reTerminal ได้ (ทุกแถวของ Scene ระบุว่ารองรับ reTerminal 853x480) แถว Edge AI (`hmi-ai-*`) ไม่มีบน reTerminal
 - แถวระดับ "reTerminal" ทำมาสำหรับ reTerminal อย่างเดียว คอลัมน์ Eva จึงเขียนว่า "เฉพาะ reTerminal"
-- คำว่า **"มีปัญหา"** ในตาราง คือมีปัญหาที่รู้แล้วในรุ่นนี้ อย่าใช้เป็นกิจกรรมบังคับ ให้ใช้ทางเลือกที่บอกไว้แทน
+- คำว่า **"มีปัญหา"** ในตาราง คือมีปัญหาที่รู้แล้วในรุ่นนี้ ให้ใช้ทางเลือกที่บอกไว้แทน
 - **คอร์สนี้ให้ reTerminal เป็นผู้อ่าน PLC ทาง Modbus TCP** ต้องต่อพอร์ต Modbus ที่แผงต่อบอร์ดของ Scene แสดง (บรรทัด `PLC_PORT` ในกล่อง 5 บรรทัด เช่น 5020 ไม่ใช่ 502) และทั้งสองบอร์ดเป็น server ไม่ได้ (Eva Kit ก็มี `modbus` แบบผู้ถาม แต่คอร์สนี้ให้ reTerminal อ่าน)
-- Edge AI แทบทุกแถว **ทดสอบใน Emulator เท่านั้น ยังไม่ได้ทดสอบบนบอร์ดจริง** (เขียนไว้ที่หัวไฟล์) ให้ถือว่า "ต้องลองบนบอร์ดก่อนใช้ใน MVP"
+- Edge AI แทบทุกแถว **ทดสอบใน Emulator เท่านั้น ยังไม่ได้ทดสอบบนบอร์ดจริง** (เขียนไว้ที่หัวไฟล์) ให้ถือว่า "ต้องลองบนบอร์ดก่อนใช้จริง"
 
 > **ก่อนใช้ Modbus กับ reTerminal:** บน Scene ที่ติดตั้งใหม่ เซิร์ฟเวอร์ Modbus ของแต่ละระบบปิดอยู่ และแผงรีจิสเตอร์ PLC ว่าง
 > เปิดที่ **ตั้งค่า** › **การเชื่อมต่อ** › **ความปลอดภัย** › เลื่อนลงถึง **การเข้าถึง Modbus** › ช่อง **ระบบ** เลือกระบบของเรา › เปิดสวิตช์ **เปิดเซิร์ฟเวอร์ Modbus ของระบบนี้** › ช่อง **เพิ่มที่อยู่** ใส่ IP ของ reTerminal → **เพิ่ม** → ใส่รหัสลับของเจ้าของ → **ยืนยัน** › กด ✕
@@ -48,8 +41,8 @@
 
 | ชุดระบบ (PREFIX) | ระดับ | id | Eva | reT | หมายเหตุ |
 |---|---|---|---|---|---|
-| สายบรรจุขวด PET (`industry/`) | พื้นฐาน | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) | ตัวกรองบอร์ด Eva ไม่แสดงตัวนี้ ใช้ Dev Kit หรือ reTerminal | ได้ | MQTT อย่างเดียว เริ่มที่นี่ |
-| | กลาง | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | ไม่ได้ | ได้ (มีปัญหา) | ไม่ส่งอะไรเลยจนกว่าทุก topic จะมาครบ (รวม `industry/ai/last`) |
+| สายบรรจุขวด PET (`industry/`) | พื้นฐาน | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) | ได้ | ได้ | MQTT อย่างเดียว เริ่มที่นี่ |
+| | กลาง | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | ไม่ได้ | ได้ | สถานะปกติส่งเมื่อได้ค่า 4 หัวข้อหลักครบ (ไม่รอ AI) เตือนส่งได้ทันที |
 | | ขั้นสูง | [`hmi-industry-scene-pro`](https://ide.bentoedge.com/?example=hmi-industry-scene-pro) | ไม่ได้ | ได้ | Modbus, จอห้องควบคุม ISA-101 |
 | | reTerminal | [`hmi-industry-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal) | เฉพาะ reTerminal | ได้ | Modbus, จอ 3 ระดับ เต็มจอ 853x480 |
 | ส่วนเครื่องจักร (`machine_control/`) | พื้นฐาน | [`hmi-machine-control-scene-basic`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-basic) | ได้ | ได้ | จอเครื่องอัด |
@@ -57,16 +50,15 @@
 | | ขั้นสูง | [`hmi-machine-control-scene-pro`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-pro) | ไม่ได้ | ได้ | Modbus |
 | ห้องเครื่องมือช่าง (`power_tools/`) | พื้นฐาน / กลาง / ขั้นสูง | [`hmi-power-tools-scene-basic`](https://ide.bentoedge.com/?example=hmi-power-tools-scene-basic) · `-mid` · `-pro` | ได้ | ได้ | ทุกระดับใช้บน Eva ได้ |
 
-- **Smart HMI อื่นของสายนี้:** [`hmi-industry-predictive`](https://ide.bentoedge.com/?example=hmi-industry-predictive), [`hmi-machine-control-cnc`](https://ide.bentoedge.com/?example=hmi-machine-control-cnc) (Eva ได้), [`hmi-industry-line`](https://ide.bentoedge.com/?example=hmi-industry-line), [`hmi-industry-automation`](https://ide.bentoedge.com/?example=hmi-industry-automation), [`hmi-industry-oee`](https://ide.bentoedge.com/?example=hmi-industry-oee), [`hmi-machine-control-press`](https://ide.bentoedge.com/?example=hmi-machine-control-press) (ใช้ Modbus · คอร์สนี้รันบน reTerminal)
+- **Smart HMI อื่นของสายนี้:** [`hmi-industry-predictive`](https://ide.bentoedge.com/?example=hmi-industry-predictive), [`hmi-machine-control-cnc`](https://ide.bentoedge.com/?example=hmi-machine-control-cnc) (Eva ได้), [`hmi-industry-line`](https://ide.bentoedge.com/?example=hmi-industry-line), [`hmi-industry-automation`](https://ide.bentoedge.com/?example=hmi-industry-automation) (Eva ไม่ได้), [`hmi-industry-oee`](https://ide.bentoedge.com/?example=hmi-industry-oee), [`hmi-machine-control-press`](https://ide.bentoedge.com/?example=hmi-machine-control-press) (ใช้ Modbus · คอร์สนี้รันบน reTerminal)
 - **Edge AI บน Eva:** [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) ใช้โมเดล Anomalous Vibration จาก Local Edge AI Store (https://edgeai-store.tesaiot.dev) ต้องติดตั้งลงบอร์ดก่อน (PREFIX `industry/`)
   - ถ้าจะใช้กฎธรรมดาแทน: [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor&board=ifx.psoc_edge_e84.eval_epc2), [`aiot-s07-02-fft64-two-tones`](https://ide.bentoedge.com/?example=aiot-s07-02-fft64-two-tones)
 - **Modbus บน reTerminal:** มี ใช้ได้กับ [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid), [`hmi-machine-control-scene-pro`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-pro), [`hmi-industry-scene-pro`](https://ide.bentoedge.com/?example=hmi-industry-scene-pro), [`hmi-industry-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-industry-3level-reterminal)
   - ฝึกพื้นฐานก่อนด้วย [`modbus-motor-faceplate`](https://ide.bentoedge.com/?example=modbus-motor-faceplate), [`modbus-line-overview`](https://ide.bentoedge.com/?example=modbus-line-overview), [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser)
 - **หลุมที่ต้องเลี่ยง:**
-  - [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) เงียบจนกว่าทุก topic จะมา ให้ใช้ [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) หรือ [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) (ภารกิจ "ม่านแสงถูกบัง เครื่องอัดต้องหยุด") แทน
   - **ปุ่มหยุดฉุกเฉินต้องเป็นปุ่มจริงที่เครื่อง ห้ามย้ายมาเป็นปุ่มบนจอ** และข้อความจากเครือข่ายต้องไม่ทำให้เครื่องเคลื่อนที่เอง (เขียนไว้ในหัวไฟล์ของตัวอย่าง)
 
-**เมล็ดไอเดีย MVP**
+**ไอเดียต่อยอด**
 
 1. **โรงงานฉีดพลาสติก SME ในนิคม:** เครื่องหยุดบ่อยแต่ไม่มีใครจดว่าหยุดเพราะอะไร หัวหน้ากะรู้ตอนส่งยอดไม่ครบ
    - แนวทาง: Eva ติดตัวเครื่องวัดการสั่น, reTerminal หน้าเครื่องให้คนคุมกดเลือกเหตุหยุด, มือถือหัวหน้ากะเห็นเวลาหยุดรวมต่อกะ
@@ -83,28 +75,28 @@
 
 | ชุดระบบ (PREFIX) | ระดับ | id | Eva | reT | หมายเหตุ |
 |---|---|---|---|---|---|
-| ฟาร์มผัก (`farm/`) | พื้นฐาน | [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) | ไม่ได้ | ได้ | จอเดียว ดูดิน ถังน้ำ อากาศ สั่งรดน้ำ |
+| ฟาร์มผัก (`farm/`) | พื้นฐาน | [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic) | ได้ | ได้ | จอเดียว ดูดิน ถังน้ำ อากาศ สั่งรดน้ำ |
 | | กลาง | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) | ไม่ได้ | ได้ | Modbus, กฎรดน้ำ |
 | | ขั้นสูง | [`hmi-farm-scene-pro`](https://ide.bentoedge.com/?example=hmi-farm-scene-pro) | ไม่ได้ | ได้ | Modbus, ห้องควบคุมฟาร์ม ISA-101 |
 | | reTerminal | [`hmi-farm-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-farm-3level-reterminal) | เฉพาะ reTerminal | ได้ | Modbus, จอ 3 ระดับ |
 | โรงผลิตน้ำประปา (`water/`) | พื้นฐาน / กลาง | [`hmi-water-supply-scene-basic`](https://ide.bentoedge.com/?example=hmi-water-supply-scene-basic) · `-mid` | ได้ | ได้ | จอผู้ควบคุมกะกลางคืน |
 
-- **Smart HMI ของ `farm/` ไม่มีบน Eva ทุกระดับ** ให้ reTerminal รันจอฟาร์ม ส่วน Eva เป็นอุปกรณ์หน้างานที่ส่งค่าเข้ามาทาง MQTT
+- **Smart HMI ของ `farm/` ระดับกลางและขั้นสูงไม่มีบน Eva** ให้ reTerminal รันจอฟาร์ม ส่วน Eva เป็นอุปกรณ์หน้างานที่ส่งค่าเข้ามาทาง MQTT
 - **Smart HMI อื่นของสายนี้ (Eva ได้):** [`hmi-farm-soil`](https://ide.bentoedge.com/?example=hmi-farm-soil), [`hmi-farm-greenhouse`](https://ide.bentoedge.com/?example=hmi-farm-greenhouse), [`hmi-farm-hydroponics`](https://ide.bentoedge.com/?example=hmi-farm-hydroponics), [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond)
 - **Edge AI บน Eva:** ไม่มีแถว AI ของฟาร์มโดยตรง ถ้าจะฟังเสียงปั๊มหรือเครื่องตีน้ำ ใช้ [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) (ต้นไฟล์มีบรรทัด `PREFIX = "industry/"` แก้เป็น `"farm/"` หรือวางกล่อง 5 บรรทัดจาก Scene ของระบบฟาร์ม ซึ่งมี PREFIX มาให้)
   - ถ้าจะใช้กฎแทน: [`aiot-s07-01-imu-vibration-monitor`](https://ide.bentoedge.com/?example=aiot-s07-01-imu-vibration-monitor&board=ifx.psoc_edge_e84.eval_epc2), [`aiot-s08-02-mic-sound-level-meter`](https://ide.bentoedge.com/?example=aiot-s08-02-mic-sound-level-meter)
   - ตัวอย่างที่ครบวง วัด-ตัดสิน-สั่ง-รายงาน: [`aiot-s12-06-sense-decide-act-report`](https://ide.bentoedge.com/?example=aiot-s12-06-sense-decide-act-report&board=ifx.psoc_edge_e84.eval_epc2)
 - **Modbus บน reTerminal:** มี ใช้ได้กับ [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid), [`hmi-farm-scene-pro`](https://ide.bentoedge.com/?example=hmi-farm-scene-pro), [`hmi-farm-3level-reterminal`](https://ide.bentoedge.com/?example=hmi-farm-3level-reterminal) ฝึกพื้นฐานก่อนด้วย [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump)
 - **หลุมที่ต้องเลี่ยง:**
-  - ภารกิจ `fail_safe_soil` (เซนเซอร์ดินเงียบต้องหยุดรดน้ำ) ยังไม่ยืนยันบนบอร์ดจริง ใช้เป็นความสามารถเพิ่มเติมได้ ห้ามใช้เป็นกิจกรรมบังคับ กิจกรรมบังคับให้ใช้ภารกิจ "PLC ไม่ตอบ ต้องเตือน" ของ [`hmi-farm-scene-pro`](https://ide.bentoedge.com/?example=hmi-farm-scene-pro)
+  - ภารกิจ `fail_safe_soil` (เซนเซอร์ดินเงียบต้องหยุดรดน้ำ) ยังไม่ยืนยันบนบอร์ดจริง ถ้าต้องการภารกิจที่พึ่งได้ ให้ใช้ภารกิจ "PLC ไม่ตอบ ต้องเตือน" ของ [`hmi-farm-scene-pro`](https://ide.bentoedge.com/?example=hmi-farm-scene-pro)
   - Eva ไม่มีเซนเซอร์ออกซิเจนละลายน้ำหรือ pH ใช้ลูกบิดหรือค่าจำลองแทนได้ **แต่ต้องบอกผู้ชมว่าเป็นค่าจำลอง**
 
-**เมล็ดไอเดีย MVP**
+**ไอเดียต่อยอด**
 
 1. **บ่อกุ้งขาวภาคตะวันออก:** ออกซิเจนในบ่อตกตอนตีสาม เครื่องตีน้ำดับไม่มีใครรู้ กุ้งตายทั้งบ่อ
    - แนวทาง: Eva ฟังการสั่นของเครื่องตีน้ำ, reTerminal ที่โรงเก็บของโชว์สถานะทุกบ่อ, มือถือเจ้าของบ่อปลุกเมื่อเครื่องเงียบเกิน 2 นาที
 2. **โรงเรือนเมล่อนหรือผักสลัด:** ปั๊มน้ำหมุนเวียนค้าง หรือรดน้ำตอนเซนเซอร์ดินเสีย
-   - แนวทาง: reTerminal อ่านปั๊มจาก PLC ทาง Modbus และไม่ยอมรดถ้าข้อมูลดินหาย, Eva วัดอากาศในโรงเรือน, มือถือเห็นความชื้นดินและเวลาที่รดล่าสุด (สั่งรดที่ reTerminal หน้างาน แอปส่งแค่คำสั่งรับทราบ)
+   - แนวทาง: reTerminal อ่านปั๊มจาก PLC ทาง Modbus และไม่ยอมรดถ้าข้อมูลดินหาย, Eva วัดอากาศในโรงเรือน, มือถือเห็นความชื้นดินและเวลาที่รดล่าสุด (สั่งรดที่ reTerminal หน้างาน หน้าผู้จัดการอ่านอย่างเดียว)
 3. **โรงสูบน้ำประปาหมู่บ้าน:** คนเวรกลางคืนคนเดียวดูหลายจุด
    - แนวทาง: ชุด `water/` แสดงถังและปั๊ม, Eva ที่ปั๊มวัดการสั่น, มือถือผู้ใหญ่บ้านเห็นว่าน้ำพอถึงเช้าไหม
 
@@ -117,7 +109,7 @@
 | ชุดระบบ (PREFIX) | ระดับ | id | Eva | reT | หมายเหตุ |
 |---|---|---|---|---|---|
 | บ้านพักผู้สูงอายุ (`elder/`) | พื้นฐาน / กลาง | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) · `-mid` | ได้ | ได้ | จอเคาน์เตอร์ผู้ดูแล เริ่มที่นี่ |
-| หอผู้ป่วย (`healthcare/`) | พื้นฐาน | [`hmi-healthcare-scene-basic`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic) | ไม่ได้ | ได้ | |
+| หอผู้ป่วย (`healthcare/`) | พื้นฐาน | [`hmi-healthcare-scene-basic`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-basic) | ได้ | ได้ | |
 | | กลาง | [`hmi-healthcare-scene-mid`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-mid) | ได้ | ได้ | เกจตู้เย็นยา, เตือน SpO2 สองระดับ |
 | | ขั้นสูง | [`hmi-healthcare-scene-pro`](https://ide.bentoedge.com/?example=hmi-healthcare-scene-pro) | ไม่ได้ | ได้ | จอสถานีพยาบาล ISA-101 |
 | ICU 8 เตียง (`medical_devices/`) | พื้นฐาน / กลาง | [`hmi-medical-devices-scene-basic`](https://ide.bentoedge.com/?example=hmi-medical-devices-scene-basic) · `-mid` | ได้ | ได้ | |
@@ -129,10 +121,10 @@
 - **Modbus บน reTerminal:** ไม่มีแถว Scene ของสายนี้ที่ใช้ Modbus สายนี้ใช้ MQTT และการเตือนที่ต้องกดรับทราบ
 - **หลุมที่ต้องเลี่ยง:**
   - [`hmi-ai-fall-watch`](https://ide.bentoedge.com/?example=hmi-ai-fall-watch) ยังไม่ยืนยันโมเดล และหัวไฟล์บอกเองว่า Emulator ยังไม่มีโมเดลนี้ **ใช้เป็นจออย่างเดียว** ส่วนการจับล้มให้ใช้ [`aiot-s06-02-imu-fall-detection`](https://ide.bentoedge.com/?example=aiot-s06-02-imu-fall-detection) (กฎธรรมดาจาก IMU) แทน
-  - ทุกตัวอย่างของสายนี้ **เป็นงานสาธิต ไม่ใช่อุปกรณ์การแพทย์ ไม่วินิจฉัยโรค** ต้องพูดประโยคนี้ในวันสาธิต
+  - ทุกตัวอย่างของสายนี้ **เป็นงานสาธิต ไม่ใช่อุปกรณ์การแพทย์ ไม่วินิจฉัยโรค** ต้องพูดประโยคนี้เมื่อสาธิต
   - เสียงดิบจากไมค์ต้องไม่ออกจากบอร์ด ส่งเฉพาะชื่อคลาสกับคะแนน
 
-**เมล็ดไอเดีย MVP**
+**ไอเดียต่อยอด**
 
 1. **บ้านพักผู้สูงอายุเวรดึก:** ผู้ดูแลหนึ่งคนดูหลายห้อง ผู้สูงอายุลุกเดินเข้าห้องน้ำแล้วล้มโดยไม่มีใครเห็น
    - แนวทาง: Eva ติดตัวหรือข้างเตียงจับการล้มแบบกฎ, reTerminal ที่เคาน์เตอร์เรียงเตือนตามความเร่งด่วนและต้องกดรับทราบ, มือถือพยาบาลหัวหน้าเวรเห็นว่าใครรับเรื่องแล้ว
@@ -176,9 +168,9 @@
   - [`hmi-building-scene-mid`](https://ide.bentoedge.com/?example=hmi-building-scene-mid) ให้ใช้ภารกิจ "คอมเพรสเซอร์ VRF ตัดจนห้องร้อน" แทน `co2_dcv`
   - [`hmi-energy-scene-mid`](https://ide.bentoedge.com/?example=hmi-energy-scene-mid) ให้ใช้ภารกิจ "อินเวอร์เตอร์ตัดเพราะแรงดันสูง" แทน `tou_dispatch`
   - [`hmi-weather-scene-basic`](https://ide.bentoedge.com/?example=hmi-weather-scene-basic) และ `-mid` ใช้ชื่อบอร์ดตายตัว ถ้าหลายคนใช้ Scene เดียวกันจะชนกัน ให้แก้บรรทัด `CLIENT = "bento-weather-basic"` (หรือ `"bento-weather-mid"`) เป็นชื่อที่ไม่ซ้ำ
-  - ภารกิจ `storm_alert` ของฝั่ง Scene ยาก อย่าใช้เป็นกิจกรรมบังคับ
+  - ภารกิจ `storm_alert` ของฝั่ง Scene ยาก
 
-**เมล็ดไอเดีย MVP**
+**ไอเดียต่อยอด**
 
 1. **ห้องเรียนหรือห้องประชุมของคณะ:** บ่ายแล้วง่วงเพราะ CO2 สูง แอร์และไฟเปิดทิ้งหลังเลิกเรียน
    - แนวทาง: Eva วัดอากาศและเสียงในห้อง, reTerminal หน้าห้องบอกว่าควรเปิดประตูหรือปิดแอร์, มือถือแม่บ้านอาคารเห็นห้องที่ลืมปิด
@@ -217,7 +209,7 @@
   - จอ รปภ. **ห้ามส่งคำสั่งรีเซ็ตแผงไฟไหม้จากบอร์ด**
   - ห้ามเก็บข้อมูลบัตรหรือข้อมูลส่วนตัวของลูกค้าในระบบสาธิต
 
-**เมล็ดไอเดีย MVP**
+**ไอเดียต่อยอด**
 
 1. **ร้านกาแฟสาขาหรือตู้สั่งอาหารในโรงอาหาร:** คิวยาวช่วงเช้า นมในตู้ไม่เย็นพอ พนักงานกะใหม่ไม่รู้สถานะ
    - แนวทาง: ชุด `pos/` แสดงคิวและตู้แช่, Eva วัดอุณหภูมิตู้นม, มือถือผู้จัดการสาขาเห็นคิวและเตือนตู้แช่
@@ -230,19 +222,19 @@
 
 ## 6. ชุดระบบอื่น (Other packs)
 
-ใช้ได้ถ้าหน้างานของเราตรงกับชุดเหล่านี้มากกว่า ให้คุยกับโค้ชก่อนจบคาบ 9
+ใช้ได้ถ้าหน้างานของเราตรงกับชุดเหล่านี้มากกว่า ดูช่อง "ระวัง" ก่อนใช้
 
 | ชุดระบบ (PREFIX) | หน้างาน | Smart HMI ("Eva ไม่ได้" ให้ใช้บน reTerminal) | Edge AI บน Eva | ระวัง |
 |---|---|---|---|---|
-| `appliances/` | หอพักนักศึกษา ห้องซักผ้า | [`hmi-appliances-scene-basic`](https://ide.bentoedge.com/?example=hmi-appliances-scene-basic) · `-mid` · `-pro` (Eva ไม่ได้) | ไม่มี | |
+| `appliances/` | หอพักนักศึกษา ห้องซักผ้า | [`hmi-appliances-scene-basic`](https://ide.bentoedge.com/?example=hmi-appliances-scene-basic) · `-mid` · `-pro` (`-pro` Eva ไม่ได้) | ไม่มี | |
 | `build/` | ไซต์ก่อสร้างคอนโด | [`hmi-construction-site-scene-basic`](https://ide.bentoedge.com/?example=hmi-construction-site-scene-basic) · `-mid` | ไม่มี | |
-| `clock/` | ล็อบบี้อาคารเรียน (ซิงก์เวลา) | [`hmi-clock-scene-basic`](https://ide.bentoedge.com/?example=hmi-clock-scene-basic) · `-mid` · `-pro` (Eva ไม่ได้) | ไม่มี | |
+| `clock/` | ล็อบบี้อาคารเรียน (ซิงก์เวลา) | [`hmi-clock-scene-basic`](https://ide.bentoedge.com/?example=hmi-clock-scene-basic) · `-mid` · `-pro` (`-pro` Eva ไม่ได้) | ไม่มี | |
 | `estate/` | หมู่บ้านจัดสรร ป้อมยาม | [`hmi-housing-estate-scene-basic`](https://ide.bentoedge.com/?example=hmi-housing-estate-scene-basic) · `-mid` | ไม่มี | |
 | `ev/` | สถานีชาร์จลานจอดห้าง | [`hmi-ev-scene-basic`](https://ide.bentoedge.com/?example=hmi-ev-scene-basic) · `-mid` · `-pro` | ไม่มี | จับคู่กับ Scene 0.8.3 ได้ตามปกติ · ผลทดสอบ: ชุด `ev/` ครบ `-basic` `-mid` `-pro` บน BENTO Emulator บน Mac (IDE rc.169) และ Linux (IDE rc.170) · Windows ยังไม่ได้ทดสอบ |
-| `homeui/` | แผงควบคุมบ้านติดผนัง | [`hmi-home-ui-scene-basic`](https://ide.bentoedge.com/?example=hmi-home-ui-scene-basic) · `-mid` · `-pro` (Eva ไม่ได้) | [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) | `-pro` ภารกิจ `away_check` ผ่านไม่ได้ |
-| `hotel/` | ชั้นห้องพักโรงแรม | [`hmi-hotel-scene-basic`](https://ide.bentoedge.com/?example=hmi-hotel-scene-basic) · `-mid` · `-pro` (Eva ไม่ได้) | [`hmi-ai-touchless-call`](https://ide.bentoedge.com/?example=hmi-ai-touchless-call) ใช้เรดาร์ Dev Kit ไม่มีบน Eva | `-mid` และ `-pro` จับคู่ตามปกติด้วย Scene 0.8.3 (ดูผลทดสอบที่แถว `ev/`) |
-| `living/` | คอนโด 2 ห้องนอน | [`hmi-living-scene-basic`](https://ide.bentoedge.com/?example=hmi-living-scene-basic) · `-mid` · `-pro` (Eva ไม่ได้) | [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch) | ทุกระดับจับคู่ตามปกติด้วย Scene 0.8.3 (ดูผลทดสอบที่แถว `ev/`) |
-| `media/` | ลำโพงหลายห้อง | [`hmi-music-player-scene-basic`](https://ide.bentoedge.com/?example=hmi-music-player-scene-basic) · `-mid` · `-pro` (Eva ไม่ได้) | ไม่มี | บอร์ดจับคู่ตามปกติด้วย Scene 0.8.3 (ดูผลทดสอบที่แถว `ev/`) · บน BENTO Emulator กับ Scene บน macOS หรือ Linux (Linux ใช้ Scene 0.8.4) ใช้ได้ด้วยการจับคู่เบราว์เซอร์ (Scene บน Windows ยังไม่รับลิงก์ เปิดใน Scene): ใน Scene เปิดระบบ **ลำโพงหลายห้อง** ก่อน → แชร์ในเครือข่าย → **จับคู่ BENTO IDE** แล้ววางรหัสที่ปุ่ม **BENTO Scene** ของ IDE (Chrome ถามให้กด Allow) → เปิดตัวอย่าง → ปุ่ม BENTO Scene → **เปิดใน Scene** → Run on Emulator ต้องขึ้น LIVE · ปิดเปิด Scene ใหม่ให้กด เปิดใน Scene อีกครั้ง |
+| `homeui/` | แผงควบคุมบ้านติดผนัง | [`hmi-home-ui-scene-basic`](https://ide.bentoedge.com/?example=hmi-home-ui-scene-basic) · `-mid` · `-pro` (`-pro` Eva ไม่ได้) | [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) | `-pro` ภารกิจ `away_check` ผ่านไม่ได้ |
+| `hotel/` | ชั้นห้องพักโรงแรม | [`hmi-hotel-scene-basic`](https://ide.bentoedge.com/?example=hmi-hotel-scene-basic) · `-mid` · `-pro` (`-pro` Eva ไม่ได้) | [`hmi-ai-touchless-call`](https://ide.bentoedge.com/?example=hmi-ai-touchless-call) ใช้เรดาร์ Dev Kit ไม่มีบน Eva | `-mid` และ `-pro` จับคู่ตามปกติด้วย Scene 0.8.3 (ดูผลทดสอบที่แถว `ev/`) |
+| `living/` | คอนโด 2 ห้องนอน | [`hmi-living-scene-basic`](https://ide.bentoedge.com/?example=hmi-living-scene-basic) · `-mid` · `-pro` (`-pro` Eva ไม่ได้) | [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch) | ทุกระดับจับคู่ตามปกติด้วย Scene 0.8.3 (ดูผลทดสอบที่แถว `ev/`) |
+| `media/` | ลำโพงหลายห้อง | [`hmi-music-player-scene-basic`](https://ide.bentoedge.com/?example=hmi-music-player-scene-basic) · `-mid` · `-pro` (`-pro` Eva ไม่ได้) | ไม่มี | บอร์ดจับคู่ตามปกติด้วย Scene 0.8.3 (ดูผลทดสอบที่แถว `ev/`) · บน BENTO Emulator กับ Scene บน macOS หรือ Linux (Linux ใช้ Scene 0.8.4) ใช้ได้ด้วยการจับคู่เบราว์เซอร์ (Scene บน Windows ยังไม่รับลิงก์ เปิดใน Scene): ใน Scene เปิดระบบ **ลำโพงหลายห้อง** ก่อน → แชร์ในเครือข่าย → **จับคู่ BENTO IDE** แล้ววางรหัสที่ปุ่ม **BENTO Scene** ของ IDE (Chrome ถามให้กด Allow) → เปิดตัวอย่าง → ปุ่ม BENTO Scene → **เปิดใน Scene** → Run on Emulator ต้องขึ้น LIVE · ปิดเปิด Scene ใหม่ให้กด เปิดใน Scene อีกครั้ง |
 | `pet/` | โรงแรมสัตว์เลี้ยง | [`hmi-pet-scene-basic`](https://ide.bentoedge.com/?example=hmi-pet-scene-basic) · `-mid` · `-pro` | ไม่มี | `-basic` ภารกิจ `room_too_hot` ผ่านไม่ได้ ใช้ภารกิจ "สุนัขหลุดจากห้อง" แทน |
 | `school/` | โรงเรียนมัธยม | [`hmi-school-scene-basic`](https://ide.bentoedge.com/?example=hmi-school-scene-basic) · `-mid` | ไม่มี | |
 | `temple/` | วัดประจำหมู่บ้าน | [`hmi-community-temple-scene-basic`](https://ide.bentoedge.com/?example=hmi-community-temple-scene-basic) · `-mid` | ไม่มี | |
