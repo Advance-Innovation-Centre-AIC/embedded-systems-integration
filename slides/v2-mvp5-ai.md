@@ -167,7 +167,7 @@ span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
 
 <div class="lead">ระบบของคุณเองเป็น<b>สำเนา</b> Scene ถือว่าอาจมีข้อมูลคน จึงต้องอนุญาตสองชั้นทุกครั้ง</div>
 
-<div class="tip">ใช้ <b>Codex</b> ต่อผ่าน MCP ต้องใช้ Scene <b>0.8.4</b> ขึ้นไป</div>
+<div class="tip">ใช้ <b>Codex</b> ต่อผ่าน MCP ต้องใช้ Scene <b>0.9.5</b> ขึ้นไป</div>
 
 ---
 

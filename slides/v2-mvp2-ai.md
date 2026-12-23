@@ -167,7 +167,7 @@ span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
 
 <div class="lead">ใช้ AI agent ตัวเดิมจากคาบ 4 · วันนี้ฝึกเรื่องเดียว: <b>เชื่อเฉพาะสิ่งที่ Scene มีข้อมูลจริง</b></div>
 
-<div class="tip">ใช้ <b>Codex</b> ต่อผ่าน MCP ต้องใช้ Scene <b>0.8.4</b> ขึ้นไป</div>
+<div class="tip">ใช้ <b>Codex</b> ต่อผ่าน MCP ต้องใช้ Scene <b>0.9.5</b> ขึ้นไป</div>
 
 ---
 

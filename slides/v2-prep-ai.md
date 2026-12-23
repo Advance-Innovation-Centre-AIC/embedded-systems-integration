@@ -361,7 +361,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1
 
 ## ต่อ Codex
 
-กด **คัดลอก** ใต้กล่องข้อความ แล้ว<b>ต่อท้าย</b>ไฟล์ `config.toml` ของ Codex (Windows: `%USERPROFILE%\.codex\config.toml` · Mac: `~/.codex/config.toml` · ห้ามทับของเดิม) · คัดลอกจาก Scene ของคุณเอง เพราะที่อยู่โปรแกรมต่างกันในแต่ละเครื่อง · ต้องใช้ Scene 0.8.4 ขึ้นไป
+กด **คัดลอก** ใต้กล่องข้อความ แล้ว<b>ต่อท้าย</b>ไฟล์ `config.toml` ของ Codex (Windows: `%USERPROFILE%\.codex\config.toml` · Mac: `~/.codex/config.toml` · ห้ามทับของเดิม) · คัดลอกจาก Scene ของคุณเอง เพราะที่อยู่โปรแกรมต่างกันในแต่ละเครื่อง · ต้องใช้ Scene 0.9.5 ขึ้นไป
 
 <div class="fig"><img src="img/v2/ai/prep_scene_codex.webp" alt="ต่อ Codex"></div>
 

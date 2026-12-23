@@ -167,7 +167,7 @@ span.os{display:inline-block;border-radius:6px;margin:0 3px;padding:0 8px}
 
 <div class="lead">ทางเลือกสำหรับคนที่ไม่มีบัญชี AI · ระบบนี้ไม่มีข้อมูลคน จึงกดอนุญาตครั้งเดียว</div>
 
-<div class="tip">ใช้ <b>Codex</b> ต่อผ่าน MCP ต้องใช้ Scene <b>0.8.4</b> ขึ้นไป</div>
+<div class="tip">ใช้ <b>Codex</b> ต่อผ่าน MCP ต้องใช้ Scene <b>0.9.5</b> ขึ้นไป</div>
 
 ---
 
