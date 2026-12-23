@@ -1053,7 +1053,7 @@ B <code>T_CMD = PREFIX + &quot;gateway/status&quot;</code> → ต้องต�
 <h2 id="%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B9%83%E0%B8%88%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94-eva-kit-%E0%B8%AA%E0%B9%88%E0%B8%87-reterminal-%E0%B8%A3%E0%B8%B1%E0%B8%9A">หัวใจของโค้ด: Eva Kit ส่ง reTerminal รับ</h2>
 <div class="cols">
 <div>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">make_topics</span>(<span class="hljs-params">who</span>):        <span class="hljs-comment"># A สร้างครั้งเดียว พื้นที่ของบอร์ดเอง</span>
+<pre style="font-size:.42em;line-height:1.3" is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">make_topics</span>(<span class="hljs-params">who</span>):        <span class="hljs-comment"># A สร้างครั้งเดียว พื้นที่ของบอร์ดเอง</span>
     base = PREFIX + <span class="hljs-string">&quot;dev/&quot;</span> + who + <span class="hljs-string">&quot;/&quot;</span>
     T[<span class="hljs-string">&quot;tele&quot;</span>] = base + <span class="hljs-string">&quot;telemetry&quot;</span>
     T[<span class="hljs-string">&quot;cmd&quot;</span>] = base + <span class="hljs-string">&quot;cmd&quot;</span>
@@ -1083,8 +1083,8 @@ link_id = <span class="hljs-literal">None</span> <span class="hljs-keyword">if</
 <div class="credit">ภาพแทนจาก BENTO Scene ระบบอากาศ (หัวข้อเป็น weather/ ไม่ใช่ dev/&lt;ชื่อ&gt;/telemetry และค่าบนชิ้นมาจากระบบจำลอง ไม่ใช่ Eva Kit)</div>
 <div class="dots">
 <p>A <code>def make_topics(who):</code> → แต่ละแถวในแผงข้อความคือหนึ่งหัวข้อ (ภาพนี้เป็นหัวข้อ weather/) (ภาพ A)<br />
-B <code>L[&quot;who&quot;] = p[&quot;device_id&quot;]</code> → ชื่อบอร์ดที่จับคู่ eva-weather ในรายการ บอร์ด (ภาพ B)<br />
-C <code>if not L[&quot;live&quot;] or V[&quot;value&quot;] is None:</code> → ต่อแล้ว รอค่าแรก ยังไม่ส่ง (ภาพ C)</p>
+B <code>L[&quot;who&quot;] = p[&quot;device_id&quot;]</code> → ชื่อบอร์ดที่จับคู่ eva-weather ในรายการ บอร์ด (ภาพ C · แถว B คือ reTerminal)<br />
+C <code>if not L[&quot;live&quot;] or V[&quot;value&quot;] is None:</code> → ต่อแล้ว รอค่าแรก ยังไม่ส่ง (แถว C ขึ้น “ต่อแล้ว ยังไม่ส่งสถานะบอร์ด”)</p>
 </div>
 </div>
 </div>

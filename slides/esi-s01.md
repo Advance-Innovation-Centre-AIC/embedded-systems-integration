@@ -355,7 +355,7 @@ Embedded Systems Integration · คาบ 1 · สัปดาห์แรก ·
 </div>
 <div>
 <ol class="steps">
-<li><span>แผง <b>เหตุขัดข้อง</b> แถว <b>เซนเซอร์หยุดส่ง</b> เปลี่ยน <code>sim</code> เป็น <b>ถังน้ำ</b> (ชิป <b>เซนเซอร์ระดับน้ำค้าง</b> ต้องไม่ติด) กด <b>หยุดส่งข้อมูล</b></span></li>
+<li><span>แผง <b>เหตุขัดข้อง</b> แถว <b>เซนเซอร์หยุดส่ง</b> เปลี่ยน <code>sim</code> เป็น <b>ถังน้ำ</b> (ชิป <b>เซนเซอร์ระดับน้ำค้าง</b> ต้องไม่ติด) กด <b>หยุดส่งข้อมูล</b> (กดแล้วปุ่มเดียวกันเปลี่ยนเป็น <b>ส่งข้อมูลต่อ</b> อย่างในภาพ)</span></li>
 <li><span>ดูการ์ด <b>ถังน้ำ T-1</b> ใน Scene: ตัวเลขยังเปลี่ยน</span></li>
 <li><span>ดูจอจำลอง: ยัง <b>LIVE</b> แต่ตัวเลขค้างที่ค่าเดิม</span></li>
 <li><span>ครบ 20 วินาทีกด <b>ส่งข้อมูลต่อ</b> ตัวเลขบนจอจำลองเดินต่อ</span></li>
@@ -551,7 +551,7 @@ auto()  # เรียกฟังก์ชัน auto() ทุก 1 วิน�
 </div>
 <div>
 <ol class="steps">
-<li><span>อ่านกรอบ (เหลืองหรือเทา) บนแผง <b>ต่อบอร์ด</b> ซ้ายบน</span></li>
+<li><span>อ่านกรอบ (เหลืองหรือเทา) บนแผง <b>ต่อบอร์ด</b> ซ้ายบน ก่อนเปิดตั้งค่า (ในภาพหน้าต่างตั้งค่าบังกรอบไว้บางส่วน)</span></li>
 <li><span><b>ตั้งค่า</b> › <b>การเชื่อมต่อ</b> › <b>ความปลอดภัย</b></span></li>
 <li><span>อ่านแถว รับการเชื่อมต่อจาก · โหมด TLS · Modbus TCP</span></li>
 <li><span>เทียบกับบันได: ขั้นนี้พิสูจน์อะไร มีใน Scene แล้วหรือยัง</span></li>
@@ -691,7 +691,7 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 <div>
 <ol class="steps">
 <li><span>ถังน้ำเล็กที่ ×10 · ดูแถว <code>tiny/tank</code> เพิ่มทุก 2 วินาที</span></li>
-<li><span>แผง <b>เหตุขัดข้อง</b> แถว <b>เซนเซอร์หยุดส่ง</b> เปลี่ยน <code>sim</code> เป็น <b>ถังน้ำ</b> (ชิป <b>เซนเซอร์ระดับน้ำค้าง</b> ต้องไม่ติด) กด <b>หยุดส่งข้อมูล</b></span></li>
+<li><span>แผง <b>เหตุขัดข้อง</b> แถว <b>เซนเซอร์หยุดส่ง</b> เปลี่ยน <code>sim</code> เป็น <b>ถังน้ำ</b> (ชิป <b>เซนเซอร์ระดับน้ำค้าง</b> ต้องไม่ติด) กด <b>หยุดส่งข้อมูล</b> (กดแล้วปุ่มเดียวกันเปลี่ยนเป็น <b>ส่งข้อมูลต่อ</b> อย่างในภาพ)</span></li>
 <li><span>นับ 20 วินาที: <code>tiny/tank</code> ไม่มา แต่ <code>tiny/vib/vb1</code> ยังมา</span></li>
 <li><span>เหตุนี้ไม่หยุดเอง กด <b>ส่งข้อมูลต่อ</b> หรือ <b>รีเซ็ตระบบ</b></span></li>
 </ol>
@@ -737,7 +737,7 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 <div>
 <ol class="steps">
 <li><span>คลิกแถว <code>tiny/tank</code> บนสุดในแผงข้อความ MQTT</span></li>
-<li><span>อ่าน <code>level</code> กับ <code>pump</code> เทียบกับการ์ด <b>ถังน้ำ T-1</b></span></li>
+<li><span>อ่าน <code>level</code> กับ <code>pump</code> เทียบกับการ์ด <b>ถังน้ำ T-1</b> (เลขอาจต่างกันเล็กน้อย การ์ดเปลี่ยนทุก 2 วินาที)</span></li>
 <li><span>นับตัวอักษรรวมวงเล็บ เครื่องหมายคำพูด จุลภาค (ตัวละ 1 ไบต์)</span></li>
 <li><span>กด Esc แล้วแปล <code>{"level":15,"pump":1}</code></span></li>
 </ol>
@@ -859,16 +859,16 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s00-setpoint.webp" alt="แผงรีจิสเตอร์ PLC ของฟาร์มผัก แท็บค่าตั้ง ดับเบิลคลิกเลข 600 ของแถว Level sp แล้วกลายเป็นช่องพิมพ์" style="max-height:420px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.9.4 ขณะดับเบิลคลิกเลข 600 · ① แท็บสวิตช์ ② แท็บค่าตั้งและช่องพิมพ์ของ Level sp ③ แท็บสถานะ</div>
+<div class="shot"><img src="img/course/s00-setpoint.webp" alt="แผงรีจิสเตอร์ PLC ของฟาร์มผัก แท็บค่าตั้ง ดับเบิลคลิกเลข 600 ของแถว ค่าที่ตั้งระดับ แล้วกลายเป็นช่องพิมพ์" style="max-height:420px"></div>
+<div class="credit">ภาพจาก BENTO Scene 0.9.4 ขณะดับเบิลคลิกเลข 600 · ① แท็บสวิตช์ ② แท็บค่าตั้งและช่องพิมพ์ของ ค่าที่ตั้งระดับ ③ แท็บสถานะ</div>
 </div>
 <div>
 <p style="font-size:.75em;margin:0 0 .3em">ต้องเปิดเซิร์ฟเวอร์ Modbus ของฟาร์มผักก่อน (กิจกรรม 4 หน้า 1/2) ไม่อย่างนั้นแผงรีจิสเตอร์ว่าง · บนจอเป็นชื่อไทย เช่น Coil 1 <code>pump_run</code> คือแถว 1 ทำงานปั๊ม</p>
 <ol class="steps">
 <li><span>แท็บ <b>สวิตช์</b> ดูว่าแถว 1 <b>ทำงานปั๊ม</b> เป็น 1 (ถ้ายังเป็น 0 คลิกสวิตช์)</span></li>
-<li><span>แท็บ <b>ค่าตั้ง</b> ดับเบิลคลิกเลข 600 ของแถว 1 <b>Level sp</b> พิมพ์ 950 แล้วกด <b>Enter</b> (คลิกที่อื่นแทน Enter ค่าไม่บันทึก)</span></li>
+<li><span>แท็บ <b>ค่าตั้ง</b> ดับเบิลคลิกเลข 600 ของแถว 1 <b>ค่าที่ตั้งระดับ</b> (<code>Level sp</code>) พิมพ์ 950 แล้วกด <b>Enter</b> (คลิกที่อื่นแทน Enter ค่าไม่บันทึก)</span></li>
 <li><span>แท็บ <b>สถานะ</b> รอแถว 2 <b>ถังสูง</b> เป็น 1 (น้ำถึง 90 %) แล้วลองคลิกสวิตช์ของมัน</span></li>
-<li><span>คืนค่า <b>Level sp</b> เป็น 600 และแถว <b>ทำงานปั๊ม</b> เป็น 0 เอง</span></li>
+<li><span>คืนค่า <b>ค่าที่ตั้งระดับ</b> เป็น 600 และแถว <b>ทำงานปั๊ม</b> เป็น 0 เอง</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ค่าตั้งเปลี่ยนพฤติกรรม PLC ทันที · Discrete มาจากระบบ แก้จากแผงไม่ได้ · รีเซ็ตระบบไม่คืนค่ารีจิสเตอร์</div>
 </div>
@@ -878,7 +878,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 
 ## พื้นฐานที่ 6: ปุ่มเกือบทุกปุ่มกดลองได้ ยกเว้นสามอย่าง
 
-<div class="shot"><div style="position:relative;width:fit-content;margin:0 auto"><img src="img/guide/bs_board_b35.webp" alt="แถวใต้แถบบน ปุ่มดูภาพอยู่ครบในแถว" style="max-height:150px"><svg viewBox="0 0 1200 96" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:visible"><g fill="none" stroke="#1E78FF" stroke-width="2" stroke-linejoin="round"><rect vector-effect="non-scaling-stroke" x="16" y="57" width="53" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="74" y="57" width="39" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="125" y="57" width="105" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="650" y="57" width="21" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="680" y="57" width="21" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="710" y="57" width="21" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="741" y="57" width="21" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="770" y="57" width="32" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="805" y="57" width="32" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="842" y="57" width="120" height="27" rx="8"/></g><g><circle fill="#1E78FF" cx="42.5" cy="43" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="42.5" y="49" font-size="17">1</text><circle fill="#1E78FF" cx="93.5" cy="43" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="93.5" y="49" font-size="17">2</text><circle fill="#1E78FF" cx="177.5" cy="43" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="177.5" y="49" font-size="17">3</text><circle fill="#1E78FF" cx="660.5" cy="43" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="660.5" y="49" font-size="17">4</text><circle fill="#1E78FF" cx="690.5" cy="43" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="690.5" y="49" font-size="17">5</text><circle fill="#1E78FF" cx="720.5" cy="43" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="720.5" y="49" font-size="17">6</text><circle fill="#1E78FF" cx="751.5" cy="43" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="751.5" y="49" font-size="17">7</text><circle fill="#1E78FF" cx="786" cy="43" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="786" y="49" font-size="17">8</text><circle fill="#1E78FF" cx="821" cy="43" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="821" y="49" font-size="17">9</text><circle fill="#1E78FF" cx="902" cy="43" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="902" y="49" font-size="17">10</text></g></svg></div></div>
+<div class="shot"><div style="position:relative;width:fit-content;margin:0 auto 1.1em"><img src="img/guide/bs_board_b35.webp" alt="แถวใต้แถบบน ปุ่มดูภาพอยู่ครบในแถว" style="max-height:150px"><svg viewBox="0 0 1200 96" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:visible"><g fill="none" stroke="#1E78FF" stroke-width="2" stroke-linejoin="round"><rect vector-effect="non-scaling-stroke" x="16" y="57" width="53" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="74" y="57" width="39" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="125" y="57" width="105" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="650" y="57" width="21" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="680" y="57" width="21" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="710" y="57" width="21" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="741" y="57" width="21" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="770" y="57" width="32" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="805" y="57" width="32" height="27" rx="8"/><rect vector-effect="non-scaling-stroke" x="842" y="57" width="120" height="27" rx="8"/></g><g><circle fill="#1E78FF" cx="42.5" cy="98" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="42.5" y="104" font-size="17">1</text><circle fill="#1E78FF" cx="93.5" cy="98" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="93.5" y="104" font-size="17">2</text><circle fill="#1E78FF" cx="177.5" cy="98" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="177.5" y="104" font-size="17">3</text><circle fill="#1E78FF" cx="660.5" cy="98" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="660.5" y="104" font-size="17">4</text><circle fill="#1E78FF" cx="690.5" cy="98" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="690.5" y="104" font-size="17">5</text><circle fill="#1E78FF" cx="720.5" cy="98" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="720.5" y="104" font-size="17">6</text><circle fill="#1E78FF" cx="751.5" cy="98" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="751.5" y="104" font-size="17">7</text><circle fill="#1E78FF" cx="786" cy="98" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="786" y="104" font-size="17">8</text><circle fill="#1E78FF" cx="821" cy="98" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="821" y="104" font-size="17">9</text><circle fill="#1E78FF" cx="902" cy="98" r="13"/><text fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif" x="902" y="104" font-size="17">10</text></g></svg></div></div>
 
 <div class="cols" style="margin-top:.4em">
 <div style="font-size:.7em;line-height:1.5">
@@ -972,7 +972,7 @@ PLC ไม่เคยโทรหาใครก่อน · Modbus TCP ไม�
 <ol class="steps">
 <li><span>ถังน้ำเล็กที่ ×10 · เปิด <b>แผงช่าง</b> · อ่านกรอบบนแผง <b>ต่อบอร์ด</b></span></li>
 <li><span>กด <b>ปั๊มค้าง ไม่ยอมเดิน</b></span></li>
-<li><span>ดู <code>tiny/pump/state</code> และ <code>level</code> ใน <code>tiny/tank</code></span></li>
+<li><span>ดู <code>tiny/pump/state</code> และ <code>level</code> ใน <code>tiny/tank</code> (แถว state ขึ้นเมื่อบอร์ดสั่งปั๊ม ภาพนี้ถ่ายตอนไม่มีบอร์ด จึงยังไม่มี)</span></li>
 <li><span>กด <b>รีเซ็ตระบบ</b></span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ถ้าบอร์ดสั่งเปิดไว้ คำตอบยังเป็น <code>{"on":1}</code> แต่ <code>level</code> ลดลง โปรแกรมที่ดูผลจริงเท่านั้นที่เตือนได้</div>

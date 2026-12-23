@@ -1312,6 +1312,8 @@ B `T_CMD = PREFIX + "gateway/status"` → ต้องติ๊กหัวข�
 
 ## หัวใจของโค้ด: Eva Kit ส่ง reTerminal รับ
 
+<style scoped>pre{font-size:.42em;line-height:1.3}</style>
+
 <div class="cols">
 <div>
 
@@ -1349,8 +1351,8 @@ def send(now_too):   # C ยังไม่มีค่าแรก = ไม่�
 <div class="dots">
 
 A `def make_topics(who):` → แต่ละแถวในแผงข้อความคือหนึ่งหัวข้อ (ภาพนี้เป็นหัวข้อ weather/) (ภาพ A)
-B `L["who"] = p["device_id"]` → ชื่อบอร์ดที่จับคู่ eva-weather ในรายการ บอร์ด (ภาพ B)
-C `if not L["live"] or V["value"] is None:` → ต่อแล้ว รอค่าแรก ยังไม่ส่ง (ภาพ C)
+B `L["who"] = p["device_id"]` → ชื่อบอร์ดที่จับคู่ eva-weather ในรายการ บอร์ด (ภาพ C · แถว B คือ reTerminal)
+C `if not L["live"] or V["value"] is None:` → ต่อแล้ว รอค่าแรก ยังไม่ส่ง (แถว C ขึ้น “ต่อแล้ว ยังไม่ส่งสถานะบอร์ด”)
 
 </div>
 </div>

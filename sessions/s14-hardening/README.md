@@ -951,7 +951,7 @@
 
 1. บนโน้ตบุ๊กหรือมือถือ เริ่มอัดจอ แล้วรันเส้นทางเต็มหนึ่งรอบ
 
-   <img src="../../slides/img/steps/s14/s14-st-demo-01.webp" alt="จอ Scene ที่จะอัด เลข 1" width="640">
+   <img src="../../slides/img/guide/bs_window.webp" alt="จอ Scene ที่จะอัด" width="640">
 
    เห็น: ได้คลิปสำรองในเครื่อง
 
