@@ -837,7 +837,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s02/wiz-1.webp" alt="เลข 1 ปุ่ม ตั้งค่า มุมขวาบน เลข 2 เมนู การเชื่อมต่อ เลข 3 เมนู เครือข่าย" style="max-height:360px"></div>
-<div class="credit">ภาพจาก BENTO Scene บน Mac</div>
+<div class="credit">ภาพจาก BENTO Scene</div>
 </div>
 <div>
 <ol class="steps">
@@ -855,7 +855,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s02/wiz-2.webp" alt="เลข 4 ปุ่ม ตัวช่วยตั้งค่า เลข 5 การ์ด Emulator บนเครื่องเดียวกัน" style="max-height:260px"></div>
-<div class="credit">ภาพจาก BENTO Scene บน Mac</div>
+<div class="credit">ภาพจาก BENTO Scene</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 3">
@@ -872,7 +872,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s02/wiz-3.webp" alt="เลข 6 เส้น 127.0.0.1 ในการ์ด เลข 7 ปุ่มกากบาทปิดหน้าต่าง" style="max-height:260px"></div>
-<div class="credit">ภาพจาก BENTO Scene บน Mac</div>
+<div class="credit">ภาพจาก BENTO Scene</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 5">

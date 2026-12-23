@@ -1169,7 +1169,7 @@ while True:
 <li><span>ใน <b>BENTO IDE</b> พิมพ์ 2 บรรทัด <code>import mqtt</code> และ <code>print(mqtt.pair("รหัส", "IP"))</code> ใช้รหัสกับ IP บนแผ่นรหัสของ Scene</span><img src="img/steps/s13/s13-sp-08.webp" alt="ภาพขั้น 8: ช่องโค้ดว่าง ที่พิมพ์ 2 บรรทัด (เลข 8)"></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Program to Device</b></span><img src="img/steps/s13/s13-sp-09.webp" alt="ภาพขั้น 9: BENTO IDE ปุ่ม Program to Device (เลข 9)"></li>
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> (reTerminal ไม่มีกล่อง Replace)</span><img src="img/steps/s13/s13-sp-10.webp" alt="ภาพขั้น 10: กล่อง Upload Successful ปุ่ม OK (เลข 10)"></li>
-<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ แล้วกด <b>รับเข้า</b> <small>(ภาพ: บอร์ดอีกตัว)</small></span><img src="img/steps/s13/s13-sp-11.webp" alt="ภาพขั้น 11: Scene ปุ่มรับเข้า (เลข 11)"></li>
+<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ แล้วกด <b>รับบอร์ดนี้</b> <small>(ภาพ: บอร์ดอีกตัว)</small></span><img src="img/steps/s13/s13-sp-11.webp" alt="ภาพขั้น 11: Scene ปุ่มรับบอร์ดนี้ (เลข 11)"></li>
 <li><span>ใน <b>BENTO Scene</b> แผ่นรหัส กด <b>เสร็จ</b></span><img src="img/steps/s13/s13-sp-12.webp" alt="ภาพขั้น 12: Scene ปุ่มเสร็จ (เลข 12)"></li>
 </ol>
 </div>

@@ -1153,7 +1153,7 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 28">
 <li><span><span class="t">สลับไปที่ <b>BENTO Scene</b></span><img src="img/steps/s12/click/a2d-29.webp" alt="เลข 29 หน้าต่าง BENTO Scene ที่แถบชื่อ"></span></li>
-<li><span><span class="t"><b class="app">BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> กด <b>รับเข้า</b></span><img src="img/steps/s12/click/a2d-30.webp" alt="เลข 30 ปุ่ม รับเข้า กล่องบอกบทบาท เซนเซอร์"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> กด <b>รับบอร์ดนี้</b></span><img src="img/steps/s12/click/a2d-30.webp" alt="เลข 30 ปุ่ม รับบอร์ดนี้ กล่องบอกบทบาท เซนเซอร์"></span></li>
 <li><span><span class="t"><b class="app">BENTO Scene</b> กด <b>เสร็จ</b></span><img src="img/steps/s12/click/a2d-31.webp" alt="เลข 31 ปุ่ม เสร็จ"></span></li>
 </ol>
 </div>

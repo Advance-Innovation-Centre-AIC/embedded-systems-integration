@@ -483,7 +483,7 @@ Embedded Systems Integration คาบ 14 / 15
 <div class="sg">
 <ol class="steps" style="counter-reset:st 6">
 <li>ใน <b>BENTO Scene</b> หน้าต่างยืนยัน พิมพ์รหัสลับของเจ้าของ<img src="img/steps/s14/s14-st-prep-07.webp" alt="ช่องรหัสลับในหน้าต่างยืนยันว่าเป็นเจ้าของ เลข 7"><span class="ok">รหัสขึ้นเป็นจุด</span></li>
-<li>ใน <b>BENTO Scene</b> หน้าต่างเดียวกัน กด <b>ยืนยัน</b><img src="img/steps/s14/s14-st-prep-08.webp" alt="ปุ่ม ยืนยัน เลข 8"><span class="ok">ที่อยู่ขึ้นใต้ <b>เครื่องที่เชื่อมต่อได้</b></span></li>
+<li>ใน <b>BENTO Scene</b> หน้าต่างเดียวกัน กด <b>ยืนยันตัวตน</b><img src="img/steps/s14/s14-st-prep-08.webp" alt="ปุ่ม ยืนยันตัวตน เลข 8"><span class="ok">ที่อยู่ขึ้นใต้ <b>เครื่องที่เชื่อมต่อได้</b></span></li>
 </ol>
 </div>
 
@@ -1842,7 +1842,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 8">
-<li>ใน <b>BENTO Scene</b> การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม<img src="img/steps/s14/s14-st-sec-09.webp" alt="ลายนิ้วมือกุญแจของบอร์ดในการ์ดคำขอ เลข 9"><span class="ok">ต่างกลุ่มไหน กด <b>ไม่รับ</b> · ภาพใช้คำขอจากบอร์ดจำลอง</span></li>
+<li>ใน <b>BENTO Scene</b> การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม<img src="img/steps/s14/s14-st-sec-09.webp" alt="ลายนิ้วมือกุญแจของบอร์ดในการ์ดคำขอ เลข 9"><span class="ok">ต่างกลุ่มไหน กด <b>ปฏิเสธ</b> · ภาพใช้คำขอจากบอร์ดจำลอง</span></li>
 <li>ใน <b>BENTO Scene</b> การ์ดเดิม ที่ <b>ระดับกุญแจ</b> เลือกพร้อมผู้สอน<img src="img/steps/s14/s14-st-sec-10.webp" alt="ช่อง ระดับกุญแจ เลข 10"><span class="ok">วงกลมหน้าระดับถูกเลือก</span></li>
 </ol>
 </div>
@@ -1853,7 +1853,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 10">
-<li>ใน <b>BENTO Scene</b> ตรงทุกกลุ่มแล้ว กด <b>รับเข้า</b><img src="img/steps/s14/s14-st-sec-11.webp" alt="ปุ่ม รับเข้า เลข 11"><span class="ok">Scene ถามรหัสลับ</span></li>
+<li>ใน <b>BENTO Scene</b> ตรงทุกกลุ่มแล้ว กด <b>รับบอร์ดนี้</b><img src="img/steps/s14/s14-st-sec-11.webp" alt="ปุ่ม รับบอร์ดนี้ เลข 11"><span class="ok">Scene ถามรหัสลับ</span></li>
 <li>ใน <b>BENTO Scene</b> หน้าต่างยืนยัน พิมพ์รหัสลับของเจ้าของ<img src="img/steps/s14/s14-st-sec-12.webp" alt="ช่อง รหัสลับของเจ้าของ ในหน้าต่าง ยืนยันว่าเป็นเจ้าของ เลข 12"><span class="ok">รหัสขึ้นเป็นจุด</span></li>
 </ol>
 </div>
@@ -1864,7 +1864,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 12">
-<li>ใน <b>BENTO Scene</b> หน้าต่างเดียวกัน กด <b>ยืนยัน</b><img src="img/steps/s14/s14-st-sec-13.webp" alt="ปุ่ม ยืนยัน ในหน้าต่าง ยืนยันว่าเป็นเจ้าของ เลข 13"><span class="ok">แถว Eva Kit ขึ้นว่ายืนยันแล้ว</span></li>
+<li>ใน <b>BENTO Scene</b> หน้าต่างเดียวกัน กด <b>ยืนยันตัวตน</b><img src="img/steps/s14/s14-st-sec-13.webp" alt="ปุ่ม ยืนยันตัวตน ในหน้าต่าง ยืนยันว่าเป็นเจ้าของ เลข 13"><span class="ok">แถว Eva Kit ขึ้นว่ายืนยันแล้ว</span></li>
 <li>ใน <b>BENTO IDE</b> แถบซ้ายบน กด <b>Program to Device</b><img src="img/steps/s14/s14-st-sec-14.webp" alt="ปุ่ม Program to Device เลข 14"><span class="ok">ไฟล์ทาง A ของคาบ 5 ต่อกลับได้</span></li>
 </ol>
 </div>

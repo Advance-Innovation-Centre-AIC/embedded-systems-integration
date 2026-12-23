@@ -184,12 +184,12 @@
 <ol class="steps">
 <li><span><span class="dev scene">BENTO Scene</span> (เปิด <code>my_site</code>) แถบบน ชิป <b>แชร์แล้ว · เฉพาะที่จับคู่</b> › <b>จับคู่บอร์ด</b> › ชื่อบอร์ด <code>bento-rt-board</code> · <b>บอร์ด BENTO</b> · บทบาท <b>ผู้ควบคุม (สั่งงานได้)</b></span></li>
 <li><span>หัวข้อ <code>&lt;PREFIX&gt;gateway/status</code> ติ๊กอยู่แล้ว · ติ๊กเพิ่ม <code>setpoint/cmd</code> <code>gen/cmd</code> <code>it/cmd</code> <code>battery/cmd</code> <code>fire/cmd</code> (ของ <code>&lt;PREFIX&gt;</code> คุณ) › <b>สร้างรหัส</b> › ลากเลือกบรรทัด <code>mqtt.pair(…)</code> Ctrl+C (Mac ⌘C)</span></li>
-<li><span><span class="dev app">BENTO IDE</span> โปรแกรม 2 บรรทัด (คาบ 11) › <b>Program to Device</b> › พิมพ์ PIN 6 หลักจาก IDE บนจอ reTerminal (<b>Settings</b> › <b>BENTO IDE</b>) › <b>Is this your board?</b> <b>Yes</b> · Scene <b>รับเข้า</b> › <b>เสร็จ</b></span></li>
+<li><span><span class="dev app">BENTO IDE</span> โปรแกรม 2 บรรทัด (คาบ 11) › <b>Program to Device</b> › พิมพ์ PIN 6 หลักจาก IDE บนจอ reTerminal (<b>Settings</b> › <b>BENTO IDE</b>) › <b>Is this your board?</b> <b>Yes</b> · Scene <b>รับบอร์ดนี้</b> › <b>เสร็จ</b></span></li>
 </ol>
-<div class="dg"><img src="img/v2/an_s14_pairing_steps.svg" alt="ลำดับการจับคู่ reTerminal ห้าช่อง Scene สร้างรหัส IDE ส่งโปรแกรม 2 บรรทัด IDE ขึ้น PIN 6 หลัก พิมพ์ PIN บน reTerminal แล้ว IDE ตอบ Yes Scene รับเข้า รหัสหมดอายุใน 10 นาที" /></div>
+<div class="dg"><img src="img/v2/an_s14_pairing_steps.svg" alt="ลำดับการจับคู่ reTerminal ห้าช่อง Scene สร้างรหัส IDE ส่งโปรแกรม 2 บรรทัด IDE ขึ้น PIN 6 หลัก พิมพ์ PIN บน reTerminal แล้ว IDE ตอบ Yes Scene รับบอร์ดนี้ รหัสหมดอายุใน 10 นาที" /></div>
 </div><div>
-<div class="shot"><img src="img/v2/s14_K_let_in_rt_dialog.webp" alt="BENTO Scene การ์ด บอร์ดขอเข้าร่วม ตรวจให้ตรงกับบอร์ดที่อยู่ตรงหน้า ชื่ออุปกรณ์ bento-rt-board รหัสชิป (uid) และที่อยู่ IP ปิดด้วยป้าย บทบาท ผู้ควบคุม ปุ่ม รับเข้า และ ไม่รับ" style="max-height:150px" /></div>
-<div class="credit">ข้อ 3: การ์ด <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อและ <b>ผู้ควบคุม</b> › <b>รับเข้า</b></div>
+<div class="shot"><img src="img/v2/s14_K_let_in_rt_dialog.webp" alt="BENTO Scene การ์ด บอร์ดขอเข้าร่วม ตรวจให้ตรงกับบอร์ดที่อยู่ตรงหน้า ชื่ออุปกรณ์ bento-rt-board รหัสชิป (uid) และที่อยู่ IP ปิดด้วยป้าย บทบาท ผู้ควบคุม ปุ่ม รับบอร์ดนี้ และ ปฏิเสธ" style="max-height:150px" /></div>
+<div class="credit">ข้อ 3: การ์ด <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อและ <b>ผู้ควบคุม</b> › <b>รับบอร์ดนี้</b></div>
 <div class="think">ค้าง <b>Preparing device... 10%</b> รอได้ถึง 6 นาที อย่ากดซ้ำ · รหัสอายุ 10 นาที · ขึ้น <code>PairError: unreachable</code> หรือ <code>OSError: pair: …</code>: <b>สร้างรหัสใหม่</b> แล้วส่งใหม่ · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–42)</b></div>
 </div></div>
 </section>
@@ -215,7 +215,7 @@
 <li><span><span class="dev app">BENTO IDE</span> <b>Disconnect</b> (ถ้าต่อ reTerminal) › <b>Welcome</b> › ล้างช่อง <b>Search boards</b> พิมพ์ <code>Eval Kit</code> › <b>PSoC Edge Eval Kit</b> › <b>Connect</b> › <b>KitProg3 CMSIS-DAP</b> › <b>Connect</b></span></li>
 <li><span>ช่องใต้ <b>TERMINAL</b> พิมพ์ <code>print(6*7)</code> Enter ต้องได้ <code>42</code> · ไม่ตอบ: ตัวแก้ไขเหลือ <code>print("ready")</code> › <b>Program to Device</b> › <b>Replace</b> แล้วพิมพ์ใหม่</span></li>
 <li><span><span class="dev scene">BENTO Scene</span> <b>จับคู่บอร์ด</b> ชื่อ <code>bento-eva-board</code> · <b>ผู้ควบคุม (สั่งงานได้)</b> · ติ๊ก 6 หัวข้อเดียวกับข้อ 2 › <b>สร้างรหัส</b> › ลากเลือกบรรทัด <code>mqtt.pair(…)</code> Ctrl+C (Mac ⌘C) ไม่ใช่ปุ่ม <b>คัดลอกรหัส</b></span></li>
-<li><span><span class="dev app">BENTO IDE</span> TERMINAL <code>import mqtt</code> Enter › วาง <code>mqtt.pair(…)</code> Enter · Scene <b>รับเข้า</b> › <b>เสร็จ</b></span></li>
+<li><span><span class="dev app">BENTO IDE</span> TERMINAL <code>import mqtt</code> Enter › วาง <code>mqtt.pair(…)</code> Enter · Scene <b>รับบอร์ดนี้</b> › <b>เสร็จ</b></span></li>
 </ol>
 <div class="dg"><img src="img/v2/dg_s14_eva_check_42.svg" alt="ตรวจ Eva ก่อนจับคู่: พิมพ์ print(6*7) ถ้าตอบ 42 ไปจับคู่ ถ้าไม่ตอบ ส่ง print(ready) ด้วย Program to Device แล้ว Replace แล้วพิมพ์ใหม่" /></div>
 <div class="dgcap">ข้อ 6 ทางแยก: ได้ 42 จึงจับคู่ได้</div>
@@ -806,7 +806,7 @@ RETRY_MIN, RETRY_MAX = <span class="hljs-number">2000</span>, <span class="hljs-
 <h2 id="%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94-tls-22-%E0%B8%88%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%B9%E0%B9%88-reterminal-%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88">เปิด TLS 2/2: จับคู่ reTerminal ใหม่</h2>
 <div class="play"><div>
 <ol class="steps" style="counter-reset:st 2">
-<li><span><b>BENTO IDE</b> <b>Save Project</b> ทับ <code>my-site-rt</code> ก่อน (2 บรรทัดจะทับตัวแก้ไข) › <span class="dev ret">reTerminal</span> จับคู่ใหม่แบบขั้น 3.5 (ก) ข้อ 1–3: <code>bento-rt-board</code> · <b>ผู้ควบคุม (สั่งงานได้)</b> · 6 หัวข้อเดิม › Scene <b>รับเข้า</b></span></li>
+<li><span><b>BENTO IDE</b> <b>Save Project</b> ทับ <code>my-site-rt</code> ก่อน (2 บรรทัดจะทับตัวแก้ไข) › <span class="dev ret">reTerminal</span> จับคู่ใหม่แบบขั้น 3.5 (ก) ข้อ 1–3: <code>bento-rt-board</code> · <b>ผู้ควบคุม (สั่งงานได้)</b> · 6 หัวข้อเดิม › Scene <b>รับบอร์ดนี้</b></span></li>
 <li><span><b>BENTO IDE</b> <b>Open Project</b> › <code>my-site-rt</code> (ชิ้นของคุณ + CLIENT + โค้ดความทนทาน) › <b>Program to Device</b> (ไม่เปิดจาก Examples) · จอ LIVE ถ่ายภาพเก็บไว้</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> TERMINAL <code>'tls_port':</code> ไม่ใช่ 0 · แผงซ้าย <b>บอร์ด</b> แถวจอขึ้น <b>TLS · ต่ออยู่</b> (Eva: <b>TLS · ต่อแล้ว รอค่าแรก</b>)</div>

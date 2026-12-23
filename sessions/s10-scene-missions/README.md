@@ -115,9 +115,9 @@
 
 <img src="../../slides/img/steps/s10/st-mb_secret-9.webp" alt="ช่อง รหัสลับของเจ้าของ เลข 9" width="560">
 
-**10.** ใน **BENTO Scene** กด **ยืนยัน** (ใช้ได้ 5 นาที)
+**10.** ใน **BENTO Scene** กด **ยืนยันตัวตน** (ใช้ได้ 5 นาที)
 
-<img src="../../slides/img/steps/s10/st-mb_confirm-10.webp" alt="ปุ่ม ยืนยัน เลข 10" width="560">
+<img src="../../slides/img/steps/s10/st-mb_confirm-10.webp" alt="ปุ่ม ยืนยันตัวตน เลข 10" width="560">
 
 **11.** ใน **BENTO Scene** ดูรายการ **เครื่องที่เชื่อมต่อได้** ต้องมี IP นั้น
 
@@ -1403,9 +1403,9 @@ mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")
 
 **ถ้าเห็นแบบนี้:** ถ้า TERMINAL ขึ้น `[REPL→Emulator] ไม่ได้เชื่อมต่อบอร์ด` หรือ `no attribute 'pair'` = ยังไม่ได้ต่อบอร์ด ทำข้อ 24–26 (Connect → KitProg3) จนเห็น `Connected to PSoC Edge E84` แล้วทำข้อ 27–28 ใหม่ เกิน 10 นาทีแล้ว ให้สร้างรหัสใหม่ใน Scene ก่อน
 
-**29.** ใน **BENTO Scene** กล่อง บอร์ดขอเข้าร่วม ตรวจชื่อ แล้วกด **รับเข้า**
+**29.** ใน **BENTO Scene** กล่อง บอร์ดขอเข้าร่วม ตรวจชื่อ แล้วกด **รับบอร์ดนี้**
 
-<img src="../../slides/img/steps/s10/rb-29.webp" alt="เลข 29 ปุ่ม รับเข้า" width="560">
+<img src="../../slides/img/steps/s10/rb-29.webp" alt="เลข 29 ปุ่ม รับบอร์ดนี้" width="560">
 
 TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
@@ -1545,15 +1545,15 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 <img src="../../slides/img/steps/s10/st-upok-45.webp" alt="ปุ่ม OK ของ Upload Successful เลข 45" width="560">
 
-**46.** ใน **BENTO Scene** กล่อง **บอร์ดขอเข้าร่วม** ตรวจชื่อ `bento-rt-board` กด **รับเข้า** ภายใน 2 นาทีหลังข้อ 44
+**46.** ใน **BENTO Scene** กล่อง **บอร์ดขอเข้าร่วม** ตรวจชื่อ `bento-rt-board` กด **รับบอร์ดนี้** ภายใน 2 นาทีหลังข้อ 44
 
-<img src="../../slides/img/steps/s10/st-sc_accept-46.webp" alt="ปุ่ม รับเข้า เลข 46" width="560">
+<img src="../../slides/img/steps/s10/st-sc_accept-46.webp" alt="ปุ่ม รับบอร์ดนี้ เลข 46" width="560">
 
 **47.** ใน **BENTO Scene** กล่องรหัส กด **เสร็จ**
 
 <img src="../../slides/img/steps/s10/st-sc_done-47.webp" alt="ปุ่ม เสร็จ เลข 47" width="560">
 
-**ควรเห็น:** TERMINAL ขึ้นบรรทัดที่มี `device_id` และ Scene ขึ้น **บอร์ดขอเข้าร่วม** → กด **รับเข้า** ภายใน 2 นาที
+**ควรเห็น:** TERMINAL ขึ้นบรรทัดที่มี `device_id` และ Scene ขึ้น **บอร์ดขอเข้าร่วม** → กด **รับบอร์ดนี้** ภายใน 2 นาที
 
 **48.** ใน **BENTO IDE** แถบเครื่องมือ กด **Examples**
 

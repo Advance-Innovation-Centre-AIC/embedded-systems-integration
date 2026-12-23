@@ -794,7 +794,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Chrome</b> กล่องเดิม กด <b>Connect</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> ช่องล่างของ <b>TERMINAL</b> พิมพ์ <code>import mqtt</code> แล้ว Enter</span></li>
 <li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP ของ Scene&gt;")</code> ตามเลขบนแผ่นรหัส แล้ว Enter</span></li>
-<li><span>ใน <b>Scene</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ แล้วกด <b>รับเข้า</b></span></li>
+<li><span>ใน <b>Scene</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ แล้วกด <b>รับบอร์ดนี้</b></span></li>
 <li><span>ใน <b>Scene</b> แผ่นรหัส กด <b>เสร็จ</b></span></li>
 </ol></div>
 <div class="sg c4">
@@ -802,7 +802,7 @@ Embedded Systems Integration คาบ 11 / 15
 <figure><img src="img/steps/s11/s11-r5-st-rb-18.webp" alt="เลข 18 ปุ่ม Connect ในกล่องพอร์ต"><figcaption>เลข 18: ปุ่ม Connect ในกล่องพอร์ต</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-rb-19.webp" alt="เลข 19 พิมพ์ import mqtt ใน TERMINAL"><figcaption>เลข 19: พิมพ์ import mqtt ใน TERMINAL</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-rb-20.webp" alt="เลข 20 บรรทัด mqtt.pair รหัสและ IP ปิดทึบ"><figcaption>เลข 20: บรรทัด mqtt.pair รหัสและ IP ปิดทึบ</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-rb-21.webp" alt="เลข 21 ปุ่ม รับเข้า"><figcaption>เลข 21: ปุ่ม รับเข้า</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-rb-21.webp" alt="เลข 21 ปุ่ม รับบอร์ดนี้"><figcaption>เลข 21: ปุ่ม รับบอร์ดนี้</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-rb-22.webp" alt="เลข 22 ปุ่ม เสร็จ"><figcaption>เลข 22: ปุ่ม เสร็จ</figcaption></figure>
 </div>
 
@@ -950,7 +950,7 @@ Embedded Systems Integration คาบ 11 / 15
 ## กิจกรรม 1 บอร์ดจริง: reTerminal ของฉันขยับชิ้นใน Scene (ต่อ 4)
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 26">
-<li><span>ใน <b>Scene</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> กด <b>รับเข้า</b></span></li>
+<li><span>ใน <b>Scene</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> กด <b>รับบอร์ดนี้</b></span></li>
 <li><span>ใน <b>Scene</b> แผ่นรหัส กด <b>เสร็จ</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Examples</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> ช่องค้น พิมพ์ <a href="https://ide.bentoedge.com/?example=esi-reterminal-board-to-scene" target="_blank"><code>esi-reterminal-board-to-scene</code></a></span></li>
@@ -958,7 +958,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r7-rtr-27.webp" alt="เลข 27 ปุ่ม รับเข้า (ภาพของ Eva Kit)"><figcaption>เลข 27: ปุ่ม รับเข้า (ภาพของ Eva Kit)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r7-rtr-27.webp" alt="เลข 27 ปุ่ม รับบอร์ดนี้ (ภาพของ Eva Kit)"><figcaption>เลข 27: ปุ่ม รับบอร์ดนี้ (ภาพของ Eva Kit)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r7-rtr-28.webp" alt="เลข 28 ปุ่ม เสร็จ (ภาพของ Eva Kit)"><figcaption>เลข 28: ปุ่ม เสร็จ (ภาพของ Eva Kit)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r7-rtr-29.webp" alt="เลข 29 ปุ่ม Examples"><figcaption>เลข 29: ปุ่ม Examples</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r7-rtr-30.webp" alt="เลข 30 ช่องค้นตัวอย่าง"><figcaption>เลข 30: ช่องค้นตัวอย่าง</figcaption></figure>
@@ -1044,14 +1044,14 @@ Embedded Systems Integration คาบ 11 / 15
 ## กิจกรรม 1 (5/5) ทำเอง: วางชิ้น Eva Kit ในหน้างานของทีม แล้วบันทึก (ต่อ 2)
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 10">
-<li><span>ใน <b>Scene</b> ถ้าขึ้น <b>ยังไม่ได้ตั้งโฟลเดอร์</b> กด <b>เลือกโฟลเดอร์</b> (ไม่ขึ้น ข้ามไปข้อ 15)</span></li>
+<li><span>ใน <b>Scene</b> ถ้าขึ้น <b>ยังไม่ได้ตั้งโฟลเดอร์</b> กด <b>เลือกโฟลเดอร์สำหรับสำเนา</b> (ไม่ขึ้น ข้ามไปข้อ 15)</span></li>
 <li><span>ใน <b>Scene</b> หน้าต่างเลือกโฟลเดอร์ คลิกโฟลเดอร์ของทีม</span></li>
 <li><span>ใน <b>Scene</b> หน้าต่างเลือกโฟลเดอร์ กด <b>Open</b></span></li>
 <li><span>ใน <b>Scene</b> ช่องตั้งชื่อสำเนา กด <b>บันทึกเป็นสำเนา</b></span></li>
 <li><span>ใน <b>Scene</b> แถบบน กด <b>ออกจากโหมดสร้าง</b></span></li>
 </ol></div>
 <div class="sg c4">
-<figure><img src="img/steps/s11/s11-r8-team-11.webp" alt="เลข 11 ปุ่ม เลือกโฟลเดอร์"><figcaption>เลข 11: ปุ่ม เลือกโฟลเดอร์</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r8-team-11.webp" alt="เลข 11 ปุ่ม เลือกโฟลเดอร์สำหรับสำเนา"><figcaption>เลข 11: ปุ่ม เลือกโฟลเดอร์สำหรับสำเนา</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-team-12.webp" alt="เลข 12 โฟลเดอร์ของทีม"><figcaption>เลข 12: โฟลเดอร์ของทีม</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-team-13.webp" alt="เลข 13 ปุ่ม Open"><figcaption>เลข 13: ปุ่ม Open</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-team-14.webp" alt="เลข 14 ปุ่ม บันทึกเป็นสำเนา"><figcaption>เลข 14: ปุ่ม บันทึกเป็นสำเนา</figcaption></figure>
@@ -1575,7 +1575,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <li><span>ใน <b>Scene</b> กด <b>สร้างรหัส</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> ช่องล่างของ <b>TERMINAL</b> พิมพ์ <code>import mqtt</code> แล้ว Enter (ไม่เห็น <code>&gt;&gt;&gt;</code> ให้ <b>Stop</b> ก่อน)</span></li>
 <li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP ของ Scene&gt;", &lt;พอร์ตบนแผ่น&gt;, timeout_ms=120000)</code> แล้ว Enter</span></li>
-<li><span>ใน <b>Scene</b> เมื่อ Scene ถาม กด <b>รับเข้า</b></span></li>
+<li><span>ใน <b>Scene</b> เมื่อ Scene ถาม กด <b>รับบอร์ดนี้</b></span></li>
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r5-st-pair-01.webp" alt="เลข 1 ป้าย แชร์แล้ว"><figcaption>เลข 1: ป้าย แชร์แล้ว</figcaption></figure>
@@ -1583,7 +1583,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <figure><img src="img/steps/s11/s11-r5-st-pair-03.webp" alt="เลข 3 เลข 4 เลข 5 ชื่อบอร์ด บทบาทเซนเซอร์ ปุ่มสร้างรหัส"><figcaption>เลข 3 เลข 4 เลข 5: ชื่อ บทบาท สร้างรหัส (ในภาพชื่อ dk-01)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-pair-06.webp" alt="เลข 6 พิมพ์ import mqtt"><figcaption>เลข 6: พิมพ์ import mqtt</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-pair-07.webp" alt="เลข 7 บรรทัด mqtt.pair ปิดทึบ (ในภาพพิมพ์สองค่า)"><figcaption>เลข 7: mqtt.pair (ภาพมี 2 ค่า ของเรา 4)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-pair-08.webp" alt="เลข 8 ปุ่ม รับเข้า (ภาพจากรอบผู้ควบคุม การ์ดของคุณขึ้นเซนเซอร์)"><figcaption>เลข 8: รับเข้า (ภาพรอบผู้ควบคุม ของเราเป็นเซนเซอร์)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-pair-08.webp" alt="เลข 8 ปุ่ม รับบอร์ดนี้ (ภาพจากรอบผู้ควบคุม การ์ดของคุณขึ้นเซนเซอร์)"><figcaption>เลข 8: รับเข้า (ภาพรอบผู้ควบคุม ของเราเป็นเซนเซอร์)</figcaption></figure>
 </div>
 
 ---
@@ -1892,7 +1892,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r8-mis-07.webp" alt="เลข 7 ปุ่ม Open in Python"><figcaption>เลข 7: ปุ่ม Open in Python</figcaption></figure>
-<figure><img src="img/course/s01-pair-scene.webp" alt="เลข 8 หน้าแชร์และจับคู่ของ Scene ปุ่มจับคู่ BENTO IDE"><figcaption>เลข 8: ปุ่ม จับคู่ BENTO IDE และ คัดลอก</figcaption></figure>
+<figure><img src="img/course/s01-pair-scene.webp" alt="เลข 8 หน้าต่างจับคู่ BENTO IDE ของ Scene"><figcaption>เลข 8: หน้าต่าง จับคู่ BENTO IDE และปุ่ม คัดลอก</figcaption></figure>
 <figure><img src="img/course/s01-pair-ide.webp" alt="เลข 9 การ์ดเชื่อมต่อ BENTO Scene ใน IDE หลังจับคู่แล้ว"><figcaption>เลข 9: การ์ด เชื่อมต่อ BENTO Scene หลังจับคู่</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-mis-10.webp" alt="เลข 10 บรรทัดบนสุดของโค้ด บรรทัด 1 เป็น SCENE_IP ว่าง"><figcaption>เลข 10: บรรทัดบนสุดของโค้ด</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r8-mis-11.webp" alt="เลข 11 บรรทัดบนสุดของโค้ด (ภาพนี้ถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อย SCENE_IP ว่างไว้)"><figcaption>เลข 11: ภาพถ่ายตอนยังวาง 5 บรรทัด ตอนนี้ปล่อยว่างไว้</figcaption></figure>

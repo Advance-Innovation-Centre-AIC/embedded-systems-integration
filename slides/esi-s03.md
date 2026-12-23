@@ -545,8 +545,8 @@ A `gpio.button(0)` → ปุ่ม <b>USER BTN 1</b> ในแผง HW บา�
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-29.webp" alt="เลข 29 ปุ่ม รับเข้า" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 28"><li><span>ใน <b>BENTO Scene</b> กล่อง บอร์ดขอเข้าร่วม ตรวจชื่อ แล้วกด <b>รับเข้า</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-29.webp" alt="เลข 29 ปุ่ม รับบอร์ดนี้" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 28"><li><span>ใน <b>BENTO Scene</b> กล่อง บอร์ดขอเข้าร่วม ตรวจชื่อ แล้วกด <b>รับบอร์ดนี้</b></span></li></ol>
 </div>
 <div>
 <div class="shot"><img src="img/steps/s10/rb-30.webp" alt="เลข 30 ปุ่ม เสร็จ" style="max-height:330px"></div>
@@ -773,7 +773,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 ## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 7)
 
 <div class="shot"><img src="img/steps9/s02/rtn-12.webp" alt="เลข 12 ภาพจุดที่ทำในข้อ 12" style="max-height:300px"></div>
-<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 11"><li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับเข้า</b> ภายใน 2 นาทีหลังข้อ 11</span></li></ol></div>
+<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 11"><li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับบอร์ดนี้</b> ภายใน 2 นาทีหลังข้อ 11</span></li></ol></div>
 <div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -783,7 +783,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 <div class="shot"><img src="img/steps9/s02/rtn-13.webp" alt="เลข 13 ภาพจุดที่ทำในข้อ 13" style="max-height:150px"></div>
 <div class="play" style="display:block"><ol class="steps" style="counter-reset:st 12"><li><span>ใน <b>BENTO IDE</b> ช่อง TERMINAL ดูบรรทัดที่มี <code>'device_id': 'bento-rt-board'</code></span></li></ol></div>
 <div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> TERMINAL ขึ้นบรรทัดที่มี <code>device_id</code> = จับคู่สำเร็จ</div></div>
-<div class="play" style="display:block"><div class="ifnot" style="font-size:.62em"><b>ถ้าเห็นแบบนี้:</b> ไม่มีบรรทัด <code>device_id</code>: รหัสผิด หมดอายุ ใช้ไปแล้ว หรือไม่ได้กดรับเข้าใน 2 นาที สร้างรหัสใหม่ใน Scene แล้วทำข้อ 4–12 อีกรอบ · ขึ้นชื่ออื่น เช่น <code>rpi-01</code>: ชื่อบอร์ดใน Scene ไม่ใช่ <code>bento-rt-board</code> จับคู่ใหม่</div></div>
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.62em"><b>ถ้าเห็นแบบนี้:</b> ไม่มีบรรทัด <code>device_id</code>: รหัสผิด หมดอายุ ใช้ไปแล้ว หรือไม่ได้กดรับบอร์ดนี้ใน 2 นาที สร้างรหัสใหม่ใน Scene แล้วทำข้อ 4–12 อีกรอบ · ขึ้นชื่ออื่น เช่น <code>rpi-01</code>: ชื่อบอร์ดใน Scene ไม่ใช่ <code>bento-rt-board</code> จับคู่ใหม่</div></div>
 <div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---

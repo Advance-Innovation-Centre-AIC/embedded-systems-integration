@@ -417,9 +417,9 @@
 
 <img src="../../slides/img/steps/s12/click/a2d-29.webp" alt="เลข 29 หน้าต่าง BENTO Scene ที่แถบชื่อ" width="480">
 
-**ขั้น 30** · <b>BENTO Scene</b> · กล่อง <b>บอร์ดขอเข้าร่วม</b> กด <b>รับเข้า</b>
+**ขั้น 30** · <b>BENTO Scene</b> · กล่อง <b>บอร์ดขอเข้าร่วม</b> กด <b>รับบอร์ดนี้</b>
 
-<img src="../../slides/img/steps/s12/click/a2d-30.webp" alt="เลข 30 ปุ่ม รับเข้า กล่องบอกบทบาท เซนเซอร์" width="480">
+<img src="../../slides/img/steps/s12/click/a2d-30.webp" alt="เลข 30 ปุ่ม รับบอร์ดนี้ กล่องบอกบทบาท เซนเซอร์" width="480">
 
 **ขั้น 31** · <b>BENTO Scene</b> · กด <b>เสร็จ</b>
 

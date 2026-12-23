@@ -1398,7 +1398,7 @@ C `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "�
 
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
-<div class="shot"><img src="img/course/s01-pair-scene.webp" alt="BENTO Scene หน้าแชร์และจับคู่: ปุ่มจับคู่ BENTO IDE และปุ่มคัดลอก" style="max-height:400px"></div>
+<div class="shot"><img src="img/course/s01-pair-scene.webp" alt="BENTO Scene หน้าต่างจับคู่ BENTO IDE: รหัสและปุ่มคัดลอก" style="max-height:400px"></div>
 <div class="credit">ภาพจาก BENTO Scene</div>
 </div>
 <div>
@@ -1747,7 +1747,7 @@ C `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "�
 <li><span>Scene: ดู <b>ชนิดอุปกรณ์</b> เป็น <b>บอร์ด BENTO</b> และ <b>บทบาท</b> เป็น <b>เซนเซอร์ (ส่งค่าอย่างเดียว)</b></span></li>
 <li><span>Scene: กด <b>สร้างรหัส</b></span></li>
 </ol>
-<div class="tip">ช่อง <b>เครือข่ายนี้เป็นของฉัน</b> ไม่ต้องติ๊ก Scene จะได้ถามให้กด <b>รับเข้า</b> ก่อน · รหัสใช้ได้ครั้งเดียว ภายใน 10 นาที</div>
+<div class="tip">ช่อง <b>เครือข่ายนี้เป็นของฉัน</b> ไม่ต้องติ๊ก Scene จะได้ถามให้กด <b>รับบอร์ดนี้</b> ก่อน · รหัสใช้ได้ครั้งเดียว ภายใน 10 นาที</div>
 </div>
 </div>
 
@@ -1771,7 +1771,7 @@ C `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "�
 
 ---
 
-## งานรวม ขั้น 3 (ต่อ): ใส่รหัสที่ TERMINAL ของ IDE แล้วกดรับเข้า
+## งานรวม ขั้น 3 (ต่อ): ใส่รหัสที่ TERMINAL ของ IDE แล้วกดรับบอร์ดนี้
 
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
@@ -1799,17 +1799,17 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 
 ---
 
-## งานรวม ขั้น 3 (ต่อ): ใส่รหัสที่ TERMINAL ของ IDE แล้วกดรับเข้า (ต่อ)
+## งานรวม ขั้น 3 (ต่อ): ใส่รหัสที่ TERMINAL ของ IDE แล้วกดรับบอร์ดนี้ (ต่อ)
 
 <div class="play" style="grid-template-columns:1.4fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s05/sc-pair-card-11-12.webp" alt="การ์ดบอร์ดขอเข้าร่วม: เลข 11 ชื่ออุปกรณ์ · เลข 12 ปุ่มรับเข้า" style="max-height:430px"></div>
+<div class="shot"><img src="img/steps/s05/sc-pair-card-11-12.webp" alt="การ์ดบอร์ดขอเข้าร่วม: เลข 11 ชื่ออุปกรณ์ · เลข 12 ปุ่มรับบอร์ดนี้" style="max-height:430px"></div>
 <div class="credit">ภาพจากบอร์ดจริงกับ BENTO Scene 0.7.4 · รหัสชิปและที่อยู่ถูกปิดไว้</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 10">
 <li><span>Scene: ตรวจ <b>ชื่ออุปกรณ์</b> และ <b>ที่อยู่ IP</b> บนการ์ด <b>บอร์ดขอเข้าร่วม</b> ว่าเป็นบอร์ดของเรา</span></li>
-<li><span>Scene: กด <b>รับเข้า</b></span></li>
+<li><span>Scene: กด <b>รับบอร์ดนี้</b></span></li>
 </ol>
 <div class="tip">ภาพมาจากการทดลองอีกชุด การ์ดของเราต้องขึ้นชื่อ <code>eva-&lt;เลขโต๊ะ&gt;</code> และบทบาท <b>เซนเซอร์</b></div>
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ไม่ขึ้น: รหัสหมดอายุ (10 นาที) หรือเกินเวลารอ กด <b>สร้างรหัสใหม่</b> แล้วพิมพ์ใหม่</div>
@@ -1818,7 +1818,7 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 
 ---
 
-## งานรวม ขั้น 3 (ต่อ): ใส่รหัสที่ TERMINAL ของ IDE แล้วกดรับเข้า (ต่อ 2)
+## งานรวม ขั้น 3 (ต่อ): ใส่รหัสที่ TERMINAL ของ IDE แล้วกดรับบอร์ดนี้ (ต่อ 2)
 
 <div class="shot"><img src="img/steps/s05/sc-pair-done-13.webp" alt="แผ่นรหัส: เลข 13 ปุ่มเสร็จ" style="max-height:300px"></div>
 <div class="credit">ภาพจากบอร์ดจริงกับ BENTO Scene 0.7.4 · ที่อยู่ถูกปิดไว้</div>
