@@ -1821,7 +1821,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div>
 <div class="tip" style="font-size:.78em"><b>ทาง A (แนะนำ)</b> เปิดไฟล์วิชา เพิ่มชิ้นของเรา แล้วบันทึกเป็นชื่อใหม่ ได้ค่าครบจากแผง HW ของ Emulator (ลูกบิด สัมผัส เอียง ปุ่ม เสียง)</div>
 
-<div class="tip" style="font-size:.78em"><b>ทาง B</b> เริ่มจากฉากเปล่า ลากชิ้นบอร์ดเอง ผูกค่าทีละค่า (ต้องใช้ BENTO Scene 0.9.0 ขึ้นไป)</div>
+<div class="tip" style="font-size:.78em"><b>ทาง B</b> เริ่มจากฉากเปล่า ลากชิ้นบอร์ดเอง ผูกค่าทีละค่า (ต้องใช้ BENTO Scene 0.9.5 ขึ้นไป)</div>
 
 <div class="warn" style="font-size:.72em"><b>จุดที่พลาดง่าย</b> ต้องจับคู่ BENTO IDE กับ Scene ก่อนกด <b>▶ Run on Emulator</b> ไม่ต้องวาง 5 บรรทัด (หน้า <a href="#89">ให้ Emulator ส่งค่าเข้า Scene</a>) <!-- emu-ok: การบ้านไม่มีบอร์ด --></div>
 
@@ -1905,7 +1905,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ## สร้างฉากของตัวเอง ทาง B: เริ่มจากฉากเปล่า
 
-<div class="warn" style="font-size:.72em">ต้องใช้ BENTO Scene 0.9.0 ขึ้นไป ชิ้นเดียวแสดงได้ <b>หลายค่า</b> จากหัวข้อเดียวกัน (ผูก ลูกบิด และ เอียง) รุ่นเก่ากว่านี้ ให้อัปเดตก่อน</div>
+<div class="warn" style="font-size:.72em">ต้องใช้ BENTO Scene 0.9.5 ขึ้นไป ชิ้นเดียวแสดงได้ <b>หลายค่า</b> จากหัวข้อเดียวกัน (ผูก ลูกบิด และ เอียง) รุ่นเก่ากว่านี้ ให้อัปเดตก่อน</div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
 <div>
@@ -2005,7 +2005,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <ol class="steps" style="counter-reset:st 14"><li><span>ใน <b>BENTO Scene</b> ช่อง <b>ค่าของชิ้นนี้</b> เลือก <b>ปุ่มหมุน (%)</b></span></li></ol>
 </div>
 </div>
-<div class="play" style="display:block"><div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ช่อง ค่าของชิ้นนี้ ไม่มี ปุ่มหมุน = Scene รุ่นเก่า ให้อัปเดตเป็น 0.9.0 ก่อน</div></div>
+<div class="play" style="display:block"><div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ช่อง ค่าของชิ้นนี้ ไม่มี ปุ่มหมุน = Scene รุ่นเก่า ให้อัปเดตเป็น 0.9.5 ก่อน</div></div>
 <div class="credit">ภาพข้อ 13 จาก Scene 0.7.4 ข้อ 14–15 จาก 0.9.0</div>
 
 ---
