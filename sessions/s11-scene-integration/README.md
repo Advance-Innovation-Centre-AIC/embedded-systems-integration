@@ -1790,7 +1790,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
 **8.** ใน <b>Scene</b> ระบบร้านกาแฟสาขาเปิดอยู่ ถ้า Scene แชร์ให้บอร์ดอยู่แล้ว ไม่ต้องเปลี่ยนการเชื่อมต่อ จับคู่ได้เลย ถ้ายังไม่แชร์ ให้ตั้งเป็น <b>เครื่องนี้เท่านั้น</b> ก่อน › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> (Scene ต้องเปิดระบบตรงกับตัวอย่าง ขั้นเต็มอยู่ในหัวข้อ จับคู่ BENTO IDE)
 
-<img src="../../slides/img/course/s01-pair-scene.webp" alt="เลข 8 หน้าแชร์และจับคู่ของ Scene ปุ่มจับคู่ BENTO IDE" width="720">
+<img src="../../slides/img/course/s01-pair-scene.webp" alt="เลข 8 หน้าต่าง จับคู่ BENTO IDE ของ Scene" width="720">
 
 *เลข 8: ปุ่ม จับคู่ BENTO IDE และปุ่ม คัดลอก*
 

@@ -419,7 +419,7 @@
 
 **ขั้น 30** · <b>BENTO Scene</b> · กล่อง <b>บอร์ดขอเข้าร่วม</b> กด <b>รับบอร์ดนี้</b>
 
-<img src="../../slides/img/steps/s12/click/a2d-30.webp" alt="เลข 30 ปุ่ม รับบอร์ดนี้ กล่องบอกบทบาท เซนเซอร์" width="480">
+<img src="../../slides/img/steps/s12/click/a2d-30.webp" alt="เลข 30 ปุ่ม รับบอร์ดนี้" width="480">
 
 **ขั้น 31** · <b>BENTO Scene</b> · กด <b>เสร็จ</b>
 

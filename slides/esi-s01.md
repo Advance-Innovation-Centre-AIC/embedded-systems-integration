@@ -645,7 +645,7 @@ topic คือที่อยู่บนซอง เขียนจากใ�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/course/s00-topics.webp" alt="สามที่ที่บอกชื่อ topic: แผงต่อบอร์ด การ์ด และแผงข้อความ MQTT" style="max-height:420px"></div>
+<div class="shot"><img src="img/course/s00-topics.webp" alt="ที่ต่าง ๆ ที่บอกชื่อ topic: แผงต่อบอร์ด การ์ด และแผงข้อความ MQTT" style="max-height:420px"></div>
 <div class="credit">ภาพจาก BENTO Scene · คู่มือ BENTO Scene · เลขในภาพตรงกับขั้นทางขวา: ① ระบบ ถังน้ำเล็ก · ×10 · แผงช่าง ② ปุ่มหยุด (สองขีด) ③ คอลัมน์หัวข้อ ④ เปลี่ยนระบบ</div>
 </div>
 <div>

@@ -2234,7 +2234,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่องปิด บอร์ดอยู่ในรายการบอร์ดของแผง ต่อบอร์ด</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้ · การ์ดรับบอร์ดถ่ายจาก BENTO Scene 0.9.4 กับบอร์ดจำลอง</div>
 
 ---
 
@@ -2407,7 +2407,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 <div class="see"><b>ควรเห็น</b> TERMINAL ขึ้นบรรทัดที่มี <code>device_id</code> และ Scene ขึ้น <b>บอร์ดขอเข้าร่วม</b> → กด <b>รับบอร์ดนี้</b> ภายใน 2 นาที</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO IDE, BENTO Scene · ภาพจากการลองบน Eva Kit ของเราขึ้นชื่อ bento-rt-board · ภาพจากการลองบน Eva Kit</div>
+<div class="credit">ภาพจาก BENTO IDE, BENTO Scene · ภาพจากการลองบน Eva Kit ของเราขึ้นชื่อ bento-rt-board · ภาพจากการลองบน Eva Kit · การ์ดรับบอร์ดถ่ายจาก BENTO Scene 0.9.4 กับบอร์ดจำลอง</div>
 
 ---
 

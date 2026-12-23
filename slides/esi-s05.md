@@ -1758,7 +1758,7 @@ C `seg_seen.text(str(seen))` (บรรทัด 136) → เลขขวา "�
 <div class="play" style="grid-template-columns:1.2fr 1fr">
 <div>
 <div class="shot"><img src="img/steps/s05/sc-pair-sheet-6-7.webp" alt="แผ่นรหัสจับคู่ของ BENTO Scene: เลข 6 รหัสจับคู่ · เลข 7 ที่อยู่สำหรับบอร์ดบน Wi-Fi นี้" style="max-height:430px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 · รหัส คิวอาร์ และที่อยู่ถูกปิดไว้</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 (หน้าตารุ่นเก่า ช่องทึบใหญ่ด้านขวาไม่มีในรุ่นปัจจุบัน) · รหัสและที่อยู่ถูกปิดไว้</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 5">
@@ -1804,7 +1804,7 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 <div class="play" style="grid-template-columns:1.4fr 1fr">
 <div>
 <div class="shot"><img src="img/steps/s05/sc-pair-card-11-12.webp" alt="การ์ดบอร์ดขอเข้าร่วม: เลข 11 ชื่ออุปกรณ์ · เลข 12 ปุ่มรับบอร์ดนี้" style="max-height:430px"></div>
-<div class="credit">ภาพจากบอร์ดจริงกับ BENTO Scene 0.7.4 · รหัสชิปและที่อยู่ถูกปิดไว้</div>
+<div class="credit">ภาพการ์ดถ่ายจาก BENTO Scene 0.9.4 กับบอร์ดจำลอง · ที่อยู่ถูกปิดไว้</div>
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 10">

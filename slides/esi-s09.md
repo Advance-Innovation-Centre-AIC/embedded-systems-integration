@@ -263,7 +263,7 @@ Embedded Systems Integration คาบ 9 จาก 15
 <div class="tile"><img src="img/guide/hmi-industry-3level-reterminal.webp" alt="จอภาพรวมโรงงานบน reTerminal"><b class="t">ลำดับจอ</b>จอแบ่งเป็นภาพรวม พื้นที่ และหน้าเครื่อง แตะลงลึกทีละระดับ</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Scene ภาพลำดับจอเป็นภาพจากการจำลอง</div>
+<div class="credit">ภาพจาก BENTO Scene ภาพลำดับจอเป็นภาพจากการจำลอง · การ์ดรับบอร์ดถ่ายจาก BENTO Scene 0.9.4 กับบอร์ดจำลอง</div>
 
 ---
 
