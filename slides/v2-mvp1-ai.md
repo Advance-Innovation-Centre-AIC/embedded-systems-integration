@@ -316,8 +316,8 @@ AI: มีเหตุขัดข้อง: กระดาษใบเสร�
 ---
 
 <style scoped>
-section { font-size: 21px; }
-section table { font-size: 18px; }
+section { font-size: 20px; }
+section table { font-size: 17px; }
 section th, section td { padding: 3px 10px; }
 section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 </style>
@@ -342,12 +342,12 @@ section .warn, section .think { margin: 5px 0; padding: 6px 14px; }
 
 <div class="think">ระบบนี้มีข้อมูลคน ต้องเปิด <b>ให้ AI อ่านระบบนี้ครั้งนี้</b> ด้วย</div>
 <div class="think">อย่าเชื่อเวลาที่ AI บอก ให้ดูเวลาบนจอ Scene</div>
+<div class="credit">ลองแล้ว: Claude Code และ Claude Desktop ตอบตรงกับจอ Scene ทั้งก่อนและหลังอนุญาต</div>
 </div><div>
 <div class="warn"><b>Claude Desktop:</b> ห้ามวาง JSON ทับทั้งไฟล์ ไม่อย่างนั้น MCP ตัวอื่นและค่าตั้งของแอปจะหาย</div>
 <div class="warn"><b>Codex</b> ที่มากับแอป ChatGPT รุ่นใหม่ต้องใช้ <b>Scene 0.8.4 ขึ้นไป</b> (0.8.3 ต่อไม่ได้ และไม่มีอะไรเตือน) · Codex CLI รุ่นเก่าใช้ <code>codex mcp add</code> ไม่ได้ จึงให้แก้ไฟล์เป็นหลัก</div>
 <div class="warn">สิ่งที่ AI อ่านจะถูกส่งไปยังบริการนั้น (นอกประเทศ) ใช้กับระบบจำลองเท่านั้น</div>
 <div class="warn">Claude Code และ Codex สั่งเครื่องได้: เปิดจาก<b>โฟลเดอร์ว่าง</b> ใน terminal ที่<b>ไม่มี token</b> · อย่าใส่ใน <code>.mcp.json</code> ของโปรเจกต์</div>
-<div class="credit">ลองแล้ว: Claude Code และ Claude Desktop ตอบตรงกับจอ Scene ทั้งก่อนและหลังอนุญาต</div>
 </div></div>
 
 ---
@@ -470,8 +470,6 @@ $env:TELEGRAM_BOT_TOKEN = [System.Net.NetworkCredential]::new('', $s).Password
 read -s TELEGRAM_BOT_TOKEN; export TELEGRAM_BOT_TOKEN
 ```
 
-<div class="tip">Windows: ถ้าขึ้นคำเตือนวางหลายบรรทัด กด <b>Paste anyway</b> · วางแล้ว<b>อย่าเพิ่งกด Enter</b> พิมพ์ค่าตรงที่ถามแล้วกด <span class="kbd">Enter</span> ทีละค่า · หลังค่าสุดท้ายกด <span class="kbd">Enter</span> อีกครั้ง</div>
-
 3. ทักบอตของคุณ 1 ข้อความ แล้วรัน
 
 <div class="os win">Windows PowerShell</div>
@@ -490,6 +488,7 @@ export TELEGRAM_CHAT_ID=<เลขที่โปรแกรมบอก>
 
 
 </div><div>
+<div class="tip">Windows: ถ้าขึ้นคำเตือนวางหลายบรรทัด กด <b>Paste anyway</b> · วางแล้ว<b>อย่าเพิ่งกด Enter</b> พิมพ์ค่าตรงที่ถามแล้วกด <span class="kbd">Enter</span> ทีละค่า · หลังค่าสุดท้ายกด <span class="kbd">Enter</span> อีกครั้ง</div>
 <div class="warn"><b>ห้าม</b>วาง token ในโค้ด แชต หรือไฟล์ในโฟลเดอร์ · <b>ห้าม</b>ถ่ายภาพหน้าแชต BotFather</div>
 <div class="warn">terminal ที่ถือ token <b>ห้ามใช้รัน AI agent</b> ให้แยกคนละหน้าต่าง</div>
 <div class="tip">เลิกคาบ: BotFather › <code>/revoke</code> · พร้อมรูป: <code>cookbook-kit/docs/telegram-setup/README_th.md</code></div>
