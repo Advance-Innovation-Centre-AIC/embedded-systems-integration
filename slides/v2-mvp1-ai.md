@@ -262,7 +262,7 @@ python3 local_agent.py --chat
 
 <img src="img/v2/ai/popup_connect.webp" alt="หน้าต่าง (ชื่อโปรแกรม) ขอเข้าถึงข้อมูลใน Scene ปุ่ม ไม่อนุญาต และ อนุญาต" style="max-height:265px;display:block;margin:0 auto">
 <div class="warn">หน้าต่างนี้ขึ้นตอนถามข้อแรก กด <b>อนุญาต</b> ภายใน 2 นาที · ปุ่มที่เลือกไว้คือ <b>ไม่อนุญาต</b> อย่ากด Enter</div>
-<div class="credit">ในภาพ โปรแกรมชื่อ mcptee.sh คือตัวบันทึกของผู้ซ้อม เครื่องคุณจะขึ้นชื่ออื่น</div>
+<div class="credit">ในภาพ โปรแกรมชื่อ python3 คือโปรแกรมของผู้ซ้อม เครื่องคุณอาจขึ้นชื่ออื่น</div>
 </div></div>
 
 ---
