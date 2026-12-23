@@ -800,7 +800,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <li><span>ใน <b>BENTO IDE</b> กดการ์ดจอนั้น</span><img src="img/steps/s13/s13-mi-03.webp" alt="ภาพขั้น 3: การ์ดตัวอย่างจอของสาย (เลข 3)"></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Open in Python</b> (ถ้าขึ้นกล่อง <b>แทนที่โค้ดในตัวแก้ไข?</b> กดปุ่มม่วง <b>เปิด …</b>)</span><img src="img/steps/s13/s13-mi-04.webp" alt="ภาพขั้น 4: ปุ่ม Open in Python (เลข 4)"></li>
 <li><span>สลับไปหน้าต่าง <b>BENTO Scene</b></span><img src="img/steps/s13/s13-mi-05.webp" alt="ภาพขั้น 5: หน้าต่าง BENTO Scene (เลข 5)"></li>
-<li><span>ใน <b>BENTO Scene</b> เปิดระบบนี้ใน Scene ก่อน (BENTO IDE จำการจับคู่ครั้งล่าสุดเท่านั้น เปลี่ยนไปใช้อีกระบบ หรือกลับมาจากระบบอื่นที่จับคู่ไว้ ให้จับคู่ใหม่ · Scene ต้องเปิดระบบตรงกับตัวอย่าง): ถ้า Scene แชร์ให้บอร์ดอยู่แล้ว ไม่ต้องเปลี่ยนการเชื่อมต่อ จับคู่ได้เลย ถ้ายังไม่แชร์ ให้ตั้งเป็น <b>เครื่องนี้เท่านั้น</b> ก่อน › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> (ขั้นเต็ม คาบ 1 กิจกรรม 1)</span><img src="img/course/s01-pair-scene.webp" alt="หน้าต่างจับคู่ BENTO IDE ของ Scene เลข 1 รหัส 9 ตัวกับเวลาที่ใช้ได้อีก เลข 2 คิวอาร์ เลข 3 รายการที่อยู่สำหรับคัดลอก แถวล่างสุดคือ IDE บนเครื่องนี้"></li>
+<li><span>ใน <b>BENTO Scene</b> เปิดระบบนี้ใน Scene ก่อน (BENTO IDE จำการจับคู่ครั้งล่าสุดเท่านั้น เปลี่ยนไปใช้อีกระบบ หรือกลับมาจากระบบอื่นที่จับคู่ไว้ ให้จับคู่ใหม่ · Scene ต้องเปิดระบบตรงกับตัวอย่าง): ถ้า Scene แชร์ให้บอร์ดอยู่แล้ว ไม่ต้องเปลี่ยนการเชื่อมต่อ จับคู่ได้เลย ถ้ายังไม่แชร์ ให้ตั้งเป็น <b>เครื่องนี้เท่านั้น</b> ก่อน › กด <b>จับคู่ BENTO IDE</b> › กด <b>คัดลอก</b> ที่แถว <b>IDE บนเครื่องนี้</b> (ขั้นเต็ม คาบ 1 กิจกรรม 1)</span><img src="img/course/s01-pair-scene.webp" alt="หน้าต่างจับคู่ BENTO IDE ของ Scene เลข 1 ช่องให้โปรแกรมใน BENTO IDE แทนอุปกรณ์ (ปล่อยตามเดิม) เลข 2 รหัส 9 ตัวกับเวลาที่ใช้ได้อีก เลข 3 รายการที่อยู่สำหรับคัดลอก แถวล่างสุดคือ IDE บนเครื่องนี้"></li>
 </ol>
 </div>
 
@@ -1169,7 +1169,7 @@ while True:
 <li><span>ใน <b>BENTO IDE</b> พิมพ์ 2 บรรทัด <code>import mqtt</code> และ <code>print(mqtt.pair("รหัส", "IP"))</code> ใช้รหัสกับ IP บนแผ่นรหัสของ Scene</span><img src="img/steps/s13/s13-sp-08.webp" alt="ภาพขั้น 8: ช่องโค้ดว่าง ที่พิมพ์ 2 บรรทัด (เลข 8)"></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Program to Device</b></span><img src="img/steps/s13/s13-sp-09.webp" alt="ภาพขั้น 9: BENTO IDE ปุ่ม Program to Device (เลข 9)"></li>
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> (reTerminal ไม่มีกล่อง Replace)</span><img src="img/steps/s13/s13-sp-10.webp" alt="ภาพขั้น 10: กล่อง Upload Successful ปุ่ม OK (เลข 10)"></li>
-<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ แล้วกด <b>รับเข้า</b> <small>(ภาพ: บอร์ดอีกตัว)</small></span><img src="img/steps/s13/s13-sp-11.webp" alt="ภาพขั้น 11: Scene ปุ่มรับเข้า (เลข 11)"></li>
+<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ แล้วกด <b>รับบอร์ดนี้</b> <small>(ภาพ: บอร์ดอีกตัว)</small></span><img src="img/steps/s13/s13-sp-11.webp" alt="ภาพขั้น 11: Scene ปุ่มรับบอร์ดนี้ (เลข 11)"></li>
 <li><span>ใน <b>BENTO Scene</b> แผ่นรหัส กด <b>เสร็จ</b></span><img src="img/steps/s13/s13-sp-12.webp" alt="ภาพขั้น 12: Scene ปุ่มเสร็จ (เลข 12)"></li>
 </ol>
 </div>

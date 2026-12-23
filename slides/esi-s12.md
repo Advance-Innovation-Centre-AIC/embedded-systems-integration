@@ -1153,7 +1153,7 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 28">
 <li><span><span class="t">สลับไปที่ <b>BENTO Scene</b></span><img src="img/steps/s12/click/a2d-29.webp" alt="เลข 29 หน้าต่าง BENTO Scene ที่แถบชื่อ"></span></li>
-<li><span><span class="t"><b class="app">BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> กด <b>รับเข้า</b></span><img src="img/steps/s12/click/a2d-30.webp" alt="เลข 30 ปุ่ม รับเข้า กล่องบอกบทบาท เซนเซอร์"></span></li>
+<li><span><span class="t"><b class="app">BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> กด <b>รับบอร์ดนี้</b></span><img src="img/steps/s12/click/a2d-30.webp" alt="เลข 30 ปุ่ม รับบอร์ดนี้"></span></li>
 <li><span><span class="t"><b class="app">BENTO Scene</b> กด <b>เสร็จ</b></span><img src="img/steps/s12/click/a2d-31.webp" alt="เลข 31 ปุ่ม เสร็จ"></span></li>
 </ol>
 </div>
@@ -1162,7 +1162,7 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> <code>pair: wrong or expired code</code> กด <b>สร้างรหัสใหม่</b> ใน Scene · <code>pair: cannot reach the Scene</code> ตรวจ IP และ Wi-Fi วงเดียวกัน (รหัสอายุ 10 นาที) · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b></div>
 
-<div class="credit">ภาพจาก BENTO Scene บน Linux ที่แชร์แล้ว (ระบบและชื่อบอร์ดในภาพเป็นของเครื่องทดสอบ) IP และรหัสปิดทึบ · คำขอเข้าร่วมในภาพมาจากโปรแกรมทดสอบแทนบอร์ด</div>
+<div class="credit">ภาพจาก BENTO Scene บน Linux ที่แชร์แล้ว (ระบบและชื่อบอร์ดในภาพเป็นของเครื่องทดสอบ) IP และรหัสปิดทึบ · คำขอเข้าร่วมในภาพมาจากโปรแกรมทดสอบแทนบอร์ด · การ์ดรับบอร์ดถ่ายจาก BENTO Scene 0.9.4 กับบอร์ดจำลอง</div>
 
 ---
 

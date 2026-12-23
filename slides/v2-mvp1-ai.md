@@ -257,12 +257,12 @@ python3 local_agent.py --chat
 </div><div>
 
 <img src="img/v2/s04_K_ai_popup_on.webp" alt="หน้าต่าง เปิดผู้ช่วย AI (MCP) ที่ขึ้นตอนเปิดสวิตช์" style="width:62%;display:block;margin:0 auto;box-shadow:none">
-<img src="img/v2/s04_K_ai_popup_on_btn.webp" alt="ปุ่ม อนุญาต และ ไม่อนุญาต โดยปุ่มที่เลือกไว้คือ ไม่อนุญาต" style="width:62%;display:block;margin:0 auto;box-shadow:none">
+<img src="img/v2/s04_K_ai_popup_on_btn.webp" alt="ปุ่ม ไม่อนุญาต และ อนุญาต โดยปุ่มที่เลือกไว้คือ ไม่อนุญาต" style="width:62%;display:block;margin:0 auto;box-shadow:none">
 <div class="credit">ข้อ 3 (ครั้งที่ 1) กด <b>อนุญาต</b> · ด้านล่างคือครั้งที่ 2 ตอนถาม</div>
 
-<img src="img/v2/ai/popup_connect.webp" alt="หน้าต่าง โปรแกรม (ชื่อแอป) ขออ่านข้อมูลจาก Scene ปุ่ม อนุญาต และ ไม่อนุญาต" style="max-height:265px;display:block;margin:0 auto">
+<img src="img/v2/ai/popup_connect.webp" alt="หน้าต่าง (ชื่อโปรแกรม) ขอเข้าถึงข้อมูลใน Scene ปุ่ม ไม่อนุญาต และ อนุญาต" style="max-height:265px;display:block;margin:0 auto">
 <div class="warn">หน้าต่างนี้ขึ้นตอนถามข้อแรก กด <b>อนุญาต</b> ภายใน 2 นาที · ปุ่มที่เลือกไว้คือ <b>ไม่อนุญาต</b> อย่ากด Enter</div>
-<div class="credit">ในภาพ โปรแกรมชื่อ mcptee.sh คือตัวบันทึกของผู้ซ้อม เครื่องคุณจะขึ้นชื่ออื่น</div>
+<div class="credit">ในภาพ โปรแกรมชื่อ python3 คือโปรแกรมของผู้ซ้อม เครื่องคุณอาจขึ้นชื่ออื่น</div>
 </div></div>
 
 ---

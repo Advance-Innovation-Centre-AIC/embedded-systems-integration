@@ -1040,7 +1040,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 8">
 <li><span>ใน <b>BENTO Scene</b> กล่อง <b>ยืนยันว่าเป็นเจ้าของ</b> ใส่ <b>รหัสลับของเจ้าของ</b></span><img src="img/steps/s10/st-mb_secret-9.webp" alt="ช่อง รหัสลับของเจ้าของ เลข 9"></li>
-<li><span>ใน <b>BENTO Scene</b> กด <b>ยืนยัน</b> (ใช้ได้ 5 นาที)</span><img src="img/steps/s10/st-mb_confirm-10.webp" alt="ปุ่ม ยืนยัน เลข 10"></li>
+<li><span>ใน <b>BENTO Scene</b> กด <b>ยืนยันตัวตน</b> (ใช้ได้ 5 นาที)</span><img src="img/steps/s10/st-mb_confirm-10.webp" alt="ปุ่ม ยืนยันตัวตน เลข 10"></li>
 <li><span>ใน <b>BENTO Scene</b> ดูรายการ <b>เครื่องที่เชื่อมต่อได้</b> ต้องมี IP นั้น</span><img src="img/steps/s10/st-mb_list-11.webp" alt="รายการ เครื่องที่เชื่อมต่อได้ พร้อมปุ่มลบ เลข 11"></li>
 <li><span>ใน <b>BENTO Scene</b> มุมขวาบนของหน้าตั้งค่า กด ✕</span><img src="img/steps/s10/st-mb_close-12.webp" alt="ปุ่มปิดหน้าตั้งค่า เลข 12"></li>
 </ol>
@@ -1861,7 +1861,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="boss"><b>ผ่านเมื่อ:</b> ผลภารกิจหลังแก้ไม่แย่ลงกว่าก่อนแก้ (ผ่านเหมือนเดิม หรืออธิบายจากค่าตอนตัดสินว่าไม่ผ่านเพราะอะไร) ผลตรวจ 13 ข้อสองครั้ง (ก่อน/หลังแก้) และหลักฐานข้อ 10–13 อย่างน้อย 3 ข้อ</div>
 
-<div class="cols"><div><div style="overflow:hidden;width:584px;height:214px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจผ่านครบทุกข้อ" style="display:block;max-width:none;width:1380px;margin:-736px 0 0 -782px;filter:none"></div></div></div>
+<div class="cols"><div><div style="overflow:hidden;width:584px;height:214px;border-radius:10px;border:1px solid #cfd8dc"><img src="img/guide/mission_tab_pass.webp" alt="แท็บภารกิจผ่านครบทุกข้อ" style="display:block;max-width:none;width:1172px;margin:-740px 0 0 -565px;filter:none"></div></div></div>
 <div style="overflow:hidden;width:584px;height:126px;border-radius:10px;border:1px solid #cfd8dc;margin-top:10px"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ ข้อ 10 ถึง 13 ตรวจตอนรัน" style="display:block;max-width:none;width:612px;margin:-664px 0 0 -14px;filter:none"></div>
 <div class="credit">ภาพจาก BENTO Scene หลักฐาน: ภารกิจผ่าน และข้อ 10–13 ที่ต้องพิสูจน์ตอนรัน</div>
 
@@ -2225,8 +2225,8 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
-<div class="shot"><img src="img/steps/s10/rb-29.webp" alt="เลข 29 ปุ่ม รับเข้า" style="max-height:330px"></div>
-<ol class="steps" style="counter-reset:st 28"><li><span>ใน <b>BENTO Scene</b> กล่อง บอร์ดขอเข้าร่วม ตรวจชื่อ แล้วกด <b>รับเข้า</b></span></li></ol>
+<div class="shot"><img src="img/steps/s10/rb-29.webp" alt="เลข 29 ปุ่ม รับบอร์ดนี้" style="max-height:330px"></div>
+<ol class="steps" style="counter-reset:st 28"><li><span>ใน <b>BENTO Scene</b> กล่อง บอร์ดขอเข้าร่วม ตรวจชื่อ แล้วกด <b>รับบอร์ดนี้</b></span></li></ol>
 </div>
 <div>
 <div class="shot"><img src="img/steps/s10/rb-30.webp" alt="เลข 30 ปุ่ม เสร็จ" style="max-height:330px"></div>
@@ -2234,7 +2234,7 @@ listen()                         # 294 ข้อ 4 อ่านก่อน subs
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> กล่องปิด บอร์ดอยู่ในรายการบอร์ดของแผง ต่อบอร์ด</div></div>
-<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
+<div class="credit">ภาพจากการลองจริงบน Eva Kit กับ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้ · การ์ดรับบอร์ดถ่ายจาก BENTO Scene 0.9.4 กับบอร์ดจำลอง</div>
 
 ---
 
@@ -2401,13 +2401,13 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 <ol class="steps" style="counter-reset:st 43">
 <li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span><img src="img/steps/s10/st-rt_ptd-44.webp" alt="ปุ่ม Program to Device เลข 44"></li>
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> (ครั้งแรก IDE ถาม PIN ก่อน: หน้า "กิจกรรม 1 ขั้น 1 บนเครื่องจริง" ข้อ 11–16)</span><img src="img/steps/s10/st-upok-45.webp" alt="ปุ่ม OK ของ Upload Successful เลข 45" style="max-height:140px"></li>
-<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับเข้า</b> ภายใน 2 นาทีหลังข้อ 44</span><img src="img/steps/s10/st-sc_accept-46.webp" alt="ปุ่ม รับเข้า เลข 46"></li>
+<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับบอร์ดนี้</b> ภายใน 2 นาทีหลังข้อ 44</span><img src="img/steps/s10/st-sc_accept-46.webp" alt="ปุ่ม รับบอร์ดนี้ เลข 46"></li>
 <li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span><img src="img/steps/s10/st-sc_done-47.webp" alt="ปุ่ม เสร็จ เลข 47"></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> TERMINAL ขึ้นบรรทัดที่มี <code>device_id</code> และ Scene ขึ้น <b>บอร์ดขอเข้าร่วม</b> → กด <b>รับเข้า</b> ภายใน 2 นาที</div>
+<div class="see"><b>ควรเห็น</b> TERMINAL ขึ้นบรรทัดที่มี <code>device_id</code> และ Scene ขึ้น <b>บอร์ดขอเข้าร่วม</b> → กด <b>รับบอร์ดนี้</b> ภายใน 2 นาที</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO IDE, BENTO Scene · ภาพจากการลองบน Eva Kit ของเราขึ้นชื่อ bento-rt-board · ภาพจากการลองบน Eva Kit</div>
+<div class="credit">ภาพจาก BENTO IDE, BENTO Scene · ภาพจากการลองบน Eva Kit ของเราขึ้นชื่อ bento-rt-board · ภาพจากการลองบน Eva Kit · การ์ดรับบอร์ดถ่ายจาก BENTO Scene 0.9.4 กับบอร์ดจำลอง</div>
 
 ---
 
@@ -2496,7 +2496,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 </div><div class="c40">
 <div class="shot"><img src="img/steps/s10/s10-myscene-2-ab.webp" alt="แผงต่อบอร์ดขึ้นบอร์ด bento-mc-mid และแท็บภารกิจขึ้นผ่าน" style="max-height:400px"></div>
-<div class="credit">ภาพจาก BENTO Scene 0.6.9 (รุ่นก่อน ภาพนี้ยังไม่ตั้งรหัสลับ ของเราต้องตั้ง) A บอร์ดของเรา B ผลของภารกิจ</div>
+<div class="credit">ภาพจาก BENTO Scene 0.9.4 (ภาพนี้ยังไม่ตั้งรหัสลับ ของเราต้องตั้ง) A บอร์ดของเรา B ผลของภารกิจ</div>
 </div></div>
 
 ---

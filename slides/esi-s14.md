@@ -483,7 +483,7 @@ Embedded Systems Integration คาบ 14 / 15
 <div class="sg">
 <ol class="steps" style="counter-reset:st 6">
 <li>ใน <b>BENTO Scene</b> หน้าต่างยืนยัน พิมพ์รหัสลับของเจ้าของ<img src="img/steps/s14/s14-st-prep-07.webp" alt="ช่องรหัสลับในหน้าต่างยืนยันว่าเป็นเจ้าของ เลข 7"><span class="ok">รหัสขึ้นเป็นจุด</span></li>
-<li>ใน <b>BENTO Scene</b> หน้าต่างเดียวกัน กด <b>ยืนยัน</b><img src="img/steps/s14/s14-st-prep-08.webp" alt="ปุ่ม ยืนยัน เลข 8"><span class="ok">ที่อยู่ขึ้นใต้ <b>เครื่องที่เชื่อมต่อได้</b></span></li>
+<li>ใน <b>BENTO Scene</b> หน้าต่างเดียวกัน กด <b>ยืนยันตัวตน</b><img src="img/steps/s14/s14-st-prep-08.webp" alt="ปุ่ม ยืนยันตัวตน เลข 8"><span class="ok">ที่อยู่ขึ้นใต้ <b>เครื่องที่เชื่อมต่อได้</b></span></li>
 </ol>
 </div>
 
@@ -1678,7 +1678,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 4">
-<li>Scene ต้องเปิดระบบตรงกับตัวอย่าง · ถ้าจับคู่ครั้งล่าสุดไม่ใช่ระบบนี้: ถ้า Scene แชร์ให้บอร์ดอยู่แล้ว ไม่ต้องเปลี่ยนการเชื่อมต่อ จับคู่ได้เลย ถ้ายังไม่แชร์ ให้ตั้งเป็น <b>เครื่องนี้เท่านั้น</b> ก่อน › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็ม คาบ 1 กิจกรรม 1)<img src="img/course/s01-pair-scene.webp" alt="หน้าต่างจับคู่ BENTO IDE ของ Scene เลข 1 รหัส 9 ตัวกับเวลาที่ใช้ได้อีก เลข 2 คิวอาร์ เลข 3 รายการที่อยู่สำหรับคัดลอก แถวล่างสุดคือ IDE บนเครื่องนี้"><span class="ok">การ์ด <b>เชื่อมต่อ BENTO Scene</b> ขึ้น <b>จับคู่กับ … แล้ว</b></span></li>
+<li>Scene ต้องเปิดระบบตรงกับตัวอย่าง · ถ้าจับคู่ครั้งล่าสุดไม่ใช่ระบบนี้: ถ้า Scene แชร์ให้บอร์ดอยู่แล้ว ไม่ต้องเปลี่ยนการเชื่อมต่อ จับคู่ได้เลย ถ้ายังไม่แชร์ ให้ตั้งเป็น <b>เครื่องนี้เท่านั้น</b> ก่อน › กด <b>จับคู่ BENTO IDE</b> › ปล่อย <code>SCENE_IP</code> ว่าง (ขั้นเต็ม คาบ 1 กิจกรรม 1)<img src="img/course/s01-pair-scene.webp" alt="หน้าต่างจับคู่ BENTO IDE ของ Scene เลข 1 ช่องให้โปรแกรมใน BENTO IDE แทนอุปกรณ์ (ปล่อยตามเดิม) เลข 2 รหัส 9 ตัวกับเวลาที่ใช้ได้อีก เลข 3 รายการที่อยู่สำหรับคัดลอก แถวล่างสุดคือ IDE บนเครื่องนี้"><span class="ok">การ์ด <b>เชื่อมต่อ BENTO Scene</b> ขึ้น <b>จับคู่กับ … แล้ว</b></span></li>
 <li>ใน <b>BENTO IDE</b> ดูบรรทัด 1 ยังเป็น <code>SCENE_IP = ""</code> ไม่ต้องแก้<img src="img/steps/s14/s14-st-mis-06.webp" alt="หกบรรทัดแรกของโค้ด เริ่มที่ SCENE_IP เลข 6 (ภาพถ่ายตอนลากเลือกไว้ ไม่ต้องเลือก)"><span class="ok">บรรทัด 1 คือ <code>SCENE_IP = ""</code></span></li>
 </ol>
 </div>
@@ -1842,7 +1842,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 8">
-<li>ใน <b>BENTO Scene</b> การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม<img src="img/steps/s14/s14-st-sec-09.webp" alt="ลายนิ้วมือกุญแจของบอร์ดในการ์ดคำขอ เลข 9"><span class="ok">ต่างกลุ่มไหน กด <b>ไม่รับ</b> · ภาพใช้คำขอจากบอร์ดจำลอง</span></li>
+<li>ใน <b>BENTO Scene</b> การ์ดคำขอ เทียบลายนิ้วมือกับจอบอร์ดทีละกลุ่ม<img src="img/steps/s14/s14-st-sec-09.webp" alt="ลายนิ้วมือกุญแจของบอร์ดในการ์ดคำขอ เลข 9"><span class="ok">ต่างกลุ่มไหน กด <b>ปฏิเสธ</b> · ภาพใช้คำขอจากบอร์ดจำลอง</span></li>
 <li>ใน <b>BENTO Scene</b> การ์ดเดิม ที่ <b>ระดับกุญแจ</b> เลือกพร้อมผู้สอน<img src="img/steps/s14/s14-st-sec-10.webp" alt="ช่อง ระดับกุญแจ เลข 10"><span class="ok">วงกลมหน้าระดับถูกเลือก</span></li>
 </ol>
 </div>
@@ -1853,7 +1853,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 10">
-<li>ใน <b>BENTO Scene</b> ตรงทุกกลุ่มแล้ว กด <b>รับเข้า</b><img src="img/steps/s14/s14-st-sec-11.webp" alt="ปุ่ม รับเข้า เลข 11"><span class="ok">Scene ถามรหัสลับ</span></li>
+<li>ใน <b>BENTO Scene</b> ตรงทุกกลุ่มแล้ว กด <b>รับบอร์ดนี้</b><img src="img/steps/s14/s14-st-sec-11.webp" alt="ปุ่ม รับบอร์ดนี้ เลข 11"><span class="ok">Scene ถามรหัสลับ</span></li>
 <li>ใน <b>BENTO Scene</b> หน้าต่างยืนยัน พิมพ์รหัสลับของเจ้าของ<img src="img/steps/s14/s14-st-sec-12.webp" alt="ช่อง รหัสลับของเจ้าของ ในหน้าต่าง ยืนยันว่าเป็นเจ้าของ เลข 12"><span class="ok">รหัสขึ้นเป็นจุด</span></li>
 </ol>
 </div>
@@ -1864,7 +1864,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 12">
-<li>ใน <b>BENTO Scene</b> หน้าต่างเดียวกัน กด <b>ยืนยัน</b><img src="img/steps/s14/s14-st-sec-13.webp" alt="ปุ่ม ยืนยัน ในหน้าต่าง ยืนยันว่าเป็นเจ้าของ เลข 13"><span class="ok">แถว Eva Kit ขึ้นว่ายืนยันแล้ว</span></li>
+<li>ใน <b>BENTO Scene</b> หน้าต่างเดียวกัน กด <b>ยืนยันตัวตน</b><img src="img/steps/s14/s14-st-sec-13.webp" alt="ปุ่ม ยืนยันตัวตน ในหน้าต่าง ยืนยันว่าเป็นเจ้าของ เลข 13"><span class="ok">แถว Eva Kit ขึ้นว่ายืนยันแล้ว</span></li>
 <li>ใน <b>BENTO IDE</b> แถบซ้ายบน กด <b>Program to Device</b><img src="img/steps/s14/s14-st-sec-14.webp" alt="ปุ่ม Program to Device เลข 14"><span class="ok">ไฟล์ทาง A ของคาบ 5 ต่อกลับได้</span></li>
 </ol>
 </div>
@@ -1897,7 +1897,7 @@ net_icon.color(0xE5484D)
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 0">
-<li>บนโน้ตบุ๊กหรือมือถือ เริ่มอัดจอ แล้วรันเส้นทางเต็มหนึ่งรอบ<img src="img/steps/s14/s14-st-demo-01.webp" alt="จอ Scene ที่จะอัด เลข 1"><span class="ok">ได้คลิปสำรองในเครื่อง</span></li>
+<li>บนโน้ตบุ๊กหรือมือถือ เริ่มอัดจอ แล้วรันเส้นทางเต็มหนึ่งรอบ<img src="img/guide/bs_window.webp" alt="จอ Scene ที่จะอัด"><span class="ok">ได้คลิปสำรองในเครื่อง</span></li>
 <li>บนโน้ตบุ๊ก ใน <b>System Settings</b> › <b>Wi-Fi</b> (Windows: <b>Settings</b> หน้า <b>Network &amp; internet</b>) กดสวิตช์ <b>Wi-Fi</b> ให้ปิด<img src="img/steps/s14/s14-st-demo-02.webp" alt="สวิตช์ Wi-Fi ในหน้า System Settings ของ Mac เลข 2"><span class="ok">สวิตช์ <b>Wi-Fi</b> เป็นสีเทา</span></li>
 </ol>
 </div>

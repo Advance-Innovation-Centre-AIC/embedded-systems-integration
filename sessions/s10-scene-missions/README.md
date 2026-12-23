@@ -115,9 +115,9 @@
 
 <img src="../../slides/img/steps/s10/st-mb_secret-9.webp" alt="ช่อง รหัสลับของเจ้าของ เลข 9" width="560">
 
-**10.** ใน **BENTO Scene** กด **ยืนยัน** (ใช้ได้ 5 นาที)
+**10.** ใน **BENTO Scene** กด **ยืนยันตัวตน** (ใช้ได้ 5 นาที)
 
-<img src="../../slides/img/steps/s10/st-mb_confirm-10.webp" alt="ปุ่ม ยืนยัน เลข 10" width="560">
+<img src="../../slides/img/steps/s10/st-mb_confirm-10.webp" alt="ปุ่ม ยืนยันตัวตน เลข 10" width="560">
 
 **11.** ใน **BENTO Scene** ดูรายการ **เครื่องที่เชื่อมต่อได้** ต้องมี IP นั้น
 
@@ -238,7 +238,7 @@
 
 **7.** ใน **BENTO Scene** ถ้า Scene แชร์ให้บอร์ดอยู่แล้ว ไม่ต้องเปลี่ยนการเชื่อมต่อ จับคู่ได้เลย ถ้ายังไม่แชร์ ให้ตั้งเป็น **เครื่องนี้เท่านั้น** ก่อน › กด **จับคู่ BENTO IDE** › กด **คัดลอก** ที่แถว **IDE บนเครื่องนี้** (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1 · Scene ต้องเปิดระบบตรงกับตัวอย่าง)
 
-<img src="../../slides/img/course/s01-pair-scene.webp" alt="หน้าแชร์และจับคู่ของ Scene ปุ่มจับคู่ BENTO IDE และปุ่มคัดลอก" width="560">
+<img src="../../slides/img/course/s01-pair-scene.webp" alt="หน้าต่าง จับคู่ BENTO IDE ของ Scene และปุ่มคัดลอก" width="560">
 
 **8.** ใน **BENTO IDE** ปุ่ม **BENTO Scene** › วางในช่อง **ข้อความ QR** › **จับคู่ · Pair**
 
@@ -582,7 +582,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 <img src="../../slides/img/guide/bs_modbus.webp" alt="หน้าต่าง Scene ระบบฟาร์มผัก แผงรีจิสเตอร์ PLC ด้านขวา และการ์ดถังน้ำ T-101" width="720">
 
-*ช่องระดับถัง 599 ในแผงรีจิสเตอร์ = 59.9 % บนการ์ดถัง T-101 พอร์ตในภาพเป็นของเครื่องที่ถ่าย*
+*ช่องระดับถัง 594 ในแผงรีจิสเตอร์ = 59.4 % บนการ์ดถัง T-101 (เลขของคุณจะต่าง) พอร์ตในภาพเป็นของเครื่องที่ถ่าย*
 
 - **ตัวอย่าง:** [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) กับระบบสายบรรจุขวด PET หรือ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) กับระบบฟาร์มผัก (ไม่ขึ้นในช่องค้นหาของ Eva ห้ามลง Eva Kit ลง reTerminal ได้ตามขั้นด้านล่าง) เปิดเซิร์ฟเวอร์ Modbus ของระบบนั้นก่อน
 - **ทำ:**
@@ -1403,9 +1403,9 @@ mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")
 
 **ถ้าเห็นแบบนี้:** ถ้า TERMINAL ขึ้น `[REPL→Emulator] ไม่ได้เชื่อมต่อบอร์ด` หรือ `no attribute 'pair'` = ยังไม่ได้ต่อบอร์ด ทำข้อ 24–26 (Connect → KitProg3) จนเห็น `Connected to PSoC Edge E84` แล้วทำข้อ 27–28 ใหม่ เกิน 10 นาทีแล้ว ให้สร้างรหัสใหม่ใน Scene ก่อน
 
-**29.** ใน **BENTO Scene** กล่อง บอร์ดขอเข้าร่วม ตรวจชื่อ แล้วกด **รับเข้า**
+**29.** ใน **BENTO Scene** กล่อง บอร์ดขอเข้าร่วม ตรวจชื่อ แล้วกด **รับบอร์ดนี้**
 
-<img src="../../slides/img/steps/s10/rb-29.webp" alt="เลข 29 ปุ่ม รับเข้า" width="560">
+<img src="../../slides/img/steps/s10/rb-29.webp" alt="เลข 29 ปุ่ม รับบอร์ดนี้" width="560">
 
 TERMINAL ใน BENTO IDE ขึ้น `[PAIR] paired as 'bento-eva-board'`
 
@@ -1545,15 +1545,15 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 <img src="../../slides/img/steps/s10/st-upok-45.webp" alt="ปุ่ม OK ของ Upload Successful เลข 45" width="560">
 
-**46.** ใน **BENTO Scene** กล่อง **บอร์ดขอเข้าร่วม** ตรวจชื่อ `bento-rt-board` กด **รับเข้า** ภายใน 2 นาทีหลังข้อ 44
+**46.** ใน **BENTO Scene** กล่อง **บอร์ดขอเข้าร่วม** ตรวจชื่อ `bento-rt-board` กด **รับบอร์ดนี้** ภายใน 2 นาทีหลังข้อ 44
 
-<img src="../../slides/img/steps/s10/st-sc_accept-46.webp" alt="ปุ่ม รับเข้า เลข 46" width="560">
+<img src="../../slides/img/steps/s10/st-sc_accept-46.webp" alt="ปุ่ม รับบอร์ดนี้ เลข 46" width="560">
 
 **47.** ใน **BENTO Scene** กล่องรหัส กด **เสร็จ**
 
 <img src="../../slides/img/steps/s10/st-sc_done-47.webp" alt="ปุ่ม เสร็จ เลข 47" width="560">
 
-**ควรเห็น:** TERMINAL ขึ้นบรรทัดที่มี `device_id` และ Scene ขึ้น **บอร์ดขอเข้าร่วม** → กด **รับเข้า** ภายใน 2 นาที
+**ควรเห็น:** TERMINAL ขึ้นบรรทัดที่มี `device_id` และ Scene ขึ้น **บอร์ดขอเข้าร่วม** → กด **รับบอร์ดนี้** ภายใน 2 นาที
 
 **48.** ใน **BENTO IDE** แถบเครื่องมือ กด **Examples**
 
@@ -1635,7 +1635,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
   <img src="../../slides/img/guide/l23_lamp_alarm.webp" alt="หน้าต่าง Scene สำเนาระบบของฉัน" width="640">
 
-  *สำเนาระบบมีคำนำหน้าหัวข้อของตัวเอง (ดูแผงต่อบอร์ด)*
+  *สำเนาระบบมีคำนำหน้าหัวข้อของตัวเอง (ดูหัวข้อ tiny2/ ในแผงข้อความ MQTT)*
 
 - **เพิ่มเติม 3: ภารกิจยาก** สายฟาร์มลอง `fail_safe_soil` (เซนเซอร์ดินไม่ส่งข้อมูล ต้องหยุดรดน้ำ) กับ [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) ส่วนสายโรงงานลอง ม่านแสง ซ้ำที่ ×1 และ ×10 แล้วเทียบผล (สองตัวอย่างนี้อ่านใน Emulator เท่านั้น `fail_safe_soil` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-farm-scene-mid` ส่วนม่านแสง ผลตัดสิน: รันเองแล้วจด)
 - **เพิ่มเติม 4: Eva Kit ดูภารกิจ** ต่อ Eva Kit ตามหัวข้อ [ต่อบอร์ดจริงเข้า Scene](#real-board) (ลองแล้วจริงบน Eva Kit และ reTerminal) แล้วรันตัวอย่าง basic ของสายตัวเองบน Eva Kit (เลือกตัวที่ขึ้นในช่องค้นหาของ Eva ยกเว้น `hmi-farm-scene-basic` กับ `hmi-healthcare-scene-basic` ที่ซ่อนบน Eva และ `hmi-industry-scene-basic` ที่ต้องเปิดด้วยลิงก์) ดูว่าภารกิจนับข้อความจากบอร์ดไหน บอร์ดมีปัญหา: ทำใน Emulator

@@ -423,9 +423,9 @@
 <div class="when">0:40 – 1:20 · ช่วง 2 · reTerminal ก่อน แล้ว Eva Kit</div>
 <h1 id="%E0%B8%8A%E0%B9%88%E0%B8%A7%E0%B8%87-2-%E0%B8%88%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%A5%E0%B8%87-smart-hmi-%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9E%E0%B8%B1%E0%B8%81%E0%B8%9A%E0%B8%99%E0%B8%AA%E0%B8%AD%E0%B8%87%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94">ช่วง 2: จับคู่ใหม่ แล้วลง Smart HMI บ้านพักบนสองบอร์ด</h1>
 <div class="lead">ตัวอย่างเดียวกันลงได้ทั้งสองบอร์ด (ตัวกรอง Board ใน Examples หน้า 24) ทำ reTerminal ก่อน (จับคู่ด้วยโปรแกรม 2 บรรทัด) แล้วค่อยทำ Eva Kit</div>
-<div class="flow"><b>Scene<br />จับคู่บอร์ด</b><i>→</i><b>IDE<br />ส่งรหัสจับคู่</b><i>→</i><b>Scene<br />รับเข้า</b><i>→</i><b>IDE เปิดตัวอย่าง<br />วาง 5 บรรทัด</b><i>→</i><b>Program<br />to Device</b><i>→</i><b>จอขึ้น<br />LIVE</b></div>
+<div class="flow"><b>Scene<br />จับคู่บอร์ด</b><i>→</i><b>IDE<br />ส่งรหัสจับคู่</b><i>→</i><b>Scene<br />รับบอร์ดนี้</b><i>→</i><b>IDE เปิดตัวอย่าง<br />วาง 5 บรรทัด</b><i>→</i><b>Program<br />to Device</b><i>→</i><b>จอขึ้น<br />LIVE</b></div>
 <div class="fig" style="margin-top:.4em">
-<img class="s6dg" src="img/v2/an_s06_pairing_steps.svg" alt="การจับคู่ 5 จังหวะ 1 Scene สร้างรหัส ใช้ได้ 10 นาที 2 บอร์ดส่ง mqtt.pair รหัส 3 Scene ขึ้นการ์ด บอร์ดขอเข้าร่วม คนกดรับเข้า 4 Scene ส่งบันทึกการจับคู่ port ของ Scene tls_port หัวข้อ elder 5 บอร์ดต่อโบรกเกอร์ด้วยบันทึกนั้น" style="max-height:170px" />
+<img class="s6dg" src="img/v2/an_s06_pairing_steps.svg" alt="การจับคู่ 5 จังหวะ 1 Scene สร้างรหัส ใช้ได้ 10 นาที 2 บอร์ดส่ง mqtt.pair รหัส 3 Scene ขึ้นการ์ด บอร์ดขอเข้าร่วม คนกดรับบอร์ดนี้ 4 Scene ส่งบันทึกการจับคู่ port ของ Scene tls_port หัวข้อ elder 5 บอร์ดต่อโบรกเกอร์ด้วยบันทึกนั้น" style="max-height:170px" />
 </div>
 <div class="budget"><span>ชื่อบอร์ด reTerminal <b>bento-rt-board</b></span><span>ชื่อบอร์ด Eva Kit <b>bento-eva-board</b></span><span>บทบาท <b>ผู้ควบคุม</b></span><span>รหัสจับคู่ใช้ได้ <b>10 นาที ครั้งเดียว</b></span></div>
 </section>
@@ -454,12 +454,12 @@
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="20" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s06)" data-theme="default" lang="C" data-marpit-pagination="20" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s06);--theme:default;" data-marpit-pagination-total="57">
 <header><a href="../index.html#s06">หน้าหลักคอร์ส</a></header>
-<h2 id="reterminal-%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99-2-%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%A3%E0%B8%AB%E0%B8%B1%E0%B8%AA%E0%B8%88%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%88%E0%B8%B2%E0%B8%81-ide-%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%81%E0%B8%94%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B9%83%E0%B8%99-scene">reTerminal ขั้น 2: ส่งรหัสจับคู่จาก IDE แล้วกดรับเข้าใน Scene</h2>
+<h2 id="reterminal-%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99-2-%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%A3%E0%B8%AB%E0%B8%B1%E0%B8%AA%E0%B8%88%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%88%E0%B8%B2%E0%B8%81-ide-%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%81%E0%B8%94%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B9%83%E0%B8%99-scene">reTerminal ขั้น 2: ส่งรหัสจับคู่จาก IDE แล้วกดรับบอร์ดนี้ใน Scene</h2>
 <div class="play" style="grid-template-columns:1fr 1.2fr">
 <div>
 <div class="duo">
 <figure><img src="img/v2/s03_B1_08_ide_two_line_program_sent_rt.webp" alt="BENTO IDE ตัวแก้ไขมีสองบรรทัด import mqtt และ mqtt.pair ที่ปิดด้วยป้าย กล่อง Upload Successful 100% ปุ่ม OK" /><figcaption>ข้อ 2–3 ส่งแล้ว</figcaption></figure>
-<figure><img src="img/v2/s03_B1_07_scene_let_in_rt.webp" alt="BENTO Scene การ์ด บอร์ดขอเข้าร่วม ชื่ออุปกรณ์ bento-rt-board รหัสชิปและ IP ปิดด้วยป้าย บทบาท ผู้ควบคุม ปุ่ม รับเข้า และ ไม่รับ" /><figcaption>ข้อ 4 รับเข้า</figcaption></figure>
+<figure><img src="img/v2/s03_B1_07_scene_let_in_rt.webp" alt="BENTO Scene การ์ด บอร์ดขอเข้าร่วม ชื่ออุปกรณ์ bento-rt-board รหัสชิปเป็นของบอร์ดจำลอง IP ปิดด้วยป้าย บทบาท ผู้ควบคุม ปุ่ม รับบอร์ดนี้ และ ปฏิเสธ" /><figcaption>ข้อ 4 รับบอร์ดนี้</figcaption></figure>
 </div>
 <div class="credit">ภาพตอน TLS ปิด · แผง EMULATOR ไม่เกี่ยว</div>
 <div class="see" style="font-size:.74em"><b>ควรเห็น</b> TERMINAL: <code>'device_id': 'bento-rt-board'</code> <code>'port': &lt;พอร์ต&gt;</code> (TLS เปิด: <code>'tls_port'</code> = พอร์ต + 7000)</div>
@@ -474,7 +474,7 @@
 </code></pre>
 <ol class="steps" style="counter-reset:st 2">
 <li><span><b>Program to Device</b> (กล่อง <b>Upload Successful</b> เก่าค้าง: <b>OK</b> ก่อน) › <b>Is this your board?</b> › <b>Yes</b> (ขอ PIN: ทำแบบคาบ 3)</span></li>
-<li><span><span class="dev scene">BENTO Scene</span> การ์ด <b>บอร์ดขอเข้าร่วม</b> <code>bento-rt-board</code> <b>ผู้ควบคุม</b> › <b>รับเข้า</b> › <b>เสร็จ</b></span></li>
+<li><span><span class="dev scene">BENTO Scene</span> การ์ด <b>บอร์ดขอเข้าร่วม</b> <code>bento-rt-board</code> <b>ผู้ควบคุม</b> › <b>รับบอร์ดนี้</b> › <b>เสร็จ</b></span></li>
 </ol>
 <div class="warn" style="font-size:.74em">ค้าง <b>Preparing device... 10%</b> ได้ถึง 6 นาที อย่ากดซ้ำ · <code>PairError: unreachable</code>: หน้า 54 · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–42)</b></div>
 </div>
@@ -546,7 +546,7 @@
 mqtt.<span class="hljs-title function_ invoke__">pair</span>(<span class="hljs-string">&quot;&lt;รหัสจาก Scene&gt;&quot;</span>, <span class="hljs-string">&quot;&lt;IP บนแผ่นรหัส&gt;&quot;</span>, timeout_ms=<span class="hljs-number">120000</span>)
 </code></pre>
 <ol class="steps" style="counter-reset:st 4">
-<li><span><span class="dev scene">BENTO Scene</span> <b>บอร์ดขอเข้าร่วม</b> <code>bento-eva-board</code> › <b>รับเข้า</b> › <b>เสร็จ</b></span></li>
+<li><span><span class="dev scene">BENTO Scene</span> <b>บอร์ดขอเข้าร่วม</b> <code>bento-eva-board</code> › <b>รับบอร์ดนี้</b> › <b>เสร็จ</b></span></li>
 </ol>
 </div>
 </div>
@@ -820,7 +820,7 @@ mqtt.<span class="hljs-title function_ invoke__">subscribe</span>(T_ALARMS)
 <div>
 <div class="shot"><img src="img/v2/s03_B3_05_m4_pullcord_fail_no_press.webp" alt="BENTO Scene แผงล่างขวา เชือกดึงในห้องน้ำ 12 วินาที ×10 กรอบแดง ไม่ผ่าน ข้อ 2 care.ack_prio == 3 ไม่เกิดภายใน 2 นาทีในระบบ (= 12 วินาที) แถว ผ่าน ที่ 0.9 วินาที บอร์ดรายงานสัญญาณเตือน pullcord_call แถว ไม่ผ่าน ที่ 12 วินาที care.ack_prio == 3 แถว ยังไม่ได้ตัดสิน ระหว่าง 3 นาทีในระบบ (= 18 วินาที) ถึง 3 นาทีในระบบ + 30 วินาทีในระบบ ป้ายผัง ลำดับเตือนสูงสุด 3 ยังไม่มีใครรับทราบ" style="max-height:200px" /></div>
 <div class="credit">รอบที่<b>ไม่แตะจอ</b>: ข้อ 1 ผ่าน ข้อ 2 ไม่ผ่าน</div>
-<div class="s6v" style="margin-top:.3em"><img src="img/v2/s06_W2_pullcord_pass.webp" alt="แผงภารกิจ เชือกดึงในห้องน้ำ 18.9 วินาที ×10 กรอบเขียว ผ่าน ครบทุกข้อใน 18.9 วินาที แถว ผ่าน ที่ 0.9 วินาที pullcord_call แถว ผ่าน ที่ 6.2 วินาที care.ack_prio == 3 แถว ผ่าน ที่ 18.9 วินาที ระหว่าง 3 นาทีในระบบ (= 18 วินาที) ถึง 3 นาทีในระบบ + 30 วินาทีในระบบ" style="max-height:120px" /></div>
+<div class="s6v" style="margin-top:.3em"><img src="img/v2/s06_W2_pullcord_pass.webp" alt="แผงภารกิจ เชือกดึงในห้องน้ำ 18.9 วินาที ×10 กรอบเขียว ผ่าน ครบทุกข้อใน 18.9 วินาที แถว ผ่าน ที่ 0.9 วินาที pullcord_call แถว ผ่าน ที่ 6.2 วินาที care.ack_prio == 3 แถว ผ่าน ที่ 18.9 วินาที ระหว่าง 3 นาทีในระบบ (= 18 วินาที) ถึง 3 นาทีในระบบ + 30 วินาทีในระบบ" style="object-fit:contain;max-height:120px" /></div>
 <div class="s6cap">รอบที่<b>แตะ</b>: สามแถวเขียว</div>
 </div>
 <div>

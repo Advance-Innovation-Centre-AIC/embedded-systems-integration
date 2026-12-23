@@ -892,7 +892,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s07/s07-st-mb2.webp" alt="เลข 5 แถว Wi-Fi บนจอ reTerminal เลข IP ถูกปิด เลข 6 ช่องเพิ่มที่อยู่ เลข 7 ปุ่มเพิ่ม เลข 8 ช่องรหัสลับของเจ้าของ เลข 9 ปุ่มยืนยัน เลข 10 ปุ่มกากบาท" style="max-height:470px"></div>
+<div class="shot"><img src="img/steps/s07/s07-st-mb2.webp" alt="เลข 5 แถว Wi-Fi บนจอ reTerminal เลข IP ถูกปิด เลข 6 ช่องเพิ่มที่อยู่ เลข 7 ปุ่มเพิ่ม เลข 8 ช่องรหัสลับของเจ้าของ เลข 9 ปุ่มยืนยันตัวตน เลข 10 ปุ่มกากบาท" style="max-height:470px"></div>
 <div class="credit">ภาพจากจอ reTerminal และ BENTO Scene เลข IP และชื่อสถานที่ถูกปิดไว้</div>
 </div>
 <div>
@@ -901,7 +901,7 @@ Embedded Systems Integration คาบ 7 / 15
 <li><span>(โค้ช) ใน <b>BENTO Scene</b> ช่อง <b>เพิ่มที่อยู่</b> พิมพ์เลข IP จากขั้น 5</span></li>
 <li><span>(โค้ช) ใน <b>BENTO Scene</b> กด <b>เพิ่ม</b></span></li>
 <li><span>(โค้ช) ใน <b>BENTO Scene</b> หน้าต่าง <b>ยืนยันว่าเป็นเจ้าของ</b> พิมพ์รหัสลับของเจ้าของ Scene</span></li>
-<li><span>(โค้ช) ใน <b>BENTO Scene</b> กด <b>ยืนยัน</b></span></li>
+<li><span>(โค้ช) ใน <b>BENTO Scene</b> กด <b>ยืนยันตัวตน</b></span></li>
 <li><span>(โค้ช) ใน <b>BENTO Scene</b> มุมขวาของหน้าต่างตั้งค่า กด ✕</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> (ก่อนปิด) IP นั้นอยู่ใน <b>เครื่องที่เชื่อมต่อได้</b> พร้อมปุ่ม <b>ลบ</b></div>
