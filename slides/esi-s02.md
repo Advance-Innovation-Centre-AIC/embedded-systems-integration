@@ -1922,7 +1922,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> หน้าต่างสร้างโปรเจกต์ ฉากเปล่าถูกเลือก</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 และ 0.9.5 กล่องเทา = ข้อมูลที่ปิดไว้</div>
 
 ---
 
@@ -1943,7 +1943,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ช่องชื่อและคำนำหน้ากรอกครบ</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
+<div class="credit">ภาพจาก BENTO Scene 0.9.5</div>
 
 ---
 
@@ -1964,7 +1964,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 </div>
 <div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ฉาก myboards ในโหมดสร้าง มีแถบชิ้นส่วนด้านล่าง</div></div>
-<div class="credit">ภาพจาก BENTO Scene 0.7.4 กล่องเทา = ข้อมูลที่ปิดไว้</div>
+<div class="credit">ภาพจาก BENTO Scene 0.7.4 และ 0.9.5 กล่องเทา = ข้อมูลที่ปิดไว้</div>
 
 ---
 
