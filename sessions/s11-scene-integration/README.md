@@ -11,7 +11,7 @@
 <!-- glance -->
 <img src="../../slides/img/ex/hmi-datacenter-scene-mid.webp" alt="ภาพหน้าจอของจริงที่เกี่ยวกับคาบนี้" width="560">
 
-*ตัวอย่างจอหน้างานสายศูนย์ข้อมูล ป้าย **SIM จับคู่ BENTO IDE ใน Scene** แปลว่ายังไม่ได้ต่อ Scene (คำในภาพเป็นรุ่นก่อน)*
+*ตัวอย่างจอหน้างานสายศูนย์ข้อมูล ป้าย **SIM จับคู่ BENTO IDE ใน Scene** แปลว่ายังไม่ได้ต่อ Scene*
 
 **ตอนจบคาบ เราจะได้:** ต้นแบบ v0 ที่ชี้ได้ว่าข้อความวิ่งจาก Eva Kit ผ่าน Scene ไปถึงจอ reTerminal และคำสั่งวิ่งกลับมาทางหัวข้อไหน (ลงบอร์ดจริงด้วย Program to Device บอร์ดมีปัญหา: ทำบน BENTO Emulator ได้ทุกขั้น)
 
@@ -350,19 +350,19 @@ gpio.led(1).on()
 
 **12.** ใน <b>Emulator</b> แผง <b>Virtual Hardware Console</b> หมุน <b>POTEN</b> ไป 50
 
-<img src="../../slides/img/steps/s11/s11-r5-p-eva-12.webp" alt="เลข 12 ลูกบิด POTEN ที่ 50 (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น NO BROKER ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)" width="720">
+<img src="../../slides/img/steps/s11/s11-r5-p-eva-12.webp" alt="เลข 12 ลูกบิด POTEN ที่ 50 (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น จับคู่ BENTO IDE ใน Scene ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)" width="720">
 
-*เลข 12: ลูกบิด POTEN ที่ 50 (ภาพถ่ายก่อนจับคู่ จากรุ่นก่อน จอจึงขึ้น NO BROKER รุ่นนี้ขึ้น "จับคู่ BENTO IDE ใน Scene" ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)*
+*เลข 12: ลูกบิด POTEN ที่ 50 (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น "จับคู่ BENTO IDE ใน Scene" ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)*
 
 **13.** ใน <b>Emulator</b> หมุนลูกบิดต่อให้เกิน 70
 
-<img src="../../slides/img/steps/s11/s11-r5-p-eva-13.webp" alt="เลข 13 ลูกบิด POTEN เกิน 70 (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น NO BROKER ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)" width="720">
+<img src="../../slides/img/steps/s11/s11-r5-p-eva-13.webp" alt="เลข 13 ลูกบิด POTEN เกิน 70 (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น จับคู่ BENTO IDE ใน Scene ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)" width="720">
 
-*เลข 13: ลูกบิด POTEN เกิน 70 (ภาพถ่ายก่อนจับคู่ จากรุ่นก่อน จอจึงขึ้น NO BROKER รุ่นนี้ขึ้น "จับคู่ BENTO IDE ใน Scene" ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)*
+*เลข 13: ลูกบิด POTEN เกิน 70 (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น "จับคู่ BENTO IDE ใน Scene" ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)*
 
-<img src="../../slides/img/steps/s11/s11-r4-eva-nobroker.webp" alt="จอตัวอย่าง Eva Kit บน Emulator ป้าย NO BROKER" width="720">
+<img src="../../slides/img/steps/s11/s11-r4-eva-nobroker.webp" alt="จอตัวอย่าง Eva Kit บน Emulator ป้าย จับคู่ BENTO IDE ใน Scene" width="720">
 
-*จับคู่ BENTO IDE ใน Scene (ภาพจากรุ่นก่อนขึ้น NO BROKER) คือจอทำงาน แต่ยังไม่ได้ต่อ Scene*
+*จับคู่ BENTO IDE ใน Scene คือจอทำงาน แต่ยังไม่ได้ต่อ Scene*
 
 > <b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>จับคู่ BENTO IDE ใน Scene</b> แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่ · ขึ้น <b>เปิด Scene หรือจับคู่ใหม่</b> แปลว่า Scene ปิดอยู่ หรือกด <b>Block</b> ที่ Chrome (แก้: ทำ 6 ขั้นด้านล่าง) ชิ้นค้าง 0 ให้จับคู่ BENTO IDE ใหม่ และปล่อย <code>SCENE_IP = ""</code> ว่าง หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> (GitHub ของคอร์ส คาบ 11) วางในแท็บ <b>Python</b>
 
@@ -528,9 +528,9 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
 **11.** ใน <b>Emulator</b> แผง <b>Virtual Hardware Console</b> กด <b>F1</b> ค้างไว้
 
-<img src="../../slides/img/steps/s11/s11-r5-st-rt-11.webp" alt="เลข 11 ปุ่ม F1 ในแผง Virtual Hardware Console (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น NO BROKER ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)" width="720">
+<img src="../../slides/img/steps/s11/s11-r5-st-rt-11.webp" alt="เลข 11 ปุ่ม F1 ในแผง Virtual Hardware Console (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น จับคู่ BENTO IDE ใน Scene ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)" width="720">
 
-*เลข 11: ปุ่ม F1 ในแผง Virtual Hardware Console (ภาพถ่ายก่อนจับคู่ จากรุ่นก่อน จอจึงขึ้น NO BROKER รุ่นนี้ขึ้น "จับคู่ BENTO IDE ใน Scene" ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)*
+*เลข 11: ปุ่ม F1 ในแผง Virtual Hardware Console (ภาพถ่ายก่อนจับคู่ จอจึงขึ้น "จับคู่ BENTO IDE ใน Scene" ของเราหลังจับคู่ต้องไม่ขึ้นป้ายนี้)*
 
 **12.** ใน <b>Scene</b> แถบบน กด <b>แผงช่าง</b> แล้วดูแผงข้อความ MQTT
 
@@ -1613,7 +1613,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <img src="../../slides/img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal ตัวอย่างบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน ป้าย SIM" width="720">
 
-*จอ reTerminal ตัวอย่างบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน ป้าย SIM จับคู่ BENTO IDE ใน Scene (คำในภาพเป็นรุ่นก่อน)*
+*จอ reTerminal ตัวอย่างบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน ป้าย SIM จับคู่ BENTO IDE ใน Scene*
 
 > <b>ควรเห็น</b> TERMINAL ไม่มี <code>Traceback</code> จอ reTerminal ขึ้นตามภาพ ป้ายมุมล่างซ้าย <b>SIM  จับคู่ BENTO IDE ใน Scene</b>
 
@@ -2000,7 +2000,7 @@ T_EVA_CMD = PREFIX + "dev/ret-07/out/cmd"
 
   <img src="../../slides/img/steps/s11/s11-crop-appliances-example.webp" alt="จอตัวอย่าง hmi-appliances-scene-basic ห้องซักผ้าและห้อง 101" width="600">
 
-  *จอของตัวอย่าง ป้ายล่างซ้าย **SIM** แปลว่ายังไม่ได้ต่อ Scene ข้อความหลัง SIM บอกเหตุผล เช่น "เปิด Scene หรือจับคู่" (ภาพจากรุ่นก่อนขึ้น NO BROKER) (ที่อยู่ถูกปิดด้วยกล่องทึบ)*
+  *จอของตัวอย่าง ป้ายล่างซ้าย **SIM** แปลว่ายังไม่ได้ต่อ Scene ข้อความหลัง SIM บอกเหตุผล เช่น "เปิด Scene หรือจับคู่" (ในภาพ: จับคู่ BENTO IDE ใน Scene)*
 
 
 ## 5. Design Thinking สัปดาห์นี้

@@ -917,9 +917,9 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 
 <img src="../../slides/img/steps/s15/s15-sim-fallback.webp" alt="Wi-Fi ล่มหรือบอร์ดมีปัญหา: BENTO IDE ไฟล์ reTerminal A บรรทัด BROKER ว่าง B ปุ่ม Program to Device C ป้าย SIM" width="720">
 
-*Wi-Fi ล่ม: A `BROKER = ""` และ `PLC_HOST = ""` แล้วบน reTerminal กด B **Program to Device** จอขึ้นป้าย C `SIM  จับคู่ BENTO IDE ใน Scene` (คำในภาพเป็นรุ่นก่อน ภาพ: ไฟล์ `hmi-logistics-scene-basic` จอ C คือ BENTO Emulator)*
+*Wi-Fi ล่ม: A `BROKER = ""` และ `PLC_HOST = ""` แล้วบน reTerminal กด B **Program to Device** จอขึ้นป้าย C `SIM  จับคู่ BENTO IDE ใน Scene` (ภาพ: ไฟล์ `hmi-logistics-scene-basic` จอ C คือ BENTO Emulator)*
 
-<img src="../../slides/img/ex/hmi-security-scene-basic.webp" alt="จอ hmi-security-scene-basic ป้าย SIM NO BROKER" width="480">
+<img src="../../slides/img/ex/hmi-security-scene-basic.webp" alt="จอ hmi-security-scene-basic ป้าย SIM จับคู่ BENTO IDE ใน Scene" width="480">
 
 *ป้าย SIM สีเหลืองบน `hmi-security-scene-basic`*
 

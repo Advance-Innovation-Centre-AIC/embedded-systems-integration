@@ -188,7 +188,7 @@ Embedded Systems Integration คาบ 4 / 15
 <div class="tile" style="display:flex;gap:8px"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอเฝ้าฟังเสียงไอ สถานะไอ คะแนน 97% และตัวนับครั้ง" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 1 นับเสียงไอด้วยโมเดลในบอร์ด</b><code>hmi-ai-cough-monitor</code><br>ใช้จริง: ตึกผู้ป่วยนับเสียงไอรายโซน ไม่อัดเสียง ไม่จดชื่อ</div></div>
 <div class="tile" style="display:flex;gap:8px"><img src="img/dots/s04/s04-wave-letters.webp" alt="จอคลื่นเสียงจากไมค์ กราฟคลื่น แถบ Level และปุ่ม Pause" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 2 คลื่นเสียงบนจอ</b><code>aiot-lvgl-sec3-ex14-audio-waveform</code><br>ใช้จริง: ช่างเห็นว่าไมค์ได้ยินจริงก่อนเชื่อผล AI</div></div>
 <div class="tile" style="display:flex;gap:8px"><img src="img/course/s03-gate.webp" alt="จอ s04_confidence_gate.py ช่อง AI ตอบว่า ตัวนับ ใช่ ไม่แน่ใจ ไม่ใช่ และบรรทัด K=3 N=5" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 3 วัดประตูความมั่นใจด้วยตัวเลข</b><code>s04_confidence_gate.py</code><br>ใช้จริง: รู้ก่อนว่า AI เตือนผิดกี่ครั้งใน 10 ครั้ง</div></div>
-<div class="tile" style="display:flex;gap:8px"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเฝ้าฟังเสียงเด็กร้อง ร้องมา 5 วินาที ยังไม่ถึง 20 วินาที" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 4 ปรับตัวเลขให้เข้ากับหน้างาน</b><code>hmi-ai-baby-cry-watch</code><br>ใช้จริง: เตือนพ่อแม่เมื่อเด็กร้องนานเกินเกณฑ์</div></div>
+<div class="tile" style="display:flex;gap:8px"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเฝ้าฟังเสียงเด็กร้อง ร้องมา 3 วินาที ยังไม่ถึง 20 วินาที" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">กิจกรรม 4 ปรับตัวเลขให้เข้ากับหน้างาน</b><code>hmi-ai-baby-cry-watch</code><br>ใช้จริง: เตือนพ่อแม่เมื่อเด็กร้องนานเกินเกณฑ์</div></div>
 <div class="tile" style="background:#fff8e1;border-color:#ffe082"><b class="t">งานรวม สร้าง AI ที่ตอบว่าไม่แน่ใจได้</b><code>s04_confidence_gate.py</code> + ไฟ LED<br>ใช่ = เตือน, ไม่แน่ใจ = ให้คนไปดู, ไม่ใช่ = เงียบ</div>
 <div class="tile" style="display:flex;gap:8px"><img src="img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น คะแนนผิดปกติ" style="width:120px;height:auto;flex:none;object-fit:contain;background:#0d1117;align-self:flex-start"><div><b class="t">เพิ่มเติม A, B, C</b>เครื่องจักรสั่น, เด็กร้อง, วาดวงเปิดไฟ<br>ทำถ้าเสร็จเร็ว</div></div>
 </div>
@@ -484,7 +484,7 @@ Embedded Systems Integration คาบ 4 / 15
 <text x="300" y="100" font-size="14" fill="#546e7a">เหมือนถังน้ำที่</text><text x="300" y="118" font-size="14" fill="#546e7a">มีช่อง "ใกล้พอแล้ว"</text><text x="300" y="136" font-size="14" fill="#546e7a">ไม่สั่งอะไร</text>
 </svg>
 </div>
-<div class="shot"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเฝ้าฟังเสียงเด็กร้อง ร้องไห้ ร้องมา 5 วินาที ยังไม่ถึง 20 วินาที" style="max-height:220px"></div>
+<div class="shot"><img src="img/ex/hmi-ai-baby-cry-watch.webp" alt="จอเฝ้าฟังเสียงเด็กร้อง ร้องไห้ ร้องมา 3 วินาที ยังไม่ถึง 20 วินาที" style="max-height:220px"></div>
 <div class="credit">ภาพจาก BENTO Emulator, <a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch" target="_blank">hmi-ai-baby-cry-watch</a></div>
 </div>
 <div>

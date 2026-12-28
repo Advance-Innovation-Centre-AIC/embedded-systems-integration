@@ -375,9 +375,9 @@ MVP นี้ต่อยอดเป็นโปรเจกต์จบหร�
 
   **ขั้น 35** ที่จอ **reTerminal** อ่านป้ายมุมซ้ายล่าง (SIM หรือ LIVE) และแถว **OK WARN ALARM**
 
-  <img src="../../slides/img/steps/s13/s13-a1-35.webp" alt="ภาพขั้น 35: จอ reTerminal จริง ป้ายและแถว OK WARN ALARM (เลข 35)" width="720">
+  <img src="../../slides/img/steps/s13/s13-a1-35.webp" alt="ภาพขั้น 35: จอ reTerminal (ภาพจาก BENTO Emulator) ป้ายและแถว OK WARN ALARM (เลข 35)" width="720">
 
-  *เลข 35 = จอ reTerminal จริง ป้ายและแถว OK WARN ALARM*
+  *เลข 35 = จอ reTerminal (ภาพจาก BENTO Emulator) ป้ายและแถว OK WARN ALARM*
 
   **แอปและคำสั่งกลับ** (บอร์ดมีปัญหา: ในขั้น 37 เปิด `?mode=demo` รอแถบแดง กด **รับทราบเตือน** แล้ว **ตกลง** บอร์ดทดลองในแอปเป็นคนตอบ)
 
@@ -1041,11 +1041,11 @@ MVP นี้ต่อยอดเป็นโปรเจกต์จบหร�
 
   **ขั้น 15** ที่จอ **reTerminal** ตรวจว่าจอตัวอย่างขึ้น และมีแถว **OK WARN ALARM**
 
-  <img src="../../slides/img/steps/s13/s13-rt-15.webp" alt="ภาพขั้น 15: จอ reTerminal จริง (เลข 15)" width="720">
+  <img src="../../slides/img/steps/s13/s13-rt-15.webp" alt="ภาพขั้น 15: จอ reTerminal (ภาพจาก BENTO Emulator) (เลข 15)" width="720">
 
-  *เลข 15 = จอ reTerminal จริง*
+  *เลข 15 = จอ reTerminal (ภาพจาก BENTO Emulator)*
 
-  ภาพจากบอร์ดจริงที่คอร์สมีตอนนี้คือ `hmi-elder-care-scene-basic` ตัวเดียว ตัวอย่างอื่นลงแล้วจอไม่ขึ้น ถามโค้ช
+  ภาพขั้น 15 จาก BENTO Emulator คือ `hmi-elder-care-scene-basic` ตัวเดียว ตัวอย่างอื่นลงแล้วจอไม่ขึ้น ถามโค้ช
 
 - **ควรเห็น:** จอ reTerminal ขึ้นจอบ้านพักผู้สูงอายุ ป้ายมุมซ้ายล่างเป็น `SIM  จับคู่ BENTO IDE ใน Scene` (ยังไม่ได้ใส่ที่อยู่ Scene จอจึงวิ่งด้วยค่าจำลอง)
 

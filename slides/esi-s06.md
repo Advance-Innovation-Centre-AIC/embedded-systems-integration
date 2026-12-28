@@ -271,8 +271,8 @@ B `pct.text("%d %%" % V["level"])` → สั่งป้ายเฉพาะ�
 </div>
 </div>
 <div>
-<div class="shot"><img src="img/course/rt_board_hmi-industry-scene-basic.webp" alt="จอ reTerminal จริง สายบรรจุขวด PET ความเร็วสาย 132 ป้าย SIM"></div>
-<div class="credit">จอ reTerminal จริง รัน hmi-industry-scene-basic ตอน SCENE_IP ยังว่าง</div>
+<div class="shot"><img src="img/course/rt_board_hmi-industry-scene-basic.webp" alt="จอ reTerminal บน BENTO Emulator สายบรรจุขวด PET ความเร็วสาย 132 ป้าย SIM"></div>
+<div class="credit">จอ reTerminal บน BENTO Emulator รัน hmi-industry-scene-basic ตอน SCENE_IP ยังว่าง</div>
 <ul style="font-size:.72em">
 <li>จอ 5 นิ้ว ใช้งานเป็น <b>853x480</b></li>
 <li>ต่อ IDE ด้วย <b>PIN</b> ผ่าน Wi-Fi ไม่ใช่สาย USB</li>
@@ -527,8 +527,8 @@ B `pct.text("%d %%" % V["level"])` → สั่งป้ายเฉพาะ�
 
 <div class="cols">
 <div class="c40">
-<div class="shot"><img src="img/course/rt_board_hmi-industry-scene-basic.webp" alt="จอ reTerminal จริง ป้ายไทย ค่าปกติสีเทา ป้าย SIM สีเหลือง" style="max-height:190px"></div>
-<div class="credit">จอ reTerminal จริง: ป้ายไทยขึ้นครบ ค่าปกติเป็นสีเทา สีเหลืองใช้กับป้าย SIM</div>
+<div class="shot"><img src="img/course/rt_board_hmi-industry-scene-basic.webp" alt="จอ reTerminal บน BENTO Emulator ป้ายไทย ค่าปกติสีเทา ป้าย SIM สีเหลือง" style="max-height:190px"></div>
+<div class="credit">จอ reTerminal บน BENTO Emulator: ป้ายไทยขึ้นครบ ค่าปกติเป็นสีเทา สีเหลืองใช้กับป้าย SIM</div>
 <div class="fig">
 <svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-height:150px" role="img" aria-label="ต้นไม้ของจอ จอมีการ์ดกับแท็บ ป้ายอยู่ในการ์ดหรือหน้าแท็บ พิกัดนับจากพ่อ">
 <rect x="160" y="6" width="100" height="30" rx="6" fill="#1b232c"/><text x="210" y="26" font-size="13" fill="#fff" text-anchor="middle">จอ ui.screen()</text>
@@ -548,7 +548,7 @@ B `pct.text("%d %%" % V["level"])` → สั่งป้ายเฉพาะ�
 <tr><td><b>กล่อง (parent=)</b></td><td>Eva Kit: <a href="https://ide.bentoedge.com/?example=aiot-s04-14-container-coordinates" target="_blank"><code>aiot-s04-14-container-coordinates</code></a> ป้าย 3 ใบพิมพ์ x=24 y=56 เหมือนกัน แต่ขึ้นคนละที่</td><td>ส่ง Panel หรือหน้าแท็บให้ <code>parent=</code></td></tr>
 <tr><td><b>แท็บ หลายหน้า</b></td><td>Eva Kit: <a href="https://ide.bentoedge.com/?example=aiot-s04-10-tabview-second-screen" target="_blank"><code>aiot-s04-10-tabview-second-screen</code></a> reTerminal: จอ 3 ระดับหน้าที่แล้ว</td><td><code>ui.Tabview</code> กับ <code>add_tab()</code> หรือล้างจอแล้วสร้างหน้าใหม่</td></tr>
 <tr><td><b>จานสีสถานะ</b></td><td>กิจกรรม 1 ขั้น 1 (แก้ <code>AIR_LOW</code>)</td><td>ตั้งสีทีละชิ้นด้วย <code>.color()</code></td></tr>
-<tr><td><b>ภาษาไทย</b></td><td>ภาพจอ reTerminal จริงทางซ้าย</td><td>เลือกได้แค่ขนาดด้วย <code>value=</code> ไทยใช้ 20 ขึ้นไป</td></tr>
+<tr><td><b>ภาษาไทย</b></td><td>ภาพจอ reTerminal ทางซ้าย</td><td>เลือกได้แค่ขนาดด้วย <code>value=</code> ไทยใช้ 20 ขึ้นไป</td></tr>
 <tr><td><b>เสียงตอบรับ (ลำโพง)</b></td><td>Eva Kit: <a href="https://ide.bentoedge.com/?example=aiot-s04-05-sound-feedback" target="_blank"><code>aiot-s04-05-sound-feedback</code></a> แตะ <b>ยืนยัน</b> ได้ยินเสียง ตัวนับบนจอเดิน</td><td><code>ui.sfx()</code> และ <code>ui.tone()</code> ดังเฉพาะตอนสถานะเปลี่ยน reTerminal ไม่มีลำโพงในตัว (USB ยังไม่ทดสอบ)</td></tr>
 </tbody></table>
 </div>
@@ -680,8 +680,8 @@ B `pct.text("%d %%" % V["level"])` → สั่งป้ายเฉพาะ�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s06/s06-st-a1b.webp" alt="ปุ่ม Program to Device ของ BENTO IDE เลข 1 ; หน้าต่าง Upload Successful ของ reTerminal ปุ่ม OK เลข 2 ; จอ reTerminal จริง สายบรรจุขวด เลข 3 ที่ความเร็วสาย" style="max-height:560px"></div>
-<div class="credit">ปุ่มและหน้าต่าง Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ reTerminal จริง (reTerminal ไม่ถาม Replace ครั้งแรกถาม PIN ก่อน) จอล่างคือ reTerminal จริง</div>
+<div class="shot"><img src="img/steps/s06/s06-st-a1b.webp" alt="ปุ่ม Program to Device ของ BENTO IDE เลข 1 ; หน้าต่าง Upload Successful ของ reTerminal ปุ่ม OK เลข 2 ; จอ reTerminal บน BENTO Emulator สายบรรจุขวด เลข 3 ที่ความเร็วสาย" style="max-height:560px"></div>
+<div class="credit">ปุ่มและหน้าต่าง Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ reTerminal จริง (reTerminal ไม่ถาม Replace ครั้งแรกถาม PIN ก่อน) จอล่างคือ BENTO Emulator (reTerminal)</div>
 </div>
 <div>
 <ol class="steps">
@@ -771,14 +771,14 @@ B `pct.text("%d %%" % V["level"])` → สั่งป้ายเฉพาะ�
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s06/s06-st-a13.webp" alt="ปุ่ม Program to Device ของ BENTO IDE เลข 1 ; หน้าต่าง Upload Successful ของ reTerminal ปุ่ม OK เลข 2 ; จอ reTerminal จริง เลข 3 ที่ป้าย SIM" style="max-height:560px"></div>
-<div class="credit">ปุ่มและหน้าต่าง Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ reTerminal จริง (reTerminal ไม่ถาม Replace ครั้งแรกถาม PIN ก่อน) จอล่างคือ reTerminal จริง</div>
+<div class="shot"><img src="img/steps/s06/s06-st-a13.webp" alt="ปุ่ม Program to Device ของ BENTO IDE เลข 1 ; หน้าต่าง Upload Successful ของ reTerminal ปุ่ม OK เลข 2 ; จอ reTerminal บน BENTO Emulator เลข 3 ที่ป้าย SIM" style="max-height:560px"></div>
+<div class="credit">ปุ่มและหน้าต่าง Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ reTerminal จริง (reTerminal ไม่ถาม Replace ครั้งแรกถาม PIN ก่อน) จอล่างคือ BENTO Emulator (reTerminal)</div>
 </div>
 <div>
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
-<li><span>ที่จอ <b>reTerminal</b> หาป้าย <b>SIM จับคู่ BENTO IDE ใน Scene</b> (คำในภาพเป็นรุ่นก่อน) มุมล่างซ้าย แล้วอ่านป้ายไทยให้ครบ</span></li>
+<li><span>ที่จอ <b>reTerminal</b> หาป้าย <b>SIM จับคู่ BENTO IDE ใน Scene</b> มุมล่างซ้าย แล้วอ่านป้ายไทยให้ครบ</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> จอสายบรรจุขวดบน reTerminal ตัวเลขใหญ่อยู่ที่เดิม ป้ายไทยอ่านออก</div>
 <div class="dots">
@@ -820,11 +820,11 @@ def show(w, key, s):  # ข้อความ
 </div>
 <div class="c40">
 <div class="shot"><img src="img/steps/s06/s06-p18-header-dots.webp" alt="จอ reTerminal สายบรรจุขวด PET ตัวอักษร A ที่ป้าย SIM ล่างซ้าย ตัวอักษร B ที่บรรทัดโต๊ะสะสมและลม" style="max-height:170px"></div>
-<div class="credit">ภาพจากจอ reTerminal ที่รัน hmi-industry-scene-basic โดย SCENE_IP ว่าง</div>
+<div class="credit">ภาพจาก BENTO Emulator (reTerminal) ที่รัน hmi-industry-scene-basic โดย SCENE_IP ว่าง</div>
 
 <div class="dots">
 
-A `SCENE_IP = ""` → ว่าง จอจึงใช้ค่าจำลอง และขึ้นป้าย SIM สีเหลืองล่างซ้าย อ่านว่า "SIM จับคู่ BENTO IDE ใน Scene" (คำในภาพเป็นรุ่นก่อน) ค่าจริงมาคาบ 9
+A `SCENE_IP = ""` → ว่าง จอจึงใช้ค่าจำลอง และขึ้นป้าย SIM สีเหลืองล่างซ้าย อ่านว่า "SIM จับคู่ BENTO IDE ใน Scene" ค่าจริงมาคาบ 9
 B `show(w, key, s)` → สั่งจอเฉพาะเมื่อข้อความเปลี่ยน เช่น บรรทัด "โต๊ะสะสม 24 % ลม 6.7 bar" ถ้าลบ `if` จอยังถูก แต่บอร์ดทำงานหนักเปล่า ๆ
 
 </div>
@@ -893,8 +893,8 @@ B `show(w, key, s)` → สั่งจอเฉพาะเมื่อข้�
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps/s06/s06-st-a22b.webp" alt="ปุ่ม Program to Device ของ BENTO IDE เลข 1 ; หน้าต่าง Upload Successful ของ reTerminal ปุ่ม OK เลข 2" style="max-height:330px"></div>
-<div class="shot"><img src="img/steps/s06/s06-st-a22c.webp" alt="จอ reTerminal จริง แถวบ้านพักผู้สูงอายุ เลข 3 ที่ตัวเลขเรียกที่ยังเปิด" style="max-height:220px"></div>
-<div class="credit">ปุ่มและหน้าต่าง Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ reTerminal จริง (reTerminal ไม่ถาม Replace ครั้งแรกถาม PIN ก่อน) ภาพล่างคือจอ reTerminal จริง</div>
+<div class="shot"><img src="img/steps/s06/s06-st-a22c.webp" alt="จอ reTerminal บน BENTO Emulator แถวบ้านพักผู้สูงอายุ เลข 3 ที่ตัวเลขเรียกที่ยังเปิด" style="max-height:220px"></div>
+<div class="credit">ปุ่มและหน้าต่าง Upload Successful ถ่ายจาก BENTO IDE ตอนต่อ reTerminal จริง (reTerminal ไม่ถาม Replace ครั้งแรกถาม PIN ก่อน) ภาพล่างคือ BENTO Emulator (reTerminal)</div>
 </div>
 <div>
 <ol class="steps">
@@ -961,7 +961,7 @@ while True:                   # ของเรา: ui.poll() ทุกรอบ
 <div class="credit">ภาพจาก BENTO IDE, hmi-elder-care-scene-basic หลังกด Emulator ใน Studio แล้วปิด Studio: บรรทัด 7 คือ <code>edits start</code></div>
 <div class="dots">
 
-A `SCENE_IP = ""` → ว่าง จอจึงขึ้นป้าย "SIM จับคู่ BENTO IDE ใน Scene" สีเหลืองล่างซ้าย (ภาพ A คำในภาพเป็นรุ่นก่อน)
+A `SCENE_IP = ""` → ว่าง จอจึงขึ้นป้าย "SIM จับคู่ BENTO IDE ใน Scene" สีเหลืองล่างซ้าย (ภาพ A)
 B `# >>> HMI Studio: edits start` → ในภาพนี้คือบรรทัด 7 เริ่มช่วงที่ Studio เขียนให้ แก้ด้วยมือในช่วงนี้จะถูกเขียนทับ
 C `_BENTO_EDITS = {8: ("Label", (21, 9, -1, -1), ...` → ตำแหน่ง x 21 y 9 ของป้ายหัวจอ ผลคือ "บ้านพักผู้สูงอายุ โต๊ะ 07" มุมซ้ายบน
 
@@ -1398,7 +1398,7 @@ C `# SECURITY:` → ข้อ 8 มีบรรทัดแนวทางคว
 <div class="tip"><b>ส่งลง reTerminal:</b> ทุกตัวอย่างในหน้านี้ส่งลงได้ด้วย <b>Program to Device</b> หลังจับคู่ในกิจกรรม 1 (ยกเว้น B, C และ F ที่ใช้ Eva Kit) ภาพจอบอร์ดและสิ่งที่ควรเห็นอยู่ในใบงาน</div>
 
 <div class="shot"><img src="img/steps/s06/s06-p36-board-pos.webp" alt="จอร้านกาแฟ hmi-pos-scene-basic บน reTerminal ป้าย SIM" style="max-height:220px"></div>
-<div class="credit">ตัวอย่างจอที่ส่งลง reTerminal ได้: hmi-pos-scene-basic ขึ้นป้าย SIM จับคู่ BENTO IDE ใน Scene มุมล่างซ้าย (คำในภาพเป็นรุ่นก่อน)</div>
+<div class="credit">ตัวอย่างจอที่ส่งลง reTerminal ได้: hmi-pos-scene-basic ขึ้นป้าย SIM จับคู่ BENTO IDE ใน Scene มุมล่างซ้าย</div>
 
 ---
 

@@ -417,7 +417,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <div class="cols">
 <div class="c40">
 <div class="shot"><img src="img/course/s12-sim-badge.webp" alt="BENTO Emulator จอป้อมยาม เลข 1 ที่ปุ่ม Run on Emulator และชื่อบอร์ด BENTO RPi (reTerminal) เลข 2 ที่ป้าย SIM มุมซ้ายล่าง และแถว OK WARN ALARM มุมขวาล่าง" style="max-height:165px"></div>
-<div class="credit">ภาพจาก BENTO Emulator ① ปุ่ม <b>▶ Run on Emulator</b> ② ป้าย <b>SIM  จับคู่ BENTO IDE ใน Scene</b> สีเหลืองมุมซ้ายล่าง (คำในภาพเป็นรุ่นก่อน)</div>
+<div class="credit">ภาพจาก BENTO Emulator ① ปุ่ม <b>▶ Run on Emulator</b> ② ป้าย <b>SIM  จับคู่ BENTO IDE ใน Scene</b> สีเหลืองมุมซ้ายล่าง</div>
 </div>
 <div style="font-size:.74em">
 <p><b>ทวนจากคาบ 9–10</b> ป้ายมุมจอ <b>SIM</b> ใช้ค่าจำลอง <b>LIVE</b> ค่ามาจาก Scene วิธีต่อทีละคลิกอยู่หน้าถัดไป</p>
@@ -673,7 +673,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 
 <div class="think" style="font-size:.7em"><b>ทาย</b> ค่าบนจอ reTerminal กับบนแอปจะตรงกับค่าในแผงข้อความ MQTT ไหม</div>
 
-<div class="shot"><img src="img/steps/s13/s13-a1-35-plain.webp" alt="จอ reTerminal จริงที่จะได้เห็นระหว่างกิจกรรมนี้" style="max-height:300px"></div>
+<div class="shot"><img src="img/steps/s13/s13-a1-35-plain.webp" alt="จอ reTerminal (ภาพจาก BENTO Emulator) ที่จะได้เห็นระหว่างกิจกรรมนี้" style="max-height:300px"></div>
 
 ---
 
@@ -725,7 +725,7 @@ Embedded Systems Integration คาบ 13 จาก 15 Design Thinking ขั้
 <div class="sg c2" style="--ph:180px">
 <ol class="steps" style="counter-reset:st 33">
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> (reTerminal ไม่มีกล่อง Replace)</span><img src="img/steps/s13/s13-a1-34.webp" alt="ภาพขั้น 34: กล่อง Upload Successful ปุ่ม OK (เลข 34)"></li>
-<li><span>ที่จอ <b>reTerminal</b> อ่านป้ายมุมซ้ายล่าง (SIM หรือ LIVE) และแถว <b>OK WARN ALARM</b></span><img src="img/steps/s13/s13-a1-35.webp" alt="ภาพขั้น 35: จอ reTerminal จริง ป้ายและแถว OK WARN ALARM (เลข 35)"></li>
+<li><span>ที่จอ <b>reTerminal</b> อ่านป้ายมุมซ้ายล่าง (SIM หรือ LIVE) และแถว <b>OK WARN ALARM</b></span><img src="img/steps/s13/s13-a1-35.webp" alt="ภาพขั้น 35: จอ reTerminal (ภาพจาก BENTO Emulator) ป้ายและแถว OK WARN ALARM (เลข 35)"></li>
 <li><span>ใน <b>Chrome</b> บนโน้ตบุ๊ก Scene กด <b>+</b> เปิดแท็บใหม่ (แท็บ BENTO IDE เปิดค้างไว้)</span><img src="img/steps/s13/s13-a1-36.webp" alt="ภาพขั้น 36: แถบแท็บของ Chrome ปุ่ม + แท็บใหม่ (เลข 36)"></li>
 <li><span>ใน <b>Chrome</b> แท็บใหม่ พิมพ์ <code>http://localhost:8000/?mode=scene</code> ในช่องที่อยู่ แล้ว Enter (หน้าไม่ขึ้น: ใน Terminal ที่โฟลเดอร์ my-app พิมพ์ <code>python3 -m http.server 8000</code> Windows ใช้ <code>py</code> แล้วโหลดหน้าใหม่)</span><img src="img/steps/s13/s13-a1-37.webp" alt="ภาพขั้น 37: ช่องที่อยู่ของ Chrome พิมพ์ที่อยู่แอป (เลข 37)"></li>
 </ol>
@@ -1126,13 +1126,13 @@ while True:
 <div class="sg c2" style="--ph:190px">
 <ol class="steps" style="counter-reset:st 13">
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> (reTerminal ไม่มีกล่อง Replace)</span><img src="img/steps/s13/s13-rt-14.webp" alt="ภาพขั้น 14: กล่อง Upload Successful ปุ่ม OK (เลข 14)"></li>
-<li><span>ที่จอ <b>reTerminal</b> ตรวจว่าจอตัวอย่างขึ้น และมีแถว <b>OK WARN ALARM</b></span><img src="img/steps/s13/s13-rt-15.webp" alt="ภาพขั้น 15: จอ reTerminal จริง (เลข 15)"></li>
+<li><span>ที่จอ <b>reTerminal</b> ตรวจว่าจอตัวอย่างขึ้น และมีแถว <b>OK WARN ALARM</b></span><img src="img/steps/s13/s13-rt-15.webp" alt="ภาพขั้น 15: จอ reTerminal (ภาพจาก BENTO Emulator) (เลข 15)"></li>
 </ol>
 </div>
 
 <div class="goal"><b>ควรเห็น</b> จอ reTerminal ขึ้นจอบ้านพักผู้สูงอายุ ป้ายมุมซ้ายล่างเป็น <b>SIM  จับคู่ BENTO IDE ใน Scene</b> (ยังไม่ได้ใส่ที่อยู่ Scene จอจึงวิ่งด้วยค่าจำลอง)</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ภาพจากบอร์ดจริงที่คอร์สมีตอนนี้คือ <code>hmi-elder-care-scene-basic</code> ตัวเดียว ตัวอย่างอื่นลงแล้วจอไม่ขึ้น ถามโค้ช บอร์ดมีปัญหา: <b>▶ Run on Emulator</b></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ภาพขั้น 15 จาก BENTO Emulator คือ <code>hmi-elder-care-scene-basic</code> ตัวเดียว ตัวอย่างอื่นลงแล้วจอไม่ขึ้น ถามโค้ช บอร์ดมีปัญหา: <b>▶ Run on Emulator</b></div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> PIN หมดอายุก่อนพิมพ์เสร็จ ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ใหม่เพื่อขอการ์ดใบใหม่ บอร์ดมีปัญหา: ข้ามหน้านี้ ใน <b>BENTO IDE</b> กด <b>▶ Run on Emulator</b></div>
 

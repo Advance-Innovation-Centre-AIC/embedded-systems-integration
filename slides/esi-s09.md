@@ -1067,7 +1067,7 @@ B `a.append("med_cabinet_open")` → บรรทัด 876 แจ้ง `med_ca
 </div>
 
 <div class="duo">
-<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอตัวอย่างป้าย SIM NO BROKER"><figcaption>ตั้ง <code>BROKER</code> แล้วแต่ต่อไม่ถึง: ป้าย <b>SIM Scene ไม่ตอบ</b> (ภาพจากรุ่นก่อนขึ้น SIM NO BROKER) (บรรทัด 107) ใช้ค่าจำลอง ลองใหม่หลัง 10 และ 30 วินาที แล้วทุก 60 วินาที (Scene ปิดหรือไม่รับบอร์ด: ทุก 10 วินาที)</figcaption></figure>
+<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอตัวอย่างป้าย SIM จับคู่ BENTO IDE ใน Scene"><figcaption>ตั้ง <code>BROKER</code> แล้วแต่ต่อไม่ถึง: ป้าย <b>SIM Scene ไม่ตอบ</b> (ในภาพยังไม่ตั้งและยังไม่จับคู่ จึงขึ้น <b>จับคู่ BENTO IDE ใน Scene</b>) (บรรทัด 107) ใช้ค่าจำลอง ลองใหม่หลัง 10 และ 30 วินาที แล้วทุก 60 วินาที (Scene ปิดหรือไม่รับบอร์ด: ทุก 10 วินาที)</figcaption></figure>
 <figure><img src="img/guide/rb_reterminal_local_09.webp" alt="จอ reTerminal ขึ้น LIVE BENTO Scene และส่งคำเตือนแล้ว"><figcaption>ต่อ Scene ได้: ป้าย <b>LIVE</b> ค่ามาจาก Scene และส่งสถานะกลับได้</figcaption></figure>
 </div>
 
@@ -1099,7 +1099,7 @@ def send():           # บรรทัด 819-822 (ย่อ)
 
 </div>
 <div class="c40">
-<div class="shot"><img src="img/steps/s09/s09-crop-paired-live-sim.webp" alt="ภาพ A แผงต่อบอร์ดของ Scene แถว bento-industry-3level-emu ไม่เข้ารหัส ต่อแล้ว รอค่าแรก ภาพ B ป้าย LIVE BENTO Scene weather บนจอ reTerminal ภาพ C ป้าย SIM NO BROKER บนจอตัวอย่าง" style="max-height:290px"></div>
+<div class="shot"><img src="img/steps/s09/s09-crop-paired-live-sim.webp" alt="ภาพ A แผงต่อบอร์ดของ Scene แถว bento-industry-3level-emu ไม่เข้ารหัส ต่อแล้ว รอค่าแรก ภาพ B ป้าย LIVE BENTO Scene weather บนจอ reTerminal ภาพ C ป้าย SIM เปิด Scene หรือจับคู่ บนจอตัวอย่าง" style="max-height:290px"></div>
 <div class="credit">ภาพ A จาก Scene: ตัวอย่างพี่น้อง <code>hmi-industry-3level-reterminal</code> (บรรทัดเดียวกันที่ 532-533 <code>CLIENT = "bento-ind-3level-rt"</code> บรรทัด 203) (ชื่อในภาพเป็นของรุ่นก่อน) รันบน Emulator ยังไม่จับคู่ ภาพ B จอ reTerminal ระบบสภาพอากาศ (ป้าย LIVE แบบเดียวกัน) ภาพ C จาก Emulator ตัวอย่างนี้</div>
 </div>
 </div>
@@ -1108,7 +1108,7 @@ def send():           # บรรทัด 819-822 (ย่อ)
 
 A `link_id = None if paired else CLIENT` → ยังไม่จับคู่: บอร์ดเข้า broker ด้วยชื่อที่ขึ้นต้นด้วย `CLIENT` แบบไม่เข้ารหัส แผงต่อบอร์ดขึ้นชื่อนั้นพร้อม <b>ไม่เข้ารหัส</b> และ <b>ต่อแล้ว รอค่าแรก</b> (ภาพ A) จับคู่แล้ว `link_id` เป็น `None` บอร์ดใช้ชื่อที่จับคู่ไว้ (หน้านี้ไม่มีภาพของกรณีนั้น)
 B `listen()` → ช่องรับข้อความมีช่องเดียว อ่านให้ทันก่อน subscribe หัวข้อถัดไป ค่าจาก Scene ทำให้ป้ายเป็น LIVE (ภาพ B)
-C `NB` กับ `if not L["live"]:` → ตั้ง BROKER แล้วแต่ต่อไม่ถึง ป้ายขึ้น SIM ตามด้วยเหตุผล <b>Scene ไม่ตอบ</b> หรือ <b>เปิด Scene หรือจับคู่</b> และไม่ส่งค่าจำลองไปหลอก Scene (ภาพ C จากรุ่นก่อนขึ้น SIM NO BROKER)
+C `NB` กับ `if not L["live"]:` → ตั้ง BROKER แล้วแต่ต่อไม่ถึง ป้ายขึ้น SIM ตามด้วยเหตุผล <b>Scene ไม่ตอบ</b> หรือ <b>เปิด Scene หรือจับคู่</b> และไม่ส่งค่าจำลองไปหลอก Scene (ภาพ C)
 
 </div>
 
@@ -1181,8 +1181,8 @@ C `NB` กับ `if not L["live"]:` → ตั้ง BROKER แล้วแต�
 
 <div class="play" style="grid-template-columns:1fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s09/s09-p28-industry-line-sim-0073.webp" alt="จอ สายบรรจุขวด PET ภาพรวมโรงงาน บน Emulator A ชื่อสายบนหัวจอ B ป้าย SIM PLC NOT THIS LINE การ์ด T-201 CNC PRESS M-101 WELD PACK OUT และ OEE 78.6" style="max-height:180px"></div>
-<div class="credit">ภาพจาก BENTO Emulator A ชื่อสาย B <b>SIM PLC OTHER LINE</b> (ภาพจากรุ่นก่อนขึ้น PLC NOT THIS LINE) คือ Emulator ที่ไม่จับคู่อ่าน PLC จำลองของตัวเอง จอจึงเป็น SIM ปกติในขั้นนี้</div>
+<div class="shot"><img src="img/steps/s09/s09-p28-industry-line-sim-0073.webp" alt="จอ สายบรรจุขวด PET ภาพรวมโรงงาน บน Emulator A ชื่อสายบนหัวจอ B ป้าย SIM NO PLC การ์ด T-201 CNC PRESS M-101 WELD PACK OUT และ OEE 78.6" style="max-height:180px"></div>
+<div class="credit">ภาพจาก BENTO Emulator A ชื่อสาย B <b>SIM NO PLC</b> คือ Emulator ที่ไม่จับคู่ ยังไม่มี PLC ให้อ่าน จอจึงเป็น SIM ปกติในขั้นนี้</div>
 <div class="shot"><img src="img/steps/s09/s09-p30-system-name-0073.webp" alt="C ปุ่ม System ของ BENTO Scene ขึ้น PET Bottling Line" style="height:100px;width:auto"></div>
 <div class="shot"><img src="img/steps/s09/s09-p30-boards-waiting-0073.webp" alt="แผง Boards ของ BENTO Scene D บอร์ด bento-industry-3level-emu แบบ plain ข้อความ Connected waiting for the first value" style="max-height:170px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 (ป้ายอังกฤษ) ยังไม่แชร์ สองส่วนจากหน้าต่างเดียวกัน C ชื่อระบบที่ปุ่ม <b>System</b> D ชื่อบอร์ด ต่อแล้วแต่ยัง <b>รอค่าแรก</b></div>

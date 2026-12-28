@@ -735,7 +735,7 @@ Embedded Systems Integration คาบ 7 / 15
 </svg>
 </div>
 
-<img src="img/steps/s07/s07-p19-confirm.webp" alt="กล่องยืนยันคำสั่งบนจอ: พัดลมจะเริ่มหมุนทันที และปุ่มตกลง" style="height:230px;width:auto;border-radius:6px">
+<img src="img/steps/s07/s07-p19-confirm.webp" alt="กล่องยืนยันคำสั่งบนจอ: พัดลมจะหมุนทันที และปุ่มตกลง" style="height:230px;width:auto;border-radius:6px">
 
 ---
 
@@ -743,7 +743,7 @@ Embedded Systems Integration คาบ 7 / 15
 
 <div class="cols">
 <div class="c45">
-<div class="shot"><img src="img/ex/aiot-s04-13-confirm-before-acting.webp" alt="จอ สั่งของจริง ต้องยืนยันก่อน ปุ่มเปิดพัดลมและปิดพัดลมแยกกัน กล่องยืนยันบอกว่าพัดลมจะเริ่มหมุนทันที ปุ่มตกลง" style="max-height:190px"></div>
+<div class="shot"><img src="img/ex/aiot-s04-13-confirm-before-acting.webp" alt="จอ สั่งของจริง ต้องยืนยันก่อน ปุ่มเปิดพัดลมและปิดพัดลมแยกกัน กล่องยืนยันบอกว่าพัดลมจะหมุนทันที ปุ่มตกลง" style="max-height:190px"></div>
 <div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=aiot-s04-13-confirm-before-acting" target="_blank">aiot-s04-13-confirm-before-acting</a> บน PSoC Edge Eval Kit</div>
 </div>
 <div>

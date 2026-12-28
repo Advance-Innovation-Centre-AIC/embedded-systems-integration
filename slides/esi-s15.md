@@ -297,7 +297,7 @@ B `a.append("man_trap_FZ2")` → ชื่อในรายการ alarms ท
 
 <div class="credit">เกณฑ์เต็ม: project/MVP_BRIEF_th.md ข้อ 9 ใบให้คะแนน: project/DEMO_DAY_SCORESHEET_th.md</div>
 
-<div class="shot"><img src="img/steps/s15/s15-crop-sim-band.webp" alt="แถบล่างของจอขึ้นป้าย SIM NO BROKER และสรุปอุปกรณ์ OK WARN ALARM" style="max-height:100px"></div>
+<div class="shot"><img src="img/steps/s15/s15-crop-sim-band.webp" alt="แถบล่างของจอขึ้นป้าย SIM จับคู่ BENTO IDE ใน Scene และสรุปอุปกรณ์ OK WARN ALARM" style="max-height:100px"></div>
 <div class="credit">ภาพจาก BENTO Emulator</div>
 
 ---
@@ -1197,7 +1197,7 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 </div>
 <div>
 <div class="duo" style="gap:8px">
-<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอขึ้นป้าย SIM NO BROKER" style="max-height:120px"><figcaption>ป้าย SIM สีเหลือง <code>hmi-security-scene-basic</code></figcaption></figure>
+<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอขึ้นป้าย SIM จับคู่ BENTO IDE ใน Scene" style="max-height:120px"><figcaption>ป้าย SIM สีเหลือง <code>hmi-security-scene-basic</code></figcaption></figure>
 <figure><img src="img/ex/aiot-s12-03-reconnect-backoff.webp" alt="ถอยห่างแล้วรีเซ็ต" style="max-height:120px"><figcaption>broker กลับมา ต่อใหม่เอง <code>aiot-s12-03-reconnect-backoff</code></figcaption></figure>
 </div>
 </div>
@@ -1216,7 +1216,7 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> ไฟล์ reTerminal ตั้ง <code>BROKER = ""</code> (ไฟล์ที่อ่าน PLC ตั้ง <code>PLC_HOST = ""</code> ด้วย)</span><img src="img/steps/s15/s15-w-1-broker.webp" alt="บรรทัด BROKER และ PLC_HOST เป็นค่าว่าง เลข 1"></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> ลง reTerminal</span><img src="img/steps/s15/s15-w-2-program.webp" alt="ปุ่ม Program to Device เลข 2"></li>
-<li><span>ที่จอ <b>reTerminal</b> ชี้ป้าย <code>SIM  จับคู่ BENTO IDE ใน Scene</code> (คำในภาพเป็นรุ่นก่อน) แล้วสาธิตตรรกะต่อ จากนั้นเปิดคลิปสำรอง</span><img src="img/steps/s15/s15-w-3-sim.webp" alt="ป้าย SIM เลข 3"></li>
+<li><span>ที่จอ <b>reTerminal</b> ชี้ป้าย <code>SIM  จับคู่ BENTO IDE ใน Scene</code> แล้วสาธิตตรรกะต่อ จากนั้นเปิดคลิปสำรอง</span><img src="img/steps/s15/s15-w-3-sim.webp" alt="ป้าย SIM เลข 3"></li>
 </ol>
 </div>
 

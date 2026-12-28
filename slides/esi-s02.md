@@ -263,7 +263,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="tile"><img src="img/course/rt_board_hmi-elder-care-scene-basic.webp" alt="จอ reTerminal มีป้าย SIM มุมล่างซ้าย"><b class="t">SIM</b>ป้ายบอกว่าจอใช้ค่าจำลอง ยังไม่ได้รับค่าจาก Scene</div>
 </div>
 
-<div class="credit">ภาพจาก BENTO Emulator และจอ reTerminal จริง</div>
+<div class="credit">ภาพจาก BENTO Emulator</div>
 
 ---
 
@@ -969,7 +969,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <div class="play">
 <div>
 <div class="shot"><img src="img/steps9/s02/rt-sim.webp" alt="เลข 1 หน้าต่าง Upload Successful เลข 2 ป้าย SIM บนจอ reTerminal" style="max-height:260px"></div>
-<div class="credit">ภาพจาก BENTO IDE และจอ reTerminal จริง · คำหลัง SIM ในภาพเป็นรุ่นก่อน</div>
+<div class="credit">ภาพจาก BENTO IDE และ BENTO Emulator (จอ reTerminal)</div>
 </div>
 <div>
 <ol class="steps">

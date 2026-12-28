@@ -68,8 +68,8 @@
 
      <img src="../../slides/img/course/rt_board_hmi-pos-scene-basic.webp" alt="จอ reTerminal ตัวอย่าง hmi-pos-scene-basic ร้านกาแฟสาขา ป้ายมุมล่างซ้าย SIM" width="480">
      
-     *ภาพจากจอ reTerminal จริงหลัง Program to Device ป้ายมุมล่างซ้าย SIM = ยังไม่ได้ใส่ที่อยู่ Scene*
-  - **ควรเห็น:** TERMINAL ขึ้น **Upload Successful** และไม่มี `Traceback` จอ reTerminal ขึ้นร้านกาแฟสาขาตามภาพ ป้ายมุมล่างซ้ายเป็น **SIM  จับคู่ BENTO IDE ใน Scene** (คำในภาพเป็นรุ่นก่อน) TERMINAL มีบรรทัด **Picture memory** บอกขนาดภาพ
+     *ภาพจาก BENTO Emulator (reTerminal) ป้ายมุมล่างซ้าย SIM = ยังไม่ได้ใส่ที่อยู่ Scene*
+  - **ควรเห็น:** TERMINAL ขึ้น **Upload Successful** และไม่มี `Traceback` จอ reTerminal ขึ้นร้านกาแฟสาขาตามภาพ ป้ายมุมล่างซ้ายเป็น **SIM  จับคู่ BENTO IDE ใน Scene** TERMINAL มีบรรทัด **Picture memory** บอกขนาดภาพ
   - จับคู่แล้ว ลงตัวอย่างอื่นต่อในคาบเดียวกันได้ด้วย **Program to Device** ไม่ต้องจับคู่ใหม่ TERMINAL อาจไม่โชว์บรรทัดแรก ๆ หลัง `Restarted MicroPython` ให้ดูที่จอบอร์ด หรือกด **Ctrl+C** แล้ว Program to Device ใหม่
 - [ ] **ทุกคนก่อนกิจกรรม 2 (ทำที่ Scene อย่างเดียว ไม่ต้องมีบอร์ด):** เปิด **เซิร์ฟเวอร์ Modbus** ของระบบที่มี PLC (ส่วนเครื่องจักร ฟาร์มผัก หรือสายบรรจุขวด PET) ถ้ายังไม่เปิด กล่อง 5 บรรทัดจะให้ `PLC_PORT = 0` (ขั้นเดิมจากคาบ 7 สไลด์ "เพิ่มเติม A: ต่อ Scene เปิด Modbus ให้ reTerminal")
   - ทำตามหัวข้อ [เปิดเซิร์ฟเวอร์ Modbus ทีละคลิก](#modbus-on) ใต้รายการนี้

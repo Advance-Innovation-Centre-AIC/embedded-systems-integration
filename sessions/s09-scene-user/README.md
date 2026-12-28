@@ -491,9 +491,9 @@ print(mqtt.pair("<รหัส>", "<IP>"))
 
 **เช็กก่อนรัน:** บรรทัด 1 คือ `SCENE_IP = ""` และการ์ด **เชื่อมต่อ BENTO Scene** ขึ้น **จับคู่กับ … แล้ว**
 
-<img src="../../slides/img/steps/s09/s09-p28-industry-line-sim-0073.webp" alt="จอสายบรรจุขวด PET บน Emulator A ชื่อสาย B ป้าย SIM PLC NOT THIS LINE" width="720">
+<img src="../../slides/img/steps/s09/s09-p28-industry-line-sim-0073.webp" alt="จอสายบรรจุขวด PET บน Emulator A ชื่อสาย B ป้าย SIM NO PLC" width="720">
 
-A ชื่อสายบนหัวจอ B **SIM PLC OTHER LINE** (ภาพจากรุ่นก่อนขึ้น PLC NOT THIS LINE) คือ Emulator อ่าน PLC จำลองของตัวเอง ไม่ใช่ของสายนี้ จอเป็น SIM ปกติในขั้นนี้
+A ชื่อสายบนหัวจอ B **SIM NO PLC** คือ Emulator ที่ไม่จับคู่ ยังไม่มี PLC ให้อ่าน จอเป็น SIM ปกติในขั้นนี้
 
 <img src="../../slides/img/steps/s09/s09-p30-system-name-0073.webp" alt="C ปุ่ม System เขียน PET Bottling Line" width="300"> <img src="../../slides/img/steps/s09/s09-p30-boards-waiting-0073.webp" alt="D บอร์ด bento-industry-3level-emu ใต้หัวข้อ Boards ต่อแล้ว รอค่าแรก" width="640">
 
@@ -502,13 +502,13 @@ A ชื่อสายบนหัวจอ B **SIM PLC OTHER LINE** (ภาพ
 - **ผ่านเมื่อ (โค้ชดู):** สายบนหัวจอตรงกับระบบใน Scene และชื่อบอร์ดขึ้นใต้ **บอร์ด** ว่าต่อแล้ว
 - **อ่านโค้ด (`hmi-industry-scene-basic`):** ตัวอย่างรู้เองว่าจับคู่แล้วหรือยัง
 
-  <img src="../../slides/img/steps/s09/s09-crop-paired-live-sim.webp" alt="A ชื่อบอร์ดในแผงต่อบอร์ด B ป้าย LIVE C ป้าย SIM NO BROKER" width="720">
+  <img src="../../slides/img/steps/s09/s09-crop-paired-live-sim.webp" alt="A ชื่อบอร์ดในแผงต่อบอร์ด B ป้าย LIVE C ป้าย SIM เปิด Scene หรือจับคู่" width="720">
 
   A `link_id = None if paired else CLIENT` ยังไม่จับคู่ บอร์ดเข้า broker ด้วยชื่อจาก `CLIENT` แผงต่อบอร์ดขึ้นชื่อนั้น (ภาพ A จากตัวอย่างพี่น้อง `hmi-industry-3level-reterminal`)
 
   B `listen()` รับค่าจาก Scene แล้วป้ายเป็น **LIVE** (ภาพ B จอ reTerminal ระบบสภาพอากาศ ป้ายแบบเดียวกัน)
 
-  C `if not L["live"]:` ยังจำลองอยู่จะไม่ส่งค่าไปหลอก Scene เมื่อตั้ง `BROKER` แล้วแต่ต่อไม่ได้ ป้ายขึ้น SIM ตามด้วยเหตุผล: **Scene ไม่ตอบ** (เครื่องปิดหรือคนละวง) หรือ **เปิด Scene หรือจับคู่** (Scene ปิดหรือไม่รู้จักบอร์ด) (ภาพ C จากรุ่นก่อนขึ้น SIM NO BROKER)
+  C `if not L["live"]:` ยังจำลองอยู่จะไม่ส่งค่าไปหลอก Scene เมื่อตั้ง `BROKER` แล้วแต่ต่อไม่ได้ ป้ายขึ้น SIM ตามด้วยเหตุผล: **Scene ไม่ตอบ** (เครื่องปิดหรือคนละวง) หรือ **เปิด Scene หรือจับคู่** (Scene ปิดหรือไม่รู้จักบอร์ด) (ภาพ C)
 
 **ลงบอร์ด (reTerminal):** บอร์ดจริงต้องใช้ Scene ที่แชร์ และทำการ์ดจับคู่ reTerminal ก่อน ภารกิจยังตัดสินบน Emulator · เลิกแชร์ไว้ในทางหลัก? แชร์อีกครั้งก่อน: ตั้งค่า › การเชื่อมต่อ › เครือข่าย › **ทุกเครื่องในเครือข่าย** › **บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่**
 
