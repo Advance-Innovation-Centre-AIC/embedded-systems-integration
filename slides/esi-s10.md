@@ -380,7 +380,7 @@ Embedded Systems Integration คาบ 10 / 15
 <div>
 
 ```python
-# send() ใน hmi-machine-control-scene-mid บรรทัด 852-853
+# send() ใน hmi-machine-control-scene-mid บรรทัด 1154-1158
 msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื่อคำเตือน
        "bar": int(V["bar"]), "oil": _rnd(V["oil"], 1)}
 ```
@@ -843,7 +843,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 11">
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 396 (หาด้วย Ctrl+F) แก้ <code>"fridge_door_open"</code> เป็น <code>"fridge_door_opn"</code></span><img src="img/steps/s10/st-alarm_line-12.webp" alt="บรรทัดโค้ดที่ใส่ชื่อคำเตือน เลข 12"></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 622 (หาด้วย Ctrl+F) แก้ <code>"fridge_door_open"</code> เป็น <code>"fridge_door_opn"</code></span><img src="img/steps/s10/st-alarm_line-12.webp" alt="บรรทัดโค้ดที่ใส่ชื่อคำเตือน เลข 12"></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_run-13.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 13"></li>
 <li><span>ใน <b>BENTO Scene</b> การ์ดภารกิจ กดเริ่มภารกิจ <code>fridge_door</code> อีกครั้ง</span><img src="img/steps/s10/st-card_again-14.webp" alt="ปุ่มเริ่มภารกิจอีกครั้งบนการ์ด เลข 14"></li>
 <li><span>ใน <b>BENTO Scene</b> อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span><img src="img/steps/s10/st-card_values-15.webp" alt="บรรทัดค่าตอนตัดสิน Values then เลข 15"></li>
@@ -933,7 +933,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 
 ## กิจกรรม 1 ขั้น 3: ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร (ต่อ 4)
 
-<div class="tip" style="font-size:.7em"><b>ทำเอง:</b> โค้ชแก้ชื่อแล้วรันจริงแล้วได้ไม่ผ่านอีก 5 ตัว (ใช้ตัว basic ของระบบเดียวกัน): <code>grid_overvoltage</code>→<code>grid_overvolt</code>, <code>air_low</code>→<code>air_lo</code>, <code>srv_temp_high</code>→<code>srv_temp_hi</code>, <code>man_trap_FZ2</code>→<code>man_trap_FZ3</code> (บรรทัด 558 ของ <code>hmi-logistics-scene-basic</code>), <code>{"route":</code>→<code>{"rte":</code> (บรรทัด 683 ของ <code>hmi-city-ops-scene-basic</code>) ค้นชื่อด้วย Ctrl+F (เลขบรรทัดเป็นของก่อนวาง)</div>
+<div class="tip" style="font-size:.7em"><b>ทำเอง:</b> โค้ชแก้ชื่อแล้วรันจริงแล้วได้ไม่ผ่านอีก 5 ตัว (ใช้ตัว basic ของระบบเดียวกัน): <code>grid_overvoltage</code>→<code>grid_overvolt</code>, <code>air_low</code>→<code>air_lo</code>, <code>srv_temp_high</code>→<code>srv_temp_hi</code>, <code>man_trap_FZ2</code>→<code>man_trap_FZ3</code> (บรรทัด 797 ของ <code>hmi-logistics-scene-basic</code>), <code>{"route":</code>→<code>{"rte":</code> (บรรทัด 925 ของ <code>hmi-city-ops-scene-basic</code>) ค้นชื่อด้วย Ctrl+F (เลขบรรทัดเป็นของก่อนวาง)</div>
 
 <!-- emu-ok: c ภารกิจตัดสินบน Emulator (ภารกิจของคาบตัดสินบน Emulator) -->
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ยังขึ้นผ่าน แปลว่า Emulator ยังรันโค้ดเก่า กด <b>Run on Emulator</b> ใหม่ก่อนกด <b>เริ่ม</b> ส่วน supervisory (security) กับ med_cabinet (elder care) ไม่มีผลแก้ชื่อที่ใช้ได้ อย่าใช้สองตัวนี้ทำขั้นนี้</div>
@@ -1285,10 +1285,10 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 <p style="font-size:.62em;margin:.1em 0">บรรทัดจาก <code>hmi-industry-scene-basic</code> ไฟล์ mid ของสายคุณมีเลขบรรทัดต่างออกไป ให้ค้นชื่อฟังก์ชันแทน</p>
 
 ```python
-T_LINE = PREFIX + "line/status"  # 89  ข้อ 2 แบบที่อ่านจากโค้ดได้
-mqtt.subscribe(PREFIX + t)       # 308 ข้อ 2 แบบเดียวกับ "PREFIX + t" ในรายงาน
-listen()                         # 294 ข้อ 4 อ่านก่อน subscribe ถัดไป
-    if not L["live"]:            # 530 ข้อ 6 ไม่ส่งค่าจำลองไป Scene
+T_LINE = PREFIX + "line/status"  # 170  ข้อ 2 แบบที่อ่านจากโค้ดได้
+mqtt.subscribe(PREFIX + t)       # 582 ข้อ 2 แบบเดียวกับ "PREFIX + t" ในรายงาน
+listen()                         # 568 ข้อ 4 อ่านก่อน subscribe ถัดไป
+    if not L["live"]:            # 820 ข้อ 6 ไม่ส่งค่าจำลองไป Scene
 ```
 
 <div class="dots">

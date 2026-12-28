@@ -470,7 +470,7 @@
 <li><span>ใน <b>BENTO IDE</b> เลื่อนไปบรรทัด 118 อ่าน <code>K, N = 3, 5</code> และบรรทัด 121 <code>DEF_TH = (40, 65, 30)</code></span></li>
 <li><span>ที่<b>จอ</b> ดูสถานะมุมซ้ายบน: เงียบ, เหมือนเสียงไอ, ไอ ! แล้วจับคู่กับ ไม่ใช่, ไม่แน่ใจ, ใช่</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> "ยืนยันที่ 65%" บนจอคือเกณฑ์ confirm ส่วน <code>DEF_TH</code> เป็นค่าสำรอง บอร์ดใช้เกณฑ์ของโมเดลก่อน (บรรทัด 258)</div>
+<div class="see"><b>ควรเห็น</b> "ยืนยันที่ 65%" บนจอคือเกณฑ์ confirm ส่วน <code>DEF_TH</code> เป็นค่าสำรอง บอร์ดใช้เกณฑ์ของโมเดลก่อน (<code>edge_ai.thresholds</code> บรรทัด 322)</div>
 </div>
 </div>
 <div class="warn"><b>ถ้าไม่เห็นแบบนี้:</b> บอร์ดมีปัญหา: กด <b>▶ Run on Emulator</b> แทน</div>
@@ -614,9 +614,9 @@ p = <span class="hljs-built_in">int</span>(sc[e] * <span class="hljs-number">100
 </div>
 <div class="cols"><div class="c40"><div class="shot"><img src="img/dots/s04/cough-dots.webp" alt="จอนับเสียงไอ A ที่ชื่อโมเดล B ที่ตัวเลขครั้ง C ที่คะแนนไอ 97%" style="max-height:150px" /></div></div><div>
 <div class="dots">
-<p>A <code>m[&quot;name&quot;] == MODEL and (b is not False if BUILTIN</code> (บรรทัด 250 ใน <code>for m in ms:</code>) → หาโมเดลจากชื่อ และเลือกตัวในบอร์ดหรือตัวที่ติดตั้งเองตาม <code>BUILTIN</code> เพราะเลขลำดับเปลี่ยนได้เมื่อติดตั้งตัวใหม่ เจอแล้วจอขึ้น &quot;โมเดลบนบอร์ด: Cough Detection&quot; (ภาพ A)<br />
-B <code>r[&quot;seq&quot;] == S[&quot;rseq&quot;]</code> (บรรทัด 431) → ผลเก่าไม่ถูกนับซ้ำ ตัวเลข &quot;ครั้ง&quot; จึงไม่กระโดดจากไอครั้งเดียว (ภาพ B)<br />
-C <code>show(score_lbl, &quot;sc&quot;, &quot;คะแนนไอ %d%%&quot; % p)</code> (บรรทัด 477) → คะแนนของคลาสไอเป็น % ไม่ใช่ความดัง (ภาพ C)</p>
+<p>A <code>m[&quot;name&quot;] == MODEL and (b is not False if BUILTIN</code> (บรรทัด 314 ใน <code>for m in ms:</code>) → หาโมเดลจากชื่อ และเลือกตัวในบอร์ดหรือตัวที่ติดตั้งเองตาม <code>BUILTIN</code> เพราะเลขลำดับเปลี่ยนได้เมื่อติดตั้งตัวใหม่ เจอแล้วจอขึ้น &quot;โมเดลบนบอร์ด: Cough Detection&quot; (ภาพ A)<br />
+B <code>r[&quot;seq&quot;] == S[&quot;rseq&quot;]</code> (บรรทัด 495) → ผลเก่าไม่ถูกนับซ้ำ ตัวเลข &quot;ครั้ง&quot; จึงไม่กระโดดจากไอครั้งเดียว (ภาพ B)<br />
+C <code>show(score_lbl, &quot;sc&quot;, &quot;คะแนนไอ %d%%&quot; % p)</code> (บรรทัด 541) → คะแนนของคลาสไอเป็น % ไม่ใช่ความดัง (ภาพ C)</p>
 </div>
 </div></div>
 </section>
@@ -1134,8 +1134,8 @@ C <code>return UNSURE</code> → นับแยกในบรรทัด &quo
 <div class="shot"><img src="img/dots/s04/farm-ai-mark.webp" alt="BENTO Scene ข้อความผล AI หนึ่งแถว A ที่ช่อง m B ที่ช่อง e" style="max-height:230px" /></div>
 <div class="credit">ภาพจาก BENTO Scene ข้อมูลจำลองของ Scene ฟาร์ม (ไม่ใช่จาก hmi-ai-cough-monitor) รูปแบบเดียวกับ ai_payload()</div>
 <div class="dots">
-<p>A <code>&quot;m&quot;: [mid],</code> (บรรทัด 121) → ช่อง m มีแค่รหัสโมเดล (ภาพ A)<br />
-B <code>&quot;e&quot;: [[0, ci, t_ms, pct, dur, eid]],</code> (บรรทัด 122) → ช่อง e มีแค่ตัวเลข คลาส เวลา คะแนน ความยาว เลขเหตุการณ์ ไม่มีเสียง ไม่มีชื่อคน (ภาพ B)</p>
+<p>A <code>&quot;m&quot;: [mid],</code> (บรรทัด 178) → ช่อง m มีแค่รหัสโมเดล (ภาพ A)<br />
+B <code>&quot;e&quot;: [[0, ci, t_ms, pct, dur, eid]],</code> (บรรทัด 179) → ช่อง e มีแค่ตัวเลข คลาส เวลา คะแนน ความยาว เลขเหตุการณ์ ไม่มีเสียง ไม่มีชื่อคน (ภาพ B)</p>
 </div>
 <p style="font-size:.66em">broker เป็น MQTT ธรรมดาในเครือข่ายปิดของ Scene จึงห้ามชี้ไป broker สาธารณะ</p>
 </div>
@@ -1223,7 +1223,7 @@ B <code>&quot;e&quot;: [[0, ci, t_ms, pct, dur, eid]],</code> (บรรทั�
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
 <li><span>ที่<b>จอ</b> ดูว่าพฤติกรรมเปลี่ยนตามเลขที่แก้ จดเหตุผลจากหน้างาน 1 ประโยค</span></li>
-<li><span>ใน <b>BENTO IDE</b> แถวเสียงไอบรรทัด 117 หา <code>ai_payload()</code> (แถวอื่นดูใน OUTLINE) จดทุกช่องที่ส่งออก</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถวเสียงไอบรรทัด 169 หา <code>ai_payload()</code> (แถวอื่นดูใน OUTLINE) จดทุกช่องที่ส่งออก</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> พฤติกรรมบนจอเปลี่ยนตามตัวเลขที่แก้ (เด็กร้อง: แถบแดงขึ้นเมื่อร้องเกิน <code>ALERT_MS</code>) และไม่มีเสียงหรือค่าดิบในข้อความ</div>
 </div>

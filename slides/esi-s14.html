@@ -520,9 +520,9 @@
 <header>ชุดเก่า ไม่ใช้อ้างอิง · <a href="v2-s14.html">สไลด์ชุดปัจจุบัน</a> · <a href="../index.html#s14">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-1-%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%AD%E0%B8%B8%E0%B8%9B%E0%B8%81%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%8A%E0%B8%99%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B9%83%E0%B8%84%E0%B8%A3-%E0%B8%95%E0%B9%88%E0%B8%AD-%E0%B8%9C%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD">กิจกรรม 1 ตั้งชื่ออุปกรณ์ให้ไม่ชนกับใคร (ต่อ ผ่านเมื่อ)</h2>
 <div class="boss"><b>ผ่านเมื่อ</b> ตารางชื่อไม่ซ้ำกัน โค้ดไม่มีรหัสผ่าน และบอกเพื่อนได้ว่าทำไมต้องเรียก <code>mqtt.disconnect()</code></div>
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ต่อติดแล้วหลุดสลับกัน แปลว่า client id ซ้ำ บอร์ดที่จับคู่ต้องต่อด้วย <code>client_id=None</code> ชื่อที่จับคู่ซ้ำเพื่อน ให้จับคู่ใหม่ด้วยเลขโต๊ะตัวเอง<br /><b>บอร์ดมีปัญหา:</b> Run on Emulator แล้วอ่านโค้ดของตัวอย่าง บรรทัด 23 <code>CLIENT_ID</code> ตัวเดียวทั้งสองรอบ กับบรรทัด 124 ต่อกลับด้วยชื่อเดิม ภารกิจ <code>meter_comm</code> (มิเตอร์ ID ซ้ำ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-building-scene-basic</code>) ทำในหน้า "ทำภารกิจที่เริ่มด้วยของพัง (สนามของฉัน)"</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ต่อติดแล้วหลุดสลับกัน แปลว่า client id ซ้ำ บอร์ดที่จับคู่ต้องต่อด้วย <code>client_id=None</code> ชื่อที่จับคู่ซ้ำเพื่อน ให้จับคู่ใหม่ด้วยเลขโต๊ะตัวเอง<br /><b>บอร์ดมีปัญหา:</b> Run on Emulator แล้วอ่านโค้ดของตัวอย่าง บรรทัด 23 <code>CLIENT_ID</code> ตัวเดียวทั้งสองรอบ กับบรรทัด 140 ต่อกลับด้วยชื่อเดิม ภารกิจ <code>meter_comm</code> (มิเตอร์ ID ซ้ำ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-building-scene-basic</code>) ทำในหน้า "ทำภารกิจที่เริ่มด้วยของพัง (สนามของฉัน)"</div>
 <div class="dots">
-<p>① <code>mqtt.publish(TOPIC, json.dumps({&quot;round&quot;: 3}))</code> → ส่งหลังบอกลา (บรรทัด 137) แถว 5 ขึ้น OSError ตามคาด (ภาพ ①)<br />
+<p>① <code>mqtt.publish(TOPIC, json.dumps({&quot;round&quot;: 3}))</code> → ส่งหลังบอกลา (บรรทัด 156) แถว 5 ขึ้น OSError ตามคาด (ภาพ ①)<br />
 ② <code>CLIENT_ID = USERNAME + &quot;-board&quot;</code> → ข้อความล่างบอกว่าใช้ client_id เดิมซ้ำสองรอบ (ภาพ ②)</p>
 </div>
 <div class="shot"><img src="img/steps/s14/s14-crop-disconnect-lower.webp" alt="จอ Emulator ของ aiot-s10-07 แถว 4 ต่อกลับชื่อเดิม แถว 5 OSError ตามคาด เลข ① ที่แถว 5 และเลข ② ที่ข้อความ client_id เดิม" style="max-height:140px" /></div>
@@ -592,8 +592,8 @@ L[<span class="hljs-string">&quot;wait&quot;</span>] = <span class="hljs-number"
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-2-%E0%B8%97%E0%B8%B3%E0%B9%83%E0%B8%AB%E0%B9%89-eva-kit-%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B9%80%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%96%E0%B8%AD%E0%B8%A2%E0%B8%AB%E0%B9%88%E0%B8%B2%E0%B8%87-%E0%B8%95%E0%B9%88%E0%B8%AD-%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99-7%E2%80%938">กิจกรรม 2 ทำให้ Eva Kit ต่อใหม่เองแบบถอยห่าง (ต่อ ขั้น 7–8)</h2>
 <div class="sg">
 <ol class="steps" style="counter-reset:st 6">
-<li>ใน <b>BENTO IDE</b> อ่านบรรทัด 176<img src="img/steps/s14/s14-st-a2-07.webp" alt="บรรทัด 176 คูณระยะสองเท่า เลข 7" /><span class="ok"><code>backoff * 2</code> คือจุดคูณสอง</span></li>
-<li>ใน <b>BENTO IDE</b> อ่านบรรทัด 169<img src="img/steps/s14/s14-st-a2-08.webp" alt="บรรทัด 169 รีเซ็ตระยะ เลข 8" /><span class="ok"><code>BACKOFF_START_MS</code> คือจุดรีเซ็ต</span></li>
+<li>ใน <b>BENTO IDE</b> อ่านบรรทัด 189 <code>backoff = min(backoff * 2, BACKOFF_MAX_MS)</code><img src="img/steps/s14/s14-st-a2-07.webp" alt="บรรทัด 189 คูณระยะสองเท่า เลข 7" /><span class="ok"><code>backoff * 2</code> คือจุดคูณสอง</span></li>
+<li>ใน <b>BENTO IDE</b> อ่านบรรทัด 182 <code>backoff = BACKOFF_START_MS</code><img src="img/steps/s14/s14-st-a2-08.webp" alt="บรรทัด 182 รีเซ็ตระยะ เลข 8" /><span class="ok"><code>BACKOFF_START_MS</code> คือจุดรีเซ็ต</span></li>
 </ol>
 </div>
 <div class="dots">
@@ -1422,12 +1422,12 @@ net_icon.color(<span class="hljs-number">0xE5484D</span>)
 <tr>
 <td>ฟาร์มผัก</td>
 <td><code>hmi-farm-scene-basic</code></td>
-<td><code>fail_safe_soil</code> (บรรทัด 958) และ <code>plc_offline</code> (962)</td>
+<td><code>fail_safe_soil</code> (บรรทัด 1306) และ <code>plc_offline</code> (1310)</td>
 </tr>
 <tr>
 <td>อาคาร</td>
 <td><code>hmi-building-scene-basic</code></td>
-<td><code>meter_comm</code> (797)</td>
+<td><code>meter_comm</code> (1032)</td>
 </tr>
 <tr>
 <td>สายบรรจุขวด</td>

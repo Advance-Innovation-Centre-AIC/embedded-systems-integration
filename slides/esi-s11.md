@@ -1928,7 +1928,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <div class="play sgl"><ol class="steps" style="counter-reset:st 18">
 <li><span>ใน <b>Scene</b> หน้าต่างเลือกไฟล์ มุมขวาล่าง กด <b>Open</b></span></li>
-<li><span>ใน <b>Scene</b> อ่านหัวรายงาน ต้องขึ้นชื่อไฟล์จากขั้น 18 (ในภาพ <code>main (1).py</code>) (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ ขั้น 18 ใช้ <code>main.py</code>) ไฟล์ตัวอย่าง <code>hmi-pos-scene-basic</code> หลังขั้น 11 ขึ้น <b>ยังไม่ผ่าน</b> 2 ข้อ: ข้อ 2 เพราะบรรทัด 595 ต่อชื่อหัวข้อด้วยตัวแปร <code>PREFIX + n</code> ตัวตรวจจึงไม่รู้ชื่อจริง (ข้อนี้ยกเว้นได้ เขียนเหตุผลลงใบงาน) ข้อ 7 เพราะบรรทัด 46 ส่ง <code>username=</code> และ <code>password=</code> แบบระบุชื่อ ซึ่งบางบอร์ดไม่รับ</span></li>
+<li><span>ใน <b>Scene</b> อ่านหัวรายงาน ต้องขึ้นชื่อไฟล์จากขั้น 18 (ในภาพ <code>main (1).py</code>) (ไฟล์ Eva Kit: ทำขั้น 16–20 ซ้ำ ขั้น 18 ใช้ <code>main.py</code>) ไฟล์ตัวอย่าง <code>hmi-pos-scene-basic</code> หลังขั้น 11 ขึ้น <b>ยังไม่ผ่าน</b> 2 ข้อ: ข้อ 2 เพราะบรรทัด 831 ต่อชื่อหัวข้อด้วยตัวแปร <code>PREFIX + n</code> ตัวตรวจจึงไม่รู้ชื่อจริง (ข้อนี้ยกเว้นได้ เขียนเหตุผลลงใบงาน) ข้อ 7 เพราะบรรทัด 74 ส่ง <code>username=</code> และ <code>password=</code> แบบระบุชื่อ ซึ่งบางบอร์ดไม่รับ</span></li>
 </ol></div>
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r8-mis2-19.webp" alt="เลข 19 ปุ่ม Open"><figcaption>เลข 19: ปุ่ม Open</figcaption></figure>

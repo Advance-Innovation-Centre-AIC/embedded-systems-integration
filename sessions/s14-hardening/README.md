@@ -315,7 +315,7 @@
 ทำขั้น 17–19 กับโค้ดของทุกชิ้น และไม่มีชิ้นไหนส่งเข้า `<prefix>sys/` เอง
 
 - **ควรเห็น:** จอ Eva Kit มีบรรทัด "ชื่อ … ว่างทันทีหลังบอกลา" และ "publish ตอนไม่ได้ต่อ = OSError ไม่ใช่ False"
-- **บอร์ดมีปัญหา:** กด **Run on Emulator** กับไฟล์เดียวกัน แล้วดูบรรทัด 23 `CLIENT_ID` (ตัวเดียวใช้ทั้งสองรอบ) กับบรรทัด 124 (ต่อกลับด้วยชื่อเดิมหลัง `disconnect()`)
+- **บอร์ดมีปัญหา:** กด **Run on Emulator** กับไฟล์เดียวกัน แล้วดูบรรทัด 23 `CLIENT_ID` (ตัวเดียวใช้ทั้งสองรอบ) กับบรรทัด 140 (ต่อกลับด้วยชื่อเดิมหลัง `disconnect()`)
 - **ผ่านเมื่อ:** ตารางชื่อครบ 3 ชิ้นไม่ซ้ำกัน ไม่มีรหัสผ่านในโค้ด และบอกเพื่อนได้ว่าทำไมต้องเรียก `mqtt.disconnect()` ก่อนเลิกใช้ชื่อ
 - **ถ้าไม่เห็นแบบนี้:** แถว 1 ขึ้น "ต่อ broker ไม่ได้" ตรวจ 4 บรรทัดที่พิมพ์ เฟิร์มแวร์ Eva Kit ต้อง 1.13.4 ขึ้นไป บอร์ดที่จับคู่กับ Scene แบบ TLS จะต่อ Scene แทนและไม่ใช้บัญชีนี้
 
@@ -363,15 +363,15 @@
 
    เห็น: เส้นขั้นบันได สูงขึ้นทีละขั้น
 
-7. ใน **BENTO IDE** อ่านบรรทัด 176
+7. ใน **BENTO IDE** อ่านบรรทัด 189 `backoff = min(backoff * 2, BACKOFF_MAX_MS)`
 
-   <img src="../../slides/img/steps/s14/s14-st-a2-07.webp" alt="บรรทัด 176 คูณระยะสองเท่า เลข 7" width="640">
+   <img src="../../slides/img/steps/s14/s14-st-a2-07.webp" alt="บรรทัด 189 คูณระยะสองเท่า เลข 7" width="640">
 
    เห็น: `backoff * 2` คือจุดคูณสอง
 
-8. ใน **BENTO IDE** อ่านบรรทัด 169
+8. ใน **BENTO IDE** อ่านบรรทัด 182 `backoff = BACKOFF_START_MS`
 
-   <img src="../../slides/img/steps/s14/s14-st-a2-08.webp" alt="บรรทัด 169 รีเซ็ตระยะ เลข 8" width="640">
+   <img src="../../slides/img/steps/s14/s14-st-a2-08.webp" alt="บรรทัด 182 รีเซ็ตระยะ เลข 8" width="640">
 
    เห็น: `BACKOFF_START_MS` คือจุดรีเซ็ต
 
@@ -1085,7 +1085,7 @@
 | อาคาร | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | `meter_comm` จับมิเตอร์ ID ซ้ำบนสาย RS-485 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | สายบรรจุขวด | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) และ [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) (ของ Dev Kit อ่านใน Emulator เท่านั้น) | `oee_unknown` ข้อมูลเครื่องหาย ต้องแสดง OEE ว่าไม่ทราบ ห้ามแสดง 0 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ `hmi-industry-scene-mid` ไม่ใช่ตัว basic |
 
-**ทำ:** บรรทัดของฟังก์ชันในตัวอย่าง (ก่อนวาง 5 บรรทัด): ฟาร์ม `on_fail_safe_soil()` 958 และ `on_plc_offline()` 962, อาคาร `on_meter_comm()` 797, สายบรรจุขวด `on_oee_unknown()` 655 (basic) และ 869 (mid) ไม่มีแถวตรง: ใช้ภารกิจของตัวเองแล้วทำขั้น 15
+**ทำ:** บรรทัดของฟังก์ชันในตัวอย่าง (ก่อนวาง 5 บรรทัด): ฟาร์ม `on_fail_safe_soil()` 1306 และ `on_plc_offline()` 1310, อาคาร `on_meter_comm()` 1032, สายบรรจุขวด `on_oee_unknown()` 944 (basic) และ 1127 (mid) ไม่มีแถวตรง: ใช้ภารกิจของตัวเองแล้วทำขั้น 15
 
 1. ใน **BENTO IDE** เปิดลิงก์ตัวอย่างของสายเรา เช่น [`hmi-farm-scene-basic`](https://ide.bentoedge.com/?example=hmi-farm-scene-basic)
 

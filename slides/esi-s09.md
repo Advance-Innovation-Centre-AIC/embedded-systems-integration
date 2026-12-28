@@ -522,16 +522,16 @@ Embedded Systems Integration คาบ 9 จาก 15
 
 | สาย (คำนำหน้า) | ตัวอย่าง | ภารกิจ: Scene ตรวจว่าบอร์ดแจ้ง (นาที = นาทีในระบบ) | บรรทัดในโค้ด |
 | --- | --- | --- | --- |
-| โรงงาน `industry/` | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) | `air_low`: `air_low` ใน 15 วินาที | `on_air_low()` 447–449 |
-| ดูแลคน `elder/` | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) | `med_cabinet`: `med_cabinet_open` ใน 2 นาที | `on_med_cabinet()` 627–629 |
+| โรงงาน `industry/` | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) | `air_low`: `air_low` ใน 15 วินาที | `on_air_low()` 732–734 |
+| ดูแลคน `elder/` | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) | `med_cabinet`: `med_cabinet_open` ใน 2 นาที | `on_med_cabinet()` 874–876 |
 | อาคาร `building/` | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic) | `server_room_hot`: `srv_temp_high` ใน 2 นาที | 815–816 |
-| อาคาร `building/` | `hmi-building-scene-basic` | `meter_comm`: `meter_comm` ใน 2 นาที | `on_meter_comm()` 797 |
-| พลังงาน `energy/` | [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) | `overvoltage`: `grid_overvoltage` ใน 10 นาที | `on_overvoltage()` 628–630 |
-| พลังงาน `energy/` | `hmi-energy-scene-basic` | `sec_retained`: `retained_command` ใน 2 นาที | `on_sec_retained()` 672 |
+| อาคาร `building/` | `hmi-building-scene-basic` | `meter_comm`: `meter_comm` ใน 2 นาที | `on_meter_comm()` 1032 |
+| พลังงาน `energy/` | [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic) | `overvoltage`: `grid_overvoltage` ใน 10 นาที | `on_overvoltage()` 912–914 |
+| พลังงาน `energy/` | `hmi-energy-scene-basic` | `sec_retained`: `retained_command` ใน 2 นาที | `on_sec_retained()` 956 |
 | เมือง `city/` | [`hmi-city-ops-scene-basic`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic) | `ambulance_route`: `tr.route == 2` ใน 2 นาที | `ROUTE_TH` 110 |
-| คลัง `logistics/` | [`hmi-logistics-scene-basic`](https://ide.bentoedge.com/?example=hmi-logistics-scene-basic) | `man_trap`: `man_trap_FZ2` ใน 5 วินาที | `on_man_trap()` 556–558 |
-| ความปลอดภัย `security/` | [`hmi-security-scene-basic`](https://ide.bentoedge.com/?example=hmi-security-scene-basic) | `supervisory`: `sprinkler_valve_closed` ใน 2 นาที | `on_supervisory()` 523–525 |
-| ร้านค้า `pos/` | [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) | `fridge_door`: `fridge_door_open` ใน 4 นาที | `alarms()` 395–396 |
+| คลัง `logistics/` | [`hmi-logistics-scene-basic`](https://ide.bentoedge.com/?example=hmi-logistics-scene-basic) | `man_trap`: `man_trap_FZ2` ใน 5 วินาที | `on_man_trap()` 795–797 |
+| ความปลอดภัย `security/` | [`hmi-security-scene-basic`](https://ide.bentoedge.com/?example=hmi-security-scene-basic) | `supervisory`: `sprinkler_valve_closed` ใน 2 นาที | `on_supervisory()` 754–756 |
+| ร้านค้า `pos/` | [`hmi-pos-scene-basic`](https://ide.bentoedge.com/?example=hmi-pos-scene-basic) | `fridge_door`: `fridge_door_open` ใน 4 นาที | `alarms()` 619–622 |
 | สายอื่น (farm, healthcare, medical-devices, machine-control, environment, datacenter, fuel-station) | `hmi-<ชุด>-scene-basic` ของระบบนั้น | ดูในแท็บภารกิจของ Scene | ค้นชื่อ alarm ในโค้ด โค้ชเฉลยผลบนจอ |
 
 </div>
@@ -539,8 +539,8 @@ Embedded Systems Integration คาบ 9 จาก 15
 <div class="cols" style="align-items:center"><div class="c40"><div class="shot"><img src="img/steps/s09/s09-crop-air-med-marks.webp" alt="การ์ดภารกิจ air_low ที่ A และ med_cabinet_open ที่ B ขึ้นผ่านทั้งคู่" style="max-height:170px"></div></div>
 <div class="dots">
 
-A `on_air_low()` → บรรทัด 447–449 ลมอัดต่ำ แจ้ง `air_low` ใน 15 วินาที ขึ้นผ่าน (ภาพ A)
-B `a.append("med_cabinet_open")` → บรรทัด 629 แจ้ง `med_cabinet_open` ขึ้นผ่าน (ภาพ B)
+A `on_air_low()` → บรรทัด 732–734 ลมอัดต่ำ แจ้ง `air_low` ใน 15 วินาที ขึ้นผ่าน (ภาพ A)
+B `a.append("med_cabinet_open")` → บรรทัด 876 แจ้ง `med_cabinet_open` ขึ้นผ่าน (ภาพ B)
 
 </div></div>
 
@@ -1067,11 +1067,11 @@ B `a.append("med_cabinet_open")` → บรรทัด 629 แจ้ง `med_ca
 </div>
 
 <div class="duo">
-<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอตัวอย่างป้าย SIM NO BROKER"><figcaption>ตั้ง <code>BROKER</code> แล้วแต่ต่อไม่ถึง: ป้าย <b>SIM NO BROKER</b> (บรรทัด 64) ใช้ค่าจำลอง ลองต่อใหม่ทุก 10 วินาที</figcaption></figure>
+<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอตัวอย่างป้าย SIM NO BROKER"><figcaption>ตั้ง <code>BROKER</code> แล้วแต่ต่อไม่ถึง: ป้าย <b>SIM Scene ไม่ตอบ</b> (ภาพจากรุ่นก่อนขึ้น SIM NO BROKER) (บรรทัด 107) ใช้ค่าจำลอง ลองต่อใหม่ทุก 10 วินาที</figcaption></figure>
 <figure><img src="img/guide/rb_reterminal_local_09.webp" alt="จอ reTerminal ขึ้น LIVE BENTO Scene และส่งคำเตือนแล้ว"><figcaption>ต่อ Scene ได้: ป้าย <b>LIVE</b> ค่ามาจาก Scene และส่งสถานะกลับได้</figcaption></figure>
 </div>
 
-<div class="credit">ภาพซ้ายจาก BENTO Emulator ตัวอย่าง hmi-industry-scene-basic ภาพขวาเป็นจอ reTerminal ของระบบสภาพอากาศ ไม่ใช่ตัวอย่างสายโรงงาน (ป้าย LIVE แบบเดียวกัน) draw_link() บรรทัด 739 และ send() บรรทัด 534 ใน <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a></div>
+<div class="credit">ภาพซ้ายจาก BENTO Emulator ตัวอย่าง hmi-industry-scene-basic ภาพขวาเป็นจอ reTerminal ของระบบสภาพอากาศ ไม่ใช่ตัวอย่างสายโรงงาน (ป้าย LIVE แบบเดียวกัน) draw_link() บรรทัด 1028 และ send() บรรทัด 819 ใน <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a></div>
 
 ---
 
@@ -1082,18 +1082,17 @@ B `a.append("med_cabinet_open")` → บรรทัด 629 แจ้ง `med_ca
 
 ```python
 # hmi-industry-scene-basic (ย่อ)
-NB = "NO BROKER" if BROKER else "จับคู่ BENTO IDE ใน Scene"  # 64 C
-CLIENT = "bento-industry-basic"                       # 67
-# บรรทัด 291-297
+NB = "...ต่อ Scene" if BROKER else "จับคู่ BENTO IDE ใน Scene"  # 137 C
+CLIENT = "bento-industry-basic"                       # 147
+# บรรทัด 563-568
 paired = hasattr(mqtt, "paired") and mqtt.paired()
 link_id = None if paired else CLIENT                  # A
-L["on"] = bool(BROKER) and (mqtt.connect(tls=True) if type(paired) is dict
-    and paired.get("tls_port") else broker_connect(link_id))
+L["on"] = bool(BROKER) and scene_connect(link_id)
 if L["on"]:
     mqtt.subscribe(T_LINE)
     listen()          # B อ่านก่อน subscribe ถัดไป
 
-def send():           # บรรทัด 534-537 (ย่อ)
+def send():           # บรรทัด 819-822 (ย่อ)
     if not L["live"]: # C จำลองอยู่ ไม่ส่งค่าจำลอง
         return
 ```
@@ -1101,7 +1100,7 @@ def send():           # บรรทัด 534-537 (ย่อ)
 </div>
 <div class="c40">
 <div class="shot"><img src="img/steps/s09/s09-crop-paired-live-sim.webp" alt="ภาพ A แผงต่อบอร์ดของ Scene แถว bento-industry-3level-emu ไม่เข้ารหัส ต่อแล้ว รอค่าแรก ภาพ B ป้าย LIVE BENTO Scene weather บนจอ reTerminal ภาพ C ป้าย SIM NO BROKER บนจอตัวอย่าง" style="max-height:290px"></div>
-<div class="credit">ภาพ A จาก Scene: ตัวอย่างพี่น้อง <code>hmi-industry-3level-reterminal</code> (บรรทัดเดียวกันที่ 386-387 <code>CLIENT = "bento-industry-3level"</code> บรรทัด 115) รันบน Emulator ยังไม่จับคู่ ภาพ B จอ reTerminal ระบบสภาพอากาศ (ป้าย LIVE แบบเดียวกัน) ภาพ C จาก Emulator ตัวอย่างนี้</div>
+<div class="credit">ภาพ A จาก Scene: ตัวอย่างพี่น้อง <code>hmi-industry-3level-reterminal</code> (บรรทัดเดียวกันที่ 532-533 <code>CLIENT = "bento-ind-3level-rt"</code> บรรทัด 203) (ชื่อในภาพเป็นของรุ่นก่อน) รันบน Emulator ยังไม่จับคู่ ภาพ B จอ reTerminal ระบบสภาพอากาศ (ป้าย LIVE แบบเดียวกัน) ภาพ C จาก Emulator ตัวอย่างนี้</div>
 </div>
 </div>
 
@@ -1109,7 +1108,7 @@ def send():           # บรรทัด 534-537 (ย่อ)
 
 A `link_id = None if paired else CLIENT` → ยังไม่จับคู่: บอร์ดเข้า broker ด้วยชื่อที่ขึ้นต้นด้วย `CLIENT` แบบไม่เข้ารหัส แผงต่อบอร์ดขึ้นชื่อนั้นพร้อม <b>ไม่เข้ารหัส</b> และ <b>ต่อแล้ว รอค่าแรก</b> (ภาพ A) จับคู่แล้ว `link_id` เป็น `None` บอร์ดใช้ชื่อที่จับคู่ไว้ (หน้านี้ไม่มีภาพของกรณีนั้น)
 B `listen()` → ช่องรับข้อความมีช่องเดียว อ่านให้ทันก่อน subscribe หัวข้อถัดไป ค่าจาก Scene ทำให้ป้ายเป็น LIVE (ภาพ B)
-C `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BROKER แล้วแต่ต่อไม่ถึง ป้ายขึ้น <b>SIM NO BROKER</b> และไม่ส่งค่าจำลองไปหลอก Scene (ภาพ C)
+C `NB` กับ `if not L["live"]:` → ตั้ง BROKER แล้วแต่ต่อไม่ถึง ป้ายขึ้น <b>SIM Scene ไม่ตอบ</b> และไม่ส่งค่าจำลองไปหลอก Scene (ภาพ C จากรุ่นก่อนขึ้น SIM NO BROKER)
 
 </div>
 
@@ -1402,7 +1401,7 @@ C `NB = "NO BROKER" if BROKER` กับ `if not L["live"]:` → ตั้ง BR
 
 ## ผสมจริง + จำลอง ขั้น A และโบรกเกอร์ห้องเรียน broker.bentoedge.com
 
-<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> บอร์ดหรือ Emulator อ่านค่าจากอุปกรณ์จำลองของ Scene<br><b>ทำ:</b> ฟาร์มผัก: ตัวอย่าง <code>hmi-farm-scene-basic</code> (Eva Kit: รันบน Emulator) ฟังหัวข้อ <code>farm/field/soil1</code> ค่าอยู่ใต้คีย์ <code>soil</code> สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์<br><b>ควรเห็น:</b> แถว <code>farm/field/soil1</code> ในแผงข้อความ MQTT ช่อง <b>ที่มา</b> เป็น <b>Scene</b> แบบแถวในภาพ (<code>T_SOIL</code> บรรทัด 80 ของ <code>hmi-farm-scene-basic</code>)<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าค่าดิน (หรือค่าของสายตัวเอง) บนจอมาจากหัวข้อไหน และช่อง ที่มา เป็น Scene คือ Scene สร้างเอง ไม่ใช่บอร์ด</div>
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> บอร์ดหรือ Emulator อ่านค่าจากอุปกรณ์จำลองของ Scene<br><b>ทำ:</b> ฟาร์มผัก: ตัวอย่าง <code>hmi-farm-scene-basic</code> (Eva Kit: รันบน Emulator) ฟังหัวข้อ <code>farm/field/soil1</code> ค่าอยู่ใต้คีย์ <code>soil</code> สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์<br><b>ควรเห็น:</b> แถว <code>farm/field/soil1</code> ในแผงข้อความ MQTT ช่อง <b>ที่มา</b> เป็น <b>Scene</b> แบบแถวในภาพ (<code>T_SOIL</code> บรรทัด 155 ของ <code>hmi-farm-scene-basic</code>)<br><b>ผ่านเมื่อ:</b> ชี้ได้ว่าค่าดิน (หรือค่าของสายตัวเอง) บนจอมาจากหัวข้อไหน และช่อง ที่มา เป็น Scene คือ Scene สร้างเอง ไม่ใช่บอร์ด</div>
 
 <div class="shot"><img src="img/steps/s09/s09-crop-mqtt-source-farm.webp" alt="แผงข้อความ MQTT ปุ่มกรอง ทั้งหมด บอร์ด Scene A หัวคอลัมน์ที่มา ทุกแถวที่มาเป็น Scene หัวข้อ farm/gh" style="max-height:150px"></div>
 <div class="credit">ภาพจาก BENTO Scene ระบบฟาร์มผัก A คอลัมน์ ที่มา ทุกแถวเป็น Scene (ภาพตัวอย่างหัวข้อ <code>farm/gh/…</code> ไม่ใช่ <code>farm/field/soil1</code>)</div>

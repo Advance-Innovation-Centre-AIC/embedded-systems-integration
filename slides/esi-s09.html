@@ -476,13 +476,13 @@
 <td>โรงงาน <code>industry/</code></td>
 <td><a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic"><code>hmi-industry-scene-basic</code></a></td>
 <td><code>air_low</code>: <code>air_low</code> ใน 15 วินาที</td>
-<td><code>on_air_low()</code> 447–449</td>
+<td><code>on_air_low()</code> 732–734</td>
 </tr>
 <tr>
 <td>ดูแลคน <code>elder/</code></td>
 <td><a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic"><code>hmi-elder-care-scene-basic</code></a></td>
 <td><code>med_cabinet</code>: <code>med_cabinet_open</code> ใน 2 นาที</td>
-<td><code>on_med_cabinet()</code> 627–629</td>
+<td><code>on_med_cabinet()</code> 874–876</td>
 </tr>
 <tr>
 <td>อาคาร <code>building/</code></td>
@@ -494,19 +494,19 @@
 <td>อาคาร <code>building/</code></td>
 <td><code>hmi-building-scene-basic</code></td>
 <td><code>meter_comm</code>: <code>meter_comm</code> ใน 2 นาที</td>
-<td><code>on_meter_comm()</code> 797</td>
+<td><code>on_meter_comm()</code> 1032</td>
 </tr>
 <tr>
 <td>พลังงาน <code>energy/</code></td>
 <td><a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic"><code>hmi-energy-scene-basic</code></a></td>
 <td><code>overvoltage</code>: <code>grid_overvoltage</code> ใน 10 นาที</td>
-<td><code>on_overvoltage()</code> 628–630</td>
+<td><code>on_overvoltage()</code> 912–914</td>
 </tr>
 <tr>
 <td>พลังงาน <code>energy/</code></td>
 <td><code>hmi-energy-scene-basic</code></td>
 <td><code>sec_retained</code>: <code>retained_command</code> ใน 2 นาที</td>
-<td><code>on_sec_retained()</code> 672</td>
+<td><code>on_sec_retained()</code> 956</td>
 </tr>
 <tr>
 <td>เมือง <code>city/</code></td>
@@ -518,19 +518,19 @@
 <td>คลัง <code>logistics/</code></td>
 <td><a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic"><code>hmi-logistics-scene-basic</code></a></td>
 <td><code>man_trap</code>: <code>man_trap_FZ2</code> ใน 5 วินาที</td>
-<td><code>on_man_trap()</code> 556–558</td>
+<td><code>on_man_trap()</code> 795–797</td>
 </tr>
 <tr>
 <td>ความปลอดภัย <code>security/</code></td>
 <td><a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic"><code>hmi-security-scene-basic</code></a></td>
 <td><code>supervisory</code>: <code>sprinkler_valve_closed</code> ใน 2 นาที</td>
-<td><code>on_supervisory()</code> 523–525</td>
+<td><code>on_supervisory()</code> 754–756</td>
 </tr>
 <tr>
 <td>ร้านค้า <code>pos/</code></td>
 <td><a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic"><code>hmi-pos-scene-basic</code></a></td>
 <td><code>fridge_door</code>: <code>fridge_door_open</code> ใน 4 นาที</td>
-<td><code>alarms()</code> 395–396</td>
+<td><code>alarms()</code> 619–622</td>
 </tr>
 <tr>
 <td>สายอื่น (farm, healthcare, medical-devices, machine-control, environment, datacenter, fuel-station)</td>
@@ -543,8 +543,8 @@
 </div>
 <div class="cols" style="align-items:center"><div class="c40"><div class="shot"><img src="img/steps/s09/s09-crop-air-med-marks.webp" alt="การ์ดภารกิจ air_low ที่ A และ med_cabinet_open ที่ B ขึ้นผ่านทั้งคู่" style="max-height:170px" /></div></div>
 <div class="dots">
-<p>A <code>on_air_low()</code> → บรรทัด 447–449 ลมอัดต่ำ แจ้ง <code>air_low</code> ใน 15 วินาที ขึ้นผ่าน (ภาพ A)<br />
-B <code>a.append(&quot;med_cabinet_open&quot;)</code> → บรรทัด 629 แจ้ง <code>med_cabinet_open</code> ขึ้นผ่าน (ภาพ B)</p>
+<p>A <code>on_air_low()</code> → บรรทัด 732–734 ลมอัดต่ำ แจ้ง <code>air_low</code> ใน 15 วินาที ขึ้นผ่าน (ภาพ A)<br />
+B <code>a.append(&quot;med_cabinet_open&quot;)</code> → บรรทัด 876 แจ้ง <code>med_cabinet_open</code> ขึ้นผ่าน (ภาพ B)</p>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="C" data-marpit-pagination="18" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="68" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -1033,10 +1033,10 @@ B <code>a.append(&quot;med_cabinet_open&quot;)</code> → บรรทัด 629
 </svg>
 </div>
 <div class="duo">
-<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอตัวอย่างป้าย SIM NO BROKER" /><figcaption>ตั้ง <code>BROKER</code> แล้วแต่ต่อไม่ถึง: ป้าย <b>SIM NO BROKER</b> (บรรทัด 64) ใช้ค่าจำลอง ลองต่อใหม่ทุก 10 วินาที</figcaption></figure>
+<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอตัวอย่างป้าย SIM NO BROKER" /><figcaption>ตั้ง <code>BROKER</code> แล้วแต่ต่อไม่ถึง: ป้าย <b>SIM Scene ไม่ตอบ</b> (ภาพจากรุ่นก่อนขึ้น SIM NO BROKER) (บรรทัด 107) ใช้ค่าจำลอง ลองต่อใหม่ทุก 10 วินาที</figcaption></figure>
 <figure><img src="img/guide/rb_reterminal_local_09.webp" alt="จอ reTerminal ขึ้น LIVE BENTO Scene และส่งคำเตือนแล้ว" /><figcaption>ต่อ Scene ได้: ป้าย <b>LIVE</b> ค่ามาจาก Scene และส่งสถานะกลับได้</figcaption></figure>
 </div>
-<div class="credit">ภาพซ้ายจาก BENTO Emulator ตัวอย่าง hmi-industry-scene-basic ภาพขวาเป็นจอ reTerminal ของระบบสภาพอากาศ ไม่ใช่ตัวอย่างสายโรงงาน (ป้าย LIVE แบบเดียวกัน) draw_link() บรรทัด 739 และ send() บรรทัด 534 ใน <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a></div>
+<div class="credit">ภาพซ้ายจาก BENTO Emulator ตัวอย่าง hmi-industry-scene-basic ภาพขวาเป็นจอ reTerminal ของระบบสภาพอากาศ ไม่ใช่ตัวอย่างสายโรงงาน (ป้าย LIVE แบบเดียวกัน) draw_link() บรรทัด 1028 และ send() บรรทัด 819 ใน <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="45" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="C" data-marpit-pagination="45" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="68" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header>ชุดเก่า ไม่ใช้อ้างอิง · <a href="v2-s09.html">สไลด์ชุดปัจจุบัน</a> · <a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
@@ -1044,31 +1044,30 @@ B <code>a.append(&quot;med_cabinet_open&quot;)</code> → บรรทัด 629
 <div class="cols">
 <div>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># hmi-industry-scene-basic (ย่อ)</span>
-NB = <span class="hljs-string">&quot;NO BROKER&quot;</span> <span class="hljs-keyword">if</span> BROKER <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;จับคู่ BENTO IDE ใน Scene&quot;</span>  <span class="hljs-comment"># 64 C</span>
-CLIENT = <span class="hljs-string">&quot;bento-industry-basic&quot;</span>                       <span class="hljs-comment"># 67</span>
-<span class="hljs-comment"># บรรทัด 291-297</span>
+NB = <span class="hljs-string">&quot;...ต่อ Scene&quot;</span> <span class="hljs-keyword">if</span> BROKER <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;จับคู่ BENTO IDE ใน Scene&quot;</span>  <span class="hljs-comment"># 137 C</span>
+CLIENT = <span class="hljs-string">&quot;bento-industry-basic&quot;</span>                       <span class="hljs-comment"># 147</span>
+<span class="hljs-comment"># บรรทัด 563-568</span>
 paired = <span class="hljs-built_in">hasattr</span>(mqtt, <span class="hljs-string">&quot;paired&quot;</span>) <span class="hljs-keyword">and</span> mqtt.paired()
 link_id = <span class="hljs-literal">None</span> <span class="hljs-keyword">if</span> paired <span class="hljs-keyword">else</span> CLIENT                  <span class="hljs-comment"># A</span>
-L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in">bool</span>(BROKER) <span class="hljs-keyword">and</span> (mqtt.connect(tls=<span class="hljs-literal">True</span>) <span class="hljs-keyword">if</span> <span class="hljs-built_in">type</span>(paired) <span class="hljs-keyword">is</span> <span class="hljs-built_in">dict</span>
-    <span class="hljs-keyword">and</span> paired.get(<span class="hljs-string">&quot;tls_port&quot;</span>) <span class="hljs-keyword">else</span> broker_connect(link_id))
+L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in">bool</span>(BROKER) <span class="hljs-keyword">and</span> scene_connect(link_id)
 <span class="hljs-keyword">if</span> L[<span class="hljs-string">&quot;on&quot;</span>]:
     mqtt.subscribe(T_LINE)
     listen()          <span class="hljs-comment"># B อ่านก่อน subscribe ถัดไป</span>
 
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">send</span>():           <span class="hljs-comment"># บรรทัด 534-537 (ย่อ)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">send</span>():           <span class="hljs-comment"># บรรทัด 819-822 (ย่อ)</span>
     <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> L[<span class="hljs-string">&quot;live&quot;</span>]: <span class="hljs-comment"># C จำลองอยู่ ไม่ส่งค่าจำลอง</span>
         <span class="hljs-keyword">return</span>
 </code></pre>
 </div>
 <div class="c40">
 <div class="shot"><img src="img/steps/s09/s09-crop-paired-live-sim.webp" alt="ภาพ A แผงต่อบอร์ดของ Scene แถว bento-industry-3level-emu ไม่เข้ารหัส ต่อแล้ว รอค่าแรก ภาพ B ป้าย LIVE BENTO Scene weather บนจอ reTerminal ภาพ C ป้าย SIM NO BROKER บนจอตัวอย่าง" style="max-height:290px" /></div>
-<div class="credit">ภาพ A จาก Scene: ตัวอย่างพี่น้อง <code>hmi-industry-3level-reterminal</code> (บรรทัดเดียวกันที่ 386-387 <code>CLIENT = "bento-industry-3level"</code> บรรทัด 115) รันบน Emulator ยังไม่จับคู่ ภาพ B จอ reTerminal ระบบสภาพอากาศ (ป้าย LIVE แบบเดียวกัน) ภาพ C จาก Emulator ตัวอย่างนี้</div>
+<div class="credit">ภาพ A จาก Scene: ตัวอย่างพี่น้อง <code>hmi-industry-3level-reterminal</code> (บรรทัดเดียวกันที่ 532-533 <code>CLIENT = "bento-ind-3level-rt"</code> บรรทัด 203) (ชื่อในภาพเป็นของรุ่นก่อน) รันบน Emulator ยังไม่จับคู่ ภาพ B จอ reTerminal ระบบสภาพอากาศ (ป้าย LIVE แบบเดียวกัน) ภาพ C จาก Emulator ตัวอย่างนี้</div>
 </div>
 </div>
 <div class="dots">
 <p>A <code>link_id = None if paired else CLIENT</code> → ยังไม่จับคู่: บอร์ดเข้า broker ด้วยชื่อที่ขึ้นต้นด้วย <code>CLIENT</code> แบบไม่เข้ารหัส แผงต่อบอร์ดขึ้นชื่อนั้นพร้อม <b>ไม่เข้ารหัส</b> และ <b>ต่อแล้ว รอค่าแรก</b> (ภาพ A) จับคู่แล้ว <code>link_id</code> เป็น <code>None</code> บอร์ดใช้ชื่อที่จับคู่ไว้ (หน้านี้ไม่มีภาพของกรณีนั้น)<br />
 B <code>listen()</code> → ช่องรับข้อความมีช่องเดียว อ่านให้ทันก่อน subscribe หัวข้อถัดไป ค่าจาก Scene ทำให้ป้ายเป็น LIVE (ภาพ B)<br />
-C <code>NB = &quot;NO BROKER&quot; if BROKER</code> กับ <code>if not L[&quot;live&quot;]:</code> → ตั้ง BROKER แล้วแต่ต่อไม่ถึง ป้ายขึ้น <b>SIM NO BROKER</b> และไม่ส่งค่าจำลองไปหลอก Scene (ภาพ C)</p>
+C <code>NB</code> กับ <code>if not L[&quot;live&quot;]:</code> → ตั้ง BROKER แล้วแต่ต่อไม่ถึง ป้ายขึ้น <b>SIM Scene ไม่ตอบ</b> และไม่ส่งค่าจำลองไปหลอก Scene (ภาพ C จากรุ่นก่อนขึ้น SIM NO BROKER)</p>
 </div>
 <div class="warn">จับคู่เป็น <b>ผู้อ่านอย่างเดียว</b> จะถูกตัดเมื่อส่งครั้งแรก การส่งไป <code>gateway/status</code> นับเป็นคำสั่งด้วย</div>
 </section>
@@ -1332,7 +1331,7 @@ C <code>NB = &quot;NO BROKER&quot; if BROKER</code> กับ <code>if not L[&qu
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="61" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s09)" data-theme="default" lang="C" data-marpit-pagination="61" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s09);--theme:default;" data-marpit-pagination-total="68" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header>ชุดเก่า ไม่ใช้อ้างอิง · <a href="v2-s09.html">สไลด์ชุดปัจจุบัน</a> · <a href="../index.html#s09">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%9C%E0%B8%AA%E0%B8%A1%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87--%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87-%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99-a-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%82%E0%B8%9A%E0%B8%A3%E0%B8%81%E0%B9%80%E0%B8%81%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%AB%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99-brokerbentoedgecom">ผสมจริง + จำลอง ขั้น A และโบรกเกอร์ห้องเรียน broker.bentoedge.com</h2>
-<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> บอร์ดหรือ Emulator อ่านค่าจากอุปกรณ์จำลองของ Scene<br /><b>ทำ:</b> ฟาร์มผัก: ตัวอย่าง <code>hmi-farm-scene-basic</code> (Eva Kit: รันบน Emulator) ฟังหัวข้อ <code>farm/field/soil1</code> ค่าอยู่ใต้คีย์ <code>soil</code> สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์<br /><b>ควรเห็น:</b> แถว <code>farm/field/soil1</code> ในแผงข้อความ MQTT ช่อง <b>ที่มา</b> เป็น <b>Scene</b> แบบแถวในภาพ (<code>T_SOIL</code> บรรทัด 80 ของ <code>hmi-farm-scene-basic</code>)<br /><b>ผ่านเมื่อ:</b> ชี้ได้ว่าค่าดิน (หรือค่าของสายตัวเอง) บนจอมาจากหัวข้อไหน และช่อง ที่มา เป็น Scene คือ Scene สร้างเอง ไม่ใช่บอร์ด</div>
+<div class="quest"><b class="lv">ผสมจริง + จำลอง</b> บอร์ดหรือ Emulator อ่านค่าจากอุปกรณ์จำลองของ Scene<br /><b>ทำ:</b> ฟาร์มผัก: ตัวอย่าง <code>hmi-farm-scene-basic</code> (Eva Kit: รันบน Emulator) ฟังหัวข้อ <code>farm/field/soil1</code> ค่าอยู่ใต้คีย์ <code>soil</code> สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์<br /><b>ควรเห็น:</b> แถว <code>farm/field/soil1</code> ในแผงข้อความ MQTT ช่อง <b>ที่มา</b> เป็น <b>Scene</b> แบบแถวในภาพ (<code>T_SOIL</code> บรรทัด 155 ของ <code>hmi-farm-scene-basic</code>)<br /><b>ผ่านเมื่อ:</b> ชี้ได้ว่าค่าดิน (หรือค่าของสายตัวเอง) บนจอมาจากหัวข้อไหน และช่อง ที่มา เป็น Scene คือ Scene สร้างเอง ไม่ใช่บอร์ด</div>
 <div class="shot"><img src="img/steps/s09/s09-crop-mqtt-source-farm.webp" alt="แผงข้อความ MQTT ปุ่มกรอง ทั้งหมด บอร์ด Scene A หัวคอลัมน์ที่มา ทุกแถวที่มาเป็น Scene หัวข้อ farm/gh" style="max-height:150px" /></div>
 <div class="credit">ภาพจาก BENTO Scene ระบบฟาร์มผัก A คอลัมน์ ที่มา ทุกแถวเป็น Scene (ภาพตัวอย่างหัวข้อ <code>farm/gh/…</code> ไม่ใช่ <code>farm/field/soil1</code>)</div>
 <div class="tip">ช่อง <b>ที่มา</b> บอกว่าค่ามาจากไหน: <b>บอร์ด</b> มาจากบอร์ดหรือโปรแกรมที่จับคู่ <b>Scene</b> คือ Scene สร้างเอง ขั้นเต็มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/HYBRID_th.md" target="_blank">ผสมจริง + จำลอง</a> ขั้น D (แทน gateway หรือ PLC) จะมาทีหลัง</div>

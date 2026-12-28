@@ -228,7 +228,7 @@
 <h2 id="%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88-%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%84%E0%B8%B3%E0%B9%80%E0%B8%95%E0%B8%B7%E0%B8%AD%E0%B8%99-%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B8%AA%E0%B9%88%E0%B8%87-%E0%B8%95%E0%B9%88%E0%B8%AD">ภารกิจระดับกลางตรวจ &quot;ชื่อคำเตือน&quot; ที่บอร์ดส่ง (ต่อ)</h2>
 <div class="cols">
 <div>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># send() ใน hmi-machine-control-scene-mid บรรทัด 852-853</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># send() ใน hmi-machine-control-scene-mid บรรทัด 1154-1158</span>
 msg = {<span class="hljs-string">&quot;board&quot;</span>: CLIENT, <span class="hljs-string">&quot;n&quot;</span>: L[<span class="hljs-string">&quot;n&quot;</span>], <span class="hljs-string">&quot;alarms&quot;</span>: a, <span class="hljs-string">&quot;cnc2&quot;</span>: cnc2(),  <span class="hljs-comment"># ① ชื่อคำเตือน</span>
        <span class="hljs-string">&quot;bar&quot;</span>: <span class="hljs-built_in">int</span>(V[<span class="hljs-string">&quot;bar&quot;</span>]), <span class="hljs-string">&quot;oil&quot;</span>: _rnd(V[<span class="hljs-string">&quot;oil&quot;</span>], <span class="hljs-number">1</span>)}
 </code></pre>
@@ -681,7 +681,7 @@ msg = {<span class="hljs-string">&quot;board&quot;</span>: CLIENT, <span class="
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-1-%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99-3-%E0%B8%97%E0%B8%B3%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%9C%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%84%E0%B8%B3%E0%B9%80%E0%B8%95%E0%B8%B7%E0%B8%AD%E0%B8%99-1-%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%AD%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%A3-%E0%B8%95%E0%B9%88%E0%B8%AD-3">กิจกรรม 1 ขั้น 3: ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร (ต่อ 3)</h2>
 <div class="play sbs">
 <ol class="steps" style="counter-reset:st 11">
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 396 (หาด้วย Ctrl+F) แก้ <code>"fridge_door_open"</code> เป็น <code>"fridge_door_opn"</code></span><img src="img/steps/s10/st-alarm_line-12.webp" alt="บรรทัดโค้ดที่ใส่ชื่อคำเตือน เลข 12" /></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 622 (หาด้วย Ctrl+F) แก้ <code>"fridge_door_open"</code> เป็น <code>"fridge_door_opn"</code></span><img src="img/steps/s10/st-alarm_line-12.webp" alt="บรรทัดโค้ดที่ใส่ชื่อคำเตือน เลข 12" /></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบน กด <b>Run on Emulator</b></span><img src="img/steps/s10/st-ide_run-13.webp" alt="ปุ่มรันบน Emulator บนแถบของ BENTO IDE เลข 13" /></li>
 <li><span>ใน <b>BENTO Scene</b> การ์ดภารกิจ กดเริ่มภารกิจ <code>fridge_door</code> อีกครั้ง</span><img src="img/steps/s10/st-card_again-14.webp" alt="ปุ่มเริ่มภารกิจอีกครั้งบนการ์ด เลข 14" /></li>
 <li><span>ใน <b>BENTO Scene</b> อ่านบรรทัด <b>ค่าตอนตัดสิน</b></span><img src="img/steps/s10/st-card_values-15.webp" alt="บรรทัดค่าตอนตัดสิน Values then เลข 15" /></li>
@@ -762,7 +762,7 @@ msg = {<span class="hljs-string">&quot;board&quot;</span>: CLIENT, <span class="
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="41" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s10)" data-theme="default" lang="C" data-marpit-pagination="41" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s10);--theme:default;" data-marpit-pagination-total="128" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header>ชุดเก่า ไม่ใช้อ้างอิง · <a href="v2-s10.html">สไลด์ชุดปัจจุบัน</a> · <a href="../index.html#s10">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-1-%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99-3-%E0%B8%97%E0%B8%B3%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%A0%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%9C%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%84%E0%B8%B3%E0%B9%80%E0%B8%95%E0%B8%B7%E0%B8%AD%E0%B8%99-1-%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%AD%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%A3-%E0%B8%95%E0%B9%88%E0%B8%AD-4">กิจกรรม 1 ขั้น 3: ทำให้ภารกิจไม่ผ่านด้วยการแก้ชื่อคำเตือน 1 ตัวอักษร (ต่อ 4)</h2>
-<div class="tip" style="font-size:.7em"><b>ทำเอง:</b> โค้ชแก้ชื่อแล้วรันจริงแล้วได้ไม่ผ่านอีก 5 ตัว (ใช้ตัว basic ของระบบเดียวกัน): <code>grid_overvoltage</code>→<code>grid_overvolt</code>, <code>air_low</code>→<code>air_lo</code>, <code>srv_temp_high</code>→<code>srv_temp_hi</code>, <code>man_trap_FZ2</code>→<code>man_trap_FZ3</code> (บรรทัด 558 ของ <code>hmi-logistics-scene-basic</code>), <code>{"route":</code>→<code>{"rte":</code> (บรรทัด 683 ของ <code>hmi-city-ops-scene-basic</code>) ค้นชื่อด้วย Ctrl+F (เลขบรรทัดเป็นของก่อนวาง)</div>
+<div class="tip" style="font-size:.7em"><b>ทำเอง:</b> โค้ชแก้ชื่อแล้วรันจริงแล้วได้ไม่ผ่านอีก 5 ตัว (ใช้ตัว basic ของระบบเดียวกัน): <code>grid_overvoltage</code>→<code>grid_overvolt</code>, <code>air_low</code>→<code>air_lo</code>, <code>srv_temp_high</code>→<code>srv_temp_hi</code>, <code>man_trap_FZ2</code>→<code>man_trap_FZ3</code> (บรรทัด 797 ของ <code>hmi-logistics-scene-basic</code>), <code>{"route":</code>→<code>{"rte":</code> (บรรทัด 925 ของ <code>hmi-city-ops-scene-basic</code>) ค้นชื่อด้วย Ctrl+F (เลขบรรทัดเป็นของก่อนวาง)</div>
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ยังขึ้นผ่าน แปลว่า Emulator ยังรันโค้ดเก่า กด <b>Run on Emulator</b> ใหม่ก่อนกด <b>เริ่ม</b> ส่วน supervisory (security) กับ med_cabinet (elder care) ไม่มีผลแก้ชื่อที่ใช้ได้ อย่าใช้สองตัวนี้ทำขั้นนี้</div>
 <div class="shot"><img src="img/steps/s10/s10-crop-run-toolbar.webp" alt="ปุ่ม Run on Emulator ใน BENTO IDE กดใหม่ก่อนกดเริ่มภารกิจ" style="max-height:100px" /></div>
 <div class="credit">ภาพจาก BENTO IDE ตัวอย่าง hmi-machine-control-scene-mid ปุ่ม Run on Emulator</div>
@@ -1011,10 +1011,10 @@ msg = {<span class="hljs-string">&quot;board&quot;</span>: CLIENT, <span class="
 </div>
 <div>
 <p style="font-size:.62em;margin:.1em 0">บรรทัดจาก <code>hmi-industry-scene-basic</code> ไฟล์ mid ของสายคุณมีเลขบรรทัดต่างออกไป ให้ค้นชื่อฟังก์ชันแทน</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">T_LINE = PREFIX + <span class="hljs-string">&quot;line/status&quot;</span>  <span class="hljs-comment"># 89  ข้อ 2 แบบที่อ่านจากโค้ดได้</span>
-mqtt.<span class="hljs-title function_ invoke__">subscribe</span>(PREFIX + t)       <span class="hljs-comment"># 308 ข้อ 2 แบบเดียวกับ &quot;PREFIX + t&quot; ในรายงาน</span>
-listen()                         <span class="hljs-comment"># 294 ข้อ 4 อ่านก่อน subscribe ถัดไป</span>
-    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> L[<span class="hljs-string">&quot;live&quot;</span>]:            <span class="hljs-comment"># 530 ข้อ 6 ไม่ส่งค่าจำลองไป Scene</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">T_LINE = PREFIX + <span class="hljs-string">&quot;line/status&quot;</span>  <span class="hljs-comment"># 170  ข้อ 2 แบบที่อ่านจากโค้ดได้</span>
+mqtt.<span class="hljs-title function_ invoke__">subscribe</span>(PREFIX + t)       <span class="hljs-comment"># 582 ข้อ 2 แบบเดียวกับ &quot;PREFIX + t&quot; ในรายงาน</span>
+listen()                         <span class="hljs-comment"># 568 ข้อ 4 อ่านก่อน subscribe ถัดไป</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> L[<span class="hljs-string">&quot;live&quot;</span>]:            <span class="hljs-comment"># 820 ข้อ 6 ไม่ส่งค่าจำลองไป Scene</span>
 </code></pre>
 <div class="dots">
 <p><strong>A</strong> ข้อ 2 FAIL เพราะบรรทัด 54 และ 46 ของ E17.py ต่อหัวข้อแบบ <code>PREFIX + t</code> และ <code>*args</code> ตัวตรวจอ่านไม่ได้ ในตัวอย่างค้น <code>PREFIX + t</code> (ภาพ A)<br />

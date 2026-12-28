@@ -117,23 +117,23 @@
 
 | ตัวอย่าง | ภารกิจ | Scene ตรวจว่าบอร์ดแจ้ง | บรรทัดในโค้ด | ผลจาก Emulator |
 |---|---|---|---|---|
-| `hmi-industry-scene-basic` | `air_low` | `air_low` ภายใน 15 วินาที | `on_air_low()` 447–449 | ผ่าน |
-| `hmi-elder-care-scene-basic` | `med_cabinet` | `med_cabinet_open` ภายใน 2 นาทีในระบบ | `on_med_cabinet()` 627–629 | ผ่าน |
+| `hmi-industry-scene-basic` | `air_low` | `air_low` ภายใน 15 วินาที | `on_air_low()` 732–734 | ผ่าน |
+| `hmi-elder-care-scene-basic` | `med_cabinet` | `med_cabinet_open` ภายใน 2 นาทีในระบบ | `on_med_cabinet()` 874–876 | ผ่าน |
 | `hmi-building-scene-basic` | `server_room_hot` | `srv_temp_high` ภายใน 2 นาทีในระบบ | 815–816 | ผ่าน |
-| `hmi-building-scene-basic` | `meter_comm` | `meter_comm` ภายใน 2 นาทีในระบบ | `on_meter_comm()` 797 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| `hmi-energy-scene-basic` | `overvoltage` | `grid_overvoltage` ภายใน 10 นาทีในระบบ | `on_overvoltage()` 628–630 | ผ่าน |
-| `hmi-energy-scene-basic` | `sec_retained` | `retained_command` ภายใน 2 นาทีในระบบ | `on_sec_retained()` 672 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
+| `hmi-building-scene-basic` | `meter_comm` | `meter_comm` ภายใน 2 นาทีในระบบ | `on_meter_comm()` 1032 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
+| `hmi-energy-scene-basic` | `overvoltage` | `grid_overvoltage` ภายใน 10 นาทีในระบบ | `on_overvoltage()` 912–914 | ผ่าน |
+| `hmi-energy-scene-basic` | `sec_retained` | `retained_command` ภายใน 2 นาทีในระบบ | `on_sec_retained()` 956 | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | `hmi-city-ops-scene-basic` | `ambulance_route` | `tr.route == 2` ภายใน 2 นาทีในระบบ | `ROUTE_TH` 110 | ผ่าน |
-| `hmi-logistics-scene-basic` | `man_trap` | `man_trap_FZ2` ภายใน 5 วินาที | `on_man_trap()` 556–558 | ผ่าน |
-| `hmi-security-scene-basic` | `supervisory` | `sprinkler_valve_closed` ภายใน 2 นาทีในระบบ | `on_supervisory()` 523–525 | ผ่าน |
-| `hmi-pos-scene-basic` | `fridge_door` | `fridge_door_open` ภายใน 4 นาทีในระบบ | `alarms()` 395–396 | ผ่าน |
+| `hmi-logistics-scene-basic` | `man_trap` | `man_trap_FZ2` ภายใน 5 วินาที | `on_man_trap()` 795–797 | ผ่าน |
+| `hmi-security-scene-basic` | `supervisory` | `sprinkler_valve_closed` ภายใน 2 นาทีในระบบ | `on_supervisory()` 754–756 | ผ่าน |
+| `hmi-pos-scene-basic` | `fridge_door` | `fridge_door_open` ภายใน 4 นาทีในระบบ | `alarms()` 619–622 | ผ่าน |
 | ตัวอย่างอื่น (farm, healthcare, medical-devices, machine-control, environment, datacenter, fuel-station) | ดูแท็บภารกิจ | ดูในแท็บภารกิจของ Scene | ค้นชื่อ alarm ในโค้ด | โค้ชเฉลยบนจอ |
 
 <img src="../../slides/img/steps/s09/s09-crop-air-med-marks.webp" alt="A ข้อตรวจ air_low ภายใน 15 วินาที ผ่าน B ข้อตรวจ med_cabinet_open ผ่าน" width="720">
 
-A `on_air_low()` บรรทัด 447–449 แจ้ง `air_low` แล้วข้อตรวจในภาพ A ขึ้นผ่านภายใน 15 วินาที
+A `on_air_low()` บรรทัด 732–734 แจ้ง `air_low` แล้วข้อตรวจในภาพ A ขึ้นผ่านภายใน 15 วินาที
 
-B `a.append("med_cabinet_open")` บรรทัด 629 แจ้ง `med_cabinet_open` แล้วข้อตรวจในภาพ B ขึ้นผ่าน
+B `a.append("med_cabinet_open")` บรรทัด 876 แจ้ง `med_cabinet_open` แล้วข้อตรวจในภาพ B ขึ้นผ่าน
 
 <img src="../../slides/img/course/s09-mission-air-low-pass.webp" alt="การ์ดภารกิจ Compressed air low ขึ้น Pass every check held in 2.2 s" width="520"> <img src="../../slides/img/course/s09-mission-med-cabinet-pass.webp" alt="การ์ดภารกิจ The medication cabinet is left open ขึ้น Pass every check held in 3.6 s" width="520">
 
@@ -508,7 +508,7 @@ A ชื่อสายบนหัวจอ B **SIM PLC NOT THIS LINE** คื�
 
   B `listen()` รับค่าจาก Scene แล้วป้ายเป็น **LIVE** (ภาพ B จอ reTerminal ระบบสภาพอากาศ ป้ายแบบเดียวกัน)
 
-  C `if not L["live"]:` ยังจำลองอยู่จะไม่ส่งค่าไปหลอก Scene ป้ายขึ้น **SIM NO BROKER** เมื่อตั้ง `BROKER` แล้วแต่ต่อไม่ถึง (ภาพ C)
+  C `if not L["live"]:` ยังจำลองอยู่จะไม่ส่งค่าไปหลอก Scene ป้ายขึ้น **SIM Scene ไม่ตอบ** เมื่อตั้ง `BROKER` แล้วแต่ต่อไม่ถึง (ภาพ C จากรุ่นก่อนขึ้น SIM NO BROKER)
 
 **ลงบอร์ด (reTerminal):** บอร์ดจริงต้องใช้ Scene ที่แชร์ และทำการ์ดจับคู่ reTerminal ก่อน ภารกิจยังตัดสินบน Emulator · เลิกแชร์ไว้ในทางหลัก? แชร์อีกครั้งก่อน: ตั้งค่า › การเชื่อมต่อ › เครือข่าย › **ทุกเครื่องในเครือข่าย** › **บันทึกและเริ่มโบรกเกอร์กับ PLC ใหม่**
 
@@ -604,7 +604,7 @@ A จอ **ก่อน**: สามระดับเป็นคำสีแ�
 ### ผสมจริง + จำลอง ขั้น A: บอร์ดจริงอ่านเซนเซอร์จำลอง
 - **เป้า:** บอร์ดหรือ Emulator อ่านค่าจากอุปกรณ์จำลองของ Scene
 - **ทำ:** ฟาร์มผัก: ตัวอย่าง `hmi-farm-scene-basic` (Eva Kit: รันบน Emulator) ฟังหัวข้อ `farm/field/soil1` ค่าอยู่ใต้คีย์ `soil` สายอื่นหา 1 ค่าที่ตัวอย่างของตัวเองอ่านจาก Scene แล้วจดหัวข้อกับคีย์
-- **ควรเห็น:** แถว `farm/field/soil1` ในแผงข้อความ MQTT ช่อง **ที่มา** เป็น **Scene** แบบแถวในภาพ (`T_SOIL` บรรทัด 80 ของ `hmi-farm-scene-basic`) ส่วนแถวที่บอร์ดส่ง ช่อง **ที่มา** เป็น **บอร์ด**
+- **ควรเห็น:** แถว `farm/field/soil1` ในแผงข้อความ MQTT ช่อง **ที่มา** เป็น **Scene** แบบแถวในภาพ (`T_SOIL` บรรทัด 155 ของ `hmi-farm-scene-basic`) ส่วนแถวที่บอร์ดส่ง ช่อง **ที่มา** เป็น **บอร์ด**
 
   <img src="../../slides/img/steps/s09/s09-crop-mqtt-source-farm.webp" alt="แผงข้อความ MQTT A คอลัมน์ที่มา ทุกแถวเป็น Scene" width="720">
 

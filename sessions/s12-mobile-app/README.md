@@ -596,23 +596,23 @@
 
 <sub>ภาพจาก BENTO Emulator จอเดียวกับบอร์ด</sub>
 
-**ขั้น 11** · <b>BENTO IDE</b> · อ่าน <code>draw_link</code> บรรทัด 900–917: ป้ายมี 5 แบบ ยังไม่มีข้อมูล SIM LOST STALE LIVE
+**ขั้น 11** · <b>BENTO IDE</b> · อ่าน <code>draw_link</code> บรรทัด 1182–1201: ป้ายมี 5 แบบ ยังไม่มีข้อมูล SIM LOST STALE LIVE
 
 <img src="../../slides/img/steps/s12/click/coach-11b.webp" alt="เลข 11 โค้ด draw_link" width="720">
 
-① <code>draw_link()</code> (บรรทัด 900–917) → เลือกป้ายสถานะมุมล่างซ้าย
+① <code>draw_link()</code> (บรรทัด 1182–1201) → เลือกป้ายสถานะมุมล่างซ้าย
 
-**ขั้น 12** · <b>BENTO IDE</b> · อ่านบรรทัด 78 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา
+**ขั้น 12** · <b>BENTO IDE</b> · อ่านบรรทัด 138 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา
 
-<img src="../../slides/img/steps/s12/click/coach-12b.webp" alt="เลข 12 บรรทัด 78 STALE_MS เท่ากับ 300000" width="720">
+<img src="../../slides/img/steps/s12/click/coach-12b.webp" alt="เลข 12 บรรทัด 138 STALE_MS เท่ากับ 300000" width="720">
 
-② <code>STALE_MS</code> (บรรทัด 78) → เกินเวลานี้ป้ายเปลี่ยนเป็น STALE ค่าเก่า
+② <code>STALE_MS</code> (บรรทัด 138) → เกินเวลานี้ป้ายเปลี่ยนเป็น STALE ค่าเก่า
 
-**ขั้น 13** · <b>BENTO IDE</b> · อ่าน <code>on_sec_takeover</code> บรรทัด 632–634
+**ขั้น 13** · <b>BENTO IDE</b> · อ่าน <code>on_sec_takeover</code> บรรทัด 879–881
 
 <img src="../../slides/img/steps/s12/click/coach-13b.webp" alt="เลข 13 on_sec_takeover" width="720">
 
-③ <code>on_sec_takeover()</code> (บรรทัด 632–634) → ถ้า <code>feed_lost()</code> เติม call_feed_lost ลงรายการเตือน
+③ <code>on_sec_takeover()</code> (บรรทัด 879–881) → ถ้า <code>feed_lost()</code> เติม call_feed_lost ลงรายการเตือน
 
 > การ์ดจะขึ้น <b>ผ่าน</b> เมื่อโปรแกรมนี้ต่อ Scene อยู่เท่านั้น (จอยังขึ้น SIM = ยังไม่ต่อ): ก่อนขั้น 14 โค้ชต่อโปรแกรมนี้เข้า Scene แบบกิจกรรม 2 ข. แล้วลงบอร์ดอีกครั้ง
 
@@ -638,7 +638,7 @@
 
 ### กิจกรรม 3 ส่งคำสั่งรับทราบ 1 คำสั่งที่ปลอดภัย
 - **เป้า:** ผู้จัดการกดรับทราบจากมือถือ แล้วรู้แน่ว่าบอร์ดได้รับ
-- **ผูกกับ:** แบบยืนยันก่อนสั่งใน `aiot-s04-13-confirm-before-acting` (บรรทัด 61–62 ตาราง `ACTION` และบรรทัด 79–86 ส่วนที่ทำหลังกดตกลง) และ `hmi-security-scene-basic` (บรรทัด 21 และ 162: รีเซ็ตสัญญาณไฟไหม้ทำที่แผงเท่านั้น) อ่านใน Emulator
+- **ผูกกับ:** แบบยืนยันก่อนสั่งใน `aiot-s04-13-confirm-before-acting` (บรรทัด 61–62 ตาราง `ACTION` และบรรทัด 79–86 ส่วนที่ทำหลังกดตกลง) และ `hmi-security-scene-basic` (บรรทัด 21 และ 222: รีเซ็ตสัญญาณไฟไหม้ทำที่แผงเท่านั้น) อ่านใน Emulator
 - **ใช้จริง:** หัวหน้าเวรกดรับทราบเตือนจากมือถือ แล้วรู้ว่ามีคนรับรู้จริง
 - **ทำ:** โค้ดที่ใช้คือ `sendAck()` กับ `onAck()` ใน `app.js` และ `handle()` ใน `s11_eva_field_node.py`
 > <b>ทาย</b> ถอดสาย Eva Kit แล้วกดรับทราบ แอปจะขึ้นอะไรหลัง 5 วินาที

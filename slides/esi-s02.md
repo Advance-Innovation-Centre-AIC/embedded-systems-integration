@@ -1431,7 +1431,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 8">
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 72 <code>CLIENT</code> คลิกหน้าเครื่องหมายคำพูดปิดของ <code>bento-care-basic</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 132 <code>CLIENT</code> คลิกหน้าเครื่องหมายคำพูดปิดของ <code>bento-care-basic</code></span></li>
 <li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>-07</code> (เลขโต๊ะเรา)</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>

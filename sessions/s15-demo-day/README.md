@@ -122,7 +122,7 @@
 | 2 | เล่าปัญหาและทางแก้ใน 1 นาที ชี้สายโซ่และบอกโหมด | เล่าจากห้องแช่แข็งของ `hmi-logistics-scene-basic` | ผู้จัดการคลังต้องรู้ว่าระบบช่วยใคร ก่อนตัดสินใจใช้ |
 | 3 | สาธิตสดครบเส้นทาง | ภารกิจ `man_trap` Scene ตัดสินว่าผ่าน | คนติดในห้องแช่แข็ง ระบบต้องเตือนทุกครั้ง |
 | 4 | ของพังแล้วจอบอก | บนบอร์ดจริงถอดเน็ต `aiot-s12-05-hmi-survives-offline` (บอร์ดมีปัญหา: ใน Emulator ให้ broker ปฏิเสธ `aiot-s10-03-connect-and-publish`) | เน็ตโรงงานหลุดตอนดึก จอหน้างานต้องบอกว่าค่าไม่สด |
-| งานรวม | ตอบคำถามและแก้สด | แก้ `man_trap_FZ2` เป็น `man_trap_FZ3` บรรทัด 557 แล้วแก้กลับ | ชื่อเตือนผิดตัวเดียว ระบบเฝ้าระวังก็มองไม่เห็นเหตุ |
+| งานรวม | ตอบคำถามและแก้สด | แก้ `man_trap_FZ2` เป็น `man_trap_FZ3` บรรทัด 796 แล้วแก้กลับ | ชื่อเตือนผิดตัวเดียว ระบบเฝ้าระวังก็มองไม่เห็นเหตุ |
 | ไม่บังคับ | ดูหลายไซต์ในภาพเดียว | ลง `hmi-ev-scene-pro` บน Eva Kit ด้วย **Program to Device** ส่วน `hmi-farm-scene-pro` `hmi-logistics-scene-pro` ดูจากภาพ | สำนักงานใหญ่เห็นสามไซต์ในภาพรวมเดียว |
 
 ภารกิจจาก BENTO Scene ที่โค้ชรันใน Emulator ผลของภารกิจอื่นที่ไม่อยู่ในตารางตัวซ้อม โค้ชเฉลยบนจอ
@@ -418,10 +418,10 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 
 <img src="../../slides/img/steps/s15/s15-crop-broker-refused.webp" alt="จอ Emulator ของ aiot-s10-03 ขั้น 2 broker ปฏิเสธ" width="600">
 
-- **ควรเห็น:** จอไม่ค้างและบอกว่าพังตรงไหน บนบอร์ดจริงตัวนับบรรทัด 158 `ส่งไม่ออก:` เพิ่มขึ้นตอนเน็ตหลุด ใน Emulator จอขึ้น "2) broker ปฏิเสธ"
-- **บอร์ดมีปัญหา:** ใช้ทาง Emulator แทนข้อ 14 การถอดเน็ตทำได้บนบอร์ดจริงเท่านั้น ใน **BENTO IDE** อ่านบรรทัด 111–113 และ 150–156 ของ `aiot-s12-05-hmi-survives-offline` ว่าป้ายเปลี่ยนเมื่อไร
+- **ควรเห็น:** จอไม่ค้างและบอกว่าพังตรงไหน บนบอร์ดจริงตัวนับบรรทัด 173 `ส่งไม่ออก:` เพิ่มขึ้นตอนเน็ตหลุด ใน Emulator จอขึ้น "2) broker ปฏิเสธ"
+- **บอร์ดมีปัญหา:** ใช้ทาง Emulator แทนข้อ 14 การถอดเน็ตทำได้บนบอร์ดจริงเท่านั้น ใน **BENTO IDE** อ่านบรรทัด 126–127 และ 165–170 ของ `aiot-s12-05-hmi-survives-offline` ว่าป้ายเปลี่ยนเมื่อไร
 - **ผ่านเมื่อ:** ทำครบ 17 ข้อ และสาธิตทั้งหมดจบภายใน 5:00
-- **ถ้าไม่เห็นแบบนี้:** บอร์ดจริงค้างโดยไม่บอกออฟไลน์ อ่านบรรทัด 111–113 และ 150–156 Emulator ไม่ขึ้น "ปฏิเสธ" ดูสไลด์คาบ 5 หน้า "กิจกรรม 3 ขั้น 1: ส่งขึ้น broker แก้ค่า รัน และนับ 10 ใบ" ของพังกู้ไม่ทัน เปิดคลิปสำรองหรือสลับไปโหมด SIM เวลาเหลือน้อย ข้ามไปสาธิตสดเลย
+- **ถ้าไม่เห็นแบบนี้:** บอร์ดจริงค้างโดยไม่บอกออฟไลน์ อ่านบรรทัด 126–127 และ 165–170 Emulator ไม่ขึ้น "ปฏิเสธ" ดูสไลด์คาบ 5 หน้า "กิจกรรม 3 ขั้น 1: ส่งขึ้น broker แก้ค่า รัน และนับ 10 ใบ" ของพังกู้ไม่ทัน เปิดคลิปสำรองหรือสลับไปโหมด SIM เวลาเหลือน้อย ข้ามไปสาธิตสดเลย
 
 ### งานรวม (ระดับ 5): ตอบคำถามและแก้สด
 กรรมการไม่ได้รอดูระบบที่สมบูรณ์ สิ่งที่อยากเห็นคือคุณเข้าใจโค้ดของตัวเอง ฟังคำถามให้จบก่อน แล้วตอบด้วยคำของตัวเอง
@@ -564,7 +564,7 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 
     <img src="../../slides/img/steps/s15/s15-lg-19-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 19" width="576">
 
-20) ใน **BENTO IDE** บรรทัด 557 แก้ `man_trap_FZ2` เป็น `man_trap_FZ3`
+20) ใน **BENTO IDE** บรรทัด 796 แก้ `man_trap_FZ2` เป็น `man_trap_FZ3`
 
     <img src="../../slides/img/steps/s15/s15-lg-20-line.webp" alt="บรรทัด a.append man_trap_FZ2 เลข 20" width="640">
 
@@ -592,7 +592,7 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 
     <img src="../../slides/img/steps/s15/s15-lg-24-to-ide.webp" alt="หัวหน้าต่าง BENTO IDE เลข 24" width="576">
 
-25) ใน **BENTO IDE** บรรทัด 557 แก้กลับเป็น `man_trap_FZ2`
+25) ใน **BENTO IDE** บรรทัด 796 แก้กลับเป็น `man_trap_FZ2`
 
     <img src="../../slides/img/steps/s15/s15-lg-25-back.webp" alt="บรรทัดที่ยังเป็น FZ3 เลข 25" width="640">
 
@@ -627,14 +627,14 @@ A `a.append("man_trap_FZ2")` → ชื่อคำเตือนที่ Scen
 
 | สาย | ตัวอย่าง (basic) | ภารกิจ | ผลที่โค้ชรัน |
 |---|---|---|---|
-| ห้องเย็น | `hmi-logistics-scene-basic` | `man_trap` | ผ่าน และเมื่อแก้ `man_trap_FZ2`→`man_trap_FZ3` (บรรทัด 558 ก่อนวาง หลังวาง 5 บรรทัดเป็น 557) ไม่ผ่าน |
-| ร้านค้า | `hmi-pos-scene-basic` | `fridge_door` | ผ่าน และเมื่อแก้ `fridge_door_open`→`fridge_door_opn` (บรรทัด 396) ไม่ผ่าน |
-| โรงงาน | `hmi-industry-scene-basic` (อ่านใน Emulator เท่านั้น: ไม่ขึ้นในช่องค้นหาของ Eva โค้ช[เปิดด้วยลิงก์](https://ide.bentoedge.com/?example=hmi-industry-scene-basic)ให้ดู) | `air_low` | ผ่าน และเมื่อแก้ `air_low`→`air_lo` (บรรทัด 106) ไม่ผ่าน |
-| อาคาร | `hmi-building-scene-basic` | `server_room_hot` | ผ่าน และเมื่อแก้ `srv_temp_high`→`srv_temp_hi` (บรรทัด 816) ไม่ผ่าน |
+| ห้องเย็น | `hmi-logistics-scene-basic` | `man_trap` | ผ่าน และเมื่อแก้ `man_trap_FZ2`→`man_trap_FZ3` (บรรทัด 797 ก่อนวาง หลังวาง 5 บรรทัดเป็น 796) ไม่ผ่าน |
+| ร้านค้า | `hmi-pos-scene-basic` | `fridge_door` | ผ่าน และเมื่อแก้ `fridge_door_open`→`fridge_door_opn` (บรรทัด 622) ไม่ผ่าน |
+| โรงงาน | `hmi-industry-scene-basic` (อ่านใน Emulator เท่านั้น: ไม่ขึ้นในช่องค้นหาของ Eva โค้ช[เปิดด้วยลิงก์](https://ide.bentoedge.com/?example=hmi-industry-scene-basic)ให้ดู) | `air_low` | ผ่าน และเมื่อแก้ `air_low`→`air_lo` (บรรทัด 186) ไม่ผ่าน |
+| อาคาร | `hmi-building-scene-basic` | `server_room_hot` | ผ่าน และเมื่อแก้ `srv_temp_high`→`srv_temp_hi` (บรรทัด 1051) ไม่ผ่าน |
 | อาคาร | `hmi-building-scene-basic` | `meter_comm` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| พลังงาน | `hmi-energy-scene-basic` | `overvoltage` | ผ่าน และเมื่อแก้ `grid_overvoltage`→`grid_overvolt` (บรรทัด 373) ไม่ผ่าน |
+| พลังงาน | `hmi-energy-scene-basic` | `overvoltage` | ผ่าน และเมื่อแก้ `grid_overvoltage`→`grid_overvolt` (บรรทัด 913) ไม่ผ่าน |
 | พลังงาน | `hmi-energy-scene-basic` | `sec_retained` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| เมือง | `hmi-city-ops-scene-basic` | `ambulance_route` | ผ่าน และเมื่อแก้ `{"route":`→`{"rte":` (บรรทัด 683) ไม่ผ่าน |
+| เมือง | `hmi-city-ops-scene-basic` | `ambulance_route` | ผ่าน และเมื่อแก้ `{"route":`→`{"rte":` (บรรทัด 925) ไม่ผ่าน |
 | ความปลอดภัย | `hmi-security-scene-basic` | `supervisory` | ผ่าน (ไม่มีผลแก้ชื่อที่ใช้ได้) |
 | ผู้สูงอายุ | `hmi-elder-care-scene-basic` | `med_cabinet` | ผ่าน (ไม่มีผลแก้ชื่อที่ใช้ได้) |
 

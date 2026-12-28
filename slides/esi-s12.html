@@ -671,7 +671,7 @@ C <code>VALUE_KEY: &quot;level&quot;</code> → ถ้าสะกดต่า�
 </div>
 <div>
 <div class="duo" style="grid-template-columns:1fr">
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน" style="max-height:110px;object-fit:contain" /><figcaption><b>สั่งได้</b> รับทราบเตือน (มีคนไปดูแล้ว ไม่ใช่ปิดเหตุ) ปุ่มบนจอนี้คือ <code>ack()</code> บรรทัด 703</figcaption></figure>
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน" style="max-height:110px;object-fit:contain" /><figcaption><b>สั่งได้</b> รับทราบเตือน (มีคนไปดูแล้ว ไม่ใช่ปิดเหตุ) ปุ่มบนจอนี้คือ <code>ack()</code> บรรทัด 950</figcaption></figure>
 <figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม หัวจอเขียนว่ารีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="max-height:110px;object-fit:contain" /><figcaption><b>ห้ามสั่งจากจอนี้</b> รีเซ็ตสัญญาณไฟไหม้ (หัวจอ และคอมเมนต์บรรทัด 21) กติกาคอร์ส: แอปสั่งได้แค่รับทราบ ไม่สั่งเดินเครื่อง หยุดฉุกเฉิน หรือปลดล็อกประตู</figcaption></figure>
 </div>
 </div>
@@ -682,9 +682,9 @@ C <code>VALUE_KEY: &quot;level&quot;</code> → ถ้าสะกดต่า�
 <header>ชุดเก่า ไม่ใช้อ้างอิง · <a href="v2-s12.html">สไลด์ชุดปัจจุบัน</a> · <a href="../index.html#s12">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87%E0%B9%83%E0%B8%99%E0%B9%81%E0%B8%AD%E0%B8%9B-%E0%B8%84%E0%B8%B3%E0%B8%AA%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A7-%E0%B8%9C%E0%B8%A5%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B9%81%E0%B8%9A%E0%B8%9A-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%AA%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%96%E0%B8%B7%E0%B8%AD-%E0%B8%95%E0%B9%88%E0%B8%AD">ของจริงในแอป: คำสั่งเดียว ผลได้สามแบบ และสั่งอะไรได้จากมือถือ (ต่อ)</h2>
 <div class="tip" style="font-size:.7em"><b>มูลค่าของจอ</b> คนที่เปิดแอปวันนี้คือหัวหน้าเวรบ้านพักผู้สูงอายุหรือผู้จัดการโรงงาน SME ที่ไม่ได้ยืนหน้าเครื่อง การ์ดที่บอกอายุของค่า และขึ้น "บอร์ดรับแล้ว" ก่อนถือว่าสำเร็จ ช่วยให้รู้ทันทีว่าเชื่อเลขนี้ได้ไหม และไม่กดสั่งซ้ำเพราะเข้าใจผิดว่าคำสั่งสำเร็จ</div>
-<div class="try" style="font-size:.7em"><b>อ่านเอง ใน Emulator</b> <code>hmi-security-scene-basic</code> บรรทัด 162 (ป้ายหัวจอ) และ <code>hmi-home-ui-scene-mid</code> บรรทัด 554 <code>CONFIRM_MS = 60000</code> คำสั่งเสียงรอยืนยัน ส่วน <code>hmi-home-ui-scene-pro</code> เป็นของ Dev Kit อ่านใน Emulator เท่านั้น</div>
+<div class="try" style="font-size:.7em"><b>อ่านเอง ใน Emulator</b> <code>hmi-security-scene-basic</code> บรรทัด 222 (ป้ายหัวจอ) และ <code>hmi-home-ui-scene-mid</code> บรรทัด 845 <code>CONFIRM_MS = 60000</code> คำสั่งเสียงรอยืนยัน ส่วน <code>hmi-home-ui-scene-pro</code> เป็นของ Dev Kit อ่านใน Emulator เท่านั้น</div>
 <div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส (โหมดทดลอง ภาพขวาปิดคำตอบของบอร์ดทดลองไว้) และ BENTO Emulator <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank">hmi-security-scene-basic</a></div>
-<div class="shot"><img src="img/steps/s12/s12-p22-security-head.webp" alt="หัวจอป้อมยาม โรงงาน EEC ชลบุรี และบรรทัดรีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="max-height:220px" /><div class="cap">A ป้ายหัวจอของ hmi-security-scene-basic (บรรทัด 162 ของตัวอย่าง) บอกว่ารีเซ็ตไฟไหม้ทำที่แผงเท่านั้น ไม่มีปุ่มรีเซ็ตบนจอ</div></div>
+<div class="shot"><img src="img/steps/s12/s12-p22-security-head.webp" alt="หัวจอป้อมยาม โรงงาน EEC ชลบุรี และบรรทัดรีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="max-height:220px" /><div class="cap">A ป้ายหัวจอของ hmi-security-scene-basic (บรรทัด 222 ของตัวอย่าง) บอกว่ารีเซ็ตไฟไหม้ทำที่แผงเท่านั้น ไม่มีปุ่มรีเซ็ตบนจอ</div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="40" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s12)" data-class="sec" data-theme="default" lang="C" class="sec" data-marpit-pagination="40" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s12);--class:sec;--theme:default;" data-marpit-pagination-total="111" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header>ชุดเก่า ไม่ใช้อ้างอิง · <a href="v2-s12.html">สไลด์ชุดปัจจุบัน</a> · <a href="../index.html#s12">หน้าหลักคอร์ส</a></header>
@@ -981,12 +981,12 @@ C <code>VALUE_KEY: &quot;level&quot;</code> → ถ้าสะกดต่า�
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 10">
-<li><span><span class="t"><b class="app">BENTO IDE</b> อ่าน <code>draw_link</code> บรรทัด 900–917: ป้ายมี 5 แบบ ยังไม่มีข้อมูล SIM LOST STALE LIVE</span></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> อ่าน <code>draw_link</code> บรรทัด 1182–1201: ป้ายมี 5 แบบ ยังไม่มีข้อมูล SIM LOST STALE LIVE</span></span></li>
 </ol>
 </div>
 </div>
 <div class="dots">
-<p>① <code>draw_link()</code> (บรรทัด 900–917) → เลือกป้ายสถานะมุมล่างซ้าย</p>
+<p>① <code>draw_link()</code> (บรรทัด 1182–1201) → เลือกป้ายสถานะมุมล่างซ้าย</p>
 </div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="64" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s12)" data-theme="default" lang="C" data-marpit-pagination="64" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s12);--theme:default;" data-marpit-pagination-total="111" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -994,16 +994,16 @@ C <code>VALUE_KEY: &quot;level&quot;</code> → ถ้าสะกดต่า�
 <h2 id="%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-2-%E0%B8%95%E0%B9%88%E0%B8%AD-%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%8A%E0%B8%AA%E0%B8%B2%E0%B8%98%E0%B8%B4%E0%B8%95-5-%E0%B8%99%E0%B8%B2%E0%B8%97%E0%B8%B5-%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B9%80%E0%B8%81%E0%B9%88%E0%B8%B2%E0%B9%83%E0%B8%99%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99-hmi-elder-care-scene-basic-%E0%B8%95%E0%B9%88%E0%B8%AD-5">กิจกรรม 2 ต่อ โค้ชสาธิต 5 นาที: ค่าเก่าในตัวอย่างหน้างาน hmi-elder-care-scene-basic (ต่อ 5)</h2>
 <div class="play sg big">
 <div>
-<img src="img/steps/s12/click/coach-12b.webp" alt="เลข 12 บรรทัด 78 STALE_MS เท่ากับ 300000" />
+<img src="img/steps/s12/click/coach-12b.webp" alt="เลข 12 บรรทัด 138 STALE_MS เท่ากับ 300000" />
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 11">
-<li><span><span class="t"><b class="app">BENTO IDE</b> อ่านบรรทัด 78 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา</span></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> อ่านบรรทัด 138 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา</span></span></li>
 </ol>
 </div>
 </div>
 <div class="dots">
-<p>② <code>STALE_MS</code> (บรรทัด 78) → เกินเวลานี้ป้ายเปลี่ยนเป็น STALE ค่าเก่า</p>
+<p>② <code>STALE_MS</code> (บรรทัด 138) → เกินเวลานี้ป้ายเปลี่ยนเป็น STALE ค่าเก่า</p>
 </div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="65" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s12)" data-theme="default" lang="C" data-marpit-pagination="65" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s12);--theme:default;" data-marpit-pagination-total="111" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -1015,12 +1015,12 @@ C <code>VALUE_KEY: &quot;level&quot;</code> → ถ้าสะกดต่า�
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 12">
-<li><span><span class="t"><b class="app">BENTO IDE</b> อ่าน <code>on_sec_takeover</code> บรรทัด 632–634</span></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> อ่าน <code>on_sec_takeover</code> บรรทัด 879–881</span></span></li>
 </ol>
 </div>
 </div>
 <div class="dots">
-<p>③ <code>on_sec_takeover()</code> (บรรทัด 632–634) → ถ้า <code>feed_lost()</code> เติม call_feed_lost ลงรายการเตือน</p>
+<p>③ <code>on_sec_takeover()</code> (บรรทัด 879–881) → ถ้า <code>feed_lost()</code> เติม call_feed_lost ลงรายการเตือน</p>
 </div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="66" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s12)" data-theme="default" lang="C" data-marpit-pagination="66" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s12);--theme:default;" data-marpit-pagination-total="111" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">

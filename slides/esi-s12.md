@@ -941,7 +941,7 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 </div>
 <div>
 <div class="duo" style="grid-template-columns:1fr">
-<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน" style="max-height:110px;object-fit:contain"><figcaption><b>สั่งได้</b> รับทราบเตือน (มีคนไปดูแล้ว ไม่ใช่ปิดเหตุ) ปุ่มบนจอนี้คือ <code>ack()</code> บรรทัด 703</figcaption></figure>
+<figure><img src="img/ex/hmi-elder-care-scene-basic.webp" alt="จอบ้านพักผู้สูงอายุ มีปุ่มรับทราบเตือน" style="max-height:110px;object-fit:contain"><figcaption><b>สั่งได้</b> รับทราบเตือน (มีคนไปดูแล้ว ไม่ใช่ปิดเหตุ) ปุ่มบนจอนี้คือ <code>ack()</code> บรรทัด 950</figcaption></figure>
 <figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยาม หัวจอเขียนว่ารีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="max-height:110px;object-fit:contain"><figcaption><b>ห้ามสั่งจากจอนี้</b> รีเซ็ตสัญญาณไฟไหม้ (หัวจอ และคอมเมนต์บรรทัด 21) กติกาคอร์ส: แอปสั่งได้แค่รับทราบ ไม่สั่งเดินเครื่อง หยุดฉุกเฉิน หรือปลดล็อกประตู</figcaption></figure>
 </div>
 </div>
@@ -955,11 +955,11 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 
 <div class="tip" style="font-size:.7em"><b>มูลค่าของจอ</b> คนที่เปิดแอปวันนี้คือหัวหน้าเวรบ้านพักผู้สูงอายุหรือผู้จัดการโรงงาน SME ที่ไม่ได้ยืนหน้าเครื่อง การ์ดที่บอกอายุของค่า และขึ้น "บอร์ดรับแล้ว" ก่อนถือว่าสำเร็จ ช่วยให้รู้ทันทีว่าเชื่อเลขนี้ได้ไหม และไม่กดสั่งซ้ำเพราะเข้าใจผิดว่าคำสั่งสำเร็จ</div>
 
-<div class="try" style="font-size:.7em"><b>อ่านเอง ใน Emulator</b> <code>hmi-security-scene-basic</code> บรรทัด 162 (ป้ายหัวจอ) และ <code>hmi-home-ui-scene-mid</code> บรรทัด 554 <code>CONFIRM_MS = 60000</code> คำสั่งเสียงรอยืนยัน ส่วน <code>hmi-home-ui-scene-pro</code> เป็นของ Dev Kit อ่านใน Emulator เท่านั้น</div>
+<div class="try" style="font-size:.7em"><b>อ่านเอง ใน Emulator</b> <code>hmi-security-scene-basic</code> บรรทัด 222 (ป้ายหัวจอ) และ <code>hmi-home-ui-scene-mid</code> บรรทัด 845 <code>CONFIRM_MS = 60000</code> คำสั่งเสียงรอยืนยัน ส่วน <code>hmi-home-ui-scene-pro</code> เป็นของ Dev Kit อ่านใน Emulator เท่านั้น</div>
 
 <div class="credit">ภาพจากแม่แบบ Mobile App ของคอร์ส (โหมดทดลอง ภาพขวาปิดคำตอบของบอร์ดทดลองไว้) และ BENTO Emulator <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank">hmi-security-scene-basic</a></div>
 
-<div class="shot"><img src="img/steps/s12/s12-p22-security-head.webp" alt="หัวจอป้อมยาม โรงงาน EEC ชลบุรี และบรรทัดรีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="max-height:220px"><div class="cap">A ป้ายหัวจอของ hmi-security-scene-basic (บรรทัด 162 ของตัวอย่าง) บอกว่ารีเซ็ตไฟไหม้ทำที่แผงเท่านั้น ไม่มีปุ่มรีเซ็ตบนจอ</div></div>
+<div class="shot"><img src="img/steps/s12/s12-p22-security-head.webp" alt="หัวจอป้อมยาม โรงงาน EEC ชลบุรี และบรรทัดรีเซ็ตไฟไหม้ได้ที่แผงเท่านั้น" style="max-height:220px"><div class="cap">A ป้ายหัวจอของ hmi-security-scene-basic (บรรทัด 222 ของตัวอย่าง) บอกว่ารีเซ็ตไฟไหม้ทำที่แผงเท่านั้น ไม่มีปุ่มรีเซ็ตบนจอ</div></div>
 
 ---
 
@@ -1333,14 +1333,14 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 10">
-<li><span><span class="t"><b class="app">BENTO IDE</b> อ่าน <code>draw_link</code> บรรทัด 900–917: ป้ายมี 5 แบบ ยังไม่มีข้อมูล SIM LOST STALE LIVE</span></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> อ่าน <code>draw_link</code> บรรทัด 1182–1201: ป้ายมี 5 แบบ ยังไม่มีข้อมูล SIM LOST STALE LIVE</span></span></li>
 </ol>
 </div>
 </div>
 
 <div class="dots">
 
-① <code>draw_link()</code> (บรรทัด 900–917) → เลือกป้ายสถานะมุมล่างซ้าย
+① <code>draw_link()</code> (บรรทัด 1182–1201) → เลือกป้ายสถานะมุมล่างซ้าย
 
 </div>
 
@@ -1350,18 +1350,18 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 
 <div class="play sg big">
 <div>
-<img src="img/steps/s12/click/coach-12b.webp" alt="เลข 12 บรรทัด 78 STALE_MS เท่ากับ 300000">
+<img src="img/steps/s12/click/coach-12b.webp" alt="เลข 12 บรรทัด 138 STALE_MS เท่ากับ 300000">
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 11">
-<li><span><span class="t"><b class="app">BENTO IDE</b> อ่านบรรทัด 78 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา</span></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> อ่านบรรทัด 138 <code>STALE_MS = 300000</code> เทียบกับ <code>STALE_S: 15</code> ของแอปเรา</span></span></li>
 </ol>
 </div>
 </div>
 
 <div class="dots">
 
-② <code>STALE_MS</code> (บรรทัด 78) → เกินเวลานี้ป้ายเปลี่ยนเป็น STALE ค่าเก่า
+② <code>STALE_MS</code> (บรรทัด 138) → เกินเวลานี้ป้ายเปลี่ยนเป็น STALE ค่าเก่า
 
 </div>
 
@@ -1375,14 +1375,14 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 12">
-<li><span><span class="t"><b class="app">BENTO IDE</b> อ่าน <code>on_sec_takeover</code> บรรทัด 632–634</span></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> อ่าน <code>on_sec_takeover</code> บรรทัด 879–881</span></span></li>
 </ol>
 </div>
 </div>
 
 <div class="dots">
 
-③ <code>on_sec_takeover()</code> (บรรทัด 632–634) → ถ้า <code>feed_lost()</code> เติม call_feed_lost ลงรายการเตือน
+③ <code>on_sec_takeover()</code> (บรรทัด 879–881) → ถ้า <code>feed_lost()</code> เติม call_feed_lost ลงรายการเตือน
 
 </div>
 

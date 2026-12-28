@@ -699,11 +699,11 @@ Embedded Systems Integration คาบ 14 / 15
 
 <div class="boss"><b>ผ่านเมื่อ</b> ตารางชื่อไม่ซ้ำกัน โค้ดไม่มีรหัสผ่าน และบอกเพื่อนได้ว่าทำไมต้องเรียก <code>mqtt.disconnect()</code></div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ต่อติดแล้วหลุดสลับกัน แปลว่า client id ซ้ำ บอร์ดที่จับคู่ต้องต่อด้วย <code>client_id=None</code> ชื่อที่จับคู่ซ้ำเพื่อน ให้จับคู่ใหม่ด้วยเลขโต๊ะตัวเอง<br><b>บอร์ดมีปัญหา:</b> Run on Emulator แล้วอ่านโค้ดของตัวอย่าง บรรทัด 23 <code>CLIENT_ID</code> ตัวเดียวทั้งสองรอบ กับบรรทัด 124 ต่อกลับด้วยชื่อเดิม ภารกิจ <code>meter_comm</code> (มิเตอร์ ID ซ้ำ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-building-scene-basic</code>) ทำในหน้า "ทำภารกิจที่เริ่มด้วยของพัง (สนามของฉัน)"</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ต่อติดแล้วหลุดสลับกัน แปลว่า client id ซ้ำ บอร์ดที่จับคู่ต้องต่อด้วย <code>client_id=None</code> ชื่อที่จับคู่ซ้ำเพื่อน ให้จับคู่ใหม่ด้วยเลขโต๊ะตัวเอง<br><b>บอร์ดมีปัญหา:</b> Run on Emulator แล้วอ่านโค้ดของตัวอย่าง บรรทัด 23 <code>CLIENT_ID</code> ตัวเดียวทั้งสองรอบ กับบรรทัด 140 ต่อกลับด้วยชื่อเดิม ภารกิจ <code>meter_comm</code> (มิเตอร์ ID ซ้ำ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 โดยตัวอย่างคือ <code>hmi-building-scene-basic</code>) ทำในหน้า "ทำภารกิจที่เริ่มด้วยของพัง (สนามของฉัน)"</div>
 
 <div class="dots">
 
-① `mqtt.publish(TOPIC, json.dumps({"round": 3}))` → ส่งหลังบอกลา (บรรทัด 137) แถว 5 ขึ้น OSError ตามคาด (ภาพ ①)
+① `mqtt.publish(TOPIC, json.dumps({"round": 3}))` → ส่งหลังบอกลา (บรรทัด 156) แถว 5 ขึ้น OSError ตามคาด (ภาพ ①)
 ② `CLIENT_ID = USERNAME + "-board"` → ข้อความล่างบอกว่าใช้ client_id เดิมซ้ำสองรอบ (ภาพ ②)
 
 </div>
@@ -790,8 +790,8 @@ L["wait"] = 2000   # ใต้บรรทัด 287 ต่อได้แล้
 
 <div class="sg">
 <ol class="steps" style="counter-reset:st 6">
-<li>ใน <b>BENTO IDE</b> อ่านบรรทัด 176<img src="img/steps/s14/s14-st-a2-07.webp" alt="บรรทัด 176 คูณระยะสองเท่า เลข 7"><span class="ok"><code>backoff * 2</code> คือจุดคูณสอง</span></li>
-<li>ใน <b>BENTO IDE</b> อ่านบรรทัด 169<img src="img/steps/s14/s14-st-a2-08.webp" alt="บรรทัด 169 รีเซ็ตระยะ เลข 8"><span class="ok"><code>BACKOFF_START_MS</code> คือจุดรีเซ็ต</span></li>
+<li>ใน <b>BENTO IDE</b> อ่านบรรทัด 189 <code>backoff = min(backoff * 2, BACKOFF_MAX_MS)</code><img src="img/steps/s14/s14-st-a2-07.webp" alt="บรรทัด 189 คูณระยะสองเท่า เลข 7"><span class="ok"><code>backoff * 2</code> คือจุดคูณสอง</span></li>
+<li>ใน <b>BENTO IDE</b> อ่านบรรทัด 182 <code>backoff = BACKOFF_START_MS</code><img src="img/steps/s14/s14-st-a2-08.webp" alt="บรรทัด 182 รีเซ็ตระยะ เลข 8"><span class="ok"><code>BACKOFF_START_MS</code> คือจุดรีเซ็ต</span></li>
 </ol>
 </div>
 
@@ -1756,8 +1756,8 @@ net_icon.color(0xE5484D)
 
 | ระบบ | ตัวอย่าง | ภารกิจ (บรรทัดก่อนวาง 5 บรรทัด) |
 |---|---|---|
-| ฟาร์มผัก | <code>hmi-farm-scene-basic</code> | <code>fail_safe_soil</code> (บรรทัด 958) และ <code>plc_offline</code> (962) |
-| อาคาร | <code>hmi-building-scene-basic</code> | <code>meter_comm</code> (797) |
+| ฟาร์มผัก | <code>hmi-farm-scene-basic</code> | <code>fail_safe_soil</code> (บรรทัด 1306) และ <code>plc_offline</code> (1310) |
+| อาคาร | <code>hmi-building-scene-basic</code> | <code>meter_comm</code> (1032) |
 | สายบรรจุขวด | <code>hmi-industry-scene-basic</code> และ <code>hmi-industry-scene-mid</code> | <code>oee_unknown</code> (655 ตัว mid 869) |
 
 <div class="tip" style="font-size:.7em">ตารางกลุ่มอยู่ในหน้า <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/tracks/MY_SCENE_th.md" target="_blank">สนามของฉัน</a> ทั้งสี่ภารกิจ ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 (oee_unknown เป็นของตัว mid ซึ่งอ่านและรันใน Emulator เท่านั้น)</div>

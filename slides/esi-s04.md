@@ -671,7 +671,7 @@ Embedded Systems Integration คาบ 4 / 15
 <li><span>ใน <b>BENTO IDE</b> เลื่อนไปบรรทัด 118 อ่าน <code>K, N = 3, 5</code> และบรรทัด 121 <code>DEF_TH = (40, 65, 30)</code></span></li>
 <li><span>ที่<b>จอ</b> ดูสถานะมุมซ้ายบน: เงียบ, เหมือนเสียงไอ, ไอ ! แล้วจับคู่กับ ไม่ใช่, ไม่แน่ใจ, ใช่</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> "ยืนยันที่ 65%" บนจอคือเกณฑ์ confirm ส่วน <code>DEF_TH</code> เป็นค่าสำรอง บอร์ดใช้เกณฑ์ของโมเดลก่อน (บรรทัด 258)</div>
+<div class="see"><b>ควรเห็น</b> "ยืนยันที่ 65%" บนจอคือเกณฑ์ confirm ส่วน <code>DEF_TH</code> เป็นค่าสำรอง บอร์ดใช้เกณฑ์ของโมเดลก่อน (<code>edge_ai.thresholds</code> บรรทัด 322)</div>
 </div>
 </div>
 
@@ -844,9 +844,9 @@ p = int(sc[e] * 100 + 0.5)  # คะแนนเป็น %
 <div class="cols"><div class="c40"><div class="shot"><img src="img/dots/s04/cough-dots.webp" alt="จอนับเสียงไอ A ที่ชื่อโมเดล B ที่ตัวเลขครั้ง C ที่คะแนนไอ 97%" style="max-height:150px"></div></div><div>
 <div class="dots">
 
-A `m["name"] == MODEL and (b is not False if BUILTIN` (บรรทัด 250 ใน `for m in ms:`) → หาโมเดลจากชื่อ และเลือกตัวในบอร์ดหรือตัวที่ติดตั้งเองตาม `BUILTIN` เพราะเลขลำดับเปลี่ยนได้เมื่อติดตั้งตัวใหม่ เจอแล้วจอขึ้น "โมเดลบนบอร์ด: Cough Detection" (ภาพ A)
-B `r["seq"] == S["rseq"]` (บรรทัด 431) → ผลเก่าไม่ถูกนับซ้ำ ตัวเลข "ครั้ง" จึงไม่กระโดดจากไอครั้งเดียว (ภาพ B)
-C `show(score_lbl, "sc", "คะแนนไอ %d%%" % p)` (บรรทัด 477) → คะแนนของคลาสไอเป็น % ไม่ใช่ความดัง (ภาพ C)
+A `m["name"] == MODEL and (b is not False if BUILTIN` (บรรทัด 314 ใน `for m in ms:`) → หาโมเดลจากชื่อ และเลือกตัวในบอร์ดหรือตัวที่ติดตั้งเองตาม `BUILTIN` เพราะเลขลำดับเปลี่ยนได้เมื่อติดตั้งตัวใหม่ เจอแล้วจอขึ้น "โมเดลบนบอร์ด: Cough Detection" (ภาพ A)
+B `r["seq"] == S["rseq"]` (บรรทัด 495) → ผลเก่าไม่ถูกนับซ้ำ ตัวเลข "ครั้ง" จึงไม่กระโดดจากไอครั้งเดียว (ภาพ B)
+C `show(score_lbl, "sc", "คะแนนไอ %d%%" % p)` (บรรทัด 541) → คะแนนของคลาสไอเป็น % ไม่ใช่ความดัง (ภาพ C)
 
 </div>
 </div></div>
@@ -1384,8 +1384,8 @@ def ai_payload(seq, mid, ci, t_ms, pct, dur, eid):
 <div class="credit">ภาพจาก BENTO Scene ข้อมูลจำลองของ Scene ฟาร์ม (ไม่ใช่จาก hmi-ai-cough-monitor) รูปแบบเดียวกับ ai_payload()</div>
 <div class="dots">
 
-A `"m": [mid],` (บรรทัด 121) → ช่อง m มีแค่รหัสโมเดล (ภาพ A)
-B `"e": [[0, ci, t_ms, pct, dur, eid]],` (บรรทัด 122) → ช่อง e มีแค่ตัวเลข คลาส เวลา คะแนน ความยาว เลขเหตุการณ์ ไม่มีเสียง ไม่มีชื่อคน (ภาพ B)
+A `"m": [mid],` (บรรทัด 178) → ช่อง m มีแค่รหัสโมเดล (ภาพ A)
+B `"e": [[0, ci, t_ms, pct, dur, eid]],` (บรรทัด 179) → ช่อง e มีแค่ตัวเลข คลาส เวลา คะแนน ความยาว เลขเหตุการณ์ ไม่มีเสียง ไม่มีชื่อคน (ภาพ B)
 
 </div>
 <p style="font-size:.66em">broker เป็น MQTT ธรรมดาในเครือข่ายปิดของ Scene จึงห้ามชี้ไป broker สาธารณะ</p>
@@ -1463,7 +1463,7 @@ B `"e": [[0, ci, t_ms, pct, dur, eid]],` (บรรทัด 122) → ช่อ�
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> รอ <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
 <li><span>ที่<b>จอ</b> ดูว่าพฤติกรรมเปลี่ยนตามเลขที่แก้ จดเหตุผลจากหน้างาน 1 ประโยค</span></li>
-<li><span>ใน <b>BENTO IDE</b> แถวเสียงไอบรรทัด 117 หา <code>ai_payload()</code> (แถวอื่นดูใน OUTLINE) จดทุกช่องที่ส่งออก</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถวเสียงไอบรรทัด 169 หา <code>ai_payload()</code> (แถวอื่นดูใน OUTLINE) จดทุกช่องที่ส่งออก</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> พฤติกรรมบนจอเปลี่ยนตามตัวเลขที่แก้ (เด็กร้อง: แถบแดงขึ้นเมื่อร้องเกิน <code>ALERT_MS</code>) และไม่มีเสียงหรือค่าดิบในข้อความ</div>
 </div>
