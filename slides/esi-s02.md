@@ -1097,7 +1097,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 ## ถ้า Scene ไม่รับ Emulator: จับคู่ BENTO IDE
 
-<div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: หน้านี้ยังไม่ได้จับคู่ ให้จับคู่ BENTO IDE ก่อน …" หรือจอ Emulator ค้าง <code>SIM NO BROKER</code> และ TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
+<div class="ifnot" style="font-size:.66em"><b>ถ้าเห็นแบบนี้:</b> Scene ขึ้น "… (BENTO IDE) เชื่อมต่อไม่ได้: หน้านี้ยังไม่ได้จับคู่ ให้จับคู่ BENTO IDE ก่อน …" หรือจอ Emulator ค้าง <code>SIM  เปิด Scene หรือจับคู่</code> (เคยจับคู่แล้ว ข้อความลงท้ายด้วย "ใหม่") และ TERMINAL ขึ้น <code>CONNACK refused rc=5</code></div>
 <div class="tip" style="font-size:.66em">Scene ที่ตั้งรหัสลับแล้วรับเฉพาะ IDE ที่จับคู่ เปลี่ยนกลับเป็น <b>เครื่องนี้เท่านั้น</b> ก็ยังไม่รับ · การจับคู่ผูกกับระบบที่เปิดอยู่ตอนจับคู่ · BENTO IDE จำการจับคู่ครั้งล่าสุดเท่านั้น เปลี่ยนไปใช้อีกระบบ หรือกลับมาจากระบบอื่นที่จับคู่ไว้ ให้จับคู่ใหม่ · ถ้าการ์ดใน IDE ยังขึ้นว่าจับคู่แล้ว กด <b>เลิกจับคู่ · Forget</b> ก่อน · กดป้ายแล้วมีแค่ปุ่ม <b>ตั้งรหัสลับแล้วแชร์ในเครือข่ายนี้</b> = ยังไม่ได้ตั้งรหัสลับ: ตั้งก่อน (คาบ 1 กิจกรรม 1) แล้วเลือก <b>ไว้ทีหลัง</b></div>
 
 <div class="play" style="grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">

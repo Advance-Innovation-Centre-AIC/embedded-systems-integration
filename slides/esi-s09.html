@@ -1033,7 +1033,7 @@ B <code>a.append(&quot;med_cabinet_open&quot;)</code> → บรรทัด 876
 </svg>
 </div>
 <div class="duo">
-<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอตัวอย่างป้าย SIM NO BROKER" /><figcaption>ตั้ง <code>BROKER</code> แล้วแต่ต่อไม่ถึง: ป้าย <b>SIM Scene ไม่ตอบ</b> (ภาพจากรุ่นก่อนขึ้น SIM NO BROKER) (บรรทัด 107) ใช้ค่าจำลอง ลองต่อใหม่ทุก 10 วินาที</figcaption></figure>
+<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอตัวอย่างป้าย SIM NO BROKER" /><figcaption>ตั้ง <code>BROKER</code> แล้วแต่ต่อไม่ถึง: ป้าย <b>SIM Scene ไม่ตอบ</b> (ภาพจากรุ่นก่อนขึ้น SIM NO BROKER) (บรรทัด 107) ใช้ค่าจำลอง ลองใหม่หลัง 10 และ 30 วินาที แล้วทุก 60 วินาที</figcaption></figure>
 <figure><img src="img/guide/rb_reterminal_local_09.webp" alt="จอ reTerminal ขึ้น LIVE BENTO Scene และส่งคำเตือนแล้ว" /><figcaption>ต่อ Scene ได้: ป้าย <b>LIVE</b> ค่ามาจาก Scene และส่งสถานะกลับได้</figcaption></figure>
 </div>
 <div class="credit">ภาพซ้ายจาก BENTO Emulator ตัวอย่าง hmi-industry-scene-basic ภาพขวาเป็นจอ reTerminal ของระบบสภาพอากาศ ไม่ใช่ตัวอย่างสายโรงงาน (ป้าย LIVE แบบเดียวกัน) draw_link() บรรทัด 1028 และ send() บรรทัด 819 ใน <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a></div>
@@ -1067,7 +1067,7 @@ L[<span class="hljs-string">&quot;on&quot;</span>] = <span class="hljs-built_in"
 <div class="dots">
 <p>A <code>link_id = None if paired else CLIENT</code> → ยังไม่จับคู่: บอร์ดเข้า broker ด้วยชื่อที่ขึ้นต้นด้วย <code>CLIENT</code> แบบไม่เข้ารหัส แผงต่อบอร์ดขึ้นชื่อนั้นพร้อม <b>ไม่เข้ารหัส</b> และ <b>ต่อแล้ว รอค่าแรก</b> (ภาพ A) จับคู่แล้ว <code>link_id</code> เป็น <code>None</code> บอร์ดใช้ชื่อที่จับคู่ไว้ (หน้านี้ไม่มีภาพของกรณีนั้น)<br />
 B <code>listen()</code> → ช่องรับข้อความมีช่องเดียว อ่านให้ทันก่อน subscribe หัวข้อถัดไป ค่าจาก Scene ทำให้ป้ายเป็น LIVE (ภาพ B)<br />
-C <code>NB</code> กับ <code>if not L[&quot;live&quot;]:</code> → ตั้ง BROKER แล้วแต่ต่อไม่ถึง ป้ายขึ้น <b>SIM Scene ไม่ตอบ</b> และไม่ส่งค่าจำลองไปหลอก Scene (ภาพ C จากรุ่นก่อนขึ้น SIM NO BROKER)</p>
+C <code>NB</code> กับ <code>if not L[&quot;live&quot;]:</code> → ตั้ง BROKER แล้วแต่ต่อไม่ถึง ป้ายขึ้น SIM ตามด้วยเหตุผล <b>Scene ไม่ตอบ</b> หรือ <b>เปิด Scene หรือจับคู่</b> และไม่ส่งค่าจำลองไปหลอก Scene (ภาพ C จากรุ่นก่อนขึ้น SIM NO BROKER)</p>
 </div>
 <div class="warn">จับคู่เป็น <b>ผู้อ่านอย่างเดียว</b> จะถูกตัดเมื่อส่งครั้งแรก การส่งไป <code>gateway/status</code> นับเป็นคำสั่งด้วย</div>
 </section>

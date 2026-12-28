@@ -993,7 +993,7 @@
 
   <img src="../../slides/img/ex/hmi-security-scene-basic.webp" alt="จอป้อมยามขึ้น SIM NO BROKER สีเหลือง ที่อยู่ปิดด้วยกล่องทึบ" width="720">
 
-  *การ์ดปิด Scene: ป้าย **SIM NO BROKER** สีเหลือง และ Eva ถอยห่างแล้วต่อกลับเอง*
+  *การ์ดปิด Scene: จอที่เคย LIVE ขึ้น **LOST** สีแดง จอที่ยังไม่เคยต่อได้ขึ้น **SIM** สีเหลือง (ในภาพ จากรุ่นก่อน) และ Eva ถอยห่างแล้วต่อกลับเอง*
 
   <img src="../../slides/img/steps/s14/s14-crop-eva-missing.webp" alt="จอ reTerminal ใน Emulator ขึ้น Eva: ข้อมูลขาด" width="420">
 

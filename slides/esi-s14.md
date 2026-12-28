@@ -1943,14 +1943,14 @@ net_icon.color(0xE5484D)
 ## การ์ดเหตุขัดข้อง (โค้ชสุ่มหยิบ ไม่บอกก่อน)
 
 <div class="cards anim-in">
-<div class="card" style="background:#5e35b1"><b>ปิด Scene</b>จอ reTerminal ขึ้นออฟไลน์หรือ SIM Eva ถอยห่างแล้วต่อกลับเอง</div>
+<div class="card" style="background:#5e35b1"><b>ปิด Scene</b>จอ reTerminal ขึ้นออฟไลน์ LOST หรือ SIM Eva ถอยห่างแล้วต่อกลับเอง</div>
 <div class="card" style="background:#1e88e5"><b>ถอดไฟ Eva</b>จอ reTerminal ขึ้น "Eva: ข้อมูลขาด" แอปขึ้น "ขาดการติดต่อ" ภายในเวลาที่ตั้ง</div>
 <div class="card" style="background:#ef6c00"><b>ปิด Wi-Fi มือถือ</b>แอปบอกว่าไม่ได้ต่อ ไม่ใช่โชว์ค่าเก่าเหมือนค่าสด</div>
 <div class="card" style="background:#c62828"><b>การ์ดเปล่า</b>ไม่มีอะไรพัง สาธิตให้จบใน 5:00</div>
 </div>
 
 <div class="trio" style="margin-top:.5em">
-<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอขึ้น SIM NO BROKER"><figcaption style="font-size:.7em">ปิด Scene: ป้าย SIM สีเหลือง</figcaption></figure>
+<figure><img src="img/ex/hmi-security-scene-basic.webp" alt="จอขึ้น SIM NO BROKER"><figcaption style="font-size:.7em">ปิด Scene: จอที่เคย LIVE ขึ้น LOST สีแดง ยังไม่เคยต่อได้ขึ้น SIM สีเหลือง (ในภาพ)</figcaption></figure>
 <figure><img src="img/steps/s14/s14-crop-eva-missing.webp" alt="จอ reTerminal ใน Emulator ขึ้น Eva: ข้อมูลขาด"><figcaption style="font-size:.7em">ถอดไฟ Eva: จอ reTerminal (BENTO Emulator) ขึ้น "Eva: ข้อมูลขาด"</figcaption></figure>
 <figure><img src="img/course/app-scene-noconn.webp" alt="แอปป้ายหลุด กำลังต่อใหม่"><figcaption style="font-size:.7em">หลุดจาก broker: ป้าย "หลุด กำลังต่อใหม่..." (มือถือไม่มีเน็ตเลย ป้ายขึ้น "ไม่มีเน็ต")</figcaption></figure>
 </div>
