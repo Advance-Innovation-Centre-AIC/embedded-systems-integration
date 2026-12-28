@@ -493,7 +493,7 @@ print(mqtt.pair("<รหัส>", "<IP>"))
 
 <img src="../../slides/img/steps/s09/s09-p28-industry-line-sim-0073.webp" alt="จอสายบรรจุขวด PET บน Emulator A ชื่อสาย B ป้าย SIM PLC NOT THIS LINE" width="720">
 
-A ชื่อสายบนหัวจอ B **SIM PLC NOT THIS LINE** คือ Emulator อ่าน PLC จำลองของตัวเอง ไม่ใช่ของสายนี้ จอเป็น SIM ปกติในขั้นนี้
+A ชื่อสายบนหัวจอ B **SIM PLC OTHER LINE** (ภาพจากรุ่นก่อนขึ้น PLC NOT THIS LINE) คือ Emulator อ่าน PLC จำลองของตัวเอง ไม่ใช่ของสายนี้ จอเป็น SIM ปกติในขั้นนี้
 
 <img src="../../slides/img/steps/s09/s09-p30-system-name-0073.webp" alt="C ปุ่ม System เขียน PET Bottling Line" width="300"> <img src="../../slides/img/steps/s09/s09-p30-boards-waiting-0073.webp" alt="D บอร์ด bento-industry-3level-emu ใต้หัวข้อ Boards ต่อแล้ว รอค่าแรก" width="640">
 

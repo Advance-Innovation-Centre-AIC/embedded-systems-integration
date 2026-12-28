@@ -891,7 +891,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 </div>
 </div>
 <div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> จอ reTerminal ขึ้น <b>linked</b> ปุ่ม F1 สีเขียว และชิ้นใน Scene ขึ้น ปุ่ม F1 <b>1</b> ไฟ USR <b>1</b></div></div>
-<div class="play" style="display:block"><div class="ifnot" style="font-size:.62em"><b>ถ้าเห็นแบบนี้:</b> จอขึ้น <code>no link, retry</code>: ยังไม่ได้จับคู่ หรือ 5 บรรทัดไม่ตรง ตรวจ <code>BROKER</code> และ <code>BROKER_PORT</code> แล้ว Program to Device ใหม่</div></div>
+<div class="play" style="display:block"><div class="ifnot" style="font-size:.62em"><b>ถ้าเห็นแบบนี้:</b> จอขึ้น <code>จับคู่ BENTO IDE ใน Scene</code> <code>เปิด Scene หรือจับคู่</code> หรือ <code>Scene ไม่ตอบ</code>: ยังไม่ได้จับคู่ หรือ 5 บรรทัดไม่ตรง ตรวจ <code>BROKER</code> และ <code>BROKER_PORT</code> แล้ว Program to Device ใหม่</div></div>
 <div class="play" style="display:block"><div class="ifnot" style="font-size:.6em"><b>ถ้าเห็นแบบนี้:</b> ชิ้นในฉากขึ้นออฟไลน์หลังราว 30 นาที = โปรแกรมหยุดเองตามที่ออกแบบ กด <b>Program to Device</b> อีกครั้ง</div></div>
 <div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 

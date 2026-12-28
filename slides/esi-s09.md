@@ -1067,7 +1067,7 @@ B `a.append("med_cabinet_open")` → บรรทัด 876 แจ้ง `med_ca
 </div>
 
 <div class="duo">
-<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอตัวอย่างป้าย SIM NO BROKER"><figcaption>ตั้ง <code>BROKER</code> แล้วแต่ต่อไม่ถึง: ป้าย <b>SIM Scene ไม่ตอบ</b> (ภาพจากรุ่นก่อนขึ้น SIM NO BROKER) (บรรทัด 107) ใช้ค่าจำลอง ลองใหม่หลัง 10 และ 30 วินาที แล้วทุก 60 วินาที</figcaption></figure>
+<figure><img src="img/ex/hmi-industry-scene-basic.webp" alt="จอตัวอย่างป้าย SIM NO BROKER"><figcaption>ตั้ง <code>BROKER</code> แล้วแต่ต่อไม่ถึง: ป้าย <b>SIM Scene ไม่ตอบ</b> (ภาพจากรุ่นก่อนขึ้น SIM NO BROKER) (บรรทัด 107) ใช้ค่าจำลอง ลองใหม่หลัง 10 และ 30 วินาที แล้วทุก 60 วินาที (Scene ปิดหรือไม่รับบอร์ด: ทุก 10 วินาที)</figcaption></figure>
 <figure><img src="img/guide/rb_reterminal_local_09.webp" alt="จอ reTerminal ขึ้น LIVE BENTO Scene และส่งคำเตือนแล้ว"><figcaption>ต่อ Scene ได้: ป้าย <b>LIVE</b> ค่ามาจาก Scene และส่งสถานะกลับได้</figcaption></figure>
 </div>
 
@@ -1182,7 +1182,7 @@ C `NB` กับ `if not L["live"]:` → ตั้ง BROKER แล้วแต�
 <div class="play" style="grid-template-columns:1fr 1fr">
 <div>
 <div class="shot"><img src="img/steps/s09/s09-p28-industry-line-sim-0073.webp" alt="จอ สายบรรจุขวด PET ภาพรวมโรงงาน บน Emulator A ชื่อสายบนหัวจอ B ป้าย SIM PLC NOT THIS LINE การ์ด T-201 CNC PRESS M-101 WELD PACK OUT และ OEE 78.6" style="max-height:180px"></div>
-<div class="credit">ภาพจาก BENTO Emulator A ชื่อสาย B <b>SIM PLC NOT THIS LINE</b> คือ Emulator ที่ไม่จับคู่อ่าน PLC จำลองของตัวเอง จอจึงเป็น SIM ปกติในขั้นนี้</div>
+<div class="credit">ภาพจาก BENTO Emulator A ชื่อสาย B <b>SIM PLC OTHER LINE</b> (ภาพจากรุ่นก่อนขึ้น PLC NOT THIS LINE) คือ Emulator ที่ไม่จับคู่อ่าน PLC จำลองของตัวเอง จอจึงเป็น SIM ปกติในขั้นนี้</div>
 <div class="shot"><img src="img/steps/s09/s09-p30-system-name-0073.webp" alt="C ปุ่ม System ของ BENTO Scene ขึ้น PET Bottling Line" style="height:100px;width:auto"></div>
 <div class="shot"><img src="img/steps/s09/s09-p30-boards-waiting-0073.webp" alt="แผง Boards ของ BENTO Scene D บอร์ด bento-industry-3level-emu แบบ plain ข้อความ Connected waiting for the first value" style="max-height:170px"></div>
 <div class="credit">ภาพจาก BENTO Scene 0.7.3 (ป้ายอังกฤษ) ยังไม่แชร์ สองส่วนจากหน้าต่างเดียวกัน C ชื่อระบบที่ปุ่ม <b>System</b> D ชื่อบอร์ด ต่อแล้วแต่ยัง <b>รอค่าแรก</b></div>

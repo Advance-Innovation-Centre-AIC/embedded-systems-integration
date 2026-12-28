@@ -614,8 +614,8 @@ el.<span class="hljs-property">board</span>.<span class="hljs-title function_">a
 <header><a href="../index.html#s14">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99-%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1">ต่อใหม่แบบรอนานขึ้น: โค้ดที่เพิ่ม</h2>
 <div class="cols"><div class="c55">
-<p><strong>ค้น <code># ลองทันที</code> แล้วต่อท้ายบรรทัดนั้น</strong> (<code>L[&quot;try&quot;] = ...</code>)</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">L[<span class="hljs-string">&quot;fails&quot;</span>], L[<span class="hljs-string">&quot;wait&quot;</span>] = <span class="hljs-number">0</span>, <span class="hljs-number">0</span>         <span class="hljs-comment"># ต่อไม่ติดกี่ครั้งติดกัน รอกี่ ms</span>
+<p><strong>ค้น <code># จอขึ้นก่อน</code> แล้วต่อท้ายบรรทัดนั้น</strong> (<code>L[&quot;try&quot;] = ...</code>)</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">L[<span class="hljs-string">&quot;fails&quot;</span>], L[<span class="hljs-string">&quot;wait&quot;</span>] = <span class="hljs-number">0</span>, RETRY_MS  <span class="hljs-comment"># ต่อไม่ติดกี่ครั้งติดกัน รอกี่ ms</span>
 RETRY_MIN, RETRY_MAX = <span class="hljs-number">2000</span>, <span class="hljs-number">60000</span>   <span class="hljs-comment"># ต่อไม่ได้: รอ 2 วินาที เพิ่มเท่าตัว สูงสุด 60 วินาที</span>
 
 
@@ -626,6 +626,7 @@ RETRY_MIN, RETRY_MAX = <span class="hljs-number">2000</span>, <span class="hljs-
 <div class="dg"><img src="img/v2/dg_s14_backoff_ranges.svg" alt="ช่วงเวลารอของ retry_wait ตามจำนวนครั้งที่ต่อไม่ติด 0 ครั้ง 1 ถึง 2 วินาที 1 ครั้ง 2 ถึง 4 2 ครั้ง 4 ถึง 8 3 ครั้ง 8 ถึง 16 4 ครั้ง 16 ถึง 32 5 ครั้งขึ้นไป 30 ถึง 60 วินาที" /></div>
 <div class="dgcap" style="font-size:.66em">ครึ่งแรกคงที่ ครึ่งหลังสุ่ม บอร์ดในห้องจึงไม่ต่อชนกัน</div>
 </div><div>
+<div class="warn"><b>ทำไมต้องแก้:</b> โปรแกรมเดิมลองใหม่ทุก 10 วินาทีเมื่อ Scene ปิด ทุกบอร์ดในห้องรอเท่ากัน จึงลองพร้อมกันทุกครั้ง</div>
 <div class="think"><b>อ่านทีละบรรทัด:</b> รอ 1–2 วินาที ต่อไม่ติดอีกรอเพิ่มเท่าตัว ไม่เกิน 60 · ครึ่งหลังสุ่มจากนาฬิกา บอร์ด 30 ตัวจึงไม่ต่อพร้อมกัน</div>
 <div class="tip">ลำดับแก้: ① ② ③ ④ ในสองหน้าถัดไปก่อน แล้วค่อยกลับมาเพิ่มโค้ดหน้านี้ · หาจุดแก้ด้วย Ctrl+F</div>
 </div></div>
@@ -634,18 +635,19 @@ RETRY_MIN, RETRY_MAX = <span class="hljs-number">2000</span>, <span class="hljs-
 <header><a href="../index.html#s14">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99-%E0%B9%81%E0%B8%81%E0%B9%89%E0%B9%83%E0%B8%99-link-%E0%B8%82%E0%B9%89%E0%B8%AD-%E2%91%A0-%E2%91%A1">ต่อใหม่แบบรอนานขึ้น: แก้ใน link() ข้อ ① ②</h2>
 <div class="cols"><div class="c55">
-<p><strong>① ค้น <code>&quot;LOST</code> แล้วแทนทั้งบรรทัด</strong> (ป้ายเดิมบอก 10 วิ ซึ่งไม่จริงแล้ว)</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">        s, c, f = <span class="hljs-string">&quot;LOST  ลิงก์หลุด กำลังลองใหม่&quot;</span>, ALARM, <span class="hljs-number">2</span>
+<p><strong>① ค้น <code>&quot;LOST</code> แล้วแทนทั้งบรรทัด</strong> (ป้ายเดิมบอกเวลารอของโปรแกรมเดิม)</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">        s, c, f = <span class="hljs-string">&quot;LOST  รอ %d วิ แล้วลองใหม่&quot;</span> % (L[<span class="hljs-string">&quot;wait&quot;</span>] // <span class="hljs-number">1000</span>), ALARM, <span class="hljs-number">2</span>
 </code></pre>
 <p><strong>② ค้น <code>ui.MsgBox(&quot;MQTT</code> ต่อท้ายบรรทัดนั้น</strong> (บรรทัดสุดท้ายของ <code>link()</code>)</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> L[<span class="hljs-string">&quot;on&quot;</span>]:          <span class="hljs-comment"># ต่อไม่ติด: รอนานขึ้นทีละเท่า</span>
         L[<span class="hljs-string">&quot;fails&quot;</span>] += <span class="hljs-number">1</span>
         L[<span class="hljs-string">&quot;wait&quot;</span>] = retry_wait()
+        L[<span class="hljs-string">&quot;try&quot;</span>] = time.ticks_ms()   <span class="hljs-comment"># นับเวลารอจากตอนนี้</span>
 </code></pre>
 </div><div>
-<div class="dg"><img src="img/v2/dg_s14_link_states.svg" alt="สถานะของ link ต่ออยู่ LIVE หลุดแล้วขึ้น LOST ลิงก์หลุด กำลังลองใหม่ ตั้งเวลารอด้วย retry_wait รอครบแล้วลองต่อ ต่อติด fails เป็น 0 กลับ LIVE ต่อไม่ติด fails บวกหนึ่ง รอนานขึ้น" /></div>
+<div class="dg"><img src="img/v2/dg_s14_link_states.svg" alt="สถานะของ link ต่ออยู่ LIVE หลุดแล้วขึ้น LOST รอกี่วินาทีแล้วลองใหม่ ตั้งเวลารอด้วย retry_wait รอครบแล้วลองต่อ ต่อติด fails เป็น 0 กลับ LIVE ต่อไม่ติด fails บวกหนึ่ง รอนานขึ้น" /></div>
 <div class="dgcap" style="font-size:.66em">วงจรวนจนต่อติด และรอนานขึ้นทุกรอบที่พลาด</div>
-<div class="think"><b>① ป้าย</b> บอกคนดูจอว่ากำลังลองใหม่ ไม่ระบุ 10 วิ เพราะช่วงรอเปลี่ยนแล้ว · <b>② หลังลองต่อแล้วไม่ติด</b> นับครั้งที่พลาดและคำนวณเวลารอใหม่</div>
+<div class="think"><b>① ป้าย</b> บอกคนดูจอว่ารอบนี้รอกี่วินาที เลขต่างกันทุกรอบ · <b>② หลังลองต่อแล้วไม่ติด</b> นับครั้งที่พลาดและคำนวณเวลารอใหม่</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="34" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s14)" data-theme="default" lang="C" data-marpit-pagination="34" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s14);--theme:default;" data-marpit-pagination-total="63">
@@ -654,8 +656,9 @@ RETRY_MIN, RETRY_MAX = <span class="hljs-number">2000</span>, <span class="hljs-
 <div class="cols"><div class="c55">
 <p><strong>③ ค้น <code># ต่อใหม่: ส่งสถานะอีกครั้ง</code> แทรกเหนือบรรทัดนั้น</strong> (ใต้ <code>if L[&quot;on&quot;]:</code>)</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">            L[<span class="hljs-string">&quot;fails&quot;</span>] = <span class="hljs-number">0</span>           <span class="hljs-comment"># ต่อได้: เริ่มนับใหม่</span>
+            L[<span class="hljs-string">&quot;wait&quot;</span>] = retry_wait() <span class="hljs-comment"># หลุดครั้งหน้า รอสั้น</span>
 </code></pre>
-<p><strong>④ ค้น <code># หลุด: รอ 10 วินาที</code> แทนตั้งแต่บรรทัดนั้นถึงบรรทัด <code>&lt; RETRY_MS</code> ด้วย 5 บรรทัดนี้</strong></p>
+<p><strong>④ ค้น <code># หลุด: รอ RETRY_MS</code> แทนตั้งแต่บรรทัดนั้นถึงบรรทัด <code>&lt; RETRY_MS</code> ด้วย 5 บรรทัดนี้</strong></p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> L[<span class="hljs-string">&quot;on&quot;</span>]:      <span class="hljs-comment"># หลุด: ลองใหม่ใน 1-2 วินาที</span>
             L[<span class="hljs-string">&quot;try&quot;</span>] = time.<span class="hljs-title function_ invoke__">ticks_ms</span>()
             L[<span class="hljs-string">&quot;wait&quot;</span>] = retry_wait()
@@ -673,21 +676,21 @@ RETRY_MIN, RETRY_MAX = <span class="hljs-number">2000</span>, <span class="hljs-
 <h2 id="%E0%B8%97%E0%B8%94%E0%B8%AA%E0%B8%AD%E0%B8%9A-%E0%B8%9B%E0%B8%B4%E0%B8%94-scene-2-%E0%B8%99%E0%B8%B2%E0%B8%97%E0%B8%B5">ทดสอบ: ปิด Scene 2 นาที</h2>
 <div class="play"><div>
 <div class="shot"><img src="img/v2/s03_C_02_rt_panel_lost_after_system_change.webp" alt="จอ reTerminal จริง ป้ายล่างสีแดง LOST ลิงก์หลุด ลองใหม่ทุก 10 วิ" style="max-height:230px" /></div>
-<div class="credit">ป้าย <b>LOST</b> ของโปรแกรมที่ยังไม่แก้ (<b>ลองใหม่ทุก 10 วิ</b>)</div>
+<div class="credit">ป้าย <b>LOST</b> ของโปรแกรมที่ยังไม่แก้ (ภาพจากรุ่นก่อน รุ่นนี้ขึ้น <b>LOST เปิด Scene หรือจับคู่ใหม่</b>)</div>
 <div class="dg"><img src="img/v2/dg_s14_outage_test.svg" alt="เส้นเวลาของการทดสอบ ปิด Scene ที่ข้อ 2 จอขึ้น LOST รอ 2 นาที เปิด Scene จนโบรกเกอร์พร้อม แล้วจับเวลาจนจอกลับ LIVE ต้องไม่เกิน 90 วินาที" /></div>
 <div class="dgcap">ช่องสีเหลือง = เลขที่โค้ชดู: Scene พร้อม ถึงจอกลับ LIVE</div>
 </div><div>
 <ol class="steps">
 <li><span><span class="dev ret">reTerminal</span> จอขึ้น <b>LIVE</b> ด้วยโปรแกรมที่แก้แล้ว</span></li>
 <li><span><span class="dev scene">BENTO Scene</span> เมนู <b>BENTO Scene › Quit</b> (หรือปุ่มปิดหน้าต่าง · Mac: ⌘Q) จดเวลาจากนาฬิกา</span></li>
-<li><span><span class="dev ret">reTerminal</span> รอจนป้ายเป็น <b>LOST  ลิงก์หลุด กำลังลองใหม่</b> รอให้ครบ 2 นาที</span></li>
+<li><span><span class="dev ret">reTerminal</span> รอจนป้ายเป็น <b>LOST  รอ … วิ แล้วลองใหม่</b> รอให้ครบ 2 นาที</span></li>
 <li><span><span class="dev scene">BENTO Scene</span> เปิดจาก Applications รอป้าย <b>โบรกเกอร์ MQTT</b> (ใต้แถบบน ซ้าย) ขึ้นจุดเขียว</span></li>
 <li><span><span class="dev ret">reTerminal</span> จับเวลาจนป้ายกลับเป็น <b>LIVE</b> จดลงใบงาน</span></li>
 <li><span><b>BENTO IDE</b> <b>Save Project</b> ทับ <code>my-site-rt</code> (หน้า 43 และคาบ 15 เปิดไฟล์นี้)</span></li>
 </ol>
 <div class="goal"><b>รับ:</b> กลับเป็น LIVE ภายใน 90 วินาทีหลัง Scene พร้อม และไม่มีใครแตะบอร์ด</div>
 <div class="tip">ระหว่างลองต่อ ป้ายล่างขึ้น <b>...ต่อ Scene</b> ยังไม่ติดจะกลับเป็น <b>LOST</b></div>
-<div class="no">โค้ดความทนทานลองแค่บนแล็ปท็อป · บน reTerminal จริงยังไม่ได้ลอง</div>
+<div class="no">โค้ดนี้ลองบน BENTO Emulator โดยจำลองว่าลิงก์หลุด · บน reTerminal จริงยังไม่ได้ลอง</div>
 </div></div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="36" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s14)" data-theme="default" lang="C" data-marpit-pagination="36" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s14);--theme:default;" data-marpit-pagination-total="63">

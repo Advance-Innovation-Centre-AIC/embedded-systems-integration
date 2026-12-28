@@ -113,12 +113,10 @@ def broker_connect(link_id):
     return link
 
 
-def scene_connect(link_id):  # ไม่ติด: ลองใหม่หลัง 10 30 แล้วทุก 60 วิ
+def scene_connect(link_id):  # เงียบ: ลองใหม่หลัง 10 30 แล้วทุก 60 วิ
     global RETRY_MS, TRIED, NB
-    t = (10, 30, 60)[min(TRIED, 2)]
-    TRIED += 1
-    RETRY_MS = t * 1000
-    NB = "ต่อไม่ได้ ลองใหม่ %d วิ" % t  # ถ้า connect โยน OSError
+    RETRY_MS, TRIED = (10, 30, 60)[min(TRIED, 2)] * 1000, TRIED + 1
+    NB = "ต่อไม่ได้ ลองใหม่ %d วิ" % (RETRY_MS // 1000)  # ถ้า connect โยน OSError
     time.sleep_ms(100)       # ให้จอวาด "...ต่อ Scene" ก่อน connect บล็อก
     t = time.ticks_ms()
     paired = hasattr(mqtt, "paired") and mqtt.paired()
@@ -131,6 +129,8 @@ def scene_connect(link_id):  # ไม่ติด: ลองใหม่หล�
     if link:
         RETRY_MS, TRIED, NB = 10000, 0, "ลองใหม่ 10 วิ"  # ใช้ตอนหลุด
         return link
+    if t < 2500 and not BROKER_USER:  # ตอบทันที: ลองใหม่ทุก 10 วิ
+        RETRY_MS, TRIED = 10000, 0
     if t >= 2500:            # เงียบจนหมดเวลา: เครื่องปิด หรือคนละวง
         NB = "Scene ไม่ตอบ รอ %d วิ" % (RETRY_MS // 1000)
     elif BROKER_USER:        # ตอบทันทีว่าไม่รับ
