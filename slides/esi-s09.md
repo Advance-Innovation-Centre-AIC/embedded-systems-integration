@@ -1181,7 +1181,7 @@ C `NB` กับ `if not L["live"]:` → ตั้ง BROKER แล้วแต�
 
 <div class="play" style="grid-template-columns:1fr 1fr">
 <div>
-<div class="shot"><img src="img/steps/s09/s09-p28-industry-line-sim-0073.webp" alt="จอ สายบรรจุขวด PET ภาพรวมโรงงาน บน Emulator A ชื่อสายบนหัวจอ B ป้าย SIM NO PLC การ์ด T-201 CNC PRESS M-101 WELD PACK OUT และ OEE 78.6" style="max-height:180px"></div>
+<div class="shot"><img src="img/steps/s09/s09-p28-industry-line-sim-0073.webp" alt="จอ สายบรรจุขวด PET ภาพรวมโรงงาน บน Emulator A ชื่อสายบนหัวจอ B ป้าย SIM NO PLC การ์ด T-201 CNC PRESS M-101 WELD PACK OUT และ OEE 78.2" style="max-height:180px"></div>
 <div class="credit">ภาพจาก BENTO Emulator A ชื่อสาย B <b>SIM NO PLC</b> คือ Emulator ที่ไม่จับคู่ ยังไม่มี PLC ให้อ่าน จอจึงเป็น SIM ปกติในขั้นนี้</div>
 <div class="shot"><img src="img/steps/s09/s09-p30-system-name-0073.webp" alt="C ปุ่ม System ของ BENTO Scene ขึ้น PET Bottling Line" style="height:100px;width:auto"></div>
 <div class="shot"><img src="img/steps/s09/s09-p30-boards-waiting-0073.webp" alt="แผง Boards ของ BENTO Scene D บอร์ด bento-industry-3level-emu แบบ plain ข้อความ Connected waiting for the first value" style="max-height:170px"></div>

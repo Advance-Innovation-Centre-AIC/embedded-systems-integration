@@ -1411,9 +1411,9 @@ listen()                         # 568 ข้อ 4 อ่านก่อน subs
 
 ## ลองเล่น: หาภาษาสถานะบนจอตัวอย่างระดับกลาง (ต่อ 2)
 
-<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ทุกสถานะมีคำกำกับ เช่น <b>ปกติ</b> สีเขียว <b>SIM</b> ตามด้วยข้อความสีเหลือง <b>แผนที่ไม่ตรง (another map)</b> สีส้ม</div></div>
+<div class="play" style="display:block"><div class="see"><b>ควรเห็น</b> ทุกสถานะมีคำกำกับ เช่น <b>ปกติ</b> สีเขียว <b>SIM</b> ตามด้วยข้อความสีเหลือง <b>PLC จำลอง</b> สีเหลือง</div></div>
 
-<div class="shot"><img src="img/ex/hmi-machine-control-scene-mid.webp" style="max-height:330px" alt="จอเครื่องอัด PR-1 มีคำบอกสถานะ ปกติ กำลังอัด แผนที่ไม่ตรง และปุ่มเตือน"></div>
+<div class="shot"><img src="img/ex/hmi-machine-control-scene-mid.webp" style="max-height:330px" alt="จอเครื่องอัด PR-1 มีคำบอกสถานะ ปกติ กำลังอัด PLC จำลอง และปุ่มเตือน"></div>
 <div class="credit">ภาพจาก BENTO Emulator <a href="https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid" target="_blank">hmi-machine-control-scene-mid</a> ยังไม่ต่อ Scene</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> IDE ต้องเลือกบอร์ด <b>BENTO RPi (reTerminal)</b> อยู่ (ที่ <b>Welcome</b> ตามคาบ 8) และต้องเปิดตัวอย่างจากลิงก์หรือกด <b>Open in Python</b> เสมอ วางโค้ดลงช่องแก้โค้ดตรง ๆ จะขึ้น <code>KeyError: picture 'mci_d0'</code></div>
