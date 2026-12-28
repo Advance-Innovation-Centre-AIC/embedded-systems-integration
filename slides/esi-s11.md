@@ -528,7 +528,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="shot"><img src="img/steps/s11/s11-r4-eva-nobroker.webp" alt="จอตัวอย่าง Eva Kit บน Emulator ป้าย NO BROKER" style="max-height:300px"></div>
 <div class="credit">ภาพจาก BENTO Emulator: <b>จับคู่ BENTO IDE ใน Scene</b> (ภาพจากรุ่นก่อนขึ้น NO BROKER) คือจอทำงาน แต่ยังไม่ได้ต่อ Scene</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>จับคู่ BENTO IDE ใน Scene</b> (ไฟล์จาก GitHub ขึ้น NO BROKER) แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่ · ขึ้น <b>เปิด Scene หรือจับคู่ใหม่</b> แปลว่า Scene ปิดอยู่ หรือกด <b>Block</b> ที่ Chrome (แก้: ทำ 6 ขั้นในหน้าถัดไป) ชิ้นค้าง 0 ให้จับคู่ BENTO IDE ใหม่ และปล่อย <code>SCENE_IP = ""</code> ว่าง หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> (GitHub ของคอร์ส คาบ 11) วางในแท็บ <b>Python</b></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>จับคู่ BENTO IDE ใน Scene</b> แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่ · ขึ้น <b>เปิด Scene หรือจับคู่ใหม่</b> แปลว่า Scene ปิดอยู่ หรือกด <b>Block</b> ที่ Chrome (แก้: ทำ 6 ขั้นในหน้าถัดไป) ชิ้นค้าง 0 ให้จับคู่ BENTO IDE ใหม่ และปล่อย <code>SCENE_IP = ""</code> ว่าง หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> (GitHub ของคอร์ส คาบ 11) วางในแท็บ <b>Python</b></div>
 
 ---
 

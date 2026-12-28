@@ -364,7 +364,7 @@ gpio.led(1).on()
 
 *จับคู่ BENTO IDE ใน Scene (ภาพจากรุ่นก่อนขึ้น NO BROKER) คือจอทำงาน แต่ยังไม่ได้ต่อ Scene*
 
-> <b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>จับคู่ BENTO IDE ใน Scene</b> (ไฟล์จาก GitHub ขึ้น NO BROKER) แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่ · ขึ้น <b>เปิด Scene หรือจับคู่ใหม่</b> แปลว่า Scene ปิดอยู่ หรือกด <b>Block</b> ที่ Chrome (แก้: ทำ 6 ขั้นด้านล่าง) ชิ้นค้าง 0 ให้จับคู่ BENTO IDE ใหม่ และปล่อย <code>SCENE_IP = ""</code> ว่าง หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> (GitHub ของคอร์ส คาบ 11) วางในแท็บ <b>Python</b>
+> <b>ถ้าไม่เห็นแบบนี้:</b> จอขึ้น <b>จับคู่ BENTO IDE ใน Scene</b> แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่ · ขึ้น <b>เปิด Scene หรือจับคู่ใหม่</b> แปลว่า Scene ปิดอยู่ หรือกด <b>Block</b> ที่ Chrome (แก้: ทำ 6 ขั้นด้านล่าง) ชิ้นค้าง 0 ให้จับคู่ BENTO IDE ใหม่ และปล่อย <code>SCENE_IP = ""</code> ว่าง หาตัวอย่างไม่เจอ: คัดลอก <a href="https://github.com/Advance-Innovation-Centre-AIC/embedded-systems-integration/blob/main/sessions/s11-scene-integration/eva-board-to-scene.py" target="_blank"><code>eva-board-to-scene.py</code></a> (GitHub ของคอร์ส คาบ 11) วางในแท็บ <b>Python</b>
 
 **แก้เมื่อกด Block ใน Chrome**
 

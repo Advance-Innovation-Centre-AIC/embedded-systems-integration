@@ -1,23 +1,37 @@
-SCENE_IP = ""  # ใส่ IP ของเครื่องที่รัน BENTO Scene  [ชุดเก่า ไม่ใช้อ้างอิง]
+SCENE_IP = ""  # จับคู่กับ Scene แล้ว ว่างไว้ · ยังไม่จับคู่ วาง 5 บรรทัด
 BROKER = SCENE_IP
 BROKER_PORT = 1883
 PLC_HOST = SCENE_IP
 PLC_PORT = 0
 PREFIX = "esi/"
-# ^ 5 บรรทัดบน: วางทับด้วยค่าจากแผง "Connect a board" ของ BENTO Scene
-# วาง 5 บรรทัดจากแผง 'ต่อบอร์ด' ของ Scene ทับตรงนี้ (ค่าในไฟล์เป็นค่าเริ่มต้นของ Scene ตัวอย่างเท่านั้น)
+# ^ ยังไม่จับคู่: คัดลอก 5 บรรทัดจาก panel "ต่อบอร์ด" ใน BENTO Scene
+# ค่าเชื่อมต่อข้างบนต้องตรงกับ BENTO Scene เครื่องที่คุณใช้
 BROKER_USER = ""   # ว่าง = ไม่ล็อกอิน (Scene) / empty = no login
-BROKER_PASS = ""   # ห้องเรียนร่วม: ใส่ชื่อผู้ใช้กับรหัสจากผู้สอน อย่าส่งโค้ดที่ใส่รหัสแล้วให้ใคร
+BROKER_PASS = ""   # ห้องร่วม: ใส่ชื่อผู้ใช้กับรหัสจากผู้สอน อย่าส่งโค้ดที่ใส่รหัสแล้วให้ใคร
 # reTerminal ของคุณใน BENTO Scene: จอบอร์ดแสดงปุ่ม F1 F2 F3 O กับไฟ USR
 # และสถานะเดียวกันไปขึ้นที่ชิ้น reTerminal ใน Scene
 # กดปุ่มใดก็ได้ ไฟ USR ติด แล้วส่งขึ้น <PREFIX>rt1/state ทุก SEND_MS
 # (และทันทีเมื่อปุ่มหรือไฟเปลี่ยน)
-# ไม่มี Scene: จอยังทำงานปกติ ป้ายสายเป็น NO BROKER
+# ไม่มี Scene: จอทำงานปกติ ป้ายบอกเหตุผล
 import time, json, ui, gpio
 try:
     import mqtt
 except ImportError:
     mqtt = None
+# จับคู่กับ Scene แล้ว: ใช้ที่อยู่และพอร์ตที่บอร์ดจำไว้ ไม่ต้องวางอะไร
+# Paired with Scene: the address and port the board keeps are used
+TRIED = 0                    # ต่อไม่ติดกี่ครั้งแล้ว (ต่อได้ = 0)
+paired = hasattr(mqtt, "paired") and mqtt.paired()
+if BROKER_USER:              # ใส่ username เอง: ใช้ค่าที่พิมพ์เท่านั้น
+    pass
+elif type(paired) is dict and BROKER in ("", paired["host"]):
+    if not BROKER or BROKER_PORT == 1883:   # พอร์ตอื่นที่พิมพ์เอง: คงไว้
+        BROKER_PORT = paired["port"]
+    BROKER = paired["host"]
+    PLC_HOST = PLC_HOST or BROKER
+elif paired is True and not BROKER:   # reTerminal ไม่บอกที่อยู่
+    BROKER = True
+del paired                   # อ่านแล้ว คืนหน่วยความจำ
 
 # ===== สัญญากับชิ้น reTerminal ใน Scene: แก้ที่นี่ที่เดียว =====
 # ส่งเฉพาะ key ที่อ่านได้จริง (CPU กับ PLC ไม่มีบนบอร์ดนี้ จึงไม่ส่ง)
@@ -40,7 +54,7 @@ CLIENT = "bento-rt-board"    # ชื่อบอร์ดบน broker (ห้�
 LED_ANY = 0                  # ไฟ USR ติดเมื่อกดปุ่มใดก็ได้
 LOOP_MS = 50                 # อ่านปุ่มทุก 50 ms
 SEND_MS = 1000               # ส่งซ้ำทุก 1 วินาที
-RETRY_MS = 10000             # ต่อ broker ไม่ได้: ลองใหม่ทุก 10 วินาที
+RETRY_MS = 10000             # เวลารอก่อนลองใหม่ (scene_connect ตั้ง)
 RUN_MS = 1800000             # ทำงาน 30 นาทีแล้วจบ
 
 # ===== สี =====
@@ -71,7 +85,8 @@ def label(s, x, y, v=20, c=T2):  # ไทยใช้ขนาด 20 ขึ้�
 ui.screen()
 panel(0, 0, 792, 398, BG, 0)
 label("reTerminal -> BENTO Scene", 24, 14, 24, T1)
-link_l = label("NO BROKER" if not BROKER else "connecting...", 470, 18, 20, WARN)
+NB = "...ต่อ Scene" if BROKER else "จับคู่ BENTO IDE ใน Scene"
+link_l = label(NB, 470, 18, 20, WARN)
 panel(96, 70, 600, 220, BODY, 24)
 names = ["F1", "F2", "F3", "O"]
 keys = []
@@ -87,16 +102,58 @@ led = gpio.led(LED_ANY)
 btns = [gpio.button(i) for i in range(4)]
 
 
-def connect():
+def broker_connect(link_id):
     if BROKER_USER:
-        return mqtt.connect(BROKER, BROKER_PORT, client_id=CLIENT,
+        link = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id,
                             username=BROKER_USER, password=BROKER_PASS)
-    return mqtt.connect(BROKER, BROKER_PORT, client_id=CLIENT)
+    elif BROKER is True:     # reTerminal ที่จับคู่แล้ว: ต่อตามที่จำไว้
+        link = mqtt.connect()
+    else:
+        link = mqtt.connect(BROKER, BROKER_PORT, client_id=link_id)
+    return link
 
 
+def scene_connect(link_id):  # ไม่ติด: ลองใหม่หลัง 10 30 แล้วทุก 60 วิ
+    global RETRY_MS, TRIED, NB
+    t = (10, 30, 60)[min(TRIED, 2)]
+    TRIED += 1
+    RETRY_MS = t * 1000
+    NB = "ต่อไม่ได้ ลองใหม่ %d วิ" % t  # ถ้า connect โยน OSError
+    time.sleep_ms(100)       # ให้จอวาด "...ต่อ Scene" ก่อน connect บล็อก
+    t = time.ticks_ms()
+    paired = hasattr(mqtt, "paired") and mqtt.paired()
+    # พิมพ์ชื่อ ที่อยู่ หรือพอร์ตอื่นเอง: ต่อตามที่พิมพ์ ไม่ใช้ TLS ที่จับคู่
+    tls = type(paired) is dict and not BROKER_USER and (
+        BROKER == paired["host"] and paired.get("tls_port")
+        and BROKER_PORT in (paired["port"], paired["tls_port"]))
+    link = mqtt.connect(tls=True) if tls else broker_connect(link_id)
+    t = time.ticks_diff(time.ticks_ms(), t)
+    if link:
+        RETRY_MS, TRIED, NB = 10000, 0, "ลองใหม่ 10 วิ"  # ใช้ตอนหลุด
+        return link
+    if t >= 2500:            # เงียบจนหมดเวลา: เครื่องปิด หรือคนละวง
+        NB = "Scene ไม่ตอบ รอ %d วิ" % (RETRY_MS // 1000)
+    elif BROKER_USER:        # ตอบทันทีว่าไม่รับ
+        NB = "ตรวจชื่อ รหัส และพอร์ต"
+    elif type(paired) is dict and not tls and (
+            BROKER == paired["host"] and BROKER_PORT != paired["port"]):
+        NB = "พอร์ตไม่ตรง จับคู่ใหม่"
+    else:                    # Scene ปิดอยู่ หรือไม่รู้จักบอร์ดนี้
+        NB = "เปิด Scene หรือจับคู่" + ("ใหม่" if paired else "")
+    RETRY_MS += t            # นับเวลารอจากตอนที่ connect จบ
+    return link
+
+
+def connect():
+    # paired with Scene: the board logs in as itself
+    paired = hasattr(mqtt, "paired") and mqtt.paired()
+    link_id = None if paired else CLIENT
+    return scene_connect(link_id)
+if not BROKER:  # ยังไม่จับคู่ และ SCENE_IP ว่าง: ไม่ต่อ
+    print("จับคู่ BENTO IDE หรือวาง 5 บรรทัด · Pair or paste 5")
 # ===== วนลูป =====
 link_up = False
-last_try = -RETRY_MS
+last_try = time.ticks_add(time.ticks_ms(), 300 - RETRY_MS)  # จอขึ้นก่อน
 last_sent = 0
 prev = None
 n_sent = 0
@@ -124,11 +181,13 @@ try:
         if BROKER and mqtt is not None:
             if not link_up and time.ticks_diff(now, last_try) >= RETRY_MS:
                 last_try = now
+                link_l.text("...ต่อ Scene")
+                link_l.color(WARN)
                 try:
                     link_up = bool(connect())
                 except OSError:
                     link_up = False
-                link_l.text("linked" if link_up else "no link, retry 10s")
+                link_l.text("linked" if link_up else NB)
                 link_l.color(HOT if link_up else WARN)
             if link_up and (state != prev or
                             time.ticks_diff(now, last_sent) >= SEND_MS):
@@ -140,8 +199,8 @@ try:
                     sent_l.text("sent {}".format(n_sent))
                     topic_l.text(topic)
                 except OSError:
-                    link_up = False
-                    link_l.text("link lost, retry 10s")
+                    link_up, last_try = False, now
+                    link_l.text("link lost  " + NB)
                     link_l.color(BAD)
         prev = state
         time.sleep_ms(LOOP_MS)
