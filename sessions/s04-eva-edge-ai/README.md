@@ -59,7 +59,7 @@
 | เวลา | ช่วง | ใครทำอะไร |
 |---|---|---|
 | 0:00 | ดูคลิปเพื่อนและโค้ชสุ่มถามสด | เปิดคลิปความรู้ของคาบ 3 สองคลิป แล้วถามว่า "ทำไมห้าม sleep ยาว" |
-| 0:10 | ปูพื้นก่อนลงมือ 4 ภาพ ภาพละราว 4 นาที (โค้ชทำ 1 นาที ผู้เรียนลอง 3 นาที) | ① บันไดตัดสิน 6 ขั้น: โค้ชทวนว่าคาบ 3 ใช้ขั้น 1, 2 และ 4 ผู้เรียนเปิด `aiot-s12-02-confirm-n` เทียบป้าย เชื่อทันที กับ ยืนยัน 3 รอบ ② กรองก่อนตัดสิน: ผู้เรียนเปิด `aiot-s07-01-imu-vibration-monitor` รอเส้นฐานแล้วกด Shake ดูตัวเลขกี่เท่าของเส้นฐาน ③ สามระดับ + ช่องว่าง: ผู้เรียนเปิด `hmi-ai-baby-cry-watch` หา `ALERT_MS` กับ `END_MS` แล้วตอบว่าร้อง 10 วินาทีแล้วเงียบ จอควรทำอะไร ④ ประตูความมั่นใจ: โค้ชเปิด `hmi-ai-cough-monitor` บนบอร์ด (บอร์ดมีปัญหา: บน Emulator) ชี้ `K, N` กับ `DEF_TH` ผู้เรียนหาบรรทัด 69 กับ 72 แล้วจับคู่สามสถานะบนจอกับ ไม่ใช่, ไม่แน่ใจ, ใช่ จบด้วยหน้า "จอแย่ vs จอดี" วิดีโอทั้งหมดดูเป็นการบ้าน |
+| 0:10 | ปูพื้นก่อนลงมือ 4 ภาพ ภาพละราว 4 นาที (โค้ชทำ 1 นาที ผู้เรียนลอง 3 นาที) | ① บันไดตัดสิน 6 ขั้น: โค้ชทวนว่าคาบ 3 ใช้ขั้น 1, 2 และ 4 ผู้เรียนเปิด `aiot-s12-02-confirm-n` เทียบป้าย เชื่อทันที กับ ยืนยัน 3 รอบ ② กรองก่อนตัดสิน: ผู้เรียนเปิด `aiot-s07-01-imu-vibration-monitor` รอเส้นฐานแล้วกด Shake ดูตัวเลขกี่เท่าของเส้นฐาน ③ สามระดับ + ช่องว่าง: ผู้เรียนเปิด `hmi-ai-baby-cry-watch` หา `ALERT_MS` กับ `END_MS` แล้วตอบว่าร้อง 10 วินาทีแล้วเงียบ จอควรทำอะไร ④ ประตูความมั่นใจ: โค้ชเปิด `hmi-ai-cough-monitor` บนบอร์ด (บอร์ดมีปัญหา: บน Emulator) ชี้ `K, N` กับ `DEF_TH` ผู้เรียนหาบรรทัด 118 กับ 121 แล้วจับคู่สามสถานะบนจอกับ ไม่ใช่, ไม่แน่ใจ, ใช่ จบด้วยหน้า "จอแย่ vs จอดี" วิดีโอทั้งหมดดูเป็นการบ้าน |
 | 0:30 | ลงมือ: กิจกรรม 1, 2, 3 และ 4 ตามลำดับ | ทำคนเดียว ขั้นตอนบอกละเอียดในกิจกรรม 1 แล้วค่อย ๆ เหลือแค่คำใบ้จนถึงกิจกรรม 4 ส่วนกิจกรรม 3 ต้องทดสอบด้วยตัวเลขจริง |
 | 2:00 | พัก 10 นาที | |
 | 2:10 | งานรวม: AI ที่ตอบว่าไม่แน่ใจได้ ของหน้างานฉัน | [`s04_confidence_gate.py`](examples/s04_confidence_gate.py) กับไฟ LED แล้วโค้ชติ๊กด่านของคาบ 3 ข้อ |
@@ -80,7 +80,7 @@
 | [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) | Cough Detection | ไมค์ | มากับเฟิร์มแวร์ | สุขภาพและผู้สูงอายุ |
 | [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) | Motion Detection | IMU | มากับเฟิร์มแวร์ | บ้านและจอสั่งงานไร้สัมผัส |
 | [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch) | Baby Cry Detection | ไมค์ | มากับเฟิร์มแวร์ | บ้านและห้องเด็ก |
-| [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) | AnomalousVibration | IMU | ติดตั้งจาก Local Edge AI Store ก่อน (`BUILTIN = False` บรรทัด 71) | โรงงานและเครื่องจักร |
+| [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) | AnomalousVibration | IMU | ติดตั้งจาก Local Edge AI Store ก่อน (`BUILTIN = False` บรรทัด 120) | โรงงานและเครื่องจักร |
 
 ### ติดตั้งโมเดลจาก Local Edge AI Store
 
@@ -267,8 +267,8 @@
 <img src="../../slides/img/steps9/s04/play3-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful เลข 8 ไมค์บนบอร์ด" width="720">
 
 9. ที่**จอ** ดูบรรทัด **ร้องมา __ วินาที** กับ **ยังไม่ถึง 20 วินาที**
-10. ใน **BENTO IDE** เลื่อนไปบรรทัด 78 หา `ALERT_MS`
-11. ใน **BENTO IDE** เลื่อนไปบรรทัด 73 หา `END_MS`
+10. ใน **BENTO IDE** เลื่อนไปบรรทัด 127 หา `ALERT_MS`
+11. ใน **BENTO IDE** เลื่อนไปบรรทัด 122 หา `END_MS`
 12. ที่**จอ** ทำนาย: ร้อง 10 วินาทีแล้วเงียบ จอควรทำอะไร จด 1 ประโยค
 
 <img src="../../slides/img/steps9/s04/play3-3.webp" alt="เลข 9 บรรทัดเวลาที่ร้อง เลข 10 บรรทัด ALERT_MS เลข 11 บรรทัด END_MS เลข 12 การ์ดสถานะร้องไห้" width="720">
@@ -292,7 +292,7 @@
 
 <img src="../../slides/img/steps9/s04/play4-2.webp" alt="เลข 5 ปุ่ม Program to Device เลข 6 ปุ่ม Replace เลข 7 ปุ่ม OK ใต้ Upload Successful" width="720">
 
-8. ใน **BENTO IDE** เลื่อนไปบรรทัด 69 อ่าน `K, N = 3, 5` และบรรทัด 72 `DEF_TH = (40, 65, 30)`
+8. ใน **BENTO IDE** เลื่อนไปบรรทัด 118 อ่าน `K, N = 3, 5` และบรรทัด 121 `DEF_TH = (40, 65, 30)`
 9. ที่**จอ** ดูสถานะมุมซ้ายบน: เงียบ, เหมือนเสียงไอ, ไอ ! แล้วจับคู่กับ ไม่ใช่, ไม่แน่ใจ, ใช่
 
 <img src="../../slides/img/steps9/s04/play4-3.webp" alt="เลข 8 บรรทัด K, N เลข 9 สถานะของการ์ดเสียงไอ" width="720">
@@ -325,7 +325,7 @@
 <img src="../../slides/img/steps9/s04/act1-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
 
 5. ใน **BENTO IDE** ดูบรรทัด 1 `SCENE_IP = ""` ปล่อยว่างไว้
-6. ใน **BENTO IDE** เลื่อนไปบรรทัด 66 แก้ `CLIENT` ให้ลงท้ายด้วยเลขโต๊ะ
+6. ใน **BENTO IDE** เลื่อนไปบรรทัด 115 แก้ `CLIENT` ให้ลงท้ายด้วยเลขโต๊ะ
 7. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 8. ใน **BENTO IDE** ถ้าถาม **Replace … on the board?** กด **Replace**
 
@@ -518,9 +518,9 @@ A `for p in history:` นับคะแนนใน N ผลล่าสุด 
 - **ตัวอย่าง:** เลือก 1 แถว ใช้จริง: จอเฝ้าห้องเด็กเตือนพ่อแม่ (Scene `ai_baby_cry` ใช้ตัวอย่างชื่อ `hmi-living-scene-mid` อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10) หรือจอเฝ้าไอรายโซน (ภารกิจ Scene `ai_cough_trend` ตัวอย่างของภารกิจคือ `hmi-healthcare-scene-mid` อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10)
 - **เป้า:** เปลี่ยนตัวเลขหนึ่งตัวในโปรแกรม AI ด้วยเหตุผลจากหน้างานจริงในบทสัมภาษณ์ และชี้ได้ว่าอะไรออกจากบอร์ด
 - **ทำเอง (คำใบ้):**
-- [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) บรรทัด 76 ค่า `ALERT_N, ALERT_MS` คือไอกี่ครั้งในกี่ ms จึงเตือน
-- [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch) บรรทัด 78 ค่า `ALERT_MS` คือร้องต่อเนื่องนานเกินกี่ ms จึงเตือน และบรรทัด 73 `END_MS` คือเงียบนานเท่าไรจึงนับว่าจบรอบร้อง
-- [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) บรรทัด 70 ค่า `K, N`
+- [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) บรรทัด 125 ค่า `ALERT_N, ALERT_MS` คือไอกี่ครั้งในกี่ ms จึงเตือน
+- [`hmi-ai-baby-cry-watch`](https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch) บรรทัด 127 ค่า `ALERT_MS` คือร้องต่อเนื่องนานเกินกี่ ms จึงเตือน และบรรทัด 122 `END_MS` คือเงียบนานเท่าไรจึงนับว่าจบรอบร้อง
+- [`hmi-ai-gesture-lamp`](https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp) บรรทัด 119 ค่า `K, N`
 
 1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
 2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ id ของแถวที่เลือกจากตาราง
@@ -529,9 +529,9 @@ A `for p in history:` นับคะแนนใน N ผลล่าสุด 
 
 <img src="../../slides/img/steps9/s04/act4-1.webp" alt="เลข 1 ปุ่ม Examples เลข 2 ช่อง Search examples เลข 3 การ์ดของตัวอย่าง เลข 4 ปุ่ม Open in Python" width="720">
 
-5. ใน **BENTO IDE** แถวเสียงไอ: แก้บรรทัด 76 `ALERT_N, ALERT_MS` (ทำเฉพาะแถวที่เลือก)
-6. ใน **BENTO IDE** แถวเด็กร้อง: แก้บรรทัด 78 `ALERT_MS` หรือบรรทัด 73 `END_MS`
-7. ใน **BENTO IDE** แถวท่าทาง: แก้บรรทัด 70 `K, N = 3, 5`
+5. ใน **BENTO IDE** แถวเสียงไอ: แก้บรรทัด 125 `ALERT_N, ALERT_MS` (ทำเฉพาะแถวที่เลือก)
+6. ใน **BENTO IDE** แถวเด็กร้อง: แก้บรรทัด 127 `ALERT_MS` หรือบรรทัด 122 `END_MS`
+7. ใน **BENTO IDE** แถวท่าทาง: แก้บรรทัด 119 `K, N = 3, 5`
 8. ใน **BENTO IDE** กด **Program to Device** มุมซ้ายบน
 
 <img src="../../slides/img/steps9/s04/act4-2.webp" alt="เลข 5 บรรทัด ALERT_N เลข 6 บรรทัด ALERT_MS เลข 7 บรรทัด K, N เลข 8 ปุ่ม Program to Device" width="720">
@@ -662,7 +662,7 @@ A `K, N = 3, 5` ท้ายบรรทัดบนจอ B `lbl_word.text(WORD
 - **ติดขัด:** Emulator ยังขึ้น SIM แปลว่าเบราว์เซอร์นี้ยังไม่ได้จับคู่กับ Scene ของกลุ่ม หรือยังไม่ได้กด Allow ใน Chrome ถ้าจับคู่ครั้งล่าสุดไม่ใช่ระบบนี้: ถ้า Scene แชร์ให้บอร์ดอยู่แล้ว ไม่ต้องเปลี่ยนการเชื่อมต่อ จับคู่ได้เลย ถ้ายังไม่แชร์ ให้ตั้งเป็น **เครื่องนี้เท่านั้น** ก่อน › กด **จับคู่ BENTO IDE** › ปล่อย `SCENE_IP` ว่าง (ขั้นเต็มอยู่ในคาบ 1 กิจกรรม 1 · Scene ต้องเปิดระบบตรงกับตัวอย่าง) แล้วกด Run on Emulator ใหม่
 
 ### ความสามารถเพิ่มเติม (ไม่บังคับ) สำหรับคนที่ทำเสร็จก่อน
-- **เพิ่มเติม A ฟังเครื่องจักรสั่นผิดปกติ (สายโรงงาน):** ใช้จริง: โรงงานเตือนให้ซ่อม (Scene `ai_motor_advisory` ใช้ตัวอย่างชื่อ `hmi-industry-scene-mid` อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10) ติดตั้งโมเดล Anomalous Vibration ตามหัวข้อ "ติดตั้งโมเดลจาก Local Edge AI Store" แล้วรัน [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) (ตั้ง `BUILTIN = False` บรรทัด 71 จึงต้องมีโมเดลจาก Store บนบอร์ด) ติดบอร์ดบนพัดลมตั้งโต๊ะ
+- **เพิ่มเติม A ฟังเครื่องจักรสั่นผิดปกติ (สายโรงงาน):** ใช้จริง: โรงงานเตือนให้ซ่อม (Scene `ai_motor_advisory` ใช้ตัวอย่างชื่อ `hmi-industry-scene-mid` อ่านและรันใน Emulator เท่านั้น ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10) ติดตั้งโมเดล Anomalous Vibration ตามหัวข้อ "ติดตั้งโมเดลจาก Local Edge AI Store" แล้วรัน [`hmi-ai-machine-vibration`](https://ide.bentoedge.com/?example=hmi-ai-machine-vibration) (ตั้ง `BUILTIN = False` บรรทัด 120 จึงต้องมีโมเดลจาก Store บนบอร์ด) ติดบอร์ดบนพัดลมตั้งโต๊ะ
 
   <img src="../../slides/img/ex/hmi-ai-machine-vibration.webp" alt="จอสุขภาพเครื่องจักรจากการสั่น" width="640">
 
@@ -679,7 +679,7 @@ A `K, N = 3, 5` ท้ายบรรทัดบนจอ B `lbl_word.text(WORD
 
 <img src="../../slides/img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟควบคุมด้วยท่าทาง" width="640">
 
-1. แก้บรรทัด 67 `CLIENT` ลงท้ายเลขโต๊ะ
+1. แก้บรรทัด 116 `CLIENT` ลงท้ายเลขโต๊ะ
 2. กด **Program to Device** รอจนจอบอร์ดขึ้น "โมเดลบนบอร์ด: Motion Detection" (บอร์ดมีปัญหา: กด **Run on Emulator**)
 3. ถือบอร์ด (ระวังสาย USB) วาดวงในอากาศ 1 รอบ ดูไฟบนจอสลับ
 4. เขย่าบอร์ด 5 วินาที ไฟต้องไม่สลับ แล้ววางนิ่ง 10 วินาที
@@ -743,13 +743,13 @@ s04 | กิจกรรม _ | มั่นใจ _/5 | ติด: ____________
 | หัวไฟล์ตัวอย่าง AI เขียนว่า "ทดสอบใน Emulator เท่านั้น" | บน Eva Kit เฟิร์มแวร์ 1.13.2 `hmi-ai-cough-monitor` ขึ้น "โมเดลบนบอร์ด: Cough Detection" และ `hmi-ai-gesture-lamp` ขึ้น "โมเดลบนบอร์ด: Motion Detection" ผลการนับบนบอร์ดอาจต่างจาก Emulator จดผลตามที่เห็น |
 | คะแนนใน Emulator ไม่ตรงกับบนบอร์ด | ผลใน Emulator เป็นผลจำลอง แผง **EDGE AI** มีป้าย จำลอง / SIM |
 | Store ต่อบอร์ดอีกตัวเองโดยไม่ถาม | Chrome เคยอนุญาตพอร์ตให้ Store มาก่อน Store จึงต่อพอร์ตแรกที่เคยอนุญาตทันที ถอดบอร์ดอื่นออก ถ้าถอดไม่ได้ ให้ลบสิทธิ์พอร์ตของ Store ที่ไอคอนแม่กุญแจข้างช่อง URL |
-| ติดตั้ง Anomalous Vibration แล้วจอยังขึ้น "ไม่พบโมเดล" | ชื่อในแค็ตตาล็อกของ Store คือ `AnomalousVibration` แต่หน้า Store เขียนว่าบอร์ดรายงานชื่อเป็นรหัสยาว (เช่น `a74ca1074086264d993cf533d55e81d8`) ดูชื่อที่บอร์ดรายงานจริงในลิ้นชัก Console แล้วใช้ชื่อนั้นแทน `AnomalousVibration` (ใน `hmi-ai-machine-vibration` ชื่อต้องตรงกับ `MODEL` บรรทัด 70 ถ้าไม่ตรงจอไม่มีผล ให้แก้ `WANT` ใน `s04_confidence_gate.py` ไม่ใช่ `MODEL`) |
+| ติดตั้ง Anomalous Vibration แล้วจอยังขึ้น "ไม่พบโมเดล" | ชื่อในแค็ตตาล็อกของ Store คือ `AnomalousVibration` แต่หน้า Store เขียนว่าบอร์ดรายงานชื่อเป็นรหัสยาว (เช่น `a74ca1074086264d993cf533d55e81d8`) ดูชื่อที่บอร์ดรายงานจริงในลิ้นชัก Console แล้วใช้ชื่อนั้นแทน `AnomalousVibration` (ใน `hmi-ai-machine-vibration` ชื่อต้องตรงกับ `MODEL` บรรทัด 119 ถ้าไม่ตรงจอไม่มีผล ให้แก้ `WANT` ใน `s04_confidence_gate.py` ไม่ใช่ `MODEL`) |
 | Store ขึ้น "Port open, no board answering" | บอร์ดไม่ได้เสีย โหลดหน้า Store ใหม่ |
 | ไม่แน่ใจว่า "คะแนนไอ %" คืออะไร | เป็นคะแนนของคลาสไอ ไม่ใช่ความดัง |
 | หาไม่เจอว่าอะไรถูกส่งออกจากบอร์ด (กิจกรรม 1) | ดูบรรทัด `ส่งเฉพาะชื่อคลาสกับคะแนน` ในหัวไฟล์ |
-| วาดวงแล้วไฟยังไม่สลับทุกรอบ | `K, N = 3, 5` (บรรทัด 70) แปลว่าต้องเห็นท่าถึงเกณฑ์ 3 ครั้งใน 5 ผลล่าสุด ไม่ต้องติดกัน ลองถือบอร์ดในท่าเดียวกับเพื่อนที่ทำได้ |
+| วาดวงแล้วไฟยังไม่สลับทุกรอบ | `K, N = 3, 5` (บรรทัด 119) แปลว่าต้องเห็นท่าถึงเกณฑ์ 3 ครั้งใน 5 ผลล่าสุด ไม่ต้องติดกัน ลองถือบอร์ดในท่าเดียวกับเพื่อนที่ทำได้ |
 | ไม่รู้ว่า "ไม่แน่ใจ" เกิดเมื่อไร | คะแนนถึง enter แต่ยังไม่ถึง confirm ครบ K ครั้ง ดูฟังก์ชัน `gate()` ในส่วน 3 ของไฟล์ |
-| อ่าน `ALERT_N, ALERT_MS = 5, 60000` ไม่ออก | 5 ครั้งใน 60 วินาที (`hmi-ai-cough-monitor` บรรทัด 76) |
+| อ่าน `ALERT_N, ALERT_MS = 5, 60000` ไม่ออก | 5 ครั้งใน 60 วินาที (`hmi-ai-cough-monitor` บรรทัด 125) |
 | `DEF_TH = (40, 65, 30)` คือเกณฑ์จริงของบอร์ดไหม | ไม่ใช่ เป็นค่าสำรองเมื่อโมเดลไม่บอกเกณฑ์ บอร์ดอ่านเกณฑ์ของโมเดลก่อน (`edge_ai.thresholds` ใน `read_th()` บรรทัด 258) |
 | TERMINAL ไม่มีบรรทัดแรกที่คาดไว้ | ข้อความแรกใน TERMINAL อาจหายหลังส่งโปรแกรม ดูที่จอบอร์ด หรือกด Ctrl+C แล้ว Program to Device ใหม่ บรรทัดที่ขึ้นทีหลังคือค่าที่ใช้ |
 | ไม่รู้ว่าแถวใน `e` ของ `ai_payload()` มีอะไร | ดูคอมเมนต์ `# one event row [model, class, onset ms, peak %, length ms, id]` |

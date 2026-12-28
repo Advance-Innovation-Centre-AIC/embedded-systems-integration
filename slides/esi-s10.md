@@ -502,7 +502,7 @@ msg = {"board": CLIENT, "n": L["n"], "alarms": a, "cnc2": cnc2(),  # ① ชื�
 |  | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก, `ai_motor_advisory`, `drive_trip`, `oee_unknown` | `ai_motor_advisory`, `drive_trip`, `oee_unknown` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 ส่วน `air_low` ตัว basic ผ่าน แก้ชื่อแล้วไม่ผ่าน ตัว mid รันเองแล้วจด |
 | | [`hmi-living-scene-mid`](https://ide.bentoedge.com/?example=hmi-living-scene-mid) | `ai_baby_cry` AI ได้ยินเสียงลูกร้อง | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | <img src="img/ex/modbus-register-browser.webp" alt="จอตารางรีจิสเตอร์" style="height:34px;filter:none"> | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) | อ่านรีจิสเตอร์ (ไม่มีภารกิจ) | อ่านอย่างเดียว |
-| <img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ" style="height:34px;filter:none"> | [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) | เติมน้ำผ่าน PLC (เขียน coil บรรทัด 224) | เขียนได้เมื่อเปิดช่วงที่เขียนได้ |
+| <img src="img/ex/modbus-tank-pump.webp" alt="จอสถานีสูบน้ำ" style="height:34px;filter:none"> | [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) | เติมน้ำผ่าน PLC (เขียน coil บรรทัด 313) | เขียนได้เมื่อเปิดช่วงที่เขียนได้ |
 
 <div class="shot"><img src="img/steps/s10/s10-crop-modbus-pair.webp" alt="จอตารางรีจิสเตอร์และจอสถานีสูบน้ำ ของตัวอย่าง Modbus บน Emulator" style="max-height:110px"></div>
 <div class="credit">ภาพจาก Emulator ตัวอย่าง modbus-register-browser และ modbus-tank-pump</div>

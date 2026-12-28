@@ -365,8 +365,8 @@
 <div>
 <div class="think" style="margin-top:0"><b>ทาย:</b> ระดับตั้ง 75 % ส่งไป PLC เป็นค่าดิบเท่าไร</div>
 <ol class="steps">
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 62 อ่าน <code>REGISTERS</code> แล้วกรอกตารางในใบงาน</span></li>
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 220 ใน <code>write()</code> ตรวจคำทาย</span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 151 อ่าน <code>REGISTERS</code> แล้วกรอกตารางในใบงาน</span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 309 ใน <code>write()</code> ตรวจคำทาย</span></li>
 </ol>
 <div class="see">แต่ละแถวคือ (ตาราง, address, จำนวน, scale, หน่วย) <code>"pump"</code> = Coil 1, <code>"level_sp"</code> = Holding 1</div>
 <div class="dots">
@@ -386,13 +386,13 @@
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 2">
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 70 <code>LEVEL_STEP = 5</code> แก้เป็น <code>10</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 159 <code>LEVEL_STEP = 5</code> แก้เป็น <code>10</code></span></li>
 <li><span>ใน <b>BENTO IDE</b> บนซ้าย กด <b>Program to Device</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> รอกล่อง <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
 <li><span>ที่จอ <b>reTerminal</b> แตะ <b>+</b> ดูว่าขยับทีละเท่าไร</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ระดับที่ตั้งขยับทีละ 10</div>
-<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ยังไม่ได้กด Program to Device หลังแก้บรรทัด 70 · บอร์ดมีปัญหา: <b>▶ Run on Emulator</b></div>
+<div class="miss"><b>ถ้าไม่เห็นแบบนี้:</b> ยังไม่ได้กด Program to Device หลังแก้บรรทัด 159 · บอร์ดมีปัญหา: <b>▶ Run on Emulator</b></div>
 <div class="dots">
 ③ <code>LEVEL_STEP</code> → ขนาดก้าวของปุ่ม ⑥
 </div>
@@ -413,7 +413,7 @@
 <li><span>ใน <b>BENTO IDE</b> ด้านล่างของการ์ดตัวอย่าง กด <b>Open in Python</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> บนซ้าย กด <b>Program to Device</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> รอกล่อง <b>Upload Successful</b> แล้วกด <b>OK</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 80 ดูว่า <code>current</code> อยู่ตารางไหน</span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 152 ดูว่า <code>current</code> อยู่ตารางไหน</span></li>
 <li><span>ที่จอ <b>reTerminal</b> ดูช่อง <b>กระแส (A)</b></span></li>
 </ol>
 <div class="see"><b>ผ่านเมื่อ</b> ตารางถูก (โค้ชสุ่ม 3 แถว) และตอบได้ว่าค่าดิบ 74 คือ 7.4 A เพราะเก็บเป็นสิบเท่า</div>

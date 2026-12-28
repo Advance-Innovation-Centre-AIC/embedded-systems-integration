@@ -70,7 +70,7 @@
 <tr><td><b>1 บันไดตัดสิน 6 ขั้น</b></td><td>ทวนว่าคาบ 3 ใช้ขั้น 1, 2 และ 4 แล้วถามห้องว่า "งานเราควรเริ่มที่ขั้นไหน"</td><td>เปิด <code>aiot-s12-02-confirm-n</code> ดูป้าย "เชื่อทันที" กับ "ยืนยัน 3 รอบ" ตอนค่ากระโดดวูบเดียว</td><td>เลือกขั้นต่ำสุดที่แก้ปัญหาได้ ยืนยันซ้ำกันเตือนผิด แลกกับตอบช้าลง</td></tr>
 <tr><td><b>2 กรองก่อนตัดสิน</b></td><td>ชี้สัญญาณรบกวน 3 รูป ถามห้องว่า "ตัดสินจากค่าดิบ คือตัดสินจากอะไร"</td><td>เปิด <code>aiot-s07-01-imu-vibration-monitor</code> รอเส้นฐาน แล้วกด Shake ดูตัวเลข "กี่เท่าของเส้นฐาน"</td><td>วัดการสั่นเป็น "กี่เท่าของปกติ" เทียบข้ามเครื่องได้</td></tr>
 <tr><td><b>3 สามระดับ + ช่องว่าง</b></td><td>ชี้ช่องกลางในภาพ ถามห้องว่า "ถ้าไม่แน่ใจ ควรสั่งอะไร"</td><td>เปิด <code>hmi-ai-baby-cry-watch</code> หา <code>ALERT_MS</code> กับ <code>END_MS</code></td><td>ยังไม่เตือนจนกว่าจะแน่ใจพอ ไม่ปลุกคนโดยไม่จำเป็น</td></tr>
-<tr><td><b>4 ประตูความมั่นใจ</b></td><td>เปิด <code>hmi-ai-cough-monitor</code> บนบอร์ด (บอร์ดมีปัญหา: บน Emulator) ชี้ <code>K, N</code> กับ <code>DEF_TH</code></td><td>หาบรรทัด 69 กับ 72 แล้วจับคู่สามสถานะบนจอกับ ไม่ใช่, ไม่แน่ใจ, ใช่</td><td>อ่านผล AI เป็นสามคำตอบ และไม่เชื่อคะแนนสูงครั้งเดียว</td></tr>
+<tr><td><b>4 ประตูความมั่นใจ</b></td><td>เปิด <code>hmi-ai-cough-monitor</code> บนบอร์ด (บอร์ดมีปัญหา: บน Emulator) ชี้ <code>K, N</code> กับ <code>DEF_TH</code></td><td>หาบรรทัด 118 กับ 121 แล้วจับคู่สามสถานะบนจอกับ ไม่ใช่, ไม่แน่ใจ, ใช่</td><td>อ่านผล AI เป็นสามคำตอบ และไม่เชื่อคะแนนสูงครั้งเดียว</td></tr>
 </tbody></table>
 <p style="font-size:.8em;margin-top:.5em">แต่ละภาพมีหน้าลองเล่นของตัวเองถัดไป วิดีโอทั้งหมดอยู่หน้า "การบ้าน" ท้ายคาบ</p>
 </div>
@@ -345,8 +345,8 @@
 <div>
 <ol class="steps" style="counter-reset:st 8">
 <li><span>ที่<b>จอ</b> ดูบรรทัด <b>ร้องมา __ วินาที</b> กับ <b>ยังไม่ถึง 20 วินาที</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> เลื่อนไปบรรทัด 78 หา <code>ALERT_MS</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> เลื่อนไปบรรทัด 73 หา <code>END_MS</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> เลื่อนไปบรรทัด 127 หา <code>ALERT_MS</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> เลื่อนไปบรรทัด 122 หา <code>END_MS</code></span></li>
 <li><span>ที่<b>จอ</b> ทำนาย: ร้อง 10 วินาทีแล้วเงียบ จอควรทำอะไร จด 1 ประโยค</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ร้องแล้วแต่ยังไม่นานพอ คือช่องกลาง ยังไม่เตือน เงียบนานพอจึงนับว่าจบรอบร้อง AI ก็มีช่องกลางแบบนี้ คือ "ไม่แน่ใจ"</div>
@@ -417,7 +417,7 @@
 <div class="play">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-cough-monitor.webp" alt="จอนับเสียงไอ สถานะไอ ยืนยันที่ 65% คะแนน 97%" style="max-height:230px" /></div>
-<div class="credit">ภาพจาก BENTO Emulator, <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> K N จากบรรทัด 69 และ enter 40 / confirm 65 จาก <code>DEF_TH</code> บรรทัด 72 คะแนนในภาพบนเป็นตัวอย่าง</div>
+<div class="credit">ภาพจาก BENTO Emulator, <a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor" target="_blank">hmi-ai-cough-monitor</a> K N จากบรรทัด 118 และ enter 40 / confirm 65 จาก <code>DEF_TH</code> บรรทัด 121 คะแนนในภาพบนเป็นตัวอย่าง</div>
 </div>
 <div>
 <p style="font-size:.78em;margin:0"><b>ลองเล่น: หา K, N และ DEF_TH ในจอนับเสียงไอ</b> คะแนนสูงครั้งเดียวยังไม่ใช่เหตุการณ์</p>
@@ -467,7 +467,7 @@
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 7">
-<li><span>ใน <b>BENTO IDE</b> เลื่อนไปบรรทัด 69 อ่าน <code>K, N = 3, 5</code> และบรรทัด 72 <code>DEF_TH = (40, 65, 30)</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> เลื่อนไปบรรทัด 118 อ่าน <code>K, N = 3, 5</code> และบรรทัด 121 <code>DEF_TH = (40, 65, 30)</code></span></li>
 <li><span>ที่<b>จอ</b> ดูสถานะมุมซ้ายบน: เงียบ, เหมือนเสียงไอ, ไอ ! แล้วจับคู่กับ ไม่ใช่, ไม่แน่ใจ, ใช่</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> "ยืนยันที่ 65%" บนจอคือเกณฑ์ confirm ส่วน <code>DEF_TH</code> เป็นค่าสำรอง บอร์ดใช้เกณฑ์ของโมเดลก่อน (บรรทัด 258)</div>
@@ -537,7 +537,7 @@
 <div>
 <ol class="steps" style="counter-reset:st 4">
 <li><span>ใน <b>BENTO IDE</b> ดูบรรทัด 1 <code>SCENE_IP = ""</code> ปล่อยว่างไว้</span></li>
-<li><span>ใน <b>BENTO IDE</b> เลื่อนไปบรรทัด 66 แก้ <code>CLIENT</code> ให้ลงท้ายด้วยเลขโต๊ะ</span></li>
+<li><span>ใน <b>BENTO IDE</b> เลื่อนไปบรรทัด 115 แก้ <code>CLIENT</code> ให้ลงท้ายด้วยเลขโต๊ะ</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
 <li><span>ใน <b>BENTO IDE</b> ถ้าถาม <b>Replace … on the board?</b> กด <b>Replace</b></span></li>
 </ol>
@@ -1158,15 +1158,15 @@ B <code>&quot;e&quot;: [[0, ci, t_ms, pct, dur, eid]],</code> (บรรทั�
 <tbody>
 <tr>
 <td><a href="https://ide.bentoedge.com/?example=hmi-ai-cough-monitor"><code>hmi-ai-cough-monitor</code></a></td>
-<td>บรรทัด 76 <code>ALERT_N, ALERT_MS = 5, 60000</code></td>
+<td>บรรทัด 125 <code>ALERT_N, ALERT_MS = 5, 60000</code></td>
 </tr>
 <tr>
 <td><a href="https://ide.bentoedge.com/?example=hmi-ai-baby-cry-watch"><code>hmi-ai-baby-cry-watch</code></a></td>
-<td>บรรทัด 78 <code>ALERT_MS</code> และบรรทัด 73 <code>END_MS</code></td>
+<td>บรรทัด 127 <code>ALERT_MS</code> และบรรทัด 122 <code>END_MS</code></td>
 </tr>
 <tr>
 <td><a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp"><code>hmi-ai-gesture-lamp</code></a></td>
-<td>บรรทัด 70 <code>K, N = 3, 5</code></td>
+<td>บรรทัด 119 <code>K, N = 3, 5</code></td>
 </tr>
 </tbody>
 </table>
@@ -1203,9 +1203,9 @@ B <code>&quot;e&quot;: [[0, ci, t_ms, pct, dur, eid]],</code> (บรรทั�
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 4">
-<li><span>ใน <b>BENTO IDE</b> แถวเสียงไอ: แก้บรรทัด 76 <code>ALERT_N, ALERT_MS</code> (ทำเฉพาะแถวที่เลือก)</span></li>
-<li><span>ใน <b>BENTO IDE</b> แถวเด็กร้อง: แก้บรรทัด 78 <code>ALERT_MS</code> หรือบรรทัด 73 <code>END_MS</code></span></li>
-<li><span>ใน <b>BENTO IDE</b> แถวท่าทาง: แก้บรรทัด 70 <code>K, N = 3, 5</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถวเสียงไอ: แก้บรรทัด 125 <code>ALERT_N, ALERT_MS</code> (ทำเฉพาะแถวที่เลือก)</span></li>
+<li><span>ใน <b>BENTO IDE</b> แถวเด็กร้อง: แก้บรรทัด 127 <code>ALERT_MS</code> หรือบรรทัด 122 <code>END_MS</code></span></li>
+<li><span>ใน <b>BENTO IDE</b> แถวท่าทาง: แก้บรรทัด 119 <code>K, N = 3, 5</code></span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b> มุมซ้ายบน</span></li>
 </ol>
 </div>
@@ -1496,7 +1496,7 @@ B <code>lbl_count.text(&quot;ใช่ %d - ไม่แน่ใจ %d - ไม
 <div class="trio">
 <div>
 <div class="shot"><img src="img/ex/hmi-ai-gesture-lamp.webp" alt="จอไฟด้วยท่าทาง ไฟเปิด คะแนนท่า และท่าล่าสุด" style="max-height:140px" /></div>
-<div class="quest" style="font-size:.6em"><b class="lv">เพิ่มเติม C</b> วาดวงในอากาศเพื่อเปิดไฟ <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a> บรรทัด 67 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ ส่งลงบอร์ด ควรเห็น "โมเดลบนบอร์ด: Motion Detection" ถือบอร์ด (ระวังสาย USB) วาดวง 1 รอบ แล้วเขย่า 5 วินาที แล้ววางนิ่ง 10 วินาที<br /><b>ควรเห็น:</b> วาดวง 1 รอบ ไฟบนจอสลับ 1 ครั้ง เขย่าไฟไม่สลับ<br /><b>บอร์ดมีปัญหา:</b> กด Run on Emulator แตะปุ่ม "สลับไฟ (แตะ)" บนจอ แล้วดูผลท่าจากแผง EDGE AI</div>
+<div class="quest" style="font-size:.6em"><b class="lv">เพิ่มเติม C</b> วาดวงในอากาศเพื่อเปิดไฟ <a href="https://ide.bentoedge.com/?example=hmi-ai-gesture-lamp" target="_blank"><code>hmi-ai-gesture-lamp</code></a> บรรทัด 116 แก้ <code>CLIENT</code> ลงท้ายเลขโต๊ะ ส่งลงบอร์ด ควรเห็น "โมเดลบนบอร์ด: Motion Detection" ถือบอร์ด (ระวังสาย USB) วาดวง 1 รอบ แล้วเขย่า 5 วินาที แล้ววางนิ่ง 10 วินาที<br /><b>ควรเห็น:</b> วาดวง 1 รอบ ไฟบนจอสลับ 1 ครั้ง เขย่าไฟไม่สลับ<br /><b>บอร์ดมีปัญหา:</b> กด Run on Emulator แตะปุ่ม "สลับไฟ (แตะ)" บนจอ แล้วดูผลท่าจากแผง EDGE AI</div>
 </div>
 </div>
 <div class="warn" style="font-size:.66em">แถว <code>hmi-ai-*</code> ใช้ได้เฉพาะ Eva Kit (บน reTerminal ไม่มีให้เลือก) ทุกแถวเป็นสาธิตการสอน ไม่ใช่อุปกรณ์การแพทย์ ไม่ใช่ระบบป้องกันเครื่องจักร วาดวงไม่ติด: วาดช้า ๆ ใหญ่ ๆ ราว 1 วินาทีต่อรอบ <code>K, N = 3, 5</code> คือถึงเกณฑ์ 3 ครั้งใน 5 ผลล่าสุด</div>

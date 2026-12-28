@@ -140,7 +140,7 @@
 - **ควรเห็น:** หลังข้อ 6 **เวลาในระบบ** กลับไปที่ 08:00 และ `PLC_PORT` ในกล่องเท่ากับช่อง Modbus TCP ไม่ใช่ 0
 - **บอร์ดมีปัญหา:** ทำแค่ข้อ 1–6 แล้วอ่านตัวอย่างใน Emulator ซึ่งขึ้นป้าย SIM (ค่าจำลอง)
 
-> **ระวังเรื่อง Modbus:** Modbus TCP ไม่มีการล็อกอินในตัว ใครเข้าถึงพอร์ตได้ก็สั่งได้ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) และ `modbus-line-overview` **อ่านอย่างเดียว** ส่วน [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) สั่ง coil 0 (ปั๊ม HPU) ที่บรรทัด 767 (หยุดปั๊มเองเมื่อน้ำมันเกิน 69 C) และ 789 (ผู้ควบคุมแตะ) [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) เขียน coil 1 (ปั๊มเติม) ที่บรรทัด 547 เมื่อถังถึง 20 % เปิดและ 57 % ปิด และ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) เขียนเมื่อแตะปุ่มปั๊มหรือ − + (บรรทัด 224 และ 226) การเขียนจากบอร์ดต้องเปิด **ช่วงรีจิสเตอร์ที่เขียนได้** ก่อน ระบบหยุดฉุกเฉินอยู่ที่ตัวเครื่องเสมอ ไม่ย้ายมาเป็นปุ่มบนจอ
+> **ระวังเรื่อง Modbus:** Modbus TCP ไม่มีการล็อกอินในตัว ใครเข้าถึงพอร์ตได้ก็สั่งได้ [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) และ `modbus-line-overview` **อ่านอย่างเดียว** ส่วน [`hmi-machine-control-scene-mid`](https://ide.bentoedge.com/?example=hmi-machine-control-scene-mid) สั่ง coil 0 (ปั๊ม HPU) ที่บรรทัด 767 (หยุดปั๊มเองเมื่อน้ำมันเกิน 69 C) และ 789 (ผู้ควบคุมแตะ) [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) เขียน coil 1 (ปั๊มเติม) ที่บรรทัด 547 เมื่อถังถึง 20 % เปิดและ 57 % ปิด และ [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) เขียนเมื่อแตะปุ่มปั๊มหรือ − + (บรรทัด 313 และ 315) การเขียนจากบอร์ดต้องเปิด **ช่วงรีจิสเตอร์ที่เขียนได้** ก่อน ระบบหยุดฉุกเฉินอยู่ที่ตัวเครื่องเสมอ ไม่ย้ายมาเป็นปุ่มบนจอ
 
 ## 4. กิจกรรมของวันนี้ (ทำคนเดียวได้ทุกกิจกรรม)
 
@@ -184,7 +184,7 @@
 | ฟาร์มและบ่อปลา | [`hmi-farm-scene-mid`](https://ide.bentoedge.com/?example=hmi-farm-scene-mid) (ระบบ ฟาร์มผัก มี PLC ถังน้ำ unit 1) | `fail_safe_soil`, `auto_fill`, `plc_offline`, `valve_stuck` | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
 | สายบรรจุขวด | [`hmi-industry-scene-mid`](https://ide.bentoedge.com/?example=hmi-industry-scene-mid) | `air_low` ลมอัดตก, `ai_motor_advisory`, `drive_trip`, `oee_unknown` | `ai_motor_advisory`, `drive_trip`, `oee_unknown` ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10, `air_low` ตัว basic ผ่าน แก้ `air_low`→`air_lo` แล้วไม่ผ่าน ตัว mid รันเองแล้วจด |
 | บ้านและเด็กเล็ก | [`hmi-living-scene-mid`](https://ide.bentoedge.com/?example=hmi-living-scene-mid) | `ai_baby_cry` AI ได้ยินเสียงลูกร้อง ส่งแจ้งเตือนพ่อแม่ | ผ่านเมื่อรันตัวอย่างจาก Explorer ที่ความเร็ว x10 |
-| Modbus (กิจกรรม 2) | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (อ่านอย่างเดียว), `modbus-line-overview` (อ่านอย่างเดียว), [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (เขียน coil บรรทัด 224) | ไม่มีภารกิจของตัวเอง | อ่านใน Emulator เท่านั้น |
+| Modbus (กิจกรรม 2) | [`modbus-register-browser`](https://ide.bentoedge.com/?example=modbus-register-browser) (อ่านอย่างเดียว), `modbus-line-overview` (อ่านอย่างเดียว), [`modbus-tank-pump`](https://ide.bentoedge.com/?example=modbus-tank-pump) (เขียน coil บรรทัด 313) | ไม่มีภารกิจของตัวเอง | อ่านใน Emulator เท่านั้น |
 
 <img src="../../slides/img/steps/s10/s10-crop-readonly.webp" alt="จอฟาร์มผัก สายบรรจุขวด และเครื่องอัด" width="720">
 
