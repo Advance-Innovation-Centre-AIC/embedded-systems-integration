@@ -2083,7 +2083,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 <div class="tip"><b>ลองต่อเอง</b> เปิด <a href="https://ide.bentoedge.com/?example=hmi-appliances-scene-basic" target="_blank"><code>hmi-appliances-scene-basic</code></a> กด <b>Program to Device</b> ลง Eva Kit หรือ reTerminal (บอร์ดมีปัญหา: <b>Run on Emulator</b>) แล้วดูว่าหน้างานเครื่องใช้ไฟฟ้าส่งค่าอะไรเข้า Scene และวางชิ้นของ Eva Kit ไว้ตรงไหนได้บ้าง</div>
 
-<div class="shot"><img src="img/steps/s11/s11-crop-appliances-example.webp" alt="จอตัวอย่าง hmi-appliances-scene-basic หอพัก ห้องซักผ้าและห้อง 101 ไฟ 2044 วัตต์ ตู้น้ำดื่ม RO ปุ่มส่งสถานะ" style="max-height:230px"></div>
+<div class="shot"><img src="img/steps/s11/s11-crop-appliances-example.webp" alt="จอตัวอย่าง hmi-appliances-scene-basic หอพัก ห้องซักผ้าและห้อง 101 ไฟ 2045 วัตต์ ตู้น้ำดื่ม RO ปุ่มส่งสถานะ" style="max-height:230px"></div>
 
 <div class="credit">ภาพจาก BENTO IDE: จอของตัวอย่าง <a href="https://ide.bentoedge.com/?example=hmi-appliances-scene-basic" target="_blank">hmi-appliances-scene-basic</a></div>
 

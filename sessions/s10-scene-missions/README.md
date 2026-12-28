@@ -768,7 +768,7 @@ listen()                         # 568 B ข้อ 4 อ่านก่อน su
 
   <img src="../../slides/img/steps/s10/s10-crop-mc-bottom.webp" alt="แถวล่างของจอเครื่องอัดระดับกลาง มีคำกำกับสถานะ" width="720">
 
-  *ทุกสีมีคำกำกับ: ปกติ, PLC แผนที่ไม่ตรง (hmi-machine-control-scene-mid บน Emulator)*
+  *ทุกสีมีคำกำกับ: ปกติ, PLC จำลอง (hmi-machine-control-scene-mid บน Emulator)*
 
 - **ทำได้ด้วย `ui` ที่เรามี:** `.color()` ข้อความของป้าย และเสียง ส่วน style, flex/grid, `lv_timer` และการเลือกฟอนต์ของ LVGL ตัวเต็ม `ui` ไม่มี ให้ดูเป็นแนวคิดจากแผนภาพในสไลด์
 - **ใครวาดจอ:** ลูป Python บนแกน CM33 แค่ฝากคำสั่งลงคิว งานวาดจอบนแกน CM55 แตะ LVGL คนเดียว ส่ง `gateway/status` เสร็จแล้วกลับมา `ui.poll()` ทันที ลูปที่รอเน็ตนานทำให้จอไม่ตอบแตะ

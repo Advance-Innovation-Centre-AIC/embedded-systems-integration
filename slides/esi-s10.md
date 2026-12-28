@@ -1548,7 +1548,7 @@ listen()                         # 568 ข้อ 4 อ่านก่อน subs
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① 5 บรรทัดหาย แปลว่าเลือก "แทนที่ด้วย …" ไป โค้ดเดิมอยู่ใน ประวัติ / History แล้ววาง 5 บรรทัดจาก Scene ใหม่ ② แผงขวาขึ้น "ชิ้นนี้เป็นของโปรแกรมแม่แบบ" ชิ้นของตัวอย่างแก้ได้เฉพาะบางช่อง ให้เลือกชิ้นอื่น</div>
 
-<div class="shot"><img src="img/steps/s10/s10-crop-mc-bignum.webp" alt="ส่วนบนของจอเครื่องอัด คำเตือนสั้นกับตัวเลขแรงดันตัวใหญ่" style="max-height:110px"></div>
+<div class="shot"><img src="img/steps/s10/s10-crop-mc-bignum.webp" alt="ส่วนบนของจอเครื่องอัด คำสถานะสั้นกับตัวเลขแรงดันตัวใหญ่" style="max-height:110px"></div>
 <div class="credit">ภาพจาก Emulator ตัวอย่าง hmi-machine-control-scene-mid</div>
 
 ---

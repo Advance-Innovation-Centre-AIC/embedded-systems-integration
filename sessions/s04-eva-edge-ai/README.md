@@ -303,7 +303,7 @@
 
 ### จอแย่ vs จอดี (ก่อนเริ่มกิจกรรม 1)
 
-<img src="../../slides/img/steps/s04/s04-pvg-poor.webp" alt="TERMINAL ของ BENTO IDE พิมพ์ชื่อคลาสอย่างเดียว" width="640"> <img src="../../slides/img/steps/s04/s04-pvg-good.webp" alt="จอ hmi-ai-cough-monitor บน Emulator มีคะแนน เกณฑ์ยืนยัน และสถานะไม่แน่ใจ" width="640">
+<img src="../../slides/img/steps/s04/s04-pvg-poor.webp" alt="TERMINAL ของ BENTO IDE พิมพ์ชื่อคลาสอย่างเดียว" width="640"> <img src="../../slides/img/steps/s04/s04-pvg-good.webp" alt="จอ hmi-ai-cough-monitor บน Emulator มีคะแนน เกณฑ์ยืนยัน และสถานะ เงียบ" width="640">
 
 - **จอแย่:** ฉบับที่พิมพ์ชื่อคลาสอย่างเดียวใน TERMINAL (ระดับ 4 ข้อความ serial) ไม่มีคะแนน ไม่มีเกณฑ์ ไม่เคยบอกว่าไม่แน่ใจ
 - **จอดี:** [`hmi-ai-cough-monitor`](https://ide.bentoedge.com/?example=hmi-ai-cough-monitor) บนจอ Eva (ระดับ 2) มีคะแนน มีเกณฑ์ยืนยัน มีช่องกลางที่บอกว่ายังไม่แน่ใจ ตอนปกติจุดเป็นสีเทา สีแดงขึ้นเฉพาะตอนไอ

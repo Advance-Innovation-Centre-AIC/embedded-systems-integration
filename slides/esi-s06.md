@@ -1019,7 +1019,7 @@ C `_BENTO_EDITS = {8: ("Label", (21, 9, -1, -1), ...` → ตำแหน่ง 
 
 <div class="play">
 <div>
-<div class="shot"><img src="img/steps/s06/s06-st-a32b.webp" alt="ภาพจอใน Studio พื้นว่างแถวล่าง เลข 1 ; แผงขวา หัวข้อ หน้าจอ ช่อง สีหลักของแอป เลข 2 ; ชุดสีหลัก สีฟ้าเหล็ก เลข 3" style="max-height:560px"></div>
+<div class="shot"><img src="img/steps/s06/s06-st-a32b.webp" alt="ภาพจอใน Studio พื้นว่างแถวล่าง เลข 1 ; แผงขวา หัวข้อ หน้าจอ ช่อง สีหลักของแอป เลข 2 ; ชุดสีหลัก เลข 3" style="max-height:560px"></div>
 <div class="credit">ภาพจาก BENTO IDE เลขในภาพตรงกับเลขขั้น</div>
 </div>
 <div>
