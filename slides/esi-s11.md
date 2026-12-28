@@ -325,7 +325,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Scene</b> คลิกชิ้น Eva Kit บนพื้น</span></li>
 <li><span>ใน <b>Scene</b> แผงขวา บรรทัด <b>ชนิด</b> เป็น <code>board.evakit</code> และ <b>รหัสในไฟล์</b> เป็น <code>eva1</code></span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> ชิ้น Eva Kit กับ reTerminal อยู่บนพื้น การ์ดค่าทุกช่องเป็น 0</div>
+<div class="see"><b>ควรเห็น</b> ชิ้น Eva Kit กับ reTerminal อยู่บนพื้น การ์ดค่าทุกช่องเป็น 0 (ยังไม่ได้รับค่า ไม่ใช่ค่าที่วัดได้)</div>
 </div>
 </div>
 
@@ -649,7 +649,7 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="dots">
 
 ① `"pot": v["pot"]` → Pot บนจอ (ภาพบน A) และ Knob บนชิ้น (ภาพบน B)
-② `v["warning"] = 1 if v["pot"] >= WARN_POT else 0` → warning: 1 (ภาพล่าง B) และสามเหลี่ยมเตือนบนชิ้น (ภาพล่าง C)
+② `1 if v["pot"] >= WARN_POT else 0` → warning: 1 (ภาพล่าง B) และสามเหลี่ยมเตือนบนชิ้น (ภาพล่าง C)
 
 </div>
 
@@ -728,7 +728,7 @@ Embedded Systems Integration คาบ 11 / 15
 <img style="max-height:300px" src="img/steps/s11/s11-r8-live-4-esi.webp" alt="แผงข้อความ MQTT จุด A ช่องที่มา จุด B แถวบอร์ด esi/rt1/state จุด C แถว Scene esi/rt1/seen">
 <div class="credit">ภาพจาก BENTO Scene แผงข้อความ MQTT (Scene 0.7.4)</div>
 
-<div class="see"><b>ควรเห็น</b> ภาพล่าง จุด A ช่อง <b>ที่มา</b> จุด B แถว <code>esi/rt1/state</code> มาจาก <b>บอร์ด</b> จุด C แถว <code>esi/rt1/seen</code> ที่มาเป็น Scene ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม (แก้ใน Scene รุ่นถัดไป) ให้ดูคอลัมน์ <b>ที่มา</b></div>
+<div class="see"><b>ควรเห็น</b> ภาพล่าง จุด A ช่อง <b>ที่มา</b> จุด B แถว <code>esi/rt1/state</code> มาจาก <b>บอร์ด</b> จุด C แถว <code>esi/rt1/seen</code> ที่มาเป็น Scene ป้าย <b>Simulated</b> ในแผงซ้ายยังไม่เปลี่ยนตาม (แก้ใน Scene รุ่นถัดไป) ให้ดูคอลัมน์ <b>ที่มา</b> · ในแถว Scene <code>cpu_usage</code> และ <code>plc_connections</code> เป็น 0 เพราะบอร์ดไม่ได้ส่ง ไม่ใช่ค่าที่วัดได้</div>
 
 <div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> มีแต่แถว <b>Scene</b> ไม่มีแถว <b>บอร์ด</b> แปลว่าตัวอย่างส่งไปหัวข้ออื่น ดูว่า <code>PREFIX</code> เป็น <code>esi/</code> และเบราว์เซอร์นี้จับคู่ BENTO IDE แล้ว (Scene รุ่น 0.9.5 ขึ้นไป)</div>
 

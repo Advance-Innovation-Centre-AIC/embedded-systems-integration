@@ -52,8 +52,8 @@ def put(obj, key, val):
 
 def contract(v):
     """v = ค่าที่อ่านได้ทั้งหมด -> [(หัวข้อ, dict), ...]"""
-    st = {"online": 1, "warning": v["warning"], "devices": v["devices"]}
-    for k in ("pot", "tilt", "mic", "btn"):
+    st = {"online": 1}
+    for k in ("warning", "devices", "pot", "tilt", "mic", "btn"):
         put(st, k, v[k])
     env = {}
     for k in ("temperature", "humidity", "pressure"):
@@ -176,7 +176,7 @@ for _k in ("tilt_x", "tilt_y", "shake", "heading", "led1", "led2", "pot", "tilt"
            "led_on", "led_r", "led_g", "led_b", "btn1", "btn2", "cap0",
            "cap1", "slider", "pot2", "pot3", "pot4"):
     V[_k] = None
-V["warning"] = 0
+V["warning"] = None
 V["devices"] = 0
 mag_base = None                 # ค่าแม่เหล็ก (uT) ตอนเริ่มโปรแกรม
 mag_first = []
@@ -449,7 +449,7 @@ def draw():
     cells["mag"].text("Mag change " + f(V["mag"], "{:.1f}", " uT"))
     cells["radar"].text("Radar presence " + f(V["presence"], "{}"))
     cells["move"].text("Motion     " + f(V["motion"], "{}"))
-    cells["warn"].text("warning: {}".format(V["warning"]))
+    cells["warn"].text("warning: {}".format("--" if V["warning"] is None else V["warning"]))
     cells["warn"].color(BAD if V["warning"] else T1)
     cells["dev"].text("devices: {}".format(V["devices"]))
 
@@ -507,13 +507,13 @@ try:
             last_imu = now
             n_imu = read_imu()
         V["devices"] = n_fast + n_slow + n_imu
-        V["warning"] = 1 if (V["pot"] is not None and V["pot"] >= WARN_POT) else 0
+        V["warning"] = None if V["pot"] is None else 1 if V["pot"] >= WARN_POT else 0
         # ไฟตามมือ: กด USER สลับ LED1 ; ลูกบิดเกินเกณฑ์ = แดง ; SW6 = เขียว (ค้างกด) ;
         # SW5 = น้ำเงิน (ค้างกด) ; เขย่าบอร์ด (motion) = LED2
         u = V["btn"]
         if u == 1 and usr_prev == 0:
             led_set("1", not led_cmd["1"])
-        usr_prev = 1 if u else 0
+        usr_prev = usr_prev if u is None else u   # อ่านปุ่มไม่ได้: จำค่าเดิม
         led_set("r", V["warning"])
         led_set("g", V["btn1"] == 1)
         led_set("b", V["btn2"] == 1)

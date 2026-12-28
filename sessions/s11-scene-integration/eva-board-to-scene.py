@@ -49,7 +49,7 @@ EXTRA = ("cap0", "cap1", "slider", "btn2", "led1", "led2", "led3",
 
 def contract(v):
     """v = ค่าที่อ่านได้ทั้งหมด -> (หัวข้อ, dict ที่จะส่งเป็น JSON)"""
-    # ตัวเลข 0/1 เท่านั้น ห้าม true/false ; ไมค์อ่านไม่ได้ = ไม่ส่ง key mic
+    # ตัวเลข 0/1 เท่านั้น ห้าม true/false ; ค่า None = pack() ไม่ส่ง key นั้น
     obj = {"warning": v["warning"], "devices": v["devices"], "online": 1,
            "pot": v["pot"], "touch": v["touch"], "tilt": v["tilt"],
            "btn": v["btn"]}
@@ -66,9 +66,9 @@ def pack(obj):
     out = []
     for k in obj:
         x = obj[k]
-        if isinstance(x, float):
-            x = "%.1f" % x
-        out.append('"%s":%s' % (k, x))
+        x = "%.1f" % x if isinstance(x, float) else x
+        if x is not None:    # อ่านไม่ได้: ไม่ส่ง key นี้ (ไม่ใช่ส่ง 0)
+            out.append('"%s":%s' % (k, x))
     return "{" + ",".join(out) + "}"
 
 # ===== ตั้งค่า (แก้ได้) =====
@@ -90,7 +90,7 @@ def clamp(v, lo, hi):
     return lo if v < lo else hi if v > hi else v
 
 
-# ===== อ่านค่าจากบอร์ด (อ่านไม่ได้ = 0 และไม่นับเป็นอุปกรณ์) =====
+# ===== อ่านค่าจากบอร์ด (อ่านไม่ได้ = None: ไม่ส่งค่านั้น จอขึ้น --) =====
 led_red = gpio.led(0)
 btn_user = gpio.button(0)
 try:
@@ -111,7 +111,7 @@ except Exception:
 
 
 def read_all():
-    v = {"touch": 0, "pot": 0, "mic": None, "tilt": 0.0, "btn": 0,
+    v = {"touch": None, "pot": None, "mic": None, "tilt": None, "btn": None,
          "devices": 0}
     n = 0
     try:
@@ -164,7 +164,7 @@ def read_all():
         except Exception:
             pass
     v["devices"] = n
-    v["warning"] = 1 if v["pot"] >= WARN_POT else 0
+    v["warning"] = None if v["pot"] is None else 1 if v["pot"] >= WARN_POT else 0
     return v
 
 
@@ -184,21 +184,21 @@ def card(x, y, w, h, title, col):
 
 
 card(8, 46, 250, 130, "CapSense", C_CAP)
-cap_l = ui.Label("B0:--- B1:---", x=18, y=82, color=T1, value=20)
+cap_l = ui.Label("touch --", x=18, y=82, color=T1, value=20)
 slider_bar = ui.Bar(x=18, y=118, w=226, h=18, min=0, max=100, value=0,
                     color=C_CAP)
 slider_bar.color(C_CAP)
-slider_l = ui.Label("slider 0%", x=18, y=142, color=T2, value=20)
+slider_l = ui.Label("slider --%", x=18, y=142, color=T2, value=20)
 
 card(266, 46, 250, 130, "Pot", C_POT)
-pot_l = ui.Label("0 %", x=276, y=82, color=T1, value=24)
+pot_l = ui.Label("-- %", x=276, y=82, color=T1, value=24)
 pot_bar = ui.Bar(x=276, y=118, w=226, h=18, min=0, max=100, value=0,
                  color=C_POT)
 pot_bar.color(C_POT)
 ui.Label("warn at " + str(WARN_POT) + "%", x=276, y=142, color=T2, value=20)
 
 card(524, 46, 260, 130, "IMU tilt", C_IMU)
-tilt_l = ui.Label("0 deg", x=534, y=82, color=T1, value=24)
+tilt_l = ui.Label("-- deg", x=534, y=82, color=T1, value=24)
 tilt_bar = ui.Bar(x=534, y=118, w=236, h=18, min=0, max=90, value=0,
                   color=C_IMU)
 tilt_bar.color(C_IMU)
@@ -206,18 +206,18 @@ head_l = ui.Label("compass --", x=534, y=142, color=T2, value=20)
 
 # บน Emulator ค่าไมค์เป็นค่าจำลอง บนบอร์ดจริงเป็นเสียงจริง
 card(8, 186, 250, 130, "Mic level", C_MIC)
-mic_l = ui.Label("0", x=18, y=222, color=T1, value=24)
+mic_l = ui.Label("--", x=18, y=222, color=T1, value=24)
 mic_bar = ui.Bar(x=18, y=258, w=226, h=18, min=0, max=100, value=0,
                  color=C_MIC)
 mic_bar.color(C_MIC)
 
 card(266, 186, 250, 130, "Button + LED", ACC)
-btn_l = ui.Label("USER: released", x=276, y=216, color=T1, value=20)
+btn_l = ui.Label("USER: --", x=276, y=216, color=T1, value=20)
 btn2_l = ui.Label("USER 2: --", x=276, y=244, color=T1, value=20)
 led_l = ui.Label("LED red: off", x=276, y=274, color=T2, value=20)
 
 card(524, 186, 260, 130, "Scene", OK)
-warn_l = ui.Label("warning: 0", x=534, y=222, color=T1, value=24)
+warn_l = ui.Label("warning: --", x=534, y=222, color=T1, value=24)
 dev_l = ui.Label("devices: 0", x=534, y=258, color=T2, value=20)
 
 sent_l = ui.Label("sent 0", x=16, y=330, color=T2, value=20, w=600)
@@ -295,21 +295,21 @@ try:
         # --- จอ ---
         b0 = "ON" if v.get("cap0") else "---"
         b1 = "ON" if v.get("cap1") else "---"
-        cap_l.text("B0:{} B1:{}".format(b0, b1))
+        cap_l.text("B0:{} B1:{}".format(b0, b1) if "cap0" in v else "touch --")
         slider_bar.value(v.get("slider", 0))
-        slider_l.text("slider {}%".format(v.get("slider", 0)))
-        pot_l.text("{} %".format(v["pot"]))
-        pot_bar.value(v["pot"])
-        tilt_l.text("{:+.1f} deg".format(v["tilt"]))
-        tilt_bar.value(clamp(int(abs(v["tilt"])), 0, 90))
+        slider_l.text("slider {}%".format(v.get("slider", "--")))
+        pot_l.text("{} %".format("--" if v["pot"] is None else v["pot"]))
+        pot_bar.value(v["pot"] or 0)
+        tilt_l.text("-- deg" if v["tilt"] is None else "%+.1f deg" % v["tilt"])
+        tilt_bar.value(clamp(int(abs(v["tilt"] or 0)), 0, 90))
         head_l.text("compass " + (str(v["head"]) + " deg" if "head" in v
                                   else "--"))
         mic_l.text("--" if v["mic"] is None else str(v["mic"]))
         mic_bar.value(v["mic"] or 0)
-        btn_l.text("USER: " + ("PRESSED" if v["btn"] else "released"))
-        if "btn2" in v:
-            state = "PRESSED" if v["btn2"] else "released"
-            btn2_l.text("USER 2: " + state)
+        btn_l.text("USER: " + ("--" if v["btn"] is None else "PRESSED" if v["btn"] else "released"))
+        # เฟิร์มแวร์รุ่นเก่าไม่มีปุ่มที่ 2 หรืออ่านไม่ได้: "--"
+        state = "PRESSED" if v.get("btn2") else "released"
+        btn2_l.text("USER 2: " + (state if "btn2" in v else "--"))
         if v["warning"]:
             led_red.on()
         else:
@@ -320,7 +320,7 @@ try:
                 v[key] = 1 if one.value() else 0
             except Exception:
                 pass
-        warn_l.text("warning: {}".format(v["warning"]))
+        warn_l.text("warning: {}".format("--" if v["warning"] is None else v["warning"]))
         warn_l.color(BAD if v["warning"] else T1)
         dev_l.text("devices: {}".format(v["devices"]))
 

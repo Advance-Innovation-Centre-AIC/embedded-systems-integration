@@ -1082,6 +1082,8 @@ tap = <span class="hljs-literal">None</span>
         v = read_all()
         <span class="hljs-keyword">if</span> tap <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> time.<span class="hljs-title function_ invoke__">ticks_diff</span>(now, tap) &lt; <span class="hljs-number">3000</span>:
             v[<span class="hljs-string">&quot;touch&quot;</span>] = <span class="hljs-number">1</span>           <span class="hljs-comment"># ส่งเหมือนแตะ CAPSENSE 3 วินาที</span>
+        <span class="hljs-keyword">elif</span> tap <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> v[<span class="hljs-string">&quot;touch&quot;</span>] <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            v[<span class="hljs-string">&quot;touch&quot;</span>] = <span class="hljs-number">0</span>           <span class="hljs-comment"># แผ่นไม่ตอบ: ปล่อยแล้วส่ง 0</span>
 </code></pre>
 </div>
 <div>
