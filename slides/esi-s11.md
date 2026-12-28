@@ -1785,7 +1785,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <div class="sg c4">
 <figure><img src="img/steps/s11/s11-r5-st-link-01.webp" alt="เลข 1 ปุ่มคัดลอกไฟล์บน GitHub"><figcaption>เลข 1: ปุ่มคัดลอกไฟล์บน GitHub</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-link-02.webp" alt="เลข 2 เลข 3 บรรทัด while True"><figcaption>เลข 2 เลข 3: บรรทัด while True</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-link-04.webp" alt="เลข 4 หัวไฟล์ link ที่วางแล้ว"><figcaption>เลข 4: หัวไฟล์ link ที่วางแล้ว</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-link-04.webp" alt="เลข 4 หัวไฟล์ link ที่วางแล้ว"><figcaption>เลข 4: หัวไฟล์ link ที่วางแล้ว (ในภาพเริ่มที่บรรทัด 1266)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-link-05.webp" alt="เลข 5 สามบรรทัด T_EVA"><figcaption>เลข 5: สามบรรทัด T_EVA (บรรทัด 1279–1281)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-link-06.webp" alt="เลข 6 บรรทัด d.get level"><figcaption>เลข 6: บรรทัด d.get level</figcaption></figure>
 </div>
@@ -1939,9 +1939,9 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 
 ## กิจกรรม 4 ตรวจซ้ำด้วยภารกิจของ Scene หลังรวมระบบ (ต่อ)
 
-<div class="see"><b>ควรเห็น</b> การ์ดภารกิจขึ้นผลพร้อมเหตุผล <b>ยังตัดสินไม่ได้</b> ไม่ใช่ ไม่ผ่าน กด <b>เริ่ม</b> ใหม่ <b>ผ่านเมื่อ</b> 13 ข้อของ reTerminal ไม่แย่กว่าคาบ 10 (ยกเว้นข้อ 2) และไฟล์ Eva ผ่านข้อ 1, 6 และข้อ 8 (ตรวจขณะเปิดระบบ <b>บ้านพักผู้สูงอายุ</b>) ข้อ 7 ขึ้น FAIL เพราะตัวตรวจต้องการให้ส่งชื่อผู้ใช้และรหัสผ่านตามตำแหน่ง บางบอร์ดไม่รับ <code>username=</code> <code>password=</code> แบบระบุชื่อ เขียนเหตุผลลงใบงาน</div>
+<div class="see"><b>ควรเห็น</b> การ์ดภารกิจขึ้นผลพร้อมเหตุผล <b>ยังตัดสินไม่ได้</b> ไม่ใช่ ไม่ผ่าน กด <b>เริ่ม</b> ใหม่ <b>ผ่านเมื่อ</b> สิ่งที่เราแก้ไม่ทำให้มีข้อที่ไม่ผ่านเพิ่ม ไฟล์ที่ยังไม่แก้ก็ไม่ผ่านบางข้ออยู่แล้ว: <b>reTerminal</b> (<code>hmi-pos-scene-basic</code>) ข้อ 1, 2, 7 ตามขั้น 20 · <b>Eva Kit</b> (วาง 5 บรรทัดแล้ว เปิดระบบ <b>บ้านพักผู้สูงอายุ</b>) ข้อ 2 ชื่อ topic เป็นตัวแปร ข้อ 7 ส่ง <code>username=</code> <code>password=</code> แบบระบุชื่อ ข้อ 8 บล็อก <code># SECURITY:</code> ไม่มีข้อความของระบบนี้ ส่วนข้อ 1 และ 6 ต้องผ่าน จดข้อที่ไม่ผ่านและเหตุผลลงใบงาน</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① เคยผ่านแต่ตอนนี้ไม่ผ่าน มักเพราะลูปช้าจนอ่าน MQTT ไม่ทัน เรียก <code>listen()</code> หลัง subscribe ทุกครั้ง ② ข้อ 2 FAIL แปลว่าตัวตรวจอ่านชื่อ topic ไม่ออก ชื่อต้องเป็น <code>PREFIX + "ข้อความในเครื่องหมายคำพูด"</code> ถ้าต่อด้วยตัวแปร (เช่น <code>PREFIX + n</code>) หรือไม่ขึ้นต้นด้วย <code>PREFIX</code> จะ FAIL ③ ข้อ 5 FAIL แปลว่าป้ายเริ่มต้นไม่มี "ยังไม่มีข้อมูล / No data yet"</div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ① เคยผ่านแต่ตอนนี้ไม่ผ่าน มักเพราะลูปช้าจนอ่าน MQTT ไม่ทัน เรียก <code>listen()</code> หลัง subscribe ทุกครั้ง ② ข้อ 2 FAIL แปลว่าตัวตรวจอ่านชื่อ topic ไม่ออก ชื่อต้องเป็น <code>PREFIX + "ข้อความในเครื่องหมายคำพูด"</code> ถ้าต่อด้วยตัวแปร (เช่น <code>PREFIX + n</code>) หรือไม่ขึ้นต้นด้วย <code>PREFIX</code> จะ FAIL ตัวอย่างที่ยังไม่แก้ก็ขึ้นแบบนี้ได้ ③ ข้อ 5 ไม่ผ่าน ให้อ่านเหตุผลใต้ข้อ: ไม่มีข้อความ "ยังไม่มีข้อมูล / No data yet" หรือโค้ดส่ง <code>gateway/status</code> ได้ก่อนได้รับข้อมูลแรก</div>
 
 <div class="shot"><img src="img/guide/hmi_check_fixed.webp" alt="รายงานตรวจ BENTO App ตามมาตรฐาน 13 ข้อ มีแถว PASS และ FAIL" style="max-height:230px"></div>
 
