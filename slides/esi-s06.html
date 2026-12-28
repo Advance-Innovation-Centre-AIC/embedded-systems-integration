@@ -567,7 +567,7 @@ B <code>pct.text(&quot;%d %%&quot; % V[&quot;level&quot;])</code> → สั่�
 <h2 id="%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B9%83%E0%B8%88%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94-%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-1-%E0%B9%81%E0%B8%A5%E0%B8%B0-2-%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%81%E0%B8%81%E0%B8%A3%E0%B8%A1-%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%95%E0%B9%88%E0%B8%AD-5-%E0%B8%9A%E0%B8%A3%E0%B8%A3%E0%B8%97%E0%B8%B1%E0%B8%94--prefix-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%AA%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%88%E0%B8%AD%E0%B9%80%E0%B8%89%E0%B8%9E%E0%B8%B2%E0%B8%B0%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%99">หัวใจของโค้ด กิจกรรม 1 และ 2: หัวโปรแกรม (ค่าเชื่อมต่อ 5 บรรทัด + PREFIX) และสั่งจอเฉพาะค่าที่เปลี่ยน</h2>
 <div class="cols">
 <div>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">SCENE_IP = <span class="hljs-string">&quot;&quot;</span>  <span class="hljs-comment"># ใส่ IP ของเครื่องที่รัน BENTO Scene</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">SCENE_IP = <span class="hljs-string">&quot;&quot;</span>  <span class="hljs-comment"># จับคู่กับ Scene แล้ว ว่างไว้ · ยังไม่จับคู่ วาง 5 บรรทัด</span>
 BROKER = SCENE_IP
 BROKER_PORT = <span class="hljs-number">1884</span>
 PLC_HOST = SCENE_IP
@@ -577,7 +577,8 @@ PREFIX = <span class="hljs-string">&quot;industry/&quot;</span>
 <span class="hljs-comment"># ===== ตั้งค่า =====</span>
 CLIENT = <span class="hljs-string">&quot;bento-industry-basic&quot;</span>  <span class="hljs-comment"># ชื่อบอร์ดบน broker (ห้ามซ้ำ)</span>
 </code></pre>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">show</span>(<span class="hljs-params">w, key, s</span>):  <span class="hljs-comment"># ข้อความ</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">show</span>(<span class="hljs-params">w, key, s, al=<span class="hljs-literal">False</span></span>):  <span class="hljs-comment"># ข้อความ (al = เตือนจริง: ไม่ปิดบัง)</span>
+    ...
     <span class="hljs-keyword">if</span> SHOWN.get(key) != s:
         SHOWN[key] = s
         w.text(s)
@@ -784,7 +785,7 @@ C <code>_BENTO_EDITS = {8: (&quot;Label&quot;, (21, 9, -1, -1), ...</code> → �
 <div>
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> แถบบนของ Studio กด <b>Emulator</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> กด <b>แทนที่ด้วย …</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าขึ้นหน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> กด <b>แทนที่ด้วย …</b> (ไม่ขึ้น ทำข้อถัดไป)</span></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบนของ Studio กด <b>×</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> ในโค้ด หาบรรทัด <code># &gt;&gt;&gt; HMI Studio: edits start</code></span></li>
 </ol>
@@ -896,7 +897,7 @@ C <code>_BENTO_EDITS = {8: (&quot;Label&quot;, (21, 9, -1, -1), ...</code> → �
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> ช่องใต้ <b>แสดงข้อความเป็น</b> พิมพ์ข้อความใหม่</span></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบนของ Studio กด <b>Emulator</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> กด <b>แทนที่ด้วย …</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าขึ้นหน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> กด <b>แทนที่ด้วย …</b> (ไม่ขึ้น ทำข้อถัดไป)</span></li>
 <li><span>ใน <b>BENTO IDE</b> แผง <b>BENTO Emulator</b> ของ Studio แตะปุ่มที่เพิ่ม</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ป้ายเปลี่ยนเป็นข้อความที่ตั้ง</div>

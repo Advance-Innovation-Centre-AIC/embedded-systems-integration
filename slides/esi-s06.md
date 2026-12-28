@@ -799,7 +799,7 @@ B `pct.text("%d %%" % V["level"])` → สั่งป้ายเฉพาะ�
 <div>
 
 ```python
-SCENE_IP = ""  # ใส่ IP ของเครื่องที่รัน BENTO Scene
+SCENE_IP = ""  # จับคู่กับ Scene แล้ว ว่างไว้ · ยังไม่จับคู่ วาง 5 บรรทัด
 BROKER = SCENE_IP
 BROKER_PORT = 1884
 PLC_HOST = SCENE_IP
@@ -811,7 +811,8 @@ CLIENT = "bento-industry-basic"  # ชื่อบอร์ดบน broker (ห
 ```
 
 ```python
-def show(w, key, s):  # ข้อความ
+def show(w, key, s, al=False):  # ข้อความ (al = เตือนจริง: ไม่ปิดบัง)
+    ...
     if SHOWN.get(key) != s:
         SHOWN[key] = s
         w.text(s)
@@ -1046,7 +1047,7 @@ C `_BENTO_EDITS = {8: ("Label", (21, 9, -1, -1), ...` → ตำแหน่ง 
 <div>
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> แถบบนของ Studio กด <b>Emulator</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> กด <b>แทนที่ด้วย …</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าขึ้นหน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> กด <b>แทนที่ด้วย …</b> (ไม่ขึ้น ทำข้อถัดไป)</span></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบนของ Studio กด <b>×</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> ในโค้ด หาบรรทัด <code># &gt;&gt;&gt; HMI Studio: edits start</code></span></li>
 </ol>
@@ -1168,7 +1169,7 @@ C `_BENTO_EDITS = {8: ("Label", (21, 9, -1, -1), ...` → ตำแหน่ง 
 <ol class="steps">
 <li><span>ใน <b>BENTO IDE</b> ช่องใต้ <b>แสดงข้อความเป็น</b> พิมพ์ข้อความใหม่</span></li>
 <li><span>ใน <b>BENTO IDE</b> แถบบนของ Studio กด <b>Emulator</b></span></li>
-<li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> กด <b>แทนที่ด้วย …</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> ถ้าขึ้นหน้าต่าง <b>ตัวแก้ไขมีโค้ดอยู่แล้ว</b> กด <b>แทนที่ด้วย …</b> (ไม่ขึ้น ทำข้อถัดไป)</span></li>
 <li><span>ใน <b>BENTO IDE</b> แผง <b>BENTO Emulator</b> ของ Studio แตะปุ่มที่เพิ่ม</span></li>
 </ol>
 <div class="see"><b>ควรเห็น</b> ป้ายเปลี่ยนเป็นข้อความที่ตั้ง</div>

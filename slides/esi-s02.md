@@ -976,7 +976,7 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 <li><span>ใน <b>BENTO IDE</b> หน้าต่าง <b>Upload Successful</b> กด <b>OK</b></span></li>
 <li><span>ที่<b>จอ</b> reTerminal หาป้าย <b>SIM</b> แล้วบอกเพื่อนข้าง ๆ ว่าแปลว่าอะไร</span></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> จอบ้านพักผู้สูงอายุ 20 เตียง บน Emulator คำว่า SIM ขึ้น 3 จุด (การ์ดโมเดล บรรทัดล่างซ้าย บรรทัดอุปกรณ์ล่างขวา) บน reTerminal ป้าย <b>SIM  จับคู่ BENTO IDE ใน Scene</b> อยู่มุมล่างซ้าย IDE ขึ้น <b>Upload Successful</b> และ <code>Checking the pictures on the board...</code></div>
+<div class="see"><b>ควรเห็น</b> จอบ้านพักผู้สูงอายุ 20 เตียง บน Emulator คำว่า SIM ขึ้นหลายจุด เช่น มุมล่างซ้าย และการ์ดโมเดล บน reTerminal ป้าย <b>SIM  จับคู่ BENTO IDE ใน Scene</b> อยู่มุมล่างซ้าย IDE ขึ้น <b>Upload Successful</b> และ <code>Checking the pictures on the board...</code></div>
 </div>
 </div>
 
@@ -1375,9 +1375,9 @@ B `val_l.text(str(p) + "%")` → เลขเปอร์เซ็นต์ก�
 
 <!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
 
-<div class="tip" style="font-size:.62em"><b>ไม่มีบอร์ด (ทำที่บ้าน):</b> กด <b>Run on Emulator</b> แล้วหาคำว่า <b>SIM</b> 3 จุดบนจอ Emulator ไม่ต้องใช้แผง <b>HW</b> ทั้ง 8 แถวขึ้น SIM เหมือนกัน</div>
+<div class="tip" style="font-size:.62em"><b>ไม่มีบอร์ด (ทำที่บ้าน):</b> กด <b>Run on Emulator</b> แล้วหาคำว่า <b>SIM</b> บนจอ Emulator มีหลายจุด เช่น มุมล่างซ้าย (ไม่ต้องใช้แผง <b>HW</b>) · ทุกแถวที่ชื่อลงท้าย <code>-scene-basic</code> ขึ้น SIM เหมือนกัน ส่วนบ่อปลา <code>hmi-farm-fish-pond</code> ขึ้นคำว่า <b>จำลอง</b> แทน</div>
 
-<div class="tip" style="font-size:.66em"><b>8 แถวของคอร์ส</b> <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a> (Modbus สำหรับ reTerminal ค้นจาก Eva ไม่เจอ ให้เปิดด้วยลิงก์) <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank">hmi-farm-fish-pond</a> (ไม่มี <code>CLIENT</code>) <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-building-scene-basic" target="_blank">hmi-building-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank">hmi-energy-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic" target="_blank">hmi-city-ops-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank">hmi-pos-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank">hmi-logistics-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank">hmi-security-scene-basic</a></div>
+<div class="tip" style="font-size:.66em"><b>8 แถวของคอร์ส</b> <a href="https://ide.bentoedge.com/?example=hmi-industry-scene-basic" target="_blank">hmi-industry-scene-basic</a> (มี Modbus) <a href="https://ide.bentoedge.com/?example=hmi-farm-fish-pond" target="_blank">hmi-farm-fish-pond</a> (ไม่มี <code>CLIENT</code>) <a href="https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic" target="_blank">hmi-elder-care-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-building-scene-basic" target="_blank">hmi-building-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-energy-scene-basic" target="_blank">hmi-energy-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic" target="_blank">hmi-city-ops-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-pos-scene-basic" target="_blank">hmi-pos-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-logistics-scene-basic" target="_blank">hmi-logistics-scene-basic</a> <a href="https://ide.bentoedge.com/?example=hmi-security-scene-basic" target="_blank">hmi-security-scene-basic</a></div>
 
 <div class="play">
 <div>

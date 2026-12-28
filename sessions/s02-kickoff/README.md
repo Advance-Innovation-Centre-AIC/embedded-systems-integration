@@ -309,7 +309,7 @@
 ### กิจกรรม 3 จอบ้านพักผู้สูงอายุ: จับคู่ reTerminal กับ BENTO IDE
 - **ตัวอย่าง:** [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic)
 - **เป้า:** เห็นจอของตัวอย่างและป้าย SIM บน reTerminal รู้ว่าใช้ BENTO IDE ตัวเดิม ต่างแค่การ์ดบอร์ดกับขั้นจับคู่ด้วย PIN
-- **บอร์ดมีปัญหา:** เปิดตัวอย่างด้วย **Open in Python** กด **Run on Emulator** หาคำว่า **SIM** 3 จุดบนจอ (การ์ดโมเดล บรรทัดล่างซ้าย บรรทัดอุปกรณ์ล่างขวา)
+- **บอร์ดมีปัญหา:** เปิดตัวอย่างด้วย **Open in Python** กด **Run on Emulator** หาคำว่า **SIM** บนจอ มีหลายจุด เช่น มุมล่างซ้าย และการ์ดโมเดล
 - **ทางหลัก reTerminal:**
 
 1. ใน **BENTO IDE** กด **Welcome** ที่แถบบน
@@ -349,7 +349,7 @@
 
 <img src="../../slides/img/steps9/s02/rt-sim.webp" alt="เลข 1 หน้าต่าง Upload Successful เลข 2 ป้าย SIM บนจอ reTerminal" width="720">
 
-**ควรเห็น** จอบ้านพักผู้สูงอายุ 20 เตียง บน Emulator คำว่า SIM ขึ้น 3 จุด (การ์ดโมเดล บรรทัดล่างซ้าย บรรทัดอุปกรณ์ล่างขวา) บน reTerminal ป้าย **SIM  จับคู่ BENTO IDE ใน Scene** อยู่มุมล่างซ้าย IDE ขึ้น **Upload Successful** และ `Checking the pictures on the board...`
+**ควรเห็น** จอบ้านพักผู้สูงอายุ 20 เตียง บน Emulator คำว่า SIM ขึ้นหลายจุด เช่น มุมล่างซ้าย และการ์ดโมเดล บน reTerminal ป้าย **SIM  จับคู่ BENTO IDE ใน Scene** อยู่มุมล่างซ้าย IDE ขึ้น **Upload Successful** และ `Checking the pictures on the board...`
 
 **ถ้าไม่เห็นแบบนี้:** **SIM** ถูกแล้วสำหรับวันนี้ ยังไม่ได้ต่อ Scene จอใช้ค่าจำลอง · บอร์ดมีปัญหา: **Run on Emulator**
 
@@ -593,7 +593,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
   - **ผ่านเมื่อ:** ทำนายค่าปิดหลังแก้ `HI` แล้วผลตรงกับที่ทำนาย
 - **เพิ่มเติม 7 Smart HMI ตัวแรกของแถวที่ฉันสนใจ (โหมด SIM):** เลือก 1 แถวจากตารางใต้ขั้นตอนนี้
 
-**ไม่มีบอร์ด (ทำที่บ้าน):** กด **Run on Emulator** แล้วหาคำว่า **SIM** 3 จุดบนจอ Emulator ไม่ต้องใช้แผง **HW** ทั้ง 8 แถวขึ้น SIM เหมือนกัน <!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
+**ไม่มีบอร์ด (ทำที่บ้าน):** กด **Run on Emulator** แล้วหาคำว่า **SIM** บนจอ Emulator มีหลายจุด เช่น มุมล่างซ้าย (ไม่ต้องใช้แผง **HW**) · ทุกแถวที่ชื่อลงท้าย `-scene-basic` ขึ้น SIM เหมือนกัน ส่วนบ่อปลา `hmi-farm-fish-pond` ขึ้นคำว่า **จำลอง** แทน <!-- emu-ok: ทางทำที่บ้านเมื่อไม่มีบอร์ด -->
 
 1. ใน **BENTO IDE** กด **Examples** ที่แถวปุ่มที่สอง (แท็บเดิมที่ต่อบอร์ดอยู่)
 2. ใน **BENTO IDE** ช่อง **Search examples...** พิมพ์ชื่อแถวที่สนใจ เช่น `บ้านพักผู้สูงอายุ`
@@ -631,7 +631,7 @@ Scene ที่ตั้งรหัสลับแล้วรับเฉพ�
 
   | สายงาน | id ใน Explorer |
   |---|---|
-  | โรงงานและเครื่องจักร | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) (ตัวอย่าง Modbus สำหรับ reTerminal ค้นจากบอร์ด Eva ไม่เจอ ให้เปิดด้วยลิงก์นี้) |
+  | โรงงานและเครื่องจักร | [`hmi-industry-scene-basic`](https://ide.bentoedge.com/?example=hmi-industry-scene-basic) (มี Modbus) |
   | ฟาร์มและบ่อปลา | [`hmi-farm-fish-pond`](https://ide.bentoedge.com/?example=hmi-farm-fish-pond) (แถวนี้ไม่มี `CLIENT` ให้แก้เกณฑ์ออกซิเจน `LO` `HI` ได้) |
   | ผู้สูงอายุและสุขภาพ | [`hmi-elder-care-scene-basic`](https://ide.bentoedge.com/?example=hmi-elder-care-scene-basic) |
   | อาคาร, พลังงาน และเมือง | [`hmi-building-scene-basic`](https://ide.bentoedge.com/?example=hmi-building-scene-basic), [`hmi-energy-scene-basic`](https://ide.bentoedge.com/?example=hmi-energy-scene-basic), [`hmi-city-ops-scene-basic`](https://ide.bentoedge.com/?example=hmi-city-ops-scene-basic) |
