@@ -91,12 +91,12 @@ G = 9.80665
 READ_HEADER = False         # True = อ่านขา header P13.x ด้วย (ดูคำเตือนบนหัวไฟล์) ; ค่าเริ่มต้น False = ไม่แตะขา ไม่มีแถว P13 บนจอ
 # header.gpio_in(0..5) = P13.0 P13.3 P13.4 P13.5 P13.6 P13.7 (ดู mod_qwa309_header.c)
 HDR_KEYS = ("p13_0", "p13_3", "p13_4", "p13_5", "p13_6", "p13_7")
-# แม่เหล็ก: เฟิร์มแวร์หาร raw ด้วย 14.55 (XY) และ 9.0 (Z) อย่างเดียว ส่วนสูตรของ Bosch
+# แม่เหล็ก: เฟิร์มแวร์เก่าหาร raw ด้วย 14.55 (XY) และ 9.0 (Z) อย่างเดียว ส่วนสูตรของ Bosch
 # (BMM350_SensorAPI update_default_coefiecents) = 1e6/2^20 / (sens*INA*ADC*LUT) :
-#   XY 0.0070700 uT/LSB, Z 0.0071750 uT/LSB  -> ตัวคูณแก้เมื่อเทียบกับของเฟิร์มแวร์
+#   XY 0.0070700 uT/LSB, Z 0.0071750 uT/LSB  -> ตัวคูณแก้ของเฟิร์มแวร์เก่า
 MAG_FIX_XY = 0.10287        # = 0.0070700 * 14.55
 MAG_FIX_Z = 0.06457         # = 0.0071750 * 9.0
-MAG_FW_FIXED = False        # เปลี่ยนเป็น True เมื่อเฟิร์มแวร์แก้ตัวคูณแล้ว (กันแก้ซ้ำ)
+mag_old = None              # เฟิร์มแวร์เก่าไหม: ยังไม่รู้ ดูตอนอ่านค่าได้ครั้งแรก
 MAG_BASE_N = 3              # เฉลี่ย 3 ค่าแรกเป็นค่าตอนเริ่มโปรแกรม
 CAL_SPAN_UT = 50.0          # เข็มทิศพร้อมเมื่อช่วงกว้างของ X และ Y (min..max) ทั้งคู่ >= นี้ (uT) สนามแนวนอนไทย ~40 uT
 
@@ -258,12 +258,33 @@ except Exception:
     pass
 
 
+def mag_is_old():
+    # เฟิร์มแวร์เก่า: ค่า = จำนวนนับ / 14.55 (แกน Z / 9.0) คูณกลับได้จำนวนเต็ม
+    # เฟิร์มแวร์ใหม่: ค่าเป็น uT จริง คูณกลับแล้วมีเศษ
+    for _ in range(4):
+        x, y, z = sensors.bmm350.magnetic()
+        for n in (x * 14.55, y * 14.55, z * 9.0):
+            if abs(n - round(n)) > 0.1:
+                return False
+        time.sleep_ms(50)
+    return True
+
+
+def mag_middle():
+    # เฟิร์มแวร์เก่าอ่านได้ค่าผิดเป็นบางครั้ง อ่านสามครั้งติดกันแล้วใช้ค่ากลาง
+    # ของแต่ละแกน ค่าผิดค่าเดียวจึงไม่มีผล
+    reads = [sensors.bmm350.magnetic() for _ in range(3)]
+    return [sorted(axis)[1] for axis in zip(*reads)]
+
+
 def read_mag():
     """magnetic(): mag = |B - B ตอนเริ่ม| (uT) และ min/max ของ X, Y สำหรับด่านเข็มทิศ"""
-    global mag_base, cal_pct
+    global mag_base, cal_pct, mag_old
     try:
-        mx, my, mz = sensors.bmm350.magnetic()
-        if not MAG_FW_FIXED:                                    # แก้ตัวคูณเป็น uT ตามสูตร Bosch
+        if mag_old is None:
+            mag_old = mag_is_old()
+        mx, my, mz = mag_middle()
+        if mag_old:                                             # แก้ตัวคูณเป็น uT ตามสูตร Bosch
             mx, my, mz = mx * MAG_FIX_XY, my * MAG_FIX_XY, mz * MAG_FIX_Z
         for a, val in ((0, mx), (1, my)):
             if val < mag_min[a]:
@@ -272,7 +293,7 @@ def read_mag():
                 mag_max[a] = val
         span = min(mag_max[0] - mag_min[0], mag_max[1] - mag_min[1])
         cal_pct = int(clamp(span * 100 / CAL_SPAN_UT, 0, 100))
-        # ยังไม่มี offset จาก OTP: ค่าเต็มไม่ใช่สนามโลก จึงส่ง "ขนาดที่เปลี่ยนจากตอนเริ่ม" (uT)
+        # เฟิร์มแวร์เก่าไม่ได้หักค่าเยื้องของชิป: ค่าเต็มไม่ใช่สนามโลก จึงส่ง "ขนาดที่เปลี่ยนจากตอนเริ่ม" (uT)
         if mag_base is None:
             mag_first.append((mx, my, mz))
             if len(mag_first) >= MAG_BASE_N:
@@ -321,7 +342,7 @@ def read_imu():
     try:
         h = sensors.bmm350.heading()            # 0 = เหนือ ; เรียกซ้ำ = ตัวอย่างสอบเทียบ
         CAL_OK = bool(sensors.bmm350.cal_status()["valid"])
-        # ส่ง heading เฉพาะเมื่อสอบเทียบแล้ว: เฟิร์มแวร์ valid (เกณฑ์ ~1.5 uT ต่ำเกิน) และ
+        # ส่ง heading เฉพาะเมื่อสอบเทียบแล้ว: เฟิร์มแวร์บอก valid (รุ่นเก่าบอกเร็วเกิน ที่ ~1.5 uT) และ
         # โปรแกรมเห็นช่วงกว้าง X, Y >= CAL_SPAN_UT ทั้งคู่ (หมุนครบรอบจริง) ก่อนนั้นค่ามีอคติ
         V["heading"] = int(round(h)) % 360 if (CAL_OK and cal_pct >= 100) else None
         n += 1
