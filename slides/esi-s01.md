@@ -159,6 +159,9 @@ section.sec > header a, section.cover > header a { color:#0b1f3a !important; }
 
 Embedded Systems Integration · คาบ 1 · สัปดาห์แรก · 3 ชั่วโมง · Scene + BENTO Emulator แล้วปิดท้ายด้วย Eva Kit
 
+<p style="font-size:.7em">เปิด BENTO IDE ครั้งแรก เบราว์เซอร์ภาษาไทยเห็นชื่อปุ่มส่วนใหญ่เป็นไทย เบราว์เซอร์ภาษาอื่นเห็นเป็นอังกฤษ เปลี่ยนได้ที่ปุ่ม <b>Help</b> แล้วกด <b>TH</b> หรือ <b>EN</b> หน้าต่างที่เปิดอยู่ให้ปิดแล้วเปิดใหม่</p>
+
+
 ---
 
 ## วันนี้เราจะได้อะไร
