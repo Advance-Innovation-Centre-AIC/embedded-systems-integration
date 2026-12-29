@@ -12,4 +12,4 @@
 
 **Source and licence:** Speech Commands Data Set v0.02 by Pete Warden, Google, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). These sound files keep that licence, not the licence of the rest of this course. README.txt in the zip lists our changes and the source of every file.
 
-sha256: `b86098734a7e6b9805a328b61a1cff5bc11ad953ac4c108d54767154218428e2`
+sha256: `0fac4e94068f2c15a9b050491c3974073bdf1e38f61b4285cb9f4bbaf628b79b`
