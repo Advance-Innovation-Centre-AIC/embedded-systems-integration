@@ -520,20 +520,16 @@ A `gpio.button(0)` → ปุ่ม <b>USER BTN 1</b> ในแผง HW บา�
 
 ## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene ง: บอร์ดใส่รหัส (ต่อ 2)
 
-<pre style="font-size:1.05em;line-height:1.45;margin:.25em 0;padding:.45em .9em"><code>mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")</code></pre>
-<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:.15em 0;align-items:start">
-<figure style="margin:0;text-align:center"><img src="img/steps9/pair/a-code.webp" alt="A รหัส 9 ตัวในกล่อง จับคู่บอร์ด ของ Scene ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>A</b> = รหัส 9 ตัวนี้ → ใส่แทน <b>รหัสจากข้อ 17</b> (พิมพ์เอง)</figcaption></figure>
-<figure style="margin:0;text-align:center"><img src="img/steps9/pair/b-ip.webp" alt="B ช่อง IP เครื่องนี้ ในแผง ต่อบอร์ด ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>B</b> = ใส่แทน <b>IP เครื่อง Scene</b></figcaption></figure>
-</div>
+<pre style="font-size:1.05em;line-height:1.45;margin:.25em 0;padding:.45em .9em"><code>import mqtt; mqtt.pair("รหัสจาก Scene", "IP เครื่อง Scene", timeout_ms=120000)</code></pre>
 
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
 <div class="shot"><img src="img/steps/s10/rb-28.webp" alt="เลข 28 ช่องพิมพ์คำสั่ง mqtt.pair ปิดรหัสและ IP" style="max-height:100px"></div>
-<ol class="steps" style="counter-reset:st 27"><li><span>ใน <b>BENTO IDE</b> ช่องเดิม พิมพ์บรรทัดในกล่องโค้ด แล้ว Enter</span></li></ol>
+<ol class="steps" style="counter-reset:st 27"><li><span>ใน <b>BENTO Scene</b> กล่องรหัส กดปุ่ม <b>คัดลอกบรรทัด</b> (ได้ 2 บรรทัด) แล้วใน <b>BENTO IDE</b> ช่องเดิม วาง กด Home (Mac: ⌘+←) ถ้าเห็น <code>import mqtt mqtt.pair</code> ติดกัน พิมพ์ <code>;</code> หลัง <code>import mqtt</code> แล้ว Enter</span></li></ol>
 </div>
 <div>
 <div class="shot"><img src="img/steps/s10/rb-pair-result.webp" alt="TERMINAL ขึ้น PAIR paired as bento-eva-board ปิด IP และรหัส" style="max-height:100px"></div>
-<div class="see" style="font-size:.66em"><b>ควรเห็น</b> Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม ภายใน 2 นาที หลังข้อ 29 TERMINAL ขึ้น <code>[PAIR] paired as 'bento-eva-board'</code></div>
+<div class="see" style="font-size:.66em"><b>ควรเห็น</b> Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม กด <b>รับบอร์ดนี้</b> ภายใน 90 วินาที TERMINAL ขึ้น <code>[PAIR] paired as 'bento-eva-board'</code></div>
 </div>
 </div>
 <div class="ifnot" style="font-size:.64em"><b>ถ้าเห็นแบบนี้:</b> ถ้า TERMINAL ขึ้น <code>[REPL→Emulator] ไม่ได้เชื่อมต่อบอร์ด</code> หรือ <code>no attribute 'pair'</code> = ยังไม่ได้ต่อบอร์ด ทำข้อ 24–26 (Connect → KitProg3) จนเห็น <code>Connected to PSoC Edge E84</code> แล้วทำข้อ 27–28 ใหม่ เกิน 10 นาทีแล้ว ให้สร้างรหัสใหม่ใน Scene ก่อน · <b>เช็กก่อนต่อ:</b> จอบอร์ด › BENTO Playground ยังมีโปรแกรมเก่า? ลบก่อน (ถังขยะ › Tap again) · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b></div>
@@ -708,15 +704,11 @@ A `gpio.button(0)` → ปุ่ม <b>USER BTN 1</b> ในแผง HW บา�
 
 ## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 3)
 
-<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 4"><li><span>ใน <b>BENTO IDE</b> ช่องโค้ด พิมพ์ 2 บรรทัดในกล่องโค้ดทับ</span></li></ol></div>
+<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 4"><li><span>ใน <b>BENTO Scene</b> กล่องรหัส กดปุ่ม <b>คัดลอกบรรทัด</b> (ได้ 2 บรรทัด) แล้วใน <b>BENTO IDE</b> ช่องโค้ด วางทับ เติม <code>print(</code> หน้า <code>mqtt.pair</code> และ <code>)</code> ท้ายบรรทัด</span></li></ol></div>
 <pre style="font-size:1.05em;line-height:1.5;margin:.25em 0;padding:.5em .9em"><code>import mqtt
-print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))</code></pre>
-<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:.15em 0;align-items:start">
-<figure style="margin:0;text-align:center"><img src="img/steps9/pair/a-code.webp" alt="A รหัส 9 ตัวในกล่อง จับคู่บอร์ด ของ Scene ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>A</b> = รหัส 9 ตัวนี้ → ใส่แทน <b>รหัสจากข้อ 17</b> (พิมพ์เอง)</figcaption></figure>
-<figure style="margin:0;text-align:center"><img src="img/steps9/pair/b-ip.webp" alt="B ช่อง IP เครื่องนี้ ในแผง ต่อบอร์ด ปิดทึบ" style="max-height:118px"><figcaption style="font-size:.6em"><b>B</b> = ใส่แทน <b>IP เครื่อง Scene</b></figcaption></figure>
-</div>
+print(mqtt.pair("&lt;รหัสจาก Scene&gt;", "&lt;IP&gt;", timeout_ms=120000))</code></pre>
 <div class="shot"><img src="img/steps9/s02/rtn-05.webp" alt="เลข 5 ภาพจุดที่ทำในข้อ 5" style="max-height:100px"></div>
-<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> ช่องโค้ดเหลือ 2 บรรทัด มีรหัสและ IP ของคุณแทนข้อความไทย</div></div>
+<div class="play" style="display:block"><div class="see" style="font-size:.66em"><b>ควรเห็น</b> ช่องโค้ดเหลือ 2 บรรทัด มีรหัสและ IP จาก Scene อยู่ใน <code>print(…)</code></div></div>
 <div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---
@@ -773,7 +765,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 ## กิจกรรม 0 ต่อบอร์ดจริงเข้า Scene: reTerminal (ต่อ 7)
 
 <div class="shot"><img src="img/steps9/s02/rtn-12.webp" alt="เลข 12 ภาพจุดที่ทำในข้อ 12" style="max-height:300px"></div>
-<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 11"><li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับบอร์ดนี้</b> ภายใน 2 นาทีหลังข้อ 11</span></li></ol></div>
+<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 11"><li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับบอร์ดนี้</b> ภายใน 90 วินาที</span></li></ol></div>
 <div class="credit">ภาพจากการลองจริงบน reTerminal กับ BENTO IDE และ BENTO Scene 0.7.4 กล่องดำ = ข้อมูลที่ปิดไว้</div>
 
 ---

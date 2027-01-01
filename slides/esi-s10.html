@@ -1733,19 +1733,15 @@ listen()                         <span class="hljs-comment"># 568 ข้อ 4 �
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="107" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s10)" data-theme="default" lang="C" data-marpit-pagination="107" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s10);--theme:default;" data-marpit-pagination-total="128" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header>ชุดเก่า ไม่ใช้อ้างอิง · <a href="v2-s10.html">สไลด์ชุดปัจจุบัน</a> · <a href="../index.html#s10">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2-scene-%E0%B8%87-%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B9%83%E0%B8%AA%E0%B9%88%E0%B8%A3%E0%B8%AB%E0%B8%B1%E0%B8%AA-%E0%B8%95%E0%B9%88%E0%B8%AD-2">ต่อบอร์ดจริงเข้า Scene ง: บอร์ดใส่รหัส (ต่อ 2)</h2>
-<pre style="font-size:1.05em;line-height:1.45;margin:.25em 0;padding:.45em .9em"><code>mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")</code></pre>
-<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:.15em 0;align-items:start">
-<figure style="margin:0;text-align:center"><img src="img/steps9/pair/a-code.webp" alt="A รหัส 9 ตัวในกล่อง จับคู่บอร์ด ของ Scene ปิดทึบ" style="max-height:118px" /><figcaption style="font-size:.6em"><b>A</b> = รหัส 9 ตัวนี้ → ใส่แทน <b>รหัสจากข้อ 17</b> (พิมพ์เอง)</figcaption></figure>
-<figure style="margin:0;text-align:center"><img src="img/steps9/pair/b-ip.webp" alt="B ช่อง IP เครื่องนี้ ในแผง ต่อบอร์ด ปิดทึบ" style="max-height:118px" /><figcaption style="font-size:.6em"><b>B</b> = ใส่แทน <b>IP เครื่อง Scene</b></figcaption></figure>
-</div>
+<pre style="font-size:1.05em;line-height:1.45;margin:.25em 0;padding:.45em .9em"><code>import mqtt; mqtt.pair("รหัสจาก Scene", "IP เครื่อง Scene", timeout_ms=120000)</code></pre>
 <div class="play" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
 <div>
 <div class="shot"><img src="img/steps/s10/rb-28.webp" alt="เลข 28 ช่องพิมพ์คำสั่ง mqtt.pair ปิดรหัสและ IP" style="max-height:100px" /></div>
-<ol class="steps" style="counter-reset:st 27"><li><span>ใน <b>BENTO IDE</b> ช่องเดิม พิมพ์บรรทัดในกล่องโค้ด แล้ว Enter</span></li></ol>
+<ol class="steps" style="counter-reset:st 27"><li><span>ใน <b>BENTO Scene</b> กล่องรหัส กดปุ่ม <b>คัดลอกบรรทัด</b> (ได้ 2 บรรทัด) แล้วใน <b>BENTO IDE</b> ช่องเดิม วาง กด Home (Mac: ⌘+←) ถ้าเห็น <code>import mqtt mqtt.pair</code> ติดกัน พิมพ์ <code>;</code> หลัง <code>import mqtt</code> แล้ว Enter</span></li></ol>
 </div>
 <div>
 <div class="shot"><img src="img/steps/s10/rb-pair-result.webp" alt="TERMINAL ขึ้น PAIR paired as bento-eva-board ปิด IP และรหัส" style="max-height:100px" /></div>
-<div class="see" style="font-size:.66em"><b>ควรเห็น</b> Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม ภายใน 2 นาที หลังข้อ 29 TERMINAL ขึ้น <code>[PAIR] paired as 'bento-eva-board'</code></div>
+<div class="see" style="font-size:.66em"><b>ควรเห็น</b> Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม กด <b>รับบอร์ดนี้</b> ภายใน 90 วินาที TERMINAL ขึ้น <code>[PAIR] paired as 'bento-eva-board'</code></div>
 </div>
 </div>
 <div class="ifnot" style="font-size:.64em"><b>ถ้าเห็นแบบนี้:</b> ถ้า TERMINAL ขึ้น <code>[REPL→Emulator] ไม่ได้เชื่อมต่อบอร์ด</code> หรือ <code>no attribute 'pair'</code> = ยังไม่ได้ต่อบอร์ด ทำข้อ 24–26 (Connect → KitProg3) จนเห็น <code>Connected to PSoC Edge E84</code> แล้วทำข้อ 27–28 ใหม่ เกิน 10 นาทีแล้ว ให้สร้างรหัสใหม่ใน Scene ก่อน · <b>เช็กก่อนต่อ:</b> จอบอร์ด › BENTO Playground ยังมีโปรแกรมเก่า? ลบก่อน (ถังขยะ › Tap again) · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b></div>
@@ -1889,15 +1885,11 @@ listen()                         <span class="hljs-comment"># 568 ข้อ 4 �
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="116" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s10)" data-theme="default" lang="C" data-marpit-pagination="116" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s10);--theme:default;" data-marpit-pagination-total="128" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
 <header>ชุดเก่า ไม่ใช้อ้างอิง · <a href="v2-s10.html">สไลด์ชุดปัจจุบัน</a> · <a href="../index.html#s10">หน้าหลักคอร์ส</a></header>
 <h2 id="%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2-scene-%E0%B8%89-reterminal-%E0%B8%88%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%81%E0%B8%81%E0%B8%A3%E0%B8%A1-2-%E0%B8%9A%E0%B8%A3%E0%B8%A3%E0%B8%97%E0%B8%B1%E0%B8%94-%E0%B8%95%E0%B9%88%E0%B8%AD-2">ต่อบอร์ดจริงเข้า Scene ฉ: reTerminal จับคู่ด้วยโปรแกรม 2 บรรทัด (ต่อ 2)</h2>
-<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 42"><li><span>ใน <b>BENTO IDE</b> ช่องโค้ด พิมพ์ 2 บรรทัดในกล่องโค้ดทับ</span></li></ol></div>
+<div class="play" style="display:block"><ol class="steps" style="counter-reset:st 42"><li><span>ใน <b>BENTO Scene</b> กล่องรหัส กดปุ่ม <b>คัดลอกบรรทัด</b> (ได้ 2 บรรทัด) แล้วใน <b>BENTO IDE</b> ช่องโค้ด วางทับ เติม <code>print(</code> หน้า <code>mqtt.pair</code> และ <code>)</code> ท้ายบรรทัด</span></li></ol></div>
 <pre style="font-size:1.05em;line-height:1.5;margin:.25em 0;padding:.5em .9em"><code>import mqtt
-print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))</code></pre>
-<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:.15em 0;align-items:start">
-<figure style="margin:0;text-align:center"><img src="img/steps9/pair/a-code.webp" alt="A รหัส 9 ตัวในกล่อง จับคู่บอร์ด ของ Scene ปิดทึบ" style="max-height:118px" /><figcaption style="font-size:.6em"><b>A</b> = รหัส 9 ตัวนี้ → ใส่แทน <b>รหัสจากข้อ 17</b> (พิมพ์เอง)</figcaption></figure>
-<figure style="margin:0;text-align:center"><img src="img/steps9/pair/b-ip.webp" alt="B ช่อง IP เครื่องนี้ ในแผง ต่อบอร์ด ปิดทึบ" style="max-height:118px" /><figcaption style="font-size:.6em"><b>B</b> = ใส่แทน <b>IP เครื่อง Scene</b></figcaption></figure>
-</div>
+print(mqtt.pair("&lt;รหัสจาก Scene&gt;", "&lt;IP&gt;", timeout_ms=120000))</code></pre>
 <div class="shot"><img src="img/steps/s10/st-rt_two-43.webp" alt="ช่องโค้ดหลังพิมพ์ 2 บรรทัด import mqtt และ print mqtt.pair เลข 43" style="max-height:100px" /></div>
-<div class="see"><b>ควรเห็น</b> ช่องโค้ดเหลือ 2 บรรทัด มีรหัสและ IP ของคุณแทนข้อความไทย</div>
+<div class="see"><b>ควรเห็น</b> ช่องโค้ดเหลือ 2 บรรทัด มีรหัสและ IP จาก Scene อยู่ใน <code>print(…)</code></div>
 <div class="credit">ภาพจาก BENTO IDE</div>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="117" data-marpit-scope-1FU2bXNs="" data-paginate="true" data-header="[หน้าหลักคอร์ส](../index.html#s10)" data-theme="default" lang="C" data-marpit-pagination="117" style="--paginate:true;--header:[หน้าหลักคอร์ส](../index.html#s10);--theme:default;" data-marpit-pagination-total="128" data-transition-back="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}" data-transition="{&quot;name&quot;:&quot;fade&quot;,&quot;builtinFallback&quot;:true}">
@@ -1908,10 +1900,10 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 <ol class="steps" style="counter-reset:st 43">
 <li><span>ใน <b>BENTO IDE</b> แถบเครื่องมือ กด <b>Program to Device</b></span><img src="img/steps/s10/st-rt_ptd-44.webp" alt="ปุ่ม Program to Device เลข 44" /></li>
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b> (ครั้งแรก IDE ถาม PIN ก่อน: หน้า "กิจกรรม 1 ขั้น 1 บนเครื่องจริง" ข้อ 11–16)</span><img src="img/steps/s10/st-upok-45.webp" alt="ปุ่ม OK ของ Upload Successful เลข 45" style="max-height:140px" /></li>
-<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับบอร์ดนี้</b> ภายใน 2 นาทีหลังข้อ 44</span><img src="img/steps/s10/st-sc_accept-46.webp" alt="ปุ่ม รับบอร์ดนี้ เลข 46" /></li>
+<li><span>ใน <b>BENTO Scene</b> กล่อง <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ <code>bento-rt-board</code> กด <b>รับบอร์ดนี้</b> ภายใน 90 วินาที</span><img src="img/steps/s10/st-sc_accept-46.webp" alt="ปุ่ม รับบอร์ดนี้ เลข 46" /></li>
 <li><span>ใน <b>BENTO Scene</b> กล่องรหัส กด <b>เสร็จ</b></span><img src="img/steps/s10/st-sc_done-47.webp" alt="ปุ่ม เสร็จ เลข 47" /></li>
 </ol>
-<div class="see"><b>ควรเห็น</b> TERMINAL ขึ้นบรรทัดที่มี <code>device_id</code> และ Scene ขึ้น <b>บอร์ดขอเข้าร่วม</b> → กด <b>รับบอร์ดนี้</b> ภายใน 2 นาที</div>
+<div class="see"><b>ควรเห็น</b> TERMINAL ขึ้นบรรทัดที่มี <code>device_id</code> และ Scene ขึ้น <b>บอร์ดขอเข้าร่วม</b> → กด <b>รับบอร์ดนี้</b> ภายใน 90 วินาที</div>
 </div>
 <div class="credit">ภาพจาก BENTO IDE, BENTO Scene · ภาพจากการลองบน Eva Kit ของเราขึ้นชื่อ bento-rt-board · ภาพจากการลองบน Eva Kit · การ์ดรับบอร์ดถ่ายจาก BENTO Scene 0.9.4 กับบอร์ดจำลอง</div>
 </section>

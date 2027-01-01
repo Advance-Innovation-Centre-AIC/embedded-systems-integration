@@ -1134,13 +1134,13 @@ C `VALUE_KEY: "level"` → ถ้าสะกดต่างจากฝั่�
 
 ## กิจกรรม 2 ต่อ Eva Kit เข้า Scene (3/4): ให้บอร์ดใส่รหัส
 
-<div class="lead2">ไม่เห็น <code>&gt;&gt;&gt;</code> ในช่องล่าง: กด <b>Stop</b> ก่อน · แผ่นจับคู่บอกพอร์ตอื่น: ใส่เป็นค่าตัวที่สาม</div>
+<div class="lead2">ไม่เห็น <code>&gt;&gt;&gt;</code> ในช่องล่าง: กด <b>Stop</b> ก่อน · Scene ใส่พอร์ตมาให้ในบรรทัดแล้ว</div>
 
 <div class="play sg ">
 <ol class="steps" style="counter-reset:st 25">
 <li><span><span class="t">สลับไปที่ <b>BENTO IDE</b></span><img src="img/steps/s12/click/a2d-26.webp" alt="เลข 26 หน้าต่าง BENTO IDE"></span></li>
 <li><span><span class="t"><b class="app">BENTO IDE</b> ช่องล่างสุดของ <b>TERMINAL</b> พิมพ์ <code>import mqtt</code> กด <b>Enter</b></span><img src="img/steps/s12/click/a2d-27.webp" alt="เลข 27 ช่องพิมพ์ของ TERMINAL พิมพ์ import mqtt"></span></li>
-<li><span><span class="t"><b class="app">BENTO IDE</b> ช่องเดิม พิมพ์ <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP ของ Scene&gt;")</code> กด <b>Enter</b></span><img src="img/steps/s12/click/a2d-28.webp" alt="เลข 28 คำสั่ง mqtt.pair ในช่อง TERMINAL รหัสและ IP ปิดทึบ"></span></li>
+<li><span><span class="t"><b class="app">BENTO IDE</b> ช่องเดิม วางบรรทัดจาก Scene (ปุ่ม <b>คัดลอกบรรทัด</b>) กด Home (Mac: ⌘+←) ถ้าเห็น <code>import mqtt mqtt.pair</code> ติดกัน พิมพ์ <code>;</code> หลัง <code>import mqtt</code> แล้วกด <b>Enter</b></span><img src="img/steps/s12/click/a2d-28.webp" alt="เลข 28 คำสั่ง mqtt.pair ในช่อง TERMINAL รหัสและ IP ปิดทึบ"></span></li>
 </ol>
 </div>
 

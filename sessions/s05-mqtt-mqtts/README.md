@@ -869,12 +869,12 @@ topic คือ `TOPIC_ECHO` บรรทัด 33 เป็น `bento/<ชื�
 
 8) IDE: (ต่อ Eva Kit อยู่) ถ้ายังไม่เห็นแถบ TERMINAL ด้านล่าง กดปุ่ม **Terminal**
 9) TERMINAL: พิมพ์ `import mqtt` แล้วกด Enter
-10) TERMINAL: พิมพ์บรรทัดล่างนี้ ใส่รหัสและ IP จากแผ่นรหัส แล้วกด Enter
+10) Scene: กดปุ่ม **คัดลอกบรรทัด** (ได้ 2 บรรทัด) › TERMINAL: วาง กด Home (Mac: ⌘+←) ถ้าเห็น `import mqtt mqtt.pair` ติดกัน พิมพ์ `;` หลัง `import mqtt` แล้วกด Enter ให้เหมือนบรรทัดล่างนี้
     ```python
     import mqtt
     mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหัส>")
     ```
-    ต้องกด "รับบอร์ดนี้" ภายใน 2 นาที · พอร์ตบนแผ่นรหัสไม่ใช่ 8090: พิมพ์ต่อเป็นค่าที่สาม
+    ต้องกด "รับบอร์ดนี้" ภายใน 90 วินาที · Scene ใส่พอร์ตมาให้ในบรรทัดแล้ว
 
     <img src="../../slides/img/steps/s05/term-8-10.webp" alt="BENTO IDE: เลข 8 ปุ่ม Terminal · เลข 9 บรรทัด import mqtt · เลข 10 บรรทัด mqtt.pair" width="760">
 

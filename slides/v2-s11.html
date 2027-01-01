@@ -234,7 +234,7 @@
 </div>
 <div>
 <ol class="steps" style="counter-reset:st 7">
-<li><span><span class="dev scene">BENTO Scene</span> กล่องจับคู่ › <b>สร้างรหัส</b> › ลากเลือกทั้งบรรทัด <code>mqtt.pair(…)</code> Ctrl+C (Mac ⌘C) ไม่ใช่ปุ่มคัดลอก (ได้แค่รหัส)</span></li>
+<li><span><span class="dev scene">BENTO Scene</span> กล่องจับคู่ › <b>สร้างรหัส</b> › กดปุ่ม <b>คัดลอกบรรทัด</b> (ได้ 2 บรรทัด · ไม่ใช่ปุ่ม <b>คัดลอกรหัส</b>)</span></li>
 <li><span><b>BENTO IDE</b> <b>Disconnect</b> (ถ้าต่อบอร์ดอื่น) › <b>Welcome</b> › ลบช่อง <b>Search boards</b> พิมพ์ <code>reTerminal</code> › <b>BENTO RPi (reTerminal)</b> › <b>×</b> · ตัวแก้ไขเหลือ 2 บรรทัด (หน้าถัดไป)</span></li>
 <li><span><b>BENTO IDE</b> <b>Program to Device</b> › กล่อง <b>Program your BENTO RPi</b> มี PIN 6 หลัก › <span class="dev ret">จอ reTerminal</span> <b>Settings › BENTO IDE</b> แตะ PIN › IDE <b>Is this your board?</b> › <b>Yes</b></span></li>
 <li><span><span class="dev scene">BENTO Scene</span> การ์ด <b>บอร์ดขอเข้าร่วม</b> ชื่อ <code>bento-rt-board</code> บทบาท <b>ผู้ควบคุม</b> › <b>รับบอร์ดนี้</b></span></li>
@@ -251,7 +251,7 @@
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">import</span> mqtt
 <span class="hljs-built_in">print</span>(mqtt.<span class="hljs-title function_ invoke__">pair</span>(<span class="hljs-string">&quot;&lt;รหัสจาก Scene&gt;&quot;</span>, <span class="hljs-string">&quot;&lt;IP ของ Scene&gt;&quot;</span>, timeout_ms=<span class="hljs-number">120000</span>))
 </code></pre>
-<div class="src">บรรทัดแรกพิมพ์เอง · บรรทัดที่สองพิมพ์ <code>print(</code> วางบรรทัดที่คัดลอกจากหน้าต่างรหัสของ Scene แล้วปิดด้วย <code>)</code> ห้ามพิมพ์รหัสเอง</div>
+<div class="src">วาง 2 บรรทัดที่คัดลอกจาก Scene แล้วเติม <code>print(</code> หน้า <code>mqtt.pair</code> และ <code>)</code> ท้ายบรรทัด ห้ามพิมพ์รหัสเอง</div>
 <div class="vis"><img src="img/v2/an_s11_pairing_steps.svg" alt="ลำดับจับคู่ 5 ขั้น Scene สร้างรหัส IDE Program to Device reTerminal แตะ PIN Scene รับบอร์ดนี้ TERMINAL device_id" style="max-height:300px" /><div class="vc">ต่อจุด: รหัสเดิน Scene → IDE → reTerminal → Scene รับบอร์ดนี้</div></div>
 </div>
 <div>

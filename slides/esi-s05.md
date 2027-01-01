@@ -1782,7 +1782,7 @@ C `seg_seen.text(str(seen))` (บรรทัด 157) → เลขขวา "�
 <ol class="steps" style="counter-reset:st 7">
 <li><span>IDE: (ต่อ Eva Kit อยู่) ถ้ายังไม่เห็นแถบ TERMINAL ด้านล่าง กดปุ่ม <b>Terminal</b></span></li>
 <li><span>TERMINAL: พิมพ์ <code>import mqtt</code> แล้วกด Enter</span></li>
-<li><span>TERMINAL: พิมพ์บรรทัดล่างนี้ ใส่รหัสและ IP จากแผ่นรหัส แล้วกด Enter</span></li>
+<li><span>Scene: กดปุ่ม <b>คัดลอกบรรทัด</b> (ได้ 2 บรรทัด) › TERMINAL: วาง กด Home (Mac: ⌘+←) ถ้าเห็น <code>import mqtt mqtt.pair</code> ติดกัน พิมพ์ <code>;</code> หลัง <code>import mqtt</code> แล้วกด Enter</span></li>
 </ol>
 </div>
 </div>
@@ -1793,7 +1793,7 @@ mqtt.pair("<รหัสจาก Scene>", "<IP จากแผ่นรหั�
 
 <div class="dots">
 
-<code>mqtt.pair(...)</code> → Scene ขึ้นการ์ด "บอร์ดขอเข้าร่วม" · ต้องกด "รับเข้า" ภายใน 2 นาที · พอร์ตบนแผ่นรหัสไม่ใช่ 8090: พิมพ์ต่อเป็นค่าที่สาม · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b>
+<code>mqtt.pair(...)</code> → Scene ขึ้นการ์ด "บอร์ดขอเข้าร่วม" · ต้องกด "รับบอร์ดนี้" ภายใน 90 วินาที · Scene ใส่พอร์ตมาให้ในบรรทัดแล้ว · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b>
 
 </div>
 

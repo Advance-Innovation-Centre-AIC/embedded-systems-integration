@@ -793,7 +793,7 @@ Embedded Systems Integration คาบ 11 / 15
 <li><span>ใน <b>Chrome</b> กล่องเลือกพอร์ต เลือก <b>KitProg3</b></span></li>
 <li><span>ใน <b>Chrome</b> กล่องเดิม กด <b>Connect</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> ช่องล่างของ <b>TERMINAL</b> พิมพ์ <code>import mqtt</code> แล้ว Enter</span></li>
-<li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP ของ Scene&gt;")</code> ตามเลขบนแผ่นรหัส แล้ว Enter</span></li>
+<li><span>ใน <b>Scene</b> แผ่นรหัส กดปุ่ม <b>คัดลอกบรรทัด</b> (ได้ 2 บรรทัด) แล้วใน <b>BENTO IDE</b> วาง กด Home (Mac: ⌘+←) ถ้าเห็น <code>import mqtt mqtt.pair</code> ติดกัน พิมพ์ <code>;</code> หลัง <code>import mqtt</code> แล้ว Enter</span></li>
 <li><span>ใน <b>Scene</b> การ์ด <b>บอร์ดขอเข้าร่วม</b> ตรวจชื่อ แล้วกด <b>รับบอร์ดนี้</b></span></li>
 <li><span>ใน <b>Scene</b> แผ่นรหัส กด <b>เสร็จ</b></span></li>
 </ol></div>
@@ -848,7 +848,7 @@ Embedded Systems Integration คาบ 11 / 15
 
 <div class="tip" style="font-size:.66em"><b>ปุ่มและสัมผัสบนบอร์ด:</b> กดค้างไว้ 2–3 วินาที (บอร์ดส่งค่าวินาทีละครั้ง กดสั้นการ์ดอาจไม่ทันเห็น)</div>
 
-<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ถูกปฏิเสธ: จับคู่ใหม่ บทบาท <b>ผู้ควบคุม</b> และชื่อต้องเป็น <code>bento-eva-board</code> <code>cannot reach</code>: Wi-Fi คนละวง หรือใส่พอร์ตบนแผ่นรหัสเป็นค่าที่สาม <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP&gt;", &lt;พอร์ต&gt;)</code> · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b></div>
+<div class="ifnot"><b>ถ้าไม่เห็นแบบนี้:</b> ถูกปฏิเสธ: จับคู่ใหม่ บทบาท <b>ผู้ควบคุม</b> และชื่อต้องเป็น <code>bento-eva-board</code> <code>cannot reach</code>: Wi-Fi คนละวง หรือบรรทัดไม่ครบ: กด <b>คัดลอกบรรทัด</b> ใหม่แล้ววางอีกครั้ง · <b>Wi-Fi บล็อก → ใช้โบรกเกอร์ภายนอก (ดูคาบ 3 หน้า 34–37)</b></div>
 
 <div class="play" style="display:block"><div class="tip" style="font-size:.62em">ไฟ LED2 / LED3 เป็น 0 เพราะตัวอย่างนี้สั่งเฉพาะ LED1 ลองเพิ่มบรรทัดในกล่องใต้ <code>led_red = gpio.led(0)</code> ในโปรแกรม รันใหม่ แล้วดูการ์ดเปลี่ยน</div></div>
 <pre style="font-size:.78em;margin:.2em 0;padding:.35em .9em"><code>gpio.led(1).on()</code></pre>
@@ -931,8 +931,8 @@ Embedded Systems Integration คาบ 11 / 15
 <div class="play sgl"><ol class="steps" style="counter-reset:st 20">
 <li><span>ใน <b>BENTO IDE</b> คลิกในช่องโค้ด</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด Cmd+A (Windows: Ctrl+A) เลือกโค้ดทั้งหมด</span></li>
-<li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>import mqtt</code> แล้ว Enter</span></li>
-<li><span>ใน <b>BENTO IDE</b> บรรทัด 2 พิมพ์ <code>print(mqtt.pair("&lt;รหัส&gt;", "&lt;IP ของ Scene&gt;"))</code> ใช้รหัสกับ IP บนแผ่นรหัสของ Scene</span></li>
+<li><span>ใน <b>Scene</b> แผ่นรหัส กดปุ่ม <b>คัดลอกบรรทัด</b> (ได้ 2 บรรทัด) แล้ววางใน <b>BENTO IDE</b></span></li>
+<li><span>ใน <b>BENTO IDE</b> บรรทัด 2 เติม <code>print(</code> หน้า <code>mqtt.pair</code> และ <code>)</code> ท้ายบรรทัด</span></li>
 <li><span>ใน <b>BENTO IDE</b> กด <b>Program to Device</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> กล่อง <b>Upload Successful</b> กด <b>OK</b></span></li>
 </ol></div>
@@ -1576,7 +1576,7 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <li><span>ใน <b>Scene</b> ช่อง <b>บทบาท</b> เลือก <b>เซนเซอร์ (ส่งค่าอย่างเดียว)</b></span></li>
 <li><span>ใน <b>Scene</b> กด <b>สร้างรหัส</b></span></li>
 <li><span>ใน <b>BENTO IDE</b> ช่องล่างของ <b>TERMINAL</b> พิมพ์ <code>import mqtt</code> แล้ว Enter (ไม่เห็น <code>&gt;&gt;&gt;</code> ให้ <b>Stop</b> ก่อน)</span></li>
-<li><span>ใน <b>BENTO IDE</b> พิมพ์ <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP ของ Scene&gt;", &lt;พอร์ตบนแผ่น&gt;, timeout_ms=120000)</code> แล้ว Enter</span></li>
+<li><span>ใน <b>Scene</b> แผ่นรหัส กดปุ่ม <b>คัดลอกบรรทัด</b> (ได้ 2 บรรทัด) แล้วใน <b>BENTO IDE</b> วาง กด Home (Mac: ⌘+←) ถ้าเห็น <code>import mqtt mqtt.pair</code> ติดกัน พิมพ์ <code>;</code> หลัง <code>import mqtt</code> แล้ว Enter</span></li>
 <li><span>ใน <b>Scene</b> เมื่อ Scene ถาม กด <b>รับบอร์ดนี้</b></span></li>
 </ol></div>
 <div class="sg c4">
@@ -1584,8 +1584,8 @@ C `WARN_AT = 70` `ALARM_AT = 85` → บรรทัดเกณฑ์ และ
 <figure><img src="img/steps/s11/s11-r5-st-pair-02.webp" alt="เลข 2 ปุ่ม จับคู่บอร์ด"><figcaption>เลข 2: ปุ่ม จับคู่บอร์ด</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-pair-03.webp" alt="เลข 3 เลข 4 เลข 5 ชื่อบอร์ด บทบาทเซนเซอร์ ปุ่มสร้างรหัส"><figcaption>เลข 3 เลข 4 เลข 5: ชื่อ บทบาท สร้างรหัส (ในภาพชื่อ dk-01)</figcaption></figure>
 <figure><img src="img/steps/s11/s11-r5-st-pair-06.webp" alt="เลข 6 พิมพ์ import mqtt"><figcaption>เลข 6: พิมพ์ import mqtt</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-pair-07.webp" alt="เลข 7 บรรทัด mqtt.pair ปิดทึบ (ในภาพพิมพ์สองค่า)"><figcaption>เลข 7: mqtt.pair (ภาพมี 2 ค่า ของเรา 4)</figcaption></figure>
-<figure><img src="img/steps/s11/s11-r5-st-pair-08.webp" alt="เลข 8 ปุ่ม รับบอร์ดนี้ (ภาพจากรอบผู้ควบคุม การ์ดของคุณขึ้นเซนเซอร์)"><figcaption>เลข 8: รับเข้า (ภาพรอบผู้ควบคุม ของเราเป็นเซนเซอร์)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-pair-07.webp" alt="เลข 7 บรรทัด mqtt.pair ปิดทึบ (ในภาพพิมพ์สองค่า)"><figcaption>เลข 7: mqtt.pair (ภาพพิมพ์เอง ของเราวาง)</figcaption></figure>
+<figure><img src="img/steps/s11/s11-r5-st-pair-08.webp" alt="เลข 8 ปุ่ม รับบอร์ดนี้ (ภาพจากรอบผู้ควบคุม การ์ดของคุณขึ้นเซนเซอร์)"><figcaption>เลข 8: รับบอร์ดนี้ (ภาพรอบผู้ควบคุม ของเราเป็นเซนเซอร์)</figcaption></figure>
 </div>
 
 ---

@@ -1379,25 +1379,15 @@ import mqtt
 
 - **ควรเห็น:** แถบบนขึ้น Connected และ TERMINAL รับคำสั่ง
 
-**28.** ใน **BENTO IDE** ช่องเดิม พิมพ์บรรทัดในกล่องโค้ด แล้ว Enter
+**28.** ใน **BENTO Scene** กล่องรหัส กดปุ่ม **คัดลอกบรรทัด** (ได้ 2 บรรทัด) แล้วใน **BENTO IDE** ช่องเดิม วาง กด Home (Mac: ⌘+←) ถ้าเห็น `import mqtt mqtt.pair` ติดกัน พิมพ์ `;` หลัง `import mqtt` แล้ว Enter
 
 ```python
-mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene")
+import mqtt; mqtt.pair("รหัสจาก Scene", "IP เครื่อง Scene", timeout_ms=120000)
 ```
 
-**รหัสจากข้อ 17** = ตัวอักษรใหญ่ในกล่อง จับคู่บอร์ด ของ Scene (พิมพ์เอง · รุ่น 0.7.5 ขึ้นไปมีปุ่มคัดลอกด้วย) · **IP เครื่อง Scene** = แผง **ต่อบอร์ด** ช่อง **IP เครื่องนี้**
-
-<img src="../../slides/img/steps9/pair/a-code.webp" alt="A รหัส 9 ตัว ปิดทึบ" width="420">
-
-**A** = รหัส 9 ตัวนี้ → ใส่แทน **รหัสจากข้อ 17**
-
-<img src="../../slides/img/steps9/pair/b-ip.webp" alt="B ช่อง IP เครื่องนี้ ปิดทึบ" width="300">
-
-**B** = ใส่แทน **IP เครื่อง Scene**
+Scene ใส่รหัส ที่อยู่ และพอร์ตมาให้ครบ ไม่ต้องพิมพ์เอง
 
 <img src="../../slides/img/steps/s10/rb-28.webp" alt="เลข 28 ช่องพิมพ์คำสั่ง mqtt.pair ปิดรหัสและ IP" width="560">
-
-รหัสดูจากกล่องรหัสของข้อ 17 ส่วน IP ดูที่แผง **ต่อบอร์ด** ช่อง **IP เครื่องนี้**
 
 - **ควรเห็น:** Scene ขึ้นกล่อง บอร์ดขอเข้าร่วม
 
@@ -1518,22 +1508,14 @@ Restarted MicroPython to run main.py
 
 <img src="../../slides/img/steps/s10/st-rt_all-42.webp" alt="ช่องโค้ดที่เลือกทั้งหมด เลข 42" width="560">
 
-**43.** ใน **BENTO IDE** ช่องโค้ด พิมพ์ 2 บรรทัดในกล่องโค้ดทับ
+**43.** ใน **BENTO Scene** กล่องรหัส กดปุ่ม **คัดลอกบรรทัด** (ได้ 2 บรรทัด) แล้วใน **BENTO IDE** ช่องโค้ด วางทับ เติม `print(` หน้า `mqtt.pair` และ `)` ท้ายบรรทัด ให้เหมือนกล่องโค้ด
 
 ```python
 import mqtt
-print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง Scene"))
+print(mqtt.pair("<รหัสจาก Scene>", "<IP>", timeout_ms=120000))
 ```
 
-**รหัสจากข้อ 17** = ตัวอักษรใหญ่ในกล่อง จับคู่บอร์ด ของ Scene (พิมพ์เอง) · **IP เครื่อง Scene** = แผง **ต่อบอร์ด** ช่อง **IP เครื่องนี้**
-
-<img src="../../slides/img/steps9/pair/a-code.webp" alt="A รหัส 9 ตัว ปิดทึบ" width="420">
-
-**A** = รหัส 9 ตัวนี้ → ใส่แทน **รหัสจากข้อ 17**
-
-<img src="../../slides/img/steps9/pair/b-ip.webp" alt="B ช่อง IP เครื่องนี้ ปิดทึบ" width="300">
-
-**B** = ใส่แทน **IP เครื่อง Scene**
+Scene ใส่รหัส ที่อยู่ และพอร์ตมาให้ครบ ไม่ต้องพิมพ์เอง
 
 <img src="../../slides/img/steps/s10/st-rt_two-43.webp" alt="ช่องโค้ดหลังพิมพ์ 2 บรรทัด import mqtt และ print mqtt.pair เลข 43" width="560">
 
@@ -1545,7 +1527,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 <img src="../../slides/img/steps/s10/st-upok-45.webp" alt="ปุ่ม OK ของ Upload Successful เลข 45" width="560">
 
-**46.** ใน **BENTO Scene** กล่อง **บอร์ดขอเข้าร่วม** ตรวจชื่อ `bento-rt-board` กด **รับบอร์ดนี้** ภายใน 2 นาทีหลังข้อ 44
+**46.** ใน **BENTO Scene** กล่อง **บอร์ดขอเข้าร่วม** ตรวจชื่อ `bento-rt-board` กด **รับบอร์ดนี้** ภายใน 90 วินาที
 
 <img src="../../slides/img/steps/s10/st-sc_accept-46.webp" alt="ปุ่ม รับบอร์ดนี้ เลข 46" width="560">
 
@@ -1553,7 +1535,7 @@ print(mqtt.pair("รหัสจากข้อ 17", "IP เครื่อง S
 
 <img src="../../slides/img/steps/s10/st-sc_done-47.webp" alt="ปุ่ม เสร็จ เลข 47" width="560">
 
-**ควรเห็น:** TERMINAL ขึ้นบรรทัดที่มี `device_id` และ Scene ขึ้น **บอร์ดขอเข้าร่วม** → กด **รับบอร์ดนี้** ภายใน 2 นาที
+**ควรเห็น:** TERMINAL ขึ้นบรรทัดที่มี `device_id` และ Scene ขึ้น **บอร์ดขอเข้าร่วม** → กด **รับบอร์ดนี้** ภายใน 90 วินาที
 
 **48.** ใน **BENTO IDE** แถบเครื่องมือ กด **Examples**
 

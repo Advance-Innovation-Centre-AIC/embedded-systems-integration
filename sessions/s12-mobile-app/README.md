@@ -397,7 +397,7 @@
 
 **ข. (3/4): ให้บอร์ดใส่รหัส (ขั้น 26–31)**
 
-> ไม่เห็น <code>&gt;&gt;&gt;</code> ในช่องล่าง: กด <b>Stop</b> ก่อน · แผ่นจับคู่บอกพอร์ตอื่น: ใส่เป็นค่าตัวที่สาม
+> ไม่เห็น <code>&gt;&gt;&gt;</code> ในช่องล่าง: กด <b>Stop</b> ก่อน · Scene ใส่พอร์ตมาให้ในบรรทัดแล้ว
 
 **ขั้น 26** · สลับไปที่ <b>BENTO IDE</b>
 
@@ -407,7 +407,7 @@
 
 <img src="../../slides/img/steps/s12/click/a2d-27.webp" alt="เลข 27 ช่องพิมพ์ของ TERMINAL พิมพ์ import mqtt" width="480">
 
-**ขั้น 28** · <b>BENTO IDE</b> · ช่องเดิม พิมพ์ <code>mqtt.pair("&lt;รหัส&gt;", "&lt;IP ของ Scene&gt;")</code> กด <b>Enter</b>
+**ขั้น 28** · <b>BENTO IDE</b> · ช่องเดิม วางบรรทัดจาก Scene (ปุ่ม <b>คัดลอกบรรทัด</b>) กด Home (Mac: ⌘+←) ถ้าเห็น <code>import mqtt mqtt.pair</code> ติดกัน พิมพ์ <code>;</code> หลัง <code>import mqtt</code> แล้วกด <b>Enter</b>
 
 <img src="../../slides/img/steps/s12/click/a2d-28.webp" alt="เลข 28 คำสั่ง mqtt.pair ในช่อง TERMINAL รหัสและ IP ปิดทึบ" width="480">
 
